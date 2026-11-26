@@ -154,6 +154,7 @@ func _build(bench: Node3D) -> void:
 			bits["street_light"] = light
 		else:
 			YardArt.street_lamp().into(sl, 0.15)
+			sl.add_child(YardArt.lamp_shaft())  # [art4b] a lit lantern throws a warm shaft
 			light.position.y = YardArt.LAMP_HEAD_Y - 0.12
 			light.light_energy = 2.6
 			_extra_lamps.append(holder)
@@ -178,6 +179,7 @@ func _build(bench: Node3D) -> void:
 		_roof_sign.visible = false
 		shack.add_child(_roof_sign)
 	await BuildBudget.check("yard site")  # [v5load]
+	_planters()
 	_bin_bay()
 	await BuildBudget.check("yard site")  # [v5load]
 	# Compost press, CD-player stand, robot nursery (the models their systems build).
@@ -312,6 +314,18 @@ func _yield_to_real_systems() -> void:
 			_nursery = null
 
 
+## [art4b] Two stone troughs with shrubs (owner's world target), tucked into nooks on the quay's
+## edge between things that already stand there. Drawn only: no collider, nothing to walk round.
+func _planters() -> void:
+	var b := KitMesh.Builder.new(31, YardArt.GROUND_PALETTE, "restored")
+	for e: Array in [[Vector3(-9.78, 0.07, 4.95), 1.3], [Vector3(9.8, 0.07, 2.0), 1.4]]:
+		KitProps.planter(b, KitMesh.xf(e[0], Vector3(0, 90, 0)), float(e[1]), "restored")
+	var mi: MeshInstance3D = KitMesh.instance(b, "repaired")
+	mi.name = "Planters"
+	mi.set_meta("no_collide", true)
+	add_child(mi)
+
+
 ## [v1yard] The trash bin's bay: a marked rectangle round the depot's plate and the bin's reach
 ## (a dark band with a yellow painted border, chevrons toward the yard) and a lamp post that is always
 ## lit, so the bin reads from across the yard, day or night.
@@ -346,7 +360,9 @@ static func bin_bay(dep: Vector3, bin: Vector3) -> Node3D:
 	var sign_y: float = float(MachineArt.sign_def("trash_bin").get("post_height", 2.7))
 	for side: float in [0.0, 180.0]:
 		MachineArt.put_sign(lamp_kit, "trash_bin", Basis(Vector3.UP, deg_to_rad(45.0 + side)) * Vector3(0, 0, 0.14) + Vector3(0, sign_y, 0), Vector3(0, 45.0 + side, 0))
-	post.add_child(lamp_kit.mi(0.15, "Post"))
+	var post_mi: MeshInstance3D = lamp_kit.mi(0.15, "Post")
+	post_mi.add_child(YardArt.lamp_shaft())  # [art4b] the bay's beacon: always lit, so its shaft always shows
+	post.add_child(post_mi)
 	var light := SpotLight3D.new()
 	light.name = "BayLight"
 	light.light_color = Color(1.0, 0.86, 0.62)
