@@ -1,15 +1,20 @@
 extends RefCounted
-## [planets] Sand Sifter (Ochre): a desert sifter on four fat balloon tyres. A low wide lip skims
-## the dune face, an elevator in the pale nose lifts the sand into a long drum screen at the back,
-## the drum turns and the sand trickles back out through the mesh; what stays behind (the trash)
-## is carried forward into the small slate hopper on top. A head with a sun brim rides up front.
-## Mk I salvage: sun-faded, sand-scoured, a patched tyre, a dented hoop. Mk II restored: repainted.
-## Mk III modern: clean lacquer, a thin warm light strip. Mk IV hover: four squat warm-lit pods.
+## [planets] Sand Sifter (Ochre): a slate-blue desert sifter on four fat balloon tyres, pale
+## sand-white fenders and panels, dark mechanics. A low lip skims the dune face, an elevator in the
+## nose lifts the sand into a long drum screen at the back, the drum turns and the sand trickles back
+## out through the mesh; what stays behind (the trash) lands in the small pale hopper on top. The
+## family head (big visor, periwinkle crescent eyes) sits in the driver's seat under a pale sun brim.
+## Mk I salvage: sun-faded, chipped, a patched tyre, a dented hoop, a scavenged slate brim bolted on
+## askew. Mk II restored: repainted. Mk III modern: clean lacquer, a thin periwinkle line along the
+## hood. Mk IV hover: four flat thruster pods, warm cores with a periwinkle edge, a warm pool below.
 ## Signature motion: the drum turns slowly around its long axis, faster while working, with a fine
 ## trickle of sand falling under it and the sand bed inside riding up the wall.
 
 const SLATE := Color(0.25, 0.38, 0.55)
 const SAND := Color(0.78, 0.62, 0.4)
+const PALE := Color(0.9, 0.86, 0.78)
+const EYE := Color(0.55, 0.66, 1.0)
+const HEAD_W: float = 0.54
 const DRUM_C := Vector3(0, 0.49, 0.34)
 const DRUM_R: float = 0.225
 const DRUM_L: float = 0.58
@@ -24,54 +29,49 @@ static var _streak_tex: ImageTexture
 static func build(v: RobotVisual) -> void:
 	var lift: float = 0.14 if v.hover else 0.0
 	var up := Vector3(0, lift, 0)
-	var shell: Material
-	var accent: Material
+	var body: Material  # role colour: most of the robot
+	var pale: Material  # sand-white panels
 	var dark: Material
 	var steel: Material = Mats.metal("steel")
 	var tyre: Material
 	var hub: Material
-	var visor: Material
-	var eye_col: Color
+	var blade: Material
 	var mesh_col: Color
 	match v.look:
 		"salvage":
-			shell = v._worn(Color(0.82, 0.78, 0.7), 0.93, 0.12, 0.35, 0.4)
-			accent = v._worn(Color(0.4, 0.48, 0.56), 0.8, 0.3, 0.5, 0.45)
-			dark = v._worn(Color(0.2, 0.19, 0.18), 0.7, 0.45, 0.6, 0.1)
+			body = v._worn(SLATE.lightened(0.1), 0.76, 0.14, 0.4, 0.45)
+			pale = v._worn(PALE.darkened(0.04), 0.8, 0.12, 0.42, 0.3)
+			dark = v._worn(Color(0.2, 0.19, 0.18), 0.7, 0.45, 0.5, 0.1)
 			tyre = Mats.rubber(Color(0.2, 0.185, 0.165))
 			hub = dark
-			visor = v._gloss(Color(0.06, 0.055, 0.05), 0.5, 0.2, 0.0)
-			eye_col = RobotVisual.AMBER
+			blade = v._worn(Color(0.5, 0.49, 0.46), 0.55, 0.5, 0.4, 0.1)
 			mesh_col = Color(0.36, 0.34, 0.31, 1.0)
 		"restored":
-			shell = v._worn(Color(0.89, 0.87, 0.82), 0.96, 0.1, 0.3, 0.0)
-			accent = v._worn(SLATE, 0.95, 0.12, 0.3, 0.0)
-			dark = v._worn(Color(0.14, 0.145, 0.155), 0.95, 0.2, 0.45, 0.0)
+			body = v._worn(SLATE.lightened(0.04), 0.97, 0.08, 0.2, 0.0)
+			pale = v._worn(PALE, 0.97, 0.08, 0.2, 0.0)
+			dark = v._worn(Color(0.14, 0.145, 0.155), 0.95, 0.2, 0.4, 0.0)
 			tyre = Mats.rubber(Color(0.11, 0.105, 0.1))
-			hub = shell
-			visor = v._gloss(Color(0.03, 0.035, 0.04), 0.15, 0.3, 0.6)
-			eye_col = RobotVisual.WARM
+			hub = pale
+			blade = v._gloss(Color(0.5, 0.51, 0.52), 0.4, 0.7, 0.0)
 			mesh_col = Color(0.26, 0.27, 0.29, 1.0)
 		"modern":
-			shell = v._gloss(Color(0.94, 0.93, 0.9), 0.32, 0.0, 0.5)
-			accent = v._gloss(SLATE, 0.3, 0.1, 0.6)
+			body = v._gloss(SLATE, 0.3, 0.1, 0.6)
+			pale = v._gloss(PALE.lightened(0.05), 0.32, 0.0, 0.5)
 			dark = v._gloss(Color(0.08, 0.085, 0.095), 0.4, 0.4, 0.2)
 			tyre = Mats.rubber(Color(0.09, 0.09, 0.095))
-			hub = shell
-			visor = v._gloss(Color(0.02, 0.025, 0.03), 0.06, 0.3, 1.0)
-			eye_col = Color(1.0, 0.82, 0.55)
+			hub = pale
+			blade = v._gloss(Color(0.55, 0.56, 0.58), 0.3, 0.75, 0.2)
 			mesh_col = Color(0.22, 0.23, 0.25, 1.0)
 		_:
-			shell = v._gloss(Color(0.95, 0.94, 0.92), 0.16, 0.1, 1.0)
-			accent = v._gloss(SLATE.lightened(0.04), 0.2, 0.15, 1.0)
+			body = v._gloss(SLATE.lightened(0.04), 0.2, 0.15, 1.0)
+			pale = v._gloss(PALE.lightened(0.08), 0.16, 0.1, 1.0)
 			dark = v._gloss(Color(0.06, 0.065, 0.075), 0.2, 0.3, 0.8)
 			tyre = dark
-			hub = shell
-			visor = v._gloss(Color(0.02, 0.025, 0.03), 0.05, 0.3, 1.0)
-			eye_col = RobotVisual.WARM
+			hub = pale
+			blade = v._gloss(Color(0.58, 0.59, 0.61), 0.25, 0.75, 0.4)
 			mesh_col = Color(0.2, 0.21, 0.23, 1.0)
-	var shell_p: Array = []
-	var accent_p: Array = []
+	var body_p: Array = []
+	var pale_p: Array = []
 	var dark_p: Array = []
 	var steel_p: Array = []
 	var lip_p: Array = []
@@ -80,16 +80,30 @@ static func build(v: RobotVisual) -> void:
 	for sx: float in [-1.0, 1.0]:
 		dark_p.append(ProcMesh.part(ProcMesh.box(Vector3(0.05, 0.07, 1.2)), ProcMesh.xf(Vector3(sx * 0.2, 0.22, 0.05) + up)))
 	if v.hover:
-		var pod_glow: Material = v._glow(Color(1.0, 0.64, 0.32), 1.3)
-		var glow_p: Array = []
+		# Squat thruster pods: a role-colour shroud flaring to a dark rim, a warm core underneath
+		# fading out to a periwinkle edge ring. A soft warm light pools on the ground below.
+		var core: Material = v._glow(Color(1.0, 0.76, 0.5), 1.4)
+		var edge: Material = v._glow(EYE.lerp(Color(1.0, 0.8, 0.6), 0.25), 1.1)
+		var core_p: Array = []
+		var edge_p: Array = []
 		for sz: float in [-1.0, 1.0]:
 			for sx2: float in [-1.0, 1.0]:
-				var pc := Vector3(sx2 * 0.33, 0.19, sz * WHEEL_Z) + up
-				shell_p.append(ProcMesh.part(ProcMesh.sphere(0.13, 12, 6), ProcMesh.xf(pc, Vector3.ZERO, Vector3(0.95, 0.72, 1.2))))
-				glow_p.append(ProcMesh.part(ProcMesh.torus(0.108, 0.136, 14, 4), ProcMesh.xf(pc + Vector3(0, -0.045, 0), Vector3.ZERO, Vector3(0.95, 1.0, 1.2))))
-				dark_p.append(_rodp(pc + Vector3(-sx2 * 0.06, 0.04, 0), Vector3(sx2 * 0.2, 0.22, sz * WHEEL_Z) + up, 0.024))
-				glow_p.append(ProcMesh.part(ProcMesh.cyl(0.08, 0.08, 0.01, 12), ProcMesh.xf(pc + Vector3(0, -0.088, 0), Vector3.ZERO, Vector3(0.95, 1.0, 1.2))))
-		v._mi(v._body, ProcMesh.merge(glow_p), pod_glow, Vector3.ZERO)
+				var pc := Vector3(sx2 * 0.36, 0.18, sz * WHEEL_Z) + up
+				body_p.append(ProcMesh.part(ProcMesh.cyl(0.128, 0.128, 0.06, 16), ProcMesh.xf(pc + Vector3(0, 0.012, 0))))
+				pale_p.append(ProcMesh.part(ProcMesh.cyl(0.1, 0.122, 0.012, 16), ProcMesh.xf(pc + Vector3(0, 0.048, 0))))
+				dark_p.append(ProcMesh.part(ProcMesh.cyl(0.13, 0.118, 0.03, 16), ProcMesh.xf(pc + Vector3(0, -0.033, 0))))
+				dark_p.append(_rodp(pc + Vector3(-sx2 * 0.1, 0.01, 0), Vector3(sx2 * 0.2, 0.22, sz * WHEEL_Z) + up, 0.028))
+				core_p.append(ProcMesh.part(ProcMesh.cyl(0.09, 0.09, 0.01, 16), ProcMesh.xf(pc + Vector3(0, -0.046, 0))))
+				edge_p.append(ProcMesh.part(ProcMesh.torus(0.104, 0.12, 16, 4), ProcMesh.xf(pc + Vector3(0, -0.05, 0))))
+		v._mi(v._body, ProcMesh.merge(core_p), core, Vector3.ZERO)
+		v._mi(v._body, ProcMesh.merge(edge_p), edge, Vector3.ZERO)
+		var pool := OmniLight3D.new()
+		pool.light_color = Color(1.0, 0.78, 0.6)
+		pool.light_energy = 0.7
+		pool.omni_range = 0.9
+		pool.shadow_enabled = false
+		pool.position = Vector3(0, 0.16, 0)
+		v._body.add_child(pool)
 	else:
 		for sz2: float in [-1.0, 1.0]:
 			dark_p.append(_rodp(Vector3(-WHEEL_X, TYRE_R, sz2 * WHEEL_Z), Vector3(WHEEL_X, TYRE_R, sz2 * WHEEL_Z), 0.022))
@@ -98,33 +112,37 @@ static func build(v: RobotVisual) -> void:
 				if v.look == "salvage" and sx3 > 0.0 and sz2 < 0.0:
 					# A vulcanised patch on the front right tyre, turning with it.
 					v._mi(w, v._rbox(Vector3(0.13, 0.012, 0.075), 0.005, 1), Mats.rubber(Color(0.3, 0.27, 0.23)), Vector3(0, TYRE_R - 0.004, -0.01), Vector3(8, 0, 0))
-				# Fender arc over each tyre: sand guard in shell paint.
-				_arc(shell_p, Vector3(sx3 * WHEEL_X, TYRE_R, sz2 * WHEEL_Z), TYRE_R + 0.04, 0.27, deg_to_rad(36.0), deg_to_rad(144.0), 7, 0.022)
+				# Fender arc over each tyre: a sand guard in the pale panel colour.
+				_arc(pale_p, Vector3(sx3 * WHEEL_X, TYRE_R, sz2 * WHEEL_Z), TYRE_R + 0.04, 0.27, deg_to_rad(36.0), deg_to_rad(144.0), 7, 0.022)
 
-	# --- Nose: the pale shell over the elevator, a dark throat, the skimming lip.
+	# --- Nose: the role-colour hood over the elevator, a pale front panel, a dark throat, the lip.
 	# The nose leans forward into the lip (a shear: the hood falls 12 cm over its length).
 	var lean := Basis(Vector3(1, 0, 0), Vector3(0, 1, 0), Vector3(0, 0.18, 1))
-	shell_p.append(ProcMesh.part(v._rbox(Vector3(0.44, 0.3, 0.64), 0.08, 2), Transform3D(lean, Vector3(0, 0.39, -0.31) + up)))
-	dark_p.append(ProcMesh.part(ProcMesh.box(Vector3(0.38, 0.08, 0.08)), ProcMesh.xf(Vector3(0, 0.2, -0.6) + up)))
-	lip_p.append(ProcMesh.part(ProcMesh.box(Vector3(0.84, 0.016, 0.15)), ProcMesh.xf(Vector3(0, 0.1, -0.68) + up, Vector3(-22, 0, 0))))
+	body_p.append(ProcMesh.part(v._rbox(Vector3(0.44, 0.3, 0.64), 0.08, 2), Transform3D(lean, Vector3(0, 0.39, -0.31) + up)))
+	# Pale side panels (the two-tone band along the hood flanks).
+	for sxp: float in [-1.0, 1.0]:
+		pale_p.append(ProcMesh.part(v._rbox(Vector3(0.02, 0.12, 0.46), 0.008, 1), Transform3D(lean, Vector3(sxp * 0.217, 0.37, -0.3) + up)))
+	pale_p.append(ProcMesh.part(v._rbox(Vector3(0.3, 0.13, 0.03), 0.02, 1), ProcMesh.xf(Vector3(0, 0.34, -0.635) + up, Vector3(-8, 0, 0))))
+	dark_p.append(ProcMesh.part(ProcMesh.box(Vector3(0.36, 0.06, 0.08)), ProcMesh.xf(Vector3(0, 0.2, -0.6) + up)))
+	lip_p.append(ProcMesh.part(ProcMesh.box(Vector3(0.78, 0.01, 0.12)), ProcMesh.xf(Vector3(0, 0.105, -0.68) + up, Vector3(-22, 0, 0))))
 	for sx4: float in [-1.0, 1.0]:
-		lip_p.append(ProcMesh.part(ProcMesh.box(Vector3(0.02, 0.06, 0.15)), ProcMesh.xf(Vector3(sx4 * 0.41, 0.125, -0.67) + up, Vector3(-22, 0, 0))))
-	steel_p.append(ProcMesh.part(ProcMesh.box(Vector3(0.84, 0.01, 0.026)), ProcMesh.xf(Vector3(0, 0.073, -0.748) + up, Vector3(-22, 0, 0))))
+		body_p.append(ProcMesh.part(v._rbox(Vector3(0.024, 0.07, 0.15), 0.008, 1), ProcMesh.xf(Vector3(sx4 * 0.39, 0.13, -0.67) + up, Vector3(-22, 0, 0))))
+	steel_p.append(ProcMesh.part(ProcMesh.box(Vector3(0.78, 0.008, 0.02)), ProcMesh.xf(Vector3(0, 0.084, -0.737) + up, Vector3(-22, 0, 0))))
 
-	# --- Hopper on top, behind the head: where the sifted trash lands.
-	var hop := Vector3(0, 0.6, -0.14) + up
-	accent_p.append(ProcMesh.part(v._rbox(Vector3(0.4, 0.17, 0.27), 0.03, 2), ProcMesh.xf(hop)))
-	dark_p.append(ProcMesh.part(ProcMesh.box(Vector3(0.34, 0.01, 0.21)), ProcMesh.xf(hop + Vector3(0, 0.082, 0))))
+	# --- Hopper on top, between the head and the drum: where the sifted trash lands.
+	var hop := Vector3(0, 0.6, -0.08) + up
+	pale_p.append(ProcMesh.part(v._rbox(Vector3(0.38, 0.16, 0.2), 0.03, 2), ProcMesh.xf(hop)))
+	dark_p.append(ProcMesh.part(ProcMesh.box(Vector3(0.32, 0.01, 0.15)), ProcMesh.xf(hop + Vector3(0, 0.077, 0))))
 	v.hopper_point = hop + Vector3(0, 0.09, 0)
 
-	# --- Drum frame (slate): a collar where the drum meets the nose, an A-frame and hub at the back.
+	# --- Drum frame (role colour): a collar where the drum meets the nose, an A-frame and hub at the back.
 	var dc: Vector3 = DRUM_C + up
 	var z_back: float = dc.z + DRUM_L * 0.5 + 0.03
-	accent_p.append(ProcMesh.part(ProcMesh.cyl(DRUM_R + 0.035, DRUM_R + 0.035, 0.07, 16), ProcMesh.xf(Vector3(dc.x, dc.y, dc.z - DRUM_L * 0.5 - 0.005), Vector3(90, 0, 0))))
-	shell_p.append(ProcMesh.part(ProcMesh.cyl(DRUM_R + 0.012, DRUM_R + 0.012, 0.02, 16), ProcMesh.xf(Vector3(dc.x, dc.y, dc.z - DRUM_L * 0.5 - 0.035), Vector3(90, 0, 0))))
+	body_p.append(ProcMesh.part(ProcMesh.cyl(DRUM_R + 0.035, DRUM_R + 0.035, 0.07, 16), ProcMesh.xf(Vector3(dc.x, dc.y, dc.z - DRUM_L * 0.5 - 0.005), Vector3(90, 0, 0))))
+	pale_p.append(ProcMesh.part(ProcMesh.cyl(DRUM_R + 0.012, DRUM_R + 0.012, 0.02, 16), ProcMesh.xf(Vector3(dc.x, dc.y, dc.z - DRUM_L * 0.5 + 0.04), Vector3(90, 0, 0))))
 	for sx5: float in [-1.0, 1.0]:
-		accent_p.append(_rodp(Vector3(sx5 * 0.2, 0.22, z_back) + up, Vector3(sx5 * 0.035, dc.y, z_back), 0.022))
-	accent_p.append(_rodp(Vector3(-0.2, 0.25, z_back) + up, Vector3(0.2, 0.25, z_back) + up, 0.018))
+		body_p.append(_rodp(Vector3(sx5 * 0.2, 0.22, z_back) + up, Vector3(sx5 * 0.035, dc.y, z_back), 0.022))
+	body_p.append(_rodp(Vector3(-0.2, 0.25, z_back) + up, Vector3(0.2, 0.25, z_back) + up, 0.018))
 	dark_p.append(ProcMesh.part(ProcMesh.cyl(0.05, 0.05, 0.07, 12), ProcMesh.xf(Vector3(0, dc.y, z_back), Vector3(90, 0, 0))))
 	# Drive: a small motor on the frame, its belt round the rear hoop.
 	dark_p.append(ProcMesh.part(ProcMesh.cyl(0.04, 0.04, 0.1, 10), ProcMesh.xf(Vector3(0.2, dc.y - 0.2, z_back - 0.02), Vector3(90, 0, 0))))
@@ -146,10 +164,12 @@ static func build(v: RobotVisual) -> void:
 		var hz: float = (float(i) - 1.0) * (DRUM_L * 0.5 - 0.02)
 		var scl := Vector3.ONE
 		var rot := Vector3(90, 0, 0)
+		var off := Vector3.ZERO
 		if v.look == "salvage" and i == 1:
-			scl = Vector3(1.0, 0.9, 1.0)  # the dented middle hoop
-			rot = Vector3(90, 0, 8)
-		cage.append(ProcMesh.part(ProcMesh.torus(DRUM_R - 0.004, DRUM_R + 0.026, 20, 4), ProcMesh.xf(Vector3(0, 0, hz), rot, scl)))
+			scl = Vector3(1.04, 1.0, 0.8)  # the dented middle hoop: flattened on one side, skewed
+			rot = Vector3(90, 0, 16)
+			off = Vector3(0.0, -0.02, 0.025)
+		cage.append(ProcMesh.part(ProcMesh.torus(DRUM_R - 0.004, DRUM_R + 0.026, 20, 4), ProcMesh.xf(Vector3(0, 0, hz) + off, rot, scl)))
 	for k: int in 6:
 		var a: float = float(k) * TAU / 6.0
 		cage.append(ProcMesh.part(ProcMesh.box(Vector3(0.018, 0.034, DRUM_L - 0.03)), Transform3D(Basis(Vector3.BACK, a), Vector3(cos(a), sin(a), 0) * (DRUM_R + 0.004))))
@@ -183,36 +203,34 @@ static func build(v: RobotVisual) -> void:
 		t.visible = false
 		trickles.append(t)
 
-	# --- Head with a visor, two eyes and a sun brim, on a short neck at the front.
-	var head_pos := Vector3(0, 0.71, -0.46) + up
-	shell_p.append(_rodp(Vector3(0, 0.52, -0.4) + up, head_pos + Vector3(0, -0.02, 0.05), 0.034, 10))
-	v._head = v._node(v._body, head_pos)
-	v._mi(v._head, v._rbox(Vector3(0.27, 0.14, 0.18), 0.05, 2), shell, Vector3.ZERO)
-	v._mi(v._head, v._rbox(Vector3(0.22, 0.072, 0.03), 0.014, 1), visor, Vector3(0, -0.008, -0.083))
-	# Sun brim. Mk I's is a scavenged slate panel, bolted on a little askew.
+	# --- The family head, big and round, in the driver's seat over the nose, watching the lip.
+	# A pale sun brim rides over the visor (Mk I's is a scavenged slate panel, bolted on askew).
+	var hw: float = HEAD_W
+	var head_pos := Vector3(0, 0.79, -0.41) + up
+	dark_p.append(_rodp(Vector3(0, 0.5, -0.38) + up, head_pos + Vector3(0, -0.1, 0.02), 0.045, 10))
 	var mk1: bool = v.look == "salvage"
-	v._mi(v._head, v._rbox(Vector3(0.33, 0.016, 0.14), 0.007, 1), accent if mk1 else shell, Vector3(0, 0.077, -0.055), Vector3(-9, 0, 4.0 if mk1 else 0.0))
-	v._eye = v._node(v._head, Vector3(0, -0.008, -0.1))
-	v._eye_mat = v._glow(eye_col, 3.0)
-	var eyes: Array = []
-	for ex: float in [-0.05, 0.05]:
-		eyes.append(ProcMesh.part(ProcMesh.cyl(0.019, 0.019, 0.008, 12), ProcMesh.xf(Vector3(ex, 0, 0), Vector3(90, 0, 0))))
-	v._mi(v._eye, ProcMesh.merge(eyes), v._eye_mat, Vector3.ZERO)
+	var head: Node3D = PlanetRobots.face(v, v._body, head_pos, hw, body, dark, EYE, {"squash": 0.78, "tip": pale, "energy": 0.85})
+	var brim_mat: Material = v._worn(SLATE.darkened(0.12), 0.8, 0.25, 0.45, 0.3) if mk1 else pale
+	v._mi(head, v._rbox(Vector3(hw * 0.86, 0.018, hw * 0.34), 0.008, 1), brim_mat, Vector3(0, hw * 0.3, -hw * 0.36), Vector3(-12, 0, 4.0 if mk1 else 0.0))
+	if mk1:
+		# Two bolt heads holding the scavenged brim on.
+		for bx: float in [-0.13, 0.13]:
+			steel_p.append(ProcMesh.part(ProcMesh.cyl(0.01, 0.01, 0.008, 6), ProcMesh.xf(head_pos + Vector3(bx, hw * 0.3 + 0.012 + bx * 0.07, -hw * 0.28))))
 
-	# --- Light strip (Mk III / IV): a thin warm line along the nose sides.
+	# --- Light strip (Mk III / IV): a thin periwinkle line along the hood's pale band.
 	if v.look in ["modern", "hover"]:
 		var strip: Array = []
 		for sx6: float in [-1.0, 1.0]:
-			strip.append(ProcMesh.part(ProcMesh.box(Vector3(0.006, 0.012, 0.4)), Transform3D(lean, Vector3(sx6 * 0.221, 0.45, -0.31) + up)))
-		v._mi(v._body, ProcMesh.merge(strip), v._glow(Color(1.0, 0.8, 0.52), 2.2), Vector3.ZERO)
+			strip.append(ProcMesh.part(ProcMesh.box(Vector3(0.006, 0.01, 0.42)), Transform3D(lean, Vector3(sx6 * 0.229, 0.44, -0.3) + up)))
+		v._mi(v._body, ProcMesh.merge(strip), v._glow(EYE, 1.6), Vector3.ZERO)
 	if v.look in ["salvage", "restored"]:
-		v._stencil(v._body, "SFT-%d" % (1 if v.look == "salvage" else 2), Vector3(0.222, 0.42, -0.31) + up, Vector3(0, 90, 0), 26, Color(0.22, 0.24, 0.27, 0.8))
+		v._stencil(v._body, "SFT-%d" % (1 if v.look == "salvage" else 2), Vector3(0.229, 0.37, -0.3) + up, Vector3(0, 90, 0), 26, Color(0.22, 0.24, 0.28, 0.85))
 
-	v._mi(v._body, ProcMesh.merge(shell_p), shell, Vector3.ZERO)
-	v._mi(v._body, ProcMesh.merge(accent_p), accent, Vector3.ZERO)
+	v._mi(v._body, ProcMesh.merge(body_p), body, Vector3.ZERO)
+	v._mi(v._body, ProcMesh.merge(pale_p), pale, Vector3.ZERO)
 	v._mi(v._body, ProcMesh.merge(dark_p), dark, Vector3.ZERO)
 	v._mi(v._body, ProcMesh.merge(steel_p), steel, Vector3.ZERO)
-	v._mi(v._body, ProcMesh.merge(lip_p), dark if v.look in ["salvage", "restored"] else v._gloss(Color(0.3, 0.305, 0.31), 0.35, 0.6, 0.2), Vector3.ZERO)
+	v._mi(v._body, ProcMesh.merge(lip_p), blade, Vector3.ZERO)
 
 	v.emitter_point = Vector3(0, 0.12, -0.76) + up
 	v.nozzle_point = v.emitter_point

@@ -19,8 +19,11 @@ job; the Haul Bug still carries bales everywhere.
 | Anvil, rust foundry | Heavy scrap too big to bale | **Scrap Cutter** | clean | Heavy tracks and a jointed arm with a round saw. It cuts big scrap down to bale size, sending up a small spray of sparks. |
 | Any planet you leave | Nobody left to run the base | **Keeper** | stays | Tall and narrow, with a lamp and a small dish on a mast. It stays at the base pad and sends the base's take home. |
 
-All five are in the robot family: a pale shell, one accent colour per type, dark mechanics, a visor with two
-eyes, and a glow at the ground. Each type has four looks by tier, like the Verdance crew (Mk I salvage,
+All five follow Lucas's robot sheet of 8 Dec (`/mnt/project-files/style/vibe_robots.png`; the vibe, not the
+designs): a chunky round head with a big dark visor and two glowing crescent eyes (`PlanetRobots.face`, one
+face for the whole crew), the body painted mostly in the role colour with matching eye glow, weathered paint,
+dark mechanics. Role colours: Frost Plow brick red / ember eyes, Sand Sifter slate blue / soft blue eyes,
+Dredger sea green / mint eyes, Scrap Cutter amber / amber eyes, Keeper sage / lamp-gold eyes. Each type has four looks by tier, like the Verdance crew (Mk I salvage,
 Mk II restored, Mk III modern, Mk IV hover). Bodies are procedural, one script each in `robots/kinds/`
 (contract in `robots/kinds/planet_robots.gd`).
 
@@ -31,18 +34,28 @@ Mk II restored, Mk III modern, Mk IV hover). Bodies are procedural, one script e
   already in the fleet. `Fleet.build_block_reason` says "Built on Rime".
 - Movement profiles are in `robots/sphere/sphere_robot_kinds.gd`: the heavy tracked machines turn slowly
   and follow the ground, and the Dredger floats.
-- Prices are in cubes for now. When per-planet currencies land, each planet robot's `cost` is paid in its
-  planet's currency (one line per type in `data/robots.json`).
-- The Keeper is not a workbench type. Progression posts one at each base of a planet the player leaves
-  (`RobotVisual.build("keeper", look)`), and the away-work runs while it stands there. When you come back,
-  you find it where you left it, lamp on, next to a cleaner base.
+- Prices are in "cubes". Each planet is its own save, so cubes are already that planet's own money; the
+  progression work only renames and restyles it per planet (Verdance Cubes, Ochre Glass, Tidewell Salt,
+  Rime Ice, Anvil Ingots). No per-type currency field is needed.
+- The Keeper is not a workbench type. Progression posts one at each woken base of a planet the player has
+  left: `KeeperPost.place(parent, global_pos, planet_up, facing, look)` (robots/kinds/keeper_post.gd).
+  It stands there, looks round the base and every 11 s turns its dish to the sky and sends. The away-work
+  numbers stay progression's. When you come back you find it where you left it, lamp on, next to a
+  cleaner base.
 
 ## Looks loop
 
 ```
 xvfb-run -a -s "-screen 0 960x540x24" godot --path . --rendering-driver opengl3 --resolution 960x540 \
   res://tools/planet_robot_lineup.tscn -- --types=frost_plow --looks=salvage,restored,modern,hover \
-  --out=/abs/prefix [--frames=60 --working --speed=1.2]
+  --out=/abs/prefix [--frames=60 --working --speed=1.2] [--warm] [--no-scale] [--group --spacing=2.1]
 ```
+`--group` with all five types and `--looks=restored --warm` gives the crew side by side.
+
+## Open
+- The bodies have no single-mesh far view like the Blender workers (5-7k triangles each, all distances).
+- Wear lives in vertex colours; primitive meshes need their own (the Keeper bakes it).
+- RobotVisual's generic animate() swings `_arm` fast and pulses every `_glow` material, so bodies with slow
+  arms or their own lights keep those out of `_arm` and use their own materials.
 
 This takes about 20 s for stills on software GL. The output proves nothing about a real Mac GPU.

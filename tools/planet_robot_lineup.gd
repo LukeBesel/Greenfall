@@ -57,6 +57,13 @@ func _ready() -> void:
 	sun.rotation_degrees = Vector3(-42, -140, 0)
 	sun.light_energy = 1.7
 	sun.light_color = Color(1.0, 0.93, 0.84)
+	if DevHooks.has("warm"):  # golden hour: low warm key from the side, cooler fill
+		sun.rotation_degrees = Vector3(-20, -115, 0)
+		sun.light_energy = 2.0
+		sun.light_color = Color(1.0, 0.74, 0.48)
+		env.background_color = Color(0.86, 0.64, 0.46)
+		env.fog_light_color = Color(0.86, 0.64, 0.46)
+		env.ambient_light_color = Color(0.5, 0.52, 0.6)
 	sun.shadow_enabled = true
 	add_child(sun)
 	var ground := MeshInstance3D.new()
@@ -88,9 +95,10 @@ func _ready() -> void:
 				_focus = holder.position
 				first = false
 			_shots.append(["%s_%s" % [t, lk], holder.position, v])
-			x -= 2.4
-	# A Scoopie for scale.
+			x -= DevHooks.get_f("spacing", 2.4)
+	# A Scoopie for scale (--no-scale leaves it out, for clips of one robot).
 	var sc_holder := Node3D.new()
+	sc_holder.visible = not DevHooks.has("no-scale")
 	sc_holder.position = Vector3(2.2, 0, 0)
 	sc_holder.rotation_degrees.y = -25.0
 	add_child(sc_holder)
@@ -101,8 +109,11 @@ func _ready() -> void:
 	_cam.fov = 40.0
 	add_child(_cam)
 	_cam.current = true
-	var mid: float = (x + 2.4 + 2.2) * 0.5
+	var mid: float = (x + DevHooks.get_f("spacing", 2.4) + 2.2) * 0.5
 	_look(Vector3(mid + 0.4, 3.2, -absf(x) * 0.55 - 6.0), Vector3(mid, 0.4, 0))
+	if DevHooks.has("group"):  # a low, close group shot (the crew side by side)
+		_cam.fov = 34.0
+		_look(Vector3(mid, 1.35, -(absf(x) + 2.2) * 0.86), Vector3(mid, 0.62, 0))
 
 
 func _look(from: Vector3, at: Vector3) -> void:
@@ -142,7 +153,7 @@ func _process(_delta: float) -> void:
 				return
 			var a: float = -0.9 + TAU * 0.55 * float(_frame) / maxf(1.0, float(_frames))
 			var h0: float = _height(_visuals[0]) if not _visuals.is_empty() else 0.9
-			var r: float = (3.0 if DevHooks.has("close") else 4.2) * clampf(h0 / 1.0, 1.0, 1.9)
+			var r: float = (3.0 if DevHooks.has("close") else 4.2) * clampf(h0 / 1.0, 1.0, 1.35)
 			_look(_focus + Vector3(sin(a) * r, 0.9 + h0 * 0.6, -cos(a) * r), _focus + Vector3(0, h0 * 0.48, 0))
 			if _wait > 2:
 				_save("f%03d" % _frame)

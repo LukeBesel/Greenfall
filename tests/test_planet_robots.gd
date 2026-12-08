@@ -186,3 +186,45 @@ func test_rebuild_to_a_verdance_type_drops_the_body_script() -> void:
 	remove_child(v)
 	v.free()
 	await wait_process_frames(1)  # the Frost Plow's nodes were queue_freed by the rebuild
+
+
+## Budget: a later planet's robot costs well under a Verdance worker's near budget
+## (tests/test_worker_visual.gd: under 15000 triangles and 50 draws).
+func test_every_planet_body_stays_in_budget() -> void:
+	for t: String in _planet_types() + [PlanetRobots.KEEPER]:
+		for look: String in LOOKS:
+			var v := RobotVisual.new()
+			add_child(v)
+			v.build(t, look)
+			var tris: int = 0
+			var meshes: int = 0
+			for n: Node in v.find_children("*", "MeshInstance3D", true, false):
+				var mi: MeshInstance3D = n
+				if mi.mesh == null:
+					continue
+				meshes += 1
+				for s: int in mi.mesh.get_surface_count():
+					var a: Array = mi.mesh.surface_get_arrays(s)
+					var idx: PackedInt32Array = a[Mesh.ARRAY_INDEX] if a[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
+					tris += (idx.size() if idx.size() > 0 else (a[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()) / 3
+			gut.p("[budget] %s %s: %d triangles, %d meshes" % [t, look, tris, meshes])
+			assert_lt(tris, 9000, "%s/%s under 9000 triangles" % [t, look])
+			assert_lt(meshes, 50, "%s/%s under 50 meshes" % [t, look])
+			remove_child(v)
+			v.free()
+
+
+func test_keeper_post_stands_on_the_planet_normal_and_animates() -> void:
+	var root := Node3D.new()
+	add_child(root)
+	var up := Vector3(0.3, 0.9, -0.2).normalized()
+	var k: KeeperPost = KeeperPost.place(root, up * 300.0, up, Vector3(1, 0, 0), "restored")
+	assert_not_null(k.visual, "a Keeper visual")
+	assert_true(k.visual._kind != null, "built from the keeper body script")
+	assert_almost_eq(k.global_transform.basis.y.normalized().dot(up), 1.0, 0.001, "stands on the normal")
+	assert_almost_eq(k.global_transform.basis.z.dot(up), 0.0, 0.001, "faces along the ground")
+	for i: int in 40:
+		k._process(0.1)
+	assert_true(k.visual._body.transform.is_finite(), "animates without blowing up")
+	remove_child(root)
+	root.free()

@@ -1,35 +1,41 @@
 extends RefCounted
 ## The Keeper: the robot that stays behind at a base on a planet the player has left. It keeps the
-## crew running and sends the base's take home. Built like a small lighthouse keeper: a tall, slim,
-## slightly tapered column on a three-wheel base, a visor head with two eyes, and behind it a mast
-## with a dish that tracks the sky and a warm lamp under glass on top.
-##   salvage  (Mk I)  faded, a patch plate over the service bay, cracked and taped lamp glass.
+## crew running and sends the base's take home. A patient little lighthouse keeper: a slim, slightly
+## tapered sage column on a three-wheel base with a cream stripe, a big round head with a dark visor
+## and two warm lamp-gold eyes, and behind the head a mast with a dish that tracks the sky and a warm
+## lamp under glass on top.
+##   salvage  (Mk I)  faded sage, a patch plate over the service bay, cracked and taped lamp glass.
 ##   restored (Mk II) repainted, service panel back on, serial stencil.
-##   modern   (Mk III) clean lacquer, a thin light line in the sage band.
+##   modern   (Mk III) clean lacquer, a thin lamp-gold line on the cream stripe.
 ##   hover    (Mk IV) one soft warm pod instead of the wheels.
 ## Signature motion: the dish slews to a patch of sky, settles and holds as if sending (a faint
 ## pulse at its feed while working), the lamp breathes slowly, the head looks round the base now
 ## and then. Faces -Z, ground at y = 0, about 0.5 m wide and 1.6 m to the top of the lantern.
 
-const SHELL := {"salvage": Color(0.74, 0.715, 0.65), "restored": Color(0.86, 0.845, 0.79),
-	"modern": Color(0.92, 0.91, 0.88), "hover": Color(0.95, 0.945, 0.925)}
-const SAGE := {"salvage": Color(0.5, 0.57, 0.48), "restored": Color(0.42, 0.58, 0.4),
-	"modern": Color(0.42, 0.58, 0.4), "hover": Color(0.45, 0.61, 0.43)}
-const EYE := {"salvage": Color(1.0, 0.55, 0.12), "restored": Color(1.0, 0.72, 0.25),
-	"modern": Color(0.62, 1.0, 0.58), "hover": Color(1.0, 0.8, 0.5)}
+## Role colour: soft sage, two-tone with warm cream panels.
+const SAGE := {"salvage": Color(0.47, 0.54, 0.43), "restored": Color(0.42, 0.58, 0.4),
+	"modern": Color(0.41, 0.58, 0.4), "hover": Color(0.44, 0.61, 0.43)}
+const CREAM := {"salvage": Color(0.78, 0.74, 0.63), "restored": Color(0.88, 0.85, 0.75),
+	"modern": Color(0.92, 0.89, 0.82), "hover": Color(0.94, 0.92, 0.86)}
+## Eyes and ear rings glow lamp gold, like the lantern.
+const EYE := {"salvage": Color(1.0, 0.7, 0.3), "restored": Color(1.0, 0.76, 0.38),
+	"modern": Color(1.0, 0.78, 0.4), "hover": Color(1.0, 0.78, 0.4)}
 const LAMP := Color(1.0, 0.7, 0.36)
-const LINE := Color(0.62, 1.0, 0.58)
+const LINE := Color(1.0, 0.8, 0.45)
 
 ## Column: a slightly tapered tower from the base to the shoulder dome.
 const COL_Y0: float = 0.2
-const COL_Y1: float = 1.0
-const COL_R0: float = 0.195
-const COL_R1: float = 0.148
-## Mast behind the head (x, z) and its heights.
-const MAST_Z: float = 0.225
-const DISH_AT := Vector3(0.19, 1.43, 0.225)
-const LANTERN_Y: float = 1.47
-const NECK_Y: float = 1.19
+const COL_Y1: float = 0.86
+const COL_R0: float = 0.2
+const COL_R1: float = 0.155
+## The big head (width) and its centre height; it turns on a neck node at the same height.
+const HEAD_W: float = 0.5
+const HEAD_Y: float = 1.18
+## Mast behind the head, clear of it when it turns (x, z) and its heights.
+const MAST_X: float = 0.06
+const MAST_Z: float = 0.31
+const DISH_AT := Vector3(0.3, 1.3, 0.31)
+const LANTERN_Y: float = 1.45
 
 const DISH_CYCLE: float = 9.0
 const LOOK_CYCLE: float = 14.0
@@ -40,12 +46,23 @@ static func _col_r(y: float) -> float:
 	return lerpf(COL_R0, COL_R1, clampf((y - COL_Y0) / (COL_Y1 - COL_Y0), 0.0, 1.0))
 
 
+## Several static parts with one material as one mesh: [[mesh, pos, rot_deg], ...].
+static func _merged(parts: Array) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for p: Array in parts:
+		var rot: Vector3 = p[2] if p.size() > 2 else Vector3.ZERO
+		var xf := Transform3D(Basis.from_euler(rot * (PI / 180.0)), p[1])
+		st.append_from(p[0], 0, xf)
+	return st.commit()
+
+
 static func build(v: RobotVisual) -> void:
 	var lk: Dictionary = RobotVisual.WORKER_LOOKS[v.look]
 	var salv: bool = v.look == "salvage"
 	var lit: bool = v.look in ["modern", "hover"]
-	var shell: Material = v._hero(SHELL[v.look], 3.0, lk, 0.0, 0.36)
 	var sage: Material = v._hero(SAGE[v.look], 11.0, lk, 0.0, 0.38, -0.02)
+	var cream: Material = v._hero(CREAM[v.look], 3.0, lk, 0.0, 0.36)
 	var trim: ShaderMaterial = v._hero(Color(0.16, 0.17, 0.19), 7.0, lk, 0.35, 0.42, 0.05)
 	var dark: ShaderMaterial = v._hero(Color(0.1, 0.105, 0.115), 5.0, lk, 0.85, 0.3, 0.1)
 	for dm: ShaderMaterial in [trim, dark]:
@@ -53,10 +70,13 @@ static func build(v: RobotVisual) -> void:
 		dm.set_shader_parameter("rust_amount", float(lk["rust"]) * 0.4)
 		dm.set_shader_parameter("paint_coverage", clampf(float(lk["cover"]) + 0.14, 0.0, 0.98))
 		dm.set_shader_parameter("dust", float(lk["dust"]) * 0.6)
-	# Repainted and newer Keepers keep their shells cleaner than the field crew's.
-	if not salv:
+	# Mk I is chipped and dusty more than rusted; repainted and newer Keepers stay cleaner.
+	if salv:
+		for pm: ShaderMaterial in [cream as ShaderMaterial, sage as ShaderMaterial]:
+			pm.set_shader_parameter("rust_amount", float(lk["rust"]) * 0.45)
+	else:
 		var sp: float = {"restored": 0.35, "modern": 0.2, "hover": 0.15}[v.look]
-		for pm: ShaderMaterial in [shell as ShaderMaterial, sage as ShaderMaterial]:
+		for pm: ShaderMaterial in [cream as ShaderMaterial, sage as ShaderMaterial]:
 			pm.set_shader_parameter("specks", sp)
 	var glass_dark: StandardMaterial3D = Mats.glass(Color(0.015, 0.02, 0.028, 1.0), 0.07)
 	glass_dark.clearcoat_enabled = true
@@ -67,22 +87,26 @@ static func build(v: RobotVisual) -> void:
 
 	# --- Base: three small wheels in forks under a round dark plinth (Mk IV: one soft pod).
 	if v.hover:
-		# One soft pod under a closed foot: a pale lozenge with a warm belt of light.
-		v._mi(b, ProcMesh.cyl(0.196, 0.13, 0.07, 20), trim, Vector3(0, 0.185, 0))
-		v._mi(b, ProcMesh.sphere(0.14, 20, 8), shell, Vector3(0, 0.07, 0), Vector3.ZERO, Vector3(1.0, 0.6, 1.0))
-		var pod_mat: StandardMaterial3D = Mats.lamp(LAMP, 1.6)
-		v._mi(b, ProcMesh.torus(0.115, 0.152, 20, 4), pod_mat, Vector3(0, 0.055, 0), Vector3.ZERO, Vector3(1.0, 0.6, 1.0))
+		# One soft pod under a closed foot: a dark lozenge with a warm belt of light.
+		v._mi(b, ProcMesh.cyl(0.2, 0.13, 0.07, 20), trim, Vector3(0, 0.185, 0))
+		v._mi(b, ProcMesh.sphere(0.14, 20, 8), dark, Vector3(0, 0.07, 0), Vector3.ZERO, Vector3(1.0, 0.6, 1.0))
+		var pod_mat: StandardMaterial3D = Mats.lamp(Color(1.0, 0.64, 0.28), 0.95)
+		v._mi(b, ProcMesh.torus(0.113, 0.157, 20, 5), pod_mat, Vector3(0, 0.045, 0), Vector3.ZERO, Vector3(1.0, 0.6, 1.0))
 		kp["pod"] = pod_mat
+		# A soft warm skirt of light under the pod.
+		var skirt := v._mi(b, ProcMesh.cyl(0.11, 0.24, 0.06, 20), v._additive(Color(1.0, 0.7, 0.35, 0.35)), Vector3(0, -0.02, 0))
+		skirt.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	else:
-		v._mi(b, ProcMesh.cyl(0.19, 0.215, 0.12, 18), dark, Vector3(0, 0.155, 0))
+		v._mi(b, ProcMesh.cyl(0.195, 0.22, 0.12, 18), dark, Vector3(0, 0.155, 0))
 		var tyre: Material = Mats.rubber()
 		var hub: Material = Mats.metal("steel") if not lit else trim
 		var wr: float = 0.068
+		var forks: Array = []
 		for i: int in 3:
 			var a: float = TAU * float(i) / 3.0
 			var p := Vector3(sin(a) * 0.23, wr, -cos(a) * 0.23)
 			# Caster fork under the plinth's rim; the wheels trail straight in the drive direction.
-			v._mi(b, v._rbox(Vector3(0.07, 0.07, 0.12), 0.02, 1), trim, Vector3(p.x, 0.135, p.z))
+			forks.append([v._rbox(Vector3(0.07, 0.07, 0.12), 0.02, 1), Vector3(p.x, 0.135, p.z)])
 			var w := v._node(b, p)
 			w.set_meta("r", wr)
 			var wm: Node3D = v._node(w, Vector3.ZERO)
@@ -90,108 +114,104 @@ static func build(v: RobotVisual) -> void:
 			v._mi(wm, ProcMesh.cyl(wr * 0.5, wr * 0.5, 0.05, 8), hub, Vector3.ZERO, Vector3(0, 0, 90))
 			v._wheels.append(wm)
 			wm.set_meta("r", wr)
+		v._mi(b, _merged(forks), trim, Vector3.ZERO)
 
-	# --- Column: pale tapered tower, one sage band, a service panel low and a display window high.
+	# --- Column: sage tapered tower, one cream lighthouse stripe, a service panel low and a display high.
 	var col_h: float = COL_Y1 - COL_Y0
-	v._mi(b, ProcMesh.cyl(COL_R1, COL_R0, col_h, 20), shell, Vector3(0, (COL_Y0 + COL_Y1) * 0.5, 0))
-	# Shoulder: a dark gallery ring like a lighthouse's, then a low dome.
+	v._mi(b, ProcMesh.cyl(COL_R1, COL_R0, col_h, 20), sage, Vector3(0, (COL_Y0 + COL_Y1) * 0.5, 0))
+	# Shoulder: a dark gallery ring like a lighthouse's, then a low cream dome under the neck.
 	v._mi(b, ProcMesh.cyl(COL_R1 + 0.018, COL_R1 + 0.022, 0.036, 20), trim, Vector3(0, COL_Y1, 0))
-	v._mi(b, ProcMesh.hemisphere(COL_R1 + 0.004, 18, 5), shell, Vector3(0, COL_Y1 + 0.018, 0), Vector3.ZERO, Vector3(1.0, 0.55, 1.0))
-	var band_y: float = 0.6
-	v._mi(b, ProcMesh.cyl(_col_r(band_y + 0.035) + 0.005, _col_r(band_y - 0.035) + 0.005, 0.07, 20), sage, Vector3(0, band_y, 0))
+	v._mi(b, ProcMesh.hemisphere(COL_R1 + 0.004, 18, 5), cream, Vector3(0, COL_Y1 + 0.018, 0), Vector3.ZERO, Vector3(1.0, 0.55, 1.0))
+	var band_y: float = 0.56
+	var band_h: float = 0.1
+	v._mi(b, ProcMesh.cyl(_col_r(band_y + band_h * 0.5) + 0.005, _col_r(band_y - band_h * 0.5) + 0.005, band_h, 20), cream, Vector3(0, band_y, 0))
 	if lit:
-		v._mi(b, ProcMesh.cyl(_col_r(band_y) + 0.007, _col_r(band_y) + 0.007, 0.008, 20), Mats.lamp(LINE, 1.3), Vector3(0, band_y, 0))
+		v._mi(b, ProcMesh.cyl(_col_r(band_y) + 0.007, _col_r(band_y) + 0.007, 0.008, 20), Mats.lamp(LINE, 1.3), Vector3(0, band_y + band_h * 0.5 - 0.004, 0))
 	# Service panel: the bay the Keeper opens to fix the crew's parts.
-	var py: float = 0.37
+	var py: float = 0.34
 	var pz: float = -_col_r(py) + 0.008
 	if salv:
 		# Mk I: the cover is gone, a plate off another machine is bolted over the bay.
 		var plate: Material = v._hero(Color(0.36, 0.44, 0.48), 23.0, lk, 0.0, 0.5, -0.1)
 		v._mi(b, v._rbox(Vector3(0.19, 0.16, 0.05), 0.01, 1), plate, Vector3(0.012, py - 0.01, pz - 0.022), Vector3(0, 0, 5))
+		var bolts: Array = []
 		for c: Vector2 in [Vector2(-0.07, 0.058), Vector2(0.09, -0.06)]:
-			v._mi(b, ProcMesh.cyl(0.01, 0.01, 0.01, 6), dark, Vector3(c.x + 0.012, py - 0.01 + c.y, pz - 0.048), Vector3(90, 0, 0))
+			bolts.append([ProcMesh.cyl(0.01, 0.01, 0.01, 6), Vector3(c.x + 0.012, py - 0.01 + c.y, pz - 0.048), Vector3(90, 0, 0)])
+		v._mi(b, _merged(bolts), dark, Vector3.ZERO)
 	else:
-		# Framed cover with a latch: the bay the Keeper opens to fix the crew's parts.
-		v._mi(b, v._rbox(Vector3(0.18, 0.155, 0.05), 0.024, 1), trim, Vector3(0, py, pz - 0.018))
-		v._mi(b, v._rbox(Vector3(0.152, 0.127, 0.05), 0.018, 2), shell, Vector3(0, py, pz - 0.024))
-		v._mi(b, v._rbox(Vector3(0.045, 0.016, 0.014), 0.006, 1), trim, Vector3(0, py + 0.038, pz - 0.05))
+		# Framed cream cover with a latch.
+		v._mi(b, _merged([[v._rbox(Vector3(0.18, 0.155, 0.05), 0.024, 1), Vector3(0, py, pz - 0.018)],
+			[v._rbox(Vector3(0.045, 0.016, 0.014), 0.006, 1), Vector3(0, py + 0.038, pz - 0.05)]]), trim, Vector3.ZERO)
+		v._mi(b, v._rbox(Vector3(0.152, 0.127, 0.05), 0.018, 2), cream, Vector3(0, py, pz - 0.024))
 	# Display window: a dark pane with the take's send meter.
-	var dy: float = 0.82
+	var dy: float = 0.74
 	var dz: float = -_col_r(dy)
-	v._mi(b, v._rbox(Vector3(0.16, 0.11, 0.05), 0.025, 1), trim, Vector3(0, dy, dz + 0.012))
-	v._mi(b, v._rbox(Vector3(0.13, 0.08, 0.01), 0.014, 1), glass_dark, Vector3(0, dy, dz - 0.012))
-	var readout: Color = (SAGE["modern"] as Color).lightened(0.4)
-	var bar := v._node(b, Vector3(-0.05, dy - 0.012, dz - 0.018))
-	v._mi(bar, ProcMesh.box(Vector3(0.1, 0.014, 0.004)), Mats.lamp(readout, 1.5 if not salv else 0.9), Vector3(0.05, 0, 0))
+	v._mi(b, v._rbox(Vector3(0.16, 0.1, 0.05), 0.025, 1), trim, Vector3(0, dy, dz + 0.012))
+	v._mi(b, v._rbox(Vector3(0.13, 0.07, 0.01), 0.014, 1), glass_dark, Vector3(0, dy, dz - 0.012))
+	var bar := v._node(b, Vector3(-0.05, dy - 0.01, dz - 0.018))
+	v._mi(bar, ProcMesh.box(Vector3(0.1, 0.014, 0.004)), Mats.lamp(LINE, 1.4 if not salv else 0.9), Vector3(0.05, 0, 0))
 	bar.scale.x = 0.4
 	kp["bar"] = bar
 	if look_has_stencil(v.look):
-		v._stencil(b, "KPR-%d" % (1 if salv else 2), Vector3(_col_r(0.68) + 0.004, 0.68, 0.0), Vector3(0, 90, 0), 30, Color(0.25, 0.27, 0.25, 0.85))
+		v._stencil(b, "KPR-%d" % (1 if salv else 2), Vector3(_col_r(0.42) + 0.004, 0.42, 0.0), Vector3(0, 90, 0), 30, Color(0.93, 0.9, 0.8, 0.8))
 
-	# --- Neck and head: a rounded head with a dark visor and two eyes. The neck turns it to look
-	# round the base; RobotVisual's own glance moves _head a little on top.
-	v._mi(b, ProcMesh.cyl(0.055, 0.07, 0.12, 12), trim, Vector3(0, NECK_Y - 0.06, 0))
-	var neck := v._node(b, Vector3(0, NECK_Y, 0))
-	v._head = v._node(neck, Vector3.ZERO)
-	var inner := v._node(v._head, Vector3.ZERO)
-	var hc := Vector3(0, 0.105, -0.02)
-	v._mi(inner, v._rbox(Vector3(0.29, 0.2, 0.22), 0.08, 3), shell, hc)
-	v._mi(inner, v._rbox(Vector3(0.235, 0.09, 0.04), 0.035, 2), glass_dark, hc + Vector3(0, -0.008, -0.098))
-	for x: float in [-0.148, 0.148]:
-		v._mi(inner, ProcMesh.cyl(0.048, 0.048, 0.02, 14), trim, hc + Vector3(x, -0.012, 0.005), Vector3(0, 0, 90))
-	v._eye = v._node(inner, hc + Vector3(0, -0.008, -0.12))
-	v._eye_mat = v._glow(EYE[v.look], 2.2 if salv else 3.0)
-	for x: float in [-0.052, 0.052]:
-		v._mi(v._eye, ProcMesh.cyl(0.023, 0.023, 0.006, 14), v._eye_mat, Vector3(x, 0, 0), Vector3(90, 0, 0))
+	# --- Neck and head: the family face, big and round on a short dark neck. The neck node turns
+	# it to look round the base; RobotVisual's own glance moves the head a little on top.
+	v._mi(b, ProcMesh.cyl(0.06, 0.078, 0.12, 12), trim, Vector3(0, COL_Y1 + 0.07, 0))
+	var neck := v._node(b, Vector3(0, HEAD_Y, 0))
+	PlanetRobots.face(v, neck, Vector3.ZERO, HEAD_W, sage, trim, EYE[v.look], {"antenna": false, "squash": 0.8, "energy": 1.05})
 	kp["neck"] = neck
-	kp["inner"] = inner
 
 	# --- Mast: clamped to the column's back, the dish on a short arm, the lantern on top.
-	v._mi(b, v._rbox(Vector3(0.07, 0.16, 0.09), 0.02, 1), trim, Vector3(0, 0.9, _col_r(0.9) + 0.03))
-	v._rod(b, Vector3(0, 0.84, MAST_Z), Vector3(0, LANTERN_Y, MAST_Z), 0.017, dark)
+	var cz: float = _col_r(0.66)
+	v._mi(b, v._rbox(Vector3(0.07, 0.12, MAST_Z - cz + 0.05), 0.02, 1), trim, Vector3(MAST_X, 0.66, (cz + MAST_Z) * 0.5))
+	v._rod(b, Vector3(MAST_X, 0.6, MAST_Z), Vector3(MAST_X, LANTERN_Y, MAST_Z), 0.019, dark)
 	if salv:
 		# Old splice on the mast: a wrap of tape.
-		v._mi(b, ProcMesh.cyl(0.021, 0.021, 0.05, 8), Mats.rubber(Color(0.2, 0.2, 0.19)), Vector3(0, 1.12, MAST_Z))
-	v._rod(b, Vector3(0, DISH_AT.y, MAST_Z), DISH_AT + Vector3(-0.02, 0, 0), 0.011, dark)
+		v._mi(b, ProcMesh.cyl(0.023, 0.023, 0.05, 8), Mats.rubber(Color(0.2, 0.2, 0.19)), Vector3(MAST_X, 1.05, MAST_Z))
+	v._rod(b, Vector3(MAST_X, DISH_AT.y, MAST_Z), DISH_AT + Vector3(-0.02, 0, 0), 0.012, dark)
 	var az := v._node(b, DISH_AT)
-	v._mi(az, ProcMesh.cyl(0.02, 0.02, 0.045, 10), trim, Vector3.ZERO)
-	var el := v._node(az, Vector3(0, 0.025, 0))
-	v._mi(el, ProcMesh.cyl(0.1, 0.024, 0.04, 16), shell, Vector3(0, 0.022, 0))
-	v._mi(el, ProcMesh.torus(0.096, 0.109, 16, 4), sage, Vector3(0, 0.042, 0))
-	v._rod(el, Vector3(0, 0.03, 0), Vector3(0, 0.1, 0), 0.006, dark, 6)
+	v._mi(az, ProcMesh.cyl(0.022, 0.022, 0.05, 10), trim, Vector3.ZERO)
+	var el := v._node(az, Vector3(0, 0.028, 0))
+	v._mi(el, ProcMesh.cyl(0.115, 0.026, 0.045, 16), cream, Vector3(0, 0.024, 0))
+	v._mi(el, ProcMesh.torus(0.11, 0.124, 16, 4), trim, Vector3(0, 0.047, 0))
+	v._rod(el, Vector3(0, 0.03, 0), Vector3(0, 0.11, 0), 0.006, dark, 6)
 	var feed: StandardMaterial3D = Mats.lamp(Color(1.0, 0.85, 0.6), 0.3)
-	v._mi(el, ProcMesh.sphere(0.012, 8, 4), feed, Vector3(0, 0.104, 0))
+	v._mi(el, ProcMesh.sphere(0.013, 8, 4), feed, Vector3(0, 0.114, 0))
 	kp["az"] = az
 	kp["el"] = el
 	kp["feed"] = feed
 	# Lantern: a warm lamp behind glass under a little cap, like a lighthouse's.
 	var ly: float = LANTERN_Y
-	v._mi(b, ProcMesh.cyl(0.056, 0.06, 0.026, 14), trim, Vector3(0, ly + 0.013, MAST_Z))
-	var lamp_e: float = 1.6 if salv else 2.3
+	var lp := Vector3(MAST_X, ly, MAST_Z)
+	v._mi(b, ProcMesh.cyl(0.064, 0.07, 0.028, 14), trim, lp + Vector3(0, 0.014, 0))
+	var lamp_e: float = 0.85 if salv else 1.2
 	var lamp: StandardMaterial3D = Mats.lamp(LAMP, lamp_e)
-	v._mi(b, ProcMesh.sphere(0.032, 10, 5), lamp, Vector3(0, ly + 0.07, MAST_Z))
+	v._mi(b, ProcMesh.sphere(0.038, 10, 5), lamp, lp + Vector3(0, 0.08, 0))
+	var bars: Array = []
 	for i: int in 3:
 		var ba: float = TAU * float(i) / 3.0 + 0.5
-		v._mi(b, ProcMesh.box(Vector3(0.008, 0.094, 0.008)), dark, Vector3(sin(ba) * 0.051, ly + 0.072, MAST_Z - cos(ba) * 0.051), Vector3(0, -rad_to_deg(ba), 0))
+		bars.append([ProcMesh.box(Vector3(0.009, 0.108, 0.009)), lp + Vector3(sin(ba) * 0.059, 0.082, -cos(ba) * 0.059), Vector3(0, -rad_to_deg(ba), 0)])
+	v._mi(b, _merged(bars), dark, Vector3.ZERO)
 	var gl := StandardMaterial3D.new()
 	gl.albedo_color = Color(1.0, 0.93, 0.82, 0.42 if salv else 0.28)
 	gl.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	gl.roughness = 0.35 if salv else 0.08
 	gl.clearcoat_enabled = true
 	gl.clearcoat = 0.8
-	var glass := v._mi(b, ProcMesh.cyl(0.05, 0.05, 0.09, 14), gl, Vector3(0, ly + 0.071, MAST_Z))
+	var glass := v._mi(b, ProcMesh.cyl(0.058, 0.058, 0.104, 14), gl, lp + Vector3(0, 0.082, 0))
 	glass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	v._mi(b, ProcMesh.cyl(0.018, 0.066, 0.042, 14), shell if not salv else trim, Vector3(0, ly + 0.137, MAST_Z))
+	v._mi(b, ProcMesh.cyl(0.02, 0.076, 0.05, 14), sage if not salv else trim, lp + Vector3(0, 0.158, 0))
 	if salv:
 		# Cracked pane, taped.
-		v._mi(b, ProcMesh.box(Vector3(0.003, 0.08, 0.003)), Mats.rubber(Color(0.05, 0.05, 0.05)), Vector3(0.012, ly + 0.068, MAST_Z - 0.051), Vector3(0, 0, 28))
-		v._mi(b, ProcMesh.box(Vector3(0.04, 0.02, 0.004)), v._hero(Color(0.82, 0.78, 0.66), 31.0, lk, 0.0, 0.8), Vector3(-0.02, ly + 0.085, MAST_Z - 0.048), Vector3(0, -25, -12))
+		v._mi(b, ProcMesh.box(Vector3(0.003, 0.09, 0.003)), Mats.rubber(Color(0.05, 0.05, 0.05)), lp + Vector3(0.012, 0.078, -0.059), Vector3(0, 0, 28))
+		v._mi(b, ProcMesh.box(Vector3(0.045, 0.022, 0.004)), v._hero(Color(0.82, 0.78, 0.66), 31.0, lk, 0.0, 0.8), lp + Vector3(-0.02, 0.096, -0.056), Vector3(0, -25, -12))
 	var light := OmniLight3D.new()
 	light.light_color = LAMP
 	light.light_energy = 0.4
 	light.omni_range = 0.9
 	light.shadow_enabled = false
-	light.position = Vector3(0, ly + 0.07, MAST_Z)
+	light.position = lp + Vector3(0, 0.08, 0)
 	b.add_child(light)
 	kp["lamp"] = lamp
 	kp["lamp_e"] = lamp_e
@@ -200,7 +220,7 @@ static func build(v: RobotVisual) -> void:
 	_bake_vertex_wear(b)
 
 	v.hopper_point = Vector3(0, 0.25, 0.2)
-	v.back_point = Vector3(0, 0.7, 0.22)
+	v.back_point = Vector3(0, 0.6, 0.22)
 	v.fork_point = Vector3(0, 0.14, -0.32)
 	v.emitter_point = Vector3(0, py, pz - 0.06) + b.position
 	v.nozzle_point = Vector3(0, dy, dz - 0.03) + b.position
@@ -285,7 +305,7 @@ static func animate(v: RobotVisual, speed: float, working: bool, delta: float) -
 	lamp.emission_energy_multiplier = float(kp["lamp_e"]) * breath
 	(kp["light"] as OmniLight3D).light_energy = 0.4 * breath
 	if kp.has("pod"):
-		(kp["pod"] as StandardMaterial3D).emission_energy_multiplier = 1.6 * (0.8 + 0.2 * breath)
+		(kp["pod"] as StandardMaterial3D).emission_energy_multiplier = 0.95 * (0.8 + 0.2 * breath)
 	# Head: now and then a slow look round the base, held, then back; faces ahead when moving.
 	var m: float = floorf((t + 3.0) / LOOK_CYCLE)
 	var q: float = t + 3.0 - m * LOOK_CYCLE
@@ -293,11 +313,13 @@ static func animate(v: RobotVisual, speed: float, working: bool, delta: float) -
 	var amt: float = side * lerpf(0.6, 1.05, _h(m + 5.0, v._seed))
 	amt *= clampf(1.0 - speed, 0.0, 1.0) * (0.4 if working else 1.0)
 	var turn: float = smoothstep(8.0, 10.2, q) * (1.0 - smoothstep(12.0, 13.8, q)) * amt
+	var look_s: float = lerpf(float(kp.get("look", 0.0)), turn, k)
+	kp["look"] = look_s
+	# Soften RobotVisual's constant glance on the head: the neck takes back 70% of it.
 	var neck: Node3D = kp["neck"]
-	neck.rotation.y = lerpf(neck.rotation.y, turn, k)
-	# Soften RobotVisual's constant glance: keep a little of it as life.
-	if v._head:
-		(kp["inner"] as Node3D).rotation.y = -0.7 * v._head.rotation.y
+	neck.rotation.y = look_s - (0.7 * v._head.rotation.y if v._head else 0.0)
+	# A small patient tilt of the head into the look.
+	neck.rotation.z = -0.12 * look_s
 	# A tall body leans a touch into the drive.
 	if not v.hover:
 		b.rotation.x = lerpf(b.rotation.x, -clampf(speed * 0.025, 0.0, 0.04), clampf(delta * 2.0, 0.0, 1.0))

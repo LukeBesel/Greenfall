@@ -97,8 +97,8 @@ static func face(v: RobotVisual, parent: Node3D, at: Vector3, w: float, shell: M
 	var sph := SphereMesh.new()
 	sph.radius = 0.5
 	sph.height = 1.0
-	sph.radial_segments = 28
-	sph.rings = 14
+	sph.radial_segments = 22
+	sph.rings = 11
 	v._mi(head, sph, shell, Vector3.ZERO, Vector3.ZERO, Vector3(w, w * squash, w * 0.86))
 	# The visor: dark glass bulging out of the front.
 	var vis_mat: StandardMaterial3D = Mats.glass(Color(0.012, 0.016, 0.022, 1.0), 0.06)
@@ -158,8 +158,8 @@ static func _arc(r: float, t: float, deg: float) -> ArrayMesh:
 		return _arc_cache[key]
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var n: int = maxi(6, int(deg / 12.0))
-	var m: int = 8
+	var n: int = maxi(6, int(deg / 17.0))
+	var m: int = 6
 	var closed: bool = deg >= 359.0
 	var verts: Array[Vector3] = []
 	var norms: Array[Vector3] = []
