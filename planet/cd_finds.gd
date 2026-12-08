@@ -37,6 +37,7 @@ var _t: float = 0.0
 var _spin: float = 0.0
 var _first_t: float = 0.0
 var _first_done: bool = false
+var _looked: bool = false
 var _first_show: float = 0.0  # 0..1: the first CD's shaft (0 during the opening checklist)
 
 
@@ -389,6 +390,9 @@ func _process(delta: float) -> void:
 		if world.get("depot") is Node3D and not (ld != null and ld.has_method("busy") and bool(ld.call("busy"))):
 			_first_done = true
 			_place_first()
+	if not _looked and DevHooks.has("cd-look") and first_spot() != Vector3.INF:
+		_looked = true
+		_dev_look(DevHooks.get_f("cd-look", 9.0))
 	var d: Node = Tunes.director()
 	if d and d.get("listener") == null:
 		d.set("listener", patch)
@@ -476,6 +480,27 @@ static func build_first_cd() -> Node3D:
 	return root
 
 
+## Dev: --cd-look[=M] (a rendered orbit run): once the first CD is out, stands Lumi M metres from
+## it on the bin's side, facing it, for frames of how it reads from the yard.
+func _dev_look(m: float) -> void:
+	var so: Object = world.get("orbit") as Object
+	var p: Patch = world.get("patch") as Patch
+	var dep: Node3D = world.get("depot") as Node3D
+	if so == null or p == null or dep == null:
+		return
+	var at: Vector3 = first_spot()
+	var up: Vector3 = at.normalized()
+	var away: Vector3 = dep.global_position - at
+	away = (away - up * away.dot(up)).normalized()
+	var stand: Vector3 = so.globe.terrain.ground((at + away * m).normalized())
+	var fwd: Vector3 = at - stand
+	fwd = (fwd - up * fwd.dot(up)).normalized()
+	p.place_on_sphere(stand, fwd)
+	if so.get("cam") != null and so.cam.has_method("reset_frame"):
+		so.cam.call("reset_frame", fwd)
+	print("[tunes] --cd-look: Lumi %.1f m from the first CD" % stand.distance_to(at))
+
+
 ## One guide at a time. During the opening checklist ("Fix the workbench", scoop, the bin...) the
 ## amber beam is the only thing that says "go here": the first CD stands a few metres from the
 ## workbench, and its 9 m gold ray was brighter than the beam by day and read as the next step.
@@ -510,15 +535,16 @@ static func _ray_shader() -> Shader:
 	if _ray == null:
 		_ray = Shader.new()
 		_ray.code = """shader_type spatial;
-render_mode unshaded, blend_mix, cull_disabled, depth_draw_never, shadows_disabled;
+render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled;
 uniform float show = 0.0;  // 0 while the opening checklist runs, then fades in
 void fragment() {
 	float side = 1.0 - abs(UV.x - 0.5) * 2.0;
 	float up = UV.y;  // 1 at the foot
 	// Pale, cool light, as off a disc: amber is the guide beam's colour (the one next step) and
 	// nothing else in the world wears it.
-	ALBEDO = vec3(0.84, 0.92, 1.0);
-	ALPHA = 0.34 * show * smoothstep(0.0, 0.7, side) * up * up * smoothstep(2.0, 6.0, length(VERTEX));  // fades out near the camera: never a white screen
+	ALBEDO = vec3(0.8, 0.93, 1.0);
+	float core = smoothstep(0.0, 0.7, side) * 0.55 + smoothstep(0.55, 1.0, side) * 0.45;  // a brighter middle
+	ALPHA = 0.62 * show * core * up * smoothstep(2.0, 6.0, length(VERTEX));  // fades out near the camera: never a white screen
 }
 """
 	return _ray
