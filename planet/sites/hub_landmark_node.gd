@@ -16,6 +16,12 @@ var _spin: MeshInstance3D
 var _gondolas: Array[MultiMeshInstance3D] = []
 var _lights: Array[OmniLight3D] = []
 var _angle: float = 0.0
+## The wake: when a hub is restored in play (not when a save loads), the landmark comes back to
+## life over WAKE_S seconds instead of switching on at once: its work lamps come up one after
+## another and the turning part spins up from rest. Calm and physical; nothing pops.
+const WAKE_S: float = 2.6
+var _wake_t: float = -1.0
+var _light_e: Array[float] = []
 
 
 func _ready() -> void:
@@ -33,6 +39,7 @@ func set_level(level: int) -> void:
 func set_state(st: String) -> void:
 	if st == state and data != null:
 		return
+	var waking: bool = state == "broken" and st != "broken" and data != null and is_inside_tree()
 	state = st
 	powered = st != "broken"
 	data = HubLandmarks.data_for(kind, st, seed_i, planet)
@@ -88,8 +95,31 @@ func set_state(st: String) -> void:
 		for s: int in data.gondola_meshes[k].get_surface_count():  # a MultiMesh draws the mesh's own materials
 			data.gondola_meshes[k].surface_set_material(s, KitMat.for_key(data.gondola_meshes[k].surface_get_name(s), st, powered))
 		_gondolas.append(g)
+	_light_e.clear()
+	for o: OmniLight3D in _lights:
+		_light_e.append(o.light_energy)
+	_wake_t = 0.0 if waking else -1.0
+	_wake_pose()
 	_pose()
-	set_process(_turning())
+	set_process(_turning() or waking)
+
+
+func waking() -> bool:
+	return _wake_t >= 0.0
+
+
+## 0 at rest .. 1 awake; the lamps follow it one after another, the turning part spins up with it.
+func _wake_k() -> float:
+	return 1.0 if _wake_t < 0.0 else smoothstep(0.0, WAKE_S, _wake_t)
+
+
+func _wake_pose() -> void:
+	var n: int = _lights.size()
+	for i: int in n:
+		var lag: float = 0.45 * float(i) / maxf(1.0, float(n - 1))
+		var k: float = 1.0 if _wake_t < 0.0 else smoothstep(lag * WAKE_S, (lag + 0.55) * WAKE_S, _wake_t)
+		_lights[i].light_energy = _light_e[i] * k
+		_lights[i].visible = k > 0.0
 
 
 ## Puts the turning part and the gondolas at the current angle (gondolas hang level).
@@ -108,5 +138,13 @@ func _pose() -> void:
 
 
 func _process(delta: float) -> void:
-	_angle = fposmod(_angle + data.spin_speed * delta, TAU)
-	_pose()
+	if _wake_t >= 0.0:
+		_wake_t += delta
+		if _wake_t >= WAKE_S:
+			_wake_t = -1.0
+		_wake_pose()
+		if _wake_t < 0.0 and not _turning():
+			set_process(false)
+	if _turning():
+		_angle = fposmod(_angle + data.spin_speed * _wake_k() * delta, TAU)
+		_pose()
