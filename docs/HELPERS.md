@@ -30,6 +30,12 @@ What that means for the work:
 - **No bugs:** a fault found in play is fixed at its cause with a check that fails before the fix. Nothing is "known flaky".
 - **Easy guidance:** at every moment a new player knows the one next thing to do and where; one card, one beam, no bursts.
 
+## Words (track G10's glossary: one name per thing in everything the player reads)
+trash (never junk) · base (never station or hub) · rocket (never shuttle) · signal tower (never relay) · workbench (never bench) ·
+robot (never bot or helper, except the name Bot Bay) · map (never globe or survey) · "pick up" as the verb, "scoop" only as the
+tool's name · upgrades: Bale Pressure, Auto Bale, Scoop Reach. WREN is a tired, kind ship's mind: short, plain, never repeats the
+card. Code names and file names stay as they are; only player text changes.
+
 ## Rules for every track
 - Work only on your own branch (named in your prompt). Push only to it. Never push to `claude/kind-wright-rhxixd`, never force-push,
   never touch another track's branch. Open no pull request unless your prompt says so (if your session's own rules make you open a
