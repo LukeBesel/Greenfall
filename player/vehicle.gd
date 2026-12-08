@@ -128,10 +128,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if mounted:
 		dismount()
-		get_viewport().set_input_as_handled()
 	elif owned_tier() > 0 and global_position.distance_to(lumi.global_position) < REACH:
 		mount()
-		get_viewport().set_input_as_handled()
+	else:
+		return
+	get_viewport().set_input_as_handled()
+	if lumi.input is PlayerInput:  # Lumi reads E (and A, the hop) from the device: the same press picked up a bale
+		(lumi.input as PlayerInput).swallow()
 
 
 ## Prompt for the HUD when Lumi is near the parked sled ("" otherwise).
