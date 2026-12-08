@@ -1,0 +1,6 @@
+{
+  "_doc": "[sky] Tidewell's sky on the globe (SkyDirector._load_planet_sky). shader: sky uniforms (a key_clean value is the healed planet's, eased by clarity). light: tints for the sun, fill, fog and moon. weather: cloud_min/max(_clean), storm_chance, storm_amount.",
+  "shader": {},
+  "light": {},
+  "weather": {}
+}

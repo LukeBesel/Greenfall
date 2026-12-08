@@ -1,0 +1,80 @@
+extends GutTest
+## [sky] The sky clears as the whole planet heals: SkyDirector.clarity follows the cleaned share
+## (quick at first, full at 60%), reaches the sky shader, and thins the far haze; a loaded save
+## starts with its own sky instead of fading in from dusty. The golden hour has an amber key.
+
+var _flags: Dictionary
+var _sd: SkyDirector
+var _pos := Vector3(0, 0, 1840)
+var _share: float = 0.0
+
+
+func before_each() -> void:
+	_flags = GameState.flags.duplicate(true)
+	GameState.flags = {}
+	_sd = SkyDirector.new()
+	add_child_autofree(_sd)
+
+
+func after_each() -> void:
+	GameState.flags = _flags
+
+
+func _setup(t: float) -> void:
+	var env := Environment.new()
+	var sun := DirectionalLight3D.new()
+	add_child_autofree(sun)
+	var mat := ShaderMaterial.new()
+	mat.shader = preload("res://planet/orbit/orbit_sky.gdshader")
+	_sd.player_fn = func() -> Vector3: return _pos
+	_sd.clean_fn = func() -> float: return _share
+	_sd.weather_frozen = true
+	_sd.frozen = true
+	_sd.setup_sphere(env, sun, mat, 1840.0, t)
+
+
+func test_clarity_curve() -> void:
+	assert_almost_eq(SkyDirector.clarity_of(0.0), 0.0, 0.0001)
+	assert_almost_eq(SkyDirector.clarity_of(0.6), 1.0, 0.0001)
+	assert_almost_eq(SkyDirector.clarity_of(1.0), 1.0, 0.0001)
+	assert_gt(SkyDirector.clarity_of(0.05), 0.12, "the first hexes show in the sky")
+	var last: float = -1.0
+	for i: int in 13:
+		var c: float = SkyDirector.clarity_of(i * 0.05)
+		assert_true(c >= last, "never falls as the planet heals")
+		last = c
+
+
+func test_loaded_save_starts_clear_and_reaches_the_shader() -> void:
+	_share = 0.45
+	_setup(0.5)
+	_sd._process(0.016)  # the first sample snaps: no fade from dusty on load
+	assert_almost_eq(_sd.clarity, SkyDirector.clarity_of(0.45), 0.01)
+	assert_almost_eq(float(_sd.sky_shader.get_shader_parameter("clarity")), _sd.clarity, 0.0001)
+
+
+func test_a_healed_planet_has_clearer_air() -> void:
+	_setup(0.5)
+	_sd.haze = 0.2
+	_sd.clarity = 0.0
+	_sd._apply_sphere()
+	var fog_dirty: float = _sd.env.fog_density
+	_sd.clarity = 1.0
+	_sd._apply_sphere()
+	assert_lt(_sd.env.fog_density, fog_dirty, "far land clearer on a healed planet")
+
+
+func test_golden_hour_key_is_amber() -> void:
+	_setup(0.5)
+	# Walk the clock until the primary stands low (about 8 degrees) in the west.
+	var t: float = 0.5
+	while t < 0.8:
+		_sd.time_of_day = t
+		_sd._process(0.0)
+		var e1: float = SkyDirector.sphere_sun_dir(_sd.spin).dot(_pos.normalized())
+		if e1 < 0.14:
+			break
+		t += 0.002
+	assert_gt(_sd.sun.light_energy, 0.3, "still sunlit")
+	var c: Color = _sd.sun.light_color
+	assert_gt(c.r - c.b, 0.4, "amber, not white (%s)" % c)
