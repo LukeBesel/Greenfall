@@ -1108,6 +1108,10 @@ var _hop_state: int = 0  # 0 home, 1 flying out, 2 at the far hub, 3 flying back
 var _hop_t: float = 0.0
 var _exit_done: bool = false
 var _hop_to: int = -1
+var _walk_path: Array[Vector3] = []  # [journey] a way round, as WalkJourney finds one when the bot snags
+var _walk_best: float = INF
+var _walk_still_t: float = 0.0
+var _walk_snags: int = 0
 
 
 func _far_restored(os_: OrbitSites) -> int:
@@ -1137,7 +1141,26 @@ func _arc(p: Patch) -> bool:
 				_hop_t = _now()
 				return true
 			_set_task("walk_base")
-			_go(p, os_.sm.pad_xf(_hop_to).origin, 3.0)
+			var pad4: Vector3 = os_.sm.pad_xf(_hop_to).origin
+			var left4: float = OrbitUp.ground_dist(p.global_position, pad4)
+			if left4 < _walk_best - 0.3:
+				_walk_best = left4
+				_walk_still_t = _now()
+			elif _walk_still_t <= 0.0:
+				_walk_still_t = _now()
+			var so4: SliceOrbit = world.get("orbit") as SliceOrbit
+			if _now() - _walk_still_t > 3.0 and so4 != null:  # snagged on a fence or a building: look round for the way, as a player does
+				_walk_still_t = _now()
+				_walk_snags += 1
+				_walk_path = WalkJourney._plan_path(so4, p, pad4)
+				if _walk_snags % 5 == 0:
+					print("[arc] %.1f min  walk snag %d at %.0f m left (%s)" % [_now() / 60.0, _walk_snags, left4, "way round" if not _walk_path.is_empty() else "no way round"])
+			while not _walk_path.is_empty() and _walk_path[0].distance_to(p.global_position) < 0.8:
+				_walk_path.pop_front()
+			if not _walk_path.is_empty():
+				_go_raw(p, _walk_path[0], 0.3)
+			else:
+				_go(p, pad4, 3.0)
 			return true
 		5:  # [journey] the first rocket, built on this base's pad once it can be paid; then home by it
 			var fy5: FarYard = FarYard.of(world)
@@ -1286,6 +1309,9 @@ func _arc(p: Patch) -> bool:
 		_hop_to = ob.plan_site(int(d.get("walk_to", 2)))
 		if _hop_to > 0:
 			_hop_state = 4
+			_walk_best = INF
+			_walk_still_t = 0.0
+			_walk_path.clear()
 			_hop_t = _now()
 			_focus_hex = -1
 			_target_piece = -1

@@ -10,7 +10,7 @@ extends RefCounted
 ## New games only: OrbitPlanet.shore_v is VERSION for a fresh globe and the save's own value
 ## (0 before this) on a load, so a saved world never changes under the player.
 
-const VERSION: int = 1
+const VERSION: int = 2  # 2: the lake is dried round the town but one side (far_m, open_deg)
 const PATH: String = "res://data/journey.json"
 const LIFT: float = 0.03  # survey elevation above the sea the dried ground gets (x14 m: about 0.4 m)
 
@@ -33,12 +33,41 @@ static func applies(planet_id: String) -> bool:
 
 ## Lifts the lake out of the start town. Returns how many water hexes became land.
 ## sea: the survey's sea level (PlanetData.generate's percentile).
-static func dry_home(p: PlanetData, home: int, sea: float) -> int:
+static func dry_home(p: PlanetData, home: int, sea: float, ver: int = VERSION) -> int:
 	var h: Dictionary = cfg().get("home", {})
 	var dry_m: float = float(h.get("dry_m", 235.0))
 	var ramp_m: float = maxf(1.0, float(h.get("ramp_m", 45.0)))
 	var c0: Vector3 = p.grid.centers[home]
-	var rings: int = int(ceil((dry_m + ramp_m) / 17.0)) + 2
+	# [journey] beyond dry_m the town would sit in a ring of lake (a moat). Out to far_m only one side,
+	# open_deg wide and facing the most water, keeps its shore: the lake is off to one side of town.
+	var far_m: float = maxf(dry_m, float(h.get("far_m", dry_m))) if ver >= 2 else dry_m
+	var open_half: float = deg_to_rad(float(h.get("open_deg", 360.0)) * 0.5)
+	var e1: Vector3 = c0.normalized().cross(Vector3.UP if absf(c0.normalized().y) < 0.9 else Vector3.RIGHT).normalized()
+	var e2: Vector3 = c0.normalized().cross(e1)
+	var rings: int = int(ceil((far_m + ramp_m) / 17.0)) + 2
+	var near: Array[int] = p.cells_within(home, rings)
+	var open_at: float = 0.0
+	if far_m > dry_m and open_half < PI:
+		var wet_by: PackedFloat32Array = PackedFloat32Array()
+		wet_by.resize(36)
+		for c: int in near:
+			if p.state[c] != PlanetData.State.WATER:
+				continue
+			var dc: float = p.grid.centers[c].angle_to(c0) * p.radius_m
+			if dc < dry_m or dc > far_m + ramp_m:
+				continue
+			var v: Vector3 = p.grid.centers[c] - c0
+			var a: float = atan2(v.dot(e2), v.dot(e1))
+			wet_by[int(floor((a + PI) / TAU * 36.0)) % 36] += 1.0
+		var best: float = -1.0
+		for k: int in 36:  # the 36 ten-degree slices; the open side's window sums over its width
+			var sum: float = 0.0
+			var half_k: int = int(round(rad_to_deg(open_half) / 10.0))
+			for j: int in range(-half_k, half_k + 1):
+				sum += wet_by[(k + j + 36) % 36]
+			if sum > best:
+				best = sum
+				open_at = (float(k) + 0.5) / 36.0 * TAU - PI
 	var city_cells: Dictionary = {}
 	var home_city: int = p.city[home]
 	if home_city >= 0:
@@ -46,14 +75,19 @@ static func dry_home(p: PlanetData, home: int, sea: float) -> int:
 		for c: int in p.cells_within(int(cd["cell"]), int(cd["rings"])):
 			city_cells[c] = true
 	var changed: Array[int] = []
-	var near: Array[int] = p.cells_within(home, rings)
 	for c: int in near:
 		var d: float = p.grid.centers[c].angle_to(c0) * p.radius_m
-		if d > dry_m + ramp_m:
+		var reach: float = dry_m
+		if far_m > dry_m:
+			var v: Vector3 = p.grid.centers[c] - c0
+			var off: float = absf(angle_difference(atan2(v.dot(e2), v.dot(e1)), open_at))
+			# the open side keeps dry_m; it blends to far_m over 25 degrees past its edge
+			reach = lerpf(dry_m, far_m, clampf((off - open_half) / deg_to_rad(25.0), 0.0, 1.0)) if open_half < PI else dry_m
+		if d > reach + ramp_m:
 			continue
 		var target: float = sea + LIFT
-		if d > dry_m:
-			target = sea + LIFT - 2.0 * LIFT * (d - dry_m) / ramp_m
+		if d > reach:
+			target = sea + LIFT - 2.0 * LIFT * (d - reach) / ramp_m
 		if p.elevation[c] >= target:
 			continue
 		p.elevation[c] = target

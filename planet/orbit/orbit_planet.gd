@@ -65,7 +65,7 @@ func build(p_seed: int, p_spec: Dictionary = GlobeSpec.DEFAULT, n_hubs: int = -1
 		sorted_e.sort()
 		var sea: float = sorted_e[int(sorted_e.size() * 0.25)]
 		if shore_v >= 1 and JourneyGround.applies(str(spec.get("id", "verdance"))) and not planet.hubs.is_empty():  # [journey] no lake in the start town (new games)
-			stats["home_dried"] = JourneyGround.dry_home(planet, planet.hubs[0], sea)
+			stats["home_dried"] = JourneyGround.dry_home(planet, planet.hubs[0], sea, shore_v)
 		if not planet_state.is_empty():
 			planet.apply_dict(planet_state)
 		terrain.set_cell_elevation(planet.elevation, 14.0, sea)

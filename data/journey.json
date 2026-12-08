@@ -1,7 +1,28 @@
 {
-  "_doc": "The start of the journey on Verdance (planet/orbit/journey_ground.gd, docs/ADJUSTING.md 'The walk to the second base'). New games only: a save keeps the ground it was made on (orbit.shore in the save). home: no lake inside the start town; water further out stays, so a shore can be seen from the town's edge. dry_m: no water this close to the start pad; ramp_m: the ground falls back to the old lake over this much more (a gentle shore, not a wall). second: where the second base stands (the hub of the plan with order 2): on the shore of a big water body (at least min_body_cells hexes, the planet's 'ocean'), from_home_m away from the start pad as the crow flies, its pad shore_m from the water, with the water on the far side of the town from home (the walk comes in over land and the sea opens up behind the town). Of the spots that fit, the one with the least walk + shore_weight x (metres past the nearest allowed shore) wins. If no cell fits, the old pick stays. sea_seen_m: on the walk, WREN says the sea is in view this far from the second base (story/objectives.gd _walk_beats; she also speaks once at halfway).",
-  "planets": ["verdance"],
-  "sea_seen_m": 420.0,
-  "home": {"dry_m": 235.0, "ramp_m": 45.0},
-  "second": {"order": 2, "from_home_m": [1000.0, 1900.0], "shore_m": [175.0, 235.0], "min_body_cells": 8000, "away_deg": 100.0, "min_hub_gap_m": 900.0, "shore_weight": 4.0}
+ "_doc": "The start of the journey on Verdance (planet/orbit/journey_ground.gd, docs/ADJUSTING.md 'The walk to the second base'). New games only: a save keeps the ground it was made on (orbit.shore in the save). home: no lake inside the start town; water further out stays, so a shore can be seen from the town's edge. dry_m: no water this close to the start pad; far_m / open_deg: past dry_m the lake is dried out to far_m too, except on one side open_deg wide (the side with the most water), so the town has a shore on one side instead of a moat all round; ramp_m: the ground falls back to the old lake over this much more (a gentle shore, not a wall). second: where the second base stands (the hub of the plan with order 2): on the shore of a big water body (at least min_body_cells hexes, the planet's 'ocean'), from_home_m away from the start pad as the crow flies, its pad shore_m from the water, with the water on the far side of the town from home (the walk comes in over land and the sea opens up behind the town). Of the spots that fit, the one with the least walk + shore_weight x (metres past the nearest allowed shore) wins. If no cell fits, the old pick stays. sea_seen_m: on the walk, WREN says the sea is in view this far from the second base (story/objectives.gd _walk_beats; she also speaks once at halfway).",
+ "planets": [
+  "verdance"
+ ],
+ "sea_seen_m": 420.0,
+ "home": {
+  "dry_m": 235.0,
+  "ramp_m": 45.0,
+  "far_m": 700.0,
+  "open_deg": 90.0
+ },
+ "second": {
+  "order": 2,
+  "from_home_m": [
+   1000.0,
+   1900.0
+  ],
+  "shore_m": [
+   175.0,
+   235.0
+  ],
+  "min_body_cells": 8000,
+  "away_deg": 100.0,
+  "min_hub_gap_m": 900.0,
+  "shore_weight": 4.0
+ }
 }
