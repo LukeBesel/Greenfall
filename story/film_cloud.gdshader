@@ -20,7 +20,7 @@ uniform float fire_k = 0.0;            // how much it lights the cloud round it
 uniform float aspect = 1.7778;
 uniform float deck = 0.0;              // 1 = seen from above: the deck rises up the frame with amount
 uniform vec3 lit : source_color = vec3(1.0, 0.85, 0.62);    // sunlit tops: pale gold
-uniform vec3 shade : source_color = vec3(0.54, 0.4, 0.29);  // bellies: dusty umber
+uniform vec3 shade : source_color = vec3(0.58, 0.43, 0.31);  // bellies: dusty umber
 uniform vec3 glow : source_color = vec3(1.0, 0.9, 0.7);     // the sun through the dust
 uniform vec3 fire : source_color = vec3(1.0, 0.55, 0.24);   // the burning pod
 uniform vec3 deep : source_color = vec3(0.66, 0.47, 0.33);  // the haze away from the sun
@@ -72,7 +72,7 @@ void fragment() {
 	// shafts fanning out from the sun (they drift slowly; the gaps let them through).
 	float ang = atan(to_sun.y, to_sun.x);
 	float rays = vn(vec2(ang * 7.0, travel * 0.8)) * 0.6 + vn(vec2(ang * 17.0 + 5.0, travel * 1.3)) * 0.4;
-	rays = (rays - 0.45) * smoothstep(0.08, 0.4, sun_d) * g_wide;  // none at the sun itself
+	rays = (rays - 0.45) * smoothstep(0.15, 0.5, sun_d) * g_wide;  // none at the sun itself
 	vec3 bg = mix(deep, veil, clamp(g_wide * 1.15 + 0.12, 0.0, 1.0));
 	bg = mix(bg, glow, clamp(g_core * 0.95 + rays * 0.4, 0.0, 1.0));
 	bg = mix(bg, fire, clamp(fg, 0.0, 0.8));
@@ -104,7 +104,7 @@ void fragment() {
 		}
 		// Far banks are dense; near ones are torn, with gaps to the deeper banks.
 		float th = mix(mix(0.62, 0.35, amount), mix(0.95, 0.24, amount), smoothstep(0.15, 0.7, d));
-		float soft = mix(0.24, 0.07, smoothstep(0.1, 0.6, d));
+		float soft = mix(0.24, 0.07, smoothstep(0.1, 0.6, d)) + 0.12 * g_core;  // the sun's glare blurs the banks in front of it
 		float c = smoothstep(th - soft * 0.35, th + soft, n);
 		c *= mix(1.0, smoothstep(edge - 0.25, edge + 0.15, UV.y + 0.35 * (n - 0.5)), deck);
 		// Lit on the side toward the sun: thinner there than a step further toward it = an edge.
@@ -112,11 +112,11 @@ void fragment() {
 		float l = clamp(0.5 + (n - n2) * 6.0, 0.0, 1.0);
 		float thick = smoothstep(th + 0.05, th + 0.4, n);
 		vec3 lc = mix(shade, lit, l);
-		lc *= 1.0 - 0.26 * thick * (1.0 - g_wide * 0.5) * (1.0 - g_core);  // thick bellies are darker
+		lc *= 1.0 - 0.2 * thick * (1.0 - g_wide * 0.5) * (1.0 - g_core);  // thick bellies are darker
 		// Toward the sun the thin edges light up; the sun's glow sits in the cloud round it.
 		float rim = (1.0 - thick) * (0.35 + 0.65 * l);
 		// (in front of the sun itself the bank glows through evenly: no dark core with a bright ring)
-		lc = mix(lc, glow, clamp(g_core * (0.65 + 0.35 * rim) + g_wide * 0.3 * rim, 0.0, 1.0));
+		lc = mix(lc, glow, clamp(g_core * (0.75 + 0.25 * rim) + g_wide * 0.3 * rim, 0.0, 1.0));
 		lc = mix(lc, fire, clamp(fg * (0.35 + 0.65 * l), 0.0, 0.8));
 		lc = mix(lc, bg, d * 0.6);  // far banks sit behind more dust
 		float a = c * w * 0.96;
