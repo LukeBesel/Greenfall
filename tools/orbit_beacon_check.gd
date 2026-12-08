@@ -68,6 +68,9 @@ static func run(s: Node, so: SliceOrbit, check: Callable) -> void:
 		if not (tp is Vector3):
 			continue
 		var h: float = absf((tp as Vector3).length() - r) if r > 0.0 else 0.0
-		if h > 8.0 or OrbitUp.ground_dist(tp as Vector3, bench_obj) > 150.0:
+		# [journey] A walk step's beam stands on the far base's pad it walks to (km away by design):
+		# it must be exactly that pad; every other step stays near the yard.
+		var far_ok: bool = def.has("walk_to") and ob.walking(def) and _near(tp, ob.walk_point(def))
+		if h > 8.0 or (OrbitUp.ground_dist(tp as Vector3, bench_obj) > 150.0 and not far_ok):
 			bad.append("%s %s" % [def.get("id", i), _fmt(tp)])
 	check.call("beacon_every_step_on_globe", "[]", str(bad))
