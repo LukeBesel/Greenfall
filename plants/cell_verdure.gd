@@ -135,9 +135,16 @@ static func tree_age(green: float, k: float) -> int:
 
 ## The green a cell grows to (0 for junk, water and hub ground).
 static func target_of(state: int, level: int, flags: int) -> float:
-	if state != 1 or (flags & SphereCells.F_HUB) != 0:
+	if not is_land_clean(state) or (flags & SphereCells.F_HUB) != 0:
 		return 0.0
 	return TARGET[clampi(maxi(level, 1), 1, 5)]
+
+
+## Clean land: state 1 Clean, or 2-4, which the garden's self-sown plants give a cell as they come
+## up (Garden._recount: planted, growing, restored). Those are greener, never bare: the first
+## plant on a cleaned hex took its grass away (state 2 read as "not clean" here).
+static func is_land_clean(state: int) -> bool:
+	return state >= 1 and state <= 4
 
 
 # --- Growth ------------------------------------------------------------------------------------
@@ -179,13 +186,14 @@ func _on_cleaned(hid: int, center: Vector3, _bonus: BigNum) -> void:
 func seed_all() -> int:
 	var st: PackedByteArray = cells.state
 	var n: int = 0
-	var i: int = st.find(1)
-	while i >= 0:
-		var g: int = int(target_of(1, cells.level[i], cells.flags[i]) * _dev_k * 255.0 + 0.5)
-		if g != cells.green[i]:
-			cells.set_green(i, g)
-			n += 1
-		i = st.find(1, i + 1)
+	for s: int in range(1, 5):  # clean, and planted / growing / restored by the garden
+		var i: int = st.find(s)
+		while i >= 0:
+			var g: int = int(target_of(s, cells.level[i], cells.flags[i]) * _dev_k * 255.0 + 0.5)
+			if g != cells.green[i]:
+				cells.set_green(i, g)
+				n += 1
+			i = st.find(s, i + 1)
 	return n
 
 

@@ -123,3 +123,31 @@ func test_mask_is_smooth_bounded_and_cover_follows_green() -> void:
 			share[1] += 1
 	assert_between(share[0] / 600.0, 0.2, 0.6, "a clean cell is patchy")
 	assert_gt(share[1] / 600.0, 0.7, "a planted cell is mostly grass")
+
+
+func test_a_cell_the_garden_plants_stays_green_and_loads_green() -> void:
+	# The garden's self-sown plants turn a clean cell's state to 2 (planted), 3 (growing) or 4
+	# (restored). Its green must keep growing (it fell to 0 with the first plant, so cleaned land
+	# never showed its grass, flowers or trees in play), and a load seeds those cells too.
+	for st: int in [2, 3, 4]:
+		assert_eq(CellVerdure.target_of(st, 3, 0), CellVerdure.TARGET[3], "state %d is clean land" % st)
+		assert_eq(CellVerdure.target_of(st, 3, SphereCells.F_HUB), 0.0, "but never on hub ground")
+	assert_eq(CellVerdure.target_of(5, 3, 0), 0.0, "water")
+	var c: SphereCells = _cells()
+	var v: CellVerdure = _verdure(c)
+	c.set_junk(4, 0.0)
+	v.step(20.0)
+	var before: int = c.green[4]
+	assert_gt(before, 0)
+	c.set_state(4, 2)  # the first plant came up
+	assert_gte(c.green[4], before, "the green stays")
+	assert_true(v.growing(4), "and keeps growing")
+	for k: int in 60:
+		v.step(10.0)
+	assert_eq(c.green[4], int(CellVerdure.TARGET[1] * 255.0 + 0.5))
+	var d: Dictionary = c.to_dict()
+	var c2: SphereCells = _cells()
+	assert_true(c2.apply_dict(d))
+	var v2: CellVerdure = _verdure(c2)
+	v2.seed_all()
+	assert_eq(c2.green[4], int(CellVerdure.TARGET[1] * 255.0 + 0.5), "a planted cell loads green")

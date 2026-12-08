@@ -103,7 +103,9 @@ void fragment() {
 	dirt = mix(dirt, trash, far_k * 0.7) * tint_dirt;
 	vec3 clean = tri(tex_clean, p, w) * vec3(0.95, 0.93, 0.9) * tint_clean;
 	vec3 grass = tri(tex_grass, p * 0.8, w) * vec3(0.85, 1.0, 0.8) * tint_grass;
-	float green = smoothstep(1.5, 2.5, state + (n - 0.45));
+	// The old planted / growing / restored lawn (state 2-4) only where CellVerdure draws no green: on a
+	// self-greening hex it laid a hard-edged lawn over the whole cell the moment its first plant came up.
+	float green = smoothstep(1.5, 2.5, state + (n - 0.45)) * (1.0 - smoothstep(0.0, 0.012, verd));
 	// [v6life] Clean ground greens over time (plants/cell_verdure.gd): grass creeps in from patches
 	// (a soft low-frequency mask, finer breakup near), thin and yellow-green at its edge, with moss
 	// darkening the soil just ahead of it. The tufts and flowers are CellVerdure's.
