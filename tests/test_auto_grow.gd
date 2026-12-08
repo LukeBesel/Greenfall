@@ -168,6 +168,31 @@ func test_hex_levels_follow_the_plants_without_watering() -> void:
 	assert_almost_eq(GameState.get_currency("cubes").to_float(), cubes0, 0.01, "levels past Clean pay no cubes: they come by themselves")
 
 
+## The survey (PlanetData) can still hold a hex as junk when a plant comes up on it (a hex cleaned
+## out of sight, an older save). Its running count must then be what a reload recounts from the
+## saved states, or the sky, the music and the Bloom read a different planet after loading
+## (tools/save_roundtrip: orbit_planet_clean 0.000358 -> 0.000366).
+func test_a_plant_on_a_hex_the_survey_holds_as_junk_keeps_the_count_a_reload_gets() -> void:
+	var w := _make()
+	var h: int = -1
+	for c: int in _land(w):
+		if w.planet.state[c] == PlanetData.State.JUNK:
+			h = c
+			break
+	assert_gt(h, -1, "a land hex the survey holds as junk")
+	_clean(w, h)  # (the field alone hears of it, as when a far crew's tick cleans a hex)
+	var before: int = w.planet.restored_count()
+	assert_eq(AutoGrow.sow_step(w.garden, [h], 2.0, _always), 1)
+	assert_gt(w.planet.state[h], PlanetData.State.JUNK, "the hex shows its plant on the survey")
+	assert_eq(w.planet.restored_count(), before + 1, "and is counted clean, once")
+	AutoGrow.sow_step(w.garden, [h], 2.0, _always)
+	assert_eq(w.planet.restored_count(), before + 1, "a second plant does not count it again")
+	var loaded := PlanetData.new(5, 3, 10.0)
+	loaded.generate()
+	assert_true(loaded.apply_dict(w.planet.to_dict()))
+	assert_eq(loaded.restored_count(), w.planet.restored_count(), "a reload counts the same hexes")
+
+
 func test_old_planting_rules_still_there_to_turn_back() -> void:
 	AutoGrow.force = 0
 	var g := Garden.new()
