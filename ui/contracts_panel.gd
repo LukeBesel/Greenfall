@@ -149,6 +149,10 @@ func _rebuild() -> void:
 		b.size_flags_horizontal = Control.SIZE_SHRINK_END
 		b.disabled = not done
 		b.visible = st != "wait"
+		if not done:  # [machines] no row of grey buttons: Claim shows (amber) once there is something to claim
+			b.modulate.a = 0.0
+			b.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			b.focus_mode = Control.FOCUS_NONE
 		b.pressed.connect(func() -> void:
 			var c: Contracts = _contracts()
 			if c and c.claim(i) > 0.0:
