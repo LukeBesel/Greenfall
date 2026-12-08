@@ -2,6 +2,52 @@
 
 Start here in a new session: `docs/PROGRESS.md` (what exists, known issues, next steps), `docs/PLAN.md` (milestones + owner feature requests), `docs/DECISIONS.md` (choices and assumptions), `docs/BUILD_PROMPT.md` (the owner's full brief).
 
+## 8 Dec 2026: full speed again (owner), helper sessions on their own machines
+
+Rules and the track list with file ownership: `docs/HELPERS.md`. The integrator session merges each track into
+`claude/kind-wright-rhxixd` after a full `tools/run_tests.sh`. The art overhaul branch (`claude/practical-meitner-eipd0h`, state in
+its `studio/HANDOFF.md`) is merged onto main as `wt/art-main` (conflicts: the hop's `_sq` spring vs the art body spring, now `_bob`
+in player/patch_model.gd; junk meshes on the main thread when headless; the offline dev hook dropped) and is in test.
+
+## Hand-off, 26 Nov 2026 (the owner's usage ran out; all helpers stopped)
+
+Main line `claude/kind-wright-rhxixd` (PR #1) at a15039c, CI green, published as the rolling `latest` release on 26 Nov
+(Mac: `~/update-greenfall.sh`). Nothing is pushed to it until the full `tools/run_tests.sh` passes on that content (60-80 minutes
+on a 4-core cloud box; GitHub's "Build game" takes about 80 minutes, job limit 150).
+
+### Merged and pushed 24-26 Nov (each after a full green run)
+- New opening film and "Watch the opening again" (owner items 110-113).
+- Sound: sliders, quieter sounds, radio, the first CD in a ray of gold light (items 90-92, 108).
+- CI: the GUT crash on GitHub (deferred lambdas outliving their node), the 60-minute job limit, a random music test.
+- Walks made reliable (path-planning walker); E follows the prompt; Lumi no longer freezes on the lake's edge; EventBus listeners no
+  longer pile up per load (cubes, goal counts and music stings were paid/counted once per load).
+- Headless runs no longer make meshes on threads (the engine's dummy renderer is not thread-safe; players were never affected).
+- Map: the globe turns with mouse / trackpad / controller, Find Lumi (item 114). Title: no New Game button, profiles (item 115).
+- Jump on Space / A (item 116), old saved key bindings fixed on load, the city walk measures with the scoop's real reach.
+- Far bases: bin, scale, build spots, own Workbench, Locker and Bot Bay there; bales stay where they lie far from Lumi
+  (items 101, 102, 104, far half of 97).
+- No progress while the game is closed: offline pay and the away card are gone, save version 6.
+- Play-tester's fixes: upgrade card "need N", Shack colliders, junk drawn inside its own hex ("I cleared it, it says 94%"),
+  Haul Bugs no longer stuck on lake cells, bales left by the Depot adopted.
+- Art guard: `tools/art_guard.sh`, `docs/ART_BASELINE.md`, `docs/art_baseline.json` (run on art merges; not in check_exit).
+
+### Left on branches on 26 Nov (all on origin; picked up by the tracks in docs/HELPERS.md)
+- `wt/v13goals` 8ea1810: planting removed, cleaned land greens by itself, shorter goal chain, pacing rebalanced. Conflicts in 16
+  files with the no-offline work (both used save version 6); its full GUT never ran on its final sha. -> track G1.
+- `wt/v14travel` c0d403b: controller A can press Fly (a controller could not travel at all), a quit in mid-flight puts Lumi by the
+  rocket, arrival title on a return, locked-base card line, new walk tools/walk_bases.gd. Its game fixes passed the suite; the new
+  walk failed "the beam points at this base's step (hex, -1 m from the pad)" at Gantry Works and Stack Works. -> track G2.
+- `claude/practical-meitner-eipd0h` ed190d2 (art overhaul): light, Lumi v2, bases, buildings, shuttle, workers, regrowth, junk
+  looks. An earlier head failed one art-guard line (`art/models/outpost/outpost_pad.glb`: no LODs). -> `wt/art-main`, tracks A1-A4.
+- Jump leftovers: the hub 4 pocket (`--target-reach` exits 1), target_reach and city_walk not yet in check_exit. -> track G3.
+- QA leftovers (docs/QA_VERDANCE.md "First 90 minutes at base 1, again"): map view inside a yard machine, the art guard's
+  walk-through props and invisible walls, no 100-minute soak yet, Locker "held: holo". -> tracks G3, A1.
+- `claude/greenfall-aurora`: a separate 271-commit redesign line from 9 Nov; not continued (owner agreed); left untouched.
+- Not ours, to review: `codex/greenfall-playtest-fixes`, `codex/greenfall-audio-2026-11-26`, `codex/greenfall-review-2026-11-24`,
+  and the Mac look-fx review notes (`claude/mac-lookfx-review`, `claude/determined-carson-6u2oj0`). -> tracks G6, G7, A4.
+- Found, not fixed: a world event running at save time is not saved (a new event starts at every load); nobody has listened to
+  the sound or the film; nothing has been measured on a real Mac.
+
 ## 20 Nov, v10ui: map mouse control (owner item 114), title without New Game (item 115)
 
 - **Map (M):** the globe is turned by dragging (the ground follows the cursor, a short coast, pole limits), zoomed by wheel / two-finger scroll / pinch, and "Find Lumi" (button, V, double-click) goes back to the opening view. The cause was the map's root Control swallowing the mouse. Proof: `--walk-map` (in tools/check_exit.sh), rendered frames looked at.
@@ -18,14 +64,30 @@ Start here in a new session: `docs/PROGRESS.md` (what exists, known issues, next
 - **Open:**
   - Feel and sound on a real MacBook and controller were not judged (numbers and rendered frames only).
   - On a controller A is "use" first, so there is no hop while carrying a bale; a free button would need another action moved.
-  - **`--target-reach` exits 1 on hub 4** (it passed before the hop audit existed): a gap 1 m wide and 5 m long between two buildings (town spot -0.4, -48.3), closed by a 6 m pillar at one end and a 0.9 m street-furniture box at the other. A hop from a 0.77 m street prop 2 m away clears the box; from inside nothing gets him back over it (0.83 m reach). The rescue lift covers it (`--spot-probe=hub4:-0.4,-48.3`: flood SHUT IN, 16 cells), but at 7.2 m2 it is over the 6 m2 (`JumpReach.POCKET_MAX_M2`) the audit leaves to the lift. Not changed here, a decision: keep street furniture out of narrow gaps between buildings when a town is built (removes such pockets at the source; moves furniture in every town, so every audit reruns), or judge a pocket by its shape as well as its size (a 1 m alley is no yard).
-  - **`--city-walk` exits 1** on one junk piece in the start town (town spot 10.8, -51.0) lying among furniture 1.5 m from walked ground; the walk wants 1 m. The beam reaches 2.4 m with no line-of-sight check and the hex audit passes, so a player can take it. Not from the hop: it was hidden because the walk used to run on a town still loading. A decision: move such pieces when the junk is laid, or let the walk count the beam's reach.
+  - **`--target-reach` exits 1 on hub 4** (it passed before the hop audit existed): a gap 1 m wide and 5 m long between two buildings (town spot -0.4, -48.3), closed by a 6 m pillar at one end and a 0.9 m street-furniture box at the other. A hop from a 0.77 m street prop 2 m away clears the box; from inside nothing gets him back over it (0.83 m reach). The rescue lift covers it (`--spot-probe=hub4:-0.4,-48.3`: flood SHUT IN, 16 cells), but at 7.2 m2 it is over the 6 m2 (`JumpReach.POCKET_MAX_M2`) the audit leaves to the lift. Not changed here, a decision: keep street furniture out of narrow gaps between buildings when a town is built (removes such pockets at the source; moves furniture in every town, so every audit reruns), or judge a pocket by its shape as well as its size (a 1 m alley is no yard). Cause found 26 Nov (`--pocket-dump=4,-0.4,-48.3` style dump): a kerb wreck (site -0.08, -50.75) parked 0.7 m from a bin (2.5, -48.8), with a 6 m dressing pillar at (-2.92, -48.33) on the sidewalk, shuts a strip of sidewalk. A fix (kerb wrecks keep 1.3 m from sidewalk props, sliding along the kerb) is in commit 32c5090, reverted untested; next: re-apply it, then `--target-reach`, `--site-reach`, `--hex-audit`, `--hex-audit-hubs`, the walks.
+  - Done 26 Nov: `--city-walk` counts a piece reachable within the starter scoop's real reach (stats.scoop_reach + Patch.SCOOP_AHEAD, 2.65 m); `--city-walk-scoop` proved it with the scoop key (piece 7823 at 1.66 m taken); `--city-walk-plant` still fails (exit 1) on a planted unreachable piece.
   - Most Verdance towns have a few small pockets among street furniture (0 to 7 per hub, nearly all one 0.5 m cell, the largest 2 m2 in the start town) that the audit's generous hop can reach with no hop back; the rescue lift is their way out. Sealing such pockets when a town is built would remove them at the source.
   - The older "shut-in spots inside outpost ruins" that `--target-reach` notes (16 across the hubs) can now be hopped into; the same rescue lift covers them.
-  - A player who rebound the scoop before this keeps Space in the saved scoop binding (the settings file stores the whole list of a rebound action), so Space would scoop and hop; Settings > Controls > reset fixes it. A one-time fix in `Settings.load_settings` would be cheap.
+  - Done 26 Nov: an old saved scoop binding loses Space once on load (`Settings._drop_space_from_old_scoop`, tests/test_settings.gd).
   - The draft controller pass of the opening (`--walk-opening --walk-opening-pad`, never run to the end before) ran once on this branch: every A press by a prompt used it (the bench, bale pick-ups; the walk does not count hops). It fails on glyph text (the key strip and the bench prompt show keyboard keys) and on a hex left at 94% with no A press in that part. Not compared with main.
   - The first-minutes key strip does not show the jump (it is in the full list and in Controls).
   - Other planets' towns were not audited (only Verdance's hubs).
+## Art guard, 26 Nov (v14integ)
+
+- `tools/art_guard.sh` (docs/ART_BASELINE.md): proves an art drop did not break the game against
+  `docs/art_baseline.json` (main 72648c6, software GL here): mesh vs collider in the start yard and town
+  (walk-through props, invisible walls), walkable area and reach, targets, load time / longest frame /
+  hitches, triangles per model and per procedural build, texture import settings, LODs, default-white
+  surfaces, Lumi's rig contract (members the code uses), every Locker choice still changing Lumi, the
+  opening film's cues / anchors / looked-up nodes, lighting / sky / water settings (WARN), and
+  (`ART_GUARD_RENDER=1`) draw calls and frames at 10 fixed views by day, dusk and night.
+  Each world check caught a planted fault (`--fault=all`); clean main passes. Not in check_exit
+  (five globe builds); main runs it on each art merge.
+- Found on main by the guard (baseline, not fixed): 15 walk-through spots (the bench's pegboard
+  "Upper" and the workbench, 13 street furniture pieces, a landmark body, the pod's door edge) and 31
+  invisible walls (mostly street-lamp posts whose lamp is a MultiMesh the headless audit cannot read,
+  the Locker cabinet's collider, a First Seed prop). The Locker's "side" colour and the "holo" held
+  item change nothing on Lumi.
 
 ## Walks reliable, 20-24 Nov (v9a, task 195)
 
@@ -166,6 +228,8 @@ The round world is the game, and the work is on its first planet, Verdance. The 
 - **Owner playtest 2, 13 Nov (owner items 76-85, docs/OWNER_FEEDBACK.md):** the first real play on a MacBook found what the bot could not. Fixed and merged: the first seed could not be planted (the greenhouse stood on a road and its beds took no seed; beds are soil now, the greenhouse stands 40 m east of the bench, every refused attempt says why, `--seed-walk` plays the step with real input); a starter hex stuck at 94% (junk hidden under the greenhouse; `--hex-audit`); no large items within 50 m of the yard (`data/start_area.json`); the cat's purr and the dust-wind bed rattled laptop speakers (`tools/check_audio.py`, `--audio-capture`); world sound kept playing while paused; the "paint a hex" story step is gone and Scoopies work on their own; in the Command view painted hexes call the closest robots at once with a "Robots here" count, and the event banner and play HUD are hidden; the Continue button's summary line fits; building faces on one plane flickered in motion (`--bld-zfight`, `--bld-watch`). The loading screen stays as it is (asked for, then withdrawn). **Not confirmed by the owner yet:** all of it, above all the sound (fixed by measurement only) and whether the building shimmer is gone on the Mac renderer.
 
 - **Goal audit, 13-14 Nov (owner items 86-88, docs/GOAL_AUDIT.md):** every Verdance goal is now played with real keys, mouse aim and clicks, on every test run (`--walk-opening`, `--walk-home`, `--walk-travel`, `--walk-goals`, `--seed-walk`, all in tools/check_exit.sh), with save and reload in the middle of steps. It found what the bot had hidden. Game-stopping, fixed: the chest did not empty at the bin the beam points to; the scoop missed pieces lying over a hex edge; E at the rocket did nothing; a dead goal froze the goal chain; no "Build the drive" button; no finishable hex at any far station with starting Lift. Also fixed: research completing itself, the Requests board announced while hidden, a bale by the bench blocking the bench, the water card covering a later step after a load, building sides drawn black, E spots too close together. New: the visual objective card (picture, short title, cost chips), a toast queue with lines of 12 words or fewer, keys always from the bindings, "Needs Lift N" marks, a marker on every cleaning step, the opening film re-shot (19 shots, `data/intro_shots.json`), and sound variety (`check_audio.py --repeat`). **Not verified by anyone who can see or hear the game at real speed:** the film's motion and sync, all sound, the look on Forward+/Metal. **Not run:** the opening with no cube top-up (`--walk-opening-full`) and a controller pass (`--walk-opening-pad`), both drafts. Small leftovers: one checklist card line is cut off; the hex outline is faint at 12 m in daylight.
+
+- **No progress while the game is closed, 20 Nov (owner item 110, "not when i log off"; v11off):** the away / offline earnings are out of the game (`core/offline.gd`, the welcome-back card, the "While you were away, your robots earned N cubes" line, the jump on load in OrbitCrews). A save loads as exactly what was saved whatever the system clock says. Research, the rocket's cells, other planets' crews (`systems/remote_progress.gd`) and care packages count play time (`stats.time_played` / `EventBus.sim_tick`), so they also stand still while paused. Robots working where Lumi is not while the game runs are untouched (far crews, base keepers; rates in `core/crew_rate.gd`, region maths in `core/sphere_work.gd`, was sphere_offline.gd). Save version 6 (`SaveManager.drop_offline`). The sparse garden save now keeps each plant's growth inside its stage. Checks: `tools/check_clock_save.sh` (in tools/check_exit.sh), `tests/test_offline_gone.gd`, `--work-watch` (24 Nov: a pause right after a robot's bale still paid its field notes, 10 cubes, while paused; the notes now wait for play, `--work-pause-bales=N` checks it). Open: on 24 Nov, before main's v9a walk fixes were merged here, walk_opening stuck twice in two runs at the two spots v9a fixed (by the bin's lake edge with a bale; behind the Shack on the way to the Bot Bay), and walk_home failed once in two runs: E at the bench did not open it from tower2 to research1 while a Salvage Surge was on, then did again (cause not found; it now prints what took the key: prompt, interactable, carried, buried part, input). Also open: a played flight to another planet and back (planets closed); the telescope's remote view pauses the game, so its "waiting for you" number stands still while you watch (its picture still moves). Entries below that mention offline pay, the welcome-back card or research on "real time" are history.
 
 - **Ledger removed, 15 Nov (owner item 105, "remove this whole ledger thing it makes no sense"):** the antagonist arc is out of the game: no LEDGER voice, coupons, dump drones, Signal Jammers, relay cutscene, seed drones, Ledger Audit event or telescope wreck (`story/ledger*.gd`, `data/ledger.json` and their tests deleted). No card step, goal or achievement depended on it. The story has no villain now: long ago miners dug up the worlds and left the trash; 75 texts that named the Ledger say so in plain words in all six languages (docs/STORY_ARC.md "No villain"). Save version 5 drops the old keys (`SaveManager.drop_ledger`), keeps the memo shard and the Codex page under new ids and pays built jammers back. Kept on purpose: the planets' yellow paint is still called `ledger` inside the planet art scripts (a colour name the player never sees). Entries below that mention the Ledger are history. Checks: `tests/test_ledger_gone.gd`, `tools/check_old_ledger_save.sh` (in tools/check_exit.sh).
 

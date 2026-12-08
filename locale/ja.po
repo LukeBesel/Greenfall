@@ -44,7 +44,7 @@ msgstr "%s Lv %dが必要"
 msgid "Needs research: %s"
 msgstr "研究が必要：%s"
 
-#: autoload/Economy.gd:195 systems/research.gd:206
+#: autoload/Economy.gd:195 systems/research.gd:209
 msgid "Needs base level %d"
 msgstr "基地レベル %d が必要"
 
@@ -200,67 +200,67 @@ msgstr "タッチパッド"
 msgid "Paddle 1"
 msgstr "パドル 1"
 
-#: autoload/Settings.gd:567
+#: autoload/Settings.gd:597
 msgid "LMB"
 msgstr "左クリック"
 
-#: autoload/Settings.gd:568
+#: autoload/Settings.gd:598
 msgid "RMB"
 msgstr "右クリック"
 
-#: autoload/Settings.gd:569
+#: autoload/Settings.gd:599
 msgid "MMB"
 msgstr "中クリック"
 
-#: autoload/Settings.gd:570
+#: autoload/Settings.gd:600
 msgid "Wheel up"
 msgstr "ホイール上"
 
-#: autoload/Settings.gd:571
+#: autoload/Settings.gd:601
 msgid "Wheel down"
 msgstr "ホイール下"
 
-#: autoload/Settings.gd:572
+#: autoload/Settings.gd:602
 msgid "Mouse %d"
 msgstr "マウス %d"
 
-#: autoload/Settings.gd:574
+#: autoload/Settings.gd:604
 msgid "Button %d"
 msgstr "ボタン %d"
 
-#: autoload/Settings.gd:579
+#: autoload/Settings.gd:609
 msgid "LS left"
 msgstr "Lスティック左"
 
-#: autoload/Settings.gd:579
+#: autoload/Settings.gd:609
 msgid "LS right"
 msgstr "Lスティック右"
 
-#: autoload/Settings.gd:580
+#: autoload/Settings.gd:610
 msgid "LS up"
 msgstr "Lスティック上"
 
-#: autoload/Settings.gd:580
+#: autoload/Settings.gd:610
 msgid "LS down"
 msgstr "Lスティック下"
 
-#: autoload/Settings.gd:581
+#: autoload/Settings.gd:611
 msgid "RS left"
 msgstr "Rスティック左"
 
-#: autoload/Settings.gd:581
+#: autoload/Settings.gd:611
 msgid "RS right"
 msgstr "Rスティック右"
 
-#: autoload/Settings.gd:582
+#: autoload/Settings.gd:612
 msgid "RS up"
 msgstr "Rスティック上"
 
-#: autoload/Settings.gd:582
+#: autoload/Settings.gd:612
 msgid "RS down"
 msgstr "Rスティック下"
 
-#: autoload/Settings.gd:593
+#: autoload/Settings.gd:623
 msgid "hold %s"
 msgstr "%s 長押し"
 
@@ -397,23 +397,23 @@ msgstr "リフトオフ"
 msgid "Space / Esc  skip"
 msgstr "Space / Esc  スキップ"
 
-#: automation/rocket_tiers.gd:56 ui/robot_card.gd:252
+#: automation/rocket_tiers.gd:57 ui/robot_card.gd:252
 msgid "Top tier"
 msgstr "最高ティア"
 
-#: automation/rocket_tiers.gd:59
+#: automation/rocket_tiers.gd:60
 msgid "Needs the Rocket Cargo research"
 msgstr "研究「ロケット貨物」が必要"
 
-#: automation/rocket_tiers.gd:61 systems/homeward.gd:596
+#: automation/rocket_tiers.gd:62 systems/homeward.gd:596
 msgid "Not enough cubes or parts"
 msgstr "キューブかパーツが足りない"
 
-#: automation/rocket_tiers.gd:75
+#: automation/rocket_tiers.gd:76
 msgid "Rocket upgraded: %s."
 msgstr "ロケットをアップグレード：%s。"
 
-#: automation/stations.gd:122 automation/telescope.gd:103 robots/fabricator/bot_fabricator.gd:92
+#: automation/stations.gd:122 automation/telescope.gd:106 robots/fabricator/bot_fabricator.gd:92
 #: systems/camp/yard_builds.gd:88 ui/stations_panel.gd:97
 msgid "Built."
 msgstr "建設完了。"
@@ -459,32 +459,28 @@ msgstr "ベール3個に1個をリサイクラーへ"
 msgid "Every %dth bale to the recycler"
 msgstr "ベール%d個に1個をリサイクラーへ"
 
-#: automation/telescope.gd:107
+#: automation/telescope.gd:110
 msgid "Requires hub level %d or research: %s."
 msgstr "基地レベル %d または研究「%s」が必要。"
 
-#: automation/telescope.gd:109 automation/trash_bin.gd:87 robots/fabricator/bot_fabricator.gd:96
+#: automation/telescope.gd:112 automation/trash_bin.gd:87 robots/fabricator/bot_fabricator.gd:96
 #: systems/camp/camp.gd:443 systems/camp/hub_builds.gd:73 systems/camp/hub_builds.gd:147
 #: systems/camp/hub_builds.gd:157 systems/camp/hub_builds.gd:185 systems/camp/yard_builds.gd:98
 #: ui/telescope_panel.gd:41
 msgid "Not enough materials."
 msgstr "素材が足りません。"
 
-#: automation/telescope.gd:120
+#: automation/telescope.gd:123
 msgid "Telescope built. Walk up to it and press {interact} to look across the system."
 msgstr "望遠鏡が完成した。近づいて {interact} を押すと、星系を見渡せる。"
 
-#: automation/telescope.gd:265 ui/telescope_panel.gd:11
+#: automation/telescope.gd:268 ui/telescope_panel.gd:11
 msgid "OBSERVATORY"
 msgstr "天文台"
 
-#: automation/telescope.gd:317
+#: automation/telescope.gd:320
 msgid "E   Telescope: look across the system"
 msgstr "E   望遠鏡：星系を見わたす"
-
-#: core/offline.gd:146
-msgid "While you were away, your robots earned %s cubes."
-msgstr "るすの間に、ロボットがキューブを%s個かせいだ。"
 
 #: core/pace.gd:209
 msgid "This hex needs Lift %d to finish. Upgrade at the workbench."
@@ -646,7 +642,7 @@ msgstr "いっしょに咲こう"
 msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  いのち"
 
-#: planet/orbit_layers.gd:182 planet/sites/orbit_sites.gd:258 robots/sphere/command_overlay.gd:195
+#: planet/orbit_layers.gd:182 planet/sites/orbit_sites.gd:264 robots/sphere/command_overlay.gd:195
 msgid "Base %d"
 msgstr "基地 %d"
 
@@ -654,7 +650,7 @@ msgstr "基地 %d"
 msgid "Press  {open_globe}  to see how much of the planet is clean"
 msgstr "{open_globe}  を押すと、星がどれだけきれいか見られるよ"
 
-#: planet/orbit/orbit_crews.gd:226
+#: planet/orbit/orbit_crews.gd:221
 msgid "Your robot cleaned a hex! It counts: %d / %d"
 msgstr "ロボットがヘックスを1つきれいにしたよ！これも数に入る：%d / %d"
 
@@ -839,31 +835,31 @@ msgstr "%d つの基地がそろった。ロケットでドライブを建造し
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
-#: planet/sites/orbit_sites.gd:134
+#: planet/sites/orbit_sites.gd:140
 msgid "The rocket is in flight."
 msgstr "ロケットは飛行中。"
 
-#: planet/sites/orbit_sites.gd:159
+#: planet/sites/orbit_sites.gd:165
 msgid "Bases restored: %d of %d"
 msgstr "復旧した基地：%d / %d"
 
-#: planet/sites/orbit_sites.gd:197
+#: planet/sites/orbit_sites.gd:203
 msgid "E   Rocket: choose a destination"
 msgstr "E   ロケット：行き先を選ぶ"
 
-#: planet/sites/orbit_sites.gd:237
+#: planet/sites/orbit_sites.gd:243
 msgid "HOME"
 msgstr "ホーム"
 
-#: planet/sites/orbit_sites.gd:237
+#: planet/sites/orbit_sites.gd:243
 msgid "NEXT STOP"
 msgstr "次の目的地"
 
-#: planet/sites/orbit_sites.gd:239
+#: planet/sites/orbit_sites.gd:245
 msgid "Upgrade the rocket first"
 msgstr "先にロケットを強化"
 
-#: planet/sites/orbit_sites.gd:257
+#: planet/sites/orbit_sites.gd:263
 msgid "%s site"
 msgstr "%sの地点"
 
@@ -911,7 +907,7 @@ msgstr ""
 "コンポストプレス  Lv %d\n"
 "ホッパー %d%%  →  種"
 
-#: plants/garden.gd:373
+#: plants/garden.gd:375
 msgid "A hex is fully restored. Something small is already living in it."
 msgstr "ヘックスが完全によみがえった。もう小さな何かが住みついている。"
 
@@ -999,35 +995,35 @@ msgstr "種は土に植えよう。道路や台の上はだめ。温室の苗床
 msgid "Seeds need soil, not road or the pad."
 msgstr "種は土に植えよう。道路や台の上はだめ。"
 
-#: player/patch.gd:770
+#: player/patch.gd:774
 msgid "Your chest is empty. Scoop some trash first."
 msgstr "チェストが空っぽ。まずゴミを集めよう。"
 
-#: player/patch.gd:810
+#: player/patch.gd:814
 msgid "PERFECT BALE  %s"
 msgstr "パーフェクトベール  %s"
 
-#: player/patch.gd:816
+#: player/patch.gd:820
 msgid "OVERSTUFFED  %s"
 msgstr "詰め込みすぎ  %s"
 
-#: player/patch.gd:820
+#: player/patch.gd:824
 msgid "PURE  %s"
 msgstr "ピュア  %s"
 
-#: player/patch.gd:822
+#: player/patch.gd:826
 msgid "SURGE  %s"
 msgstr "サージ  %s"
 
-#: player/patch.gd:825
+#: player/patch.gd:829
 msgid "  (streak +%d%%)"
 msgstr "  （連続 +%d%%）"
 
-#: player/patch.gd:876
+#: player/patch.gd:880
 msgid "Salvaged: %s"
 msgstr "回収：%s"
 
-#: player/patch.gd:907
+#: player/patch.gd:911
 msgid "Recovered: %s"
 msgstr "発見：%s"
 
@@ -1160,7 +1156,7 @@ msgid "Not enough parts"
 msgstr "パーツが足りません"
 
 #: robots/fleet.gd:153 robots/fleet.gd:229 robots/water_net.gd:149
-#: systems/research.gd:210 systems/robot_builder.gd:350 systems/robot_builder.gd:402
+#: systems/research.gd:213 systems/robot_builder.gd:350 systems/robot_builder.gd:402
 #: ui/globe_view.gd:604
 msgid "Not enough cubes"
 msgstr "キューブが足りない"
@@ -1226,7 +1222,7 @@ msgstr "%s で補給中（%d%%）"
 msgid "base barrel"
 msgstr "基地のたる"
 
-#: robots/robot.gd:263 systems/research.gd:416
+#: robots/robot.gd:263 systems/research.gd:419
 msgid "tank"
 msgstr "タンク"
 
@@ -1579,35 +1575,35 @@ msgstr[0] "るすの間に、ここのロボットが%dヘックスを片づけ�
 msgid "%s %s assembled. It looks around, then gets to work."
 msgstr "%s %s 組み立て完了。きょろきょろしてから、仕事に取りかかった。"
 
-#: scenes/slice.gd:134 ui/rockets_panel.gd:60
+#: scenes/slice.gd:133 ui/rockets_panel.gd:60
 msgid "Walk to the rocket on the launch pad and press [%s] to choose where to fly."
 msgstr "発射台のロケットまで歩いて、[%s]を押して行き先を選ぼう。"
 
-#: scenes/slice.gd:144 ui/rockets_panel.gd:39
+#: scenes/slice.gd:143 ui/rockets_panel.gd:39
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "エネルギーセル充電中：%s。ロケットのアップグレードで充電が速くなる。"
 
-#: scenes/slice_orbit.gd:426
+#: scenes/slice_orbit.gd:424
 msgid "HEX CLEAN!  +%s"
 msgstr "ヘックス クリーン！  +%s"
 
-#: scenes/slice_orbit.gd:442
+#: scenes/slice_orbit.gd:440
 msgid "Milestone: %d hexes clean!"
 msgstr "マイルストーン：きれいなヘックス %d 個！"
 
-#: scenes/slice_orbit.gd:520 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:565
+#: scenes/slice_orbit.gd:518 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:565
 msgid "E   Fix the workbench"
 msgstr "E   作業台を直す"
 
-#: scenes/slice_orbit.gd:520 systems/camp/camp.gd:205
+#: scenes/slice_orbit.gd:518 systems/camp/camp.gd:205
 msgid "E   Open the workbench"
 msgstr "E   作業台を開く"
 
-#: scenes/slice_orbit.gd:1059
+#: scenes/slice_orbit.gd:1057
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "アップグレードには作業台が必要。基地に戻ろう。"
 
-#: scenes/slice_orbit.gd:1159 systems/camp/camp.gd:252
+#: scenes/slice_orbit.gd:1157 systems/camp/camp.gd:252
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "作業台が直った！そばで %s を押してアップグレードを買おう。"
 
@@ -1671,8 +1667,8 @@ msgstr "プレイを続ける：最初の地区は基地レベル %d のまま�
 msgid "%dh %02dm"
 msgstr "%d時間%02d分"
 
-#: steam/demo_end_screen.gd:124 systems/remote_progress.gd:287 systems/extras/welcome_back.gd:56
-#: ui/globe_view.gd:758 ui/upgrade_card.gd:259
+#: steam/demo_end_screen.gd:124 systems/remote_progress.gd:312 ui/globe_view.gd:758
+#: ui/upgrade_card.gd:260
 msgid "%d min"
 msgstr "%d 分"
 
@@ -2107,7 +2103,7 @@ msgstr "目標達成  ·  %s"
 msgid "Baler in! Fill your chest, then press [%s] for a bale."
 msgstr "ベーラー設置！チェストを満たして [%s] でベールを作ろう。"
 
-#: story/objectives.gd:1072 story/objectives.gd:1308 tools/walk_opening.gd:937
+#: story/objectives.gd:1072 story/objectives.gd:1308 tools/walk_opening.gd:1040
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "胸がいっぱい。[%s] を押してベールを作ろう。"
 
@@ -2459,19 +2455,19 @@ msgstr "依頼 %d 件で解放"
 msgid "Locked"
 msgstr "ロック中"
 
-#: systems/cradle_mode.gd:263
+#: systems/cradle_mode.gd:264
 msgid "Heirloom unlocked: %s, level %d. It travels with Lumi to every world."
 msgstr "家宝を解放：%s、レベル %d。Lumi といっしょにどの世界へも旅をする。"
 
-#: systems/cradle_mode.gd:313 systems/cradle_mode.gd:319
+#: systems/cradle_mode.gd:314 systems/cradle_mode.gd:320
 msgid "Fully grown"
 msgstr "最大レベル"
 
-#: systems/cradle_mode.gd:320
+#: systems/cradle_mode.gd:321
 msgid "Restore a planet for a pick, or unlocks with Ark milestones (next: %s, at %d restoration)"
 msgstr "惑星を再生すると選択がもらえる。またはアークの節目で解放（次：%s、再生度 %d）"
 
-#: systems/cradle_mode.gd:333
+#: systems/cradle_mode.gd:334
 msgid "Heirloom: %s, level %d. It travels with Lumi to every world."
 msgstr "家宝：%s、レベル %d。Lumi といっしょにどの世界へも旅をする。"
 
@@ -2483,7 +2479,7 @@ msgstr "コレクションの発見が %d 必要（いまは %d）"
 msgid "Needs %d Seed of the Week paint chips (%d so far)"
 msgstr "「今週のシード」のペイントチップが %d 枚必要（いま %d 枚）"
 
-#: systems/decor.gd:124 systems/research.gd:202 systems/robot_builder.gd:348
+#: systems/decor.gd:124 systems/research.gd:205 systems/robot_builder.gd:348
 #: systems/robot_builder.gd:404 ui/stations_panel.gd:101 ui/telescope_panel.gd:44
 msgid "Needs %s"
 msgstr "%s が必要"
@@ -2903,135 +2899,131 @@ msgstr "フレームレート確認の結果、下げました"
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "なめらかに動くようグラフィックを%sに設定しました。設定で変更できます。"
 
-#: systems/remote_progress.gd:288
-msgid "While you were away (%s), the crew here kept at it at a steady remote pace: %s cubes."
-msgstr "留守のあいだ（%s）、ここのクルーは遠隔のゆっくりペースで働き続けた：%s キューブ。"
+#: systems/remote_progress.gd:313
+msgid "While you were on another planet (%s of play), your robots here earned %s cubes."
+msgstr "別の星にいるあいだ（プレイ時間 %s）、ここのロボットが %s キューブかせいだよ。"
 
-#: systems/remote_progress.gd:302
+#: systems/remote_progress.gd:325
 msgid "No world in view."
 msgstr "視界に世界がない。"
 
-#: systems/remote_progress.gd:304
+#: systems/remote_progress.gd:327
 msgid "A care package is already on its way."
 msgstr "支援物資はもう向かっている。"
 
-#: systems/remote_progress.gd:306
+#: systems/remote_progress.gd:329
 msgid "Needs %s cubes."
 msgstr "%s キューブが必要。"
 
-#: systems/research.gd:184
+#: systems/research.gd:187
 msgid "Unknown research"
 msgstr "不明な研究"
 
-#: systems/research.gd:192
+#: systems/research.gd:195
 msgid "Already researched"
 msgstr "研究済み"
 
-#: systems/research.gd:194
+#: systems/research.gd:197
 msgid "Researching now"
 msgstr "研究中"
 
-#: systems/research.gd:196
+#: systems/research.gd:199
 msgid "Already queued"
 msgstr "すでに予約済み"
 
-#: systems/research.gd:208
+#: systems/research.gd:211
 msgid "Queue is full"
 msgstr "予約がいっぱい"
 
-#: systems/research.gd:356 ui/codex_screen.gd:893
+#: systems/research.gd:359 ui/codex_screen.gd:893
 msgid "%ds"
 msgstr "%d秒"
 
-#: systems/research.gd:403 systems/research.gd:464
+#: systems/research.gd:406 systems/research.gd:467
 msgid "Research: %s"
 msgstr "研究：%s"
 
-#: systems/research.gd:413
+#: systems/research.gd:416
 msgid "scoop reach"
 msgstr "スコップの届く距離"
 
-#: systems/research.gd:413
+#: systems/research.gd:416
 msgid "scoop width"
 msgstr "スコップの幅"
 
-#: systems/research.gd:413
+#: systems/research.gd:416
 msgid "compartment size"
 msgstr "コンテナ容量"
 
-#: systems/research.gd:414
+#: systems/research.gd:417
 msgid "bale value"
 msgstr "ベールの価値"
 
-#: systems/research.gd:414
+#: systems/research.gd:417
 msgid "magnet radius"
 msgstr "磁石の範囲"
 
-#: systems/research.gd:414
+#: systems/research.gd:417
 msgid "scoop speed"
 msgstr "スコップの速さ"
 
-#: systems/research.gd:415
+#: systems/research.gd:418
 msgid "field-note cubes"
 msgstr "フィールドノートのキューブ"
 
-#: systems/research.gd:415
+#: systems/research.gd:418
 msgid "research speed"
 msgstr "研究速度"
 
-#: systems/research.gd:415
+#: systems/research.gd:418
 msgid "lake clarity"
 msgstr "湖の透明度"
 
-#: systems/research.gd:416
+#: systems/research.gd:419
 msgid "speed"
 msgstr "速度"
 
-#: systems/research.gd:416
+#: systems/research.gd:419
 msgid "work rate"
 msgstr "作業効率"
 
-#: systems/research.gd:416
+#: systems/research.gd:419
 msgid "range"
 msgstr "範囲"
 
-#: systems/research.gd:417
+#: systems/research.gd:420
 msgid "bale quality"
 msgstr "ベールの品質"
 
-#: systems/research.gd:417
+#: systems/research.gd:420
 msgid "carry"
 msgstr "運搬量"
 
-#: systems/research.gd:418
+#: systems/research.gd:421
 msgid "plant growth"
 msgstr "植物の成長"
 
-#: systems/research.gd:418
+#: systems/research.gd:421
 msgid "seeds per bloom"
 msgstr "花1輪あたりの種"
 
-#: systems/research.gd:439
+#: systems/research.gd:442
 msgid "Unlocks the %s robot"
 msgstr "ロボット %s を解放"
 
-#: systems/research.gd:441
+#: systems/research.gd:444
 msgid "Unlocks %s seeds"
 msgstr "%sの種を解放"
 
-#: systems/research.gd:443
+#: systems/research.gd:446
 msgid "Unlocks: %s"
 msgstr "解放：%s"
 
-#: systems/research.gd:624
-msgid "While you were away, research finished: %s."
-msgstr "留守のあいだに研究が完了：%s。"
-
-#: systems/research.gd:663
+#: systems/research.gd:657
 msgid "New robot plans: %s. %s"
 msgstr "新しいロボットの設計図：%s。%s"
 
-#: systems/research.gd:668
+#: systems/research.gd:662
 msgid "Research complete: %s."
 msgstr "研究完了：%s。"
 
@@ -3362,54 +3354,6 @@ msgstr "チャレンジ達成"
 msgid "Keep exploring"
 msgstr "探索を続ける"
 
-#: systems/extras/welcome_back.gd:57
-msgid "%d h %d min"
-msgstr "%d 時間 %d 分"
-
-#: systems/extras/welcome_back.gd:69
-msgid "baled about %d bales"
-msgstr "ベールを約 %d 個プレスした"
-
-#: systems/extras/welcome_back.gd:71
-msgid "kept the base tidy"
-msgstr "基地をきれいに保った"
-
-#: systems/extras/welcome_back.gd:74 ui/codex_screen.gd:803
-msgid "Cubes earned"
-msgstr "稼いだキューブ"
-
-#: systems/extras/welcome_back.gd:76
-msgid "No hauler: Lumi cashed the stacked bales. A Haul Bug keeps them moving."
-msgstr "運搬役なし：積まれたベールは Lumi が換金した。Haul Bug がいれば流れが止まらない。"
-
-#: systems/extras/welcome_back.gd:78
-msgid "Plants grew"
-msgstr "育った植物"
-
-#: systems/extras/welcome_back.gd:80
-msgid "Bloomed (seeds)"
-msgstr "開花（種）"
-
-#: systems/extras/welcome_back.gd:82
-msgid "Scrubbers cleaned the air"
-msgstr "スクラバーが空気をきれいにした"
-
-#: systems/extras/welcome_back.gd:141
-msgid "WELCOME BACK"
-msgstr "おかえり"
-
-#: systems/extras/welcome_back.gd:142
-msgid "Away %s"
-msgstr "%s 不在"
-
-#: systems/extras/welcome_back.gd:163
-msgid "Robots work up to %d h while you're away."
-msgstr "不在のあいだ、ロボットは最大 %d 時間働く。"
-
-#: systems/extras/welcome_back.gd:166
-msgid "Back to work"
-msgstr "仕事に戻る"
-
 #: systems/glim/glim.gd:14
 msgid "Find Glim first"
 msgstr "まず Glim を見つけよう"
@@ -3506,7 +3450,7 @@ msgstr "消去して始める"
 msgid "Settings"
 msgstr "設定"
 
-#: tools/title_walk.gd:153 tools/walk_opening.gd:756 ui/main_menu.gd:413
+#: tools/title_walk.gd:153 tools/walk_opening.gd:866 ui/main_menu.gd:413
 #: ui/pause_menu.gd:91
 msgid "Quit"
 msgstr "終了"
@@ -3673,7 +3617,7 @@ msgstr "艦隊"
 msgid "Fabricator"
 msgstr "ファブリケーター"
 
-#: ui/bench_kit.gd:163 ui/upgrade_card.gd:222
+#: ui/bench_kit.gd:163 ui/upgrade_card.gd:223
 msgid "need %s"
 msgstr "あと%s"
 
@@ -4133,6 +4077,10 @@ msgstr "でこぼこベール"
 #: ui/codex_screen.gd:802
 msgid "Bales cashed in"
 msgstr "換金したベール"
+
+#: ui/codex_screen.gd:803
+msgid "Cubes earned"
+msgstr "稼いだキューブ"
 
 #: ui/codex_screen.gd:805 ui/globe_view.gd:233 data/hex_levels.json:levels[3].name
 msgid "Growing"
@@ -5723,8 +5671,8 @@ msgid "CUBES"
 msgstr "キューブ"
 
 #: ui/research_panel.gd:41
-msgid "Research costs cubes and takes real time. It keeps going while you play or are away."
-msgstr "研究はキューブと実時間がかかる。プレイ中も留守中も進む。"
+msgid "Research costs cubes and takes time. It keeps going while you play."
+msgstr "研究にはキューブと時間がかかるよ。遊んでいるあいだ進むよ。"
 
 #: ui/research_panel.gd:60
 msgid "RESEARCHING"
@@ -6462,11 +6410,11 @@ msgstr ""
 
 #: ui/telescope_view.gd:657
 msgid ""
-"Remote pace (%d%% of offline)\n"
+"Your robots there work while you play here.\n"
 "Waiting for you: %s cubes%s"
 msgstr ""
-"遠隔ペース（オフラインの %d%%）\n"
-"受け取り待ち：%s キューブ%s"
+"ここで遊んでいるあいだ、あっちのロボットも働くよ。\n"
+"待っているキューブ：%s%s"
 
 #: ui/telescope_view.gd:660
 msgid "Send a care package (%s cubes)"
@@ -6548,11 +6496,11 @@ msgstr "最大"
 msgid "Max (%d)"
 msgstr "最大（%d）"
 
-#: ui/upgrade_card.gd:222
+#: ui/upgrade_card.gd:223
 msgid "need %s · ~%s"
 msgstr "あと%s · 約%s"
 
-#: ui/upgrade_card.gd:227
+#: ui/upgrade_card.gd:228
 msgid "Where it comes from:  %s"
 msgstr "入手方法：  %s"
 
@@ -13027,8 +12975,8 @@ msgid "Irrigation"
 msgstr "灌漑"
 
 #: data/research.json:nodes[irrigation].desc
-msgid "Buried drip lines. The meadow drinks while you sleep."
-msgstr "地中に埋めた点滴チューブ。君が眠っているあいだも草原が水を飲む。"
+msgid "Buried drip lines. The meadow drinks while you are busy."
+msgstr "土にうめた点滴ホース。きみがいそがしいあいだに、草原が水をのむ。"
 
 #: data/research.json:nodes[field_notebook].name
 msgid "Field Notebook"
@@ -16712,6 +16660,61 @@ msgstr "あのガントリーは、お金が尽きたとき採掘船団をスク
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いている。帳簿は閉じたわ、{name}。私たちで収支を合わせた。"
+
+#~ msgid "While you were away, your robots earned %s cubes."
+#~ msgstr "るすの間に、ロボットがキューブを%s個かせいだ。"
+
+#~ msgid "While you were away (%s), the crew here kept at it at a steady remote pace: %s cubes."
+#~ msgstr "留守のあいだ（%s）、ここのクルーは遠隔のゆっくりペースで働き続けた：%s キューブ。"
+
+#~ msgid "While you were away, research finished: %s."
+#~ msgstr "留守のあいだに研究が完了：%s。"
+
+#~ msgid "%d h %d min"
+#~ msgstr "%d 時間 %d 分"
+
+#~ msgid "baled about %d bales"
+#~ msgstr "ベールを約 %d 個プレスした"
+
+#~ msgid "kept the base tidy"
+#~ msgstr "基地をきれいに保った"
+
+#~ msgid "No hauler: Lumi cashed the stacked bales. A Haul Bug keeps them moving."
+#~ msgstr "運搬役なし：積まれたベールは Lumi が換金した。Haul Bug がいれば流れが止まらない。"
+
+#~ msgid "Plants grew"
+#~ msgstr "育った植物"
+
+#~ msgid "Bloomed (seeds)"
+#~ msgstr "開花（種）"
+
+#~ msgid "Scrubbers cleaned the air"
+#~ msgstr "スクラバーが空気をきれいにした"
+
+#~ msgid "WELCOME BACK"
+#~ msgstr "おかえり"
+
+#~ msgid "Away %s"
+#~ msgstr "%s 不在"
+
+#~ msgid "Robots work up to %d h while you're away."
+#~ msgstr "不在のあいだ、ロボットは最大 %d 時間働く。"
+
+#~ msgid "Back to work"
+#~ msgstr "仕事に戻る"
+
+#~ msgid "Research costs cubes and takes real time. It keeps going while you play or are away."
+#~ msgstr "研究はキューブと実時間がかかる。プレイ中も留守中も進む。"
+
+#~ msgid ""
+#~ "Remote pace (%d%% of offline)\n"
+#~ "Waiting for you: %s cubes%s"
+#~ msgstr ""
+#~ "遠隔ペース（オフラインの %d%%）\n"
+#~ "受け取り待ち：%s キューブ%s"
+
+#~ msgid "Buried drip lines. The meadow drinks while you sleep."
+#~ msgstr "地中に埋めた点滴チューブ。君が眠っているあいだも草原が水を飲む。"
 
 #~ msgid "Dig the landmark out. Clean hexes here: %d / %d"
 #~ msgstr "目印を掘り出そう。ここのマスをきれいに：%d / %d"

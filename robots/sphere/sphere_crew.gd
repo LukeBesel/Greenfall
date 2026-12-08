@@ -4,9 +4,9 @@ extends Node3D
 ## are records. One brain runs both, so a robot behaves the same whether you watch it or not:
 ## - Jobs by cell id: claim_dirty() (nearest dirty cell of the hub region, or of the painted zone),
 ##   route() (SpherePath.astar_grid, water blocked except for skimmers), work_cell() (writes
-##   SphereCells and the SphereField ledger through SphereOffline.write_cell).
-## - Work rate: Offline.unit_rate(), the same per-robot maths as the offline jump (core/offline.gd,
-##   core/sphere_offline.gd). One code path for "off-screen" and "offline".
+##   SphereCells and the SphereField ledger through SphereWork.write_cell).
+## - Work rate: CrewRate.unit_rate() (core/crew_rate.gd), the same per-robot maths near and far. It
+##   runs on the frame delta only: a paused or closed game does no work (owner item 110).
 ## - Far crews: past DEMOTE_M from the focus (Lumi) a robot is demoted to a record and moved by
 ##   SphereCrewSim.advance (exact great-circle steps, no nodes); it is promoted back inside PROMOTE_M.
 ## - Every working near robot registers a streamer centre with its own small near ring, so its
@@ -40,8 +40,8 @@ var junk_view: Node  # hide_piece(pid)
 var focus: Node3D  # Lumi (null: every robot is far)
 var hub_cell: int = -1
 var depot_cell: int = -1
-## Hub region size in rings: scales with the planet's area per hub (SphereOffline.rings_for).
-var rings: int = SphereOffline.REGION_RINGS
+## Hub region size in rings: scales with the planet's area per hub (SphereWork.rings_for).
+var rings: int = SphereWork.REGION_RINGS
 var planet_id: String = "verdance"
 var visuals: bool = true
 ## Seconds between far-crew steps (records are cheap; a step can be any length).
@@ -134,7 +134,7 @@ func _exit_tree() -> void:
 func setup(p_grid: SphereGrid, p_cells: SphereCells, p_field: SphereField, p_surface: SphereSurface, p_swarm: SphereSwarm = null, p_streamer: SphereStreamer = null, p_planet: String = "verdance") -> void:
 	active = self  # [v3qa]
 	planet_id = p_planet
-	rings = SphereOffline.rings_for(p_grid, p_planet)
+	rings = SphereWork.rings_for(p_grid, p_planet)
 	if visuals and bale_view == null:
 		bale_view = SphereBales.new()
 		bale_view.name = "Bales"
@@ -337,6 +337,21 @@ func _hopper_contents(units: float) -> Dictionary:
 ## Where a hauler unloads: the nearest working scale (the Depot or an outpost's, as the flat
 ## Outposts.nearest_depot), and for a near hauler the conveyor's hopper when Stations.haul_drop
 ## says it is closer. Returns a unit direction; sets u["drop"].
+## [v14qa] The conveyor's hopper (world) when a Haul Bug stands within reach of it, else ZERO (the
+## bales are then sold as at the Depot: never dropped loose on the pad).
+const HOPPER_REACH_M: float = 5.0
+
+
+static func conveyor_drop_point(bot: Variant) -> Vector3:
+	if not (bot is Node3D) or not is_instance_valid(bot):
+		return Vector3.ZERO
+	var st: Stations = Stations.of(bot as Node3D)
+	if st == null or st.conveyor == null or not is_instance_valid(st.conveyor):
+		return Vector3.ZERO
+	var hp: Vector3 = st.conveyor._g(st.conveyor.hopper_pos())
+	return hp if (bot as Node3D).global_position.distance_to(hp) < HOPPER_REACH_M else Vector3.ZERO
+
+
 func _haul_target(u: Dictionary) -> Vector3:
 	u["drop"] = ""
 	var d: Vector3 = drop_dir(int(u["hub"]))  # [v6crew] its own hub's drop point
@@ -679,10 +694,13 @@ func water_dirty(c: int) -> bool:
 
 ## Junk units in an untouched cell: a land hex, or a lake hex's floaters.
 func units_per(c: int) -> float:
-	return SphereOffline.UNITS_PER_WATER_CELL if cells.state[c] == 5 else SphereOffline.UNITS_PER_CELL
+	return SphereWork.UNITS_PER_WATER_CELL if cells.state[c] == 5 else SphereWork.UNITS_PER_CELL
 
 
 func route(from: int, to: int, role: String = "clean") -> PackedInt32Array:
+	if role != "skim":  # [v14qa] a bale lying on a lake hex, or a robot that stepped onto one: route from / to the nearest shore
+		from = land_cell(from)
+		to = land_cell(to)
 	if from == to:
 		return PackedInt32Array([to])
 	var pass_fn: Callable = func(c: int) -> bool: return cells.state[c] != 5 and not blocked.has(c)
@@ -735,7 +753,7 @@ func junk_left(c: int) -> float:
 func work_cell(c: int, left: float) -> void:
 	_touched[c] = true
 	var was_dirty: bool = cells.is_dirty(c) or water_dirty(c)
-	var gone: PackedInt32Array = SphereOffline.write_cell(cells, field, c, left)
+	var gone: PackedInt32Array = SphereWork.write_cell(cells, field, c, left)
 	if left > SphereCells.CLEAN_LEFT and (cells.is_dirty(c) or water_dirty(c)):  # [v2feel]
 		_left[c] = [left, _real_left(c)]
 	else:
@@ -1218,13 +1236,18 @@ func _arrive(u: Dictionary) -> void:
 			for x: float in u["carry"]:
 				v += x
 			u["log"]["hauled"] = float(u["log"]["hauled"]) + (u["carry"] as Array).size()
-			if str(u.get("drop", "")) == "conveyor" and add_cube_fn.is_valid() and u["bot"] != null:
+			var hp: Vector3 = conveyor_drop_point(u["bot"]) if str(u.get("drop", "")) == "conveyor" and add_cube_fn.is_valid() else Vector3.ZERO
+			if hp != Vector3.ZERO:
 				# Real bales onto the conveyor's hopper; the belt carries them to the Depot.
-				var at: Vector3 = (u["bot"] as SphereBot).global_position
+				# [v14qa] ON the hopper's pad (the belt takes only what lies there), stacked: they were
+				# dropped where the Haul Bug stopped, a step short of it, beside the Depot, where nothing
+				# picks a loose bale up (38 on the home pad by 91 bot minutes, travel helper's soak).
+				var k: int = 0
 				for x: float in u["carry"]:
 					var cube := JunkCube.create(BigNum.from_float(x), SphereBales.bale_info(10.0))
 					add_cube_fn.call(cube)
-					cube.global_position = at + surface.up_at(at) * 0.9
+					cube.global_position = hp + surface.up_at(hp) * (0.5 + 0.7 * k)
+					k += 1
 			else:
 				cash(v, int(u["hub"]))
 			(u["carry"] as Array).clear()
@@ -1276,7 +1299,7 @@ func _work(u: Dictionary, dt: float) -> void:
 		return
 	var upc: float = units_per(c)
 	var have: float = junk_left(c) * upc
-	var take: float = minf(have, Offline.unit_rate(str(u["type"]), int(u["tier"])) * dt)
+	var take: float = minf(have, CrewRate.unit_rate(str(u["type"]), int(u["tier"])) * dt)
 	work_cell(c, (have - take) / upc)
 	u["hopper"] = float(u["hopper"]) + take
 	u["log"]["junk"] = float(u["log"]["junk"]) + take
@@ -1288,7 +1311,7 @@ func _work(u: Dictionary, dt: float) -> void:
 
 
 ## A near robot on a hex with real pieces: it drives to the nearest piece, scoops it (the arm
-## animates while `working`) and takes it whole, at the same Offline.unit_rate as everywhere else
+## animates while `working`) and takes it whole, at the same CrewRate.unit_rate as everywhere else
 ## (work time accrues while it drives, as in the flat game's rate: travel + pick).
 const REACH_M: float = 1.1
 const PIECE_GIVEUP_S: float = 6.0
@@ -1312,7 +1335,7 @@ func _work_pieces(u: Dictionary, c: int, dt: float) -> void:
 		b.go_to_point(u["reach_at"])
 	var per_unit: float = units_per(c) / maxf(field.hex_total[c], 0.001)
 	var units: float = field.piece_vol[pid] * per_unit
-	u["acc"] = minf(float(u.get("acc", 0.0)) + Offline.unit_rate(str(u["type"]), int(u["tier"])) * dt, units * 2.0)
+	u["acc"] = minf(float(u.get("acc", 0.0)) + CrewRate.unit_rate(str(u["type"]), int(u["tier"])) * dt, units * 2.0)
 	u["piece_t"] = float(u.get("piece_t", 0.0)) + dt
 	var at: Vector3 = u.get("reach_at", field.piece_pos[pid])
 	var near: bool = b.global_position.distance_to(at) <= REACH_M + 0.4
@@ -1332,7 +1355,7 @@ func _work_pieces(u: Dictionary, c: int, dt: float) -> void:
 		if junk_view.has_method("refresh_hex"):
 			junk_view.call("refresh_hex", c)
 	var left: float = 1.0 - field.removed_fraction(c) if field.hex_clean[c] == 0 else 0.0
-	SphereOffline.write_cell(cells, field, c, left)
+	SphereWork.write_cell(cells, field, c, left)
 	cell_worked.emit(c)
 	u["pid"] = -1
 	u["hopper"] = float(u["hopper"]) + units
@@ -1465,7 +1488,7 @@ func _drop_bale(u: Dictionary) -> void:
 		return
 	u["hopper"] = 0.0
 	_bale_seq += 1
-	var value: float = Offline.units_value([{"type": u["type"], "tier": u["tier"]}], units_in)
+	var value: float = CrewRate.units_value([{"type": u["type"], "tier": u["tier"]}], units_in)
 	# Dropped beside the robot (a little to its side, so a crew's bales don't stack in one spot).
 	var d: Vector3 = unit_dir(u)
 	var side: Vector3 = SphereMath.any_perpendicular(d).rotated(d, randf() * TAU)
@@ -1482,6 +1505,20 @@ func _drop_bale(u: Dictionary) -> void:
 
 
 ## Nearest land cell centre to a lake cell (BFS, a few rings), or the cell itself.
+## [v14qa] c, or for a lake cell the nearest open land cell within 4 rings (c if none). From about
+## 68 bot minutes the home Haul Bugs stood "no path" for good (33-44 bales waiting at base 1 by
+## 88 min, main and v10base): bales Lumi pressed over a lake (Hover Jets) lay on lake cells, and a
+## Haul Bug that drove up to one stood on a lake cell itself; a land route can neither end nor
+## start there. The last stretch to the bale is the bale's own spot (_append_goal), as before.
+func land_cell(c: int) -> int:
+	if c < 0 or cells.state[c] != 5:
+		return c
+	for k: int in grid.cells_around(c, 4):
+		if cells.state[k] != 5 and not blocked.has(k):
+			return k
+	return c
+
+
 func _shore_of(c: int) -> Vector3:
 	for k: int in grid.cells_around(c, 4):
 		if cells.state[k] != 5 and not blocked.has(k):
