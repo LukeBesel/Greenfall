@@ -795,8 +795,8 @@ msgid "Waking the %s needs %s."
 msgstr "唤醒（%s）需要 %s。"
 
 #: planet/sites/hub_purpose.gd:366
-msgid "%s is awake. %s keeps cleaning when you fly on."
-msgstr "%s 醒来了。你飞走以后，%s 会继续清理。"
+msgid "%s is awake. %s keeps cleaning when you move on."
+msgstr "%s 醒来了。你离开以后，%s 会继续清理。"
 
 #: planet/sites/hub_purpose.gd:400
 msgid "%s grows: level %d."
@@ -2891,7 +2891,7 @@ msgid "Low"
 msgstr "低"
 
 #: systems/quality_detect.gd:139 ui/settings_panel.gd:261 ui/settings_panel.gd:365
-#: ui/settings_panel.gd:651
+#: ui/settings_panel.gd:653
 msgid "Medium"
 msgstr "中"
 
@@ -3415,7 +3415,7 @@ msgid "Glim blinks awake. He held on to the pod the whole way down, just to stay
 msgstr "Glim 眨眨眼醒了。他一路紧紧抓着逃生舱掉下来，只为了陪着 Lumi。"
 
 #: systems/glim/glim_director.gd:268 systems/glim/glim_director.gd:292
-msgid "Tap %s: Glim scans your hex for junk you missed. Hold %s for his upgrades."
+msgid "Tap %s: Glim scans your hex for trash you missed. Hold %s for his upgrades."
 msgstr "轻按 %s：Glim 会扫描你所在的六角格，找出漏掉的垃圾。长按 %s 查看他的升级。"
 
 #: systems/glim/glim_director.gd:288
@@ -3456,12 +3456,12 @@ msgid "Rename"
 msgstr "重命名"
 
 #: tools/title_walk.gd:70 tools/title_walk.gd:72 tools/title_walk.gd:77
-#: tools/title_walk.gd:78 ui/profile_picker.gd:117 ui/profile_picker.gd:239
+#: tools/title_walk.gd:78 ui/profile_picker.gd:117 ui/profile_picker.gd:240
 msgid "Delete"
 msgstr "删除"
 
 #: tools/title_walk.gd:75 tools/title_walk.gd:84 ui/lumi_builder.gd:191
-#: ui/profile_picker.gd:258 ui/profile_picker.gd:275
+#: ui/profile_picker.gd:259 ui/profile_picker.gd:276
 msgid "Cancel"
 msgstr "取消"
 
@@ -3469,7 +3469,7 @@ msgstr "取消"
 msgid "Play"
 msgstr "开始游戏"
 
-#: tools/title_walk.gd:87 ui/profile_picker.gd:219
+#: tools/title_walk.gd:87 ui/profile_picker.gd:220
 msgid "Erase and start"
 msgstr "删除并开始"
 
@@ -3616,7 +3616,7 @@ msgstr "初始配置：只有 Lumi。传家宝会添加更多。"
 msgid "Starting kit: %s"
 msgstr "初始配置：%s"
 
-#: ui/ark_bridge.gd:303 ui/settings_panel.gd:632
+#: ui/ark_bridge.gd:303 ui/settings_panel.gd:634
 msgid "Full"
 msgstr "完整"
 
@@ -5445,7 +5445,7 @@ msgstr "火箭飞行期间无法使用拍照模式。"
 msgid "Photo mode isn't available during a cinematic."
 msgstr "过场动画期间无法使用拍照模式。"
 
-#: ui/photo_mode.gd:361 ui/photo_mode.gd:414 ui/settings_panel.gd:425
+#: ui/photo_mode.gd:361 ui/photo_mode.gd:414 ui/settings_panel.gd:427
 msgid "Camera"
 msgstr "相机"
 
@@ -5453,7 +5453,7 @@ msgstr "相机"
 msgid "Mode"
 msgstr "模式"
 
-#: ui/photo_mode.gd:363 ui/settings_panel.gd:433
+#: ui/photo_mode.gd:363 ui/settings_panel.gd:435
 msgid "Field of view"
 msgstr "视野"
 
@@ -5490,7 +5490,7 @@ msgid "Blur"
 msgstr "模糊"
 
 #: ui/photo_mode.gd:371 ui/photo_panel.gd:243 ui/photo_panel.gd:245
-#: ui/photo_panel.gd:283 ui/settings_panel.gd:741
+#: ui/photo_panel.gd:283 ui/settings_panel.gd:743
 msgid "Off"
 msgstr "关"
 
@@ -5603,7 +5603,7 @@ msgid "Exit"
 msgstr "退出"
 
 #: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
-#: ui/settings_panel.gd:741
+#: ui/settings_panel.gd:743
 msgid "On"
 msgstr "开"
 
@@ -5655,31 +5655,31 @@ msgstr "%s  ·  位于 %s"
 msgid "Bloom %d%%"
 msgstr "复苏 %d%%"
 
-#: ui/profile_picker.gd:140
+#: ui/profile_picker.gd:141
 msgid "%s seeds"
 msgstr "%s 颗种子"
 
-#: ui/profile_picker.gd:217
+#: ui/profile_picker.gd:218
 msgid "START OVER IN %s?"
 msgstr "要在 %s 中重新开始吗？"
 
-#: ui/profile_picker.gd:218
+#: ui/profile_picker.gd:219
 msgid "Everything in this profile will be erased. The other profiles stay as they are."
 msgstr "此存档中的所有内容都将被清除。其他存档保持不变。"
 
-#: ui/profile_picker.gd:237
+#: ui/profile_picker.gd:238
 msgid "DELETE %s?"
 msgstr "要删除 %s 吗？"
 
-#: ui/profile_picker.gd:238
+#: ui/profile_picker.gd:239
 msgid "This profile's progress will be erased. This can't be undone."
 msgstr "此存档的进度将被清除。此操作无法撤销。"
 
-#: ui/profile_picker.gd:244
+#: ui/profile_picker.gd:245
 msgid "RENAME PROFILE"
 msgstr "重命名存档"
 
-#: ui/profile_picker.gd:258
+#: ui/profile_picker.gd:259
 msgid "Save"
 msgstr "保存"
 
@@ -5975,15 +5975,15 @@ msgstr "画质预设"
 msgid "Fullscreen"
 msgstr "全屏"
 
-#: ui/settings_panel.gd:265 ui/settings_panel.gd:426
+#: ui/settings_panel.gd:265 ui/settings_panel.gd:428
 msgid "Mouse sensitivity"
 msgstr "鼠标灵敏度"
 
-#: ui/settings_panel.gd:270 ui/settings_panel.gd:619
+#: ui/settings_panel.gd:270 ui/settings_panel.gd:621
 msgid "System default"
 msgstr "跟随系统"
 
-#: ui/settings_panel.gd:271 ui/settings_panel.gd:616 ui/settings_panel.gd:620
+#: ui/settings_panel.gd:271 ui/settings_panel.gd:618 ui/settings_panel.gd:622
 msgid "Language"
 msgstr "语言"
 
@@ -6011,7 +6011,7 @@ msgstr "风声和动物"
 msgid "Volume"
 msgstr "音量"
 
-#: ui/settings_panel.gd:351 ui/settings_panel.gd:629 ui/settings_panel.gd:637
+#: ui/settings_panel.gd:351 ui/settings_panel.gd:631 ui/settings_panel.gd:639
 msgid "Interface"
 msgstr "界面"
 
@@ -6071,7 +6071,7 @@ msgstr "显示"
 msgid "V-Sync"
 msgstr "垂直同步"
 
-#: ui/settings_panel.gd:391 ui/settings_panel.gd:420
+#: ui/settings_panel.gd:391 ui/settings_panel.gd:422
 msgid "Bindings"
 msgstr "按键绑定"
 
@@ -6087,139 +6087,139 @@ msgstr "键盘 / 鼠标"
 msgid "CONTROLLER"
 msgstr "手柄"
 
-#: ui/settings_panel.gd:413
+#: ui/settings_panel.gd:415
 msgid "Reset to defaults"
 msgstr "恢复默认"
 
-#: ui/settings_panel.gd:420
+#: ui/settings_panel.gd:422
 msgid "Restore every key and controller binding."
 msgstr "恢复所有键盘和手柄绑定。"
 
-#: ui/settings_panel.gd:422
+#: ui/settings_panel.gd:424
 msgid "Button prompts"
 msgstr "按键图标"
 
-#: ui/settings_panel.gd:424
+#: ui/settings_panel.gd:426
 msgid "Controller art: Automatic follows the connected pad."
 msgstr "手柄图标：“自动”会跟随已连接的手柄。"
 
-#: ui/settings_panel.gd:429
+#: ui/settings_panel.gd:431
 msgid "Stick look speed"
 msgstr "摇杆视角速度"
 
-#: ui/settings_panel.gd:432
+#: ui/settings_panel.gd:434
 msgid "Invert look Y"
 msgstr "反转 Y 轴视角"
 
-#: ui/settings_panel.gd:436
+#: ui/settings_panel.gd:438
 msgid "Mouse smoothing"
 msgstr "鼠标平滑"
 
-#: ui/settings_panel.gd:437
+#: ui/settings_panel.gd:439
 msgid "Eases mouse look over a few frames."
 msgstr "在几帧内平滑鼠标视角。"
 
-#: ui/settings_panel.gd:438
+#: ui/settings_panel.gd:440
 msgid "Scooping"
 msgstr "铲取"
 
-#: ui/settings_panel.gd:439
+#: ui/settings_panel.gd:441
 msgid "Scoop button"
 msgstr "铲取按键"
 
-#: ui/settings_panel.gd:439
+#: ui/settings_panel.gd:441
 msgid "Hold"
 msgstr "按住"
 
-#: ui/settings_panel.gd:439
+#: ui/settings_panel.gd:441
 msgid "Toggle"
 msgstr "切换"
 
-#: ui/settings_panel.gd:480
+#: ui/settings_panel.gd:482
 msgid "press a button…"
 msgstr "请按一个按钮…"
 
-#: ui/settings_panel.gd:480
+#: ui/settings_panel.gd:482
 msgid "press a key…"
 msgstr "请按一个键…"
 
-#: ui/settings_panel.gd:512
+#: ui/settings_panel.gd:514
 msgid "Conflict: %s is used by both %s and %s."
 msgstr "冲突：%s 同时被 %s 和 %s 使用。"
 
-#: ui/settings_panel.gd:624
+#: ui/settings_panel.gd:626
 msgid "Comfort"
 msgstr "舒适度"
 
-#: ui/settings_panel.gd:625
+#: ui/settings_panel.gd:627
 msgid "Camera shake"
 msgstr "镜头晃动"
 
-#: ui/settings_panel.gd:627
+#: ui/settings_panel.gd:629
 msgid "Reduced motion"
 msgstr "减少动态效果"
 
-#: ui/settings_panel.gd:628
+#: ui/settings_panel.gd:630
 msgid "Calmer camera and fewer bouncy effects."
 msgstr "更平稳的镜头，更少的弹跳效果。"
 
-#: ui/settings_panel.gd:632
+#: ui/settings_panel.gd:634
 msgid "HUD"
 msgstr "HUD"
 
-#: ui/settings_panel.gd:632
+#: ui/settings_panel.gd:634
 msgid "Minimal"
 msgstr "精简"
 
-#: ui/settings_panel.gd:632
+#: ui/settings_panel.gd:634
 msgid "Hidden"
 msgstr "隐藏"
 
-#: ui/settings_panel.gd:633
+#: ui/settings_panel.gd:635
 msgid "Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."
 msgstr "精简：几秒后淡出额外信息。隐藏：只保留提示和消息。"
 
-#: ui/settings_panel.gd:643
+#: ui/settings_panel.gd:645
 msgid "Interface scale"
 msgstr "界面缩放"
 
-#: ui/settings_panel.gd:645
+#: ui/settings_panel.gd:647
 msgid "Size of menus, HUD and subtitles."
 msgstr "菜单、HUD 和字幕的大小。"
 
-#: ui/settings_panel.gd:646
+#: ui/settings_panel.gd:648
 msgid "Colour-blind palette"
 msgstr "色盲配色"
 
-#: ui/settings_panel.gd:647
+#: ui/settings_panel.gd:649
 msgid "Okabe-Ito colours for hex progress, the hopper meter and part rarity."
 msgstr "对六角格进度、料斗计量条和零件稀有度使用 Okabe-Ito 配色。"
 
-#: ui/settings_panel.gd:648 ui/settings_panel.gd:649
+#: ui/settings_panel.gd:650 ui/settings_panel.gd:651
 msgid "Subtitles"
 msgstr "字幕"
 
-#: ui/settings_panel.gd:650
+#: ui/settings_panel.gd:652
 msgid "WREN's lines."
 msgstr "WREN 的台词。"
 
-#: ui/settings_panel.gd:651
+#: ui/settings_panel.gd:653
 msgid "Subtitle size"
 msgstr "字幕大小"
 
-#: ui/settings_panel.gd:651
+#: ui/settings_panel.gd:653
 msgid "Small"
 msgstr "小"
 
-#: ui/settings_panel.gd:651
+#: ui/settings_panel.gd:653
 msgid "Large"
 msgstr "大"
 
-#: ui/settings_panel.gd:653
+#: ui/settings_panel.gd:655
 msgid "Subtitle background"
 msgstr "字幕背景"
 
-#: ui/settings_panel.gd:654
+#: ui/settings_panel.gd:656
 msgid "A solid backdrop behind subtitle text."
 msgstr "在字幕文字后加一层实色背景。"
 
@@ -7818,8 +7818,8 @@ msgid "Research the Multibot Blueprint."
 msgstr "研究 Multibot 蓝图。"
 
 #: data/codex.json:robots.multibot.desc
-msgid "A helper that cleans or carries bales. Not the fastest at anything, but always where it is needed."
-msgstr "一个会清理或搬运垃圾块的帮手。哪样都不算最快，但总在需要它的地方。"
+msgid "A robot that cleans or carries bales. Not the fastest at anything, but always where it is needed."
+msgstr "一台会清理或搬运捆包的机器人。哪样都不算最快，但总在需要它的地方。"
 
 #: data/codex.json:robots.skimmer.hint
 msgid "Build a Skimmer."
@@ -12511,6 +12511,10 @@ msgstr "Haul Bug 图纸"
 msgid "WREN is looking for Haul Bug plans. Keep your Scoopie busy."
 msgstr "WREN 正在找 Haul Bug 的图纸。让你的 Scoopie 多干活吧。"
 
+#: data/research.json:story_unlocks[haul_rig].line
+msgid "Your Scoopie's bales are piling up, Lumi. I found plans for a Haul Bug: it carries bales to the scale. Build one at the Bot Bay!"
+msgstr "Lumi，你的 Scoopie 压的捆包越堆越多了。我找到了 Haul Bug 的图纸：它会把捆包运到秤那里。去机器人舱造一台吧！"
+
 #: data/research.json:story_unlocks[skimmer_rig].name
 msgid "Skimmer Plans"
 msgstr "Skimmer 图纸"
@@ -12518,6 +12522,10 @@ msgstr "Skimmer 图纸"
 #: data/research.json:story_unlocks[skimmer_rig].hint
 msgid "Comes later: WREN will send Skimmer plans once the land is greening."
 msgstr "以后才有：等大地开始变绿，WREN 会发来 Skimmer 的图纸。"
+
+#: data/research.json:story_unlocks[skimmer_rig].line
+msgid "The lakes are full of floating trash. I've sent you plans for a Skimmer: it nets what floats. Build one at the Bot Bay."
+msgstr "湖里漂满了垃圾。我把 Skimmer 的图纸发给你了：它能把漂着的东西捞起来。去机器人舱造一台吧。"
 
 #: data/research.json:branches[robotics].name
 msgid "Robotics"
@@ -12616,8 +12624,8 @@ msgid "Multibot Blueprint"
 msgstr "Multibot 蓝图"
 
 #: data/research.json:nodes[multibot_blueprint].desc
-msgid "A helper that cleans or carries bales, wherever the crew is short. Jack of all trades."
-msgstr "哪个队伍缺人，它就去清理或搬运垃圾块。样样都能干。"
+msgid "A robot that cleans or carries bales, wherever the crew is short. Jack of all trades."
+msgstr "哪个队伍缺人，它就去清理或搬运捆包。样样都能干的机器人。"
 
 #: data/research.json:nodes[swarm_sync].name
 msgid "Swarm Sync"
@@ -15688,20 +15696,12 @@ msgid "Wave after wave. We're not finishing a job any more, {name}. We're tendin
 msgstr "一波接一波。我们已经不是在完成一项工作了，{name}。我们是在照料一座花园。"
 
 #: data/wren_lines.json:walk_half
-msgid "...halfway... keep going..."
-msgstr "……一半了……继续……"
-
-#: data/wren_lines.json:walk_half
 msgid "Halfway, Lumi. The base is still working behind you."
 msgstr "走了一半了，Lumi。身后的基地还在工作。"
 
 #: data/wren_lines.json:walk_half
 msgid "Halfway. Your robots are still working back home."
 msgstr "走了一半了。你的机器人还在家里工作。"
-
-#: data/wren_lines.json:walk_sea
-msgid "...water ahead... the sea..."
-msgstr "……前面有水……是大海……"
 
 #: data/wren_lines.json:walk_sea
 msgid "That's the sea. Garden Row is on the shore."
@@ -16362,6 +16362,24 @@ msgstr "资金耗尽时，那座龙门吊把采矿船队拆成了废铁。方舟
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了，{name}。我们把它平了。"
+
+#~ msgid "Tap %s: Glim scans your hex for junk you missed. Hold %s for his upgrades."
+#~ msgstr "轻按 %s：Glim 会扫描你所在的六角格，找出漏掉的垃圾。长按 %s 查看他的升级。"
+
+#~ msgid "...halfway... keep going..."
+#~ msgstr "……一半了……继续……"
+
+#~ msgid "...water ahead... the sea..."
+#~ msgstr "……前面有水……是大海……"
+
+#~ msgid "%s is awake. %s keeps cleaning when you fly on."
+#~ msgstr "%s 醒来了。你飞走以后，%s 会继续清理。"
+
+#~ msgid "A helper that cleans or carries bales. Not the fastest at anything, but always where it is needed."
+#~ msgstr "一个会清理或搬运垃圾块的帮手。哪样都不算最快，但总在需要它的地方。"
+
+#~ msgid "A helper that cleans or carries bales, wherever the crew is short. Jack of all trades."
+#~ msgstr "哪个队伍缺人，它就去清理或搬运垃圾块。样样都能干。"
 
 #~ msgid "Scoop junk"
 #~ msgstr "铲废料"

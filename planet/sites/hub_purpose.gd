@@ -363,7 +363,7 @@ func wake(i: int, free: bool = false) -> bool:
 	EventBus.shake_requested.emit(0.25)
 	# [v13goals] Far-bases helper: the wake was six toasts at once. One toast: the line, then what it
 	# gave on one row under it.
-	var head: String = tr("%s is awake. %s keeps cleaning when you fly on.") % [HubPlan.landmark_name(planet, i), HubPlan.hub_name(planet, i)]
+	var head: String = tr("%s is awake. %s keeps cleaning when you move on.") % [HubPlan.landmark_name(planet, i), HubPlan.hub_name(planet, i)]
 	# [clarity] The wake is one moment: one line. It says the base is awake and, under it, the one
 	# thing Lumi came for (the rocket piece). The row of everything else it gave (cubes, boosts, the
 	# trade line) ran over three more lines on the bar; the counters and the card show those.
@@ -566,7 +566,7 @@ func _refresh() -> void:
 			elif HubPlan.is_main(planet, site) and HubPlan.restored_main(planet) >= HubPlan.main_total(planet):
 				# [v9c] The drive is built from this rocket's list (E, Other planets); "fly home" sent
 				# the player away from the rocket the card's beam stands on.
-				body = tr("All %d bases stand. Build the drive at the rocket.") % HubPlan.main_total(planet) if Homeward.drive() < 5 else status_text(site)
+				body = tr("All %d bases stand. Build the drive at the rocket.") % HubPlan.main_total(planet) if Homeward.drive() < 5 and not Homeward.ends_here() else status_text(site)  # [end] one planet: no drive, the card says "Go home"
 	card_text = (title + ": " + body) if body != "" else ""
 	# [clarity] ONE card: while the objective card is on this base's own step ("Wake base N": it shows
 	# this same line and count, Objectives._far_step) or on the flight this line names, the station's

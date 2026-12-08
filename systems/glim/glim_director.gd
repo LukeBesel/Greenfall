@@ -265,7 +265,7 @@ func play_repair() -> void:
 	GameState.inc_stat("glim_found")
 	var key: String = Settings.glyph("glim_scan")
 	get_tree().create_timer(6.0).timeout.connect(func() -> void:
-		EventBus.toast.emit(tr("Tap %s: Glim scans your hex for junk you missed. Hold %s for his upgrades.") % [key, key], "hint"))
+		EventBus.toast.emit(tr("Tap %s: Glim scans your hex for trash you missed. Hold %s for his upgrades.") % [key, key], "hint"))
 	print("[glim] repaired at %.1f min played" % (float(GameState.stats.get("time_played", 0.0)) / 60.0))
 
 
@@ -289,7 +289,7 @@ func find_now(reason: String = "junk") -> void:
 	else:
 		EventBus.toast.emit(tr("Something in the trash blinks back at you: Glim, a little lantern robot! He'll light the way at night."), "story")
 	get_tree().create_timer(4.0).timeout.connect(func() -> void:
-		EventBus.toast.emit(tr("Tap %s: Glim scans your hex for junk you missed. Hold %s for his upgrades.") % [key, key], "tip"))
+		EventBus.toast.emit(tr("Tap %s: Glim scans your hex for trash you missed. Hold %s for his upgrades.") % [key, key], "tip"))
 	GameState.inc_stat("glim_found")
 	print("[glim] found (%s) at %.1f min played" % [reason, float(GameState.stats.get("time_played", 0.0)) / 60.0])
 

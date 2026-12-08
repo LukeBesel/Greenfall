@@ -795,8 +795,8 @@ msgid "Waking the %s needs %s."
 msgstr "Zum Wecken (%s) fehlen: %s."
 
 #: planet/sites/hub_purpose.gd:366
-msgid "%s is awake. %s keeps cleaning when you fly on."
-msgstr "%s ist wach. %s räumt weiter auf, wenn du weiterfliegst."
+msgid "%s is awake. %s keeps cleaning when you move on."
+msgstr "%s ist wach. %s räumt weiter auf, wenn du weiterziehst."
 
 #: planet/sites/hub_purpose.gd:400
 msgid "%s grows: level %d."
@@ -2903,7 +2903,7 @@ msgid "Low"
 msgstr "Niedrig"
 
 #: systems/quality_detect.gd:139 ui/settings_panel.gd:261 ui/settings_panel.gd:365
-#: ui/settings_panel.gd:651
+#: ui/settings_panel.gd:653
 msgid "Medium"
 msgstr "Mittel"
 
@@ -3427,8 +3427,8 @@ msgid "Glim blinks awake. He held on to the pod the whole way down, just to stay
 msgstr "Glim blinzelt und wacht auf. Er hat sich den ganzen Weg nach unten an der Kapsel festgehalten, nur um bei Lumi zu bleiben."
 
 #: systems/glim/glim_director.gd:268 systems/glim/glim_director.gd:292
-msgid "Tap %s: Glim scans your hex for junk you missed. Hold %s for his upgrades."
-msgstr "Tippe %s: Glim scannt dein Hexfeld nach übersehenem Schrott. Halte %s für seine Upgrades."
+msgid "Tap %s: Glim scans your hex for trash you missed. Hold %s for his upgrades."
+msgstr "Tippe %s: Glim scannt dein Hexfeld nach übersehenem Müll. Halte %s für seine Upgrades."
 
 #: systems/glim/glim_director.gd:288
 msgid "A little lantern robot flickers awake in the trash beside you: Glim! He'll light the way at night."
@@ -3468,12 +3468,12 @@ msgid "Rename"
 msgstr "Umbenennen"
 
 #: tools/title_walk.gd:70 tools/title_walk.gd:72 tools/title_walk.gd:77
-#: tools/title_walk.gd:78 ui/profile_picker.gd:117 ui/profile_picker.gd:239
+#: tools/title_walk.gd:78 ui/profile_picker.gd:117 ui/profile_picker.gd:240
 msgid "Delete"
 msgstr "Löschen"
 
 #: tools/title_walk.gd:75 tools/title_walk.gd:84 ui/lumi_builder.gd:191
-#: ui/profile_picker.gd:258 ui/profile_picker.gd:275
+#: ui/profile_picker.gd:259 ui/profile_picker.gd:276
 msgid "Cancel"
 msgstr "Abbrechen"
 
@@ -3481,7 +3481,7 @@ msgstr "Abbrechen"
 msgid "Play"
 msgstr "Spielen"
 
-#: tools/title_walk.gd:87 ui/profile_picker.gd:219
+#: tools/title_walk.gd:87 ui/profile_picker.gd:220
 msgid "Erase and start"
 msgstr "Löschen und starten"
 
@@ -3628,7 +3628,7 @@ msgstr "Startausrüstung: nur Lumi. Erbstücke legen etwas drauf."
 msgid "Starting kit: %s"
 msgstr "Startausrüstung: %s"
 
-#: ui/ark_bridge.gd:303 ui/settings_panel.gd:632
+#: ui/ark_bridge.gd:303 ui/settings_panel.gd:634
 msgid "Full"
 msgstr "Voll"
 
@@ -5461,7 +5461,7 @@ msgstr "Der Fotomodus ist während eines Raketenflugs nicht verfügbar."
 msgid "Photo mode isn't available during a cinematic."
 msgstr "Der Fotomodus ist während einer Zwischensequenz nicht verfügbar."
 
-#: ui/photo_mode.gd:361 ui/photo_mode.gd:414 ui/settings_panel.gd:425
+#: ui/photo_mode.gd:361 ui/photo_mode.gd:414 ui/settings_panel.gd:427
 msgid "Camera"
 msgstr "Kamera"
 
@@ -5469,7 +5469,7 @@ msgstr "Kamera"
 msgid "Mode"
 msgstr "Modus"
 
-#: ui/photo_mode.gd:363 ui/settings_panel.gd:433
+#: ui/photo_mode.gd:363 ui/settings_panel.gd:435
 msgid "Field of view"
 msgstr "Sichtfeld"
 
@@ -5506,7 +5506,7 @@ msgid "Blur"
 msgstr "Unschärfe"
 
 #: ui/photo_mode.gd:371 ui/photo_panel.gd:243 ui/photo_panel.gd:245
-#: ui/photo_panel.gd:283 ui/settings_panel.gd:741
+#: ui/photo_panel.gd:283 ui/settings_panel.gd:743
 msgid "Off"
 msgstr "Aus"
 
@@ -5619,7 +5619,7 @@ msgid "Exit"
 msgstr "Beenden"
 
 #: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
-#: ui/settings_panel.gd:741
+#: ui/settings_panel.gd:743
 msgid "On"
 msgstr "An"
 
@@ -5672,31 +5672,31 @@ msgstr "%s  ·  auf %s"
 msgid "Bloom %d%%"
 msgstr "Blüte %d%%"
 
-#: ui/profile_picker.gd:140
+#: ui/profile_picker.gd:141
 msgid "%s seeds"
 msgstr "%s Samen"
 
-#: ui/profile_picker.gd:217
+#: ui/profile_picker.gd:218
 msgid "START OVER IN %s?"
 msgstr "IN %s NEU ANFANGEN?"
 
-#: ui/profile_picker.gd:218
+#: ui/profile_picker.gd:219
 msgid "Everything in this profile will be erased. The other profiles stay as they are."
 msgstr "Alles in diesem Profil wird gelöscht. Die anderen Profile bleiben, wie sie sind."
 
-#: ui/profile_picker.gd:237
+#: ui/profile_picker.gd:238
 msgid "DELETE %s?"
 msgstr "%s LÖSCHEN?"
 
-#: ui/profile_picker.gd:238
+#: ui/profile_picker.gd:239
 msgid "This profile's progress will be erased. This can't be undone."
 msgstr "Der Fortschritt dieses Profils wird gelöscht. Das lässt sich nicht rückgängig machen."
 
-#: ui/profile_picker.gd:244
+#: ui/profile_picker.gd:245
 msgid "RENAME PROFILE"
 msgstr "PROFIL UMBENENNEN"
 
-#: ui/profile_picker.gd:258
+#: ui/profile_picker.gd:259
 msgid "Save"
 msgstr "Speichern"
 
@@ -5992,15 +5992,15 @@ msgstr "Qualitätsstufe"
 msgid "Fullscreen"
 msgstr "Vollbild"
 
-#: ui/settings_panel.gd:265 ui/settings_panel.gd:426
+#: ui/settings_panel.gd:265 ui/settings_panel.gd:428
 msgid "Mouse sensitivity"
 msgstr "Mausempfindlichkeit"
 
-#: ui/settings_panel.gd:270 ui/settings_panel.gd:619
+#: ui/settings_panel.gd:270 ui/settings_panel.gd:621
 msgid "System default"
 msgstr "Systemstandard"
 
-#: ui/settings_panel.gd:271 ui/settings_panel.gd:616 ui/settings_panel.gd:620
+#: ui/settings_panel.gd:271 ui/settings_panel.gd:618 ui/settings_panel.gd:622
 msgid "Language"
 msgstr "Sprache"
 
@@ -6028,7 +6028,7 @@ msgstr "Wind und Tiere"
 msgid "Volume"
 msgstr "Lautstärke"
 
-#: ui/settings_panel.gd:351 ui/settings_panel.gd:629 ui/settings_panel.gd:637
+#: ui/settings_panel.gd:351 ui/settings_panel.gd:631 ui/settings_panel.gd:639
 msgid "Interface"
 msgstr "Oberfläche"
 
@@ -6088,7 +6088,7 @@ msgstr "Anzeige"
 msgid "V-Sync"
 msgstr "V-Sync"
 
-#: ui/settings_panel.gd:391 ui/settings_panel.gd:420
+#: ui/settings_panel.gd:391 ui/settings_panel.gd:422
 msgid "Bindings"
 msgstr "Belegung"
 
@@ -6104,139 +6104,139 @@ msgstr "TASTATUR / MAUS"
 msgid "CONTROLLER"
 msgstr "CONTROLLER"
 
-#: ui/settings_panel.gd:413
+#: ui/settings_panel.gd:415
 msgid "Reset to defaults"
 msgstr "Standard wiederherstellen"
 
-#: ui/settings_panel.gd:420
+#: ui/settings_panel.gd:422
 msgid "Restore every key and controller binding."
 msgstr "Alle Tasten- und Controller-Belegungen zurücksetzen."
 
-#: ui/settings_panel.gd:422
+#: ui/settings_panel.gd:424
 msgid "Button prompts"
 msgstr "Tastensymbole"
 
-#: ui/settings_panel.gd:424
+#: ui/settings_panel.gd:426
 msgid "Controller art: Automatic follows the connected pad."
 msgstr "Controller-Grafik: Automatisch folgt dem verbundenen Pad."
 
-#: ui/settings_panel.gd:429
+#: ui/settings_panel.gd:431
 msgid "Stick look speed"
 msgstr "Stick-Blicktempo"
 
-#: ui/settings_panel.gd:432
+#: ui/settings_panel.gd:434
 msgid "Invert look Y"
 msgstr "Blick Y umkehren"
 
-#: ui/settings_panel.gd:436
+#: ui/settings_panel.gd:438
 msgid "Mouse smoothing"
 msgstr "Mausglättung"
 
-#: ui/settings_panel.gd:437
+#: ui/settings_panel.gd:439
 msgid "Eases mouse look over a few frames."
 msgstr "Glättet die Mausbewegung über einige Frames."
 
-#: ui/settings_panel.gd:438
+#: ui/settings_panel.gd:440
 msgid "Scooping"
 msgstr "Schaufeln"
 
-#: ui/settings_panel.gd:439
+#: ui/settings_panel.gd:441
 msgid "Scoop button"
 msgstr "Schaufeltaste"
 
-#: ui/settings_panel.gd:439
+#: ui/settings_panel.gd:441
 msgid "Hold"
 msgstr "Halten"
 
-#: ui/settings_panel.gd:439
+#: ui/settings_panel.gd:441
 msgid "Toggle"
 msgstr "Umschalten"
 
-#: ui/settings_panel.gd:480
+#: ui/settings_panel.gd:482
 msgid "press a button…"
 msgstr "Taste am Controller drücken…"
 
-#: ui/settings_panel.gd:480
+#: ui/settings_panel.gd:482
 msgid "press a key…"
 msgstr "Taste drücken…"
 
-#: ui/settings_panel.gd:512
+#: ui/settings_panel.gd:514
 msgid "Conflict: %s is used by both %s and %s."
 msgstr "Konflikt: %s ist sowohl für %s als auch für %s belegt."
 
-#: ui/settings_panel.gd:624
+#: ui/settings_panel.gd:626
 msgid "Comfort"
 msgstr "Komfort"
 
-#: ui/settings_panel.gd:625
+#: ui/settings_panel.gd:627
 msgid "Camera shake"
 msgstr "Kamerawackeln"
 
-#: ui/settings_panel.gd:627
+#: ui/settings_panel.gd:629
 msgid "Reduced motion"
 msgstr "Weniger Bewegung"
 
-#: ui/settings_panel.gd:628
+#: ui/settings_panel.gd:630
 msgid "Calmer camera and fewer bouncy effects."
 msgstr "Ruhigere Kamera und weniger hüpfende Effekte."
 
-#: ui/settings_panel.gd:632
+#: ui/settings_panel.gd:634
 msgid "HUD"
 msgstr "HUD"
 
-#: ui/settings_panel.gd:632
+#: ui/settings_panel.gd:634
 msgid "Minimal"
 msgstr "Minimal"
 
-#: ui/settings_panel.gd:632
+#: ui/settings_panel.gd:634
 msgid "Hidden"
 msgstr "Aus"
 
-#: ui/settings_panel.gd:633
+#: ui/settings_panel.gd:635
 msgid "Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."
 msgstr "Minimal blendet Extras nach ein paar Sekunden aus. Aus zeigt nur Hinweise und Nachrichten."
 
-#: ui/settings_panel.gd:643
+#: ui/settings_panel.gd:645
 msgid "Interface scale"
 msgstr "Oberflächengröße"
 
-#: ui/settings_panel.gd:645
+#: ui/settings_panel.gd:647
 msgid "Size of menus, HUD and subtitles."
 msgstr "Größe von Menüs, HUD und Untertiteln."
 
-#: ui/settings_panel.gd:646
+#: ui/settings_panel.gd:648
 msgid "Colour-blind palette"
 msgstr "Farbenblind-Palette"
 
-#: ui/settings_panel.gd:647
+#: ui/settings_panel.gd:649
 msgid "Okabe-Ito colours for hex progress, the hopper meter and part rarity."
 msgstr "Okabe-Ito-Farben für Hexfeld-Fortschritt, Trichteranzeige und Teile-Seltenheit."
 
-#: ui/settings_panel.gd:648 ui/settings_panel.gd:649
+#: ui/settings_panel.gd:650 ui/settings_panel.gd:651
 msgid "Subtitles"
 msgstr "Untertitel"
 
-#: ui/settings_panel.gd:650
+#: ui/settings_panel.gd:652
 msgid "WREN's lines."
 msgstr "WRENs Zeilen."
 
-#: ui/settings_panel.gd:651
+#: ui/settings_panel.gd:653
 msgid "Subtitle size"
 msgstr "Untertitelgröße"
 
-#: ui/settings_panel.gd:651
+#: ui/settings_panel.gd:653
 msgid "Small"
 msgstr "Klein"
 
-#: ui/settings_panel.gd:651
+#: ui/settings_panel.gd:653
 msgid "Large"
 msgstr "Groß"
 
-#: ui/settings_panel.gd:653
+#: ui/settings_panel.gd:655
 msgid "Subtitle background"
 msgstr "Untertitel-Hintergrund"
 
-#: ui/settings_panel.gd:654
+#: ui/settings_panel.gd:656
 msgid "A solid backdrop behind subtitle text."
 msgstr "Ein fester Hintergrund hinter dem Untertiteltext."
 
@@ -7835,8 +7835,8 @@ msgid "Research the Multibot Blueprint."
 msgstr "Erforsche den Multibot-Bauplan."
 
 #: data/codex.json:robots.multibot.desc
-msgid "A helper that cleans or carries bales. Not the fastest at anything, but always where it is needed."
-msgstr "Ein Helfer, der sauber macht oder Ballen trägt. Nirgends der Schnellste, aber immer da, wo er gebraucht wird."
+msgid "A robot that cleans or carries bales. Not the fastest at anything, but always where it is needed."
+msgstr "Ein Roboter, der sauber macht oder Ballen trägt. Nirgends der Schnellste, aber immer da, wo er gebraucht wird."
 
 #: data/codex.json:robots.skimmer.hint
 msgid "Build a Skimmer."
@@ -12528,6 +12528,10 @@ msgstr "Haul-Bug-Pläne"
 msgid "WREN is looking for Haul Bug plans. Keep your Scoopie busy."
 msgstr "WREN sucht nach Plänen für den Haul Bug. Halt deinen Scoopie auf Trab."
 
+#: data/research.json:story_unlocks[haul_rig].line
+msgid "Your Scoopie's bales are piling up, Lumi. I found plans for a Haul Bug: it carries bales to the scale. Build one at the Bot Bay!"
+msgstr "Die Ballen deines Scoopies stapeln sich, Lumi. Ich habe Pläne für einen Haul Bug gefunden: Er trägt Ballen zur Waage. Bau einen in der Bot-Bucht!"
+
 #: data/research.json:story_unlocks[skimmer_rig].name
 msgid "Skimmer Plans"
 msgstr "Skimmer-Pläne"
@@ -12535,6 +12539,10 @@ msgstr "Skimmer-Pläne"
 #: data/research.json:story_unlocks[skimmer_rig].hint
 msgid "Comes later: WREN will send Skimmer plans once the land is greening."
 msgstr "Kommt später: WREN schickt Skimmer-Pläne, sobald das Land grün wird."
+
+#: data/research.json:story_unlocks[skimmer_rig].line
+msgid "The lakes are full of floating trash. I've sent you plans for a Skimmer: it nets what floats. Build one at the Bot Bay."
+msgstr "Die Seen sind voller treibendem Müll. Ich habe dir Pläne für einen Skimmer geschickt: Er fischt, was schwimmt. Bau einen in der Bot-Bucht."
 
 #: data/research.json:branches[robotics].name
 msgid "Robotics"
@@ -12633,8 +12641,8 @@ msgid "Multibot Blueprint"
 msgstr "Multibot-Bauplan"
 
 #: data/research.json:nodes[multibot_blueprint].desc
-msgid "A helper that cleans or carries bales, wherever the crew is short. Jack of all trades."
-msgstr "Ein Helfer, der sauber macht oder Ballen trägt, wo der Crew jemand fehlt. Ein Alleskönner."
+msgid "A robot that cleans or carries bales, wherever the crew is short. Jack of all trades."
+msgstr "Ein Roboter, der sauber macht oder Ballen trägt, wo der Crew jemand fehlt. Ein Alleskönner."
 
 #: data/research.json:nodes[swarm_sync].name
 msgid "Swarm Sync"
@@ -15705,20 +15713,12 @@ msgid "Wave after wave. We're not finishing a job any more, {name}. We're tendin
 msgstr "Welle um Welle. Wir erledigen keinen Job mehr, {name}. Wir pflegen einen Garten."
 
 #: data/wren_lines.json:walk_half
-msgid "...halfway... keep going..."
-msgstr "...halb geschafft... weiter..."
-
-#: data/wren_lines.json:walk_half
 msgid "Halfway, Lumi. The base is still working behind you."
 msgstr "Halb geschafft, Lumi. Hinter dir arbeitet die Basis weiter."
 
 #: data/wren_lines.json:walk_half
 msgid "Halfway. Your robots are still working back home."
 msgstr "Halb geschafft. Deine Roboter arbeiten zu Hause weiter."
-
-#: data/wren_lines.json:walk_sea
-msgid "...water ahead... the sea..."
-msgstr "...Wasser voraus... das Meer..."
 
 #: data/wren_lines.json:walk_sea
 msgid "That's the sea. Garden Row is on the shore."
@@ -16379,6 +16379,24 @@ msgstr "Dieser Portalkran verschrottete die Bergbauflotte, als das Geld ausging.
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Eine Rostwelt, grün. Die alten Kräne haben Blumen zu ihren Füßen. Die Bücher sind geschlossen, {name}. Wir haben sie ausgeglichen."
+
+#~ msgid "Tap %s: Glim scans your hex for junk you missed. Hold %s for his upgrades."
+#~ msgstr "Tippe %s: Glim scannt dein Hexfeld nach übersehenem Schrott. Halte %s für seine Upgrades."
+
+#~ msgid "...halfway... keep going..."
+#~ msgstr "...halb geschafft... weiter..."
+
+#~ msgid "...water ahead... the sea..."
+#~ msgstr "...Wasser voraus... das Meer..."
+
+#~ msgid "%s is awake. %s keeps cleaning when you fly on."
+#~ msgstr "%s ist wach. %s räumt weiter auf, wenn du weiterfliegst."
+
+#~ msgid "A helper that cleans or carries bales. Not the fastest at anything, but always where it is needed."
+#~ msgstr "Ein Helfer, der sauber macht oder Ballen trägt. Nirgends der Schnellste, aber immer da, wo er gebraucht wird."
+
+#~ msgid "A helper that cleans or carries bales, wherever the crew is short. Jack of all trades."
+#~ msgstr "Ein Helfer, der sauber macht oder Ballen trägt, wo der Crew jemand fehlt. Ein Alleskönner."
 
 #~ msgid "Scoop junk"
 #~ msgstr "Schrott schaufeln"

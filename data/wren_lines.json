@@ -224,12 +224,12 @@
     ["Wave after wave. We're not finishing a job any more, {name}. We're tending a garden."]
   ],
   "walk_half": [
-    ["...halfway... keep going..."],
+    ["Halfway, Lumi. The base is still working behind you."],
     ["Halfway, Lumi. The base is still working behind you."],
     ["Halfway. Your robots are still working back home."]
   ],
   "walk_sea": [
-    ["...water ahead... the sea..."],
+    ["That's the sea. Garden Row is on the shore."],
     ["That's the sea. Garden Row is on the shore."],
     ["That's the sea, Lumi. Garden Row is right on the shore."]
   ],

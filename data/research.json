@@ -12,7 +12,7 @@
      "effects": [{"unlock_robot": "haulbug"}]},
     {"id": "skimmer_rig", "icon": "bot", "name": "Skimmer Plans", "hint": "Comes later: WREN will send Skimmer plans once the land is greening.", "requires": ["haul_rig"],
      "when": [["since_first_robot", 2100], ["stat", "hexes_cleaned", 6]], "any": [["owned", "skimmer", 1], ["hub_level", 3]],
-     "line": "The lakes are full of floating junk. I've sent you plans for a Skimmer: it nets what floats. Build one at the Bot Bay.",
+     "line": "The lakes are full of floating trash. I've sent you plans for a Skimmer: it nets what floats. Build one at the Bot Bay.",
      "effects": [{"unlock_robot": "skimmer"}]}
   ],
   "branches": [
@@ -34,7 +34,7 @@
     {"id": "seedling_blueprint", "branch": "robotics", "tier": 1, "icon": "gear", "name": "Sorting Arms", "desc": "A second gripper on every Scoopie. It picks junk up faster.", "cost": 1600, "time_s": 180, "min_base_level": 3, "requires": ["salvage_logic", "soil_survey"], "effects": [{"stat": "scoopie.scoop_rate", "mode": "mul_pct", "amount": 0.15}]},
     {"id": "drip_blueprint", "branch": "robotics", "tier": 2, "icon": "gear", "name": "Haul Harness", "desc": "Wider forks and a strap. Every Haul Bug carries one more bale.", "cost": 2000, "time_s": 210, "min_base_level": 3, "requires": ["seedling_blueprint", "big_tanks"], "effects": [{"stat": "haulbug.carry", "mode": "add", "amount": 1.0}]},
     {"id": "bale_tuning", "branch": "robotics", "tier": 3, "icon": "gear", "name": "Bale Tuning", "desc": "Tighter presses on every Scoopie. Bigger, denser bales.", "cost": 1600, "time_s": 150, "requires": ["drip_blueprint"], "effects": [{"stat": "scoopie.capacity", "mode": "mul_pct", "amount": 0.2}, {"stat": "scoopie.efficiency", "mode": "add", "amount": 0.1}]},
-    {"id": "multibot_blueprint", "branch": "robotics", "tier": 4, "icon": "bot", "name": "Multibot Blueprint", "desc": "A helper that cleans or carries bales, wherever the crew is short. Jack of all trades.", "cost": 2500, "time_s": 210, "requires": ["bale_tuning"], "effects": [{"unlock_robot": "multibot"}]},
+    {"id": "multibot_blueprint", "branch": "robotics", "tier": 4, "icon": "bot", "name": "Multibot Blueprint", "desc": "A robot that cleans or carries bales, wherever the crew is short. Jack of all trades.", "cost": 2500, "time_s": 210, "requires": ["bale_tuning"], "effects": [{"unlock_robot": "multibot"}]},
     {"id": "swarm_sync", "branch": "robotics", "tier": 5, "icon": "swarm", "name": "Swarm Sync", "desc": "The whole fleet shares one little heartbeat. Everyone moves faster.", "cost": 3800, "time_s": 300, "requires": ["multibot_blueprint"], "effects": [{"stat": "scoopie.speed", "mode": "mul_pct", "amount": 0.15}, {"stat": "haulbug.speed", "mode": "mul_pct", "amount": 0.15}, {"stat": "seedling.speed", "mode": "mul_pct", "amount": 0.15}, {"stat": "drip.speed", "mode": "mul_pct", "amount": 0.15}, {"stat": "multibot.speed", "mode": "mul_pct", "amount": 0.15}]},
 
     {"id": "soil_survey", "branch": "botany", "tier": 0, "icon": "sprout", "name": "Soil Survey", "desc": "Sniff, poke, log. Every reading teaches Lumi something.", "cost": 250, "time_s": 30, "requires": [], "effects": [{"stat": "data_gain", "mode": "mul_pct", "amount": 0.15}]},
