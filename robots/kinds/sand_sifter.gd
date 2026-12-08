@@ -21,6 +21,9 @@ const DRUM_L: float = 0.58
 const TYRE_R: float = 0.18
 const WHEEL_X: float = 0.355
 const WHEEL_Z: float = 0.4
+## Personality: the idle drum turn and the hello (seconds).
+const QUIRK_S: float = 1.9
+const HELLO_S: float = 1.0
 
 static var _grid_tex: ImageTexture
 static var _streak_tex: ImageTexture
@@ -247,21 +250,64 @@ static func build(v: RobotVisual) -> void:
 static func animate(v: RobotVisual, speed: float, working: bool, delta: float) -> void:
 	if v._body == null or not v._body.has_meta("sf_drum"):
 		return
-	var drum: Node3D = v._body.get_meta("sf_drum")
-	var rate: float = float(v._body.get_meta("sf_rate"))
+	var b: Node3D = v._body
+	# Quirk offsets on the body come off first (nothing else owns its roll on wheels).
+	b.rotation.z -= float(b.get_meta("sf_qroll", 0.0))
+	# Personality. Quirk: the head looks back over its shoulder, the drum gives a quick half turn
+	# (the hull rocks against it), a little puff of sand drops out and the head tips to watch it.
+	# Hello: the drum ticks round a notch.
+	var q: Vector2 = _quirk(v, speed, working, delta, QUIRK_S)
+	var u: float = q.x
+	var hl: float = _hello(v, speed, working, delta, HELLO_S)
+	var side: float = 1.0 if _h01(7.0, v._seed) > 0.5 else -1.0
+	var look: float = _env(u, 0.0, 0.2, 0.8, 1.0) * q.y
+	var tip: float = _env(u, 0.34, 0.48, 0.7, 0.9) * q.y
+	_head_bias(v, -0.2 * look - 0.12 * tip, side * 1.0 * look, delta)
+	if v._head != null:
+		var rz0: float = float(v._head.get_meta("rz0", v._head.rotation.z))
+		v._head.set_meta("rz0", rz0)
+		v._head.rotation.z = rz0 + side * 0.17 * tip
+	# The extra drum turn is put on as a change, so it stays turned when the quirk ends.
+	var extra: float = -1.0
+	if u >= 0.0:
+		var settle: float = sin(clampf((u - 0.46) / 0.16, 0.0, 1.0) * PI) * 0.07
+		extra = PI * smoothstep(0.14, 0.46, u) + settle
+	elif hl >= 0.0:
+		extra = PI / 5.0 * smoothstep(0.12, 0.34, hl) + sin(clampf((hl - 0.34) / 0.2, 0.0, 1.0) * PI) * 0.04
+	var prev: float = float(b.get_meta("sf_qdrum", 0.0))
+	var push: float = 0.0
+	if extra >= 0.0:
+		push = extra - prev
+		b.set_meta("sf_qdrum", extra)
+	else:
+		b.set_meta("sf_qdrum", 0.0)
+	var drum: Node3D = b.get_meta("sf_drum")
+	var rate: float = float(b.get_meta("sf_rate"))
 	var target: float = 2.2 if working else 0.35 + minf(speed, 1.5) * 0.25
 	rate = lerpf(rate, target, clampf(delta * 0.8, 0.0, 1.0))
-	v._body.set_meta("sf_rate", rate)
-	drum.rotation.z = fmod(drum.rotation.z + rate * delta, TAU)
+	b.set_meta("sf_rate", rate)
+	drum.rotation.z = fmod(drum.rotation.z + rate * delta + push, TAU)
+	# The hull rocks against the drum as it speeds up and slows down.
+	var roll: float = -0.013 * sin(clampf((u - 0.14) / 0.34, 0.0, 1.0) * TAU) * q.y if u >= 0.0 else 0.0
+	b.rotation.z += roll
+	b.set_meta("sf_qroll", roll)
+	var puff: float = _env(u, 0.3, 0.38, 0.5, 0.74) * q.y
 	var sand: float = move_toward(float(v._body.get_meta("sf_sand")), 1.0 if working else 0.0, delta * 0.9)
 	v._body.set_meta("sf_sand", sand)
 	var bed: Node3D = v._body.get_meta("sf_bed")
 	bed.rotation.z = lerpf(bed.rotation.z, rate * 0.16, clampf(delta * 2.0, 0.0, 1.0))
 	var tmat: StandardMaterial3D = v._body.get_meta("sf_tmat")
-	tmat.albedo_color.a = 0.55 * sand
-	tmat.uv1_offset.y = fmod(tmat.uv1_offset.y - delta * 0.9, 1.0)
+	tmat.albedo_color.a = maxf(0.55 * sand, 0.95 * puff)
+	tmat.uv1_offset.y = fmod(tmat.uv1_offset.y - delta * (0.9 + 1.6 * puff), 1.0)
+	# The puff drops out of the screen: the streaks grow down from the drum, then thin away.
+	var reach: float = 1.0 if sand > 0.02 else smoothstep(0.3, 0.44, u)
 	for t: Node3D in v._body.get_meta("sf_trickles"):
-		t.visible = sand > 0.02
+		t.visible = sand > 0.02 or puff > 0.02
+		if not t.has_meta("y0"):
+			t.set_meta("y0", t.position.y)
+		var y0: float = float(t.get_meta("y0"))
+		t.scale = Vector3(1.0 + 0.9 * puff, maxf(reach, 0.02), 1.0 + 0.9 * puff)
+		t.position.y = y0 * (2.0 - t.scale.y)
 
 
 ## A fat low-pressure tyre: a torus bulged wide, a pale hub with a dark bar so the turn reads.
@@ -334,3 +380,90 @@ static func _streak() -> ImageTexture:
 		img.generate_mipmaps()
 		_streak_tex = ImageTexture.create_from_image(img)
 	return _streak_tex
+
+
+# --- Personality: one rare idle quirk and a hello ---------------------------------------------
+## State lives in metas on the visual (body scripts are static). The quirk plays when the robot has
+## stood parked and awake (not working, not settled into rest, nobody to look at) for 10-20 s, a
+## rhythm of its own from v._seed so a crew is never in step. The hello plays once per approach:
+## Lumi (v.attend) stops close by a parked, awake robot; it starts with v.nod(0.6).
+
+## Quirk progress (x: 0..1 while it plays, -1 otherwise) and its weight (y: fades it out if the
+## robot gets busy halfway). `pause_on_work`: work only pauses the wait (the Keeper sends often).
+static func _quirk(v: RobotVisual, speed: float, working: bool, delta: float, length: float, pause_on_work: bool = false) -> Vector2:
+	var calm: bool = absf(speed) < 0.1 and not working and v._rest < 0.5 and v.attend == Vector3.ZERO
+	var still: float = float(v.get_meta("qk_still", 0.0))
+	if calm:
+		still += delta
+	elif not (pause_on_work and working and absf(speed) < 0.1):
+		still = 0.0
+	var n: float = float(v.get_meta("qk_n", 0.0))
+	var next: float = float(v.get_meta("qk_next", 10.0 + 10.0 * _h01(n, v._seed)))
+	var qt: float = float(v.get_meta("qk_t", -1.0))
+	var w: float = float(v.get_meta("qk_w", 0.0))
+	if qt >= 0.0:
+		qt += delta
+		w = move_toward(w, 1.0 if calm else 0.0, delta * 3.0)
+		if qt >= length or w <= 0.0:
+			qt = -1.0
+	elif calm and still >= next:
+		qt = 0.0
+		still = 0.0
+		n += 1.0
+		next = 10.0 + 10.0 * _h01(n, v._seed)
+		w = 1.0
+	v.set_meta("qk_still", still)
+	v.set_meta("qk_n", n)
+	v.set_meta("qk_next", next)
+	v.set_meta("qk_t", qt)
+	v.set_meta("qk_w", w)
+	return Vector2(qt / length if qt >= 0.0 else -1.0, w)
+
+
+## Hello progress (0..1 while it plays, -1 otherwise). Lumi close: v.attend within 5 m and nearly
+## still for half a second, by a parked, awake robot. Once, then not again until she has been out
+## of sight for 6 s.
+static func _hello(v: RobotVisual, speed: float, working: bool, delta: float, length: float) -> float:
+	var a: Vector3 = v.attend
+	var near: bool = false
+	if a != Vector3.ZERO and v.is_inside_tree() and delta > 0.0:
+		var prev: Vector3 = v.get_meta("hl_prev", Vector3.ZERO)
+		near = v.global_position.distance_to(a) < 5.0 and prev.distance_to(a) < delta * 1.0
+	v.set_meta("hl_prev", a)
+	var hold: float = (float(v.get_meta("hl_hold", 0.0)) + delta) if near else 0.0
+	var away: float = 0.0 if near else float(v.get_meta("hl_away", 0.0)) + delta
+	var armed: bool = bool(v.get_meta("hl_armed", true)) or away > 6.0
+	var ht: float = float(v.get_meta("hl_t", -1.0))
+	if ht >= 0.0:
+		ht = ht + delta if ht + delta < length else -1.0
+	elif armed and hold > 0.5 and absf(speed) < 0.1 and not working and v._rest < 0.5:
+		ht = 0.0
+		armed = false
+		v.nod(0.6)
+	v.set_meta("hl_hold", hold)
+	v.set_meta("hl_away", away)
+	v.set_meta("hl_armed", armed)
+	v.set_meta("hl_t", ht)
+	return ht / length if ht >= 0.0 else -1.0
+
+
+## 0 -> 1 over u in [a, b], back to 0 over [c, d] (0 when u < 0: not playing).
+static func _env(u: float, a: float, b: float, c: float, d: float) -> float:
+	return smoothstep(a, b, u) * (1.0 - smoothstep(c, d, u))
+
+
+## Stable pseudo-random 0..1 for step n and seed s.
+static func _h01(n: float, s: float) -> float:
+	var x: float = sin(n * 12.9898 + s * 78.233) * 43758.5453
+	return x - floorf(x)
+
+
+## Adds a pitch and yaw (rad) to RobotVisual's own head look for this frame. RobotVisual eases
+## _plain_pitch and _head_yaw toward its targets after the body's animate() (rate 3/s): the bias
+## is put in ahead of that ease, so what shows is its look plus ours, and taking it off is exact.
+static func _head_bias(v: RobotVisual, pitch: float, yaw: float, delta: float) -> void:
+	var k: float = clampf(delta * 3.0, 0.0, 0.9)
+	var prev: Vector2 = v.get_meta("qk_head", Vector2.ZERO)
+	v._plain_pitch += pitch / (1.0 - k) - prev.x
+	v._head_yaw += yaw / (1.0 - k) - prev.y
+	v.set_meta("qk_head", Vector2(pitch, yaw))

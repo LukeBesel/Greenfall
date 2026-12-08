@@ -4,9 +4,14 @@ extends Node3D
 ##   xvfb-run -a -s "-screen 0 960x540x24" godot --path . --rendering-driver opengl3 --resolution 960x540 \
 ##     res://tools/planet_robot_lineup.tscn -- --types=frost_plow --looks=salvage,restored,modern,hover \
 ##     --ground=ice --out=/abs/prefix [--frames=60] [--working] [--speed=1.2] [--close]
+##     [--quirk-now=S] (the idle quirk after S s parked) [--hello-at=S] (Lumi steps up at S s)
 ## Writes PREFIX_wide.png, PREFIX_<type>_<look>.png (close views) and, with --frames=N, PREFIX_f%03d.png
 ## (a slow orbit round the first robot, animate() running: wheels, drum, blade, grab). About 40 s
 ## for stills on software GL. --ground: ice | sand | water | rust | road (default: the first type's planet).
+## --express=open,happy,focus,look,sleepy: face close-ups of every robot with the family face in
+## each state (set the real way: a nod's timer, work, rest; "look" = waiting with Lumi off to the
+## side), PREFIX_face_<type>_<look>_<state>.png, then quit (no wide or close shots). Add
+## --express-clip for every frame of the first robot through the states (PREFIX_clip_%03d.png).
 
 const GROUNDS: Dictionary = {
 	"ice": [Color(0.78, 0.84, 0.88), 0.35, Color(0.62, 0.7, 0.78)],
@@ -28,6 +33,11 @@ var _speed: float = 0.0
 var _working: bool = false
 var _focus := Vector3.ZERO
 var _phase: String = "settle"
+var _express: PackedStringArray = []
+var _ex_i: int = 0
+var _ex_v: int = 0
+var _clock: float = 0.0
+var _aim := Vector3.ZERO  # where the camera last looked (--far keeps the framing from further off)
 
 
 func _ready() -> void:
@@ -38,6 +48,9 @@ func _ready() -> void:
 	_frames = int(DevHooks.get_f("frames", 0.0))
 	_working = DevHooks.has("working")
 	_speed = DevHooks.get_f("speed", 0.0)
+	_express = DevHooks.get_s("express", "").split(",", false)
+	if not _express.is_empty():
+		_phase = "express"
 	var gkey: String = DevHooks.get_s("ground", PLANET_GROUND.get(PlanetRobots.planet_of(types[0]) if Economy.robots.has(types[0]) else "", "road"))
 	var g: Array = GROUNDS.get(gkey, GROUNDS["road"])
 	var env := Environment.new()
@@ -50,6 +63,8 @@ func _ready() -> void:
 	env.fog_enabled = true
 	env.fog_light_color = g[2]
 	env.fog_density = 0.012
+	if DevHooks.has("far"):  # --far[=D]: thin fog, so the far view's colours can be judged
+		env.fog_density = 0.002
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
@@ -68,7 +83,7 @@ func _ready() -> void:
 	add_child(sun)
 	var ground := MeshInstance3D.new()
 	var pm := PlaneMesh.new()
-	pm.size = Vector2(60, 60)
+	pm.size = Vector2(60, 60) if not DevHooks.has("far") else Vector2(400, 400)
 	var gm := StandardMaterial3D.new()
 	gm.albedo_color = g[0]
 	gm.roughness = float(g[1])
@@ -90,6 +105,8 @@ func _ready() -> void:
 			v.build(t, lk)
 			v.set_meta("look", lk)
 			v.set_meta("type", t)
+			if DevHooks.has("quirk-now"):  # the body's idle quirk after S s parked, not 10-20 s
+				v.set_meta("qk_next", maxf(DevHooks.get_f("quirk-now", 3.0), 0.5))
 			_visuals.append(v)
 			if first:
 				_focus = holder.position
@@ -117,21 +134,70 @@ func _ready() -> void:
 
 
 func _look(from: Vector3, at: Vector3) -> void:
+	_aim = at
 	_cam.global_position = from
 	_cam.look_at(at, Vector3.UP)
 
 
 func _process(_delta: float) -> void:
 	var dt: float = 1.0 / 15.0
+	_clock += dt
+	var ex: String = _express[_ex_i] if _phase == "express" and _ex_i < _express.size() else ""
 	for v: RobotVisual in _visuals:
-		v.animate(_speed, _working, dt)
+		if DevHooks.has("hello-at") and _clock >= DevHooks.get_f("hello-at", 3.0) and v.attend == Vector3.ZERO:
+			# Lumi steps up in front of it (the body's hello).
+			v.attend = v.global_position + v.global_basis * Vector3(0.6, 0.9, -2.2)
+		_ex_state(v, ex)
+		v.animate(_speed, _working or ex == "focus", dt)
 	_wait += 1
 	match _phase:
+		"express":  # --express: face close-ups per state, then quit
+			if _ex_i >= _express.size() or _visuals.is_empty():
+				get_tree().quit()
+				return
+			var fv: RobotVisual = _visuals[_ex_v]
+			# In front of the face (the head's own heading; for "look", the body's, to show the turn).
+			var w: float = float(fv.get_meta("face_w", 0.5))
+			var hp: Vector3 = fv._head.global_position if fv._head != null else fv.global_position + Vector3(0, 0.8, 0)
+			var clip: bool = DevHooks.has("express-clip")  # every frame, states played the real way
+			var bz: Vector3 = fv._head.global_basis.z if fv._head != null and ex != "look" and not clip else fv.global_basis.z
+			bz = Vector3(bz.x, 0.0, bz.z).normalized()
+			var bx: Vector3 = Vector3.UP.cross(bz).normalized()
+			_look(hp - bz * w * 3.1 - bx * w * 0.9 + Vector3(0, w * 0.3, 0), hp - Vector3(0, w * 0.08, 0))
+			if clip:
+				_save("clip_%03d" % _frame)
+				_frame += 1
+				if _wait > 28:
+					_wait = 0
+					_ex_i += 1
+				return
+			var blinking: bool = fmod(fv._t + fv._blink_phase, 4.2) < 0.5
+			if _wait > (16 if _ex_v == 0 else 3) and not blinking:
+				_save("face_%s_%s_%s" % [fv.get_meta("type"), fv.get_meta("look"), ex])
+				_wait = 0
+				_ex_v += 1
+				if _ex_v >= _visuals.size():
+					_ex_v = 0
+					_ex_i += 1
 		"settle":
 			if _wait > 20:
 				_save("wide")
-				_phase = "close"
+				_phase = "far" if DevHooks.has("far") else "close"
 				_wait = 0
+		"far":  # --far[=D]: the wide shot again from D m (default 50), same framing (long lens), then at a plain lens
+			if _wait == 1:
+				var d0: float = _cam.global_position.distance_to(_aim)
+				var d: float = DevHooks.get_f("far", 50.0) if DevHooks.get_f("far", 0.0) > 5.0 else 50.0
+				var dir: Vector3 = (_cam.global_position - _aim).normalized()
+				_cam.fov = rad_to_deg(2.0 * atan(tan(deg_to_rad(_cam.fov) * 0.5) * d0 / d))
+				_look(_aim + dir * d, _aim)
+				print("[lineup] far view from %.1f m (fov %.2f)" % [d, _cam.fov])
+			elif _wait == 8:
+				_save("far_tele")
+				_cam.fov = 50.0
+			elif _wait > 14:
+				_save("far_real")
+				get_tree().quit()
 		"close":
 			if _wait == 1:
 				if _shots.is_empty():
@@ -158,6 +224,21 @@ func _process(_delta: float) -> void:
 			if _wait > 2:
 				_save("f%03d" % _frame)
 				_frame += 1
+
+
+## Puts v in the state behind expression `ex` (--express): "" leaves it alone.
+func _ex_state(v: RobotVisual, ex: String) -> void:
+	if ex == "":
+		return
+	v.mood = RobotVisual.MOOD_REST if ex == "sleepy" else (RobotVisual.MOOD_WAIT if ex == "look" else RobotVisual.MOOD_READY)
+	v.attend = (v.global_position + v.global_basis.x * -5.0 + v.global_basis.z * -6.0 + Vector3(0, 1.0, 0)) if ex == "look" else Vector3.ZERO
+	if DevHooks.has("express-clip"):  # the real triggers: a nod, rest settling in over time
+		if ex == "happy" and _wait == 0:
+			v.nod()
+		return
+	v._happy_t = PlanetRobots.HAPPY_S if ex == "happy" else 0.0
+	if ex == "sleepy":
+		v._rest = 1.0
 
 
 ## Height of a robot's meshes above its feet (for framing).

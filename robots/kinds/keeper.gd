@@ -38,6 +38,9 @@ const DISH_AT := Vector3(0.3, 1.3, 0.31)
 const LANTERN_Y: float = 1.45
 
 const DISH_CYCLE: float = 9.0
+## Personality: the idle look at the sky and the hello (seconds).
+const QUIRK_S: float = 2.6
+const HELLO_S: float = 1.2
 const LOOK_CYCLE: float = 14.0
 
 
@@ -279,10 +282,21 @@ static func animate(v: RobotVisual, speed: float, working: bool, delta: float) -
 	var to: Vector2 = _sky(n, v._seed)
 	var s: float = smoothstep(0.0, 2.8, ph)
 	var settle: float = sin(clampf((ph - 2.4) / 0.9, 0.0, 1.0) * PI) * 0.04
+	# Personality. Quirk: a slow look up at the sky, the dish swinging up with the head, a moment
+	# held, then down again with a small satisfied nod. Hello: the lamp brightens for a moment.
+	# The Keeper sends often: the wait for its quirk only pauses while it sends.
+	var qq: Vector2 = _quirk(v, speed, working, delta, QUIRK_S, true)
+	var u: float = qq.x
+	var hl: float = _hello(v, speed, working, delta, HELLO_S)
+	var up: float = _env(u, 0.0, 0.42, 0.62, 0.92) * qq.y
+	var dish_up: float = _env(u, 0.08, 0.46, 0.6, 0.94) * qq.y
+	if u >= 0.7 and float(v.get_meta("qk_nod", -1.0)) != float(v.get_meta("qk_n", 0.0)):
+		v.set_meta("qk_nod", float(v.get_meta("qk_n", 0.0)))
+		v.nod(0.5)
 	var az: Node3D = kp["az"]
 	var el: Node3D = kp["el"]
-	az.rotation.y = lerp_angle(from.x, to.x, s)
-	el.rotation.x = lerpf(from.y, to.y, s) - settle
+	az.rotation.y = lerp_angle(lerp_angle(from.x, to.x, s), 0.0, dish_up)
+	el.rotation.x = lerpf(lerpf(from.y, to.y, s) - settle, -0.32, dish_up)
 	# Sending: while working, a faint pulse or two at the feed once the dish is still.
 	var send: float = 0.0
 	if working:
@@ -301,6 +315,7 @@ static func animate(v: RobotVisual, speed: float, working: bool, delta: float) -
 		var c: float = fmod(t, 12.0)
 		if c < 0.7:
 			breath *= 0.75 + 0.25 * absf(sin(c * 19.0))
+	breath *= 1.0 + 0.8 * _env(hl, 0.0, 0.2, 0.45, 1.0)
 	var lamp: StandardMaterial3D = kp["lamp"]
 	lamp.emission_energy_multiplier = float(kp["lamp_e"]) * breath
 	(kp["light"] as OmniLight3D).light_energy = 0.4 * breath
@@ -311,15 +326,87 @@ static func animate(v: RobotVisual, speed: float, working: bool, delta: float) -
 	var q: float = t + 3.0 - m * LOOK_CYCLE
 	var side: float = 1.0 if _h(m, v._seed + 3.0) > 0.5 else -1.0
 	var amt: float = side * lerpf(0.6, 1.05, _h(m + 5.0, v._seed))
-	amt *= clampf(1.0 - speed, 0.0, 1.0) * (0.4 if working else 1.0)
+	amt *= clampf(1.0 - speed, 0.0, 1.0) * (0.4 if working else 1.0) * (1.0 - up)
 	var turn: float = smoothstep(8.0, 10.2, q) * (1.0 - smoothstep(12.0, 13.8, q)) * amt
 	var look_s: float = lerpf(float(kp.get("look", 0.0)), turn, k)
 	kp["look"] = look_s
 	# Soften RobotVisual's constant glance on the head: the neck takes back 70% of it.
 	var neck: Node3D = kp["neck"]
 	neck.rotation.y = look_s - (0.7 * v._head.rotation.y if v._head else 0.0)
-	# A small patient tilt of the head into the look.
+	# A small patient tilt of the head into the look; the quirk lifts it to the sky.
 	neck.rotation.z = -0.12 * look_s
+	neck.rotation.x = 0.44 * up
 	# A tall body leans a touch into the drive.
 	if not v.hover:
 		b.rotation.x = lerpf(b.rotation.x, -clampf(speed * 0.025, 0.0, 0.04), clampf(delta * 2.0, 0.0, 1.0))
+
+
+# --- Personality: one rare idle quirk and a hello ---------------------------------------------
+## State lives in metas on the visual (body scripts are static). The quirk plays when the robot has
+## stood parked and awake (not working, not settled into rest, nobody to look at) for 10-20 s, a
+## rhythm of its own from v._seed so a crew is never in step. The hello plays once per approach:
+## Lumi (v.attend) stops close by a parked, awake robot; it starts with v.nod(0.6).
+
+## Quirk progress (x: 0..1 while it plays, -1 otherwise) and its weight (y: fades it out if the
+## robot gets busy halfway). `pause_on_work`: work only pauses the wait (the Keeper sends often).
+static func _quirk(v: RobotVisual, speed: float, working: bool, delta: float, length: float, pause_on_work: bool = false) -> Vector2:
+	var calm: bool = absf(speed) < 0.1 and not working and v._rest < 0.5 and v.attend == Vector3.ZERO
+	var still: float = float(v.get_meta("qk_still", 0.0))
+	if calm:
+		still += delta
+	elif not (pause_on_work and working and absf(speed) < 0.1):
+		still = 0.0
+	var n: float = float(v.get_meta("qk_n", 0.0))
+	var next: float = float(v.get_meta("qk_next", 10.0 + 10.0 * _h(n, v._seed)))
+	var qt: float = float(v.get_meta("qk_t", -1.0))
+	var w: float = float(v.get_meta("qk_w", 0.0))
+	if qt >= 0.0:
+		qt += delta
+		w = move_toward(w, 1.0 if calm else 0.0, delta * 3.0)
+		if qt >= length or w <= 0.0:
+			qt = -1.0
+	elif calm and still >= next:
+		qt = 0.0
+		still = 0.0
+		n += 1.0
+		next = 10.0 + 10.0 * _h(n, v._seed)
+		w = 1.0
+	v.set_meta("qk_still", still)
+	v.set_meta("qk_n", n)
+	v.set_meta("qk_next", next)
+	v.set_meta("qk_t", qt)
+	v.set_meta("qk_w", w)
+	return Vector2(qt / length if qt >= 0.0 else -1.0, w)
+
+
+## Hello progress (0..1 while it plays, -1 otherwise). Lumi close: v.attend within 5 m and nearly
+## still for half a second, by a parked, awake robot. Once, then not again until she has been out
+## of sight for 6 s.
+static func _hello(v: RobotVisual, speed: float, working: bool, delta: float, length: float) -> float:
+	var a: Vector3 = v.attend
+	var near: bool = false
+	if a != Vector3.ZERO and v.is_inside_tree() and delta > 0.0:
+		var prev: Vector3 = v.get_meta("hl_prev", Vector3.ZERO)
+		near = v.global_position.distance_to(a) < 5.0 and prev.distance_to(a) < delta * 1.0
+	v.set_meta("hl_prev", a)
+	var hold: float = (float(v.get_meta("hl_hold", 0.0)) + delta) if near else 0.0
+	var away: float = 0.0 if near else float(v.get_meta("hl_away", 0.0)) + delta
+	var armed: bool = bool(v.get_meta("hl_armed", true)) or away > 6.0
+	var ht: float = float(v.get_meta("hl_t", -1.0))
+	if ht >= 0.0:
+		ht = ht + delta if ht + delta < length else -1.0
+	elif armed and hold > 0.5 and absf(speed) < 0.1 and not working and v._rest < 0.5:
+		ht = 0.0
+		armed = false
+		v.nod(0.6)
+	v.set_meta("hl_hold", hold)
+	v.set_meta("hl_away", away)
+	v.set_meta("hl_armed", armed)
+	v.set_meta("hl_t", ht)
+	return ht / length if ht >= 0.0 else -1.0
+
+
+## 0 -> 1 over u in [a, b], back to 0 over [c, d] (0 when u < 0: not playing).
+static func _env(u: float, a: float, b: float, c: float, d: float) -> float:
+	return smoothstep(a, b, u) * (1.0 - smoothstep(c, d, u))
+

@@ -46,6 +46,9 @@ const KEYS: Array = [
 const CYCLE_S: float = 7.0
 const START_S: float = 0.8
 const JAW_OPEN_DEG: float = 34.0
+## Personality: the idle hoist-and-look and the hello (seconds).
+const QUIRK_S: float = 2.8
+const HELLO_S: float = 1.3
 
 static var _rb_cache: Dictionary = {}
 
@@ -157,6 +160,16 @@ static func build(v: RobotVisual) -> void:
 	var d: Dictionary = v.get_meta("dr")
 	d["neck"] = neck
 	d["neck_y"] = neck.position.y
+	# One drop of water that runs off the grab in the idle quirk (hidden otherwise).
+	var wet := StandardMaterial3D.new()
+	wet.albedo_color = Color(0.72, 0.86, 0.9, 0.75)
+	wet.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	wet.roughness = 0.05
+	wet.metallic_specular = 0.9
+	var drop: MeshInstance3D = v._mi(d["hang"], ProcMesh.sphere(0.011, 6, 3), wet, Vector3.ZERO, Vector3.ZERO, Vector3(1.0, 1.6, 1.0))
+	drop.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	drop.visible = false
+	d["drop"] = drop
 
 
 ## Two sponsons with raked bows: deep green sides, a pale sheer stripe, dark bottom paint up to
@@ -395,6 +408,19 @@ static func animate(v: RobotVisual, speed: float, working: bool, delta: float) -
 	else:
 		d["t"] = 0.0
 		target = IDLE
+	# Personality. Quirk: the grab is hoisted up clear of the water, its jaws crack and it drips;
+	# then a slow look over the side, the float leaning a touch with it. Hello: the jib waves the
+	# grab from side to side.
+	var q: Vector2 = _quirk(v, speed, working, delta, QUIRK_S)
+	var u: float = q.x
+	var hl: float = _hello(v, speed, working, delta, HELLO_S)
+	var side: float = 1.0 if _h01(7.0, v._seed) > 0.5 else -1.0
+	var over: float = _env(u, 0.46, 0.72, 0.86, 1.0) * q.y
+	if not working:
+		var lift: float = _env(u, 0.0, 0.3, 0.64, 0.92) * q.y
+		var crack: float = _env(u, 0.28, 0.36, 0.56, 0.66) * q.y
+		var wave: float = sin(maxf(hl, 0.0) * TAU * 1.6) * 13.0 * _env(hl, 0.0, 0.12, 0.6, 1.0)
+		target = [lerpf(float(IDLE[0]), 66.0, lift), float(IDLE[1]) + wave, lerpf(float(IDLE[2]), 0.1, lift), lerpf(float(IDLE[3]), 0.22, crack)]
 	# Heavy follow: the crane eases toward the keyed pose rather than snapping to it.
 	var pose: Array = d["pose"]
 	var k: float = 1.0 - exp(-dt * 5.0)
@@ -433,8 +459,8 @@ static func animate(v: RobotVisual, speed: float, working: bool, delta: float) -
 		var pitch: float = atan2(to.y, Vector2(to.x, to.z).length())
 		var kk: float = 1.0 - exp(-dt * 3.0)
 		var w_: float = 1.0 if working else 0.45
-		neck.rotation.y = lerp_angle(neck.rotation.y, yaw * w_, kk)
-		neck.rotation.x = lerpf(neck.rotation.x, clampf(pitch + 0.25, -0.35, 0.1) if working else 0.0, kk)
+		neck.rotation.y = lerp_angle(neck.rotation.y, yaw * w_ * (1.0 - over) + side * 1.25 * over, kk)
+		neck.rotation.x = lerpf(neck.rotation.x, (clampf(pitch + 0.25, -0.35, 0.1) if working else 0.0) - 0.32 * over, kk)
 		# Idle: the float does not hop; the head gives a happy little bob on its neck instead.
 		var bob: float = 0.0
 		if v.idle and not working:
@@ -451,3 +477,89 @@ static func animate(v: RobotVisual, speed: float, working: bool, delta: float) -
 		d["trim"] = lerpf(float(d["trim"]), out, 1.0 - exp(-dt * 2.0))
 		body.rotation.x -= float(d["trim"]) * 0.04
 		body.rotation.z -= signf(CRANE_XZ.x) * float(d["trim"]) * 0.03
+	body.rotation.z += side * 0.014 * over
+	# The drips: three drops, one after another, off the bottom of the cracked jaws.
+	var drop: MeshInstance3D = d.get("drop")
+	if drop != null:
+		drop.visible = false
+		for ui: float in [0.34, 0.46, 0.58]:
+			var tau: float = (u - ui) * QUIRK_S
+			if u >= 0.0 and tau >= 0.0 and tau < 0.3:
+				drop.visible = true
+				drop.position = Vector3(0, -float(pose[2]) - 0.19 - 4.9 * tau * tau, 0)
+
+
+# --- Personality: one rare idle quirk and a hello ---------------------------------------------
+## State lives in metas on the visual (body scripts are static). The quirk plays when the robot has
+## stood parked and awake (not working, not settled into rest, nobody to look at) for 10-20 s, a
+## rhythm of its own from v._seed so a crew is never in step. The hello plays once per approach:
+## Lumi (v.attend) stops close by a parked, awake robot; it starts with v.nod(0.6).
+
+## Quirk progress (x: 0..1 while it plays, -1 otherwise) and its weight (y: fades it out if the
+## robot gets busy halfway). `pause_on_work`: work only pauses the wait (the Keeper sends often).
+static func _quirk(v: RobotVisual, speed: float, working: bool, delta: float, length: float, pause_on_work: bool = false) -> Vector2:
+	var calm: bool = absf(speed) < 0.1 and not working and v._rest < 0.5 and v.attend == Vector3.ZERO
+	var still: float = float(v.get_meta("qk_still", 0.0))
+	if calm:
+		still += delta
+	elif not (pause_on_work and working and absf(speed) < 0.1):
+		still = 0.0
+	var n: float = float(v.get_meta("qk_n", 0.0))
+	var next: float = float(v.get_meta("qk_next", 10.0 + 10.0 * _h01(n, v._seed)))
+	var qt: float = float(v.get_meta("qk_t", -1.0))
+	var w: float = float(v.get_meta("qk_w", 0.0))
+	if qt >= 0.0:
+		qt += delta
+		w = move_toward(w, 1.0 if calm else 0.0, delta * 3.0)
+		if qt >= length or w <= 0.0:
+			qt = -1.0
+	elif calm and still >= next:
+		qt = 0.0
+		still = 0.0
+		n += 1.0
+		next = 10.0 + 10.0 * _h01(n, v._seed)
+		w = 1.0
+	v.set_meta("qk_still", still)
+	v.set_meta("qk_n", n)
+	v.set_meta("qk_next", next)
+	v.set_meta("qk_t", qt)
+	v.set_meta("qk_w", w)
+	return Vector2(qt / length if qt >= 0.0 else -1.0, w)
+
+
+## Hello progress (0..1 while it plays, -1 otherwise). Lumi close: v.attend within 5 m and nearly
+## still for half a second, by a parked, awake robot. Once, then not again until she has been out
+## of sight for 6 s.
+static func _hello(v: RobotVisual, speed: float, working: bool, delta: float, length: float) -> float:
+	var a: Vector3 = v.attend
+	var near: bool = false
+	if a != Vector3.ZERO and v.is_inside_tree() and delta > 0.0:
+		var prev: Vector3 = v.get_meta("hl_prev", Vector3.ZERO)
+		near = v.global_position.distance_to(a) < 5.0 and prev.distance_to(a) < delta * 1.0
+	v.set_meta("hl_prev", a)
+	var hold: float = (float(v.get_meta("hl_hold", 0.0)) + delta) if near else 0.0
+	var away: float = 0.0 if near else float(v.get_meta("hl_away", 0.0)) + delta
+	var armed: bool = bool(v.get_meta("hl_armed", true)) or away > 6.0
+	var ht: float = float(v.get_meta("hl_t", -1.0))
+	if ht >= 0.0:
+		ht = ht + delta if ht + delta < length else -1.0
+	elif armed and hold > 0.5 and absf(speed) < 0.1 and not working and v._rest < 0.5:
+		ht = 0.0
+		armed = false
+		v.nod(0.6)
+	v.set_meta("hl_hold", hold)
+	v.set_meta("hl_away", away)
+	v.set_meta("hl_armed", armed)
+	v.set_meta("hl_t", ht)
+	return ht / length if ht >= 0.0 else -1.0
+
+
+## 0 -> 1 over u in [a, b], back to 0 over [c, d] (0 when u < 0: not playing).
+static func _env(u: float, a: float, b: float, c: float, d: float) -> float:
+	return smoothstep(a, b, u) * (1.0 - smoothstep(c, d, u))
+
+
+## Stable pseudo-random 0..1 for step n and seed s.
+static func _h01(n: float, s: float) -> float:
+	var x: float = sin(n * 12.9898 + s * 78.233) * 43758.5453
+	return x - floorf(x)

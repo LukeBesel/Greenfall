@@ -228,3 +228,250 @@ func test_keeper_post_stands_on_the_planet_normal_and_animates() -> void:
 	assert_true(k.visual._body.transform.is_finite(), "animates without blowing up")
 	remove_child(root)
 	root.free()
+
+
+# --- Expressions (the family face's eyes) ------------------------------------------------------
+
+func _face_bot(t: String = "frost_plow") -> RobotVisual:
+	var v := RobotVisual.new()
+	add_child(v)
+	v.build(t, "restored")
+	v._blink_phase = 2.0  # its own blinks fall clear of the checks below
+	return v
+
+
+func _run_face(v: RobotVisual, secs: float, working: bool = false, dt: float = 0.05) -> void:
+	for i: int in int(ceil(secs / dt)):
+		v.animate(0.0, working, dt)
+
+
+func _eye_mesh_is(v: RobotVisual, ex: String) -> bool:
+	for e: MeshInstance3D in v.get_meta("face_eyes", []):
+		if e.mesh != (e.get_meta("shapes") as Dictionary)[ex]:
+			return false
+	return true
+
+
+func test_family_face_eyes_follow_nod_work_and_rest() -> void:
+	if PlanetRobots.body("frost_plow") == null:
+		pending("frost_plow body not written yet")
+		return
+	var v: RobotVisual = _face_bot()
+	var eyes: Array = v.get_meta("face_eyes", [])
+	assert_eq(eyes.size(), 2, "the face keeps its two eyes on the robot")
+	for ex: String in PlanetRobots.EXPRESSIONS:
+		assert_true((eyes[0].get_meta("shapes") as Dictionary).has(ex), "a %s shape is built" % ex)
+	var shapes: Dictionary = eyes[0].get_meta("shapes")
+	assert_ne(shapes["happy"], shapes["open"], "happy is its own shape")
+	assert_ne(shapes["sleepy"], shapes["focus"], "sleepy is its own shape")
+	_run_face(v, 1.0)
+	assert_eq(PlanetRobots.expression(v), "open", "awake and idle: open eyes")
+	assert_true(_eye_mesh_is(v, "open"))
+	# A nod (a job done, a hello): happy for about HAPPY_S, then open again.
+	v.nod()
+	v.animate(0.0, false, 1.0 / 60.0)
+	assert_lt(v._eye.scale.y, 0.5, "the change rides on a blink")
+	_run_face(v, 0.2)
+	assert_eq(PlanetRobots.expression(v), "happy", "a nod shows happy eyes")
+	assert_gt(v._eye.scale.y, 0.9, "and the eyes open on the new shape")
+	assert_true(_eye_mesh_is(v, "happy"), "the eye meshes are swapped")
+	_run_face(v, PlanetRobots.HAPPY_S + PlanetRobots.SWITCH_S + 0.2)
+	assert_eq(PlanetRobots.expression(v), "open", "and they open again")
+	# Work: focus.
+	_run_face(v, 0.6, true)
+	assert_eq(PlanetRobots.expression(v), "focus", "at work: focused eyes")
+	assert_true(_eye_mesh_is(v, "focus"))
+	_run_face(v, 0.6)
+	assert_eq(PlanetRobots.expression(v), "open")
+	# Rest: sleepy, the lids drawn by the shape, and it still blinks.
+	v.mood = RobotVisual.MOOD_REST
+	_run_face(v, 4.0)
+	assert_gt(v._rest, 0.9, "settled")
+	assert_eq(PlanetRobots.expression(v), "sleepy", "resting: sleepy eyes")
+	assert_true(_eye_mesh_is(v, "sleepy"))
+	var lo: float = 9.0
+	var hi: float = 0.0
+	for i: int in 100:
+		v.animate(0.0, false, 0.05)
+		lo = minf(lo, v._eye.scale.y)
+		hi = maxf(hi, v._eye.scale.y)
+	assert_lt(lo, hi * 0.5, "it still blinks (eye scale %.2f..%.2f)" % [lo, hi])
+	v.mood = RobotVisual.MOOD_READY
+	_run_face(v, 1.5)
+	assert_eq(PlanetRobots.expression(v), "open", "awake again: open eyes")
+	assert_true(_eye_mesh_is(v, "open"))
+	for e: MeshInstance3D in eyes:
+		assert_almost_eq(e.scale.y, 1.0, 0.001, "no lid scale left on an open eye")
+	# express() by hand, held against the automatic choice.
+	assert_true(PlanetRobots.express(v, "happy", 1.0))
+	_run_face(v, 0.5, true)
+	assert_eq(PlanetRobots.expression(v), "happy", "a held expression stays")
+	_run_face(v, 1.0, true)
+	assert_eq(PlanetRobots.expression(v), "focus", "then the robot's own state takes over")
+	assert_false(PlanetRobots.express(v, "grumpy"), "an unknown expression changes nothing")
+	remove_child(v)
+	v.free()
+
+
+func test_family_face_eyes_look_with_the_head() -> void:
+	if PlanetRobots.body("frost_plow") == null:
+		pending("frost_plow body not written yet")
+		return
+	var v: RobotVisual = _face_bot()
+	var eye: Node3D = (v.get_meta("face_eyes")[0] as Node3D).get_parent()
+	v.attend = v.global_position + Vector3(-7.0, 1.0, -6.0)  # off to its left (it faces -Z), too far for a hello
+	_run_face(v, 1.5)
+	assert_gt(v._head_yaw, 0.3, "the head turns to it")
+	assert_gt(eye.rotation.y, 0.02, "the eyes turn a little further the same way")
+	assert_lte(absf(eye.rotation.y), PlanetRobots.LOOK_MAX + 0.001, "only a few mm on the visor")
+	assert_eq(PlanetRobots.expression(v), "open", "a look from afar is not a hello")
+	remove_child(v)
+	v.free()
+
+
+func test_a_robot_without_the_family_face_is_untouched() -> void:
+	# An old-style robot: round eyes, no family face.
+	var v := RobotVisual.new()
+	add_child(v)
+	v._body = Node3D.new()
+	v.add_child(v._body)
+	v._head = v._node(v._body, Vector3(0, 0.5, 0))
+	v._round_eye(v._head, Vector3(0, 0, -0.1), 0.05, Color(1.0, 0.6, 0.2), Mats.metal("steel"))
+	var before: Array = []
+	for n: Node in v._eye.get_children():
+		before.append((n as MeshInstance3D).mesh)
+	assert_false(PlanetRobots.express(v, "happy"), "no face: express() does nothing")
+	assert_eq(PlanetRobots.expression(v), "", "no face: no expression")
+	v.nod()
+	v.mood = RobotVisual.MOOD_REST
+	_run_face(v, 3.0)
+	var after: Array = []
+	for n: Node in v._eye.get_children():
+		after.append((n as MeshInstance3D).mesh)
+	assert_eq(after, before, "its eye meshes are its own")
+	assert_eq(v._eye.rotation, Vector3.ZERO, "its eye does not move")
+	assert_false(v.has_meta("face_eyes"))
+	remove_child(v)
+	v.free()
+
+
+func test_rebuild_drops_a_stale_face() -> void:
+	if PlanetRobots.body("frost_plow") == null:
+		pending("frost_plow body not written yet")
+		return
+	var v: RobotVisual = _face_bot()
+	var old: Array = v.get_meta("face_eyes")
+	v.build("sand_sifter" if PlanetRobots.body("sand_sifter") != null else "frost_plow", "modern")
+	_run_face(v, 0.2)
+	for e: Variant in v.get_meta("face_eyes", []):
+		assert_false(old.has(e), "the new body's eyes, not the old ones")
+		assert_true(v.is_ancestor_of(e as Node))
+	remove_child(v)
+	v.free()
+	await wait_process_frames(1)
+
+
+# --- Far view (robots/kinds/far_proxy.gd) -------------------------------------------------------
+
+## Every procedural body (the planet robots, the Keeper and any Verdance type rebuilt in the family
+## look) has one cheap far mesh from RobotVisual.FAR_M on, like the workers: under 1500 triangles,
+## one draw plus at most the eye dots, and every near mesh ends at FAR_M.
+func _far_types() -> Array[String]:
+	var out: Array[String] = []
+	for t: String in PlanetRobots.BODIES:
+		if PlanetRobots.body(t) != null:
+			out.append(t)
+	return out
+
+
+func _tris_of(m: Mesh) -> int:
+	var tris: int = 0
+	for s: int in m.get_surface_count():
+		var a: Array = m.surface_get_arrays(s)
+		var idx: PackedInt32Array = a[Mesh.ARRAY_INDEX] if a[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
+		tris += (idx.size() if idx.size() > 0 else (a[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()) / 3
+	return tris
+
+
+func test_every_procedural_body_has_a_cheap_far_mesh() -> void:
+	assert_gt(_far_types().size(), 4, "the planet robots and the Keeper have body scripts")
+	for t: String in _far_types():
+		for look: String in LOOKS:
+			var v := RobotVisual.new()
+			add_child(v)
+			v.build(t, look)
+			assert_not_null(v._far, "%s/%s has a far mesh" % [t, look])
+			if v._far == null:
+				remove_child(v)
+				v.free()
+				continue
+			var far: int = _tris_of(v._far.mesh)
+			var near: int = 0
+			for mi: MeshInstance3D in v._near:
+				if mi.mesh != null:
+					near += _tris_of(mi.mesh)
+			gut.p("[far] %s %s: near %d triangles in %d meshes, far %d triangles in %d surfaces" % [t, look, near, v._near.size(), far, v._far.mesh.get_surface_count()])
+			assert_lt(far, 1500, "%s/%s far mesh under 1500 triangles (%d)" % [t, look, far])
+			assert_gt(far, 100, "%s/%s far mesh is a robot, not a dot (%d)" % [t, look, far])
+			assert_lte(v._far.mesh.get_surface_count(), 2, "%s/%s far: one draw plus the eye dots" % [t, look])
+			assert_eq(v._far.visibility_range_begin, RobotVisual.FAR_M, "%s/%s far mesh begins at FAR_M" % [t, look])
+			assert_eq(v._far.get_parent(), v, "%s/%s far mesh hangs on the visual" % [t, look])
+			var bb: AABB = v._far.mesh.get_aabb()
+			assert_between(bb.end.y, 0.4, 2.4, "%s/%s far mesh is robot-sized (top %.2f)" % [t, look, bb.end.y])
+			var count: int = 0
+			for n: Node in v._body.find_children("*", "GeometryInstance3D", true, false):
+				var gi: GeometryInstance3D = n
+				count += 1
+				assert_true(gi.visibility_range_end > 0.0 and gi.visibility_range_end <= RobotVisual.FAR_M,
+					"%s/%s near %s %s ends at FAR_M (%.1f)" % [t, look, gi.get_class(), gi.name, gi.visibility_range_end])
+			assert_gt(count, 0)
+			for mi2: MeshInstance3D in v._near:
+				assert_true(v._body.is_ancestor_of(mi2), "%s/%s near list holds body meshes only" % [t, look])
+			remove_child(v)
+			v.free()
+
+
+func test_far_mesh_keeps_the_paint_and_the_eyes() -> void:
+	for t: String in _far_types():
+		var v := RobotVisual.new()
+		add_child(v)
+		v.build(t, "restored")
+		var cols: PackedColorArray = v._far.mesh.surface_get_arrays(0)[Mesh.ARRAY_COLOR]
+		# The head's shell colour and the colour of the biggest painted part both show far away.
+		var want: Array[Color] = []
+		if v._head != null:
+			for n: Node in v._head.get_children():
+				if n is MeshInstance3D:
+					want.append(RobotFarProxy._look_of(RobotFarProxy._mat_of(n as MeshInstance3D, 0)).get("col", Color.BLACK))
+					break
+		var big: float = 0.0
+		var big_col := Color.BLACK
+		for mi: MeshInstance3D in v._near:
+			var lk: Dictionary = RobotFarProxy._look_of(RobotFarProxy._mat_of(mi, 0))
+			var vol: float = mi.get_aabb().size.x * mi.get_aabb().size.y * mi.get_aabb().size.z
+			if str(lk["kind"]) == "paint" and vol > big:
+				big = vol
+				big_col = lk["col"]
+		want.append(big_col)
+		for w: Color in want:
+			var found: bool = false
+			for c: Color in cols:
+				if absf(c.r - w.r) + absf(c.g - w.g) + absf(c.b - w.b) < 0.03:
+					found = true
+					break
+			assert_true(found, "%s far mesh keeps the colour %s" % [t, w])
+		if v._eye_mat != null:
+			assert_eq(v._far.mesh.get_surface_count(), 2, "%s far mesh has eye dots" % t)
+			assert_eq(v._far.get_surface_override_material(1), v._eye_mat, "%s eye dots glow in the robot's own eye material" % t)
+		remove_child(v)
+		v.free()
+
+
+func test_verdance_workers_keep_their_own_far_mesh() -> void:
+	var v := RobotVisual.new()
+	add_child(v)
+	v.build("scoopie", "restored")
+	assert_not_null(v._far)
+	assert_eq(v._far.mesh, RobotVisual._wparts["sc_far"], "the Scoopie's Blender far mesh, not a proxy")
+	remove_child(v)
+	v.free()

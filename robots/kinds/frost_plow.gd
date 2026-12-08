@@ -37,6 +37,9 @@ const WING_W: float = 0.27
 const HEAD_W: float = 0.54
 const HEAD_AT := Vector3(0, 0.765, -0.1)
 const SKID_X: float = 0.455
+## Personality: the idle shiver and the hello (seconds).
+const QUIRK_S: float = 1.7
+const HELLO_S: float = 1.1
 
 static var _ground_tex: GradientTexture2D
 
@@ -44,7 +47,7 @@ static var _ground_tex: GradientTexture2D
 static func build(v: RobotVisual) -> void:
 	# RobotVisual.build() frees the old parts but keeps metas: drop ours (a Mk III rebuilt as Mk IV
 	# must not slide the freed treads).
-	for key: String in ["fp_blade", "fp_heat", "fp_chips", "fp_rams", "fp_treads", "fp_under", "fp_ground"]:
+	for key: String in ["fp_blade", "fp_heat", "fp_chips", "fp_rams", "fp_treads", "fp_under", "fp_ground", "fp_qbody"]:
 		if v.has_meta(key):
 			v.remove_meta(key)
 	var lk: String = v.look
@@ -435,17 +438,58 @@ static func animate(v: RobotVisual, speed: float, working: bool, delta: float) -
 	var wk: float = move_toward(float(v.get_meta("fp_work", 0.0)), 1.0 if working else 0.0, delta * 1.1)
 	v.set_meta("fp_work", wk)
 	var e: float = smoothstep(0.0, 1.0, wk)
+	var b: Node3D = v._body
+	# Quirk offsets on the body come off first, so the eases below never fold them in.
+	var bo: Vector3 = v.get_meta("fp_qbody", Vector3.ZERO)
+	b.rotation.x -= bo.x
+	b.rotation.z -= bo.z
+	# Personality. Quirk: a shiver that runs from the hopper forward, through the head, into the
+	# blade, which rattles, lifts a hair and drops back with a clunk; a few frost flakes fall off
+	# it and the head looks down after them. Hello: the blade lifts a little.
+	var q: Vector2 = _quirk(v, speed, working, delta, QUIRK_S)
+	var u: float = q.x
+	var qt: float = maxf(u, 0.0) * QUIRK_S
+	var hl: float = _hello(v, speed, working, delta, HELLO_S)
+	var hull_sh: float = _env(u, 0.0, 0.07, 0.2, 0.36) * q.y
+	var head_sh: float = _env(u, 0.18, 0.28, 0.4, 0.54) * q.y
+	var blade_sh: float = _env(u, 0.38, 0.46, 0.56, 0.66) * q.y
+	var clunk: float = 0.0
+	if u >= 0.6:
+		var s2: float = (u - 0.6) * QUIRK_S
+		clunk = exp(-s2 * 7.0) * sin(s2 * 30.0) * q.y
+	var lift_deg: float = 2.2 * _env(u, 0.36, 0.52, 0.55, 0.6) * q.y - 0.9 * clunk + 3.0 * _env(hl, 0.0, 0.3, 0.5, 1.0)
+	lift_deg += sin(qt * TAU * 13.0) * 1.1 * blade_sh
 	var blade: Node3D = v.get_meta("fp_blade")
 	var load_: float = sin(t * 1.3) * 0.25 + sin(t * 0.47) * 0.15  # the blade riding the ice
-	blade.rotation.x = deg_to_rad(lerpf(BLADE_UP + sin(t * 0.6) * 0.3, BLADE_DOWN + load_ * 0.6, e))
+	blade.rotation.x = deg_to_rad(lerpf(BLADE_UP + sin(t * 0.6) * 0.3 + lift_deg, BLADE_DOWN + load_ * 0.6, e))
 	_aim_rams(v)
+	if v._head != null:
+		var rz0: float = float(v._head.get_meta("rz0", v._head.rotation.z))
+		v._head.set_meta("rz0", rz0)
+		v._head.rotation.z = rz0 + sin(qt * TAU * 9.0) * 0.07 * head_sh
+	_head_bias(v, -0.2 * _env(u, 0.56, 0.7, 0.86, 1.0) * q.y, 0.0, delta)
 	var heat: StandardMaterial3D = v.get_meta("fp_heat")
 	heat.emission_energy_multiplier = 0.55 * e * (0.93 + 0.07 * sin(t * 1.1))
 	heat.albedo_color = Color(0.2, 0.18, 0.17).lerp(Color(0.36, 0.19, 0.12), e)
-	for f: Node3D in v.get_meta("fp_chips"):
-		f.visible = e > 0.03
-		f.scale = Vector3.ONE * maxf(e, 0.001)
-		f.rotate_object_local(Vector3(0.3, 1, 0.2).normalized(), delta * 0.9)
+	var chips: Array = v.get_meta("fp_chips")
+	for i: int in chips.size():
+		var f: Node3D = chips[i]
+		if not f.has_meta("base0"):
+			f.set_meta("base0", f.get_meta("base"))
+		var base: Vector3 = f.get_meta("base0")
+		var qs: float = 0.0
+		if u >= 0.0:
+			# Shaken loose off the top lip one after another; they drop to the ice ahead of the
+			# blade, lie there a moment and are gone.
+			var ur: float = 0.58 + 0.05 * float(i)
+			var tau: float = maxf(u - ur, 0.0) * QUIRK_S
+			var floor_y: float = -0.2 - (HOVER_LIFT if v.hover else 0.0)
+			base = Vector3(base.x * 0.85, maxf(0.17 - 3.6 * tau * tau, floor_y), -0.3 - 0.2 * minf(tau, 0.4))
+			qs = smoothstep(ur - 0.07, ur, u) * (1.0 - smoothstep(0.86, 1.0, u)) * q.y * 2.0
+		f.set_meta("base", base)
+		f.visible = e > 0.03 or qs > 0.01
+		f.scale = Vector3.ONE * maxf(maxf(e, qs), 0.001)
+		f.rotate_object_local(Vector3(0.3, 1, 0.2).normalized(), delta * (0.9 + 5.0 * qs))
 	if v.has_meta("fp_treads"):
 		var d: float = _lug_pitch()
 		var o: float = fposmod(float(v.get_meta("fp_tread_o", 0.0)) + speed * delta, d)
@@ -453,7 +497,6 @@ static func animate(v: RobotVisual, speed: float, working: bool, delta: float) -
 		for tr: Array in v.get_meta("fp_treads"):
 			var mi: MeshInstance3D = tr[0]
 			mi.position.z = float(tr[1]) * o
-	var b: Node3D = v._body
 	if v.hover:
 		# Settle the generic hover bob to a slow, heavy float.
 		b.position.y = HOVER_LIFT + sin(t * 1.1 + v._seed) * 0.012
@@ -467,6 +510,12 @@ static func animate(v: RobotVisual, speed: float, working: bool, delta: float) -
 		b.position.y = sin(t * 17.0) * 0.0006 * (0.4 + minf(speed, 1.5))
 		var pitch: float = -0.012 * e - clampf(speed * 0.006, 0.0, 0.01)
 		b.rotation.x = lerpf(b.rotation.x, pitch, clampf(delta * 2.0, 0.0, 1.0))
+	# The shiver through the hull (the tail lifts a touch), and the clunk as the blade drops.
+	bo = Vector3(-0.006 * hull_sh, 0.0, sin(qt * TAU * 11.0) * 0.011 * hull_sh)
+	b.rotation.x += bo.x
+	b.rotation.z += bo.z
+	b.position.y -= 0.004 * maxf(clunk, 0.0)
+	v.set_meta("fp_qbody", bo)
 
 
 ## ProcMesh.cyl with a single side band (rings 0): a third fewer triangles.
@@ -474,3 +523,90 @@ static func _cy(r_top: float, r_bot: float, h: float, segs: int = 8) -> Cylinder
 	var m: CylinderMesh = ProcMesh.cyl(r_top, r_bot, h, segs)
 	m.rings = 0
 	return m
+
+
+# --- Personality: one rare idle quirk and a hello ---------------------------------------------
+## State lives in metas on the visual (body scripts are static). The quirk plays when the robot has
+## stood parked and awake (not working, not settled into rest, nobody to look at) for 10-20 s, a
+## rhythm of its own from v._seed so a crew is never in step. The hello plays once per approach:
+## Lumi (v.attend) stops close by a parked, awake robot; it starts with v.nod(0.6).
+
+## Quirk progress (x: 0..1 while it plays, -1 otherwise) and its weight (y: fades it out if the
+## robot gets busy halfway). `pause_on_work`: work only pauses the wait (the Keeper sends often).
+static func _quirk(v: RobotVisual, speed: float, working: bool, delta: float, length: float, pause_on_work: bool = false) -> Vector2:
+	var calm: bool = absf(speed) < 0.1 and not working and v._rest < 0.5 and v.attend == Vector3.ZERO
+	var still: float = float(v.get_meta("qk_still", 0.0))
+	if calm:
+		still += delta
+	elif not (pause_on_work and working and absf(speed) < 0.1):
+		still = 0.0
+	var n: float = float(v.get_meta("qk_n", 0.0))
+	var next: float = float(v.get_meta("qk_next", 10.0 + 10.0 * _h01(n, v._seed)))
+	var qt: float = float(v.get_meta("qk_t", -1.0))
+	var w: float = float(v.get_meta("qk_w", 0.0))
+	if qt >= 0.0:
+		qt += delta
+		w = move_toward(w, 1.0 if calm else 0.0, delta * 3.0)
+		if qt >= length or w <= 0.0:
+			qt = -1.0
+	elif calm and still >= next:
+		qt = 0.0
+		still = 0.0
+		n += 1.0
+		next = 10.0 + 10.0 * _h01(n, v._seed)
+		w = 1.0
+	v.set_meta("qk_still", still)
+	v.set_meta("qk_n", n)
+	v.set_meta("qk_next", next)
+	v.set_meta("qk_t", qt)
+	v.set_meta("qk_w", w)
+	return Vector2(qt / length if qt >= 0.0 else -1.0, w)
+
+
+## Hello progress (0..1 while it plays, -1 otherwise). Lumi close: v.attend within 5 m and nearly
+## still for half a second, by a parked, awake robot. Once, then not again until she has been out
+## of sight for 6 s.
+static func _hello(v: RobotVisual, speed: float, working: bool, delta: float, length: float) -> float:
+	var a: Vector3 = v.attend
+	var near: bool = false
+	if a != Vector3.ZERO and v.is_inside_tree() and delta > 0.0:
+		var prev: Vector3 = v.get_meta("hl_prev", Vector3.ZERO)
+		near = v.global_position.distance_to(a) < 5.0 and prev.distance_to(a) < delta * 1.0
+	v.set_meta("hl_prev", a)
+	var hold: float = (float(v.get_meta("hl_hold", 0.0)) + delta) if near else 0.0
+	var away: float = 0.0 if near else float(v.get_meta("hl_away", 0.0)) + delta
+	var armed: bool = bool(v.get_meta("hl_armed", true)) or away > 6.0
+	var ht: float = float(v.get_meta("hl_t", -1.0))
+	if ht >= 0.0:
+		ht = ht + delta if ht + delta < length else -1.0
+	elif armed and hold > 0.5 and absf(speed) < 0.1 and not working and v._rest < 0.5:
+		ht = 0.0
+		armed = false
+		v.nod(0.6)
+	v.set_meta("hl_hold", hold)
+	v.set_meta("hl_away", away)
+	v.set_meta("hl_armed", armed)
+	v.set_meta("hl_t", ht)
+	return ht / length if ht >= 0.0 else -1.0
+
+
+## 0 -> 1 over u in [a, b], back to 0 over [c, d] (0 when u < 0: not playing).
+static func _env(u: float, a: float, b: float, c: float, d: float) -> float:
+	return smoothstep(a, b, u) * (1.0 - smoothstep(c, d, u))
+
+
+## Stable pseudo-random 0..1 for step n and seed s.
+static func _h01(n: float, s: float) -> float:
+	var x: float = sin(n * 12.9898 + s * 78.233) * 43758.5453
+	return x - floorf(x)
+
+
+## Adds a pitch and yaw (rad) to RobotVisual's own head look for this frame. RobotVisual eases
+## _plain_pitch and _head_yaw toward its targets after the body's animate() (rate 3/s): the bias
+## is put in ahead of that ease, so what shows is its look plus ours, and taking it off is exact.
+static func _head_bias(v: RobotVisual, pitch: float, yaw: float, delta: float) -> void:
+	var k: float = clampf(delta * 3.0, 0.0, 0.9)
+	var prev: Vector2 = v.get_meta("qk_head", Vector2.ZERO)
+	v._plain_pitch += pitch / (1.0 - k) - prev.x
+	v._head_yaw += yaw / (1.0 - k) - prev.y
+	v.set_meta("qk_head", Vector2(pitch, yaw))

@@ -31,6 +31,9 @@ const BOOM_FOOT := Vector3(0, -0.1, -0.1)     # turret frame
 const BOOM_EAR := Vector3(0, -0.075, -0.34)   # boom frame
 const STICK_FOOT := Vector3(0, 0.16, -0.18)   # boom frame
 const STICK_EAR := Vector3(0, -0.05, 0.14)    # stick frame
+## Personality: the idle saw check and the hello (seconds).
+const QUIRK_S: float = 2.1
+const HELLO_S: float = 1.1
 
 
 ## A cylinder without the middle ring ProcMesh.cyl adds (a third fewer triangles).
@@ -416,22 +419,41 @@ static func animate(v: RobotVisual, speed: float, working: bool, delta: float) -
 	sc["work"] = work
 	var e: float = work * work * (3.0 - 2.0 * work)
 	var feed: float = sin(t * 0.9) * 3.0 * e
-	var tb: float = lerpf(IDLE_BOOM, WORK_BOOM, e) + feed
-	var ts: float = lerpf(IDLE_STICK, WORK_STICK, e) - feed * 0.6
+	# Personality. Quirk: the arm raises the saw up beside the head, the saw blips round once
+	# (no sparks: it cuts nothing), the head tilts to inspect the edge, and the arm folds back down
+	# with a small settle. Hello: the arm lifts the saw a little.
+	var q: Vector2 = _quirk(v, speed, working, delta, QUIRK_S)
+	var u: float = q.x
+	var qt: float = maxf(u, 0.0) * QUIRK_S
+	var hl: float = _hello(v, speed, working, delta, HELLO_S)
+	var raise: float = _env(u, 0.0, 0.3, 0.62, 0.86)
+	if u > 0.86:
+		raise -= 0.12 * sin(clampf((u - 0.86) / 0.14, 0.0, 1.0) * PI)
+	raise *= q.y
+	var blip: float = _env(u, 0.38, 0.42, 0.46, 0.62) * q.y
+	var inspect: float = _env(u, 0.3, 0.42, 0.7, 0.84) * q.y
+	var wave: float = _env(hl, 0.0, 0.3, 0.5, 1.0)
+	var shudder: float = sin(qt * TAU * 16.0) * 0.5 * _env(u, 0.38, 0.41, 0.45, 0.54) * q.y
+	var tb: float = lerpf(IDLE_BOOM, WORK_BOOM, e) + feed + 16.0 * raise + shudder + 7.0 * wave
+	var ts: float = lerpf(IDLE_STICK, WORK_STICK, e) - feed * 0.6 + 30.0 * raise + 4.0 * wave
 	var boom: Node3D = sc["boom"]
 	var stick: Node3D = sc["stick"]
 	boom.rotation.x = deg_to_rad(tb)
 	stick.rotation.x = deg_to_rad(ts)
 	var turret: Node3D = sc["turret"]
-	turret.rotation.y = lerpf(turret.rotation.y, sin(t * 0.35) * 0.1 * e, clampf(dt * 2.0, 0.0, 1.0))
+	turret.rotation.y = lerpf(turret.rotation.y, sin(t * 0.35) * 0.1 * e - 0.4 * maxf(raise, 0.0), clampf(dt * 2.0, 0.0, 1.0))
 	_aim_rams(sc)
-	_aim_neck(sc, clampf(dt * 2.5, 0.0, 1.0), e)
-	# Saw spins up while working, coasts down when not.
+	_aim_neck(sc, clampf(dt * 2.5, 0.0, 1.0), maxf(e, 0.9 * maxf(raise, 0.0)))
+	if v._head != null:
+		var rz0: float = float(v._head.get_meta("rz0", v._head.rotation.z))
+		v._head.set_meta("rz0", rz0)
+		v._head.rotation.z = rz0 + 0.22 * inspect
+	# Saw spins up while working, coasts down when not; the quirk's blip is one short spin.
 	var target: float = 22.0 if working and work > 0.6 else 0.0
 	var spin: float = move_toward(float(sc["spin"]), target, dt * (14.0 if target > 0.0 else 6.0))
 	sc["spin"] = spin
 	var saw: Node3D = sc["saw"]
-	saw.rotation.x = fmod(saw.rotation.x + spin * dt, TAU)
+	saw.rotation.x = fmod(saw.rotation.x + (spin + 14.0 * blip) * dt, TAU)
 	# Sparks off the cut: only while the blade is at speed and down.
 	var cutting: bool = working and spin > 16.0 and work > 0.95
 	var xf: Transform3D = turret.transform * boom.transform * stick.transform
@@ -472,3 +494,79 @@ static func animate(v: RobotVisual, speed: float, working: bool, delta: float) -
 		if life <= 0.0:
 			s.visible = false
 	sc["emit"] = minf(emit, 0.16)
+
+
+# --- Personality: one rare idle quirk and a hello ---------------------------------------------
+## State lives in metas on the visual (body scripts are static). The quirk plays when the robot has
+## stood parked and awake (not working, not settled into rest, nobody to look at) for 10-20 s, a
+## rhythm of its own from v._seed so a crew is never in step. The hello plays once per approach:
+## Lumi (v.attend) stops close by a parked, awake robot; it starts with v.nod(0.6).
+
+## Quirk progress (x: 0..1 while it plays, -1 otherwise) and its weight (y: fades it out if the
+## robot gets busy halfway). `pause_on_work`: work only pauses the wait (the Keeper sends often).
+static func _quirk(v: RobotVisual, speed: float, working: bool, delta: float, length: float, pause_on_work: bool = false) -> Vector2:
+	var calm: bool = absf(speed) < 0.1 and not working and v._rest < 0.5 and v.attend == Vector3.ZERO
+	var still: float = float(v.get_meta("qk_still", 0.0))
+	if calm:
+		still += delta
+	elif not (pause_on_work and working and absf(speed) < 0.1):
+		still = 0.0
+	var n: float = float(v.get_meta("qk_n", 0.0))
+	var next: float = float(v.get_meta("qk_next", 10.0 + 10.0 * _h01(n, v._seed)))
+	var qt: float = float(v.get_meta("qk_t", -1.0))
+	var w: float = float(v.get_meta("qk_w", 0.0))
+	if qt >= 0.0:
+		qt += delta
+		w = move_toward(w, 1.0 if calm else 0.0, delta * 3.0)
+		if qt >= length or w <= 0.0:
+			qt = -1.0
+	elif calm and still >= next:
+		qt = 0.0
+		still = 0.0
+		n += 1.0
+		next = 10.0 + 10.0 * _h01(n, v._seed)
+		w = 1.0
+	v.set_meta("qk_still", still)
+	v.set_meta("qk_n", n)
+	v.set_meta("qk_next", next)
+	v.set_meta("qk_t", qt)
+	v.set_meta("qk_w", w)
+	return Vector2(qt / length if qt >= 0.0 else -1.0, w)
+
+
+## Hello progress (0..1 while it plays, -1 otherwise). Lumi close: v.attend within 5 m and nearly
+## still for half a second, by a parked, awake robot. Once, then not again until she has been out
+## of sight for 6 s.
+static func _hello(v: RobotVisual, speed: float, working: bool, delta: float, length: float) -> float:
+	var a: Vector3 = v.attend
+	var near: bool = false
+	if a != Vector3.ZERO and v.is_inside_tree() and delta > 0.0:
+		var prev: Vector3 = v.get_meta("hl_prev", Vector3.ZERO)
+		near = v.global_position.distance_to(a) < 5.0 and prev.distance_to(a) < delta * 1.0
+	v.set_meta("hl_prev", a)
+	var hold: float = (float(v.get_meta("hl_hold", 0.0)) + delta) if near else 0.0
+	var away: float = 0.0 if near else float(v.get_meta("hl_away", 0.0)) + delta
+	var armed: bool = bool(v.get_meta("hl_armed", true)) or away > 6.0
+	var ht: float = float(v.get_meta("hl_t", -1.0))
+	if ht >= 0.0:
+		ht = ht + delta if ht + delta < length else -1.0
+	elif armed and hold > 0.5 and absf(speed) < 0.1 and not working and v._rest < 0.5:
+		ht = 0.0
+		armed = false
+		v.nod(0.6)
+	v.set_meta("hl_hold", hold)
+	v.set_meta("hl_away", away)
+	v.set_meta("hl_armed", armed)
+	v.set_meta("hl_t", ht)
+	return ht / length if ht >= 0.0 else -1.0
+
+
+## 0 -> 1 over u in [a, b], back to 0 over [c, d] (0 when u < 0: not playing).
+static func _env(u: float, a: float, b: float, c: float, d: float) -> float:
+	return smoothstep(a, b, u) * (1.0 - smoothstep(c, d, u))
+
+
+## Stable pseudo-random 0..1 for step n and seed s.
+static func _h01(n: float, s: float) -> float:
+	var x: float = sin(n * 12.9898 + s * 78.233) * 43758.5453
+	return x - floorf(x)
