@@ -77,9 +77,11 @@ static func open_overlay(w: Node) -> CanvasLayer:
 	vb.add_child(hm)
 	var head := HBoxContainer.new()
 	hm.add_child(head)
-	var t: HBoxContainer = HoloFrame.header_title(TranslationServer.translate("LOCKER"))
-	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var t: Control = HoloFrame.header_title(TranslationServer.translate("LOCKER"))
 	head.add_child(t)
+	var hsp := Control.new()
+	hsp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(hsp)
 	var close := Button.new()
 	close.text = TranslationServer.translate("Close")
 	close.custom_minimum_size = Vector2(136, 38)
