@@ -22,7 +22,7 @@ const SCREENS: Array[String] = [
 	"tunes", "scratched_cd", "extras_radio", "extras_album", "extras_nursery", "document",
 ]
 ## Not machines; only when named in --machine-shots-list.
-const EXTRA: Array[String] = ["codex", "system", "survey", "ark"]
+const EXTRA: Array[String] = ["botbay_tiers", "codex", "system", "survey", "ark"]
 const TAG: String = "[machine-shots]"
 
 var so: Node  # SliceOrbit
@@ -212,6 +212,7 @@ func _open(n: String) -> Dictionary:
 		"workbench_requests": return await _bench("contracts", "")
 		"botbay": return await _bay("")
 		"botbay_fleet": return await _bay("fleet")
+		"botbay_tiers": return await _bay("tiers")
 		"fabricator": return await _fabricator()
 		"locker": return await _locker("bots")
 		"locker_lumi": return await _locker("target:lumi")

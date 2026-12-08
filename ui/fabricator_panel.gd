@@ -4,6 +4,8 @@ extends VBoxContainer
 ## machine-screen look (ui/machine_kit.gd, docs/MACHINE_SCREENS.md): what it is making now with a
 ## plain progress bar, how big the fleet is, the mix (one row per robot type: its cost and - n +)
 ## and one Pause / Resume button. Nothing else (owner: simple UI, nothing busy).
+## [machines2] Beside "Building a Scoopie" stands the robot it is making (the Bot Bay's one
+## RobotPortrait; the next one in the mix while it waits; given up on a screen too short for it).
 
 var fab: BotFabricator
 var _now: Label
@@ -13,25 +15,36 @@ var _rows: VBoxContainer
 var _pause: Button
 var _paused_shown: int = -1
 var _counts: Dictionary = {}  # type -> Label
+var _portrait: RobotPortrait
 var _t: float = 0.0
 
 
 func _ready() -> void:
 	add_theme_constant_override("separation", 10)
-	# What it is making now, how big the fleet is, and how far along this robot is.
-	var top := HBoxContainer.new()
-	top.add_theme_constant_override("separation", 10)
-	add_child(top)
+	# What it is making now (its picture), how big the fleet is, and how far along this robot is.
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 14)
+	add_child(head)
+	_portrait = RobotPortrait.take()
+	var ph: float = roundf(RobotPortrait.height_for(self) * 0.72)
+	_portrait.set_px(Vector2(roundf(ph * 1.22), ph))
+	_portrait.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	head.add_child(_portrait)
+	_portrait.squeeze.connect(_squeeze)
+	var hv := VBoxContainer.new()
+	hv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hv.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	hv.add_theme_constant_override("separation", 10)
+	head.add_child(hv)
 	_now = MachineKit.heading("", 20)
 	_now.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_now.custom_minimum_size.x = 120
 	_now.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	top.add_child(_now)
-	_status = MachineKit.text("", 14, MachineKit.MUTED)
-	_status.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	top.add_child(_status)
+	hv.add_child(_now)
 	_bar = Bar.new()
-	add_child(_bar)
+	hv.add_child(_bar)
+	_status = MachineKit.text("", 14, MachineKit.MUTED)
+	hv.add_child(_status)
 	# The mix: how many of each it builds in turn.
 	var mix: Label = MachineKit.text(tr("Mix: how many of each it builds in turn. New robots go to the hub that needs them most."), 14, MachineKit.MUTED)
 	mix.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -127,6 +140,13 @@ static func cost_row(cost: Dictionary) -> HBoxContainer:
 	return hb
 
 
+## A screen too short even for the least picture (interface scale 1.5 at 720p): the mix and Pause
+## matter more; the words take the whole width.
+func _squeeze() -> void:
+	if _portrait != null and is_instance_valid(_portrait):
+		_portrait.visible = false
+
+
 func refresh() -> void:
 	if fab == null or _status == null:
 		return
@@ -143,6 +163,14 @@ func refresh() -> void:
 	_bar.dim = not making
 	_bar.queue_redraw()
 	_status.text = tr("Fleet %d / %d") % [fab.fleet_size(), fab.cap]
+	var shown: String = cur
+	if shown == "":
+		var nx: Array[String] = fab.upcoming(1)
+		shown = nx[0] if not nx.is_empty() else ""
+	if shown != "" and _portrait != null and is_instance_valid(_portrait):
+		var design: Dictionary = RobotDesign.of(shown)
+		_portrait.show_robot(shown, int(GameState.flags.get("tier_" + shown, 0)), false,
+			RobotDesign.parts(shown) if design.has("parts") else {}, str(design.get("glow", "")))
 	for t: String in _counts:
 		(_counts[t] as Label).text = str(fab.weight(t))
 	var p: int = 1 if fab.paused() else 0

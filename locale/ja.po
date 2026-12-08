@@ -116,7 +116,7 @@ msgstr "レンズビュー"
 msgid "Codex"
 msgstr "図鑑"
 
-#: autoload/Settings.gd:20 ui/fabricator_panel.gd:151
+#: autoload/Settings.gd:20 ui/fabricator_panel.gd:179
 msgid "Pause"
 msgstr "ポーズ"
 
@@ -790,7 +790,7 @@ msgstr "%s が成長：レベル %d。"
 msgid "Cleans by itself: %d hexes a minute"
 msgstr "自動でそうじ中：1分に%dマス"
 
-#: planet/sites/hub_purpose.gd:417 ui/bench_bots.gd:131
+#: planet/sites/hub_purpose.gd:417 ui/bench_bots.gd:136
 msgid "%d robot working"
 msgid_plural "%d robots working"
 msgstr[0] "ロボット %d 台が作業中"
@@ -1326,11 +1326,11 @@ msgstr "水"
 msgid "Not yet."
 msgstr "まだだめ。"
 
-#: robots/fabricator/bot_fabricator.gd:410 ui/fabricator_panel.gd:145
+#: robots/fabricator/bot_fabricator.gd:410 ui/fabricator_panel.gd:165
 msgid "Fleet %d / %d"
 msgstr "フリート %d / %d"
 
-#: robots/fabricator/bot_fabricator.gd:412 ui/fabricator_panel.gd:137
+#: robots/fabricator/bot_fabricator.gd:412 ui/fabricator_panel.gd:157
 msgid "Building a %s, %d%%"
 msgstr "%s を製造中、%d%%"
 
@@ -3614,23 +3614,19 @@ msgstr "ティア"
 msgid "Fabricator"
 msgstr "ファブリケーター"
 
-#: ui/bench_bots.gd:165
+#: ui/bench_bots.gd:212
 msgid "At this base"
 msgstr "この基地"
 
-#: ui/bench_bots.gd:180 ui/robot_card.gd:93
-msgid "Tier"
-msgstr "ティア"
+#: ui/bench_bots.gd:244
+msgid "%d built  ·  full"
+msgstr "%d台  ·  満員"
 
-#: ui/bench_bots.gd:199 ui/robot_card.gd:246
-msgid "%d built  ·  full: more spots with hub levels"
-msgstr "%d台  ·  満員：ハブレベルで枠が増えます"
-
-#: ui/bench_bots.gd:200 ui/robot_card.gd:246
+#: ui/bench_bots.gd:245 ui/robot_card.gd:246
 msgid "%d built  ·  %d free"
 msgstr "%d台  ·  空き%d"
 
-#: ui/bench_bots.gd:205 ui/robot_card.gd:250
+#: ui/bench_bots.gd:249 ui/robot_card.gd:250
 msgid "Water Tanks %d / %d  ·  place them from the Command view"
 msgstr "給水タンク %d / %d  ·  コマンドビューで設置"
 
@@ -4678,15 +4674,15 @@ msgstr "まだチップがない。"
 msgid "No picture yet"
 msgstr "まだ写真がない"
 
-#: ui/fabricator_panel.gd:36
+#: ui/fabricator_panel.gd:49
 msgid "Mix: how many of each it builds in turn. New robots go to the hub that needs them most."
 msgstr "ミックス：それぞれを何台ずつ順番に作るか。新しいロボットは、いちばん必要な基地へ行く。"
 
-#: ui/fabricator_panel.gd:140
+#: ui/fabricator_panel.gd:160
 msgid "Paused."
 msgstr "一時停止中。"
 
-#: ui/fabricator_panel.gd:151 ui/pause_menu.gd:51
+#: ui/fabricator_panel.gd:179 ui/pause_menu.gd:51
 msgid "Resume"
 msgstr "再開"
 
@@ -5837,6 +5833,10 @@ msgstr "%s を中止。キューブを返却。"
 msgid "Crew"
 msgstr "クルー"
 
+#: ui/robot_card.gd:93
+msgid "Tier"
+msgstr "ティア"
+
 #: ui/robot_card.gd:139
 msgid "Fleet upgrades"
 msgstr "艦隊アップグレード"
@@ -5864,6 +5864,10 @@ msgstr "キューブがあと%s必要"
 #: ui/robot_card.gd:236
 msgid "Unlock with research: %s"
 msgstr "研究で解放：%s"
+
+#: ui/robot_card.gd:246
+msgid "%d built  ·  full: more spots with hub levels"
+msgstr "%d台  ·  満員：ハブレベルで枠が増えます"
 
 #: ui/robot_card.gd:258
 msgid "Build first"
