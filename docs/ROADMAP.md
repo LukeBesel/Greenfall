@@ -9,6 +9,20 @@ Rules and the track list with file ownership: `docs/HELPERS.md`. The integrator 
 its `studio/HANDOFF.md`) is merged onto main as `wt/art-main` (conflicts: the hop's `_sq` spring vs the art body spring, now `_bob`
 in player/patch_model.gd; junk meshes on the main thread when headless; the offline dev hook dropped) and is in test.
 
+### Track G4 playtest (branch `game/playtest`, 8 Dec), stage 1
+- **Play-tester's list:** `docs/PLAYTEST_CRITIC.md` (boards `docs/qa/g4_critic_board.jpg`, `docs/qa/g4_pad_board.jpg`): a
+  105-bot-minute soak with the clarity log from New Game to the Mk V drive (0 script errors, no stuck spot; the story ends at
+  102.6 bot minutes), the rendered home walk and the pad walks' frames, looked at. No blocker. Worst: 8.9 bot minutes of one
+  bale loop before the first robot; the release ends in a toast; the map says "0% CLEAN" at the step that should reward ten
+  hexes; workbench / Bot Bay text over the busy world; three texts on one spot at the workbench; "While you were away".
+- **Controller:** three walks with joypad events only, all in tools/check_exit.sh, each failing on any key or mouse event and
+  on a key or mouse name in any text on screen: `--walk-pad` (film to the first robot, Quit and Continue twice),
+  `--walk-pad --walk-pad-screens` (Locker, a rocket flight), `--menu --walk-pad-title` (title and profiles).
+  Fixed: "Mouse sensitivity" on a pad (one "Look speed" row), key tags in the pause list and key list, the D-pad cap, A on the
+  rocket's Fly (the travel track's four lines), the Locker's preview hint.
+- **Open (next stage):** the film and the travel frames looked at; photo mode, the radio, the Glim panel and the far bases on
+  a controller; Rename on a pad; D-pad down opens the Command view by accident; nothing was tried on a real controller.
+
 ## Hand-off, 26 Nov 2026 (the owner's usage ran out; all helpers stopped)
 
 Main line `claude/kind-wright-rhxixd` (PR #1) at a15039c, CI green, published as the rolling `latest` release on 26 Nov
