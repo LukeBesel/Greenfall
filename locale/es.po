@@ -1320,7 +1320,7 @@ msgstr "Demasiado cerca de otro tanque"
 msgid "Water Tank placed. Waterers nearby will refill here."
 msgstr "Tanque de agua colocado. Los regadores cercanos recargarán aquí."
 
-#: robots/water_net.gd:308 ui/hotbar.gd:28
+#: robots/water_net.gd:308 ui/hotbar.gd:39
 msgid "WATER"
 msgstr "AGUA"
 
@@ -2285,7 +2285,7 @@ msgstr "VOLVEREMOS"
 msgid "%d achievements unlocked. See them in the Codex ({open_codex})."
 msgstr "%d logros desbloqueados. Míralos en el Códice ({open_codex})."
 
-#: systems/achievements.gd:178 ui/notify_stack.gd:38 ui/subtitles.gd:446
+#: systems/achievements.gd:178 ui/notify_stack.gd:40 ui/subtitles.gd:446
 msgid "Achievement: %s. %s"
 msgstr "Logro: %s. %s"
 
@@ -3471,7 +3471,7 @@ msgstr "Salir"
 msgid "Close"
 msgstr "Cerrar"
 
-#: tools/walk_map.gd:69 ui/hud.gd:429
+#: tools/walk_map.gd:69 ui/hud.gd:510
 msgid "%s  BASE"
 msgstr "BASE %s"
 
@@ -4204,14 +4204,6 @@ msgstr "Un nuevo encargo está en camino"
 msgid "Claim"
 msgstr "Reclamar"
 
-#: ui/core_meter.gd:22
-msgid "BLOOM CORE"
-msgstr "NÚCLEO FLORAL"
-
-#: ui/core_meter.gd:42
-msgid "BLOOM CORE   %d%%"
-msgstr "NÚCLEO FLORAL   %d%%"
-
 #: ui/cosmetics_panel.gd:35
 msgid "DESIGNS"
 msgstr "DISEÑOS"
@@ -4309,15 +4301,15 @@ msgstr "{interact}  [k]/ Esc  [/k]cerrar"
 msgid "M E M O R Y   S H A R D   ·   %s"
 msgstr "F R A G M E N T O   D E   M E M O R I A   ·   %s"
 
-#: ui/event_hud.gd:127
+#: ui/event_hud.gd:185
 msgid "STREAK"
 msgstr "RACHA"
 
-#: ui/event_hud.gd:192
+#: ui/event_hud.gd:261
 msgid "REQUEST READY  ·  claim it at the workbench"
 msgstr "ENCARGO LISTO  ·  cóbralo en el banco de trabajo"
 
-#: ui/event_hud.gd:192
+#: ui/event_hud.gd:261
 msgid "%d REQUESTS READY  ·  claim them at the workbench"
 msgstr "%d ENCARGOS LISTOS  ·  cóbralos en el banco de trabajo"
 
@@ -4745,19 +4737,23 @@ msgstr "Objetivo cumplido  ·  %s%s"
 msgid "+%s seeds"
 msgstr "+%s semillas"
 
-#: ui/hotbar.gd:26
+#: ui/hotbar.gd:37
 msgid "SCOOP"
 msgstr "PALA"
 
-#: ui/hotbar.gd:27
+#: ui/hotbar.gd:38
 msgid "PLANT"
 msgstr "PLANTAR"
 
-#: ui/hotbar.gd:281
+#: ui/hotbar.gd:281 ui/list_detail.gd:721
+msgid "Level"
+msgstr "Nivel"
+
+#: ui/hotbar.gd:291
 msgid "+%d XP"
 msgstr "+%d PX"
 
-#: ui/hotbar.gd:291
+#: ui/hotbar.gd:301
 msgid "CORE %d%%"
 msgstr "NÚCLEO %d%%"
 
@@ -4849,64 +4845,64 @@ msgstr ""
 msgid "All built"
 msgstr "Todos construidos"
 
-#: ui/hud.gd:88
+#: ui/hud.gd:105
 msgid "Lumi reached level %d%s"
 msgstr "Lumi ha llegado al nivel %d%s"
 
-#: ui/hud.gd:185
+#: ui/hud.gd:207
 msgid "OLD TOWN   0%"
 msgstr "CASCO ANTIGUO   0%"
 
-#: ui/hud.gd:369
+#: ui/hud.gd:446
 msgid "WREN SIGNAL   %d%%"
 msgstr "SEÑAL DE WREN   %d%%"
 
-#: ui/hud.gd:425
+#: ui/hud.gd:506
 msgid "HEX  %d%% CLEAR"
 msgstr "HEX  %d%% LIMPIO"
 
-#: ui/hud.gd:445
+#: ui/hud.gd:526
 msgid "CARRYING %d/%d"
 msgstr "CARGA %d/%d"
 
-#: ui/hud.gd:500
+#: ui/hud.gd:599
 msgid "HEX  CLEAR"
 msgstr "HEX  LIMPIO"
 
-#: ui/hud.gd:504
+#: ui/hud.gd:603
 msgid "HEX  %s"
 msgstr "HEX  %s"
 
-#: ui/hud.gd:507
+#: ui/hud.gd:606
 msgid "  SUSTAIN %d%%"
 msgstr "  SOSTENIDO %d%%"
 
-#: ui/hud.gd:509
+#: ui/hud.gd:608
 msgid "  THIRSTY"
 msgstr "  SEDIENTO"
 
 #. %s is the interact key or pad button glyph (E / A).
-#: ui/hud.gd:539
+#: ui/hud.gd:638
 msgid "%s   pick up bale"
 msgstr "%s   coger paca"
 
-#: ui/hud.gd:540
+#: ui/hud.gd:639
 msgid "%s   dig up part"
 msgstr "%s   desenterrar pieza"
 
-#: ui/hud.gd:541
+#: ui/hud.gd:640
 msgid "%s   read memory shard"
 msgstr "%s   leer fragmento de memoria"
 
-#: ui/hud.gd:542
+#: ui/hud.gd:641
 msgid "%s   pick up the seed tin"
 msgstr "%s   coger la lata de semillas"
 
-#: ui/hud.gd:543
+#: ui/hud.gd:642
 msgid "%s   set bale down"
 msgstr "%s   dejar paca"
 
-#: ui/hud.gd:544
+#: ui/hud.gd:643
 msgid "%s   workbench"
 msgstr "%s   banco de trabajo"
 
@@ -5023,10 +5019,6 @@ msgstr "REQUIERE   %s"
 #: ui/list_detail.gd:702
 msgid "You can buy this now!"
 msgstr "¡Ya puedes comprarlo!"
-
-#: ui/list_detail.gd:721
-msgid "Level"
-msgstr "Nivel"
 
 #: ui/list_detail.gd:722
 msgid "Now"
@@ -16677,6 +16669,12 @@ msgstr "Ese pórtico desguazó la flota minera cuando se acabó el dinero. El ar
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Un mundo de óxido, verde. Las viejas grúas tienen flores a sus pies. Las cuentas están cerradas, {name}. Las hemos cuadrado."
+
+#~ msgid "BLOOM CORE"
+#~ msgstr "NÚCLEO FLORAL"
+
+#~ msgid "BLOOM CORE   %d%%"
+#~ msgstr "NÚCLEO FLORAL   %d%%"
 
 #~ msgid "While you were away, your robots earned %s cubes."
 #~ msgstr "Mientras no estabas, tus robots ganaron %s cubos."

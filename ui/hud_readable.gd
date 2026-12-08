@@ -4,9 +4,25 @@ extends RefCounted
 ## very hard to read"). The HUD's theme is the shared UI theme with a slightly heavier font and a
 ## denser dark halo behind every Label, and a soft fading backing for text that sits where no
 ## corner scrim reaches (the notification stack).
+## [hudpro] Also the HUD's one type scale and edge margin, so every corner reads as one system:
+## one display size (the cube counter), one title size (the interact prompt, the level readout),
+## one body size (card rows, the context line, the event hint) and one caption size (labels,
+## rates, counters, distances). Digits are tabular, so counting numbers never shift sideways.
 
-const HALO := Color(0, 0, 0, 0.78)
-const HALO_PX: int = 7
+const PX_DISPLAY: int = 28
+const PX_TITLE: int = 16
+const PX_BODY: int = 14
+const PX_CAPTION: int = 12
+## Margin from every screen edge, in logical px (the hotbar's lowest line keeps it too).
+const SAFE: int = 24
+## On screens wider than this the HUD corners stay inside a centred frame of this shape
+## (2560x1080: the cards sit over the play area, not at the far edges).
+const MAX_ASPECT: float = 16.0 / 9.0
+
+## [hudpro] A tighter, lighter halo than before (7 px at 0.78 read as a dark smudge behind words);
+## the corner scrims and the cards' glass carry the rest of the contrast.
+const HALO := Color(0, 0, 0, 0.66)
+const HALO_PX: int = 5
 
 static var _theme: Theme
 static var _font: FontVariation
@@ -19,6 +35,7 @@ static func font() -> FontVariation:
 		_font.base_font = ThemeDB.fallback_font
 		_font.variation_embolden = -0.12
 		_font.spacing_glyph = 1
+		_font.opentype_features = {TextServerManager.get_primary_interface().name_to_tag("tnum"): 1}  # [hudpro] tabular digits
 	return _font
 
 
