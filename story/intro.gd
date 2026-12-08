@@ -1185,7 +1185,7 @@ func _vault_base(broken: bool) -> void:
 	if not broken:
 		st.vault_clear_fx()
 	if broken:  # the alarm's red is in the air of the room, not only in its sweeping lamp
-		st.env.ambient_light_color = Color(0.36, 0.3, 0.3)  # [g8film] was a strong red: see SpaceStage's alarm lamp
+		st.env.ambient_light_color = Color(0.3, 0.3, 0.31)  # [g8film] was a strong red: see SpaceStage's alarm lamp ([g9film] and no pink cast)
 		st.env.ambient_light_energy = 0.4
 	st.motes_on = false
 	st.lumi.visible = true

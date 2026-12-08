@@ -200,6 +200,8 @@ func _build_space() -> void:
 	planet.material_override = _planet_mat
 	planet.position = Vector3(0, -PLANET_R - 60.0, -120.0)
 	planet.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	planet.layers = 4  # [g9film] the planet's own bounce (`fill`) does not light the planet
+	fill.light_cull_mask = 1
 	root.add_child(planet)
 	atmo = MeshInstance3D.new()
 	var am := SphereMesh.new()
@@ -474,7 +476,7 @@ func _build_vault() -> void:
 	root.add_child(key)
 	_vault_lamps.append(key)
 	alarm_light = SpotLight3D.new()
-	alarm_light.light_color = Color(1.0, 0.36, 0.16)  # [g8film] emergency amber, not the hull's alarm red
+	alarm_light.light_color = Color(1.0, 0.26, 0.1)  # [g8film] emergency amber, not the hull's alarm red
 	alarm_light.light_energy = 0.0
 	alarm_light.spot_range = 9.0
 	alarm_light.spot_angle = 52.0
@@ -514,9 +516,9 @@ func _build_beds(root: Node3D, soil: StandardMaterial3D, white: StandardMaterial
 			mound.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if meshes.is_empty():
 			continue
-		for i: int in 17:
-			var a: float = lerpf(-1.08, 1.08, (i + rng.randf_range(-0.3, 0.3)) / 16.0)
-			var r: float = rng.randf_range(2.55, 4.5)
+		for i: int in 30:  # [g9film] full beds (17 a side left bare soil between the plants)
+			var a: float = lerpf(-1.08, 1.08, (i + rng.randf_range(-0.4, 0.4)) / 29.0)
+			var r: float = rng.randf_range(2.5, 4.6)
 			var m: Array = meshes[rng.randi() % meshes.size()]
 			var aabb: AABB = m[2]
 			var want: float = rng.randf_range(0.5, 1.0) * float(m[1]) * (0.75 + 0.5 * (r - 2.5) / 2.0)
@@ -1274,10 +1276,12 @@ func _process(delta: float) -> void:
 		_wound_light.visible = false
 	# Vault alarm: a sweeping red beacon and the cyan lights breathing toward red.
 	if alarm_light:
-		alarm_light.light_energy = _alarm * 9.0
+		alarm_light.light_energy = _alarm * 6.0
 		alarm_light.rotation = Vector3(-0.9, _t * 3.4, 0)
 		for i: int in _vault_lights.size():
-			_vault_lights[i].light_color = (GROW if i == 0 else Color(1.0, 0.8, 0.52)).lerp(CradleShip.ALARM, _alarm * (0.6 + 0.3 * sin(_t * 4.2)))
+			# [g9film] A touch of the alarm in the lamps, no more: lit by red, every white in the room
+			# went pink. The red is the sweeping beacon's.
+			_vault_lights[i].light_color = (GROW if i == 0 else Color(1.0, 0.8, 0.52)).lerp(Color(1.0, 0.42, 0.2), _alarm * (0.3 + 0.1 * sin(_t * 4.2)))
 	var i: int = _fx.size() - 1
 	while i >= 0:
 		var f: Dictionary = _fx[i]
