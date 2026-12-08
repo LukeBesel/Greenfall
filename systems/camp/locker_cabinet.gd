@@ -45,30 +45,24 @@ func setup(p_world: Node) -> void:
 			func() -> String: return tr("E   open locker"),
 			func() -> void: open(),
 			func() -> bool: return visible)
-	visible = is_built()
-	_sync_solid()
+	_show(is_built())
 	if DevHooks.has("open-locker"):  # [ui7] screenshots: --open-locker=bots [--locker-design]
 		YardBuilds.mark_built("locker")
-		visible = true
-		_sync_solid()
+		_show(true)
 		get_tree().create_timer(DevHooks.get_f("open-locker-at", 6.0)).timeout.connect(_dev_open)
 	YardBuilds.events.built.connect(_on_built)  # a method: the static signal drops it when we're freed
 
 
 func _on_built(id: String) -> void:
 	if id == "locker":
-		visible = true
-		_sync_solid()
+		_show(true)
 
 
-## [v15qa] QA V12: the cabinet's body was solid while the cabinet was hidden (not built yet): an
-## invisible wall on the start yard for the first hour. Its body is on only while it is shown.
-func _sync_solid() -> void:
-	var body: Node = get_node_or_null("LockerSolid")
-	if body:
-		for c: Node in body.get_children():
-			if c is CollisionShape3D:
-				(c as CollisionShape3D).disabled = not visible
+## Shown and solid only once it is built (an unbuilt Locker was an invisible wall on its spot).
+func _show(on: bool) -> void:
+	visible = on
+	for c: Node in find_children("*", "CollisionShape3D", true, false):
+		(c as CollisionShape3D).set_deferred("disabled", not on)
 
 
 ## [yard] A chunky two-door kit locker (systems/camp/yard_art.gd YardArt.locker): plinth, teal
