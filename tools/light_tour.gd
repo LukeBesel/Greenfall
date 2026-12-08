@@ -112,6 +112,7 @@ static func run(so: SliceOrbit) -> void:
 				await DevHooks.wait_wall_for(2.0)
 				while cv and not cv._todo.is_empty() and Time.get_ticks_msec() < until:  # the plants are written a few cells a frame
 					await tree.process_frame
+				await DevHooks.wait_wall_for(wait * 2.0)  # a Bloom Core memory may start now: it is skipped below
 			var first: bool = true
 			for t: Array in times:
 				var lt: float = float(t[1]) if float(t[1]) >= 0.0 else local_time_for(str(t[0]), patch.global_position)
@@ -130,6 +131,7 @@ static func run(so: SliceOrbit) -> void:
 				while _skip_films(tree.root):  # a Bloom Core memory starts when enough land thrives
 					await DevHooks.wait_wall_for(wait)
 					_hud(w, act == "map" or act == "bench")
+				_hud(w, act == "map" or act == "bench")  # a film's end shows the HUD again
 				for k: int in 3:
 					await tree.process_frame
 				DevHooks.save_viewport("%s/%s_%s.png" % [dir, shot, t[0]])

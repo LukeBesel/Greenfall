@@ -78,8 +78,9 @@ void fragment() {
 	// The greens are the art direction's living green (olive and moss, never lime): the atlas keeps
 	// its light and dark, its hue is pulled most of the way to that ramp.
 	float lum = dot(col, vec3(0.3, 0.55, 0.15));
-	vec3 olive = mix(vec3(0.085, 0.15, 0.036), vec3(0.25, 0.33, 0.075), smoothstep(0.04, 0.42, lum));
-	col = mix(col, olive * mix(vec3(1.0), var_c, 0.6), 0.72 * leaf * (1.0 - white));
+	// albedo, so that the SUNLIT leaf lands on the palette's lit green (#8fa24e), not above it
+	vec3 olive = mix(vec3(0.05, 0.09, 0.022), vec3(0.15, 0.2, 0.05), smoothstep(0.04, 0.42, lum));
+	col = mix(col, olive * mix(vec3(1.0), var_c, 0.6), 0.8 * leaf * (1.0 - white));
 	col *= mix(mix(0.5, 0.36, leaf), 1.0, vc.g);
 	// leaves are painted at their true (dark) reflectance; the game's ground is graded brighter
 	// petals are paper-white at most: at 0.92 a blossom crown glowed under the moon

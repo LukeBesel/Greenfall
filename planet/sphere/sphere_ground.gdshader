@@ -135,6 +135,11 @@ void fragment() {
 		float m = verd_mask(wpos);
 		float k = verd * 1.5 - 0.05 - m;
 		gcov = mix(smoothstep(0.2, 0.75, verd * 1.5 - 0.05), smoothstep(-0.03, 0.09, k), near_k);
+		// [light] Drifts (CellVerdure.drift / drift_bar, the same noise): near Lumi the sward is thin
+		// between the clumps and the soil shows, less so as the land gets richer.
+		float drift = vnoise3(wpos * 0.4) * 0.6 + vnoise3(wpos * 1.3) * 0.4;
+		float dbar = mix(0.58, 0.34, smoothstep(0.34, 1.0, verd));
+		gcov *= mix(1.0, 0.25 + 0.75 * smoothstep(dbar - 0.14, dbar + 0.05, drift), near_k * (1.0 - 0.5 * smoothstep(0.86, 1.0, verd)));
 		// Our own greens over the grass texture's light and dark (the texture itself is a dry yellow).
 		float gl = dot(grass, vec3(0.3, 0.5, 0.2));
 		float lush = smoothstep(0.02, 0.3, k) * smoothstep(0.3, 0.9, verd);
