@@ -430,8 +430,7 @@ func open_view() -> void:
 	# [v10ui] Until the player has turned the globe once: one plain line that says how.
 	_first_hint.visible = not bool(GameState.flags.get("map_turned", false))
 	_first_hint.modulate.a = 1.0
-	if not travel_in_map:
-		_set_small_hint()
+	_sync_hint()
 	_focus_first.call_deferred()  # [deck] pad players need a focused control for the D-pad
 
 
@@ -1103,22 +1102,27 @@ func _turned() -> void:
 
 func _hide_first_hint() -> void:
 	_first_hint.visible = false
-	if not travel_in_map:
-		_set_small_hint()
-		_fit_top.call_deferred()
+	_sync_hint()
+	_fit_top()
 
 
-## [v15qa] Play-test: the plate said its controls two or three times (the first-time line, the
-## small line, "V Find Lumi" beside a Find Lumi button). Each thing is now said once: while the
-## first-time line shows, the small line only says how to close; after it, the small line says
-## drag / wheel / close; Find Lumi's key stands on its button.
-func _set_small_hint() -> void:
-	if _first_hint.visible:
+## The small key line under the title. Each thing is said once (first-play review and the
+## play-tester, 8 Dec: the plate said its controls two or three times): while the first-time line
+## is up, the small line only says how to close; after it, drag / wheel / close; Find Lumi's key
+## stands on its button, not in the line as well.
+func _sync_hint() -> void:
+	if travel_in_map or _hint == null:
+		return
+	if _first_hint != null and _first_hint.visible:
 		_hint.set_template(tr("%s  close") % "{open_globe}")
 	else:
 		_hint.set_template(tr("[k]Drag to spin   ·   Wheel to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"))
 	_find_btn.text = "%s   %s" % [tr("Find Lumi"), Settings.glyph("lens_view")]
-	_fit_top()
+
+
+## What the small key line says now (the map walk reads it).
+func hint_text() -> String:
+	return _hint.template if _hint != null else ""
 
 
 ## [v10ui] Back to the view the map opened with: Lumi in the middle, the opening zoom.

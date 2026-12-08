@@ -99,6 +99,16 @@ static func run_dev(p_so: SliceOrbit) -> void:
 	_check(Input.mouse_mode == Input.MOUSE_MODE_VISIBLE, "the mouse pointer shows while the map is up")
 	_check(bool(st["hint"]) and _hint_text().contains("Drag") or TranslationServer.get_locale() != "en" and bool(st["hint"]), "the first time, one line says how (%s)" % _hint_text())
 	_check(_near(st["yaw"], st["home_yaw"]) and _near(st["pitch"], st["home_pitch"]) and is_equal_approx(float(st["zoom"]), GlobeView.ZOOM_HOME), "it opens at the view that looks at Lumi")
+	# Said once: while the first-time line is up the small key line does not repeat "drag" and "zoom".
+	_check(not gv.hint_text().contains("{zoom_in}") and gv.hint_text().contains("{open_globe}"), "the small key line does not say drag and zoom a second time (%s)" % gv.hint_text())
+	# A base Lumi has not found is a "?" in the list: the globe does not write its name either.
+	var named: Array = _globe_names()
+	var known: Array = []
+	for r: Dictionary in gv.read_progress().get("rows", []):
+		if str(r.get("kind", "")) != "locked":
+			known.append(str(r.get("name", "")))
+	var leak: Array = named.filter(func(n: String) -> bool: return not known.has(n))
+	_check(named.size() >= 1 and leak.is_empty(), "the globe names only the bases the list names (globe %s, list %s)" % [named, known])
 	var r_px: float = _globe_r_px()
 	var off: float = (_lumi_px() - _globe_px()).length()
 	_check(off < r_px * 0.2, "Lumi's glyph is in the middle of the globe (%.0f px from its middle, globe radius %.0f px)" % [off, r_px])
@@ -234,6 +244,7 @@ static func run_dev(p_so: SliceOrbit) -> void:
 	_check(p.global_position.distance_to(pos0) < 0.05, "Lumi did not walk meanwhile")
 	await tree.create_timer(2.5).timeout
 	_check(not bool(gv.view_state()["hint"]), "the first-time line is gone once the globe has been turned")
+	_check(gv.hint_text().contains("{zoom_in}"), "then the small key line carries drag and zoom (%s)" % gv.hint_text())
 	# Long at the map without walking (a rendered run showed a snore's "z" floating over the globe):
 	# standing still counts as idle, holding the map does not.
 	p.set("_idle_time", 50.0)
@@ -513,6 +524,14 @@ static func _at_home() -> bool:
 	var st: Dictionary = gv.view_state()
 	return _near(st["yaw"], st["home_yaw"]) and _near(st["pitch"], st["home_pitch"]) and is_equal_approx(float(st["zoom"]), GlobeView.ZOOM_HOME) \
 		and (_lumi_px() - _globe_px()).length() < _globe_r_px() * 0.2
+
+
+## The base names written on the globe (the Label3D under each sprout).
+static func _globe_names() -> Array:
+	var out: Array = []
+	for l: Node in gv._glyphs.find_children("*", "Label3D", true, false):
+		out.append((l as Label3D).text)
+	return out
 
 
 static func _hint_text() -> String:
