@@ -1061,8 +1061,13 @@ static func _part_haul() -> void:
 	await tree.create_timer(0.5).timeout
 	c = _card()
 	_check(c[1].contains("Bot Bay"), "haul: then the card says Bot Bay (%s)" % str(c))
-	_check(_beam_on_bay(), "haul: the beam stands on the Bot Bay (%s)" % str(ob.waypoint_target()))
+	# [pacing] Short of the price, the beam points at junk to earn with; with it, at the Bot Bay.
+	_set_money(0.0, 0.0)
+	await tree.create_timer(1.2).timeout
+	_check(not _beam_on_bay(), "haul: short of the price, the beam is not on the Bot Bay (%s)" % str(ob.waypoint_target()))
 	_set_money(400.0, 40.0)
+	await tree.create_timer(1.2).timeout
+	_check(_beam_on_bay(), "haul: with the price, the beam stands on the Bot Bay (%s)" % str(ob.waypoint_target()))
 	ld = await _open_bay()
 	if ld == null:
 		return
