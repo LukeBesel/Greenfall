@@ -175,7 +175,7 @@ func _process(delta: float) -> void:
 	if kind == "":
 		return
 	(wren as Wren).speak(tr(str(hub_lines(planet, hub)[kind])), (wren as Wren).stage())
-	print("[place] said %s" % key(planet, hub, kind))
+	print("[place] said %s (game %.0f s, title %.0f s ago, %.0f s at the base)" % [key(planet, hub, kind), now, now - _title_shown_t, now - _arrived_t])
 
 
 func _hub_id(i: int) -> String:
