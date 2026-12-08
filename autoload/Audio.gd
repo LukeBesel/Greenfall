@@ -761,6 +761,103 @@ func _buf(seconds: float) -> PackedFloat32Array:
 	return b
 
 
+## [uisnd] Struck-object synthesis for the interface and reward sounds (they were sine and FM
+## beeps, which read as "techy"): a few partials, each with its own decay (modal synthesis), a
+## short band-passed noise burst for the contact of a key, a fingertip or a felt mallet, and a
+## scale to a set peak. Cheap: a partial stops once it is 86 dB down, a burst once it is 80 dB down.
+## partials: Vector3(frequency Hz, amplitude, decay per second). soft: the onset in seconds (a
+## raised cosine: a felt mallet is a little slower than a hard key).
+func _strike(b: PackedFloat32Array, at: float, partials: Array, soft: float = 0.001) -> void:
+	var s0: int = int(at * RATE)
+	var na: int = maxi(1, int(soft * RATE))
+	for p: Vector3 in partials:
+		if p.x <= 0.0 or p.x >= RATE * 0.45 or p.y <= 0.0:
+			continue
+		var w: float = TAU * p.x / RATE
+		var k: float = exp(-p.z / RATE)
+		var n: int = mini(b.size() - s0, int(log(p.y / 0.00005) / p.z * RATE) + 1)
+		var n_on: int = mini(na, n)
+		for j: int in n_on:  # the onset, exactly
+			b[s0 + j] += sin(w * j) * p.y * pow(k, j) * (0.5 - 0.5 * cos(PI * float(j) / na))
+		# then the same damped sine by its two-term recursion (no sin() per sample):
+		# x[j] = 2 k cos(w) x[j-1] - k^2 x[j-2] for x[j] = A k^j sin(w j)
+		var a1: float = 2.0 * k * cos(w)
+		var a2: float = k * k
+		var y2: float = sin(w * (n_on - 2)) * p.y * pow(k, n_on - 2)
+		var y1: float = sin(w * (n_on - 1)) * p.y * pow(k, n_on - 1)
+		for j: int in range(n_on, n):
+			var y: float = a1 * y1 - a2 * y2
+			b[s0 + j] += y
+			y2 = y1
+			y1 = y
+
+
+## A band-passed noise burst (centre fc Hz, quality q, decay time constant tau s) added from `at`.
+func _burst(b: PackedFloat32Array, at: float, fc: float, q: float, tau: float, gain: float, r: RandomNumberGenerator) -> void:
+	var w0: float = TAU * minf(fc, RATE * 0.45) / RATE
+	var alpha: float = sin(w0) / (2.0 * q)
+	var c0: float = alpha / (1.0 + alpha)
+	var d1: float = -2.0 * cos(w0) / (1.0 + alpha)
+	var d2: float = (1.0 - alpha) / (1.0 + alpha)
+	var x1: float = 0.0
+	var x2: float = 0.0
+	var y1: float = 0.0
+	var y2: float = 0.0
+	var k: float = exp(-1.0 / (tau * RATE))
+	var env: float = gain
+	var rise: float = maxf(1.0, 0.0004 * RATE)
+	var s0: int = int(at * RATE)
+	var i: int = s0
+	while i < b.size() and env > gain * 0.0001:
+		var x: float = r.randf_range(-1.0, 1.0)
+		var y: float = c0 * (x - x2) - d1 * y1 - d2 * y2
+		x2 = x1
+		x1 = x
+		y2 = y1
+		y1 = y
+		b[i] += y * env * minf(float(i - s0) / rise, 1.0)
+		env *= k
+		i += 1
+
+
+## Partials of one mallet note. marimba: a tuned bar (1, 3.93, 9.2); kalimba: a tine (1, a faint
+## 2, 5.92); bell: a small soft bell (1, 2, 2.41, 3.01, 4.17). decay: the fundamental's, per
+## second (the upper partials die faster, as on the real thing). r: a little detune per take.
+func _mallet(kind: String, f: float, amp: float, decay: float, r: RandomNumberGenerator) -> Array:
+	var ratios: Array = [1.0, 3.93, 9.2]
+	var amps: Array = [1.0, 0.2, 0.04]
+	var decs: Array = [1.0, 2.6, 6.0]
+	if kind == "kalimba":
+		ratios = [1.0, 2.0, 5.92]
+		amps = [1.0, 0.08, 0.14]
+		decs = [1.0, 1.8, 4.5]
+	elif kind == "bell":
+		ratios = [1.0, 2.0, 2.41, 3.01, 4.17]
+		amps = [1.0, 0.3, 0.12, 0.1, 0.05]
+		decs = [1.0, 1.5, 2.2, 2.8, 3.6]
+	var out: Array = []
+	for k: int in ratios.size():
+		var det: float = 1.0 + r.randf_range(-0.004, 0.004) * (0.25 if k == 0 else 1.0)
+		out.append(Vector3(f * float(ratios[k]) * det, amp * float(amps[k]), decay * float(decs[k])))
+	return out
+
+
+## Scales b so its peak is `peak_db` dBFS (every take of a sound lands at the same level), and
+## fades the last `tail_s` seconds out (a raised cosine) so a ringing tail never stops short.
+func _fit(b: PackedFloat32Array, peak_db: float, tail_s: float = 0.0) -> PackedFloat32Array:
+	var nt: int = mini(int(tail_s * RATE), b.size())
+	for i: int in nt:
+		b[b.size() - nt + i] *= 0.5 + 0.5 * cos(PI * float(i) / nt)
+	var pk: float = 0.0
+	for v: float in b:
+		pk = maxf(pk, absf(v))
+	if pk > 0.0:
+		var g: float = db_to_linear(peak_db) / pk
+		for i: int in b.size():
+			b[i] *= g
+	return b
+
+
 ## Fades the first and last few ms to avoid clicks.
 func _declick(b: PackedFloat32Array) -> PackedFloat32Array:
 	@warning_ignore("integer_division")
@@ -823,40 +920,57 @@ func _generate_all() -> void:
 			ph += TAU * lerpf(f0, 220.0, t / 0.12) / RATE
 			b[i] = sin(ph) * exp(-t * 25.0) * 0.6
 		_add("pop", b)
-	# Chime: hex flips clean (bright arpeggio).
-	for root: float in [1046.5, 1174.7, 987.8]:
-		var b := _buf(1.4)
+	# Chime: hex flips clean, goals, achievements. A rising kalimba arpeggio: plucked tines with a
+	# fingertip tick, a little detune per take ([uisnd] was four sine notes an octave higher,
+	# ringing for 1.4 s).
+	var chr := RandomNumberGenerator.new()
+	chr.seed = 5101
+	for root: float in [523.25, 587.33, 493.88]:
+		var b := _buf(1.2)
 		var ratios: Array[float] = [1.0, 1.26, 1.498, 2.0]
 		for k: int in ratios.size():
-			var start: int = int(k * 0.075 * RATE)
+			var at: float = 0.002 + k * 0.075 + chr.randf_range(0.0, 0.006)
 			var f: float = root * ratios[k]
-			for i: int in range(start, b.size()):
-				var t: float = float(i - start) / RATE
-				b[i] += (sin(TAU * f * t) + 0.3 * sin(TAU * f * 3.0 * t)) * exp(-t * 3.2) * 0.16
-		_add("chime", b)
-	# Coin: the scale's short rising readout, also used for other cash-ins.
-	for f: float in [988.0, 1046.5, 1108.7]:
+			_burst(b, at, f * 3.0, 1.2, 0.0015, 0.3, chr)
+			_strike(b, at, _mallet("kalimba", f, 1.0 - 0.1 * k, 3.6, chr), 0.0015)
+		_add("chime", _fit(b, -9.0, 0.25))
+	# Coin: the scale's short rising readout, also used for other cash-ins. Two small metal taps a
+	# fourth apart: a thin disc's inharmonic modes (1, 1.73, 2.33, 3.91) under a hard tick ([uisnd]
+	# was a sine "bling").
+	var cor := RandomNumberGenerator.new()
+	cor.seed = 5102
+	for f: float in [1976.0, 2093.0, 2217.4]:
 		var b := _buf(0.22)
-		var phase: float = 0.0
-		for i: int in b.size():
-			var t: float = float(i) / RATE
-			phase += TAU * lerpf(f, f * 1.335, smoothstep(0.048, 0.054, t)) / RATE
-			b[i] = (sin(phase) + 0.2 * sin(phase * 3.0)) * exp(-t * 14.0) * 0.29
-		_add("coin", b)
-	# Click: UI and button presses.
-	for f: float in [2200.0, 2600.0, 1900.0]:
-		var b := _buf(0.05)
-		for i: int in b.size():
-			var t: float = float(i) / RATE
-			b[i] = (sin(TAU * f * t) * 0.5 + _rng.randf_range(-0.5, 0.5)) * exp(-t * 120.0) * 0.5
-		_add("click", b)
-	# Chunky mechanical buy click.
-	for f: float in [140.0, 160.0, 125.0]:
+		for k: int in 2:
+			var at: float = 0.003 + k * (0.05 + cor.randf_range(0.0, 0.008))
+			var g: float = 1.0 if k == 0 else 0.85
+			var f0: float = f * (1.0 if k == 0 else 1.335) * cor.randf_range(0.995, 1.005)
+			_burst(b, at, 6000.0, 1.0, 0.0012, 0.2 * g, cor)
+			_strike(b, at, [Vector3(f0, 0.6 * g, 12.0), Vector3(f0 * 1.73, 0.32 * g, 20.0),
+				Vector3(f0 * 2.33, 0.2 * g, 30.0), Vector3(f0 * 3.91, 0.08 * g, 50.0)], 0.0004)
+		_add("coin", _fit(b, -13.0, 0.06))
+	# Click: UI and button presses. A soft key: a band-passed tick of noise and a tiny plastic body
+	# (three inharmonic modes, 1.4-4 kHz, gone in a few ms) ([uisnd] was a sine under white noise).
+	for _k: int in 3 * _buf(0.05).size():
+		_rng.randf()  # the old clicks' noise draws: every sound built after this keeps its own
+	var clr := RandomNumberGenerator.new()
+	clr.seed = 5103
+	for f: float in [1500.0, 1650.0, 1380.0, 1580.0]:
+		var b := _buf(0.035)
+		_burst(b, 0.003, 3200.0 * clr.randf_range(0.9, 1.1), 1.4, 0.0018, 0.75, clr)
+		_strike(b, 0.003, [Vector3(f, 0.5, 250.0), Vector3(f * 1.62, 0.3, 380.0), Vector3(f * 2.47, 0.16, 520.0)], 0.0003)
+		_add("click", _fit(b, -11.5))
+	# Buy: a purchase. A warm wooden "tonk": a low marimba bar under a felt tap ([uisnd] was a
+	# 125-160 Hz sine thump under white noise, 96% of it under 200 Hz, peaking near full scale).
+	for _k: int in 3 * _buf(0.18).size():
+		_rng.randf()  # the old buy's noise draws (see the click)
+	var byr := RandomNumberGenerator.new()
+	byr.seed = 5104
+	for f: float in [392.0, 440.0, 349.23]:
 		var b := _buf(0.18)
-		for i: int in b.size():
-			var t: float = float(i) / RATE
-			b[i] = (sin(TAU * f * t) * exp(-t * 30.0) * 0.8 + _rng.randf_range(-1.0, 1.0) * exp(-t * 90.0) * 0.4)
-		_add("buy", b)
+		_burst(b, 0.002, 1400.0, 0.9, 0.003, 0.5, byr)
+		_strike(b, 0.002, _mallet("marimba", f, 1.0, 20.0, byr), 0.002)
+		_add("buy", _fit(b, -10.0, 0.04))
 	# Squeak: treads starting/stopping.
 	for f: float in [1300.0, 1500.0, 1150.0]:
 		var b := _buf(0.2)
@@ -866,25 +980,29 @@ func _generate_all() -> void:
 			ph += TAU * (f + 400.0 * t + 60.0 * sin(TAU * 32.0 * t)) / RATE
 			b[i] = sin(ph) * sin(PI * t / 0.2) * 0.12
 		_add("squeak", b)
-	# Buzz: compartment full / can't do that.
-	for f: float in [110.0, 98.0, 123.0]:
-		var b := _buf(0.16)
-		for i: int in b.size():
-			var t: float = float(i) / RATE
-			# A square wave built from its first odd harmonics: the same buzz without the raw
-			# sample steps of a hard square (about 200 a second: crackle on small speakers).
-			var sq: float = 0.0
-			for k: int in [1, 3, 5, 7, 9]:
-				sq += sin(TAU * f * k * t) / pow(k, 1.4)
-			b[i] = sq * (4.0 / PI) * 0.12 * exp(-t * 6.0)
-		_add("buzz", _declick(b))
-	# Ding: entering the Perfect band.
-	for f: float in [1568.0, 1661.2, 1480.0]:
+	# Buzz: compartment full / can't do that. A muted wooden double-tap, the second a little lower
+	# (a gentle "uh-uh") ([uisnd] was a 98-123 Hz square buzz, 94% of it under 200 Hz).
+	var bzr := RandomNumberGenerator.new()
+	bzr.seed = 5105
+	for f: float in [262.0, 247.0, 277.0]:
+		var b := _buf(0.17)
+		for k: int in 2:
+			var at: float = 0.003 + k * 0.085
+			var g: float = 1.0 if k == 0 else 0.8
+			var ff: float = f * (1.0 if k == 0 else 0.89)
+			_burst(b, at, 900.0, 0.8, 0.004, 0.6 * g, bzr)
+			_strike(b, at, [Vector3(ff, g, 45.0), Vector3(ff * 2.71, 0.3 * g, 80.0), Vector3(ff * 4.95, 0.1 * g, 120.0)], 0.0015)
+		_add("buzz", _fit(b, -18.5, 0.02))
+	# Ding: a small reward (the Perfect band's is muted in data/sound.json). A small soft bell
+	# (partials 1, 2, 2.41, 3.01, 4.17, each with its own decay) under a felt tap ([uisnd] was a
+	# sine and its octave, an octave higher).
+	var dgr := RandomNumberGenerator.new()
+	dgr.seed = 5106
+	for f: float in [784.0, 830.6, 740.0]:
 		var b := _buf(0.5)
-		for i: int in b.size():
-			var t: float = float(i) / RATE
-			b[i] = (sin(TAU * f * t) + 0.4 * sin(TAU * f * 2.0 * t)) * exp(-t * 7.0) * 0.28
-		_add("ding", b)
+		_burst(b, 0.002, f * 4.0, 1.5, 0.0015, 0.2, dgr)
+		_strike(b, 0.002, _mallet("bell", f, 1.0, 8.0, dgr), 0.002)
+		_add("ding", _fit(b, -10.3, 0.1))
 	# Thud: cube lands.
 	for f: float in [140.0, 120.0, 165.0]:
 		var b := _buf(0.16)
@@ -901,22 +1019,28 @@ func _generate_all() -> void:
 			lp += (_rng.randf_range(-1.0, 1.0) - lp) * (0.05 + 0.25 * t / 0.35 + 0.03 * v)
 			b[i] = lp * sin(PI * t / 0.35) * 0.6
 		_add("whoosh", b)
-	# Beep: Patch's voice.
+	# Beep: Patch's voice and the rocket's countdown. Two round little notes, each with its own swell
+	# and fall (a sine with a soft second and third harmonic) ([uisnd] was a steady sine with a
+	# tanh edge: square-ish, "techy").
 	for pair: Vector2 in [Vector2(880.0, 1320.0), Vector2(1100.0, 990.0), Vector2(740.0, 1175.0), Vector2(990.0, 1480.0)]:
 		var b := _buf(0.22)
 		var bph: float = 0.0
 		for i: int in b.size():
 			var t: float = float(i) / RATE
-			bph += TAU * lerpf(pair.x, pair.y, smoothstep(0.097, 0.103, t)) / RATE  # one phase: no step where the note changes
-			var s: float = sin(bph)
-			b[i] = (s + 0.3 * tanh(s * 4.0)) * 0.14 * (1.0 - smoothstep(0.19, 0.2, t))
-		_add("beep", _declick(b))
-	# Sparkle: perfect cubes, purchases.
+			bph += TAU * lerpf(pair.x, pair.y, smoothstep(0.094, 0.106, t)) / RATE  # one phase: no step where the note changes
+			var e1: float = smoothstep(0.0, 0.012, t) * exp(-t * 7.0) * (1.0 - smoothstep(0.075, 0.1, t))
+			var e2: float = smoothstep(0.098, 0.112, t) * exp(-maxf(0.0, t - 0.1) * 9.0) * (1.0 - smoothstep(0.185, 0.215, t))
+			b[i] = (sin(bph) + 0.2 * sin(bph * 2.0) + 0.05 * sin(bph * 3.0)) * (e1 + e2)
+		_add("beep", _fit(b, -15.2))
+	# Sparkle: perfect cubes, purchases. A few soft glassy grains: four struck glass tings (a
+	# partial at 1 and a faint one at 2.32, a soft onset), sparse ([uisnd] was six sine pings; the
+	# six notes are still drawn as before, so every sound built after this one keeps its noise).
 	for v: int in 3:
-		var b := _buf(0.7)
+		var b := _buf(0.6)
 		var used: Array[float] = []
+		var starts: Array[float] = []
 		for k: int in 6:
-			var start: int = int(_rng.randf_range(0.0, 0.35) * RATE)
+			var start: float = _rng.randf_range(0.0, 0.35)
 			# No two notes of a sparkle closer than 150 Hz: two that rang 15-45 Hz apart beat at that
 			# rate, and with a sparkle on most scooped pieces the Reward bus carried a steady 22-33 Hz
 			# flutter (depth up to 0.58 in the recorded mix).
@@ -930,10 +1054,10 @@ func _generate_all() -> void:
 					break
 				f = _rng.randf_range(2500.0, 4200.0)
 			used.append(f)
-			for i: int in range(start, b.size()):
-				var t: float = float(i - start) / RATE
-				b[i] += sin(TAU * f * t) * exp(-t * 18.0) * 0.1
-		_add("sparkle", b)
+			starts.append(start)
+		for k: int in 4:
+			_strike(b, 0.002 + starts[k], [Vector3(used[k], 0.1 - 0.012 * k, 22.0), Vector3(used[k] * 2.32, 0.02, 40.0)], 0.0012)
+		_add("sparkle", _fit(b, -14.0, 0.05))
 	# Detector: a clean, slightly sci-fi ping with a quick downward chirp.
 	for f: float in [1480.0, 1760.0, 1320.0]:
 		var b := _buf(0.12)
@@ -1011,11 +1135,24 @@ func _generate_all() -> void:
 			b[i] = saw * (2.0 / PI) * 0.06 * sin(PI * t / 0.3)
 		_add("servo", b)
 	# Blip: WREN's voice, a soft filtered tone per character.
-	for f: float in [620.0, 700.0, 780.0, 660.0]:
-		var b := _buf(0.07)
+	# [uisnd] One per character (10-20 a second), and menu focus: a breathy, round little tone, a
+	# sine with a faint second harmonic that falls a little in pitch, a soft swell and a breath of
+	# band-limited noise (it was a sine with a fifth above it).
+	var blr := RandomNumberGenerator.new()
+	blr.seed = 5108
+	for f: float in [600.0, 650.0, 700.0, 625.0, 675.0]:
+		var b := _buf(0.06)
+		var ph: float = 0.0
+		var lp1: float = 0.0
+		var lp2: float = 0.0
 		for i: int in b.size():
 			var t: float = float(i) / RATE
-			b[i] = (sin(TAU * f * t) * 0.7 + sin(TAU * f * 1.5 * t) * 0.2) * sin(PI * t / 0.07) * 0.18
+			ph += TAU * f * (1.0 + 0.035 * (1.0 - t / 0.06)) / RATE
+			var env: float = smoothstep(0.0, 0.012, t) * (1.0 - smoothstep(0.018, 0.058, t))
+			lp1 += (blr.randf_range(-1.0, 1.0) - lp1) * 0.35
+			lp2 += (lp1 - lp2) * 0.1
+			b[i] = (sin(ph) + 0.1 * sin(ph * 2.0) + (lp1 - lp2) * 0.35) * env
+		_fit(b, -18.0)
 		_add("blip", b)
 	# Bird: short trills (FM chirps) for returning wildlife.
 	for v: int in 4:
@@ -1031,15 +1168,21 @@ func _generate_all() -> void:
 			b[i] = sin(ph) * sin(PI * lt) * 0.18
 		_add("bird", b)
 	# Fanfare: milestones.
-	var fan := _buf(1.6)
-	var notes: Array[float] = [523.25, 659.25, 783.99, 1046.5]
-	for k: int in notes.size():
-		var start: int = int(k * 0.12 * RATE)
-		for i: int in range(start, fan.size()):
-			var t: float = float(i - start) / RATE
-			var f: float = notes[k]
-			fan[i] += (sin(TAU * f * t) + 0.35 * sin(TAU * f * 2.0 * t) + 0.15 * sin(TAU * f * 3.0 * t)) * exp(-t * 2.2) * 0.13
-	_add("fanfare", fan)
+	# [uisnd] A small warm marimba phrase that lands on C6 over a soft C4 bar, each bar with its own
+	# detune and felt mallet; two takes (it was one four-note sine arpeggio).
+	var fnr := RandomNumberGenerator.new()
+	fnr.seed = 5109
+	for phrase: Array in [[523.25, 659.25, 783.99, 1046.5], [392.0, 523.25, 659.25, 1046.5]]:
+		var fan := _buf(1.4)
+		var times: Array[float] = [0.0, 0.11, 0.22, 0.38]
+		for k: int in 4:
+			var at: float = 0.002 + times[k] + fnr.randf_range(0.0, 0.008)
+			var last: bool = k == 3
+			_burst(fan, at, 1600.0, 0.9, 0.0025, 0.3, fnr)
+			_strike(fan, at, _mallet("marimba", float(phrase[k]), 1.0 if last else 0.8, 3.5 if last else 6.0, fnr), 0.002)
+			if last:
+				_strike(fan, at + 0.004, _mallet("marimba", 261.63, 0.4, 3.5, fnr), 0.003)
+		_add("fanfare", _fit(fan, -10.0, 0.3))
 	_generate_rocket()
 	_generate_feel()  # [first]
 	_generate_work_cues()
@@ -1053,15 +1196,19 @@ func _generate_work_cues() -> void:
 	# body that falls from about 190 to 95 Hz, a crack of noise on top, a tail of debris.
 	# Hex done: a clean small sound for a finished hex. Two soft notes a fifth apart, the second
 	# a breath after the first, gone in under a second. (It was the chime: a bright four-note
-	# arpeggio ringing for 1.4 s, the same sound as achievements, goals and streaks.)
+	# arpeggio ringing for 1.4 s, the same sound as achievements, goals and streaks.) [uisnd] Two
+	# small marimba bars under a felt mallet (they were two sine notes).
+	var hxr := RandomNumberGenerator.new()
+	hxr.seed = 5110
 	for root: float in [880.0, 987.8, 784.0]:
-		var done := _buf(0.8)
+		var done := _buf(0.7)
 		for k: int in 2:
-			var start: int = int(k * 0.11 * RATE)
+			var at: float = 0.002 + k * 0.11
+			var g: float = 1.0 if k == 0 else 0.8
 			var f: float = root * (1.0 if k == 0 else 1.498)
-			for i: int in range(start, done.size()):
-				var t: float = float(i - start) / RATE
-				done[i] += (sin(TAU * f * t) + 0.18 * sin(TAU * f * 2.0 * t)) * exp(-t * 6.5) * minf(t / 0.006, 1.0) * (0.15 if k == 0 else 0.12)
+			_burst(done, at, 2000.0, 0.9, 0.002, 0.25 * g, hxr)
+			_strike(done, at, _mallet("marimba", f, g, 6.5, hxr), 0.002)
+		_fit(done, -15.0, 0.15)
 		_add("hex_done", _declick(done))
 	for take: int in 3:
 		var hit := _buf(0.95)
@@ -1111,17 +1258,17 @@ func _generate_work_cues() -> void:
 ## [first] Core-loop feedback: a soft two-note upgrade confirm, a deep bale thunk, a tiny tick for
 ## count-ups, and a low airy sweep for the ground reveal.
 func _generate_feel() -> void:
+	# [uisnd] Confirm: a soft two-layer tap, felt then wood, rising a fifth, with a short warm
+	# marimba tail (it was two sine notes).
+	var cfr := RandomNumberGenerator.new()
+	cfr.seed = 5111
 	for root: float in [659.25, 698.46, 622.25]:
-		var b := _buf(0.6)
-		for i: int in b.size():
-			var t: float = float(i) / RATE
-			var v: float = (sin(TAU * root * t) + 0.3 * sin(TAU * root * 2.0 * t)) * exp(-t * 6.0) * 0.18
-			if t > 0.075:
-				var t2: float = t - 0.075
-				var f2: float = root * 1.4983
-				v += (sin(TAU * f2 * t2) + 0.25 * sin(TAU * f2 * 2.0 * t2)) * exp(-t2 * 4.5) * 0.2
-			b[i] = v
-		_add("confirm", _declick(b))
+		var b := _buf(0.5)
+		_burst(b, 0.002, 1100.0, 0.8, 0.003, 0.35, cfr)
+		_strike(b, 0.002, _mallet("marimba", root, 0.75, 10.0, cfr), 0.0025)
+		_burst(b, 0.077, 2200.0, 1.0, 0.0025, 0.3, cfr)
+		_strike(b, 0.077, _mallet("marimba", root * 1.4983, 1.0, 7.0, cfr), 0.0015)
+		_add("confirm", _fit(b, -11.0, 0.12))
 	for f: float in [112.0, 102.0, 122.0]:  # was 56-68 Hz: 92% of the bale's thunk under 80 Hz
 		var b := _buf(0.32)
 		var lp: float = 0.0
@@ -1154,12 +1301,15 @@ func _generate_feel() -> void:
 			var pat: float = sin(TAU * (f + 60.0 * exp(-t * 40.0)) * t) * exp(-t * 34.0)
 			b[i] = (pat * 0.4 + lp * 0.5 * exp(-t * 26.0)) * minf(t / 0.004, 1.0)
 		_add("land", _declick(b))
-	for f: float in [2400.0, 2550.0, 2300.0]:
-		var b := _buf(0.035)
-		for i: int in b.size():
-			var t: float = float(i) / RATE
-			b[i] = sin(TAU * f * t) * exp(-t * 140.0) * 0.16
-		_add("tick", b)
+	# [uisnd] Tick: count-ups (coins flying in, many a second). A tiny light key tick: a high band
+	# of noise and two small modes near 3 kHz, gone in a few ms (it was a sine blip).
+	var tkr := RandomNumberGenerator.new()
+	tkr.seed = 5112
+	for f: float in [2900.0, 3100.0, 2750.0]:
+		var b := _buf(0.03)
+		_burst(b, 0.003, 4200.0 * tkr.randf_range(0.92, 1.08), 1.6, 0.0018, 0.35, tkr)
+		_strike(b, 0.003, [Vector3(f, 0.45, 150.0), Vector3(f * 1.53, 0.2, 280.0)], 0.0003)
+		_add("tick", _fit(b, -21.5, 0.01))
 	for v: int in 3:
 		var b := _buf(1.4)
 		var lp: float = 0.0
