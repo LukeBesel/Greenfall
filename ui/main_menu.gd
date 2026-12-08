@@ -726,14 +726,21 @@ func _go(fade: bool) -> void:
 	if _leaving:
 		return
 	_leaving = true
-	SaveManager.enabled = not (DevHooks.has("fresh") or DevHooks.has("nosave"))
 	if fade and _fade:
 		_fade.mouse_filter = Control.MOUSE_FILTER_STOP
 		var tw: Tween = create_tween().set_trans(Tween.TRANS_SINE)
 		tw.tween_property(_fade, "color:a", 1.0, 0.45)
-		tw.tween_callback(func() -> void: Loader.goto(GAME_SCENE))  # [intro2] loading screen
+		tw.tween_callback(_load_game)  # [intro2] loading screen
 	else:
-		Loader.goto(GAME_SCENE)
+		_load_game()
+
+
+## Saving goes back on only as the loading screen takes over (SaveManager refuses to save behind
+## it): during the fade the save is not loaded yet, and a focus loss then (a click on another
+## window) wrote the title's blank state over the player's slot.
+func _load_game() -> void:
+	SaveManager.enabled = not (DevHooks.has("fresh") or DevHooks.has("nosave"))
+	Loader.goto(GAME_SCENE)
 
 
 ## [worlds2] Save profiles: pick a profile (and then a world), start over in one, rename or delete.

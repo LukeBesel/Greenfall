@@ -249,6 +249,15 @@ func _notification(what: int) -> void:
 			save_game()
 
 
+## True behind the loading screen (ui/loading_screen.gd, from the start of a load to the end of its
+## fade). Nothing is saved then: before the scene's build has loaded the save, GameState still
+## holds the blank state the game starts with (or the state of the title), and a focus loss
+## during a load (the player clicks on another window) wrote that over the save on disk.
+func loading() -> bool:
+	var l: Node = get_node_or_null("/root/Loader")
+	return l != null and bool(l.get("active"))
+
+
 func slot_path(s: int = -1) -> String:
 	return "%s/slot_%d.save" % [save_dir(), slot if s < 0 else s]  # [steam] save_dir()
 
@@ -261,6 +270,8 @@ func has_save(s: int = -1) -> bool:
 ## (Steam Cloud, EventBus.game_saved) when the file is on disk.
 func save_game(gather: bool = true, background: bool = false) -> bool:
 	if not (enabled or dev_dir != "") or not is_inside_tree():  # [beat] --save-dir saves even with --fresh
+		return false
+	if loading():
 		return false
 	finish_write()
 	var h: int = Hitch.t()
