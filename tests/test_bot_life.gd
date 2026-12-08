@@ -150,6 +150,38 @@ func test_every_land_robot_of_every_tier_has_it() -> void:
 			assert_true(v._body.transform.is_finite() and v._head.transform.is_finite())
 
 
+func test_a_parked_robot_glances_at_a_crewmate_driving_past_once() -> void:
+	var p: Array = _bot()
+	var v: RobotVisual = p[0]
+	var l: BotLife = p[1]
+	var mate := v.global_position + Vector3(-3.0, 0.5, -1.0)  # on its left
+	var looked: int = 0
+	for i: int in 400:  # 20 s of traffic past it
+		l.tick(v, 0.05, CrewTalk.IDLE, 0.0, v.global_position, Vector3.ZERO, 0.0, 0.0, mate)
+		v.animate(0.0, false, 0.05)
+		if v.attend == mate:
+			looked += 1
+			if looked == 15:
+				assert_gt(v._head_yaw, 0.4, "head turned left, to the crewmate (yaw %.2f)" % v._head_yaw)
+	assert_between(looked, 20, 120, "one or two glances in 20 s, not a stare (%d ticks)" % looked)
+	# Lumi comes first; a working, driving or resting robot does not glance.
+	var q: Array = _bot()
+	var w: RobotVisual = q[0]
+	var m: BotLife = q[1]
+	var lumi := w.global_position + Vector3(3.0, 0.5, -1.0)
+	m.tick(w, 0.05, CrewTalk.IDLE, 0.0, w.global_position, lumi, 2.0, 0.0, mate)
+	assert_eq(w.attend, lumi, "Lumi first")
+	for st: int in [CrewTalk.WORK, CrewTalk.MOVE, CrewTalk.CARRY]:
+		var r: Array = _bot()
+		(r[1] as BotLife).tick(r[0], 0.05, st, 1.0 if st != CrewTalk.WORK else 0.0, (r[0] as RobotVisual).global_position, Vector3.ZERO, 0.0, 0.0, mate)
+		assert_eq((r[0] as RobotVisual).attend, Vector3.ZERO, "busy: no glance")
+	var z: Array = _bot()
+	_run(z[0], z[1], 60.0, CrewTalk.IDLE, Vector3.ZERO)
+	(z[1] as BotLife).tick(z[0], 0.05, CrewTalk.IDLE, 0.0, (z[0] as RobotVisual).global_position, Vector3.ZERO, 0.0, 0.0, mate)
+	assert_eq((z[0] as RobotVisual).attend, Vector3.ZERO, "at rest it sleeps through traffic")
+	assert_eq((z[0] as RobotVisual).mood, RobotVisual.MOOD_REST)
+
+
 func test_the_skimmer_has_it_too() -> void:
 	for lk: String in ["salvage", "restored", "modern", "hover"]:
 		var p: Array = _bot("Pip", "skimmer", lk)

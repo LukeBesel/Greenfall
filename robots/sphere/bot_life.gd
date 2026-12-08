@@ -1,7 +1,7 @@
 class_name BotLife
 extends Node
 ## How a robot of the crew carries itself beyond driving and working. It notices Lumi and looks
-## at her, nods when she stops close by and when it finishes a hex, settles down to rest after a
+## at her, glances at a crewmate driving past, nods when she stops close by and when it finishes a hex, settles down to rest after a
 ## while with nothing to do and wakes when Lumi comes by, and looks about when it waits for
 ## something only the player can give it. Each robot has its own temper, fixed by its name, so a
 ## crew does not move as one: how far off it notices Lumi, how long it keeps looking, how soon
@@ -17,6 +17,9 @@ const HELLO_M: float = 3.0
 const HELLO_GAP_S: float = 45.0
 ## Lumi this close wakes a resting robot.
 const WAKE_M: float = 4.5
+## A crewmate driving past this close is worth a glance from a parked robot.
+const MATE_M: float = 7.0
+const MATE_SPEED: float = 0.5
 
 var crew: SphereCrew
 var unit: Dictionary = {}
@@ -34,6 +37,10 @@ var _hello_t: float = 0.0
 var _cells: float = -1.0
 var _focus_prev := Vector3.ZERO
 var _focus_speed: float = 0.0
+var _mate: SphereBot
+var _mate_scan_t: float = 0.0
+var _mate_t: float = 0.0      # > 0: glancing at a crewmate; < 0: not again for a while
+var _had_mate: bool = false
 
 
 func setup(p_crew: SphereCrew, p_unit: Dictionary) -> void:
@@ -66,13 +73,28 @@ func _process(delta: float) -> void:
 		if _focus_prev != Vector3.ZERO and delta > 0.0:
 			_focus_speed = lerpf(_focus_speed, _focus_prev.distance_to(lumi) / delta, clampf(delta * 6.0, 0.0, 1.0))
 		_focus_prev = lumi
+	# The nearest crewmate under way, looked up twice a second and only by a robot standing still.
+	_mate_scan_t -= delta
+	if _mate_scan_t <= 0.0:
+		_mate_scan_t = 0.5
+		_mate = null
+		if bot.swarm != null and bot.moving_speed < 0.15:
+			var best: float = INF
+			for nb: SphereBot in bot.swarm.neighbor_bots(bot, MATE_M):
+				var d: float = nb.global_position.distance_squared_to(bot.global_position)
+				if nb.moving_speed > MATE_SPEED and d < best:
+					best = d
+					_mate = nb
+	var mate := Vector3.ZERO
+	if _mate != null and is_instance_valid(_mate) and _mate.moving_speed > MATE_SPEED:
+		mate = _mate.global_position + _mate.global_basis.y.normalized() * 0.5
 	tick(rv, delta, CrewTalk.state(crew, unit), bot.moving_speed, bot.global_position, lumi, _focus_speed,
-		float((unit.get("log", {}) as Dictionary).get("cells", 0.0)))
+		float((unit.get("log", {}) as Dictionary).get("cells", 0.0)), mate)
 
 
 ## One step, apart from the scene so a test can drive it. `state` is CrewTalk's; `lumi` is ZERO
-## when there is nobody to look at.
-func tick(rv: RobotVisual, delta: float, state: int, speed: float, at: Vector3, lumi: Vector3, lumi_speed: float, cells: float) -> void:
+## when there is nobody to look at; `mate` is a crewmate driving past (ZERO: none).
+func tick(rv: RobotVisual, delta: float, state: int, speed: float, at: Vector3, lumi: Vector3, lumi_speed: float, cells: float, mate: Vector3 = Vector3.ZERO) -> void:
 	rv.pace = lerpf(0.85, 1.2, brisk)
 	var parked: bool = speed < 0.15 and (state == CrewTalk.IDLE or state == CrewTalk.HELP)
 	var dist: float = at.distance_to(lumi) if lumi != Vector3.ZERO else INF
@@ -110,6 +132,20 @@ func tick(rv: RobotVisual, delta: float, state: int, speed: float, at: Vector3, 
 			_look_t = lerpf(2.5, 5.0, curious)
 	var looking: bool = _look_t > 0.0 and near and state != CrewTalk.WORK and state != CrewTalk.HELLO
 	rv.attend = lumi if looking else Vector3.ZERO
+	# A crewmate rolls past a parked robot that is awake and not busy with Lumi: one glance as it
+	# comes by, then nothing for a while, so a busy yard does not set every head swinging.
+	var has_mate: bool = mate != Vector3.ZERO and parked and not resting
+	if _mate_t > 0.0:
+		_mate_t -= delta
+		if _mate_t <= 0.0 or not has_mate:
+			_mate_t = -lerpf(14.0, 6.0, curious)
+	elif _mate_t < 0.0:
+		_mate_t = minf(_mate_t + delta, 0.0)
+	elif has_mate and not _had_mate:
+		_mate_t = lerpf(1.2, 2.5, curious)
+	_had_mate = has_mate
+	if not looking and _mate_t > 0.0 and has_mate:
+		rv.attend = mate
 	# Hello: Lumi stops right by a parked robot that is awake.
 	_hello_t = maxf(0.0, _hello_t - delta)
 	if parked and not resting and dist < HELLO_M and lumi_speed < 0.6 and _hello_t <= 0.0:
