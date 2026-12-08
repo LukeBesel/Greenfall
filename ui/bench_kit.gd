@@ -6,27 +6,26 @@ extends RefCounted
 
 ## [ui2] Holographic look (owner playtest 2: "simple, smaller, futuristic"): dark glass, thin cyan
 ## frame with a soft outer glow; green = you can afford it, dim / red = you can't (with what's missing).
-const HOLO := Color(0.55, 0.9, 1.0)
+const HOLO := Color(0.9, 0.9, 0.87)  # [g7] was cyan; the name stays for its many callers
 const GLASS := Color(0.025, 0.05, 0.065, 0.82)
-const OK := Color(0.45, 0.95, 0.6)
+const OK := Color(0.9, 0.9, 0.87)  # [g7] "you can pay": plain cream (green means clean)
 const TITLE_SIZE: int = 24
 const BODY_SIZE: int = 17
 const SMALL_SIZE: int = 15
 const BTN_SIZE: int = 19
 const BTN_H: float = 54.0
 const CARD_BG := Color(0.03, 0.055, 0.07, 0.78)
-const SHORT := Color(1.0, 0.5, 0.42)
-const CYAN := Color(0.45, 0.85, 1.0)
+const SHORT := Color(0.62, 0.63, 0.61)  # [g7] "not yet": muted, with the missing amount in words (red means danger)
+const CYAN := Color(0.62, 0.63, 0.61)  # [g7] small headings: muted
 
 
 ## A glass panel with a thin glowing frame (`glow` 0..1 sets the outer glow).
 static func holo(border: Color = Color(HOLO, 0.32), bg: Color = CARD_BG, glow: float = 0.5, radius: int = 10, pad: int = 14) -> StyleBoxFlat:
-	var sb: StyleBoxFlat = UITheme.box(bg, border, 1, radius, pad)
-	sb.shadow_color = Color(border.r, border.g, border.b, 0.16 * glow)
-	sb.shadow_size = int(round(7.0 * glow))
-	sb.anti_aliasing = true
-	sb.corner_detail = 1  # [ui7] chamfered (cut) corners, the holo frame's look
-	return sb
+	# [g7] One look (ui/inst.gd): no glow, no chamfer. A strong border asked for (alpha over 0.7)
+	# stays a clear cream line; everything else is the hairline. `glow` and `radius` are ignored.
+	var fill: Color = Inst.fill() if bg.a > 0.5 else Color(1, 1, 1, 0.04 if bg.a > 0.0 else 0.0)
+	var line: Color = Color(Inst.CREAM, 0.5) if border.a > 0.7 else (Inst.LINE if border.a > 0.0 else Color(0, 0, 0, 0))
+	return Inst.box(fill, line, 1 if line.a > 0.0 else 0, pad)
 
 
 ## A card: [PanelContainer, VBoxContainer body]. `accent` tints the thin frame.
@@ -75,21 +74,21 @@ static func big_button(text: String = "") -> Button:
 	b.add_theme_font_size_override("font_size", BTN_SIZE)
 	b.clip_text = true
 	b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	style_action(b, OK)
+	style_action(b, PRIMARY)
 	return b
+
+
+## Pass to style_action for the one amber action of a panel.
+const PRIMARY := Color(1.0, 0.702, 0.259)
 
 
 ## Holographic button style in `col` (normal / hover / pressed glow, a dim disabled state).
 static func style_action(b: Button, col: Color) -> void:
-	b.add_theme_stylebox_override("normal", holo(Color(col, 0.75), Color(col.r * 0.22, col.g * 0.22, col.b * 0.22, 0.85), 0.8, 8, 8))
-	b.add_theme_stylebox_override("hover", holo(col, Color(col.r * 0.32, col.g * 0.32, col.b * 0.32, 0.9), 1.2, 8, 8))
-	b.add_theme_stylebox_override("pressed", holo(col, Color(col.r * 0.45, col.g * 0.45, col.b * 0.45, 0.95), 1.4, 8, 8))
-	b.add_theme_stylebox_override("disabled", holo(Color(1, 1, 1, 0.1), Color(0.05, 0.06, 0.07, 0.6), 0.0, 8, 8))
-	b.add_theme_stylebox_override("focus", holo(Color.WHITE, Color(0, 0, 0, 0), 0.6, 8, 8))
-	b.add_theme_color_override("font_color", col.lightened(0.55))
-	b.add_theme_color_override("font_hover_color", Color.WHITE)
-	b.add_theme_color_override("font_pressed_color", Color.WHITE)
-	b.add_theme_color_override("font_disabled_color", Color(0.6, 0.62, 0.64, 0.8))
+	# [g7] Two kinds of button only: the panel's one amber action, and quiet ones.
+	if col == PRIMARY:
+		Inst.primary(b)
+	else:
+		Inst.secondary(b)
 
 
 ## A quieter secondary button (same height as big_button).
@@ -119,7 +118,7 @@ static func spacer(h: float = 0.0, expand: bool = false) -> Control:
 class CostRow extends HBoxContainer:
 	var px: float = 22.0
 	var font_size: int = 20
-	var show_missing: bool = true
+	var show_missing: bool = false  # [g7] "35 need 35" said it twice; the line above the button says "Need 35 more cubes."
 	var _sig: String = ""
 
 	func _init(p_px: float = 22.0, p_font: int = 20) -> void:

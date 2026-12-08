@@ -18,9 +18,9 @@ const RAISE: float = 5.0
 const LEVEL_W: float = 300.0
 const HOPPER_W: float = 260.0
 const HOLD_ZOOM_S: float = 0.3
-const CYAN := Color(0.55, 0.9, 1.0)
-const XP_COL := Color(0.5, 0.95, 0.75)
-const CORE_COL := Color(0.45, 1.0, 0.6)
+const CYAN := Color(1.0, 0.702, 0.259)  # [g7] the selected tool: amber (the name stays for its uses)
+const XP_COL := Color(0.9, 0.9, 0.87)  # [g7] cream: green means clean ground only
+const CORE_COL := Color(0.9, 0.9, 0.87)
 # l10n:begin
 const TOOLS: Array[Dictionary] = [
 	{"id": "scoop", "name": "SCOOP", "action": "tool_scoop", "icon": "scoop"},
@@ -59,11 +59,11 @@ var _dev_done: bool = false
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_font = UITheme.font()
-	_sb_slot = UITheme.box(Color(0.03, 0.04, 0.05, 0.5), Color(0.9, 0.9, 0.85, 0.22), 1, 11, 0)
-	_sb_sel = UITheme.box(Color(0.05, 0.09, 0.11, 0.62), Color(CYAN, 0.9), 1, 11, 0)
-	_sb_sel.shadow_color = Color(CYAN, 0.22)
-	_sb_sel.shadow_size = 7
-	_sb_locked = UITheme.box(Color(0.03, 0.04, 0.05, 0.28), Color(1, 1, 1, 0.08), 1, 11, 0)
+	# [g7] Slots in the one panel look (ui/inst.gd): square-cornered, no glow; the tool in hand
+	# has the amber edge (a light plate in the hardware variant).
+	_sb_slot = Inst.box(Inst.fill(false), Inst.LINE, 1, 0)
+	_sb_sel = Inst.box(Inst.fill(false), CYAN, 2, 0)
+	_sb_locked = Inst.box(Color(Inst.fill(false), 0.35), Color(1, 1, 1, 0.07), 1, 0)
 	custom_minimum_size = Vector2(LEVEL_W + 120.0, 150.0)
 	if lumi:
 		lumi.leveled.connect(_on_leveled)
@@ -317,12 +317,11 @@ func _draw_slots(cx: float, y: float) -> void:
 		else:
 			draw_style_box(_sb_slot, r)
 			if s > 0.01:
-				_sb_sel.border_color = Color(CYAN, 0.9 * s)
-				_sb_sel.shadow_color = Color(CYAN, (0.18 + 0.06 * sin(_t * 2.4)) * s)
-				_sb_sel.bg_color = Color(0.05, 0.09, 0.11, 0.62 * s)
+				_sb_sel.border_color = Color(CYAN, s)
+				_sb_sel.bg_color = Color(Inst.SHELL, s) if Inst.b() else Color(Inst.fill(false), Inst.fill(false).a * s)
 				draw_style_box(_sb_sel, r)
 		var c: Vector2 = r.get_center() + Vector2(0, -1)
-		var icol: Color = UITheme.CREAM.lerp(Color.WHITE, s) if on else Color(UITheme.MUTED, 0.45)
+		var icol: Color = UITheme.CREAM.lerp(Inst.INK if Inst.b() else Color.WHITE, s) if on else Color(UITheme.MUTED, 0.45)
 		if i == 0 and on:
 			# Hopper fill rises inside the Scoop slot as a faint tint.
 			var fh: float = (SLOT - 4.0) * clampf(_hopper / 1.15, 0.0, 1.0)
@@ -352,7 +351,7 @@ func _draw_slots(cx: float, y: float) -> void:
 			ccol = UITheme.CREAM if wf > 0.15 else Color(1.0, 0.55, 0.4)
 			# Thin water gauge along the slot's bottom edge.
 			draw_line(Vector2(r.position.x + 8.0, r.end.y - 4.0), Vector2(r.end.x - 8.0, r.end.y - 4.0), Color(1, 1, 1, 0.12), 2.0)
-			draw_line(Vector2(r.position.x + 8.0, r.end.y - 4.0), Vector2(r.position.x + 8.0 + (SLOT - 16.0) * wf, r.end.y - 4.0), Color(0.55, 0.8, 1.0, 0.9), 2.0)
+			draw_line(Vector2(r.position.x + 8.0, r.end.y - 4.0), Vector2(r.position.x + 8.0 + (SLOT - 16.0) * wf, r.end.y - 4.0), Color(UITheme.CREAM, 0.9), 2.0)
 		if cnt != "":
 			_text(Vector2(r.end.x - 6.0, r.end.y - (9.0 if i == 2 else 6.0)), cnt, 12, ccol, HORIZONTAL_ALIGNMENT_RIGHT)
 	# Selected tool name, briefly after a switch (always in Full).

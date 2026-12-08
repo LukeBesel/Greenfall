@@ -40,8 +40,8 @@ static func accent(kind: String, text: String) -> Color:
 	match kind:
 		"story": return UITheme.GOLD
 		"hint": return UITheme.GREEN
-		"goal": return Color(0.55, 0.9, 1.0)
-		"level": return Color(0.5, 0.95, 0.75)
+		"goal": return Inst.AMBER  # [g7] your next step
+		"level": return UITheme.CREAM
 	return Color(UITheme.CREAM, 0.5)
 
 

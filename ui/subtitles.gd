@@ -49,7 +49,7 @@ const TOAST_KINDS: Dictionary = {
 
 const SPEAKERS: Dictionary = {
 	"": {"tag": "", "tag_col": Color(1, 1, 1), "col": Color(0.95, 0.94, 0.9)},
-	"wren": {"tag": "WREN", "tag_col": Color(0.5, 0.86, 1.0), "col": Color(0.93, 0.96, 1.0)},
+	"wren": {"tag": "WREN", "tag_col": Color(1.0, 0.702, 0.259), "col": Color(0.9, 0.9, 0.87)}  # [g7] WREN is amber (docs/ART_DIRECTION.md),
 }
 
 ## The live instance (the game world's). Story code without a reference uses Subtitles.say().
@@ -340,7 +340,7 @@ func _ready() -> void:
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_pill.add_child(row)
-	_tag = UITheme.label("", 12, Color(0.5, 0.86, 1.0))
+	_tag = UITheme.label("", 12, Color(1.0, 0.702, 0.259))
 	_tag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(_tag)
 	_label = UITheme.label("", 19, Color(0.95, 0.94, 0.9))
@@ -364,15 +364,14 @@ func _apply_settings() -> void:
 	_tag.add_theme_font_size_override("font_size", sz[0])
 	_label.add_theme_font_size_override("font_size", sz[1])
 	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.02, 0.025, 0.035, 0.9 if Settings.subtitle_background else 0.68)
-	sb.set_corner_radius_all(18)
+	sb.bg_color = Color(Inst.fill(false), 0.95 if Settings.subtitle_background else 0.8)  # [g7] the one panel look
+	sb.set_corner_radius_all(Inst.radius())
+	sb.border_color = Inst.LINE
+	sb.set_border_width_all(1)
 	sb.content_margin_left = 22
 	sb.content_margin_right = 22
 	sb.content_margin_top = 7
 	sb.content_margin_bottom = 8
-	sb.shadow_color = Color(0, 0, 0, 0.35)
-	sb.shadow_size = 10
-	sb.shadow_offset = Vector2(0, 2)
 	_pill.add_theme_stylebox_override("panel", sb)
 
 
