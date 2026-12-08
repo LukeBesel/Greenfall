@@ -78,7 +78,7 @@ LIMITS = {
     "note": {"peak": 0.99, "dc": 0.02, "sub80": 0.6, "clicks_s": 4.0, "seam": 0.08, "flutter": 1.5},
     "shot": {"peak": 0.99, "dc": 0.03, "sub80": 0.3, "clicks_s": 40.0, "seam": 1.0, "flutter": 1.0},
     "animal": {"peak": 0.99, "dc": 0.02, "sub80": 0.15, "clicks_s": 10.0, "seam": 1.0, "flutter": 0.45, "b80_200": 0.45, "rotor": 0.12},
-    "mix": {"peak": 0.995, "dc": 0.01, "sub80": 0.30, "clicks_s": 2.0, "seam": 1.0, "flutter": 0.5, "rotor": 0.12},
+    "mix": {"peak": 0.995, "dc": 0.01, "sub80": 0.30, "clicks_s": 2.0, "spikes_s": 0.5, "seam": 1.0, "flutter": 0.5, "rotor": 0.12},
 }
 # Sounds allowed a steady 15-45 Hz beat (name without the take number; mix_music: a recording
 # with music in it, see check_mix). A frog's croak is a short
@@ -135,6 +135,24 @@ def clicks_per_s(x, rate):
     hits = (d > 6.0 * loc) & (d > 0.002)  # relative, so it works on quiet mix recordings too
     # count each burst once
     idx = np.flatnonzero(hits)
+    if idx.size == 0:
+        return 0.0
+    n = 1 + int((np.diff(idx) > int(rate * 0.002)).sum())
+    return n / (len(x) / rate)
+
+
+def spikes_per_s(x, rate):
+    """[polish] Isolated spikes: a sample far off the straight line between its two neighbours, 12x
+    the local level of that residual and over 0.01 (crackle, a dropout, a digital tick). Used instead
+    of clicks_per_s on files that hold recorded music (master, music, songs, jingles): a snare or
+    hi-hat onset is a fast step and counted as a click there (measured, 8 Dec: the seven songs read
+    0.0-8.6 clicks/s, but 0.00-0.15 isolated spikes/s)."""
+    if len(x) < 256:
+        return 0.0
+    r = np.abs(x[1:-1] - (x[:-2] + x[2:]) / 2)
+    k = max(int(rate * 0.005), 8)
+    loc = np.convolve(r, np.ones(k) / k, mode="same") + 1e-6
+    idx = np.flatnonzero((r > 12.0 * loc) & (r > 0.01))
     if idx.size == 0:
         return 0.0
     n = 1 + int((np.diff(idx) > int(rate * 0.002)).sum())
@@ -263,6 +281,7 @@ def measure(x, rate, loop=False, lb=0, le=0):
         "sub80": sub,
         "b80_200": low,
         "clicks_s": clicks_per_s(x, rate),
+        "spikes_s": spikes_per_s(x, rate),
         "seam": seam_step(x, lb, le if le > 0 else len(x)) if loop else 0.0,
         "flutter": flutter(x, rate),
         "rotor": rotor(x, rate),
@@ -276,7 +295,10 @@ def judge(name, kind, m):
         bad.append("peak %.3f" % m["peak"])
     if abs(m["dc"]) > lim["dc"]:
         bad.append("dc %+.4f" % m["dc"])
-    if kind in ("bed", "mix") and m["clicks_s"] > lim["clicks_s"]:  # tonal shots step on purpose
+    if name == "mix_music":  # [polish] recorded music: drum onsets are steps, crackle is a spike
+        if m["spikes_s"] > lim["spikes_s"]:
+            bad.append("spikes %.2f/s" % m["spikes_s"])
+    elif kind in ("bed", "mix") and m["clicks_s"] > lim["clicks_s"]:  # tonal shots step on purpose
         bad.append("clicks %.1f/s" % m["clicks_s"])
     if re.sub(r"_\d+$", "", name) not in DEEP:
         if m["sub80"] > lim["sub80"]:

@@ -180,6 +180,12 @@ then `check_audio.py --repeat` on the log and `--wav` on each bus's recording.
   `"beam_hum": 0.06`). The hex-clean stinger played for every hex a crew cleaned anywhere on the planet (one every 23 s on
   average); it now plays for hexes within 30 m of the camera.
 
+**The 2026-12-08 owner pass (polish)** (owner: "not as ai techy sounding ... bird chirping was constant and annoying, same for other things ... professional sound, just enough but not too much"). Branch `game/sound-polish`, PR 54. Nobody heard any of it.
+- Timbre. Most sounds were sine or FM tones. They are now physical: a few inharmonic partials with their own decays and a short noise contact (`_strike`, `_burst`, `_mallet`, `_fit` in autoload/Audio.gd). UI and rewards are taps and mallets; animals are short syllables set at a distance (fauna/fauna_sounds.gd `_distant`); the beam hum is an air rush; the scoop's clink has 10 takes of small things landing. Each changed sound is at or under its old A-weighted loudness (measure A-weighted: a tap at 1-3 kHz reads louder than a low hum at the same RMS).
+- Repeats. Birds 80-120 s apart (`tests/test_fauna_space.gd` keeps the longest gap at 120 s), one species at most every 200-260 s; a hex's top-level trill waits on the bird clock and, with the level-up sparkle/chime, is silent past 60 m; robot greetings once in 25-60 s; scooping keeps the clink on every piece and plays its pop, whoosh, servo and sparkle at most every 0.9, 1.5, 1.6 and 4 s.
+- New sounds: `find`, `find_rare`, `cd_case`, `shelf_set` (audio/find_sounds.gd) and each robot kind's own work sounds (audio/crew_synth.gd, `VOICES` in audio/crew_sounds.gd).
+- Recorded music and the click check: drum onsets in the songs are fast steps, so `--wav` on master/music/songs/jingles now counts isolated spikes (crackle) instead of steps: the seven songs read 0.00-0.15 spikes a second.
+
 | To change | Edit (`data/sound.json`) |
 |---|---|
 | How often the crew's work is heard (after a tick, a press, a load, a tip: wait a random time from the range) | `crew.wait_s`: `"scoop": [4, 11]` |
