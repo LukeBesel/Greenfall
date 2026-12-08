@@ -169,7 +169,7 @@ func _ready() -> void:
 	var header := HBoxContainer.new()
 	hv.add_child(header)
 	header.add_theme_constant_override("separation", 8)
-	header.add_child(MachineKit.header(tr(str(SOLO_TABS[solo])) if solo != "" else tr("WORKBENCH"), "", "botbay" if solo == "bots" else "workbench"))
+	header.add_child(MachineKit.header(tr(str(SOLO_TABS[solo])) if solo != "" else tr("WORKBENCH"), BenchBots.subtitle() if solo == "bots" else "", "botbay" if solo == "bots" else "workbench"))
 	var sp := Control.new()
 	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(sp)
