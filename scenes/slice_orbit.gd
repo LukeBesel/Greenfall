@@ -421,7 +421,7 @@ func on_hex_clean(hid: int, quiet: bool = false) -> void:
 		Audio.play_at("chime", center, 1.0, -3.0, 0.02, "", 16.0)  # [v9s] a robot's hex far off chimes softly, not at full level
 		Vfx.burst("big_sparkle", center + u * 0.3, Color(1.0, 0.92, 0.55))
 		Vfx.ring(center, field.hex_size * 1.1, Color(1.0, 0.9, 0.5, 0.9), 0.8)
-		Vfx.float_text(center + u * 1.4, tr("HEX CLEAN!  +%s") % Settings.fmt(bonus), Color(1.0, 0.92, 0.45), 1.5, 2.0)
+		Vfx.float_text(center + u * 1.4, tr("HEX CLEAN  +%s") % Settings.fmt(bonus), Color(1.0, 0.92, 0.45), 1.5, 2.0)
 	EventBus.hex_cleaned.emit(hid, center, bonus)
 	EventBus.field_progress_changed.emit(field.cleaned_count, field.junk_hex_count)
 	if patch and not quiet:  # [orbC]
@@ -437,7 +437,7 @@ func on_hex_clean(hid: int, quiet: bool = false) -> void:
 			Audio.play("fanfare", 1.0, -5.0)
 			if patch:
 				Vfx.burst("confetti", patch.global_position + patch.up() * 1.5, Color.WHITE)
-			EventBus.toast.emit(tr("Milestone: %d hexes clean!") % n, "reward")  # [v4calm] cut (the fanfare says it)
+			EventBus.toast.emit(tr("Milestone: %d hexes clean.") % n, "reward")  # [v4calm] cut (the fanfare says it)
 
 
 ## [v10ui] Critic 7: the name of the base Lumi stands at (HUD "GARDEN ROW  BASE", the map's row
@@ -1154,7 +1154,7 @@ func repair_bench() -> void:
 		set_input(true)
 		GameState.inc_stat("bench_repaired")
 		Audio.play("chime", 1.0, -4.0)
-		EventBus.toast.emit(tr("Workbench fixed! Press %s at it to buy upgrades.") % Settings.glyph("interact"), "info"))  # [v9a] the key glyph, not a fixed E
+		EventBus.toast.emit(tr("Workbench fixed. Press %s at it to buy upgrades.") % Settings.glyph("interact"), "info"))  # [v9a] the key glyph, not a fixed E
 
 
 func open_codex(tab: String = "") -> void:

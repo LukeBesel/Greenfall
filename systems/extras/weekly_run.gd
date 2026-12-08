@@ -119,7 +119,7 @@ func finish() -> void:
 		[tr("Best"), tr("%s  ·  %d points") % [WeeklyChallenge.clock_text(float(r["best_time"])), int(r["best_score"])], UITheme.MUTED],
 	]
 	if str(r["chip"]) != "":
-		lines.append([tr("Reward"), tr("New paint chip! (%d in all) Weekly decorations in Garden Mode use them.") % WeeklyChallenge.chip_count(), Color.html(str(r["chip"]))])
+		lines.append([tr("Reward"), tr("New paint chip (%d in all). Weekly decorations in Garden Mode use them.") % WeeklyChallenge.chip_count(), Color.html(str(r["chip"]))])
 	_show_card(tr("CHALLENGE COMPLETE"), WeeklyChallenge.week_id(), lines, [[tr("Return home"), _go_home], [tr("Keep exploring"), _close_card]], "done")
 
 
