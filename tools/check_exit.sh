@@ -106,6 +106,12 @@ run title_walk -- --menu --title-walk --save-dir=check_exit_title_$$
 # controller's A (tools/walk_jump.gd): held, tapped, pressed early, with the scoop, with a bale,
 # onto a bale, with the map open, and on the far side of the globe.
 run walk_jump -- --fresh --orbit --no-intro --walk-jump --save-dir=check_exit_jump_$$
+# [v15qa] The hop's audits (planet/sites/jump_reach.gd): every collectible and objective target of
+# all ten Verdance hubs stands on ground Lumi can reach and leave (hub 4 had a strip of sidewalk
+# shut in by a kerb wreck, a bin and a pillar: a hop got in, nothing got out), and the start town's
+# walk area, ways out and junk in reach.
+run target_reach -- --fresh --orbit --no-intro --target-reach --save-dir=check_exit_reach_$$
+run city_walk -- --fresh --orbit --no-intro --city-walk --save-dir=check_exit_city_$$
 if tools/check_old_ledger_save.sh >screenshots/check_exit_old_ledger.log 2>&1; then  # owner item 105
 	echo "[check_exit] PASS old_ledger_save (a save from mid Ledger arc loads clean and plays on)"
 else
