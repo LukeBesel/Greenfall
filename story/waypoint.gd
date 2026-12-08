@@ -82,6 +82,102 @@ static var _shader_mix: Shader  # [qafix]
 var _mat_trail: ShaderMaterial  # [qafix]
 var _trail_alpha: float = 1.0  # [v10guide] fades out when the target is close and on screen
 
+## [guide] One guide at a time (docs/ART_DIRECTION.md section 4: "a second beam is a fault"). Every
+## Waypoint in the tree is listed here; the card's own (the child of Objectives) is the lead, any
+## other (a far base's landmark beam) waits while the lead has a place to show.
+static var _all: Array[Waypoint] = []
+## [guide] The place the beam draws at. It follows `_target` only after the new place has been asked
+## for MOVE_HOLD_S without a break (the step's target flips for a moment as a bale is pressed, sold
+## or a chest fills: the beam jumped bin, hex, bin inside two seconds), and it moves by fading out
+## where it stands and in at the new place: it slid across the yard as a streak when the two were
+## under 30 m apart and popped at full strength when they were not.
+const MOVE_HOLD_S: float = 0.6
+const MOVE_SAME_M: float = 1.5
+var _shown: Variant = null
+var _ask: Variant = null
+var _ask_t: float = 0.0
+var _lead_cache: int = -1  # 1 the card's beam, 0 another
+
+
+func _enter_tree() -> void:
+	if not _all.has(self):
+		_all.append(self)
+
+
+func _exit_tree() -> void:
+	_all.erase(self)
+
+
+## [guide] The card's beam (Objectives owns it); any other Waypoint yields to it.
+func is_lead() -> bool:
+	if _lead_cache < 0:
+		_lead_cache = 1 if get_parent() is Objectives else 0
+	return _lead_cache == 1
+
+
+## [guide] True while this beam has a place it wants to draw at (shown or about to be).
+func wants() -> bool:
+	return _target is Vector3
+
+
+## [guide] True while another Waypoint goes first: the lead's whenever it has a place; among the
+## others, the one that came into the tree first.
+func yields() -> bool:
+	for w: Waypoint in _all:
+		if w == self or not is_instance_valid(w) or not w.is_inside_tree() or not w.wants():
+			continue
+		if w.is_lead() and not is_lead():
+			return true
+		if w.is_lead() == is_lead() and _all.find(w) < _all.find(self):
+			return true
+	return false
+
+
+## [guide] How strongly the beam draws now, 0..1 (tools/clarity_log.gd counts the guides on screen).
+func shown_alpha() -> float:
+	return _alpha if visible else 0.0
+
+
+## [guide] Where the beam draws now, or null.
+func shown_pos() -> Variant:
+	return _shown if shown_alpha() > 0.0 else null
+
+
+## [guide] Every Waypoint drawing now (alpha over `over`).
+static func showing(over: float = 0.2) -> Array[Waypoint]:
+	var out: Array[Waypoint] = []
+	for w: Waypoint in _all:
+		if is_instance_valid(w) and w.is_inside_tree() and w.shown_alpha() > over:
+			out.append(w)
+	return out
+
+
+## [guide] Steps the shown place toward the asked one: at once when nothing shows, else after
+## MOVE_HOLD_S of the same ask. Returns true while the beam should draw at `_shown`.
+func _settle(delta: float) -> bool:
+	var want: Variant = _target
+	if _same_place(want, _ask):
+		_ask_t += delta
+	else:
+		_ask = want
+		_ask_t = 0.0
+	if _same_place(want, _shown):
+		if want is Vector3:
+			_shown = want  # small moves (the open-ground spot re-checked) follow at once
+		return _shown is Vector3
+	if _shown == null or _alpha <= 0.0:
+		if _ask_t >= (MOVE_HOLD_S if _shown is Vector3 else 0.0):
+			_shown = want
+			_pos = Vector3.ZERO
+		return _shown is Vector3 and _same_place(want, _shown)
+	return _ask_t < MOVE_HOLD_S  # keep drawing at the old place until the new one has held; then fade out
+
+
+static func _same_place(a: Variant, b: Variant) -> bool:
+	if a is Vector3 and b is Vector3:
+		return (a as Vector3).distance_to(b) < MOVE_SAME_M
+	return a == null and b == null
+
 
 func _ready() -> void:
 	top_level = true
@@ -171,19 +267,20 @@ func _process(delta: float) -> void:
 	var p: Patch = world.get("patch") as Patch if world else null
 	var hud_on: bool = world != null and (world.get("hud") == null or (world.hud as CanvasLayer).visible)
 	var modal: bool = world != null and world.has_method("any_modal_open") and bool(world.call("any_modal_open"))
-	var has: bool = _target is Vector3 and p != null and hud_on and not modal
+	var has: bool = _settle(delta) and p != null and hud_on and not modal and not yields()
 	var orb: Variant = world.get("orbit") if world else null  # [v7look] seen from Command height the
 	if orb is SliceOrbit and (orb as SliceOrbit).cam != null and (orb as SliceOrbit).cam.view == "command":
 		has = false  # beam lies flat as a long white streak across the map
 	if has:
-		has = OrbitUp.ground_dist(p.global_position, _target as Vector3) > NEAR_M  # [v1guide] along the ground (globe too)
+		has = OrbitUp.ground_dist(p.global_position, _shown as Vector3) > NEAR_M  # [v1guide] along the ground (globe too)
 	_alpha = move_toward(_alpha, 1.0 if has else 0.0, delta * (2.0 if has else 3.0))
 	visible = _alpha > 0.0
-	if not visible or not (_target is Vector3) or p == null:
+	if not visible or not (_shown is Vector3) or p == null:
 		arrow.visible = false
 		return
-	var goal: Vector3 = _target
-	_pos = goal if _pos.distance_to(goal) > 30.0 or _pos == Vector3.ZERO else _pos.lerp(goal, clampf(delta * 6.0, 0.0, 1.0))
+	var goal: Vector3 = _shown
+	# [guide] within MOVE_SAME_M the beam follows its spot; a new place is reached by a fade (_settle), never a slide
+	_pos = goal if _pos == Vector3.ZERO or _pos.distance_to(goal) > MOVE_SAME_M * 2.0 else _pos.lerp(goal, clampf(delta * 6.0, 0.0, 1.0))
 	var pulse: float = 0.85 + 0.15 * sin(_t * 2.2)
 	_mat.set_shader_parameter("alpha", _alpha * pulse)
 	_mat_beam.set_shader_parameter("alpha", _alpha * pulse)
