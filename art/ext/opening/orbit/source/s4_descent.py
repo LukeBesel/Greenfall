@@ -16,7 +16,7 @@ from PIL import Image
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(C.SCRATCH, "key_descent.jpg")
 W = int(sys.argv[2]) if len(sys.argv) > 2 else 1920
-SAMPLES = int(sys.argv[3]) if len(sys.argv) > 3 else 128
+SAMPLES = int(sys.argv[3]) if len(sys.argv) > 3 else 64
 GROUND = 48000.0
 DBG = os.environ.get('DBG')          # metres across the painted coast
 HAZE = C.lin("#c9a98c")
@@ -65,9 +65,10 @@ def coast_map(N=2048):
 
 sc = C.reset(W, W * 9 // 16, SAMPLES)
 sc.render.film_transparent = False
-sc.cycles.volume_bounces = 2
-sc.cycles.volume_step_rate = 1.0 if W >= 1920 else 2.0
-sc.cycles.volume_max_steps = 256
+sc.cycles.volume_bounces = 1
+sc.cycles.volume_step_rate = 2.5
+sc.cycles.volume_max_steps = 160
+sc.cycles.max_bounces = 4
 
 # --- the coast, far below
 alb, sea = coast_map(2048)
@@ -77,7 +78,7 @@ ts = nt.nodes.new("ShaderNodeTexImage"); ts.image = C.np_image("coast_sea", sea,
 rg = nt.nodes.new("ShaderNodeMapRange"); rg.inputs[3].default_value = 0.92; rg.inputs[4].default_value = 0.30
 nt.links.new(ts.outputs[0], rg.inputs[0]); nt.links.new(rg.outputs[0], b.inputs["Roughness"])
 nt.links.new(ta.outputs[0], b.inputs["Base Color"])
-nt.links.new(ta.outputs[0], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = float(os.environ.get("SKYLIT", "0.35"))
+nt.links.new(ta.outputs[0], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = float(os.environ.get("SKYLIT", "0.45"))
 ground = C.prim('box', "coast", gm, scale=(GROUND, GROUND, 1.0), loc=(0, 0, -0.5))
 far = C.prim('box', "far", C.mat_plain("far", "#6a5847", 0.9), scale=(GROUND * 8, GROUND * 8, 1.0), loc=(0, 0, -2.0))
 me = ground.data; uvl = me.uv_layers.new(name="UVMap")
@@ -88,7 +89,7 @@ for poly in me.polygons:
 # air between the pod and the ground: a thin amber-brown haze, in one slab under the cloud
 hz = bpy.data.materials.new("air"); hz.use_nodes = True; nt = hz.node_tree; nt.nodes.clear()
 vs = nt.nodes.new("ShaderNodeVolumeScatter"); vs.inputs["Color"].default_value = C.lin("#c4a482") + (1,)
-vs.inputs["Density"].default_value = 0.00004; vs.inputs["Anisotropy"].default_value = 0.4
+vs.inputs["Density"].default_value = 0.00015; vs.inputs["Anisotropy"].default_value = 0.4
 o = nt.nodes.new("ShaderNodeOutputMaterial"); nt.links.new(vs.outputs[0], o.inputs["Volume"])
 C.prim('box', "air", hz, scale=(GROUND * 8, GROUND * 8, 5200.0), loc=(0, 0, 2600.0))
 
@@ -103,9 +104,9 @@ nt.links.new(tc.outputs["Position"], mp.inputs[0]); nt.links.new(mp.outputs[0], 
 # hole: distance in plan from a point west of the pod
 sx = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(tc.outputs["Position"], sx.inputs[0])
 cx = nt.nodes.new("ShaderNodeCombineXYZ"); nt.links.new(sx.outputs[0], cx.inputs[0]); nt.links.new(sx.outputs[1], cx.inputs[1])
-ds = nt.nodes.new("ShaderNodeVectorMath"); ds.operation = 'DISTANCE'; ds.inputs[1].default_value = (6886.0, -7682.0, 0.0)
+ds = nt.nodes.new("ShaderNodeVectorMath"); ds.operation = 'DISTANCE'; ds.inputs[1].default_value = (5700.0, -6830.0, 0.0)
 nt.links.new(cx.outputs[0], ds.inputs[0])
-hole = nt.nodes.new("ShaderNodeMapRange"); hole.inputs[1].default_value = 1500.0; hole.inputs[2].default_value = 5200.0
+hole = nt.nodes.new("ShaderNodeMapRange"); hole.inputs[1].default_value = 1000.0; hole.inputs[2].default_value = 3900.0
 hole.inputs[3].default_value = 0.34; hole.inputs[4].default_value = 0.0
 nt.links.new(ds.outputs["Value"], hole.inputs[0])
 # height profile: full at the base, thinning to the top
@@ -120,11 +121,11 @@ nt.links.new(a2.outputs[0], dn.inputs[0])
 vs = nt.nodes.new("ShaderNodeVolumeScatter"); vs.inputs["Color"].default_value = (0.92, 0.9, 0.87, 1); vs.inputs["Anisotropy"].default_value = 0.35
 nt.links.new(dn.outputs[0], vs.inputs["Density"])
 o = nt.nodes.new("ShaderNodeOutputMaterial"); nt.links.new(vs.outputs[0], o.inputs["Volume"])
-C.prim('box', "clouds", cm, scale=(GROUND * 4.0, GROUND * 4.0, CL1 - CL0), loc=(0, 0, (CL0 + CL1) / 2))
+C.prim('box', "clouds", cm, scale=(GROUND * 2.6, GROUND * 2.6, CL1 - CL0), loc=(0, 0, (CL0 + CL1) / 2))
 
 # --- the pod, shield first along its path (down and a little forward)
 P = Vector((8810.0, -9060.0, 7960.0))
-vel = Vector((-0.40, 0.12, -1.0)).normalized()
+vel = Vector((-0.45, -0.35, -1.0)).normalized()
 pod = C.pod(detail=1.0, number=2, scorch=0.55)
 q = (-vel).to_track_quat('Z', 'Y')
 pod.rotation_euler = q.to_euler(); pod.location = P - q @ Vector((0, 0, C.POD_H / 2))
@@ -143,7 +144,7 @@ em = nt.nodes.new("ShaderNodeEmission"); nt.links.new(ramp.outputs[2], em.inputs
 st = nt.nodes.new("ShaderNodeMath"); st.operation = 'MULTIPLY'; st.inputs[1].default_value = float(os.environ.get("HEAT", "7.0"))
 nt.links.new(pw.outputs[0], st.inputs[0]); nt.links.new(st.outputs[0], em.inputs[1])
 o = nt.nodes.new("ShaderNodeOutputMaterial"); nt.links.new(em.outputs[0], o.inputs["Volume"])
-cushion = C.prim('sphere', "heat", hm, loc=base + vel * 0.5 + Vector((-0.22, 0.05, 0)), scale=(2.15, 2.15, 1.1), seg=32)
+cushion = C.prim('sphere', "heat", hm, loc=base + vel * 0.28, scale=(2.35, 2.35, 0.95), seg=32)
 cushion.rotation_euler = q.to_euler()
 ld = bpy.data.lights.new("heat", 'POINT'); ld.energy = 2600; ld.color = (1.0, 0.5, 0.2); ld.shadow_soft_size = 0.8
 lo = C.link(bpy.data.objects.new("heat", ld)); lo.location = base + vel * 0.9
@@ -156,14 +157,14 @@ geo = nt.nodes.new("ShaderNodeNewGeometry"); nt.links.new(geo.outputs["Position"
 sx = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(tc.outputs["Generated"], sx.inputs[0])
 fade = nt.nodes.new("ShaderNodeMapRange"); fade.inputs[1].default_value = 0.0; fade.inputs[2].default_value = 1.0; fade.inputs[3].default_value = 1.0; fade.inputs[4].default_value = 0.0
 nt.links.new(sx.outputs[2], fade.inputs[0])
-dn = nt.nodes.new("ShaderNodeMapRange"); dn.inputs[1].default_value = 0.42; dn.inputs[2].default_value = 0.7; dn.inputs[3].default_value = 0.0; dn.inputs[4].default_value = 0.55
+dn = nt.nodes.new("ShaderNodeMapRange"); dn.inputs[1].default_value = 0.42; dn.inputs[2].default_value = 0.7; dn.inputs[3].default_value = 0.0; dn.inputs[4].default_value = 1.1
 nt.links.new(nz.outputs[0], dn.inputs[0])
 ml = nt.nodes.new("ShaderNodeMath"); ml.operation = 'MULTIPLY'; nt.links.new(dn.outputs[0], ml.inputs[0]); nt.links.new(fade.outputs[0], ml.inputs[1])
 vs = nt.nodes.new("ShaderNodeVolumeScatter"); vs.inputs["Color"].default_value = (0.5, 0.48, 0.46, 1)
 nt.links.new(ml.outputs[0], vs.inputs["Density"])
 o = nt.nodes.new("ShaderNodeOutputMaterial"); nt.links.new(vs.outputs[0], o.inputs["Volume"])
 TL = 46.0
-trail = C.prim('cyl', "trail", tm, loc=P - vel * (C.POD_H / 2 + 0.3 + TL / 2), scale=(1, 1, TL), r1=0.7, r2=1.9, seg=24)
+trail = C.prim('cyl', "trail", tm, loc=P - vel * (C.POD_H / 2 + 0.3 + TL / 2), scale=(1, 1, TL), r1=0.5, r2=1.5, seg=24)
 trail.rotation_euler = q.to_euler()
 
 # --- light: a low warm sun, and a sky that is dark slate above and warm haze at the horizon

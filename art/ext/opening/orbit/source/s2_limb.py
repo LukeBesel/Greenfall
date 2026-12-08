@@ -49,5 +49,5 @@ C.render(os.path.join(C.SCRATCH, "s2_limb.png"))
 from bpy_extras.object_utils import world_to_camera_view
 sv = world_to_camera_view(sc, cam, disc.location)
 warm = (1.0, 0.86, 0.68)
-C.finish(os.path.join(C.SCRATCH, "s2_limb.png"), cam, OUT, bloom=0.14, lift=0.014,
+C.finish(os.path.join(C.SCRATCH, "s2_limb.png"), cam, OUT, bloom=0.14, lift=0.024,
 	glows=[(sv.x, 1 - sv.y, 0.012, 0.75, warm), (sv.x, 1 - sv.y, 0.04, 0.30, warm), (sv.x, 1 - sv.y, 0.13, 0.10, warm)])

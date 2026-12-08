@@ -30,4 +30,4 @@ cam = C.camera((20.5, -4.6, kz - 2.6), (4.0, 0.4, kz - 5.5), 24.0, roll=math.rad
 cam.data.dof.use_dof = True; cam.data.dof.focus_distance = 13.0; cam.data.dof.aperture_fstop = 5.6
 C.star_world(cam, 2.4, 0.3, 1.0)
 C.render(os.path.join(C.SCRATCH, "s3_keel.png"))
-C.finish(os.path.join(C.SCRATCH, "s3_keel.png"), cam, OUT, star_exposure=2.2, bloom=0.08, milky_gain=0.3, min_flux=1.0, lift=0.014)
+C.finish(os.path.join(C.SCRATCH, "s3_keel.png"), cam, OUT, star_exposure=2.2, bloom=0.08, lift=0.024)
