@@ -532,8 +532,7 @@ func _face_first(n: Node3D) -> void:
 static var _ray: Shader
 static func _ray_shader() -> Shader:
 	if _ray == null:
-		_ray = Shader.new()
-		_ray.code = """shader_type spatial;
+		_ray = ShaderWarmup.shared_shader("""shader_type spatial;
 render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled;
 uniform float show = 0.0;  // 0 while the opening checklist runs, then fades in
 void fragment() {
@@ -545,7 +544,7 @@ void fragment() {
 	float core = smoothstep(0.0, 0.7, side) * 0.55 + smoothstep(0.55, 1.0, side) * 0.45;  // a brighter middle
 	ALPHA = 0.62 * show * core * up * smoothstep(2.0, 6.0, length(VERTEX));  // fades out near the camera: never a white screen
 }
-"""
+""")  # [stutter] one compile, warmed at load
 	return _ray
 
 
