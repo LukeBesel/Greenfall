@@ -240,6 +240,7 @@ func _register_default_actions() -> void:
 		InputMap.action_erase_events(action)
 		for ev: InputEvent in _defaults[action]:
 			InputMap.action_add_event(action, ev)
+		InputMap.action_set_deadzone(action, _deadzone_for(action))
 	# [deck] Godot 4.7's built-in ui_accept / ui_cancel have no controller buttons: without these
 	# a pad can move focus but not press anything or back out (Steam Deck: A confirms, B backs).
 	for pair: Array in [["ui_accept", JOY_BUTTON_A], ["ui_cancel", JOY_BUTTON_B]]:
@@ -249,6 +250,22 @@ func _register_default_actions() -> void:
 				has_btn = true
 		if not has_btn:
 			InputMap.action_add_event(pair[0], _joy(pair[1]))
+
+
+## [input] Dead zones (Input.get_vector averages an axis pair's, radially). A stick rests a few
+## hundredths off centre, a worn one up to about 0.15: 0.2 keeps the camera and the menus' stick
+## still and leaves more of the travel than the old 0.25. A trigger (RT scoops, LT scans) counts
+## from 0.3, so a finger resting on it does nothing. Lumi's own walk shapes the raw stick itself
+## (SphereInput, data/patch.json "input").
+const STICK_DEADZONE: float = 0.2
+const TRIGGER_DEADZONE: float = 0.3
+
+
+func _deadzone_for(action: String) -> float:
+	for ev: InputEvent in InputMap.action_get_events(action):
+		if ev is InputEventJoypadMotion and (ev as InputEventJoypadMotion).axis in [JOY_AXIS_TRIGGER_LEFT, JOY_AXIS_TRIGGER_RIGHT]:
+			return TRIGGER_DEADZONE
+	return STICK_DEADZONE
 
 
 ## [v7look] A dev or test run that overrides settings on the command line (--ui-scale, --locale,
