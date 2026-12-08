@@ -298,3 +298,26 @@ func test_sphere_fleet_builds_workbench_robots_into_the_crew() -> void:
 	assert_lt(GameState.get_currency("cubes").to_float(), c0, "paid")
 	assert_gt(sf.build_cost("scoopie").to_float(), Economy.robots["scoopie"]["cost"] * 1.0, "the next one costs more, as on the flat")
 	assert_eq(sf.robot_total(), 1)
+
+
+## [away] The arrival kit's robots on a new planet are crew robots of the start hub at their Mk tier
+## (the kit's robot_tier raises flags.tier_<type>), free, saved with the crew: never flat Robot
+## nodes by the globe's centre (LateDirector._arrive_new_world).
+func test_arrival_kit_robots_join_the_globe_crew_at_their_tier() -> void:
+	var crew: SphereCrew = _crew()
+	var sf := SphereFleet.new()
+	sf.crew = crew
+	add_child_autofree(sf)
+	_give(0.0, 0.0)
+	Homeward.apply_kit({"robots": [], "robot_tier": {"scoopie": 1}})
+	var a: Dictionary = sf.spawn_kit("scoopie", "Heir-1")
+	var b: Dictionary = sf.spawn_kit("haulbug", "Heir-2")
+	assert_eq(crew.robots().size(), 2, "both joined the crew")
+	assert_eq(int(a["tier"]), 1, "the kit's Mk tier")
+	assert_eq(int(b["tier"]), int(GameState.flags.get("tier_haulbug", 0)))
+	assert_eq(int(a["hub"]), crew.hub_cell, "the start hub's robots")
+	assert_eq(str(a["name"]), "Heir-1")
+	assert_eq(GameState.get_currency("cubes").to_float(), 0.0, "a kit costs nothing")
+	assert_eq(sf.get_children().filter(func(n: Node) -> bool: return n is Robot).size(), 0, "no flat Robot node")
+	assert_eq((crew.to_dict()["robots"] as Array).size(), 2, "saved with the crew")
+	assert_true(sf.spawn_kit("no_such_robot", "X").is_empty())
