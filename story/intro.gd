@@ -1133,10 +1133,14 @@ func _space_base() -> void:
 	var far: Node3D = st.pod.get_node_or_null("FarGlow") as Node3D
 	if far:
 		far.visible = false
-	st.motes_on = true
+	# [g9film] Drifting specks only where speed matters (the calm shots set "motes": 0: there they
+	# read as dust on the lens). Each shot can cheat the sun's direction ("sun" in its p).
+	st.motes_on = _p("motes", 1.0) > 0.5
 	st.motes_vel = Vector3.ZERO
 	st.env.ambient_light_color = Color(0.32, 0.36, 0.45)
-	st.fill.light_energy = 0.55 * _p("fill", 1.0)  # the planet's warm bounce from below
+	st.fill.light_energy = 0.3 * _p("fill", 1.0)  # the planet's warm bounce from below
+	st.set_sun(_pv("sun", SpaceStage.SUN_DIR))
+	st.set_fill(_pv("fill_dir", Vector3.ZERO))
 	set_fire(_stage_fire(), 0.0, 0.0)
 	_planet(_p("planet_scale", 1.0), _pv("planet_top", Vector3(0, -60, -120)))
 
@@ -1190,7 +1194,7 @@ func _vault_base(broken: bool) -> void:
 	if not broken:
 		st.vault_clear_fx()
 	if broken:  # the alarm's red is in the air of the room, not only in its sweeping lamp
-		st.env.ambient_light_color = Color(0.36, 0.3, 0.3)  # [g8film] was a strong red: see SpaceStage's alarm lamp
+		st.env.ambient_light_color = Color(0.3, 0.3, 0.31)  # [g8film] was a strong red: see SpaceStage's alarm lamp ([g9film] and no pink cast)
 		st.env.ambient_light_energy = 0.4
 	st.motes_on = false
 	st.lumi.visible = true
@@ -1364,15 +1368,19 @@ func _ark_wounds(lt: float, delta: float, vent: float, size_k: float = 1.0) -> v
 	var e: Vector3 = st.ark.engine_world()
 	var back: Vector3 = (st.ark.global_basis * Vector3(0, 0, 1)).normalized()
 	var j := Vector3(sin(lt * 9.1), cos(lt * 7.3), sin(lt * 5.7 + 1.0))
-	if _tick("smoke", 0.08, delta):
+	# [g9film] A wound, not a smoke machine: a small fire that keeps burning in the engine block, its
+	# light flickering on the hull round it, a thin grey trail and a spark now and then. (It was big
+	# brown smoke balls twelve times a second, fire puffs and a spray of chunks.)
+	if _tick("smoke", 0.13, delta):
 		# Grey-brown, not black: black smoke vanishes against black space.
 		# (A shot can keep it close to the ship: `smoke_drift`, `smoke_life`; the camera of `apart`
 		# falls back through where a long trail would be.)
-		st.puff(e + back * 1.5 + j * 1.6 * size_k, back * _p("smoke_drift", 3.2) + j * 0.9, Color(0.5, 0.45, 0.4, 0.5), 3.4 * size_k, _p("smoke_life", 3.2))
-	if _tick("fire", 0.06, delta):
-		st.puff(e + back * 0.6 + j * 0.9 * size_k, back * 2.2 + j * 1.2, Color(1.0, 0.48, 0.16, 0.55), 1.5 * size_k, 0.8)
-	if _tick("spark", 0.55, delta):
-		st.debris(e + j, 2, 7.0, 0.35, back)
+		st.puff(e + back * 1.2 + j * 0.8 * size_k, back * _p("smoke_drift", 3.2) * 0.8 + j * 0.5, Color(0.42, 0.4, 0.38, 0.3), 1.9 * size_k, _p("smoke_life", 3.2))
+	if _tick("fire", 0.09, delta):
+		st.puff(e + back * 0.4 + j * 0.45 * size_k, back * 1.4 + j * 0.6, Color(1.0, 0.52, 0.2, 0.5), 0.8 * size_k, 0.55)
+	if _tick("spark", 0.9, delta):
+		st.sparks(e + j * 0.5, 2, 6.0, back)
+	st.wound(e, 1.0)
 	if vent > 0.0:
 		_vent_dome(lt, delta, vent, size_k)
 
@@ -1405,8 +1413,8 @@ func _cue_engine_meteor() -> void:
 func _cue_engine_hit() -> void:
 	var st: SpaceStage = _stage
 	_acc["engines"] = _lt
-	st.blast(st.ark.engine_world(), 1.7, Color(0.7, 0.85, 1.0))
-	st.debris(st.ark.engine_world(), 18, 9.0, 1.0, Vector3(-1.0, 0.2, 0.3))
+	st.blast(st.ark.engine_world(), 1.7, Color(1.0, 0.72, 0.42))  # [g9film] warm (it was a blue flash)
+	st.sparks(st.ark.engine_world(), 18, 12.0, Vector3(-1.0, 0.2, 0.3))
 	st.shake = 0.0
 	_ark_state(1)
 	_trauma = 0.9
@@ -1457,10 +1465,10 @@ func _vent_dome(lt: float, delta: float, k: float, size_k: float = 1.0) -> void:
 	var st: SpaceStage = _stage
 	var hole: Vector3 = st.ark.breach_world()
 	var out: Vector3 = (hole - st.ark.dome_world()).normalized()
-	if _tick("vent", 0.06, delta):
+	if _tick("vent", 0.09, delta):
 		var j := Vector3(sin(lt * 9.0), cos(lt * 7.0), sin(lt * 5.0 + 1.0)) * 0.5
-		st.puff(hole + j * 0.4 * size_k, (out + j * 0.35) * 6.5 * k, Color(0.92, 0.96, 1.0, 0.5), 1.3 * size_k)
-	if _tick("leaf", 0.035, delta):
+		st.puff(hole + j * 0.4 * size_k, (out + j * 0.35) * 6.5 * k, Color(0.92, 0.94, 0.96, 0.32), 1.2 * size_k)
+	if _tick("leaf", 0.06, delta):
 		st.leaf(hole, (out + Vector3(sin(lt * 31.0), cos(lt * 23.0), sin(lt * 17.0)) * 0.45) * (4.0 + 3.0 * absf(sin(lt * 13.0))) * k)
 
 
@@ -1473,7 +1481,7 @@ func _cue_dome_hit() -> void:
 	# chunks of white hull).
 	var out: Vector3 = (hole - st.ark.dome_world()).normalized()
 	st.blast(hole, 0.42, Color(1.0, 0.8, 0.55), false)
-	st.glass_burst(hole, out, 70, 11.0, 0.55)
+	st.glass_burst(hole, out, 40, 11.0, 0.55)
 	_acc["shards_left"] = 0.5
 	st.shake = 0.0
 	_ark_state(1)

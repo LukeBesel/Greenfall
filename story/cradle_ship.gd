@@ -23,10 +23,16 @@ const CYAN := Color(0.3, 0.9, 1.0)
 ## engines burn warm). CYAN stays for callers; nothing on the ship uses it.
 const LAMP := Color(1.0, 0.86, 0.62)
 const ALARM := Color(1.0, 0.16, 0.1)
-const PEARL := Color(0.93, 0.93, 0.91)
+## [g9film] The Settler livery (docs/ART_DIRECTION.md): warm white #d9d2c4 and graphite, with one
+## tangerine band round the hull and nowhere else. It was a near-white pearl with orange on the nose,
+## the nacelles, the dome's collar and glowing lines round the hull, which read as a toy.
+const PEARL := Color(0.851, 0.824, 0.769)
 const TANGERINE := Color(1.0, 0.5, 0.16)
 const GRAPHITE := Color(0.19, 0.21, 0.24)
-const PLATE := Color(0.72, 0.74, 0.77)
+const PLATE := Color(0.6, 0.6, 0.6)
+const VAULT_LAMP := Color(1.0, 0.88, 0.66)
+## The one tangerine band, as the hull shader's (linearised) paint: TANGERINE itself goes red there.
+const BAND := Color(1.0, 0.64, 0.33)
 const POD_Y: float = -7.05
 const POD_Z0: float = -8.5
 const POD_DZ: float = 2.7
@@ -66,6 +72,7 @@ var _hull_mat: ShaderMaterial
 var _ring_mat: ShaderMaterial
 var _dome_mat: ShaderMaterial
 var _glow: StandardMaterial3D
+var _seam: StandardMaterial3D
 var _engine: StandardMaterial3D
 var _vault: StandardMaterial3D
 var _nav: StandardMaterial3D
@@ -160,7 +167,7 @@ static func ring_mesh(big: float, ra: float, rz: float, major: int = 64, minor: 
 	for i: int in major:
 		for j: int in minor:
 			var mid: float = TAU * (j + 0.5) / minor  # 0 = the outer rim, PI/2 = facing aft (+Z)
-			var win: bool = absf(sin(mid)) > 0.45 and cos(mid) > -0.2
+			var win: bool = absf(sin(mid)) > 0.8 and cos(mid) > 0.0  # [g9film] one deck row each side
 			var band: bool = cos(mid) > 0.92
 			var col: Color = (GRAPHITE if band else PEARL)
 			col.a = 1.0 if win else 0.0
@@ -239,9 +246,14 @@ static func _paint(col: Color, rough: float = 0.45, metal: float = 0.3) -> Stand
 # --- Build -------------------------------------------------------------------------------
 
 func _ready() -> void:
-	_glow = Mats.lamp(LAMP, 1.6)
+	_glow = Mats.lamp(LAMP, 0.8)
 	_engine = Mats.lamp(Color(1.0, 0.92, 0.8), 6.0)
-	_nav = Mats.lamp(Color(1.0, 0.36, 0.12), 4.0)
+	_nav = Mats.lamp(Color(1.0, 0.88, 0.74), 3.0)  # [g9film] small warm strobes (they were orange)
+	# [g9film] Seams are graphite lines in the paint; only the storm's alarm lights them, red.
+	_seam = _paint(GRAPHITE, 0.45, 0.4)
+	_seam.emission_enabled = true
+	_seam.emission = ALARM
+	_seam.emission_energy_multiplier = 0.0
 	_build_hull()
 	_build_dome()
 	_build_ring()
@@ -266,7 +278,7 @@ func _build_hull() -> void:
 		if z < -22.7:
 			col = GRAPHITE
 		elif z >= -15.3 and z < -14.3:
-			col = TANGERINE
+			col = BAND
 		elif (z >= 12.0 and z < 13.0) or z >= 17.6:
 			col = GRAPHITE
 		col.a = 1.0 if (z >= -13.7 and z < 12.0) else 0.0
@@ -277,18 +289,19 @@ func _build_hull() -> void:
 			r = PROFILE[-2].y
 		rows.append([z, r, col])
 	_hull_mat = hull_material()
-	_hull_mat.set_shader_parameter("plate", Vector2(1.3, 2.3))
-	_hull_mat.set_shader_parameter("window_cell", Vector2(0.44, 0.7))
-	_hull_mat.set_shader_parameter("decks", Vector4(1.45, 0.44, -1.2, 0.44))
+	_hull_mat.set_shader_parameter("plate", Vector2(2.1, 3.3))
+	_hull_mat.set_shader_parameter("window_cell", Vector2(0.44, 0.5))
+	# [g9film] Two thin deck strips high on each flank (they were two broad bands of window grid).
+	_hull_mat.set_shader_parameter("decks", Vector4(1.85, 0.13, 0.85, 0.13))
 	var hull := MeshInstance3D.new()
 	hull.name = "Hull"
 	hull.mesh = lathe(rows, 40, HULL_SX, 34.0)
 	hull.material_override = _hull_mat
 	add_child(hull)
-	# Two thin light seams round the hull (they turn red in the storm).
+	# Two thin seams round the hull (graphite; they light red in the storm).
 	for z: float in [-14.0, 12.5]:
 		var r: float = radius_at(z)
-		var seam := _add(ProcMesh.torus(r + 0.01, r + 0.09, 64, 6), _glow, Vector3(0, 0, z), Vector3(PI * 0.5, 0, 0), Vector3(HULL_SX, 1, 1))
+		var seam := _add(ProcMesh.torus(r + 0.01, r + 0.07, 64, 6), _seam, Vector3(0, 0, z), Vector3(PI * 0.5, 0, 0), Vector3(HULL_SX, 1, 1))
 		seam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
@@ -302,8 +315,10 @@ func _build_dome() -> void:
 	var dark := _paint(GRAPHITE, 0.4, 0.5)
 	# Collar: a low drum the glass stands on, with a tangerine lip.
 	_add(ProcMesh.cyl(DOME_R + 0.25, DOME_R + 0.6, 0.9, 48), dark, Vector3(0, -0.35, 0), Vector3.ZERO, Vector3.ONE, holder)
-	_add(ProcMesh.torus(DOME_R + 0.12, DOME_R + 0.3, 64, 6), _paint(TANGERINE, 0.35, 0.1), Vector3(0, 0.1, 0), Vector3.ZERO, Vector3(1, 0.8, 1), holder)
+	_add(ProcMesh.torus(DOME_R + 0.12, DOME_R + 0.3, 64, 6), _paint(PEARL, 0.45, 0.2), Vector3(0, 0.1, 0), Vector3.ZERO, Vector3(1, 0.8, 1), holder)
 	_dome_mat = dome_material()
+	_dome_mat.set_shader_parameter("rib_w", 0.018)  # [g9film] fine ribs (the thick white ones read as a cage)
+	_dome_mat.set_shader_parameter("rib", Color(0.62, 0.6, 0.56))
 	var glass := _add(dome_mesh(DOME_R, DOME_SY), _dome_mat, Vector3(0, 0.1, 0), Vector3.ZERO, Vector3.ONE, holder)
 	glass.name = "Glass"
 	glass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -315,24 +330,24 @@ func _build_dome() -> void:
 	# [g8film] What is seen through the glass is what the vault set shows from inside: two
 	# crescent beds of low shrubs and ferns round a clear deck, a few saplings among them. (It was
 	# thirty ball-on-a-stick trees, glowing.)
-	var leaf := Mats.lamp(Color(0.3, 0.7, 0.34), 0.12)
-	leaf.albedo_color = Color(0.17, 0.42, 0.19)
+	var leaf := Mats.lamp(Color(0.3, 0.5, 0.22), 0.05)
+	leaf.albedo_color = Color(0.16, 0.26, 0.1)  # [g9film] olive, in the dome's shade
 	leaf.roughness = 0.85
 	var crowns: Array[Transform3D] = []
 	var trunks: Array[Transform3D] = []
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7
-	for i: int in 90:
+	for i: int in 130:
 		var side: float = -1.0 if i % 2 == 0 else 1.0
 		var a: float = rng.randf_range(-1.1, 1.1)
 		var r: float = rng.randf_range(1.9, DOME_R - 0.55)
 		var p := Vector3(side * cos(a) * r, 0.15, sin(a) * r)
 		var sapling: bool = i % 11 == 0
 		var h: float = rng.randf_range(0.5, 0.9) if sapling else rng.randf_range(0.02, 0.12)
-		var cr: float = rng.randf_range(0.2, 0.3) if sapling else rng.randf_range(0.22, 0.48)
+		var cr: float = rng.randf_range(0.2, 0.3) if sapling else rng.randf_range(0.16, 0.34)
 		if sapling:
 			trunks.append(Transform3D(Basis().scaled(Vector3(1, h, 1)), p + Vector3(0, h * 0.5, 0)))
-		var squash: float = rng.randf_range(0.9, 1.3) if sapling else rng.randf_range(0.45, 0.75)
+		var squash: float = rng.randf_range(0.9, 1.3) if sapling else rng.randf_range(0.35, 0.55)
 		crowns.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(cr * rng.randf_range(0.8, 1.3), cr * squash, cr)), p + Vector3(0, h + cr * squash * 0.55, 0)))
 	_add(ProcMesh.cyl(1.7, 1.7, 0.03, 32), _paint(Color(0.3, 0.32, 0.35), 0.6, 0.3), Vector3(0, 0.19, 0), Vector3.ZERO, Vector3.ONE, holder)
 	for spec: Array in [[ProcMesh.cyl(0.035, 0.05, 1.0, 5), bark, trunks], [ProcMesh.sphere(1.0, 8, 5), leaf, crowns]]:
@@ -350,9 +365,9 @@ func _build_dome() -> void:
 		holder.add_child(mmi)
 	# The pedestal in the clearing and its little green lamp (where Lumi stands).
 	_add(ProcMesh.cyl(0.3, 0.38, 0.7, 12), _paint(PEARL, 0.4, 0.1), Vector3(0, 0.5, 0), Vector3.ZERO, Vector3.ONE, holder)
-	_add(ProcMesh.sphere(0.16, 8, 4), Mats.lamp(Color(0.5, 1.0, 0.55), 3.0), Vector3(0, 0.95, 0), Vector3.ZERO, Vector3(1.6, 0.5, 1.1), holder)
+	_add(ProcMesh.sphere(0.16, 8, 4), Mats.lamp(Color(1.0, 0.9, 0.72), 1.6), Vector3(0, 0.95, 0), Vector3.ZERO, Vector3(1.6, 0.5, 1.1), holder)
 	_vault_light = OmniLight3D.new()
-	_vault_light.light_color = Color(0.55, 1.0, 0.7)
+	_vault_light.light_color = VAULT_LAMP  # [g9film] warm grow light: green is the plants' own
 	_vault_light.light_energy = 1.6
 	_vault_light.omni_range = 9.0
 	_vault_light.position = DOME_AT + Vector3(0, 1.8, 0)
@@ -366,8 +381,8 @@ func _build_ring() -> void:
 	_ring.position = Vector3(0, 0, RING_Z)
 	add_child(_ring)
 	_ring_mat = hull_material()
-	_ring_mat.set_shader_parameter("plate", Vector2(2.4, 1.1))
-	_ring_mat.set_shader_parameter("window_cell", Vector2(0.7, 0.44))
+	_ring_mat.set_shader_parameter("window_cell", Vector2(0.5, 0.75))
+	_ring_mat.set_shader_parameter("plate", Vector2(3.2, 1.4))
 	var tube := MeshInstance3D.new()
 	tube.mesh = ring_mesh(RING_R, 1.25, 1.6)
 	tube.material_override = _ring_mat
@@ -385,7 +400,7 @@ func _build_ring() -> void:
 	# The hub collar the spokes stand on (round the hull, so it carries the sideways stretch).
 	_add(ProcMesh.torus(hub_r - 0.1, hub_r + 0.5, 48, 8), dark, Vector3(0, 0, RING_Z), Vector3(PI * 0.5, 0, 0), Vector3(HULL_SX, 1.8, 1))
 	for s: float in [-1.0, 1.0]:
-		var line := _add(ProcMesh.torus(RING_R + 1.2, RING_R + 1.3, 96, 4), _glow, Vector3(0, 0, s * 0.55), Vector3(PI * 0.5, 0, 0), Vector3.ONE, _ring)
+		var line := _add(ProcMesh.torus(RING_R + 1.2, RING_R + 1.26, 96, 4), _seam, Vector3(0, 0, s * 0.55), Vector3(PI * 0.5, 0, 0), Vector3.ONE, _ring)
 		line.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
@@ -402,9 +417,8 @@ func _build_engines() -> void:
 	_plume.disable_fog = true
 	var nozzles: Array = [[Vector3(0, 0, 21.4), 1.9]]
 	var pearl := Color(PEARL, 0.0)
-	var tang := Color(TANGERINE, 0.0)
 	var graph := Color(GRAPHITE, 0.0)
-	var nac_rows: Array = [[-3.4, 0.0, tang], [-3.1, 0.75, tang], [-2.5, 1.02, pearl], [-2.0, 1.1, pearl], [1.2, 1.1, graph], [2.4, 0.95, graph], [2.4, 0.0, graph]]
+	var nac_rows: Array = [[-3.4, 0.0, graph], [-3.1, 0.75, pearl], [-2.5, 1.02, pearl], [-2.0, 1.1, pearl], [1.2, 1.1, graph], [2.4, 0.95, graph], [2.4, 0.0, graph]]
 	var nac_mesh: ArrayMesh = lathe(nac_rows, 16, 1.0, 7.0)
 	var nac_mat: ShaderMaterial = hull_material()
 	nac_mat.set_shader_parameter("plate", Vector2(1.75, 1.6))
@@ -434,7 +448,7 @@ func _build_engines() -> void:
 		var m := _add(q, _plume, p + Vector3(0, 0, r * 1.15), Vector3(0, PI, 0))
 		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_engine_light = OmniLight3D.new()
-	_engine_light.light_color = Color(0.55, 0.9, 1.0)
+	_engine_light.light_color = Color(1.0, 0.78, 0.55)
 	_engine_light.light_energy = 2.0
 	_engine_light.omni_range = 14.0
 	_engine_light.position = Vector3(0, 0, 24.5)
@@ -459,12 +473,13 @@ func _build_keel() -> void:
 func _build_fittings() -> void:
 	var dark := _paint(GRAPHITE, 0.4, 0.5)
 	var plate := _paint(PLATE, 0.45, 0.35)
-	var pane := Mats.lamp(Color(0.25, 0.75, 0.85), 1.4)  # the Seedglider canopy's teal
+	var pane := Mats.lamp(Color(1.0, 0.8, 0.56), 0.35)  # [g9film] dim warm bridge glass (teal read as Lumi's cyan)
+	pane.albedo_color = Color(0.05, 0.05, 0.06)
 	# Bridge: a dark visor band over the nose with a row of lit teal panes in it.
 	var vis_rows: Array = []
 	for z: float in [-20.9, -20.3, -19.6, -19.0]:
 		vis_rows.append([z, radius_at(z) + 0.06, Color(0.03, 0.05, 0.07)])
-	var visor_m := _paint(Color(0.03, 0.05, 0.07), 0.12, 0.6)
+	var visor_m := _paint(Color(0.1, 0.105, 0.11), 0.18, 0.6)
 	var visor := MeshInstance3D.new()
 	visor.name = "Visor"
 	visor.mesh = lathe(vis_rows, 18, HULL_SX, 10.0, deg_to_rad(-62.0), deg_to_rad(62.0))
@@ -474,7 +489,7 @@ func _build_fittings() -> void:
 		var a: float = deg_to_rad(-55.0 + 11.0 * i)
 		var z: float = -19.95
 		var n: Vector3 = (skin_normal(z, a) + Vector3(0, 0, -0.42)).normalized()
-		var glass := _add(ProcMesh.box(Vector3(0.52, 0.34, 0.04)), pane, skin(z, a, 0.09))
+		var glass := _add(ProcMesh.box(Vector3(0.4, 0.14, 0.04)), pane, skin(z, a, 0.09))
 		glass.basis = Basis.looking_at(-n, Vector3.UP)
 		glass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	# A dorsal spine from the dome back to the ring's hub, and a fairing in front of the dome.
@@ -547,7 +562,7 @@ func _build_running_lights() -> void:
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.use_colors = true
-	mm.mesh = ProcMesh.sphere(0.1, 6, 3)
+	mm.mesh = ProcMesh.sphere(0.07, 6, 3)
 	mm.instance_count = xs.size()
 	for i: int in xs.size():
 		mm.set_instance_transform(i, Transform3D(Basis(), xs[i]))
@@ -556,7 +571,7 @@ func _build_running_lights() -> void:
 	_lights = MultiMeshInstance3D.new()
 	_lights.name = "RunningLights"
 	_lights.multimesh = mm
-	var m := Mats.lamp(Color(0.75, 0.95, 1.0), 3.0)
+	var m := Mats.lamp(Color(1.0, 0.86, 0.68), 1.4)  # [g9film] warm and quiet (they were cyan-white)
 	m.vertex_color_use_as_albedo = true
 	_lights.material_override = m
 	_lights.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -620,13 +635,14 @@ func _process(delta: float) -> void:
 	var pw: float = clampf(power, 0.0, 1.0)
 	_ring.rotation.z += delta * ring_speed * 0.35
 	_glow.emission = LAMP.lerp(ALARM, a * (0.55 + 0.45 * pulse))
-	_glow.emission_energy_multiplier = (2.4 + a * pulse * 3.0 + 0.4 * sin(_t * ring_speed * 20.0)) * lerpf(0.35, 1.0, pw)
+	_glow.emission_energy_multiplier = (0.9 + a * pulse * 2.0) * lerpf(0.35, 1.0, pw)
+	_seam.emission_energy_multiplier = a * (0.25 + 0.75 * pulse)
 	_engine.emission_energy_multiplier = maxf(0.0, 6.0 * th + (sin(_t * 23.0) * 0.3 if th > 0.02 else 0.0))
 	_plume.albedo_color.a = maxf(0.0, 0.35 * minf(th, 1.5) + (sin(_t * 31.0) * 0.02 if th > 0.02 else 0.0))
 	_engine_light.light_energy = 2.0 * th
 	var br: float = clampf(breach, 0.0, 1.0)
 	_vault.emission_energy_multiplier = (0.18 + sin(_t * 1.3) * 0.04) * (1.0 - 0.6 * br)
-	_vault_light.light_color = Color(0.55, 1.0, 0.7).lerp(ALARM, a * pulse)
+	_vault_light.light_color = VAULT_LAMP.lerp(ALARM, a * pulse * 0.6)
 	_vault_light.light_energy = 1.6 * (1.0 - 0.55 * br * (0.6 + 0.4 * pulse))
 	_nav.emission_energy_multiplier = 6.0 if fmod(_t, 1.6) < 0.12 else 1.0
 	for m: ShaderMaterial in [_hull_mat, _ring_mat]:

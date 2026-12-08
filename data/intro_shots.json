@@ -7,9 +7,9 @@
   "shots": [
     {
       "id": "planet", "set": "space", "dur": 7.4, "fade_in": 2.6, "fade_out": 0.4,
-      "cam": {"from": [-20, 36, 215], "to": [-16, 32, 200], "look_from": [-26, 10, 0], "look_to": [-22, 9, 0], "fov": [30, 30], "ease": "out", "hand": 0.0},
+      "cam": {"from": [40, 50, 330], "to": [30, 45, 316], "look_from": [8, -22, 0], "look_to": [12, -22, 0], "fov": [30, 30], "ease": "inout", "hand": 0.0},
       "cues": [[2.3, "title_in"], [5.9, "title_out"]],
-      "p": {"ark_from": [-78, 0, 0], "ark_speed": 2.4, "planet_scale": 1.6, "planet_top": [0, -70, -90]}
+      "p": {"ark_from": [-66, -30, 0], "ark_speed": 1.6, "planet_scale": 3.0, "planet_top": [660, -349, -2462], "sun": [0.55, -0.45, 0.62], "fill": 2.4, "fill_dir": [-0.5, 0.35, -0.8], "motes": 0}
     },
     {
       "id": "window", "set": "vault", "dur": 6.5, "fade_in": 0.5,
@@ -22,7 +22,7 @@
       "cam": {"anchor": "ark", "look_anchor": "ark", "from": [40, 8, 30], "to": [24, 7, 22], "look_from": [0, 2, 0], "look_to": [-3, 3, 0], "fov": [36, 32], "ease": "inout", "hand": 0.05},
       "lines": [[0.6, "wait"]],
       "sfx": [[0.2, "whoosh", 0.32, -14]],
-      "p": {"ark_from": [-20, 0, 0], "ark_speed": 2.6}
+      "p": {"ark_from": [-20, 0, 0], "ark_speed": 2.6, "sun": [0.55, -0.6, -0.58], "motes": 0}
     },
     {
       "id": "tend", "set": "vault", "dur": 8.2,
@@ -40,13 +40,13 @@
       "cam": {"from": [26, -10, 46], "to": [16, -13, 36], "look_from": [-5, 0, 0], "look_to": [-1, -2, 0], "fov": [46, 42], "ease": "inout", "hand": 0.25},
       "sfx": [[0.4, "whoosh", 0.6, -6]],
       "cues": [[0.15, "barrage"], [2.9, "engine_meteor"], [3.6, "engine_hit"], [-0.6, "hit_meteor"]],
-      "p": {"ark_from": [-14, 0, 0], "ark_speed": 1.6, "barrage": 14, "barrage_gap": 0.3, "fx_size": 1.6}
+      "p": {"ark_from": [-14, 0, 0], "ark_speed": 1.6, "barrage": 14, "barrage_gap": 0.3, "fx_size": 1.6, "motes": 1, "sun": [0.35, -0.5, -0.8]}
     },
     {
       "id": "hit", "set": "space", "dur": 2.9,
       "cam": {"anchor": "ark", "look_anchor": "ark", "from": [10, 13, 17], "to": [8.5, 11.5, 14.5], "look_from": [4.5, 6.2, 0], "look_to": [4.5, 6.0, 0], "fov": [42, 40], "ease": "out", "hand": 0.3},
       "cues": [[0.5, "dome_hit"]],
-      "p": {"ark_speed": 1.6}
+      "p": {"ark_speed": 1.6, "motes": 1}
     },
     {
       "id": "breach", "set": "vault", "dur": 5.6,
@@ -64,18 +64,18 @@
     },
     {
       "id": "release", "set": "space", "dur": 5.8,
-      "cam": {"look_anchor": "pod", "from": [-5, -20, 11], "to": [-7, -21, 12], "look_from": [0, 0.8, 0], "look_to": [0, 0.5, 0], "fov": [50, 54], "ease": "inout", "hand": 0.3, "look_lag": 0.22},
+      "cam": {"look_anchor": "pod", "from": [1, -4, 24], "to": [0, -6, 23], "look_from": [0, 0.8, 0], "look_to": [0, 0.5, 0], "fov": [50, 54], "ease": "inout", "hand": 0.3, "look_lag": 0.22},
       "lines": [[0.9, "engines"]],
       "sfx": [[2.4, "groan", 0.6, -9]],
       "cues": [[0.2, "let_go"]],
-      "p": {"ark_speed": 1.6, "planet_scale": 3.0, "planet_top": [0, -170, -120]}
+      "p": {"ark_speed": 1.6, "planet_scale": 3.0, "planet_top": [0, -90, -400], "sun": [0.55, -0.2, -0.8], "fill": 2.0, "motes": 0}
     },
     {
       "id": "apart", "set": "space", "dur": 5.0, "fade_out": 0.6,
       "cam": {"anchor": "pod", "look_anchor": "ark", "from": [-2.8, -2.4, 5.4], "to": [-4.4, -2.4, 5.4], "look_from": [4.8, 0.2, -7.5], "look_to": [35.0, 15.8, -35.2], "fov": [48, 44], "ease": "inout", "hand": 0.25},
       "lines": [[0.5, "find"]],
       "sfx": [[0.6, "groan", 0.5, -12]],
-      "p": {"planet_scale": 3.0, "planet_top": [0, -420, -60], "ark_speed": 1.2, "lead": 3.5, "fall_back": [3.0, 0.5], "fall_down": [1.0, 0.45], "fall_side": 0.8, "pod_yaw": 2.6, "fx_size": 1.6, "smoke_drift": 0.8, "smoke_life": 1.8, "fill": 3.2}
+      "p": {"planet_scale": 3.0, "planet_top": [0, -420, -60], "ark_speed": 1.2, "lead": 3.5, "fall_back": [3.0, 0.5], "fall_down": [1.0, 0.45], "fall_side": 0.8, "pod_yaw": 2.6, "fx_size": 1.6, "smoke_drift": 0.8, "smoke_life": 1.8, "fill": 3.2, "sun": [0.45, 0.35, -0.82], "motes": 0}
     },
     {
       "id": "reentry", "set": "space", "dur": 4.5, "fade_out": 0.7, "fade_col": [1.0, 0.9, 0.78],

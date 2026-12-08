@@ -77,7 +77,7 @@ func _ready() -> void:
 	var sky := Sky.new()
 	var pano := PanoramaSkyMaterial.new()
 	pano.panorama = _stars()
-	pano.energy_multiplier = 2.3  # [v9intro] was 1.4: the stars barely showed
+	pano.energy_multiplier = 1.0  # [g9film] the stars are drawn with their own range now (_stars)
 	sky.sky_material = pano
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
@@ -137,10 +137,12 @@ func show_set(id: String) -> void:
 		fill.visible = id == "space"
 	match id:
 		"space":
+			# [g9film] One strong key (the sun) and a dim warm fill (the planet's bounce, see `fill`);
+			# almost no ambient, so the shadow side of the ark and the planet's night side stay dark.
 			env.background_energy_multiplier = 1.0
-			env.ambient_light_energy = 0.35
-			env.adjustment_saturation = 1.1
-			sun.light_energy = 2.2
+			env.ambient_light_energy = 0.14
+			env.adjustment_saturation = 1.0
+			sun.light_energy = 2.7
 			sun.light_color = Color(1.0, 0.95, 0.88)
 		"vault":
 			env.background_energy_multiplier = 1.0  # [v11film] the stars and the planet through the glass
@@ -153,6 +155,30 @@ func show_set(id: String) -> void:
 			sun.light_energy = 2.0
 			sun.light_color = Color(1.0, 0.86, 0.66)
 			sun.rotation_degrees = Vector3(-38, 30, 0)
+
+
+## [g9film] The sun's light travels along `dir` (world space); the planet's air glows on the side
+## it lights. Each space shot can set its own (a film cheats its key light per shot).
+const SUN_DIR := Vector3(-0.72, -0.41, -0.56)
+var _atmo_mat: ShaderMaterial
+
+
+func set_sun(dir: Vector3) -> void:
+	var d: Vector3 = dir.normalized()
+	var up: Vector3 = Vector3.UP if absf(d.y) < 0.95 else Vector3.RIGHT
+	sun.global_basis = Basis.looking_at(d, up)
+	if _atmo_mat:
+		_atmo_mat.set_shader_parameter("sun_dir", -d)
+
+
+## [g9film] The fill (the planet's warm bounce) travels along `dir`; Vector3.ZERO puts it back
+## under the ark, shining up.
+func set_fill(dir: Vector3) -> void:
+	if dir.length() < 0.01:
+		fill.rotation_degrees = Vector3(62, -150, 0)
+		return
+	var d: Vector3 = dir.normalized()
+	fill.global_basis = Basis.looking_at(d, Vector3.UP if absf(d.y) < 0.95 else Vector3.RIGHT)
 
 
 func _build_space() -> void:
@@ -168,7 +194,7 @@ func _build_space() -> void:
 	fill = DirectionalLight3D.new()  # [v9intro] planet bounce, from below
 	fill.rotation_degrees = Vector3(62, -150, 0)
 	fill.light_color = Color(0.85, 0.66, 0.5)
-	fill.light_energy = 0.55
+	fill.light_energy = 0.3
 	fill.shadow_enabled = false
 	vp.add_child(fill)
 	_build_motes(root)
@@ -184,6 +210,8 @@ func _build_space() -> void:
 	planet.material_override = _planet_mat
 	planet.position = Vector3(0, -PLANET_R - 60.0, -120.0)
 	planet.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	planet.layers = 4  # [g9film] the planet's own bounce (`fill`) does not light the planet
+	fill.light_cull_mask = 1
 	root.add_child(planet)
 	atmo = MeshInstance3D.new()
 	var am := SphereMesh.new()
@@ -195,7 +223,10 @@ func _build_space() -> void:
 	var amat := ShaderMaterial.new()
 	amat.shader = preload("res://art/shaders/space_atmosphere.gdshader")
 	amat.set_shader_parameter("shell", ATMO_K)
+	amat.set_shader_parameter("strength", 0.6)  # [g9film] a thin dusty rim (it was a thick orange halo)
+	amat.set_shader_parameter("tint", Color(0.95, 0.8, 0.64))
 	amat.set_shader_parameter("sun_dir", sun.global_basis.z)
+	_atmo_mat = amat
 	atmo.material_override = amat
 	atmo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	planet.add_child(atmo)
@@ -239,6 +270,7 @@ var _vault_leaves: CPUParticles3D
 var _vault_mist: CPUParticles3D
 var _vault_drawers: Array[StandardMaterial3D] = []
 var _grow_light: OmniLight3D
+const GROW := Color(1.0, 0.9, 0.76)
 var _grow_pendant: Node3D
 
 
@@ -257,9 +289,6 @@ func _build_vault() -> void:
 	var soil := StandardMaterial3D.new()
 	soil.albedo_color = Color(0.16, 0.11, 0.075)
 	soil.roughness = 1.0
-	var orange := StandardMaterial3D.new()
-	orange.albedo_color = CradleShip.TANGERINE
-	orange.roughness = 0.4
 	# Floor: a deck of plates, a lit ring round the middle, a walkway to the pod bay and the glass.
 	var deck := StandardMaterial3D.new()
 	deck.albedo_color = Color(0.3, 0.32, 0.35)
@@ -289,55 +318,43 @@ func _build_vault() -> void:
 	wall.cap_bottom = false
 	wall.flip_faces = true
 	_mesh(root, wall, white, Vector3(0, 0.5, 0))
-	var cap := _mesh(root, ProcMesh.torus(VAULT_R - 0.08, VAULT_R + 0.12, 64, 6), orange, Vector3(0, 1.0, 0))
+	var cap := _mesh(root, ProcMesh.torus(VAULT_R - 0.08, VAULT_R + 0.12, 64, 6), white, Vector3(0, 1.0, 0))  # [g9film] no orange inside
 	cap.scale = Vector3(1, 0.6, 1)
-	# [g8film] The seed drawers: three even rows of drawer fronts all the way round (seams between
-	# them, a pull bar and one small status light each, all the same warm white: every drawer is
-	# alive). It was a scatter of lit dashes in three colours, which read as decoration.
+	# [g9film] The low wall is a plain planter wall: warm-white panels between the dome's ribs, a
+	# shadow line under the cap with a soft warm light strip in it, and a dark kick plate at the
+	# floor. (It was three rows of drawer fronts with pull bars and status lights all the way round,
+	# which read as filing cabinets.)
 	var seam := StandardMaterial3D.new()
 	seam.albedo_color = Color(0.3, 0.31, 0.32)
 	seam.roughness = 0.6
-	for y: float in [0.14, 0.38, 0.62, 0.86]:
-		var line := _mesh(root, ProcMesh.torus(VAULT_R - 0.012, VAULT_R + 0.03, 96, 4), seam, Vector3(0, y, 0))
-		line.scale = Vector3(1, 0.25, 1)
-		line.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var bar_xf: Array = []
+	var kick := _mesh(root, ProcMesh.torus(VAULT_R - 0.04, VAULT_R + 0.03, 96, 4), seam, Vector3(0, 0.06, 0))
+	kick.scale = Vector3(1, 1.2, 1)
+	kick.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var strip_m: StandardMaterial3D = Mats.lamp(Color(1.0, 0.84, 0.62), 0.6)  # warm: no green lamps on machines (docs/ART_DIRECTION.md)
+	strip_m.albedo_color = Color(0.9, 0.85, 0.78)
+	_vault_drawers.append(strip_m)
+	var strip := _mesh(root, ProcMesh.torus(VAULT_R - 0.035, VAULT_R + 0.0, 96, 4), strip_m, Vector3(0, 0.86, 0))
+	strip.scale = Vector3(1, 0.5, 1)
+	strip.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var post_xf: Array = []
-	var lamp_xf: Array = []
-	var n_col: int = 60
-	for col: int in n_col:
-		var a: float = TAU * col / n_col
+	for col: int in 16:
+		var a: float = TAU * (col + 0.5) / 16.0
 		if absf(wrapf(a - PI * 0.5, -PI, PI)) < 0.34:
 			continue  # the pod bay
-		var face := Basis(Vector3.UP, -a + PI * 0.5)
-		var out := Vector3(cos(a), 0, sin(a))
-		var edge_a: float = a + TAU * 0.5 / n_col
-		post_xf.append(Transform3D(Basis(Vector3.UP, -edge_a + PI * 0.5), Vector3(cos(edge_a), 0, sin(edge_a)) * (VAULT_R + 0.02) + Vector3(0, 0.5, 0)))
-		for row: int in 3:
-			var y: float = 0.26 + row * 0.24
-			bar_xf.append(Transform3D(face, out * (VAULT_R - 0.01) + Vector3(0, y - 0.03, 0)))
-			lamp_xf.append(Transform3D(face, out * (VAULT_R + 0.0) + Vector3(0, y + 0.06, 0) + face.x * 0.17))
-	var bar_m := StandardMaterial3D.new()
-	bar_m.albedo_color = Color(0.62, 0.63, 0.64)
-	bar_m.metallic = 0.6
-	bar_m.roughness = 0.35
-	var lamp_m: StandardMaterial3D = Mats.lamp(Color(1.0, 0.79, 0.54), 0.6)  # warm: no green lamps on machines (docs/ART_DIRECTION.md)
-	_vault_drawers.append(lamp_m)
-	for part: Array in [[Vector3(0.16, 0.018, 0.03), bar_xf, bar_m], [Vector3(0.012, 0.72, 0.03), post_xf, seam], [Vector3(0.03, 0.012, 0.02), lamp_xf, lamp_m]]:
-		var bm := BoxMesh.new()
-		bm.size = part[0]
-		var mm := MultiMesh.new()
-		mm.transform_format = MultiMesh.TRANSFORM_3D
-		mm.mesh = bm
-		var xs: Array = part[1]
-		mm.instance_count = xs.size()
-		for i: int in xs.size():
-			mm.set_instance_transform(i, xs[i])
-		var mmi := MultiMeshInstance3D.new()
-		mmi.multimesh = mm
-		mmi.material_override = part[2]
-		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		root.add_child(mmi)
+		post_xf.append(Transform3D(Basis(Vector3.UP, -a + PI * 0.5), Vector3(cos(a), 0, sin(a)) * (VAULT_R - 0.02) + Vector3(0, 0.5, 0)))
+	var bm := BoxMesh.new()
+	bm.size = Vector3(0.07, 1.0, 0.05)
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = bm
+	mm.instance_count = post_xf.size()
+	for i: int in post_xf.size():
+		mm.set_instance_transform(i, post_xf[i])
+	var mmi := MultiMeshInstance3D.new()
+	mmi.multimesh = mm
+	mmi.material_override = seam
+	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(mmi)
 	# The glass dome (the ark's own dome shader, seen from inside) and the world outside it.
 	_vault_dome = CradleShip.dome_material()
 	_vault_dome.set_shader_parameter("ribs_round", 16.0)
@@ -371,7 +388,7 @@ func _build_vault() -> void:
 	# The planter table in the middle, the tray on it, the grow lamp over it.
 	_mesh(root, ProcMesh.cyl(0.36, 0.5, 0.74, 24), white, Vector3(0, 0.37, 0))
 	_mesh(root, ProcMesh.cyl(0.52, 0.52, 0.07, 24), white, Vector3(0, 0.775, 0))
-	var lip := _mesh(root, ProcMesh.torus(0.5, 0.535, 32, 6), orange, Vector3(0, 0.79, 0))
+	var lip := _mesh(root, ProcMesh.torus(0.5, 0.535, 32, 6), dark, Vector3(0, 0.79, 0))  # [g9film] graphite, not a second orange
 	lip.scale = Vector3(1, 0.5, 1)
 	tray = build_tray()
 	tray.position = Vector3(0, 0.84, 0)
@@ -391,7 +408,7 @@ func _build_vault() -> void:
 	cable.roughness = 0.6
 	_mesh(_grow_pendant, ProcMesh.cyl(0.006, 0.006, 3.36, 5), cable, Vector3(0, -1.68, 0))
 	_mesh(_grow_pendant, ProcMesh.cyl(0.07, 0.2, 0.12, 16), white, Vector3(0, -3.43, 0))
-	var bulb_m: StandardMaterial3D = Mats.lamp(Color(0.75, 1.0, 0.7), 1.3)
+	var bulb_m: StandardMaterial3D = Mats.lamp(Color(1.0, 0.92, 0.78), 1.3)  # [g9film] warm white (green is the plants' own)
 	_vault_lamp_mats.append(bulb_m)
 	_mesh(_grow_pendant, ProcMesh.cyl(0.16, 0.16, 0.02, 16), bulb_m, Vector3(0, -3.5, 0))
 	if AssetLib.has_model("watering_can_metal_01"):
@@ -422,7 +439,7 @@ func _build_vault() -> void:
 	root.add_child(vault_pod)
 	EscapePod.set_open(vault_pod, true)
 	var bay_lamp := OmniLight3D.new()
-	bay_lamp.light_color = Color(1.0, 0.7, 0.4)
+	bay_lamp.light_color = Color(1.0, 0.84, 0.66)  # [g9film] warm white: orange on the white pod read pink
 	bay_lamp.light_energy = 0.9
 	bay_lamp.omni_range = 3.0
 	bay_lamp.position = Vector3(0, 2.5, 3.2)
@@ -431,8 +448,8 @@ func _build_vault() -> void:
 	# Lights: the grow lamp's green over the tray, two warm garden lamps, a warm fill from the
 	# planet's side, and a soft cool key with shadows.
 	_grow_light = OmniLight3D.new()
-	_grow_light.light_color = Color(0.6, 1.0, 0.62)
-	_grow_light.light_energy = 1.9
+	_grow_light.light_color = GROW
+	_grow_light.light_energy = 1.4
 	_grow_light.omni_range = 3.6
 	_grow_light.position = Vector3(0, 1.55, 0)
 	root.add_child(_grow_light)
@@ -466,7 +483,7 @@ func _build_vault() -> void:
 	root.add_child(key)
 	_vault_lamps.append(key)
 	alarm_light = SpotLight3D.new()
-	alarm_light.light_color = Color(1.0, 0.36, 0.16)  # [g8film] emergency amber, not the hull's alarm red
+	alarm_light.light_color = Color(1.0, 0.3, 0.06)  # [g8film] emergency amber, not the hull's alarm red
 	alarm_light.light_energy = 0.0
 	alarm_light.spot_range = 9.0
 	alarm_light.spot_angle = 52.0
@@ -506,9 +523,9 @@ func _build_beds(root: Node3D, soil: StandardMaterial3D, white: StandardMaterial
 			mound.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if meshes.is_empty():
 			continue
-		for i: int in 17:
-			var a: float = lerpf(-1.08, 1.08, (i + rng.randf_range(-0.3, 0.3)) / 16.0)
-			var r: float = rng.randf_range(2.55, 4.5)
+		for i: int in 30:  # [g9film] full beds (17 a side left bare soil between the plants)
+			var a: float = lerpf(-1.08, 1.08, (i + rng.randf_range(-0.4, 0.4)) / 29.0)
+			var r: float = rng.randf_range(2.5, 4.6)
 			var m: Array = meshes[rng.randi() % meshes.size()]
 			var aabb: AABB = m[2]
 			var want: float = rng.randf_range(0.5, 1.0) * float(m[1]) * (0.75 + 0.5 * (r - 2.5) / 2.0)
@@ -658,7 +675,7 @@ func _update_vault(_delta: float) -> void:
 		m.emission_energy_multiplier = 1.3 * fl
 	for m: StandardMaterial3D in _vault_drawers:
 		m.emission_energy_multiplier = 0.7 * fl
-	_grow_light.light_energy = 1.9 * lerpf(0.5, 1.0, pw)
+	_grow_light.light_energy = 1.4 * lerpf(0.5, 1.0, pw)
 	var swing: float = 0.02 * sin(_t * 0.8) + w * (0.32 + 0.1 * sin(_t * 6.0))
 	_grow_pendant.basis = Basis(axis, swing)  # its foot goes the way the air goes
 
@@ -696,22 +713,23 @@ static func build_tray() -> Node3D:
 	var t := Node3D.new()
 	t.name = "SeedTray"
 	var white := StandardMaterial3D.new()
-	white.albedo_color = Color(0.9, 0.9, 0.88)
-	white.roughness = 0.3
+	white.albedo_color = Color(0.36, 0.35, 0.33)  # [g9film] a graphite planter (a white box read as a tray of green)
+	white.roughness = 0.55
 	var soil := StandardMaterial3D.new()
-	soil.albedo_color = Color(0.17, 0.11, 0.07)
+	soil.albedo_color = Color(0.12, 0.08, 0.055)
 	soil.roughness = 1.0
 	# Leaves: a living green that glows a little (brighter when Lumi hums to them); stems pale.
-	var leaf := Mats.lamp(Color(0.2, 0.58, 0.18), 0.75)
-	leaf.albedo_color = Color(0.26, 0.56, 0.16)
+	# [g9film] Moss-green, not lime (docs/ART_DIRECTION.md); the glow is soft.
+	var leaf := Mats.lamp(Color(0.24, 0.42, 0.14), 0.75)
+	leaf.albedo_color = Color(0.3, 0.46, 0.16)
 	leaf.roughness = 0.55
 	leaf.cull_mode = BaseMaterial3D.CULL_DISABLED
 	t.set_meta("leaf", leaf)
 	var stem_m := StandardMaterial3D.new()
-	stem_m.albedo_color = Color(0.52, 0.7, 0.36)
+	stem_m.albedo_color = Color(0.5, 0.58, 0.34)
 	stem_m.roughness = 0.6
 	stem_m.emission_enabled = true
-	stem_m.emission = Color(0.3, 0.55, 0.25)
+	stem_m.emission = Color(0.28, 0.4, 0.2)
 	stem_m.emission_energy_multiplier = 0.25
 	var body := MeshInstance3D.new()
 	body.mesh = ProcMesh.rounded_box(Vector3(0.62, 0.1, 0.42), 0.03, 2)
@@ -842,23 +860,34 @@ func _mesh(parent: Node3D, mesh: Mesh, mat: Material, pos: Vector3) -> MeshInsta
 	return mi
 
 
+## [g9film] Deep space, not a dotted pattern: most stars are at the edge of seeing, a few are
+## bright, and they thicken a little along a faint band. (It was nine thousand dots of much the
+## same brightness at 2.3 times the energy, which read as a printed pattern behind everything.)
 static func _stars() -> ImageTexture:
 	var w: int = 4096
 	var h: int = 2048
 	var img := Image.create(w, h, false, Image.FORMAT_RGB8)
-	img.fill(Color(0.003, 0.004, 0.01))
+	img.fill(Color(0.002, 0.0025, 0.005))
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 21
-	# A faint milky band.
-	for i: int in 30000:
+	# A faint band where the stars crowd.
+	for i: int in 40000:
 		var x: int = rng.randi() % w
-		var y: int = clampi(int(h * 0.42 + sin(float(x) / w * TAU) * h * 0.12 + rng.randfn(0.0, h * 0.05)), 0, h - 1)
-		img.set_pixel(x, y, img.get_pixel(x, y) + Color(0.012, 0.012, 0.02))
-	for i: int in 9000:
-		var b: float = pow(rng.randf(), 6.0)
+		var y: int = clampi(int(h * 0.42 + sin(float(x) / w * TAU) * h * 0.12 + rng.randfn(0.0, h * 0.06)), 0, h - 1)
+		img.set_pixel(x, y, img.get_pixel(x, y) + Color(0.004, 0.004, 0.0055))
+	for i: int in 6500:
+		var x: int = rng.randi() % w
+		var y: int = rng.randi() % h
+		if rng.randf() < 0.35:  # some of them along the band
+			y = clampi(int(h * 0.42 + sin(float(x) / w * TAU) * h * 0.12 + rng.randfn(0.0, h * 0.05)), 0, h - 1)
+		var b: float = 0.02 + pow(rng.randf(), 9.0) * 0.9
 		var tint: float = rng.randf()
-		var c := Color(0.75 + tint * 0.25, 0.8 + b * 0.2, 1.0 - tint * 0.2) * (0.12 + b * 1.6)
-		img.set_pixel(rng.randi() % w, rng.randi() % h, c)
+		var c := Color(0.85 + tint * 0.15, 0.86 + tint * 0.08, 1.0 - tint * 0.12) * b
+		img.set_pixel(x, y, img.get_pixel(x, y) + c)
+		if b > 0.45:  # the few bright ones get a soft edge
+			for o: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+				var q := Vector2i(posmod(x + o.x, w), clampi(y + o.y, 0, h - 1))
+				img.set_pixelv(q, img.get_pixelv(q) + c * 0.18)
 	return ImageTexture.create_from_image(img)
 
 
@@ -930,41 +959,34 @@ static func trail_mat(hot: Color, cool: Color, strength: float = 1.0, head_at_to
 	return m
 
 
-## A meteor streaking from a to b over dur seconds: a dark rock in a soft white-hot glow, with a
-## long tapering tail of fire behind it.
+## A meteor streaking from a to b over dur seconds.
+## [g9film] A thin bright streak: a small white-hot head and a long, thin tail that cools to a warm
+## orange and fades out (it was an orange ball on an orange stick: a dark rock in a big glow and a
+## tail as thick as the glow).
 func meteor(a: Vector3, b: Vector3, dur: float, size_: float = 1.0) -> void:
 	var n := Node3D.new()
 	(_sets[_set] if _sets.has(_set) else _sets["space"]).add_child(n)  # [v11film] also past the vault's glass
-	var rock := MeshInstance3D.new()
-	rock.mesh = ProcMesh.sphere(0.5 * size_, 7, 4)
-	var rm := StandardMaterial3D.new()
-	rm.albedo_color = Color(0.16, 0.13, 0.12)
-	rm.emission_enabled = true
-	rm.emission = Color(1.0, 0.45, 0.15)
-	rm.emission_energy_multiplier = 0.6
-	rock.material_override = rm
-	rock.scale = Vector3(1.0, 0.8, 1.25)
-	rock.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	n.add_child(rock)
 	var head := MeshInstance3D.new()
-	head.mesh = ProcMesh.sphere(1.0, 16, 10)
-	head.material_override = glow_mat(Color(1.0, 0.8, 0.55), 2.6, 1.5)
-	head.scale = Vector3.ONE * 1.7 * size_
+	head.mesh = ProcMesh.sphere(1.0, 12, 8)
+	head.material_override = glow_mat(Color(1.0, 0.94, 0.84), 3.0, 2.2)
+	head.scale = Vector3.ONE * 0.26 * size_
 	head.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	n.add_child(head)
 	var tail := MeshInstance3D.new()
 	var tm := CylinderMesh.new()
-	tm.top_radius = 0.03
-	tm.bottom_radius = 0.6 * size_
-	tm.height = 30.0 * size_
-	tm.radial_segments = 12
-	tm.rings = 6
+	tm.top_radius = 0.012 * size_
+	tm.bottom_radius = 0.15 * size_
+	tm.height = 40.0 * size_
+	tm.radial_segments = 8
+	tm.rings = 8
 	tm.cap_top = false
 	tm.cap_bottom = false
 	tail.mesh = tm
-	tail.material_override = trail_mat(Color(1.0, 0.9, 0.7), Color(1.0, 0.38, 0.1), 1.25, false, 5.0)
+	var trm: ShaderMaterial = trail_mat(Color(1.0, 0.93, 0.8), Color(1.0, 0.5, 0.22), 1.7, false, 2.0)
+	trm.set_shader_parameter("streaks", 2.0)
+	tail.material_override = trm
 	tail.rotation.x = PI * 0.5  # the thin end trails behind (+Z), the wide end sits on the head
-	tail.position = Vector3(0, 0, 15.0 * size_)
+	tail.position = Vector3(0, 0, 20.0 * size_)
 	tail.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	n.add_child(tail)
 	n.look_at_from_position(a, b, Vector3.UP if absf((b - a).normalized().y) < 0.95 else Vector3.RIGHT)
@@ -973,8 +995,10 @@ func meteor(a: Vector3, b: Vector3, dur: float, size_: float = 1.0) -> void:
 	tw.tween_callback(n.queue_free)
 
 
-## A flash with a shock shell, a light pulse and flying debris: a white-hot core that swells and
-## fades, a slower orange bloom behind it and a thin ring racing outward.
+## A hit: a short, hard flash and a light pulse, with sparks (and, with `chunks`, a few dark bits of
+## hull). [g9film] It was a white ball swelling to five times its size, an orange bloom, a ring racing
+## outward and a spray of white boxes: a glow blob. Now the flash is over in a quarter second, and
+## what lasts is what the hit leaves behind (the wound: Intro._ark_wounds).
 func blast(pos: Vector3, scale_k: float = 1.0, col: Color = Color(1.0, 0.7, 0.35), chunks: bool = true) -> void:
 	var holder: Node3D = _sets[_set] if _sets.has(_set) else _sets["space"]
 	var n := Node3D.new()
@@ -983,50 +1007,96 @@ func blast(pos: Vector3, scale_k: float = 1.0, col: Color = Color(1.0, 0.7, 0.35
 	var tw := n.create_tween().set_parallel(true)
 	for k: int in 2:
 		var ball := MeshInstance3D.new()
-		ball.mesh = ProcMesh.sphere(1.0, 20, 12)
-		var c: Color = Color(1.0, 0.96, 0.88) if k == 0 else col
-		var m: ShaderMaterial = glow_mat(c, 1.5 if k == 0 else 2.4, 2.6 if k == 0 else 1.5)
+		ball.mesh = ProcMesh.sphere(1.0, 16, 10)
+		var c: Color = Color(1.0, 0.97, 0.92) if k == 0 else col
+		var m: ShaderMaterial = glow_mat(c, 2.0 if k == 0 else 3.0, 3.0 if k == 0 else 1.1)
 		ball.material_override = m
 		ball.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		ball.scale = Vector3.ONE * 0.3 * scale_k
+		ball.scale = Vector3.ONE * (1.2 if k == 0 else 0.8) * scale_k
 		n.add_child(ball)
-		var grow: float = (3.2 if k == 0 else 5.5) * scale_k
-		var life: float = 0.55 if k == 0 else 1.3
-		tw.tween_property(ball, "scale", Vector3.ONE * grow, life).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
-		tw.tween_property(m, "shader_parameter/strength", 0.0, life).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_SINE)
-	var ring := MeshInstance3D.new()
-	ring.mesh = ProcMesh.torus(0.975, 1.0, 48, 6)
-	var rmat: ShaderMaterial = glow_mat(Color(1.0, 0.85, 0.65), 0.6, 0.55)
-	ring.material_override = rmat
-	ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	ring.scale = Vector3.ONE * 0.5 * scale_k
-	n.add_child(ring)
-	ring.look_at(cam.global_position, Vector3.UP)
-	ring.rotate_object_local(Vector3.RIGHT, PI * 0.5)  # the torus lies in XZ: face it to the camera
-	tw.tween_property(ring, "scale", Vector3.ONE * 9.0 * scale_k, 0.9).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
-	tw.tween_property(rmat, "shader_parameter/strength", 0.0, 0.9)
+		var grow: float = (1.9 if k == 0 else 2.6) * scale_k
+		var life: float = 0.22 if k == 0 else 0.6
+		tw.tween_property(ball, "scale", Vector3.ONE * grow, life).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+		tw.tween_property(m, "shader_parameter/strength", 0.0, life).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 	var light := OmniLight3D.new()
 	light.light_color = col
-	light.light_energy = 12.0
-	light.omni_range = 30.0 * scale_k
+	light.light_energy = 10.0
+	light.omni_range = 22.0 * scale_k
 	n.add_child(light)
-	tw.tween_property(light, "light_energy", 0.0, 1.1).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	tw.tween_property(light, "light_energy", 0.0, 0.5).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	tw.chain().tween_interval(0.3)
 	tw.chain().tween_callback(n.queue_free)
+	sparks(pos, int(16 * clampf(scale_k, 0.5, 2.0)), 14.0 * scale_k)
 	if chunks:
-		debris(pos, 14, 8.0 * scale_k, 0.6 * scale_k)
-	shake = maxf(shake, 0.6 * scale_k)
+		debris(pos, 5, 5.0 * scale_k, 0.5 * scale_k)
+	shake = maxf(shake, 0.4 * scale_k)
+
+
+## [g9film] Sparks: short white-hot streaks flying straight out and dying in under a second.
+var _spark_mat: StandardMaterial3D
+var _spark_mesh: BoxMesh
+
+
+func sparks(pos: Vector3, count: int, speed: float, dir := Vector3.ZERO) -> void:
+	var holder: Node3D = _sets[_set] if _sets.has(_set) else _sets["space"]
+	if _spark_mat == null:
+		_spark_mat = Mats.lamp(Color(1.0, 0.72, 0.4), 5.0)
+		_spark_mat.albedo_color = Color(1.0, 0.8, 0.55)
+		_spark_mesh = BoxMesh.new()
+		_spark_mesh.size = Vector3(0.05, 0.05, 1.0)
+	for i: int in count:
+		var d := MeshInstance3D.new()
+		d.mesh = _spark_mesh
+		d.material_override = _spark_mat
+		d.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		holder.add_child(d)
+		var v: Vector3 = (Vector3(randf_range(-1, 1), randf_range(-1, 1), randf_range(-1, 1)).normalized() + dir).normalized() * speed * randf_range(0.4, 1.1)
+		var up: Vector3 = Vector3.UP if absf(v.normalized().y) < 0.95 else Vector3.RIGHT
+		d.global_transform = Transform3D(Basis.looking_at(v, up).scaled(Vector3(1, 1, randf_range(0.6, 1.6))), pos)
+		var life: float = randf_range(0.45, 1.0)
+		_fx.append({"node": d, "vel": v, "spin": Vector3.ZERO, "life": life, "life0": life})
+
+
+## [g9film] The light of a fire that keeps burning at `pos` (the ark's hit engine block): call it
+## every frame the wound shows; it flickers slowly and goes out by itself when not called.
+var _wound_light: OmniLight3D
+var _wound_glow: MeshInstance3D
+var _wound_seen: int = -1
+
+
+func wound(pos: Vector3, k: float) -> void:
+	if _wound_light == null:
+		_wound_light = OmniLight3D.new()
+		_wound_light.light_color = Color(1.0, 0.56, 0.26)
+		_wound_light.omni_range = 9.0
+		_wound_light.shadow_enabled = false
+		_sets["space"].add_child(_wound_light)
+		_wound_glow = MeshInstance3D.new()
+		_wound_glow.mesh = ProcMesh.sphere(1.0, 12, 8)
+		_wound_glow.material_override = glow_mat(Color(1.0, 0.56, 0.24), 2.4, 1.0)
+		_wound_glow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_wound_light.add_child(_wound_glow)
+	var fl: float = 1.0 + 0.22 * sin(_t * 7.0) + 0.12 * sin(_t * 17.3 + 1.0)
+	_wound_light.visible = true
+	_wound_light.global_position = pos + Vector3(0, 0.6, 0)
+	_wound_light.light_energy = k * 2.2 * fl
+	_wound_glow.position = Vector3(0, -0.6, 0)
+	_wound_glow.scale = Vector3.ONE * 1.3 * k * (0.9 + 0.1 * fl)
+	(_wound_glow.material_override as ShaderMaterial).set_shader_parameter("strength", 0.9 * fl)
+	_wound_seen = Engine.get_process_frames()
 
 
 ## Chunks of hull flying outward and tumbling (they shrink away at the end, they don't pop).
 func debris(pos: Vector3, count: int, speed: float, size_: float = 1.0, dir := Vector3.ZERO) -> void:
 	var holder: Node3D = _sets[_set] if _sets.has(_set) else _sets["space"]
 	var hull_m := StandardMaterial3D.new()
-	hull_m.albedo_color = Color(0.85, 0.85, 0.83)
-	var hot := Mats.lamp(Color(1.0, 0.55, 0.2), 3.0)
+	hull_m.albedo_color = Color(0.3, 0.3, 0.31)  # [g9film] torn plate and frame, not white boxes
+	hull_m.roughness = 0.6
+	var hot := Mats.lamp(Color(1.0, 0.55, 0.2), 2.0)
 	for i: int in count:
 		var d := MeshInstance3D.new()
 		d.mesh = ProcMesh.box(Vector3(randf_range(0.1, 0.5), randf_range(0.05, 0.2), randf_range(0.1, 0.6)) * size_)
-		d.material_override = hot if i % 3 == 0 else hull_m
+		d.material_override = hot if i % 4 == 0 else hull_m
 		holder.add_child(d)
 		d.global_position = pos
 		var v: Vector3 = (Vector3(randf_range(-1, 1), randf_range(-1, 1), randf_range(-1, 1)).normalized() + dir).normalized() * speed * randf_range(0.4, 1.2)
@@ -1210,12 +1280,16 @@ func _process(delta: float) -> void:
 		shake = maxf(0.0, shake - delta * 0.8)
 	_update_motes(delta)
 	_update_vault(delta)
+	if _wound_light and _wound_light.visible and Engine.get_process_frames() - _wound_seen > 2:
+		_wound_light.visible = false
 	# Vault alarm: a sweeping red beacon and the cyan lights breathing toward red.
 	if alarm_light:
-		alarm_light.light_energy = _alarm * 9.0
+		alarm_light.light_energy = _alarm * 4.0
 		alarm_light.rotation = Vector3(-0.9, _t * 3.4, 0)
 		for i: int in _vault_lights.size():
-			_vault_lights[i].light_color = (Color(0.6, 1.0, 0.62) if i == 0 else Color(1.0, 0.8, 0.52)).lerp(CradleShip.ALARM, _alarm * (0.6 + 0.3 * sin(_t * 4.2)))
+			# [g9film] A touch of the alarm in the lamps, no more: lit by red, every white in the room
+			# went pink. The red is the sweeping beacon's.
+			_vault_lights[i].light_color = (GROW if i == 0 else Color(1.0, 0.8, 0.52)).lerp(Color(1.0, 0.42, 0.2), _alarm * (0.3 + 0.1 * sin(_t * 4.2)))
 	var i: int = _fx.size() - 1
 	while i >= 0:
 		var f: Dictionary = _fx[i]
