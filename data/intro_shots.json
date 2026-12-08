@@ -40,7 +40,7 @@
       "cam": {"from": [26, -10, 46], "to": [16, -13, 36], "look_from": [-5, 0, 0], "look_to": [-1, -2, 0], "fov": [46, 42], "ease": "inout", "hand": 0.25},
       "sfx": [[0.4, "whoosh", 0.6, -6]],
       "cues": [[0.15, "barrage"], [2.9, "engine_meteor"], [3.6, "engine_hit"], [-0.6, "hit_meteor"]],
-      "p": {"ark_from": [-14, 0, 0], "ark_speed": 1.6, "barrage": 14, "barrage_gap": 0.3, "fx_size": 1.6, "motes": 1}
+      "p": {"ark_from": [-14, 0, 0], "ark_speed": 1.6, "barrage": 14, "barrage_gap": 0.3, "fx_size": 1.6, "motes": 1, "sun": [0.35, -0.5, -0.8]}
     },
     {
       "id": "hit", "set": "space", "dur": 2.9,

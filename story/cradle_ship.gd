@@ -636,7 +636,7 @@ func _process(delta: float) -> void:
 	_ring.rotation.z += delta * ring_speed * 0.35
 	_glow.emission = LAMP.lerp(ALARM, a * (0.55 + 0.45 * pulse))
 	_glow.emission_energy_multiplier = (0.9 + a * pulse * 2.0) * lerpf(0.35, 1.0, pw)
-	_seam.emission_energy_multiplier = a * (0.4 + 1.4 * pulse)
+	_seam.emission_energy_multiplier = a * (0.25 + 0.75 * pulse)
 	_engine.emission_energy_multiplier = maxf(0.0, 6.0 * th + (sin(_t * 23.0) * 0.3 if th > 0.02 else 0.0))
 	_plume.albedo_color.a = maxf(0.0, 0.35 * minf(th, 1.5) + (sin(_t * 31.0) * 0.02 if th > 0.02 else 0.0))
 	_engine_light.light_energy = 2.0 * th

@@ -971,7 +971,7 @@ func meteor(a: Vector3, b: Vector3, dur: float, size_: float = 1.0) -> void:
 	var head := MeshInstance3D.new()
 	head.mesh = ProcMesh.sphere(1.0, 12, 8)
 	head.material_override = glow_mat(Color(1.0, 0.94, 0.84), 3.0, 2.2)
-	head.scale = Vector3.ONE * 0.42 * size_
+	head.scale = Vector3.ONE * 0.26 * size_
 	head.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	n.add_child(head)
 	var tail := MeshInstance3D.new()
