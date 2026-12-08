@@ -105,12 +105,19 @@ Lumi does is give Nell her things back. Later worlds can each hold one smaller p
 miner's lunch tin on Ochre, a lighthouse keeper's log on Tidewell), but Nell stays the one person
 the player knows by name.
 
-## The ending (when all five worlds are open)
+## The ending (when all five worlds are fully clean)
 
-Back on Verdance. The Cradle sees green from orbit on every world it was promised, and comes down to
-Garden Row's coast. WREN opens the doors ("They are stiff, but they open."). The Settlers walk out
-onto grass. Lumi gives Nell her tin rocket. WREN's last line is small and about Lumi, not about
-saving the world. Full cleaning of every world stays an extra with a richer ending, never a must.
+Lucas (8 Dec): the real ending plays only when all five planets are fully clean; each planet keeps
+its own finish moment at 100% (design: the planets thread's doc). Leaving a world at a quarter
+clean is how the player moves on; coming back to finish it is how the story ends.
+
+- **Each world at 100%**: a small, quiet moment of its own, and that world's question laid to rest
+  (Ochre's pit fills with grass; Tidewell's radio is finally switched off, because someone came;
+  Rime's lakes steam; on Anvil the counting robot is told it can stop counting).
+- **All five at 100%**: the Cradle sees green on every world it was promised and comes down on
+  Verdance. WREN opens the doors ("They are stiff, but they open."). The Settlers walk out onto
+  grass. Lumi gives Nell her tin rocket. WREN's last line is small and about Lumi, not about saving
+  the world.
 
 ## Voice
 
