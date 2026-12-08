@@ -43,7 +43,7 @@
       "zone:": "Robots clean where you point.",
       "robot:haulbug": "Robot bales pile up. A Haul Bug carries them to the scale.",
       "stat:robot_bales": "Your robots turn trash into cubes while you do other things.",
-      "stat:robots_built": "More robots, more clean ground, even while you are away.",
+      "stat:robots_built": "More robots clean more ground at once.",
       "hex_level:2": "Green ground gives green light for your Bloom Core.",
       "stat:bales_recycled": "The Recycler turns bales into parts for robots.",
       "hex_level:3": "The more ground round it is clean, the faster it greens.",

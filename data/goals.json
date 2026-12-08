@@ -79,7 +79,7 @@
     {"id": "earn_150k", "text": "Earn 150,000 cubes", "type": "earned", "target": 150000, "reward": {"cubes": 3000}},
     {"id": "base2_3", "text": "Fix up the new base to level 3", "short": "New base to level 3", "type": "hub_level", "hub": "second", "target": 3, "reward": {"cubes": 15000}},
     {"id": "hex_50", "text": "Clean 50 hexes", "type": "stat", "key": "hexes_cleaned", "target": 50, "reward": {"cubes": 8000}},
-    {"id": "base2_4", "text": "New base to level 4", "type": "hub_level", "hub": "second", "target": 4, "reward": {"cubes": 20000}},
+    {"id": "base2_4", "text": "Fix up the new base to level 4", "short": "New base to level 4", "type": "hub_level", "hub": "second", "target": 4, "reward": {"cubes": 20000}},
     {"id": "research_24", "text": "Finish 24 research projects", "type": "stat", "key": "research_done", "target": 24, "reward": {"cubes": 2500}},
     {"id": "hex_80", "text": "Clean 80 hexes", "type": "stat", "key": "hexes_cleaned", "target": 80, "reward": {"cubes": 20000}},
     {"id": "hex_100", "text": "Clean 100 hexes", "type": "stat", "key": "hexes_cleaned", "target": 100, "reward": {"cubes": 10000}},
