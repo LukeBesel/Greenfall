@@ -24,7 +24,7 @@
     "ochre": {
       "gives": {"fuel": 1, "power": 3},
       "from": "Power from the old sun mirrors and wind pumps at the pits (two suns, steady wind). Fuel from a parked haul truck's tank.",
-      "reason": "Its sun and wind can fill up our power.",
+      "reason": "Two suns and steady wind. It has the power we need.",
       "answers": "Miners dug Ochre first. When the digging stopped paying, they left everything where it fell.",
       "question": "A radio on Tidewell is still calling for help. Is anyone there?",
       "arrive": ["Ochre. Hot sand and two big suns. The miners dug their very first pit here."],
@@ -45,7 +45,7 @@
       "reason": "Its ice is frozen fuel, and there is lots of it.",
       "answers": "The miners drilled out the moon's warm heart and sold it. So the lakes froze.",
       "question": "Every mine memo is signed by a head office. Where is it?",
-      "arrive": ["Rime. So cold, Lumi. The miners took this moon's warm heart."],
+      "arrive": ["Rime. Ice to the horizon. The miners drilled out this moon's warm heart."],
       "leave": ["Every mine memo comes from one head office. It is on Anvil."]
     },
     "anvil": {
@@ -55,7 +55,7 @@
       "answers": "The head office is on Anvil. Nobody works there now: only one old counting robot, still counting.",
       "question": "Will the Settlers wake up, and will they like their green home?",
       "arrive": ["Anvil. Rust from top to bottom, and the office lights are still on."],
-      "leave": ["The old reactor is running again. It is giving us its power."]
+      "leave": ["The old reactor is running again. It dug these worlds out. Now it takes us home."]
     }
   },
   "cradle": {
