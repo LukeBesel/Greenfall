@@ -142,7 +142,7 @@ func test_every_state_has_a_short_line_and_a_reason() -> void:
 	_run(crew, 3.0)
 	assert_eq(CrewTalk.line(crew, sc), tr("No dirty ground left around this base."))
 	assert_eq(CrewTalk.line(crew, hb), tr("No bales to carry right now."))
-	assert_eq(CrewTalk.line(crew, dr), tr("Nothing to water yet. Plant something first."))
+	assert_eq(CrewTalk.line(crew, dr), tr("Nothing to water yet."))
 	assert_eq(CrewTalk.state(crew, sc), CrewTalk.IDLE)
 	assert_eq(CrewTalk.state(crew, dr), CrewTalk.HELP, "the Drip needs the player: its light is amber")
 	assert_true(CrewTalk.look_text(crew, sc).contains(str(sc["name"])))
