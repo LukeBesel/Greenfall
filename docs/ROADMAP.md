@@ -9,6 +9,24 @@ Rules and the track list with file ownership: `docs/HELPERS.md`. The integrator 
 its `studio/HANDOFF.md`) is merged onto main as `wt/art-main` (conflicts: the hop's `_sq` spring vs the art body spring, now `_bob`
 in player/patch_model.gd; junk meshes on the main thread when headless; the offline dev hook dropped) and is in test.
 
+### Guidance clarity (branch `game/guide-clarity`, 8 Dec)
+One card, one beam, no bursts (tests/test_guide_clarity.gd; before/after by `--autoplay --clarity-log`):
+- The tower moment is one paced sequence (WREN's first line, her two-line brief, the next step's line). Her missed lines are not
+  replayed; her next line waits until the bar has shown the one before; too much speech never drops the line that is next.
+- A finished story step is said by the card alone (green, DONE, chime): no "Objective complete" toast; folded goals are paid silently.
+  (The msgid "Objective complete  ·  %s" is now unused; the next `tools/extract_strings.py` drops it.)
+- Goals that already hold never come up on the card one by one: they are paid without a toast or a sound (`Objectives._fold_front`).
+- The Baler's how-to is the next card's why line (no toast on top); a card's why line waits while a menu is open.
+- "Your chest is full" floats once. A far base wakes with one line and one sound; its landmark beam and its station card yield to
+  the objective card's beam and card.
+- Cleaning steps with nothing to lift within 14 m: the beam leads to the nearest hex with trash Lumi can take. Goals with no place
+  (cat, deer, perfect bale, air, curiosities, Garden Mode) have no beam and no outlined hex.
+- The calm nudge: 50 s of play without progress or work unfolds the card's why line and swells the beam once (at most every 2 min).
+- The card says how to get parts when only parts are short; WREN no longer says "build a Haul Bug" before its plans arrive.
+- The clarity log lists step/goal toasts, nudges and `STUCK` stretches (no card, or no beam + no hint + no trash in reach for 60 s).
+Open: three messages still land together at the first clean hex and at the Bot Bay (toasts of planet/orbit_layers.gd,
+systems/camp/machine_reveal.gd, robots/fleet.gd); WREN's `lines` on the steps before the tower can never play (she is silent).
+
 ## Hand-off, 26 Nov 2026 (the owner's usage ran out; all helpers stopped)
 
 Main line `claude/kind-wright-rhxixd` (PR #1) at a15039c, CI green, published as the rolling `latest` release on 26 Nov

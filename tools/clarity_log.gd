@@ -24,6 +24,16 @@ var _wren_hooked: bool = false
 var _fleet_t: float = 0.0
 var _last_fleet: String = "-"
 var _last_beam: String = "-"  # [v7play] the purple beam's target, as a place name
+# [clarity] Stuck stretches (STUCK_S of game time): no card at all, or nothing that says where to
+# go (no beam, no hint on the card, no prompt, no trash Lumi can lift in reach).
+var _lost_since: float = -1.0
+var _lost_flagged: bool = false
+var _empty_flagged: bool = false
+var _stuck_n: int = 0
+var _nudge_n: int = 0
+var _nudge_hooked: bool = false
+var _bus_toasts: Array[String] = []  # texts that came over EventBus.toast (already logged)
+var _last_bar: String = ""
 
 
 func _init(w: Node = null) -> void:
@@ -42,6 +52,9 @@ func _ready() -> void:
 			_say("cut(%s): %s" % [kind, text])
 			return
 		_toasts += 1
+		_bus_toasts.append(tr(text))
+		if _bus_toasts.size() > 12:
+			_bus_toasts.pop_front()
 		_say("toast(%s): %s" % [kind, text]))
 	get_tree().root.tree_exiting.connect(_summary)
 	get_tree().create_timer(3.0).timeout.connect(_bin_check)
@@ -79,6 +92,12 @@ func _process(delta: float) -> void:
 			(wr as Wren).line_out.connect(func(text: String, _st: int) -> void:  # [v4calm] what reaches the screen
 				_wren_n += 1
 				_say("WREN: " + text))
+	if not _nudge_hooked and world.get("objectives") is Objectives:
+		_nudge_hooked = true
+		(world.get("objectives") as Objectives).nudged.connect(func() -> void:
+			_nudge_n += 1
+			_say("nudge (the card unfolds its why, the beam swells once)"))
+	_bar_toast()
 	_t -= delta / maxf(Engine.time_scale, 0.001)
 	if _t > 0.0:
 		return
@@ -93,8 +112,13 @@ func _process(delta: float) -> void:
 		if _empty_since < 0.0:
 			_empty_since = now
 		_worst_empty = maxf(_worst_empty, now - _empty_since)
+		if now - _empty_since >= STUCK_S and not _empty_flagged:
+			_empty_flagged = true
+			_stuck_n += 1
+			_say("STUCK: no card for %.0f s" % (now - _empty_since))
 	else:
 		_empty_since = -1.0
+		_empty_flagged = false
 	_fleet_t -= POLL_S
 	if _fleet_t <= 0.0:
 		_fleet_t = 30.0
@@ -120,6 +144,55 @@ func _process(delta: float) -> void:
 		_last_prompt = pr
 		if pr != "":
 			_say("prompt: " + pr)
+	_lost_check(now, card, beam, pr)
+
+
+## [clarity] Toasts that reach the bar without EventBus.toast (hud.notify: a finished step or goal).
+func _bar_toast() -> void:
+	var s: Subtitles = Subtitles.current
+	if s == null or not is_instance_valid(s):
+		return
+	var cur: Dictionary = s.get("_cur")
+	var text: String = str(cur.get("text", "")) if str(cur.get("speaker", "")).begins_with("toast:") else ""
+	if text == _last_bar:
+		return
+	_last_bar = text
+	var key: String = str(cur.get("key", ""))  # Subtitles.merge_key: digits become "#"; a later chunk ends in "#<n>"
+	if text == "" or (key.length() > 1 and key[key.length() - 1].is_valid_int()):  # a later chunk of a toast already logged
+		return
+	for t: String in _bus_toasts:
+		if t.begins_with(text) or text.begins_with(t):
+			return
+	_toasts += 1
+	_say("toast(%s): %s" % [str(cur.get("speaker", "")).substr(6), text])
+
+
+## [clarity] True when nothing on screen says where to go: no beam, no hint line on the card, no
+## interact prompt, and no piece Lumi can lift within Objectives.EMPTY_R.
+static func nothing_points(w: Node, beam: String, prompt: String) -> bool:
+	var ob: Objectives = w.get("objectives") as Objectives if w else null
+	if ob == null or beam != "none" or prompt != "" or ob.situation != "":
+		return false
+	var tut: Tutorial = w.get("tutorial") as Tutorial
+	if tut and not tut.done() and not tut.target().is_empty():
+		return false
+	var p: Patch = w.get("patch") as Patch
+	var f: HexField = w.get("field") as HexField
+	return p != null and f != null and not Pace.liftable_near(f, p.global_position, Objectives.EMPTY_R)
+
+
+func _lost_check(now: float, card: String, beam: String, prompt: String) -> void:
+	var modal: bool = world.has_method("any_modal_open") and bool(world.call("any_modal_open"))
+	if card == "" or modal or not nothing_points(world, beam, prompt):
+		_lost_since = -1.0
+		_lost_flagged = false
+		return
+	if _lost_since < 0.0:
+		_lost_since = now
+	if now - _lost_since >= STUCK_S and not _lost_flagged:
+		_lost_flagged = true
+		_stuck_n += 1
+		_say("STUCK: no beam, no hint and no trash in reach for %.0f s  (card: %s)" % [now - _lost_since, card])
 
 
 ## The card as the player reads it: "TITLE | why | progress", "" when no card shows.
@@ -190,4 +263,4 @@ static func beam_text(w: Node) -> String:
 
 
 func _summary() -> void:
-	_say("summary: %d card changes, %d toasts (%d cut), %d WREN lines, longest empty card %.0f s" % [_cards, _toasts, _cut, _wren_n, _worst_empty])
+	_say("summary: %d card changes, %d toasts (%d cut), %d WREN lines, longest empty card %.0f s, %d nudges, %d stuck stretches" % [_cards, _toasts, _cut, _wren_n, _worst_empty, _nudge_n, _stuck_n])
