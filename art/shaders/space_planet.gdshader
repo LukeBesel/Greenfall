@@ -114,11 +114,11 @@ void fragment() {
 
 	// --- Living (finale / memories): forest and grassland, deserts left on the high plateaus;
 	// cleaner, bluer seas.
-	vec3 living = mix(vec3(0.085, 0.14, 0.065), vec3(0.2, 0.23, 0.11), smoothstep(0.3, 0.7, broad));
-	living = mix(living, vec3(0.42, 0.36, 0.25), smoothstep(0.6, 1.0, elev) * 0.6);
-	living = mix(living, vec3(0.2, 0.2, 0.17), sprawl * 0.5);
+	vec3 living = mix(vec3(0.05, 0.12, 0.032), vec3(0.17, 0.24, 0.07), smoothstep(0.3, 0.7, broad));  // moss forest .. olive grass, never lime
+	living = mix(living, vec3(0.42, 0.36, 0.25), smoothstep(0.6, 1.0, elev) * 0.45);
+	living = mix(living, vec3(0.16, 0.17, 0.13), sprawl * 0.35);
 	living *= mix(0.9, 1.08, mid);
-	vec3 sea_g = mix(vec3(0.05, 0.11, 0.13), vec3(0.02, 0.05, 0.09), smoothstep(0.0, 0.55, depth));
+	vec3 sea_g = mix(vec3(0.04, 0.085, 0.095), vec3(0.014, 0.035, 0.06), smoothstep(0.0, 0.4, depth));
 	vec3 col = mix(mix(sea, sea_g, green), mix(waste, living, green), land);
 
 	// --- Clouds: a few slow, soft bands (stretched along the lines of latitude) with a little
