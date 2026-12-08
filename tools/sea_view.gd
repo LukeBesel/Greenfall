@@ -2,12 +2,16 @@ extends RefCounted
 ## [water] Dev only: --sea-view[=back_m] puts Lumi on the shore of the sea (the biggest water body)
 ## nearest Garden Row (the plan's order-2 base, site 9 on Verdance), back_m (default 4) from the
 ## water's edge, facing out to sea, so the ocean can be judged from the play camera.
-##   --sea-view-high[=H]   a free camera H m (default 90) up behind the base, looking over it at the coast
+##   --sea-view-high[=H]   a free camera out over the sea, H m (default 70) up and 2.2 H out, looking back
+##                         at the coast and the base (the town on its shore)
+##   --sea-view-out[=H]    a free camera H m (default 35) up over the beach behind Lumi, looking out to sea
 ##   --sea-view-site=N     another site's shore (default: the order-2 base)
-##   --sea-clean           every water cell within 600 m of that shore cleaned (junk 0): the clean look
+##   --sea-clean           every water cell within 600 m of that shore cleaned (junk 0, floating junk
+##                         swept): the clean look
 ##   --sea-view-time=T     local time at the shore (0.5 noon, ~0.74 dusk), clock frozen
 ##   --sea-view-tour=PREFIX  (rendered) from wall second --sea-view-tour-at (150) saves PREFIX<view>.png for
-##                         shore/high x murky/clean x day/dusk in one load, then quits (before/after sets)
+##                         shore/coast/out x murky/clean x day/dusk in one load, then quits (before/after sets)
+## With --no-hud the HUD's canvas layers are hidden too (the site card stays up otherwise).
 ## Dispatched from planet/sites/orbit_sites.gd next to --lake-view (SphereWater.dev_view). Not a
 ## class_name on purpose: loaded by path, so a run needs no re-import.
 
@@ -102,53 +106,70 @@ static func run(so: SliceOrbit) -> void:
 	var sky: SkyDirector = so.w.get("sky_director") as SkyDirector
 	if sky and (DevHooks.has("sea-view-time") or DevHooks.has("sea-view-tour")):
 		_set_time(sky, DevHooks.get_f("sea-view-time", 0.42))
-	var hc: Camera3D = null
-	if DevHooks.has("sea-view-high") or DevHooks.has("sea-view-tour"):  # a free camera H m up behind the base, the town in front and the coast beyond
-		var hh: float = DevHooks.get_f("sea-view-high", 90.0)
-		var b_up: Vector3 = sd
-		var away: Vector3 = sd - lc
-		away = (away - b_up * away.dot(b_up))
-		away = away.normalized() if away.length() > 1e-6 else -to_w
-		hc = Camera3D.new()
-		hc.name = "SeaViewCam"
-		hc.far = 6000.0
-		so.w.add_child(hc)
-		var eye: Vector3 = g.terrain.ground(sd) + b_up * hh + away * hh
-		hc.look_at_from_position(eye, at + to_w * 80.0, b_up)
-		hc.current = DevHooks.has("sea-view-high")
-	if DevHooks.has("sea-view-tour"):
-		await _tour(so, g, lc, sky, hc)
+	var tour: bool = DevHooks.has("sea-view-tour")
+	# Free cameras (the streamer's near ring stays round Lumi, as in play).
+	var coast: Camera3D = null
+	if DevHooks.has("sea-view-high") or tour:  # out over the sea, the coast and the town behind it
+		var hh: float = DevHooks.get_f("sea-view-high", 70.0)
+		var eye: Vector3 = g.terrain.ground(lc) + lc * hh + to_w * hh * 2.2
+		coast = _cam(so, eye, g.terrain.ground(sd) + sd * 8.0, lc)
+		coast.current = DevHooks.has("sea-view-high")
+	var out_c: Camera3D = null
+	if DevHooks.has("sea-view-out") or tour:  # up over the beach: the waterline, the shallows and the open sea
+		var ho: float = DevHooks.get_f("sea-view-out", 35.0)
+		out_c = _cam(so, at + up * ho - to_w * ho * 0.6, at + to_w * ho * 2.2, up)
+		out_c.current = DevHooks.has("sea-view-out")
+	if tour:
+		await _tour(so, g, lc, sky, coast, out_c)
 		return
-	for k2: int in 8:  # the clock runs on: log the local time so a shot's time of day can be read off
-		await tree.create_timer(20.0).timeout
-		print("[sea-view] t+%ds local time %.3f" % [20 * (k2 + 1), sky.time_of_day if sky else so.day.local_time(patch.global_position)])
+	for k2: int in 60:  # until a single shot is taken: the HUD stays hidden, the local time is logged
+		await DevHooks.wait_wall_for(5.0)
+		if DevHooks.has("no-hud") and (Time.get_ticks_msec() / 1000.0) > 120.0:  # after the loader
+			_hide_hud(tree)
+		if k2 % 4 == 3:
+			print("[sea-view] local time %.3f" % (sky.time_of_day if sky else so.day.local_time(patch.global_position)))
 
 
-## Six frames from one load: shore and high views, murky by day and dusk, then cleaned.
-static func _tour(so: SliceOrbit, g: OrbitPlanet, lc: Vector3, sky: SkyDirector, hc: Camera3D) -> void:
+## Eight frames from one load: shore, coast and out views, murky by day and dusk, then cleaned.
+static func _tour(so: SliceOrbit, g: OrbitPlanet, lc: Vector3, sky: SkyDirector, coast: Camera3D, out_c: Camera3D) -> void:
 	var prefix: String = DevHooks.get_s("sea-view-tour", "screenshots/sea_")
 	var day_t: float = DevHooks.get_f("sea-view-time", 0.42)
 	var dusk_t: float = DevHooks.get_f("sea-view-dusk", 0.74)
 	await DevHooks.wait_wall(DevHooks.get_f("sea-view-tour-at", 150.0))
-	var plan: Array = [  # [name, high camera, clean, local time]
-		["shore_murky_day", false, false, day_t], ["high_murky_day", true, false, day_t],
-		["shore_murky_dusk", false, false, dusk_t], ["shore_clean_day", false, true, day_t],
-		["high_clean_day", true, true, day_t], ["shore_clean_dusk", false, true, dusk_t]]
+	var cams: Dictionary = {"shore": so.cam.camera, "coast": coast, "out": out_c}
+	var plan: Array = [  # [view, clean, local time]
+		["shore", false, day_t], ["coast", false, day_t], ["out", false, day_t], ["shore", false, dusk_t],
+		["shore", true, day_t], ["coast", true, day_t], ["out", true, day_t], ["shore", true, dusk_t]]
 	var cleaned: bool = false
 	for v: Array in plan:
-		if bool(v[2]) and not cleaned:
+		if bool(v[1]) and not cleaned:
 			_clean(g, lc)
 			cleaned = true
 		if sky:
-			_set_time(sky, float(v[3]))
-		if bool(v[1]):
-			hc.current = true
-		else:
-			so.cam.camera.current = true
+			_set_time(sky, float(v[2]))
+		(cams[v[0]] as Camera3D).current = true
+		if DevHooks.has("no-hud"):
+			_hide_hud(so.w.get_tree())
 		await DevHooks.wait_wall_for(8.0)  # lights, sky uniforms (0.2 s ticks) and tints settle
-		DevHooks.save_viewport(prefix + str(v[0]) + ".png")
-		print("[sea-view] %s: local time %.3f" % [v[0], sky.time_of_day if sky else -1.0])
+		var nm: String = "%s_%s_%s" % [v[0], "clean" if bool(v[1]) else "murky", "dusk" if float(v[2]) == dusk_t else "day"]
+		DevHooks.save_viewport(prefix + nm + ".png")
+		print("[sea-view] %s: local time %.3f" % [nm, sky.time_of_day if sky else -1.0])
 	so.w.get_tree().quit()
+
+
+static func _cam(so: SliceOrbit, eye: Vector3, target: Vector3, up: Vector3) -> Camera3D:
+	var c := Camera3D.new()
+	c.name = "SeaViewCam"
+	c.far = 6000.0
+	so.w.add_child(c)
+	c.look_at_from_position(eye, target, up)
+	return c
+
+
+## --no-hud leaves the site card up: hide every canvas layer (dev renders only).
+static func _hide_hud(tree: SceneTree) -> void:
+	for n: Node in tree.root.find_children("*", "CanvasLayer", true, false):
+		(n as CanvasLayer).visible = false
 
 
 ## Local time t at Lumi's spot, clock held (renders compare like with like).
@@ -163,6 +184,8 @@ static func _clean(g: OrbitPlanet, lc: Vector3) -> void:
 	for c0: int in g.grid.cells_within(lc, CLEAN_M):
 		if g.cells.state[c0] == 5:
 			g.cells.set_junk(c0, 0.0)
+			if g.field:
+				g.field.sweep_cell(c0)  # the floating pieces too
 			n_clean += 1
 	g.cells.flush()
 	print("[sea-view] cleaned %d water cells" % n_clean)
