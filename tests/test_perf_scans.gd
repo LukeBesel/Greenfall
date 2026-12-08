@@ -119,3 +119,69 @@ func test_hex_clearable_matches_the_full_sum() -> void:
 				checked += 1
 	assert_gt(checked, 50)
 	assert_eq(both.size(), 2, "both answers came up")
+
+
+# The A* SpherePath.astar_grid used before its book-keeping moved to stamped packed arrays.
+func _ref_astar(grid: SphereGrid, from: int, to: int, passable: Callable, max_expand: int) -> PackedInt32Array:
+	if from == to:
+		return PackedInt32Array([to])
+	var goal: Vector3 = grid.centers[to]
+	var g := {from: 0.0}
+	var came := {}
+	var closed := {}
+	var heap_f := PackedFloat32Array([grid.centers[from].angle_to(goal)])
+	var heap_c := PackedInt32Array([from])
+	var expanded: int = 0
+	while not heap_c.is_empty():
+		var cur: int = SpherePath._pop(heap_f, heap_c)
+		if cur == to:
+			return SpherePath._rebuild(came, to)
+		if closed.has(cur):
+			continue
+		closed[cur] = true
+		expanded += 1
+		if expanded > max_expand:
+			break
+		var gc: float = g[cur]
+		var cdir: Vector3 = grid.centers[cur]
+		for k: int in grid.nbr_count[cur]:
+			var nb: int = grid.nbr[cur * SphereGrid.MAX_N + k]
+			if closed.has(nb):
+				continue
+			if passable.is_valid() and nb != to and not passable.call(nb):
+				continue
+			var ng: float = gc + cdir.angle_to(grid.centers[nb])
+			if g.has(nb) and ng >= g[nb]:
+				continue
+			g[nb] = ng
+			came[nb] = cur
+			SpherePath._push(heap_f, heap_c, ng + grid.centers[nb].angle_to(goal), nb)
+	return PackedInt32Array()
+
+
+func test_astar_grid_gives_the_same_paths_as_before() -> void:
+	var grid := SphereGrid.for_hex_size(4, 10.0)
+	var n: int = grid.cell_count()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 31
+	var wall := PackedByteArray()
+	wall.resize(n)
+	for c: int in n:
+		wall[c] = 1 if rng.randf() < 0.3 else 0
+	var pass_fn: Callable = func(c: int) -> bool: return wall[c] == 0
+	var found: int = 0
+	var failed: int = 0
+	for i: int in 60:
+		var a: int = rng.randi() % n
+		var b: int = grid.cells_around(a, 12)[rng.randi() % grid.cells_around(a, 12).size()] if i % 3 != 0 else rng.randi() % n
+		var cap: int = [200, 1500, 6000][i % 3]
+		var fn: Callable = pass_fn if i % 4 != 0 else Callable()
+		var want: PackedInt32Array = _ref_astar(grid, a, b, fn, cap)
+		var got: PackedInt32Array = SpherePath.astar_grid(grid, a, b, fn, cap)
+		assert_eq(got, want, "search %d: %d -> %d cap %d" % [i, a, b, cap])
+		if want.is_empty():
+			failed += 1
+		else:
+			found += 1
+	assert_gt(found, 5, "some searches find a path")
+	assert_gt(failed, 5, "some run into the cap or a wall")

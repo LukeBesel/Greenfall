@@ -749,14 +749,19 @@ func route(from: int, to: int, role: String = "clean") -> PackedInt32Array:
 	if _loose_to.size() > 400:
 		_loose_to.clear()
 	if float(_loose_to.get(key, -1.0)) < _t:
+		var rt: int = Hitch.t()
 		var strict: PackedInt32Array = SpherePath.astar_grid(grid, from, to, pass_fn, 6000)
+		Hitch.mark("crew route", rt)
 		if not strict.is_empty():
 			return strict
 		_loose_to[key] = _t + LOOSE_S
 	var loose_fn: Callable = func(c: int) -> bool: return cells.state[c] != 5
 	if role == "skim":
 		loose_fn = func(_c: int) -> bool: return true
-	return SpherePath.astar_grid(grid, from, to, loose_fn, 6000)
+	var lt: int = Hitch.t()
+	var loose: PackedInt32Array = SpherePath.astar_grid(grid, from, to, loose_fn, 6000)
+	Hitch.mark("crew route (loose)", lt)
+	return loose
 
 
 ## [v5play] Targets the strict route failed for: routed loosely until then (no second failing search).
@@ -995,8 +1000,10 @@ func _answer_call(u: Dictionary, z: Dictionary) -> void:
 # --- Loop -------------------------------------------------------------------------------------
 
 func _process(delta: float) -> void:
+	var ht: int = Hitch.t()
 	tick(delta)
 	_maybe_report()
+	Hitch.mark("crew", ht)
 
 
 ## One crew step: near robots think every frame (their SphereBots move themselves), far robots

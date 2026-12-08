@@ -102,7 +102,9 @@ func has_goal() -> bool:
 
 
 func _process(delta: float) -> void:
+	var ht: int = Hitch.t()
 	step(delta)
+	Hitch.mark("robot bodies", ht)
 
 
 func step(delta: float) -> void:
