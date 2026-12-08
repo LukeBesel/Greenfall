@@ -104,6 +104,7 @@ func _ready() -> void:
 			else:  # [v11film] the film is shot round the pod: its ground has to be loaded
 				Subtitles.say(tr("Go back to your pod to watch it.")))
 	header.add_child(story)
+	_story_btn = story
 	var close := Button.new()
 	Settings.bind_text(close, func() -> String: return tr("Close  [%s]") % Settings.glyph("open_codex" if not Settings.last_input_pad else "ui_cancel"))  # [deck]
 	close.custom_minimum_size = Vector2(140, 44)
@@ -128,6 +129,43 @@ func _ready() -> void:
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	vb.add_child(_body)
 	_root.visible = false
+	_panel.resized.connect(_fit_header)
+	_fit_header.call_deferred()
+
+
+var _story_btn: Button
+
+
+## [g7] At the largest interface scale the six equal tabs were 86 px each and "Achievements" broke
+## inside the word ("Achieveme / nts"); the film button stood three lines tall. Each tab now gets
+## the width its own word needs, at the largest type size at which the row fits (wrapping stays
+## only as the last resort), and the film button gets its one line whenever the header has room.
+func _fit_header() -> void:
+	if _panel == null or _tab_buttons.is_empty():
+		return
+	var room: float = _panel.size.x - 40.0 - 60.0  # the panel's padding, the Q/E glyphs
+	var gaps: float = 8.0 * _tab_buttons.size()
+	var first: Button = _tab_buttons.values()[0]
+	var font: Font = first.get_theme_font("font")
+	var done: bool = false
+	for fs: int in [16, 15, 14, 13, 12]:
+		var total: float = gaps
+		for b: Button in _tab_buttons.values():
+			total += font.get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 22.0
+		if total > room and fs > 12:
+			continue
+		done = total <= room
+		for b: Button in _tab_buttons.values():
+			b.add_theme_font_size_override("font_size", fs)
+			b.autowrap_mode = TextServer.AUTOWRAP_OFF if done else TextServer.AUTOWRAP_WORD_SMART
+			b.custom_minimum_size.x = font.get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 22.0 if done else 72.0
+		break
+	if _story_btn:
+		var fs2: int = _story_btn.get_theme_font_size("font_size")
+		var want: float = font.get_string_size(_story_btn.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs2).x + 26.0
+		var fits: bool = want <= _panel.size.x - 40.0 - 520.0  # the icon, CODEX, the count, Close
+		_story_btn.autowrap_mode = TextServer.AUTOWRAP_OFF if fits else TextServer.AUTOWRAP_WORD_SMART
+		_story_btn.custom_minimum_size.x = want if fits else 120.0
 
 
 func open_screen(tab: String = "") -> void:

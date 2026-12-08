@@ -172,7 +172,10 @@ func _process(delta: float) -> void:
 	if events == null:
 		return
 	_t += delta
-	_root.visible = not _modal() and not SphereCommand.open_in(events.world)  # [v8bot] the Command view's hint sits where the banner does
+	# [g7] A base's arrival title is shown top centre, where the banner is: "SALVAGE SURGE" lay
+	# across "FAIRGROUND". The banner waits out the title like the goal card and the hotbar do.
+	var hud: HUD = events.world.get("hud") as HUD if events.world else null
+	_root.visible = not _modal() and not SphereCommand.open_in(events.world) and not (hud != null and hud.all_held())  # [v8bot] the Command view's hint sits where the banner does
 	_banner.get_parent().get_parent().visible = Settings.hud_mode != Settings.HudMode.HIDDEN  # [hud]
 	_streak.visible = Settings.hud_mode != Settings.HudMode.HIDDEN
 	_update_banner()

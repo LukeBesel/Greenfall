@@ -29,6 +29,7 @@ func _ready() -> void:
 	_root.theme = UITheme.get_theme()
 	add_child(_root)
 	var art := _Art.new()
+	_art = art
 	art.set_anchors_preset(Control.PRESET_FULL_RECT)
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(art)
@@ -111,9 +112,16 @@ func close_card() -> void:
 	closed.emit()
 
 
+var _art: _Art
+
+
 func _process(delta: float) -> void:
 	if is_open:
 		_t += delta
+		var top: float = _line.get_global_rect().position.y - 14.0
+		if _art and absf(top - _art.band_top) > 0.5:
+			_art.band_top = top
+			_art.queue_redraw()
 		if DevHooks.has("autoplay") and _t > 3.0:  # the bot reads it and goes on, as a player would
 			close_card()
 
@@ -132,6 +140,8 @@ func _unhandled_input(event: InputEvent) -> void:
 ## The picture: dusk sky, the two suns, the start yard's pad with the rocket standing on it.
 ## House style: chunky shapes, soft glow, hazard stripes (docs/ART_KIT.md).
 class _Art extends Control:
+	var band_top: float = -1.0  # where the bottom text starts (set by the card)
+
 	func _draw() -> void:
 		var s: Vector2 = size
 		var top := Color(0.08, 0.16, 0.3)
@@ -184,4 +194,7 @@ class _Art extends Control:
 		draw_circle(win, rw * 0.19, Color(1.0, 0.8, 0.45))
 		# A dark band behind the text at the top and the bottom, so it reads on every size.
 		draw_rect(Rect2(0, 0, s.x, s.y * 0.2), Color(0, 0, 0, 0.25))
-		draw_rect(Rect2(0, s.y * 0.84, s.x, s.y * 0.16), Color(0, 0, 0, 0.35))
+		# [g7] It was a fixed 16% of the height: at a large interface scale the line wraps to two
+		# rows and stood above the band, across the pad and the rocket.
+		var band_y: float = minf(s.y * 0.84, band_top if band_top > 0.0 else s.y)
+		draw_rect(Rect2(0, band_y, s.x, s.y - band_y), Color(0, 0, 0, 0.55))

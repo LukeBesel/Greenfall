@@ -411,6 +411,7 @@ func _build_ui() -> void:
 	buttons.append(_menu_button(tr("Settings"), _open_settings))
 	# [v1menu] No Credits button (owner, 2026-11-08); the panel stays for --menu=credits.
 	buttons.append(_menu_button(tr("Quit"), func() -> void: get_tree().quit()))
+	_all_buttons = buttons
 	_chain_focus(buttons)
 	var spacer2 := Control.new()
 	spacer2.custom_minimum_size = Vector2(0, 26)
@@ -520,8 +521,46 @@ func _fit_title() -> void:
 		if c is Button:
 			var tall: bool = bool((c as Button).get_meta("tall", false))
 			(c as Button).custom_minimum_size.y = (76.0 if tall else 56.0) if not compact else (62.0 if tall else 44.0)
+	_fit_rows(h, tiny)
 	_fit_subs()
 	_fit_song()
+
+
+## [g7] With three played profiles at the largest interface scale on a 720p screen the list was
+## taller than the screen even at the small sizes: SETTINGS and QUIT fell off the bottom, out of
+## reach of the mouse. The other profiles and NEW PROFILE are all on the Profiles page too, so
+## they step back (last first) until the list fits; CONTINUE, PROFILES, SETTINGS and QUIT stay.
+var _all_buttons: Array[Button] = []
+
+
+func _fit_rows(h: float, tiny: bool) -> void:
+	var extra: Array[Button] = []
+	for n: int in _profile_btns:
+		var b: Button = _profile_btns[n]
+		if is_instance_valid(b) and b != _continue and b != _play:
+			extra.append(b)
+	if _new_profile != null:
+		extra.append(_new_profile)
+	for b: Button in extra:
+		b.visible = true
+	var head: float = (22.0 if tiny else 36.0) + (72.0 if tiny else 90.0) + 3.0 + 12.0 + 6.0 + 16.0
+	var changed: bool = false
+	while not extra.is_empty() and head + _menu_box.get_combined_minimum_size().y > h:
+		var b: Button = extra.pop_back()
+		if b.has_focus() and _first_btn:
+			_first_btn.grab_focus()
+		b.visible = false
+		changed = true
+	var shown: Array[Button] = []
+	for b: Button in _all_buttons:
+		if is_instance_valid(b) and b.visible:
+			shown.append(b)
+	if changed or shown.size() != _all_buttons.size() or _rows_shown != shown.size():
+		_rows_shown = shown.size()
+		_chain_focus(shown)
+
+
+var _rows_shown: int = -1
 
 
 ## [v8ui] Owner item 76: the Continue line ("Verdance · 51m · 1.75K cubes · 8 Nov 19:30") ran out of

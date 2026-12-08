@@ -110,6 +110,9 @@ func _ready() -> void:
 		_settings_btn.grab_focus())
 	_root.add_child(_settings)
 	_root.visible = false
+	# [g7] A window resized (or the interface scale changed) while paused left the key strip
+	# across the Quit button and off both edges.
+	get_viewport().size_changed.connect(_fit_keys)
 
 
 ## Up and down move between the buttons that are shown (some come and go: Photo mode, Keepsakes,
