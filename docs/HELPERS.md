@@ -67,9 +67,11 @@ item would make the game look busier, louder or more generic, drop it and say wh
   `--site-reach`, `--hex-audit` still passing.
 - Player text: plain words a child can read; six languages (`python3 tools/extract_strings.py`, docs/LOCALIZATION.md).
 - Commits: small, signed if git signs here, message says what and why, ending with
-  `Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>`. No model names inside files. No bulk frames in git: keep a few
+  `Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>` (or the model you are running on, if not Fable). No model names inside files. No bulk frames in git: keep a few
   before/after boards under docs/art/ or docs/qa/.
-- Sub-helpers inside your session: allowed (Fable), at most 3 at a time, each in its own worktree; your machine has 4 cores.
+- Model (owner, 8 Dec): Fable 5.2 (`claude-fable-5-2`) wherever possible; when it runs out, carry on with Opus 5.5
+  (`claude-opus-5-5`) and say so in the hand-off.
+- Sub-helpers inside your session: allowed (same model rule), at most 3 at a time, each in its own worktree; your machine has 4 cores.
   (The owner's "go heavy" of 8 Dec lifts the older "at most 6 agents" note in CLAUDE.md for this push.)
 
 ## Branches and merging
