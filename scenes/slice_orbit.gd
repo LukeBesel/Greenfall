@@ -1253,13 +1253,6 @@ func persist_save() -> void:
 	var pd: Dictionary = patch.to_dict()
 	pd.erase("pos")
 	pd.erase("yaw")
-	var lumi_at: Vector3 = patch.global_position
-	var lumi_fwd: Vector3 = patch.forward()
-	var hop: HubHop = sites.hop if sites else null
-	if hop and hop.flying and hop.rest_site >= 0 and sites.sm:  # saved in the air: by the pad the rocket stands on (HubHop.rest_site)
-		var spot: Array = HubHop.step_spot(sites.sm, g.terrain, hop.rest_site)
-		lumi_at = spot[0]
-		lumi_fwd = spot[1]
 	var keep: Dictionary = {}  # [v5play] the rocket's keys live in the old dict (OrbitSites sets them on a hop)
 	for k: String in ROCKET_KEYS:
 		if GameState.orbit.has(k):
@@ -1281,7 +1274,7 @@ func persist_save() -> void:
 		"hexes_paid": GameState.orbit.get("hexes_paid", {}),
 		"hex_levels": (w.get("hex_levels") as HexLevels).persist(),
 		"day_t": day.elapsed(),
-		"lumi": {"at": g.to_dirh(lumi_at), "fwd": _v_arr(lumi_fwd), "cargo": pd},
+		"lumi": {"at": g.to_dirh(patch.global_position), "fwd": _v_arr(patch.forward()), "cargo": pd},
 		"cubes": cubes,
 		"robots": crews.save_crew(),  # [orbC]
 		"site_state": sites.save_state() if sites else {},  # [orbD] built hubs, levels, growth (main: renamed from "sites", which orbB uses for site geometry)
