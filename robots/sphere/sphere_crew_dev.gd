@@ -12,6 +12,9 @@ extends RefCounted
 ##                                    --motion-debug adds a [flip] line per hauler reversal (what was near)
 ##   --crew-zone-n=K / --crew-zone-log  [v8bot] with --crew-zone: K robots called (0 all); [zone] lines
 ##   --crew-build=type[,seconds]     [v6crew] builds a robot at the bench after a while and logs its hello
+##   --crew-bench=type,type[@S]      [rime-robots] after S s (default 6) lists the workbench's Build rows
+##                                    here and builds each type through the fleet (as the Build button),
+##                                    printing [bench] lines (offered, built, where, first job)
 ##   --crew-cam=i[,dist,height]      [v6crew] a dev camera on robot i (rendered audits of the crew)
 ##   --crew-tour=PREFIX --crew-tour-start=S --crew-tour-stops="i,time,wait_s[,cam_dist,cam_pitch[,ahead_m,side_m]];..."
 ##                                    [art6] play-camera frames: Lumi is put ahead_m in front of robot i and
@@ -118,6 +121,8 @@ static func install(src: Object, parent: Node, lumi: Node3D, cam: SphereCam, wri
 					from.angle_to(crew.unit_dir(nu)) * crew.surface.radius, int(nu["job"]),
 					crew.grid.distance_m(int(nu["job"]), bc) if int(nu["job"]) >= 0 else -1.0, CrewTalk.look_text(crew, nu)])
 		wait.call_deferred()
+	if DevHooks.has("crew-bench"):  # [rime-robots] --crew-bench=type,type[@seconds]: the workbench's real build
+		bench_check(parent, crew, DevHooks.get_s("crew-bench", "scoopie"))
 	if DevHooks.has("crew-cam"):  # [v6crew] --crew-cam=i[,dist,height]: a dev camera watching robot i (renders)
 		var cc := CrewCam.new()
 		cc.crew = crew
@@ -151,6 +156,38 @@ static func install(src: Object, parent: Node, lumi: Node3D, cam: SphereCam, wri
 			crew.spawn("haulbug" if k == 3 else "scoopie", 0, far_around[k + 1], far, "Far-%d" % k)
 		_far_check(src, lumi, crew, far)
 	return crew
+
+
+## [rime-robots] --crew-bench: the workbench's Build rows on this planet and a real build of each type.
+static func bench_check(parent: Node, crew: SphereCrew, spec: String) -> void:
+	var wait_s: float = float(spec.get_slice("@", 1)) if "@" in spec else 6.0
+	var types: PackedStringArray = spec.get_slice("@", 0).split(",", false)
+	var run: Callable = func() -> void:
+		await parent.get_tree().create_timer(wait_s, true, false, true).timeout  # wall clock, runs paused (a CD card)
+		var fleet: Fleet = parent.get("fleet") as Fleet
+		if fleet == null:
+			print("[bench] FAIL no fleet")
+			return
+		GameState.add_currency("cubes", BigNum.from_float(1e6))
+		GameState.add_currency("parts", BigNum.from_float(1e5))
+		var offered: PackedStringArray = []
+		for r: Dictionary in BenchBots.rows(fleet, Callable()):
+			if str(r.get("cat", "")) == "build":
+				offered.append("%s(%s)" % [str(r["id"]).trim_prefix("build_"), str(r.get("state", "ok"))])
+		print("[bench] planet %s offers: %s" % [PlanetRobots.here(), ", ".join(offered)])
+		var at: Vector3 = parent.get("orbit").call("bench_position") if parent.get("orbit") != null else Vector3.ZERO
+		for t: String in types:
+			var why: String = fleet.build_block_reason(t)
+			var r2: Robot = fleet.build(t, at)
+			print("[bench] build %s: %s%s" % [t, "built " + r2.robot_name if r2 != null else "REFUSED", "" if why == "" else " (" + why + ")"])
+		for k: int in 4:
+			await parent.get_tree().create_timer(15.0, true, false, true).timeout
+			for u: Dictionary in crew.units:
+				if not str(u["name"]).begins_with("Test-") and not str(u["name"]).begins_with("Far-"):
+					print("[bench] t+%ds %s %s mode=%s job=%d idle='%s' cells=%d bales=%d hauled=%d body=%s" % [(k + 1) * 15, u["name"], u["type"], u["mode"],
+						int(u["job"]), str(u.get("idle", "")), int(u["log"].get("cells", 0)), int(u["log"].get("bales", 0)), int(u["log"].get("hauled", 0)),
+						"yes" if u.get("bot") != null else "far"])
+	run.call_deferred()
 
 
 ## Watches the far shell's big hex over a far hub and prints how its colour moved.
