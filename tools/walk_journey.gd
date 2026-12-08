@@ -54,6 +54,7 @@ static func run_dev(so: SliceOrbit) -> void:
 	_ground(so)
 	await _before(so)
 	await walk_there(so)
+	await _strayed(so)
 	if not DevHooks.get_s("walk-journey-only", "").contains("walk"):
 		var site: int = _site(so)
 		await WalkTravel._finish_station(so, site, false)
@@ -236,6 +237,40 @@ static func walk_there(so: SliceOrbit) -> Dictionary:
 	_check(hp.title_node() != null and hp.title_reason != "", "the arrival title with why we came ('%s')" % hp.title_reason)
 	await _shot(tree, "2_arrival")
 	return {"secs": gt, "walked_m": walked, "snags": snags.size()}
+
+
+## 4b. [playtest] Out past Garden Row's edge (its systems asleep, its bin out of reach) before any rocket, on
+## its wake step: the beam and the card still point at Garden Row, not home (the step fell back to the
+## home bench: "Head home: follow the beam to the tall smoke", 1.6 km the wrong way). Then back.
+static func _strayed(so: SliceOrbit) -> void:
+	var w: Node = so.w
+	var tree: SceneTree = w.get_tree()
+	var ob: Objectives = w.get("objectives") as Objectives
+	var p: Patch = w.get("patch") as Patch
+	var site: int = _site(so)
+	var pad: Transform3D = so.sites.sm.pad_xf(site)
+	var back: Vector3 = p.global_position
+	var up: Vector3 = pad.origin.normalized()
+	var side: Vector3 = up.cross(Vector3.UP if absf(up.y) < 0.9 else Vector3.RIGHT).normalized()
+	var out: Vector3 = (pad.origin + side * (FarYard.NEAR_BIN_M + 70.0)).normalized()
+	p.global_position = so.globe.terrain.ground(out) + out * 0.3
+	print("%s   stray: Lumi put %.0f m from Garden Row's pad" % [TAG, OrbitUp.ground_dist(p.global_position, pad.origin)])
+	for k: int in 240:  # the frame may still be building Garden Row's systems from the arrival
+		if so.sites.purpose.site < 0:
+			break
+		await WalkTravel._wait(tree, 0.25)
+	await WalkTravel._wait(tree, 1.0)
+	var wt: Variant = ob.waypoint_target()
+	var line: String = ob.situation_hint(0.2)
+	_check(so.sites.purpose.site < 0, "out past Garden Row's edge: its systems sleep (site %d)" % so.sites.purpose.site)
+	_check(wt is Vector3 and (wt as Vector3).distance_to(pad.origin) < 30.0 and not line.contains("Head home"),
+		"past Garden Row's edge on '%s': the beam stays on Garden Row (%s m off), the card says '%s'" % [ob.texts(ob.current())[0],
+			str(int((wt as Vector3).distance_to(pad.origin))) if wt is Vector3 else "no beam", line])
+	p.global_position = back
+	for k: int in 240:
+		if so.sites.purpose.site == site:
+			break
+		await WalkTravel._wait(tree, 0.25)
 
 
 static func hp_site(os_: OrbitSites) -> int:

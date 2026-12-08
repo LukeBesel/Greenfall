@@ -1687,6 +1687,13 @@ func _arc_beam(def: Dictionary, key: String) -> Variant:
 	var os_: OrbitSites = OrbitSites.of(world) if world else null
 	if os_ == null or os_.purpose == null:
 		return null
+	if kind == "landmark" and os_.purpose.site <= 0 and not Hub.rocket_built():
+		# [playtest] Out past the edge of the base Lumi walked to (Garden Row: no rocket yet), the beam
+		# found no landmark and no rocket, the step fell back to the home bench and the card said
+		# "Head home: follow the beam to the tall smoke", 1.6 km from the base it asks to wake.
+		var ns: int = HubPlan.next_site(os_.purpose.planet)
+		if ns > 0 and os_.sm != null and ns < os_.sm.sites.size():
+			return os_.sm.pad_xf(ns).origin
 	if kind == "landmark":
 		# [v9c] At the far station, the beam follows its own chain: while it asks for clean hexes
 		# the hex to clean is outlined (the beam stood on the landmark, which the hexes don't need);
