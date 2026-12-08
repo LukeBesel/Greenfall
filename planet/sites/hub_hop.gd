@@ -25,6 +25,10 @@ const VEIL := Color(0.66, 0.8, 0.95)
 
 var ship: ShipModel
 var flying: bool = false
+## While a hop or an arrival flies: the hub whose pad a save made now puts Lumi by (-1: none). A
+## hop not finished never happened: Lumi stands by the pad he left, where the rocket still is
+## (rocket_site moves on landing). A save in the air stored him over the land between the bases.
+var rest_site: int = -1
 var progress: float = 0.0
 var _focus: Node3D
 var _veil: ColorRect
@@ -94,6 +98,7 @@ func hop_with(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTerra
 	if sm == null or lumi == null or cam == null or terrain == null:
 		return false
 	flying = true
+	rest_site = from_i
 	var a: Transform3D = sm.pad_xf(from_i)
 	var b0: Transform3D = sm.pad_xf(to_i)
 	var dir_a: Vector3 = a.origin.normalized()
@@ -180,6 +185,7 @@ func hop_with(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTerra
 	_focus.queue_free()
 	Audio.play("thud", 1.0, -6.0)
 	flying = false
+	rest_site = -1
 	hopped.emit(to_i)
 	_fade(0.0, true)  # [v6hubs] lifts whatever veil is left (a skipped approach lands behind it)
 	var keep: ShipModel = ship  # parked on the pad until the next hop
@@ -215,6 +221,7 @@ func arrive_with(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTe
 	if flying or sm == null or lumi == null or cam == null or terrain == null:
 		return false
 	flying = true
+	rest_site = to_i
 	var b0: Transform3D = sm.pad_xf(to_i)
 	var dir_b: Vector3 = b0.origin.normalized()
 	var axis: Vector3 = SphereGrid.frame(dir_b).x
@@ -227,6 +234,7 @@ func arrive_with(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTe
 	await _leg(dir_a, axis, 0.0, -a0, false, terrain, lumi, b0.origin)
 	_step_off(sm, lumi, cam, terrain, to_i)
 	flying = false
+	rest_site = -1
 	hopped.emit(to_i)
 	return true
 
@@ -272,6 +280,13 @@ func _step_off(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTerr
 	for c: Node in get_children():
 		if c is ShipModel and c != keep:
 			c.queue_free()
+
+
+## Where Lumi steps off beside hub i's pad (on the ground) and the way he faces: [pos, fwd].
+static func step_spot(sm: SiteManager, terrain: SphereTerrain, i: int) -> Array:
+	var b: Transform3D = sm.pad_xf(i)
+	var step: Vector3 = b * Vector3(4.5, 0, 3.0)
+	return [terrain.ground(step.normalized()), -SphereGrid.frame(step.normalized()).z]
 
 
 ## [v2map] The rocket parked on a pad (planet/sites/orbit_sites.gd shows it once unlocked), or null.
