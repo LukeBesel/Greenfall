@@ -1149,53 +1149,160 @@ static func _old_bus(b: KitMesh.Builder, d: Data, state: String, c: Dictionary) 
 	d.top = Vector3(0, 3.9, -0.6)
 
 
+## The three-lobed shell section of the beacon mast as one skin: rings of Vector3(corner distance,
+## y, corner radius), bottom to top. Corners point back, front-left and front-right; the flat
+## faces between them look front (+Z), back-left and back-right.
+static func _trefoil(rings: PackedVector3Array, steps: int = 6) -> Array:
+	var v := PackedVector3Array()
+	var nn := PackedVector3Array()
+	var cc := PackedColorArray()
+	var uv := PackedVector2Array()
+	var idx := PackedInt32Array()
+	var n: int = rings.size()
+	var per: int = 3 * (steps + 1) + 1
+	for i: int in n:
+		var lo: Vector3 = rings[maxi(i - 1, 0)]
+		var hi: Vector3 = rings[mini(i + 1, n - 1)]
+		var dy: float = maxf(hi.y - lo.y, 0.0001)
+		var g: Vector3 = rings[i]
+		var ao: float = lerpf(0.5, 1.0, clampf((g.y - rings[0].y) / 1.2, 0.0, 1.0))
+		var run: float = 0.0
+		var last := Vector3.ZERO
+		for j: int in per:
+			@warning_ignore("integer_division")
+			var ca: float = deg_to_rad(60.0 + 120.0 * ((j / (steps + 1)) % 3))
+			var fa: float = ca + deg_to_rad(-60.0 + 120.0 * (j % (steps + 1)) / steps)
+			var cdir := Vector3(sin(ca), 0, cos(ca))
+			var dir := Vector3(sin(fa), 0, cos(fa))
+			var p: Vector3 = cdir * g.x + dir * g.z + Vector3(0, g.y, 0)
+			if j > 0:
+				run += p.distance_to(last)
+			last = p
+			v.append(p)
+			nn.append(Vector3(dir.x, -((hi.x - lo.x) / dy * cdir.dot(dir) + (hi.z - lo.z) / dy), dir.z).normalized())
+			cc.append(Color(0.0, ao, 0.5, 1.0))
+			uv.append(Vector2(run, g.y))
+	for i: int in n - 1:
+		for j: int in per - 1:
+			var a: int = i * per + j
+			var e: int = a + per
+			KitMesh._emit_tri(idx, a, a + 1, e + 1, v[a], v[a + 1], v[e + 1], nn[a])
+			KitMesh._emit_tri(idx, a, e + 1, e, v[a], v[e + 1], v[e], nn[a])
+	return [v, nn, cc, uv, idx]
+
+
 # --- Lighthouse (Lake Light) -----------------------------------------------------------------------
-# A beacon tower: one tapered shell with two seams and one band, a lantern room with its lamp
-# behind glass and a gallery to clean it from, a store and a power bank feeding it at the foot.
+# A navigation beacon: a three-lobed composite shell mast that splays at the foot, and on it an
+# open optic head. The lamp stands bare on its neck; a beam with a ring lens at each end turns
+# round it, so the light sweeps. A cranked spine on the landward corner carries the visor over
+# the lamp, the warning light and the weather arm. A climber car on a rail up one face is the service route,
+# the sounder for fog sits on the front face, the power bank and the store stand at the foot.
 
 static func _lighthouse(b: KitMesh.Builder, d: Data, state: String, c: Dictionary) -> void:
 	var h: float = _f(c, "height", 16.0)
-	var r0: float = 2.3
-	var r1: float = 1.5
-	var rad: Callable = func(y: float) -> float: return r1 + (r0 - r1) * pow(1.0 - clampf((y - 1.5) / (h - 1.5), 0.0, 1.0), 1.5)
-	b.cyl("concrete", 3.1, 0.6, _x(Vector3.ZERO, Vector3(0, 22.5, 0)), 0.1, 8)
-	b.box("concrete", Vector3(1.6, 0.3, 0.6), _x(Vector3(0, 0.15, 3.1)), 0.05)
-	b.cyl("paint:frame", r0 + 0.12, 0.95, _x(Vector3(0, 0.6, 0)), 0.06, 24)
-	var body := PackedVector3Array([Vector3(0, 1.5, 0)])
-	for k: int in 11:
-		var y: float = lerpf(1.5, h - 1.1, k / 10.0)
-		body.append(Vector3(rad.call(y), y, 0))
-	body.append(Vector3(r1 + 0.8, h - 0.02, 0))  # the shell flares out to carry the gallery
-	body.append(Vector3(0, h - 0.02, 0))
-	b.add("paint:main", KitMesh.lathe(body, 32), Transform3D.IDENTITY)
-	for sy: float in [h * 0.36, h * 0.62]:
-		b.cyl("paint:frame", (rad.call(sy) as float) + 0.025, 0.07, _x(Vector3(0, sy, 0)), 0.015, 32)
-	_band(b, "paint:accent", h - 2.9, h - 1.5, (rad.call(h - 2.9) as float) + 0.03, (rad.call(h - 1.5) as float) + 0.03, 32)
-	KitProps.hatch(b, _x(Vector3(0, 0.6, r0 + 0.06)), Vector2(1.0, 1.9), state)
-	# Slot windows following the stair inside.
-	var wins: Array = [[h * 0.3, 34.0], [h * 0.49, 6.0], [h * 0.68, -22.0]]
-	for wi: Array in wins:
-		var wy: float = wi[0]
-		var wr: float = rad.call(wy)
-		var wt: Transform3D = _yaw(deg_to_rad(float(wi[1])))
-		b.box("dark_steel", Vector3(0.56, 1.3, 0.3), wt * _x(Vector3(0, wy, wr - 0.04)), 0.05)
-		b.box("rusty" if state == "broken" and wy > h * 0.4 else "glass", Vector3(0.34, 1.08, 0.3), wt * _x(Vector3(0, wy, wr - 0.01)), 0.03)
-	# The gallery, the lantern room (its lamp glows once the hub is awake), the cap.
-	var ly: float = h + 0.18
-	_deck(b, ly, r1 + 1.0, state, 14)
-	b.cyl("paint:frame", 1.42, 0.34, _x(Vector3(0, ly, 0)), 0.05, 18)
-	b.cyl("glass", 1.26, 2.2, _x(Vector3(0, ly + 0.3, 0)), 0.03, 18)
+	var hm: float = h - 2.2  # top of the shell
+	var broken: bool = state == "broken"
+	# The section at height y: corner distance, corner radius; face = flat face, tip = corner.
+	var cd: Callable = func(y: float) -> float:
+		if y < 2.5:
+			return 1.86
+		if y < 8.5:
+			return 0.56 + 1.3 * pow(1.0 - (y - 2.5) / 6.0, 2.8)
+		return lerpf(0.56, 0.38, (y - 8.5) / (hm - 8.5))
+	var cr: Callable = func(y: float) -> float: return lerpf(0.34, 0.27, clampf((y - 0.6) / (hm - 0.6), 0.0, 1.0))
+	var face: Callable = func(y: float) -> float: return (cd.call(y) as float) * 0.5 + (cr.call(y) as float)
+	var tip: Callable = func(y: float) -> float: return (cd.call(y) as float) + (cr.call(y) as float)
+	var skin: Callable = func(y_a: float, y_b: float, n: int, out: float) -> Array:
+		var rings := PackedVector3Array()
+		for k: int in n + 1:
+			var y: float = lerpf(y_a, y_b, float(k) / n)
+			rings.append(Vector3(cd.call(y), y, (cr.call(y) as float) + out))
+		return _trefoil(rings)
+	b.cyl("concrete", 2.75, 0.6, _x(Vector3.ZERO, Vector3(0, 22.5, 0)), 0.1, 8)
+	b.box("concrete", Vector3(1.6, 0.3, 0.6), _x(Vector3(0, 0.15, 2.7)), 0.05)
+	b.add("paint:main", skin.call(0.6, hm, 40, 0.0), Transform3D.IDENTITY)
+	b.add("paint:frame", skin.call(0.6, 1.1, 1, 0.05), Transform3D.IDENTITY)
+	# The shell is three lengths: a collar at each joint, a seam down the middle of each panel.
+	for jy: float in [2.5, 8.5, 11.4]:
+		b.add("paint:frame", skin.call(jy - 0.07, jy + 0.07, 1, 0.022), Transform3D.IDENTITY)
+	for fa: float in [0.0, -120.0]:
+		var seam := PackedVector3Array()
+		for k: int in 25:
+			var y: float = lerpf(3.0 if fa == 0.0 else 1.1, hm - 0.3, k / 24.0)
+			seam.append(_yaw(deg_to_rad(fa)) * Vector3(0, y, (face.call(y) as float) + 0.004))
+		b.tube("paint:frame", seam, 0.022, 4)
+	KitProps.hatch(b, _x(Vector3(0, 0.6, (face.call(1.0) as float) + 0.06)), Vector2(1.0, 1.9), state, "paint:frame")
+	# The sounder on the front face: a horn panel on a standoff.
+	var sy: float = h * 0.63
+	var sz: float = face.call(sy)
+	b.box("dark_steel", Vector3(0.5, 0.9, 0.24), _x(Vector3(0, sy, sz + 0.06)), 0.03)
+	b.box("paint:frame", Vector3(0.9, 1.34, 0.3), _x(Vector3(0, sy, sz + 0.3), Vector3(0, 0, 8 if broken else 0)), 0.06)
 	for k: int in 6:
-		if state == "broken" and k == 4:
+		if broken and k % 4 == 1:
 			continue
-		var a: float = TAU * k / 6.0 + 0.3
-		b.rod("paint:frame", Vector3(cos(a) * 1.29, ly + 0.3, sin(a) * 1.29), Vector3(cos(a) * 1.29, ly + 2.5, sin(a) * 1.29), 0.06, 6)
-	var cy: float = ly + 2.46
-	var cap := PackedVector3Array([Vector3(0, cy, 0), Vector3(1.62, cy, 1), Vector3(1.62, cy + 0.16, 1), Vector3(1.3, cy + 0.42, 0), Vector3(0.7, cy + 0.62, 0), Vector3(0.26, cy + 0.68, 1), Vector3(0.26, cy + 0.9, 1), Vector3(0, cy + 0.9, 0)])
-	b.add("paint:frame", KitMesh.lathe(cap, 18), Transform3D.IDENTITY)
-	b.add("trim:red", KitMesh.bevel_cylinder(0.14, 0.24, 0.05, 10), _x(Vector3(0, cy + 0.9, 0)))
+		@warning_ignore("integer_division")
+		var hp := Vector3(-0.21 + 0.42 * (k % 2), sy - 0.4 + 0.4 * (k / 2), sz + 0.43)
+		b.cyl("dark_steel", 0.16, 0.08, _x(hp, Vector3(90, 0, 0)), 0.02, 12)
+		b.cyl("paint:pipe", 0.07, 0.1, _x(hp, Vector3(90, 0, 0)), 0.02, 8)
+	# The service route: a rail up the back-right face and the climber car that rides it.
+	var lf: Transform3D = _yaw(deg_to_rad(120.0))
+	var rail_top: float = hm - 0.5
+	for sx: float in [-0.2, 0.2]:
+		var rail := PackedVector3Array()
+		for k: int in 25:
+			var y: float = lerpf(0.75, rail_top, k / 24.0)
+			rail.append(lf * Vector3(sx, y, (face.call(y) as float) + 0.09))
+		b.tube("paint:rail", rail, 0.035, 6)
+	for k: int in 10:
+		var y: float = lerpf(1.0, rail_top - 0.1, k / 9.0)
+		b.box("dark_steel", Vector3(0.56, 0.08, 0.14), lf * _x(Vector3(0, y, (face.call(y) as float) + 0.05)), 0.015)
+	b.box("hazard", Vector3(0.6, 0.1, 0.2), lf * _x(Vector3(0, rail_top, (face.call(rail_top) as float) + 0.09)), 0.02)
+	var car_y: float = h * 0.55 if broken else 1.0
+	var car: Transform3D = lf * _x(Vector3(0, car_y, (face.call(car_y + 0.5) as float) + 0.14), Vector3(0, 0, -7 if broken else 0))
+	b.box("paint:frame", Vector3(0.62, 1.15, 0.12), car * _x(Vector3(0, 0.6, 0.02)), 0.03)
+	b.box("paint:frame", Vector3(0.9, 0.1, 0.74), car * _x(Vector3(0, 0.05, 0.4)), 0.03)
+	b.box("hazard", Vector3(0.92, 0.06, 0.06), car * _x(Vector3(0, 0.05, 0.78)), 0.015)
+	KitProps.railing(b, car, Vector3(-0.42, 0.1, 0.08), Vector3(-0.42, 0.1, 0.74), 1.0, "paint:rail", state)
+	KitProps.railing(b, car, Vector3(0.42, 0.1, 0.74), Vector3(0.42, 0.1, 0.08), 1.0, "paint:rail", state)
+	KitProps.railing(b, car, Vector3(-0.42, 0.1, 0.74), Vector3(0.42, 0.1, 0.74), 1.0, "paint:rail", state)
+	# The head: collar, turntable, and the bare lamp on a thin neck (warm once the hub is awake).
+	b.add("paint:frame", skin.call(hm - 0.5, hm, 1, 0.03), Transform3D.IDENTITY)
+	b.cyl("paint:frame", (face.call(hm) as float) + 0.1, 0.3, _x(Vector3(0, hm - 0.02, 0)), 0.05, 20)
+	b.cyl("dark_steel", 0.4, 0.24, _x(Vector3(0, hm + 0.28, 0)), 0.04, 16)
+	b.cyl("paint:frame", 0.2, 1.0, _x(Vector3(0, hm + 0.5, 0)), 0.03, 12)
+	b.cyl("paint:frame", 0.58, 0.12, _x(Vector3(0, hm + 1.4, 0)), 0.03, 16)
+	b.cyl("trim:warm", 0.5, 1.7, _x(Vector3(0, hm + 1.5, 0)), 0.08, 18)
+	b.cyl("paint:frame", 0.58, 0.12, _x(Vector3(0, hm + 3.18, 0)), 0.03, 16)
+	# The spine: a cranked arm off the landward corner that carries the visor over the lamp (its
+	# sector is dark anyway), the warning light and the weather arm.
+	var hy: float = hm + 3.9
+	var sp: float = -2.0
+	var s_a := Vector3(0, hm - 3.6, -(tip.call(hm - 3.6) as float) + 0.12)
+	var s_b := Vector3(0, hm - 0.5, sp)
+	b.box("paint:frame", Vector3(0.44, s_a.distance_to(s_b) + 0.3, 0.32), _x((s_a + s_b) * 0.5, Vector3(rad_to_deg(atan2(s_b.z - s_a.z, s_b.y - s_a.y)), 0, 0)), 0.06)
+	b.cyl("paint:frame", 0.3, 0.6, _x(s_b + Vector3(0.3, 0, 0), Vector3(0, 0, 90)), 0.05, 14)
+	b.box("paint:frame", Vector3(0.44, hy - s_b.y + 0.1, 0.32), _x(Vector3(0, (hy + s_b.y) * 0.5 + 0.05, sp)), 0.06)
+	b.box("paint:frame", Vector3(0.26, 0.2, -sp - 0.3), _x(Vector3(0, hm - 0.1, (sp - 0.3) * 0.5)), 0.04)
+	var ht: Transform3D = _x(Vector3(0, hy, sp), Vector3(14, 0, -8) if broken else Vector3(5, 0, 0))
+	b.box("dark_steel", Vector3(2.0, 0.08, 4.1), ht * _x(Vector3(0, 0.02, 1.85)), 0.02)
+	b.box("paint:accent", Vector3(2.2, 0.36, 4.3), ht * _x(Vector3(0, 0.22, 1.85)), 0.15, 2)
+	b.box("paint:frame", Vector3(1.8, 0.12, 3.9), ht * _x(Vector3(0, 0.43, 1.85)), 0.04)
+	b.box("paint:frame", Vector3(0.6, 0.3, 0.7), ht * _x(Vector3(0, 0.62, 0.05)), 0.06)
+	b.rod("paint:frame", ht * Vector3(0, 0.7, 0), ht * Vector3(0, 1.05, 0), 0.05, 8)
+	b.add("trim:red", KitMesh.bevel_cylinder(0.15, 0.24, 0.05, 10), ht * _x(Vector3(0, 1.05, 0)))
+	# The weather arm off the spine: wind cups on a stub, a sensor box under the arm.
+	var wy: float = hy - 0.6
+	var w_end := Vector3(2.7, wy - (1.1 if broken else 0.0), sp)
+	b.rod("paint:rail", Vector3(0.2, wy, sp), w_end, 0.05, 8)
+	b.box("paint:main", Vector3(0.3, 0.36, 0.3), _x(Vector3(0.2, wy - 0.24, sp).lerp(w_end + Vector3(0, -0.24, 0), 0.55)), 0.05)
+	if not broken:
+		b.rod("paint:rail", w_end, w_end + Vector3(0, 0.6, 0), 0.035, 6)
+		for k: int in 3:
+			var wd: Vector3 = _yaw(TAU * k / 3.0) * Vector3(0, 0, 0.3)
+			b.rod("paint:rail", w_end + Vector3(0, 0.6, 0), w_end + Vector3(0, 0.6, 0) + wd, 0.018, 5)
+			b.cyl("paint:frame", 0.085, 0.12, _x(w_end + Vector3(0, 0.54, 0) + wd), 0.03, 8)
 	d.solids.append([Vector3(0, 2.0, 0), Vector3(4.8, 4.0, 4.8)])
-	# The keeper's store, and a power bank on a skid with its feed into the tower.
+	# The keeper's store, and a power bank on a skid with its feed into the mast.
 	var hs: Transform3D = _x(Vector3(-3.9, 0, 0.6))
 	b.box("concrete", Vector3(2.8, 0.2, 2.4), hs * _x(Vector3(0, 0.1, 0)), 0.05)
 	b.box("paint:main", Vector3(2.3, 1.9, 1.9), hs * _x(Vector3(0, 1.15, 0)), 0.2, 2)
@@ -1209,15 +1316,44 @@ static func _lighthouse(b: KitMesh.Builder, d: Data, state: String, c: Dictionar
 	for sx: float in [-0.35, 0.35]:
 		b.box("paint:frame", Vector3(0.06, 0.74, 0.98), bo * _x(Vector3(sx, 0.52, 0)), 0.015)
 	var feed: Vector3 = bo * Vector3(-0.95, 0.8, 0)
-	KitProps.pipe_run(b, Transform3D.IDENTITY, PackedVector3Array([feed, Vector3(feed.x, 0, feed.z).normalized() * (r0 + 0.05) + Vector3(0, 0.95, 0)]), 0.09, "paint:pipe")
+	KitProps.pipe_run(b, Transform3D.IDENTITY, PackedVector3Array([feed, Vector3(feed.x, 0, feed.z).normalized() * 1.95 + Vector3(0, 0.9, 0)]), 0.09, "paint:pipe")
 	d.solids.append([Vector3(3.8, 0.5, 0.8), Vector3(2.8, 1.0, 2.2)])
-	if state == "broken":
+	if broken:
 		for k: int in 4:
-			var ry: float = 4.0 + k * 2.6
-			b.box("rusty", Vector3(1.0, 0.8, 0.06), _yaw(0.6 + k * 1.9) * _x(Vector3(0, ry, (rad.call(ry) as float) + 0.005)), 0.02)
+			var ry: float = 4.2 + k * 2.7
+			b.box("rusty", Vector3(0.5, 0.9, 0.05), _yaw(deg_to_rad(-120.0 if k % 2 == 0 else 0.0)) * _x(Vector3(0.12 * (k - 1.5), ry, (face.call(ry) as float) + 0.005)), 0.02)
 		KitProps.debris(b, _x(Vector3(0, 0, 3.6)), 3.0, 8)
 	else:
-		b.lights.append({"pos": Vector3(0, h + 1.3, 0), "color": KitMat.GLOW["warm"], "range": 30.0, "energy": 3.0})
-		b.lights.append({"pos": Vector3(0, 3.2, r0 + 1.2), "color": KitMat.GLOW["warm"], "range": 7.0, "energy": 1.2})
+		b.lights.append({"pos": Vector3(0, hm + 2.35, 0), "color": KitMat.GLOW["warm"], "range": 30.0, "energy": 3.0})
+		b.lights.append({"pos": Vector3(0, 3.2, 2.9), "color": KitMat.GLOW["warm"], "range": 7.0, "energy": 1.2})
 	d.kiosk = Vector3(1.6, 0, 4.2)
 	d.top = Vector3(0, h + 4.0, 0)
+	# The optic: a beam on the lamp's neck with an open ring lens standing at each end. It turns
+	# round the lamp when the beacon is awake, so the two beams sweep.
+	d.spin_at = Vector3(0, hm + 1.0, 0)
+	d.spin_axis = Vector3.UP
+	d.spin_speed = _f(c, "spin", 0.25)
+	var pal: Dictionary = b.palette
+	d.spin_mesh = KitMesh.cached("landmark:optic:%s:%d" % [state, pal.hash()], func() -> Resource:
+		var w := KitMesh.Builder.new(9, pal, state)
+		var arm: float = 1.35
+		w.cyl("paint:frame", 0.4, 0.24, Transform3D.IDENTITY, 0.03, 16)
+		w.box("paint:frame", Vector3(0.3, 0.16, arm * 2.0 + 0.2), _x(Vector3(0, 0.12, 0), Vector3(0, rad_to_deg(-0.5), 0)), 0.04)
+		w.box("paint:main", Vector3(0.9, 0.2, 0.9), _x(Vector3(0, 0.12, 0), Vector3(0, 45, 0)), 0.05)
+		for k: int in 2:
+			var t: Transform3D = _yaw(PI * k - 0.5)
+			if state == "broken" and k == 0:
+				w.box("paint:frame", Vector3(0.24, 0.5, 0.12), t * _x(Vector3(0, 0.4, arm), Vector3(0, 0, 12)), 0.03)
+				continue
+			if state == "broken":
+				t = t * _x(Vector3(0, 0, 0), Vector3(-9, 0, 0))
+			var lc := Vector3(0, 1.3, arm)
+			_ring(w, "paint:frame", t * lc, Vector3.RIGHT, Vector3.UP, 1.0, 0.075, 28, 8)
+			_ring(w, "paint:pipe", t * lc, Vector3.RIGHT, Vector3.UP, 0.7, 0.045, 24, 6)
+			_ring(w, "paint:pipe", t * lc, Vector3.RIGHT, Vector3.UP, 0.4, 0.045, 18, 6)
+			for s: int in 4:
+				var sa: float = TAU * s / 4.0 + PI * 0.25
+				var sd := Vector3(cos(sa), sin(sa), 0)
+				w.rod("paint:pipe", t * (lc + sd * 0.4), t * (lc + sd * 1.0), 0.025, 5)
+			w.box("paint:frame", Vector3(0.3, 0.26, 0.22), t * _x(Vector3(0, 0.27, arm)), 0.04)
+		return w.commit()) as ArrayMesh

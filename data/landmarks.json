@@ -12,7 +12,7 @@
 		"smokestack": {"accent": "#a8482f", "height": 26.0, "foot": 7.3},
 		"tower_crane": {"accent": "#c98a2b", "height": 20.0, "jib": 13.0, "spin": 0.06, "foot": 4.6},
 		"old_bus": {"accent": "#c98a2b", "length": 9.0, "foot": 6.0},
-		"lighthouse": {"accent": "#a8482f", "height": 16.0, "foot": 5.6}
+		"lighthouse": {"accent": "#a8482f", "height": 16.0, "foot": 5.6, "spin": 0.25}
 	},
 	"planets": {
 		"verdance": {},
