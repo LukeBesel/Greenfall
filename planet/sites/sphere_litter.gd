@@ -54,6 +54,7 @@ const KINDS: Array = [
 const ITEM_SLOTS: Array[int] = [1, 2, 1, 2, 3, 1, 2, 3, 1]  # the nine tiny-item draws -> bottle, can, tin
 const LOGIC_MESHES: int = 13  # the piece stream still draws among 4 sheets + 9 items
 const SHEET_TILT: float = 0.5  # share of the old tilt a (larger, flatter) sheet keeps
+const GAP_KEEP: float = 0.22  # [a2] share of the pieces drawn between the drifts
 const SHEET_LIFT: float = 0.035  # metres: the drawn ground can stand a few cm over the height the carpet is laid on
 var _art: bool = false
 var _litter_mat: ShaderMaterial
@@ -135,24 +136,14 @@ func _process(_delta: float) -> void:
 
 ## [art3] The new carpet's meshes: one sheet (a shallow tent, 4 triangles) and three small items.
 func _build_meshes() -> void:
-	# Off by default until it has been seen in a rendered game frame: the first render showed no sheets
-	# (laid under the drawn ground); SHEET_LIFT is the fix, not yet looked at. `--litter-art` turns it on.
-	if not JunkLooks.enabled() or not DevHooks.has("litter-art"):
+	# [a2] On by default (`--no-litter-art`: the old tinted quads). The first renders "showed no sheets":
+	# that was the tour, not the carpet: after a teleport the cells are laid again over several
+	# seconds, so a tour stop must wait 15 s or more before its frame.
+	if not JunkLooks.enabled() or DevHooks.has("no-litter-art"):
 		await super()
 		return
 	_art = true
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var pts: Array[Vector3] = [Vector3(-0.5, 0, -0.5), Vector3(0.5, 0, -0.5), Vector3(0.5, 0, 0.5), Vector3(-0.5, 0, 0.5)]
-	var top := Vector3(0.06, 0.05, -0.04)
-	for k: int in 4:
-		for p: Vector3 in [pts[k], pts[(k + 1) % 4], top]:
-			st.set_color(Color.WHITE)
-			st.set_uv(Vector2(p.x + 0.5, p.z + 0.5))
-			st.set_normal(Vector3.UP)
-			st.add_vertex(p)
-	st.generate_tangents()
-	_meshes.append(st.commit())
+	_meshes.append(sheet_mesh())
 	await JunkLooks.fetch()
 	_meshes.append(JunkLooks.kit_item("bottle_pet", 1))
 	_meshes.append(JunkLooks.kit_item("can_crushed", 1))
@@ -166,14 +157,35 @@ func _build_meshes() -> void:
 
 func _litter_material() -> ShaderMaterial:
 	if _litter_mat == null:
-		_litter_mat = ShaderMaterial.new()
-		_litter_mat.shader = load("res://art/shaders/litter_carpet.gdshader")
-		_litter_mat.set_shader_parameter("atlas", load("res://art/models/junk/litter_atlas.png"))
-		_litter_mat.set_shader_parameter("normal_atlas", load("res://art/models/junk/litter_normal.png"))
-		var r: float = CARPET_RANGE[clampi(Settings.quality, 0, 3)]
-		_litter_mat.set_shader_parameter("fade_from", r * 0.4)
-		_litter_mat.set_shader_parameter("fade_to", r)
+		_litter_mat = litter_material_for(CARPET_RANGE[clampi(Settings.quality, 0, 3)])
 	return _litter_mat
+
+
+## [art3] The carpet's one sheet: a shallow tent (4 triangles) a metre square, scaled per piece.
+static func sheet_mesh() -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var pts: Array[Vector3] = [Vector3(-0.5, 0, -0.5), Vector3(0.5, 0, -0.5), Vector3(0.5, 0, 0.5), Vector3(-0.5, 0, 0.5)]
+	var top := Vector3(0.06, 0.05, -0.04)
+	for k: int in 4:
+		for p: Vector3 in [pts[k], pts[(k + 1) % 4], top]:
+			st.set_color(Color.WHITE)
+			st.set_uv(Vector2(p.x + 0.5, p.z + 0.5))
+			st.set_normal(Vector3.UP)
+			st.add_vertex(p)
+	st.generate_tangents()
+	return st.commit()
+
+
+## The carpet's material for a draw range of r metres.
+static func litter_material_for(r: float) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = load("res://art/shaders/litter_carpet.gdshader")
+	m.set_shader_parameter("atlas", load("res://art/models/junk/litter_atlas.png"))
+	m.set_shader_parameter("normal_atlas", load("res://art/models/junk/litter_normal.png"))
+	m.set_shader_parameter("fade_from", r * 0.4)
+	m.set_shader_parameter("fade_to", r)
+	return m
 
 
 ## [art3] Integer-hash value noise over world metres (thread-safe; the drifts cross cell borders).
@@ -292,7 +304,7 @@ func _compute_cell(c: int) -> Dictionary:
 		var col: Color = _color(rng) if m < 4 else Color.WHITE
 		if _art and m < 4:
 			# [art3] a kind for this spot: paper and cardboard in the drifts, small dark stuff between
-			var drift: float = smoothstep(0.44, 0.60, _grid_h(zg, lx, lz))
+			var drift: float = smoothstep(0.45, 0.6, _grid_h(zg, lx, lz))
 			var pick: float = lr.randf() * lerpf(w_gap, w_drift, drift)
 			var kind: int = KINDS.size() - 1
 			for ki: int in KINDS.size():
@@ -302,10 +314,13 @@ func _compute_cell(c: int) -> Dictionary:
 					break
 			y += SHEET_LIFT
 			var kd2: Array = KINDS[kind]
-			var grow: float = scl * lerpf(0.8, 1.05, drift)
+			# [a2] Between the drifts most pieces are not drawn (the ground shows, as in the owner's
+			# target); big sheets are rare outside a drift. The piece itself stays (sweep, counts).
+			var keep: float = lerpf(GAP_KEEP, 1.0, drift) * (1.0 if float(kd2[0]) < 0.3 else lerpf(0.35, 1.0, drift))
+			var grow: float = scl * lerpf(0.6, 0.85, drift) * (0.0 if lr.randf() > keep else 1.0)
 			bas = bas.rotated(Vector3.RIGHT, tilt * SHEET_TILT) * Basis.from_scale(Vector3(float(kd2[0]) * grow, (float(kd2[0]) + float(kd2[1])) * 0.5 * grow, float(kd2[1]) * grow))
-			var v: float = lr.randf_range(0.62, 1.0) * lerpf(0.8, 1.0, drift)
-			var warm: float = lr.randf_range(-0.05, 0.05)
+			var v: float = lr.randf_range(0.42, 0.78) * lerpf(0.8, 1.0, drift)  # damp and soiled, not fresh paper
+			var warm: float = lr.randf_range(-0.03, 0.06)
 			col = Color(v * (1.0 + warm), v, v * (1.0 - warm), (float(kind) + 0.5) / 16.0)
 		else:
 			bas = bas.rotated(Vector3.RIGHT, tilt)

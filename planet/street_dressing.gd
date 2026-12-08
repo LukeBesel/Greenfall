@@ -21,8 +21,10 @@ const NEAR_R: float = 52.0           # facades farther than this from the hub ge
 const FLOOR_H: float = 3.0
 const BAY: float = 3.0
 
-const AWNING: Array[Color] = [Color(0.04, 0.48, 0.47), Color(0.88, 0.36, 0.28), Color(0.86, 0.6, 0.12),
-	Color(0.14, 0.28, 0.66), Color(0.68, 0.12, 0.13), Color(0.13, 0.43, 0.28)]
+# [a2] Faded cloth and enamel, on the art direction's palette (docs/ART_DIRECTION.md 2 and 9.1): were
+# six saturated colours, the loudest things in every town view.
+const AWNING: Array[Color] = [Color(0.27, 0.4, 0.36), Color(0.5, 0.25, 0.18), Color(0.58, 0.46, 0.2),
+	Color(0.2, 0.26, 0.38), Color(0.42, 0.15, 0.13), Color(0.26, 0.34, 0.2)]
 ## Vertex-colour alpha selects the material class in deco.gdshader.
 const FABRIC: float = 1.0
 const STEEL: float = 0.5
@@ -34,10 +36,10 @@ const PLASTIC: Array[Color] = [Color(0.86, 0.12, 0.1), Color(0.1, 0.35, 0.85), C
 const BULB_COLORS: Array[Color] = [Color(1.0, 0.2, 0.18), Color(0.2, 1.0, 0.35), Color(0.25, 0.45, 1.0),
 	Color(1.0, 0.85, 0.2), Color(1.0, 0.3, 0.8), Color(0.2, 0.9, 1.0)]
 const WARM := Color(1.0, 0.72, 0.36)
-const PENNANT: Array[Color] = [Color(0.95, 0.2, 0.2), Color(0.98, 0.78, 0.1), Color(0.1, 0.6, 0.85),
-	Color(0.2, 0.7, 0.35), Color(0.95, 0.5, 0.7), Color(0.98, 0.98, 0.95), Color(0.2, 0.3, 0.85), Color(1.0, 0.5, 0.1)]
-const LAUNDRY: Array[Color] = [Color(0.95, 0.95, 0.92), Color(0.55, 0.75, 0.95), Color(0.9, 0.25, 0.25),
-	Color(0.98, 0.8, 0.25), Color(0.3, 0.35, 0.6), Color(0.95, 0.6, 0.7), Color(0.4, 0.7, 0.45), Color(0.98, 0.98, 0.98)]
+const PENNANT: Array[Color] = [Color(0.52, 0.24, 0.2), Color(0.62, 0.5, 0.24), Color(0.3, 0.38, 0.46),
+	Color(0.72, 0.67, 0.56), Color(0.52, 0.24, 0.2), Color(0.72, 0.67, 0.56), Color(0.3, 0.38, 0.46), Color(0.62, 0.5, 0.24)]
+const LAUNDRY: Array[Color] = [Color(0.74, 0.72, 0.66), Color(0.42, 0.5, 0.58), Color(0.52, 0.24, 0.2),
+	Color(0.62, 0.52, 0.3), Color(0.25, 0.28, 0.38), Color(0.6, 0.46, 0.44), Color(0.36, 0.44, 0.32), Color(0.7, 0.69, 0.66)]
 const SHOP_NAMES: Array[String] = ["HARDWARE", "BAKERY", "TAILOR", "PHARMACY", "BOOKS", "BICYCLES",
 	"RADIO & TV", "GROCER", "FISH MARKET", "LOCKSMITH", "SHOE REPAIR", "PAWN"]
 const NEON: Array = [["NOODLES", Color(1.0, 0.45, 0.2)], ["OPEN", Color(1.0, 0.15, 0.25)], ["LAUNDRY", Color(0.2, 0.85, 1.0)],

@@ -3,27 +3,29 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b3dlp4h17snj3"
-path="res://.godot/imported/spray_paint_bottles_nor_gl_1k.jpg-63c548b7aa761969e1b56465c9ad028c.ctex"
+path.s3tc="res://.godot/imported/spray_paint_bottles_nor_gl_1k.jpg-63c548b7aa761969e1b56465c9ad028c.s3tc.ctex"
+path.etc2="res://.godot/imported/spray_paint_bottles_nor_gl_1k.jpg-63c548b7aa761969e1b56465c9ad028c.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/vendor/polyhaven/models/spray_paint_bottles/textures/spray_paint_bottles_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/spray_paint_bottles_nor_gl_1k.jpg-63c548b7aa761969e1b56465c9ad028c.ctex"]
+dest_files=["res://.godot/imported/spray_paint_bottles_nor_gl_1k.jpg-63c548b7aa761969e1b56465c9ad028c.s3tc.ctex", "res://.godot/imported/spray_paint_bottles_nor_gl_1k.jpg-63c548b7aa761969e1b56465c9ad028c.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

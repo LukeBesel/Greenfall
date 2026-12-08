@@ -28,6 +28,13 @@ State on 8 Dec, 02:30 UTC:
 - **Open with the owner:** amber (not violet) as the guide colour; the Cradle landing in the ending; screens style B; far-base
   bench / Bot Bay / robot steps required or optional (PR 25).
 
+### Track A2 art-town (branch `art/town`), stage 1, 8 Dec
+What looked cheap and where each point stands: `docs/art/TOWN_LOOK.md`; boards `docs/art/town_stage1_streets.jpg`,
+`docs/art/town_stage1_clean.jpg`. Done: streets and pavements as one dark damp surface that shows the clean-up
+(`planet/sites/town_road.gd`, `art/shaders/town_road.gdshader`), darker ground and shallow puddles, the litter art on by default
+in drifts, mipmaps on the town kit and junk textures (the facade sparkle), ivy cards on, murals / bunting / awnings faded to the
+art direction's palette. Next: junk heaps and clusters, kit plastics, forecourts, mural design, ivy shape, skyline, far shore.
+
 ## Hand-off, 26 Nov 2026 (the owner's usage ran out; all helpers stopped)
 
 Main line `claude/kind-wright-rhxixd` (PR #1) at a15039c, CI green, published as the rolling `latest` release on 26 Nov

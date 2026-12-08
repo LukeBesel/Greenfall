@@ -3,27 +3,29 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://o8w15jsc5jpu"
-path="res://.godot/imported/utility_box_01_nor_gl_1k.jpg-2c4a9a80de01214f59e618b0be2a45bb.ctex"
+path.s3tc="res://.godot/imported/utility_box_01_nor_gl_1k.jpg-2c4a9a80de01214f59e618b0be2a45bb.s3tc.ctex"
+path.etc2="res://.godot/imported/utility_box_01_nor_gl_1k.jpg-2c4a9a80de01214f59e618b0be2a45bb.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/vendor/polyhaven/models/utility_box_01/textures/utility_box_01_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/utility_box_01_nor_gl_1k.jpg-2c4a9a80de01214f59e618b0be2a45bb.ctex"]
+dest_files=["res://.godot/imported/utility_box_01_nor_gl_1k.jpg-2c4a9a80de01214f59e618b0be2a45bb.s3tc.ctex", "res://.godot/imported/utility_box_01_nor_gl_1k.jpg-2c4a9a80de01214f59e618b0be2a45bb.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

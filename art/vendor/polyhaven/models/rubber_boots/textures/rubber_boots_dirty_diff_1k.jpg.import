@@ -3,19 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://80vpfe6b80fi"
-path="res://.godot/imported/rubber_boots_dirty_diff_1k.jpg-e272acc95275891449076b9d9a93956a.ctex"
+path.s3tc="res://.godot/imported/rubber_boots_dirty_diff_1k.jpg-e272acc95275891449076b9d9a93956a.s3tc.ctex"
+path.etc2="res://.godot/imported/rubber_boots_dirty_diff_1k.jpg-e272acc95275891449076b9d9a93956a.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/vendor/polyhaven/models/rubber_boots/textures/rubber_boots_dirty_diff_1k.jpg"
-dest_files=["res://.godot/imported/rubber_boots_dirty_diff_1k.jpg-e272acc95275891449076b9d9a93956a.ctex"]
+dest_files=["res://.godot/imported/rubber_boots_dirty_diff_1k.jpg-e272acc95275891449076b9d9a93956a.s3tc.ctex", "res://.godot/imported/rubber_boots_dirty_diff_1k.jpg-e272acc95275891449076b9d9a93956a.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -23,7 +25,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
