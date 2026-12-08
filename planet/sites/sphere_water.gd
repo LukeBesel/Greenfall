@@ -47,6 +47,13 @@ func setup_globe(g: Node) -> void:
 			_tint(c))
 	EventBus.hex_cleaned.connect(_on_clean)
 
+	# [water] life: junk afloat on polluted cells; reeds, lily pads and shore rocks on clean shallows
+	# (planet/sites/water_life.gd; it follows the same near ring and frees with these cells).
+	var life := WaterLife.new()
+	life.name = "WaterLife"
+	add_child(life)
+	life.setup(self, g)
+
 
 func _on_near(added: PackedInt32Array, removed: PackedInt32Array) -> void:
 	for c: int in removed:
