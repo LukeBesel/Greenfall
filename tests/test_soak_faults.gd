@@ -44,3 +44,104 @@ func test_lumi_does_not_move_in_the_tick_he_is_taken_out_of_play() -> void:
 	assert_eq(lumi.process_mode, Node.PROCESS_MODE_DISABLED)
 	assert_eq(lumi.sphere_motor.hv, hv0, "the motor did not step after the boarding")
 	assert_eq(lumi.global_position, p0, "nor did he move")
+
+
+# --- A Haul Bug's load at the conveyor's hopper ------------------------------------------------
+
+var _g5: SphereGrid
+var _t5: SphereTerrain
+
+
+## A crew on a small globe with the conveyor built at its hub, and a Haul Bug by the hopper.
+func _crew_at_a_conveyor() -> Dictionary:
+	if _g5 == null:
+		_g5 = SphereGrid.new()
+		_g5.generate(5)
+		_g5.radius_m = SphereGrid.radius_for(5, 10.0)
+		_t5 = SphereTerrain.new(_g5, 7)
+	var cells := SphereCells.new(_g5.cell_count())
+	cells.junk.fill(0.0)
+	cells.state.fill(1)
+	cells.refresh_all()
+	var surface := SphereSurface.new(_g5.radius_m)
+	surface.height_fn = _t5.height
+	surface.cell_fn = func(p: Vector3, _h: int) -> int: return _g5.cell_at(p)
+	surface.center_fn = func(c: int) -> Vector3: return _g5.centers[c]
+	var crew := SphereCrew.new()
+	crew.visuals = false
+	add_child_autofree(crew)
+	crew.setup(_g5, cells, null, surface, SphereSwarm.new(surface))
+	crew.hub_cell = 100
+	crew.depot_cell = 100
+	var lumi := Node3D.new()
+	add_child_autofree(lumi)
+	var up: Vector3 = _g5.centers[100]
+	lumi.global_position = surface.ground(up)
+	crew.focus = lumi
+	var st := Stations.new()
+	add_child_autofree(st)
+	st.global_transform = Transform3D(SphereMath.basis_from_up_fwd(up, SphereMath.any_perpendicular(up)), surface.ground(up))
+	Research.grant("conveyor")
+	GameState.world["hub_level"] = 5
+	assert_true(st.build("conveyor"), "the conveyor is built")
+	st.conveyor.set_process(false)  # the belt takes nothing while the test looks
+	var cubes: Array[JunkCube] = []
+	crew.add_cube_fn = func(c: JunkCube) -> void:
+		add_child_autofree(c)
+		cubes.append(c)
+	var u: Dictionary = crew.spawn("haulbug", 0, 100)
+	(u["bot"] as Node3D).global_position = st.conveyor._g(st.conveyor.hopper_pos() + Vector3(1.6, 0.0, 0.0))
+	return {"crew": crew, "unit": u, "conveyor": st.conveyor, "cubes": cubes}
+
+
+func _unload(w: Dictionary, n: int) -> void:
+	var u: Dictionary = w["unit"]
+	for k: int in n:
+		(u["carry"] as Array).append(10.0)
+	u["drop"] = "conveyor"
+	u["mode"] = "to_depot"
+	(w["crew"] as SphereCrew)._arrive(u)
+
+
+## Soak: '[bales] WARN 9 bales in the air (top 7.5 m); 9 bales on an E spot' on the home pad, again
+## and again, with 'base 1: 43 waiting'. A Haul Bug stacked its whole load in one column on the
+## hopper (0.7 m apart): the column fell over, the bales lay round the pad, the crew took them
+## back and the Haul Bugs fetched and stacked them again.
+func test_a_haul_bug_lays_its_load_on_the_hopper_pad_not_in_a_tower() -> void:
+	var cur: Dictionary = GameState.currencies.duplicate()
+	var flags: Dictionary = GameState.flags.duplicate(true)
+	var world: Dictionary = GameState.world
+	var ups: Dictionary = GameState.upgrades.duplicate()
+	var stats: Dictionary = GameState.stats.duplicate(true)
+	GameState.currencies = {}
+	GameState.flags = {}
+	GameState.world = {}
+	GameState.upgrades = {}
+	GameState.stats = {}
+	GameState.add_currency("cubes", BigNum.from_float(1.0e7))
+	GameState.add_currency("parts", BigNum.from_float(1.0e6))
+	var w: Dictionary = _crew_at_a_conveyor()
+	var crew: SphereCrew = w["crew"]
+	var cv: Conveyor = w["conveyor"]
+	var cubes: Array[JunkCube] = w["cubes"]
+	var cashed0: float = crew.cashed
+	_unload(w, 7)
+	assert_between(cubes.size(), 1, 4, "the pad takes what lies on it side by side")
+	for c: JunkCube in cubes:
+		assert_true(cv.pad_contains(c.global_position), "a bale put down is on the hopper's pad (the belt takes it, the crew leaves it): %s" % str(cv._l(c.global_position)))
+		assert_lt(cv._l(c.global_position).y, 1.3, "and not up in the air")
+	for i: int in cubes.size():
+		for j: int in range(i + 1, cubes.size()):
+			assert_gt(cubes[i].global_position.distance_to(cubes[j].global_position), 0.66, "no bale inside another")
+	assert_almost_eq(crew.cashed - cashed0, 10.0 * (7 - cubes.size()) * Hub.trade_mult(), 0.01, "the rest of the load is sold, none lost")
+	assert_eq((w["unit"]["carry"] as Array).size(), 0, "the Haul Bug is empty")
+	# The next load while those still lie there: nothing on top of them.
+	var n1: int = cubes.size()
+	_unload(w, 7)
+	assert_eq(cubes.size(), n1, "a full pad takes no more")
+	assert_almost_eq(crew.cashed - cashed0, 10.0 * (14 - n1) * Hub.trade_mult(), 0.01, "that load is sold")
+	GameState.currencies = cur
+	GameState.flags = flags
+	GameState.world = world
+	GameState.upgrades = ups
+	GameState.stats = stats

@@ -352,6 +352,40 @@ static func conveyor_drop_point(bot: Variant) -> Vector3:
 	return hp if (bot as Node3D).global_position.distance_to(hp) < HOPPER_REACH_M else Vector3.ZERO
 
 
+## The hopper pad holds four bales lying side by side (it is 1.8 m square, a bale 0.6 m).
+const HOPPER_SLOTS: Array[Vector2] = [Vector2(-0.42, -0.42), Vector2(0.42, -0.42), Vector2(-0.42, 0.42), Vector2(0.42, 0.42)]
+const HOPPER_SLOT_CLEAR_M: float = 0.5
+
+
+## The free spots (world) on the conveyor's hopper pad for a Haul Bug in reach of it: at most
+## `n`, none where a bale lies already. A load used to be stacked in one column, 0.7 m apart: 7
+## bales stood 4.7 m high (9 after the carry upgrades: 7.5 m, `[bales] WARN 9 bales in the air` in
+## a soak), fell off the pad, lay round it, became the crew's again and were fetched and stacked
+## again while 43 bales waited at base 1.
+static func conveyor_drop_spots(bot: Variant, n: int) -> Array[Vector3]:
+	var out: Array[Vector3] = []
+	if n <= 0 or conveyor_drop_point(bot) == Vector3.ZERO:
+		return out
+	var cv: Conveyor = Stations.of(bot as Node3D).conveyor
+	var lying: Array[Vector3] = []
+	for c: Node in cv.get_tree().get_nodes_in_group("junk_cube"):
+		var jc: JunkCube = c as JunkCube
+		if jc != null and not jc.carried and not jc.claimed and not jc.is_queued_for_deletion() and cv.pad_contains(jc.global_position):
+			lying.append(cv._l(jc.global_position))
+	for s: Vector2 in HOPPER_SLOTS:
+		if out.size() >= n:
+			break
+		var lp: Vector3 = cv.hopper_pos() + Vector3(s.x, 0.5, s.y)
+		var free: bool = true
+		for q: Vector3 in lying:
+			if Vector2(q.x - lp.x, q.z - lp.z).length() < HOPPER_SLOT_CLEAR_M:
+				free = false
+				break
+		if free:
+			out.append(cv._g(lp))
+	return out
+
+
 func _haul_target(u: Dictionary) -> Vector3:
 	u["drop"] = ""
 	var d: Vector3 = drop_dir(int(u["hub"]))  # [v6crew] its own hub's drop point
@@ -1232,24 +1266,25 @@ func _arrive(u: Dictionary) -> void:
 			u["mode"] = "idle"
 			u["rescan"] = 0.0
 		"to_depot":
-			var v: float = 0.0
-			for x: float in u["carry"]:
-				v += x
 			u["log"]["hauled"] = float(u["log"]["hauled"]) + (u["carry"] as Array).size()
-			var hp: Vector3 = conveyor_drop_point(u["bot"]) if str(u.get("drop", "")) == "conveyor" and add_cube_fn.is_valid() else Vector3.ZERO
-			if hp != Vector3.ZERO:
-				# Real bales onto the conveyor's hopper; the belt carries them to the Depot.
-				# [v14qa] ON the hopper's pad (the belt takes only what lies there), stacked: they were
-				# dropped where the Haul Bug stopped, a step short of it, beside the Depot, where nothing
-				# picks a loose bale up (38 on the home pad by 91 bot minutes, travel helper's soak).
-				var k: int = 0
-				for x: float in u["carry"]:
-					var cube := JunkCube.create(BigNum.from_float(x), SphereBales.bale_info(10.0))
-					add_cube_fn.call(cube)
-					cube.global_position = hp + surface.up_at(hp) * (0.5 + 0.7 * k)
-					k += 1
-			else:
-				cash(v, int(u["hub"]))
+			var spots: Array[Vector3] = []
+			if str(u.get("drop", "")) == "conveyor" and add_cube_fn.is_valid():
+				spots = conveyor_drop_spots(u["bot"], (u["carry"] as Array).size())
+			# Real bales onto the conveyor's hopper; the belt carries them to the Depot.
+			# [v14qa] ON the hopper's pad (the belt takes only what lies there): they were dropped
+			# where the Haul Bug stopped, a step short of it, beside the Depot, where nothing picks
+			# a loose bale up (38 on the home pad by 91 bot minutes, travel helper's soak).
+			# Side by side, as many as the pad has room for; the rest of the load is sold as at
+			# the Depot (see conveyor_drop_spots).
+			for k: int in spots.size():
+				var x: float = (u["carry"] as Array)[k]
+				var cube := JunkCube.create(BigNum.from_float(x), SphereBales.bale_info(10.0))
+				add_cube_fn.call(cube)
+				cube.global_position = spots[k]
+			var rest: float = 0.0
+			for k: int in range(spots.size(), (u["carry"] as Array).size()):
+				rest += float((u["carry"] as Array)[k])
+			cash(rest, int(u["hub"]))
 			(u["carry"] as Array).clear()
 			u["drop"] = ""
 			SphereBales.dress_cargo(u["bot"], 0)
