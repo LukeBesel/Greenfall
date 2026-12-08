@@ -104,6 +104,8 @@ func test_a_tag_trims_gaps_and_mutes_a_sound_in_one_place() -> void:
 
 
 func test_shipped_tag_rules_name_real_sounds() -> void:
+	FaunaSounds.ensure()  # the wildlife's calls are registered when the fauna sets up, not at boot
+	FaunaNativeSounds.ensure()  # [wildlife] Verdance's own animals (fauna/fauna_native_sounds.gd)
 	for d: String in ["sound_db", "min_gap_s"]:
 		for key: String in (SoundCfg.cfg()[d] as Dictionary):
 			if key.begins_with("_"):
