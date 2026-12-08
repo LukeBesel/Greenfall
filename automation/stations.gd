@@ -167,7 +167,7 @@ func relocate_baler() -> bool:
 		return false
 	if not Hub.pay(def("auto_baler").get("relocate_cost", {})):
 		return false
-	baler.drop_at(frontier_pos())
+	_spawn_baler(frontier_pos(), true)  # on the round world it is seated on the ground, as when it was built (the air drop is flat-world maths)
 	state()["baler"] = baler.to_dict()
 	return true
 

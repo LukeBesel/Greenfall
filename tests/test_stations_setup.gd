@@ -88,3 +88,39 @@ func test_a_far_bot_bay_brings_the_first_robot_plans() -> void:
 	assert_false(Research.robot_unlocked("scoopie"), "the workbench does not bring them")
 	FarYard.mark_built(9, "bot_bay")
 	assert_true(Research.robot_unlocked("scoopie"), "a far base's Bot Bay can build its first robot")
+
+
+## On the round world the CD Player stands on a tilted spot far from y = 0. Bought, it dropped to
+## "y = 0" and left its spot until the next load.
+func test_a_bought_cd_player_lands_on_its_own_spot() -> void:
+	var r := Radio.new()
+	add_child_autofree(r)
+	var up: Vector3 = Vector3(0.3, 0.5, -0.8).normalized()
+	var rest := Vector3(0.3, 0.5, -0.8).normalized() * 1500.0
+	r.global_transform = Transform3D(Basis(Quaternion(Vector3.UP, up)), rest)
+	r.set_built(true, true)
+	assert_almost_eq((r.position - rest).dot(up), 1.4, 0.01, "it starts 1.4 m above its spot, along the spot's up")
+	await wait_seconds(0.7)
+	assert_lt(r.position.distance_to(rest), 0.01, "and comes to rest on the spot (%s m off)" % str(r.position.distance_to(rest)))
+
+
+## An unbuilt Locker was an invisible wall on its spot: its collider is on only once it stands.
+func test_an_unbuilt_locker_is_not_a_wall() -> void:
+	var had: Dictionary = GameState.world.duplicate(true)
+	var w := Node3D.new()
+	add_child_autofree(w)
+	var lk := LockerCabinet.new()
+	w.add_child(lk)
+	lk.setup(w)
+	await wait_frames(2)
+	var shapes: Array[Node] = lk.find_children("*", "CollisionShape3D", true, false)
+	assert_gt(shapes.size(), 0, "the Locker has a collider")
+	if not LockerCabinet.is_built():
+		assert_false(lk.visible)
+		for c: Node in shapes:
+			assert_true((c as CollisionShape3D).disabled, "not built: nothing to walk into")
+	lk._show(true)
+	await wait_frames(2)
+	for c: Node in shapes:
+		assert_false((c as CollisionShape3D).disabled, "built: it is solid")
+	GameState.world = had
