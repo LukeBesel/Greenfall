@@ -311,22 +311,23 @@ func load_settings() -> void:
 	if cfg.load(settings_path) != OK:
 		auto_detect_display(cfg)  # [deck] first launch
 		return
-	number_format = int(cfg.get_value("display", "number_format", number_format))
-	screen_shake = bool(cfg.get_value("feel", "screen_shake", screen_shake))
-	shake_intensity = clampf(float(cfg.get_value("feel", "shake_intensity", shake_intensity)), 0.0, 1.0)
-	fov = clampf(float(cfg.get_value("camera", "fov", fov)), 50.0, 90.0)
-	mouse_smoothing = bool(cfg.get_value("camera", "mouse_smoothing", mouse_smoothing))
-	ui_scale = clampf(float(cfg.get_value("ui", "scale", ui_scale)), 0.8, 1.5)
-	colorblind = bool(cfg.get_value("ui", "colorblind", colorblind))
-	subtitles_enabled = bool(cfg.get_value("subtitles", "enabled", subtitles_enabled))
-	subtitle_size = clampi(int(cfg.get_value("subtitles", "size", subtitle_size)), 0, 2)
-	subtitle_background = bool(cfg.get_value("subtitles", "background", subtitle_background))
+	number_format = clampi(int(_num(cfg, "display", "number_format", number_format)), 0, BigNum.Format.size() - 1)
+	screen_shake = _flag(cfg, "feel", "screen_shake", screen_shake)
+	shake_intensity = clampf(_num(cfg, "feel", "shake_intensity", shake_intensity), 0.0, 1.0)
+	fov = clampf(_num(cfg, "camera", "fov", fov), 50.0, 90.0)
+	mouse_smoothing = _flag(cfg, "camera", "mouse_smoothing", mouse_smoothing)
+	ui_scale = clampf(_num(cfg, "ui", "scale", ui_scale), 0.8, 1.5)
+	colorblind = _flag(cfg, "ui", "colorblind", colorblind)
+	subtitles_enabled = _flag(cfg, "subtitles", "enabled", subtitles_enabled)
+	subtitle_size = clampi(int(_num(cfg, "subtitles", "size", subtitle_size)), 0, 2)
+	subtitle_background = _flag(cfg, "subtitles", "background", subtitle_background)
 	if cfg.has_section("bindings"):
 		for action: String in cfg.get_section_keys("bindings"):
 			if not _defaults.has(action):
 				continue
 			var evs: Array[InputEvent] = []
-			for d: Variant in cfg.get_value("bindings", action, []):
+			var stored: Variant = cfg.get_value("bindings", action, [])
+			for d: Variant in (stored as Array) if stored is Array else []:
 				if d is Dictionary:
 					var ev: InputEvent = event_from_dict(d)
 					if ev:
@@ -334,33 +335,47 @@ func load_settings() -> void:
 			if not evs.is_empty():
 				_set_events(action, evs)
 	_drop_space_from_old_scoop()
-	reduced_motion = bool(cfg.get_value("feel", "reduced_motion", reduced_motion))
-	hold_to_scoop = bool(cfg.get_value("controls", "hold_to_scoop", hold_to_scoop))
-	mouse_sensitivity = float(cfg.get_value("controls", "mouse_sensitivity", mouse_sensitivity))
-	invert_y = bool(cfg.get_value("controls", "invert_y", invert_y))
-	master_volume = float(cfg.get_value("audio", "master", master_volume))
-	sfx_volume = float(cfg.get_value("audio", "sfx", sfx_volume))
-	music_volume = float(cfg.get_value("audio", "music", music_volume))
-	ambience_volume = float(cfg.get_value("audio", "ambience", ambience_volume))
-	ui_volume = float(cfg.get_value("audio", "ui", ui_volume))
-	jingle_volume = float(cfg.get_value("audio", "jingles", jingle_volume))
+	reduced_motion = _flag(cfg, "feel", "reduced_motion", reduced_motion)
+	hold_to_scoop = _flag(cfg, "controls", "hold_to_scoop", hold_to_scoop)
+	mouse_sensitivity = clampf(_num(cfg, "controls", "mouse_sensitivity", mouse_sensitivity), 0.001, 0.008)  # the slider's range: 0 or less and the camera cannot be turned
+	invert_y = _flag(cfg, "controls", "invert_y", invert_y)
+	master_volume = clampf(_num(cfg, "audio", "master", master_volume), 0.0, 1.0)
+	sfx_volume = clampf(_num(cfg, "audio", "sfx", sfx_volume), 0.0, 1.0)
+	music_volume = clampf(_num(cfg, "audio", "music", music_volume), 0.0, 1.0)
+	ambience_volume = clampf(_num(cfg, "audio", "ambience", ambience_volume), 0.0, 1.0)
+	ui_volume = clampf(_num(cfg, "audio", "ui", ui_volume), 0.0, 1.0)
+	jingle_volume = clampf(_num(cfg, "audio", "jingles", jingle_volume), 0.0, 1.0)
 	# [v10snd] Owner: "too much ambient noise like wind and birds". The lower Ambience start level
 	# also reaches a player whose settings were saved with the old one (once; the slider is theirs after).
-	if int(cfg.get_value("audio", "mix", 1)) < MIX_VERSION:
+	if int(_num(cfg, "audio", "mix", 1)) < MIX_VERSION:
 		ambience_volume = minf(ambience_volume, SoundCfg.volume_default("ambience", ambience_volume))
-	best_value_tags = bool(cfg.get_value("ui", "best_value_tags", best_value_tags))
-	hud_mode = clampi(int(cfg.get_value("ui", "hud_mode", hud_mode)), 0, 2)  # [hud]
-	quality = int(cfg.get_value("display", "quality", quality))
-	fullscreen = bool(cfg.get_value("display", "fullscreen", fullscreen))
-	vsync = bool(cfg.get_value("display", "vsync", vsync))
-	render_scale = clampf(float(cfg.get_value("display", "render_scale", render_scale)), 0.5, 1.0)
-	quality_auto = bool(cfg.get_value("display", "quality_auto", false))  # [deck]
+	best_value_tags = _flag(cfg, "ui", "best_value_tags", best_value_tags)
+	hud_mode = clampi(int(_num(cfg, "ui", "hud_mode", hud_mode)), 0, 2)  # [hud]
+	quality = clampi(int(_num(cfg, "display", "quality", quality)), 0, Quality.size() - 1)
+	fullscreen = _flag(cfg, "display", "fullscreen", fullscreen)
+	vsync = _flag(cfg, "display", "vsync", vsync)
+	render_scale = clampf(_num(cfg, "display", "render_scale", render_scale), 0.5, 1.0)
+	quality_auto = _flag(cfg, "display", "quality_auto", false)  # [deck]
 	quality_note = str(cfg.get_value("display", "quality_note", ""))
-	quality_probe_done = bool(cfg.get_value("display", "quality_probe_done", false))
-	glyph_style = clampi(int(cfg.get_value("controls", "glyph_style", 0)), 0, 3)
-	stick_sensitivity = clampf(float(cfg.get_value("controls", "stick_sensitivity", 1.0)), 0.5, 2.0)
+	quality_probe_done = _flag(cfg, "display", "quality_probe_done", false)
+	glyph_style = clampi(int(_num(cfg, "controls", "glyph_style", 0)), 0, 3)
+	stick_sensitivity = clampf(_num(cfg, "controls", "stick_sensitivity", 1.0), 0.5, 2.0)
 	language = str(cfg.get_value("ui", "language", ""))  # [l10n]
+	if not LANGUAGES.any(func(e: Array) -> bool: return e[0] == language):
+		language = ""  # a language this build does not have: the system's
 	auto_detect_display(cfg)
+
+
+## A number from the settings file, or `def` when the file holds something else there (a file
+## edited by hand): float("fast") is 0 and bool("yes") stops the whole load with an error.
+static func _num(cfg: ConfigFile, section: String, key: String, def: float) -> float:
+	var v: Variant = cfg.get_value(section, key, def)
+	return float(v) if (v is float or v is int or v is bool) and not is_nan(float(v)) else def
+
+
+static func _flag(cfg: ConfigFile, section: String, key: String, def: bool) -> bool:
+	var v: Variant = cfg.get_value(section, key, def)
+	return bool(v) if v is bool or v is int or v is float else def
 
 
 ## [l10n] The locale actually used: the dev override, the chosen language, or the OS language when

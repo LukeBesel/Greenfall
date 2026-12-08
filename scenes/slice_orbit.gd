@@ -533,6 +533,20 @@ func any_modal_open() -> bool:
 	return false
 
 
+## A screen is up, counting the ones any_modal_open() leaves out for the story's sake (the map,
+## the system map, the rocket's list) and any screen that pauses the game (photo mode, the radio):
+## no key opens a second screen over it. Also while the opening film plays.
+func any_screen_open() -> bool:
+	if any_modal_open() or w.get_tree().paused:
+		return true
+	var film: Variant = w.get("intro")
+	if film is Intro and (film as Intro).busy():  # the opening film: Esc skips it, nothing opens over it
+		return true
+	if layers and ((layers.survey and layers.survey.is_open) or (layers.system_map and layers.system_map.is_open)):
+		return true
+	return sites != null and sites.picker != null and sites.picker.is_open
+
+
 # --- Story, music, goals (no flat geometry) ---------------------------------------------
 
 ## The systems the flat slice builds after the board that only read world state: music, WREN and
@@ -1171,7 +1185,7 @@ func open_codex(tab: String = "") -> void:
 func set_input(on: bool) -> void:
 	var patch: Patch = w.get("patch")
 	if patch and patch.input is PlayerInput:
-		(patch.input as PlayerInput).enabled = on
+		(patch.input as PlayerInput).enabled = on and cam.view != "command"  # Command view: the move keys pan the view (SphereCommand)
 	cam.input_enabled = on
 
 
@@ -1183,7 +1197,7 @@ func on_modal_closed() -> void:
 
 func unhandled_input(event: InputEvent) -> void:
 	var pm: PauseMenu = w.get("pause_menu")
-	if any_modal_open():
+	if any_screen_open():
 		return
 	if event.is_action_pressed("open_codex") and w.get("codex"):
 		open_codex()
