@@ -1148,13 +1148,13 @@ msgstr "Verrouillé · recherche %s"
 msgid "Crew full (%d/%d): upgrade the base"
 msgstr "Équipe complète (%d/%d) : améliore la base"
 
-#: robots/fleet.gd:151 robots/fleet.gd:227
+#: robots/fleet.gd:151 robots/fleet.gd:227 ui/bench_bots.gd:53
 msgid "Not enough parts"
 msgstr "Pas assez de pièces"
 
 #: robots/fleet.gd:153 robots/fleet.gd:229 robots/water_net.gd:149
 #: systems/research.gd:213 systems/robot_builder.gd:350 systems/robot_builder.gd:402
-#: ui/globe_view.gd:604
+#: ui/bench_bots.gd:53 ui/globe_view.gd:604
 msgid "Not enough cubes"
 msgstr "Pas assez de cubes"
 
@@ -1386,7 +1386,7 @@ msgid_plural "%d robots"
 msgstr[0] "%d robot"
 msgstr[1] "%d robots"
 
-#: robots/sphere/command_overlay.gd:127
+#: robots/sphere/command_overlay.gd:127 ui/bench_bots.gd:124
 msgid "About %d hexes an hour"
 msgstr "Environ %d hexagones par heure"
 
@@ -3338,7 +3338,7 @@ msgstr "Rentrer"
 msgid "The clock is running. Clean %d hexes."
 msgstr "Le chrono tourne. Nettoie %d hexagones."
 
-#: systems/extras/weekly_run.gd:117 ui/photo_mode.gd:380
+#: systems/extras/weekly_run.gd:117 ui/bench_lists.gd:285 ui/photo_mode.gd:380
 msgid "Time"
 msgstr "Heure"
 
@@ -3608,23 +3608,88 @@ msgstr "Prendre  (%d choix)"
 msgid "Milestone"
 msgstr "Jalon"
 
-#: ui/bench_bots.gd:15 ui/build_panel.gd:101 ui/robot_card.gd:110
-#: ui/robot_card.gd:245 ui/upgrades_screen.gd:14 ui/yard_builds_panel.gd:17
+#: ui/bench_bots.gd:15 ui/bench_lists.gd:242 ui/build_panel.gd:101
+#: ui/robot_card.gd:110 ui/robot_card.gd:245 ui/upgrades_screen.gd:14
+#: ui/yard_builds_panel.gd:17
 msgid "Build"
 msgstr "Construire"
 
 #: ui/bench_bots.gd:15
-msgid "Tiers"
-msgstr "Niveaux"
+msgid "Models"
+msgstr ""
 
-#: ui/bench_bots.gd:15 ui/codex_screen.gd:810 ui/locker_panel.gd:248
-#: ui/upgrades_screen.gd:15 data/codex.json:categories[robots].name
+#: ui/bench_bots.gd:15 ui/bench_bots.gd:75 ui/codex_screen.gd:810
+#: ui/locker_panel.gd:248 ui/upgrades_screen.gd:15 data/codex.json:categories[robots].name
 msgid "Robots"
 msgstr "Robots"
 
 #: ui/bench_bots.gd:15
 msgid "Fabricator"
 msgstr "Fabricateur"
+
+#: ui/bench_bots.gd:54
+msgid "You have"
+msgstr ""
+
+#: ui/bench_bots.gd:54 ui/robot_card.gd:78
+msgid "Working here"
+msgstr ""
+
+#: ui/bench_bots.gd:55 ui/bench_bots.gd:73 ui/robot_card.gd:90
+msgid "Model"
+msgstr ""
+
+#: ui/bench_bots.gd:55 ui/bench_bots.gd:75 ui/bench_lists.gd:54
+#: ui/bench_lists.gd:126 ui/bench_lists.gd:138 ui/bench_lists.gd:160
+#: ui/bench_lists.gd:181 ui/bench_lists.gd:198 ui/bench_lists.gd:241
+#: ui/bench_lists.gd:285 ui/list_detail.gd:724
+msgid "Cost"
+msgstr "Coût"
+
+#: ui/bench_bots.gd:57
+msgid "Tanks"
+msgstr ""
+
+#: ui/bench_bots.gd:62
+msgid "Build a %s"
+msgstr ""
+
+#: ui/bench_bots.gd:62
+msgid "Build your first %s"
+msgstr ""
+
+#: ui/bench_bots.gd:71
+msgid "Every %s gets the new look and works faster."
+msgstr ""
+
+#: ui/bench_bots.gd:74
+msgid "Work speed"
+msgstr ""
+
+#: ui/bench_bots.gd:76 ui/robot_card.gd:258 ui/rockets_panel.gd:126
+#: ui/yard_builds_panel.gd:126
+msgid "Upgrade to %s"
+msgstr "Améliorer en %s"
+
+#: ui/bench_bots.gd:80
+msgid "Multibot jobs"
+msgstr ""
+
+#: ui/bench_bots.gd:100 ui/fabricator_panel.gd:17
+msgid "Bot Fabricator"
+msgstr "Fabricateur de bots"
+
+#: ui/bench_bots.gd:101 ui/pause_menu.gd:44
+msgid "PAUSED"
+msgstr "PAUSE"
+
+#: ui/bench_bots.gd:101 ui/list_detail.gd:513 ui/profile_picker.gd:97
+msgid "ACTIVE"
+msgstr "ACTIF"
+
+#: ui/bench_bots.gd:118
+msgid "%d ROBOTS   ·   ROOM FOR %d AT THIS BASE"
+msgstr ""
 
 #: ui/bench_kit.gd:163 ui/upgrade_card.gd:223
 msgid "need %s"
@@ -3652,6 +3717,38 @@ msgstr "Histoire"
 msgid "Yard"
 msgstr "Cour"
 
+#: ui/bench_lists.gd:53 ui/bench_lists.gd:122 ui/bench_lists.gd:138
+#: ui/bench_lists.gd:160 ui/bench_lists.gd:181 ui/bench_lists.gd:198
+#: ui/list_detail.gd:721
+msgid "Level"
+msgstr "Niveau"
+
+#: ui/bench_lists.gd:53 ui/bench_lists.gd:123 ui/list_detail.gd:722
+msgid "Now"
+msgstr "Actuel"
+
+#: ui/bench_lists.gd:54 ui/bench_lists.gd:125 ui/list_detail.gd:723
+msgid "Next"
+msgstr "Suivant"
+
+#: ui/bench_lists.gd:56 ui/bench_lists.gd:182
+msgid "Buy level %d"
+msgstr ""
+
+#: ui/bench_lists.gd:59 ui/photo_mode.gd:369 ui/photo_panel.gd:243
+#: ui/photo_panel.gd:245 ui/photo_panel.gd:283 ui/settings_panel.gd:725
+msgid "Off"
+msgstr "Off"
+
+#: ui/bench_lists.gd:60 ui/photo_panel.gd:243 ui/photo_panel.gd:245
+#: ui/photo_panel.gd:283 ui/settings_panel.gd:725
+msgid "On"
+msgstr "On"
+
+#: ui/bench_lists.gd:123
+msgid "Bales +%d%%"
+msgstr ""
+
 #: ui/bench_lists.gd:128 ui/frontier_rockets.gd:40
 msgid "Base level %d"
 msgstr "Base niveau %d"
@@ -3659,6 +3756,75 @@ msgstr "Base niveau %d"
 #: ui/bench_lists.gd:131
 msgid "Build base level %d"
 msgstr "Construire la base niveau %d"
+
+#: ui/bench_lists.gd:139 ui/glim_bench.gd:59 ui/hub_panel.gd:64
+#: ui/upgrades_panel.gd:144
+msgid "Upgrade"
+msgstr "Améliorer"
+
+#: ui/bench_lists.gd:160
+msgid "Opens"
+msgstr ""
+
+#: ui/bench_lists.gd:161
+msgid "Upgrade the workbench"
+msgstr ""
+
+#: ui/bench_lists.gd:199
+msgid "Upgrade the rocket"
+msgstr ""
+
+#: ui/bench_lists.gd:205
+msgid "Launch pad"
+msgstr ""
+
+#: ui/bench_lists.gd:206
+msgid "FLY"
+msgstr ""
+
+#: ui/bench_lists.gd:227
+msgid "BOUGHT  %d / %d"
+msgstr ""
+
+#: ui/bench_lists.gd:252
+msgid "Bale stations"
+msgstr ""
+
+#: ui/bench_lists.gd:260
+msgid "Telescope"
+msgstr ""
+
+#: ui/bench_lists.gd:266
+msgid "BUILT  %d"
+msgstr ""
+
+#: ui/bench_lists.gd:285 ui/bench_lists.gd:294
+msgid "Effect"
+msgstr ""
+
+#: ui/bench_lists.gd:294
+msgid "Left"
+msgstr ""
+
+#: ui/bench_lists.gd:295 ui/bench_lists.gd:300
+msgid "Cancel (refund)"
+msgstr ""
+
+#: ui/bench_lists.gd:314 ui/upgrades_screen.gd:16
+msgid "Research"
+msgstr "Recherche"
+
+#: ui/bench_lists.gd:314
+msgid "Queue"
+msgstr ""
+
+#: ui/bench_lists.gd:335
+msgid "RESEARCHED  %d / %d"
+msgstr ""
+
+#: ui/bench_lists.gd:337
+msgid "%s  ·  %s left"
+msgstr ""
 
 #: ui/bench_tiers.gd:93
 msgid "Build the signal tower first."
@@ -3679,8 +3845,8 @@ msgid "Not yet. Keep playing."
 msgstr "Pas encore. Continue à jouer."
 
 #: ui/bench_tiers.gd:127
-msgid "%s installed. New workbench tab: %s"
-msgstr "%s installé. Nouvel onglet de l'établi : %s"
+msgid "%s built. New workbench tab: %s"
+msgstr ""
 
 #: ui/build_panel.gd:26 ui/yard_builds_panel.gd:21
 msgid "Nothing new to build yet. More opens as the base grows."
@@ -3792,7 +3958,7 @@ msgstr "PIÈCES COMPATIBLES"
 msgid "ROBOT BUILDER"
 msgstr "ATELIER ROBOT"
 
-#: ui/builder_panel.gd:326
+#: ui/builder_panel.gd:326 ui/locker_editors.gd:154
 msgid "Stock"
 msgstr "D'origine"
 
@@ -4538,10 +4704,6 @@ msgstr "Pas encore de pastilles."
 msgid "No picture yet"
 msgstr "Pas encore de photo"
 
-#: ui/fabricator_panel.gd:17
-msgid "Bot Fabricator"
-msgstr "Fabricateur de bots"
-
 #: ui/fabricator_panel.gd:20
 msgid "Mix: how many of each it builds in turn. New robots go to the base that needs them most."
 msgstr "Mélange : combien de chaque sorte il construit à tour de rôle. Les nouveaux robots vont à la base qui en a le plus besoin."
@@ -4581,10 +4743,6 @@ msgstr "[%s] placer   [%s] tourner   [%s / %s] objet   [%s] ramasser   [%s] term
 #: ui/garden_placer.gd:304
 msgid "Picked up: %s. Put it down somewhere else, or leave it in storage."
 msgstr "Ramassé : %s. Pose-le ailleurs, ou laisse-le en réserve."
-
-#: ui/glim_bench.gd:59 ui/hub_panel.gd:64 ui/upgrades_panel.gd:144
-msgid "Upgrade"
-msgstr "Améliorer"
 
 #: ui/glim_panel.gd:40
 msgid "GLIM"
@@ -4990,10 +5148,6 @@ msgstr "Acheter"
 msgid "LOCKED"
 msgstr "VERROUILLÉ"
 
-#: ui/list_detail.gd:513 ui/profile_picker.gd:97
-msgid "ACTIVE"
-msgstr "ACTIF"
-
 #: ui/list_detail.gd:534
 msgid "FREE"
 msgstr "GRATUIT"
@@ -5013,22 +5167,6 @@ msgstr "REQUIS   %s"
 #: ui/list_detail.gd:702
 msgid "You can buy this now."
 msgstr "Tu peux l'acheter maintenant."
-
-#: ui/list_detail.gd:721
-msgid "Level"
-msgstr "Niveau"
-
-#: ui/list_detail.gd:722
-msgid "Now"
-msgstr "Actuel"
-
-#: ui/list_detail.gd:723
-msgid "Next"
-msgstr "Suivant"
-
-#: ui/list_detail.gd:724
-msgid "Cost"
-msgstr "Coût"
 
 #: ui/list_detail.gd:775
 msgid "Need %s."
@@ -5078,6 +5216,32 @@ msgstr "Liserés"
 #: ui/locker_editors.gd:67
 msgid "Every %s wears this"
 msgstr "Chaque %s le porte"
+
+#: ui/locker_editors.gd:125 ui/locker_editors.gd:147 ui/locker_editors.gd:160
+#: ui/locker_editors.gd:196
+msgid "WORN"
+msgstr ""
+
+#: ui/locker_editors.gd:126
+msgid "Take it off"
+msgstr ""
+
+#: ui/locker_editors.gd:130 ui/locker_editors.gd:196
+msgid "OWNED"
+msgstr ""
+
+#: ui/locker_editors.gd:131 ui/locker_editors.gd:148 ui/locker_editors.gd:161
+#: ui/locker_editors.gd:197
+msgid "Wear it"
+msgstr ""
+
+#: ui/locker_editors.gd:135 ui/locker_editors.gd:197
+msgid "Unlock and wear"
+msgstr ""
+
+#: ui/locker_editors.gd:140 data/style_parts.json:options.pattern[plain].name
+msgid "Plain"
+msgstr "Uni"
 
 #: ui/locker_editors.gd:222
 msgid "Ship looks: the tiers keep their shape"
@@ -5331,10 +5495,6 @@ msgstr "Ressources tierces : CC0, Poly Haven (polyhaven.com)."
 msgid "%s [color=#%s]by %s[/color]"
 msgstr "%s [color=#%s]par %s[/color]"
 
-#: ui/pause_menu.gd:44
-msgid "PAUSED"
-msgstr "PAUSE"
-
 #: ui/pause_menu.gd:56
 msgid "Codex  [%s]"
 msgstr "Codex  [%s]"
@@ -5463,11 +5623,6 @@ msgstr "Distance de mise au point"
 msgid "Blur"
 msgstr "Flou"
 
-#: ui/photo_mode.gd:369 ui/photo_panel.gd:243 ui/photo_panel.gd:245
-#: ui/photo_panel.gd:283 ui/settings_panel.gd:725
-msgid "Off"
-msgstr "Off"
-
 #: ui/photo_mode.gd:370
 msgid "Exposure"
 msgstr "Exposition"
@@ -5575,11 +5730,6 @@ msgstr "Capturer"
 #: ui/photo_panel.gd:98
 msgid "Exit"
 msgstr "Quitter"
-
-#: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
-#: ui/settings_panel.gd:725
-msgid "On"
-msgstr "On"
 
 #: ui/photo_panel.gd:321
 msgid "RS orbit · LT/RT distance · LB/RB zoom · D-pad roll/height · X capture · Y hide panel · View orbit/free · B exit"
@@ -5717,14 +5867,6 @@ msgstr "Appuie pour mettre en file"
 msgid "%s cancelled. Cubes refunded."
 msgstr "%s annulée. Cubes remboursés."
 
-#: ui/robot_card.gd:78
-msgid "Crew"
-msgstr "Équipe"
-
-#: ui/robot_card.gd:90
-msgid "Tier"
-msgstr "Niveau"
-
 #: ui/robot_card.gd:130
 msgid "Robot upgrades"
 msgstr "Améliorations des robots"
@@ -5776,10 +5918,6 @@ msgstr "niveau max"
 #: ui/robot_card.gd:257
 msgid "next: x%s work speed"
 msgstr "suivant : vitesse de travail x%s"
-
-#: ui/robot_card.gd:258 ui/rockets_panel.gd:126 ui/yard_builds_panel.gd:126
-msgid "Upgrade to %s"
-msgstr "Améliorer en %s"
 
 #: ui/rocket_picker.gd:63 ui/rockets_panel.gd:108
 msgid "ROCKET"
@@ -6506,10 +6644,6 @@ msgstr "manque %s · ~%s"
 #: ui/upgrade_card.gd:228
 msgid "Where it comes from:  %s"
 msgstr "D'où ça vient :  %s"
-
-#: ui/upgrades_screen.gd:16
-msgid "Research"
-msgstr "Recherche"
 
 #: ui/upgrades_screen.gd:27
 msgid "BOT BAY"
@@ -14731,10 +14865,6 @@ msgstr "Laser de collecte"
 msgid "Bonus"
 msgstr "Bonus"
 
-#: data/style_parts.json:options.pattern[plain].name
-msgid "Plain"
-msgstr "Uni"
-
 #: data/style_parts.json:options.pattern[stripes].name
 msgid "Hazard stripes"
 msgstr "Bandes de danger"
@@ -16319,6 +16449,18 @@ msgstr "Ce portique a mis à la casse la flotte minière quand l'argent a manqu�
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Un monde de rouille, vert. Les vieilles grues ont des fleurs à leurs pieds. Les comptes sont clos, {name}. Nous les avons équilibrés."
+
+#~ msgid "Tiers"
+#~ msgstr "Niveaux"
+
+#~ msgid "%s installed. New workbench tab: %s"
+#~ msgstr "%s installé. Nouvel onglet de l'établi : %s"
+
+#~ msgid "Crew"
+#~ msgstr "Équipe"
+
+#~ msgid "Tier"
+#~ msgstr "Niveau"
 
 #~ msgid "Every %s in the fleet."
 #~ msgstr "Chaque %s de la flotte."

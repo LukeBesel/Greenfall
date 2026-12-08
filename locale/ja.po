@@ -1147,13 +1147,13 @@ msgstr "ロック中 · 研究 %s"
 msgid "Crew full (%d/%d): upgrade the base"
 msgstr "クルーが満員（%d/%d）：基地をアップグレードしよう"
 
-#: robots/fleet.gd:151 robots/fleet.gd:227
+#: robots/fleet.gd:151 robots/fleet.gd:227 ui/bench_bots.gd:53
 msgid "Not enough parts"
 msgstr "パーツが足りません"
 
 #: robots/fleet.gd:153 robots/fleet.gd:229 robots/water_net.gd:149
 #: systems/research.gd:213 systems/robot_builder.gd:350 systems/robot_builder.gd:402
-#: ui/globe_view.gd:604
+#: ui/bench_bots.gd:53 ui/globe_view.gd:604
 msgid "Not enough cubes"
 msgstr "キューブが足りない"
 
@@ -1383,7 +1383,7 @@ msgid "%d robot"
 msgid_plural "%d robots"
 msgstr[0] "ロボット%d台"
 
-#: robots/sphere/command_overlay.gd:127
+#: robots/sphere/command_overlay.gd:127 ui/bench_bots.gd:124
 msgid "About %d hexes an hour"
 msgstr "1時間に約%dヘックス"
 
@@ -3326,7 +3326,7 @@ msgstr "ホームに戻る"
 msgid "The clock is running. Clean %d hexes."
 msgstr "計測中。ヘックスを %d 個片づけよう。"
 
-#: systems/extras/weekly_run.gd:117 ui/photo_mode.gd:380
+#: systems/extras/weekly_run.gd:117 ui/bench_lists.gd:285 ui/photo_mode.gd:380
 msgid "Time"
 msgstr "時刻"
 
@@ -3596,23 +3596,88 @@ msgstr "受け取る（選択 %d）"
 msgid "Milestone"
 msgstr "マイルストーン"
 
-#: ui/bench_bots.gd:15 ui/build_panel.gd:101 ui/robot_card.gd:110
-#: ui/robot_card.gd:245 ui/upgrades_screen.gd:14 ui/yard_builds_panel.gd:17
+#: ui/bench_bots.gd:15 ui/bench_lists.gd:242 ui/build_panel.gd:101
+#: ui/robot_card.gd:110 ui/robot_card.gd:245 ui/upgrades_screen.gd:14
+#: ui/yard_builds_panel.gd:17
 msgid "Build"
 msgstr "建造"
 
 #: ui/bench_bots.gd:15
-msgid "Tiers"
-msgstr "ティア"
+msgid "Models"
+msgstr ""
 
-#: ui/bench_bots.gd:15 ui/codex_screen.gd:810 ui/locker_panel.gd:248
-#: ui/upgrades_screen.gd:15 data/codex.json:categories[robots].name
+#: ui/bench_bots.gd:15 ui/bench_bots.gd:75 ui/codex_screen.gd:810
+#: ui/locker_panel.gd:248 ui/upgrades_screen.gd:15 data/codex.json:categories[robots].name
 msgid "Robots"
 msgstr "ロボット"
 
 #: ui/bench_bots.gd:15
 msgid "Fabricator"
 msgstr "ファブリケーター"
+
+#: ui/bench_bots.gd:54
+msgid "You have"
+msgstr ""
+
+#: ui/bench_bots.gd:54 ui/robot_card.gd:78
+msgid "Working here"
+msgstr ""
+
+#: ui/bench_bots.gd:55 ui/bench_bots.gd:73 ui/robot_card.gd:90
+msgid "Model"
+msgstr ""
+
+#: ui/bench_bots.gd:55 ui/bench_bots.gd:75 ui/bench_lists.gd:54
+#: ui/bench_lists.gd:126 ui/bench_lists.gd:138 ui/bench_lists.gd:160
+#: ui/bench_lists.gd:181 ui/bench_lists.gd:198 ui/bench_lists.gd:241
+#: ui/bench_lists.gd:285 ui/list_detail.gd:724
+msgid "Cost"
+msgstr "コスト"
+
+#: ui/bench_bots.gd:57
+msgid "Tanks"
+msgstr ""
+
+#: ui/bench_bots.gd:62
+msgid "Build a %s"
+msgstr ""
+
+#: ui/bench_bots.gd:62
+msgid "Build your first %s"
+msgstr ""
+
+#: ui/bench_bots.gd:71
+msgid "Every %s gets the new look and works faster."
+msgstr ""
+
+#: ui/bench_bots.gd:74
+msgid "Work speed"
+msgstr ""
+
+#: ui/bench_bots.gd:76 ui/robot_card.gd:258 ui/rockets_panel.gd:126
+#: ui/yard_builds_panel.gd:126
+msgid "Upgrade to %s"
+msgstr "%s にアップグレード"
+
+#: ui/bench_bots.gd:80
+msgid "Multibot jobs"
+msgstr ""
+
+#: ui/bench_bots.gd:100 ui/fabricator_panel.gd:17
+msgid "Bot Fabricator"
+msgstr "ボットファブリケーター"
+
+#: ui/bench_bots.gd:101 ui/pause_menu.gd:44
+msgid "PAUSED"
+msgstr "ポーズ中"
+
+#: ui/bench_bots.gd:101 ui/list_detail.gd:513 ui/profile_picker.gd:97
+msgid "ACTIVE"
+msgstr "進行中"
+
+#: ui/bench_bots.gd:118
+msgid "%d ROBOTS   ·   ROOM FOR %d AT THIS BASE"
+msgstr ""
 
 #: ui/bench_kit.gd:163 ui/upgrade_card.gd:223
 msgid "need %s"
@@ -3640,6 +3705,38 @@ msgstr "ストーリー"
 msgid "Yard"
 msgstr "庭"
 
+#: ui/bench_lists.gd:53 ui/bench_lists.gd:122 ui/bench_lists.gd:138
+#: ui/bench_lists.gd:160 ui/bench_lists.gd:181 ui/bench_lists.gd:198
+#: ui/list_detail.gd:721
+msgid "Level"
+msgstr "レベル"
+
+#: ui/bench_lists.gd:53 ui/bench_lists.gd:123 ui/list_detail.gd:722
+msgid "Now"
+msgstr "現在"
+
+#: ui/bench_lists.gd:54 ui/bench_lists.gd:125 ui/list_detail.gd:723
+msgid "Next"
+msgstr "次"
+
+#: ui/bench_lists.gd:56 ui/bench_lists.gd:182
+msgid "Buy level %d"
+msgstr ""
+
+#: ui/bench_lists.gd:59 ui/photo_mode.gd:369 ui/photo_panel.gd:243
+#: ui/photo_panel.gd:245 ui/photo_panel.gd:283 ui/settings_panel.gd:725
+msgid "Off"
+msgstr "オフ"
+
+#: ui/bench_lists.gd:60 ui/photo_panel.gd:243 ui/photo_panel.gd:245
+#: ui/photo_panel.gd:283 ui/settings_panel.gd:725
+msgid "On"
+msgstr "オン"
+
+#: ui/bench_lists.gd:123
+msgid "Bales +%d%%"
+msgstr ""
+
 #: ui/bench_lists.gd:128 ui/frontier_rockets.gd:40
 msgid "Base level %d"
 msgstr "基地レベル %d"
@@ -3647,6 +3744,75 @@ msgstr "基地レベル %d"
 #: ui/bench_lists.gd:131
 msgid "Build base level %d"
 msgstr "基地レベル%dを建設"
+
+#: ui/bench_lists.gd:139 ui/glim_bench.gd:59 ui/hub_panel.gd:64
+#: ui/upgrades_panel.gd:144
+msgid "Upgrade"
+msgstr "アップグレード"
+
+#: ui/bench_lists.gd:160
+msgid "Opens"
+msgstr ""
+
+#: ui/bench_lists.gd:161
+msgid "Upgrade the workbench"
+msgstr ""
+
+#: ui/bench_lists.gd:199
+msgid "Upgrade the rocket"
+msgstr ""
+
+#: ui/bench_lists.gd:205
+msgid "Launch pad"
+msgstr ""
+
+#: ui/bench_lists.gd:206
+msgid "FLY"
+msgstr ""
+
+#: ui/bench_lists.gd:227
+msgid "BOUGHT  %d / %d"
+msgstr ""
+
+#: ui/bench_lists.gd:252
+msgid "Bale stations"
+msgstr ""
+
+#: ui/bench_lists.gd:260
+msgid "Telescope"
+msgstr ""
+
+#: ui/bench_lists.gd:266
+msgid "BUILT  %d"
+msgstr ""
+
+#: ui/bench_lists.gd:285 ui/bench_lists.gd:294
+msgid "Effect"
+msgstr ""
+
+#: ui/bench_lists.gd:294
+msgid "Left"
+msgstr ""
+
+#: ui/bench_lists.gd:295 ui/bench_lists.gd:300
+msgid "Cancel (refund)"
+msgstr ""
+
+#: ui/bench_lists.gd:314 ui/upgrades_screen.gd:16
+msgid "Research"
+msgstr "研究"
+
+#: ui/bench_lists.gd:314
+msgid "Queue"
+msgstr ""
+
+#: ui/bench_lists.gd:335
+msgid "RESEARCHED  %d / %d"
+msgstr ""
+
+#: ui/bench_lists.gd:337
+msgid "%s  ·  %s left"
+msgstr ""
 
 #: ui/bench_tiers.gd:93
 msgid "Build the signal tower first."
@@ -3666,8 +3832,8 @@ msgid "Not yet. Keep playing."
 msgstr "まだだよ。プレイを続けよう。"
 
 #: ui/bench_tiers.gd:127
-msgid "%s installed. New workbench tab: %s"
-msgstr "%s を取り付けた。作業台の新しいタブ：%s"
+msgid "%s built. New workbench tab: %s"
+msgstr ""
 
 #: ui/build_panel.gd:26 ui/yard_builds_panel.gd:21
 msgid "Nothing new to build yet. More opens as the base grows."
@@ -3779,7 +3945,7 @@ msgstr "合うパーツ"
 msgid "ROBOT BUILDER"
 msgstr "ロボットビルダー"
 
-#: ui/builder_panel.gd:326
+#: ui/builder_panel.gd:326 ui/locker_editors.gd:154
 msgid "Stock"
 msgstr "標準"
 
@@ -4522,10 +4688,6 @@ msgstr "まだチップがない。"
 msgid "No picture yet"
 msgstr "まだ写真がない"
 
-#: ui/fabricator_panel.gd:17
-msgid "Bot Fabricator"
-msgstr "ボットファブリケーター"
-
 #: ui/fabricator_panel.gd:20
 msgid "Mix: how many of each it builds in turn. New robots go to the base that needs them most."
 msgstr "ミックス：それぞれを何台ずつ順番に作るか。新しいロボットは、いちばん必要な基地へ行く。"
@@ -4565,10 +4727,6 @@ msgstr "[%s] 置く   [%s] 回す   [%s / %s] アイテム   [%s] 拾う   [%s] 
 #: ui/garden_placer.gd:304
 msgid "Picked up: %s. Put it down somewhere else, or leave it in storage."
 msgstr "拾った：%s。別の場所に置くか、しまっておこう。"
-
-#: ui/glim_bench.gd:59 ui/hub_panel.gd:64 ui/upgrades_panel.gd:144
-msgid "Upgrade"
-msgstr "アップグレード"
 
 #: ui/glim_panel.gd:40
 msgid "GLIM"
@@ -4974,10 +5132,6 @@ msgstr "買う"
 msgid "LOCKED"
 msgstr "未解放"
 
-#: ui/list_detail.gd:513 ui/profile_picker.gd:97
-msgid "ACTIVE"
-msgstr "進行中"
-
 #: ui/list_detail.gd:534
 msgid "FREE"
 msgstr "無料"
@@ -4997,22 +5151,6 @@ msgstr "必要条件   %s"
 #: ui/list_detail.gd:702
 msgid "You can buy this now."
 msgstr "いま買えるよ。"
-
-#: ui/list_detail.gd:721
-msgid "Level"
-msgstr "レベル"
-
-#: ui/list_detail.gd:722
-msgid "Now"
-msgstr "現在"
-
-#: ui/list_detail.gd:723
-msgid "Next"
-msgstr "次"
-
-#: ui/list_detail.gd:724
-msgid "Cost"
-msgstr "コスト"
 
 #: ui/list_detail.gd:775
 msgid "Need %s."
@@ -5062,6 +5200,32 @@ msgstr "トリム"
 #: ui/locker_editors.gd:67
 msgid "Every %s wears this"
 msgstr "すべての%sがこれを着る"
+
+#: ui/locker_editors.gd:125 ui/locker_editors.gd:147 ui/locker_editors.gd:160
+#: ui/locker_editors.gd:196
+msgid "WORN"
+msgstr ""
+
+#: ui/locker_editors.gd:126
+msgid "Take it off"
+msgstr ""
+
+#: ui/locker_editors.gd:130 ui/locker_editors.gd:196
+msgid "OWNED"
+msgstr ""
+
+#: ui/locker_editors.gd:131 ui/locker_editors.gd:148 ui/locker_editors.gd:161
+#: ui/locker_editors.gd:197
+msgid "Wear it"
+msgstr ""
+
+#: ui/locker_editors.gd:135 ui/locker_editors.gd:197
+msgid "Unlock and wear"
+msgstr ""
+
+#: ui/locker_editors.gd:140 data/style_parts.json:options.pattern[plain].name
+msgid "Plain"
+msgstr "無地"
 
 #: ui/locker_editors.gd:222
 msgid "Ship looks: the tiers keep their shape"
@@ -5315,10 +5479,6 @@ msgstr "サードパーティ素材：CC0、Poly Haven（polyhaven.com）。"
 msgid "%s [color=#%s]by %s[/color]"
 msgstr "%s [color=#%s]作者：%s[/color]"
 
-#: ui/pause_menu.gd:44
-msgid "PAUSED"
-msgstr "ポーズ中"
-
 #: ui/pause_menu.gd:56
 msgid "Codex  [%s]"
 msgstr "図鑑  [%s]"
@@ -5447,11 +5607,6 @@ msgstr "ピント距離"
 msgid "Blur"
 msgstr "ぼかし"
 
-#: ui/photo_mode.gd:369 ui/photo_panel.gd:243 ui/photo_panel.gd:245
-#: ui/photo_panel.gd:283 ui/settings_panel.gd:725
-msgid "Off"
-msgstr "オフ"
-
 #: ui/photo_mode.gd:370
 msgid "Exposure"
 msgstr "露出"
@@ -5559,11 +5714,6 @@ msgstr "撮影"
 #: ui/photo_panel.gd:98
 msgid "Exit"
 msgstr "終了"
-
-#: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
-#: ui/settings_panel.gd:725
-msgid "On"
-msgstr "オン"
 
 #: ui/photo_panel.gd:321
 msgid "RS orbit · LT/RT distance · LB/RB zoom · D-pad roll/height · X capture · Y hide panel · View orbit/free · B exit"
@@ -5700,14 +5850,6 @@ msgstr "押して予約"
 msgid "%s cancelled. Cubes refunded."
 msgstr "%s を中止。キューブを返却。"
 
-#: ui/robot_card.gd:78
-msgid "Crew"
-msgstr "クルー"
-
-#: ui/robot_card.gd:90
-msgid "Tier"
-msgstr "ティア"
-
 #: ui/robot_card.gd:130
 msgid "Robot upgrades"
 msgstr "ロボットのアップグレード"
@@ -5759,10 +5901,6 @@ msgstr "最高ティア"
 #: ui/robot_card.gd:257
 msgid "next: x%s work speed"
 msgstr "次：作業速度x%s"
-
-#: ui/robot_card.gd:258 ui/rockets_panel.gd:126 ui/yard_builds_panel.gd:126
-msgid "Upgrade to %s"
-msgstr "%s にアップグレード"
 
 #: ui/rocket_picker.gd:63 ui/rockets_panel.gd:108
 msgid "ROCKET"
@@ -6489,10 +6627,6 @@ msgstr "あと%s · 約%s"
 #: ui/upgrade_card.gd:228
 msgid "Where it comes from:  %s"
 msgstr "入手方法：  %s"
-
-#: ui/upgrades_screen.gd:16
-msgid "Research"
-msgstr "研究"
 
 #: ui/upgrades_screen.gd:27
 msgid "BOT BAY"
@@ -14714,10 +14848,6 @@ msgstr "回収レーザー"
 msgid "Bonus"
 msgstr "補正"
 
-#: data/style_parts.json:options.pattern[plain].name
-msgid "Plain"
-msgstr "無地"
-
 #: data/style_parts.json:options.pattern[stripes].name
 msgid "Hazard stripes"
 msgstr "警告ストライプ"
@@ -16302,6 +16432,18 @@ msgstr "あのガントリーは、お金が尽きたとき採掘船団をスク
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いている。帳簿は閉じたわ、{name}。私たちで収支を合わせた。"
+
+#~ msgid "Tiers"
+#~ msgstr "ティア"
+
+#~ msgid "%s installed. New workbench tab: %s"
+#~ msgstr "%s を取り付けた。作業台の新しいタブ：%s"
+
+#~ msgid "Crew"
+#~ msgstr "クルー"
+
+#~ msgid "Tier"
+#~ msgstr "ティア"
 
 #~ msgid "Every %s in the fleet."
 #~ msgstr "フリートの全%s。"

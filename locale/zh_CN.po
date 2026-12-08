@@ -1147,13 +1147,13 @@ msgstr "未解锁 · 研究 %s"
 msgid "Crew full (%d/%d): upgrade the base"
 msgstr "队伍已满（%d/%d）：请升级基地"
 
-#: robots/fleet.gd:151 robots/fleet.gd:227
+#: robots/fleet.gd:151 robots/fleet.gd:227 ui/bench_bots.gd:53
 msgid "Not enough parts"
 msgstr "零件不足"
 
 #: robots/fleet.gd:153 robots/fleet.gd:229 robots/water_net.gd:149
 #: systems/research.gd:213 systems/robot_builder.gd:350 systems/robot_builder.gd:402
-#: ui/globe_view.gd:604
+#: ui/bench_bots.gd:53 ui/globe_view.gd:604
 msgid "Not enough cubes"
 msgstr "方块不足"
 
@@ -1383,7 +1383,7 @@ msgid "%d robot"
 msgid_plural "%d robots"
 msgstr[0] "%d 台机器人"
 
-#: robots/sphere/command_overlay.gd:127
+#: robots/sphere/command_overlay.gd:127 ui/bench_bots.gd:124
 msgid "About %d hexes an hour"
 msgstr "每小时约 %d 个六角格"
 
@@ -3326,7 +3326,7 @@ msgstr "回家"
 msgid "The clock is running. Clean %d hexes."
 msgstr "计时开始。清理 %d 个六角格。"
 
-#: systems/extras/weekly_run.gd:117 ui/photo_mode.gd:380
+#: systems/extras/weekly_run.gd:117 ui/bench_lists.gd:285 ui/photo_mode.gd:380
 msgid "Time"
 msgstr "时间"
 
@@ -3596,23 +3596,88 @@ msgstr "领取（%d 次选择）"
 msgid "Milestone"
 msgstr "里程碑"
 
-#: ui/bench_bots.gd:15 ui/build_panel.gd:101 ui/robot_card.gd:110
-#: ui/robot_card.gd:245 ui/upgrades_screen.gd:14 ui/yard_builds_panel.gd:17
+#: ui/bench_bots.gd:15 ui/bench_lists.gd:242 ui/build_panel.gd:101
+#: ui/robot_card.gd:110 ui/robot_card.gd:245 ui/upgrades_screen.gd:14
+#: ui/yard_builds_panel.gd:17
 msgid "Build"
 msgstr "建造"
 
 #: ui/bench_bots.gd:15
-msgid "Tiers"
-msgstr "等级"
+msgid "Models"
+msgstr ""
 
-#: ui/bench_bots.gd:15 ui/codex_screen.gd:810 ui/locker_panel.gd:248
-#: ui/upgrades_screen.gd:15 data/codex.json:categories[robots].name
+#: ui/bench_bots.gd:15 ui/bench_bots.gd:75 ui/codex_screen.gd:810
+#: ui/locker_panel.gd:248 ui/upgrades_screen.gd:15 data/codex.json:categories[robots].name
 msgid "Robots"
 msgstr "机器人"
 
 #: ui/bench_bots.gd:15
 msgid "Fabricator"
 msgstr "制造机"
+
+#: ui/bench_bots.gd:54
+msgid "You have"
+msgstr ""
+
+#: ui/bench_bots.gd:54 ui/robot_card.gd:78
+msgid "Working here"
+msgstr ""
+
+#: ui/bench_bots.gd:55 ui/bench_bots.gd:73 ui/robot_card.gd:90
+msgid "Model"
+msgstr ""
+
+#: ui/bench_bots.gd:55 ui/bench_bots.gd:75 ui/bench_lists.gd:54
+#: ui/bench_lists.gd:126 ui/bench_lists.gd:138 ui/bench_lists.gd:160
+#: ui/bench_lists.gd:181 ui/bench_lists.gd:198 ui/bench_lists.gd:241
+#: ui/bench_lists.gd:285 ui/list_detail.gd:724
+msgid "Cost"
+msgstr "费用"
+
+#: ui/bench_bots.gd:57
+msgid "Tanks"
+msgstr ""
+
+#: ui/bench_bots.gd:62
+msgid "Build a %s"
+msgstr ""
+
+#: ui/bench_bots.gd:62
+msgid "Build your first %s"
+msgstr ""
+
+#: ui/bench_bots.gd:71
+msgid "Every %s gets the new look and works faster."
+msgstr ""
+
+#: ui/bench_bots.gd:74
+msgid "Work speed"
+msgstr ""
+
+#: ui/bench_bots.gd:76 ui/robot_card.gd:258 ui/rockets_panel.gd:126
+#: ui/yard_builds_panel.gd:126
+msgid "Upgrade to %s"
+msgstr "升级到 %s"
+
+#: ui/bench_bots.gd:80
+msgid "Multibot jobs"
+msgstr ""
+
+#: ui/bench_bots.gd:100 ui/fabricator_panel.gd:17
+msgid "Bot Fabricator"
+msgstr "机器人制造机"
+
+#: ui/bench_bots.gd:101 ui/pause_menu.gd:44
+msgid "PAUSED"
+msgstr "已暂停"
+
+#: ui/bench_bots.gd:101 ui/list_detail.gd:513 ui/profile_picker.gd:97
+msgid "ACTIVE"
+msgstr "进行中"
+
+#: ui/bench_bots.gd:118
+msgid "%d ROBOTS   ·   ROOM FOR %d AT THIS BASE"
+msgstr ""
 
 #: ui/bench_kit.gd:163 ui/upgrade_card.gd:223
 msgid "need %s"
@@ -3640,6 +3705,38 @@ msgstr "故事"
 msgid "Yard"
 msgstr "院子"
 
+#: ui/bench_lists.gd:53 ui/bench_lists.gd:122 ui/bench_lists.gd:138
+#: ui/bench_lists.gd:160 ui/bench_lists.gd:181 ui/bench_lists.gd:198
+#: ui/list_detail.gd:721
+msgid "Level"
+msgstr "等级"
+
+#: ui/bench_lists.gd:53 ui/bench_lists.gd:123 ui/list_detail.gd:722
+msgid "Now"
+msgstr "当前"
+
+#: ui/bench_lists.gd:54 ui/bench_lists.gd:125 ui/list_detail.gd:723
+msgid "Next"
+msgstr "下一级"
+
+#: ui/bench_lists.gd:56 ui/bench_lists.gd:182
+msgid "Buy level %d"
+msgstr ""
+
+#: ui/bench_lists.gd:59 ui/photo_mode.gd:369 ui/photo_panel.gd:243
+#: ui/photo_panel.gd:245 ui/photo_panel.gd:283 ui/settings_panel.gd:725
+msgid "Off"
+msgstr "关"
+
+#: ui/bench_lists.gd:60 ui/photo_panel.gd:243 ui/photo_panel.gd:245
+#: ui/photo_panel.gd:283 ui/settings_panel.gd:725
+msgid "On"
+msgstr "开"
+
+#: ui/bench_lists.gd:123
+msgid "Bales +%d%%"
+msgstr ""
+
 #: ui/bench_lists.gd:128 ui/frontier_rockets.gd:40
 msgid "Base level %d"
 msgstr "基地等级 %d"
@@ -3647,6 +3744,75 @@ msgstr "基地等级 %d"
 #: ui/bench_lists.gd:131
 msgid "Build base level %d"
 msgstr "建造基地%d级"
+
+#: ui/bench_lists.gd:139 ui/glim_bench.gd:59 ui/hub_panel.gd:64
+#: ui/upgrades_panel.gd:144
+msgid "Upgrade"
+msgstr "升级"
+
+#: ui/bench_lists.gd:160
+msgid "Opens"
+msgstr ""
+
+#: ui/bench_lists.gd:161
+msgid "Upgrade the workbench"
+msgstr ""
+
+#: ui/bench_lists.gd:199
+msgid "Upgrade the rocket"
+msgstr ""
+
+#: ui/bench_lists.gd:205
+msgid "Launch pad"
+msgstr ""
+
+#: ui/bench_lists.gd:206
+msgid "FLY"
+msgstr ""
+
+#: ui/bench_lists.gd:227
+msgid "BOUGHT  %d / %d"
+msgstr ""
+
+#: ui/bench_lists.gd:252
+msgid "Bale stations"
+msgstr ""
+
+#: ui/bench_lists.gd:260
+msgid "Telescope"
+msgstr ""
+
+#: ui/bench_lists.gd:266
+msgid "BUILT  %d"
+msgstr ""
+
+#: ui/bench_lists.gd:285 ui/bench_lists.gd:294
+msgid "Effect"
+msgstr ""
+
+#: ui/bench_lists.gd:294
+msgid "Left"
+msgstr ""
+
+#: ui/bench_lists.gd:295 ui/bench_lists.gd:300
+msgid "Cancel (refund)"
+msgstr ""
+
+#: ui/bench_lists.gd:314 ui/upgrades_screen.gd:16
+msgid "Research"
+msgstr "研究"
+
+#: ui/bench_lists.gd:314
+msgid "Queue"
+msgstr ""
+
+#: ui/bench_lists.gd:335
+msgid "RESEARCHED  %d / %d"
+msgstr ""
+
+#: ui/bench_lists.gd:337
+msgid "%s  ·  %s left"
+msgstr ""
 
 #: ui/bench_tiers.gd:93
 msgid "Build the signal tower first."
@@ -3666,8 +3832,8 @@ msgid "Not yet. Keep playing."
 msgstr "还不行。继续玩吧。"
 
 #: ui/bench_tiers.gd:127
-msgid "%s installed. New workbench tab: %s"
-msgstr "%s 已安装。工作台新页签：%s"
+msgid "%s built. New workbench tab: %s"
+msgstr ""
 
 #: ui/build_panel.gd:26 ui/yard_builds_panel.gd:21
 msgid "Nothing new to build yet. More opens as the base grows."
@@ -3779,7 +3945,7 @@ msgstr "适配零件"
 msgid "ROBOT BUILDER"
 msgstr "机器人组装台"
 
-#: ui/builder_panel.gd:326
+#: ui/builder_panel.gd:326 ui/locker_editors.gd:154
 msgid "Stock"
 msgstr "原装"
 
@@ -4522,10 +4688,6 @@ msgstr "还没有色片。"
 msgid "No picture yet"
 msgstr "还没有照片"
 
-#: ui/fabricator_panel.gd:17
-msgid "Bot Fabricator"
-msgstr "机器人制造机"
-
 #: ui/fabricator_panel.gd:20
 msgid "Mix: how many of each it builds in turn. New robots go to the base that needs them most."
 msgstr "配比：每种依次造几台。新机器人会去最需要它们的基地。"
@@ -4565,10 +4727,6 @@ msgstr "[%s] 放置   [%s] 旋转   [%s / %s] 物品   [%s] 拿起   [%s] 完成
 #: ui/garden_placer.gd:304
 msgid "Picked up: %s. Put it down somewhere else, or leave it in storage."
 msgstr "已拿起：%s。把它放到别处，或者先收进仓库。"
-
-#: ui/glim_bench.gd:59 ui/hub_panel.gd:64 ui/upgrades_panel.gd:144
-msgid "Upgrade"
-msgstr "升级"
 
 #: ui/glim_panel.gd:40
 msgid "GLIM"
@@ -4974,10 +5132,6 @@ msgstr "购买"
 msgid "LOCKED"
 msgstr "未解锁"
 
-#: ui/list_detail.gd:513 ui/profile_picker.gd:97
-msgid "ACTIVE"
-msgstr "进行中"
-
 #: ui/list_detail.gd:534
 msgid "FREE"
 msgstr "免费"
@@ -4997,22 +5151,6 @@ msgstr "需要   %s"
 #: ui/list_detail.gd:702
 msgid "You can buy this now."
 msgstr "现在可以买了。"
-
-#: ui/list_detail.gd:721
-msgid "Level"
-msgstr "等级"
-
-#: ui/list_detail.gd:722
-msgid "Now"
-msgstr "当前"
-
-#: ui/list_detail.gd:723
-msgid "Next"
-msgstr "下一级"
-
-#: ui/list_detail.gd:724
-msgid "Cost"
-msgstr "费用"
 
 #: ui/list_detail.gd:775
 msgid "Need %s."
@@ -5062,6 +5200,32 @@ msgstr "饰边"
 #: ui/locker_editors.gd:67
 msgid "Every %s wears this"
 msgstr "每台%s都会换上"
+
+#: ui/locker_editors.gd:125 ui/locker_editors.gd:147 ui/locker_editors.gd:160
+#: ui/locker_editors.gd:196
+msgid "WORN"
+msgstr ""
+
+#: ui/locker_editors.gd:126
+msgid "Take it off"
+msgstr ""
+
+#: ui/locker_editors.gd:130 ui/locker_editors.gd:196
+msgid "OWNED"
+msgstr ""
+
+#: ui/locker_editors.gd:131 ui/locker_editors.gd:148 ui/locker_editors.gd:161
+#: ui/locker_editors.gd:197
+msgid "Wear it"
+msgstr ""
+
+#: ui/locker_editors.gd:135 ui/locker_editors.gd:197
+msgid "Unlock and wear"
+msgstr ""
+
+#: ui/locker_editors.gd:140 data/style_parts.json:options.pattern[plain].name
+msgid "Plain"
+msgstr "纯色"
 
 #: ui/locker_editors.gd:222
 msgid "Ship looks: the tiers keep their shape"
@@ -5315,10 +5479,6 @@ msgstr "第三方资源：CC0，Poly Haven（polyhaven.com）。"
 msgid "%s [color=#%s]by %s[/color]"
 msgstr "%s [color=#%s]作者：%s[/color]"
 
-#: ui/pause_menu.gd:44
-msgid "PAUSED"
-msgstr "已暂停"
-
 #: ui/pause_menu.gd:56
 msgid "Codex  [%s]"
 msgstr "图鉴  [%s]"
@@ -5447,11 +5607,6 @@ msgstr "对焦距离"
 msgid "Blur"
 msgstr "模糊"
 
-#: ui/photo_mode.gd:369 ui/photo_panel.gd:243 ui/photo_panel.gd:245
-#: ui/photo_panel.gd:283 ui/settings_panel.gd:725
-msgid "Off"
-msgstr "关"
-
 #: ui/photo_mode.gd:370
 msgid "Exposure"
 msgstr "曝光"
@@ -5559,11 +5714,6 @@ msgstr "拍摄"
 #: ui/photo_panel.gd:98
 msgid "Exit"
 msgstr "退出"
-
-#: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
-#: ui/settings_panel.gd:725
-msgid "On"
-msgstr "开"
 
 #: ui/photo_panel.gd:321
 msgid "RS orbit · LT/RT distance · LB/RB zoom · D-pad roll/height · X capture · Y hide panel · View orbit/free · B exit"
@@ -5700,14 +5850,6 @@ msgstr "按下加入队列"
 msgid "%s cancelled. Cubes refunded."
 msgstr "%s 已取消。方块已退还。"
 
-#: ui/robot_card.gd:78
-msgid "Crew"
-msgstr "小队"
-
-#: ui/robot_card.gd:90
-msgid "Tier"
-msgstr "等级"
-
 #: ui/robot_card.gd:130
 msgid "Robot upgrades"
 msgstr "机器人升级"
@@ -5759,10 +5901,6 @@ msgstr "最高等级"
 #: ui/robot_card.gd:257
 msgid "next: x%s work speed"
 msgstr "下一级：工作速度x%s"
-
-#: ui/robot_card.gd:258 ui/rockets_panel.gd:126 ui/yard_builds_panel.gd:126
-msgid "Upgrade to %s"
-msgstr "升级到 %s"
 
 #: ui/rocket_picker.gd:63 ui/rockets_panel.gd:108
 msgid "ROCKET"
@@ -6489,10 +6627,6 @@ msgstr "还差%s · 约%s"
 #: ui/upgrade_card.gd:228
 msgid "Where it comes from:  %s"
 msgstr "来源：  %s"
-
-#: ui/upgrades_screen.gd:16
-msgid "Research"
-msgstr "研究"
 
 #: ui/upgrades_screen.gd:27
 msgid "BOT BAY"
@@ -14714,10 +14848,6 @@ msgstr "拾取激光"
 msgid "Bonus"
 msgstr "加成"
 
-#: data/style_parts.json:options.pattern[plain].name
-msgid "Plain"
-msgstr "纯色"
-
 #: data/style_parts.json:options.pattern[stripes].name
 msgid "Hazard stripes"
 msgstr "警示条纹"
@@ -16302,6 +16432,18 @@ msgstr "资金耗尽时，那座龙门吊把采矿船队拆成了废铁。方舟
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了，{name}。我们把它平了。"
+
+#~ msgid "Tiers"
+#~ msgstr "等级"
+
+#~ msgid "%s installed. New workbench tab: %s"
+#~ msgstr "%s 已安装。工作台新页签：%s"
+
+#~ msgid "Crew"
+#~ msgstr "小队"
+
+#~ msgid "Tier"
+#~ msgstr "等级"
 
 #~ msgid "Every %s in the fleet."
 #~ msgstr "机队中的每台%s。"

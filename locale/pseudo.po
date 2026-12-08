@@ -1145,13 +1145,13 @@ msgstr "[Ļôçķéð · ŕéšéàŕçĥ %s ~~~~]"
 msgid "Crew full (%d/%d): upgrade the base"
 msgstr "[Çŕéŵ ƒûļļ (%d/%d): ûþĝŕàðé ţĥé bàšé ~~~~~~~~~]"
 
-#: robots/fleet.gd:151 robots/fleet.gd:227
+#: robots/fleet.gd:151 robots/fleet.gd:227 ui/bench_bots.gd:53
 msgid "Not enough parts"
 msgstr "[Ñôţ éñôûĝĥ þàŕţš ~~~]"
 
 #: robots/fleet.gd:153 robots/fleet.gd:229 robots/water_net.gd:149
 #: systems/research.gd:213 systems/robot_builder.gd:350 systems/robot_builder.gd:402
-#: ui/globe_view.gd:604
+#: ui/bench_bots.gd:53 ui/globe_view.gd:604
 msgid "Not enough cubes"
 msgstr "[Ñôţ éñôûĝĥ çûbéš ~~~]"
 
@@ -1383,7 +1383,7 @@ msgid_plural "%d robots"
 msgstr[0] "[%d ŕôbôţ ~]"
 msgstr[1] "[%d ŕôbôţš ~]"
 
-#: robots/sphere/command_overlay.gd:127
+#: robots/sphere/command_overlay.gd:127 ui/bench_bots.gd:124
 msgid "About %d hexes an hour"
 msgstr "[Àbôûţ %d ĥéxéš àñ ĥôûŕ ~~~~~]"
 
@@ -3335,7 +3335,7 @@ msgstr "[Ŕéţûŕñ ĥômé ~]"
 msgid "The clock is running. Clean %d hexes."
 msgstr "[Ţĥé çļôçķ îš ŕûññîñĝ. Çļéàñ %d ĥéxéš. ~~~~~~~~~~]"
 
-#: systems/extras/weekly_run.gd:117 ui/photo_mode.gd:380
+#: systems/extras/weekly_run.gd:117 ui/bench_lists.gd:285 ui/photo_mode.gd:380
 msgid "Time"
 msgstr "[Ţîmé ~]"
 
@@ -3605,23 +3605,88 @@ msgstr "[Ţàķé  (%d þîçķš) ~~~]"
 msgid "Milestone"
 msgstr "[Mîļéšţôñé ~]"
 
-#: ui/bench_bots.gd:15 ui/build_panel.gd:101 ui/robot_card.gd:110
-#: ui/robot_card.gd:245 ui/upgrades_screen.gd:14 ui/yard_builds_panel.gd:17
+#: ui/bench_bots.gd:15 ui/bench_lists.gd:242 ui/build_panel.gd:101
+#: ui/robot_card.gd:110 ui/robot_card.gd:245 ui/upgrades_screen.gd:14
+#: ui/yard_builds_panel.gd:17
 msgid "Build"
 msgstr "[Bûîļð ~]"
 
 #: ui/bench_bots.gd:15
-msgid "Tiers"
-msgstr "[Ţîéŕš ~]"
+msgid "Models"
+msgstr "[Môðéļš ~]"
 
-#: ui/bench_bots.gd:15 ui/codex_screen.gd:810 ui/locker_panel.gd:248
-#: ui/upgrades_screen.gd:15 data/codex.json:categories[robots].name
+#: ui/bench_bots.gd:15 ui/bench_bots.gd:75 ui/codex_screen.gd:810
+#: ui/locker_panel.gd:248 ui/upgrades_screen.gd:15 data/codex.json:categories[robots].name
 msgid "Robots"
 msgstr "[Ŕôbôţš ~]"
 
 #: ui/bench_bots.gd:15
 msgid "Fabricator"
 msgstr "[Fàbŕîçàţôŕ ~]"
+
+#: ui/bench_bots.gd:54
+msgid "You have"
+msgstr "[Ýôû ĥàvé ~]"
+
+#: ui/bench_bots.gd:54 ui/robot_card.gd:78
+msgid "Working here"
+msgstr "[Ŵôŕķîñĝ ĥéŕé ~]"
+
+#: ui/bench_bots.gd:55 ui/bench_bots.gd:73 ui/robot_card.gd:90
+msgid "Model"
+msgstr "[Môðéļ ~]"
+
+#: ui/bench_bots.gd:55 ui/bench_bots.gd:75 ui/bench_lists.gd:54
+#: ui/bench_lists.gd:126 ui/bench_lists.gd:138 ui/bench_lists.gd:160
+#: ui/bench_lists.gd:181 ui/bench_lists.gd:198 ui/bench_lists.gd:241
+#: ui/bench_lists.gd:285 ui/list_detail.gd:724
+msgid "Cost"
+msgstr "[Çôšţ ~]"
+
+#: ui/bench_bots.gd:57
+msgid "Tanks"
+msgstr "[Ţàñķš ~]"
+
+#: ui/bench_bots.gd:62
+msgid "Build a %s"
+msgstr "[Bûîļð à %s ~]"
+
+#: ui/bench_bots.gd:62
+msgid "Build your first %s"
+msgstr "[Bûîļð ýôûŕ ƒîŕšţ %s ~~~~]"
+
+#: ui/bench_bots.gd:71
+msgid "Every %s gets the new look and works faster."
+msgstr "[Évéŕý %s ĝéţš ţĥé ñéŵ ļôôķ àñð ŵôŕķš ƒàšţéŕ. ~~~~~~~~~~~~]"
+
+#: ui/bench_bots.gd:74
+msgid "Work speed"
+msgstr "[Ŵôŕķ šþééð ~]"
+
+#: ui/bench_bots.gd:76 ui/robot_card.gd:258 ui/rockets_panel.gd:126
+#: ui/yard_builds_panel.gd:126
+msgid "Upgrade to %s"
+msgstr "[Ûþĝŕàðé ţô %s ~~]"
+
+#: ui/bench_bots.gd:80
+msgid "Multibot jobs"
+msgstr "[Mûļţîbôţ ĵôbš ~~]"
+
+#: ui/bench_bots.gd:100 ui/fabricator_panel.gd:17
+msgid "Bot Fabricator"
+msgstr "[Bôţ Fàbŕîçàţôŕ ~~]"
+
+#: ui/bench_bots.gd:101 ui/pause_menu.gd:44
+msgid "PAUSED"
+msgstr "[ÞÀÛŠÉÐ ~]"
+
+#: ui/bench_bots.gd:101 ui/list_detail.gd:513 ui/profile_picker.gd:97
+msgid "ACTIVE"
+msgstr "[ÀÇŢÎVÉ ~]"
+
+#: ui/bench_bots.gd:118
+msgid "%d ROBOTS   ·   ROOM FOR %d AT THIS BASE"
+msgstr "[%d ŔÔBÔŢŠ   ·   ŔÔÔM FÔŔ %d ÀŢ ŢĤÎŠ BÀŠÉ ~~~~~~~~~~~]"
 
 #: ui/bench_kit.gd:163 ui/upgrade_card.gd:223
 msgid "need %s"
@@ -3649,6 +3714,38 @@ msgstr "[Šţôŕý ~]"
 msgid "Yard"
 msgstr "[Ýàŕð ~]"
 
+#: ui/bench_lists.gd:53 ui/bench_lists.gd:122 ui/bench_lists.gd:138
+#: ui/bench_lists.gd:160 ui/bench_lists.gd:181 ui/bench_lists.gd:198
+#: ui/list_detail.gd:721
+msgid "Level"
+msgstr "[Ļévéļ ~]"
+
+#: ui/bench_lists.gd:53 ui/bench_lists.gd:123 ui/list_detail.gd:722
+msgid "Now"
+msgstr "[Ñôŵ ~]"
+
+#: ui/bench_lists.gd:54 ui/bench_lists.gd:125 ui/list_detail.gd:723
+msgid "Next"
+msgstr "[Ñéxţ ~]"
+
+#: ui/bench_lists.gd:56 ui/bench_lists.gd:182
+msgid "Buy level %d"
+msgstr "[Bûý ļévéļ %d ~]"
+
+#: ui/bench_lists.gd:59 ui/photo_mode.gd:369 ui/photo_panel.gd:243
+#: ui/photo_panel.gd:245 ui/photo_panel.gd:283 ui/settings_panel.gd:725
+msgid "Off"
+msgstr "[Ôƒƒ ~]"
+
+#: ui/bench_lists.gd:60 ui/photo_panel.gd:243 ui/photo_panel.gd:245
+#: ui/photo_panel.gd:283 ui/settings_panel.gd:725
+msgid "On"
+msgstr "[Ôñ ~]"
+
+#: ui/bench_lists.gd:123
+msgid "Bales +%d%%"
+msgstr "[Bàļéš +%d%% ~]"
+
 #: ui/bench_lists.gd:128 ui/frontier_rockets.gd:40
 msgid "Base level %d"
 msgstr "[Bàšé ļévéļ %d ~~]"
@@ -3656,6 +3753,75 @@ msgstr "[Bàšé ļévéļ %d ~~]"
 #: ui/bench_lists.gd:131
 msgid "Build base level %d"
 msgstr "[Bûîļð bàšé ļévéļ %d ~~~~]"
+
+#: ui/bench_lists.gd:139 ui/glim_bench.gd:59 ui/hub_panel.gd:64
+#: ui/upgrades_panel.gd:144
+msgid "Upgrade"
+msgstr "[Ûþĝŕàðé ~]"
+
+#: ui/bench_lists.gd:160
+msgid "Opens"
+msgstr "[Ôþéñš ~]"
+
+#: ui/bench_lists.gd:161
+msgid "Upgrade the workbench"
+msgstr "[Ûþĝŕàðé ţĥé ŵôŕķbéñçĥ ~~~~]"
+
+#: ui/bench_lists.gd:199
+msgid "Upgrade the rocket"
+msgstr "[Ûþĝŕàðé ţĥé ŕôçķéţ ~~~]"
+
+#: ui/bench_lists.gd:205
+msgid "Launch pad"
+msgstr "[Ļàûñçĥ þàð ~]"
+
+#: ui/bench_lists.gd:206
+msgid "FLY"
+msgstr "[FĻÝ ~]"
+
+#: ui/bench_lists.gd:227
+msgid "BOUGHT  %d / %d"
+msgstr "[BÔÛĜĤŢ  %d / %d ~~]"
+
+#: ui/bench_lists.gd:252
+msgid "Bale stations"
+msgstr "[Bàļé šţàţîôñš ~~]"
+
+#: ui/bench_lists.gd:260
+msgid "Telescope"
+msgstr "[Ţéļéšçôþé ~]"
+
+#: ui/bench_lists.gd:266
+msgid "BUILT  %d"
+msgstr "[BÛÎĻŢ  %d ~]"
+
+#: ui/bench_lists.gd:285 ui/bench_lists.gd:294
+msgid "Effect"
+msgstr "[Éƒƒéçţ ~]"
+
+#: ui/bench_lists.gd:294
+msgid "Left"
+msgstr "[Ļéƒţ ~]"
+
+#: ui/bench_lists.gd:295 ui/bench_lists.gd:300
+msgid "Cancel (refund)"
+msgstr "[Çàñçéļ (ŕéƒûñð) ~~]"
+
+#: ui/bench_lists.gd:314 ui/upgrades_screen.gd:16
+msgid "Research"
+msgstr "[Ŕéšéàŕçĥ ~]"
+
+#: ui/bench_lists.gd:314
+msgid "Queue"
+msgstr "[Qûéûé ~]"
+
+#: ui/bench_lists.gd:335
+msgid "RESEARCHED  %d / %d"
+msgstr "[ŔÉŠÉÀŔÇĤÉÐ  %d / %d ~~~~]"
+
+#: ui/bench_lists.gd:337
+msgid "%s  ·  %s left"
+msgstr "[%s  ·  %s ļéƒţ ~~]"
 
 #: ui/bench_tiers.gd:93
 msgid "Build the signal tower first."
@@ -3676,8 +3842,8 @@ msgid "Not yet. Keep playing."
 msgstr "[Ñôţ ýéţ. Ķééþ þļàýîñĝ. ~~~~~]"
 
 #: ui/bench_tiers.gd:127
-msgid "%s installed. New workbench tab: %s"
-msgstr "[%s îñšţàļļéð. Ñéŵ ŵôŕķbéñçĥ ţàb: %s ~~~~~~~~~]"
+msgid "%s built. New workbench tab: %s"
+msgstr "[%s bûîļţ. Ñéŵ ŵôŕķbéñçĥ ţàb: %s ~~~~~~~~]"
 
 #: ui/build_panel.gd:26 ui/yard_builds_panel.gd:21
 msgid "Nothing new to build yet. More opens as the base grows."
@@ -3789,7 +3955,7 @@ msgstr "[ÞÀŔŢŠ ŢĤÀŢ FÎŢ ~~]"
 msgid "ROBOT BUILDER"
 msgstr "[ŔÔBÔŢ BÛÎĻÐÉŔ ~~]"
 
-#: ui/builder_panel.gd:326
+#: ui/builder_panel.gd:326 ui/locker_editors.gd:154
 msgid "Stock"
 msgstr "[Šţôçķ ~]"
 
@@ -4535,10 +4701,6 @@ msgstr "[Ñô çĥîþš ýéţ. ~~]"
 msgid "No picture yet"
 msgstr "[Ñô þîçţûŕé ýéţ ~~]"
 
-#: ui/fabricator_panel.gd:17
-msgid "Bot Fabricator"
-msgstr "[Bôţ Fàbŕîçàţôŕ ~~]"
-
 #: ui/fabricator_panel.gd:20
 msgid "Mix: how many of each it builds in turn. New robots go to the base that needs them most."
 msgstr "[Mîx: ĥôŵ màñý ôƒ éàçĥ îţ bûîļðš îñ ţûŕñ. Ñéŵ ŕôbôţš ĝô ţô ţĥé bàšé ţĥàţ ñééðš ţĥém môšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
@@ -4578,10 +4740,6 @@ msgstr "[[%s] þļàçé   [%s] ŕôţàţé   [%s / %s] îţém   [%s] þîçķ
 #: ui/garden_placer.gd:304
 msgid "Picked up: %s. Put it down somewhere else, or leave it in storage."
 msgstr "[Þîçķéð ûþ: %s. Þûţ îţ ðôŵñ šôméŵĥéŕé éļšé, ôŕ ļéàvé îţ îñ šţôŕàĝé. ~~~~~~~~~~~~~~~~~~~~]"
-
-#: ui/glim_bench.gd:59 ui/hub_panel.gd:64 ui/upgrades_panel.gd:144
-msgid "Upgrade"
-msgstr "[Ûþĝŕàðé ~]"
 
 #: ui/glim_panel.gd:40
 msgid "GLIM"
@@ -4987,10 +5145,6 @@ msgstr "[Bûý ~]"
 msgid "LOCKED"
 msgstr "[ĻÔÇĶÉÐ ~]"
 
-#: ui/list_detail.gd:513 ui/profile_picker.gd:97
-msgid "ACTIVE"
-msgstr "[ÀÇŢÎVÉ ~]"
-
 #: ui/list_detail.gd:534
 msgid "FREE"
 msgstr "[FŔÉÉ ~]"
@@ -5010,22 +5164,6 @@ msgstr "[ŔÉQÛÎŔÉŠ   %s ~~]"
 #: ui/list_detail.gd:702
 msgid "You can buy this now."
 msgstr "[Ýôû çàñ bûý ţĥîš ñôŵ. ~~~~]"
-
-#: ui/list_detail.gd:721
-msgid "Level"
-msgstr "[Ļévéļ ~]"
-
-#: ui/list_detail.gd:722
-msgid "Now"
-msgstr "[Ñôŵ ~]"
-
-#: ui/list_detail.gd:723
-msgid "Next"
-msgstr "[Ñéxţ ~]"
-
-#: ui/list_detail.gd:724
-msgid "Cost"
-msgstr "[Çôšţ ~]"
 
 #: ui/list_detail.gd:775
 msgid "Need %s."
@@ -5075,6 +5213,32 @@ msgstr "[Ţŕîm ~]"
 #: ui/locker_editors.gd:67
 msgid "Every %s wears this"
 msgstr "[Évéŕý %s ŵéàŕš ţĥîš ~~~~]"
+
+#: ui/locker_editors.gd:125 ui/locker_editors.gd:147 ui/locker_editors.gd:160
+#: ui/locker_editors.gd:196
+msgid "WORN"
+msgstr "[ŴÔŔÑ ~]"
+
+#: ui/locker_editors.gd:126
+msgid "Take it off"
+msgstr "[Ţàķé îţ ôƒƒ ~]"
+
+#: ui/locker_editors.gd:130 ui/locker_editors.gd:196
+msgid "OWNED"
+msgstr "[ÔŴÑÉÐ ~]"
+
+#: ui/locker_editors.gd:131 ui/locker_editors.gd:148 ui/locker_editors.gd:161
+#: ui/locker_editors.gd:197
+msgid "Wear it"
+msgstr "[Ŵéàŕ îţ ~]"
+
+#: ui/locker_editors.gd:135 ui/locker_editors.gd:197
+msgid "Unlock and wear"
+msgstr "[Ûñļôçķ àñð ŵéàŕ ~~]"
+
+#: ui/locker_editors.gd:140 data/style_parts.json:options.pattern[plain].name
+msgid "Plain"
+msgstr "[Þļàîñ ~]"
 
 #: ui/locker_editors.gd:222
 msgid "Ship looks: the tiers keep their shape"
@@ -5328,10 +5492,6 @@ msgstr "[Ţĥîŕð-þàŕţý àššéţš: ÇÇ0, Þôļý Ĥàvéñ (þôļý
 msgid "%s [color=#%s]by %s[/color]"
 msgstr "[%s [color=#%s]bý %s[/color] ~~~~~~]"
 
-#: ui/pause_menu.gd:44
-msgid "PAUSED"
-msgstr "[ÞÀÛŠÉÐ ~]"
-
 #: ui/pause_menu.gd:56
 msgid "Codex  [%s]"
 msgstr "[Çôðéx  [%s] ~]"
@@ -5460,11 +5620,6 @@ msgstr "[Fôçûš ðîšţàñçé ~~]"
 msgid "Blur"
 msgstr "[Bļûŕ ~]"
 
-#: ui/photo_mode.gd:369 ui/photo_panel.gd:243 ui/photo_panel.gd:245
-#: ui/photo_panel.gd:283 ui/settings_panel.gd:725
-msgid "Off"
-msgstr "[Ôƒƒ ~]"
-
 #: ui/photo_mode.gd:370
 msgid "Exposure"
 msgstr "[Éxþôšûŕé ~]"
@@ -5572,11 +5727,6 @@ msgstr "[Çàþţûŕé ~]"
 #: ui/photo_panel.gd:98
 msgid "Exit"
 msgstr "[Éxîţ ~]"
-
-#: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
-#: ui/settings_panel.gd:725
-msgid "On"
-msgstr "[Ôñ ~]"
 
 #: ui/photo_panel.gd:321
 msgid "RS orbit · LT/RT distance · LB/RB zoom · D-pad roll/height · X capture · Y hide panel · View orbit/free · B exit"
@@ -5714,14 +5864,6 @@ msgstr "[Þŕéšš ţô qûéûé ~~]"
 msgid "%s cancelled. Cubes refunded."
 msgstr "[%s çàñçéļļéð. Çûbéš ŕéƒûñðéð. ~~~~~~~]"
 
-#: ui/robot_card.gd:78
-msgid "Crew"
-msgstr "[Çŕéŵ ~]"
-
-#: ui/robot_card.gd:90
-msgid "Tier"
-msgstr "[Ţîéŕ ~]"
-
 #: ui/robot_card.gd:130
 msgid "Robot upgrades"
 msgstr "[Ŕôbôţ ûþĝŕàðéš ~~]"
@@ -5773,10 +5915,6 @@ msgstr "[ţôþ ţîéŕ ~]"
 #: ui/robot_card.gd:257
 msgid "next: x%s work speed"
 msgstr "[ñéxţ: x%s ŵôŕķ šþééð ~~~~]"
-
-#: ui/robot_card.gd:258 ui/rockets_panel.gd:126 ui/yard_builds_panel.gd:126
-msgid "Upgrade to %s"
-msgstr "[Ûþĝŕàðé ţô %s ~~]"
 
 #: ui/rocket_picker.gd:63 ui/rockets_panel.gd:108
 msgid "ROCKET"
@@ -6503,10 +6641,6 @@ msgstr "[ñééð %s · ~%s ~~]"
 #: ui/upgrade_card.gd:228
 msgid "Where it comes from:  %s"
 msgstr "[Ŵĥéŕé îţ çôméš ƒŕôm:  %s ~~~~~]"
-
-#: ui/upgrades_screen.gd:16
-msgid "Research"
-msgstr "[Ŕéšéàŕçĥ ~]"
 
 #: ui/upgrades_screen.gd:27
 msgid "BOT BAY"
@@ -14727,10 +14861,6 @@ msgstr "[Þîçķûþ ļàšéŕ ~]"
 #: data/style_parts.json:slots[bonus].name
 msgid "Bonus"
 msgstr "[Bôñûš ~]"
-
-#: data/style_parts.json:options.pattern[plain].name
-msgid "Plain"
-msgstr "[Þļàîñ ~]"
 
 #: data/style_parts.json:options.pattern[stripes].name
 msgid "Hazard stripes"
