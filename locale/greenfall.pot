@@ -4860,7 +4860,7 @@ msgid "WREN SIGNAL   %d%%"
 msgstr ""
 
 #: ui/hud.gd:425
-msgid "HEX  %d%% CLEAR"
+msgid "HEX  %d%% CLEAN"
 msgstr ""
 
 #: ui/hud.gd:445
@@ -4868,7 +4868,7 @@ msgid "CARRYING %d/%d"
 msgstr ""
 
 #: ui/hud.gd:500
-msgid "HEX  CLEAR"
+msgid "HEX  CLEAN"
 msgstr ""
 
 #: ui/hud.gd:504

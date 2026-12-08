@@ -4876,16 +4876,16 @@ msgid "WREN SIGNAL   %d%%"
 msgstr "[ŴŔÉÑ ŠÎĜÑÀĻ   %d%% ~~~]"
 
 #: ui/hud.gd:425
-msgid "HEX  %d%% CLEAR"
-msgstr "[ĤÉX  %d%% ÇĻÉÀŔ ~~]"
+msgid "HEX  %d%% CLEAN"
+msgstr "[ĤÉX  %d%% ÇĻÉÀÑ ~~]"
 
 #: ui/hud.gd:445
 msgid "CARRYING %d/%d"
 msgstr "[ÇÀŔŔÝÎÑĜ %d/%d ~~]"
 
 #: ui/hud.gd:500
-msgid "HEX  CLEAR"
-msgstr "[ĤÉX  ÇĻÉÀŔ ~]"
+msgid "HEX  CLEAN"
+msgstr "[ĤÉX  ÇĻÉÀÑ ~]"
 
 #: ui/hud.gd:504
 msgid "HEX  %s"

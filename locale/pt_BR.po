@@ -4879,7 +4879,7 @@ msgid "WREN SIGNAL   %d%%"
 msgstr "SINAL DA WREN   %d%%"
 
 #: ui/hud.gd:425
-msgid "HEX  %d%% CLEAR"
+msgid "HEX  %d%% CLEAN"
 msgstr "HEX  %d%% LIMPO"
 
 #: ui/hud.gd:445
@@ -4887,7 +4887,7 @@ msgid "CARRYING %d/%d"
 msgstr "CARREGANDO %d/%d"
 
 #: ui/hud.gd:500
-msgid "HEX  CLEAR"
+msgid "HEX  CLEAN"
 msgstr "HEX  LIMPO"
 
 #: ui/hud.gd:504

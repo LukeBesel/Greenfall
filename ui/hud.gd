@@ -422,7 +422,7 @@ func _ground_line() -> String:
 	var h: int = patch.focus_hex()
 	if h >= 0 and world and world.field.hex_hub[h] == 0:
 		if not world.field.is_clean(h):
-			return tr("HEX  %d%% CLEAR") % int(floor(world.field.removed_fraction(h) * 100.0))
+			return tr("HEX  %d%% CLEAN") % int(floor(world.field.removed_fraction(h) * 100.0))
 		return _short_level(h)
 	if h >= 0 and world:  # [onboard] on the hub ground: say where you are
 		var bn: String = str(world.call("base_name_here")) if world.has_method("base_name_here") else ""  # [v10ui] critic 7: this base's own name
@@ -497,7 +497,7 @@ func prompt_lift_px() -> float:
 func _short_level(h: int) -> String:
 	var hl: Variant = world.get("hex_levels")
 	if hl == null:
-		return tr("HEX  CLEAR")
+		return tr("HEX  CLEAN")
 	var l: int = int(hl.level_of(h))
 	if l < 0:
 		return ""
