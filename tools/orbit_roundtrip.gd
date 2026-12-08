@@ -361,14 +361,18 @@ static func _first_seed_check(tree: SceneTree, s: Node, so: SliceOrbit, check: C
 		if n2 is SeedFinds:
 			sf = n2
 	check.call("orbit_seed_finds", true, sf != null and sf.chance_for("paper") > 0.0)
-	# Memory shards: placed in the start hub's region; one surfaces when its cell is clean, on the
-	# ground; E reads it in the document view and it counts as found.
+	# Memory shards: placed in the start hub's region, a base's own (data/shards.json "hub") in that
+	# base's region; one surfaces when its cell is clean, on the ground; E reads it in the document
+	# view and it counts as found.
 	var sh: ShardSystem = s.get("shards") as ShardSystem
-	var region0: PackedInt32Array = g.grid.cells_around(g.start_cell(), SiteManager.REGION_RINGS)
+	var regions: Dictionary = {}  # site -> its region's cells
 	var placed_ok: bool = sh != null and sh._placed.size() == sh.docs.size() and sh.docs.size() > 0
 	if placed_ok:
 		for hid: int in sh._placed:
-			placed_ok = placed_ok and region0.has(hid)
+			var site: int = int(sh.site_of.get(hid, 0))
+			if not regions.has(site):
+				regions[site] = g.grid.cells_around(int(g.sites[site]["cell"]), SiteManager.REGION_RINGS)
+			placed_ok = placed_ok and (regions[site] as PackedInt32Array).has(hid)
 	check.call("orbit_shards_placed", true, placed_ok)
 	if sh and placed_ok:
 		var first: int = -1
