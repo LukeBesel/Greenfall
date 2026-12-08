@@ -534,7 +534,10 @@ func _refresh() -> void:
 	# [clarity] ONE beam in the world: the card's (Objectives.waypoint). This one stood on the
 	# landmark next to it whenever the base could be woken. It only shows while the card's beam
 	# has nowhere to point.
-	_way.set_target(lm["pos"] if ready_now and not _card_beam() else null)
+	# [beam] Owner, 8 Dec: the purple beam points only when there is a mission. It stood on the
+	# landmark while the card named another goal with no place ("Pet a stray cat"): now only while
+	# the card has no step at all, and never while the card's own guide is off (a flight, a list).
+	_way.set_target(lm["pos"] if ready_now and _card_empty() else null)
 	_show_beacon(far and not lm.is_empty() and HubPlan.woken(site), lm)
 	_show_mark(far and not lm.is_empty() and not HubPlan.woken(site), lm)
 	# The card.
@@ -567,10 +570,10 @@ func _objectives() -> Objectives:
 	return so.w.get("objectives") as Objectives if so and so.w else null
 
 
-## [clarity] True when the objective card's beam is up (it owns the one beam).
-func _card_beam() -> bool:
+## [beam] True when the objective card shows no step (it owns the one beam whenever it does).
+func _card_empty() -> bool:
 	var ob: Objectives = _objectives()
-	return ob != null and ob.waypoint_target() is Vector3
+	return ob != null and ob.current().is_empty() and not ob.guide_off()
 
 
 ## [clarity] True when the objective card is on a station step (fly to / wake a base): it already
