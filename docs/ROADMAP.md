@@ -45,8 +45,14 @@ on a 4-core cloud box; GitHub's "Build game" takes about 80 minutes, job limit 1
 - `claude/greenfall-aurora`: a separate 271-commit redesign line from 9 Nov; not continued (owner agreed); left untouched.
 - Not ours, to review: `codex/greenfall-playtest-fixes`, `codex/greenfall-audio-2026-11-26`, `codex/greenfall-review-2026-11-24`,
   and the Mac look-fx review notes (`claude/mac-lookfx-review`, `claude/determined-carson-6u2oj0`). -> tracks G6, G7, A4.
-- Found, not fixed: a world event running at save time is not saved (a new event starts at every load); nobody has listened to
-  the sound or the film; nothing has been measured on a real Mac.
+- Found, not fixed: nobody has listened to the sound or the film; nothing has been measured on a real Mac.
+- Save bug hunt, 8 Dec (branch `game/bughunt-saves`): fixed: a focus loss behind the loading screen or during the title's fade
+  wrote a blank game over the save (`SaveManager.loading()`, `tools/check_midload_save.sh`, not yet in check_exit.sh); a damaged
+  save meant a new game (now: every write is read back, the save before stays as `slot_N.save.bak`, load and the title fall back
+  to it, an unreadable file is kept as `.broken`, a newer build's save as `.vN`; tests/test_save_damage.gd, test_save_timing.gd);
+  a save made during a world event started a new event on every load (the event's start now sets the next wait; the running
+  event is still not restored; tests/test_events_save.gd). Open: a full disk could not be simulated; values of the wrong type
+  deep inside `flags` / `world` / `orbit` are not checked; the weekly record (mode off) is not reread on a profile switch.
 
 ## 20 Nov, v10ui: map mouse control (owner item 114), title without New Game (item 115)
 
