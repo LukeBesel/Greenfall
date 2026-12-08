@@ -18,7 +18,7 @@ enum { DRUM, CRATE, BOTTLES, FOAM, REED, PAD, FLOWER, ROCK }
 const KIND_COUNT: int = 8
 const SINK_S: float = 2.0
 const GROW_S: float = 3.0
-const OCEAN_CELLS: int = 8000  # a body this big or more is the ocean (round the start: lakes up to ~5100 cells, the sea by Garden Row ~13700)
+const OCEAN_CELLS: int = SphereWater.SEA_CELLS  # a body this big or more is the ocean (round the start: lakes up to ~5100 cells, the sea by Garden Row ~13700)
 const DEBRIS_RANGE: Array[float] = [66.0, 50.0, 36.0]  # metres a cell's 1st, 2nd, 3rd piece shows to
 const LIFE_RANGE: float = 64.0
 const ROCK_RANGE: float = 72.0
