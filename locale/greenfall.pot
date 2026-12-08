@@ -823,15 +823,15 @@ msgstr ""
 msgid "%s   BASES %d/%d"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:537
+#: planet/sites/hub_purpose.gd:541
 msgid "Restored. Next: take the rocket to %s."
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:541
+#: planet/sites/hub_purpose.gd:545
 msgid "All %d bases stand. Build the drive at the rocket."
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:774
+#: planet/sites/hub_purpose.gd:778
 msgid "%s  ·  the %s"
 msgstr ""
 
@@ -2123,7 +2123,7 @@ msgstr ""
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr ""
 
-#: story/objectives.gd:1343 tools/walk_travel.gd:360
+#: story/objectives.gd:1343 tools/walk_travel.gd:364
 msgid "Carry your bale to this base's scale by its bin."
 msgstr ""
 

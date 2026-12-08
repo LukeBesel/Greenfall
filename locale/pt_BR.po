@@ -824,15 +824,15 @@ msgstr "%s   %d%% LIMPO"
 msgid "%s   BASES %d/%d"
 msgstr "%s   BASES %d/%d"
 
-#: planet/sites/hub_purpose.gd:537
+#: planet/sites/hub_purpose.gd:541
 msgid "Restored. Next: take the rocket to %s."
 msgstr "Restaurado. A seguir: pegue o foguete para %s."
 
-#: planet/sites/hub_purpose.gd:541
+#: planet/sites/hub_purpose.gd:545
 msgid "All %d bases stand. Build the drive at the rocket."
 msgstr "As %d bases estão de pé. Construa o propulsor no foguete."
 
-#: planet/sites/hub_purpose.gd:774
+#: planet/sites/hub_purpose.gd:778
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
@@ -2137,7 +2137,7 @@ msgstr "Seu baú está cheio. Siga o feixe até a lixeira desta base."
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "Seu peito está cheio. Volte para casa: a lixeira fica embaixo da fumaça alta."
 
-#: story/objectives.gd:1343 tools/walk_travel.gd:360
+#: story/objectives.gd:1343 tools/walk_travel.gd:364
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "Leve seu fardo até a balança ao lado da lixeira desta base."
 
