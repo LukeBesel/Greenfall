@@ -150,31 +150,52 @@ class _Art extends Control:
 		hills.append(Vector2(0, s.y))
 		draw_colored_polygon(hills, g)
 		draw_rect(Rect2(0, s.y * 0.8, s.x, s.y * 0.2), Color(0.13, 0.26, 0.16))
-		# The pad: a dark slab with hazard stripes on its rim.
-		var cx: float = s.x * 0.5
-		var pw: float = s.y * 0.5
-		var py: float = s.y * 0.78
-		draw_rect(Rect2(cx - pw * 0.5, py, pw, s.y * 0.04), Color(0.22, 0.23, 0.25))
-		var n: int = 12
-		for i: int in n:
-			if i % 2 == 0:
-				draw_rect(Rect2(cx - pw * 0.5 + pw * i / n, py, pw / n, s.y * 0.012), Color(0.98, 0.78, 0.2))
-		# The rocket: a chunky cream body, red nose and fins, a round window glowing warm.
-		var rw: float = s.y * 0.09
-		var rh: float = s.y * 0.3
-		var base_y: float = py
-		var body := Rect2(cx - rw * 0.5, base_y - rh, rw, rh)
-		for k: int in 12:  # a soft warm glow round the rocket
-			draw_circle(Vector2(cx, base_y - rh * 0.5), rw * (0.6 + (11 - k) * 0.12), Color(1.0, 0.85, 0.6, 0.012))
-		var red := Color(0.86, 0.26, 0.2)
-		draw_colored_polygon(PackedVector2Array([Vector2(cx - rw * 0.5, base_y - rh * 0.25), Vector2(cx - rw * 1.0, base_y), Vector2(cx - rw * 0.5, base_y)]), red)
-		draw_colored_polygon(PackedVector2Array([Vector2(cx + rw * 0.5, base_y - rh * 0.25), Vector2(cx + rw * 1.0, base_y), Vector2(cx + rw * 0.5, base_y)]), red)
-		draw_rect(body, Color(0.95, 0.92, 0.84))
-		draw_rect(Rect2(body.position.x, base_y - rh * 0.38, rw, rh * 0.06), red)
-		draw_colored_polygon(PackedVector2Array([Vector2(cx - rw * 0.5, base_y - rh), Vector2(cx, base_y - rh - rw * 1.1), Vector2(cx + rw * 0.5, base_y - rh)]), red)
-		var win := Vector2(cx, base_y - rh * 0.68)
-		draw_circle(win, rw * 0.26, Color(0.3, 0.32, 0.36))
-		draw_circle(win, rw * 0.19, Color(1.0, 0.8, 0.45))
+		if Homeward.ends_here():
+			_draw_cradle(s)
+		else:
+			# The pad: a dark slab with hazard stripes on its rim.
+			var cx: float = s.x * 0.5
+			var pw: float = s.y * 0.5
+			var py: float = s.y * 0.78
+			draw_rect(Rect2(cx - pw * 0.5, py, pw, s.y * 0.04), Color(0.22, 0.23, 0.25))
+			var n: int = 12
+			for i: int in n:
+				if i % 2 == 0:
+					draw_rect(Rect2(cx - pw * 0.5 + pw * i / n, py, pw / n, s.y * 0.012), Color(0.98, 0.78, 0.2))
+			# The rocket: a chunky cream body, red nose and fins, a round window glowing warm.
+			var rw: float = s.y * 0.09
+			var rh: float = s.y * 0.3
+			var base_y: float = py
+			var body := Rect2(cx - rw * 0.5, base_y - rh, rw, rh)
+			for k: int in 12:  # a soft warm glow round the rocket
+				draw_circle(Vector2(cx, base_y - rh * 0.5), rw * (0.6 + (11 - k) * 0.12), Color(1.0, 0.85, 0.6, 0.012))
+			var red := Color(0.86, 0.26, 0.2)
+			draw_colored_polygon(PackedVector2Array([Vector2(cx - rw * 0.5, base_y - rh * 0.25), Vector2(cx - rw * 1.0, base_y), Vector2(cx - rw * 0.5, base_y)]), red)
+			draw_colored_polygon(PackedVector2Array([Vector2(cx + rw * 0.5, base_y - rh * 0.25), Vector2(cx + rw * 1.0, base_y), Vector2(cx + rw * 0.5, base_y)]), red)
+			draw_rect(body, Color(0.95, 0.92, 0.84))
+			draw_rect(Rect2(body.position.x, base_y - rh * 0.38, rw, rh * 0.06), red)
+			draw_colored_polygon(PackedVector2Array([Vector2(cx - rw * 0.5, base_y - rh), Vector2(cx, base_y - rh - rw * 1.1), Vector2(cx + rw * 0.5, base_y - rh)]), red)
+			var win := Vector2(cx, base_y - rh * 0.68)
+			draw_circle(win, rw * 0.26, Color(0.3, 0.32, 0.36))
+			draw_circle(win, rw * 0.19, Color(1.0, 0.8, 0.45))
 		# A dark band behind the text at the top and the bottom, so it reads on every size.
 		draw_rect(Rect2(0, 0, s.x, s.y * 0.2), Color(0, 0, 0, 0.25))
 		draw_rect(Rect2(0, s.y * 0.84, s.x, s.y * 0.16), Color(0, 0, 0, 0.35))
+
+	## The ending's picture: the Cradle at rest low over the green hills (nobody is leaving, so no
+	## rocket). A cream hull seen side on, its ring edge on, a thin warm light down to the ground.
+	func _draw_cradle(s: Vector2) -> void:
+		var c := Vector2(s.x * 0.5, s.y * 0.4)
+		var w: float = s.y * 0.2
+		var hull := Color(0.93, 0.9, 0.82)
+		var shade := Color(0.62, 0.6, 0.58)
+		draw_colored_polygon(PackedVector2Array([c + Vector2(-w * 0.07, w * 0.3), c + Vector2(w * 0.07, w * 0.3),
+			Vector2(c.x + w * 0.5, s.y * 0.8), Vector2(c.x - w * 0.5, s.y * 0.8)]), Color(1.0, 0.9, 0.65, 0.1))
+		draw_rect(Rect2(c.x - w * 0.16, c.y - w * 0.42, w * 0.32, w * 0.74), hull)
+		draw_colored_polygon(PackedVector2Array([c + Vector2(-w * 0.16, -w * 0.42), c + Vector2(-w * 0.09, -w * 0.56),
+			c + Vector2(w * 0.09, -w * 0.56), c + Vector2(w * 0.16, -w * 0.42)]), shade)
+		draw_rect(Rect2(c.x - w * 0.16, c.y + w * 0.2, w * 0.32, w * 0.04), shade)
+		draw_rect(Rect2(c.x - w * 0.62, c.y - w * 0.05, w * 1.24, w * 0.07), hull)
+		draw_rect(Rect2(c.x - w * 0.62, c.y + w * 0.02, w * 1.24, w * 0.02), shade)
+		for k: int in 5:
+			draw_circle(c + Vector2((k - 2) * w * 0.24, -w * 0.015), w * 0.012, Color(1.0, 0.8, 0.45))
