@@ -52,6 +52,8 @@ func _setup() -> void:
 	_build_litter()
 	_build_hinterland()  # [v3city]
 	_build_water()
+	if DevHooks.has("base-tour"):  # dev: every base side by side (tools/base_tour.gd)
+		BaseTour.run.call_deferred(self)
 	if DevHooks.has("soak"):  # dev QA soak (planet/sites/soak_watch.gd)
 		SoakWatch.attach(so)
 	if DevHooks.has("soak") or DevHooks.has("bale-watch"):  # [v10pace] bales heaped on the pad (tools/bale_watch.gd)
