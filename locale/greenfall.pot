@@ -11,11 +11,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: art/feel_fx.gd:147
+#: art/feel_fx.gd:165
 msgid "NEW CREWMATE  ·  %s"
 msgstr ""
 
-#: art/vfx.gd:487
+#: art/vfx.gd:499
 msgid "Needs Lift %d"
 msgstr ""
 
@@ -641,7 +641,7 @@ msgstr ""
 msgid "LIGHT  WATER  LIFE"
 msgstr ""
 
-#: planet/orbit_layers.gd:182 planet/sites/orbit_sites.gd:264 robots/sphere/command_overlay.gd:195
+#: planet/orbit_layers.gd:182 planet/sites/orbit_sites.gd:270 robots/sphere/command_overlay.gd:195
 msgid "Base %d"
 msgstr ""
 
@@ -681,7 +681,7 @@ msgstr ""
 msgid "Built: %s. It is this base's own."
 msgstr ""
 
-#: planet/sites/hub_hop.gd:49
+#: planet/sites/hub_hop.gd:60
 msgid "{interact}  skip"
 msgstr ""
 
@@ -835,35 +835,35 @@ msgstr ""
 msgid "%s  ·  the %s"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:140
+#: planet/sites/orbit_sites.gd:146
 msgid "The rocket is in flight."
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:165
+#: planet/sites/orbit_sites.gd:171
 msgid "Bases restored: %d of %d"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:203
+#: planet/sites/orbit_sites.gd:209
 msgid "E   Rocket: choose a destination"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:243
+#: planet/sites/orbit_sites.gd:249
 msgid "HOME"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:243
+#: planet/sites/orbit_sites.gd:249
 msgid "NEXT STOP"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:245
+#: planet/sites/orbit_sites.gd:251
 msgid "Upgrade the rocket first"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:263
+#: planet/sites/orbit_sites.gd:269
 msgid "%s site"
 msgstr ""
 
-#: planet/sites/sphere_water.gd:263
+#: planet/sites/sphere_water.gd:269
 msgid "The water... I can see the bottom. Lumi, there's something moving down there."
 msgstr ""
 
@@ -939,11 +939,11 @@ msgstr ""
 msgid "A dry old seed, still sealed in its husk. Junk hides a few of these."
 msgstr ""
 
-#: player/detector.gd:94
+#: player/detector.gd:77
 msgid "BURIED PART  %s  ·  %.1f m"
 msgstr ""
 
-#: player/detector.gd:97
+#: player/detector.gd:80
 msgid "BURIED PART  ·  SIGNAL %d%%"
 msgstr ""
 
@@ -991,59 +991,59 @@ msgstr ""
 msgid "Seeds need soil, not road or the pad."
 msgstr ""
 
-#: player/patch.gd:774
+#: player/patch.gd:773
 msgid "Your chest is empty. Scoop some trash first."
 msgstr ""
 
-#: player/patch.gd:814
+#: player/patch.gd:813
 msgid "PERFECT BALE  %s"
 msgstr ""
 
-#: player/patch.gd:820
+#: player/patch.gd:819
 msgid "OVERSTUFFED  %s"
 msgstr ""
 
-#: player/patch.gd:824
+#: player/patch.gd:823
 msgid "PURE  %s"
 msgstr ""
 
-#: player/patch.gd:826
+#: player/patch.gd:825
 msgid "SURGE  %s"
 msgstr ""
 
-#: player/patch.gd:829
+#: player/patch.gd:828
 msgid "  (streak +%d%%)"
 msgstr ""
 
-#: player/patch.gd:880
+#: player/patch.gd:879
 msgid "Salvaged: %s"
 msgstr ""
 
-#: player/patch.gd:911
+#: player/patch.gd:910
 msgid "Recovered: %s"
 msgstr ""
 
-#: player/patch_model.gd:18 data/designs.json:designs[aurora].name data/radio.json:songs[rime_aurora].name
+#: player/patch_model.gd:21 data/designs.json:designs[aurora].name data/radio.json:songs[rime_aurora].name
 msgid "Aurora"
 msgstr ""
 
-#: player/patch_model.gd:19 data/designs.json:designs[bolt].name
+#: player/patch_model.gd:22 data/designs.json:designs[bolt].name
 msgid "Bolt"
 msgstr ""
 
-#: player/patch_model.gd:20 data/designs.json:designs[sprout].name data/glim.json:tops[sprout].name
+#: player/patch_model.gd:23 data/designs.json:designs[sprout].name data/glim.json:tops[sprout].name
 msgid "Sprout"
 msgstr ""
 
-#: player/patch_model.gd:21 data/designs.json:designs[pixel].name
+#: player/patch_model.gd:24 data/designs.json:designs[pixel].name
 msgid "Pixel"
 msgstr ""
 
-#: player/patch_model.gd:22 data/designs.json:designs[nova].name
+#: player/patch_model.gd:25 data/designs.json:designs[nova].name
 msgid "Nova"
 msgstr ""
 
-#: player/patch_model.gd:23 data/designs.json:designs[patch].name
+#: player/patch_model.gd:26 data/designs.json:designs[patch].name
 msgid "Patch"
 msgstr ""
 
@@ -1584,27 +1584,23 @@ msgstr ""
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr ""
 
-#: scenes/slice_orbit.gd:424
-msgid "HEX CLEAN!  +%s"
-msgstr ""
-
-#: scenes/slice_orbit.gd:440
+#: scenes/slice_orbit.gd:437
 msgid "Milestone: %d hexes clean!"
 msgstr ""
 
-#: scenes/slice_orbit.gd:518 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:565
+#: scenes/slice_orbit.gd:515 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:565
 msgid "E   Fix the workbench"
 msgstr ""
 
-#: scenes/slice_orbit.gd:518 systems/camp/camp.gd:205
+#: scenes/slice_orbit.gd:515 systems/camp/camp.gd:205
 msgid "E   Open the workbench"
 msgstr ""
 
-#: scenes/slice_orbit.gd:1057
+#: scenes/slice_orbit.gd:1054
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr ""
 
-#: scenes/slice_orbit.gd:1157 systems/camp/camp.gd:252
+#: scenes/slice_orbit.gd:1154 systems/camp/camp.gd:252
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr ""
 
