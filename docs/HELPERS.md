@@ -43,8 +43,9 @@ item would make the game look busier, louder or more generic, drop it and say wh
 - **Files nobody owns** (only the main session edits them; a track that needs a change sends one line asking for it):
   `CLAUDE.md`, `docs/ROADMAP.md`, `docs/HELPERS.md`, `project.godot` (autoloads, input map, settings), `export_presets.cfg`,
   `.github/**`, `tools/run_tests.sh`. Exceptions named in a track's list (e.g. G3 adds lines to `tools/check_exit.sh`) stand.
-- **Shared by everyone, merged by rule:** `locale/*.po` and `locale/greenfall.pot` (keep every string from both sides, then rerun
-  `python3 tools/extract_strings.py`); `data/orbit_preload.json` (regenerate after the merge with `--record-preload`, never
+- **Shared by everyone, merged by rule:** `locale/*.po` and `locale/greenfall.pot` (G10 owns the wording; any track that adds a
+  `tr()` string runs `python3 tools/extract_strings.py` and commits the result; on a merge keep every string from both sides, then
+  rerun it); `data/orbit_preload.json` (regenerate after the merge with `--record-preload`, never
   hand-merge); `tools/check_exit.sh` (add your own lines at the end of your area's block, never reorder or remove others').
 - **New tests go in new files** named after your area (`tests/test_<area>_<thing>.gd`), so two tracks never edit one test file.
 - **A new track or a re-split** is the main session's call: it adds the track here (branch, base, owned files, list) before the
