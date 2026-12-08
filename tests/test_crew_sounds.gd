@@ -105,3 +105,90 @@ func test_robot_sounds_exist_and_are_paced_for_a_whole_crew() -> void:
 		assert_gte(Audio.streams_of(s).size(), 3, "%s has takes to vary" % s)
 		var gap: float = SoundCfg.min_gap(s, "robot")
 		assert_gte(gap, 2.0, "robot:%s also has a shortest gap in data/sound.json" % s)
+
+
+class FakeBot:
+	extends Node3D
+	var moving_speed: float = 0.0
+
+
+func _kind_unit(nm: String, kind: String) -> Dictionary:
+	var u: Dictionary = _unit(nm, true)
+	u["type"] = kind
+	return u
+
+
+## Each robot kind is its own machine to the ear: a Scoopie's light plastic hopper, a Haul Bug's
+## steel bed, a Multibot's metal hopper, a Skimmer's net. The kind picks the sound and the pitch;
+## an unknown kind (or a unit with no type) keeps the crew's old sounds.
+func test_each_robot_kind_has_its_own_voice() -> void:
+	var want: Dictionary = {"scoopie": "crew_pick", "multibot": "clink", "skimmer": "crew_net", "": "clink", "nosuchbot": "clink"}
+	for kind: String in want:
+		var layers: Array = CrewSounds.voice(kind)["scoop"]
+		assert_eq(str(layers[0][0]), str(want[kind]), "%s takes a piece with %s" % [kind, want[kind]])
+	assert_eq(str(CrewSounds.voice("haulbug")["load"][0][0]), "crew_bed", "a Haul Bug loads onto its steel bed")
+	assert_eq(str(CrewSounds.voice("haulbug")["tip"][0][0]), "crew_tip", "a Haul Bug tips its bed")
+	assert_false(CrewSounds.voice("scoopie").has("roll"), "only a Haul Bug is heard driving by")
+	# a Haul Bug sounds lower than a Scoopie, a Multibot in between, every time (no overlap)
+	var hb: Array = CrewSounds.voice("haulbug")["hello"][0]
+	var mb: Array = CrewSounds.voice("multibot")["hello"][0]
+	var sc: Array = CrewSounds.voice("scoopie")["hello"][0]
+	assert_lt(float(hb[2]), float(mb[1]), "a Haul Bug greets lower than a Multibot")
+	assert_lt(float(mb[2]), float(sc[1]), "a Multibot greets lower than a Scoopie")
+	assert_lt(float(CrewSounds.voice("multibot")["scoop"][1][2]), float(CrewSounds.voice("scoopie")["scoop"][1][1]), "a Scoopie's little arm whirs higher")
+	# no kind is louder than the crew's old sound for the same action, nor plays more layers
+	var old: Dictionary = CrewSounds.VOICES["_default"]
+	for kind: String in CrewSounds.VOICES:
+		var v: Dictionary = CrewSounds.voice(kind)
+		for action: String in old:
+			assert_lte((v[action] as Array).size(), (old[action] as Array).size(), "%s %s: no extra layers" % [kind, action])
+		for action: String in v:
+			for layer: Array in v[action]:
+				var s: String = str(layer[0])
+				assert_true(Audio.has_sound(s), "%s %s: %s is a built-in sound" % [kind, action, s])
+				assert_gte(Audio.streams_of(s).size(), 3, "%s has takes to vary" % s)
+				assert_gte(SoundCfg.min_gap(s, "robot"), 2.0, "robot:%s has a shortest gap" % s)
+				assert_lte(float(layer[3]), -10.0, "%s %s: %s played no louder than the greeting" % [kind, action, s])
+
+
+## The scoop plays the kind's sound, on the one shared clock: a mixed crew takes no more turns.
+func test_a_mixed_crew_keeps_one_clock() -> void:
+	var units: Array[Dictionary] = [_kind_unit("S-0", "scoopie"), _kind_unit("M-0", "multibot"), _kind_unit("K-0", "skimmer")]
+	_snd.poll()
+	var t0: float = Audio.game_t
+	for i: int in 600:  # 10 game minutes, every robot a piece every second
+		Audio.game_t = t0 + float(i)
+		for u: Dictionary in units:
+			u["hopper"] = float(u["hopper"]) + 1.0
+		_snd.poll()
+	Audio.game_t = t0
+	var n: int = int(_snd.counts.get("scoop", 0))
+	assert_between(n, 50, 140, "still 5 to 14 scoop sounds a minute for the whole crew (%d in 10 min)" % n)
+	var by_sound: int = int(_snd.sounds.get("crew_pick", 0)) + int(_snd.sounds.get("clink", 0)) + int(_snd.sounds.get("crew_net", 0))
+	assert_eq(by_sound, n, "one piece sound per turn, whichever robot took it")
+	assert_gt(int(_snd.sounds.get("crew_pick", 0)), 0, "the Scoopie is heard as a Scoopie")
+	assert_gt(int(_snd.sounds.get("crew_net", 0)), 0, "the Skimmer is heard as a Skimmer")
+
+
+## A Haul Bug driving by close is heard once as it passes, not while it stands or sits there, and
+## no Scoopie rolls; the whole crew shares one roll clock.
+func test_a_haul_bug_passing_close_is_heard_once() -> void:
+	var bot := FakeBot.new()
+	_crew.add_child(bot)
+	var hb: Dictionary = {"name": "Hauler-0", "type": "haulbug", "hopper": 0.0, "carry": [], "mode": "idle", "log": {"bales": 0.0}, "bot": bot}
+	_crew.units.append(hb)
+	var sbot := FakeBot.new()
+	_crew.add_child(sbot)
+	_crew.units.append({"name": "S-1", "type": "scoopie", "hopper": 0.0, "carry": [], "mode": "idle", "log": {"bales": 0.0}, "bot": sbot})
+	sbot.moving_speed = 3.0
+	var t0: float = Audio.game_t
+	_snd.poll()
+	_snd.poll()
+	assert_eq(int(_snd.counts.get("roll", 0)), 0, "standing still (and a Scoopie driving): no pass-by")
+	bot.moving_speed = 3.0
+	for i: int in 50:  # 100 game seconds next to the camera, driving
+		Audio.game_t = t0 + float(i) * 2.0
+		_snd.poll()
+	Audio.game_t = t0
+	assert_eq(int(_snd.counts.get("roll", 0)), 1, "one pass is heard once, however long it stays close")
+	assert_eq(int(_snd.sounds.get("crew_roll", 0)), 1, "as the Haul Bug's tyres")

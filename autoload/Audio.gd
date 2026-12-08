@@ -1349,6 +1349,7 @@ func _generate_all() -> void:
 	_generate_rocket()
 	_generate_feel()  # [first]
 	_generate_work_cues()
+	preload("res://audio/crew_synth.gd").register(self)  # each robot kind's own work sounds
 
 
 func _generate_work_cues() -> void:
