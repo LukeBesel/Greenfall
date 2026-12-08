@@ -166,7 +166,17 @@ func _ready() -> void:
 	_detail.add_theme_constant_override("separation", 8)
 	_detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_detail.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	dsc.add_child(_detail)
+	# [machines2] When the detail text has to scroll (a long locked note, a big interface scale) it
+	# steps clear of the scroll bar instead of running into it.
+	var dpad := MarginContainer.new()
+	dpad.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	dpad.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	dpad.add_theme_constant_override("margin_right", 0)
+	dsc.add_child(dpad)
+	dpad.add_child(_detail)
+	var dbar: VScrollBar = dsc.get_v_scroll_bar()
+	dbar.visibility_changed.connect(func() -> void:
+		dpad.add_theme_constant_override("margin_right", 10 if dbar.visible else 0))
 	_d_eyebrow = MachineKit.eyebrow("", MachineKit.MUTED)
 	if modules:
 		var er := HBoxContainer.new()
