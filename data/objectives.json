@@ -17,7 +17,7 @@
     {
       "id": "dump3",
       "text": "Fill the trash bin 3 times", "short": "Fill the bin",
-      "desc": "The bin turns trash into cubes. The workbench builds with them.",
+      "desc": "The bin turns trash into cubes. The workbench uses them.",
       "type": "stat",
       "key": "junk_dumps",
       "target": 3,
@@ -75,7 +75,7 @@
       "type": "flag",
       "key": "glim_repaired",
       "target": 1,
-      "lines": ["Lumi... something's still holding on to your pod. Small. Lantern-shaped. Patch him up at the workbench."]
+      "lines": ["Lumi... something's still holding on to your pod. Small. Lantern-shaped. Fix him at the workbench."]
     },
     {
       "id": "hex",

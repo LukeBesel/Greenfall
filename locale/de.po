@@ -2113,7 +2113,7 @@ msgstr "Ziel erreicht  ·  %s"
 msgid "Baler in! Fill your chest, then press [%s] for a bale."
 msgstr "Ballenpresse drin! Füll deine Truhe, dann drück [%s] für einen Ballen."
 
-#: story/objectives.gd:1483 story/objectives.gd:1763 tools/walk_opening.gd:1031
+#: story/objectives.gd:1483 story/objectives.gd:1770 tools/walk_opening.gd:1031
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "Dein Brustfach ist voll. Drück [%s] für einen Ballen."
 
@@ -2125,63 +2125,63 @@ msgstr "Dein Detektor hat in der Nähe ein vergrabenes Roboterteil gefunden. Fol
 msgid "A part is buried nearby! Walk toward it until it beeps, then dig it up."
 msgstr "Hier ist ein Teil vergraben! Geh darauf zu, bis es piept, dann grab es aus."
 
-#: story/objectives.gd:1764
+#: story/objectives.gd:1771
 msgid "Your chest is full. Bring it to the bin."
 msgstr "Dein Brustfach ist voll. Bring es zur Tonne."
 
-#: story/objectives.gd:1782 story/objectives.gd:1814
+#: story/objectives.gd:1789 story/objectives.gd:1821
 msgid "Too heavy. Upgrade Lift at the workbench."
 msgstr "Zu schwer. Verbessere die Hebekraft an der Werkbank."
 
-#: story/objectives.gd:1793
+#: story/objectives.gd:1800
 msgid "Your chest is full. %s has a bin too."
 msgstr "Dein Laderaum ist voll. %s hat auch einen Müllcontainer."
 
-#: story/objectives.gd:1797
+#: story/objectives.gd:1804
 msgid "Carry your bale on to %s. It has a scale."
 msgstr "Trag deinen Ballen weiter nach %s. Dort gibt es eine Waage."
 
-#: story/objectives.gd:1801
+#: story/objectives.gd:1808
 msgid "Your chest is full. Follow the beam to this base's bin."
 msgstr "Dein Fach ist voll. Folge dem Strahl zur Tonne dieser Basis."
 
-#: story/objectives.gd:1801
+#: story/objectives.gd:1808
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "Dein Brustfach ist voll. Ab nach Hause: Die Tonne steht unter der hohen Rauchsäule."
 
-#: story/objectives.gd:1807 tools/walk_travel.gd:390
+#: story/objectives.gd:1814 tools/walk_travel.gd:390
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "Trag deinen Ballen zur Waage an der Tonne dieser Basis."
 
-#: story/objectives.gd:1808
+#: story/objectives.gd:1815
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "Trag deinen Ballen nach Hause: Die Waage steht unter der hohen Rauchsäule."
 
-#: story/objectives.gd:1808
+#: story/objectives.gd:1815
 msgid "Carry your bale to the scale by the bin."
 msgstr "Trag deinen Ballen zur Waage neben der Tonne."
 
-#: story/objectives.gd:1820 ui/list_detail.gd:789
+#: story/objectives.gd:1827 ui/list_detail.gd:789
 msgid "Dig up parts and pick up trash to get them."
 msgstr "Grab Teile aus und heb Müll auf, um sie zu bekommen."
 
-#: story/objectives.gd:1829
+#: story/objectives.gd:1836
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "Die Rakete wartet auf dem Startplatz. Zuhause steht ganz oben auf ihrer Liste."
 
-#: story/objectives.gd:1830
+#: story/objectives.gd:1837
 msgid "Head home: follow the beam to the tall smoke."
 msgstr "Ab nach Hause: Folge dem Lichtstrahl zur hohen Rauchsäule."
 
-#: story/objectives.gd:1841
+#: story/objectives.gd:1848
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "Hier gibt es nichts aufzuheben. Lauf dorthin, wo mehr Müll liegt."
 
-#: story/objectives.gd:1928 ui/rocket_picker.gd:153
+#: story/objectives.gd:1935 ui/rocket_picker.gd:153
 msgid "%.1f km"
 msgstr "%.1f km"
 
-#: story/objectives.gd:1929
+#: story/objectives.gd:1936
 msgid "%d m"
 msgstr "%d m"
 
@@ -2249,7 +2249,7 @@ msgstr "Müll aufheben: halte  {scoop}"
 msgid "Bring your chest to the trash bin"
 msgstr "Bring dein Brustfach zur Mülltonne"
 
-#: story/tutorial.gd:13 data/goals.json:goals[upgrade_1].text
+#: story/tutorial.gd:13
 msgid "Buy an upgrade at the workbench"
 msgstr "Kauf ein Upgrade an der Werkbank"
 
@@ -10726,6 +10726,10 @@ msgstr "Leere dein Brustfach in die Tonne"
 msgid "Empty chest in bin"
 msgstr "Truhe in die Tonne leeren"
 
+#: data/goals.json:goals[upgrade_1].text
+msgid "Buy a workbench upgrade"
+msgstr "Kauf ein Werkbank-Upgrade"
+
 #: data/goals.json:goals[upgrade_1].short
 msgid "Buy an upgrade"
 msgstr "Kauf ein Upgrade"
@@ -11777,7 +11781,7 @@ msgid "Fill the bin"
 msgstr "Füll die Tonne"
 
 #: data/objectives.json:objectives[dump3].desc
-msgid "The bin turns trash into cubes. The workbench builds with them."
+msgid "The bin turns trash into cubes. The workbench uses them."
 msgstr "Die Tonne macht aus Müll Würfel. Die Werkbank baut damit."
 
 #: data/objectives.json:objectives[dump3].lines
@@ -11837,7 +11841,7 @@ msgid "Build tab. He lights the dark and finds missed trash."
 msgstr "Tab „Bauen“. Er leuchtet im Dunkeln und findet übersehenen Müll."
 
 #: data/objectives.json:objectives[glim].lines
-msgid "Lumi... something's still holding on to your pod. Small. Lantern-shaped. Patch him up at the workbench."
+msgid "Lumi... something's still holding on to your pod. Small. Lantern-shaped. Fix him at the workbench."
 msgstr "Lumi... da hält sich noch etwas an deiner Kapsel fest. Klein. Wie eine Laterne. Flick ihn an der Werkbank zusammen."
 
 #: data/objectives.json:objectives[hex].text
