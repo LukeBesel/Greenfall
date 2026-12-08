@@ -1,0 +1,54 @@
+{
+  "_doc": "[place] WREN's lines about each base, one detail a resident could point at (docs/STORY.md, docs/ext3/names.md). Keyed by planet id, then the hub id in data/planets.json hubs[]. first_clean: once, the first hex Lumi cleans at that base after the arrival title has gone. night: once, the first night Lumi spends at that base. half: once, when the base's own region is half clean. Every line is said at most once per save; a missing key means nothing is said. Data stays English; tr() at display.",
+  "verdance": {
+    "landing_yard": {
+      "night": "The water tower's ladder is painted orange. The early shift used it to find their way in fog.",
+      "half": "Half of Landing Yard is clean. The market had bunting once. I can see where it hung."
+    },
+    "garden_row": {
+      "first_clean": "There were jam jars along that low wall. Families left spare seedlings in them for anyone.",
+      "night": "The windpump still turns at night. Nobody asked it to.",
+      "half": "Garden Row is half clean. Something is coming up between the paving stones."
+    },
+    "gantry_works": {
+      "first_clean": "See the chalk mark on the slab? The crane driver could set a hull plate on it to a thumb's width.",
+      "night": "The red lamp on top of the crane is still on. I could always find the works by it.",
+      "half": "Half clean. The works sounds different now. Less wind in loose metal."
+    },
+    "signal_heights": {
+      "first_clean": "On a clear morning you could hear the school announcements from halfway down this hill.",
+      "night": "The mast is the tallest thing on Verdance. At night it is the first thing I look for.",
+      "half": "Signal Heights is half clean. The school roof is green."
+    },
+    "fairground": {
+      "first_clean": "The ticket booth has a little stool, for children who could not reach the counter.",
+      "night": "The Big Wheel at night. They used to light every spoke.",
+      "half": "Half of the Fairground is clean. Somebody will want to ride that wheel again."
+    },
+    "stack_works": {
+      "first_clean": "The afternoon shift read the stack's shadow like a clock. When it touched the gate, the kettle went on.",
+      "night": "No smoke from the stack tonight. The first clean night here in a very long time.",
+      "half": "Stack Works is half clean. The air over the tanks has stopped shimmering."
+    },
+    "bus_depot": {
+      "first_clean": "The last bus still has its school-run sign behind the windscreen. Cardboard, written by hand.",
+      "night": "The depot clock stopped at ten past six. The last bus left at six.",
+      "half": "Half clean. The bays are numbered again. Someone repainted them every spring."
+    },
+    "crane_court": {
+      "first_clean": "Every door in the flats has a row of hooks for work gloves. Some still have gloves on them.",
+      "night": "Crane Court was the loudest street on Verdance at night. Music from every balcony.",
+      "half": "Half of Crane Court is clean. The tower crane could reach every roof from where it stands."
+    },
+    "tank_hill": {
+      "first_clean": "The tank has height marks painted up its side, with names beside them.",
+      "night": "The highest mark on the tank says Tomas, eleven. He must have stood on his toes.",
+      "half": "Tank Hill is half clean. You can see the whole valley from the top now."
+    },
+    "lake_light": {
+      "first_clean": "The keeper put a second lamp at the foot of the steps on foggy nights. It is still there.",
+      "night": "The lighthouse is dark, but the lake is not. The water is clear enough to hold the stars.",
+      "half": "Half of Lake Light is clean. The keeper's steps go all the way down to the water again."
+    }
+  }
+}

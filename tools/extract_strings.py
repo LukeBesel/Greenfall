@@ -43,6 +43,7 @@ JSON_RULES: dict[str, dict] = {
     "*": {"keys": COMMON_KEYS},
     "wren_lines.json": {"all_top": True},
     "story_reasons.json": {"all_top": True},  # [v6story] goal reasons and the exit beat
+    "place_lines.json": {"all_top": True},  # [place] WREN's line about each base (story/place_lines.gd)
     # [v7arc] the story spine: shown fields only (from / answers / question are builder notes)
     "story_arc.json": {"keys": {"reason", "arrive", "leave", "meter", "home_line", "next", "gives_text",
                                 "gave_text", "full", "why"}},
