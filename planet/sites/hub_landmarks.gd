@@ -355,6 +355,59 @@ static func _water_tower(b: KitMesh.Builder, d: Data, state: String, c: Dictiona
 
 
 # --- Windpump (Garden Row) -------------------------------------------------------------------------
+# A wind-driven pump: a ducted rotor on a yaw head, four tube legs, one drive shaft down the
+# middle to the pump at the foot, one pipe from the pump over the rim of the basin.
+
+## A stretch of one rotor blade as a primitive: root near the origin, span along +Y, chord along X,
+## swept back and twisted flatter towards the tip. f0..f1 is the part of the span (0 root, 1 tip).
+static func _blade(wr: float, f0: float, f1: float, steps: int = 6) -> Array:
+	var v := PackedVector3Array()
+	var nn := PackedVector3Array()
+	var cc := PackedColorArray()
+	var uv := PackedVector2Array()
+	var idx := PackedInt32Array()
+	var chords: Array[float] = [0.5, 0.8, 0.98, 1.04, 1.0, 0.88, 0.62]
+	var rings: Array[PackedVector3Array] = []
+	var mids: Array[Vector3] = []
+	for i: int in steps + 1:
+		var f: float = lerpf(f0, f1, float(i) / steps)
+		var cf: float = f * (chords.size() - 1)
+		var ci: int = mini(int(cf), chords.size() - 2)
+		var chord: float = lerpf(chords[ci], chords[ci + 1], cf - ci) * wr / 3.0
+		var pitch: float = deg_to_rad(lerpf(34.0, 14.0, f))
+		var th: float = lerpf(0.12, 0.05, f)
+		var mid := Vector3(-0.2 * wr * f * f, lerpf(0.1, 1.0, f) * wr, 0.0)
+		var along := Vector3(cos(pitch), 0, sin(pitch)) * chord
+		var up := Vector3(-sin(pitch), 0, cos(pitch)) * th * 0.5
+		rings.append(PackedVector3Array([mid - along * 0.5, mid - along * 0.2 + up, mid + along * 0.18 + up, mid + along * 0.5, mid + along * 0.18 - up, mid - along * 0.2 - up]))
+		mids.append(mid)
+	# Faces: flat across the chord (crisp leading and trailing edges), smooth along the span.
+	var quad_n: Callable = func(i: int, k: int) -> Vector3:
+		var k1: int = (k + 1) % 6
+		var n: Vector3 = (rings[i][k1] - rings[i][k]).cross(rings[i + 1][k] - rings[i][k]).normalized()
+		return n if n.dot((rings[i][k] + rings[i][k1]) * 0.5 - mids[i]) >= 0.0 else -n
+	var emit: Callable = func(pts: PackedVector3Array, nrm: PackedVector3Array) -> void:
+		var base: int = v.size()
+		for j: int in pts.size():
+			v.append(pts[j])
+			nn.append(nrm[j])
+			cc.append(Color(0.35, 1.0, 0.5, 1.0))
+			uv.append(Vector2(pts[j].x, pts[j].y))
+		for j: int in range(1, pts.size() - 1):
+			KitMesh._emit_tri(idx, base, base + j, base + j + 1, pts[0], pts[j], pts[j + 1], nrm[0])
+	for i: int in steps:
+		for k: int in 6:
+			var k1: int = (k + 1) % 6
+			var n0: Vector3 = quad_n.call(i, k)
+			var na: Vector3 = (n0 + (quad_n.call(i - 1, k) as Vector3)).normalized() if i > 0 else n0
+			var nb: Vector3 = (n0 + (quad_n.call(i + 1, k) as Vector3)).normalized() if i < steps - 1 else n0
+			emit.call(PackedVector3Array([rings[i][k], rings[i][k1], rings[i + 1][k1], rings[i + 1][k]]), PackedVector3Array([na, na, nb, nb]))
+	for e: int in 2:
+		var cap: PackedVector3Array = rings[0] if e == 0 else rings[steps]
+		var cn: Vector3 = Vector3.DOWN if e == 0 else Vector3.UP
+		emit.call(cap, PackedVector3Array([cn, cn, cn, cn, cn, cn]))
+	return [v, nn, cc, uv, idx]
+
 
 static func _windpump(b: KitMesh.Builder, d: Data, state: String, c: Dictionary, pal: Dictionary, seed_: int) -> void:
 	var h: float = _f(c, "height", 10.5)
@@ -366,66 +419,79 @@ static func _windpump(b: KitMesh.Builder, d: Data, state: String, c: Dictionary,
 		var cn: Vector2 = corners[i % 4]
 		var w: float = lerpf(s0, s1, clampf(y / h, 0.0, 1.0))
 		return Vector3(cn.x * w, y, cn.y * w)
+	# Four tube legs on pads, one ring brace with collars, all meeting in the head collar.
+	var yb: float = h * 0.46
 	for i: int in 4:
 		var ft: Vector3 = at.call(i, 0.0)
 		b.box("concrete", Vector3(0.9, 0.4, 0.9), _x(ft + Vector3(0, 0.2, 0)), 0.07)
-		b.rod("paint:accent", at.call(i, 0.35), at.call(i, h), 0.14, 8)
+		b.box("paint:frame", Vector3(0.56, 0.1, 0.56), _x(ft + Vector3(0, 0.45, 0)), 0.025)
+		b.rod("paint:frame", at.call(i, 0.4), at.call(i, h - 0.5), 0.17, 12)
+		b.add("paint:main", KitMesh.bevel_cylinder(0.23, 0.42, 0.04, 12), _x((at.call(i, 0.5) as Vector3)))
+		b.add("paint:main", KitMesh.bevel_cylinder(0.23, 0.4, 0.04, 12), _x((at.call(i, yb - 0.2) as Vector3)))
 		d.solids.append([ft + Vector3(0, 1.1, 0), Vector3(0.7, 2.2, 0.7)])
-	var bays: int = 4
-	for lv: int in bays:
-		var y0: float = 0.8 + lv * (h - 2.4) / bays
-		var y1: float = 0.8 + (lv + 1) * (h - 2.4) / bays
-		for i: int in 4:
-			b.rod("paint:accent", at.call(i, y1), at.call(i + 1, y1), 0.075, 6)
-			if state == "broken" and (i * 2 + lv) % 5 == 0:
-				continue
-			b.rod("steel", at.call(i, y0), at.call(i + 1, y1), 0.062, 6)
-			b.rod("steel", at.call(i + 1, y0), at.call(i, y1), 0.062, 6)
-	# Service deck near the top, the gearbox head on a turntable, the tail vane.
-	var dy: float = h - 1.5
-	b.box("dark_steel", Vector3(2.3, 0.1, 2.3), _x(Vector3(0, dy, 0)), 0.03)
-	for i: int in 4:
-		var p0 := Vector3(corners[i].x * 1.1, dy, corners[i].y * 1.1)
-		var p1 := Vector3(corners[(i + 1) % 4].x * 1.1, dy, corners[(i + 1) % 4].y * 1.1)
-		KitProps.railing(b, Transform3D.IDENTITY, p0, p1, 0.95, "paint:rail", state)
-	b.cyl("dark_steel", 0.5, 0.3, _x(Vector3(0, h - 0.15, 0)), 0.05, 14)
-	b.box("paint:main", Vector3(1.0, 0.95, 1.7), _x(Vector3(0, h + 0.6, 0.1)), 0.18, 2)
-	b.box("paint:accent", Vector3(1.04, 0.2, 1.74), _x(Vector3(0, h + 0.68, 0.1)), 0.06)
-	KitProps.vent(b, _x(Vector3(0.52, h + 0.25, 0.1), Vector3(0, 90, 0)), Vector2(0.7, 0.36), "paint:main")
-	b.rod("dark_steel", Vector3(0, h + 0.55, 0.9), Vector3(0, h + 0.55, 1.3), 0.17, 12)
-	b.rod("paint:accent", Vector3(0, h + 0.6, -0.7), Vector3(0, h + 0.85, -4.0), 0.09, 8)
-	b.rod("steel", Vector3(0, h + 1.1, -0.6), Vector3(0, h + 1.4, -3.6), 0.03, 5)
-	var vane: Transform3D = _x(Vector3(0, h + 0.95, -4.6), Vector3(4, 0, 0) if state != "broken" else Vector3(4, 0, 24))
-	b.box("paint:accent", Vector3(0.09, 1.7, 2.0), vane, 0.035)
-	b.box("paint:main", Vector3(0.11, 0.3, 2.04), vane * _x(Vector3(0, 0.55, 0)), 0.03)
-	for sx: float in [-1.0, 1.0]:
-		b.decal("logo", Vector2(0.9, 0.9), vane * _x(Vector3(sx * 0.05, -0.15, 0), Vector3(0, sx * 90.0, 0)))
-	# The pump rod down the middle to a pump, its spout into a round stock tank.
-	b.rod("steel", Vector3(0, h - 0.2, 0), Vector3(0, 1.5, 0), 0.05, 6)
-	b.cyl("paint:pipe", 0.34, 1.5, _x(Vector3.ZERO), 0.06, 14)
-	b.cyl("dark_steel", 0.4, 0.14, _x(Vector3(0, 1.5, 0)), 0.03, 14)
-	KitProps.pipe_run(b, Transform3D.IDENTITY, PackedVector3Array([Vector3(0.3, 1.0, 0), Vector3(2.4, 1.0, 0), Vector3(2.4, 1.0, 1.2), Vector3(3.0, 1.45, 1.2)]), 0.13, "paint:pipe")
+		if state == "broken" and i == 2:
+			continue
+		b.rod("paint:frame", at.call(i, yb), at.call(i + 1, yb), 0.1, 8)
+	b.cyl("paint:main", 0.78, 0.55, _x(Vector3(0, h - 0.85, 0)), 0.07, 18)
+	b.cyl("paint:frame", 0.4, 0.4, _x(Vector3(0, h - 0.32, 0)), 0.04, 16)
+	# The head: one sealed nacelle (gearbox inside) on the yaw bearing, a fin to face the wind.
+	var ny: float = h + 0.55
+	var nt: Transform3D = _x(Vector3(0, ny, 0), Vector3(90, 0, 0))
+	var nac := PackedVector3Array([Vector3(0, -1.25, 0), Vector3(0.3, -1.2, 0), Vector3(0.5, -0.95, 0), Vector3(0.58, -0.45, 0), Vector3(0.58, 0.85, 0), Vector3(0.5, 1.18, 0), Vector3(0.36, 1.26, 1), Vector3(0, 1.26, 0)])
+	b.add("paint:main", KitMesh.lathe(nac, 18), nt)
+	_band(b, "paint:accent", -0.4, -0.08, 0.6, 0.6, 18, nt)
+	_band(b, "paint:frame", 0.78, 0.84, 0.6, 0.6, 18, nt)
+	b.rod("paint:frame", Vector3(0, ny + 0.1, -1.0), Vector3(0, ny + 0.3, -3.1), 0.09, 8)
+	var fin: Transform3D = _x(Vector3(0, ny + 0.5, -3.5), Vector3(0, 0, 26 if state == "broken" else 0))
+	b.box("paint:main", Vector3(0.09, 1.7, 1.5), fin, 0.035)
+	b.box("paint:frame", Vector3(0.13, 1.74, 0.16), fin * _x(Vector3(0, 0, 0.72)), 0.03)
+	# The duct round the rotor: a thin ring on three stator vanes. It keeps hands out of the blades.
+	var hub := Vector3(0, ny, 1.42)
+	var duct := PackedVector3Array([Vector3(wr + 0.1, -0.42, 1), Vector3(wr + 0.2, -0.36, 0), Vector3(wr + 0.2, 0.36, 0), Vector3(wr + 0.1, 0.42, 1), Vector3(wr + 0.1, -0.42, 1)])
+	b.add("paint:main", KitMesh.lathe(duct, 36, 250.0 if state == "broken" else 360.0), _x(hub, Vector3(90, 0, 0)))
+	for k: int in 3:
+		var sv: Transform3D = _x(hub + Vector3(0, 0, -0.34), Vector3(0, 0, 120.0 * k))
+		b.box("paint:frame", Vector3(0.09, wr - 0.3, 0.16), sv * _x(Vector3(0, 0.45 + (wr - 0.3) * 0.5, 0)), 0.025)
+	# Service: a ladder up the back and a small perch under the nacelle, with the work lamp.
+	KitProps.ladder(b, _yaw(PI) * _x(Vector3(0, 0, s0 + 0.12), Vector3(-8.0, 0, 0)), h - 1.75)
+	var py: float = h - 1.55
+	b.box("dark_steel", Vector3(1.7, 0.1, 1.0), _x(Vector3(0, py, -1.05)), 0.03)
+	KitProps.railing(b, Transform3D.IDENTITY, Vector3(-0.8, py + 0.05, -0.6), Vector3(-0.8, py + 0.05, -1.5), 0.95, "paint:rail", state)
+	KitProps.railing(b, Transform3D.IDENTITY, Vector3(0.8, py + 0.05, -0.6), Vector3(0.8, py + 0.05, -1.5), 0.95, "paint:rail", state)
+	b.box("paint:frame", Vector3(0.44, 0.16, 0.36), _x(Vector3(0, h - 1.05, 0.72), Vector3(25, 0, 0)), 0.05)
+	b.box("trim:warm", Vector3(0.34, 0.04, 0.26), _x(Vector3(0, h - 1.15, 0.76), Vector3(25, 0, 0)), 0.012)
+	# The drive shaft down the middle (a steady bearing at the brace) to the pump at the foot.
+	b.rod("paint:pipe", Vector3(0, 1.4, 0), Vector3(0, h - 0.8, 0), 0.1, 10)
+	var bw: float = lerpf(s0, s1, yb / h)
+	b.rod("paint:frame", Vector3(-bw, yb, 0), Vector3(bw, yb, 0), 0.07, 8)
+	b.add("paint:main", KitMesh.bevel_cylinder(0.2, 0.34, 0.04, 12), _x(Vector3(0, yb - 0.17, 0)))
+	b.cyl("paint:frame", 0.4, 0.24, _x(Vector3.ZERO), 0.04, 16)
+	b.cyl("paint:main", 0.36, 1.1, _x(Vector3(0, 0.24, 0)), 0.06, 16)
+	b.cyl("paint:frame", 0.4, 0.16, _x(Vector3(0, 1.34, 0)), 0.04, 16)
+	# One pipe from the pump, past a valve wheel, over the rim of the basin.
 	var tk := Vector3(4.5, 0, 1.2)
-	b.cyl("paint:main", 1.7, 1.15, _x(tk), 0.07, 22)
-	for y: float in [0.22, 0.85]:
-		b.cyl("paint:accent", 1.75, 0.14, _x(tk + Vector3(0, y, 0)), 0.03, 22)
-	b.cyl("dark_steel", 1.6, 0.03, _x(tk + Vector3(0, 1.13, 0)), 0.01, 22)
-	b.cyl("dirt" if state == "broken" else "paint:sky", 1.52, 0.03, _x(tk + Vector3(0, 1.145, 0)), 0.01, 22)
+	var pd: Vector3 = tk.normalized()
+	KitProps.pipe_run(b, Transform3D.IDENTITY, PackedVector3Array([pd * 0.3 + Vector3(0, 0.75, 0), pd * 2.3 + Vector3(0, 0.75, 0), pd * 2.3 + Vector3(0, 1.6, 0), pd * 3.35 + Vector3(0, 1.6, 0), pd * 3.35 + Vector3(0, 1.3, 0)]), 0.16, "paint:pipe")
+	b.rod("dark_steel", pd * 1.25 + Vector3(0, 0.85, 0), pd * 1.25 + Vector3(0, 1.3, 0), 0.05, 8)
+	b.add("paint:accent", KitMesh.bevel_cylinder(0.3, 0.07, 0.022, 14), _x(pd * 1.25 + Vector3(0, 1.3, 0)))
+	b.cyl("paint:main", 1.7, 1.15, _x(tk), 0.07, 24)
+	b.cyl("paint:accent", 1.74, 0.3, _x(tk + Vector3(0, 0.2, 0)), 0.04, 24)
+	b.cyl("dark_steel", 1.6, 0.03, _x(tk + Vector3(0, 1.13, 0)), 0.01, 24)
+	b.cyl("dirt" if state == "broken" else "paint:water", 1.52, 0.03, _x(tk + Vector3(0, 1.145, 0)), 0.01, 24)
 	d.solids.append([tk + Vector3(0, 0.6, 0), Vector3(3.0, 1.2, 3.0)])
 	d.solids.append([Vector3(0, 0.8, 0), Vector3(0.8, 1.6, 0.8)])
-	# The seed store: a low sealed vault with a round-topped hatch (the story's reason to come here).
+	# The seed store: a low sealed vault with a hatch (the story's reason to come here).
 	var vt: Transform3D = _x(Vector3(-3.7, 0, 1.2))
 	b.box("concrete", Vector3(3.0, 0.3, 2.8), vt * _x(Vector3(0, 0.15, 0)), 0.06)
 	b.box("paint:main", Vector3(2.5, 1.7, 2.2), vt * _x(Vector3(0, 1.1, -0.1)), 0.42, 3)
-	b.box("paint:accent", Vector3(2.56, 0.22, 2.26), vt * _x(Vector3(0, 0.55, -0.1)), 0.07)
+	b.box("paint:frame", Vector3(2.56, 0.3, 2.26), vt * _x(Vector3(0, 0.45, -0.1)), 0.06)
 	KitProps.hatch(b, vt * _x(Vector3(0, 0.3, 1.0)), Vector2(0.9, 1.2), state)
-	for sx: float in [-0.5, 0.5]:
-		b.box("dark_steel", Vector3(0.07, 0.3, 0.07), vt * _x(Vector3(sx, 2.05, 0.3)), 0.015)
-	b.box("paint:accent", Vector3(1.5, 0.46, 0.1), vt * _x(Vector3(0, 2.4, 0.3)), 0.03)
-	b.decal("label_seeds", Vector2(1.28, 0.32), vt * _x(Vector3(0, 2.4, 0.35)))
-	b.box("trim:green", Vector3(1.5, 0.05, 0.12), vt * _x(Vector3(0, 2.66, 0.3)), 0.015)
+	b.box("paint:frame", Vector3(1.5, 0.46, 0.14), vt * _x(Vector3(0, 2.02, 0.5)), 0.03)
+	b.decal("label_seeds", Vector2(1.28, 0.32), vt * _x(Vector3(0, 2.02, 0.57)))
 	d.solids.append([vt.origin + Vector3(0, 1.0, -0.1), Vector3(2.6, 2.0, 2.3)])
 	if state == "broken":
+		for k: int in 3:
+			b.box("rusty", Vector3(0.5, 0.05, 0.6), nt * _yaw(0.4 + k * 2.2) * _x(Vector3(0, 0.2 - k * 0.45, 0.57), Vector3(90, 0, 0)), 0.015)
 		KitProps.debris(b, _x(Vector3(0, 0, 0.5)), 4.5, 10)
 	else:
 		for sx: float in [-1.0, 1.0]:
@@ -433,25 +499,22 @@ static func _windpump(b: KitMesh.Builder, d: Data, state: String, c: Dictionary,
 		b.lights.append({"pos": Vector3(0, h - 2.5, 1.5), "color": KitMat.GLOW["warm"], "range": 11.0, "energy": 1.6})
 	d.kiosk = Vector3(0.2, 0, 3.6)
 	d.top = Vector3(0, h + 0.55 + wr + 0.5, 1.3)
-	# The fan wheel: its own mesh on the spin node (faces +Z, turns about Z).
-	d.spin_at = Vector3(0, h + 0.55, 1.42)
+	# The rotor: its own mesh on the spin node (faces +Z, turns about Z).
+	d.spin_at = hub
 	d.spin_axis = Vector3.BACK
 	d.spin_speed = _f(c, "spin", 0.9)
-	var blades: int = int(_f(c, "blades", 16.0))
-	d.spin_mesh = KitMesh.cached("landmark:fan:%s:%.2f:%d:%d:%d" % [state, wr, blades, pal.hash(), seed_], func() -> Resource:
+	var blades: int = clampi(int(_f(c, "blades", 5.0)), 3, 7)
+	d.spin_mesh = KitMesh.cached("landmark:rotor:%s:%.2f:%d:%d:%d" % [state, wr, blades, pal.hash(), seed_], func() -> Resource:
 		var w := KitMesh.Builder.new(seed_ + 5, pal, state)
-		var cone := PackedVector3Array([Vector3(0, -0.12, 0), Vector3(0.5, -0.12, 1), Vector3(0.52, 0.2, 0), Vector3(0.3, 0.6, 0), Vector3(0, 0.72, 0)])
-		w.add("paint:accent", KitMesh.lathe(cone, 14), _x(Vector3.ZERO, Vector3(90, 0, 0)))
+		var cone := PackedVector3Array([Vector3(0, -0.2, 0), Vector3(0.5, -0.2, 1), Vector3(0.52, 0.1, 0), Vector3(0.4, 0.5, 0), Vector3(0.18, 0.76, 0), Vector3(0, 0.82, 0)])
+		w.add("paint:frame", KitMesh.lathe(cone, 16), _x(Vector3.ZERO, Vector3(90, 0, 0)))
 		for i: int in blades:
-			if state == "broken" and (i == 3 or i == 4 or i == 11):
-				continue
 			var bt: Transform3D = _x(Vector3.ZERO, Vector3(0, 0, 360.0 * i / blades))
-			var pitch := Vector3(0, 20, 0) if not (state == "broken" and i == 8) else Vector3(35, 20, 0)
-			w.box("paint:main", Vector3(0.3, wr * 0.42, 0.05), bt * _x(Vector3(0, wr * 0.37, 0), pitch), 0.02)
-			w.box("paint:main", Vector3(0.5, wr * 0.44, 0.05), bt * _x(Vector3(0, wr * 0.74, 0), pitch), 0.02)
-			w.box("paint:accent", Vector3(0.52, wr * 0.09, 0.06), bt * _x(Vector3(0, wr * 0.955, 0), pitch), 0.02)
-		_ring(w, "steel", Vector3.ZERO, Vector3.RIGHT, Vector3.UP, wr * 0.5, 0.045, 24)
-		_ring(w, "steel", Vector3.ZERO, Vector3.RIGHT, Vector3.UP, wr * 0.9, 0.045, 28)
+			if state == "broken" and i % 3 == 1:  # torn off: a rusty stub is left
+				w.add("rusty", _blade(wr, 0.0, 0.28, 2), bt)
+				continue
+			w.add("paint:main", _blade(wr, 0.0, 0.86, 6), bt)
+			w.add("paint:accent", _blade(wr, 0.86, 1.0, 2), bt)
 		return w.commit()) as ArrayMesh
 
 
@@ -542,92 +605,100 @@ static func _crane(b: KitMesh.Builder, d: Data, state: String, c: Dictionary) ->
 
 
 # --- Signal mast (Signal Heights) ------------------------------------------------------------------
+# A slim monopole on a tripod: three sector panels and one dish above a service deck, a turning
+# scanner on the tip, the equipment cabin at the foot with one conduit into the mast.
 
 static func _radio_mast(b: KitMesh.Builder, d: Data, state: String, c: Dictionary, pal: Dictionary, seed_: int) -> void:
 	var h: float = _f(c, "height", 26.0)
-	var r0: float = 1.15
-	var r1: float = 0.42
-	var rad: Callable = func(y: float) -> float: return lerpf(r0, r1, clampf((y - 1.6) / (h - 1.6), 0.0, 1.0))
-	b.cyl("concrete", 3.0, 0.6, _x(Vector3.ZERO, Vector3(0, 22.5, 0)), 0.1, 8)
-	b.cyl("hazard", 1.6, 0.14, _x(Vector3(0, 0.6, 0)), 0.03, 16)
-	var body := PackedVector3Array([Vector3(0, 0.6, 0), Vector3(1.4, 0.6, 1), Vector3(1.4, 1.1, 1), Vector3(r0, 1.6, 0), Vector3(r1, h, 0), Vector3(r1 + 0.1, h + 0.1, 1), Vector3(r1 + 0.1, h + 0.35, 1), Vector3(0, h + 0.35, 0)])
-	b.add("paint:main", KitMesh.lathe(body, 16), Transform3D.IDENTITY)
-	var nb: int = 4
-	for k: int in nb:
-		var y0: float = 3.0 + k * (h - 4.0) / nb
-		var y1: float = y0 + (h - 4.0) / nb * 0.5
-		_band(b, "paint:accent", y0, y1, (rad.call(y0) as float) + 0.03, (rad.call(y1) as float) + 0.03, 16)
-	for a: float in [0.0, TAU / 3.0, TAU * 2.0 / 3.0]:  # bolted gussets round the foot
-		b.box("dark_steel", Vector3(0.14, 1.3, 1.0), _yaw(a) * _x(Vector3(0, 1.25, 1.55), Vector3(-18, 0, 0)), 0.03)
-	KitProps.hatch(b, _yaw(deg_to_rad(-60.0)) * _x(Vector3(0, 0.6, 1.38)), Vector2(0.8, 1.7), state)
+	var r0: float = 0.78
+	var r1: float = 0.34
+	var rad: Callable = func(y: float) -> float: return lerpf(r0, r1, clampf((y - 2.4) / (h - 2.4), 0.0, 1.0))
+	b.cyl("concrete", 1.7, 0.5, _x(Vector3.ZERO, Vector3(0, 22.5, 0)), 0.08, 8)
+	b.cyl("paint:frame", 1.25, 0.34, _x(Vector3(0, 0.5, 0)), 0.05, 18)
+	var body := PackedVector3Array([Vector3(0, 0.8, 0), Vector3(1.08, 0.8, 1), Vector3(1.08, 1.25, 1), Vector3(r0, 2.4, 0), Vector3(r1, h, 0), Vector3(r1 + 0.08, h + 0.1, 1), Vector3(r1 + 0.08, h + 0.35, 1), Vector3(0, h + 0.35, 0)])
+	b.add("paint:main", KitMesh.lathe(body, 18), Transform3D.IDENTITY)
 	d.solids.append([Vector3(0, 2.0, 0), Vector3(3.4, 4.0, 3.4)])
-	# Two ring decks, three dishes on arms, the halo ring that glows when the mast is awake.
-	for dk: float in [h * 0.36, h * 0.66]:
-		_deck(b, dk, (rad.call(dk) as float) + 1.25, state, 12)
-		for a: float in [0.6, 2.7, 4.8]:
-			b.rod("dark_steel", _yaw(a) * Vector3(0, dk - 1.2, (rad.call(dk - 1.2) as float) - 0.05), _yaw(a) * Vector3(0, dk - 0.22, (rad.call(dk) as float) + 1.0), 0.06, 6)
-	var dishes: Array = [[h * 0.44, 0.0, 2.0], [h * 0.56, 2.3, 1.3], [h * 0.76, -2.0, 1.5]]
-	for ds: Array in dishes:
-		var y: float = ds[0]
-		var t: Transform3D = _yaw(float(ds[1]))
-		var rr: float = rad.call(y)
-		b.box("dark_steel", Vector3(0.3, 0.3, 1.2), t * _x(Vector3(0, y, rr + 0.5)), 0.06)
-		b.cyl("paint:accent", 0.34, 0.5, t * _x(Vector3(0, y - 0.25, rr + 1.0)), 0.06, 12)
-		KitProps.dish(b, t * _x(Vector3(0, y + 0.1, rr + 1.05)), float(ds[2]), state, false)
-	var hy: float = h - 2.2
-	for a: float in [0.3, 2.4, 4.5]:
-		b.rod("steel", _yaw(a) * Vector3(0, hy - 0.5, (rad.call(hy) as float)), _yaw(a) * Vector3(0, hy, 1.7), 0.045, 6)
-	_ring(b, "dark_steel", Vector3(0, hy, 0), Vector3.RIGHT, Vector3.BACK, 1.7, 0.09, 28, 8)
-	_ring(b, "trim:cool", Vector3(0, hy + 0.1, 0), Vector3.RIGHT, Vector3.BACK, 1.7, 0.05, 28, 6)
+	# The service deck on three brackets, and the ladder to it (it starts above reach).
+	var dk: float = h * 0.66
+	var dr: float = (rad.call(dk) as float) + 1.3
+	for a: float in [1.5, 3.6, 5.7]:
+		b.rod("paint:frame", _yaw(a) * Vector3(0, dk - 1.4, (rad.call(dk - 1.4) as float) - 0.05), _yaw(a) * Vector3(0, dk - 0.2, dr - 0.35), 0.1, 8)
+	_deck(b, dk, dr, state, 12)
+	b.cyl("paint:frame", (rad.call(dk - 1.6) as float) + 0.07, 0.3, _x(Vector3(0, dk - 1.65, 0)), 0.04, 18)
+	KitProps.ladder(b, _yaw(deg_to_rad(-10.0)) * _x(Vector3(0, 2.4, r0 + 0.08), Vector3(-1.1, 0, 0)), dk - 2.5)
+	b.box("paint:frame", Vector3(0.44, 0.16, 0.36), _yaw(0.5) * _x(Vector3(0, dk + 2.3, (rad.call(dk + 2.3) as float) + 0.2), Vector3(25, 0, 0)), 0.05)
+	b.box("trim:warm", Vector3(0.34, 0.04, 0.26), _yaw(0.5) * _x(Vector3(0, dk + 2.2, (rad.call(dk + 2.3) as float) + 0.24), Vector3(25, 0, 0)), 0.012)
+	# Three sector panels near the tip and one dish just above the deck, each on its own arm.
+	var py: float = h - 3.3
 	for k: int in 3:
-		b.box("paint:main", Vector3(0.34, 1.7, 0.16), _yaw(TAU * k / 3.0 + 0.5) * _x(Vector3(0, h - 4.2, (rad.call(h - 4.2) as float) + 0.22)), 0.05)
-	for k: int in 3:  # whips on the halo ring (the top itself belongs to the turning radar)
-		var wa: float = TAU * k / 3.0 + 1.3
-		var wd := Vector3(cos(wa), 0, sin(wa))
-		var lean: Vector3 = wd * (1.5 if state == "broken" and k == 1 else 0.2)
-		b.rod("steel", wd * 1.7 + Vector3(0, hy, 0), wd * 1.7 + lean + Vector3(0, hy + 2.4 + k * 0.5, 0), 0.04, 5)
-	# The equipment hut at the foot, with a cable tray up to the mast, and three guy anchors.
+		var t: Transform3D = _yaw(TAU * k / 3.0 + 0.5)
+		var rr: float = rad.call(py)
+		for oy: float in [-0.8, 0.8]:
+			b.box("paint:frame", Vector3(0.14, 0.14, 0.6), t * _x(Vector3(0, py + oy, rr + 0.2)), 0.03)
+		if state == "broken" and k == 1:
+			continue
+		var tilt := Vector3(0, 0, 20) if state == "broken" and k == 2 else Vector3.ZERO
+		b.box("paint:frame", Vector3(0.2, 2.3, 0.1), t * _x(Vector3(0, py, rr + 0.5), tilt), 0.03)
+		b.box("paint:main", Vector3(0.5, 2.8, 0.18), t * _x(Vector3(0, py, rr + 0.62), tilt), 0.06, 2)
+	var dy: float = dk + 3.6
+	var dt: Transform3D = _yaw(0.95)
+	b.box("paint:frame", Vector3(0.22, 0.22, 1.0), dt * _x(Vector3(0, dy, (rad.call(dy) as float) + 0.4)), 0.05)
+	b.cyl("paint:frame", 0.26, 0.4, dt * _x(Vector3(0, dy - 0.2, (rad.call(dy) as float) + 0.9)), 0.05, 12)
+	KitProps.dish(b, dt * _x(Vector3(0, dy + 0.1, (rad.call(dy) as float) + 0.95)), 1.35, state, false)
+	_band(b, "paint:accent", h - 6.6, h - 5.6, (rad.call(h - 6.6) as float) + 0.03, (rad.call(h - 5.6) as float) + 0.03, 18)
+	# The tripod: three tube legs from the anchor blocks to one collar on the mast.
+	var jy: float = h * 0.4
+	b.cyl("paint:frame", (rad.call(jy) as float) + 0.16, 1.1, _x(Vector3(0, jy - 0.55, 0)), 0.06, 18)
+	# The equipment cabin at the foot: door, vent, a signal-strength readout, one conduit to the mast.
 	var ht: Transform3D = _x(Vector3(4.9, 0, -0.6))
 	b.box("concrete", Vector3(3.2, 0.3, 2.8), ht * _x(Vector3(0, 0.15, 0)), 0.06)
-	b.box("paint:main", Vector3(2.7, 2.3, 2.3), ht * _x(Vector3(0, 1.45, 0)), 0.16, 2)
-	b.box("paint:accent", Vector3(2.9, 0.22, 2.5), ht * _x(Vector3(0, 2.66, 0)), 0.07)
+	b.box("paint:main", Vector3(2.7, 2.3, 2.3), ht * _x(Vector3(0, 1.45, 0)), 0.22, 2)
+	b.box("paint:frame", Vector3(2.76, 0.3, 2.36), ht * _x(Vector3(0, 0.45, 0)), 0.06)
+	b.box("paint:frame", Vector3(2.3, 0.14, 1.9), ht * _x(Vector3(0, 2.64, 0)), 0.04)
 	KitProps.hatch(b, ht * _x(Vector3(0.5, 0.3, 1.15)), Vector2(0.85, 1.75), state)
-	KitProps.vent(b, ht * _x(Vector3(-0.75, 1.3, 1.15)), Vector2(0.7, 0.5))
-	b.decal("label_power", Vector2(0.9, 0.225), ht * _x(Vector3(-0.75, 2.1, 1.16)))
+	KitProps.vent(b, ht * _x(Vector3(-0.75, 0.75, 1.15)), Vector2(0.7, 0.5), "paint:frame")
+	b.box("dark_steel", Vector3(0.6, 0.42, 0.05), ht * _x(Vector3(-0.75, 1.85, 1.16)), 0.012)
 	for k: int in 3:
-		b.box("trim:green" if k != 1 else "trim:warm", Vector3(0.08, 0.08, 0.03), ht * _x(Vector3(-1.0 + k * 0.16, 1.0, 1.165)), 0.01)
-	KitProps.cable(b, Transform3D.IDENTITY, Vector3(3.6, 2.7, -0.6), Vector3(0.9, 5.0, -0.2), 0.7, 0.05)
+		var bh: float = 0.08 + 0.08 * k
+		b.box("trim:cool", Vector3(0.09, bh, 0.03), ht * _x(Vector3(-0.91 + k * 0.16, 1.71 + bh * 0.5, 1.19)), 0.008)
+	KitProps.pipe_run(b, Transform3D.IDENTITY, PackedVector3Array([Vector3(4.0, 2.7, -0.6), Vector3(4.0, 3.5, -0.6), Vector3((rad.call(3.5) as float) - 0.05, 3.5, -0.1)]), 0.11, "paint:pipe")
 	d.solids.append([ht.origin + Vector3(0, 1.4, 0), Vector3(2.9, 2.8, 2.5)])
 	for k: int in 3:
 		var ga: float = TAU * k / 3.0 + 2.6
-		var an := Vector3(cos(ga) * 6.0, 0, sin(ga) * 6.0)
+		var gd := Vector3(cos(ga), 0, sin(ga))
+		var an: Vector3 = gd * 6.0
 		b.box("concrete", Vector3(1.1, 0.7, 1.1), _x(an + Vector3(0, 0.35, 0), Vector3(0, rad_to_deg(-ga), 0)), 0.08)
-		b.box("hazard", Vector3(1.12, 0.14, 1.12), _x(an + Vector3(0, 0.66, 0), Vector3(0, rad_to_deg(-ga), 0)), 0.03)
-		if not (state == "broken" and k == 2):
-			KitProps.cable(b, Transform3D.IDENTITY, an + Vector3(0, 0.75, 0), Vector3(cos(ga) * 0.6, h * 0.62, sin(ga) * 0.6), 0.25, 0.04)
+		b.box("paint:frame", Vector3(0.7, 0.12, 0.7), _x(an + Vector3(0, 0.74, 0), Vector3(0, rad_to_deg(-ga), 0)), 0.03)
+		var foot: Vector3 = an + Vector3(0, 0.76, 0)
+		var head: Vector3 = gd * ((rad.call(jy) as float) + 0.05) + Vector3(0, jy, 0)
+		var ld: Vector3 = (head - foot).normalized()
+		b.rod("paint:frame", foot, head, 0.2, 12)
+		b.add("paint:main", KitMesh.bevel_cylinder(0.27, 0.5, 0.05, 12), KitMesh.look_y(foot + ld * 0.25, ld))
+		b.add("paint:main", KitMesh.bevel_cylinder(0.27, 0.5, 0.05, 12), KitMesh.look_y(head - ld * 1.3, ld))
 		d.solids.append([an + Vector3(0, 0.4, 0), Vector3(1.1, 0.8, 1.1)])
 	if state == "broken":
+		for k: int in 3:
+			var ry: float = 5.0 + k * 6.5
+			b.box("rusty", Vector3(0.5, 1.1, 0.06), _yaw(0.3 + k * 2.3) * _x(Vector3(0, ry, (rad.call(ry) as float) + 0.01)), 0.02)
 		KitProps.debris(b, _x(Vector3(0, 0, 3.0)), 3.5, 10)
 	else:
-		b.lights.append({"pos": Vector3(0, hy + 0.2, 1.7), "color": KitMat.GLOW["cool"], "range": 12.0, "energy": 1.4})
+		b.lights.append({"pos": _yaw(0.5) * Vector3(0, dk + 1.5, dr), "color": KitMat.GLOW["warm"], "range": 10.0, "energy": 1.1})
 		if state == "restored":
 			KitProps.planter(b, _x(Vector3(-3.3, 0, 2.6), Vector3(0, 30, 0)), 2.0, state)
 	d.kiosk = Vector3(0.6, 0, 4.4)
 	d.top = Vector3(0, h + 2.1, 0)
-	# A little radar bar on the very top that turns when the mast is awake.
+	# The scanner on the tip: a flat bar that turns when the mast is awake, the warning light above it.
 	d.spin_at = Vector3(0, h + 0.35, 0)
 	d.spin_axis = Vector3.UP
 	d.spin_speed = _f(c, "spin", 0.7)
-	d.spin_mesh = KitMesh.cached("landmark:radar:%s:%d" % [state, pal.hash()], func() -> Resource:
+	d.spin_mesh = KitMesh.cached("landmark:scanner:%s:%d" % [state, pal.hash()], func() -> Resource:
 		var w := KitMesh.Builder.new(seed_ + 9, pal, state)
-		w.cyl("dark_steel", 0.2, 0.5, Transform3D.IDENTITY, 0.04, 10)
-		w.box("paint:accent", Vector3(2.4, 0.6, 0.14), _x(Vector3(0, 0.75, 0.05), Vector3(-8, 0, 0)), 0.05)
-		for sx: float in [-1.0, 1.0]:
-			w.box("paint:accent", Vector3(0.5, 0.6, 0.14), _x(Vector3(sx * 1.4, 0.75, 0.17), Vector3(-8, sx * -28.0, 0)), 0.05)
-		w.rod("steel", Vector3(0, 0.6, 0.1), Vector3(0, 0.75, 0.9), 0.03, 5)
-		w.box("dark_steel", Vector3(0.16, 0.16, 0.16), _x(Vector3(0, 0.75, 0.9)), 0.03)
-		w.cyl("dark_steel", 0.1, 0.3, _x(Vector3(0, 1.05, 0.0)), 0.02, 8)
-		w.add("trim:red", KitMesh.bevel_cylinder(0.16, 0.26, 0.05, 10), _x(Vector3(0, 1.35, 0)))
+		w.cyl("paint:frame", 0.2, 0.5, Transform3D.IDENTITY, 0.04, 12)
+		var bar: Transform3D = _x(Vector3(0, 0.78, 0.06), Vector3(-8, 0, 16 if state == "broken" else 0))
+		w.box("paint:frame", Vector3(0.3, 0.3, 0.3), _x(Vector3(0, 0.62, -0.06)), 0.05)
+		w.box("paint:accent", Vector3(2.2, 0.56, 0.16), bar, 0.06, 2)
+		w.cyl("paint:frame", 0.07, 0.42, _x(Vector3(0, 1.0, -0.06)), 0.02, 8)
+		w.add("trim:red", KitMesh.bevel_cylinder(0.15, 0.24, 0.05, 10), _x(Vector3(0, 1.4, -0.06)))
 		return w.commit()) as ArrayMesh
 
 
@@ -947,49 +1018,71 @@ static func _old_bus(b: KitMesh.Builder, d: Data, state: String, c: Dictionary) 
 
 
 # --- Lighthouse (Lake Light) -----------------------------------------------------------------------
+# A beacon tower: one tapered shell with two seams and one band, a lantern room with its lamp
+# behind glass and a gallery to clean it from, a store and a power bank feeding it at the foot.
 
 static func _lighthouse(b: KitMesh.Builder, d: Data, state: String, c: Dictionary) -> void:
 	var h: float = _f(c, "height", 16.0)
 	var r0: float = 2.3
 	var r1: float = 1.5
-	var rad: Callable = func(y: float) -> float: return lerpf(r0, r1, clampf((y - 0.6) / (h - 0.6), 0.0, 1.0))
+	var rad: Callable = func(y: float) -> float: return r1 + (r0 - r1) * pow(1.0 - clampf((y - 1.5) / (h - 1.5), 0.0, 1.0), 1.5)
 	b.cyl("concrete", 3.1, 0.6, _x(Vector3.ZERO, Vector3(0, 22.5, 0)), 0.1, 8)
-	var body := PackedVector3Array([Vector3(0, 0.6, 0), Vector3(r0 + 0.15, 0.6, 1), Vector3(r0 + 0.15, 1.1, 1), Vector3(r0, 1.3, 0), Vector3(r1, h, 0), Vector3(0, h, 0)])
-	b.add("paint:main", KitMesh.lathe(body, 20), Transform3D.IDENTITY)
-	for k: int in 2:
-		var y0: float = h * (0.24 + 0.36 * k)
-		_band(b, "paint:accent", y0, y0 + h * 0.17, (rad.call(y0) as float) + 0.03, (rad.call(y0 + h * 0.17) as float) + 0.03)
-	KitProps.hatch(b, _x(Vector3(0, 0.6, r0 + 0.08)), Vector2(1.0, 1.9), state)
-	for wy: float in [h * 0.36, h * 0.56, h * 0.78]:
+	b.box("concrete", Vector3(1.6, 0.3, 0.6), _x(Vector3(0, 0.15, 3.1)), 0.05)
+	b.cyl("paint:frame", r0 + 0.12, 0.95, _x(Vector3(0, 0.6, 0)), 0.06, 24)
+	var body := PackedVector3Array([Vector3(0, 1.5, 0)])
+	for k: int in 11:
+		var y: float = lerpf(1.5, h - 1.1, k / 10.0)
+		body.append(Vector3(rad.call(y), y, 0))
+	body.append(Vector3(r1 + 0.8, h - 0.02, 0))  # the shell flares out to carry the gallery
+	body.append(Vector3(0, h - 0.02, 0))
+	b.add("paint:main", KitMesh.lathe(body, 32), Transform3D.IDENTITY)
+	for sy: float in [h * 0.36, h * 0.62]:
+		b.cyl("paint:frame", (rad.call(sy) as float) + 0.025, 0.07, _x(Vector3(0, sy, 0)), 0.015, 32)
+	_band(b, "paint:accent", h - 2.9, h - 1.5, (rad.call(h - 2.9) as float) + 0.03, (rad.call(h - 1.5) as float) + 0.03, 32)
+	KitProps.hatch(b, _x(Vector3(0, 0.6, r0 + 0.06)), Vector2(1.0, 1.9), state)
+	# Slot windows following the stair inside.
+	var wins: Array = [[h * 0.3, 34.0], [h * 0.49, 6.0], [h * 0.68, -22.0]]
+	for wi: Array in wins:
+		var wy: float = wi[0]
 		var wr: float = rad.call(wy)
-		b.box("dark_steel", Vector3(0.7, 1.0, 0.3), _x(Vector3(0, wy, wr - 0.02)), 0.05)
-		b.box("rusty" if state == "broken" and wy > h * 0.5 else "glass", Vector3(0.5, 0.8, 0.3), _x(Vector3(0, wy, wr + 0.01)), 0.03)
-	# The gallery, the lantern room (it glows once the hub is awake), the cap.
-	_deck(b, h + 0.18, r1 + 1.0, state, 14)
-	b.cyl("dark_steel", 1.3, 0.3, _x(Vector3(0, h + 0.18, 0)), 0.05, 16)
-	b.cyl("glass", 1.12, 1.7, _x(Vector3(0, h + 0.48, 0)), 0.03, 16)
-	for k: int in 8:
-		var a: float = TAU * k / 8.0
-		b.rod("dark_steel", Vector3(cos(a) * 1.15, h + 0.48, sin(a) * 1.15), Vector3(cos(a) * 1.15, h + 2.18, sin(a) * 1.15), 0.06, 6)
-	var cap := PackedVector3Array([Vector3(0, h + 2.15, 0), Vector3(1.45, h + 2.15, 1), Vector3(1.45, h + 2.35, 1), Vector3(0.7, h + 3.1, 0), Vector3(0.22, h + 3.45, 1), Vector3(0.22, h + 3.7, 1), Vector3(0, h + 3.7, 0)])
-	b.add("paint:accent", KitMesh.lathe(cap, 16), Transform3D.IDENTITY)
-	b.add("trim:red", KitMesh.bevel_cylinder(0.14, 0.24, 0.05, 10), _x(Vector3(0, h + 3.7, 0)))
+		var wt: Transform3D = _yaw(deg_to_rad(float(wi[1])))
+		b.box("dark_steel", Vector3(0.56, 1.3, 0.3), wt * _x(Vector3(0, wy, wr - 0.04)), 0.05)
+		b.box("rusty" if state == "broken" and wy > h * 0.4 else "glass", Vector3(0.34, 1.08, 0.3), wt * _x(Vector3(0, wy, wr - 0.01)), 0.03)
+	# The gallery, the lantern room (its lamp glows once the hub is awake), the cap.
+	var ly: float = h + 0.18
+	_deck(b, ly, r1 + 1.0, state, 14)
+	b.cyl("paint:frame", 1.42, 0.34, _x(Vector3(0, ly, 0)), 0.05, 18)
+	b.cyl("glass", 1.26, 2.2, _x(Vector3(0, ly + 0.3, 0)), 0.03, 18)
+	for k: int in 6:
+		if state == "broken" and k == 4:
+			continue
+		var a: float = TAU * k / 6.0 + 0.3
+		b.rod("paint:frame", Vector3(cos(a) * 1.29, ly + 0.3, sin(a) * 1.29), Vector3(cos(a) * 1.29, ly + 2.5, sin(a) * 1.29), 0.06, 6)
+	var cy: float = ly + 2.46
+	var cap := PackedVector3Array([Vector3(0, cy, 0), Vector3(1.62, cy, 1), Vector3(1.62, cy + 0.16, 1), Vector3(1.3, cy + 0.42, 0), Vector3(0.7, cy + 0.62, 0), Vector3(0.26, cy + 0.68, 1), Vector3(0.26, cy + 0.9, 1), Vector3(0, cy + 0.9, 0)])
+	b.add("paint:frame", KitMesh.lathe(cap, 18), Transform3D.IDENTITY)
+	b.add("trim:red", KitMesh.bevel_cylinder(0.14, 0.24, 0.05, 10), _x(Vector3(0, cy + 0.9, 0)))
 	d.solids.append([Vector3(0, 2.0, 0), Vector3(4.8, 4.0, 4.8)])
-	# A keeper's store and a boat on trestles at the foot.
+	# The keeper's store, and a power bank on a skid with its feed into the tower.
 	var hs: Transform3D = _x(Vector3(-3.9, 0, 0.6))
 	b.box("concrete", Vector3(2.8, 0.2, 2.4), hs * _x(Vector3(0, 0.1, 0)), 0.05)
-	b.box("paint:main", Vector3(2.3, 1.9, 1.9), hs * _x(Vector3(0, 1.15, 0)), 0.14, 2)
-	b.box("paint:accent", Vector3(2.6, 0.2, 2.2), hs * _x(Vector3(0, 2.2, 0)), 0.07)
-	KitProps.hatch(b, hs * _x(Vector3(0, 0.2, 0.95)), Vector2(0.8, 1.5), state)
+	b.box("paint:main", Vector3(2.3, 1.9, 1.9), hs * _x(Vector3(0, 1.15, 0)), 0.2, 2)
+	b.box("paint:frame", Vector3(2.36, 0.3, 1.96), hs * _x(Vector3(0, 0.35, 0)), 0.06)
+	b.box("paint:frame", Vector3(1.9, 0.12, 1.5), hs * _x(Vector3(0, 2.14, 0)), 0.04)
+	KitProps.hatch(b, hs * _x(Vector3(0, 0.2, 0.95)), Vector2(0.8, 1.5), state, "paint:frame")
 	d.solids.append([hs.origin + Vector3(0, 1.2, 0), Vector3(2.5, 2.4, 2.1)])
-	var bo: Transform3D = _x(Vector3(3.8, 0.55, 0.8), Vector3(0, 25, 12 if state == "broken" else 0))
-	b.box("paint:accent", Vector3(3.0, 0.6, 1.2), bo, 0.25, 2)
-	b.box("paint:main", Vector3(3.04, 0.14, 1.24), bo * _x(Vector3(0, 0.26, 0)), 0.05)
-	b.box("dirt" if state == "broken" else "dark_steel", Vector3(2.5, 0.06, 0.8), bo * _x(Vector3(0, 0.29, 0)), 0.02)
-	for sx: float in [-0.9, 0.9]:
-		b.box("dark_steel", Vector3(0.14, 0.3, 1.3), _x(Vector3(3.8, 0.15, 0.8), Vector3(0, 25, 0)) * _x(Vector3(sx, 0, 0)), 0.03)
+	var bo: Transform3D = _x(Vector3(4.0, 0, 0.8), Vector3(0, 25, 0))
+	b.box("paint:frame", Vector3(2.2, 0.16, 0.9), bo * _x(Vector3(0, 0.08, 0)), 0.04)
+	b.box("paint:main", Vector3(2.1, 0.72, 0.96), bo * _x(Vector3(0, 0.52, 0)), 0.14, 2)
+	for sx: float in [-0.35, 0.35]:
+		b.box("paint:frame", Vector3(0.06, 0.74, 0.98), bo * _x(Vector3(sx, 0.52, 0)), 0.015)
+	var feed: Vector3 = bo * Vector3(-0.95, 0.8, 0)
+	KitProps.pipe_run(b, Transform3D.IDENTITY, PackedVector3Array([feed, Vector3(feed.x, 0, feed.z).normalized() * (r0 + 0.05) + Vector3(0, 0.95, 0)]), 0.09, "paint:pipe")
 	d.solids.append([Vector3(3.8, 0.5, 0.8), Vector3(2.8, 1.0, 2.2)])
 	if state == "broken":
+		for k: int in 4:
+			var ry: float = 4.0 + k * 2.6
+			b.box("rusty", Vector3(1.0, 0.8, 0.06), _yaw(0.6 + k * 1.9) * _x(Vector3(0, ry, (rad.call(ry) as float) + 0.005)), 0.02)
 		KitProps.debris(b, _x(Vector3(0, 0, 3.6)), 3.0, 8)
 	else:
 		b.lights.append({"pos": Vector3(0, h + 1.3, 0), "color": KitMat.GLOW["warm"], "range": 30.0, "energy": 3.0})
