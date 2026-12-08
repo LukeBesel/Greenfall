@@ -2393,7 +2393,7 @@ msgstr "Séries de nettoyage"
 msgid "Lumi Levels"
 msgstr "Niveaux de Lumi"
 
-#: systems/collection.gd:87 ui/contracts_panel.gd:25 ui/upgrades_screen.gd:17
+#: systems/collection.gd:87 ui/contracts_panel.gd:26 ui/upgrades_screen.gd:17
 msgid "Requests"
 msgstr "Demandes"
 
@@ -3671,11 +3671,27 @@ msgstr "Histoire"
 msgid "Yard"
 msgstr "Cour"
 
-#: ui/bench_lists.gd:128 ui/frontier_rockets.gd:40
+#: ui/bench_lists.gd:47
+msgid "Finished research opens the next."
+msgstr "Chaque recherche terminée ouvre la suivante."
+
+#: ui/bench_lists.gd:49 ui/bench_lists.gd:54
+msgid "Each base level opens more."
+msgstr "Chaque niveau de base en ouvre davantage."
+
+#: ui/bench_lists.gd:51
+msgid "Each rocket level opens the next."
+msgstr "Chaque niveau de fusée ouvre le suivant."
+
+#: ui/bench_lists.gd:53
+msgid "More open as you install these."
+msgstr "D'autres s'ouvrent quand tu installes celles-ci."
+
+#: ui/bench_lists.gd:146 ui/frontier_rockets.gd:40
 msgid "Base level %d"
 msgstr "Base niveau %d"
 
-#: ui/bench_lists.gd:131
+#: ui/bench_lists.gd:149
 msgid "Build base level %d"
 msgstr "Construire la base niveau %d"
 
@@ -3945,7 +3961,7 @@ msgstr "CODEX"
 msgid "Go back to your pod to watch it."
 msgstr "Retourne à ta capsule pour le regarder."
 
-#: ui/codex_screen.gd:108 ui/upgrades_screen.gd:192
+#: ui/codex_screen.gd:108 ui/upgrades_screen.gd:193
 msgid "Close  [%s]"
 msgstr "Fermer  [%s]"
 
@@ -4192,31 +4208,31 @@ msgstr "%.2f km"
 msgid "%dm %02ds"
 msgstr "%dm %02ds"
 
-#: ui/contracts_panel.gd:79
+#: ui/contracts_panel.gd:91
 msgid "%d done"
 msgid_plural "%d done"
 msgstr[0] "%d terminée"
 msgstr[1] "%d terminées"
 
-#: ui/contracts_panel.gd:84
+#: ui/contracts_panel.gd:96
 msgid "Live now:  %s  ·  %s  ·  %s left"
 msgstr "En cours :  %s  ·  %s  ·  encore %s"
 
-#: ui/contracts_panel.gd:87
+#: ui/contracts_panel.gd:99
 msgid "Every reward unlocked. Each %d more requests pay a Vintage part's worth of parts."
 msgstr "Toutes les récompenses sont débloquées. Tous les %d commandes de plus rapportent la valeur d'une pièce Vintage."
 
-#: ui/contracts_panel.gd:90
+#: ui/contracts_panel.gd:102
 msgid "Next unlock in %d request:  %s"
 msgid_plural "Next unlock in %d requests:  %s"
 msgstr[0] "Prochain déblocage dans %d commande :  %s"
 msgstr[1] "Prochain déblocage dans %d commandes :  %s"
 
-#: ui/contracts_panel.gd:122
+#: ui/contracts_panel.gd:134
 msgid "A new request is on its way"
 msgstr "Une nouvelle commande arrive"
 
-#: ui/contracts_panel.gd:146
+#: ui/contracts_panel.gd:158
 msgid "Claim"
 msgstr "Récupérer"
 
@@ -4757,7 +4773,7 @@ msgstr "du sol autour de tes bases est propre"
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "de la planète reconquis  ·  %s sur %s hexagones de terre"
 
-#: ui/goals_panel.gd:231 ui/list_detail.gd:507 ui/objective_card.gd:358
+#: ui/goals_panel.gd:231 ui/list_detail.gd:574 ui/objective_card.gd:358
 msgid "DONE"
 msgstr "FAIT"
 
@@ -5012,75 +5028,75 @@ msgstr "BALLE PRÊTE"
 msgid "◢ BURIED PART %d%%"
 msgstr "◢ PIÈCE ENTERRÉE %d%%"
 
-#: ui/list_detail.gd:110
+#: ui/list_detail.gd:129
 msgid "Nothing here yet. Keep playing."
 msgstr "Rien ici pour l'instant. Continue à jouer."
 
-#: ui/list_detail.gd:189 ui/list_detail.gd:735
+#: ui/list_detail.gd:223 ui/list_detail.gd:856
 msgid "Cost"
 msgstr "Coût"
 
-#: ui/list_detail.gd:392 ui/list_detail.gd:493 ui/upgrade_card.gd:85
+#: ui/list_detail.gd:456 ui/list_detail.gd:558 ui/upgrade_card.gd:85
 msgid "Buy"
 msgstr "Acheter"
 
-#: ui/list_detail.gd:497 ui/list_detail.gd:505 ui/list_detail.gd:694
+#: ui/list_detail.gd:562 ui/list_detail.gd:572 ui/list_detail.gd:815
 msgid "LOCKED"
 msgstr "VERROUILLÉ"
 
-#: ui/list_detail.gd:505
+#: ui/list_detail.gd:572
 msgid "LOCKED.  To unlock: %s"
 msgstr "VERROUILLÉ.  Pour débloquer : %s"
 
-#: ui/list_detail.gd:509 ui/profile_picker.gd:97
+#: ui/list_detail.gd:576 ui/profile_picker.gd:97
 msgid "ACTIVE"
 msgstr "ACTIF"
 
-#: ui/list_detail.gd:528
+#: ui/list_detail.gd:595
 msgid "FREE"
 msgstr "GRATUIT"
 
-#: ui/list_detail.gd:662 ui/list_detail.gd:732
+#: ui/list_detail.gd:783 ui/list_detail.gd:853
 msgid "Level"
 msgstr "Niveau"
 
-#: ui/list_detail.gd:692
+#: ui/list_detail.gd:813
 msgid "Locked. Keep playing to unlock it."
 msgstr "Verrouillé. Continue à jouer pour le débloquer."
 
-#: ui/list_detail.gd:696
+#: ui/list_detail.gd:817
 msgid "REQUIRES   %s"
 msgstr "REQUIS   %s"
 
-#: ui/list_detail.gd:706
+#: ui/list_detail.gd:827
 msgid "You can buy this now!"
 msgstr "Tu peux l'acheter maintenant !"
 
-#: ui/list_detail.gd:733
+#: ui/list_detail.gd:854
 msgid "Now"
 msgstr "Actuel"
 
-#: ui/list_detail.gd:734
+#: ui/list_detail.gd:855
 msgid "Next"
 msgstr "Suivant"
 
-#: ui/list_detail.gd:795
+#: ui/list_detail.gd:916
 msgid "Need %s."
 msgstr "Il manque %s."
 
-#: ui/list_detail.gd:795 ui/list_detail.gd:807
+#: ui/list_detail.gd:916 ui/list_detail.gd:928
 msgid "%s more %s"
 msgstr "%s %s"
 
-#: ui/list_detail.gd:809
+#: ui/list_detail.gd:930
 msgid "Pick up trash to earn them."
 msgstr "Ramasse des déchets pour en gagner."
 
-#: ui/list_detail.gd:809
+#: ui/list_detail.gd:930
 msgid "Dig up parts and salvage junk to get them."
 msgstr "Déterre des pièces et démonte de la ferraille pour en avoir."
 
-#: ui/list_detail.gd:812
+#: ui/list_detail.gd:933
 msgid "Need %s. %s"
 msgstr "Il te manque encore %s. %s"
 
@@ -6545,11 +6561,11 @@ msgstr "Recherche"
 msgid "BOT BAY"
 msgstr "BAIE À ROBOTS"
 
-#: ui/upgrades_screen.gd:172
+#: ui/upgrades_screen.gd:173
 msgid "WORKBENCH"
 msgstr "ÉTABLI"
 
-#: ui/upgrades_screen.gd:298
+#: ui/upgrades_screen.gd:302
 msgid "Not open yet. Keep playing."
 msgstr "Pas encore ouvert. Continue à jouer."
 

@@ -19,6 +19,7 @@ var _row_refs: Array[Dictionary] = []
 func _ready() -> void:
 	add_theme_constant_override("separation", 14)
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	size_flags_vertical = Control.SIZE_EXPAND_FILL  # [machines2] fills the page: the foot line sits at its bottom
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 14)
 	add_child(head)
@@ -40,6 +41,17 @@ func _ready() -> void:
 	_rows = VBoxContainer.new()
 	_rows.add_theme_constant_override("separation", 6)
 	add_child(_rows)
+	# [machines2] The next reward is the page's foot line, under a hairline at the bottom (the same
+	# quiet "what opens more" line as the workbench lists), not a stray line under the rows.
+	var push := Control.new()
+	push.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	push.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(push)
+	var rule := ColorRect.new()
+	rule.color = MachineKit.SEAM
+	rule.custom_minimum_size = Vector2(0, 1)
+	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(rule)
 	_next = BenchKit.body("", MachineKit.MUTED, 16)
 	add_child(_next)
 	refresh(true)

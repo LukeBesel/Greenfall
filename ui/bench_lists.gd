@@ -36,6 +36,24 @@ static func _price_text(cost: Dictionary) -> String:
 	return Currencies.cost_text(cost)
 
 
+## [machines2] The quiet line at the foot of a short list (ListDetail.foot): what opens more here.
+## "" when nothing more will open in this list.
+static func foot_text(tab: String, cat: String, rows: Array, world: Node) -> String:
+	var locked: bool = rows.any(func(r: Dictionary) -> bool: return str(r.get("state", "")) == "locked")
+	var hub: Hub = world.get("hub") as Hub if world else null
+	var hub_more: bool = hub != null and not hub.level_def(hub.level + 1).is_empty()
+	match tab:
+		"research":
+			return TranslationServer.translate("Finished research opens the next.") if locked else ""
+		"build":
+			return TranslationServer.translate("Each base level opens more.") if hub_more else ""
+	if cat == "rocket":
+		return TranslationServer.translate("Each rocket level opens the next.") if not RocketTiers.next_def().is_empty() else ""
+	if locked:
+		return TranslationServer.translate("More open as you install these.")
+	return TranslationServer.translate("Each base level opens more.") if cat == "base" and hub_more else ""
+
+
 # --- Upgrades -----------------------------------------------------------------------------
 
 static func _upgrade_item(id: String, cat: String) -> Dictionary:

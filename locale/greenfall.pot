@@ -2379,7 +2379,7 @@ msgstr ""
 msgid "Lumi Levels"
 msgstr ""
 
-#: systems/collection.gd:87 ui/contracts_panel.gd:25 ui/upgrades_screen.gd:17
+#: systems/collection.gd:87 ui/contracts_panel.gd:26 ui/upgrades_screen.gd:17
 msgid "Requests"
 msgstr ""
 
@@ -3657,11 +3657,27 @@ msgstr ""
 msgid "Yard"
 msgstr ""
 
-#: ui/bench_lists.gd:128 ui/frontier_rockets.gd:40
+#: ui/bench_lists.gd:47
+msgid "Finished research opens the next."
+msgstr ""
+
+#: ui/bench_lists.gd:49 ui/bench_lists.gd:54
+msgid "Each base level opens more."
+msgstr ""
+
+#: ui/bench_lists.gd:51
+msgid "Each rocket level opens the next."
+msgstr ""
+
+#: ui/bench_lists.gd:53
+msgid "More open as you install these."
+msgstr ""
+
+#: ui/bench_lists.gd:146 ui/frontier_rockets.gd:40
 msgid "Base level %d"
 msgstr ""
 
-#: ui/bench_lists.gd:131
+#: ui/bench_lists.gd:149
 msgid "Build base level %d"
 msgstr ""
 
@@ -3931,7 +3947,7 @@ msgstr ""
 msgid "Go back to your pod to watch it."
 msgstr ""
 
-#: ui/codex_screen.gd:108 ui/upgrades_screen.gd:192
+#: ui/codex_screen.gd:108 ui/upgrades_screen.gd:193
 msgid "Close  [%s]"
 msgstr ""
 
@@ -4175,31 +4191,31 @@ msgstr ""
 msgid "%dm %02ds"
 msgstr ""
 
-#: ui/contracts_panel.gd:79
+#: ui/contracts_panel.gd:91
 msgid "%d done"
 msgid_plural "%d done"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ui/contracts_panel.gd:84
+#: ui/contracts_panel.gd:96
 msgid "Live now:  %s  ·  %s  ·  %s left"
 msgstr ""
 
-#: ui/contracts_panel.gd:87
+#: ui/contracts_panel.gd:99
 msgid "Every reward unlocked. Each %d more requests pay a Vintage part's worth of parts."
 msgstr ""
 
-#: ui/contracts_panel.gd:90
+#: ui/contracts_panel.gd:102
 msgid "Next unlock in %d request:  %s"
 msgid_plural "Next unlock in %d requests:  %s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ui/contracts_panel.gd:122
+#: ui/contracts_panel.gd:134
 msgid "A new request is on its way"
 msgstr ""
 
-#: ui/contracts_panel.gd:146
+#: ui/contracts_panel.gd:158
 msgid "Claim"
 msgstr ""
 
@@ -4740,7 +4756,7 @@ msgstr ""
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr ""
 
-#: ui/goals_panel.gd:231 ui/list_detail.gd:507 ui/objective_card.gd:358
+#: ui/goals_panel.gd:231 ui/list_detail.gd:574 ui/objective_card.gd:358
 msgid "DONE"
 msgstr ""
 
@@ -4990,75 +5006,75 @@ msgstr ""
 msgid "◢ BURIED PART %d%%"
 msgstr ""
 
-#: ui/list_detail.gd:110
+#: ui/list_detail.gd:129
 msgid "Nothing here yet. Keep playing."
 msgstr ""
 
-#: ui/list_detail.gd:189 ui/list_detail.gd:735
+#: ui/list_detail.gd:223 ui/list_detail.gd:856
 msgid "Cost"
 msgstr ""
 
-#: ui/list_detail.gd:392 ui/list_detail.gd:493 ui/upgrade_card.gd:85
+#: ui/list_detail.gd:456 ui/list_detail.gd:558 ui/upgrade_card.gd:85
 msgid "Buy"
 msgstr ""
 
-#: ui/list_detail.gd:497 ui/list_detail.gd:505 ui/list_detail.gd:694
+#: ui/list_detail.gd:562 ui/list_detail.gd:572 ui/list_detail.gd:815
 msgid "LOCKED"
 msgstr ""
 
-#: ui/list_detail.gd:505
+#: ui/list_detail.gd:572
 msgid "LOCKED.  To unlock: %s"
 msgstr ""
 
-#: ui/list_detail.gd:509 ui/profile_picker.gd:97
+#: ui/list_detail.gd:576 ui/profile_picker.gd:97
 msgid "ACTIVE"
 msgstr ""
 
-#: ui/list_detail.gd:528
+#: ui/list_detail.gd:595
 msgid "FREE"
 msgstr ""
 
-#: ui/list_detail.gd:662 ui/list_detail.gd:732
+#: ui/list_detail.gd:783 ui/list_detail.gd:853
 msgid "Level"
 msgstr ""
 
-#: ui/list_detail.gd:692
+#: ui/list_detail.gd:813
 msgid "Locked. Keep playing to unlock it."
 msgstr ""
 
-#: ui/list_detail.gd:696
+#: ui/list_detail.gd:817
 msgid "REQUIRES   %s"
 msgstr ""
 
-#: ui/list_detail.gd:706
+#: ui/list_detail.gd:827
 msgid "You can buy this now!"
 msgstr ""
 
-#: ui/list_detail.gd:733
+#: ui/list_detail.gd:854
 msgid "Now"
 msgstr ""
 
-#: ui/list_detail.gd:734
+#: ui/list_detail.gd:855
 msgid "Next"
 msgstr ""
 
-#: ui/list_detail.gd:795
+#: ui/list_detail.gd:916
 msgid "Need %s."
 msgstr ""
 
-#: ui/list_detail.gd:795 ui/list_detail.gd:807
+#: ui/list_detail.gd:916 ui/list_detail.gd:928
 msgid "%s more %s"
 msgstr ""
 
-#: ui/list_detail.gd:809
+#: ui/list_detail.gd:930
 msgid "Pick up trash to earn them."
 msgstr ""
 
-#: ui/list_detail.gd:809
+#: ui/list_detail.gd:930
 msgid "Dig up parts and salvage junk to get them."
 msgstr ""
 
-#: ui/list_detail.gd:812
+#: ui/list_detail.gd:933
 msgid "Need %s. %s"
 msgstr ""
 
@@ -6501,11 +6517,11 @@ msgstr ""
 msgid "BOT BAY"
 msgstr ""
 
-#: ui/upgrades_screen.gd:172
+#: ui/upgrades_screen.gd:173
 msgid "WORKBENCH"
 msgstr ""
 
-#: ui/upgrades_screen.gd:298
+#: ui/upgrades_screen.gd:302
 msgid "Not open yet. Keep playing."
 msgstr ""
 
