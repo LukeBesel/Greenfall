@@ -23,32 +23,35 @@ extends RefCounted
 ##   depot_pad(radius) / depot_scale(...)            the weigh plate and the dial post
 
 
-# Palette [art-bases]: one outpost kit, the same family as Lumi and the shuttle. Off-white panels,
-# a muted slate enamel for bodies, graphite structure, and ONE accent: signal orange (the colour of
-# things you use, as on the shuttle's stripe). Yellow is for hazard edges only. The old red, green,
-# olive and blue are tints of the same grey now, so no machine has a colour of its own.
-# Alpha 0 = bare metal.
-const TEAL := Color(0.3, 0.37, 0.39)
-const TEAL_D := Color(0.19, 0.22, 0.24)
-const ORANGE := Color(0.82, 0.41, 0.12)
-const YELLOW := Color(0.8, 0.6, 0.16)
-const CREAM := Color(0.8, 0.78, 0.72)
-const RED := Color(0.56, 0.3, 0.22)
-const GREEN := Color(0.36, 0.42, 0.38)
-const OLIVE := Color(0.36, 0.39, 0.33)
-const BLUE := Color(0.3, 0.36, 0.44)
-const WOOD := Color(0.42, 0.36, 0.3)
-const DARK := Color(0.2, 0.21, 0.23)
+# Palette [art-bases]: docs/ART_DIRECTION.md sections 2 and 4. Everything the Settlers built wears
+# one livery: shell white, graphite, ONE service-orange band. TEAL / TEAL_D are kept as names for
+# "body" and "structure": the body is the shell white a step darker (so a panel still reads on it),
+# the structure graphite. ENAMEL / ENAMEL_D are the old town's chipped teal: the workbench, its
+# lean-to and the street lamps only. Yellow is hazard paint. The old red, green, olive and blue
+# are warm greys now: no machine has a colour of its own. Alpha 0 = bare metal.
+const TEAL := Color(0.74, 0.71, 0.66)
+const TEAL_D := Color(0.17, 0.18, 0.19)
+const ENAMEL := Color(0.435, 0.56, 0.52)
+const ENAMEL_D := Color(0.29, 0.38, 0.36)
+const ORANGE := Color(0.85, 0.47, 0.17)
+const YELLOW := Color(0.72, 0.6, 0.23)
+const CREAM := Color(0.85, 0.82, 0.77)
+const RED := Color(0.4, 0.31, 0.27)
+const GREEN := Color(0.4, 0.41, 0.39)
+const OLIVE := Color(0.37, 0.37, 0.33)
+const BLUE := Color(0.33, 0.35, 0.38)
+const WOOD := Color(0.29, 0.235, 0.19)
+const DARK := Color(0.17, 0.18, 0.19)
 const RUBBER := Color(0.07, 0.07, 0.08)
 const STEEL := Color(0.66, 0.68, 0.7, 0.0)
 const GUNMETAL := Color(0.3, 0.32, 0.35, 0.0)
-const BRASS := Color(0.62, 0.58, 0.5, 0.0)
-# Light colours: warm white for work light, amber for "busy / attention", a small green for "ready".
-# Cyan is Lumi's own colour: no machine glows cyan (CYAN is kept as a name; it is a cool white now).
-const WARM := Color(1.0, 0.8, 0.52)
-const AMBER := Color(1.0, 0.6, 0.16)
-const MINT := Color(0.55, 0.95, 0.68)
-const CYAN := Color(0.86, 0.93, 1.0)
+const BRASS := Color(0.6, 0.57, 0.5, 0.0)
+# Lights: warm white for work light and lamps, amber for "you can use this / busy". No green lamps
+# on machines and no cyan (Lumi's colour): MINT and CYAN are kept as names and are warm whites.
+const WARM := Color(1.0, 0.79, 0.54)
+const AMBER := Color(1.0, 0.7, 0.26)
+const MINT := Color(1.0, 0.86, 0.66)
+const CYAN := Color(1.0, 0.9, 0.76)
 
 static var _mesh_cache: Dictionary = {}
 static var _mat_cache: Dictionary = {}
@@ -429,28 +432,28 @@ static func shack_frame() -> Kit:
 		var hgt: float = 2.5 if p.z < 0 else 2.1
 		k.box(Vector3(0.34, 0.03, 0.34), p + Vector3(0, 0.015, 0), GUNMETAL, Vector3.ZERO, 0.006)  # base plate
 		k.bolts4(p + Vector3(0, 0.03, 0), Vector3(0.13, 0, 0), Vector3(0, 0, 0.13), Vector3.UP, STEEL, 0.016)
-		k.hpost(p, hgt, 0.16, TEAL)
+		k.hpost(p, hgt, 0.16, ENAMEL)
 		k.box(Vector3(0.22, 0.02, 0.22), p + Vector3(0, hgt + 0.01, 0), GUNMETAL, Vector3.ZERO, 0.004)  # cap plate
 		for s: float in [-1.0, 1.0]:  # stiffener gussets at the foot
-			k.box(Vector3(0.012, 0.16, 0.1), p + Vector3(s * 0.05, 0.11, 0), TEAL_D, Vector3.ZERO, 0.003)
+			k.box(Vector3(0.012, 0.16, 0.1), p + Vector3(s * 0.05, 0.11, 0), ENAMEL_D, Vector3.ZERO, 0.003)
 		if p.z > 0:
 			k.hazard(Vector3(0.17, 0.4, 0.022), p + Vector3(0, 0.55, 0.082))
 	# Ring beams (I-sections) and the sloping side rafters.
-	k.ibeam_x(Vector3(0, 2.42, -1.1), 3.5, 0.16, 0.12, TEAL)
-	k.ibeam_x(Vector3(0, 2.02, 1.0), 3.5, 0.16, 0.12, TEAL)
+	k.ibeam_x(Vector3(0, 2.42, -1.1), 3.5, 0.16, 0.12, ENAMEL)
+	k.ibeam_x(Vector3(0, 2.02, 1.0), 3.5, 0.16, 0.12, ENAMEL)
 	var slope: float = rad_to_deg(atan2(0.4, 2.1))
 	for x: float in [-1.6, 1.6]:
-		k.box(Vector3(0.1, 0.14, 2.2), Vector3(x, 2.24, -0.05), TEAL, Vector3(-slope, 0, 0), 0.008)
-		k.box(Vector3(0.14, 0.014, 2.2), Vector3(x, 2.31, -0.05), TEAL_D, Vector3(-slope, 0, 0), 0.003)
+		k.box(Vector3(0.1, 0.14, 2.2), Vector3(x, 2.24, -0.05), ENAMEL, Vector3(-slope, 0, 0), 0.008)
+		k.box(Vector3(0.14, 0.014, 2.2), Vector3(x, 2.31, -0.05), ENAMEL_D, Vector3(-slope, 0, 0), 0.003)
 		# Knee braces: angle iron with gusset plates and bolts at both ends.
-		k.box(Vector3(0.05, 0.62, 0.012), Vector3(x, 2.05, -0.82), TEAL_D, Vector3(45, 0, 0), 0.003)
-		k.box(Vector3(0.012, 0.62, 0.05), Vector3(x + 0.02 * signf(x), 2.05, -0.82), TEAL_D, Vector3(45, 0, 0), 0.003)
-		k.box(Vector3(0.05, 0.62, 0.012), Vector3(x, 1.68, 0.74), TEAL_D, Vector3(-45, 0, 0), 0.003)
+		k.box(Vector3(0.05, 0.62, 0.012), Vector3(x, 2.05, -0.82), ENAMEL_D, Vector3(45, 0, 0), 0.003)
+		k.box(Vector3(0.012, 0.62, 0.05), Vector3(x + 0.02 * signf(x), 2.05, -0.82), ENAMEL_D, Vector3(45, 0, 0), 0.003)
+		k.box(Vector3(0.05, 0.62, 0.012), Vector3(x, 1.68, 0.74), ENAMEL_D, Vector3(-45, 0, 0), 0.003)
 		for g: Vector3 in [Vector3(x, 2.26, -1.02), Vector3(x, 1.86, 0.93)]:
 			k.box(Vector3(0.014, 0.2, 0.2), g + Vector3(0.07 * signf(x), 0, 0), GUNMETAL, Vector3.ZERO, 0.003)
 			k.bolts4(g + Vector3(0.078 * signf(x), 0, 0), Vector3(0, 0.06, 0), Vector3(0, 0, 0.06), Vector3(signf(x), 0, 0), STEEL, 0.01)
 	for x: float in [-1.35, 1.35]:
-		k.box(Vector3(0.6, 0.05, 0.012), Vector3(x, 1.8, 1.0), TEAL_D, Vector3(0, 0, 45.0 if x > 0 else -45.0), 0.003)
+		k.box(Vector3(0.6, 0.05, 0.012), Vector3(x, 1.8, 1.0), ENAMEL_D, Vector3(0, 0, 45.0 if x > 0 else -45.0), 0.003)
 	for x: float in [-1.2, -0.4, 0.4, 1.2]:  # beam rivets
 		k.bolt(Vector3(x, 2.02, 1.062), Vector3.BACK, STEEL, 0.012)
 		k.bolt(Vector3(x, 2.42, -1.038), Vector3.BACK, STEEL, 0.012)
@@ -486,9 +489,9 @@ static func shack_roof() -> Kit:
 	var k := Kit.new()
 	var galv := Color(0.56, 0.58, 0.58)
 	for z: float in [-1.05, 0.0, 1.05]:  # purlins under the sheets
-		k.box(Vector3(3.7, 0.07, 0.05), Vector3(0, -0.035, z), TEAL_D, Vector3.ZERO, 0.006)
+		k.box(Vector3(3.7, 0.07, 0.05), Vector3(0, -0.035, z), ENAMEL_D, Vector3.ZERO, 0.006)
 	k.corrugated(Vector2(1.34, 2.66), Vector3(-1.22, 0.02, 0), galv)
-	k.corrugated(Vector2(1.34, 2.7), Vector3(0.0, 0.034, 0.02), TEAL_D.lightened(0.12))
+	k.corrugated(Vector2(1.34, 2.7), Vector3(0.0, 0.034, 0.02), ENAMEL_D.lightened(0.12))
 	k.corrugated(Vector2(1.34, 2.66), Vector3(1.22, 0.02, 0), galv.darkened(0.08))
 	k.corrugated(Vector2(0.72, 0.9), Vector3(0.98, 0.05, 0.62), Color(0.5, 0.25, 0.18), Vector3(0, 3, 0))  # the patch sheet
 	for x: float in [-1.7, -0.75, 0.0, 0.75, 1.7]:  # roofing screws on the purlin lines
@@ -531,21 +534,21 @@ static func shack_back() -> Kit:
 	# hinged hatch, and a patched bay that carries the new kit: a wall console and a hose reel.
 	var k := Kit.new()
 	var patch := Color(0.6, 0.6, 0.56)
-	var tones: Array = [CREAM, TEAL_D.lightened(0.1), CREAM.darkened(0.12)]
+	var tones: Array = [CREAM, ENAMEL_D.lightened(0.1), CREAM.darkened(0.12)]
 	for i: int in 3:
 		var x: float = -1.1 + i * 1.1
 		k.box(Vector3(1.04, 2.2, 0.025), Vector3(x, 0, 0), tones[i], Vector3.ZERO, 0.004)
-		k.box(Vector3(1.04, 2.2, 0.012), Vector3(x, 0, -0.025), TEAL_D, Vector3.ZERO, 0.003)  # the outside face
+		k.box(Vector3(1.04, 2.2, 0.012), Vector3(x, 0, -0.025), ENAMEL_D, Vector3.ZERO, 0.003)  # the outside face
 		for y: float in [-0.55, 0.3]:  # pressed swages across each sheet
 			k.box(Vector3(0.96, 0.03, 0.012), Vector3(x, y, 0.016), (tones[i] as Color).darkened(0.08), Vector3.ZERO, 0.004)
 		for sx: float in [-0.47, 0.47]:  # rivets down the edges
 			for j: int in 6:
 				k.bolt(Vector3(x + sx, -0.95 + j * 0.38, 0.0125), Vector3.BACK, STEEL, 0.009)
 	for x: float in [-1.65, -0.55, 0.55, 1.65]:  # frame: angle-iron uprights, a mid rail, a kick rail
-		k.box(Vector3(0.07, 2.3, 0.07), Vector3(x, 0, 0.0), TEAL, Vector3.ZERO, 0.006)
-	k.box(Vector3(3.4, 0.06, 0.08), Vector3(0, 1.12, 0), TEAL, Vector3.ZERO, 0.006)
-	k.box(Vector3(3.4, 0.05, 0.06), Vector3(0, -0.2, 0.01), TEAL, Vector3.ZERO, 0.006)
-	k.box(Vector3(3.4, 0.12, 0.08), Vector3(0, -1.08, 0), TEAL_D, Vector3.ZERO, 0.008)
+		k.box(Vector3(0.07, 2.3, 0.07), Vector3(x, 0, 0.0), ENAMEL, Vector3.ZERO, 0.006)
+	k.box(Vector3(3.4, 0.06, 0.08), Vector3(0, 1.12, 0), ENAMEL, Vector3.ZERO, 0.006)
+	k.box(Vector3(3.4, 0.05, 0.06), Vector3(0, -0.2, 0.01), ENAMEL, Vector3.ZERO, 0.006)
+	k.box(Vector3(3.4, 0.12, 0.08), Vector3(0, -1.08, 0), ENAMEL_D, Vector3.ZERO, 0.008)
 	k.hazard(Vector3(3.3, 0.08, 0.012), Vector3(0, -0.96, 0.044))
 	# Left bay: a brass-rimmed porthole.
 	k.cyl(0.2, 0.05, Vector3(-1.1, 0.72, 0.03), BRASS, Vector3(90, 0, 0), 0.012, 18)
@@ -557,10 +560,10 @@ static func shack_back() -> Kit:
 	k.cyl(0.21, 0.05, Vector3(0.0, 0.7, 0.055), DARK, Vector3(90, 0, 0), 0.008, 18)
 	for a: int in 5:
 		k.box(Vector3(0.05, 0.18, 0.012), Vector3(0.0, 0.7, 0.085) + Vector3(cos(a * TAU / 5), sin(a * TAU / 5), 0) * 0.105, STEEL, Vector3(22, 0, rad_to_deg(a * TAU / 5) + 90), 0.004)
-	k.cyl(0.045, 0.04, Vector3(0.0, 0.7, 0.095), TEAL, Vector3(90, 0, 0), 0.01, 10)
+	k.cyl(0.045, 0.04, Vector3(0.0, 0.7, 0.095), ENAMEL, Vector3(90, 0, 0), 0.01, 10)
 	for a: int in 3:
 		k.box(Vector3(0.012, 0.46, 0.01), Vector3(0.0, 0.7, 0.105), DARK, Vector3(0, 0, a * 60.0), 0.002)  # finger guard
-	k.box(Vector3(0.5, 0.44, 0.018), Vector3(0.0, -0.62, 0.026), TEAL_D, Vector3(0, 0, 0), 0.005)
+	k.box(Vector3(0.5, 0.44, 0.018), Vector3(0.0, -0.62, 0.026), ENAMEL_D, Vector3(0, 0, 0), 0.005)
 	for y: float in [-0.78, -0.46]:
 		k.cyl(0.014, 0.08, Vector3(-0.26, y, 0.036), GUNMETAL, Vector3.ZERO, 0.003, 8)  # hatch hinges
 	k.box(Vector3(0.03, 0.09, 0.03), Vector3(0.2, -0.62, 0.045), STEEL, Vector3.ZERO, 0.006)
@@ -576,7 +579,7 @@ static func shack_back() -> Kit:
 	k.cyl(0.05, 0.1, Vector3(0.82, 0.1, 0.07), GUNMETAL, Vector3(90, 0, 0), 0.01, 10)
 	for i: int in 3:
 		k.ring(0.17 - i * 0.02, 0.022, Vector3(0.82, 0.1, 0.06 + i * 0.03), ORANGE)
-	k.cyl(0.2, 0.012, Vector3(0.82, 0.1, 0.035), TEAL_D, Vector3(90, 0, 0), 0.004, 16)
+	k.cyl(0.2, 0.012, Vector3(0.82, 0.1, 0.035), ENAMEL_D, Vector3(90, 0, 0), 0.004, 16)
 	k.cable([Vector3(0.98, 0.04, 0.09), Vector3(1.0, -0.3, 0.1), Vector3(0.95, -0.55, 0.12)], 0.02, ORANGE)
 	k.cyl(0.022, 0.07, Vector3(0.95, -0.6, 0.12), BRASS, Vector3.ZERO, 0.005, 8)
 	return k
@@ -586,11 +589,11 @@ static func shack_side() -> Kit:
 	# [art4b] The half wall on the open side: a corrugated sheet in an angle frame, a hinged shutter
 	# propped open, the maker's plate.
 	var k := Kit.new()
-	k.corrugated_wall(1.6, 1.4, Vector3.ZERO, TEAL_D.lightened(0.06))
+	k.corrugated_wall(1.6, 1.4, Vector3.ZERO, ENAMEL_D.lightened(0.06))
 	for z: float in [-0.71, 0.71]:
-		k.box(Vector3(0.06, 1.62, 0.05), Vector3(0, 0, z), TEAL, Vector3.ZERO, 0.006)
-	k.box(Vector3(0.07, 0.06, 1.46), Vector3(0, 0.82, 0), TEAL, Vector3.ZERO, 0.006)
-	k.box(Vector3(0.07, 0.08, 1.46), Vector3(0, -0.78, 0), TEAL_D, Vector3.ZERO, 0.008)
+		k.box(Vector3(0.06, 1.62, 0.05), Vector3(0, 0, z), ENAMEL, Vector3.ZERO, 0.006)
+	k.box(Vector3(0.07, 0.06, 1.46), Vector3(0, 0.82, 0), ENAMEL, Vector3.ZERO, 0.006)
+	k.box(Vector3(0.07, 0.08, 1.46), Vector3(0, -0.78, 0), ENAMEL_D, Vector3.ZERO, 0.008)
 	k.hazard(Vector3(0.014, 0.1, 1.4), Vector3(0.04, -0.7, 0))
 	k.box(Vector3(0.02, 0.5, 0.6), Vector3(-0.1, 0.42, 0.2), CREAM.darkened(0.1), Vector3(0, 0, 24), 0.005)  # shutter, propped open
 	for z: float in [0.0, 0.4]:
@@ -605,7 +608,7 @@ static func shack_bulb() -> Kit:
 	# [art4b] A caged work lamp on a conduit drop.
 	var k := Kit.new()
 	k.cyl(0.014, 0.18, Vector3(0, 0.17, 0), GUNMETAL, Vector3.ZERO, 0.004, 8)
-	k.cyl(0.14, 0.07, Vector3(0, 0.06, 0), TEAL_D, Vector3.ZERO, 0.012, 16, "paint", 0.04)
+	k.cyl(0.14, 0.07, Vector3(0, 0.06, 0), ENAMEL_D, Vector3.ZERO, 0.012, 16, "paint", 0.04)
 	k.glow_cyl(0.06, 0.09, Vector3(0, -0.02, 0), WARM)
 	for a: int in 6:
 		var d := Vector3(cos(a * TAU / 6.0), 0, sin(a * TAU / 6.0)) * 0.085
@@ -677,18 +680,18 @@ static func bench_body() -> Kit:
 	k.box(Vector3(0.62, 0.012, 0.5), Vector3(0.5, 0.955, 0.12), STEEL, Vector3.ZERO, 0.004)  # wear plate
 	k.bolts4(Vector3(0.5, 0.961, 0.12), Vector3(0.27, 0, 0), Vector3(0, 0, 0.21), Vector3.UP, GUNMETAL, 0.012)
 	# Left pedestal: three drawers (the middle one is its own part and hangs out while broken).
-	k.box(Vector3(0.9, 0.74, 0.78), Vector3(-0.65, 0.51, 0), TEAL, Vector3.ZERO, 0.018)
+	k.box(Vector3(0.9, 0.74, 0.78), Vector3(-0.65, 0.51, 0), ENAMEL, Vector3.ZERO, 0.018)
 	for y: float in [0.35, 0.73]:
-		k.box(Vector3(0.8, 0.165, 0.03), Vector3(-0.65, y, 0.395), TEAL.lightened(0.06), Vector3.ZERO, 0.008)
+		k.box(Vector3(0.8, 0.165, 0.03), Vector3(-0.65, y, 0.395), ENAMEL.lightened(0.06), Vector3.ZERO, 0.008)
 		k.box(Vector3(0.3, 0.022, 0.03), Vector3(-0.65, y + 0.03, 0.425), STEEL, Vector3.ZERO, 0.007)
 		for hx: float in [-0.14, 0.14]:
 			k.box(Vector3(0.02, 0.022, 0.03), Vector3(-0.65 + hx, y + 0.03, 0.41), GUNMETAL, Vector3.ZERO, 0.004)
 		k.box(Vector3(0.1, 0.045, 0.008), Vector3(-0.4, y - 0.03, 0.412), CREAM, Vector3.ZERO, 0.002)  # label holder
 	k.box(Vector3(0.8, 0.165, 0.02), Vector3(-0.65, 0.54, 0.37), DARK, Vector3.ZERO, 0.004)  # the middle drawer's dark mouth
 	# Right pedestal: a cupboard with a louvred door and a riveted patch plate (a hand repair).
-	k.box(Vector3(0.84, 0.74, 0.78), Vector3(0.68, 0.51, 0), TEAL, Vector3.ZERO, 0.018)
-	k.box(Vector3(0.74, 0.64, 0.03), Vector3(0.68, 0.51, 0.395), TEAL.lightened(0.05), Vector3(0, -2.5, 0), 0.008)
-	k.vent(0.44, 0.16, Vector3(0.68, 0.3, 0.413), TEAL_D, Vector3(0, -2.5, 0), 4)
+	k.box(Vector3(0.84, 0.74, 0.78), Vector3(0.68, 0.51, 0), ENAMEL, Vector3.ZERO, 0.018)
+	k.box(Vector3(0.74, 0.64, 0.03), Vector3(0.68, 0.51, 0.395), ENAMEL.lightened(0.05), Vector3(0, -2.5, 0), 0.008)
+	k.vent(0.44, 0.16, Vector3(0.68, 0.3, 0.413), ENAMEL_D, Vector3(0, -2.5, 0), 4)
 	k.box(Vector3(0.3, 0.2, 0.012), Vector3(0.56, 0.66, 0.416), patch, Vector3(0, -2.5, 3), 0.003)
 	k.bolts4(Vector3(0.56, 0.66, 0.423), Vector3(0.13, 0, 0), Vector3(0, 0.08, 0), Vector3.BACK, GUNMETAL, 0.011)
 	k.box(Vector3(0.03, 0.14, 0.035), Vector3(0.38, 0.52, 0.425), STEEL, Vector3.ZERO, 0.008)  # door handle
@@ -699,9 +702,9 @@ static func bench_body() -> Kit:
 			k.box(Vector3(0.06, 0.14, 0.06), Vector3(x, 0.08, z), GUNMETAL, Vector3.ZERO, 0.008)
 			k.box(Vector3(0.1, 0.025, 0.1), Vector3(x, 0.0125, z), RUBBER, Vector3.ZERO, 0.006)
 	# Between the pedestals: back panel, apron, a shelf with the power cell Lumi wired in.
-	k.box(Vector3(0.5, 0.7, 0.025), Vector3(0.02, 0.52, -0.37), TEAL_D, Vector3.ZERO, 0.006)
-	k.box(Vector3(2.2, 0.06, 0.03), Vector3(0, 0.855, 0.39), TEAL_D, Vector3.ZERO, 0.008)
-	k.box(Vector3(0.5, 0.03, 0.7), Vector3(0.02, 0.3, 0), TEAL_D, Vector3.ZERO, 0.008)
+	k.box(Vector3(0.5, 0.7, 0.025), Vector3(0.02, 0.52, -0.37), ENAMEL_D, Vector3.ZERO, 0.006)
+	k.box(Vector3(2.2, 0.06, 0.03), Vector3(0, 0.855, 0.39), ENAMEL_D, Vector3.ZERO, 0.008)
+	k.box(Vector3(0.5, 0.03, 0.7), Vector3(0.02, 0.3, 0), ENAMEL_D, Vector3.ZERO, 0.008)
 	k.box(Vector3(0.3, 0.24, 0.34), Vector3(0.02, 0.435, -0.05), DARK, Vector3.ZERO, 0.03)
 	for x: float in [-0.13, 0.17]:
 		k.box(Vector3(0.03, 0.26, 0.36), Vector3(x, 0.435, -0.05), GUNMETAL, Vector3.ZERO, 0.006)
@@ -747,8 +750,8 @@ static func bench_body() -> Kit:
 static func bench_upper() -> Kit:
 	var k := Kit.new()
 	for x: float in [-1.05, 1.05]:
-		k.box(Vector3(0.08, 0.92, 0.08), Vector3(x, 1.4, -0.38), TEAL)
-	k.box(Vector3(2.06, 0.64, 0.04), Vector3(0, 1.38, -0.4), TEAL_D)
+		k.box(Vector3(0.08, 0.92, 0.08), Vector3(x, 1.4, -0.38), ENAMEL)
+	k.box(Vector3(2.06, 0.64, 0.04), Vector3(0, 1.38, -0.4), ENAMEL_D)
 	for i: int in 9:  # peg holes as tiny dark studs
 		for j: int in 3:
 			k.box(Vector3(0.025, 0.025, 0.01), Vector3(-0.9 + i * 0.225, 1.2 + j * 0.18, -0.375), DARK, Vector3.ZERO, 0.004)
@@ -765,7 +768,7 @@ static func bench_upper() -> Kit:
 	for i: int in 2:
 		k.box(Vector3(0.18, 0.1, 0.12), Vector3(-0.2 + i * 0.2, 1.14, -0.32), [CREAM, GUNMETAL][i], Vector3.ZERO, 0.015)
 	# Top shelf with jars.
-	k.box(Vector3(2.12, 0.04, 0.22), Vector3(0, 1.82, -0.32), TEAL)
+	k.box(Vector3(2.12, 0.04, 0.22), Vector3(0, 1.82, -0.32), ENAMEL)
 	for i: int in 5:
 		k.cyl(0.045, 0.1, Vector3(-0.85 + i * 0.16, 1.89, -0.3), [CREAM, GUNMETAL, CREAM, DARK, BRASS][i], Vector3.ZERO, 0.01, 10)
 	# Monitor on the shelf.
@@ -776,7 +779,7 @@ static func bench_upper() -> Kit:
 	k.pipe(Vector3(1.0, 1.75, -0.36), Vector3(0.82, 1.92, 0.0), 0.014, GUNMETAL, false)
 	k.pipe(Vector3(0.82, 1.92, 0.0), Vector3(0.68, 1.62, 0.14), 0.014, GUNMETAL, false)
 	k.cyl(0.035, 0.05, Vector3(0.82, 1.92, 0.0), GUNMETAL, Vector3(0, 0, 90))
-	k.cyl(0.1, 0.12, Vector3(0.68, 1.58, 0.14), TEAL_D, Vector3(25, 0, 0), -1.0, 14, "paint", 0.035)
+	k.cyl(0.1, 0.12, Vector3(0.68, 1.58, 0.14), ENAMEL_D, Vector3(25, 0, 0), -1.0, 14, "paint", 0.035)
 	k.glow_cyl(0.065, 0.02, Vector3(0.68, 1.52, 0.17), WARM, Vector3(25, 0, 0))
 	k.light(Vector3(0.62, 1.35, 0.2), WARM, 0.7, 1.8)
 	return k
@@ -784,7 +787,7 @@ static func bench_upper() -> Kit:
 
 static func bench_drawer() -> Kit:
 	var k := Kit.new()
-	k.box(Vector3(0.8, 0.165, 0.03), Vector3(0, 0, 0.395), TEAL.lightened(0.06), Vector3.ZERO, 0.008)
+	k.box(Vector3(0.8, 0.165, 0.03), Vector3(0, 0, 0.395), ENAMEL.lightened(0.06), Vector3.ZERO, 0.008)
 	k.box(Vector3(0.3, 0.022, 0.03), Vector3(0, 0.03, 0.425), STEEL, Vector3.ZERO, 0.007)
 	for hx: float in [-0.14, 0.14]:
 		k.box(Vector3(0.02, 0.022, 0.03), Vector3(hx, 0.03, 0.41), GUNMETAL, Vector3.ZERO, 0.004)
@@ -797,7 +800,7 @@ static func bench_drawer() -> Kit:
 ## Bits that only lie about while the bench is broken: a torn-off panel, a spring, loose wire.
 static func bench_scraps() -> Kit:
 	var k := Kit.new()
-	k.box(Vector3(0.54, 0.02, 0.4), Vector3(0.2, 0.012, 0.75), TEAL_D, Vector3(4, 25, 3), 0.008)
+	k.box(Vector3(0.54, 0.02, 0.4), Vector3(0.2, 0.012, 0.75), ENAMEL_D, Vector3(4, 25, 3), 0.008)
 	k.box(Vector3(0.3, 0.02, 0.22), Vector3(-0.5, 0.012, 0.8), ORANGE, Vector3(0, -40, 5), 0.008)
 	k.cable([Vector3(0.95, 0.88, 0.42), Vector3(1.05, 0.6, 0.55), Vector3(1.0, 0.25, 0.62), Vector3(0.8, 0.02, 0.75)], 0.012, RED)
 	k.cable([Vector3(0.9, 0.86, 0.4), Vector3(0.95, 0.5, 0.48), Vector3(1.1, 0.02, 0.6)], 0.012, YELLOW)
@@ -870,11 +873,11 @@ static func street_lamp() -> Kit:
 	# axis, as before), and a small relay box and antenna strapped on later.
 	var k := Kit.new()
 	k.cyl(0.3, 0.1, Vector3(0, 0.05, 0), DARK, Vector3.ZERO, 0.02, 8)
-	k.cyl(0.2, 0.34, Vector3(0, 0.27, 0), TEAL_D, Vector3.ZERO, 0.03, 8, "paint", 0.12)
+	k.cyl(0.2, 0.34, Vector3(0, 0.27, 0), ENAMEL_D, Vector3.ZERO, 0.03, 8, "paint", 0.12)
 	for a: int in 8:
 		k.bolt(Vector3(cos(a * TAU / 8 + 0.39) * 0.25, 0.105, sin(a * TAU / 8 + 0.39) * 0.25), Vector3.UP)
 	k.hazard(Vector3(0.17, 0.36, 0.17), Vector3(0, 0.64, 0))
-	k.cyl(0.07, 2.9, Vector3(0, 1.95, 0), TEAL, Vector3.ZERO, 0.012, 12, "paint", 0.052)
+	k.cyl(0.07, 2.9, Vector3(0, 1.95, 0), ENAMEL, Vector3.ZERO, 0.012, 12, "paint", 0.052)
 	for y: float in [0.86, 2.2, 3.36]:
 		k.cyl(0.085, 0.05, Vector3(0, y, 0), GUNMETAL, Vector3.ZERO, 0.012, 12)
 	# Relay box with its status LED, a strap round the post, a stub antenna.
@@ -887,13 +890,13 @@ static func street_lamp() -> Kit:
 	k.cable([Vector3(0, 1.22, 0.12), Vector3(0.02, 0.8, 0.09), Vector3(0.05, 0.4, 0.12), Vector3(0.2, 0.05, 0.22)], 0.012)
 	# Head: a bracket collar, the lantern's base ring, a glass drum in a cage of bars, a vented cap.
 	k.cyl(0.1, 0.1, Vector3(0, 3.45, 0), GUNMETAL, Vector3.ZERO, 0.02, 12)
-	k.cyl(0.2, 0.04, Vector3(0, LAMP_HEAD_Y - 0.13, 0), TEAL_D, Vector3.ZERO, 0.012, 16)
+	k.cyl(0.2, 0.04, Vector3(0, LAMP_HEAD_Y - 0.13, 0), ENAMEL_D, Vector3.ZERO, 0.012, 16)
 	k.glow_cyl(0.15, 0.24, Vector3(0, LAMP_HEAD_Y + 0.01, 0), WARM, Vector3.ZERO, 14)
 	for a: int in 6:
 		var d := Vector3(cos(a * TAU / 6.0), 0, sin(a * TAU / 6.0)) * 0.18
 		k.pipe(d + Vector3(0, LAMP_HEAD_Y - 0.12, 0), d + Vector3(0, LAMP_HEAD_Y + 0.15, 0), 0.009, DARK, false)
 	k.ring(0.18, 0.009, Vector3(0, LAMP_HEAD_Y + 0.01, 0), DARK, Vector3(90, 0, 0))
-	k.cyl(0.27, 0.1, Vector3(0, LAMP_HEAD_Y + 0.2, 0), TEAL_D, Vector3.ZERO, 0.02, 16, "paint", 0.1)
+	k.cyl(0.27, 0.1, Vector3(0, LAMP_HEAD_Y + 0.2, 0), ENAMEL_D, Vector3.ZERO, 0.02, 16, "paint", 0.1)
 	k.cyl(0.09, 0.06, Vector3(0, LAMP_HEAD_Y + 0.28, 0), GUNMETAL, Vector3.ZERO, 0.015, 10)
 	k.cyl(0.03, 0.06, Vector3(0, LAMP_HEAD_Y + 0.34, 0), BRASS, Vector3.ZERO, 0.01, 8)
 	return k
