@@ -31,7 +31,11 @@ var _lights: Array[OmniLight3D] = []
 
 func plan(c: BaseCharacter) -> void:
 	# (process block, tank farm beside it in x, gas bullets beside it in z); the first that fits.
+	# The process block straight across from the rocket pad first (stacks under 33 m): the play
+	# camera looks that way.
 	var opts: Array = [
+		[Vector2i(0, -1), Vector2i(-1, -1), Vector2i(0, -2)],
+		[Vector2i(0, -1), Vector2i(1, -1), Vector2i(0, -2)],
 		[Vector2i(-1, 1), Vector2i(-2, 1), Vector2i(-1, 2)],
 		[Vector2i(1, 1), Vector2i(2, 1), Vector2i(1, 2)],
 		[Vector2i(-1, -1), Vector2i(-2, -1), Vector2i(-1, -2)],

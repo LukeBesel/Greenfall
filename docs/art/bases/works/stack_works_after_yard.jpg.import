@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d1i16bx2e0k78"
-path="res://.godot/imported/crane_court_after_air.jpg-ebc90a41fe74ae3d05f1b5c1eb39f297.ctex"
+uid="uid://cs514ky70mbwr"
+path="res://.godot/imported/stack_works_after_yard.jpg-999aba6d05a09587beceef63ce9a4367.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://docs/art/bases/works/crane_court_after_air.jpg"
-dest_files=["res://.godot/imported/crane_court_after_air.jpg-ebc90a41fe74ae3d05f1b5c1eb39f297.ctex"]
+source_file="res://docs/art/bases/works/stack_works_after_yard.jpg"
+dest_files=["res://.godot/imported/stack_works_after_yard.jpg-999aba6d05a09587beceef63ce9a4367.ctex"]
 
 [params]
 
