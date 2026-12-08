@@ -37,6 +37,7 @@ var fill: float = 0.0:
 			fill = v
 			queue_redraw()
 var _spec: Dictionary = {}
+var _k: float = 1.0  # [a11y] the Text size it was last sized at
 
 
 func _init(p_action: String = "", p_px: int = 16) -> void:
@@ -128,7 +129,8 @@ func refresh() -> void:
 	set_process(bool(_spec.get("hold", false)))
 	if bool(was.get("hold", false)) and not bool(_spec.get("hold", false)):
 		fill = 0.0
-	if was != _spec:
+	if was != _spec or _k != ReadableUI.scale:  # [a11y] a Text size change resizes it too
+		_k = ReadableUI.scale
 		update_minimum_size()
 		queue_redraw()
 
@@ -139,8 +141,10 @@ func _process(_delta: float) -> void:
 
 # --- Metrics ---------------------------------------------------------------------------------
 
+## [a11y] The size of the text it sits in as that text is shown: the floor, then Text size
+## (DrawnText), like the Labels beside it (ReadableUI).
 func _px() -> int:
-	return maxi(px, Settings.MIN_FONT_PX)
+	return maxi(DrawnText.px(px), Settings.MIN_FONT_PX)
 
 
 ## Badge height for text of size p: a little over the cap height plus even padding.

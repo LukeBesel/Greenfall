@@ -353,7 +353,7 @@ msgstr "POSTO ONLINE"
 msgid "Outpost %d upgraded: %s. %s"
 msgstr "Posto avançado %d melhorado: %s. %s"
 
-#: automation/outposts.gd:465 ui/world_prompt.gd:148
+#: automation/outposts.gd:465 ui/world_prompt.gd:143
 msgid "E   Ruined outpost · clear its hex first (%d%% / %d%%)"
 msgstr "E   Posto em ruínas · limpe o hexágono primeiro (%d%% / %d%%)"
 
@@ -361,7 +361,7 @@ msgstr "E   Posto em ruínas · limpe o hexágono primeiro (%d%% / %d%%)"
 msgid "E   Repair outpost · %s%s"
 msgstr "E   Consertar posto · %s%s"
 
-#: automation/outposts.gd:466 automation/outposts.gd:469 ui/world_prompt.gd:116
+#: automation/outposts.gd:466 automation/outposts.gd:469 ui/world_prompt.gd:111
 msgid "  (need more)"
 msgstr "  (precisa de mais)"
 
@@ -5872,7 +5872,7 @@ msgstr "RENOMEAR PERFIL"
 msgid "Save"
 msgstr "Salvar"
 
-#: ui/prompt_glyph.gd:85
+#: ui/prompt_glyph.gd:86
 msgctxt "key"
 msgid "Arrows"
 msgstr "Setas"
@@ -12038,7 +12038,7 @@ msgstr ""
 
 #: data/homeward.json:docs.anvil_arrive.header
 msgid "Mine head office"
-msgstr "Mina  ·  Sede"
+msgstr "Sede da mineradora"
 
 #: data/homeward.json:docs.anvil_arrive.title
 msgid "Board minutes, the final meeting"

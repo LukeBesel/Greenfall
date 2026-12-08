@@ -1327,7 +1327,7 @@ func _run_omen(lt: float, _u: float, _delta: float) -> void:
 		var k: float = clampf(sw / 1.4, 0.0, 1.0)
 		lumi.look_toward(v + Vector3(lerpf(-5.0, 6.0, k), 3.6, -6.0))
 		# The streak's light: a hard warm sweep over the room.
-		var flash: float = exp(-pow((sw - 0.55) / 0.3, 2.0))
+		var flash: float = exp(-pow((sw - 0.55) / 0.3, 2.0)) * (0.3 if Calm.still() else 1.0)  # [a11y] a soft warm swell under Reduced motion
 		_stage.env.ambient_light_color = Color(0.3, 0.36, 0.42).lerp(Color(1.0, 0.72, 0.45), 0.8 * flash)
 		_stage.env.ambient_light_energy = 0.4 + 1.3 * flash
 

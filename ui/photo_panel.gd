@@ -308,7 +308,7 @@ func covers(pos: Vector2) -> bool:
 
 
 func flash_capture() -> void:
-	if _capture:
+	if _capture and not Calm.still():  # [a11y] no brighten under Reduced motion (the click says it)
 		var tw := create_tween()
 		_capture.modulate = Color(1.6, 1.6, 1.6)
 		tw.tween_property(_capture, "modulate", Color.WHITE, 0.4)

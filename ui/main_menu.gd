@@ -319,6 +319,7 @@ func _build_ui() -> void:
 	_main.add_child(col)
 
 	var title := UITheme.label("GREENFALL", 92, Color(1.0, 0.95, 0.86))
+	title.set_meta(&"a11y_text_fixed", true)  # [a11y] the logo, not reading text: Text size leaves it (the menu needs the room)
 	title.add_theme_font_override("font", _title_font())
 	title.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.35))
 	title.add_theme_constant_override("shadow_offset_y", 4)
@@ -427,7 +428,8 @@ func _build_ui() -> void:
 	var song_tag := TitleSongTag.new()
 	_ui.add_child(song_tag)  # [tunes] bottom-right "now playing" tag
 	_fit_refs["song"] = song_tag  # [v6screens]
-	_ui.resized.connect(_fit_title)
+	_ui.resized.connect(_fit_title, CONNECT_DEFERRED)  # [a11y] deferred: after a new interface scale's Text size is applied
+	Settings.changed.connect(_fit_title)  # [a11y] a Text size change refits the menu (its lines and the column's height)
 	_fit_title.call_deferred()
 	_settings = SettingsPanel.new()
 	_settings.closed.connect(_on_sub_closed.bind(2))
@@ -511,6 +513,25 @@ func _fit_title() -> void:
 	var crowded: bool = not compact and rows_h > h - 350.0
 	compact = compact or crowded
 	var tiny: bool = h < 560.0
+	_title_sizes(compact, tiny, crowded)
+	# [a11y] At a larger Text size the words need more room than the sizes above count on: while
+	# the column would run off the bottom, step down to the compact sizes, then the tiny ones.
+	if not compact and _title_overflows(h):
+		compact = true
+		_title_sizes(true, tiny, crowded)
+	if not tiny and _title_overflows(h):
+		_title_sizes(true, true, crowded)
+	_fit_subs()
+	_fit_song()
+
+
+## [a11y] True when the title's column (with its margins) is taller than `h`.
+func _title_overflows(h: float) -> bool:
+	return _main.get_combined_minimum_size().y > h + 0.5
+
+
+## _fit_title's sizes for the normal, compact and tiny title.
+func _title_sizes(compact: bool, tiny: bool, crowded: bool) -> void:
 	_main.add_theme_constant_override("margin_top", 70 if not compact else (22 if tiny else 36))
 	_main.add_theme_constant_override("margin_bottom", 48 if not compact else 16)
 	(_fit_refs["title"] as Label).add_theme_font_size_override("font_size", 92 if not compact else (54 if tiny else 68))
@@ -522,8 +543,6 @@ func _fit_title() -> void:
 		if c is Button:
 			var tall: bool = bool((c as Button).get_meta("tall", false))
 			(c as Button).custom_minimum_size.y = (76.0 if tall else 56.0) if not compact else (62.0 if tall else 44.0)
-	_fit_subs()
-	_fit_song()
 
 
 ## [v8ui] Owner item 76: the Continue line ("Verdance · 51m · 1.75K cubes · 8 Nov 19:30") ran out of

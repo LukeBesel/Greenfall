@@ -353,7 +353,7 @@ msgstr "前哨基地 稼働"
 msgid "Outpost %d upgraded: %s. %s"
 msgstr "前哨基地 %d をアップグレード：%s。%s"
 
-#: automation/outposts.gd:465 ui/world_prompt.gd:148
+#: automation/outposts.gd:465 ui/world_prompt.gd:143
 msgid "E   Ruined outpost · clear its hex first (%d%% / %d%%)"
 msgstr "E   廃墟の前哨基地 · 先にヘックスを片づけよう（%d%% / %d%%）"
 
@@ -361,7 +361,7 @@ msgstr "E   廃墟の前哨基地 · 先にヘックスを片づけよう（%d%%
 msgid "E   Repair outpost · %s%s"
 msgstr "E   前哨基地を修理 · %s%s"
 
-#: automation/outposts.gd:466 automation/outposts.gd:469 ui/world_prompt.gd:116
+#: automation/outposts.gd:466 automation/outposts.gd:469 ui/world_prompt.gd:111
 msgid "  (need more)"
 msgstr "  （まだ足りない）"
 
@@ -5855,7 +5855,7 @@ msgstr "プロフィール名を変更"
 msgid "Save"
 msgstr "保存"
 
-#: ui/prompt_glyph.gd:85
+#: ui/prompt_glyph.gd:86
 msgctxt "key"
 msgid "Arrows"
 msgstr "矢印キー"
@@ -12021,7 +12021,7 @@ msgstr ""
 
 #: data/homeward.json:docs.anvil_arrive.header
 msgid "Mine head office"
-msgstr "鉱山  ·  本社"
+msgstr "鉱山本社"
 
 #: data/homeward.json:docs.anvil_arrive.title
 msgid "Board minutes, the final meeting"

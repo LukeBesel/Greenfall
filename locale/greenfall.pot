@@ -352,7 +352,7 @@ msgstr ""
 msgid "Outpost %d upgraded: %s. %s"
 msgstr ""
 
-#: automation/outposts.gd:465 ui/world_prompt.gd:148
+#: automation/outposts.gd:465 ui/world_prompt.gd:143
 msgid "E   Ruined outpost · clear its hex first (%d%% / %d%%)"
 msgstr ""
 
@@ -360,7 +360,7 @@ msgstr ""
 msgid "E   Repair outpost · %s%s"
 msgstr ""
 
-#: automation/outposts.gd:466 automation/outposts.gd:469 ui/world_prompt.gd:116
+#: automation/outposts.gd:466 automation/outposts.gd:469 ui/world_prompt.gd:111
 msgid "  (need more)"
 msgstr ""
 
@@ -5847,7 +5847,7 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
-#: ui/prompt_glyph.gd:85
+#: ui/prompt_glyph.gd:86
 msgctxt "key"
 msgid "Arrows"
 msgstr ""

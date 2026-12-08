@@ -185,10 +185,10 @@ func row_width(level: int) -> float:
 	for it: Array in items:
 		var acts: Array[String] = _glyph_actions(str(it[0]))
 		for a: String in acts:
-			w += PromptGlyph.badge_w(PromptGlyph.spec_for(a, Settings.last_input_pad), glyph_px(lv))
+			w += PromptGlyph.badge_w(PromptGlyph.spec_for(a, Settings.last_input_pad), DrawnText.px(glyph_px(lv)))  # [a11y] as shown (Text size)
 		w += 3.0 * maxf(0.0, acts.size() - 1)
 		if bool(lv[3]):
-			w += 7.0 + f.get_string_size(_name_of(it), HORIZONTAL_ALIGNMENT_LEFT, -1, int(lv[1])).x
+			w += 7.0 + f.get_string_size(_name_of(it), HORIZONTAL_ALIGNMENT_LEFT, -1, DrawnText.px(int(lv[1]))).x
 	return w + float(lv[2]) * maxf(0.0, items.size() - 1) + 22.0  # + the pill's padding
 
 

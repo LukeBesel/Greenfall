@@ -350,7 +350,7 @@ msgstr "[ÔÛŢÞÔŠŢ ÔÑĻÎÑÉ ~~]"
 msgid "Outpost %d upgraded: %s. %s"
 msgstr "[Ôûţþôšţ %d ûþĝŕàðéð: %s. %s ~~~~~~]"
 
-#: automation/outposts.gd:465 ui/world_prompt.gd:148
+#: automation/outposts.gd:465 ui/world_prompt.gd:143
 msgid "E   Ruined outpost · clear its hex first (%d%% / %d%%)"
 msgstr "E   [Ŕûîñéð ôûţþôšţ · çļéàŕ îţš ĥéx ƒîŕšţ (%d%% / %d%%) ~~~~~~~~~~~~~~~]"
 
@@ -358,7 +358,7 @@ msgstr "E   [Ŕûîñéð ôûţþôšţ · çļéàŕ îţš ĥéx ƒîŕšţ (
 msgid "E   Repair outpost · %s%s"
 msgstr "E   [Ŕéþàîŕ ôûţþôšţ · %s%s ~~~~]"
 
-#: automation/outposts.gd:466 automation/outposts.gd:469 ui/world_prompt.gd:116
+#: automation/outposts.gd:466 automation/outposts.gd:469 ui/world_prompt.gd:111
 msgid "  (need more)"
 msgstr "  [(ñééð môŕé) ~~]"
 
@@ -5869,7 +5869,7 @@ msgstr "[ŔÉÑÀMÉ ÞŔÔFÎĻÉ ~~]"
 msgid "Save"
 msgstr "[Šàvé ~]"
 
-#: ui/prompt_glyph.gd:85
+#: ui/prompt_glyph.gd:86
 msgctxt "key"
 msgid "Arrows"
 msgstr "[Àŕŕôŵš ~]"

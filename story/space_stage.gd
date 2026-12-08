@@ -939,19 +939,33 @@ func blast(pos: Vector3, scale_k: float = 1.0, col: Color = Color(1.0, 0.7, 0.35
 	holder.add_child(n)
 	n.global_position = pos
 	var tw := n.create_tween().set_parallel(true)
+	# [a11y] Reduced motion: a soft glow that fades where it is (no swelling fireball, no ring racing
+	# out, a quarter of the light), and no shake.
+	var still: bool = Calm.still()
 	for k: int in 2:
 		var ball := MeshInstance3D.new()
 		ball.mesh = ProcMesh.sphere(1.0, 20, 12)
 		var c: Color = Color(1.0, 0.96, 0.88) if k == 0 else col
-		var m: ShaderMaterial = glow_mat(c, 1.5 if k == 0 else 2.4, 2.6 if k == 0 else 1.5)
+		var m: ShaderMaterial = glow_mat(c, 1.5 if k == 0 else 2.4, (2.6 if k == 0 else 1.5) * (0.35 if still else 1.0))
 		ball.material_override = m
 		ball.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		ball.scale = Vector3.ONE * 0.3 * scale_k
-		n.add_child(ball)
 		var grow: float = (3.2 if k == 0 else 5.5) * scale_k
 		var life: float = 0.55 if k == 0 else 1.3
-		tw.tween_property(ball, "scale", Vector3.ONE * grow, life).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+		ball.scale = Vector3.ONE * (grow * 0.5 if still else 0.3 * scale_k)
+		n.add_child(ball)
+		if not still:
+			tw.tween_property(ball, "scale", Vector3.ONE * grow, life).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
 		tw.tween_property(m, "shader_parameter/strength", 0.0, life).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_SINE)
+	var light := OmniLight3D.new()
+	light.light_color = col
+	light.light_energy = 3.0 if still else 12.0
+	light.omni_range = 30.0 * scale_k
+	n.add_child(light)
+	tw.tween_property(light, "light_energy", 0.0, 1.1).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	debris(pos, 14, 8.0 * scale_k, 0.6 * scale_k)
+	if still:
+		tw.chain().tween_callback(n.queue_free)
+		return
 	var ring := MeshInstance3D.new()
 	ring.mesh = ProcMesh.torus(0.975, 1.0, 48, 6)
 	var rmat: ShaderMaterial = glow_mat(Color(1.0, 0.85, 0.65), 0.6, 0.55)
@@ -963,14 +977,7 @@ func blast(pos: Vector3, scale_k: float = 1.0, col: Color = Color(1.0, 0.7, 0.35
 	ring.rotate_object_local(Vector3.RIGHT, PI * 0.5)  # the torus lies in XZ: face it to the camera
 	tw.tween_property(ring, "scale", Vector3.ONE * 9.0 * scale_k, 0.9).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
 	tw.tween_property(rmat, "shader_parameter/strength", 0.0, 0.9)
-	var light := OmniLight3D.new()
-	light.light_color = col
-	light.light_energy = 12.0
-	light.omni_range = 30.0 * scale_k
-	n.add_child(light)
-	tw.tween_property(light, "light_energy", 0.0, 1.1).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 	tw.chain().tween_callback(n.queue_free)
-	debris(pos, 14, 8.0 * scale_k, 0.6 * scale_k)
 	shake = maxf(shake, 0.6 * scale_k)
 
 

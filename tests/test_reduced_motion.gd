@@ -178,6 +178,9 @@ func test_intro_crash_flash_is_soft_under_reduced_motion() -> void:
 	assert_lt(Intro.STILL_FADE_K, 0.5, "the white-out is no longer bright")
 	var fx: String = _function_body("res://story/intro.gd", "_impact_fx")
 	assert_true(fx.contains("if not still:"), "the impact ball does not swell under Reduced motion")
+	var bl: String = _function_body("res://story/space_stage.gd", "blast")
+	assert_true(bl.contains("Calm.still()") and bl.contains("if not still:"), "the film's blasts glow and fade in place (no swelling fireball or racing ring)")
+	assert_true(_function_body("res://story/intro.gd", "_run_omen").contains("Calm.still()"), "the omen's light sweep is soft under Reduced motion")
 
 
 func test_no_letter_spaced_titles() -> void:
