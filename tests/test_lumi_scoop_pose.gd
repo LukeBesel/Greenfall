@@ -257,3 +257,17 @@ func test_carry_sways_with_acceleration_and_steps_on_stop() -> void:
 		else:
 			assert_almost_eq(m._cw.length(), 0.0, 0.0001, "no sway without a load")
 	assert_lt(float(low[true]), float(low[false]) - 0.008, "a stop with bales is a heavier step (%.3f vs %.3f m)" % [low[true], low[false]])
+
+
+# [lumi-motion] crouch(k): held while asked, eased back up once the caller stops (the rockets' boarding).
+func test_crouch_held_then_released() -> void:
+	var m := _model()
+	await get_tree().process_frame
+	for i: int in 30:
+		m.crouch(1.0)
+		m._process(1.0 / 60.0)
+	var held: float = m._root.scale.y
+	assert_lt(held, 0.97, "a held crouch squashes the body")
+	for i: int in 90:
+		m._process(1.0 / 60.0)
+	assert_almost_eq(m._root.scale.y, 1.0, 0.03, "let go, he is back up")

@@ -817,7 +817,7 @@ func _process(delta: float) -> void:
 	_t += delta
 	_weight(delta)
 	# Hover bob (smaller under way) on the body spring, and ring pulse.
-	_float.position.y = 0.04 + sin(_t * 2.4) * lerpf(0.022, 0.01, clampf(_speed_ratio, 0.0, 1.0)) + _bob - _dip
+	_float.position.y = 0.04 + sin(_t * 2.4) * lerpf(0.022, 0.01, clampf(_speed_ratio, 0.0, 1.0)) + _bob - _dip - _crouch_amt * 0.05
 	_dip = maxf(0.0, _dip - delta * 0.4)
 	_ring_mat.emission_energy_multiplier = (RING_E + sin(_t * 9.0) * 0.12) * core_glow + _flash * 2.0
 	if _mats.has("glow"):
@@ -835,6 +835,11 @@ func _process(delta: float) -> void:
 	# rebound on landing (a damped spring; about 0.3 s to rest).
 	_crouch_t = maxf(0.0, _crouch_t - delta)
 	_sq_to = -0.5 if _crouch_t > 0.0 else (0.55 if air else 0.0)
+	# [lumi-motion] A held crouch (crouch(k), e.g. boarding): eased in, let go when the caller stops asking.
+	_crouch_age += delta
+	_crouch_amt = move_toward(_crouch_amt, _crouch_want if _crouch_age < 0.15 else 0.0, delta * 4.0)
+	if _crouch_amt > 0.0 and not air:
+		_sq_to = minf(_sq_to, -0.75 * _crouch_amt)
 	var sdt: float = minf(delta, 1.0 / 30.0)
 	_sq_v += ((_sq_to - _sq) * 520.0 - _sq_v * 26.0) * sdt
 	_sq = clampf(_sq + _sq_v * sdt, -1.2, 1.2)
@@ -849,7 +854,7 @@ func _process(delta: float) -> void:
 		_root.position = Vector3(randf_range(-1, 1), 0, randf_range(-1, 1)) * 0.01
 	else:
 		_root.position = Vector3.ZERO
-	_float.rotation = Vector3(_lean.x - clampf(_vy * 0.022, -0.12, 0.12) * (1.0 if air else 0.0), 0, _lean.y + clampf(_turn * 0.05 * minf(0.4 + _speed_ratio, 1.4), -0.22, 0.22))  # [art2] banks into a turn; [a1] noses up into a hop, down out of it
+	_float.rotation = Vector3(_lean.x - _crouch_amt * 0.1 - clampf(_vy * 0.022, -0.12, 0.12) * (1.0 if air else 0.0), 0, _lean.y + clampf(_turn * 0.05 * minf(0.4 + _speed_ratio, 1.4), -0.22, 0.22))  # [art2] banks into a turn; [a1] noses up into a hop, down out of it
 	# Head look and face.
 	_head_yaw = lerp_angle(_head_yaw, _head_yaw_target + _glance, delta * 4.0)
 	_head.rotation.y = _head_yaw + clampf(_turn * 0.085, -0.32, 0.32)  # [art2] the head leads the turn
@@ -1556,6 +1561,17 @@ func shudder(duration: float = 0.3) -> void:
 
 func squash(amount: float) -> void:
 	_bob_v -= clampf(absf(amount), 0.0, 0.6) * 1.1  # [art2] a push down into the body spring (was a linear dip)
+
+
+## [lumi-motion] A held crouch, k 0..1, that the caller drives every frame (the rockets' boarding): the
+## body squashes down on its spring, the hover sinks and he noses down a little. Stops asking -> he
+## eases back up within about a quarter second. Safe with the parent Patch disabled.
+var _crouch_want: float = 0.0
+var _crouch_amt: float = 0.0
+var _crouch_age: float = 1.0
+func crouch(k: float) -> void:
+	_crouch_want = clampf(k, 0.0, 1.0)
+	_crouch_age = 0.0
 
 
 ## [v11jump] Take-off: a two-frame crouch, the thruster ring flares, then he stretches while `air`.
