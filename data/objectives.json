@@ -80,7 +80,7 @@
     {
       "id": "hex",
       "text": "Clean the glowing hex",
-      "desc": "Clean ground turns green by itself. Clear the outline.",
+      "desc": "Clean ground turns green by itself.",
       "type": "stat",
       "key": "hexes_cleaned",
       "target": 1,
