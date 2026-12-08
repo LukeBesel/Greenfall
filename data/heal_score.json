@@ -1,0 +1,26 @@
+{
+ "_doc": "The healing score (audio/heal_score.gd): in the quiet between songs, now and then one slow phrase of music that follows the ground round Lumi. Over junk it is only a hollow open fifth; on cleared ground a few notes of the Greenfall tune join; on green ground the tune is whole, so the planet's theme comes together as the land does. It plays on the Music bus (the Music slider) and never over a song, a film, WREN, the pause menu or a stopped radio. enabled: false turns it off. gap_s: seconds between phrases, per stage [shortest, longest]. after_song_s: quiet kept after a song ends. before_song_s: no phrase starts when a song is due sooner than this. level_db: the whole layer's level. night_db: extra trim at night. stages: junk share above waste_dirty is 'waste'; mean green from sprout_green is 'sprouting', from green_green is 'green'; the rest is 'cleared'. eighth_s: the length of one eighth note of the tune (slow on purpose). humanize_s / humanize_db: how far each note may sit off the grid and off its level, so no two phrases are played the same.",
+ "enabled": true,
+ "level_db": -17.0,
+ "night_db": -2.0,
+ "gap_s": {
+  "waste": [150.0, 280.0],
+  "cleared": [90.0, 170.0],
+  "sprouting": [75.0, 150.0],
+  "green": [70.0, 140.0]
+ },
+ "first_gap_s": [35.0, 60.0],
+ "after_song_s": 45.0,
+ "before_song_s": 40.0,
+ "stages": {
+  "waste_dirty": 0.6,
+  "sprout_green": 0.12,
+  "green_green": 0.45
+ },
+ "eighth_s": 0.56,
+ "humanize_s": 0.045,
+ "humanize_db": 1.5,
+ "pad_db": -13.0,
+ "tune_db": -7.0,
+ "bell_db": -15.0
+}
