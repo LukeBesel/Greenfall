@@ -9959,8 +9959,8 @@ msgid "Rain Shower"
 msgstr "阵雨"
 
 #: data/events.json:events[rain_shower].toast
-msgid "Rain! The clean ground greens faster while it lasts."
-msgstr "下雨了！雨下着的时候，干净的土地变绿更快。"
+msgid "Rain. Clean ground greens faster while it lasts."
+msgstr ""
 
 #: data/events.json:events[rain_shower].hud
 msgid "Clean ground greens faster in the rain"
@@ -16359,6 +16359,9 @@ msgstr "资金耗尽时，那座龙门吊把采矿船队拆成了废铁。方舟
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了，{name}。我们把它平了。"
+
+#~ msgid "Rain! The clean ground greens faster while it lasts."
+#~ msgstr "下雨了！雨下着的时候，干净的土地变绿更快。"
 
 #~ msgid "Clean the ground, and Verdance turns green by itself. That green fills your Bloom Core, and it shows the Cradle the way home."
 #~ msgstr "把地面清理干净，Verdance就会自己变绿。这份绿意会充满你的绽放核心，也会给摇篮号指出回家的路。"

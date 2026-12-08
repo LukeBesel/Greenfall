@@ -9976,8 +9976,8 @@ msgid "Rain Shower"
 msgstr "Averse"
 
 #: data/events.json:events[rain_shower].toast
-msgid "Rain! The clean ground greens faster while it lasts."
-msgstr "De la pluie ! Le sol propre verdit plus vite tant qu'elle dure."
+msgid "Rain. Clean ground greens faster while it lasts."
+msgstr ""
 
 #: data/events.json:events[rain_shower].hud
 msgid "Clean ground greens faster in the rain"
@@ -16376,6 +16376,9 @@ msgstr "Ce portique a mis à la casse la flotte minière quand l'argent a manqu�
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Un monde de rouille, vert. Les vieilles grues ont des fleurs à leurs pieds. Les comptes sont clos, {name}. Nous les avons équilibrés."
+
+#~ msgid "Rain! The clean ground greens faster while it lasts."
+#~ msgstr "De la pluie ! Le sol propre verdit plus vite tant qu'elle dure."
 
 #~ msgid "Clean the ground, and Verdance turns green by itself. That green fills your Bloom Core, and it shows the Cradle the way home."
 #~ msgstr "Nettoie le sol, et Verdance verdit toute seule. Ce vert remplit ton Cœur floral, et il montre au Cradle le chemin du retour."

@@ -9976,8 +9976,8 @@ msgid "Rain Shower"
 msgstr "Chaparrón"
 
 #: data/events.json:events[rain_shower].toast
-msgid "Rain! The clean ground greens faster while it lasts."
-msgstr "¡Lluvia! El suelo limpio reverdece más rápido mientras dure."
+msgid "Rain. Clean ground greens faster while it lasts."
+msgstr ""
 
 #: data/events.json:events[rain_shower].hud
 msgid "Clean ground greens faster in the rain"
@@ -16376,6 +16376,9 @@ msgstr "Ese pórtico desguazó la flota minera cuando se acabó el dinero. El ar
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Un mundo de óxido, verde. Las viejas grúas tienen flores a sus pies. Las cuentas están cerradas, {name}. Las hemos cuadrado."
+
+#~ msgid "Rain! The clean ground greens faster while it lasts."
+#~ msgstr "¡Lluvia! El suelo limpio reverdece más rápido mientras dure."
 
 #~ msgid "Clean the ground, and Verdance turns green by itself. That green fills your Bloom Core, and it shows the Cradle the way home."
 #~ msgstr "Limpia el suelo y Verdance reverdecerá sola. Ese verde llena tu Núcleo Floral y le muestra a la Cradle el camino a casa."

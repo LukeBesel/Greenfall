@@ -9973,8 +9973,8 @@ msgid "Rain Shower"
 msgstr "[Ŕàîñ Šĥôŵéŕ ~]"
 
 #: data/events.json:events[rain_shower].toast
-msgid "Rain! The clean ground greens faster while it lasts."
-msgstr "[Ŕàîñ! Ţĥé çļéàñ ĝŕôûñð ĝŕééñš ƒàšţéŕ ŵĥîļé îţ ļàšţš. ~~~~~~~~~~~~~~~]"
+msgid "Rain. Clean ground greens faster while it lasts."
+msgstr "[Ŕàîñ. Çļéàñ ĝŕôûñð ĝŕééñš ƒàšţéŕ ŵĥîļé îţ ļàšţš. ~~~~~~~~~~~~~~]"
 
 #: data/events.json:events[rain_shower].hud
 msgid "Clean ground greens faster in the rain"

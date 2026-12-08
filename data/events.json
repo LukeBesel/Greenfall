@@ -14,7 +14,7 @@
       "reward": {"trinket_chance": 0.15}},
     {"id": "rain_shower", "name": "Rain Shower", "weight": 2, "duration_s": 120, "color": "#7fb8ff",
       "requires": {"planted": 4},
-      "toast": "Rain! The clean ground greens faster while it lasts.",
+      "toast": "Rain. Clean ground greens faster while it lasts.",
       "hud": "Clean ground greens faster in the rain",
       "reward": {"income_s": 30, "trinket_chance": 0.25}},
     {"id": "robot_hiccup", "name": "Robot Hiccup", "weight": 2, "duration_s": 300, "color": "#ff9a3c",
