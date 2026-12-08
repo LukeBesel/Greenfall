@@ -15,7 +15,8 @@ in player/patch_model.gd; junk meshes on the main thread when headless; the offl
 - **Map (M) by a machine:** opens on a side of Lumi with nothing solid, collider or drawn mesh, in its view; the camera stops before a wall (ui/globe_view.gd). `--walk-map` step 8: 26 openings by the built start yard's machines, in the lean-to and at base 2; rendered frames looked at.
 - **Hub 4 pocket:** kerb wrecks keep clear of sidewalk props; `--target-reach` PASS on 10 hubs; `target_reach` and `city_walk` in tools/check_exit.sh.
 - `tools/check_old_ledger_save.sh` no longer writes into a tracked file.
-- **Open (docs/QA_VERDANCE.md):** V15 the parked rocket has no collider; V12 the art guard's walk-through props and invisible walls; the play-tester's map notes (controls said three times, globe small against a busy world, labels overlapping, WREN's subtitle over the map, the card leading with "0% clean").
+- **Stage 2 (same day):** the play-tester's map notes done (one hint line, bigger globe with the world dimmed, no overlapping base names, WREN's line waits, the card leads with this base; boards docs/qa/v15qa_map_look.jpg, v15qa_map_lean_to.jpg); the parked rocket is solid (`tests/test_ship_solid.gd`, V15); `--walk-map` fails on any hidden-but-solid collider near a pad (the Locker's wall; the stations branch's fix of it is the one kept). From game/first-play: base names kept back on the globe, the chest's whole number.
+- **Open (docs/QA_VERDANCE.md V12):** three of the art guard's walk-through props are not settled (the pod's door edge, the bench's upper shelf, one street prop); the guard's lamp-post "invisible walls" are MultiMesh posts it cannot see.
 
 ## Hand-off, 26 Nov 2026 (the owner's usage ran out; all helpers stopped)
 
