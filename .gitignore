@@ -20,3 +20,6 @@ godot-dl/
 /screenshots/sound_log*.txt
 /screenshots/autoplay_report_*.json
 /.claude/worktrees/
+
+# Translation draft scratch files (tools/l10n_merge_draft.py input; merged into locale/*.po)
+.l10n_work/
