@@ -369,10 +369,10 @@ static func _first_seed_check(tree: SceneTree, s: Node, so: SliceOrbit, check: C
 	var placed_ok: bool = sh != null and sh._placed.size() == sh.docs.size() and sh.docs.size() > 0
 	if placed_ok:
 		for hid: int in sh._placed:
-			var site: int = int(sh.site_of.get(hid, 0))
-			if not regions.has(site):
-				regions[site] = g.grid.cells_around(int(g.sites[site]["cell"]), SiteManager.REGION_RINGS)
-			placed_ok = placed_ok and (regions[site] as PackedInt32Array).has(hid)
+			var sid: int = int(sh.site_of.get(hid, 0))
+			if not regions.has(sid):
+				regions[sid] = g.grid.cells_around(int(g.sites[sid]["cell"]), SiteManager.REGION_RINGS)
+			placed_ok = placed_ok and (regions[sid] as PackedInt32Array).has(hid)
 	check.call("orbit_shards_placed", true, placed_ok)
 	if sh and placed_ok:
 		var first: int = -1
