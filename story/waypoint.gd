@@ -413,7 +413,13 @@ func _update_trail(lumi: Patch, to: Vector3) -> void:
 	var d: Vector3 = to - from
 	d -= up0 * d.dot(up0)  # [v1guide] along the ground (the flat game: the x/z plane)
 	var dist: float = d.length()
-	var dir: Vector3 = d / maxf(dist, 0.001)
+	if not trail_has_way(dist):
+		# [guide] Lumi stands on the place (or straight under / over it): there is no way to draw, and
+		# a zero direction made Basis.looking_at fail ("target vector can't be zero", 35 times in a travel walk).
+		for i: int in TRAIL_N:
+			mm.set_instance_color(i, Color(1, 1, 1, 0.0))
+		return
+	var dir: Vector3 = d / dist
 	var flow: float = 0.0 if Settings.reduced_motion else fmod(_t * 1.4, TRAIL_STEP_M)
 	var f: HexField = world.get("field") as HexField
 	var sf: SphereField = f as SphereField
@@ -450,6 +456,12 @@ func _update_trail(lumi: Patch, to: Vector3) -> void:
 			xf = Transform3D(Basis.looking_at(dir, Vector3.UP), Vector3(pt.x, y, pt.z))
 		mm.set_instance_transform(i, xf)
 		mm.set_instance_color(i, Color(1, 1, 1, a * 0.95 * _trail_alpha))
+
+
+## [guide] False when the trail's start and end are the same spot along the ground: no chevron can
+## show under TRAIL_START_M + 1 m anyway.
+static func trail_has_way(ground_dist_m: float) -> bool:
+	return ground_dist_m >= TRAIL_START_M
 
 
 ## A flat solid chevron pointing along -Z (Basis.looking_at's forward), 1.1 m wide.

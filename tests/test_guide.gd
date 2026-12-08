@@ -193,3 +193,16 @@ func test_a_flickering_ask_never_pins_the_beam_on_an_old_place() -> void:
 	w.set_target(Vector3(-30, 0, 0))
 	assert_true(w._settle(0.25))
 	assert_eq(w._shown, Vector3(-30, 0, 0), "and comes up at the place asked now")
+
+
+func test_no_trail_is_drawn_onto_the_spot_lumi_stands_on() -> void:
+	# "target vector can't be zero" in _update_trail: the trail's start and end at the same point
+	assert_false(Waypoint.trail_has_way(0.0))
+	assert_false(Waypoint.trail_has_way(0.0005))
+	assert_true(Waypoint.trail_has_way(Waypoint.TRAIL_START_M + 1.0))
+	var w: Waypoint = _way(true)
+	var lumi := Patch.new()
+	add_child_autofree(lumi)
+	lumi.global_position = Vector3(5, 0, 5)
+	w._update_trail(lumi, Vector3(5, 0, 5))
+	pass_test("the call returns before any direction is made (the headless renderer keeps no instance colours to read back)")
