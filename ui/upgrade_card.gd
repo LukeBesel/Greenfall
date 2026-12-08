@@ -83,8 +83,11 @@ func _ready() -> void:
 	btns.add_theme_constant_override("separation", 8)
 	vb.add_child(btns)
 	_btn1 = _make_btn(tr("Buy"), 1, btns)
+	_btn1.clip_text = true  # [machines2] "Need 1.2K more cubes." stays inside the card
+	_btn1.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_btn10 = _make_btn("x10", 10, btns)
 	_btnmax = _make_btn(tr("Max"), 0, btns)
+	MachineKit.quiet(_btnmax)  # [machines2] one amber verb per card: Buy; Max is the quiet second
 	_btn10.visible = false  # [ui2] Buy and Max are enough
 	_breakdown = UITheme.label("", 13, UITheme.MUTED)
 	_breakdown.autowrap_mode = TextServer.AUTOWRAP_WORD
@@ -210,6 +213,8 @@ func refresh() -> void:
 	_cost.add_theme_color_override("font_color", MachineKit.AMBER if _affordable else (MachineKit.OLIVE if maxed else MachineKit.MUTED))  # [machines] amber = you can pay, muted = not yet
 	var can10: int = Economy.max_affordable(upgrade_id)
 	_btn1.disabled = not _affordable
+	var why: String = ListDetail.need_text({"cubes": cost.to_float()}) if unlocked and not maxed and not _affordable else ""
+	_btn1.text = why if why != "" else tr("Buy")  # [machines2] the button says what is missing
 	_btn10.disabled = not unlocked or maxed or can10 < 2
 	_btn10.text = "x%d" % mini(10, maxi(can10, 2)) if can10 >= 2 else "x10"
 	_btnmax.disabled = not unlocked or maxed or can10 < 1

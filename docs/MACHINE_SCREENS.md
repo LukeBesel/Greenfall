@@ -47,4 +47,7 @@ unit or icon; nothing scrolls at 1280x720 that does not have to.
 
 `--machine-shots=/abs/dir [--machine-shots-list=workbench,botbay,locker,...]` on a rendered orbit
 run saves every machine screen as PNG (`tools/machine_shots.gd`, about 3 minutes); 
-`python3 tools/contact_sheet.py DIR SHEET.jpg` tiles them.
+`python3 tools/contact_sheet.py DIR SHEET.jpg` tiles them. Named only: `codex`, `system`, `survey`,
+`ark`, and the older workbench tab bodies no machine opens in play now (`panel_build`,
+`panel_upgrades`, `panel_hub`: BuildPanel, UpgradesPanel with GlimBench, HubPanel) and the outpost
+step card (`hub_card`, planet/sites/hub_purpose.gd).
