@@ -21,7 +21,7 @@ const MAX_ASPECT: float = 16.0 / 9.0
 
 ## [hudpro] A tighter, lighter halo than before (7 px at 0.78 read as a dark smudge behind words);
 ## the corner scrims and the cards' glass carry the rest of the contrast.
-const HALO := Color(0, 0, 0, 0.66)
+const HALO := Color(0, 0, 0, 0.78)  # [hud] 0.78 keeps colour-blind text at 4.5:1 over bright sky (tests/test_colorblind.gd); 5 px keeps it from smudging
 const HALO_PX: int = 5
 
 static var _theme: Theme

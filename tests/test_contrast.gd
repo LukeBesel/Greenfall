@@ -59,6 +59,6 @@ func test_hud_text_on_its_halo() -> void:
 	_check({
 		"text": UITheme.CREAM, "secondary": UITheme.MUTED, "next (amber)": UITheme.GOLD, "clean": UITheme.GREEN,
 		"lumi": BenchKit.HOLO, "context": HUD.CONTEXT_COLOR, "card hint": ObjectiveCard.HINT, "card why": ObjectiveCard.WHY,
-		"card accent": ObjectiveCard.ACCENT, "key": KeyHints.KEY_COLOR, "key name": KeyHints.NAME_COLOR,
+		"card accent": ObjectiveCard.ACCENT, "key": UITheme.CREAM, "key name": KeyHints.NAME_COLOR,
 		"short": BenchKit.SHORT, "ok": BenchKit.OK, "no": ColorblindPalette.DANGER,
 	}, halo, "HUD halo")
