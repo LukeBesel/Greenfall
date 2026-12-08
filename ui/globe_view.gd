@@ -194,7 +194,7 @@ func _ready() -> void:
 	left.add_theme_constant_override("separation", 12)
 	left.position = Vector2(28, 28)
 	_root.add_child(left)
-	var c1: Array = _holo_card(tr("Survey"), 300, tr("Verdance  ·  seed-keeper's survey"))
+	var c1: Array = _holo_card(tr("Map"), 300, tr("Verdance"))
 	left.add_child(c1[0])
 	var b1: VBoxContainer = c1[1]
 	_card_title = b1.get_child(0).get_child(1).get_child(0) as Label
@@ -232,7 +232,7 @@ func _ready() -> void:
 	for k: Array in [["junk", _legend_col(PlanetData.State.JUNK), tr("Not cleaned yet")], ["clean", _legend_col(PlanetData.State.CLEAN), tr("Cleaned")],
 			["planted", _legend_col(PlanetData.State.PLANTED), tr("Planted")], ["growing", _legend_col(PlanetData.State.GROWING), tr("Growing")],
 			["restored", _legend_col(PlanetData.State.RESTORED), tr("Restored")], ["cities", CREAM, tr("Cities")],
-			["hubs", MapGlyphs.LEAF, tr("Hubs")]]:
+			["hubs", MapGlyphs.LEAF, tr("Bases")]]:
 		var r: HBoxContainer = UITheme.stat_row(k[1], k[2])
 		r.name = k[0]
 		_rows.add_child(r)

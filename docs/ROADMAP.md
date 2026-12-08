@@ -9,6 +9,16 @@ Rules and the track list with file ownership: `docs/HELPERS.md`. The integrator 
 its `studio/HANDOFF.md`) is merged onto main as `wt/art-main` (conflicts: the hop's `_sq` spring vs the art body spring, now `_bob`
 in player/patch_model.gd; junk meshes on the main thread when headless; the offline dev hook dropped) and is in test.
 
+### Track G10 words (branch `game/words`)
+
+Stage 1 (8 Dec): the first hour's text read in play order and rewritten outside goal data: one name per thing (trash, base, rocket,
+signal tower, workbench, robot, map; Baler upgrades Bale Pressure / Auto Bale; Scoop Reach), WREN's live lines in one voice, upgrade,
+robot, yard-build, bin and Glim text cut to plain short lines; six languages refilled for the 124 changed strings. Before/after:
+`docs/qa/words_first_hour.md`; the applied table `docs/qa/words/stage1.txt`; the tool `tools/reword.py`; voice and glossary rules in
+`docs/LOCALIZATION.md` ("Words: voice and glossary"). Goal-data rewrites (objectives, reasons, achievements) were sent to G1.
+Next: delete WREN's muted pools (about 60 unseen lines), the curiosities' lines, outposts and far-base lines, Codex, research and
+song text, robot status words (two sets), Lv / level / tier / Mk, and the older translations that still use the second word.
+
 ## Hand-off, 26 Nov 2026 (the owner's usage ran out; all helpers stopped)
 
 Main line `claude/kind-wright-rhxixd` (PR #1) at a15039c, CI green, published as the rolling `latest` release on 26 Nov

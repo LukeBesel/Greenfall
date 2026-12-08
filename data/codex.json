@@ -1,7 +1,7 @@
 {
   "_doc": "Codex entries. Each category's keys match ids in junk.json / plants.json / robots.json / shards.json / junk.json landmarks. Entries unlock when found: junk = first scooped, plants = first planted, robots = first built, shards = read, landmarks = Lumi rolls near one. kg_per_unit converts compartment units of junk to kilograms for the Stats tab.",
   "categories": [
-    {"id": "junk", "name": "Junk", "icon": "junk"},
+    {"id": "junk", "name": "Trash", "icon": "junk"},
     {"id": "plants", "name": "Plants", "icon": "flower"},
     {"id": "robots", "name": "Robots", "icon": "bot"},
     {"id": "shards", "name": "Memory Shards", "icon": "book"},
@@ -96,7 +96,7 @@
     "cat": {"name": "Stray Cat", "hint": "Where: On clean city streets.", "desc": "Old Town's cats never left. They know every warm engine block and sunny step, and they decided long ago that robots are furniture. Stop for a while and one may come over. Pet the same cat often enough and she'll move in at your base."},
     "pigeon": {"name": "Pigeon", "hint": "Where: Clean pavement in the city.", "desc": "Pigeons will live anywhere people once dropped crumbs. They peck between the cracks, bob their heads as they walk and burst into the air all at once if you fly through them."},
     "sparrow": {"name": "Sparrow", "hint": "Where: Clean ground, city or wild.", "desc": "Small, brown and bossy. Sparrows were the first birds to come back to swept streets, chirping from kerb to kerb."},
-    "rat": {"name": "Rat", "hint": "Where: Wherever the junk is still piled up.", "desc": "Rats live in the gaps between the piles. They are not villains, just tenants: clean a hex and they pack up and move to the next heap."},
+    "rat": {"name": "Rat", "hint": "Where: Wherever trash is still piled up.", "desc": "Rats live in the gaps between the piles. They are not villains, just tenants: clean a hex and they pack up and move to the next heap."},
     "rabbit": {"name": "Rabbit", "hint": "Where: Growing hexes.", "desc": "Rabbits arrive as soon as there is something green to nibble. They hop, freeze, nibble, and zig-zag away if Lumi rushes them."},
     "deer": {"name": "Roe Deer", "hint": "Where: The edges of Sustained ground.", "desc": "Shy grazers that keep to the edge of the green, where they can see what's coming. Approach slowly; rush them and they bound away in long, graceful leaps."},
     "fox": {"name": "Red Fox", "hint": "Where: Sustained and Thriving hexes.", "desc": "A fox trots along the hedges, nose down, tail out. It watches Lumi with polite interest and keeps its distance."},

@@ -1,12 +1,12 @@
 {
   "_doc": "WREN's lines by trigger. WREN is the ark Cradle's AI, whispering to Lumi over a failing relay. Each trigger has lines per signal stage (the relay clears as the planet is restored): 0 = fragmented (rendered with glitches), 1 = recovering, 2 = clear. A line is never repeated until the pool for that trigger and stage is used up. {name} = Lumi's name, {robot} = a robot name.",
   "wake": [
-    ["...Lumi? ...It's WREN. Your tower's carrying me. Barely. Keep it standing.", "...there you are. The signal's thin, but it's ours. Hello again, Lumi."]
+    ["Lumi. There you are.", "Lumi. I hear you. Thin, but I hear you."]
   ],
   "signal_up": [
-    ["Better. Less static. Keep building."],
-    ["Much better. I can hear the wind on your end now. And I can tell you more."],
-    ["Clear as the garden deck. Now I can tell you everything I couldn't."]
+    ["Better. I lose fewer of your words now."],
+    ["Much better. I can hear the wind where you are."],
+    ["Clear now. As if you were still up here in the dome."]
   ],
   "hex_clean": [
     ["...that patch of ground. It's... brown. Brown is better than gray.", "Signal stronger. Did you do that?", "...clean... the relay likes that word. So do I.", "Another one. My static has a shape now."],
@@ -24,9 +24,9 @@
     ["Perfect bale. The scale actually purred.", "I would frame that one if I had walls."]
   ],
   "robot_built": [
-    ["...another... voice? No. It doesn't talk. It just hums.", "...you made a friend. It's very small."],
-    ["{robot} is online. It looked at you for a full second before it got to work. I saw that.", "A new robot. The old fleet used to hum like that, before the quiet."],
-    ["{robot} reports for duty. Its first log entry is just the word 'can'. Fair.", "You're building a crew. The Settlers had a word for that. 'Department.' I don't miss it."]
+    ["One of the old cleaners, working again. I had stopped hoping to see that.", "A robot at work down there. The first in three hundred years."],
+    ["{robot} is working. The first new robot on Verdance in three hundred years.", "A new robot. The old ones sounded just like that."],
+    ["{robot} is at work. The Settlers would know that sound.", "You are building a crew, Lumi. You won't be alone down there much longer."]
   ],
   "part_rare": [
     ["...that... glows. That's old. Older than me?", "...Settler-made... I know that mark."],
@@ -44,19 +44,19 @@
     ["Standing still is allowed. I checked the rules. There aren't any."]
   ],
   "globe": [
-    ["...that's... us? It's mostly... orange."],
-    ["That's the whole planet. The blue is water. The orange is everything else that needs you.", "Look at it spin. It doesn't know it's being looked at."],
-    ["Every lit hex on that map is yours. I counted. Twice."]
+    ["That is Verdance. All of it."],
+    ["The whole planet. Blue is water. The rest is waiting for you.", "I have looked at this map every day for three hundred years. Today a part of it changed."],
+    ["Every lit hex on that map is one you cleaned."]
   ],
   "first_robot_hint": [
     [],
-    ["With enough parts, the Bot Bay can put a helper together. One button.", "Electronics junk sometimes hides parts. So does the ground, if you listen for it."],
+    ["Robots are built from parts. Old electronics hold some. The ground holds more.", "Parts hide in old electronics, and under the ground. Your detector beeps when one is near."],
     []
   ],
   "night": [
-    ["...dark... the dark used to frighten the fleet. Not you, though."],
-    ["Night shift. I can see more stars than yesterday. You did that.", "The sky's clearer at night now. I can almost see home."],
-    ["Moonlight on clean ground. I'm saving this one."]
+    ["Night on your side. I'm still here."],
+    ["Night down there. Less haze than before. I can see your lamp.", "The sky is clearer tonight. I can see your town from here."],
+    ["Clean ground under the stars. I waited a long time to see that."]
   ],
   "egg_found": [
     ["...that... I remember things like that.", "...a little thing... left behind..."],
@@ -327,7 +327,7 @@
   "egg_heirloom_tin": [["...soil... from home..."], ["A bit of the first garden, already spilled on new ground. That's how it starts."], ["Verdance soil on another world. The Settlers would have liked that."]],
   "cradle_mode": [["...the vault... other worlds..."], ["The Cradle's seed vault has a lot more in it than one planet's worth. There are other worlds out here, Lumi. Ruined ones. Waiting."], ["Heirlooms, a whole map of worlds. Verdance stays green; we just take what we learned somewhere new."]],
   "new_world": [["...new ground... new junk..."], ["New world, new sky. Same job. You're better at it than you were the first time."], ["Look at that. Ruined, dusty, nobody's planted anything in centuries. You know what to do."]],
-  "garden_place": [["...pretty..."], ["You're decorating. I approve. The cats are going to approve more."], ["A bench, a lamp, a fountain. It's starting to look like somewhere people would want to come back to."]],
+  "garden_place": [["...pretty..."], ["A place to sit. The Settlers would like that."], ["A bench, a lamp, a fountain. It's starting to look like somewhere people would want to come back to."]],
   "home_arrive": [["...new sky... two suns..."], ["New planet, same two suns. The miners have been here too. You can smell the rust."], ["Another world left for dead. It doesn't know about you yet. It's about to."]],
   "home_half": [["...signal... old one..."], ["Picked up something old on the band. An old message. Want to read it?"], ["Half-way here. Every time this place gets greener, its ghosts start talking. I've got another one for you."]],
   "home_restored": [["...green... all of it..."], ["That's the whole planet breathing again. The Cradle will have seen that from orbit."], ["Another world alive. I logged it for the Cradle: 'Planet restored. Robot insufferably pleased with itself.' Accurate?"]],

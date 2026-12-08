@@ -12,7 +12,7 @@ extends RefCounted
 ##                ListDetail row format with cat "fabricator". An empty result keeps it hidden.
 
 # l10n:begin
-const CATS: Array = [["build", "Build"], ["tiers", "Tiers"], ["fleet", "Fleet"], ["fabricator", "Fabricator"]]
+const CATS: Array = [["build", "Build"], ["tiers", "Tiers"], ["fleet", "Robots"], ["fabricator", "Fabricator"]]
 # l10n:end
 const ROLE_ICON: Dictionary = {"clean": "scoop", "haul": "cube", "plant": "plant", "water": "water", "skim": "water", "any": "star"}
 

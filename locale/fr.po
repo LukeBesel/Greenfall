@@ -68,9 +68,9 @@ msgstr "Gauche"
 msgid "Move right"
 msgstr "Droite"
 
-#: autoload/Settings.gd:17
-msgid "Scoop junk"
-msgstr "Ramasser"
+#: autoload/Settings.gd:17 data/goals.json:goals[scoop_15].short
+msgid "Pick up trash"
+msgstr "Ramasse des déchets"
 
 #: autoload/Settings.gd:17
 msgid "Make a bale"
@@ -104,9 +104,9 @@ msgstr "Améliorations"
 msgid "Command view"
 msgstr "Vue commande"
 
-#: autoload/Settings.gd:19
-msgid "Globe map"
-msgstr "Globe"
+#: autoload/Settings.gd:19 ui/globe_view.gd:197
+msgid "Map"
+msgstr "Carte"
 
 #: autoload/Settings.gd:20
 msgid "Lens view"
@@ -265,24 +265,24 @@ msgid "hold %s"
 msgstr "maintenir %s"
 
 #: autoload/Story.gd:27
-msgid "Hex clean! Green can grow here now."
-msgstr "Hexagone propre ! Le vert peut pousser ici maintenant."
+msgid "Hex clean. Green can grow here now."
+msgstr "Hexagone propre. Le vert peut pousser ici maintenant."
 
 #: automation/hub.gd:86
 msgid "Locked. Upgrade your base to level %d to build the launch pad."
 msgstr "Verrouillé. Passe ta base au niveau %d pour construire le pas de tir."
 
 #: automation/hub.gd:87
-msgid "No shuttle yet. Build it at the workbench when WREN finds a place to fly to."
-msgstr "Pas encore de navette. Construis-la à l'établi quand WREN aura trouvé où aller."
+msgid "No rocket yet. You can build one when WREN finds a place to fly to."
+msgstr "Pas encore de fusée. Tu pourras en construire une quand WREN trouvera où aller."
 
 #: automation/hub.gd:170
 msgid "Base upgraded: %s."
 msgstr "Base améliorée : %s."
 
 #: automation/hub.gd:201
-msgid "Air Scrubber online. The fans spin up with a long, dusty sigh."
-msgstr "Épurateur d'air en marche. Les ventilateurs démarrent avec un long soupir poussiéreux."
+msgid "Air Scrubber built. The sky clears faster now."
+msgstr "Épurateur d'air construit. Le ciel se dégage plus vite maintenant."
 
 #: automation/outpost.gd:504
 msgid "SCALE"
@@ -313,8 +313,8 @@ msgid "Already repaired."
 msgstr "Déjà réparé."
 
 #: automation/outposts.gd:375
-msgid "Clear the junk around it first (%d%% of %d%%)."
-msgstr "Dégage d'abord la ferraille autour (%d%% sur %d%%)."
+msgid "Clear the trash around it first (%d%% of %d%%)."
+msgstr "Dégage d'abord les déchets autour (%d%% sur %d%%)."
 
 #: automation/outposts.gd:377 automation/outposts.gd:392 automation/stations.gd:131
 #: systems/camp/hub_builds.gd:73 ui/refuse.gd:12
@@ -531,24 +531,24 @@ msgid "New sighting: %s. It's in the Codex now."
 msgstr "Nouvelle observation : %s. Elle est maintenant dans le Codex."
 
 #: fauna/fauna.gd:2305
-msgid "Snap! A %s for your Collection."
-msgstr "Clic ! Une photo (%s) pour ta Collection."
+msgid "Photo taken: %s. It's in your Collection."
+msgstr "Photo prise : %s. Elle est dans ta Collection."
 
 #: planet/cd_finds.gd:354
-msgid "A scratched CD turned up in the rubble."
-msgstr "Un CD rayé est apparu dans les gravats."
+msgid "A scratched CD lay under the trash."
+msgstr "Un CD rayé était sous les déchets."
 
 #: planet/cd_finds.gd:354
-msgid "Something shiny turned up in the cleared rubble. An old CD!"
-msgstr "Quelque chose brille dans les gravats déblayés. Un vieux CD !"
+msgid "An old CD lay under the trash."
+msgstr "Un vieux CD était sous les déchets."
 
 #: planet/cd_finds.gd:417
 msgid "Your CD case is full."
 msgstr "Ta boîte à CD est pleine."
 
 #: planet/far_junk.gd:198
-msgid "Past the survey line the junk runs too deep to start on. One district at a time: clean this one, then the rockets take us to the next."
-msgstr "Au-delà de la ligne de relevé, la ferraille est trop épaisse pour commencer. Un quartier à la fois : nettoie celui-ci, puis les fusées nous emmèneront au suivant."
+msgid "The trash is too deep out here. Clean around your base first."
+msgstr "Les déchets sont trop épais par ici. Nettoie d'abord autour de ta base."
 
 #: planet/frontiers.gd:112
 msgid "%s Research %s"
@@ -651,8 +651,8 @@ msgid "Press  {open_globe}  to see how much of the planet is clean"
 msgstr "Appuie sur  {open_globe}  pour voir la part propre de la planète"
 
 #: planet/orbit/orbit_crews.gd:221
-msgid "Your robot cleaned a hex! It counts: %d / %d"
-msgstr "Ton robot a nettoyé un hex ! Il compte : %d / %d"
+msgid "Your robot cleaned a hex: %d / %d"
+msgstr "Ton robot a nettoyé un hexagone : %d / %d"
 
 #: planet/sites/far_yard.gd:93 data/workbench.json:tiers[0].name
 msgid "Workbench"
@@ -953,8 +953,8 @@ msgid "BURIED PART  ·  SIGNAL %d%%"
 msgstr "PIÈCE ENTERRÉE  ·  SIGNAL %d%%"
 
 #: player/patch.gd:330
-msgid "Lumi rattles back up into the yard. That was odd."
-msgstr "Lumi remonte dans la cour en cliquetant. C'était bizarre."
+msgid "Lumi is back in the yard."
+msgstr "Lumi est de retour dans la cour."
 
 #: player/patch.gd:398
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
@@ -997,7 +997,7 @@ msgid "Seeds need soil, not road or the pad."
 msgstr "Les graines ont besoin de terre, pas de route ni de plateforme."
 
 #: player/patch.gd:774
-msgid "Your chest is empty. Scoop some trash first."
+msgid "Your chest is empty. Pick up some trash first."
 msgstr "Ton coffre est vide. Ramasse d'abord des déchets."
 
 #: player/patch.gd:814
@@ -1020,13 +1020,9 @@ msgstr "BOOST  %s"
 msgid "  (streak +%d%%)"
 msgstr "  (série +%d%%)"
 
-#: player/patch.gd:880
-msgid "Salvaged: %s"
-msgstr "Récupéré : %s"
-
-#: player/patch.gd:911
-msgid "Recovered: %s"
-msgstr "Retrouvé : %s"
+#: player/patch.gd:880 player/patch.gd:911
+msgid "Found: %s"
+msgstr "Trouvé : %s"
 
 #: player/patch_model.gd:18 data/designs.json:designs[aurora].name data/radio.json:songs[rime_aurora].name
 msgid "Aurora"
@@ -1163,8 +1159,8 @@ msgid "Not enough cubes"
 msgstr "Pas assez de cubes"
 
 #: robots/fleet.gd:191
-msgid "%s %s assembled. It looks around, then gets to work.%s"
-msgstr "%s %s assemblé. Il regarde autour de lui, puis se met au travail.%s"
+msgid "%s %s is built. It starts cleaning.%s"
+msgstr "%s %s est construit. Il commence à nettoyer.%s"
 
 #: robots/fleet.gd:191
 msgid " Seems %s."
@@ -1435,8 +1431,8 @@ msgid "OTHER BASES"
 msgstr "AUTRES BASES"
 
 #: robots/sphere/command_overlay.gd:207
-msgid "Good! Your robots will work here first."
-msgstr "Bien ! Tes robots travailleront ici en premier."
+msgid "Your robots will work here first."
+msgstr "Tes robots travailleront ici en premier."
 
 #: robots/sphere/command_overlay.gd:208
 msgid "Hold A: paint   Hold X: erase   %s: back"
@@ -1467,8 +1463,8 @@ msgid "Watering the plants."
 msgstr "J'arrose les plantes."
 
 #: robots/sphere/crew_talk.gd:21
-msgid "Skimming junk off the lake."
-msgstr "J'écume les déchets du lac."
+msgid "Taking trash off the lake."
+msgstr "Je retire les déchets du lac."
 
 #: robots/sphere/crew_talk.gd:23
 msgid "No dirty ground left around this base."
@@ -1499,7 +1495,7 @@ msgid "No water nearby to fill my tank."
 msgstr "Pas d'eau à proximité pour remplir mon réservoir."
 
 #: robots/sphere/crew_talk.gd:30
-msgid "No junk on the lakes here."
+msgid "No trash on the lakes here."
 msgstr "Pas de déchets sur les lacs ici."
 
 #: robots/sphere/crew_talk.gd:31
@@ -1511,8 +1507,8 @@ msgid "Bales are piling up. One more Haul Bug would help."
 msgstr "Les balles s'entassent. Un Haul Bug de plus aiderait."
 
 #: robots/sphere/crew_talk.gd:87
-msgid "Hello! Looking around."
-msgstr "Bonjour ! Je regarde autour de moi."
+msgid "Just built. Looking around."
+msgstr "Tout juste construit. Je regarde autour de moi."
 
 #: robots/sphere/crew_talk.gd:91
 msgid "On my way to work."
@@ -1527,7 +1523,7 @@ msgid "Carrying bales home."
 msgstr "Je rapporte des balles."
 
 #: robots/sphere/crew_talk.gd:101
-msgid "Tipping junk into the baler."
+msgid "Tipping trash into the baler."
 msgstr "Je verse les déchets dans la presse à balles."
 
 #: robots/sphere/crew_talk.gd:103
@@ -1578,8 +1574,8 @@ msgstr[0] "Pendant ton absence, tes robots ici ont nettoyé %d hexagone et gagn�
 msgstr[1] "Pendant ton absence, tes robots ici ont nettoyé %d hexagones et gagné %s cubes."
 
 #: robots/sphere/sphere_fleet.gd:57
-msgid "%s %s assembled. It looks around, then gets to work."
-msgstr "%s %s assemblé. Il regarde autour de lui, puis se met au travail."
+msgid "%s %s is built. It starts cleaning."
+msgstr "%s %s est construit. Il commence à nettoyer."
 
 #: scenes/slice.gd:133 ui/rockets_panel.gd:60
 msgid "Walk to the rocket on the launch pad and press [%s] to choose where to fly."
@@ -1893,8 +1889,8 @@ msgstr ""
 "DANS 5 MINUTES"
 
 #: story/eggs.gd:445
-msgid "Something metal surfaced in the cleared ground."
-msgstr "Quelque chose de métallique a émergé du sol dégagé."
+msgid "Something metal lay under the trash."
+msgstr "Quelque chose en métal était sous les déchets."
 
 #: story/eggs.gd:660 story/eggs.gd:722
 msgid "Gnome %d / %d"
@@ -2106,28 +2102,28 @@ msgid "Goal complete  ·  %s"
 msgstr "Objectif atteint  ·  %s"
 
 #: story/objectives.gd:1050
-msgid "Baler in! Fill your chest, then press [%s] for a bale."
-msgstr "Presse installée ! Remplis ton coffre, puis appuie sur [%s] pour une balle."
+msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
+msgstr "Presse à balles installée. Remplis ton coffre, puis appuie sur [%s] pour faire une balle."
 
 #: story/objectives.gd:1072 story/objectives.gd:1308 tools/walk_opening.gd:1040
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "Ton coffre est plein. Appuie sur [%s] pour faire un ballot."
 
 #: story/objectives.gd:1088
-msgid "Your detector's found a robot part buried nearby. Follow the BURIED PART reading; it beeps once you're right on top of it."
-msgstr "Ton détecteur a trouvé une pièce de robot enterrée tout près. Suis l'indication PIÈCE ENTERRÉE ; il bipe quand tu es juste au-dessus."
+msgid "A robot part is buried nearby. Follow the BURIED PART reading. It beeps when you stand on it."
+msgstr "Une pièce de robot est enterrée près d'ici. Suis l'indication PIÈCE ENTERRÉE. Ça bipe quand tu es dessus."
 
 #: story/objectives.gd:1090
-msgid "A part is buried nearby! Walk toward it until it beeps, then dig it up."
-msgstr "Une pièce est enterrée près d'ici ! Avance vers elle jusqu'au bip, puis déterre-la."
+msgid "A robot part is buried nearby. Walk toward it. When it beeps, dig."
+msgstr "Une pièce de robot est enterrée près d'ici. Avance vers elle. Quand ça bipe, creuse."
 
 #: story/objectives.gd:1309
 msgid "Your chest is full. Bring it to the bin."
 msgstr "Ton coffre est plein. Apporte-le à la poubelle."
 
 #: story/objectives.gd:1326 story/objectives.gd:1350
-msgid "Too heavy. Upgrade Lift at the bench."
-msgstr "Trop lourd. Améliore la Force de levage à l'établi."
+msgid "Too heavy. Buy Lift Strength at the workbench."
+msgstr "Trop lourd. Achète la Force de levage à l'établi."
 
 #: story/objectives.gd:1337
 msgid "Your chest is full. Follow the beam to this base's bin."
@@ -2166,8 +2162,8 @@ msgid "Wake base %d of %d"
 msgstr "Réveille la base %d sur %d"
 
 #: story/shards.gd:106
-msgid "Something surfaced in the cleared ground. A memory shard."
-msgstr "Quelque chose a émergé du sol dégagé. Un éclat de mémoire."
+msgid "A memory shard lay under the trash."
+msgstr "Un éclat de mémoire était sous les déchets."
 
 #: story/signal_tower.gd:110
 msgid "%s   rebuild the signal tower  ·  %s"
@@ -2182,12 +2178,12 @@ msgid "The tower needs %s."
 msgstr "La tour a besoin de %s."
 
 #: story/signal_tower.gd:135
-msgid "Relay signal %d%%. WREN can reach you."
-msgstr "Signal du relais %d%%. WREN peut te joindre."
+msgid "Signal %d%%. WREN can reach you."
+msgstr "Signal %d%%. WREN peut te joindre."
 
 #: story/signal_tower.gd:135
-msgid "Relay signal %d%%. WREN comes through clearer."
-msgstr "Signal du relais %d%%. WREN passe plus clairement."
+msgid "Signal %d%%. WREN is clearer now."
+msgstr "Signal %d%%. WREN est plus claire maintenant."
 
 #: story/story_pause.gd:30
 msgid "Paused"
@@ -2214,7 +2210,7 @@ msgid "Space  pause   ·   Esc  skip"
 msgstr "Espace  pause   ·   Échap  passer"
 
 #: story/tutorial.gd:10
-msgid "Fix the Settlers' old bench: press  {interact}"
+msgid "Fix the Settlers' old workbench: press  {interact}"
 msgstr "Répare le vieil établi des Colons : appuie sur  {interact}"
 
 #: story/tutorial.gd:11
@@ -2222,8 +2218,8 @@ msgid "Pick up trash: hold  {scoop}"
 msgstr "Ramasse des déchets : maintiens  {scoop}"
 
 #: story/tutorial.gd:12
-msgid "Bring your chest to the trash bin"
-msgstr "Apporte ton coffre à la poubelle"
+msgid "Empty your chest into the trash bin"
+msgstr "Vide ton coffre dans la poubelle"
 
 #: story/tutorial.gd:13 data/goals.json:goals[upgrade_1].text
 msgid "Buy an upgrade at the bench"
@@ -2318,8 +2314,8 @@ msgid "Verdance Bloom: %s. %s"
 msgstr "Floraison de Verdance : %s. %s"
 
 #: systems/codex.gd:40
-msgid "Somewhere under the junk."
-msgstr "Quelque part sous la ferraille."
+msgid "Somewhere under the trash."
+msgstr "Quelque part sous les déchets."
 
 #: systems/codex.gd:63
 msgid "Found on the planet it belongs to."
@@ -2577,8 +2573,8 @@ msgid "+%d seeds"
 msgstr "+%d graines"
 
 #: systems/events.gd:659
-msgid "%d pieces of junk left around the crate"
-msgstr "Encore %d morceaux de ferraille autour de la caisse"
+msgid "%d pieces of trash left around the crate"
+msgstr "Encore %d morceaux de déchets autour de la caisse"
 
 #: systems/events.gd:684
 msgid "Supply crate opened: %s"
@@ -2589,16 +2585,16 @@ msgid "The supply crate's beacon timed out and a drone hauled it back up. Anothe
 msgstr "La balise de la caisse a expiré et un drone l'a remontée. Une autre viendra."
 
 #: systems/events.gd:735
-msgid "%d pieces grabbed at 3x"
-msgstr "%d morceaux attrapés à x3"
+msgid "%d pieces picked up at 3x"
+msgstr "%d morceaux ramassés à x3"
 
 #: systems/events.gd:740
-msgid "The surge faded. You grabbed %d pieces at triple value; they pay out when you bale."
-msgstr "Le rush est fini. Tu as attrapé %d morceaux à valeur triple ; ils paient quand tu presses."
+msgid "The surge faded. You picked up %d pieces at 3x. They pay when you make a bale."
+msgstr "Le rush est fini. Tu as ramassé %d morceaux à x3. Ils paient quand tu fais une balle."
 
 #: systems/events.gd:740
-msgid "The surge faded. Next time!"
-msgstr "Le rush est fini. La prochaine fois !"
+msgid "The surge faded."
+msgstr "Le rush est fini."
 
 #: systems/events.gd:789
 msgid "Every plant is drinking"
@@ -3092,8 +3088,8 @@ msgid "%s spotted something green and lucky: a Lucky Clover!"
 msgstr "%s a repéré quelque chose de vert et chanceux : un trèfle à quatre feuilles !"
 
 #: systems/robot_builder.gd:572
-msgid "%s spotted a Settler Fragment glinting in the junk: +%d parts."
-msgstr "%s a repéré un fragment des Colons qui brillait dans les déchets : +%d pièces."
+msgid "%s found a Settler Fragment in the trash: +%d parts."
+msgstr "%s a trouvé un fragment des Colons dans les déchets : +%d pièces."
 
 #: systems/robot_builder.gd:579
 msgid "%s spotted a %s: %s."
@@ -3130,8 +3126,8 @@ msgid "New CD: %s by %s, from %s"
 msgstr "Nouveau CD : %s par %s, de %s"
 
 #: systems/tunes.gd:585
-msgid "You found a CD: %s! Press %s to play it any time."
-msgstr "Tu as trouvé un CD : %s ! Appuie sur %s pour l'écouter quand tu veux."
+msgid "You found a CD: %s. Press %s to play it any time."
+msgstr "Tu as trouvé un CD : %s. Appuie sur %s pour l'écouter quand tu veux."
 
 #: systems/tunes.gd:587
 msgid "Glim is your radio."
@@ -3162,8 +3158,8 @@ msgid "Trash bin, level %d of %d"
 msgstr "Poubelle, niveau %d sur %d"
 
 #: systems/camp/hub_builds.gd:145
-msgid "WREN can only reach you through the relay. Each tier makes her clearer."
-msgstr "WREN ne peut te joindre que par le relais. Chaque niveau la rend plus claire."
+msgid "WREN reaches you through the signal tower. Each level makes her clearer."
+msgstr "WREN te joint par la tour radio. Chaque niveau la rend plus claire."
 
 #: systems/camp/hub_builds.gd:149
 msgid "Tier %d of %d"
@@ -3387,32 +3383,32 @@ msgid "Glim"
 msgstr "Glim"
 
 #: systems/glim/glim.gd:14
-msgid "Find the little lantern bot in the junk"
-msgstr "Trouve le petit robot lanterne dans la ferraille"
+msgid "Find the small lantern robot in the trash"
+msgstr "Trouve le petit robot lanterne dans les déchets"
 
 #: systems/glim/glim_director.gd:248
-msgid "Glim! He held on to your pod the whole way down, just to stay with you. Welcome back, little light."
-msgstr "Glim ! Il s'est accroché à ta capsule pendant toute la descente, juste pour rester avec toi. Bon retour, petite lumière."
+msgid "That's Glim. He held on to your pod the whole way down."
+msgstr "C'est Glim. Il s'est accroché à ta capsule pendant toute la descente."
 
 #: systems/glim/glim_director.gd:252
-msgid "Glim blinks awake. He held on to the pod the whole way down, just to stay with Lumi."
-msgstr "Glim cligne des yeux et se réveille. Il s'est accroché à la capsule pendant toute la descente, juste pour rester avec Lumi."
+msgid "Glim is awake. He held on to the pod the whole way down."
+msgstr "Glim est réveillé. Il s'est accroché à la capsule pendant toute la descente."
 
 #: systems/glim/glim_director.gd:268 systems/glim/glim_director.gd:292
-msgid "Tap %s: Glim scans your hex for junk you missed. Hold %s for his upgrades."
-msgstr "Appuie sur %s : Glim scanne ton hexagone à la recherche de ferraille oubliée. Maintiens %s pour ses améliorations."
+msgid "Tap %s: Glim shows the trash you missed. Hold %s: his upgrades."
+msgstr "Appuie sur %s : Glim montre les déchets oubliés. Maintiens %s : ses améliorations."
 
 #: systems/glim/glim_director.gd:288
-msgid "A little lantern bot flickers awake in the junk beside you: Glim! He'll light the way at night."
-msgstr "Un petit robot lanterne s'allume en clignotant dans la ferraille à côté de toi : Glim ! Il t'éclairera la nuit."
+msgid "A small lantern robot wakes in the trash beside you. This is Glim. He lights the way at night."
+msgstr "Un petit robot lanterne se réveille dans les déchets à côté de toi. C'est Glim. Il éclaire le chemin la nuit."
 
 #: systems/glim/glim_director.gd:290
-msgid "Something in the junk blinks back at you: Glim, a little lantern bot! He'll light the way at night."
-msgstr "Quelque chose dans la ferraille te fait un clin d'œil : Glim, un petit robot lanterne ! Il t'éclairera la nuit."
+msgid "Something in the trash blinks at you. This is Glim, a small lantern robot. He lights the way at night."
+msgstr "Quelque chose clignote dans les déchets. C'est Glim, un petit robot lanterne. Il éclaire le chemin la nuit."
 
 #: systems/glim/glim_director.gd:347
-msgid "All clear here!"
-msgstr "Tout est propre ici !"
+msgid "Nothing left here."
+msgstr "Il ne reste rien ici."
 
 #: systems/glim/glim_director.gd:349
 msgid "Only big pieces left"
@@ -3621,9 +3617,10 @@ msgstr "Construire"
 msgid "Tiers"
 msgstr "Niveaux"
 
-#: ui/bench_bots.gd:15
-msgid "Fleet"
-msgstr "Flotte"
+#: ui/bench_bots.gd:15 ui/codex_screen.gd:810 ui/locker_panel.gd:248
+#: ui/upgrades_screen.gd:15 data/codex.json:categories[robots].name
+msgid "Robots"
+msgstr "Robots"
 
 #: ui/bench_bots.gd:15
 msgid "Fabricator"
@@ -3643,7 +3640,7 @@ msgid "Machines"
 msgstr "Machines"
 
 #: ui/bench_lists.gd:11 ui/globe_view.gd:265 ui/locker_panel.gd:250
-#: ui/upgrades_panel.gd:49
+#: ui/upgrades_panel.gd:49 data/camp.json:builds.shuttle.name
 msgid "Rocket"
 msgstr "Fusée"
 
@@ -3685,9 +3682,9 @@ msgstr "Pas encore. Continue à jouer."
 msgid "%s installed. New workbench tab: %s"
 msgstr "%s installé. Nouvel onglet de l'établi : %s"
 
-#: ui/build_panel.gd:26
-msgid "Nothing new to build right now. New buildings unlock as you play."
-msgstr "Rien de nouveau à construire pour l'instant. De nouveaux bâtiments se débloquent en jouant."
+#: ui/build_panel.gd:26 ui/yard_builds_panel.gd:21
+msgid "Nothing new to build yet. More opens as the base grows."
+msgstr "Rien de nouveau à construire pour l'instant. D'autres choses s'ouvrent quand la base grandit."
 
 #: ui/build_panel.gd:106 ui/yard_builds_panel.gd:59
 msgid "Built:  %s"
@@ -4057,8 +4054,8 @@ msgid "Total"
 msgstr "Total"
 
 #: ui/codex_screen.gd:794
-msgid "Junk removed"
-msgstr "Ferraille enlevée"
+msgid "Trash removed"
+msgstr "Déchets enlevés"
 
 #: ui/codex_screen.gd:794
 msgid "by type"
@@ -4111,10 +4108,6 @@ msgstr "Plantes fleuries"
 #: ui/codex_screen.gd:808
 msgid "Air filtered"
 msgstr "Air filtré"
-
-#: ui/codex_screen.gd:810 data/codex.json:categories[robots].name
-msgid "Robots"
-msgstr "Robots"
 
 #: ui/codex_screen.gd:812
 msgid "Bales by robots"
@@ -4598,7 +4591,7 @@ msgid "GLIM"
 msgstr "GLIM"
 
 #: ui/glim_panel.gd:42
-msgid "lantern bot"
+msgid "lantern robot"
 msgstr "robot lanterne"
 
 #: ui/glim_panel.gd:72
@@ -4621,15 +4614,12 @@ msgstr "LOOKS"
 msgid "???  %s"
 msgstr "???  %s"
 
-#: ui/globe_view.gd:197
-msgid "Survey"
-msgstr "Relevé"
+#: ui/globe_view.gd:197 data/homeward.json:planets[verdance].name data/planets.json:verdance.name
+#: data/telescope.json:planets_default[verdance].name
+msgid "Verdance"
+msgstr "Verdance"
 
-#: ui/globe_view.gd:197
-msgid "Verdance  ·  seed-keeper's survey"
-msgstr "Verdance  ·  relevé du gardien des graines"
-
-#: ui/globe_view.gd:223
+#: ui/globe_view.gd:223 data/codex.json:categories[junk].name data/hex_levels.json:levels[0].name
 msgid "Trash"
 msgstr "Déchets"
 
@@ -4658,7 +4648,7 @@ msgid "Cities"
 msgstr "Villes"
 
 #: ui/globe_view.gd:235
-msgid "Hubs"
+msgid "Bases"
 msgstr "Bases"
 
 #: ui/globe_view.gd:250 ui/late_menu.gd:21
@@ -4794,8 +4784,8 @@ msgid "Opens the Locker: style Lumi and your robots"
 msgstr "Ouvre le Casier : personnalise Lumi et tes robots"
 
 #: ui/hub_panel.gd:181
-msgid "A launch pad: rockets to the next district"
-msgstr "Un pas de tir : des fusées vers le quartier suivant"
+msgid "A launch pad for the rocket"
+msgstr "Un pas de tir pour la fusée"
 
 #: ui/hub_panel.gd:192
 msgid "Now: level %d, %s. Bales sell for +%d%%."
@@ -5021,8 +5011,8 @@ msgid "REQUIRES   %s"
 msgstr "REQUIS   %s"
 
 #: ui/list_detail.gd:702
-msgid "You can buy this now!"
-msgstr "Tu peux l'acheter maintenant !"
+msgid "You can buy this now."
+msgstr "Tu peux l'acheter maintenant."
 
 #: ui/list_detail.gd:721
 msgid "Level"
@@ -5053,8 +5043,8 @@ msgid "Pick up trash to earn them."
 msgstr "Ramasse des déchets pour en gagner."
 
 #: ui/list_detail.gd:789
-msgid "Dig up parts and salvage junk to get them."
-msgstr "Déterre des pièces et démonte de la ferraille pour en avoir."
+msgid "Dig them up, or find them in trash."
+msgstr "Déterre-les, ou trouve-les dans les déchets."
 
 #: ui/list_detail.gd:792
 msgid "Need %s. %s"
@@ -5106,12 +5096,8 @@ msgid "Build the Locker in the Build tab, then open it in the yard."
 msgstr "Construis le Casier dans l'onglet Construire, puis ouvre-le dans la cour."
 
 #: ui/locker_panel.gd:207
-msgid "Style Lumi and every robot: colours, eyes, head pieces, toppers, fleet paint. New pieces unlock as you play."
-msgstr "Personnalise Lumi et chaque robot : couleurs, yeux, coiffes, accessoires, peinture de flotte. De nouvelles pièces se débloquent en jouant."
-
-#: ui/locker_panel.gd:248 ui/upgrades_screen.gd:15
-msgid "Bots"
-msgstr "Bots"
+msgid "Style Lumi and every robot: colours, eyes, head pieces, toppers, robot paint. New pieces unlock as you play."
+msgstr "Personnalise Lumi et chaque robot : couleurs, yeux, coiffes, accessoires, peinture des robots. De nouveaux éléments se débloquent en jouant."
 
 #: ui/lumi_builder.gd:111
 msgid "CHARACTER BUILDER"
@@ -5740,8 +5726,8 @@ msgid "Tier"
 msgstr "Niveau"
 
 #: ui/robot_card.gd:130
-msgid "Fleet upgrades"
-msgstr "Améliorations de flotte"
+msgid "Robot upgrades"
+msgstr "Améliorations des robots"
 
 #: ui/robot_card.gd:145
 msgid "Open Research"
@@ -5768,8 +5754,8 @@ msgid "Unlock with research: %s"
 msgstr "Se débloque par la recherche : %s"
 
 #: ui/robot_card.gd:233
-msgid "%d built  ·  full: more spots with hub levels"
-msgstr "%d construits  ·  complet : plus de places avec les niveaux de base"
+msgid "%d built  ·  full: a higher base level gives more spots"
+msgstr "%d construits  ·  complet : un niveau de base plus haut donne plus de places"
 
 #: ui/robot_card.gd:233
 msgid "%d built  ·  %d free"
@@ -5808,7 +5794,7 @@ msgid "{ui_cancel}  close"
 msgstr "{ui_cancel}  fermer"
 
 #: ui/rocket_picker.gd:136
-msgid "No other hubs found yet."
+msgid "No other bases found yet."
 msgstr "Pas encore d'autre base trouvée."
 
 #: ui/rocket_picker.gd:153
@@ -6568,10 +6554,6 @@ msgstr "Monde natal"
 #: ui/world_picker.gd:117
 msgid "%d hexes"
 msgstr "%d hexagones"
-
-#: ui/yard_builds_panel.gd:21
-msgid "Nothing new to build yet. More opens as the base grows."
-msgstr "Rien de nouveau à construire pour l'instant. D'autres choses s'ouvrent quand la base grandit."
 
 #: ui/yard_builds_panel.gd:128
 msgid "Free"
@@ -7458,16 +7440,16 @@ msgid "Lean-to"
 msgstr "Appentis"
 
 #: data/camp.json:builds.shack.desc
-msgid "Salvaged pipe and corrugated iron over the workbench, with a work lamp. Shelter for the crew."
-msgstr "Tuyaux de récup et tôle ondulée au-dessus de l'établi, avec une lampe de travail. Un abri pour l'équipe."
+msgid "Pipe and sheet iron over the workbench, with a work lamp."
+msgstr "Des tuyaux et de la tôle au-dessus de l'établi, avec une lampe de travail."
 
 #: data/camp.json:builds.generator.name
 msgid "Generator"
 msgstr "Groupe électrogène"
 
 #: data/camp.json:builds.generator.desc
-msgid "A patched portable generator by the lean-to. It hums; the yard feels lived in."
-msgstr "Un groupe électrogène rafistolé près de l'appentis. Il ronronne ; la cour semble habitée."
+msgid "A patched generator by the lean-to. Power for the yard."
+msgstr "Un groupe électrogène rafistolé près de l'appentis. Du courant pour la cour."
 
 #: data/camp.json:builds.lamps.name
 msgid "Yard Lamps"
@@ -7486,8 +7468,8 @@ msgid "Presses plant scraps into compost and seeds. Worth building once somethin
 msgstr "Presse les déchets végétaux en compost et en graines. Utile dès que quelque chose pousse."
 
 #: data/camp.json:builds.radio.desc
-msgid "A chunky old CD player on a crate by the fence. Plays the discs you find."
-msgstr "Un vieux lecteur CD massif sur une caisse près de la clôture. Il joue les disques que tu trouves."
+msgid "An old CD player on a crate by the fence. It plays the discs you find."
+msgstr "Un vieux lecteur CD sur une caisse près de la clôture. Il joue les disques que tu trouves."
 
 #: data/camp.json:builds.locker.desc
 msgid "A tall steel locker by the bench. Open it to change Lumi's look, Glim's and your robots'."
@@ -7502,36 +7484,28 @@ msgid "A walled lawn with flower beds where retired robots tend the garden and l
 msgstr "Une pelouse entourée de murets et de massifs de fleurs, où les robots retraités jardinent et donnent un coup de main à ton équipe."
 
 #: data/camp.json:builds.bot_bay.desc
-msgid "A robot workshop of its own in the yard. Walk up to it to build robots."
-msgstr "Un atelier à robots à part dans la cour. Approche-toi pour construire des robots."
-
-#: data/camp.json:builds.shuttle.name
-msgid "Shuttle"
-msgstr "Navette"
+msgid "A robot workshop in the yard. Walk up to it to build robots."
+msgstr "Un atelier à robots dans la cour. Approche-toi pour construire des robots."
 
 #: data/camp.json:builds.shuttle.desc
-msgid "A small one-seat shuttle, built on the pad. It flies Lumi to the other old bases."
-msgstr "Une petite navette à une place, construite sur l'aire. Elle emmène Lumi vers les autres vieilles bases."
+msgid "A small one-seat rocket, built on the pad. It flies Lumi to the other old bases."
+msgstr "Une petite fusée à une place, construite sur le pas de tir. Elle emmène Lumi vers les autres vieilles bases."
 
 #: data/camp.json:builds.glim.name data/objectives.json:objectives[glim].text
 msgid "Repair Glim"
 msgstr "Réparer Glim"
 
 #: data/camp.json:builds.glim.desc
-msgid "The little lantern bot who held on to your pod all the way down. Patch him up and he'll follow you and light the way."
-msgstr "Le petit robot-lanterne qui s'est accroché à ta capsule pendant toute la descente. Répare-le, et il te suivra en éclairant le chemin."
+msgid "The small lantern robot that held on to your pod. Repaired, he follows you and lights the way."
+msgstr "Le petit robot lanterne qui s'est accroché à ta capsule. Une fois réparé, il te suit et éclaire le chemin."
 
 #: data/camp.json:builds.camera_bot.name
 msgid "Blink"
 msgstr "Blink"
 
 #: data/camp.json:builds.camera_bot.desc
-msgid "A little floating camera bot with a big lens for a face. Builds once; then he follows Lumi from base to base and photo mode opens."
-msgstr "Un petit robot caméra flottant avec un gros objectif en guise de visage. Construit une fois, il suit Lumi de base en base et le mode photo s'ouvre."
-
-#: data/codex.json:categories[junk].name data/hex_levels.json:levels[0].name
-msgid "Junk"
-msgstr "Ferraille"
+msgid "A small floating camera robot. Once built, he follows Lumi and opens photo mode."
+msgstr "Un petit robot caméra flottant. Une fois construit, il suit Lumi et ouvre le mode photo."
 
 #: data/codex.json:categories[plants].name data/research.json:branches[botany].name
 msgid "Plants"
@@ -8290,8 +8264,8 @@ msgid "Rat"
 msgstr "Rat"
 
 #: data/codex.json:animals.rat.hint
-msgid "Where: Wherever the junk is still piled up."
-msgstr "Où : partout où la ferraille s'entasse encore."
+msgid "Where: Wherever trash is still piled up."
+msgstr "Où : partout où les déchets s'entassent encore."
 
 #: data/codex.json:animals.rat.desc
 msgid "Rats live in the gaps between the piles. They are not villains, just tenants: clean a hex and they pack up and move to the next heap."
@@ -8730,16 +8704,16 @@ msgid "Cubes"
 msgstr "Cubes"
 
 #: data/currencies.json:currencies[cubes].desc
-msgid "Clean building blocks. The bin's recycler makes them from trash and bales. Everything is built from cubes, and bigger machines need many more. Pays for upgrades, robots, base levels, research, rockets and decorations."
-msgstr "Des blocs de construction tout propres. Le recycleur de la poubelle les fabrique avec les déchets et les ballots. Tout se construit en cubes, et les grosses machines en demandent beaucoup plus. Paie les améliorations, robots, niveaux de base, recherches, fusées et décorations."
+msgid "Clean building blocks. The bin makes them from trash and bales. Everything is built from cubes. Bigger machines need many more."
+msgstr "Des blocs de construction propres. La poubelle les fabrique avec les déchets et les balles. Tout se construit en cubes. Les grosses machines en demandent beaucoup plus."
 
 #: data/currencies.json:currencies[parts].short
 msgid "PARTS"
 msgstr "PIÈCES"
 
 #: data/currencies.json:currencies[parts].desc
-msgid "Robot parts and building stock salvaged from junk, dug up with the detector, or made by the recycler. Pays for robots and their Mk tiers, base levels, stations, Locker styles, rocket stages and outpost repairs."
-msgstr "Pièces de robot et matériaux récupérés dans la ferraille, déterrés au détecteur ou fabriqués par le recycleur. Paient les robots et leurs niveaux Mk, les niveaux de base, les stations, les styles du Casier, les étages de fusée et les réparations d'avant-postes."
+msgid "Old machine parts. Found in trash, dug out of the ground, or made by the recycler. Robots and bigger builds need them."
+msgstr "De vieilles pièces de machine. Trouvées dans les déchets, déterrées ou fabriquées par le recycleur. Il en faut pour les robots et les grandes constructions."
 
 #: data/currencies.json:currencies[seeds].name
 msgid "Seeds"
@@ -9084,8 +9058,8 @@ msgstr ""
 "— La classe de CM1 B, au dernier printemps"
 
 #: data/eggs.json:eggs[time_capsule].hint
-msgid "Buried under the junk. Clean the ground and see what surfaces."
-msgstr "Enterré sous la ferraille. Nettoie le sol et regarde ce qui remonte."
+msgid "Buried under the trash. Clean the ground to find it."
+msgstr "Enterré sous les déchets. Nettoie le sol pour le trouver."
 
 #: data/eggs.json:eggs[arcade].name
 msgid "High Score"
@@ -9966,24 +9940,24 @@ msgid "Supply Drop"
 msgstr "Largage de ravitaillement"
 
 #: data/events.json:events[supply_drop].toast
-msgid "Supply Drop! A crate landed %s of you. Clear the junk around it."
-msgstr "Largage ! Une caisse a atterri %s de toi. Dégage les déchets autour."
+msgid "A supply crate landed %s of you. Clear the trash around it."
+msgstr "Une caisse de ravitaillement a atterri %s de toi. Dégage les déchets autour."
 
 #: data/events.json:events[supply_drop].hud
-msgid "Clear the junk around the crate"
-msgstr "Dégage la ferraille autour de la caisse"
+msgid "Clear the trash around the crate"
+msgstr "Dégage les déchets autour de la caisse"
 
 #: data/events.json:events[salvage_surge].name
 msgid "Salvage Surge"
 msgstr "Rush de récup"
 
 #: data/events.json:events[salvage_surge].toast
-msgid "Salvage Surge! A glowing hex %s of you: 3x cubes."
-msgstr "Vague de récup ! Un hexagone lumineux %s de toi : cubes x3."
+msgid "Salvage Surge. A glowing hex %s of you: 3x cubes."
+msgstr "Rush de récup. Un hexagone lumineux %s de toi : cubes x3."
 
 #: data/events.json:events[salvage_surge].hud
-msgid "Junk from the glowing hex is worth 3x"
-msgstr "La ferraille de l'hexagone brillant vaut x3"
+msgid "Trash from the glowing hex is worth 3x"
+msgstr "Les déchets de l'hexagone lumineux valent x3"
 
 #: data/events.json:events[rain_shower].name
 msgid "Rain Shower"
@@ -10698,23 +10672,23 @@ msgid "Lantern"
 msgstr "Lanterne"
 
 #: data/glim.json:tracks[light].desc
-msgid "A brighter, wider lantern for night shifts."
-msgstr "Une lanterne plus vive et plus large pour les nuits de travail."
+msgid "A brighter, wider light at night."
+msgstr "Une lumière plus vive et plus large la nuit."
 
 #: data/glim.json:tracks[scan].name
 msgid "Hex Scanner"
 msgstr "Scanner d'hexagone"
 
 #: data/glim.json:tracks[scan].desc
-msgid "Pings the junk left in your hex. Upgrades reach the hexes around you and recharge faster."
-msgstr "Repère la ferraille restante dans ton hexagone. Les améliorations couvrent les hexagones voisins et rechargent plus vite."
+msgid "Shows the trash left in your hex. Upgrades reach the hexes around you and recharge faster."
+msgstr "Montre les déchets restants dans ton hexagone. Les améliorations couvrent les hexagones voisins et rechargent plus vite."
 
 #: data/glim.json:tracks[auto].name
 msgid "Auto-Scan"
 msgstr "Scan auto"
 
 #: data/glim.json:tracks[auto].desc
-msgid "Glim pings on his own every few seconds."
+msgid "Glim scans by himself every few seconds."
 msgstr "Glim scanne tout seul toutes les quelques secondes."
 
 #: data/glim.json:tracks[magnet].name
@@ -10722,8 +10696,8 @@ msgid "Tidy Tug"
 msgstr "Petit rangement"
 
 #: data/glim.json:tracks[magnet].desc
-msgid "A gentle tractor tug: tiny pieces scoot toward Lumi."
-msgstr "Un doux rayon tracteur : les petites pièces filent vers Lumi."
+msgid "Small pieces slide toward Lumi."
+msgstr "Les petits morceaux glissent vers Lumi."
 
 #: data/glim.json:tracks[music].name
 msgid "Music"
@@ -10780,10 +10754,6 @@ msgstr "Auréole"
 #: data/goals.json:goals[scoop_15].text
 msgid "Pick up 15 pieces of trash"
 msgstr "Ramasse 15 déchets"
-
-#: data/goals.json:goals[scoop_15].short
-msgid "Pick up trash"
-msgstr "Ramasse des déchets"
 
 #: data/goals.json:goals[dump_1].text
 msgid "Empty your chest in the bin"
@@ -11387,8 +11357,8 @@ msgid "Find 30 curiosities"
 msgstr "Trouve 30 curiosités"
 
 #: data/hex_levels.json:levels[0].hint
-msgid "Clear every piece of junk"
-msgstr "Enlève chaque morceau de ferraille"
+msgid "Pick up every piece of trash"
+msgstr "Ramasse chaque morceau de déchet"
 
 #: data/hex_levels.json:levels[1].hint
 msgid "Plant seeds here (tool 2)"
@@ -11413,10 +11383,6 @@ msgstr "Fais fleurir chaque plante"
 #: data/hex_levels.json:levels[5].hint
 msgid "Wildlife has moved in"
 msgstr "Les animaux s'installent"
-
-#: data/homeward.json:planets[verdance].name data/planets.json:verdance.name data/telescope.json:planets_default[verdance].name
-msgid "Verdance"
-msgstr "Verdance"
 
 #: data/homeward.json:planets[verdance].leave.toast
 msgid "Six stations awake, Lumi. Their robots can look after Verdance now."
@@ -11804,8 +11770,8 @@ msgstr ""
 "— T. Hale, Comptabilité"
 
 #: data/hub.json:levels[0].desc
-msgid "An old Settler cleanup station: pipe frame, tin roof, a bench."
-msgstr "Une vieille station de nettoyage des Colons : cadre en tubes, toit en tôle, un établi."
+msgid "An old Settler cleanup base: a pipe frame, a tin roof, a workbench."
+msgstr "Une vieille base de nettoyage des Colons : un cadre en tubes, un toit en tôle, un établi."
 
 #: data/hub.json:levels[1].name
 msgid "Workshop"
@@ -11816,8 +11782,8 @@ msgid "Walls, a roll-up door, floodlights. Bales sell for more at a proper scale
 msgstr "Des murs, une porte enroulable, des projecteurs. Les balles se vendent plus cher sur une vraie balance."
 
 #: data/hub.json:levels[2].name
-msgid "Depot Station"
-msgstr "Station dépôt"
+msgid "Depot"
+msgstr "Dépôt"
 
 #: data/hub.json:levels[2].desc
 msgid "A second building, a radio mast and a sorting table."
@@ -12456,8 +12422,8 @@ msgid "Last Bus"
 msgstr "Dernier bus"
 
 #: data/planets.json:verdance.hubs[bus_depot].desc
-msgid "An old station off the route. Wake it for Parts."
-msgstr "Une vieille station à l'écart de la route. Réveille-la pour des Pièces."
+msgid "An old base off the route. Wake it for parts."
+msgstr "Une vieille base à l'écart de la route. Réveille-la pour des pièces."
 
 #: data/planets.json:verdance.hubs[crane_court].name
 msgid "Crane Court"
@@ -12468,8 +12434,8 @@ msgid "Tower Crane"
 msgstr "Grue à tour"
 
 #: data/planets.json:verdance.hubs[crane_court].desc data/planets.json:verdance.hubs[lake_light].desc
-msgid "An old station off the route. Wake it for Cubes."
-msgstr "Une vieille station à l'écart de la route. Réveille-la pour des Cubes."
+msgid "An old base off the route. Wake it for cubes."
+msgstr "Une vieille base à l'écart de la route. Réveille-la pour des cubes."
 
 #: data/planets.json:verdance.hubs[tank_hill].name
 msgid "Tank Hill"
@@ -13440,8 +13406,8 @@ msgid "Scoopie"
 msgstr "Scoopie"
 
 #: data/robots.json:types[scoopie].desc
-msgid "Small cleaner. Picks junk in its hex and leaves bales behind."
-msgstr "Petit nettoyeur. Ramasse la ferraille de son hexagone et laisse des balles derrière lui."
+msgid "A small cleaner. It picks up the trash in a hex and leaves bales."
+msgstr "Un petit nettoyeur. Il ramasse les déchets d'un hexagone et laisse des balles."
 
 #: data/robots.json:types[scoopie].upgrades[0].name data/robots.json:types[haulbug].upgrades[0].name data/robots.json:types[seedling].upgrades[0].name
 #: data/robots.json:types[drip].upgrades[0].name data/robots.json:types[multibot].upgrades[0].name
@@ -13477,8 +13443,8 @@ msgid "Haul Bug"
 msgstr "Haul Bug"
 
 #: data/robots.json:types[haulbug].desc
-msgid "Fork cart. Carries loose bales to the scale."
-msgstr "Chariot à fourches. Porte les balles à la balance."
+msgid "A fork cart. It carries bales to the scale."
+msgstr "Un chariot à fourches. Il porte les balles à la balance."
 
 #: data/robots.json:types[haulbug].upgrades[1].name
 msgid "Longer Forks"
@@ -13522,8 +13488,8 @@ msgid "Skimmer"
 msgstr "Skimmer"
 
 #: data/robots.json:types[skimmer].desc
-msgid "Hover pontoon bot with a net arm. Skims floating junk off the lake and leaves bales on the shore for haulers."
-msgstr "Bot ponton flottant avec un bras-filet. Écume la ferraille flottante du lac et laisse des balles sur la rive pour les transporteurs."
+msgid "A floating robot with a net. It takes trash off the lakes and leaves bales on the shore."
+msgstr "Un robot flottant avec un filet. Il retire les déchets des lacs et laisse des balles sur la rive."
 
 #: data/robots.json:types[skimmer].upgrades[0].name
 msgid "Hover Fans"
@@ -15019,8 +14985,8 @@ msgid "Weigh Skip"
 msgstr "Benne de pesée"
 
 #: data/trash_bin.json:levels[2].desc
-msgid "A ribbed skip on a calibrated scale with a warning beacon. Honest weights, better pay."
-msgstr "Une benne nervurée sur une balance étalonnée, avec gyrophare. Des poids honnêtes, une meilleure paye."
+msgid "A ribbed skip on a better scale. Bales make more cubes."
+msgstr "Une benne nervurée sur une meilleure balance. Les balles donnent plus de cubes."
 
 #: data/trash_bin.json:levels[3].name
 msgid "Compactor"
@@ -15035,24 +15001,24 @@ msgid "Shredder"
 msgstr "Broyeur"
 
 #: data/trash_bin.json:levels[4].desc
-msgid "A clean white shredder with twin rotors and a scanner seam. It shreds every bale and pays the best rate."
-msgstr "Un broyeur blanc et propre à double rotor, avec une ligne de scanner. Il broie chaque balle et paie le meilleur prix."
+msgid "A shredder with twin rotors. It makes the most cubes from every bale."
+msgstr "Un broyeur à double rotor. Il tire le plus de cubes de chaque balle."
 
 #: data/upgrades.json:upgrades[baler].name
 msgid "Baler"
 msgstr "Presse à balles"
 
 #: data/upgrades.json:upgrades[baler].desc
-msgid "Fit the bale press in your chest. A tight bale recycles with nothing wasted: far more cubes than loose trash."
-msgstr "Installe la presse à balles dans ton coffre. Un ballot bien tassé se recycle sans rien perdre : bien plus de cubes que des déchets en vrac."
+msgid "A press inside your chest. A tight bale wastes nothing, so it makes far more cubes than loose trash."
+msgstr "Une presse dans ton coffre. Une balle bien tassée ne perd rien : elle donne bien plus de cubes que des déchets en vrac."
 
 #: data/upgrades.json:upgrades[lift_strength].name
 msgid "Lift Strength"
 msgstr "Force de levage"
 
 #: data/upgrades.json:upgrades[lift_strength].desc
-msgid "Stronger lift beams. Level 1: medium junk (jerrycans, crates). Level 2: large junk (tyres, TVs, fridges)."
-msgstr "Des rayons de levage plus puissants. Niveau 1 : ferraille moyenne (jerricans, caisses). Niveau 2 : grosse ferraille (pneus, télés, frigos)."
+msgid "Lift heavier trash. Level 1: cans and crates. Level 2: tyres, TVs and fridges."
+msgstr "Soulève des déchets plus lourds. Niveau 1 : bidons et caisses. Niveau 2 : pneus, télés et frigos."
 
 #: data/upgrades.json:upgrades[compartment_size].name
 msgid "Chest Size"
@@ -15067,72 +15033,72 @@ msgid "Scoop Width"
 msgstr "Largeur de pelle"
 
 #: data/upgrades.json:upgrades[scoop_width].desc
-msgid "Longer arms, wider sweeps."
-msgstr "Bras plus longs, coups plus larges."
+msgid "A wider sweep."
+msgstr "Un passage plus large."
 
 #: data/upgrades.json:upgrades[tread_speed].name
 msgid "Tread Speed"
 msgstr "Vitesse des chenilles"
 
 #: data/upgrades.json:upgrades[tread_speed].desc
-msgid "Oiled treads. Still squeaky."
-msgstr "Chenilles huilées. Elles grincent encore."
+msgid "Lumi rolls faster."
+msgstr "Lumi roule plus vite."
 
 #: data/upgrades.json:upgrades[carry_stack].name
 msgid "Carry Stack"
 msgstr "Pile de transport"
 
 #: data/upgrades.json:upgrades[carry_stack].desc
-msgid "Balance one more bale on your back."
-msgstr "Garde en équilibre un ballot de plus sur ton dos."
+msgid "Carry one more bale."
+msgstr "Porte une balle de plus."
 
 #: data/upgrades.json:upgrades[compactor_pressure].name
-msgid "Compactor Pressure"
-msgstr "Pression du compacteur"
+msgid "Bale Pressure"
+msgstr "Pression des balles"
 
 #: data/upgrades.json:upgrades[compactor_pressure].desc
-msgid "Squish harder. Denser bales are worth more."
-msgstr "Écrase plus fort. Les ballots plus denses valent plus."
+msgid "Press harder. A denser bale makes more cubes."
+msgstr "Presse plus fort. Une balle plus dense donne plus de cubes."
 
 #: data/upgrades.json:upgrades[scoop_speed].name
 msgid "Scoop Speed"
 msgstr "Vitesse de pelle"
 
 #: data/upgrades.json:upgrades[scoop_speed].desc
-msgid "Faster arms. Clinkier clinks."
-msgstr "Bras plus rapides. Cliquetis plus cliquetants."
+msgid "Pick up trash faster."
+msgstr "Ramasse les déchets plus vite."
 
 #: data/upgrades.json:upgrades[auto_compactor].name
-msgid "Auto Compactor"
-msgstr "Compacteur auto"
+msgid "Auto Bale"
+msgstr "Balle auto"
 
 #: data/upgrades.json:upgrades[auto_compactor].desc
-msgid "Presses a bale by itself when full. Perfect bales you press yourself still pay more."
-msgstr "Presse un ballot tout seul quand c'est plein. Les ballots parfaits faits à la main rapportent toujours plus."
+msgid "Presses a bale by itself when the chest is full. A perfect bale pressed by hand still makes more cubes."
+msgstr "Presse une balle tout seul quand le coffre est plein. Une balle parfaite faite à la main donne quand même plus de cubes."
 
 #: data/upgrades.json:upgrades[magnet_arm].name
 msgid "Magnet Arm"
 msgstr "Bras aimanté"
 
 #: data/upgrades.json:upgrades[magnet_arm].desc
-msgid "A few loose pieces nearby drift toward you while scooping. Never heavy ones, never from inside a heap."
-msgstr "Quelques pièces en vrac proches dérivent vers toi pendant le ramassage. Jamais les lourdes, jamais depuis un tas."
+msgid "While you pick up trash, a few loose pieces nearby drift to you. Never heavy ones."
+msgstr "Pendant que tu ramasses des déchets, quelques morceaux proches viennent vers toi. Jamais les lourds."
 
 #: data/upgrades.json:upgrades[detector_range].name
 msgid "Detector Coil"
 msgstr "Bobine de détection"
 
 #: data/upgrades.json:upgrades[detector_range].desc
-msgid "A bigger search coil. Picks up buried parts from further away."
-msgstr "Une plus grande bobine de recherche. Repère les pièces enfouies de plus loin."
+msgid "Finds buried parts from further away."
+msgstr "Trouve les pièces enterrées de plus loin."
 
 #: data/upgrades.json:upgrades[belt_speed].name
 msgid "Belt Drive"
 msgstr "Entraînement du tapis"
 
 #: data/upgrades.json:upgrades[belt_speed].desc
-msgid "A bigger motor on the conveyor feeder. Bales ride faster."
-msgstr "Un moteur plus gros sur le convoyeur. Les balles roulent plus vite."
+msgid "A stronger motor on the conveyor. Bales ride faster."
+msgstr "Un moteur plus fort sur le convoyeur. Les balles roulent plus vite."
 
 #: data/upgrades.json:upgrades[baler_speed].name
 msgid "Baler Hydraulics"
@@ -15147,40 +15113,40 @@ msgid "Recycler Yield"
 msgstr "Rendement du recycleur"
 
 #: data/upgrades.json:upgrades[recycler_yield].desc
-msgid "Sharper shredder teeth and a hotter smelter. More parts per bale."
-msgstr "Des dents de broyeur plus tranchantes et un four plus chaud. Plus de pièces par balle."
+msgid "More parts from every bale."
+msgstr "Plus de pièces pour chaque balle."
 
 #: data/upgrades.json:upgrades[laser_reach].name
-msgid "Laser Reach"
-msgstr "Portée laser"
+msgid "Scoop Reach"
+msgstr "Portée de pelle"
 
 #: data/upgrades.json:upgrades[laser_reach].desc
-msgid "Longer focusing lenses: grab junk from further away."
-msgstr "Des lentilles de focalisation plus longues : attrape la ferraille de plus loin."
+msgid "Pick up trash from further away."
+msgstr "Ramasse les déchets de plus loin."
 
 #: data/upgrades.json:upgrades[multi_lock].name
 msgid "Scoop Size"
 msgstr "Taille de pelle"
 
 #: data/upgrades.json:upgrades[multi_lock].desc
-msgid "Lock onto one more piece per scoop pulse."
-msgstr "Verrouille une pièce de plus par impulsion de ramassage."
+msgid "Pick up one more piece at a time."
+msgstr "Ramasse un morceau de plus à la fois."
 
 #: data/upgrades.json:upgrades[signal_finder].name
 msgid "Signal Finder"
 msgstr "Chercheur de signaux"
 
 #: data/upgrades.json:upgrades[signal_finder].desc
-msgid "Tunes the detector to strong pings: rare part signals show as a violet beam."
-msgstr "Règle le détecteur sur les signaux forts : les signaux de pièces rares apparaissent en rayon violet."
+msgid "Rare buried parts show a violet beam."
+msgstr "Les pièces enterrées rares montrent un rayon violet."
 
 #: data/upgrades.json:upgrades[hover_jets].name
 msgid "Hover Jets"
 msgstr "Jets de vol"
 
 #: data/upgrades.json:upgrades[hover_jets].desc
-msgid "Little jets under the treads. Lumi floats over lakes instead of stopping at the shore."
-msgstr "De petits jets sous les chenilles. Lumi flotte au-dessus des lacs au lieu de s'arrêter au bord."
+msgid "Jets under the treads. Lumi floats across lakes."
+msgstr "Des jets sous les chenilles. Lumi flotte au-dessus des lacs."
 
 #: data/weekly.json:twists[scoopies_only].name
 msgid "Scoopies Only"
@@ -15231,7 +15197,7 @@ msgid "The Haul Bugs are on holiday. Every bale goes to the scale by hand."
 msgstr "Les Haul Bugs sont en vacances. Chaque balle va à la balance à la main."
 
 #: data/workbench.json:tiers[0].desc
-msgid "The repaired bench: upgrades for Lumi and things to build."
+msgid "The repaired workbench: upgrades for Lumi and things to build."
 msgstr "L'établi réparé : des améliorations pour Lumi et des choses à construire."
 
 #: data/workbench.json:tiers[1].desc
@@ -15255,24 +15221,24 @@ msgid "Adds a request board. Take on jobs for tokens and rare parts."
 msgstr "Ajoute un tableau des demandes. Accepte des missions contre des jetons et des pièces rares."
 
 #: data/wren_lines.json:wake
-msgid "...Lumi? ...It's WREN. Your tower's carrying me. Barely. Keep it standing."
-msgstr "...Lumi ? ...C'est WREN. Ta tour me porte. Tout juste. Garde-la debout."
+msgid "Lumi. There you are."
+msgstr "Lumi. Te voilà."
 
 #: data/wren_lines.json:wake
-msgid "...there you are. The signal's thin, but it's ours. Hello again, Lumi."
-msgstr "...te voilà. Le signal est faible, mais il est à nous. Re-bonjour, Lumi."
+msgid "Lumi. I hear you. Thin, but I hear you."
+msgstr "Lumi. Je t'entends. Faiblement, mais je t'entends."
 
 #: data/wren_lines.json:signal_up
-msgid "Better. Less static. Keep building."
-msgstr "Mieux. Moins de parasites. Continue."
+msgid "Better. I lose fewer of your words now."
+msgstr "Mieux. Je perds moins de tes mots maintenant."
 
 #: data/wren_lines.json:signal_up
-msgid "Much better. I can hear the wind on your end now. And I can tell you more."
-msgstr "Bien mieux. J'entends le vent chez toi maintenant. Et je peux t'en dire plus."
+msgid "Much better. I can hear the wind where you are."
+msgstr "Bien mieux. J'entends le vent là où tu es."
 
 #: data/wren_lines.json:signal_up
-msgid "Clear as the garden deck. Now I can tell you everything I couldn't."
-msgstr "Clair comme sur le pont-jardin. Je peux enfin tout te dire."
+msgid "Clear now. As if you were still up here in the dome."
+msgstr "C'est clair maintenant. Comme si tu étais encore ici, sous le dôme."
 
 #: data/wren_lines.json:hex_clean
 msgid "...that patch of ground. It's... brown. Brown is better than gray."
@@ -15363,28 +15329,28 @@ msgid "I would frame that one if I had walls."
 msgstr "Je l'encadrerais si j'avais des murs."
 
 #: data/wren_lines.json:robot_built
-msgid "...another... voice? No. It doesn't talk. It just hums."
-msgstr "...une autre... voix ? Non. Il ne parle pas. Il fredonne, c'est tout."
+msgid "One of the old cleaners, working again. I had stopped hoping to see that."
+msgstr "Un des vieux nettoyeurs, de nouveau au travail. Je n'espérais plus voir ça."
 
 #: data/wren_lines.json:robot_built
-msgid "...you made a friend. It's very small."
-msgstr "...tu t'es fait un ami. Il est tout petit."
+msgid "A robot at work down there. The first in three hundred years."
+msgstr "Un robot au travail, en bas. Le premier depuis trois cents ans."
 
 #: data/wren_lines.json:robot_built
-msgid "{robot} is online. It looked at you for a full second before it got to work. I saw that."
-msgstr "{robot} est en ligne. Il t'a regardé une seconde entière avant de se mettre au travail. Je l'ai vu."
+msgid "{robot} is working. The first new robot on Verdance in three hundred years."
+msgstr "{robot} travaille. Le premier nouveau robot sur Verdance depuis trois cents ans."
 
 #: data/wren_lines.json:robot_built
-msgid "A new robot. The old fleet used to hum like that, before the quiet."
-msgstr "Un nouveau robot. L'ancienne flotte fredonnait comme ça, avant le silence."
+msgid "A new robot. The old ones sounded just like that."
+msgstr "Un nouveau robot. Les anciens faisaient le même bruit."
 
 #: data/wren_lines.json:robot_built
-msgid "{robot} reports for duty. Its first log entry is just the word 'can'. Fair."
-msgstr "{robot} se présente au rapport. Sa première entrée de journal, c'est juste le mot « canette ». Logique."
+msgid "{robot} is at work. The Settlers would know that sound."
+msgstr "{robot} est au travail. Les Colons reconnaîtraient ce bruit."
 
 #: data/wren_lines.json:robot_built
-msgid "You're building a crew. The Settlers had a word for that. 'Department.' I don't miss it."
-msgstr "Tu montes une équipe. Les Colons avaient un mot pour ça. « Service. » Ça ne me manque pas."
+msgid "You are building a crew, Lumi. You won't be alone down there much longer."
+msgstr "Tu montes une équipe, Lumi. Tu ne seras plus seul en bas très longtemps."
 
 #: data/wren_lines.json:part_rare
 msgid "...that... glows. That's old. Older than me?"
@@ -15447,44 +15413,44 @@ msgid "Standing still is allowed. I checked the rules. There aren't any."
 msgstr "Rester immobile est autorisé. J'ai vérifié le règlement. Il n'y en a pas."
 
 #: data/wren_lines.json:globe
-msgid "...that's... us? It's mostly... orange."
-msgstr "...c'est... nous ? C'est surtout... orange."
+msgid "That is Verdance. All of it."
+msgstr "C'est Verdance. Tout entière."
 
 #: data/wren_lines.json:globe
-msgid "That's the whole planet. The blue is water. The orange is everything else that needs you."
-msgstr "C'est toute la planète. Le bleu, c'est l'eau. L'orange, c'est tout le reste qui a besoin de toi."
+msgid "The whole planet. Blue is water. The rest is waiting for you."
+msgstr "Toute la planète. Le bleu, c'est l'eau. Le reste t'attend."
 
 #: data/wren_lines.json:globe
-msgid "Look at it spin. It doesn't know it's being looked at."
-msgstr "Regarde-la tourner. Elle ne sait pas qu'on la regarde."
+msgid "I have looked at this map every day for three hundred years. Today a part of it changed."
+msgstr "J'ai regardé cette carte chaque jour pendant trois cents ans. Aujourd'hui, un bout a changé."
 
 #: data/wren_lines.json:globe
-msgid "Every lit hex on that map is yours. I counted. Twice."
-msgstr "Chaque hexagone allumé sur cette carte est à toi. J'ai compté. Deux fois."
+msgid "Every lit hex on that map is one you cleaned."
+msgstr "Chaque hexagone allumé sur cette carte, c'est toi qui l'as nettoyé."
 
 #: data/wren_lines.json:first_robot_hint
-msgid "With enough parts, the Bot Bay can put a helper together. One button."
-msgstr "Avec assez de pièces, la baie à robots peut assembler un assistant. Un seul bouton."
+msgid "Robots are built from parts. Old electronics hold some. The ground holds more."
+msgstr "Les robots se construisent avec des pièces. Il y en a dans la vieille électronique. Encore plus dans le sol."
 
 #: data/wren_lines.json:first_robot_hint
-msgid "Electronics junk sometimes hides parts. So does the ground, if you listen for it."
-msgstr "La ferraille électronique cache parfois des pièces. Le sol aussi, si tu tends l'oreille."
+msgid "Parts hide in old electronics, and under the ground. Your detector beeps when one is near."
+msgstr "Les pièces se cachent dans la vieille électronique, et sous le sol. Ton détecteur bipe quand il y en a une tout près."
 
 #: data/wren_lines.json:night
-msgid "...dark... the dark used to frighten the fleet. Not you, though."
-msgstr "...le noir... le noir faisait peur à la flotte. Pas à toi, par contre."
+msgid "Night on your side. I'm still here."
+msgstr "La nuit de ton côté. Je suis toujours là."
 
 #: data/wren_lines.json:night
-msgid "Night shift. I can see more stars than yesterday. You did that."
-msgstr "Équipe de nuit. Je vois plus d'étoiles qu'hier. C'est grâce à toi."
+msgid "Night down there. Less haze than before. I can see your lamp."
+msgstr "La nuit, en bas. Moins de brume qu'avant. Je vois ta lampe."
 
 #: data/wren_lines.json:night
-msgid "The sky's clearer at night now. I can almost see home."
-msgstr "Le ciel est plus clair la nuit maintenant. Je vois presque la maison."
+msgid "The sky is clearer tonight. I can see your town from here."
+msgstr "Le ciel est plus clair cette nuit. Je vois ta ville d'ici."
 
 #: data/wren_lines.json:night
-msgid "Moonlight on clean ground. I'm saving this one."
-msgstr "Clair de lune sur un sol propre. Je garde celle-là."
+msgid "Clean ground under the stars. I waited a long time to see that."
+msgstr "Un sol propre sous les étoiles. J'ai attendu longtemps pour voir ça."
 
 #: data/wren_lines.json:egg_found
 msgid "...that... I remember things like that."
@@ -16479,8 +16445,8 @@ msgid "...pretty..."
 msgstr "...joli..."
 
 #: data/wren_lines.json:garden_place
-msgid "You're decorating. I approve. The cats are going to approve more."
-msgstr "Tu décores. J'approuve. Les chats vont approuver encore plus."
+msgid "A place to sit. The Settlers would like that."
+msgstr "Un endroit où s'asseoir. Ça plairait aux Colons."
 
 #: data/wren_lines.json:garden_place
 msgid "A bench, a lamp, a fountain. It's starting to look like somewhere people would want to come back to."
@@ -16677,6 +16643,411 @@ msgstr "Ce portique a mis à la casse la flotte minière quand l'argent a manqu�
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Un monde de rouille, vert. Les vieilles grues ont des fleurs à leurs pieds. Les comptes sont clos, {name}. Nous les avons équilibrés."
+
+#~ msgid "A scratched CD turned up in the rubble."
+#~ msgstr "Un CD rayé est apparu dans les gravats."
+
+#~ msgid "Something shiny turned up in the cleared rubble. An old CD!"
+#~ msgstr "Quelque chose brille dans les gravats déblayés. Un vieux CD !"
+
+#~ msgid "%d pieces grabbed at 3x"
+#~ msgstr "%d morceaux attrapés à x3"
+
+#~ msgid "The surge faded. You grabbed %d pieces at triple value; they pay out when you bale."
+#~ msgstr "Le rush est fini. Tu as attrapé %d morceaux à valeur triple ; ils paient quand tu presses."
+
+#~ msgid "You found a CD: %s! Press %s to play it any time."
+#~ msgstr "Tu as trouvé un CD : %s ! Appuie sur %s pour l'écouter quand tu veux."
+
+#~ msgid "Salvage Surge! A glowing hex %s of you: 3x cubes."
+#~ msgstr "Vague de récup ! Un hexagone lumineux %s de toi : cubes x3."
+
+#~ msgid "Scoop junk"
+#~ msgstr "Ramasser"
+
+#~ msgid "Globe map"
+#~ msgstr "Globe"
+
+#~ msgid "Hex clean! Green can grow here now."
+#~ msgstr "Hexagone propre ! Le vert peut pousser ici maintenant."
+
+#~ msgid "No shuttle yet. Build it at the workbench when WREN finds a place to fly to."
+#~ msgstr "Pas encore de navette. Construis-la à l'établi quand WREN aura trouvé où aller."
+
+#~ msgid "Air Scrubber online. The fans spin up with a long, dusty sigh."
+#~ msgstr "Épurateur d'air en marche. Les ventilateurs démarrent avec un long soupir poussiéreux."
+
+#~ msgid "Clear the junk around it first (%d%% of %d%%)."
+#~ msgstr "Dégage d'abord la ferraille autour (%d%% sur %d%%)."
+
+#~ msgid "Snap! A %s for your Collection."
+#~ msgstr "Clic ! Une photo (%s) pour ta Collection."
+
+#~ msgid "Past the survey line the junk runs too deep to start on. One district at a time: clean this one, then the rockets take us to the next."
+#~ msgstr "Au-delà de la ligne de relevé, la ferraille est trop épaisse pour commencer. Un quartier à la fois : nettoie celui-ci, puis les fusées nous emmèneront au suivant."
+
+#~ msgid "Your robot cleaned a hex! It counts: %d / %d"
+#~ msgstr "Ton robot a nettoyé un hex ! Il compte : %d / %d"
+
+#~ msgid "Lumi rattles back up into the yard. That was odd."
+#~ msgstr "Lumi remonte dans la cour en cliquetant. C'était bizarre."
+
+#~ msgid "Your chest is empty. Scoop some trash first."
+#~ msgstr "Ton coffre est vide. Ramasse d'abord des déchets."
+
+#~ msgid "Salvaged: %s"
+#~ msgstr "Récupéré : %s"
+
+#~ msgid "Recovered: %s"
+#~ msgstr "Retrouvé : %s"
+
+#~ msgid "%s %s assembled. It looks around, then gets to work.%s"
+#~ msgstr "%s %s assemblé. Il regarde autour de lui, puis se met au travail.%s"
+
+#~ msgid "Good! Your robots will work here first."
+#~ msgstr "Bien ! Tes robots travailleront ici en premier."
+
+#~ msgid "Skimming junk off the lake."
+#~ msgstr "J'écume les déchets du lac."
+
+#~ msgid "No junk on the lakes here."
+#~ msgstr "Pas de déchets sur les lacs ici."
+
+#~ msgid "Hello! Looking around."
+#~ msgstr "Bonjour ! Je regarde autour de moi."
+
+#~ msgid "Tipping junk into the baler."
+#~ msgstr "Je verse les déchets dans la presse à balles."
+
+#~ msgid "%s %s assembled. It looks around, then gets to work."
+#~ msgstr "%s %s assemblé. Il regarde autour de lui, puis se met au travail."
+
+#~ msgid "Something metal surfaced in the cleared ground."
+#~ msgstr "Quelque chose de métallique a émergé du sol dégagé."
+
+#~ msgid "Baler in! Fill your chest, then press [%s] for a bale."
+#~ msgstr "Presse installée ! Remplis ton coffre, puis appuie sur [%s] pour une balle."
+
+#~ msgid "Your detector's found a robot part buried nearby. Follow the BURIED PART reading; it beeps once you're right on top of it."
+#~ msgstr "Ton détecteur a trouvé une pièce de robot enterrée tout près. Suis l'indication PIÈCE ENTERRÉE ; il bipe quand tu es juste au-dessus."
+
+#~ msgid "A part is buried nearby! Walk toward it until it beeps, then dig it up."
+#~ msgstr "Une pièce est enterrée près d'ici ! Avance vers elle jusqu'au bip, puis déterre-la."
+
+#~ msgid "Too heavy. Upgrade Lift at the bench."
+#~ msgstr "Trop lourd. Améliore la Force de levage à l'établi."
+
+#~ msgid "Something surfaced in the cleared ground. A memory shard."
+#~ msgstr "Quelque chose a émergé du sol dégagé. Un éclat de mémoire."
+
+#~ msgid "Relay signal %d%%. WREN can reach you."
+#~ msgstr "Signal du relais %d%%. WREN peut te joindre."
+
+#~ msgid "Relay signal %d%%. WREN comes through clearer."
+#~ msgstr "Signal du relais %d%%. WREN passe plus clairement."
+
+#~ msgid "Fix the Settlers' old bench: press  {interact}"
+#~ msgstr "Répare le vieil établi des Colons : appuie sur  {interact}"
+
+#~ msgid "Bring your chest to the trash bin"
+#~ msgstr "Apporte ton coffre à la poubelle"
+
+#~ msgid "Somewhere under the junk."
+#~ msgstr "Quelque part sous la ferraille."
+
+#~ msgid "%d pieces of junk left around the crate"
+#~ msgstr "Encore %d morceaux de ferraille autour de la caisse"
+
+#~ msgid "The surge faded. Next time!"
+#~ msgstr "Le rush est fini. La prochaine fois !"
+
+#~ msgid "%s spotted a Settler Fragment glinting in the junk: +%d parts."
+#~ msgstr "%s a repéré un fragment des Colons qui brillait dans les déchets : +%d pièces."
+
+#~ msgid "WREN can only reach you through the relay. Each tier makes her clearer."
+#~ msgstr "WREN ne peut te joindre que par le relais. Chaque niveau la rend plus claire."
+
+#~ msgid "Find the little lantern bot in the junk"
+#~ msgstr "Trouve le petit robot lanterne dans la ferraille"
+
+#~ msgid "Glim! He held on to your pod the whole way down, just to stay with you. Welcome back, little light."
+#~ msgstr "Glim ! Il s'est accroché à ta capsule pendant toute la descente, juste pour rester avec toi. Bon retour, petite lumière."
+
+#~ msgid "Glim blinks awake. He held on to the pod the whole way down, just to stay with Lumi."
+#~ msgstr "Glim cligne des yeux et se réveille. Il s'est accroché à la capsule pendant toute la descente, juste pour rester avec Lumi."
+
+#~ msgid "Tap %s: Glim scans your hex for junk you missed. Hold %s for his upgrades."
+#~ msgstr "Appuie sur %s : Glim scanne ton hexagone à la recherche de ferraille oubliée. Maintiens %s pour ses améliorations."
+
+#~ msgid "A little lantern bot flickers awake in the junk beside you: Glim! He'll light the way at night."
+#~ msgstr "Un petit robot lanterne s'allume en clignotant dans la ferraille à côté de toi : Glim ! Il t'éclairera la nuit."
+
+#~ msgid "Something in the junk blinks back at you: Glim, a little lantern bot! He'll light the way at night."
+#~ msgstr "Quelque chose dans la ferraille te fait un clin d'œil : Glim, un petit robot lanterne ! Il t'éclairera la nuit."
+
+#~ msgid "All clear here!"
+#~ msgstr "Tout est propre ici !"
+
+#~ msgid "Fleet"
+#~ msgstr "Flotte"
+
+#~ msgid "Nothing new to build right now. New buildings unlock as you play."
+#~ msgstr "Rien de nouveau à construire pour l'instant. De nouveaux bâtiments se débloquent en jouant."
+
+#~ msgid "Junk removed"
+#~ msgstr "Ferraille enlevée"
+
+#~ msgid "lantern bot"
+#~ msgstr "robot lanterne"
+
+#~ msgid "Survey"
+#~ msgstr "Relevé"
+
+#~ msgid "Verdance  ·  seed-keeper's survey"
+#~ msgstr "Verdance  ·  relevé du gardien des graines"
+
+#~ msgid "Hubs"
+#~ msgstr "Bases"
+
+#~ msgid "A launch pad: rockets to the next district"
+#~ msgstr "Un pas de tir : des fusées vers le quartier suivant"
+
+#~ msgid "You can buy this now!"
+#~ msgstr "Tu peux l'acheter maintenant !"
+
+#~ msgid "Dig up parts and salvage junk to get them."
+#~ msgstr "Déterre des pièces et démonte de la ferraille pour en avoir."
+
+#~ msgid "Style Lumi and every robot: colours, eyes, head pieces, toppers, fleet paint. New pieces unlock as you play."
+#~ msgstr "Personnalise Lumi et chaque robot : couleurs, yeux, coiffes, accessoires, peinture de flotte. De nouvelles pièces se débloquent en jouant."
+
+#~ msgid "Bots"
+#~ msgstr "Bots"
+
+#~ msgid "Fleet upgrades"
+#~ msgstr "Améliorations de flotte"
+
+#~ msgid "%d built  ·  full: more spots with hub levels"
+#~ msgstr "%d construits  ·  complet : plus de places avec les niveaux de base"
+
+#~ msgid "No other hubs found yet."
+#~ msgstr "Pas encore d'autre base trouvée."
+
+#~ msgid "Salvaged pipe and corrugated iron over the workbench, with a work lamp. Shelter for the crew."
+#~ msgstr "Tuyaux de récup et tôle ondulée au-dessus de l'établi, avec une lampe de travail. Un abri pour l'équipe."
+
+#~ msgid "A patched portable generator by the lean-to. It hums; the yard feels lived in."
+#~ msgstr "Un groupe électrogène rafistolé près de l'appentis. Il ronronne ; la cour semble habitée."
+
+#~ msgid "A chunky old CD player on a crate by the fence. Plays the discs you find."
+#~ msgstr "Un vieux lecteur CD massif sur une caisse près de la clôture. Il joue les disques que tu trouves."
+
+#~ msgid "A robot workshop of its own in the yard. Walk up to it to build robots."
+#~ msgstr "Un atelier à robots à part dans la cour. Approche-toi pour construire des robots."
+
+#~ msgid "Shuttle"
+#~ msgstr "Navette"
+
+#~ msgid "A small one-seat shuttle, built on the pad. It flies Lumi to the other old bases."
+#~ msgstr "Une petite navette à une place, construite sur l'aire. Elle emmène Lumi vers les autres vieilles bases."
+
+#~ msgid "The little lantern bot who held on to your pod all the way down. Patch him up and he'll follow you and light the way."
+#~ msgstr "Le petit robot-lanterne qui s'est accroché à ta capsule pendant toute la descente. Répare-le, et il te suivra en éclairant le chemin."
+
+#~ msgid "A little floating camera bot with a big lens for a face. Builds once; then he follows Lumi from base to base and photo mode opens."
+#~ msgstr "Un petit robot caméra flottant avec un gros objectif en guise de visage. Construit une fois, il suit Lumi de base en base et le mode photo s'ouvre."
+
+#~ msgid "Junk"
+#~ msgstr "Ferraille"
+
+#~ msgid "Where: Wherever the junk is still piled up."
+#~ msgstr "Où : partout où la ferraille s'entasse encore."
+
+#~ msgid "Clean building blocks. The bin's recycler makes them from trash and bales. Everything is built from cubes, and bigger machines need many more. Pays for upgrades, robots, base levels, research, rockets and decorations."
+#~ msgstr "Des blocs de construction tout propres. Le recycleur de la poubelle les fabrique avec les déchets et les ballots. Tout se construit en cubes, et les grosses machines en demandent beaucoup plus. Paie les améliorations, robots, niveaux de base, recherches, fusées et décorations."
+
+#~ msgid "Robot parts and building stock salvaged from junk, dug up with the detector, or made by the recycler. Pays for robots and their Mk tiers, base levels, stations, Locker styles, rocket stages and outpost repairs."
+#~ msgstr "Pièces de robot et matériaux récupérés dans la ferraille, déterrés au détecteur ou fabriqués par le recycleur. Paient les robots et leurs niveaux Mk, les niveaux de base, les stations, les styles du Casier, les étages de fusée et les réparations d'avant-postes."
+
+#~ msgid "Buried under the junk. Clean the ground and see what surfaces."
+#~ msgstr "Enterré sous la ferraille. Nettoie le sol et regarde ce qui remonte."
+
+#~ msgid "Supply Drop! A crate landed %s of you. Clear the junk around it."
+#~ msgstr "Largage ! Une caisse a atterri %s de toi. Dégage les déchets autour."
+
+#~ msgid "Clear the junk around the crate"
+#~ msgstr "Dégage la ferraille autour de la caisse"
+
+#~ msgid "Junk from the glowing hex is worth 3x"
+#~ msgstr "La ferraille de l'hexagone brillant vaut x3"
+
+#~ msgid "A brighter, wider lantern for night shifts."
+#~ msgstr "Une lanterne plus vive et plus large pour les nuits de travail."
+
+#~ msgid "Pings the junk left in your hex. Upgrades reach the hexes around you and recharge faster."
+#~ msgstr "Repère la ferraille restante dans ton hexagone. Les améliorations couvrent les hexagones voisins et rechargent plus vite."
+
+#~ msgid "Glim pings on his own every few seconds."
+#~ msgstr "Glim scanne tout seul toutes les quelques secondes."
+
+#~ msgid "A gentle tractor tug: tiny pieces scoot toward Lumi."
+#~ msgstr "Un doux rayon tracteur : les petites pièces filent vers Lumi."
+
+#~ msgid "Clear every piece of junk"
+#~ msgstr "Enlève chaque morceau de ferraille"
+
+#~ msgid "An old Settler cleanup station: pipe frame, tin roof, a bench."
+#~ msgstr "Une vieille station de nettoyage des Colons : cadre en tubes, toit en tôle, un établi."
+
+#~ msgid "Depot Station"
+#~ msgstr "Station dépôt"
+
+#~ msgid "An old station off the route. Wake it for Parts."
+#~ msgstr "Une vieille station à l'écart de la route. Réveille-la pour des Pièces."
+
+#~ msgid "An old station off the route. Wake it for Cubes."
+#~ msgstr "Une vieille station à l'écart de la route. Réveille-la pour des Cubes."
+
+#~ msgid "Small cleaner. Picks junk in its hex and leaves bales behind."
+#~ msgstr "Petit nettoyeur. Ramasse la ferraille de son hexagone et laisse des balles derrière lui."
+
+#~ msgid "Fork cart. Carries loose bales to the scale."
+#~ msgstr "Chariot à fourches. Porte les balles à la balance."
+
+#~ msgid "Hover pontoon bot with a net arm. Skims floating junk off the lake and leaves bales on the shore for haulers."
+#~ msgstr "Bot ponton flottant avec un bras-filet. Écume la ferraille flottante du lac et laisse des balles sur la rive pour les transporteurs."
+
+#~ msgid "A ribbed skip on a calibrated scale with a warning beacon. Honest weights, better pay."
+#~ msgstr "Une benne nervurée sur une balance étalonnée, avec gyrophare. Des poids honnêtes, une meilleure paye."
+
+#~ msgid "A clean white shredder with twin rotors and a scanner seam. It shreds every bale and pays the best rate."
+#~ msgstr "Un broyeur blanc et propre à double rotor, avec une ligne de scanner. Il broie chaque balle et paie le meilleur prix."
+
+#~ msgid "Fit the bale press in your chest. A tight bale recycles with nothing wasted: far more cubes than loose trash."
+#~ msgstr "Installe la presse à balles dans ton coffre. Un ballot bien tassé se recycle sans rien perdre : bien plus de cubes que des déchets en vrac."
+
+#~ msgid "Stronger lift beams. Level 1: medium junk (jerrycans, crates). Level 2: large junk (tyres, TVs, fridges)."
+#~ msgstr "Des rayons de levage plus puissants. Niveau 1 : ferraille moyenne (jerricans, caisses). Niveau 2 : grosse ferraille (pneus, télés, frigos)."
+
+#~ msgid "Longer arms, wider sweeps."
+#~ msgstr "Bras plus longs, coups plus larges."
+
+#~ msgid "Oiled treads. Still squeaky."
+#~ msgstr "Chenilles huilées. Elles grincent encore."
+
+#~ msgid "Balance one more bale on your back."
+#~ msgstr "Garde en équilibre un ballot de plus sur ton dos."
+
+#~ msgid "Compactor Pressure"
+#~ msgstr "Pression du compacteur"
+
+#~ msgid "Squish harder. Denser bales are worth more."
+#~ msgstr "Écrase plus fort. Les ballots plus denses valent plus."
+
+#~ msgid "Faster arms. Clinkier clinks."
+#~ msgstr "Bras plus rapides. Cliquetis plus cliquetants."
+
+#~ msgid "Auto Compactor"
+#~ msgstr "Compacteur auto"
+
+#~ msgid "Presses a bale by itself when full. Perfect bales you press yourself still pay more."
+#~ msgstr "Presse un ballot tout seul quand c'est plein. Les ballots parfaits faits à la main rapportent toujours plus."
+
+#~ msgid "A few loose pieces nearby drift toward you while scooping. Never heavy ones, never from inside a heap."
+#~ msgstr "Quelques pièces en vrac proches dérivent vers toi pendant le ramassage. Jamais les lourdes, jamais depuis un tas."
+
+#~ msgid "A bigger search coil. Picks up buried parts from further away."
+#~ msgstr "Une plus grande bobine de recherche. Repère les pièces enfouies de plus loin."
+
+#~ msgid "A bigger motor on the conveyor feeder. Bales ride faster."
+#~ msgstr "Un moteur plus gros sur le convoyeur. Les balles roulent plus vite."
+
+#~ msgid "Sharper shredder teeth and a hotter smelter. More parts per bale."
+#~ msgstr "Des dents de broyeur plus tranchantes et un four plus chaud. Plus de pièces par balle."
+
+#~ msgid "Laser Reach"
+#~ msgstr "Portée laser"
+
+#~ msgid "Longer focusing lenses: grab junk from further away."
+#~ msgstr "Des lentilles de focalisation plus longues : attrape la ferraille de plus loin."
+
+#~ msgid "Lock onto one more piece per scoop pulse."
+#~ msgstr "Verrouille une pièce de plus par impulsion de ramassage."
+
+#~ msgid "Tunes the detector to strong pings: rare part signals show as a violet beam."
+#~ msgstr "Règle le détecteur sur les signaux forts : les signaux de pièces rares apparaissent en rayon violet."
+
+#~ msgid "Little jets under the treads. Lumi floats over lakes instead of stopping at the shore."
+#~ msgstr "De petits jets sous les chenilles. Lumi flotte au-dessus des lacs au lieu de s'arrêter au bord."
+
+#~ msgid "The repaired bench: upgrades for Lumi and things to build."
+#~ msgstr "L'établi réparé : des améliorations pour Lumi et des choses à construire."
+
+#~ msgid "...Lumi? ...It's WREN. Your tower's carrying me. Barely. Keep it standing."
+#~ msgstr "...Lumi ? ...C'est WREN. Ta tour me porte. Tout juste. Garde-la debout."
+
+#~ msgid "...there you are. The signal's thin, but it's ours. Hello again, Lumi."
+#~ msgstr "...te voilà. Le signal est faible, mais il est à nous. Re-bonjour, Lumi."
+
+#~ msgid "Better. Less static. Keep building."
+#~ msgstr "Mieux. Moins de parasites. Continue."
+
+#~ msgid "Much better. I can hear the wind on your end now. And I can tell you more."
+#~ msgstr "Bien mieux. J'entends le vent chez toi maintenant. Et je peux t'en dire plus."
+
+#~ msgid "Clear as the garden deck. Now I can tell you everything I couldn't."
+#~ msgstr "Clair comme sur le pont-jardin. Je peux enfin tout te dire."
+
+#~ msgid "...another... voice? No. It doesn't talk. It just hums."
+#~ msgstr "...une autre... voix ? Non. Il ne parle pas. Il fredonne, c'est tout."
+
+#~ msgid "...you made a friend. It's very small."
+#~ msgstr "...tu t'es fait un ami. Il est tout petit."
+
+#~ msgid "{robot} is online. It looked at you for a full second before it got to work. I saw that."
+#~ msgstr "{robot} est en ligne. Il t'a regardé une seconde entière avant de se mettre au travail. Je l'ai vu."
+
+#~ msgid "A new robot. The old fleet used to hum like that, before the quiet."
+#~ msgstr "Un nouveau robot. L'ancienne flotte fredonnait comme ça, avant le silence."
+
+#~ msgid "{robot} reports for duty. Its first log entry is just the word 'can'. Fair."
+#~ msgstr "{robot} se présente au rapport. Sa première entrée de journal, c'est juste le mot « canette ». Logique."
+
+#~ msgid "You're building a crew. The Settlers had a word for that. 'Department.' I don't miss it."
+#~ msgstr "Tu montes une équipe. Les Colons avaient un mot pour ça. « Service. » Ça ne me manque pas."
+
+#~ msgid "...that's... us? It's mostly... orange."
+#~ msgstr "...c'est... nous ? C'est surtout... orange."
+
+#~ msgid "That's the whole planet. The blue is water. The orange is everything else that needs you."
+#~ msgstr "C'est toute la planète. Le bleu, c'est l'eau. L'orange, c'est tout le reste qui a besoin de toi."
+
+#~ msgid "Look at it spin. It doesn't know it's being looked at."
+#~ msgstr "Regarde-la tourner. Elle ne sait pas qu'on la regarde."
+
+#~ msgid "Every lit hex on that map is yours. I counted. Twice."
+#~ msgstr "Chaque hexagone allumé sur cette carte est à toi. J'ai compté. Deux fois."
+
+#~ msgid "With enough parts, the Bot Bay can put a helper together. One button."
+#~ msgstr "Avec assez de pièces, la baie à robots peut assembler un assistant. Un seul bouton."
+
+#~ msgid "Electronics junk sometimes hides parts. So does the ground, if you listen for it."
+#~ msgstr "La ferraille électronique cache parfois des pièces. Le sol aussi, si tu tends l'oreille."
+
+#~ msgid "...dark... the dark used to frighten the fleet. Not you, though."
+#~ msgstr "...le noir... le noir faisait peur à la flotte. Pas à toi, par contre."
+
+#~ msgid "Night shift. I can see more stars than yesterday. You did that."
+#~ msgstr "Équipe de nuit. Je vois plus d'étoiles qu'hier. C'est grâce à toi."
+
+#~ msgid "The sky's clearer at night now. I can almost see home."
+#~ msgstr "Le ciel est plus clair la nuit maintenant. Je vois presque la maison."
+
+#~ msgid "Moonlight on clean ground. I'm saving this one."
+#~ msgstr "Clair de lune sur un sol propre. Je garde celle-là."
+
+#~ msgid "You're decorating. I approve. The cats are going to approve more."
+#~ msgstr "Tu décores. J'approuve. Les chats vont approuver encore plus."
 
 #~ msgid "While you were away, your robots earned %s cubes."
 #~ msgstr "Pendant ton absence, tes robots ont gagné %s cubes."
@@ -18788,9 +19159,6 @@ msgstr "Un monde de rouille, vert. Les vieilles grues ont des fleurs à leurs pi
 #~ msgid "Verdance  ·  hand-held projection"
 #~ msgstr "Verdance  ·  projection portative"
 
-#~ msgid "Bases"
-#~ msgstr "Bases"
-
 #~ msgid "A whole hex is clean! The ground remembers its colors."
 #~ msgstr "Un hexagone entier est propre ! Le sol se souvient de ses couleurs."
 
@@ -18817,9 +19185,6 @@ msgstr "Un monde de rouille, vert. Les vieilles grues ont des fleurs à leurs pi
 
 #~ msgid "Hold  {scoop}  to scoop junk"
 #~ msgstr "Maintiens  {scoop}  pour ramasser la ferraille"
-
-#~ msgid "Empty your chest into the trash bin"
-#~ msgstr "Vide ton coffre dans la poubelle"
 
 #~ msgid "{interact}  at the workbench to upgrade"
 #~ msgstr "{interact}  à l'établi pour améliorer"

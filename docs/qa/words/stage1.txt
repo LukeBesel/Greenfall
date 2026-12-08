@@ -1,0 +1,153 @@
+# Track G10 (words), stage 1: rewrites of the first hour's text and the glossary renames.
+# Applied with: python3 tools/reword.py docs/qa/words/stage1.txt
+# old ==> new  (as in locale/greenfall.pot). Goal data (G1's files) is not in this table.
+
+# --- one name per thing: trash (was also junk) ---
+Scoop junk ==> Pick up trash
+Clear the junk around it first (%d%% of %d%%). ==> Clear the trash around it first (%d%% of %d%%).
+Past the survey line the junk runs too deep to start on. One district at a time: clean this one, then the rockets take us to the next. ==> The trash is too deep out here. Clean around your base first.
+Skimming junk off the lake. ==> Taking trash off the lake.
+No junk on the lakes here. ==> No trash on the lakes here.
+Tipping junk into the baler. ==> Tipping trash into the baler.
+Somewhere under the junk. ==> Somewhere under the trash.
+%d pieces of junk left around the crate ==> %d pieces of trash left around the crate
+%s spotted a Settler Fragment glinting in the junk: +%d parts. ==> %s found a Settler Fragment in the trash: +%d parts.
+Find the little lantern bot in the junk ==> Find the small lantern robot in the trash
+Junk removed ==> Trash removed
+Dig up parts and salvage junk to get them. ==> Dig them up, or find them in trash.
+Buried under the junk. Clean the ground and see what surfaces. ==> Buried under the trash. Clean the ground to find it.
+Supply Drop! A crate landed %s of you. Clear the junk around it. ==> A supply crate landed %s of you. Clear the trash around it.
+Clear the junk around the crate ==> Clear the trash around the crate
+Junk from the glowing hex is worth 3x ==> Trash from the glowing hex is worth 3x
+Clear every piece of junk ==> Pick up every piece of trash
+Where: Wherever the junk is still piled up. ==> Where: Wherever trash is still piled up.
+
+# --- one name per thing: base (was also hub, station), rocket (was also shuttle), signal tower (was also relay), workbench (was also bench), robot (was also bot, helper), robots (was also fleet) ---
+No other hubs found yet. ==> No other bases found yet.
+Hubs ==> Bases
+%d built  ·  full: more spots with hub levels ==> %d built  ·  full: a higher base level gives more spots
+An old station off the route. Wake it for Parts. ==> An old base off the route. Wake it for parts.
+An old station off the route. Wake it for Cubes. ==> An old base off the route. Wake it for cubes.
+An old Settler cleanup station: pipe frame, tin roof, a bench. ==> An old Settler cleanup base: a pipe frame, a tin roof, a workbench.
+Depot Station ==> Depot
+No shuttle yet. Build it at the workbench when WREN finds a place to fly to. ==> No rocket yet. You can build one when WREN finds a place to fly to.
+Shuttle ==> Rocket
+A small one-seat shuttle, built on the pad. It flies Lumi to the other old bases. ==> A small one-seat rocket, built on the pad. It flies Lumi to the other old bases.
+A launch pad: rockets to the next district ==> A launch pad for the rocket
+Relay signal %d%%. WREN can reach you. ==> Signal %d%%. WREN can reach you.
+Relay signal %d%%. WREN comes through clearer. ==> Signal %d%%. WREN is clearer now.
+WREN can only reach you through the relay. Each tier makes her clearer. ==> WREN reaches you through the signal tower. Each level makes her clearer.
+Fix the Settlers' old bench: press  {interact} ==> Fix the Settlers' old workbench: press  {interact}
+Too heavy. Upgrade Lift at the bench. ==> Too heavy. Buy Lift Strength at the workbench.
+lantern bot ==> lantern robot
+Bots ==> Robots
+Fleet upgrades ==> Robot upgrades
+Style Lumi and every robot: colours, eyes, head pieces, toppers, fleet paint. New pieces unlock as you play. ==> Style Lumi and every robot: colours, eyes, head pieces, toppers, robot paint. New pieces unlock as you play.
+Survey ==> Map
+Verdance  ·  seed-keeper's survey ==> Verdance
+Globe map ==> Map
+Salvaged: %s ==> Found: %s
+Recovered: %s ==> Found: %s
+Compactor Pressure ==> Bale Pressure
+Auto Compactor ==> Auto Bale
+Laser Reach ==> Scoop Reach
+
+# --- the first hour: checklist, prompts, toasts ---
+Bring your chest to the trash bin ==> Empty your chest into the trash bin
+Your chest is empty. Scoop some trash first. ==> Your chest is empty. Pick up some trash first.
+A part is buried nearby! Walk toward it until it beeps, then dig it up. ==> A robot part is buried nearby. Walk toward it. When it beeps, dig.
+Your detector's found a robot part buried nearby. Follow the BURIED PART reading; it beeps once you're right on top of it. ==> A robot part is buried nearby. Follow the BURIED PART reading. It beeps when you stand on it.
+Baler in! Fill your chest, then press [%s] for a bale. ==> Baler fitted. Fill your chest, then press [%s] to make a bale.
+Hex clean! Green can grow here now. ==> Hex clean. Green can grow here now.
+Your robot cleaned a hex! It counts: %d / %d ==> Your robot cleaned a hex: %d / %d
+%s %s assembled. It looks around, then gets to work. ==> %s %s is built. It starts cleaning.
+%s %s assembled. It looks around, then gets to work.%s ==> %s %s is built. It starts cleaning.%s
+Lumi rattles back up into the yard. That was odd. ==> Lumi is back in the yard.
+Something surfaced in the cleared ground. A memory shard. ==> A memory shard lay under the trash.
+Something metal surfaced in the cleared ground. ==> Something metal lay under the trash.
+Air Scrubber online. The fans spin up with a long, dusty sigh. ==> Air Scrubber built. The sky clears faster now.
+Nothing new to build right now. New buildings unlock as you play. ==> Nothing new to build yet. More opens as the base grows.
+Snap! A %s for your Collection. ==> Photo taken: %s. It's in your Collection.
+Hello! Looking around. ==> Just built. Looking around.
+Good! Your robots will work here first. ==> Your robots will work here first.
+You can buy this now! ==> You can buy this now.
+The surge faded. Next time! ==> The surge faded.
+
+# --- Glim ---
+Glim! He held on to your pod the whole way down, just to stay with you. Welcome back, little light. ==> That's Glim. He held on to your pod the whole way down.
+Glim blinks awake. He held on to the pod the whole way down, just to stay with Lumi. ==> Glim is awake. He held on to the pod the whole way down.
+Tap %s: Glim scans your hex for junk you missed. Hold %s for his upgrades. ==> Tap %s: Glim shows the trash you missed. Hold %s: his upgrades.
+A little lantern bot flickers awake in the junk beside you: Glim! He'll light the way at night. ==> A small lantern robot wakes in the trash beside you. This is Glim. He lights the way at night.
+Something in the junk blinks back at you: Glim, a little lantern bot! He'll light the way at night. ==> Something in the trash blinks at you. This is Glim, a small lantern robot. He lights the way at night.
+All clear here! ==> Nothing left here.
+The little lantern bot who held on to your pod all the way down. Patch him up and he'll follow you and light the way. ==> The small lantern robot that held on to your pod. Repaired, he follows you and lights the way.
+A brighter, wider lantern for night shifts. ==> A brighter, wider light at night.
+Pings the junk left in your hex. Upgrades reach the hexes around you and recharge faster. ==> Shows the trash left in your hex. Upgrades reach the hexes around you and recharge faster.
+Glim pings on his own every few seconds. ==> Glim scans by himself every few seconds.
+A gentle tractor tug: tiny pieces scoot toward Lumi. ==> Small pieces slide toward Lumi.
+
+# --- cubes and parts ---
+Clean building blocks. The bin's recycler makes them from trash and bales. Everything is built from cubes, and bigger machines need many more. Pays for upgrades, robots, base levels, research, rockets and decorations. ==> Clean building blocks. The bin makes them from trash and bales. Everything is built from cubes. Bigger machines need many more.
+Robot parts and building stock salvaged from junk, dug up with the detector, or made by the recycler. Pays for robots and their Mk tiers, base levels, stations, Locker styles, rocket stages and outpost repairs. ==> Old machine parts. Found in trash, dug out of the ground, or made by the recycler. Robots and bigger builds need them.
+
+# --- upgrades ---
+Fit the bale press in your chest. A tight bale recycles with nothing wasted: far more cubes than loose trash. ==> A press inside your chest. A tight bale wastes nothing, so it makes far more cubes than loose trash.
+Stronger lift beams. Level 1: medium junk (jerrycans, crates). Level 2: large junk (tyres, TVs, fridges). ==> Lift heavier trash. Level 1: cans and crates. Level 2: tyres, TVs and fridges.
+Longer arms, wider sweeps. ==> A wider sweep.
+Oiled treads. Still squeaky. ==> Lumi rolls faster.
+Balance one more bale on your back. ==> Carry one more bale.
+Squish harder. Denser bales are worth more. ==> Press harder. A denser bale makes more cubes.
+Faster arms. Clinkier clinks. ==> Pick up trash faster.
+Presses a bale by itself when full. Perfect bales you press yourself still pay more. ==> Presses a bale by itself when the chest is full. A perfect bale pressed by hand still makes more cubes.
+A few loose pieces nearby drift toward you while scooping. Never heavy ones, never from inside a heap. ==> While you pick up trash, a few loose pieces nearby drift to you. Never heavy ones.
+A bigger search coil. Picks up buried parts from further away. ==> Finds buried parts from further away.
+A bigger motor on the conveyor feeder. Bales ride faster. ==> A stronger motor on the conveyor. Bales ride faster.
+Sharper shredder teeth and a hotter smelter. More parts per bale. ==> More parts from every bale.
+Longer focusing lenses: grab junk from further away. ==> Pick up trash from further away.
+Lock onto one more piece per scoop pulse. ==> Pick up one more piece at a time.
+Tunes the detector to strong pings: rare part signals show as a violet beam. ==> Rare buried parts show a violet beam.
+Little jets under the treads. Lumi floats over lakes instead of stopping at the shore. ==> Jets under the treads. Lumi floats across lakes.
+
+# --- robots and yard builds ---
+Small cleaner. Picks junk in its hex and leaves bales behind. ==> A small cleaner. It picks up the trash in a hex and leaves bales.
+Fork cart. Carries loose bales to the scale. ==> A fork cart. It carries bales to the scale.
+Hover pontoon bot with a net arm. Skims floating junk off the lake and leaves bales on the shore for haulers. ==> A floating robot with a net. It takes trash off the lakes and leaves bales on the shore.
+Salvaged pipe and corrugated iron over the workbench, with a work lamp. Shelter for the crew. ==> Pipe and sheet iron over the workbench, with a work lamp.
+A patched portable generator by the lean-to. It hums; the yard feels lived in. ==> A patched generator by the lean-to. Power for the yard.
+A chunky old CD player on a crate by the fence. Plays the discs you find. ==> An old CD player on a crate by the fence. It plays the discs you find.
+A robot workshop of its own in the yard. Walk up to it to build robots. ==> A robot workshop in the yard. Walk up to it to build robots.
+A little floating camera bot with a big lens for a face. Builds once; then he follows Lumi from base to base and photo mode opens. ==> A small floating camera robot. Once built, he follows Lumi and opens photo mode.
+A ribbed skip on a calibrated scale with a warning beacon. Honest weights, better pay. ==> A ribbed skip on a better scale. Bales make more cubes.
+A clean white shredder with twin rotors and a scanner seam. It shreds every bale and pays the best rate. ==> A shredder with twin rotors. It makes the most cubes from every bale.
+
+# --- WREN: one voice (a tired, kind ship's mind). Pools that speak in the first hours. ---
+...Lumi? ...It's WREN. Your tower's carrying me. Barely. Keep it standing. ==> Lumi. There you are.
+...there you are. The signal's thin, but it's ours. Hello again, Lumi. ==> Lumi. I hear you. Thin, but I hear you.
+Better. Less static. Keep building. ==> Better. I lose fewer of your words now.
+Much better. I can hear the wind on your end now. And I can tell you more. ==> Much better. I can hear the wind where you are.
+Clear as the garden deck. Now I can tell you everything I couldn't. ==> Clear now. As if you were still up here in the dome.
+...another... voice? No. It doesn't talk. It just hums. ==> One of the old cleaners, working again. I had stopped hoping to see that.
+...you made a friend. It's very small. ==> A robot at work down there. The first in three hundred years.
+{robot} is online. It looked at you for a full second before it got to work. I saw that. ==> {robot} is working. The first new robot on Verdance in three hundred years.
+A new robot. The old fleet used to hum like that, before the quiet. ==> A new robot. The old ones sounded just like that.
+{robot} reports for duty. Its first log entry is just the word 'can'. Fair. ==> {robot} is at work. The Settlers would know that sound.
+You're building a crew. The Settlers had a word for that. 'Department.' I don't miss it. ==> You are building a crew, Lumi. You won't be alone down there much longer.
+With enough parts, the Bot Bay can put a helper together. One button. ==> Robots are built from parts. Old electronics hold some. The ground holds more.
+Electronics junk sometimes hides parts. So does the ground, if you listen for it. ==> Parts hide in old electronics, and under the ground. Your detector beeps when one is near.
+...that's... us? It's mostly... orange. ==> That is Verdance. All of it.
+That's the whole planet. The blue is water. The orange is everything else that needs you. ==> The whole planet. Blue is water. The rest is waiting for you.
+Look at it spin. It doesn't know it's being looked at. ==> I have looked at this map every day for three hundred years. Today a part of it changed.
+Every lit hex on that map is yours. I counted. Twice. ==> Every lit hex on that map is one you cleaned.
+...dark... the dark used to frighten the fleet. Not you, though. ==> Night on your side. I'm still here.
+Night shift. I can see more stars than yesterday. You did that. ==> Night down there. Less haze than before. I can see your lamp.
+The sky's clearer at night now. I can almost see home. ==> The sky is clearer tonight. I can see your town from here.
+Moonlight on clean ground. I'm saving this one. ==> Clean ground under the stars. I waited a long time to see that.
+You're decorating. I approve. The cats are going to approve more. ==> A place to sit. The Settlers would like that.
+
+# --- CDs and the surge ---
+Something shiny turned up in the cleared rubble. An old CD! ==> An old CD lay under the trash.
+A scratched CD turned up in the rubble. ==> A scratched CD lay under the trash.
+Salvage Surge! A glowing hex %s of you: 3x cubes. ==> Salvage Surge. A glowing hex %s of you: 3x cubes.
+The surge faded. You grabbed %d pieces at triple value; they pay out when you bale. ==> The surge faded. You picked up %d pieces at 3x. They pay when you make a bale.
+You found a CD: %s! Press %s to play it any time. ==> You found a CD: %s. Press %s to play it any time.
+%d pieces grabbed at 3x ==> %d pieces picked up at 3x

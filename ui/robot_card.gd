@@ -127,7 +127,7 @@ func _ready() -> void:
 	_ups = VBoxContainer.new()
 	_ups.add_theme_constant_override("separation", 6)
 	vb.add_child(_ups)
-	_ups.add_child(BenchKit.caps(tr("Fleet upgrades")))
+	_ups.add_child(BenchKit.caps(tr("Robot upgrades")))
 	for uid: String in Economy.upgrade_order:
 		if str(Economy.upgrade_defs[uid].get("robot", "")) == type_id:
 			_add_up_row(uid)
@@ -230,7 +230,7 @@ func refresh() -> void:
 	var cap: int = fleet.crew_cap()
 	var in_crew: int = fleet.crew_size(crew)
 	_crew_pips.set_counts(mini(in_crew, cap), cap)
-	_crew_lbl.text = (tr("%d built  ·  full: more spots with hub levels") % n) if in_crew >= cap else (tr("%d built  ·  %d free") % [n, cap - in_crew])
+	_crew_lbl.text = (tr("%d built  ·  full: a higher base level gives more spots") % n) if in_crew >= cap else (tr("%d built  ·  %d free") % [n, cap - in_crew])
 	_mk_pips.set_counts(t + 1, Economy.robot_tiers.size())
 	if str(Economy.robots[type_id].get("role", "")) == "water" and fleet.water_net and n > 0:
 		var wn: WaterNet = fleet.water_net

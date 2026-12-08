@@ -791,7 +791,7 @@ func _build_stats() -> Control:
 	for t: String in Economy.junk_ids:
 		junk_rows.append([Color.html(str(Economy.junk_types[t].get("cube_color", "#888888"))).lightened(0.25), tr(str(Economy.junk_types[t].get("name", t))), _kg(Codex.junk_kg(t))])
 	junk_rows.append([UITheme.GOLD, tr("Total"), _kg(Codex.junk_kg("*"))])
-	var first: Control = _stat_card(grid, tr("Junk removed"), tr("by type"), junk_rows)
+	var first: Control = _stat_card(grid, tr("Trash removed"), tr("by type"), junk_rows)
 	_stat_card(grid, tr("Cleaning"), "", [
 		[UITheme.GOLD, tr("Hexes cleaned"), _int(st.get("hexes_cleaned", 0))],
 		[UITheme.GREEN, tr("Hexes restored"), _int(st.get("hexes_restored", 0))],

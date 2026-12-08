@@ -54,7 +54,7 @@ func build(type_id: String, at: Vector3) -> Robot:
 		(world.get("upgrades") as Node).call_deferred("close_screen")  # [v6crew] the first one: watch it roll out
 	GameState.inc_stat("robots_built")
 	EventBus.robot_built.emit(rname)
-	EventBus.toast.emit(tr("%s %s assembled. It looks around, then gets to work.") % [tr(str(Economy.robots[type_id]["name"])), rname], "story" if Once.take("toast_first_robot") else "reward")  # [v4calm] only the first
+	EventBus.toast.emit(tr("%s %s is built. It starts cleaning.") % [tr(str(Economy.robots[type_id]["name"])), rname], "story" if Once.take("toast_first_robot") else "reward")  # [v4calm] only the first
 	var stand_in := Robot.new()
 	stand_in.type_id = type_id
 	stand_in.robot_name = rname

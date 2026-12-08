@@ -656,7 +656,7 @@ func _update_supply() -> void:
 	for pid: int in zone:
 		alive += world.field.piece_alive[pid]
 	var need: int = maxi(1, int(ceil(int(active["n0"]) * 0.08)))
-	active["progress"] = tr("%d pieces of junk left around the crate") % maxi(alive - need, 0)
+	active["progress"] = tr("%d pieces of trash left around the crate") % maxi(alive - need, 0)
 	if bool(active["landed"]) and alive <= need:
 		var pos: Vector3 = active["pos"]
 		if is_instance_valid(crate):
@@ -732,12 +732,12 @@ func _update_surge(_delta: float) -> void:
 			var pid: int = pids[rng.randi() % pids.size()]
 			if world.field.piece_alive[pid] == 1:
 				Vfx.burst("sparkle", world.field.piece_pos[pid] + OrbitUp.up(world.field.piece_pos[pid]) * 0.2, Color(1.0, 0.85, 0.35), 0.25)
-	active["progress"] = tr("%d pieces grabbed at 3x") % int(active.get("took", 0))
+	active["progress"] = tr("%d pieces picked up at 3x") % int(active.get("took", 0))
 	if float(active["left"]) <= 0.0 or world.field.is_clean(h):
 		var took: int = int(active.get("took", 0))
 		if took >= 20:
 			_pay({"trinket_chance": float(def("salvage_surge").get("reward", {}).get("trinket_chance", 0.15))}, world.patch.global_position, "salvage_surge")
-		_finish(took > 0, (tr("The surge faded. You grabbed %d pieces at triple value; they pay out when you bale.") % took) if took > 0 else tr("The surge faded. Next time!"))
+		_finish(took > 0, (tr("The surge faded. You picked up %d pieces at 3x. They pay when you make a bale.") % took) if took > 0 else tr("The surge faded."))
 
 
 # --- Rain shower -------------------------------------------------------------------------------

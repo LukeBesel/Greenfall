@@ -74,16 +74,16 @@
        "hint": "The fuel works. The tanks under the Tall Stack are still full."},
       {"site": 5, "order": 7, "id": "bus_depot", "name": "Bus Depot", "town": "oldtown",
        "landmark": {"kind": "old_bus", "name": "Last Bus"},
-       "desc": "An old station off the route. Wake it for Parts.", "gift": {"parts": 250}},
+       "desc": "An old base off the route. Wake it for parts.", "gift": {"parts": 250}},
       {"site": 1, "order": 8, "id": "crane_court", "name": "Crane Court", "town": "downtown",
        "landmark": {"kind": "tower_crane", "name": "Tower Crane"},
-       "desc": "An old station off the route. Wake it for Cubes.", "gift": {"cubes": 20000}},
+       "desc": "An old base off the route. Wake it for cubes.", "gift": {"cubes": 20000}},
       {"site": 3, "order": 9, "id": "tank_hill", "name": "Tank Hill", "town": "suburb",
        "landmark": {"kind": "water_tower", "name": "Hill Tank"},
        "desc": "An old station off the route. Wake it for Seeds.", "gift": {"seeds": 120}},
       {"site": 6, "order": 10, "id": "lake_light", "name": "Lake Light", "town": "suburb",
        "landmark": {"kind": "lighthouse", "name": "Lighthouse"},
-       "desc": "An old station off the route. Wake it for Cubes.", "gift": {"cubes": 30000}}
+       "desc": "An old base off the route. Wake it for cubes.", "gift": {"cubes": 30000}}
     ]
   },
   "rime": {

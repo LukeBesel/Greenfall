@@ -442,7 +442,7 @@ func _refresh_visibility() -> void:
 			PropColliders.set_active(n, n.visible)  # [world2]
 			if n.visible and not was and not is_found(id):
 				Vfx.burst("sparkle", n.global_position + OrbitUp.up(n.global_position) * 0.5, Color(0.6, 0.95, 1.0))
-				EventBus.toast.emit(tr("Something metal surfaced in the cleared ground."), "info")
+				EventBus.toast.emit(tr("Something metal lay under the trash."), "info")
 		elif bool(e["final"]):
 			n.visible = is_found(id) or _parts_seen(id).size() >= int(e["def"].get("parts", 1))
 			PropColliders.set_active(n, n.visible)  # [world2]
