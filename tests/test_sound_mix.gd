@@ -154,3 +154,32 @@ func test_a_new_planet_can_borrow_a_score_and_keep_its_own_songs_and_bed() -> vo
 	assert_eq(Audio.get_planet_id(), "nova")
 	assert_true(Audio.set_planet_theme("verdance"))
 	assert_eq((Audio._ambience.active_loops() as Array).size(), 0, "Verdance's planet bed is empty: wildlife and town life are its bed")
+
+
+## Yard machines are heard from where they stand (Audio.play_machine): full level near the
+## camera, softer with distance, silent past 60 m. They played at one level wherever Lumi was.
+func test_a_machine_far_away_is_not_heard() -> void:
+	var cam := Camera3D.new()
+	add_child_autofree(cam)
+	cam.make_current()
+	var machine := Node3D.new()
+	add_child_autofree(machine)
+	var before: int = Audio._voices_of(Audio.streams_of("clunk"))
+	machine.global_position = cam.global_position + Vector3(Audio.MACHINE_FAR_M + 40.0, 0, 0)
+	Audio.game_t += 10.0
+	Audio.play_machine("clunk", machine, 1.0, -4.0)
+	assert_eq(Audio._voices_of(Audio.streams_of("clunk")), before, "a machine 100 m away: nothing")
+	machine.global_position = cam.global_position + Vector3(5.0, 0, 0)
+	Audio.game_t += 10.0
+	Audio.play_machine("clunk", machine, 1.0, -4.0)
+	assert_gt(Audio._voices_of(Audio.streams_of("clunk")), before, "the same machine beside Lumi is heard")
+	for f: String in ["depot", "auto_baler", "recycler", "conveyor"]:
+		var code: String = FileAccess.get_file_as_string("res://automation/%s.gd" % f)
+		assert_false(code.contains("Audio.play(\"clunk\"") or code.contains("Audio.play(\"thud\""), "%s plays its knocks from where it stands" % f)
+
+
+func test_the_band_ding_is_muted_and_the_ding_is_soft_and_varied() -> void:
+	assert_lte(SoundCfg.sound_db("ding", "band"), -60.0, "the chest entering its band no longer dings: the bale itself rewards")
+	assert_lte(SoundCfg.sound_db("ding"), -4.0)
+	assert_gte(SoundCfg.pitch_spread("ding"), 0.05)
+	assert_gte(float(SoundCfg.soften("ding")[0]), 30.0, "softer when it comes again within half a minute")

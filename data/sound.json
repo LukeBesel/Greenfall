@@ -45,6 +45,7 @@
  },
  "_doc_sound_db_v10": "[v10snd] Measured in play (autoplay, --sound-log, loudest 400 ms of each sound + the dB it is played at): the scoop's clink sits at -34 dB; before this pass buy was at -18..-22, fanfare -23, chime -25 (up to -20), coin -27, ding -29, the score's stingers peaked at -11 dBFS, and the baler's crunch, pop, hydraulic, clunk and groan sat at -22..-24. Now the reward sounds land at about -30 (-32 with the Reward sounds slider at its start level), a little over the scoop; the machine sounds come 3-4 dB down. sting_db: the score's stingers (upgrade, level up, robot built, hex clean).",
  "sting_db": -6.0,
+ "_doc_ding": "The ding played about six times a minute for the whole game from two calls half a second apart: the chest entering its perfect band (player/patch.gd, tag band once that call passes it) and a perfect bale. One meaning, one sound: band:ding is muted in sound_db, so only the bale itself rewards. The ding is 3 dB lower, softer still when it comes again within 30 s (variety.soften), and never at the same pitch twice (variety.pitch_spread).",
  "_doc_crew": "The globe's robots at work (audio/crew_sounds.gd): a robot with a body near Lumi is heard when it takes a piece (scoop), sets down a bale (press), a Haul Bug loads one (load) or tips at the bin (tip), or it greets Lumi (hello). wait_s: after an action is heard, the next one of that kind waits a random time from [shortest, longest] game seconds, for the whole crew together, so a busy crew is a sparse irregular patter and not a metronome. servo_chance: share of scoop ticks that also get the arm's whir. near_m: full level within this of the camera. far_m: silent past this.",
  "crew": {"wait_s": {"scoop": [4.0, 11.0], "press": [3.0, 8.0], "load": [3.0, 8.0], "tip": [3.0, 8.0], "hello": [2.0, 4.0]}, "servo_chance": 0.35, "near_m": 9.0, "far_m": 42.0},
  "_doc_sting_gap_s": "The shortest real time between two of the same stinger (upgrade, hex_clean, level_up, robot_built, first_sprout, motif; _default for the rest). Seven upgrades bought in a row played seven stingers on top of each other.",
@@ -57,7 +58,8 @@
   "fanfare": -7.0,
   "chime": -8.0,
   "coin": -5.0,
-  "ding": -1.0,
+  "ding": -4.0,
+  "band:ding": -80.0,
   "crunch": -4.0,
   "pop": -4.0,
   "hydraulic": -4.0,
@@ -105,9 +107,9 @@
    "coin": [30.0, 1.0, 3.0],
    "chime": [20.0, 2.0, 6.0],
    "sparkle": [10.0, 1.5, 4.5],
-   "ding": [8.0, 1.5, 4.5]
+   "ding": [30.0, 1.5, 6.0]
   },
-  "pitch_spread": {"beam_hum": 0.06, "coin": 0.03, "thunk": 0.05, "crunch": 0.06, "hydraulic": 0.04, "groan": 0.05, "clunk": 0.05, "pop": 0.05},
+  "pitch_spread": {"beam_hum": 0.06, "ding": 0.05, "coin": 0.03, "thunk": 0.05, "crunch": 0.06, "hydraulic": 0.04, "groan": 0.05, "clunk": 0.05, "pop": 0.05},
   "ladder_roots": [0, 2, -3, -5]
  },
  "_doc_wildlife": "[v9s] The wildlife's calls (fauna/fauna.gd), every planet. gap_s: [shortest, longest] seconds between two calls of a category: call (every bird call in the game shares one clock, also the life bed's birds; twice as long at night), flutter (a flock's wings), frog (all frogs share one clock, mostly near the short end with now and then a long hush; frog_night_mult at night). species_gap_s: one kind of call never twice within about this many seconds. calls_per_min: at most this many bird calls in any minute. While Lumi stands still the bird gap grows from 1x at still_after_s to still_mult at still_full_s. phrase: sound -> [chance, shortest s, longest s]: after a call the same bird calls once more that much later (another take), then silence.",

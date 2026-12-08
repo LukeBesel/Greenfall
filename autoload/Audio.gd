@@ -57,6 +57,8 @@ var _duck: float = 0.0  # 0..1, smoothed
 const HUSH_FADE_S: float = 1.5
 var _hush_by: Dictionary = {}  # owner -> true
 var _hush: float = 0.0  # 0..1, smoothed
+const MACHINE_NEAR_M: float = 12.0
+const MACHINE_FAR_M: float = 60.0
 var _loop_tune: Dictionary = {}  # loop name -> pitch factor picked when it last started
 var _sting_last: Dictionary = {}  # sting name -> real second it last played
 var _tunes_hush: bool = false  # [tunes] a song (or the quiet between songs) owns the music
@@ -331,6 +333,23 @@ func play_at(sound: String, at: Vector3, pitch: float = 1.0, volume_db: float = 
 	if far_m > 0.0 and d > far_m:
 		return
 	play(sound, pitch, volume_db - 20.0 * log(maxf(d, near_m) / near_m) / log(10.0), jitter, tag)
+
+
+## A machine in the world (the bin, the auto baler, the recycler, a conveyor, an outpost): heard
+## from where it stands. Full level within 12 m of the camera, softer with distance, silent past
+## 60 m. They played at one level wherever Lumi was: a Haul Bug tipping bales at the home bin
+## clunked and paid out in her ear on the far side of the planet. (Their camera shakes got the
+## same rule on the calm track: full to 12 m, none from 30 m.)
+func play_machine(sound: String, from: Node3D, pitch: float = 1.0, volume_db: float = 0.0, jitter: float = 0.04) -> void:
+	if from == null or not from.is_inside_tree():
+		play(sound, pitch, volume_db, jitter)
+		return
+	play_at(sound, from.global_position, pitch, volume_db, jitter, "", MACHINE_NEAR_M, MACHINE_FAR_M)
+
+
+## The pitch of step `step` of the rising scale play_scale uses.
+func scale_pitch(step: int) -> float:
+	return pow(2.0, PENTATONIC[clampi(step, 0, PENTATONIC.size() - 1)] / 12.0)
 
 
 ## Distance from the listener (the current 3D camera) to a world point; 0 with no camera.
