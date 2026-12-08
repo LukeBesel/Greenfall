@@ -9,6 +9,7 @@ extends RefCounted
 ##   sell   the bale picked up, carried and put on the scale
 ##   hex    a hex a few pieces short of clean: the last pieces go and the hex finishes
 ##   robot  a Scoopie working next to Lumi
+##   guide  the one guide (beam, ring, arrows) seen from 40, 18 and 6 m (add --orbit-time=T for the hour)
 ## tools/fx_sheet.py makes contact sheets of the folder. Prints [fx-burst] lines.
 
 const TAG: String = "[fx-burst]"
@@ -80,6 +81,7 @@ static func run_dev(so: SliceOrbit) -> void:
 			"sell": await _sell()
 			"hex": await _hex()
 			"robot": await _robot()
+			"guide": await _guide()
 	print("%s done" % TAG)
 	WalkHome.tree.quit(0)
 
@@ -289,6 +291,32 @@ static func _robot() -> void:
 	WalkHome.so.cam.snap()
 	await _grab("robot", 40)
 
+
+
+static func _guide() -> void:
+	var way: Variant = WalkHome.ob.waypoint_target()
+	for k: int in 40:
+		if way is Vector3:
+			break
+		await WalkHome.tree.create_timer(0.5).timeout
+		way = WalkHome.ob.waypoint_target()
+	if not (way is Vector3):
+		print("%s guide: the goal has no place to point at" % TAG)
+		return
+	var at: Vector3 = way
+	var up: Vector3 = at.normalized()
+	var side: Vector3 = _home - at
+	side = side - up * side.dot(up)
+	side = side.normalized() if side.length() > 0.5 else SphereGrid.frame(up).x
+	for d: float in [40.0, 18.0, 6.0]:
+		WalkHome._stand(at + side * d, at)
+		WalkHome.so.cam.snap()
+		await WalkHome.tree.create_timer(3.0).timeout  # the guide holds, then fades in
+		var keep: int = _every
+		_every = 1
+		await _grab("guide%02d" % int(d), 1)
+		_every = keep
+	print("%s guide: at %s" % [TAG, str(at)])
 
 # --- [fx] --fx-walk: the clean trail and the hex's wipe, played with real keys (headless) ----------
 ## Lumi scoops in an open junk hex: the ground map is swept where a piece was taken and not where

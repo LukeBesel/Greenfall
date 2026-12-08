@@ -497,7 +497,7 @@ msgstr ""
 msgid "No Baler yet. Bring your chest to the bin."
 msgstr ""
 
-#: core/pace.gd:323 systems/events.gd:513 ui/goals_panel.gd:284
+#: core/pace.gd:323 systems/events.gd:511 ui/goals_panel.gd:284
 msgid "+%s cubes"
 msgstr ""
 
@@ -2550,95 +2550,91 @@ msgstr ""
 msgid "north-west"
 msgstr ""
 
-#: systems/events.gd:473
-msgid "STREAK x%d  +%d%%"
-msgstr ""
-
-#: systems/events.gd:521 systems/lumi_level.gd:218
+#: systems/events.gd:519 systems/lumi_level.gd:218
 msgid "+%d seeds"
 msgstr ""
 
-#: systems/events.gd:659
+#: systems/events.gd:657
 msgid "%d pieces of junk left around the crate"
 msgstr ""
 
-#: systems/events.gd:684
+#: systems/events.gd:682
 msgid "Supply crate opened: %s"
 msgstr ""
 
-#: systems/events.gd:686
+#: systems/events.gd:684
 msgid "The supply crate's beacon timed out and a drone hauled it back up. Another will come."
 msgstr ""
 
-#: systems/events.gd:735
+#: systems/events.gd:733
 msgid "%d pieces grabbed at 3x"
 msgstr ""
 
-#: systems/events.gd:740
+#: systems/events.gd:738
 msgid "The surge faded. You grabbed %d pieces at triple value; they pay out when you bale."
 msgstr ""
 
-#: systems/events.gd:740
+#: systems/events.gd:738
 msgid "The surge faded. Next time!"
 msgstr ""
 
-#: systems/events.gd:789
+#: systems/events.gd:787
 msgid "Every plant is drinking"
 msgstr ""
 
-#: systems/events.gd:799
+#: systems/events.gd:797
 msgid "The rain moves on. The ground soaked it up: %s"
 msgstr ""
 
-#: systems/events.gd:820
+#: systems/events.gd:818
 msgid "E   fix %s's hiccup"
 msgstr ""
 
-#: systems/events.gd:847
+#: systems/events.gd:845
 msgid "%s is %d m away"
 msgstr ""
 
-#: systems/events.gd:849
+#: systems/events.gd:847
 msgid "%s shook off its hiccups on its own. It looks embarrassed."
 msgstr ""
 
-#: systems/events.gd:863
+#: systems/events.gd:861
 msgid "%s is fixed and back to work. %s"
 msgstr ""
 
-#: systems/events.gd:917
+#: systems/events.gd:915
 msgid "Wildlife Visit: %s"
 msgstr ""
 
-#: systems/events.gd:918
+#: systems/events.gd:916
 msgid "E   take a photo of the %s"
 msgstr ""
 
-#: systems/events.gd:959
+#: systems/events.gd:957
 msgid "%s, %d m away"
 msgstr ""
 
-#: systems/events.gd:962
+#: systems/events.gd:960
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr ""
 
-#: systems/events.gd:992
+#: systems/events.gd:990
 msgid "Snap! The %s is in your Collection. %s"
 msgstr ""
 
-#: systems/events.gd:992
+#: systems/events.gd:990
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr ""
 
-#: systems/events.gd:1043
+#: systems/events.gd:1041
 msgid "Signal %d%%"
 msgstr ""
 
-#: systems/events.gd:1047
+#: systems/events.gd:1045
 msgid "That was the signal: a stash with a rare part inside. %s"
 msgstr ""
 
-#: systems/events.gd:1049
+#: systems/events.gd:1047
 msgid "The signal faded. The part is still down there; the detector will find it."
 msgstr ""
 
