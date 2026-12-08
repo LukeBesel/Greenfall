@@ -5,12 +5,23 @@ extends Node3D
 ##   godot --path . res://planet/planets/rime/site_preview.tscn -- --site=hub_camp
 ##     --site-stage=0..2 --site-restore=0..1 --site-cam=dist,pitch_deg,yaw_deg[,fov[,target_y]]
 ##     --site-lumi=x,z (Lumi hovering there) --time=0..1 (sun) --shot=... --shot-delay=S --quit-after=S
+##     --site-variant=0|1 (opts.hub.variant) --site-seed=N --site-stats (draw calls / primitives after 3 s)
+##     --site-orbit=deg_per_s (camera circles the target) --site-flip=S (ruin -> restored at S seconds)
+##     --site-anchors (orange posts on the anchors() spots)
 
 var site: RimeHubSite
 var sun: DirectionalLight3D
 var _lumi: Node3D
 var _t: float = 0.0
 var _night: bool = false
+var _cam: Camera3D
+var _cam_d: float = 70.0
+var _cam_p: float = 0.4
+var _cam_y: float = 0.5
+var _cam_t := Vector3.ZERO
+var _orbit: float = 0.0
+var _flip: float = -1.0
+var _stats_done: bool = false
 
 
 func _ready() -> void:
@@ -78,7 +89,28 @@ func _ready() -> void:
 		env.fog_light_color = Color(0.1, 0.14, 0.24)
 		_night = true
 	var id: String = DevHooks.get_s("site", "hub_camp")
-	site = RimeHubSite.place(id, self, int(DevHooks.get_f("site-stage", 0.0)), DevHooks.get_f("site-restore", 0.0))
+	var opts: Dictionary = {"hub": {"variant": int(DevHooks.get_f("site-variant", 0.0))}}
+	if DevHooks.has("site-seed"):
+		opts["seed"] = int(DevHooks.get_f("site-seed", 0.0))
+	site = RimeHubSite.place(id, self, int(DevHooks.get_f("site-stage", 0.0)), DevHooks.get_f("site-restore", 0.0), opts)
+	_orbit = DevHooks.get_f("site-orbit", 0.0)
+	_flip = DevHooks.get_f("site-flip", -1.0)
+	if DevHooks.has("site-anchors"):
+		var an: Dictionary = site.anchors()
+		for nm: String in an:
+			var mi := MeshInstance3D.new()
+			var cm := CylinderMesh.new()
+			cm.top_radius = 0.25
+			cm.bottom_radius = 0.25
+			cm.height = 3.0
+			var am := StandardMaterial3D.new()
+			am.albedo_color = Color(1.0, 0.3, 0.9) if nm == "rocket_pad" else Color(1.0, 0.5, 0.1)
+			am.emission_enabled = true
+			am.emission = am.albedo_color
+			cm.material = am
+			mi.mesh = cm
+			mi.position = (an[nm][0] as Vector3) + Vector3(0, 1.5, 0)
+			add_child(mi)
 	if DevHooks.has("site-lumi"):
 		var lp: PackedStringArray = DevHooks.get_s("site-lumi", "0,0").split(",")
 		_lumi = PatchModel.new()
@@ -95,6 +127,11 @@ func _ready() -> void:
 	cam.far = 3000.0
 	add_child(cam)
 	cam.position = target + Vector3(sin(yaw) * cos(pitch), sin(pitch), cos(yaw) * cos(pitch)) * dist
+	_cam = cam
+	_cam_d = dist
+	_cam_p = pitch
+	_cam_y = yaw
+	_cam_t = target
 	cam.look_at(target, Vector3.UP)
 	cam.current = true
 	if _night:
@@ -104,5 +141,20 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
+	if _orbit != 0.0 and _cam:
+		var yw: float = _cam_y + deg_to_rad(_orbit) * _t
+		_cam.position = _cam_t + Vector3(sin(yw) * cos(_cam_p), sin(_cam_p), cos(yw) * cos(_cam_p)) * _cam_d
+		_cam.look_at(_cam_t, Vector3.UP)
+	if _flip >= 0.0 and _t >= _flip and site.stage == 0:
+		site.set_state(1, 1.0)
+	if not _stats_done and DevHooks.has("site-stats") and Time.get_ticks_msec() > 6000:
+		var vp: Viewport = get_viewport()
+		_stats_done = vp.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE, Viewport.RENDER_INFO_DRAW_CALLS_IN_FRAME) > 0
+		if not _stats_done:
+			return
+		print("[site-stats] %s draw_calls=%d primitives=%d objects=%d" % [site.site_id,
+			vp.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE, Viewport.RENDER_INFO_DRAW_CALLS_IN_FRAME),
+			vp.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE, Viewport.RENDER_INFO_PRIMITIVES_IN_FRAME),
+			vp.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE, Viewport.RENDER_INFO_OBJECTS_IN_FRAME)])
 	if _lumi:
 		_lumi.position.y = 0.36 + sin(_t * 1.7) * 0.05
