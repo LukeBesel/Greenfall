@@ -10,30 +10,30 @@
   "brief": {
     "lines": [
       "Lumi... it's WREN. Can you hear me? I can hardly reach you down there.",
-      "Fix the old workbench. Pick up trash, find parts, and build a signal tower so we can [glitch]talk ag—[/glitch]"
+      "Fix the old workbench. Pick up trash, find parts, and build a signal tower so we can [glitch]talk ag[/glitch]"
     ]
   },
   "objectives": [
     {
       "id": "dump3",
       "text": "Fill the trash bin 3 times", "short": "Fill the bin",
-      "desc": "The bin turns trash into cubes. The bench builds with them.",
+      "desc": "The old bin still turns trash into cubes to build with.",
       "type": "stat",
       "key": "junk_dumps",
       "target": 3,
       "lines": [
-        "Start small, Lumi. Every load in the bin earns cubes."
+        "Start small, Lumi. That bin has not been fed in three hundred years."
       ]
     },
     {
       "id": "compartment",
       "text": "Buy a bigger chest",
-      "desc": "Workbench: Chest Size. Fewer trips to the bin.",
+      "desc": "A bigger chest means fewer walks to the bin.",
       "type": "upgrade",
       "key": "compartment_size",
       "target": 1,
       "lines": [
-        "A bigger chest means fewer trips. The bench can fit one."
+        "That workbench was built to last. It can still fit you a bigger chest."
       ]
     },
     {
@@ -44,38 +44,38 @@
       "key": "baler",
       "target": 1,
       "lines": [
-        "Save up for the Baler. A tight bale wastes nothing, so it makes far more cubes."
+        "The Settlers baled everything. They could not stand waste."
       ]
     },
     {
       "id": "power",
       "text": "Sell 3 bales",
-      "desc": "Press {cube} for a bale. Cubes for the signal tower.",
+      "desc": "The signal tower needs cubes. Press {cube} to make a bale.",
       "type": "stat",
       "key": "cubes_cashed",
       "target": 3,
       "lines": [
-        "Carry bales to the scale by the bin. Three of them make plenty of cubes."
+        "Three bales should be enough for a tower. I have done the sums."
       ]
     },
     {
       "id": "tower",
       "text": "Build the signal tower",
-      "desc": "Workbench, Build tab. Then WREN can talk to you.",
+      "desc": "With a tower, WREN can reach you again.",
       "type": "tower",
       "target": 1,
       "lines": [
-        "Build the tower, Lumi. Then I can stay with you."
+        "Build it, Lumi. I would like to hear more than static."
       ]
     },
     {
       "id": "glim",
       "text": "Repair Glim",
-      "desc": "Build tab. He lights the dark and finds missed trash.",
+      "desc": "He lights the dark and spots trash you missed.",
       "type": "flag",
       "key": "glim_repaired",
       "target": 1,
-      "lines": ["Lumi... something's still holding on to your pod. Small. Lantern-shaped. Patch him up at the bench."]
+      "lines": ["Something is still holding on to your pod. It held on the whole way down."]
     },
     {
       "id": "hex",
@@ -86,28 +86,28 @@
       "target": 1,
       "hex": true,
       "lines": [
-        "First, one clean hex. Clear the outlined one. Green starts on clean ground."
+        "One patch first. I want to see what is under there."
       ]
     },
     {
       "id": "bench2",
       "text": "Build the Bot Bay",
-      "desc": "Workbench, Build tab. One small robot can't do it all.",
+      "desc": "One small robot cannot clean a whole planet.",
       "type": "bench",
       "target": 2,
       "lines": [
-        "Build a Bot Bay, Lumi. You shouldn't do this alone."
+        "The Settlers never sent one robot to do a job. Neither will I."
       ]
     },
     {
       "id": "robot",
       "text": "Build your first robot",
-      "desc": "Press {interact} at the Bot Bay. Robots clean for you.",
+      "desc": "Press {interact} at the Bot Bay. It cleans beside you.",
       "type": "robot",
       "key": "any",
       "target": 1,
       "lines": [
-        "The Bot Bay hums! Walk up to it and build a helper."
+        "The Bot Bay is humming. I had forgotten that sound."
       ]
     },
     {
@@ -124,61 +124,61 @@
     {
       "id": "robot2",
       "text": "Build a second robot",
-      "desc": "Bot Bay. Two robots clean twice as fast.",
+      "desc": "Two robots clean twice as fast.",
       "type": "robot",
       "key": "any",
       "target": 2,
       "lines": [
-        "One robot can't clean a whole planet. Build another at the Bot Bay."
+        "It is a big planet, and that is a small robot."
       ]
     },
     {
       "id": "haul",
       "text": "Build a Haul Bug",
-      "desc": "Bot Bay. It sells your robots' bales for you.",
+      "desc": "It carries your robots' bales to the scale.",
       "hint": "Keep cleaning. WREN is looking for Haul Bug plans.",
       "wait_flag": "haul_rig",
       "type": "robot",
       "key": "haulbug",
       "target": 1,
       "lines": [
-        "A Haul Bug carries bales for you. Build one at the Bot Bay."
+        "Your robots are leaving bales all over the street. Someone has to carry them."
       ]
     },
     {
       "id": "hex10",
       "text": "Clean 10 hexes",
-      "desc": "Your robots help. The more is clean, the faster it greens.",
+      "desc": "The more ground is clean, the faster it all turns green.",
       "type": "stat",
       "key": "hexes_cleaned",
       "target": 10,
       "lines": [
-        "On to ten clean hexes. Your robots are learning from you, Lumi."
+        "From up here I can see a green spot on Verdance. It is small. I can see it."
       ]
     },
     {
       "id": "base2",
       "text": "Rebuild the base to level 2", "short": "Base to level 2",
-      "desc": "Workbench, Upgrades tab. A bigger base powers more robots.",
+      "desc": "A bigger base makes power for more robots.",
       "type": "hub_level",
       "target": 2,
       "lines": [
-        "A bigger base makes more power, and power runs robots. Rebuild it at the workbench."
+        "Walls and a door would be nice. You have lived in a lean-to long enough."
       ]
     },
     {
       "id": "shuttle",
-      "text": "Build the shuttle",
-      "desc": "Workbench, Build tab. It flies you to Garden Row.",
+      "text": "Build the rocket",
+      "desc": "It flies you to Garden Row, the next base.",
       "type": "build",
       "key": "shuttle",
       "target": 1,
       "sets_flag": "shuttle_plans",
       "say_all": true,
       "lines": [
-        "Lumi, the Cradle still can't find the way down. Our signal is too weak.",
+        "The Cradle still cannot find the way down, Lumi. Our signal is too weak.",
         "Verdance has six old bases. Each one you wake makes the signal stronger.",
-        "The next one is Garden Row. Too far to walk. Build a shuttle on the pad and fly there."
+        "The nearest one is on the coast, too far to walk. The pad here can still take a rocket."
       ]
     },
     {
@@ -212,35 +212,35 @@
     {
       "id": "tower2",
       "text": "Boost the signal tower",
-      "desc": "Workbench. A stronger signal lets WREN look further.",
+      "desc": "A stronger signal lets WREN look further.",
       "type": "tower",
       "target": 2,
       "lines": [
-        "Boost the tower. With a stronger signal I can look further for you."
+        "I can see as far as the hills now. I would like to see past them."
       ]
     },
     {
       "id": "research1",
       "text": "Finish a research project",
-      "desc": "Workbench, Research tab. Research unlocks new robots.",
+      "desc": "Old plans teach the workbench to build new machines.",
       "hint": "First add the Research Desk: workbench, Upgrades tab.",
       "needs_bench": 3,
       "type": "stat",
       "key": "research_done",
       "target": 1,
       "lines": [
-        "Your bench can study now. Research unlocks new machines."
+        "The Settlers left plans in everything they built. Your workbench can read them."
       ]
     },
     {
       "id": "hex20",
       "text": "Clean 20 hexes",
-      "desc": "More clean ground means more room to grow.",
+      "desc": "Green ground gives green light for your Bloom Core.",
       "type": "stat",
       "key": "hexes_cleaned",
       "target": 20,
       "lines": [
-        "Twenty hexes next. The air already smells different."
+        "The air over the base is clearing. I can see your shadow from here."
       ]
     },
     {
@@ -253,11 +253,11 @@
     {
       "id": "base3",
       "text": "Rebuild the base to level 3", "short": "Base to level 3",
-      "desc": "Upgrades tab. A stronger base runs bigger machines.",
+      "desc": "A stronger base can run bigger machines.",
       "type": "hub_level",
       "target": 3,
       "lines": [
-        "One more base level, Lumi. Bigger machines need a stronger base."
+        "A second building and a radio mast. It will look like a real base again."
       ]
     },
     {
