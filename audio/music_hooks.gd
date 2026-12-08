@@ -92,6 +92,10 @@ func _tunes_setup() -> void:
 	var d: Node = Tunes.director()
 	if d and world.get("patch") != null:
 		d.set("listener", world.patch)
+	var crew := CrewSounds.new()  # the globe's robots at work (audio/crew_sounds.gd)
+	crew.name = "CrewSounds"
+	crew.world = world
+	add_child(crew)
 
 
 func _exit_tree() -> void:
