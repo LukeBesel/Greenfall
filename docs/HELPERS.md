@@ -104,6 +104,10 @@ build bakes black). Look tools: `tools/art_shots.sh`, `tools/frame_stats.py`, `t
 - **A6 art-fauna** (`art/fauna`): animals and small life. Owns `fauna/**`, `art/models/fauna/**`. List: cats, birds, fish and the
   rest look and move like animals (the owner heard a cat that sounded like a helicopter and saw odd ears and fur); they arrive as
   land gets clean and make the world feel alive, calmly; perches and paths that never put an animal inside geometry.
+- **A7 art-landmarks** (`art/landmarks`, from `wt/art-main`; run by the project thread "Redesign Greenfall buildings"): the nine
+  hub landmarks and the Future Layer. Owns `planet/sites/hub_landmarks.gd`, `planet/sites/hub_landmark_node.gd`,
+  `data/landmarks.json`, `planet/future_layer.gd`, `planet/future_layer_sphere.gd`, its lineup tool, `tests/test_landmarks_*.gd`.
+  Visuals only (kinds, foot, solids, kiosk spot and states unchanged); the Future Layer pulled back from "everything glows".
 - **G1 goals** (`game/goals`, from `wt/v13goals`): planting removed, cleaned land greens by itself, short goal chain. Owns `story/**`
   (not the film: `story/intro.gd`, `story/space_stage.gd`; not guidance: `story/waypoint.gd`, `story/tutorial*.gd`, see G12), `plants/**` logic, `data/objectives.json`, goals/achievements/requests/
   research data, `autoload/SaveManager.gd`, `autoload/GameState.gd`, `tools/goal_audit.gd`, `tools/walk_goals.gd`, `tools/walk_home.gd`.
@@ -190,6 +194,7 @@ build bakes black). Look tools: `tools/art_shots.sh`, `tools/frame_stats.py`, `t
 | G9 feel | game/feel | session_01RfzdfEqMCQdqFoiYpKFVNX |
 | G10 words | game/words | session_01RfzdfDhPBcrPQK9y25Ycr6 |
 | G11 robots | game/robots | session_01RfzdfGmaHT1r9gJRVte9eq |
+| A7 art-landmarks | art/landmarks | session_01RfzdfCxHbzeveTxzj6iFQw (project thread) |
 | G12 guidance | game/guide | session_01RfzdfFeWMp7xjsvowacY5d (project thread) |
 | Q1 broad bug hunt | qa/bugs | session_01RfzdfEaNHJLxxtcM55kvpB (project thread) |
 
