@@ -1144,33 +1144,37 @@ msgstr "Mirar arriba"
 msgid "Ride the hover-sled"
 msgstr "Sube al trineo flotante"
 
-#: robots/fleet.gd:147
+#: robots/fleet.gd:145
+msgid "Built on %s"
+msgstr "Se construye en %s"
+
+#: robots/fleet.gd:149
 msgid "Locked · research %s"
 msgstr "Bloqueado · investigación %s"
 
-#: robots/fleet.gd:149
+#: robots/fleet.gd:151
 msgid "Crew full (%d/%d): upgrade the base"
 msgstr "Equipo completo (%d/%d): mejora la base"
 
-#: robots/fleet.gd:151 robots/fleet.gd:227
+#: robots/fleet.gd:153 robots/fleet.gd:229
 msgid "Not enough parts"
 msgstr "No hay suficientes piezas"
 
-#: robots/fleet.gd:153 robots/fleet.gd:229 robots/water_net.gd:149
+#: robots/fleet.gd:155 robots/fleet.gd:231 robots/water_net.gd:149
 #: systems/research.gd:213 systems/robot_builder.gd:350 systems/robot_builder.gd:402
 #: ui/globe_view.gd:604
 msgid "Not enough cubes"
 msgstr "No hay cubos suficientes"
 
-#: robots/fleet.gd:191
+#: robots/fleet.gd:193
 msgid "%s %s assembled. It looks around, then gets to work.%s"
 msgstr "%s %s montado. Mira a su alrededor y se pone a trabajar.%s"
 
-#: robots/fleet.gd:191
+#: robots/fleet.gd:193
 msgid " Seems %s."
 msgstr " Parece %s."
 
-#: robots/fleet.gd:248
+#: robots/fleet.gd:250
 msgid "%s fleet upgraded to %s."
 msgstr "Flota de %s mejorada a %s."
 
@@ -7861,6 +7865,38 @@ msgstr "Construye un Skimmer."
 msgid "A little raft robot with a net and a rubber duck for luck. It drifts across the lakes fishing out bottles, and leaves neat bales on the shore."
 msgstr "Un pequeño robot balsa con una red y un patito de goma de la suerte. Navega por los lagos pescando botellas y deja pacas ordenadas en la orilla."
 
+#: data/codex.json:robots.frost_plow.hint
+msgid "Build one at the workbench on Rime."
+msgstr "Construye uno en el banco de trabajo de Rime."
+
+#: data/codex.json:robots.frost_plow.desc
+msgid "A low, wide plow on two rubber tracks. Its warm blade glows orange and thaws trash out of the ice. It is slow, but it never gives up."
+msgstr "Un arado bajo y ancho sobre dos orugas de goma. Su pala caliente brilla en naranja y saca la basura del hielo. Es lento, pero nunca se rinde."
+
+#: data/codex.json:robots.sand_sifter.hint
+msgid "Build one at the workbench on Ochre."
+msgstr "Construye uno en el banco de trabajo de Ochre."
+
+#: data/codex.json:robots.sand_sifter.desc
+msgid "A sifter on four soft, fat tyres. Its drum turns and turns, the sand falls through, and the trash stays behind."
+msgstr "Un cribador sobre cuatro ruedas blandas y gordas. Su tambor gira y gira, la arena se cuela y la basura se queda dentro."
+
+#: data/codex.json:robots.dredger.hint
+msgid "Build one at the workbench on Tidewell."
+msgstr "Construye uno en el banco de trabajo de Tidewell."
+
+#: data/codex.json:robots.dredger.desc
+msgid "A flat float with a little crane. Its grab drops into the sea, closes on the trash and comes back up dripping."
+msgstr "Un flotador plano con una pequeña grúa. Su pinza baja al mar, atrapa la basura y vuelve a subir goteando."
+
+#: data/codex.json:robots.scrap_cutter.hint
+msgid "Build one at the workbench on Anvil."
+msgstr "Construye uno en el banco de trabajo de Anvil."
+
+#: data/codex.json:robots.scrap_cutter.desc
+msgid "A heavy robot on tracks with a round saw on its arm. It cuts big scrap into pieces small enough to bale, and the sparks fly."
+msgstr "Un robot pesado sobre orugas con una sierra redonda en el brazo. Corta la chatarra grande en trozos que caben en una paca, y saltan chispas."
+
 #: data/codex.json:shards.back_soon.desc
 msgid "A hand-lettered sign from a bakery. Marta promised to be back soon."
 msgstr "Un cartel escrito a mano de una panadería. Marta prometió volver pronto."
@@ -12323,7 +12359,8 @@ msgstr "Núcleo de control"
 msgid "Battery Cell"
 msgstr "Celda de batería"
 
-#: data/parts.json:types[hopper].name data/robots.json:types[scoopie].upgrades[2].name
+#: data/parts.json:types[hopper].name data/robots.json:types[scoopie].upgrades[2].name data/robots.json:types[frost_plow].upgrades[2].name
+#: data/robots.json:types[scrap_cutter].upgrades[2].name
 msgid "Hopper Liner"
 msgstr "Forro de tolva"
 
@@ -13444,13 +13481,14 @@ msgid "Small cleaner. Picks junk in its hex and leaves bales behind."
 msgstr "Pequeño limpiador. Recoge la chatarra de su hexágono y deja pacas."
 
 #: data/robots.json:types[scoopie].upgrades[0].name data/robots.json:types[haulbug].upgrades[0].name data/robots.json:types[seedling].upgrades[0].name
-#: data/robots.json:types[drip].upgrades[0].name data/robots.json:types[multibot].upgrades[0].name
+#: data/robots.json:types[drip].upgrades[0].name data/robots.json:types[multibot].upgrades[0].name data/robots.json:types[sand_sifter].upgrades[0].name
 msgid "Drive Motors"
 msgstr "Motores de tracción"
 
 #: data/robots.json:types[scoopie].upgrades[0].unit data/robots.json:types[haulbug].upgrades[0].unit data/robots.json:types[seedling].upgrades[0].unit
 #: data/robots.json:types[drip].upgrades[0].unit data/robots.json:types[skimmer].upgrades[0].unit data/robots.json:types[multibot].upgrades[0].unit
-#: data/upgrades.json:upgrades[tread_speed].unit
+#: data/robots.json:types[frost_plow].upgrades[0].unit data/robots.json:types[sand_sifter].upgrades[0].unit data/robots.json:types[dredger].upgrades[0].unit
+#: data/robots.json:types[scrap_cutter].upgrades[0].unit data/upgrades.json:upgrades[tread_speed].unit
 msgid " m/s"
 msgstr " m/s"
 
@@ -13459,7 +13497,8 @@ msgid "Arm Servos"
 msgstr "Servos del brazo"
 
 #: data/robots.json:types[scoopie].upgrades[1].unit data/robots.json:types[seedling].upgrades[1].unit data/robots.json:types[drip].upgrades[3].unit
-#: data/robots.json:types[skimmer].upgrades[1].unit data/upgrades.json:upgrades[scoop_speed].unit
+#: data/robots.json:types[skimmer].upgrades[1].unit data/robots.json:types[frost_plow].upgrades[1].unit data/robots.json:types[sand_sifter].upgrades[1].unit
+#: data/robots.json:types[dredger].upgrades[1].unit data/robots.json:types[scrap_cutter].upgrades[1].unit data/upgrades.json:upgrades[scoop_speed].unit
 msgid "/s"
 msgstr "/s"
 
@@ -13544,6 +13583,70 @@ msgstr "Multibot"
 #: data/robots.json:types[multibot].desc
 msgid "General helper. Assign it to Clean, Plant or Water on the Allocation Board. Slower than a specialist."
 msgstr "Ayudante polivalente. Asígnalo a Limpiar, Plantar o Regar en el tablero de asignación. Más lento que un especialista."
+
+#: data/robots.json:types[frost_plow].name
+msgid "Frost Plow"
+msgstr "Frost Plow"
+
+#: data/robots.json:types[frost_plow].desc
+msgid "Tracks and a warm blade. Thaws trash out of the ice and leaves bales behind."
+msgstr "Orugas y una pala caliente. Saca la basura del hielo y deja pacas atrás."
+
+#: data/robots.json:types[frost_plow].upgrades[0].name data/robots.json:types[scrap_cutter].upgrades[0].name
+msgid "Track Motors"
+msgstr "Motores de oruga"
+
+#: data/robots.json:types[frost_plow].upgrades[1].name
+msgid "Warmer Blade"
+msgstr "Pala más caliente"
+
+#: data/robots.json:types[sand_sifter].name
+msgid "Sand Sifter"
+msgstr "Sand Sifter"
+
+#: data/robots.json:types[sand_sifter].desc
+msgid "Soft tyres and a turning drum. Sifts buried trash out of the sand."
+msgstr "Ruedas blandas y un tambor que gira. Criba la basura enterrada en la arena."
+
+#: data/robots.json:types[sand_sifter].upgrades[1].name
+msgid "Faster Drum"
+msgstr "Tambor más rápido"
+
+#: data/robots.json:types[sand_sifter].upgrades[2].name
+msgid "Bigger Drum"
+msgstr "Tambor más grande"
+
+#: data/robots.json:types[dredger].name
+msgid "Dredger"
+msgstr "Dredger"
+
+#: data/robots.json:types[dredger].desc
+msgid "A flat float with a grab crane. Lifts trash off the sea floor and leaves bales on the shore."
+msgstr "Un flotador plano con una grúa de pinza. Saca basura del fondo del mar y deja pacas en la orilla."
+
+#: data/robots.json:types[dredger].upgrades[0].name
+msgid "Water Jets"
+msgstr "Chorros de agua"
+
+#: data/robots.json:types[dredger].upgrades[1].name
+msgid "Crane Winch"
+msgstr "Torno de grúa"
+
+#: data/robots.json:types[dredger].upgrades[2].name
+msgid "Deeper Hold"
+msgstr "Bodega más honda"
+
+#: data/robots.json:types[scrap_cutter].name
+msgid "Scrap Cutter"
+msgstr "Scrap Cutter"
+
+#: data/robots.json:types[scrap_cutter].desc
+msgid "Heavy tracks and a cutting arm. Cuts big scrap down to bale size."
+msgstr "Orugas pesadas y un brazo cortador. Corta la chatarra grande al tamaño de una paca."
+
+#: data/robots.json:types[scrap_cutter].upgrades[1].name
+msgid "Sharper Saw"
+msgstr "Sierra más afilada"
 
 #: data/robots.json:tiers[1].name
 msgid "Mk II"

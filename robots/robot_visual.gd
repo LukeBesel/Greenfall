@@ -282,24 +282,12 @@ static var _rbox_cache: Dictionary = {}
 
 
 static func _rbox(size: Vector3, radius: float, seg: int = 4) -> ArrayMesh:
+	# [planets] ProcMesh.rounded_box already winds its faces outward; the old extra flip here
+	# turned every rounded box inside out (the Skimmer's deck drew black, its hopper hollow).
 	var key: String = "%s|%.4f|%d" % [size, radius, seg]
-	if _rbox_cache.has(key):
-		return _rbox_cache[key]
-	var src: ArrayMesh = ProcMesh.rounded_box(size, radius, seg)
-	var arr: Array = src.surface_get_arrays(0)
-	for idx: int in [Mesh.ARRAY_VERTEX, Mesh.ARRAY_NORMAL, Mesh.ARRAY_COLOR]:
-		var a = arr[idx]
-		if a == null:
-			continue
-		for t: int in range(0, a.size(), 3):
-			var tmp = a[t + 1]
-			a[t + 1] = a[t + 2]
-			a[t + 2] = tmp
-		arr[idx] = a
-	var out := ArrayMesh.new()
-	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
-	_rbox_cache[key] = out
-	return out
+	if not _rbox_cache.has(key):
+		_rbox_cache[key] = ProcMesh.rounded_box(size, radius, seg)
+	return _rbox_cache[key]
 
 
 func _mi(parent: Node3D, mesh: Mesh, mat: Material, pos: Vector3, rot: Vector3 = Vector3.ZERO, scl: Vector3 = Vector3.ONE) -> MeshInstance3D:

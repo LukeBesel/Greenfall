@@ -87,7 +87,7 @@ func _ready() -> void:
 			if first:
 				_focus = holder.position
 				first = false
-			_shots.append(["%s_%s" % [t, lk], holder.position])
+			_shots.append(["%s_%s" % [t, lk], holder.position, v])
 			x -= 2.4
 	# A Scoopie for scale.
 	var sc_holder := Node3D.new()
@@ -129,7 +129,9 @@ func _process(_delta: float) -> void:
 					return
 				var s: Array = _shots[0]
 				var at: Vector3 = s[1]
-				_look(at + Vector3(1.9, 1.25, -2.6), at + Vector3(0, 0.45, 0))
+				var h: float = _height(s[2])
+				var k: float = clampf(h / 1.0, 1.0, 1.9)
+				_look(at + Vector3(1.9, 0.75 + h * 0.5, -2.6) * Vector3(k, 1.0, k), at + Vector3(0, h * 0.48, 0))
 			elif _wait > 6:
 				var s2: Array = _shots.pop_front()
 				_save(str(s2[0]))
@@ -139,11 +141,24 @@ func _process(_delta: float) -> void:
 				get_tree().quit()
 				return
 			var a: float = -0.9 + TAU * 0.55 * float(_frame) / maxf(1.0, float(_frames))
-			var r: float = 3.0 if DevHooks.has("close") else 4.2
-			_look(_focus + Vector3(sin(a) * r, 1.5, -cos(a) * r), _focus + Vector3(0, 0.45, 0))
+			var h0: float = _height(_visuals[0]) if not _visuals.is_empty() else 0.9
+			var r: float = (3.0 if DevHooks.has("close") else 4.2) * clampf(h0 / 1.0, 1.0, 1.9)
+			_look(_focus + Vector3(sin(a) * r, 0.9 + h0 * 0.6, -cos(a) * r), _focus + Vector3(0, h0 * 0.48, 0))
 			if _wait > 2:
 				_save("f%03d" % _frame)
 				_frame += 1
+
+
+## Height of a robot's meshes above its feet (for framing).
+func _height(v: Node3D) -> float:
+	var top: float = 0.5
+	for n: Node in v.find_children("*", "MeshInstance3D", true, false):
+		var mi: MeshInstance3D = n
+		if not mi.visible or mi.mesh == null:
+			continue
+		var bb: AABB = mi.global_transform * mi.get_aabb()
+		top = maxf(top, bb.end.y - v.global_position.y)
+	return minf(top, 3.0)
 
 
 func _save(tag: String) -> void:
