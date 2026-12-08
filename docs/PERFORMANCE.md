@@ -611,6 +611,40 @@ The litter is the next real win: 428 MultiMeshes for one ring. One MultiMesh per
 the whole ring would be about 12 draws, but every ring move would re-upload the buffer; a mesh
 merged per cell would lose the per-piece sweep.
 
+### Perf pass 9 (Dec 8, headless): steady costs, late game, robots
+
+Headless CPU on a shared 4-core box; nothing here is a GPU or a Mac number. Tools added to
+`--hitch`: the last frame's process / physics split, a summary every 20 s with the mean CPU per
+frame, node / object / orphan counts and static memory, the end-of-run cost per frame of every
+marked step (`[hitch] marks`), and the watch ticks while the game is paused (it used to count a
+whole pause as one frame). The local profiler works headless: `godot --headless --debug
+--profiling --path . -- ...` prints a per-function frame profile about once a second.
+
+| Run (same command before / after) | Before | After |
+|---|---|---|
+| Town boost walk, 75 s, frames over 15 ms | 226 | 50 |
+| Late save (125 game min, 6 bases), 120 s at time-scale 1: mean CPU a frame | 13.3-15.5 ms | 9.4-11.1 ms |
+| same: robot bodies / crew, ms a frame | 4.78 / 2.48 | 2.17 / 1.58 |
+| same: one capped robot route search | 41-57 ms | 31-43 ms |
+
+What changed: the HUD's planet % (4-8 ms four times a second -> 1-2 ms), the objective card's
+hex pick (8-23 ms four times a second away from town), robot steering's building lookup
+(bucketed), robot route A* (packed arrays), the HUD's hub list (cached). Same answers: each
+pinned against the old code in `tests/test_perf_scans.gd`.
+
+Left (biggest first):
+- Late game, a Haul Bug going for a bale across a lake runs two capped route searches (6000
+  cells each) in one frame and fails: 60-150 ms frames every few seconds near busy bases.
+  Needs a coarse route graph or a search spread over frames (robot behaviour).
+- Opening the Codex on its achievements tab: 100-170 ms (87 cards built at once); the Command
+  view ~140 ms; the map ~50 ms.
+- A rocket hop's landing: one ~350 ms frame (outposts plan when the hub switches; behind the
+  veil or not was not checked) plus the streamer's settle.
+- The objective card lays a cell itself when nothing near is laid: 3-7 ms on those refreshes.
+- `--autoplay` runs its own management once a second (30-45 ms): marked `autoplay manage`.
+- No growth found: nodes 4.3-6.1k, objects 13-17k, static memory flat over 420 s at time-scale 8
+  on the late save and 300 s of early-game autoplay.
+
 ## Yard machines and hub landmarks (v6yard, Nov 11 2026)
 
 Budgets (pinned by `tests/test_machine_art.gd`): a yard machine stays under 30k triangles, a hub
