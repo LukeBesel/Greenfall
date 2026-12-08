@@ -142,17 +142,9 @@ static func catch_up(grid: SphereGrid, cells: SphereCells, field: SphereField, h
 	for h: Dictionary in hubs:
 		var rings: int = int(h.get("rings", def_rings))
 		var list: PackedInt32Array = region(grid, cells, int(h["cell"]), rings)
-		# Skimmers work the region's lakes, everyone else its land: same maths, own junk caps.
-		var land: Array = []
-		var skim: Array = []
-		for r: Dictionary in h.get("robots", []):
-			var role: String = str(Economy.robots.get(str(r.get("type", "")), {}).get("role", "clean"))
-			if role == "skim":
-				skim.append(r)
-			else:
-				land.append(r)
-				if role == "haul":
-					skim.append(r)  # haulers serve both
+		var sp: Array = split_roles(h.get("robots", []))
+		var land: Array = sp[0]
+		var skim: Array = sp[1]
 		var res: Dictionary = CrewRate.fleet_work(land, play_s, units_left(cells, list), pace)
 		var took: Dictionary = take_units(cells, field, list, float(res["units"]))
 		if not skim.is_empty():
@@ -170,4 +162,94 @@ static func catch_up(grid: SphereGrid, cells: SphereCells, field: SphereField, h
 		total["cells"] = int(total["cells"]) + int(took["cells"])
 		(total["pieces"] as PackedInt32Array).append_array(took["pieces"])
 		(total["hubs"] as Array).append(res)
+	return total
+
+
+## Skimmers work a region's lakes, everyone else its land: same maths, own junk caps. Haulers serve
+## both. Returns [land robots, lake robots].
+static func split_roles(robots: Array) -> Array:
+	var land: Array = []
+	var skim: Array = []
+	for r: Dictionary in robots:
+		var role: String = str(Economy.robots.get(str(r.get("type", "")), {}).get("role", "clean"))
+		if role == "skim":
+			skim.append(r)
+		else:
+			land.append(r)
+			if role == "haul":
+				skim.append(r)
+	return [land, skim]
+
+
+## [away] How many points clean_steps keeps per hub.
+const STEPS: int = 10
+
+
+## [away] The land units a crew must take from its region `list` (nearest the hub first, as
+## take_units does) before each tenth of the region's dirty cells that count for the planet %
+## (`counts`: cell -> bool) has turned clean: STEPS budgets, the i-th one cleaning
+## ceil(dirty x (i + 1) / STEPS) of them. A cell turns clean at CLEAN_LEFT left (write_cell), so
+## half-scooped cells near the hub go first and cheap. [] when none is dirty.
+static func clean_steps(cells: SphereCells, list: PackedInt32Array, counts: Callable) -> Array:
+	var flips := PackedFloat32Array()
+	var cum: float = 0.0
+	for c: int in list:
+		if not _dirty(cells, c):
+			continue
+		var upc: float = _upc(cells, c)
+		var have: float = cells.junk[c] * upc
+		if counts.call(c):
+			flips.append(cum + maxf(0.0, have - SphereCells.CLEAN_LEFT * upc))
+		cum += have
+	var out: Array = []
+	if flips.is_empty():
+		return out
+	for i: int in STEPS:
+		out.append(snappedf(flips[step_cells(flips.size(), i) - 1], 0.01))
+	return out
+
+
+## Counted cells clean at clean_steps' i-th budget.
+static func step_cells(dirty: int, i: int) -> int:
+	return clampi(ceili(float(dirty) * float(i + 1) / float(STEPS)), 1, dirty)
+
+
+## [away] Counted cells a crew has cleaned after taking `units` from its region: clean_steps'
+## budgets, straight lines between them. Without steps (an older save): in proportion to the dirty
+## cells' junk. Never more than `dirty`.
+static func cells_for_units(units: float, dirty: int, dirty_units: float, steps: Array) -> float:
+	if dirty <= 0 or units <= 0.0:
+		return 0.0
+	if steps.size() != STEPS:
+		return float(dirty) * minf(1.0, units / dirty_units) if dirty_units > 0.0 else 0.0
+	var u0: float = 0.0
+	var c0: float = 0.0
+	for i: int in STEPS:
+		var u1: float = float(steps[i])
+		var c1: float = float(step_cells(dirty, i))
+		if units < u1:
+			return c0 + (c1 - c0) * (units - u0) / maxf(u1 - u0, 0.000001)
+		u0 = u1
+		c0 = c1
+	return float(dirty)
+
+
+## [away] catch_up()'s maths on a planet that is not loaded: no grid, no cells, only the numbers its
+## save keeps per hub (OrbitCrews.region_summary). `hubs` = [{cell, robots, land_units, water_units,
+## dirty, dirty_units, steps}]: the crew region's land and lake junk, and its dirty cells that count
+## for the planet % with their junk and clean_steps. Returns {seconds, units, cubes, waiting_value,
+## cells (counted cells cleaned, fractional)}. Pure.
+static func estimate(hubs: Array, play_s: float, pace: float = 1.0) -> Dictionary:
+	var total: Dictionary = {"seconds": maxf(play_s, 0.0), "units": 0.0, "cubes": 0.0, "waiting_value": 0.0, "cells": 0.0}
+	for h: Dictionary in hubs:
+		var sp: Array = split_roles(h.get("robots", []))
+		var res: Dictionary = CrewRate.fleet_work(sp[0], play_s, float(h.get("land_units", 0.0)), pace)
+		total["cells"] = float(total["cells"]) + cells_for_units(float(res["units"]), int(h.get("dirty", 0)), float(h.get("dirty_units", 0.0)),
+			h.get("steps", []) if h.get("steps") is Array else [])
+		if not (sp[1] as Array).is_empty():
+			var wres: Dictionary = CrewRate.fleet_work(sp[1], play_s, float(h.get("water_units", 0.0)), pace)
+			for k: String in ["units", "cubes", "waiting_value"]:
+				res[k] = float(res[k]) + float(wres[k])
+		for k: String in ["units", "cubes", "waiting_value"]:
+			total[k] = float(total[k]) + float(res[k])
 	return total

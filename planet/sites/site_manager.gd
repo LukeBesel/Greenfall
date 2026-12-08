@@ -490,9 +490,16 @@ func set_built(i: int, on: bool = true) -> void:
 ## playable world: the number only goes up, it doesn't drop when a new region is woken). The
 ## whole-globe share stays in SphereCells.clean_fraction() for a planet's later "100%".
 func planet_fraction() -> float:
+	var pc: Vector2i = planet_counts()
+	return float(pc.x) / maxf(1.0, float(pc.y))
+
+
+## [away] planet_fraction() as (clean cells, cells that count). Saved with the globe so another
+## planet can show this one's % (RemoteProgress.snapshot_from_save) without its grid.
+func planet_counts() -> Vector2i:
 	if cells == null:
-		return 0.0
-	var all_regions: bool = str(Hub.far_cfg().get("pct_over", "built_regions")) == "all_regions"
+		return Vector2i.ZERO
+	var all_regions: bool = _all_regions()
 	var n: int = 0
 	var ok: int = 0
 	for c: Variant in _region_of:
@@ -507,7 +514,20 @@ func planet_fraction() -> float:
 		n += 1
 		if not cells.is_dirty(ci):
 			ok += 1
-	return float(ok) / maxf(1.0, float(n))
+	return Vector2i(ok, n)
+
+
+## [away] Whether cell c counts for the planet % (planet_counts' rule for one cell).
+func counts_for_pct(c: int) -> bool:
+	if cells == null or not _region_of.has(c):
+		return false
+	if built[int(_region_of[c])] == 0 and not _all_regions():
+		return false
+	return cells.state[c] != 5 and not (cells.flags[c] & SphereCells.F_HUB)
+
+
+func _all_regions() -> bool:
+	return str(Hub.far_cfg().get("pct_over", "built_regions")) == "all_regions"
 
 
 ## Grows each built hub's greening radius by how well its region thrives, and restores the
