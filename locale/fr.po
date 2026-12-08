@@ -32,7 +32,7 @@ msgstr "Base (Mk I, avant palier et rareté des pièces)"
 msgid "Base"
 msgstr "Base"
 
-#: autoload/Economy.gd:136 autoload/Economy.gd:138 ui/upgrade_card.gd:193
+#: autoload/Economy.gd:136 autoload/Economy.gd:138 ui/upgrade_card.gd:195
 msgid "%s Lv %d"
 msgstr "%s Niv %d"
 
@@ -200,128 +200,67 @@ msgstr "Pavé tactile"
 msgid "Paddle 1"
 msgstr "Palette 1"
 
-#: autoload/Settings.gd:602
+#: autoload/Settings.gd:688
 msgid "LMB"
 msgstr "Clic G"
 
-#: autoload/Settings.gd:603
+#: autoload/Settings.gd:689
 msgid "RMB"
 msgstr "Clic D"
 
-#: autoload/Settings.gd:604
+#: autoload/Settings.gd:690
 msgid "MMB"
 msgstr "Clic M"
 
-#: autoload/Settings.gd:605
+#: autoload/Settings.gd:691
 msgid "Wheel up"
 msgstr "Molette haut"
 
-#: autoload/Settings.gd:606
+#: autoload/Settings.gd:692
 msgid "Wheel down"
 msgstr "Molette bas"
 
-#: autoload/Settings.gd:607
+#: autoload/Settings.gd:693
 msgid "Mouse %d"
 msgstr "Souris %d"
 
-#: autoload/Settings.gd:609 ui/pad_glyphs.gd:104
+#: autoload/Settings.gd:695 ui/pad_glyphs.gd:104
 msgid "Button %d"
 msgstr "Bouton %d"
-
-#: autoload/Settings.gd:614
-msgid "LS left"
-msgstr "JG gauche"
-
-#: autoload/Settings.gd:614
-msgid "LS right"
-msgstr "JG droite"
-
-#: autoload/Settings.gd:615
-msgid "LS up"
-msgstr "JG haut"
-
-#: autoload/Settings.gd:615
-msgid "LS down"
-msgstr "JG bas"
-
-#: autoload/Settings.gd:616
-msgid "RS left"
-msgstr "JD gauche"
-
-#: autoload/Settings.gd:616
-msgid "RS right"
-msgstr "JD droite"
-
-#: autoload/Settings.gd:617
-msgid "RS up"
-msgstr "JD haut"
-
-#: autoload/Settings.gd:617
-msgid "RS down"
-msgstr "JD bas"
-
-#: autoload/Settings.gd:630
-#: autoload/Settings.gd:674
-msgid "LMB"
-msgstr "Clic G"
-
-#: autoload/Settings.gd:675
-msgid "RMB"
-msgstr "Clic D"
-
-#: autoload/Settings.gd:676
-msgid "MMB"
-msgstr "Clic M"
-
-#: autoload/Settings.gd:677
-msgid "Wheel up"
-msgstr "Molette haut"
-
-#: autoload/Settings.gd:678
-msgid "Wheel down"
-msgstr "Molette bas"
-
-#: autoload/Settings.gd:679
-msgid "Mouse %d"
-msgstr "Souris %d"
-
-#: autoload/Settings.gd:681
-msgid "Button %d"
-msgstr "Bouton %d"
-
-#: autoload/Settings.gd:686
-msgid "LS left"
-msgstr "JG gauche"
-
-#: autoload/Settings.gd:686
-msgid "LS right"
-msgstr "JG droite"
-
-#: autoload/Settings.gd:687
-msgid "LS up"
-msgstr "JG haut"
-
-#: autoload/Settings.gd:687
-msgid "LS down"
-msgstr "JG bas"
-
-#: autoload/Settings.gd:688
-msgid "RS left"
-msgstr "JD gauche"
-
-#: autoload/Settings.gd:688
-msgid "RS right"
-msgstr "JD droite"
-
-#: autoload/Settings.gd:689
-msgid "RS up"
-msgstr "JD haut"
-
-#: autoload/Settings.gd:689
-msgid "RS down"
-msgstr "JD bas"
 
 #: autoload/Settings.gd:700
+msgid "LS left"
+msgstr "JG gauche"
+
+#: autoload/Settings.gd:700
+msgid "LS right"
+msgstr "JG droite"
+
+#: autoload/Settings.gd:701
+msgid "LS up"
+msgstr "JG haut"
+
+#: autoload/Settings.gd:701
+msgid "LS down"
+msgstr "JG bas"
+
+#: autoload/Settings.gd:702
+msgid "RS left"
+msgstr "JD gauche"
+
+#: autoload/Settings.gd:702
+msgid "RS right"
+msgstr "JD droite"
+
+#: autoload/Settings.gd:703
+msgid "RS up"
+msgstr "JD haut"
+
+#: autoload/Settings.gd:703
+msgid "RS down"
+msgstr "JD bas"
+
+#: autoload/Settings.gd:716
 msgid "hold %s"
 msgstr "maintenir %s"
 
@@ -1735,7 +1674,7 @@ msgid "%dh %02dm"
 msgstr "%dh %02dm"
 
 #: steam/demo_end_screen.gd:124 systems/remote_progress.gd:312 ui/globe_view.gd:758
-#: ui/upgrade_card.gd:277
+#: ui/upgrade_card.gd:279
 msgid "%d min"
 msgstr "%d min"
 
@@ -2346,8 +2285,7 @@ msgstr "NOUS REVIENDRONS"
 msgid "%d achievements unlocked. See them in the Codex ({open_codex})."
 msgstr "%d succès débloqués. Retrouve-les dans le Codex ({open_codex})."
 
-#: systems/achievements.gd:178 ui/notify_stack.gd:40 ui/subtitles.gd:446
-#: systems/achievements.gd:178 ui/notify_stack.gd:38 ui/subtitles.gd:537
+#: systems/achievements.gd:178 ui/notify_stack.gd:40 ui/subtitles.gd:537
 msgid "Achievement: %s. %s"
 msgstr "Succès : %s. %s"
 
@@ -3485,7 +3423,7 @@ msgid "Glim is still scanning. Try again in a moment."
 msgstr "Glim scanne encore. Réessaie dans un instant."
 
 #: tools/focus_shot.gd:65 tools/title_walk.gd:153 tools/walk_opening.gd:866
-#: ui/main_menu.gd:413 ui/pause_menu.gd:91
+#: ui/main_menu.gd:413 ui/pause_menu.gd:93
 msgid "Quit"
 msgstr "Quitter"
 
@@ -3533,11 +3471,6 @@ msgstr "Effacer et commencer"
 #: ui/pause_menu.gd:89
 msgid "Settings"
 msgstr "Paramètres"
-
-#: tools/title_walk.gd:153 tools/walk_opening.gd:866 ui/main_menu.gd:413
-#: ui/pause_menu.gd:93
-msgid "Quit"
-msgstr "Quitter"
 
 #: tools/ui_audit_run.gd:357 ui/locker_panel.gd:84 ui/telescope_view.gd:379
 msgid "Close"
@@ -3701,7 +3634,7 @@ msgstr "Flotte"
 msgid "Fabricator"
 msgstr "Fabricateur"
 
-#: ui/bench_kit.gd:163 ui/upgrade_card.gd:235
+#: ui/bench_kit.gd:163 ui/upgrade_card.gd:237
 msgid "need %s"
 msgstr "manque %s"
 
@@ -4395,11 +4328,11 @@ msgstr "É C L A T   D E   M É M O I R E   ·   %s"
 msgid "STREAK"
 msgstr "SÉRIE"
 
-#: ui/event_hud.gd:261
+#: ui/event_hud.gd:263
 msgid "REQUEST READY  ·  claim it at the workbench"
 msgstr "DEMANDE PRÊTE  ·  récupère-la à l'établi"
 
-#: ui/event_hud.gd:261
+#: ui/event_hud.gd:263
 msgid "%d REQUESTS READY  ·  claim them at the workbench"
 msgstr "%d DEMANDES PRÊTES  ·  récupère-les à l'établi"
 
@@ -4831,7 +4764,7 @@ msgstr "PELLE"
 msgid "PLANT"
 msgstr "PLANTER"
 
-#: ui/hotbar.gd:281 ui/list_detail.gd:721
+#: ui/hotbar.gd:281 ui/list_detail.gd:762
 msgid "Level"
 msgstr "Niveau"
 
@@ -5218,7 +5151,7 @@ msgstr "◢ PIÈCE ENTERRÉE %d%%"
 msgid "Nothing here yet. Keep playing."
 msgstr "Rien ici pour l'instant. Continue à jouer."
 
-#: ui/list_detail.gd:386 ui/list_detail.gd:751 ui/upgrade_card.gd:87
+#: ui/list_detail.gd:386 ui/list_detail.gd:752 ui/upgrade_card.gd:87
 msgid "Buy"
 msgstr "Acheter"
 
@@ -5234,60 +5167,55 @@ msgstr "ACTIF"
 msgid "FREE"
 msgstr "GRATUIT"
 
-#: ui/list_detail.gd:700
+#: ui/list_detail.gd:701
 msgid "LOCKED.  To unlock: %s"
 msgstr "VERROUILLÉ.  Pour débloquer : %s"
 
-#: ui/list_detail.gd:700 ui/list_detail.gd:732
+#: ui/list_detail.gd:701 ui/list_detail.gd:733
 msgid "Locked. Keep playing to unlock it."
 msgstr "Verrouillé. Continue à jouer pour le débloquer."
 
-#: ui/list_detail.gd:703
+#: ui/list_detail.gd:704
 msgid "REQUIRES   %s"
 msgstr "REQUIS   %s"
 
-#: ui/list_detail.gd:706
+#: ui/list_detail.gd:707
 msgid "You can buy this now!"
 msgstr "Tu peux l'acheter maintenant !"
 
-#: ui/list_detail.gd:722
-#: ui/list_detail.gd:732
+#: ui/list_detail.gd:733
 msgid "To unlock: %s"
 msgstr "Pour débloquer : %s"
 
-#: ui/list_detail.gd:761
-msgid "Level"
-msgstr "Niveau"
-
-#: ui/list_detail.gd:762
+#: ui/list_detail.gd:763
 msgid "Now"
 msgstr "Actuel"
 
-#: ui/list_detail.gd:763
+#: ui/list_detail.gd:764
 msgid "Next"
 msgstr "Suivant"
 
-#: ui/list_detail.gd:764
+#: ui/list_detail.gd:765
 msgid "Cost"
 msgstr "Coût"
 
-#: ui/list_detail.gd:815
+#: ui/list_detail.gd:816
 msgid "Need %s."
 msgstr "Il manque %s."
 
-#: ui/list_detail.gd:815 ui/list_detail.gd:827
+#: ui/list_detail.gd:816 ui/list_detail.gd:828
 msgid "%s more %s"
 msgstr "%s %s"
 
-#: ui/list_detail.gd:829
+#: ui/list_detail.gd:830
 msgid "Pick up trash to earn them."
 msgstr "Ramasse des déchets pour en gagner."
 
-#: ui/list_detail.gd:829
+#: ui/list_detail.gd:830
 msgid "Dig up parts and salvage junk to get them."
 msgstr "Déterre des pièces et démonte de la ferraille pour en avoir."
 
-#: ui/list_detail.gd:832
+#: ui/list_detail.gd:833
 msgid "Need %s. %s"
 msgstr "Il te manque encore %s. %s"
 
@@ -5615,7 +5543,7 @@ msgstr "Radio  [%s]"
 msgid "Keepsakes"
 msgstr "Souvenirs"
 
-#: ui/pause_menu.gd:92
+#: ui/pause_menu.gd:94
 msgid "Saves the game and goes back to the title screen."
 msgstr "Sauvegarde la partie et revient à l'écran titre."
 
@@ -6013,7 +5941,7 @@ msgstr "Ouvrir la Recherche"
 msgid "Lv %d  ·  %s%s (max)"
 msgstr "Niv %d  ·  %s%s (max)"
 
-#: ui/robot_card.gd:193 ui/upgrade_card.gd:89 ui/upgrade_card.gd:218
+#: ui/robot_card.gd:193 ui/upgrade_card.gd:89 ui/upgrade_card.gd:220
 msgid "Max"
 msgstr "Max"
 
@@ -6816,51 +6744,51 @@ msgstr "MEILLEUR RAPPORT"
 msgid "The most gain for the cubes it costs."
 msgstr "Le plus grand gain pour les cubes dépensés."
 
-#: ui/upgrade_card.gd:182
+#: ui/upgrade_card.gd:184
 msgid "Lv %d%s"
 msgstr "Niv %d%s"
 
-#: ui/upgrade_card.gd:187
+#: ui/upgrade_card.gd:189
 msgid "Build the %s first (Build tab)"
 msgstr "Construis d'abord : %s (onglet Construire)"
 
-#: ui/upgrade_card.gd:194
+#: ui/upgrade_card.gd:196
 msgid "Requires %s"
 msgstr "Nécessite %s"
 
-#: ui/upgrade_card.gd:198
+#: ui/upgrade_card.gd:200
 msgid "%s%s  (max)"
 msgstr "%s%s  (max)"
 
-#: ui/upgrade_card.gd:201
+#: ui/upgrade_card.gd:203
 msgid "Off  →  On"
 msgstr "Off  →  On"
 
-#: ui/upgrade_card.gd:208
+#: ui/upgrade_card.gd:210
 msgid "MAX"
 msgstr "MAX"
 
-#: ui/upgrade_card.gd:218
+#: ui/upgrade_card.gd:220
 msgid "Max (%d)"
 msgstr "Max (%d)"
 
-#: ui/upgrade_card.gd:224
+#: ui/upgrade_card.gd:226
 msgid "Already at the top level."
 msgstr "Déjà au niveau le plus haut."
 
-#: ui/upgrade_card.gd:227
+#: ui/upgrade_card.gd:229
 msgid "Buy one level"
 msgstr "Acheter un niveau"
 
-#: ui/upgrade_card.gd:228
+#: ui/upgrade_card.gd:230
 msgid "Buy every level your cubes can pay for."
 msgstr "Achète tous les niveaux que tes cubes peuvent payer."
 
-#: ui/upgrade_card.gd:235
+#: ui/upgrade_card.gd:237
 msgid "need %s · ~%s"
 msgstr "manque %s · ~%s"
 
-#: ui/upgrade_card.gd:240
+#: ui/upgrade_card.gd:242
 msgid "Where it comes from:  %s"
 msgstr "D'où ça vient :  %s"
 
@@ -17021,6 +16949,7 @@ msgstr "Un monde de rouille, vert. Les vieilles grues ont des fleurs à leurs pi
 
 #~ msgid "BLOOM CORE   %d%%"
 #~ msgstr "CŒUR FLORAL   %d%%"
+
 #~ msgid "Comfort"
 #~ msgstr "Confort"
 

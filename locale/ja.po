@@ -32,7 +32,7 @@ msgstr "基本（Mk I、ティアとパーツのレア度を除く）"
 msgid "Base"
 msgstr "基本"
 
-#: autoload/Economy.gd:136 autoload/Economy.gd:138 ui/upgrade_card.gd:193
+#: autoload/Economy.gd:136 autoload/Economy.gd:138 ui/upgrade_card.gd:195
 msgid "%s Lv %d"
 msgstr "%s Lv %d"
 
@@ -200,128 +200,67 @@ msgstr "タッチパッド"
 msgid "Paddle 1"
 msgstr "パドル 1"
 
-#: autoload/Settings.gd:602
+#: autoload/Settings.gd:688
 msgid "LMB"
 msgstr "左クリック"
 
-#: autoload/Settings.gd:603
+#: autoload/Settings.gd:689
 msgid "RMB"
 msgstr "右クリック"
 
-#: autoload/Settings.gd:604
+#: autoload/Settings.gd:690
 msgid "MMB"
 msgstr "中クリック"
 
-#: autoload/Settings.gd:605
+#: autoload/Settings.gd:691
 msgid "Wheel up"
 msgstr "ホイール上"
 
-#: autoload/Settings.gd:606
+#: autoload/Settings.gd:692
 msgid "Wheel down"
 msgstr "ホイール下"
 
-#: autoload/Settings.gd:607
+#: autoload/Settings.gd:693
 msgid "Mouse %d"
 msgstr "マウス %d"
 
-#: autoload/Settings.gd:609 ui/pad_glyphs.gd:104
+#: autoload/Settings.gd:695 ui/pad_glyphs.gd:104
 msgid "Button %d"
 msgstr "ボタン %d"
-
-#: autoload/Settings.gd:614
-msgid "LS left"
-msgstr "Lスティック左"
-
-#: autoload/Settings.gd:614
-msgid "LS right"
-msgstr "Lスティック右"
-
-#: autoload/Settings.gd:615
-msgid "LS up"
-msgstr "Lスティック上"
-
-#: autoload/Settings.gd:615
-msgid "LS down"
-msgstr "Lスティック下"
-
-#: autoload/Settings.gd:616
-msgid "RS left"
-msgstr "Rスティック左"
-
-#: autoload/Settings.gd:616
-msgid "RS right"
-msgstr "Rスティック右"
-
-#: autoload/Settings.gd:617
-msgid "RS up"
-msgstr "Rスティック上"
-
-#: autoload/Settings.gd:617
-msgid "RS down"
-msgstr "Rスティック下"
-
-#: autoload/Settings.gd:630
-#: autoload/Settings.gd:674
-msgid "LMB"
-msgstr "左クリック"
-
-#: autoload/Settings.gd:675
-msgid "RMB"
-msgstr "右クリック"
-
-#: autoload/Settings.gd:676
-msgid "MMB"
-msgstr "中クリック"
-
-#: autoload/Settings.gd:677
-msgid "Wheel up"
-msgstr "ホイール上"
-
-#: autoload/Settings.gd:678
-msgid "Wheel down"
-msgstr "ホイール下"
-
-#: autoload/Settings.gd:679
-msgid "Mouse %d"
-msgstr "マウス %d"
-
-#: autoload/Settings.gd:681
-msgid "Button %d"
-msgstr "ボタン %d"
-
-#: autoload/Settings.gd:686
-msgid "LS left"
-msgstr "Lスティック左"
-
-#: autoload/Settings.gd:686
-msgid "LS right"
-msgstr "Lスティック右"
-
-#: autoload/Settings.gd:687
-msgid "LS up"
-msgstr "Lスティック上"
-
-#: autoload/Settings.gd:687
-msgid "LS down"
-msgstr "Lスティック下"
-
-#: autoload/Settings.gd:688
-msgid "RS left"
-msgstr "Rスティック左"
-
-#: autoload/Settings.gd:688
-msgid "RS right"
-msgstr "Rスティック右"
-
-#: autoload/Settings.gd:689
-msgid "RS up"
-msgstr "Rスティック上"
-
-#: autoload/Settings.gd:689
-msgid "RS down"
-msgstr "Rスティック下"
 
 #: autoload/Settings.gd:700
+msgid "LS left"
+msgstr "Lスティック左"
+
+#: autoload/Settings.gd:700
+msgid "LS right"
+msgstr "Lスティック右"
+
+#: autoload/Settings.gd:701
+msgid "LS up"
+msgstr "Lスティック上"
+
+#: autoload/Settings.gd:701
+msgid "LS down"
+msgstr "Lスティック下"
+
+#: autoload/Settings.gd:702
+msgid "RS left"
+msgstr "Rスティック左"
+
+#: autoload/Settings.gd:702
+msgid "RS right"
+msgstr "Rスティック右"
+
+#: autoload/Settings.gd:703
+msgid "RS up"
+msgstr "Rスティック上"
+
+#: autoload/Settings.gd:703
+msgid "RS down"
+msgstr "Rスティック下"
+
+#: autoload/Settings.gd:716
 msgid "hold %s"
 msgstr "%s 長押し"
 
@@ -1729,7 +1668,7 @@ msgid "%dh %02dm"
 msgstr "%d時間%02d分"
 
 #: steam/demo_end_screen.gd:124 systems/remote_progress.gd:312 ui/globe_view.gd:758
-#: ui/upgrade_card.gd:277
+#: ui/upgrade_card.gd:279
 msgid "%d min"
 msgstr "%d 分"
 
@@ -2340,8 +2279,7 @@ msgstr "また帰ってくる"
 msgid "%d achievements unlocked. See them in the Codex ({open_codex})."
 msgstr "実績を %d 個解除。図鑑（{open_codex}）で見られます。"
 
-#: systems/achievements.gd:178 ui/notify_stack.gd:40 ui/subtitles.gd:446
-#: systems/achievements.gd:178 ui/notify_stack.gd:38 ui/subtitles.gd:537
+#: systems/achievements.gd:178 ui/notify_stack.gd:40 ui/subtitles.gd:537
 msgid "Achievement: %s. %s"
 msgstr "実績：%s。%s"
 
@@ -3473,7 +3411,7 @@ msgid "Glim is still scanning. Try again in a moment."
 msgstr "Glim はまだスキャン中。少し待ってからもう一度。"
 
 #: tools/focus_shot.gd:65 tools/title_walk.gd:153 tools/walk_opening.gd:866
-#: ui/main_menu.gd:413 ui/pause_menu.gd:91
+#: ui/main_menu.gd:413 ui/pause_menu.gd:93
 msgid "Quit"
 msgstr "終了"
 
@@ -3521,11 +3459,6 @@ msgstr "消去して始める"
 #: ui/pause_menu.gd:89
 msgid "Settings"
 msgstr "設定"
-
-#: tools/title_walk.gd:153 tools/walk_opening.gd:866 ui/main_menu.gd:413
-#: ui/pause_menu.gd:93
-msgid "Quit"
-msgstr "終了"
 
 #: tools/ui_audit_run.gd:357 ui/locker_panel.gd:84 ui/telescope_view.gd:379
 msgid "Close"
@@ -3689,7 +3622,7 @@ msgstr "艦隊"
 msgid "Fabricator"
 msgstr "ファブリケーター"
 
-#: ui/bench_kit.gd:163 ui/upgrade_card.gd:235
+#: ui/bench_kit.gd:163 ui/upgrade_card.gd:237
 msgid "need %s"
 msgstr "あと%s"
 
@@ -4379,11 +4312,11 @@ msgstr "メ モ リ ー の 破 片   ·   %s"
 msgid "STREAK"
 msgstr "コンボ"
 
-#: ui/event_hud.gd:261
+#: ui/event_hud.gd:263
 msgid "REQUEST READY  ·  claim it at the workbench"
 msgstr "依頼完了  ·  作業台で受け取ろう"
 
-#: ui/event_hud.gd:261
+#: ui/event_hud.gd:263
 msgid "%d REQUESTS READY  ·  claim them at the workbench"
 msgstr "依頼 %d 件完了  ·  作業台で受け取ろう"
 
@@ -4815,7 +4748,7 @@ msgstr "すくう"
 msgid "PLANT"
 msgstr "植える"
 
-#: ui/hotbar.gd:281 ui/list_detail.gd:721
+#: ui/hotbar.gd:281 ui/list_detail.gd:762
 msgid "Level"
 msgstr "レベル"
 
@@ -5202,7 +5135,7 @@ msgstr "◢ 埋もれたパーツ %d%%"
 msgid "Nothing here yet. Keep playing."
 msgstr "まだ何もありません。プレイを続けよう。"
 
-#: ui/list_detail.gd:386 ui/list_detail.gd:751 ui/upgrade_card.gd:87
+#: ui/list_detail.gd:386 ui/list_detail.gd:752 ui/upgrade_card.gd:87
 msgid "Buy"
 msgstr "買う"
 
@@ -5218,60 +5151,55 @@ msgstr "進行中"
 msgid "FREE"
 msgstr "無料"
 
-#: ui/list_detail.gd:700
+#: ui/list_detail.gd:701
 msgid "LOCKED.  To unlock: %s"
 msgstr "ロック中。  解放するには：%s"
 
-#: ui/list_detail.gd:700 ui/list_detail.gd:732
+#: ui/list_detail.gd:701 ui/list_detail.gd:733
 msgid "Locked. Keep playing to unlock it."
 msgstr "ロック中。プレイを続けると解放されるよ。"
 
-#: ui/list_detail.gd:703
+#: ui/list_detail.gd:704
 msgid "REQUIRES   %s"
 msgstr "必要条件   %s"
 
-#: ui/list_detail.gd:706
+#: ui/list_detail.gd:707
 msgid "You can buy this now!"
 msgstr "いま買えるよ！"
 
-#: ui/list_detail.gd:722
-#: ui/list_detail.gd:732
+#: ui/list_detail.gd:733
 msgid "To unlock: %s"
 msgstr "解放するには：%s"
 
-#: ui/list_detail.gd:761
-msgid "Level"
-msgstr "レベル"
-
-#: ui/list_detail.gd:762
+#: ui/list_detail.gd:763
 msgid "Now"
 msgstr "現在"
 
-#: ui/list_detail.gd:763
+#: ui/list_detail.gd:764
 msgid "Next"
 msgstr "次"
 
-#: ui/list_detail.gd:764
+#: ui/list_detail.gd:765
 msgid "Cost"
 msgstr "コスト"
 
-#: ui/list_detail.gd:815
+#: ui/list_detail.gd:816
 msgid "Need %s."
 msgstr "あと %s 必要。"
 
-#: ui/list_detail.gd:815 ui/list_detail.gd:827
+#: ui/list_detail.gd:816 ui/list_detail.gd:828
 msgid "%s more %s"
 msgstr "%s %s"
 
-#: ui/list_detail.gd:829
+#: ui/list_detail.gd:830
 msgid "Pick up trash to earn them."
 msgstr "ゴミを拾うと手に入るよ。"
 
-#: ui/list_detail.gd:829
+#: ui/list_detail.gd:830
 msgid "Dig up parts and salvage junk to get them."
 msgstr "パーツを掘り出したり、ガラクタを分解したりすると手に入るよ。"
 
-#: ui/list_detail.gd:832
+#: ui/list_detail.gd:833
 msgid "Need %s. %s"
 msgstr "あと %s 必要。%s"
 
@@ -5599,7 +5527,7 @@ msgstr "ラジオ  [%s]"
 msgid "Keepsakes"
 msgstr "思い出の品"
 
-#: ui/pause_menu.gd:92
+#: ui/pause_menu.gd:94
 msgid "Saves the game and goes back to the title screen."
 msgstr "ゲームをセーブしてタイトル画面に戻ります。"
 
@@ -5996,7 +5924,7 @@ msgstr "研究を開く"
 msgid "Lv %d  ·  %s%s (max)"
 msgstr "Lv %d  ·  %s%s（最大）"
 
-#: ui/robot_card.gd:193 ui/upgrade_card.gd:89 ui/upgrade_card.gd:218
+#: ui/robot_card.gd:193 ui/upgrade_card.gd:89 ui/upgrade_card.gd:220
 msgid "Max"
 msgstr "最大"
 
@@ -6799,51 +6727,51 @@ msgstr "お得"
 msgid "The most gain for the cubes it costs."
 msgstr "使うキューブに対していちばん効果が大きい。"
 
-#: ui/upgrade_card.gd:182
+#: ui/upgrade_card.gd:184
 msgid "Lv %d%s"
 msgstr "Lv %d%s"
 
-#: ui/upgrade_card.gd:187
+#: ui/upgrade_card.gd:189
 msgid "Build the %s first (Build tab)"
 msgstr "先に%sを建てよう（建設タブ）"
 
-#: ui/upgrade_card.gd:194
+#: ui/upgrade_card.gd:196
 msgid "Requires %s"
 msgstr "%s が必要"
 
-#: ui/upgrade_card.gd:198
+#: ui/upgrade_card.gd:200
 msgid "%s%s  (max)"
 msgstr "%s%s（最大）"
 
-#: ui/upgrade_card.gd:201
+#: ui/upgrade_card.gd:203
 msgid "Off  →  On"
 msgstr "オフ  →  オン"
 
-#: ui/upgrade_card.gd:208
+#: ui/upgrade_card.gd:210
 msgid "MAX"
 msgstr "最大"
 
-#: ui/upgrade_card.gd:218
+#: ui/upgrade_card.gd:220
 msgid "Max (%d)"
 msgstr "最大（%d）"
 
-#: ui/upgrade_card.gd:224
+#: ui/upgrade_card.gd:226
 msgid "Already at the top level."
 msgstr "もう最高レベルです。"
 
-#: ui/upgrade_card.gd:227
+#: ui/upgrade_card.gd:229
 msgid "Buy one level"
 msgstr "1レベル買う"
 
-#: ui/upgrade_card.gd:228
+#: ui/upgrade_card.gd:230
 msgid "Buy every level your cubes can pay for."
 msgstr "キューブで買えるだけレベルを買います。"
 
-#: ui/upgrade_card.gd:235
+#: ui/upgrade_card.gd:237
 msgid "need %s · ~%s"
 msgstr "あと%s · 約%s"
 
-#: ui/upgrade_card.gd:240
+#: ui/upgrade_card.gd:242
 msgid "Where it comes from:  %s"
 msgstr "入手方法：  %s"
 
@@ -17004,6 +16932,7 @@ msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いて
 
 #~ msgid "BLOOM CORE   %d%%"
 #~ msgstr "ブルームコア   %d%%"
+
 #~ msgid "Comfort"
 #~ msgstr "快適さ"
 
