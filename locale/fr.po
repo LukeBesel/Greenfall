@@ -2222,7 +2222,7 @@ msgid "Bring your chest to the trash bin"
 msgstr "Apporte ton coffre à la poubelle"
 
 #: story/tutorial.gd:13 data/goals.json:goals[upgrade_1].text
-msgid "Buy an upgrade at the workbench"
+msgid "Buy a workbench upgrade"
 msgstr "Achète une amélioration à l'établi"
 
 #: story/tutorial.gd:19
@@ -16376,6 +16376,9 @@ msgstr "Ce portique a mis à la casse la flotte minière quand l'argent a manqu�
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Un monde de rouille, vert. Les vieilles grues ont des fleurs à leurs pieds. Les comptes sont clos, {name}. Nous les avons équilibrés."
+
+#~ msgid "Buy an upgrade at the workbench"
+#~ msgstr "Achète une amélioration à l'établi"
 
 #~ msgid "It waited a long time for green to come back. You cleaned the ground, and it did."
 #~ msgstr "Il a attendu longtemps que le vert revienne. Tu as nettoyé le sol, et il est revenu."

@@ -2222,8 +2222,8 @@ msgid "Bring your chest to the trash bin"
 msgstr "Leve seu peito até a lixeira"
 
 #: story/tutorial.gd:13 data/goals.json:goals[upgrade_1].text
-msgid "Buy an upgrade at the workbench"
-msgstr "Compre uma melhoria na bancada"
+msgid "Buy a workbench upgrade"
+msgstr "Compre uma melhoria da bancada"
 
 #: story/tutorial.gd:19
 msgid "Lumi is back on the job"
@@ -16376,6 +16376,9 @@ msgstr "Aquele pórtico sucateou a frota de mineração quando o dinheiro acabou
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Um mundo de ferrugem, verde. Os velhos guindastes têm flores aos pés. As contas estão fechadas, {name}. Nós as equilibramos."
+
+#~ msgid "Buy an upgrade at the workbench"
+#~ msgstr "Compre uma melhoria na bancada"
 
 #~ msgid "It waited a long time for green to come back. You cleaned the ground, and it did."
 #~ msgstr "Ela esperou muito tempo o verde voltar. Você limpou o chão, e ele voltou."
