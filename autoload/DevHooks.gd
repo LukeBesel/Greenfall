@@ -46,6 +46,8 @@ extends Node
 ##           after --design-unlock-at=S s (systems/designs.gd)
 ##   --pad-audit        [deck] open every screen pad-only and check focus reachability + B to close
 ##   --scene-stats[=S]  [deck] print a geometry census (tools/scene_stats.gd) after S s (headless ok)
+##   --cpu-census[=S]   [frame-cpu] main-thread CPU per frame by script, S s after load (tools/cpu_census.gd,
+##                      headless ok; --cpu-census-quit quits when done)
 ##   --objective=N --objective-clean=F --near-part --hints-full --requests-unlocked --detector-on --signal-tower=N  [onboard] story objectives (shots)
 ##   --tab=contracts    with --open=upgrades: the Requests board and its reward track [money] (--contracts-sample fills it)
 ##   [hud] --lumi-level=N start at Lumi Level N; --lumi-xp=N grant N XP; --lumi-levelup=S level up S s after start
@@ -123,6 +125,8 @@ func _ready() -> void:
 		add_child(load("res://tools/quality_switch_probe.gd").new())
 	if has("pause-audio-probe"):  # [v8pause] what still sounds in the pause menu (tools/pause_audio_probe.gd)
 		add_child(load("res://tools/pause_audio_probe.gd").new())
+	if has("cpu-census"):  # [frame-cpu] main-thread CPU per frame by script (tools/cpu_census.gd)
+		add_child(load("res://tools/cpu_census.gd").new())
 	if has("pad-audit"):  # [deck] controller-only screen audit (tools/pad_audit.gd)
 		add_child(PadAudit.new())
 	if has("no-hud"):  # [steam] store/trailer shots without HUD, toasts and subtitles
