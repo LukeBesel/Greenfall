@@ -163,7 +163,7 @@ func _fit_header() -> void:
 	if _story_btn:
 		var fs2: int = _story_btn.get_theme_font_size("font_size")
 		var want: float = font.get_string_size(_story_btn.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs2).x + 26.0
-		var fits: bool = want <= _panel.size.x - 40.0 - 520.0  # the icon, CODEX, the count, Close
+		var fits: bool = want <= _panel.size.x - 40.0 - 640.0  # the icon, CODEX, the count on one line, Close
 		_story_btn.autowrap_mode = TextServer.AUTOWRAP_OFF if fits else TextServer.AUTOWRAP_WORD_SMART
 		_story_btn.custom_minimum_size.x = want if fits else 120.0
 
