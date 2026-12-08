@@ -20,6 +20,9 @@ in player/patch_model.gd; junk meshes on the main thread when headless; the offl
   `--walk-pad --walk-pad-screens` (Locker, a rocket flight), `--menu --walk-pad-title` (title and profiles).
   Fixed: "Mouse sensitivity" on a pad (one "Look speed" row), key tags in the pause list and key list, the D-pad cap, A on the
   rocket's Fly (the travel track's four lines), the Locker's preview hint.
+- **Save fault found by the full run and fixed:** a Bot Bay bought at a far base was forgotten at the next save
+  (`GameState.orbit.bot_bays` was not among the keys `persist_save` keeps); it made `walk_travel` fail whenever an autosave fell
+  right after the build. `tests/test_g4_save.gd`.
 - **Open (next stage):** the film and the travel frames looked at; photo mode, the radio, the Glim panel and the far bases on
   a controller; Rename on a pad; D-pad down opens the Command view by accident; nothing was tried on a real controller.
 

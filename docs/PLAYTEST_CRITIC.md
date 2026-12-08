@@ -44,8 +44,12 @@ quarter hour holds its one real hole.
 ## The list
 
 ### Blockers
-None found. Nothing in 105 bot minutes, the home walk or the pad walks stopped a player, lost progress or pointed
-somewhere unreachable. (Known and owned elsewhere: the hub 4 pocket of `--target-reach`, track G3.)
+| # | What | Evidence | State |
+|---|---|---|---|
+| X1 | **A Bot Bay bought at a far base is forgotten at the next save.** `SliceOrbit.persist_save` rebuilds `GameState.orbit` at every save and kept only the rocket's keys; `BotBay.mark_built` writes `GameState.orbit["bot_bays"]`. 450 cubes and 20 parts gone within a minute (the 60 s autosave) or at Quit. It is also why `walk_travel` failed now and then ("E with the price builds it there", "E at this base's Bot Bay opens its own screen": an autosave in the 1.5 s after the build). | full run of 8 Dec on an idle box: `check_exit walk_travel` exit 1 | fixed here ("bot_bays" kept; `tests/test_g4_save.gd` fails on any key a save would drop, 2 failures before). A Bot Bay already lost in a save stays lost. |
+
+Nothing else in 105 bot minutes, the home walk or the pad walks stopped a player, lost progress or pointed somewhere
+unreachable. (Known and owned elsewhere: the hub 4 pocket of `--target-reach`, track G3.)
 
 ### Confusing
 
