@@ -157,6 +157,33 @@ func test_cat_sounds_are_not_a_helicopter() -> void:
 	assert_eq(SoundCfg.bus_of("mew"), "Ambience")
 
 
+## [wildlife] Verdance's own animals: rare, quiet, varied, no rumble and no rotor (the owner's
+## history: rattling wind, a helicopter cat, too many birds, the same chirp over and over).
+func test_native_animal_sounds_are_soft_and_varied() -> void:
+	var sounds: Dictionary = {}
+	FaunaSounds._synth_all(sounds)
+	var want: Dictionary = {"glasswing_call": 5, "skipper_click": 6, "mossback_tuck": 4, "longback_breath": 4}
+	for nm: String in want:
+		assert_true(nm in FaunaSounds.NAMES, "%s is registered on Audio" % nm)
+		var list: Array = sounds.get(nm, [])
+		assert_gte(list.size(), int(want[nm]), "%s takes" % nm)
+		var sigs: Dictionary = {}
+		for st: AudioStreamWAV in list:
+			sigs[hash(st.data)] = true
+			var b: PackedFloat32Array = _pcm_of(st)
+			assert_lt(_peak_dc(b).x, 0.13, "%s is soft" % nm)
+			assert_lt(_sub80(b), 0.05, "%s has no sub-bass" % nm)
+			if nm in ["glasswing_call", "longback_breath"]:  # the sustained ones (a tock or a patter is a transient)
+				assert_lt(_chop_depth(b), 0.15, "%s has no steady 15-45 Hz beat" % nm)
+			else:  # shorter than check_audio.py's ROTOR_STEADY_S: too short to be a steady beat
+				assert_lt(st.get_length(), 1.2, "%s is short" % nm)
+		assert_eq(sigs.size(), list.size(), "%s: every take differs" % nm)
+		assert_eq(SoundCfg.bus_of(nm), "Ambience", "%s follows the Ambience slider" % nm)
+		assert_gte(SoundCfg.min_gap(nm), 10.0, "%s can never sound often" % nm)
+	assert_false(sounds.has("driftbell"), "driftbells are silent")
+	assert_gte(SoundCfg.min_gap("longback_breath"), 60.0, "a longback breathes very rarely")
+
+
 static func _pcm_of(st: AudioStreamWAV) -> PackedFloat32Array:
 	var out := PackedFloat32Array()
 	out.resize(st.data.size() / 2)

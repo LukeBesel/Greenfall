@@ -366,8 +366,8 @@ def check_log(path):
 # it has, the longest run of the same take, how regular its spacing is, and an annoyance score.
 # Category of a sound (first regex that matches its name; tags like "scoop:clink" included).
 CATS = [
-    ("bird", r"^(song|chirp|coo|gull|quack|bird|heron)$"),
-    ("animal", r"^(frog|meow|mew|seal|flutter|ice_creak)$"),
+    ("bird", r"^(song|chirp|coo|gull|quack|bird|heron|glasswing_call)$"),
+    ("animal", r"^(frog|meow|mew|seal|flutter|ice_creak|skipper_click|mossback_tuck|longback_breath)$"),  # [wildlife] Verdance's own
     ("ambience", r"^(amb_|life_|LifeAmbience)"),
     ("robot", r"^(robot:|bot:)"),
 ]
