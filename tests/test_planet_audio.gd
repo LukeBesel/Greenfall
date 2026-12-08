@@ -18,6 +18,12 @@ class RestorationWorld:
 	var fleet: Node
 
 
+class MoodWorld:
+	extends Node3D
+	var patch: Node3D
+	var depot: Node3D
+
+
 func _all_samples() -> Dictionary:
 	if _samples.is_empty():
 		_samples = Synth.build_all()
@@ -255,6 +261,70 @@ func test_music_hooks_leave_campaign_restoration_to_its_owner() -> void:
 	hooks._update_intensity()
 	assert_eq(Audio.get_restoration(), 0.0, "a world without a campaign still updates its own score")
 	CradleMode.profile = profile
+
+
+func _mood_world() -> MoodWorld:
+	var world := MoodWorld.new()
+	add_child_autofree(world)
+	world.patch = Node3D.new()
+	world.add_child(world.patch)
+	world.depot = Node3D.new()
+	world.add_child(world.depot)
+	return world
+
+
+## Every base has its own bin (a Depot in the "depot" group, planet/sites/far_yard.gd). The calm
+## base music used to follow base 1's bin only.
+func test_a_far_base_gets_the_base_mood() -> void:
+	var world: MoodWorld = _mood_world()
+	var far_bin := Node3D.new()
+	far_bin.add_to_group("depot")
+	world.add_child(far_bin)
+	far_bin.position = Vector3(900, 0, 0)
+	var hooks := MusicHooks.new()
+	autofree(hooks)
+	hooks.world = world
+	Audio.set_music_mood("explore")
+	world.patch.position = Vector3(450, 0, 0)
+	hooks._process(1.1)
+	assert_eq(Audio.get_music_mood(), "explore", "between two bases")
+	world.patch.position = Vector3(897, 0, 0)
+	hooks._process(1.1)
+	assert_eq(Audio.get_music_mood(), "base", "at a far base's bin")
+	world.patch.position = Vector3(897.0 + MusicHooks.BASE_LEAVE + 4.0, 0, 0)
+	hooks._process(1.1)
+	assert_eq(Audio.get_music_mood(), "explore", "walked away from it")
+	world.patch.position = Vector3(2, 0, 0)
+	hooks._process(1.1)
+	assert_eq(Audio.get_music_mood(), "base", "the home yard as before")
+	Audio.set_music_mood("explore")
+
+
+## The ending sets "homecoming" and nobody ended it: after the credits the game goes on, and it
+## kept the ending's tune (no night or base music, no songs) until the next load.
+func test_homecoming_mood_ends_with_the_ending() -> void:
+	var world: MoodWorld = _mood_world()
+	world.patch.position = Vector3(200, 0, 0)
+	var hooks := MusicHooks.new()
+	autofree(hooks)
+	hooks.world = world
+	var film := Homecoming.new()
+	film.set_process(false)
+	world.add_child(film)
+	Audio.set_music_mood("homecoming")
+	hooks._process(1.1)
+	assert_eq(Audio.get_music_mood(), "homecoming", "the flight to the Cradle keeps its music")
+	var finale := BloomFinale.new()
+	finale.set_process(false)
+	world.add_child(finale)
+	world.remove_child(film)
+	film.free()
+	hooks._process(1.1)
+	assert_eq(Audio.get_music_mood(), "homecoming", "so do the ark finale and the credits")
+	world.remove_child(finale)
+	finale.free()
+	hooks._process(1.1)
+	assert_eq(Audio.get_music_mood(), "explore", "play goes on with the planet's own music")
 
 
 func test_hover_spray_loop_and_duck() -> void:
