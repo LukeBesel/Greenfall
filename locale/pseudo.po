@@ -12529,8 +12529,8 @@ msgid "The tank has height marks painted up its side, with names beside them."
 msgstr "[Ţĥé ţàñķ ĥàš ĥéîĝĥţ màŕķš þàîñţéð ûþ îţš šîðé, ŵîţĥ ñàméš béšîðé ţĥém. ~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/place_lines.json:verdance
-msgid "The highest mark on the tank says Tomas, eleven. He must have stood on his toes."
-msgstr "[Ţĥé ĥîĝĥéšţ màŕķ ôñ ţĥé ţàñķ šàýš Ţômàš, éļévéñ. Ĥé mûšţ ĥàvé šţôôð ôñ ĥîš ţôéš. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "The top mark on the tank says Amir. He was on his toes. His mother said it did not count."
+msgstr "[Ţĥé ţôþ màŕķ ôñ ţĥé ţàñķ šàýš Àmîŕ. Ĥé ŵàš ôñ ĥîš ţôéš. Ĥîš môţĥéŕ šàîð îţ ðîð ñôţ çôûñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/place_lines.json:verdance
 msgid "Tank Hill is half clean. You can see the whole valley from the top now."

@@ -12515,7 +12515,7 @@ msgid "The tank has height marks painted up its side, with names beside them."
 msgstr ""
 
 #: data/place_lines.json:verdance
-msgid "The highest mark on the tank says Tomas, eleven. He must have stood on his toes."
+msgid "The top mark on the tank says Amir. He was on his toes. His mother said it did not count."
 msgstr ""
 
 #: data/place_lines.json:verdance
