@@ -71,6 +71,25 @@ func _ready() -> void:
 	sky.setup_sphere(env, sun, mat, radius, 0.5)
 	sky.clouds = DevHooks.get_f("orbit-clouds", 0.45)
 	sky.haze = DevHooks.get_f("orbit-haze", 1.0)
+	# [sky] --preview-clean=F: the planet's cleaned share (haze and clarity follow it as in play).
+	if DevHooks.has("preview-clean"):
+		var share: float = DevHooks.get_f("preview-clean", 0.0)
+		sky.clean_fn = func() -> float: return share
+		sky.local_clean_fn = func() -> float: return share
+		sky.haze = LocalAir.haze_target(share, 0.0, 0.0, share)
+		sky.clarity = SkyDirector.clarity_of(share)
+	# [sky] --preview-look=yaw,pitch (degrees): turn the camera off Lumi to look at the sky.
+	if DevHooks.has("preview-look"):
+		var yp: PackedStringArray = DevHooks.get_s("preview-look", "0,10").split(",")
+		if yp[0] == "sun" or yp[0] == "anti":  # follow the sun (or look away from it), every frame
+			_look_mode = yp[0]
+			_look_pitch = float(yp[1]) if yp.size() > 1 else 10.0
+			cam.fov = DevHooks.get_f("preview-fov", 70.0)
+			yp[0] = "0"
+		var eye: Vector3 = cam.global_position
+		var fwd := Vector3(0, 0, -1).rotated(Vector3.RIGHT, deg_to_rad(float(yp[1]) if yp.size() > 1 else 10.0)).rotated(Vector3.UP, deg_to_rad(float(yp[0])))
+		cam.look_at_from_position(eye, eye + site.basis * fwd, up)
+		cam.fov = DevHooks.get_f("preview-fov", 70.0)
 	sky.frozen = true
 	var glim := GlimBot.new()
 	add_child(glim)
@@ -80,9 +99,42 @@ func _ready() -> void:
 	glim.snap_to_target()
 	Settings.apply_quality_to_tree(self)
 	OrbitQuality.apply_world(sky, null, Settings.quality)
+	if DevHooks.has("preview-timelapse"):
+		return
 	var tour := OrbitSkyTour.new()
 	tour.sky = sky
 	add_child(tour)
+
+
+var _look_mode: String = ""
+var _look_pitch: float = 10.0
+var _tl_t: float = 0.0
+
+
+func _process(delta: float) -> void:
+	if sky == null:
+		return
+	# [sky] --preview-timelapse=FROM,TO,SECONDS: the local time runs from FROM to TO over SECONDS of
+	# game time (use with --fixed-fps and --write-movie for a clip; the tour is off then).
+	if DevHooks.has("preview-timelapse"):
+		var tl: PackedStringArray = DevHooks.get_s("preview-timelapse", "0.2,0.85,20").split(",")
+		_tl_t += delta
+		var k: float = clampf(_tl_t / maxf(float(tl[2]), 0.1), 0.0, 1.0)
+		sky.spin = SkyDirector.spin_for_local_time(lerpf(float(tl[0]), float(tl[1]), k), lumi.global_position)
+		sky._cloud_t += delta * DevHooks.get_f("preview-wind", 1.0)
+		sky._apply_sphere()
+		if _tl_t > float(tl[2]) + 0.5:
+			get_tree().quit()
+	if _look_mode == "":
+		return
+	var eye: Vector3 = cam.global_position
+	var up: Vector3 = eye.normalized()
+	var s1: Vector3 = SkyDirector.sphere_sun_dir(sky.spin)
+	if _look_mode == "anti":
+		s1 = -s1
+	var flat: Vector3 = (s1 - up * s1.dot(up)).normalized()
+	var fwd: Vector3 = (flat * cos(deg_to_rad(_look_pitch)) + up * sin(deg_to_rad(_look_pitch))).normalized()
+	cam.look_at_from_position(eye, eye + fwd, up)
 
 
 ## A cap of the planet around the north pole: a real-radius sphere segment with the dirt texture.

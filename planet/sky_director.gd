@@ -290,6 +290,11 @@ var _weather_t: float = 120.0
 var _tod_out: float = -1.0
 var _clean: float = 0.0
 var _clean_t: float = 0.0
+## [sky] How far the whole planet has come back (0..1, clarity_of the cleaned share). The haze lifts
+## within the first tenth of the planet; clarity carries the sky on from there to the end: a deeper
+## blue, whiter clouds, crisper suns, more stars and the galaxy at night, clearer far land.
+var clarity: float = 0.0
+var _clarity_seen: bool = false
 
 
 ## Sphere mode setup. Set player_fn / eye_fn (and optionally space_fn, clean_fn) first. The clock
@@ -380,7 +385,11 @@ func _process_sphere(delta: float) -> void:
 	if _clean_t <= 0.0:
 		_clean_t = 4.0
 		_clean = float(clean_fn.call()) if clean_fn.is_valid() else 0.0
+		if not _clarity_seen:  # a loaded save starts with its own sky, not a fade from dusty
+			_clarity_seen = true
+			clarity = clarity_of(_clean)
 	var clean: float = _clean
+	clarity = move_toward(clarity, clarity_of(clean), delta * 0.01)
 	# The air clears where the land round the player is clean, and everywhere as the planet is.
 	var local: float = float(local_clean_fn.call()) if local_clean_fn.is_valid() else 0.0
 	var target: float = LocalAir.haze_target(clean, float(GameState.stats.get("air_filtered", 0.0)), clear_bonus, local)
@@ -445,6 +454,7 @@ func _apply_sphere() -> void:
 	sky_shader.set_shader_parameter("star_phi", spin)
 	sky_shader.set_shader_parameter("space", 1.0 if space else 0.0)
 	sky_shader.set_shader_parameter("haze", haze)
+	sky_shader.set_shader_parameter("clarity", clarity)
 	sky_shader.set_shader_parameter("clouds", clouds)
 	sky_shader.set_shader_parameter("cloud_t", _cloud_t)
 	sky_shader.set_shader_parameter("storm", clampf(maxf(storm, film_dust), 0.0, 1.0))
@@ -536,6 +546,12 @@ func _apply_sphere() -> void:
 		env.fog_density *= 1.0 + 1.6 * rain
 		env.fog_light_color = env.fog_light_color.lerp(Color(0.62, 0.66, 0.72) * lerpf(0.3, 1.0, day), 0.5 * rain)
 	sky_shader.set_shader_parameter("fog_col", env.fog_light_color)  # [v5look]
+
+
+## [sky] The planet's cleaned share (0..1) as sky clarity: quick at first, so the first hexes are
+## seen in the sky, and full at 60% (the planet is green well before the last hex).
+static func clarity_of(clean_share: float) -> float:
+	return pow(clampf(clean_share / 0.6, 0.0, 1.0), 0.7)
 
 
 static func _toward_dir(d: Vector3) -> Basis:
