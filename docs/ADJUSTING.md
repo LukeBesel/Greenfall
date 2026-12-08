@@ -227,6 +227,52 @@ reward gaps and card waits; targets and the last measured run are in `docs/BALAN
 ## How Lumi moves (v6feel)
 `data/patch.json` `move` controls how Lumi meets things on a round planet: `max_step` (0.45 m) is the tallest kerb, step or low planter he hovers over instead of stopping, and `round_keep` (0.6) is how much of his speed he keeps while rounding a post, bin or heap he clipped nearly head-on (0 = a plain slide, which nearly stops him). Check a change with `--feel=walk` (tools/feel_probe.gd).
 
+### How he starts, stops and turns, and what the camera does (G9 feel, 8 Dec)
+The same `move` block now holds his handling. Nobody can feel it in the cloud box: it is tuned by numbers
+(`godot --headless --fixed-fps 60 --path . -- --fresh --orbit --no-intro --feel=numbers --feel-quit`, `[num]` lines) and by
+looking at rendered bursts. The target is the owner's "calm, weighty, precise clean-up job".
+
+| What | Before | Now | The knob |
+|---|---|---|---|
+| Start: 90% of the walk (4.6 m/s) | 0.27 s, a straight ramp that ends like a switch | 0.32 s, brisk off the mark, eased at the top | `accel` 15, `ease_rate` 11 |
+| Stop after letting go | 0.46 m, 0.21 s, dead stop | 0.58 m, most speed gone in 0.12 s, settles by 0.43 s | `decel` 20, `ease_rate`, `ease_floor` 1.5 |
+| Turn back at full speed | stops after 0.63 m | 0.67 m | |
+| A 90 degree corner at full speed | runs on 0.92 m | 1.01 m | |
+| About-face from rest: body turned after 0.1 s | 99 degrees (a snap) | 45 degrees; faces the new way in 0.40 s (was 0.30) | `turn_rate` 10, `turn_max` 9 rad/s |
+| A 0.1 s tap of a key | 0.16 m | 0.22 m | |
+| Hop | 0.58 m, 0.41 s | the same (`jump` block) | |
+| Boost | 18.4 m/s (x4), stops over 7.6 m | the same speed, stops over 8.5 m | `boost_mult`, `boost_ramp` |
+| Scoop walk | 55% of the walk | the same | `scoop_walk` |
+
+`ease_rate` 0 gives the old plain ramps back. Raise `ease_rate` for a crisper stop, lower it for more glide (under about 7 he
+starts to feel like he is on ice: the stop passes 0.8 m).
+
+The follow camera (planet/sphere/sphere_cam.gd; constants at the top of the file), audited with
+`--feel=camtown --feel-hubs=N` (random walks through a town with the view kept behind him, then a look all the way round at
+each leg's end; `[cam]` lines):
+
+| In 500 s of camera | Start town before | now | Garden Row before | now |
+|---|---|---|---|---|
+| Arm cut by 0.45 m or more in one frame ("pop") | 9 (up to 1.7 m) | 0 | 7 | 0 |
+| The view pitching faster than 1.5 rad/s ("swing") | 308 (up to 5.7 rad/s) | 0 | 174 | 0 |
+| Lumi not drawn (camera in his head) | 0.0% | 0.4% | 0.0% | 0.0% |
+| Camera inside a street prop | 0.2% | 0.2% | 0.4% | 0.4% |
+| Lumi behind a street prop | 1.3% | 1.3% | 1.5% | 1.5% |
+
+- `FAN`, `FAN_SLACK`, `FAN_SLACK_WIDE`, `FAN_LEAD_S`: the whiskers either side of the arm. More slack = a longer arm beside
+  walls and later, harder pull-ins; more lead = the arm comes in earlier while the player looks round.
+- `TILT_IN_RATE` / `TILT_OUT_RATE`: how fast the view may pitch down over him when a wall behind cuts the arm. Slower is calmer,
+  but he is hidden (camera in his head) a little longer: that is the 0.4% above.
+- `BOOST_BACK` / `BOOST_LENS`: the boost's pull-back and wider lens. They never ran in the game before 8 Dec (the camera looked
+  for the wrong property), so the old 45% and 12 degrees were never seen; now 22% and 5 degrees.
+- A MacBook trackpad: two fingers up and down and a pinch zoom (`PAN_ZOOM`). The stick's look eases in and a small push turns slowly.
+- Not changed: the arm (6.2 m), the pitch (18 degrees down), the lens (62 degrees). Props (layer PROP) still do not stop the
+  arm, on purpose (posts would yank it): that is where the two "prop" rows come from.
+
+Other probes: `--feel=sweep [--feel-baler] [--feel-sweep-s=60]` (the scoop's rhythm along a lane of junk), `--feel=townmap
+--feel-out=/abs/x.png` (a 1 m map of a town), `--feel=camshot` and `--feel=cam --feel-out=PREFIX` in a rendered run (stills and
+frame bursts from the play camera). All listed at the top of tools/feel_probe.gd.
+
 ## Lumi's hop (v11jump)
 `data/patch.json` `jump` holds the hop (Space, or A on a controller; rebindable in Settings > Controls as "Jump").
 - `height_m` (0.6): how high a held hop lifts him. He gets onto things up to about `height_m` + 0.25 m high, because his body rides 0.25 m off the ground: bales, kerbs, benches, low crates. Not onto the workbench (0.95 m), bins, fences (1.8 m) or walls, and never onto or over a junk heap (heaps stop him at any height, so he still scoops them from the edge).

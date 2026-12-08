@@ -59,6 +59,8 @@ var sphere: SphereSurface
 var sphere_motor: SphereMotor
 var sphere_cam: Node3D  # SphereCam (anything with a `frame: Basis`)
 var _shape: CollisionShape3D
+## [g9] The share of his walking speed he keeps with the scoop running (data/patch.json "move").
+var scoop_walk: float = 0.55
 var _hop_fx: Dictionary = {}  # [v11jump] data/patch.json "jump" (puff, dust and sound levels)
 var water: float = 0.0
 var _plant_t: float = 0.0
@@ -121,8 +123,26 @@ func enable_sphere(surface: SphereSurface, cam_node: Node3D) -> void:
 	var mv: Dictionary = Economy.read_json("res://data/patch.json").get("move", {})  # [v6feel] tunables
 	sphere_motor.max_step = float(mv.get("max_step", sphere_motor.max_step))
 	sphere_motor.round_keep = float(mv.get("round_keep", sphere_motor.round_keep))
+	apply_move_cfg(mv)
 	apply_jump_cfg(Economy.read_json("res://data/patch.json").get("jump", {}))
 	_fit_shape()
+
+
+## [g9] How Lumi starts, stops and turns (data/patch.json "move"; tools/feel_probe.gd --feel=numbers
+## prints what they come to).
+func apply_move_cfg(mv: Dictionary) -> void:
+	var m: SphereMotor = sphere_motor
+	if m == null:
+		return
+	m.accel = float(mv.get("accel", m.accel))
+	m.decel = float(mv.get("decel", m.decel))
+	m.ease_rate = float(mv.get("ease_rate", m.ease_rate))
+	m.ease_floor = float(mv.get("ease_floor", m.ease_floor))
+	m.turn_rate = float(mv.get("turn_rate", m.turn_rate))
+	m.turn_max = float(mv.get("turn_max", m.turn_max))
+	m.boost_mult = float(mv.get("boost_mult", m.boost_mult))
+	m.boost_ramp = float(mv.get("boost_ramp", m.boost_ramp))
+	scoop_walk = float(mv.get("scoop_walk", scoop_walk))
 
 
 ## [v11jump] The hop's numbers (data/patch.json "jump") on the motor: height_m and rise_s give the
@@ -410,7 +430,7 @@ func _move(delta: float) -> void:
 				wish = f.x * mv.x + f.z * mv.z
 		else:
 			wish = input.get_world_move(cam_yaw_provider.call())
-	var speed: float = stat("move_speed") * (0.55 if input.scoop_held() and wish.length() > 0.1 else 1.0)
+	var speed: float = stat("move_speed") * (scoop_walk if input.scoop_held() and wish.length() > 0.1 else 1.0)
 	# Wading: Patch can't swim yet. Shallow lake water slows him and splashes.
 	var here: int = world.field.hex_at_exact(global_position) if world and world.field else -1  # [v9a] as _water_at
 	var hover: bool = can_hover_water()
