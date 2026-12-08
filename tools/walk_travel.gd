@@ -248,7 +248,11 @@ static func _finish_station(so: SliceOrbit, site: int, redirty: bool) -> void:
 	if lm.is_empty():
 		return
 	var tgt: Dictionary = ob.step_target(ob.current())
-	_check(tgt.get("pos", null) is Vector3 and (tgt["pos"] as Vector3).distance_to(lm["pos"]) < 1.0, "the beam stands on the landmark")
+	# [beam] On the landmark once the wake can be paid; short of it, out to earn (E there only says no).
+	if GameState.can_afford_all(ob.step_price()):
+		_check(tgt.get("pos", null) is Vector3 and (tgt["pos"] as Vector3).distance_to(lm["pos"]) < 1.0, "the beam stands on the landmark")
+	else:
+		_check(str(tgt.get("to", "")) == "hex", "short of the wake's price (%s) the beam goes out to earn (%s)" % [str(ob.step_price()), str(tgt)])
 	var tr_: TargetReach = TargetReach.for_world(w, true)
 	var open_at: Vector3 = tr_.open_spot(lm["pos"]) if tr_ else lm["pos"]
 	_stand(so, p, open_at, lm["pos"])
@@ -275,6 +279,8 @@ static func _finish_station(so: SliceOrbit, site: int, redirty: bool) -> void:
 	_check(not HubPlan.woken(site) and _said("needs"), "E without the price: not woken, a line why (%s)" % _quote("needs"))
 	EventBus.currency_changed.disconnect(hold_w)
 	_set_money(float(cost.get("cubes", 0)) + 50.0, float(cost.get("parts", 0)) + 2.0)
+	tgt = ob.step_target(ob.current())  # [beam] with the price: the beam on the landmark
+	_check(tgt.get("pos", null) is Vector3 and (tgt["pos"] as Vector3).distance_to(lm["pos"]) < 1.0, "with the price the beam stands on the landmark (card price %s, wake %s)" % [str(ob.step_price()), str(cost)])
 	var hs0: int = HubPlan.restored_main(hp.planet)
 	_toasts.clear()
 	await _wait_input(tree, p)
@@ -1019,7 +1025,9 @@ static func _late(so: SliceOrbit) -> void:
 	await _frames(tree, 4)
 	_check(not os_.picker.is_open, "Esc closes the rocket's list")
 	var tgt: Dictionary = ob.step_target(ob.current())
-	_check(str(tgt.get("to", "")) == "bench" and (tgt.get("row", []) as Array) == ["patch", "rocket_tier"], "the step points at the bench's rocket row (%s)" % str(tgt))
+	# [beam] The bench while the price can be paid; short of it, out to earn (the row stays the rocket's).
+	var to_be: String = "bench" if GameState.can_afford_all(ob.step_price()) else "hex"
+	_check(str(tgt.get("to", "")) == to_be and (tgt.get("row", []) as Array) == ["patch", "rocket_tier"], "the step points at the bench's rocket row, %s (%s)" % [to_be, str(tgt)])
 	await _bench_upgrade(so, 3)
 	await _wait(tree, 5.0)
 	_set_goal(ob, "hub_fly_6")
@@ -1480,11 +1488,12 @@ static func _bench_upgrade(so: SliceOrbit, to_tier: int) -> void:
 	var tree: SceneTree = w.get_tree()
 	var ob: Objectives = w.get("objectives") as Objectives
 	var p: Patch = w.get("patch") as Patch
-	var tgt: Dictionary = ob.step_target(ob.current())
-	_check(str(tgt.get("to", "")) == "bench" and (tgt.get("row", []) as Array) == ["patch", "rocket_tier"], "Mk %d: the step points at the bench's rocket row" % to_tier)
 	var nd: Dictionary = RocketTiers.next_def()
 	var cost: Dictionary = nd.get("cost", {})
 	_set_money(maxf(GameState.get_currency("cubes").to_float(), float(cost.get("cubes", 0)) + 100.0), maxf(GameState.get_currency("parts").to_float(), float(cost.get("parts", 0)) + 5.0))
+	await _wait(tree, 0.6)
+	var tgt: Dictionary = ob.step_target(ob.current())  # [beam] with the price in hand: the bench's rocket row
+	_check(str(tgt.get("to", "")) == "bench" and (tgt.get("row", []) as Array) == ["patch", "rocket_tier"], "Mk %d: the step points at the bench's rocket row" % to_tier)
 	var bp: Vector3 = so.bench_position()
 	_stand(so, p, bp + (bp - so.sites.sm.pad_xf(0).origin).normalized() * 1.6, bp)
 	await _frames(tree, 6)
