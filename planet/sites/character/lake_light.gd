@@ -57,7 +57,7 @@ func _cottages(c: BaseCharacter, r: Rect2) -> void:
 	var bs: Dictionary = _builders(c.rng.randi() % 9000 + 77)
 	var s: KitMesh.Builder = bs["s"]
 	var h: float = r.size.x * 0.5 - 0.6
-	K.bx(bs["d"], "dirt", Vector3(h * 2.0 + 0.6, 0.04, h * 2.0 + 0.6), K.x(Vector3(0, 0.02, 0)))
+	K.bx(bs["d"], "paint:#5e5236", Vector3(h * 2.0 + 0.6, 0.04, h * 2.0 + 0.6), K.x(Vector3(0, 0.02, 0)))
 	K.bx(bs["g"], "leaves", Vector3(h * 2.0 + 0.6, 0.04, h * 2.0 + 0.6), K.x(Vector3(0, 0.02, 0)))
 	var n: int = 3
 	var cw: float = (h * 2.0 - 2.0) / n
