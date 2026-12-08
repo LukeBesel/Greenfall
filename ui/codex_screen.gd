@@ -69,7 +69,7 @@ func _ready() -> void:
 		for side: String in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:
 			mc.add_theme_constant_override(side, m))
 	_panel = PanelContainer.new()
-	_panel.add_theme_stylebox_override("panel", UITheme.box(Color(0.06, 0.065, 0.075, 0.94), Color(1, 1, 1, 0.1), 1, 14, 20))
+	_panel.add_theme_stylebox_override("panel", Inst.panel(20))
 	mc.add_child(_panel)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 12)
@@ -77,8 +77,8 @@ func _ready() -> void:
 	var header := HBoxContainer.new()
 	header.add_theme_constant_override("separation", 12)
 	vb.add_child(header)
-	header.add_child(ResearchIcons.IconView.new("book", 40, UITheme.GOLD))
-	header.add_child(UITheme.label(tr("CODEX"), 32, UITheme.GOLD))
+	header.add_child(ResearchIcons.IconView.new("book", 32, Inst.CREAM))
+	header.add_child(Inst.text(tr("CODEX"), 24, Inst.CREAM, Inst.stencil()))  # [g7] a name, not an action: cream
 	_summary = UITheme.label("", 14, UITheme.MUTED)
 	_summary.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_summary.size_flags_horizontal = Control.SIZE_EXPAND_FILL  # [vqa] wraps in long languages
@@ -610,14 +610,25 @@ func _build_collection() -> Control:
 # [eggs2] Lumi's collection: every collectible in the game (data/museum.json) with counts and a
 # silhouette while missing; the same list fills the Museum's plinths.
 func _build_museum_list(list: VBoxContainer) -> Control:
-	var xs: Array = Museum.exhibits()
+	# [g7] One planet for this release: an exhibit that can only be found on a planet that is not
+	# open is not listed (it was a "? ? ?" row nobody could ever fill), and the count is of what
+	# is listed.
+	var xs: Array = []
+	var filled: int = 0
+	for x0: Dictionary in Museum.exhibits():
+		var k: int = Homeward.planet_index(str(x0.get("planet", "")))
+		if k >= 0 and not Homeward.planet_open(k):
+			continue
+		xs.append(x0)
+		if Museum.is_full(x0):
+			filled += 1
 	if xs.is_empty():
 		return null
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 8)
 	list.add_child(head)
 	head.add_child(UITheme.label(tr("LUMI'S COLLECTION"), 15, COLLECT_COLOR))
-	head.add_child(UITheme.label(tr("%d / %d complete") % [Museum.filled(), xs.size()], 13, UITheme.MUTED))
+	head.add_child(UITheme.label(tr("%d / %d complete") % [filled, xs.size()], 13, UITheme.MUTED))
 	var flow := HFlowContainer.new()
 	flow.add_theme_constant_override("h_separation", 8)
 	flow.add_theme_constant_override("v_separation", 8)
@@ -674,7 +685,7 @@ func _show_exhibit(x: Dictionary) -> void:  # [eggs2]
 	else:
 		_c_text.text = tr("Hint: %s") % tr(Museum.hint(x)) if Museum.hint(x) != "" else ""
 	_c_text.add_theme_color_override("font_color", UITheme.CREAM if got else UITheme.MUTED)
-	_c_reward.text = tr("The Museum: built") if Museum.built() else tr("The Museum is built at Cradle Returns, near the end of the journey.")
+	_c_reward.text = tr("The Museum: built") if Museum.built() else ("" if Homeward.next_closed() else tr("The Museum is built at Cradle Returns, near the end of the journey."))  # [g7] not a place this release reaches
 
 
 func _show_trinket(t: Dictionary) -> void:
@@ -888,7 +899,7 @@ func _stat_card(parent: Control, title: String, subtitle: String, rows: Array) -
 	vb.add_child(line)
 	for r: Array in rows:
 		vb.add_child(UITheme.stat_row(r[0], str(r[1]), str(r[2])))
-	pc.focus_entered.connect(func() -> void: pc.add_theme_stylebox_override("panel", UITheme.box(Color(0.04, 0.045, 0.055, 0.85), UITheme.GOLD, 1, 12, 14)))
+	pc.focus_entered.connect(func() -> void: pc.add_theme_stylebox_override("panel", Inst.panel(14)))
 	pc.focus_exited.connect(func() -> void: pc.add_theme_stylebox_override("panel", _glass(12, 14)))
 	return pc
 

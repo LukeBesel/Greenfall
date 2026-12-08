@@ -6,7 +6,9 @@ extends RefCounted
 ## glow, no gradients, no scanlines or brackets. Every screen builds its panels, headers, tabs,
 ## rows and buttons here, so a change of look is a change in this file.
 ##
-## Two variants are kept while the owner chooses (`--ui-style=a|b`, default a):
+## Chosen 8 Dec (main session; the owner may still veto): "b" for every screen, and the lighter
+## glass chips of "a" for the in-play HUD (`chip`, `chip_fill`: the goal card, WREN's line, the
+## hotbar, the key hints), whatever the variant. `--ui-style=a` stays for comparison:
 ##   a  "glass":    dark graphite glass, hairline edges, text tabs with an amber underline, rows
 ##                  divided by hairlines, the selected row marked by an amber bar.
 ##   b  "hardware": painted plates like the bench and the pod: an off-white header plate with a
@@ -33,7 +35,7 @@ static var _strong: FontVariation
 
 static func variant() -> String:
 	if _variant == "":
-		_variant = DevHooks.get_s("ui-style", "a") if DevHooks.has("ui-style") else "a"
+		_variant = DevHooks.get_s("ui-style", "b") if DevHooks.has("ui-style") else "b"
 	return _variant
 
 
@@ -65,6 +67,23 @@ static func panel(pad: int = 12, solid: bool = true) -> StyleBoxFlat:
 	else:
 		sb.border_color = LINE
 		sb.set_border_width_all(1)
+	return sb
+
+
+## In-play HUD chips: light graphite glass with a hairline, the same in both variants, so the
+## world stays in view behind them.
+static func chip_fill(alpha: float = 0.8) -> Color:
+	return Color(0.085, 0.09, 0.098, alpha)
+
+
+static func chip(pad: int = 0, alpha: float = 0.8) -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = chip_fill(alpha)
+	sb.set_corner_radius_all(2)
+	sb.set_content_margin_all(pad)
+	sb.border_color = LINE
+	sb.set_border_width_all(1)
+	sb.anti_aliasing = true
 	return sb
 
 

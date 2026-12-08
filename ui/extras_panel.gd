@@ -71,7 +71,7 @@ func _ready() -> void:
 	_root.add_child(cc)
 	var pc := PanelContainer.new()
 	pc.custom_minimum_size = Vector2(980, 560)
-	pc.add_theme_stylebox_override("panel", UITheme.box(Color(0.06, 0.065, 0.07, 0.92), Color(1, 1, 1, 0.1), 1, 10, 20))
+	pc.add_theme_stylebox_override("panel", Inst.panel(20))
 	cc.add_child(pc)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 12)

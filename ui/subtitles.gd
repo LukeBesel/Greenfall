@@ -4,8 +4,7 @@ extends CanvasLayer
 ## and cinematic captions all go through here.
 ## Rules (owner playtest #1: "way too fast", "multiple lines at once", "words glitching"):
 ##   - ONE line on screen at a time, bottom centre, on a soft dark pill with a shadow.
-##   - Readable text never scrambles while it is up: it fades in with a light glitch (a quick
-##     chromatic flicker and a 1-2 frame scramble that resolves within ~150 ms), then stays clean.
+##   - Text never scrambles: every line is whole words from its first frame ([g7], see _glitch).
 ##   - Story-redacted text glitches HEAVILY, but only the marked spans: wrap them in
 ##     [glitch]...[/glitch] (or write [REDACTED] / ████), and the rest of the line stays clean.
 ##   - Each line stays fully visible for duration_for(text) = 55 ms per character + 1.2 s
@@ -364,8 +363,8 @@ func _apply_settings() -> void:
 	_tag.add_theme_font_size_override("font_size", sz[0])
 	_label.add_theme_font_size_override("font_size", sz[1])
 	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(Inst.fill(false), 0.95 if Settings.subtitle_background else 0.8)  # [g7] the one panel look
-	sb.set_corner_radius_all(Inst.radius())
+	sb.bg_color = Inst.chip_fill(0.95 if Settings.subtitle_background else 0.8)  # [g7] a HUD chip (ui/inst.gd)
+	sb.set_corner_radius_all(2)
 	sb.border_color = Inst.LINE
 	sb.set_border_width_all(1)
 	sb.content_margin_left = 22
@@ -568,40 +567,17 @@ func _next() -> void:
 		_beep_pitch = 1.2
 
 
-## Purposeful glitches. Readable words: a light flicker and scramble on appearance only (~150 ms).
-## Marked spans ([glitch], [REDACTED], █): heavy, continuous scramble.
-func _glitch(delta: float) -> void:
-	_app_t += delta
-	var appear: float = 1.0 - clampf(_app_t / 0.15, 0.0, 1.0)
-	_noise_t -= delta
-	var tick: bool = _noise_t <= 0.0
-	if tick:
-		_noise_t = 0.045
-	if appear > 0.0 or (_heavy and tick) or _dirty:
-		var out: PackedStringArray = _chars.split("")
-		for i: int in out.size():
-			if out[i] == " ":
-				continue
-			var heavy: bool = i < _mask.size() and bool(_mask[i])
-			if heavy and randf() < 0.75:
-				out[i] = NOISE[randi() % NOISE.length()]
-			elif appear > 0.0 and randf() < 0.4 * appear:
-				out[i] = NOISE[randi() % NOISE.length()]
-		_label.text = "".join(out)
-		_dirty = appear > 0.0
-	# Chromatic flicker: on appearance the line shifts a pixel or two and its colour splits
-	# toward cyan / magenta for a frame at a time.
-	var amt: float = appear
-	if amt > 0.0:
-		offset = Vector2(randf_range(-2.5, 2.5), randf_range(-1.0, 1.0)) * amt
-		var tint: Color = Color(0.55, 1.0, 1.0) if randf() < 0.5 else Color(1.0, 0.5, 0.85)
-		_label.add_theme_color_override("font_color", _col.lerp(tint, 0.5 * amt))
-		_dirty = true
-	elif offset != Vector2.ZERO or _dirty:
+## [g7] The line is always whole words (docs/ART_DIRECTION.md 7 and 9: scrambled glyphs such as
+## "so we can 1$/k a0%" and the cyan / magenta flicker read as a font bug, not as a weak signal).
+## It was: every line scrambled for 150 ms as it appeared, and spans marked [glitch] / [REDACTED]
+## scrambled for as long as they were up. A line that breaks off says so in its words (it ends
+## with a dash); the markup is still parsed (glitch_mask) and never reaches the screen.
+func _glitch(_delta: float) -> void:
+	if _label.text != _chars:
+		_label.text = _chars
+	if offset != Vector2.ZERO or _dirty:
 		offset = Vector2.ZERO
 		_label.add_theme_color_override("font_color", _col)
-		if not _heavy:
-			_label.text = _chars
 		_dirty = false
 
 

@@ -52,7 +52,7 @@ func _ready() -> void:
 	add_child(center)
 	_panel = PanelContainer.new()
 	_panel.custom_minimum_size = Vector2(860, 0)
-	_panel.add_theme_stylebox_override("panel", BenchKit.holo(Color(BenchKit.HOLO, 0.5), Color(0.02, 0.035, 0.045, 0.9), 1.0, 12, 22))  # [ui2] holo
+	_panel.add_theme_stylebox_override("panel", Inst.panel(22))  # [ui2] holo
 	center.add_child(_panel)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 12)
@@ -60,7 +60,7 @@ func _ready() -> void:
 
 	var head := HBoxContainer.new()
 	vb.add_child(head)
-	var title := UITheme.label(tr("SETTINGS"), 28, BenchKit.HOLO)  # [ui2]
+	var title := Inst.text(tr("SETTINGS"), 22, Inst.CREAM, Inst.stencil())  # [ui2]
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(title)
 	var hint := PromptLabel.new(tr("{ui_tab_prev}{ui_tab_next}  switch tabs     {ui_cancel}  back"), 13)  # [deck]

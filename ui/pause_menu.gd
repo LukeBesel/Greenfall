@@ -36,12 +36,12 @@ func _ready() -> void:
 	_menu = center
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size = Vector2(380, 0)
-	panel.add_theme_stylebox_override("panel", BenchKit.holo(Color(BenchKit.HOLO, 0.5), Color(0.02, 0.035, 0.045, 0.88), 1.0, 12, 22))  # [ui2] holo
+	panel.add_theme_stylebox_override("panel", Inst.panel(22))  # [ui2] holo
 	center.add_child(panel)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 10)
 	panel.add_child(vb)
-	var title := UITheme.label(tr("PAUSED"), 28, BenchKit.HOLO)  # [ui2]
+	var title := Inst.text(tr("PAUSED"), 22, Inst.CREAM, Inst.stencil())  # [ui2]
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(title)
 	var gap := Control.new()
@@ -190,7 +190,7 @@ func open_menu() -> void:
 ## [ui4] The key strip only shows where it can't overlap the menu (short screens / big UI scale).
 func _fit_keys() -> void:
 	if _center_keys:
-		_center_keys.visible = get_viewport().get_visible_rect().size.y >= 680.0
+		_center_keys.visible = get_viewport().get_visible_rect().size.y >= 680.0 and _menu.visible  # not under Settings
 
 
 func close_menu() -> void:

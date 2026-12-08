@@ -175,6 +175,9 @@ class Pips extends Control:
 	var col: Color = UITheme.GOLD
 	var bars: bool = false
 	var pip: float = 14.0
+	## [g7] One compact level readout for any ladder length: the level's number and a short bar.
+	var meter: bool = false
+	const METER_W: float = 44.0
 
 	func _init(p_total: int = 3, p_bars: bool = false, p_col: Color = UITheme.GOLD) -> void:
 		bars = p_bars
@@ -189,10 +192,21 @@ class Pips extends Control:
 		filled = p_filled
 		total = maxi(p_total, 0)
 		var w: float = (pip * (2.2 if bars else 1.0) + 7.0) * total
+		if meter:
+			w = METER_W + 26.0
 		custom_minimum_size = Vector2(maxf(w, 1.0), pip + 4.0)
 		queue_redraw()
 
 	func _draw() -> void:
+		if meter:
+			var font: Font = get_theme_default_font()
+			var cy: float = size.y * 0.5
+			draw_string(font, Vector2(0, cy + 5.0), str(filled), HORIZONTAL_ALIGNMENT_RIGHT, 20.0, 14, col)
+			var track := Rect2(26.0, cy - 2.0, METER_W, 4.0)
+			draw_rect(track, Color(col, 0.22))
+			if total > 0 and filled > 0:
+				draw_rect(Rect2(track.position, Vector2(METER_W * clampf(float(filled) / float(total), 0.0, 1.0), 4.0)), col)
+			return
 		var step: float = pip * (2.2 if bars else 1.0) + 7.0
 		for i: int in total:
 			var on: bool = i < filled

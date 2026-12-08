@@ -832,7 +832,7 @@ func _build_credits() -> void:
 	_ui.add_child(_credits)
 	var pc := PanelContainer.new()
 	pc.custom_minimum_size = Vector2(720, 0)
-	pc.add_theme_stylebox_override("panel", UITheme.box(Color(0.06, 0.065, 0.07, 0.88), UITheme.RUST, 1, 6, 22))
+	pc.add_theme_stylebox_override("panel", Inst.panel(22))
 	_credits.add_child(pc)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 12)

@@ -135,11 +135,20 @@ func _ready() -> void:
 	var nv := VBoxContainer.new()
 	nv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	nr.add_child(nv)
-	_d_name = UITheme.label("", 26, Color.WHITE)
-	_d_name.add_theme_constant_override("outline_size", 0)
+	# [g7] The name stands on a plate like the list's selected row (hardware variant), so the
+	# detail reads as the same piece of kit.
+	_d_name = Inst.text("", 24, Inst.row_ink(true), Inst.strong())
 	_d_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_d_name.custom_minimum_size.x = 120
-	nv.add_child(_d_name)
+	var plate := PanelContainer.new()
+	var psb: StyleBoxFlat = Inst.box(Inst.SHELL if Inst.b() else Color(0, 0, 0, 0), Color(0, 0, 0, 0), 0, 0)
+	psb.content_margin_left = 10 if Inst.b() else 0
+	psb.content_margin_right = 10 if Inst.b() else 0
+	psb.content_margin_top = 3
+	psb.content_margin_bottom = 4
+	plate.add_theme_stylebox_override("panel", psb)
+	plate.add_child(_d_name)
+	nv.add_child(plate)
 	_d_desc = BenchKit.body("", UITheme.MUTED, BenchKit.SMALL_SIZE + 1)
 	nv.add_child(_d_desc)
 	_d_icon_box = CenterContainer.new()
@@ -171,6 +180,11 @@ func _ready() -> void:
 	(dp[1] as VBoxContainer).add_child(foot)
 	_detail.remove_child(_d_cost)
 	foot.add_child(_d_cost)
+	# [g7] Why the button is grey ("Need 2 more cubes.") stands right above the button, centred,
+	# not up under the description.
+	_detail.remove_child(_d_req)
+	_d_req.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	foot.add_child(_d_req)
 	foot.add_child(_d_btn)
 	_d_line = HBoxContainer.new()  # [v9d] ONE "now -> next" line with a picture
 	_d_line.add_theme_constant_override("separation", 8)
@@ -438,11 +452,7 @@ class _HazardEdge extends Control:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	func _draw() -> void:
-		draw_rect(Rect2(Vector2.ZERO, size), Color(0.08, 0.08, 0.09, 0.9))
-		var x: float = -size.y
-		while x < size.x:
-			draw_colored_polygon(PackedVector2Array([Vector2(x, size.y), Vector2(x + size.y, 0), Vector2(x + size.y + 6, 0), Vector2(x + 6, size.y)]), Color(1.0, 0.62, 0.18, 0.75))
-			x += 12.0
+		draw_rect(Rect2(0, 0, size.x, 1.0), Inst.LINE)  # [g7] a hairline (it was a hazard strip)
 
 
 class _ResearchGlyph extends Control:
@@ -485,7 +495,10 @@ func _style_row(b: Button, it: Dictionary) -> void:
 	_fit_name(nm)  # [v6screens]
 	nm.add_theme_color_override("font_color", Inst.row_ink(true) if on else (Inst.DIM if locked else (UITheme.CREAM if st == "ready" or goal else Inst.MUTED)))
 	var mx: int = int(it.get("max", 0))
-	pips.visible = mx > 0 and not locked and mx <= 10
+	pips.visible = mx > 0 and not locked  # [g7] every upgrade row shows its level the same way (it was dots, on short ladders only)
+	if not pips.meter:
+		pips.meter = true
+		pips.custom_minimum_size.x = 0.0  # set_counts sizes it again
 	if pips.visible:
 		pips.col = Inst.row_ink(on) if on else Inst.MUTED
 		pips.set_counts(int(it.get("lv", 0)), mx)
@@ -502,7 +515,15 @@ func _style_row(b: Button, it: Dictionary) -> void:
 		var fg: Color = tg["fg"]
 		match st:
 			"locked":
-				tl.add_child(_tag_label(tr("LOCKED"), fg))
+				# [g7] The row itself says what unlocks it (it said LOCKED and nothing else).
+				tl.add_child(_icon("lock", "hud", 14.0, fg))
+				var why: String = str(it.get("requires", ""))
+				if why != "":
+					var wl: Label = _tag_label(why, fg)
+					wl.clip_text = true
+					wl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+					wl.custom_minimum_size.x = minf(wl.get_theme_font("font").get_string_size(why, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x + 4.0, 230.0)
+					tl.add_child(wl)
 			"done":
 				tl.add_child(_tag_label(tr("DONE"), fg))
 			"busy":

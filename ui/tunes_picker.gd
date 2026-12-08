@@ -26,7 +26,7 @@ func _ready() -> void:
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_root)
 	var pc := PanelContainer.new()
-	pc.add_theme_stylebox_override("panel", UITheme.box(Color(0.05, 0.055, 0.065, 0.92), Color(1, 1, 1, 0.1), 1, 12, 14))
+	pc.add_theme_stylebox_override("panel", Inst.panel(14))
 	pc.anchor_left = 1.0
 	pc.anchor_right = 1.0
 	pc.anchor_top = 1.0

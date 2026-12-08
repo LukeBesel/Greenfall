@@ -32,11 +32,14 @@ static func refresh(menu: Node) -> void:
 	var a: Button = menu.find_child("LateArk", true, false) as Button
 	if g == null or a == null:
 		return
-	g.visible = Decor.unlocked()
-	a.visible = (CradleMode.unlocked() or Homeward.answered()) and not WeeklyChallenge.active  # [home] Heirloom picks; [extras] none in the challenge
+	# [g7] One planet for this release (owner, 8 Dec): while the next planet is closed the pause
+	# menu offers nothing that points past Verdance (Garden Mode, the Ark Bridge, the solar system).
+	var here_only: bool = Homeward.next_closed()
+	g.visible = Decor.unlocked() and not here_only
+	a.visible = (CradleMode.unlocked() or Homeward.answered()) and not WeeklyChallenge.active and not here_only  # [home] Heirloom picks; [extras] none in the challenge
 	var hs: Button = menu.find_child("HomeSystem", true, false) as Button
 	if hs:
-		hs.visible = Homeward.system_open() and Homeward.current_planet() >= 0  # [pace2]
+		hs.visible = Homeward.system_open() and Homeward.current_planet() >= 0 and not here_only  # [pace2]
 	var vb: Node = g.get_parent()
 	var list: Array[Button] = []
 	for c: Node in vb.get_children():

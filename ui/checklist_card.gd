@@ -9,7 +9,7 @@ extends PanelContainer
 ## card says so and fades away. Other systems can borrow it for a one-off "NEXT STEP" (first seed).
 
 const W: float = 300.0
-const CYAN := Color(1.0, 0.702, 0.259)  # [g7] amber; cyan is Lumi's
+const CYAN := Color(0.55, 0.9, 1.0)
 const DONE_HOLD_S: float = 2.6
 
 var tutorial: Tutorial

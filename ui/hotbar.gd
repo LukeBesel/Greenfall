@@ -61,9 +61,12 @@ func _ready() -> void:
 	_font = UITheme.font()
 	# [g7] Slots in the one panel look (ui/inst.gd): square-cornered, no glow; the tool in hand
 	# has the amber edge (a light plate in the hardware variant).
-	_sb_slot = Inst.box(Inst.fill(false), Inst.LINE, 1, 0)
-	_sb_sel = Inst.box(Inst.fill(false), CYAN, 2, 0)
-	_sb_locked = Inst.box(Color(Inst.fill(false), 0.35), Color(1, 1, 1, 0.07), 1, 0)
+	_sb_slot = Inst.chip(0, 0.8)
+	_sb_sel = Inst.chip(0, 0.8)
+	_sb_sel.border_color = CYAN
+	_sb_sel.set_border_width_all(2)
+	_sb_locked = Inst.chip(0, 0.3)
+	_sb_locked.border_color = Color(1, 1, 1, 0.07)
 	custom_minimum_size = Vector2(LEVEL_W + 120.0, 150.0)
 	if lumi:
 		lumi.leveled.connect(_on_leveled)
@@ -201,6 +204,9 @@ func _process(delta: float) -> void:
 		_shown_level = int(st.get("level", 1))
 		_shown_xp = lerpf(_shown_xp, LumiLevel.progress(), clampf(delta * 6.0, 0.0, 1.0))
 	_xp_tick_t = maxf(0.0, _xp_tick_t - delta)
+	if _xp_tick_t > 0.0:
+		_lvl_show = LEVEL_SHOW_S
+	_lvl_show = maxf(0.0, _lvl_show - delta)
 	if _xp_tick_t <= 0.0:
 		_xp_tick = 0
 	_core_t = maxf(0.0, _core_t - delta)
@@ -253,7 +259,16 @@ func _draw() -> void:
 	_draw_hopper(cx, hop_y)
 
 
+## [g7] Seconds the level bar stays up after XP comes in. In play it was a bare "1" over a thin
+## line that nothing explained; it now shows only when it has news (XP earned, a level-up), always
+## with its "LV" label, and all the time in the Full HUD mode.
+const LEVEL_SHOW_S: float = 4.0
+var _lvl_show: float = 0.0
+
+
 func _draw_level(cx: float, y: float) -> void:
+	if Settings.hud_mode != Settings.HudMode.FULL and _lvl_show <= 0.0 and _lvl_t <= 0.0 and _core_t <= 0.0:
+		return
 	var x0: float = cx - LEVEL_W * 0.5
 	var flash: float = clampf((_lvl_t - 2.6) / 1.0, 0.0, 1.0)  # first second of a level-up
 	var glow: float = clampf(_lvl_t / 0.8, 0.0, 1.0) if _lvl_t > 0.0 else 0.0
@@ -273,7 +288,7 @@ func _draw_level(cx: float, y: float) -> void:
 	var pop: float = 1.0 + 0.35 * flash
 	var num_sz: int = int(round(18.0 * pop))
 	_text(Vector2(cx, y - 6.0), str(_shown_level), num_sz, XP_COL.lerp(Color.WHITE, 0.25 + 0.5 * flash))
-	if Settings.hud_mode == Settings.HudMode.FULL:
+	if true:
 		_text(Vector2(cx - 18.0, y - 7.0), "LV", 12, Color(UITheme.MUTED, 0.9), HORIZONTAL_ALIGNMENT_RIGHT)
 	# XP tick at the right end.
 	if _xp_tick > 0 and _lvl_t <= 0.0:
@@ -318,10 +333,10 @@ func _draw_slots(cx: float, y: float) -> void:
 			draw_style_box(_sb_slot, r)
 			if s > 0.01:
 				_sb_sel.border_color = Color(CYAN, s)
-				_sb_sel.bg_color = Color(Inst.SHELL, s) if Inst.b() else Color(Inst.fill(false), Inst.fill(false).a * s)
+				_sb_sel.bg_color = Inst.chip_fill(0.8 * s)
 				draw_style_box(_sb_sel, r)
 		var c: Vector2 = r.get_center() + Vector2(0, -1)
-		var icol: Color = UITheme.CREAM.lerp(Inst.INK if Inst.b() else Color.WHITE, s) if on else Color(UITheme.MUTED, 0.45)
+		var icol: Color = UITheme.CREAM.lerp(Color.WHITE, s) if on else Color(UITheme.MUTED, 0.45)
 		if i == 0 and on:
 			# Hopper fill rises inside the Scoop slot as a faint tint.
 			var fh: float = (SLOT - 4.0) * clampf(_hopper / 1.15, 0.0, 1.0)
@@ -418,5 +433,11 @@ func _draw_hopper(cx: float, y: float) -> void:
 	if w > 0.0:
 		draw_rect(Rect2(o, Vector2(w, 2.0)), _hopper_color())
 	draw_line(o + Vector2(b1, -4.0), o + Vector2(b1, 6.0), Color(1, 1, 1, 0.6), 1.0)
+	# [g7] A small chest in front of the bar: the bar is how full Lumi's chest is.
+	var bc := o + Vector2(-16.0, 1.0)
+	var box := Rect2(bc - Vector2(6.0, 4.5), Vector2(12.0, 9.0))
+	draw_rect(box, Color(0, 0, 0, 0.35))
+	draw_rect(box, Color(UITheme.CREAM, 0.9), false, 1.2)
+	draw_line(Vector2(box.position.x, bc.y - 1.5), Vector2(box.end.x, bc.y - 1.5), Color(UITheme.CREAM, 0.9), 1.2)
 	if patch and (patch.compartment.fill > 0.0 or Settings.hud_mode == Settings.HudMode.FULL):
 		_text(o + Vector2(HOPPER_W + 8.0, 5.0), "%.1f / %.0f" % [patch.compartment.fill, patch.capacity()], 12, Color(UITheme.MUTED, 0.95), HORIZONTAL_ALIGNMENT_LEFT)

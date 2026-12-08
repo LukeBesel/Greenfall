@@ -72,7 +72,7 @@ func _build_vignette() -> void:
 
 func _build_card() -> void:
 	_card = PanelContainer.new()
-	_card.add_theme_stylebox_override("panel", UITheme.box(Color(0.04, 0.045, 0.055, 0.86), Color(ExtrasCdList.CD_COLOR, 0.35), 1, 12, 14))
+	_card.add_theme_stylebox_override("panel", Inst.panel(14))
 	_card.anchor_left = 0.5
 	_card.anchor_right = 0.5
 	_card.offset_left = -200
@@ -98,7 +98,7 @@ func _build_card() -> void:
 
 func _build_ask() -> void:
 	_ask = PanelContainer.new()
-	_ask.add_theme_stylebox_override("panel", UITheme.box(Color(0.05, 0.055, 0.065, 0.95), Color(1, 1, 1, 0.1), 1, 12, 20))
+	_ask.add_theme_stylebox_override("panel", Inst.panel(20))
 	_ask.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	_ask.custom_minimum_size = Vector2(520, 0)
 	_ask.grow_horizontal = Control.GROW_DIRECTION_BOTH

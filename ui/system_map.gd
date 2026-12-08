@@ -18,7 +18,7 @@ extends CanvasLayer
 
 signal closed
 
-const HOLO := Color(0.47, 0.86, 0.78)  # [v2map] seed-keeper teal, as the survey map
+const HOLO := Color(0.9, 0.9, 0.87)  # [g7] was teal  # [v2map] seed-keeper teal, as the survey map
 const GOLD := Color(1.0, 0.78, 0.36)
 const AU_UNITS: float = 8.0
 const FOV: float = 42.0
@@ -681,7 +681,7 @@ func _info_panel() -> PanelContainer:
 	var k: int = selected
 	var d: Dictionary = Homeward.planet_def(k)
 	var pc := PanelContainer.new()
-	pc.add_theme_stylebox_override("panel", UITheme.box(Color(0.03, 0.1, 0.14, 0.72), Color(HOLO, 0.32), 1, 3, 14))
+	pc.add_theme_stylebox_override("panel", Inst.panel(14))
 	pc.custom_minimum_size = Vector2(PANEL_W, 0)
 	var b := VBoxContainer.new()
 	b.add_theme_constant_override("separation", 7)

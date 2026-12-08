@@ -15,7 +15,7 @@ extends PanelContainer
 
 const W: float = 300.0
 const PIC: float = 56.0
-const ACCENT := Color(1.0, 0.702, 0.259)  # [g7] amber: the goal card's mark (was cyan, which is Lumi's)
+const ACCENT := Color(0.55, 0.9, 1.0)
 const WHY := Color(0.78, 0.8, 0.79)
 const HINT := Color(1.0, 0.82, 0.45)  # [v3clear] a situation hint (amber)
 const WHY_S: float = 8.0
@@ -60,7 +60,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	custom_minimum_size = Vector2(W, 0)
 	size_flags_horizontal = Control.SIZE_SHRINK_END
-	var sb := Inst.panel(0, false)  # [g7] the one panel look (ui/inst.gd)
+	var sb := UITheme.box(Color(0.025, 0.035, 0.045, 0.72), Color(0.55, 0.9, 1.0, 0.24), 1, 12, 0)
 	sb.content_margin_left = 12
 	sb.content_margin_right = 12
 	sb.content_margin_top = 10

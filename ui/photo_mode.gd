@@ -394,7 +394,7 @@ func _build_ui() -> void:
 	_panel.toggle(s, tr("Greenfall stamp"), "logo")
 	_panel.cycler(s, tr("Resolution"), "res", RES)
 	_toast = PanelContainer.new()
-	_toast.add_theme_stylebox_override("panel", UITheme.box(Color(0.045, 0.05, 0.055, 0.88), Color(1, 1, 1, 0.12), 1, 5, 10))
+	_toast.add_theme_stylebox_override("panel", Inst.panel(10))
 	_toast.anchor_top = 1.0
 	_toast.anchor_bottom = 1.0
 	_toast.offset_left = 20.0

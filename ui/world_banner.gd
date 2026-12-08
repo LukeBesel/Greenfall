@@ -22,7 +22,7 @@ func _build(w: Dictionary) -> void:
 	root.theme = UITheme.get_theme()
 	add_child(root)
 	var pc := PanelContainer.new()
-	pc.add_theme_stylebox_override("panel", UITheme.box(Color(0.04, 0.05, 0.06, 0.78), Color(1, 1, 1, 0.1), 1, 8, 22))
+	pc.add_theme_stylebox_override("panel", Inst.panel(22))
 	pc.anchor_left = 0.5
 	pc.anchor_right = 0.5
 	pc.anchor_top = 0.0

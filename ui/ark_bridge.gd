@@ -170,7 +170,7 @@ func _world_row(i: int) -> Control:
 	var w: Dictionary = CradleMode.worlds()[i]
 	var here: bool = i == CradleMode.current_index()
 	var pc := PanelContainer.new()
-	pc.add_theme_stylebox_override("panel", UITheme.box(Color(0.06, 0.07, 0.08, 0.92), UITheme.GOLD if here else Color(1, 1, 1, 0.07), 1, 6, 10))
+	pc.add_theme_stylebox_override("panel", Inst.panel(10))
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 14)
 	pc.add_child(hb)
@@ -218,7 +218,7 @@ func _new_world_row() -> Control:
 	var idx: int = CradleMode.worlds().size()
 	var w: Dictionary = WorldGen.make(idx, WorldGen.seed_for(idx, int(CradleMode.profile.get("starseeds_total", 0.0))))
 	var pc := PanelContainer.new()
-	pc.add_theme_stylebox_override("panel", UITheme.box(Color(0.07, 0.06, 0.04, 0.92), Color(1.0, 0.7, 0.26, 0.35), 1, 6, 10))
+	pc.add_theme_stylebox_override("panel", Inst.panel(10))
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 14)
 	pc.add_child(hb)
