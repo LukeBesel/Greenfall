@@ -319,7 +319,10 @@ static func _machine(id: String) -> void:
 	var moved: float = WalkHome.p.global_position.distance_to(pos0)
 	_check(moved < 0.25 and is_open.call(), "%s: W and S do not move Lumi while it is open (moved %.2f m)" % [id, moved])
 	var fo: Control = WalkHome.w.get_viewport().gui_get_focus_owner()
-	_check(fo != null and fo.is_visible_in_tree() and _in_layers(fo, layers), "%s: a control on it has the focus (%s)" % [id, str(fo.get_path()).get_file() if fo else "none"])
+	if _buttons_in(layers) == 0:  # a page to read with no button on it (a note: ui/document_view.gd)
+		print("%s note: %s has no button to focus (E / Esc / B close it)" % [TAG, id])
+	else:
+		_check(fo != null and fo.is_visible_in_tree() and _in_layers(fo, layers), "%s: a control on it has the focus (%s)" % [id, str(fo.get_path()).get_file() if fo else "none"])
 	# 2. Lists: walk, tabs, buy, refuse.
 	var ld: ListDetail = _list_in(layers)
 	if ld != null:
@@ -941,6 +944,15 @@ static func _layers_of_screen(before: Dictionary) -> Array[CanvasLayer]:
 		if top:
 			out.append(top)
 	return out
+
+
+static func _buttons_in(layers: Array[CanvasLayer]) -> int:
+	var n: int = 0
+	for cl: CanvasLayer in layers:
+		for c: Node in cl.find_children("*", "BaseButton", true, false):
+			if (c as Control).is_visible_in_tree() and (c as Control).focus_mode != Control.FOCUS_NONE:
+				n += 1
+	return n
 
 
 static func _top_layer(layers: Array[CanvasLayer]) -> int:
