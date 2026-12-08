@@ -66,6 +66,26 @@ on a 4-core cloud box; GitHub's "Build game" takes about 80 minutes, job limit 1
 - Found, not fixed: a world event running at save time is not saved (a new event starts at every load); nobody has listened to
   the sound or the film; nothing has been measured on a real Mac.
 
+## 8 Dec, one planet: the game ends on Verdance (game/planet-guide, PR 36, on top of game/goals)
+
+Only while the next planet is closed (`Homeward.ends_here()`); `--open-planets` keeps the old campaign.
+- **Ending:** six bases awake -> WREN's one line (`closed.home_line`) -> the card "Go home" (`closed.home_step`, beam: the rocket
+  from a far base, else the home signal tower) -> `BloomFinale` at base 1 (six lines, not `CradleAnswers`) -> credits -> the end
+  card "Verdance is home again" (`closed.card`, ui/to_be_continued.gd draws the Cradle over green hills) -> free play. No exit
+  beat, no system map, no Mk V drive, no Cradle Mode / Ark Bridge / Seed Ark. Tools from closed planets cap nothing; research
+  that needs them is not listed. Checks: tests/test_verdance_ending.gd, `--walk-travel --walk-travel-ending`, `--walk-travel-end`.
+- **Nothing points away:** systems/one_planet.gd and `closed.hide_codex / hide_research / hide_egg_where`: Codex pages, relics,
+  CDs, artists and projects of closed planets are not listed or counted. The base chain gives signal (planets.json,
+  story_reasons.json, the shuttle step). Check: tests/test_one_planet.gd.
+- **Calm guidance** (story/objectives.gd, goals.gd, wren.gd, ui/subtitles.gd): the tower's lines in order, no toast for a finished
+  story step, goals that already hold fold in silently, one "chest is full" float, the objective card owns the beam at a far
+  base, the beam leads to trash when none is in reach, a nudge after 50 s without progress. Check: tests/test_guide_clarity.gd.
+- Rendered and looked at (software GL): the finale (the ark over the town; its light is a flat cyan cone, for the film track; no
+  subtitle showed in the forced fresh-game render, where WREN is not awake yet) and the end card.
+- Open: two Ochre songs still play in the background shuffle; card titles say "shuttle" once and "rocket" after; frontier-only
+  plants, animals and curiosities can never unlock on the globe; Garden Mode's pause button shows at base level 5; the long
+  `--walk-travel` and a full autoplay to the ending are unrun.
+
 ## 8 Dec, track G1 (game/goals): main merged, planting's migration is save version 7 (owner item 117)
 
 - **Merge:** main a24e19f into `game/goals` (was `wt/v13goals`). Main's "no progress while the game is closed" keeps
