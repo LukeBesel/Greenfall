@@ -504,6 +504,7 @@ var attend := Vector3.ZERO
 var mood: int = MOOD_READY
 var pace: float = 1.0
 var _rest: float = 0.0         # 0 awake .. 1 settled
+var _plain_pitch: float = 0.0
 
 
 ## One small nod: a job done, or a hello. The antenna flicks and the springs take it.
@@ -1320,8 +1321,8 @@ func animate(speed: float, working: bool, delta: float) -> void:
 	if _eye and _eye_mat:
 		var cycle: float = fmod(_t + _blink_phase, 4.2)
 		var blink: bool = cycle < 0.12 or (cycle > 0.3 and cycle < 0.4 and int(_blink_phase * 10.0) % 2 == 0)
-		_eye.scale.y = lerpf(_eye.scale.y, 0.12 if blink else 1.0, clampf(delta * 30.0, 0.0, 1.0))
-		var e: float = float(_eye_mat.get_meta("base"))
+		_eye.scale.y = lerpf(_eye.scale.y, 0.12 if blink else lerpf(1.0, 0.42, _rest), clampf(delta * 30.0, 0.0, 1.0))
+		var e: float = float(_eye_mat.get_meta("base")) * lerpf(1.0, 0.5, _rest)
 		if look == "salvage":
 			# Loose wire: the old eye sputters now and then.
 			var sputter: bool = fmod(_t * 1.7 + _blink_phase, 5.0) < 0.35 and sin(_t * 60.0) > 0.0
@@ -1329,9 +1330,25 @@ func animate(speed: float, working: bool, delta: float) -> void:
 		else:
 			_eye_mat.emission_energy_multiplier = e * (1.15 if working else 1.0) * (0.92 + 0.08 * sin(_t * 5.0))
 	if _head:
-		var look_y: float = sin(_t * 0.55 + _blink_phase) * 0.35 + sin(_t * 1.7) * 0.05
-		_head.rotation.y = lerpf(_head.rotation.y, 0.0 if working else look_y, clampf(delta * 3.0, 0.0, 1.0))
-		_head.rotation.x = lerpf(_head.rotation.x, -0.25 if working else 0.0, clampf(delta * 3.0, 0.0, 1.0))
+		# The bodies without the worker rig (the Skimmer) take the same life: rest, a look, a nod.
+		_rest = move_toward(_rest, 1.0 if mood == MOOD_REST and speed < 0.15 and not working else 0.0, delta * (0.5 if mood == MOOD_REST else 2.5))
+		var look_y: float = (sin(_t * 0.55 * pace + _blink_phase) * 0.35 * (1.35 if mood == MOOD_WAIT else 1.0) + sin(_t * 1.7) * 0.05) * (1.0 - _rest)
+		var look_x: float = -0.2 * _rest
+		var quick: float = 3.0
+		if attend != Vector3.ZERO and not working and is_inside_tree():
+			var l: Vector3 = ((_head.get_parent() as Node3D).global_transform * Transform3D(Basis.IDENTITY, _head.position)).affine_inverse() * attend
+			var flat: float = Vector2(l.x, l.z).length()
+			if flat > 0.2:
+				look_y = clampf(atan2(-l.x, -l.z), -1.0, 1.0)
+				look_x += clampf(atan2(l.y, flat), -0.3, 0.45)
+				quick = 6.0 * pace
+		var dt: float = minf(delta, 0.05)
+		_head_pitch_v += (-_head_pitch * 60.0 - _head_pitch_v * 8.0) * dt
+		_head_pitch = clampf(_head_pitch + _head_pitch_v * dt, -0.6, 0.5)
+		_head_yaw = lerpf(_head_yaw, 0.0 if working else look_y, clampf(delta * quick, 0.0, 1.0))
+		_plain_pitch = lerpf(_plain_pitch, -0.25 if working else look_x, clampf(delta * 3.0, 0.0, 1.0))
+		_head.rotation.y = _head_yaw
+		_head.rotation.x = _plain_pitch + _head_pitch
 	if _antenna:
 		_antenna.rotation.z = sin(_t * 7.0) * (0.05 + 0.1 * minf(speed, 1.5))
 		_antenna.rotation.x = cos(_t * 5.3) * 0.04

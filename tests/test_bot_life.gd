@@ -150,6 +150,28 @@ func test_every_land_robot_of_every_tier_has_it() -> void:
 			assert_true(v._body.transform.is_finite() and v._head.transform.is_finite())
 
 
+func test_the_skimmer_has_it_too() -> void:
+	for lk: String in ["salvage", "restored", "modern", "hover"]:
+		var p: Array = _bot("Pip", "skimmer", lk)
+		var v: RobotVisual = p[0]
+		var l: BotLife = p[1]
+		if v._head == null:
+			continue
+		_run(v, l, 1.0, CrewTalk.IDLE, Vector3.ZERO)
+		_run(v, l, 1.5, CrewTalk.IDLE, v._head.global_position + Vector3(3.5, 0.3, -1.0))
+		assert_lt(v._head.rotation.y, -0.5, "skimmer/%s turns its head to Lumi (%.2f)" % [lk, v._head.rotation.y])
+		_run(v, l, 60.0, CrewTalk.IDLE, Vector3.ZERO)
+		assert_gt(v._rest, 0.9, "skimmer/%s rests" % lk)
+		assert_lt(v._head.rotation.x, -0.1, "skimmer/%s head down at rest" % lk)
+		var before: float = v._head_pitch_v
+		v.nod()
+		assert_lt(v._head_pitch_v, before - 1.0)
+		_run(v, l, 2.0, CrewTalk.MOVE, Vector3.ZERO, 1.0)
+		assert_lt(v._rest, 0.1, "skimmer/%s wakes for a job" % lk)
+		v.animate(0.0, true, 0.7)
+		assert_true(v._head.transform.is_finite(), "a long frame does not blow it up")
+
+
 func test_a_near_crew_robot_gets_its_life() -> void:
 	var src: String = FileAccess.get_file_as_string("res://robots/sphere/sphere_crew.gd")
 	assert_true(src.contains("BotLife.new()"), "SphereCrew._promote adds BotLife beside the Badge")
