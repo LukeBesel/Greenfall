@@ -377,7 +377,7 @@ func cover_now() -> void:
 	_cover = CanvasLayer.new()
 	_cover.layer = 41
 	var r := ColorRect.new()
-	r.color = Color(0.02, 0.02, 0.03, 1.0)
+	r.color = Color.BLACK  # [loader2] the film's own fade colour: the loader fades out to it, the first shot fades in from it
 	r.set_anchors_preset(Control.PRESET_FULL_RECT)
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_cover.add_child(r)
