@@ -50,6 +50,8 @@ var _fill_node: Node3D
 var _fill: float = 1.0
 var _blink_phase: float = 0.0
 var _seed: float = 0.0
+## [planets] Body script of a later planet's robot (PlanetRobots.body), null for Verdance's crew.
+var _kind: Script = null
 
 const AMBER := Color(1.0, 0.55, 0.12)
 const WARM := Color(1.0, 0.72, 0.25)
@@ -61,7 +63,8 @@ func build(p_type: String, p_look: String) -> void:
 	type_id = p_type
 	look = p_look
 	hover = look == "hover"
-	floats = type_id == "skimmer"
+	floats = type_id == "skimmer" or PlanetRobots.floats(type_id)
+	_kind = PlanetRobots.body(type_id)  # [planets] a later planet's own robot, or the Keeper
 	_fill_node = null
 	for c: Node in get_children():
 		remove_child(c)
@@ -97,11 +100,13 @@ func build(p_type: String, p_look: String) -> void:
 	_body = Node3D.new()
 	add_child(_body)
 	var base_type: String = "scoopie" if type_id in ["seedling", "drip", "multibot"] else type_id
-	if base_type == "skimmer":
+	if _kind != null:
+		_kind.call("build", self)
+	elif base_type == "skimmer":
 		_skim()
 	else:
 		_build_worker(base_type)
-	if type_id != base_type:
+	if type_id != base_type and _kind == null:
 		_job_kit(type_id)
 	_build_beam()
 
@@ -1271,6 +1276,8 @@ func animate(speed: float, working: bool, delta: float) -> void:
 			_idle_t = 0.0
 			_body.rotation.y = lerpf(_body.rotation.y, 0.0, clampf(delta * 5.0, 0.0, 1.0))
 	_animate_kit_bits(delta)
+	if _kind != null:
+		_kind.call("animate", self, speed, working, delta)
 	for r: Node3D in _rings:
 		r.rotate_object_local(Vector3.UP, float(r.get_meta("spd", 1.0)) * delta * (2.5 if working else 1.0))
 	for f: Node3D in _floaters:
