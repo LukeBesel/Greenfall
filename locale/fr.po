@@ -44,7 +44,7 @@ msgstr "Nécessite %s Niv %d"
 msgid "Needs research: %s"
 msgstr "Nécessite la recherche : %s"
 
-#: autoload/Economy.gd:195 systems/research.gd:211
+#: autoload/Economy.gd:195 systems/research.gd:234
 msgid "Needs base level %d"
 msgstr "Nécessite base niveau %d"
 
@@ -405,7 +405,7 @@ msgstr "Palier max"
 msgid "Needs the Rocket Cargo research"
 msgstr "Nécessite la recherche Fret de fusée"
 
-#: automation/rocket_tiers.gd:62 systems/homeward.gd:596
+#: automation/rocket_tiers.gd:62 systems/homeward.gd:621
 msgid "Not enough cubes or parts"
 msgstr "Pas assez de cubes ou de pièces"
 
@@ -1157,7 +1157,7 @@ msgid "Not enough parts"
 msgstr "Pas assez de pièces"
 
 #: robots/fleet.gd:155 robots/fleet.gd:231 robots/water_net.gd:149
-#: systems/research.gd:215 systems/robot_builder.gd:350 systems/robot_builder.gd:402
+#: systems/research.gd:238 systems/robot_builder.gd:350 systems/robot_builder.gd:402
 #: ui/globe_view.gd:604
 msgid "Not enough cubes"
 msgstr "Pas assez de cubes"
@@ -1224,7 +1224,7 @@ msgstr "se remplit à : %s (%d%%)"
 msgid "base barrel"
 msgstr "tonneau de la base"
 
-#: robots/robot.gd:263 systems/research.gd:421
+#: robots/robot.gd:263 systems/research.gd:444
 msgid "tank"
 msgstr "réservoir"
 
@@ -1678,91 +1678,83 @@ msgstr "%dh %02dm"
 msgid "%d min"
 msgstr "%d min"
 
-#: story/bloom_finale.gd:15
-msgid "Lumi. Stop for a second. Look up."
-msgstr "Lumi. Arrête-toi une seconde. Lève les yeux."
-
-#: story/bloom_finale.gd:16
-msgid "Your core just hit full. Every bloom on Verdance is shining green, and the Cradle can see all of it."
-msgstr "Ton cœur vient d'atteindre le plein. Chaque fleur de Verdance brille en vert, et le Cradle voit tout."
-
-#: story/bloom_finale.gd:17
-msgid "CRADLE:  GREEN DETECTED.  SEED-KEEPER LM-1 LOCATED.  BEGINNING DESCENT."
-msgstr "CRADLE :  VERT DÉTECTÉ.  GARDIEN DES GRAINES LM-1 LOCALISÉ.  DÉBUT DE LA DESCENTE."
-
 #: story/bloom_finale.gd:18
-msgid "Three hundred years we waited up there for proof the soil remembered how. You were the proof."
-msgstr "Trois cents ans à attendre là-haut la preuve que le sol se souvenait. Tu étais cette preuve."
+msgid "Lumi. Look up."
+msgstr "Lumi. Regarde en haut."
 
 #: story/bloom_finale.gd:19
-msgid "CRADLE:  WELCOME HOME, SMALL ROBOT.  ...WELCOME HOME, VERDANCE."
-msgstr "CRADLE :  BIENVENUE À LA MAISON, PETIT ROBOT.  ...BIENVENUE À LA MAISON, VERDANCE."
+msgid "CRADLE:  SIX STATIONS HEARD.  GREEN FOUND ON VERDANCE.  COMING DOWN."
+msgstr "CRADLE :  SIX STATIONS ENTENDUES.  DU VERT TROUVÉ SUR VERDANCE.  DESCENTE EN COURS."
 
 #: story/bloom_finale.gd:20
-msgid "It called you small. From the Cradle, that's a compliment. I checked."
-msgstr "Il t'a appelé petit. Venant du Cradle, c'est un compliment. J'ai vérifié."
+msgid "It waited a long time for green to come back. You cleaned the ground, and it did."
+msgstr "Il a attendu longtemps que le vert revienne. Tu as nettoyé le sol, et il est revenu."
 
 #: story/bloom_finale.gd:21
-msgid "The seed bays are open. From now on every bloom, anywhere on Verdance, fills the next Seed Ark wave."
-msgstr "Les baies à graines sont ouvertes. Désormais, chaque fleur, partout sur Verdance, remplit la prochaine vague de l'Arche à graines."
+msgid "CRADLE:  WELCOME HOME, VERDANCE."
+msgstr "CRADLE :  BIENVENUE À LA MAISON, VERDANCE."
 
 #: story/bloom_finale.gd:22
-msgid "Nothing is waiting to end, {name}. Nobody is keeping score. We're home. We just keep planting."
-msgstr "Rien n'attend de finir, {name}. Personne ne compte les points. On est à la maison. On continue juste de planter."
+msgid "The Settlers can come home now."
+msgstr "Les Colons peuvent rentrer à la maison maintenant."
 
-#: story/bloom_finale.gd:227
+#: story/bloom_finale.gd:23
+msgid "Thank you, {name}. We are home."
+msgstr "Merci, {name}. Nous sommes à la maison."
+
+#: story/bloom_finale.gd:237
 msgid "The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the hologram ({open_globe})."
 msgstr "Le Cradle est rentré. L'Arche à graines est ouverte : chaque fleur de Verdance compte pour la prochaine vague. Progression sur l'hologramme ({open_globe})."
 
-#: story/core_charge.gd:215
+#: story/core_charge.gd:219
 msgid "Bloom Core 100%. Lumi's core is full of green light."
 msgstr "Cœur floral 100%. Le cœur de Lumi déborde de lumière verte."
 
-#: story/core_charge.gd:241
+#: story/core_charge.gd:245
 msgid "Bloom Core  25%"
 msgstr "Cœur floral  25%"
 
-#: story/core_charge.gd:242
+#: story/core_charge.gd:246
 msgid "There. The relay just locked on. Lumi, I can hear you properly now. Clear as the old days."
 msgstr "Voilà. Le relais vient de s'accrocher. Lumi, je t'entends enfin correctement. Clair comme au bon vieux temps."
 
-#: story/core_charge.gd:262
+#: story/core_charge.gd:266
 msgid "A memory  ·  the garden deck of the Cradle"
 msgstr "Un souvenir  ·  le pont jardin du Cradle"
 
-#: story/core_charge.gd:273
+#: story/core_charge.gd:277
 msgid "Remember the garden deck? You watered every bed twice, just to be sure."
 msgstr "Tu te souviens du pont jardin ? Tu arrosais chaque bac deux fois, juste pour être sûr."
 
-#: story/core_charge.gd:276
+#: story/core_charge.gd:280
 msgid "Every patch you clean down there turns into a bed like these. You're not lost, Lumi. You're bringing it back."
 msgstr "Chaque coin que tu nettoies là-bas devient un parterre comme ceux-ci. Tu n'es pas perdu, Lumi. Tu le fais revivre."
 
-#: story/core_charge.gd:280
+#: story/core_charge.gd:284
 msgid "Bloom Core 25%: WREN's signal is clear now."
 msgstr "Cœur floral 25% : le signal de WREN est clair maintenant."
 
-#: story/core_charge.gd:298
+#: story/core_charge.gd:302
 msgid "Bloom Core 50%: Lumi's glow is back, brighter than it has been in years."
 msgstr "Cœur floral 50% : la lueur de Lumi est de retour, plus vive que depuis des années."
 
-#: story/core_charge.gd:300
+#: story/core_charge.gd:304
 msgid "Half charged. You're glowing, Lumi. Properly glowing. I'd forgotten you could be this bright."
 msgstr "À moitié chargé. Tu brilles, Lumi. Vraiment. J'avais oublié que tu pouvais être aussi lumineux."
 
-#: story/core_charge.gd:334
+#: story/core_charge.gd:338
 msgid "That night..."
 msgstr "Cette nuit-là..."
 
-#: story/core_charge.gd:358
+#: story/core_charge.gd:362
 msgid "Lumi, look up. That light. West to east, steady, not twinkling."
 msgstr "Lumi, lève les yeux. Cette lumière. D'ouest en est, régulière, elle ne scintille pas."
 
-#: story/core_charge.gd:363
+#: story/core_charge.gd:367
 msgid "That's the Cradle. When your core lit up, the ark heard it. She turned around. We're coming back for you."
 msgstr "C'est le Cradle. Quand ton cœur s'est allumé, l'arche l'a entendu. Il a fait demi-tour. On revient te chercher."
 
-#: story/core_charge.gd:373
+#: story/core_charge.gd:377
 msgid "Bloom Core 75%: the Cradle is on its way home. Look for it crossing the night sky."
 msgstr "Cœur floral 75% : le Cradle rentre à la maison. Cherche-le dans le ciel la nuit."
 
@@ -2093,75 +2085,75 @@ msgstr "Mes moteurs sont morts. Je ne peux pas te suivre."
 msgid "Lumi— I will find you— I will find—"
 msgstr "Lumi— je te retrouverai— je te retrou—"
 
-#: story/objectives.gd:311
+#: story/objectives.gd:333
 msgid "Reward: %s"
 msgstr "Récompense : %s"
 
-#: story/objectives.gd:501
+#: story/objectives.gd:523
 msgid "Clean hexes round this base. Then wake its %s."
 msgstr "Nettoie les hexagones autour de cette base. Puis réveille son %s."
 
-#: story/objectives.gd:576
+#: story/objectives.gd:604
 msgid "Objective complete  ·  %s"
 msgstr "Objectif atteint  ·  %s"
 
-#: story/objectives.gd:603
+#: story/objectives.gd:631
 msgid "Goal complete  ·  %s"
 msgstr "Objectif atteint  ·  %s"
 
-#: story/objectives.gd:1107
+#: story/objectives.gd:1138
 msgid "Baler in! Fill your chest, then press [%s] for a bale."
 msgstr "Presse installée ! Remplis ton coffre, puis appuie sur [%s] pour une balle."
 
-#: story/objectives.gd:1129 story/objectives.gd:1365 tools/walk_opening.gd:1021
+#: story/objectives.gd:1160 story/objectives.gd:1396 tools/walk_opening.gd:1021
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "Ton coffre est plein. Appuie sur [%s] pour faire un ballot."
 
-#: story/objectives.gd:1145
+#: story/objectives.gd:1176
 msgid "Your detector's found a robot part buried nearby. Follow the BURIED PART reading; it beeps once you're right on top of it."
 msgstr "Ton détecteur a trouvé une pièce de robot enterrée tout près. Suis l'indication PIÈCE ENTERRÉE ; il bipe quand tu es juste au-dessus."
 
-#: story/objectives.gd:1147
+#: story/objectives.gd:1178
 msgid "A part is buried nearby! Walk toward it until it beeps, then dig it up."
 msgstr "Une pièce est enterrée près d'ici ! Avance vers elle jusqu'au bip, puis déterre-la."
 
-#: story/objectives.gd:1366
+#: story/objectives.gd:1397
 msgid "Your chest is full. Bring it to the bin."
 msgstr "Ton coffre est plein. Apporte-le à la poubelle."
 
-#: story/objectives.gd:1383 story/objectives.gd:1407
+#: story/objectives.gd:1414 story/objectives.gd:1438
 msgid "Too heavy. Upgrade Lift at the bench."
 msgstr "Trop lourd. Améliore la Force de levage à l'établi."
 
-#: story/objectives.gd:1394
+#: story/objectives.gd:1425
 msgid "Your chest is full. Follow the beam to this base's bin."
 msgstr "Ton coffre est plein. Suis le rayon jusqu'à la benne de cette base."
 
-#: story/objectives.gd:1394
+#: story/objectives.gd:1425
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "Ton coffre est plein. Rentre à la maison : la poubelle est sous la grande fumée."
 
-#: story/objectives.gd:1400 tools/walk_travel.gd:360
+#: story/objectives.gd:1431 tools/walk_travel.gd:360
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "Porte ta balle à la balance près de la benne de cette base."
 
-#: story/objectives.gd:1401
+#: story/objectives.gd:1432
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "Rapporte ton ballot à la maison : la balance est sous la grande fumée."
 
-#: story/objectives.gd:1401
+#: story/objectives.gd:1432
 msgid "Carry your bale to the scale by the bin."
 msgstr "Porte ton ballot à la balance, près de la poubelle."
 
-#: story/objectives.gd:1417
+#: story/objectives.gd:1448
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "La fusée attend sur l'aire. La maison est en tête de sa liste."
 
-#: story/objectives.gd:1418
+#: story/objectives.gd:1449
 msgid "Head home: follow the beam to the tall smoke."
 msgstr "Rentre à la maison : suis le faisceau jusqu'à la grande fumée."
 
-#: story/objectives.gd:1429
+#: story/objectives.gd:1460
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "Rien à ramasser ici. Va là où il y a plus de déchets."
 
@@ -2301,23 +2293,23 @@ msgstr "Codex : %d nouvelles entrées."
 msgid "Codex entry: %s"
 msgstr "Entrée du Codex : %s"
 
-#: systems/bloom.gd:169
+#: systems/bloom.gd:187
 msgid "Verdance Bloom %d / %d  ·  next: %s"
 msgstr "Floraison de Verdance %d / %d  ·  suivante : %s"
 
-#: systems/bloom.gd:171
+#: systems/bloom.gd:189
 msgid "Seed Ark wave %d  ·  %d / %d blooms planet-wide"
 msgstr "Vague de l'Arche %d  ·  %d / %d fleurs sur la planète"
 
-#: systems/bloom.gd:208
+#: systems/bloom.gd:227
 msgid "Wilderness: %s. New ground, new junk, new colours under it."
 msgstr "Nature sauvage : %s. Nouveau sol, nouvelle ferraille, nouvelles couleurs dessous."
 
-#: systems/bloom.gd:255
+#: systems/bloom.gd:274
 msgid "Seed Ark wave %d planted across Verdance. The Cradle drops a gift. Next wave: %d blooms."
 msgstr "Vague %d de l'Arche à graines plantée sur Verdance. Le Cradle largue un cadeau. Prochaine vague : %d fleurs."
 
-#: systems/bloom.gd:266
+#: systems/bloom.gd:285
 msgid "Verdance Bloom: %s. %s"
 msgstr "Floraison de Verdance : %s. %s"
 
@@ -2489,7 +2481,7 @@ msgstr "Nécessite %d trouvailles de la Collection (%d pour l'instant)"
 msgid "Needs %d Seed of the Week paint chips (%d so far)"
 msgstr "Nécessite %d pastilles de peinture de la Graine de la semaine (%d pour l'instant)"
 
-#: systems/decor.gd:124 systems/research.gd:207 systems/robot_builder.gd:348
+#: systems/decor.gd:124 systems/research.gd:230 systems/robot_builder.gd:348
 #: systems/robot_builder.gd:404 ui/stations_panel.gd:101 ui/telescope_panel.gd:44
 msgid "Needs %s"
 msgstr "Nécessite %s"
@@ -2668,95 +2660,95 @@ msgstr "C'était donc ça, le signal : une cachette avec une pièce rare. %s"
 msgid "The signal faded. The part is still down there; the detector will find it."
 msgstr "Le signal s'est éteint. La pièce est toujours là-dessous ; le détecteur la trouvera."
 
-#: systems/homeward.gd:187
+#: systems/homeward.gd:203
 msgid "Wake %d old stations on %s to level %d (%d so far)"
 msgstr "Réveille %d anciennes stations sur %s au niveau %d (%d pour l'instant)"
 
-#: systems/homeward.gd:189
+#: systems/homeward.gd:205
 msgid "Restore %s to %d%% (%d%%) or get a base to level %d"
 msgstr "Restaure %s à %d%% (%d%%) ou monte une base au niveau %d"
 
-#: systems/homeward.gd:190
+#: systems/homeward.gd:206
 msgid "Restore %s to %d%% (%d%%)"
 msgstr "Restaure %s à %d%% (%d%%)"
 
-#: systems/homeward.gd:197
+#: systems/homeward.gd:213
 msgid "Restore another planet to %d%% (best %d%%)"
 msgstr "Restaure une autre planète à %d%% (record %d%%)"
 
-#: systems/homeward.gd:286
+#: systems/homeward.gd:302
 msgid "Needs %s: found on %s"
 msgstr "Nécessite %s : se trouve sur %s"
 
-#: systems/homeward.gd:431
+#: systems/homeward.gd:454
 msgid "New tech: %s. %s"
 msgstr "Nouvelle techno : %s. %s"
 
-#: systems/homeward.gd:484
+#: systems/homeward.gd:507
 msgid "Needs the %s drive"
 msgstr "Nécessite la propulsion %s"
 
-#: systems/homeward.gd:486
+#: systems/homeward.gd:509
 msgid "No chart yet: restore %s to %d%%"
 msgstr "Pas encore de carte : restaure %s à %d%%"
 
-#: systems/homeward.gd:580
+#: systems/homeward.gd:605
 msgid "The Homeward rocket is built"
 msgstr "La fusée du Retour est construite"
 
-#: systems/homeward.gd:583 systems/museum.gd:117
+#: systems/homeward.gd:608 systems/museum.gd:117
 msgid "The Cradle has to answer first (Cradle Returns)"
 msgstr "Le Cradle doit d'abord répondre (Retour du Cradle)"
 
-#: systems/homeward.gd:588
+#: systems/homeward.gd:613
 msgid "Needs full fuel and power. %s"
 msgstr "Il faut le plein de carburant et d'énergie. %s"
 
-#: systems/homeward.gd:590
+#: systems/homeward.gd:615
 msgid "Needs %d planet relics (%d)"
 msgstr "Nécessite %d reliques planétaires (%d)"
 
-#: systems/homeward.gd:592
+#: systems/homeward.gd:617
 msgid "Restore every planet first (%d%%)"
 msgstr "Restaure d'abord chaque planète (%d%%)"
 
-#: systems/homeward.gd:594
+#: systems/homeward.gd:619
 msgid "Build it at Verdance's Cradle Returns"
 msgstr "Construis-la au Retour du Cradle, sur Verdance"
 
-#: systems/homeward.gd:610
+#: systems/homeward.gd:637
 msgid "Rocket drive built: %s."
 msgstr "Propulsion construite : %s."
 
-#: systems/homeward_director.gd:337
+#: systems/homeward_director.gd:396
 msgid "Intercepted: %s"
 msgstr "Intercepté : %s"
 
-#: systems/homeward_director.gd:352
+#: systems/homeward_director.gd:411
 msgid "%s: %s"
 msgstr "%s : %s"
 
-#: systems/homeward_director.gd:362
+#: systems/homeward_director.gd:421
 msgid "%s is restored. System: %d%%."
 msgstr "%s est restaurée. Système : %d%%."
 
-#: systems/homeward_director.gd:365
+#: systems/homeward_director.gd:424
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "Relique : %s. Choix d'héritage +1 (Pont de l'Arche)."
 
-#: systems/homeward_director.gd:373
+#: systems/homeward_director.gd:432
 msgid "Every planet in the system is alive. The Settlers will wake to five green worlds."
 msgstr "Chaque planète du système est vivante. Les Colons se réveilleront face à cinq mondes verts."
 
-#: systems/homeward_director.gd:569
+#: systems/homeward_director.gd:608
 msgid "E   launch home"
 msgstr "E   décoller vers la maison"
 
-#: systems/homeward_director.gd:569
+#: systems/homeward_director.gd:608
 msgid "E   plant the last seed"
 msgstr "E   planter la dernière graine"
 
-#: systems/homeward_director.gd:580
+#: systems/homeward_director.gd:619
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "La dernière graine est en terre. Tout est prêt. Appuie encore sur {interact} ici pour décoller vers la maison."
 
@@ -2826,7 +2818,7 @@ msgstr "+{amount} de {stat} pour {robot}"
 msgid "The Ark Bridge opens once the Cradle has come home."
 msgstr "Le Pont de l'Arche s'ouvre une fois le Cradle rentré au port."
 
-#: systems/late_director.gd:153
+#: systems/late_director.gd:154
 msgid "Cradle Mode: the ark's seed vault holds seeds for other worlds. Pause > Ark Bridge to see them and the Heirlooms your restoration has unlocked, or seed a new world. Garden Mode ({garden_mode}) is open too."
 msgstr "Mode Berceau : la réserve de graines de l'arche garde des graines pour d'autres mondes. Pause > Pont de l'Arche pour les voir avec les héritages que ta restauration a débloqués, ou ensemencer un nouveau monde. Le mode Jardin ({garden_mode}) est ouvert aussi."
 
@@ -2935,115 +2927,115 @@ msgstr "Un colis de soutien est déjà en route."
 msgid "Needs %s cubes."
 msgstr "Il faut %s cubes."
 
-#: systems/research.gd:189
+#: systems/research.gd:212
 msgid "Unknown research"
 msgstr "Recherche inconnue"
 
-#: systems/research.gd:197
+#: systems/research.gd:220
 msgid "Already researched"
 msgstr "Déjà recherché"
 
-#: systems/research.gd:199
+#: systems/research.gd:222
 msgid "Researching now"
 msgstr "En cours de recherche"
 
-#: systems/research.gd:201
+#: systems/research.gd:224
 msgid "Already queued"
 msgstr "Déjà en file"
 
-#: systems/research.gd:213
+#: systems/research.gd:236
 msgid "Queue is full"
 msgstr "File pleine"
 
-#: systems/research.gd:361 ui/codex_screen.gd:893
+#: systems/research.gd:384 ui/codex_screen.gd:893
 msgid "%ds"
 msgstr "%d s"
 
-#: systems/research.gd:408 systems/research.gd:469
+#: systems/research.gd:431 systems/research.gd:492
 msgid "Research: %s"
 msgstr "Recherche : %s"
 
-#: systems/research.gd:418
+#: systems/research.gd:441
 msgid "scoop reach"
 msgstr "portée de pelle"
 
-#: systems/research.gd:418
+#: systems/research.gd:441
 msgid "scoop width"
 msgstr "largeur de pelle"
 
-#: systems/research.gd:418
+#: systems/research.gd:441
 msgid "compartment size"
 msgstr "taille du compartiment"
 
-#: systems/research.gd:419
+#: systems/research.gd:442
 msgid "bale value"
 msgstr "valeur des balles"
 
-#: systems/research.gd:419
+#: systems/research.gd:442
 msgid "magnet radius"
 msgstr "rayon de l'aimant"
 
-#: systems/research.gd:419
+#: systems/research.gd:442
 msgid "scoop speed"
 msgstr "vitesse de pelle"
 
-#: systems/research.gd:420
+#: systems/research.gd:443
 msgid "field-note cubes"
 msgstr "cubes des notes de terrain"
 
-#: systems/research.gd:420
+#: systems/research.gd:443
 msgid "research speed"
 msgstr "vitesse de recherche"
 
-#: systems/research.gd:420
+#: systems/research.gd:443
 msgid "lake clarity"
 msgstr "clarté du lac"
 
-#: systems/research.gd:421
+#: systems/research.gd:444
 msgid "speed"
 msgstr "vitesse"
 
-#: systems/research.gd:421
+#: systems/research.gd:444
 msgid "work rate"
 msgstr "cadence"
 
-#: systems/research.gd:421
+#: systems/research.gd:444
 msgid "range"
 msgstr "portée"
 
-#: systems/research.gd:422
+#: systems/research.gd:445
 msgid "bale quality"
 msgstr "qualité des balles"
 
-#: systems/research.gd:422
+#: systems/research.gd:445
 msgid "carry"
 msgstr "charge"
 
-#: systems/research.gd:423
+#: systems/research.gd:446
 msgid "plant growth"
 msgstr "croissance des plantes"
 
-#: systems/research.gd:423
+#: systems/research.gd:446
 msgid "seeds per bloom"
 msgstr "graines par fleur"
 
-#: systems/research.gd:444
+#: systems/research.gd:467
 msgid "Unlocks the %s robot"
 msgstr "Débloque le robot %s"
 
-#: systems/research.gd:446
+#: systems/research.gd:469
 msgid "Unlocks %s seeds"
 msgstr "Débloque les graines : %s"
 
-#: systems/research.gd:448
+#: systems/research.gd:471
 msgid "Unlocks: %s"
 msgstr "Débloque : %s"
 
-#: systems/research.gd:659
+#: systems/research.gd:682
 msgid "New robot plans: %s. %s"
 msgstr "Nouveaux plans de robot : %s. %s"
 
-#: systems/research.gd:664
+#: systems/research.gd:687
 msgid "Research complete: %s."
 msgstr "Recherche terminée : %s."
 
@@ -11276,25 +11268,25 @@ msgstr "Anvil"
 msgid "Coming in a future update"
 msgstr "Arrive dans une prochaine mise à jour"
 
-#: data/homeward.json:closed.drive_lines
-msgid "The drive is ready, Lumi. But we can't reach Ochre yet. Its sky is still full of dust."
-msgstr "Le moteur est prêt, Lumi. Mais on ne peut pas encore atteindre Ochre. Son ciel est encore plein de poussière."
+#: data/homeward.json:closed.home_line
+msgid "Six stations awake. The Cradle can hear us now. Come home, Lumi."
+msgstr "Six stations réveillées. Le Cradle peut nous entendre maintenant. Rentre à la maison, Lumi."
 
-#: data/homeward.json:closed.drive_lines
-msgid "So we stay a while. Every town we clean makes Verdance greener for the Settlers."
-msgstr "Alors on reste un moment. Chaque ville qu'on nettoie rend Verdance plus verte pour les Colons."
+#: data/homeward.json:closed.home_step.text
+msgid "Go home"
+msgstr "Rentre à la maison"
 
-#: data/homeward.json:closed.toast
-msgid "To be continued: the trip to Ochre comes in a future update. Keep restoring Verdance!"
-msgstr "À suivre : le voyage vers Ochre arrive dans une prochaine mise à jour. Continue de restaurer Verdance !"
+#: data/homeward.json:closed.home_step.desc
+msgid "The Cradle is coming."
+msgstr "Le Cradle arrive."
 
 #: data/homeward.json:closed.card.title
-msgid "To be continued"
-msgstr "À suivre"
+msgid "Verdance is home again"
+msgstr "Verdance est de nouveau un foyer"
 
 #: data/homeward.json:closed.card.line
-msgid "Your robots keep cleaning while you wait. Stay as long as you like and keep making Verdance green."
-msgstr "Tes robots continuent de nettoyer pendant que tu attends. Reste autant que tu veux et continue de verdir Verdance."
+msgid "Stay as long as you like. Your robots keep cleaning, and there is always more to clean."
+msgstr "Reste aussi longtemps que tu veux. Tes robots continuent de nettoyer, et il reste toujours à nettoyer."
 
 #: data/homeward.json:closed.card.hint
 msgid "{interact}  continue"
@@ -16399,6 +16391,45 @@ msgstr "Ce portique a mis à la casse la flotte minière quand l'argent a manqu�
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Un monde de rouille, vert. Les vieilles grues ont des fleurs à leurs pieds. Les comptes sont clos, {name}. Nous les avons équilibrés."
+
+#~ msgid "Lumi. Stop for a second. Look up."
+#~ msgstr "Lumi. Arrête-toi une seconde. Lève les yeux."
+
+#~ msgid "Your core just hit full. Every bloom on Verdance is shining green, and the Cradle can see all of it."
+#~ msgstr "Ton cœur vient d'atteindre le plein. Chaque fleur de Verdance brille en vert, et le Cradle voit tout."
+
+#~ msgid "CRADLE:  GREEN DETECTED.  SEED-KEEPER LM-1 LOCATED.  BEGINNING DESCENT."
+#~ msgstr "CRADLE :  VERT DÉTECTÉ.  GARDIEN DES GRAINES LM-1 LOCALISÉ.  DÉBUT DE LA DESCENTE."
+
+#~ msgid "Three hundred years we waited up there for proof the soil remembered how. You were the proof."
+#~ msgstr "Trois cents ans à attendre là-haut la preuve que le sol se souvenait. Tu étais cette preuve."
+
+#~ msgid "CRADLE:  WELCOME HOME, SMALL ROBOT.  ...WELCOME HOME, VERDANCE."
+#~ msgstr "CRADLE :  BIENVENUE À LA MAISON, PETIT ROBOT.  ...BIENVENUE À LA MAISON, VERDANCE."
+
+#~ msgid "It called you small. From the Cradle, that's a compliment. I checked."
+#~ msgstr "Il t'a appelé petit. Venant du Cradle, c'est un compliment. J'ai vérifié."
+
+#~ msgid "The seed bays are open. From now on every bloom, anywhere on Verdance, fills the next Seed Ark wave."
+#~ msgstr "Les baies à graines sont ouvertes. Désormais, chaque fleur, partout sur Verdance, remplit la prochaine vague de l'Arche à graines."
+
+#~ msgid "Nothing is waiting to end, {name}. Nobody is keeping score. We're home. We just keep planting."
+#~ msgstr "Rien n'attend de finir, {name}. Personne ne compte les points. On est à la maison. On continue juste de planter."
+
+#~ msgid "The drive is ready, Lumi. But we can't reach Ochre yet. Its sky is still full of dust."
+#~ msgstr "Le moteur est prêt, Lumi. Mais on ne peut pas encore atteindre Ochre. Son ciel est encore plein de poussière."
+
+#~ msgid "So we stay a while. Every town we clean makes Verdance greener for the Settlers."
+#~ msgstr "Alors on reste un moment. Chaque ville qu'on nettoie rend Verdance plus verte pour les Colons."
+
+#~ msgid "To be continued: the trip to Ochre comes in a future update. Keep restoring Verdance!"
+#~ msgstr "À suivre : le voyage vers Ochre arrive dans une prochaine mise à jour. Continue de restaurer Verdance !"
+
+#~ msgid "To be continued"
+#~ msgstr "À suivre"
+
+#~ msgid "Your robots keep cleaning while you wait. Stay as long as you like and keep making Verdance green."
+#~ msgstr "Tes robots continuent de nettoyer pendant que tu attends. Reste autant que tu veux et continue de verdir Verdance."
 
 #~ msgid "While you were away, your robots earned %s cubes."
 #~ msgstr "Pendant ton absence, tes robots ont gagné %s cubes."

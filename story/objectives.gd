@@ -276,7 +276,27 @@ func _goal_index() -> int:
 ## A position on the timeline that changes with every finished step (the card's fade key).
 func position() -> int:
 	var g: Goals = goals()
-	return step + (g.done_count() if g else 0)
+	return step + (g.done_count() if g else 0) + (ENDING_POS if _ending_now() else 0)
+
+
+## [end] The last step: the ending is on offer and WREN has called Lumi home (Homeward.ending_open,
+## flags.ending_called: six stations awake, the end card not yet closed), so the card says "Go
+## home" (data/homeward.json closed.home_step) whatever else is left, with the beam on the home
+## base. A goal that already holds finishes first (the sixth station's own "Wake base 6 of 6").
+## The step never completes by itself: the finale and the end card take over when Lumi is there
+## (systems/homeward_director.gd "The ending"), and then the goal chain comes back.
+const ENDING_POS: int = 100000
+var _ending_was: bool = false
+func _ending_now() -> bool:
+	if not (Homeward.ending_open() and GameState.flags.get("ending_called", false)) or GameState.flags.get("bloom_finale_seen", false):
+		return false
+	var gi: int = _goal_index()
+	return gi < 0 or goals().value_of(gi) < goals().target_of(gi)
+
+
+static func ending_step() -> Dictionary:
+	var hs: Dictionary = Homeward.closed_cfg().get("home_step", {})
+	return {"id": "ending_home", "type": "ending", "_ending": true, "text": str(hs.get("text", "")), "desc": str(hs.get("desc", ""))}
 
 
 ## Quietly completes every goal that already holds; "" or "  +N cubes" for the notice.
@@ -294,6 +314,8 @@ func _fold_goals() -> String:
 func current() -> Dictionary:
 	if not revealed:
 		return {}
+	if _ending_now():  # [end]
+		return ending_step()
 	if step < chain.size():
 		var fd: Dictionary = _far_step(chain[step])
 		if not fd.is_empty():  # [v13goals] at the far base: the card says what to do there now
@@ -436,7 +458,7 @@ const ORDINAL_KEYS: Array[String] = ["hubs_woken", "hubs_seen", "drive_tier", "r
 
 func progress() -> Array:
 	var def: Dictionary = current()
-	if def.is_empty():
+	if def.is_empty() or def.has("_ending"):  # [end] "Go home" counts nothing
 		return [-1.0, ""]
 	if def.get("hex", false):
 		var f: float = hex_fraction()
@@ -535,12 +557,18 @@ func _process(delta: float) -> void:
 		return
 	_t = REFRESH_S
 	var def: Dictionary = current()
+	if def.has("_ending") != _ending_was:  # [end] the last step came up, or the end card closed: the card follows
+		_ending_was = def.has("_ending")
+		changed.emit(step)
 	var sf: String = str(def.get("sets_flag", ""))  # [v10pace] a step that opens something as it starts (the Shuttle build)
 	if sf != "" and _hold <= 0.0 and not GameState.flags.get(sf, false):
 		GameState.flags[sf] = true
 	situation = situation_hint(REFRESH_S)  # [v3clear]
 	waypoint.set_target(waypoint_target())
 	if def.is_empty() or _hold > 0.0:
+		_set_hex(-1)
+		return
+	if def.has("_ending"):  # [end] nothing to count or outline: the beam and the director do the rest
 		_set_hex(-1)
 		return
 	if value_of(def) >= target_of(def):
@@ -782,6 +810,9 @@ func step_target(def: Dictionary) -> Dictionary:
 	var out: Dictionary = {"to": "", "row": []}
 	if def.is_empty():
 		return out
+	if def.has("_ending"):  # [end] home: the rocket from a far base, else the home base's tower
+		var ar: Variant = away_rocket()
+		return {"to": "place", "pos": ar if ar is Vector3 else HomewardDirector.ending_spot(world), "row": []}
 	var p: Patch = world.get("patch") as Patch if world else null
 	var key: String = str(def.get("key", ""))
 	var typ: String = str(def.get("type", "stat"))

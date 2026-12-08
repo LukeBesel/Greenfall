@@ -56,6 +56,29 @@ static func ids() -> Array[String]:
 	return _order
 
 
+## [end] A node that can never be researched in this release: it (or something it builds on) needs a
+## tech from a closed planet (data/homeward.json). Left out of the tree; one already done stays.
+static func hidden(id: String) -> bool:
+	if has(id):
+		return false
+	var rt: String = str(def(id).get("requires_tech", ""))
+	if rt != "" and not Homeward.has_tech(rt) and Homeward.tech_closed(rt):
+		return true
+	for r: Variant in def(id).get("requires", []):
+		if str(r) != id and exists(str(r)) and hidden(str(r)):
+			return true
+	return false
+
+
+## The tree as the player sees it: ids() without the hidden nodes.
+static func shown_ids() -> Array[String]:
+	var out: Array[String] = []
+	for id: String in ids():
+		if not hidden(id):
+			out.append(id)
+	return out
+
+
 static func def(id: String) -> Dictionary:
 	_ensure()
 	return _defs.get(id, {})

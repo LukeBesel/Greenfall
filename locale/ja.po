@@ -44,7 +44,7 @@ msgstr "%s Lv %dが必要"
 msgid "Needs research: %s"
 msgstr "研究が必要：%s"
 
-#: autoload/Economy.gd:195 systems/research.gd:211
+#: autoload/Economy.gd:195 systems/research.gd:234
 msgid "Needs base level %d"
 msgstr "基地レベル %d が必要"
 
@@ -405,7 +405,7 @@ msgstr "最高ティア"
 msgid "Needs the Rocket Cargo research"
 msgstr "研究「ロケット貨物」が必要"
 
-#: automation/rocket_tiers.gd:62 systems/homeward.gd:596
+#: automation/rocket_tiers.gd:62 systems/homeward.gd:621
 msgid "Not enough cubes or parts"
 msgstr "キューブかパーツが足りない"
 
@@ -1156,7 +1156,7 @@ msgid "Not enough parts"
 msgstr "パーツが足りません"
 
 #: robots/fleet.gd:155 robots/fleet.gd:231 robots/water_net.gd:149
-#: systems/research.gd:215 systems/robot_builder.gd:350 systems/robot_builder.gd:402
+#: systems/research.gd:238 systems/robot_builder.gd:350 systems/robot_builder.gd:402
 #: ui/globe_view.gd:604
 msgid "Not enough cubes"
 msgstr "キューブが足りない"
@@ -1222,7 +1222,7 @@ msgstr "%s で補給中（%d%%）"
 msgid "base barrel"
 msgstr "基地のたる"
 
-#: robots/robot.gd:263 systems/research.gd:421
+#: robots/robot.gd:263 systems/research.gd:444
 msgid "tank"
 msgstr "タンク"
 
@@ -1672,91 +1672,83 @@ msgstr "%d時間%02d分"
 msgid "%d min"
 msgstr "%d 分"
 
-#: story/bloom_finale.gd:15
-msgid "Lumi. Stop for a second. Look up."
-msgstr "Lumi。ちょっと止まって。上を見て。"
-
-#: story/bloom_finale.gd:16
-msgid "Your core just hit full. Every bloom on Verdance is shining green, and the Cradle can see all of it."
-msgstr "君のコアがいま満タンになった。Verdance じゅうの花が緑に輝いていて、Cradle号にはその全部が見えている。"
-
-#: story/bloom_finale.gd:17
-msgid "CRADLE:  GREEN DETECTED.  SEED-KEEPER LM-1 LOCATED.  BEGINNING DESCENT."
-msgstr "CRADLE号：緑を検知。シードキーパー LM-1 の位置を特定。降下を開始する。"
-
 #: story/bloom_finale.gd:18
-msgid "Three hundred years we waited up there for proof the soil remembered how. You were the proof."
-msgstr "三百年、上で待っていた。大地がやり方を覚えているという証拠を。君がその証拠だった。"
+msgid "Lumi. Look up."
+msgstr "Lumi。上を見て。"
 
 #: story/bloom_finale.gd:19
-msgid "CRADLE:  WELCOME HOME, SMALL ROBOT.  ...WELCOME HOME, VERDANCE."
-msgstr "CRADLE号：おかえり、小さなロボット。……おかえり、VERDANCE。"
+msgid "CRADLE:  SIX STATIONS HEARD.  GREEN FOUND ON VERDANCE.  COMING DOWN."
+msgstr "CRADLE：6つのステーションを受信。Verdanceに緑を確認。降下する。"
 
 #: story/bloom_finale.gd:20
-msgid "It called you small. From the Cradle, that's a compliment. I checked."
-msgstr "君を「小さい」って言ってたね。Cradle号が言うなら、それはほめ言葉だよ。確認した。"
+msgid "It waited a long time for green to come back. You cleaned the ground, and it did."
+msgstr "Cradle号は、緑がもどるのをずっと待っていた。きみが地面をきれいにしたから、もどってきたんだ。"
 
 #: story/bloom_finale.gd:21
-msgid "The seed bays are open. From now on every bloom, anywhere on Verdance, fills the next Seed Ark wave."
-msgstr "種子ベイが開いた。これからは Verdance のどこで咲いた花も、次のシードアークの波を満たしていく。"
+msgid "CRADLE:  WELCOME HOME, VERDANCE."
+msgstr "CRADLE：おかえり、Verdance。"
 
 #: story/bloom_finale.gd:22
-msgid "Nothing is waiting to end, {name}. Nobody is keeping score. We're home. We just keep planting."
-msgstr "終わりを待っているものは何もないよ、{name}。誰も点数をつけてない。私たちは帰ってきた。あとは植え続けるだけ。"
+msgid "The Settlers can come home now."
+msgstr "入植者たちは、もう帰ってこられる。"
 
-#: story/bloom_finale.gd:227
+#: story/bloom_finale.gd:23
+msgid "Thank you, {name}. We are home."
+msgstr "ありがとう、{name}。ここがわたしたちの家だよ。"
+
+#: story/bloom_finale.gd:237
 msgid "The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the hologram ({open_globe})."
 msgstr "Cradle号が帰還した。シードアークが開いた：Verdance で咲く花はすべて次の波に数えられる。進行はホログラム（{open_globe}）で。"
 
-#: story/core_charge.gd:215
+#: story/core_charge.gd:219
 msgid "Bloom Core 100%. Lumi's core is full of green light."
 msgstr "ブルームコア 100%。Lumi のコアは緑の光でいっぱい。"
 
-#: story/core_charge.gd:241
+#: story/core_charge.gd:245
 msgid "Bloom Core  25%"
 msgstr "ブルームコア  25%"
 
-#: story/core_charge.gd:242
+#: story/core_charge.gd:246
 msgid "There. The relay just locked on. Lumi, I can hear you properly now. Clear as the old days."
 msgstr "よし。リレーがつながった。Lumi、やっとちゃんと聞こえる。昔みたいにはっきりと。"
 
-#: story/core_charge.gd:262
+#: story/core_charge.gd:266
 msgid "A memory  ·  the garden deck of the Cradle"
 msgstr "ある記憶  ·  Cradle号の庭園デッキ"
 
-#: story/core_charge.gd:273
+#: story/core_charge.gd:277
 msgid "Remember the garden deck? You watered every bed twice, just to be sure."
 msgstr "庭園デッキのこと、覚えてる？念のためにって、どの苗床も2回ずつ水をあげてたよね。"
 
-#: story/core_charge.gd:276
+#: story/core_charge.gd:280
 msgid "Every patch you clean down there turns into a bed like these. You're not lost, Lumi. You're bringing it back."
 msgstr "きみが下で きれいにした場所は、どこも こんな花壇になる。迷子なんかじゃないよ、Lumi。きみが取り戻しているんだ。"
 
-#: story/core_charge.gd:280
+#: story/core_charge.gd:284
 msgid "Bloom Core 25%: WREN's signal is clear now."
 msgstr "ブルームコア 25%：WREN のシグナルがはっきりした。"
 
-#: story/core_charge.gd:298
+#: story/core_charge.gd:302
 msgid "Bloom Core 50%: Lumi's glow is back, brighter than it has been in years."
 msgstr "ブルームコア 50%：Lumi の輝きが戻った。ここ何年でいちばん明るい。"
 
-#: story/core_charge.gd:300
+#: story/core_charge.gd:304
 msgid "Half charged. You're glowing, Lumi. Properly glowing. I'd forgotten you could be this bright."
 msgstr "半分充電。光ってるよ、Lumi。ちゃんと光ってる。こんなに明るくなれるの、忘れてた。"
 
-#: story/core_charge.gd:334
+#: story/core_charge.gd:338
 msgid "That night..."
 msgstr "あの夜……"
 
-#: story/core_charge.gd:358
+#: story/core_charge.gd:362
 msgid "Lumi, look up. That light. West to east, steady, not twinkling."
 msgstr "Lumi、上を見て。あの光。西から東へ、ゆっくりと、またたかずに。"
 
-#: story/core_charge.gd:363
+#: story/core_charge.gd:367
 msgid "That's the Cradle. When your core lit up, the ark heard it. She turned around. We're coming back for you."
 msgstr "あれが Cradle号。君のコアが灯ったとき、アークはそれを聞いた。向きを変えたんだ。君を迎えに戻ってる。"
 
-#: story/core_charge.gd:373
+#: story/core_charge.gd:377
 msgid "Bloom Core 75%: the Cradle is on its way home. Look for it crossing the night sky."
 msgstr "ブルームコア 75%：Cradle号が帰ってくる。夜空を横切るのを探してみよう。"
 
@@ -2087,75 +2079,75 @@ msgstr "エンジンがやられた。追いかけられない。"
 msgid "Lumi— I will find you— I will find—"
 msgstr "Lumi— 必ず見つける— 必ず見つ—"
 
-#: story/objectives.gd:311
+#: story/objectives.gd:333
 msgid "Reward: %s"
 msgstr "報酬：%s"
 
-#: story/objectives.gd:501
+#: story/objectives.gd:523
 msgid "Clean hexes round this base. Then wake its %s."
 msgstr "この基地のまわりのヘックスを きれいにしよう。それから%sを起こそう。"
 
-#: story/objectives.gd:576
+#: story/objectives.gd:604
 msgid "Objective complete  ·  %s"
 msgstr "目標達成  ·  %s"
 
-#: story/objectives.gd:603
+#: story/objectives.gd:631
 msgid "Goal complete  ·  %s"
 msgstr "目標達成  ·  %s"
 
-#: story/objectives.gd:1107
+#: story/objectives.gd:1138
 msgid "Baler in! Fill your chest, then press [%s] for a bale."
 msgstr "ベーラー設置！チェストを満たして [%s] でベールを作ろう。"
 
-#: story/objectives.gd:1129 story/objectives.gd:1365 tools/walk_opening.gd:1021
+#: story/objectives.gd:1160 story/objectives.gd:1396 tools/walk_opening.gd:1021
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "胸がいっぱい。[%s] を押してベールを作ろう。"
 
-#: story/objectives.gd:1145
+#: story/objectives.gd:1176
 msgid "Your detector's found a robot part buried nearby. Follow the BURIED PART reading; it beeps once you're right on top of it."
 msgstr "探知機が近くに埋まったロボットのパーツを見つけたよ。「埋もれたパーツ」の表示を追って。真上に来るとピッと鳴るよ。"
 
-#: story/objectives.gd:1147
+#: story/objectives.gd:1178
 msgid "A part is buried nearby! Walk toward it until it beeps, then dig it up."
 msgstr "近くにパーツが埋まっている！ピッと鳴るまで近づいて、掘り出そう。"
 
-#: story/objectives.gd:1366
+#: story/objectives.gd:1397
 msgid "Your chest is full. Bring it to the bin."
 msgstr "胸がいっぱい。ゴミ箱へ運ぼう。"
 
-#: story/objectives.gd:1383 story/objectives.gd:1407
+#: story/objectives.gd:1414 story/objectives.gd:1438
 msgid "Too heavy. Upgrade Lift at the bench."
 msgstr "重すぎる。作業台でリフト力をアップグレードしよう。"
 
-#: story/objectives.gd:1394
+#: story/objectives.gd:1425
 msgid "Your chest is full. Follow the beam to this base's bin."
 msgstr "むねのタンクがいっぱい。ビームをたどって、この基地のゴミ箱へ。"
 
-#: story/objectives.gd:1394
+#: story/objectives.gd:1425
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "胸がいっぱい。おうちへ帰ろう。ゴミ箱は高い煙の下だよ。"
 
-#: story/objectives.gd:1400 tools/walk_travel.gd:360
+#: story/objectives.gd:1431 tools/walk_travel.gd:360
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "ゴミのかたまりを、この基地のゴミ箱の横のはかりへ運ぼう。"
 
-#: story/objectives.gd:1401
+#: story/objectives.gd:1432
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "ベールをおうちへ運ぼう。はかりは高い煙の下だよ。"
 
-#: story/objectives.gd:1401
+#: story/objectives.gd:1432
 msgid "Carry your bale to the scale by the bin."
 msgstr "ベールをゴミ箱のそばのはかりへ運ぼう。"
 
-#: story/objectives.gd:1417
+#: story/objectives.gd:1448
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "ロケットは発着場で待っている。リストの一番上がホームだ。"
 
-#: story/objectives.gd:1418
+#: story/objectives.gd:1449
 msgid "Head home: follow the beam to the tall smoke."
 msgstr "おうちへ帰ろう。光の柱を追って高い煙のところへ。"
 
-#: story/objectives.gd:1429
+#: story/objectives.gd:1460
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "ここには拾うものがない。もっとゴミのあるところへ歩こう。"
 
@@ -2295,23 +2287,23 @@ msgstr "図鑑：新しい項目 %d 件。"
 msgid "Codex entry: %s"
 msgstr "図鑑の項目：%s"
 
-#: systems/bloom.gd:169
+#: systems/bloom.gd:187
 msgid "Verdance Bloom %d / %d  ·  next: %s"
 msgstr "Verdance ブルーム %d / %d  ·  次：%s"
 
-#: systems/bloom.gd:171
+#: systems/bloom.gd:189
 msgid "Seed Ark wave %d  ·  %d / %d blooms planet-wide"
 msgstr "シードアーク 第%d波  ·  星全体で %d / %d の花"
 
-#: systems/bloom.gd:208
+#: systems/bloom.gd:227
 msgid "Wilderness: %s. New ground, new junk, new colours under it."
 msgstr "荒野：%s。新しい土地、新しいガラクタ、その下に新しい色。"
 
-#: systems/bloom.gd:255
+#: systems/bloom.gd:274
 msgid "Seed Ark wave %d planted across Verdance. The Cradle drops a gift. Next wave: %d blooms."
 msgstr "シードアーク第%d波が Verdance じゅうに植えられた。Cradle号から贈り物が落ちてくる。次の波：花 %d 輪。"
 
-#: systems/bloom.gd:266
+#: systems/bloom.gd:285
 msgid "Verdance Bloom: %s. %s"
 msgstr "Verdance ブルーム：%s。%s"
 
@@ -2483,7 +2475,7 @@ msgstr "コレクションの発見が %d 必要（いまは %d）"
 msgid "Needs %d Seed of the Week paint chips (%d so far)"
 msgstr "「今週のシード」のペイントチップが %d 枚必要（いま %d 枚）"
 
-#: systems/decor.gd:124 systems/research.gd:207 systems/robot_builder.gd:348
+#: systems/decor.gd:124 systems/research.gd:230 systems/robot_builder.gd:348
 #: systems/robot_builder.gd:404 ui/stations_panel.gd:101 ui/telescope_panel.gd:44
 msgid "Needs %s"
 msgstr "%s が必要"
@@ -2662,95 +2654,95 @@ msgstr "あれがシグナルの正体：レアパーツが入った隠し場所
 msgid "The signal faded. The part is still down there; the detector will find it."
 msgstr "シグナルが消えた。パーツはまだ下にある。探知機が見つけてくれる。"
 
-#: systems/homeward.gd:187
+#: systems/homeward.gd:203
 msgid "Wake %d old stations on %s to level %d (%d so far)"
 msgstr "古いステーションを%dか所(%s)、レベル%dまで目覚めさせよう(現在%dか所)"
 
-#: systems/homeward.gd:189
+#: systems/homeward.gd:205
 msgid "Restore %s to %d%% (%d%%) or get a base to level %d"
 msgstr "%s を %d%% まで復元（%d%%）するか、基地を Lv %d にする"
 
-#: systems/homeward.gd:190
+#: systems/homeward.gd:206
 msgid "Restore %s to %d%% (%d%%)"
 msgstr "%s を %d%% まで復元（%d%%）"
 
-#: systems/homeward.gd:197
+#: systems/homeward.gd:213
 msgid "Restore another planet to %d%% (best %d%%)"
 msgstr "ほかの惑星を %d%% まで復元（最高 %d%%）"
 
-#: systems/homeward.gd:286
+#: systems/homeward.gd:302
 msgid "Needs %s: found on %s"
 msgstr "%s が必要：%s で見つかる"
 
-#: systems/homeward.gd:431
+#: systems/homeward.gd:454
 msgid "New tech: %s. %s"
 msgstr "新技術：%s。%s"
 
-#: systems/homeward.gd:484
+#: systems/homeward.gd:507
 msgid "Needs the %s drive"
 msgstr "%s 推進が必要"
 
-#: systems/homeward.gd:486
+#: systems/homeward.gd:509
 msgid "No chart yet: restore %s to %d%%"
 msgstr "まだ星図がない：%s を %d%% まで再生しよう"
 
-#: systems/homeward.gd:580
+#: systems/homeward.gd:605
 msgid "The Homeward rocket is built"
 msgstr "帰郷ロケットは完成した"
 
-#: systems/homeward.gd:583 systems/museum.gd:117
+#: systems/homeward.gd:608 systems/museum.gd:117
 msgid "The Cradle has to answer first (Cradle Returns)"
 msgstr "まず Cradle が応答する必要がある（Cradle号の帰還）"
 
-#: systems/homeward.gd:588
+#: systems/homeward.gd:613
 msgid "Needs full fuel and power. %s"
 msgstr "燃料とパワーを満タンにする必要がある。%s"
 
-#: systems/homeward.gd:590
+#: systems/homeward.gd:615
 msgid "Needs %d planet relics (%d)"
 msgstr "惑星の遺物が %d 個必要（%d）"
 
-#: systems/homeward.gd:592
+#: systems/homeward.gd:617
 msgid "Restore every planet first (%d%%)"
 msgstr "まずすべての惑星を再生しよう（%d%%）"
 
-#: systems/homeward.gd:594
+#: systems/homeward.gd:619
 msgid "Build it at Verdance's Cradle Returns"
 msgstr "Verdance の Cradle号の帰還で建造しよう"
 
-#: systems/homeward.gd:610
+#: systems/homeward.gd:637
 msgid "Rocket drive built: %s."
 msgstr "ロケット推進を建造：%s。"
 
-#: systems/homeward_director.gd:337
+#: systems/homeward_director.gd:396
 msgid "Intercepted: %s"
 msgstr "傍受：%s"
 
-#: systems/homeward_director.gd:352
+#: systems/homeward_director.gd:411
 msgid "%s: %s"
 msgstr "%s：%s"
 
-#: systems/homeward_director.gd:362
+#: systems/homeward_director.gd:421
 msgid "%s is restored. System: %d%%."
 msgstr "%s が再生した。星系：%d%%。"
 
-#: systems/homeward_director.gd:365
+#: systems/homeward_director.gd:424
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "遺物：%s。家宝の選択 +1（アークブリッジ）。"
 
-#: systems/homeward_director.gd:373
+#: systems/homeward_director.gd:432
 msgid "Every planet in the system is alive. The Settlers will wake to five green worlds."
 msgstr "星系のすべての惑星が生き返った。入植者たちは五つの緑の世界で目を覚ます。"
 
-#: systems/homeward_director.gd:569
+#: systems/homeward_director.gd:608
 msgid "E   launch home"
 msgstr "E   ふるさとへ発射"
 
-#: systems/homeward_director.gd:569
+#: systems/homeward_director.gd:608
 msgid "E   plant the last seed"
 msgstr "E   最後の種を植える"
 
-#: systems/homeward_director.gd:580
+#: systems/homeward_director.gd:619
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "最後の種が土に入った。準備は全部できた。もう一度ここで {interact} を押すと、ふるさとへ発射する。"
 
@@ -2814,7 +2806,7 @@ msgstr "{robot} の{stat} +{amount}"
 msgid "The Ark Bridge opens once the Cradle has come home."
 msgstr "アークブリッジは Cradle号が帰ってきたら開く。"
 
-#: systems/late_director.gd:153
+#: systems/late_director.gd:154
 msgid "Cradle Mode: the ark's seed vault holds seeds for other worlds. Pause > Ark Bridge to see them and the Heirlooms your restoration has unlocked, or seed a new world. Garden Mode ({garden_mode}) is open too."
 msgstr "クレイドルモード：アークの種子庫には、ほかの世界のための種がある。ポーズ > アークブリッジで、それと復興で解放した家宝を見たり、新しい世界に種をまいたりできる。ガーデンモード（{garden_mode}）も開いている。"
 
@@ -2923,115 +2915,115 @@ msgstr "支援物資はもう向かっている。"
 msgid "Needs %s cubes."
 msgstr "%s キューブが必要。"
 
-#: systems/research.gd:189
+#: systems/research.gd:212
 msgid "Unknown research"
 msgstr "不明な研究"
 
-#: systems/research.gd:197
+#: systems/research.gd:220
 msgid "Already researched"
 msgstr "研究済み"
 
-#: systems/research.gd:199
+#: systems/research.gd:222
 msgid "Researching now"
 msgstr "研究中"
 
-#: systems/research.gd:201
+#: systems/research.gd:224
 msgid "Already queued"
 msgstr "すでに予約済み"
 
-#: systems/research.gd:213
+#: systems/research.gd:236
 msgid "Queue is full"
 msgstr "予約がいっぱい"
 
-#: systems/research.gd:361 ui/codex_screen.gd:893
+#: systems/research.gd:384 ui/codex_screen.gd:893
 msgid "%ds"
 msgstr "%d秒"
 
-#: systems/research.gd:408 systems/research.gd:469
+#: systems/research.gd:431 systems/research.gd:492
 msgid "Research: %s"
 msgstr "研究：%s"
 
-#: systems/research.gd:418
+#: systems/research.gd:441
 msgid "scoop reach"
 msgstr "スコップの届く距離"
 
-#: systems/research.gd:418
+#: systems/research.gd:441
 msgid "scoop width"
 msgstr "スコップの幅"
 
-#: systems/research.gd:418
+#: systems/research.gd:441
 msgid "compartment size"
 msgstr "コンテナ容量"
 
-#: systems/research.gd:419
+#: systems/research.gd:442
 msgid "bale value"
 msgstr "ベールの価値"
 
-#: systems/research.gd:419
+#: systems/research.gd:442
 msgid "magnet radius"
 msgstr "磁石の範囲"
 
-#: systems/research.gd:419
+#: systems/research.gd:442
 msgid "scoop speed"
 msgstr "スコップの速さ"
 
-#: systems/research.gd:420
+#: systems/research.gd:443
 msgid "field-note cubes"
 msgstr "フィールドノートのキューブ"
 
-#: systems/research.gd:420
+#: systems/research.gd:443
 msgid "research speed"
 msgstr "研究速度"
 
-#: systems/research.gd:420
+#: systems/research.gd:443
 msgid "lake clarity"
 msgstr "湖の透明度"
 
-#: systems/research.gd:421
+#: systems/research.gd:444
 msgid "speed"
 msgstr "速度"
 
-#: systems/research.gd:421
+#: systems/research.gd:444
 msgid "work rate"
 msgstr "作業効率"
 
-#: systems/research.gd:421
+#: systems/research.gd:444
 msgid "range"
 msgstr "範囲"
 
-#: systems/research.gd:422
+#: systems/research.gd:445
 msgid "bale quality"
 msgstr "ベールの品質"
 
-#: systems/research.gd:422
+#: systems/research.gd:445
 msgid "carry"
 msgstr "運搬量"
 
-#: systems/research.gd:423
+#: systems/research.gd:446
 msgid "plant growth"
 msgstr "植物の成長"
 
-#: systems/research.gd:423
+#: systems/research.gd:446
 msgid "seeds per bloom"
 msgstr "花1輪あたりの種"
 
-#: systems/research.gd:444
+#: systems/research.gd:467
 msgid "Unlocks the %s robot"
 msgstr "ロボット %s を解放"
 
-#: systems/research.gd:446
+#: systems/research.gd:469
 msgid "Unlocks %s seeds"
 msgstr "%sの種を解放"
 
-#: systems/research.gd:448
+#: systems/research.gd:471
 msgid "Unlocks: %s"
 msgstr "解放：%s"
 
-#: systems/research.gd:659
+#: systems/research.gd:682
 msgid "New robot plans: %s. %s"
 msgstr "新しいロボットの設計図：%s。%s"
 
-#: systems/research.gd:664
+#: systems/research.gd:687
 msgid "Research complete: %s."
 msgstr "研究完了：%s。"
 
@@ -11259,25 +11251,25 @@ msgstr "Anvil"
 msgid "Coming in a future update"
 msgstr "今後のアップデートで登場"
 
-#: data/homeward.json:closed.drive_lines
-msgid "The drive is ready, Lumi. But we can't reach Ochre yet. Its sky is still full of dust."
-msgstr "ドライブの準備ができたよ、Lumi。でもまだ Ochre には行けない。空がまだほこりだらけなの。"
+#: data/homeward.json:closed.home_line
+msgid "Six stations awake. The Cradle can hear us now. Come home, Lumi."
+msgstr "6つのステーションが目覚めた。Cradle号に声が届くよ。帰っておいで、Lumi。"
 
-#: data/homeward.json:closed.drive_lines
-msgid "So we stay a while. Every town we clean makes Verdance greener for the Settlers."
-msgstr "だから、もう少しここにいよう。町をきれいにするたびに、Verdance は入植者たちのために緑になっていくよ。"
+#: data/homeward.json:closed.home_step.text
+msgid "Go home"
+msgstr "家に帰ろう"
 
-#: data/homeward.json:closed.toast
-msgid "To be continued: the trip to Ochre comes in a future update. Keep restoring Verdance!"
-msgstr "つづく：Ochre への旅は今後のアップデートで。Verdance の再生を続けよう！"
+#: data/homeward.json:closed.home_step.desc
+msgid "The Cradle is coming."
+msgstr "Cradle号がやって来る。"
 
 #: data/homeward.json:closed.card.title
-msgid "To be continued"
-msgstr "つづく"
+msgid "Verdance is home again"
+msgstr "Verdanceは、また故郷になった"
 
 #: data/homeward.json:closed.card.line
-msgid "Your robots keep cleaning while you wait. Stay as long as you like and keep making Verdance green."
-msgstr "待っているあいだも、ロボットたちは掃除を続けるよ。好きなだけここにいて、Verdance をもっと緑にしよう。"
+msgid "Stay as long as you like. Your robots keep cleaning, and there is always more to clean."
+msgstr "好きなだけここにいていいよ。ロボットたちはそうじを続けるし、そうじする場所はまだまだある。"
 
 #: data/homeward.json:closed.card.hint
 msgid "{interact}  continue"
@@ -16382,6 +16374,45 @@ msgstr "あのガントリーは、お金が尽きたとき採掘船団をスク
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いている。帳簿は閉じたわ、{name}。私たちで収支を合わせた。"
+
+#~ msgid "Lumi. Stop for a second. Look up."
+#~ msgstr "Lumi。ちょっと止まって。上を見て。"
+
+#~ msgid "Your core just hit full. Every bloom on Verdance is shining green, and the Cradle can see all of it."
+#~ msgstr "君のコアがいま満タンになった。Verdance じゅうの花が緑に輝いていて、Cradle号にはその全部が見えている。"
+
+#~ msgid "CRADLE:  GREEN DETECTED.  SEED-KEEPER LM-1 LOCATED.  BEGINNING DESCENT."
+#~ msgstr "CRADLE号：緑を検知。シードキーパー LM-1 の位置を特定。降下を開始する。"
+
+#~ msgid "Three hundred years we waited up there for proof the soil remembered how. You were the proof."
+#~ msgstr "三百年、上で待っていた。大地がやり方を覚えているという証拠を。君がその証拠だった。"
+
+#~ msgid "CRADLE:  WELCOME HOME, SMALL ROBOT.  ...WELCOME HOME, VERDANCE."
+#~ msgstr "CRADLE号：おかえり、小さなロボット。……おかえり、VERDANCE。"
+
+#~ msgid "It called you small. From the Cradle, that's a compliment. I checked."
+#~ msgstr "君を「小さい」って言ってたね。Cradle号が言うなら、それはほめ言葉だよ。確認した。"
+
+#~ msgid "The seed bays are open. From now on every bloom, anywhere on Verdance, fills the next Seed Ark wave."
+#~ msgstr "種子ベイが開いた。これからは Verdance のどこで咲いた花も、次のシードアークの波を満たしていく。"
+
+#~ msgid "Nothing is waiting to end, {name}. Nobody is keeping score. We're home. We just keep planting."
+#~ msgstr "終わりを待っているものは何もないよ、{name}。誰も点数をつけてない。私たちは帰ってきた。あとは植え続けるだけ。"
+
+#~ msgid "The drive is ready, Lumi. But we can't reach Ochre yet. Its sky is still full of dust."
+#~ msgstr "ドライブの準備ができたよ、Lumi。でもまだ Ochre には行けない。空がまだほこりだらけなの。"
+
+#~ msgid "So we stay a while. Every town we clean makes Verdance greener for the Settlers."
+#~ msgstr "だから、もう少しここにいよう。町をきれいにするたびに、Verdance は入植者たちのために緑になっていくよ。"
+
+#~ msgid "To be continued: the trip to Ochre comes in a future update. Keep restoring Verdance!"
+#~ msgstr "つづく：Ochre への旅は今後のアップデートで。Verdance の再生を続けよう！"
+
+#~ msgid "To be continued"
+#~ msgstr "つづく"
+
+#~ msgid "Your robots keep cleaning while you wait. Stay as long as you like and keep making Verdance green."
+#~ msgstr "待っているあいだも、ロボットたちは掃除を続けるよ。好きなだけここにいて、Verdance をもっと緑にしよう。"
 
 #~ msgid "While you were away, your robots earned %s cubes."
 #~ msgstr "るすの間に、ロボットがキューブを%s個かせいだ。"

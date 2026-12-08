@@ -1,27 +1,31 @@
 class_name BloomFinale
 extends Node3D
-## Post-game story beat: "Verdance Bloom". Lumi's Bloom Core is full (story/core_charge.gd) and the
-## planet is green enough: the ark Cradle comes home. A letterboxed cinematic: the ark descends out
-## of the sky over Lumi, opens its seed bays and lowers a beam of light; Lumi waves; glowing seed
-## pods fall and burst into petals; WREN and the Cradle speak; the Seed Ark loop opens. The ark
-## stays parked over the district (CoreCharge re-places it on later loads). Always hands the
+## The ending: the ark Cradle comes home. [end] Where the game ends (Homeward.ends_here: Verdance,
+## with the other planets closed) it plays once the six stations are awake and Lumi stands at the
+## home base (systems/homeward_director.gd "The ending"); in the old campaign it is the "Verdance
+## Bloom" beat. A letterboxed cinematic: the ark descends out of the sky over Lumi and lowers a beam
+## of light; Lumi waves; lights drift down from it; WREN and the Cradle speak. The ark stays parked
+## over the base (flags.cradle_park; CoreCharge re-places it on later loads). Always hands the
 ## camera, HUD and controls back.
 
 ## True while the finale owns the screen (CoreCharge waits for it).
 static var playing: bool = false
+## [end] True from the first frame until the credits after it are over (the end card waits for it).
+static var wrapping_up: bool = false
 
 # l10n:begin
 const LINES: Array[Array] = [
-	["Lumi. Stop for a second. Look up.", 3.5],
-	["Your core just hit full. Every bloom on Verdance is shining green, and the Cradle can see all of it.", 6.0],
-	["CRADLE:  GREEN DETECTED.  SEED-KEEPER LM-1 LOCATED.  BEGINNING DESCENT.", 5.5],
-	["Three hundred years we waited up there for proof the soil remembered how. You were the proof.", 6.0],
-	["CRADLE:  WELCOME HOME, SMALL ROBOT.  ...WELCOME HOME, VERDANCE.", 5.0],
-	["It called you small. From the Cradle, that's a compliment. I checked.", 4.5],
-	["The seed bays are open. From now on every bloom, anywhere on Verdance, fills the next Seed Ark wave.", 6.0],
-	["Nothing is waiting to end, {name}. Nobody is keeping score. We're home. We just keep planting.", 5.5],
+	["Lumi. Look up.", 3.5],
+	["CRADLE:  SIX STATIONS HEARD.  GREEN FOUND ON VERDANCE.  COMING DOWN.", 5.5],
+	["It waited a long time for green to come back. You cleaned the ground, and it did.", 6.0],
+	["CRADLE:  WELCOME HOME, VERDANCE.", 5.0],
+	["The Settlers can come home now.", 4.5],
+	["Thank you, {name}. We are home.", 5.0],
 ]
 # l10n:end
+## Line indices (LINES) of the staging: lights drift down, the beam opens, Lumi waves after it.
+const RAIN_AT: Array[int] = [1, 4]
+const BEAM_AT: int = 3
 ## Where the ark parks, relative to the district spawn.
 const PARK := Vector3(-6.0, 62.0, -70.0)
 
@@ -111,6 +115,7 @@ var _fb := Basis()  # [orbD]
 
 func play() -> void:
 	playing = true
+	wrapping_up = true
 	print("[finale] the Cradle comes home")
 	_letterbox = CanvasLayer.new()
 	_letterbox.layer = 25
@@ -176,9 +181,9 @@ func play() -> void:
 			var l: Array = LINES[line_i]
 			if world.get("wren"):  # [orbD]
 				world.wren.line_started.emit(tr(str(l[0])).format({"name": name_s}), 2)
-			if line_i == 2 or line_i == 6 or line_i == 7:
-				_seed_rain(8 if line_i != 6 else 14)
-			if line_i == 4:
+			if line_i in RAIN_AT:
+				_seed_rain(8 if line_i == RAIN_AT[0] else 14)
+			if line_i == BEAM_AT:
 				_open_beam(c)
 			next_line += float(l[1])
 			line_i += 1
@@ -205,16 +210,20 @@ func play() -> void:
 		if model:
 			model.look_toward(_ark.global_position)
 			# Lumi waves up at the ark when it says welcome home.
-			if line_i >= 5 and not waved:
+			if line_i > BEAM_AT and not waved:
 				waved = true
 				model.set_happy(1.0)
 				model.flash()
 				Audio.play("chirp" if Audio.has_sound("chirp") else "blip", 1.4, -6.0)
-			if waved and line_i <= 6:
+			if waved and line_i <= BEAM_AT + 2:
 				model.holding = fmod(t, 0.8) < 0.4
 		await get_tree().process_frame
 	_restore()
 	GameState.flags["bloom_finale_seen"] = true  # [beat] only once it has played through
+	GameState.flags["cradle_park"] = [c.x, c.y, c.z]  # [end] where the ark stays (CoreCharge parks it there on later loads)
+	var ends: bool = Homeward.ends_here()
+	if ends:  # [end] the ending: the finale milestone and the full core come with it, quietly
+		Bloom.end_bloom()
 	Audio.music_sting("level_up")
 	# [beat] The end credits roll once, after the first finale; then the game simply carries on.
 	if not GameState.flags.get("credits_seen", false):
@@ -224,7 +233,9 @@ func play() -> void:
 		print("[finale] credits rolling")
 		await roll.finished
 		print("[finale] credits done; the game goes on")
-	EventBus.toast.emit(tr("The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the hologram ({open_globe})."), "story")
+	if not ends:  # [end] where the game ends the end card follows (ui/to_be_continued.gd): no toast
+		EventBus.toast.emit(tr("The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the hologram ({open_globe})."), "story")
+	wrapping_up = false
 	await get_tree().create_timer(1.0).timeout
 	queue_free()
 
@@ -257,6 +268,7 @@ func _restore() -> void:
 
 
 func _exit_tree() -> void:
+	wrapping_up = false
 	if playing and not _restored:
 		_restore()
 

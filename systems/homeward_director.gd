@@ -31,7 +31,7 @@ var _bed: Node3D
 var _complex: Node3D
 var _queue: Array[String] = []
 var _busy: bool = false
-var tbc: ToBeContinued  # [v7play] the end-of-this-release card (ui/to_be_continued.gd)
+var tbc: ToBeContinued  # [end] the end card (ui/to_be_continued.gd)
 
 
 static func attach(slice: Node) -> HomewardDirector:
@@ -243,6 +243,10 @@ func _process(delta: float) -> void:
 	# [v6story] The exit beat: the way onward has just opened (whatever the gate is).
 	# [v7arc] Any planet (data/story_arc.json): its fuel and power go into the home meters here.
 	var k: int = Homeward.current_planet()
+	if Homeward.ends_here():  # [end] the game ends here: no exit beat, no way onward
+		_on_restored(got)
+		ending_tick()
+		return
 	# Older saves: already past the first planet's exit. [v7play] A drive built with the six stations
 	# awake is not "past": the beat is still owed (the drive could be bought in the seconds before
 	# this check, e.g. right after a reload), so it is spoken, not marked silently.
@@ -254,24 +258,79 @@ func _process(delta: float) -> void:
 			_queue.append("exit")
 	_on_restored(got)
 	_pump()
-	maybe_show_tbc()
 
 
-## [v7play] The "to be continued" card: the drive that would reach the next planet is built, that
-## planet is closed in this release, the exit beat and WREN's drive lines are said, and nothing else
-## is on screen or being spoken. Once per save; a quit before it shows it on the next load.
-func maybe_show_tbc() -> bool:
-	if tbc == null or tbc.is_open or _busy or not _queue.is_empty():
+# --- [end] The ending ------------------------------------------------------------------------
+# Owner, 8 Dec: the game is this one planet. While the next planet is closed (Homeward.ends_here)
+# the planet's leave gate (Verdance: six stations awake) does not open a way onward. It calls the
+# Cradle home, in three steps, each waiting for a quiet moment (nothing modal, nobody speaking):
+#   1. WREN says closed.home_line once (flags.ending_called) and the objective card shows
+#      closed.home_step with the beam on the home base (story/objectives.gd ending_step).
+#   2. With Lumi at the home base, on foot: the finale (story/bloom_finale.gd). It sets
+#      flags.bloom_finale_seen only when it has played through, so a quit replays it.
+#   3. The end card (ui/to_be_continued.gd), once per save. After it: free play. A save that saw
+#      the finale some older way gets the line and then the card, wherever Lumi is.
+# Every save lands here the same way: the gate open and the card not yet closed means the ending
+# is owed, whatever the save did before (an old drive, the old exit beat, the old card).
+
+## Lumi counts as home within this many metres of the home base's beam spot.
+const HOME_R: float = 14.0
+
+
+## Where the "Go home" beam stands: the home base's signal tower, else its workbench. Null when
+## neither is there yet.
+static func ending_spot(w: Node) -> Variant:
+	if w == null:
+		return null
+	var tower: Node3D = w.get_node_or_null("SignalTower") as Node3D
+	if tower != null:
+		return tower.global_position
+	return w.call("bench_pos") if w.has_method("bench_pos") else null
+
+
+## Lumi stands at the home base (hub 0), on foot, near the beam spot.
+static func at_home(w: Node) -> bool:
+	var os_: OrbitSites = OrbitSites.of(w) if w else null
+	if os_ == null or os_.purpose == null or os_.purpose.site != 0 or (os_.hop and os_.hop.flying):
 		return false
-	var k: int = Homeward.current_planet()
-	if k < 0 or not Homeward.next_closed() or GameState.flags.get(ToBeContinued.seen_flag(), false):
-		return false
-	if Homeward.drive() < int(Homeward.planet_def(k + 1).get("nav", 5)) or not Homeward.beat_done(StoryArc.exit_beat(k)):
-		return false
-	if k == 0 and not Homeward.beat_done("verdance_drive"):
+	var p: Node3D = w.get("patch") as Node3D
+	var spot: Variant = ending_spot(w)
+	return p != null and spot is Vector3 and OrbitUp.ground_dist(p.global_position, spot) <= HOME_R
+
+
+## Nothing is on screen or being said, so a story moment can start.
+func _calm() -> bool:
+	if tbc == null or tbc.is_open or _busy or not _queue.is_empty() or not _quiet() or BloomFinale.wrapping_up:
 		return false
 	var subs: Subtitles = Subtitles.current
-	if not _quiet() or (subs and is_instance_valid(subs) and subs.is_busy()):
+	return not (subs and is_instance_valid(subs) and subs.is_busy())
+
+
+## One step of the ending per call (every CHECK_S). Returns what it did: "" (nothing), "call",
+## "finale" or "card" (the walks and tests read it).
+func ending_tick() -> String:
+	if not Homeward.ending_open() or not _calm():
+		return ""
+	if not GameState.flags.get("ending_called", false):
+		GameState.flags["ending_called"] = true
+		var line: String = str(Homeward.closed_cfg().get("home_line", ""))
+		if line != "":
+			StoryArc.speak(world, [tr(line)] as Array[String])
+		print("[end] the stations call the Cradle home at %.1f min" % (float(GameState.stats.get("time_played", 0.0)) / 60.0))
+		return "call"
+	if GameState.flags.get("bloom_finale_seen", false):  # the finale is behind us (also a quit during the credits)
+		return "card" if maybe_show_tbc() else ""
+	var bl: Bloom = world.get_node_or_null("Bloom") as Bloom
+	if bl == null or not at_home(world):
+		return ""
+	bl.play_finale()
+	return "finale" if BloomFinale.playing else ""
+
+
+## [end] The end card: the ending is on offer, the finale has played and nothing else is on screen
+## or being spoken. Once per save; a quit before it shows it on the next load.
+func maybe_show_tbc() -> bool:
+	if not Homeward.ending_open() or not GameState.flags.get("bloom_finale_seen", false) or not _calm():
 		return false
 	tbc.open_card()
 	return true
@@ -461,27 +520,7 @@ static func on_drive_built(w: Node) -> void:
 		if d and not Homeward.beat_done(StoryArc.exit_beat(0)) and StoryArc.leave_open(0):  # [v7play] the exit beat first, if still owed
 			d._queue.erase("exit")
 			d._exit_beat(0)
-		if Homeward.next_closed():  # [v7play] the next planet isn't in this release: the "to be continued" beat
-			say_closed(w)
-		else:
-			say_exit(w, "drive_built")
-
-
-## [v7play] The end of this release's road (data/homeward.json "closed"): WREN's lines, then the
-## "to be continued" card as a story toast. The player stays on Verdance and keeps restoring it.
-static func say_closed(w: Node) -> int:
-	var c: Dictionary = Homeward.closed_cfg()
-	var wr: Wren = w.get("wren") as Wren if w else null
-	var ls: Array = c.get("drive_lines", [])
-	if wr != null:
-		for l: Variant in ls:
-			wr.speak(TranslationServer.translate(str(l)), wr.stage(), true)
-	if str(c.get("toast", "")) != "":
-		EventBus.toast.emit(TranslationServer.translate(str(c["toast"])), "story")
-	print("[home] next planet closed: to be continued")
-	return ls.size()
-	if Homeward.drive() >= 7 and w.get("wren") != null:
-		w.wren.say("home_rocket", 1.0, true)
+		say_exit(w, "drive_built")
 
 
 # --- The Homeward complex ----------------------------------------------------------------------

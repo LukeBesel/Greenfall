@@ -1,11 +1,11 @@
 class_name ToBeContinued
 extends CanvasLayer
-## [v7play] The end of this release's road on a planet (owner decision, docs/RELEASE_CHECK.md): once
-## the drive is built and the next planet is still closed, after WREN's "to be continued" lines, a
-## short full-screen card: the rocket on its pad under the two suns, the home meters ("Home: fuel
-## 2/10, power 2/10"), "To be continued" and a line that Lumi can stay and keep restoring the planet.
-## Any press closes it. Once per save (flags.tbc_seen_<planet id>). All text is data:
-## data/homeward.json closed.card {title, line, hint}; the meter line is data/story_arc.json's.
+## [end] The end card of the planet the game ends on (owner, 8 Dec: one planet). After the finale
+## (story/bloom_finale.gd: the Cradle comes home) a short full-screen card: the pad under the two
+## suns, a title ("Verdance is home again") and one line that Lumi can stay and keep cleaning.
+## Any press closes it; then free play. Once per save (flags.end_seen_<planet id>; the older
+## "to be continued" card's flag, tbc_seen_<id>, is not read: such a save gets the ending once).
+## All text is data: data/homeward.json closed.card {title, line, hint}.
 ## Shown by HomewardDirector (systems/homeward_director.gd, maybe_show_tbc); dev: --open=tbc.
 
 signal closed
@@ -14,7 +14,6 @@ signal opened  # [v9c]
 var is_open: bool = false
 var _root: Control
 var _title: Label
-var _meter: Label
 var _line: Label
 var _hint: PromptLabel
 var _t: float = 0.0
@@ -46,10 +45,6 @@ func _ready() -> void:
 	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(_title)
-	_meter = UITheme.label("", 20, Color(0.8, 0.95, 1.0))
-	_meter.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_meter.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	vb.add_child(_meter)
 	var spacer := Control.new()
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -68,15 +63,14 @@ func _ready() -> void:
 static func texts() -> Dictionary:
 	var c: Dictionary = Homeward.closed_cfg().get("card", {})
 	return {
-		"title": TranslationServer.translate(str(c.get("title", "To be continued"))),
-		"meter": StoryArc.format_meter(StoryArc.meter()),
+		"title": TranslationServer.translate(str(c.get("title", ""))),
 		"line": TranslationServer.translate(str(c.get("line", ""))),
 		"hint": str(c.get("hint", "{interact}  continue")),
 	}
 
 
 static func seen_flag() -> String:
-	return "tbc_seen_%s" % str(Homeward.planet_def(Homeward.current_planet()).get("id", ""))
+	return "end_seen_%s" % str(Homeward.planet_def(Homeward.current_planet()).get("id", ""))
 
 
 func open_card() -> void:
@@ -84,7 +78,6 @@ func open_card() -> void:
 		return
 	var t: Dictionary = texts()
 	_title.text = str(t["title"]).to_upper()
-	_meter.text = str(t["meter"])
 	_line.text = str(t["line"])
 	_hint.set_template(TranslationServer.translate(str(t["hint"])))
 	is_open = true
@@ -98,7 +91,7 @@ func open_card() -> void:
 	EventBus.ui_modal_changed.emit(true)
 	Audio.music_sting("first_sprout")
 	opened.emit()
-	print("[home] to be continued card")
+	print("[home] end card")
 
 
 func close_card() -> void:
