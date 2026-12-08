@@ -105,6 +105,7 @@ static func snapshot(id: String) -> void:
 	var path: String = AssetLib.MODEL_DIR % [id, id]
 	while BuildBudget.active() and _paths.has(path) and ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 		await BuildBudget.pause("preload " + id)
+	await BuildBudget.fetch_deps(path)  # [perf] headless (no loader threads): its textures over a few frames first
 	AssetLib.snapshot_model(id)
 	await BuildBudget.check("preload snapshot")
 

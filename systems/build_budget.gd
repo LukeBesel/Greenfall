@@ -61,6 +61,7 @@ static func begin(p_tree: SceneTree) -> BuildBudget:
 
 static func end() -> void:
 	current = null
+	_deps_held.clear()  # [perf] fetch_deps' textures: the build that wanted them is done
 
 
 static func active() -> bool:
@@ -286,6 +287,7 @@ static func run_mesh_items(items: Array, fn: Callable, label: String) -> void:
 ## cached already, it returns null at once and the caller's own load() does the work.
 static func fetch(path: String) -> Resource:
 	if current == null or ResourceLoader.has_cached(path) or not ResourceLoader.exists(path) or not threads_ok():  # [v12load]
+		await fetch_deps(path)  # [perf] headless: its textures a few per frame, then the caller's load() is quick
 		return null
 	if ResourceLoader.load_threaded_request(path) != OK:
 		return null
@@ -294,6 +296,31 @@ static func fetch(path: String) -> Resource:
 		await pause("load " + path.get_file())
 	_fetching.erase(path)
 	return ResourceLoader.load_threaded_get(path)
+
+
+## [perf] Headless (no loader threads: threads_ok() is false) a model file's load() was one long
+## frame, and about 90% of it is the file's textures (12-15 of them at ~18 ms each: a town kit was a
+## 270-300 ms frame, the big ship 150-250 ms). Here, on the main thread as before, those textures
+## load one at a time with a yield whenever the frame's slice is used up, and are held until the
+## budget ends, so the caller's own load() of the file finds them cached and only reads the scene
+## (3-30 ms). The same resources, loaded on the same thread, only spread over frames. A no-op
+## without a budget, for a file already loaded, and where loader threads do the work (fetch()).
+static func fetch_deps(path: String) -> void:
+	if current == null or threads_ok() or ResourceLoader.has_cached(path) or not ResourceLoader.exists(path):
+		return
+	for dep: String in ResourceLoader.get_dependencies(path):
+		var dp: String = dep.get_slice("::", 2) if dep.contains("::") else dep  # "uid::type::path" or a bare path
+		if dp.is_empty() or ResourceLoader.has_cached(dp) or not ResourceLoader.exists(dp, "Texture2D"):
+			continue
+		var r: Resource = load(dp)
+		if r:
+			_deps_held.append(r)
+		if current == null:
+			return
+		await check("load " + path.get_file())
+
+
+static var _deps_held: Array[Resource] = []
 
 
 ## [v6qa] Threaded loads whose fetch() has not collected them yet. Quitting while a hub town built
