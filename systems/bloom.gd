@@ -93,11 +93,12 @@ static func progress(ms: Dictionary, m: Dictionary) -> float:
 
 
 ## Marks every newly met milestone done and pays it. Returns the new ids (in data order).
-static func check(m: Dictionary) -> Array[String]:
+## held_finale: [qa] a milestone that plays the finale waits (Homeward.finale_closed).
+static func check(m: Dictionary, held_finale: bool = false) -> Array[String]:
 	var out: Array[String] = []
 	for ms: Dictionary in milestones():
 		var id: String = str(ms["id"])
-		if is_done(id) or not milestone_met(ms, m):
+		if is_done(id) or not milestone_met(ms, m) or (held_finale and bool(ms.get("finale", false))):
 			continue
 		done_list().append(id)
 		GameState.flags["bloom_" + id] = true
@@ -246,7 +247,7 @@ func _process(delta: float) -> void:
 	_t = 0.0
 	if _finale_pending:
 		play_finale()
-	var got: Array[String] = check(measure_now())
+	var got: Array[String] = check(measure_now(), Homeward.finale_closed())
 	for id: String in got:
 		_celebrate(id)
 	var waves: int = ark_step()
