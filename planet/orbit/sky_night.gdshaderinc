@@ -69,9 +69,12 @@ float galaxy_band(vec3 sd, out float lane_out) {
 
 // How deep into the night it is, 0 (day) .. 1 (full night): the suns' depth under the horizon (the
 // bright stars come out in the blue hour, the faint ones and the galaxy only once it is dark).
+// [sky] day_stars (data/globe_skies, Rime): a thin far atmosphere where the stars stay out by day.
+uniform float day_stars = 0.0;
+
 float night_depth() {
 	float se = max(dot(sun1_dir, up_dir), dot(sun2_dir, up_dir));
-	return smoothstep(0.03, -0.2, se) * (1.0 - smoothstep(0.0, 0.6, day));
+	return max((1.0 - smoothstep(-0.2, 0.03, se)) * (1.0 - smoothstep(0.0, 0.6, day)), day_stars);
 }
 
 vec3 night_stars(vec3 col, vec3 d, float e, float clear_sky, bool cube) {

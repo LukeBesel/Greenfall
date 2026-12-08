@@ -24,6 +24,8 @@ class Body extends Node3D:
 
 func _ready() -> void:
 	radius = GlobeSize.radius_m(DevHooks.get_s("preview-planet", "verdance"))
+	if DevHooks.has("preview-planet"):  # [sky] the planet's own sky (data/globe_skies), suns and moons
+		PlanetCfg.current = DevHooks.get_s("preview-planet", "verdance")
 	var env := Environment.new()
 	env.background_mode = Environment.BG_SKY
 	var sk := Sky.new()
@@ -165,8 +167,10 @@ func _build_ground() -> void:
 	var mi := MeshInstance3D.new()
 	mi.mesh = st.commit()
 	var m := StandardMaterial3D.new()
-	m.albedo_texture = AssetLib.tex("dry_ground_rocks", "diff")
-	m.albedo_color = Color(0.85, 0.8, 0.72)
+	# [sky] data/globe_skies/<planet>.json "preview_ground": [texture, [r, g, b]] (sand, ice, rust, shore)
+	var pg: Array = SkyDirector.load_planet_sky(SkyDirector.current_planet_id()).get("preview_ground", [])
+	m.albedo_texture = AssetLib.tex(str(pg[0]) if pg.size() > 0 else "dry_ground_rocks", "diff")
+	m.albedo_color = SkyDirector._col(pg[1], Color(0.85, 0.8, 0.72)) if pg.size() > 1 else Color(0.85, 0.8, 0.72)
 	m.roughness = 0.95
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	mi.material_override = m

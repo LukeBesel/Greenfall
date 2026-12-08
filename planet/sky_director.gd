@@ -264,6 +264,7 @@ static func _col(a: Variant, fallback: Color) -> Color:
 ##   its cover changes every few minutes; storm and Long Nights work as in the flat sky.
 ## Writing time_of_day (photo mode, --time) moves the planet so that the player's spot gets it.
 
+const MOON_KEY := Color(0.62, 0.71, 0.85)
 const SPHERE_DECL: float = 0.25   # the suns' declination (rad)
 const SPHERE_DAY_S: float = 2160.0  # one turn of the planet at speed 1: 36 min (data/solar_system.json globe_day)
 
@@ -295,6 +296,12 @@ var _clean_t: float = 0.0
 ## blue, whiter clouds, crisper suns, more stars and the galaxy at night, clearer far land.
 var clarity: float = 0.0
 var _clarity_seen: bool = false
+## [sky] The planet's own sky (data/globe_skies/<planet id>.json): shader colours and features,
+## light tints and weather. Verdance is the default (an empty file); other planets override keys.
+var planet_sky: Dictionary = {}
+## [sky] A weather dust storm (planet weather storm_chance), added to `storm` (frontier / film).
+var weather_storm: float = 0.0
+var _storm_target: float = 0.0
 
 
 ## Sphere mode setup. Set player_fn / eye_fn (and optionally space_fn, clean_fn) first. The clock
@@ -308,13 +315,14 @@ func setup_sphere(p_env: Environment, p_sun: DirectionalLight3D, p_sky: ShaderMa
 	sky_shader.set_shader_parameter("planet_r", radius_m)
 	moon = DirectionalLight3D.new()
 	moon.name = "Moon"
-	moon.light_color = Color(0.62, 0.71, 0.85)  # [light] the art direction's moon key (#9fb4d8)
+	moon.light_color = MOON_KEY  # [light] the art direction's moon key (#9fb4d8)
 	moon.light_energy = 0.0
 	moon.shadow_enabled = true
 	moon.directional_shadow_max_distance = 50.0
 	moon.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
 	add_child(moon)
 	_suns = BinarySun.suns_for(current_planet_id())
+	_load_planet_sky(current_planet_id())
 	# The same BinarySun as the flat sky (planet id, the companion's unshadowed warm fill), so
 	# everything that reads sky_director.binary works on the globe. Its disc quad stays hidden:
 	# the world-space sky shader draws the disc where the companion really is on the curve, and
@@ -399,15 +407,32 @@ func _process_sphere(delta: float) -> void:
 		_weather_t -= delta
 		if _weather_t <= 0.0:  # a new spell of weather every few minutes
 			_weather_t = randf_range(150.0, 360.0)
-			_cloud_target = clampf(randf_range(0.1, 0.75) + (haze - 0.5) * 0.1, 0.05, 0.85)
+			var wx: Dictionary = planet_sky.get("weather", {})
+			var c_lo: float = float(wx.get("cloud_min", 0.1))
+			var c_hi: float = float(wx.get("cloud_max", 0.75))
+			# [sky] A healed planet's weather: its own cleaner spread (fewer storms, kinder skies).
+			c_lo = lerpf(c_lo, float(wx.get("cloud_min_clean", c_lo)), clarity)
+			c_hi = lerpf(c_hi, float(wx.get("cloud_max_clean", c_hi)), clarity)
+			_cloud_target = clampf(randf_range(c_lo, c_hi) + (haze - 0.5) * 0.1, 0.05, 0.9)
+			# [sky] Dust storms (Ochre): a spell may blow in while the land is dirty; never on a clean planet.
+			var sc: float = float(wx.get("storm_chance", 0.0)) * (1.0 - clarity)
+			_storm_target = float(wx.get("storm_amount", 0.6)) if randf() < sc else 0.0
 		clouds = move_toward(clouds, _cloud_target, delta * 0.004)
 		GameState.flags["orbit_clouds"] = clouds
+		weather_storm = move_toward(weather_storm, _storm_target, delta * 0.006)
 	_apply_sphere()
 
 
 func _apply_sphere() -> void:
 	if env == null or sky_shader == null:
 		return
+	var storm_keep: float = storm
+	storm = maxf(storm, weather_storm)
+	_apply_sphere_inner()
+	storm = storm_keep
+
+
+func _apply_sphere_inner() -> void:
 	var p: Vector3 = _player_pos()
 	var u: Vector3 = p.normalized()
 	time_of_day = local_time_at(spin, p)
@@ -557,7 +582,67 @@ func _apply_sphere() -> void:
 		companion.light_energy *= 1.0 - 0.35 * rain
 		env.fog_density *= 1.0 + 1.6 * rain
 		env.fog_light_color = env.fog_light_color.lerp(Color(0.62, 0.66, 0.72) * lerpf(0.3, 1.0, day), 0.5 * rain)
+	_apply_planet_light(day, night, clarity)
 	sky_shader.set_shader_parameter("fog_col", env.fog_light_color)  # [v5look]
+
+
+## [sky] Loads data/globe_skies/<id>.json: "shader" sets the sky shader's uniforms (colours as
+## [r, g, b]; a key ending in "_clean" is the value on a healed planet, blended by clarity in
+## _apply_planet_light), "light" tints the director's lights and fog, "weather" the spells.
+func _load_planet_sky(id: String) -> void:
+	planet_sky = load_planet_sky(id)
+	for k: String in planet_sky.get("shader", {}):
+		if not k.ends_with("_clean"):
+			sky_shader.set_shader_parameter(k, _uniform_value(planet_sky["shader"][k]))
+
+
+static func load_planet_sky(id: String) -> Dictionary:
+	var path: String = "res://data/globe_skies/%s.json" % id
+	if not FileAccess.file_exists(path):
+		return {}
+	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	return d if d is Dictionary else {}
+
+
+static func _uniform_value(v: Variant) -> Variant:
+	if v is Array and (v as Array).size() == 3:
+		return Vector3(float(v[0]), float(v[1]), float(v[2]))
+	return v
+
+
+## [sky] Per-planet light: "_clean" shader keys ease toward their healed value with clarity;
+## "light" multiplies the key, fill and fog colours (day and night) and scales fog and exposure.
+func _apply_planet_light(day: float, night: float, k: float) -> void:
+	if planet_sky.is_empty():
+		return
+	var sh: Dictionary = planet_sky.get("shader", {})
+	for key: String in sh:
+		if key.ends_with("_clean"):
+			var base: String = key.trim_suffix("_clean")
+			var a: Variant = _uniform_value(sh.get(base, sh[key]))
+			var b: Variant = _uniform_value(sh[key])
+			if a is Vector3:
+				sky_shader.set_shader_parameter(base, (a as Vector3).lerp(b, k))
+			else:
+				sky_shader.set_shader_parameter(base, lerpf(float(a), float(b), k))
+	var lt: Dictionary = planet_sky.get("light", {})
+	if lt.is_empty():
+		return
+	var sun_t: Color = _col(lt.get("sun", []), Color.WHITE).lerp(_col(lt.get("sun_clean", lt.get("sun", [])), Color.WHITE), k)
+	sun.light_color *= sun_t
+	sun.light_energy *= float(lt.get("sun_energy", 1.0))
+	companion.light_energy *= float(lt.get("companion_energy", 1.0))
+	var amb_d: Color = _col(lt.get("ambient_day", []), Color.WHITE).lerp(_col(lt.get("ambient_day_clean", lt.get("ambient_day", [])), Color.WHITE), k)
+	var amb_n: Color = _col(lt.get("ambient_night", []), Color.WHITE)
+	env.ambient_light_color *= amb_n.lerp(amb_d, day)
+	var fog_d: Color = _col(lt.get("fog_day", []), Color.WHITE).lerp(_col(lt.get("fog_day_clean", lt.get("fog_day", [])), Color.WHITE), k)
+	var fog_n: Color = _col(lt.get("fog_night", []), Color.WHITE)
+	env.fog_light_color *= fog_n.lerp(fog_d, day)
+	env.fog_density *= lerpf(float(lt.get("fog_mult", 1.0)), float(lt.get("fog_mult_clean", lt.get("fog_mult", 1.0))), k)
+	env.tonemap_exposure *= lerpf(float(lt.get("exposure_night", 1.0)), float(lt.get("exposure_day", 1.0)), day)
+	moon.light_energy *= float(lt.get("moon_energy", 1.0))
+	moon.light_color = MOON_KEY * _col(lt.get("moon", []), Color.WHITE)  # (set once in setup: never *=)
+	env.adjustment_saturation *= float(lt.get("saturation", 1.0))
 
 
 ## [sky] The planet's cleaned share (0..1) as sky clarity: quick at first, so the first hexes are

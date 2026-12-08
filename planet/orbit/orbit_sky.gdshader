@@ -81,6 +81,7 @@ vec3 star_dir(vec3 d) {
 
 #include "res://planet/orbit/sky_night.gdshaderinc"
 #include "res://planet/orbit/sky_clouds.gdshaderinc"
+#include "res://planet/orbit/sky_planets.gdshaderinc"
 
 // [sky] The sky of a low sun, for a sun elevation s (sine) from about 0.3 down to -0.25 (the end
 // of twilight). Toward the sun the warm colours climb high: a red-orange rim, gold, peach, a
@@ -210,7 +211,11 @@ void sky() {
 	// The moon: a pale disc with soft maria, bright at night, a ghost by day.
 	float md = smoothstep(0.99972, 0.99978, cm);
 	col = moon_disc(col, d, cm, md, vism, clear_sky);  // [sky] planet/orbit/sky_night.gdshaderinc
-	col = night_stars(col, d, e, clear_sky, AT_CUBEMAP_PASS);
+	// [sky] Each planet's own sky features (planet/orbit/sky_planets.gdshaderinc): a gas giant, aurora,
+	// an ice halo, the glow of a smog city. `occl` hides the stars behind a giant.
+	float occl = 0.0;
+	col = planet_extras(col, d, e, c1, s1e, occl, AT_CUBEMAP_PASS);
+	col = night_stars(col, d, e, clear_sky * (1.0 - occl), AT_CUBEMAP_PASS);
 	col = cloud_deck(col, d, e, c1, cm, vism, vis1, low1, lift);
 	// Below the horizon: the planet curves away; show haze, never black.
 	vec3 below = mix(horizon_night * 1.2 * lift, mix(horizon_clear * 0.75, haze_day, haze), day);
