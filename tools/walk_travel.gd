@@ -9,11 +9,11 @@ extends RefCounted
 ##     junk back on a cleaned hex keeps the count; E at the landmark without the price is refused
 ##     with a line, with it wakes the station (reward, next step, nothing left on the landmark);
 ##     with no cubes at all the rocket still flies home.
-##   station 6 (rocket_tier_3, hub_fly_6, hub_wake_6, the ending): the far station is locked in
+##   station 6 (rocket_tier_3, hub_fly_6, hub_wake_6, home_drive_5): the far station is locked in
 ##     the rocket's list (Fly off, a reason) until Mk III; E at the bench opens on the rocket's row
-##     and a click upgrades it; the flight, the wake as above; with six bases awake nothing points
-##     off Verdance (no drive step, no Other planets, no system map) and the ending plays once: the
-##     ending film (story/verdance_ending.gd) when it is in the game, else the end card; play goes on.
+##     and a click upgrades it; the flight, the wake as above; with six stations awake the rocket's
+##     list offers Other planets; the system map comes up on Ochre with Build the drive; the drive is
+##     built by a click; the "to be continued" card comes, any key closes it and the game goes on.
 ## How the start states are made (dev, a state a player is really in; checked against an autoplay
 ## run's steps): the card set to the step, the price the step asks for given (as the autoplay bot had
 ## it at that step), stations 2-5 woken free for the late part, and the hexes past the first real
@@ -776,7 +776,7 @@ static func _resume(so: SliceOrbit) -> void:
 	await _finish_station(so, site, false)
 
 
-## A save made after the ending, loaded again (Continue): where Lumi stands, the card
+## A save made after the "to be continued" card, loaded again (Continue): where Lumi stands, the card
 ## does not come back, the goals go on, the rocket is at hand.
 static func _after_end(so: SliceOrbit) -> void:
 	var w: Node = so.w
@@ -786,9 +786,8 @@ static func _after_end(so: SliceOrbit) -> void:
 	var p: Patch = w.get("patch") as Patch
 	await _wait(tree, 20.0)
 	var hd: HomewardDirector = HomewardDirector.of(w)
-	_check(hd != null and hd.tbc != null and not hd.tbc.is_open and not tree.paused and not HomewardDirector.ending_playing(), "the ending does not come back")
-	_check(HomewardDirector.ending_seen() and HubPlan.restored_main(os_.sm.planet_id) == 6, "the ending seen and the six bases are kept")
-	_check(_find_button(os_.picker, "Other planets") == null and not Homeward.system_open(), "the way off Verdance stays shut")
+	_check(hd != null and hd.tbc != null and not hd.tbc.is_open and not tree.paused, "the end card does not come back")
+	_check(Homeward.drive() >= 5 and HubPlan.restored_main(os_.sm.planet_id) == 6, "the drive and the six stations are kept")
 	var gid: String = str(ob.current().get("id", ""))
 	_check(gid != "" and gid != "home_drive_5", "the card goes on ('%s')" % gid)
 	var at: int = os_.sm.nearest
@@ -880,56 +879,60 @@ static func _late(so: SliceOrbit) -> void:
 	await _outpost_repair(so, site)  # not in its chain: the one more station whose outpost is repaired by E
 	await _finish_station(so, site, true)
 	_check(HubPlan.restored_main(hp.planet) == HubPlan.main_total(hp.planet), "six of six stations awake")
-	# One planet in this release: the sixth base is the end of the road. Nothing points off Verdance
-	# (no drive step, no Other planets in the rocket's list, no system map on the map screen), and
-	# the ending plays once things are calm: the ending film when it is in the game, else the end card.
-	var hd: HomewardDirector = HomewardDirector.of(w)
-	_check(Homeward.one_planet() and not Homeward.system_open(), "one planet: the way off Verdance stays shut with six bases awake")
-	_check(HomewardDirector.ending_due(), "the ending is owed once the sixth base is awake")
+	# The drive: from the rocket's list, Other planets, the map comes up on the planet that needs it.
+	for k: int in 40:
+		if str(ob.current().get("id", "")) == "home_drive_5":
+			break
+		await _wait(tree, 0.5)
+	_check(str(ob.current().get("id", "")) == "home_drive_5", "the card: '%s'" % ob.texts(ob.current())[0])
+	_check(Homeward.system_open(), "six stations open the way off Verdance")
+	var dc: Dictionary = Homeward.next_drive().get("cost", {})
+	_set_money(float(dc.get("cubes", 0)) + 1000.0, float(dc.get("parts", 0)) + 10.0)
+	await _wait(tree, 1.6)
+	tgt = ob.step_target(ob.current())
+	_check(tgt.get("pos", null) is Vector3 and (tgt["pos"] as Vector3).distance_to(os_.rocket_spot.global_position) < 1.0, "the drive step: the beam stands on the rocket")
 	await _stand_at_rocket(so)
 	await _tap(tree, "interact")
 	await _frames(tree, 4)
-	_check(os_.picker.is_open and _find_button(os_.picker, "Other planets") == null, "the rocket's list has no Other planets")
+	var ob_btn: Button = _find_button(os_.picker, "Other planets")
+	_check(ob_btn != null, "the rocket's list offers Other planets")
+	if ob_btn == null:
+		return
+	await _click(tree, ob_btn)
+	await _wait(tree, 1.5)
+	var sm_: SystemMap = SystemMap.shared(w)
+	var hd: HomewardDirector = HomewardDirector.of(w)
+	if hd and hd.map:
+		sm_ = hd.map
+	_check(sm_.is_open and (sm_.selected == 1 or Homeward.discovered(1) == false), "the system map opens (on %s; Ochre charted %s)" % [Homeward.planet_name(sm_.selected), Homeward.discovered(1)])
+	await _shot(tree, "4_system_map")
+	var db: Button = _find_button(sm_, "Build the drive")
+	_check(db != null and not db.disabled, "Build the drive shows, ready")
+	if db:
+		await _click(tree, db)
+		await _wait(tree, 0.6)
+	_check(Homeward.drive() >= 5, "a click builds the drive (Mk %d)" % Homeward.drive())
 	await _tap(tree, "ui_cancel")
-	await _frames(tree, 4)
-	_check(not os_.picker.is_open, "Esc closes the rocket's list")
+	await _wait(tree, 1.0)
+	_check(not sm_.is_open, "Esc closes the map")
+	print("%s   input %s, modal %s, paused %s" % [TAG, (p.input as PlayerInput).enabled, so.any_modal_open(), tree.paused])
+	# The end card, once WREN is done; any key closes it; the game goes on.
 	var tbc: ToBeContinued = hd.tbc if hd else null
-	var film: bool = HomewardDirector.ending_film() != null
 	Engine.time_scale = 4.0
 	for k: int in 240:
-		if (tbc and tbc.is_open) or HomewardDirector.ending_playing() or HomewardDirector.ending_seen():
+		if tbc and tbc.is_open:
 			break
 		await tree.create_timer(0.5).timeout
 	Engine.time_scale = 1.0
-	_check(str(ob.current().get("id", "")) != "home_drive_5" and not hp.card_text.to_lower().contains("drive"),
-		"no card asks for a drive (goal '%s', base card '%s')" % [str(ob.current().get("id", "")), hp.card_text])
-	if film:
-		_check(HomewardDirector.ending_playing() or HomewardDirector.ending_seen(), "the ending film starts")
-		await _shot(tree, "5_ending")
-		for k: int in 1200:
-			if not HomewardDirector.ending_playing():
-				break
-			await tree.create_timer(0.5).timeout
-		_check(not HomewardDirector.ending_playing() and HomewardDirector.ending_seen() and not tree.paused, "the ending film ends, the game runs on")
-	else:
-		_check(tbc != null and tbc.is_open and HomewardDirector.ending_seen(), "the end card comes")
-		var said: String = "%s / %s / %s" % [tbc._title.text, tbc._meter.text if tbc._meter.visible else "", tbc._line.text] if tbc else ""
-		print("%s   the end card: %s" % [TAG, said])
-		_check(tbc != null and tbc._title.text != "" and tbc._line.text != "" and not tbc._meter.visible, "the end card has a title and a line, and no fuel and power meter")
-		for word: String in ["ochre", "continued", "update", "drive", "planets"]:
-			_check(not said.to_lower().contains(word), "the end card does not say '%s'" % word)
-		await _shot(tree, "5_ending")
-		print("%s   input %s, modal %s, paused %s" % [TAG, (p.input as PlayerInput).enabled, so.any_modal_open(), tree.paused])
-		await _wait(tree, 1.6)
-		await _tap(tree, "interact")
-		await _frames(tree, 4)
-		_check(tbc != null and not tbc.is_open and not tree.paused, "E closes the card, the game runs on")
-		_check(not os_.picker.is_open, "the key that closed the card did not also open the rocket's list")
+	_check(tbc != null and tbc.is_open, "the 'to be continued' card comes")
+	await _shot(tree, "5_tbc")
 	print("%s   input %s, modal %s, paused %s" % [TAG, (p.input as PlayerInput).enabled, so.any_modal_open(), tree.paused])
-	Engine.time_scale = 4.0
-	await _wait(tree, 20.0)
-	Engine.time_scale = 1.0
-	_check(not HomewardDirector.ending_due() and not HomewardDirector.ending_playing() and (tbc == null or not tbc.is_open), "the ending plays once")
+	await _wait(tree, 1.6)
+	await _tap(tree, "interact")
+	await _frames(tree, 4)
+	_check(tbc != null and not tbc.is_open and not tree.paused, "E closes the card, the game runs on")
+	_check(not os_.picker.is_open, "the key that closed the card did not also open the rocket's list")
+	print("%s   input %s, modal %s, paused %s" % [TAG, (p.input as PlayerInput).enabled, so.any_modal_open(), tree.paused])
 	await _wait(tree, 5.0)
 	var nxt: String = ob.texts(ob.current())[0] if not ob.current().is_empty() else ""
 	_check(nxt != "" and (p.input as PlayerInput).enabled, "a next goal on the card ('%s'), Lumi can move" % nxt)

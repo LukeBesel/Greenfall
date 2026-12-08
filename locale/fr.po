@@ -405,7 +405,7 @@ msgstr "Palier max"
 msgid "Needs the Rocket Cargo research"
 msgstr "Nécessite la recherche Fret de fusée"
 
-#: automation/rocket_tiers.gd:62 systems/homeward.gd:610
+#: automation/rocket_tiers.gd:62 systems/homeward.gd:596
 msgid "Not enough cubes or parts"
 msgstr "Pas assez de cubes ou de pièces"
 
@@ -828,11 +828,11 @@ msgstr "%s   BASES %d/%d"
 msgid "Restored. Next: take the rocket to %s."
 msgstr "Restauré. Ensuite : prends la fusée pour %s."
 
-#: planet/sites/hub_purpose.gd:548
+#: planet/sites/hub_purpose.gd:545
 msgid "All %d bases stand. Build the drive at the rocket."
 msgstr "Les %d bases sont debout. Construis le propulseur à la fusée."
 
-#: planet/sites/hub_purpose.gd:781
+#: planet/sites/hub_purpose.gd:778
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
@@ -2137,7 +2137,7 @@ msgstr "Ton coffre est plein. Suis le rayon jusqu'à la benne de cette base."
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "Ton coffre est plein. Rentre à la maison : la poubelle est sous la grande fumée."
 
-#: story/objectives.gd:1345 tools/walk_travel.gd:364
+#: story/objectives.gd:1345 tools/walk_travel.gd:367
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "Porte ta balle à la balance près de la benne de cette base."
 
@@ -2660,95 +2660,95 @@ msgstr "C'était donc ça, le signal : une cachette avec une pièce rare. %s"
 msgid "The signal faded. The part is still down there; the detector will find it."
 msgstr "Le signal s'est éteint. La pièce est toujours là-dessous ; le détecteur la trouvera."
 
-#: systems/homeward.gd:201
+#: systems/homeward.gd:187
 msgid "Wake %d old stations on %s to level %d (%d so far)"
 msgstr "Réveille %d anciennes stations sur %s au niveau %d (%d pour l'instant)"
 
-#: systems/homeward.gd:203
+#: systems/homeward.gd:189
 msgid "Restore %s to %d%% (%d%%) or get a base to level %d"
 msgstr "Restaure %s à %d%% (%d%%) ou monte une base au niveau %d"
 
-#: systems/homeward.gd:204
+#: systems/homeward.gd:190
 msgid "Restore %s to %d%% (%d%%)"
 msgstr "Restaure %s à %d%% (%d%%)"
 
-#: systems/homeward.gd:211
+#: systems/homeward.gd:197
 msgid "Restore another planet to %d%% (best %d%%)"
 msgstr "Restaure une autre planète à %d%% (record %d%%)"
 
-#: systems/homeward.gd:300
+#: systems/homeward.gd:286
 msgid "Needs %s: found on %s"
 msgstr "Nécessite %s : se trouve sur %s"
 
-#: systems/homeward.gd:445
+#: systems/homeward.gd:431
 msgid "New tech: %s. %s"
 msgstr "Nouvelle techno : %s. %s"
 
-#: systems/homeward.gd:498
+#: systems/homeward.gd:484
 msgid "Needs the %s drive"
 msgstr "Nécessite la propulsion %s"
 
-#: systems/homeward.gd:500
+#: systems/homeward.gd:486
 msgid "No chart yet: restore %s to %d%%"
 msgstr "Pas encore de carte : restaure %s à %d%%"
 
-#: systems/homeward.gd:594
+#: systems/homeward.gd:580
 msgid "The Homeward rocket is built"
 msgstr "La fusée du Retour est construite"
 
-#: systems/homeward.gd:597 systems/museum.gd:117
+#: systems/homeward.gd:583 systems/museum.gd:117
 msgid "The Cradle has to answer first (Cradle Returns)"
 msgstr "Le Cradle doit d'abord répondre (Retour du Cradle)"
 
-#: systems/homeward.gd:602
+#: systems/homeward.gd:588
 msgid "Needs full fuel and power. %s"
 msgstr "Il faut le plein de carburant et d'énergie. %s"
 
-#: systems/homeward.gd:604
+#: systems/homeward.gd:590
 msgid "Needs %d planet relics (%d)"
 msgstr "Nécessite %d reliques planétaires (%d)"
 
-#: systems/homeward.gd:606
+#: systems/homeward.gd:592
 msgid "Restore every planet first (%d%%)"
 msgstr "Restaure d'abord chaque planète (%d%%)"
 
-#: systems/homeward.gd:608
+#: systems/homeward.gd:594
 msgid "Build it at Verdance's Cradle Returns"
 msgstr "Construis-la au Retour du Cradle, sur Verdance"
 
-#: systems/homeward.gd:624
+#: systems/homeward.gd:610
 msgid "Rocket drive built: %s."
 msgstr "Propulsion construite : %s."
 
-#: systems/homeward_director.gd:415
+#: systems/homeward_director.gd:337
 msgid "Intercepted: %s"
 msgstr "Intercepté : %s"
 
-#: systems/homeward_director.gd:430
+#: systems/homeward_director.gd:352
 msgid "%s: %s"
 msgstr "%s : %s"
 
-#: systems/homeward_director.gd:440
+#: systems/homeward_director.gd:362
 msgid "%s is restored. System: %d%%."
 msgstr "%s est restaurée. Système : %d%%."
 
-#: systems/homeward_director.gd:443
+#: systems/homeward_director.gd:365
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "Relique : %s. Choix d'héritage +1 (Pont de l'Arche)."
 
-#: systems/homeward_director.gd:451
+#: systems/homeward_director.gd:373
 msgid "Every planet in the system is alive. The Settlers will wake to five green worlds."
 msgstr "Chaque planète du système est vivante. Les Colons se réveilleront face à cinq mondes verts."
 
-#: systems/homeward_director.gd:647
+#: systems/homeward_director.gd:569
 msgid "E   launch home"
 msgstr "E   décoller vers la maison"
 
-#: systems/homeward_director.gd:647
+#: systems/homeward_director.gd:569
 msgid "E   plant the last seed"
 msgstr "E   planter la dernière graine"
 
-#: systems/homeward_director.gd:658
+#: systems/homeward_director.gd:580
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "La dernière graine est en terre. Tout est prêt. Appuie encore sur {interact} ici pour décoller vers la maison."
 
@@ -11443,13 +11443,25 @@ msgstr "Anvil"
 msgid "Coming in a future update"
 msgstr "Arrive dans une prochaine mise à jour"
 
+#: data/homeward.json:closed.drive_lines
+msgid "The drive is ready, Lumi. But we can't reach Ochre yet. Its sky is still full of dust."
+msgstr "Le moteur est prêt, Lumi. Mais on ne peut pas encore atteindre Ochre. Son ciel est encore plein de poussière."
+
+#: data/homeward.json:closed.drive_lines
+msgid "So we stay a while. Every town we clean makes Verdance greener for the Settlers."
+msgstr "Alors on reste un moment. Chaque ville qu'on nettoie rend Verdance plus verte pour les Colons."
+
+#: data/homeward.json:closed.toast
+msgid "To be continued: the trip to Ochre comes in a future update. Keep restoring Verdance!"
+msgstr "À suivre : le voyage vers Ochre arrive dans une prochaine mise à jour. Continue de restaurer Verdance !"
+
 #: data/homeward.json:closed.card.title
-msgid "Verdance is awake"
-msgstr "Verdance est réveillée"
+msgid "To be continued"
+msgstr "À suivre"
 
 #: data/homeward.json:closed.card.line
-msgid "All six bases stand, and the planet is turning green again. Stay as long as you like and keep cleaning."
-msgstr "Les six bases sont debout et la planète redevient verte. Reste aussi longtemps que tu veux et continue de nettoyer."
+msgid "Your robots keep cleaning while you wait. Stay as long as you like and keep making Verdance green."
+msgstr "Tes robots continuent de nettoyer pendant que tu attends. Reste autant que tu veux et continue de verdir Verdance."
 
 #: data/homeward.json:closed.card.hint
 msgid "{interact}  continue"
@@ -16666,6 +16678,12 @@ msgstr "Ce portique a mis à la casse la flotte minière quand l'argent a manqu�
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Un monde de rouille, vert. Les vieilles grues ont des fleurs à leurs pieds. Les comptes sont clos, {name}. Nous les avons équilibrés."
 
+#~ msgid "Verdance is awake"
+#~ msgstr "Verdance est réveillée"
+
+#~ msgid "All six bases stand, and the planet is turning green again. Stay as long as you like and keep cleaning."
+#~ msgstr "Les six bases sont debout et la planète redevient verte. Reste aussi longtemps que tu veux et continue de nettoyer."
+
 #~ msgid "While you were away, your robots here cleaned %d hex."
 #~ msgstr[0] "Pendant ton absence, tes robots ici ont nettoyé %d hexagone."
 #~ msgstr[1] "Pendant ton absence, tes robots ici ont nettoyé %d hexagones."
@@ -16676,21 +16694,6 @@ msgstr "Un monde de rouille, vert. Les vieilles grues ont des fleurs à leurs pi
 #~ msgid "While you were away, your robots here cleaned %d hex and earned %s cubes."
 #~ msgstr[0] "Pendant ton absence, tes robots ici ont nettoyé %d hexagone et gagné %s cubes."
 #~ msgstr[1] "Pendant ton absence, tes robots ici ont nettoyé %d hexagones et gagné %s cubes."
-
-#~ msgid "The drive is ready, Lumi. But we can't reach Ochre yet. Its sky is still full of dust."
-#~ msgstr "Le moteur est prêt, Lumi. Mais on ne peut pas encore atteindre Ochre. Son ciel est encore plein de poussière."
-
-#~ msgid "So we stay a while. Every town we clean makes Verdance greener for the Settlers."
-#~ msgstr "Alors on reste un moment. Chaque ville qu'on nettoie rend Verdance plus verte pour les Colons."
-
-#~ msgid "To be continued: the trip to Ochre comes in a future update. Keep restoring Verdance!"
-#~ msgstr "À suivre : le voyage vers Ochre arrive dans une prochaine mise à jour. Continue de restaurer Verdance !"
-
-#~ msgid "To be continued"
-#~ msgstr "À suivre"
-
-#~ msgid "Your robots keep cleaning while you wait. Stay as long as you like and keep making Verdance green."
-#~ msgstr "Tes robots continuent de nettoyer pendant que tu attends. Reste autant que tu veux et continue de verdir Verdance."
 
 #~ msgid "While you were away, your robots earned %s cubes."
 #~ msgstr "Pendant ton absence, tes robots ont gagné %s cubes."

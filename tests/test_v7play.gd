@@ -41,8 +41,7 @@ func test_goals_for_other_planets_leave_the_chain() -> void:
 	autofree(g)
 	g.load_chain()
 	var ids: Array = g.chain.map(func(d: Dictionary) -> String: return str(d["id"]))
-	assert_false("home_drive_5" in ids, "one planet: no drive to build, the sixth base is the last step")
-	assert_true("hub_wake_6" in ids, "the sixth base stays")
+	assert_true("home_drive_5" in ids, "the drive stays: it is Verdance's last big buy")
 	for id: Variant in Homeward.closed_cfg()["hide_goals"]:
 		assert_false(str(id) in ids, "%s needs a planet that is not open" % id)
 	var raw: Array = Economy.read_json("res://data/goals.json")["goals"]
@@ -53,10 +52,9 @@ func test_goals_for_other_planets_leave_the_chain() -> void:
 
 func test_closed_text_is_there_and_translated() -> void:
 	var c: Dictionary = Homeward.closed_cfg()
-	var texts: Array = [str(c["map_line"])]
-	# One planet: WREN and the toast say nothing about a trip that is not in the game.
-	assert_eq((c["drive_lines"] as Array).size(), 0)
-	assert_eq(str(c["toast"]), "")
+	var texts: Array = [str(c["map_line"]), str(c["toast"])]
+	texts.append_array(c["drive_lines"])
+	assert_gt((c["drive_lines"] as Array).size(), 0)
 	var was: String = TranslationServer.get_locale()
 	for loc: String in ["de", "fr", "es", "pt_BR", "zh_CN", "ja"]:
 		TranslationServer.set_locale(loc)
@@ -133,12 +131,7 @@ func test_to_be_continued_card_text_is_data_and_translated() -> void:
 	var t: Dictionary = ToBeContinued.texts()
 	assert_ne(str(t["title"]), "")
 	assert_ne(str(t["line"]), "")
-	assert_eq(str(t["meter"]), "", "one planet: no fuel and power meter for a flight home")
-	for word: String in ["Ochre", "continued", "update", "drive", "planets"]:
-		assert_false(("%s %s" % [t["title"], t["line"]]).to_lower().contains(word.to_lower()), "the end card does not say '%s'" % word)
-	DevHooks.args["open-planets"] = "1"
-	assert_string_contains(str(ToBeContinued.texts()["meter"]), "/10", "with the planets open: the home meter")
-	DevHooks.args.erase("open-planets")
+	assert_string_contains(str(t["meter"]), "/10", "the home meter")
 	var c: Dictionary = Homeward.closed_cfg()["card"]
 	var was: String = TranslationServer.get_locale()
 	for loc: String in ["de", "fr", "es", "pt_BR", "zh_CN", "ja"]:

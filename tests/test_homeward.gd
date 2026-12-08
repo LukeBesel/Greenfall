@@ -23,7 +23,6 @@ func before_each() -> void:
 
 
 func after_each() -> void:
-	DevHooks.args.erase("open-planets")
 	CradleMode.profile = _profile
 	GameState.currencies = _keep[0]
 	GameState.flags = _keep[1]
@@ -101,10 +100,6 @@ func test_drive_gates_and_costs() -> void:
 	assert_false(Homeward.system_open(), "the leave gate counts hubs, not one base's level")
 	for k: int in range(1, 6):  # ... six hubs at level 2 are (owner note 61; data planets[0].leave)
 		GameState.districts[k] = {"hub_level": 2}
-	assert_true(Homeward.one_planet(), "this release is Verdance alone")
-	assert_false(Homeward.system_open(), "one planet: six restored hubs do not open a system map")
-	DevHooks.args["open-planets"] = "1"  # the rest is the system with its planets open
-	assert_false(Homeward.one_planet())
 	assert_true(Homeward.system_open(), "six restored hubs open the system")
 	assert_string_contains(Homeward.drive_blocker(), "cubes")
 	GameState.districts = {0: GameState.world}

@@ -53,18 +53,6 @@ static func next_closed() -> bool:
 	return k >= 0 and k + 1 < planets().size() and not planet_open(k + 1)
 
 
-## This release is one planet: Lumi is on Verdance and the planet after it is closed. Nothing in
-## play points off Verdance then: no system map, no drive, no "to be continued". The game ends on
-## Verdance when its last base wakes (HomewardDirector.maybe_show_ending). Dev: --open-planets.
-static func one_planet() -> bool:
-	return current_planet() == 0 and next_closed()
-
-
-## Verdance is done: every base on the plan is awake.
-static func verdance_done() -> bool:
-	return HubPlan.has_plan("verdance") and HubPlan.main_total("verdance") > 0 and HubPlan.restored_main("verdance") >= HubPlan.main_total("verdance")
-
-
 ## [v7play] data/homeward.json "closed": the map line, WREN's lines and the goals hidden meanwhile.
 static func closed_cfg() -> Dictionary:
 	return cfg().get("closed", {})
@@ -168,8 +156,6 @@ static func answered() -> bool:
 ## [pace2] The system (map, drives, other planets) opens with partial progress: the Cradle's
 ## answer, a built Mk V, or Verdance far enough along for the Mk V gate (data: drive requires_*).
 static func system_open() -> bool:
-	if one_planet():  # one planet in this release: the system map is not part of play
-		return false
 	if answered() or drive() >= 5:
 		return true
 	var d5: Dictionary = drive_def(5)
