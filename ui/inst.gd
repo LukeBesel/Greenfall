@@ -156,15 +156,21 @@ static func header(name_: String) -> Control:
 	return plate
 
 
+## The text colour of a tab: the open one stands out from the others in both variants.
+static func tab_ink(on: bool) -> Color:
+	if b():
+		return INK if on else CREAM
+	return CREAM if on else MUTED
+
+
 ## A tab of a tab strip (also the small category switches). `on` = the open one.
 static func tab(btn: Button, on: bool) -> void:
-	var ink: Color = CREAM if on else MUTED
+	var ink: Color = tab_ink(on)
 	var normal: StyleBoxFlat
 	var hover: StyleBoxFlat
 	if b():
 		normal = box(SHELL if on else Color(0.215, 0.225, 0.24), Color(0.075, 0.078, 0.085), 1, 8)
 		hover = box(SHELL if on else Color(0.27, 0.28, 0.3), Color(0.075, 0.078, 0.085), 1, 8)
-		ink = INK if on else CREAM
 	else:
 		normal = box(Color(1, 1, 1, 0.05 if on else 0.0), Color(0, 0, 0, 0), 0, 8)
 		normal.border_color = AMBER if on else LINE
