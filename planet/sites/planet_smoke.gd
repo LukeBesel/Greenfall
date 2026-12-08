@@ -202,5 +202,5 @@ static func _check_card(so: SliceOrbit, pid: String, bad: Array[String]) -> void
 	for d: Dictionary in hub_steps:
 		if str(d["key"]) != "rocket_tier" and int(d["target"]) > main - 1:
 			bad.append("card: %s waits for %d hubs, the planet has %d on its main path" % [d["id"], int(d["target"]) + 1, main])
-		if str(d["id"]).ends_with("_2") and ob.value_of(d) < ob.target_of(d):
+		if str(d["key"]) != "rocket_tier" and str(d["id"]).ends_with("_2") and ob.value_of(d) < ob.target_of(d):  # [planet-ochre] rocket_tier_2 is the Mk II upgrade, not hub 2
 			bad.append("card: %s not done after the hop and the wake" % d["id"])
