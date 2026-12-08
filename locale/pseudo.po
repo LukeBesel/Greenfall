@@ -495,7 +495,7 @@ msgstr "[Ñôţĥîñĝ ĥéŕé ƒîţš. Þŕéšš [%s] ţô màķé à bàļ
 msgid "No Baler yet. Bring your chest to the bin."
 msgstr "[Ñô Bàļéŕ ýéţ. Bŕîñĝ ýôûŕ çĥéšţ ţô ţĥé bîñ. ~~~~~~~~~~~~]"
 
-#: core/pace.gd:323 systems/events.gd:513 ui/goals_panel.gd:284
+#: core/pace.gd:323 systems/events.gd:497 ui/goals_panel.gd:284
 msgid "+%s cubes"
 msgstr "[+%s çûbéš ~]"
 
@@ -1010,18 +1010,14 @@ msgid "PURE  %s"
 msgstr "[ÞÛŔÉ  %s ~]"
 
 #: player/patch.gd:826
-msgid "SURGE  %s"
-msgstr "[ŠÛŔĜÉ  %s ~]"
-
-#: player/patch.gd:829
 msgid "  (streak +%d%%)"
 msgstr "  [(šţŕéàķ +%d%%) ~~~]"
 
-#: player/patch.gd:880
+#: player/patch.gd:877
 msgid "Salvaged: %s"
 msgstr "[Šàļvàĝéð: %s ~]"
 
-#: player/patch.gd:911
+#: player/patch.gd:908
 msgid "Recovered: %s"
 msgstr "[Ŕéçôvéŕéð: %s ~~]"
 
@@ -2359,42 +2355,38 @@ msgid "Supply Drops"
 msgstr "[Šûþþļý Ðŕôþš ~]"
 
 #: systems/collection.gd:79
-msgid "Salvage Surges"
-msgstr "[Šàļvàĝé Šûŕĝéš ~~]"
-
-#: systems/collection.gd:80
 msgid "Rain Showers"
 msgstr "[Ŕàîñ Šĥôŵéŕš ~]"
 
-#: systems/collection.gd:81
+#: systems/collection.gd:80
 msgid "Robot Hiccups"
 msgstr "[Ŕôbôţ Ĥîççûþš ~~]"
 
-#: systems/collection.gd:82
+#: systems/collection.gd:81
 msgid "Wildlife Photos"
 msgstr "[Ŵîļðļîƒé Þĥôţôš ~~]"
 
-#: systems/collection.gd:83
+#: systems/collection.gd:82
 msgid "Animal Photos"
 msgstr "[Àñîmàļ Þĥôţôš ~~]"
 
-#: systems/collection.gd:84
+#: systems/collection.gd:83
 msgid "Rare Part Signals"
 msgstr "[Ŕàŕé Þàŕţ Šîĝñàļš ~~~]"
 
-#: systems/collection.gd:85
+#: systems/collection.gd:84
 msgid "Cleaning Streaks"
 msgstr "[Çļéàñîñĝ Šţŕéàķš ~~~]"
 
-#: systems/collection.gd:86
+#: systems/collection.gd:85
 msgid "Lumi Levels"
 msgstr "[Ļûmî Ļévéļš ~]"
 
-#: systems/collection.gd:87 ui/contracts_panel.gd:25 ui/upgrades_screen.gd:17
+#: systems/collection.gd:86 ui/contracts_panel.gd:25 ui/upgrades_screen.gd:17
 msgid "Requests"
 msgstr "[Ŕéqûéšţš ~]"
 
-#: systems/collection.gd:88
+#: systems/collection.gd:87
 msgid "Curio Capsules"
 msgstr "[Çûŕîô Çàþšûļéš ~~]"
 
@@ -2532,128 +2524,116 @@ msgid "CRADLE · SUPPLY"
 msgstr "[ÇŔÀÐĻÉ · ŠÛÞÞĻÝ ~~]"
 
 #. compass directions fill "%s of you" ("north of you").
-#: systems/events.gd:295
+#: systems/events.gd:294
 msgid "north"
 msgstr "[ñôŕţĥ ~]"
 
 #. compass directions fill "%s of you" ("north of you").
-#: systems/events.gd:295
+#: systems/events.gd:294
 msgid "north-east"
 msgstr "[ñôŕţĥ-éàšţ ~]"
 
-#: systems/events.gd:296
+#: systems/events.gd:295
 msgid "east"
 msgstr "[éàšţ ~]"
 
-#: systems/events.gd:296
+#: systems/events.gd:295
 msgid "south-east"
 msgstr "[šôûţĥ-éàšţ ~]"
 
-#: systems/events.gd:297
+#: systems/events.gd:296
 msgid "south"
 msgstr "[šôûţĥ ~]"
 
-#: systems/events.gd:297
+#: systems/events.gd:296
 msgid "south-west"
 msgstr "[šôûţĥ-ŵéšţ ~]"
 
-#: systems/events.gd:298
+#: systems/events.gd:297
 msgid "west"
 msgstr "[ŵéšţ ~]"
 
-#: systems/events.gd:298
+#: systems/events.gd:297
 msgid "north-west"
 msgstr "[ñôŕţĥ-ŵéšţ ~]"
 
-#: systems/events.gd:473
+#: systems/events.gd:457
 msgid "STREAK x%d  +%d%%"
 msgstr "[ŠŢŔÉÀĶ x%d  +%d%% ~~~]"
 
-#: systems/events.gd:521 systems/lumi_level.gd:218
+#: systems/events.gd:505 systems/lumi_level.gd:218
 msgid "+%d seeds"
 msgstr "[+%d šééðš ~]"
 
-#: systems/events.gd:659
+#: systems/events.gd:643
 msgid "%d pieces of junk left around the crate"
 msgstr "[%d þîéçéš ôƒ ĵûñķ ļéƒţ àŕôûñð ţĥé çŕàţé ~~~~~~~~~~~]"
 
-#: systems/events.gd:684
+#: systems/events.gd:668
 msgid "Supply crate opened: %s"
 msgstr "[Šûþþļý çŕàţé ôþéñéð: %s ~~~~~]"
 
-#: systems/events.gd:686
+#: systems/events.gd:670
 msgid "The supply crate's beacon timed out and a drone hauled it back up. Another will come."
 msgstr "[Ţĥé šûþþļý çŕàţé'š béàçôñ ţîméð ôûţ àñð à ðŕôñé ĥàûļéð îţ bàçķ ûþ. Àñôţĥéŕ ŵîļļ çômé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/events.gd:735
-msgid "%d pieces grabbed at 3x"
-msgstr "[%d þîéçéš ĝŕàbbéð àţ 3x ~~~~~]"
-
-#: systems/events.gd:740
-msgid "The surge faded. You grabbed %d pieces at triple value; they pay out when you bale."
-msgstr "[Ţĥé šûŕĝé ƒàðéð. Ýôû ĝŕàbbéð %d þîéçéš àţ ţŕîþļé vàļûé; ţĥéý þàý ôûţ ŵĥéñ ýôû bàļé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
-
-#: systems/events.gd:740
-msgid "The surge faded. Next time!"
-msgstr "[Ţĥé šûŕĝé ƒàðéð. Ñéxţ ţîmé! ~~~~~~]"
-
-#: systems/events.gd:789
+#: systems/events.gd:719
 msgid "Every plant is drinking"
 msgstr "[Évéŕý þļàñţ îš ðŕîñķîñĝ ~~~~~]"
 
-#: systems/events.gd:799
+#: systems/events.gd:729
 msgid "The rain moves on. The ground soaked it up: %s"
 msgstr "[Ţĥé ŕàîñ môvéš ôñ. Ţĥé ĝŕôûñð šôàķéð îţ ûþ: %s ~~~~~~~~~~~~~]"
 
-#: systems/events.gd:820
+#: systems/events.gd:750
 msgid "E   fix %s's hiccup"
 msgstr "E   [ƒîx %s'š ĥîççûþ ~~]"
 
-#: systems/events.gd:847
+#: systems/events.gd:777
 msgid "%s is %d m away"
 msgstr "[%s îš %d m àŵàý ~~]"
 
-#: systems/events.gd:849
+#: systems/events.gd:779
 msgid "%s shook off its hiccups on its own. It looks embarrassed."
 msgstr "[%s šĥôôķ ôƒƒ îţš ĥîççûþš ôñ îţš ôŵñ. Îţ ļôôķš émbàŕŕàššéð. ~~~~~~~~~~~~~~~~~]"
 
-#: systems/events.gd:863
+#: systems/events.gd:793
 msgid "%s is fixed and back to work. %s"
 msgstr "[%s îš ƒîxéð àñð bàçķ ţô ŵôŕķ. %s ~~~~~~~~]"
 
-#: systems/events.gd:917
+#: systems/events.gd:847
 msgid "Wildlife Visit: %s"
 msgstr "[Ŵîļðļîƒé Vîšîţ: %s ~~~]"
 
-#: systems/events.gd:918
+#: systems/events.gd:848
 msgid "E   take a photo of the %s"
 msgstr "E   [ţàķé à þĥôţô ôƒ ţĥé %s ~~~~~]"
 
-#: systems/events.gd:959
+#: systems/events.gd:889
 msgid "%s, %d m away"
 msgstr "[%s, %d m àŵàý ~~]"
 
-#: systems/events.gd:962
+#: systems/events.gd:892
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "[Ţĥé %s ŵàñðéŕéð ôƒƒ. Îţ'ļļ bé bàçķ šôméŵĥéŕé ĝŕééñ. ~~~~~~~~~~~~~~~]"
 
-#: systems/events.gd:992
+#: systems/events.gd:922
 msgid "Snap! The %s is in your Collection. %s"
 msgstr "[Šñàþ! Ţĥé %s îš îñ ýôûŕ Çôļļéçţîôñ. %s ~~~~~~~~~~]"
 
-#: systems/events.gd:992
+#: systems/events.gd:922
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "[Šñàþ! Àñôţĥéŕ ļôvéļý šĥôţ ôƒ ţĥé %s. %s ~~~~~~~~~~~]"
 
-#: systems/events.gd:1043
+#: systems/events.gd:973
 msgid "Signal %d%%"
 msgstr "[Šîĝñàļ %d%% ~]"
 
-#: systems/events.gd:1047
+#: systems/events.gd:977
 msgid "That was the signal: a stash with a rare part inside. %s"
 msgstr "[Ţĥàţ ŵàš ţĥé šîĝñàļ: à šţàšĥ ŵîţĥ à ŕàŕé þàŕţ îñšîðé. %s ~~~~~~~~~~~~~~~~~]"
 
-#: systems/events.gd:1049
+#: systems/events.gd:979
 msgid "The signal faded. The part is still down there; the detector will find it."
 msgstr "[Ţĥé šîĝñàļ ƒàðéð. Ţĥé þàŕţ îš šţîļļ ðôŵñ ţĥéŕé; ţĥé ðéţéçţôŕ ŵîļļ ƒîñð îţ. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
@@ -9970,18 +9950,6 @@ msgstr "[Šûþþļý Ðŕôþ! À çŕàţé ļàñðéð %s ôƒ ýôû. Çļ�
 msgid "Clear the junk around the crate"
 msgstr "[Çļéàŕ ţĥé ĵûñķ àŕôûñð ţĥé çŕàţé ~~~~~~~~]"
 
-#: data/events.json:events[salvage_surge].name
-msgid "Salvage Surge"
-msgstr "[Šàļvàĝé Šûŕĝé ~~]"
-
-#: data/events.json:events[salvage_surge].toast
-msgid "Salvage Surge! A glowing hex %s of you: 3x cubes."
-msgstr "[Šàļvàĝé Šûŕĝé! À ĝļôŵîñĝ ĥéx %s ôƒ ýôû: 3x çûbéš. ~~~~~~~~~~~~~~]"
-
-#: data/events.json:events[salvage_surge].hud
-msgid "Junk from the glowing hex is worth 3x"
-msgstr "[Ĵûñķ ƒŕôm ţĥé ĝļôŵîñĝ ĥéx îš ŵôŕţĥ 3x ~~~~~~~~~~]"
-
 #: data/events.json:events[rain_shower].name
 msgid "Rain Shower"
 msgstr "[Ŕàîñ Šĥôŵéŕ ~]"
@@ -10187,16 +10155,16 @@ msgid "Golden Bolt"
 msgstr "[Ĝôļðéñ Bôļţ ~]"
 
 #: data/events.json:trinkets[golden_bolt].desc
-msgid "Fell out of a surge hex, still warm. Fits nothing. Worth everything."
-msgstr "[Féļļ ôûţ ôƒ à šûŕĝé ĥéx, šţîļļ ŵàŕm. Fîţš ñôţĥîñĝ. Ŵôŕţĥ évéŕýţĥîñĝ. ~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Rolled out of a capsule, still warm. Fits nothing. Worth everything."
+msgstr "[Ŕôļļéð ôûţ ôƒ à çàþšûļé, šţîļļ ŵàŕm. Fîţš ñôţĥîñĝ. Ŵôŕţĥ évéŕýţĥîñĝ. ~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/events.json:trinkets[glow_shard].name
-msgid "Surge Glass"
-msgstr "[Šûŕĝé Ĝļàšš ~]"
+msgid "Glow Glass"
+msgstr "[Ĝļôŵ Ĝļàšš ~]"
 
 #: data/events.json:trinkets[glow_shard].desc
-msgid "A sliver of glass that kept the surge's glow. It hums when you hold it."
-msgstr "[À šļîvéŕ ôƒ ĝļàšš ţĥàţ ķéþţ ţĥé šûŕĝé'š ĝļôŵ. Îţ ĥûmš ŵĥéñ ýôû ĥôļð îţ. ~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "A sliver of glass that kept an old street light's glow. It hums when you hold it."
+msgstr "[À šļîvéŕ ôƒ ĝļàšš ţĥàţ ķéþţ àñ ôļð šţŕééţ ļîĝĥţ'š ĝļôŵ. Îţ ĥûmš ŵĥéñ ýôû ĥôļð îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/events.json:trinkets[rain_jar].name
 msgid "Jar of First Rain"
@@ -10577,18 +10545,6 @@ msgstr "[Šûþþļý ðŕôþ! Î ƒôûñð àñ ôļð Çŕàðļé þôð š
 #: data/events.json:wren
 msgid "Another care package. I've been saving them for good days. This is one."
 msgstr "[Àñôţĥéŕ çàŕé þàçķàĝé. Î'vé bééñ šàvîñĝ ţĥém ƒôŕ ĝôôð ðàýš. Ţĥîš îš ôñé. ~~~~~~~~~~~~~~~~~~~~~~]"
-
-#: data/events.json:wren
-msgid "That hex is glowing. Readings say... valuable. Hurry."
-msgstr "[Ţĥàţ ĥéx îš ĝļôŵîñĝ. Ŕéàðîñĝš šàý... vàļûàbļé. Ĥûŕŕý. ~~~~~~~~~~~~~~~~]"
-
-#: data/events.json:wren
-msgid "Surge! The old buried cables light up when the junk shifts. Grab it while it's bright."
-msgstr "[Šûŕĝé! Ţĥé ôļð bûŕîéð çàbļéš ļîĝĥţ ûþ ŵĥéñ ţĥé ĵûñķ šĥîƒţš. Ĝŕàb îţ ŵĥîļé îţ'š bŕîĝĥţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
-
-#: data/events.json:wren
-msgid "Look at that glow. Three times the value, two minutes. Go go go."
-msgstr "[Ļôôķ àţ ţĥàţ ĝļôŵ. Ţĥŕéé ţîméš ţĥé vàļûé, ţŵô mîñûţéš. Ĝô ĝô ĝô. ~~~~~~~~~~~~~~~~~~~]"
 
 #: data/events.json:wren
 msgid "Is that... water? From the sky?"

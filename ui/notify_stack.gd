@@ -52,7 +52,7 @@ const ICON_WORDS: Array = [["cube", "cube"], ["Cube", "cube"], ["bale", "bale"],
 	["robot", "bot"], ["Robot", "bot"], ["hiccup", "bot"], ["Rocket", "rocket"], ["rocket", "rocket"], ["awake", "flag"],
 	["station", "flag"], ["Outpost", "house"], ["base", "house"], ["Hub", "house"], ["research", "flask"],
 	["Research", "flask"], ["visitor", "heart"], ["cat", "heart"], ["Glim", "lantern"], ["workbench", "gear"],
-	["build", "gear"], ["Achievement", "trophy"], ["Surge", "star"], ["hex", "hex"], ["sells", "cube"], ["CD", "star"]]
+	["build", "gear"], ["Achievement", "trophy"], ["hex", "hex"], ["sells", "cube"], ["CD", "star"]]
 
 
 static func icon_for(src: String, kind: String) -> String:

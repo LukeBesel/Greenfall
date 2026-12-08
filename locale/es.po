@@ -498,7 +498,7 @@ msgstr "Aquí ya no cabe nada. Pulsa [%s] para hacer un fardo."
 msgid "No Baler yet. Bring your chest to the bin."
 msgstr "Aún no hay empacadora. Lleva tu pecho al cubo."
 
-#: core/pace.gd:323 systems/events.gd:513 ui/goals_panel.gd:284
+#: core/pace.gd:323 systems/events.gd:497 ui/goals_panel.gd:284
 msgid "+%s cubes"
 msgstr "+%s cubos"
 
@@ -1013,18 +1013,14 @@ msgid "PURE  %s"
 msgstr "PURA  %s"
 
 #: player/patch.gd:826
-msgid "SURGE  %s"
-msgstr "IMPULSO  %s"
-
-#: player/patch.gd:829
 msgid "  (streak +%d%%)"
 msgstr "  (racha +%d%%)"
 
-#: player/patch.gd:880
+#: player/patch.gd:877
 msgid "Salvaged: %s"
 msgstr "Rescatado: %s"
 
-#: player/patch.gd:911
+#: player/patch.gd:908
 msgid "Recovered: %s"
 msgstr "Recuperado: %s"
 
@@ -2362,42 +2358,38 @@ msgid "Supply Drops"
 msgstr "Envíos de suministros"
 
 #: systems/collection.gd:79
-msgid "Salvage Surges"
-msgstr "Oleadas de chatarra"
-
-#: systems/collection.gd:80
 msgid "Rain Showers"
 msgstr "Chaparrones"
 
-#: systems/collection.gd:81
+#: systems/collection.gd:80
 msgid "Robot Hiccups"
 msgstr "Hipos de robot"
 
-#: systems/collection.gd:82
+#: systems/collection.gd:81
 msgid "Wildlife Photos"
 msgstr "Fotos de fauna"
 
-#: systems/collection.gd:83
+#: systems/collection.gd:82
 msgid "Animal Photos"
 msgstr "Fotos de animales"
 
-#: systems/collection.gd:84
+#: systems/collection.gd:83
 msgid "Rare Part Signals"
 msgstr "Señales de piezas raras"
 
-#: systems/collection.gd:85
+#: systems/collection.gd:84
 msgid "Cleaning Streaks"
 msgstr "Rachas de limpieza"
 
-#: systems/collection.gd:86
+#: systems/collection.gd:85
 msgid "Lumi Levels"
 msgstr "Niveles de Lumi"
 
-#: systems/collection.gd:87 ui/contracts_panel.gd:25 ui/upgrades_screen.gd:17
+#: systems/collection.gd:86 ui/contracts_panel.gd:25 ui/upgrades_screen.gd:17
 msgid "Requests"
 msgstr "Encargos"
 
-#: systems/collection.gd:88
+#: systems/collection.gd:87
 msgid "Curio Capsules"
 msgstr "Cápsulas de curiosidades"
 
@@ -2535,128 +2527,116 @@ msgid "CRADLE · SUPPLY"
 msgstr "CRADLE · SUMINISTROS"
 
 #. compass directions fill "%s of you" ("north of you").
-#: systems/events.gd:295
+#: systems/events.gd:294
 msgid "north"
 msgstr "al norte"
 
 #. compass directions fill "%s of you" ("north of you").
-#: systems/events.gd:295
+#: systems/events.gd:294
 msgid "north-east"
 msgstr "al noreste"
 
-#: systems/events.gd:296
+#: systems/events.gd:295
 msgid "east"
 msgstr "al este"
 
-#: systems/events.gd:296
+#: systems/events.gd:295
 msgid "south-east"
 msgstr "al sureste"
 
-#: systems/events.gd:297
+#: systems/events.gd:296
 msgid "south"
 msgstr "al sur"
 
-#: systems/events.gd:297
+#: systems/events.gd:296
 msgid "south-west"
 msgstr "al suroeste"
 
-#: systems/events.gd:298
+#: systems/events.gd:297
 msgid "west"
 msgstr "al oeste"
 
-#: systems/events.gd:298
+#: systems/events.gd:297
 msgid "north-west"
 msgstr "al noroeste"
 
-#: systems/events.gd:473
+#: systems/events.gd:457
 msgid "STREAK x%d  +%d%%"
 msgstr "RACHA x%d  +%d%%"
 
-#: systems/events.gd:521 systems/lumi_level.gd:218
+#: systems/events.gd:505 systems/lumi_level.gd:218
 msgid "+%d seeds"
 msgstr "+%d semillas"
 
-#: systems/events.gd:659
+#: systems/events.gd:643
 msgid "%d pieces of junk left around the crate"
 msgstr "Quedan %d trozos de chatarra alrededor de la caja"
 
-#: systems/events.gd:684
+#: systems/events.gd:668
 msgid "Supply crate opened: %s"
 msgstr "Caja de suministros abierta: %s"
 
-#: systems/events.gd:686
+#: systems/events.gd:670
 msgid "The supply crate's beacon timed out and a drone hauled it back up. Another will come."
 msgstr "La baliza de la caja se agotó y un dron se la llevó de vuelta arriba. Vendrá otra."
 
-#: systems/events.gd:735
-msgid "%d pieces grabbed at 3x"
-msgstr "%d trozos cogidos a x3"
-
-#: systems/events.gd:740
-msgid "The surge faded. You grabbed %d pieces at triple value; they pay out when you bale."
-msgstr "La oleada pasó. Cogiste %d trozos a triple valor; se pagan al empacar."
-
-#: systems/events.gd:740
-msgid "The surge faded. Next time!"
-msgstr "La oleada pasó. ¡La próxima vez!"
-
-#: systems/events.gd:789
+#: systems/events.gd:719
 msgid "Every plant is drinking"
 msgstr "Todas las plantas están bebiendo"
 
-#: systems/events.gd:799
+#: systems/events.gd:729
 msgid "The rain moves on. The ground soaked it up: %s"
 msgstr "La lluvia se aleja. El suelo la ha absorbido: %s"
 
-#: systems/events.gd:820
+#: systems/events.gd:750
 msgid "E   fix %s's hiccup"
 msgstr "E   curar el hipo de %s"
 
-#: systems/events.gd:847
+#: systems/events.gd:777
 msgid "%s is %d m away"
 msgstr "%s está a %d m"
 
-#: systems/events.gd:849
+#: systems/events.gd:779
 msgid "%s shook off its hiccups on its own. It looks embarrassed."
 msgstr "A %s se le pasó el hipo solo. Parece avergonzado."
 
-#: systems/events.gd:863
+#: systems/events.gd:793
 msgid "%s is fixed and back to work. %s"
 msgstr "%s está reparado y vuelve al trabajo. %s"
 
-#: systems/events.gd:917
+#: systems/events.gd:847
 msgid "Wildlife Visit: %s"
 msgstr "Visita de fauna: %s"
 
-#: systems/events.gd:918
+#: systems/events.gd:848
 msgid "E   take a photo of the %s"
 msgstr "E   hacer una foto: %s"
 
-#: systems/events.gd:959
+#: systems/events.gd:889
 msgid "%s, %d m away"
 msgstr "%s, a %d m"
 
-#: systems/events.gd:962
+#: systems/events.gd:892
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "%s se ha marchado. Volverá a algún sitio verde."
 
-#: systems/events.gd:992
+#: systems/events.gd:922
 msgid "Snap! The %s is in your Collection. %s"
 msgstr "¡Clic! %s ya está en tu colección. %s"
 
-#: systems/events.gd:992
+#: systems/events.gd:922
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "¡Clic! Otra foto preciosa: %s. %s"
 
-#: systems/events.gd:1043
+#: systems/events.gd:973
 msgid "Signal %d%%"
 msgstr "Señal %d%%"
 
-#: systems/events.gd:1047
+#: systems/events.gd:977
 msgid "That was the signal: a stash with a rare part inside. %s"
 msgstr "Esa era la señal: un escondite con una pieza rara dentro. %s"
 
-#: systems/events.gd:1049
+#: systems/events.gd:979
 msgid "The signal faded. The part is still down there; the detector will find it."
 msgstr "La señal se apagó. La pieza sigue ahí abajo; el detector la encontrará."
 
@@ -9973,18 +9953,6 @@ msgstr "¡Suministros! Una caja cayó al %s de ti. Limpia la basura de alrededor
 msgid "Clear the junk around the crate"
 msgstr "Limpia la chatarra alrededor de la caja"
 
-#: data/events.json:events[salvage_surge].name
-msgid "Salvage Surge"
-msgstr "Oleada de chatarra"
-
-#: data/events.json:events[salvage_surge].toast
-msgid "Salvage Surge! A glowing hex %s of you: 3x cubes."
-msgstr "¡Oleada de chatarra! Un hexágono brillante al %s de ti: cubos x3."
-
-#: data/events.json:events[salvage_surge].hud
-msgid "Junk from the glowing hex is worth 3x"
-msgstr "La chatarra del hexágono brillante vale el triple"
-
 #: data/events.json:events[rain_shower].name
 msgid "Rain Shower"
 msgstr "Chaparrón"
@@ -10190,16 +10158,16 @@ msgid "Golden Bolt"
 msgstr "Tornillo dorado"
 
 #: data/events.json:trinkets[golden_bolt].desc
-msgid "Fell out of a surge hex, still warm. Fits nothing. Worth everything."
-msgstr "Cayó de un hexágono en oleada, aún tibio. No encaja en nada. Lo vale todo."
+msgid "Rolled out of a capsule, still warm. Fits nothing. Worth everything."
+msgstr "Salió rodando de una cápsula, aún caliente. No encaja en nada. Lo vale todo."
 
 #: data/events.json:trinkets[glow_shard].name
-msgid "Surge Glass"
-msgstr "Cristal de oleada"
+msgid "Glow Glass"
+msgstr "Vidrio brillante"
 
 #: data/events.json:trinkets[glow_shard].desc
-msgid "A sliver of glass that kept the surge's glow. It hums when you hold it."
-msgstr "Un trocito de cristal que se quedó con el brillo de la oleada. Zumba cuando lo sostienes."
+msgid "A sliver of glass that kept an old street light's glow. It hums when you hold it."
+msgstr "Una astilla de vidrio que guardó el brillo de una vieja farola. Zumba cuando la sostienes."
 
 #: data/events.json:trinkets[rain_jar].name
 msgid "Jar of First Rain"
@@ -10580,18 +10548,6 @@ msgstr "¡Suministros! Encontré una vieja cápsula del Cradle aún en órbita y
 #: data/events.json:wren
 msgid "Another care package. I've been saving them for good days. This is one."
 msgstr "Otro paquete. Los guardo para los días buenos. Hoy es uno."
-
-#: data/events.json:wren
-msgid "That hex is glowing. Readings say... valuable. Hurry."
-msgstr "Ese hexágono brilla. Las lecturas dicen... valioso. Corre."
-
-#: data/events.json:wren
-msgid "Surge! The old buried cables light up when the junk shifts. Grab it while it's bright."
-msgstr "¡Oleada! Los viejos cables enterrados se iluminan cuando la chatarra se mueve. Cógela mientras brilla."
-
-#: data/events.json:wren
-msgid "Look at that glow. Three times the value, two minutes. Go go go."
-msgstr "Mira ese brillo. Triple valor, dos minutos. Vamos, vamos, vamos."
 
 #: data/events.json:wren
 msgid "Is that... water? From the sky?"
@@ -16677,6 +16633,48 @@ msgstr "Ese pórtico desguazó la flota minera cuando se acabó el dinero. El ar
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Un mundo de óxido, verde. Las viejas grúas tienen flores a sus pies. Las cuentas están cerradas, {name}. Las hemos cuadrado."
+
+#~ msgid "SURGE  %s"
+#~ msgstr "IMPULSO  %s"
+
+#~ msgid "Salvage Surges"
+#~ msgstr "Oleadas de chatarra"
+
+#~ msgid "%d pieces grabbed at 3x"
+#~ msgstr "%d trozos cogidos a x3"
+
+#~ msgid "The surge faded. You grabbed %d pieces at triple value; they pay out when you bale."
+#~ msgstr "La oleada pasó. Cogiste %d trozos a triple valor; se pagan al empacar."
+
+#~ msgid "The surge faded. Next time!"
+#~ msgstr "La oleada pasó. ¡La próxima vez!"
+
+#~ msgid "Salvage Surge"
+#~ msgstr "Oleada de chatarra"
+
+#~ msgid "Salvage Surge! A glowing hex %s of you: 3x cubes."
+#~ msgstr "¡Oleada de chatarra! Un hexágono brillante al %s de ti: cubos x3."
+
+#~ msgid "Junk from the glowing hex is worth 3x"
+#~ msgstr "La chatarra del hexágono brillante vale el triple"
+
+#~ msgid "Fell out of a surge hex, still warm. Fits nothing. Worth everything."
+#~ msgstr "Cayó de un hexágono en oleada, aún tibio. No encaja en nada. Lo vale todo."
+
+#~ msgid "Surge Glass"
+#~ msgstr "Cristal de oleada"
+
+#~ msgid "A sliver of glass that kept the surge's glow. It hums when you hold it."
+#~ msgstr "Un trocito de cristal que se quedó con el brillo de la oleada. Zumba cuando lo sostienes."
+
+#~ msgid "That hex is glowing. Readings say... valuable. Hurry."
+#~ msgstr "Ese hexágono brilla. Las lecturas dicen... valioso. Corre."
+
+#~ msgid "Surge! The old buried cables light up when the junk shifts. Grab it while it's bright."
+#~ msgstr "¡Oleada! Los viejos cables enterrados se iluminan cuando la chatarra se mueve. Cógela mientras brilla."
+
+#~ msgid "Look at that glow. Three times the value, two minutes. Go go go."
+#~ msgstr "Mira ese brillo. Triple valor, dos minutos. Vamos, vamos, vamos."
 
 #~ msgid "While you were away, your robots earned %s cubes."
 #~ msgstr "Mientras no estabas, tus robots ganaron %s cubos."
