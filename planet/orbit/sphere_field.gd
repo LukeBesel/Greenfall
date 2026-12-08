@@ -50,6 +50,9 @@ var piece_model_vol := PackedFloat32Array()  # [orbB] the model's own volume (pi
 var parts_def: Dictionary = {}  # data/parts.json (set before cells materialize; Economy.parts by default)
 var landmark_defs: Array = []   # [{id, count}] (Economy.landmarks_for(biome))
 var locked_biomes: Dictionary = {}  # biome index -> true: those cells stay locked
+## [planet-looks] x DRAW_PIECES (PlanetLook.junk(pid).density; the ledger stays FLAT_HEX_VOL). The
+## planet's junk biome set is HexField.biome_set (biome_model swaps pieces into it); {} = Verdance's.
+var density: float = 1.0
 var _cell_parts: Dictionary = {}  # cell -> PackedInt32Array of part ids
 var _part_key := PackedInt32Array()  # part id -> cell * 4 + k (save key)
 var _found_keys: Dictionary = {}  # saved found parts (cell * 4 + k -> true), applied on materialize
@@ -267,7 +270,7 @@ func _mz_begin(cell: int) -> bool:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash([seed_value, cell, 911])
 	var left: float = cells.junk[cell]
-	var count: int = int(round(DRAW_PIECES * left))  # [v1world]
+	var count: int = int(round(DRAW_PIECES * density * left))  # [v1world]; [planet-looks] density 1 on Verdance
 	var ctr: Vector3 = grid.centers[cell]
 	var f: Basis = SphereGrid.frame(ctr)
 	var piles: Array = [] if cells.has_flag(cell, SphereCells.F_SITE) or (pile_block.is_valid() and bool(pile_block.call(cell))) else _clear_of(cell, _roll_piles(cell))  # [orbD] mounds wedged against kerbs and kit walls stalled Lumi; site cells keep loose junk only
@@ -340,6 +343,8 @@ func _mz_run(budget_us: int) -> PackedInt32Array:
 		var ti: int = _pick_type(rng)
 		var models: Array = Economy.junk_types[Economy.junk_ids[ti]].get("models", [])
 		var mdl: Dictionary = _pick_model(rng, models) if not models.is_empty() else {}
+		if not biome_set.is_empty() and not mdl.is_empty():  # [planet-looks] the planet's own junk (own RNG: the main draws never shift)
+			mdl = biome_model(mdl, Economy.junk_ids[ti], cell, cell * 4096 + k)  # keyed by cell and slot: the same swap after a reload
 		if small_only.has(cell) and float(mdl.get("vol", 0.5)) >= Pace.MEDIUM_VOL:  # [v1yard] no big items at the start; [v2feel] nor medium: all liftable at Lift 0
 			mdl = _tiny_model(Economy.junk_types[Economy.junk_ids[ti]], Economy.junk_ids[ti], piece_pos.size())
 		var mid: String = str(mdl.get("id", ""))
@@ -958,7 +963,7 @@ func _unlocked_keys() -> Array:
 func _lifts(mid: String) -> Array:
 	if not _lift_cache.has(mid):
 		var l: Array = [0.0, 0.0]
-		if mid != "" and AssetLib.has_model(mid):
+		if mid != "" and AssetLib.has_mesh(mid):  # [planet-looks] procedural models too
 			var bb: AABB = AssetLib.model_aabb(mid)
 			l = [-bb.position.y, bb.size.z * 0.5]
 		_lift_cache[mid] = l

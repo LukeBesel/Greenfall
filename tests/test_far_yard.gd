@@ -91,3 +91,87 @@ func test_the_ship_flies_nose_first() -> void:
 		assert_gt(b.z.dot(flat), 0.99, "the nose (+Z) leads along %s" % str(fwd))
 		assert_gt(b.y.dot(up), 0.99, "the right way up")
 		assert_almost_eq(b.determinant(), 1.0, 0.001, "not mirrored")
+
+
+# --- Prefab planets (Ochre, Tidewell, Rime, Anvil): the yard from the prefab's anchors ----------
+
+## SiteReach.audit's walk grid, all reached (3) but the boxes given ([x0, z0, x1, z1], site-local m).
+func _grid(blocked: Array) -> Array:
+	var n: int = int(SiteReach.HALF_M * 2.0 / SiteReach.STEP) + 1
+	var st := PackedByteArray()
+	st.resize(n * n)
+	st.fill(3)
+	for b: Array in blocked:
+		for iz: int in n:
+			for ix: int in n:
+				var x: float = ix * SiteReach.STEP - SiteReach.HALF_M
+				var z: float = iz * SiteReach.STEP - SiteReach.HALF_M
+				if x >= float(b[0]) and x <= float(b[2]) and z >= float(b[1]) and z <= float(b[3]):
+					st[iz * n + ix] = 2
+	return [st, n]
+
+
+## SitePrefab's default anchors for a 12 m clear core.
+func _anchors() -> Array:
+	var r: float = 12.0
+	return [Transform3D(Basis(Vector3.UP, -PI * 0.5), Vector3(r * 0.5, 0, r * 0.3)),
+		Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(-r * 0.5, 0, r * 0.3)),
+		Transform3D(Basis(), Vector3(0, 0, -r * 0.65))]
+
+
+func _free_under(st: PackedByteArray, n: int, c: Vector3, rad: float) -> bool:
+	var at := func(l: Vector3) -> bool:
+		var ix: int = int(round((l.x + SiteReach.HALF_M) / SiteReach.STEP))
+		var iz: int = int(round((l.z + SiteReach.HALF_M) / SiteReach.STEP))
+		return st[iz * n + ix] == 3
+	return SiteReach._all_reach(at, c, rad)
+
+
+func _check_layout(lay: Dictionary, st: PackedByteArray, n: int, core: float, pad: Vector3) -> void:
+	var ids: Array[String] = ["depot", "bin", "bench", "locker", "bot_bay"]
+	for a: int in ids.size():
+		var pa: Vector3 = (lay[ids[a]] as Transform3D).origin
+		assert_lte(Vector2(pa.x, pa.z).length(), core + 0.01, "%s inside the clear core" % ids[a])
+		assert_true(_free_under(st, n, pa, FarYard.spot_r(ids[a])), "%s stands on open, reachable ground" % ids[a])
+		assert_gte(Vector2(pa.x - pad.x, pa.z - pad.z).length(), FarYard.ROCKET_R + FarYard.spot_r(ids[a]), "%s off the rocket" % ids[a])
+		if FarYard.SPOTS.has(ids[a]):
+			var e: Vector3 = (lay[ids[a]] as Transform3D) * Vector3(0, 0, ((FarYard.SPOTS[ids[a]] as Array)[2] as Vector2).y * 0.5 + 0.9)
+			assert_true(_free_under(st, n, e, 0.0), "%s's E point on open ground" % ids[a])
+		for b: int in range(a + 1, ids.size()):
+			if ids[a] == "depot" and ids[b] == "bin":
+				continue  # the bin is the depot's own
+			var pb: Vector3 = (lay[ids[b]] as Transform3D).origin
+			assert_gte(Vector2(pa.x - pb.x, pa.z - pb.z).length(), FarYard.spot_r(ids[a]) + FarYard.spot_r(ids[b]) + SiteReach.LANE_M - 0.01,
+				"a walking lane between %s and %s" % [ids[a], ids[b]])
+	assert_eq((lay["far"] as PackedStringArray).size(), 0, "all of it inside the core (%s)" % str(lay["far"]))
+
+
+func test_a_prefab_yard_on_open_ground_keeps_to_the_anchors() -> void:
+	var g: Array = _grid([])
+	var a: Array = _anchors()
+	var lay: Dictionary = await FarYard.pick_spots(a[0], a[1], a[2], [[Vector3(0, 0, 8.4), 0.5]], g[0], g[1], 12.0)
+	_check_layout(lay, g[0], g[1], 12.0, (a[2] as Transform3D).origin)
+	assert_eq(lay["depot"], a[0], "the bin bay on the depot anchor")
+	assert_eq(lay["bench"], a[1], "the workbench's spot on the bench anchor")
+	assert_eq((lay["moved"] as PackedStringArray).size(), 0)
+
+
+func test_a_prefab_yard_moves_out_of_buildings_and_stays_in_the_core() -> void:
+	# A building over the depot anchor and another where the Locker would go beside the bench.
+	var g: Array = _grid([[3.0, 0.5, 10.0, 7.0], [-10.0, -3.0, -3.5, 1.0]])
+	var a: Array = _anchors()
+	var lay: Dictionary = await FarYard.pick_spots(a[0], a[1], a[2], [[Vector3(0, 0, 8.4), 0.5]], g[0], g[1], 12.0)
+	_check_layout(lay, g[0], g[1], 12.0, (a[2] as Transform3D).origin)
+	assert_true((lay["moved"] as PackedStringArray).has("depot"), "the depot left the building")
+	assert_eq(lay["bench"], a[1], "the bench anchor was open: it stays")
+
+
+func test_a_prefab_yard_with_no_room_in_the_core_says_so() -> void:
+	var g: Array = _grid([[-12.5, -12.5, 12.5, 12.5]])
+	var a: Array = _anchors()
+	var lay: Dictionary = await FarYard.pick_spots(a[0], a[1], a[2], [], g[0], g[1], 12.0)
+	assert_gt((lay["far"] as PackedStringArray).size(), 0, "a cramped core is reported, not hidden")
+	for id: String in ["depot", "bench", "locker", "bot_bay"]:
+		var o: Vector3 = (lay[id] as Transform3D).origin
+		if not (lay["far"] as PackedStringArray).has(id + "(no room)"):
+			assert_true(_free_under(g[0], g[1], o, FarYard.spot_r(id)), "%s past the core still on open ground" % id)

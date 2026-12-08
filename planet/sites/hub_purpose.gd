@@ -293,6 +293,17 @@ func landmark(i: int) -> Dictionary:
 					if top == Vector3.ZERO:
 						top = (info["pos"] as Vector3) + Vector3(0, 14.0, 0)
 					return {"pos": xf * (info["pos"] as Vector3), "top": xf * top, "up": xf.basis.y.normalized()}
+			# [planet-looks] A prefab planet's own landmark: a content child with landmark_info() ->
+			# {kind, pos, top} in its own local space (StreetDressing's shape), e.g. TideSite's crane.
+			if c is Node3D and c.has_method("landmark_info") and (c as Node3D).is_inside_tree():
+				var li: Variant = c.call("landmark_info")
+				if li is Dictionary and str((li as Dictionary).get("kind", "")) != "" and (li as Dictionary).get("pos") is Vector3:
+					var cx: Transform3D = (c as Node3D).global_transform
+					var lp: Vector3 = (li as Dictionary)["pos"]
+					var lt: Vector3 = (li as Dictionary).get("top", Vector3.ZERO) if (li as Dictionary).get("top") is Vector3 else Vector3.ZERO
+					if lt == Vector3.ZERO:
+						lt = lp + Vector3(0, 14.0, 0)
+					return {"pos": cx * lp, "top": cx * lt, "up": cx.basis.y.normalized()}
 	var pad: Transform3D = sm.pad_xf(i)
 	var at: Vector3 = pad * Vector3(-9.0, 0.0, -6.0)
 	return {"pos": at, "top": at + pad.basis.y * 10.0, "up": pad.basis.y.normalized()}

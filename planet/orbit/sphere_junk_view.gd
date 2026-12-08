@@ -41,6 +41,22 @@ var _near := PackedInt32Array()
 var _t: float = 0.0
 var _last_cam := Vector3(INF, INF, INF)
 var _far_todo: Array[int] = []  # groups whose far mesh is still the near one (built one per frame)
+## [planet-looks] The planet's junk coat (PlanetLook.junk_coat: dust, frost, salt, rust): rgb and
+## amount in alpha. Alpha 0 (Verdance) adds nothing; otherwise one overlay on every junk MultiMesh.
+var coat := Color(1, 1, 1, 0)
+var _coat_mat: ShaderMaterial
+const COAT_SHADER := "res://planet/orbit/junk_coat.gdshader"
+
+
+func _coat_material() -> ShaderMaterial:
+	if coat.a <= 0.0:
+		return null
+	if _coat_mat == null:
+		_coat_mat = ShaderMaterial.new()
+		_coat_mat.shader = load(COAT_SHADER)
+		_coat_mat.set_shader_parameter("coat", Color(coat.r, coat.g, coat.b))
+		_coat_mat.set_shader_parameter("amount", coat.a)
+	return _coat_mat
 
 
 func setup(p_field: HexField) -> void:
@@ -81,7 +97,7 @@ func _group_for(model: String, vol: float, look: String = "") -> int:
 	var g: int = _g_model.size()
 	_groups[gkey] = g
 	_g_model.append(model)
-	var has: bool = model != "" and AssetLib.has_model(model)
+	var has: bool = model != "" and AssetLib.has_mesh(model)  # [planet-looks] procedural models too
 	var kit_mesh: Mesh = JunkLooks.look_mesh(look, 0) if look != "" and has else null
 	if kit_mesh == null:
 		look = ""
@@ -109,6 +125,7 @@ func _group_for(model: String, vol: float, look: String = "") -> int:
 		mmi.name = "Junk_%s%s" % [gkey.replace("#", "_"), "" if k == 0 else "_far"]
 		mmi.multimesh = mm
 		mmi.extra_cull_margin = 4.0
+		mmi.material_overlay = _coat_material()  # [planet-looks] null on Verdance
 		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if vol >= 1.2 and k == 0 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mmi.visible = false
 		add_child(mmi)
@@ -246,6 +263,14 @@ func rebuild_async(near: PackedInt32Array) -> void:
 				var m: String = str((md as Dictionary).get("id", "")) if md is Dictionary else str(md)
 				if m != "" and not todo.has(m) and not _groups.has(m) and AssetLib.has_model(m):
 					todo.append(m)
+		if sfield and not sfield.biome_set.is_empty():  # [planet-looks] the planet's own junk set (Verdance: none)
+			for tid2: Variant in (sfield.biome_set.get("models", {}) as Dictionary):
+				for md2: Variant in (sfield.biome_set["models"][tid2] as Array):
+					var m2: String = str((md2 as Dictionary).get("id", "")) if md2 is Dictionary else str(md2)
+					if m2 != "" and not todo.has(m2) and not _groups.has(m2) and AssetLib.has_mesh(m2):
+						todo.append(m2)
+						if not AssetLib.has_model(m2):  # procedural: its surfaces for the worker below
+							AssetLib.snapshot_model(m2)
 		if not todo.has("trashbag") and AssetLib.has_model("trashbag"):
 			todo.append("trashbag")
 		for fl: Array in SphereField.FLOATERS:  # the lakes' floating junk
@@ -417,7 +442,7 @@ func piece_mesh(pid: int) -> Mesh:
 	var g: int = _grp[pid] if pid < _grp.size() else -1
 	if g >= 0 and _g_look[g] != "":  # [art3] the piece flies off as what it was drawn as
 		return JunkLooks.look_mesh(_g_look[g], 0)
-	return AssetLib.model_mesh(m) if m != "" and AssetLib.has_model(m) else BoxMesh.new()
+	return AssetLib.model_mesh(m) if m != "" and AssetLib.has_mesh(m) else BoxMesh.new()
 
 
 ## [v2feel] The leftovers of a cell that just counted as clean: gone with a small poof each
