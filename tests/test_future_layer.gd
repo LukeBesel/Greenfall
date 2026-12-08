@@ -109,11 +109,20 @@ func test_level_up_rebuilds_and_sweeps() -> void:
 	w.add_child(fl)
 	fl.setup(w)
 	assert_eq(FutureLayer.count(fl.last_plan), 0)
-	var hid: int = int(w.hex_levels.levels.keys()[0])
+	# Most hexes get nothing now (restored land stays quiet): level up one that has a planter.
+	var hid: int = -1
+	for id: int in w.hex_levels.levels:
+		var one: Dictionary = FutureLayer._new_plan()
+		FutureLayer.plan_hex_at(one, layout, id, 2, PackedVector3Array(), field.hex_center(id), field.hex_size)
+		if not (one["planter"]["xf"] as Array).is_empty():
+			hid = id
+			break
+	assert_gt(hid, -1, "some hex gets a planter")
 	w.hex_levels.levels[hid] = 2
 	EventBus.hex_level_changed.emit(hid, 2)
 	await wait_process_frames(2)
-	assert_gt((fl.last_plan["line"]["xf"] as Array).size(), 0, "the levelled hex lights up")
+	assert_eq((fl.last_plan["planter"]["xf"] as Array).size(), 1, "the levelled hex gets its planter")
+	assert_eq((fl.last_plan["line"]["xf"] as Array).size(), 0, "and no light seams in the ground")
 	var sweeps: int = 0
 	for c: Node in fl.get_children():
 		if c is MeshInstance3D and c.name != "Aurora":
