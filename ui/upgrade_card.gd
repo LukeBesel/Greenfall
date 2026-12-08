@@ -58,6 +58,8 @@ func _ready() -> void:
 	_tag.add_theme_constant_override("outline_size", 0)
 	_tag.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	_tag.visible = false
+	_tag.mouse_filter = Control.MOUSE_FILTER_STOP  # [focus] hover it to read what it means
+	_tag.tooltip_text = tr("The most gain for the cubes it costs.")
 	top.add_child(_tag)
 	_desc = UITheme.label(tr(str(def.get("desc", ""))), 15, UITheme.MUTED)
 	_desc.autowrap_mode = TextServer.AUTOWRAP_WORD
@@ -214,6 +216,16 @@ func refresh() -> void:
 	_btn10.text = "x%d" % mini(10, maxi(can10, 2)) if can10 >= 2 else "x10"
 	_btnmax.disabled = not unlocked or maxed or can10 < 1
 	_btnmax.text = tr("Max (%d)") % can10 if can10 > 1 else tr("Max")
+	# [focus] What each button does, or why it can't (a dim button always says why).
+	var why: String = ""
+	if not unlocked:
+		why = Economy.lock_reason(upgrade_id)
+	elif maxed:
+		why = tr("Already at the top level.")
+	elif not _affordable:
+		why = ListDetail.need_text({"cubes": cost.to_float()})
+	_tip(_btn1, why if _btn1.disabled else TipPanel.text(tr("Buy one level"), _change.text, Currencies.cost_text({"cubes": cost.to_float()})))
+	_tip(_btnmax, why if _btnmax.disabled else tr("Buy every level your cubes can pay for."))
 	if _affordable or maxed or not unlocked or ratio >= 1.0:  # [ui4] locked: the lock line says why; never a negative "need"
 		_eta.text = ""
 	else:
@@ -230,6 +242,11 @@ func refresh() -> void:
 	add_theme_stylebox_override("panel", BenchKit.holo(Color(BenchKit.OK, 0.7) if _affordable else Color(BenchKit.HOLO, 0.2), BenchKit.CARD_BG, 0.9 if _affordable else 0.2, 10, 12))
 	modulate = Color(1, 1, 1, 0.55) if not unlocked else (Color.WHITE if _affordable or maxed else Color(0.82, 0.84, 0.86))
 	_bar.modulate = BenchKit.OK if _affordable else BenchKit.HOLO
+
+
+static func _tip(b: Control, t: String) -> void:
+	if b.tooltip_text != t:
+		b.tooltip_text = t
 
 
 ## Relative stat gain per cube spent (for the Best Value tag).

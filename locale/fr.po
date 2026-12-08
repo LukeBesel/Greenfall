@@ -32,7 +32,7 @@ msgstr "Base (Mk I, avant palier et rareté des pièces)"
 msgid "Base"
 msgstr "Base"
 
-#: autoload/Economy.gd:136 autoload/Economy.gd:138 ui/upgrade_card.gd:191
+#: autoload/Economy.gd:136 autoload/Economy.gd:138 ui/upgrade_card.gd:193
 msgid "%s Lv %d"
 msgstr "%s Niv %d"
 
@@ -397,7 +397,7 @@ msgstr "DÉCOLLAGE"
 msgid "Space / Esc  skip"
 msgstr "Espace / Échap  passer"
 
-#: automation/rocket_tiers.gd:57 ui/robot_card.gd:252
+#: automation/rocket_tiers.gd:57 ui/robot_card.gd:260
 msgid "Top tier"
 msgstr "Palier max"
 
@@ -1674,7 +1674,7 @@ msgid "%dh %02dm"
 msgstr "%dh %02dm"
 
 #: steam/demo_end_screen.gd:124 systems/remote_progress.gd:312 ui/globe_view.gd:758
-#: ui/upgrade_card.gd:260
+#: ui/upgrade_card.gd:277
 msgid "%d min"
 msgstr "%d min"
 
@@ -3422,6 +3422,16 @@ msgstr "Il ne reste que les grosses pièces"
 msgid "Glim is still scanning. Try again in a moment."
 msgstr "Glim scanne encore. Réessaie dans un instant."
 
+#: tools/focus_shot.gd:65 tools/title_walk.gd:153 tools/walk_opening.gd:866
+#: ui/main_menu.gd:413 ui/pause_menu.gd:91
+msgid "Quit"
+msgstr "Quitter"
+
+#: tools/focus_shot.gd:131 ui/glim_bench.gd:59 ui/hub_panel.gd:64
+#: ui/upgrades_panel.gd:144
+msgid "Upgrade"
+msgstr "Améliorer"
+
 #: tools/rewatch_check.gd:216 ui/codex_screen.gd:93 ui/pause_menu.gd:61
 msgid "Watch the opening again"
 msgstr "Revoir le début"
@@ -3461,11 +3471,6 @@ msgstr "Effacer et commencer"
 #: ui/pause_menu.gd:87
 msgid "Settings"
 msgstr "Paramètres"
-
-#: tools/title_walk.gd:153 tools/walk_opening.gd:866 ui/main_menu.gd:413
-#: ui/pause_menu.gd:91
-msgid "Quit"
-msgstr "Quitter"
 
 #: tools/ui_audit_run.gd:357 ui/locker_panel.gd:84 ui/telescope_view.gd:379
 msgid "Close"
@@ -3612,8 +3617,8 @@ msgstr "Prendre  (%d choix)"
 msgid "Milestone"
 msgstr "Jalon"
 
-#: ui/bench_bots.gd:15 ui/build_panel.gd:101 ui/robot_card.gd:110
-#: ui/robot_card.gd:245 ui/upgrades_screen.gd:14 ui/yard_builds_panel.gd:17
+#: ui/bench_bots.gd:15 ui/build_panel.gd:101 ui/robot_card.gd:114
+#: ui/robot_card.gd:249 ui/upgrades_screen.gd:14 ui/yard_builds_panel.gd:17
 msgid "Build"
 msgstr "Construire"
 
@@ -3629,7 +3634,7 @@ msgstr "Flotte"
 msgid "Fabricator"
 msgstr "Fabricateur"
 
-#: ui/bench_kit.gd:163 ui/upgrade_card.gd:223
+#: ui/bench_kit.gd:163 ui/upgrade_card.gd:235
 msgid "need %s"
 msgstr "manque %s"
 
@@ -4581,10 +4586,6 @@ msgstr "[%s] placer   [%s] tourner   [%s / %s] objet   [%s] ramasser   [%s] term
 msgid "Picked up: %s. Put it down somewhere else, or leave it in storage."
 msgstr "Ramassé : %s. Pose-le ailleurs, ou laisse-le en réserve."
 
-#: ui/glim_bench.gd:59 ui/hub_panel.gd:64 ui/upgrades_panel.gd:144
-msgid "Upgrade"
-msgstr "Améliorer"
-
 #: ui/glim_panel.gd:40
 msgid "GLIM"
 msgstr "GLIM"
@@ -4725,7 +4726,7 @@ msgstr "du sol autour de tes bases est propre"
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "de la planète reconquis  ·  %s sur %s hexagones de terre"
 
-#: ui/goals_panel.gd:231 ui/list_detail.gd:509 ui/objective_card.gd:358
+#: ui/goals_panel.gd:231 ui/list_detail.gd:510 ui/objective_card.gd:358
 msgid "DONE"
 msgstr "FAIT"
 
@@ -4988,67 +4989,76 @@ msgstr "◢ PIÈCE ENTERRÉE %d%%"
 msgid "Nothing here yet. Keep playing."
 msgstr "Rien ici pour l'instant. Continue à jouer."
 
-#: ui/list_detail.gd:386 ui/upgrade_card.gd:85
+#: ui/list_detail.gd:386 ui/list_detail.gd:751 ui/upgrade_card.gd:87
 msgid "Buy"
 msgstr "Acheter"
 
-#: ui/list_detail.gd:505
+#: ui/list_detail.gd:506
 msgid "LOCKED"
 msgstr "VERROUILLÉ"
 
-#: ui/list_detail.gd:513 ui/profile_picker.gd:97
+#: ui/list_detail.gd:514 ui/profile_picker.gd:97
 msgid "ACTIVE"
 msgstr "ACTIF"
 
-#: ui/list_detail.gd:534
+#: ui/list_detail.gd:535
 msgid "FREE"
 msgstr "GRATUIT"
 
-#: ui/list_detail.gd:696
+#: ui/list_detail.gd:700
 msgid "LOCKED.  To unlock: %s"
 msgstr "VERROUILLÉ.  Pour débloquer : %s"
 
-#: ui/list_detail.gd:696
+#: ui/list_detail.gd:700 ui/list_detail.gd:732
 msgid "Locked. Keep playing to unlock it."
 msgstr "Verrouillé. Continue à jouer pour le débloquer."
 
-#: ui/list_detail.gd:699
+#: ui/list_detail.gd:703
 msgid "REQUIRES   %s"
 msgstr "REQUIS   %s"
 
-#: ui/list_detail.gd:702
+#: ui/list_detail.gd:706
 msgid "You can buy this now!"
 msgstr "Tu peux l'acheter maintenant !"
 
 #: ui/list_detail.gd:722
+#: ui/list_detail.gd:732
+msgid "To unlock: %s"
+msgstr "Pour débloquer : %s"
+
+#: ui/list_detail.gd:761
+msgid "Level"
+msgstr "Niveau"
+
+#: ui/list_detail.gd:762
 msgid "Now"
 msgstr "Actuel"
 
-#: ui/list_detail.gd:723
+#: ui/list_detail.gd:763
 msgid "Next"
 msgstr "Suivant"
 
-#: ui/list_detail.gd:724
+#: ui/list_detail.gd:764
 msgid "Cost"
 msgstr "Coût"
 
-#: ui/list_detail.gd:775
+#: ui/list_detail.gd:815
 msgid "Need %s."
 msgstr "Il manque %s."
 
-#: ui/list_detail.gd:775 ui/list_detail.gd:787
+#: ui/list_detail.gd:815 ui/list_detail.gd:827
 msgid "%s more %s"
 msgstr "%s %s"
 
-#: ui/list_detail.gd:789
+#: ui/list_detail.gd:829
 msgid "Pick up trash to earn them."
 msgstr "Ramasse des déchets pour en gagner."
 
-#: ui/list_detail.gd:789
+#: ui/list_detail.gd:829
 msgid "Dig up parts and salvage junk to get them."
 msgstr "Déterre des pièces et démonte de la ferraille pour en avoir."
 
-#: ui/list_detail.gd:792
+#: ui/list_detail.gd:832
 msgid "Need %s. %s"
 msgstr "Il te manque encore %s. %s"
 
@@ -5356,6 +5366,10 @@ msgstr "Radio  [%s]"
 #: ui/pause_menu.gd:82 data/achievements.json:achievements[home_relics].name
 msgid "Keepsakes"
 msgstr "Souvenirs"
+
+#: ui/pause_menu.gd:92
+msgid "Saves the game and goes back to the title screen."
+msgstr "Sauvegarde la partie et revient à l'écran titre."
 
 #: ui/photo_filters.gd:11
 msgid "Natural"
@@ -5727,65 +5741,89 @@ msgstr "%s annulée. Cubes remboursés."
 msgid "Crew"
 msgstr "Équipe"
 
-#: ui/robot_card.gd:90
+#: ui/robot_card.gd:84
+msgid "Crew spots: how many robots of this kind can work at this base."
+msgstr "Places d'équipe : combien de robots de ce type peuvent travailler dans cette base."
+
+#: ui/robot_card.gd:92
 msgid "Tier"
 msgstr "Niveau"
 
-#: ui/robot_card.gd:130
+#: ui/robot_card.gd:98
+msgid "Tier: a higher tier makes every robot of this kind work faster."
+msgstr "Niveau : un niveau plus haut fait travailler plus vite chaque robot de ce type."
+
+#: ui/robot_card.gd:134
 msgid "Fleet upgrades"
 msgstr "Améliorations de flotte"
 
-#: ui/robot_card.gd:145
+#: ui/robot_card.gd:149
 msgid "Open Research"
 msgstr "Ouvrir la Recherche"
 
-#: ui/robot_card.gd:188
+#: ui/robot_card.gd:192
 msgid "Lv %d  ·  %s%s (max)"
 msgstr "Niv %d  ·  %s%s (max)"
 
-#: ui/robot_card.gd:189 ui/upgrade_card.gd:87 ui/upgrade_card.gd:216
+#: ui/robot_card.gd:193 ui/upgrade_card.gd:89 ui/upgrade_card.gd:218
 msgid "Max"
 msgstr "Max"
 
-#: ui/robot_card.gd:195
+#: ui/robot_card.gd:199
 msgid "+  %s cubes"
 msgstr "+  %s cubes"
 
-#: ui/robot_card.gd:197
+#: ui/robot_card.gd:201
 msgid "Need %s more cubes"
 msgstr "Il manque %s cubes"
 
-#: ui/robot_card.gd:223
+#: ui/robot_card.gd:227
 msgid "Unlock with research: %s"
 msgstr "Se débloque par la recherche : %s"
 
-#: ui/robot_card.gd:233
+#: ui/robot_card.gd:237
 msgid "%d built  ·  full: more spots with hub levels"
 msgstr "%d construits  ·  complet : plus de places avec les niveaux de base"
 
-#: ui/robot_card.gd:233
+#: ui/robot_card.gd:237
 msgid "%d built  ·  %d free"
 msgstr "%d construits  ·  %d libres"
 
-#: ui/robot_card.gd:237
+#: ui/robot_card.gd:241
 msgid "Water Tanks %d / %d  ·  place them from the Command view"
 msgstr "Réservoirs d'eau %d / %d  ·  à placer depuis la vue Commande"
 
-#: ui/robot_card.gd:245
+#: ui/robot_card.gd:249
 msgid "Build first"
 msgstr "Construire le premier"
 
-#: ui/robot_card.gd:251
+#: ui/robot_card.gd:253
+msgid "Build one more"
+msgstr "En construire un de plus"
+
+#: ui/robot_card.gd:259
 msgid "top tier"
 msgstr "niveau max"
 
-#: ui/robot_card.gd:257
+#: ui/robot_card.gd:262
+msgid "Already at the top tier."
+msgstr "Déjà au niveau max."
+
+#: ui/robot_card.gd:266
 msgid "next: x%s work speed"
 msgstr "suivant : vitesse de travail x%s"
 
-#: ui/robot_card.gd:258 ui/rockets_panel.gd:126 ui/yard_builds_panel.gd:126
+#: ui/robot_card.gd:267 ui/rockets_panel.gd:126 ui/yard_builds_panel.gd:126
 msgid "Upgrade to %s"
 msgstr "Améliorer en %s"
+
+#: ui/robot_card.gd:272
+msgid "Every robot of this kind works faster."
+msgstr "Chaque robot de ce type travaille plus vite."
+
+#: ui/robot_card.gd:274
+msgid "Build one first."
+msgstr "Construis-en d'abord un."
 
 #: ui/rocket_picker.gd:63 ui/rockets_panel.gd:108
 msgid "ROCKET"
@@ -6477,39 +6515,55 @@ msgstr "Niv 0"
 msgid "BEST VALUE"
 msgstr "MEILLEUR RAPPORT"
 
-#: ui/upgrade_card.gd:180
+#: ui/upgrade_card.gd:62
+msgid "The most gain for the cubes it costs."
+msgstr "Le plus grand gain pour les cubes dépensés."
+
+#: ui/upgrade_card.gd:182
 msgid "Lv %d%s"
 msgstr "Niv %d%s"
 
-#: ui/upgrade_card.gd:185
+#: ui/upgrade_card.gd:187
 msgid "Build the %s first (Build tab)"
 msgstr "Construis d'abord : %s (onglet Construire)"
 
-#: ui/upgrade_card.gd:192
+#: ui/upgrade_card.gd:194
 msgid "Requires %s"
 msgstr "Nécessite %s"
 
-#: ui/upgrade_card.gd:196
+#: ui/upgrade_card.gd:198
 msgid "%s%s  (max)"
 msgstr "%s%s  (max)"
 
-#: ui/upgrade_card.gd:199
+#: ui/upgrade_card.gd:201
 msgid "Off  →  On"
 msgstr "Off  →  On"
 
-#: ui/upgrade_card.gd:206
+#: ui/upgrade_card.gd:208
 msgid "MAX"
 msgstr "MAX"
 
-#: ui/upgrade_card.gd:216
+#: ui/upgrade_card.gd:218
 msgid "Max (%d)"
 msgstr "Max (%d)"
 
-#: ui/upgrade_card.gd:223
+#: ui/upgrade_card.gd:224
+msgid "Already at the top level."
+msgstr "Déjà au niveau le plus haut."
+
+#: ui/upgrade_card.gd:227
+msgid "Buy one level"
+msgstr "Acheter un niveau"
+
+#: ui/upgrade_card.gd:228
+msgid "Buy every level your cubes can pay for."
+msgstr "Achète tous les niveaux que tes cubes peuvent payer."
+
+#: ui/upgrade_card.gd:235
 msgid "need %s · ~%s"
 msgstr "manque %s · ~%s"
 
-#: ui/upgrade_card.gd:228
+#: ui/upgrade_card.gd:240
 msgid "Where it comes from:  %s"
 msgstr "D'où ça vient :  %s"
 

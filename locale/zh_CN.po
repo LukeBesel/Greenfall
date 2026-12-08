@@ -32,7 +32,7 @@ msgstr "基础（Mk I，未计等级和零件稀有度）"
 msgid "Base"
 msgstr "基础"
 
-#: autoload/Economy.gd:136 autoload/Economy.gd:138 ui/upgrade_card.gd:191
+#: autoload/Economy.gd:136 autoload/Economy.gd:138 ui/upgrade_card.gd:193
 msgid "%s Lv %d"
 msgstr "%s %d 级"
 
@@ -397,7 +397,7 @@ msgstr "升空"
 msgid "Space / Esc  skip"
 msgstr "空格 / Esc  跳过"
 
-#: automation/rocket_tiers.gd:57 ui/robot_card.gd:252
+#: automation/rocket_tiers.gd:57 ui/robot_card.gd:260
 msgid "Top tier"
 msgstr "最高等级"
 
@@ -1668,7 +1668,7 @@ msgid "%dh %02dm"
 msgstr "%d时%02d分"
 
 #: steam/demo_end_screen.gd:124 systems/remote_progress.gd:312 ui/globe_view.gd:758
-#: ui/upgrade_card.gd:260
+#: ui/upgrade_card.gd:277
 msgid "%d min"
 msgstr "%d 分钟"
 
@@ -3410,6 +3410,16 @@ msgstr "只剩大件了"
 msgid "Glim is still scanning. Try again in a moment."
 msgstr "Glim 还在扫描。稍后再试。"
 
+#: tools/focus_shot.gd:65 tools/title_walk.gd:153 tools/walk_opening.gd:866
+#: ui/main_menu.gd:413 ui/pause_menu.gd:91
+msgid "Quit"
+msgstr "退出"
+
+#: tools/focus_shot.gd:131 ui/glim_bench.gd:59 ui/hub_panel.gd:64
+#: ui/upgrades_panel.gd:144
+msgid "Upgrade"
+msgstr "升级"
+
 #: tools/rewatch_check.gd:216 ui/codex_screen.gd:93 ui/pause_menu.gd:61
 msgid "Watch the opening again"
 msgstr "再看一遍开头"
@@ -3449,11 +3459,6 @@ msgstr "删除并开始"
 #: ui/pause_menu.gd:87
 msgid "Settings"
 msgstr "设置"
-
-#: tools/title_walk.gd:153 tools/walk_opening.gd:866 ui/main_menu.gd:413
-#: ui/pause_menu.gd:91
-msgid "Quit"
-msgstr "退出"
 
 #: tools/ui_audit_run.gd:357 ui/locker_panel.gd:84 ui/telescope_view.gd:379
 msgid "Close"
@@ -3600,8 +3605,8 @@ msgstr "领取（%d 次选择）"
 msgid "Milestone"
 msgstr "里程碑"
 
-#: ui/bench_bots.gd:15 ui/build_panel.gd:101 ui/robot_card.gd:110
-#: ui/robot_card.gd:245 ui/upgrades_screen.gd:14 ui/yard_builds_panel.gd:17
+#: ui/bench_bots.gd:15 ui/build_panel.gd:101 ui/robot_card.gd:114
+#: ui/robot_card.gd:249 ui/upgrades_screen.gd:14 ui/yard_builds_panel.gd:17
 msgid "Build"
 msgstr "建造"
 
@@ -3617,7 +3622,7 @@ msgstr "车队"
 msgid "Fabricator"
 msgstr "制造机"
 
-#: ui/bench_kit.gd:163 ui/upgrade_card.gd:223
+#: ui/bench_kit.gd:163 ui/upgrade_card.gd:235
 msgid "need %s"
 msgstr "还差%s"
 
@@ -4565,10 +4570,6 @@ msgstr "[%s] 放置   [%s] 旋转   [%s / %s] 物品   [%s] 拿起   [%s] 完成
 msgid "Picked up: %s. Put it down somewhere else, or leave it in storage."
 msgstr "已拿起：%s。把它放到别处，或者先收进仓库。"
 
-#: ui/glim_bench.gd:59 ui/hub_panel.gd:64 ui/upgrades_panel.gd:144
-msgid "Upgrade"
-msgstr "升级"
-
 #: ui/glim_panel.gd:40
 msgid "GLIM"
 msgstr "GLIM"
@@ -4709,7 +4710,7 @@ msgstr "基地周围的土地已清理干净"
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "的星球已收复  ·  %s / %s 个陆地六角格"
 
-#: ui/goals_panel.gd:231 ui/list_detail.gd:509 ui/objective_card.gd:358
+#: ui/goals_panel.gd:231 ui/list_detail.gd:510 ui/objective_card.gd:358
 msgid "DONE"
 msgstr "完成"
 
@@ -4972,67 +4973,76 @@ msgstr "◢ 埋藏零件 %d%%"
 msgid "Nothing here yet. Keep playing."
 msgstr "这里还什么都没有。继续游戏吧。"
 
-#: ui/list_detail.gd:386 ui/upgrade_card.gd:85
+#: ui/list_detail.gd:386 ui/list_detail.gd:751 ui/upgrade_card.gd:87
 msgid "Buy"
 msgstr "购买"
 
-#: ui/list_detail.gd:505
+#: ui/list_detail.gd:506
 msgid "LOCKED"
 msgstr "未解锁"
 
-#: ui/list_detail.gd:513 ui/profile_picker.gd:97
+#: ui/list_detail.gd:514 ui/profile_picker.gd:97
 msgid "ACTIVE"
 msgstr "进行中"
 
-#: ui/list_detail.gd:534
+#: ui/list_detail.gd:535
 msgid "FREE"
 msgstr "免费"
 
-#: ui/list_detail.gd:696
+#: ui/list_detail.gd:700
 msgid "LOCKED.  To unlock: %s"
 msgstr "未解锁。  解锁方法：%s"
 
-#: ui/list_detail.gd:696
+#: ui/list_detail.gd:700 ui/list_detail.gd:732
 msgid "Locked. Keep playing to unlock it."
 msgstr "未解锁。继续玩就能解锁。"
 
-#: ui/list_detail.gd:699
+#: ui/list_detail.gd:703
 msgid "REQUIRES   %s"
 msgstr "需要   %s"
 
-#: ui/list_detail.gd:702
+#: ui/list_detail.gd:706
 msgid "You can buy this now!"
 msgstr "现在可以买了！"
 
 #: ui/list_detail.gd:722
+#: ui/list_detail.gd:732
+msgid "To unlock: %s"
+msgstr "解锁方法：%s"
+
+#: ui/list_detail.gd:761
+msgid "Level"
+msgstr "等级"
+
+#: ui/list_detail.gd:762
 msgid "Now"
 msgstr "当前"
 
-#: ui/list_detail.gd:723
+#: ui/list_detail.gd:763
 msgid "Next"
 msgstr "下一级"
 
-#: ui/list_detail.gd:724
+#: ui/list_detail.gd:764
 msgid "Cost"
 msgstr "费用"
 
-#: ui/list_detail.gd:775
+#: ui/list_detail.gd:815
 msgid "Need %s."
 msgstr "还需要 %s。"
 
-#: ui/list_detail.gd:775 ui/list_detail.gd:787
+#: ui/list_detail.gd:815 ui/list_detail.gd:827
 msgid "%s more %s"
 msgstr "%s %s"
 
-#: ui/list_detail.gd:789
+#: ui/list_detail.gd:829
 msgid "Pick up trash to earn them."
 msgstr "捡垃圾就能赚到。"
 
-#: ui/list_detail.gd:789
+#: ui/list_detail.gd:829
 msgid "Dig up parts and salvage junk to get them."
 msgstr "挖出零件、拆解废料就能得到。"
 
-#: ui/list_detail.gd:792
+#: ui/list_detail.gd:832
 msgid "Need %s. %s"
 msgstr "还差 %s。%s"
 
@@ -5340,6 +5350,10 @@ msgstr "收音机  [%s]"
 #: ui/pause_menu.gd:82 data/achievements.json:achievements[home_relics].name
 msgid "Keepsakes"
 msgstr "纪念品"
+
+#: ui/pause_menu.gd:92
+msgid "Saves the game and goes back to the title screen."
+msgstr "保存游戏并返回标题画面。"
 
 #: ui/photo_filters.gd:11
 msgid "Natural"
@@ -5710,65 +5724,89 @@ msgstr "%s 已取消。方块已退还。"
 msgid "Crew"
 msgstr "小队"
 
-#: ui/robot_card.gd:90
+#: ui/robot_card.gd:84
+msgid "Crew spots: how many robots of this kind can work at this base."
+msgstr "小队名额：这个基地能容纳多少台这种机器人工作。"
+
+#: ui/robot_card.gd:92
 msgid "Tier"
 msgstr "等级"
 
-#: ui/robot_card.gd:130
+#: ui/robot_card.gd:98
+msgid "Tier: a higher tier makes every robot of this kind work faster."
+msgstr "等级：等级越高，这种机器人都干得越快。"
+
+#: ui/robot_card.gd:134
 msgid "Fleet upgrades"
 msgstr "车队升级"
 
-#: ui/robot_card.gd:145
+#: ui/robot_card.gd:149
 msgid "Open Research"
 msgstr "打开研究"
 
-#: ui/robot_card.gd:188
+#: ui/robot_card.gd:192
 msgid "Lv %d  ·  %s%s (max)"
 msgstr "%d级  ·  %s%s（满级）"
 
-#: ui/robot_card.gd:189 ui/upgrade_card.gd:87 ui/upgrade_card.gd:216
+#: ui/robot_card.gd:193 ui/upgrade_card.gd:89 ui/upgrade_card.gd:218
 msgid "Max"
 msgstr "满级"
 
-#: ui/robot_card.gd:195
+#: ui/robot_card.gd:199
 msgid "+  %s cubes"
 msgstr "+  %s 方块"
 
-#: ui/robot_card.gd:197
+#: ui/robot_card.gd:201
 msgid "Need %s more cubes"
 msgstr "还差%s个方块"
 
-#: ui/robot_card.gd:223
+#: ui/robot_card.gd:227
 msgid "Unlock with research: %s"
 msgstr "通过研究解锁：%s"
 
-#: ui/robot_card.gd:233
+#: ui/robot_card.gd:237
 msgid "%d built  ·  full: more spots with hub levels"
 msgstr "已建%d台  ·  已满：基地升级可增加名额"
 
-#: ui/robot_card.gd:233
+#: ui/robot_card.gd:237
 msgid "%d built  ·  %d free"
 msgstr "已建%d台  ·  空位%d"
 
-#: ui/robot_card.gd:237
+#: ui/robot_card.gd:241
 msgid "Water Tanks %d / %d  ·  place them from the Command view"
 msgstr "储水罐 %d / %d  ·  在指挥视图中放置"
 
-#: ui/robot_card.gd:245
+#: ui/robot_card.gd:249
 msgid "Build first"
 msgstr "建造第一台"
 
-#: ui/robot_card.gd:251
+#: ui/robot_card.gd:253
+msgid "Build one more"
+msgstr "再造一台"
+
+#: ui/robot_card.gd:259
 msgid "top tier"
 msgstr "最高等级"
 
-#: ui/robot_card.gd:257
+#: ui/robot_card.gd:262
+msgid "Already at the top tier."
+msgstr "已经是最高等级。"
+
+#: ui/robot_card.gd:266
 msgid "next: x%s work speed"
 msgstr "下一级：工作速度x%s"
 
-#: ui/robot_card.gd:258 ui/rockets_panel.gd:126 ui/yard_builds_panel.gd:126
+#: ui/robot_card.gd:267 ui/rockets_panel.gd:126 ui/yard_builds_panel.gd:126
 msgid "Upgrade to %s"
 msgstr "升级到 %s"
+
+#: ui/robot_card.gd:272
+msgid "Every robot of this kind works faster."
+msgstr "这种机器人都会干得更快。"
+
+#: ui/robot_card.gd:274
+msgid "Build one first."
+msgstr "先造一台。"
 
 #: ui/rocket_picker.gd:63 ui/rockets_panel.gd:108
 msgid "ROCKET"
@@ -6460,39 +6498,55 @@ msgstr "0 级"
 msgid "BEST VALUE"
 msgstr "最划算"
 
-#: ui/upgrade_card.gd:180
+#: ui/upgrade_card.gd:62
+msgid "The most gain for the cubes it costs."
+msgstr "花同样的方块，提升最多。"
+
+#: ui/upgrade_card.gd:182
 msgid "Lv %d%s"
 msgstr "%d 级%s"
 
-#: ui/upgrade_card.gd:185
+#: ui/upgrade_card.gd:187
 msgid "Build the %s first (Build tab)"
 msgstr "先建造%s（建造页签）"
 
-#: ui/upgrade_card.gd:192
+#: ui/upgrade_card.gd:194
 msgid "Requires %s"
 msgstr "需要%s"
 
-#: ui/upgrade_card.gd:196
+#: ui/upgrade_card.gd:198
 msgid "%s%s  (max)"
 msgstr "%s%s（满级）"
 
-#: ui/upgrade_card.gd:199
+#: ui/upgrade_card.gd:201
 msgid "Off  →  On"
 msgstr "关  →  开"
 
-#: ui/upgrade_card.gd:206
+#: ui/upgrade_card.gd:208
 msgid "MAX"
 msgstr "满级"
 
-#: ui/upgrade_card.gd:216
+#: ui/upgrade_card.gd:218
 msgid "Max (%d)"
 msgstr "满级（%d）"
 
-#: ui/upgrade_card.gd:223
+#: ui/upgrade_card.gd:224
+msgid "Already at the top level."
+msgstr "已经是最高级。"
+
+#: ui/upgrade_card.gd:227
+msgid "Buy one level"
+msgstr "购买一级"
+
+#: ui/upgrade_card.gd:228
+msgid "Buy every level your cubes can pay for."
+msgstr "用你的方块买下能买的所有等级。"
+
+#: ui/upgrade_card.gd:235
 msgid "need %s · ~%s"
 msgstr "还差%s · 约%s"
 
-#: ui/upgrade_card.gd:228
+#: ui/upgrade_card.gd:240
 msgid "Where it comes from:  %s"
 msgstr "来源：  %s"
 
