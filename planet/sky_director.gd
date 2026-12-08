@@ -277,6 +277,8 @@ var player_fn: Callable  # () -> Vector3: the player's world position (local tim
 var eye_fn: Callable     # () -> Vector3: the camera position (sky zenith, cloud deck)
 var space_fn: Callable   # () -> bool: seen from orbit (black space)
 var clean_fn: Callable   # () -> float: 0..1 cleaned share of the planet (haze lifts)
+var local_clean_fn: Callable  # () -> float: 0..1 cleaned share of the land round the player (planet/local_air.gd)
+var rain: float = 0.0  # 0..1 a shower over the player (planet/rainfall.gd): a dimmer sun, softer far land
 var fog_scale: float = 1.0  # set by the view: Command height wants thinner fog
 var clouds: float = 0.35  # cloud cover 0..1
 var daylight: float = 1.0  # 0 night .. 1 day under the player
@@ -379,7 +381,9 @@ func _process_sphere(delta: float) -> void:
 		_clean_t = 4.0
 		_clean = float(clean_fn.call()) if clean_fn.is_valid() else 0.0
 	var clean: float = _clean
-	var target: float = 1.0 - clampf(clean * 8.0 + float(GameState.stats.get("air_filtered", 0.0)) * 0.0005 + clear_bonus, 0.0, 0.85)
+	# The air clears where the land round the player is clean, and everywhere as the planet is.
+	var local: float = float(local_clean_fn.call()) if local_clean_fn.is_valid() else 0.0
+	var target: float = LocalAir.haze_target(clean, float(GameState.stats.get("air_filtered", 0.0)), clear_bonus, local)
 	haze = lerpf(haze, target, clampf(delta * 0.2, 0.0, 1.0))
 	_cloud_t += delta
 	if not weather_frozen:
@@ -444,6 +448,7 @@ func _apply_sphere() -> void:
 	sky_shader.set_shader_parameter("clouds", clouds)
 	sky_shader.set_shader_parameter("cloud_t", _cloud_t)
 	sky_shader.set_shader_parameter("storm", clampf(maxf(storm, film_dust), 0.0, 1.0))
+	sky_shader.set_shader_parameter("rain", clampf(rain, 0.0, 1.0))
 	sky_shader.set_shader_parameter("night_lift", night_lift())
 	sky_shader.set_shader_parameter("night_dark", clampf(night_dark, 0.0, 1.0))
 	# Ambient and exposure: the night side keeps a readable blue fill (owner: nights not too dark).
@@ -512,6 +517,11 @@ func _apply_sphere() -> void:
 		var st: float = clampf(storm, 0.0, 1.0)
 		env.fog_light_color = env.fog_light_color.lerp(Color(0.78, 0.6, 0.4) * lerpf(0.35, 1.0, day), st * 0.85)
 		env.fog_density = lerpf(env.fog_density, 0.012, st)
+	if rain > 0.0:  # under a shower: the sun behind the deck, grey distance
+		sun.light_energy *= 1.0 - 0.35 * rain
+		companion.light_energy *= 1.0 - 0.35 * rain
+		env.fog_density *= 1.0 + 1.6 * rain
+		env.fog_light_color = env.fog_light_color.lerp(Color(0.62, 0.66, 0.72) * lerpf(0.3, 1.0, day), 0.5 * rain)
 	sky_shader.set_shader_parameter("fog_col", env.fog_light_color)  # [v5look]
 
 
