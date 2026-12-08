@@ -162,6 +162,7 @@ func _wire_survey() -> void:
 			flown.append(to_i)
 		GameState.orbit["hubs_flown"] = flown)
 	purpose = HubPurpose.attach(self)  # [v6hubs] every hub's purpose: arrival, local steps, the wake
+	PlaceLines.attach(purpose)  # [place] WREN's line about each base, once each (story/place_lines.gd)
 	FarYard.attach(self)  # [v10base] every far base's bin, and the build spots for its bench, locker and Bot Bay
 	keepers = BaseKeepers.attach(self)  # [v6pace] woken bases clean their own region while Lumi is away
 	picker.planet_line_fn = func() -> String: return tr("Bases restored: %d of %d") % [HubPlan.restored_main(sm.planet_id), HubPlan.main_total(sm.planet_id)] if HubPlan.has_plan(sm.planet_id) else ""
