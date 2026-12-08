@@ -48,13 +48,16 @@ func _ready() -> void:
 	add_child(sun)
 	var ground := MeshInstance3D.new()
 	var pm := PlaneMesh.new()
-	pm.size = Vector2(40, 40)
+	pm.size = Vector2(60, 60)
 	pm.material = AssetLib.pbr_material("road_damaged", 8.0)
 	ground.mesh = pm
 	add_child(ground)
 
 	if DevHooks.has("poses"):
 		_build_poses()
+		return
+	if DevHooks.has("life"):
+		_build_life()
 		return
 	var x: float = 4.9
 	for look: String in LOOKS:
@@ -156,9 +159,50 @@ func _build_poses() -> void:
 	]
 
 
-func _pose_bot(type_id: String, lk: String, x: float) -> RobotVisual:
+## --life[=look]: how a robot carries itself (BotLife), from stills. For the Scoopie and the Haul
+## Bug: ready; looking at Lumi, who stands beside them; resting after a while with no job;
+## waiting for something only the player can give. Views: life_scoopie, life_haulbug, life_look, life_rest.
+func _build_life() -> void:
+	var lk: String = DevHooks.get_s("life", "salvage")
+	if not lk in LOOKS:
+		lk = "salvage"
+	var scr: GDScript = load("res://player/patch_model.gd")
+	var z: float = 0.0
+	for type_id: String in ["scoopie", "haulbug"]:
+		var x: float = 3.6
+		for state: int in [CrewTalk.MOVE, CrewTalk.IDLE, CrewTalk.IDLE, CrewTalk.HELP]:
+			var v := _pose_bot(type_id, lk, x, z)
+			var l := BotLife.new()
+			add_child(l)
+			l.set_temper("Pip")
+			var col: int = int(round((3.6 - x) / 2.4))
+			var lumi := Vector3.ZERO
+			if col == 1:
+				var patch: Node3D = scr.new()
+				patch.position = Vector3(x + 1.25, 0, z - 0.5)
+				patch.rotation_degrees.y = 100.0
+				add_child(patch)
+				lumi = patch.position + Vector3(0, BotLife.LOOK_UP_M, 0)
+			for i: int in (1400 if col == 2 else 150):
+				l.tick(v, 0.05, CrewTalk.IDLE if col == 0 else state, 0.0, v.global_position, lumi, 2.0, 0.0)
+				v.animate(0.0, false, 0.05)
+			x -= 2.4
+		z += 12.0
+	_frozen = true
+	_cam = Camera3D.new()
+	add_child(_cam)
+	_cam.current = true
+	_views = [
+		["life_scoopie", Vector3(0.0, 1.9, -7.2), Vector3(0.0, 0.5, 0), 40.0],
+		["life_haulbug", Vector3(0.0, 1.9, 4.8), Vector3(0.0, 0.5, 12.0), 40.0],
+		["life_look", Vector3(1.9, 1.3, -3.0), Vector3(1.5, 0.6, 0), 40.0],
+		["life_rest", Vector3(-1.2, 1.2, -2.6), Vector3(-1.2, 0.6, 0), 40.0],
+	]
+
+
+func _pose_bot(type_id: String, lk: String, x: float, z: float = 0.0) -> RobotVisual:
 	var holder := Node3D.new()
-	holder.position = Vector3(x, 0.05 if lk == "hover" else 0.0, 0)
+	holder.position = Vector3(x, 0.05 if lk == "hover" else 0.0, z)
 	holder.rotation_degrees.y = -35.0
 	add_child(holder)
 	var v := RobotVisual.new()
