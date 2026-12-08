@@ -390,6 +390,17 @@ job_walk_planets_all() {
 	run walk_planets_all -- --fresh --orbit --no-intro --walk-planets --walk-planets-all --quit-after=2400 --save-dir=check_exit_planets_all_$$
 }
 
+job_home_rocket_save() {
+	# [journey] A save from before the walk that built its rocket at home still flies to Garden Row.
+	if tools/check_home_rocket_save.sh >screenshots/check_exit_home_rocket.log 2>&1; then
+		echo "[check_exit] PASS home_rocket_save (an old save with the rocket built at home flies to Garden Row)"
+	else
+		echo "[check_exit] FAIL home_rocket_save: see screenshots/check_exit_home_rocket.log"
+		grep "^\[home-rocket\] FAIL" screenshots/check_exit_home_rocket.log | head -10
+		fail=1
+	fi
+}
+
 job_quit15() {
 	run quit15 -- --fresh --quit-after=15
 }

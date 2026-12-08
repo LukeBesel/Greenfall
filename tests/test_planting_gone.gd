@@ -143,4 +143,5 @@ func test_card_on_the_seed_step_moves_on() -> void:
 	assert_eq(Objectives.remap_step(Objectives.ORDER_V4.find("hex2"), Objectives.ORDER_V4, now), now.find("hex3"))
 	assert_eq(Objectives.remap_step(Objectives.ORDER_V4.find("map"), Objectives.ORDER_V4, now), now.find("base2"))
 	assert_eq(Objectives.remap_step(Objectives.ORDER_V4.find("scoop_size"), Objectives.ORDER_V4, now), now.find("baler"))
-	assert_eq(Objectives.remap_step(Objectives.ORDER_V4.find("shuttle"), Objectives.ORDER_V4, now), now.find("shuttle"))
+	# [journey] Saving up for the rocket at home in the old order: the walk to Garden Row comes first now.
+	assert_eq(Objectives.remap_step(Objectives.ORDER_V4.find("shuttle"), Objectives.ORDER_V4, now), now.find("hub_fly_2"))
