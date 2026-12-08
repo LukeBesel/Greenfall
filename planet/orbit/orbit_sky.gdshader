@@ -27,6 +27,7 @@ uniform float storm = 0.0;        // dust storm 0..1
 uniform float night_lift = 1.0;   // brighter early nights (SkyDirector.night_lift)
 uniform float night_dark = 0.0;   // Long Nights
 uniform vec3 fog_col : source_color = vec3(0.9, 0.82, 0.7);  // [v5look] the depth fog's colour (SkyDirector)
+uniform float film_sun_soft = 0.0;  // [opening-sky] opening film only (SkyDirector): the suns through its dust are soft glows, no discs. 0 in play
 uniform vec3 zenith_day : source_color = vec3(0.17, 0.37, 0.76);
 uniform vec3 zenith_clear : source_color = vec3(0.12, 0.38, 0.9);
 uniform vec3 horizon_day : source_color = vec3(0.88, 0.79, 0.66);
@@ -111,9 +112,13 @@ void sky() {
 	// [v5look] The discs stay out of the radiance map: the ambient light is the sky's, the suns
 	// are real lights already (with the discs in, sunlit pale ground was lit twice and blew out).
 	float disc_on = AT_CUBEMAP_PASS ? 0.0 : 1.0;
-	col += sun1_color * (smoothstep(0.9994, 0.9997, c1) * 14.0 * disc_on + pow(max(c1, 0.0), 220.0) * 1.2 * disc_on + pow(max(c1, 0.0), 12.0) * 0.12) * vis1 * clear_sky;
+	float hard = 1.0 - film_sun_soft;
+	col += sun1_color * (smoothstep(0.9994, 0.9997, c1) * 14.0 * disc_on * hard + pow(max(c1, 0.0), 220.0) * 1.2 * disc_on * hard + pow(max(c1, 0.0), 12.0) * 0.12) * vis1 * clear_sky;
 	float r2 = 0.0006 * sun2_size * sun2_size;  // 1 - cos(radius), radius ~ sun2_size of the primary
-	col += sun2_color * (smoothstep(1.0 - r2 * 1.2, 1.0 - r2 * 0.8, c2) * 9.0 * sun2_strength + pow(max(c2, 0.0), 300.0) * 0.8 * sun2_strength) * vis2 * clear_sky * disc_on;
+	col += sun2_color * (smoothstep(1.0 - r2 * 1.2, 1.0 - r2 * 0.8, c2) * 9.0 * sun2_strength + pow(max(c2, 0.0), 300.0) * 0.8 * sun2_strength) * vis2 * clear_sky * disc_on * hard;
+	// [opening-sky] Golden hour through the film's dust: the primary diffused into a warm glow.
+	float g1 = max(c1, 0.0);
+	col += (mix(sun1_color, dusk, 0.15) * pow(g1, 1000.0) * 0.85 + mix(sun1_color, dusk, 0.45) * (pow(g1, 120.0) * 0.38 + pow(g1, 14.0) * 0.2)) * vis1 * disc_on * film_sun_soft;
 	// The moon: a pale disc with soft maria, bright at night, a ghost by day.
 	float md = smoothstep(0.99972, 0.99978, cm);
 	if (md > 0.0) {

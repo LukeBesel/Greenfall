@@ -448,6 +448,9 @@ func _apply_sphere() -> void:
 	sky_shader.set_shader_parameter("clouds", clouds)
 	sky_shader.set_shader_parameter("cloud_t", _cloud_t)
 	sky_shader.set_shader_parameter("storm", clampf(maxf(storm, film_dust), 0.0, 1.0))
+	# [opening-sky] Under the film's dust the suns are soft warm glows, not crisp discs (0 in play:
+	# film_dust is 0 outside the film, and the film zeroes it when it ends or is skipped).
+	sky_shader.set_shader_parameter("film_sun_soft", clampf(film_dust * 1.5, 0.0, 1.0))
 	sky_shader.set_shader_parameter("night_lift", night_lift())
 	sky_shader.set_shader_parameter("night_dark", clampf(night_dark, 0.0, 1.0))
 	# Ambient and exposure: the night side keeps a readable blue fill (owner: nights not too dark).
