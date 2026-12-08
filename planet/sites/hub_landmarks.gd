@@ -52,6 +52,18 @@ static func reload() -> void:
 	_cfg = {}
 
 
+## The palette roles every landmark shares (data "language"): one shell colour, one graphite for
+## structure, quiet rails and pipes, an ochre for warning marks. A kind adds only its accent.
+static func language() -> Dictionary:
+	var out: Dictionary = {}
+	var l: Variant = cfg().get("language", {})
+	if l is Dictionary:
+		for k: String in l:
+			if not k.begins_with("_"):
+				out[k] = str((l as Dictionary)[k])
+	return out
+
+
 static func kinds() -> Array[String]:
 	return KINDS
 
@@ -154,7 +166,9 @@ static func clear_cache() -> void:
 
 ## [Builder, Data]: every part added, nothing committed yet.
 static func _geometry(kind: String, state: String, seed_: int, c: Dictionary) -> Array:
-	var pal: Dictionary = {"main": str(c.get("main", "cream")), "accent": str(c.get("accent", "teal"))}
+	var pal: Dictionary = language()
+	pal["main"] = str(c.get("main", pal.get("main", "cream")))
+	pal["accent"] = str(c.get("accent", pal.get("accent", "teal")))
 	var b := KitMesh.Builder.new(seed_ * 131 + KINDS.find(kind), pal, state)
 	var d := Data.new()
 	match kind:
@@ -220,21 +234,22 @@ static func _deck(b: KitMesh.Builder, y: float, r: float, state: String, posts: 
 	_ring(b, "paint:rail", Vector3(0, y + 0.55, 0), Vector3.RIGHT, Vector3.BACK, rr, 0.028, 24, 5)
 
 
-## The wake console every landmark has: a slab, a cream cabinet with a sloped teal desk, a screen,
-## one fat button, a lamp on a stalk. Front +Z of t.
+## The wake console every landmark has: a slab, a graphite pedestal with a sloped shell-coloured
+## desk, a small amber screen, one fat button (red asleep, green awake), a work lamp on a stalk.
+## Front +Z of t.
 static func _kiosk(b: KitMesh.Builder, t: Transform3D, state: String) -> void:
 	b.box("concrete", Vector3(1.9, 0.16, 1.5), t * _x(Vector3(0, 0.08, 0)), 0.04)
 	b.box("hazard", Vector3(1.92, 0.05, 0.14), t * _x(Vector3(0, 0.15, 0.7)), 0.015)
-	b.box("paint:main", Vector3(1.0, 0.95, 0.6), t * _x(Vector3(0, 0.63, -0.1)), 0.07, 2)
-	b.box("paint:accent", Vector3(1.08, 0.3, 0.72), t * _x(Vector3(0, 1.18, -0.04), Vector3(22, 0, 0)), 0.06)
-	b.box("dark_steel", Vector3(0.62, 0.02, 0.36), t * _x(Vector3(-0.12, 1.345, 0.02), Vector3(22, 0, 0)), 0.006)
-	b.box("trim:cool", Vector3(0.54, 0.02, 0.28), t * _x(Vector3(-0.12, 1.352, 0.02), Vector3(22, 0, 0)), 0.006)
-	b.add("paint:red" if state == "broken" else "trim:green", KitMesh.bevel_cylinder(0.11, 0.07, 0.02, 12), t * _x(Vector3(0.36, 1.31, 0.1), Vector3(22, 0, 0)))
-	KitProps.vent(b, t * _x(Vector3(0, 0.3, 0.2)), Vector2(0.6, 0.4), "paint:main")
-	b.decal("power", Vector2(0.24, 0.24), t * _x(Vector3(0.34, 0.75, 0.205)))
-	b.rod("paint:accent", t * Vector3(-0.62, 0.16, -0.3), t * Vector3(-0.62, 2.3, -0.3), 0.06, 8)
-	b.box("dark_steel", Vector3(0.3, 0.14, 0.4), t * _x(Vector3(-0.62, 2.33, -0.16)), 0.04)
-	b.box("trim:warm", Vector3(0.22, 0.03, 0.3), t * _x(Vector3(-0.62, 2.255, -0.16)), 0.01)
+	b.box("paint:frame", Vector3(0.86, 0.9, 0.5), t * _x(Vector3(0, 0.61, -0.12)), 0.05)
+	b.box("paint:main", Vector3(1.06, 0.26, 0.72), t * _x(Vector3(0, 1.17, -0.04), Vector3(22, 0, 0)), 0.07, 2)
+	b.box("dark_steel", Vector3(0.56, 0.02, 0.34), t * _x(Vector3(-0.14, 1.325, 0.02), Vector3(22, 0, 0)), 0.006)
+	b.box("trim:warm", Vector3(0.48, 0.02, 0.26), t * _x(Vector3(-0.14, 1.332, 0.02), Vector3(22, 0, 0)), 0.006)
+	b.add("paint:red" if state == "broken" else "trim:green", KitMesh.bevel_cylinder(0.11, 0.07, 0.02, 12), t * _x(Vector3(0.34, 1.29, 0.1), Vector3(22, 0, 0)))
+	b.decal("power", Vector2(0.22, 0.22), t * _x(Vector3(0.24, 0.72, 0.135)))
+	b.box("dark_steel", Vector3(0.4, 0.3, 0.02), t * _x(Vector3(-0.16, 0.5, 0.135)), 0.006)
+	b.rod("paint:frame", t * Vector3(-0.62, 0.16, -0.3), t * Vector3(-0.62, 2.3, -0.3), 0.05, 8)
+	b.box("paint:frame", Vector3(0.28, 0.1, 0.44), t * _x(Vector3(-0.62, 2.33, -0.14)), 0.03)
+	b.box("trim:warm", Vector3(0.2, 0.03, 0.32), t * _x(Vector3(-0.62, 2.27, -0.14)), 0.01)
 	if state != "broken":
 		b.lights.append({"pos": t * Vector3(-0.3, 2.0, 0.3), "color": KitMat.GLOW["warm"], "range": 6.0, "energy": 1.4})
 
@@ -245,6 +260,8 @@ static func _f(c: Dictionary, key: String, fallback: float) -> float:
 
 
 # --- Water tower (Landing Yard) --------------------------------------------------------------------
+# A condenser tank: a sealed capsule on four tube legs, a crown of cooling fins that pulls water
+# out of the air, one insulated riser down to a valve and a trough.
 
 static func _water_tower(b: KitMesh.Builder, d: Data, state: String, c: Dictionary) -> void:
 	var h: float = _f(c, "height", 11.0)       # deck height
@@ -257,60 +274,78 @@ static func _water_tower(b: KitMesh.Builder, d: Data, state: String, c: Dictiona
 		var cn: Vector2 = corners[i % 4]
 		var w: float = lerpf(s0, s1, clampf(y / h, 0.0, 1.0))
 		return Vector3(cn.x * w, y, cn.y * w)
+	# Legs: four fat tubes on pads, two ring braces with collars at the joints. No lattice.
 	for i: int in 4:
 		var ft: Vector3 = at.call(i, 0.0)
 		b.box("concrete", Vector3(1.3, 0.5, 1.3), _x(ft + Vector3(0, 0.25, 0)), 0.08)
-		b.box("dark_steel", Vector3(0.75, 0.1, 0.75), _x(ft + Vector3(0, 0.55, 0)), 0.03)
-		b.rod("paint:accent", at.call(i, 0.5), at.call(i, h - 0.1), 0.2, 10)
+		b.box("paint:frame", Vector3(0.8, 0.12, 0.8), _x(ft + Vector3(0, 0.56, 0)), 0.03)
+		b.rod("paint:frame", at.call(i, 0.5), at.call(i, h - 0.1), 0.24, 12)
+		b.add("paint:main", KitMesh.bevel_cylinder(0.31, 0.5, 0.05, 12), _x((at.call(i, 0.62) as Vector3)))
 		d.solids.append([ft + Vector3(0, 1.3, 0), Vector3(1.1, 2.6, 1.1)])
-	var bays: int = 3
-	for lv: int in bays:
-		var y0: float = 1.0 + lv * (h - 1.6) / bays
-		var y1: float = 1.0 + (lv + 1) * (h - 1.6) / bays
+	for lv: int in 2:
+		var y: float = h * (0.42 if lv == 0 else 0.86)
 		for i: int in 4:
-			b.rod("paint:accent", at.call(i, y1), at.call(i + 1, y1), 0.1, 8)
-			if state == "broken" and (i + lv) % 5 == 0:
+			b.add("paint:main", KitMesh.bevel_cylinder(0.3, 0.44, 0.05, 12), _x((at.call(i, y - 0.22) as Vector3)))
+			if state == "broken" and lv == 0 and i == 1:
 				continue
-			b.rod("dark_steel", at.call(i, y0), at.call(i + 1, y1), 0.075, 6)
-			b.rod("dark_steel", at.call(i + 1, y0), at.call(i, y1), 0.075, 6)
-			var mid: Vector3 = ((at.call(i, y0) as Vector3) + (at.call(i + 1, y1) as Vector3) + (at.call(i + 1, y0) as Vector3) + (at.call(i, y1) as Vector3)) * 0.25
-			b.add("dark_steel", KitMesh.bevel_cylinder(0.2, 0.09, 0.02, 8), KitMesh.look_y(mid * 0.985, Vector3(mid.x, 0, mid.z)))
+			b.rod("paint:frame", at.call(i, y), at.call(i + 1, y), 0.13, 8)
 	_deck(b, h, r + 0.85, state, 16)
-	# The tank: a fat drum with bands and seams, a level gauge, a conical roof with a finial.
-	var body := PackedVector3Array([Vector3(0, h + 0.02, 0), Vector3(r - 0.35, h + 0.02, 1), Vector3(r, h + 0.4, 1), Vector3(r, h + th, 1), Vector3(0, h + th, 0)])
-	b.add("paint:main", KitMesh.lathe(body, 24), Transform3D.IDENTITY)
-	for k: int in 3:
-		b.cyl("paint:accent", r + 0.07, 0.24, _x(Vector3(0, h + 0.55 + k * (th - 1.0) / 2.0, 0)), 0.05, 24)
-	for k: int in 12:
-		b.box("paint:main", Vector3(0.1, th - 1.0, 0.08), _yaw(TAU * (k + 0.5) / 12.0) * _x(Vector3(0, h + th * 0.5 + 0.1, r)), 0.02)
-	var roof := PackedVector3Array([Vector3(0, h + th - 0.06, 0), Vector3(r + 0.32, h + th - 0.06, 1), Vector3(r + 0.32, h + th + 0.12, 1), Vector3(r * 0.5, h + th + 1.25, 0), Vector3(0.32, h + th + 2.0, 1), Vector3(0.32, h + th + 2.3, 1), Vector3(0, h + th + 2.3, 0)])
-	b.add("paint:accent", KitMesh.lathe(roof, 24), Transform3D.IDENTITY)
-	b.cyl("dark_steel", 0.1, 0.9, _x(Vector3(0, h + th + 2.3, 0)), 0.02, 8)
-	b.add("trim:red", KitMesh.bevel_cylinder(0.2, 0.3, 0.06, 10), _x(Vector3(0, h + th + 3.2, 0)))
+	# The tank: a capsule (rounded below and above), three seams, one accent belt.
+	var hb: float = minf(1.1, th * 0.3)
+	var ht: float = minf(1.4, th * 0.35)
+	var body := PackedVector3Array([Vector3(0, h + 0.02, 0)])
+	for k: int in range(1, 7):
+		var a: float = deg_to_rad(-90.0 + 90.0 * k / 6.0)
+		body.append(Vector3(r * cos(a), h + 0.02 + hb + hb * sin(a), 0))
+	for k: int in 7:
+		var a: float = deg_to_rad(90.0 * k / 6.0)
+		body.append(Vector3(maxf(r * cos(a), 0.0), h + th - ht + ht * sin(a), 0))
+	b.add("paint:main", KitMesh.lathe(body, 28), Transform3D.IDENTITY)
+	var y_lo: float = h + hb + 0.1
+	var y_hi: float = h + th - ht - 0.1
+	b.cyl("paint:accent", r + 0.06, 0.5, _x(Vector3(0, y_lo, 0)), 0.05, 28)
+	for k: int in 2:
+		b.cyl("paint:frame", r + 0.03, 0.06, _x(Vector3(0, lerpf(y_lo + 0.5, y_hi, (k + 1) / 2.0) - 0.06, 0)), 0.015, 28)
+	# The crown: radial cooling fins round a vent cap. This is the part that makes the water.
+	var fins: int = 20
+	var fy: float = h + th - ht * 0.42
+	for k: int in fins:
+		if state == "broken" and k % 6 == 3:
+			continue
+		b.box("paint:frame", Vector3(0.07, 1.15, 0.85), _yaw(TAU * k / fins) * _x(Vector3(0, fy + 0.45, r * 0.7)), 0.02)
+	_ring(b, "paint:frame", Vector3(0, fy + 1.02, 0), Vector3.RIGHT, Vector3.BACK, r * 0.7 + 0.36, 0.06, 28)
+	var cap := PackedVector3Array([Vector3(0, h + th - 0.1, 0), Vector3(r * 0.5, h + th - 0.1, 1), Vector3(r * 0.5, h + th + 0.5, 1), Vector3(r * 0.36, h + th + 0.8, 0), Vector3(0, h + th + 0.86, 0)])
+	b.add("paint:main", KitMesh.lathe(cap, 20), Transform3D.IDENTITY)
+	b.cyl("paint:frame", 0.07, 2.2, _x(Vector3(0, h + th + 0.86, 0)), 0.02, 8)
+	b.add("trim:red", KitMesh.bevel_cylinder(0.14, 0.22, 0.05, 10), _x(Vector3(0, h + th + 3.06, 0)))
+	# Level gauge and name plate, on the front.
 	var gt: Transform3D = _yaw(deg_to_rad(38.0))
 	var fill: float = {"broken": 0.25, "repaired": 0.6}.get(state, 1.0)
-	b.box("dark_steel", Vector3(0.36, th - 1.2, 0.1), gt * _x(Vector3(0, h + th * 0.5 + 0.1, r + 0.03)), 0.03)
-	b.box("trim:cool", Vector3(0.16, (th - 1.5) * fill, 0.05), gt * _x(Vector3(0, h + 0.85 + (th - 1.5) * fill * 0.5, r + 0.09)), 0.015)
-	b.box("paint:accent", Vector3(2.9, 1.0, 0.5), _x(Vector3(0, h + th * 0.52, r - 0.19)), 0.05)
-	b.decal("label_water", Vector2(2.4, 0.6), _x(Vector3(0, h + th * 0.52, r + 0.06)))
-	# The fat down pipe to a valve wheel and a trough: this is where the water comes out.
-	KitProps.pipe_run(b, Transform3D.IDENTITY, PackedVector3Array([Vector3(0, h + 0.1, 0), Vector3(0, 1.2, 0), Vector3(0, 1.2, 2.5), Vector3(0, 0.62, 2.5)]), 0.3, "paint:pipe")
+	var gh: float = y_hi - y_lo - 0.9
+	b.box("dark_steel", Vector3(0.34, gh + 0.3, 0.1), gt * _x(Vector3(0, (y_lo + y_hi) * 0.5 + 0.25, r + 0.03)), 0.03)
+	b.box("trim:cool", Vector3(0.14, gh * fill, 0.05), gt * _x(Vector3(0, y_lo + 0.7 + gh * fill * 0.5, r + 0.09)), 0.015)
+	b.box("paint:frame", Vector3(2.7, 0.86, 0.3), _x(Vector3(0, (y_lo + y_hi) * 0.5 + 0.3, r - 0.1)), 0.05)
+	b.decal("label_water", Vector2(2.4, 0.6), _x(Vector3(0, (y_lo + y_hi) * 0.5 + 0.3, r + 0.065)))
+	# The insulated riser down to a valve wheel and a trough: this is where the water comes out.
+	KitProps.pipe_run(b, Transform3D.IDENTITY, PackedVector3Array([Vector3(0, h + 0.1, 0), Vector3(0, 1.2, 0), Vector3(0, 1.2, 2.5), Vector3(0, 0.62, 2.5)]), 0.32, "paint:main")
+	for k: int in 3:
+		b.cyl("paint:frame", 0.37, 0.22, _x(Vector3(0, 2.6 + k * (h - 3.6) / 2.0, 0)), 0.04, 14)
 	b.rod("dark_steel", Vector3(0, 1.45, 1.2), Vector3(0, 2.0, 1.2), 0.06, 8)
-	b.add("paint:red", KitMesh.bevel_cylinder(0.36, 0.08, 0.025, 14), _x(Vector3(0, 2.0, 1.2)))
+	b.add("paint:accent", KitMesh.bevel_cylinder(0.36, 0.08, 0.025, 14), _x(Vector3(0, 2.0, 1.2)))
 	b.cyl("dark_steel", 0.08, 0.06, _x(Vector3(0, 2.08, 1.2)), 0.015, 8)
 	b.box("concrete", Vector3(2.3, 0.55, 1.5), _x(Vector3(0, 0.275, 2.7)), 0.09)
-	b.box("dirt" if state == "broken" else "paint:sky", Vector3(1.95, 0.04, 1.15), _x(Vector3(0, 0.555, 2.7)), 0.012)
+	b.box("dirt" if state == "broken" else "paint:water", Vector3(1.95, 0.04, 1.15), _x(Vector3(0, 0.555, 2.7)), 0.012)
 	d.solids.append([Vector3(0, 0.65, 1.7), Vector3(1.0, 1.3, 3.6)])
 	d.solids.append([Vector3(0, 0.3, 2.7), Vector3(2.3, 0.6, 1.5)])
 	KitProps.ladder(b, _yaw(PI) * _x(Vector3(0, 0, s1 + 0.15)), h - 0.2)
 	for sx: float in [-1.0, 1.0]:
-		b.box("dark_steel", Vector3(0.5, 0.22, 0.4), _x(Vector3(sx * 1.3, h - 0.42, s1 + 0.5), Vector3(25, 0, 0)), 0.05)
-		b.box("trim:warm", Vector3(0.4, 0.04, 0.3), _x(Vector3(sx * 1.3, h - 0.54, s1 + 0.55), Vector3(25, 0, 0)), 0.012)
+		b.box("paint:frame", Vector3(0.5, 0.18, 0.4), _x(Vector3(sx * 1.3, h - 0.42, s1 + 0.5), Vector3(25, 0, 0)), 0.05)
+		b.box("trim:warm", Vector3(0.4, 0.04, 0.3), _x(Vector3(sx * 1.3, h - 0.53, s1 + 0.55), Vector3(25, 0, 0)), 0.012)
 	if state != "broken":
 		b.lights.append({"pos": Vector3(0, h - 1.4, s1 + 1.6), "color": KitMat.GLOW["warm"], "range": 13.0, "energy": 2.0})
 	if state == "broken":
 		for k: int in 4:
-			b.box("rusty", Vector3(0.9, 0.7, 0.06), _yaw(1.1 + k * 1.7) * _x(Vector3(0, h + 1.2 + (k % 3) * 0.9, r + 0.03), Vector3(0, 0, 8.0 * (k - 1.5))), 0.02)
+			b.box("rusty", Vector3(0.9, 0.7, 0.06), _yaw(1.1 + k * 1.7) * _x(Vector3(0, y_lo + 0.9 + (k % 3) * 0.7, r + 0.03), Vector3(0, 0, 8.0 * (k - 1.5))), 0.02)
 		KitProps.debris(b, _x(Vector3(0, 0, -0.5)), s0 + 1.5, 10)
 	elif state == "restored":
 		for sx: float in [-1.0, 1.0]:
