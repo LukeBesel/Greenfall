@@ -132,9 +132,10 @@ static func _base(so: SliceOrbit, site: int, watch_s: float) -> void:
 		ticks += 1
 		var busy: int = 0
 		for u: Dictionary in made:
-			if crew._inside_building(crew.unit_dir(u), 0.0):
+			# Site-local metres: the yard is the 21 m pad (a town wall's circle further out is not a yard machine).
+			var lp: Vector3 = (so.sites.sm.sites[site]["transform"] as Transform3D).affine_inverse() * crew.surface.ground(crew.unit_dir(u))
+			if absf(lp.x) < 11.0 and absf(lp.z) < 11.0 and crew._inside_building(crew.unit_dir(u), 0.0):
 				inside += 1
-				var lp: Vector3 = (so.sites.sm.sites[site]["transform"] as Transform3D).affine_inverse() * crew.surface.ground(crew.unit_dir(u))
 				print("%s %s: %s %s (%s) is inside something at site-local (%.1f, %.1f)" % [TAG, nm, str(u["type"]), str(u["name"]), str(u["mode"]), lp.x, lp.z])
 			if str(u["mode"]) != "idle":
 				busy += 1
