@@ -7,7 +7,26 @@ Start here in a new session: `docs/PROGRESS.md` (what exists, known issues, next
 Rules and the track list with file ownership: `docs/HELPERS.md`. The integrator session merges each track into
 `claude/kind-wright-rhxixd` after a full `tools/run_tests.sh`. The art overhaul branch (`claude/practical-meitner-eipd0h`, state in
 its `studio/HANDOFF.md`) is merged onto main as `wt/art-main` (conflicts: the hop's `_sq` spring vs the art body spring, now `_bob`
-in player/patch_model.gd; junk meshes on the main thread when headless; the offline dev hook dropped) and is in test.
+in player/patch_model.gd; junk meshes on the main thread when headless; the offline dev hook dropped) and is on the main line since 8 Dec.
+
+State on 8 Dec, 02:30 UTC:
+- **On the main line:** the art overhaul (light, Lumi v2, buildings, bases round 1, rocket, workers, regrowth, trash looks). Full
+  `tools/run_tests.sh` green on it (GUT 1326, 28 check_exit steps); after that only the outpost pad's LOD import line and two
+  ignore lines changed (GUT, round trip, `--walk-travel`, `--walk-opening` rerun green). Art guard: baseline re-recorded on the
+  main line with the art in (`docs/art_baseline.json`). Accepted on purpose: worker robots 12-15k triangles (budget 30k), the
+  flora and trash kits carry no material in the .glb (code assigns it), 2,139 draw calls in the guard's "lumi" view (958 before;
+  with the perf track).
+- **Found, not fixed yet (with a track):** the load has one frame of about 4.8 s of main-thread work before `city:kit` (same on the
+  old main line; perf track); Lumi can get into the lake by a diagonal push near yard (-11.9, -21.0) (feel track); cleaning leaves
+  no visible path because the scoop takes one piece per pulse out of a carpet of small litter (feel + fx + town tracks); far
+  bases show two cards and two beams (travel track); dusk and night are dark in the yard (light track).
+- **Ready or close:** game/travel stage 1 (full run green but for the lake fault above, which is not in its files), game/qa, game/words,
+  game/screens ("painted hardware" screens, glass chips in the HUD), game/guide (one card, one beam; `--clarity-strict`), game/film
+  (film on the new art, the Verdance ending film), art/fx. The art director's bible: `docs/ART_DIRECTION.md` on `art/direction`.
+- **One ending:** sixth base wakes, "Go home", at base 1 the ending film plays, end card, play goes on (travel track wires it; a
+  project thread's branch `game/planet-guide` has a second version to fold in).
+- **Open with the owner:** amber (not violet) as the guide colour; the Cradle landing in the ending; screens style B; far-base
+  bench / Bot Bay / robot steps required or optional (PR 25).
 
 Track A4 (light, sky, water, regrowth; branch `art/light`): state, numbers and open items in `docs/art/LIGHT.md`.
 
