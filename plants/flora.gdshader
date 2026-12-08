@@ -11,7 +11,7 @@ uniform sampler2D atlas : source_color, filter_linear_mipmap, repeat_disable;
 uniform float wind = 1.0;
 uniform float cut = 0.42;
 uniform float gain = 1.0;
-uniform float leaf_gain = 0.95;
+uniform float leaf_gain = 0.86;
 // 0 = this plant's own colours; towards 1 the far crowns sink into the ground's green.
 uniform float lush = 1.0;
 
@@ -72,7 +72,12 @@ void fragment() {
 	// leaves: every plant a little its own green, drier or lusher in patches
 	vec3 var_c = mix(vec3(1.08, 1.03, 0.8), vec3(0.82, 0.98, 0.92), clamp(rnd * 0.7 + patchy * 0.4 + 0.15, 0.0, 1.0)) * mix(0.82, 1.12, fract(rnd * 7.3));
 	col = mix(col, col * var_c, leaf * (1.0 - white));
-	col *= mix(0.5, 1.0, vc.g);
+	// [light] Leaves sat a lime card on a dark sward. Greens are pulled toward a quieter leaf
+	// green (less yellow), and a clump's foot sinks into the ground's own dark green, so the grass
+	// stands in the lawn instead of on it.
+	float lum = dot(col, vec3(0.3, 0.55, 0.15));
+	col = mix(col, mix(vec3(lum), col, 0.8) * vec3(0.84, 0.96, 0.8), leaf * (1.0 - white));
+	col *= mix(mix(0.5, 0.36, leaf), 1.0, vc.g);
 	// leaves are painted at their true (dark) reflectance; the game's ground is graded brighter
 	ALBEDO = min(col * mix(mix(gain, leaf_gain, leaf), 1.0, white) * lush, vec3(0.92));
 	ROUGHNESS = mix(0.9, 0.62, leaf);

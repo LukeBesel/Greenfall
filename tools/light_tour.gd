@@ -9,6 +9,8 @@ extends RefCounted
 ##       local time): dawn and dusk = the primary 6 degrees up, noon = highest, night = lowest.
 ##   --light-tour-start=S   wall seconds before the first view (default 105: the globe has to build)
 ##   --light-tour-wait=S    wall seconds at each new time (default 5; a new place waits three times that)
+##   "stages": the open land at hex level 1, 2, 3, 4, 5 in turn (stage<L>_<time>.png;
+##       "land_low" is the same spot from Lumi's height): start it with LIFE=6,1,162,-162 (tools/light_tour.sh), levels only rise.
 ## The open land view wants cleaned ground: add --life-clean=6,ramp,162,-162 --life-grown.
 ## Numbers: python3 tools/frame_stats.py DIR/*.png
 
@@ -21,6 +23,8 @@ const VIEWS: Dictionary = {
 	"lumi": [3.0, 5.0, 150.0, 3.6, -0.12, ""],
 	"map": [0.0, 0.0, 0.0, 6.2, -0.32, "map"],
 	"bench": [0.0, 0.0, 0.0, 6.2, -0.32, "bench"],
+	"stages": [162.0, -162.0, 30.0, 7.5, -0.3, "stages"],
+	"land_low": [162.0, -162.0, 30.0, 4.2, -0.1, ""],
 	"here": [0.0, 0.0, 0.0, 9.0, -0.25, "here"],
 }
 ## --light-tour-at=x,z,yaw[,dist,pitch] moves the "street" view (to find a spot).
@@ -97,27 +101,41 @@ static func run(so: SliceOrbit) -> void:
 		if free_cam:
 			free_cam.make_current()
 		_hud(w, act == "map" or act == "bench")
-		var first: bool = true
-		for t: Array in times:
-			var lt: float = float(t[1]) if float(t[1]) >= 0.0 else local_time_for(str(t[0]), patch.global_position)
-			if sky:
-				sky.time_of_day = lt
-				sky.spin = SkyDirector.spin_for_local_time(lt, patch.global_position)
-				sky.frozen = true
-			await DevHooks.wait_wall_for(wait * (3.0 if first else 1.0))
-			if first and act == "map":
-				so.layers.open_survey()
-				await DevHooks.wait_wall_for(wait * 2.0)
-			elif first and act == "bench":
-				(w.get("upgrades") as UpgradesScreen).open_screen()
-				await DevHooks.wait_wall_for(wait)
-			first = false
-			for k: int in 3:
-				await tree.process_frame
-			DevHooks.save_viewport("%s/%s_%s.png" % [dir, name, t[0]])
-			print("[light-tour] %s %s: day %.2f exposure %.2f ambient %.2f sun %.2f moon %.2f" % [name, t[0],
-				sky.daylight if sky else -1.0, sky.env.tonemap_exposure if sky else -1.0, sky.env.ambient_light_energy if sky else -1.0,
-				sky.sun.light_energy if sky else -1.0, sky.moon.light_energy if sky else -1.0])
+		var levels: Array = [1, 2, 3, 4, 5] if act == "stages" else [0]
+		for lv: int in levels:
+			var shot: String = name
+			if lv > 0:
+				_set_level(so, globe.grid.cells_around(globe.cell_at(patch.global_position), 7), lv)
+				shot = "stage%d" % lv
+				var cv: CellVerdure = w.get_node_or_null("CellVerdure") as CellVerdure
+				var until: int = Time.get_ticks_msec() + 180000
+				await DevHooks.wait_wall_for(2.0)
+				while cv and not cv._todo.is_empty() and Time.get_ticks_msec() < until:  # the plants are written a few cells a frame
+					await tree.process_frame
+			var first: bool = true
+			for t: Array in times:
+				var lt: float = float(t[1]) if float(t[1]) >= 0.0 else local_time_for(str(t[0]), patch.global_position)
+				if sky:
+					sky.time_of_day = lt
+					sky.spin = SkyDirector.spin_for_local_time(lt, patch.global_position)
+					sky.frozen = true
+				await DevHooks.wait_wall_for(wait * (3.0 if first else 1.0))
+				if first and act == "map":
+					so.layers.open_survey()
+					await DevHooks.wait_wall_for(wait * 2.0)
+				elif first and act == "bench":
+					(w.get("upgrades") as UpgradesScreen).open_screen()
+					await DevHooks.wait_wall_for(wait)
+				first = false
+				while _skip_films(tree.root):  # a Bloom Core memory starts when enough land thrives
+					await DevHooks.wait_wall_for(wait)
+					_hud(w, act == "map" or act == "bench")
+				for k: int in 3:
+					await tree.process_frame
+				DevHooks.save_viewport("%s/%s_%s.png" % [dir, shot, t[0]])
+				print("[light-tour] %s %s: day %.2f exposure %.2f ambient %.2f sun %.2f moon %.2f" % [shot, t[0],
+					sky.daylight if sky else -1.0, sky.env.tonemap_exposure if sky else -1.0, sky.env.ambient_light_energy if sky else -1.0,
+					sky.sun.light_energy if sky else -1.0, sky.moon.light_energy if sky else -1.0])
 		if free_cam:
 			free_cam.queue_free()
 			cam.camera.make_current()
@@ -126,6 +144,28 @@ static func run(so: SliceOrbit) -> void:
 		elif act == "bench" and (w.get("upgrades") as UpgradesScreen).is_open:
 			(w.get("upgrades") as UpgradesScreen).close_screen()
 	tree.quit()
+
+
+## The cells' hex level without the level-up events (a first Thriving hex starts a story moment).
+static func _set_level(so: SliceOrbit, list: PackedInt32Array, lv: int) -> void:
+	var hl: HexLevels = so.w.get("hex_levels") as HexLevels
+	for c: int in list:
+		if so.globe.cells.state[c] != 1:
+			continue
+		if hl and hl.levels.has(c):
+			hl.levels[c] = lv
+		so.globe.cells.set_level(c, lv)
+
+
+## Skips any story beat that is playing. True if one was.
+static func _skip_films(n: Node) -> bool:
+	var any: bool = false
+	if n is Cine and (n as Cine).running:
+		(n as Cine).skipped = true
+		any = true
+	for c: Node in n.get_children():
+		any = _skip_films(c) or any
+	return any
 
 
 ## The local time at p when the primary stands as the name says (see the header).
