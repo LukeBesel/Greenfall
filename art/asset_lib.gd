@@ -80,12 +80,20 @@ static func snapshot_model(id: String) -> void:
 	var ps: PackedScene = load(MODEL_DIR % [id, id])
 	if ps == null:
 		return
+	_snap_files.append(ps)
 	var root: Node = ps.instantiate()
 	var found: Array = []
 	_collect(root, Transform3D.IDENTITY, found)
 	for f: Dictionary in found:
 		snapshot((f["mi"] as MeshInstance3D).mesh)
 	root.free()
+
+
+## [perf] The files snapshot_model() loaded, held until surf_clear(). Headless (no loader threads to
+## hold them) the file was dropped again as soon as it was copied, so the mesh worker loaded every
+## model a second time (3.6 s of the 4.9 s "preload meshes" frame) and the snapshot, keyed by the
+## dropped meshes, was never read. Under a real renderer the loader threads hold them anyway.
+static var _snap_files: Array[Resource] = []
 
 
 ## A mesh just built from `surfaces` (one arrays Array per surface, no LODs): later readers get
@@ -101,6 +109,7 @@ static func surf_note(m: Mesh, surfaces: Array) -> void:
 
 static func surf_clear() -> void:
 	_surf.clear()
+	_snap_files.clear()
 
 
 ## Lighter version of any mesh (see model_mesh_lite).
