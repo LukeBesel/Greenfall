@@ -12404,8 +12404,12 @@ msgid "The Settlers' seed store: seeds to take to the next world."
 msgstr "La réserve de graines des Colons : des graines à emporter vers le monde suivant."
 
 #: data/planets.json:verdance.hubs[garden_row].piece.name
-msgid "Seed Stock"
-msgstr "Réserve de graines"
+msgid "Repair Parts"
+msgstr "Pièces de réparation"
+
+#: data/planets.json:verdance.hubs[garden_row].piece.line
+msgid "Repair parts from the old sheds. Enough to patch the rocket and fly low."
+msgstr "Des pièces de réparation des vieux hangars. De quoi rafistoler la fusée et voler bas."
 
 #: data/planets.json:verdance.hubs[garden_row].hint
 msgid "The old gardens. The Windpump still holds a sealed seed store."
@@ -16773,6 +16777,9 @@ msgstr "Ce portique a mis à la casse la flotte minière quand l'argent a manqu�
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Un monde de rouille, vert. Les vieilles grues ont des fleurs à leurs pieds. Les comptes sont clos, {name}. Nous les avons équilibrés."
+
+#~ msgid "Seed Stock"
+#~ msgstr "Réserve de graines"
 
 #~ msgid "Six bases are awake. Help their crews clean the land between them."
 #~ msgstr "Six bases sont réveillées. Aide leurs équipes à nettoyer la terre entre elles."

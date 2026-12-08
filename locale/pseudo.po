@@ -12401,8 +12401,12 @@ msgid "The Settlers' seed store: seeds to take to the next world."
 msgstr "[Ţĥé Šéţţļéŕš' šééð šţôŕé: šééðš ţô ţàķé ţô ţĥé ñéxţ ŵôŕļð. ~~~~~~~~~~~~~~~~~]"
 
 #: data/planets.json:verdance.hubs[garden_row].piece.name
-msgid "Seed Stock"
-msgstr "[Šééð Šţôçķ ~]"
+msgid "Repair Parts"
+msgstr "[Ŕéþàîŕ Þàŕţš ~]"
+
+#: data/planets.json:verdance.hubs[garden_row].piece.line
+msgid "Repair parts from the old sheds. Enough to patch the rocket and fly low."
+msgstr "[Ŕéþàîŕ þàŕţš ƒŕôm ţĥé ôļð šĥéðš. Éñôûĝĥ ţô þàţçĥ ţĥé ŕôçķéţ àñð ƒļý ļôŵ. ~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets.json:verdance.hubs[garden_row].hint
 msgid "The old gardens. The Windpump still holds a sealed seed store."

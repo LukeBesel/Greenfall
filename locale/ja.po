@@ -12387,8 +12387,12 @@ msgid "The Settlers' seed store: seeds to take to the next world."
 msgstr "入植者の種の倉庫。次の世界へ持っていく種がある。"
 
 #: data/planets.json:verdance.hubs[garden_row].piece.name
-msgid "Seed Stock"
-msgstr "種の蓄え"
+msgid "Repair Parts"
+msgstr "修理パーツ"
+
+#: data/planets.json:verdance.hubs[garden_row].piece.line
+msgid "Repair parts from the old sheds. Enough to patch the rocket and fly low."
+msgstr "古い物置の修理パーツだ。ロケットを直して、低く飛ぶには足りる。"
 
 #: data/planets.json:verdance.hubs[garden_row].hint
 msgid "The old gardens. The Windpump still holds a sealed seed store."
@@ -16756,6 +16760,9 @@ msgstr "あのガントリーは、お金が尽きたとき採掘船団をスク
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いている。帳簿は閉じたわ、{name}。私たちで収支を合わせた。"
+
+#~ msgid "Seed Stock"
+#~ msgstr "種の蓄え"
 
 #~ msgid "Six bases are awake. Help their crews clean the land between them."
 #~ msgstr "6つの基地が目覚めた。あいだの土地をロボットたちと一緒にきれいにしよう。"

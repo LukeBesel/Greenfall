@@ -12387,8 +12387,12 @@ msgid "The Settlers' seed store: seeds to take to the next world."
 msgstr "定居者的种子库：带去下一个世界的种子。"
 
 #: data/planets.json:verdance.hubs[garden_row].piece.name
-msgid "Seed Stock"
-msgstr "种子储备"
+msgid "Repair Parts"
+msgstr "维修零件"
+
+#: data/planets.json:verdance.hubs[garden_row].piece.line
+msgid "Repair parts from the old sheds. Enough to patch the rocket and fly low."
+msgstr "旧棚屋里的维修零件。够把火箭补好，低空飞行。"
 
 #: data/planets.json:verdance.hubs[garden_row].hint
 msgid "The old gardens. The Windpump still holds a sealed seed store."
@@ -16756,6 +16760,9 @@ msgstr "资金耗尽时，那座龙门吊把采矿船队拆成了废铁。方舟
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了，{name}。我们把它平了。"
+
+#~ msgid "Seed Stock"
+#~ msgstr "种子储备"
 
 #~ msgid "Six bases are awake. Help their crews clean the land between them."
 #~ msgstr "六座基地都醒了。帮它们的机器人清理基地之间的土地。"

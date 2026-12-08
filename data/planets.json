@@ -44,7 +44,7 @@
       {"site": 9, "order": 2, "id": "garden_row", "name": "Garden Row", "town": "suburb", "first_rocket": true,
        "landmark": {"kind": "windpump", "name": "Windpump"},
        "desc": "The Settlers' seed store: seeds to take to the next world.",
-       "piece": {"id": "seeds", "name": "Seed Stock"},
+       "piece": {"id": "repair", "name": "Repair Parts", "line": "Repair parts from the old sheds. Enough to patch the rocket and fly low."},
        "gift": {"seeds": 30, "research": "wild_mint"},
        "hint": "The old gardens. The Windpump still holds a sealed seed store."},
       {"site": 7, "order": 3, "id": "gantry_works", "name": "Gantry Works", "town": "industrial",

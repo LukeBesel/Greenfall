@@ -12226,7 +12226,11 @@ msgid "The Settlers' seed store: seeds to take to the next world."
 msgstr ""
 
 #: data/planets.json:verdance.hubs[garden_row].piece.name
-msgid "Seed Stock"
+msgid "Repair Parts"
+msgstr ""
+
+#: data/planets.json:verdance.hubs[garden_row].piece.line
+msgid "Repair parts from the old sheds. Enough to patch the rocket and fly low."
 msgstr ""
 
 #: data/planets.json:verdance.hubs[garden_row].hint

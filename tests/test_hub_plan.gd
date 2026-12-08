@@ -103,7 +103,7 @@ func test_wake_gives_the_hubs_gift_once() -> void:
 	var seeds0: float = GameState.get_currency("seeds").to_float()
 	var lines: Array[String] = HubPlan.wake("verdance", 9)
 	assert_true(HubPlan.woken(9))
-	assert_true(bool(GameState.flags.get("rocket_piece_seeds", false)))
+	assert_true(bool(GameState.flags.get("rocket_piece_repair", false)), "Garden Row, the crash town: the wreck's repair parts")
 	assert_true(bool(GameState.flags.get("hub_woken_9", false)))
 	assert_almost_eq(GameState.get_currency("seeds").to_float() - seeds0, 30.0, 0.01)
 	assert_true(Research.has("wild_mint"), "Garden Row brings the mint seeds")
@@ -210,5 +210,6 @@ func test_a_rocket_piece_says_its_own_line() -> void:
 	assert_has(lines, "Hull plates from the crane yard. This frame will not fold.")
 	for l: String in lines:
 		assert_false(l.begins_with("Rocket piece:"), "the plain line is replaced, not added to: %s" % l)
-	var seeds: Array[String] = HubPlan.wake("verdance", 9)  # Garden Row's Seed Stock has no line of its own
-	assert_has(seeds, "Rocket piece: Seed Stock")
+	for s: int in [9, 8, 2, 4]:  # every town's piece on Verdance says what it is
+		var pc: Variant = HubPlan.entry("verdance", s).get("piece", null)
+		assert_true(pc is Dictionary and str((pc as Dictionary).get("line", "")) != "", "site %d's piece has its found line" % s)
