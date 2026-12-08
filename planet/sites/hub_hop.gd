@@ -106,6 +106,25 @@ static func leg_alt(t: float, outbound: bool) -> float:
 	return cruise_alt() * k
 
 
+## Dev: --hop-frames=PREFIX (a rendered run, best with --fixed-fps) saves every frame of each
+## flight, boarding to climbing out, as PREFIX_NNNN.png (frames under a full veil are left out).
+var _frame_n: int = 0
+
+
+func _ready() -> void:
+	if DevHooks.has("hop-frames"):
+		RenderingServer.frame_post_draw.connect(_dump_frame)
+
+
+func _dump_frame() -> void:
+	if not (flying or (_out_tw != null and _out_tw.is_valid())):
+		return
+	if _veil != null and _veil.color.a > 0.98:
+		return
+	DevHooks.save_viewport("%s_%04d.png" % [DevHooks.get_s("hop-frames", "screenshots/hop/f"), _frame_n])
+	_frame_n += 1
+
+
 func hop(globe: Node3D, from_i: int, to_i: int) -> bool:
 	return await hop_with(globe.get("site_manager"), globe.get("lumi"), globe.get("cam"), globe.get("terrain"), from_i, to_i)
 
