@@ -204,7 +204,6 @@ func setup() -> void:
 		_dev_shelf.call_deferred()
 
 
-## A spot chosen once and saved (flags.treasure_spots): it never moves, whatever gets cleaned.
 ## This base's name as the player sees it, when the planet's data has none (other worlds name
 ## their bases from the globe's towns). "" when it would only say "Base N".
 func _here_name() -> String:
@@ -246,6 +245,7 @@ static func place(id: String) -> String:
 	return str(((spots as Dictionary)[id] as Dictionary).get("place", ""))
 
 
+## A spot chosen once and saved (flags.treasure_spots): it never moves, whatever gets cleaned.
 func _saved_spot(spots: Dictionary, id: String) -> Dictionary:
 	var v: Variant = spots.get(id)
 	if not (v is Dictionary) or int((v as Dictionary).get("hub", -1)) != hub_index:
@@ -324,7 +324,7 @@ func _refresh() -> void:
 		if not is_instance_valid(e["node"]) or bool(e.get("taken", false)):
 			continue
 		if is_kept(str(e["id"])):
-			_drop(e)  # found some other way (a CD from the rubble at the very end): nothing left to pick up here
+			_drop(e)  # kept some other way (another copy of the save, a dev grant): nothing left here
 			continue
 		(e["node"] as Node3D).visible = _shown(e)
 
