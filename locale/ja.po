@@ -3604,7 +3604,7 @@ msgstr "建造"
 
 #: ui/bench_bots.gd:15
 msgid "Models"
-msgstr ""
+msgstr "モデル"
 
 #: ui/bench_bots.gd:15 ui/bench_bots.gd:75 ui/codex_screen.gd:810
 #: ui/locker_panel.gd:248 ui/upgrades_screen.gd:15 data/codex.json:categories[robots].name
@@ -3617,15 +3617,15 @@ msgstr "ファブリケーター"
 
 #: ui/bench_bots.gd:54
 msgid "You have"
-msgstr ""
+msgstr "所持数"
 
 #: ui/bench_bots.gd:54 ui/robot_card.gd:78
 msgid "Working here"
-msgstr ""
+msgstr "ここで作業中"
 
 #: ui/bench_bots.gd:55 ui/bench_bots.gd:73 ui/robot_card.gd:90
 msgid "Model"
-msgstr ""
+msgstr "モデル"
 
 #: ui/bench_bots.gd:55 ui/bench_bots.gd:75 ui/bench_lists.gd:54
 #: ui/bench_lists.gd:126 ui/bench_lists.gd:138 ui/bench_lists.gd:160
@@ -3636,23 +3636,23 @@ msgstr "コスト"
 
 #: ui/bench_bots.gd:57
 msgid "Tanks"
-msgstr ""
+msgstr "タンク"
 
 #: ui/bench_bots.gd:62
 msgid "Build a %s"
-msgstr ""
+msgstr "%sを建造"
 
 #: ui/bench_bots.gd:62
 msgid "Build your first %s"
-msgstr ""
+msgstr "最初の%sを建造"
 
 #: ui/bench_bots.gd:71
 msgid "Every %s gets the new look and works faster."
-msgstr ""
+msgstr "すべての%sが新しい見た目になり、仕事が速くなる。"
 
 #: ui/bench_bots.gd:74
 msgid "Work speed"
-msgstr ""
+msgstr "作業速度"
 
 #: ui/bench_bots.gd:76 ui/robot_card.gd:258 ui/rockets_panel.gd:126
 #: ui/yard_builds_panel.gd:126
@@ -3661,7 +3661,7 @@ msgstr "%s にアップグレード"
 
 #: ui/bench_bots.gd:80
 msgid "Multibot jobs"
-msgstr ""
+msgstr "Multibotの仕事"
 
 #: ui/bench_bots.gd:100 ui/fabricator_panel.gd:17
 msgid "Bot Fabricator"
@@ -3677,7 +3677,7 @@ msgstr "進行中"
 
 #: ui/bench_bots.gd:118
 msgid "%d ROBOTS   ·   ROOM FOR %d AT THIS BASE"
-msgstr ""
+msgstr "ロボット %d台   ·   この基地は %d台まで"
 
 #: ui/bench_kit.gd:163 ui/upgrade_card.gd:223
 msgid "need %s"
@@ -3721,7 +3721,7 @@ msgstr "次"
 
 #: ui/bench_lists.gd:56 ui/bench_lists.gd:182
 msgid "Buy level %d"
-msgstr ""
+msgstr "レベル%dを買う"
 
 #: ui/bench_lists.gd:59 ui/photo_mode.gd:369 ui/photo_panel.gd:243
 #: ui/photo_panel.gd:245 ui/photo_panel.gd:283 ui/settings_panel.gd:725
@@ -3735,7 +3735,7 @@ msgstr "オン"
 
 #: ui/bench_lists.gd:123
 msgid "Bales +%d%%"
-msgstr ""
+msgstr "ベール +%d%%"
 
 #: ui/bench_lists.gd:128 ui/frontier_rockets.gd:40
 msgid "Base level %d"
@@ -3752,51 +3752,51 @@ msgstr "アップグレード"
 
 #: ui/bench_lists.gd:160
 msgid "Opens"
-msgstr ""
+msgstr "解放"
 
 #: ui/bench_lists.gd:161
 msgid "Upgrade the workbench"
-msgstr ""
+msgstr "作業台をアップグレード"
 
 #: ui/bench_lists.gd:199
 msgid "Upgrade the rocket"
-msgstr ""
+msgstr "ロケットをアップグレード"
 
 #: ui/bench_lists.gd:205
 msgid "Launch pad"
-msgstr ""
+msgstr "発射台"
 
 #: ui/bench_lists.gd:206
 msgid "FLY"
-msgstr ""
+msgstr "飛ぶ"
 
 #: ui/bench_lists.gd:227
 msgid "BOUGHT  %d / %d"
-msgstr ""
+msgstr "購入済み  %d / %d"
 
 #: ui/bench_lists.gd:252
 msgid "Bale stations"
-msgstr ""
+msgstr "ベールステーション"
 
 #: ui/bench_lists.gd:260
 msgid "Telescope"
-msgstr ""
+msgstr "望遠鏡"
 
 #: ui/bench_lists.gd:266
 msgid "BUILT  %d"
-msgstr ""
+msgstr "建造済み  %d"
 
 #: ui/bench_lists.gd:285 ui/bench_lists.gd:294
 msgid "Effect"
-msgstr ""
+msgstr "効果"
 
 #: ui/bench_lists.gd:294
 msgid "Left"
-msgstr ""
+msgstr "残り"
 
 #: ui/bench_lists.gd:295 ui/bench_lists.gd:300
 msgid "Cancel (refund)"
-msgstr ""
+msgstr "キャンセル（返却）"
 
 #: ui/bench_lists.gd:314 ui/upgrades_screen.gd:16
 msgid "Research"
@@ -3804,15 +3804,15 @@ msgstr "研究"
 
 #: ui/bench_lists.gd:314
 msgid "Queue"
-msgstr ""
+msgstr "予約する"
 
 #: ui/bench_lists.gd:335
 msgid "RESEARCHED  %d / %d"
-msgstr ""
+msgstr "研究済み  %d / %d"
 
 #: ui/bench_lists.gd:337
 msgid "%s  ·  %s left"
-msgstr ""
+msgstr "%s  ·  残り %s"
 
 #: ui/bench_tiers.gd:93
 msgid "Build the signal tower first."
@@ -3833,7 +3833,7 @@ msgstr "まだだよ。プレイを続けよう。"
 
 #: ui/bench_tiers.gd:127
 msgid "%s built. New workbench tab: %s"
-msgstr ""
+msgstr "%sを建造。作業台の新しいタブ：%s"
 
 #: ui/build_panel.gd:26 ui/yard_builds_panel.gd:21
 msgid "Nothing new to build yet. More opens as the base grows."
@@ -5204,24 +5204,24 @@ msgstr "すべての%sがこれを着る"
 #: ui/locker_editors.gd:125 ui/locker_editors.gd:147 ui/locker_editors.gd:160
 #: ui/locker_editors.gd:196
 msgid "WORN"
-msgstr ""
+msgstr "着用中"
 
 #: ui/locker_editors.gd:126
 msgid "Take it off"
-msgstr ""
+msgstr "外す"
 
 #: ui/locker_editors.gd:130 ui/locker_editors.gd:196
 msgid "OWNED"
-msgstr ""
+msgstr "所持済み"
 
 #: ui/locker_editors.gd:131 ui/locker_editors.gd:148 ui/locker_editors.gd:161
 #: ui/locker_editors.gd:197
 msgid "Wear it"
-msgstr ""
+msgstr "着る"
 
 #: ui/locker_editors.gd:135 ui/locker_editors.gd:197
 msgid "Unlock and wear"
-msgstr ""
+msgstr "解放して着る"
 
 #: ui/locker_editors.gd:140 data/style_parts.json:options.pattern[plain].name
 msgid "Plain"

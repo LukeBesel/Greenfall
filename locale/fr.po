@@ -3616,7 +3616,7 @@ msgstr "Construire"
 
 #: ui/bench_bots.gd:15
 msgid "Models"
-msgstr ""
+msgstr "Modèles"
 
 #: ui/bench_bots.gd:15 ui/bench_bots.gd:75 ui/codex_screen.gd:810
 #: ui/locker_panel.gd:248 ui/upgrades_screen.gd:15 data/codex.json:categories[robots].name
@@ -3629,15 +3629,15 @@ msgstr "Fabricateur"
 
 #: ui/bench_bots.gd:54
 msgid "You have"
-msgstr ""
+msgstr "Tu en as"
 
 #: ui/bench_bots.gd:54 ui/robot_card.gd:78
 msgid "Working here"
-msgstr ""
+msgstr "Au travail ici"
 
 #: ui/bench_bots.gd:55 ui/bench_bots.gd:73 ui/robot_card.gd:90
 msgid "Model"
-msgstr ""
+msgstr "Modèle"
 
 #: ui/bench_bots.gd:55 ui/bench_bots.gd:75 ui/bench_lists.gd:54
 #: ui/bench_lists.gd:126 ui/bench_lists.gd:138 ui/bench_lists.gd:160
@@ -3648,23 +3648,23 @@ msgstr "Coût"
 
 #: ui/bench_bots.gd:57
 msgid "Tanks"
-msgstr ""
+msgstr "Réservoirs"
 
 #: ui/bench_bots.gd:62
 msgid "Build a %s"
-msgstr ""
+msgstr "Construire un %s"
 
 #: ui/bench_bots.gd:62
 msgid "Build your first %s"
-msgstr ""
+msgstr "Construire ton premier %s"
 
 #: ui/bench_bots.gd:71
 msgid "Every %s gets the new look and works faster."
-msgstr ""
+msgstr "Chaque %s reçoit le nouveau look et travaille plus vite."
 
 #: ui/bench_bots.gd:74
 msgid "Work speed"
-msgstr ""
+msgstr "Vitesse de travail"
 
 #: ui/bench_bots.gd:76 ui/robot_card.gd:258 ui/rockets_panel.gd:126
 #: ui/yard_builds_panel.gd:126
@@ -3673,7 +3673,7 @@ msgstr "Améliorer en %s"
 
 #: ui/bench_bots.gd:80
 msgid "Multibot jobs"
-msgstr ""
+msgstr "Tâches des Multibots"
 
 #: ui/bench_bots.gd:100 ui/fabricator_panel.gd:17
 msgid "Bot Fabricator"
@@ -3689,7 +3689,7 @@ msgstr "ACTIF"
 
 #: ui/bench_bots.gd:118
 msgid "%d ROBOTS   ·   ROOM FOR %d AT THIS BASE"
-msgstr ""
+msgstr "%d ROBOTS   ·   PLACE POUR %d À CETTE BASE"
 
 #: ui/bench_kit.gd:163 ui/upgrade_card.gd:223
 msgid "need %s"
@@ -3733,7 +3733,7 @@ msgstr "Suivant"
 
 #: ui/bench_lists.gd:56 ui/bench_lists.gd:182
 msgid "Buy level %d"
-msgstr ""
+msgstr "Acheter le niveau %d"
 
 #: ui/bench_lists.gd:59 ui/photo_mode.gd:369 ui/photo_panel.gd:243
 #: ui/photo_panel.gd:245 ui/photo_panel.gd:283 ui/settings_panel.gd:725
@@ -3747,7 +3747,7 @@ msgstr "On"
 
 #: ui/bench_lists.gd:123
 msgid "Bales +%d%%"
-msgstr ""
+msgstr "Balles +%d%%"
 
 #: ui/bench_lists.gd:128 ui/frontier_rockets.gd:40
 msgid "Base level %d"
@@ -3764,51 +3764,51 @@ msgstr "Améliorer"
 
 #: ui/bench_lists.gd:160
 msgid "Opens"
-msgstr ""
+msgstr "Ouvre"
 
 #: ui/bench_lists.gd:161
 msgid "Upgrade the workbench"
-msgstr ""
+msgstr "Améliorer l'établi"
 
 #: ui/bench_lists.gd:199
 msgid "Upgrade the rocket"
-msgstr ""
+msgstr "Améliorer la fusée"
 
 #: ui/bench_lists.gd:205
 msgid "Launch pad"
-msgstr ""
+msgstr "Pas de tir"
 
 #: ui/bench_lists.gd:206
 msgid "FLY"
-msgstr ""
+msgstr "VOLER"
 
 #: ui/bench_lists.gd:227
 msgid "BOUGHT  %d / %d"
-msgstr ""
+msgstr "ACHETÉS  %d / %d"
 
 #: ui/bench_lists.gd:252
 msgid "Bale stations"
-msgstr ""
+msgstr "Stations à balles"
 
 #: ui/bench_lists.gd:260
 msgid "Telescope"
-msgstr ""
+msgstr "Télescope"
 
 #: ui/bench_lists.gd:266
 msgid "BUILT  %d"
-msgstr ""
+msgstr "CONSTRUITS  %d"
 
 #: ui/bench_lists.gd:285 ui/bench_lists.gd:294
 msgid "Effect"
-msgstr ""
+msgstr "Effet"
 
 #: ui/bench_lists.gd:294
 msgid "Left"
-msgstr ""
+msgstr "Restant"
 
 #: ui/bench_lists.gd:295 ui/bench_lists.gd:300
 msgid "Cancel (refund)"
-msgstr ""
+msgstr "Annuler (remboursé)"
 
 #: ui/bench_lists.gd:314 ui/upgrades_screen.gd:16
 msgid "Research"
@@ -3816,15 +3816,15 @@ msgstr "Recherche"
 
 #: ui/bench_lists.gd:314
 msgid "Queue"
-msgstr ""
+msgstr "Mettre en file"
 
 #: ui/bench_lists.gd:335
 msgid "RESEARCHED  %d / %d"
-msgstr ""
+msgstr "RECHERCHES  %d / %d"
 
 #: ui/bench_lists.gd:337
 msgid "%s  ·  %s left"
-msgstr ""
+msgstr "%s  ·  %s restant"
 
 #: ui/bench_tiers.gd:93
 msgid "Build the signal tower first."
@@ -3846,7 +3846,7 @@ msgstr "Pas encore. Continue à jouer."
 
 #: ui/bench_tiers.gd:127
 msgid "%s built. New workbench tab: %s"
-msgstr ""
+msgstr "Construit : %s. Nouvel onglet de l'établi : %s"
 
 #: ui/build_panel.gd:26 ui/yard_builds_panel.gd:21
 msgid "Nothing new to build yet. More opens as the base grows."
@@ -5220,24 +5220,24 @@ msgstr "Chaque %s le porte"
 #: ui/locker_editors.gd:125 ui/locker_editors.gd:147 ui/locker_editors.gd:160
 #: ui/locker_editors.gd:196
 msgid "WORN"
-msgstr ""
+msgstr "PORTÉ"
 
 #: ui/locker_editors.gd:126
 msgid "Take it off"
-msgstr ""
+msgstr "Enlever"
 
 #: ui/locker_editors.gd:130 ui/locker_editors.gd:196
 msgid "OWNED"
-msgstr ""
+msgstr "À TOI"
 
 #: ui/locker_editors.gd:131 ui/locker_editors.gd:148 ui/locker_editors.gd:161
 #: ui/locker_editors.gd:197
 msgid "Wear it"
-msgstr ""
+msgstr "Porter"
 
 #: ui/locker_editors.gd:135 ui/locker_editors.gd:197
 msgid "Unlock and wear"
-msgstr ""
+msgstr "Débloquer et porter"
 
 #: ui/locker_editors.gd:140 data/style_parts.json:options.pattern[plain].name
 msgid "Plain"
