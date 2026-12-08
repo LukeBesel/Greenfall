@@ -486,8 +486,13 @@ const FAR_BENCH_TRIP_M: float = 30.0
 
 func _bench_unreachable() -> bool:
 	var os_: OrbitSites = OrbitSites.of(world)
-	if os_ == null or os_.purpose == null or os_.purpose.site <= 0:
+	if os_ == null or os_.purpose == null:
 		return false
+	if os_.purpose.site <= 0:
+		# [playtest] Out past a far base's edge on its errand (or on the walk there): home's bench is a
+		# flight or a 1.6 km walk away, not a shopping trip (the bot cleaning past Garden Row's edge
+		# for parts walked home for the bench, and the base's robot step waited 20 bot minutes).
+		return _hop_state != 0
 	var bp: Variant = os_.purpose.bench_point()
 	return not (bp is Vector3) or world.patch.global_position.distance_to(bp) > FAR_BENCH_TRIP_M
 
@@ -1279,6 +1284,11 @@ func _arc(p: Patch) -> bool:
 					return false  # earn its price here
 				if stp == "wake":
 					_set_far_step("wake")
+					# [playtest] Earn the wake's price here first, as for a build: a wake it couldn't pay
+					# failed and the bot went on as if woken (at Garden Row: on to the rocket step, which
+					# only comes after the wake, so it cleaned there for the rest of the run).
+					if not HubPlan.at_limit(os_.purpose.planet) and not GameState.can_afford_all(HubPlan.wake_cost(os_.purpose.planet)):
+						return false
 					var lm: Dictionary = os_.purpose.landmark(_hop_to)
 					if not lm.is_empty() and p.global_position.distance_to(lm["pos"]) > 9.0 and _task_t < 60.0:
 						_set_task("landmark")
@@ -1319,6 +1329,16 @@ func _arc(p: Patch) -> bool:
 			_target_piece = -1
 			print("[arc] %.1f min  back at the start hub" % (_now() / 60.0))
 			return false
+	if d.has("_ending") and Homeward.ending_open() and p_ok(p):
+		# [playtest] "Go home": walk to the card's beam (the home base's signal tower) and wait there, as a
+		# player does; the finale starts once Lumi is within HomewardDirector.HOME_R of it. The bench
+		# and the bin are 18-23 m from the tower: the bot's own rounds never brought it close enough.
+		var es: Variant = HomewardDirector.ending_spot(world)
+		if es is Vector3 and os_.purpose.site == 0:
+			if OrbitUp.ground_dist(p.global_position, es) > HomewardDirector.HOME_R * 0.5:
+				_set_task("go_home")
+				_go(p, es, 2.0)
+			return true
 	# The next hub: once the rocket stands on the pad and the restore is paid for. The card's own
 	# price comes first unless the hub is the cheaper of the two (a player takes the near win).
 	var nf: int = _far_restored(os_)
