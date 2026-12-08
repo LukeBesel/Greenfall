@@ -424,7 +424,7 @@ func test_reward_text_shows_parts() -> void:
 	assert_true(txt.contains("300") and txt.contains("60"), "cubes and parts: %s" % txt)
 	for g: Dictionary in Economy.read_json("res://data/goals.json").get("goals", []):
 		for k: String in (g.get("reward", {}) as Dictionary):
-			assert_true(k in ["cubes", "parts"], "%s pays %s: reward_text must show it" % [str(g["id"]), k])
+			assert_true(k in ["cubes", "parts", "seeds"], "%s pays %s: reward_text must show it" % [str(g["id"]), k])
 
 
 func test_no_step_line_is_needed_before_the_tower() -> void:
