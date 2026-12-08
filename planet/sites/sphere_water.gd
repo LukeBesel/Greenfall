@@ -53,6 +53,11 @@ func setup_globe(g: Node) -> void:
 	life.name = "WaterLife"
 	add_child(life)
 	life.setup(self, g)
+	# [water] front: the drowned old waterfront by the towns (planet/sites/waterfront.gd; same ring).
+	var front := Waterfront.new()
+	front.name = "Waterfront"
+	add_child(front)
+	front.setup(self, g)
 
 
 func _on_near(added: PackedInt32Array, removed: PackedInt32Array) -> void:
