@@ -2119,7 +2119,7 @@ msgstr ""
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr ""
 
-#: story/objectives.gd:1431 tools/walk_travel.gd:360
+#: story/objectives.gd:1431 tools/walk_travel.gd:367
 msgid "Carry your bale to this base's scale by its bin."
 msgstr ""
 
@@ -2279,23 +2279,23 @@ msgstr ""
 msgid "Codex entry: %s"
 msgstr ""
 
-#: systems/bloom.gd:187
+#: systems/bloom.gd:189
 msgid "Verdance Bloom %d / %d  ·  next: %s"
 msgstr ""
 
-#: systems/bloom.gd:189
+#: systems/bloom.gd:191
 msgid "Seed Ark wave %d  ·  %d / %d blooms planet-wide"
 msgstr ""
 
-#: systems/bloom.gd:227
+#: systems/bloom.gd:229
 msgid "Wilderness: %s. New ground, new junk, new colours under it."
 msgstr ""
 
-#: systems/bloom.gd:274
+#: systems/bloom.gd:276
 msgid "Seed Ark wave %d planted across Verdance. The Cradle drops a gift. Next wave: %d blooms."
 msgstr ""
 
-#: systems/bloom.gd:285
+#: systems/bloom.gd:287
 msgid "Verdance Bloom: %s. %s"
 msgstr ""
 
@@ -2706,35 +2706,35 @@ msgstr ""
 msgid "Rocket drive built: %s."
 msgstr ""
 
-#: systems/homeward_director.gd:396
+#: systems/homeward_director.gd:399
 msgid "Intercepted: %s"
 msgstr ""
 
-#: systems/homeward_director.gd:411
+#: systems/homeward_director.gd:414
 msgid "%s: %s"
 msgstr ""
 
-#: systems/homeward_director.gd:421
+#: systems/homeward_director.gd:427
 msgid "%s is restored. System: %d%%."
 msgstr ""
 
-#: systems/homeward_director.gd:424
+#: systems/homeward_director.gd:430
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr ""
 
-#: systems/homeward_director.gd:432
+#: systems/homeward_director.gd:438
 msgid "Every planet in the system is alive. The Settlers will wake to five green worlds."
 msgstr ""
 
-#: systems/homeward_director.gd:608
+#: systems/homeward_director.gd:614
 msgid "E   launch home"
 msgstr ""
 
-#: systems/homeward_director.gd:608
+#: systems/homeward_director.gd:614
 msgid "E   plant the last seed"
 msgstr ""
 
-#: systems/homeward_director.gd:619
+#: systems/homeward_director.gd:625
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr ""
 

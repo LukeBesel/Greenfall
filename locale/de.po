@@ -2133,7 +2133,7 @@ msgstr "Dein Fach ist voll. Folge dem Strahl zur Tonne dieser Basis."
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "Dein Brustfach ist voll. Ab nach Hause: Die Tonne steht unter der hohen Rauchsäule."
 
-#: story/objectives.gd:1431 tools/walk_travel.gd:360
+#: story/objectives.gd:1431 tools/walk_travel.gd:367
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "Trag deinen Ballen zur Waage an der Tonne dieser Basis."
 
@@ -2293,23 +2293,23 @@ msgstr "Kodex: %d neue Einträge."
 msgid "Codex entry: %s"
 msgstr "Kodex-Eintrag: %s"
 
-#: systems/bloom.gd:187
+#: systems/bloom.gd:189
 msgid "Verdance Bloom %d / %d  ·  next: %s"
 msgstr "Verdance-Blüte %d / %d  ·  nächste: %s"
 
-#: systems/bloom.gd:189
+#: systems/bloom.gd:191
 msgid "Seed Ark wave %d  ·  %d / %d blooms planet-wide"
 msgstr "Saatarche-Welle %d  ·  %d / %d Blüten planetenweit"
 
-#: systems/bloom.gd:227
+#: systems/bloom.gd:229
 msgid "Wilderness: %s. New ground, new junk, new colours under it."
 msgstr "Wildnis: %s. Neuer Boden, neuer Schrott, neue Farben darunter."
 
-#: systems/bloom.gd:274
+#: systems/bloom.gd:276
 msgid "Seed Ark wave %d planted across Verdance. The Cradle drops a gift. Next wave: %d blooms."
 msgstr "Saatarche-Welle %d auf ganz Verdance gepflanzt. Die Cradle wirft ein Geschenk ab. Nächste Welle: %d Blüten."
 
-#: systems/bloom.gd:285
+#: systems/bloom.gd:287
 msgid "Verdance Bloom: %s. %s"
 msgstr "Verdance-Blüte: %s. %s"
 
@@ -2720,35 +2720,35 @@ msgstr "Baue sie an Verdances Cradle-Rückkehr"
 msgid "Rocket drive built: %s."
 msgstr "Raketenantrieb gebaut: %s."
 
-#: systems/homeward_director.gd:396
+#: systems/homeward_director.gd:399
 msgid "Intercepted: %s"
 msgstr "Abgefangen: %s"
 
-#: systems/homeward_director.gd:411
+#: systems/homeward_director.gd:414
 msgid "%s: %s"
 msgstr "%s: %s"
 
-#: systems/homeward_director.gd:421
+#: systems/homeward_director.gd:427
 msgid "%s is restored. System: %d%%."
 msgstr "%s ist wiederhergestellt. System: %d%%."
 
-#: systems/homeward_director.gd:424
+#: systems/homeward_director.gd:430
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "Relikt: %s. Erbstück-Wahl +1 (Archenbrücke)."
 
-#: systems/homeward_director.gd:432
+#: systems/homeward_director.gd:438
 msgid "Every planet in the system is alive. The Settlers will wake to five green worlds."
 msgstr "Jeder Planet im System lebt. Die Siedler wachen in fünf grünen Welten auf."
 
-#: systems/homeward_director.gd:608
+#: systems/homeward_director.gd:614
 msgid "E   launch home"
 msgstr "E   nach Hause starten"
 
-#: systems/homeward_director.gd:608
+#: systems/homeward_director.gd:614
 msgid "E   plant the last seed"
 msgstr "E   den letzten Samen pflanzen"
 
-#: systems/homeward_director.gd:619
+#: systems/homeward_director.gd:625
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "Der letzte Samen ist in der Erde. Alles ist bereit. Drück hier noch einmal {interact}, um nach Hause zu starten."
 

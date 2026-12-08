@@ -2127,7 +2127,7 @@ msgstr "むねのタンクがいっぱい。ビームをたどって、この基
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "胸がいっぱい。おうちへ帰ろう。ゴミ箱は高い煙の下だよ。"
 
-#: story/objectives.gd:1431 tools/walk_travel.gd:360
+#: story/objectives.gd:1431 tools/walk_travel.gd:367
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "ゴミのかたまりを、この基地のゴミ箱の横のはかりへ運ぼう。"
 
@@ -2287,23 +2287,23 @@ msgstr "図鑑：新しい項目 %d 件。"
 msgid "Codex entry: %s"
 msgstr "図鑑の項目：%s"
 
-#: systems/bloom.gd:187
+#: systems/bloom.gd:189
 msgid "Verdance Bloom %d / %d  ·  next: %s"
 msgstr "Verdance ブルーム %d / %d  ·  次：%s"
 
-#: systems/bloom.gd:189
+#: systems/bloom.gd:191
 msgid "Seed Ark wave %d  ·  %d / %d blooms planet-wide"
 msgstr "シードアーク 第%d波  ·  星全体で %d / %d の花"
 
-#: systems/bloom.gd:227
+#: systems/bloom.gd:229
 msgid "Wilderness: %s. New ground, new junk, new colours under it."
 msgstr "荒野：%s。新しい土地、新しいガラクタ、その下に新しい色。"
 
-#: systems/bloom.gd:274
+#: systems/bloom.gd:276
 msgid "Seed Ark wave %d planted across Verdance. The Cradle drops a gift. Next wave: %d blooms."
 msgstr "シードアーク第%d波が Verdance じゅうに植えられた。Cradle号から贈り物が落ちてくる。次の波：花 %d 輪。"
 
-#: systems/bloom.gd:285
+#: systems/bloom.gd:287
 msgid "Verdance Bloom: %s. %s"
 msgstr "Verdance ブルーム：%s。%s"
 
@@ -2714,35 +2714,35 @@ msgstr "Verdance の Cradle号の帰還で建造しよう"
 msgid "Rocket drive built: %s."
 msgstr "ロケット推進を建造：%s。"
 
-#: systems/homeward_director.gd:396
+#: systems/homeward_director.gd:399
 msgid "Intercepted: %s"
 msgstr "傍受：%s"
 
-#: systems/homeward_director.gd:411
+#: systems/homeward_director.gd:414
 msgid "%s: %s"
 msgstr "%s：%s"
 
-#: systems/homeward_director.gd:421
+#: systems/homeward_director.gd:427
 msgid "%s is restored. System: %d%%."
 msgstr "%s が再生した。星系：%d%%。"
 
-#: systems/homeward_director.gd:424
+#: systems/homeward_director.gd:430
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "遺物：%s。家宝の選択 +1（アークブリッジ）。"
 
-#: systems/homeward_director.gd:432
+#: systems/homeward_director.gd:438
 msgid "Every planet in the system is alive. The Settlers will wake to five green worlds."
 msgstr "星系のすべての惑星が生き返った。入植者たちは五つの緑の世界で目を覚ます。"
 
-#: systems/homeward_director.gd:608
+#: systems/homeward_director.gd:614
 msgid "E   launch home"
 msgstr "E   ふるさとへ発射"
 
-#: systems/homeward_director.gd:608
+#: systems/homeward_director.gd:614
 msgid "E   plant the last seed"
 msgstr "E   最後の種を植える"
 
-#: systems/homeward_director.gd:619
+#: systems/homeward_director.gd:625
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "最後の種が土に入った。準備は全部できた。もう一度ここで {interact} を押すと、ふるさとへ発射する。"
 

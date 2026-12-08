@@ -288,8 +288,8 @@ func position() -> int:
 const ENDING_POS: int = 100000
 var _ending_was: bool = false
 func _ending_now() -> bool:
-	if not (Homeward.ending_open() and GameState.flags.get("ending_called", false)) or GameState.flags.get("bloom_finale_seen", false):
-		return false
+	if not GameState.flags.get("ending_called", false) or GameState.flags.get("bloom_finale_seen", false) or not Homeward.ending_open():
+		return false  # (the flags first: this runs every frame for the card)
 	var gi: int = _goal_index()
 	return gi < 0 or goals().value_of(gi) < goals().target_of(gi)
 

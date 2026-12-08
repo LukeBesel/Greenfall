@@ -2127,7 +2127,7 @@ msgstr "你的储物舱满了。跟着光束去这个基地的垃圾桶。"
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "你的胸舱满了。回家吧：垃圾桶就在高高的烟柱下面。"
 
-#: story/objectives.gd:1431 tools/walk_travel.gd:360
+#: story/objectives.gd:1431 tools/walk_travel.gd:367
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "把垃圾块搬到这个基地垃圾桶旁的秤上。"
 
@@ -2287,23 +2287,23 @@ msgstr "图鉴：%d 条新条目。"
 msgid "Codex entry: %s"
 msgstr "图鉴条目：%s"
 
-#: systems/bloom.gd:187
+#: systems/bloom.gd:189
 msgid "Verdance Bloom %d / %d  ·  next: %s"
 msgstr "Verdance 绽放 %d / %d  ·  下一个：%s"
 
-#: systems/bloom.gd:189
+#: systems/bloom.gd:191
 msgid "Seed Ark wave %d  ·  %d / %d blooms planet-wide"
 msgstr "种子方舟第 %d 波  ·  全星球 %d / %d 朵花"
 
-#: systems/bloom.gd:227
+#: systems/bloom.gd:229
 msgid "Wilderness: %s. New ground, new junk, new colours under it."
 msgstr "荒野：%s。新的土地，新的废料，底下藏着新的颜色。"
 
-#: systems/bloom.gd:274
+#: systems/bloom.gd:276
 msgid "Seed Ark wave %d planted across Verdance. The Cradle drops a gift. Next wave: %d blooms."
 msgstr "种子方舟第 %d 波已在 Verdance 各地种下。Cradle号投下了一份礼物。下一波：%d 朵花。"
 
-#: systems/bloom.gd:285
+#: systems/bloom.gd:287
 msgid "Verdance Bloom: %s. %s"
 msgstr "Verdance 绽放：%s。%s"
 
@@ -2714,35 +2714,35 @@ msgstr "在 Verdance 的 Cradle号归来建造"
 msgid "Rocket drive built: %s."
 msgstr "火箭推进器已建成：%s。"
 
-#: systems/homeward_director.gd:396
+#: systems/homeward_director.gd:399
 msgid "Intercepted: %s"
 msgstr "截获：%s"
 
-#: systems/homeward_director.gd:411
+#: systems/homeward_director.gd:414
 msgid "%s: %s"
 msgstr "%s：%s"
 
-#: systems/homeward_director.gd:421
+#: systems/homeward_director.gd:427
 msgid "%s is restored. System: %d%%."
 msgstr "%s 已恢复。星系：%d%%。"
 
-#: systems/homeward_director.gd:424
+#: systems/homeward_director.gd:430
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "遗物：%s。传家宝选择 +1（方舟舰桥）。"
 
-#: systems/homeward_director.gd:432
+#: systems/homeward_director.gd:438
 msgid "Every planet in the system is alive. The Settlers will wake to five green worlds."
 msgstr "星系里的每个星球都活过来了。定居者醒来时会看到五个绿色的世界。"
 
-#: systems/homeward_director.gd:608
+#: systems/homeward_director.gd:614
 msgid "E   launch home"
 msgstr "E   发射回家"
 
-#: systems/homeward_director.gd:608
+#: systems/homeward_director.gd:614
 msgid "E   plant the last seed"
 msgstr "E   种下最后一颗种子"
 
-#: systems/homeward_director.gd:619
+#: systems/homeward_director.gd:625
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "最后一颗种子已经入土。一切就绪。在这里再按一次 {interact} 就能发射回家。"
 
