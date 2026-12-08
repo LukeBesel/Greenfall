@@ -389,8 +389,60 @@ static func grant(id: String, quiet: bool = false) -> bool:
 
 
 static func toast_text(id: String) -> String:
+	if OnePlanet.planet_closed(home(id)):  # [one planet] no word of a planet nobody can visit
+		return TranslationServer.translate("New CD: %s by %s") % [TranslationServer.translate(title(id)), TranslationServer.translate(artist_name(id))]
 	return TranslationServer.translate("New CD: %s by %s, from %s") % [TranslationServer.translate(title(id)),
 		TranslationServer.translate(artist_name(id)), planet_name(home(id))]
+
+
+# --- One planet in this release (systems/one_planet.gd) -------------------------------------
+
+## "by Two Suns Tango Orchestra, from Verdance" (translated). An artist from a planet this release
+## has not opened is credited by name alone.
+static func credit(id: String) -> String:
+	var who: String = TranslationServer.translate(artist_name(id))
+	if OnePlanet.planet_closed(home(id)):
+		return TranslationServer.translate("by %s") % who
+	return TranslationServer.translate("by %s, from %s") % [who, planet_name(home(id))]
+
+
+## The planet whose rubble holds the CD, for the lists. While the other planets are closed the
+## first CD counts as found where it lies (data/songs.json first_cd.planet: by the start pad).
+static func where_found(id: String) -> String:
+	if OnePlanet.on() and id == first_cd_id():
+		return str(first_cd_cfg().get("planet", found_on(id)))
+	return found_on(id)
+
+
+## A CD the lists leave out: it lies on a planet this release has not opened and Lumi does not
+## own it. An owned one (the first CD, an old save's) stays.
+static func cd_hidden(id: String) -> bool:
+	return OnePlanet.on() and not is_found(id) and OnePlanet.planet_closed(where_found(id))
+
+
+## The CDs the player is shown (data order): available() without the hidden ones.
+static func listed() -> Array[String]:
+	var out: Array[String] = []
+	for id: String in available():
+		if not cd_hidden(id):
+			out.append(id)
+	return out
+
+
+## The artists the Codex lists: all of them, or while planets are closed the ones with a CD
+## that can be shown.
+static func listed_artists() -> Array:
+	if not OnePlanet.on():
+		return artists()
+	return artists().filter(func(a: Dictionary) -> bool: return not listed_songs_by(str(a["id"])).is_empty())
+
+
+static func listed_songs_by(artist_id: String) -> Array[String]:
+	var out: Array[String] = []
+	for id: String in songs_by(artist_id):
+		if not cd_hidden(id):
+			out.append(id)
+	return out
 
 
 ## The planet the song's artist lived on: its intact CD is found there.
@@ -439,7 +491,7 @@ static func scratch_candidates(planet: String) -> Array[String]:
 	var other: Array[String] = []
 	var here: Array[String] = []
 	for id: String in available():
-		if is_found(id) or id in held():
+		if is_found(id) or id in held() or cd_hidden(id):  # [one planet] its intact CD can't be found: no scratched one either
 			continue
 		if home(id) == planet:
 			here.append(id)

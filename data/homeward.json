@@ -37,7 +37,11 @@
     "hide_goals": ["home_drive_5", "rocket", "late_garden_1", "late_garden_10", "late_garden_kinds", "late_charm_20", "home_land_1", "home_restore_2", "home_drive_6", "home_restore_4", "home_restore_5", "home_drive_7", "home_last_seed", "home_launch", "late_bridge", "late_heirloom_1", "late_heirloom_10", "late_world_1", "late_world_2"],
     "card": {"title": "Verdance is home again", "line": "Stay as long as you like. Your robots keep cleaning, and there is always more to clean.", "hint": "{interact}  continue"},
     "hide_builds": ["telescope"],
-    "hide_achievements": ["home_answered", "home_landed", "home_planets_2", "home_planets_4", "home_planets_5", "home_relics", "home_drive_6", "home_homecoming", "late_bridge", "late_world_1", "late_world_3", "late_heirloom_1", "late_heirloom_20", "late_starseeds_100", "late_older_pod", "ark_1", "ark_10", "late_eggs_40"]
+    "hide_achievements": ["home_answered", "home_landed", "home_planets_2", "home_planets_4", "home_planets_5", "home_relics", "home_drive_6", "home_homecoming", "late_bridge", "late_world_1", "late_world_3", "late_heirloom_1", "late_heirloom_20", "late_starseeds_100", "late_older_pod", "ark_1", "ark_10", "late_eggs_40", "museum_complete", "extras_radio_6", "extras_radio_all"],
+    "_doc_one_planet": "[one planet] What else a Verdance player is not shown while the next planet is closed (systems/one_planet.gd). hide_codex: Codex categories or single entry keys (cat:id) left out of the list and the counts: the Homeward pages and planet documents, the Telescope's sightings, and the frontier pages (every frontier needs a tool from a closed planet). hide_research: research that only serves a closed planet (the Telescope's lenses). hide_egg_where: curiosities by their 'where' (data/eggs.json). Museum exhibits, CDs and artists are hidden by their own planet key. In hide_achievements above: museum_complete (the Museum stands at Cradle Returns) and the base radio pair (its songs unlock on the other planets).",
+    "hide_codex": ["homeward", "sightings", "frontiers"],
+    "hide_research": ["observatory"],
+    "hide_egg_where": ["new_world"]
   },
   "tech": [
     {"id": "deep_drill", "name": "Deep Drill", "planet": "ochre", "at": 0.25, "desc": "Ochre's miners bored through bedrock. On Verdance it breaks open the buried landfill of the Dust Flats."},

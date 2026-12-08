@@ -56,9 +56,12 @@ static func ids() -> Array[String]:
 	return _order
 
 
-## [end] A node that can never be researched in this release: it (or something it builds on) needs a
-## tech from a closed planet (data/homeward.json). Left out of the tree; one already done stays.
+## A node the player never sees in this release: it only serves a closed planet (data/homeward.json
+## closed.hide_research), or it (or something it builds on) needs a tech from a closed planet.
+## Not listed, not counted, not startable; one an old save has finished keeps its effect.
 static func hidden(id: String) -> bool:
+	if OnePlanet.hidden("hide_research", id):
+		return true
 	if has(id):
 		return false
 	var rt: String = str(def(id).get("requires_tech", ""))
@@ -77,6 +80,15 @@ static func shown_ids() -> Array[String]:
 		if not hidden(id):
 			out.append(id)
 	return out
+
+
+## Finished projects among the listed ones.
+static func shown_done() -> int:
+	var n: int = 0
+	for id: String in shown_ids():
+		if has(id):
+			n += 1
+	return n
 
 
 static func def(id: String) -> Dictionary:
@@ -212,6 +224,8 @@ static func reason(id: String) -> String:
 		return TranslationServer.translate("Unknown research")
 	if is_story(id) and not has(id):  # [v4bots]
 		return TranslationServer.translate(str(def(id).get("hint", "Comes later")))
+	if hidden(id) and not has(id):  # [one planet]
+		return TranslationServer.translate("Comes later")
 	var rt: String = str(def(id).get("requires_tech", ""))  # [pace2] tools from later planets
 	if rt != "" and not Homeward.has_tech(rt) and not has(id):
 		return Homeward.tech_hint(rt)
