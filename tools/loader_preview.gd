@@ -16,7 +16,8 @@ func _ready() -> void:
 	_n = int(float(DevHooks.get_s("loader-secs", "6")) * 10.0)  # frames at --fixed-fps 10
 	Loader._status.text = Loader._status_text(1)
 	Loader.set_planet(DevHooks.get_s("loader-planet", "verdance"))
-	Loader._alpha = 1.0
+	Loader._alpha = DevHooks.get_f("loader-alpha", 1.0)  # [loader2] a fade's frame (the picture must fade too)
+	Loader._fading_out = DevHooks.has("loader-alpha")  # (holds that alpha: no fade-in)
 	Loader._apply_alpha()
 
 

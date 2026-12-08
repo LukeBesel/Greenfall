@@ -431,9 +431,14 @@ func _handover_capture(delta: float) -> void:
 			return
 	if tag == "":
 		return
+	if tag == "out" or (tag == "film" and _hc_t - _hc_out < FADE_OUT_S + 0.5):
+		var vp: Viewport = get_viewport()
+		print("[handover] %s t=%.1f alpha=%.2f 3d=%s objects=%d" % [tag, _hc_t, _alpha, str(not vp.disable_3d),
+			vp.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE, Viewport.RENDER_INFO_OBJECTS_IN_FRAME)])
 	_hc_last = _hc_t
 	_hc_n += 1
-	get_viewport().get_texture().get_image().save_png("%s_%05d_%s.png" % [_hc_prefix, int(round(_hc_t * 10.0)), tag])
+	if DisplayServer.get_name() != "headless":
+		get_viewport().get_texture().get_image().save_png("%s_%05d_%s.png" % [_hc_prefix, int(round(_hc_t * 10.0)), tag])
 
 
 ## [leftovers] The new scene is still building across frames (scenes/slice.gd `building`). A

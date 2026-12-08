@@ -74,6 +74,10 @@ float fbm3(vec2 p) {
 }
 
 void fragment() {
+	// The rect's colour times the node's modulate: its alpha is the loading screen's fade. Writing
+	// COLOR below replaces it, so the fade must be carried over by hand (it was lost: the picture
+	// cut in and out at full strength while only the words faded).
+	float fade = COLOR.a;
 	vec2 px = UV * res;
 	float s = res.y;  // scale everything by the screen height
 	// The planet: centre far below, a little right of middle, so the limb rises gently to the left.
@@ -202,5 +206,5 @@ void fragment() {
 	vec2 v = UV - 0.5;
 	col *= 1.0 - dot(v, v) * 0.9;
 	col = col / (1.0 + col * 0.15);
-	COLOR = vec4(col, 1.0);
+	COLOR = vec4(col, fade);
 }
