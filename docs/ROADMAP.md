@@ -27,6 +27,9 @@ State on 8 Dec, 02:30 UTC:
   project thread's branch `game/planet-guide` has a second version to fold in).
 - **Open with the owner:** amber (not violet) as the guide colour; the Cradle landing in the ending; screens style B; far-base
   bench / Bot Bay / robot steps required or optional (PR 25).
+- **Treasures and hidden CDs (PR 49, `game/treasures`):** one person's things to find on each world (Nell Hollis's six on
+  Verdance), a CD hidden at each base in `cd_sites`, the Treasures shelf in Pause > Keepsakes. docs/ADJUSTING.md "Treasures and
+  hidden CDs"; checks `tests/test_treasures.gd`, `--walk-treasures`.
 
 ## Hand-off, 26 Nov 2026 (the owner's usage ran out; all helpers stopped)
 
