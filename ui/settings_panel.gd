@@ -36,6 +36,8 @@ var _capture_t: float = 0.0
 var _more: bool = false
 var _tabs_hint: Control
 var _back_hint: Control
+## [menus] The focus moved by code (the panel opening, a tab switch, a rebuild): no focus sound.
+var _quiet_focus: bool = false
 
 
 ## [menus] Layout: a graphite panel with the title and the back hint on top, the tab strip (the
@@ -118,6 +120,10 @@ func _ready() -> void:
 		b.focus_entered.connect(func() -> void:  # [menus] left / right along the strip opens the tab
 			if _more and not b.button_pressed:
 				b.button_pressed = true
+				if not _quiet_focus:
+					UISfx.play(&"tab")  # the tab changed: its sound, not the focus one
+			else:
+				_nav_sfx()
 			_set_desc(""))
 		tabs.add_child(b)
 		_tab_buttons.append(b)
@@ -170,8 +176,12 @@ func _ready() -> void:
 	_back.custom_minimum_size = Vector2(140, 40)
 	_back.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_ghost(_back, true)
-	_back.pressed.connect(close_panel)
-	_back.focus_entered.connect(_set_desc.bind(""))
+	_back.pressed.connect(func() -> void:
+		UISfx.play(&"back")  # [menus]
+		close_panel())
+	_back.focus_entered.connect(func() -> void:
+		_nav_sfx()
+		_set_desc(""))
 	foot.add_child(_back)
 	_set_desc("")
 	_tab_buttons[0].button_pressed = true
@@ -265,6 +275,23 @@ func _focused_hint() -> String:
 	return str(f.get_meta("row_hint", "")) if f != null and is_ancestor_of(f) else ""
 
 
+## [menus] Moves the focus with no focus sound (the panel opening, a tab switch, a rebuild).
+func _focus_quiet(c: Control) -> void:
+	if c == null or not is_instance_valid(c) or not c.is_inside_tree():
+		return
+	_quiet_focus = true
+	c.grab_focus()
+	_quiet_focus = false
+
+
+## [menus] The focus sound, for a move made with the arrows, the d-pad or the stick only (as the
+## title's list): not when code moved it, and not for a click (the mouse button is down while a
+## click takes the focus; the click's own sound follows).
+func _nav_sfx() -> void:
+	if is_open and not _quiet_focus and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		UISfx.play(&"focus")
+
+
 ## [l10n] Rebuilds the pages after a language change so every row shows the new language, and
 ## puts focus back on the language picker.
 func _relocalize() -> void:
@@ -284,7 +311,7 @@ func _relocalize() -> void:
 	_show_tab(_tab)
 	for c: Node in _pages[_tab].find_children("*", "Button", true, false):
 		if (c as Control).has_meta("row_ctl"):
-			(c as Control).grab_focus()
+			_focus_quiet(c as Control)
 			break
 
 
@@ -316,7 +343,8 @@ func open_panel() -> void:
 		_set_more(false)  # [ui2] start simple; the full tabs stay open if you were in one
 	_fit()
 	_set_desc("")
-	_first_focus().call_deferred("grab_focus")  # [v6screens] Basics alone hides the tab row: focus its first row
+	UISfx.play(&"open")  # [menus] (one sound with the button that opened it: audio/ui_sfx.gd YIELD_TO)
+	_focus_quiet.call_deferred(_first_focus())  # [v6screens] Basics alone hides the tab row: focus its first row
 	if DevHooks.has("settings-row"):  # [menus] dev stills: focus the Nth row of the open tab
 		_dev_focus_row.call_deferred(int(DevHooks.get_f("settings-row", 0.0)))
 
@@ -348,6 +376,7 @@ func close_panel() -> void:
 		return
 	_end_capture()
 	is_open = false
+	UISfx.play(&"close")  # [menus]
 	_apply_quality_now()  # [v1menu]
 	Settings.save_settings()
 	var f: Control = get_viewport().gui_get_focus_owner()
@@ -386,13 +415,15 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not is_open:
 		return
 	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause"):
+		UISfx.play(&"back")  # [menus]
 		close_panel()
 		get_viewport().set_input_as_handled()
 	elif _more and (event.is_action_pressed("ui_tab_next") or event.is_action_pressed("ui_tab_prev")):  # [v6screens] Basics alone has no tab row to switch
 		var step: int = 1 if event.is_action_pressed("ui_tab_next") else -1
 		var i: int = wrapi(_tab + step, 0, TABS.size())
+		UISfx.play(&"tab")  # [menus]
 		_tab_buttons[i].button_pressed = true
-		_tab_buttons[i].grab_focus()
+		_focus_quiet(_tab_buttons[i])
 		get_viewport().set_input_as_handled()
 
 
@@ -453,15 +484,17 @@ func _build_basics(p: VBoxContainer) -> void:
 		Settings.apply_language()
 		_relocalize.call_deferred())
 	var more := Button.new()
-	more.text = tr("More settings  (sound, graphics, controls, accessibility)")
+	# [menus] One line: what the tabs hold is the row's hint (the footer, on focus).
+	more.text = tr("More settings")
 	more.custom_minimum_size = Vector2(0, 44)
 	more.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # [v6screens] long in some languages
 	more.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	more.pressed.connect(func() -> void:
+		UISfx.play(&"confirm")  # [menus]
 		_set_more(true)
 		select_tab(1)
-		_tab_buttons[1].grab_focus.call_deferred())
-	_row(p, tr("Everything else"), more)
+		_focus_quiet.call_deferred(_tab_buttons[1]))
+	_row(p, tr("Everything else"), more, tr("Sound, graphics, controls, accessibility"))
 
 
 func _show_tab(i: int) -> void:
@@ -519,15 +552,15 @@ func _mix_sliders(p: VBoxContainer, with_sfx: bool) -> void:
 		_slider(p, tr("Sound effects"), Settings.sfx_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:
 			Settings.sfx_volume = v
 			Audio.apply_volumes()
-			Audio.play("pop", 1.0, -6.0))
+			Audio.play("pop", 1.0, -6.0), "", false)  # [menus] its own preview, no slider tick
 	_slider(p, tr("Reward sounds"), Settings.jingle_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:
 		Settings.jingle_volume = v
 		Audio.apply_volumes()
-		Audio.play("chime", 1.0, -6.0))
+		Audio.play("chime", 1.0, -6.0), "", false)
 	_slider(p, tr("Wind and animals"), Settings.ambience_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:
 		Settings.ambience_volume = v
 		Audio.apply_volumes()
-		Audio.play("bird", 1.0, -8.0))
+		Audio.play("bird", 1.0, -8.0), "", false)
 
 func _build_audio(p: VBoxContainer) -> void:
 	_section(p, tr("Volume"))
@@ -540,8 +573,7 @@ func _build_audio(p: VBoxContainer) -> void:
 	_mix_sliders(p, true)
 	_slider(p, tr("Interface"), Settings.ui_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:  # [v6sound]
 		Settings.ui_volume = v
-		Audio.apply_volumes()
-		Audio.play("click", 1.0, -6.0))
+		Audio.apply_volumes())  # [menus] the slider's own tick (UI bus) is its preview
 	_toggle(p, tr("Mute in the background"), Settings.mute_in_background, func(v: bool) -> void:  # [menus]
 		Settings.mute_in_background = v, tr("Silence the game while you are in another window."))
 
@@ -647,7 +679,7 @@ func _build_controls(p: VBoxContainer) -> void:
 		Settings.reset_bindings()
 		Settings.save_settings()
 		_refresh_bindings()
-		Audio.play("click", 0.9, -8.0))
+		UISfx.play(&"confirm"))  # [menus]
 	_row(p, tr("Bindings"), reset, tr("Restore every key and controller binding."))
 	_refresh_bindings()
 
@@ -681,6 +713,7 @@ func _binding_row(p: VBoxContainer, action: String, title: String) -> void:
 		b.focus_entered.connect(func() -> void:
 			lit[0] += 1
 			paint.call()
+			_nav_sfx()
 			_set_desc(""))
 		b.focus_exited.connect(func() -> void:
 			lit[0] = maxi(lit[0] - 1, 0)
@@ -768,7 +801,7 @@ func _begin_capture(action: String, pad: bool) -> void:
 	_capture_pad = pad
 	_capture_t = 0.0
 	_refresh_bindings()
-	Audio.play("click", 1.1, -8.0)
+	UISfx.play(&"confirm")  # [menus]
 
 
 func _end_capture() -> void:
@@ -793,6 +826,7 @@ func _input(event: InputEvent) -> void:
 		return
 	if event is InputEventKey and (event as InputEventKey).physical_keycode == KEY_ESCAPE:
 		if event.is_pressed():
+			UISfx.play(&"back")  # [menus]
 			_end_capture()
 		get_viewport().set_input_as_handled()
 		return
@@ -810,6 +844,7 @@ func _input(event: InputEvent) -> void:
 			m.axis_value = signf((event as InputEventJoypadMotion).axis_value)
 			got = m
 		elif (event is InputEventKey or event is InputEventMouseButton) and event.is_pressed():
+			UISfx.play(&"back")  # [menus]
 			_end_capture()  # keyboard / mouse while waiting for a pad button: cancel
 			get_viewport().set_input_as_handled()
 			return
@@ -832,7 +867,7 @@ func _input(event: InputEvent) -> void:
 	var btn: Button = _bind_buttons[action][1 if _capture_pad else 0]
 	_capture_action = ""
 	apply_binding(action, got)
-	btn.grab_focus()
+	_focus_quiet(btn)
 
 
 ## Binds `ev` to `action` (primary binding of its kind), saves, and refreshes the rows; any
@@ -841,7 +876,8 @@ func apply_binding(action: String, ev: InputEvent) -> void:
 	Settings.set_binding(action, ev)
 	Settings.save_settings()
 	_refresh_bindings()
-	Audio.play("click", 1.2, -8.0)
+	# [menus] A key another action already uses: the conflict warning shows, with the soft thud.
+	UISfx.play(&"error" if Settings.find_conflict(action, ev) != "" else &"confirm")
 
 
 func _build_gameplay(p: VBoxContainer) -> void:
@@ -966,6 +1002,7 @@ func _row(p: VBoxContainer, text: String, ctl: Control, hint: String = "", focus
 	f.focus_entered.connect(func() -> void:
 		st[0] = true
 		paint.call()
+		_nav_sfx()
 		_set_desc(hint))
 	f.focus_exited.connect(func() -> void:
 		st[0] = false
@@ -1058,7 +1095,7 @@ func _cycler(p: VBoxContainer, text: String, options: Array, index: int, cb: Cal
 		show_.call()
 		cb.call(state[0])
 		Settings.save_settings()
-		Audio.play("click", 1.0 + 0.05 * d, -8.0)
+		UISfx.play(&"tick")  # [menus]
 		var a: Label = arrows[1 if d > 0 else 0]
 		tint.call()
 		a.modulate = UITheme.GOLD
@@ -1152,7 +1189,7 @@ func _toggle(p: VBoxContainer, text: String, value: bool, cb: Callable, hint: St
 		paint.call(true)
 		cb.call(v)
 		Settings.save_settings()
-		Audio.play("click", 1.1 if v else 0.9, -8.0))
+		UISfx.play(&"on" if v else &"off"))  # [menus]
 	b.gui_input.connect(func(e: InputEvent) -> void:
 		if e.is_action_pressed("ui_left") or e.is_action_pressed("ui_right"):
 			b.button_pressed = e.is_action_pressed("ui_right")
@@ -1164,7 +1201,8 @@ func _toggle(p: VBoxContainer, text: String, value: bool, cb: Callable, hint: St
 
 ## [menus] A slider: a thin track, a small square-ish grabber, the value right-aligned in
 ## tabular figures. Cream at rest, amber while focused. The mouse wheel scrolls the list.
-func _slider(p: VBoxContainer, text: String, value: float, lo: float, hi: float, step: float, fmt: Callable, cb: Callable, hint: String = "") -> void:
+## [menus] Each step ticks, a little higher up the range (`tick` false: the slider plays its own preview).
+func _slider(p: VBoxContainer, text: String, value: float, lo: float, hi: float, step: float, fmt: Callable, cb: Callable, hint: String = "", tick: bool = true) -> void:
 	var hb := HBoxContainer.new()
 	hb.custom_minimum_size = Vector2(ROW_W, 30)
 	hb.add_theme_constant_override("separation", 14)
@@ -1188,7 +1226,9 @@ func _slider(p: VBoxContainer, text: String, value: float, lo: float, hi: float,
 	s.value_changed.connect(func(v: float) -> void:
 		val.text = fmt.call(v)
 		cb.call(v)
-		Settings.save_settings())
+		Settings.save_settings()
+		if tick:
+			UISfx.play(&"tick", lerpf(0.95, 1.05, clampf(inverse_lerp(lo, hi, v), 0.0, 1.0))))
 	s.focus_entered.connect(_slider_look.bind(s, true))
 	s.focus_exited.connect(_slider_look.bind(s, false))
 	_row(p, text, hb, hint, s)

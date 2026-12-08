@@ -109,7 +109,7 @@ msgstr "[Ĝļôbé màþ ~]"
 msgid "Lens view"
 msgstr "[Ļéñš vîéŵ ~]"
 
-#: autoload/Settings.gd:20 ui/codex_screen.gd:14 ui/pause_menu.gd:94
+#: autoload/Settings.gd:20 ui/codex_screen.gd:14 ui/pause_menu.gd:96
 msgid "Codex"
 msgstr "[Çôðéx ~]"
 
@@ -129,11 +129,11 @@ msgstr "[Žôôm îñ ~]"
 msgid "Zoom out"
 msgstr "[Žôôm ôûţ ~]"
 
-#: autoload/Settings.gd:23 ui/pause_menu.gd:108
+#: autoload/Settings.gd:23 ui/pause_menu.gd:110
 msgid "Photo mode"
 msgstr "[Þĥôţô môðé ~]"
 
-#: autoload/Settings.gd:24 ui/pause_menu.gd:113
+#: autoload/Settings.gd:24 ui/pause_menu.gd:115
 msgid "Radio"
 msgstr "[Ŕàðîô ~]"
 
@@ -1675,7 +1675,7 @@ msgid "Keep playing: the first district stays open, at base level %d."
 msgstr "[Ķééþ þļàýîñĝ: ţĥé ƒîŕšţ ðîšţŕîçţ šţàýš ôþéñ, àţ bàšé ļévéļ %d. ~~~~~~~~~~~~~~~~~~~]"
 
 #: steam/demo_end_screen.gd:124 ui/codex_screen.gd:889 ui/main_menu.gd:929
-#: ui/pause_menu.gd:359
+#: ui/pause_menu.gd:374
 msgid "%dh %02dm"
 msgstr "[%dĥ %02dm ~]"
 
@@ -2195,7 +2195,7 @@ msgstr "[Ŕéļàý šîĝñàļ %d%%. ŴŔÉÑ çàñ ŕéàçĥ ýôû. ~~~~~~
 msgid "Relay signal %d%%. WREN comes through clearer."
 msgstr "[Ŕéļàý šîĝñàļ %d%%. ŴŔÉÑ çôméš ţĥŕôûĝĥ çļéàŕéŕ. ~~~~~~~~~~~~~]"
 
-#: story/story_pause.gd:30 ui/pause_menu.gd:76
+#: story/story_pause.gd:30 ui/pause_menu.gd:78
 msgid "Paused"
 msgstr "[Þàûšéð ~]"
 
@@ -2884,7 +2884,7 @@ msgstr "E   [šàļûţé ţĥé Ĝñômé Þàţŕôļ ~~~~~]"
 msgid "Every plinth is full. The Museum is complete: everything Lumi found, kept for whoever comes next."
 msgstr "[Évéŕý þļîñţĥ îš ƒûļļ. Ţĥé Mûšéûm îš çômþļéţé: évéŕýţĥîñĝ Ļûmî ƒôûñð, ķéþţ ƒôŕ ŵĥôévéŕ çôméš ñéxţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/profile_slots.gd:48 ui/world_picker.gd:138
+#: systems/profile_slots.gd:48 ui/world_picker.gd:144
 msgid "Profile %d"
 msgstr "[Þŕôƒîļé %d ~]"
 
@@ -2950,28 +2950,28 @@ msgstr "[Ðéç ~]"
 msgid "%d:%02d h"
 msgstr "[%d:%02d ĥ ~]"
 
-#: systems/quality_detect.gd:139 ui/settings_panel.gd:438 ui/settings_panel.gd:565
+#: systems/quality_detect.gd:139 ui/settings_panel.gd:474 ui/settings_panel.gd:602
 msgid "Low"
 msgstr "[Ļôŵ ~]"
 
-#: systems/quality_detect.gd:139 ui/settings_panel.gd:438 ui/settings_panel.gd:565
-#: ui/settings_panel.gd:879
+#: systems/quality_detect.gd:139 ui/settings_panel.gd:474 ui/settings_panel.gd:602
+#: ui/settings_panel.gd:920
 msgid "Medium"
 msgstr "[Méðîûm ~]"
 
-#: systems/quality_detect.gd:139 ui/settings_panel.gd:438 ui/settings_panel.gd:565
+#: systems/quality_detect.gd:139 ui/settings_panel.gd:474 ui/settings_panel.gd:602
 msgid "High"
 msgstr "[Ĥîĝĥ ~]"
 
-#: systems/quality_detect.gd:139 ui/settings_panel.gd:438 ui/settings_panel.gd:565
+#: systems/quality_detect.gd:139 ui/settings_panel.gd:474 ui/settings_panel.gd:602
 msgid "Ultra"
 msgstr "[Ûļţŕà ~]"
 
-#: systems/quality_probe.gd:71
+#: systems/quality_probe.gd:73
 msgid "stepped down after a frame-rate check"
 msgstr "[šţéþþéð ðôŵñ àƒţéŕ à ƒŕàmé-ŕàţé çĥéçķ ~~~~~~~~~~]"
 
-#: systems/quality_probe.gd:74
+#: systems/quality_probe.gd:76
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "[Ĝŕàþĥîçš šéţ ţô %s ţô ķééþ ţĥîñĝš šmôôţĥ. Ýôû çàñ çĥàñĝé îţ îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~]"
 
@@ -3486,7 +3486,7 @@ msgstr "[Ôñļý bîĝ þîéçéš ļéƒţ ~~~~]"
 msgid "Glim is still scanning. Try again in a moment."
 msgstr "[Ĝļîm îš šţîļļ šçàññîñĝ. Ţŕý àĝàîñ îñ à môméñţ. ~~~~~~~~~~~~~]"
 
-#: tools/rewatch_check.gd:216 ui/codex_screen.gd:93 ui/pause_menu.gd:101
+#: tools/rewatch_check.gd:216 ui/codex_screen.gd:93 ui/pause_menu.gd:103
 msgid "Watch the opening again"
 msgstr "[Ŵàţçĥ ţĥé ôþéñîñĝ àĝàîñ ~~~~~]"
 
@@ -3521,13 +3521,13 @@ msgstr "[Þļàý ~]"
 msgid "Erase and start"
 msgstr "[Éŕàšé àñð šţàŕţ ~~]"
 
-#: tools/title_walk.gd:153 ui/main_menu.gd:468 ui/pause_menu.gd:127
-#: ui/settings_panel.gd:87 ui/settings_panel.gd:276
+#: tools/title_walk.gd:153 ui/main_menu.gd:468 ui/pause_menu.gd:129
+#: ui/settings_panel.gd:89 ui/settings_panel.gd:308
 msgid "Settings"
 msgstr "[Šéţţîñĝš ~]"
 
 #: tools/title_walk.gd:153 tools/walk_opening.gd:866 ui/main_menu.gd:472
-#: ui/pause_menu.gd:147
+#: ui/pause_menu.gd:149
 msgid "Quit"
 msgstr "[Qûîţ ~]"
 
@@ -3539,19 +3539,19 @@ msgstr "[Çļôšé ~]"
 msgid "%s  BASE"
 msgstr "[%s  BÀŠÉ ~]"
 
-#: tools/walk_menus.gd:507 ui/settings_panel.gd:445 ui/settings_panel.gd:847
+#: tools/walk_menus.gd:507 ui/settings_panel.gd:481 ui/settings_panel.gd:888
 msgid "System default"
 msgstr "[Šýšţém ðéƒàûļţ ~~]"
 
-#: tools/walk_menus.gd:509 ui/settings_panel.gd:570
+#: tools/walk_menus.gd:509 ui/settings_panel.gd:607
 msgid "Standard (Forward+)"
 msgstr "[Šţàñðàŕð (Fôŕŵàŕð+) ~~~~]"
 
-#: tools/walk_menus.gd:509 ui/settings_panel.gd:570
+#: tools/walk_menus.gd:509 ui/settings_panel.gd:607
 msgid "Light (Mobile)"
 msgstr "[Ļîĝĥţ (Môbîļé) ~~]"
 
-#: tools/walk_menus.gd:545
+#: tools/walk_menus.gd:545 ui/settings_panel.gd:488
 msgid "More settings"
 msgstr "[Môŕé šéţţîñĝš ~~]"
 
@@ -3619,7 +3619,7 @@ msgstr "[Bàçķ ţô %s ~]"
 msgid "WORLD %d"
 msgstr "[ŴÔŔĻÐ %d ~]"
 
-#: ui/ark_bridge.gd:188 ui/world_picker.gd:115
+#: ui/ark_bridge.gd:188 ui/world_picker.gd:121
 msgid "Not visited yet"
 msgstr "[Ñôţ vîšîţéð ýéţ ~~]"
 
@@ -3627,7 +3627,7 @@ msgstr "[Ñôţ vîšîţéð ýéţ ~~]"
 msgid "%s  ·  %d hexes  ·  %d ark waves  ·  %d curiosities"
 msgstr "[%s  ·  %d ĥéxéš  ·  %d àŕķ ŵàvéš  ·  %d çûŕîôšîţîéš ~~~~~~~~~~~~~~~]"
 
-#: ui/ark_bridge.gd:192 ui/world_picker.gd:119
+#: ui/ark_bridge.gd:192 ui/world_picker.gd:125
 msgid "restored"
 msgstr "[ŕéšţôŕéð ~]"
 
@@ -3676,7 +3676,7 @@ msgstr "[Šţàŕţîñĝ ķîţ: ĵûšţ Ļûmî. Ĥéîŕļôômš àðð ţ�
 msgid "Starting kit: %s"
 msgstr "[Šţàŕţîñĝ ķîţ: %s ~~~]"
 
-#: ui/ark_bridge.gd:303 ui/settings_panel.gd:860
+#: ui/ark_bridge.gd:303 ui/settings_panel.gd:901
 msgid "Full"
 msgstr "[Fûļļ ~]"
 
@@ -4349,7 +4349,7 @@ msgstr "[MÀÐÉ ŴÎŢĤ ĻÔVÉ ÀÑÐ ĴÛÑĶ ~~~~~]"
 msgid "Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall."
 msgstr "[Çôðé, þŕôçéðûŕàļ méšĥéš, šýñţĥéšîžéð mûšîç àñð šôûñð, àñð ŵŕîţîñĝ àŕé ôŕîĝîñàļ ţô Ĝŕééñƒàļļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/credits_roll.gd:148 ui/main_menu.gd:1124
+#: ui/credits_roll.gd:148 ui/main_menu.gd:1131
 msgid "Music by Lucas"
 msgstr "[Mûšîç bý Ļûçàš ~~]"
 
@@ -4629,7 +4629,7 @@ msgstr "[Bôţ Fàbŕîçàţôŕ ~~]"
 msgid "Mix: how many of each it builds in turn. New robots go to the hub that needs them most."
 msgstr "[Mîx: ĥôŵ màñý ôƒ éàçĥ îţ bûîļðš îñ ţûŕñ. Ñéŵ ŕôbôţš ĝô ţô ţĥé ĥûb ţĥàţ ñééðš ţĥém môšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/fabricator_panel.gd:77 ui/pause_menu.gd:92
+#: ui/fabricator_panel.gd:77 ui/pause_menu.gd:94
 msgid "Resume"
 msgstr "[Ŕéšûmé ~]"
 
@@ -5273,7 +5273,7 @@ msgstr "[Ĥûé ~]"
 msgid "Saturation"
 msgstr "[Šàţûŕàţîôñ ~]"
 
-#: ui/lumi_builder.gd:468 ui/settings_panel.gd:555
+#: ui/lumi_builder.gd:468 ui/settings_panel.gd:592
 msgid "Brightness"
 msgstr "[Bŕîĝĥţñéšš ~]"
 
@@ -5357,7 +5357,7 @@ msgstr "[{ui_accept}  šéļéçţ     {ui_cancel}  bàçķ ~~~~~~~~~~~]"
 msgid "Made with Godot"
 msgstr "[Màðé ŵîţĥ Ĝôðôţ ~~]"
 
-#: ui/main_menu.gd:929 ui/pause_menu.gd:359
+#: ui/main_menu.gd:929 ui/pause_menu.gd:374
 msgid "%dm"
 msgstr "[%dm ~]"
 
@@ -5366,16 +5366,16 @@ msgstr "[%dm ~]"
 msgid "%s cubes"
 msgstr "[%s çûbéš ~]"
 
-#: ui/main_menu.gd:1095
+#: ui/main_menu.gd:1100
 msgid "CREDITS"
 msgstr "[ÇŔÉÐÎŢŠ ~]"
 
-#: ui/main_menu.gd:1110 ui/profile_picker.gd:83 ui/settings_panel.gd:164
-#: ui/settings_panel.gd:275 ui/world_picker.gd:53
+#: ui/main_menu.gd:1115 ui/profile_picker.gd:83 ui/settings_panel.gd:175
+#: ui/settings_panel.gd:307 ui/world_picker.gd:55
 msgid "Back"
 msgstr "[Bàçķ ~]"
 
-#: ui/main_menu.gd:1123
+#: ui/main_menu.gd:1130
 msgid ""
 "[b][color=#%s]GREENFALL[/color][/b]\n"
 "Code, procedural meshes, synthesized audio and writing are original to Greenfall.\n"
@@ -5385,27 +5385,27 @@ msgstr ""
 "Çôðé, þŕôçéðûŕàļ méšĥéš, šýñţĥéšîžéð àûðîô àñð ŵŕîţîñĝ àŕé ôŕîĝîñàļ ţô Ĝŕééñƒàļļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]\n"
 "\n"
 
-#: ui/main_menu.gd:1127
+#: ui/main_menu.gd:1134
 msgid "Third-party assets: CC0, Poly Haven (polyhaven.com)."
 msgstr "[Ţĥîŕð-þàŕţý àššéţš: ÇÇ0, Þôļý Ĥàvéñ (þôļýĥàvéñ.çôm). ~~~~~~~~~~~~~~~]"
 
-#: ui/main_menu.gd:1145
+#: ui/main_menu.gd:1152
 msgid "%s [color=#%s]by %s[/color]"
 msgstr "[%s [color=#%s]bý %s[/color] ~~~~~~]"
 
-#: ui/pause_menu.gd:122 data/achievements.json:achievements[home_relics].name
+#: ui/pause_menu.gd:124 data/achievements.json:achievements[home_relics].name
 msgid "Keepsakes"
 msgstr "[Ķééþšàķéš ~]"
 
-#: ui/pause_menu.gd:149
+#: ui/pause_menu.gd:151
 msgid "Saves and returns to the title"
 msgstr "[Šàvéš àñð ŕéţûŕñš ţô ţĥé ţîţļé ~~~~~~~]"
 
-#: ui/pause_menu.gd:375
+#: ui/pause_menu.gd:390
 msgid "Saved just now"
 msgstr "[Šàvéð ĵûšţ ñôŵ ~~]"
 
-#: ui/pause_menu.gd:375
+#: ui/pause_menu.gd:390
 msgid "Saved %d min ago"
 msgstr "[Šàvéð %d mîñ àĝô ~~~]"
 
@@ -5477,7 +5477,7 @@ msgstr "[Þĥôţô môðé îšñ'ţ àvàîļàbļé ðûŕîñĝ à ŕôçķ�
 msgid "Photo mode isn't available during a cinematic."
 msgstr "[Þĥôţô môðé îšñ'ţ àvàîļàbļé ðûŕîñĝ à çîñémàţîç. ~~~~~~~~~~~~~]"
 
-#: ui/photo_mode.gd:359 ui/photo_mode.gd:412 ui/settings_panel.gd:585
+#: ui/photo_mode.gd:359 ui/photo_mode.gd:412 ui/settings_panel.gd:622
 msgid "Camera"
 msgstr "[Çàméŕà ~]"
 
@@ -5485,7 +5485,7 @@ msgstr "[Çàméŕà ~]"
 msgid "Mode"
 msgstr "[Môðé ~]"
 
-#: ui/photo_mode.gd:361 ui/settings_panel.gd:595
+#: ui/photo_mode.gd:361 ui/settings_panel.gd:632
 msgid "Field of view"
 msgstr "[Fîéļð ôƒ vîéŵ ~~]"
 
@@ -5522,7 +5522,7 @@ msgid "Blur"
 msgstr "[Bļûŕ ~]"
 
 #: ui/photo_mode.gd:369 ui/photo_panel.gd:243 ui/photo_panel.gd:245
-#: ui/photo_panel.gd:283 ui/settings_panel.gd:1127
+#: ui/photo_panel.gd:283 ui/settings_panel.gd:1169
 msgid "Off"
 msgstr "[Ôƒƒ ~]"
 
@@ -5610,15 +5610,15 @@ msgstr "[Ĝŕééñƒàļļ šţàmþ ~~]"
 msgid "Resolution"
 msgstr "[Ŕéšôļûţîôñ ~]"
 
-#: ui/photo_mode.gd:879
+#: ui/photo_mode.gd:880
 msgid "Couldn't capture the photo."
 msgstr "[Çôûļðñ'ţ çàþţûŕé ţĥé þĥôţô. ~~~~~~]"
 
-#: ui/photo_mode.gd:888
+#: ui/photo_mode.gd:889
 msgid "Couldn't save the photo (%s)."
 msgstr "[Çôûļðñ'ţ šàvé ţĥé þĥôţô (%s). ~~~~~~~]"
 
-#: ui/photo_mode.gd:901
+#: ui/photo_mode.gd:902
 msgid "Saved  %s  (%dx%d)"
 msgstr "[Šàvéð  %s  (%dx%d) ~~~]"
 
@@ -5635,7 +5635,7 @@ msgid "Exit"
 msgstr "[Éxîţ ~]"
 
 #: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
-#: ui/settings_panel.gd:1127
+#: ui/settings_panel.gd:1169
 msgid "On"
 msgstr "[Ôñ ~]"
 
@@ -5995,335 +5995,335 @@ msgstr "[Ĝàméþļàý ~]"
 msgid "Accessibility"
 msgstr "[Àççéššîbîļîţý ~~]"
 
-#: ui/settings_panel.gd:91 ui/settings_panel.gd:277
+#: ui/settings_panel.gd:93 ui/settings_panel.gd:309
 msgid "{ui_cancel}  back"
 msgstr "[{ui_cancel}  bàçķ ~~~]"
 
-#: ui/settings_panel.gd:254
+#: ui/settings_panel.gd:269
 msgid "Changes are saved automatically."
 msgstr "[Çĥàñĝéš àŕé šàvéð àûţômàţîçàļļý. ~~~~~~~~]"
 
-#: ui/settings_panel.gd:438 ui/settings_panel.gd:565
+#: ui/settings_panel.gd:474 ui/settings_panel.gd:602
 msgid "Quality preset"
 msgstr "[Qûàļîţý þŕéšéţ ~~]"
 
-#: ui/settings_panel.gd:440 ui/settings_panel.gd:586
+#: ui/settings_panel.gd:476 ui/settings_panel.gd:623
 msgid "Mouse sensitivity"
 msgstr "[Môûšé šéñšîţîvîţý ~~~]"
 
-#: ui/settings_panel.gd:446 ui/settings_panel.gd:844 ui/settings_panel.gd:848
+#: ui/settings_panel.gd:482 ui/settings_panel.gd:885 ui/settings_panel.gd:889
 msgid "Language"
 msgstr "[Ļàñĝûàĝé ~]"
 
-#: ui/settings_panel.gd:451
-msgid "More settings  (sound, graphics, controls, accessibility)"
-msgstr "[Môŕé šéţţîñĝš  (šôûñð, ĝŕàþĥîçš, çôñţŕôļš, àççéššîbîļîţý) ~~~~~~~~~~~~~~~~~]"
-
-#: ui/settings_panel.gd:459
+#: ui/settings_panel.gd:497
 msgid "Everything else"
 msgstr "[Évéŕýţĥîñĝ éļšé ~~]"
 
-#: ui/settings_panel.gd:514
+#: ui/settings_panel.gd:497
+msgid "Sound, graphics, controls, accessibility"
+msgstr "[Šôûñð, ĝŕàþĥîçš, çôñţŕôļš, àççéššîbîļîţý ~~~~~~~~~~~]"
+
+#: ui/settings_panel.gd:552
 msgid "Sound effects"
 msgstr "[Šôûñð éƒƒéçţš ~~]"
 
-#: ui/settings_panel.gd:518
+#: ui/settings_panel.gd:556
 msgid "Reward sounds"
 msgstr "[Ŕéŵàŕð šôûñðš ~~]"
 
-#: ui/settings_panel.gd:522
+#: ui/settings_panel.gd:560
 msgid "Wind and animals"
 msgstr "[Ŵîñð àñð àñîmàļš ~~~]"
 
-#: ui/settings_panel.gd:528
+#: ui/settings_panel.gd:566
 msgid "Volume"
 msgstr "[Vôļûmé ~]"
 
-#: ui/settings_panel.gd:536 ui/settings_panel.gd:857 ui/settings_panel.gd:865
+#: ui/settings_panel.gd:574 ui/settings_panel.gd:898 ui/settings_panel.gd:906
 msgid "Interface"
 msgstr "[Îñţéŕƒàçé ~]"
 
-#: ui/settings_panel.gd:540
+#: ui/settings_panel.gd:577
 msgid "Mute in the background"
 msgstr "[Mûţé îñ ţĥé bàçķĝŕôûñð ~~~~~]"
 
-#: ui/settings_panel.gd:541
+#: ui/settings_panel.gd:578
 msgid "Silence the game while you are in another window."
 msgstr "[Šîļéñçé ţĥé ĝàmé ŵĥîļé ýôû àŕé îñ àñôţĥéŕ ŵîñðôŵ. ~~~~~~~~~~~~~~]"
 
-#: ui/settings_panel.gd:546
+#: ui/settings_panel.gd:583
 msgid "Display"
 msgstr "[Ðîšþļàý ~]"
 
-#: ui/settings_panel.gd:547
+#: ui/settings_panel.gd:584
 msgid "Borderless fills the screen and switches to other apps quickly."
 msgstr "[Bôŕðéŕļéšš ƒîļļš ţĥé šçŕééñ àñð šŵîţçĥéš ţô ôţĥéŕ àþþš qûîçķļý. ~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/settings_panel.gd:548
+#: ui/settings_panel.gd:585
 msgid "V-Sync"
 msgstr "[V-Šýñç ~]"
 
-#: ui/settings_panel.gd:550
+#: ui/settings_panel.gd:587
 msgid "Matches your screen's refresh rate to stop tearing."
 msgstr "[Màţçĥéš ýôûŕ šçŕééñ'š ŕéƒŕéšĥ ŕàţé ţô šţôþ ţéàŕîñĝ. ~~~~~~~~~~~~~~~]"
 
-#: ui/settings_panel.gd:551
+#: ui/settings_panel.gd:588
 msgid "Unlimited"
 msgstr "[Ûñļîmîţéð ~]"
 
-#: ui/settings_panel.gd:552
+#: ui/settings_panel.gd:589
 msgid "Frame-rate limit"
 msgstr "[Fŕàmé-ŕàţé ļîmîţ ~~~]"
 
-#: ui/settings_panel.gd:554
+#: ui/settings_panel.gd:591
 msgid "A lower limit saves power and keeps laptops cooler."
 msgstr "[À ļôŵéŕ ļîmîţ šàvéš þôŵéŕ àñð ķééþš ļàþţôþš çôôļéŕ. ~~~~~~~~~~~~~~~]"
 
-#: ui/settings_panel.gd:557
+#: ui/settings_panel.gd:594
 msgid "Raise it if nights look too dark on your screen."
 msgstr "[Ŕàîšé îţ îƒ ñîĝĥţš ļôôķ ţôô ðàŕķ ôñ ýôûŕ šçŕééñ. ~~~~~~~~~~~~~~]"
 
-#: ui/settings_panel.gd:558
+#: ui/settings_panel.gd:595
 msgid "Rendering"
 msgstr "[Ŕéñðéŕîñĝ ~]"
 
-#: ui/settings_panel.gd:559
+#: ui/settings_panel.gd:596
 msgid "Low drops GI and fog; Ultra adds reflections."
 msgstr "[Ļôŵ ðŕôþš ĜÎ àñð ƒôĝ; Ûļţŕà àððš ŕéƒļéçţîôñš. ~~~~~~~~~~~~~]"
 
-#: ui/settings_panel.gd:560
+#: ui/settings_panel.gd:597
 msgid "This renderer always uses the Low preset."
 msgstr "[Ţĥîš ŕéñðéŕéŕ àļŵàýš ûšéš ţĥé Ļôŵ þŕéšéţ. ~~~~~~~~~~~]"
 
-#: ui/settings_panel.gd:562
+#: ui/settings_panel.gd:599
 msgid "Detected: %s for %s. "
 msgstr "[Ðéţéçţéð: %s ƒôŕ %s. ~~~~] "
 
-#: ui/settings_panel.gd:563
+#: ui/settings_panel.gd:600
 msgid "Your choice (hardware: %s). "
 msgstr "[Ýôûŕ çĥôîçé (ĥàŕðŵàŕé: %s). ~~~~~~~] "
 
-#: ui/settings_panel.gd:564
+#: ui/settings_panel.gd:601
 msgid "Low drops GI, fog and shadows detail; Ultra adds reflections."
 msgstr "[Ļôŵ ðŕôþš ĜÎ, ƒôĝ àñð šĥàðôŵš ðéţàîļ; Ûļţŕà àððš ŕéƒļéçţîôñš. ~~~~~~~~~~~~~~~~~~]"
 
-#: ui/settings_panel.gd:570
+#: ui/settings_panel.gd:607
 msgid "Renderer"
 msgstr "[Ŕéñðéŕéŕ ~]"
 
-#: ui/settings_panel.gd:572
+#: ui/settings_panel.gd:609
 msgid "Light suits older integrated graphics. Takes effect after restarting the game (now: %s)."
 msgstr "[Ļîĝĥţ šûîţš ôļðéŕ îñţéĝŕàţéð ĝŕàþĥîçš. Ţàķéš éƒƒéçţ àƒţéŕ ŕéšţàŕţîñĝ ţĥé ĝàmé (ñôŵ: %s). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/settings_panel.gd:578
+#: ui/settings_panel.gd:615
 msgid "Render scale"
 msgstr "[Ŕéñðéŕ šçàļé ~]"
 
-#: ui/settings_panel.gd:580
+#: ui/settings_panel.gd:617
 msgid "Lower renders 3D at a smaller size; the interface stays sharp."
 msgstr "[Ļôŵéŕ ŕéñðéŕš 3Ð àţ à šmàļļéŕ šîžé; ţĥé îñţéŕƒàçé šţàýš šĥàŕþ. ~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/settings_panel.gd:589
+#: ui/settings_panel.gd:626
 msgid "Stick look speed"
 msgstr "[Šţîçķ ļôôķ šþééð ~~~]"
 
-#: ui/settings_panel.gd:592
+#: ui/settings_panel.gd:629
 msgid "Invert look X"
 msgstr "[Îñvéŕţ ļôôķ X ~~]"
 
-#: ui/settings_panel.gd:593
+#: ui/settings_panel.gd:630
 msgid "Swap left and right when you turn the camera."
 msgstr "[Šŵàþ ļéƒţ àñð ŕîĝĥţ ŵĥéñ ýôû ţûŕñ ţĥé çàméŕà. ~~~~~~~~~~~~~]"
 
-#: ui/settings_panel.gd:594
+#: ui/settings_panel.gd:631
 msgid "Invert look Y"
 msgstr "[Îñvéŕţ ļôôķ Ý ~~]"
 
-#: ui/settings_panel.gd:598
+#: ui/settings_panel.gd:635
 msgid "Mouse smoothing"
 msgstr "[Môûšé šmôôţĥîñĝ ~~]"
 
-#: ui/settings_panel.gd:599
+#: ui/settings_panel.gd:636
 msgid "Eases mouse look over a few frames."
 msgstr "[Éàšéš môûšé ļôôķ ôvéŕ à ƒéŵ ƒŕàméš. ~~~~~~~~~]"
 
-#: ui/settings_panel.gd:600
+#: ui/settings_panel.gd:637
 msgid "Controller"
 msgstr "[Çôñţŕôļļéŕ ~]"
 
-#: ui/settings_panel.gd:601
+#: ui/settings_panel.gd:638
 msgid "Button prompts"
 msgstr "[Bûţţôñ þŕômþţš ~~]"
 
-#: ui/settings_panel.gd:603
+#: ui/settings_panel.gd:640
 msgid "Controller art: Automatic follows the connected pad."
 msgstr "[Çôñţŕôļļéŕ àŕţ: Àûţômàţîç ƒôļļôŵš ţĥé çôññéçţéð þàð. ~~~~~~~~~~~~~~~]"
 
-#: ui/settings_panel.gd:604
+#: ui/settings_panel.gd:641
 msgid "Stick dead zone"
 msgstr "[Šţîçķ ðéàð žôñé ~~]"
 
-#: ui/settings_panel.gd:606
+#: ui/settings_panel.gd:643
 msgid "Raise it if Lumi or the camera drifts with the stick let go."
 msgstr "[Ŕàîšé îţ îƒ Ļûmî ôŕ ţĥé çàméŕà ðŕîƒţš ŵîţĥ ţĥé šţîçķ ļéţ ĝô. ~~~~~~~~~~~~~~~~~~]"
 
-#: ui/settings_panel.gd:607
+#: ui/settings_panel.gd:644
 msgid "Vibration"
 msgstr "[Vîbŕàţîôñ ~]"
 
-#: ui/settings_panel.gd:610
+#: ui/settings_panel.gd:647
 msgid "Rumble for landings, heavy lifts and launches."
 msgstr "[Ŕûmbļé ƒôŕ ļàñðîñĝš, ĥéàvý ļîƒţš àñð ļàûñçĥéš. ~~~~~~~~~~~~~]"
 
-#: ui/settings_panel.gd:611
+#: ui/settings_panel.gd:648
 msgid "Vibration strength"
 msgstr "[Vîbŕàţîôñ šţŕéñĝţĥ ~~~]"
 
-#: ui/settings_panel.gd:613
+#: ui/settings_panel.gd:650
 msgid "How strong the rumble feels."
 msgstr "[Ĥôŵ šţŕôñĝ ţĥé ŕûmbļé ƒééļš. ~~~~~~~]"
 
-#: ui/settings_panel.gd:614
+#: ui/settings_panel.gd:651
 msgid "Scooping"
 msgstr "[Šçôôþîñĝ ~]"
 
-#: ui/settings_panel.gd:615
+#: ui/settings_panel.gd:652
 msgid "Scoop button"
 msgstr "[Šçôôþ bûţţôñ ~]"
 
-#: ui/settings_panel.gd:615
+#: ui/settings_panel.gd:652
 msgid "Hold"
 msgstr "[Ĥôļð ~]"
 
-#: ui/settings_panel.gd:615
+#: ui/settings_panel.gd:652
 msgid "Toggle"
 msgstr "[Ţôĝĝļé ~]"
 
-#: ui/settings_panel.gd:617 ui/settings_panel.gd:646
+#: ui/settings_panel.gd:654 ui/settings_panel.gd:683
 msgid "Bindings"
 msgstr "[Bîñðîñĝš ~]"
 
-#: ui/settings_panel.gd:620
+#: ui/settings_panel.gd:657
 msgid "ACTION   (select a binding to rebind it)"
 msgstr "[ÀÇŢÎÔÑ   (šéļéçţ à bîñðîñĝ ţô ŕébîñð îţ) ~~~~~~~~~~~]"
 
-#: ui/settings_panel.gd:623
+#: ui/settings_panel.gd:660
 msgid "KEYBOARD / MOUSE"
 msgstr "[ĶÉÝBÔÀŔÐ / MÔÛŠÉ ~~~]"
 
-#: ui/settings_panel.gd:623
+#: ui/settings_panel.gd:660
 msgid "CONTROLLER"
 msgstr "[ÇÔÑŢŔÔĻĻÉŔ ~]"
 
-#: ui/settings_panel.gd:639
+#: ui/settings_panel.gd:676
 msgid "Reset to defaults"
 msgstr "[Ŕéšéţ ţô ðéƒàûļţš ~~~]"
 
-#: ui/settings_panel.gd:646
+#: ui/settings_panel.gd:683
 msgid "Restore every key and controller binding."
 msgstr "[Ŕéšţôŕé évéŕý ķéý àñð çôñţŕôļļéŕ bîñðîñĝ. ~~~~~~~~~~~]"
 
-#: ui/settings_panel.gd:722
+#: ui/settings_panel.gd:760
 msgid "press a button…"
 msgstr "[þŕéšš à bûţţôñ… ~~]"
 
-#: ui/settings_panel.gd:722
+#: ui/settings_panel.gd:760
 msgid "press a key…"
 msgstr "[þŕéšš à ķéý… ~]"
 
-#: ui/settings_panel.gd:756
+#: ui/settings_panel.gd:794
 msgid "Conflict: %s is used by both %s and %s."
 msgstr "[Çôñƒļîçţ: %s îš ûšéð bý bôţĥ %s àñð %s. ~~~~~~~~~~~]"
 
-#: ui/settings_panel.gd:852
+#: ui/settings_panel.gd:893
 msgid "Comfort"
 msgstr "[Çômƒôŕţ ~]"
 
-#: ui/settings_panel.gd:853
+#: ui/settings_panel.gd:894
 msgid "Camera shake"
 msgstr "[Çàméŕà šĥàķé ~]"
 
-#: ui/settings_panel.gd:855
+#: ui/settings_panel.gd:896
 msgid "Reduced motion"
 msgstr "[Ŕéðûçéð môţîôñ ~~]"
 
-#: ui/settings_panel.gd:856
+#: ui/settings_panel.gd:897
 msgid "Calmer camera and fewer bouncy effects."
 msgstr "[Çàļméŕ çàméŕà àñð ƒéŵéŕ bôûñçý éƒƒéçţš. ~~~~~~~~~~~]"
 
-#: ui/settings_panel.gd:860
+#: ui/settings_panel.gd:901
 msgid "HUD"
 msgstr "[ĤÛÐ ~]"
 
-#: ui/settings_panel.gd:860
+#: ui/settings_panel.gd:901
 msgid "Minimal"
 msgstr "[Mîñîmàļ ~]"
 
-#: ui/settings_panel.gd:860
+#: ui/settings_panel.gd:901
 msgid "Hidden"
 msgstr "[Ĥîððéñ ~]"
 
-#: ui/settings_panel.gd:861
+#: ui/settings_panel.gd:902
 msgid "Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."
 msgstr "[Mîñîmàļ ƒàðéš éxţŕàš àƒţéŕ à ƒéŵ šéçôñðš. Ĥîððéñ ķééþš ôñļý þŕômþţš àñð méššàĝéš. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/settings_panel.gd:871
+#: ui/settings_panel.gd:912
 msgid "Interface scale"
 msgstr "[Îñţéŕƒàçé šçàļé ~~]"
 
-#: ui/settings_panel.gd:873
+#: ui/settings_panel.gd:914
 msgid "Size of menus, HUD and subtitles."
 msgstr "[Šîžé ôƒ méñûš, ĤÛÐ àñð šûbţîţļéš. ~~~~~~~~~]"
 
-#: ui/settings_panel.gd:874
+#: ui/settings_panel.gd:915
 msgid "Colour-blind palette"
 msgstr "[Çôļôûŕ-bļîñð þàļéţţé ~~~~]"
 
-#: ui/settings_panel.gd:875
+#: ui/settings_panel.gd:916
 msgid "Okabe-Ito colours for hex progress, the hopper meter and part rarity."
 msgstr "[Ôķàbé-Îţô çôļôûŕš ƒôŕ ĥéx þŕôĝŕéšš, ţĥé ĥôþþéŕ méţéŕ àñð þàŕţ ŕàŕîţý. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/settings_panel.gd:876 ui/settings_panel.gd:877
+#: ui/settings_panel.gd:917 ui/settings_panel.gd:918
 msgid "Subtitles"
 msgstr "[Šûbţîţļéš ~]"
 
-#: ui/settings_panel.gd:878
+#: ui/settings_panel.gd:919
 msgid "WREN's lines."
 msgstr "[ŴŔÉÑ'š ļîñéš. ~~]"
 
-#: ui/settings_panel.gd:879
+#: ui/settings_panel.gd:920
 msgid "Subtitle size"
 msgstr "[Šûbţîţļé šîžé ~~]"
 
-#: ui/settings_panel.gd:879
+#: ui/settings_panel.gd:920
 msgid "Small"
 msgstr "[Šmàļļ ~]"
 
-#: ui/settings_panel.gd:879
+#: ui/settings_panel.gd:920
 msgid "Large"
 msgstr "[Ļàŕĝé ~]"
 
-#: ui/settings_panel.gd:881
+#: ui/settings_panel.gd:922
 msgid "Subtitle background"
 msgstr "[Šûbţîţļé bàçķĝŕôûñð ~~~~]"
 
-#: ui/settings_panel.gd:882
+#: ui/settings_panel.gd:923
 msgid "A solid backdrop behind subtitle text."
 msgstr "[À šôļîð bàçķðŕôþ béĥîñð šûbţîţļé ţéxţ. ~~~~~~~~~~]"
 
-#: ui/settings_panel.gd:1259
+#: ui/settings_panel.gd:1304
 msgid "Display mode"
 msgstr "[Ðîšþļàý môðé ~]"
 
-#: ui/settings_panel.gd:1259
+#: ui/settings_panel.gd:1304
 msgid "Windowed"
 msgstr "[Ŵîñðôŵéð ~]"
 
-#: ui/settings_panel.gd:1259
+#: ui/settings_panel.gd:1304
 msgid "Borderless"
 msgstr "[Bôŕðéŕļéšš ~]"
 
-#: ui/settings_panel.gd:1259
+#: ui/settings_panel.gd:1304
 msgid "Fullscreen"
 msgstr "[Fûļļšçŕééñ ~]"
 
@@ -6661,27 +6661,27 @@ msgstr "[ŠÉÉÐ MÎŠŠÎÔÑ  ·  ŴÔŔĻÐ %d ~~~~~~]"
 msgid "Lumi's pod is down on %s. A new world, ruined and waiting. Grow something."
 msgstr "[Ļûmî'š þôð îš ðôŵñ ôñ %s. À ñéŵ ŵôŕļð, ŕûîñéð àñð ŵàîţîñĝ. Ĝŕôŵ šôméţĥîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/world_picker.gd:32
+#: ui/world_picker.gd:34
 msgid "PLANETS"
 msgstr "[ÞĻÀÑÉŢŠ ~]"
 
-#: ui/world_picker.gd:33
+#: ui/world_picker.gd:35
 msgid "Every planet keeps its own save. Pick one to continue there."
 msgstr "[Évéŕý þļàñéţ ķééþš îţš ôŵñ šàvé. Þîçķ ôñé ţô çôñţîñûé ţĥéŕé. ~~~~~~~~~~~~~~~~~~]"
 
-#: ui/world_picker.gd:89
+#: ui/world_picker.gd:93
 msgid "PLANET %d"
 msgstr "[ÞĻÀÑÉŢ %d ~]"
 
-#: ui/world_picker.gd:100
+#: ui/world_picker.gd:104
 msgid "Current"
 msgstr "[Çûŕŕéñţ ~]"
 
-#: ui/world_picker.gd:115
+#: ui/world_picker.gd:121
 msgid "Home world"
 msgstr "[Ĥômé ŵôŕļð ~]"
 
-#: ui/world_picker.gd:117
+#: ui/world_picker.gd:123
 msgid "%d hexes"
 msgstr "[%d ĥéxéš ~]"
 

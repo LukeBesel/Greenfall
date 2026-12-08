@@ -10,6 +10,8 @@ signal closed
 
 var rows: Array[Button] = []
 var back: Button
+## [menus] The focus moved by code (the list opening): no focus sound.
+var _quiet_focus: bool = false
 
 
 func _ready() -> void:
@@ -52,7 +54,9 @@ func _ready() -> void:
 	back = Button.new()
 	back.text = tr("Back")
 	back.custom_minimum_size = Vector2(150, 42)
-	back.pressed.connect(close_picker)
+	back.pressed.connect(func() -> void:
+		UISfx.play(&"back")  # [menus]
+		close_picker())
 	UITheme.juice(back)
 	foot.add_child(back)
 	_chain()
@@ -102,9 +106,11 @@ func _row(i: int) -> Button:
 		cur.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		hb.add_child(cur)
 	b.pressed.connect(func() -> void:
-		Audio.play("click", 1.0, -4.0)
+		UISfx.play(&"confirm")  # [menus] the interface's own quiet sounds (audio/ui_sfx.gd)
 		picked.emit(i))
-	b.focus_entered.connect(func() -> void: Audio.play("blip", 1.6, -18.0, 0.0))
+	b.focus_entered.connect(func() -> void:  # [menus] only a move with the arrows, the d-pad or the stick
+		if visible and not _quiet_focus and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+			UISfx.play(&"focus"))
 	return b
 
 
@@ -153,17 +159,29 @@ func open_picker() -> void:
 	visible = true
 	modulate.a = 0.0
 	create_tween().tween_property(self, "modulate:a", 1.0, 0.18)
+	UISfx.play(&"open")  # [menus]
 	var cur: int = clampi(CradleMode.current_index(), 0, rows.size() - 1)
 	if not rows.is_empty():
-		rows[cur].call_deferred("grab_focus")
+		_focus_quiet.call_deferred(rows[cur])
+
+
+func _focus_quiet(b: Control) -> void:
+	if b == null or not is_instance_valid(b) or not b.is_inside_tree():
+		return
+	_quiet_focus = true
+	b.grab_focus()
+	_quiet_focus = false
 
 
 func close_picker() -> void:
+	if visible:
+		UISfx.play(&"close")  # [menus]
 	visible = false
 	closed.emit()
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if visible and event.is_action_pressed("ui_cancel"):
+		UISfx.play(&"back")  # [menus]
 		close_picker()
 		get_viewport().set_input_as_handled()

@@ -112,7 +112,7 @@ msgstr "星球地图"
 msgid "Lens view"
 msgstr "透镜视图"
 
-#: autoload/Settings.gd:20 ui/codex_screen.gd:14 ui/pause_menu.gd:94
+#: autoload/Settings.gd:20 ui/codex_screen.gd:14 ui/pause_menu.gd:96
 msgid "Codex"
 msgstr "图鉴"
 
@@ -132,11 +132,11 @@ msgstr "放大"
 msgid "Zoom out"
 msgstr "缩小"
 
-#: autoload/Settings.gd:23 ui/pause_menu.gd:108
+#: autoload/Settings.gd:23 ui/pause_menu.gd:110
 msgid "Photo mode"
 msgstr "拍照模式"
 
-#: autoload/Settings.gd:24 ui/pause_menu.gd:113
+#: autoload/Settings.gd:24 ui/pause_menu.gd:115
 msgid "Radio"
 msgstr "收音机"
 
@@ -1672,7 +1672,7 @@ msgid "Keep playing: the first district stays open, at base level %d."
 msgstr "继续游戏：第一个街区仍然开放，基地等级 %d。"
 
 #: steam/demo_end_screen.gd:124 ui/codex_screen.gd:889 ui/main_menu.gd:929
-#: ui/pause_menu.gd:359
+#: ui/pause_menu.gd:374
 msgid "%dh %02dm"
 msgstr "%d时%02d分"
 
@@ -2192,7 +2192,7 @@ msgstr "中继信号 %d%%。WREN 能联系到你了。"
 msgid "Relay signal %d%%. WREN comes through clearer."
 msgstr "中继信号 %d%%。WREN 的声音更清楚了。"
 
-#: story/story_pause.gd:30 ui/pause_menu.gd:76
+#: story/story_pause.gd:30 ui/pause_menu.gd:78
 msgid "Paused"
 msgstr "已暂停"
 
@@ -2875,7 +2875,7 @@ msgstr "E   向地精巡逻队敬礼"
 msgid "Every plinth is full. The Museum is complete: everything Lumi found, kept for whoever comes next."
 msgstr "所有展台都已摆满。博物馆完成了：Lumi 找到的一切，为后来的人保存。"
 
-#: systems/profile_slots.gd:48 ui/world_picker.gd:138
+#: systems/profile_slots.gd:48 ui/world_picker.gd:144
 msgid "Profile %d"
 msgstr "存档 %d"
 
@@ -2941,28 +2941,28 @@ msgstr "12月"
 msgid "%d:%02d h"
 msgstr "%d:%02d 小时"
 
-#: systems/quality_detect.gd:139 ui/settings_panel.gd:438 ui/settings_panel.gd:565
+#: systems/quality_detect.gd:139 ui/settings_panel.gd:474 ui/settings_panel.gd:602
 msgid "Low"
 msgstr "低"
 
-#: systems/quality_detect.gd:139 ui/settings_panel.gd:438 ui/settings_panel.gd:565
-#: ui/settings_panel.gd:879
+#: systems/quality_detect.gd:139 ui/settings_panel.gd:474 ui/settings_panel.gd:602
+#: ui/settings_panel.gd:920
 msgid "Medium"
 msgstr "中"
 
-#: systems/quality_detect.gd:139 ui/settings_panel.gd:438 ui/settings_panel.gd:565
+#: systems/quality_detect.gd:139 ui/settings_panel.gd:474 ui/settings_panel.gd:602
 msgid "High"
 msgstr "高"
 
-#: systems/quality_detect.gd:139 ui/settings_panel.gd:438 ui/settings_panel.gd:565
+#: systems/quality_detect.gd:139 ui/settings_panel.gd:474 ui/settings_panel.gd:602
 msgid "Ultra"
 msgstr "超高"
 
-#: systems/quality_probe.gd:71
+#: systems/quality_probe.gd:73
 msgid "stepped down after a frame-rate check"
 msgstr "经帧率检测后降低"
 
-#: systems/quality_probe.gd:74
+#: systems/quality_probe.gd:76
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "画质已设为%s，以保持流畅。你可以在设置中更改。"
 
@@ -3477,7 +3477,7 @@ msgstr "只剩大件了"
 msgid "Glim is still scanning. Try again in a moment."
 msgstr "Glim 还在扫描。稍后再试。"
 
-#: tools/rewatch_check.gd:216 ui/codex_screen.gd:93 ui/pause_menu.gd:101
+#: tools/rewatch_check.gd:216 ui/codex_screen.gd:93 ui/pause_menu.gd:103
 msgid "Watch the opening again"
 msgstr "再看一遍开头"
 
@@ -3512,13 +3512,13 @@ msgstr "开始游戏"
 msgid "Erase and start"
 msgstr "删除并开始"
 
-#: tools/title_walk.gd:153 ui/main_menu.gd:468 ui/pause_menu.gd:127
-#: ui/settings_panel.gd:87 ui/settings_panel.gd:276
+#: tools/title_walk.gd:153 ui/main_menu.gd:468 ui/pause_menu.gd:129
+#: ui/settings_panel.gd:89 ui/settings_panel.gd:308
 msgid "Settings"
 msgstr "设置"
 
 #: tools/title_walk.gd:153 tools/walk_opening.gd:866 ui/main_menu.gd:472
-#: ui/pause_menu.gd:147
+#: ui/pause_menu.gd:149
 msgid "Quit"
 msgstr "退出"
 
@@ -3530,21 +3530,21 @@ msgstr "关闭"
 msgid "%s  BASE"
 msgstr "%s  基地"
 
-#: tools/walk_menus.gd:507 ui/settings_panel.gd:445 ui/settings_panel.gd:847
+#: tools/walk_menus.gd:507 ui/settings_panel.gd:481 ui/settings_panel.gd:888
 msgid "System default"
 msgstr "跟随系统"
 
-#: tools/walk_menus.gd:509 ui/settings_panel.gd:570
+#: tools/walk_menus.gd:509 ui/settings_panel.gd:607
 msgid "Standard (Forward+)"
 msgstr "标准（Forward+）"
 
-#: tools/walk_menus.gd:509 ui/settings_panel.gd:570
+#: tools/walk_menus.gd:509 ui/settings_panel.gd:607
 msgid "Light (Mobile)"
 msgstr "轻量（Mobile）"
 
-#: tools/walk_menus.gd:545
+#: tools/walk_menus.gd:545 ui/settings_panel.gd:488
 msgid "More settings"
-msgstr ""
+msgstr "更多设置"
 
 #: ui/allocation_board.gd:13
 msgid "ALLOCATION BOARD   ·   MULTIBOTS"
@@ -3610,7 +3610,7 @@ msgstr "返回%s"
 msgid "WORLD %d"
 msgstr "世界 %d"
 
-#: ui/ark_bridge.gd:188 ui/world_picker.gd:115
+#: ui/ark_bridge.gd:188 ui/world_picker.gd:121
 msgid "Not visited yet"
 msgstr "尚未造访"
 
@@ -3618,7 +3618,7 @@ msgstr "尚未造访"
 msgid "%s  ·  %d hexes  ·  %d ark waves  ·  %d curiosities"
 msgstr "%s  ·  %d 个六角格  ·  %d 次方舟波次  ·  %d 件奇物"
 
-#: ui/ark_bridge.gd:192 ui/world_picker.gd:119
+#: ui/ark_bridge.gd:192 ui/world_picker.gd:125
 msgid "restored"
 msgstr "已复原"
 
@@ -3667,7 +3667,7 @@ msgstr "初始配置：只有 Lumi。传家宝会添加更多。"
 msgid "Starting kit: %s"
 msgstr "初始配置：%s"
 
-#: ui/ark_bridge.gd:303 ui/settings_panel.gd:860
+#: ui/ark_bridge.gd:303 ui/settings_panel.gd:901
 msgid "Full"
 msgstr "完整"
 
@@ -4336,7 +4336,7 @@ msgstr "用爱与废料制作"
 msgid "Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall."
 msgstr "代码、程序化网格、合成音乐和音效以及文字均为 Greenfall 原创。"
 
-#: ui/credits_roll.gd:148 ui/main_menu.gd:1124
+#: ui/credits_roll.gd:148 ui/main_menu.gd:1131
 msgid "Music by Lucas"
 msgstr "音乐：Lucas"
 
@@ -4616,7 +4616,7 @@ msgstr "机器人制造机"
 msgid "Mix: how many of each it builds in turn. New robots go to the hub that needs them most."
 msgstr "配比：每种依次造几台。新机器人会去最需要它们的基地。"
 
-#: ui/fabricator_panel.gd:77 ui/pause_menu.gd:92
+#: ui/fabricator_panel.gd:77 ui/pause_menu.gd:94
 msgid "Resume"
 msgstr "继续"
 
@@ -5260,7 +5260,7 @@ msgstr "色相"
 msgid "Saturation"
 msgstr "饱和度"
 
-#: ui/lumi_builder.gd:468 ui/settings_panel.gd:555
+#: ui/lumi_builder.gd:468 ui/settings_panel.gd:592
 msgid "Brightness"
 msgstr "亮度"
 
@@ -5344,7 +5344,7 @@ msgstr "{ui_accept}  选择     {ui_cancel}  返回"
 msgid "Made with Godot"
 msgstr "使用 Godot 制作"
 
-#: ui/main_menu.gd:929 ui/pause_menu.gd:359
+#: ui/main_menu.gd:929 ui/pause_menu.gd:374
 msgid "%dm"
 msgstr "%d分钟"
 
@@ -5353,16 +5353,16 @@ msgstr "%d分钟"
 msgid "%s cubes"
 msgstr "%s 方块"
 
-#: ui/main_menu.gd:1095
+#: ui/main_menu.gd:1100
 msgid "CREDITS"
 msgstr "制作人员"
 
-#: ui/main_menu.gd:1110 ui/profile_picker.gd:83 ui/settings_panel.gd:164
-#: ui/settings_panel.gd:275 ui/world_picker.gd:53
+#: ui/main_menu.gd:1115 ui/profile_picker.gd:83 ui/settings_panel.gd:175
+#: ui/settings_panel.gd:307 ui/world_picker.gd:55
 msgid "Back"
 msgstr "返回"
 
-#: ui/main_menu.gd:1123
+#: ui/main_menu.gd:1130
 msgid ""
 "[b][color=#%s]GREENFALL[/color][/b]\n"
 "Code, procedural meshes, synthesized audio and writing are original to Greenfall.\n"
@@ -5372,27 +5372,27 @@ msgstr ""
 "代码、程序化网格、合成音频和文字均为 Greenfall 原创。\n"
 "\n"
 
-#: ui/main_menu.gd:1127
+#: ui/main_menu.gd:1134
 msgid "Third-party assets: CC0, Poly Haven (polyhaven.com)."
 msgstr "第三方资源：CC0，Poly Haven（polyhaven.com）。"
 
-#: ui/main_menu.gd:1145
+#: ui/main_menu.gd:1152
 msgid "%s [color=#%s]by %s[/color]"
 msgstr "%s [color=#%s]作者：%s[/color]"
 
-#: ui/pause_menu.gd:122 data/achievements.json:achievements[home_relics].name
+#: ui/pause_menu.gd:124 data/achievements.json:achievements[home_relics].name
 msgid "Keepsakes"
 msgstr "纪念品"
 
-#: ui/pause_menu.gd:149
+#: ui/pause_menu.gd:151
 msgid "Saves and returns to the title"
 msgstr "保存并返回标题画面"
 
-#: ui/pause_menu.gd:375
+#: ui/pause_menu.gd:390
 msgid "Saved just now"
 msgstr "刚刚已保存"
 
-#: ui/pause_menu.gd:375
+#: ui/pause_menu.gd:390
 msgid "Saved %d min ago"
 msgstr "%d 分钟前已保存"
 
@@ -5464,7 +5464,7 @@ msgstr "火箭飞行期间无法使用拍照模式。"
 msgid "Photo mode isn't available during a cinematic."
 msgstr "过场动画期间无法使用拍照模式。"
 
-#: ui/photo_mode.gd:359 ui/photo_mode.gd:412 ui/settings_panel.gd:585
+#: ui/photo_mode.gd:359 ui/photo_mode.gd:412 ui/settings_panel.gd:622
 msgid "Camera"
 msgstr "相机"
 
@@ -5472,7 +5472,7 @@ msgstr "相机"
 msgid "Mode"
 msgstr "模式"
 
-#: ui/photo_mode.gd:361 ui/settings_panel.gd:595
+#: ui/photo_mode.gd:361 ui/settings_panel.gd:632
 msgid "Field of view"
 msgstr "视野"
 
@@ -5509,7 +5509,7 @@ msgid "Blur"
 msgstr "模糊"
 
 #: ui/photo_mode.gd:369 ui/photo_panel.gd:243 ui/photo_panel.gd:245
-#: ui/photo_panel.gd:283 ui/settings_panel.gd:1127
+#: ui/photo_panel.gd:283 ui/settings_panel.gd:1169
 msgid "Off"
 msgstr "关"
 
@@ -5597,15 +5597,15 @@ msgstr "Greenfall 印章"
 msgid "Resolution"
 msgstr "分辨率"
 
-#: ui/photo_mode.gd:879
+#: ui/photo_mode.gd:880
 msgid "Couldn't capture the photo."
 msgstr "无法拍摄照片。"
 
-#: ui/photo_mode.gd:888
+#: ui/photo_mode.gd:889
 msgid "Couldn't save the photo (%s)."
 msgstr "无法保存照片（%s）。"
 
-#: ui/photo_mode.gd:901
+#: ui/photo_mode.gd:902
 msgid "Saved  %s  (%dx%d)"
 msgstr "已保存  %s  （%dx%d）"
 
@@ -5622,7 +5622,7 @@ msgid "Exit"
 msgstr "退出"
 
 #: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
-#: ui/settings_panel.gd:1127
+#: ui/settings_panel.gd:1169
 msgid "On"
 msgstr "开"
 
@@ -5981,335 +5981,335 @@ msgstr "游戏"
 msgid "Accessibility"
 msgstr "辅助功能"
 
-#: ui/settings_panel.gd:91 ui/settings_panel.gd:277
+#: ui/settings_panel.gd:93 ui/settings_panel.gd:309
 msgid "{ui_cancel}  back"
 msgstr "{ui_cancel}  返回"
 
-#: ui/settings_panel.gd:254
+#: ui/settings_panel.gd:269
 msgid "Changes are saved automatically."
 msgstr "更改会自动保存。"
 
-#: ui/settings_panel.gd:438 ui/settings_panel.gd:565
+#: ui/settings_panel.gd:474 ui/settings_panel.gd:602
 msgid "Quality preset"
 msgstr "画质预设"
 
-#: ui/settings_panel.gd:440 ui/settings_panel.gd:586
+#: ui/settings_panel.gd:476 ui/settings_panel.gd:623
 msgid "Mouse sensitivity"
 msgstr "鼠标灵敏度"
 
-#: ui/settings_panel.gd:446 ui/settings_panel.gd:844 ui/settings_panel.gd:848
+#: ui/settings_panel.gd:482 ui/settings_panel.gd:885 ui/settings_panel.gd:889
 msgid "Language"
 msgstr "语言"
 
-#: ui/settings_panel.gd:451
-msgid "More settings  (sound, graphics, controls, accessibility)"
-msgstr "更多设置  （声音、画面、操作、辅助功能）"
-
-#: ui/settings_panel.gd:459
+#: ui/settings_panel.gd:497
 msgid "Everything else"
 msgstr "其他全部"
 
-#: ui/settings_panel.gd:514
+#: ui/settings_panel.gd:497
+msgid "Sound, graphics, controls, accessibility"
+msgstr "声音、画面、操作、辅助功能"
+
+#: ui/settings_panel.gd:552
 msgid "Sound effects"
 msgstr "音效"
 
-#: ui/settings_panel.gd:518
+#: ui/settings_panel.gd:556
 msgid "Reward sounds"
 msgstr "奖励音效"
 
-#: ui/settings_panel.gd:522
+#: ui/settings_panel.gd:560
 msgid "Wind and animals"
 msgstr "风声和动物"
 
-#: ui/settings_panel.gd:528
+#: ui/settings_panel.gd:566
 msgid "Volume"
 msgstr "音量"
 
-#: ui/settings_panel.gd:536 ui/settings_panel.gd:857 ui/settings_panel.gd:865
+#: ui/settings_panel.gd:574 ui/settings_panel.gd:898 ui/settings_panel.gd:906
 msgid "Interface"
 msgstr "界面"
 
-#: ui/settings_panel.gd:540
+#: ui/settings_panel.gd:577
 msgid "Mute in the background"
 msgstr "后台时静音"
 
-#: ui/settings_panel.gd:541
+#: ui/settings_panel.gd:578
 msgid "Silence the game while you are in another window."
 msgstr "切换到其他窗口时，游戏静音。"
 
-#: ui/settings_panel.gd:546
+#: ui/settings_panel.gd:583
 msgid "Display"
 msgstr "显示"
 
-#: ui/settings_panel.gd:547
+#: ui/settings_panel.gd:584
 msgid "Borderless fills the screen and switches to other apps quickly."
 msgstr "无边框会铺满屏幕，并能快速切换到其他应用。"
 
-#: ui/settings_panel.gd:548
+#: ui/settings_panel.gd:585
 msgid "V-Sync"
 msgstr "垂直同步"
 
-#: ui/settings_panel.gd:550
+#: ui/settings_panel.gd:587
 msgid "Matches your screen's refresh rate to stop tearing."
 msgstr "与屏幕刷新率同步，避免画面撕裂。"
 
-#: ui/settings_panel.gd:551
+#: ui/settings_panel.gd:588
 msgid "Unlimited"
 msgstr "不限"
 
-#: ui/settings_panel.gd:552
+#: ui/settings_panel.gd:589
 msgid "Frame-rate limit"
 msgstr "帧率上限"
 
-#: ui/settings_panel.gd:554
+#: ui/settings_panel.gd:591
 msgid "A lower limit saves power and keeps laptops cooler."
 msgstr "上限越低越省电，笔记本也更凉快。"
 
-#: ui/settings_panel.gd:557
+#: ui/settings_panel.gd:594
 msgid "Raise it if nights look too dark on your screen."
 msgstr "如果夜晚在你的屏幕上太暗，就调高一些。"
 
-#: ui/settings_panel.gd:558
+#: ui/settings_panel.gd:595
 msgid "Rendering"
 msgstr "渲染"
 
-#: ui/settings_panel.gd:559
+#: ui/settings_panel.gd:596
 msgid "Low drops GI and fog; Ultra adds reflections."
 msgstr "低：关闭全局光照和雾；超高：增加反射。"
 
-#: ui/settings_panel.gd:560
+#: ui/settings_panel.gd:597
 msgid "This renderer always uses the Low preset."
 msgstr "此渲染器始终使用“低”预设。"
 
-#: ui/settings_panel.gd:562
+#: ui/settings_panel.gd:599
 msgid "Detected: %s for %s. "
 msgstr "检测到：%s，适用于 %s。"
 
-#: ui/settings_panel.gd:563
+#: ui/settings_panel.gd:600
 msgid "Your choice (hardware: %s). "
 msgstr "你的选择（硬件：%s）。"
 
-#: ui/settings_panel.gd:564
+#: ui/settings_panel.gd:601
 msgid "Low drops GI, fog and shadows detail; Ultra adds reflections."
 msgstr "低：关闭全局光照、雾和阴影细节；超高：增加反射。"
 
-#: ui/settings_panel.gd:570
+#: ui/settings_panel.gd:607
 msgid "Renderer"
 msgstr "渲染器"
 
-#: ui/settings_panel.gd:572
+#: ui/settings_panel.gd:609
 msgid "Light suits older integrated graphics. Takes effect after restarting the game (now: %s)."
 msgstr "轻量适合较旧的集成显卡。重启游戏后生效（当前：%s）。"
 
-#: ui/settings_panel.gd:578
+#: ui/settings_panel.gd:615
 msgid "Render scale"
 msgstr "渲染缩放"
 
-#: ui/settings_panel.gd:580
+#: ui/settings_panel.gd:617
 msgid "Lower renders 3D at a smaller size; the interface stays sharp."
 msgstr "调低会以较小尺寸渲染 3D；界面保持清晰。"
 
-#: ui/settings_panel.gd:589
+#: ui/settings_panel.gd:626
 msgid "Stick look speed"
 msgstr "摇杆视角速度"
 
-#: ui/settings_panel.gd:592
+#: ui/settings_panel.gd:629
 msgid "Invert look X"
 msgstr "反转 X 轴视角"
 
-#: ui/settings_panel.gd:593
+#: ui/settings_panel.gd:630
 msgid "Swap left and right when you turn the camera."
 msgstr "转动镜头时左右互换。"
 
-#: ui/settings_panel.gd:594
+#: ui/settings_panel.gd:631
 msgid "Invert look Y"
 msgstr "反转 Y 轴视角"
 
-#: ui/settings_panel.gd:598
+#: ui/settings_panel.gd:635
 msgid "Mouse smoothing"
 msgstr "鼠标平滑"
 
-#: ui/settings_panel.gd:599
+#: ui/settings_panel.gd:636
 msgid "Eases mouse look over a few frames."
 msgstr "在几帧内平滑鼠标视角。"
 
-#: ui/settings_panel.gd:600
+#: ui/settings_panel.gd:637
 msgid "Controller"
 msgstr "手柄"
 
-#: ui/settings_panel.gd:601
+#: ui/settings_panel.gd:638
 msgid "Button prompts"
 msgstr "按键图标"
 
-#: ui/settings_panel.gd:603
+#: ui/settings_panel.gd:640
 msgid "Controller art: Automatic follows the connected pad."
 msgstr "手柄图标：“自动”会跟随已连接的手柄。"
 
-#: ui/settings_panel.gd:604
+#: ui/settings_panel.gd:641
 msgid "Stick dead zone"
 msgstr "摇杆死区"
 
-#: ui/settings_panel.gd:606
+#: ui/settings_panel.gd:643
 msgid "Raise it if Lumi or the camera drifts with the stick let go."
 msgstr "松开摇杆后 Lumi 或镜头仍在漂移时，就调高一些。"
 
-#: ui/settings_panel.gd:607
+#: ui/settings_panel.gd:644
 msgid "Vibration"
 msgstr "震动"
 
-#: ui/settings_panel.gd:610
+#: ui/settings_panel.gd:647
 msgid "Rumble for landings, heavy lifts and launches."
 msgstr "落地、举起重物和发射时震动。"
 
-#: ui/settings_panel.gd:611
+#: ui/settings_panel.gd:648
 msgid "Vibration strength"
 msgstr "震动强度"
 
-#: ui/settings_panel.gd:613
+#: ui/settings_panel.gd:650
 msgid "How strong the rumble feels."
 msgstr "震动的强弱。"
 
-#: ui/settings_panel.gd:614
+#: ui/settings_panel.gd:651
 msgid "Scooping"
 msgstr "铲取"
 
-#: ui/settings_panel.gd:615
+#: ui/settings_panel.gd:652
 msgid "Scoop button"
 msgstr "铲取按键"
 
-#: ui/settings_panel.gd:615
+#: ui/settings_panel.gd:652
 msgid "Hold"
 msgstr "按住"
 
-#: ui/settings_panel.gd:615
+#: ui/settings_panel.gd:652
 msgid "Toggle"
 msgstr "切换"
 
-#: ui/settings_panel.gd:617 ui/settings_panel.gd:646
+#: ui/settings_panel.gd:654 ui/settings_panel.gd:683
 msgid "Bindings"
 msgstr "按键绑定"
 
-#: ui/settings_panel.gd:620
+#: ui/settings_panel.gd:657
 msgid "ACTION   (select a binding to rebind it)"
 msgstr "操作   （选择一个绑定来重新设置）"
 
-#: ui/settings_panel.gd:623
+#: ui/settings_panel.gd:660
 msgid "KEYBOARD / MOUSE"
 msgstr "键盘 / 鼠标"
 
-#: ui/settings_panel.gd:623
+#: ui/settings_panel.gd:660
 msgid "CONTROLLER"
 msgstr "手柄"
 
-#: ui/settings_panel.gd:639
+#: ui/settings_panel.gd:676
 msgid "Reset to defaults"
 msgstr "恢复默认"
 
-#: ui/settings_panel.gd:646
+#: ui/settings_panel.gd:683
 msgid "Restore every key and controller binding."
 msgstr "恢复所有键盘和手柄绑定。"
 
-#: ui/settings_panel.gd:722
+#: ui/settings_panel.gd:760
 msgid "press a button…"
 msgstr "请按一个按钮…"
 
-#: ui/settings_panel.gd:722
+#: ui/settings_panel.gd:760
 msgid "press a key…"
 msgstr "请按一个键…"
 
-#: ui/settings_panel.gd:756
+#: ui/settings_panel.gd:794
 msgid "Conflict: %s is used by both %s and %s."
 msgstr "冲突：%s 同时被 %s 和 %s 使用。"
 
-#: ui/settings_panel.gd:852
+#: ui/settings_panel.gd:893
 msgid "Comfort"
 msgstr "舒适度"
 
-#: ui/settings_panel.gd:853
+#: ui/settings_panel.gd:894
 msgid "Camera shake"
 msgstr "镜头晃动"
 
-#: ui/settings_panel.gd:855
+#: ui/settings_panel.gd:896
 msgid "Reduced motion"
 msgstr "减少动态效果"
 
-#: ui/settings_panel.gd:856
+#: ui/settings_panel.gd:897
 msgid "Calmer camera and fewer bouncy effects."
 msgstr "更平稳的镜头，更少的弹跳效果。"
 
-#: ui/settings_panel.gd:860
+#: ui/settings_panel.gd:901
 msgid "HUD"
 msgstr "HUD"
 
-#: ui/settings_panel.gd:860
+#: ui/settings_panel.gd:901
 msgid "Minimal"
 msgstr "精简"
 
-#: ui/settings_panel.gd:860
+#: ui/settings_panel.gd:901
 msgid "Hidden"
 msgstr "隐藏"
 
-#: ui/settings_panel.gd:861
+#: ui/settings_panel.gd:902
 msgid "Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."
 msgstr "精简：几秒后淡出额外信息。隐藏：只保留提示和消息。"
 
-#: ui/settings_panel.gd:871
+#: ui/settings_panel.gd:912
 msgid "Interface scale"
 msgstr "界面缩放"
 
-#: ui/settings_panel.gd:873
+#: ui/settings_panel.gd:914
 msgid "Size of menus, HUD and subtitles."
 msgstr "菜单、HUD 和字幕的大小。"
 
-#: ui/settings_panel.gd:874
+#: ui/settings_panel.gd:915
 msgid "Colour-blind palette"
 msgstr "色盲配色"
 
-#: ui/settings_panel.gd:875
+#: ui/settings_panel.gd:916
 msgid "Okabe-Ito colours for hex progress, the hopper meter and part rarity."
 msgstr "对六角格进度、料斗计量条和零件稀有度使用 Okabe-Ito 配色。"
 
-#: ui/settings_panel.gd:876 ui/settings_panel.gd:877
+#: ui/settings_panel.gd:917 ui/settings_panel.gd:918
 msgid "Subtitles"
 msgstr "字幕"
 
-#: ui/settings_panel.gd:878
+#: ui/settings_panel.gd:919
 msgid "WREN's lines."
 msgstr "WREN 的台词。"
 
-#: ui/settings_panel.gd:879
+#: ui/settings_panel.gd:920
 msgid "Subtitle size"
 msgstr "字幕大小"
 
-#: ui/settings_panel.gd:879
+#: ui/settings_panel.gd:920
 msgid "Small"
 msgstr "小"
 
-#: ui/settings_panel.gd:879
+#: ui/settings_panel.gd:920
 msgid "Large"
 msgstr "大"
 
-#: ui/settings_panel.gd:881
+#: ui/settings_panel.gd:922
 msgid "Subtitle background"
 msgstr "字幕背景"
 
-#: ui/settings_panel.gd:882
+#: ui/settings_panel.gd:923
 msgid "A solid backdrop behind subtitle text."
 msgstr "在字幕文字后加一层实色背景。"
 
-#: ui/settings_panel.gd:1259
+#: ui/settings_panel.gd:1304
 msgid "Display mode"
 msgstr "显示模式"
 
-#: ui/settings_panel.gd:1259
+#: ui/settings_panel.gd:1304
 msgid "Windowed"
 msgstr "窗口"
 
-#: ui/settings_panel.gd:1259
+#: ui/settings_panel.gd:1304
 msgid "Borderless"
 msgstr "无边框"
 
-#: ui/settings_panel.gd:1259
+#: ui/settings_panel.gd:1304
 msgid "Fullscreen"
 msgstr "全屏"
 
@@ -6647,27 +6647,27 @@ msgstr "播种任务  ·  世界 %d"
 msgid "Lumi's pod is down on %s. A new world, ruined and waiting. Grow something."
 msgstr "Lumi 的着陆舱降落在了%s。一个崭新的世界，满目疮痍，静静等待。种点什么吧。"
 
-#: ui/world_picker.gd:32
+#: ui/world_picker.gd:34
 msgid "PLANETS"
 msgstr "星球"
 
-#: ui/world_picker.gd:33
+#: ui/world_picker.gd:35
 msgid "Every planet keeps its own save. Pick one to continue there."
 msgstr "每颗星球都有自己的存档。选一颗继续游戏。"
 
-#: ui/world_picker.gd:89
+#: ui/world_picker.gd:93
 msgid "PLANET %d"
 msgstr "星球 %d"
 
-#: ui/world_picker.gd:100
+#: ui/world_picker.gd:104
 msgid "Current"
 msgstr "当前"
 
-#: ui/world_picker.gd:115
+#: ui/world_picker.gd:121
 msgid "Home world"
 msgstr "母星"
 
-#: ui/world_picker.gd:117
+#: ui/world_picker.gd:123
 msgid "%d hexes"
 msgstr "%d 个六角格"
 
@@ -16779,6 +16779,9 @@ msgstr "资金耗尽时，那座龙门吊把采矿船队拆成了废铁。方舟
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了，{name}。我们把它平了。"
+
+#~ msgid "More settings  (sound, graphics, controls, accessibility)"
+#~ msgstr "更多设置  （声音、画面、操作、辅助功能）"
 
 #~ msgid "Credits"
 #~ msgstr "制作人员"
