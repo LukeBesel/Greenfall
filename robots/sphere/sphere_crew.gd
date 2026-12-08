@@ -1506,6 +1506,13 @@ func _check_stall(u: Dictionary, dt: float) -> void:
 	u["unstuck_at"] = _t  # [v7play] is_stuck: only a recent escape counts
 	if int(u["job"]) >= 0:
 		_skip[int(u["job"])] = _t + SKIP_S
+	# A Haul Bug that cannot get to its bale leaves that hex's bales for a while, as after a
+	# failed route (_find_haul): it had no job cell to skip, took the same bale again at once
+	# and stood by it for good ("[soak] WARN robot Rivet-42 (haulbug) stuck at cell 100362 mode
+	# to_bale", every minute for 10 minutes, while other bales waited).
+	var bi: int = _bale_index(int(u["bale"]))
+	if bi >= 0 and str(u["mode"]) == "to_bale":
+		_skip[int(bales[bi]["cell"])] = _t + SKIP_S
 	_drop_job(u)
 	u["stall_t"] = 0.0
 

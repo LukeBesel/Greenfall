@@ -192,3 +192,58 @@ func test_haulbug_fetches_a_bale_on_an_island() -> void:
 	crew.run_far(600.0, 1.0)
 	assert_eq(crew.bales.size(), 0, "the bale on the island was fetched")
 	assert_gt(crew.cashed, c0, "and sold")
+
+
+# --- A Haul Bug that cannot get to its bale -------------------------------------------------------
+
+## Soak: '[soak] WARN robot Rivet-42 (haulbug) stuck at cell 100362 mode to_bale' every minute for
+## ten minutes. After a stall the Haul Bug dropped its bale and took the same one again at once.
+func test_a_stalled_haul_bug_takes_another_bale() -> void:
+	if _g5 == null:
+		_g5 = SphereGrid.new()
+		_g5.generate(5)
+		_g5.radius_m = SphereGrid.radius_for(5, 10.0)
+		_t5 = SphereTerrain.new(_g5, 7)
+	var cells := SphereCells.new(_g5.cell_count())
+	cells.junk.fill(0.0)
+	cells.state.fill(1)
+	cells.refresh_all()
+	var surface := SphereSurface.new(_g5.radius_m)
+	surface.height_fn = _t5.height
+	surface.cell_fn = func(p: Vector3, _h: int) -> int: return _g5.cell_at(p)
+	surface.center_fn = func(c: int) -> Vector3: return _g5.centers[c]
+	var crew := SphereCrew.new()
+	crew.visuals = false
+	add_child_autofree(crew)
+	crew.setup(_g5, cells, null, surface, SphereSwarm.new(surface))
+	crew.hub_cell = 100
+	crew.depot_cell = 100
+	var lumi := Node3D.new()
+	add_child_autofree(lumi)
+	lumi.global_position = surface.ground(_g5.centers[100])
+	crew.focus = lumi
+	var ring: PackedInt32Array = _g5.cells_around(100, 2)
+	var near_cell: int = ring[1]
+	var far_cell: int = ring[ring.size() - 1]
+	for c: int in [near_cell, far_cell]:
+		crew._bale_seq += 1
+		crew.bales.append({"id": crew._bale_seq, "cell": c, "dir": _g5.centers[c], "value": 50.0, "units": 12.0, "claimed": "", "info": SphereBales.bale_info(12.0)})
+	var near_id: int = int(crew.bales[0]["id"])
+	var far_id: int = int(crew.bales[1]["id"])
+	var u: Dictionary = crew.spawn("haulbug", 0, 100)
+	assert_not_null(u["bot"], "a real Haul Bug, near Lumi")
+	# The crew thinks, the Haul Bug's body never moves (as wedged against a wall).
+	var first: int = -1
+	var after: int = -1
+	var t: float = 0.0
+	while t < SphereCrew.STALL_S + 12.0 and after < 0:
+		crew.tick(0.1)
+		t += 0.1
+		if str(u["mode"]) == "to_bale":
+			if first < 0:
+				first = int(u["bale"])
+			elif t > SphereCrew.STALL_S + 4.0:
+				after = int(u["bale"])
+	assert_eq(first, near_id, "it goes for the nearest bale first")
+	assert_eq(after, far_id, "after the stall it goes for the other bale, not the same one again")
+
