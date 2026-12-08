@@ -120,7 +120,9 @@ void fragment() {
 	float wdirt = wdn.x / max(wdn.y, 1e-3);
 	float pol = smoothstep(0.06, 0.8, wdirt);  // 0 clean .. 1 polluted; follows cleaning smoothly
 	float cn = vnoise(wpos * 0.04) * 0.7 + vnoise(wpos * 0.1) * 0.3;
-	float wv = wsh + (cn - 0.5) * 0.2;
+	// A hex only partly water (a small lake) gets a gentle bump at its centre (UV.x), so it shows as a
+	// pond instead of vanishing below the shore line; all-water and all-land hexes are unchanged.
+	float wv = wsh + (cn - 0.5) * 0.2 + 0.5 * water * (1.0 - water) * UV.x;
 	float fwv = max(fwidth(wv), 1e-4);
 	float wm = smoothstep(0.47 - fwv * 0.7, 0.47 + fwv * 0.7, wv);  // water mask
 	float shallow = 1.0 - smoothstep(0.5, 0.9, wv);                 // 1 at the shore .. 0 open water
