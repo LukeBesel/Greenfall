@@ -240,7 +240,8 @@ class BuildPlate extends VBoxContainer:
 		var cap: int = fleet.crew_cap()
 		var in_crew: int = mini(fleet.crew_size(Fleet.crew_of_type(type_id)), cap)
 		_slots.set_counts(in_crew, cap)
-		_count.text = (TranslationServer.translate("%d built  ·  full: more spots with hub levels") % n) if in_crew >= cap \
+		# Full: the button says how to get more spots ("Crew full (3/3): upgrade the base").
+		_count.text = (TranslationServer.translate("%d built  ·  full") % n) if in_crew >= cap \
 				else (TranslationServer.translate("%d built  ·  %d free") % [n, cap - in_crew])
 		var water: bool = str(Economy.robots.get(type_id, {}).get("role", "")) == "water" and fleet.water_net != null and n > 0
 		_extra.visible = water
@@ -254,7 +255,8 @@ class BuildPlate extends VBoxContainer:
 			refresh()
 
 
-## [machines2] The Tiers detail: the new look, in the same one portrait as the Build rows.
+## [machines2] The Tiers detail: the new look, in the same one portrait as the Build rows (given
+## up on a screen too short for it: interface scale 1.5 at 720p).
 class TierPlate extends VBoxContainer:
 	var type_id: String = ""
 	var tier: int = 0  # the look to show (the next Mk)
@@ -265,8 +267,14 @@ class TierPlate extends VBoxContainer:
 		portrait.set_px(Vector2(0, roundf(RobotPortrait.height_for(self) * 0.74)))  # under the now -> next line: lower
 		portrait.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		add_child(portrait)
+		portrait.squeeze.connect(_squeeze)
 		var design: Dictionary = RobotDesign.of(type_id)
 		portrait.show_robot(type_id, tier, false, RobotDesign.parts(type_id) if design.has("parts") else {}, str(design.get("glow", "")))
+
+	## Too short a screen even for the least picture: the now -> next line says it, no scrolling.
+	func _squeeze() -> void:
+		if portrait != null and is_instance_valid(portrait):
+			portrait.visible = false
 
 
 ## Spots as small painted slots: a filled cream plate with two closed happy eyes for a robot

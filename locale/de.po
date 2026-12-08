@@ -116,7 +116,7 @@ msgstr "Linsenansicht"
 msgid "Codex"
 msgstr "Kodex"
 
-#: autoload/Settings.gd:20 ui/fabricator_panel.gd:151
+#: autoload/Settings.gd:20 ui/fabricator_panel.gd:179
 msgid "Pause"
 msgstr "Pause"
 
@@ -790,7 +790,7 @@ msgstr "%s wächst: Stufe %d."
 msgid "Cleans by itself: %d hexes a minute"
 msgstr "Putzt von selbst: %d Felder pro Minute"
 
-#: planet/sites/hub_purpose.gd:417 ui/bench_bots.gd:131
+#: planet/sites/hub_purpose.gd:417 ui/bench_bots.gd:136
 msgid "%d robot working"
 msgid_plural "%d robots working"
 msgstr[0] "%d Roboter arbeitet"
@@ -1328,11 +1328,11 @@ msgstr "WASSER"
 msgid "Not yet."
 msgstr "Noch nicht."
 
-#: robots/fabricator/bot_fabricator.gd:410 ui/fabricator_panel.gd:145
+#: robots/fabricator/bot_fabricator.gd:410 ui/fabricator_panel.gd:165
 msgid "Fleet %d / %d"
 msgstr "Flotte %d / %d"
 
-#: robots/fabricator/bot_fabricator.gd:412 ui/fabricator_panel.gd:137
+#: robots/fabricator/bot_fabricator.gd:412 ui/fabricator_panel.gd:157
 msgid "Building a %s, %d%%"
 msgstr "Baut gerade: %s, %d%%"
 
@@ -3625,23 +3625,19 @@ msgstr "Stufen"
 msgid "Fabricator"
 msgstr "Fabrikator"
 
-#: ui/bench_bots.gd:165
+#: ui/bench_bots.gd:212
 msgid "At this base"
 msgstr "An dieser Basis"
 
-#: ui/bench_bots.gd:180 ui/robot_card.gd:93
-msgid "Tier"
-msgstr "Stufe"
+#: ui/bench_bots.gd:244
+msgid "%d built  ·  full"
+msgstr "%d gebaut  ·  voll"
 
-#: ui/bench_bots.gd:199 ui/robot_card.gd:246
-msgid "%d built  ·  full: more spots with hub levels"
-msgstr "%d gebaut  ·  voll: mehr Plätze mit Hub-Stufen"
-
-#: ui/bench_bots.gd:200 ui/robot_card.gd:246
+#: ui/bench_bots.gd:245 ui/robot_card.gd:246
 msgid "%d built  ·  %d free"
 msgstr "%d gebaut  ·  %d frei"
 
-#: ui/bench_bots.gd:205 ui/robot_card.gd:250
+#: ui/bench_bots.gd:249 ui/robot_card.gd:250
 msgid "Water Tanks %d / %d  ·  place them from the Command view"
 msgstr "Wassertanks %d / %d  ·  in der Kommandoansicht aufstellen"
 
@@ -4569,15 +4565,15 @@ msgstr "Noch keine Chips."
 msgid "No picture yet"
 msgstr "Noch kein Bild"
 
-#: ui/fabricator_panel.gd:36
+#: ui/fabricator_panel.gd:49
 msgid "Mix: how many of each it builds in turn. New robots go to the hub that needs them most."
 msgstr "Mix: wie viele er von jeder Sorte der Reihe nach baut. Neue Roboter gehen zu der Basis, die sie am meisten braucht."
 
-#: ui/fabricator_panel.gd:140
+#: ui/fabricator_panel.gd:160
 msgid "Paused."
 msgstr "Pausiert."
 
-#: ui/fabricator_panel.gd:151 ui/pause_menu.gd:51
+#: ui/fabricator_panel.gd:179 ui/pause_menu.gd:51
 msgid "Resume"
 msgstr "Fortsetzen"
 
@@ -5759,6 +5755,10 @@ msgstr "%s abgebrochen. Würfel erstattet."
 msgid "Crew"
 msgstr "Crew"
 
+#: ui/robot_card.gd:93
+msgid "Tier"
+msgstr "Stufe"
+
 #: ui/robot_card.gd:139
 msgid "Fleet upgrades"
 msgstr "Flotten-Upgrades"
@@ -5786,6 +5786,10 @@ msgstr "Es fehlen %s Würfel"
 #: ui/robot_card.gd:236
 msgid "Unlock with research: %s"
 msgstr "Freischalten durch Forschung: %s"
+
+#: ui/robot_card.gd:246
+msgid "%d built  ·  full: more spots with hub levels"
+msgstr "%d gebaut  ·  voll: mehr Plätze mit Hub-Stufen"
 
 #: ui/robot_card.gd:258
 msgid "Build first"

@@ -32,7 +32,8 @@ void fragment() {
 }
 """
 
-## Still too tall for the room at MIN_H: the plate may drop what it can spare (BuildPlate's eyebrow).
+## Still too tall for the room at MIN_H: the plate may drop what it can spare (BuildPlate's eyebrow;
+## TierPlate and the Fabricator give the picture up, set_px brings it back on the next plate).
 signal squeeze
 
 ## The one portrait, between two detail plates.
@@ -109,6 +110,13 @@ func set_px(px: Vector2) -> void:
 	custom_minimum_size = _target
 	_settle = 3
 	squeezed = false
+	visible = true  # a plate before may have given it up (squeeze)
+	_tag_fit()
+
+
+## The tier tag in the corner only while there is room for it beside the robot.
+func _tag_fit() -> void:
+	_tag.visible = _tag.text != "" and custom_minimum_size.y >= 90.0
 
 
 
@@ -129,7 +137,7 @@ func show_robot(p_type: String, p_tier: int, p_locked: bool, parts: Dictionary =
 	_parts = parts
 	_glow = glow
 	_tag.text = "" if locked or Economy.robot_tiers.is_empty() else Economy.tier_name(tier).to_upper()
-	_tag.visible = _tag.text != ""
+	_tag_fit()
 	_lock.visible = locked
 	_sync()
 
@@ -180,6 +188,7 @@ func _fit() -> void:
 	if absf(to - h) > 0.5:
 		to = roundf(to)
 		custom_minimum_size = Vector2(roundf(_target.x * to / _target.y) if _target.x > 0.0 else 0.0, to)
+		_tag_fit()
 
 
 ## On screen: the stage and the robot as asked. Hidden (the Bot Bay closed): no viewport at all.

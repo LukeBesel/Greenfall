@@ -116,7 +116,7 @@ msgstr "透镜视图"
 msgid "Codex"
 msgstr "图鉴"
 
-#: autoload/Settings.gd:20 ui/fabricator_panel.gd:151
+#: autoload/Settings.gd:20 ui/fabricator_panel.gd:179
 msgid "Pause"
 msgstr "暂停"
 
@@ -790,7 +790,7 @@ msgstr "%s 成长了：等级 %d。"
 msgid "Cleans by itself: %d hexes a minute"
 msgstr "自动清理：每分钟 %d 格"
 
-#: planet/sites/hub_purpose.gd:417 ui/bench_bots.gd:131
+#: planet/sites/hub_purpose.gd:417 ui/bench_bots.gd:136
 msgid "%d robot working"
 msgid_plural "%d robots working"
 msgstr[0] "%d 台机器人在工作"
@@ -1326,11 +1326,11 @@ msgstr "水"
 msgid "Not yet."
 msgstr "还不行。"
 
-#: robots/fabricator/bot_fabricator.gd:410 ui/fabricator_panel.gd:145
+#: robots/fabricator/bot_fabricator.gd:410 ui/fabricator_panel.gd:165
 msgid "Fleet %d / %d"
 msgstr "机队 %d / %d"
 
-#: robots/fabricator/bot_fabricator.gd:412 ui/fabricator_panel.gd:137
+#: robots/fabricator/bot_fabricator.gd:412 ui/fabricator_panel.gd:157
 msgid "Building a %s, %d%%"
 msgstr "正在建造%s，%d%%"
 
@@ -3613,23 +3613,19 @@ msgstr "等级"
 msgid "Fabricator"
 msgstr "制造机"
 
-#: ui/bench_bots.gd:165
+#: ui/bench_bots.gd:212
 msgid "At this base"
 msgstr "本基地"
 
-#: ui/bench_bots.gd:180 ui/robot_card.gd:93
-msgid "Tier"
-msgstr "等级"
+#: ui/bench_bots.gd:244
+msgid "%d built  ·  full"
+msgstr "已建%d台  ·  已满"
 
-#: ui/bench_bots.gd:199 ui/robot_card.gd:246
-msgid "%d built  ·  full: more spots with hub levels"
-msgstr "已建%d台  ·  已满：基地升级可增加名额"
-
-#: ui/bench_bots.gd:200 ui/robot_card.gd:246
+#: ui/bench_bots.gd:245 ui/robot_card.gd:246
 msgid "%d built  ·  %d free"
 msgstr "已建%d台  ·  空位%d"
 
-#: ui/bench_bots.gd:205 ui/robot_card.gd:250
+#: ui/bench_bots.gd:249 ui/robot_card.gd:250
 msgid "Water Tanks %d / %d  ·  place them from the Command view"
 msgstr "储水罐 %d / %d  ·  在指挥视图中放置"
 
@@ -4553,15 +4549,15 @@ msgstr "还没有色片。"
 msgid "No picture yet"
 msgstr "还没有照片"
 
-#: ui/fabricator_panel.gd:36
+#: ui/fabricator_panel.gd:49
 msgid "Mix: how many of each it builds in turn. New robots go to the hub that needs them most."
 msgstr "配比：每种依次造几台。新机器人会去最需要它们的基地。"
 
-#: ui/fabricator_panel.gd:140
+#: ui/fabricator_panel.gd:160
 msgid "Paused."
 msgstr "已暂停。"
 
-#: ui/fabricator_panel.gd:151 ui/pause_menu.gd:51
+#: ui/fabricator_panel.gd:179 ui/pause_menu.gd:51
 msgid "Resume"
 msgstr "继续"
 
@@ -5742,6 +5738,10 @@ msgstr "%s 已取消。方块已退还。"
 msgid "Crew"
 msgstr "小队"
 
+#: ui/robot_card.gd:93
+msgid "Tier"
+msgstr "等级"
+
 #: ui/robot_card.gd:139
 msgid "Fleet upgrades"
 msgstr "车队升级"
@@ -5769,6 +5769,10 @@ msgstr "还差%s个方块"
 #: ui/robot_card.gd:236
 msgid "Unlock with research: %s"
 msgstr "通过研究解锁：%s"
+
+#: ui/robot_card.gd:246
+msgid "%d built  ·  full: more spots with hub levels"
+msgstr "已建%d台  ·  已满：基地升级可增加名额"
 
 #: ui/robot_card.gd:258
 msgid "Build first"

@@ -113,7 +113,7 @@ msgstr "[Ļéñš vîéŵ ~]"
 msgid "Codex"
 msgstr "[Çôðéx ~]"
 
-#: autoload/Settings.gd:20 ui/fabricator_panel.gd:151
+#: autoload/Settings.gd:20 ui/fabricator_panel.gd:179
 msgid "Pause"
 msgstr "[Þàûšé ~]"
 
@@ -787,7 +787,7 @@ msgstr "[%s ĝŕôŵš: ļévéļ %d. ~~~~]"
 msgid "Cleans by itself: %d hexes a minute"
 msgstr "[Çļéàñš bý îţšéļƒ: %d ĥéxéš à mîñûţé ~~~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:417 ui/bench_bots.gd:131
+#: planet/sites/hub_purpose.gd:417 ui/bench_bots.gd:136
 msgid "%d robot working"
 msgid_plural "%d robots working"
 msgstr[0] "[%d ŕôbôţ ŵôŕķîñĝ ~~~]"
@@ -1325,11 +1325,11 @@ msgstr "[ŴÀŢÉŔ ~]"
 msgid "Not yet."
 msgstr "[Ñôţ ýéţ. ~]"
 
-#: robots/fabricator/bot_fabricator.gd:410 ui/fabricator_panel.gd:145
+#: robots/fabricator/bot_fabricator.gd:410 ui/fabricator_panel.gd:165
 msgid "Fleet %d / %d"
 msgstr "[Fļééţ %d / %d ~~]"
 
-#: robots/fabricator/bot_fabricator.gd:412 ui/fabricator_panel.gd:137
+#: robots/fabricator/bot_fabricator.gd:412 ui/fabricator_panel.gd:157
 msgid "Building a %s, %d%%"
 msgstr "[Bûîļðîñĝ à %s, %d%% ~~~~]"
 
@@ -3622,23 +3622,19 @@ msgstr "[Ţîéŕš ~]"
 msgid "Fabricator"
 msgstr "[Fàbŕîçàţôŕ ~]"
 
-#: ui/bench_bots.gd:165
+#: ui/bench_bots.gd:212
 msgid "At this base"
 msgstr "[Àţ ţĥîš bàšé ~]"
 
-#: ui/bench_bots.gd:180 ui/robot_card.gd:93
-msgid "Tier"
-msgstr "[Ţîéŕ ~]"
+#: ui/bench_bots.gd:244
+msgid "%d built  ·  full"
+msgstr "[%d bûîļţ  ·  ƒûļļ ~~~]"
 
-#: ui/bench_bots.gd:199 ui/robot_card.gd:246
-msgid "%d built  ·  full: more spots with hub levels"
-msgstr "[%d bûîļţ  ·  ƒûļļ: môŕé šþôţš ŵîţĥ ĥûb ļévéļš ~~~~~~~~~~~~~]"
-
-#: ui/bench_bots.gd:200 ui/robot_card.gd:246
+#: ui/bench_bots.gd:245 ui/robot_card.gd:246
 msgid "%d built  ·  %d free"
 msgstr "[%d bûîļţ  ·  %d ƒŕéé ~~~~]"
 
-#: ui/bench_bots.gd:205 ui/robot_card.gd:250
+#: ui/bench_bots.gd:249 ui/robot_card.gd:250
 msgid "Water Tanks %d / %d  ·  place them from the Command view"
 msgstr "[Ŵàţéŕ Ţàñķš %d / %d  ·  þļàçé ţĥém ƒŕôm ţĥé Çômmàñð vîéŵ ~~~~~~~~~~~~~~~~~]"
 
@@ -4566,15 +4562,15 @@ msgstr "[Ñô çĥîþš ýéţ. ~~]"
 msgid "No picture yet"
 msgstr "[Ñô þîçţûŕé ýéţ ~~]"
 
-#: ui/fabricator_panel.gd:36
+#: ui/fabricator_panel.gd:49
 msgid "Mix: how many of each it builds in turn. New robots go to the hub that needs them most."
 msgstr "[Mîx: ĥôŵ màñý ôƒ éàçĥ îţ bûîļðš îñ ţûŕñ. Ñéŵ ŕôbôţš ĝô ţô ţĥé ĥûb ţĥàţ ñééðš ţĥém môšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/fabricator_panel.gd:140
+#: ui/fabricator_panel.gd:160
 msgid "Paused."
 msgstr "[Þàûšéð. ~]"
 
-#: ui/fabricator_panel.gd:151 ui/pause_menu.gd:51
+#: ui/fabricator_panel.gd:179 ui/pause_menu.gd:51
 msgid "Resume"
 msgstr "[Ŕéšûmé ~]"
 
@@ -5756,6 +5752,10 @@ msgstr "[%s çàñçéļļéð. Çûbéš ŕéƒûñðéð. ~~~~~~~]"
 msgid "Crew"
 msgstr "[Çŕéŵ ~]"
 
+#: ui/robot_card.gd:93
+msgid "Tier"
+msgstr "[Ţîéŕ ~]"
+
 #: ui/robot_card.gd:139
 msgid "Fleet upgrades"
 msgstr "[Fļééţ ûþĝŕàðéš ~~]"
@@ -5783,6 +5783,10 @@ msgstr "[Ñééð %s môŕé çûbéš ~~~]"
 #: ui/robot_card.gd:236
 msgid "Unlock with research: %s"
 msgstr "[Ûñļôçķ ŵîţĥ ŕéšéàŕçĥ: %s ~~~~~]"
+
+#: ui/robot_card.gd:246
+msgid "%d built  ·  full: more spots with hub levels"
+msgstr "[%d bûîļţ  ·  ƒûļļ: môŕé šþôţš ŵîţĥ ĥûb ļévéļš ~~~~~~~~~~~~~]"
 
 #: ui/robot_card.gd:258
 msgid "Build first"

@@ -115,7 +115,7 @@ msgstr ""
 msgid "Codex"
 msgstr ""
 
-#: autoload/Settings.gd:20 ui/fabricator_panel.gd:151
+#: autoload/Settings.gd:20 ui/fabricator_panel.gd:179
 msgid "Pause"
 msgstr ""
 
@@ -789,7 +789,7 @@ msgstr ""
 msgid "Cleans by itself: %d hexes a minute"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:417 ui/bench_bots.gd:131
+#: planet/sites/hub_purpose.gd:417 ui/bench_bots.gd:136
 msgid "%d robot working"
 msgid_plural "%d robots working"
 msgstr[0] ""
@@ -1323,11 +1323,11 @@ msgstr ""
 msgid "Not yet."
 msgstr ""
 
-#: robots/fabricator/bot_fabricator.gd:410 ui/fabricator_panel.gd:145
+#: robots/fabricator/bot_fabricator.gd:410 ui/fabricator_panel.gd:165
 msgid "Fleet %d / %d"
 msgstr ""
 
-#: robots/fabricator/bot_fabricator.gd:412 ui/fabricator_panel.gd:137
+#: robots/fabricator/bot_fabricator.gd:412 ui/fabricator_panel.gd:157
 msgid "Building a %s, %d%%"
 msgstr ""
 
@@ -3611,23 +3611,19 @@ msgstr ""
 msgid "Fabricator"
 msgstr ""
 
-#: ui/bench_bots.gd:165
+#: ui/bench_bots.gd:212
 msgid "At this base"
 msgstr ""
 
-#: ui/bench_bots.gd:180 ui/robot_card.gd:93
-msgid "Tier"
+#: ui/bench_bots.gd:244
+msgid "%d built  ·  full"
 msgstr ""
 
-#: ui/bench_bots.gd:199 ui/robot_card.gd:246
-msgid "%d built  ·  full: more spots with hub levels"
-msgstr ""
-
-#: ui/bench_bots.gd:200 ui/robot_card.gd:246
+#: ui/bench_bots.gd:245 ui/robot_card.gd:246
 msgid "%d built  ·  %d free"
 msgstr ""
 
-#: ui/bench_bots.gd:205 ui/robot_card.gd:250
+#: ui/bench_bots.gd:249 ui/robot_card.gd:250
 msgid "Water Tanks %d / %d  ·  place them from the Command view"
 msgstr ""
 
@@ -4552,15 +4548,15 @@ msgstr ""
 msgid "No picture yet"
 msgstr ""
 
-#: ui/fabricator_panel.gd:36
+#: ui/fabricator_panel.gd:49
 msgid "Mix: how many of each it builds in turn. New robots go to the hub that needs them most."
 msgstr ""
 
-#: ui/fabricator_panel.gd:140
+#: ui/fabricator_panel.gd:160
 msgid "Paused."
 msgstr ""
 
-#: ui/fabricator_panel.gd:151 ui/pause_menu.gd:51
+#: ui/fabricator_panel.gd:179 ui/pause_menu.gd:51
 msgid "Resume"
 msgstr ""
 
@@ -5734,6 +5730,10 @@ msgstr ""
 msgid "Crew"
 msgstr ""
 
+#: ui/robot_card.gd:93
+msgid "Tier"
+msgstr ""
+
 #: ui/robot_card.gd:139
 msgid "Fleet upgrades"
 msgstr ""
@@ -5760,6 +5760,10 @@ msgstr ""
 
 #: ui/robot_card.gd:236
 msgid "Unlock with research: %s"
+msgstr ""
+
+#: ui/robot_card.gd:246
+msgid "%d built  ·  full: more spots with hub levels"
 msgstr ""
 
 #: ui/robot_card.gd:258

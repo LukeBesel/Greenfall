@@ -5,7 +5,7 @@ extends VBoxContainer
 ## plain progress bar, how big the fleet is, the mix (one row per robot type: its cost and - n +)
 ## and one Pause / Resume button. Nothing else (owner: simple UI, nothing busy).
 ## [machines2] Beside "Building a Scoopie" stands the robot it is making (the Bot Bay's one
-## RobotPortrait; the next one in the mix while it waits).
+## RobotPortrait; the next one in the mix while it waits; given up on a screen too short for it).
 
 var fab: BotFabricator
 var _now: Label
@@ -30,6 +30,7 @@ func _ready() -> void:
 	_portrait.set_px(Vector2(roundf(ph * 1.22), ph))
 	_portrait.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(_portrait)
+	_portrait.squeeze.connect(_squeeze)
 	var hv := VBoxContainer.new()
 	hv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hv.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -137,6 +138,13 @@ static func cost_row(cost: Dictionary) -> HBoxContainer:
 		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		hb.add_child(l)
 	return hb
+
+
+## A screen too short even for the least picture (interface scale 1.5 at 720p): the mix and Pause
+## matter more; the words take the whole width.
+func _squeeze() -> void:
+	if _portrait != null and is_instance_valid(_portrait):
+		_portrait.visible = false
 
 
 func refresh() -> void:
