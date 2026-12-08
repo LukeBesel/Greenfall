@@ -118,11 +118,11 @@ const ACC_FIT := {
 const SLOT_DEFAULTS := {"head": "head", "visor": "visor", "ears": "ears", "finger": "finger", "finger_tip": "finger_tip"}
 ## Per-part colours a variant may override (defaults are Aurora's, sampled from the concept).
 const COLOR_DEFAULTS := {"dark": Color(0.114, 0.125, 0.141), "fin": Color(0.12, 0.3, 0.35), "claw": Color(0.6, 0.58, 0.555), "cable": Color(0.06, 0.062, 0.068)}
-const ARM_REST := Vector3(-0.2, -0.75, 0.55)
+const ARM_REST := Vector3(-0.15, -0.6, 0.3)  # [a1] hanging at his sides, a little out (the sheet's front view)
 ## [hero v2] The concept's arms and claws are chunkier than the modelled ones: scale the whole arm
 ## from the shoulder socket, and the claws again on top (fingers spread a little wider).
-const ARM_SCALE := 0.85
-const CLAW_SCALE := 1.15
+const ARM_SCALE := 0.9
+const CLAW_SCALE := 1.2
 const BLINK_CLOSE := 0.07
 const BLINK_HOLD := 0.04
 const BLINK_OPEN := 0.11
@@ -338,7 +338,9 @@ func _build() -> void:
 	var cover: float = float(v.get("coverage", 0.9))
 	var lamp_c: Color = v.get("lamp", accent_c)
 	_mats = {
-		"paint": _paint((v["paint"] as Color), 3.0, cover, float(v.get("metal", 0.0)), 0.3 - float(v.get("metal", 0.0)) * 0.15, 0.75),
+		# [a1] Satin, not glazed: a thin worn lacquer (0.3) over paint with a soft highlight (the
+		# concept's shell has broad dull highlights; the old 0.75 coat read as porcelain).
+		"paint": _paint((v["paint"] as Color), 3.0, cover, float(v.get("metal", 0.0)), 0.42 - float(v.get("metal", 0.0)) * 0.15, 0.3),
 		"trim": _paint((v["trim"] as Color).darkened(0.45), 7.0, cover, 0.35, 0.4),
 		"accent": _paint(accent_c, 11.0, cover - 0.04),
 		# [hero v2] Dark joint metal (sampled #1D2024): metallic with sharp highlights.
@@ -352,7 +354,7 @@ func _build() -> void:
 		# [hero] Rebuild: side-module ring lenses and the hatch frame (thinner, dimmer than the eyes),
 		# the raised chest plate, the fin and the claws.
 		"glow_soft": _lamp(glow, GLOW_SOFT_E),
-		"plate": _paint((v["paint"] as Color).lightened(0.05), 17.0, cover, 0.2, 0.3, 0.5),
+		"plate": _paint((v["paint"] as Color).lightened(0.05), 17.0, cover, 0.2, 0.38, 0.25),
 		"fin": _paint(_col(v, "fin"), 19.0, 0.97, 0.9, 0.28),  # concept: dark teal-grey stalk
 		"claw": _paint(_col(v, "claw"), 23.0, 0.85, 0.3, 0.34),  # [hero v2] light worn-grey finger armour (concept)
 		"paddle": _paint(v.get("paddle", accent_c), 29.0, 0.97, 0.1, 0.3, 0.6),
@@ -366,7 +368,7 @@ func _build() -> void:
 		"wing": _wing_mat(glow),
 		"screen": screen,
 		"thruster": _ring_mat,
-		"thruster_core": _lamp(glow.lightened(0.2), 1.9),  # the lit lower disc is the brightest thing on him (concept)
+		"thruster_core": _lamp(glow.lightened(0.1), 1.35),  # the lit lower disc is the brightest thing on him (concept)
 	}
 	# [hero] The chest plate stays readable: lighter edge wear than the shell.
 	(_mats["plate"] as ShaderMaterial).set_shader_parameter("edge_wear", 0.25)
@@ -422,7 +424,7 @@ func _build() -> void:
 	# His own soft key light (only lights his meshes) so he reads against the busy world.
 	var key := OmniLight3D.new()
 	key.light_color = Color(1.0, 0.93, 0.84)
-	key.light_energy = 0.8
+	key.light_energy = 0.3  # [a1] was 0.8: it flattened him to white in every light and lit him at night
 	key.omni_range = 2.2
 	key.omni_attenuation = 1.2
 	key.light_cull_mask = HERO_LAYER
@@ -431,7 +433,7 @@ func _build() -> void:
 	key.position = Vector3(0.4, 1.5, 0.9)  # above/behind: the side the game camera usually sees
 	_float.add_child(key)
 	var fill := key.duplicate() as OmniLight3D
-	fill.light_energy = 0.45
+	fill.light_energy = 0.15
 	fill.position = Vector3(-0.5, 1.1, -1.0)  # soft front fill for the face and chest
 	_float.add_child(fill)
 	var icon: String = str(v.get("icon", "recycle"))
@@ -638,6 +640,11 @@ func _update_accessories(delta: float) -> void:
 		_sprout.rotation = Vector3(sin(_t * 1.3) * 0.05 - _lean.x * 0.6, 0.0, sin(_t * 1.7 + 0.5) * 0.07 - _lean.y * 0.6)
 	# Props show after a few idle seconds and stay a while (then a short break: "occasionally").
 	var want: bool = _idle_t > 2.5 and fmod(_idle_t - 2.5, 26.0) < 18.0
+	# [a1] The holo screen is a Locker choice ("held: holo"): it must SHOW. It is up whenever the
+	# claw is free (it used to wait 2.5 s and then go away for 8 s of every 26, so in the Locker and
+	# in most of play the choice changed nothing); it folds away while he scoops, holds the map or sleeps.
+	if _holo:
+		want = _idle_t > 0.25
 	_prop_amt = move_toward(_prop_amt, 1.0 if want else 0.0, delta * (2.5 if want else 6.0))
 	if _holo:
 		_holo.visible = _prop_amt > 0.01

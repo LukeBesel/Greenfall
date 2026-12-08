@@ -480,15 +480,16 @@ def rrect_loop(hx, hz, rad, y, n=24):
 
 
 # ---------------------------------------------------------------- HEAD details
+# [a1] Seams are 13 mm wide and 15 mm deep (they were hairlines that vanished at play distance).
 # [art2] Panel seams (real grooves) as on the turnaround: a ring behind the ear modules, a framed
 # back panel with a seam across its middle, a crown panel.
-groove(head, (1.0, 0.8, 0.008), (0, HC, 0.175), depth=0.011)
+groove(head, (1.0, 0.8, 0.013), (0, HC, 0.175), depth=0.016)
 for s in (-1, 1):
-	groove(head, (0.008, 0.14, 0.3), (s * 0.13, HC + HB, 0.02), depth=0.009)
-	groove(head, (0.008, 0.1, 0.3), (s * 0.2, HC - 0.055, 0.33), depth=0.009)     # belt panel joints
-groove(head, (0.3, 0.14, 0.008), (0, HC + HB, -0.13), depth=0.009)
-groove(head, (1.0, 0.008, 0.3), (0, HC - 0.005, 0.36), depth=0.009)              # belt panel top (under the vent)
-groove(head, (1.0, 0.008, 0.36), (0, HC - 0.1, 0.36), depth=0.009)
+	groove(head, (0.013, 0.14, 0.3), (s * 0.13, HC + HB, 0.02), depth=0.015)
+	groove(head, (0.013, 0.1, 0.3), (s * 0.2, HC - 0.055, 0.33), depth=0.015)     # belt panel joints
+groove(head, (0.3, 0.14, 0.013), (0, HC + HB, -0.13), depth=0.015)
+groove(head, (1.0, 0.013, 0.3), (0, HC - 0.005, 0.36), depth=0.015)              # belt panel top (under the vent)
+groove(head, (1.0, 0.013, 0.36), (0, HC - 0.1, 0.36), depth=0.015)
 # Visor recess: the thick shell wraps the glass (dark trim walls).
 cut = conform("visor_cut", "trim", lambda s_: 0.034, grow=0.018, back=-0.15)
 boolean(head, cut)
@@ -624,31 +625,35 @@ head = join("head", head_parts)
 # flat amber paddle with a lighter lit edge (the turnaround's is short: about a fifth of the head).
 p, n = shell_hit((0, 3.0, 0.1), (0, -1, 0))
 FIN_BASE = Vector((0, (p.y if p is not None else HC + HB) - 0.004, 0.1))
-STALK_END = FIN_BASE + Vector((0, 0.115, 0.06))
+STALK_END = FIN_BASE + Vector((0, 0.135, 0.105))
 STALK_L = (STALK_END - FIN_BASE).length
 fin_parts = [
 	rbox("fin_mount", (0.075, 0.03, 0.1), FIN_BASE + Vector((0, 0.008, 0.0)), 0.012, "trim", segs=2, sub=1),
 	cyl("fin_hinge", 0.014, 0.085, FIN_BASE + Vector((0, 0.026, -0.005)), "steel", axis='X', verts=16, bevel=0.003),
 ]
-stalk = rbox("fin_stalk", (0.04, 0.022, STALK_L + 0.03), (0, 0, 0), 0.007, "fin", segs=2, sub=1)
+stalk = rbox("fin_stalk", (0.05, 0.026, STALK_L + 0.03), (0, 0, 0), 0.008, "fin", segs=2, sub=1)
+for v in stalk.data.vertices:  # [a1] a blade: wide and deep at the hinge, slim under the paddle (concept)
+	k = 1.0 - 0.34 * (v.co.z / (STALK_L + 0.03) + 0.5)
+	v.co.x *= k * 1.25
+	v.co.y *= k * 1.6
 ang = math.degrees(math.atan2(STALK_END.y - FIN_BASE.y, STALK_END.z - FIN_BASE.z))
 xform(stalk, (FIN_BASE + STALK_END) * 0.5 + Vector((0, 0.012, 0)), (-ang, 0, 0))
 fin_parts.append(stalk)
 fin_parts.append(rbox("fin_stalk_inset", (0.014, 0.024, STALK_L * 0.7), (0, 0, 0), 0.003, "dark", sub=0, segs=1))
 xform(fin_parts[-1], (FIN_BASE + STALK_END) * 0.5 + Vector((0, 0.012, 0)), (-ang, 0, 0))
 # Paddle: a rounded pad on top of the stalk, reaching forward, tilted up a little at the front.
-PAD_W, PAD_L = 0.055, 0.095
-PAD_C = STALK_END + Vector((0, 0.02, -0.035))
+PAD_W, PAD_L = 0.058, 0.125
+PAD_C = STALK_END + Vector((0, 0.022, -0.07))
 pad_pts = []
 for k in range(40):
 	t = 2 * math.pi * k / 40
 	w = PAD_W * (1.0 - 0.25 * max(math.sin(t), 0.0))
 	pad_pts.append((math.cos(t) * w, math.sin(t) * PAD_L))
 paddle = prism("fin_paddle", pad_pts, 0.02, (0, 0, 0), "paddle", bevel=0.005, segs=2, sub=1, rot=(90, 0, 0))
-xform(paddle, PAD_C, (8, 0, 0))
+xform(paddle, PAD_C, (13, 0, 0))
 fin_parts.append(paddle)
 rim = loop_tube("fin_edge", [(x, 0.0105, z) for (x, z) in pad_pts], 0.003, "paddle_edge", sides=6)
-xform(rim, PAD_C, (8, 0, 0))
+xform(rim, PAD_C, (13, 0, 0))
 fin_parts.append(rim)
 fin_parts.append(screw(FIN_BASE + Vector((0.039, 0.008, 0.02)), (1, 0, 0), r=0.006))
 fin_parts.append(screw(FIN_BASE + Vector((-0.039, 0.008, 0.02)), (-1, 0, 0), r=0.006))
@@ -688,12 +693,15 @@ def taper(obj):
 
 upper = taper(rbox("torso", (TW, TH, TD), (0, TY, 0), 0.085, "paint", segs=4, sub=2))
 # Plate gaps: dark seams between the shoulder plates, the hip plates and the back panel.
-groove(upper, (0.8, 0.016, 0.8), (0, 0.352, 0), depth=0.011)           # waist gap
+groove(upper, (0.8, 0.02, 0.8), (0, 0.352, 0), depth=0.016)            # waist gap
+# [a1] Dark lower hull: below the waist the cream plates end and the dark pressure hull shows (the
+# concept's torso is cream armour over a dark body, not a cream box).
+groove(upper, (0.8, 0.075, 0.8), (0, T_BOT + 0.03, 0), depth=0.012)
 for s in (-1, 1):
-	groove(upper, (0.012, 0.4, 0.6), (s * 0.128, TY, -0.12), depth=0.01)   # either side of the chest plate
-	groove(upper, (0.008, 0.4, 0.3), (s * 0.135, TY, 0.2), depth=0.008)    # back panel sides
-groove(upper, (0.8, 0.4, 0.008), (0, TY, 0.05), depth=0.008)
-groove(upper, (0.27, 0.008, 0.3), (0, 0.535, 0.2), depth=0.008)        # back panel top
+	groove(upper, (0.014, 0.4, 0.6), (s * 0.128, TY, -0.12), depth=0.014)  # either side of the chest plate
+	groove(upper, (0.013, 0.4, 0.3), (s * 0.135, TY, 0.2), depth=0.014)    # back panel sides
+groove(upper, (0.8, 0.4, 0.013), (0, TY, 0.05), depth=0.014)
+groove(upper, (0.27, 0.013, 0.3), (0, 0.535, 0.2), depth=0.014)        # back panel top
 # Top-front bay: a dark recess of machinery just under the head, lit along its lip.
 cut = taper(rbox("bay_cut", (0.25, 0.05, 0.1), (0, T_TOP - 0.005, -TD * 0.5 + 0.02), 0.018, "trim", sub=1))
 boolean(upper, cut)
@@ -768,8 +776,8 @@ for s in (-1, 1):
 	for k in range(2):
 		body_parts.append(rbox("flank_slat", (0.012, 0.008, 0.09), (s * (fx + 0.005), 0.3 + k * 0.02, 0.03), 0.003, "dark", sub=0, segs=1))
 	sx_ = side_x(0.5)
-	body_parts.append(cyl("shoulder_socket", 0.066, 0.05, (s * (sx_ - 0.012), 0.5, 0.0), "dark", axis='X', bevel=0.012))
-	body_parts.append(torus("socket_ring", 0.069, 0.0055, (s * (sx_ + 0.01), 0.5, 0.0), "steel", axis='X', major=40, minor=6))
+	body_parts.append(cyl("shoulder_socket", 0.08, 0.05, (s * (sx_ - 0.012), 0.5, 0.0), "dark", axis='X', bevel=0.012))
+	body_parts.append(torus("socket_ring", 0.083, 0.006, (s * (sx_ + 0.01), 0.5, 0.0), "steel", axis='X', major=40, minor=6))
 	for z in (-0.1, 0.1):
 		xx = side_x(0.325, z)
 		body_parts.append(screw((s * xx, 0.325, z), (s, 0, 0), r=0.0065))
@@ -814,7 +822,11 @@ thruster = torus("thruster", POD_R - 0.014, 0.0075, (0, 0.2125, 0), "thruster", 
 thr_in = torus("thruster_in", 0.13, 0.0055, (0, 0.179, 0), "thruster", major=72, minor=8)
 thr_em = lathe("thruster_em", [(0.052, 0.1735), (0.07, 0.1735), (0.102, 0.17), (0.108, 0.166), (0.106, 0.162), (0.052, 0.162), (0.052, 0.1735)], "thruster_core", segs=56)
 core = lathe("thruster_core", [(0.104, 0.143), (0.094, 0.13), (0.06, 0.118), (0.0, 0.113)], "thruster_core", segs=48)
-thruster = join("thruster", [thruster, thr_in, thr_em, core])
+# [a1] The concept has ONE cyan line on the disc and the lit lower disc: the inner ring and the
+# emitter's lit collar made the unit read as a glowing spring.
+bpy.data.objects.remove(thr_in, do_unlink=True)
+bpy.data.objects.remove(thr_em, do_unlink=True)
+thruster = join("thruster", [thruster, core])
 
 ICON_P = Vector((0, PL_C.y + 0.01, PL_FRONT - 0.002))
 
@@ -868,35 +880,41 @@ hatch = join("hatch", [
 # a cream guard, chunky dark elbow drum with steel caps, a cream forearm with a dark band, a dark
 # wrist and palm; pistons and cable bundles across the joints; chunky segmented claws.
 S = Vector((side_x(0.5) + 0.03, 0.5, 0.0))
-E = S + Vector((0.065, -0.09, -0.04))
-W = E + Vector((0.0, -0.02, -0.118))
+E = S + Vector((0.075, -0.1, -0.04))
+W = E + Vector((0.0, -0.02, -0.142))
 shoulder = join("arm_shoulder", [
-	cyl("sh_drum", 0.06, 0.07, S + Vector((0.0, 0, 0)), "dark", axis='X', bevel=0.016, segs=3),
-	torus("sh_ring", 0.06, 0.005, S + Vector((0.035, 0, 0)), "steel", axis='X', major=40, minor=6),
-	rbox("sh_cap", (0.112, 0.118, 0.134), S + Vector((0.058, 0.02, 0.0)), 0.045, "paint", segs=4, sub=1),
-	screw(S + Vector((0.115, 0.02, 0.0)), (1, 0, 0), r=0.008),
-	tube("upper_core", [S + Vector((0.05, -0.03, -0.01)), E], 0.03, "dark", sides=16),
-	rbox("upper_guard", (0.092, 0.076, 0.092), (S + E) * 0.5 + Vector((0.028, -0.008, -0.012)), 0.022, "paint", segs=3, sub=1, rot=(-24, 0, 24)),
+	cyl("sh_drum", 0.068, 0.08, S + Vector((0.0, 0, 0)), "dark", axis='X', bevel=0.016, segs=3),
+	torus("sh_ring", 0.068, 0.006, S + Vector((0.035, 0, 0)), "steel", axis='X', major=40, minor=6),
+	rbox("sh_cap", (0.124, 0.132, 0.152), S + Vector((0.062, 0.022, 0.0)), 0.05, "paint", segs=4, sub=1),
+	screw(S + Vector((0.125, 0.022, 0.0)), (1, 0, 0), r=0.008),
+	rbox("sh_cap_lip", (0.03, 0.136, 0.156), S + Vector((0.012, 0.022, 0.0)), 0.012, "dark", segs=2, sub=1),
+	tube("upper_core", [S + Vector((0.05, -0.03, -0.01)), E], 0.04, "dark", sides=16),
+	rbox("upper_guard", (0.1, 0.082, 0.108), (S + E) * 0.5 + Vector((0.036, -0.008, -0.014)), 0.024, "paint", segs=3, sub=1, rot=(-24, 0, 24)),
 	tube("sh_piston", [S + Vector((0.02, -0.055, 0.04)), E + Vector((-0.022, 0.0, 0.032))], 0.0065, "steel", sides=8),
 	tube("sh_cable_a", [S + Vector((-0.03, -0.04, 0.03)), S + Vector((0.02, -0.08, 0.05)), E + Vector((-0.01, 0.02, 0.045))], 0.0055, "dark", sides=8),
 	tube("sh_cable_b", [S + Vector((-0.03, -0.05, 0.015)), S + Vector((0.025, -0.09, 0.035)), E + Vector((0.0, 0.015, 0.04))], 0.0045, "cable", sides=8),
 ])
 elbow = join("arm_elbow", [
-	cyl("el_drum", 0.044, 0.095, E, "dark", axis='X', bevel=0.013, segs=3),
-	cyl("el_cap", 0.026, 0.1, E, "steel", axis='X', bevel=0.004),
-	rbox("fore_armor", (0.12, 0.108, 0.114), E + Vector((0.004, -0.008, -0.068)), 0.038, "paint", segs=4, sub=1, rot=(8, 0, 0)),
-	rbox("fore_band", (0.123, 0.112, 0.018), E + Vector((0.004, -0.01, -0.102)), 0.008, "trim", sub=0, segs=2, rot=(8, 0, 0)),
-	screw(E + Vector((0.065, -0.008, -0.056)), (1, 0, 0), r=0.007),
-	screw(E + Vector((0.065, -0.008, -0.082)), (1, 0, 0), r=0.006),
-	tube("el_piston", [E + Vector((-0.034, -0.042, -0.02)), E + Vector((-0.034, -0.036, -0.11))], 0.0065, "steel", sides=8),
-	tube("el_cable", [E + Vector((-0.02, 0.035, 0.0)), E + Vector((-0.04, 0.02, -0.05)), E + Vector((-0.03, -0.008, -0.114))], 0.005, "cable", sides=8),
+	cyl("el_drum", 0.054, 0.112, E, "dark", axis='X', bevel=0.015, segs=3),
+	cyl("el_cap", 0.03, 0.118, E, "steel", axis='X', bevel=0.004),
+	# [a1] Forearm (concept: the heaviest part of the arm): a dark machined core, and over its outer
+	# side and top a thick cream armour shell that stops short of the wrist, so the core shows as a
+	# dark underside, a dark inner side and a collar. A real material break, not a painted band.
+	rbox("fore_core", (0.112, 0.112, 0.168), E + Vector((-0.006, -0.012, -0.084)), 0.03, "dark", segs=3, sub=1, rot=(8, 0, 0)),
+	rbox("fore_armor", (0.118, 0.142, 0.128), E + Vector((0.024, -0.004, -0.074)), 0.04, "paint", segs=4, sub=1, rot=(8, 0, 0)),
+	rbox("fore_ridge", (0.03, 0.15, 0.1), E + Vector((0.078, -0.004, -0.074)), 0.012, "paint", segs=2, sub=1, rot=(8, 0, 0)),
+	rbox("fore_band", (0.12, 0.118, 0.02), E + Vector((-0.004, -0.014, -0.15)), 0.008, "trim", sub=0, segs=2, rot=(8, 0, 0)),
+	screw(E + Vector((0.094, -0.004, -0.045)), (1, 0, 0), r=0.007),
+	screw(E + Vector((0.094, -0.004, -0.103)), (1, 0, 0), r=0.007),
+	tube("el_piston", [E + Vector((-0.062, -0.03, -0.02)), E + Vector((-0.062, -0.03, -0.13))], 0.008, "steel", sides=8),
+	tube("el_cable", [E + Vector((-0.02, 0.04, 0.0)), E + Vector((-0.066, 0.02, -0.06)), E + Vector((-0.05, -0.008, -0.138))], 0.0065, "cable", sides=8),
 ])
 wrist = join("arm_wrist", [
-	cyl("wr_ring", 0.042, 0.02, W + Vector((0, 0, 0.02)), "dark", axis='Z', bevel=0.006),
-	torus("wr_steel", 0.044, 0.004, W + Vector((0, 0, 0.008)), "steel", axis='Z', major=32, minor=6),
-	cyl("wr_cuff", 0.054, 0.034, W + Vector((0, 0, -0.006)), "paint", axis='Z', bevel=0.01),  # [hero v2] cream cuff (concept)
-	rbox("palm", (0.088, 0.084, 0.052), W + Vector((0, 0, -0.038)), 0.018, "dark", segs=3, sub=1),
-	torus("palm_ring", 0.047, 0.004, W + Vector((0, 0, -0.024)), "steel", axis='Z', major=32, minor=6),
+	cyl("wr_ring", 0.048, 0.024, W + Vector((0, 0, 0.022)), "dark", axis='Z', bevel=0.006),
+	torus("wr_steel", 0.05, 0.0045, W + Vector((0, 0, 0.008)), "steel", axis='Z', major=32, minor=6),
+	cyl("wr_cuff", 0.06, 0.036, W + Vector((0, 0, -0.006)), "paint", axis='Z', bevel=0.011),  # [hero v2] cream cuff (concept)
+	rbox("palm", (0.098, 0.094, 0.056), W + Vector((0, 0, -0.04)), 0.02, "dark", segs=3, sub=1),
+	torus("palm_ring", 0.052, 0.0045, W + Vector((0, 0, -0.025)), "steel", axis='Z', major=32, minor=6),
 ])
 # [hero v2] Hands (concept): chunky three-finger grippers. Each finger has a dark core with a light
 # worn-grey armour plate on its outer face, a steel knuckle, then a second armoured segment ending in
