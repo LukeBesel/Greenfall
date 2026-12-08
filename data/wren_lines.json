@@ -89,7 +89,7 @@
     ["'We will be back.' They meant it. I still have the passenger list."]
   ],
   "egg_snail": [
-    ["Small. Slow. Alive."],
+    ["A snail. Alive."],
     ["A snail. A living snail, {name}. The first animal I have seen down there in a very long time."],
     ["Gus does not know about the Cradle, or any of it. He is doing well."]
   ],
@@ -185,7 +185,7 @@
   ],
   "biome_arrival": [
     ["New ground. I do not know this place."],
-    ["This is the wild. No streets, no buildings. Only the land, and what was left on it.", "Open country. No streets, no walls. The same work."],
+    ["This is the wild. No streets, no buildings. Only the land, and what was left on it.", "Open country. The trash got out here too."],
     ["Every part of Verdance has its own colours under the trash. I would like to see these."]
   ],
   "outpost_repaired": [
@@ -290,7 +290,7 @@
   "garden_place": [["That looks good there."], ["A place to sit. The Settlers would like that."], ["A lamp by the path. It looks like a place people would come back to."]],
   "home_arrive": [["...two suns..."], ["New planet, same two suns. The miners have been here too. You can smell the rust."], ["Another world left for dead. The miners did not even switch the lights off."]],
   "home_half": [["...an old message..."], ["I picked up an old message on the band. It is yours if you want it."], ["Half of it clean. The greener it gets, the more the old voices come through. Here is another."]],
-  "home_restored": [["...green... all of it..."], ["The whole planet is green again. I watched it happen from orbit."], ["Another world green. I wrote it in the log, and then I read it twice."]],
+  "home_restored": [["...all of it green..."], ["The whole planet is green again. I watched it happen from orbit."], ["Another world green. I wrote it in the log, and then I read it twice."]],
   "home_system_done": [["...all five..."], ["Five worlds, all of them green. Lumi, I think we can go home."], ["Every world around both suns, green. Back to Verdance, Lumi. It is time to build the big one."]],
   "home_rocket": [["...very big..."], ["That is the biggest rocket I have ever seen. I have seen a great many rockets."], ["The Homeward rocket. Built from all five worlds. When you are ready, Lumi, we fly."]],
   "home_last_seed": [["...last one..."], ["Last seed. Yellow fence and everything. Class 4B would approve."], ["There. The last seed, in the ground where the Cradle left from. Now we leave, and come back properly."]],
@@ -352,7 +352,7 @@
     ["That cooling tower ran the chemical works. The fungi moved in after the miners moved out. They have been cleaning up longer than we have."]
   ],
   "world_fungal_world_restored": [
-    ["Clear air over the marsh. Reeds, frogs, real flowers. The runoff is just rain now."]
+    ["Clear air over the marsh, and frogs in the reeds. The runoff is just rain now."]
   ],
   "world_rust_world_arrival": [
     ["A rust world. This is where the miners broke up their old ships. Pole to pole, and nothing switched off properly.", "The air tastes like old pennies. I do not have a tongue. I can still tell."]
