@@ -78,6 +78,7 @@ static func run_dev(so: SliceOrbit) -> void:
 	await _shot("first_view")
 	await _strip()
 	await _camera()
+	await _command()
 	await WalkOpening._checklist()
 	await _scan("the restart checklist")
 	await _shot("after_checklist")
@@ -262,6 +263,31 @@ static func _camera() -> void:
 		await WalkOpening._tap("zoom_out")
 	await WalkOpening._secs(0.5)
 	_check(d1 < d0 - 0.2 and float(cam.get("distance")) > d1 + 0.2, "camera: the bumpers zoom in and out (%.1f -> %.1f -> %.1f m)" % [d0, d1, float(cam.get("distance"))])
+
+
+## D-pad down is the Command view (robots' zones). A child presses it by accident long before he
+## has a robot: whatever it shows, it must name pad buttons and B (or the same button) must give
+## the play view back.
+static func _command() -> void:
+	var cam: Node = WalkOpening._p.get("sphere_cam")
+	if cam == null or not ("view" in cam):
+		return
+	await WalkOpening._tap("open_command")
+	await WalkOpening._secs(0.8)
+	var opened: bool = str(cam.get("view")) == "command"
+	print("%s note: D-pad down with no robot built: the view is '%s'" % [TAG, str(cam.get("view"))])
+	if not opened:
+		return
+	await _scan("the Command view")
+	await _shot("command_no_robot")
+	await WalkOpening._tap_ui("ui_cancel")
+	await WalkOpening._secs(0.8)
+	var by_b: bool = str(cam.get("view")) != "command"
+	if not by_b:
+		await WalkOpening._tap("open_command")
+		await WalkOpening._secs(0.8)
+	_check(str(cam.get("view")) != "command" and WalkOpening._input_on(), "command view: %s gives the play view back and Lumi takes the stick" % ("B" if by_b else Settings.glyph("open_command")))
+	_check(by_b, "command view: B leaves it (a child's first try)")
 
 
 # --- Pause, Settings -------------------------------------------------------------------------------
