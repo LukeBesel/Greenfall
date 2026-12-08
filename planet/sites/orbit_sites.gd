@@ -76,6 +76,8 @@ func _setup() -> void:
 		WalkTravel.run_dev(so)
 	if DevHooks.has("walk-journey"):  # [journey] dev: the walk to the second base and its rocket, real input (tools/walk_journey.gd)
 		WalkJourney.run_dev(so)
+	if DevHooks.has("base-shots"):  # [art-bases] dev: the start yard at each build stage (tools/base_shots.gd)
+		BaseShots.run_dev(so)
 	if DevHooks.has("shuttle-shots"):  # [art5] dev: frames of the shuttle and its hops (tools/shuttle_shots.gd)
 		ShuttleShots.run_dev(so)
 	if DevHooks.has("walk-goals"):  # [v9d] dev: every goal can complete, one of each kind played with real input (tools/walk_goals.gd)

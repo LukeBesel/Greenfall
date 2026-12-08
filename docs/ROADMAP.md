@@ -35,6 +35,18 @@ What looked cheap and where each point stands: `docs/art/TOWN_LOOK.md`; boards `
 in drifts, mipmaps on the town kit and junk textures (the facade sparkle), ivy cards on, murals / bunting / awnings faded to the
 art direction's palette. Next: junk heaps and clusters, kit plastics, forecourts, mural design, ivy shape, skyline, far shore.
 
+### Track A3 art-bases (branch `art/bases`), stage 1, 8 Dec
+Done: the yard machines wear the art direction's Settler livery (shell white, graphite, one service orange; old-town teal on
+the workbench, lean-to and lamps only; no cyan or green lamps; small picture signs), lamps and machine lights give warm pools at
+night and follow the sun (`YardArt.night_light`), the Bot Bay is lit inside with a parts rack and an orange shutter band, the
+build reveal is fixed on the globe (it drew a white bar across the screen), bases round 2 is merged (far bases stand on the
+quay deck; its lamp shafts and planters dropped), the pad model has LODs, the rocket's default paint is the same livery.
+Look tools: `tools/base_shots.sh OUT` (the start yard at each build stage, day/dusk/night, one run), `tools/yard_lineup.tscn`
+shots `botbay,botbay_in,lockerq`. Boards: `docs/art/bases/stage1_yard.jpg`, `stage1_far.jpg`.
+Open: the cyan slab by the pad is the objective hex (`story/objective_hex.gd`, not a base asset); rocket Mk II-VII and Locker
+paints unrendered; the rocket's gear, dirt and lift-fan disc; the signal tower's tip lamp is cyan (`story/signal_tower.gd`);
+far pads have no landing ring; the Locker is still a plain cabinet. Nothing seen on a real GPU.
+
 ## Hand-off, 26 Nov 2026 (the owner's usage ran out; all helpers stopped)
 
 Main line `claude/kind-wright-rhxixd` (PR #1) at a15039c, CI green, published as the rolling `latest` release on 26 Nov

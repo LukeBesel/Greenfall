@@ -1,10 +1,18 @@
 class_name RocketPlume
 extends Node3D
-## Energy exhaust hanging below a nozzle (this node's origin, pointing down -Y): an outer turbulent
+## Exhaust hanging below a nozzle (this node's origin, pointing down -Y): an outer turbulent
 ## shell and a hot core with shock diamonds (art/shaders/rocket_plume.gdshader), a bright nozzle
 ## flare sprite and a light that washes the ground. `power` 0..1 (set by the launch sequence).
+## The flame is a burning one, not a glow: white where it leaves the bell, straw through the core,
+## ember where it cools into the air. One set of colours for every engine in the game.
 
 const PLUME_SHADER := preload("res://art/shaders/rocket_plume.gdshader")
+const CORE_MID := Color(1.0, 0.93, 0.78)    # straw: the hot core past the white
+const CORE_EDGE := Color(1.0, 0.74, 0.44)
+const SHELL_MID := Color(1.0, 0.66, 0.34)   # the turbulent shell round it
+const SHELL_EDGE := Color(0.78, 0.3, 0.12)  # ember, where the flame gives out
+const FLARE := Color(1.0, 0.9, 0.74)
+const WASH := Color(1.0, 0.8, 0.58)         # the light it throws on the deck and hull
 
 var power: float = 0.0
 var scale_len: float = 1.0
@@ -28,8 +36,8 @@ func _ready() -> void:
 	_outer_mat.set_shader_parameter("opacity", 1.0)
 	_core_mat = _mat(1.0, 7.0, randf() * 10.0)
 	_core_mat.set_shader_parameter("opacity", 2.0)
-	_core_mat.set_shader_parameter("mid_color", Color(0.75, 0.97, 1.0))
-	_core_mat.set_shader_parameter("edge_color", Color(0.3, 0.85, 1.0))
+	_core_mat.set_shader_parameter("mid_color", CORE_MID)
+	_core_mat.set_shader_parameter("edge_color", CORE_EDGE)
 	_outer = _cone(radius * 1.05, radius * 2.9, len_o, _outer_mat)
 	_core = _cone(radius * 0.7, radius * 0.35, len_c, _core_mat)
 	_flare_mat = StandardMaterial3D.new()
@@ -39,7 +47,7 @@ func _ready() -> void:
 	_flare_mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 	_flare_mat.no_depth_test = false
 	_flare_mat.albedo_texture = _radial()
-	_flare_mat.albedo_color = Color(0.6, 0.95, 1.0, 1.0)
+	_flare_mat.albedo_color = FLARE
 	_flare = MeshInstance3D.new()
 	var q := QuadMesh.new()
 	q.size = Vector2(radius * 6.0, radius * 6.0)
@@ -49,7 +57,7 @@ func _ready() -> void:
 	_flare.position = Vector3(0, -0.4 * scale_len, 0)
 	add_child(_flare)
 	light = OmniLight3D.new()
-	light.light_color = Color(0.55, 0.9, 1.0)
+	light.light_color = WASH
 	light.omni_range = 16.0 * maxf(scale_len, 0.6)
 	light.omni_attenuation = 1.2
 	light.position = Vector3(0, -1.2, 0)
@@ -114,9 +122,9 @@ func _apply() -> void:
 		return
 	var flick: float = 1.0 + 0.08 * sin(_t * 53.0) + 0.06 * sin(_t * 31.0 + 1.3)
 	_outer_mat.set_shader_parameter("power", power * flick)
-	_outer_mat.set_shader_parameter("mid_color", Color(0.25, 0.75, 1.0))
-	_outer_mat.set_shader_parameter("edge_color", Color(0.3, 0.4, 1.0))
+	_outer_mat.set_shader_parameter("mid_color", SHELL_MID)
+	_outer_mat.set_shader_parameter("edge_color", SHELL_EDGE)
 	_core_mat.set_shader_parameter("power", minf(1.0, power * 1.1) * flick)
 	_flare.scale = Vector3.ONE * (0.6 + 0.6 * power) * flick
-	_flare_mat.albedo_color = Color(0.6, 0.95, 1.0, clampf(power, 0.0, 1.0))
+	_flare_mat.albedo_color = Color(FLARE.r, FLARE.g, FLARE.b, clampf(power, 0.0, 1.0))
 	light.light_energy = 9.0 * power * flick

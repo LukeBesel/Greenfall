@@ -21,7 +21,9 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-N = 2048
+GENERIC = os.environ.get("PAD_VARIANT", "start") == "generic"  # [art4b] far bases: no landing ring, number, bin bay or bench bay
+N = 1024 if GENERIC else 2048
+PRE = "quay_" if GENERIC else "pad_"
 PAD = {"size": 21.0, "kerb_in": 10.2, "tray_in": 9.9, "pitch": 3.3, "gap": 0.05,
 	"circle": (0.0, -6.5), "circle_r": 3.0, "ramp_half": 2.5}
 S = PAD["size"]
@@ -313,7 +315,7 @@ damp = sm(0.44, 0.6, wet) * (1.0 - ramp)
 cx0, cz0 = PAD["circle"]
 RC = np.hypot(X - cx0, Z - cz0)
 TH = np.arctan2(Z - cz0, X - cx0)
-dry = 1.0 - sm(1.2, 3.4, RC)  # the engine bakes the ring dry
+dry = (1.0 - sm(1.2, 3.4, RC)) * (0.0 if GENERIC else 1.0)  # the engine bakes the ring dry
 puddle *= 1.0 - dry
 damp *= 1.0 - dry * 0.8
 
@@ -356,6 +358,15 @@ c.rect(-e1, e0, e1, e1)
 c.rect(-e1, -e1, -e0, e1)
 c.rect(e0, -e1, e1, e1)
 c.rect(-PAD["ramp_half"], -e1 - 0.02, PAD["ramp_half"], -e0 + 0.02, 0)  # open at the way out
+if GENERIC:
+	c = Canvas()
+	c.rect(-e1, -e1, e1, -e0)
+	c.rect(-e1, e0, e1, e1)
+	c.rect(-e1, -e1, -e0, e1)
+	c.rect(e0, -e1, e1, e1)
+	c.rect(-PAD["ramp_half"], -e1 - 0.02, PAD["ramp_half"], -e0 + 0.02, 0)
+	white *= 0.0
+	yellow *= 0.0
 hazard = c.get() * deck
 stripe = (np.mod((X + Z) * 2.2, 1.0) < 0.5).astype(np.float32)
 
@@ -372,10 +383,10 @@ ang = np.interp((TH + math.pi) / (2 * math.pi) * 96.0, np.arange(97), np.r_[np.r
 ang2 = np.interp((TH + math.pi) / (2 * math.pi) * 31.0, np.arange(32), np.r_[np.random.default_rng(6).random(31), 0.0]).astype(np.float32)
 radial = 0.35 + 0.65 * (0.6 * ang + 0.4 * ang2)
 soot = sm(0.3, 1.3, RC) * (1.0 - sm(1.6, 4.3 * (0.6 + 0.5 * radial), RC)) * (0.45 + 0.55 * n_mid) * radial
-soot = np.clip(soot * 1.2, 0, 1) * deck
+soot = np.clip(soot * 1.2, 0, 1) * deck * (0.0 if GENERIC else 1.0)
 pod_soot = (1.0 - sm(0.8, 3.4, np.hypot(X - 0.0, Z - 9.8))) * (0.3 + 0.7 * n_mid) * 0.7
-soot = np.maximum(soot, pod_soot * (EDGE < PAD["kerb_in"]))
-bleach = (1.0 - sm(0.0, 1.0, RC)) * 0.6  # heat-bleached concrete right under the engine
+soot = np.maximum(soot, pod_soot * (EDGE < PAD["kerb_in"]) * (0.0 if GENERIC else 1.0))
+bleach = (1.0 - sm(0.0, 1.0, RC)) * (0.0 if GENERIC else 0.6)  # heat-bleached concrete right under the engine
 
 c = Canvas()
 for (ox, oz, r) in [(-6.3, 6.4, 0.38), (-6.0, 6.9, 0.2), (-6.2, 1.0, 0.33), (-5.9, -2.2, 0.26), (6.4, 6.6, 0.3), (1.1, -5.9, 0.24), (-0.8, -7.4, 0.2), (3.1, 1.2, 0.17)]:
@@ -422,7 +433,7 @@ alb = lay(alb, col(0.27, 0.265, 0.25) * (0.9 + 0.2 * n_fine[..., None]), patch *
 alb = lay(alb, alb * 0.8 + 0.2 * col(0.45, 0.44, 0.41), bleach * deck)
 alb = lay(alb, col(0.66, 0.65, 0.6) * (0.85 + 0.3 * n_fine[..., None]), white * 0.92)
 alb = lay(alb, col(0.74, 0.52, 0.09) * (0.85 + 0.3 * n_fine[..., None]), yellow * 0.92)
-haz_col = np.where(stripe[..., None] > 0.5, col(0.74, 0.52, 0.09), col(0.075, 0.075, 0.08))
+haz_col = np.where(stripe[..., None] > 0.5, col(0.74, 0.52, 0.09), col(0.11, 0.11, 0.115))
 alb = lay(alb, haz_col * (0.85 + 0.3 * n_fine[..., None]), hazard * 0.92)
 
 # steel road plates
@@ -452,30 +463,30 @@ ramp_col = lay(ramp_col, haz_col * (0.85 + 0.3 * n_fine[..., None]), ramp_edge *
 alb = lay(alb, ramp_col, ramp)
 
 # hardware tones
-alb = lay(alb, col(0.04, 0.04, 0.045), cup)
+alb = lay(alb, col(0.09, 0.085, 0.08), cup)
 alb = lay(alb, col(0.26, 0.17, 0.11), cup_bar)
 alb = lay(alb, col(0.2, 0.15, 0.11), cup_rim * 0.9)
-alb = lay(alb, col(0.02, 0.02, 0.022), slot)
+alb = lay(alb, col(0.075, 0.07, 0.068), slot)
 alb = lay(alb, col(0.05, 0.05, 0.05), plate_break * 0.9)
 alb = lay(alb, col(0.13, 0.135, 0.145), light_house)
 alb *= (1.0 - 0.45 * seam)[..., None]
-alb = lay(alb, col(0.05, 0.048, 0.045), np.clip(crack * 1.1, 0, 1))
+alb = lay(alb, col(0.085, 0.08, 0.072), np.clip(crack * 1.1, 0, 1))
 alb = lay(alb, col(0.06, 0.055, 0.05), stone_joint)
 
 # use and weather on top
 alb = lay(alb, col(0.36, 0.2, 0.1), rust_stain * 0.55)
-alb = lay(alb, col(0.04, 0.04, 0.045), np.clip(tyres * 0.6, 0, 1) * (1.0 - gap))
+alb = lay(alb, col(0.075, 0.075, 0.08), np.clip(tyres * 0.6, 0, 1) * (1.0 - gap))
 alb = lay(alb, col(0.06, 0.06, 0.062), np.clip(soot * 0.8, 0, 1))
 alb = lay(alb, alb * 0.4, oil * 0.85)
 alb = lay(alb, col(0.36, 0.35, 0.33), scratch * (1.0 - soot * 0.5) * 0.22)
 dirt_col = col(0.15, 0.125, 0.09) * (0.8 + 0.4 * n_fine[..., None])
 alb = lay(alb, dirt_col, np.clip(dirt, 0, 0.9))
 alb = lay(alb, col(0.1, 0.14, 0.055) * (0.7 + 0.6 * n_fine[..., None]), moss * 0.85)
-alb = lay(alb, col(0.03, 0.028, 0.025), gap * (1.0 - 0.4 * dirt))
+alb = lay(alb, col(0.105, 0.09, 0.07) * (0.8 + 0.4 * n_fine[..., None]), gap)  # [art4b] joints are packed dirt, not black holes (night crush)
 alb *= (0.94 + 0.12 * n_speck)[..., None]
 alb = lay(alb, alb * 0.62, damp * 0.8)  # wet concrete is darker
-alb = lay(alb, alb * 0.68 + col(0.016, 0.018, 0.022), puddle)
-alb = np.maximum(alb, 0.05)  # nothing on the quay is pure black: night frames crushed (tools/frame_stats.py)
+alb = lay(alb, alb * 0.6 + col(0.03, 0.04, 0.055), puddle)  # standing water keeps a little sky of its own
+alb = np.maximum(alb, 0.07)  # nothing on the quay is pure black: night frames crushed (tools/frame_stats.py)
 
 # ---------------------------------------------------------------- height -> normal, occlusion, roughness, metal
 h = np.zeros((N, N), np.float32)
@@ -511,7 +522,7 @@ ao -= blur(gap, 0.035) * 0.6
 ao -= seam * 0.2 + slot * 0.75 + blur(slot, 0.02) * 0.2 + crack * 0.5 + stone_joint * 0.5
 ao -= (1.0 - sm(0.0, 0.14, kd)) * (EDGE < PAD["kerb_in"]) * 0.4 * (1.0 - ramp)  # under the kerb's inner face
 ao -= np.clip(blur(plate, 0.03) - plate, 0, 1) * 0.8
-ao = np.clip(ao, 0.12, 1.0)
+ao = np.clip(ao, 0.5, 1.0)  # [art4b] was 0.12: occlusion on top of dark dirt crushed to black under the moon
 
 
 def lay1(base, v, mask):
@@ -546,9 +557,12 @@ def save(name, arr):
 	print(name, a.shape, "mean", a.reshape(-1, 3).mean(0).round(1))
 
 
-save("pad_albedo.png", alb)
-save("pad_normal.png", nrm)
-save("pad_orm.png", np.stack([ao, np.clip(rough, 0.04, 1.0), metal], -1))
+save(PRE + "albedo.png", alb)
+save(PRE + "normal.png", nrm)
+save(PRE + "orm.png", np.stack([ao, np.clip(rough, 0.04, 1.0), metal], -1))
+
+if GENERIC:
+	raise SystemExit(0)
 
 # ---------------------------------------------------------------- the micro tile (periodic: built by FFT)
 M = 512
