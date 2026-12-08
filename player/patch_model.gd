@@ -893,6 +893,7 @@ func _process(delta: float) -> void:
 	# [v2feel] Awake eyes stay fully lit on a low core (the intro's wake read as half-closed at 0.9);
 	# the core and ring still show the battery.
 	_face_mat.set_shader_parameter("energy", lerpf(maxf(4.0 * core_glow, EYE_MIN_ENERGY) + _flash * 2.0 + _eye_flash * 3.0, 1.2 * minf(core_glow, 1.0), sleep_e))
+	_apply_idle(delta)  # [idle] idle life on top of the pose above (player/lumi_idle.gd)
 
 
 func set_motion(speed: float, speed_ratio: float, local_accel: Vector2, delta: float) -> void:
@@ -1643,3 +1644,279 @@ func press(t: float) -> void:
 func open_hatch(t: float) -> void:
 	if _hatch:
 		_hatch.rotation.x = -clampf(t, 0.0, 1.0) * 1.3
+
+
+# --- [idle] Idle life ---------------------------------------------------------------------------
+# Pose offsets for standing still, asked for by player/lumi_idle.gd (Patch ticks it; so does the hero
+# studio). _apply_idle runs last in _process and adds to the pose everything above set this frame.
+# The layer only shows while he stands free: moving, a hop, the scoop, a load, the map, petting or
+# a frame without a request (a film, photo mode) fade it out within about 0.2 s, never a pop.
+## Every fidget the model knows; idle_kinds() leaves out the ones this build cannot do.
+const IDLE_KINDS: Array[String] = ["shake", "hopper", "claws", "fin", "shift"]
+enum Idl { GATE, RELAX, SINK, PITCH, YAW, BODY, LOOK_W, EYE_X, EYE_Y, AMT, DROWSY, LID, NOD, N }
+var _idl_to := PackedFloat32Array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+var _idl_now := PackedFloat32Array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+var _idl_age: float = 9.0     # seconds since LumiIdle last asked for a pose
+var _idl_gate: float = 0.0    # 0..1, the whole layer
+var _idl_kind: String = ""
+var _idl_phase: float = 0.0   # seconds into the fidget (runs on between requests)
+var _idl_kicked: bool = false
+var _idl_wake_t: float = -1.0
+var _idl_wake_k: float = 0.0
+var _idl_pool: float = 1.0
+var _idl_pool_c := Color.BLACK
+var _idl_hover: OmniLight3D   # the hover lamp (_build), found on first use
+var _idl_hover_e: float = 0.0
+
+
+## How much of the idle layer shows, 0..1 (LumiIdle eases it out while he is busy). The model has
+## its own gate on top (no request, moving, a hop, a load...): the smaller of the two counts.
+func idle_weight(w: float) -> void:
+	_idl_age = 0.0
+	_idl_to[Idl.GATE] = clampf(w, 0.0, 1.0)
+
+
+## Settled stance: relax 0..1 (arms nearer his sides, elbows straighter), sink: body height (m).
+func idle_settle(relax: float, sink: float) -> void:
+	_idl_age = 0.0
+	_idl_to[Idl.RELAX] = relax
+	_idl_to[Idl.SINK] = sink
+
+
+## Idle gaze: head = (pitch, yaw relative to the body, unused), body_yaw: how far the body has
+## turned after it, weight: how much of the head it takes from look_toward, eyes: the face's look.
+func idle_look(head: Vector3, body_yaw: float, weight: float, eyes: Vector2) -> void:
+	_idl_age = 0.0
+	_idl_to[Idl.PITCH] = head.x
+	_idl_to[Idl.YAW] = head.y
+	_idl_to[Idl.BODY] = body_yaw
+	_idl_to[Idl.LOOK_W] = weight
+	_idl_to[Idl.EYE_X] = eyes.x
+	_idl_to[Idl.EYE_Y] = eyes.y
+
+
+## One fidget (IDLE_KINDS) at `amount` 0..1 (its ease in / out), `phase` seconds into it. "" = none.
+func idle_pose(kind: String, amount: float, phase: float = 0.0) -> void:
+	_idl_age = 0.0
+	if kind == "":
+		_idl_to[Idl.AMT] = 0.0  # the last one fades out as it was
+		return
+	if kind != _idl_kind:
+		_idl_kind = kind
+		_idl_kicked = false
+	_idl_phase = phase
+	_idl_to[Idl.AMT] = amount
+
+
+## Drowsy 0..1 (head droop, ring and glow dimmed, arms hang), lid: eyes this far shut (slow blinks
+## included), nod: extra head pitch of a nod (rad, down is negative).
+func idle_drowse(amount: float, lid: float, nod: float) -> void:
+	_idl_age = 0.0
+	_idl_to[Idl.DROWSY] = amount
+	_idl_to[Idl.LID] = lid
+	_idl_to[Idl.NOD] = nod
+
+
+## Woken from a doze (k 0..1 by how deep): the body spring pops, the head comes up, the fin flicks
+## and the arms twitch out; it all settles in about half a second.
+func idle_wake(k: float) -> void:
+	var s: float = clampf(k, 0.0, 1.0)
+	_idl_wake_k = maxf(_idl_wake_k if _idl_wake_t >= 0.0 else 0.0, s)
+	_idl_wake_t = 0.0
+	_bob_v += 0.5 * s
+	_nod_v += 2.4 * s
+	_fin_v.x += 5.0 * s
+
+
+## The fidgets this build can play: the flick needs the fin, a held prop keeps that claw busy.
+func idle_kinds() -> Array[String]:
+	var out: Array[String] = []
+	for k: String in IDLE_KINDS:
+		if (k == "fin" and _fin_pivot == null) or (k == "claws" and _holo != null) or (k == "hopper" and _case != null):
+			continue
+		out.append(k)
+	return out
+
+
+## 0..1 for how much of the idle layer shows (tests, the studio).
+func idle_amount() -> float:
+	return minf(_idl_gate, _idl_now[Idl.GATE])
+
+
+func _apply_idle(delta: float) -> void:
+	_idl_age += delta
+	_idl_phase += delta
+	var free: bool = _idl_age < 0.25 and not air and _speed_ratio < 0.06 and _scoop_amt < 0.05 and _carry < 0.05 \
+		and _hold < 0.05 and _pet_t <= 0.0 and _beam_target == null
+	_idl_gate = move_toward(_idl_gate, 1.0 if free else 0.0, delta * (4.0 if free else 6.0))
+	var k: float = 1.0 - exp(-delta * 25.0)  # smooths the 60 Hz requests at any frame rate
+	for i: int in Idl.N:
+		_idl_now[i] = lerpf(_idl_now[i], _idl_to[i], k)
+	var w: float = 0.0
+	if _idl_wake_t >= 0.0:
+		_idl_wake_t += delta
+		w = _idl_wake_k * smoothstep(0.0, 0.08, _idl_wake_t) * (1.0 - smoothstep(0.12, 0.7, _idl_wake_t))
+		if _idl_wake_t > 0.7:
+			_idl_wake_t = -1.0
+	_idle_pool(delta)
+	var n: PackedFloat32Array = _idl_now
+	var g: float = minf(_idl_gate, n[Idl.GATE])
+	if g <= 0.0 and w <= 0.0:
+		return
+	g = g * g * (3.0 - 2.0 * g)
+	var elbow_r: Node3D = _arm_r.get_meta("elbow")
+	var elbow_l: Node3D = _arm_l.get_meta("elbow")
+	# Settled, and more so drowsy: the arms hang lower and nearer his sides, the body a little lower.
+	# (The forearms are modelled pointing forward: + pitch on shoulder or elbow lifts the claw.)
+	var relax: float = (n[Idl.RELAX] + n[Idl.DROWSY] * 0.8) * g
+	_arm_r.rotation.x -= 0.05 * relax
+	_arm_l.rotation.x -= 0.05 * relax
+	_arm_r.rotation.z -= 0.05 * relax
+	_arm_l.rotation.z += 0.05 * relax
+	elbow_r.rotation.x -= 0.12 * relax
+	elbow_l.rotation.x -= 0.12 * relax
+	_float.position.y += (n[Idl.SINK] - 0.014 * n[Idl.DROWSY]) * g
+	var pitch: float = (n[Idl.SINK] * 2.5 - 0.14 * n[Idl.DROWSY] + n[Idl.NOD]) * g
+	# The idle gaze takes the head over from look_toward; the body turns part of the way under it.
+	var lw: float = n[Idl.LOOK_W] * g
+	if lw > 0.0:
+		_head.rotation.y = lerp_angle(_head.rotation.y, n[Idl.YAW], lw)
+		pitch += n[Idl.PITCH] * lw
+		_float.rotation.y += n[Idl.BODY] * lw
+		_glance = 0.0  # it replaces the random glances (_weight) while it shows
+		_glance_t = maxf(_glance_t, 0.6)
+	_head.rotation.x += pitch
+	var eyes: Vector2 = _look.lerp(Vector2(n[Idl.EYE_X], n[Idl.EYE_Y]), lw)
+	var a: float = n[Idl.AMT] * g
+	if a > 0.0005 and _idl_kind != "":
+		eyes = _idle_fidget(_idl_kind, _idl_phase, a, eyes)
+	if w > 0.0:
+		_arm_r.rotation.z += 0.16 * w
+		_arm_l.rotation.z -= 0.16 * w
+		_arm_r.rotation.x += 0.12 * w
+		_arm_l.rotation.x += 0.12 * w
+		_idle_claws(true, 0.35 * w)
+		_idle_claws(false, 0.35 * w)
+	_face_mat.set_shader_parameter("look", eyes)
+	var d: float = n[Idl.DROWSY] * g
+	if d > 0.0:
+		_ring_mat.emission_energy_multiplier *= lerpf(1.0, 0.5, d)
+		for key: String in ["glow", "glow_soft"]:
+			if _mats.has(key):
+				(_mats[key] as StandardMaterial3D).emission_energy_multiplier *= lerpf(1.0, 0.8, d)
+		_face_mat.set_shader_parameter("energy", float(_face_mat.get_shader_parameter("energy")) * lerpf(1.0, 0.82, d))
+		if _fin_pivot:
+			_fin_pivot.rotation.x -= 0.12 * d
+		if d > 0.25:
+			_blink_timer = maxf(_blink_timer, 0.3)  # the slow blinks (LID) stand in for the crisp ones
+	var lid: float = n[Idl.LID] * g
+	if lid > 0.0:
+		_face_mat.set_shader_parameter("blink", maxf(float(_face_mat.get_shader_parameter("blink")), lid))
+
+
+## The ground pool and the hover lamp follow the ring down as he gets drowsy, and fade (not snap)
+## when he dozes off or wakes (_update_ground turns the pool off at once while sleeping).
+func _idle_pool(delta: float) -> void:
+	if _pool_mat == null:
+		return
+	if _idl_hover == null or not is_instance_valid(_idl_hover):
+		_idl_hover = null
+		for ch: Node in _float.get_children():
+			if ch is OmniLight3D and (ch as OmniLight3D).light_cull_mask != HERO_LAYER:  # not his key / fill
+				_idl_hover = ch
+				_idl_hover_e = _idl_hover.light_energy
+				break
+	if _idl_hover:
+		var lamp: float = lerpf(1.0, 0.45, _idl_now[Idl.DROWSY] * idle_amount())
+		_idl_hover.light_energy = _idl_hover_e * lamp * lerpf(0.4, 1.0, _idl_pool)
+	var c: Color = _pool_mat.albedo_color
+	if sleeping:
+		if idle_amount() <= 0.0 and _idl_pool >= 1.0:
+			return  # asleep in a film: as before
+		_idl_pool = move_toward(_idl_pool, 0.0, delta * 0.7)
+		c = _idl_pool_c
+	else:
+		_idl_pool = move_toward(_idl_pool, 1.0, delta * 2.0)
+		var dim: float = lerpf(1.0, 0.5, _idl_now[Idl.DROWSY] * idle_amount())
+		c = Color(c.r * dim, c.g * dim, c.b * dim, 1.0)
+		_idl_pool_c = c
+	_pool_mat.albedo_color = Color(c.r * _idl_pool, c.g * _idl_pool, c.b * _idl_pool, 1.0)
+
+
+## Opens (+) or closes (-) one claw's fingers on top of their pose this frame.
+func _idle_claws(right: bool, add: float) -> void:
+	var wrist: Node3D = _arm_r.get_meta("wrist")
+	for f: Node3D in _claws:
+		if (f.get_parent() == wrist) == right:
+			var dir: Vector2 = f.get_meta("dir")
+			f.rotation += Vector3(-dir.y, dir.x, 0) * add * 0.6
+
+
+## A smooth 0..1..0 hump between t0 and t1 (flat ends, so it never kicks).
+static func _idle_bump(t: float, t0: float, t1: float) -> float:
+	var s: float = clampf((t - t0) / maxf(t1 - t0, 0.001), 0.0, 1.0)
+	return 16.0 * s * s * (1.0 - s) * (1.0 - s)
+
+
+## One fidget at amount a (eased by LumiIdle), t seconds in. Returns the face's look.
+func _idle_fidget(kind: String, t: float, a: float, eyes: Vector2) -> Vector2:
+	var elbow_r: Node3D = _arm_r.get_meta("elbow")
+	match kind:
+		"shake":
+			# Dust-off: a short dip, then a quick twist-and-roll shimmy that dies away; the head and
+			# the fin follow a beat late, the arms flick out and the claws spread.
+			var u: float = maxf(t - 0.12, 0.0)
+			var dec: float = exp(-u * 2.6) * smoothstep(0.0, 0.08, u)
+			var ph: float = TAU * 5.5 * u
+			_float.position.y += (-0.01 * _idle_bump(t, 0.0, 0.3) + 0.006 * _idle_bump(t, 0.15, 0.7)) * a
+			_float.rotation.y += sin(ph) * 0.11 * dec * a
+			_float.rotation.z += sin(ph + 0.5) * 0.04 * dec * a
+			_head.rotation.y += sin(ph - 0.8) * 0.07 * dec * a
+			_head.rotation.z += sin(ph - 1.0) * 0.1 * dec * a
+			_arm_r.rotation.z += (0.14 + sin(ph - 1.2) * 0.06 * dec) * a
+			_arm_l.rotation.z -= (0.14 + sin(ph - 1.2) * 0.06 * dec) * a
+			_idle_claws(true, 0.35 * a)
+			_idle_claws(false, 0.35 * a)
+			if _fin_pivot:
+				_fin_pivot.rotation.z += sin(ph - 1.5) * 0.25 * dec * a
+		"hopper":
+			# A look down at the chest hopper: the head dips and tilts, the body curls over it a
+			# little, the left claw comes up to the plate and taps it once.
+			_head.rotation.x -= 0.42 * a
+			_head.rotation.z += 0.1 * smoothstep(0.7, 1.3, t) * a
+			_head.rotation.y += 0.08 * a
+			_float.rotation.x -= 0.05 * a
+			eyes += Vector2(0.0, -0.18) * a
+			var tap: float = _idle_bump(t, 1.2, 1.5)
+			_arm_l.rotation.x += (0.6 - 0.12 * tap) * a
+			_arm_l.rotation.z += 0.3 * a
+			_idle_claws(false, -0.1 * a)
+		"claws":
+			# The right claw comes up in front of him and flexes, open and shut twice, watched closely.
+			_arm_r.rotation.x += 0.65 * a
+			_arm_r.rotation.z -= 0.2 * a
+			elbow_r.rotation.x += 0.3 * a
+			_head.rotation.y -= 0.26 * a
+			_head.rotation.x -= 0.1 * a
+			_head.rotation.z -= 0.06 * a
+			eyes += Vector2(0.12, -0.06) * a
+			var flex: float = 0.5 - 0.5 * cos(TAU * (t - 0.45) / 0.6) if t > 0.45 and t < 1.65 else 0.0
+			_idle_claws(true, (0.8 * flex - 0.1) * a)
+			_idle_claws(false, 0.25 * flex * a)
+		"fin":
+			# A flick of the fin with a small toss of the head, like shaking off a drop.
+			if not _idl_kicked and t >= 0.12:
+				_idl_kicked = true
+				_fin_v += Vector2(-6.0, 2.5)
+			_head.rotation.x += 0.07 * _idle_bump(t, 0.0, 0.45) * a
+			_head.rotation.z -= 0.06 * _idle_bump(t, 0.05, 0.55) * a
+			_float.position.y += 0.006 * _idle_bump(t, 0.0, 0.5) * a
+		"shift":
+			# Settling his weight on the hover: up a little and over to one side, then back down.
+			var s: float = sin(TAU * t / 1.6)
+			_float.position.y += 0.01 * _idle_bump(t, 0.0, 1.6) * a
+			_float.rotation.z += 0.045 * s * a
+			_head.rotation.z -= 0.03 * sin(TAU * t / 1.6 - 0.6) * a
+			_arm_r.rotation.x += 0.05 * sin(TAU * t / 1.6 - 1.0) * a
+			_arm_l.rotation.x -= 0.05 * sin(TAU * t / 1.6 - 1.0) * a
+	return eyes
