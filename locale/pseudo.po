@@ -2219,8 +2219,8 @@ msgid "Empty your chest into the trash bin"
 msgstr "[Émþţý ýôûŕ çĥéšţ îñţô ţĥé ţŕàšĥ bîñ ~~~~~~~~~]"
 
 #: story/tutorial.gd:13 data/goals.json:goals[upgrade_1].text
-msgid "Buy an upgrade at the workbench"
-msgstr "[Bûý àñ ûþĝŕàðé àţ ţĥé ŵôŕķbéñçĥ ~~~~~~~~]"
+msgid "Buy a workbench upgrade"
+msgstr "[Bûý à ŵôŕķbéñçĥ ûþĝŕàðé ~~~~~]"
 
 #: story/tutorial.gd:19
 msgid "Lumi is back on the job"

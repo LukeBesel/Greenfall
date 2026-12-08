@@ -2216,8 +2216,8 @@ msgid "Empty your chest into the trash bin"
 msgstr "胸のゴミをゴミ箱に空ける"
 
 #: story/tutorial.gd:13 data/goals.json:goals[upgrade_1].text
-msgid "Buy an upgrade at the workbench"
-msgstr "作業台でアップグレードを買う"
+msgid "Buy a workbench upgrade"
+msgstr "作業台のアップグレードを買う"
 
 #: story/tutorial.gd:19
 msgid "Lumi is back on the job"
@@ -16428,6 +16428,9 @@ msgstr "あのガントリーは、お金が尽きたとき採掘船団をスク
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いている。帳簿は閉じたわ、{name}。私たちで収支を合わせた。"
+
+#~ msgid "Buy an upgrade at the workbench"
+#~ msgstr "作業台でアップグレードを買う"
 
 #~ msgid "THANK YOU, PATCH"
 #~ msgstr "ありがとう、PATCH"

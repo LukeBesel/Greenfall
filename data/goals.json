@@ -4,7 +4,7 @@
   "goals": [
     {"id": "scoop_15", "text": "Pick up 15 pieces of trash", "short": "Pick up trash", "type": "stat", "key": "junk_scooped", "target": 15, "reward": {"cubes": 5}},
     {"id": "dump_1", "text": "Empty your chest in the bin", "short": "Empty chest in bin", "type": "stat", "key": "junk_dumps", "target": 1, "reward": {"cubes": 5}},
-    {"id": "upgrade_1", "text": "Buy an upgrade at the workbench", "short": "Buy an upgrade", "type": "stat", "key": "upgrades_bought", "target": 1, "reward": {"cubes": 10}},
+    {"id": "upgrade_1", "text": "Buy a workbench upgrade", "short": "Buy an upgrade", "type": "stat", "key": "upgrades_bought", "target": 1, "reward": {"cubes": 10}},
     {"id": "baler_1", "text": "Install the Baler", "type": "upgrade", "key": "baler", "target": 1, "reward": {"cubes": 15}},
     {"id": "bale_1", "text": "Make your first bale", "type": "stat", "key": "cubes_made", "target": 1, "reward": {"cubes": 10}},
     {"id": "cash_1", "text": "Sell a bale at the scale", "short": "Sell a bale", "type": "stat", "key": "cubes_cashed", "target": 1, "reward": {"cubes": 20}},

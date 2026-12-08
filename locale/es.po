@@ -2222,8 +2222,8 @@ msgid "Empty your chest into the trash bin"
 msgstr "Vacía tu pecho en el cubo de basura"
 
 #: story/tutorial.gd:13 data/goals.json:goals[upgrade_1].text
-msgid "Buy an upgrade at the workbench"
-msgstr "Compra una mejora en el banco de trabajo"
+msgid "Buy a workbench upgrade"
+msgstr "Compra una mejora del banco de trabajo"
 
 #: story/tutorial.gd:19
 msgid "Lumi is back on the job"
@@ -16445,6 +16445,9 @@ msgstr "Ese pórtico desguazó la flota minera cuando se acabó el dinero. El ar
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Un mundo de óxido, verde. Las viejas grúas tienen flores a sus pies. Las cuentas están cerradas, {name}. Las hemos cuadrado."
+
+#~ msgid "Buy an upgrade at the workbench"
+#~ msgstr "Compra una mejora en el banco de trabajo"
 
 #~ msgid "THANK YOU, PATCH"
 #~ msgstr "GRACIAS, PATCH"

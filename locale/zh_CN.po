@@ -2216,8 +2216,8 @@ msgid "Empty your chest into the trash bin"
 msgstr "把胸舱里的垃圾倒进垃圾桶"
 
 #: story/tutorial.gd:13 data/goals.json:goals[upgrade_1].text
-msgid "Buy an upgrade at the workbench"
-msgstr "在工作台购买一项升级"
+msgid "Buy a workbench upgrade"
+msgstr "购买一项工作台升级"
 
 #: story/tutorial.gd:19
 msgid "Lumi is back on the job"
@@ -16428,6 +16428,9 @@ msgstr "资金耗尽时，那座龙门吊把采矿船队拆成了废铁。方舟
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了，{name}。我们把它平了。"
+
+#~ msgid "Buy an upgrade at the workbench"
+#~ msgstr "在工作台购买一项升级"
 
 #~ msgid "THANK YOU, PATCH"
 #~ msgstr "谢谢你，PATCH"
