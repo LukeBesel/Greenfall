@@ -12,6 +12,8 @@ extends PanelContainer
 ##   why       the reason, small: shown for WHY_S at the start of a step, then folded away; the
 ##             goals key (toggle_goals) unfolds it with the full title
 ## A finished objective ticks green for a beat, then the next one slides in.
+## [chapters] Above the title, small: the part of the journey ("Chapter 3 · The first crew",
+## story/chapters.gd). A new chapter's label fades in slowly after its first step shows.
 
 const W: float = 300.0
 const PIC: float = 56.0
@@ -19,11 +21,15 @@ const ACCENT := Color(0.55, 0.9, 1.0)
 const WHY := Color(0.78, 0.8, 0.79)
 const HINT := Color(1.0, 0.82, 0.45)  # [v3clear] a situation hint (amber)
 const WHY_S: float = 8.0
+const CHAPTER := Color(0.55, 0.9, 1.0, 0.72)  # [chapters] the accent, quieter
+const CHAPTER_FADE_S: float = 1.6
 const HINT_HOLD_S: float = 3.5
 const PIPS_MAX: int = 8
 
 var objectives: Objectives
 var _cap: Label
+var _chapter: Label  # [chapters]
+var _chapter_locale: String = ""
 var _pic: StepIcons.Picture
 var _count: Label
 var _title: Label
@@ -78,6 +84,11 @@ func _ready() -> void:
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(vb)
 	var tw: float = W - 24.0 - PIC - 10.0
+	_chapter = UITheme.label("", 12, CHAPTER)  # [chapters]
+	_chapter.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_chapter.custom_minimum_size = Vector2(tw, 0)
+	_chapter.visible = false
+	vb.add_child(_chapter)
 	_title = UITheme.label("", 20, UITheme.CREAM)
 	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_title.custom_minimum_size = Vector2(tw, 0)
@@ -160,11 +171,29 @@ func refresh(animate: bool) -> void:
 	_hint_t = 0.0
 	_title.add_theme_color_override("font_color", UITheme.CREAM)
 	_set_texts(def)
+	_set_chapter(animate)
 	_shown = maxf(0.0, float(objectives.progress()[0]))
 	visible = true
 	if animate:
 		modulate.a = 0.0
 	create_tween().set_ignore_time_scale(true).tween_property(self, "modulate:a", 1.0, 0.45)
+
+
+## [chapters] The chapter label. A new chapter (not the first show) fades in slowly, after the card.
+func _set_chapter(animate: bool) -> void:
+	_chapter_locale = TranslationServer.get_locale()
+	var t: String = objectives.chapter_label() if objectives else ""
+	var was: String = _chapter.text
+	_chapter.text = t
+	_chapter.visible = t != ""
+	if animate and t != "" and was != "" and t != was:
+		_chapter.modulate.a = 0.0
+		create_tween().set_ignore_time_scale(true).tween_property(_chapter, "modulate:a", 1.0, CHAPTER_FADE_S).set_delay(0.5)
+
+
+## [chapters] The label as shown ("" when none): tools and tests.
+func chapter_text() -> String:
+	return _chapter.text if _chapter.visible else ""
 
 
 ## The goals key unfolds the card (the why and the full title).
@@ -382,6 +411,8 @@ func _process(delta: float) -> void:
 	if def.is_empty():
 		return
 	_step_t += delta
+	if TranslationServer.get_locale() != _chapter_locale:  # [chapters] the language changed
+		_set_chapter(false)
 	var raw: String = objectives.situation
 	if objectives.situation_price:  # [v9d] a price is shown as cost chips, never as a sentence
 		raw = ""

@@ -1716,6 +1716,10 @@ msgstr "没有什么在等着结束，{name}。没有人在计分。我们到家
 msgid "The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the hologram ({open_globe})."
 msgstr "Cradle号到家了。种子方舟已开启：Verdance 上的每一朵花都计入下一波。进度显示在全息图上（{open_globe}）。"
 
+#: story/chapters.gd:123
+msgid "Chapter %d · %s"
+msgstr "第 %d 章 · %s"
+
 #: story/core_charge.gd:215
 msgid "Bloom Core 100%. Lumi's core is full of green light."
 msgstr "绽放核心 100%。Lumi 的核心充满了绿光。"
@@ -2095,87 +2099,87 @@ msgstr "我的引擎坏了。我没法去追你。"
 msgid "Lumi— I will find you— I will find—"
 msgstr "Lumi—我会找到你—我会找—"
 
-#: story/objectives.gd:305
+#: story/objectives.gd:307
 msgid "Reward: %s"
 msgstr "奖励：%s"
 
-#: story/objectives.gd:555
+#: story/objectives.gd:556
 msgid "Objective complete  ·  %s"
 msgstr "目标完成  ·  %s"
 
-#: story/objectives.gd:582
+#: story/objectives.gd:585
 msgid "Goal complete  ·  %s"
 msgstr "目标完成  ·  %s"
 
-#: story/objectives.gd:1105
+#: story/objectives.gd:1200
 msgid "Baler in! Fill your chest, then press [%s] for a bale."
 msgstr "打包机装好了！装满箱子，然后按 [%s] 打包。"
 
-#: story/objectives.gd:1127 story/objectives.gd:1365 tools/walk_opening.gd:1040
+#: story/objectives.gd:1222 story/objectives.gd:1460 tools/walk_opening.gd:1040
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "你的胸舱满了。按 [%s] 压一个捆包。"
 
-#: story/objectives.gd:1143
+#: story/objectives.gd:1238
 msgid "Your detector's found a robot part buried nearby. Follow the BURIED PART reading; it beeps once you're right on top of it."
 msgstr "你的探测器发现附近埋着一个机器人零件。跟着“埋藏零件”的读数走；走到正上方时它会哔哔响。"
 
-#: story/objectives.gd:1145
+#: story/objectives.gd:1240
 msgid "A part is buried nearby! Walk toward it until it beeps, then dig it up."
 msgstr "附近埋着一个零件！朝它走，听到哔哔声就把它挖出来。"
 
-#: story/objectives.gd:1366
+#: story/objectives.gd:1461
 msgid "Your chest is full. Bring it to the bin."
 msgstr "你的胸舱满了。带到垃圾桶去。"
 
-#: story/objectives.gd:1383 story/objectives.gd:1415
+#: story/objectives.gd:1478 story/objectives.gd:1510
 msgid "Too heavy. Upgrade Lift at the bench."
 msgstr "太重了。去工作台升级举升力。"
 
-#: story/objectives.gd:1394
+#: story/objectives.gd:1489
 msgid "Your chest is full. %s has a bin too."
 msgstr "你的储物舱满了。%s 也有垃圾箱。"
 
-#: story/objectives.gd:1398
+#: story/objectives.gd:1493
 msgid "Carry your bale on to %s. It has a scale."
 msgstr "把草捆带到 %s。那里有秤。"
 
-#: story/objectives.gd:1402
+#: story/objectives.gd:1497
 msgid "Your chest is full. Follow the beam to this base's bin."
 msgstr "你的储物舱满了。跟着光束去这个基地的垃圾桶。"
 
-#: story/objectives.gd:1402
+#: story/objectives.gd:1497
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "你的胸舱满了。回家吧：垃圾桶就在高高的烟柱下面。"
 
-#: story/objectives.gd:1408 tools/walk_travel.gd:360
+#: story/objectives.gd:1503 tools/walk_travel.gd:360
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "把垃圾块搬到这个基地垃圾桶旁的秤上。"
 
-#: story/objectives.gd:1409
+#: story/objectives.gd:1504
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "把捆包搬回家：秤就在高高的烟柱下面。"
 
-#: story/objectives.gd:1409
+#: story/objectives.gd:1504
 msgid "Carry your bale to the scale by the bin."
 msgstr "把捆包搬到垃圾桶旁边的秤上。"
 
-#: story/objectives.gd:1425
+#: story/objectives.gd:1520
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "火箭停在发射台上。目的地列表的第一项就是家。"
 
-#: story/objectives.gd:1426
+#: story/objectives.gd:1521
 msgid "Head home: follow the beam to the tall smoke."
 msgstr "回家吧：跟着光柱走到高高的烟柱那里。"
 
-#: story/objectives.gd:1437
+#: story/objectives.gd:1532
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "这里没有东西可捡。走到垃圾更多的地方去。"
 
-#: story/objectives.gd:1524 ui/rocket_picker.gd:153
+#: story/objectives.gd:1619 ui/rocket_picker.gd:153
 msgid "%.1f km"
 msgstr "%.1f 公里"
 
-#: story/objectives.gd:1525
+#: story/objectives.gd:1620
 msgid "%d m"
 msgstr "%d 米"
 
@@ -4741,7 +4745,7 @@ msgstr "基地周围的土地已清理干净"
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "的星球已收复  ·  %s / %s 个陆地六角格"
 
-#: ui/goals_panel.gd:231 ui/list_detail.gd:509 ui/objective_card.gd:360
+#: ui/goals_panel.gd:231 ui/list_detail.gd:509 ui/objective_card.gd:389
 msgid "DONE"
 msgstr "完成"
 
@@ -7527,6 +7531,90 @@ msgstr "Blink"
 #: data/camp.json:builds.camera_bot.desc
 msgid "A little floating camera bot with a big lens for a face. Builds once; then he follows Lumi from base to base and photo mode opens."
 msgstr "一个漂浮的小相机机器人，脸是一枚大镜头。建造一次后，他会跟着卢米走遍各个基地，拍照模式随之开启。"
+
+#: data/chapters.json:verdance[crash_yard].title
+msgid "The crash yard"
+msgstr "坠落地点"
+
+#: data/chapters.json:verdance[crash_yard].line
+msgid "Start with the yard, Lumi. One load at a time."
+msgstr "先从这片院子开始吧，Lumi。一次一车就好。"
+
+#: data/chapters.json:verdance[crash_yard].done
+msgid "The old base has power again."
+msgstr "旧基地又通电了。"
+
+#: data/chapters.json:verdance[voice].title
+msgid "A voice on the air"
+msgstr "电波里的声音"
+
+#: data/chapters.json:verdance[voice].line
+msgid "Power's back. Now a signal, so we can talk."
+msgstr "电回来了。现在需要信号，我们才能说话。"
+
+#: data/chapters.json:verdance[voice].done
+msgid "WREN can reach you, and Glim is back."
+msgstr "WREN能联系上你了，Glim也回来了。"
+
+#: data/chapters.json:verdance[first_crew].title
+msgid "The first crew"
+msgstr "第一支队伍"
+
+#: data/chapters.json:verdance[first_crew].line
+msgid "This base used to build robots. It still remembers how."
+msgstr "这座基地以前造过机器人。它还记得怎么造。"
+
+#: data/chapters.json:verdance[first_crew].done
+msgid "Three robots now work on their own."
+msgstr "现在有三个机器人在自己干活了。"
+
+#: data/chapters.json:verdance[coast].title
+msgid "The walk to the coast"
+msgstr "走向海岸"
+
+#: data/chapters.json:verdance[coast].line
+msgid "You've done all you can here for now."
+msgstr "这里能做的，你暂时都做完了。"
+
+#: data/chapters.json:verdance[coast].done
+msgid "Garden Row is awake, and a rocket stands on its pad."
+msgstr "花园街醒了，发射台上立着一枚火箭。"
+
+#: data/chapters.json:verdance[by_air].title
+msgid "Bases by air"
+msgstr "飞往各个基地"
+
+#: data/chapters.json:verdance[by_air].line
+msgid "No more long walks, Lumi. The rocket can carry you now."
+msgstr "不用再走远路了，Lumi。现在火箭能带你去。"
+
+#: data/chapters.json:verdance[by_air].done
+msgid "All six bases are awake again."
+msgstr "六座基地全都醒过来了。"
+
+#: data/chapters.json:verdance[quarter].title
+msgid "A quarter of Verdance"
+msgstr "Verdance的四分之一"
+
+#: data/chapters.json:verdance[quarter].line
+msgid "Six bases, six crews. Now we clean the land between them."
+msgstr "六座基地，六支队伍。现在我们来清理它们之间的土地。"
+
+#: data/chapters.json:verdance[quarter].done
+msgid "A quarter of Verdance is clean."
+msgstr "Verdance的四分之一已经干净了。"
+
+#: data/chapters.json:verdance[off_ground].title
+msgid "Off the ground"
+msgstr "离开地面"
+
+#: data/chapters.json:verdance[off_ground].line
+msgid "Verdance is on its way back. Other worlds still need you."
+msgstr "Verdance正在恢复。别的星球还需要你。"
+
+#: data/chapters.json:verdance[off_ground].done
+msgid "The rocket can leave Verdance now."
+msgstr "火箭现在可以离开Verdance了。"
 
 #: data/codex.json:categories[junk].name data/hex_levels.json:levels[0].name
 msgid "Junk"

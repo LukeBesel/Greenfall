@@ -198,10 +198,12 @@ func _veteran() -> bool:
 
 
 ## Completes, silently, every objective that already holds (loading a save).
+## [chapters] The chapters passed on the way count as seen: a load never plays a chapter's moment.
 func _catch_up() -> void:
 	while step < chain.size() and value_of(chain[step]) >= target_of(chain[step]):
 		step += 1
 	GameState.flags["objective_step"] = step
+	_see_chapters(_chapter_here())
 
 
 func _brief_after(delay: float) -> void:
@@ -543,6 +545,7 @@ func complete() -> void:
 		return
 	var i: int = step
 	var t: Array[String] = texts(chain[i])
+	var ch0: int = chapter()  # [chapters]
 	step += 1
 	GameState.flags["objective_step"] = step
 	if DevHooks.has("autoplay"):  # pacing log
@@ -550,9 +553,10 @@ func complete() -> void:
 	_hold = NEXT_DELAY_S
 	_set_hex(-1)
 	var folded: String = _fold_goals()  # [v1guide] goals that already hold ride along
+	last_notice = Chapters.with_done((tr("Objective complete  ·  %s") % t[0]) + folded, _chapter_turn(ch0))  # [chapters]
 	var hud: Variant = world.get("hud") if world else null
 	if hud != null and (hud as Object).has_method("notify"):
-		hud.call("notify", (tr("Objective complete  ·  %s") % t[0]) + folded, "goal")
+		hud.call("notify", last_notice, "goal")
 	Audio.play("chime", 1.2, -8.0)
 	completed.emit(i)
 	if not done():
@@ -571,15 +575,17 @@ func _complete_goal() -> void:
 		return
 	var text: String = tr(str(g.chain[gi].get("text", "")))
 	var rw: String = GoalsPanel.reward_text(g.reward_of(gi), 1.0)
+	var ch0: int = chapter()  # [chapters]
 	g.complete(gi)
 	var folded: String = ""  # [v5play] a goal step pays itself only: goals that already hold come up next, one per step
 	if DevHooks.has("autoplay"):
 		print("[onboard] goal %s done at %.1f min" % [str(g.chain[gi].get("id", "")), float(GameState.stats.get("time_played", 0.0)) / 60.0])
 	_hold = NEXT_DELAY_S
 	_set_hex(-1)
+	last_notice = Chapters.with_done(tr("Goal complete  ·  %s") % text + (("    " + rw) if rw != "" else "") + folded, _chapter_turn(ch0))  # [chapters]
 	var hud: Variant = world.get("hud") if world else null
 	if hud != null and (hud as Object).has_method("notify"):
-		hud.call("notify", tr("Goal complete  ·  %s") % text + (("    " + rw) if rw != "" else "") + folded, "goal")
+		hud.call("notify", last_notice, "goal")
 	completed.emit(step)
 	get_tree().create_timer(NEXT_DELAY_S).timeout.connect(func() -> void: changed.emit(step))
 
@@ -1069,7 +1075,10 @@ func _depot_pos() -> Variant:
 
 func _narrate() -> void:
 	var w: Wren = _wren()
-	if w == null or not w.awake() or _hold > 0.0:
+	if _hold > 0.0:
+		return
+	if w == null or not w.awake():
+		_chapter_due = -1  # [chapters] she can't be heard yet: the card's label marks the new chapter alone
 		return
 	if world.has_method("any_modal_open") and bool(world.call("any_modal_open")):
 		return
@@ -1078,6 +1087,7 @@ func _narrate() -> void:
 		for l: Variant in wren_brief:
 			w.speak(tr(str(l)), w.stage())
 		return
+	_say_chapter(w)  # [chapters] a new chapter's line comes before its first step's
 	if step >= chain.size():
 		return
 	var def: Dictionary = chain[step]
@@ -1096,6 +1106,91 @@ func _narrate() -> void:
 		for li: int in (ls.size() if bool(def.get("say_all", false)) else 1):
 			w.speak(tr(str(ls[li])), w.stage(), false, func() -> bool:
 				return step < chain.size() and str(chain[step].get("id", "")) == id)
+
+
+# --- [chapters] The journey in chapters ------------------------------------------------------------
+# The card says which part of the journey Lumi is in (data/chapters.json, story/chapters.gd). When a
+# step finishes in play and the next one starts a chapter not reached before, that is the chapter's
+# one quiet moment: the finished chapter's done line ends the completion notice (no toast of its
+# own), and once the next step shows WREN says the new chapter's line, once. flags.chapters_seen
+# keeps it from repeating; a load (_catch_up) marks the chapters it passes as seen and plays nothing.
+
+## The chapter whose WREN line is due when the next step shows (runtime only: a reload plays nothing).
+var _chapter_due: int = -1
+## The last completion notice (with a chapter's done line): the clarity log reads it.
+var last_notice: String = ""
+
+
+## The card's chain as ids (Chapters places a step by its id).
+func _chain_ids() -> Array:
+	var out: Array = []
+	for d: Variant in chain:
+		out.append(str((d as Dictionary).get("id", "")))
+	return out
+
+
+## The chapter of the step on the card (-1: none on this planet, or the goal chain isn't up yet).
+func _chapter_here() -> int:
+	if Chapters.list().is_empty():
+		return -1
+	if step < chain.size():
+		return Chapters.of_step(step, _chain_ids())
+	var g: Goals = goals()
+	if g == null:
+		return -1
+	var gi: int = _goal_index()
+	return Chapters.of_goal(str((g.chain[gi] as Dictionary).get("id", "")) if gi >= 0 else "", _chain_ids())
+
+
+## The chapter the card is in: the current step's, never one before a chapter already reached.
+func chapter() -> int:
+	return maxi(_chapter_here(), Chapters.highest(GameState.flags.get("chapters_seen", [])))
+
+
+## "Chapter 3 · The first crew", or "" on a planet without chapters.
+func chapter_label() -> String:
+	return Chapters.label(chapter())
+
+
+## Marks chapters 0..upto as seen, quietly.
+func _see_chapters(upto: int) -> void:
+	if upto < 0:
+		return
+	var seen: Array = GameState.flags.get("chapters_seen", [])
+	for k: int in upto + 1:
+		var id: String = str(Chapters.entry(k).get("id", ""))
+		if id != "" and not id in seen:
+			seen.append(id)
+	GameState.flags["chapters_seen"] = seen
+
+
+## After a step completes in play (`before` = the chapter it was in): when the card's next step
+## starts a chapter not reached before, marks it seen, makes its WREN line due and returns the
+## finished chapter's done line (translated). "" otherwise.
+func _chapter_turn(before: int) -> String:
+	var now: int = _chapter_here()
+	if now < 0 or now <= before:
+		return ""
+	var id: String = str(Chapters.entry(now).get("id", ""))
+	if id in (GameState.flags.get("chapters_seen", []) as Array):
+		return ""
+	_see_chapters(now)
+	_chapter_due = now
+	if DevHooks.has("autoplay"):  # pacing log
+		print("[onboard] chapter %d starts at %.1f min: %s" % [Chapters.number(now), float(GameState.stats.get("time_played", 0.0)) / 60.0, Chapters.label(now)])
+	return Chapters.done_text(before) if before >= 0 else ""
+
+
+## WREN's line for the chapter that just started, once; dropped if the chapter has passed by the
+## time her turn comes.
+func _say_chapter(w: Wren) -> void:
+	if _chapter_due < 0:
+		return
+	var c: int = _chapter_due
+	_chapter_due = -1
+	var l: String = Chapters.line(c)
+	if l != "":
+		w.speak(tr(l), w.stage(), false, func() -> bool: return chapter() == c)
 
 
 # --- [v1guide] How to make a bale -----------------------------------------------------------------
