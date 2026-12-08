@@ -2034,7 +2034,7 @@ func _batch(model: String) -> MultiMeshInstance3D:
 			var c: Color = Color.html(str(coats[k % coats.size()]))
 			pal.append(Vector3(c.r, c.g, c.b))
 		mat.set_shader_parameter("coats", pal)
-		if sid in ["fish", "frog", "turtle", "seal", "duck"]:
+		if sid in ["fish", "frog", "turtle", "seal", "duck", "driftbell", "longback"]:
 			mat.set_shader_parameter("fur_rim", 0.12)
 			mat.set_shader_parameter("roughness_base", 0.5)
 		mi.material_override = mat

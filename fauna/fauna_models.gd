@@ -21,7 +21,9 @@ const NOSE := Color(0.08, 0.06, 0.06)
 const IDS: Array[String] = ["cat", "cat_sit", "cat_curl", "rat", "rabbit", "deer", "deer_stag", "fox", "fennec", "arctic_fox",
 	"lizard", "frog", "seal", "turtle", "fish", "bee", "firefly",
 	"pigeon", "sparrow", "songbird", "gull", "heron", "crane", "duck",
-	"pigeon_fly", "sparrow_fly", "songbird_fly", "gull_fly", "heron_fly", "crane_fly", "duck_fly"]
+	"pigeon_fly", "sparrow_fly", "songbird_fly", "gull_fly", "heron_fly", "crane_fly", "duck_fly",
+	# [wildlife] Verdance's own animals (fauna/fauna_native_models.gd).
+	"glasswing_fly", "mossback", "mossback_tuck", "skipper", "driftbell", "longback"]
 
 
 static func prewarm() -> void:
@@ -34,6 +36,8 @@ static func mesh(id: String) -> Mesh:
 	if _cache.has(id):
 		return _cache[id]
 	var m: Mesh = sculpted(id)
+	if m == null and id in FaunaNativeModels.IDS:
+		m = FaunaNativeModels.mesh(id)
 	match (id if m == null else ""):
 		"cat": m = cat_stand()
 		"cat_sit": m = cat_sit()
