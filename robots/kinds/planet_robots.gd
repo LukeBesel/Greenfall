@@ -23,6 +23,8 @@ const BODIES: Dictionary = {
 	"dredger": "res://robots/kinds/dredger.gd",
 	"scrap_cutter": "res://robots/kinds/scrap_cutter.gd",
 	"keeper": "res://robots/kinds/keeper.gd",
+	# Verdance types rebuilt in the family look: when the script exists it replaces RobotVisual's own body.
+	"skimmer": "res://robots/kinds/skimmer.gd",
 }
 
 ## Types whose body floats on water (bobs, holds its height): RobotVisual.floats.
