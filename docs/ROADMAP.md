@@ -9,6 +9,17 @@ Rules and the track list with file ownership: `docs/HELPERS.md`. The integrator 
 its `studio/HANDOFF.md`) is merged onto main as `wt/art-main` (conflicts: the hop's `_sq` spring vs the art body spring, now `_bob`
 in player/patch_model.gd; junk meshes on the main thread when headless; the offline dev hook dropped) and is in test.
 
+### Track G8 film (branch `game/film`), stage 1, 8 Dec
+- Opening film re-rendered on the art-overhaul tree and judged shot by shot (boards: `docs/art/g8_film_before_after.jpg`,
+  `docs/art/g8_film_sheet.jpg`). Fixed: the dome breaks as glass (shards, a polygonal hole, no frost); the seed vault (drawer wall,
+  deck floor, leaf-shaped leaves, an amber emergency lamp, not a red wash); the breach and seal cameras; the ark's lamps and engines
+  warm and the garden under its dome matching the vault (docs/ART_DIRECTION.md).
+- New: the ending of this release, `story/verdance_ending.gd` (the Cradle comes home; `docs/art/g8_ending_sheet.jpg`). The travel
+  code still opens the "to be continued" card: G2 calls `VerdanceEnding.play(world)` there.
+- Open: the sky shot over the town is still hazy (distance fog and the far skyline: A4 / A2); the vault and the ark are still
+  flat-shaded next to the town; the scrambled tail on two WREN lines breaks ART_DIRECTION section 7 but is held by tests in three
+  tracks; the ending has been seen only on a fresh, dirty world.
+
 ## Hand-off, 26 Nov 2026 (the owner's usage ran out; all helpers stopped)
 
 Main line `claude/kind-wright-rhxixd` (PR #1) at a15039c, CI green, published as the rolling `latest` release on 26 Nov
