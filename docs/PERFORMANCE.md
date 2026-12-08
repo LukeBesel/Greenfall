@@ -636,3 +636,75 @@ triangles (LOD 0), mesh surfaces (draw calls before shadows), meshes, lights and
   once: one frame of about 100 ms on this box, during the wake's own flash and shake.
 - The pod was not rebuilt. Its draw calls were already merged by `PodBatch` (story/pod_batch.gd).
   The repair cart beside it is one mesh, 5 surfaces.
+
+## Stutter pass (Dec 2026, headless): shaders first drawn in play, CPU spikes
+
+### Shaders and pipelines (Forward+ / Metal)
+
+A shader the GPU driver has not seen compiles in the frame it is first drawn. Godot 4.7 already
+helps: ubershaders (Forward+, since 4.4) and background pipeline precompiles when a mesh loads or
+a node enters the tree, the pipeline cache (`rendering/rendering_device/pipeline_cache/enable`)
+and the shader cache (`rendering/shader_compiler/shader_cache/enabled`) are on by default and
+the project keeps the defaults. What still stalls is the shader itself on first use, canvas (2D)
+pipelines (never precompiled) and features met for the first time (the first shadowed omni
+light). The loading screen's warm-up (systems/shader_warmup.gd) handles these:
+
+- one tiny quad per shader key, not per material object (2,182 material uses on the globe are
+  73 shaders), cast shadows on, over the whole tree (autoloads too: the Vfx bursts);
+- Label3D / Sprite3D flag sets, canvas materials (a 2 px rect each, under the cover), and on High
+  and up one small shadowed omni light (Glim's lantern is the game's only one);
+- the keys in `data/shader_warm.json`: what play makes later (robots, the rocket's flame, Glim,
+  the hologram, animals, world events, the ending, photo mode, the far bases);
+- warmed shaders stay alive for the session, and shaders made in code come from
+  `ShaderWarmup.shared_shader(code)` (one object per code), so nothing compiles twice.
+
+Measure with `--shader-watch` (systems/shader_watch.gd, headless works): every shader key first
+seen after the loader, with its node, and on a real GPU Godot's pipeline compile counters in play
+(`draw` compiles stall the frame: keep them at 0). Refresh the list after adding content with
+`--shader-watch --shader-watch-record` on runs that reach it (it merges into the file), e.g.
+`--autoplay --time-scale=8 --quit-after=420`, `--walk-home`, `--walk-travel`,
+`--orbit-future=10 --hub-level=5 --life-grown`, `--orbit-time=0.95 --glim --robots=...`,
+`--bloom-finale`, `--event=ID`, `--photo`, `--orbit-hop=1`.
+
+Census before the list (8 runs): 3-21 keys new in play per run, 39 in all (the litter's material,
+the CD ray, animals, bales, the survey hologram, the parked shuttle and its flame, Vfx marks,
+world-event glows). With the list: RESULT_NEW_KEYS.
+
+Not done: Godot's shader baker (export option `shader_baker/enabled`, 4.5+) would ship the
+compiled shaders in the export; it needs an export from an editor with a GPU (for Metal, on a
+Mac), not the headless Linux CI export.
+
+Material copies (`[shaderw] copies` / `identical` at exit): no compile cost, but each copy is its
+own uniform set and breaks batching. Largest identical groups: neon signs (34 of 109 copies,
+planet/street_dressing.gd), Vfx pooled particle quads (30 + 12, art/vfx.gd `_quad_material`),
+the parked Cradle's and the pod's plain materials (18 + 14), Lumi's vertex-colour parts (17),
+outpost glass (15).
+
+### CPU spikes (`--hitch`, frames over 30 ms of main-thread CPU, 3 runs each)
+
+| Walk | Before: frames over 30 ms | longest | After | longest |
+|---|---|---|---|---|
+| Outskirts boost walk (`--orbit-spawn=0,-260 --orbit-walk=boost`, 75 s) | 5 / 5 / 2 | 52 / 39 / 33 ms | 0 / 0 / 1 | 26 / 24 / 50 ms |
+| Same, late game (`--future=5 --hub-level=5`) | 1 / 1 / 1 | 32 / 33 / 34 ms | 0 / 0 / 1 | 27 / 26 / 31 ms |
+| Autoplay (`--autoplay --time-scale=2`, 200 s), game side | 5 / 2 / 5 | 40 / 35 / 39 ms | 5 / 2 / 2 | 36 / 37 / 31 ms |
+
+The autoplay bot's own thinking is now left out of a frame's time (`Hitch.bot`); with it the old
+count was 159-167 frames. What is left in autoplay is the first second after the loader (start
+junk tidy, hinterland: load paths) and single 30-37 ms frames with nothing marked.
+
+What was found and changed:
+- **Two callers laying each other's cells.** The near ring's fill and the objective card each
+  lay a cell a little at a time (`SphereField.materialize_step`); a call that found the other's
+  cell half laid finished it in one go, so walking past unlaid ground gave a 15-25 ms frame four
+  times a second. The call now spends its budget on that cell and its own waits.
+- **The clearable check** (`Pace.hex_clearable`, about 100 hexes of 70 pieces for the objective
+  card) looked an array up by name per piece: 8-10 ms. It reads the arrays once.
+- **Chunk applies:** two LOD-0 chunks with collision landing in one frame were 25-30 ms; a second
+  apply now waits a frame once the first took 6 ms (`SphereStreamer.apply_budget_us`).
+- **The wants pass** sampled the terrain altitude of every centre for every wanted chunk (up to
+  10 ms); once per centre now.
+
+Left (not fixed here): the autosave gathers its state on the main thread, 11-20 ms
+(`slice_orbit.gd` persist: the cells' base64 about 6 ms, the planet 4 ms); laying a new cell
+starts with about 3 ms unbudgeted (`SphereField._mz_begin`); the cleaning step's far hex search
+(`Objectives._far_hex`, 14 rings every 2 s) is 7-8 ms; HUD refreshes of 6-27 ms (frame-cpu pass).

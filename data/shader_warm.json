@@ -1,0 +1,903 @@
+{
+	"note": "Shader keys ShaderWarmup compiles behind the loading screen. Refresh: add --shader-watch --shader-watch-record to runs that reach new content (docs/PERFORMANCE.md).",
+	"keys": {
+		"2d3d:Label3D,alpha_antialiasing_mode=0,alpha_cut=0,billboard=0,double_sided=false,fixed_size=false,no_depth_test=false,shaded=false,texture_filter=3": {
+			"class": "Label3D",
+			"props": {
+				"alpha_antialiasing_mode": 0,
+				"alpha_cut": 0,
+				"billboard": 0,
+				"double_sided": false,
+				"fixed_size": false,
+				"no_depth_test": false,
+				"shaded": false,
+				"texture_filter": 3
+			},
+			"type": "flat3d"
+		},
+		"2d3d:Label3D,alpha_antialiasing_mode=0,alpha_cut=0,billboard=0,double_sided=true,fixed_size=false,no_depth_test=false,shaded=false,texture_filter=3": {
+			"class": "Label3D",
+			"props": {
+				"alpha_antialiasing_mode": 0,
+				"alpha_cut": 0,
+				"billboard": 0,
+				"double_sided": true,
+				"fixed_size": false,
+				"no_depth_test": false,
+				"shaded": false,
+				"texture_filter": 3
+			},
+			"type": "flat3d"
+		},
+		"2d3d:Label3D,alpha_antialiasing_mode=0,alpha_cut=0,billboard=0,double_sided=true,fixed_size=false,no_depth_test=false,shaded=true,texture_filter=3": {
+			"class": "Label3D",
+			"props": {
+				"alpha_antialiasing_mode": 0,
+				"alpha_cut": 0,
+				"billboard": 0,
+				"double_sided": true,
+				"fixed_size": false,
+				"no_depth_test": false,
+				"shaded": true,
+				"texture_filter": 3
+			},
+			"type": "flat3d"
+		},
+		"2d3d:Label3D,alpha_antialiasing_mode=0,alpha_cut=0,billboard=1,double_sided=true,fixed_size=false,no_depth_test=false,shaded=false,texture_filter=3": {
+			"class": "Label3D",
+			"props": {
+				"alpha_antialiasing_mode": 0,
+				"alpha_cut": 0,
+				"billboard": 1,
+				"double_sided": true,
+				"fixed_size": false,
+				"no_depth_test": false,
+				"shaded": false,
+				"texture_filter": 3
+			},
+			"type": "flat3d"
+		},
+		"2d3d:Label3D,alpha_antialiasing_mode=0,alpha_cut=0,billboard=1,double_sided=true,fixed_size=false,no_depth_test=true,shaded=false,texture_filter=3": {
+			"class": "Label3D",
+			"props": {
+				"alpha_antialiasing_mode": 0,
+				"alpha_cut": 0,
+				"billboard": 1,
+				"double_sided": true,
+				"fixed_size": false,
+				"no_depth_test": true,
+				"shaded": false,
+				"texture_filter": 3
+			},
+			"type": "flat3d"
+		},
+		"2d3d:Label3D,alpha_antialiasing_mode=0,alpha_cut=0,billboard=1,double_sided=true,fixed_size=true,no_depth_test=true,shaded=false,texture_filter=3": {
+			"class": "Label3D",
+			"props": {
+				"alpha_antialiasing_mode": 0,
+				"alpha_cut": 0,
+				"billboard": 1,
+				"double_sided": true,
+				"fixed_size": true,
+				"no_depth_test": true,
+				"shaded": false,
+				"texture_filter": 3
+			},
+			"type": "flat3d"
+		},
+		"2d3d:Label3D,alpha_antialiasing_mode=0,alpha_cut=2,billboard=0,double_sided=false,fixed_size=false,no_depth_test=false,shaded=false,texture_filter=3": {
+			"class": "Label3D",
+			"props": {
+				"alpha_antialiasing_mode": 0,
+				"alpha_cut": 2,
+				"billboard": 0,
+				"double_sided": false,
+				"fixed_size": false,
+				"no_depth_test": false,
+				"shaded": false,
+				"texture_filter": 3
+			},
+			"type": "flat3d"
+		},
+		"2d3d:Label3D,alpha_antialiasing_mode=0,alpha_cut=2,billboard=0,double_sided=false,fixed_size=false,no_depth_test=false,shaded=true,texture_filter=3": {
+			"class": "Label3D",
+			"props": {
+				"alpha_antialiasing_mode": 0,
+				"alpha_cut": 2,
+				"billboard": 0,
+				"double_sided": false,
+				"fixed_size": false,
+				"no_depth_test": false,
+				"shaded": true,
+				"texture_filter": 3
+			},
+			"type": "flat3d"
+		},
+		"2d3d:Label3D,alpha_antialiasing_mode=0,alpha_cut=2,billboard=0,double_sided=true,fixed_size=false,no_depth_test=false,shaded=false,texture_filter=3": {
+			"class": "Label3D",
+			"props": {
+				"alpha_antialiasing_mode": 0,
+				"alpha_cut": 2,
+				"billboard": 0,
+				"double_sided": true,
+				"fixed_size": false,
+				"no_depth_test": false,
+				"shaded": false,
+				"texture_filter": 3
+			},
+			"type": "flat3d"
+		},
+		"2d3d:Sprite3D,alpha_antialiasing_mode=0,alpha_cut=0,billboard=1,double_sided=true,fixed_size=false,no_depth_test=true,shaded=false,texture_filter=3,transparent=true": {
+			"class": "Sprite3D",
+			"props": {
+				"alpha_antialiasing_mode": 0,
+				"alpha_cut": 0,
+				"billboard": 1,
+				"double_sided": true,
+				"fixed_size": false,
+				"no_depth_test": true,
+				"shaded": false,
+				"texture_filter": 3,
+				"transparent": true
+			},
+			"type": "flat3d"
+		},
+		"bm:StandardMaterial3D": {
+			"class": "StandardMaterial3D",
+			"props": {},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,albedo_texture=tex": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"albedo_texture": "tex"
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,albedo_texture=tex,billboard_keep_scale=true,billboard_mode=1,blend_mode=1,shading_mode=0,transparency=1,vertex_color_use_as_albedo=true": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"albedo_texture": "tex",
+				"billboard_keep_scale": true,
+				"billboard_mode": 1,
+				"blend_mode": 1,
+				"shading_mode": 0,
+				"transparency": 1,
+				"vertex_color_use_as_albedo": true
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,albedo_texture=tex,billboard_keep_scale=true,billboard_mode=1,shading_mode=0,transparency=1,vertex_color_use_as_albedo=true": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"albedo_texture": "tex",
+				"billboard_keep_scale": true,
+				"billboard_mode": 1,
+				"shading_mode": 0,
+				"transparency": 1,
+				"vertex_color_use_as_albedo": true
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,albedo_texture=tex,billboard_keep_scale=true,billboard_mode=3,cull_mode=2,disable_receive_shadows=true,shading_mode=2,specular_mode=2,transparency=1,vertex_color_use_as_albedo=true": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"albedo_texture": "tex",
+				"billboard_keep_scale": true,
+				"billboard_mode": 3,
+				"cull_mode": 2,
+				"disable_receive_shadows": true,
+				"shading_mode": 2,
+				"specular_mode": 2,
+				"transparency": 1,
+				"vertex_color_use_as_albedo": true
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,albedo_texture=tex,billboard_mode=1,blend_mode=1,shading_mode=0,transparency=1": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"albedo_texture": "tex",
+				"billboard_mode": 1,
+				"blend_mode": 1,
+				"shading_mode": 0,
+				"transparency": 1
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,albedo_texture=tex,billboard_mode=1,blend_mode=1,shading_mode=0,transparency=1,vertex_color_use_as_albedo=true": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"albedo_texture": "tex",
+				"billboard_mode": 1,
+				"blend_mode": 1,
+				"shading_mode": 0,
+				"transparency": 1,
+				"vertex_color_use_as_albedo": true
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,albedo_texture=tex,billboard_mode=3,disable_receive_shadows=true,shading_mode=0,transparency=1,vertex_color_use_as_albedo=true": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"albedo_texture": "tex",
+				"billboard_mode": 3,
+				"disable_receive_shadows": true,
+				"shading_mode": 0,
+				"transparency": 1,
+				"vertex_color_use_as_albedo": true
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,albedo_texture=tex,blend_mode=1,cull_mode=2,disable_fog=true,shading_mode=0,transparency=1": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"albedo_texture": "tex",
+				"blend_mode": 1,
+				"cull_mode": 2,
+				"disable_fog": true,
+				"shading_mode": 0,
+				"transparency": 1
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,albedo_texture=tex,blend_mode=1,disable_fog=true,disable_receive_shadows=true,shading_mode=0,transparency=1": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"albedo_texture": "tex",
+				"blend_mode": 1,
+				"disable_fog": true,
+				"disable_receive_shadows": true,
+				"shading_mode": 0,
+				"transparency": 1
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,albedo_texture=tex,blend_mode=1,disable_fog=true,shading_mode=0,transparency=1": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"albedo_texture": "tex",
+				"blend_mode": 1,
+				"disable_fog": true,
+				"shading_mode": 0,
+				"transparency": 1
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,albedo_texture=tex,blend_mode=1,disable_receive_shadows=true,shading_mode=0,transparency=1": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"albedo_texture": "tex",
+				"blend_mode": 1,
+				"disable_receive_shadows": true,
+				"shading_mode": 0,
+				"transparency": 1
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,albedo_texture=tex,cull_mode=2": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"albedo_texture": "tex",
+				"cull_mode": 2
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,albedo_texture=tex,cull_mode=2,transparency=1": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"albedo_texture": "tex",
+				"cull_mode": 2,
+				"transparency": 1
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,albedo_texture=tex,cull_mode=2,transparency=2": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"albedo_texture": "tex",
+				"cull_mode": 2,
+				"transparency": 2
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,albedo_texture=tex,cull_mode=2,transparency=4": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"albedo_texture": "tex",
+				"cull_mode": 2,
+				"transparency": 4
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,albedo_texture=tex,cull_mode=2,uv1_triplanar=true,uv1_world_triplanar=true,vertex_color_is_srgb=true,vertex_color_use_as_albedo=true": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"albedo_texture": "tex",
+				"cull_mode": 2,
+				"uv1_triplanar": true,
+				"uv1_world_triplanar": true,
+				"vertex_color_is_srgb": true,
+				"vertex_color_use_as_albedo": true
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,albedo_texture=tex,cull_mode=2,uv1_triplanar=true,vertex_color_use_as_albedo=true": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"albedo_texture": "tex",
+				"cull_mode": 2,
+				"uv1_triplanar": true,
+				"vertex_color_use_as_albedo": true
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,albedo_texture=tex,cull_mode=2,vertex_color_use_as_albedo=true": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"albedo_texture": "tex",
+				"cull_mode": 2,
+				"vertex_color_use_as_albedo": true
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,albedo_texture=tex,diffuse_mode=2,texture_filter=5,uv1_triplanar=true": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"albedo_texture": "tex",
+				"diffuse_mode": 2,
+				"texture_filter": 5,
+				"uv1_triplanar": true
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,albedo_texture=tex,shading_mode=0,transparency=1": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"albedo_texture": "tex",
+				"shading_mode": 0,
+				"transparency": 1
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,albedo_texture=tex,texture_filter=5,transparency=2": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"albedo_texture": "tex",
+				"texture_filter": 5,
+				"transparency": 2
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,albedo_texture=tex,texture_filter=5,transparency=4,uv1_triplanar=true,vertex_color_use_as_albedo=true": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"albedo_texture": "tex",
+				"texture_filter": 5,
+				"transparency": 4,
+				"uv1_triplanar": true,
+				"vertex_color_use_as_albedo": true
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,albedo_texture=tex,texture_filter=5,uv1_triplanar=true": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"albedo_texture": "tex",
+				"texture_filter": 5,
+				"uv1_triplanar": true
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,albedo_texture=tex,transparency=1": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"albedo_texture": "tex",
+				"transparency": 1
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,albedo_texture=tex,transparency=2": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"albedo_texture": "tex",
+				"transparency": 2
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,albedo_texture=tex,uv1_triplanar=true": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"albedo_texture": "tex",
+				"uv1_triplanar": true
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,billboard_mode=1,cull_mode=2,no_depth_test=true,shading_mode=0,transparency=1": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"billboard_mode": 1,
+				"cull_mode": 2,
+				"no_depth_test": true,
+				"shading_mode": 0,
+				"transparency": 1
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,billboard_mode=1,cull_mode=2,shading_mode=0,transparency=1": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"billboard_mode": 1,
+				"cull_mode": 2,
+				"shading_mode": 0,
+				"transparency": 1
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,billboard_mode=1,shading_mode=0,transparency=1": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"billboard_mode": 1,
+				"shading_mode": 0,
+				"transparency": 1
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,billboard_mode=2,disable_receive_shadows=true,shading_mode=0,transparency=1": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"billboard_mode": 2,
+				"disable_receive_shadows": true,
+				"shading_mode": 0,
+				"transparency": 1
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,blend_mode=1,cull_mode=2,disable_fog=true,shading_mode=0,transparency=1": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"blend_mode": 1,
+				"cull_mode": 2,
+				"disable_fog": true,
+				"shading_mode": 0,
+				"transparency": 1
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,blend_mode=1,cull_mode=2,disable_receive_shadows=true,shading_mode=0,transparency=1,vertex_color_use_as_albedo=true": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"blend_mode": 1,
+				"cull_mode": 2,
+				"disable_receive_shadows": true,
+				"shading_mode": 0,
+				"transparency": 1,
+				"vertex_color_use_as_albedo": true
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,blend_mode=1,cull_mode=2,shading_mode=0": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"blend_mode": 1,
+				"cull_mode": 2,
+				"shading_mode": 0
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,blend_mode=1,cull_mode=2,shading_mode=0,transparency=1": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"blend_mode": 1,
+				"cull_mode": 2,
+				"shading_mode": 0,
+				"transparency": 1
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,blend_mode=1,disable_fog=true,shading_mode=0": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"blend_mode": 1,
+				"disable_fog": true,
+				"shading_mode": 0
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,blend_mode=1,shading_mode=0,transparency=1": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"blend_mode": 1,
+				"shading_mode": 0,
+				"transparency": 1
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,cull_mode=2": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"cull_mode": 2
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,cull_mode=2,diffuse_mode=2,vertex_color_use_as_albedo=true": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"cull_mode": 2,
+				"diffuse_mode": 2,
+				"vertex_color_use_as_albedo": true
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,cull_mode=2,shading_mode=0,transparency=1": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"cull_mode": 2,
+				"shading_mode": 0,
+				"transparency": 1
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,cull_mode=2,transparency=1,vertex_color_use_as_albedo=true": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"cull_mode": 2,
+				"transparency": 1,
+				"vertex_color_use_as_albedo": true
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,cull_mode=2,vertex_color_use_as_albedo=true": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"cull_mode": 2,
+				"vertex_color_use_as_albedo": true
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,disable_fog=true,shading_mode=0": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"disable_fog": true,
+				"shading_mode": 0
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,no_depth_test=true,shading_mode=0,transparency=1": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"no_depth_test": true,
+				"shading_mode": 0,
+				"transparency": 1
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,shading_mode=0": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"shading_mode": 0
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,shading_mode=0,transparency=1": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"shading_mode": 0,
+				"transparency": 1
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,shading_mode=0,vertex_color_use_as_albedo=true": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"shading_mode": 0,
+				"vertex_color_use_as_albedo": true
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,transparency=1": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"transparency": 1
+			},
+			"type": "base"
+		},
+		"bm:StandardMaterial3D,vertex_color_use_as_albedo=true": {
+			"class": "StandardMaterial3D",
+			"props": {
+				"vertex_color_use_as_albedo": true
+			},
+			"type": "base"
+		},
+		"sh:code#16459b0a": {
+			"code": "\nshader_type spatial;\nrender_mode unshaded, blend_mix, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;\nuniform vec4 tint : source_color = vec4(0.5, 0.88, 1.0, 1.0);\nuniform float alpha = 1.0;\nuniform float energy = 2.1;\nuniform float run = 1.0;\nuniform float hot = 0.0;\nvoid fragment() {\n\tfloat a;\n\tvec3 col = tint.rgb;\n\tif (COLOR.a > 0.75) {\n\t\tfloat d = abs(UV.y - 0.5) * 2.0;\n\t\tfloat core = 1.0 - smoothstep(0.12, 0.3, d);\n\t\tfloat halo = exp(-d * d * 7.0) * 0.28;\n\t\tfloat runner = pow(0.5 + 0.5 * sin(UV.x * 0.55 - TIME * 1.6), 14.0) * run;\n\t\ta = (core + halo) * (0.72 + 0.6 * runner);\n\t\tcol = mix(col, vec3(1.0), (1.0 - smoothstep(0.0, 0.14, d)) * hot);\n\t} else if (COLOR.a > 0.25) {\n\t\tfloat runner2 = pow(0.5 + 0.5 * sin(UV.x * 0.55 - TIME * 1.6), 8.0) * run;\n\t\ta = pow(1.0 - UV.y, 1.8) * (0.32 + 0.25 * runner2);\n\t} else {\n\t\ta = pow(1.0 - UV.y, 2.2) * 0.1;\n\t}\n\tALBEDO = col * energy;\n\tALPHA = clamp(a * alpha, 0.0, 1.0);\n}\n",
+			"mode": 0,
+			"type": "shader"
+		},
+		"sh:code#21821185": {
+			"code": "\nshader_type spatial;\nrender_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled;\nuniform vec4 tint : source_color = vec4(0.35, 0.7, 1.0, 1.0);\nvoid vertex() {\n\t// billboard round the instance origin, bobbing\n\tfloat bob = sin(TIME * 3.0 + dot(MODEL_MATRIX[3].xyz, vec3(1.7, 2.3, 0.9))) * 0.08;\n\tvec3 up_w = normalize(MODEL_MATRIX[1].xyz);\n\tMODELVIEW_MATRIX = VIEW_MATRIX * mat4(INV_VIEW_MATRIX[0], INV_VIEW_MATRIX[1], INV_VIEW_MATRIX[2], MODEL_MATRIX[3] + vec4(up_w * bob, 0.0));\n\tMODELVIEW_NORMAL_MATRIX = mat3(MODELVIEW_MATRIX);\n}\nvoid fragment() {\n\tvec2 p = UV * 2.0 - 1.0;  // -1..1, y down\n\tp.y = -p.y;\n\t// a teardrop: a circle at the bottom, a point at the top\n\tvec2 c = p - vec2(0.0, -0.25);\n\tfloat r = length(c);\n\tfloat body = 0.55 - r;\n\tfloat tip = 0.55 * (1.0 - clamp((p.y + 0.25) / 1.0, 0.0, 1.0)) - abs(p.x);\n\tfloat d = p.y > -0.25 ? min(tip, 0.6 - p.y) : body;\n\tfloat edge = smoothstep(-0.04, 0.02, d);\n\tfloat rim = smoothstep(0.1, 0.0, d) * edge;\n\tfloat shine = smoothstep(0.16, 0.04, length(p - vec2(-0.18, -0.15)));\n\tALBEDO = mix(tint.rgb, vec3(1.0), rim * 0.65 + shine * 0.8);\n\tALPHA = edge * 0.95;\n}\n",
+			"mode": 0,
+			"type": "shader"
+		},
+		"sh:code#2c7bf5ae": {
+			"code": "\nshader_type spatial;\nrender_mode cull_disabled, diffuse_lambert, specular_disabled;\nvarying vec3 tint;\nvarying float edge;\nvoid vertex() {\n\tfloat ph = INSTANCE_CUSTOM.r * 6.283;\n\tfloat sp = 0.5 + INSTANCE_CUSTOM.g * 0.4;\n\tfloat t = TIME * sp + ph;\n\tfloat rad = 1.3 + INSTANCE_CUSTOM.b * 1.6;\n\t// A lazy figure round the home spot; the body turns to where it is going.\n\tvec3 off = vec3(sin(t * 0.7) * rad + sin(t * 1.9) * 0.3, 0.55 + sin(t * 1.3 + ph) * 0.3 + INSTANCE_CUSTOM.b * 0.5, cos(t * 0.53 + ph) * rad);\n\tvec2 vel = vec2(cos(t * 0.7) * 0.7 * rad + cos(t * 1.9) * 0.57, -sin(t * 0.53 + ph) * 0.53 * rad);\n\tfloat a = atan(vel.x, vel.y);\n\tfloat flap = sin(TIME * (11.0 + INSTANCE_CUSTOM.g * 5.0) + ph);\n\tvec3 v = VERTEX;\n\tv.y += abs(v.x) * flap * 0.9;\n\tv.x *= 1.0 - 0.35 * abs(flap);\n\tfloat c = cos(a);\n\tfloat s = sin(a);\n\tv = vec3(v.x * c + v.z * s, v.y, -v.x * s + v.z * c);\n\tVERTEX = v + off;\n\ttint = COLOR.rgb;\n\tedge = UV.x;\n}\nvoid fragment() {\n\tALBEDO = tint * mix(1.0, 0.35, smoothstep(0.75, 1.0, edge));\n\tROUGHNESS = 1.0;\n}\n",
+			"mode": 0,
+			"type": "shader"
+		},
+		"sh:code#37d0986": {
+			"code": "shader_type canvas_item;\nvoid fragment() {\n\tvec2 d = (UV - vec2(0.5, 0.54)) * vec2(1.0, 1.2);\n\tCOLOR = vec4(0.0, 0.015, 0.025, smoothstep(0.3, 0.85, length(d)) * 0.55 + 0.06);\n}",
+			"mode": 1,
+			"type": "shader"
+		},
+		"sh:code#3db311f5": {
+			"code": "\nshader_type spatial;\nrender_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;\nuniform vec4 tint : source_color = vec4(0.74, 0.48, 1.0, 1.0);\nuniform float alpha = 1.0;\nuniform float energy = 1.8;\nuniform bool beam = false;\nuniform bool disc = false;\nuniform float pulse = 0.0;\nvoid fragment() {\n\tfloat a;\n\tvec3 col = tint.rgb * energy;\n\tif (beam) {\n\t\tfloat across = 1.0 - abs(UV.x - 0.5) * 2.0;\n\t\tfloat up = 1.0 - UV.y;  // 0 at the top, 1 at the foot\n\t\tfloat soft = pow(across, 2.2) * (0.25 + 0.75 * pow(up, 1.6));\n\t\tfloat core = pow(across, 14.0) * (0.35 + 0.65 * up);\n\t\ta = soft * 0.6 + core * 0.9;\n\t\tcol = mix(col, vec3(1.0, 0.92, 1.0) * energy, core * 0.6);\n\t} else if (disc) {\n\t\tfloat r = length(UV - vec2(0.5)) * 2.0;  // 0 centre, 1 edge\n\t\tfloat band = exp(-pow((r - 0.78) / 0.05, 2.0));\n\t\tfloat inner = smoothstep(0.78, 0.0, r) * 0.12;\n\t\tfloat wave = exp(-pow((r - pulse) / 0.04, 2.0)) * (1.0 - pulse) * 0.9;\n\t\ta = band + inner + wave * step(r, 1.0);\n\t} else {\n\t\ta = COLOR.a;\n\t}\n\tALBEDO = col;\n\tALPHA = clamp(a * alpha, 0.0, 1.0);\n}\n",
+			"mode": 0,
+			"type": "shader"
+		},
+		"sh:code#60863fa5": {
+			"code": "shader_type spatial;\nrender_mode unshaded, blend_mix, cull_disabled, depth_draw_never, shadows_disabled;\nvoid fragment() {\n\tfloat side = 1.0 - abs(UV.x - 0.5) * 2.0;\n\tfloat up = UV.y;  // 1 at the foot\n\tALBEDO = vec3(1.0, 0.8, 0.25);\n\tALPHA = 0.7 * smoothstep(0.0, 0.7, side) * up * smoothstep(2.0, 6.0, length(VERTEX));  // fades out near the camera: never a yellow screen\n}\n",
+			"mode": 0,
+			"type": "shader"
+		},
+		"sh:code#60b467e": {
+			"code": "\nshader_type spatial;\nrender_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled, blend_mix;\nuniform vec4 tint : source_color = vec4(0.35, 0.7, 1.0, 1.0);\nuniform float band = 0.85;\nuniform float pulse = 1.0;\nvoid fragment() {\n\tfloat r = length(UV - vec2(0.5)) * 2.0;\n\tfloat a = exp(-pow((r - band) / 0.045, 2.0)) * 1.1 + smoothstep(band, 0.0, r) * 0.1;  // [v8seed] a thin line, a faint fill\n\ta *= 0.75 + 0.25 * sin(TIME * 4.0) * pulse;\n\tALBEDO = tint.rgb;\n\tALPHA = clamp(a, 0.0, 1.0) * step(r, 1.0) * tint.a;\n}\n",
+			"mode": 0,
+			"type": "shader"
+		},
+		"sh:code#77ceb822": {
+			"code": "\nshader_type spatial;\nrender_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled;\nuniform vec4 tint : source_color = vec4(0.35, 0.95, 1.0, 1.0);\nuniform float radius = 1.0;\nuniform float width = 0.35;\nuniform float fade = 1.0;\nvarying vec3 wp;\nvoid vertex() { wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz - MODEL_MATRIX[3].xyz; }\nvoid fragment() {\n\tfloat d = length(wp.xz);\n\tfloat band = 1.0 - smoothstep(0.0, width, abs(d - radius));\n\tfloat trail = smoothstep(radius - width * 6.0, radius, d) * step(d, radius) * 0.18;\n\tfloat a = (band * 0.9 + trail) * fade;\n\tALBEDO = tint.rgb * a;\n\tALPHA = a;\n}\n",
+			"mode": 0,
+			"type": "shader"
+		},
+		"sh:code#7e5f03bc": {
+			"code": "\nshader_type spatial;\nrender_mode unshaded, blend_add, cull_disabled, depth_draw_never;\nuniform float amount = 1.0;\nvarying float glow;\nvoid vertex() {\n\tfloat ph = INSTANCE_CUSTOM.r * 6.283;\n\tfloat t = TIME * (0.25 + INSTANCE_CUSTOM.g * 0.2) + ph;\n\tfloat rad = 1.0 + INSTANCE_CUSTOM.b * 2.2;\n\tvec3 off = vec3(sin(t * 0.9) * rad, 0.5 + sin(t * 0.6 + ph) * 0.35 + INSTANCE_CUSTOM.b * 0.7, cos(t * 0.7 + ph) * rad);\n\tglow = pow(max(sin(TIME * (0.9 + INSTANCE_CUSTOM.g * 0.8) + ph * 3.0), 0.0), 2.0) * amount;\n\t// Billboard: the quad faces the camera at the animated spot.\n\tvec3 centre = (MODEL_MATRIX * vec4(off, 1.0)).xyz;\n\tvec3 right = INV_VIEW_MATRIX[0].xyz;\n\tvec3 upv = INV_VIEW_MATRIX[1].xyz;\n\tvec3 wp = centre + (right * VERTEX.x + upv * VERTEX.y) * (0.6 + 0.4 * glow);\n\tVERTEX = (inverse(MODEL_MATRIX) * vec4(wp, 1.0)).xyz;\n}\nvoid fragment() {\n\tfloat d = length(UV - 0.5) * 2.0;\n\tfloat core = smoothstep(1.0, 0.0, d);\n\tALBEDO = vec3(0.85, 1.0, 0.35) * core * core * glow * 2.2;\n}\n",
+			"mode": 0,
+			"type": "shader"
+		},
+		"sh:code#94a78997": {
+			"code": "\nshader_type spatial;\nrender_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled;\nvoid fragment() {\n\tALBEDO = COLOR.rgb * COLOR.a * 1.6;\n\tALPHA = COLOR.a;\n}\n",
+			"mode": 0,
+			"type": "shader"
+		},
+		"sh:code#98af361a": {
+			"code": "\nshader_type spatial;\nrender_mode unshaded, blend_mix, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;\nuniform vec4 tint : source_color = vec4(0.74, 0.48, 1.0, 1.0);\nuniform float alpha = 1.0;\nuniform float energy = 1.8;\nuniform bool beam = false;\nuniform bool disc = false;\nuniform float pulse = 0.0;\nvoid fragment() {\n\tfloat a;\n\tvec3 col = tint.rgb * energy;\n\tif (beam) {\n\t\tfloat across = 1.0 - abs(UV.x - 0.5) * 2.0;\n\t\tfloat up = 1.0 - UV.y;  // 0 at the top, 1 at the foot\n\t\tfloat soft = pow(across, 2.2) * (0.25 + 0.75 * pow(up, 1.6));\n\t\tfloat core = pow(across, 14.0) * (0.35 + 0.65 * up);\n\t\ta = soft * 0.6 + core * 0.9;\n\t\tcol = mix(col, vec3(1.0, 0.92, 1.0) * energy, core * 0.6);\n\t} else if (disc) {\n\t\tfloat r = length(UV - vec2(0.5)) * 2.0;  // 0 centre, 1 edge\n\t\tfloat band = exp(-pow((r - 0.78) / 0.05, 2.0));\n\t\tfloat inner = smoothstep(0.78, 0.0, r) * 0.12;\n\t\tfloat wave = exp(-pow((r - pulse) / 0.04, 2.0)) * (1.0 - pulse) * 0.9;\n\t\ta = band + inner + wave * step(r, 1.0);\n\t} else {\n\t\ta = COLOR.a;\n\t}\n\tALBEDO = col;\n\tALPHA = clamp(a * alpha, 0.0, 1.0);\n}\n",
+			"mode": 0,
+			"type": "shader"
+		},
+		"sh:code#ee1f51c5": {
+			"code": "\nshader_type spatial;\nrender_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;\nuniform vec4 tint : source_color = vec4(0.5, 0.88, 1.0, 1.0);\nuniform float alpha = 1.0;\nuniform float energy = 2.1;\nuniform float run = 1.0;\nuniform float hot = 0.0;\nvoid fragment() {\n\tfloat a;\n\tvec3 col = tint.rgb;\n\tif (COLOR.a > 0.75) {\n\t\tfloat d = abs(UV.y - 0.5) * 2.0;\n\t\tfloat core = 1.0 - smoothstep(0.12, 0.3, d);\n\t\tfloat halo = exp(-d * d * 7.0) * 0.28;\n\t\tfloat runner = pow(0.5 + 0.5 * sin(UV.x * 0.55 - TIME * 1.6), 14.0) * run;\n\t\ta = (core + halo) * (0.72 + 0.6 * runner);\n\t\tcol = mix(col, vec3(1.0), (1.0 - smoothstep(0.0, 0.14, d)) * hot);\n\t} else if (COLOR.a > 0.25) {\n\t\tfloat runner2 = pow(0.5 + 0.5 * sin(UV.x * 0.55 - TIME * 1.6), 8.0) * run;\n\t\ta = pow(1.0 - UV.y, 1.8) * (0.32 + 0.25 * runner2);\n\t} else {\n\t\ta = pow(1.0 - UV.y, 2.2) * 0.1;\n\t}\n\tALBEDO = col * energy;\n\tALPHA = clamp(a * alpha, 0.0, 1.0);\n}\n",
+			"mode": 0,
+			"type": "shader"
+		},
+		"sh:code#f088b352": {
+			"code": "\nshader_type spatial;\nrender_mode cull_back;\nvarying vec4 inst;\nvarying vec3 col;\nvoid vertex() {\n\tinst = INSTANCE_CUSTOM;\n\tcol = COLOR.rgb;\n}\nvoid fragment() {\n\t// inst.r: wetness 0..1, inst.g: lit by the watering can preview\n\tfloat n = fract(sin(dot(floor(UV * 18.0), vec2(12.9898, 78.233))) * 43758.5453);\n\tALBEDO = col * (0.85 + 0.3 * n) + vec3(0.1, 0.35, 0.6) * inst.g * 0.6;\n\tROUGHNESS = mix(1.0, 0.55, inst.r);\n\tSPECULAR = mix(0.15, 0.3, inst.r);\n\tEMISSION = vec3(0.15, 0.45, 0.9) * inst.g * 0.5;\n}\n",
+			"mode": 0,
+			"type": "shader"
+		},
+		"sh:res://art/kit/kit_surface.gdshader": {
+			"mode": 0,
+			"path": "res://art/kit/kit_surface.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/kit/kit_trim.gdshader": {
+			"mode": 0,
+			"path": "res://art/kit/kit_trim.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/models/outpost/outpost_pad.gdshader": {
+			"mode": 0,
+			"path": "res://art/models/outpost/outpost_pad.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/shaders/ark_dome.gdshader": {
+			"mode": 0,
+			"path": "res://art/shaders/ark_dome.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/shaders/ark_hull.gdshader": {
+			"mode": 0,
+			"path": "res://art/shaders/ark_hull.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/shaders/bot_face.gdshader": {
+			"mode": 0,
+			"path": "res://art/shaders/bot_face.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/shaders/building_city.gdshader": {
+			"mode": 0,
+			"path": "res://art/shaders/building_city.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/shaders/cube.gdshader": {
+			"mode": 0,
+			"path": "res://art/shaders/cube.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/shaders/deco.gdshader": {
+			"mode": 0,
+			"path": "res://art/shaders/deco.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/shaders/fabric.gdshader": {
+			"mode": 0,
+			"path": "res://art/shaders/fabric.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/shaders/fauna.gdshader": {
+			"mode": 0,
+			"path": "res://art/shaders/fauna.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/shaders/fauna_eye.gdshader": {
+			"mode": 0,
+			"path": "res://art/shaders/fauna_eye.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/shaders/fauna_fur.gdshader": {
+			"mode": 0,
+			"path": "res://art/shaders/fauna_fur.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/shaders/hero_paint.gdshader": {
+			"mode": 0,
+			"path": "res://art/shaders/hero_paint.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/shaders/holo_sign.gdshader": {
+			"mode": 0,
+			"path": "res://art/shaders/holo_sign.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/shaders/hologram.gdshader": {
+			"mode": 0,
+			"path": "res://art/shaders/hologram.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/shaders/junk_far.gdshader": {
+			"mode": 0,
+			"path": "res://art/shaders/junk_far.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/shaders/junk_piece.gdshader": {
+			"mode": 0,
+			"path": "res://art/shaders/junk_piece.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/shaders/lens_overlay.gdshader": {
+			"mode": 1,
+			"path": "res://art/shaders/lens_overlay.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/shaders/light_seam.gdshader": {
+			"mode": 0,
+			"path": "res://art/shaders/light_seam.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/shaders/mural.gdshader": {
+			"mode": 0,
+			"path": "res://art/shaders/mural.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/shaders/neon.gdshader": {
+			"mode": 0,
+			"path": "res://art/shaders/neon.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/shaders/photo_grade.gdshader": {
+			"mode": 1,
+			"path": "res://art/shaders/photo_grade.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/shaders/pickup_fx.gdshader": {
+			"mode": 0,
+			"path": "res://art/shaders/pickup_fx.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/shaders/pickup_glow.gdshader": {
+			"mode": 0,
+			"path": "res://art/shaders/pickup_glow.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/shaders/planet_atmo.gdshader": {
+			"mode": 0,
+			"path": "res://art/shaders/planet_atmo.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/shaders/planet_clouds.gdshader": {
+			"mode": 0,
+			"path": "res://art/shaders/planet_clouds.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/shaders/planet_verdance.gdshader": {
+			"mode": 0,
+			"path": "res://art/shaders/planet_verdance.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/shaders/pod_paint.gdshader": {
+			"mode": 0,
+			"path": "res://art/shaders/pod_paint.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/shaders/puddle.gdshader": {
+			"mode": 0,
+			"path": "res://art/shaders/puddle.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/shaders/rocket_plume.gdshader": {
+			"mode": 0,
+			"path": "res://art/shaders/rocket_plume.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/shaders/shuttle_decal.gdshader": {
+			"mode": 0,
+			"path": "res://art/shaders/shuttle_decal.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/shaders/shuttle_hull.gdshader": {
+			"mode": 0,
+			"path": "res://art/shaders/shuttle_hull.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/shaders/shuttle_metal.gdshader": {
+			"mode": 0,
+			"path": "res://art/shaders/shuttle_metal.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/shaders/shuttle_scorch.gdshader": {
+			"mode": 0,
+			"path": "res://art/shaders/shuttle_scorch.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/shaders/shuttle_tile.gdshader": {
+			"mode": 0,
+			"path": "res://art/shaders/shuttle_tile.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/shaders/smoke_plume.gdshader": {
+			"mode": 0,
+			"path": "res://art/shaders/smoke_plume.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/shaders/sun_disc.gdshader": {
+			"mode": 0,
+			"path": "res://art/shaders/sun_disc.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/shaders/tractor_beam.gdshader": {
+			"mode": 0,
+			"path": "res://art/shaders/tractor_beam.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/shaders/worker_far.gdshader": {
+			"mode": 0,
+			"path": "res://art/shaders/worker_far.gdshader",
+			"type": "shader"
+		},
+		"sh:res://art/shaders/worn_metal.gdshader": {
+			"mode": 0,
+			"path": "res://art/shaders/worn_metal.gdshader",
+			"type": "shader"
+		},
+		"sh:res://planet/sites/sphere_water.gdshader": {
+			"mode": 0,
+			"path": "res://planet/sites/sphere_water.gdshader",
+			"type": "shader"
+		},
+		"sh:res://planet/sphere/sphere_ground.gdshader": {
+			"mode": 0,
+			"path": "res://planet/sphere/sphere_ground.gdshader",
+			"type": "shader"
+		},
+		"sh:res://planet/sphere/sphere_shell.gdshader": {
+			"mode": 0,
+			"path": "res://planet/sphere/sphere_shell.gdshader",
+			"type": "shader"
+		},
+		"sh:res://plants/flora.gdshader": {
+			"mode": 0,
+			"path": "res://plants/flora.gdshader",
+			"type": "shader"
+		}
+	}
+}
