@@ -38,6 +38,36 @@ func test_data_is_whole() -> void:
 	assert_true(str(s.get("body", "")) != "" and str(s.get("title", "")) != "")
 
 
+func test_every_world_has_one_persons_set() -> void:
+	var all_ids: Array = []
+	for pid: String in Treasures.planets():
+		var pc: Dictionary = Treasures.planet_cfg(pid)
+		assert_ne(str(pc.get("owner", "")), "", "%s has an owner" % pid)
+		var s: Dictionary = pc.get("set", {})
+		assert_true(str(s.get("title", "")) != "" and str(s.get("body", "")) != "" and str(s.get("done", "")) != "", "%s has its letter" % pid)
+		assert_gt(Treasures.total_on(pid), 0)
+		for d: Dictionary in Treasures.list(pid):
+			assert_false(str(d["id"]) in all_ids, "%s is used once in the whole game" % d["id"])
+			all_ids.append(str(d["id"]))
+			assert_eq(Treasures.planet_of(str(d["id"])), pid)
+			var n: Node3D = TreasureProps.build(str(d["kind"]))
+			assert_gt(n.find_children("*", "MeshInstance3D", true, false).size(), 2, "%s has a model of its own" % d["kind"])
+			n.free()
+			for k: String in ["note", "hint", "name"]:
+				assert_false(str(d[k]).contains(" - ") or str(d[k]).contains("—"), "%s %s: no dashes as punctuation" % [d["id"], k])
+				assert_false(str(d[k]).to_lower().contains("junk"), "%s %s: trash, never junk" % [d["id"], k])
+		assert_false(str(s.get("body", "")).contains("—"), "%s letter: no dashes" % pid)
+	for pid2: String in ["ochre", "tidewell", "rime", "anvil"]:
+		assert_true(pid2 in Treasures.planets(), "%s has treasures" % pid2)
+
+
+func test_shelf_lists_every_world_with_a_find() -> void:
+	assert_eq(TreasureShelf.shelf_planets("verdance"), ["verdance"] as Array[String])
+	Treasures.keep("lunch_tin")
+	assert_eq(TreasureShelf.shelf_planets("verdance"), ["verdance", "ochre"] as Array[String])
+	assert_ne(TreasureShelf.base_label("ochre", 1), "", "a world without named bases still says where")
+
+
 func test_keep_once_and_set_letter() -> void:
 	assert_eq(Treasures.found_on("verdance"), 0)
 	assert_eq(Treasures.set_doc("verdance"), {}, "no letter before the set is done")

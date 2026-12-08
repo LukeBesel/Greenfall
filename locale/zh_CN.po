@@ -2209,19 +2209,19 @@ msgstr "空格  暂停   ·   Esc  跳过"
 
 #: story/treasures.gd:264
 msgid "E   Pick up the CD"
-msgstr ""
+msgstr "E   捡起CD"
 
 #: story/treasures.gd:265
 msgid "E   Pick up the %s"
-msgstr ""
+msgstr "E   捡起%s"
 
 #: story/treasures.gd:407
 msgid "Found: %s. Kept in Pause > Keepsakes > Treasures."
-msgstr ""
+msgstr "找到了：%s。收在 暂停 > 纪念品 > 宝物 里。"
 
 #: story/treasures.gd:417
 msgid "New CD: %s. Press %s to play it any time."
-msgstr ""
+msgstr "新CD：%s。按 %s 随时播放。"
 
 #: story/tutorial.gd:10
 msgid "Fix the Settlers' old bench: press  {interact}"
@@ -3952,7 +3952,7 @@ msgid "%d / %d entries"
 msgstr "条目 %d / %d"
 
 #: ui/codex_screen.gd:347 ui/codex_screen.gd:467 ui/codex_screen.gd:633
-#: ui/codex_screen.gd:648 ui/treasure_shelf.gd:69
+#: ui/codex_screen.gd:648 ui/treasure_shelf.gd:90
 msgid "Not found yet"
 msgstr "尚未发现"
 
@@ -4323,7 +4323,7 @@ msgstr "%d 个委托已就绪  ·  到工作台领取"
 
 #: ui/extras_cd_list.gd:38
 msgid "Hidden under the trash in %s"
-msgstr ""
+msgstr "藏在%s的垃圾下面"
 
 #: ui/extras_cd_list.gd:39
 msgid "Found on %s"
@@ -4351,7 +4351,7 @@ msgstr "演奏：%s，来自%s"
 
 #: ui/extras_cd_list.gd:92
 msgid "Not found yet: %s."
-msgstr ""
+msgstr "尚未发现：%s。"
 
 #: ui/extras_cd_list.gd:95 ui/tunes_picker.gd:141
 msgid "Now playing: %s by %s"
@@ -4407,7 +4407,7 @@ msgstr "清理时，瓦砾中会出现新的CD。每个星球都藏着自己的C
 
 #: ui/extras_panel.gd:9
 msgid "Treasures"
-msgstr ""
+msgstr "宝物"
 
 #: ui/extras_panel.gd:9 data/camp.json:builds.radio.name
 msgid "CD Player"
@@ -6460,29 +6460,33 @@ msgstr "通过望远镜记录：%s。图鉴新条目。"
 msgid "Codex: %s"
 msgstr "图鉴：%s"
 
-#: ui/treasure_shelf.gd:41
+#: ui/treasure_shelf.gd:62
 msgid "%s's things"
-msgstr ""
+msgstr "%s的东西"
 
-#: ui/treasure_shelf.gd:41
+#: ui/treasure_shelf.gd:62
 msgid "TREASURES"
-msgstr ""
-
-#: ui/treasure_shelf.gd:44
-msgid "%d of %d found"
-msgstr ""
+msgstr "宝物"
 
 #: ui/treasure_shelf.gd:65
-msgid "Nothing to show yet."
-msgstr ""
-
-#: ui/treasure_shelf.gd:72
-msgid "Found in %s"
-msgstr ""
+msgid "%d of %d found"
+msgstr "已找到 %d / %d"
 
 #: ui/treasure_shelf.gd:86
+msgid "Nothing to show yet."
+msgstr "这里还什么都没有。"
+
+#: ui/treasure_shelf.gd:93
+msgid "Found in %s"
+msgstr "在%s找到"
+
+#: ui/treasure_shelf.gd:107
 msgid "Read the letter"
-msgstr ""
+msgstr "读这封信"
+
+#: ui/treasure_shelf.gd:144
+msgid "%s, base %d"
+msgstr "%s，第 %d 座基地"
 
 #: ui/tunes_picker.gd:42 ui/tunes_picker.gd:76
 msgid "RADIO"
@@ -15071,7 +15075,7 @@ msgstr "洁白的双转子粉碎机，带一道扫描缝。每个垃圾块都会
 
 #: data/treasures.json:planets.verdance.set.title
 msgid "To whoever finds my things"
-msgstr ""
+msgstr "给找到我东西的人"
 
 #: data/treasures.json:planets.verdance.set.body
 msgid ""
@@ -15083,82 +15087,329 @@ msgid ""
 "\n"
 "From Nell (I'm 9)"
 msgstr ""
+"如果你在读这封信，你就是找到了我的火箭、奶奶的豆子、爸爸的哨子，还有我别的所有东西。谢谢你帮我把它们保管好。\n"
+"\n"
+"我们得在大船上睡一阵子。妈妈说，等我们醒来，镇上就干净了，会有人一直照看着它。\n"
+"\n"
+"请把豆子种下去。请不要把火箭拧四圈。\n"
+"\n"
+"妮尔（我9岁）"
 
 #: data/treasures.json:planets.verdance.set.done
 msgid "All of Nell's things are safe. When the Settlers wake, Lumi can give them back."
-msgstr ""
+msgstr "妮尔的东西都安全了。等定居者醒来，Lumi 就能把它们还给她。"
 
 #: data/treasures.json:planets.verdance.treasures[tin_rocket].name
 msgid "Tin Rocket"
-msgstr ""
+msgstr "铁皮火箭"
 
 #: data/treasures.json:planets.verdance.treasures[tin_rocket].note
 msgid "Nell's rocket. It goes up if you wind it three times. Not four."
-msgstr ""
+msgstr "妮尔的火箭。拧三圈它就会飞起来。不要拧四圈。"
 
 #: data/treasures.json:planets.verdance.treasures[tin_rocket].hint
 msgid "Under the trash close to the Landing Yard pad."
-msgstr ""
+msgstr "在降落场发射台附近的垃圾下面。"
 
 #: data/treasures.json:planets.verdance.treasures[seed_tin].name
 msgid "Gran's Seed Tin"
-msgstr ""
+msgstr "奶奶的种子罐"
 
 #: data/treasures.json:planets.verdance.treasures[seed_tin].note
 msgid "Runner beans from Gran's garden. Plant them after it rains."
-msgstr ""
+msgstr "奶奶菜园里留下的豆种。下过雨再种。"
 
 #: data/treasures.json:planets.verdance.treasures[seed_tin].hint
 msgid "Under the trash somewhere in Garden Row."
-msgstr ""
+msgstr "在花园街某处的垃圾下面。"
 
 #: data/treasures.json:planets.verdance.treasures[work_whistle].name
 msgid "Work Whistle"
-msgstr ""
+msgstr "工作哨子"
 
 #: data/treasures.json:planets.verdance.treasures[work_whistle].note
 msgid "Dad blew this at the end of every shift. Two short and one long means home time."
-msgstr ""
+msgstr "爸爸每次下班都会吹它。两短一长，就是该回家了。"
 
 #: data/treasures.json:planets.verdance.treasures[work_whistle].hint
 msgid "Under the trash somewhere in Gantry Works."
-msgstr ""
+msgstr "在龙门工厂某处的垃圾下面。"
 
 #: data/treasures.json:planets.verdance.treasures[hand_radio].name
 msgid "Hand Radio"
-msgstr ""
+msgstr "对讲机"
 
 #: data/treasures.json:planets.verdance.treasures[hand_radio].note
 msgid "Channel 4 is ours. Say \"over\" when you stop talking."
-msgstr ""
+msgstr "4频道是我们的。说完话要说“完毕”。"
 
 #: data/treasures.json:planets.verdance.treasures[hand_radio].hint
 msgid "Under the trash somewhere in Signal Heights."
-msgstr ""
+msgstr "在信号高地某处的垃圾下面。"
 
 #: data/treasures.json:planets.verdance.treasures[ride_token].name
 msgid "Ride Token"
-msgstr ""
+msgstr "游乐券"
 
 #: data/treasures.json:planets.verdance.treasures[ride_token].note
 msgid "One free ride on the Big Wheel. Saving it for when the wheel turns again."
-msgstr ""
+msgstr "可以免费坐一次摩天轮。我要留到摩天轮再转起来的时候用。"
 
 #: data/treasures.json:planets.verdance.treasures[ride_token].hint
 msgid "Under the trash somewhere in the Fairground."
-msgstr ""
+msgstr "在游乐场某处的垃圾下面。"
 
 #: data/treasures.json:planets.verdance.treasures[harmonica].name
 msgid "Harmonica"
-msgstr ""
+msgstr "口琴"
 
 #: data/treasures.json:planets.verdance.treasures[harmonica].note
 msgid "Mum played this on the roof at night. I only know one song on it."
-msgstr ""
+msgstr "妈妈晚上会在屋顶上吹它。我只会吹一首曲子。"
 
 #: data/treasures.json:planets.verdance.treasures[harmonica].hint
 msgid "Under the trash somewhere in Stack Works."
+msgstr "在烟囱工厂某处的垃圾下面。"
+
+#: data/treasures.json:planets.ochre.set.title
+msgid "Last shift"
+msgstr "最后一班"
+
+#: data/treasures.json:planets.ochre.set.body
+msgid ""
+"We dug the first pit here. Then the second, then the ninth. They told us the mirrors would make enough glass for a city. Mostly they made money.\n"
+"\n"
+"If anyone comes after us, the shift board is by the north ramp. Every tag on it went home. I checked.\n"
+"\n"
+"Sam, B shift"
 msgstr ""
+"这里的第一个矿坑是我们挖的。然后是第二个，再后来是第九个。他们说那些镜子能造出够一座城用的玻璃。结果造出来的大多是钱。\n"
+"\n"
+"要是有人在我们之后来，下井牌板就在北边坡道旁。上面的牌子全都摘掉了，人都回家了。我查过。\n"
+"\n"
+"萨姆，B班"
+
+#: data/treasures.json:planets.ochre.set.done
+msgid "Sam's things are safe on the shelf."
+msgstr "萨姆的东西都好好地放在架子上了。"
+
+#: data/treasures.json:planets.ochre.treasures[lunch_tin].name
+msgid "Sam's Lunch Tin"
+msgstr "萨姆的饭盒"
+
+#: data/treasures.json:planets.ochre.treasures[lunch_tin].note
+msgid "Sam Okafor, B shift. If you eat my sandwich I will know."
+msgstr "萨姆·奥卡福，B班。谁吃了我的三明治，我会知道的。"
+
+#: data/treasures.json:planets.ochre.treasures[lunch_tin].hint
+msgid "Under the trash near Ochre's first base."
+msgstr "在 Ochre 第一座基地附近的垃圾下面。"
+
+#: data/treasures.json:planets.ochre.treasures[shift_tally].name
+msgid "Shift Tally"
+msgstr "下井牌"
+
+#: data/treasures.json:planets.ochre.treasures[shift_tally].note
+msgid "Hang it on the board going down, take it off coming up. That's how they know you're out."
+msgstr "下井时挂到牌板上，上井时摘下来。这样他们就知道你出来了。"
+
+#: data/treasures.json:planets.ochre.treasures[shift_tally].hint
+msgid "Under the trash at Ochre's second base."
+msgstr "在 Ochre 第二座基地的垃圾下面。"
+
+#: data/treasures.json:planets.ochre.treasures[dust_goggles].name
+msgid "Dust Goggles"
+msgstr "防尘护目镜"
+
+#: data/treasures.json:planets.ochre.treasures[dust_goggles].note
+msgid "Second sun's up at ten. Don't look at either of them."
+msgstr "第二个太阳十点升起。两个都别看。"
+
+#: data/treasures.json:planets.ochre.treasures[dust_goggles].hint
+msgid "Under the trash at Ochre's third base."
+msgstr "在 Ochre 第三座基地的垃圾下面。"
+
+#: data/treasures.json:planets.tidewell.set.title
+msgid "Leave the radio on"
+msgstr "让电台一直开着"
+
+#: data/treasures.json:planets.tidewell.set.body
+msgid ""
+"The last boat went this morning. I said I'd stay a while and keep the radio going, so anyone looking for us knows where to come.\n"
+"\n"
+"We planted mangroves along the south shore. They hold the mud when the tide comes in.\n"
+"\n"
+"If you can hear this, the islands are still here.\n"
+"\n"
+"Ruth, Tidewell Light"
+msgstr ""
+"最后一班船今天早上走了。我说我会再留一阵，让电台一直开着，这样找我们的人就知道该往哪儿来。\n"
+"\n"
+"我们在南岸种了红树林。涨潮的时候，它们能把泥留住。\n"
+"\n"
+"如果你听得到这个，说明这些岛还在。\n"
+"\n"
+"露丝，Tidewell 灯塔"
+
+#: data/treasures.json:planets.tidewell.set.done
+msgid "Ruth's things are safe. Her radio is still calling."
+msgstr "露丝的东西都安全了。她的电台还在呼叫。"
+
+#: data/treasures.json:planets.tidewell.treasures[keeper_log].name
+msgid "Keeper's Log"
+msgstr "守塔人日志"
+
+#: data/treasures.json:planets.tidewell.treasures[keeper_log].note
+msgid "Wind west, rain, radio on. Same as yesterday. Same as tomorrow, I expect."
+msgstr "西风，有雨，电台开着。和昨天一样。我想明天也一样。"
+
+#: data/treasures.json:planets.tidewell.treasures[keeper_log].hint
+msgid "Under the trash near Tidewell's first base."
+msgstr "在 Tidewell 第一座基地附近的垃圾下面。"
+
+#: data/treasures.json:planets.tidewell.treasures[oil_can].name
+msgid "Lamp Oil Can"
+msgstr "灯油罐"
+
+#: data/treasures.json:planets.tidewell.treasures[oil_can].note
+msgid "The lamp takes a can a week. Two in a storm."
+msgstr "灯一周用一罐油。遇上风暴要两罐。"
+
+#: data/treasures.json:planets.tidewell.treasures[oil_can].hint
+msgid "Under the trash at Tidewell's second base."
+msgstr "在 Tidewell 第二座基地的垃圾下面。"
+
+#: data/treasures.json:planets.tidewell.treasures[headset].name
+msgid "Radio Headset"
+msgstr "无线电耳机"
+
+#: data/treasures.json:planets.tidewell.treasures[headset].note
+msgid "Channel 9, every hour on the hour. Somebody might be listening."
+msgstr "9频道，每个整点。也许有人在听。"
+
+#: data/treasures.json:planets.tidewell.treasures[headset].hint
+msgid "Under the trash at Tidewell's third base."
+msgstr "在 Tidewell 第三座基地的垃圾下面。"
+
+#: data/treasures.json:planets.rime.set.title
+msgid "Where the heat went"
+msgstr "热都去哪儿了"
+
+#: data/treasures.json:planets.rime.set.body
+msgid ""
+"We drilled for the heat, piped it up and sent it off on the ships. Every year the lakes got colder. The office said that was expected.\n"
+"\n"
+"I kept the readings in the hut by the hot springs, in case somebody wants to know what it used to be like.\n"
+"\n"
+"Tomas"
+msgstr ""
+"我们钻井取热，用管道抽上来，再装船运走。湖水一年比一年冷。公司说这在预料之中。\n"
+"\n"
+"我把读数记录留在了温泉旁边的小屋里，万一有人想知道这里以前是什么样子。\n"
+"\n"
+"托马斯"
+
+#: data/treasures.json:planets.rime.set.done
+msgid "Tomas's things are safe on the shelf."
+msgstr "托马斯的东西都好好地放在架子上了。"
+
+#: data/treasures.json:planets.rime.treasures[thermos].name
+msgid "Thermos"
+msgstr "保温瓶"
+
+#: data/treasures.json:planets.rime.treasures[thermos].note
+msgid "Coffee, black. Up top it goes cold in four minutes, so drink it below."
+msgstr "黑咖啡。在地面上四分钟就凉了，所以在下面喝。"
+
+#: data/treasures.json:planets.rime.treasures[thermos].hint
+msgid "Under the trash near Rime's first base."
+msgstr "在 Rime 第一座基地附近的垃圾下面。"
+
+#: data/treasures.json:planets.rime.treasures[mitten].name
+msgid "One Mitten"
+msgstr "一只手套"
+
+#: data/treasures.json:planets.rime.treasures[mitten].note
+msgid "Lost the other one down borehole six. Don't go after it."
+msgstr "另一只掉进六号钻孔了。别去捡。"
+
+#: data/treasures.json:planets.rime.treasures[mitten].hint
+msgid "Under the trash at Rime's second base."
+msgstr "在 Rime 第二座基地的垃圾下面。"
+
+#: data/treasures.json:planets.rime.treasures[pocket_thermometer].name
+msgid "Pocket Thermometer"
+msgstr "袖珍温度计"
+
+#: data/treasures.json:planets.rime.treasures[pocket_thermometer].note
+msgid "The lake read 31 degrees the year I came. Look at it now."
+msgstr "我来的那年，湖水有31度。看看现在。"
+
+#: data/treasures.json:planets.rime.treasures[pocket_thermometer].hint
+msgid "Under the trash at Rime's third base."
+msgstr "在 Rime 第三座基地的垃圾下面。"
+
+#: data/treasures.json:planets.anvil.set.title
+msgid "To whoever cleans up"
+msgstr "给来收拾的人"
+
+#: data/treasures.json:planets.anvil.set.body
+msgid ""
+"I worked in Accounts for thirty one years. I added up four worlds, and every year the numbers were good, so nobody asked what was under them.\n"
+"\n"
+"I'm asking now. I'm sorry it's late.\n"
+"\n"
+"The counting robot in the basement doesn't know the company closed. Please tell it it can stop.\n"
+"\n"
+"Edwin Marsh"
+msgstr ""
+"我在会计部干了三十一年。我把四个世界的账加在一起，每年数字都很好看，所以没人问过数字底下是什么。\n"
+"\n"
+"现在我来问。对不起，晚了。\n"
+"\n"
+"地下室那台计数机器人不知道公司已经关门了。请告诉它，它可以停下了。\n"
+"\n"
+"埃德温·马什"
+
+#: data/treasures.json:planets.anvil.set.done
+msgid "Edwin's things are safe. The counting can stop."
+msgstr "埃德温的东西都安全了。计数可以停下了。"
+
+#: data/treasures.json:planets.anvil.treasures[approved_stamp].name
+msgid "Approved Stamp"
+msgstr "批准印章"
+
+#: data/treasures.json:planets.anvil.treasures[approved_stamp].note
+msgid "I must have used it ten thousand times. I never once read what was under it."
+msgstr "我大概盖过一万次。从来没有读过一次章下面写的是什么。"
+
+#: data/treasures.json:planets.anvil.treasures[approved_stamp].hint
+msgid "Under the trash near Anvil's first base."
+msgstr "在 Anvil 第一座基地附近的垃圾下面。"
+
+#: data/treasures.json:planets.anvil.treasures[adding_roll].name
+msgid "Adding Machine Roll"
+msgstr "计算器纸卷"
+
+#: data/treasures.json:planets.anvil.treasures[adding_roll].note
+msgid "Every world, added up. The total was always good."
+msgstr "每个世界的账，都加在一起。总数一直很好看。"
+
+#: data/treasures.json:planets.anvil.treasures[adding_roll].hint
+msgid "Under the trash at Anvil's second base."
+msgstr "在 Anvil 第二座基地的垃圾下面。"
+
+#: data/treasures.json:planets.anvil.treasures[name_plate].name
+msgid "Desk Nameplate"
+msgstr "桌牌"
+
+#: data/treasures.json:planets.anvil.treasures[name_plate].note
+msgid "E. Marsh, Accounts. Third floor, by the window that doesn't open."
+msgstr "E. 马什，会计部。三楼，那扇打不开的窗户旁边。"
+
+#: data/treasures.json:planets.anvil.treasures[name_plate].hint
+msgid "Under the trash at Anvil's third base."
+msgstr "在 Anvil 第三座基地的垃圾下面。"
 
 #: data/upgrades.json:upgrades[baler].name
 msgid "Baler"

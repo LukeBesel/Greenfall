@@ -35,7 +35,7 @@ static func _where(id: String) -> String:
 	var pid: String = Tunes.found_on(id)
 	var site: int = Treasures.cd_site(pid, id)
 	if site >= 0:
-		return _t("Hidden under the trash in %s") % HubPlan.hub_name(pid, site)
+		return _t("Hidden under the trash in %s") % TreasureShelf.base_label(pid, site)
 	return _t("Found on %s") % Tunes.planet_name(pid)
 
 

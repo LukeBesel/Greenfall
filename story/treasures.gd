@@ -262,7 +262,7 @@ func _spawn(p: Dictionary, d: Dictionary) -> void:
 func _prompt(e: Dictionary) -> String:
 	if e["def"].has("cd"):
 		return tr("E   Pick up the CD")
-	return tr("E   Pick up the %s") % tr(str(e["def"].get("name", ""))).to_lower()
+	return tr("E   Pick up the %s") % tr(str(e["def"].get("name", "")))
 
 
 func _shown(e: Dictionary) -> bool:

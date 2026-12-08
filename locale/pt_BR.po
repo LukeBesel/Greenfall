@@ -2215,19 +2215,19 @@ msgstr "Espaço  pausar   ·   Esc  pular"
 
 #: story/treasures.gd:264
 msgid "E   Pick up the CD"
-msgstr ""
+msgstr "E   Pegar o CD"
 
 #: story/treasures.gd:265
 msgid "E   Pick up the %s"
-msgstr ""
+msgstr "E   Pegar: %s"
 
 #: story/treasures.gd:407
 msgid "Found: %s. Kept in Pause > Keepsakes > Treasures."
-msgstr ""
+msgstr "Encontrado: %s. Guardado em Pausa > Lembranças > Tesouros."
 
 #: story/treasures.gd:417
 msgid "New CD: %s. Press %s to play it any time."
-msgstr ""
+msgstr "Novo CD: %s. Aperte %s para ouvir quando quiser."
 
 #: story/tutorial.gd:10
 msgid "Fix the Settlers' old bench: press  {interact}"
@@ -3966,7 +3966,7 @@ msgid "%d / %d entries"
 msgstr "%d / %d entradas"
 
 #: ui/codex_screen.gd:347 ui/codex_screen.gd:467 ui/codex_screen.gd:633
-#: ui/codex_screen.gd:648 ui/treasure_shelf.gd:69
+#: ui/codex_screen.gd:648 ui/treasure_shelf.gd:90
 msgid "Not found yet"
 msgstr "Ainda não encontrado"
 
@@ -4339,7 +4339,7 @@ msgstr "%d PEDIDOS PRONTOS  ·  receba na bancada"
 
 #: ui/extras_cd_list.gd:38
 msgid "Hidden under the trash in %s"
-msgstr ""
+msgstr "Escondido debaixo do lixo em %s"
 
 #: ui/extras_cd_list.gd:39
 msgid "Found on %s"
@@ -4367,7 +4367,7 @@ msgstr "de %s, de %s"
 
 #: ui/extras_cd_list.gd:92
 msgid "Not found yet: %s."
-msgstr ""
+msgstr "Ainda não encontrado: %s."
 
 #: ui/extras_cd_list.gd:95 ui/tunes_picker.gd:141
 msgid "Now playing: %s by %s"
@@ -4423,7 +4423,7 @@ msgstr "Novos CDs aparecem no entulho enquanto você limpa. Cada planeta esconde
 
 #: ui/extras_panel.gd:9
 msgid "Treasures"
-msgstr ""
+msgstr "Tesouros"
 
 #: ui/extras_panel.gd:9 data/camp.json:builds.radio.name
 msgid "CD Player"
@@ -6477,29 +6477,33 @@ msgstr "Registrado pelo telescópio: %s. Nova entrada no Códice."
 msgid "Codex: %s"
 msgstr "Códice: %s"
 
-#: ui/treasure_shelf.gd:41
+#: ui/treasure_shelf.gd:62
 msgid "%s's things"
-msgstr ""
+msgstr "As coisas de %s"
 
-#: ui/treasure_shelf.gd:41
+#: ui/treasure_shelf.gd:62
 msgid "TREASURES"
-msgstr ""
-
-#: ui/treasure_shelf.gd:44
-msgid "%d of %d found"
-msgstr ""
+msgstr "TESOUROS"
 
 #: ui/treasure_shelf.gd:65
-msgid "Nothing to show yet."
-msgstr ""
-
-#: ui/treasure_shelf.gd:72
-msgid "Found in %s"
-msgstr ""
+msgid "%d of %d found"
+msgstr "%d de %d encontrados"
 
 #: ui/treasure_shelf.gd:86
+msgid "Nothing to show yet."
+msgstr "Nada para mostrar ainda."
+
+#: ui/treasure_shelf.gd:93
+msgid "Found in %s"
+msgstr "Encontrado em %s"
+
+#: ui/treasure_shelf.gd:107
 msgid "Read the letter"
-msgstr ""
+msgstr "Ler a carta"
+
+#: ui/treasure_shelf.gd:144
+msgid "%s, base %d"
+msgstr "%s, base %d"
 
 #: ui/tunes_picker.gd:42 ui/tunes_picker.gd:76
 msgid "RADIO"
@@ -15088,7 +15092,7 @@ msgstr "Um triturador branco e limpo com rotores duplos e uma faixa de scanner. 
 
 #: data/treasures.json:planets.verdance.set.title
 msgid "To whoever finds my things"
-msgstr ""
+msgstr "Para quem achar as minhas coisas"
 
 #: data/treasures.json:planets.verdance.set.body
 msgid ""
@@ -15100,82 +15104,329 @@ msgid ""
 "\n"
 "From Nell (I'm 9)"
 msgstr ""
+"Se você está lendo isto, achou o meu foguete e os feijões da vovó e o apito do papai e todas as minhas outras coisas. Obrigada por cuidar delas.\n"
+"\n"
+"A gente tem que dormir na nave grande por um tempo. A mamãe diz que a cidade vai estar limpa quando a gente acordar e que alguém vai ter cuidado dela.\n"
+"\n"
+"Por favor, plante os feijões. Por favor, não dê corda no foguete quatro vezes.\n"
+"\n"
+"Da Nell (tenho 9 anos)"
 
 #: data/treasures.json:planets.verdance.set.done
 msgid "All of Nell's things are safe. When the Settlers wake, Lumi can give them back."
-msgstr ""
+msgstr "Todas as coisas da Nell estão seguras. Quando os Colonos acordarem, Lumi pode devolver tudo."
 
 #: data/treasures.json:planets.verdance.treasures[tin_rocket].name
 msgid "Tin Rocket"
-msgstr ""
+msgstr "Foguete de lata"
 
 #: data/treasures.json:planets.verdance.treasures[tin_rocket].note
 msgid "Nell's rocket. It goes up if you wind it three times. Not four."
-msgstr ""
+msgstr "O foguete da Nell. Ele sobe se você der corda três vezes. Quatro não."
 
 #: data/treasures.json:planets.verdance.treasures[tin_rocket].hint
 msgid "Under the trash close to the Landing Yard pad."
-msgstr ""
+msgstr "Debaixo do lixo, perto da plataforma do Pátio de pouso."
 
 #: data/treasures.json:planets.verdance.treasures[seed_tin].name
 msgid "Gran's Seed Tin"
-msgstr ""
+msgstr "Lata de sementes da vovó"
 
 #: data/treasures.json:planets.verdance.treasures[seed_tin].note
 msgid "Runner beans from Gran's garden. Plant them after it rains."
-msgstr ""
+msgstr "Feijões da horta da vovó. Plante depois que chover."
 
 #: data/treasures.json:planets.verdance.treasures[seed_tin].hint
 msgid "Under the trash somewhere in Garden Row."
-msgstr ""
+msgstr "Debaixo do lixo, em algum lugar da Rua dos Jardins."
 
 #: data/treasures.json:planets.verdance.treasures[work_whistle].name
 msgid "Work Whistle"
-msgstr ""
+msgstr "Apito de trabalho"
 
 #: data/treasures.json:planets.verdance.treasures[work_whistle].note
 msgid "Dad blew this at the end of every shift. Two short and one long means home time."
-msgstr ""
+msgstr "O papai tocava no fim de cada turno. Dois curtos e um longo quer dizer hora de ir pra casa."
 
 #: data/treasures.json:planets.verdance.treasures[work_whistle].hint
 msgid "Under the trash somewhere in Gantry Works."
-msgstr ""
+msgstr "Debaixo do lixo, em algum lugar do Estaleiro do Pórtico."
 
 #: data/treasures.json:planets.verdance.treasures[hand_radio].name
 msgid "Hand Radio"
-msgstr ""
+msgstr "Rádio de mão"
 
 #: data/treasures.json:planets.verdance.treasures[hand_radio].note
 msgid "Channel 4 is ours. Say \"over\" when you stop talking."
-msgstr ""
+msgstr "O canal 4 é o nosso. Diga \"câmbio\" quando parar de falar."
 
 #: data/treasures.json:planets.verdance.treasures[hand_radio].hint
 msgid "Under the trash somewhere in Signal Heights."
-msgstr ""
+msgstr "Debaixo do lixo, em algum lugar dos Altos do Sinal."
 
 #: data/treasures.json:planets.verdance.treasures[ride_token].name
 msgid "Ride Token"
-msgstr ""
+msgstr "Ficha do parque"
 
 #: data/treasures.json:planets.verdance.treasures[ride_token].note
 msgid "One free ride on the Big Wheel. Saving it for when the wheel turns again."
-msgstr ""
+msgstr "Uma volta grátis na roda-gigante. Estou guardando para quando a roda girar de novo."
 
 #: data/treasures.json:planets.verdance.treasures[ride_token].hint
 msgid "Under the trash somewhere in the Fairground."
-msgstr ""
+msgstr "Debaixo do lixo, em algum lugar do Parque de diversões."
 
 #: data/treasures.json:planets.verdance.treasures[harmonica].name
 msgid "Harmonica"
-msgstr ""
+msgstr "Gaita"
 
 #: data/treasures.json:planets.verdance.treasures[harmonica].note
 msgid "Mum played this on the roof at night. I only know one song on it."
-msgstr ""
+msgstr "A mamãe tocava no telhado de noite. Eu só sei uma música nela."
 
 #: data/treasures.json:planets.verdance.treasures[harmonica].hint
 msgid "Under the trash somewhere in Stack Works."
+msgstr "Debaixo do lixo, em algum lugar da Fábrica da Chaminé."
+
+#: data/treasures.json:planets.ochre.set.title
+msgid "Last shift"
+msgstr "Último turno"
+
+#: data/treasures.json:planets.ochre.set.body
+msgid ""
+"We dug the first pit here. Then the second, then the ninth. They told us the mirrors would make enough glass for a city. Mostly they made money.\n"
+"\n"
+"If anyone comes after us, the shift board is by the north ramp. Every tag on it went home. I checked.\n"
+"\n"
+"Sam, B shift"
 msgstr ""
+"Abrimos a primeira cava aqui. Depois a segunda, depois a nona. Disseram que os espelhos iam fazer vidro para uma cidade inteira. O que mais fizeram foi dinheiro.\n"
+"\n"
+"Se alguém vier depois da gente, o quadro de turnos fica perto da rampa norte. Todas as plaquetas do quadro voltaram para casa. Eu conferi.\n"
+"\n"
+"Sam, turno B"
+
+#: data/treasures.json:planets.ochre.set.done
+msgid "Sam's things are safe on the shelf."
+msgstr "As coisas do Sam estão seguras na prateleira."
+
+#: data/treasures.json:planets.ochre.treasures[lunch_tin].name
+msgid "Sam's Lunch Tin"
+msgstr "Marmita do Sam"
+
+#: data/treasures.json:planets.ochre.treasures[lunch_tin].note
+msgid "Sam Okafor, B shift. If you eat my sandwich I will know."
+msgstr "Sam Okafor, turno B. Se você comer meu sanduíche, eu vou saber."
+
+#: data/treasures.json:planets.ochre.treasures[lunch_tin].hint
+msgid "Under the trash near Ochre's first base."
+msgstr "Debaixo do lixo, perto da primeira base de Ochre."
+
+#: data/treasures.json:planets.ochre.treasures[shift_tally].name
+msgid "Shift Tally"
+msgstr "Plaqueta de turno"
+
+#: data/treasures.json:planets.ochre.treasures[shift_tally].note
+msgid "Hang it on the board going down, take it off coming up. That's how they know you're out."
+msgstr "Pendure no quadro na descida e tire na subida. É assim que eles sabem que você saiu."
+
+#: data/treasures.json:planets.ochre.treasures[shift_tally].hint
+msgid "Under the trash at Ochre's second base."
+msgstr "Debaixo do lixo, na segunda base de Ochre."
+
+#: data/treasures.json:planets.ochre.treasures[dust_goggles].name
+msgid "Dust Goggles"
+msgstr "Óculos contra poeira"
+
+#: data/treasures.json:planets.ochre.treasures[dust_goggles].note
+msgid "Second sun's up at ten. Don't look at either of them."
+msgstr "O segundo sol nasce às dez. Não olhe para nenhum dos dois."
+
+#: data/treasures.json:planets.ochre.treasures[dust_goggles].hint
+msgid "Under the trash at Ochre's third base."
+msgstr "Debaixo do lixo, na terceira base de Ochre."
+
+#: data/treasures.json:planets.tidewell.set.title
+msgid "Leave the radio on"
+msgstr "Deixe o rádio ligado"
+
+#: data/treasures.json:planets.tidewell.set.body
+msgid ""
+"The last boat went this morning. I said I'd stay a while and keep the radio going, so anyone looking for us knows where to come.\n"
+"\n"
+"We planted mangroves along the south shore. They hold the mud when the tide comes in.\n"
+"\n"
+"If you can hear this, the islands are still here.\n"
+"\n"
+"Ruth, Tidewell Light"
+msgstr ""
+"O último barco saiu hoje de manhã. Eu disse que ficaria mais um tempo e deixaria o rádio funcionando, para quem estiver procurando a gente saber aonde vir.\n"
+"\n"
+"Plantamos mangues ao longo da costa sul. Eles seguram a lama quando a maré sobe.\n"
+"\n"
+"Se você consegue ouvir isto, as ilhas ainda estão aqui.\n"
+"\n"
+"Ruth, Farol de Tidewell"
+
+#: data/treasures.json:planets.tidewell.set.done
+msgid "Ruth's things are safe. Her radio is still calling."
+msgstr "As coisas da Ruth estão seguras. O rádio dela continua chamando."
+
+#: data/treasures.json:planets.tidewell.treasures[keeper_log].name
+msgid "Keeper's Log"
+msgstr "Diário do faroleiro"
+
+#: data/treasures.json:planets.tidewell.treasures[keeper_log].note
+msgid "Wind west, rain, radio on. Same as yesterday. Same as tomorrow, I expect."
+msgstr "Vento oeste, chuva, rádio ligado. Igual a ontem. Igual a amanhã, imagino."
+
+#: data/treasures.json:planets.tidewell.treasures[keeper_log].hint
+msgid "Under the trash near Tidewell's first base."
+msgstr "Debaixo do lixo, perto da primeira base de Tidewell."
+
+#: data/treasures.json:planets.tidewell.treasures[oil_can].name
+msgid "Lamp Oil Can"
+msgstr "Lata de óleo"
+
+#: data/treasures.json:planets.tidewell.treasures[oil_can].note
+msgid "The lamp takes a can a week. Two in a storm."
+msgstr "A lâmpada gasta uma lata por semana. Duas quando tem tempestade."
+
+#: data/treasures.json:planets.tidewell.treasures[oil_can].hint
+msgid "Under the trash at Tidewell's second base."
+msgstr "Debaixo do lixo, na segunda base de Tidewell."
+
+#: data/treasures.json:planets.tidewell.treasures[headset].name
+msgid "Radio Headset"
+msgstr "Fone de rádio"
+
+#: data/treasures.json:planets.tidewell.treasures[headset].note
+msgid "Channel 9, every hour on the hour. Somebody might be listening."
+msgstr "Canal 9, toda hora em ponto. Alguém pode estar ouvindo."
+
+#: data/treasures.json:planets.tidewell.treasures[headset].hint
+msgid "Under the trash at Tidewell's third base."
+msgstr "Debaixo do lixo, na terceira base de Tidewell."
+
+#: data/treasures.json:planets.rime.set.title
+msgid "Where the heat went"
+msgstr "Para onde foi o calor"
+
+#: data/treasures.json:planets.rime.set.body
+msgid ""
+"We drilled for the heat, piped it up and sent it off on the ships. Every year the lakes got colder. The office said that was expected.\n"
+"\n"
+"I kept the readings in the hut by the hot springs, in case somebody wants to know what it used to be like.\n"
+"\n"
+"Tomas"
+msgstr ""
+"A gente perfurou atrás do calor, bombeou tudo para cima e mandou embora nas naves. Todo ano os lagos ficavam mais frios. O escritório disse que isso era esperado.\n"
+"\n"
+"Guardei as medições na cabana perto das fontes termais, caso alguém queira saber como era antes.\n"
+"\n"
+"Tomas"
+
+#: data/treasures.json:planets.rime.set.done
+msgid "Tomas's things are safe on the shelf."
+msgstr "As coisas do Tomas estão seguras na prateleira."
+
+#: data/treasures.json:planets.rime.treasures[thermos].name
+msgid "Thermos"
+msgstr "Garrafa térmica"
+
+#: data/treasures.json:planets.rime.treasures[thermos].note
+msgid "Coffee, black. Up top it goes cold in four minutes, so drink it below."
+msgstr "Café puro. Lá em cima ele esfria em quatro minutos, então tome lá embaixo."
+
+#: data/treasures.json:planets.rime.treasures[thermos].hint
+msgid "Under the trash near Rime's first base."
+msgstr "Debaixo do lixo, perto da primeira base de Rime."
+
+#: data/treasures.json:planets.rime.treasures[mitten].name
+msgid "One Mitten"
+msgstr "Uma luva"
+
+#: data/treasures.json:planets.rime.treasures[mitten].note
+msgid "Lost the other one down borehole six. Don't go after it."
+msgstr "Perdi a outra no poço seis. Não vá atrás dela."
+
+#: data/treasures.json:planets.rime.treasures[mitten].hint
+msgid "Under the trash at Rime's second base."
+msgstr "Debaixo do lixo, na segunda base de Rime."
+
+#: data/treasures.json:planets.rime.treasures[pocket_thermometer].name
+msgid "Pocket Thermometer"
+msgstr "Termômetro de bolso"
+
+#: data/treasures.json:planets.rime.treasures[pocket_thermometer].note
+msgid "The lake read 31 degrees the year I came. Look at it now."
+msgstr "O lago marcava 31 graus no ano em que eu cheguei. Olha ele agora."
+
+#: data/treasures.json:planets.rime.treasures[pocket_thermometer].hint
+msgid "Under the trash at Rime's third base."
+msgstr "Debaixo do lixo, na terceira base de Rime."
+
+#: data/treasures.json:planets.anvil.set.title
+msgid "To whoever cleans up"
+msgstr "Para quem for limpar"
+
+#: data/treasures.json:planets.anvil.set.body
+msgid ""
+"I worked in Accounts for thirty one years. I added up four worlds, and every year the numbers were good, so nobody asked what was under them.\n"
+"\n"
+"I'm asking now. I'm sorry it's late.\n"
+"\n"
+"The counting robot in the basement doesn't know the company closed. Please tell it it can stop.\n"
+"\n"
+"Edwin Marsh"
+msgstr ""
+"Trabalhei na Contabilidade por trinta e um anos. Somei quatro mundos, e todo ano os números estavam bons, então ninguém perguntou o que havia embaixo deles.\n"
+"\n"
+"Eu pergunto agora. Desculpe a demora.\n"
+"\n"
+"O robô contador no porão não sabe que a empresa fechou. Por favor, diga a ele que pode parar.\n"
+"\n"
+"Edwin Marsh"
+
+#: data/treasures.json:planets.anvil.set.done
+msgid "Edwin's things are safe. The counting can stop."
+msgstr "As coisas do Edwin estão seguras. A contagem pode parar."
+
+#: data/treasures.json:planets.anvil.treasures[approved_stamp].name
+msgid "Approved Stamp"
+msgstr "Carimbo de aprovado"
+
+#: data/treasures.json:planets.anvil.treasures[approved_stamp].note
+msgid "I must have used it ten thousand times. I never once read what was under it."
+msgstr "Devo ter usado umas dez mil vezes. Nunca li o que estava embaixo dele."
+
+#: data/treasures.json:planets.anvil.treasures[approved_stamp].hint
+msgid "Under the trash near Anvil's first base."
+msgstr "Debaixo do lixo, perto da primeira base de Anvil."
+
+#: data/treasures.json:planets.anvil.treasures[adding_roll].name
+msgid "Adding Machine Roll"
+msgstr "Bobina de calculadora"
+
+#: data/treasures.json:planets.anvil.treasures[adding_roll].note
+msgid "Every world, added up. The total was always good."
+msgstr "Todos os mundos, somados. O total sempre estava bom."
+
+#: data/treasures.json:planets.anvil.treasures[adding_roll].hint
+msgid "Under the trash at Anvil's second base."
+msgstr "Debaixo do lixo, na segunda base de Anvil."
+
+#: data/treasures.json:planets.anvil.treasures[name_plate].name
+msgid "Desk Nameplate"
+msgstr "Placa de mesa"
+
+#: data/treasures.json:planets.anvil.treasures[name_plate].note
+msgid "E. Marsh, Accounts. Third floor, by the window that doesn't open."
+msgstr "E. Marsh, Contabilidade. Terceiro andar, perto da janela que não abre."
+
+#: data/treasures.json:planets.anvil.treasures[name_plate].hint
+msgid "Under the trash at Anvil's third base."
+msgstr "Debaixo do lixo, na terceira base de Anvil."
 
 #: data/upgrades.json:upgrades[baler].name
 msgid "Baler"

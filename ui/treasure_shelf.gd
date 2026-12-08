@@ -11,6 +11,7 @@ const BIG := Vector2(300, 230)
 const LABEL_COL := Color(0.62, 0.64, 0.64)
 
 static var selected: String = ""
+static var shown: String = ""  # the planet on the shelf ("": where Lumi is)
 
 
 static func _t(s: String) -> String:
@@ -18,7 +19,9 @@ static func _t(s: String) -> String:
 
 
 static func build(panel: Node, body: Control, set_first: Callable, rebuild: Callable) -> void:
-	var pid: String = _shown_planet()
+	var here: String = _shown_planet()
+	var tabs: Array[String] = shelf_planets(here)
+	var pid: String = shown if shown in tabs else here
 	var items: Array = Treasures.list(pid)
 	if selected == "" or Treasures.planet_of(selected) != pid:
 		selected = ""
@@ -35,6 +38,24 @@ static func build(panel: Node, body: Control, set_first: Callable, rebuild: Call
 	var lv := VBoxContainer.new()
 	lv.add_theme_constant_override("separation", 12)
 	left.add_child(lv)
+	if tabs.size() > 1:  # a row of worlds once Lumi has finds on more than one
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 6)
+		lv.add_child(row)
+		for t_pid: String in tabs:
+			var pb := Button.new()
+			pb.text = "%s  %d/%d" % [Tunes.planet_name(t_pid), Treasures.found_on(t_pid), Treasures.total_on(t_pid)]
+			pb.custom_minimum_size = Vector2(0, 30)
+			pb.add_theme_font_size_override("font_size", 13)
+			var on: bool = t_pid == pid
+			pb.add_theme_stylebox_override("normal", UITheme.box(Color(0.2, 0.15, 0.07, 0.9) if on else UITheme.TEAL, UITheme.GOLD if on else Color(1, 1, 1, 0.08), 1, 5, 8))
+			pb.add_theme_color_override("font_color", UITheme.GOLD if on else UITheme.CREAM)
+			pb.pressed.connect(func() -> void:
+				Audio.play("click", 1.0, -8.0)
+				shown = t_pid
+				selected = ""
+				rebuild.call())
+			row.add_child(pb)
 	var head := HBoxContainer.new()
 	lv.add_child(head)
 	var owner_: String = str(Treasures.planet_cfg(pid).get("owner", ""))
@@ -67,7 +88,7 @@ static func build(panel: Node, body: Control, set_first: Callable, rebuild: Call
 	var have: bool = Treasures.is_found(selected)
 	rv.add_child(_turntable(str(d0.get("kind", "")), BIG, have, 0.22))
 	rv.add_child(UITheme.label(_t(str(d0.get("name", ""))) if have else _t("Not found yet"), 20, UITheme.CREAM if have else UITheme.MUTED))
-	var base: String = HubPlan.hub_name(pid, int(d0.get("site", 0)))
+	var base: String = base_label(pid, int(d0.get("site", 0)))
 	if have:
 		rv.add_child(UITheme.label(_t("Found in %s") % base, 12, LABEL_COL))
 		var note := PanelContainer.new()
@@ -106,6 +127,23 @@ static func _shown_planet() -> String:
 	return "verdance" if "verdance" in ps or ps.is_empty() else ps[0]
 
 
+## The worlds the shelf can show: where Lumi is, and every world with a find on it (game order).
+static func shelf_planets(here: String) -> Array[String]:
+	var out: Array[String] = []
+	for p: String in Treasures.planets():
+		if p == here or Treasures.found_on(p) > 0:
+			out.append(p)
+	if out.is_empty():
+		out.append(here)
+	return out
+
+
+## A base's name, or "Ochre, base 2" on a world without named bases.
+static func base_label(pid: String, site: int) -> String:
+	var n: String = HubPlan.hub_name(pid, site)
+	return n if n != "" else _t("%s, base %d") % [Tunes.planet_name(pid), site + 1]
+
+
 static func _card(pid: String, d: Dictionary, rebuild: Callable) -> Button:
 	var id: String = str(d["id"])
 	var have: bool = Treasures.is_found(id)
@@ -135,7 +173,7 @@ static func _card(pid: String, d: Dictionary, rebuild: Callable) -> Button:
 	name_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	name_l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_child(name_l)
-	var where: Label = UITheme.label(HubPlan.hub_name(pid, int(d.get("site", 0))), 11, LABEL_COL)
+	var where: Label = UITheme.label(base_label(pid, int(d.get("site", 0))), 11, LABEL_COL)
 	where.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	where.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_child(where)

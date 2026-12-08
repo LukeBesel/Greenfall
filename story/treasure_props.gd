@@ -40,6 +40,18 @@ static func build(kind: String) -> Node3D:
 		"hand_radio": _hand_radio(body)
 		"ride_token": _ride_token(body)
 		"harmonica": _harmonica(body)
+		"lunch_tin": _lunch_tin(body)
+		"shift_tally": _shift_tally(body)
+		"dust_goggles": _dust_goggles(body)
+		"keeper_log": _keeper_log(body)
+		"oil_can": _oil_can(body)
+		"headset": _headset(body)
+		"thermos": _thermos(body)
+		"mitten": _mitten(body)
+		"pocket_thermometer": _pocket_thermometer(body)
+		"approved_stamp": _approved_stamp(body)
+		"adding_roll": _adding_roll(body)
+		"name_plate": _name_plate(body)
 		_: _part(body, _box(Vector3(0.2, 0.2, 0.2)), mat(WHITE), Vector3(0, 0.1, 0))
 	for c: Node in body.find_children("*", "MeshInstance3D", true, false):
 		(c as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
@@ -54,6 +66,11 @@ static func height(kind: String) -> float:
 		"seed_tin": return 0.2
 		"ride_token": return 0.2
 		"cd": return 0.06
+		"lunch_tin": return 0.2
+		"oil_can": return 0.32
+		"thermos": return 0.34
+		"approved_stamp": return 0.2
+		"headset": return 0.16
 	return 0.12
 
 
@@ -152,3 +169,127 @@ static func _harmonica(b: Node3D) -> void:
 	_part(b, _box(Vector3(0.18, 0.004, 0.02)), mat(ORANGE, 0.6), Vector3(0, 0.063, 0))
 	for k: int in 10:
 		_part(b, _box(Vector3(0.014, 0.012, 0.004)), mat(GRAPHITE, 0.9), Vector3(-0.108 + k * 0.024, 0.034, 0.036))
+
+
+# --- Ochre: Sam Okafor, pit miner ----------------------------------------------------------
+
+## A dented domed lunch tin, graphite with an orange stripe, wire handle up.
+static func _lunch_tin(b: Node3D) -> void:
+	_part(b, _box(Vector3(0.26, 0.1, 0.15)), mat(GRAPHITE, 0.55, 0.45), Vector3(0, 0.05, 0))
+	var dome := _part(b, _cyl(0.075, 0.075, 0.26, 20), mat(GRAPHITE, 0.5, 0.45), Vector3(0, 0.1, 0), Vector3(0, 0, 90))
+	dome.scale = Vector3(1, 1, 1)
+	_part(b, _box(Vector3(0.262, 0.02, 0.152)), mat(ORANGE, 0.5, 0.3), Vector3(0, 0.07, 0))
+	var ring := TorusMesh.new()
+	ring.inner_radius = 0.045
+	ring.outer_radius = 0.052
+	_part(b, ring, mat(TIN, 0.35, 0.7), Vector3(0, 0.19, 0), Vector3(90, 0, 0))
+	_part(b, _box(Vector3(0.03, 0.02, 0.01)), mat(BRASS, 0.4, 0.7), Vector3(0, 0.09, 0.077))  # the latch
+
+
+## A brass shift tag with a stamped number, on a short loop of wire, lying flat.
+static func _shift_tally(b: Node3D) -> void:
+	_part(b, _cyl(0.07, 0.07, 0.012, 24), mat(BRASS, 0.35, 0.85), Vector3(0, 0.006, 0))
+	_part(b, _box(Vector3(0.07, 0.004, 0.03)), mat(BRASS.darkened(0.3), 0.6, 0.7), Vector3(0, 0.013, 0.005))  # the stamped number
+	var ring := TorusMesh.new()
+	ring.inner_radius = 0.03
+	ring.outer_radius = 0.036
+	_part(b, ring, mat(TIN, 0.35, 0.7), Vector3(0, 0.006, -0.095))
+
+
+## Dust goggles: two round lenses in graphite rims, an orange strap.
+static func _dust_goggles(b: Node3D) -> void:
+	for sx: float in [-0.06, 0.06]:
+		_part(b, _cyl(0.05, 0.05, 0.04, 20), mat(GRAPHITE, 0.5, 0.4), Vector3(sx, 0.05, 0), Vector3(90, 0, 0))
+		_part(b, _cyl(0.04, 0.04, 0.042, 20), mat(Color(0.35, 0.28, 0.16), 0.1, 0.3), Vector3(sx, 0.05, 0), Vector3(90, 0, 0))
+	_part(b, _box(Vector3(0.03, 0.02, 0.02)), mat(GRAPHITE, 0.5, 0.4), Vector3(0, 0.05, 0))
+	_part(b, _box(Vector3(0.36, 0.012, 0.03)), mat(ORANGE.darkened(0.2), 0.8), Vector3(0, 0.006, -0.06), Vector3(0, 8, 0))
+
+
+# --- Tidewell: Ruth Penhale, keeper of the light and the radio --------------------------------
+
+## A cloth-bound logbook lying shut, a ribbon marker out of it.
+static func _keeper_log(b: Node3D) -> void:
+	_part(b, _box(Vector3(0.24, 0.04, 0.3)), mat(Color(0.2, 0.27, 0.3), 0.85), Vector3(0, 0.02, 0))
+	_part(b, _box(Vector3(0.225, 0.034, 0.29)), mat(Color(0.88, 0.85, 0.76), 0.9), Vector3(0.012, 0.02, 0))
+	_part(b, _box(Vector3(0.02, 0.003, 0.08)), mat(ORANGE, 0.7), Vector3(0.05, 0.003, 0.18))
+	_part(b, _box(Vector3(0.12, 0.002, 0.05)), mat(WHITE, 0.8), Vector3(0, 0.041, -0.06))  # the label
+
+
+## A tall lamp oil can with a long thin spout.
+static func _oil_can(b: Node3D) -> void:
+	_part(b, _cyl(0.06, 0.09, 0.2, 20), mat(Color(0.55, 0.2, 0.14), 0.5, 0.5), Vector3(0, 0.1, 0))
+	_part(b, _cyl(0.02, 0.06, 0.05, 16), mat(TIN, 0.35, 0.7), Vector3(0, 0.225, 0))
+	_part(b, _cyl(0.006, 0.01, 0.16, 8), mat(TIN, 0.35, 0.7), Vector3(0.05, 0.28, 0), Vector3(0, 0, -35))
+	_part(b, _box(Vector3(0.02, 0.1, 0.03)), mat(GRAPHITE, 0.6, 0.4), Vector3(-0.1, 0.14, 0))  # the handle
+
+
+## A pair of radio headphones lying on their side, a coiled cord.
+static func _headset(b: Node3D) -> void:
+	for sx: float in [-0.09, 0.09]:
+		_part(b, _cyl(0.05, 0.05, 0.04, 20), mat(GRAPHITE, 0.55, 0.3), Vector3(sx, 0.05, 0), Vector3(0, 0, 90))
+		_part(b, _cyl(0.042, 0.042, 0.012, 20), mat(Color(0.3, 0.22, 0.15), 0.9), Vector3(sx * 0.78, 0.05, 0), Vector3(0, 0, 90))
+	var band := TorusMesh.new()
+	band.inner_radius = 0.085
+	band.outer_radius = 0.097
+	var bm := _part(b, band, mat(TIN, 0.35, 0.7), Vector3(0, 0.05, 0), Vector3(90, 0, 0))
+	bm.scale = Vector3(1, 1, 0.9)
+	_part(b, _box(Vector3(0.012, 0.012, 0.2)), mat(ORANGE.darkened(0.25), 0.8), Vector3(0.12, 0.006, 0.12), Vector3(0, 25, 0))
+
+
+# --- Rime: Tomas Berg, driller ---------------------------------------------------------------
+
+## A steel thermos standing, a graphite cup for a lid, one orange band.
+static func _thermos(b: Node3D) -> void:
+	_part(b, _cyl(0.055, 0.055, 0.26, 20), mat(TIN, 0.3, 0.8), Vector3(0, 0.13, 0))
+	_part(b, _cyl(0.0555, 0.0555, 0.03, 20), mat(ORANGE, 0.5, 0.3), Vector3(0, 0.08, 0))
+	_part(b, _cyl(0.06, 0.055, 0.08, 20), mat(GRAPHITE, 0.55, 0.3), Vector3(0, 0.3, 0))
+
+
+## One knitted mitten, lying flat: a body and a thumb, a white cuff.
+static func _mitten(b: Node3D) -> void:
+	var wool: Material = mat(Color(0.5, 0.18, 0.14), 0.95)
+	var body := _part(b, _cyl(0.07, 0.075, 0.035, 18), wool, Vector3(0, 0.018, 0.02))
+	body.scale = Vector3(1, 1, 1.5)
+	var thumb := _part(b, _cyl(0.025, 0.028, 0.03, 12), wool, Vector3(0.08, 0.016, 0.0))
+	thumb.scale = Vector3(1, 1, 1.6)
+	thumb.rotation_degrees = Vector3(0, 30, 0)
+	_part(b, _box(Vector3(0.15, 0.04, 0.05)), mat(WHITE, 0.95), Vector3(0, 0.02, -0.11))
+
+
+## A pocket thermometer in a brass case, lid open, the glass tube inside.
+static func _pocket_thermometer(b: Node3D) -> void:
+	_part(b, _box(Vector3(0.06, 0.025, 0.22)), mat(BRASS, 0.35, 0.85), Vector3(0, 0.0125, 0))
+	_part(b, _box(Vector3(0.045, 0.004, 0.19)), mat(WHITE, 0.6), Vector3(0, 0.026, 0))
+	_part(b, _cyl(0.006, 0.006, 0.16, 8), mat(Color(0.75, 0.8, 0.85), 0.1, 0.2), Vector3(0, 0.032, 0.005), Vector3(90, 0, 0))
+	_part(b, _cyl(0.011, 0.011, 0.012, 10), mat(Color(0.55, 0.1, 0.08), 0.3), Vector3(0, 0.032, 0.09), Vector3(90, 0, 0))
+	_part(b, _box(Vector3(0.06, 0.004, 0.22)), mat(BRASS, 0.35, 0.85), Vector3(0, 0.06, -0.03), Vector3(-60, 0, 0))  # the lid
+
+
+# --- Anvil: Edwin Marsh, Accounts --------------------------------------------------------------
+
+## An office rubber stamp: wooden knob, graphite base, red ink face.
+static func _approved_stamp(b: Node3D) -> void:
+	_part(b, _box(Vector3(0.14, 0.02, 0.07)), mat(Color(0.5, 0.12, 0.1), 0.8), Vector3(0, 0.01, 0))
+	_part(b, _box(Vector3(0.15, 0.035, 0.08)), mat(GRAPHITE, 0.5, 0.4), Vector3(0, 0.037, 0))
+	_part(b, _cyl(0.015, 0.02, 0.09, 12), mat(WOOD, 0.6), Vector3(0, 0.1, 0))
+	_part(b, _cyl(0.035, 0.03, 0.05, 16), mat(WOOD, 0.6), Vector3(0, 0.16, 0))
+
+
+## A roll of adding machine paper, a long tail of figures unrolled along the ground.
+static func _adding_roll(b: Node3D) -> void:
+	var paper: Material = mat(Color(0.92, 0.9, 0.84), 0.9)
+	_part(b, _cyl(0.05, 0.05, 0.07, 20), paper, Vector3(0, 0.05, 0), Vector3(90, 0, 0))
+	_part(b, _cyl(0.014, 0.014, 0.072, 10), mat(GRAPHITE, 0.6), Vector3(0, 0.05, 0), Vector3(90, 0, 0))
+	_part(b, _box(Vector3(0.07, 0.002, 0.34)), paper, Vector3(0, 0.002, 0.2))
+	for k: int in 7:  # rows of figures
+		_part(b, _box(Vector3(0.04 + (k % 3) * 0.008, 0.001, 0.008)), mat(GRAPHITE, 0.9), Vector3(0.01, 0.0035, 0.08 + k * 0.04))
+
+
+## A desk nameplate: a graphite wedge with a brass plate.
+static func _name_plate(b: Node3D) -> void:
+	var wedge := PrismMesh.new()
+	wedge.size = Vector3(0.08, 0.06, 0.3)
+	wedge.left_to_right = 0.5
+	_part(b, wedge, mat(GRAPHITE, 0.5, 0.3), Vector3(0, 0.03, 0), Vector3(0, 90, 0))
+	_part(b, _box(Vector3(0.26, 0.035, 0.004)), mat(BRASS, 0.3, 0.85), Vector3(0, 0.032, 0.021), Vector3(-34, 0, 0))
+	_part(b, _box(Vector3(0.16, 0.008, 0.002)), mat(GRAPHITE, 0.8), Vector3(0, 0.033, 0.024), Vector3(-34, 0, 0))
