@@ -123,6 +123,14 @@ fi
 # (N) plays a found song at will: a new game with real keys and clicks, two reloads (tools/walk_radio.gd).
 run walk_radio -- --fresh --orbit --no-intro --walk-radio --save-dir=check_exit_radio_$$
 run walk_radio_clean -- --fresh --orbit --no-intro --walk-radio --walk-radio-clean --save-dir=check_exit_radioc_$$
+# Planet music on the real globe: Verdance, the globe as Ochre, and the ending's mood handed back after the credits.
+if tools/check_planet_music.sh >screenshots/check_exit_planet_music.log 2>&1; then
+	echo "[check_exit] PASS planet_music"
+else
+	echo "[check_exit] FAIL planet_music: see screenshots/check_exit_planet_music.log"
+	grep FAIL screenshots/check_exit_planet_music.log | head -8
+	fail=1
+fi
 # [v9s] Owner (Nov 13): "super annoying to hear the same bird chirp so many times over and over".
 # Two and a half minutes standing on green ground by the start (birds, frogs, the life bed), every
 # sound logged; tools/check_audio.py --repeat fails on a sound that repeats more than its category
