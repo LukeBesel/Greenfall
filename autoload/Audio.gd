@@ -962,11 +962,11 @@ func _generate_all() -> void:
 		var b := _buf(0.4)
 		for i: int in b.size():
 			var t: float = float(i) / RATE
-			# The body an octave up, with a little of the old depth under it. At 70-94 Hz, and played
+			# The body an octave up. At 70-94 Hz, and played
 			# at 0.6-0.8 of its pitch by the bin and the baler, it was a 56-68 Hz thump at -17 dBFS in
 			# the recorded mix that a laptop cannot play (the first take 99% under 80 Hz).
 			var f: float = 140.0 + v * 18.0
-			b[i] = (sin(TAU * f * t) * 0.42 + sin(TAU * f * 0.5 * t) * 0.1 + sin(TAU * f * 3.1 * t) * 0.3 * exp(-t * 18.0) \
+			b[i] = (sin(TAU * f * t) * 0.46 + sin(TAU * f * 3.1 * t) * 0.3 * exp(-t * 18.0) \
 				+ _rng.randf_range(-0.4, 0.4) * exp(-t * 40.0)) * exp(-t * 11.0)
 		_add("clunk", _declick(b))
 	# Servo: small arm motor whir.
@@ -1067,8 +1067,7 @@ func _generate_feel() -> void:
 			lp = lerpf(lp, _rng.randf_range(-1.0, 1.0), 0.08)
 			var body: float = sin(TAU * (f + 50.0 * exp(-t * 30.0)) * t) * exp(-t * 11.0)
 			var knock: float = sin(TAU * (f * 2.9 + 80.0 * exp(-t * 30.0)) * t) * exp(-t * 20.0)
-			var deep: float = sin(TAU * f * 0.5 * t) * exp(-t * 11.0)
-			b[i] = (body * 0.42 + deep * 0.1 + knock * 0.35 + lp * 0.5 * exp(-t * 22.0)) * 0.55
+			b[i] = (body * 0.45 + knock * 0.35 + lp * 0.5 * exp(-t * 22.0)) * 0.55
 		_add("thunk", _declick(b))
 	# [v11jump] Hop: a soft whiff of thruster air, brightening as he lifts (no tone, no thump).
 	for v: int in 3:

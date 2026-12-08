@@ -321,7 +321,11 @@ def check_mix(path, seg):
     # The steady-beat (rotor) rule is for the buses without music: two low notes of a chord beat
     # against each other by nature (E2 and G2 are 16 Hz apart), so music.wav, songs.wav and
     # master.wav (which holds them) are not judged on it. Check ambience.wav and sfx.wav for beats.
-    beats = os.path.basename(path).split(".")[0] not in ("master", "music", "songs")
+    # jingles.wav holds the score's stingers, which are notes of the chord playing: on a major
+    # seventh, C#5 and D5 ring 33 Hz apart (measured: depth 0.57 for 1.5 s after an upgrade
+    # stinger). That is harmony, not a rotor. The reward one-shots themselves are held to it at
+    # the source: a sparkle's notes are at least 150 Hz apart (autoload/Audio.gd).
+    beats = os.path.basename(path).split(".")[0] not in ("master", "music", "songs", "jingles")
     fails = 0
     n = int(seg * rate)
     for s in range(0, len(x), n):

@@ -142,6 +142,40 @@ Every sound with more than one take never plays the same take twice running (`Au
 - Reward sounds. In-game loudness of every one-shot = its loudest 400 ms + the dB it is played at (from a `--sound-log` autoplay run): the scoop's clink sat at -34 dB, buy at -18..-22, fanfare -23, chime -25, coin -27, ding -29, and the score's stingers peaked at -11 dBFS. They now have their own bus and slider (Jingles, "Reward sounds") and land near -30, a little over the scoop. The baler and bin thumps (crunch, pop, hydraulic, clunk, groan at -22..-24) come down 3-4 dB.
 - Music. `gap_s` 3-7.5 min (was 6-15). No song before the first CD (see "The rules" above).
 
+**The 2026-12-08 pass (track G6)** (the first 30 minutes, recorded; nobody heard any of it). A fresh game on autoplay at
+time-scale 1 for 30 game minutes with `--life-sound --sound-log --audio-capture` (15 hexes, 4 robots, a bale every 20 s or so),
+then `check_audio.py --repeat` on the log and `--wav` on each bus's recording.
+- Clipping: none. Master peaks at -3.7 dBFS in 30 minutes.
+- Repeats: every sound passes the `--repeat` rules (the scoop's clink 34 a minute in 4 takes over an 89% pitch range, birds under one call a minute).
+- Rumble. The SFX bus failed the mix's sub-80 Hz rule in 64 of 176 ten-second stretches, the master in about 35. The bin's
+  clunk (99% under 80 Hz, played at 0.6-0.8 of its pitch by the bin and the baler) was a 56-68 Hz thump at -17 dBFS; the bale's
+  thunk (92%), the press's hydraulic (63-72%) and groan (47-68%) and the detector's dig (31-52%, peaking at full scale) were
+  mostly under 80 Hz too. They had been on the check's "meant to be deep" list. Their bodies moved up an octave (clunk 140-176 Hz,
+  thunk 102-122, groan 98-124, the pump 96-116, dig 128); the list now holds only the score's kick and basses, and one-shots are
+  held to 30% under 80 Hz (`tools/check_audio.py`, `tests/test_audio_quality.gd`).
+- Crackle. 32 stretches of the SFX bus had raw spikes (up to 25 a second). The arm's servo was a hard sawtooth (40-150 steps a
+  second, on most scooped pieces), the dig set a new level on every sample, the refusal buzz was a hard square, the beep jumped
+  where its note changes. Each is now built from its first harmonics or a running phase.
+- After, the same first 12 minutes recorded again: SFX 0 of 71 stretches failing (was 33 of 72), master 0 of 71 (was 20 of 72).
+- Reward bus. A sparkle's six notes were random: two could ring 15-45 Hz apart, a 22-33 Hz flutter (depth up to 0.58) with a
+  sparkle on most scooped pieces. Notes of one sparkle are now at least 150 Hz apart. Seven upgrades bought at once played seven
+  stingers on top of each other (-11 dBFS on the bus, 17 dB over one): `sting_gap_s`. What is left on that bus at 33 Hz is a
+  stinger's own chord (C#5 against D5 on a major seventh): harmony, so `jingles.wav` is judged like `music.wav`.
+- Levels against the owner's songs (400 ms loudness on each bus, with the default sliders): a song sits at -29 dBFS (median),
+  the score at -33, effects at -36 while something sounds (loudest 1%: -22, the bale press), rewards -48 (loudest 1%: -28),
+  ambience -65. While a song plays the effects are 5 dB under it at the median.
+- Robots. The globe's robots made no sound at work. `audio/crew_sounds.gd` plays what the near ones do; a 5-minute run with
+  three Scoopies and two Haul Bugs within 30 m (`--robots=scoopie:3,haulbug:2`): 22 robot sounds a minute in all, the tick 8 a
+  minute with uneven gaps (cv 0.30). The first version had a fixed shortest gap and was a metronome (a tick every 2.2 s, 62 robot
+  sounds a minute): `--repeat` failed it. Pacing: `crew` in `data/sound.json`.
+- Not fixed: the refusal buzz (a 100 Hz buzz by design) trips the low-tremolo rule in one 10 s stretch of `ui.wav` at -57 dBFS.
+
+| To change | Edit (`data/sound.json`) |
+|---|---|
+| How often the crew's work is heard (after a tick, a press, a load, a tip: wait a random time from the range) | `crew.wait_s`: `"scoop": [4, 11]` |
+| How far a robot is heard, and within what distance at full level | `crew.far_m`, `crew.near_m` |
+| How often a robot's tick comes with the arm's whir | `crew.servo_chance` |
+
 **The 2026-11-13 pass** (owner: "rattling noise constantly, like my speakers blew out"; "cat sounds like a helicopter"). Measured in the start yard (`--life-sound --audio-capture`, standing still), before -> after: the dust wind bed 42.7 -> 0.1 raw spikes a second, 57% -> 3% of the bed under 80 Hz. The purr: peak -0.4 -> -9 dBFS and played 9 dB softer, under 200 Hz 62% -> 4%, 24 Hz chop depth 1.3-1.5 -> about 0.4, at most once per 6 s. Every wind bed and the leaves 31-57% -> 1-4% under 80 Hz; the score's bass moved up an octave (E2-D#3) and its air bed was high-passed.
 
 ## The world coming back to life (v6life)

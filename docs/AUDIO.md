@@ -8,11 +8,13 @@ player. See [DECISIONS.md](DECISIONS.md) for how the planet audio was designed.
 
 | Moment | What plays | Source |
 | --- | --- | --- |
-| Scoop | A short intake sweep when a piece lifts, a soft beam hum while the beam is busy, and a material or combo clink as junk reaches the chest. Heavy pieces get a hydraulic accent. | [PickupFx](../player/pickup_fx.gd), [Patch](../player/patch.gd) |
+| Scoop | A soft beam hum while the beam is busy, and a material or combo clink as junk reaches the chest, with a quiet pop, servo and whoosh under it. Heavy pieces get a hydraulic accent. The per-piece beep stays muted (owner items 50, 86). | [PickupFx](../player/pickup_fx.gd), [Patch](../player/patch.gd) |
 | Loose bin dump | Scrap spills against a hollow bin wall. A separate payout tone plays when cubes are credited. | [Pace](../core/pace.gd) |
 | Baler | Hydraulics and a motor groan begin the chest press. A short bite and chassis knock mark compression. The hatch clunks on ejection. The Auto Baler has its own intake, press, vent and output timing and uses the same synthesized press bite. | [Patch](../player/patch.gd), [FeelFx](../art/feel_fx.gd), [Auto Baler](../automation/auto_baler.gd) |
 | Bale scale | A suction sweep at intake, a clunk at the chute and a rising readout when the bale pays. Consecutive sales raise the pitch. | [Depot](../automation/depot.gd) |
-| Robot built | A mechanical latch and two short startup notes play once on the build event, including while a song is on. Normal purchases and upgrades still use their own feedback. | [MusicHooks](../audio/music_hooks.gd), [BenchBots](../ui/bench_bots.gd) |
+| Robot built | A mechanical latch and two short startup notes play once on the build event, including while a song is on, with the score's robot-built stinger on the Reward bus when no song plays. The purchase thump is left out for robots. | [MusicHooks](../audio/music_hooks.gd), [BenchBots](../ui/bench_bots.gd) |
+| Robots at work | A robot with a body near Lumi is heard at its place: a tick and the arm when it takes a piece, a press bite and knock when it sets down a bale, a knock and servo when a Haul Bug loads one, a thud when it tips at the bin, a chirp when it rolls out to greet Lumi. Softer with distance, silent past 42 m, one shared clock per sound for the whole crew. | [CrewSounds](../audio/crew_sounds.gd) |
+| Jump and map | A whiff of thruster air on the hop and a padded pat on landing. The map opens with a whoosh and a sparkle, Find Lumi sparkles, closing is a short soft whoosh. | [Patch](../player/patch.gd), [GlobeView](../ui/globe_view.gd) |
 | Launch and landing | The globe's intra- and interplanetary flights use a takeoff whoosh and a touchdown thud. The separate Rocket sequence has countdown beeps, a siren, charge, repeated engine roars, and landing gear, impact and steam cues. The opening film uses some of those sources for pod and ark effects. | [HubHop](../planet/sites/hub_hop.gd), [Rocket](../automation/rocket.gd), [film shot table](../data/intro_shots.json) |
 | Interface | Button clicks on the Interface bus, focus blips on title/profile/world navigation, and short confirm, refusal and purchase cues. | [Main menu](../ui/main_menu.gd), [Pause menu](../ui/pause_menu.gd), [Settings](../ui/settings_panel.gd), [ListDetail](../ui/list_detail.gd) |
 | Other effects | Lumi's treads and gestures, animal calls, robot work, detector and dig cues, puzzle and Easter egg sounds, discoveries, restoration and upgrade rewards. | [Audio](../autoload/Audio.gd), [Fauna](../fauna/fauna_sounds.gd), [StorySfx](../story/story_sfx.gd), [MusicHooks](../audio/music_hooks.gd) |
@@ -57,6 +59,7 @@ player. See [DECISIONS.md](DECISIONS.md) for how the planet audio was designed.
 | `audio/planet_themes.gd` | Planet ids and the modes the tracks use |
 | `audio/ambience.gd`, `audio/ambience_synth.gd` | Planet ambience beds (loops + random events) |
 | `audio/music_hooks.gd` | Drives mood, intensity, restoration and activity from the game |
+| `audio/crew_sounds.gd` | The globe's robots at work, heard (reads the crew, plays at each robot's place) |
 
 ## How the score plays
 - **Pieces rotate.** In explore / base / night the director plays one piece, then a silence gap
@@ -147,6 +150,16 @@ doubling; then a choir pad, a soft heartbeat kick and shaker; finally the melody
   Rime the quietest, Anvil's sub-heavy grooves the loudest). Ambience loops are levelled to -20 dBFS
   RMS. Each bed applies its own level and restoration weights before the Wind and animals slider.
 - WREN ducking: music -7 dB, ambience -4.5 dB, 0.25 s attack, 0.9 s release.
+
+## Mood and planet on the globe
+`MusicHooks` (a child of the world) sets the mood once a second: `base` within 9 m of any base's
+bin (the home yard's or a far base's), `night` by the local time under Lumi, `cinematic` around
+cutscenes, else `explore`. The ending sets `homecoming`; it stays while the flight to the Cradle,
+the ark finale and the credits are on screen, then the planet's own music comes back.
+`HomewardDirector` sets the planet (`Audio.set_planet_theme`) and its restoration; on a campaign
+world `MusicHooks` leaves the restoration to it. `--music-watch` prints a `[music]` line on every
+change; `tools/check_planet_music.sh` (in `tools/check_exit.sh`) plays Verdance, the globe as
+Ochre and the ending and checks those lines.
 
 ## Tools
 - `godot --headless --path . -s tools/render_music.gd -- --seconds=45 [--only=anvil] [--reverb] [--out=DIR]`

@@ -22,6 +22,7 @@ func before_each() -> void:
 	_snd.set_process(false)
 	add_child_autofree(_snd)
 	_snd._crew = _crew
+	_snd._next.clear()
 
 
 func _unit(nm: String, with_body: bool) -> Dictionary:
@@ -59,6 +60,36 @@ func test_each_robot_action_is_heard() -> void:
 	assert_eq(_snd.counts, {"scoop": 1, "press": 1, "load": 1, "tip": 1, "hello": 1}, "nothing changed: nothing more")
 
 
+## A busy crew takes a piece every second or two. Heard every time (or on a fixed shortest gap)
+## it is a metronome; the crew's clock waits a random 4-11 s after each tick.
+func test_a_busy_crew_is_a_sparse_irregular_patter() -> void:
+	var u: Dictionary = _unit("Bolt-0", true)
+	_snd.poll()
+	var t0: float = Audio.game_t
+	var times: Array[float] = []
+	for i: int in 600:  # 10 game minutes, a piece every second
+		Audio.game_t = t0 + float(i)
+		u["hopper"] = float(u["hopper"]) + 1.0
+		var before: int = int(_snd.counts.get("scoop", 0))
+		_snd.poll()
+		if int(_snd.counts.get("scoop", 0)) > before:
+			times.append(float(i))
+	Audio.game_t = t0
+	assert_between(times.size(), 50, 140, "5 to 14 ticks a minute for the whole crew (%d in 10 min)" % times.size())
+	var gaps: Array[float] = []
+	for i: int in range(1, times.size()):
+		gaps.append(times[i] - times[i - 1])
+	var mean: float = 0.0
+	for g: float in gaps:
+		mean += g
+	mean /= gaps.size()
+	var sd: float = 0.0
+	for g: float in gaps:
+		sd += (g - mean) * (g - mean)
+	sd = sqrt(sd / gaps.size())
+	assert_gt(sd / mean, 0.2, "the gaps vary (cv %.2f): not a metronome" % (sd / mean))
+
+
 func test_a_robot_far_away_is_silent() -> void:
 	var u: Dictionary = _unit("Dot-1", false)
 	_snd.poll()
@@ -73,4 +104,4 @@ func test_robot_sounds_exist_and_are_paced_for_a_whole_crew() -> void:
 		assert_true(Audio.has_sound(s), "%s is a built-in sound" % s)
 		assert_gte(Audio.streams_of(s).size(), 3, "%s has takes to vary" % s)
 		var gap: float = SoundCfg.min_gap(s, "robot")
-		assert_gte(gap, 2.0, "robot:%s is paced for the whole crew: at most 30 a minute (tools/check_audio.py --repeat)" % s)
+		assert_gte(gap, 2.0, "robot:%s also has a shortest gap in data/sound.json" % s)
