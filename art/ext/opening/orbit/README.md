@@ -1,0 +1,58 @@
+# Opening: orbit and space shots (concept renders)
+
+Key art for the space shots of the "Landfall" opening (`docs/ext/opening_storyboard.md` on `ext/opening`, shots S2 to S4)
+and the star skybox. These are **concept pictures** made in Blender (Cycles, CPU). Nothing here is loaded by the game:
+`art/ext/.gdignore` on `ext/opening` keeps the folder out of Godot's import, and this branch adds the same file so the
+folder is safe on its own.
+
+| File | Shot | What it shows |
+|---|---|---|
+| `key_limb.jpg` | S2 LIMB | Verdance from high orbit just after sunrise. A thin amber-brown haze, grey-brown land, streaks of cloud. The ark is small against the lit edge, in the right third. The upper half is left empty for the title. |
+| `key_keel.jpg` | S3 KEEL | Under the ark's keel, looking aft along the pod rack. One cradle has opened and pod 02 falls away toward the planet. The hull is lit warm from below. |
+| `key_descent.jpg` | S4 DESCENT | Beside the pod above the cloud deck. A soft heat glow on the shield, and a gap in the cloud that shows the bay, its breakwater and the pale town on the shore. |
+| `skybox/space_stars_preview.jpg` | S1, S2 | Preview of the star panorama (2048x1024). |
+| `skybox/space_stars.exr` | S1, S2 | The star panorama, 4096x2048 equirect, half float. For a `PanoramaSkyMaterial`. |
+| `textures/verdance_albedo.jpg`, `verdance_clouds.png`, `verdance_height.png` | all | Verdance's maps, 4096x2048 (height 2048x1024, sea = 0). Seamless at the wrap. |
+| `sheet_ark.jpg` | reference | The ark model for these pictures, from both sides and from under the keel. |
+
+## The designs
+
+- **The ark Cradle** keeps what the game's ship has (`story/cradle_ship.gd`): the long whale-backed hull with the same
+  outline, the garden dome on its back, the engine block with one main bell and four nacelles, and the keel with six
+  drop pods. It follows `docs/ART_DIRECTION.md`: shell white `#d9d2c4`, graphite `#2b2d30`, **one** service-orange band,
+  a stencilled name and number, warm windows (about four in ten still lit). **It has no ring.** There is no cyan on it:
+  cyan is Lumi's. Two plain radiator panels give it an outline that reads when it is small.
+- **The drop pod** is the outline of `story/escape_pod.gd` (heat shield down, squat body, flat shoulder, three folded
+  legs) in the same livery, with a stencilled number. Each cradle on the keel is a yoke, two clamp arms and a work lamp,
+  so you can see how a pod is held and let go.
+- **Verdance** from orbit is grey-brown and ochre with a dark grey-green sea, under a thin dirty amber-brown haze, not a
+  blue one. The night side is dark but not black.
+- **Stars** are a real-looking distribution (few bright, many faint, a faint band of the galaxy). No nebulae, no colour.
+
+## Honest notes
+
+- In `key_limb.jpg` the lamp that lights the crescent stands about 18 degrees higher than the sun disc drawn at the
+  limb. With both at the limb the lit edge would be a hairline and no land would show.
+- Scale is cheated the way films cheat it: the planet is a 6 km ball close to the ship, so the ark can share a frame
+  with it.
+- The ark here is a new model for pictures, not the game's `ark.glb`. If the owner likes it, building it into the game
+  is separate work for the track that owns the ship.
+- Nothing was animated. The storyboard's previz clips, the title card and the 3840 px versions were not made.
+
+## Rebuild
+
+`pip install bpy` (Blender 5.3 as a Python module), plus numpy and Pillow. From `source/`:
+
+```
+python3 orbit_textures.py 4096 /tmp/orb/tex        # planet maps (about 2 minutes)
+python3 orbit_stars.py /tmp/orb/out                # star panorama
+python3 s2_limb.py    ../key_limb.jpg    1920 160
+python3 s3_keel.py    ../key_keel.jpg    1920 192
+python3 s4_descent.py ../key_descent.jpg 1920 128
+python3 sheet_ark.py  ../sheet_ark.jpg
+```
+
+`ORBIT_TEX` and `ORBIT_SCRATCH` set where the maps are read from and where scratch files go (defaults `/tmp/orb/tex`,
+`/tmp/orb/out`). Each shot takes 5 to 15 minutes on 4 cores. `orbit_common.py` holds the planet, the ark, the pod and
+the star layer. `orbit_textures.py` and `orbit_stars.py` are the earlier helper's scripts from
+`art/ext/opening/wip/orbit/` on `ext/opening`, unchanged.
