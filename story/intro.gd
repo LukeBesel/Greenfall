@@ -956,6 +956,7 @@ func _enter(i: int, lt: float) -> void:
 	_fov_start = _cam.fov if _cam else 55.0
 	var fn: String = "_in_" + str(s["id"])
 	var t0: int = Time.get_ticks_usec()
+	_weight_rest(str(s["id"]))  # [film-weight]
 	if has_method(fn):
 		call(fn)
 	if DevHooks.has("intro") and Time.get_ticks_usec() - t0 > 8000:
@@ -1319,7 +1320,9 @@ func _in_window() -> void:
 func _run_window(lt: float, _u: float, _delta: float) -> void:
 	var lumi: PatchModel = _stage.lumi
 	var v: Vector3 = SpaceStage.VAULT_AT
-	lumi.position.y = 0.15 + sin(lt * 1.1) * 0.012
+	# [film-weight] He turns back to the tray in one soft hop of the dome's light pull: up, a
+	# hang at the top while he comes round, and a long slow settle.
+	lumi.position.y = 0.15 + sin(lt * 1.1) * 0.012 + _float_hop(lumi, "hop", lt, _p("hop_at", 4.55), _p("hop_dur", 1.7), _p("hop_h", 0.16))
 	var turn_at: float = _p("turn_at", 4.6)
 	if lt >= _p("droop_at", 3.2) and lt < turn_at:
 		# Nothing green tonight either: the head sinks.
@@ -1352,6 +1355,10 @@ func _in_tend() -> void:
 
 func _run_tend(lt: float, _u: float, delta: float) -> void:
 	_hum(lt, delta)
+	# [film-weight] One note lifts him: a little bounce that floats and comes down slowly. And
+	# an old seed leaf takes its time falling through the lamp light onto the tray.
+	_stage.lumi.position.y += _float_hop(_stage.lumi, "bounce", lt, _p("bounce_at", 3.2), _p("bounce_dur", 1.5), _p("bounce_h", 0.07))
+	_drift_leaf(lt)
 
 
 ## Lumi sways and hums to the seedlings, and they answer: every note, the leaves glow a little
@@ -1374,6 +1381,84 @@ func _hum(t: float, delta: float) -> void:
 			(c as Node3D).scale = Vector3.ONE * (1.0 + 0.09 * pulse * (0.6 + 0.4 * sin(n * 1.7)))
 
 
+# --- [film-weight] Light in the ark, heavy on Verdance -------------------------------------------
+## docs/STORY.md "the rocket that was too small": Lumi learned what things weigh in the garden dome,
+## where the ark's slow spin gives a gentle pull, and Verdance pulls about three times harder. The
+## film says it in motion only: in the dome his hops float up, hang and come down slowly and a leaf
+## takes seconds to fall; out of the pod he hops the way he always has, drops like a stone, lands
+## hard and has to find his footing (_run_hatch, _run_look).
+
+## Height (m) of a hop in the dome's light pull, `t` seconds after `at`: a quick lift, a hang at
+## the top and a long, slow settle that touches down with no bump. Gives the model its take-off
+## and a soft landing once each (`key` names the hop in this shot's timers).
+func _float_hop(model: PatchModel, key: String, t: float, at: float, dur: float, h: float) -> float:
+	var u: float = (t - at) / maxf(dur, 0.1)
+	if u > -0.06 and u < 0.1 and not _acc.has(key + "_up"):
+		_acc[key + "_up"] = true
+		model.hop(0.35)
+		_snd("hop", 1.25, -19.0)
+	if u >= 0.97 and u < 1.2 and not _acc.has(key + "_down"):
+		_acc[key + "_down"] = true
+		model.air = false
+		model.squash(0.08)
+	if u <= 0.0 or u >= 1.0:
+		return 0.0
+	if u < 0.32:
+		return h * sin(u / 0.32 * PI * 0.5)
+	if u < 0.46:
+		return h * (1.0 - 0.05 * (1.0 - cos((u - 0.32) / 0.14 * PI)) * 0.5)
+	return h * 0.95 * (0.5 + 0.5 * cos((u - 0.46) / 0.54 * PI))
+
+
+var _leaf: Node3D
+
+## An old seed leaf falling through the grow lamp's light onto the tray in the dome's light pull
+## (`lt` = seconds into "tend"; INF = lying where it came down).
+func _drift_leaf(lt: float) -> void:
+	var root: Node3D = _stage.root_of("vault") if _stage else null
+	if root == null:
+		return
+	if _leaf == null or not is_instance_valid(_leaf):
+		_leaf = MeshInstance3D.new()
+		_leaf.name = "FilmLeaf"
+		var m := StandardMaterial3D.new()
+		m.albedo_color = Color(0.8, 0.74, 0.34)  # yellowed: an old leaf, not one of the green seedlings
+		m.roughness = 0.65
+		m.cull_mode = BaseMaterial3D.CULL_DISABLED
+		m.backlight_enabled = true
+		m.backlight = Color(0.55, 0.5, 0.15)
+		var mesh: ArrayMesh = SpaceStage.torn_leaf_mesh(0.1)
+		mesh.surface_set_material(0, m)
+		(_leaf as MeshInstance3D).mesh = mesh
+		(_leaf as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		root.add_child(_leaf)
+	_leaf.visible = true
+	var t0: float = _p("leaf_at", 0.6)
+	var dur: float = _p("leaf_dur", 5.6)
+	var from: Vector3 = _pv("leaf_from", Vector3(0.16, 1.62, -0.12))
+	var to: Vector3 = _pv("leaf_to", Vector3(0.2, 0.905, -0.06))
+	var k: float = clampf((lt - t0) / dur, 0.0, 1.0)
+	var tt: float = lt - t0
+	if lt == INF:
+		k = 1.0
+		tt = dur
+	# Down at a slow, almost even rate that eases into the soil; it rocks side to side as it goes.
+	var e: float = 1.0 - pow(1.0 - k, 1.6)
+	var p: Vector3 = from.lerp(to, e)
+	var sway: float = sin(tt * 2.1) * (1.0 - k)
+	p.x += sway * 0.07
+	p.z += cos(tt * 1.3) * 0.03 * (1.0 - k)
+	p.y += absf(sway) * 0.012
+	_leaf.position = p
+	_leaf.rotation = Vector3(0.12 * (1.0 - k) + 0.05, tt * 0.5 + 0.6, sway * 0.65)
+
+
+## The film's leaf only shows in the two shots round the table before the storm.
+func _leaf_for(id: String) -> void:
+	if _leaf and is_instance_valid(_leaf) and id != "tend" and id != "omen":
+		_leaf.visible = false
+
+
 # --- Act 2: the storm --------------------------------------------------------------------------
 
 func _in_omen() -> void:
@@ -1383,6 +1468,7 @@ func _in_omen() -> void:
 	lumi.rotation = Vector3(0, TABLE_YAW, 0)
 	lumi.set_happy(0.6)
 	lumi.look_toward(SpaceStage.VAULT_AT + Vector3(0, 0.95, 0))
+	_drift_leaf(INF)  # the leaf lies where it came down in the last shot
 
 
 ## The first one goes by outside the glass: its light sweeps the room and Lumi looks up.
@@ -1408,6 +1494,9 @@ func _cue_more_streaks() -> void:
 func _run_omen(lt: float, _u: float, _delta: float) -> void:
 	var lumi: PatchModel = _stage.lumi
 	var v: Vector3 = SpaceStage.VAULT_AT
+	# [film-weight] The startle lifts him clean off the floor, and the light pull lets him down
+	# slowly while he stares up at the glass.
+	lumi.position.y = TABLE_SPOT.y + _float_hop(lumi, "startle", lt, _p("startle_at", 0.55), _p("startle_dur", 1.6), _p("startle_h", 0.11))
 	var sw: float = lt - float(_acc.get("sweep", INF))
 	if sw >= 0.0:
 		# Its eyes follow the light across the glass, then stay on the sky.
@@ -2040,6 +2129,13 @@ func _cue_glim_flare() -> void:
 
 func _in_hatch() -> void:
 	_world_state(1)
+	if DevHooks.has("intro"):
+		var dp: Dictionary = _drop_plan()
+		print("[intro] drop: sill %s tip %s edge %s land %s spot %s, hop at %.2f, %.2f s in the air, lands at %.2f" % [
+			str((dp["sill"] as Vector3).snapped(Vector3.ONE * 0.01)), str((dp["tip"] as Vector3).snapped(Vector3.ONE * 0.01)),
+			str((dp["edge"] as Vector3).snapped(Vector3.ONE * 0.01)),
+			str((dp["land"] as Vector3).snapped(Vector3.ONE * 0.01)), str((dp["spot"] as Vector3).snapped(Vector3.ONE * 0.01)),
+			float(dp["hop_at"]), float(dp["t_air"]), float(dp["land_at"])])
 
 
 func _cue_open_hatch() -> void:
@@ -2050,7 +2146,6 @@ func _cue_open_hatch() -> void:
 
 func _run_hatch(lt: float, _u: float, _delta: float) -> void:
 	var patch: Node3D = _lumi()
-	var at: float = _p("out_at", 3.4)
 	var model: PatchModel = _model()
 	if lt < _p("show_at", 2.2):
 		patch.visible = false
@@ -2060,10 +2155,199 @@ func _run_hatch(lt: float, _u: float, _delta: float) -> void:
 	if model and not bool(_acc.get("woke", false)):
 		model.sleeping = true
 		model.core_glow = 0.15
-	var k: float = eased("inout", (lt - at) / _p("out_dur", 2.6))
-	var p: Vector3 = _pod_pt(Vector3(0, 0.36, -0.2)).lerp(_door_spot(), k)
-	p.y += sin(k * PI) * 0.05
+	# [film-weight] To the sill; a breath; then the hop he has made all his life in the dome, made
+	# to float down the ramp. Verdance pulls three times harder: he drops like a stone and lands
+	# hard short of the door spot (the rest of the landing plays on in "look").
+	var dp: Dictionary = _drop_plan()
+	var p: Vector3
+	if lt < float(dp["hop_at"]):
+		# Out over the sill and along the open door, slowly, to near its far edge.
+		var k: float = eased("inout", (lt - float(dp["out_at"])) / float(dp["out_dur"]))
+		var a: Vector3 = dp["inside"]
+		var b: Vector3 = dp["sill"]
+		var c: Vector3 = dp["edge"]
+		var ab: float = a.distance_to(b)
+		var d: float = k * (ab + b.distance_to(c))
+		p = a.lerp(b, d / maxf(ab, 0.01)) if d < ab else b.lerp(c, (d - ab) / maxf(b.distance_to(c), 0.01))
+		if model and lt >= float(dp["hop_at"]) - 0.07 and not _acc.has("crouch"):
+			_acc["crouch"] = true
+			model.hop(0.8)
+			_snd("hop", 0.95, -13.0)
+	elif lt < float(dp["land_at"]):
+		var ta: float = lt - float(dp["hop_at"])
+		var s0: Vector3 = dp["edge"]
+		var l0: Vector3 = dp["land"]
+		p = s0.lerp(l0, ta / float(dp["t_air"]))
+		p.y = s0.y + float(dp["v_up"]) * ta - 0.5 * float(dp["g"]) * ta * ta
+	else:
+		if not _acc.has("landed") and lt < float(dp["land_at"]) + 0.3:
+			_acc["landed"] = true
+			_heavy_landing(dp["land"] as Vector3)
+		p = _after_landing(_t - float(dp["land_t"]), dp)
 	_put_lumi(p, _door())
+	_heavy_pose(_t - float(dp["land_t"]))
+
+
+## [film-weight] Where the drop out of the pod goes, in site coordinates, worked out from the
+## landed pod's own door (open, it sticks out of the pod as a short platform at sill height):
+## from inside the cabin over the sill out to near the door's far edge (shot "hatch" p:
+## edge_back), a hop off it with the dome's push (p: hop_up m/s) under Verdance's pull (p: g),
+## down onto the ground `land_back` metres short of the door spot; then a catch step, and two
+## heavy steps on to the door spot (shot "look" p: step_at, step_dur). Times: shot seconds
+## ("hatch") and the film clock ("land_t").
+func _drop_plan() -> Dictionary:
+	var hi: int = _shot_index("hatch")
+	var hs: Dictionary = _shots[hi] if hi >= 0 else {}
+	var hp: Dictionary = hs.get("p", {}) as Dictionary
+	var lp: Dictionary = (_shots[_shot_index("look")] as Dictionary).get("p", {}) as Dictionary if _shot_index("look") >= 0 else {}
+	var door: Vector3 = _door()
+	var spot: Vector3 = _door_spot()
+	var inside: Vector3 = _pod_pt(Vector3(0, 0.36, -0.2))
+	var sill: Vector3 = _pod_pt(Vector3(0, 0.42, -0.9))
+	var tip: Vector3 = _pod_pt(Vector3(0, 0.1, -2.0))
+	var hatch: Node3D = _pod.get_node_or_null("Hatch") as Node3D if _pod and is_instance_valid(_pod) else null
+	if hatch:
+		var open_b := Basis(Vector3.RIGHT, EscapePod.OPEN - CrashSite.LEAN.x)
+		var hinge: Vector3 = Vector3(hatch.position.x, hatch.position.y, float(_pod.get_meta("hinge_z", hatch.position.z)))
+		sill = _v(_pod.global_transform * (hinge + Vector3(0, 0.0, 0.06)))
+		tip = _v(_pod.global_transform * (hinge + open_b * Vector3(0, EscapePod.DOOR_Y1 - EscapePod.DOOR_Y0, 0.2)))
+	# He stands on the door's inner face (a wall's thickness above its hinge line).
+	var deck: float = float(hp.get("deck", 0.05))
+	sill.y += deck
+	tip.y += deck
+	var run: Vector3 = tip - sill
+	var edge: Vector3 = sill + run * clampf(1.0 - float(hp.get("edge_back", 0.22)) / maxf(run.length(), 0.1), 0.0, 1.0)
+	var land: Vector3 = spot - door * float(hp.get("land_back", 0.15))
+	land.y = spot.y
+	var out_at: float = float(hp.get("out_at", 2.85))
+	var out_dur: float = float(hp.get("out_dur", 1.2))
+	var hop_at: float = out_at + out_dur + float(hp.get("sill_wait", 0.3))
+	var g: float = float(hp.get("g", 9.8))
+	var v_up: float = float(hp.get("hop_up", 1.1))
+	var drop: float = maxf(edge.y - land.y, 0.0)
+	var t_air: float = (v_up + sqrt(v_up * v_up + 2.0 * g * drop)) / g
+	var land_at: float = hop_at + t_air
+	var catch_to: Vector3 = land.lerp(spot, float(hp.get("catch", 0.35)))
+	var step_at: Vector2 = _pair(lp.get("step_at"), 0.35, 1.35)
+	var step_dur: float = float(lp.get("step_dur", 0.85))
+	var hatch_left: float = float(hs.get("d", 5.6)) - land_at
+	return {
+		"inside": inside, "sill": sill, "tip": tip, "edge": edge, "land": land, "catch_to": catch_to, "spot": spot,
+		"out_at": out_at, "out_dur": out_dur, "hop_at": hop_at, "g": g, "v_up": v_up, "t_air": t_air,
+		"land_at": land_at, "land_t": float(hs.get("t0", 0.0)) + land_at,
+		"step1": hatch_left + step_at.x, "step2": hatch_left + step_at.y, "step_dur": step_dur,
+		"steps_end": hatch_left + step_at.y + step_dur,
+	}
+
+
+## Where he is `tau` seconds after touching down: a stumble forward that catches him, then two
+## slow steps (each a lean, a push and a heavy set-down) to the door spot.
+func _after_landing(tau: float, dp: Dictionary) -> Vector3:
+	var land: Vector3 = dp["land"]
+	var c: Vector3 = dp["catch_to"]
+	var spot: Vector3 = dp["spot"]
+	var p: Vector3 = land.lerp(c, eased("out", clampf((tau - 0.06) / 0.42, 0.0, 1.0)))
+	var mid: Vector3 = c.lerp(spot, 0.5)
+	var sd: float = float(dp["step_dur"])
+	var k1: float = eased("inout", clampf((tau - float(dp["step1"])) / sd, 0.0, 1.0))
+	var k2: float = eased("inout", clampf((tau - float(dp["step2"])) / sd, 0.0, 1.0))
+	p = p.lerp(mid, k1) if k2 <= 0.0 else mid.lerp(spot, k2)
+	for i: int in 2:
+		var k: float = k1 if i == 0 else k2
+		if k > 0.0 and k < 1.0:
+			p.y += sin(k * PI) * 0.018  # the push lifts him a finger's width; it barely leaves the ground
+	return p
+
+
+## The model's lean, sag and the antenna's whip `tau` seconds after the landing (nothing before).
+func _heavy_pose(tau: float) -> void:
+	var model: PatchModel = _model()
+	if model == null:
+		return
+	if tau < 0.0:
+		model.transform = Transform3D.IDENTITY
+		model.film_antenna(0.0)
+		return
+	var dp: Dictionary = _drop_plan()
+	# The impact: the hover gives (a sag that comes back slowly), he pitches forward and to one
+	# side, and the antenna whips.
+	var sink: float = -0.075 * (1.0 - exp(-tau / 0.03)) * exp(-tau / 0.75)
+	var pitch: float = -0.36 * exp(-2.7 * tau) * sin(6.0 * tau)
+	var roll: float = 0.17 * exp(-2.2 * tau) * sin(4.6 * tau)
+	var ap: float = -0.5 * exp(-3.8 * tau) * sin(16.0 * tau)
+	var ar: float = 0.16 * exp(-3.2 * tau) * sin(12.0 * tau + 0.7)
+	# Each heavy step: lean in, push (a dip), set down hard.
+	var sd: float = float(dp["step_dur"])
+	for i: int in 2:
+		var st: float = (tau - float(dp["step1" if i == 0 else "step2"])) / sd
+		if st > -0.25 and st < 1.4:
+			var lean: float = sin(clampf((st + 0.25) / 1.4, 0.0, 1.0) * PI)
+			pitch -= 0.09 * lean
+			roll += (0.05 if i == 0 else -0.05) * lean
+			var dip: float = exp(-pow((st - 0.88) / 0.14, 2.0))
+			sink -= 0.035 * dip
+			ap += -0.12 * dip * (1.0 if i == 0 else 0.8)
+			if st >= 0.86 and not _acc.has("plant%d" % i):
+				_acc["plant%d" % i] = true
+				_heavy_step(i)
+	model.transform = Transform3D(Basis.from_euler(Vector3(pitch, 0.0, roll)), Vector3(0, sink, 0))
+	model.film_antenna(ap, ar)
+
+
+## The moment he hits the ground: the body spring bottoms out, dust, a heavy double thud.
+func _heavy_landing(at: Vector3) -> void:
+	var model: PatchModel = _model()
+	if model:
+		model.land(1.0)
+		model.squash(0.6)
+		model.shudder(0.12)
+		model.set_happy(0.15)
+	_snd("land", 0.62, 0.0)
+	_snd("thud", 1.35, -8.0)
+	_snd("servo", 0.55, -12.0)
+	_trauma = maxf(_trauma, 0.3)
+	_ground_puff(at, 22, 0.62, 1.25)
+
+
+## A heavy step set down (i: which step): a small scuff of dust, a low pat, the hover straining.
+func _heavy_step(i: int) -> void:
+	var model: PatchModel = _model()
+	if model:
+		model.squash(0.3)
+		if i == 1:
+			model.set_happy(0.3)
+	_snd("land", 0.78 + 0.06 * i, -12.0)
+	_snd("servo", 0.7, -16.0)
+	_ground_puff(_v(_lumi().global_position), 9, 0.36, 0.6)
+
+
+## Dust kicked out flat along the ground round his feet (the film's own particles: a rewatch
+## stops the game, and the game's Vfx with it).
+func _ground_puff(at: Vector3, n: int, size: float, speed: float) -> void:
+	# Pale, sunlit dust: the pad's own tan read as nothing against it.
+	var ring: CPUParticles3D = _puffs(n, 1.8, Color(0.95, 0.88, 0.77, 0.8), size, true)
+	ring.global_transform = Transform3D(Basis(site_xf.basis.orthonormalized()), _w(at) + _up() * 0.06)
+	ring.direction = Vector3(1, 0, 0)
+	ring.spread = 180.0
+	ring.flatness = 0.85
+	ring.initial_velocity_min = speed * 0.6
+	ring.initial_velocity_max = speed * 1.5
+	ring.damping_min = 1.6
+	ring.damping_max = 2.4
+	ring.gravity = _up() * 0.05
+	ring.emitting = true
+
+
+## [film-weight] Each shot starts with Lumi's model at rest (the landing's lean and the antenna
+## are set by the hatch and look shots alone), and the dome's leaf only where it belongs.
+func _weight_rest(id: String) -> void:
+	_leaf_for(id)
+	if world == null or not is_instance_valid(world) or world.get("patch") == null:
+		return
+	var model: PatchModel = _model()
+	if model and is_instance_valid(model):
+		model.transform = Transform3D.IDENTITY
+		model.film_antenna(0.0)
 
 
 func _cue_eyes_open() -> void:
@@ -2098,6 +2382,17 @@ func _in_look() -> void:
 	if model:
 		model.look_toward(null)
 		model.set_happy(0.3)
+
+
+## [film-weight] The landing plays on: the hover sags and rocks back, then two slow, heavy steps
+## carry him to the door spot, where he finds his footing (and the shot's look round goes on).
+func _run_look(_lt: float, _u: float, _delta: float) -> void:
+	var dp: Dictionary = _drop_plan()
+	var tau: float = _t - float(dp["land_t"])
+	if tau > float(dp["steps_end"]) + 0.6:
+		return
+	_put_lumi(_after_landing(tau, dp), _door())
+	_heavy_pose(tau)
 
 
 func _cue_look_left() -> void:
@@ -2616,6 +2911,7 @@ func _apply_end_state() -> void:
 	ending = false
 	var patch: Node3D = world.patch
 	var was_replay: bool = _replay
+	_weight_rest("")  # [film-weight] the landing's pose is the film's alone
 	_close_stage()
 	_clear_fx()
 	if _cam:
