@@ -21,6 +21,7 @@ const REBINDABLE: Array = [
 	["toggle_goals", "Show more goals"],  # [hud]
 	["zoom_in", "Zoom in"], ["zoom_out", "Zoom out"],
 	["photo_mode", "Photo mode"],  # [photo]
+	["open_radio", "Radio"], ["garden_mode", "Garden Mode"],  # [menus] had keys (N, H) but no row
 	["glim_scan", "Glim: scan (hold: upgrades)"],  # [buddy]
 	["boost", "Hover boost"],  # [orbD] hold on the walkable globe (SphereInput)
 	["jump", "Jump"],  # [v11jump] Lumi's hop (SphereInput)
@@ -68,6 +69,17 @@ var colorblind: bool = false
 var last_input_pad: bool = false
 var reduced_motion: bool = false
 var hold_to_scoop: bool = true  # false = toggle
+## [menus] Silence the game (the Master bus is muted) while another app has the focus.
+var mute_in_background: bool = false
+## [menus] Controller rumble (Settings.rumble) on/off and its strength 0..1.
+var vibration: bool = true
+var vibration_strength: float = 1.0
+## [menus] Stick dead zone for moving and looking: the InputMap deadzone of STICK_ACTIONS (the
+## value every action is made with, ACTION_DEADZONE, until the player moves it).
+const ACTION_DEADZONE: float = 0.25
+const STICK_ACTIONS: Array[String] = ["move_forward", "move_back", "move_left", "move_right",
+	"look_left", "look_right", "look_up", "look_down"]
+var stick_deadzone: float = ACTION_DEADZONE
 var master_volume: float = 0.9
 var sfx_volume: float = 0.9
 var music_volume: float = 0.55
@@ -80,6 +92,8 @@ var jingle_volume: float = 0.8
 const MIX_VERSION: int = 2
 var mouse_sensitivity: float = 0.0035
 var invert_y: bool = false
+## [menus] Swap left and right for mouse and stick look (read by the cameras).
+var invert_x: bool = false
 var best_value_tags: bool = true
 ## [hud] In-game HUD density: FULL (everything, no auto-fade), MINIMAL (default: non-essential
 ## elements fade after a few seconds without change), HIDDEN (only prompts and notifications).
@@ -90,8 +104,28 @@ var quality: int = Quality.HIGH  # [v10ui] High on a first run (owner, 2026-11-1
 ## Headless runs (tests, tools) with no saved preset stay on the old Medium, so their counts,
 ## budgets and timings do not move with the player's default.
 const HEADLESS_QUALITY: int = Quality.MEDIUM
-var fullscreen: bool = false
+## [menus] How the game window shows: WINDOWED, BORDERLESS (a borderless window over the whole
+## screen: what the old Fullscreen toggle did) or FULLSCREEN (exclusive). Older settings files only
+## have the `fullscreen` key: true loads as BORDERLESS, so nothing changes for them.
+enum WindowMode { WINDOWED, BORDERLESS, FULLSCREEN }
+var window_mode: int = WindowMode.WINDOWED
+## Legacy on/off view of window_mode (also still written to the file for older builds).
+var fullscreen: bool:
+	get:
+		return window_mode != WindowMode.WINDOWED
+	set(v):
+		if v != (window_mode != WindowMode.WINDOWED):
+			window_mode = WindowMode.BORDERLESS if v else WindowMode.WINDOWED
 var vsync: bool = true
+## [menus] Frame-rate cap (Engine.max_fps); 0 = no cap. The picker offers FRAME_LIMITS.
+const FRAME_LIMITS: Array[int] = [30, 60, 120, 144, 0]
+var max_fps: int = 0
+## [menus] Picture brightness, BRIGHTNESS_MIN..BRIGHTNESS_MAX (1 = as designed): a gentle gamma
+## curve on every environment that goes through apply_render_quality, so the exposure the sky
+## drives by day and night is left alone and highlights never clip.
+const BRIGHTNESS_MIN: float = 0.8
+const BRIGHTNESS_MAX: float = 1.2
+var brightness: float = 1.0
 ## 3D render resolution as a fraction of the window (UI stays sharp).
 var render_scale: float = 1.0
 # [deck] Auto-detected graphics (systems/quality_detect.gd). quality_auto stays true until the
@@ -139,6 +173,8 @@ func _ready() -> void:
 	ui_volume = SoundCfg.volume_default("ui", ui_volume)
 	jingle_volume = SoundCfg.volume_default("jingles", jingle_volume)
 	load_settings()
+	apply_stick_deadzone()  # [menus] also with no settings file yet
+	set_process(false)  # [menus] runs only while muted in the background
 	PadHold.install(get_tree())  # [orbD] hold the pad's map button (View) for the goal tracker
 	for a: String in OS.get_cmdline_user_args():  # [l10n] dev hook: --locale=pseudo|de|es|en
 		if a.begins_with("--locale="):
@@ -236,7 +272,7 @@ func _register_default_actions() -> void:
 	}
 	for action: String in _defaults:
 		if not InputMap.has_action(action):
-			InputMap.add_action(action, 0.25)
+			InputMap.add_action(action, ACTION_DEADZONE)
 		InputMap.action_erase_events(action)
 		for ev: InputEvent in _defaults[action]:
 			InputMap.action_add_event(action, ev)
@@ -293,8 +329,16 @@ func save_settings() -> void:
 	cfg.set_value("ui", "best_value_tags", best_value_tags)
 	cfg.set_value("ui", "hud_mode", hud_mode)  # [hud]
 	cfg.set_value("display", "quality", quality)
-	cfg.set_value("display", "fullscreen", fullscreen)
+	cfg.set_value("display", "fullscreen", fullscreen)  # older builds read this one
+	cfg.set_value("display", "window_mode", window_mode)  # [menus]
 	cfg.set_value("display", "vsync", vsync)
+	cfg.set_value("display", "max_fps", max_fps)
+	cfg.set_value("display", "brightness", brightness)
+	cfg.set_value("audio", "mute_in_background", mute_in_background)
+	cfg.set_value("controls", "invert_x", invert_x)
+	cfg.set_value("controls", "stick_deadzone", stick_deadzone)
+	cfg.set_value("controls", "vibration", vibration)
+	cfg.set_value("controls", "vibration_strength", vibration_strength)
 	cfg.set_value("display", "render_scale", render_scale)
 	cfg.set_value("display", "quality_auto", quality_auto)  # [deck]
 	cfg.set_value("display", "quality_note", quality_note)
@@ -351,8 +395,23 @@ func load_settings() -> void:
 	best_value_tags = bool(cfg.get_value("ui", "best_value_tags", best_value_tags))
 	hud_mode = clampi(int(cfg.get_value("ui", "hud_mode", hud_mode)), 0, 2)  # [hud]
 	quality = int(cfg.get_value("display", "quality", quality))
-	fullscreen = bool(cfg.get_value("display", "fullscreen", fullscreen))
+	# [menus] The window mode; from a file older than it, the Fullscreen toggle (on = borderless).
+	if cfg.has_section_key("display", "window_mode"):
+		window_mode = clampi(int(cfg.get_value("display", "window_mode", window_mode)), 0, 2)
+	else:
+		window_mode = WindowMode.WINDOWED
+		fullscreen = bool(cfg.get_value("display", "fullscreen", false))
 	vsync = bool(cfg.get_value("display", "vsync", vsync))
+	max_fps = int(cfg.get_value("display", "max_fps", 0))
+	if not FRAME_LIMITS.has(max_fps):
+		max_fps = 0
+	brightness = clampf(float(cfg.get_value("display", "brightness", 1.0)), BRIGHTNESS_MIN, BRIGHTNESS_MAX)
+	mute_in_background = bool(cfg.get_value("audio", "mute_in_background", false))
+	invert_x = bool(cfg.get_value("controls", "invert_x", false))
+	stick_deadzone = clampf(float(cfg.get_value("controls", "stick_deadzone", ACTION_DEADZONE)), 0.05, 0.5)
+	vibration = bool(cfg.get_value("controls", "vibration", true))
+	vibration_strength = clampf(float(cfg.get_value("controls", "vibration_strength", 1.0)), 0.0, 1.0)
+	apply_stick_deadzone()
 	render_scale = clampf(float(cfg.get_value("display", "render_scale", render_scale)), 0.5, 1.0)
 	quality_auto = bool(cfg.get_value("display", "quality_auto", false))  # [deck]
 	quality_note = str(cfg.get_value("display", "quality_note", ""))
@@ -670,7 +729,7 @@ func _exit_tree() -> void:
 	_text_binds.clear()
 
 
-## Window mode, vsync and 3D render scale. No-op for the window parts when headless.
+## Window mode, vsync, frame-rate cap and 3D render scale. No-op for the window parts when headless.
 func apply_display() -> void:
 	if is_inside_tree():
 		get_tree().root.scaling_3d_scale = render_scale
@@ -679,12 +738,40 @@ func apply_display() -> void:
 		get_tree().root.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR if (render_scale < 0.99 and fsr_ok) else Viewport.SCALING_3D_MODE_BILINEAR
 	if DisplayServer.get_name() == "headless":
 		return
-	var want: DisplayServer.WindowMode = DisplayServer.WINDOW_MODE_FULLSCREEN if fullscreen else DisplayServer.WINDOW_MODE_WINDOWED
+	# [menus] Windowed leaves a maximized or minimized window as it is; a full-screen mode is set
+	# only when the window is not in it already (no flicker on every apply).
+	var want: DisplayServer.WindowMode = window_mode_for(window_mode)
 	var cur: DisplayServer.WindowMode = DisplayServer.window_get_mode()
 	var is_full: bool = cur == DisplayServer.WINDOW_MODE_FULLSCREEN or cur == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
-	if is_full != fullscreen:
+	if (window_mode == WindowMode.WINDOWED and is_full) or (window_mode != WindowMode.WINDOWED and cur != want):
 		DisplayServer.window_set_mode(want)
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if vsync else DisplayServer.VSYNC_DISABLED)
+	apply_frame_limit()
+
+
+## [menus] The DisplayServer mode for a WindowMode: Borderless is Godot's FULLSCREEN (a borderless
+## window covering the screen, as the old toggle used), Fullscreen its exclusive mode.
+static func window_mode_for(m: int) -> DisplayServer.WindowMode:
+	match m:
+		WindowMode.BORDERLESS:
+			return DisplayServer.WINDOW_MODE_FULLSCREEN
+		WindowMode.FULLSCREEN:
+			return DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
+	return DisplayServer.WINDOW_MODE_WINDOWED
+
+
+## [menus] True after a cap of ours went on: with no cap chosen, Engine.max_fps is left alone (a
+## `--max-fps` on the command line keeps working) unless it is ours to take off again.
+var _fps_capped: bool = false
+
+
+## [menus] The frame-rate cap (Engine.max_fps). Headless runs (tests, tools) are never capped.
+func apply_frame_limit() -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	if max_fps > 0 or _fps_capped:
+		Engine.max_fps = maxi(max_fps, 0)
+		_fps_capped = max_fps > 0
 
 
 ## Re-applies the quality preset to every WorldEnvironment and shadowed sun under `root`
@@ -736,6 +823,7 @@ func apply_render_quality(env: Environment, vp: Viewport) -> void:
 	var sq: RenderingServer.ShadowQuality = RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW if q == Quality.LOW else RenderingServer.SHADOW_QUALITY_SOFT_LOW
 	RenderingServer.directional_soft_shadow_filter_set_quality(sq)
 	RenderingServer.positional_soft_shadow_filter_set_quality(sq)
+	apply_brightness(env)  # [menus]
 
 
 ## Sun shadow settings per quality tier.
@@ -819,3 +907,107 @@ func particle_scale() -> float:
 
 func fmt(n: BigNum) -> String:
 	return n.format(number_format)
+
+
+# --- [menus] Brightness, stick dead zone, controller rumble, mute in the background ---------
+
+## Environments that went through apply_render_quality (weak: a freed scene drops out), so a
+## brightness change reaches them at once without walking the whole tree.
+var _bright_envs: Array[WeakRef] = []
+var _bright_lut: ImageTexture
+var _bright_lut_for: float = -1.0
+
+
+## Brightness on one Environment: a 1D colour-correction curve, out = in^(1 / brightness), applied
+## after tone mapping (black stays black, white stays white; 1.2 lifts the mid-tones about 12%).
+## At 1.0 the environment is left exactly as its scene made it. A colour LUT the scene set itself
+## is never replaced.
+func apply_brightness(env: Environment) -> void:
+	if env == null:
+		return
+	if not _bright_envs.any(func(w: WeakRef) -> bool: return w.get_ref() == env):
+		_bright_envs.append(weakref(env))
+	var ours: bool = env.has_meta("gf_brightness_adj")
+	if absf(brightness - 1.0) < 0.001:
+		if ours:
+			env.adjustment_color_correction = null
+			env.adjustment_enabled = bool(env.get_meta("gf_brightness_adj"))
+			env.remove_meta("gf_brightness_adj")
+		return
+	if not ours:
+		if env.adjustment_color_correction != null:
+			return
+		env.set_meta("gf_brightness_adj", env.adjustment_enabled)
+	env.adjustment_enabled = true
+	env.adjustment_color_correction = brightness_lut()
+
+
+## Re-applies brightness to every environment seen so far (the slider calls this live).
+func apply_brightness_all() -> void:
+	brightness = clampf(brightness, BRIGHTNESS_MIN, BRIGHTNESS_MAX)
+	_bright_envs = _bright_envs.filter(func(w: WeakRef) -> bool: return w.get_ref() != null)
+	for w: WeakRef in _bright_envs.duplicate():
+		apply_brightness(w.get_ref() as Environment)
+
+
+## The brightness curve as a 256 x 1 texture (one shared texture per brightness value).
+func brightness_lut() -> ImageTexture:
+	if _bright_lut and absf(_bright_lut_for - brightness) < 0.0001:
+		return _bright_lut
+	var img := Image.create_empty(256, 1, false, Image.FORMAT_RGB8)
+	var g: float = 1.0 / clampf(brightness, BRIGHTNESS_MIN, BRIGHTNESS_MAX)
+	for i: int in 256:
+		var v: float = pow(i / 255.0, g)
+		img.set_pixel(i, 0, Color(v, v, v))
+	_bright_lut = ImageTexture.create_from_image(img)
+	_bright_lut_for = brightness
+	return _bright_lut
+
+
+## The stick dead zone on the move and look actions (Input.get_vector reads it).
+func apply_stick_deadzone() -> void:
+	stick_deadzone = clampf(stick_deadzone, 0.05, 0.5)
+	for a: String in STICK_ACTIONS:
+		if InputMap.has_action(a):
+			InputMap.action_set_deadzone(a, stick_deadzone)
+
+
+## Controller rumble for gameplay (weak and strong motors 0..1, seconds), scaled by the Vibration
+## settings; nothing when vibration is off. `device` -1 = the controller used last.
+func rumble(weak: float, strong: float, secs: float, device: int = -1) -> void:
+	if not vibration or vibration_strength <= 0.0 or secs <= 0.0:
+		return
+	var k: float = clampf(vibration_strength, 0.0, 1.0)
+	Input.start_joy_vibration(last_pad_device if device < 0 else device, clampf(weak * k, 0.0, 1.0), clampf(strong * k, 0.0, 1.0), secs)
+
+
+func stop_rumble(device: int = -1) -> void:
+	Input.stop_joy_vibration(last_pad_device if device < 0 else device)
+
+
+## True while the game is silenced because another app has the focus.
+var background_muted: bool = false
+
+
+func _notification(what: int) -> void:
+	match what:
+		NOTIFICATION_APPLICATION_FOCUS_OUT:
+			set_background_muted(mute_in_background)
+		NOTIFICATION_APPLICATION_FOCUS_IN:
+			set_background_muted(false)
+
+
+## Mutes the Master bus (the slider's volume is not touched). While muted, _process keeps it muted
+## in case the mixer re-levels the bus (Audio.apply_volumes sets its mute from the slider); on the
+## way back the Master bus is muted again only if its slider is at 0, as Audio does.
+func set_background_muted(on: bool) -> void:
+	if on == background_muted:
+		return
+	background_muted = on
+	set_process(on)
+	AudioServer.set_bus_mute(0, on or master_volume <= 0.0001)
+
+
+func _process(_delta: float) -> void:
+	if background_muted and not AudioServer.is_bus_mute(0):
+		AudioServer.set_bus_mute(0, true)

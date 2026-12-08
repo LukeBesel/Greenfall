@@ -259,9 +259,7 @@ func _build_basics(p: VBoxContainer) -> void:
 		Audio.apply_volumes())
 	_mix_sliders(p, false)  # [v10snd] owner: reward sounds too loud, too much wind and birds: "add setting"
 	_cycler(p, tr("Quality preset"), [tr("Low"), tr("Medium"), tr("High"), tr("Ultra")], Settings.quality, _queue_quality)
-	_toggle(p, tr("Fullscreen"), Settings.fullscreen, func(v: bool) -> void:
-		Settings.fullscreen = v
-		Settings.apply_display())
+	_window_mode_row(p, "")  # [menus] was a Fullscreen toggle: same one row
 	_slider(p, tr("Mouse sensitivity"), Settings.mouse_sensitivity, 0.001, 0.008, 0.00025,
 		func(v: float) -> String: return "x%.1f" % (v / 0.0035),
 		func(v: float) -> void: Settings.mouse_sensitivity = v)
@@ -352,9 +350,24 @@ func _build_audio(p: VBoxContainer) -> void:
 		Settings.ui_volume = v
 		Audio.apply_volumes()
 		Audio.play("click", 1.0, -6.0))
+	_toggle(p, tr("Mute in the background"), Settings.mute_in_background, func(v: bool) -> void:  # [menus]
+		Settings.mute_in_background = v, tr("Silence the game while you are in another window."))
 
 
 func _build_graphics(p: VBoxContainer) -> void:
+	# [menus] Display first: what most players look for (window, tearing, frame cap, brightness).
+	_section(p, tr("Display"))
+	_window_mode_row(p, tr("Borderless fills the screen and switches to other apps quickly."))
+	_toggle(p, tr("V-Sync"), Settings.vsync, func(v: bool) -> void:
+		Settings.vsync = v
+		Settings.apply_display(), tr("Matches your screen's refresh rate to stop tearing."))
+	var caps: Array = Settings.FRAME_LIMITS.map(func(n: int) -> String: return tr("Unlimited") if n <= 0 else str(n))
+	_cycler(p, tr("Frame-rate limit"), caps, maxi(0, Settings.FRAME_LIMITS.find(Settings.max_fps)), func(i: int) -> void:
+		Settings.max_fps = Settings.FRAME_LIMITS[i]
+		Settings.apply_frame_limit(), tr("A lower limit saves power and keeps laptops cooler."))
+	_slider_hint(p, tr("Brightness"), Settings.brightness, Settings.BRIGHTNESS_MIN, Settings.BRIGHTNESS_MAX, 0.05, _pct, func(v: float) -> void:
+		Settings.brightness = v
+		Settings.apply_brightness_all(), tr("Raise it if nights look too dark on your screen."))
 	_section(p, tr("Rendering"))
 	var hint: String = tr("Low drops GI and fog; Ultra adds reflections.") if RenderingServer.get_current_rendering_method() == "forward_plus" \
 		else tr("This renderer always uses the Low preset.")
@@ -378,16 +391,42 @@ func _build_graphics(p: VBoxContainer) -> void:
 	_cycler(p, tr("Render scale"), ["50%", "67%", "75%", "85%", "100%"], idx, func(i: int) -> void:
 		Settings.render_scale = scales[i]
 		Settings.apply_display(), tr("Lower renders 3D at a smaller size; the interface stays sharp."))
-	_section(p, tr("Display"))
-	_toggle(p, tr("Fullscreen"), Settings.fullscreen, func(v: bool) -> void:
-		Settings.fullscreen = v
-		Settings.apply_display())
-	_toggle(p, tr("V-Sync"), Settings.vsync, func(v: bool) -> void:
-		Settings.vsync = v
-		Settings.apply_display())
 
 
 func _build_controls(p: VBoxContainer) -> void:
+	# [menus] The short settings first, then the long bindings list (with its reset at the end).
+	_section(p, tr("Camera"))
+	_slider(p, tr("Mouse sensitivity"), Settings.mouse_sensitivity, 0.001, 0.008, 0.00025,
+		func(v: float) -> String: return "x%.1f" % (v / 0.0035),
+		func(v: float) -> void: Settings.mouse_sensitivity = v)
+	_slider(p, tr("Stick look speed"), Settings.stick_sensitivity, 0.5, 2.0, 0.1,  # [deck]
+		func(v: float) -> String: return "x%.1f" % v,
+		func(v: float) -> void: Settings.stick_sensitivity = v)
+	_toggle(p, tr("Invert look X"), Settings.invert_x, func(v: bool) -> void: Settings.invert_x = v,  # [menus]
+		tr("Swap left and right when you turn the camera."))
+	_toggle(p, tr("Invert look Y"), Settings.invert_y, func(v: bool) -> void: Settings.invert_y = v)
+	_slider(p, tr("Field of view"), Settings.fov, 50.0, 90.0, 1.0,
+		func(v: float) -> String: return "%d°" % roundi(v),
+		func(v: float) -> void: Settings.fov = v)
+	_toggle(p, tr("Mouse smoothing"), Settings.mouse_smoothing, func(v: bool) -> void: Settings.mouse_smoothing = v,
+		tr("Eases mouse look over a few frames."))
+	_section(p, tr("Controller"))
+	_cycler(p, tr("Button prompts"), PadGlyphs.STYLE_NAMES, Settings.glyph_style, func(i: int) -> void:  # [deck]
+		Settings.glyph_style = i
+		_refresh_bindings(), tr("Controller art: Automatic follows the connected pad."))
+	_slider_hint(p, tr("Stick dead zone"), Settings.stick_deadzone, 0.05, 0.5, 0.05, _pct, func(v: float) -> void:  # [menus]
+		Settings.stick_deadzone = v
+		Settings.apply_stick_deadzone(), tr("Raise it if Lumi or the camera drifts with the stick let go."))
+	_toggle(p, tr("Vibration"), Settings.vibration, func(v: bool) -> void:  # [menus]
+		Settings.vibration = v
+		Settings.stop_rumble()
+		Settings.rumble(0.3, 0.5, 0.2), tr("Rumble for landings, heavy lifts and launches."))  # a short buzz when on
+	_slider_hint(p, tr("Vibration strength"), Settings.vibration_strength, 0.1, 1.0, 0.1, _pct, func(v: float) -> void:
+		Settings.vibration_strength = v
+		Settings.rumble(0.3, 0.5, 0.15), tr("How strong the rumble feels."))
+	_section(p, tr("Scooping"))
+	_cycler(p, tr("Scoop button"), [tr("Hold"), tr("Toggle")], 0 if Settings.hold_to_scoop else 1, func(i: int) -> void:
+		Settings.hold_to_scoop = i == 0)
 	_section(p, tr("Bindings"))
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 12)
@@ -419,25 +458,6 @@ func _build_controls(p: VBoxContainer) -> void:
 		Audio.play("click", 0.9, -8.0))
 	_row(p, tr("Bindings"), reset, tr("Restore every key and controller binding."))
 	_refresh_bindings()
-	_cycler(p, tr("Button prompts"), PadGlyphs.STYLE_NAMES, Settings.glyph_style, func(i: int) -> void:  # [deck]
-		Settings.glyph_style = i
-		_refresh_bindings(), tr("Controller art: Automatic follows the connected pad."))
-	_section(p, tr("Camera"))
-	_slider(p, tr("Mouse sensitivity"), Settings.mouse_sensitivity, 0.001, 0.008, 0.00025,
-		func(v: float) -> String: return "x%.1f" % (v / 0.0035),
-		func(v: float) -> void: Settings.mouse_sensitivity = v)
-	_slider(p, tr("Stick look speed"), Settings.stick_sensitivity, 0.5, 2.0, 0.1,  # [deck]
-		func(v: float) -> String: return "x%.1f" % v,
-		func(v: float) -> void: Settings.stick_sensitivity = v)
-	_toggle(p, tr("Invert look Y"), Settings.invert_y, func(v: bool) -> void: Settings.invert_y = v)
-	_slider(p, tr("Field of view"), Settings.fov, 50.0, 90.0, 1.0,
-		func(v: float) -> String: return "%d°" % roundi(v),
-		func(v: float) -> void: Settings.fov = v)
-	_toggle(p, tr("Mouse smoothing"), Settings.mouse_smoothing, func(v: bool) -> void: Settings.mouse_smoothing = v,
-		tr("Eases mouse look over a few frames."))
-	_section(p, tr("Scooping"))
-	_cycler(p, tr("Scoop button"), [tr("Hold"), tr("Toggle")], 0 if Settings.hold_to_scoop else 1, func(i: int) -> void:
-		Settings.hold_to_scoop = i == 0)
 
 
 func _binding_row(p: VBoxContainer, action: String, title: String) -> void:
@@ -793,3 +813,28 @@ func _apply_quality_now() -> void:
 		return
 	_quality_applied = -1
 	Settings.apply_quality_to_tree(get_tree().current_scene)
+
+
+# --- [menus] Helpers for the settings content ----------------------------------------------
+
+## The window mode picker (Basics and Graphics): Windowed, Borderless (the old Fullscreen toggle's
+## mode) or Fullscreen (exclusive).
+func _window_mode_row(p: VBoxContainer, hint: String) -> void:
+	_cycler(p, tr("Display mode"), [tr("Windowed"), tr("Borderless"), tr("Fullscreen")], Settings.window_mode, func(i: int) -> void:
+		Settings.window_mode = i
+		Settings.apply_display(), hint)
+
+
+## A slider row with a description line under its name. _slider takes no hint, so the line is
+## added to the row it just made, under the row's name label, in the hint style _row uses.
+func _slider_hint(p: VBoxContainer, text: String, value: float, lo: float, hi: float, step: float, fmt: Callable, cb: Callable, hint: String) -> void:
+	_slider(p, text, value, lo, hi, step, fmt, cb)
+	var row: Node = p.get_child(p.get_child_count() - 1)
+	var h := UITheme.label(hint, 12, UITheme.MUTED)
+	h.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	for n: Node in row.find_children("*", "Label", true, false):
+		if (n as Label).text == text and n.get_parent() is VBoxContainer:
+			n.get_parent().add_child(h)
+			n.get_parent().move_child(h, n.get_index() + 1)
+			return
+	p.add_child(h)  # a row of another shape: the line still shows, under it
