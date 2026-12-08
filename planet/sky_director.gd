@@ -277,6 +277,7 @@ var player_fn: Callable  # () -> Vector3: the player's world position (local tim
 var eye_fn: Callable     # () -> Vector3: the camera position (sky zenith, cloud deck)
 var space_fn: Callable   # () -> bool: seen from orbit (black space)
 var clean_fn: Callable   # () -> float: 0..1 cleaned share of the planet (haze lifts)
+var local_clean_fn: Callable  # () -> float: 0..1 cleaned share of the land round the player (planet/local_air.gd)
 var fog_scale: float = 1.0  # set by the view: Command height wants thinner fog
 var clouds: float = 0.35  # cloud cover 0..1
 var daylight: float = 1.0  # 0 night .. 1 day under the player
@@ -379,7 +380,9 @@ func _process_sphere(delta: float) -> void:
 		_clean_t = 4.0
 		_clean = float(clean_fn.call()) if clean_fn.is_valid() else 0.0
 	var clean: float = _clean
-	var target: float = 1.0 - clampf(clean * 8.0 + float(GameState.stats.get("air_filtered", 0.0)) * 0.0005 + clear_bonus, 0.0, 0.85)
+	# The air clears where the land round the player is clean, and everywhere as the planet is.
+	var local: float = float(local_clean_fn.call()) if local_clean_fn.is_valid() else 0.0
+	var target: float = LocalAir.haze_target(clean, float(GameState.stats.get("air_filtered", 0.0)), clear_bonus, local)
 	haze = lerpf(haze, target, clampf(delta * 0.2, 0.0, 1.0))
 	_cloud_t += delta
 	if not weather_frozen:
