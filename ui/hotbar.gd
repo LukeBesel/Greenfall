@@ -403,6 +403,12 @@ func _hopper_color() -> Color:
 	return UITheme.CREAM
 
 
+## The chest's fill beside its bar, in whole units like every other number on the HUD (it read
+## "13.0 / 12"): the fill rounded down, so the number never says full before the bar does.
+static func chest_text(fill: float, capacity: float) -> String:
+	return "%d / %d" % [int(floor(fill + 0.0001)), int(round(capacity))]
+
+
 func _draw_hopper(cx: float, y: float) -> void:
 	var off := Vector2(sin(Time.get_ticks_msec() * 0.08) * 3.0 * _hopper_shake / 0.25, 0)
 	var x0: float = cx - HOPPER_W * 0.5
@@ -420,4 +426,4 @@ func _draw_hopper(cx: float, y: float) -> void:
 		draw_rect(Rect2(o, Vector2(w, 2.0)), _hopper_color())
 	draw_line(o + Vector2(b1, -4.0), o + Vector2(b1, 6.0), Color(1, 1, 1, 0.6), 1.0)
 	if patch and (patch.compartment.fill > 0.0 or Settings.hud_mode == Settings.HudMode.FULL):
-		_text(o + Vector2(HOPPER_W + 8.0, 5.0), "%.1f / %.0f" % [patch.compartment.fill, patch.capacity()], 12, Color(UITheme.MUTED, 0.95), HORIZONTAL_ALIGNMENT_LEFT)
+		_text(o + Vector2(HOPPER_W + 8.0, 5.0), chest_text(patch.compartment.fill, patch.capacity()), 12, Color(UITheme.MUTED, 0.95), HORIZONTAL_ALIGNMENT_LEFT)
