@@ -92,15 +92,13 @@ func _gate(text: String, st: int) -> void:
 	GameState.flags["wren_backlog"] = bl
 
 
-## [onboard] The tower went up a tier: first contact (or a clearer line), then what she couldn't send.
+## [onboard] The tower went up a tier: first contact (or a clearer line).
+## [clarity] No replay of what she couldn't send: the tower moment is ONE ordered sequence (this
+## line, her two-line briefing, then the next step's line: story/objectives.gd _narrate). The missed
+## lines were old news said on top of it, and pushed her first line off the bar.
 func on_signal_raised(tier_: int) -> void:
 	GameState.flags["wren_awake"] = true
 	say("wake" if tier_ == 1 else "signal_up", 1.0, true)
-	var bl: Array = GameState.flags.get("wren_backlog", [])
-	if tier_ == 1:  # [v2guide] first contact: her briefing (story/objectives.gd) leads; only the last two missed lines
-		bl = bl.slice(maxi(0, bl.size() - 2))
-	for t: Variant in bl:
-		_queue.append({"text": str(t), "stage": stage()})
 	GameState.flags["wren_backlog"] = []
 
 
@@ -149,6 +147,13 @@ func say(trigger: String, chance: float = 1.0, important: bool = false, vars: Di
 	_queue.append({"text": text, "stage": st if stage_override < 0 else stage_override})
 
 
+## [clarity] One line at a time: her next line waits until the bar has shown the one before it
+## (toasts go ahead of speech on the bar, so her own timer alone let lines pile up and get dropped).
+func _bar_busy() -> bool:
+	var s: Subtitles = Subtitles.current
+	return s != null and is_instance_valid(s) and s.is_busy("wren")
+
+
 func _stale(l: Dictionary) -> bool:
 	var k: Variant = l.get("keep")
 	return k is Callable and (k as Callable).is_valid() and not bool((k as Callable).call())
@@ -160,7 +165,7 @@ func _process(delta: float) -> void:
 	var modal: bool = world != null and world.has_method("any_modal_open") and bool(world.call("any_modal_open"))
 	while not _queue.is_empty() and _stale(_queue[0]):  # [v6story] a step line that came too late
 		_queue.pop_front()
-	if _cooldown <= 0.0 and not _queue.is_empty() and not modal:  # [v2guide] nothing during modals
+	if _cooldown <= 0.0 and not _queue.is_empty() and not modal and not _bar_busy():  # [v2guide] nothing during modals
 		var l: Dictionary = _queue.pop_front()
 		line_started.emit(l["text"], int(l["stage"]))
 		_cooldown = Subtitles.total_time(str(l["text"])) + 0.6  # [intro2] the line is fully read before the next
