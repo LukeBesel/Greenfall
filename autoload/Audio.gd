@@ -972,17 +972,6 @@ func _generate_all() -> void:
 
 func _generate_work_cues() -> void:
 	for take: int in 3:
-		var draw := _buf(0.19)
-		var phase: float = 0.0
-		var noise: float = 0.0
-		for i: int in draw.size():
-			var t: float = float(i) / RATE
-			phase += TAU * (290.0 + 35.0 * take + 240.0 * t / 0.19) / RATE
-			noise = lerpf(noise, _rng.randf_range(-1.0, 1.0), 0.22)
-			var env: float = smoothstep(0.0, 0.045, t) * (1.0 - smoothstep(0.10, 0.19, t))
-			draw[i] = (noise * 0.22 + (sin(phase) + 0.25 * sin(2.0 * phase)) * 0.08) * env
-		_add("scoop_draw", draw)
-
 		var bin := _buf(0.37)
 		var fast: float = 0.0
 		var slow: float = 0.0

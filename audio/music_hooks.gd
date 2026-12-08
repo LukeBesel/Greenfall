@@ -45,7 +45,8 @@ func _on_upgrade_bought(_id: String, _lvl: int) -> void:
 
 func _on_robot_built(_n: String) -> void:
 	Audio.music_activity(0.15)
-	Audio.play("robot_start", 1.0, -7.0)
+	Audio.music_sting("robot_built")  # the reward (Reward sounds slider; silent under a song)
+	Audio.play("robot_start", 1.0, -7.0)  # the robot itself: a latch and a two-note boot chirp
 
 
 func _on_hex_restored(_h: int) -> void:

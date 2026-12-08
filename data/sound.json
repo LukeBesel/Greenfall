@@ -46,6 +46,7 @@
  "_doc_sound_db_v10": "[v10snd] Measured in play (autoplay, --sound-log, loudest 400 ms of each sound + the dB it is played at): the scoop's clink sits at -34 dB; before this pass buy was at -18..-22, fanfare -23, chime -25 (up to -20), coin -27, ding -29, the score's stingers peaked at -11 dBFS, and the baler's crunch, pop, hydraulic, clunk and groan sat at -22..-24. Now the reward sounds land at about -30 (-32 with the Reward sounds slider at its start level), a little over the scoop; the machine sounds come 3-4 dB down. sting_db: the score's stingers (upgrade, level up, robot built, hex clean).",
  "sting_db": -6.0,
  "sound_db": {
+  "scoop:blip": -80.0,
   "scoop:pop": 0.0,
   "click": -3.0,
   "buy": -11.0,
@@ -65,7 +66,6 @@
  "min_gap_s": {
   "_default": 0.04,
   "click": 0.06,
-  "scoop:scoop_draw": 0.55,
   "scoop:clink": 0.07,
   "scoop:servo": 0.5,
   "scoop:sparkle": 0.7,
@@ -82,9 +82,8 @@
  },
  "_doc_variety": "[v9s] Repetition (owner 2026-11-13: \"super annoying to hear the same bird chirp so many times over and over ... lively but just peaceful\"). Every sound with more than one take never plays the same take twice running. Keys are \"sound\" or \"tag:sound\" (the tag wins), else \"_default\". max_voices: at most this many of the sound sounding at once (a new play is dropped). soften: [window s, dB, max dB]: a play within window s of the last one of the same key is dB softer per play in the run, at most max dB, so fast repeats are a patter, not a hammer; a pause longer than the window resets it. pitch_spread: the least random pitch spread (+- share, 0.05 = 5%). ladder_roots: semitones a new scoop combo's rising ladder starts on (one picked per combo, never the same twice running). Check: tools/check_audio.py --repeat (docs/ADJUSTING.md, Listen by numbers).",
  "variety": {
-  "max_voices": {"chime": 2, "sparkle": 3, "fanfare": 1, "ding": 2, "click": 1, "coin": 2, "scoop_draw": 1, "bin_spill": 1, "robot_start": 1, "roar": 3},
+  "max_voices": {"chime": 2, "sparkle": 3, "fanfare": 1, "ding": 2, "click": 1, "coin": 2, "bin_spill": 1, "robot_start": 1, "roar": 3},
   "soften": {
-   "scoop:scoop_draw": [2.0, 1.5, 4.5],
    "scoop:clink": [0.9, 1.0, 5.0],
    "scoop:pop": [1.2, 1.5, 6.0],
    "scoop:servo": [1.5, 1.5, 6.0],

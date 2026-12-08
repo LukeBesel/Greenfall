@@ -105,7 +105,7 @@ func test_score_air_bed_is_not_rumble() -> void:
 
 
 func test_work_cues_have_headroom_and_little_sub_bass() -> void:
-	for sound: String in ["scoop_draw", "bin_spill", "robot_start", "crunch", "roar"]:
+	for sound: String in ["bin_spill", "robot_start", "crunch", "roar"]:
 		var takes: Array = Audio.streams_of(sound)
 		assert_gte(takes.size(), 3, "%s varies between plays" % sound)
 		for stream: AudioStreamWAV in takes:
