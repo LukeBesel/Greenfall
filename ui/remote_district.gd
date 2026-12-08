@@ -102,7 +102,8 @@ static func terrain_palette(type_id: String, planet_id: String = "") -> Dictiona
 					if e is Dictionary and str((e as Dictionary).get("id", "")) == planet_id:
 						pl = e
 		if pl is Dictionary:
-			var env: Dictionary = (pl as Dictionary).get("env", pl)
+			var ev: Variant = (pl as Dictionary).get("env", pl)  # [away] a system planet's env is its script's path: its colours sit on the planet
+			var env: Dictionary = ev if ev is Dictionary else pl
 			for k: String in ["ground_color", "ground", "soil"]:
 				if env.get(k) is Array and (env[k] as Array).size() >= 3:
 					var c: Array = env[k]

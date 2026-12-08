@@ -613,6 +613,9 @@ func _show_remote(i: int) -> void:
 	_button(tr("Back to system"), _show_system, 170.0)
 	_hint.text = tr("Right stick or drag: turn and zoom.  Hold something in the reticle to log it.")
 	_refresh_remote()
+	if DevHooks.has("scope-debug"):  # [away] what the remote view was built from
+		print("[scope] remote %s: globe=%s robots=%d share=%.4f pending=%s | %s" % [str(en["name"]), str(snap.get("globe", false)),
+			(snap.get("robots", []) as Array).size(), float(snap.get("share", 0.0)), JSON.stringify(RemoteProgress.pending(snap, w)), _left.text.replace("\n", " / ")])
 	if _first:
 		_first.call_deferred("grab_focus")
 	if DevHooks.has("scope-look"):
