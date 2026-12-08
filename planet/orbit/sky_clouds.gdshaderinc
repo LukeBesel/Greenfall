@@ -35,7 +35,9 @@ vec3 cloud_deck(vec3 col, vec3 d, float e, float c1, float cm, float vism, float
 	// Sunlight on the clouds: they stand high, so it lingers after sunset. Gold when low, then pink.
 	float sun_on = smoothstep(-0.12, 0.03, s1e);
 	vec3 glow_col = mix(vec3(1.0, 0.5, 0.56), vec3(1.0, 0.6, 0.32), smoothstep(-0.07, 0.02, s1e));
-	vec3 sun_c = mix(glow_col, vec3(1.0, 0.975, 0.94), smoothstep(0.03, 0.32, s1e));
+	// (The gold lasts the whole golden hour, as in Lucas's target: warm white only above ~30 degrees.)
+	vec3 sun_c = mix(glow_col, vec3(1.0, 0.8, 0.52), smoothstep(0.02, 0.12, s1e));
+	sun_c = mix(sun_c, vec3(1.0, 0.975, 0.94), smoothstep(0.14, 0.5, s1e));
 	sun_c = mix(sun_c, sun_c * vec3(0.95, 0.9, 0.8), dingy * 0.6);
 	// After sunset: how strong the afterglow is (none by day, none once the sun is well down).
 	float after = smoothstep(-0.13, -0.02, s1e) * (1.0 - smoothstep(0.0, 0.1, s1e));
@@ -116,7 +118,9 @@ vec3 cloud_deck(vec3 col, vec3 d, float e, float c1, float cm, float vism, float
 	// Undersides catch the low sun and keep its afterglow: strongest toward the sun.
 	day_cc = mix(day_cc, glow_col * 0.95, after * thick * mix(0.35, 0.8, toward) * 0.7);
 	// Silver lining: thin edges in front of the sun.
-	day_cc += sun1_color * (pow(max(c1, 0.0), 10.0) * 0.25 + pow(max(c1, 0.0), 60.0) * 0.6) * (1.0 - thick) * vis1 * sun_on;
+	// (Gold with the sun low: the sun breaking through the deck lights its edges, Lucas's target.)
+	vec3 rim_c = mix(vec3(1.0, 0.7, 0.36), sun1_color, smoothstep(0.1, 0.45, s1e));
+	day_cc += rim_c * (pow(max(c1, 0.0), 10.0) * 0.25 + pow(max(c1, 0.0), 60.0) * 0.6) * mix(1.0, 1.8, low) * (1.0 - thick) * vis1 * sun_on;
 
 	// Night: the sky's own blue with moonlit sides and darker bases (readable, never a grey smear).
 	vec3 sky_n = vec3(0.075, 0.095, 0.15) * lift;

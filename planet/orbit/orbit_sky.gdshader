@@ -144,7 +144,7 @@ void sky() {
 	vec3 night_col = mix(horizon_night, zenith_night, pow(h, 0.7)) * lift;
 	float s1e = dot(sun1_dir, up_dir);
 	float s2e = dot(sun2_dir, up_dir);
-	float low1 = (1.0 - smoothstep(0.0, 0.35, abs(s1e))) * smoothstep(-0.2, 0.0, s1e);  // (the clouds read it)
+	float low1 = (1.0 - smoothstep(0.0, 0.45, abs(s1e))) * smoothstep(-0.2, 0.0, s1e);  // (the clouds read it)
 	// [sky] Where the view looks round the horizon: 1 toward the sun, 0 away from it.
 	vec3 dh = d - up_dir * e;
 	vec3 sh = sun1_dir - up_dir * s1e;
@@ -152,7 +152,7 @@ void sky() {
 	// [sky] Golden hour, sunset and twilight. The low sky takes over as the sun nears the horizon
 	// (by s = 0.3, about 17 degrees up); after sunset the dome dims slowly, the side of the sun
 	// keeping its glow longest, until the night is there at about 14 degrees down.
-	float g = 1.0 - smoothstep(0.0, 0.4, s1e);
+	float g = 1.0 - smoothstep(0.0, 0.5, s1e);  // (0.4: the golden hour came late and short)
 	g *= sqrt(g);
 	vec3 lit = mix(day_col, low_sky(h, side, s1e), g);
 	float tw = smoothstep(-0.25, 0.01, max(s1e, s2e - 0.04));
@@ -196,6 +196,11 @@ void sky() {
 	float aw = mix(0.05, 0.14, haze) * mix(1.0, 0.6, clarity);
 	float aur1 = exp(-a1 / aw) * mix(0.07, 0.22, haze) * mix(1.0, 0.6, clarity) + pow(max(c1, 0.0), 5.0) * 0.04 * (0.4 + haze);
 	float bloom1 = exp(-max(a1 - r1, 0.0) / (r1 * 0.4)) * 0.6;
+	// [sky] The golden hour's glow (Lucas's target: a warm sun breaking through the clouds): a
+	// low sun lights a broad warm patch of sky round itself, gold near, amber further out. It is
+	// part of the sky, so the clouds in front of it take it too (cloud_deck runs after this).
+	float gold = (1.0 - smoothstep(0.04, 0.42, s1e)) * vis1 * clear_sky * (1.0 - rain * 0.7);
+	col += (vec3(1.0, 0.62, 0.28) * exp(-a1 / 0.34) * 0.4 + vec3(1.0, 0.78, 0.5) * exp(-a1 / 0.09) * 0.34) * gold * mix(1.0, 0.75, clarity);
 	col += sun1_color * ext1 * ((sun_disc(a1, r1) * mix(5.0, 16.0, path1) + bloom1) * disc_on + aur1 * mix(1.0, 0.6, float(AT_CUBEMAP_PASS))) * vis1 * clear_sky;
 	float path2 = smoothstep(-0.02, 0.3, s2e);
 	vec3 ext2 = mix(vec3(1.0, 0.5, 0.25), vec3(1.0), path2);

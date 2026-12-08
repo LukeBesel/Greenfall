@@ -434,8 +434,8 @@ func _apply_sphere() -> void:
 	var noon_col: Color = Color(1.0, 0.95, 0.87).lerp(Color(1.0, 0.92, 0.79), haze)
 	# [sky] Three steps down the sky: a deep orange as it touches the horizon, gold through the
 	# golden hour, the noon white above about 25 degrees.
-	var gold_col := Color(1.0, 0.76, 0.5)
-	sun.light_color = Color(1.0, 0.54, 0.3).lerp(gold_col, smoothstep(0.0, 0.16, e1)).lerp(noon_col, smoothstep(0.16, 0.45, e1))
+	var gold_col := Color(1.0, 0.72, 0.45)  # [sky] Lucas's target: a rich amber golden hour
+	sun.light_color = Color(1.0, 0.52, 0.28).lerp(gold_col, smoothstep(0.0, 0.14, e1)).lerp(noon_col, smoothstep(0.2, 0.55, e1))
 	sun.visible = sun.light_energy > 0.01
 	companion.global_basis = _toward_dir(s2)
 	# [art1] The companion casts no shadow, so all of its light lands inside the primary's shadows:
@@ -484,7 +484,7 @@ func _apply_sphere() -> void:
 	env.ambient_light_sky_contribution = lerpf(0.55, 0.85, day) - 0.3 * low_sun
 	# [sky] With a low sun the fill is the clear sky opposite it: cool, so shade reads blue-violet
 	# against the orange key (it was warmed to match the key, and the frame went one flat orange).
-	var amb_day: Color = Color(0.8, 0.86, 0.96).lerp(Color(0.97, 0.9, 0.78), haze).lerp(Color(0.84, 0.8, 0.94), low_sun * 0.75)
+	var amb_day: Color = Color(0.8, 0.86, 0.96).lerp(Color(0.97, 0.9, 0.78), haze).lerp(Color(0.9, 0.8, 0.86), low_sun * 0.75)  # [sky] cool-rose shade under the amber key
 	var amb := Color(0.4, 0.47, 0.66).lerp(amb_day, day)  # [light] night fill: cool grey-blue, not pure blue
 	amb = amb.lerp(Color(0.5, 0.56, 0.84), blue_hr * 0.7)
 	if night_tint.a > 0.0:

@@ -109,6 +109,7 @@ func _ready() -> void:
 var _look_mode: String = ""
 var _look_pitch: float = 10.0
 var _tl_t: float = 0.0
+var _heal_share: float = 0.0
 
 
 func _process(delta: float) -> void:
@@ -121,6 +122,14 @@ func _process(delta: float) -> void:
 		_tl_t += delta
 		var k: float = clampf(_tl_t / maxf(float(tl[2]), 0.1), 0.0, 1.0)
 		sky.spin = SkyDirector.spin_for_local_time(lerpf(float(tl[0]), float(tl[1]), k), lumi.global_position)
+		# --preview-heal=F: the planet's cleaned share climbs from 0 to F over the same time (the sky
+		# clearing as the planet heals); haze and clarity follow as in play, without the easing.
+		if DevHooks.has("preview-heal"):
+			_heal_share = k * DevHooks.get_f("preview-heal", 0.6)
+			sky.haze = LocalAir.haze_target(_heal_share, 0.0, 0.0, _heal_share)
+			sky.clarity = SkyDirector.clarity_of(_heal_share)
+			sky.clean_fn = func() -> float: return _heal_share
+			sky.local_clean_fn = sky.clean_fn
 		sky._cloud_t += delta * DevHooks.get_f("preview-wind", 1.0)
 		sky._apply_sphere()
 		if _tl_t > float(tl[2]) + 0.5:
