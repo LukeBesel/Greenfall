@@ -285,6 +285,8 @@ func _update_trail(lumi: Patch, to: Vector3) -> void:
 				if not hit.is_empty() and not (hit["collider"] is RigidBody3D or hit["collider"] is CharacterBody3D):
 					g = (hit["position"] as Vector3) + n * 0.06
 			var fw: Vector3 = (dir - n * dir.dot(n)).normalized()
+			if fw.length_squared() < 0.5:  # [journey] target straight above / below: any heading on the ground
+				fw = n.cross(Vector3.RIGHT if absf(n.x) < 0.9 else Vector3.FORWARD).normalized()
 			# [v10guide] critic 13: pitched up toward the camera behind Lumi, so the arrow reads from the
 			# play camera's low angle instead of lying flat as a thin sliver
 			xf = Transform3D(Basis.looking_at(fw, n) * Basis(Vector3.RIGHT, deg_to_rad(TRAIL_PITCH_DEG)), g + n * 0.12)
