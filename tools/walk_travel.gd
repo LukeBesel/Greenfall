@@ -681,6 +681,19 @@ static func _reload(so: SliceOrbit, tag: String, in_air: bool = false) -> SliceO
 	if _reborn == null:
 		return null
 	var so2: SliceOrbit = _reborn
+	var ld: Node = tree.root.get_node_or_null("Loader")
+	for k: int in 2400:  # the moment the loading screen lifts: the town Lumi stands in is there
+		if ld == null or not bool(ld.get("active")):
+			break
+		await tree.process_frame
+	var sm2: SiteManager = so2.sites.sm if so2.sites else null
+	var lp: Vector3 = (so2.w.get("patch") as Node3D).global_position
+	var hub: int = -1
+	for i: int in (sm2.sites.size() if sm2 else 0):
+		if (sm2.sites[i]["transform"] as Transform3D).origin.distance_to(lp) < SiteManager.BUILD_R:
+			hub = i
+	_check(sm2 != null and hub >= 0 and sm2.prefab(hub) != null and sm2.prefab(hub).is_built,
+		"%s: when the loading screen lifts, the town Lumi stands in is built (hub %d)" % [tag, hub])
 	for k: int in 480:
 		if not bool(so2.w.get("building")) and so2.w.get("objectives") != null and so2.sites != null and so2.sites.purpose != null and so2.w.get("camp") != null:
 			break

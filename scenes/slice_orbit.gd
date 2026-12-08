@@ -222,6 +222,7 @@ func build(p_world: Node3D) -> void:
 	await BuildBudget.check("orbit story")  # [orbE]
 	if loaded and not migrate:
 		restore_world()
+		await _build_far_hub()
 	elif migrate:
 		(w.get("patch") as Patch).restore_cargo(OrbitMigrate.lumi_cargo())
 	globe.stats["site_patch_hud_ms"] = Time.get_ticks_msec() - tq
@@ -1331,6 +1332,29 @@ func restore_world() -> void:
 		get_tree().create_timer(2.5).timeout.connect(func() -> void: EventBus.toast.emit(RemoteProgress.arrival_text(remote), "story"))
 	if ClockCheck.wanted():
 		ClockCheck.after_restore(self)
+
+
+## A save made at a far base: its town (pad, rocket, bin, bench) is built behind the loading screen.
+## Only the start yard was; the far town streamed in after it (SiteManager._stream, a few ms a
+## frame), so Continue there showed bare ground and no rocket for 7 s or more.
+func _build_far_hub() -> void:
+	var sm: SiteManager = sites.sm if sites else null
+	var patch: Node3D = w.get("patch") as Node3D
+	if sm == null or patch == null:
+		return
+	var best: int = -1
+	var best_d: float = SiteManager.BUILD_R
+	for i: int in sm.sites.size():
+		var d: float = (sm.sites[i]["transform"] as Transform3D).origin.distance_to(patch.global_position)
+		if d < best_d:
+			best_d = d
+			best = i
+	if best <= 0:
+		return
+	var p: SitePrefab = sm.build_hub(best)
+	if not p.is_built:
+		await p.rebuilt
+	await BuildBudget.check("orbit far hub")
 
 
 static func _v_arr(v: Vector3) -> Array:
