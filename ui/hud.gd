@@ -286,7 +286,7 @@ func _build_bottom() -> void:
 	vb.add_theme_constant_override("separation", 2)
 	vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	mc.add_child(vb)
-	_prompt = UITheme.label("", HudReadable.PX_TITLE, UITheme.CREAM)
+	_prompt = WorldPrompt.make(HudReadable.PX_TITLE, UITheme.CREAM)  # [prompts] key badge + words, fades (ui/world_prompt.gd)
 	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(_prompt)
 	_context = UITheme.label("", HudReadable.PX_BODY, CONTEXT_COLOR)  # [onboard] 13 px muted was hard to read
