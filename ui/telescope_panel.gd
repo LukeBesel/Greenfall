@@ -2,14 +2,14 @@ class_name TelescopePanel
 extends VBoxContainer
 ## [scope] Hub tab section: build the Telescope (automation/telescope.gd).
 
-var _label: Label
+var _label: KeyLabel  # [keys] "press {interact}" with the key as a badge
 var _btn: Button
 
 
 func _ready() -> void:
 	add_theme_constant_override("separation", 8)
 	add_child(UITheme.label(tr("OBSERVATORY"), 18, UITheme.CREAM))
-	_label = UITheme.label("", 15, UITheme.CREAM)
+	_label = KeyLabel.make("", 15, UITheme.CREAM)
 	_label.autowrap_mode = TextServer.AUTOWRAP_WORD
 	add_child(_label)
 	_btn = Button.new()
@@ -37,11 +37,11 @@ func refresh() -> void:
 	var reason: String = t.block_reason()
 	var status: String
 	if t.built():
-		status = Objectives.glyphs(tr("Built. Walk up to it and press {interact}."))
+		status = tr("Built. Walk up to it and press {interact}.")
 	elif reason != "" and reason != tr("Not enough materials."):
 		status = reason
 	else:
 		status = tr("Needs %s") % HubPanel.cost_text(Telescope.cost())
-	_label.text = "%s   ·   %s\n%s" % [name_, tr(str(d.get("desc", ""))), status]
+	_label.set_keyed("%s   ·   %s\n%s" % [name_, tr(str(d.get("desc", ""))), status])
 	_btn.text = (tr("%s built") % name_) if t.built() else (tr("Build %s") % name_)
 	_btn.disabled = reason != ""

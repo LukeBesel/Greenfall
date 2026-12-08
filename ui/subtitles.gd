@@ -498,8 +498,8 @@ func queue_toast(text: String, kind: String = "info") -> void:
 		return
 	var keyed: String = ""  # [keys] "{interact}" / [key=...] marks: the words here, the badges drawn by the label
 	if KeyText.has_keys(text):
-		keyed = text
-		text = KeyText.plain(text)
+		keyed = KeyText.tidy(text)
+		text = KeyText.plain(keyed)
 	kind = toast_kind(text, kind)
 	if kind in CUT_KINDS:  # [v4calm] item 49
 		cut_count += 1
@@ -511,14 +511,15 @@ func queue_toast(text: String, kind: String = "info") -> void:
 	for q: Dictionary in _queue:
 		if q.has("key") and str(q["key"]) == key:
 			q["text"] = text  # the newer numbers win; one line instead of several
-			q["keys"] = keyed if not q.has("key") or not str(q["key"]).contains("#") else ""
+			q["keys"] = keyed if not str(q["key"]).contains("#") else ""  # a later chunk of a long line: words only
 			q["t"] = _clock
 			return
 	var cs: PackedStringArray = chunks(text)
 	var items: Array[Dictionary] = []
 	for i: int in cs.size():
+		var ck: String = keyed if cs.size() == 1 or keyed == "" else KeyText.piece_of(keyed, cs[i])  # [keys] each chunk keeps its own keys
 		items.append({"text": cs[i], "speaker": "toast:" + kind, "last": i == cs.size() - 1, "prio": prio, "t": _clock, "key": key if i == 0 else key + "#%d" % i,
-			"keys": keyed if cs.size() == 1 else ""})
+			"keys": ck})
 	_enqueue(items)
 	# Too many toasts waiting: the lowest-value, oldest go (story is kept).
 	var n: int = 0

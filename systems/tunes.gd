@@ -581,8 +581,13 @@ static func find_first_cd() -> bool:
 
 ## The one line shown with the first CD (planet/cd_finds.gd shows it on a card with a CD picture).
 ## Owner: "tell you when you find cds you can play at will through glim". Glim is built later.
+## [keys] As words ("Press [R] to play it"); first_cd_keys() keeps the key as a token for a badge.
 static func first_cd_text(id: String) -> String:
-	var t: String = TranslationServer.translate("You found a CD: %s! Press %s to play it any time.") % [TranslationServer.translate(title(id)), Settings.glyph("open_radio")]
+	return KeyText.plain(first_cd_keys(id))
+
+
+static func first_cd_keys(id: String) -> String:
+	var t: String = TranslationServer.translate("You found a CD: %s! Press {open_radio} to play it any time.") % TranslationServer.translate(title(id))
 	if glim_built():
 		return t + " " + TranslationServer.translate("Glim is your radio.")
 	return t + " " + TranslationServer.translate("Glim will be your radio when you build it.")

@@ -263,9 +263,8 @@ func play_repair() -> void:
 		bot.target = patch
 	_moment = false
 	GameState.inc_stat("glim_found")
-	var key: String = Settings.glyph("glim_scan")
-	get_tree().create_timer(6.0).timeout.connect(func() -> void:
-		EventBus.toast.emit(tr("Tap %s: Glim scans your hex for junk you missed. Hold %s for his upgrades.") % [key, key], "hint"))
+	get_tree().create_timer(6.0).timeout.connect(func() -> void:  # [keys] the message line draws the key as a badge
+		EventBus.toast.emit(tr("Tap {glim_scan}: Glim scans your hex for junk you missed. Hold {glim_scan} for his upgrades."), "hint"))
 	print("[glim] repaired at %.1f min played" % (float(GameState.stats.get("time_played", 0.0)) / 60.0))
 
 
@@ -283,13 +282,12 @@ func find_now(reason: String = "junk") -> void:
 	if reason == "repair":
 		print("[glim] repaired (no pod in this world)")
 		return
-	var key: String = Settings.glyph("glim_scan")
 	if reason == "dusk":
 		EventBus.toast.emit(tr("A little lantern bot flickers awake in the junk beside you: Glim! He'll light the way at night."), "story")
 	else:
 		EventBus.toast.emit(tr("Something in the junk blinks back at you: Glim, a little lantern bot! He'll light the way at night."), "story")
 	get_tree().create_timer(4.0).timeout.connect(func() -> void:
-		EventBus.toast.emit(tr("Tap %s: Glim scans your hex for junk you missed. Hold %s for his upgrades.") % [key, key], "tip"))
+		EventBus.toast.emit(tr("Tap {glim_scan}: Glim scans your hex for junk you missed. Hold {glim_scan} for his upgrades."), "tip"))  # [keys]
 	GameState.inc_stat("glim_found")
 	print("[glim] found (%s) at %.1f min played" % [reason, float(GameState.stats.get("time_played", 0.0)) / 60.0])
 

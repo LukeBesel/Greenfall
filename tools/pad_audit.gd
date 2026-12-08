@@ -314,6 +314,18 @@ func _check(label: String, root: Control, focus_optional: bool = false) -> void:
 		problems.append("%d overflow: %s" % [over.size(), ", ".join(over.slice(0, 6))])
 	if not trunc.is_empty():
 		print("[pad] %s: note %d truncated with an ellipsis: %s" % [label, trunc.size(), ", ".join(trunc.slice(0, 6))])
+	# [keys] A pad player never reads a keyboard key: keys are badges of the device in use
+	# (PromptLabel, KeyLabel, BadgeTexture), never "Esc" or "LMB" as words. The Controls tab lists
+	# the keyboard's own bindings to rebind them: those are the keys, not a prompt.
+	var kb_re := RegEx.create_from_string("(?<![A-Za-z])(Esc|LMB|RMB)(?![A-Za-z])")
+	var kb: Array[String] = []
+	if Settings.last_input_pad and not label.ends_with("/Controls"):
+		for n: Node in root.find_children("*", "Control", true, false):
+			var c: Control = n as Control
+			if (c is Label or c is Button or c is RichTextLabel) and c.is_visible_in_tree() and kb_re.search(str(c.get("text"))) != null:
+				kb.append(_name(c))
+	if not kb.is_empty():
+		problems.append("%d keyboard keys as text: %s" % [kb.size(), ", ".join(kb.slice(0, 6))])
 	if problems.is_empty():
 		print("[pad] %s: OK (%d focus stops)" % [label, all.size()])
 	else:

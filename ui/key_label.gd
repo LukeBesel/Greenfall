@@ -19,6 +19,10 @@ var _para: TextParagraph
 var _para_sig: String = ""
 ## Object key -> [action, spec] for the laid-out line.
 var _objs: Dictionary = {}
+## The custom minimum height KeyLabel set itself (-1 = none) and the caller's own, restored when
+## the badges' lines no longer need more room than the words.
+var _min_set: float = -1.0
+var _min_user: float = 0.0
 
 
 func _init() -> void:
@@ -74,6 +78,8 @@ func _relabel() -> void:
 	_own = false
 	visible_characters = 0 if _keyed else -1
 	_para_sig = ""
+	if not _keyed:
+		_restore_min()
 	queue_redraw()
 
 
@@ -89,6 +95,7 @@ func _unkey() -> void:
 	_parts = []
 	_plain = ""
 	visible_characters = -1
+	_restore_min()
 
 
 func _notification(what: int) -> void:
@@ -216,7 +223,21 @@ func _draw() -> void:
 	_ensure_height(total + style.get_minimum_size().y)
 
 
-## The badges' line can wrap a touch differently from `text`: never let it spill out of the box.
+## The badges' line can wrap a touch differently from `text`: never let it spill out of the box,
+## and give the room back when a later line needs less (the caller's own minimum stays).
 func _ensure_height(h: float) -> void:
-	if h > size.y + 0.5 and h > custom_minimum_size.y + 0.5:
-		set_deferred("custom_minimum_size", Vector2(custom_minimum_size.x, ceilf(h)))
+	var cm: Vector2 = custom_minimum_size
+	if _min_set < 0.0 or absf(cm.y - _min_set) > 0.01:
+		_min_user = cm.y  # set by the caller, not by us
+	var want: float = _min_user
+	if h > get_minimum_size().y + 0.5:
+		want = maxf(_min_user, ceilf(h))
+	if absf(want - cm.y) > 0.01:
+		_min_set = want
+		set_deferred("custom_minimum_size", Vector2(cm.x, want))
+
+
+func _restore_min() -> void:
+	if _min_set >= 0.0 and absf(custom_minimum_size.y - _min_set) <= 0.01 and absf(_min_set - _min_user) > 0.01:
+		custom_minimum_size = Vector2(custom_minimum_size.x, _min_user)
+	_min_set = -1.0

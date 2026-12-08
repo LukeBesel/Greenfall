@@ -498,7 +498,7 @@ msgstr "Aquí ya no cabe nada. Pulsa {cube} para hacer un fardo."
 msgid "No Baler yet. Bring your chest to the bin."
 msgstr "Aún no hay empacadora. Lleva tu pecho al cubo."
 
-#: core/pace.gd:323 systems/events.gd:513 ui/goals_panel.gd:284
+#: core/pace.gd:323 systems/events.gd:514 ui/goals_panel.gd:284
 msgid "+%s cubes"
 msgstr "+%s cubos"
 
@@ -526,7 +526,7 @@ msgstr "Los pájaros han decidido que eres de fiar. Bolsa de migas añadida a tu
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "La gata ha decidido que eres suyo. Te presento a %s. Ahora vive en esta base."
 
-#: fauna/fauna.gd:2234 ui/subtitles.gd:539
+#: fauna/fauna.gd:2234 ui/subtitles.gd:547
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "Nuevo avistamiento: %s. Ya está en el Códice."
 
@@ -534,15 +534,15 @@ msgstr "Nuevo avistamiento: %s. Ya está en el Códice."
 msgid "Snap! A %s for your Collection."
 msgstr "¡Clic! Una foto (%s) para tu Colección."
 
-#: planet/cd_finds.gd:354
+#: planet/cd_finds.gd:355
 msgid "A scratched CD turned up in the rubble."
 msgstr "Ha aparecido un CD rayado entre los escombros."
 
-#: planet/cd_finds.gd:354
+#: planet/cd_finds.gd:355
 msgid "Something shiny turned up in the cleared rubble. An old CD!"
 msgstr "Algo brilla entre los escombros despejados. ¡Un CD antiguo!"
 
-#: planet/cd_finds.gd:417
+#: planet/cd_finds.gd:418
 msgid "Your CD case is full."
 msgstr "Tu estuche de CD está lleno."
 
@@ -1610,8 +1610,8 @@ msgid "Upgrades need a workbench. Head back to the base."
 msgstr "Las mejoras necesitan un banco de trabajo. Vuelve a la base."
 
 #: scenes/slice_orbit.gd:1157 systems/camp/camp.gd:252
-msgid "Workbench fixed! Press %s at it to buy upgrades."
-msgstr "¡Banco de trabajo arreglado! Pulsa %s en él para comprar mejoras."
+msgid "Workbench fixed! Press {interact} at it to buy upgrades."
+msgstr "¡Banco de trabajo arreglado! Pulsa {interact} en él para comprar mejoras."
 
 #: scenes/story_preview.gd:156 ui/loading_screen.gd:170
 msgid "Setting the scene"
@@ -1637,7 +1637,7 @@ msgstr "Tu base ha crecido hasta donde llega la demo."
 msgid "In the full game Lumi builds the base up to level 5, plants whole districts until they thrive, grows them into a bright future city, and flies rockets to dozens of bases across the planet. Your demo progress carries over."
 msgstr "En el juego completo, Lumi sube la base hasta el nivel 5, planta distritos enteros hasta que prosperan, los convierte en una brillante ciudad del futuro y vuela en cohete a decenas de bases por todo el planeta. Tu progreso de la demo se conserva."
 
-#: steam/demo_end_screen.gd:60 ui/codex_screen.gd:797
+#: steam/demo_end_screen.gd:60 ui/codex_screen.gd:800
 msgid "Hexes cleaned"
 msgstr "Hexágonos limpiados"
 
@@ -1645,11 +1645,11 @@ msgstr "Hexágonos limpiados"
 msgid "Bales made"
 msgstr "Pacas hechas"
 
-#: steam/demo_end_screen.gd:62 ui/codex_screen.gd:812
+#: steam/demo_end_screen.gd:62 ui/codex_screen.gd:815
 msgid "Robots built"
 msgstr "Robots construidos"
 
-#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:820
+#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:823
 msgid "Time played"
 msgstr "Tiempo jugado"
 
@@ -1669,7 +1669,7 @@ msgstr "Pantalla de título"
 msgid "Keep playing: the first district stays open, at base level %d."
 msgstr "Seguir jugando: el primer distrito sigue abierto, con la base a nivel %d."
 
-#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:890 ui/main_menu.gd:649
+#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:893 ui/main_menu.gd:649
 msgid "%dh %02dm"
 msgstr "%dh %02dm"
 
@@ -2273,7 +2273,7 @@ msgstr "VOLVEREMOS"
 msgid "%d achievements unlocked. See them in the Codex ({open_codex})."
 msgstr "%d logros desbloqueados. Míralos en el Códice ({open_codex})."
 
-#: systems/achievements.gd:178 ui/notify_stack.gd:40 ui/subtitles.gd:537
+#: systems/achievements.gd:178 ui/notify_stack.gd:40 ui/subtitles.gd:545
 msgid "Achievement: %s. %s"
 msgstr "Logro: %s. %s"
 
@@ -2556,95 +2556,95 @@ msgstr "al oeste"
 msgid "north-west"
 msgstr "al noroeste"
 
-#: systems/events.gd:473
+#: systems/events.gd:474
 msgid "STREAK x%d  +%d%%"
 msgstr "RACHA x%d  +%d%%"
 
-#: systems/events.gd:521 systems/lumi_level.gd:218
+#: systems/events.gd:522 systems/lumi_level.gd:218
 msgid "+%d seeds"
 msgstr "+%d semillas"
 
-#: systems/events.gd:659
+#: systems/events.gd:660
 msgid "%d pieces of junk left around the crate"
 msgstr "Quedan %d trozos de chatarra alrededor de la caja"
 
-#: systems/events.gd:684
+#: systems/events.gd:685
 msgid "Supply crate opened: %s"
 msgstr "Caja de suministros abierta: %s"
 
-#: systems/events.gd:686
+#: systems/events.gd:687
 msgid "The supply crate's beacon timed out and a drone hauled it back up. Another will come."
 msgstr "La baliza de la caja se agotó y un dron se la llevó de vuelta arriba. Vendrá otra."
 
-#: systems/events.gd:735
+#: systems/events.gd:736
 msgid "%d pieces grabbed at 3x"
 msgstr "%d trozos cogidos a x3"
 
-#: systems/events.gd:740
+#: systems/events.gd:741
 msgid "The surge faded. You grabbed %d pieces at triple value; they pay out when you bale."
 msgstr "La oleada pasó. Cogiste %d trozos a triple valor; se pagan al empacar."
 
-#: systems/events.gd:740
+#: systems/events.gd:741
 msgid "The surge faded. Next time!"
 msgstr "La oleada pasó. ¡La próxima vez!"
 
-#: systems/events.gd:789
+#: systems/events.gd:790
 msgid "Every plant is drinking"
 msgstr "Todas las plantas están bebiendo"
 
-#: systems/events.gd:799
+#: systems/events.gd:800
 msgid "The rain moves on. The ground soaked it up: %s"
 msgstr "La lluvia se aleja. El suelo la ha absorbido: %s"
 
-#: systems/events.gd:820
+#: systems/events.gd:821
 msgid "E   fix %s's hiccup"
 msgstr "E   curar el hipo de %s"
 
-#: systems/events.gd:847
+#: systems/events.gd:848
 msgid "%s is %d m away"
 msgstr "%s está a %d m"
 
-#: systems/events.gd:849
+#: systems/events.gd:850
 msgid "%s shook off its hiccups on its own. It looks embarrassed."
 msgstr "A %s se le pasó el hipo solo. Parece avergonzado."
 
-#: systems/events.gd:863
+#: systems/events.gd:864
 msgid "%s is fixed and back to work. %s"
 msgstr "%s está reparado y vuelve al trabajo. %s"
 
-#: systems/events.gd:917
+#: systems/events.gd:918
 msgid "Wildlife Visit: %s"
 msgstr "Visita de fauna: %s"
 
-#: systems/events.gd:918
+#: systems/events.gd:919
 msgid "E   take a photo of the %s"
 msgstr "E   hacer una foto: %s"
 
-#: systems/events.gd:959
+#: systems/events.gd:960
 msgid "%s, %d m away"
 msgstr "%s, a %d m"
 
-#: systems/events.gd:962
+#: systems/events.gd:963
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "%s se ha marchado. Volverá a algún sitio verde."
 
-#: systems/events.gd:992
+#: systems/events.gd:993
 msgid "Snap! The %s is in your Collection. %s"
 msgstr "¡Clic! %s ya está en tu colección. %s"
 
-#: systems/events.gd:992
+#: systems/events.gd:993
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "¡Clic! Otra foto preciosa: %s. %s"
 
-#: systems/events.gd:1043
+#: systems/events.gd:1044
 msgid "Signal %d%%"
 msgstr "Señal %d%%"
 
-#: systems/events.gd:1047
+#: systems/events.gd:1048
 msgid "That was the signal: a stash with a rare part inside. %s"
 msgstr "Esa era la señal: un escondite con una pieza rara dentro. %s"
 
-#: systems/events.gd:1049
+#: systems/events.gd:1050
 msgid "The signal faded. The part is still down there; the detector will find it."
 msgstr "La señal se apagó. La pieza sigue ahí abajo; el detector la encontrará."
 
@@ -2935,7 +2935,7 @@ msgstr "Ya en cola"
 msgid "Queue is full"
 msgstr "La cola está llena"
 
-#: systems/research.gd:359 ui/codex_screen.gd:894
+#: systems/research.gd:359 ui/codex_screen.gd:897
 msgid "%ds"
 msgstr "%d s"
 
@@ -3117,15 +3117,15 @@ msgstr "Luz de luna"
 msgid "New CD: %s by %s, from %s"
 msgstr "Nuevo CD: %s de %s, de %s"
 
-#: systems/tunes.gd:585
-msgid "You found a CD: %s! Press %s to play it any time."
-msgstr "¡Encontraste un CD: %s! Pulsa %s para escucharlo cuando quieras."
+#: systems/tunes.gd:590
+msgid "You found a CD: %s! Press {open_radio} to play it any time."
+msgstr "¡Encontraste un CD: %s! Pulsa {open_radio} para escucharlo cuando quieras."
 
-#: systems/tunes.gd:587
+#: systems/tunes.gd:592
 msgid "Glim is your radio."
 msgstr "Glim es tu radio."
 
-#: systems/tunes.gd:588
+#: systems/tunes.gd:593
 msgid "Glim will be your radio when you build it."
 msgstr "Glim será tu radio cuando lo construyas."
 
@@ -3358,11 +3358,11 @@ msgstr "Seguir explorando"
 msgid "Find Glim first"
 msgstr "Encuentra primero a Glim"
 
-#: systems/glim/glim.gd:14 ui/glim_bench.gd:59 ui/glim_panel.gd:173
+#: systems/glim/glim.gd:14 ui/glim_bench.gd:59 ui/glim_panel.gd:172
 msgid "Maxed"
 msgstr "Al máximo"
 
-#: systems/glim/glim.gd:14 ui/glim_bench.gd:39 ui/glim_panel.gd:180
+#: systems/glim/glim.gd:14 ui/glim_bench.gd:39 ui/glim_panel.gd:179
 msgid "Needs %s %d"
 msgstr "Necesita %s %d"
 
@@ -3386,27 +3386,27 @@ msgstr "¡Glim! Se agarró a tu cápsula durante toda la caída, solo para queda
 msgid "Glim blinks awake. He held on to the pod the whole way down, just to stay with Lumi."
 msgstr "Glim parpadea y despierta. Se agarró a la cápsula durante toda la caída, solo para quedarse con Lumi."
 
-#: systems/glim/glim_director.gd:268 systems/glim/glim_director.gd:292
-msgid "Tap %s: Glim scans your hex for junk you missed. Hold %s for his upgrades."
-msgstr "Toca %s: Glim escanea tu hexágono en busca de chatarra olvidada. Mantén %s para sus mejoras."
+#: systems/glim/glim_director.gd:267 systems/glim/glim_director.gd:290
+msgid "Tap {glim_scan}: Glim scans your hex for junk you missed. Hold {glim_scan} for his upgrades."
+msgstr "Toca {glim_scan}: Glim escanea tu hexágono en busca de chatarra olvidada. Mantén {glim_scan} para sus mejoras."
 
-#: systems/glim/glim_director.gd:288
+#: systems/glim/glim_director.gd:286
 msgid "A little lantern bot flickers awake in the junk beside you: Glim! He'll light the way at night."
 msgstr "Un pequeño robot farolillo se enciende parpadeando en la chatarra a tu lado: ¡Glim! Te alumbrará el camino de noche."
 
-#: systems/glim/glim_director.gd:290
+#: systems/glim/glim_director.gd:288
 msgid "Something in the junk blinks back at you: Glim, a little lantern bot! He'll light the way at night."
 msgstr "Algo en la chatarra te devuelve el parpadeo: ¡Glim, un pequeño robot farolillo! Te alumbrará el camino de noche."
 
-#: systems/glim/glim_director.gd:347
+#: systems/glim/glim_director.gd:345
 msgid "All clear here!"
 msgstr "¡Todo limpio por aquí!"
 
-#: systems/glim/glim_director.gd:349
+#: systems/glim/glim_director.gd:347
 msgid "Only big pieces left"
 msgstr "Solo quedan piezas grandes"
 
-#: systems/glim/glim_director.gd:407
+#: systems/glim/glim_director.gd:405
 msgid "Glim is still scanning. Try again in a moment."
 msgstr "Glim sigue escaneando. Inténtalo en un momento."
 
@@ -3465,7 +3465,7 @@ msgstr "Ajustes"
 msgid "Close"
 msgstr "Cerrar"
 
-#: tools/walk_map.gd:69 ui/hud.gd:510
+#: tools/walk_map.gd:69 ui/hud.gd:513
 msgid "%s  BASE"
 msgstr "BASE %s"
 
@@ -3896,7 +3896,7 @@ msgstr "Encuentra uno de sus CD entre los escombros de %s."
 msgid "Your CDs (%d / %d): %s"
 msgstr "Tus CD (%d / %d): %s"
 
-#: ui/codex_screen.gd:15 ui/codex_screen.gd:826
+#: ui/codex_screen.gd:15 ui/codex_screen.gd:829
 msgid "Achievements"
 msgstr "Logros"
 
@@ -4019,151 +4019,155 @@ msgstr "En tu colección"
 msgid "Hint: a shy visitor comes to Sustained and Thriving hexes. Bring a camera."
 msgstr "Pista: un visitante tímido acude a los hexágonos sostenidos y prósperos. Lleva una cámara."
 
-#: ui/codex_screen.gd:658
+#: ui/codex_screen.gd:660
+msgid "Hint: animals come back as the ground heals. Photograph them in photo mode (pause menu)."
+msgstr "Pista: los animales vuelven cuando el suelo sana. Fotografíalos en el modo foto (menú de pausa)."
+
+#: ui/codex_screen.gd:661
 msgid "Hint: animals come back as the ground heals. Photograph them in photo mode ({photo_mode})."
 msgstr "Pista: los animales vuelven cuando el suelo sana. Fotografíalos en el modo foto ({photo_mode})."
 
-#: ui/codex_screen.gd:659
+#: ui/codex_screen.gd:662
 msgid "Hint: finish %d requests (Requests tab at the workbench)."
 msgstr "Pista: completa %d encargos (pestaña Encargos en el banco de trabajo)."
 
-#: ui/codex_screen.gd:660
+#: ui/codex_screen.gd:663
 msgid "Hint: Curio Capsules, on the Requests reward track at the workbench."
 msgstr "Pista: Cápsulas de curiosidades, en la pista de recompensas de los encargos del banco de trabajo."
 
-#: ui/codex_screen.gd:661
+#: ui/codex_screen.gd:664
 msgid "Hint: keep scooping without stopping until the streak meter is full."
 msgstr "Pista: sigue recogiendo sin parar hasta llenar el medidor de racha."
 
-#: ui/codex_screen.gd:662
+#: ui/codex_screen.gd:665
 msgid "Hint: turns up during %s."
 msgstr "Pista: aparece durante: %s."
 
-#: ui/codex_screen.gd:743
+#: ui/codex_screen.gd:746
 msgid "Unlocked  ·  %s"
 msgstr "Desbloqueado  ·  %s"
 
-#: ui/codex_screen.gd:794
+#: ui/codex_screen.gd:797
 msgid "Total"
 msgstr "Total"
 
-#: ui/codex_screen.gd:795
+#: ui/codex_screen.gd:798
 msgid "Junk removed"
 msgstr "Chatarra retirada"
 
-#: ui/codex_screen.gd:795
+#: ui/codex_screen.gd:798
 msgid "by type"
 msgstr "por tipo"
 
-#: ui/codex_screen.gd:796 data/research.json:branches[cleaning].name
+#: ui/codex_screen.gd:799 data/research.json:branches[cleaning].name
 msgid "Cleaning"
 msgstr "Limpieza"
 
-#: ui/codex_screen.gd:798
+#: ui/codex_screen.gd:801
 msgid "Hexes restored"
 msgstr "Hexágonos restaurados"
 
-#: ui/codex_screen.gd:799
+#: ui/codex_screen.gd:802
 msgid "Bales pressed"
 msgstr "Pacas prensadas"
 
-#: ui/codex_screen.gd:800
+#: ui/codex_screen.gd:803
 msgid "Pure bales"
 msgstr "Pacas puras"
 
-#: ui/codex_screen.gd:801
+#: ui/codex_screen.gd:804
 msgid "Perfect bales"
 msgstr "Pacas perfectas"
 
-#: ui/codex_screen.gd:802
+#: ui/codex_screen.gd:805
 msgid "Lumpy bales"
 msgstr "Pacas grumosas"
 
-#: ui/codex_screen.gd:803
+#: ui/codex_screen.gd:806
 msgid "Bales cashed in"
 msgstr "Pacas cobradas"
 
-#: ui/codex_screen.gd:804
+#: ui/codex_screen.gd:807
 msgid "Cubes earned"
 msgstr "Cubos ganados"
 
-#: ui/codex_screen.gd:806 ui/globe_view.gd:233 data/hex_levels.json:levels[3].name
+#: ui/codex_screen.gd:809 ui/globe_view.gd:233 data/hex_levels.json:levels[3].name
 msgid "Growing"
 msgstr "Cultivo"
 
-#: ui/codex_screen.gd:807
+#: ui/codex_screen.gd:810
 msgid "Seeds planted"
 msgstr "Semillas plantadas"
 
-#: ui/codex_screen.gd:808
+#: ui/codex_screen.gd:811
 msgid "Plants bloomed"
 msgstr "Plantas florecidas"
 
-#: ui/codex_screen.gd:809
+#: ui/codex_screen.gd:812
 msgid "Air filtered"
 msgstr "Aire filtrado"
 
-#: ui/codex_screen.gd:811 data/codex.json:categories[robots].name
+#: ui/codex_screen.gd:814 data/codex.json:categories[robots].name
 msgid "Robots"
 msgstr "Robots"
 
-#: ui/codex_screen.gd:813
+#: ui/codex_screen.gd:816
 msgid "Bales by robots"
 msgstr "Pacas de robots"
 
-#: ui/codex_screen.gd:814
+#: ui/codex_screen.gd:817
 msgid "Parts dug up"
 msgstr "Piezas desenterradas"
 
-#: ui/codex_screen.gd:816
+#: ui/codex_screen.gd:819
 msgid "Exploring"
 msgstr "Exploración"
 
-#: ui/codex_screen.gd:817
+#: ui/codex_screen.gd:820
 msgid "Distance rolled"
 msgstr "Distancia recorrida"
 
-#: ui/codex_screen.gd:818
+#: ui/codex_screen.gd:821
 msgid "Memory shards read"
 msgstr "Fragmentos de memoria leídos"
 
-#: ui/codex_screen.gd:819
+#: ui/codex_screen.gd:822
 msgid "Codex entries"
 msgstr "Entradas del Códice"
 
-#: ui/codex_screen.gd:822
+#: ui/codex_screen.gd:825
 msgid "Progress"
 msgstr "Progreso"
 
-#: ui/codex_screen.gd:823
+#: ui/codex_screen.gd:826
 msgid "Upgrades bought"
 msgstr "Mejoras compradas"
 
-#: ui/codex_screen.gd:824
+#: ui/codex_screen.gd:827
 msgid "Field notes logged"
 msgstr "Notas de campo registradas"
 
-#: ui/codex_screen.gd:825
+#: ui/codex_screen.gd:828
 msgid "Research done"
 msgstr "Investigaciones hechas"
 
-#: ui/codex_screen.gd:827
+#: ui/codex_screen.gd:830
 msgid "Best hub level"
 msgstr "Mejor nivel de base"
 
-#: ui/codex_screen.gd:878
+#: ui/codex_screen.gd:881
 msgid "%s kg"
 msgstr "%s kg"
 
-#: ui/codex_screen.gd:879
+#: ui/codex_screen.gd:882
 msgid "%.1f kg"
 msgstr "%.1f kg"
 
-#: ui/codex_screen.gd:883
+#: ui/codex_screen.gd:886
 msgid "%.2f km"
 msgstr "%.2f km"
 
-#: ui/codex_screen.gd:893
+#: ui/codex_screen.gd:896
 msgid "%dm %02ds"
 msgstr "%dm %02ds"
 
@@ -4386,14 +4390,14 @@ msgid "Your CDs come on now and then while you work, with quiet in between. Pick
 msgstr "Tus CD suenan de vez en cuando mientras trabajas, con calma entre ellos. Elige uno aquí, o Aleatorio, para oírlos seguidos."
 
 #: ui/extras_cd_list.gd:125
-msgid "Press %s anywhere for the radio."
-msgstr "Pulsa %s en cualquier lugar para la radio."
+msgid "Press {open_radio} anywhere for the radio."
+msgstr "Pulsa {open_radio} en cualquier lugar para la radio."
 
-#: ui/extras_cd_list.gd:127
+#: ui/extras_cd_list.gd:130
 msgid "The music comes from the CD player, so it's softer far away from it."
 msgstr "La música sale del reproductor de CD, así que lejos suena más bajo."
 
-#: ui/extras_cd_list.gd:128
+#: ui/extras_cd_list.gd:131
 msgid "New CDs turn up in the rubble as you clean. Each planet hides its own."
 msgstr "Al limpiar aparecen nuevos CD entre los escombros. Cada planeta esconde los suyos."
 
@@ -4413,9 +4417,9 @@ msgstr "Vivero"
 msgid "KEEPSAKES"
 msgstr "RECUERDOS"
 
-#: ui/extras_panel.gd:94
-msgid "%s / %s  switch tabs"
-msgstr "%s / %s  cambiar de pestaña"
+#: ui/extras_panel.gd:93
+msgid "{ui_tab_prev} / {ui_tab_next}  switch tabs"
+msgstr "{ui_tab_prev} / {ui_tab_next}  cambiar de pestaña"
 
 #: ui/extras_panel.gd:235
 msgid "DISTRICTS"
@@ -4597,19 +4601,19 @@ msgstr "robot farolillo"
 msgid "Change Glim's looks at the Locker in the yard."
 msgstr "Cambia el aspecto de Glim en la Taquilla del patio."
 
-#: ui/glim_panel.gd:77
-msgid "%s  close"
-msgstr "%s  cerrar"
+#: ui/glim_panel.gd:76 ui/rocket_picker.gd:83
+msgid "{ui_cancel}  close"
+msgstr "{ui_cancel}  cerrar"
 
-#: ui/glim_panel.gd:131
+#: ui/glim_panel.gd:130
 msgid "UPGRADES"
 msgstr "MEJORAS"
 
-#: ui/glim_panel.gd:226
+#: ui/glim_panel.gd:225
 msgid "LOOKS"
 msgstr "ASPECTO"
 
-#: ui/glim_panel.gd:251
+#: ui/glim_panel.gd:250
 msgid "???  %s"
 msgstr "???  %s"
 
@@ -4853,56 +4857,56 @@ msgstr "Lumi ha llegado al nivel %d%s"
 msgid "OLD TOWN   0%"
 msgstr "CASCO ANTIGUO   0%"
 
-#: ui/hud.gd:446
+#: ui/hud.gd:449
 msgid "WREN SIGNAL   %d%%"
 msgstr "SEÑAL DE WREN   %d%%"
 
-#: ui/hud.gd:506
+#: ui/hud.gd:509
 msgid "HEX  %d%% CLEAR"
 msgstr "HEX  %d%% LIMPIO"
 
-#: ui/hud.gd:526
+#: ui/hud.gd:529
 msgid "CARRYING %d/%d"
 msgstr "CARGA %d/%d"
 
-#: ui/hud.gd:599
+#: ui/hud.gd:602
 msgid "HEX  CLEAR"
 msgstr "HEX  LIMPIO"
 
-#: ui/hud.gd:603
+#: ui/hud.gd:606
 msgid "HEX  %s"
 msgstr "HEX  %s"
 
-#: ui/hud.gd:606
+#: ui/hud.gd:609
 msgid "  SUSTAIN %d%%"
 msgstr "  SOSTENIDO %d%%"
 
-#: ui/hud.gd:608
+#: ui/hud.gd:611
 msgid "  THIRSTY"
 msgstr "  SEDIENTO"
 
 #. %s is the interact key or pad button glyph (E / A).
-#: ui/hud.gd:638
+#: ui/hud.gd:641
 msgid "%s   pick up bale"
 msgstr "%s   coger paca"
 
-#: ui/hud.gd:639
+#: ui/hud.gd:642
 msgid "%s   dig up part"
 msgstr "%s   desenterrar pieza"
 
-#: ui/hud.gd:640
+#: ui/hud.gd:643
 msgid "%s   read memory shard"
 msgstr "%s   leer fragmento de memoria"
 
-#: ui/hud.gd:641
+#: ui/hud.gd:644
 msgid "%s   pick up the seed tin"
 msgstr "%s   coger la lata de semillas"
 
-#: ui/hud.gd:642
+#: ui/hud.gd:645
 msgid "%s   set bale down"
 msgstr "%s   dejar paca"
 
-#: ui/hud.gd:643
+#: ui/hud.gd:646
 msgid "%s   workbench"
 msgstr "%s   banco de trabajo"
 
@@ -5989,10 +5993,6 @@ msgstr "COHETE"
 #: ui/rocket_picker.gd:64
 msgid "Where to?"
 msgstr "¿A dónde?"
-
-#: ui/rocket_picker.gd:83
-msgid "{ui_cancel}  close"
-msgstr "{ui_cancel}  cerrar"
 
 #: ui/rocket_picker.gd:136
 msgid "No other hubs found yet."
@@ -16928,6 +16928,24 @@ msgstr "Ese pórtico desguazó la flota minera cuando se acabó el dinero. El ar
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Un mundo de óxido, verde. Las viejas grúas tienen flores a sus pies. Las cuentas están cerradas, {name}. Las hemos cuadrado."
+
+#~ msgid "Workbench fixed! Press %s at it to buy upgrades."
+#~ msgstr "¡Banco de trabajo arreglado! Pulsa %s en él para comprar mejoras."
+
+#~ msgid "You found a CD: %s! Press %s to play it any time."
+#~ msgstr "¡Encontraste un CD: %s! Pulsa %s para escucharlo cuando quieras."
+
+#~ msgid "Tap %s: Glim scans your hex for junk you missed. Hold %s for his upgrades."
+#~ msgstr "Toca %s: Glim escanea tu hexágono en busca de chatarra olvidada. Mantén %s para sus mejoras."
+
+#~ msgid "Press %s anywhere for the radio."
+#~ msgstr "Pulsa %s en cualquier lugar para la radio."
+
+#~ msgid "%s / %s  switch tabs"
+#~ msgstr "%s / %s  cambiar de pestaña"
+
+#~ msgid "%s  close"
+#~ msgstr "%s  cerrar"
 
 #~ msgid "Space / Esc  skip"
 #~ msgstr "Espacio / Esc  saltar"

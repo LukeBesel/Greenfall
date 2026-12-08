@@ -70,3 +70,49 @@ func test_no_keyboard_name_on_a_pad() -> void:
 		var t: String = KeyText.plain("{%s}" % a)
 		for kb: String in ["Esc", "Enter", "Space", "LMB", "RMB"]:
 			assert_false(t.contains(kb), "%s on a pad reads %s" % [a, t])
+
+
+func test_tidy_single_spaces_round_keys() -> void:
+	assert_eq(KeyText.tidy("Press  {open_globe}  to see"), "Press {open_globe} to see")
+	assert_eq(KeyText.tidy("Hold  [key=scoop]LMB[/key]  then  {cube}."), "Hold {scoop} then {cube}.", "marks become tokens")
+	assert_eq(KeyText.tidy("Keep  these  {fuel}  apart"), "Keep  these  {fuel}  apart", "no keys: left alone")
+
+
+func test_a_toast_draws_its_keys_as_badges() -> void:
+	var s := Subtitles.new()
+	add_child_autofree(s)
+	await get_tree().process_frame
+	s.queue_toast("Plant first: press  {tool_plant}  for the seed", "info")
+	await get_tree().process_frame
+	var l: KeyLabel = s.get("_label")
+	var want: String = "Plant first: press [%s] for the seed" % Settings.glyph("tool_plant")
+	assert_eq(s.current_text(), want, "the line on screen, as words")
+	assert_true(l.is_keyed(), "its key is a badge")
+	assert_eq(l.text, want)
+	Settings.last_input_pad = true
+	Settings.input_device_changed.emit(true)
+	assert_eq(l.text, "Plant first: press [%s] for the seed" % Settings.glyph("tool_plant"), "a pad shows its own button at once")
+	assert_true(l.is_keyed())
+
+
+func test_piece_of_a_long_line() -> void:
+	var src: String = "Tap {glim_scan}: Glim scans. Hold {glim_scan} for more."
+	var g: String = Settings.glyph("glim_scan")
+	assert_eq(KeyText.piece_of(src, "Hold [%s] for more." % g), "Hold {glim_scan} for more.")
+	assert_eq(KeyText.piece_of(src, "Tap [%s]: Glim scans." % g), "Tap {glim_scan}: Glim scans.")
+	assert_eq(KeyText.piece_of(src, "[%s" % g), "", "never half a key")
+	assert_eq(KeyText.piece_of(src, "nothing like it"), "")
+
+
+func test_a_long_toast_keeps_keys_in_every_chunk() -> void:
+	var s := Subtitles.new()
+	add_child_autofree(s)
+	await get_tree().process_frame
+	s.queue_toast("Walk over to the old workbench by the landing pad, then press {interact} to fix it. After that, hold {scoop} on the junk to pick it up.", "info")
+	await get_tree().process_frame
+	var l: KeyLabel = s.get("_label")
+	assert_true(l.is_keyed(), "the first chunk's key is a badge (%s)" % s.current_text())
+	var q: Array = s.get("_queue")
+	assert_false(q.is_empty(), "the line came in two chunks")
+	if not q.is_empty():
+		assert_true(str(q[0].get("keys", "")).contains("{scoop}"), "the second chunk keeps its key too (%s)" % str(q[0]))

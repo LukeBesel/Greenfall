@@ -308,6 +308,7 @@ func start(id: String, force: bool = false) -> bool:
 		return false
 	active = {"id": id, "name": tr(str(d.get("name", id))), "color": Color.html(str(d.get("color", "#ffffff"))),
 		"left": float(d.get("duration_s", 120)), "dur": float(d.get("duration_s", 120)), "hint": Tutorial.glyphs(tr(str(d.get("hud", "")))),  # [v9d] the player's interact key, not a fixed E
+		"hint_keys": tr(str(d.get("hud", ""))),  # [keys] the same with "{interact}" kept: the banner draws a badge
 		"progress": "", "pos": null}
 	var ok: bool = false
 	var arg: String = ""
@@ -326,7 +327,7 @@ func start(id: String, force: bool = false) -> bool:
 		arg = compass_label((active["pos"] as Vector3) - world.patch.global_position)
 	if id == "robot_hiccup":
 		arg = str(active.get("robot_name", "A robot"))
-	var toast: String = Tutorial.glyphs(tr(str(d.get("toast", d.get("name", id)))))  # [v9d]
+	var toast: String = tr(str(d.get("toast", d.get("name", id))))  # [v9d] [keys] "{interact}" stays: the message line draws the key
 	EventBus.toast.emit(toast % arg if "%s" in toast else toast, "story")
 	Audio.play("blip", 1.25, -4.0)
 	Audio.play("chime", 1.5, -8.0)

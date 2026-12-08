@@ -376,10 +376,13 @@ func _on_compartment(fill: float, cap: float) -> void:
 func show_toast(text: String, kind: String = "info") -> void:
 	if Subtitles.cut(text, kind):  # [v4calm] item 49: reward chatter never shows
 		return
-	if "{" in text:  # [v9d] key names follow the player's binding ({interact} -> [E] / [A])
+	# [keys] The message line draws "{interact}" keys as badges of the device in use (ui/subtitles.gd);
+	# the fallback stack names them ([v9d] {interact} -> [E] / [A]).
+	if Subtitles.post(text, kind):
+		return
+	if "{" in text:
 		text = Objectives.glyphs(tr(text))
-	if not Subtitles.post(text, kind):
-		_notify.push(text, kind)
+	_notify.push(text, kind)
 
 
 func notify(text: String, kind: String = "info") -> void:

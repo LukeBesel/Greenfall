@@ -90,8 +90,8 @@ func _ready() -> void:
 		b.pressed.connect(func() -> void: _set_tab(t))
 		head.add_child(b)
 		_tab_btns[t] = b
-	var hint: Label = UITheme.label("", 12, UITheme.MUTED)
-	Settings.bind_text(hint, func() -> String: return tr("%s / %s  switch tabs") % [Settings.glyph("ui_tab_prev"), Settings.glyph("ui_tab_next")])
+	var hint := PromptLabel.new(tr("{ui_tab_prev} / {ui_tab_next}  switch tabs"), 12, UITheme.MUTED)  # [keys] badges of the device in use
+	hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(hint)
 	_body = HBoxContainer.new()
 	_body.add_theme_constant_override("separation", 16)

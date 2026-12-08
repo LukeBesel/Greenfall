@@ -192,7 +192,7 @@ func _place_first() -> void:
 	if hid < 0 or world.field.is_clean(hid):  # nowhere dirty to lie, or its hex came clean: given, never lost
 		pending().erase(key)
 		if Tunes.find_first_cd():
-			_show_card(Tunes.first_cd_text(song))
+			_show_card(Tunes.first_cd_keys(song))
 		return
 	pending()[key] = {"hub": 0, "hex": hid, "planet": SolarSystem.current_id(), "first": true}
 	_show(key, hid, false)
@@ -244,7 +244,7 @@ func _take_first(id: String) -> void:
 			Vfx.burst("sparkle", n.global_position, Color(0.8, 0.95, 1.0), 1.0)
 			n.queue_free()
 		if Tunes.find_first_cd():
-			_show_card(Tunes.first_cd_text(song))
+			_show_card(Tunes.first_cd_keys(song))
 	if patch == null or not is_inside_tree():
 		land.call()
 		return
@@ -262,8 +262,9 @@ func _take_first(id: String) -> void:
 
 ## The first CD's card: a CD picture and one line, top centre, for about ten seconds.
 var first_card_text: String = ""
+## [keys] `text` holds the radio key as a token: the card draws it as a badge; first_card_text is the words.
 func _show_card(text: String) -> void:
-	first_card_text = text
+	first_card_text = KeyText.plain(text)
 	var layer := CanvasLayer.new()
 	layer.name = "FirstCdCard"
 	layer.layer = 24
@@ -295,7 +296,7 @@ func _show_card(text: String) -> void:
 		pic.draw_circle(c, 9.0, Color(0.95, 0.62, 0.22))
 		pic.draw_circle(c, 3.5, Color(0.05, 0.055, 0.065)))
 	hb.add_child(pic)
-	var lab: Label = UITheme.label(text, 18, UITheme.CREAM)
+	var lab: Label = KeyLabel.make(text, 18, UITheme.CREAM)
 	lab.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	lab.custom_minimum_size = Vector2(430, 0)
 	lab.vertical_alignment = VERTICAL_ALIGNMENT_CENTER

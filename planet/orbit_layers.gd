@@ -188,7 +188,7 @@ func _map_hint(_hex: int, _pos: Vector3, _bonus: BigNum) -> void:
 	if bool(GameState.flags.get("map_hint", false)) or bool(GameState.flags.get("map_seen", false)):
 		return
 	GameState.flags["map_hint"] = true
-	EventBus.toast.emit(Tutorial.glyphs(tr("Press  {open_globe}  to see how much of the planet is clean")), "info")
+	EventBus.toast.emit(tr("Press  {open_globe}  to see how much of the planet is clean"), "info")  # [keys] the message line draws the key
 
 
 func open_survey() -> void:

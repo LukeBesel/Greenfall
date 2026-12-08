@@ -579,7 +579,7 @@ func _handle_tools(delta: float) -> void:
 		if int(GameState.stats.get("plants_planted", 0)) == 0 and GameState.can_afford("seeds", BigNum.from_float(1.0)) \
 				and Time.get_ticks_msec() - _plant_first_ms > 2500:  # [v8seed] watering before the first seed is in
 			_plant_first_ms = Time.get_ticks_msec()
-			EventBus.toast.emit(Tutorial.glyphs(tr("Plant first: press  {tool_plant}  for the seed")), "info")
+			EventBus.toast.emit(tr("Plant first: press  {tool_plant}  for the seed"), "info")  # [keys] the message line draws the key
 		if water <= 0.0:
 			Audio.play("buzz", 1.0, -12.0)
 			_water_t = 1.5

@@ -25,7 +25,7 @@ var _banner: PanelContainer
 var _b_icon: Control
 var _b_col: Color = UITheme.GOLD
 var _b_title: Label
-var _b_hint: Label
+var _b_hint: KeyLabel  # [keys] "press {interact}" with the key as a badge
 var _b_prog: Label
 var _b_time: Label
 var _nudge: Label
@@ -120,7 +120,7 @@ func _build_banner() -> void:
 	top.add_child(_b_title)
 	_b_time = UITheme.label("", HudReadable.PX_CAPTION, UITheme.MUTED)
 	top.add_child(_b_time)
-	_b_hint = UITheme.label("", HudReadable.PX_BODY, UITheme.CREAM)
+	_b_hint = KeyLabel.make("", HudReadable.PX_BODY, UITheme.CREAM)
 	_b_hint.custom_minimum_size = Vector2(BANNER_W - 28.0, 0)
 	_b_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_b_hint.max_lines_visible = 2
@@ -276,7 +276,7 @@ func _update_banner(delta: float) -> void:
 		Audio.play("blip", 1.5, -10.0)
 		_b_icon.queue_redraw()
 	_b_title.text = tr(str(a.get("name", ""))).to_upper()
-	_b_hint.text = tr(str(a.get("hint", "")))
+	_b_hint.set_keyed(tr(str(a.get("hint_keys", a.get("hint", "")))))
 	_b_prog.text = str(a.get("progress", ""))
 	_b_prog.visible = _b_prog.text != ""
 	var left: float = maxf(float(a.get("left", 0.0)), 0.0)

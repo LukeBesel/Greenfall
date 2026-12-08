@@ -38,7 +38,7 @@ var _tween: Tween
 var _c_icon: Label
 var _c_where: Label
 var _c_name: Label
-var _c_text: Label
+var _c_text: KeyLabel  # [keys] a hint's key as a badge
 var _c_quote: Label
 var _c_reward: Label
 # Codex tab detail pane.
@@ -417,7 +417,7 @@ func _build_curiosities() -> Control:
 	_c_name = UITheme.label("", 24, Color.WHITE)
 	_c_name.autowrap_mode = TextServer.AUTOWRAP_WORD
 	dv.add_child(_c_name)
-	_c_text = UITheme.label("", 16, UITheme.CREAM)
+	_c_text = KeyLabel.make("", 16, UITheme.CREAM)
 	_c_text.autowrap_mode = TextServer.AUTOWRAP_WORD
 	_c_text.custom_minimum_size = Vector2(280, 0)
 	dv.add_child(_c_text)
@@ -552,7 +552,7 @@ func _build_collection() -> Control:
 	_c_name = UITheme.label("", 24, Color.WHITE)
 	_c_name.autowrap_mode = TextServer.AUTOWRAP_WORD
 	dv.add_child(_c_name)
-	_c_text = UITheme.label("", 16, UITheme.CREAM)
+	_c_text = KeyLabel.make("", 16, UITheme.CREAM)
 	_c_text.autowrap_mode = TextServer.AUTOWRAP_WORD
 	_c_text.custom_minimum_size = Vector2(280, 0)
 	dv.add_child(_c_text)
@@ -647,7 +647,7 @@ func _show_trinket(t: Dictionary) -> void:
 	_c_icon.add_theme_color_override("font_color", COLLECT_COLOR if got else Color(UITheme.MUTED, 0.6))
 	_c_where.text = Collection.source_name(src).to_upper()
 	_c_name.text = tr(str(t["name"])) if got else tr("Not found yet")
-	_c_text.text = tr(str(t.get("desc", ""))) if got else _trinket_hint(t)
+	_c_text.set_keyed(tr(str(t.get("desc", ""))) if got else _trinket_hint(t))
 	_c_text.add_theme_color_override("font_color", UITheme.CREAM if got else UITheme.MUTED)
 	_c_reward.text = tr("In your collection") if got else ""
 
@@ -655,7 +655,10 @@ func _show_trinket(t: Dictionary) -> void:
 static func _trinket_hint(t: Dictionary) -> String:
 	match str(t.get("source", "")):
 		"wildlife_visit": return TranslationServer.translate("Hint: a shy visitor comes to Sustained and Thriving hexes. Bring a camera.")
-		"animal_photos": return Objectives.glyphs(TranslationServer.translate("Hint: animals come back as the ground heals. Photograph them in photo mode ({photo_mode})."))  # [wild]
+		"animal_photos":  # [wild] [keys] the photo key as a badge; a pad has none (photo mode is in the pause menu)
+			if not PromptGlyph.has_binding("photo_mode", Settings.last_input_pad):
+				return TranslationServer.translate("Hint: animals come back as the ground heals. Photograph them in photo mode (pause menu).")
+			return TranslationServer.translate("Hint: animals come back as the ground heals. Photograph them in photo mode ({photo_mode}).")
 		"contracts": return TranslationServer.translate("Hint: finish %d requests (Requests tab at the workbench).") % int(t.get("milestone", 1))
 		"capsule": return TranslationServer.translate("Hint: Curio Capsules, on the Requests reward track at the workbench.")
 		"streak": return TranslationServer.translate("Hint: keep scooping without stopping until the streak meter is full.")

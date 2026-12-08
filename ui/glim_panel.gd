@@ -73,9 +73,8 @@ func _ready() -> void:
 	to_locker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	to_locker.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body.add_child(to_locker)
-	var hint: Label = UITheme.label("", 13, UITheme.MUTED)
-	Settings.bind_text(hint, func() -> String: return tr("%s  close") % Settings.glyph("pause"))
-	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	var hint := PromptLabel.new(tr("{ui_cancel}  close"), 13, UITheme.MUTED)  # [keys] a badge (Esc / B), not the pause key as text
+	hint.alignment = BoxContainer.ALIGNMENT_END
 	vb.add_child(hint)
 	_root.visible = false
 

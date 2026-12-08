@@ -122,7 +122,10 @@ static func build(_panel: Node, body: Control, on_btn: Callable, rebuild: Callab
 		right.add_child(UITheme.label(_t("The day's music"), 26, Color.WHITE))
 		right.add_child(_wrap(_t("Your CDs come on now and then while you work, with quiet in between. Pick one here, or Shuffle, to play them back to back."), 15, UITheme.MUTED))
 	if Tunes.glim_music():
-		right.add_child(_wrap(_t("Press %s anywhere for the radio.") % Settings.glyph(TunesPicker.ACTION), 13, UITheme.GREEN))  # [v10snd]
+		var radio := KeyLabel.make(_t("Press {open_radio} anywhere for the radio."), 13, UITheme.GREEN)  # [v10snd] [keys] the key as a badge
+		radio.autowrap_mode = TextServer.AUTOWRAP_WORD
+		radio.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		right.add_child(radio)
 	else:
 		right.add_child(_wrap(_t("The music comes from the CD player, so it's softer far away from it."), 13, UITheme.MUTED))
 	right.add_child(_wrap(_t("New CDs turn up in the rubble as you clean. Each planet hides its own."), 13, UITheme.GREEN))

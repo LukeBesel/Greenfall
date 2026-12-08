@@ -147,6 +147,57 @@ static func rekey(shown: String, src: String) -> String:
 	return out if i == n else ""
 
 
+## [keys] The keyed run of `src` whose words are `piece` (one chunk of a long toast, cut from
+## plain(src)), its keys as "{action}" tokens. "" when `piece` is not a run of plain(src) or would
+## cut a key in two.
+static func piece_of(src: String, piece: String) -> String:
+	var words: String = ""
+	var spans: Array = []  # [start, end, keyed text, is a key]
+	for p: Array in parts(src):
+		var s0: int = words.length()
+		if p[0] == "key":
+			words += "[%s]" % name_of(str(p[1]))
+			spans.append([s0, words.length(), "{%s}" % str(p[1]), true])
+		else:
+			words += str(p[1])
+			spans.append([s0, words.length(), str(p[1]), false])
+	var at: int = words.find(piece) if piece != "" else -1
+	if at < 0:
+		return ""
+	var end: int = at + piece.length()
+	var out: String = ""
+	for sp: Array in spans:
+		var a: int = maxi(int(sp[0]), at)
+		var b: int = mini(int(sp[1]), end)
+		if a >= b:
+			continue
+		if bool(sp[3]):
+			if a != int(sp[0]) or b != int(sp[1]):
+				return ""
+			out += str(sp[2])
+		else:
+			out += str(sp[2]).substr(a - int(sp[0]), b - a)
+	return out
+
+
+## Keys as "{action}" tokens with single spaces round them ("Press  {open_globe}  to see" ->
+## "Press {open_globe} to see"): a badge carries its own margin. Other spacing is left alone.
+static func tidy(t: String) -> String:
+	var ps: Array = parts(t)
+	var out: String = ""
+	for i: int in ps.size():
+		if ps[i][0] == "key":
+			out += "{%s}" % str(ps[i][1])
+			continue
+		var s: String = str(ps[i][1])
+		if i > 0 and ps[i - 1][0] == "key" and s.begins_with(" "):
+			s = " " + s.lstrip(" ")
+		if i < ps.size() - 1 and ps[i + 1][0] == "key" and s.ends_with(" "):
+			s = s.rstrip(" ") + " "
+		out += s
+	return out
+
+
 ## A card line from checklist text: other BBCode tags out, marks kept, spaces evened
 ## ("Hold  [key=scoop]LMB[/key]  to scoop" -> "Hold [key=scoop]LMB[/key] to scoop").
 static func squash(t: String) -> String:

@@ -55,7 +55,7 @@ func _make_row() -> Dictionary:
 	wrap_.add_theme_constant_override("separation", 3)
 	wrap_.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(wrap_)
-	var title := UITheme.label("", 14, UITheme.CREAM)
+	var title := KeyLabel.make("", 14, UITheme.CREAM)  # [keys] a key in a goal's line is a badge
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	title.clip_text = true
@@ -200,8 +200,8 @@ func _assign(r: Dictionary, gi: int, animate: bool) -> void:
 		wrap_.visible = false
 		return
 	r["shown"] = _goals.progress(gi)
-	var title: Label = r["title"]
-	title.text = Objectives.glyphs(tr(str(_goals.chain[gi].get("text", ""))))
+	var title: KeyLabel = r["title"]
+	title.set_keyed(tr(str(_goals.chain[gi].get("text", ""))))
 	title.add_theme_color_override("font_color", UITheme.CREAM)
 	if animate:
 		r["busy"] = true
@@ -254,7 +254,7 @@ func _on_completed(gi: int) -> void:
 		return
 	var reward: String = reward_text(_goals.reward_of(gi), 1.0)
 	if hud and hud.has_method("notify"):
-		hud.call("notify", tr("Goal complete  ·  %s%s") % [Objectives.glyphs(tr(str(_goals.chain[gi].get("text", "")))), ("    " + reward) if reward != "" else ""], "goal")
+		hud.call("notify", tr("Goal complete  ·  %s%s") % [tr(str(_goals.chain[gi].get("text", ""))), ("    " + reward) if reward != "" else ""], "goal")  # [keys] the message line draws a key as a badge
 	Audio.play("ding", 1.35, -12.0)
 	for r: Dictionary in _rows:
 		if int(r["goal"]) == gi:
