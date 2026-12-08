@@ -160,3 +160,29 @@ build bakes black). Look tools: `tools/art_shots.sh`, `tools/frame_stats.py`, `t
   `data/intro_shots.json`, `story/homecoming.gd`, `story/bloom_finale.gd`, the ark and pod models. List: the film with the new Lumi,
   light and town (re-render every shot, fix what the art changed); the dome breaking as a real shatter; the hazy sky shot over the
   city; the ending moment when Verdance is done; `tools/check_intro.sh` and `tools/check_rewatch.sh` green.
+
+## Sessions started 8 Dec (for the integrator: send_message / get_session ids)
+| Track | Branch | Session |
+|---|---|---|
+| A0 art-direction | art/direction | session_01RfzdfFaaTm2QGUtd6mhdNE |
+| A1 art-lumi | art/lumi | session_01RfzdfDcahv9C7hC2MN9q44 |
+| A2 art-town | art/town | session_01RfzdfDG9PZ2kx8RP6jGkDE |
+| A3 art-bases | art/bases | session_01RfzdfFFjtP5vdAC3X8q8gF |
+| A4 art-light | art/light | session_01RfzdfDCMh7eZ4ARvZ1TSj7 |
+| A5 art-fx | art/fx | session_01RfzdfFfFzmwiRfnAkbgxMo |
+| A6 art-fauna | art/fauna | session_01RfzdfE5JJbjyePckRAByh9 |
+| G1 goals | game/goals | session_01RfzdfFeDFLDERi8Xdd2d2H |
+| G2 travel | game/travel | session_01RfzdfDC7ZBXq6LqX5uxhZ2 |
+| G3 qa | game/qa | session_01RfzdfGywBXrA2Agyad9kai |
+| G4 playtest | game/playtest | session_01RfzdfCxSn7HJK1wGbdFZYt |
+| G5 perf | game/perf | session_01RfzdfF4eeZDPeZe9niLwHz |
+| G6 sound | game/sound | session_01RfzdfDe7yuc26g5pPVeS59 |
+| G7 screens | game/screens | session_01RfzdfCPqUdJgu52UbxNVXH |
+| G8 film | game/film | session_01RfzdfFHq9DEtBiqya2EUZR |
+| G9 feel | game/feel | session_01RfzdfEqMCQdqFoiYpKFVNX |
+| G10 words | game/words | session_01RfzdfDhPBcrPQK9y25Ycr6 |
+| G11 robots | game/robots | session_01RfzdfGmaHT1r9gJRVte9eq |
+
+Integration order when hand-offs arrive: G2 travel, G3 qa, G1 goals, then `wt/art-main` (the art base, once its own suite and the
+art guard pass), then art and other tracks as they come; each merge batch gets one full run on the integrator's machine before the
+push to `claude/kind-wright-rhxixd`.
