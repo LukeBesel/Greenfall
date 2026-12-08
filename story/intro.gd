@@ -2500,6 +2500,7 @@ func _finish() -> void:
 		# [film-gold] A calm hand-off: the HUD eases in once the camera has settled, and the guide
 		# (its card, beams and rings start on `finished`) a breath after that, not all at once.
 		_ease_in_hud()
+		_hold_guide_marks()
 		get_tree().create_timer(GUIDE_BREATH).timeout.connect(_done)
 		return
 	var tw := create_tween()
@@ -2511,6 +2512,19 @@ func _finish() -> void:
 
 ## [film-gold] Seconds between the end of the hand-off and the guide's start (watched to the end).
 const GUIDE_BREATH: float = 1.0
+
+
+## [opening-guide] Seconds the guide's marks (beam, chevron, then their rings) wait after the HUD
+## starts to fade up, so they come one after another: card, beam, ring (watched to the end).
+const GUIDE_MARKS_HOLD: float = 1.2
+
+
+## [opening-guide] The guide's marks hold back GUIDE_MARKS_HOLD, then rise in their own time
+## (Waypoint / TutorialMarker hold_arrival: draws only, the targets are set as before).
+func _hold_guide_marks() -> void:
+	for n: Node in get_tree().get_nodes_in_group("guide_3d"):
+		if n.has_method("hold_arrival"):
+			n.call("hold_arrival", GUIDE_MARKS_HOLD)
 
 
 ## The HUD fades up over the game view instead of popping on (its layer is shown at once; a

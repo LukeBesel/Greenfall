@@ -5,6 +5,9 @@ extends Node3D
 ## workbench), a thin ground ring around it, and a small edge arrow when it is off screen.
 ## Glides between targets instead of snapping; hides with the HUD (cinematics, menus).
 ## Reduced motion: no bob or pulse.
+## [opening-guide] Owner (a calm opening, no pops): each time the marker comes up at a spot (the
+## hand-off at the end of the opening film, a new spot, back after a menu) the chevron fades in
+## first, then the ground ring fades in and opens out (Waypoint's timing). Draws only.
 
 const COLOR := Color(1.0, 0.76, 0.36)
 ## kind -> [chevron height above the target, ground ring radius (0 = none)]
@@ -26,6 +29,7 @@ var _has: bool = false
 var _alpha: float = 0.0
 var _t: float = 0.0
 var _finishing: bool = false
+var _arrive: float = 0.0  # [opening-guide] seconds since it came up at its spot (negative: held back)
 
 
 func _ready() -> void:
@@ -101,6 +105,7 @@ func set_target(pos: Vector3, kind: String) -> void:
 		_pos = pos
 		if _alpha > 0.0 and _has:
 			_alpha = 0.0  # fade in fresh at the new spot rather than streak across the map
+			_arrive = minf(_arrive, 0.0)  # [opening-guide] and arrive there again
 	_has = true
 
 
@@ -121,6 +126,17 @@ func shown_alpha() -> float:
 	return _alpha
 
 
+## [opening-guide] Holds the marker back for `s` seconds before it comes up (the film's hand-off).
+func hold_arrival(s: float) -> void:
+	_arrive = minf(_arrive, -s)
+
+
+## [opening-guide] The chevron's and the ring's arrival, 0..1 each (the ring after the chevron).
+func arrival() -> Vector2:
+	return Vector2(Waypoint.arrive_curve((_arrive - 0.2) / 1.2),
+		Waypoint.arrive_curve((_arrive - Waypoint.ARRIVE_RING_DELAY_S) / Waypoint.ARRIVE_RING_S))
+
+
 func _process(delta: float) -> void:
 	_t += delta
 	var hud: CanvasLayer = world.get("hud") as CanvasLayer if world else null
@@ -130,7 +146,10 @@ func _process(delta: float) -> void:
 	visible = _alpha > 0.01
 	_edge.visible = visible
 	if not visible:
+		_arrive = minf(_arrive + delta, 0.0)  # [opening-guide] the next showing arrives fresh
 		return
+	_arrive += delta
+	var arr: Vector2 = arrival()
 	if _kind == "self":
 		_pos = _goal
 	else:
@@ -139,7 +158,7 @@ func _process(delta: float) -> void:
 	var calm: bool = Settings.reduced_motion
 	var bob: float = 0.0 if calm else sin(_t * 3.2) * 0.07
 	_chev.global_position = _pos + OrbitUp.up(_pos) * (float(spec[0]) + bob)  # [orbB] local up
-	var r: float = float(spec[1])
+	var r: float = float(spec[1]) * (1.0 if Settings.reduced_motion else lerpf(Waypoint.RING_FROM, 1.0, arr.y))  # [opening-guide] opens out
 	_ring.visible = r > 0.0
 	if r > 0.0:
 		var pulse: float = 1.0 if calm else 1.0 + 0.06 * sin(_t * 3.2)
@@ -153,8 +172,8 @@ func _process(delta: float) -> void:
 	var patch: Node3D = world.get("patch") as Node3D if world else null
 	if patch and _kind != "self":
 		near = clampf((patch.global_position.distance_to(_pos) - 0.8) / 2.0, 0.35, 1.0)
-	_chev_mat.albedo_color = Color(COLOR, 0.9 * _alpha * near)
-	_ring_mat.albedo_color = Color(COLOR, 0.5 * _alpha)
+	_chev_mat.albedo_color = Color(COLOR, 0.9 * _alpha * near * arr.x)
+	_ring_mat.albedo_color = Color(COLOR, 0.5 * _alpha * arr.y)
 	_edge.queue_redraw()
 
 
@@ -186,8 +205,9 @@ func _draw_edge() -> void:
 	var at: Vector2 = c + d * k
 	var dir: Vector2 = d.normalized()
 	var side := Vector2(-dir.y, dir.x)
-	var col := Color(COLOR, 0.85 * _alpha)
+	var ea: float = _alpha * arrival().x  # [opening-guide]
+	var col := Color(COLOR, 0.85 * ea)
 	var tip: Vector2 = at + dir * 9.0
 	var pts := PackedVector2Array([tip, at - dir * 6.0 + side * 9.0, at - dir * 2.0, at - dir * 6.0 - side * 9.0])
-	_edge.draw_colored_polygon(pts, Color(0, 0, 0, 0.35 * _alpha))
+	_edge.draw_colored_polygon(pts, Color(0, 0, 0, 0.35 * ea))
 	_edge.draw_polyline(PackedVector2Array([pts[1], tip, pts[3]]), col, 2.5, true)
