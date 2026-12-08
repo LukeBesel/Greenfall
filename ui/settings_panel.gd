@@ -571,6 +571,8 @@ func _input(event: InputEvent) -> void:
 			k.physical_keycode = src.physical_keycode if src.physical_keycode != KEY_NONE else src.keycode
 			got = k
 		elif event is InputEventMouseButton and event.is_pressed():
+			if _is_wheel(event as InputEventMouseButton) and not _capture_action.begins_with("zoom_"):
+				return  # scrolling the list while a slot waits: the wheel took E (or W) away, Reset alone gave it back
 			var mb := InputEventMouseButton.new()
 			mb.button_index = (event as InputEventMouseButton).button_index
 			got = mb
@@ -584,6 +586,10 @@ func _input(event: InputEvent) -> void:
 	_capture_action = ""
 	apply_binding(action, got)
 	btn.grab_focus()
+
+
+static func _is_wheel(mb: InputEventMouseButton) -> bool:
+	return mb.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN, MOUSE_BUTTON_WHEEL_LEFT, MOUSE_BUTTON_WHEEL_RIGHT]
 
 
 ## Binds `ev` to `action` (primary binding of its kind), saves, and refreshes the rows; any
