@@ -36,6 +36,10 @@ var near_m: float = 70.0
 var hysteresis_m: float = 40.0
 var max_jobs: int = 4
 var apply_per_frame: int = 2
+## [perf] The settle (the loader waits on these chunks): jobs go to the pool as high priority. In
+## play they stay low priority, which caps them at 30% of the pool's threads (one thread on a
+## 4-core box, two on 8): the loading settle built its 7 near chunks one after another.
+var _urgent: bool = false
 var update_every: float = 0.15
 var outlines: bool = false:
 	set(v):
@@ -150,6 +154,7 @@ var _rebuild_shell_later: bool = false
 ## Loading screens use it: Anvil's settle went from ~7-14 s to the near ring only.
 func settle(max_ms: int = 20000, near_only: bool = false) -> void:
 	var t0: int = Time.get_ticks_msec()
+	_check_prestarted()  # [perf]
 	_update_wants()
 	stats["settle_wants_ms"] = Time.get_ticks_msec() - t0  # [orbE]
 	var later: Dictionary = {}
@@ -168,6 +173,59 @@ func settle(max_ms: int = 20000, near_only: bool = false) -> void:
 	_count_stats()
 
 
+## [perf] Near chunks whose jobs prestart() began, not yet checked by the settle, and the terrain's
+## site list they read (reserve_site / release_site replace it).
+var _pre: Array[int] = []
+var _pre_sites: Array[Dictionary] = []
+
+
+## [perf] Behind the loading screen, once Lumi and the camera stand where the game starts: the near
+## (LOD 0) chunks' jobs start now, on the worker pool, while the rest of the build
+## runs on the main thread (the settle waited ~0.6 s for them at the end of the build). The settle
+## keeps a job only if everything it read is unchanged (_check_prestarted), so the chunks are the
+## ones the settle would have built.
+func prestart() -> void:
+	var want: Dictionary = desired()
+	var vd := Vector3.ZERO
+	for key: Variant in _centres:
+		if int((_centres[key] as Dictionary)["kind"]) == VIEW:
+			vd = ((_centres[key] as Dictionary)["pos"] as Vector3).normalized()
+	var order: Array = []
+	for c: int in want:
+		if int(want[c]) == 0 and not _chunks.has(c) and not _jobs.has(c):
+			order.append(c)
+	order.sort_custom(func(a: int, b: int) -> bool: return grid.chunk_center[a].dot(vd) > grid.chunk_center[b].dot(vd))
+	_pre_sites = terrain.sites
+	_urgent = true  # high priority: a low-priority job could queue behind the litter or sound synthesis
+	for c: int in order:
+		_start(c, 0)
+		_pre.append(c)
+	_urgent = false
+
+
+## [perf] Drops a prestarted job whose inputs changed since (cell states, the LOD or collision the
+## settle wants, outlines); the settle then builds that chunk as before.
+func _check_prestarted() -> void:
+	if _pre.is_empty():
+		return
+	var want: Dictionary = desired()
+	var same_sites: bool = is_same(terrain.sites, _pre_sites)
+	for c: int in _pre:
+		var j: Dictionary = _jobs.get(c, {})
+		if j.is_empty():
+			continue
+		var job: SphereChunkJob = j["job"]
+		if same_sites and int(want.get(c, -1)) == job.lod and job.want_collision == (job.lod == 0 and _wants_collision(c)) \
+				and job.want_outlines == (outlines and job.lod == 0) and job.state == cells.state:
+			continue
+		WorkerThreadPool.wait_for_task_completion(int(j["task"]))  # pure data: done or nearly
+		_jobs.erase(c)
+		stats["prestart_dropped"] = int(stats.get("prestart_dropped", 0)) + 1
+	stats["prestart"] = _pre.size()
+	_pre.clear()
+	_pre_sites = []
+
+
 ## [orbE] settle() behind a loading screen: same result, but it hands frames back to the loader
 ## (BuildBudget) while the worker threads build, so the bar keeps moving. Synchronous without a
 ## budget (tests, tools).
@@ -176,6 +234,7 @@ func settle_async(max_ms: int = 20000, near_only: bool = false) -> void:
 		settle(max_ms, near_only)
 		return
 	var t0: int = Time.get_ticks_msec()
+	_check_prestarted()  # [perf]
 	_update_wants()
 	await BuildBudget.check("settle wants")
 	var later: Dictionary = {}
@@ -184,12 +243,14 @@ func settle_async(max_ms: int = 20000, near_only: bool = false) -> void:
 			if int(_pending[c]) > 0:
 				later[c] = _pending[c]
 				_pending.erase(c)
+	_urgent = true  # [perf]
 	while (not _pending.is_empty() or not _jobs.is_empty()) and Time.get_ticks_msec() - t0 < max_ms:
 		_pump(1)
 		# [v5load] Hand the frame back when the slice is used up, and also whenever no job has
 		# landed yet: spinning here until the slice ran out froze the loader for the whole slice.
 		if BuildBudget.due() or not _job_landed():
 			await BuildBudget.pause("settle")
+	_urgent = false
 	for c: int in later:
 		if not _chunks.has(c) and not _jobs.has(c):
 			_pending[c] = later[c]
@@ -360,7 +421,7 @@ func _start(c: int, l: int) -> void:
 	job.warp = _warp
 	job.want_collision = l == 0 and _wants_collision(c)
 	job.want_outlines = outlines and l == 0
-	var task: int = WorkerThreadPool.add_task(job.run, false, "sphere chunk")
+	var task: int = WorkerThreadPool.add_task(job.run, _urgent, "sphere chunk")
 	_jobs[c] = {"job": job, "task": task, "stamp": _stamp}
 
 

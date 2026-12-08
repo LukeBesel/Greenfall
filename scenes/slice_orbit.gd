@@ -138,6 +138,9 @@ func build(p_world: Node3D) -> void:
 	while BuildBudget.active() and globe.site_manager and not globe.site_manager.probed.has(0) and Time.get_ticks_msec() - wait_t < 30000:
 		await BuildBudget.pause("site probe")
 	_build_patch()
+	if BuildBudget.active():  # [perf] the near chunks build on a worker beside the rest of the build (the settle keeps them if nothing they read changed)
+		globe.update_centres()
+		globe.streamer.prestart()
 	BuildBudget.lap("orbit patch")
 	await BuildBudget.check("orbit patch")  # [v5load]
 	_build_depot(site)
