@@ -642,7 +642,7 @@ msgstr "いっしょに咲こう"
 msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  いのち"
 
-#: planet/orbit_layers.gd:183 planet/sites/orbit_sites.gd:272 robots/sphere/command_overlay.gd:195
+#: planet/orbit_layers.gd:183 planet/sites/orbit_sites.gd:274 robots/sphere/command_overlay.gd:195
 msgid "Base %d"
 msgstr "基地 %d"
 
@@ -654,39 +654,39 @@ msgstr "{open_globe}  を押すと、星がどれだけきれいか見られる�
 msgid "Your robot cleaned a hex! It counts: %d / %d"
 msgstr "ロボットがヘックスを1つきれいにしたよ！これも数に入る：%d / %d"
 
-#: planet/sites/far_yard.gd:100 data/workbench.json:tiers[0].name
+#: planet/sites/far_yard.gd:101 data/workbench.json:tiers[0].name
 msgid "Workbench"
 msgstr "作業台"
 
-#: planet/sites/far_yard.gd:102 data/camp.json:builds.locker.name
+#: planet/sites/far_yard.gd:103 data/camp.json:builds.locker.name
 msgid "Locker"
 msgstr "ロッカー"
 
-#: planet/sites/far_yard.gd:104 data/camp.json:builds.bot_bay.name data/workbench.json:tiers[1].name
+#: planet/sites/far_yard.gd:105 data/camp.json:builds.bot_bay.name data/workbench.json:tiers[1].name
 msgid "Bot Bay"
 msgstr "ボットベイ"
 
-#: planet/sites/far_yard.gd:276
+#: planet/sites/far_yard.gd:278
 msgid "E   Build the rocket here  (%s)"
 msgstr "E   ここでロケットを作る（%s）"
 
-#: planet/sites/far_yard.gd:289
+#: planet/sites/far_yard.gd:291
 msgid "The rocket needs %s."
 msgstr "ロケットには %s が必要です。"
 
-#: planet/sites/far_yard.gd:340 systems/camp/locker_cabinet.gd:45 tools/ui_audit_run.gd:223
+#: planet/sites/far_yard.gd:352 systems/camp/locker_cabinet.gd:45 tools/ui_audit_run.gd:223
 msgid "E   open locker"
 msgstr "E   ロッカーを開く"
 
-#: planet/sites/far_yard.gd:342
+#: planet/sites/far_yard.gd:354
 msgid "E   Build here: %s  (%s)"
 msgstr "E   ここに建てる：%s  (%s)"
 
-#: planet/sites/far_yard.gd:363
+#: planet/sites/far_yard.gd:375
 msgid "Building it needs %s."
 msgstr "建てるには %s が必要です。"
 
-#: planet/sites/far_yard.gd:376
+#: planet/sites/far_yard.gd:389
 msgid "Built: %s. It is this base's own."
 msgstr "完成：%s。この基地のものです。"
 
@@ -718,31 +718,31 @@ msgstr "港町"
 msgid "landmark"
 msgstr "ランドマーク"
 
-#: planet/sites/hub_plan.gd:310
+#: planet/sites/hub_plan.gd:313
 msgid "Everything sells for x%s now."
 msgstr "すべての売値が x%s になった。"
 
-#: planet/sites/hub_plan.gd:342
+#: planet/sites/hub_plan.gd:345
 msgid "Signal: %d of %d bases"
 msgstr "電波：基地 %d / %d"
 
-#: planet/sites/hub_plan.gd:364
+#: planet/sites/hub_plan.gd:367
 msgid "+%s Cubes"
 msgstr "+%s キューブ"
 
-#: planet/sites/hub_plan.gd:366
+#: planet/sites/hub_plan.gd:369
 msgid "+%d Parts"
 msgstr "+%d パーツ"
 
-#: planet/sites/hub_plan.gd:368
+#: planet/sites/hub_plan.gd:371
 msgid "+%d Seeds"
 msgstr "+%d 種"
 
-#: planet/sites/hub_plan.gd:372
+#: planet/sites/hub_plan.gd:375
 msgid "New: %s"
 msgstr "新しい：%s"
 
-#: planet/sites/hub_plan.gd:376
+#: planet/sites/hub_plan.gd:379
 msgid "New Lumi design: %s"
 msgstr "Lumi の新デザイン：%s"
 
@@ -750,124 +750,132 @@ msgstr "Lumi の新デザイン：%s"
 msgid "%s: %d%% clean, up %d%% while you were away."
 msgstr "%s：%d%% きれい。留守のあいだに +%d%%。"
 
-#: planet/sites/hub_purpose.gd:268
+#: planet/sites/hub_purpose.gd:271
 msgid "Clean hexes here to wake the %s: %d / %d"
 msgstr "ここのマスをきれいにして起こそう：%s  %d / %d"
 
-#: planet/sites/hub_purpose.gd:270
+#: planet/sites/hub_purpose.gd:273
 msgid "Repair an outpost here: %d / %d"
 msgstr "ここの前哨基地を修理：%d / %d"
 
-#: planet/sites/hub_purpose.gd:272
+#: planet/sites/hub_purpose.gd:275
 msgid "Build on the marked spot: %s (%s)"
 msgstr "しるしの場所に建てよう：%s (%s)"
 
-#: planet/sites/hub_purpose.gd:275
+#: planet/sites/hub_purpose.gd:278
+msgid "Build a robot at the Bot Bay"
+msgstr "ボットベイでロボットを作ろう"
+
+#: planet/sites/hub_purpose.gd:279
+msgid "Build robots at the Bot Bay: %d / %d"
+msgstr "ボットベイでロボットを作ろう: %d / %d"
+
+#: planet/sites/hub_purpose.gd:282
 msgid "Upgrade the rocket, then wake the %s"
 msgstr "ロケットを強化してから起こそう：%s"
 
-#: planet/sites/hub_purpose.gd:276
+#: planet/sites/hub_purpose.gd:283
 msgid "Wake the %s (%s)"
 msgstr "起こそう：%s（%s）"
 
-#: planet/sites/hub_purpose.gd:310 tools/ui_audit_run.gd:626
+#: planet/sites/hub_purpose.gd:317 tools/ui_audit_run.gd:626
 msgid "E   Wake the %s  (%s)"
 msgstr "E   起こす：%s  （%s）"
 
-#: planet/sites/hub_purpose.gd:311
+#: planet/sites/hub_purpose.gd:318
 msgid "%s: asleep. %s"
 msgstr "%s：眠っている。%s"
 
-#: planet/sites/hub_purpose.gd:316
+#: planet/sites/hub_purpose.gd:323
 msgid "The rocket can carry supplies to %d bases. Upgrade it at the workbench."
 msgstr "ロケットが物資を届けられる基地は %d つまで。作業台でロケットを強化しよう。"
 
-#: planet/sites/hub_purpose.gd:332
+#: planet/sites/hub_purpose.gd:339
 msgid "Waking the %s needs %s."
 msgstr "起こすには（%s）%s が必要。"
 
-#: planet/sites/hub_purpose.gd:359
+#: planet/sites/hub_purpose.gd:366
 msgid "%s is awake. %s keeps cleaning when you fly on."
 msgstr "%s が目を覚ました。旅立ったあとも、%s は掃除を続ける。"
 
-#: planet/sites/hub_purpose.gd:393
+#: planet/sites/hub_purpose.gd:400
 msgid "%s grows: level %d."
 msgstr "%s が成長：レベル %d。"
 
-#: planet/sites/hub_purpose.gd:424
+#: planet/sites/hub_purpose.gd:431
 msgid "Cleans by itself: %d hexes a minute"
 msgstr "自動でそうじ中：1分に%dマス"
 
-#: planet/sites/hub_purpose.gd:428
+#: planet/sites/hub_purpose.gd:435
 msgid "%d robot working"
 msgid_plural "%d robots working"
 msgstr[0] "ロボット %d 台が作業中"
 
-#: planet/sites/hub_purpose.gd:450
+#: planet/sites/hub_purpose.gd:457
 msgid "Home: %d%% clean"
 msgstr "ホーム：%d%% きれい"
 
-#: planet/sites/hub_purpose.gd:452
+#: planet/sites/hub_purpose.gd:459
 msgid "Restored: %d%% clean"
 msgstr "復旧済み：%d%% きれい"
 
-#: planet/sites/hub_purpose.gd:454
+#: planet/sites/hub_purpose.gd:461
 msgid "New"
 msgstr "新規"
 
-#: planet/sites/hub_purpose.gd:457
+#: planet/sites/hub_purpose.gd:464
 msgid "Ready to wake"
 msgstr "起こせる"
 
-#: planet/sites/hub_purpose.gd:458
+#: planet/sites/hub_purpose.gd:465
 msgid "Asleep: %d / %d"
 msgstr "眠っている：%d / %d"
 
-#: planet/sites/hub_purpose.gd:469 ui/globe_view.gd:668
+#: planet/sites/hub_purpose.gd:476 ui/globe_view.gd:668
 msgid "%s   %d%% CLEAN"
 msgstr "%s   %d%% きれい"
 
-#: planet/sites/hub_purpose.gd:471
+#: planet/sites/hub_purpose.gd:478
 msgid "%s   BASES %d/%d"
 msgstr "%s   基地 %d/%d"
 
-#: planet/sites/hub_purpose.gd:554
+#: planet/sites/hub_purpose.gd:565
 msgid "Restored. Next: take the rocket to %s."
 msgstr "復旧完了。次はロケットで %s へ。"
 
-#: planet/sites/hub_purpose.gd:558
+#: planet/sites/hub_purpose.gd:569
 msgid "All %d bases stand. Build the drive at the rocket."
 msgstr "%d つの基地がそろった。ロケットでドライブを建造しよう。"
 
-#: planet/sites/hub_purpose.gd:814
+#: planet/sites/hub_purpose.gd:825
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
-#: planet/sites/orbit_sites.gd:148
+#: planet/sites/orbit_sites.gd:150
 msgid "The rocket is in flight."
 msgstr "ロケットは飛行中。"
 
-#: planet/sites/orbit_sites.gd:173
+#: planet/sites/orbit_sites.gd:175
 msgid "Bases restored: %d of %d"
 msgstr "復旧した基地：%d / %d"
 
-#: planet/sites/orbit_sites.gd:211
+#: planet/sites/orbit_sites.gd:213
 msgid "E   Rocket: choose a destination"
 msgstr "E   ロケット：行き先を選ぶ"
 
-#: planet/sites/orbit_sites.gd:251
+#: planet/sites/orbit_sites.gd:253
 msgid "HOME"
 msgstr "ホーム"
 
-#: planet/sites/orbit_sites.gd:251
+#: planet/sites/orbit_sites.gd:253
 msgid "NEXT STOP"
 msgstr "次の目的地"
 
-#: planet/sites/orbit_sites.gd:253
+#: planet/sites/orbit_sites.gd:255
 msgid "Upgrade the rocket first"
 msgstr "先にロケットを強化"
 
-#: planet/sites/orbit_sites.gd:271
+#: planet/sites/orbit_sites.gd:273
 msgid "%s site"
 msgstr "%sの地点"
 
@@ -1575,7 +1583,7 @@ msgid "While you were away, your robots here cleaned %d hex and earned %s cubes.
 msgid_plural "While you were away, your robots here cleaned %d hexes and earned %s cubes."
 msgstr[0] "るすの間に、ここのロボットが%dヘックスを片づけ、キューブを%s個かせいだ。"
 
-#: robots/sphere/sphere_fleet.gd:57
+#: robots/sphere/sphere_fleet.gd:68
 msgid "%s %s assembled. It looks around, then gets to work."
 msgstr "%s %s 組み立て完了。きょろきょろしてから、仕事に取りかかった。"
 
@@ -2099,7 +2107,7 @@ msgstr "目標達成  ·  %s"
 msgid "Baler in! Fill your chest, then press [%s] for a bale."
 msgstr "ベーラー設置！チェストを満たして [%s] でベールを作ろう。"
 
-#: story/objectives.gd:1483 story/objectives.gd:1758 tools/walk_opening.gd:1031
+#: story/objectives.gd:1483 story/objectives.gd:1763 tools/walk_opening.gd:1031
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "胸がいっぱい。[%s] を押してベールを作ろう。"
 
@@ -2111,63 +2119,63 @@ msgstr "探知機が近くに埋まったロボットのパーツを見つけた
 msgid "A part is buried nearby! Walk toward it until it beeps, then dig it up."
 msgstr "近くにパーツが埋まっている！ピッと鳴るまで近づいて、掘り出そう。"
 
-#: story/objectives.gd:1759
+#: story/objectives.gd:1764
 msgid "Your chest is full. Bring it to the bin."
 msgstr "胸がいっぱい。ゴミ箱へ運ぼう。"
 
-#: story/objectives.gd:1777 story/objectives.gd:1809
+#: story/objectives.gd:1782 story/objectives.gd:1814
 msgid "Too heavy. Upgrade Lift at the bench."
 msgstr "重すぎる。作業台でリフト力をアップグレードしよう。"
 
-#: story/objectives.gd:1788
+#: story/objectives.gd:1793
 msgid "Your chest is full. %s has a bin too."
 msgstr "チェストがいっぱいです。%s にもゴミ箱があります。"
 
-#: story/objectives.gd:1792
+#: story/objectives.gd:1797
 msgid "Carry your bale on to %s. It has a scale."
 msgstr "ベールを %s まで運ぼう。はかりがあります。"
 
-#: story/objectives.gd:1796
+#: story/objectives.gd:1801
 msgid "Your chest is full. Follow the beam to this base's bin."
 msgstr "むねのタンクがいっぱい。ビームをたどって、この基地のゴミ箱へ。"
 
-#: story/objectives.gd:1796
+#: story/objectives.gd:1801
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "胸がいっぱい。おうちへ帰ろう。ゴミ箱は高い煙の下だよ。"
 
-#: story/objectives.gd:1802 tools/walk_travel.gd:384
+#: story/objectives.gd:1807 tools/walk_travel.gd:390
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "ゴミのかたまりを、この基地のゴミ箱の横のはかりへ運ぼう。"
 
-#: story/objectives.gd:1803
+#: story/objectives.gd:1808
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "ベールをおうちへ運ぼう。はかりは高い煙の下だよ。"
 
-#: story/objectives.gd:1803
+#: story/objectives.gd:1808
 msgid "Carry your bale to the scale by the bin."
 msgstr "ベールをゴミ箱のそばのはかりへ運ぼう。"
 
-#: story/objectives.gd:1815 ui/list_detail.gd:789
+#: story/objectives.gd:1820 ui/list_detail.gd:789
 msgid "Dig up parts and salvage junk to get them."
 msgstr "パーツを掘り出したり、ガラクタを分解したりすると手に入るよ。"
 
-#: story/objectives.gd:1824
+#: story/objectives.gd:1829
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "ロケットは発着場で待っている。リストの一番上がホームだ。"
 
-#: story/objectives.gd:1825
+#: story/objectives.gd:1830
 msgid "Head home: follow the beam to the tall smoke."
 msgstr "おうちへ帰ろう。光の柱を追って高い煙のところへ。"
 
-#: story/objectives.gd:1836
+#: story/objectives.gd:1841
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "ここには拾うものがない。もっとゴミのあるところへ歩こう。"
 
-#: story/objectives.gd:1923 ui/rocket_picker.gd:153
+#: story/objectives.gd:1928 ui/rocket_picker.gd:153
 msgid "%.1f km"
 msgstr "%.1f km"
 
-#: story/objectives.gd:1924
+#: story/objectives.gd:1929
 msgid "%d m"
 msgstr "%d m"
 
@@ -3273,7 +3281,7 @@ msgstr "停止中"
 msgid "mood music"
 msgstr "ムード音楽"
 
-#: systems/extras/radio.gd:236
+#: systems/extras/radio.gd:239
 msgid "New song on the radio: %s"
 msgstr "ラジオに新しい曲：%s"
 

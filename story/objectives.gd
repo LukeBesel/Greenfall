@@ -1645,6 +1645,11 @@ func _step_price() -> Dictionary:
 			var bst: Dictionary = os2.purpose.current_step(os2.purpose.site)
 			if str(bst.get("do", "")) == "build":
 				return FarYard.cost(os2.purpose.planet, str(bst.get("id", "bench"))).duplicate()
+			if str(bst.get("do", "")) == "robot" and world.get("fleet") is Fleet:  # the first robot the bay can build
+				var fl2: Fleet = world.get("fleet") as Fleet
+				for rid: String in Economy.robot_order:
+					if Research.robot_unlocked(rid):
+						return {"cubes": fl2.build_cost(rid).to_float(), "parts": fl2.build_parts(rid).to_float()}
 		var arc: Dictionary = arc_price(world, key)  # [v6pace] the hub, wake, rocket and drive steps
 		if not arc.is_empty():
 			return arc
@@ -1692,7 +1697,7 @@ func _arc_beam(def: Dictionary, key: String) -> Variant:
 		if st == "outposts":
 			var op: Variant = os_.purpose.outpost_target()
 			return op if op is Vector3 else "hex"
-		if st == "build":  # [v10base] the base's marked build spot (its price is the card's)
+		if st == "build" or st == "robot":  # [v10base] the base's marked build spot (its price is the card's), then its Bot Bay
 			var bt: Variant = os_.purpose.build_target()
 			return bt if bt is Vector3 else "hex"
 		var lm: Variant = os_.purpose.goal_target("landmark")

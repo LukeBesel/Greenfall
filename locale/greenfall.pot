@@ -641,7 +641,7 @@ msgstr ""
 msgid "LIGHT  WATER  LIFE"
 msgstr ""
 
-#: planet/orbit_layers.gd:183 planet/sites/orbit_sites.gd:272 robots/sphere/command_overlay.gd:195
+#: planet/orbit_layers.gd:183 planet/sites/orbit_sites.gd:274 robots/sphere/command_overlay.gd:195
 msgid "Base %d"
 msgstr ""
 
@@ -653,39 +653,39 @@ msgstr ""
 msgid "Your robot cleaned a hex! It counts: %d / %d"
 msgstr ""
 
-#: planet/sites/far_yard.gd:100 data/workbench.json:tiers[0].name
+#: planet/sites/far_yard.gd:101 data/workbench.json:tiers[0].name
 msgid "Workbench"
 msgstr ""
 
-#: planet/sites/far_yard.gd:102 data/camp.json:builds.locker.name
+#: planet/sites/far_yard.gd:103 data/camp.json:builds.locker.name
 msgid "Locker"
 msgstr ""
 
-#: planet/sites/far_yard.gd:104 data/camp.json:builds.bot_bay.name data/workbench.json:tiers[1].name
+#: planet/sites/far_yard.gd:105 data/camp.json:builds.bot_bay.name data/workbench.json:tiers[1].name
 msgid "Bot Bay"
 msgstr ""
 
-#: planet/sites/far_yard.gd:276
+#: planet/sites/far_yard.gd:278
 msgid "E   Build the rocket here  (%s)"
 msgstr ""
 
-#: planet/sites/far_yard.gd:289
+#: planet/sites/far_yard.gd:291
 msgid "The rocket needs %s."
 msgstr ""
 
-#: planet/sites/far_yard.gd:340 systems/camp/locker_cabinet.gd:45 tools/ui_audit_run.gd:223
+#: planet/sites/far_yard.gd:352 systems/camp/locker_cabinet.gd:45 tools/ui_audit_run.gd:223
 msgid "E   open locker"
 msgstr ""
 
-#: planet/sites/far_yard.gd:342
+#: planet/sites/far_yard.gd:354
 msgid "E   Build here: %s  (%s)"
 msgstr ""
 
-#: planet/sites/far_yard.gd:363
+#: planet/sites/far_yard.gd:375
 msgid "Building it needs %s."
 msgstr ""
 
-#: planet/sites/far_yard.gd:376
+#: planet/sites/far_yard.gd:389
 msgid "Built: %s. It is this base's own."
 msgstr ""
 
@@ -717,31 +717,31 @@ msgstr ""
 msgid "landmark"
 msgstr ""
 
-#: planet/sites/hub_plan.gd:310
+#: planet/sites/hub_plan.gd:313
 msgid "Everything sells for x%s now."
 msgstr ""
 
-#: planet/sites/hub_plan.gd:342
+#: planet/sites/hub_plan.gd:345
 msgid "Signal: %d of %d bases"
 msgstr ""
 
-#: planet/sites/hub_plan.gd:364
+#: planet/sites/hub_plan.gd:367
 msgid "+%s Cubes"
 msgstr ""
 
-#: planet/sites/hub_plan.gd:366
+#: planet/sites/hub_plan.gd:369
 msgid "+%d Parts"
 msgstr ""
 
-#: planet/sites/hub_plan.gd:368
+#: planet/sites/hub_plan.gd:371
 msgid "+%d Seeds"
 msgstr ""
 
-#: planet/sites/hub_plan.gd:372
+#: planet/sites/hub_plan.gd:375
 msgid "New: %s"
 msgstr ""
 
-#: planet/sites/hub_plan.gd:376
+#: planet/sites/hub_plan.gd:379
 msgid "New Lumi design: %s"
 msgstr ""
 
@@ -749,125 +749,133 @@ msgstr ""
 msgid "%s: %d%% clean, up %d%% while you were away."
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:268
+#: planet/sites/hub_purpose.gd:271
 msgid "Clean hexes here to wake the %s: %d / %d"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:270
+#: planet/sites/hub_purpose.gd:273
 msgid "Repair an outpost here: %d / %d"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:272
+#: planet/sites/hub_purpose.gd:275
 msgid "Build on the marked spot: %s (%s)"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:275
+#: planet/sites/hub_purpose.gd:278
+msgid "Build a robot at the Bot Bay"
+msgstr ""
+
+#: planet/sites/hub_purpose.gd:279
+msgid "Build robots at the Bot Bay: %d / %d"
+msgstr ""
+
+#: planet/sites/hub_purpose.gd:282
 msgid "Upgrade the rocket, then wake the %s"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:276
+#: planet/sites/hub_purpose.gd:283
 msgid "Wake the %s (%s)"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:310 tools/ui_audit_run.gd:626
+#: planet/sites/hub_purpose.gd:317 tools/ui_audit_run.gd:626
 msgid "E   Wake the %s  (%s)"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:311
+#: planet/sites/hub_purpose.gd:318
 msgid "%s: asleep. %s"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:316
+#: planet/sites/hub_purpose.gd:323
 msgid "The rocket can carry supplies to %d bases. Upgrade it at the workbench."
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:332
+#: planet/sites/hub_purpose.gd:339
 msgid "Waking the %s needs %s."
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:359
+#: planet/sites/hub_purpose.gd:366
 msgid "%s is awake. %s keeps cleaning when you fly on."
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:393
+#: planet/sites/hub_purpose.gd:400
 msgid "%s grows: level %d."
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:424
+#: planet/sites/hub_purpose.gd:431
 msgid "Cleans by itself: %d hexes a minute"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:428
+#: planet/sites/hub_purpose.gd:435
 msgid "%d robot working"
 msgid_plural "%d robots working"
 msgstr[0] ""
 msgstr[1] ""
 
-#: planet/sites/hub_purpose.gd:450
+#: planet/sites/hub_purpose.gd:457
 msgid "Home: %d%% clean"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:452
+#: planet/sites/hub_purpose.gd:459
 msgid "Restored: %d%% clean"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:454
+#: planet/sites/hub_purpose.gd:461
 msgid "New"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:457
+#: planet/sites/hub_purpose.gd:464
 msgid "Ready to wake"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:458
+#: planet/sites/hub_purpose.gd:465
 msgid "Asleep: %d / %d"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:469 ui/globe_view.gd:668
+#: planet/sites/hub_purpose.gd:476 ui/globe_view.gd:668
 msgid "%s   %d%% CLEAN"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:471
+#: planet/sites/hub_purpose.gd:478
 msgid "%s   BASES %d/%d"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:554
+#: planet/sites/hub_purpose.gd:565
 msgid "Restored. Next: take the rocket to %s."
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:558
+#: planet/sites/hub_purpose.gd:569
 msgid "All %d bases stand. Build the drive at the rocket."
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:814
+#: planet/sites/hub_purpose.gd:825
 msgid "%s  ·  the %s"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:148
+#: planet/sites/orbit_sites.gd:150
 msgid "The rocket is in flight."
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:173
+#: planet/sites/orbit_sites.gd:175
 msgid "Bases restored: %d of %d"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:211
+#: planet/sites/orbit_sites.gd:213
 msgid "E   Rocket: choose a destination"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:251
+#: planet/sites/orbit_sites.gd:253
 msgid "HOME"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:251
+#: planet/sites/orbit_sites.gd:253
 msgid "NEXT STOP"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:253
+#: planet/sites/orbit_sites.gd:255
 msgid "Upgrade the rocket first"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:271
+#: planet/sites/orbit_sites.gd:273
 msgid "%s site"
 msgstr ""
 
@@ -1576,7 +1584,7 @@ msgid_plural "While you were away, your robots here cleaned %d hexes and earned 
 msgstr[0] ""
 msgstr[1] ""
 
-#: robots/sphere/sphere_fleet.gd:57
+#: robots/sphere/sphere_fleet.gd:68
 msgid "%s %s assembled. It looks around, then gets to work."
 msgstr ""
 
@@ -2091,7 +2099,7 @@ msgstr ""
 msgid "Baler in! Fill your chest, then press [%s] for a bale."
 msgstr ""
 
-#: story/objectives.gd:1483 story/objectives.gd:1758 tools/walk_opening.gd:1031
+#: story/objectives.gd:1483 story/objectives.gd:1763 tools/walk_opening.gd:1031
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr ""
 
@@ -2103,63 +2111,63 @@ msgstr ""
 msgid "A part is buried nearby! Walk toward it until it beeps, then dig it up."
 msgstr ""
 
-#: story/objectives.gd:1759
+#: story/objectives.gd:1764
 msgid "Your chest is full. Bring it to the bin."
 msgstr ""
 
-#: story/objectives.gd:1777 story/objectives.gd:1809
+#: story/objectives.gd:1782 story/objectives.gd:1814
 msgid "Too heavy. Upgrade Lift at the bench."
 msgstr ""
 
-#: story/objectives.gd:1788
+#: story/objectives.gd:1793
 msgid "Your chest is full. %s has a bin too."
 msgstr ""
 
-#: story/objectives.gd:1792
+#: story/objectives.gd:1797
 msgid "Carry your bale on to %s. It has a scale."
 msgstr ""
 
-#: story/objectives.gd:1796
+#: story/objectives.gd:1801
 msgid "Your chest is full. Follow the beam to this base's bin."
 msgstr ""
 
-#: story/objectives.gd:1796
+#: story/objectives.gd:1801
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr ""
 
-#: story/objectives.gd:1802 tools/walk_travel.gd:384
+#: story/objectives.gd:1807 tools/walk_travel.gd:390
 msgid "Carry your bale to this base's scale by its bin."
 msgstr ""
 
-#: story/objectives.gd:1803
+#: story/objectives.gd:1808
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr ""
 
-#: story/objectives.gd:1803
+#: story/objectives.gd:1808
 msgid "Carry your bale to the scale by the bin."
 msgstr ""
 
-#: story/objectives.gd:1815 ui/list_detail.gd:789
+#: story/objectives.gd:1820 ui/list_detail.gd:789
 msgid "Dig up parts and salvage junk to get them."
 msgstr ""
 
-#: story/objectives.gd:1824
+#: story/objectives.gd:1829
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr ""
 
-#: story/objectives.gd:1825
+#: story/objectives.gd:1830
 msgid "Head home: follow the beam to the tall smoke."
 msgstr ""
 
-#: story/objectives.gd:1836
+#: story/objectives.gd:1841
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr ""
 
-#: story/objectives.gd:1923 ui/rocket_picker.gd:153
+#: story/objectives.gd:1928 ui/rocket_picker.gd:153
 msgid "%.1f km"
 msgstr ""
 
-#: story/objectives.gd:1924
+#: story/objectives.gd:1929
 msgid "%d m"
 msgstr ""
 
@@ -3271,7 +3279,7 @@ msgstr ""
 msgid "mood music"
 msgstr ""
 
-#: systems/extras/radio.gd:236
+#: systems/extras/radio.gd:239
 msgid "New song on the radio: %s"
 msgstr ""
 

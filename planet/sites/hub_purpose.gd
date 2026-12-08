@@ -239,6 +239,9 @@ func steps(i: int) -> Array:
 			"build":  # [v10base] this base's own machine on its marked spot (FarYard)
 				d["id"] = str(s.get("id", "bench"))
 				d["have"] = 1 if FarYard.is_built(i, str(d["id"])) else 0
+			"robot":  # this base's own robots, built at its Bot Bay
+				d["need"] = int(s.get("count", 1))
+				d["have"] = mini(int(crew_summary(i).get("robots", 0)), int(d["need"]))
 			"wake":
 				d["have"] = 1 if HubPlan.woken(i) else 0
 		d["done"] = HubPlan.woken(i) or int(d["have"]) >= int(d["need"])
@@ -270,6 +273,10 @@ func step_text(i: int, d: Dictionary) -> String:
 			return tr("Repair an outpost here: %d / %d") % [int(d["have"]), int(d["need"])]
 		"build":
 			return tr("Build on the marked spot: %s (%s)") % [FarYard.title(str(d.get("id", "bench"))), Currencies.cost_text(FarYard.cost(planet, str(d.get("id", "bench"))))]
+		"robot":
+			if int(d.get("need", 1)) <= 1:
+				return tr("Build a robot at the Bot Bay")
+			return tr("Build robots at the Bot Bay: %d / %d") % [int(d["have"]), int(d["need"])]
 		"wake":
 			if HubPlan.at_limit(planet):
 				return tr("Upgrade the rocket, then wake the %s") % HubPlan.landmark_name(planet, i)
@@ -494,9 +501,13 @@ func outpost_target() -> Variant:
 	return best
 
 
-## [v10base] Where to stand for the base's "build" step (in front of its marked spot), or null.
+## [v10base] Where to stand for the base's "build" step (in front of its marked spot) or its
+## "robot" step (in front of its Bot Bay), or null.
 func build_target() -> Variant:
 	var d: Dictionary = current_step(site) if site > 0 else {}
+	if str(d.get("do", "")) == "robot":  # in front of this base's Bot Bay
+		var bay: BotBay = BotBay.of(so.w, str(site))
+		return bay.stand_point() if bay and bay.is_visible_in_tree() else null
 	if str(d.get("do", "")) != "build":
 		return null
 	var fy: FarYard = sites.get_node_or_null("FarYard") as FarYard
@@ -947,6 +958,11 @@ func _dev_chain(i: int) -> void:
 			HubPlan.state(i)["outposts"] = int(s.get("count", 1))
 		elif str(s["do"]) == "build":
 			FarYard.mark_built(i, str(s.get("id", "bench")))
+		elif str(s["do"]) == "robot":
+			var cr: SphereCrew = so.crews.crew if so.crews else null
+			var hc: int = int(sm.sites[i]["cell"])
+			while cr != null and cr.hub_robots(hc).size() < int(s.get("count", 1)):
+				cr.spawn("scoopie", 0, cr.depot_of(hc), hc)
 	GameState.add_all(HubPlan.wake_cost(planet))
 	_refresh()
 	var lmd: Dictionary = landmark(i)
