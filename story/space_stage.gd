@@ -171,6 +171,16 @@ func set_sun(dir: Vector3) -> void:
 		_atmo_mat.set_shader_parameter("sun_dir", -d)
 
 
+## [g9film] The fill (the planet's warm bounce) travels along `dir`; Vector3.ZERO puts it back
+## under the ark, shining up.
+func set_fill(dir: Vector3) -> void:
+	if dir.length() < 0.01:
+		fill.rotation_degrees = Vector3(62, -150, 0)
+		return
+	var d: Vector3 = dir.normalized()
+	fill.global_basis = Basis.looking_at(d, Vector3.UP if absf(d.y) < 0.95 else Vector3.RIGHT)
+
+
 func _build_space() -> void:
 	var root := Node3D.new()
 	vp.add_child(root)

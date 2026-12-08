@@ -1129,13 +1129,14 @@ func _space_base() -> void:
 	var far: Node3D = st.pod.get_node_or_null("FarGlow") as Node3D
 	if far:
 		far.visible = false
-	# [g9film] Drifting specks only where speed matters (the storm): elsewhere they read as dust
-	# on the lens. Each shot can cheat the sun's direction ("sun" in its p).
-	st.motes_on = _p("motes", 0.0) > 0.5
+	# [g9film] Drifting specks only where speed matters (the calm shots set "motes": 0: there they
+	# read as dust on the lens). Each shot can cheat the sun's direction ("sun" in its p).
+	st.motes_on = _p("motes", 1.0) > 0.5
 	st.motes_vel = Vector3.ZERO
 	st.env.ambient_light_color = Color(0.32, 0.36, 0.45)
 	st.fill.light_energy = 0.3 * _p("fill", 1.0)  # the planet's warm bounce from below
 	st.set_sun(_pv("sun", SpaceStage.SUN_DIR))
+	st.set_fill(_pv("fill_dir", Vector3.ZERO))
 	set_fire(_stage_fire(), 0.0, 0.0)
 	_planet(_p("planet_scale", 1.0), _pv("planet_top", Vector3(0, -60, -120)))
 
