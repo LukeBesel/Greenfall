@@ -461,7 +461,7 @@ func _build_orrery() -> void:
 func _globe_restoration(en: Dictionary) -> float:
 	var hk: int = Homeward.planet_index(str(en.get("id", "")))
 	if hk >= 0 and (bool(en.get("here", false)) or Homeward.world_of(hk) >= 0):  # [away] a system planet: the HUD's planet %, with the crews' away work
-		return Homeward.planet_clean(hk)
+		return Homeward.clean_share(hk)
 	if bool(en.get("here", false)) and world and world.get("planet") != null and world.planet.has_method("restored_fraction"):
 		return clampf(float(world.planet.restored_fraction()), 0.0, 1.0)
 	if bool(en.get("visited", false)):
