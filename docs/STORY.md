@@ -161,17 +161,20 @@ Leaving opens (homeward `planets[k].leave.toast`, said once at about a quarter c
 - Ochre: "Ochre will keep going without us. Tidewell is open."
 - Tidewell: "The harbour can manage now. Rime is open."
 - Rime: "Rime is warming, slowly. Anvil is open."
-- Anvil: "Every world is awake. Time to go home, Lumi."
+- Anvil: none. Anvil is the last world, so a quarter clean opens nothing new (the planets thread).
 
 WREN on first landing (story_arc `arrive`) and at leaving (story_arc `leave`):
 
 | World | Arrive | Leave |
 |---|---|---|
-| Verdance (first return) | "Home again. Your robots kept cleaning while we were away." | "The star chart shows four more worlds. Every one is buried in trash. Why?" |
+| Verdance (first return) | "Home. The air down there smells of rain now. I checked twice." (the line before it already gives the numbers the robots cleaned) | "The star chart shows four more worlds. Every one is buried in trash. Why?" |
 | Ochre | "Ochre. Two suns and no shade. The miners dug their first pit here." | "Hear that? A radio on Tidewell. It is still calling." |
 | Tidewell | "Tidewell. Rain, islands, and the harbour radio is still on." | "The dredger logs say the miners sold Rime's heat. I would like to know how." |
 | Rime | "Rime. Ice to the horizon. The lakes were warm once." | "Every memo here is signed by one office. It is on Anvil." |
-| Anvil | "Anvil. Rust from top to bottom, and the office lights are still on." | "There is nothing left to find here. Let us go home." |
+| Anvil | "Anvil. Rust from top to bottom, and the office lights are still on." | "Every world is awake now. None of them is finished. The Cradle will come when they are green." |
+
+All five worlds fully clean (story_arc `home.full`, the Homeward rocket's moment):
+"Five worlds, and every one of them green. Build the Homeward rocket, Lumi. I will open the doors."
 
 Money (homeward `planets[k].money.desc`):
 

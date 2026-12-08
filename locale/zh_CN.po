@@ -14469,16 +14469,16 @@ msgid "Gave fuel {fuel} and power {power}"
 msgstr "已提供燃料 {fuel}、能量 {power}"
 
 #: data/story_arc.json:home.full
-msgid "Fuel and power are full. Build the Homeward rocket on Verdance and fly home."
-msgstr "燃料和能量都满了。在 Verdance 上建造归乡火箭，飞回家吧。"
+msgid "Five worlds, and every one of them green. Build the Homeward rocket, Lumi. I will open the doors."
+msgstr "五个世界，每一个都绿了。造归乡火箭吧，Lumi。我来开门。"
 
 #: data/story_arc.json:planets.verdance.reason
 msgid "The Settlers' home, where Lumi's pod fell."
 msgstr "定居者的家园，Lumi的舱就落在这里。"
 
 #: data/story_arc.json:planets.verdance.arrive
-msgid "Home again. Look, Lumi: your robots kept cleaning while we were away."
-msgstr "又回家了。看，Lumi：我们不在的时候，你的机器人一直在清理。"
+msgid "Home. The air down there smells of rain now. I checked twice."
+msgstr "到家了。下面的空气现在有雨的味道。我查了两遍。"
 
 #: data/story_arc.json:planets.verdance.leave
 msgid "The star map shows four more worlds. Every one is buried in trash. Why?"
@@ -14489,36 +14489,36 @@ msgid "Two suns and steady wind. It has the power we need."
 msgstr "两颗太阳，加上稳定的风。那里有我们需要的能量。"
 
 #: data/story_arc.json:planets.ochre.arrive
-msgid "Ochre. Hot sand and two big suns. The miners dug their very first pit here."
-msgstr "Ochre。滚烫的沙子和两颗大太阳。矿工们的第一个矿坑就挖在这里。"
+msgid "Ochre. Two suns and no shade. The miners dug their first pit here."
+msgstr "Ochre。两个太阳，没有一处阴凉。矿工们的第一个矿坑就挖在这里。"
 
 #: data/story_arc.json:planets.ochre.leave
-msgid "Hear that? A radio on Tidewell, still calling for help after all this time."
-msgstr "听到了吗？Tidewell 上有台无线电，过了这么久还在呼救。"
+msgid "Hear that? A radio on Tidewell. It is still calling."
+msgstr "听见了吗？Tidewell 上有一台无线电。它还在呼叫。"
 
 #: data/story_arc.json:planets.tidewell.reason
 msgid "Its sea water can be made into fuel. And someone is calling."
 msgstr "那里的海水可以变成燃料。而且有人在呼叫。"
 
 #: data/story_arc.json:planets.tidewell.arrive
-msgid "Tidewell. Islands and rain, and the harbour radio is still on."
-msgstr "Tidewell。岛屿和雨水，港口的无线电还开着。"
+msgid "Tidewell. Rain, islands, and the harbour radio is still on."
+msgstr "Tidewell。雨，岛屿，港口的无线电还开着。"
 
 #: data/story_arc.json:planets.tidewell.leave
-msgid "The dredger logs say the miners sold Rime's heat. How do you sell heat?"
-msgstr "挖泥船的日志说，矿工们把 Rime 的热量卖掉了。热量怎么卖？"
+msgid "The dredger logs say the miners sold Rime's heat. I would like to know how."
+msgstr "挖泥船的日志说，矿工们把 Rime 的热量卖掉了。我想知道是怎么卖的。"
 
 #: data/story_arc.json:planets.rime.reason
 msgid "Its ice is frozen fuel, and there is lots of it."
 msgstr "那里的冰是冻住的燃料，而且多得很。"
 
 #: data/story_arc.json:planets.rime.arrive
-msgid "Rime. Ice to the horizon. The miners drilled out this moon's warm heart."
-msgstr "Rime。冰一直延伸到地平线。矿工们钻走了这颗卫星温暖的心。"
+msgid "Rime. Ice to the horizon. The lakes were warm once."
+msgstr "Rime。冰一直延伸到地平线。这些湖曾经是温暖的。"
 
 #: data/story_arc.json:planets.rime.leave
-msgid "Every mine memo comes from one head office. It is on Anvil."
-msgstr "矿上的每份备忘录都来自同一个总部。它在 Anvil。"
+msgid "Every memo here is signed by one office. It is on Anvil."
+msgstr "这里的每份备忘录都由同一个办公室签发。它在 Anvil。"
 
 #: data/story_arc.json:planets.anvil.reason
 msgid "The miners' head office. Its big reactor has the last power we need."
@@ -14529,8 +14529,8 @@ msgid "Anvil. Rust from top to bottom, and the office lights are still on."
 msgstr "Anvil。从上到下全是锈，办公室的灯还亮着。"
 
 #: data/story_arc.json:planets.anvil.leave
-msgid "The old reactor is running again. It dug these worlds out. Now it takes us home."
-msgstr "旧反应堆又转起来了。它曾把这些世界挖空。现在它送我们回家。"
+msgid "Every world is awake now. None of them is finished. The Cradle will come when they are green."
+msgstr "每个世界都醒了。没有一个已经完成。等它们都绿了，Cradle号就会来。"
 
 #: data/story_arc.json:cradle.reason
 msgid "Fuel and power are full. Back to Verdance: build the Homeward rocket and fly home."
@@ -16428,6 +16428,33 @@ msgstr "资金耗尽时，那座龙门吊把采矿船队拆成了废铁。方舟
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了，{name}。我们把它平了。"
+
+#~ msgid "Fuel and power are full. Build the Homeward rocket on Verdance and fly home."
+#~ msgstr "燃料和能量都满了。在 Verdance 上建造归乡火箭，飞回家吧。"
+
+#~ msgid "Home again. Look, Lumi: your robots kept cleaning while we were away."
+#~ msgstr "又回家了。看，Lumi：我们不在的时候，你的机器人一直在清理。"
+
+#~ msgid "Ochre. Hot sand and two big suns. The miners dug their very first pit here."
+#~ msgstr "Ochre。滚烫的沙子和两颗大太阳。矿工们的第一个矿坑就挖在这里。"
+
+#~ msgid "Hear that? A radio on Tidewell, still calling for help after all this time."
+#~ msgstr "听到了吗？Tidewell 上有台无线电，过了这么久还在呼救。"
+
+#~ msgid "Tidewell. Islands and rain, and the harbour radio is still on."
+#~ msgstr "Tidewell。岛屿和雨水，港口的无线电还开着。"
+
+#~ msgid "The dredger logs say the miners sold Rime's heat. How do you sell heat?"
+#~ msgstr "挖泥船的日志说，矿工们把 Rime 的热量卖掉了。热量怎么卖？"
+
+#~ msgid "Rime. Ice to the horizon. The miners drilled out this moon's warm heart."
+#~ msgstr "Rime。冰一直延伸到地平线。矿工们钻走了这颗卫星温暖的心。"
+
+#~ msgid "Every mine memo comes from one head office. It is on Anvil."
+#~ msgstr "矿上的每份备忘录都来自同一个总部。它在 Anvil。"
+
+#~ msgid "The old reactor is running again. It dug these worlds out. Now it takes us home."
+#~ msgstr "旧反应堆又转起来了。它曾把这些世界挖空。现在它送我们回家。"
 
 #~ msgid "Buy an upgrade at the workbench"
 #~ msgstr "在工作台购买一项升级"

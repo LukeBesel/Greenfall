@@ -14483,16 +14483,16 @@ msgid "Gave fuel {fuel} and power {power}"
 msgstr "[Ĝàvé ƒûéļ {fuel} àñð þôŵéŕ {power} ~~~~~~~~~]"
 
 #: data/story_arc.json:home.full
-msgid "Fuel and power are full. Build the Homeward rocket on Verdance and fly home."
-msgstr "[Fûéļ àñð þôŵéŕ àŕé ƒûļļ. Bûîļð ţĥé Ĥôméŵàŕð ŕôçķéţ ôñ Véŕðàñçé àñð ƒļý ĥômé. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Five worlds, and every one of them green. Build the Homeward rocket, Lumi. I will open the doors."
+msgstr "[Fîvé ŵôŕļðš, àñð évéŕý ôñé ôƒ ţĥém ĝŕééñ. Bûîļð ţĥé Ĥôméŵàŕð ŕôçķéţ, Ļûmî. Î ŵîļļ ôþéñ ţĥé ðôôŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.verdance.reason
 msgid "The Settlers' home, where Lumi's pod fell."
 msgstr "[Ţĥé Šéţţļéŕš' ĥômé, ŵĥéŕé Ļûmî'š þôð ƒéļļ. ~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.verdance.arrive
-msgid "Home again. Look, Lumi: your robots kept cleaning while we were away."
-msgstr "[Ĥômé àĝàîñ. Ļôôķ, Ļûmî: ýôûŕ ŕôbôţš ķéþţ çļéàñîñĝ ŵĥîļé ŵé ŵéŕé àŵàý. ~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Home. The air down there smells of rain now. I checked twice."
+msgstr "[Ĥômé. Ţĥé àîŕ ðôŵñ ţĥéŕé šméļļš ôƒ ŕàîñ ñôŵ. Î çĥéçķéð ţŵîçé. ~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.verdance.leave
 msgid "The star map shows four more worlds. Every one is buried in trash. Why?"
@@ -14503,36 +14503,36 @@ msgid "Two suns and steady wind. It has the power we need."
 msgstr "[Ţŵô šûñš àñð šţéàðý ŵîñð. Îţ ĥàš ţĥé þôŵéŕ ŵé ñééð. ~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.ochre.arrive
-msgid "Ochre. Hot sand and two big suns. The miners dug their very first pit here."
-msgstr "[Ôçĥŕé. Ĥôţ šàñð àñð ţŵô bîĝ šûñš. Ţĥé mîñéŕš ðûĝ ţĥéîŕ véŕý ƒîŕšţ þîţ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Ochre. Two suns and no shade. The miners dug their first pit here."
+msgstr "[Ôçĥŕé. Ţŵô šûñš àñð ñô šĥàðé. Ţĥé mîñéŕš ðûĝ ţĥéîŕ ƒîŕšţ þîţ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.ochre.leave
-msgid "Hear that? A radio on Tidewell, still calling for help after all this time."
-msgstr "[Ĥéàŕ ţĥàţ? À ŕàðîô ôñ Ţîðéŵéļļ, šţîļļ çàļļîñĝ ƒôŕ ĥéļþ àƒţéŕ àļļ ţĥîš ţîmé. ~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Hear that? A radio on Tidewell. It is still calling."
+msgstr "[Ĥéàŕ ţĥàţ? À ŕàðîô ôñ Ţîðéŵéļļ. Îţ îš šţîļļ çàļļîñĝ. ~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.tidewell.reason
 msgid "Its sea water can be made into fuel. And someone is calling."
 msgstr "[Îţš šéà ŵàţéŕ çàñ bé màðé îñţô ƒûéļ. Àñð šôméôñé îš çàļļîñĝ. ~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.tidewell.arrive
-msgid "Tidewell. Islands and rain, and the harbour radio is still on."
-msgstr "[Ţîðéŵéļļ. Îšļàñðš àñð ŕàîñ, àñð ţĥé ĥàŕbôûŕ ŕàðîô îš šţîļļ ôñ. ~~~~~~~~~~~~~~~~~~~]"
+msgid "Tidewell. Rain, islands, and the harbour radio is still on."
+msgstr "[Ţîðéŵéļļ. Ŕàîñ, îšļàñðš, àñð ţĥé ĥàŕbôûŕ ŕàðîô îš šţîļļ ôñ. ~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.tidewell.leave
-msgid "The dredger logs say the miners sold Rime's heat. How do you sell heat?"
-msgstr "[Ţĥé ðŕéðĝéŕ ļôĝš šàý ţĥé mîñéŕš šôļð Ŕîmé'š ĥéàţ. Ĥôŵ ðô ýôû šéļļ ĥéàţ? ~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "The dredger logs say the miners sold Rime's heat. I would like to know how."
+msgstr "[Ţĥé ðŕéðĝéŕ ļôĝš šàý ţĥé mîñéŕš šôļð Ŕîmé'š ĥéàţ. Î ŵôûļð ļîķé ţô ķñôŵ ĥôŵ. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.rime.reason
 msgid "Its ice is frozen fuel, and there is lots of it."
 msgstr "[Îţš îçé îš ƒŕôžéñ ƒûéļ, àñð ţĥéŕé îš ļôţš ôƒ îţ. ~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.rime.arrive
-msgid "Rime. Ice to the horizon. The miners drilled out this moon's warm heart."
-msgstr "[Ŕîmé. Îçé ţô ţĥé ĥôŕîžôñ. Ţĥé mîñéŕš ðŕîļļéð ôûţ ţĥîš môôñ'š ŵàŕm ĥéàŕţ. ~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Rime. Ice to the horizon. The lakes were warm once."
+msgstr "[Ŕîmé. Îçé ţô ţĥé ĥôŕîžôñ. Ţĥé ļàķéš ŵéŕé ŵàŕm ôñçé. ~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.rime.leave
-msgid "Every mine memo comes from one head office. It is on Anvil."
-msgstr "[Évéŕý mîñé mémô çôméš ƒŕôm ôñé ĥéàð ôƒƒîçé. Îţ îš ôñ Àñvîļ. ~~~~~~~~~~~~~~~~~~]"
+msgid "Every memo here is signed by one office. It is on Anvil."
+msgstr "[Évéŕý mémô ĥéŕé îš šîĝñéð bý ôñé ôƒƒîçé. Îţ îš ôñ Àñvîļ. ~~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.anvil.reason
 msgid "The miners' head office. Its big reactor has the last power we need."
@@ -14543,8 +14543,8 @@ msgid "Anvil. Rust from top to bottom, and the office lights are still on."
 msgstr "[Àñvîļ. Ŕûšţ ƒŕôm ţôþ ţô bôţţôm, àñð ţĥé ôƒƒîçé ļîĝĥţš àŕé šţîļļ ôñ. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.anvil.leave
-msgid "The old reactor is running again. It dug these worlds out. Now it takes us home."
-msgstr "[Ţĥé ôļð ŕéàçţôŕ îš ŕûññîñĝ àĝàîñ. Îţ ðûĝ ţĥéšé ŵôŕļðš ôûţ. Ñôŵ îţ ţàķéš ûš ĥômé. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Every world is awake now. None of them is finished. The Cradle will come when they are green."
+msgstr "[Évéŕý ŵôŕļð îš àŵàķé ñôŵ. Ñôñé ôƒ ţĥém îš ƒîñîšĥéð. Ţĥé Çŕàðļé ŵîļļ çômé ŵĥéñ ţĥéý àŕé ĝŕééñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:cradle.reason
 msgid "Fuel and power are full. Back to Verdance: build the Homeward rocket and fly home."

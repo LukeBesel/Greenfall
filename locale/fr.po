@@ -14486,16 +14486,16 @@ msgid "Gave fuel {fuel} and power {power}"
 msgstr "A donné carburant {fuel} et énergie {power}"
 
 #: data/story_arc.json:home.full
-msgid "Fuel and power are full. Build the Homeward rocket on Verdance and fly home."
-msgstr "Le carburant et l'énergie sont pleins. Construis la fusée du Retour sur Verdance et rentre à la maison."
+msgid "Five worlds, and every one of them green. Build the Homeward rocket, Lumi. I will open the doors."
+msgstr "Cinq mondes, et chacun d'eux est vert. Construis la fusée du Retour, Lumi. J'ouvrirai les portes."
 
 #: data/story_arc.json:planets.verdance.reason
 msgid "The Settlers' home, where Lumi's pod fell."
 msgstr "La maison des Colons, là où la capsule de Lumi est tombée."
 
 #: data/story_arc.json:planets.verdance.arrive
-msgid "Home again. Look, Lumi: your robots kept cleaning while we were away."
-msgstr "De retour à la maison. Regarde, Lumi : tes robots ont continué à nettoyer pendant notre absence."
+msgid "Home. The air down there smells of rain now. I checked twice."
+msgstr "La maison. L'air, en bas, sent la pluie maintenant. J'ai vérifié deux fois."
 
 #: data/story_arc.json:planets.verdance.leave
 msgid "The star map shows four more worlds. Every one is buried in trash. Why?"
@@ -14506,36 +14506,36 @@ msgid "Two suns and steady wind. It has the power we need."
 msgstr "Deux soleils et un vent régulier. Elle a l'énergie qu'il nous faut."
 
 #: data/story_arc.json:planets.ochre.arrive
-msgid "Ochre. Hot sand and two big suns. The miners dug their very first pit here."
-msgstr "Ochre. Du sable chaud et deux grands soleils. C'est ici que les mineurs ont creusé leur toute première fosse."
+msgid "Ochre. Two suns and no shade. The miners dug their first pit here."
+msgstr "Ochre. Deux soleils et pas d'ombre. Les mineurs ont creusé leur première fosse ici."
 
 #: data/story_arc.json:planets.ochre.leave
-msgid "Hear that? A radio on Tidewell, still calling for help after all this time."
-msgstr "Tu entends ? Une radio sur Tidewell appelle encore à l'aide, après tout ce temps."
+msgid "Hear that? A radio on Tidewell. It is still calling."
+msgstr "Tu entends ? Une radio sur Tidewell. Elle appelle encore."
 
 #: data/story_arc.json:planets.tidewell.reason
 msgid "Its sea water can be made into fuel. And someone is calling."
 msgstr "Son eau de mer peut devenir du carburant. Et quelqu'un appelle."
 
 #: data/story_arc.json:planets.tidewell.arrive
-msgid "Tidewell. Islands and rain, and the harbour radio is still on."
-msgstr "Tidewell. Des îles, de la pluie, et la radio du port est toujours allumée."
+msgid "Tidewell. Rain, islands, and the harbour radio is still on."
+msgstr "Tidewell. De la pluie, des îles, et la radio du port est toujours allumée."
 
 #: data/story_arc.json:planets.tidewell.leave
-msgid "The dredger logs say the miners sold Rime's heat. How do you sell heat?"
-msgstr "Les journaux des dragues disent que les mineurs ont vendu la chaleur de Rime. Comment vend-on de la chaleur ?"
+msgid "The dredger logs say the miners sold Rime's heat. I would like to know how."
+msgstr "Les journaux des dragues disent que les mineurs ont vendu la chaleur de Rime. J'aimerais savoir comment."
 
 #: data/story_arc.json:planets.rime.reason
 msgid "Its ice is frozen fuel, and there is lots of it."
 msgstr "Sa glace est du carburant gelé, et il y en a beaucoup."
 
 #: data/story_arc.json:planets.rime.arrive
-msgid "Rime. Ice to the horizon. The miners drilled out this moon's warm heart."
-msgstr "Rime. De la glace jusqu'à l'horizon. Les mineurs ont foré le cœur chaud de cette lune."
+msgid "Rime. Ice to the horizon. The lakes were warm once."
+msgstr "Rime. De la glace jusqu'à l'horizon. Les lacs étaient chauds, autrefois."
 
 #: data/story_arc.json:planets.rime.leave
-msgid "Every mine memo comes from one head office. It is on Anvil."
-msgstr "Chaque note de la mine vient d'un même siège. Il est sur Anvil."
+msgid "Every memo here is signed by one office. It is on Anvil."
+msgstr "Chaque note ici est signée par un seul bureau. Il est sur Anvil."
 
 #: data/story_arc.json:planets.anvil.reason
 msgid "The miners' head office. Its big reactor has the last power we need."
@@ -14546,8 +14546,8 @@ msgid "Anvil. Rust from top to bottom, and the office lights are still on."
 msgstr "Anvil. De la rouille de haut en bas, et les lumières du bureau sont encore allumées."
 
 #: data/story_arc.json:planets.anvil.leave
-msgid "The old reactor is running again. It dug these worlds out. Now it takes us home."
-msgstr "Le vieux réacteur tourne à nouveau. Il a vidé ces mondes. Maintenant, il nous ramène à la maison."
+msgid "Every world is awake now. None of them is finished. The Cradle will come when they are green."
+msgstr "Tous les mondes sont réveillés. Aucun n'est fini. Le Cradle viendra quand ils seront verts."
 
 #: data/story_arc.json:cradle.reason
 msgid "Fuel and power are full. Back to Verdance: build the Homeward rocket and fly home."
@@ -16445,6 +16445,33 @@ msgstr "Ce portique a mis à la casse la flotte minière quand l'argent a manqu�
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Un monde de rouille, vert. Les vieilles grues ont des fleurs à leurs pieds. Les comptes sont clos, {name}. Nous les avons équilibrés."
+
+#~ msgid "Fuel and power are full. Build the Homeward rocket on Verdance and fly home."
+#~ msgstr "Le carburant et l'énergie sont pleins. Construis la fusée du Retour sur Verdance et rentre à la maison."
+
+#~ msgid "Home again. Look, Lumi: your robots kept cleaning while we were away."
+#~ msgstr "De retour à la maison. Regarde, Lumi : tes robots ont continué à nettoyer pendant notre absence."
+
+#~ msgid "Ochre. Hot sand and two big suns. The miners dug their very first pit here."
+#~ msgstr "Ochre. Du sable chaud et deux grands soleils. C'est ici que les mineurs ont creusé leur toute première fosse."
+
+#~ msgid "Hear that? A radio on Tidewell, still calling for help after all this time."
+#~ msgstr "Tu entends ? Une radio sur Tidewell appelle encore à l'aide, après tout ce temps."
+
+#~ msgid "Tidewell. Islands and rain, and the harbour radio is still on."
+#~ msgstr "Tidewell. Des îles, de la pluie, et la radio du port est toujours allumée."
+
+#~ msgid "The dredger logs say the miners sold Rime's heat. How do you sell heat?"
+#~ msgstr "Les journaux des dragues disent que les mineurs ont vendu la chaleur de Rime. Comment vend-on de la chaleur ?"
+
+#~ msgid "Rime. Ice to the horizon. The miners drilled out this moon's warm heart."
+#~ msgstr "Rime. De la glace jusqu'à l'horizon. Les mineurs ont foré le cœur chaud de cette lune."
+
+#~ msgid "Every mine memo comes from one head office. It is on Anvil."
+#~ msgstr "Chaque note de la mine vient d'un même siège. Il est sur Anvil."
+
+#~ msgid "The old reactor is running again. It dug these worlds out. Now it takes us home."
+#~ msgstr "Le vieux réacteur tourne à nouveau. Il a vidé ces mondes. Maintenant, il nous ramène à la maison."
 
 #~ msgid "Buy an upgrade at the workbench"
 #~ msgstr "Achète une amélioration à l'établi"
