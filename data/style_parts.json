@@ -188,9 +188,9 @@
           "cond": {
             "type": "hub_level",
             "target": 2,
-            "unit": "hub level"
+            "unit": "base level"
           },
-          "text": "Upgrade a hub to level 2"
+          "text": "Upgrade a base to level 2"
         }
       },
       {
@@ -439,9 +439,9 @@
         "cond": {
           "type": "hub_level",
           "target": 3,
-          "unit": "hub level"
+          "unit": "base level"
         },
-        "text": "Upgrade a hub to level 3"
+        "text": "Upgrade a base to level 3"
       }
     },
     {

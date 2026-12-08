@@ -12,7 +12,7 @@ extends RefCounted
 ##                ListDetail row format with cat "fabricator". An empty result keeps it hidden.
 
 # l10n:begin
-const CATS: Array = [["build", "Build"], ["tiers", "Tiers"], ["fleet", "Fleet"], ["fabricator", "Fabricator"]]
+const CATS: Array = [["build", "Build"], ["tiers", "Models"], ["fleet", "Robots"], ["fabricator", "Fabricator"]]
 # l10n:end
 const ROLE_ICON: Dictionary = {"clean": "scoop", "haul": "cube", "plant": "plant", "water": "water", "skim": "water", "any": "star"}
 
@@ -51,8 +51,8 @@ static func rows(fleet: Fleet, build_at: Callable) -> Array:
 			var cost: Dictionary = {"cubes": fleet.build_cost(rid).to_float(), "parts": fleet.build_parts(rid).to_float()}
 			var why: String = fleet.build_block_reason(rid)
 			var short: bool = why == _tr("Not enough parts") or why == _tr("Not enough cubes")
-			var table: Array = [[_tr("Built"), str(n)], [_tr("Crew"), "%d / %d" % [mini(in_crew, cap), cap]],
-				[_tr("Tier"), Economy.tier_name(t)], [_tr("Cost"), Currencies.cost_text(cost)]]
+			var table: Array = [[_tr("You have"), str(n)], [_tr("Working here"), "%d / %d" % [mini(in_crew, cap), cap]],
+				[_tr("Model"), Economy.tier_name(t)], [_tr("Cost"), Currencies.cost_text(cost)]]
 			if str(def.get("role", "")) == "water" and fleet.water_net:
 				table.insert(2, [_tr("Tanks"), "%d / %d" % [fleet.water_net.tanks.size(), int(WaterNet.cfg().get("max", 6))]])
 			out.append({"id": "build_" + rid, "cat": "build", "icon": icon, "name": name_, "desc": _tr(str(def.get("desc", ""))),
@@ -70,7 +70,7 @@ static func rows(fleet: Fleet, build_at: Callable) -> Array:
 				out.append({"id": "tier_" + rid, "cat": "tiers", "icon": icon, "name": "%s  ·  %s" % [name_, _tr(str(nt["name"]))],
 					"desc": _tr("Every %s gets the new look and works faster.") % name_, "lv": t + 1, "max": tiers_n, "price": tc,
 					"state": "ready" if bool(req["ok"]) else "short",
-					"table": [[_tr("Tier"), "%s → %s" % [Economy.tier_name(t), _tr(str(nt["name"]))]],
+					"table": [[_tr("Model"), "%s → %s" % [Economy.tier_name(t), _tr(str(nt["name"]))]],
 						[_tr("Work speed"), "x%s → x%s" % [str(snappedf(float(Economy.robot_tiers[t].get("mult", 1.0)), 0.1)), str(snappedf(float(nt["mult"]), 0.1))]],
 						[_tr("Robots"), str(n)], [_tr("Cost"), Currencies.cost_text(tc)]],
 					"requires": "", "action": _tr("Upgrade to %s") % _tr(str(nt["name"])),
@@ -115,7 +115,7 @@ static func counter(fleet: Fleet) -> String:
 	if fleet == null:
 		return ""
 	var total: int = fleet.robot_total()  # [orbC] globe crews
-	var line: String = _tr("ROBOTS  %d   ·   CREW SPOTS %d") % [total, fleet.crew_cap()]
+	var line: String = _tr("%d ROBOTS   ·   ROOM FOR %d AT THIS BASE") % [total, fleet.crew_cap()]
 	if fleet is SphereFleet and (fleet as SphereFleet).crew != null:  # [v6crew] what this hub's crew gets done
 		var cr: SphereCrew = (fleet as SphereFleet).crew
 		var hub: int = cr.nearest_hub(cr.surface.up_at(cr.focus.global_position)) if cr.focus != null and is_instance_valid(cr.focus) else cr.hub_cell

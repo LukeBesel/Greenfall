@@ -4,7 +4,7 @@ and merges new strings into every other locale/*.po. Rerunnable: existing transl
 new msgids are added empty, msgids that disappeared are kept as obsolete (#~) entries.
 
 Sources:
-  * GDScript: tr("..."), tr("...", "context"), atr("..."), _t("...") (a local tr wrapper), tr_n("one", "many", n),
+  * GDScript: tr("..."), tr("...", "context"), atr("..."), _t("...") and _tr("...") (local tr wrappers), tr_n("one", "many", n),
     TranslationServer.translate("...") / translate_plural(...). A line (or the block between
     `# l10n:begin` and `# l10n:end`) marked with a `# l10n` comment also has every prose literal
     on it extracted: use that for const tables that are translated where they are shown.
@@ -69,7 +69,7 @@ SPEAKERS = {"wren", "lumi", "patch", "narrator", "sys"}
 STR = r'"((?:[^"\\\n]|\\.)*)"'
 SSTR = r"'((?:[^'\\\n]|\\.)*)'"
 ANY = r'(?:%s|%s)' % (STR, SSTR)
-RE_TR = re.compile(r'(?<![\w.])(?:tr|atr|_t|TranslationServer\.translate)\(\s*' + ANY + r'(?:\s*,\s*' + ANY + r')?\s*\)')
+RE_TR = re.compile(r'(?<![\w.])(?:tr|atr|_t|_tr|TranslationServer\.translate)\(\s*' + ANY + r'(?:\s*,\s*' + ANY + r')?\s*\)')
 RE_TRN = re.compile(r'(?<![\w.])(?:tr_n|atr_n|TranslationServer\.translate_plural)\(\s*' + ANY + r'\s*,\s*' + ANY
                     + r'\s*,[^,()]*(?:\([^()]*\))?[^,()]*(?:,\s*' + ANY + r')?\s*\)')
 RE_LIT = re.compile(r'(?<![&^\w])' + STR)

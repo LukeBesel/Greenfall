@@ -6,7 +6,7 @@
   "builds": {
     "shack": {
       "name": "Lean-to",
-      "desc": "Salvaged pipe and corrugated iron over the workbench, with a work lamp. Shelter for the crew.",
+      "desc": "Pipe and sheet iron over the workbench, with a work lamp.",
       "cost": {
         "cubes": 120
       },
@@ -15,7 +15,7 @@
     },
     "generator": {
       "name": "Generator",
-      "desc": "A patched portable generator by the lean-to. It hums; the yard feels lived in.",
+      "desc": "A patched generator by the lean-to. Power for the yard.",
       "cost": {
         "cubes": 300,
         "parts": 15
@@ -45,7 +45,7 @@
     },
     "radio": {
       "name": "CD Player",
-      "desc": "A chunky old CD player on a crate by the fence. Plays the discs you find.",
+      "desc": "An old CD player on a crate by the fence. It plays the discs you find.",
       "cost": {
         "cubes": 1200
       },
@@ -58,7 +58,7 @@
     },
     "locker": {
       "name": "Locker",
-      "desc": "A tall steel locker by the bench. Open it to change Lumi's look, Glim's and your robots'.",
+      "desc": "A tall steel locker by the workbench. Open it to change Lumi's look, Glim's and your robots'.",
       "cost": {"cubes": 600, "parts": 120},
       "requires_level": 2,
       "pos": [-6.4, 4.6],
@@ -76,7 +76,7 @@
     "bot_bay": {
       "_doc": "[v10pace] The Bot Bay machine (systems/camp/bot_bay.gd). Its name, text, price and conditions are the workbench tier that used to hold it: data/workbench.json tiers[1].",
       "name": "Bot Bay",
-      "desc": "A robot workshop of its own in the yard. Walk up to it to build robots.",
+      "desc": "A robot workshop in the yard. Walk up to it to build robots.",
       "requires_level": 1,
       "requires_bench": true,
       "pos": [8.0, 7.0],
@@ -84,8 +84,8 @@
     },
     "shuttle": {
       "_doc": "[v10pace] The shuttle (the Mk I rocket) is built by the player on the launch pad: no rocket stands before (data/hub.json rocket.build). Listed once WREN has said why to fly on (flags.shuttle_plans, set when the story step 'shuttle' starts). The price is the first big save of the game.",
-      "name": "Shuttle",
-      "desc": "A small one-seat shuttle, built on the pad. It flies Lumi to the other old bases.",
+      "name": "Rocket",
+      "desc": "A small one-seat rocket, built on the pad. It flies Lumi to the other old bases.",
       "cost": {"cubes": 2000, "parts": 100},
       "requires_level": 1,
       "requires_bench": true,
@@ -95,7 +95,7 @@
     },
     "glim": {
       "name": "Repair Glim",
-      "desc": "The little lantern bot who held on to your pod all the way down. Patch him up and he'll follow you and light the way.",
+      "desc": "The small lantern robot that held on to your pod. Repaired, he follows you and lights the way.",
       "cost": {"cubes": 80, "parts": 25},
       "requires_level": 1,
       "requires_bench": true,
@@ -105,7 +105,7 @@
     },
     "camera_bot": {
       "name": "Blink",
-      "desc": "A little floating camera bot with a big lens for a face. Builds once; then he follows Lumi from base to base and photo mode opens.",
+      "desc": "A small floating camera robot. Once built, he follows Lumi and opens photo mode.",
       "cost": {
         "cubes": 400,
         "parts": 80

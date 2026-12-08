@@ -407,7 +407,7 @@ func _tick_line(delta: float) -> void:
 func status_line() -> String:
 	var st: Dictionary = state(planet_id)
 	var cur: String = str(st.get("cur", ""))
-	var head: String = TranslationServer.translate("Fleet %d / %d") % [fleet_size(), cap]
+	var head: String = TranslationServer.translate("Robots %d / %d") % [fleet_size(), cap]
 	if cur != "" and not paused():
 		return head + "  ·  " + TranslationServer.translate("Building a %s, %d%%") % [TranslationServer.translate(str(Economy.robots.get(cur, {}).get("name", cur))), int(float(st["t"]) * 100.0)]
 	return head + ("  ·  " + TranslationServer.translate(status) if status != "" else "")

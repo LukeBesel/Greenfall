@@ -205,7 +205,7 @@ func _visit_biome() -> void:
 	seen.append(b)
 	GameState.flags["biomes_visited"] = seen
 	var nm: String = tr(str(Economy.biome_set(b).get("name", b.capitalize())))
-	EventBus.toast.emit(tr("Wilderness: %s. New ground, new junk, new colours under it.") % nm, "story")
+	EventBus.toast.emit(tr("Wilderness: %s.") % nm, "story")
 	if world.get("wren") != null:
 		get_tree().create_timer(4.0, false).timeout.connect(func() -> void: world.wren.say("biome_arrival", 1.0, true))
 

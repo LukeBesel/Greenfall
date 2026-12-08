@@ -133,7 +133,7 @@ func _rebuild() -> void:
 		_list.add_child(l)
 	var entries: Array = entries_fn.call()
 	if entries.is_empty():
-		_list.add_child(UITheme.label(tr("No other hubs found yet."), 13, UITheme.MUTED))
+		_list.add_child(UITheme.label(tr("No other bases found yet."), 13, UITheme.MUTED))
 	for e: Dictionary in entries:
 		var row := PanelContainer.new()
 		row.add_theme_stylebox_override("panel", UITheme.box(Color(INK, 0.07), Color(INK, 0.22), 1, 8, 8))
