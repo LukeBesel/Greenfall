@@ -464,8 +464,8 @@ msgid "Requires hub level %d or research: %s."
 msgstr "Erfordert Basisstufe %d oder Forschung: %s."
 
 #: automation/telescope.gd:112 automation/trash_bin.gd:87 robots/fabricator/bot_fabricator.gd:96
-#: systems/camp/camp.gd:443 systems/camp/hub_builds.gd:73 systems/camp/hub_builds.gd:150
-#: systems/camp/hub_builds.gd:160 systems/camp/hub_builds.gd:188 systems/camp/yard_builds.gd:98
+#: systems/camp/camp.gd:443 systems/camp/hub_builds.gd:73 systems/camp/hub_builds.gd:152
+#: systems/camp/hub_builds.gd:162 systems/camp/hub_builds.gd:190 systems/camp/yard_builds.gd:98
 #: ui/telescope_panel.gd:41
 msgid "Not enough materials."
 msgstr "Nicht genug Material."
@@ -642,7 +642,7 @@ msgstr "GEMEINSAM ERBLÜHEN"
 msgid "LIGHT  WATER  LIFE"
 msgstr "LICHT  WASSER  LEBEN"
 
-#: planet/orbit_layers.gd:183 planet/sites/orbit_sites.gd:270 robots/sphere/command_overlay.gd:195
+#: planet/orbit_layers.gd:183 planet/sites/orbit_sites.gd:272 robots/sphere/command_overlay.gd:195
 msgid "Base %d"
 msgstr "Basis %d"
 
@@ -654,31 +654,39 @@ msgstr "Drück  {open_globe}  und sieh, wie viel vom Planeten sauber ist"
 msgid "Your robot cleaned a hex! It counts: %d / %d"
 msgstr "Dein Roboter hat ein Hex gereinigt! Es zählt: %d / %d"
 
-#: planet/sites/far_yard.gd:93 data/workbench.json:tiers[0].name
+#: planet/sites/far_yard.gd:100 data/workbench.json:tiers[0].name
 msgid "Workbench"
 msgstr "Werkbank"
 
-#: planet/sites/far_yard.gd:95 data/camp.json:builds.locker.name
+#: planet/sites/far_yard.gd:102 data/camp.json:builds.locker.name
 msgid "Locker"
 msgstr "Spind"
 
-#: planet/sites/far_yard.gd:97 data/camp.json:builds.bot_bay.name data/workbench.json:tiers[1].name
+#: planet/sites/far_yard.gd:104 data/camp.json:builds.bot_bay.name data/workbench.json:tiers[1].name
 msgid "Bot Bay"
 msgstr "Bot-Bucht"
 
-#: planet/sites/far_yard.gd:279 systems/camp/locker_cabinet.gd:45 tools/ui_audit_run.gd:223
+#: planet/sites/far_yard.gd:276
+msgid "E   Build the rocket here  (%s)"
+msgstr "E   Hier die Rakete bauen  (%s)"
+
+#: planet/sites/far_yard.gd:289
+msgid "The rocket needs %s."
+msgstr "Die Rakete braucht %s."
+
+#: planet/sites/far_yard.gd:340 systems/camp/locker_cabinet.gd:45 tools/ui_audit_run.gd:223
 msgid "E   open locker"
 msgstr "E   Spind öffnen"
 
-#: planet/sites/far_yard.gd:281
+#: planet/sites/far_yard.gd:342
 msgid "E   Build here: %s  (%s)"
 msgstr "E   Hier bauen: %s  (%s)"
 
-#: planet/sites/far_yard.gd:302
+#: planet/sites/far_yard.gd:363
 msgid "Building it needs %s."
 msgstr "Zum Bauen brauchst du %s."
 
-#: planet/sites/far_yard.gd:315
+#: planet/sites/far_yard.gd:376
 msgid "Built: %s. It is this base's own."
 msgstr "Gebaut: %s. Gehört zu dieser Basis."
 
@@ -836,31 +844,31 @@ msgstr "Alle %d Basen stehen. Bau den Antrieb an der Rakete."
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
-#: planet/sites/orbit_sites.gd:146
+#: planet/sites/orbit_sites.gd:148
 msgid "The rocket is in flight."
 msgstr "Die Rakete ist unterwegs."
 
-#: planet/sites/orbit_sites.gd:171
+#: planet/sites/orbit_sites.gd:173
 msgid "Bases restored: %d of %d"
 msgstr "Basen wiederhergestellt: %d von %d"
 
-#: planet/sites/orbit_sites.gd:209
+#: planet/sites/orbit_sites.gd:211
 msgid "E   Rocket: choose a destination"
 msgstr "E   Rakete: Ziel wählen"
 
-#: planet/sites/orbit_sites.gd:249
+#: planet/sites/orbit_sites.gd:251
 msgid "HOME"
 msgstr "ZUHAUSE"
 
-#: planet/sites/orbit_sites.gd:249
+#: planet/sites/orbit_sites.gd:251
 msgid "NEXT STOP"
 msgstr "NÄCHSTER HALT"
 
-#: planet/sites/orbit_sites.gd:251
+#: planet/sites/orbit_sites.gd:253
 msgid "Upgrade the rocket first"
 msgstr "Erst die Rakete aufrüsten"
 
-#: planet/sites/orbit_sites.gd:269
+#: planet/sites/orbit_sites.gd:271
 msgid "%s site"
 msgstr "Ort: %s"
 
@@ -1585,27 +1593,27 @@ msgstr "Geh zur Rakete auf der Startrampe und drück [%s], um dein Ziel zu wähl
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "Energiezellen laden: %s. Raketen-Upgrades füllen sie schneller."
 
-#: scenes/slice_orbit.gd:433
+#: scenes/slice_orbit.gd:436
 msgid "HEX CLEAN!  +%s"
 msgstr "HEXFELD SAUBER!  +%s"
 
-#: scenes/slice_orbit.gd:449
+#: scenes/slice_orbit.gd:452
 msgid "Milestone: %d hexes clean!"
 msgstr "Meilenstein: %d Hexfelder sauber!"
 
-#: scenes/slice_orbit.gd:527 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:569
+#: scenes/slice_orbit.gd:530 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:569
 msgid "E   Fix the workbench"
 msgstr "E   Werkbank reparieren"
 
-#: scenes/slice_orbit.gd:527 systems/camp/camp.gd:205
+#: scenes/slice_orbit.gd:530 systems/camp/camp.gd:205
 msgid "E   Open the workbench"
 msgstr "E   Werkbank öffnen"
 
-#: scenes/slice_orbit.gd:1085
+#: scenes/slice_orbit.gd:1088
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "Upgrades brauchen eine Werkbank. Zurück zur Basis."
 
-#: scenes/slice_orbit.gd:1185 systems/camp/camp.gd:252
+#: scenes/slice_orbit.gd:1188 systems/camp/camp.gd:252
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Werkbank repariert! Drück dort %s, um Upgrades zu kaufen."
 
@@ -2081,77 +2089,93 @@ msgstr "Meine Triebwerke sind aus. Ich kann dir nicht folgen."
 msgid "Lumi— I will find you— I will find—"
 msgstr "Lumi— ich finde dich— ich finde—"
 
-#: story/objectives.gd:338
+#: story/objectives.gd:362
 msgid "Reward: %s"
 msgstr "Belohnung: %s"
 
-#: story/objectives.gd:528
+#: story/objectives.gd:558
 msgid "Clean hexes round this base. Then wake its %s."
 msgstr "Mach Felder rund um diese Basis sauber. Dann weck ihren %s."
 
-#: story/objectives.gd:663
+#: story/objectives.gd:694
 msgid "Goal complete  ·  %s"
 msgstr "Ziel erreicht  ·  %s"
 
-#: story/objectives.gd:1412
+#: story/objectives.gd:1446
 msgid "Baler in! Fill your chest, then press [%s] for a bale."
 msgstr "Ballenpresse drin! Füll deine Truhe, dann drück [%s] für einen Ballen."
 
-#: story/objectives.gd:1449 story/objectives.gd:1722 tools/walk_opening.gd:1031
+#: story/objectives.gd:1483 story/objectives.gd:1758 tools/walk_opening.gd:1031
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "Dein Brustfach ist voll. Drück [%s] für einen Ballen."
 
-#: story/objectives.gd:1482
+#: story/objectives.gd:1516
 msgid "Your detector's found a robot part buried nearby. Follow the BURIED PART reading; it beeps once you're right on top of it."
 msgstr "Dein Detektor hat in der Nähe ein vergrabenes Roboterteil gefunden. Folge der Anzeige VERGRABENES TEIL; er piept, wenn du genau darüber stehst."
 
-#: story/objectives.gd:1484
+#: story/objectives.gd:1518
 msgid "A part is buried nearby! Walk toward it until it beeps, then dig it up."
 msgstr "Hier ist ein Teil vergraben! Geh darauf zu, bis es piept, dann grab es aus."
 
-#: story/objectives.gd:1723
+#: story/objectives.gd:1759
 msgid "Your chest is full. Bring it to the bin."
 msgstr "Dein Brustfach ist voll. Bring es zur Tonne."
 
-#: story/objectives.gd:1741 story/objectives.gd:1765
+#: story/objectives.gd:1777 story/objectives.gd:1809
 msgid "Too heavy. Upgrade Lift at the bench."
 msgstr "Zu schwer. Verbessere die Hebekraft an der Werkbank."
 
-#: story/objectives.gd:1752
+#: story/objectives.gd:1788
+msgid "Your chest is full. %s has a bin too."
+msgstr "Dein Laderaum ist voll. %s hat auch einen Müllcontainer."
+
+#: story/objectives.gd:1792
+msgid "Carry your bale on to %s. It has a scale."
+msgstr "Trag deinen Ballen weiter nach %s. Dort gibt es eine Waage."
+
+#: story/objectives.gd:1796
 msgid "Your chest is full. Follow the beam to this base's bin."
 msgstr "Dein Fach ist voll. Folge dem Strahl zur Tonne dieser Basis."
 
-#: story/objectives.gd:1752
+#: story/objectives.gd:1796
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "Dein Brustfach ist voll. Ab nach Hause: Die Tonne steht unter der hohen Rauchsäule."
 
-#: story/objectives.gd:1758 tools/walk_travel.gd:384
+#: story/objectives.gd:1802 tools/walk_travel.gd:384
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "Trag deinen Ballen zur Waage an der Tonne dieser Basis."
 
-#: story/objectives.gd:1759
+#: story/objectives.gd:1803
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "Trag deinen Ballen nach Hause: Die Waage steht unter der hohen Rauchsäule."
 
-#: story/objectives.gd:1759
+#: story/objectives.gd:1803
 msgid "Carry your bale to the scale by the bin."
 msgstr "Trag deinen Ballen zur Waage neben der Tonne."
 
-#: story/objectives.gd:1771 ui/list_detail.gd:789
+#: story/objectives.gd:1815 ui/list_detail.gd:789
 msgid "Dig up parts and salvage junk to get them."
 msgstr "Grab Teile aus und zerleg Schrott, um sie zu bekommen."
 
-#: story/objectives.gd:1780
+#: story/objectives.gd:1824
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "Die Rakete wartet auf dem Startplatz. Zuhause steht ganz oben auf ihrer Liste."
 
-#: story/objectives.gd:1781
+#: story/objectives.gd:1825
 msgid "Head home: follow the beam to the tall smoke."
 msgstr "Ab nach Hause: Folge dem Lichtstrahl zur hohen Rauchsäule."
 
-#: story/objectives.gd:1792
+#: story/objectives.gd:1836
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "Hier gibt es nichts aufzuheben. Lauf dorthin, wo mehr Müll liegt."
+
+#: story/objectives.gd:1923 ui/rocket_picker.gd:153
+msgid "%.1f km"
+msgstr "%.1f km"
+
+#: story/objectives.gd:1924
+msgid "%d m"
+msgstr "%d m"
 
 #: story/planet_steps.gd:57
 msgid "Wake base %d of %d"
@@ -3153,27 +3177,27 @@ msgstr "E   %s (Stufe %d): Ausbau zu %s für %s"
 msgid "Trash bin upgraded: %s. Bales sell for %d%% here."
 msgstr "Mülltonne verbessert: %s. Ballen bringen hier %d%%."
 
-#: systems/camp/hub_builds.gd:143
+#: systems/camp/hub_builds.gd:145
 msgid "Trash bin, level %d of %d"
 msgstr "Mülltonne, Stufe %d von %d"
 
-#: systems/camp/hub_builds.gd:148
+#: systems/camp/hub_builds.gd:150
 msgid "WREN can only reach you through the relay. Each tier makes her clearer."
 msgstr "WREN erreicht dich nur über das Relais. Jede Stufe macht sie klarer."
 
-#: systems/camp/hub_builds.gd:152
+#: systems/camp/hub_builds.gd:154
 msgid "Tier %d of %d"
 msgstr "Stufe %d von %d"
 
-#: systems/camp/hub_builds.gd:161
+#: systems/camp/hub_builds.gd:163
 msgid "%d of %d built"
 msgstr "%d von %d gebaut"
 
-#: systems/camp/hub_builds.gd:177
+#: systems/camp/hub_builds.gd:179
 msgid "Museum"
 msgstr "Museum"
 
-#: systems/camp/hub_builds.gd:178
+#: systems/camp/hub_builds.gd:180
 msgid "A hall with a plinth for everything Lumi found, for whoever comes next."
 msgstr "Eine Halle mit einem Sockel für alles, was Lumi gefunden hat, für die, die nach uns kommen."
 
@@ -5816,10 +5840,6 @@ msgstr "{ui_cancel}  schließen"
 #: ui/rocket_picker.gd:136
 msgid "No other hubs found yet."
 msgstr "Noch keine anderen Basen gefunden."
-
-#: ui/rocket_picker.gd:153
-msgid "%.1f km"
-msgstr "%.1f km"
 
 #: ui/rocket_picker.gd:170
 msgid "Fly"
@@ -10831,8 +10851,8 @@ msgstr "Verbessere die Basis auf Stufe 4"
 msgid "Base to level 4"
 msgstr "Basis auf Stufe 4"
 
-#: data/goals.json:goals[hub_fly_5].text data/goals.json:goals[hub_fly_6].text data/objectives.json:objectives[hub_fly_2].text
-#: data/objectives.json:objectives[hub_fly_3].text data/objectives.json:objectives[hub_fly_4].text
+#: data/goals.json:goals[hub_fly_5].text data/goals.json:goals[hub_fly_6].text data/objectives.json:objectives[hub_fly_3].text
+#: data/objectives.json:objectives[hub_fly_4].text
 msgid "Fly to the next base"
 msgstr "Flieg zur nächsten Basis"
 
@@ -11921,29 +11941,41 @@ msgstr "Werkbank, Tab „Upgrades“. Eine größere Basis versorgt mehr Roboter
 msgid "A bigger base makes more power, and power runs robots. Rebuild it at the workbench."
 msgstr "Eine größere Basis macht mehr Strom, und Strom treibt Roboter an. Bau sie an der Werkbank wieder auf."
 
-#: data/objectives.json:objectives[shuttle].text
-msgid "Build the shuttle"
-msgstr "Bau das Shuttle"
+#: data/objectives.json:objectives[hub_fly_2].text data/objectives.json:objectives[hub_fly_2].short
+msgid "Walk to Garden Row"
+msgstr "Geh zur Gartenzeile"
 
-#: data/objectives.json:objectives[shuttle].desc
-msgid "Workbench, Build tab. It flies you to Garden Row."
-msgstr "Werkbank, Reiter Bauen. Es fliegt dich nach Gartenzeile."
-
-#: data/objectives.json:objectives[shuttle].lines
+#: data/objectives.json:objectives[hub_fly_2].lines
 msgid "Lumi, the Cradle still can't find the way down. Our signal is too weak."
 msgstr "Lumi, die Cradle findet den Weg nach unten noch nicht. Unser Signal ist zu schwach."
 
-#: data/objectives.json:objectives[shuttle].lines
+#: data/objectives.json:objectives[hub_fly_2].lines
 msgid "Verdance has six old bases. Each one you wake makes the signal stronger."
 msgstr "Auf Verdance gibt es sechs alte Basen. Jede, die du weckst, macht das Signal stärker."
 
-#: data/objectives.json:objectives[shuttle].lines
-msgid "The next one is Garden Row. Too far to walk. Build a shuttle on the pad and fly there."
-msgstr "Die nächste ist die Gartenzeile. Zu weit zum Laufen. Bau ein Shuttle auf dem Landeplatz und flieg hin."
+#: data/objectives.json:objectives[hub_fly_2].lines
+msgid "The next one is Garden Row, on the coast. It's a long walk. Your robots will keep this base clean."
+msgstr ""
 
 #: data/objectives.json:objectives[hub_wake_2].text
 msgid "Wake base 2 of 6"
 msgstr "Weck Basis 2 von 6"
+
+#: data/objectives.json:objectives[shuttle].text
+msgid "Build the rocket"
+msgstr "Bau die Rakete"
+
+#: data/objectives.json:objectives[shuttle].desc
+msgid "On Garden Row's launch pad. Then you can fly between bases."
+msgstr "Auf der Startrampe der Gartenzeile. Dann kannst du zwischen den Basen fliegen."
+
+#: data/objectives.json:objectives[shuttle].lines
+msgid "Garden Row still has its launch pad. Build a rocket on it, Lumi."
+msgstr "Die Gartenzeile hat noch ihre Startrampe. Bau dort eine Rakete, Lumi."
+
+#: data/objectives.json:objectives[shuttle].lines
+msgid "With a rocket, every old base is a short flight away. Home too."
+msgstr "Mit einer Rakete ist jede alte Basis nur ein kurzer Flug entfernt. Auch dein Zuhause."
 
 #: data/objectives.json:objectives[hub_wake_3].text
 msgid "Wake base 3 of 6"
@@ -15693,6 +15725,30 @@ msgstr "Noch eine Welle auf dem ganzen Planeten gepflanzt. Die Cradle summt jede
 msgid "Wave after wave. We're not finishing a job any more, {name}. We're tending a garden."
 msgstr "Welle um Welle. Wir erledigen keinen Job mehr, {name}. Wir pflegen einen Garten."
 
+#: data/wren_lines.json:walk_half
+msgid "...halfway... keep going..."
+msgstr "...halb geschafft... weiter..."
+
+#: data/wren_lines.json:walk_half
+msgid "Halfway, Lumi. The base is still working behind you."
+msgstr "Halb geschafft, Lumi. Hinter dir arbeitet die Basis weiter."
+
+#: data/wren_lines.json:walk_half
+msgid "Halfway. Your robots are still working back home."
+msgstr "Halb geschafft. Deine Roboter arbeiten zu Hause weiter."
+
+#: data/wren_lines.json:walk_sea
+msgid "...water ahead... the sea..."
+msgstr "...Wasser voraus... das Meer..."
+
+#: data/wren_lines.json:walk_sea
+msgid "That's the sea. Garden Row is on the shore."
+msgstr "Das ist das Meer. Die Gartenzeile liegt am Ufer."
+
+#: data/wren_lines.json:walk_sea
+msgid "That's the sea, Lumi. Garden Row is right on the shore."
+msgstr "Das ist das Meer, Lumi. Die Gartenzeile liegt direkt am Ufer."
+
 #: data/wren_lines.json:biome_arrival
 msgid "...new ground... unfamiliar..."
 msgstr "...neuer Boden... unbekannt..."
@@ -16345,6 +16401,24 @@ msgstr "Dieser Portalkran verschrottete die Bergbauflotte, als das Geld ausging.
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Eine Rostwelt, grün. Die alten Kräne haben Blumen zu ihren Füßen. Die Bücher sind geschlossen, {name}. Wir haben sie ausgeglichen."
 
+#~ msgid "Objective complete  ·  %s"
+#~ msgstr "Ziel erreicht  ·  %s"
+
+#~ msgid "Workbench, Build tab. It flies you to Garden Row."
+#~ msgstr "Werkbank, Reiter Bauen. Es fliegt dich nach Gartenzeile."
+
+#~ msgid "The next one is Garden Row. Too far to walk. Build a shuttle on the pad and fly there."
+#~ msgstr "Die nächste ist die Gartenzeile. Zu weit zum Laufen. Bau ein Shuttle auf dem Landeplatz und flieg hin."
+
+#~ msgid "Lumi, the seed tin is almost empty. Without seeds, Verdance can't turn green."
+#~ msgstr "Lumi, die Samendose ist fast leer. Ohne Samen kann Verdance nicht grün werden."
+
+#~ msgid "There's an old base on the coast, Garden Row. It kept a big seed store."
+#~ msgstr "An der Küste liegt eine alte Basis, die Gartenzeile. Dort gibt es ein großes Samenlager."
+
+#~ msgid "It's a long walk. Your robots will keep this base clean while you're gone."
+#~ msgstr "Es ist ein langer Weg. Deine Roboter halten die Basis sauber, solange du weg bist."
+
 #~ msgid "SURGE  %s"
 #~ msgstr "SCHUB  %s"
 
@@ -16386,6 +16460,18 @@ msgstr "Eine Rostwelt, grün. Die alten Kräne haben Blumen zu ihren Füßen. Di
 
 #~ msgid "Look at that glow. Three times the value, two minutes. Go go go."
 #~ msgstr "Sieh dir das Leuchten an. Dreifacher Wert, zwei Minuten. Los, los, los."
+
+#~ msgid "Build the shuttle"
+#~ msgstr "Bau das Shuttle"
+
+#~ msgid "Workbench, Build tab. Garden Row has the seeds we need."
+#~ msgstr "Werkbank, Tab „Bauen“. Die Gartenzeile hat die Samen, die wir brauchen."
+
+#~ msgid "I found another old base, far away: Garden Row. It kept a big seed store."
+#~ msgstr "Ich habe eine andere alte Basis gefunden, weit weg: die Gartenzeile. Dort lag ein großes Samenlager."
+
+#~ msgid "Too far to walk. Your robots keep cleaning here. Build a shuttle on the pad and fly there."
+#~ msgstr "Zu Fuß ist es zu weit. Deine Roboter räumen hier weiter auf. Bau ein Shuttle auf dem Startplatz und flieg hin."
 
 #~ msgid "While you were away, your robots earned %s cubes."
 #~ msgstr "Während du weg warst, haben deine Roboter %s Würfel verdient."
@@ -16722,18 +16808,6 @@ msgstr "Eine Rostwelt, grün. Die alten Kräne haben Blumen zu ihren Füßen. Di
 
 #~ msgid "Open the map, Lumi. It shows how much of Verdance is still buried."
 #~ msgstr "Öffne die Karte, Lumi. Sie zeigt, wie viel von Verdance noch begraben ist."
-
-#~ msgid "Workbench, Build tab. Garden Row has the seeds we need."
-#~ msgstr "Werkbank, Tab „Bauen“. Die Gartenzeile hat die Samen, die wir brauchen."
-
-#~ msgid "Lumi, the seed tin is almost empty. Without seeds, Verdance can't turn green."
-#~ msgstr "Lumi, die Samendose ist fast leer. Ohne Samen kann Verdance nicht grün werden."
-
-#~ msgid "I found another old base, far away: Garden Row. It kept a big seed store."
-#~ msgstr "Ich habe eine andere alte Basis gefunden, weit weg: die Gartenzeile. Dort lag ein großes Samenlager."
-
-#~ msgid "Too far to walk. Your robots keep cleaning here. Build a shuttle on the pad and fly there."
-#~ msgstr "Zu Fuß ist es zu weit. Deine Roboter räumen hier weiter auf. Bau ein Shuttle auf dem Startplatz und flieg hin."
 
 #~ msgid "Your bench can study now. Research unlocks new machines and seeds."
 #~ msgstr "Deine Werkbank kann jetzt forschen. Forschung schaltet neue Maschinen und Samen frei."

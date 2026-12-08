@@ -104,6 +104,8 @@ static func listed(world: Node, id: String) -> bool:
 		return false
 	if id in Homeward.hidden_builds():  # [v7play] nothing to do with the next planet closed (data/homeward.json closed.hide_builds)
 		return false
+	if bool(YardBuilds.def(id).get("far_pad", false)) and FarYard.rocket_base(PlanetCfg.current_or("verdance")) > 0:
+		return false  # [journey] built on a far base's pad (FarYard ROCKET), not from this workbench
 	match id:
 		"trash_bin":
 			return true
