@@ -318,6 +318,9 @@ func play_finale(force: bool = false) -> void:
 	if BloomFinale.playing:
 		_finale_pending = false
 		return
+	if Homeward.ends_here() and not Homeward.ending_open() and not force:  # [end] here the finale IS the ending: only with
+		_finale_pending = false  # the six stations awake (an old save's Verdance Bloom plays nothing; test_bloom_closed_release)
+		return
 	if world == null or (world.has_method("any_modal_open") and world.any_modal_open()) or bool(world.get("launching")) or _busy_story():
 		_finale_pending = not Homeward.ends_here()  # [end] there the director asks again once Lumi is home and it is quiet
 		return
