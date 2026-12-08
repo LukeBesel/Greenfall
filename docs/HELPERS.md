@@ -1,0 +1,113 @@
+# Helper sessions: rules and tracks (8 Dec 2026)
+
+The owner (8 Dec): "Continue to build at full speed. Put as many agents as you can ... Go heavy." Each track below runs in
+its own cloud session on its own machine and its own branch. One integrator session (the "main session", id
+`session_01RfzdfCucsHSY2tLsWjATmX`) merges branches into the main line `claude/kind-wright-rhxixd` (PR #1) after a full test run.
+
+Greenfall: a cozy 3D Godot 4.7.2 game. A small robot, Lumi, crash-lands on the trashed round planet Verdance and cleans it;
+robots help; cleaned land turns green. The round planet is the only game. Kid-simple, satisfying, a real story.
+Read first: `CLAUDE.md` (commands and every check), the top of `docs/ROADMAP.md` (hand-off of 26 Nov), `docs/OWNER_FEEDBACK.md`
+(the owner's words; items 89-116 are the current spec), `docs/QA_VERDANCE.md`.
+
+## Rules for every track
+- Work only on your own branch (named in your prompt). Push only to it. Never push to `claude/kind-wright-rhxixd`, never force-push,
+  never touch another track's branch. Open no pull request unless your prompt says so (if your session's own rules make you open a
+  draft PR for your branch, that is fine; do not merge it).
+- Stay inside the files your track owns (listed below). A needed change in another track's file: make it as small as possible, name
+  it in your hand-off, or send the main session one line asking for it.
+- Never skip, disable, delete or loosen a test or a check to get green. "Flaky" is not a cause: find the cause. A fault where a child
+  player could get stuck, lose progress or be misled is a blocker: fix the game, and add a check that fails before the fix.
+- Nothing is done until it is played with real input (the walks in tools/) and, for anything on screen, rendered from the play camera
+  and LOOKED at (read the image). Renders here are software GL: `--rendering-driver opengl3`, 960x540, Low, one at a time. Nothing
+  here is evidence about a real Mac GPU, Metal/Forward+, 60 fps or the High preset: say so.
+- The Mac build must not get slower: measure load and hitches before and after anything heavy (`--load-report`, `--hitch`).
+- Saves must keep loading (old saves too). Colliders and walkable areas change only on purpose, with `--city-walk`, `--target-reach`,
+  `--site-reach`, `--hex-audit` still passing.
+- Player text: plain words a child can read; six languages (`python3 tools/extract_strings.py`, docs/LOCALIZATION.md).
+- Commits: small, signed if git signs here, message says what and why, ending with
+  `Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>`. No model names inside files. No bulk frames in git: keep a few
+  before/after boards under docs/art/ or docs/qa/.
+- Sub-helpers inside your session: allowed (Fable), at most 3 at a time, each in its own worktree; your machine has 4 cores.
+
+## Testing and hand-off
+1. While working: the GUT files and check_exit steps your change touches.
+2. Before a hand-off: `git fetch origin claude/kind-wright-rhxixd && git merge FETCH_HEAD` (resolve keeping both sides' intent;
+   translations: keep every translated string from both sides, then `python3 tools/extract_strings.py`), then the FULL
+   `tools/run_tests.sh` on that merged commit (60-80 minutes: run it in the background and wait). Art tracks also run
+   `tools/art_guard.sh` (docs/ART_BASELINE.md).
+3. Push your branch. Then send the main session a message (send_message tool of the Claude Code Remote MCP server,
+   session_id `session_01RfzdfCucsHSY2tLsWjATmX`), at most 20 lines: TRACK, branch + sha; what is DONE AND TESTED (which checks, on
+   which sha); what you played and what you rendered and looked at (paths of 1-3 board images in the repo); files outside your
+   track that you touched; OPEN items; what you could not verify.
+4. Hand off in stages: a first solid stage within about 2-3 hours, then carry on with the next items of your track on the same
+   branch, merging main again before each later hand-off. If the main session reports a merge-run failure in your area, fix it first.
+5. When your list is done, look for the next most valuable thing inside your track's area and say what you chose and why.
+
+## Tracks and the files they own
+Art tracks start from branch `wt/art-main` (= main + the art overhaul branch `claude/practical-meitner-eipd0h` merged; read
+`studio/HANDOFF.md`, `studio/BRIEF.md`, `studio/BARS.md`, `docs/HANDOVER_AURORA.md` there). Target: more realistic, still super
+futuristic; real far-future hardware and places in real light; big changes welcome. Character target `art/concept/lumi_concept.png`.
+Blender 4.0 (`blender -b --python x.py`); for bakes `pip install --break-system-packages bpy` (Blender 5.3 as a module; the 4.0
+build bakes black). Look tools: `tools/art_shots.sh`, `tools/frame_stats.py`, `tools/art_board.py`, `--life-tour` flags.
+
+- **A1 art-lumi** (`art/lumi`): Lumi and the worker robots. Owns `player/patch_model.gd`, `player/lumi_style_rig.gd`,
+  `art/models/aurora/**`, `tools/hero/**`, `scenes/hero_preview.*`, robot visuals (`robots/**` visual code only, `art/models/robots/**`),
+  `docs/HANDOVER_AURORA.md`. List: staged render of everything unrendered (portrait, play camera, the six designs, Locker choices,
+  film shots, title); surface (warmer, stained shell, deeper seams), forearms, hands, back views; animation in play with weight;
+  workers' ground glow, far mesh, other tiers. Locker "held: holo" must show on Lumi.
+- **A2 art-town** (`art/town`): buildings, streets, ground, junk. Owns `planet/city_view.gd` visuals, `art/kit/**`, building
+  detail and street dressing code, `planet/sphere/sphere_ground.gdshader`, junk looks (`planet/orbit/sphere_junk_view.gd` looks,
+  JunkLooks, litter art), `art/models/junk/**`. List: ivy cards (drew black), inner kit fronts, streets, far shore, skyline that
+  is not boxes, open ground to mid values, `--litter-art` showing and default, kit plastics too bright, boards.
+- **A3 art-bases** (`art/bases`): bases, machines, shuttle. Owns `systems/camp/yard_art.gd`, `systems/camp/machine_art.gd`,
+  visuals in `planet/sites/yard_site.gd` and `planet/sites/far_yard.gd` (colliders and spots stay), `art/models/shuttle/**`,
+  `art/models/outpost/**`, rocket/shuttle effects, the film's and system map's ship. List: `studio/pending/bases_round2.patch`
+  (render, fix, merge or drop), outpost pad LODs (art guard fails on it), far bases as a far-future outpost, shuttle Mk II-VII,
+  plume, Locker paints on the ship, night crush on the built yard.
+- **A4 art-light** (`art/light`): light, sky, water, atmosphere, regrowth look. Owns `planet/sky_director.gd`, `planet/sky_body.gd`,
+  `planet/binary_sun.gd`, sky/sun/weather/water/cloud shaders, `planet/sites/sphere_water.*`, environment/fog/tonemap, the flora kit
+  and `plants/cell_verdure.gd` visuals. List: day, dusk, night all readable (night crush, washed-out day frames behind the map),
+  `--look-fx` reviewed as far as software GL allows, regrowth stages that look great (it becomes the game's main reward once
+  planting is removed: coordinate with G1 through the main session), wind, light through leaves.
+- **G1 goals** (`game/goals`, from `wt/v13goals`): planting removed, cleaned land greens by itself, short goal chain. Owns `story/**`
+  (not the film: `story/intro.gd`, `story/space_stage.gd`), `plants/**` logic, `data/objectives.json`, goals/achievements/requests/
+  research data, `autoload/SaveManager.gd`, `autoload/GameState.gd`, `tools/goal_audit.gd`, `tools/walk_goals.gd`, `tools/walk_home.gd`.
+  List: merge main into wt/v13goals (16 conflicted files; main's no-offline work took save version 6: planting's migration gets the
+  next version), full tests, hand off; then pacing gaps (30-49 and 80-92 bot minutes; 7-16 saving for the first robot), message
+  burst at a far base's wake, one number called "clean", trees needing hex level 3+ without planting.
+- **G2 travel** (`game/travel`, from `wt/v14travel`): bases and flights. Owns `scenes/slice_orbit.gd` travel code, `planet/orbit/**`
+  travel, `planet/sites/site_manager.gd`, `planet/sites/hub_purpose.gd`, `planet/sites/far_yard.gd` logic and spots,
+  `ui/rocket_picker.gd`, system map UI, `tools/walk_travel.gd`, `tools/walk_bases.gd`. List: the new all-bases walk fails "the beam
+  points at this base's step (hex, -1 m from the pad)" at Gantry Works and Stack Works: game fault or walk fault, settle and fix;
+  merge main; far Locker sign in the camera's line at the rocket; arrivals rendered at all five far bases; 851 cubes missing after
+  Ochre and back; leaving Verdance ends in a proper, satisfying end card for this release.
+- **G3 qa** (`game/qa`, from main): base 1 faults. Owns `planet/sites/yard_site.gd` colliders, `ui/globe_view.gd`, `tools/walk_map.gd`,
+  `tools/walk_opening.gd`, `robots/sphere/sphere_crew.gd`, `robots/sphere/sphere_bales.gd`, `automation/**`, `systems/events.gd`,
+  `planet/sites/jump_reach.gd`, town placement rules for pockets, `docs/QA_VERDANCE.md`. List (docs/QA_VERDANCE.md "First 90 minutes
+  at base 1, again"): map view opens inside a yard machine; the art guard's walk-through props and invisible walls; a 100-minute soak
+  proving the home pad stays clear of loose bales; a world event running at save time is not saved (a new event starts at every
+  load); hub 4 pocket (`--target-reach` exits 1); add target_reach and city_walk to tools/check_exit.sh; check_old_ledger_save.sh
+  writes into a tracked file.
+- **G4 playtest** (`game/playtest`, from main): play-tester and controller. Owns `docs/PLAYTEST_CRITIC.md`, new `tools/walk_pad*.gd`,
+  `player/player_input.gd`, `player/input_source.gd`, `ui/key_hints.gd`, `Settings` controls. List: play Verdance from New Game to
+  leaving the planet as a child would (walks + autoplay + clarity log + renders), a prioritised list of what is confusing, boring,
+  broken or ugly with evidence; the whole game on a controller (every screen, every prompt glyph) with a pad walk in check_exit;
+  fix what is in your files, send the rest to the main session by area.
+- **G5 perf** (`game/perf`, from main): speed and smoothness. Owns `systems/build_budget.gd`, `planet/orbit_preload.gd`,
+  `planet/sphere/sphere_streamer.gd`, `ui/loading_screen.gd`, quality presets, `docs/PERFORMANCE.md`. List: load time and hitches on
+  main and on `wt/art-main` (what did the art cost: triangles, draw calls, textures, shaders), cut the cost without changing the
+  look, a low preset that stays playable, memory (rendered runs use 7+ GB here), export size, CI time (the suite takes 80 minutes:
+  make it faster without dropping a check, e.g. sharing one globe build between checks).
+- **G6 sound** (`game/sound`, from main): Owns `audio/**`, `autoload/Audio.gd`, `data/sound.json`, `systems/tunes.gd`,
+  `tools/check_audio.py`, `tools/dump_audio.*`. List: review `origin/codex/greenfall-audio-2026-11-26` (2 commits) and take what is
+  right; per-planet music themes and moods wired on the globe; every action has a sound that fits the new look; nothing loops
+  annoyingly (the `--repeat` rules); all measured (nobody can listen here: say so).
+- **G7 screens** (`game/screens`, from main): every screen. Owns `ui/**` except `ui/globe_view.gd`, `ui/rocket_picker.gd`,
+  `ui/key_hints.gd`, `ui/loading_screen.gd`. List: review `origin/codex/greenfall-playtest-fixes` (1 commit) and take what is right;
+  workbench, Bot Bay, Locker, pause, settings, Codex, HUD at 1280x720, 1440x900 (MacBook), 1920x1080 and with big interface scale:
+  nothing overlaps, cut off or unreadable; a look that fits "super futuristic, real hardware" (holo panels done properly); the
+  upgrade and build flows a child understands without reading much.
+- **G8 film** (`game/film`, from `wt/art-main`): opening film and story moments. Owns `story/intro.gd`, `story/space_stage.gd`,
+  `data/intro_shots.json`, `story/homecoming.gd`, `story/bloom_finale.gd`, the ark and pod models. List: the film with the new Lumi,
+  light and town (re-render every shot, fix what the art changed); the dome breaking as a real shatter; the hazy sky shot over the
+  city; the ending moment when Verdance is done; `tools/check_intro.sh` and `tools/check_rewatch.sh` green.

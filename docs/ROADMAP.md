@@ -2,6 +2,52 @@
 
 Start here in a new session: `docs/PROGRESS.md` (what exists, known issues, next steps), `docs/PLAN.md` (milestones + owner feature requests), `docs/DECISIONS.md` (choices and assumptions), `docs/BUILD_PROMPT.md` (the owner's full brief).
 
+## 8 Dec 2026: full speed again (owner), helper sessions on their own machines
+
+Rules and the track list with file ownership: `docs/HELPERS.md`. The integrator session merges each track into
+`claude/kind-wright-rhxixd` after a full `tools/run_tests.sh`. The art overhaul branch (`claude/practical-meitner-eipd0h`, state in
+its `studio/HANDOFF.md`) is merged onto main as `wt/art-main` (conflicts: the hop's `_sq` spring vs the art body spring, now `_bob`
+in player/patch_model.gd; junk meshes on the main thread when headless; the offline dev hook dropped) and is in test.
+
+## Hand-off, 26 Nov 2026 (the owner's usage ran out; all helpers stopped)
+
+Main line `claude/kind-wright-rhxixd` (PR #1) at a15039c, CI green, published as the rolling `latest` release on 26 Nov
+(Mac: `~/update-greenfall.sh`). Nothing is pushed to it until the full `tools/run_tests.sh` passes on that content (60-80 minutes
+on a 4-core cloud box; GitHub's "Build game" takes about 80 minutes, job limit 150).
+
+### Merged and pushed 24-26 Nov (each after a full green run)
+- New opening film and "Watch the opening again" (owner items 110-113).
+- Sound: sliders, quieter sounds, radio, the first CD in a ray of gold light (items 90-92, 108).
+- CI: the GUT crash on GitHub (deferred lambdas outliving their node), the 60-minute job limit, a random music test.
+- Walks made reliable (path-planning walker); E follows the prompt; Lumi no longer freezes on the lake's edge; EventBus listeners no
+  longer pile up per load (cubes, goal counts and music stings were paid/counted once per load).
+- Headless runs no longer make meshes on threads (the engine's dummy renderer is not thread-safe; players were never affected).
+- Map: the globe turns with mouse / trackpad / controller, Find Lumi (item 114). Title: no New Game button, profiles (item 115).
+- Jump on Space / A (item 116), old saved key bindings fixed on load, the city walk measures with the scoop's real reach.
+- Far bases: bin, scale, build spots, own Workbench, Locker and Bot Bay there; bales stay where they lie far from Lumi
+  (items 101, 102, 104, far half of 97).
+- No progress while the game is closed: offline pay and the away card are gone, save version 6.
+- Play-tester's fixes: upgrade card "need N", Shack colliders, junk drawn inside its own hex ("I cleared it, it says 94%"),
+  Haul Bugs no longer stuck on lake cells, bales left by the Depot adopted.
+- Art guard: `tools/art_guard.sh`, `docs/ART_BASELINE.md`, `docs/art_baseline.json` (run on art merges; not in check_exit).
+
+### Left on branches on 26 Nov (all on origin; picked up by the tracks in docs/HELPERS.md)
+- `wt/v13goals` 8ea1810: planting removed, cleaned land greens by itself, shorter goal chain, pacing rebalanced. Conflicts in 16
+  files with the no-offline work (both used save version 6); its full GUT never ran on its final sha. -> track G1.
+- `wt/v14travel` c0d403b: controller A can press Fly (a controller could not travel at all), a quit in mid-flight puts Lumi by the
+  rocket, arrival title on a return, locked-base card line, new walk tools/walk_bases.gd. Its game fixes passed the suite; the new
+  walk failed "the beam points at this base's step (hex, -1 m from the pad)" at Gantry Works and Stack Works. -> track G2.
+- `claude/practical-meitner-eipd0h` ed190d2 (art overhaul): light, Lumi v2, bases, buildings, shuttle, workers, regrowth, junk
+  looks. An earlier head failed one art-guard line (`art/models/outpost/outpost_pad.glb`: no LODs). -> `wt/art-main`, tracks A1-A4.
+- Jump leftovers: the hub 4 pocket (`--target-reach` exits 1), target_reach and city_walk not yet in check_exit. -> track G3.
+- QA leftovers (docs/QA_VERDANCE.md "First 90 minutes at base 1, again"): map view inside a yard machine, the art guard's
+  walk-through props and invisible walls, no 100-minute soak yet, Locker "held: holo". -> tracks G3, A1.
+- `claude/greenfall-aurora`: a separate 271-commit redesign line from 9 Nov; not continued (owner agreed); left untouched.
+- Not ours, to review: `codex/greenfall-playtest-fixes`, `codex/greenfall-audio-2026-11-26`, `codex/greenfall-review-2026-11-24`,
+  and the Mac look-fx review notes (`claude/mac-lookfx-review`, `claude/determined-carson-6u2oj0`). -> tracks G6, G7, A4.
+- Found, not fixed: a world event running at save time is not saved (a new event starts at every load); nobody has listened to
+  the sound or the film; nothing has been measured on a real Mac.
+
 ## 20 Nov, v10ui: map mouse control (owner item 114), title without New Game (item 115)
 
 - **Map (M):** the globe is turned by dragging (the ground follows the cursor, a short coast, pole limits), zoomed by wheel / two-finger scroll / pinch, and "Find Lumi" (button, V, double-click) goes back to the opening view. The cause was the map's root Control swallowing the mouse. Proof: `--walk-map` (in tools/check_exit.sh), rendered frames looked at.
