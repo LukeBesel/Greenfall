@@ -65,3 +65,29 @@ func test_no_save_while_a_hub_hop_is_in_the_air() -> void:
 	hop.flying = false
 	assert_true(SaveManager.save_game(), "saving works again once the rocket has landed")
 	assert_almost_eq(_cubes_on_disk(), 500.0, 0.01)
+
+
+## A Haul Bug with its speed upgrades (16.5 m/s, turning 2.4 rad/s) whose drop point lay 3.5 m
+## off to its side circled it: its turning circle was wider than the gap, so it never got
+## closer, stalled after 8 s, dropped the job and tried again (late game, 117-minute save:
+## "[soak] WARN robot Cog-86 (haulbug) stuck at cell 99758 mode to_depot", several a minute,
+## goal 3.3-4 m away with nothing in the way). It must slow enough to turn in.
+func test_a_fast_robot_reaches_a_goal_beside_it() -> void:
+	var r: float = 1840.0
+	var surf := SphereSurface.new(r)
+	var root := Node3D.new()
+	add_child_autofree(root)
+	var b := SphereBot.new()
+	root.add_child(b)
+	b.setup(surf, Vector3.UP, Vector3.BACK)
+	b.speed = 16.54
+	b.turn_rate = 2.4
+	b.stop_m = 0.5
+	b.moving_speed = 8.4  # rolling in at speed
+	var side: Vector3 = Vector3.UP.rotated(Vector3.BACK, 3.5 / r)  # 3.5 m to its side
+	b.go_to_point(side * r)
+	var t: float = 0.0
+	while b.has_goal() and t < 8.0:
+		b.step(1.0 / 60.0)
+		t += 1.0 / 60.0
+	assert_false(b.has_goal(), "reached the point beside it in %.1f s (left %.1f m away)" % [t, b.distance_to_goal()])
