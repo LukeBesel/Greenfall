@@ -155,6 +155,8 @@ class BuildPlate extends VBoxContainer:
 	var locked: bool = false  # only the one line of what it does (ListDetail hides desc on locked rows)
 	var portrait: RobotPortrait
 	var _row: HBoxContainer
+	var _col: VBoxContainer
+	var _eyebrow: Label
 	var _slots: Slots
 	var _count: Label
 	var _extra: Label
@@ -174,8 +176,16 @@ class BuildPlate extends VBoxContainer:
 		portrait.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		portrait.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 		_row.add_child(portrait)
+		portrait.squeeze.connect(_squeeze)
 		_side()
 		refresh()
+
+	## A short screen (interface scale 1.5): the picture is at its least, drop the eyebrow too.
+	func _squeeze() -> void:
+		if _eyebrow != null and is_instance_valid(_eyebrow):
+			_eyebrow.visible = false
+		if _col != null and is_instance_valid(_col):
+			_col.add_theme_constant_override("separation", 4)
 
 	## The column beside the picture: the spots (built type) or what it will do (locked).
 	func _side() -> void:
@@ -189,15 +199,19 @@ class BuildPlate extends VBoxContainer:
 		var col := VBoxContainer.new()
 		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		col.add_theme_constant_override("separation", 8)
+		col.add_theme_constant_override("separation", 4 if portrait.squeezed else 8)
 		_row.add_child(col)
+		_col = col
+		_eyebrow = null
 		if locked:
 			var d: Label = MachineKit.text(TranslationServer.translate(str(Economy.robots.get(type_id, {}).get("desc", ""))), 16, MachineKit.MUTED)
 			d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			d.custom_minimum_size.x = 120
 			col.add_child(d)
 			return
-		col.add_child(MachineKit.eyebrow(TranslationServer.translate("At this base")))
+		_eyebrow = MachineKit.eyebrow(TranslationServer.translate("At this base"))
+		_eyebrow.visible = not portrait.squeezed
+		col.add_child(_eyebrow)
 		_slots = Slots.new()
 		col.add_child(_slots)
 		_count = MachineKit.text("", 16, MachineKit.CREAM)

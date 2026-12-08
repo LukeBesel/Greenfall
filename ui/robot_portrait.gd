@@ -15,6 +15,8 @@ const YAW_DEG: float = 215.0  # faces the viewer's right (towards the text besid
 const PITCH_DEG: float = 17.0
 ## The idle runs slower than out in the world: a calm picture on a still screen, not a show.
 const IDLE_PACE: float = 0.6
+## The least height it gives up to on a short screen (interface units).
+const MIN_H: float = 64.0
 const BG := Color(0.058, 0.053, 0.047)
 const POOL := Color(0.235, 0.205, 0.168)  # the lit floor behind and under the robot
 const SIL := Color(0.035, 0.031, 0.027)  # a locked robot
@@ -29,6 +31,9 @@ void fragment() {
 	ALBEDO = mix(body, rim, f * 0.9);
 }
 """
+
+## Still too tall for the room at MIN_H: the plate may drop what it can spare (BuildPlate's eyebrow).
+signal squeeze
 
 ## The one portrait, between two detail plates.
 static var _one: WeakRef
@@ -55,6 +60,11 @@ var _built_key: String = ""
 var _aabb := AABB(Vector3(-0.4, 0, -0.4), Vector3(0.8, 1.0, 0.8))
 var _tag: Label
 var _lock: Control
+## Fitting the room (_fit): the size asked, frames to wait, the detail's scroll.
+var squeezed: bool = false
+var _target := Vector2(200, 150)
+var _settle: int = 3
+var _dsc: ScrollContainer
 
 
 ## The Bot Bay's portrait: the one that is not on screen now, or a new one.
@@ -88,12 +98,18 @@ func _init() -> void:
 	corner.add_child(_tag)
 	over.add_child(corner)
 	add_child(over)
-	set_px(Vector2(200, 150))
+	custom_minimum_size = _target
 
 
-## The portrait's size on screen (the 3D picture follows it).
+## The portrait's size on screen (the 3D picture follows it). x = 0: as wide as its column.
+## On a short screen (interface scale 1.5 at 720p) it gives up height, down to MIN_H, so the detail
+## above the cost and button fits without scrolling (_fit).
 func set_px(px: Vector2) -> void:
-	custom_minimum_size = px.round()
+	_target = px.round()
+	custom_minimum_size = _target
+	_settle = 3
+	squeezed = false
+
 
 
 ## How tall the picture is for this screen: about a quarter of the window's height in interface
@@ -129,6 +145,41 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_VISIBILITY_CHANGED or what == NOTIFICATION_ENTER_TREE:
 		_sync.call_deferred()
+	if what == NOTIFICATION_ENTER_TREE or what == NOTIFICATION_EXIT_TREE:
+		_dsc = null
+		_settle = 3
+
+
+## The detail's scroll (ListDetail): when its text is taller than the room, take the difference off
+## the picture's height (keeping its shape); when room comes free, grow back towards the size asked.
+## A few float compares a frame, only while the portrait is on screen.
+func _fit() -> void:
+	if _settle > 0:  # ListDetail sizes its scroll a frame after a selection: wait for it
+		_settle -= 1
+		return
+	if _dsc == null:
+		var n: Node = get_parent()
+		while n != null and not (n is ScrollContainer):
+			n = n.get_parent()
+		_dsc = n as ScrollContainer
+		if _dsc == null:
+			_settle = 1 << 30  # not in a scroll: keep the size asked
+			return
+	if _dsc.get_child_count() == 0 or _dsc.size.y < 40.0:
+		return
+	var over: float = (_dsc.get_child(0) as Control).get_combined_minimum_size().y - _dsc.size.y
+	var h: float = custom_minimum_size.y
+	var to: float = h
+	if over > 1.0:
+		to = maxf(MIN_H, h - over)
+		if to >= h - 0.5 and not squeezed:
+			squeezed = true
+			squeeze.emit()
+	elif over < -1.0 and h < _target.y:
+		to = minf(_target.y, h - over)
+	if absf(to - h) > 0.5:
+		to = roundf(to)
+		custom_minimum_size = Vector2(roundf(_target.x * to / _target.y) if _target.x > 0.0 else 0.0, to)
 
 
 ## On screen: the stage and the robot as asked. Hidden (the Bot Bay closed): no viewport at all.
@@ -347,6 +398,9 @@ func _frame() -> void:
 
 
 func _process(delta: float) -> void:
-	if _bot == null or not is_visible_in_tree():
+	if not is_visible_in_tree():
+		return
+	_fit()
+	if _bot == null:
 		return
 	_bot.animate(0.0, false, delta * IDLE_PACE)

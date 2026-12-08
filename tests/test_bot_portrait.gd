@@ -148,3 +148,33 @@ func test_fabricator_shows_what_it_builds_next() -> void:
 	assert_eq((ps[0] as RobotPortrait).type_id, "scoopie", "the robot it builds next")
 	assert_false((ps[0] as RobotPortrait).locked)
 	assert_eq(_viewports(p), 1)
+
+
+func test_short_screen_takes_height_off_the_picture() -> void:
+	var sc := ScrollContainer.new()
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	add_child_autofree(sc)
+	sc.size = Vector2(400, 220)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 0)
+	sc.add_child(v)
+	var gap := Control.new()
+	gap.custom_minimum_size = Vector2(0, 150)
+	v.add_child(gap)
+	var p: RobotPortrait = RobotPortrait.take()
+	p.set_px(Vector2(122, 100))
+	v.add_child(p)
+	p.show_robot("scoopie", 0, false)
+	await wait_process_frames(10)
+	assert_almost_eq(p.custom_minimum_size.y, 70.0, 1.0, "gives up the 30 px that do not fit")
+	assert_almost_eq(p.custom_minimum_size.x, roundf(122.0 * 70.0 / 100.0), 1.0, "keeps its shape")
+	assert_false(p.squeezed)
+	gap.custom_minimum_size.y = 120.0  # room comes free: grows back to the size asked
+	await wait_process_frames(6)
+	assert_almost_eq(p.custom_minimum_size.y, 100.0, 1.0)
+	gap.custom_minimum_size.y = 400.0  # far too short: the least, and the plate hears of it
+	watch_signals(p)
+	await wait_process_frames(6)
+	assert_eq(p.custom_minimum_size.y, RobotPortrait.MIN_H)
+	assert_true(p.squeezed)
+	assert_signal_emitted(p, "squeeze")
