@@ -91,13 +91,14 @@ static func run_dev(so: SliceOrbit) -> void:
 					check.call("first_cd", cdf.call("spot", fh, false), null)
 				else:
 					fails.append("first_cd(no dirty hex by the bin to lie in)")
-			var sh: Variant = so.w.get("shards")
-			if sh is ShardSystem:
-				for hid: int in (sh as ShardSystem)._placed:
-					check.call("shard", (sh as ShardSystem).spot(hid), null)
 			var fs: Variant = so.w.get("first_seed")
 			if fs is FirstSeed:
 				check.call("first_seed", (fs as FirstSeed).greenhouse_point(), fs as Node)
+		var sh: Variant = so.w.get("shards")
+		if sh is ShardSystem:  # the start region's shards at hub 0, each base's own shard at its hub
+			for hid: int in (sh as ShardSystem)._placed:
+				if int((sh as ShardSystem).site_of.get(hid, 0)) == i:
+					check.call("shard", (sh as ShardSystem).spot(hid), null)
 		if outs is Outposts:  # last: it moves Lumi off the pad
 			# [v8fix] No junk heap or junk piece collider inside an outpost's ruin (Lumi stood by it, so
 			# its cells, heaps and junk colliders are made): the Gantry Works bot trap was a heap

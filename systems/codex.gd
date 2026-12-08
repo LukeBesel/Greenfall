@@ -37,7 +37,8 @@ static func entries() -> Array[Dictionary]:
 		_add("robots", id, TranslationServer.translate(str(Economy.robots[id].get("name", id))), c.get("robots", {}).get(id, {}))
 	for s: Dictionary in Economy.read_json("res://data/shards.json").get("shards", []):
 		var e: Dictionary = (c.get("shards", {}).get(str(s["id"]), {}) as Dictionary).duplicate()
-		e["hint"] = TranslationServer.translate("Somewhere under the trash.")
+		var base: Dictionary = ShardSystem.hub_info(s)  # [shards] each base's own note: say which base
+		e["hint"] = TranslationServer.translate("%s: somewhere under the trash.") % TranslationServer.translate(str(base["name"])) if not base.is_empty() else TranslationServer.translate("Somewhere under the trash.")
 		_add("shards", str(s["id"]), TranslationServer.translate(str(s.get("title", s["id"]))), e)
 	var seen: Dictionary = {}
 	var lms: Array = Economy.landmarks.duplicate()
