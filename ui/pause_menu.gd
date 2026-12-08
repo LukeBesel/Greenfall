@@ -151,6 +151,7 @@ func _open_settings() -> void:
 func _quit_to_title() -> void:
 	SaveManager.save_game()
 	is_open = false
+	HoloFrame.show_hud(_hidden_hud)
 	get_tree().paused = false
 	EventBus.ui_modal_changed.emit(false)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -164,6 +165,8 @@ func open_menu() -> void:
 	is_open = true
 	_root.visible = true
 	_menu.visible = true
+	HoloFrame.show_hud(_hidden_hud)
+	_hidden_hud = HoloFrame.hide_hud(get_tree(), layer)  # [g7] a toast frozen on the message bar showed round the menu's edges
 	_root.modulate.a = 0.0
 	create_tween().tween_property(_root, "modulate:a", 1.0, 0.15)
 	get_tree().paused = true
@@ -193,8 +196,12 @@ func _fit_keys() -> void:
 		_center_keys.visible = get_viewport().get_visible_rect().size.y >= 680.0 and _menu.visible  # not under Settings
 
 
+var _hidden_hud: Array[CanvasLayer] = []
+
+
 func close_menu() -> void:
 	is_open = false
+	HoloFrame.show_hud(_hidden_hud)
 	if _settings.is_open:
 		_settings.close_panel()
 	_root.visible = false
