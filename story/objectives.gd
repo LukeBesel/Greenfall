@@ -591,10 +591,8 @@ func _pick_hex() -> int:
 		else:
 			var best: float = -INF
 			for hid: int in f.hexes_near(at, 2):
-				if not _hex_ok(hid, lc):
-					continue
 				var score: float = f.removed_fraction(hid) - f.hex_center(hid).distance_to(at) * 0.01
-				if score > best:
+				if score > best and _hex_ok(hid, lc):  # [frame-cpu] the hex test only for a better score (it reads every piece)
 					best = score
 					h = hid
 			if h < 0:  # [v9c] a far station's pad stands in its town: its junk starts 4+ hexes out, so look wider (nearest first)
@@ -609,9 +607,7 @@ func _pick_hex() -> int:
 							lay_d = dd
 							lay = hid
 						continue
-					if not _hex_ok(hid, lc):
-						continue
-					if dd < bd:
+					if dd < bd and _hex_ok(hid, lc):  # [frame-cpu] the hex test only for a nearer one (it reads every piece)
 						bd = dd
 						h = hid
 				_none_near = h < 0 and lay < 0  # every hex round here is laid and none can be finished now
