@@ -100,15 +100,13 @@ static func _station_two(so: SliceOrbit) -> void:
 	var os_: OrbitSites = so.sites
 	var hp: HubPurpose = os_.purpose
 	var p: Patch = w.get("patch") as Patch
-	# The state the card reaches hub_fly_2 in: the seed planted, three robots, ten hexes, and the
+	# The state the card reaches hub_fly_2 in: three robots, ten hexes, and the
 	# shuttle built by the player ([v10pace]: no rocket stands before; tools/walk_home.gd plays the build).
 	_check(not os_.rocket_unlocked() and not os_.rocket_spot.visible, "no rocket stands on the pad before the shuttle is built")
 	YardBuilds.mark_built("shuttle")
 	GameState.flags["shuttle_plans"] = true
 	GameState.flags["map_seen"] = true
 	_set_story(ob, "hub_fly_2")
-	GameState.stats["plants_planted"] = maxf(float(GameState.stats.get("plants_planted", 0)), 1.0)
-	GameState.flags["seeds_unlocked"] = true
 	YardBuilds.state()["bench"] = true  # the workbench was fixed in the first minutes
 	GameState.stats["hexes_cleaned"] = maxf(float(GameState.stats.get("hexes_cleaned", 0)), 3.0)
 	var site: int = HubPlan.next_site(hp.planet)
@@ -258,6 +256,7 @@ static func _finish_station(so: SliceOrbit, site: int, redirty: bool) -> void:
 	var cost: Dictionary = HubPlan.wake_cost(hp.planet)
 	_set_money(float(cost.get("cubes", 0)) * 0.5, float(cost.get("parts", 0)))
 	_toasts.clear()
+	await _wait_input(tree, p)  # [v13goals] a story moment (the Bloom Core's 25% memory) may hold Lumi: a player waits it out too
 	print("%s   before E: woken %s, cubes %s, afford %s, prompt '%s'" % [TAG, HubPlan.woken(site), GameState.get_currency("cubes").to_float(), GameState.can_afford_all(cost), ia.prompt(p.global_position)])
 	await _tap(tree, "interact")
 	await _frames(tree, 4)
@@ -265,6 +264,7 @@ static func _finish_station(so: SliceOrbit, site: int, redirty: bool) -> void:
 	_set_money(float(cost.get("cubes", 0)) + 50.0, float(cost.get("parts", 0)) + 2.0)
 	var hs0: int = HubPlan.restored_main(hp.planet)
 	_toasts.clear()
+	await _wait_input(tree, p)
 	await _tap(tree, "interact")
 	await _frames(tree, 4)
 	_check(HubPlan.woken(site) and HubPlan.restored_main(hp.planet) == hs0 + 1 and _said("awake"),
@@ -694,8 +694,6 @@ static func _there_and_back(so: SliceOrbit) -> void:
 	GameState.flags["shuttle_plans"] = true
 	GameState.flags["map_seen"] = true
 	_set_story(ob, "hub_fly_2")
-	GameState.stats["plants_planted"] = maxf(float(GameState.stats.get("plants_planted", 0)), 1.0)
-	GameState.flags["seeds_unlocked"] = true
 	YardBuilds.state()["bench"] = true
 	GameState.stats["hexes_cleaned"] = maxf(float(GameState.stats.get("hexes_cleaned", 0)), 3.0)
 	_apply_state(S2)
@@ -988,7 +986,7 @@ static func _fly_by_click(so: SliceOrbit, to_site: int, first: bool) -> void:
 	if b == null:
 		os_.picker.close()
 		return
-	var stock0: Array = [GameState.get_currency("cubes").to_float(), GameState.get_currency("parts").to_float(), GameState.get_currency("seeds").to_float()]
+	var stock0: Array = [GameState.get_currency("cubes").to_float(), GameState.get_currency("parts").to_float(), 0.0]
 	await _click(tree, b)
 	await _frames(tree, 3)
 	_check(os_.hop.flying, "the click on Fly lifts off")
@@ -1009,7 +1007,7 @@ static func _fly_by_click(so: SliceOrbit, to_site: int, first: bool) -> void:
 	await _wait(tree, 1.0)
 	_check(not os_.hop.flying and p.visible and (p.input as PlayerInput).enabled and p.process_mode != Node.PROCESS_MODE_DISABLED,
 		"landed at %s: Lumi back in control (flying %s, shown %s, input %s, mode %d)" % [nm, os_.hop.flying, p.visible, (p.input as PlayerInput).enabled, p.process_mode])
-	var stock1: Array = [GameState.get_currency("cubes").to_float(), GameState.get_currency("parts").to_float(), GameState.get_currency("seeds").to_float()]
+	var stock1: Array = [GameState.get_currency("cubes").to_float(), GameState.get_currency("parts").to_float(), 0.0]
 	_check(stock1[0] >= stock0[0] - 0.5 and stock1[1] >= stock0[1] - 0.5 and stock1[2] >= stock0[2] - 0.5, "the trip cost nothing (cubes, Parts, seeds %s -> %s)" % [str(stock0), str(stock1)])
 	_check(p.global_position.distance_to(os_.sm.pad_xf(to_site).origin) < 12.0, "Lumi stands by the pad (%.1f m)" % p.global_position.distance_to(os_.sm.pad_xf(to_site).origin))
 	if to_site > 0 and first:
@@ -1159,6 +1157,9 @@ static func _clean_real(so: SliceOrbit, site: int, need: int, max_s: float) -> i
 				bales += 1
 			await _frames(tree, 2)
 			_send("scoop", true)
+			continue
+		if p.input is PlayerInput and not (p.input as PlayerInput).enabled:
+			await _frames(tree, 6)  # [v13goals] a story moment holds Lumi (the Bloom Core's 25% memory): no tries counted
 			continue
 		var h: int = ob.target_hex
 		if h < 0:
@@ -1501,7 +1502,7 @@ static func _click(tree: SceneTree, c: Control) -> void:
 	await tree.process_frame
 
 
-# --- Input and helpers (as tools/seed_walk.gd) ---------------------------------------------------
+# --- Input and helpers (as the old first-seed walk) ---------------------------------------------------
 
 ## --walk-travel-shots=PREFIX (a rendered run): saves PREFIX_<name>.png at the step's moments.
 static func _shot(tree: SceneTree, name: String) -> void:
@@ -1568,6 +1569,15 @@ static func _send(action: String, down: bool) -> void:
 		jm.axis_value = (1.0 if jm.axis_value >= 0.0 else -1.0) if down else 0.0
 	Input.parse_input_event(ev)
 	Input.flush_buffered_events()
+
+
+## [v13goals] Waits (up to 90 s) while a story moment holds Lumi's input.
+static func _wait_input(tree: SceneTree, p: Patch) -> void:
+	for k: int in 900:
+		if p == null or not (p.input is PlayerInput) or (p.input as PlayerInput).enabled:
+			break
+		await tree.create_timer(0.1, true, false, true).timeout
+	await _frames(tree, 4)
 
 
 static func _tap(tree: SceneTree, action: String) -> void:

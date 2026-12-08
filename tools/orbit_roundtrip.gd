@@ -281,6 +281,9 @@ static func _first_seed_check(tree: SceneTree, s: Node, so: SliceOrbit, check: C
 	for i: int in 4:
 		await tree.physics_frame
 	var fs: FirstSeed = s.get("first_seed") as FirstSeed
+	if AutoGrow.on():  # planting is gone (owner item 117): no greenhouse, no seed tin on the globe
+		check.call("orbit_no_first_seed_scene", true, fs == null or fs._tin == null)
+		return
 	check.call("orbit_first_seed_built", true, fs != null and fs._tin != null)
 	if fs == null:
 		return
@@ -498,7 +501,8 @@ static func run(rt: Node, check: Callable) -> void:
 	var gm: GardenMarks = s1.get_node_or_null("GardenMarks") as GardenMarks
 	if gm:
 		gm._refresh()
-	check.call("orbit_garden_marks", "planted 3 rings 1", "planted %d rings %d" % [int(gm.shown["planted"]), int(gm.shown["rings"])] if gm else "none")
+	# Planting marks (mounds, a ring on the planted cell) belong to the planting game only.
+	check.call("orbit_garden_marks", "none" if AutoGrow.on() else "planted 3 rings 1", "planted %d rings %d" % [int(gm.shown["planted"]), int(gm.shown["rings"])] if gm else "none")
 	var big: bool = true
 	for sl: int in gdn.planted_slots():
 		var st0: int = gdn.slot_stage[sl]
