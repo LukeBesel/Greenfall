@@ -9,7 +9,7 @@
       "id": "planet", "set": "space", "dur": 7.4, "fade_in": 2.6, "fade_out": 0.4,
       "cam": {"from": [40, 50, 330], "to": [30, 45, 316], "look_from": [8, -22, 0], "look_to": [12, -22, 0], "fov": [30, 30], "ease": "inout", "hand": 0.0},
       "cues": [[2.3, "title_in"], [5.9, "title_out"]],
-      "p": {"ark_from": [-66, -30, 0], "ark_speed": 1.6, "planet_scale": 3.0, "planet_top": [660, -349, -2462], "sun": [0.55, -0.45, 0.62], "fill": 4.0, "fill_dir": [-0.5, 0.35, -0.8], "motes": 0}
+      "p": {"ark_from": [-66, -30, 0], "ark_speed": 1.6, "planet_scale": 3.0, "planet_top": [660, -349, -2462], "sun": [0.55, -0.45, 0.62], "fill": 2.4, "fill_dir": [-0.5, 0.35, -0.8], "motes": 0}
     },
     {
       "id": "window", "set": "vault", "dur": 6.5, "fade_in": 0.5,
