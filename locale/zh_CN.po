@@ -40,7 +40,7 @@ msgstr "%s %d 级"
 msgid "Needs %s Lv %d"
 msgstr "需要%s %d级"
 
-#: autoload/Economy.gd:192
+#: autoload/Economy.gd:192 ui/bench_lists.gd:327
 msgid "Needs research: %s"
 msgstr "需要研究：%s"
 
@@ -2387,7 +2387,7 @@ msgstr "清理连击"
 msgid "Lumi Levels"
 msgstr "Lumi 等级"
 
-#: systems/collection.gd:87 ui/contracts_panel.gd:25 ui/upgrades_screen.gd:17
+#: systems/collection.gd:87 ui/contracts_panel.gd:26 ui/upgrades_screen.gd:17
 msgid "Requests"
 msgstr "委托"
 
@@ -3330,7 +3330,7 @@ msgstr "回家"
 msgid "The clock is running. Clean %d hexes."
 msgstr "计时开始。清理 %d 个六角格。"
 
-#: systems/extras/weekly_run.gd:117 ui/photo_mode.gd:380
+#: systems/extras/weekly_run.gd:117 ui/bench_lists.gd:303 ui/photo_mode.gd:380
 msgid "Time"
 msgstr "时间"
 
@@ -3600,8 +3600,9 @@ msgstr "领取（%d 次选择）"
 msgid "Milestone"
 msgstr "里程碑"
 
-#: ui/bench_bots.gd:15 ui/build_panel.gd:101 ui/robot_card.gd:115
-#: ui/robot_card.gd:258 ui/upgrades_screen.gd:14 ui/yard_builds_panel.gd:17
+#: ui/bench_bots.gd:15 ui/bench_lists.gd:260 ui/build_panel.gd:101
+#: ui/robot_card.gd:115 ui/robot_card.gd:258 ui/upgrades_screen.gd:14
+#: ui/yard_builds_panel.gd:17
 msgid "Build"
 msgstr "建造"
 
@@ -3659,13 +3660,137 @@ msgstr "故事"
 msgid "Yard"
 msgstr "院子"
 
-#: ui/bench_lists.gd:128 ui/frontier_rockets.gd:40
+#: ui/bench_lists.gd:47
+msgid "Finished research opens the next."
+msgstr "完成研究后会开启下一项。"
+
+#: ui/bench_lists.gd:49 ui/bench_lists.gd:54
+msgid "Each base level opens more."
+msgstr "基地每升一级都会开启更多。"
+
+#: ui/bench_lists.gd:51
+msgid "Each rocket level opens the next."
+msgstr "火箭每升一级都会开启下一级。"
+
+#: ui/bench_lists.gd:53
+msgid "More open as you install these."
+msgstr "安装这些后会开启更多。"
+
+#: ui/bench_lists.gd:71 ui/bench_lists.gd:140 ui/bench_lists.gd:156
+#: ui/bench_lists.gd:178 ui/bench_lists.gd:199 ui/bench_lists.gd:216
+#: ui/list_detail.gd:793 ui/list_detail.gd:863
+msgid "Level"
+msgstr "等级"
+
+#: ui/bench_lists.gd:71 ui/bench_lists.gd:141 ui/list_detail.gd:864
+msgid "Now"
+msgstr "当前"
+
+#: ui/bench_lists.gd:72 ui/bench_lists.gd:143 ui/list_detail.gd:865
+msgid "Next"
+msgstr "下一级"
+
+#: ui/bench_lists.gd:72 ui/bench_lists.gd:144 ui/bench_lists.gd:156
+#: ui/bench_lists.gd:178 ui/bench_lists.gd:199 ui/bench_lists.gd:216
+#: ui/bench_lists.gd:259 ui/bench_lists.gd:303 ui/list_detail.gd:223
+#: ui/list_detail.gd:866
+msgid "Cost"
+msgstr "费用"
+
+#: ui/bench_lists.gd:74 ui/bench_lists.gd:200
+msgid "Install level %d"
+msgstr "安装 %d 级"
+
+#: ui/bench_lists.gd:77 ui/photo_mode.gd:369 ui/photo_panel.gd:243
+#: ui/photo_panel.gd:245 ui/photo_panel.gd:283 ui/settings_panel.gd:725
+msgid "Off"
+msgstr "关"
+
+#: ui/bench_lists.gd:78 ui/photo_panel.gd:243 ui/photo_panel.gd:245
+#: ui/photo_panel.gd:283 ui/settings_panel.gd:725
+msgid "On"
+msgstr "开"
+
+#: ui/bench_lists.gd:141
+msgid "Bales +%d%%"
+msgstr "草捆 +%d%%"
+
+#: ui/bench_lists.gd:146 ui/frontier_rockets.gd:40
 msgid "Base level %d"
 msgstr "基地等级 %d"
 
-#: ui/bench_lists.gd:131
+#: ui/bench_lists.gd:149
 msgid "Build base level %d"
 msgstr "建造基地%d级"
+
+#: ui/bench_lists.gd:157 ui/glim_bench.gd:59 ui/hub_panel.gd:63
+#: ui/upgrades_panel.gd:144
+msgid "Upgrade"
+msgstr "升级"
+
+#: ui/bench_lists.gd:178
+msgid "Opens"
+msgstr "解锁"
+
+#: ui/bench_lists.gd:179
+msgid "Upgrade the workbench"
+msgstr "升级工作台"
+
+#: ui/bench_lists.gd:217
+msgid "Upgrade the rocket"
+msgstr "升级火箭"
+
+#: ui/bench_lists.gd:223
+msgid "Launch pad"
+msgstr "发射台"
+
+#: ui/bench_lists.gd:224
+msgid "FLY"
+msgstr "起飞"
+
+#: ui/bench_lists.gd:245
+msgid "INSTALLED  %d / %d"
+msgstr "已安装  %d / %d"
+
+#: ui/bench_lists.gd:270
+msgid "Bale stations"
+msgstr "草捆站"
+
+#: ui/bench_lists.gd:278
+msgid "Telescope"
+msgstr "望远镜"
+
+#: ui/bench_lists.gd:284
+msgid "BUILT  %d"
+msgstr "已建  %d"
+
+#: ui/bench_lists.gd:303 ui/bench_lists.gd:312
+msgid "Effect"
+msgstr "效果"
+
+#: ui/bench_lists.gd:312
+msgid "Left"
+msgstr "剩余"
+
+#: ui/bench_lists.gd:313 ui/bench_lists.gd:318
+msgid "Cancel (refund)"
+msgstr "取消（退还）"
+
+#: ui/bench_lists.gd:332 ui/upgrades_screen.gd:16
+msgid "Research"
+msgstr "研究"
+
+#: ui/bench_lists.gd:332
+msgid "Queue"
+msgstr "排队"
+
+#: ui/bench_lists.gd:353
+msgid "RESEARCHED  %d / %d"
+msgstr "已研究  %d / %d"
+
+#: ui/bench_lists.gd:355
+msgid "%s  ·  %s left"
+msgstr "%s  ·  剩余 %s"
 
 #: ui/bench_tiers.gd:93
 msgid "Build the signal tower first."
@@ -3931,7 +4056,7 @@ msgstr "图鉴"
 msgid "Go back to your pod to watch it."
 msgstr "回到你的逃生舱旁边才能看。"
 
-#: ui/codex_screen.gd:108 ui/upgrades_screen.gd:192
+#: ui/codex_screen.gd:108 ui/upgrades_screen.gd:193
 msgid "Close  [%s]"
 msgstr "关闭  [%s]"
 
@@ -4178,29 +4303,29 @@ msgstr "%.2f 公里"
 msgid "%dm %02ds"
 msgstr "%d分%02d秒"
 
-#: ui/contracts_panel.gd:79
+#: ui/contracts_panel.gd:91
 msgid "%d done"
 msgid_plural "%d done"
 msgstr[0] "已完成%d个"
 
-#: ui/contracts_panel.gd:84
+#: ui/contracts_panel.gd:96
 msgid "Live now:  %s  ·  %s  ·  %s left"
 msgstr "进行中：  %s  ·  %s  ·  剩余%s"
 
-#: ui/contracts_panel.gd:87
+#: ui/contracts_panel.gd:99
 msgid "Every reward unlocked. Each %d more requests pay a Vintage part's worth of parts."
 msgstr "所有奖励已解锁。每再完成%d个委托，可获得一个古董零件价值的零件。"
 
-#: ui/contracts_panel.gd:90
+#: ui/contracts_panel.gd:102
 msgid "Next unlock in %d request:  %s"
 msgid_plural "Next unlock in %d requests:  %s"
 msgstr[0] "再完成%d个委托解锁：  %s"
 
-#: ui/contracts_panel.gd:122
+#: ui/contracts_panel.gd:142
 msgid "A new request is on its way"
 msgstr "新委托即将到来"
 
-#: ui/contracts_panel.gd:146
+#: ui/contracts_panel.gd:166
 msgid "Claim"
 msgstr "领取"
 
@@ -4597,10 +4722,6 @@ msgstr "[%s] 放置   [%s] 旋转   [%s / %s] 物品   [%s] 拿起   [%s] 完成
 msgid "Picked up: %s. Put it down somewhere else, or leave it in storage."
 msgstr "已拿起：%s。把它放到别处，或者先收进仓库。"
 
-#: ui/glim_bench.gd:59 ui/hub_panel.gd:63 ui/upgrades_panel.gd:144
-msgid "Upgrade"
-msgstr "升级"
-
 #: ui/glim_panel.gd:39
 msgid "GLIM"
 msgstr "GLIM"
@@ -4741,7 +4862,7 @@ msgstr "基地周围的土地已清理干净"
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "的星球已收复  ·  %s / %s 个陆地六角格"
 
-#: ui/goals_panel.gd:231 ui/list_detail.gd:507 ui/objective_card.gd:358
+#: ui/goals_panel.gd:231 ui/list_detail.gd:578 ui/objective_card.gd:358
 msgid "DONE"
 msgstr "完成"
 
@@ -4996,75 +5117,59 @@ msgstr "捆包就绪"
 msgid "◢ BURIED PART %d%%"
 msgstr "◢ 埋藏零件 %d%%"
 
-#: ui/list_detail.gd:110
+#: ui/list_detail.gd:129
 msgid "Nothing here yet. Keep playing."
 msgstr "这里还什么都没有。继续游戏吧。"
 
-#: ui/list_detail.gd:189 ui/list_detail.gd:735
-msgid "Cost"
-msgstr "费用"
-
-#: ui/list_detail.gd:392 ui/list_detail.gd:493 ui/upgrade_card.gd:85
+#: ui/list_detail.gd:460 ui/list_detail.gd:562 ui/upgrade_card.gd:85
 msgid "Buy"
 msgstr "购买"
 
-#: ui/list_detail.gd:497 ui/list_detail.gd:505 ui/list_detail.gd:694
+#: ui/list_detail.gd:566 ui/list_detail.gd:576 ui/list_detail.gd:825
 msgid "LOCKED"
 msgstr "未解锁"
 
-#: ui/list_detail.gd:505
+#: ui/list_detail.gd:576
 msgid "LOCKED.  To unlock: %s"
 msgstr "未解锁。  解锁方法：%s"
 
-#: ui/list_detail.gd:509 ui/profile_picker.gd:97
+#: ui/list_detail.gd:580 ui/profile_picker.gd:97
 msgid "ACTIVE"
 msgstr "进行中"
 
-#: ui/list_detail.gd:528
+#: ui/list_detail.gd:599
 msgid "FREE"
 msgstr "免费"
 
-#: ui/list_detail.gd:662 ui/list_detail.gd:732
-msgid "Level"
-msgstr "等级"
-
-#: ui/list_detail.gd:692
+#: ui/list_detail.gd:823
 msgid "Locked. Keep playing to unlock it."
 msgstr "未解锁。继续玩就能解锁。"
 
-#: ui/list_detail.gd:696
+#: ui/list_detail.gd:827
 msgid "REQUIRES   %s"
 msgstr "需要   %s"
 
-#: ui/list_detail.gd:706
+#: ui/list_detail.gd:837
 msgid "You can buy this now!"
 msgstr "现在可以买了！"
 
-#: ui/list_detail.gd:733
-msgid "Now"
-msgstr "当前"
-
-#: ui/list_detail.gd:734
-msgid "Next"
-msgstr "下一级"
-
-#: ui/list_detail.gd:795
+#: ui/list_detail.gd:926
 msgid "Need %s."
 msgstr "还需要 %s。"
 
-#: ui/list_detail.gd:795 ui/list_detail.gd:807
+#: ui/list_detail.gd:926 ui/list_detail.gd:938
 msgid "%s more %s"
 msgstr "%s %s"
 
-#: ui/list_detail.gd:809
+#: ui/list_detail.gd:940
 msgid "Pick up trash to earn them."
 msgstr "捡垃圾就能赚到。"
 
-#: ui/list_detail.gd:809
+#: ui/list_detail.gd:940
 msgid "Dig up parts and salvage junk to get them."
 msgstr "挖出零件、拆解废料就能得到。"
 
-#: ui/list_detail.gd:812
+#: ui/list_detail.gd:943
 msgid "Need %s. %s"
 msgstr "还差 %s。%s"
 
@@ -5485,11 +5590,6 @@ msgstr "对焦距离"
 msgid "Blur"
 msgstr "模糊"
 
-#: ui/photo_mode.gd:369 ui/photo_panel.gd:243 ui/photo_panel.gd:245
-#: ui/photo_panel.gd:283 ui/settings_panel.gd:725
-msgid "Off"
-msgstr "关"
-
 #: ui/photo_mode.gd:370
 msgid "Exposure"
 msgstr "曝光"
@@ -5597,11 +5697,6 @@ msgstr "拍摄"
 #: ui/photo_panel.gd:98
 msgid "Exit"
 msgstr "退出"
-
-#: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
-#: ui/settings_panel.gd:725
-msgid "On"
-msgstr "开"
 
 #: ui/photo_panel.gd:321
 msgid "RS orbit · LT/RT distance · LB/RB zoom · D-pad roll/height · X capture · Y hide panel · View orbit/free · B exit"
@@ -6520,19 +6615,15 @@ msgstr "还差%s · 约%s"
 msgid "Where it comes from:  %s"
 msgstr "来源：  %s"
 
-#: ui/upgrades_screen.gd:16
-msgid "Research"
-msgstr "研究"
-
 #: ui/upgrades_screen.gd:27
 msgid "BOT BAY"
 msgstr "机器人舱"
 
-#: ui/upgrades_screen.gd:172
+#: ui/upgrades_screen.gd:173
 msgid "WORKBENCH"
 msgstr "工作台"
 
-#: ui/upgrades_screen.gd:298
+#: ui/upgrades_screen.gd:312
 msgid "Not open yet. Keep playing."
 msgstr "尚未开放。继续游戏吧。"
 
