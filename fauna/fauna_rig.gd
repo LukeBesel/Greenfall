@@ -8,22 +8,33 @@ extends Node3D
 ## only shows it. Far or numerous animals stay on the MultiMesh path.
 
 const DIR: String = "res://art/models/fauna/%s.glb"
-const SHELLS: int = 8
+const SHELLS: int = 0
 const SHELL_RANGE: float = 9.0
 ## Render layer for animals (bit 19), so Lumi's cyan hover light can leave them out.
 const LAYER: int = 1 << 18
 ## Target overall height (metres, rest pose incl. ears/antlers) for vendor models; 0 = as built.
-const HEIGHT: Dictionary = {"cat": 0.0, "deer": 1.22, "stag": 1.55, "fox": 0.5, "fennec": 0.36, "arctic_fox": 0.42}
+const HEIGHT: Dictionary = {"cat": 0.0, "deer": 0.0, "stag": 0.0, "fox": 0.0, "fennec": 0.36, "arctic_fox": 0.42}
+## [a6] Ground speed (m/s at scale 1) each gait was keyed for (art/models/fauna/gaits.json, written
+## by build_quad.py): played at speed / that, a planted foot stays where it was put.
+const GAITS: String = "res://art/models/fauna/gaits.json"
+static var _gaits: Dictionary = {}
+
+
+static func gait_speed(p_id: String, action: String) -> float:
+	if _gaits.is_empty():
+		var f := FileAccess.open(GAITS, FileAccess.READ)
+		_gaits = JSON.parse_string(f.get_as_text()) if f else {"-": {}}
+	return float((_gaits.get(p_id, {}) as Dictionary).get(action, 0.0))
 
 ## Cat coats (index = Animal.coat): ginger tabby, black tuxedo, grey tabby, brown tabby,
 ## cream, calico.
 const CAT_COATS: Array[Dictionary] = [
-	{"base": Color(0.88, 0.56, 0.3), "stripe": Color(0.55, 0.25, 0.08), "stripe_amt": 1.0, "white_amt": 0.45, "iris": Color(0.8, 0.64, 0.16)},
-	{"base": Color(0.07, 0.065, 0.07), "stripe": Color(0.05, 0.05, 0.05), "stripe_amt": 0.0, "white_amt": 0.75, "iris": Color(0.6, 0.72, 0.18)},
-	{"base": Color(0.55, 0.56, 0.58), "stripe": Color(0.24, 0.24, 0.26), "stripe_amt": 1.0, "white_amt": 0.35, "iris": Color(0.45, 0.68, 0.3)},
-	{"base": Color(0.55, 0.43, 0.3), "stripe": Color(0.18, 0.13, 0.09), "stripe_amt": 1.0, "white_amt": 0.2, "iris": Color(0.72, 0.58, 0.2)},
-	{"base": Color(0.95, 0.88, 0.76), "stripe": Color(0.86, 0.68, 0.5), "stripe_amt": 0.6, "white_amt": 0.6, "iris": Color(0.35, 0.6, 0.85)},
-	{"base": Color(0.92, 0.6, 0.3), "stripe": Color(0.75, 0.42, 0.18), "stripe_amt": 0.2, "white_amt": 0.8, "iris": Color(0.75, 0.6, 0.2), "patch": Color(0.1, 0.08, 0.07), "patch_amt": 1.0},
+	{"base": Color(0.66, 0.43, 0.24), "stripe": Color(0.47, 0.27, 0.13), "stripe_amt": 0.8, "white_amt": 0.4, "iris": Color(0.55, 0.44, 0.14)},
+	{"base": Color(0.075, 0.07, 0.07), "stripe": Color(0.05, 0.05, 0.05), "stripe_amt": 0.0, "white_amt": 0.62, "iris": Color(0.5, 0.52, 0.16)},
+	{"base": Color(0.43, 0.42, 0.4), "stripe": Color(0.2, 0.2, 0.2), "stripe_amt": 0.85, "white_amt": 0.3, "iris": Color(0.42, 0.5, 0.24)},
+	{"base": Color(0.42, 0.34, 0.25), "stripe": Color(0.16, 0.12, 0.09), "stripe_amt": 0.9, "white_amt": 0.15, "iris": Color(0.56, 0.46, 0.16)},
+	{"base": Color(0.8, 0.76, 0.68), "stripe": Color(0.66, 0.58, 0.47), "stripe_amt": 0.5, "white_amt": 0.5, "iris": Color(0.36, 0.5, 0.6)},
+	{"base": Color(0.68, 0.45, 0.25), "stripe": Color(0.5, 0.3, 0.15), "stripe_amt": 0.2, "white_amt": 0.75, "iris": Color(0.55, 0.45, 0.16), "patch": Color(0.1, 0.085, 0.08), "patch_amt": 1.0},
 ]
 
 static var _scenes: Dictionary = {}
@@ -111,7 +122,8 @@ func _wire(root: Node) -> void:
 			if m2 and m2.resource_name in ["Fur", "FurBaked"]:
 				fur_s = s2
 				baked = m2.resource_name == "FurBaked"
-		if fur_s >= 0 and not str(mi.name).begins_with("Lid") and not str(mi.name).begins_with("LowLid"):
+		# [a6] No fur shells: eight layers of hashed strands read as noise crawling over a toy, not fur.
+		if SHELLS > 0 and fur_s >= 0 and not str(mi.name).begins_with("Lid") and not str(mi.name).begins_with("LowLid"):
 			var sh := MeshInstance3D.new()
 			sh.mesh = mi.mesh
 			sh.skin = mi.skin

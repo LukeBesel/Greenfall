@@ -162,6 +162,8 @@ func setup(p_world: Node) -> void:
 			a.fade = 1.0
 		if DevHooks.has("fauna-report"):
 			print("[fauna] at start: ", census())
+	if DevHooks.has("fauna-tour"):  # [a6] every animal from the play camera, one run
+		FaunaTour.run(self)
 
 
 # --- Planning ----------------------------------------------------------------------------------
@@ -809,21 +811,25 @@ func _drive_rig(a: Animal, xf: Transform3D, dt: float) -> void:
 	var closed: float = 0.0
 	var look: bool = true
 	if a.kind != "cat":
-		# Deer and foxes (Quaternius actions): idle, walk, gallop, grazing.
+		# Deer and foxes: idle, walk, gallop, grazing. [a6] A gait plays at ground speed / the speed
+		# it was keyed for (FaunaRig.gait_speed), so feet do not slide.
+		var gs: float = a.size
 		match a.state:
 			St.GRAZE:
-				r.play("Eating", 1.0, 0.4)
+				r.play("Eating", 1.0, 0.6)
 				look = false
 			St.FLEE:
-				r.play("Gallop", clampf(spd / (6.0 if a.kind == "deer" else 4.5), 0.6, 1.6), 0.2)
+				r.play("Gallop", clampf(spd / maxf(FaunaRig.gait_speed(r.id, "Gallop") * gs, 0.1), 0.6, 1.5), 0.2)
 				look = false
 			_:
 				if spd > 2.0:
-					r.play("Gallop", clampf(spd / 6.0, 0.6, 1.6), 0.25)
+					r.play("Gallop", clampf(spd / maxf(FaunaRig.gait_speed(r.id, "Gallop") * gs, 0.1), 0.6, 1.5), 0.25)
 				elif spd > 0.05:
-					r.play("Walk", clampf(spd / (0.55 if a.kind == "deer" else 0.7), 0.6, 1.8), 0.3)
+					r.play("Walk", clampf(spd / maxf(FaunaRig.gait_speed(r.id, "Walk") * gs, 0.1), 0.5, 1.6), 0.35)
+				elif a.state == St.SIT:
+					r.play("Sit", 1.0, 0.8)
 				else:
-					r.play("Idle", 1.0, 0.4)
+					r.play("Idle", 1.0, 0.5)
 		r.look(a.head_yaw * 0.7 if look else 0.0, 0.0)
 		r.advance(dt)
 		return
@@ -841,10 +847,10 @@ func _drive_rig(a: Animal, xf: Transform3D, dt: float) -> void:
 			r.play("Pet")
 			closed = 1.0
 		_:
-			if spd > 1.1:
-				r.play("Trot", clampf(spd / 1.6, 0.7, 2.2), 0.2)
+			if spd > 0.75:
+				r.play("Trot", clampf(spd / maxf(FaunaRig.gait_speed("cat", "Trot") * a.size, 0.1), 0.6, 1.6), 0.2)
 			elif spd > 0.06:
-				r.play("Walk", clampf(spd / 0.45, 0.5, 2.0), 0.25)
+				r.play("Walk", clampf(spd / maxf(FaunaRig.gait_speed("cat", "Walk") * a.size, 0.1), 0.5, 1.7), 0.3)
 			else:
 				r.play("Sit" if a.state == St.SIT else "Idle")
 	r.set_eyes_closed(closed)
@@ -1643,7 +1649,7 @@ func _update_cat(a: Animal, dt: float) -> void:
 			if to.length() > 1.05:
 				a.target = _lumi_pos - to.normalized() * 1.0
 				var running: bool = to.length() > 4.0
-				_step(a, 1.6 if running else 0.75, dt, 0.05)
+				_step(a, 1.3 if running else 0.5, dt, 0.05)  # [a6] a trot / an easy walk (the gaits' own speeds)
 				a.phase += dt * (16.0 if running else 9.0)
 				a.gait = 0.5
 				a.tail = 0.15
@@ -1660,7 +1666,7 @@ func _update_cat(a: Animal, dt: float) -> void:
 				a.t = _rng.randf_range(3.0, 6.0)
 				a.follow_cool = 30.0 if not a.named else 3.0
 		St.WALK:
-			var arrived: bool = _step(a, 0.6, dt, 0.08)
+			var arrived: bool = _step(a, 0.45, dt, 0.08)
 			a.phase += dt * 8.0
 			a.gait = 0.42
 			a.tail = 0.12
@@ -1994,6 +2000,10 @@ func _batch(model: String) -> MultiMeshInstance3D:
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.use_custom_data = true
+	# [a6] Godot 4.7 Compatibility renderer: a MultiMesh with custom data and no instance colours
+	# hands the shader COLOR = 0, so every shader-rigged animal drew black. White instance colours
+	# cost 4 floats an animal and are right on every renderer (tools/fauna_lineup.tscn shows it).
+	mm.use_colors = true
 	mm.mesh = FaunaModels.mesh(model)
 	mm.instance_count = 8
 	mm.visible_instance_count = 0
@@ -2044,6 +2054,7 @@ func _flush_batches() -> void:
 			mm.instance_count = nearest_po2(list.size())
 		for k: int in list.size():
 			mm.set_instance_transform(k, list[k][0])
+			mm.set_instance_color(k, Color.WHITE)
 			mm.set_instance_custom_data(k, list[k][1])
 		list.clear()
 
