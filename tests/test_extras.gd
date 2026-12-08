@@ -247,6 +247,13 @@ func test_weekly_on_brings_it_back() -> void:
 	assert_eq(Achievements.shown_defs().size(), Achievements.defs().size() - _closed_hidden())  # [v7play]
 
 
-## [v7play] Achievements the Codex hides while the next planet is closed (data/homeward.json closed).
+## [v7play] Achievements the Codex hides while the next planet is closed (data/homeward.json closed),
+## [planets] and the ones the round world has nothing for yet (homeward.json later.achievements).
 func _closed_hidden() -> int:
-	return (Homeward.closed_cfg().get("hide_achievements", []) as Array).size() if Homeward.next_closed() else 0
+	var hide: Dictionary = {}
+	if Homeward.next_closed():
+		for id: Variant in Homeward.closed_cfg().get("hide_achievements", []):
+			hide[str(id)] = true
+	for id: Variant in Homeward.later_cfg().get("achievements", []):
+		hide[str(id)] = true
+	return hide.size()
