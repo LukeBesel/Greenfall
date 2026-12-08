@@ -301,7 +301,7 @@ func setup_sphere(p_env: Environment, p_sun: DirectionalLight3D, p_sky: ShaderMa
 	sky_shader.set_shader_parameter("planet_r", radius_m)
 	moon = DirectionalLight3D.new()
 	moon.name = "Moon"
-	moon.light_color = Color(0.66, 0.76, 1.0)
+	moon.light_color = Color(0.62, 0.71, 0.85)  # [light] the art direction's moon key (#9fb4d8)
 	moon.light_energy = 0.0
 	moon.shadow_enabled = true
 	moon.directional_shadow_max_distance = 50.0
@@ -465,7 +465,7 @@ func _apply_sphere() -> void:
 	if night_tint.a > 0.0:
 		amb = amb.lerp(Color(night_tint.r, night_tint.g, night_tint.b), night_tint.a * night * 0.5)
 	env.ambient_light_color = amb
-	env.tonemap_exposure = lerpf(1.55, 0.98, day) * (1.0 + 0.15 * lift) * (1.0 - 0.2 * nd)  # [art1] day 1.25: pale ground clipped to white
+	env.tonemap_exposure = lerpf(1.55, 0.92, day) * (1.0 + 0.15 * lift) * (1.0 - 0.2 * nd)  # [art1] day 1.25: pale ground clipped to white
 	env.tonemap_exposure *= 1.0 + 0.22 * day * (1.0 - smoothstep(0.1, 0.45, maxf(e1, 0.0)))  # the eye opens up as the sun gets low
 	# [v11film] The opening film's grade (with its dusty sky): a little darker and harder, so the
 	# white landing pad and the pale town hold their shape. It eases off with film_dust.
@@ -485,18 +485,24 @@ func _apply_sphere() -> void:
 	# sun's scatter strongest when it is low, and screen-space reflections for the wet ground.
 	if DevHooks.has("look-fx") and RenderingServer.get_current_rendering_method() == "forward_plus" and not space:
 		env.volumetric_fog_enabled = true
-		env.volumetric_fog_density = lerpf(0.0012, 0.004, haze) * fog_scale * DevHooks.get_f("look-fx", 1.0)
+		# [light] From the code review on the Mac branch (docs/art/mac/LOOKFX.md there; arithmetic, not
+		# frames: this path has still never been seen). The fog ran 260 m but the sun's shadow reaches
+		# 80-120 m, so past that it was a flat veil with no shafts: it now ends at 140 m. At haze 1 the
+		# old density left 35% of the far town at 260 m on top of the depth fog; 0.003 over 140 m leaves
+		# 66%. At night the moon's scatter and the injected ambient lifted the blacks to a blue-grey
+		# veil under an exposure of 1.5 and more: both fade with the daylight.
+		env.volumetric_fog_density = lerpf(0.0012, 0.003, haze) * fog_scale * DevHooks.get_f("look-fx", 1.0) * lerpf(0.5, 1.0, day)
 		env.volumetric_fog_albedo = Color(0.9, 0.9, 0.95).lerp(Color(1.0, 0.9, 0.78), haze)
-		env.volumetric_fog_anisotropy = 0.75
-		env.volumetric_fog_length = 260.0
+		env.volumetric_fog_anisotropy = 0.6
+		env.volumetric_fog_length = 140.0
 		env.volumetric_fog_sky_affect = 0.0
-		env.volumetric_fog_ambient_inject = 0.15
-		sun.light_volumetric_fog_energy = lerpf(0.6, 2.2, low_sun)
+		env.volumetric_fog_ambient_inject = lerpf(0.05, 0.15, day)
+		sun.light_volumetric_fog_energy = lerpf(0.6, 1.5, low_sun)
 		companion.light_volumetric_fog_energy = 0.0
-		moon.light_volumetric_fog_energy = 0.4
+		moon.light_volumetric_fog_energy = 0.15
 		env.ssr_enabled = true
 		env.ssr_max_steps = 48
-		env.ssr_fade_in = 0.15
+		env.ssr_fade_in = 0.3
 		env.ssr_fade_out = 2.0
 		env.ssr_depth_tolerance = 0.3
 	env.fog_density = lerpf(0.0005, 0.0014, haze) * fog_scale  # [v5look] a real haze in Act 1

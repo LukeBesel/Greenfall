@@ -33,8 +33,8 @@ uniform float ripple_far = 250.0;
 
 const vec3 CLEAR_DEEP = vec3(0.008, 0.05, 0.07);
 const vec3 CLEAR_SHALLOW = vec3(0.03, 0.16, 0.15);
-const vec3 MURKY_DEEP = vec3(0.045, 0.055, 0.03);
-const vec3 MURKY_SHALLOW = vec3(0.09, 0.095, 0.05);
+const vec3 MURKY_DEEP = vec3(0.036, 0.046, 0.04);  // [light] grey-green, not khaki
+const vec3 MURKY_SHALLOW = vec3(0.075, 0.085, 0.07);
 
 varying vec3 wpos;
 
@@ -119,8 +119,8 @@ void fragment() {
 	// Foam along the waterline: a soft band that breathes with the waves.
 	float fn = vnoise(wpos * 1.7 + vec3(0.0, TIME * 0.25, 0.0));
 	float foam = smoothstep(0.62, 0.95, shore + (fn - 0.5) * 0.35 + 0.06 * sin(TIME * 1.3 + dot(wpos, vec3(0.4, 0.3, 0.5))));
-	vec3 foam_c = mix(vec3(0.42, 0.39, 0.3), vec3(0.78, 0.85, 0.84), c);
-	ALBEDO = mix(col, foam_c, foam * mix(0.5, 0.6, c));
+	vec3 foam_c = mix(vec3(0.5, 0.5, 0.44), vec3(0.78, 0.85, 0.84), c);  // [light] the shore line reads on dirty water too
+	ALBEDO = mix(col, foam_c, foam * mix(0.62, 0.6, c));
 	ROUGHNESS = 1.0;
 	METALLIC = 0.0;
 	SPECULAR = 0.0;
@@ -132,7 +132,7 @@ void fragment() {
 	vec3 sky = mix(sky_hor, sky_zen, mix(0.3, 0.05, sky_low) + mix(0.7, 0.95, sky_low) * smoothstep(0.0, 0.45, el));  // blue-leaning by day: the dusty horizon alone read as concrete
 	// [art1] sky_zen / sky_hor already are the night colours at night; the old extra 0.25 left the
 	// night lake black. Calm night water mirrors more of the low sky than the capped day value.
-	vec3 em = sky * min(fres, mix(0.9, mix(0.6, 0.85, sky_low), sky_day)) * mix(0.55, 0.62, c) * (1.0 - foam * 0.8) * mix(1.5, 1.0, sky_day);
+	vec3 em = sky * min(fres, mix(0.9, mix(0.8, 0.88, sky_low), sky_day)) * mix(0.7, 0.72, c) * (1.0 - foam * 0.8) * mix(1.5, 1.0, sky_day);
 	// Sun glints on the wave facets (and a broad sheen), only with the sun up.
 	vec3 h = normalize(sun_dir + vw);
 	float nh = clamp(dot(nw, h), 0.0, 1.0);

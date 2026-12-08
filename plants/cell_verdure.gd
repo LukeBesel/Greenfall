@@ -562,13 +562,14 @@ func _write_block(c: int, deadline_us: int = 0x7FFFFFFFFFFFFFFF) -> bool:
 				var h: float = (0.4 + 0.45 * s) * gg * (0.8 + 0.4 * rr)
 				sc = Vector3(0.7, h, 0.7) if nm == "grass_b" else Vector3(0.7, h * 0.75, 0.7)
 			C_FLOWER:
+				# small and few (the art direction): a third of the spots at Blooming, two thirds from Lush
 				var s: float = smoothstep(0.1, 0.4, k) * bloom
-				if s <= 0.0:
+				if s <= 0.0 or fmod(rr * 7.0, 1.0) > 0.34 + 0.33 * lush:
 					continue
 				var kind: int = _area_pick(o, 0.045, 3.1, FloraKit.FLOWERS.size(), rr)
 				nm = FloraKit.FLOWERS[kind]
 				tint = PETALS[(_area_pick(o, 0.06, 9.7, PETALS.size(), rr) + kind) % PETALS.size()]
-				var fs: float = (0.45 + 0.55 * s) * (0.7 if kind != 3 else 0.9)
+				var fs: float = (0.4 + 0.6 * s) * (0.6 if kind != 3 else 0.85)
 				sc = Vector3(fs, fs, fs)
 			C_MOSS:
 				var s: float = smoothstep(-0.45, -0.2, k) * smoothstep(0.0, 0.08, g)
