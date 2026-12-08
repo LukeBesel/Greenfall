@@ -145,6 +145,16 @@ func test_one_cd_per_base_and_the_rubble_gives_the_rest() -> void:
 		assert_eq(left, hidden, "%s: what the rubble leaves is exactly what the bases hide" % pid)
 
 
+func test_the_shelf_names_a_base_by_the_town_lumi_saw() -> void:
+	assert_eq(TreasureShelf.base_label("verdance", 0, "tin_rocket"), HubPlan.hub_name("verdance", 0), "Verdance's bases have names")
+	var plain: String = TreasureShelf.base_label("ochre", 0, "lunch_tin")
+	assert_string_contains(plain, Tunes.planet_name("ochre"), "before a visit: the world and base number")
+	GameState.flags["treasure_spots"] = {"lunch_tin": {"hub": 0, "hex": 3, "pos": [0, 1, 0], "yaw": 0.0, "place": "Rustmouth"}}
+	assert_eq(Treasures.place("lunch_tin"), "Rustmouth")
+	assert_eq(TreasureShelf.base_label("ochre", 0, "lunch_tin"), "Rustmouth", "after: the town's own name")
+	assert_eq(TreasureShelf.base_label("ochre", 0), plain, "no id, no guess")
+
+
 func test_a_cd_is_kept_through_the_song_list() -> void:
 	var cds: Array[Dictionary] = Treasures.cds("verdance")
 	if cds.is_empty():

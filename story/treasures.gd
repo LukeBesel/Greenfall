@@ -20,6 +20,7 @@ static var _cfg: Dictionary = {}
 
 var world: Node
 var hub_index: int = 0
+var _named: bool = false  # this base's town name is saved with its finds (_name_spots)
 var frame_cells := PackedInt32Array()
 var planet: String = "verdance"
 var placed: Array[Dictionary] = []  # {id, def, node, hex, glint}
@@ -204,6 +205,47 @@ func setup() -> void:
 
 
 ## A spot chosen once and saved (flags.treasure_spots): it never moves, whatever gets cleaned.
+## This base's name as the player sees it, when the planet's data has none (other worlds name
+## their bases from the globe's towns). "" when it would only say "Base N".
+func _here_name() -> String:
+	if HubPlan.hub_name(planet, hub_index) != "" or world == null:
+		return ""
+	var st: Node = world.get_node_or_null("OrbitSites")
+	if not (st is OrbitSites):
+		return ""
+	var n: String = (st as OrbitSites).site_name(hub_index)
+	return "" if n == tr("Base %d") % hub_index else n
+
+
+## Saves this base's town name with every find planned here, once the sites know it (they wire up
+## after the hub is built): the shelf then says "Found in Rustmouth", not "Ochre, base 2".
+func _name_spots() -> void:
+	if HubPlan.hub_name(planet, hub_index) != "":
+		_named = true  # Verdance's bases have names of their own
+		return
+	var n: String = _here_name()
+	if n == "":
+		return
+	_named = true
+	var spots: Variant = GameState.flags.get("treasure_spots")
+	if not (spots is Dictionary):
+		return
+	for id: String in (spots as Dictionary):
+		var v: Variant = (spots as Dictionary)[id]
+		var pid: String = Tunes.found_on(id.substr(3)) if id.begins_with("cd:") else planet_of(id)
+		if v is Dictionary and int((v as Dictionary).get("hub", -1)) == hub_index and pid == planet:
+			(v as Dictionary)["place"] = n
+	print("[treasures] %s hub %d is %s" % [planet, hub_index, n])
+
+
+## Where a find lies, by the name its base had on the first visit ("" before that).
+static func place(id: String) -> String:
+	var spots: Variant = GameState.flags.get("treasure_spots")
+	if not (spots is Dictionary) or not ((spots as Dictionary).get(id) is Dictionary):
+		return ""
+	return str(((spots as Dictionary)[id] as Dictionary).get("place", ""))
+
+
 func _saved_spot(spots: Dictionary, id: String) -> Dictionary:
 	var v: Variant = spots.get(id)
 	if not (v is Dictionary) or int((v as Dictionary).get("hub", -1)) != hub_index:
@@ -276,6 +318,8 @@ func _shown(e: Dictionary) -> bool:
 
 
 func _refresh() -> void:
+	if not _named:
+		_name_spots()
 	for e: Dictionary in placed.duplicate():
 		if not is_instance_valid(e["node"]) or bool(e.get("taken", false)):
 			continue
@@ -385,7 +429,8 @@ func _pick(e: Dictionary) -> void:
 	var model: Node = patch.get("model") if patch else null
 	if model and model.has_method("beam_at"):
 		model.call("beam_at", n.global_position, false)
-	Audio.play("servo", 1.4, -12.0)
+	# [sound] the sound thread's find / cd_case (PR 54); the old servo until that is in
+	_sfx("cd_case" if (e["def"] as Dictionary).has("cd") else "find", 1.0, -6.0, "servo", 1.4, -12.0)
 	var from: Vector3 = n.global_position
 	var s0: Vector3 = n.scale
 	var tw := create_tween()
@@ -412,7 +457,8 @@ func _kept(e: Dictionary) -> void:
 	if not keep(id):
 		return
 	print("[treasures] kept %s (%d / %d on %s)" % [id, found_on(planet), total_on(planet), planet])
-	Audio.play("chime", 0.9, -10.0)
+	if not Audio.has_sound("find"):
+		Audio.play("chime", 0.9, -10.0)
 	EventBus.toast.emit(tr("Found: %s. Kept in Pause > Keepsakes > Treasures.") % tr(str(d.get("name", id))), "story")
 	if set_done(planet):
 		_open_set_letter.call_deferred()
@@ -422,8 +468,17 @@ func _kept_cd(song_id: String) -> void:
 	if not Tunes.grant(song_id, true):
 		return
 	print("[treasures] CD kept: %s" % song_id)
-	Audio.play("chime", 1.05, -10.0)
+	if not Audio.has_sound("cd_case"):
+		Audio.play("chime", 1.05, -10.0)
 	EventBus.toast.emit(tr("New CD: %s. Press %s to play it any time.") % [tr(Tunes.title(song_id)), Settings.glyph(TunesPicker.ACTION)], "story")
+
+
+## One sound, or the older one where this build does not have it yet.
+static func _sfx(sound: String, pitch: float, db: float, old: String, old_pitch: float, old_db: float) -> void:
+	if Audio.has_sound(sound):
+		Audio.play(sound, pitch, db)
+	elif old != "":
+		Audio.play(old, old_pitch, old_db)
 
 
 ## The last of a planet's treasures: its letter opens once, a moment after the pickup.
@@ -440,6 +495,7 @@ func _open_set_letter() -> void:
 	var so: Node = world.get("orbit")
 	if so and so.has_method("set_input"):
 		so.call("set_input", false)
+	_sfx("find_rare", 1.0, -6.0, "", 1.0, 0.0)  # [sound] the whole set: the Greenfall motif, once
 	(dv as DocumentView).show_doc(doc)
 
 

@@ -88,13 +88,18 @@ static func build(panel: Node, body: Control, set_first: Callable, rebuild: Call
 	var have: bool = Treasures.is_found(selected)
 	rv.add_child(_turntable(str(d0.get("kind", "")), BIG, have, 0.22))
 	rv.add_child(UITheme.label(_t(str(d0.get("name", ""))) if have else _t("Not found yet"), 20, UITheme.CREAM if have else UITheme.MUTED))
-	var base: String = base_label(pid, int(d0.get("site", 0)))
+	var base: String = base_label(pid, int(d0.get("site", 0)), selected)
 	if have:
 		rv.add_child(UITheme.label(_t("Found in %s") % base, 12, LABEL_COL))
 		var note := PanelContainer.new()
 		note.add_theme_stylebox_override("panel", UITheme.box(Color(0.93, 0.9, 0.82, 0.92), Color(0, 0, 0, 0), 0, 2, 12))
 		rv.add_child(note)
-		note.add_child(_wrap(_t(str(d0.get("note", ""))), 15, Color(0.17, 0.16, 0.15)))
+		var nl: Label = _wrap(_t(str(d0.get("note", ""))), 15, Color(0.17, 0.16, 0.15))
+		nl.add_theme_constant_override("outline_size", 0)  # ink on paper: no glow round the letters
+		nl.add_theme_constant_override("shadow_outline_size", 0)
+		nl.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
+		nl.add_theme_constant_override("line_spacing", 3)
+		note.add_child(nl)
 	else:
 		rv.add_child(_wrap(_t(str(d0.get("hint", ""))), 14, UITheme.MUTED))
 	var spacer := Control.new()
@@ -139,8 +144,10 @@ static func shelf_planets(here: String) -> Array[String]:
 
 
 ## A base's name, or "Ochre, base 2" on a world without named bases.
-static func base_label(pid: String, site: int) -> String:
+static func base_label(pid: String, site: int, id: String = "") -> String:
 	var n: String = HubPlan.hub_name(pid, site)
+	if n == "" and id != "":
+		n = Treasures.place(id)  # the base's town name, once Lumi has been there
 	return n if n != "" else _t("%s, base %d") % [Tunes.planet_name(pid), site + 1]
 
 
@@ -173,12 +180,15 @@ static func _card(pid: String, d: Dictionary, rebuild: Callable) -> Button:
 	name_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	name_l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_child(name_l)
-	var where: Label = UITheme.label(base_label(pid, int(d.get("site", 0))), 11, LABEL_COL)
+	var where: Label = UITheme.label(base_label(pid, int(d.get("site", 0)), id), 11, LABEL_COL)
 	where.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	where.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_child(where)
 	b.pressed.connect(func() -> void:
-		Audio.play("click", 1.0, -8.0)
+		if have and Audio.has_sound("shelf_set"):
+			Audio.play("shelf_set", 1.0, -8.0)  # [sound] a found thing set down on the shelf (PR 54)
+		else:
+			Audio.play("click", 1.0, -8.0)
 		selected = id
 		rebuild.call())
 	return b
