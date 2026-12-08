@@ -405,7 +405,7 @@ msgstr "最高ティア"
 msgid "Needs the Rocket Cargo research"
 msgstr "研究「ロケット貨物」が必要"
 
-#: automation/rocket_tiers.gd:62 systems/homeward.gd:596
+#: automation/rocket_tiers.gd:62 systems/homeward.gd:632
 msgid "Not enough cubes or parts"
 msgstr "キューブかパーツが足りない"
 
@@ -1667,8 +1667,7 @@ msgstr "プレイを続ける：最初の地区は基地レベル %d のまま�
 msgid "%dh %02dm"
 msgstr "%d時間%02d分"
 
-#: steam/demo_end_screen.gd:124 systems/remote_progress.gd:312 ui/globe_view.gd:758
-#: ui/upgrade_card.gd:260
+#: steam/demo_end_screen.gd:124 ui/globe_view.gd:758 ui/upgrade_card.gd:260
 msgid "%d min"
 msgstr "%d 分"
 
@@ -2674,75 +2673,75 @@ msgstr "ほかの惑星を %d%% まで復元（最高 %d%%）"
 msgid "Needs %s: found on %s"
 msgstr "%s が必要：%s で見つかる"
 
-#: systems/homeward.gd:431
+#: systems/homeward.gd:467
 msgid "New tech: %s. %s"
 msgstr "新技術：%s。%s"
 
-#: systems/homeward.gd:484
+#: systems/homeward.gd:520
 msgid "Needs the %s drive"
 msgstr "%s 推進が必要"
 
-#: systems/homeward.gd:486
+#: systems/homeward.gd:522
 msgid "No chart yet: restore %s to %d%%"
 msgstr "まだ星図がない：%s を %d%% まで再生しよう"
 
-#: systems/homeward.gd:580
+#: systems/homeward.gd:616
 msgid "The Homeward rocket is built"
 msgstr "帰郷ロケットは完成した"
 
-#: systems/homeward.gd:583 systems/museum.gd:117
+#: systems/homeward.gd:619 systems/museum.gd:117
 msgid "The Cradle has to answer first (Cradle Returns)"
 msgstr "まず Cradle が応答する必要がある（Cradle号の帰還）"
 
-#: systems/homeward.gd:588
+#: systems/homeward.gd:624
 msgid "Needs full fuel and power. %s"
 msgstr "燃料とパワーを満タンにする必要がある。%s"
 
-#: systems/homeward.gd:590
+#: systems/homeward.gd:626
 msgid "Needs %d planet relics (%d)"
 msgstr "惑星の遺物が %d 個必要（%d）"
 
-#: systems/homeward.gd:592
+#: systems/homeward.gd:628
 msgid "Restore every planet first (%d%%)"
 msgstr "まずすべての惑星を再生しよう（%d%%）"
 
-#: systems/homeward.gd:594
+#: systems/homeward.gd:630
 msgid "Build it at Verdance's Cradle Returns"
 msgstr "Verdance の Cradle号の帰還で建造しよう"
 
-#: systems/homeward.gd:610
+#: systems/homeward.gd:646
 msgid "Rocket drive built: %s."
 msgstr "ロケット推進を建造：%s。"
 
-#: systems/homeward_director.gd:337
+#: systems/homeward_director.gd:342
 msgid "Intercepted: %s"
 msgstr "傍受：%s"
 
-#: systems/homeward_director.gd:352
+#: systems/homeward_director.gd:357
 msgid "%s: %s"
 msgstr "%s：%s"
 
-#: systems/homeward_director.gd:362
+#: systems/homeward_director.gd:367
 msgid "%s is restored. System: %d%%."
 msgstr "%s が再生した。星系：%d%%。"
 
-#: systems/homeward_director.gd:365
+#: systems/homeward_director.gd:370
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "遺物：%s。家宝の選択 +1（アークブリッジ）。"
 
-#: systems/homeward_director.gd:373
+#: systems/homeward_director.gd:378
 msgid "Every planet in the system is alive. The Settlers will wake to five green worlds."
 msgstr "星系のすべての惑星が生き返った。入植者たちは五つの緑の世界で目を覚ます。"
 
-#: systems/homeward_director.gd:569
+#: systems/homeward_director.gd:574
 msgid "E   launch home"
 msgstr "E   ふるさとへ発射"
 
-#: systems/homeward_director.gd:569
+#: systems/homeward_director.gd:574
 msgid "E   plant the last seed"
 msgstr "E   最後の種を植える"
 
-#: systems/homeward_director.gd:580
+#: systems/homeward_director.gd:585
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "最後の種が土に入った。準備は全部できた。もう一度ここで {interact} を押すと、ふるさとへ発射する。"
 
@@ -2899,19 +2898,23 @@ msgstr "フレームレート確認の結果、下げました"
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "なめらかに動くようグラフィックを%sに設定しました。設定で変更できます。"
 
-#: systems/remote_progress.gd:313
-msgid "While you were on another planet (%s of play), your robots here earned %s cubes."
-msgstr "別の星にいるあいだ（プレイ時間 %s）、ここのロボットが %s キューブかせいだよ。"
+#: systems/remote_progress.gd:497
+msgid "Your robots kept working on %s while we were away. %s."
+msgstr "私たちが留守の間も、ロボットたちは%sで働き続けていたよ。%s。"
 
-#: systems/remote_progress.gd:325
+#: systems/remote_progress.gd:499
+msgid "Your robots cleaned %s%% of %s while we were away. %s."
+msgstr "私たちが留守の間に、ロボットたちが%s%%ぶん%sをきれいにしたよ。%s。"
+
+#: systems/remote_progress.gd:511
 msgid "No world in view."
 msgstr "視界に世界がない。"
 
-#: systems/remote_progress.gd:327
+#: systems/remote_progress.gd:513
 msgid "A care package is already on its way."
 msgstr "支援物資はもう向かっている。"
 
-#: systems/remote_progress.gd:329
+#: systems/remote_progress.gd:515
 msgid "Needs %s cubes."
 msgstr "%s キューブが必要。"
 
@@ -6306,11 +6309,21 @@ msgstr "訪れたことのある世界を選ぶと、そこのクルーを見ら
 msgid "No other world visited yet. Visit another world, then come back to watch its crew."
 msgstr "まだ他の世界を訪れていない。別の世界を訪れてから戻ってくると、そのクルーの様子が見られるよ。"
 
-#: ui/telescope_view.gd:477
+#: ui/telescope_view.gd:480
 msgid "Spotted %s: it now shows on the system map"
 msgstr "%s を発見：星系マップに表示されるようになった"
 
-#: ui/telescope_view.gd:480
+#: ui/telescope_view.gd:485
+msgid ""
+"%s\n"
+"Planet %d%% clean · %d robots\n"
+"Last visit %s"
+msgstr ""
+"%s\n"
+"惑星 %d%% きれい · ロボット %d 台\n"
+"最後の訪問 %s"
+
+#: ui/telescope_view.gd:487
 msgid ""
 "%s\n"
 "District %d%% clean · %d robots\n"
@@ -6320,7 +6333,7 @@ msgstr ""
 "地区 %d%% きれい · ロボット %d 台\n"
 "最終訪問 %s"
 
-#: ui/telescope_view.gd:482
+#: ui/telescope_view.gd:489
 msgid ""
 "%s\n"
 "You are here."
@@ -6328,7 +6341,7 @@ msgstr ""
 "%s\n"
 "ここにいる。"
 
-#: ui/telescope_view.gd:485
+#: ui/telescope_view.gd:492
 msgid ""
 "An unknown world.\n"
 "Too faint to chart yet."
@@ -6336,7 +6349,7 @@ msgstr ""
 "未知の世界。\n"
 "まだ暗すぎて記録できない。"
 
-#: ui/telescope_view.gd:485
+#: ui/telescope_view.gd:492
 msgid ""
 "%s\n"
 "Charted. No landing yet."
@@ -6344,51 +6357,63 @@ msgstr ""
 "%s\n"
 "記録済み。まだ着陸していない。"
 
-#: ui/telescope_view.gd:492
+#: ui/telescope_view.gd:499
 msgid "You stand on %s."
 msgstr "いまは %s にいる。"
 
-#: ui/telescope_view.gd:492
+#: ui/telescope_view.gd:499
 msgid "%s: nobody of yours down there yet."
 msgstr "%s：まだ仲間は誰もいない。"
 
-#: ui/telescope_view.gd:506
+#: ui/telescope_view.gd:513
 msgid "unknown"
 msgstr "不明"
 
-#: ui/telescope_view.gd:509
+#: ui/telescope_view.gd:516
 msgid "%d min ago"
 msgstr "%d 分前"
 
-#: ui/telescope_view.gd:511
+#: ui/telescope_view.gd:518
 msgid "%.1f h ago"
 msgstr "%.1f 時間前"
 
-#: ui/telescope_view.gd:512
+#: ui/telescope_view.gd:519
 msgid "%d days ago"
 msgstr "%d 日前"
 
-#: ui/telescope_view.gd:602
+#: ui/telescope_view.gd:609
 msgid "TELESCOPE  ·  %s"
 msgstr "望遠鏡  ·  %s"
 
-#: ui/telescope_view.gd:603
+#: ui/telescope_view.gd:610
 msgid "◀ Look"
 msgstr "◀ 視点"
 
-#: ui/telescope_view.gd:604
+#: ui/telescope_view.gd:611
 msgid "Look ▶"
 msgstr "視点 ▶"
 
-#: ui/telescope_view.gd:606
+#: ui/telescope_view.gd:613
 msgid "Back to system"
 msgstr "星系に戻る"
 
-#: ui/telescope_view.gd:607
+#: ui/telescope_view.gd:614
 msgid "Right stick or drag: turn and zoom.  Hold something in the reticle to log it."
 msgstr "右スティックかドラッグ：回転とズーム。  照準に何かをとらえ続けると記録できる。"
 
-#: ui/telescope_view.gd:653
+#: ui/telescope_view.gd:661
+msgid ""
+"PLANET     %s\n"
+"CLEAN      %.2f%%\n"
+"ROBOTS     %d active of %d\n"
+"LAST VISIT %s"
+msgstr ""
+"惑星       %s\n"
+"きれい     %.2f%%\n"
+"ロボット   %d / %d 稼働中\n"
+"最後の訪問 %s"
+
+#: ui/telescope_view.gd:664
 msgid ""
 "PLANET     %s\n"
 "DISTRICT   %.2f%% clean\n"
@@ -6400,7 +6425,7 @@ msgstr ""
 "ロボット   %d / %d 台が稼働中\n"
 "最終訪問   %s"
 
-#: ui/telescope_view.gd:656
+#: ui/telescope_view.gd:667
 msgid ""
 "\n"
 "CARE PACKAGE  %d:%02d left"
@@ -6408,7 +6433,7 @@ msgstr ""
 "\n"
 "支援物資  残り %d:%02d"
 
-#: ui/telescope_view.gd:657
+#: ui/telescope_view.gd:668
 msgid ""
 "Your robots there work while you play here.\n"
 "Waiting for you: %s cubes%s"
@@ -6416,23 +6441,23 @@ msgstr ""
 "ここで遊んでいるあいだ、あっちのロボットも働くよ。\n"
 "待っているキューブ：%s%s"
 
-#: ui/telescope_view.gd:660
+#: ui/telescope_view.gd:671
 msgid "Send a care package (%s cubes)"
 msgstr "支援物資を送る（%s キューブ）"
 
-#: ui/telescope_view.gd:674
+#: ui/telescope_view.gd:685
 msgid "Care package away. The crew on %s works at double speed for %d minutes."
 msgstr "支援物資を送った。%s のクルーが %d 分間、倍の速さで働く。"
 
-#: ui/telescope_view.gd:757
+#: ui/telescope_view.gd:768
 msgid "Deer"
 msgstr "シカ"
 
-#: ui/telescope_view.gd:758
+#: ui/telescope_view.gd:769
 msgid "Logged through the telescope: %s. New Codex entry."
 msgstr "望遠鏡で記録：%s。図鑑に新しい項目。"
 
-#: ui/telescope_view.gd:759
+#: ui/telescope_view.gd:770
 msgid "Codex: %s"
 msgstr "図鑑：%s"
 
@@ -16660,6 +16685,9 @@ msgstr "あのガントリーは、お金が尽きたとき採掘船団をスク
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いている。帳簿は閉じたわ、{name}。私たちで収支を合わせた。"
+
+#~ msgid "While you were on another planet (%s of play), your robots here earned %s cubes."
+#~ msgstr "別の星にいるあいだ（プレイ時間 %s）、ここのロボットが %s キューブかせいだよ。"
 
 #~ msgid "While you were away, your robots earned %s cubes."
 #~ msgstr "るすの間に、ロボットがキューブを%s個かせいだ。"

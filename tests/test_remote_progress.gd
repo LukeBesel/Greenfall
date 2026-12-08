@@ -346,3 +346,13 @@ func test_estimate_gain_reads_the_planet_save() -> void:
 	RemoteProgress._snaps.clear()
 	RemoteProgress._gains.clear()
 
+
+## The one line on landing: the planet % the robots cleaned and what they earned.
+func test_arrival_line_says_the_planet_pct_and_the_cubes() -> void:
+	var t: String = RemoteProgress.arrival_text({"cubes": 1240.0, "waiting_value": 0.0, "pct_gain": 0.04}, "Verdance")
+	assert_string_contains(t, "4%")
+	assert_string_contains(t, "Verdance")
+	assert_string_contains(t, Currencies.display_name("cubes"))
+	assert_false(t.to_lower().contains("while you were away"), "Lumi and WREN were away together")
+	var t2: String = RemoteProgress.arrival_text({"cubes": 50.0, "waiting_value": 0.0, "pct_gain": 0.0}, "Verdance")
+	assert_false(t2.contains("%"), "no 0% claim when no hex turned clean")

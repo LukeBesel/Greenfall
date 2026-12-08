@@ -485,11 +485,18 @@ static func arrive(crews: OrbitCrews) -> Dictionary:
 	return res
 
 
-static func arrival_text(res: Dictionary) -> String:
+## [away] The one line on landing after a stay elsewhere that paid something (a toast, never also
+## WREN): how much of the planet the robots cleaned (the HUD's planet %) and what they earned.
+static func arrival_text(res: Dictionary, planet: String = "") -> String:
 	var pay: float = float(res.get("cubes", 0.0)) + float(res.get("waiting_value", 0.0))
-	var t: float = float(res.get("elapsed", 0.0))
-	var when: String = (TranslationServer.translate("%d min") % int(t / 60.0)) if t < 3600.0 else ("%.1f h" % (t / 3600.0))
-	return TranslationServer.translate("While you were on another planet (%s of play), your robots here earned %s cubes.") % [when, Settings.fmt(BigNum.from_float(pay))]
+	if planet == "":
+		planet = TranslationServer.translate(str(Economy.planet.get("name", "Verdance")))
+	var money: String = "+%s %s" % [Settings.fmt(BigNum.from_float(pay)), Currencies.display_name("cubes")]
+	var pct: float = float(res.get("pct_gain", 0.0)) * 100.0
+	if pct < 0.05:
+		return TranslationServer.translate("Your robots kept working on %s while we were away. %s.") % [planet, money]
+	var pct_s: String = str(roundi(pct)) if pct >= 1.0 else "%.1f" % pct
+	return TranslationServer.translate("Your robots cleaned %s%% of %s while we were away. %s.") % [pct_s, planet, money]
 
 
 # --- Care package ------------------------------------------------------------------------------

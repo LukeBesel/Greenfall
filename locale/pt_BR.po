@@ -405,7 +405,7 @@ msgstr "Nível máximo"
 msgid "Needs the Rocket Cargo research"
 msgstr "Requer a pesquisa Carga de Foguete"
 
-#: automation/rocket_tiers.gd:62 systems/homeward.gd:596
+#: automation/rocket_tiers.gd:62 systems/homeward.gd:632
 msgid "Not enough cubes or parts"
 msgstr "Cubos ou peças insuficientes"
 
@@ -1673,8 +1673,7 @@ msgstr "Continuar jogando: o primeiro distrito continua aberto, com a base no n�
 msgid "%dh %02dm"
 msgstr "%dh %02dm"
 
-#: steam/demo_end_screen.gd:124 systems/remote_progress.gd:312 ui/globe_view.gd:758
-#: ui/upgrade_card.gd:260
+#: steam/demo_end_screen.gd:124 ui/globe_view.gd:758 ui/upgrade_card.gd:260
 msgid "%d min"
 msgstr "%d min"
 
@@ -2680,75 +2679,75 @@ msgstr "Restaure outro planeta a %d%% (melhor %d%%)"
 msgid "Needs %s: found on %s"
 msgstr "Precisa de %s: encontrado em %s"
 
-#: systems/homeward.gd:431
+#: systems/homeward.gd:467
 msgid "New tech: %s. %s"
 msgstr "Nova tecnologia: %s. %s"
 
-#: systems/homeward.gd:484
+#: systems/homeward.gd:520
 msgid "Needs the %s drive"
 msgstr "Precisa do propulsor %s"
 
-#: systems/homeward.gd:486
+#: systems/homeward.gd:522
 msgid "No chart yet: restore %s to %d%%"
 msgstr "Ainda sem carta: restaure %s até %d%%"
 
-#: systems/homeward.gd:580
+#: systems/homeward.gd:616
 msgid "The Homeward rocket is built"
 msgstr "O foguete do Regresso está construído"
 
-#: systems/homeward.gd:583 systems/museum.gd:117
+#: systems/homeward.gd:619 systems/museum.gd:117
 msgid "The Cradle has to answer first (Cradle Returns)"
 msgstr "A Cradle precisa responder primeiro (Retorno da Cradle)"
 
-#: systems/homeward.gd:588
+#: systems/homeward.gd:624
 msgid "Needs full fuel and power. %s"
 msgstr "Precisa de combustível e energia cheios. %s"
 
-#: systems/homeward.gd:590
+#: systems/homeward.gd:626
 msgid "Needs %d planet relics (%d)"
 msgstr "Precisa de %d artefatos planetários (%d)"
 
-#: systems/homeward.gd:592
+#: systems/homeward.gd:628
 msgid "Restore every planet first (%d%%)"
 msgstr "Restaure todos os planetas primeiro (%d%%)"
 
-#: systems/homeward.gd:594
+#: systems/homeward.gd:630
 msgid "Build it at Verdance's Cradle Returns"
 msgstr "Construa no Retorno da Cradle, em Verdance"
 
-#: systems/homeward.gd:610
+#: systems/homeward.gd:646
 msgid "Rocket drive built: %s."
 msgstr "Propulsor construído: %s."
 
-#: systems/homeward_director.gd:337
+#: systems/homeward_director.gd:342
 msgid "Intercepted: %s"
 msgstr "Interceptado: %s"
 
-#: systems/homeward_director.gd:352
+#: systems/homeward_director.gd:357
 msgid "%s: %s"
 msgstr "%s: %s"
 
-#: systems/homeward_director.gd:362
+#: systems/homeward_director.gd:367
 msgid "%s is restored. System: %d%%."
 msgstr "%s está restaurado. Sistema: %d%%."
 
-#: systems/homeward_director.gd:365
+#: systems/homeward_director.gd:370
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "Artefato: %s. Escolha de relíquia +1 (Ponte da Arca)."
 
-#: systems/homeward_director.gd:373
+#: systems/homeward_director.gd:378
 msgid "Every planet in the system is alive. The Settlers will wake to five green worlds."
 msgstr "Todos os planetas do sistema estão vivos. Os Colonos vão acordar diante de cinco mundos verdes."
 
-#: systems/homeward_director.gd:569
+#: systems/homeward_director.gd:574
 msgid "E   launch home"
 msgstr "E   decolar para casa"
 
-#: systems/homeward_director.gd:569
+#: systems/homeward_director.gd:574
 msgid "E   plant the last seed"
 msgstr "E   plantar a última semente"
 
-#: systems/homeward_director.gd:580
+#: systems/homeward_director.gd:585
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "A última semente está na terra. Está tudo pronto. Aperte {interact} aqui de novo para decolar para casa."
 
@@ -2911,19 +2910,23 @@ msgstr "reduzido após checar a taxa de quadros"
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "Gráficos em %s para manter tudo fluido. Dá para mudar nas Configurações."
 
-#: systems/remote_progress.gd:313
-msgid "While you were on another planet (%s of play), your robots here earned %s cubes."
-msgstr "Enquanto você estava em outro planeta (%s de jogo), seus robôs ganharam aqui %s cubos."
+#: systems/remote_progress.gd:497
+msgid "Your robots kept working on %s while we were away. %s."
+msgstr "Seus robôs continuaram trabalhando em %s enquanto estávamos fora. %s."
 
-#: systems/remote_progress.gd:325
+#: systems/remote_progress.gd:499
+msgid "Your robots cleaned %s%% of %s while we were away. %s."
+msgstr "Seus robôs limparam %s%% de %s enquanto estávamos fora. %s."
+
+#: systems/remote_progress.gd:511
 msgid "No world in view."
 msgstr "Nenhum mundo à vista."
 
-#: systems/remote_progress.gd:327
+#: systems/remote_progress.gd:513
 msgid "A care package is already on its way."
 msgstr "Um pacote de ajuda já está a caminho."
 
-#: systems/remote_progress.gd:329
+#: systems/remote_progress.gd:515
 msgid "Needs %s cubes."
 msgstr "Precisa de %s cubos."
 
@@ -6323,11 +6326,21 @@ msgstr "Escolha um mundo que você visitou para ver a equipe dele. O mundo em qu
 msgid "No other world visited yet. Visit another world, then come back to watch its crew."
 msgstr "Nenhum outro mundo visitado ainda. Visite outro mundo e depois volte para ver a equipe de lá."
 
-#: ui/telescope_view.gd:477
+#: ui/telescope_view.gd:480
 msgid "Spotted %s: it now shows on the system map"
 msgstr "%s avistado: agora aparece no mapa do sistema"
 
-#: ui/telescope_view.gd:480
+#: ui/telescope_view.gd:485
+msgid ""
+"%s\n"
+"Planet %d%% clean · %d robots\n"
+"Last visit %s"
+msgstr ""
+"%s\n"
+"Planeta %d%% limpo · %d robôs\n"
+"Última visita %s"
+
+#: ui/telescope_view.gd:487
 msgid ""
 "%s\n"
 "District %d%% clean · %d robots\n"
@@ -6337,7 +6350,7 @@ msgstr ""
 "Distrito %d%% limpo · %d robôs\n"
 "Última visita %s"
 
-#: ui/telescope_view.gd:482
+#: ui/telescope_view.gd:489
 msgid ""
 "%s\n"
 "You are here."
@@ -6345,7 +6358,7 @@ msgstr ""
 "%s\n"
 "Você está aqui."
 
-#: ui/telescope_view.gd:485
+#: ui/telescope_view.gd:492
 msgid ""
 "An unknown world.\n"
 "Too faint to chart yet."
@@ -6353,7 +6366,7 @@ msgstr ""
 "Um mundo desconhecido.\n"
 "Fraco demais para mapear."
 
-#: ui/telescope_view.gd:485
+#: ui/telescope_view.gd:492
 msgid ""
 "%s\n"
 "Charted. No landing yet."
@@ -6361,51 +6374,63 @@ msgstr ""
 "%s\n"
 "Mapeado. Ainda sem pouso."
 
-#: ui/telescope_view.gd:492
+#: ui/telescope_view.gd:499
 msgid "You stand on %s."
 msgstr "Você está em %s."
 
-#: ui/telescope_view.gd:492
+#: ui/telescope_view.gd:499
 msgid "%s: nobody of yours down there yet."
 msgstr "%s: ninguém seu lá embaixo ainda."
 
-#: ui/telescope_view.gd:506
+#: ui/telescope_view.gd:513
 msgid "unknown"
 msgstr "desconhecida"
 
-#: ui/telescope_view.gd:509
+#: ui/telescope_view.gd:516
 msgid "%d min ago"
 msgstr "há %d min"
 
-#: ui/telescope_view.gd:511
+#: ui/telescope_view.gd:518
 msgid "%.1f h ago"
 msgstr "há %.1f h"
 
-#: ui/telescope_view.gd:512
+#: ui/telescope_view.gd:519
 msgid "%d days ago"
 msgstr "há %d dias"
 
-#: ui/telescope_view.gd:602
+#: ui/telescope_view.gd:609
 msgid "TELESCOPE  ·  %s"
 msgstr "TELESCÓPIO  ·  %s"
 
-#: ui/telescope_view.gd:603
+#: ui/telescope_view.gd:610
 msgid "◀ Look"
 msgstr "◀ Olhar"
 
-#: ui/telescope_view.gd:604
+#: ui/telescope_view.gd:611
 msgid "Look ▶"
 msgstr "Olhar ▶"
 
-#: ui/telescope_view.gd:606
+#: ui/telescope_view.gd:613
 msgid "Back to system"
 msgstr "Voltar ao sistema"
 
-#: ui/telescope_view.gd:607
+#: ui/telescope_view.gd:614
 msgid "Right stick or drag: turn and zoom.  Hold something in the reticle to log it."
 msgstr "Analógico direito ou arrastar: girar e dar zoom.  Mantenha algo na mira para registrar."
 
-#: ui/telescope_view.gd:653
+#: ui/telescope_view.gd:661
+msgid ""
+"PLANET     %s\n"
+"CLEAN      %.2f%%\n"
+"ROBOTS     %d active of %d\n"
+"LAST VISIT %s"
+msgstr ""
+"PLANETA    %s\n"
+"LIMPO      %.2f%%\n"
+"ROBÔS      %d ativos de %d\n"
+"VISITA     %s"
+
+#: ui/telescope_view.gd:664
 msgid ""
 "PLANET     %s\n"
 "DISTRICT   %.2f%% clean\n"
@@ -6417,7 +6442,7 @@ msgstr ""
 "ROBÔS      %d ativos de %d\n"
 "VISITA     %s"
 
-#: ui/telescope_view.gd:656
+#: ui/telescope_view.gd:667
 msgid ""
 "\n"
 "CARE PACKAGE  %d:%02d left"
@@ -6425,7 +6450,7 @@ msgstr ""
 "\n"
 "PACOTE  faltam %d:%02d"
 
-#: ui/telescope_view.gd:657
+#: ui/telescope_view.gd:668
 msgid ""
 "Your robots there work while you play here.\n"
 "Waiting for you: %s cubes%s"
@@ -6433,23 +6458,23 @@ msgstr ""
 "Seus robôs de lá trabalham enquanto você joga aqui.\n"
 "Esperando por você: %s cubos%s"
 
-#: ui/telescope_view.gd:660
+#: ui/telescope_view.gd:671
 msgid "Send a care package (%s cubes)"
 msgstr "Enviar um pacote de ajuda (%s cubos)"
 
-#: ui/telescope_view.gd:674
+#: ui/telescope_view.gd:685
 msgid "Care package away. The crew on %s works at double speed for %d minutes."
 msgstr "Pacote enviado. A equipe de %s trabalha com o dobro da velocidade por %d minutos."
 
-#: ui/telescope_view.gd:757
+#: ui/telescope_view.gd:768
 msgid "Deer"
 msgstr "Cervo"
 
-#: ui/telescope_view.gd:758
+#: ui/telescope_view.gd:769
 msgid "Logged through the telescope: %s. New Codex entry."
 msgstr "Registrado pelo telescópio: %s. Nova entrada no Códice."
 
-#: ui/telescope_view.gd:759
+#: ui/telescope_view.gd:770
 msgid "Codex: %s"
 msgstr "Códice: %s"
 
@@ -16677,6 +16702,9 @@ msgstr "Aquele pórtico sucateou a frota de mineração quando o dinheiro acabou
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Um mundo de ferrugem, verde. Os velhos guindastes têm flores aos pés. As contas estão fechadas, {name}. Nós as equilibramos."
+
+#~ msgid "While you were on another planet (%s of play), your robots here earned %s cubes."
+#~ msgstr "Enquanto você estava em outro planeta (%s de jogo), seus robôs ganharam aqui %s cubos."
 
 #~ msgid "While you were away, your robots earned %s cubes."
 #~ msgstr "Enquanto você esteve fora, seus robôs ganharam %s cubos."
