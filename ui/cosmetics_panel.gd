@@ -48,7 +48,7 @@ func _ready() -> void:
 	bb.text = tr("Character Builder")
 	bb.custom_minimum_size = Vector2(190, 36)
 	bb.focus_mode = Control.FOCUS_ALL
-	UITheme.orange_button(bb)
+	MachineKit.primary(bb)
 	bb.pressed.connect(func() -> void:
 		var lb: LumiBuilder = LumiBuilder.open(world, self)
 		lb.closed.connect(func() -> void:
@@ -62,7 +62,7 @@ func _ready() -> void:
 	top.add_theme_constant_override("separation", 18)
 	add_child(top)
 	var frame := PanelContainer.new()
-	frame.add_theme_stylebox_override("panel", UITheme.box(Color(0.03, 0.035, 0.045, 0.85), Color(1, 1, 1, 0.07), 1, 10, 0))
+	frame.add_theme_stylebox_override("panel", MachineKit.fill(MachineKit.STEEL_DOWN, MachineKit.RADIUS, 0, MachineKit.SEAM))
 	top.add_child(frame)
 	_preview = DesignPreview.new(Vector2i(300, 300))
 	_preview.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -83,7 +83,7 @@ func _ready() -> void:
 	info.add_child(_desc)
 	_buff = UITheme.label("", 16, UITheme.GREEN)
 	info.add_child(_buff)
-	_state = UITheme.label("", 16, UITheme.GOLD)
+	_state = UITheme.label("", 16, MachineKit.MUTED)
 	_state.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info.add_child(_state)
 	_bar = ProgressBar.new()
@@ -141,19 +141,17 @@ func refresh() -> void:
 	for id: String in _cards:
 		var b: Button = _cards[id]
 		var unlocked: bool = Designs.is_unlocked(id)
-		var glow: Color = PatchModel.glow_of(id) if unlocked else Color(0.45, 0.46, 0.5)  # [style] locked: no hint of its colours
 		var line2: String = tr("Wearing") if id == current else (tr("Unlocked") if unlocked else tr("Locked  %d%%") % int(Designs.progress(id) * 100.0))
 		b.text = "%s\n%s" % [tr(str(Designs.def(id).get("name", id))) if unlocked else tr(LumiStyle.LOCKED_NAME), line2]  # [style]
-		var bg := Color(0.08, 0.085, 0.1, 0.95) if unlocked else Color(0.05, 0.05, 0.06, 0.9)
+		# [machines] Plain rows; the one being worn is the cream label (docs/MACHINE_SCREENS.md).
+		var rs: Array[StyleBoxFlat] = MachineKit.row_styles()
+		var on: bool = id == current
 		for st: String in ["normal", "hover", "pressed", "focus", "disabled"]:
-			var lit: bool = st in ["focus", "hover"] or id == current
-			var sb := UITheme.box(bg.lightened(0.08) if st in ["hover", "focus"] else bg, Color(1, 1, 1, 0.08), 2 if lit else 1, 8, 8)
-			sb.border_width_top = 5
-			sb.border_color = glow if lit else (glow.darkened(0.55) if unlocked else Color(0.25, 0.25, 0.27))
-			b.add_theme_stylebox_override(st, sb)
-		b.add_theme_color_override("font_color", glow.lightened(0.35) if unlocked else UITheme.MUTED)
-		b.add_theme_color_override("font_focus_color", Color.WHITE)
-		b.add_theme_color_override("font_hover_color", Color.WHITE)
+			b.add_theme_stylebox_override(st, rs[2] if on else (rs[1] if st in ["hover", "focus"] else rs[0]))
+		var fc: Color = MachineKit.INK if on else (MachineKit.CREAM if unlocked else MachineKit.FAINT)
+		for k: String in ["font_color", "font_focus_color", "font_hover_color", "font_pressed_color"]:
+			b.add_theme_color_override(k, fc)
+
 	_show(_shown, true)
 
 
@@ -164,10 +162,10 @@ func _show(id: String, force: bool = false) -> void:
 	var d: Dictionary = Designs.def(id)
 	var unlocked: bool = Designs.is_unlocked(id)
 	# [style] Owner: a locked design is a silhouette and "???" with only the unlock hint.
-	var glow: Color = PatchModel.glow_of(id) if unlocked else Color(0.6, 0.62, 0.66)
+	# [machines] no glow tint on the name: cream ink like every machine screen
 	_preview.show_design(id, not unlocked)
 	_name.text = tr(str(d.get("name", id))).to_upper() if unlocked else tr(LumiStyle.LOCKED_NAME)
-	_name.add_theme_color_override("font_color", glow.lightened(0.45))
+	_name.add_theme_color_override("font_color", MachineKit.CREAM)
 	_tag.text = tr(str(d.get("tagline", ""))) if unlocked else ""
 	_desc.text = tr(str(d.get("desc", ""))) if unlocked else ""
 	var bt: String = Designs.buff_text(id)
@@ -180,7 +178,7 @@ func _show(id: String, force: bool = false) -> void:
 		_state.text = tr("Unlocked. Press to wear.")
 	else:
 		_state.text = tr("Locked: %s") % Designs.unlock_text(id)
-	_state.add_theme_color_override("font_color", glow.lightened(0.3) if unlocked else UITheme.GOLD)
+	_state.add_theme_color_override("font_color", MachineKit.OLIVE if unlocked else MachineKit.MUTED)
 	_bar.visible = not unlocked
 	_prog.visible = not unlocked
 	_bar.value = Designs.progress(id)

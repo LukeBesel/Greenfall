@@ -38,6 +38,9 @@ var _t: float = 0.0
 ## own modules; list + detail editors (Bots, Rocket) float as two.
 var modules: bool = false
 var _page: PanelContainer
+## [machines] Where the who-tabs go (the overlay puts them in its header plate). Unset: the panel
+## gives them their own slim plate on top.
+var tabs_host: Container
 
 
 ## Registers the editor for a kind of bot ("lumi", or "robot" to replace the robot editor).
@@ -64,31 +67,40 @@ static func open_overlay(w: Node) -> CanvasLayer:
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.theme = UITheme.get_theme()
 	cl.add_child(root)
-	root.add_child(HoloFrame.vignette())  # [ui7] floating glass modules, no fullscreen dim
+	root.add_child(MachineKit.backdrop())  # [machines] the world stays visible, a little darker
 	var frame := MarginContainer.new()
 	frame.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.add_child(frame)
 	var fit := func() -> void: HoloFrame.fit_margins(frame, root.size)
 	root.resized.connect(fit)
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", HoloFrame.GAP)
+	vb.add_theme_constant_override("separation", MachineKit.GAP)
 	frame.add_child(vb)
-	var hm: PanelContainer = HoloFrame.module(8)
+	# [machines] One plate on top: the Locker's name, one plain line, who you are dressing (tabs),
+	# Close. The editor below gets the rest of the height (docs/MACHINE_SCREENS.md).
+	var hm: PanelContainer = MachineKit.panel(10)
 	vb.add_child(hm)
 	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 18)
 	hm.add_child(head)
-	var t: HBoxContainer = HoloFrame.header_title(TranslationServer.translate("LOCKER"))
+	var t: HBoxContainer = MachineKit.header(TranslationServer.translate("LOCKER"), TranslationServer.translate("Pick who to dress, then pick a look."), "locker")
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	t.clip_contents = true
 	head.add_child(t)
+	var tabs := HBoxContainer.new()
+	tabs.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	head.add_child(tabs)
 	var close := Button.new()
 	close.text = TranslationServer.translate("Close")
-	close.custom_minimum_size = Vector2(136, 38)
-	BenchKit.style_action(close, BenchKit.HOLO)
+	close.custom_minimum_size = Vector2(96, 36)
+	close.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	MachineKit.quiet(close)
 	head.add_child(close)
 	var lp := LockerPanel.new()
 	lp.world = w
 	lp.fleet = w.get("fleet") as Fleet if w else null
 	lp.modules = true
+	lp.tabs_host = tabs
 	lp.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	vb.add_child(lp)
 	var tree: SceneTree = Engine.get_main_loop() as SceneTree
@@ -145,21 +157,25 @@ func _ready() -> void:
 	add_theme_constant_override("separation", 10)
 	var bar := HBoxContainer.new()
 	bar.add_theme_constant_override("separation", 10)
-	if modules:
-		add_theme_constant_override("separation", HoloFrame.GAP)
-		var bm: PanelContainer = HoloFrame.module(6)
+	if tabs_host != null and is_instance_valid(tabs_host):
+		tabs_host.add_child(bar)
+	elif modules:
+		add_theme_constant_override("separation", MachineKit.GAP)
+		var bm: PanelContainer = MachineKit.panel(6)
 		add_child(bm)
 		bm.add_child(bar)
 	else:
 		add_child(bar)
+	if modules:
+		add_theme_constant_override("separation", MachineKit.GAP)
 	var sc := ScrollContainer.new()
 	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	sc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sc.custom_minimum_size = Vector2(0, 52)
 	sc.follow_focus = true
 	bar.add_child(sc)
 	_list = HBoxContainer.new()
-	_list.add_theme_constant_override("separation", 6)
+	_list.add_theme_constant_override("separation", 4)
 	sc.add_child(_list)
 	var pv := VBoxContainer.new()
 	pv.add_theme_constant_override("separation", 2)
@@ -176,7 +192,7 @@ func _ready() -> void:
 	hsc.follow_focus = true
 	if modules:
 		hsc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO  # [ui7] a tall editor scrolls inside the floating frame
-		_page = HoloFrame.module(12)
+		_page = MachineKit.panel(12)
 		_page.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		add_child(_page)
 		_page.add_child(hsc)
@@ -191,20 +207,22 @@ func _ready() -> void:
 
 
 func _build_locked() -> void:
-	var c: Array = BenchKit.card(Color(1, 1, 1, 0.12))
-	add_child(c[0])
-	var vb: VBoxContainer = c[1]
-	vb.add_theme_constant_override("separation", 14)
+	var pc: PanelContainer = MachineKit.panel(16)
+	add_child(pc)
 	var top := HBoxContainer.new()
 	top.add_theme_constant_override("separation", 14)
-	vb.add_child(top)
-	top.add_child(BenchKit.Glyph.new("lock", 56, UITheme.MUTED))
+	pc.add_child(top)
+	top.add_child(BenchKit.Glyph.new("lock", 44, MachineKit.MUTED))
 	var tv := VBoxContainer.new()
+	tv.add_theme_constant_override("separation", 6)
 	tv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(tv)
-	tv.add_child(BenchKit.title(tr("The Locker")))
-	tv.add_child(BenchKit.body(tr("Build the Locker in the Build tab, then open it in the yard."), UITheme.CREAM))
-	tv.add_child(BenchKit.body(tr("Style Lumi and every robot: colours, eyes, head pieces, toppers, fleet paint. New pieces unlock as you play.")))
+	tv.add_child(MachineKit.heading(tr("The Locker"), 22))
+	for line: String in [tr("Build the Locker in the Build tab, then open it in the yard."),
+			tr("Style Lumi and every robot: colours, eyes, head pieces, toppers, fleet paint. New pieces unlock as you play.")]:
+		var l: Label = MachineKit.text(line, 15, MachineKit.CREAM if tv.get_child_count() == 1 else MachineKit.MUTED)
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		tv.add_child(l)
 
 
 func first_button() -> Button:
@@ -242,12 +260,12 @@ func _rebuild_list() -> void:
 	for t: Dictionary in CosmeticTargets.all():  # [ui6] Lumi, Glim, ... (locked ones aren't shown)
 		var tid: String = str(t.get("id", ""))
 		if CosmeticTargets.is_unlocked(tid):
-			_add_who("target:" + tid, CosmeticTargets.display_name(tid), "", UITheme.GOLD if tid == "lumi" else BenchKit.HOLO)
+			_add_who("target:" + tid, CosmeticTargets.display_name(tid), "", MachineKit.CREAM)
 	# [ui7] Four sections: Lumi, Glim (CosmeticTargets), Bots (one design per robot type), Rocket.
 	if not LockerEditors.bot_types(fleet).is_empty():
-		_add_who("bots", tr("Bots"), "", BenchKit.HOLO)
+		_add_who("bots", tr("Bots"), "", MachineKit.CREAM)
 	if _rocket_open():
-		_add_who("rocket", tr("Rocket"), "", BenchKit.HOLO)
+		_add_who("rocket", tr("Rocket"), "", MachineKit.CREAM)
 	var ok: bool = false
 	for b: Button in _who_btns:
 		ok = ok or str(b.get_meta("who")) == _who
@@ -264,9 +282,8 @@ func _add_who(id: String, title: String, sub: String, col: Color) -> void:
 	var b := Button.new()
 	b.text = title
 	b.tooltip_text = sub
-	b.custom_minimum_size = Vector2(120, 44)
-	b.clip_text = true
-	b.add_theme_font_size_override("font_size", 16)
+	b.custom_minimum_size = Vector2(78, 36)
+	b.add_theme_font_size_override("font_size", 17)
 	b.set_meta("who", id)
 	b.set_meta("col", col)
 	b.pressed.connect(func() -> void: set_editing(id))
@@ -276,10 +293,7 @@ func _add_who(id: String, title: String, sub: String, col: Color) -> void:
 
 func _style_list() -> void:
 	for b: Button in _who_btns:
-		var on: bool = str(b.get_meta("who")) == _who
-		var col: Color = b.get_meta("col")
-		b.add_theme_stylebox_override("normal", BenchKit.holo(col if on else Color(col, 0.22), Color(col.r * 0.16, col.g * 0.16, col.b * 0.16, 0.8) if on else BenchKit.CARD_BG, 0.9 if on else 0.0, 8, 10))
-		b.add_theme_color_override("font_color", Color.WHITE if on else UITheme.CREAM)
+		MachineKit.tab(b, str(b.get_meta("who")) == _who)
 
 
 func _find_robot(rname: String) -> Robot:
@@ -310,8 +324,10 @@ func _show_editor() -> void:
 	_editor = ed
 	if _page:  # [ui7] list + detail editors bring their own modules; the rest sit on the glass page
 		var own: bool = ed is LockerEditors.BotEditor or ed is LockerEditors.ShipEditor
-		_page.add_theme_stylebox_override("panel", StyleBoxEmpty.new() if own else HoloFrame.glass(HoloFrame.GLASS_A, 0.55, 12))
-		_page.get_child(0).visible = not own
+		_page.add_theme_stylebox_override("panel", StyleBoxEmpty.new() if own else MachineKit.plate(MachineKit.STEEL, 12))
+		for c: Node in _page.get_children():
+			if c is MachineKit.Grain:
+				(c as Control).visible = not own
 	ed.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ed.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_host.add_child(ed)

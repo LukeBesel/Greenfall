@@ -36,16 +36,16 @@ func _init(px: Vector2i = Vector2i(640, 640)) -> void:
 	add_child(_vp)
 	var env := Environment.new()
 	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color(0.035, 0.04, 0.05)
+	env.background_color = Color(0.068, 0.063, 0.058)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.6, 0.62, 0.66)
+	env.ambient_light_color = Color(0.66, 0.63, 0.58)
 	env.ambient_light_energy = 0.55
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.glow_enabled = true
 	env.glow_intensity = 0.45
 	env.glow_bloom = 0.04
 	env.fog_enabled = true
-	env.fog_light_color = Color(0.035, 0.04, 0.05)
+	env.fog_light_color = Color(0.068, 0.063, 0.058)
 	env.fog_density = 0.09
 	var we := WorldEnvironment.new()
 	we.environment = env
@@ -57,8 +57,8 @@ func _init(px: Vector2i = Vector2i(640, 640)) -> void:
 	key.shadow_enabled = true
 	_vp.add_child(key)
 	var rim := DirectionalLight3D.new()
-	rim.light_energy = 0.9
-	rim.light_color = Color(0.7, 0.8, 1.0)
+	rim.light_energy = 0.75
+	rim.light_color = Color(1.0, 0.82, 0.6)
 	rim.rotation_degrees = Vector3(-18, -25, 0)
 	_vp.add_child(rim)
 	# Studio floor: a soft dark disc that catches the hover light.
@@ -70,8 +70,8 @@ func _init(px: Vector2i = Vector2i(640, 640)) -> void:
 	disc.radial_segments = 64
 	floor_mi.mesh = disc
 	var fm := StandardMaterial3D.new()
-	fm.albedo_color = Color(0.11, 0.115, 0.125)
-	fm.roughness = 0.55
+	fm.albedo_color = Color(0.072, 0.067, 0.061)  # [machines] wet-concrete dark, warm
+	fm.roughness = 0.6
 	fm.metallic_specular = 0.4
 	floor_mi.material_override = fm
 	floor_mi.position.y = -0.01

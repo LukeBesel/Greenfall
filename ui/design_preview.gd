@@ -41,7 +41,7 @@ func _init(px: Vector2i = Vector2i(320, 320)) -> void:
 	_vp.add_child(key)
 	var rim := DirectionalLight3D.new()
 	rim.light_energy = 0.9
-	rim.light_color = Color(0.7, 0.8, 1.0)
+	rim.light_color = Color(1.0, 0.82, 0.6)
 	rim.rotation_degrees = Vector3(-20, -20, 0)
 	_vp.add_child(rim)
 	var cam := Camera3D.new()
