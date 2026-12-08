@@ -36,7 +36,8 @@ func plan(c: BaseCharacter) -> void:
 		if _ok_block(c, k):
 			_a = k
 			break
-	for k2: Vector2i in [Vector2i(1, -1), Vector2i(-1, -1), Vector2i(2, -1), Vector2i(-2, -1), Vector2i(2, 0), Vector2i(-2, 0)]:
+	# B straight across the street from the rocket pad when it can: the first thing the play camera sees.
+	for k2: Vector2i in [Vector2i(0, -1), Vector2i(1, -1), Vector2i(-1, -1), Vector2i(2, -1), Vector2i(-2, -1), Vector2i(2, 0)]:
 		if _ok_block(c, k2) and k2 != _a:
 			_b = k2
 			break
@@ -121,7 +122,7 @@ func build(c: BaseCharacter) -> void:
 		await BuildBudget.check("site:character")
 		# B's crane: the lower mast (B may be on the rocket's side), beside the frame's back half.
 		_mast_h = MAST_NORTH if bc.y < 0.0 else MAST_SOUTH
-		var bx: float = signf(bc.x) * 8.2 if absf(bc.x) > 1.0 else 8.2
+		var bx: float = signf(bc.x) * 8.2 if absf(bc.x) > 1.0 else -8.2
 		var cp := bc + Vector2(bx, -fb_z * 4.4)
 		_crane(c, cp, atan2(fb.x - cp.x, fb.y - cp.y) + 0.5 * signf(bx), 45)
 		await BuildBudget.check("site:character")
