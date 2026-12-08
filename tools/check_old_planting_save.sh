@@ -13,13 +13,13 @@ ASKS='\bplant (a|the|it|some|seeds?)\b|planting|watering|water (it|them|the (pla
 for V in 5 6; do
 	DIR="old_plant_${V}_$$"
 	LOG=screenshots/check_old_planting_save_v$V.log
-	godot --headless --path . -- --fresh --orbit --no-intro --autoplay --time-scale=8 --quit-after=60 --save-dir="$DIR" >"$LOG.make" 2>&1
+	godot --headless --path . -- --fresh --orbit --no-intro --autoplay --time-scale=8 --quit-after=60 --save-dir="$DIR" >"${LOG%.log}_make.log" 2>&1
 	godot --headless --path . -s tools/planting_old_save.gd -- --save-dir="$DIR" --version=$V 2>&1 | grep "^\[old-planting\]" | tee "$LOG"
-	godot --headless --path . -- --orbit --no-intro --autoplay --time-scale=8 --clarity-log --quit-after=90 --save-dir="$DIR" >"$LOG.load" 2>&1
-	if grep -q "SCRIPT ERROR" "$LOG.load"; then echo "[old-planting] FAIL script error on load (version $V save)"; grep -m3 -A2 "SCRIPT ERROR" "$LOG.load"; code=1; fi
-	if grep -E "^\[clarity\]" "$LOG.load" | grep -qiE "$ASKS"; then echo "[old-planting] FAIL the player is told to plant or water (version $V save):"; grep -E "^\[clarity\]" "$LOG.load" | grep -iE "$ASKS" | head -5; code=1; fi
+	godot --headless --path . -- --orbit --no-intro --autoplay --time-scale=8 --clarity-log --quit-after=90 --save-dir="$DIR" >"${LOG%.log}_load.log" 2>&1
+	if grep -q "SCRIPT ERROR" "${LOG%.log}_load.log"; then echo "[old-planting] FAIL script error on load (version $V save)"; grep -m3 -A2 "SCRIPT ERROR" "${LOG%.log}_load.log"; code=1; fi
+	if grep -E "^\[clarity\]" "${LOG%.log}_load.log" | grep -qiE "$ASKS"; then echo "[old-planting] FAIL the player is told to plant or water (version $V save):"; grep -E "^\[clarity\]" "${LOG%.log}_load.log" | grep -iE "$ASKS" | head -5; code=1; fi
 	godot --headless --path . -s tools/planting_old_save.gd -- --save-dir="$DIR" --verify 2>&1 | grep "^\[old-planting\]" | tee -a "$LOG"
-	[ "$(grep -c '^\[old-planting\] PASS' "$LOG")" -ge 2 ] || { echo "[old-planting] FAIL version $V save (see $LOG, $LOG.load)"; code=1; }
+	[ "$(grep -c '^\[old-planting\] PASS' "$LOG")" -ge 2 ] || { echo "[old-planting] FAIL version $V save (see $LOG, ${LOG%.log}_load.log)"; code=1; }
 done
 [ "$code" -eq 0 ] && echo "[old-planting] PASS old saves of version 5 and 6 load without planting and play on"
 exit $code
