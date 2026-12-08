@@ -115,6 +115,7 @@ func hop_with(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTerra
 	if sm == null or lumi == null or cam == null or terrain == null:
 		return false
 	flying = true
+	_end_climb_out()
 	var a: Transform3D = sm.pad_xf(from_i)
 	var b0: Transform3D = sm.pad_xf(to_i)
 	var dir_a: Vector3 = a.origin.normalized()
@@ -208,6 +209,7 @@ func hop_with(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTerra
 	var keep: ShipModel = ship  # parked on the pad until the next hop
 	ship = null
 	keep.name = "ParkedShip"
+	_climb_out(lumi, keep)
 	for c: Node in get_children():
 		if c is ShipModel and c != keep:
 			c.queue_free()
@@ -220,6 +222,7 @@ func depart_with(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTe
 	if flying or sm == null or lumi == null or cam == null or terrain == null:
 		return false
 	flying = true
+	_end_climb_out()
 	var a: Transform3D = sm.pad_xf(from_i)
 	var dir_a: Vector3 = a.origin.normalized()
 	var axis: Vector3 = SphereGrid.frame(dir_a).x
@@ -296,6 +299,7 @@ func _step_off(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTerr
 	var keep: ShipModel = ship  # parked on the pad until the next hop
 	ship = null
 	keep.name = "ParkedShip"
+	_climb_out(lumi, keep)
 	for c: Node in get_children():
 		if c is ShipModel and c != keep:
 			c.queue_free()
@@ -485,6 +489,58 @@ func _spool(pad: Transform3D, cam: SphereCam) -> void:
 		DevHooks.save_viewport("%s_spool.png" % shot_prefix)
 
 
+## Arriving: the canopy lifts, Lumi comes up out of the seat and over to where he stands, and the
+## canopy shuts behind him. Look only: his body is already on the ground beside the ship with
+## control back (saves, checks and the player's first step do not wait for it); only his model
+## is carried from the seat, and Reduced motion leaves it out.
+func _climb_out(lumi: Patch, s: ShipModel) -> void:
+	_end_climb_out()
+	if Settings.reduced_motion or lumi == null or s == null or not is_instance_valid(lumi.model):
+		return
+	var m: Node3D = lumi.model
+	var from: Vector3 = lumi.to_local(s.to_global(ShipModel.seat(s.tier)))
+	if from.length() > 12.0:  # not beside this ship (a skipped or odd landing): no show
+		return
+	_out_model = m
+	_out_ship = s
+	m.visible = false
+	Audio.play("hydraulic", 1.3, -13.0, 0.03, "hop")
+	_out_tw = create_tween()
+	_out_tw.tween_method(s.set_canopy, 0.0, 1.0, 0.28).set_trans(Tween.TRANS_SINE)
+	_out_tw.tween_callback(func() -> void:
+		m.position = from
+		m.scale = Vector3.ONE * 0.4
+		m.visible = true)
+	_out_tw.tween_method(func(k: float) -> void:
+		if not is_instance_valid(m):
+			return
+		var e: float = k * k * (3.0 - 2.0 * k)
+		m.position = from.lerp(Vector3.ZERO, e) + Vector3.UP * sin(PI * k) * 0.7
+		m.scale = Vector3.ONE * lerpf(0.4, 1.0, e), 0.0, 1.0, 0.62)
+	_out_tw.tween_interval(0.35)
+	_out_tw.tween_method(s.set_canopy, 1.0, 0.0, 0.5).set_trans(Tween.TRANS_SINE)
+	_out_tw.tween_callback(_end_climb_out)
+
+
+## Lumi's model back on his body and the canopy shut, whatever the climb-out was doing.
+func _end_climb_out() -> void:
+	if _out_tw and _out_tw.is_valid():
+		_out_tw.kill()
+	_out_tw = null
+	if is_instance_valid(_out_model):
+		_out_model.position = Vector3.ZERO
+		_out_model.scale = Vector3.ONE
+		_out_model.visible = true
+	if is_instance_valid(_out_ship):
+		_out_ship.set_canopy(0.0)
+	_out_model = null
+	_out_ship = null
+
+
+func _exit_tree() -> void:
+	_end_climb_out()
+
+
 ## A sound that belongs to a moment of a leg: played the first frame `when` holds.
 func _cue(key: String, when: bool, sound: String, pitch: float, db: float) -> void:
 	if when and not _cues.has(key):
@@ -522,6 +578,9 @@ var fx: ShuttleFx
 var _marked: bool = false
 var _lift0: float = 0.0     # the lift engines' level as an out leg starts (the run-up's)
 var _cues: Dictionary = {}  # the leg's sounds already played
+var _out_tw: Tween          # the climb-out after a landing
+var _out_model: Node3D
+var _out_ship: ShipModel
 
 
 ## Sky-blue veil over the screen (a = 0 clear, 1 covered).
