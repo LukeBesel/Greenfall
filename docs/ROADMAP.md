@@ -16,8 +16,13 @@ signal tower, workbench, robot, map; Baler upgrades Bale Pressure / Auto Bale; S
 robot, yard-build, bin and Glim text cut to plain short lines; six languages refilled for the 124 changed strings. Before/after:
 `docs/qa/words_first_hour.md`; the applied table `docs/qa/words/stage1.txt`; the tool `tools/reword.py`; voice and glossary rules in
 `docs/LOCALIZATION.md` ("Words: voice and glossary"). Goal-data rewrites (objectives, reasons, achievements) were sent to G1.
-Next: delete WREN's muted pools (about 60 unseen lines), the curiosities' lines, outposts and far-base lines, Codex, research and
-song text, robot status words (two sets), Lv / level / tier / Mk, and the older translations that still use the second word.
+Stage 2: WREN's curiosity, outpost and museum lines, one per signal stage, in her one voice; the eight pools `Wren.MUTED` never
+lets speak deleted; curiosity toasts without the winking last sentence (`docs/qa/words/stage2.txt`). Stage 3: the last second
+names outside goal data (fleet, hub, survey, hopper, junk in the Codex, designs, settings, fabricator). Stage 4 (asked by G7): one
+verb for paying (buy an upgrade, build what stands), Bot Bay labels ("N ROBOTS · ROOM FOR N AT THIS BASE", You have, Working here,
+Model), and `tools/extract_strings.py` now reads `_tr()`: about 30 workbench, Bot Bay and Locker labels had never been translated.
+Next: far-base and frontier lines once G1's branch is merged (same lines), the Codex and song text, robot status words (two sets,
+with G11), "Bale stations" (a third meaning of station), Lv / level / Mk, and older translations that still use the second word.
 
 ## Hand-off, 26 Nov 2026 (the owner's usage ran out; all helpers stopped)
 

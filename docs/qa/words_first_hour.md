@@ -123,7 +123,14 @@ and the "Signal 25%" reading, not by dots in the text.
 | any | Controls | "Scoop junk", "Globe map" | "Pick up trash", "Map" | 2 |
 | any | Fall-back | "Lumi rattles back up into the yard. That was odd." | "Lumi is back in the yard." | C |
 
-## Found, and left for the next stage
+## Done after this table (stages 2 to 4, same day)
+
+- WREN's never-spoken pools are deleted, and her curiosity, outpost and museum lines are rewritten, one per signal stage
+  (`docs/qa/words/stage2.txt` and data/wren_lines.json). Example, the rubber duck: "A rubber duck on a hydrant. Of all the things
+  to survive. I'm weirdly proud of it." is now "A rubber duck on a hydrant. Somebody put it there to make people smile. It still works."
+- Last second names (`stage3.txt`); one verb for paying and the Bot Bay's labels (`stage4.txt`).
+
+## Found, and left for the next stage (as written after stage 1)
 
 - WREN's pools that never speak (`Wren.MUTED`: hex_clean, perfect, upgrade, idle, part_rare,
   milestone, egg_found, bloom_milestone) hold about 60 jokey lines that are translated six times
