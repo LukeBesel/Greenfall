@@ -232,10 +232,11 @@ func _process(delta: float) -> void:
 				push_warning("[loader] threaded load failed for %s, loading directly" % _path)
 				_stage = 2
 		2:
-			# Let the bar reach the "building" mark, draw one frame, then instance (this frame
-			# blocks while the new scene's _ready builds everything).
+			# Draw one frame with the cover fully up, then instance. [perf] The build yields frames
+			# (BuildBudget), so the bar keeps moving while it runs: it no longer waits here for the
+			# bar to ease up to its "building" mark first (0.6-0.7 s of nothing before every load).
 			target = maxf(target, 0.2)
-			if shown >= 0.18 or _t > 4.0:
+			if _alpha >= 1.0 or _t > 4.0:
 				_status.text = _status_text(1)
 				_stage = 5
 		5:
@@ -298,9 +299,11 @@ func _process(delta: float) -> void:
 				active = false
 				_fading_out = false
 				done.emit()
-	# Smooth, never backwards; a little creep keeps it alive during the blocking steps.
+	# Smooth, never backwards; a little creep keeps it alive during the blocking steps. [perf] Once
+	# everything is done (target 1) the ring closes quickly: the fade-out waited for it (0.5 s).
 	if shown < target:
-		shown = minf(target, shown + maxf((target - shown) * minf(1.0, real * 3.5), real * 0.04))
+		var ease_k: float = 12.0 if target >= 1.0 else 3.5
+		shown = minf(target, shown + maxf((target - shown) * minf(1.0, real * ease_k), real * 0.04))
 	_update_lumi(minf(real, ANIM_DT_MAX))
 	if _vignette:
 		_vignette.progress = shown
