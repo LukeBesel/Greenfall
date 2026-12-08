@@ -110,6 +110,8 @@ var _acc: Dictionary = {}  # per-shot timers ("note", "puff", ...)
 var _site_rest := Transform3D()
 var _pod_yaw: float = POD_YAW
 var _trail: CPUParticles3D
+var _cloud: ColorRect  # [opening-sky] the fall through the cloud deck (_film_cloud)
+const CLOUD_SHADER: Shader = preload("res://story/film_cloud.gdshader")
 var _fx_nodes: Array[Node] = []
 var _ark_p0 := Vector3.ZERO
 var _ark_v := Vector3.ZERO
@@ -816,6 +818,7 @@ func _pose(delta: float) -> void:
 	var fc: Vector3 = _v3(s.get("fade_col"), Vector3.ZERO)
 	_fade.color = Color(fc.x, fc.y, fc.z, a)
 	_film_dust(s, u)
+	_film_cloud(s)
 	# Low battery: the core and eyes stutter, the readout blinks.
 	if _flicker > 0.0:
 		var model: PatchModel = _model()
@@ -843,6 +846,69 @@ func _film_dust(s: Dictionary, u: float) -> void:
 	(sd as SkyDirector).film_sun = _film_sun(sd as SkyDirector) if str(s["set"]) == "world" else 0.0
 	if _replay and (sd as SkyDirector).sphere:
 		(sd as SkyDirector).call("_apply_sphere")  # the game is stopped: its sky does not update itself
+
+
+## [opening-sky] The fall into Verdance's sky goes through a deck of warm, dusty cloud (it was a
+## flat amber fade): soft banks stream past the lens, lit from the low sun's side, and part to show
+## the ruined town. A shot's p "cloud" is [[second, amount], ...] (1 = inside the cloud, eased
+## between keys); "cloud_sun" [u, v] is where the sun's glow sits on screen, "cloud_focus" [u, v]
+## the point the banks stream out of (where the fall heads), "cloud_deck" 1 when the deck is seen
+## from above (it rises up the frame). The burning pod lights the cloud round it. Only the film's overlay draws it (story/film_cloud.gdshader): the world never changes.
+const CLOUD_SPEED: float = 0.24  # banks passed per film second / 4
+
+
+func _film_cloud(s: Dictionary) -> void:
+	var p: Dictionary = s.get("p", {}) as Dictionary
+	var keys: Array = p.get("cloud", []) as Array
+	var amt: float = 0.0
+	if keys.size() > 0:
+		amt = float(keys[0][1]) if _lt <= float(keys[0][0]) else float(keys[-1][1])
+		for i: int in keys.size() - 1:
+			var a0: float = float(keys[i][0])
+			var a1: float = float(keys[i + 1][0])
+			if _lt >= a0 and _lt <= a1:
+				amt = lerpf(float(keys[i][1]), float(keys[i + 1][1]), eased("inout", (_lt - a0) / maxf(a1 - a0, 0.01)))
+	_set_cloud(amt)
+	if amt <= 0.0:
+		return
+	var mat: ShaderMaterial = _cloud.material as ShaderMaterial
+	var sz: Vector2 = get_viewport().get_visible_rect().size
+	mat.set_shader_parameter("aspect", sz.x / maxf(sz.y, 1.0))
+	mat.set_shader_parameter("travel", _t * CLOUD_SPEED)
+	var f: Variant = p.get("cloud_focus", [0.5, 0.9])
+	mat.set_shader_parameter("focus", Vector2(float(f[0]), float(f[1])))
+	mat.set_shader_parameter("deck", float(p.get("cloud_deck", 0.0)))
+	var su: Variant = p.get("cloud_sun", [0.85, 0.08])
+	mat.set_shader_parameter("sun_uv", Vector2(float(su[0]), float(su[1])))
+	# The burning pod, where it is on screen (the stage's camera off-world, the film's on it).
+	var cam: Camera3D = _cam if _in_world() else (_stage.cam if _stage else null)
+	var pod: Node3D = _pod if _in_world() else (_stage.pod if _stage else null)
+	var fk: float = 0.0
+	if cam and pod and is_instance_valid(pod) and pod.visible and not cam.is_position_behind(pod.global_position):
+		var vs: Vector2 = Vector2(_stage.vp.size) if not _in_world() and _stage else sz
+		var at: Vector2 = cam.unproject_position(pod.global_position) / vs
+		mat.set_shader_parameter("fire_uv", at)
+		var dist: float = cam.global_position.distance_to(pod.global_position)
+		fk = float(p.get("cloud_fire", 1.0)) * clampf(18.0 / maxf(dist, 1.0), 0.15, 1.0)
+	mat.set_shader_parameter("fire_k", fk)
+
+
+## The cloud overlay (made the first time a shot has cloud; it goes with the film's layer).
+func _set_cloud(amt: float) -> void:
+	if _cloud == null or not is_instance_valid(_cloud):
+		if amt <= 0.0 or _fade == null or not is_instance_valid(_fade):
+			return
+		_cloud = ColorRect.new()
+		_cloud.name = "FilmCloud"
+		_cloud.set_anchors_preset(Control.PRESET_FULL_RECT)
+		_cloud.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var mat := ShaderMaterial.new()
+		mat.shader = CLOUD_SHADER
+		_cloud.material = mat
+		_fade.get_parent().add_child(_cloud)
+		_fade.get_parent().move_child(_cloud, _fade.get_index())  # under the fades and the bars
+	_cloud.visible = amt > 0.0
+	(_cloud.material as ShaderMaterial).set_shader_parameter("amount", clampf(amt, 0.0, 1.0))
 
 
 ## [film-gold] Owner's look (style/vibe_old_town.png): a low golden sun through warm dust. The
@@ -2482,6 +2548,7 @@ func _finish() -> void:
 	if sd is SkyDirector:  # [v10guide] the game's own sky, watched or skipped
 		(sd as SkyDirector).film_dust = 0.0
 		(sd as SkyDirector).film_sun = 0.0
+	_set_cloud(0.0)  # [opening-sky]
 	_flicker = 0.0
 	if not _replay:
 		GameState.flags["intro_done"] = true

@@ -79,16 +79,16 @@
       "p": {"planet_scale": 3.0, "planet_top": [0, -420, -60], "ark_speed": 1.2, "lead": 3.5, "fall_back": [3.0, 0.5], "fall_down": [1.0, 0.45], "fall_side": 0.8, "pod_yaw": 2.6, "fx_size": 1.6, "smoke_drift": 0.8, "smoke_life": 1.8, "fill": 3.2, "sun": [0.45, 0.35, -0.82], "motes": 0}
     },
     {
-      "id": "reentry", "set": "space", "dur": 4.5, "fade_out": 0.7, "fade_col": [0.74, 0.52, 0.32],
+      "id": "reentry", "set": "space", "dur": 4.5,
       "cam": {"anchor": "pod", "look_anchor": "pod", "from": [-5.2, 3.2, 7.6], "to": [-4.6, 4.4, 6.4], "look_from": [1.2, -1.6, -0.9], "look_to": [1.6, -2.2, -1.2], "fov": [48, 56], "ease": "in", "hand": 0.3},
       "sfx": [[0.3, "whoosh", 0.4, -8], [0.6, "roar", 0.8, -8], [2.6, "roar", 0.7, -4], [3.2, "whoosh", 0.3, -2]],
-      "p": {"pod_from": [-16, 90, 38], "pod_vel": [6.0, -7.5, -4.5], "fire_at": 0.5, "fire_grow": 2.6, "planet_scale": 3.0, "planet_top": [0, -170, -60]}
+      "p": {"pod_from": [-16, 90, 38], "pod_vel": [6.0, -7.5, -4.5], "fire_at": 0.5, "fire_grow": 2.6, "planet_scale": 3.0, "planet_top": [0, -170, -60], "cloud": [[3.1, 0.0], [4.4, 1.0]], "cloud_sun": [0.24, 0.14], "cloud_focus": [0.5, 0.8], "cloud_deck": 1}
     },
     {
-      "id": "sky", "set": "world", "dur": 4.0, "dust": 0.7, "fade_in": 1.0, "fade_col": [0.74, 0.52, 0.32],
+      "id": "sky", "set": "world", "dur": 4.0, "dust": 0.7,
       "cam": {"from": [-174, 123, 104], "to": [-168, 119, 101], "look_from": [20, 40, -12], "look_to": [2, 40, -1], "fov": [50, 50], "ease": "inout", "hand": 0.3},
       "sfx": [[0.2, "whoosh", 0.5, -2], [0.3, "roar", 0.7, -5], [2.4, "roar", 0.65, -4]],
-      "p": {"k_from": 1.5, "k_to": 0.55, "fall_ease": "linear", "fire_scale": 1.5, "fire_scale_to": 2.4, "pass_k": 1.38}
+      "p": {"k_from": 1.5, "k_to": 0.55, "fall_ease": "linear", "fire_scale": 1.5, "fire_scale_to": 2.4, "pass_k": 1.38, "cloud": [[0.0, 1.0], [0.5, 0.88], [2.6, 0.13], [4.0, 0.08]], "cloud_sun": [0.24, 0.14], "cloud_focus": [0.5, 0.8]}
     },
     {
       "id": "impact", "set": "world", "dur": 4.8,
