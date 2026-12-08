@@ -9,6 +9,47 @@ Rules and the track list with file ownership: `docs/HELPERS.md`. The integrator 
 its `studio/HANDOFF.md`) is merged onto main as `wt/art-main` (conflicts: the hop's `_sq` spring vs the art body spring, now `_bob`
 in player/patch_model.gd; junk meshes on the main thread when headless; the offline dev hook dropped) and is in test.
 
+## Track G11 robots, 8 Dec (branch `game/robots`)
+
+Stage 1. Soak command: `godot --headless --path . -- --fresh --orbit --autoplay --soak --bale-watch --crew-debug --time-scale=8
+--save-dir=NAME --quit-after=1500` (about 100 bot minutes in 25 wall minutes on a quiet box; read the `[bales]`, `[soak] WARN`,
+`[crew] no path` and `[crew] stall` lines). Run one heavy job at a time: a soak plus two renders restarted the box.
+
+| | main (4a01519), 104 bot min | fixed (be146c3), 100 bot min |
+|---|---|---|
+| `[bales] WARN` | 21 from minute 85: up to 12 bales in the air (8.2 m) over the conveyor's hopper | 1 (one loose bale of Lumi's by the Shack, one sample) |
+| most bales on the home pad | 12 | 1 |
+| Haul Bugs "stuck" (`[soak] WARN robot`) | 73 lines from minute 83, in the end all five home Haul Bugs | 0 |
+| `[crew] no path` | from minute 74, for good | 0 |
+| bales waiting at base 1 at the end | 59-62 (5 Haul Bugs) | 5 (3 Haul Bugs) |
+
+Causes and fixes (tests/test_g11_robots.gd, 8 tests):
+- **A fast Haul Bug circled its bale.** With Drive Motors and Mk tiers a Haul Bug drives 19 m/s; at 2.4 rad/s it turned a 4 m
+  circle round its target and never arrived (seen at normal game speed too). `SphereBot.turn_limit`: never faster than the turn to
+  the goal allows; the braking stretch grows with speed. A stalled Haul Bug leaves that bale for 30 s.
+- **Bales in the air at the conveyor.** The 26 Nov fix spawned a Haul Bug's whole load in a column over the hopper; with Lumi over
+  70 m away they hung there asleep, were adopted as lying bales and hauled again. Now `SphereCrew._unload`: the Haul Bug parks on
+  its own slot by the hopper and hands the belt one bale at a time (`Conveyor.can_take` / `take_bale`); with Lumi over 60 m away
+  the load is sold as at the scale.
+- **"no path".** A bale on land ringed by lake (Lumi presses bales anywhere with Hover Jets), then the Haul Bugs that drove out
+  to it. `SphereCrew.haul_land(hub)` is the land joined to a base's scale; Haul Bugs fetch there and up to two hexes off its shore,
+  route home from the nearest shore, robots' bales are put on that land, Lumi's bales further across the water stay his, an old
+  save's bales there move to the shore on load.
+- **Scoopies zig-zagged** to whichever piece was nearest (13 steering reversals a robot-minute, 8000 degrees of turning per 100 m,
+  `--bot-motion`). They mow the hex in 2 m lanes at one steady crawl (`_sweep_of`, `_next_piece`, `_lane_stand`), same hexes a
+  minute. The avoidance push is measured along the way to the goal, not the heading (a shimmy past every post and robot).
+  20 robots at the yard: 13.2 reversals a robot-minute on main, 4.3 now (the probe's bar is 4.0).
+
+Open (G11):
+- Haul Bugs still weave when they meet another robot in the open (8.4 reversals a minute; main 7.5): `--bot-motion --motion-debug`.
+- Robot speed: Drive Motors x Mk tier takes a Haul Bug to 19 m/s and far beyond at the top; that is not a calm crew to watch.
+  A cap on the speed shown, with the rest of the upgrade as carry or rate, needs the goals track (prices, pacing).
+- Far bases: 240 robot bales lay at far bases at minute 100 of the soak (Scoopies there, no Haul Bug of their own).
+- A Haul Bug still drives up to two hexes onto a lake for a bale lying there (as on main since 26 Nov).
+- From the play camera a robot is small against the trash; what it is doing reads from its motion and badge only close by.
+  Renders of the lanes: `docs/qa/g11_*.png` when present; software GL, Low: no evidence about a Mac.
+- Bot Bay screen as one clear step: played by `--walk-home` (green), not yet reviewed as a picture.
+
 ## Hand-off, 26 Nov 2026 (the owner's usage ran out; all helpers stopped)
 
 Main line `claude/kind-wright-rhxixd` (PR #1) at a15039c, CI green, published as the rolling `latest` release on 26 Nov
