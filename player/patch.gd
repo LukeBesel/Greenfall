@@ -723,7 +723,6 @@ func _piece_arrived(type_id: String, vol: float, color: Color) -> void:
 	_combo_timer = 0.7
 	Audio.play_ladder("clink", _scoop_combo - 1, -7.0, "scoop")  # [first] gentle combo ladder
 	model.squash(0.08)
-	Vfx.burst("bits", to_global(model.chest_point), color, 0.4)
 	var cap: float = capacity()
 	EventBus.junk_scooped.emit(type_id, global_position)
 	EventBus.compartment_changed.emit(compartment.fill, cap)

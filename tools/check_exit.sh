@@ -106,6 +106,9 @@ run title_walk -- --menu --title-walk --save-dir=check_exit_title_$$
 # controller's A (tools/walk_jump.gd): held, tapped, pressed early, with the scoop, with a bale,
 # onto a bale, with the map open, and on the far side of the globe.
 run walk_jump -- --fresh --orbit --no-intro --walk-jump --save-dir=check_exit_jump_$$
+# [fx] The feel of the job (track A5): the ground is swept where Lumi took a piece and not where
+# junk still lies, and a finished hex wipes its last dirt (tools/fx_burst.gd run_walk, real keys).
+run fx_walk -- --fresh --orbit --no-intro --fx-walk --save-dir=check_exit_fx_$$
 if tools/check_old_ledger_save.sh >screenshots/check_exit_old_ledger.log 2>&1; then  # owner item 105
 	echo "[check_exit] PASS old_ledger_save (a save from mid Ledger arc loads clean and plays on)"
 else

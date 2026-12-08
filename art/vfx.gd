@@ -322,13 +322,16 @@ func _clear_of_hud(pos: Vector3, rise: float) -> Vector3:
 func ring(pos: Vector3, radius: float, color: Color, duration: float = 0.6) -> void:
 	var mi := MeshInstance3D.new()
 	var t := TorusMesh.new()
-	t.inner_radius = 0.9
+	# [fx] A thin line whatever its size (the band was a tenth of the radius: a metre wide round a
+	# hex), and never fully opaque: a ring marks a spot, it does not flash over the scene.
+	t.inner_radius = 1.0 - clampf(0.05 / maxf(radius, 0.3), 0.006, 0.1)
 	t.outer_radius = 1.0
-	t.rings = 32
+	t.rings = 48
 	t.ring_segments = 4
 	var m := StandardMaterial3D.new()
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	color.a = minf(color.a, 0.6)
 	m.albedo_color = color
 	t.material = m
 	mi.mesh = t
@@ -366,7 +369,7 @@ func sweep(center: Vector3, max_r: float, speed: float, color: Color, glints: bo
 		if layer == 0:
 			q.size = Vector2(0.55, 0.55)
 			q.material = _quad_material(_soft_tex, false)
-			p.amount = maxi(8, int(60.0 * Settings.particle_scale()))
+			p.amount = maxi(8, int(36.0 * Settings.particle_scale()))  # [fx] a low line of dust (60)
 			p.lifetime = 1.1
 			p.spread = 50.0
 			p.initial_velocity_min = 0.3
@@ -393,7 +396,16 @@ func sweep(center: Vector3, max_r: float, speed: float, color: Color, glints: bo
 			curve.add_point(Vector2(1, 0.2))
 		p.scale_amount_curve = curve
 		_root.add_child(p)
-		p.global_position = center + Vector3(0, 0.08, 0)
+		# [fx] On the globe the ring lies on the local ground (it lay in the world's XZ plane).
+		var u: Vector3 = OrbitUp.up(center)
+		var bz: Basis = Basis.IDENTITY
+		if u.dot(Vector3.UP) < -0.9999:
+			bz = Basis(Vector3.RIGHT, PI)
+		elif u.dot(Vector3.UP) < 0.9999:
+			bz = Basis(Quaternion(Vector3.UP, u))
+		p.global_basis = bz
+		p.gravity = bz * p.gravity
+		p.global_position = center + u * 0.08
 		p.emitting = true
 		var tw: Tween = create_tween()
 		tw.tween_property(p, "emission_ring_radius", max_r, dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)

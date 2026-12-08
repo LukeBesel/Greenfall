@@ -13,7 +13,7 @@ extends Node
 ## squash and stretch is skipped with Reduced motion.
 
 const RIPPLE_SPEED: float = 5.0  ## matches ground_pbr.gdshader ripple_speed
-const ROBOT_CYAN := Color(0.55, 0.9, 1.0)
+const ROBOT_CYAN := FxPalette.WORK  # [fx] the first robot's arrival in the tool's warm white (was cyan)
 
 var world: Node
 var _pending_robot: String = ""
@@ -59,17 +59,35 @@ func _process(_delta: float) -> void:
 
 # --- Bale press ----------------------------------------------------------------------------
 
-## The ram stroke lands (called from Patch at the crunch): squash, thunk, a small shake.
+## The ram stroke lands (called from Patch at the crunch). [fx] Weight, not rubber: one low thunk,
+## the body is driven down into its own spring and comes back (PatchModel.squash), a small shake
+## and a little dust off the ground under him. (It was an elastic squash-and-stretch of the model.)
 static func bale_press(p: Patch) -> void:
 	Audio.play("thunk", 1.0, -4.0)
-	EventBus.shake_requested.emit(0.16)
+	EventBus.shake_requested.emit(0.09)
 	if Settings.reduced_motion or p.model == null:
 		return
-	var m: Node3D = p.model
-	var tw := m.create_tween()
-	tw.tween_property(m, "scale", Vector3(1.09, 0.88, 1.09), 0.07).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tw.tween_property(m, "scale", Vector3(0.96, 1.06, 0.96), 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tw.tween_property(m, "scale", Vector3.ONE, 0.35).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+	p.model.squash(0.45)
+	Vfx.burst("dust", p.global_position + p.up() * 0.06, FxPalette.dust(0.45), 0.5)
+
+
+## [fx] A hex counts as clean: one quiet event. The ground gives up its last dirt in a wipe outward
+## from Lumi (CleanTrail), a low line of dust rides the wipe, one soft chime, and the pay as a small
+## pale number. (It was a chime, 48 gold sparkles, a gold ring and "HEX CLEAN!" in big gold caps.)
+static func hex_done(center: Vector3, radius: float, bonus: BigNum) -> void:
+	var u: Vector3 = OrbitUp.up(center)
+	Audio.play_at("chime", center, 1.0, -7.0, 0.02, "", 16.0)
+	Vfx.sweep(center, radius, CleanTrail.WIPE_M_S, FxPalette.dust(0.3), false)
+	if bonus != null and bonus.to_float() > 0.0:
+		Vfx.float_text(center + u * 1.2, "+" + Settings.fmt(bonus), FxPalette.PAY, 0.7, 1.0)
+
+
+## [fx] A bale is sold on the scale: one clean moment. It drops into the chute with its own weight
+## (no tumble through the air), one clunk, the pay as a small pale number, a little dust.
+static func bale_sold(at: Vector3, up: Vector3, value: BigNum, perfect: bool) -> void:
+	Vfx.float_text(at + up * 0.3, "+" + Settings.fmt(value), FxPalette.PAY if not perfect else Color(1.0, 0.86, 0.55), 0.55, 0.8)
+	Vfx.burst("dust", at - up * 0.3, FxPalette.dust(0.45), 0.6)
+	EventBus.shake_requested.emit(0.04)
 
 
 ## The fresh bale leaves the hatch squashed and springs to shape.

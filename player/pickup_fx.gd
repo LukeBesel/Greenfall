@@ -1,22 +1,18 @@
 class_name PickupFx
 extends Node3D
-## Patch's pickup show, fully pooled. Each pickup runs through:
-##   lock     a cyan reticle snaps onto the piece on the ground, the eyes flash, twin lasers
-##            (right claw + left claw) shoot out and converge on it;
-##   lift     the piece rises with a spin and a wobble inside the tractor cone, a fresnel rim
-##            glows on it and small electric arcs crawl over its surface;
-##   compress it squashes down and goes white-hot;
-##   stream   it bursts into light motes that spiral into the chest hopper, which pops with light.
-## Everything is drawn from a fixed pool of flyer meshes plus ONE ImmediateMesh (lasers, arcs,
-## motes, glows and reticles in a single additive draw), so a pickup allocates no nodes.
-## Big pieces get a heavier, slower variant (more arcs and motes, a camera micro-shake).
+## Lumi's pickup, fully pooled. [fx] A physical take, with weight (the owner's direction of 8 Dec:
+## calm, honest work; no light show):
+##   loose    the piece rocks and is dragged a hand's width toward the scoop (a puff of dust where
+##            it lay), under one soft work light from the open claw;
+##   haul     it comes up in a low arc, slow to start and quicker into the chest, rolling toward Lumi;
+##   in       it goes small only at the hopper's mouth, and the chest panel answers with one soft pop.
+## Big pieces start slower and roll less. Before a take, one thin ring (and a small bead over it,
+## seen over Lumi's head) marks the piece the next pulse will take.
+## Everything is drawn from a fixed pool of flyer meshes plus ONE ImmediateMesh (the light, the ring,
+## the pop in a single additive draw), so a pickup allocates no nodes. Colours: FxPalette.
 
 const POOL: int = 12
-const ARC_PTS: int = 6
-const MAX_ARCS: int = 4
-const MAX_MOTES: int = 14
 const POP_TIME: float = 0.14
-const CYAN := Color(0.35, 0.9, 1.0)
 
 var model: PatchModel
 
@@ -61,9 +57,6 @@ class Slot:
 	var burst_pos := Vector3.ZERO
 	var flyer: MeshInstance3D
 	var mat: ShaderMaterial
-	var arcs := PackedVector3Array()  # offsets from pos, MAX_ARCS * ARC_PTS
-	var arc_count: int = 2
-	var arc_t: float = 0.0
 	var popped: bool = false
 	var streamed: bool = false
 
@@ -83,8 +76,11 @@ func _ready() -> void:
 		s.mat.set_shader_parameter("seed", float(i) * 1.7)
 		s.flyer.material_overlay = s.mat
 		add_child(s.flyer)
-		s.arcs.resize(MAX_ARCS * ARC_PTS)
 		_slots.append(s)
+	var trail := CleanTrail.new()  # [fx] the ground turns clean where junk was taken (globe only)
+	trail.name = "CleanTrail"
+	trail.patch = get_parent() as Node3D
+	add_child(trail)
 	_im = ImmediateMesh.new()
 	_im_node = MeshInstance3D.new()
 	_im_node.mesh = _im
@@ -115,24 +111,21 @@ func launch(mesh: Mesh, xf: Transform3D, dur: float, big: bool, tint: Color) -> 
 	s.popped = false
 	s.streamed = false
 	s.phase = _rng.randf() * TAU
-	s.spin = Vector3(_rng.randf_range(-1.5, 1.5), _rng.randf_range(5.0, 8.0) * (1.0 if _rng.randf() < 0.5 else -1.0), _rng.randf_range(-1.5, 1.5))
+	s.spin = Vector3(_rng.randf_range(-0.3, 0.3), _rng.randf_range(-0.4, 0.4), _rng.randf_range(-0.3, 0.3))  # a little of its own on top of the roll
 	var sc: Vector3 = xf.basis.get_scale()
 	s.radius = clampf(mesh.get_aabb().size.length() * 0.5 * maxf(sc.x, maxf(sc.y, sc.z)), 0.06, 0.6) if mesh else 0.15
-	s.arc_count = 0  # clean look: no crawling arcs
-	s.arc_t = 0.0
 	s.flyer.mesh = mesh
 	s.flyer.global_transform = xf
 	s.flyer.visible = true
 	s.mat.set_shader_parameter("amount", 0.0)
 	s.mat.set_shader_parameter("heat", 0.0)
-	_regen_arcs(s)
 	if model:
 		model.eye_flash(0.6 if big else 0.35)
-	_sfx("blip", (1.5 if big else 2.1) + _rng.randf_range(-0.15, 0.15), -15.0, 0.07)
-	_sfx("servo", (1.2 if big else 1.8) + _rng.randf_range(-0.1, 0.1), -19.0, 0.12)
+	# [fx] One quiet sound as it comes loose (was blip + servo + sparkle + whoosh + pop per piece).
+	_sfx("servo", (1.0 if big else 1.6) + _rng.randf_range(-0.1, 0.1), -21.0, 0.16)
 	if big:
-		EventBus.shake_requested.emit(0.05)
-		Audio.play("hydraulic", 1.6, -16.0)
+		EventBus.shake_requested.emit(0.04)
+	Vfx.burst("dust", xf.origin + up_dir * 0.05, FxPalette.dust(0.4), 0.45 if big else 0.25)
 
 
 func _free_slot() -> Slot:
@@ -212,18 +205,14 @@ func _process(delta: float) -> void:
 	_im.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
 	if _aim_a > 0.01:
 		var close: float = lerpf(1.35, 1.0, 1.0 - pow(1.0 - clampf(_aim_t / 0.12, 0.0, 1.0), 3.0))
-		# [v7look] bolder: at 0.3 alpha the additive ring vanished on pale sand at Low 960x540 (a
-		# child on a slow laptop needs it most). A bright ring, plus a fainter outer ring turning back.
+		# [fx] One thin ring on the ground round the piece (it closes in on a new one), steady. It
+		# was two counter-turning bracket rings, a pulsing bead and a light stalk, all cyan.
 		var sz: float = (minf(_aim_r, 0.45) * 1.3 + 0.2) * close
-		var pulse: float = 0.85 + 0.15 * sin(_aim_t * 5.0)
-		_flat(_aim_pos + up_dir * 0.06, sz, Color(_glow(), 0.85 * _aim_a * pulse), _aim_t * 0.5)
-		_flat(_aim_pos + up_dir * 0.05, sz * 1.35, Color(_glow(), 0.35 * _aim_a), -_aim_t * 0.35)
-		# and a glowing bead bobbing over it on a thin light stalk, high enough to show over Lumi's head:
-		# the ring lies under the junk and, right in front of him, behind his body from the follow camera.
-		var bob: float = 0.0 if Settings.reduced_motion else 0.05 * sin(_aim_t * 4.0)
-		var top: Vector3 = _aim_pos + up_dir * (minf(_aim_r, 0.45) + 1.05 + bob)
-		_ribbon(_aim_pos + up_dir * (minf(_aim_r, 0.45) + 0.1), top, 0.03, Color(_glow(), 0.45 * _aim_a))
-		_sprite(top, 0.13, Color(_glow(), 1.0 * _aim_a))
+		_flat(_aim_pos + up_dir * 0.06, sz, Color(_glow(), 0.8 * _aim_a), 0.0)
+		# and a small bead over it, high enough to show over Lumi's head: the ring lies under the
+		# junk and, right in front of him, behind his body from the follow camera.
+		var top: Vector3 = _aim_pos + up_dir * (minf(_aim_r, 0.45) + 0.95)
+		_sprite(top, 0.07, Color(_glow(), 0.8 * _aim_a))
 	for s: Slot in _slots:
 		if s.active:
 			_draw_slot(s)
@@ -233,174 +222,66 @@ func _process(delta: float) -> void:
 	_im.surface_end()
 
 
-func _animate(s: Slot, delta: float) -> void:
+func _animate(s: Slot, _delta: float) -> void:
 	var u: float = s.t / s.dur
-	var lift_h: float = 0.5 if s.big else 0.36
 	var chest: Vector3 = model.chest_world() if model else s.start
-	# Lift: hold on the ground for the lock, then rise with an overshoot, drifting toward Patch.
-	var lu: float = clampf((u - 0.12) / 0.4, 0.0, 1.0)
-	var rise: float = 1.0 - pow(1.0 - lu, 3.0)
-	rise += sin(lu * PI) * 0.05
-	var wob: Vector3 = Vector3.ZERO
-	var lifted: Vector3 = s.start + Vector3(0, lift_h * rise, 0) + wob
-	# Like the concept: the piece is drawn up into the open claw and floats right at the palm.
-	var hold: Vector3 = s.pos
-	if model:
-		var claw: Vector3 = model.claw_point()
-		var out: Vector3 = (claw - chest)
-		out.y = 0.0
-		out = out.normalized() if out.length() > 0.01 else Vector3.FORWARD
-		hold = claw + out * (0.2 + minf(s.radius, 0.3) * 0.6) + Vector3(0, 0.04 + sin(s.t * 3.0 + s.phase) * 0.01, 0)
-	var pull: float = smoothstep(0.18, 0.55, u)
-	var hover: Vector3 = lifted.lerp(hold, pull * pull * (3.0 - 2.0 * pull))
-	# Compress: squash into a hot bead and slide a little toward the chest.
-	var cu: float = clampf((u - 0.6) / 0.34, 0.0, 1.0)
-	var ce: float = cu * cu * (3.0 - 2.0 * cu)
-	s.pos = hover.lerp(chest, ce)
-	if not s.streamed:
-		s.burst_pos = s.pos
-	var spin_t: float = s.t * (0.6 if s.big else 1.0)
-	var b: Basis = Basis.from_euler(s.spin * 0.12 * spin_t * smoothstep(0.08, 0.4, u))
-	var squash: Vector3 = Vector3.ONE * lerpf(1.0, 0.12, smoothstep(0.2, 1.0, cu))
-	var pulse: float = 1.0
+	var to: Vector3 = chest - s.start
+	var flat: Vector3 = to - up_dir * to.dot(up_dir)
+	var toward: Vector3 = flat.normalized() if flat.length() > 0.01 else Vector3.ZERO
+	# Loose: rocks where it lies and is dragged a little toward the scoop.
+	var loose_end: float = 0.24 if s.big else 0.16
+	var lu: float = clampf(u / loose_end, 0.0, 1.0)
+	var drag: Vector3 = toward * minf(0.12, flat.length() * 0.2) * lu * lu
+	var rock: float = sin(lu * PI) * (0.1 if s.big else 0.16)
+	# Haul: a low arc to the hopper, slow off the ground and quicker in (it has weight).
+	var hu: float = clampf((u - loose_end) / (0.97 - loose_end), 0.0, 1.0)
+	var e: float = hu * hu * (1.6 - 0.6 * hu) if s.big else hu * hu * (2.0 - hu)
+	var from: Vector3 = s.start + drag
+	var arc_h: float = 0.12 + minf(s.radius, 0.4) * 0.5
+	var mid: Vector3 = from.lerp(chest, 0.45) + up_dir * (maxf(0.0, (chest - from).dot(up_dir)) * 0.5 + arc_h)
+	s.pos = from.lerp(mid, e).lerp(mid.lerp(chest, e), e)
+	s.burst_pos = s.pos
+	# It rolls toward Lumi as it comes (about the axis across its way), big pieces less.
+	var axis: Vector3 = up_dir.cross(toward)
+	var roll: float = (rock + e * (1.1 if s.big else 2.2)) if axis.length() > 0.5 else 0.0
+	var b: Basis = Basis(axis.normalized(), roll) if axis.length() > 0.5 else Basis.IDENTITY
+	b = b * Basis.from_euler(s.spin * e)
+	# Small only at the hopper's mouth.
+	var shrink: float = lerpf(1.0, 0.22, smoothstep(0.62, 1.0, hu))
 	s.flyer.global_transform = Transform3D(b * s.start_basis, s.pos)
-	s.flyer.scale *= squash * pulse
-	s.flyer.visible = u < 0.96
-	s.mat.set_shader_parameter("amount", smoothstep(0.0, 0.12, u) * (1.0 + 0.6 * cu))
-	s.mat.set_shader_parameter("heat", 0.0)
-	# Arcs re-strike every few frames.
-	s.arc_t -= delta
-	if s.arc_t <= 0.0:
-		s.arc_t = 0.05 if s.big else 0.04
-		_regen_arcs(s)
-	if not s.streamed and u >= 0.68:
+	s.flyer.scale *= Vector3.ONE * shrink
+	s.flyer.visible = u < 0.97
+	s.mat.set_shader_parameter("amount", smoothstep(0.0, 0.15, u) * (1.0 - smoothstep(0.8, 0.97, u)))
+	s.mat.set_shader_parameter("glow_color", _glow())
+	if not s.streamed and hu >= 0.5:
 		s.streamed = true
-		_sfx("sparkle", (1.1 if s.big else 1.5) + _rng.randf_range(-0.2, 0.2), -20.0, 0.1)
-		_sfx("whoosh", (1.3 if s.big else 2.2) + _rng.randf_range(-0.2, 0.2), -21.0, 0.1)
+		if s.big:
+			_sfx("whoosh", 1.2 + _rng.randf_range(-0.1, 0.1), -23.0, 0.2)
 	if not s.popped and u >= 0.97:
 		s.popped = true
 		if model:
-			model.hopper_pulse(1.0 if s.big else 0.6)
-		_sfx("pop", (1.2 if s.big else 1.7) + _rng.randf_range(-0.15, 0.15), -17.0, 0.07)
+			model.hopper_pulse(0.7 if s.big else 0.4)
 
 
-## Electric arcs: jagged strokes that start and end on the piece's surface.
-func _regen_arcs(s: Slot) -> void:
-	var r: float = s.radius
-	for a: int in s.arc_count:
-		var d0: Vector3 = _rand_dir()
-		var d1: Vector3 = (d0 + _rand_dir() * 1.3).normalized()
-		for i: int in ARC_PTS:
-			var f: float = float(i) / (ARC_PTS - 1)
-			var d: Vector3 = d0.slerp(d1, f) if d0.dot(d1) > -0.99 else d0
-			var jitter: float = 0.0 if (i == 0 or i == ARC_PTS - 1) else _rng.randf_range(0.0, 0.35)
-			s.arcs[a * ARC_PTS + i] = d * r * (0.85 + jitter) + _rand_dir() * r * 0.12 * jitter
-
-
-func _rand_dir() -> Vector3:
-	return Vector3(_rng.randf_range(-1, 1), _rng.randf_range(-1, 1), _rng.randf_range(-1, 1)).normalized()
-
-
-## Laser colour: the worn design's glow (cyan for Aurora).  [skins]
+## The tool light: the Locker's laser colour if the player chose one, else FxPalette.WORK.  [skins]
 func _glow() -> Color:
-	return LumiStyle.laser_of(model) if model else CYAN  # [style] Character Builder laser colour
+	return FxPalette.work_of(model)
 
 
 func _draw_slot(s: Slot) -> void:
 	var u: float = s.t / s.dur
 	var glow: Color = _glow()
-	# Reticle on the ground: snaps in from 1.9x in ~0.07 s, spins, then fades as the piece leaves.
-	var ret_in: float = clampf(s.t / 0.07, 0.0, 1.0)
-	var ret_a: float = ret_in * (1.0 - smoothstep(0.3, 0.5, u))
-	if ret_a > 0.01:
-		var snap: float = lerpf(1.9, 1.0, 1.0 - pow(1.0 - ret_in, 3.0))
-		var size: float = (minf(s.radius, 0.45) * 1.3 + 0.1) * snap
-		var flash: float = 1.0 + 1.5 * (1.0 - smoothstep(0.0, 0.12, s.t))
-		_flat(s.start + up_dir * 0.03, size, Color(glow, 0.6 * ret_a * minf(flash, 1.4)), s.t * 1.2 + s.phase)
-	# Palm beam (concept style): a fan of fine light rays from the open claw to the piece, with
-	# sparkle dust flowing back into the palm.
-	var las: float = 1.0 - smoothstep(0.62, 0.8, u)
+	# The work light: one soft beam from the open claw to the piece while it comes loose and starts
+	# up; gone before the piece reaches the chest.
+	var las: float = smoothstep(0.0, 0.08, u) * (1.0 - smoothstep(0.45, 0.7, u))
 	if las > 0.01 and model:
-		var reach: float = 1.0 - pow(1.0 - clampf(s.t / 0.06, 0.0, 1.0), 2.0)
-		var flick: float = 0.93 + 0.07 * sin(s.t * 9.0 + s.phase)
 		var claw: Vector3 = model.claw_point()
-		var tgt: Vector3 = claw.lerp(s.pos, reach)
-		var axis: Vector3 = tgt - claw
-		var side: Vector3 = axis.cross(Vector3.UP)
-		side = side.normalized() if side.length() > 0.001 else Vector3.RIGHT
-		var upv: Vector3 = side.cross(axis).normalized()
-		var spread: float = minf(s.radius, 0.3) * 0.9 + 0.05
-		var rays: int = 3
-		for i: int in rays:
-			# Fixed fan (no spinning): rays leave the palm close together and land evenly on the piece.
-			var ang: float = TAU * float(i) / rays + PI * 0.5
-			var off: Vector3 = side * cos(ang) + upv * sin(ang)
-			var start: Vector3 = claw + off * 0.025
-			var end: Vector3 = tgt + off * spread * 0.4
-			_ribbon(start, end, 0.012, Color(glow, 0.3 * las * flick))
-			_ribbon(start, end, 0.0045, Color(glow.lerp(Color.WHITE, 0.8), 1.0 * las * flick))
-		var dust: int = 0
-		for i: int in dust:
-			var f: float = fmod(float(i) / dust + s.t * 2.6 + s.phase, 1.0)
-			var ang2: float = float(i) * 2.39996 + s.t * 5.0
-			var pp: Vector3 = tgt.lerp(claw, f) + (side * cos(ang2) + upv * sin(ang2)) * spread * (1.0 - f) * 0.9
-			_sprite(pp, 0.025 + 0.02 * (1.0 - f), Color(glow.lerp(Color.WHITE, 0.4), 0.8 * las * sin(f * PI)))
-		if reach >= 1.0:
-			_sprite(s.pos, minf(s.radius, 0.3) * 1.0 + 0.06, Color(glow, 0.25 * las))
-	# Arcs crawling over the piece while it is held.
-	var arc_a: float = smoothstep(0.1, 0.2, u) * (1.0 - smoothstep(0.62, 0.7, u))
-	if arc_a > 0.01:
-		for a: int in s.arc_count:
-			for i: int in ARC_PTS - 1:
-				var p0: Vector3 = s.pos + s.arcs[a * ARC_PTS + i]
-				var p1: Vector3 = s.pos + s.arcs[a * ARC_PTS + i + 1]
-				_ribbon(p0, p1, 0.03, Color(glow.lerp(Color.WHITE, 0.3), 0.6 * arc_a))
-				_ribbon(p0, p1, 0.008, Color(glow.lerp(Color.WHITE, 0.85), 1.0 * arc_a))
-	# Compression flash: a hot bead where the piece collapses.
-	var cu: float = clampf((u - 0.55) / 0.15, 0.0, 1.0) * (1.0 - smoothstep(0.72, 0.8, u))
-	if false:
-		_sprite(s.pos, (minf(s.radius, 0.3) * 0.6 + 0.05) * (1.0 + 0.6 * cu), Color(glow.lerp(Color.WHITE, 0.5), 0.8 * cu))
-	# Light stream: motes spiral from the burst point into the chest hopper.
-	if false and s.streamed and model:
-		var chest: Vector3 = model.chest_world()
-		@warning_ignore("integer_division")
-		var n: int = (MAX_MOTES if s.big else 9) / (2 if _low else 1)
-		var along: Vector3 = chest - s.burst_pos
-		var side: Vector3 = along.cross(Vector3.UP)
-		side = side.normalized() if side.length() > 0.001 else Vector3.RIGHT
-		var up: Vector3 = side.cross(along).normalized()
-		var span: float = s.dur * 0.32
-		for i: int in n:
-			var f: float = float(i) / n
-			var mu: float = clampf((s.t - s.dur * 0.68 - f * s.dur * 0.08) / span, 0.0, 1.0)
-			if mu <= 0.0 or mu >= 1.0:
-				continue
-			var e: float = mu * mu * (3.0 - 2.0 * mu)
-			var ang: float = f * TAU + mu * (9.0 if s.big else 7.0) + s.phase
-			var rad: float = (minf(s.radius, 0.3) * 0.9 + 0.05) * (1.0 - e) * (1.0 + 0.3 * sin(f * 13.0))
-			var p: Vector3 = s.burst_pos.lerp(chest, e) + (side * cos(ang) + up * sin(ang)) * rad + Vector3(0, sin(mu * PI) * 0.12, 0)
-			var col: Color = glow.lerp(s.tint, 0.25 + 0.3 * float(i % 3 == 0))
-			var a: float = sin(mu * PI) * 0.4 + 0.6
-			_sprite(p, 0.05 if i % 4 else 0.08, Color(col, a))
-			# Short tail toward where it came from.
-			var back: float = clampf(mu - 0.08, 0.0, 1.0)
-			var eb: float = back * back * (3.0 - 2.0 * back)
-			var angb: float = f * TAU + back * (9.0 if s.big else 7.0) + s.phase
-			var pb: Vector3 = s.burst_pos.lerp(chest, eb) + (side * cos(angb) + up * sin(angb)) * (minf(s.radius, 0.3) * 0.9 + 0.05) * (1.0 - eb) * (1.0 + 0.3 * sin(f * 13.0)) + Vector3(0, sin(back * PI) * 0.12, 0)
-			_ribbon(pb, p, 0.012, Color(col, 0.5 * a))
-	# Soft pop of light on the chest panel.
+		_ribbon(claw, s.pos, 0.05 + minf(s.radius, 0.3) * 0.12, Color(glow, 0.16 * las))
+		_ribbon(claw, s.pos, 0.012, Color(glow, 0.45 * las))
+	# One soft pop of light on the chest panel as it lands.
 	if s.popped and model:
 		var pu: float = clampf((s.t - s.dur * 0.97) / POP_TIME, 0.0, 1.0)
-		var pa: float = 1.0 - pu
-		_sprite(model.chest_world(), (0.22 if s.big else 0.16) * (0.7 + pu * 0.8), Color(glow.lerp(Color.WHITE, 0.3), 0.85 * pa))
-
-
-func _laser(e: Vector3, target: Vector3, reach: float, w: float, a: float) -> void:
-	var hit: Vector3 = e.lerp(target, reach)
-	var glow: Color = _glow()
-	_ribbon(e, hit, w * 5.0, Color(glow, 0.32 * a))
-	_ribbon(e, hit, w, Color(glow.lerp(Color.WHITE, 0.8), 0.95 * a))
-	_sprite(e, 0.07, Color(glow, 0.8 * a))
+		_sprite(model.chest_world(), (0.16 if s.big else 0.11) * (0.7 + pu * 0.6), Color(glow, 0.5 * (1.0 - pu)))
 
 
 # --- Geometry helpers (one shared additive surface) ----------------------------------
