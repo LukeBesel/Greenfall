@@ -876,13 +876,48 @@ func _add(sound: String, b: PackedFloat32Array) -> void:
 
 
 func _generate_all() -> void:
-	# Beam hum: a soft, loopable sci-fi drone (whole cycles per second so it loops seamlessly).
-	var hum := _buf(1.0)
-	for i: int in hum.size():
+	# Beam hum: the scoop's pull while the beam is busy, which is most of play. [polish] It was a
+	# 110/220/331/662 Hz sine drone with a 6 Hz wobble, the most "techy" sound in the game and on for
+	# minutes at a time. Now a soft rush of air drawn through a nozzle (noise in a slowly moving band
+	# round 900 Hz) with a faint warm motor tone under it, no wobble. 2 s, the last 0.25 s crossfaded
+	# into the start so the seam is not heard. Its own rng: the other sounds' draws are unchanged.
+	var hr := RandomNumberGenerator.new()
+	hr.seed = 7310
+	var hn: int = 2 * RATE
+	var hx: int = int(0.25 * RATE)
+	var raw := PackedFloat32Array()
+	raw.resize(hn + hx)
+	var lo: float = 0.0
+	var bp: float = 0.0
+	var hp_l: float = 0.0
+	var hum_l1: float = 0.0
+	var hum_l2: float = 0.0
+	for i: int in raw.size():
 		var t: float = float(i) / RATE
-		var trem: float = 0.8 + 0.2 * sin(TAU * 6.0 * t)
-		hum[i] = (sin(TAU * 110.0 * t) * 0.3 + sin(TAU * 220.0 * t + 0.3 * sin(TAU * 3.0 * t)) * 0.4 \
-			+ sin(TAU * 331.0 * t) * 0.12 + sin(TAU * 662.0 * t) * 0.06) * trem * 0.35
+		# state-variable band-pass, centre gliding 750..1100 Hz at 0.5 Hz (whole cycles in 2 s)
+		var fc: float = 920.0 + 170.0 * sin(TAU * 0.5 * t) + 60.0 * sin(TAU * 1.5 * t + 1.1)
+		var fq: float = 2.0 * sin(PI * fc / RATE)
+		var n: float = hr.randf_range(-1.0, 1.0)
+		var hi: float = n - lo - 1.25 * bp
+		bp += fq * hi
+		lo += fq * bp
+		hp_l += (bp - hp_l) * 0.02
+		hum_l1 += ((bp - hp_l) - hum_l1) * 0.4  # two one-pole low-passes near 1.8 kHz: a rush, not a hiss
+		hum_l2 += (hum_l1 - hum_l2) * 0.4
+		var air: float = hum_l2 * 0.55
+		var tone: float = sin(TAU * 220.0 * t + 0.4 * sin(TAU * 0.5 * t)) * 0.05 + sin(TAU * 440.0 * t) * 0.018
+		raw[i] = (air + tone) * (0.9 + 0.1 * sin(TAU * 0.5 * t + 0.7))
+	var hum := _buf(2.0)
+	for i: int in hn:
+		hum[i] = raw[i]
+	for i: int in hx:
+		var g: float = float(i) / hx
+		hum[i] = raw[i] * g + raw[hn + i] * (1.0 - g)
+	var hpk: float = 0.0
+	for v: float in hum:
+		hpk = maxf(hpk, absf(v))
+	for i: int in hum.size():
+		hum[i] *= 0.09 / maxf(hpk, 0.0001)  # A-weighted about 3.5 dB under the old drone (a rush in the 1-2 kHz band reads louder than a low hum)
 	_loops["beam_hum"] = _wav(hum, true)
 	# Clink: small metallic bits flying into the compartment.
 	for f: float in [1750.0, 2050.0, 2400.0, 1600.0]:
@@ -1154,19 +1189,14 @@ func _generate_all() -> void:
 			b[i] = (sin(ph) + 0.1 * sin(ph * 2.0) + (lp1 - lp2) * 0.35) * env
 		_fit(b, -18.0)
 		_add("blip", b)
-	# Bird: short trills (FM chirps) for returning wildlife.
-	for v: int in 4:
-		var b := _buf(0.5)
-		var ph: float = 0.0
-		var notes_: int = 2 + v
-		for i: int in b.size():
-			var t: float = float(i) / RATE
-			var k: int = int(t / 0.5 * notes_)
-			var lt: float = fmod(t, 0.5 / notes_) / (0.5 / notes_)
-			var f: float = 2600.0 + 900.0 * sin(TAU * lt) + 300.0 * k + 200.0 * v
-			ph += TAU * f / RATE
-			b[i] = sin(ph) * sin(PI * lt) * 0.18
-		_add("bird", b)
+	# Bird: a small bird heard at a distance, for returning wildlife (a hex at its top level, the
+	# Wind and animals slider's preview, an egg). [polish] It was a 2.6-4 kHz FM whistle, the same
+	# electronic trill every time; now four takes of the animals' own sparrow call (fauna_sounds.gd:
+	# short syllables, a weak partial, breath, a low-pass and a soft tail). Its own rng.
+	var brd := RandomNumberGenerator.new()
+	brd.seed = 5150
+	for v: int in [0, 2, 4, 6]:
+		_add("bird", FaunaSounds.chirp(brd, v))
 	# Fanfare: milestones.
 	# [uisnd] A small warm marimba phrase that lands on C6 over a soft C4 bar, each bar with its own
 	# detune and felt mallet; two takes (it was one four-note sine arpeggio).
