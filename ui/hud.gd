@@ -42,6 +42,7 @@ var _planet_label: Label
 var _relay_label: Label  # [onboard] the Signal Tower's relay signal: how well WREN can reach Lumi
 var _prompt: Label
 var _prompt_lift: float = 0.0  # [v9d] px the prompt rises to clear the subtitle bar
+var _lift_laid: float = 0.0  # [hud2] the lift the prompt's rect shows now (its margin is laid out a frame later)
 var _home_fade: bool = false  # [hudpro] the lifted prompt is fading out to step home past the line
 ## [v9d] dev / audit: shown as the interact prompt while non-empty. [hudpro] Shown at once (not
 ## on the HUD's next frame), so a subtitle line started in the same frame already sees it.
@@ -404,6 +405,9 @@ func _fit_safe() -> void:
 
 func _process(delta: float) -> void:
 	_fit_safe()
+	_lift_laid = _prompt_lift  # [hud2] set last frame, laid out since: the prompt's rect shows it now
+	if _prompt is WorldPrompt:  # [hud2] a long prompt wraps inside the safe frame, never past it
+		(_prompt as WorldPrompt).max_w = maxf(WorldPrompt.MIN_COLUMN, _safe.size.x - 2.0 * HudReadable.SAFE)
 	var minimal: bool = Settings.hud_mode == Settings.HudMode.MINIMAL
 	var cc: Variant = world.get("core_charge") if world else null  # [story2] Bloom Core ring by the level bar
 	if cc is CoreCharge:
@@ -564,9 +568,18 @@ func _update_context(delta: float, minimal: bool) -> void:
 		bar = sub.pill().get_global_rect()  # the bar as drawn (the cover rect can lag its slide)
 	if bar.size.y > 0.0 and _prompt.text.strip_edges() != "" and bar.grow(4.0).intersects(base):
 		want_lift = (base.end.y - bar.position.y + 10.0) / sc
+	var now: Rect2 = base  # where the prompt is drawn now (lifted)
+	now.position.y -= _prompt_lift * sc
 	if want_lift > _prompt_lift:
 		_prompt_lift = want_lift
 		_home_fade = false
+	elif want_lift < _prompt_lift - 0.5 and bar.size.y > 0.0 and bar.grow(4.0).intersects(now):
+		# [hud2] The line now sits where the lifted prompt is (a new line placed lower, or the screen
+		# changed): the prompt goes home at once and fades in there, never under the line, not even
+		# for the few frames a fade-out takes (the subtitle-over-prompt check was timing-dependent).
+		_prompt_lift = want_lift
+		_home_fade = false
+		_prompt.self_modulate.a = 0.0
 	elif want_lift < _prompt_lift - 0.5 and not _home_fade:
 		# [hudpro] On its way back down, a prompt whose path home crosses the line (a line that rose
 		# past it to sit above it) fades out, steps home and fades in: it slid down through the line.
@@ -588,8 +601,11 @@ func _update_context(delta: float, minimal: bool) -> void:
 
 
 ## [v9d] How far (canvas px) the interact prompt is lifted over the subtitle bar right now.
+## [hud2] The lift its rect shows (a new lift is laid out a frame later): a caller adding it to the
+## prompt's rect (Subtitles._prompt_top) always gets where the prompt sits unlifted, whatever order
+## the HUD and the caller process in.
 func prompt_lift_px() -> float:
-	return _prompt_lift * maxf(_prompt_mc.get_global_transform().get_scale().y, 0.01) if _prompt_mc else 0.0
+	return _lift_laid * maxf(_prompt_mc.get_global_transform().get_scale().y, 0.01) if _prompt_mc else 0.0
 
 
 ## [vqa] "GROWING", "PLANTED  THIRSTY", "GROWING  SUSTAIN 60%": the hex level in a few words.

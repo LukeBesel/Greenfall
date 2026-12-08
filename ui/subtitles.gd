@@ -641,6 +641,8 @@ func _next() -> void:
 	var gm: Array = glitch_mask(str(_cur["text"]))
 	_chars = gm[0]
 	_mask = gm[1]
+	_lumi_t = 0.0  # [hud2] Lumi's feet measured now, not up to LUMI_EVERY_S ago (another screen size)
+	_measure_feet(_root.get_rect(), 0.0)
 	_choose_lines()
 	_heavy = _mask.has(true)
 	_calm_drawn = false
@@ -847,6 +849,8 @@ func _place(delta: float) -> void:
 	var view: Rect2 = _root.get_rect()
 	if view.size.y <= 0.0:
 		return
+	if _bottom_y < 0.0:
+		_lumi_t = 0.0  # [hud2] a new line is placed where Lumi is now (it snaps there, then only glides)
 	_measure_feet(view, delta)
 	var sz: Vector2 = _mc.get_combined_minimum_size()
 	_mc.size = sz

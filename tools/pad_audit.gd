@@ -153,10 +153,15 @@ func _audit_settings(sp: SettingsPanel, label: String) -> void:
 
 
 ## [ui7] The Locker overlay, every section (Lumi, Glim, Bots, Rocket). The audit opens all four:
-## it builds the Locker, finds Glim and lifts the rocket tier for this run only.
+## it builds the Locker, finds Glim, unlocks the first robot type and lifts the rocket tier for
+## this run only. [hud2] Each section shows once there is something in it (Bots: a robot type
+## researched or built), so a fresh game has no Bots section: the audit grants the first type's
+## research (it failed "no bots section" on a fresh game, the Locker was right).
 func _audit_locker(w: Node) -> void:
 	YardBuilds.mark_built("locker")
 	Glim.st()["found"] = true
+	if LockerEditors.bot_types(w.get("fleet") as Fleet).is_empty() and not Economy.robot_order.is_empty():
+		Research.grant(Research.robot_requirement(Economy.robot_order[0]))
 	if int(GameState.flags.get("rocket_tier", 1)) < 2:
 		GameState.flags["rocket_tier"] = 2
 	var cl: CanvasLayer = LockerPanel.open_overlay(w)

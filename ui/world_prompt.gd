@@ -13,6 +13,9 @@ extends Label
 ##    the words change length; it lets go when the prompt goes.
 ##  - A prompt that can't be done right now (not enough to pay, an outpost whose hex isn't clean
 ##    yet) dims its key and shows the reason in a soft red: pressing only explains.
+##  - [hud2] It never runs past the HUD's safe width (max_w): a longer prompt (a landmark's line in
+##    German or at UI scale 1.5) wraps, the key badge first and the words after it in one column;
+##    a word too long for a line (CJK has no spaces) breaks between letters. Never an ellipsis.
 ## Dev (shots): --prompt-demo[=TEXT] holds a prompt on screen ("E   pick up bale" by default; the E
 ## becomes the interact key of the device in use, add --hud-pad for the pad's).
 
@@ -21,6 +24,9 @@ const FADE_OUT_S: float = 0.18
 const GAP: float = 8.0
 const WORDS_DIM := Color(0.9, 0.9, 0.87, 0.78)
 const REASON := Color(0.95, 0.55, 0.5)
+## [hud2] Space between wrapped lines, and the least room a hanging indent leaves for the words.
+const LINE_GAP: float = 3.0
+const MIN_COLUMN: float = 160.0
 
 var px: int = 16
 var color: Color = UITheme.CREAM
@@ -34,6 +40,18 @@ var _box_w: float = 0.0
 ## One badge spec per part (null for words), for the device in use.
 var _specs: Array = []
 var _dev_pad_told: bool = false
+## [hud2] The widest the prompt may draw (logical px). The HUD sets its safe width; 0 = the
+## viewport's width less HudReadable.SAFE on each side.
+var max_w: float = 0.0:
+	set(v):
+		if absf(v - max_w) > 0.5:
+			max_w = v
+			_relayout()
+## [hud2] What is shown, laid out (lay_out()): {"lines": [[item, ...], ...], "w": widest line incl.
+## the indent, "indent": x of lines after the first}; item = [kind, payload, x, w] with kind
+## "glyph" (payload: part index), "text" or "reason" (payload: the words).
+var _lay: Dictionary = {"lines": [], "w": 0.0, "indent": 0.0}
+var _laid_limit: float = -1.0
 
 
 static func make(p_px: int = 16, p_color: Color = UITheme.CREAM) -> WorldPrompt:
@@ -56,7 +74,7 @@ func _ready() -> void:
 	Settings.input_device_changed.connect(_on_device)
 	Settings.changed.connect(_refresh_glyph)
 	_refresh_glyph()
-	custom_minimum_size.y = maxf(_font().get_height(px), float(PromptGlyph.badge_h(px)) + 2.0)
+	custom_minimum_size.y = line_h()
 
 
 func _on_device(_pad: bool) -> void:
@@ -68,14 +86,147 @@ func _refresh_glyph() -> void:
 	_specs = []
 	for p: Array in shown.get("parts", []):
 		_specs.append(PromptGlyph.spec_for(str(p[1]), Settings.last_input_pad) if p[0] == "glyph" else null)
+	_relayout()
+
+
+## [hud2] Lays out what is shown at the width there is, and sizes the label to it: the width it
+## holds only grows while one prompt shows (never past the limit), the height is its lines.
+func _relayout() -> void:
+	var limit: float = avail_w()
+	_laid_limit = limit
+	_lay = lay_out(shown.get("parts", []), str(shown.get("reason", "")), _specs, _font(), px, limit)
 	if not shown.is_empty():
-		_hold_w = maxf(_hold_w, content_width())
+		_hold_w = minf(maxf(_hold_w, content_width()), maxf(limit, content_width()))
+		_box_w = minf(_box_w, _hold_w)
 		custom_minimum_size.x = _hold_w
+	var n: int = maxi(1, (_lay["lines"] as Array).size())
+	custom_minimum_size.y = line_h() * n + LINE_GAP * (n - 1)
 	queue_redraw()
 
 
 func _font() -> Font:
 	return get_theme_font("font") if is_inside_tree() else ThemeDB.fallback_font
+
+
+## One line's height: the words or the key badge, whichever is taller.
+func line_h() -> float:
+	return maxf(_font().get_height(px), float(PromptGlyph.badge_h(px)) + 2.0)
+
+
+## [hud2] The widest the prompt may draw now (max_w, else the viewport less the safe margins).
+func avail_w() -> float:
+	if max_w > 0.0:
+		return max_w
+	var vw: float = get_viewport_rect().size.x if is_inside_tree() else 1280.0
+	return maxf(MIN_COLUMN, vw - 2.0 * HudReadable.SAFE)
+
+
+## [hud2] How `t` would lay out here, as this prompt draws it: {"w": widest line, "lines": n}
+## (tools/ui_audit_run.gd checks the landmark prompts with it in every language).
+func measure(t: String) -> Dictionary:
+	var p: Dictionary = parse(t)
+	var specs: Array = []
+	for part: Array in p["parts"]:
+		specs.append(PromptGlyph.spec_for(str(part[1]), Settings.last_input_pad) if part[0] == "glyph" else null)
+	var lay: Dictionary = lay_out(p["parts"], str(p["reason"]), specs, _font(), px, avail_w())
+	return {"w": float(lay["w"]), "lines": (lay["lines"] as Array).size()}
+
+
+## [hud2] Lays parts out in lines no wider than `limit` (pure). The key badge leads; the words after
+## it wrap into a column under the first word (a hanging indent), or from the left edge when that
+## column would be too narrow; words of one part are a space apart, parts GAP apart; a word wider
+## than a line breaks between letters. Returns {"lines", "w", "indent"} (see _lay).
+static func lay_out(parts: Array, reason: String, specs: Array, f: Font, p_px: int, limit: float) -> Dictionary:
+	var items: Array = []  # [kind, payload, w, gap before, font px, spaces before (a word of a part)]
+	for i: int in parts.size():
+		var p: Array = parts[i]
+		if p[0] == "glyph":
+			var spec: Dictionary = specs[i] if i < specs.size() and specs[i] is Dictionary else PromptGlyph.spec_for(str(p[1]), Settings.last_input_pad)
+			items.append(["glyph", i, PromptGlyph.badge_w(spec, p_px), GAP, p_px, ""])
+		else:
+			_words_into(items, "text", str(p[1]), f, p_px)
+	if reason != "":
+		_words_into(items, "reason", reason, f, p_px - 2)
+	var indent: float = 0.0
+	if not items.is_empty() and items[0][0] == "glyph" and limit - (float(items[0][2]) + GAP) >= MIN_COLUMN:
+		indent = float(items[0][2]) + GAP
+	var lines: Array = []
+	var cur: Array = []
+	var x: float = 0.0
+	var widest: float = 0.0
+	var k: int = 0
+	while k < items.size():
+		var it: Array = items[k]
+		var start: float = indent if not lines.is_empty() else 0.0
+		var gap: float = float(it[3]) if not cur.is_empty() else 0.0
+		var w: float = float(it[2])
+		if not cur.is_empty() and start + x + gap + w > limit + 0.5:
+			if start + w > limit + 0.5 and it[0] != "glyph":
+				# A word wider than a whole line: what fits goes on this line, the rest on the next.
+				var head: String = _fit_chars(str(it[1]), f, int(it[4]), limit - start - x - gap)
+				if head != "":
+					_put(cur, it, head, start + x + gap, f)
+					x += gap + _w(f, head, int(it[4]))
+					items[k] = [it[0], str(it[1]).substr(head.length()), _w(f, str(it[1]).substr(head.length()), int(it[4])), 0.0, it[4], ""]
+			widest = maxf(widest, start + x)
+			lines.append(cur)
+			cur = []
+			x = 0.0
+			continue
+		if cur.is_empty() and start + w > limit + 0.5 and it[0] != "glyph":
+			var head2: String = _fit_chars(str(it[1]), f, int(it[4]), limit - start)
+			if head2 != "" and head2.length() < str(it[1]).length():
+				_put(cur, it, head2, start, f)
+				widest = maxf(widest, start + _w(f, head2, int(it[4])))
+				lines.append(cur)
+				cur = []
+				x = 0.0
+				var rest: String = str(it[1]).substr(head2.length())
+				items[k] = [it[0], rest, _w(f, rest, int(it[4])), 0.0, it[4], ""]
+				continue
+		# Joins the word before it when both are words of one part (one string, drawn as one).
+		if not cur.is_empty() and gap < GAP and it[0] != "glyph" and (cur[-1] as Array)[0] == it[0]:
+			var last: Array = cur[-1]
+			last[1] = str(last[1]) + str(it[5]) + str(it[1])
+			last[3] = _w(f, str(last[1]), int(it[4]))
+			x = float(last[2]) - start + float(last[3])
+		else:
+			cur.append([it[0], it[1], start + x + gap, w, it[4]])
+			x += gap + w
+		k += 1
+	if not cur.is_empty():
+		widest = maxf(widest, (indent if not lines.is_empty() else 0.0) + x)
+		lines.append(cur)
+	return {"lines": lines, "w": ceilf(widest), "indent": indent}
+
+
+static func _words_into(items: Array, kind: String, s: String, f: Font, p_px: int) -> void:
+	var first: bool = true
+	var spaces: String = " "
+	var sp: float = _w(f, " ", p_px)
+	for word: String in s.split(" "):
+		if word == "":
+			spaces += " "  # a double space ("Wake the Crane  (40 cubes)") is kept
+			continue
+		items.append([kind, word, _w(f, word, p_px), GAP if first else sp * spaces.length(), p_px, spaces])
+		first = false
+		spaces = " "
+
+
+static func _put(line: Array, it: Array, s: String, x: float, f: Font) -> void:
+	line.append([it[0], s, x, _w(f, s, int(it[4])), it[4]])
+
+
+static func _w(f: Font, s: String, p_px: int) -> float:
+	return f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, p_px).x
+
+
+## The longest start of `s` (whole letters) no wider than `room`; "" when not even one fits.
+static func _fit_chars(s: String, f: Font, p_px: int, room: float) -> String:
+	var n: int = 0
+	while n < s.length() and _w(f, s.left(n + 1), p_px) <= room:
+		n += 1
+	return s.left(n)
 
 
 # --- Parsing (pure) --------------------------------------------------------------------------
@@ -169,6 +320,8 @@ func _process(delta: float) -> void:
 		_target_id = str(p["id"])
 		if _target_id != "" and _target_id == str(shown.get("id", "")):
 			_show(p)  # the same prompt: swap in place
+	if not shown.is_empty() and absf(avail_w() - _laid_limit) > 0.5:
+		_relayout()  # [hud2] the screen or the UI scale changed under it
 	var a0: float = _alpha
 	var b0: float = _box_w
 	if _alpha <= 0.0:
@@ -198,6 +351,7 @@ func _swap() -> void:
 	else:
 		shown = {}
 		_specs = []
+		_relayout()
 
 
 func _show(p: Dictionary) -> void:
@@ -207,23 +361,15 @@ func _show(p: Dictionary) -> void:
 		_box_w = _hold_w
 
 
-## Width of what is shown now: badges, words and the reason, with their gaps.
+## Width of what is shown now: badges, words and the reason, with their gaps; [hud2] the widest
+## line when it wraps.
 func content_width() -> float:
-	var f: Font = _font()
-	var w: float = 0.0
-	var n: int = 0
-	var parts: Array = shown.get("parts", [])
-	for i: int in parts.size():
-		var p: Array = parts[i]
-		if p[0] == "glyph":
-			w += PromptGlyph.badge_w(_spec(i), px)
-		else:
-			w += f.get_string_size(str(p[1]), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
-		n += 1
-	if str(shown.get("reason", "")) != "":
-		w += f.get_string_size(str(shown["reason"]), HORIZONTAL_ALIGNMENT_LEFT, -1, px - 2).x
-		n += 1
-	return ceilf(w + GAP * maxf(0.0, n - 1))
+	return float(_lay.get("w", 0.0))
+
+
+## [hud2] Lines the prompt shows now (1 unless it wraps).
+func line_count() -> int:
+	return maxi(1, (_lay.get("lines", []) as Array).size())
 
 
 func _spec(i: int) -> Dictionary:
@@ -238,31 +384,28 @@ func _draw() -> void:
 		return
 	var f: Font = _font()
 	var box: float = maxf(_box_w, content_width())
-	var x: float = roundf((size.x - box) * 0.5)
+	var x0: float = roundf((size.x - box) * 0.5)
 	var asc: float = f.get_ascent(px)
 	var desc: float = f.get_descent(px)
-	var base: float = roundf(size.y * 0.5 + (asc - desc) * 0.5)  # baseline of a line centred in the label
-	var cap_mid: float = base - float(px) * PromptGlyph.CAP * 0.5
+	var lines: Array = _lay.get("lines", [])
+	var lh: float = line_h()
+	var top: float = (size.y - (lh * lines.size() + LINE_GAP * maxf(0.0, lines.size() - 1))) * 0.5
 	var dim: bool = bool(shown.get("dim", false))
 	var words: Color = Color(WORDS_DIM if dim else color, (WORDS_DIM.a if dim else color.a) * _alpha)
 	var halo := Color(HudReadable.HALO, HudReadable.HALO.a * _alpha)
-	var parts: Array = shown.get("parts", [])
-	for i: int in parts.size():
-		var p: Array = parts[i]
-		if p[0] == "glyph":
-			var spec: Dictionary = _spec(i)
-			var bw: float = PromptGlyph.badge_w(spec, px)
-			var bh: float = float(PromptGlyph.badge_h(px))
-			var r := Rect2(Vector2(x, roundf(cap_mid - bh * 0.5)), Vector2(bw, bh))
-			PromptGlyph.draw_badge(self, r, spec, Color(UITheme.CREAM, _alpha), PromptGlyph.inner_px(px), dim)
-			x += bw + GAP
-		else:
-			var s: String = str(p[1])
-			draw_string_outline(f, Vector2(x, base + 1.0), s, HORIZONTAL_ALIGNMENT_LEFT, -1, px, HudReadable.HALO_PX, halo)
-			draw_string(f, Vector2(x, base), s, HORIZONTAL_ALIGNMENT_LEFT, -1, px, words)
-			x += f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + GAP
-	var reason: String = str(shown.get("reason", ""))
-	if reason != "":
-		var rc := Color(REASON, _alpha)
-		draw_string_outline(f, Vector2(x, base + 1.0), reason, HORIZONTAL_ALIGNMENT_LEFT, -1, px - 2, HudReadable.HALO_PX, halo)
-		draw_string(f, Vector2(x, base), reason, HORIZONTAL_ALIGNMENT_LEFT, -1, px - 2, rc)
+	var rc := Color(REASON, _alpha)
+	for li: int in lines.size():
+		var base: float = roundf(top + li * (lh + LINE_GAP) + lh * 0.5 + (asc - desc) * 0.5)  # this line's baseline
+		var cap_mid: float = base - float(px) * PromptGlyph.CAP * 0.5
+		for it: Array in lines[li]:
+			var x: float = x0 + float(it[2])
+			if it[0] == "glyph":
+				var spec: Dictionary = _spec(int(it[1]))
+				var bh: float = float(PromptGlyph.badge_h(px))
+				var r := Rect2(Vector2(x, roundf(cap_mid - bh * 0.5)), Vector2(float(it[3]), bh))
+				PromptGlyph.draw_badge(self, r, spec, Color(UITheme.CREAM, _alpha), PromptGlyph.inner_px(px), dim)
+			else:
+				var s: String = str(it[1])
+				var fpx: int = int(it[4])
+				draw_string_outline(f, Vector2(x, base + 1.0), s, HORIZONTAL_ALIGNMENT_LEFT, -1, fpx, HudReadable.HALO_PX, halo)
+				draw_string(f, Vector2(x, base), s, HORIZONTAL_ALIGNMENT_LEFT, -1, fpx, rc if it[0] == "reason" else words)
