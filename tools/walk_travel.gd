@@ -908,7 +908,7 @@ static func _ending(so: SliceOrbit) -> void:
 	_check(BloomFinale.playing, "beside the tower the finale starts")
 	_check(not (p.input as PlayerInput).enabled, "Lumi stands still for it")
 	await _shot(tree, "4_finale")
-	Engine.time_scale = 4.0
+	Engine.time_scale = 1.0 if Engine.get_write_movie_path() != "" else 4.0  # a recording plays the finale at its own pace
 	for k: int in 400:
 		if not BloomFinale.playing:
 			break
