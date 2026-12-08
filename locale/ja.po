@@ -642,7 +642,7 @@ msgstr "いっしょに咲こう"
 msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  いのち"
 
-#: planet/orbit_layers.gd:182 planet/sites/orbit_sites.gd:262 robots/sphere/command_overlay.gd:195
+#: planet/orbit_layers.gd:182 planet/sites/orbit_sites.gd:264 robots/sphere/command_overlay.gd:195
 msgid "Base %d"
 msgstr "基地 %d"
 
@@ -682,7 +682,7 @@ msgstr "建てるには %s が必要です。"
 msgid "Built: %s. It is this base's own."
 msgstr "完成：%s。この基地のものです。"
 
-#: planet/sites/hub_hop.gd:49
+#: planet/sites/hub_hop.gd:60
 msgid "{interact}  skip"
 msgstr "{interact}  スキップ"
 
@@ -835,35 +835,35 @@ msgstr "%d つの基地がそろった。ロケットでドライブを建造し
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
-#: planet/sites/orbit_sites.gd:138
+#: planet/sites/orbit_sites.gd:140
 msgid "The rocket is in flight."
 msgstr "ロケットは飛行中。"
 
-#: planet/sites/orbit_sites.gd:163
+#: planet/sites/orbit_sites.gd:165
 msgid "Bases restored: %d of %d"
 msgstr "復旧した基地：%d / %d"
 
-#: planet/sites/orbit_sites.gd:201
+#: planet/sites/orbit_sites.gd:203
 msgid "E   Rocket: choose a destination"
 msgstr "E   ロケット：行き先を選ぶ"
 
-#: planet/sites/orbit_sites.gd:241
+#: planet/sites/orbit_sites.gd:243
 msgid "HOME"
 msgstr "ホーム"
 
-#: planet/sites/orbit_sites.gd:241
+#: planet/sites/orbit_sites.gd:243
 msgid "NEXT STOP"
 msgstr "次の目的地"
 
-#: planet/sites/orbit_sites.gd:243
+#: planet/sites/orbit_sites.gd:245
 msgid "Upgrade the rocket first"
 msgstr "先にロケットを強化"
 
-#: planet/sites/orbit_sites.gd:261
+#: planet/sites/orbit_sites.gd:263
 msgid "%s site"
 msgstr "%sの地点"
 
-#: planet/sites/sphere_water.gd:263
+#: planet/sites/sphere_water.gd:269
 msgid "The water... I can see the bottom. Lumi, there's something moving down there."
 msgstr "水が……底が見える。Lumi、下で何かが動いてる。"
 
@@ -943,11 +943,11 @@ msgstr "+1 種"
 msgid "A dry old seed, still sealed in its husk. Junk hides a few of these."
 msgstr "殻に包まれたままの、古くて乾いた種。ガラクタの中にいくつか隠れている。"
 
-#: player/detector.gd:94
+#: player/detector.gd:77
 msgid "BURIED PART  %s  ·  %.1f m"
 msgstr "埋もれたパーツ  %s  ·  %.1f m"
 
-#: player/detector.gd:97
+#: player/detector.gd:80
 msgid "BURIED PART  ·  SIGNAL %d%%"
 msgstr "埋もれたパーツ  ·  シグナル %d%%"
 
@@ -1027,27 +1027,27 @@ msgstr "回収：%s"
 msgid "Recovered: %s"
 msgstr "発見：%s"
 
-#: player/patch_model.gd:18 data/designs.json:designs[aurora].name data/radio.json:songs[rime_aurora].name
+#: player/patch_model.gd:21 data/designs.json:designs[aurora].name data/radio.json:songs[rime_aurora].name
 msgid "Aurora"
 msgstr "Aurora"
 
-#: player/patch_model.gd:19 data/designs.json:designs[bolt].name
+#: player/patch_model.gd:22 data/designs.json:designs[bolt].name
 msgid "Bolt"
 msgstr "Bolt"
 
-#: player/patch_model.gd:20 data/designs.json:designs[sprout].name data/glim.json:tops[sprout].name
+#: player/patch_model.gd:23 data/designs.json:designs[sprout].name data/glim.json:tops[sprout].name
 msgid "Sprout"
 msgstr "Sprout"
 
-#: player/patch_model.gd:21 data/designs.json:designs[pixel].name
+#: player/patch_model.gd:24 data/designs.json:designs[pixel].name
 msgid "Pixel"
 msgstr "Pixel"
 
-#: player/patch_model.gd:22 data/designs.json:designs[nova].name
+#: player/patch_model.gd:25 data/designs.json:designs[nova].name
 msgid "Nova"
 msgstr "Nova"
 
-#: player/patch_model.gd:23 data/designs.json:designs[patch].name
+#: player/patch_model.gd:26 data/designs.json:designs[patch].name
 msgid "Patch"
 msgstr "Patch"
 
@@ -1591,7 +1591,7 @@ msgstr "ヘックス クリーン！  +%s"
 msgid "Milestone: %d hexes clean!"
 msgstr "マイルストーン：きれいなヘックス %d 個！"
 
-#: scenes/slice_orbit.gd:519 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:565
+#: scenes/slice_orbit.gd:519 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:569
 msgid "E   Fix the workbench"
 msgstr "E   作業台を直す"
 
@@ -3249,7 +3249,7 @@ msgstr "%s は苗に鼻歌を聞かせている。引退生活が似合う。"
 msgid "%s points proudly at a new bud."
 msgstr "%s は新しいつぼみを得意げに指さす。"
 
-#: systems/extras/radio.gd:186 tools/orbit_roundtrip.gd:586
+#: systems/extras/radio.gd:186 tools/orbit_roundtrip.gd:590
 msgid "E   CD player: %s"
 msgstr "E   CDプレーヤー：%s"
 
