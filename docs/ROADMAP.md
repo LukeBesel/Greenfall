@@ -9,6 +9,13 @@ Rules and the track list with file ownership: `docs/HELPERS.md`. The integrator 
 its `studio/HANDOFF.md`) is merged onto main as `wt/art-main` (conflicts: the hop's `_sq` spring vs the art body spring, now `_bob`
 in player/patch_model.gd; junk meshes on the main thread when headless; the offline dev hook dropped) and is in test.
 
+### Track A2 art-town (branch `art/town`), stage 1, 8 Dec
+What looked cheap and where each point stands: `docs/art/TOWN_LOOK.md`; boards `docs/art/town_stage1_streets.jpg`,
+`docs/art/town_stage1_clean.jpg`. Done: streets and pavements as one dark damp surface that shows the clean-up
+(`planet/sites/town_road.gd`, `art/shaders/town_road.gdshader`), darker ground and shallow puddles, the litter art on by default
+in drifts, mipmaps on the town kit and junk textures (the facade sparkle), ivy cards on, murals / bunting / awnings faded to the
+art direction's palette. Next: junk heaps and clusters, kit plastics, forecourts, mural design, ivy shape, skyline, far shore.
+
 ## Hand-off, 26 Nov 2026 (the owner's usage ran out; all helpers stopped)
 
 Main line `claude/kind-wright-rhxixd` (PR #1) at a15039c, CI green, published as the rolling `latest` release on 26 Nov
