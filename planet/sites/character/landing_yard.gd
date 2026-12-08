@@ -88,4 +88,15 @@ func _main_street(c: BaseCharacter, bt: Batch, sz: float) -> void:
 		var cp: Vector2 = first_free(c, [Vector2(5.6, -24.2), Vector2(-5.6, -24.2), Vector2(6.5, -26.0), Vector2(-6.5, -26.0)], Vector2(1.0, 1.0), 0.8)
 		if cp != Vector2.INF:
 			clock_post(c, bt, cp, 0.0)
+		var fc: Vector2 = first_free(c, [Vector2(-cp.x if cp != Vector2.INF else -6.0, -25.4), Vector2(-7.5, -26.5), Vector2(7.5, -26.5)], Vector2(2.2, 1.6), 0.6)
+		if fc != Vector2.INF:
+			flower_cart(c, bt, fc, 0.25 if fc.x < 0.0 else -0.25)
+	# the corners of the square: a tree and a planter on each, where the kerb is free
+	for sx: float in [-1.0, 1.0]:
+		var tp: Vector2 = first_free(c, [Vector2(sx * 24.6, sz * 24.6), Vector2(sx * 26.5, sz * 24.4), Vector2(sx * 24.4, sz * 26.5)], Vector2(1.5, 1.5), 0.4)
+		if tp != Vector2.INF:
+			tree(c, bt, tp, c.rng.randf_range(6.5, 7.5))
+		var pp: Vector2 = first_free(c, [Vector2(sx * 28.6, sz * 24.2), Vector2(sx * 24.2, sz * 28.6)], Vector2(2.2, 0.9), 0.4)
+		if pp != Vector2.INF:
+			planter(c, bt, pp, 0.0, 2.0)
 

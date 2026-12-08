@@ -147,25 +147,40 @@ func ticket_booth(c: BaseCharacter, bt: Batch, p: Vector2, yaw: float) -> void:
 ## The pier: from the nearest shore out over the water, a timber deck on pilings with a rail and
 ## lamp posts. Nothing when the town has no water in reach.
 func _pier(c: BaseCharacter, bt: Batch) -> void:
-	var best_r: float = INF
-	var best_a: float = 0.0
-	for k: int in 36:
-		var a: float = TAU * k / 36.0
+	var length: float = 24.0
+	var cands: Array = []  # [shore r, angle]
+	for k: int in 48:
+		var a: float = TAU * k / 48.0
 		var dir := Vector2(cos(a), sin(a))
 		var r: float = 20.0
 		while r < c.town_r + 30.0:
 			var q: Vector2 = dir * r
 			if c.wet(q.x, q.y):
-				if r < best_r:
-					best_r = r
-					best_a = a
+				cands.append([r, a])
 				break
-			r += 2.0
-	if best_r == INF:
+			r += 1.5
+	cands.sort_custom(func(x: Array, y: Array) -> bool: return float(x[0]) < float(y[0]))
+	var start := Vector2.INF
+	var dir := Vector2.ZERO
+	for cd: Array in cands:
+		var d := Vector2(cos(float(cd[1])), sin(float(cd[1])))
+		var s0: Vector2 = d * (float(cd[0]) - 2.0)
+		# dry, free footing on the quay, and open water all along the deck
+		if not c.is_free(Rect2(d * (float(cd[0]) - 4.0) - Vector2(1.6, 1.6), Vector2(3.2, 3.2)), 0.2):
+			continue
+		var open: bool = true
+		for f: float in [0.3, 0.5, 0.75, 1.0]:
+			var q: Vector2 = s0 + d * length * f
+			for sd: float in [-2.0, 2.0]:
+				var qq: Vector2 = q + Vector2(-d.y, d.x) * sd
+				if not c.wet(qq.x, qq.y):
+					open = false
+		if open:
+			start = s0
+			dir = d
+			break
+	if start == Vector2.INF:
 		return
-	var dir := Vector2(cos(best_a), sin(best_a))
-	var start: Vector2 = dir * (best_r - 3.0)
-	var length: float = 24.0
 	var yaw: float = atan2(dir.x, dir.y)
 	var t := Transform3D(_yaw(yaw), Vector3(start.x, 0, start.y))
 	var b: KitMesh.Builder = bt.g("all")

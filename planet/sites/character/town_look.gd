@@ -289,6 +289,37 @@ func stall(c: BaseCharacter, bt: Batch, p: Vector2, yaw: float, stripes: Array =
 	c.solid(Vector3(p.x, 0, p.y), Vector3(w + 0.2, 2.4, d + 0.2), yaw)
 
 
+## A flower seller's handcart (front +Z): timber bed on two wheels, zinc buckets of shrubs and
+## flowers when the base is green, empty (one tipped) at level 1.
+func flower_cart(c: BaseCharacter, bt: Batch, p: Vector2, yaw: float) -> void:
+	var t := Transform3D(_yaw(yaw), Vector3(p.x, 0, p.y))
+	var b: KitMesh.Builder = bt.g("all")
+	b.box("paint:awn_teal", Vector3(1.9, 0.22, 1.1), t * _x(Vector3(0, 0.62, 0)), 0.03, 2)
+	for s: float in [-1.0, 1.0]:
+		b.box("paint:awn_teal", Vector3(1.9, 0.3, 0.05), t * _x(Vector3(0, 0.85, s * 0.53)), 0.01)
+		b.cyl("paint:iron", 0.42, 0.07, t * _x(Vector3(0.2, 0.42, s * 0.62), Vector3(90, 0, 0)), 0.01, 14)
+		b.rod("paint:wood", t * Vector3(-0.95, 0.7, s * 0.4), t * Vector3(-1.7, 0.85, s * 0.4), 0.03, 5)
+	b.rod("paint:iron", t * Vector3(0.2, 0.42, -0.65), t * Vector3(0.2, 0.42, 0.65), 0.025, 5)
+	b.rod("paint:wood", t * Vector3(0.9, 0.0, 0.0), t * Vector3(0.9, 0.6, 0.0), 0.04, 5)
+	var g: KitMesh.Builder = bt.g("alive")
+	var f: KitMesh.Builder = bt.g("bloom")
+	var d: KitMesh.Builder = bt.g("broken")
+	for k: int in 6:
+		var q := Vector3(-0.6 + (k % 3) * 0.6, 0.73, -0.25 + floorf(k / 3.0) * 0.5)
+		var pail: Array = KitMesh.lathe(PackedVector3Array([Vector3(0, 0, 0), Vector3(0.15, 0, 1), Vector3(0.19, 0.32, 1), Vector3(0.17, 0.3, 0)]), 10)
+		if k == 4:
+			d.add("steel", pail, t * _x(q + Vector3(0.1, 0.05, 0.2), Vector3(80, 0, 20)))
+		else:
+			d.add("steel", pail, t * _x(q))
+		g.add("steel", pail, t * _x(q))
+		KitProps.bush(g, t * _x(q + Vector3(0, 0.26, 0)), 0.2)
+		var fk: String = ["paint:flower_a", "paint:flower_b", "paint:flower_c"][k % 3]
+		for j: int in 5:
+			var a: float = TAU * j / 5.0
+			f.add(fk, KitMesh.pebble(j % 4), t * Transform3D(Basis().scaled(Vector3.ONE * 0.075), q + Vector3(cos(a) * 0.13, 0.52 + (j % 2) * 0.06, sin(a) * 0.13)), -1.0, 0.0)
+	c.solid(Vector3(p.x, 0, p.y), Vector3(2.0, 1.0, 1.4), yaw)
+
+
 ## A street clock on a fluted cast-iron post, two faces along the local z.
 func clock_post(c: BaseCharacter, bt: Batch, p: Vector2, yaw: float = 0.0) -> void:
 	var t := Transform3D(_yaw(yaw), Vector3(p.x, 0, p.y))
