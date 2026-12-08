@@ -722,16 +722,17 @@ static func build_tray() -> Node3D:
 	soil.albedo_color = Color(0.12, 0.08, 0.055)
 	soil.roughness = 1.0
 	# Leaves: a living green that glows a little (brighter when Lumi hums to them); stems pale.
-	var leaf := Mats.lamp(Color(0.2, 0.58, 0.18), 0.75)
-	leaf.albedo_color = Color(0.26, 0.56, 0.16)
+	# [g9film] Moss-green, not lime (docs/ART_DIRECTION.md); the glow is soft.
+	var leaf := Mats.lamp(Color(0.24, 0.42, 0.14), 0.75)
+	leaf.albedo_color = Color(0.3, 0.46, 0.16)
 	leaf.roughness = 0.55
 	leaf.cull_mode = BaseMaterial3D.CULL_DISABLED
 	t.set_meta("leaf", leaf)
 	var stem_m := StandardMaterial3D.new()
-	stem_m.albedo_color = Color(0.52, 0.7, 0.36)
+	stem_m.albedo_color = Color(0.5, 0.58, 0.34)
 	stem_m.roughness = 0.6
 	stem_m.emission_enabled = true
-	stem_m.emission = Color(0.3, 0.55, 0.25)
+	stem_m.emission = Color(0.28, 0.4, 0.2)
 	stem_m.emission_energy_multiplier = 0.25
 	var body := MeshInstance3D.new()
 	body.mesh = ProcMesh.rounded_box(Vector3(0.62, 0.1, 0.42), 0.03, 2)
