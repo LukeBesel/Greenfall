@@ -26,7 +26,8 @@ world, not holograms.
 - **Type**: Barlow (`UITheme.face`). Names, numbers, buttons: SemiCondensed SemiBold. Body:
   Regular. Small caps eyebrows at 12 px with a little tracking. No monospace.
 - **Motion**: open = 0.16 s fade with a 10 px settle; close = 0.1 s fade. Nothing moves or
-  blinks once a screen is open.
+  blinks once a screen is open, except the Bot Bay's robot picture, which idles slowly
+  (`ui/robot_portrait.gd`).
 
 ## Layout (the same skeleton everywhere)
 
@@ -44,6 +45,11 @@ Rules: one main button per screen; no text a child would not understand; no numb
 unit or icon; nothing scrolls at 1280x720 that does not have to.
 
 ## Checking
+
+`--walk-machines` (headless, `-- --fresh --orbit --no-intro --save-dir=walk_machines`, about 6
+minutes) uses every machine with real keys: open, walk the list, buy once, refuse when short,
+close with Esc / Tab / B, no leaks, save and reload (`tools/walk_machines.gd`).
+
 
 `--machine-shots=/abs/dir [--machine-shots-list=workbench,botbay,locker,...]` on a rendered orbit
 run saves every machine screen as PNG (`tools/machine_shots.gd`, about 3 minutes); 
