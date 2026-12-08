@@ -102,6 +102,13 @@ run walk_map -- --fresh --orbit --no-intro --walk-map --save-dir=check_exit_map_
 # [v10ui] Owner (Nov 20): "Remove new game button if we have profiles thing": the title's profile
 # buttons in every state, Start over and Delete behind their confirm, clicked for real (tools/title_walk.gd).
 run title_walk -- --menu --title-walk --save-dir=check_exit_title_$$
+# [menus] The title, pause and Settings menus walked with real keys, mouse and controller
+# (tools/walk_menus.gd): focus starts on the top item, Down / Up (keys, d-pad, left stick) visit
+# every shown item and wrap, Settings rows stay in view, sliders and cyclers change, Esc / B close
+# back to the Settings item, Esc / Start pause and resume; nothing off-screen or overlapping at
+# 1280x720, 1440x900, 1920x1080, interface scale 1 and 1.5.
+run walk_menus_title -- --menu --walk-menus --save-dir=check_exit_menus_$$
+run walk_menus_game -- --fresh --orbit --no-intro --walk-menus --save-dir=check_exit_menusg_$$
 # [v11jump] Owner (20 Nov): "Also build in jump mechanic". Lumi's hop with real keys and a
 # controller's A (tools/walk_jump.gd): held, tapped, pressed early, with the scoop, with a bale,
 # onto a bale, with the map open, and on the far side of the globe.

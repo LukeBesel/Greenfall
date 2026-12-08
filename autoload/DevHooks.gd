@@ -125,6 +125,8 @@ func _ready() -> void:
 		add_child(load("res://tools/pause_audio_probe.gd").new())
 	if has("pad-audit"):  # [deck] controller-only screen audit (tools/pad_audit.gd)
 		add_child(PadAudit.new())
+	if has("walk-menus"):  # [menus] title / pause / Settings walked with real keys, mouse and pad (tools/walk_menus.gd)
+		add_child(load("res://tools/walk_menus.gd").new())
 	if has("no-hud"):  # [steam] store/trailer shots without HUD, toasts and subtitles
 		add_child(load("res://steam/store_shots.gd").new())
 	if has("demo-end"):  # [steam] open the end-of-demo screen after S seconds (screenshots)
