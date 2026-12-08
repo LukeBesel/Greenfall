@@ -151,7 +151,7 @@ func test_hub_steps_carry_no_desc() -> void:
 
 ## Goal types the globe can complete (story/goals.gd value_of). The flat world's frontier types
 ## (frontier_base, frontier_growing, bases_l5) are not here: nothing on the globe moves them.
-const GLOBE_TYPES: Array[String] = ["stat", "earned", "upgrade", "robot", "tier", "zone", "hub_level", "hex_level", "flag", "districts", "research"]
+const GLOBE_TYPES: Array[String] = ["stat", "earned", "upgrade", "robot", "tier", "zone", "hub_level", "hex_level", "flag", "districts", "research", "planet_pct"]  # [missions] planet_pct: the HUD planet %, on the globe only
 ## Stats and flags the round game writes in a way the scan below can't see (written through a variable).
 const WRITTEN_BY_NAME: Dictionary = {}
 ## Scripts that only run in the flat world: a stat written only here never moves on the globe (the
