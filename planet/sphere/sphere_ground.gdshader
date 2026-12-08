@@ -33,6 +33,21 @@ uniform vec3 sun_col : source_color = vec3(1.0, 0.95, 0.85);
 uniform float sun_vis = 1.0;
 uniform vec3 moon_dir = vec3(0.0, -1.0, 0.0);  // [art1]
 uniform float moon_vis = 0.0;
+uniform float sky_low = 0.0;  // [water] 1 with the sun on the horizon (SphereWater.sky_params), as the lake surface
+
+// [water] The lake surface's colours and long waves (planet/sites/sphere_water.gdshader): the far water
+// past the near ring uses the same numbers, so the two meet without a seam.
+const vec3 CLEAR_DEEP = vec3(0.008, 0.05, 0.07);
+const vec3 CLEAR_SHALLOW = vec3(0.03, 0.16, 0.15);
+const vec3 MURKY_DEEP = vec3(0.036, 0.046, 0.04);
+const vec3 MURKY_SHALLOW = vec3(0.075, 0.085, 0.07);
+const vec3 WD[4] = vec3[](vec3(0.71, 0.12, 0.69), vec3(-0.35, 0.62, 0.70), vec3(0.88, -0.45, 0.15), vec3(-0.6, -0.5, 0.62));
+const float WK[4] = float[](0.698132, 1.102313, 1.847996, 2.991993);
+const float WSP[4] = float[](3.746661, 2.981677, 2.302834, 1.809809);
+const float WS[4] = float[](0.05, 0.05, 0.045, 0.04);
+// [water] The waterline in `wet` units (UV2.y): the bank drops 0.6 m over wet 0.55..0.85
+// (sphere_chunk_job) and meets the lake surface (SphereWater.BELOW_LAND under the land) about here.
+const float WL = 0.68;
 
 varying vec4 st;
 varying vec3 wpos;
@@ -93,6 +108,7 @@ void fragment() {
 	float n = dot(tri(tex_rubble, wpos * mix(0.031, 0.002, far_shell), w), vec3(0.33));
 	float dirty = smoothstep(0.38, 0.62, junk + (n - 0.45) * 0.7);
 	vec3 dirt = mix(tri(tex_dirt, p, w), tri(tex_rubble, p * 1.3, w), 0.55) * vec3(0.6, 0.53, 0.46);  // [v1world] grimier (was 0.78, 0.7, 0.62): trashed ground reads dark, as on the flat field
+	float grain = dot(dirt, vec3(0.333));  // [water] pebble detail for the beach (before the far trash mottling)
 	// [v1world] Past the litter carpet's reach the junk ground still reads as trash: bags, rust and
 	// paper mottled from the rubble texture (mipmapped, so stable far off), fading in with distance.
 	float far_k = far_shell > 0.5 ? 1.0 : smoothstep(45.0, 95.0, length(VERTEX));
@@ -149,52 +165,120 @@ void fragment() {
 	else if (abs(biome - 4.0) < 0.5) col *= vec3(1.12, 0.98, 0.8);
 	else if (abs(biome - 3.0) < 0.5) col *= vec3(0.85, 0.95, 0.8);
 	float water = far_shell > 0.5 ? step(4.5, state) : smoothstep(0.45, 0.8, wet);  // [v1world] chunks: smooth wetness (UV2.y), not the warped owner's state
-	// [v1world] Shore: land near a lake turns to damp mud over the bank (clean shore cells were pale concrete strips).
-	float bank = far_shell > 0.5 ? 0.0 : smoothstep(0.04, 0.5, wet);
-	col = mix(col, dirt * vec3(0.72, 0.66, 0.58), bank * 0.85);
-	col = mix(col, col * 0.42 + vec3(0.015, 0.03, 0.035), water);  // [v1world] wet mud on banks and beds (was a flat blue)
+	// [art3] (moved up: the shore's patches use it too) world-space noise for damp patches and puddles.
+	float pn = vnoise3(wpos * 0.31) * 0.6 + vnoise3(wpos * 1.17 + 9.0) * 0.4;
+	vec3 up = normalize(wpos);
+	vec3 vw = normalize(CAMERA_POSITION_WORLD - wpos);
+	// [water] How polluted this shore or lake is: junk left on the cell (0 on clean land). Water cells
+	// carry their lake's junk, so the waterline also picks up the lake's own state.
+	float pol = smoothstep(0.12, 0.5, junk);
+	vec3 sheen = vec3(0.0);
+	float film = 0.0;
+	if (far_shell < 0.5 && wet > 0.004) {
+		// [water] The shore from the land side (owner: banks were only darker mud). u: how far up the
+		// beach, in wet units (0 the waterline, ~0.1 a metre up), its edges wandering with the noise.
+		float u = WL - wet + (pn - 0.5) * 0.07;
+		// The swash: a wet film runs up the beach and draws back over ~7 s, out of step along the
+		// shore; the sand it leaves stays dark a moment longer. Polluted water is sluggish.
+		float ph = TIME * 0.9 + dot(wpos, vec3(0.11, 0.07, 0.13)) + n * 5.0;
+		float reach = mix(0.025, 0.11, 0.5 + 0.5 * sin(ph)) * mix(1.0, 0.55, pol);
+		float lag = mix(0.025, 0.11, 0.5 + 0.5 * sin(ph - 1.1)) * mix(1.0, 0.55, pol);
+		film = (1.0 - smoothstep(reach - 0.025, reach + 0.01, u)) * smoothstep(-0.05, 0.0, u);
+		float damp_s = 1.0 - smoothstep(max(reach, lag) - 0.01, max(reach, lag) + 0.07, u);
+		float sand_k = (1.0 - smoothstep(0.32, 0.5, u + (pn - 0.5) * 0.14)) * smoothstep(-0.03, 0.0, u);
+		// Clean shore: light sand and fine gravel (the pebbles from the rocks texture), dark and damp
+		// where the water reaches, a hint of green at the top as the land greens.
+		vec3 sand = vec3(0.5, 0.44, 0.33) * mix(0.62, 1.12, smoothstep(0.12, 0.34, grain)) * tint_clean;
+		sand = mix(sand, sand * vec3(0.48, 0.47, 0.46), damp_s);
+		sand = mix(sand, sand * vec3(0.7, 0.72, 0.75), film);
+		float fringe = smoothstep(0.26, 0.42, u) * clamp(max(verd * 1.6, green), 0.0, 1.0);
+		sand = mix(sand, mix(sand, vec3(0.2, 0.27, 0.1) * tint_grass, 0.55), fringe);
+		// Polluted shore: dead grey ground, greyish scum crusted on the wet mud and a dark oily line
+		// left where the water reaches highest.
+		float lum = dot(col, vec3(0.3, 0.5, 0.2));
+		vec3 dead = vec3(lum * 0.85 + 0.05) * vec3(0.98, 0.97, 0.93);
+		vec3 mud = dirt * vec3(0.5, 0.46, 0.42);
+		float scum = smoothstep(0.42, 0.62, pn) * (1.0 - smoothstep(0.0, 0.2, u - 0.04)) * smoothstep(-0.02, 0.02, u);
+		float tide = 1.0 - smoothstep(0.012, 0.035, abs(u - 0.135 - (pn - 0.5) * 0.04));
+		vec3 foul = mix(dead, mud, damp_s);
+		foul = mix(foul, vec3(0.25, 0.245, 0.22), scum * 0.7);
+		foul = mix(foul, vec3(0.03, 0.028, 0.022), max(tide * 0.9, film * 0.55));
+		col = mix(col, mix(sand, foul, pol), sand_k);
+		// Under the water: wet sand through clean shallows, dark silt under murky water.
+		float bed = smoothstep(0.0, -0.06, u);
+		vec3 bed_c = mix(sand * vec3(0.5, 0.52, 0.5), mud * 0.7 + vec3(0.01, 0.015, 0.012), pol);
+		col = mix(col, bed_c, bed);
+		// The film mirrors a little sky (our own, as the water: the renderer's reflection read as a
+		// white strip on opengl3); oily film less and browner.
+		float fr = 0.04 + 0.96 * pow(1.0 - clamp(dot(up, vw), 0.0, 1.0), 5.0);
+		vec3 sky_f = mix(sky_hor, sky_zen, 0.35);
+		sheen = sky_f * min(fr, 0.5) * film * (1.0 - bed) * mix(0.42, 0.2, pol) * mix(vec3(1.0), vec3(0.9, 0.8, 0.62), pol) * mix(1.5, 1.0, sky_day);
+	}
 	// [v3city] Open water past the near ring, where SphereWater lays no lake surface (QA: the far
-	// lake read as a flat grey plane): murky green-teal, clearer as it is cleaned, slow ripple
-	// mottling and a sky sheen toward grazing angles. Near the camera the lake surface covers it.
+	// lake read as a flat grey plane). Near the camera the lake surface covers it.
 	float open_k = far_shell > 0.5 ? 1.0 : smoothstep(50.0, 75.0, length(VERTEX));
-	float ow = water * open_k;
-	// [v4world] Owner playtest 3 #53: the far water as the lake surface (sphere_water.gdshader):
-	// dark olive-brown murky water, deep blue-green once clean, slow swell and ripple mottling, our
-	// own fresnel sky reflection (blue-leaning, capped so far lakes don't turn into pale slabs) and
-	// sun glints; the renderer's own reflection is off over water (it read cyan on opengl3).
+	// [water] Its edge sits on the waterline (it faded over most of the bank).
+	float ow = (far_shell > 0.5 ? water : smoothstep(WL - 0.06, WL + 0.03, wet)) * open_k;
+	// [water] The far water as the lake surface (sphere_water.gdshader): the same body colours, long
+	// waves, fresnel sky and glints, so there is no seam where the near lakes end. Far off, each wave
+	// fades out once it is a few pixels long (it shimmered as moire) and the slope it took widens
+	// the sun's glitter and lowers the grazing mirror instead (the far lake read as a pale slab).
+	// Slow, large wind patches ruffle clean water (alive from a distance); dirty water lies flat
+	// and oily with drifting scum rafts (stagnant). A light band and soft foam line its coasts.
 	vec3 wem = vec3(0.0);
+	float fp = max(length(dFdx(wpos)), length(dFdy(wpos)));  // metres per pixel (outside the branch: derivatives)
 	if (ow > 0.001) {
-		vec3 up = normalize(wpos);
-		float rip = dot(tri(tex_rubble, wpos * 0.045 + vec3(TIME * 0.01, 0.0, TIME * 0.007), w), vec3(0.333));
-		float clear_w = 1.0 - smoothstep(0.1, 0.6, junk);
-		vec3 wcol = mix(vec3(0.05, 0.058, 0.032), vec3(0.01, 0.055, 0.075), clear_w);  // murky olive -> deep blue-green
-		wcol *= mix(0.85, 1.12, smoothstep(0.35, 0.65, rip));
+		float c = clamp(1.0 - junk, 0.0, 1.0);  // as SphereWater._tint
+		float calm = 1.0 - c;
+		float far_m = far_shell > 0.5 ? 1.0 : smoothstep(70.0, 170.0, length(VERTEX));
+		float drift = TIME * 0.012;
+		float wpat = vnoise3(wpos * 0.017 + vec3(drift, drift * 0.4, -drift * 0.7)) * 0.65 + vnoise3(wpos * 0.055 + vec3(-drift * 1.6, 0.0, drift * 1.3)) * 0.35;
+		float rough = mix(1.0, mix(0.4, 1.5, smoothstep(0.32, 0.68, wpat)), far_m * c);
+		float slow = mix(1.0, 0.45, calm);
 		vec3 g = vec3(0.0);
-		g += vec3(0.71, 0.12, 0.69) * 0.05 * cos(dot(wpos, vec3(0.71, 0.12, 0.69)) * 0.7 - TIME * 0.9);
-		g += vec3(-0.35, 0.62, 0.70) * 0.05 * cos(dot(wpos, vec3(-0.35, 0.62, 0.70)) * 1.1 - TIME * 1.2);
-		g += vec3(0.88, -0.45, 0.15) * 0.04 * cos(dot(wpos, vec3(0.88, -0.45, 0.15)) * 1.9 - TIME * 1.6);
-		g += (vec3(rip) - 0.5) * 0.12;
+		float lost = 0.0;
+		for (int i = 0; i < 4; i++) {
+			float wph = dot(wpos, WD[i]) * WK[i] - TIME * WSP[i] * slow * WK[i] + float(i) * 1.7;
+			float a = WS[i] * mix(1.0, i < 3 ? 0.7 : 0.25, calm) * rough;
+			float keep = 1.0 - smoothstep(0.5, 1.3, fp * WK[i]);
+			g += WD[i] * a * keep * cos(wph);
+			lost += a * a * (1.0 - keep * keep);
+		}
 		g -= up * dot(g, up);
-		vec3 nw = normalize(up - g * mix(0.6, 1.0, clear_w));
-		vec3 vw = normalize(CAMERA_POSITION_WORLD - wpos);
-		float fres = 0.02 + 0.98 * pow(1.0 - clamp(dot(nw, vw), 0.0, 1.0), 5.0);
+		vec3 nw = normalize(up - g);
+		float sl = sqrt(lost * 0.5);  // rms slope filtered away
+		float scum_w = smoothstep(0.5, 0.72, wpat) * calm * mix(0.35, 1.0, far_m);
+		// Depth: the ground only knows the first cell off a coast (wet saturates there), while the near
+		// lake deepens over ~22 m, so open water stops a little short of the lake's deepest colour and
+		// the shallows take all of that cell: the colour step where the near ring ends stays small.
+		float deep = smoothstep(WL, 1.0, wet) * 0.8;
+		vec3 wcol = mix(mix(MURKY_SHALLOW, CLEAR_SHALLOW, c), mix(MURKY_DEEP, CLEAR_DEEP, c), deep);
+		wcol = mix(wcol, vec3(0.12, 0.11, 0.06), scum_w * 0.35);
+		float foam = (1.0 - smoothstep(WL, WL + 0.13, wet)) * smoothstep(WL - 0.05, WL, wet) * (0.5 + 0.5 * far_m);
+		vec3 foam_c = mix(vec3(0.5, 0.5, 0.44), vec3(0.78, 0.85, 0.84), c);
+		float ndv = clamp(dot(nw, vw) + sl * 1.5, 0.0, 1.0);
+		float fres = 0.02 + 0.98 * pow(1.0 - ndv, 5.0);
 		vec3 rv = reflect(-vw, nw);
-		vec3 sky = mix(sky_hor, sky_zen, 0.3 + 0.7 * smoothstep(0.0, 0.45, clamp(dot(rv, up), 0.0, 1.0)));
-		wem = sky * min(fres, mix(0.9, 0.55, sky_day)) * mix(0.32, 0.6, clear_w) * mix(1.5, 1.0, sky_day);  // [art1] as the lake surface
+		float el = clamp(dot(rv, up) + sl * 2.0, 0.0, 1.0);
+		vec3 sky = mix(sky_hor, sky_zen, mix(0.3, 0.05, sky_low) + mix(0.7, 0.95, sky_low) * smoothstep(0.0, 0.45, el));
+		float matte = (1.0 - foam * 0.8) * (1.0 - scum_w * 0.6);
+		wem = sky * min(fres, mix(0.9, mix(0.8, 0.88, sky_low), sky_day)) * mix(0.7, 0.72, c) * matte * mix(1.5, 1.0, sky_day);
 		vec3 hv = normalize(sun_dir + vw);
 		float nh = clamp(dot(nw, hv), 0.0, 1.0);
-		wem += sun_col * (pow(nh, mix(140.0, 700.0, clear_w)) * mix(0.25, 5.0, clear_w) + pow(nh, 50.0) * mix(0.04, 0.08, clear_w)) * sun_vis;
-		wem += mix(sky_hor, sky_zen, 0.5) * 0.3 * (1.0 - sky_day);
+		float es = mix(140.0, 600.0, c);
+		float ee = 1.0 / (1.0 / es + lost * 0.5);  // a wider, dimmer glitter path where waves were filtered
+		float glint = pow(nh, ee) * mix(0.3, 4.0, c) * (ee / es) + pow(nh, 60.0) * mix(0.05, 0.12, c);
+		wem += sun_col * glint * sun_vis * matte;
+		wem += mix(sky_hor, sky_zen, 0.5) * 0.3 * (1.0 - sky_day) * (1.0 - foam);  // [art1]
 		if (moon_vis > 0.001) {
 			float nm = clamp(dot(nw, normalize(moon_dir + vw)), 0.0, 1.0);
-			wem += vec3(0.62, 0.72, 1.0) * (pow(nm, mix(90.0, 260.0, clear_w)) * mix(0.35, 1.3, clear_w) + pow(nm, 24.0) * 0.05) * moon_vis;
+			wem += vec3(0.62, 0.72, 1.0) * (pow(nm, mix(90.0, 260.0, c)) * mix(0.35, 1.3, c) + pow(nm, 24.0) * 0.05) * moon_vis * matte;
 		}
-		col = mix(col, wcol, ow);
+		col = mix(col, mix(wcol, foam_c, foam * mix(0.3, 0.45, c)), ow);
 	}
 	// [art3] Damp patches and standing puddles on level ground (world-space noise, so they stay put
 	// and cross cell borders): damp ground is darker and a little glossy, a puddle is a dark mirror.
 	// Grass drinks them; the far shell only gets the darkening.
-	float pn = vnoise3(wpos * 0.31) * 0.6 + vnoise3(wpos * 1.17 + 9.0) * 0.4;
 	float level = smoothstep(0.985, 0.998, dot(wnrm, normalize(wpos)));
 	float soak = wetness * (1.0 - green * 0.8) * (1.0 - water);
 	float damp = smoothstep(0.3, 0.56, pn) * soak;
@@ -206,6 +290,7 @@ void fragment() {
 	ALBEDO = col;
 	ROUGHNESS = mix(mix(mix(0.95, 0.6, water), 1.0, ow), 0.5, damp * (1.0 - ow));  // [v1world] was 0.12 / 0.6: glossy banks mirrored the sky as a white strip
 	ROUGHNESS = mix(ROUGHNESS, 0.05, puddle);
+	ROUGHNESS = mix(ROUGHNESS, 0.5, film * (1.0 - ow) * 0.6);  // [water] the swash film
 	SPECULAR = mix(mix(mix(0.35, 0.4, water), 0.0, ow), 0.6, puddle);  // [v4world] open water: the sky is our own (wem)
-	EMISSION = wem * ow;
+	EMISSION = wem * ow + sheen * (1.0 - ow);
 }
