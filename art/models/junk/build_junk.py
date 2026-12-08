@@ -1858,4 +1858,8 @@ if not ONLY:
 	select_only(*exports)
 	bpy.ops.export_scene.gltf(filepath=os.path.join(HERE, OUT + ".glb"), export_format='GLB', use_selection=True, export_apply=True,
 		export_materials='NONE', export_normals=True, export_tangents=False, export_texcoords=True, export_yup=True)
+	# no primitive without a material (Godot would draw it default white; tools/art_guard.sh checks)
+	sys.path.insert(0, HERE)
+	import glb_material
+	print("[junk] placeholder material on %d primitives" % glb_material.patch(os.path.join(HERE, OUT + ".glb")))
 	print("[junk] wrote junk_kit.glb with %d meshes" % len(exports))
