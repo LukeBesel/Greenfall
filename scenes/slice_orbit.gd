@@ -276,6 +276,8 @@ func build(p_world: Node3D) -> void:
 		w.emit_signal("built")
 	if DevHooks.has("ui-audit"):  # [v6screens] layout audit of the 2D screens (tools/ui_audit_run.gd)
 		UIAuditRun.attach(self)
+	if DevHooks.has("machine-shots"):  # PNGs of every machine screen (tools/machine_shots.gd)
+		MachineShots.attach(self)
 	if DevHooks.has("yard-probe"):  # [v1yard] junk distance from the pad and pod, what stands at the start
 		YardProbe.attach(self)
 	if DevHooks.has("ground-probe"):  # [v3qa] floating / sunken props and junk around Lumi
