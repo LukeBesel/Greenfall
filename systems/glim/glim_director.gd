@@ -285,9 +285,9 @@ func find_now(reason: String = "junk") -> void:
 		return
 	var key: String = Settings.glyph("glim_scan")
 	if reason == "dusk":
-		EventBus.toast.emit(tr("A little lantern bot flickers awake in the junk beside you: Glim! He'll light the way at night."), "story")
+		EventBus.toast.emit(tr("A little lantern robot flickers awake in the trash beside you: Glim! He'll light the way at night."), "story")
 	else:
-		EventBus.toast.emit(tr("Something in the junk blinks back at you: Glim, a little lantern bot! He'll light the way at night."), "story")
+		EventBus.toast.emit(tr("Something in the trash blinks back at you: Glim, a little lantern robot! He'll light the way at night."), "story")
 	get_tree().create_timer(4.0).timeout.connect(func() -> void:
 		EventBus.toast.emit(tr("Tap %s: Glim scans your hex for junk you missed. Hold %s for his upgrades.") % [key, key], "tip"))
 	GameState.inc_stat("glim_found")

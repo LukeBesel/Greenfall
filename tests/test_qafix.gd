@@ -42,7 +42,7 @@ func test_level_reward_names_parts_once() -> void:
 
 # #14: the Glim discovery line used to end in "He'll…"; the message line splits it into chunks.
 func test_long_toast_is_never_cut() -> void:
-	var t: String = "Something in the junk blinks back at you: Glim, a little lantern bot! He'll light the way at night."
+	var t: String = "Something in the trash blinks back at you: Glim, a little lantern robot! He'll light the way at night."
 	var parts: PackedStringArray = Subtitles.chunks(t)
 	var joined: String = " ".join(parts)
 	assert_true(joined.contains("light the way at night"), "the whole line is shown: %s" % [parts])

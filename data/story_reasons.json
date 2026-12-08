@@ -36,7 +36,7 @@
       "stat:shards_found": "The Settlers left these behind. They tell what happened here.",
       "stat:parts_found": "Old machine parts. Robots are built from them.",
       "earned:": "Big machines are built from a great many cubes.",
-      "stat:research_done": "The bench studies what you find and learns to build it.",
+      "stat:research_done": "The workbench studies what you find and learns to build it.",
       "stat:cats_petted": "The animals are coming back. Say hello.",
       "hub_level:": "A bigger base makes more power for robots and machines.",
       "robot:scoopie": "A planet is too big for one small robot.",
@@ -51,7 +51,7 @@
       "stat:radio_plays": "A little music makes the base feel like home.",
       "stat:builder_parts_fitted": "Your robots work hard. Let them look their best.",
       "stat:builder_full_custom": "Your robots work hard. Let them look their best.",
-      "robot:multibot": "One helper that cleans or carries, wherever the crew is short.",
+      "robot:multibot": "One robot that cleans or carries, wherever the crew is short.",
       "tier:any": "A Mk II robot does the same job faster.",
       "research:pollinator_survey": "Bees carry pollen. With bees, clean ground greens faster.",
       "hex_level:4": "Green ground that is left alone looks after itself.",
@@ -66,7 +66,7 @@
       "stat:planets_restored": "Five worlds are buried in trash. The Cradle waits for all of them."
     },
     "by_type": {
-      "research": "The bench learns to build something new.",
+      "research": "The workbench learns to build something new.",
       "robot": "Robots keep working while you do other things.",
       "upgrade": "Better tools mean more trash in every trip.",
       "frontier_base": "A bigger base makes more power for robots and machines.",

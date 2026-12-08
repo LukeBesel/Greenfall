@@ -90,7 +90,7 @@ func _small_texts() -> Array:
 		for k: String in ["why", "hint"]:
 			if d.has(k):
 				out.append(["objective %s %s" % [d["id"], k], str(d[k])])
-	out.append(["hint", "Too heavy. Upgrade Lift at the bench."])
+	out.append(["hint", "Too heavy. Upgrade Lift at the workbench."])
 	return out
 
 
@@ -157,7 +157,7 @@ func test_upgrade_step_is_short() -> void:
 	for s: Dictionary in Tutorial.STEPS:
 		if s["id"] == "upgrade":
 			t = str(s["text"])
-	assert_eq(t, "Buy an upgrade at the bench")
+	assert_eq(t, "Buy an upgrade at the workbench")
 	var card := ObjectiveCard.new()
 	add_child_autofree(card)
 	card.visible = true
@@ -345,7 +345,7 @@ func test_card_shows_the_checklist_picture_not_the_goal_underneath() -> void:
 	var card := ObjectiveCard.new()
 	add_child_autofree(card)
 	var def: Dictionary = {"id": "dump3", "text": "Fill the bin 3 times"}
-	card.set_substep("Fix the Settlers' old bench: press E", [-1.0, ""], "gear")
+	card.set_substep("Fix the old workbench: press E", [-1.0, ""], "gear")
 	card._set_texts(def)
 	assert_eq(card._pic.kind, "gear", "the bench step shows the bench's picture, not the bin")
 	card.set_substep("", [-1.0, ""], "gear")

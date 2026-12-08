@@ -1,7 +1,7 @@
 {
   "_doc": "Codex entries. Each category's keys match ids in junk.json / plants.json / robots.json / shards.json / junk.json landmarks. Entries unlock when found: junk = first scooped, plants = first planted, robots = first built, shards = read, landmarks = Lumi rolls near one. kg_per_unit converts compartment units of junk to kilograms for the Stats tab.",
   "categories": [
-    {"id": "junk", "name": "Junk", "icon": "junk"},
+    {"id": "junk", "name": "Trash", "icon": "junk"},
     {"id": "plants", "name": "Plants", "icon": "flower"},
     {"id": "robots", "name": "Robots", "icon": "bot"},
     {"id": "shards", "name": "Memory Shards", "icon": "book"},

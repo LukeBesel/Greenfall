@@ -17,7 +17,7 @@
     {
       "id": "dump3",
       "text": "Fill the trash bin 3 times", "short": "Fill the bin",
-      "desc": "The bin turns trash into cubes. The bench builds with them.",
+      "desc": "The bin turns trash into cubes. The workbench builds with them.",
       "type": "stat",
       "key": "junk_dumps",
       "target": 3,
@@ -33,7 +33,7 @@
       "key": "compartment_size",
       "target": 1,
       "lines": [
-        "A bigger chest means fewer trips. The bench can fit one."
+        "A bigger chest means fewer trips. The workbench can fit one."
       ]
     },
     {
@@ -44,7 +44,7 @@
       "key": "baler",
       "target": 1,
       "lines": [
-        "Save up for the Baler. A tight bale wastes nothing, so it makes far more cubes."
+        "It's a big buy. Every load in the bin brings it closer."
       ]
     },
     {
@@ -75,7 +75,7 @@
       "type": "flag",
       "key": "glim_repaired",
       "target": 1,
-      "lines": ["Lumi... something's still holding on to your pod. Small. Lantern-shaped. Patch him up at the bench."]
+      "lines": ["Lumi... something's still holding on to your pod. Small. Lantern-shaped. Patch him up at the workbench."]
     },
     {
       "id": "hex",
@@ -107,7 +107,7 @@
       "key": "any",
       "target": 1,
       "lines": [
-        "The Bot Bay hums! Walk up to it and build a helper."
+        "The Bot Bay hums! It still remembers how."
       ]
     },
     {
@@ -224,7 +224,7 @@
       "type": "tower",
       "target": 2,
       "lines": [
-        "Boost the tower. With a stronger signal I can look further for you."
+        "Every boost, I hear you a little better, Lumi."
       ]
     },
     {
@@ -237,7 +237,7 @@
       "key": "research_done",
       "target": 1,
       "lines": [
-        "Your bench can study now. Research unlocks new machines."
+        "Your workbench can study now. Pick something to learn."
       ]
     },
     {

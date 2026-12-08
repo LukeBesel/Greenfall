@@ -84,7 +84,7 @@ static func rocket_lock_text(level: int) -> String:
 		return ""
 	if level < rocket_level():
 		return TranslationServer.translate("Locked. Upgrade your base to level %d to build the launch pad.") % rocket_level()
-	return TranslationServer.translate("No shuttle yet. Build it at the workbench when WREN finds a place to fly to.")
+	return TranslationServer.translate("No rocket yet. WREN will tell you where to build one.")
 
 
 ## The level a restored far hub stands at, and what restoring one costs when `n` far hubs are

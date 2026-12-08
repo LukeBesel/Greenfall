@@ -50,7 +50,7 @@
   ],
   "first_robot_hint": [
     [],
-    ["With enough parts, the Bot Bay can put a helper together. One button.", "Electronics junk sometimes hides parts. So does the ground, if you listen for it."],
+    ["With enough parts, the Bot Bay can put a robot together. One button.", "Old electronics sometimes hide parts. So does the ground, if you listen for it."],
     []
   ],
   "night": [
@@ -120,7 +120,7 @@
   ],
   "egg_tv": [
     ["...broadcast... we'll be... back..."],
-    ["That was the last news out of Old Town. The rigs, the waste, the shuttles up to me. I carried every one of those people.", "'We'll be back.' They meant it. I still have the passenger list."],
+    ["That was the last news out of Old Town. The rigs, the waste, the rockets up to me. I carried every one of those people.", "'We'll be back.' They meant it. I still have the passenger list."],
     ["Still broadcasting, after all this time. Somebody wanted whoever came back to know what happened. Now you do."]
   ],
   "egg_snail": [
