@@ -632,98 +632,139 @@ static func _radio_mast(b: KitMesh.Builder, d: Data, state: String, c: Dictionar
 
 
 # --- Big wheel (Fairground) ------------------------------------------------------------------------
+# An observation wheel: one closed box-section rim on six blade spokes, carried by two pairs of
+# tube legs. Twelve drum cabins ride outside the rim on forks, each turning on its own axle so it
+# stays level. You board from a raised deck under the lowest cabin; the drive sits on the rear
+# bearing and takes its power from the cabinet at the foot.
 
 static func _ferris(b: KitMesh.Builder, d: Data, state: String, c: Dictionary, pal: Dictionary, seed_: int) -> void:
 	var r: float = _f(c, "radius", 8.5)
 	var n: int = int(_f(c, "gondolas", 12.0))
+	var broken: bool = state == "broken"
 	var hy: float = r + 3.1
 	var hz: float = 1.9
-	# The boarding platform with steps, hazard nose and a striped ticket booth.
+	var cab_r: float = 0.9                     # cabin drum radius
+	var gr: float = r - 0.45                   # cabin axles (the cabins' tops stay under d.top)
+	var rim: float = gr - cab_r - 0.3          # rim centre line: clear of the turning cabins
+	# The base slab, with the old steps up at the back.
 	b.box("concrete", Vector3(13.0, 0.5, 5.4), _x(Vector3(0, 0.25, 0)), 0.1)
-	b.box("hazard", Vector3(13.04, 0.1, 0.3), _x(Vector3(0, 0.46, 2.56)), 0.03)
 	KitProps.stairs(b, _yaw(PI) * _x(Vector3(0, 0, -3.5)), 0.5, 0.8, 1.8, "paint:rail", state)
 	d.solids.append([Vector3(0, 0.25, 0), Vector3(13.0, 0.5, 5.4)])
+	# Legs: two pairs of fat tubes up to the bearing housings, collars at foot and head.
 	for sz: float in [-1.0, 1.0]:
 		for sx: float in [-1.0, 1.0]:
 			var ft := Vector3(sx * 4.8, 0.5, sz * (hz + 0.5))
-			b.box("dark_steel", Vector3(1.1, 0.2, 1.1), _x(ft + Vector3(0, 0.1, 0)), 0.05)
-			b.rod("paint:accent", ft + Vector3(0, 0.15, 0), Vector3(sx * 0.25, hy, sz * hz), 0.3, 10)
+			var head := Vector3(sx * 0.25, hy, sz * hz)
+			b.box("paint:frame", Vector3(1.05, 0.16, 1.05), _x(ft + Vector3(0, 0.08, 0)), 0.04)
+			b.rod("paint:frame", ft + Vector3(0, 0.1, 0), head, 0.34, 12)
+			b.add("paint:main", KitMesh.bevel_cylinder(0.42, 0.6, 0.06, 12), KitMesh.look_y(ft.lerp(head, 0.03), head - ft))
+			b.add("paint:main", KitMesh.bevel_cylinder(0.42, 0.6, 0.06, 12), KitMesh.look_y(ft.lerp(head, 0.84), head - ft))
 			d.solids.append([ft + Vector3(0, 1.0, 0), Vector3(1.0, 2.0, 1.0)])
-		b.rod("paint:accent", Vector3(-3.25, 4.0, sz * (hz + 0.33)), Vector3(3.25, 4.0, sz * (hz + 0.33)), 0.15, 8)
-		b.add("paint:main", KitMesh.bevel_cylinder(1.0, 0.5, 0.1, 18), _x(Vector3(0, hy, sz * (hz + 0.1)), Vector3(sz * 90.0, 0, 0)))
-		b.decal("logo", Vector2(1.1, 1.1), _x(Vector3(0, hy, sz * (hz + 0.61)), Vector3(0, 0.0 if sz > 0.0 else 180.0, 0)))
-	b.rod("dark_steel", Vector3(0, hy, -hz), Vector3(0, hy, hz), 0.45, 14)
-	# The drive: a motor house on the platform with a belt up to the axle.
-	b.box("paint:main", Vector3(1.9, 1.5, 1.3), _x(Vector3(2.6, 1.25, -2.0)), 0.14, 2)
-	b.box("paint:accent", Vector3(2.0, 0.2, 1.4), _x(Vector3(2.6, 2.05, -2.0)), 0.06)
-	KitProps.vent(b, _yaw(PI) * _x(Vector3(-2.6, 0.8, 2.65)), Vector2(0.9, 0.6))
-	b.decal("label_power", Vector2(0.9, 0.225), _x(Vector3(2.6, 1.7, -2.655), Vector3(0, 180, 0)))
+		b.add("paint:main", KitMesh.bevel_cylinder(1.0, 0.75, 0.1, 20), _x(Vector3(0, hy, sz * (hz - 0.375)), Vector3(sz * 90.0, 0, 0)))
+	b.rod("dark_steel", Vector3(0, hy, -hz), Vector3(0, hy, hz), 0.4, 14)
+	b.add("paint:frame", KitMesh.bevel_cylinder(0.66, 0.08, 0.03, 20), _x(Vector3(0, hy, hz + 0.375), Vector3(90, 0, 0)))
+	b.add("paint:accent", KitMesh.bevel_cylinder(0.4, 0.08, 0.03, 20), _x(Vector3(0, hy, hz + 0.455), Vector3(90, 0, 0)))
+	# The drive: a motor on the rear bearing, fed by a conduit up the leg from the power cabinet.
+	b.add("paint:frame", KitMesh.bevel_cylinder(0.62, 0.95, 0.08, 16), _x(Vector3(0, hy, -hz - 0.375), Vector3(-90, 0, 0)))
+	var leg0 := Vector3(4.8, 0.5, -hz - 0.5)
+	var leg1 := Vector3(0.25, hy, -hz)
+	var off := Vector3(0.1, 0, -0.46)
+	if not broken:
+		b.tube("paint:pipe", PackedVector3Array([Vector3(3.3, 2.1, -2.45), Vector3(3.3, 2.5, -2.86), leg0.lerp(leg1, 0.26) + off, leg0.lerp(leg1, 0.93) + off, Vector3(0.45, hy - 0.2, -hz - 0.9)]), 0.09, 8, 0.3)
+		for k: int in 3:
+			b.box("paint:frame", Vector3(0.3, 0.14, 0.6), _x(leg0.lerp(leg1, 0.34 + k * 0.25) + off * 0.5), 0.03)
+	b.box("paint:frame", Vector3(2.0, 0.2, 1.4), _x(Vector3(2.6, 0.6, -2.0)), 0.04)
+	b.box("paint:main", Vector3(1.9, 1.34, 1.3), _x(Vector3(2.6, 1.37, -2.0)), 0.12, 2)
+	b.box("paint:frame", Vector3(2.0, 0.12, 1.4), _x(Vector3(2.6, 2.09, -2.0)), 0.04)
+	b.box("paint:frame", Vector3(0.04, 1.1, 0.03), _x(Vector3(2.6, 1.37, -2.655)), 0.008)   # door seam
+	b.box("paint:frame", Vector3(0.7, 0.3, 0.04), _x(Vector3(3.0, 1.0, -2.65)), 0.01)        # louvre
+	b.decal("label_power", Vector2(0.9, 0.225), _x(Vector3(2.6, 1.8, -2.655), Vector3(0, 180, 0)))
 	d.solids.append([Vector3(2.6, 1.3, -2.0), Vector3(2.0, 1.7, 1.4)])
+	# The boarding deck under the lowest cabin: two posts, a railing, steps down to the slab.
+	var dk: float = hy - gr - cab_r + 0.05
+	for sx: float in [-1.0, 1.0]:
+		b.rod("paint:frame", Vector3(sx * 1.6, 0.5, 1.8), Vector3(sx * 1.6, dk - 0.1, 1.8), 0.16, 10)
+		b.add("paint:main", KitMesh.bevel_cylinder(0.22, 0.3, 0.04, 10), _x(Vector3(sx * 1.6, 0.5, 1.8)))
+		b.box("paint:frame", Vector3(0.24, 0.2, 1.3), _x(Vector3(sx * 1.6, dk - 0.2, 1.8)), 0.04)
+	b.box("dark_steel", Vector3(5.0, 0.12, 1.4), _x(Vector3(0, dk - 0.06, 1.8)), 0.03)
+	b.box("hazard", Vector3(5.0, 0.13, 0.12), _x(Vector3(0, dk - 0.06, 1.14)), 0.02)   # the edge by the moving cabins
+	KitProps.railing(b, Transform3D.IDENTITY, Vector3(-2.45, dk, 2.45), Vector3(2.45, dk, 2.45), 1.0, "paint:rail", state)
+	KitProps.railing(b, Transform3D.IDENTITY, Vector3(2.45, dk, 2.45), Vector3(2.45, dk, 1.25), 1.0, "paint:rail", state)
+	KitProps.stairs(b, _x(Vector3(-2.5 - (dk - 0.5) * 1.45, 0.5, 1.55), Vector3(0, 90, 0)), dk - 0.5, (dk - 0.5) * 1.45, 0.7, "paint:rail", state)
+	# The gate cabin beside the slab: a shell box with a window band under a flat canopy.
 	var booth: Transform3D = _x(Vector3(-7.6, 0.0, 1.2))
 	b.box("concrete", Vector3(2.3, 0.16, 2.2), booth * _x(Vector3(0, 0.08, 0.1)), 0.04)
-	b.box("paint:main", Vector3(1.6, 2.0, 1.4), booth * _x(Vector3(0, 1.0, 0)), 0.12, 2)
-	b.box("dark_steel", Vector3(1.1, 0.7, 0.08), booth * _x(Vector3(0, 1.35, 0.7)), 0.03)
-	b.box("glass", Vector3(0.95, 0.56, 0.08), booth * _x(Vector3(0, 1.35, 0.73)), 0.02)
-	b.box("paint:accent", Vector3(1.3, 0.1, 0.34), booth * _x(Vector3(0, 0.95, 0.82)), 0.03)
-	for k: int in 6:  # the striped awning
-		b.box("paint:accent" if k % 2 == 0 else "paint:main", Vector3(0.3, 0.07, 1.0), booth * _x(Vector3(-0.75 + k * 0.3, 2.12, 0.55), Vector3(18, 0, 0)), 0.02)
-	b.box("paint:accent", Vector3(1.9, 0.2, 1.6), booth * _x(Vector3(0, 2.1, -0.05)), 0.07)
+	b.box("paint:main", Vector3(1.6, 1.9, 1.4), booth * _x(Vector3(0, 1.1, 0)), 0.14, 2)
+	b.box("dark_steel", Vector3(1.64, 0.62, 1.2), booth * _x(Vector3(0, 1.4, 0.12)), 0.03)
+	b.box("glass", Vector3(1.66, 0.5, 1.08), booth * _x(Vector3(0, 1.4, 0.14)), 0.02)
+	b.box("paint:accent", Vector3(1.3, 0.08, 0.3), booth * _x(Vector3(0, 1.02, 0.8)), 0.03)   # the counter
+	b.box("paint:frame", Vector3(2.0, 0.14, 2.1), booth * _x(Vector3(0, 2.12, 0.25)), 0.05)
 	d.solids.append([booth.origin + Vector3(0, 1.0, 0), Vector3(1.7, 2.0, 1.5)])
-	if state == "broken":
-		b.box("paint:" + str(c.get("gondola_a", "yellow")), Vector3(1.5, 0.85, 1.3), _x(Vector3(2.6, 0.95, 1.4), Vector3(18, 30, 62)), 0.18, 2)
-		KitProps.debris(b, _x(Vector3(1.5, 0.5, 1.2)), 3.5, 10)
+	if broken:
+		# A cabin that came down, rust on the housings, scrap on the slab.
+		var fall: Transform3D = _x(Vector3(4.3, 1.28, 0.2), Vector3(14, 35, 8))
+		b.add("paint:main", KitMesh.bevel_cylinder(cab_r, 1.7, 0.22, 20), fall * _x(Vector3(0, 0, -0.85), Vector3(90, 0, 0)))
+		b.box("rusty", Vector3(0.9, 0.7, 0.06), fall * _x(Vector3(0.1, 0.25, 0.86), Vector3(0, 0, 12)), 0.02)
+		b.box("rusty", Vector3(0.8, 0.6, 0.06), _x(Vector3(0.3, hy - 0.2, hz + 0.36), Vector3(0, 0, -10)), 0.02)
+		b.box("rusty", Vector3(0.06, 0.7, 0.8), booth * _x(Vector3(0.8, 0.8, -0.1), Vector3(6, 0, 0)), 0.02)
+		KitProps.debris(b, _x(Vector3(1.5, 0.5, -0.3)), 3.5, 10)
 	else:
 		for sx: float in [-1.0, 1.0]:
 			KitProps.lamp_post(b, _x(Vector3(sx * 6.1, 0.5, 2.3), Vector3(0, 180, 0)), 4.2, state)
 	d.kiosk = Vector3(-2.2, 0, 3.7)
 	d.top = Vector3(0, hy + r + 0.6, 0)
-	# The wheel: two rims, spokes, cross axles for the gondolas and a ring of fair lights.
+	# The wheel: a hub drum, six blade spokes, the rim, and a fork out to every cabin axle.
 	d.spin_at = Vector3(0, hy, 0)
 	d.spin_axis = Vector3.BACK
 	d.spin_speed = _f(c, "spin", 0.12)
 	d.spin_mesh = KitMesh.cached("landmark:wheel:%s:%.2f:%d:%d" % [state, r, n, pal.hash()], func() -> Resource:
 		var w := KitMesh.Builder.new(seed_ + 3, pal, state)
-		for sz: float in [-1.0, 1.0]:
-			var cz := Vector3(0, 0, sz * 1.05)
-			_ring(w, "paint:main", cz, Vector3.RIGHT, Vector3.UP, r, 0.17, 40, 8)
-			_ring(w, "paint:main", cz, Vector3.RIGHT, Vector3.UP, r * 0.55, 0.1, 32, 6)
-			for i: int in n:
-				var a: float = TAU * i / n
-				var dir := Vector3(cos(a), sin(a), 0)
-				w.rod("paint:accent", cz + dir * 0.7, cz + dir * r, 0.085, 6)
-				var a2: float = TAU * (i + 0.5) / n
-				w.rod("steel", cz + dir * (r * 0.55), cz + Vector3(cos(a2), sin(a2), 0) * r, 0.04, 5)
-			for i: int in n * 3:
-				var la: float = TAU * (i + 0.5) / (n * 3)
-				if state == "broken" and i % 4 == 1:
-					continue
-				w.add("trim:warm", KitMesh.bevel_cylinder(0.1, 0.1, 0.03, 8), _x(cz + Vector3(cos(la), sin(la), 0) * r + Vector3(0, 0, sz * 0.15), Vector3(sz * 90.0, 0, 0)), 0.5, 0.0)
+		var sec := PackedVector3Array([Vector3(rim - 0.3, -0.28, 0), Vector3(rim + 0.2, -0.28, 0), Vector3(rim + 0.2, 0.28, 0), Vector3(rim - 0.3, 0.28, 0), Vector3(rim - 0.3, -0.28, 0)])
+		w.add("paint:main", KitMesh.lathe(sec, 60), _x(Vector3.ZERO, Vector3(90, 0, 0)))
+		w.add("paint:main", KitMesh.bevel_cylinder(0.95, 1.1, 0.1, 20), _x(Vector3(0, 0, -0.55), Vector3(90, 0, 0)))
+		for i: int in 6:
+			var a: float = TAU * (i + 0.5) / 6.0
+			var dir := Vector3(cos(a), sin(a), 0)
+			var rot := Basis(Vector3.BACK, a)
+			w.box("paint:frame", Vector3(rim - 1.0, 0.36, 0.46), Transform3D(rot, dir * (rim + 0.6) * 0.5), 0.07)
+			w.box("paint:main", Vector3(0.55, 0.48, 0.58), Transform3D(rot, dir * (rim - 0.55)), 0.06)
 		for i: int in n:
-			var a3: float = TAU * i / n
-			var dir3 := Vector3(cos(a3), sin(a3), 0)
-			w.rod("steel", dir3 * r + Vector3(0, 0, -1.05), dir3 * r + Vector3(0, 0, 1.05), 0.07, 6)
-		w.rod("paint:main", Vector3(0, 0, -1.3), Vector3(0, 0, 1.3), 0.85, 16)
+			if state == "broken" and [2, 7, 8].has(i):
+				continue
+			var a2: float = TAU * i / n
+			var dir2 := Vector3(cos(a2), sin(a2), 0)
+			for sz: float in [-1.0, 1.0]:
+				w.rod("paint:frame", dir2 * (rim + 0.1) + Vector3(0, 0, sz * 0.2), dir2 * gr + Vector3(0, 0, sz * 1.1), 0.1, 8)
+				w.add("paint:main", KitMesh.bevel_cylinder(0.2, 0.22, 0.04, 10), _x(dir2 * gr + Vector3(0, 0, sz * 0.99), Vector3(sz * 90.0, 0, 0)))
 		return w.commit()) as ArrayMesh
-	# Gondolas (origin at the pivot on the rim's axle): two colours, drawn as two MultiMeshes.
-	d.gondola_r = r
+	# Cabins (origin on the axle, which is the drum's centre): a sealed drum with a window band on
+	# each side. Two quiet tones on the belly, drawn as two MultiMeshes.
+	d.gondola_r = gr
 	d.gondola_n = n
-	if state == "broken":
+	if broken:
 		d.gondola_skip = [2, 7, 8]
 	for key: String in ["gondola_a", "gondola_b"]:
-		var gc: String = str(c.get(key, "yellow" if key == "gondola_a" else "teal"))
-		if state == "broken":  # sun-faded while the fair sleeps
+		var gc: String = str(c.get(key, pal.get("main", "cream") if key == "gondola_a" else pal.get("accent", "teal")))
+		if broken:  # sun-faded while the wheel sleeps
 			gc = "#" + KitMat.color(gc).lerp(Color(0.5, 0.47, 0.42), 0.55).to_html(false)
-		d.gondola_meshes.append(KitMesh.cached("landmark:gondola:%s:%s:%d" % [state, gc, pal.hash()], func() -> Resource:
+		d.gondola_meshes.append(KitMesh.cached("landmark:cabin:%s:%s:%d" % [state, gc, pal.hash()], func() -> Resource:
 			var g := KitMesh.Builder.new(seed_ + 11, pal, state)
-			g.box("paint:" + gc, Vector3(1.5, 0.8, 1.3), _x(Vector3(0, -1.75, 0)), 0.2, 2)
-			g.box("paint:main", Vector3(1.54, 0.14, 1.34), _x(Vector3(0, -1.42, 0)), 0.05)
-			for sx: float in [-1.0, 1.0]:
-				for sz: float in [-1.0, 1.0]:
-					g.rod("steel", Vector3(sx * 0.62, -1.4, sz * 0.52), Vector3(sx * 0.62, -0.62, sz * 0.52), 0.04, 5)
-			var roofp := PackedVector3Array([Vector3(0, -0.66, 0), Vector3(0.98, -0.66, 1), Vector3(0.98, -0.56, 1), Vector3(0.25, -0.28, 0), Vector3(0, -0.28, 0)])
-			g.add("paint:" + gc, KitMesh.lathe(roofp, 12), Transform3D.IDENTITY)
-			g.rod("steel", Vector3(0, -0.3, 0), Vector3(0, 0.0, 0), 0.06, 6)
-			g.box("dark_steel", Vector3(0.2, 0.2, 0.5), _x(Vector3.ZERO), 0.05)
+			# A strip round the drum from angle a0 to a1 (degrees, 0 = +X, 90 = up).
+			var strip: Callable = func(k: String, a0: float, a1: float, rad: float, half: float) -> void:
+				var p := PackedVector3Array([Vector3(rad, -half, 0), Vector3(rad, half, 0)])
+				g.add(k, KitMesh.lathe(p, 8, a1 - a0), Transform3D(Basis(Vector3.BACK, deg_to_rad(a0)) * Basis(Vector3.RIGHT, -PI * 0.5), Vector3.ZERO))
+			g.add("paint:main", KitMesh.bevel_cylinder(cab_r, 1.7, 0.22, 24), _x(Vector3(0, 0, -0.85), Vector3(90, 0, 0)))
+			for side: float in [0.0, 1.0]:
+				strip.call("paint:frame", 2.0 + side * 114.0, 64.0 + side * 114.0, cab_r + 0.012, 0.56)
+				strip.call("glass", 6.0 + side * 114.0, 60.0 + side * 114.0, cab_r + 0.024, 0.5)
+			strip.call("paint:" + gc, 205.0, 335.0, cab_r + 0.012, 0.56)
+			for sz: float in [-1.0, 1.0]:
+				# The axle bearing, and an end window above it.
+				g.add("paint:frame", KitMesh.bevel_cylinder(0.2, 0.14, 0.03, 12), _x(Vector3(0, 0, sz * 0.85), Vector3(sz * 90.0, 0, 0)))
+				g.box("paint:frame", Vector3(0.8, 0.32, 0.04), _x(Vector3(0, 0.38, sz * 0.85)), 0.06)
+				g.box("glass", Vector3(0.7, 0.22, 0.06), _x(Vector3(0, 0.38, sz * 0.85)), 0.04)
+			for side: float in [0.0, 1.0]:  # the cabin light, along the top of each side window
+				strip.call("trim:warm", 60.5 + side * 55.0, 64.0 + side * 55.0, cab_r + 0.03, 0.4)
 			return g.commit()) as ArrayMesh)
 
 
@@ -872,70 +913,100 @@ static func _tower_crane(b: KitMesh.Builder, d: Data, state: String, c: Dictiona
 
 
 # --- The last bus (Bus Depot) ----------------------------------------------------------------------
+# The last transit pod at its stop: a low capsule with one window band right round, riding a
+# guide rail on two enclosed bogies. It runs both ways, so both ends are the same. One sliding
+# door on the hub's side. The stop is a canopy on two posts with a bench and a sign.
 
 static func _old_bus(b: KitMesh.Builder, d: Data, state: String, c: Dictionary) -> void:
 	var ln: float = _f(c, "length", 9.0)
 	var broken: bool = state == "broken"
 	var bt: Transform3D = _x(Vector3(0, 0.0, -0.6), Vector3(0, 0, -2.5) if broken else Vector3.ZERO)
-	# Body: a fat rounded box with a stripe, a window band both sides, windscreen at the +X end.
-	b.box("paint:main", Vector3(ln, 2.3, 2.5), bt * _x(Vector3(0, 1.85, 0)), 0.32, 3)
-	b.box("paint:accent", Vector3(ln + 0.04, 0.34, 2.54), bt * _x(Vector3(0, 1.35, 0)), 0.1)
-	b.box("dark_steel", Vector3(ln - 0.3, 0.3, 2.3), bt * _x(Vector3(0, 0.62, 0)), 0.08)
-	b.box("paint:main", Vector3(ln * 0.5, 0.26, 1.5), bt * _x(Vector3(-0.6, 3.08, 0)), 0.08)  # roof unit
-	KitProps.vent(b, bt * _x(Vector3(-0.6, 2.98, 0.75)), Vector2(1.6, 0.22), "paint:main")
-	var nwin: int = 6
-	for sz: float in [-1.0, 1.0]:
-		b.box("dark_steel", Vector3(ln - 1.9, 0.86, 0.08), bt * _x(Vector3(-0.45, 2.2, sz * 1.24)), 0.03)
-		for k: int in nwin:
-			var wx: float = -0.45 - (ln - 1.9) * 0.5 + (k + 0.5) * (ln - 1.9) / nwin
-			if broken and (k * 2 + int(sz)) % 5 == 0:
-				b.box("rusty", Vector3((ln - 1.9) / nwin - 0.1, 0.72, 0.06), bt * _x(Vector3(wx, 2.2, sz * 1.27), Vector3(0, 0, 4)), 0.02)
-			else:
-				b.box("glass", Vector3((ln - 1.9) / nwin - 0.16, 0.68, 0.06), bt * _x(Vector3(wx, 2.2, sz * 1.27)), 0.03)
-	b.box("dark_steel", Vector3(0.1, 1.05, 2.1), bt * _x(Vector3(ln * 0.5 - 0.02, 2.15, 0)), 0.04)
-	b.box("glass", Vector3(0.1, 0.9, 1.9), bt * _x(Vector3(ln * 0.5 + 0.01, 2.15, 0)), 0.04)
-	b.box("dark_steel", Vector3(0.12, 0.34, 1.7), bt * _x(Vector3(ln * 0.5 + 0.0, 2.84, 0)), 0.04)  # destination board
-	b.box("trim:cool", Vector3(0.1, 0.22, 1.5), bt * _x(Vector3(ln * 0.5 + 0.03, 2.84, 0)), 0.02)
-	for sz: float in [-0.85, 0.85]:
-		b.add("trim:warm", KitMesh.bevel_cylinder(0.17, 0.08, 0.03, 12), bt * _x(Vector3(ln * 0.5 - 0.02, 1.0, sz), Vector3(0, 0, -90)))
-		b.add("trim:red", KitMesh.bevel_cylinder(0.12, 0.08, 0.03, 10), bt * _x(Vector3(-ln * 0.5 + 0.02, 1.0, sz), Vector3(0, 0, 90)))
+	var rad: float = 1.25                      # half the body's width, and the round of its ends
+	var rb: float = 0.45                       # the round of its roof and belly
+	var y0: float = 0.8
+	var y1: float = 3.1
+	var xs: float = (ln - 0.6) * 0.5 - rad     # where the straight middle meets the round ends
+	# The guide rail on the ground, a buffer at each end.
+	b.box("concrete", Vector3(ln + 0.3, 0.28, 0.8), _x(Vector3(0, 0.14, -0.6)), 0.05)
+	b.box("dark_steel", Vector3(ln + 0.3, 0.1, 0.34), _x(Vector3(0, 0.32, -0.6)), 0.03)
 	for sx: float in [-1.0, 1.0]:
-		b.box("dark_steel", Vector3(0.3, 0.34, 2.6), bt * _x(Vector3(sx * (ln * 0.5 + 0.04), 0.66, 0)), 0.1)
-	# The door on the hub's side (+Z), near the front.
-	b.box("dark_steel", Vector3(1.1, 1.95, 0.08), bt * _x(Vector3(ln * 0.5 - 1.5, 1.72, 1.24)), 0.03)
-	for dx: float in [-0.26, 0.26]:
-		b.box("paint:accent", Vector3(0.46, 1.8, 0.06), bt * _x(Vector3(ln * 0.5 - 1.5 + dx, 1.72, 1.28)), 0.03)
-		b.box("glass", Vector3(0.3, 0.8, 0.05), bt * _x(Vector3(ln * 0.5 - 1.5 + dx, 2.1, 1.31)), 0.02)
-	b.decal("logo", Vector2(0.8, 0.8), bt * _x(Vector3(-ln * 0.5 + 1.6, 1.0, 1.26)))
-	# Wheels: fat tyres with steel hubs. Broken: one is gone and the axle sits on blocks.
+		b.box("paint:frame", Vector3(0.34, 0.75, 1.1), _x(Vector3(sx * (ln * 0.5 - 0.03), 0.5, -0.6)), 0.06)
+		b.box("hazard", Vector3(0.05, 0.4, 0.9), _x(Vector3(sx * (ln * 0.5 - 0.215), 0.6, -0.6)), 0.012)
+		# The bogies: closed boxes that grip the rail.
+		b.box("paint:frame", Vector3(1.9, 0.56, 1.9), bt * _x(Vector3(sx * 2.5, 0.6, 0)), 0.12, 2)
+		b.box("paint:main", Vector3(0.5, 0.2, 1.94), bt * _x(Vector3(sx * 2.5, 0.62, 0)), 0.04)
+	b.box("dark_steel", Vector3(xs * 2.0, 0.3, 1.4), bt * _x(Vector3(0, 0.8, 0)), 0.05)
+	# Body: a straight middle and two half-round ends with the same section.
+	var prof := PackedVector3Array([Vector3(0, y0, 0)])
+	prof.append_array(KitMesh.arc(Vector2(rad - rb, y0 + rb), rb, -90, 0, 5, 0.0))
+	prof.append_array(KitMesh.arc(Vector2(rad - rb, y1 - rb), rb, 0, 90, 5, 0.0))
+	prof.append(Vector3(0, y1, 0))
+	var mid: Array = KitMesh.bevel_box(Vector3(xs * 2.0 + rb * 2.0, y1 - y0, rad * 2.0), rb, 5).duplicate()
+	var wear: PackedColorArray = (mid[2] as PackedColorArray).duplicate()
+	for i: int in wear.size():  # the big rounds are shell, not edges: they wear like the flat faces
+		wear[i].r = 0.0
+	mid[2] = wear
+	b.add("paint:main", mid, bt * _x(Vector3(0, (y0 + y1) * 0.5, 0)))
+	# The window band and the accent stripe run right round; both sit a touch proud of the shell.
+	var bands: Array = [["dark_steel", 1.76, 2.56, 0.012], ["glass", 1.82, 2.5, 0.024], ["paint:accent", 1.46, 1.62, 0.014]]
 	for sx: float in [-1.0, 1.0]:
-		for sz: float in [-1.0, 1.0]:
-			var wp := Vector3(sx * (ln * 0.5 - 1.9), 0.55, sz * 1.02)
-			if broken and sx > 0.0 and sz > 0.0:
-				b.box("concrete", Vector3(0.5, 0.3, 0.4), _x(Vector3(wp.x, 0.15, wp.z - 0.6)), 0.04)
-				b.box("concrete", Vector3(0.4, 0.3, 0.5), _x(Vector3(wp.x, 0.45, wp.z - 0.6), Vector3(0, 20, 0)), 0.04)
-				b.add("rubber", KitMesh.bevel_cylinder(0.55, 0.34, 0.1, 16), _x(Vector3(wp.x + 0.9, 0.0, 2.6), Vector3(0, 0, 0)))
-				continue
-			b.add("rubber", KitMesh.bevel_cylinder(0.55, 0.36, 0.1, 16), bt * _x(wp - Vector3(0, 0, sz * 0.18 - 0.18 * 0.0), Vector3(sz * 90.0, 0, 0)))
-			b.add("steel", KitMesh.bevel_cylinder(0.26, 0.06, 0.02, 10), bt * _x(wp + Vector3(0, 0, sz * 0.19), Vector3(sz * 90.0, 0, 0)))
+		var et: Transform3D = bt * _x(Vector3(sx * xs, 0, 0), Vector3(0, sx * 90.0, 0))
+		b.add("paint:main", KitMesh.lathe(prof, 16, 180.0), et)
+		for bd: Array in bands:
+			var rr: float = rad + float(bd[3])
+			b.add(str(bd[0]), KitMesh.lathe(PackedVector3Array([Vector3(rr, bd[1], 0), Vector3(rr, bd[2], 0)]), 16, 180.0), et)
+		b.box("paint:frame", Vector3(0.25, 0.22, 1.3), bt * _x(Vector3(sx * (xs + 1.15), 0.98, 0)), 0.06)   # coupling bar
+		# Running lamps low on each end.
+		for sz: float in [-0.6, 0.6]:
+			b.add("trim:warm", KitMesh.bevel_cylinder(0.12, 0.12, 0.03, 12), bt * _x(Vector3(sx * (xs + 1.0), 1.15, sz), Vector3(0, 0, -sx * 90.0)))
+	for bd: Array in bands:
+		b.box(str(bd[0]), Vector3(xs * 2.0, float(bd[2]) - float(bd[1]), (rad + float(bd[3])) * 2.0), bt * _x(Vector3(0, (float(bd[1]) + float(bd[2])) * 0.5, 0)), 0.006)
+	for k: int in 4:  # window posts
+		var px: float = -xs + 0.1 + k * 1.3
+		b.box("paint:main", Vector3(0.14, 0.86, rad * 2.0 + 0.06), bt * _x(Vector3(px, 2.16, 0)), 0.02)
+		if broken and k % 2 == 1:
+			b.box("rusty", Vector3(1.1, 0.66, 0.05), bt * _x(Vector3(px + 0.65, 2.16, rad + 0.03), Vector3(0, 0, 3)), 0.02)
+	# The roof unit: cooling for the cabin.
+	b.box("paint:main", Vector3(2.6, 0.24, 1.2), bt * _x(Vector3(-0.8, y1 + 0.06, 0)), 0.09, 2)
+	b.box("paint:frame", Vector3(1.6, 0.1, 1.24), bt * _x(Vector3(-0.8, y1 + 0.06, 0)), 0.02)
+	# The sliding door on the hub's side (+Z), its track above and a step below. Broken: stuck half open.
+	var dx: float = 1.75
+	var slide: float = -0.6 if broken else 0.0
+	b.box("paint:frame", Vector3(1.44, 1.74, 0.1), bt * _x(Vector3(dx, 1.76, rad - 0.01)), 0.03)
+	b.box("dark_steel", Vector3(1.26, 1.6, 0.1), bt * _x(Vector3(dx, 1.76, rad + 0.0)), 0.02)
+	var dt: Transform3D = bt * _x(Vector3(dx + slide, 1.76, rad + (0.09 if broken else 0.03)))
+	b.box("paint:main", Vector3(1.26, 1.6, 0.1), dt, 0.04)
+	b.box("glass", Vector3(0.98, 0.68, 0.1), dt * _x(Vector3(0, 0.4, 0.012)), 0.03)
+	b.box("paint:accent", Vector3(1.26, 0.16, 0.1), dt * _x(Vector3(0, -0.22, 0.008)), 0.02)
+	b.box("paint:frame", Vector3(3.1, 0.1, 0.1), bt * _x(Vector3(dx - 0.8, 2.7, rad + 0.01)), 0.02)
+	b.box("trim:cool", Vector3(0.5, 0.05, 0.02), bt * _x(Vector3(dx, 2.7, rad + 0.065)), 0.008)   # door state
+	b.box("paint:frame", Vector3(1.3, 0.08, 0.4), bt * _x(Vector3(dx, 0.86, rad - 0.1)), 0.02)
+	if broken:
+		for k: int in 3:
+			b.box("rusty", Vector3(1.0, 0.5, 0.05), bt * _x(Vector3(-2.6 + k * 1.9, 1.15 - (k % 2) * 0.1, rad - 0.02), Vector3(-12, 0, 5.0 * (k - 1))), 0.02)
 	d.solids.append([Vector3(0, 1.6, -0.6), Vector3(ln + 0.3, 3.2, 2.7)])
-	# The stop: a shelter with a bench and a round bus-stop sign, on the hub's side.
+	# The stop: a canopy on two posts, a wind screen, a bench, a lamp under the roof.
 	var st: Transform3D = _x(Vector3(-ln * 0.5 + 2.0, 0, 2.9))
 	b.box("concrete", Vector3(3.6, 0.16, 1.8), st * _x(Vector3(0, 0.08, 0)), 0.04)
-	for sx: float in [-1.6, 1.6]:
-		b.rod("paint:accent", st * Vector3(sx, 0.16, -0.7), st * Vector3(sx, 2.5, -0.7), 0.08, 8)
-	b.box("paint:accent", Vector3(3.8, 0.14, 1.7), st * _x(Vector3(0, 2.55, -0.1), Vector3(8, 0, 0)), 0.05)
-	b.box("glass", Vector3(3.0, 1.5, 0.06), st * _x(Vector3(0, 1.45, -0.72)), 0.02)
-	b.box("paint:main", Vector3(2.4, 0.1, 0.5), st * _x(Vector3(0, 0.62, -0.35)), 0.03)
-	for sx: float in [-1.0, 1.0]:
-		b.box("dark_steel", Vector3(0.1, 0.46, 0.4), st * _x(Vector3(sx, 0.39, -0.35)), 0.02)
-	b.box("trim:warm", Vector3(2.6, 0.04, 0.1), st * _x(Vector3(0, 2.44, -0.3)), 0.012)
-	b.rod("paint:accent", st * Vector3(2.3, 0.0, 0.5), st * Vector3(2.3, 2.9, 0.5), 0.07, 8)
-	b.add("paint:accent", KitMesh.bevel_cylinder(0.5, 0.1, 0.03, 20), st * _x(Vector3(2.3, 3.2, 0.45), Vector3(90, 0, 0)))
-	b.add("paint:main", KitMesh.bevel_cylinder(0.42, 0.03, 0.01, 20), st * _x(Vector3(2.3, 3.2, 0.55), Vector3(90, 0, 0)))
-	b.box("paint:accent", Vector3(0.5, 0.26, 0.03), st * _x(Vector3(2.3, 3.24, 0.59)), 0.06)  # a little bus on the sign
-	for sx: float in [-0.14, 0.14]:
-		b.add("dark_steel", KitMesh.bevel_cylinder(0.06, 0.03, 0.01, 8), st * _x(Vector3(2.3 + sx, 3.08, 0.58), Vector3(90, 0, 0)))
+	for sx: float in [-1.35, 1.35]:
+		b.rod("paint:frame", st * Vector3(sx, 0.16, -0.7), st * Vector3(sx, 2.72, -0.7), 0.1, 10)
+		b.add("paint:main", KitMesh.bevel_cylinder(0.15, 0.26, 0.03, 10), st * _x(Vector3(sx, 0.16, -0.7)))
+		b.box("paint:frame", Vector3(0.14, 0.2, 1.9), st * _x(Vector3(sx, 2.72, 0.0), Vector3(-5, 0, 0)), 0.04)
+	b.box("paint:main", Vector3(3.8, 0.12, 2.1), st * _x(Vector3(0, 2.87, 0.0), Vector3(-5, 0, 0)), 0.05)
+	if not broken:
+		b.box("glass", Vector3(2.5, 1.5, 0.05), st * _x(Vector3(0, 1.5, -0.7)), 0.02)
+	b.box("paint:main", Vector3(2.4, 0.1, 0.5), st * _x(Vector3(0, 0.62, -0.3)), 0.03)
+	for sx: float in [-0.9, 0.9]:
+		b.box("paint:frame", Vector3(0.1, 0.44, 0.4), st * _x(Vector3(sx, 0.38, -0.3)), 0.02)
+	b.box("trim:warm", Vector3(1.6, 0.04, 0.12), st * _x(Vector3(0, 2.76, 0.1), Vector3(-5, 0, 0)), 0.012)
+	# The stop sign: a plate with a little pod on it. Broken: the pole leans.
+	var sg: Transform3D = st * _x(Vector3(2.3, 0, 0.5), Vector3(0, 0, -9.0) if broken else Vector3.ZERO)
+	b.rod("paint:frame", sg * Vector3(0, 0, 0), sg * Vector3(0, 2.7, 0), 0.07, 8)
+	b.add("paint:main", KitMesh.bevel_cylinder(0.11, 0.22, 0.03, 10), sg * _x(Vector3(0, 0.0, 0)))
+	b.box("paint:accent", Vector3(0.8, 0.8, 0.08), sg * _x(Vector3(0, 3.05, 0)), 0.03)
+	b.box("paint:main", Vector3(0.54, 0.24, 0.03), sg * _x(Vector3(0, 3.1, 0.04)), 0.1)
+	b.box("paint:frame", Vector3(0.4, 0.07, 0.03), sg * _x(Vector3(0, 3.14, 0.046)), 0.01)
+	b.box("paint:main", Vector3(0.62, 0.04, 0.03), sg * _x(Vector3(0, 2.9, 0.04)), 0.01)
 	d.solids.append([st.origin + Vector3(0, 1.3, -0.7), Vector3(3.4, 2.6, 0.3)])
 	if broken:
 		KitProps.debris(b, _x(Vector3(1.5, 0, 2.6)), 3.5, 10)
