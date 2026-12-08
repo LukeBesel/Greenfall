@@ -1448,6 +1448,7 @@ func _cam_town() -> void:
 				var inside_what: String = ""
 				var hid_run: float = 0.0
 				var turned: float = 0.0
+				var last_dbg: Array = []
 				if part == "look low":
 					cam.pitch = -0.1
 				var budget: float = a.distance_to(b) / lumi.stat("move_speed") * 2.0 + 1.0 if part == "walk" else TAU / 1.4
@@ -1475,8 +1476,8 @@ func _cam_town() -> void:
 					tot["arm_sum"] += arm * dt
 					if absf(arm - last_arm) > 0.45:
 						tot["pops"] += 1
-						events.append([absf(arm - last_arm) * 10.0, "[cam] POP %s: arm %.1f -> %.1f m in a frame (%s)" % [here, last_arm, arm, _ct_between(cam) if arm < last_arm else "out"]])
-					if absf(tilt - last_tilt) / maxf(dt, 0.001) > 1.2:
+						events.append([absf(arm - last_arm) * 10.0, "[cam] POP %s: arm %.1f -> %.1f m in a frame (%s) sweeps %s, before %s" % [here, last_arm, arm, _ct_between(cam) if arm < last_arm else "out", str(cam.dbg), str(last_dbg)]])
+					if absf(tilt - last_tilt) / maxf(dt, 0.001) > 1.5:
 						tot["swing"] += 1
 						if absf(tilt - last_tilt) / maxf(dt, 0.001) > 2.5:
 							events.append([absf(tilt - last_tilt) / maxf(dt, 0.001), "[cam] SWING %s: the view pitches at %.1f rad/s (tilt %.2f)" % [here, (tilt - last_tilt) / maxf(dt, 0.001), tilt]])
@@ -1508,6 +1509,7 @@ func _cam_town() -> void:
 						behind_run = 0.0
 					last_arm = arm
 					last_tilt = tilt
+					last_dbg = cam.dbg
 				if hid_run > 0.0:
 					events.append([hid_run * 20.0, "[cam] HIDDEN hub %d leg %d %s end: Lumi not drawn for %.1f s" % [hi, n_leg, part, hid_run]])
 				if inside_run > 0.1:
@@ -1640,7 +1642,7 @@ func _cam_shot() -> void:
 		if c.size() > 4:
 			cam.distance = float(c[4])
 		cam.reset_frame(look)
-		for k: int in 50:
+		for k: int in int(DevHooks.get_f("feel-settle", 50.0)):
 			await get_tree().process_frame
 		n += 1
 		var path: String = "%s_%02d_x%d_z%d_y%d.png" % [DevHooks.get_s("feel-out", "/tmp/camshot"), n, int(x), int(z), int(yaw_deg)]
