@@ -56,6 +56,34 @@ static func ids() -> Array[String]:
 	return _order
 
 
+## [one planet] A project that only serves a planet this release has not opened (data/homeward.json
+## closed.hide_research: the Telescope's lenses). Not listed, not counted, not startable; one an
+## old save has finished keeps its effect.
+static func hidden(id: String) -> bool:
+	return OnePlanet.hidden("hide_research", id)
+
+
+## The projects the bench lists and the counters count: ids() without the hidden ones.
+static func shown_ids() -> Array[String]:
+	_ensure()
+	if not OnePlanet.on():
+		return _order
+	var out: Array[String] = []
+	for id: String in _order:
+		if not hidden(id):
+			out.append(id)
+	return out
+
+
+## Finished projects among the listed ones.
+static func shown_done() -> int:
+	var n: int = 0
+	for id: String in shown_ids():
+		if has(id):
+			n += 1
+	return n
+
+
 static func def(id: String) -> Dictionary:
 	_ensure()
 	return _defs.get(id, {})
@@ -189,6 +217,8 @@ static func reason(id: String) -> String:
 		return TranslationServer.translate("Unknown research")
 	if is_story(id) and not has(id):  # [v4bots]
 		return TranslationServer.translate(str(def(id).get("hint", "Comes later")))
+	if hidden(id) and not has(id):  # [one planet]
+		return TranslationServer.translate("Comes later")
 	var rt: String = str(def(id).get("requires_tech", ""))  # [pace2] tools from later planets
 	if rt != "" and not Homeward.has_tech(rt) and not has(id):
 		return Homeward.tech_hint(rt)

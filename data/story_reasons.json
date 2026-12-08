@@ -4,23 +4,23 @@
     "default": "One more step toward a green world.",
     "by_id": {
       "home_land_1": "You can fly on now. The rest of Verdance can wait.",
-      "rocket": "Other old stations are waiting to be woken up.",
-      "hub_fly_2": "The Cradle lost most of its seeds in the storm. Garden Row kept a seed store.",
-      "hub_fly_3": "The rocket's skin is too thin for space. Gantry Works made hulls.",
-      "hub_fly_4": "Nobody knows where to fly. Signal Heights kept the star chart.",
-      "hub_fly_5": "A long flight needs lasting power. The Fairground has a cell.",
-      "hub_fly_6": "The rocket's tanks are empty. Stack Works still has fuel.",
-      "hub_wake_3": "Wake the Gantry Crane: its hull plates shield the rocket.",
-      "hub_wake_4": "Wake the Signal Mast: it holds the star chart.",
-      "hub_wake_5": "Wake the Big Wheel: its power cell lasts the long flight.",
-      "hub_wake_6": "Wake the Tall Stack. Its tanks still hold fuel for the rocket.",
+      "rocket": "Other old bases are waiting to be woken up.",
+      "hub_fly_2": "Garden Row is the next old base. Waking it makes the signal stronger.",
+      "hub_fly_3": "Gantry Works is still asleep. Wake it and the signal reaches further.",
+      "hub_fly_4": "Signal Heights has the tallest mast on Verdance.",
+      "hub_fly_5": "The Fairground is base five. The Cradle is starting to hear us.",
+      "hub_fly_6": "Stack Works is the last base. Then the Cradle can find us.",
+      "hub_wake_3": "Wake the Gantry Crane. The signal grows with every base.",
+      "hub_wake_4": "Wake the Signal Mast. It sends the signal high above Verdance.",
+      "hub_wake_5": "Wake the Big Wheel. One more base after this.",
+      "hub_wake_6": "Wake the Tall Stack. With six bases awake, the Cradle can find us.",
       "base2_3": "A strong second base keeps its side of Verdance clean.",
       "base2_4": "A strong second base keeps its side of Verdance clean."
     },
     "by_prefix": {
-      "hub_fly_": "Other old stations are waiting to be woken up.",
-      "hub_wake_": "A woken station keeps cleaning, and gives its rocket piece.",
-      "rocket_tier_": "A bigger rocket carries supplies to more stations."
+      "hub_fly_": "Other old bases are waiting to be woken up.",
+      "hub_wake_": "A woken base keeps cleaning, and makes the signal stronger.",
+      "rocket_tier_": "A bigger rocket can fly to more bases."
     },
     "by_kind": {
       "stat:junk_scooped": "Every piece you pick up is one less on Verdance.",
