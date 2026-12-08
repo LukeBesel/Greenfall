@@ -35,12 +35,16 @@ uniform vec3 moon_dir = vec3(0.0, -1.0, 0.0);  // [art1]
 uniform float moon_vis = 0.0;
 uniform float sky_low = 0.0;  // [water] 1 with the sun on the horizon (SphereWater.sky_params), as the lake surface
 
-// [water] The lake surface's colours and long waves (planet/sites/sphere_water.gdshader): the far water
-// past the near ring uses the same numbers, so the two meet without a seam.
-const vec3 CLEAR_DEEP = vec3(0.008, 0.05, 0.07);
-const vec3 CLEAR_SHALLOW = vec3(0.03, 0.16, 0.15);
-const vec3 MURKY_DEEP = vec3(0.036, 0.046, 0.04);
-const vec3 MURKY_SHALLOW = vec3(0.075, 0.085, 0.07);
+// [water] The lake surface's colours and long waves (planet/sites/sphere_water.gdshader, as on the
+// water/surface branch): the far water past the near ring uses the same numbers, so the two meet
+// without a seam. Keep them in step.
+const vec3 CLEAR_DEEP = vec3(0.008, 0.052, 0.06);
+const vec3 CLEAR_SHALLOW = vec3(0.035, 0.165, 0.135);
+const vec3 SEA_DEEP = vec3(0.004, 0.038, 0.082);
+const vec3 SEA_SHALLOW = vec3(0.025, 0.155, 0.18);
+const vec3 MURKY_DEEP = vec3(0.042, 0.047, 0.033);
+const vec3 MURKY_SHALLOW = vec3(0.088, 0.086, 0.06);
+const vec3 SCUM = vec3(0.17, 0.16, 0.1);
 const vec3 WD[4] = vec3[](vec3(0.71, 0.12, 0.69), vec3(-0.35, 0.62, 0.70), vec3(0.88, -0.45, 0.15), vec3(-0.6, -0.5, 0.62));
 const float WK[4] = float[](0.698132, 1.102313, 1.847996, 2.991993);
 const float WSP[4] = float[](3.746661, 2.981677, 2.302834, 1.809809);
@@ -181,15 +185,15 @@ void fragment() {
 		// The swash: a wet film runs up the beach and draws back over ~7 s, out of step along the
 		// shore; the sand it leaves stays dark a moment longer. Polluted water is sluggish.
 		float ph = TIME * 0.9 + dot(wpos, vec3(0.11, 0.07, 0.13)) + n * 5.0;
-		float reach = mix(0.025, 0.11, 0.5 + 0.5 * sin(ph)) * mix(1.0, 0.55, pol);
-		float lag = mix(0.025, 0.11, 0.5 + 0.5 * sin(ph - 1.1)) * mix(1.0, 0.55, pol);
+		float reach = mix(0.03, 0.14, 0.5 + 0.5 * sin(ph)) * mix(1.0, 0.55, pol);
+		float lag = mix(0.03, 0.14, 0.5 + 0.5 * sin(ph - 1.1)) * mix(1.0, 0.55, pol);
 		film = (1.0 - smoothstep(reach - 0.025, reach + 0.01, u)) * smoothstep(-0.05, 0.0, u);
 		float damp_s = 1.0 - smoothstep(max(reach, lag) - 0.01, max(reach, lag) + 0.07, u);
 		float sand_k = (1.0 - smoothstep(0.32, 0.5, u + (pn - 0.5) * 0.14)) * smoothstep(-0.03, 0.0, u);
 		// Clean shore: light sand and fine gravel (the pebbles from the rocks texture), dark and damp
 		// where the water reaches, a hint of green at the top as the land greens.
-		vec3 sand = vec3(0.5, 0.44, 0.33) * mix(0.62, 1.12, smoothstep(0.12, 0.34, grain)) * tint_clean;
-		sand = mix(sand, sand * vec3(0.48, 0.47, 0.46), damp_s);
+		vec3 sand = vec3(0.46, 0.4, 0.3) * mix(0.62, 1.12, smoothstep(0.12, 0.34, grain)) * tint_clean;
+		sand = mix(sand, sand * vec3(0.42, 0.42, 0.42), damp_s);
 		sand = mix(sand, sand * vec3(0.7, 0.72, 0.75), film);
 		float fringe = smoothstep(0.26, 0.42, u) * clamp(max(verd * 1.6, green), 0.0, 1.0);
 		sand = mix(sand, mix(sand, vec3(0.2, 0.27, 0.1) * tint_grass, 0.55), fringe);
@@ -231,6 +235,9 @@ void fragment() {
 		float c = clamp(1.0 - junk, 0.0, 1.0);  // as SphereWater._tint
 		float calm = 1.0 - c;
 		float far_m = far_shell > 0.5 ? 1.0 : smoothstep(70.0, 170.0, length(VERTEX));
+		// Water seen a few hundred metres off is mostly the ocean's (small lakes shrink to slivers):
+		// it takes the sea's bluer body and longer waves (the near lake knows its own; we can't).
+		float sea = smoothstep(140.0, 380.0, length(VERTEX)) * 0.8;
 		float drift = TIME * 0.012;
 		float wpat = vnoise3(wpos * 0.017 + vec3(drift, drift * 0.4, -drift * 0.7)) * 0.65 + vnoise3(wpos * 0.055 + vec3(-drift * 1.6, 0.0, drift * 1.3)) * 0.35;
 		float rough = mix(1.0, mix(0.4, 1.5, smoothstep(0.32, 0.68, wpat)), far_m * c);
@@ -239,7 +246,7 @@ void fragment() {
 		float lost = 0.0;
 		for (int i = 0; i < 4; i++) {
 			float wph = dot(wpos, WD[i]) * WK[i] - TIME * WSP[i] * slow * WK[i] + float(i) * 1.7;
-			float a = WS[i] * mix(1.0, i < 3 ? 0.7 : 0.25, calm) * rough;
+			float a = WS[i] * mix(1.0, i < 3 ? 0.6 : 0.2, calm) * (i < 2 ? mix(0.65, 1.0, sea) : 1.0) * rough;
 			float keep = 1.0 - smoothstep(0.5, 1.3, fp * WK[i]);
 			g += WD[i] * a * keep * cos(wph);
 			lost += a * a * (1.0 - keep * keep);
@@ -252,8 +259,8 @@ void fragment() {
 		// lake deepens over ~22 m, so open water stops a little short of the lake's deepest colour and
 		// the shallows take all of that cell: the colour step where the near ring ends stays small.
 		float deep = smoothstep(WL, 1.0, wet) * 0.8;
-		vec3 wcol = mix(mix(MURKY_SHALLOW, CLEAR_SHALLOW, c), mix(MURKY_DEEP, CLEAR_DEEP, c), deep);
-		wcol = mix(wcol, vec3(0.12, 0.11, 0.06), scum_w * 0.35);
+		vec3 wcol = mix(mix(MURKY_SHALLOW, mix(CLEAR_SHALLOW, SEA_SHALLOW, sea), c), mix(MURKY_DEEP, mix(CLEAR_DEEP, SEA_DEEP, sea), c), deep);
+		wcol = mix(wcol, SCUM, scum_w * 0.45);
 		float foam = (1.0 - smoothstep(WL, WL + 0.13, wet)) * smoothstep(WL - 0.05, WL, wet) * (0.5 + 0.5 * far_m);
 		vec3 foam_c = mix(vec3(0.5, 0.5, 0.44), vec3(0.78, 0.85, 0.84), c);
 		float ndv = clamp(dot(nw, vw) + sl * 1.5, 0.0, 1.0);
@@ -262,12 +269,12 @@ void fragment() {
 		float el = clamp(dot(rv, up) + sl * 2.0, 0.0, 1.0);
 		vec3 sky = mix(sky_hor, sky_zen, mix(0.3, 0.05, sky_low) + mix(0.7, 0.95, sky_low) * smoothstep(0.0, 0.45, el));
 		float matte = (1.0 - foam * 0.8) * (1.0 - scum_w * 0.6);
-		wem = sky * min(fres, mix(0.9, mix(0.8, 0.88, sky_low), sky_day)) * mix(0.7, 0.72, c) * matte * mix(1.5, 1.0, sky_day);
+		wem = sky * min(fres, mix(0.9, mix(0.8, 0.88, sky_low), sky_day)) * mix(0.5, mix(0.72, 0.82, sea), c) * matte * mix(1.5, 1.0, sky_day);
 		vec3 hv = normalize(sun_dir + vw);
 		float nh = clamp(dot(nw, hv), 0.0, 1.0);
 		float es = mix(140.0, 600.0, c);
 		float ee = 1.0 / (1.0 / es + lost * 0.5);  // a wider, dimmer glitter path where waves were filtered
-		float glint = pow(nh, ee) * mix(0.3, 4.0, c) * (ee / es) + pow(nh, 60.0) * mix(0.05, 0.12, c);
+		float glint = pow(nh, ee) * mix(0.06, 4.0, c * c) * (ee / es) + pow(nh, 60.0) * mix(0.03, 0.12, c);  // stagnant water: hardly a glint
 		wem += sun_col * glint * sun_vis * matte;
 		wem += mix(sky_hor, sky_zen, 0.5) * 0.3 * (1.0 - sky_day) * (1.0 - foam);  // [art1]
 		if (moon_vis > 0.001) {
