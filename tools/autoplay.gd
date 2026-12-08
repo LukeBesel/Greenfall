@@ -320,9 +320,11 @@ func update(delta: float) -> void:
 		_log_timer = 0.0
 		_snapshot()
 	if _mgmt_t >= 1.0:
+		var ht: int = Hitch.t()
 		_track_research(_mgmt_t)
 		_mgmt_t = 0.0
 		_manage(p)
+		Hitch.mark("autoplay manage", ht)
 	if _arc(p):
 		return  # [v6pace] rocket in flight / the planet's exit
 	if world.first_seed and world.first_seed.get("_active"):
