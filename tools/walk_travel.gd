@@ -779,8 +779,8 @@ static func _after_end(so: SliceOrbit) -> void:
 	var p: Patch = w.get("patch") as Patch
 	await _wait(tree, 20.0)
 	var hd: HomewardDirector = HomewardDirector.of(w)
-	_check(hd != null and hd.tbc != null and not hd.tbc.is_open and not tree.paused, "the end card does not come back")
-	_check(Homeward.drive() >= 5 and HubPlan.restored_main(os_.sm.planet_id) == 6, "the drive and the six stations are kept")
+	_check(hd != null and (hd.tbc == null or not hd.tbc.is_open) and not tree.paused, "no end card on load")  # [planets]
+	_check(Homeward.drive() >= 5 and HubPlan.restored_main(os_.sm.planet_id) == 6 and Homeward.stored_pct(0) >= 0.25, "the drive, the six stations and the 25% are kept")
 	var gid: String = str(ob.current().get("id", ""))
 	_check(gid != "" and gid != "home_drive_5", "the card goes on ('%s')" % gid)
 	var at: int = os_.sm.nearest
@@ -878,7 +878,13 @@ static func _late(so: SliceOrbit) -> void:
 			break
 		await _wait(tree, 0.5)
 	_check(str(ob.current().get("id", "")) == "home_drive_5", "the card: '%s'" % ob.texts(ob.current())[0])
-	_check(Homeward.system_open(), "six stations open the way off Verdance")
+	# [planets] The way off Verdance is 25% of it clean (the HUD %), not the six stations: held
+	# here as a player at this step has it (the pacing runs measure the %; tools/walk_planets.gd
+	# plays the gate itself, below and at 25%).
+	_check(not Homeward.system_open() or Homeward.leave_ready(0), "six stations alone don't open the way")
+	Homeward.hud_override = 0.26
+	await _wait(tree, 1.0)
+	_check(Homeward.system_open(), "25% of Verdance opens the way off it")
 	var dc: Dictionary = Homeward.next_drive().get("cost", {})
 	_set_money(float(dc.get("cubes", 0)) + 1000.0, float(dc.get("parts", 0)) + 10.0)
 	await _wait(tree, 1.6)
@@ -909,22 +915,14 @@ static func _late(so: SliceOrbit) -> void:
 	await _wait(tree, 1.0)
 	_check(not sm_.is_open, "Esc closes the map")
 	print("%s   input %s, modal %s, paused %s" % [TAG, (p.input as PlayerInput).enabled, so.any_modal_open(), tree.paused])
-	# The end card, once WREN is done; any key closes it; the game goes on.
-	var tbc: ToBeContinued = hd.tbc if hd else null
+	# [planets] No "to be continued" card any more: Ochre is open, WREN says her lines and the card
+	# goes on to the flight (tools/walk_planets.gd flies there and back).
 	Engine.time_scale = 4.0
-	for k: int in 240:
-		if tbc and tbc.is_open:
-			break
-		await tree.create_timer(0.5).timeout
+	await tree.create_timer(30.0).timeout
 	Engine.time_scale = 1.0
-	_check(tbc != null and tbc.is_open, "the 'to be continued' card comes")
-	await _shot(tree, "5_tbc")
-	print("%s   input %s, modal %s, paused %s" % [TAG, (p.input as PlayerInput).enabled, so.any_modal_open(), tree.paused])
-	await _wait(tree, 1.6)
-	await _tap(tree, "interact")
-	await _frames(tree, 4)
-	_check(tbc != null and not tbc.is_open and not tree.paused, "E closes the card, the game runs on")
-	_check(not os_.picker.is_open, "the key that closed the card did not also open the rocket's list")
+	_check(hd == null or hd.tbc == null or not hd.tbc.is_open, "no 'to be continued' card: the next planet is open")
+	_check(SystemMap.launch_blocker(w, 1) == "" or SystemMap.launch_blocker(w, 1) == TranslationServer.translate("Rocket not ready"), "Ochre can be flown to ('%s')" % SystemMap.launch_blocker(w, 1))
+	await _shot(tree, "5_ochre_open")
 	print("%s   input %s, modal %s, paused %s" % [TAG, (p.input as PlayerInput).enabled, so.any_modal_open(), tree.paused])
 	await _wait(tree, 5.0)
 	var nxt: String = ob.texts(ob.current())[0] if not ob.current().is_empty() else ""

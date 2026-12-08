@@ -452,7 +452,7 @@ func _build_planet(k: int) -> void:
 	g.radius = _globe_r(k)
 	g.max_lod = 2 if Settings.quality >= 1 else 1
 	p.add_child(g)
-	g.setup(str(d.get("id", "")), Homeward.planet_clean(k), _planet_color(k))  # [away] the HUD's planet %, with the crews' away work
+	g.setup(str(d.get("id", "")), Homeward.clean_share(k), _planet_color(k))  # [away] the HUD's planet %, with the crews' away work
 	g.track_suns(_sun_a, _sun_b)
 	_globes.append(g)
 	if k == Homeward.current_planet():  # [orbE] the walked globe shows its real cells and Lumi's spot
@@ -708,7 +708,7 @@ func _info_panel() -> PanelContainer:
 	else:
 		status = why
 	b.add_child(_wrap(status, 13, status_col))
-	var p: float = Homeward.planet_clean(k)  # [away] the HUD's planet %, with the crews' away work
+	var p: float = Homeward.clean_share(k)  # [away] the HUD's planet %, with the crews' away work
 	if here or p > 0.0 or Homeward.world_of(k) >= 0:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 8)
@@ -929,7 +929,7 @@ func _process(delta: float) -> void:
 		_resto_t = 1.0
 		for k: int in _globes.size():
 			var g: PlanetGlobe = _globes[k]
-			var pc: float = Homeward.planet_clean(k) if g else 0.0  # [away]
+			var pc: float = Homeward.clean_share(k) if g else 0.0  # [away]
 			if g and absf(pc - g.restoration) > 0.001:
 				g.set_restoration(pc)
 	if _ship and not (_fly_t >= 0.0 and _fly_from >= 0 and _fly_to >= 0):  # [ship] parked by the current planet

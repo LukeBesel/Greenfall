@@ -67,11 +67,13 @@ func test_campaign_planets_need_a_block_dev_planets_do_not() -> void:
 			assert_false(pr.contains("story"), pr)
 
 
-func test_mk7_needs_fuel_and_power_only() -> void:
+## [planets] The owner (8 Dec 2026): the ending waits until every planet is fully clean, so the
+## Homeward rocket takes the home meters AND the whole system restored; relics stay optional.
+func test_mk7_needs_fuel_power_and_every_planet_clean() -> void:
 	var d7: Dictionary = Homeward.drive_def(7)
 	assert_true(bool(d7.get("requires_home", false)), "Mk VII takes the home meters")
 	assert_false(d7.has("requires_relics"), "relics are the optional extra")
-	assert_false(d7.has("requires_system"), "100% everywhere is the optional extra")
+	assert_almost_eq(float(d7.get("requires_system", 0.0)), 1.0, 0.0001, "every planet fully clean")
 	# An older save with every planet fully restored (no exit beats yet) is full.
 	for k: int in Homeward.planets().size():
 		(Homeward.state()["pct"] as Dictionary)[str(Homeward.planet_def(k)["id"])] = 1.0
