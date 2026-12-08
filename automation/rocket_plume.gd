@@ -1,15 +1,8 @@
 class_name RocketPlume
 extends Node3D
-## Exhaust hanging below a nozzle (this node's origin, pointing down -Y): a thin, mostly clear
-## outer mantle and a white-hot core with shock diamonds (art/shaders/rocket_plume.gdshader), a
-## small nozzle flare and a light that washes the ground. `power` 0..1 (set by the launch sequence).
-## [art-bases] A burning engine, not a cyan energy cone: white-hot at the bell, a pale blue mantle
-## for the first third, then a warm, nearly clear tail (the colours are the consts below).
-
-const CORE := Color(1.0, 0.98, 0.94)
-const MANTLE := Color(0.78, 0.86, 1.0)
-const TAIL := Color(1.0, 0.66, 0.38)
-const LIGHT := Color(1.0, 0.86, 0.7)
+## Energy exhaust hanging below a nozzle (this node's origin, pointing down -Y): an outer turbulent
+## shell and a hot core with shock diamonds (art/shaders/rocket_plume.gdshader), a bright nozzle
+## flare sprite and a light that washes the ground. `power` 0..1 (set by the launch sequence).
 
 const PLUME_SHADER := preload("res://art/shaders/rocket_plume.gdshader")
 
@@ -32,14 +25,13 @@ func _ready() -> void:
 	var len_o: float = 7.5 * scale_len
 	var len_c: float = 3.6 * scale_len
 	_outer_mat = _mat(0.0, 2.5, randf() * 10.0)
-	_outer_mat.set_shader_parameter("opacity", 0.42)
+	_outer_mat.set_shader_parameter("opacity", 1.0)
 	_core_mat = _mat(1.0, 7.0, randf() * 10.0)
 	_core_mat.set_shader_parameter("opacity", 2.0)
-	_core_mat.set_shader_parameter("core_color", CORE)
-	_core_mat.set_shader_parameter("mid_color", CORE.lerp(MANTLE, 0.5))
-	_core_mat.set_shader_parameter("edge_color", MANTLE)
-	_outer = _cone(radius * 0.95, radius * 1.7, len_o, _outer_mat)
-	_core = _cone(radius * 0.62, radius * 0.22, len_c, _core_mat)
+	_core_mat.set_shader_parameter("mid_color", Color(0.75, 0.97, 1.0))
+	_core_mat.set_shader_parameter("edge_color", Color(0.3, 0.85, 1.0))
+	_outer = _cone(radius * 1.05, radius * 2.9, len_o, _outer_mat)
+	_core = _cone(radius * 0.7, radius * 0.35, len_c, _core_mat)
 	_flare_mat = StandardMaterial3D.new()
 	_flare_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_flare_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -47,17 +39,17 @@ func _ready() -> void:
 	_flare_mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 	_flare_mat.no_depth_test = false
 	_flare_mat.albedo_texture = _radial()
-	_flare_mat.albedo_color = Color(LIGHT.r, LIGHT.g, LIGHT.b, 1.0)
+	_flare_mat.albedo_color = Color(0.6, 0.95, 1.0, 1.0)
 	_flare = MeshInstance3D.new()
 	var q := QuadMesh.new()
-	q.size = Vector2(radius * 3.4, radius * 3.4)
+	q.size = Vector2(radius * 6.0, radius * 6.0)
 	_flare.mesh = q
 	_flare.material_override = _flare_mat
 	_flare.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_flare.position = Vector3(0, -0.4 * scale_len, 0)
 	add_child(_flare)
 	light = OmniLight3D.new()
-	light.light_color = LIGHT
+	light.light_color = Color(0.55, 0.9, 1.0)
 	light.omni_range = 16.0 * maxf(scale_len, 0.6)
 	light.omni_attenuation = 1.2
 	light.position = Vector3(0, -1.2, 0)
@@ -122,9 +114,9 @@ func _apply() -> void:
 		return
 	var flick: float = 1.0 + 0.08 * sin(_t * 53.0) + 0.06 * sin(_t * 31.0 + 1.3)
 	_outer_mat.set_shader_parameter("power", power * flick)
-	_outer_mat.set_shader_parameter("mid_color", MANTLE)
-	_outer_mat.set_shader_parameter("edge_color", TAIL)
+	_outer_mat.set_shader_parameter("mid_color", Color(0.25, 0.75, 1.0))
+	_outer_mat.set_shader_parameter("edge_color", Color(0.3, 0.4, 1.0))
 	_core_mat.set_shader_parameter("power", minf(1.0, power * 1.1) * flick)
 	_flare.scale = Vector3.ONE * (0.6 + 0.6 * power) * flick
-	_flare_mat.albedo_color = Color(LIGHT.r, LIGHT.g, LIGHT.b, clampf(power, 0.0, 1.0) * 0.7)
+	_flare_mat.albedo_color = Color(0.6, 0.95, 1.0, clampf(power, 0.0, 1.0))
 	light.light_energy = 9.0 * power * flick
