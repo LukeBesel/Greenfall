@@ -132,14 +132,16 @@ void fragment() {
 	sea_clean = mix(sea_clean, vec3(0.16, 0.6, 0.56), smoothstep(0.7, 1.0, shallow));     // light turquoise rim
 	vec3 sea_dirty = mix(vec3(0.12, 0.13, 0.09), vec3(0.17, 0.16, 0.1), smoothstep(0.3, 0.7, n));
 	sea_dirty = mix(sea_dirty, vec3(0.30, 0.28, 0.18), smoothstep(0.3, 1.0, shallow));  // murky silt
-	// Oily slicks: winding ribbons (noise contours) and a few blots, darker, drifting with the swell.
+	// Oily slicks: broken winding ribbons (one noise contour, patchy) and a few blots, darker,
+	// drifting with the swell.
 	float sl = vnoise(wpos * 0.011 + vec3(sw * 1.6) + drift * 0.004);
-	float slick = max(1.0 - smoothstep(0.0, 0.035, abs(sl - 0.55)), smoothstep(0.66, 0.74, sl) * 0.8);
+	float patchy = smoothstep(0.4, 0.65, vnoise(wpos * 0.017 - drift * 0.006));
+	float slick = max((1.0 - smoothstep(0.0, 0.045, abs(sl - 0.55))) * patchy, smoothstep(0.68, 0.78, sl) * 0.7);
 	slick *= (1.0 - shallow * 0.6);
 	sea_dirty = mix(sea_dirty, vec3(0.05, 0.055, 0.05), slick * 0.75);
 	vec3 sea = mix(sea_clean, sea_dirty, pol);
 	sea *= 0.9 + 0.2 * sw;
-	float sea_r = mix(0.3, 0.42, pol) + (sw - 0.5) * 0.16 - slick * pol * 0.12;  // soft broad sheen (was 0.15: a hard dot)
+	float sea_r = mix(0.38, 0.48, pol) + (sw - 0.5) * 0.14 - slick * pol * 0.08;  // soft broad sheen (was 0.15: a hard dot)
 	if (frozen) {
 		sea = mix(sea, vec3(0.80, 0.88, 0.95), 0.6);
 		sea_r = 0.55;
