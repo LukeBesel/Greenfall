@@ -10,7 +10,7 @@ extends Control
 signal closed
 
 const TABS: Array[String] = ["Basics", "Audio", "Graphics", "Controls", "Gameplay", "Accessibility"]  # l10n
-const ROW_W: float = 300.0
+const ROW_W: float = 320.0  # [menus] the control column
 const BIND_W: float = 190.0
 ## Seconds a rebind capture waits before giving up (pad-only players have no Esc).
 const CAPTURE_TIMEOUT: float = 8.0
@@ -36,6 +36,28 @@ var _capture_t: float = 0.0
 var _more: bool = false
 var _tabs_hint: Control
 var _back_hint: Control
+## [menus] The focus moved by code (the panel opening, a tab switch, a rebuild): no focus sound.
+var _quiet_focus: bool = false
+
+
+## [menus] Layout: a graphite panel with the title and the back hint on top, the tab strip (the
+## open tab underlined in amber, the bumper / Q E glyphs at its ends), the rows (labels in one
+## column, controls in a ROW_W column) and a fixed footer: the focused row's one-line description
+## and Back. Rows carry no hint text of their own any more.
+const PANEL_W: float = 900.0
+const PAD_X: int = 36
+## A row's own inner padding: its label lines up with the title.
+const ROW_PAD: int = 14
+const ROW_H: float = 44.0
+const FADE_S: float = 0.17
+var _title: Label
+var _desc: Label
+var _dim: ColorRect
+var _strip: Control
+var _fade_tw: Tween
+var _head_mc: MarginContainer
+var _body_mc: MarginContainer
+var _foot_mc: MarginContainer
 
 
 func _ready() -> void:
@@ -43,94 +65,231 @@ func _ready() -> void:
 	theme = UITheme.get_theme()
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	if dim_background:
-		var dim := ColorRect.new()
-		dim.color = Color(0.03, 0.035, 0.04, 0.55)
-		dim.set_anchors_preset(Control.PRESET_FULL_RECT)
-		add_child(dim)
+		_dim = ColorRect.new()
+		_dim.color = Color(0.02, 0.022, 0.026, 0.6)
+		_dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+		add_child(_dim)
 	var center := CenterContainer.new()
 	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(center)
 	_panel = PanelContainer.new()
-	_panel.custom_minimum_size = Vector2(860, 0)
-	_panel.add_theme_stylebox_override("panel", BenchKit.holo(Color(BenchKit.HOLO, 0.5), Color(0.02, 0.035, 0.045, 0.9), 1.0, 12, 22))  # [ui2] holo
+	_panel.custom_minimum_size = Vector2(PANEL_W, 0)
+	_panel.add_theme_stylebox_override("panel", UITheme.box(Color(UITheme.PLUM, 0.92), UITheme.RUST, 1, 3, 0))
 	center.add_child(_panel)
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 12)
+	vb.add_theme_constant_override("separation", 0)
 	_panel.add_child(vb)
 
+	# Header: the title, and how to go back.
 	var head := HBoxContainer.new()
-	vb.add_child(head)
-	var title := UITheme.label(tr("SETTINGS"), 28, BenchKit.HOLO)  # [ui2]
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(title)
-	var hint := PromptLabel.new(tr("{ui_tab_prev}{ui_tab_next}  switch tabs     {ui_cancel}  back"), 13)  # [deck]
-	hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	head.add_child(hint)
-	_tabs_hint = hint
-	_back_hint = PromptLabel.new(tr("{ui_cancel}  back"), 13)  # [ui5] Basics has one tab: no "switch tabs"
+	head.add_theme_constant_override("separation", 16)
+	_head_mc = _pad(head, PAD_X, 22, PAD_X, 12)
+	vb.add_child(_head_mc)
+	_title = UITheme.label(tr("Settings"), 28)
+	_title.add_theme_font_override("font", UITheme.face("semibold"))
+	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(_title)
+	_back_hint = PromptLabel.new(tr("{ui_cancel}  back"), 13)  # [ui5]
 	_back_hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(_back_hint)
 
+	# The tab strip (hidden while only Basics shows): LB / Q, the tabs, RB / E.
 	var tabs := HBoxContainer.new()
-	tabs.add_theme_constant_override("separation", 8)
-	vb.add_child(tabs)
+	tabs.add_theme_constant_override("separation", 0)
 	_tabs_row = tabs  # [v1menu]
+	_strip = _pad(tabs, PAD_X, 0, PAD_X, 0)
+	vb.add_child(_strip)
+	var prev := PromptGlyph.new("ui_tab_prev", 13)  # [deck] the glyphs follow the device in use
+	prev.tint = UITheme.MUTED
+	tabs.add_child(prev)
+	_tabs_hint = prev
+	var lead := Control.new()
+	lead.custom_minimum_size = Vector2(4, 0)
+	tabs.add_child(lead)
 	var group := ButtonGroup.new()
 	for i: int in TABS.size():
 		var b := Button.new()
-		b.text = tr(TABS[i]).to_upper()
+		b.text = tr(TABS[i])
 		b.toggle_mode = true
 		b.button_group = group
-		b.custom_minimum_size = Vector2(0, 40)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.add_theme_stylebox_override("pressed", UITheme.box(Color(0.2, 0.14, 0.05, 0.9), UITheme.GOLD, 1, 2, 8))
-		b.add_theme_color_override("font_pressed_color", UITheme.GOLD)
-		b.add_theme_font_size_override("font_size", 15)
+		_tab_look(b)
 		b.toggled.connect(func(on: bool) -> void:
 			if on:
 				_show_tab(i))
-		UITheme.juice(b, 1.02)
+		b.focus_entered.connect(func() -> void:  # [menus] left / right along the strip opens the tab
+			if _more and not b.button_pressed:
+				b.button_pressed = true
+				if not _quiet_focus:
+					UISfx.play(&"tab")  # the tab changed: its sound, not the focus one
+			else:
+				_nav_sfx()
+			_set_desc(""))
 		tabs.add_child(b)
 		_tab_buttons.append(b)
-	var rule := ColorRect.new()
-	rule.color = UITheme.RUST
-	rule.custom_minimum_size = Vector2(0, 1)
-	vb.add_child(rule)
+	var trail := Control.new()
+	trail.custom_minimum_size = Vector2(4, 0)
+	tabs.add_child(trail)
+	var next := PromptGlyph.new("ui_tab_next", 13)
+	next.tint = UITheme.MUTED
+	tabs.add_child(next)
+	vb.add_child(_hair(PAD_X))
 
 	_scroll = ScrollContainer.new()
 	_scroll.custom_minimum_size = Vector2(0, 400)
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_scroll.follow_focus = true
-	vb.add_child(_scroll)
+	# [menus] follow_focus scrolls inside the range the list had last layout; right after a window
+	# or interface-scale change that range lags the rows by a few px, so the bottom row stopped
+	# short of the edge (tools/walk_menus.gd). Scroll to the focused row once more a frame later.
+	get_viewport().gui_focus_changed.connect(_follow_focus_late)
+	_scroll.resized.connect(func() -> void: _follow_focus_late(get_viewport().gui_get_focus_owner()))
+	_scroll.add_theme_constant_override("scrollbar_v_separation", 6)
+	_thin_scrollbar(_scroll.get_v_scroll_bar())
+	_body_mc = _pad(_scroll, PAD_X - ROW_PAD, 10, PAD_X - ROW_PAD, 10)
+	vb.add_child(_body_mc)
 	var stack := VBoxContainer.new()
 	stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_scroll.add_child(stack)
 	for i: int in TABS.size():
 		var page := VBoxContainer.new()
-		page.add_theme_constant_override("separation", 4)
+		page.add_theme_constant_override("separation", 2)
 		page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		stack.add_child(page)
 		_pages.append(page)
 	_build_all()
 
+	# Footer: what the focused row does, and Back.
+	vb.add_child(_hair(PAD_X))
 	var foot := HBoxContainer.new()
-	vb.add_child(foot)
-	var saved := UITheme.label(tr("Changes are saved automatically."), 13, UITheme.MUTED)
-	saved.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	saved.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	foot.add_child(saved)
+	foot.add_theme_constant_override("separation", 24)
+	_foot_mc = _pad(foot, PAD_X, 12, PAD_X, 16)
+	vb.add_child(_foot_mc)
+	_desc = UITheme.label("", 14, UITheme.MUTED)
+	_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_desc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_desc.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_desc.custom_minimum_size = Vector2(0, 40)
+	foot.add_child(_desc)
 	_back = Button.new()
 	_back.text = tr("Back")
-	_back.custom_minimum_size = Vector2(150, 44)
-	_back.pressed.connect(close_panel)
-	UITheme.juice(_back)
+	_back.custom_minimum_size = Vector2(140, 40)
+	_back.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_ghost(_back, true)
+	_back.pressed.connect(func() -> void:
+		UISfx.play(&"back")  # [menus]
+		close_panel())
+	_back.focus_entered.connect(func() -> void:
+		_nav_sfx()
+		_set_desc(""))
 	foot.add_child(_back)
+	_set_desc("")
 	_tab_buttons[0].button_pressed = true
 	_show_tab(0)
 	_set_more(false)
 	visible = false
 	_fit()
 	get_viewport().size_changed.connect(_fit)
+
+
+func _pad(c: Control, l: int, t: int, r: int, b: int) -> MarginContainer:
+	var mc := MarginContainer.new()
+	mc.add_theme_constant_override("margin_left", l)
+	mc.add_theme_constant_override("margin_top", t)
+	mc.add_theme_constant_override("margin_right", r)
+	mc.add_theme_constant_override("margin_bottom", b)
+	mc.add_child(c)
+	return mc
+
+
+## A 1 px hairline, inset from both sides.
+func _hair(inset: int) -> Control:
+	var r := ColorRect.new()
+	r.color = UITheme.RUST
+	r.custom_minimum_size = Vector2(0, 1)
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var mc: MarginContainer = _pad(r, inset, 0, inset, 0)
+	mc.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return mc
+
+
+## [menus] A tab: muted words; the open one in cream with a 2 px amber underline on the strip's
+## hairline. The focused tab (always the open one) adds a faint plate.
+static func _tab_look(b: Button) -> void:
+	var rest: StyleBoxFlat = UITheme.box(Color(0, 0, 0, 0), UITheme.GOLD, 0, 0, 0)
+	rest.content_margin_left = 12
+	rest.content_margin_right = 12
+	rest.content_margin_top = 8
+	rest.content_margin_bottom = 10
+	var on: StyleBoxFlat = rest.duplicate() as StyleBoxFlat
+	on.border_width_bottom = 2
+	var focus: StyleBoxFlat = on.duplicate() as StyleBoxFlat
+	focus.bg_color = Color(1, 1, 1, 0.05)
+	focus.corner_radius_top_left = 2
+	focus.corner_radius_top_right = 2
+	b.add_theme_stylebox_override("normal", rest)
+	b.add_theme_stylebox_override("hover", rest)
+	b.add_theme_stylebox_override("pressed", on)
+	b.add_theme_stylebox_override("hover_pressed", on)
+	b.add_theme_stylebox_override("focus", focus)
+	b.add_theme_font_override("font", UITheme.face("medium"))
+	b.add_theme_font_size_override("font_size", 17)
+	b.add_theme_color_override("font_color", UITheme.MUTED)
+	b.add_theme_color_override("font_hover_color", UITheme.CREAM)
+	b.add_theme_color_override("font_focus_color", UITheme.CREAM)
+	for k: String in ["font_pressed_color", "font_hover_pressed_color"]:
+		b.add_theme_color_override(k, Color(1.0, 0.98, 0.94))
+
+
+## [menus] A 4 px scroll bar: a faint track, a light grabber.
+static func _thin_scrollbar(sb: ScrollBar) -> void:
+	var track := StyleBoxFlat.new()
+	track.bg_color = Color(1, 1, 1, 0.04)
+	track.set_corner_radius_all(2)
+	track.content_margin_left = 2
+	track.content_margin_right = 2
+	var grab := StyleBoxFlat.new()
+	grab.bg_color = Color(1, 1, 1, 0.2)
+	grab.set_corner_radius_all(2)
+	grab.content_margin_left = 2
+	grab.content_margin_right = 2
+	var grab_hi: StyleBoxFlat = grab.duplicate() as StyleBoxFlat
+	grab_hi.bg_color = Color(1, 1, 1, 0.34)
+	sb.add_theme_stylebox_override("scroll", track)
+	sb.add_theme_stylebox_override("scroll_focus", track)
+	sb.add_theme_stylebox_override("grabber", grab)
+	sb.add_theme_stylebox_override("grabber_highlight", grab_hi)
+	sb.add_theme_stylebox_override("grabber_pressed", grab_hi)
+
+
+## [menus] The footer line: the hint of the focused (or hovered) row, else that changes save.
+func _set_desc(hint: String) -> void:
+	if _desc == null:
+		return
+	_desc.text = hint if hint != "" else tr("Changes are saved automatically.")
+	_desc.add_theme_color_override("font_color", Color(UITheme.CREAM, 0.8) if hint != "" else UITheme.MUTED)
+
+
+func _focused_hint() -> String:
+	var f: Control = get_viewport().gui_get_focus_owner() if get_viewport() else null
+	return str(f.get_meta("row_hint", "")) if f != null and is_ancestor_of(f) else ""
+
+
+## [menus] Moves the focus with no focus sound (the panel opening, a tab switch, a rebuild).
+func _focus_quiet(c: Control) -> void:
+	if c == null or not is_instance_valid(c) or not c.is_inside_tree():
+		return
+	_quiet_focus = true
+	c.grab_focus()
+	_quiet_focus = false
+
+
+## [menus] The focus sound, for a move made with the arrows, the d-pad or the stick only (as the
+## title's list): not when code moved it, and not for a click (the mouse button is down while a
+## click takes the focus; the click's own sound follows).
+func _nav_sfx() -> void:
+	if is_open and not _quiet_focus and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		UISfx.play(&"focus")
 
 
 ## [l10n] Rebuilds the pages after a language change so every row shows the new language, and
@@ -144,36 +303,61 @@ func _relocalize() -> void:
 			c.queue_free()
 	_build_all()
 	for i: int in TABS.size():
-		_tab_buttons[i].text = tr(TABS[i]).to_upper()
+		_tab_buttons[i].text = tr(TABS[i])
 	_back.text = tr("Back")
+	_title.text = tr("Settings")
+	(_back_hint as PromptLabel).set_template(tr("{ui_cancel}  back"))
+	_set_desc("")
 	_show_tab(_tab)
 	for c: Node in _pages[_tab].find_children("*", "Button", true, false):
 		if (c as Control).has_meta("row_ctl"):
-			(c as Control).grab_focus()
+			_focus_quiet(c as Control)
 			break
 
 
-## Keeps the panel inside the visible area at large UI scales.
+## Keeps the panel inside the visible area at large UI scales. [menus] The panel keeps one
+## height for every tab (the list scrolls), so switching tabs never moves the frame. On a short
+## view (interface scale 1.5) the header and footer close up so more rows show.
 func _fit() -> void:
 	var vs: Vector2 = get_viewport_rect().size
-	_panel.custom_minimum_size.x = minf(860.0, vs.x - 24.0)
-	_scroll.custom_minimum_size.y = clampf(vs.y - 240.0, 220.0, 470.0)  # [ui5] tall enough for every Basics row at 720 p
+	var short: bool = vs.y < 600.0
+	_panel.custom_minimum_size.x = minf(PANEL_W, vs.x - 24.0)
+	if _head_mc:
+		_head_mc.add_theme_constant_override("margin_top", 12 if short else 22)
+		_head_mc.add_theme_constant_override("margin_bottom", 6 if short else 12)
+		_title.add_theme_font_size_override("font_size", 24 if short else 28)
+		_body_mc.add_theme_constant_override("margin_top", 6 if short else 10)
+		_body_mc.add_theme_constant_override("margin_bottom", 6 if short else 10)
+		_foot_mc.add_theme_constant_override("margin_top", 8 if short else 12)
+		_foot_mc.add_theme_constant_override("margin_bottom", 10 if short else 16)
+	var chrome: float = (130.0 if short else 166.0) + (42.0 if _more else 0.0)  # header, strip, rules, footer
+	_scroll.custom_minimum_size.y = clampf(vs.y - chrome - (36.0 if short else 64.0), 180.0, 440.0)  # [ui5] every Basics row at 720 p
 
 
 # --- Open / close -------------------------------------------------------------------
 
 func open_panel() -> void:
 	is_open = true
-	visible = true
+	_fade(true)
 	if _tab == 0:
 		_set_more(false)  # [ui2] start simple; the full tabs stay open if you were in one
-	modulate.a = 0.0
-	_panel.scale = Vector2(0.97, 0.97)
-	_panel.pivot_offset = _panel.size * 0.5
-	var tw: Tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	tw.tween_property(self, "modulate:a", 1.0, 0.18)
-	tw.tween_property(_panel, "scale", Vector2.ONE, 0.22)
-	_first_focus().call_deferred("grab_focus")  # [v6screens] Basics alone hides the tab row: focus its first row
+	_fit()
+	_set_desc("")
+	UISfx.play(&"open")  # [menus] (one sound with the button that opened it: audio/ui_sfx.gd YIELD_TO)
+	_focus_quiet.call_deferred(_first_focus())  # [v6screens] Basics alone hides the tab row: focus its first row
+	if DevHooks.has("settings-row"):  # [menus] dev stills: focus the Nth row of the open tab
+		_dev_focus_row.call_deferred(int(DevHooks.get_f("settings-row", 0.0)))
+
+
+func _dev_focus_row(n: int) -> void:
+	await get_tree().process_frame
+	var k: int = 0
+	for c: Node in _pages[_tab].find_children("*", "Control", true, false):
+		if (c as Control).has_meta("row_ctl"):
+			if k == n:
+				(c as Control).grab_focus()
+				return
+			k += 1
 
 
 ## [v6screens] Where the focus starts: the tab, or on Basics alone (no tab row) its first row.
@@ -192,23 +376,54 @@ func close_panel() -> void:
 		return
 	_end_capture()
 	is_open = false
+	UISfx.play(&"close")  # [menus]
 	_apply_quality_now()  # [v1menu]
 	Settings.save_settings()
-	visible = false
+	var f: Control = get_viewport().gui_get_focus_owner()
+	if f != null and is_ancestor_of(f):
+		f.release_focus()
+	_fade(false)
 	closed.emit()
+
+
+## [menus] A short fade in or out (FADE_S; at once with reduced motion). `is_open` changes at
+## once; the panel hides at the end of a fade out and lets the mouse through meanwhile.
+func _fade(show: bool) -> void:
+	if _fade_tw and _fade_tw.is_valid():
+		_fade_tw.kill()
+	var mf: Control.MouseFilter = Control.MOUSE_FILTER_STOP if show else Control.MOUSE_FILTER_IGNORE
+	mouse_filter = mf
+	if _dim:
+		_dim.mouse_filter = mf
+	if Settings.reduced_motion or not is_inside_tree():
+		modulate.a = 1.0
+		visible = show
+		return
+	if show and not visible:
+		modulate.a = 0.0
+	visible = true
+	_fade_tw = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_fade_tw.tween_property(self, "modulate:a", 1.0 if show else 0.0, FADE_S if show else FADE_S * 0.8)
+	if not show:
+		_fade_tw.tween_callback(func() -> void:
+			if not is_open:
+				visible = false
+				modulate.a = 1.0)
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_open:
 		return
 	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause"):
+		UISfx.play(&"back")  # [menus]
 		close_panel()
 		get_viewport().set_input_as_handled()
 	elif _more and (event.is_action_pressed("ui_tab_next") or event.is_action_pressed("ui_tab_prev")):  # [v6screens] Basics alone has no tab row to switch
 		var step: int = 1 if event.is_action_pressed("ui_tab_next") else -1
 		var i: int = wrapi(_tab + step, 0, TABS.size())
+		UISfx.play(&"tab")  # [menus]
 		_tab_buttons[i].button_pressed = true
-		_tab_buttons[i].grab_focus()
+		_focus_quiet(_tab_buttons[i])
 		get_viewport().set_input_as_handled()
 
 
@@ -233,12 +448,10 @@ func _set_more(on: bool) -> void:
 	for i: int in range(1, _tab_buttons.size()):
 		_tab_buttons[i].visible = on
 	_tab_buttons[0].visible = true
-	if _tabs_row:  # [v1menu] only Basics: no lone "BASICS" tab header
-		_tabs_row.visible = on
+	if _strip:  # [v1menu] only Basics: no lone "Basics" tab header
+		_strip.visible = on
 		_link_focus()
-	if _tabs_hint:
-		_tabs_hint.visible = on
-		_back_hint.visible = not on
+		_fit()
 
 
 ## [v6screens] The languages a player can pick: Settings.LANGUAGES without the translators' test
@@ -259,9 +472,7 @@ func _build_basics(p: VBoxContainer) -> void:
 		Audio.apply_volumes())
 	_mix_sliders(p, false)  # [v10snd] owner: reward sounds too loud, too much wind and birds: "add setting"
 	_cycler(p, tr("Quality preset"), [tr("Low"), tr("Medium"), tr("High"), tr("Ultra")], Settings.quality, _queue_quality)
-	_toggle(p, tr("Fullscreen"), Settings.fullscreen, func(v: bool) -> void:
-		Settings.fullscreen = v
-		Settings.apply_display())
+	_window_mode_row(p, "")  # [menus] was a Fullscreen toggle: same one row
 	_slider(p, tr("Mouse sensitivity"), Settings.mouse_sensitivity, 0.001, 0.008, 0.00025,
 		func(v: float) -> String: return "x%.1f" % (v / 0.0035),
 		func(v: float) -> void: Settings.mouse_sensitivity = v)
@@ -273,15 +484,17 @@ func _build_basics(p: VBoxContainer) -> void:
 		Settings.apply_language()
 		_relocalize.call_deferred())
 	var more := Button.new()
-	more.text = tr("More settings  (sound, graphics, controls, accessibility)")
+	# [menus] One line: what the tabs hold is the row's hint (the footer, on focus).
+	more.text = tr("More settings")
 	more.custom_minimum_size = Vector2(0, 44)
 	more.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # [v6screens] long in some languages
 	more.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	more.pressed.connect(func() -> void:
+		UISfx.play(&"confirm")  # [menus]
 		_set_more(true)
 		select_tab(1)
-		_tab_buttons[1].grab_focus.call_deferred())
-	_row(p, tr("Everything else"), more)
+		_focus_quiet.call_deferred(_tab_buttons[1]))
+	_row(p, tr("Everything else"), more, tr("Sound, graphics, controls, accessibility"))
 
 
 func _show_tab(i: int) -> void:
@@ -295,9 +508,11 @@ func _show_tab(i: int) -> void:
 		_pages[p].visible = p == i
 	_scroll.scroll_vertical = 0
 	_link_focus()
+	_set_desc(_focused_hint())
 
 
-## Vertical focus chain: tabs -> rows of the visible page -> Back.
+## Vertical focus chain: tabs -> rows of the visible page -> Back, wrapping. [menus] Left and
+## right along the tab strip wrap too; Back keeps the focus on left / right.
 func _link_focus() -> void:
 	var focusables: Array[Control] = []
 	for c: Node in _pages[_tab].find_children("*", "Control", true, false):
@@ -307,15 +522,23 @@ func _link_focus() -> void:
 	var tab_btn: Control = _tab_buttons[_tab] if _more else _back  # [v1menu] the tab row is hidden on Basics alone
 	var first: Control = focusables[0] if not focusables.is_empty() else _back
 	var last: Control = focusables[-1] if not focusables.is_empty() else tab_btn
+	var shown: Array[Button] = []
 	for b: Button in _tab_buttons:
 		b.focus_neighbor_bottom = b.get_path_to(first)
 		b.focus_neighbor_top = b.get_path_to(_back)
+		if b.visible:
+			shown.append(b)
+	for k: int in shown.size():
+		shown[k].focus_neighbor_left = shown[k].get_path_to(shown[wrapi(k - 1, 0, shown.size())])
+		shown[k].focus_neighbor_right = shown[k].get_path_to(shown[wrapi(k + 1, 0, shown.size())])
 	for k: int in focusables.size():
 		var c: Control = focusables[k]
 		c.focus_neighbor_top = c.get_path_to(tab_btn if k == 0 else focusables[k - 1])
 		c.focus_neighbor_bottom = c.get_path_to(_back if k == focusables.size() - 1 else focusables[k + 1])
 	_back.focus_neighbor_top = _back.get_path_to(last)
 	_back.focus_neighbor_bottom = _back.get_path_to(tab_btn if _more else first)
+	_back.focus_neighbor_left = _back.get_path_to(_back)
+	_back.focus_neighbor_right = _back.get_path_to(_back)
 
 
 # --- Pages ----------------------------------------------------------------------------
@@ -329,15 +552,15 @@ func _mix_sliders(p: VBoxContainer, with_sfx: bool) -> void:
 		_slider(p, tr("Sound effects"), Settings.sfx_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:
 			Settings.sfx_volume = v
 			Audio.apply_volumes()
-			Audio.play("pop", 1.0, -6.0))
+			Audio.play("pop", 1.0, -6.0), "", false)  # [menus] its own preview, no slider tick
 	_slider(p, tr("Reward sounds"), Settings.jingle_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:
 		Settings.jingle_volume = v
 		Audio.apply_volumes()
-		Audio.play("chime", 1.0, -6.0))
+		Audio.play("chime", 1.0, -6.0), "", false)
 	_slider(p, tr("Wind and animals"), Settings.ambience_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:
 		Settings.ambience_volume = v
 		Audio.apply_volumes()
-		Audio.play("bird", 1.0, -8.0))
+		Audio.play("bird", 1.0, -8.0), "", false)
 
 func _build_audio(p: VBoxContainer) -> void:
 	_section(p, tr("Volume"))
@@ -350,11 +573,25 @@ func _build_audio(p: VBoxContainer) -> void:
 	_mix_sliders(p, true)
 	_slider(p, tr("Interface"), Settings.ui_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:  # [v6sound]
 		Settings.ui_volume = v
-		Audio.apply_volumes()
-		Audio.play("click", 1.0, -6.0))
+		Audio.apply_volumes())  # [menus] the slider's own tick (UI bus) is its preview
+	_toggle(p, tr("Mute in the background"), Settings.mute_in_background, func(v: bool) -> void:  # [menus]
+		Settings.mute_in_background = v, tr("Silence the game while you are in another window."))
 
 
 func _build_graphics(p: VBoxContainer) -> void:
+	# [menus] Display first: what most players look for (window, tearing, frame cap, brightness).
+	_section(p, tr("Display"))
+	_window_mode_row(p, tr("Borderless fills the screen and switches to other apps quickly."))
+	_toggle(p, tr("V-Sync"), Settings.vsync, func(v: bool) -> void:
+		Settings.vsync = v
+		Settings.apply_display(), tr("Matches your screen's refresh rate to stop tearing."))
+	var caps: Array = Settings.FRAME_LIMITS.map(func(n: int) -> String: return tr("Unlimited") if n <= 0 else str(n))
+	_cycler(p, tr("Frame-rate limit"), caps, maxi(0, Settings.FRAME_LIMITS.find(Settings.max_fps)), func(i: int) -> void:
+		Settings.max_fps = Settings.FRAME_LIMITS[i]
+		Settings.apply_frame_limit(), tr("A lower limit saves power and keeps laptops cooler."))
+	_slider_hint(p, tr("Brightness"), Settings.brightness, Settings.BRIGHTNESS_MIN, Settings.BRIGHTNESS_MAX, 0.05, _pct, func(v: float) -> void:
+		Settings.brightness = v
+		Settings.apply_brightness_all(), tr("Raise it if nights look too dark on your screen."))
 	_section(p, tr("Rendering"))
 	var hint: String = tr("Low drops GI and fog; Ultra adds reflections.") if RenderingServer.get_current_rendering_method() == "forward_plus" \
 		else tr("This renderer always uses the Low preset.")
@@ -378,16 +615,42 @@ func _build_graphics(p: VBoxContainer) -> void:
 	_cycler(p, tr("Render scale"), ["50%", "67%", "75%", "85%", "100%"], idx, func(i: int) -> void:
 		Settings.render_scale = scales[i]
 		Settings.apply_display(), tr("Lower renders 3D at a smaller size; the interface stays sharp."))
-	_section(p, tr("Display"))
-	_toggle(p, tr("Fullscreen"), Settings.fullscreen, func(v: bool) -> void:
-		Settings.fullscreen = v
-		Settings.apply_display())
-	_toggle(p, tr("V-Sync"), Settings.vsync, func(v: bool) -> void:
-		Settings.vsync = v
-		Settings.apply_display())
 
 
 func _build_controls(p: VBoxContainer) -> void:
+	# [menus] The short settings first, then the long bindings list (with its reset at the end).
+	_section(p, tr("Camera"))
+	_slider(p, tr("Mouse sensitivity"), Settings.mouse_sensitivity, 0.001, 0.008, 0.00025,
+		func(v: float) -> String: return "x%.1f" % (v / 0.0035),
+		func(v: float) -> void: Settings.mouse_sensitivity = v)
+	_slider(p, tr("Stick look speed"), Settings.stick_sensitivity, 0.5, 2.0, 0.1,  # [deck]
+		func(v: float) -> String: return "x%.1f" % v,
+		func(v: float) -> void: Settings.stick_sensitivity = v)
+	_toggle(p, tr("Invert look X"), Settings.invert_x, func(v: bool) -> void: Settings.invert_x = v,  # [menus]
+		tr("Swap left and right when you turn the camera."))
+	_toggle(p, tr("Invert look Y"), Settings.invert_y, func(v: bool) -> void: Settings.invert_y = v)
+	_slider(p, tr("Field of view"), Settings.fov, 50.0, 90.0, 1.0,
+		func(v: float) -> String: return "%d°" % roundi(v),
+		func(v: float) -> void: Settings.fov = v)
+	_toggle(p, tr("Mouse smoothing"), Settings.mouse_smoothing, func(v: bool) -> void: Settings.mouse_smoothing = v,
+		tr("Eases mouse look over a few frames."))
+	_section(p, tr("Controller"))
+	_cycler(p, tr("Button prompts"), PadGlyphs.STYLE_NAMES, Settings.glyph_style, func(i: int) -> void:  # [deck]
+		Settings.glyph_style = i
+		_refresh_bindings(), tr("Controller art: Automatic follows the connected pad."))
+	_slider_hint(p, tr("Stick dead zone"), Settings.stick_deadzone, 0.05, 0.5, 0.05, _pct, func(v: float) -> void:  # [menus]
+		Settings.stick_deadzone = v
+		Settings.apply_stick_deadzone(), tr("Raise it if Lumi or the camera drifts with the stick let go."))
+	_toggle(p, tr("Vibration"), Settings.vibration, func(v: bool) -> void:  # [menus]
+		Settings.vibration = v
+		Settings.stop_rumble()
+		Settings.rumble(0.3, 0.5, 0.2), tr("Rumble for landings, heavy lifts and launches."))  # a short buzz when on
+	_slider_hint(p, tr("Vibration strength"), Settings.vibration_strength, 0.1, 1.0, 0.1, _pct, func(v: float) -> void:
+		Settings.vibration_strength = v
+		Settings.rumble(0.3, 0.5, 0.15), tr("How strong the rumble feels."))
+	_section(p, tr("Scooping"))
+	_cycler(p, tr("Scoop button"), [tr("Hold"), tr("Toggle")], 0 if Settings.hold_to_scoop else 1, func(i: int) -> void:
+		Settings.hold_to_scoop = i == 0)
 	_section(p, tr("Bindings"))
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 12)
@@ -416,57 +679,74 @@ func _build_controls(p: VBoxContainer) -> void:
 		Settings.reset_bindings()
 		Settings.save_settings()
 		_refresh_bindings()
-		Audio.play("click", 0.9, -8.0))
+		UISfx.play(&"confirm"))  # [menus]
 	_row(p, tr("Bindings"), reset, tr("Restore every key and controller binding."))
 	_refresh_bindings()
-	_cycler(p, tr("Button prompts"), PadGlyphs.STYLE_NAMES, Settings.glyph_style, func(i: int) -> void:  # [deck]
-		Settings.glyph_style = i
-		_refresh_bindings(), tr("Controller art: Automatic follows the connected pad."))
-	_section(p, tr("Camera"))
-	_slider(p, tr("Mouse sensitivity"), Settings.mouse_sensitivity, 0.001, 0.008, 0.00025,
-		func(v: float) -> String: return "x%.1f" % (v / 0.0035),
-		func(v: float) -> void: Settings.mouse_sensitivity = v)
-	_slider(p, tr("Stick look speed"), Settings.stick_sensitivity, 0.5, 2.0, 0.1,  # [deck]
-		func(v: float) -> String: return "x%.1f" % v,
-		func(v: float) -> void: Settings.stick_sensitivity = v)
-	_toggle(p, tr("Invert look Y"), Settings.invert_y, func(v: bool) -> void: Settings.invert_y = v)
-	_slider(p, tr("Field of view"), Settings.fov, 50.0, 90.0, 1.0,
-		func(v: float) -> String: return "%d°" % roundi(v),
-		func(v: float) -> void: Settings.fov = v)
-	_toggle(p, tr("Mouse smoothing"), Settings.mouse_smoothing, func(v: bool) -> void: Settings.mouse_smoothing = v,
-		tr("Eases mouse look over a few frames."))
-	_section(p, tr("Scooping"))
-	_cycler(p, tr("Scoop button"), [tr("Hold"), tr("Toggle")], 0 if Settings.hold_to_scoop else 1, func(i: int) -> void:
-		Settings.hold_to_scoop = i == 0)
 
 
 func _binding_row(p: VBoxContainer, action: String, title: String) -> void:
 	var row := PanelContainer.new()
-	var idle: StyleBoxFlat = UITheme.box(Color(1, 1, 1, 0.025), Color(0, 0, 0, 0), 0, 4, 6)
-	var lit: StyleBoxFlat = UITheme.box(Color(1, 0.7, 0.26, 0.08), Color(1, 0.7, 0.26, 0.35), 1, 4, 6)
-	row.add_theme_stylebox_override("panel", idle)
+	row.custom_minimum_size = Vector2(0, 40)
 	p.add_child(row)
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 12)
 	row.add_child(hb)
-	var l := UITheme.label(title, 16)
+	var l := UITheme.label(title, 17, LABEL_COL)
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	hb.add_child(l)
+	# [menus] The row lights while either of its key caps has the focus; the focused cap also
+	# gets an amber edge (two stops per row).
+	var lit: Array[int] = [0]
+	var paint: Callable = func() -> void:
+		row.add_theme_stylebox_override("panel", _row_style(2 if lit[0] > 0 else 0, 8))  # the columns line up with the table's head
+		l.add_theme_color_override("font_color", LABEL_LIT if lit[0] > 0 else LABEL_COL)
+	paint.call()
 	var btns: Array[Button] = []
 	for pad: bool in [false, true]:
 		var b := Button.new()
 		b.custom_minimum_size = Vector2(BIND_W, 32)
+		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		b.add_theme_font_size_override("font_size", 15)
+		_keycap(b)
 		b.pressed.connect(_begin_capture.bind(action, pad))
-		b.focus_entered.connect(func() -> void: row.add_theme_stylebox_override("panel", lit))
-		b.focus_exited.connect(func() -> void: row.add_theme_stylebox_override("panel", idle))
+		b.focus_entered.connect(func() -> void:
+			lit[0] += 1
+			paint.call()
+			_nav_sfx()
+			_set_desc(""))
+		b.focus_exited.connect(func() -> void:
+			lit[0] = maxi(lit[0] - 1, 0)
+			paint.call())
 		hb.add_child(b)
 		btns.append(b)
 	btns[0].set_meta("row_ctl", true)
 	btns[0].focus_neighbor_right = btns[0].get_path_to(btns[1])
+	btns[0].focus_neighbor_left = btns[0].get_path_to(btns[0])
 	btns[1].focus_neighbor_left = btns[1].get_path_to(btns[0])
+	btns[1].focus_neighbor_right = btns[1].get_path_to(btns[1])
 	_bind_buttons[action] = btns
+
+
+## [menus] A binding's key cap: a dark cap with a hairline edge; amber edge when focused.
+static func _keycap(b: Button) -> void:
+	var cap: StyleBoxFlat = UITheme.box(Color(1, 1, 1, 0.035), Color(1, 1, 1, 0.15), 1, 3, 0)
+	cap.content_margin_left = 10
+	cap.content_margin_right = 10
+	cap.content_margin_top = 3
+	cap.content_margin_bottom = 3
+	var hover: StyleBoxFlat = cap.duplicate() as StyleBoxFlat
+	hover.bg_color = Color(1, 1, 1, 0.07)
+	hover.border_color = Color(1, 1, 1, 0.3)
+	var down: StyleBoxFlat = cap.duplicate() as StyleBoxFlat
+	down.bg_color = Color(1, 1, 1, 0.1)
+	down.border_color = UITheme.GOLD
+	var ring: StyleBoxFlat = UITheme.box(Color(0, 0, 0, 0), UITheme.GOLD, 1, 3, 0)
+	b.add_theme_stylebox_override("normal", cap)
+	b.add_theme_stylebox_override("hover", hover)
+	b.add_theme_stylebox_override("pressed", down)
+	b.add_theme_stylebox_override("hover_pressed", down)
+	b.add_theme_stylebox_override("focus", ring)
 
 
 func _refresh_bindings() -> void:
@@ -478,7 +758,8 @@ func _refresh_bindings() -> void:
 			var pad: bool = k == 1
 			if action == _capture_action and pad == _capture_pad:
 				b.text = tr("press a button…") if pad else tr("press a key…")
-				b.add_theme_color_override("font_color", UITheme.GOLD)
+				for kc: String in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color", "font_hover_pressed_color"]:
+					b.add_theme_color_override(kc, UITheme.GOLD)
 				continue
 			var ev: InputEvent = Settings.binding(action, pad)
 			b.text = (PadGlyphs.event_name(ev) if pad else Settings.event_label(ev)) if ev else "—"  # [deck]
@@ -494,7 +775,8 @@ func _refresh_bindings() -> void:
 					if Settings.is_pad_event(o) == pad and Settings.find_conflict(action, o) == other:
 						clash = true
 			var col: Color = Color(1.0, 0.45, 0.35) if clash else (UITheme.GOLD if Settings.is_rebound(action) else UITheme.CREAM)
-			b.add_theme_color_override("font_color", col)
+			for kc: String in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color", "font_hover_pressed_color"]:  # [menus] the same when focused
+				b.add_theme_color_override(kc, col)
 	if _bind_warning:
 		var lines: Array[String] = []
 		var seen: Dictionary = {}
@@ -519,7 +801,7 @@ func _begin_capture(action: String, pad: bool) -> void:
 	_capture_pad = pad
 	_capture_t = 0.0
 	_refresh_bindings()
-	Audio.play("click", 1.1, -8.0)
+	UISfx.play(&"confirm")  # [menus]
 
 
 func _end_capture() -> void:
@@ -544,6 +826,7 @@ func _input(event: InputEvent) -> void:
 		return
 	if event is InputEventKey and (event as InputEventKey).physical_keycode == KEY_ESCAPE:
 		if event.is_pressed():
+			UISfx.play(&"back")  # [menus]
 			_end_capture()
 		get_viewport().set_input_as_handled()
 		return
@@ -561,6 +844,7 @@ func _input(event: InputEvent) -> void:
 			m.axis_value = signf((event as InputEventJoypadMotion).axis_value)
 			got = m
 		elif (event is InputEventKey or event is InputEventMouseButton) and event.is_pressed():
+			UISfx.play(&"back")  # [menus]
 			_end_capture()  # keyboard / mouse while waiting for a pad button: cancel
 			get_viewport().set_input_as_handled()
 			return
@@ -583,7 +867,7 @@ func _input(event: InputEvent) -> void:
 	var btn: Button = _bind_buttons[action][1 if _capture_pad else 0]
 	_capture_action = ""
 	apply_binding(action, got)
-	btn.grab_focus()
+	_focus_quiet(btn)
 
 
 ## Binds `ev` to `action` (primary binding of its kind), saves, and refreshes the rows; any
@@ -592,7 +876,8 @@ func apply_binding(action: String, ev: InputEvent) -> void:
 	Settings.set_binding(action, ev)
 	Settings.save_settings()
 	_refresh_bindings()
-	Audio.play("click", 1.2, -8.0)
+	# [menus] A key another action already uses: the conflict warning shows, with the soft thud.
+	UISfx.play(&"error" if Settings.find_conflict(action, ev) != "" else &"confirm")
 
 
 func _build_gameplay(p: VBoxContainer) -> void:
@@ -639,126 +924,342 @@ func _build_access(p: VBoxContainer) -> void:
 
 
 # --- Row widgets ----------------------------------------------------------------------
+# [menus] One column of labels, one of controls (ROW_W wide). Nothing at rest; the hovered row
+# gets a faint plate, the focused one the plate and a 2 px amber marker on its left edge. A row's
+# hint shows in the footer while the row is focused or hovered.
+
+const LABEL_COL := Color(0.83, 0.83, 0.8)
+const LABEL_LIT := Color(0.98, 0.97, 0.94)
+## The switch: track and knob sizes.
+const SW_W: float = 36.0
+const SW_H: float = 18.0
+const SW_KNOB: float = 12.0
+static var _row_st: Array[StyleBoxFlat] = []
+static var _slider_st: Dictionary = {}
+static var _num: FontVariation
+
 
 func _pct(v: float) -> String:
 	return "%d%%" % roundi(v * 100.0)
 
 
+## A small caps heading, tracked, in the label column.
 func _section(p: VBoxContainer, text: String) -> void:
-	var l := UITheme.label(text.to_upper(), 12, UITheme.GOLD.darkened(0.1))
-	if p.get_child_count() > 0:
-		var gap := Control.new()
-		gap.custom_minimum_size = Vector2(0, 8)
-		p.add_child(gap)
-	p.add_child(l)
+	var l := UITheme.label(text.to_upper(), 12, UITheme.MUTED)
+	l.add_theme_font_override("font", UITheme.face("semibold", 2))
+	p.add_child(_pad(l, ROW_PAD, 18 if p.get_child_count() > 0 else 4, ROW_PAD, 4))
 
 
-## A row: label (and optional hint) on the left, the control on the right. The row lights up
-## while its control has focus.
+## Row plates: 0 at rest, 1 hovered, 2 focused (amber marker); `pad` the inner side padding
+## (ROW_PAD, or 8 for the bindings table).
+static func _row_style(level: int, pad: int = ROW_PAD) -> StyleBoxFlat:
+	if _row_st.is_empty():
+		for p: int in [ROW_PAD, 8]:
+			for k: int in 3:
+				var s: StyleBoxFlat = UITheme.box(Color(1, 1, 1, [0.0, 0.03, 0.05][k]), UITheme.GOLD, 0, 2, 0)
+				if k == 2:
+					s.border_width_left = 2
+				s.content_margin_left = p
+				s.content_margin_right = p
+				s.content_margin_top = 3
+				s.content_margin_bottom = 3
+				_row_st.append(s)
+	return _row_st[level + (3 if pad != ROW_PAD else 0)]
+
+
+## A row: the label on the left, the control in the control column on the right. The row lights
+## up while its control has focus, and its hint shows in the footer.
 func _row(p: VBoxContainer, text: String, ctl: Control, hint: String = "", focus_ctl: Control = null) -> void:
 	var row := PanelContainer.new()
-	var idle: StyleBoxFlat = UITheme.box(Color(1, 1, 1, 0.025), Color(0, 0, 0, 0), 0, 4, 8)
-	var lit: StyleBoxFlat = UITheme.box(Color(1, 0.7, 0.26, 0.08), Color(1, 0.7, 0.26, 0.35), 1, 4, 8)
-	row.add_theme_stylebox_override("panel", idle)
+	row.custom_minimum_size = Vector2(0, ROW_H)
+	row.add_theme_stylebox_override("panel", _row_style(0))
 	p.add_child(row)
 	var hb := HBoxContainer.new()
-	hb.add_theme_constant_override("separation", 16)
+	hb.add_theme_constant_override("separation", 24)
 	row.add_child(hb)
-	var lv := VBoxContainer.new()
-	lv.add_theme_constant_override("separation", 0)
-	lv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	lv.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	hb.add_child(lv)
-	var tl: Label = UITheme.label(text, 17)
+	var tl: Label = UITheme.label(text, 17, LABEL_COL)
 	tl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # [v6screens] long names wrap instead of pushing the panel off a small screen
-	lv.add_child(tl)
-	if hint != "":
-		var h := UITheme.label(hint, 12, UITheme.MUTED)
-		h.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		lv.add_child(h)
+	tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	hb.add_child(tl)
 	ctl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	ctl.size_flags_horizontal = Control.SIZE_FILL  # one control column, whatever the caller asked
+	ctl.custom_minimum_size.x = maxf(ctl.custom_minimum_size.x, ROW_W)
 	hb.add_child(ctl)
+	if ctl is Button and not ctl.has_meta("styled"):
+		_ghost(ctl as Button)  # a plain action in a row ("More settings", "Reset to defaults")
 	var f: Control = focus_ctl if focus_ctl else ctl
 	f.set_meta("row_ctl", true)
 	f.set_meta("own_focus_ring", true)  # [v6screens] the whole row lights up (tools/ui_audit.gd)
-	f.focus_entered.connect(func() -> void: row.add_theme_stylebox_override("panel", lit))
-	f.focus_exited.connect(func() -> void: row.add_theme_stylebox_override("panel", idle))
+	f.set_meta("row_hint", hint)
+	if f is Button:  # left / right change values (cyclers, switches) or stay put
+		f.focus_neighbor_left = NodePath(".")
+		f.focus_neighbor_right = NodePath(".")
+	var st: Array[bool] = [false, false]  # focused, hovered
+	var paint: Callable = func() -> void:
+		row.add_theme_stylebox_override("panel", _row_style(2 if st[0] else (1 if st[1] else 0)))
+		tl.add_theme_color_override("font_color", LABEL_LIT if st[0] else LABEL_COL)
+	f.focus_entered.connect(func() -> void:
+		st[0] = true
+		paint.call()
+		_nav_sfx()
+		_set_desc(hint))
+	f.focus_exited.connect(func() -> void:
+		st[0] = false
+		paint.call())
+	row.mouse_entered.connect(func() -> void:
+		st[1] = true
+		paint.call()
+		_set_desc(hint))
+	row.mouse_exited.connect(func() -> void:
+		st[1] = false
+		paint.call()
+		_set_desc(_focused_hint()))
+
+
+## [menus] A plain button: a faint plate with a hairline edge. `ring`: an amber edge when focused
+## (Back); a row's button leaves the focus to the row's marker.
+static func _ghost(b: Button, ring: bool = false) -> void:
+	b.set_meta("styled", true)
+	var rest: StyleBoxFlat = UITheme.box(Color(1, 1, 1, 0.035), Color(1, 1, 1, 0.16), 1, 2, 0)
+	rest.content_margin_left = 14
+	rest.content_margin_right = 14
+	rest.content_margin_top = 6
+	rest.content_margin_bottom = 6
+	var hover: StyleBoxFlat = rest.duplicate() as StyleBoxFlat
+	hover.bg_color = Color(1, 1, 1, 0.065)
+	hover.border_color = Color(1, 1, 1, 0.3)
+	var down: StyleBoxFlat = rest.duplicate() as StyleBoxFlat
+	down.bg_color = Color(1, 1, 1, 0.09)
+	down.border_color = UITheme.GOLD
+	b.add_theme_stylebox_override("normal", rest)
+	b.add_theme_stylebox_override("hover", hover)
+	b.add_theme_stylebox_override("pressed", down)
+	b.add_theme_stylebox_override("hover_pressed", down)
+	b.add_theme_stylebox_override("focus", UITheme.box(Color(0, 0, 0, 0), UITheme.GOLD, 1, 2, 0) if ring else StyleBoxEmpty.new())
+	b.add_theme_font_override("font", UITheme.face("medium"))
+	for k: String in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color", "font_hover_pressed_color"]:
+		b.add_theme_color_override(k, UITheme.CREAM)
+
+
+## [menus] No plate at all (cyclers, switches): the row shows hover and focus.
+static func _flat(b: Button, left: float, right: float) -> void:
+	b.set_meta("styled", true)
+	var s := StyleBoxEmpty.new()
+	s.content_margin_left = left
+	s.content_margin_right = right
+	s.content_margin_top = 4
+	s.content_margin_bottom = 4
+	for k: String in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
+		b.add_theme_stylebox_override(k, s)
+	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	b.add_theme_font_override("font", UITheme.face("medium"))
 
 
 func _value_button() -> Button:
 	var b := Button.new()
-	b.custom_minimum_size = Vector2(ROW_W, 38)
-	b.add_theme_font_size_override("font_size", 15)
+	b.custom_minimum_size = Vector2(ROW_W, 36)
+	b.add_theme_font_size_override("font_size", 16)
+	_ghost(b)
 	return b
 
 
+## Numbers with tabular figures, so a value that changes does not jiggle.
+static func _num_font() -> Font:
+	if _num == null:
+		_num = FontVariation.new()
+		_num.base_font = (UITheme.face("medium") as FontVariation).base_font
+		_num.opentype_features = {TextServerManager.get_primary_interface().name_to_tag("tnum"): 1}
+	return _num
+
+
 ## A value picker: press (or right) for next, left for previous. One focus stop per row.
+## [menus] The value sits between two arrows; the arrow of the way it moved flashes amber, and a
+## click on the left third goes back.
 func _cycler(p: VBoxContainer, text: String, options: Array, index: int, cb: Callable, hint: String = "") -> void:
 	var b: Button = _value_button()
+	_flat(b, 30, 30)
+	for k: String in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color", "font_hover_pressed_color"]:
+		b.add_theme_color_override(k, UITheme.CREAM)
+	var arrows: Array[Label] = [_arrow(b, "‹", false), _arrow(b, "›", true)]
 	var state: Array[int] = [clampi(index, 0, options.size() - 1)]
-	var show_: Callable = func() -> void: b.text = "‹   %s   ›" % options[state[0]]
+	var rest_col: Callable = func() -> Color: return UITheme.CREAM if b.has_focus() else Color(UITheme.MUTED, 0.75)
+	var tint: Callable = func() -> void:
+		for a: Label in arrows:
+			if a.has_meta("tw") and (a.get_meta("tw") as Tween).is_valid():
+				(a.get_meta("tw") as Tween).kill()
+			a.modulate = rest_col.call()
+	var show_: Callable = func() -> void: b.text = str(options[state[0]])
 	var step: Callable = func(d: int) -> void:
 		state[0] = wrapi(state[0] + d, 0, options.size())
 		show_.call()
 		cb.call(state[0])
 		Settings.save_settings()
-		Audio.play("click", 1.0 + 0.05 * d, -8.0)
+		UISfx.play(&"tick")  # [menus]
+		var a: Label = arrows[1 if d > 0 else 0]
+		tint.call()
+		a.modulate = UITheme.GOLD
+		var tw: Tween = a.create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		tw.tween_property(a, "modulate", rest_col.call(), 0.3)
+		a.set_meta("tw", tw)
 	show_.call()
-	b.pressed.connect(func() -> void: step.call(1))
+	tint.call()
+	var down_x: Array[float] = [-1.0]
+	b.pressed.connect(func() -> void:
+		var d: int = -1 if down_x[0] >= 0.0 and down_x[0] < b.size.x * 0.3 else 1
+		down_x[0] = -1.0
+		step.call(d))
 	b.gui_input.connect(func(e: InputEvent) -> void:
-		if e.is_action_pressed("ui_left"):
+		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+			down_x[0] = (e as InputEventMouseButton).position.x
+		elif e.is_action_pressed("ui_left"):
 			step.call(-1)
 			b.accept_event()
 		elif e.is_action_pressed("ui_right"):
 			step.call(1)
 			b.accept_event())
+	b.focus_entered.connect(tint)
+	b.focus_exited.connect(tint)
 	_row(p, text, b, hint)
 
 
+## One of a cycler's arrows, pinned to its left or right end.
+static func _arrow(b: Button, glyph: String, right: bool) -> Label:
+	var a := UITheme.label(glyph, 22, Color.WHITE)
+	a.add_theme_font_override("font", UITheme.face("medium"))
+	a.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	a.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	a.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	a.anchor_left = 1.0 if right else 0.0
+	a.anchor_right = a.anchor_left
+	a.anchor_bottom = 1.0
+	a.offset_left = -26.0 if right else 2.0
+	a.offset_right = -2.0 if right else 26.0
+	a.offset_bottom = -3.0
+	b.add_child(a)
+	return a
+
+
+## [menus] An On / Off switch: a square-cornered track with a knob, the state in words beside it.
+## Press, or left (off) / right (on).
 func _toggle(p: VBoxContainer, text: String, value: bool, cb: Callable, hint: String = "") -> void:
 	var b: Button = _value_button()
 	b.toggle_mode = true
 	b.button_pressed = value
-	var on_box: StyleBoxFlat = UITheme.box(Color(0.22, 0.15, 0.05, 0.92), UITheme.GOLD, 1, 2, 8)
-	b.add_theme_stylebox_override("pressed", on_box)
-	b.add_theme_color_override("font_pressed_color", UITheme.GOLD)
-	var show_: Callable = func(v: bool) -> void: b.text = tr("On") if v else tr("Off")
-	show_.call(value)
+	_flat(b, 12, SW_W + 14.0)
+	b.alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	var track := Panel.new()
+	track.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	track.anchor_left = 1.0
+	track.anchor_right = 1.0
+	track.anchor_top = 0.5
+	track.anchor_bottom = 0.5
+	track.offset_left = -SW_W - 2.0
+	track.offset_right = -2.0
+	track.offset_top = -SW_H * 0.5
+	track.offset_bottom = SW_H * 0.5
+	b.add_child(track)
+	var knob := Panel.new()
+	knob.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	knob.size = Vector2(SW_KNOB, SW_KNOB)
+	track.add_child(knob)
+	var paint: Callable = func(slide: bool) -> void:
+		var on: bool = b.button_pressed
+		var lit: bool = b.has_focus()
+		b.text = tr("On") if on else tr("Off")
+		var ink: Color = UITheme.CREAM if on else UITheme.MUTED
+		for k: String in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color", "font_hover_pressed_color"]:
+			b.add_theme_color_override(k, ink)
+		var fill: Color = (UITheme.GOLD if lit else Color(0.8, 0.8, 0.77)) if on else Color(1, 1, 1, 0.05 if lit else 0.025)
+		var edge: Color = fill if on else Color(1, 1, 1, 0.5 if lit else 0.26)
+		track.add_theme_stylebox_override("panel", UITheme.box(fill, edge, 1, 2, 0))
+		var kc: Color = Color(0.07, 0.075, 0.08) if on else (UITheme.CREAM if lit else Color(0.5, 0.52, 0.52))
+		knob.add_theme_stylebox_override("panel", UITheme.box(kc, Color(0, 0, 0, 0), 0, 1, 0))
+		var to := Vector2(SW_W - SW_KNOB - 3.0 if on else 3.0, (SW_H - SW_KNOB) * 0.5)
+		if knob.has_meta("tw") and (knob.get_meta("tw") as Tween).is_valid():
+			(knob.get_meta("tw") as Tween).kill()
+		if slide and not Settings.reduced_motion and knob.is_inside_tree():
+			var tw: Tween = knob.create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+			tw.tween_property(knob, "position", to, 0.12)
+			knob.set_meta("tw", tw)
+		else:
+			knob.position = to
+	paint.call(false)
 	b.toggled.connect(func(v: bool) -> void:
-		show_.call(v)
+		paint.call(true)
 		cb.call(v)
 		Settings.save_settings()
-		Audio.play("click", 1.1 if v else 0.9, -8.0))
+		UISfx.play(&"on" if v else &"off"))  # [menus]
 	b.gui_input.connect(func(e: InputEvent) -> void:
 		if e.is_action_pressed("ui_left") or e.is_action_pressed("ui_right"):
 			b.button_pressed = e.is_action_pressed("ui_right")
 			b.accept_event())
+	b.focus_entered.connect(paint.bind(false))
+	b.focus_exited.connect(paint.bind(false))
 	_row(p, text, b, hint)
 
 
-func _slider(p: VBoxContainer, text: String, value: float, lo: float, hi: float, step: float, fmt: Callable, cb: Callable) -> void:
+## [menus] A slider: a thin track, a small square-ish grabber, the value right-aligned in
+## tabular figures. Cream at rest, amber while focused. The mouse wheel scrolls the list.
+## [menus] Each step ticks, a little higher up the range (`tick` false: the slider plays its own preview).
+func _slider(p: VBoxContainer, text: String, value: float, lo: float, hi: float, step: float, fmt: Callable, cb: Callable, hint: String = "", tick: bool = true) -> void:
 	var hb := HBoxContainer.new()
-	hb.custom_minimum_size = Vector2(ROW_W, 38)
-	hb.add_theme_constant_override("separation", 10)
+	hb.custom_minimum_size = Vector2(ROW_W, 30)
+	hb.add_theme_constant_override("separation", 14)
 	var s := HSlider.new()
 	s.min_value = lo
 	s.max_value = hi
 	s.step = step
 	s.value = value
+	s.scrollable = false
 	s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	s.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	s.custom_minimum_size = Vector2(0, 30)
+	s.custom_minimum_size = Vector2(0, 24)
 	s.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	_slider_look(s, false)
 	hb.add_child(s)
-	var val := UITheme.label(fmt.call(value), 15, UITheme.GOLD)
-	val.custom_minimum_size = Vector2(52, 0)
+	var val := UITheme.label(fmt.call(value), 16, UITheme.CREAM)
+	val.add_theme_font_override("font", _num_font())
+	val.custom_minimum_size = Vector2(54, 0)
 	val.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	hb.add_child(val)
 	s.value_changed.connect(func(v: float) -> void:
 		val.text = fmt.call(v)
 		cb.call(v)
-		Settings.save_settings())
-	_row(p, text, hb, "", s)
+		Settings.save_settings()
+		if tick:
+			UISfx.play(&"tick", lerpf(0.95, 1.05, clampf(inverse_lerp(lo, hi, v), 0.0, 1.0))))
+	s.focus_entered.connect(_slider_look.bind(s, true))
+	s.focus_exited.connect(_slider_look.bind(s, false))
+	_row(p, text, hb, hint, s)
+
+
+static func _slider_look(s: HSlider, lit: bool) -> void:
+	if _slider_st.is_empty():
+		var track := StyleBoxFlat.new()
+		track.bg_color = Color(1, 1, 1, 0.13)
+		track.set_corner_radius_all(1)
+		track.content_margin_top = 1.5
+		track.content_margin_bottom = 1.5
+		var rest: StyleBoxFlat = track.duplicate() as StyleBoxFlat
+		rest.bg_color = Color(0.8, 0.8, 0.77, 0.75)
+		var hot: StyleBoxFlat = track.duplicate() as StyleBoxFlat
+		hot.bg_color = UITheme.GOLD
+		_slider_st = {"track": track, "fill": [rest, hot], "grab": [_grabber(Color(0.86, 0.86, 0.83)), _grabber(UITheme.GOLD)]}
+	var k: int = 1 if lit else 0
+	s.add_theme_stylebox_override("slider", _slider_st["track"])
+	s.add_theme_stylebox_override("grabber_area", _slider_st["fill"][k])
+	s.add_theme_stylebox_override("grabber_area_highlight", _slider_st["fill"][k])
+	s.add_theme_icon_override("grabber", _slider_st["grab"][k])
+	s.add_theme_icon_override("grabber_highlight", _slider_st["grab"][k])
+
+
+## A 12 x 14 grabber with a 1 px dark rim (reads on the fill and on the bare track).
+static func _grabber(col: Color) -> Texture2D:
+	var img := Image.create(12, 14, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0.03, 0.035, 0.04, 0.85))
+	img.fill_rect(Rect2i(1, 1, 10, 12), col)
+	return ImageTexture.create_from_image(img)
 
 
 # --- [v1menu] Quality preset changes, applied once the player stops cycling ----------------
@@ -793,3 +1294,37 @@ func _apply_quality_now() -> void:
 		return
 	_quality_applied = -1
 	Settings.apply_quality_to_tree(get_tree().current_scene)
+
+
+# --- [menus] Helpers for the settings content ----------------------------------------------
+
+## The window mode picker (Basics and Graphics): Windowed, Borderless (the old Fullscreen toggle's
+## mode) or Fullscreen (exclusive).
+func _window_mode_row(p: VBoxContainer, hint: String) -> void:
+	_cycler(p, tr("Display mode"), [tr("Windowed"), tr("Borderless"), tr("Fullscreen")], Settings.window_mode, func(i: int) -> void:
+		Settings.window_mode = i
+		Settings.apply_display(), hint)
+
+
+## A slider row with a description line under its name. _slider takes no hint, so the line is
+## added to the row it just made, under the row's name label, in the hint style _row uses.
+func _slider_hint(p: VBoxContainer, text: String, value: float, lo: float, hi: float, step: float, fmt: Callable, cb: Callable, hint: String) -> void:
+	_slider(p, text, value, lo, hi, step, fmt, cb)
+	var row: Node = p.get_child(p.get_child_count() - 1)
+	var h := UITheme.label(hint, 12, UITheme.MUTED)
+	h.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	for n: Node in row.find_children("*", "Label", true, false):
+		if (n as Label).text == text and n.get_parent() is VBoxContainer:
+			n.get_parent().add_child(h)
+			n.get_parent().move_child(h, n.get_index() + 1)
+			return
+	p.add_child(h)  # a row of another shape: the line still shows, under it
+
+
+## [menus] See _scroll.follow_focus in _ready: the focused row, fully in view, after layout settles.
+func _follow_focus_late(c: Control) -> void:
+	if c == null or not is_open or _scroll == null or not _scroll.is_ancestor_of(c):
+		return
+	await get_tree().process_frame
+	if is_instance_valid(c) and c.has_focus() and is_instance_valid(_scroll):
+		_scroll.ensure_control_visible(c)

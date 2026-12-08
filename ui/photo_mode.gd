@@ -622,15 +622,16 @@ func _poll_input(delta: float) -> void:
 	var panel_off: bool = _panel == null or _panel.collapsed or _ui_hidden
 	var fast: float = 2.5 if Input.is_physical_key_pressed(KEY_SHIFT) else 1.0
 	var inv: float = -1.0 if Settings.invert_y else 1.0
+	var invx: float = -1.0 if Settings.invert_x else 1.0  # [menus] Invert look X (the sticks, as invert_y)
 	# Look / orbit: right stick always; left stick too when the panel isn't using it.
-	var look := Vector2(_axis(pad, JOY_AXIS_RIGHT_X), _axis(pad, JOY_AXIS_RIGHT_Y) * inv)
+	var look := Vector2(_axis(pad, JOY_AXIS_RIGHT_X) * invx, _axis(pad, JOY_AXIS_RIGHT_Y) * inv)
 	var move := Vector2.ZERO
 	if panel_off:
 		var ls := Vector2(_axis(pad, JOY_AXIS_LEFT_X), _axis(pad, JOY_AXIS_LEFT_Y))
 		if free:
 			move += ls
 		else:
-			look += ls * Vector2(1.0, inv)
+			look += ls * Vector2(invx, inv)  # [menus]
 	var kx: float = _key(KEY_D) - _key(KEY_A)
 	var ky: float = _key(KEY_S) - _key(KEY_W)
 	if free:
@@ -827,7 +828,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event is InputEventMouseMotion and _dragging:
 		var mm: InputEventMouseMotion = event
 		var s: float = Settings.mouse_sensitivity * 1.2
-		_t_yaw -= mm.relative.x * s
+		_t_yaw -= mm.relative.x * s * (-1.0 if Settings.invert_x else 1.0)  # [menus] Invert look X
 		_t_pitch -= mm.relative.y * s * (-1.0 if Settings.invert_y else 1.0)
 		get_viewport().set_input_as_handled()
 

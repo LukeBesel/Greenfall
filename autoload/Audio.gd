@@ -957,6 +957,7 @@ func _generate_all() -> void:
 	_add("fanfare", fan)
 	_generate_rocket()
 	_generate_feel()  # [first]
+	UISfx.register(self)  # [menus] the menus' own quiet sounds (audio/ui_sfx.gd), listed as ui_<kind>
 
 
 ## [first] Core-loop feedback: a soft two-note upgrade confirm, a deep bale thunk, a tiny tick for

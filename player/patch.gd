@@ -1232,7 +1232,7 @@ func rumble(weak: float, strong: float, secs: float) -> void:
 	if not (input is PlayerInput) or not (input as PlayerInput).enabled or Settings.reduced_motion or Settings.shake_intensity <= 0.0:
 		return
 	var k: float = Settings.shake_intensity
-	Input.start_joy_vibration(Settings.last_pad_device, clampf(weak * k, 0.0, 1.0), clampf(strong * k, 0.0, 1.0), secs)
+	Settings.rumble(weak * k, strong * k, secs)  # [menus] the Vibration settings (on / off, strength) on top
 
 
 func focus_hex() -> int:

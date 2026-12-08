@@ -64,6 +64,8 @@ func _process(_delta: float) -> void:
 	var hz: float = DisplayServer.screen_get_refresh_rate()
 	if Settings.vsync and hz > 0.0 and hz < 50.0:
 		target = hz * 0.85  # 30/40 Hz screens (Deck's 40 Hz mode): judge against the refresh rate
+	if Settings.max_fps > 0:  # [menus] a frame cap of the player's own never steps the preset down
+		target = minf(target, Settings.max_fps * 0.85)
 	var q: int = next_quality(Settings.quality, fps, target)
 	print("[quality] probe: %.1f fps at %s (target %.0f)" % [fps, QualityDetect.preset_name(Settings.quality), target])
 	if q != Settings.quality:
