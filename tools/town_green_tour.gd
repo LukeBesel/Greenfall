@@ -23,6 +23,11 @@ static func run(w: Node, globe: OrbitPlanet, hub: int) -> void:
 	_running = true
 	var tree: SceneTree = w.get_tree()
 	var prefix: String = DevHooks.get_s("town-green-tour", "screenshots/town_green")
+	var pf1: SitePrefab = globe.site_manager.prefab(hub)
+	var vs1: Node = pf1.content.find_child("VerdanceSite*", false, false) if pf1 and pf1.content else null
+	var tg1: Node = vs1.get_node_or_null("TownGreen") if vs1 else null
+	if tg1:
+		tg1.set("rush_us", 40000)  # a frame a second here: plan the whole town before the stills
 	if DevHooks.has("town-green-clean"):
 		var so: SliceOrbit = w.get("orbit") as SliceOrbit  # the slice's (scenes/slice.gd)
 		var sites: OrbitSites = so.sites if so else null
@@ -53,13 +58,15 @@ static func run(w: Node, globe: OrbitPlanet, hub: int) -> void:
 		var d: Vector3 = (fr * Vector3(float(a[0]), 0.0, float(a[1]))).normalized()
 		var north: Vector3 = (fr.basis * Vector3(0, 0, -1)).normalized()
 		north = (north - d * north.dot(d)).normalized().rotated(d, deg_to_rad(-float(a[2])))
-		(patch as Patch).place_on_sphere(globe.terrain.ground(d), north)
-		if a.size() > 5:
-			cam.distance = float(a[5])
-		if a.size() > 6:
-			cam.pitch = float(a[6])
-		cam.reset_frame(north)
-		cam.snap()
+		var place := func() -> void:
+			(patch as Patch).place_on_sphere(globe.terrain.ground(d), north)
+			if a.size() > 5:
+				cam.distance = float(a[5])
+			if a.size() > 6:
+				cam.pitch = float(a[6])
+			cam.reset_frame(north)
+			cam.snap()
+		place.call()
 		var sky: Variant = w.get("sky_director")
 		if sky is SkyDirector:
 			(sky as SkyDirector).weather_frozen = true
@@ -71,6 +78,17 @@ static func run(w: Node, globe: OrbitPlanet, hub: int) -> void:
 			LightTour._skip_films(tree.root)
 			LightTour._hud(w, false)
 			await tree.process_frame
+		# The first stop can land while the arrival still moves Lumi or holds the camera: put him back.
+		var here: Vector3 = globe.terrain.ground(d)
+		var vc: Camera3D = w.get_viewport().get_camera_3d()
+		if (patch as Node3D).global_position.distance_to(here) > 1.5 or vc != cam.camera:
+			print("[town-green-tour] stop %d: Lumi %.1f m off, camera %s: placed again" % [k, (patch as Node3D).global_position.distance_to(here), vc.get_path() if vc else "none"])
+			place.call()
+			var again: int = Time.get_ticks_msec() + 4000
+			while Time.get_ticks_msec() < again:
+				LightTour._skip_films(tree.root)
+				LightTour._hud(w, false)
+				await tree.process_frame
 		for f: int in 3:
 			await tree.process_frame
 		DevHooks.save_viewport("%s_%d.png" % [prefix, k])

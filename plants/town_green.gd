@@ -73,6 +73,11 @@ var _kinds: Array[Dictionary] = []   # {name, mm, free: Array[int], top, cap}
 var _kind_of: Dictionary = {}
 var _todo: Dictionary = {}           # block index -> true: (re)write all its spots
 var _dirty_cells: Dictionary = {}    # cell -> true: its spots follow its green
+## Dev (tools/town_green_tour.gd): a bigger budget, so a software render at a frame a second shows
+## the whole town planned, as a game at speed has it after a few seconds.
+var rush_us: int = 0
+var _ref_q := PackedInt32Array()      # the spots of those cells still to write (block * 65536 + spot)
+var _ref_i: int = 0
 var _dirty_mean: Dictionary = {}     # block index -> true: its mean green changed
 var _plan_i: int = 0                 # blocks planned so far (in order, nearest Lumi first)
 var _plan_order: Array[int] = []
@@ -250,10 +255,11 @@ static func look(cls: int, k: float, st: float, rnd: float, v: int, zone: int, l
 		S_MOSS:  # first: a dark olive skin in the joint, a hand wide, longer along it
 			if zone > 2:
 				return []
-			var s: float = smoothstep(0.3 + 0.5 * th, 0.9 + 0.5 * th, k)
+			var s: float = smoothstep(0.3 + 0.25 * th, 0.9 + 0.25 * th, k)
 			if s < 0.04:
 				return []
-			return ["moss", Vector3((0.34 + 0.4 * r2) * (0.08 + 0.92 * s), 0.3 + 0.7 * s, (0.13 + 0.13 * rnd) * (0.2 + 0.8 * s)), Color.WHITE]
+			# a seam, not a leaf: long along the joint (the spot's yaw), a few centimetres across
+			return ["moss", Vector3((0.28 + 0.3 * r2) * (0.1 + 0.9 * s), 0.3 + 0.7 * s, (0.05 + 0.05 * rnd) * (0.3 + 0.7 * s)), Color.WHITE]
 		S_GRASS:  # young blades in the joints, longer as the block grows lush
 			if zone > 1:
 				return []
@@ -467,7 +473,7 @@ static func run_job(job: Array, layout: CityLayout, key: Vector2i, ctx: Dictiona
 				var q: Vector2 = c + n * o + t * u
 				var cl: int = joint_class(pl.rng.randf())
 				if free_at(layout, ctx, rects, keep, q, 0.35, false) and not is_wet.call(q):
-					pl.add(q.x, ROAD_Y, q.y, yaw + pl.rng.randf_range(-0.2, 0.2), cl)
+					pl.add(q.x, ROAD_Y, q.y, yaw + pl.rng.randf_range(-0.2, 0.2) * (0.3 if cl == S_MOSS else 1.0), cl)
 				u += pl.rng.randf_range(0.4, 0.75) * dens
 			pl.cont = u
 		"edge":  # the inner edge of the sidewalk: the foot of a wall, or the edge of a lot
@@ -483,7 +489,7 @@ static func run_job(job: Array, layout: CityLayout, key: Vector2i, ctx: Dictiona
 				var q: Vector2 = c + n * o + t * u
 				var cl: int = joint_class(pl.rng.randf(), 0.08 if walled else 0.0, 0.07)
 				if not hub and free_at(layout, ctx, rects, keep, q, 0.3, false) and not is_wet.call(q):
-					pl.add(q.x, WALK_Y, q.y, yaw + pl.rng.randf_range(-0.2, 0.2), cl, _flower_v(c, int(job[1]), pl.rng))
+					pl.add(q.x, WALK_Y, q.y, yaw + pl.rng.randf_range(-0.2, 0.2) * (0.3 if cl == S_MOSS else 1.0), cl, _flower_v(c, int(job[1]), pl.rng))
 				u += pl.rng.randf_range(0.42, 0.8) * dens
 			pl.cont = u
 			# A small bush against the wall (or the lot's edge) now and then, off the corners.
@@ -554,7 +560,8 @@ static func run_job(job: Array, layout: CityLayout, key: Vector2i, ctx: Dictiona
 					var q: Vector2 = c + n * o + t * u + d * a + d.orthogonal() * pl.rng.randf_range(-0.04, 0.04)
 					var lo: float = (q - c).abs().x if absf(n.x) > 0.5 else (q - c).abs().y
 					if not hub and lo > INNER + 0.05 and free_at(layout, ctx, rects, keep, q, 0.3, false) and not is_wet.call(q):
-						pl.add(q.x, ROAD_Y if lo > KERB else WALK_Y, q.y, yaw + pl.rng.randf_range(-0.25, 0.25), joint_class(pl.rng.randf()))
+						var ck: int = joint_class(pl.rng.randf())
+						pl.add(q.x, ROAD_Y if lo > KERB else WALK_Y, q.y, yaw + pl.rng.randf_range(-0.25, 0.25) * (0.3 if ck == S_MOSS else 1.0), ck)
 					a += pl.rng.randf_range(0.18, 0.28) * dens
 		"walls":  # the foot of walls that stand back from the sidewalk (front yards, forecourt rows)
 			var inner := Rect2(c - Vector2(INNER, INNER), Vector2(INNER, INNER) * 2.0).grow(-0.35)
@@ -577,7 +584,8 @@ static func run_job(job: Array, layout: CityLayout, key: Vector2i, ctx: Dictiona
 					while u < length:
 						var q: Vector2 = a + tt * u + nn * pl.rng.randf_range(0.05, 0.25)
 						if free_at(layout, ctx, rects, keep, q, 0.3, false) and not is_wet.call(q):
-							pl.add(q.x, 0.01, q.y, yaw + pl.rng.randf_range(-0.2, 0.2), joint_class(pl.rng.randf(), 0.1, 0.08), _flower_v(c, 4, pl.rng))
+							var cw: int = joint_class(pl.rng.randf(), 0.1, 0.08)
+							pl.add(q.x, 0.01, q.y, yaw + pl.rng.randf_range(-0.2, 0.2) * (0.3 if cw == S_MOSS else 1.0), cw, _flower_v(c, 4, pl.rng))
 						u += pl.rng.randf_range(0.45, 0.8) * dens
 		"lot":  # an open lot: a hedge line of bushes inside its edge, and a tree or two at its corners
 			for s: int in 4:
@@ -642,8 +650,26 @@ static func near_of(key: Vector2i, ctx: Dictionary, rects: Array[Rect2], keep: A
 
 # --- Meshes and slots ----------------------------------------------------------------------------
 
+static var _cover_mat: ShaderMaterial
+static var _crown_mat: ShaderMaterial
+
+
+## The kit's material, darker for the cover on pale paving (the kit is graded for a lawn: on a
+## sidewalk at noon its moss and blades read lime), and for crowns dissolving round the camera
+## (a street tree stands over the sidewalk Lumi walks, the camera behind him).
+static func materials() -> Array[ShaderMaterial]:
+	if _cover_mat == null:
+		_cover_mat = FloraKit.material().duplicate() as ShaderMaterial
+		_cover_mat.set_shader_parameter("gain", 0.58)
+		_cover_mat.set_shader_parameter("leaf_gain", 0.74)
+		_crown_mat = FloraKit.material().duplicate() as ShaderMaterial
+		_crown_mat.set_shader_parameter("near_fade", 3.4)
+	return [_cover_mat, _crown_mat]
+
+
 func _build_meshes() -> void:
-	var mat: ShaderMaterial = FloraKit.material()
+	var mats: Array[ShaderMaterial] = materials()
+	var mat: ShaderMaterial = mats[0]
 	var n: int = maxi(_blocks.size(), 1)
 	var near_blocks: int = mini(n, 12)
 	var far_blocks: int = mini(n, 30)
@@ -655,12 +681,12 @@ func _build_meshes() -> void:
 	for nm: String in STREET_FLOWERS:
 		_kind(nm, near_blocks * 24, mat, false)
 	for nm: String in FloraKit.BUSHES:
-		_kind(nm, n * 4, mat, true)
+		_kind(nm, n * 4, mats[1], true)
 	for sp: int in [0, 1, 3]:
 		for age: int in 3:
-			_kind(FloraKit.tree(sp, age, false), n * 6, mat, age > 0)
+			_kind(FloraKit.tree(sp, age, false), n * 6, mats[1], age > 0)
 			if age > 0:
-				_kind(FloraKit.tree(sp, age, true), n * 6, mat, true)
+				_kind(FloraKit.tree(sp, age, true), n * 6, mats[1], true)
 
 
 func _kind(nm: String, count: int, mat: Material, woody: bool) -> void:
@@ -734,12 +760,12 @@ func _process(delta: float) -> void:
 	var t0: int = Time.get_ticks_usec()
 	var loading: bool = BuildBudget.active() and BuildBudget.current.play_slice_us == 0
 	var filling: bool = not _filled
-	var budget: int = LOAD_BUDGET_US if loading else (FILL_BUDGET_US if filling else BUDGET_US)
+	var budget: int = maxi(LOAD_BUDGET_US if loading else (FILL_BUDGET_US if filling else BUDGET_US), rush_us)
 	_drain(t0 + budget)
 	var used: int = Time.get_ticks_usec() - t0
 	var stat: String = "load_us_max" if loading else ("fill_us_max" if filling else "build_us_max")
 	stats[stat] = maxi(int(stats.get(stat, 0)), used)
-	if filling and is_finite(_lumi.x) and _todo.is_empty() and _dirty_cells.is_empty() and _near_planned():
+	if filling and is_finite(_lumi.x) and _todo.is_empty() and _dirty_cells.is_empty() and _ref_i >= _ref_q.size() and _near_planned():
 		_filled = true
 		stats["filled_ms"] = Time.get_ticks_msec() - _born_ms
 	Hitch.mark("town green", ht)
@@ -906,14 +932,20 @@ func _block_stage(b: Block) -> float:
 
 func _drain(deadline: int) -> void:
 	# 1. Spots whose cell's green moved.
-	if not _dirty_cells.is_empty():
-		for ci: int in _dirty_cells.keys():
-			_dirty_cells.erase(ci)
-			for ref: int in _cell_refs.get(ci, PackedInt32Array()) as PackedInt32Array:
-				var bi: int = ref >> 16
-				_write_spot(bi, _blocks[bi], ref & 0xFFFF)
-			if Time.get_ticks_usec() > deadline:
-				return
+	if _ref_i >= _ref_q.size() and not _dirty_cells.is_empty():
+		_ref_q.clear()
+		_ref_i = 0
+		for ci: int in _dirty_cells:
+			_ref_q.append_array(_cell_refs.get(ci, PackedInt32Array()))
+		_dirty_cells.clear()
+	while _ref_i < _ref_q.size():
+		var ref: int = _ref_q[_ref_i]
+		_ref_i += 1
+		_write_spot(ref >> 16, _blocks[ref >> 16], ref & 0xFFFF)
+		if _ref_i % 16 == 0 and Time.get_ticks_usec() > deadline:
+			return
+	if Time.get_ticks_usec() > deadline:
+		return
 	# 2. Whole blocks (a new band, a fresh plan).
 	while not _todo.is_empty():
 		var bi: int = _todo.keys()[0]
@@ -923,7 +955,7 @@ func _drain(deadline: int) -> void:
 		while wcur < n:
 			_write_spot(bi, b, wcur)
 			wcur += 1
-			if wcur % 32 == 0 and Time.get_ticks_usec() > deadline:
+			if wcur % 16 == 0 and Time.get_ticks_usec() > deadline:
 				b.set_meta("wcur", wcur)
 				return
 		b.set_meta("wcur", 0)

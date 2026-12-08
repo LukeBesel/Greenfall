@@ -14,6 +14,9 @@ uniform float gain = 1.0;
 uniform float leaf_gain = 1.0;
 // 0 = this plant's own colours; towards 1 the far crowns sink into the ground's green.
 uniform float lush = 1.0;
+// [greening] Metres round the camera in which the plant dissolves (a street tree's crown over the
+// sidewalk, the camera behind Lumi); 0 = off (plants/town_green.gd sets it on its own copy).
+uniform float near_fade = 0.0;
 
 varying vec4 vc;
 varying vec3 tint;
@@ -59,6 +62,12 @@ void fragment() {
 		NORMAL = -NORMAL;
 	}
 	ALPHA = t.a;
+	if (near_fade > 0.0) {
+		float ign = fract(52.9829189 * fract(dot(FRAGCOORD.xy, vec2(0.06711056, 0.00583715))));
+		if (smoothstep(near_fade * 0.45, near_fade, length(VERTEX)) < ign) {
+			discard;
+		}
+	}
 	// far cards keep their cover as the mipmaps thin the blades out
 	ALPHA_SCISSOR_THRESHOLD = mix(cut, 0.16, smoothstep(8.0, 45.0, length(VERTEX)));
 	vec3 col = t.rgb;
