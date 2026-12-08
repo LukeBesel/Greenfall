@@ -113,7 +113,8 @@ func build(c: BaseCharacter) -> void:
 		_bullet_row(c, _rect(c, _bullets))
 		await BuildBudget.check("site:character")
 		_rack(c, pr, _rect(c, _bullets))
-	print("[base-look] stack_works process %s tanks %s bullets %s: %d meshes, %d solids" % [_proc, _tanks, _bullets, _meshes.size(), c.foot.size()])
+	if DevHooks.has("load-report") or DevHooks.has("base-tour"):
+		print("[base-look] stack_works process %s tanks %s bullets %s: %d meshes, %d solids" % [_proc, _tanks, _bullets, _meshes.size(), c.foot.size()])
 
 
 # --- Process block: cracking tower, furnace house, two stacks -----------------------------------
@@ -284,7 +285,7 @@ func _bullet_row(c: BaseCharacter, br: Rect2) -> void:
 	var L: float = 12.0
 	var R: float = 1.5
 	for i: int in 3:
-		var mid: Vector3 = across * ((float(i) - 1.0) * 6.0) + Vector3(0, 2.4, 0)
+		var mid: Vector3 = across * ((float(i) - 1.0) * 6.4) + Vector3(0, 2.4, 0)  # 3 m walks between
 		b.rod("paint:main", mid - axis * (L * 0.5), mid + axis * (L * 0.5), R, 20)
 		for e: float in [-1.0, 1.0]:
 			var dome := PackedVector3Array([Vector3(R, 0, 1), Vector3(R * 0.7, 0.55, 1), Vector3(0.0, 0.75, 1)])

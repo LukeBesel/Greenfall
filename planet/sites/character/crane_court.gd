@@ -126,7 +126,8 @@ func build(c: BaseCharacter) -> void:
 		await BuildBudget.check("site:character")
 		_yard_b(c, br, fb_z)
 		_hoarding(c, br, fb_z)
-	print("[base-look] crane_court sites %s %s: %d meshes, %d solids" % [_a, _b, _meshes.size(), c.foot.size()])
+	if DevHooks.has("load-report") or DevHooks.has("base-tour"):
+		print("[base-look] crane_court sites %s %s: %d meshes, %d solids" % [_a, _b, _meshes.size(), c.foot.size()])
 
 
 # --- A concrete frame: columns, slabs, a stair core; rebar and scaffolding while being built, glass

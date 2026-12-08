@@ -127,7 +127,8 @@ func build(c: BaseCharacter) -> void:
 		_fab_shed(c, _rect(c, _shed))
 	await BuildBudget.check("site:character")
 	_lamps(c, yr)
-	print("[base-look] gantry_works yard %s wagons %s shed %s: %d meshes, %d solids" % [_yard, _wagon, _shed, _meshes.size(), c.foot.size()])
+	if DevHooks.has("load-report") or DevHooks.has("base-tour"):
+		print("[base-look] gantry_works yard %s wagons %s shed %s: %d meshes, %d solids" % [_yard, _wagon, _shed, _meshes.size(), c.foot.size()])
 
 
 # --- The siding: one track along z through the yard and on to a buffer stop ----------------------
