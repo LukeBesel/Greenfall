@@ -411,11 +411,16 @@ static func is_pad_event(ev: InputEvent) -> bool:
 	return ev is InputEventJoypadButton or ev is InputEventJoypadMotion
 
 
+## [prompts] Player-facing name of an action. Never the raw id: actions outside REBINDABLE have
+## names in KeyNames.ACTION_NAMES, and anything else reads as words ("open_radio" -> "Open radio").
 func display_name(action: String) -> String:
 	for e: Array in REBINDABLE:
 		if e[0] == action:
 			return tr(e[1])
-	return action
+	if KeyNames.ACTION_NAMES.has(action):
+		return tr(str(KeyNames.ACTION_NAMES[action]))
+	var words: String = action.trim_prefix("ui_").replace("_", " ").strip_edges()
+	return words.capitalize() if words != "" else "—"
 
 
 ## Primary keyboard/mouse (pad = false) or controller (pad = true) binding, or null.
@@ -591,7 +596,7 @@ static func event_from_dict(d: Dictionary) -> InputEvent:
 ## Short human name for a binding ("E", "LMB", "A", "D-pad up", "RT").
 static func event_label(ev: InputEvent) -> String:
 	if ev is InputEventKey:
-		return OS.get_keycode_string(_key_code(ev as InputEventKey))
+		return KeyNames.label(ev as InputEventKey)  # [prompts] the layout's own key, short and Mac-aware
 	if ev is InputEventMouseButton:
 		match (ev as InputEventMouseButton).button_index:
 			MOUSE_BUTTON_LEFT: return TranslationServer.translate("LMB")
@@ -616,6 +621,8 @@ static func event_label(ev: InputEvent) -> String:
 
 
 ## Glyph text for an action on the device last used (e.g. "E" or "A"), for HUD prompts.
+## [prompts] An action with no binding at all reads "—" (never "?" or an id); one bound only on
+## the other device shows that binding. Drawn prompts use PromptGlyph (ui/prompt_glyph.gd).
 func glyph(action: String) -> String:
 	if action == PadHold.LONG_ACTION and last_input_pad:  # [orbD] on a pad the goals are "hold View"
 		var mb: InputEvent = binding(PadHold.SHORT_ACTION, true)
@@ -625,8 +632,9 @@ func glyph(action: String) -> String:
 	if ev == null:
 		ev = binding(action, not last_input_pad)
 	if ev and is_pad_event(ev):
-		return PadGlyphs.event_name(ev)  # [deck] Xbox / PlayStation / Deck names
-	return event_label(ev) if ev else "?"
+		return PadGlyphs.event_name(ev)  # [deck] Xbox / PlayStation / Deck / Switch names
+	var t: String = event_label(ev) if ev else ""
+	return t if t != "" else "—"
 
 
 ## [deck] Keeps a Label's or Button's text in step with the device in use: `make` returns the

@@ -12,6 +12,7 @@ static func add_buttons(menu: Node, vb: Control, make: Callable) -> Array[Button
 		if d:
 			d.open_garden())
 	garden.name = "LateGarden"
+	Settings.bind_text(garden, func() -> String: return PromptGlyph.shortcut(TranslationServer.translate("Garden Mode  [%s]"), "garden_mode"))  # [prompts]
 	var ark: Button = make.call(vb, TranslationServer.translate("Ark Bridge"), func() -> void:
 		menu.call("close_menu")
 		var d: LateDirector = LateDirector.of(menu.get_parent())

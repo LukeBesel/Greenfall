@@ -200,67 +200,67 @@ msgstr "Pavé tactile"
 msgid "Paddle 1"
 msgstr "Palette 1"
 
-#: autoload/Settings.gd:597
+#: autoload/Settings.gd:602
 msgid "LMB"
 msgstr "Clic G"
 
-#: autoload/Settings.gd:598
+#: autoload/Settings.gd:603
 msgid "RMB"
 msgstr "Clic D"
 
-#: autoload/Settings.gd:599
+#: autoload/Settings.gd:604
 msgid "MMB"
 msgstr "Clic M"
 
-#: autoload/Settings.gd:600
+#: autoload/Settings.gd:605
 msgid "Wheel up"
 msgstr "Molette haut"
 
-#: autoload/Settings.gd:601
+#: autoload/Settings.gd:606
 msgid "Wheel down"
 msgstr "Molette bas"
 
-#: autoload/Settings.gd:602
+#: autoload/Settings.gd:607
 msgid "Mouse %d"
 msgstr "Souris %d"
 
-#: autoload/Settings.gd:604
+#: autoload/Settings.gd:609 ui/pad_glyphs.gd:104
 msgid "Button %d"
 msgstr "Bouton %d"
 
-#: autoload/Settings.gd:609
+#: autoload/Settings.gd:614
 msgid "LS left"
 msgstr "JG gauche"
 
-#: autoload/Settings.gd:609
+#: autoload/Settings.gd:614
 msgid "LS right"
 msgstr "JG droite"
 
-#: autoload/Settings.gd:610
+#: autoload/Settings.gd:615
 msgid "LS up"
 msgstr "JG haut"
 
-#: autoload/Settings.gd:610
+#: autoload/Settings.gd:615
 msgid "LS down"
 msgstr "JG bas"
 
-#: autoload/Settings.gd:611
+#: autoload/Settings.gd:616
 msgid "RS left"
 msgstr "JD gauche"
 
-#: autoload/Settings.gd:611
+#: autoload/Settings.gd:616
 msgid "RS right"
 msgstr "JD droite"
 
-#: autoload/Settings.gd:612
+#: autoload/Settings.gd:617
 msgid "RS up"
 msgstr "JD haut"
 
-#: autoload/Settings.gd:612
+#: autoload/Settings.gd:617
 msgid "RS down"
 msgstr "JD bas"
 
-#: autoload/Settings.gd:623
+#: autoload/Settings.gd:630
 msgid "hold %s"
 msgstr "maintenir %s"
 
@@ -345,7 +345,7 @@ msgstr "AVANT-POSTE EN LIGNE"
 msgid "Outpost %d upgraded: %s. %s"
 msgstr "Avant-poste %d amélioré : %s. %s"
 
-#: automation/outposts.gd:465
+#: automation/outposts.gd:465 ui/world_prompt.gd:136
 msgid "E   Ruined outpost · clear its hex first (%d%% / %d%%)"
 msgstr "E   Avant-poste en ruine · nettoie d'abord son hexagone (%d%% / %d%%)"
 
@@ -353,7 +353,7 @@ msgstr "E   Avant-poste en ruine · nettoie d'abord son hexagone (%d%% / %d%%)"
 msgid "E   Repair outpost · %s%s"
 msgstr "E   Réparer l'avant-poste · %s%s"
 
-#: automation/outposts.gd:466 automation/outposts.gd:469
+#: automation/outposts.gd:466 automation/outposts.gd:469 ui/world_prompt.gd:104
 msgid "  (need more)"
 msgstr "  (il en faut plus)"
 
@@ -1128,15 +1128,15 @@ msgstr "Bien réveillé"
 msgid "Closed"
 msgstr "Fermés"
 
-#: player/photo_poser.gd:27
+#: player/photo_poser.gd:27 ui/key_names.gd:16
 msgid "Look left"
 msgstr "Regard à gauche"
 
-#: player/photo_poser.gd:27
+#: player/photo_poser.gd:27 ui/key_names.gd:16
 msgid "Look right"
 msgstr "Regard à droite"
 
-#: player/photo_poser.gd:27
+#: player/photo_poser.gd:27 ui/key_names.gd:16
 msgid "Look up"
 msgstr "Regard en haut"
 
@@ -2197,11 +2197,11 @@ msgstr "Pause"
 msgid "%s  resume   ·   %s  skip"
 msgstr "%s  reprendre   ·   %s  passer"
 
-#: story/story_pause.gd:36
+#: story/story_pause.gd:36 ui/key_names.gd:79
 msgid "Space"
 msgstr "Espace"
 
-#: story/story_pause.gd:36
+#: story/story_pause.gd:36 ui/key_names.gd:78
 msgid "Esc"
 msgstr "Échap"
 
@@ -3458,12 +3458,12 @@ msgid "Erase and start"
 msgstr "Effacer et commencer"
 
 #: tools/title_walk.gd:153 ui/main_menu.gd:411 ui/main_menu.gd:775
-#: ui/pause_menu.gd:87
+#: ui/pause_menu.gd:89
 msgid "Settings"
 msgstr "Paramètres"
 
 #: tools/title_walk.gd:153 tools/walk_opening.gd:866 ui/main_menu.gd:413
-#: ui/pause_menu.gd:91
+#: ui/pause_menu.gd:93
 msgid "Quit"
 msgstr "Quitter"
 
@@ -3487,7 +3487,7 @@ msgstr "Grand ménage"
 msgid "Balanced"
 msgstr "Équilibré"
 
-#: ui/allocation_board.gd:39
+#: ui/allocation_board.gd:39 ui/key_names.gd:15
 msgid "Garden Mode"
 msgstr "Mode jardin"
 
@@ -4661,7 +4661,7 @@ msgstr "Villes"
 msgid "Hubs"
 msgstr "Bases"
 
-#: ui/globe_view.gd:250 ui/late_menu.gd:21
+#: ui/globe_view.gd:250 ui/late_menu.gd:22
 msgid "Solar system"
 msgstr "Système solaire"
 
@@ -4910,59 +4910,203 @@ msgstr "%s   poser la balle"
 msgid "%s   workbench"
 msgstr "%s   établi"
 
-#: ui/key_hints.gd:22
+#: ui/key_hints.gd:25
 msgid "press bale"
 msgstr "presser un ballot"
 
-#: ui/key_hints.gd:32
+#: ui/key_hints.gd:35
 msgid "map"
 msgstr "carte"
 
-#: ui/key_hints.gd:32
+#: ui/key_hints.gd:35
 msgid "command"
 msgstr "ordres"
 
-#: ui/key_hints.gd:32
+#: ui/key_hints.gd:35
 msgid "lens"
 msgstr "lentille"
 
-#: ui/key_hints.gd:32
+#: ui/key_hints.gd:35
 msgid "goals"
 msgstr "objectifs"
 
-#: ui/key_hints.gd:32
+#: ui/key_hints.gd:35
 msgid "scoop"
 msgstr "ramasser"
 
-#: ui/key_hints.gd:32
+#: ui/key_hints.gd:35
 msgid "use"
 msgstr "utiliser"
 
-#: ui/key_hints.gd:32
+#: ui/key_hints.gd:35
 msgid "drop"
 msgstr "poser"
 
-#: ui/key_hints.gd:33
+#: ui/key_hints.gd:36
 msgid "workbench"
 msgstr "établi"
 
-#: ui/key_hints.gd:33
+#: ui/key_hints.gd:36
 msgid "photo"
 msgstr "photo"
 
-#: ui/key_hints.gd:33
+#: ui/key_hints.gd:36
 msgid "jump"
 msgstr "sauter"
 
-#: ui/key_hints.gd:135 ui/key_hints.gd:155
+#: ui/key_hints.gd:141
 msgid "tools"
 msgstr "outils"
 
-#: ui/late_menu.gd:9
+#: ui/key_names.gd:14
+msgid "Confirm"
+msgstr "Confirmer"
+
+#: ui/key_names.gd:14 ui/main_menu.gd:816 ui/profile_picker.gd:49
+#: ui/settings_panel.gd:123 ui/settings_panel.gd:148 ui/world_picker.gd:53
+msgid "Back"
+msgstr "Retour"
+
+#: ui/key_names.gd:14
+msgid "Next tab"
+msgstr "Onglet suivant"
+
+#: ui/key_names.gd:14
+msgid "Previous tab"
+msgstr "Onglet précédent"
+
+#: ui/key_names.gd:15
+msgid "Buy as many as you can"
+msgstr "Acheter le plus possible"
+
+#: ui/key_names.gd:15
+msgid "Radio"
+msgstr "Radio"
+
+#: ui/key_names.gd:16
+msgid "Look down"
+msgstr "Regard en bas"
+
+#: ui/key_names.gd:48 ui/key_names.gd:51
+msgctxt "key"
+msgid "Num %s"
+msgstr "Pavé %s"
+
+#: ui/key_names.gd:71
+msgctxt "key"
+msgid "Return"
+msgstr "Retour"
+
+#: ui/key_names.gd:72
+msgctxt "key"
+msgid "Delete"
+msgstr "Effacer"
+
+#: ui/key_names.gd:73
+msgctxt "key"
+msgid "Fwd Del"
+msgstr "Suppr"
+
+#: ui/key_names.gd:74
+msgctxt "key"
+msgid "Option"
+msgstr "Option"
+
+#: ui/key_names.gd:75
+msgctxt "key"
+msgid "Cmd"
+msgstr "Cmd"
+
+#: ui/key_names.gd:76
+msgctxt "key"
+msgid "Control"
+msgstr "Contrôle"
+
+#: ui/key_names.gd:80
+msgctxt "key"
+msgid "Shift"
+msgstr "Maj"
+
+#: ui/key_names.gd:81
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"
+
+#: ui/key_names.gd:84
+msgctxt "key"
+msgid "Enter"
+msgstr "Entrée"
+
+#: ui/key_names.gd:85
+msgctxt "key"
+msgid "Num Enter"
+msgstr "Pavé Entrée"
+
+#: ui/key_names.gd:86
+msgctxt "key"
+msgid "Backspace"
+msgstr "Retour arrière"
+
+#: ui/key_names.gd:87
+msgctxt "key"
+msgid "Del"
+msgstr "Suppr"
+
+#: ui/key_names.gd:88
+msgctxt "key"
+msgid "Ins"
+msgstr "Inser"
+
+#: ui/key_names.gd:89
+msgctxt "key"
+msgid "Home"
+msgstr "Début"
+
+#: ui/key_names.gd:90
+msgctxt "key"
+msgid "End"
+msgstr "Fin"
+
+#: ui/key_names.gd:91
+msgctxt "key"
+msgid "PgUp"
+msgstr "Pg préc"
+
+#: ui/key_names.gd:92
+msgctxt "key"
+msgid "PgDn"
+msgstr "Pg suiv"
+
+#: ui/key_names.gd:93
+msgctxt "key"
+msgid "Caps Lock"
+msgstr "Verr Maj"
+
+#: ui/key_names.gd:95
+msgctxt "key"
+msgid "Up"
+msgstr "Flèche haut"
+
+#: ui/key_names.gd:96
+msgctxt "key"
+msgid "Down"
+msgstr "Flèche bas"
+
+#: ui/key_names.gd:97
+msgctxt "key"
+msgid "Left"
+msgstr "Flèche gauche"
+
+#: ui/key_names.gd:98
+msgctxt "key"
+msgid "Right"
+msgstr "Flèche droite"
+
+#: ui/late_menu.gd:9 ui/late_menu.gd:15
 msgid "Garden Mode  [%s]"
 msgstr "Mode jardin  [%s]"
 
-#: ui/late_menu.gd:15
+#: ui/late_menu.gd:16
 msgid "Ark Bridge"
 msgstr "Pont de l'Arche"
 
@@ -5322,11 +5466,6 @@ msgstr "Crédits"
 msgid "CREDITS"
 msgstr "CRÉDITS"
 
-#: ui/main_menu.gd:816 ui/profile_picker.gd:49 ui/settings_panel.gd:123
-#: ui/settings_panel.gd:148 ui/world_picker.gd:53
-msgid "Back"
-msgstr "Retour"
-
 #: ui/main_menu.gd:829
 msgid ""
 "[b][color=#%s]GREENFALL[/color][/b]\n"
@@ -5345,6 +5484,30 @@ msgstr "Ressources tierces : CC0, Poly Haven (polyhaven.com)."
 msgid "%s [color=#%s]by %s[/color]"
 msgstr "%s [color=#%s]par %s[/color]"
 
+#: ui/pad_glyphs.gd:12
+msgid "Automatic"
+msgstr "Automatique"
+
+#: ui/pad_glyphs.gd:12
+msgid "Xbox"
+msgstr "Xbox"
+
+#: ui/pad_glyphs.gd:12
+msgid "PlayStation"
+msgstr "PlayStation"
+
+#: ui/pad_glyphs.gd:12
+msgid "Steam Deck"
+msgstr "Steam Deck"
+
+#: ui/pad_glyphs.gd:12
+msgid "Nintendo Switch"
+msgstr "Nintendo Switch"
+
+#: ui/pad_glyphs.gd:12
+msgid "Generic"
+msgstr "Générique"
+
 #: ui/pause_menu.gd:44
 msgid "PAUSED"
 msgstr "PAUSE"
@@ -5353,15 +5516,15 @@ msgstr "PAUSE"
 msgid "Codex  [%s]"
 msgstr "Codex  [%s]"
 
-#: ui/pause_menu.gd:68
+#: ui/pause_menu.gd:68 ui/pause_menu.gd:72
 msgid "Photo mode  [%s]"
 msgstr "Mode photo  [%s]"
 
-#: ui/pause_menu.gd:73
+#: ui/pause_menu.gd:74 ui/pause_menu.gd:81
 msgid "Radio  [%s]"
 msgstr "Radio  [%s]"
 
-#: ui/pause_menu.gd:82 data/achievements.json:achievements[home_relics].name
+#: ui/pause_menu.gd:84 data/achievements.json:achievements[home_relics].name
 msgid "Keepsakes"
 msgstr "Souvenirs"
 
@@ -5666,6 +5829,11 @@ msgstr "RENOMMER LE PROFIL"
 #: ui/profile_picker.gd:255
 msgid "Save"
 msgstr "Enregistrer"
+
+#: ui/prompt_glyph.gd:85
+msgctxt "key"
+msgid "Arrows"
+msgstr "Flèches"
 
 #: ui/research_node_card.gd:175 ui/research_panel.gd:198
 msgid "Researched"
@@ -19042,9 +19210,6 @@ msgstr "Un monde de rouille, vert. Les vieilles grues ont des fleurs à leurs pi
 
 #~ msgid "WREN went silent. The tower lets her reach you."
 #~ msgstr "WREN s'est tue. La tour lui permet de te joindre."
-
-#~ msgid "Radio"
-#~ msgstr "Radio"
 
 #~ msgid "SONGS  ·  %d / %d"
 #~ msgstr "MORCEAUX  ·  %d / %d"
