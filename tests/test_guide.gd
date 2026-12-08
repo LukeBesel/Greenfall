@@ -97,7 +97,6 @@ func test_the_beam_fades_when_the_step_has_no_place_any_more() -> void:
 	w._alpha = 1.0
 	w.set_target(null)
 	assert_true(w._settle(0.3), "held for a moment")
-	assert_true(w._settle(0.4))
 	assert_false(w._settle(0.4), "then it fades")
 	w._alpha = 0.0
 	assert_false(w._settle(0.1))
@@ -125,3 +124,72 @@ func test_the_clarity_log_counts_every_guide_drawn() -> void:
 	assert_eq(Array(ClarityLog.guides(get_tree())), ["beam"])
 	m._alpha = 1.0
 	assert_eq(Array(ClarityLog.guides(get_tree())), ["beam", "marker"], "two at once: the log's FAULT(two)")
+
+
+func test_the_trail_runs_for_a_new_place_then_rests() -> void:
+	var w: Waypoint = _way(true)
+	w.set_target(Vector3(10, 0, 0))
+	w._settle(0.016)
+	assert_almost_eq(w._trail_t, Waypoint.TRAIL_SHOW_S, 0.001, "a new place: arrows")
+	var at := Vector3.ZERO
+	var t: float = 0.0
+	var on: bool = true
+	while t < Waypoint.TRAIL_SHOW_S + 1.0:  # Lumi walks off somewhere else
+		at += Vector3(0, 0, 0.5)
+		on = w._trail_wanted(at, 0.25)
+		t += 0.25
+	assert_false(on, "the arrows do not follow a player who wanders off")
+
+
+func test_the_trail_comes_back_when_lumi_stands_still() -> void:
+	var w: Waypoint = _way(true)
+	w._lumi_last = Vector3(3, 0, 0)
+	var on: bool = false
+	var t: float = 0.0
+	while t < Waypoint.TRAIL_STILL_S + 0.5:
+		on = w._trail_wanted(Vector3(3, 0, 0), 0.25)
+		t += 0.25
+	assert_true(on, "standing still: he may be looking for the way")
+
+
+func test_no_trail_back_to_a_place_the_player_knows() -> void:
+	var w: Waypoint = _way(true)
+	w._trail_for(Vector3(10, 0, 0))   # the bin, the first time
+	w._trail_t = 0.0
+	w._t += 30.0
+	w._trail_for(Vector3(-30, 0, 0))  # the hex
+	w._trail_t = 0.0
+	w._t += 30.0
+	w._trail_for(Vector3(10.5, 0, 0)) # the bin again, for the next bale
+	assert_eq(w._trail_t, 0.0, "no arrows for the tenth trip to the bin")
+	w._t += Waypoint.TRAIL_KNOWN_S + 1.0
+	w._trail_for(Vector3(10, 0, 0))
+	assert_almost_eq(w._trail_t, Waypoint.TRAIL_SHOW_S, 0.001, "long ago: arrows again")
+
+
+func test_a_flickering_ask_keeps_the_beam_steady() -> void:
+	var w: Waypoint = _way(true)
+	w.set_target(Vector3(10, 0, 0))
+	w._settle(0.016)
+	w._alpha = 1.0
+	for i: int in 40:  # a hex beam that comes and goes with the camera, four times a second
+		w.set_target(null if i % 2 == 0 else Vector3(10, 0, 0))
+		assert_true(w._settle(0.25), "drawn all the while")
+	assert_eq(w._shown, Vector3(10, 0, 0))
+
+
+func test_a_flickering_ask_never_pins_the_beam_on_an_old_place() -> void:
+	# seen in a clarity run: the beam stood 19 m from the card's place while the ask flickered
+	var w: Waypoint = _way(true)
+	w.set_target(Vector3(10, 0, 0))
+	w._settle(0.016)
+	w._alpha = 1.0
+	var draws: bool = true
+	for i: int in 6:
+		w.set_target(null if i % 2 == 0 else Vector3(-30, 0, 0))
+		draws = w._settle(0.25)
+	assert_false(draws, "the old place is not asked for any more: it fades")
+	w._alpha = 0.0
+	w.set_target(Vector3(-30, 0, 0))
+	assert_true(w._settle(0.25))
+	assert_eq(w._shown, Vector3(-30, 0, 0), "and comes up at the place asked now")

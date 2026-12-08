@@ -4,6 +4,7 @@ extends Node3D
 ## A soft purple light beam stands on the current objective's target, a thin ring at its foot,
 ## and a short trail of glowing chevrons runs along the ground from Lumi toward it, flowing
 ## forward. Hidden near the target, with the HUD, and while there is nothing to point at.
+## [guide] One beam at a time, a fade between places, and the trail only while it helps (below).
 ## Reduced motion: the chevrons don't flow.
 ## [v1guide] Owner 2026-11-08 #17: the markers were barely noticeable on the globe. The beam is now
 ## a tall shaft of light up into the sky (BEAM_H, with a bright core) and the ground gets a wide
@@ -86,16 +87,55 @@ var _trail_alpha: float = 1.0  # [v10guide] fades out when the target is close a
 ## Waypoint in the tree is listed here; the card's own (the child of Objectives) is the lead, any
 ## other (a far base's landmark beam) waits while the lead has a place to show.
 static var _all: Array[Waypoint] = []
-## [guide] The place the beam draws at. It follows `_target` only after the new place has been asked
-## for MOVE_HOLD_S without a break (the step's target flips for a moment as a bale is pressed, sold
-## or a chest fills: the beam jumped bin, hex, bin inside two seconds), and it moves by fading out
-## where it stands and in at the new place: it slid across the yard as a streak when the two were
-## under 30 m apart and popped at full strength when they were not.
+## [guide] The trail is for finding a new place, not a leash: it runs for TRAIL_SHOW_S after the beam
+## comes up at a place it has not stood on in the last TRAIL_KNOWN_S (the bin for the tenth bale needs
+## no arrows), and again when Lumi has stood still for TRAIL_STILL_S (he may be looking for the way).
+## The rest of the time only the beam, its ring and the edge arrow show: a player who wanders off is
+## not followed by arrows running from his feet. (Before: the trail ran all the time, wherever he went.)
+const TRAIL_SHOW_S: float = 12.0
+const TRAIL_STILL_S: float = 5.0
+const TRAIL_KNOWN_S: float = 300.0
+const TRAIL_STILL_MPS: float = 0.3
+var _trail_t: float = 0.0
+var _still_t: float = 0.0
+var _lumi_last := Vector3.ZERO
+var _known: Array = []  # [place, the clock (_t) when the beam last stood there]
+
+
+## [guide] Called when the beam comes up at `place`: arrows only if it is new to the player.
+func _trail_for(place: Vector3) -> void:
+	var fresh: bool = true
+	for i: int in range(_known.size() - 1, -1, -1):
+		var k: Array = _known[i]
+		if _t - float(k[1]) > TRAIL_KNOWN_S:
+			_known.remove_at(i)
+		elif (k[0] as Vector3).distance_to(place) < MOVE_SAME_M * 4.0:
+			fresh = false
+			k[1] = _t
+	if fresh:
+		_known.append([place, _t])
+		_trail_t = TRAIL_SHOW_S
+
+
+## [guide] Counts the trail's time down and Lumi's standing time up; true while the trail should draw.
+func _trail_wanted(lumi_at: Vector3, delta: float) -> bool:
+	var speed: float = lumi_at.distance_to(_lumi_last) / maxf(delta, 0.0001)
+	_lumi_last = lumi_at
+	_still_t = _still_t + delta if speed < TRAIL_STILL_MPS else 0.0
+	if _still_t >= TRAIL_STILL_S:
+		_trail_t = TRAIL_SHOW_S
+	_trail_t = maxf(0.0, _trail_t - delta)
+	return _trail_t > 0.0
+
+
+## [guide] The place the beam draws at (see _settle). It leaves a place only when that place has not
+## been asked for during MOVE_HOLD_S (the beam jumped bin, hex, bin inside two seconds), and it moves
+## by fading out where it stands and in at the new place: it slid across the yard as a streak when
+## the two were under 30 m apart and popped at full strength when they were not.
 const MOVE_HOLD_S: float = 0.6
 const MOVE_SAME_M: float = 1.5
 var _shown: Variant = null
-var _ask: Variant = null
-var _ask_t: float = 0.0
+var _lost_t: float = 0.0  # how long the shown place has not been asked for
 var _lead_cache: int = -1  # 1 the card's beam, 0 another
 
 
@@ -143,6 +183,18 @@ func shown_pos() -> Variant:
 	return _shown if shown_alpha() > 0.0 else null
 
 
+## [guide] The beam's inner state in one line (the clarity log prints it with a fault).
+func state_text() -> String:
+	var p: Patch = world.get("patch") as Patch if world else null
+	var d: float = OrbitUp.ground_dist(p.global_position, _target as Vector3) if p and _target is Vector3 else -1.0
+	return "alpha %.2f, shown %s (not asked for %.1f s), asked %s, raw %s, Lumi %.0f m from the asked spot%s" % [_alpha, _pt(_shown), _lost_t, _pt(_target), _pt(_raw), d,
+		", waiting for another beam" if yields() else ""]
+
+
+static func _pt(v: Variant) -> String:
+	return "(%.0f, %.0f, %.0f)" % [(v as Vector3).x, (v as Vector3).y, (v as Vector3).z] if v is Vector3 else "none"
+
+
 ## [guide] Every Waypoint drawing now (alpha over `over`).
 static func showing(over: float = 0.2) -> Array[Waypoint]:
 	var out: Array[Waypoint] = []
@@ -152,25 +204,36 @@ static func showing(over: float = 0.2) -> Array[Waypoint]:
 	return out
 
 
-## [guide] Steps the shown place toward the asked one: at once when nothing shows, else after
-## MOVE_HOLD_S of the same ask. Returns true while the beam should draw at `_shown`.
+## [guide] Steps the shown place toward the asked one. Returns true while the beam should draw at
+## `_shown`. A first place is taken at once. After that the beam stays where it stands as long as
+## that place is asked for at least once every MOVE_HOLD_S (the step's place flickers: a cleaning
+## step's hex beam comes and goes with the camera, a bale flips it to the bin and back); when it
+## has not been asked for that long the beam fades out, and then comes up wherever is asked now.
 func _settle(delta: float) -> bool:
 	var want: Variant = _target
-	if _same_place(want, _ask):
-		_ask_t += delta
-	else:
-		_ask = want
-		_ask_t = 0.0
 	if _same_place(want, _shown):
+		_lost_t = 0.0
 		if want is Vector3:
 			_shown = want  # small moves (the open-ground spot re-checked) follow at once
 		return _shown is Vector3
-	if _shown == null or _alpha <= 0.0:
-		if _ask_t >= (MOVE_HOLD_S if _shown is Vector3 else 0.0):
-			_shown = want
-			_pos = Vector3.ZERO
-		return _shown is Vector3 and _same_place(want, _shown)
-	return _ask_t < MOVE_HOLD_S  # keep drawing at the old place until the new one has held; then fade out
+	_lost_t += delta
+	if _shown == null:
+		_adopt(want)
+		return true
+	if _lost_t < MOVE_HOLD_S:
+		return true
+	if _alpha <= 0.0:
+		_adopt(want)
+		return _shown is Vector3
+	return false
+
+
+func _adopt(place: Variant) -> void:
+	_shown = place
+	_lost_t = 0.0
+	_pos = Vector3.ZERO
+	if place is Vector3:
+		_trail_for(place)
 
 
 static func _same_place(a: Variant, b: Variant) -> bool:
@@ -300,7 +363,8 @@ func _process(delta: float) -> void:
 	_ring.global_position = _pos + up * 0.12
 	var near_seen: bool = cam != null and OrbitUp.ground_dist(p.global_position, _pos) < TRAIL_HIDE_NEAR_M \
 		and not cam.is_position_behind(_pos) and get_viewport().get_visible_rect().has_point(cam.unproject_position(_pos + up * 1.0))
-	_trail_alpha = move_toward(_trail_alpha, 0.0 if near_seen else 1.0, delta * 2.5)
+	var trail_on: bool = _trail_wanted(p.global_position, delta) and not near_seen
+	_trail_alpha = move_toward(_trail_alpha, 1.0 if trail_on else 0.0, delta * (2.5 if not trail_on else 1.2))
 	_update_trail(p, _pos)
 	_update_arrow(cam)
 

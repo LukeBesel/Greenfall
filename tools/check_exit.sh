@@ -119,6 +119,16 @@ else
 	grep "^\[clock\] \(DIFF\|FAIL\)" screenshots/check_exit_clock_save.log | head -20
 	fail=1
 fi
+# [guide] Owner (8 Dec): "It should guide you easily through the game". A new game played for a quarter
+# of an hour and its save loaded, with the clarity log's guide checks on: always a card and something
+# to act on, never two guides drawn at once, the beam where the card sends Lumi, up at once after a load.
+if tools/check_guide.sh >screenshots/check_exit_guide.log 2>&1; then
+	echo "[check_exit] PASS guide (one card, one beam, something to do, right after a load)"
+else
+	echo "[check_exit] FAIL guide: see screenshots/check_exit_guide.log"
+	grep -m12 "FAULT(\|\[guide\] FAIL" screenshots/check_exit_guide.log
+	fail=1
+fi
 # [v10snd] Owner (Nov 15): the first song plays when the CD by the start pad is found, and the radio
 # (N) plays a found song at will: a new game with real keys and clicks, two reloads (tools/walk_radio.gd).
 run walk_radio -- --fresh --orbit --no-intro --walk-radio --save-dir=check_exit_radio_$$
