@@ -4627,7 +4627,7 @@ msgstr "Glims Werkzeuge. Sobald er sie hat, benutzt er sie von selbst."
 msgid "Level %d"
 msgstr "Stufe %d"
 
-#: ui/glim_bench.gd:67 ui/hub_panel.gd:66 ui/upgrades_panel.gd:148
+#: ui/glim_bench.gd:67 ui/hub_panel.gd:68 ui/upgrades_panel.gd:148
 msgid "Upgrade"
 msgstr "Ausbauen"
 
@@ -4799,91 +4799,83 @@ msgstr "+%d EP"
 msgid "CORE %d%%"
 msgstr "KERN %d%%"
 
-#: ui/hub_panel.gd:58
+#: ui/hub_panel.gd:60
 msgid "What you get"
 msgstr "Das bekommst du"
 
-#: ui/hub_panel.gd:98 ui/hub_panel.gd:240
+#: ui/hub_panel.gd:111 ui/hub_panel.gd:255
 msgid "Build Air Scrubber"
 msgstr "Luftwäscher bauen"
 
-#: ui/hub_panel.gd:158
+#: ui/hub_panel.gd:171
 msgid " (have %s)"
 msgstr " (vorhanden: %s)"
 
-#: ui/hub_panel.gd:171
+#: ui/hub_panel.gd:184
 msgid "Bales sell for +%d%% (now +%d%%)"
 msgstr "Ballen bringen +%d%% (jetzt +%d%%)"
 
-#: ui/hub_panel.gd:174
+#: ui/hub_panel.gd:187
 msgid "+%d robot spots in every crew"
 msgstr "+%d Roboterplätze in jeder Crew"
 
-#: ui/hub_panel.gd:177
+#: ui/hub_panel.gd:190
 msgid "Air Scrubbers: clear the dusty sky"
 msgstr "Luftwäscher: klären den staubigen Himmel"
 
-#: ui/hub_panel.gd:182
+#: ui/hub_panel.gd:195
 msgid "Unlocks the %s"
 msgstr "Schaltet %s frei"
 
-#: ui/hub_panel.gd:184
+#: ui/hub_panel.gd:197
 msgid "Opens the Locker: style Lumi and your robots"
 msgstr "Öffnet den Spind: gestalte Lumi und deine Roboter"
 
-#: ui/hub_panel.gd:186
+#: ui/hub_panel.gd:199
 msgid "A launch pad: rockets to the next district"
 msgstr "Eine Startrampe: Raketen ins nächste Viertel"
 
-#: ui/hub_panel.gd:197
+#: ui/hub_panel.gd:210
 msgid "Now: level %d, %s. Bales sell for +%d%%."
 msgstr "Jetzt: Stufe %d, %s. Ballen bringen +%d%%."
 
-#: ui/hub_panel.gd:199
+#: ui/hub_panel.gd:212
 msgid "Base level %d  ·  fully built"
 msgstr "Basisstufe %d  ·  fertig ausgebaut"
 
-#: ui/hub_panel.gd:202
+#: ui/hub_panel.gd:215
 msgid "Every base level is built."
 msgstr "Alle Basisstufen sind gebaut."
 
-#: ui/hub_panel.gd:204
+#: ui/hub_panel.gd:217
 msgid "Fully built"
 msgstr "Fertig ausgebaut"
 
-#: ui/hub_panel.gd:207
+#: ui/hub_panel.gd:220
 msgid "Base level %d → %d"
 msgstr "Basisstufe %d → %d"
 
-#: ui/hub_panel.gd:215
+#: ui/hub_panel.gd:228
 msgid "Upgrade to level %d"
 msgstr "Auf Stufe %d ausbauen"
 
-#: ui/hub_panel.gd:215
+#: ui/hub_panel.gd:228
 msgid "Not enough yet"
 msgstr "Noch nicht genug"
 
-#: ui/hub_panel.gd:219
+#: ui/hub_panel.gd:232
 msgid "Continue in the full game"
 msgstr "Weiter im vollen Spiel"
 
-#: ui/hub_panel.gd:229
+#: ui/hub_panel.gd:242
 msgid "Opens at base level %d."
 msgstr "Öffnet bei Basisstufe %d."
 
-#: ui/hub_panel.gd:231
+#: ui/hub_panel.gd:244
 msgid "All built."
 msgstr "Alle gebaut."
 
-#: ui/hub_panel.gd:234
-msgid ""
-"%s   %d / %d\n"
-"%s"
-msgstr ""
-"%s   %d / %d\n"
-"%s"
-
-#: ui/hub_panel.gd:240
+#: ui/hub_panel.gd:255
 msgid "All built"
 msgstr "Alle gebaut"
 
@@ -16720,6 +16712,13 @@ msgstr "Dieser Portalkran verschrottete die Bergbauflotte, als das Geld ausging.
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Eine Rostwelt, grün. Die alten Kräne haben Blumen zu ihren Füßen. Die Bücher sind geschlossen, {name}. Wir haben sie ausgeglichen."
+
+#~ msgid ""
+#~ "%s   %d / %d\n"
+#~ "%s"
+#~ msgstr ""
+#~ "%s   %d / %d\n"
+#~ "%s"
 
 #~ msgid "Built"
 #~ msgstr "Gebaut"

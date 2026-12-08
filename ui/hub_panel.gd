@@ -24,6 +24,8 @@ var _btn: Button
 var _hero: PanelContainer
 var _now: Label
 var _scrub: Label
+var _scrub_name: Label  # [machines2] "Air Scrubber" over its one plain line
+var _scrub_n: Label  # "0 / 6"
 var _scrub_cost: BenchKit.CostRow
 var _scrub_btn: Button
 var _stations: StationsPanel  # [stations]
@@ -90,7 +92,18 @@ func _ready() -> void:
 	var sc: Array = BenchKit.card()
 	side.add_child(sc[0])
 	var sv: VBoxContainer = sc[1]
-	_scrub = BenchKit.body("", UITheme.CREAM)
+	var sh := HBoxContainer.new()
+	sh.add_theme_constant_override("separation", 10)
+	sv.add_child(sh)
+	_scrub_name = MachineKit.heading("", 19)
+	_scrub_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sh.add_child(_scrub_name)
+	_scrub_n = MachineKit.tag("", MachineKit.MUTED)
+	_scrub_n.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	sh.add_child(_scrub_n)
+	_scrub = MachineKit.text("", 15, MachineKit.MUTED)
+	_scrub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_scrub.custom_minimum_size.x = 160
 	sv.add_child(_scrub)
 	var sr := HBoxContainer.new()
 	sr.add_theme_constant_override("separation", 12)
@@ -231,7 +244,9 @@ func refresh() -> void:
 		line2 = tr("All built.")
 	else:
 		line2 = tr(str(sd.get("desc", "")))
-	_scrub.text = tr("%s   %d / %d\n%s") % [tr(str(sd.get("name", ""))), hub.scrubbers, int(sd.get("max", 6)), line2]
+	_scrub_name.text = tr(str(sd.get("name", "")))
+	_scrub_n.text = "%d / %d" % [hub.scrubbers, int(sd.get("max", 6))]
+	_scrub.text = line2
 	var sdc: Dictionary = (sd.get("cost", {}) as Dictionary).duplicate()
 	for k: String in sdc:
 		sdc[k] = float(sdc[k]) * hub.scrubber_cost_mult()
