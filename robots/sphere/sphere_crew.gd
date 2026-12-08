@@ -1377,7 +1377,7 @@ func _work_pieces(u: Dictionary, c: int, dt: float) -> void:
 			_finish_job(u)
 			return
 		b.stop_m = SWEEP_STOP_M
-		u["reach_at"] = _approach(_lane_stand(c, sw, field.piece_pos[pid]), b.global_position)
+		u["reach_at"] = _lane_stand(c, sw, field.piece_pos[pid], b.global_position)
 		b.go_to_point(u["reach_at"])
 	var per_unit: float = units_per(c) / maxf(field.hex_total[c], 0.001)
 	var units: float = field.piece_vol[pid] * per_unit
@@ -1473,6 +1473,8 @@ func _inside_building(d: Vector3, margin: float = 0.35) -> bool:
 const LANE_M: float = 2.0
 const SWEEP_STOP_M: float = 0.35
 const SWEEP_MIN_SPEED: float = 0.45
+## A lane's stand point keeps this far off a building's circle (the body is 0.35 m).
+const LANE_WALL_M: float = 0.5
 
 
 ## The lanes of hex `c` for robot `u`: laid along the hex's east axis, starting on the side and at
@@ -1521,13 +1523,24 @@ func _next_piece(c: int, sw: Dictionary) -> int:
 
 ## Where the robot stands for a piece: on its lane's middle line, level with the piece (the arm
 ## reaches the half lane to either side), so it drives the lane straight.
-func _lane_stand(c: int, sw: Dictionary, p: Vector3) -> Vector3:
+func _lane_stand(c: int, sw: Dictionary, p: Vector3, from: Vector3 = Vector3.ZERO) -> Vector3:
 	var xy: Vector2 = _hex_xy(c, p)
 	var sy: float = float(sw["sy"])
 	var y: float = ((float(lane_of(xy.y * sy)) + 0.5) * LANE_M - 40.0) * sy
 	var o: Vector3 = grid.centers[c]
 	var fr: Basis = SphereGrid.frame(o)
-	return surface.ground((o + (fr.x * xy.x + fr.z * y) / surface.radius).normalized())
+	var at: Vector3 = (o + (fr.x * xy.x + fr.z * y) / surface.radius).normalized()
+	if swarm == null or from == Vector3.ZERO or not _inside_building(at, LANE_WALL_M):
+		return surface.ground(at)
+	# A wall stands on the lane there: the last clear spot on the lane line on the robot's side (it
+	# stays on its line and the arm reaches in), not a spot slid sideways toward the robot.
+	var fx: float = _hex_xy(c, from).x
+	var step: float = 0.5 * signf(fx - xy.x) if absf(fx - xy.x) > 0.01 else 0.5
+	for k: int in range(1, 17):
+		var q: Vector3 = (o + (fr.x * (xy.x + step * k) + fr.z * y) / surface.radius).normalized()
+		if not _inside_building(q, LANE_WALL_M):
+			return surface.ground(q)
+	return _approach(surface.ground(at), from)
 
 
 func _nearest_piece(c: int, from: Vector3) -> int:

@@ -67,7 +67,7 @@ func _physics_process(delta: float) -> void:
 		if absf(w) > JITTER_RATE and b.moving_speed > MIN_TRAVEL:  # turning on the spot to a new piece isn't jitter
 			if signf(w) != signf(float(st["w"])) and float(st["flip_t"]) < FLIP_S:
 				st["flips"] = int(st["flips"]) + 1
-				if DevHooks.has("motion-debug") and str(u["role"]) == "haul":  # [v6crew] what was near at the flip
+				if DevHooks.has("motion-debug"):  # [v6crew] what was near at the flip
 					var nb_m: float = INF
 					for o: Dictionary in crew.robots():
 						if not is_same(o, u) and o["bot"] != null:
