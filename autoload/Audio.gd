@@ -1051,6 +1051,18 @@ func _generate_work_cues() -> void:
 	# under 80 Hz in that stretch of the recorded film) that went over full scale on the bus, so a
 	# laptop played a limiter working and little else. This one is made for the job at pitch 1: a
 	# body that falls from about 190 to 95 Hz, a crack of noise on top, a tail of debris.
+	# Hex done: a clean small sound for a finished hex. Two soft notes a fifth apart, the second
+	# a breath after the first, gone in under a second. (It was the chime: a bright four-note
+	# arpeggio ringing for 1.4 s, the same sound as achievements, goals and streaks.)
+	for root: float in [880.0, 987.8, 784.0]:
+		var done := _buf(0.8)
+		for k: int in 2:
+			var start: int = int(k * 0.11 * RATE)
+			var f: float = root * (1.0 if k == 0 else 1.498)
+			for i: int in range(start, done.size()):
+				var t: float = float(i - start) / RATE
+				done[i] += (sin(TAU * f * t) + 0.18 * sin(TAU * f * 2.0 * t)) * exp(-t * 6.5) * minf(t / 0.006, 1.0) * (0.15 if k == 0 else 0.12)
+		_add("hex_done", _declick(done))
 	for take: int in 3:
 		var hit := _buf(0.95)
 		var ph: float = 0.0
