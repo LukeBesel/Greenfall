@@ -82,10 +82,14 @@ func tick(rv: RobotVisual, delta: float, state: int, speed: float, at: Vector3, 
 		rv.nod(0.8)
 	_cells = cells
 	# Rest comes with time and goes with a job or with company.
-	_idle_s = _idle_s + delta if parked and state == CrewTalk.IDLE else 0.0
+	# It does not nod off with Lumi standing by it.
+	if not (parked and state == CrewTalk.IDLE):
+		_idle_s = 0.0
+	elif dist >= WAKE_M or _idle_s > _rest_after_s:
+		_idle_s += delta
 	var resting: bool = _idle_s > _rest_after_s
 	if resting and dist < WAKE_M:
-		_idle_s = _rest_after_s * 0.4  # awake for a good while now
+		_idle_s = _rest_after_s * 0.4  # awake for a good while after she leaves
 		resting = false
 		rv.nod(0.6)
 		_hello_t = HELLO_GAP_S

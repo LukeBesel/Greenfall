@@ -4,10 +4,10 @@ extends GutTest
 ## player, and keeps its eyes on the job at work. The same name gives the same temper.
 
 
-func _bot(robot_name: String = "Pip") -> Array:
+func _bot(robot_name: String = "Pip", type_id: String = "scoopie", look: String = "salvage") -> Array:
 	var v := RobotVisual.new()
 	add_child_autofree(v)
-	v.build("scoopie", "salvage")
+	v.build(type_id, look)
 	var l := BotLife.new()
 	add_child_autofree(l)
 	l.set_temper(robot_name)
@@ -116,6 +116,8 @@ func test_rest_comes_with_time_and_lumi_wakes_it() -> void:
 	_run(v, l, 1.0, CrewTalk.IDLE, v.global_position + Vector3(0.0, 0.5, -3.0))
 	assert_eq(v.mood, RobotVisual.MOOD_READY, "Lumi wakes it")
 	assert_ne(v.attend, Vector3.ZERO, "and it looks at her")
+	_run(v, l, 90.0, CrewTalk.IDLE, v.global_position + Vector3(0.0, 0.5, -3.0), 0.0, 0.0, 0.0)
+	assert_eq(v.mood, RobotVisual.MOOD_READY, "it stays awake while she stands by it")
 	# A job wakes it too.
 	_run(v, l, 60.0, CrewTalk.IDLE, Vector3.ZERO)
 	assert_eq(v.mood, RobotVisual.MOOD_REST)
@@ -131,6 +133,21 @@ func test_waiting_for_the_player_is_its_own_mood_and_never_rest() -> void:
 	assert_eq(v.mood, RobotVisual.MOOD_WAIT, "it does not doze off while it needs something")
 	assert_eq(v._status_mat.emission, RobotVisual.AMBER, "status light amber")
 	assert_true(v._body.transform.is_finite() and v._head.transform.is_finite())
+
+
+func test_every_land_robot_of_every_tier_has_it() -> void:
+	# Planters, waterers and multibots share the worker body, so they look, rest and wake too.
+	for t: String in ["scoopie", "haulbug", "seedling", "drip", "multibot"]:
+		for lk: String in ["salvage", "restored", "modern", "hover"]:
+			var p: Array = _bot("Pip", t, lk)
+			var v: RobotVisual = p[0]
+			var l: BotLife = p[1]
+			_run(v, l, 1.0, CrewTalk.IDLE, Vector3.ZERO)
+			_run(v, l, 1.0, CrewTalk.IDLE, v.global_position + Vector3(3.5, 0.5, -1.0))
+			assert_lt(v._head_yaw, -0.5, "%s/%s turns its head to Lumi" % [t, lk])
+			_run(v, l, 60.0, CrewTalk.IDLE, Vector3.ZERO)
+			assert_gt(v._rest, 0.9, "%s/%s rests" % [t, lk])
+			assert_true(v._body.transform.is_finite() and v._head.transform.is_finite())
 
 
 func test_a_near_crew_robot_gets_its_life() -> void:
