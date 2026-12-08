@@ -14,6 +14,15 @@ var _visuals: Array[RobotVisual] = []
 var _beam_bot: RobotVisual
 var _can: Node3D
 var _frozen: bool = false
+# --life-clip: a short scene filmed frame by frame (run with --fixed-fps 12).
+var _clip: bool = false
+var _clip_t: float = 0.0
+var _clip_n: int = 0
+var _clip_bot: RobotVisual
+var _clip_life: BotLife
+var _clip_mate: RobotVisual
+var _clip_lumi: Node3D
+var _lumi_prev := Vector3.ZERO
 
 
 func _ready() -> void:
@@ -55,6 +64,9 @@ func _ready() -> void:
 
 	if DevHooks.has("poses"):
 		_build_poses()
+		return
+	if DevHooks.has("life-clip"):
+		_build_clip()
 		return
 	if DevHooks.has("life"):
 		_build_life()
@@ -203,6 +215,87 @@ func _build_life() -> void:
 	]
 
 
+## --life-clip=PREFIX: a 20 s scene, every frame saved as PREFIX_0000.png (run with --fixed-fps 12).
+## Lumi walks up to a parked Scoopie (it looks at her and nods hello), walks off; a Haul Bug rolls
+## past (a glance); left alone the Scoopie settles and dozes; Lumi comes back and wakes it.
+const CLIP_S: float = 20.0
+const CLIP_WARM: int = 24
+## Lumi's way: [time s, x, z]; she stands where two keys share a place.
+const CLIP_LUMI: Array = [[0.0, 5.5, 0.6], [2.6, 1.7, -0.9], [5.0, 1.7, -0.9], [7.6, 8.0, 0.4],
+	[14.6, 8.0, 0.4], [17.2, 1.6, -1.1], [20.0, 1.6, -1.1]]
+
+
+func _build_clip() -> void:
+	_clip = true
+	_out = DevHooks.get_s("life-clip", "screenshots/clip/f")
+	_clip_bot = _pose_bot("scoopie", "salvage", 0.0)
+	(_clip_bot.get_parent() as Node3D).rotation_degrees.y = 0.0
+	_clip_life = BotLife.new()
+	add_child(_clip_life)
+	_clip_life.set_temper("Pip")
+	_clip_life.set("_rest_after_s", 999.0)  # set short at 11 s: the film can't wait half a minute
+	_clip_mate = _pose_bot("haulbug", "salvage", 7.0, 3.2)
+	(_clip_mate.get_parent() as Node3D).rotation_degrees.y = 90.0  # nose to -x, the way it drives
+	var scr: GDScript = load("res://player/patch_model.gd")
+	_clip_lumi = scr.new()
+	add_child(_clip_lumi)
+	_clip_lumi.position = Vector3(CLIP_LUMI[0][1], 0, CLIP_LUMI[0][2])
+	_lumi_prev = _clip_lumi.position
+	_cam = Camera3D.new()
+	add_child(_cam)
+	_cam.current = true
+	_cam.fov = 35.0
+	_cam.position = Vector3(-1.9, 1.75, -3.1)
+	_cam.look_at(Vector3(0.55, 0.45, 0.4), Vector3.UP)
+	# A hazy sky colour: the physical sky renders black in the Compatibility renderer.
+	for we: Node in find_children("*", "WorldEnvironment", false, false):
+		var env: Environment = (we as WorldEnvironment).environment
+		env.background_mode = Environment.BG_COLOR
+		env.background_color = Color(0.36, 0.33, 0.3)
+
+
+func _clip_lumi_at(t: float) -> Vector3:
+	var a: Array = CLIP_LUMI[0]
+	for k: Array in CLIP_LUMI:
+		if t <= float(k[0]):
+			var u: float = smoothstep(0.0, 1.0, (t - float(a[0])) / maxf(float(k[0]) - float(a[0]), 0.001))
+			return Vector3(lerpf(float(a[1]), float(k[1]), u), 0.0, lerpf(float(a[2]), float(k[2]), u))
+		a = k
+	return Vector3(float(a[1]), 0.0, float(a[2]))
+
+
+func _clip_step(delta: float) -> void:
+	_clip_t += delta
+	var t: float = maxf(_clip_t - CLIP_WARM / 12.0, 0.0)
+	# Lumi: along her way, turned to where she walks, facing the Scoopie when she stands.
+	var p: Vector3 = _clip_lumi_at(t)
+	var v: Vector3 = (p - _lumi_prev) / maxf(delta, 0.001)
+	_lumi_prev = p
+	_clip_lumi.position = p
+	var face: Vector3 = v if v.length() > 0.2 else (_clip_bot.global_position - p)
+	var want: float = atan2(-face.x, -face.z)
+	_clip_lumi.rotation.y = lerp_angle(_clip_lumi.rotation.y, want, clampf(delta * 6.0, 0.0, 1.0))
+	if _clip_lumi.has_method("set_motion"):
+		_clip_lumi.call("set_motion", v.length(), clampf(v.length() / 3.0, 0.0, 1.0), Vector2.ZERO, delta)
+	# The Haul Bug rolls past behind, from right to left, between 8.5 s and 13 s.
+	var mk: float = clampf((t - 8.5) / 4.5, 0.0, 1.0)
+	var mate_pos := Vector3(lerpf(7.0, -7.0, mk), 0.0, 2.6)
+	var mate_speed: float = 14.0 / 4.5 if mk > 0.0 and mk < 1.0 else 0.0
+	(_clip_mate.get_parent() as Node3D).position = mate_pos
+	_clip_mate.animate(mate_speed, false, delta)
+	var mate := mate_pos + Vector3(0, 0.5, 0) if mate_speed > 0.0 and absf(mate_pos.x) < 6.5 else Vector3.ZERO
+	if t >= 11.0:
+		_clip_life.set("_rest_after_s", 0.1)
+	var lumi_eye: Vector3 = p + Vector3(0, BotLife.LOOK_UP_M, 0)
+	_clip_life.tick(_clip_bot, delta, CrewTalk.IDLE, 0.0, _clip_bot.global_position, lumi_eye, v.length(), 0.0, mate)
+	_clip_bot.animate(0.0, false, delta)
+	if _clip_t * 12.0 >= CLIP_WARM:
+		DevHooks.save_viewport("%s_%04d.png" % [_out, _clip_n])
+		_clip_n += 1
+	if t >= CLIP_S:
+		get_tree().quit()
+
+
 func _pose_bot(type_id: String, lk: String, x: float, z: float = 0.0) -> RobotVisual:
 	var holder := Node3D.new()
 	holder.position = Vector3(x, 0.05 if lk == "hover" else 0.0, z)
@@ -257,6 +350,9 @@ func _add_bale(holder: Node3D, at: Vector3) -> void:
 
 
 func _process(delta: float) -> void:
+	if _clip:
+		_clip_step(delta)
+		return
 	for v: RobotVisual in _visuals:
 		if not _frozen:
 			v.animate(0.0, false, delta)
