@@ -17,6 +17,7 @@ func before_each() -> void:
 func after_each() -> void:
 	GameState.flags = _flags
 	GameState.stats = _stats
+	Tunes.file_override = {}
 
 
 func test_data_is_whole() -> void:
@@ -92,8 +93,10 @@ func test_found_list_survives_a_save_round_trip() -> void:
 	assert_false(Treasures.is_found("tin_rocket"))
 
 
-func test_every_verdance_cd_with_a_file_is_hidden_at_a_base() -> void:
+func test_the_first_verdance_cds_with_a_file_are_hidden_at_bases() -> void:
+	# One per base in cd_sites; any more songs with a file stay rubble finds (next test).
 	var first: String = str(Tunes.cfg().get("first_cd", {}).get("song", ""))
+	var room: int = (Treasures.planet_cfg("verdance").get("cd_sites", []) as Array).size()
 	var hidden: Array = []
 	for d: Dictionary in Treasures.cds("verdance"):
 		hidden.append(str(d["cd"]))
@@ -101,9 +104,11 @@ func test_every_verdance_cd_with_a_file_is_hidden_at_a_base() -> void:
 		assert_eq(str(d["id"]), "cd:" + str(d["cd"]))
 		assert_true(Tunes.has_file(str(d["cd"])))
 	assert_false(first in hidden, "the first CD stays by the start pad")
+	var others: int = 0
 	for sid: String in Tunes.cds_left("verdance"):
-		if sid != first:
-			assert_true(sid in hidden, "%s is hidden somewhere" % sid)
+		if sid != first and not sid in hidden:
+			others += 1
+	assert_true(others == 0 or hidden.size() == room, "a base waits empty while %d CDs lie in the rubble" % others)
 	assert_gt(hidden.size(), 0)
 
 
@@ -111,6 +116,33 @@ func test_rubble_drops_skip_hidden_cds() -> void:
 	var cand: Array[String] = CdFinds.candidates("verdance", 0)
 	for sid: String in Tunes.cds_left("verdance"):
 		assert_eq(sid in cand, not Treasures.cd_hidden("verdance", sid), "%s: in the rubble only when not hidden at a base" % sid)
+
+
+func test_one_cd_per_base_and_the_rubble_gives_the_rest() -> void:
+	# Every song with a file: most CDs stay rubble finds, a base hides one at most, and the rubble
+	# and the bases between them hold every CD of a world once.
+	for s: Dictionary in Tunes.songs():
+		Tunes.file_override[str(s["id"])] = true
+	for pid: String in Treasures.planets():
+		var hidden: Array[String] = []
+		var sites: Array = []
+		for d: Dictionary in Treasures.cds(pid):
+			hidden.append(str(d["cd"]))
+			assert_false(int(d["site"]) in sites, "%s: one CD per base (%s)" % [pid, d["cd"]])
+			sites.append(int(d["site"]))
+		assert_lte(hidden.size(), (Treasures.planet_cfg(pid).get("cd_sites", []) as Array).size())
+		var left: Array[String] = Tunes.cds_left(pid)
+		assert_gt(left.size(), hidden.size(), "%s keeps rubble CDs" % pid)
+		for sid: String in CdFinds.candidates(pid, 0):
+			assert_false(sid in hidden, "%s: %s waits at its base" % [pid, sid])
+		for sid: String in left:
+			if not sid in hidden:
+				Tunes.grant(sid, true)
+		assert_eq(CdFinds.candidates(pid, 0), [] as Array[String], "%s: the rubble never gives a CD that waits at a base" % pid)
+		left = Tunes.cds_left(pid)
+		left.sort()
+		hidden.sort()
+		assert_eq(left, hidden, "%s: what the rubble leaves is exactly what the bases hide" % pid)
 
 
 func test_a_cd_is_kept_through_the_song_list() -> void:
@@ -122,6 +154,17 @@ func test_a_cd_is_kept_through_the_song_list() -> void:
 	assert_false(Treasures.is_kept(id))
 	Tunes.grant(str(cds[0]["cd"]), true)
 	assert_true(Treasures.is_kept(id))
+
+
+func test_a_hidden_cd_found_first_opens_the_radio() -> void:
+	var cds: Array[Dictionary] = Treasures.cds("verdance")
+	if cds.is_empty() or Tunes.first_cd_id() == "":
+		pass_test("no CD files")
+		return
+	assert_false(Tunes.first_cd_found())
+	assert_false(Tunes.radio_open(), "a new game: the radio is closed")
+	Tunes.grant(str(cds[0]["cd"]), true)
+	assert_true(Tunes.radio_open(), "a CD found at a base before the first one: its line names the radio key, so the radio opens")
 
 
 func test_models_and_cards_build() -> void:

@@ -123,6 +123,9 @@ fi
 # (N) plays a found song at will: a new game with real keys and clicks, two reloads (tools/walk_radio.gd).
 run walk_radio -- --fresh --orbit --no-intro --walk-radio --save-dir=check_exit_radio_$$
 run walk_radio_clean -- --fresh --orbit --no-intro --walk-radio --walk-radio-clean --save-dir=check_exit_radioc_$$
+# [treasures] Lucas (Dec 8): collectibles to find and keep, and CDs found at the bases that unlock
+# songs to play at will: a treasure and a hidden CD found with real keys, two reloads (tools/walk_treasures.gd).
+run walk_treasures -- --fresh --orbit --no-intro --walk-treasures --save-dir=check_exit_treasures_$$
 # [v9s] Owner (Nov 13): "super annoying to hear the same bird chirp so many times over and over".
 # Two and a half minutes standing on green ground by the start (birds, frogs, the life bed), every
 # sound logged; tools/check_audio.py --repeat fails on a sound that repeats more than its category

@@ -133,9 +133,11 @@ static func cds(pid: String) -> Array[Dictionary]:
 		var sid: String = str(s["id"])
 		if str(s.get("unlock", "cd")) != "cd" or Tunes.found_on(sid) != pid or sid == first or not Tunes.has_file(sid):
 			continue
-		out.append({"id": "cd:" + sid, "cd": sid, "kind": "cd", "reveal": "clean", "site": int(sites[i % sites.size()]),
+		out.append({"id": "cd:" + sid, "cd": sid, "kind": "cd", "reveal": "clean", "site": int(sites[i]),
 			"name": Tunes.title(sid)})
 		i += 1
+		if i >= sites.size():
+			break  # one CD per base at most: the rest stay rubble finds
 	return out
 
 
@@ -274,10 +276,23 @@ func _shown(e: Dictionary) -> bool:
 
 
 func _refresh() -> void:
-	for e: Dictionary in placed:
+	for e: Dictionary in placed.duplicate():
 		if not is_instance_valid(e["node"]) or bool(e.get("taken", false)):
 			continue
+		if is_kept(str(e["id"])):
+			_drop(e)  # found some other way (a CD from the rubble at the very end): nothing left to pick up here
+			continue
 		(e["node"] as Node3D).visible = _shown(e)
+
+
+func _drop(e: Dictionary) -> void:
+	var ia: Variant = world.get("interactables") if world else null
+	var n: Variant = e["node"]
+	if is_instance_valid(n):
+		if ia != null:
+			(ia as Interactables).unregister(n as Node3D)
+		(n as Node3D).queue_free()
+	placed.erase(e)
 
 
 func _process(delta: float) -> void:
@@ -389,13 +404,7 @@ func _pick(e: Dictionary) -> void:
 
 func _kept(e: Dictionary) -> void:
 	var id: String = e["id"]
-	var nv: Variant = e["node"]
-	var ia: Variant = world.get("interactables") if world else null
-	if is_instance_valid(nv):
-		if ia != null:
-			(ia as Interactables).unregister(nv as Node3D)
-		(nv as Node3D).queue_free()
-	placed.erase(e)
+	_drop(e)
 	var d: Dictionary = e["def"]
 	if d.has("cd"):
 		_kept_cd(str(d["cd"]))
