@@ -727,6 +727,9 @@ func _take_piece(pid: int) -> void:
 	if big:
 		rumble(0.25, 0.2, 0.12)  # [v6feel] a heavy piece leaves the ground
 	var dur: float = 0.52 if big else 0.4
+	# [scoop] One grab per take, timed to the flight: the claw shuts as the piece reaches it, pulls it
+	# in and the body takes its weight as it drops into the hopper (a heavy bite dips deeper).
+	model.scoop_take(clampf(vol / BIG_PIECE_VOL, 0.0, 1.0), dur)
 	pickup_fx.launch(mesh, start_xf, dur, big, color)
 	# Arrival is timer-driven so a cut-short animation can never leave volume stuck as pending.
 	get_tree().create_timer(dur, false).timeout.connect(func() -> void:
@@ -742,7 +745,7 @@ func _piece_arrived(type_id: String, vol: float, color: Color) -> void:
 	_scoop_combo = mini(_scoop_combo + 1, 10)
 	_combo_timer = 0.7
 	Audio.play_ladder("clink", _scoop_combo - 1, -7.0, "scoop")  # [first] gentle combo ladder
-	model.squash(0.08)
+	# [scoop] The body's squash as it lands is the model's (scoop_take's gulp, sized by the piece).
 	Vfx.burst("bits", to_global(model.chest_point), color, 0.4)
 	var cap: float = capacity()
 	EventBus.junk_scooped.emit(type_id, global_position)

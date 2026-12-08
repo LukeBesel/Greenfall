@@ -736,6 +736,7 @@ func _build_arm(side: float) -> Node3D:
 		orient.add_child(tip)
 		_part(tip, _slot(VARIANTS.get(variant, VARIANTS["aurora"]), "finger_tip"))
 		f.set_meta("dir", Vector2(cos(a), sin(a)))
+		f.set_meta("side", side)  # [scoop] each claw opens on its own
 		_claws.append(f)
 	shoulder.set_meta("elbow", elbow)
 	shoulder.set_meta("wrist", wrist)
@@ -824,63 +825,8 @@ func _process(delta: float) -> void:
 	if _mats.has("glow_soft"):
 		(_mats["glow_soft"] as StandardMaterial3D).emission_energy_multiplier = GLOW_SOFT_E * core_glow
 	_flash = maxf(0.0, _flash - delta * 2.0)
-	# Arms: reach forward and pinch while scooping; the right claw projects a small tractor beam.
-	_scoop_amt = move_toward(_scoop_amt, 1.0 if _scoop_t > 0.0 else 0.0, delta * 5.0)
-	_scoop_t = maxf(0.0, _scoop_t - delta)
-	var s: float = _t * 8.0
-	# [hero v2] Idle: arms out and a little up and forward, elbows bent (the portrait's reaching pose).
-	# [art2] The arms trail behind under way and swing through when he stops (_arm_lag).
-	_arm_r.rotation.x = lerpf(ARM_REST.x + 0.08 * sin(_t * 1.3) + _arm_lag, -0.9 + sin(s) * 0.15, _scoop_amt)
-	_arm_l.rotation.x = lerpf(ARM_REST.x + 0.08 * sin(_t * 1.3 + 1.0) + _arm_lag * 0.9, -0.5 + sin(s + 1.5) * 0.12, _scoop_amt * 0.7)
-	_arm_r.rotation.z = lerpf(ARM_REST.z + 0.04 * sin(_t * 0.9), -0.25, _scoop_amt)
-	_arm_l.rotation.z = lerpf(-ARM_REST.z - 0.04 * sin(_t * 0.9 + 0.7), 0.0, _scoop_amt * 0.7)
-	var elbow_r: Node3D = _arm_r.get_meta("elbow")
-	var elbow_l: Node3D = _arm_l.get_meta("elbow")
-	elbow_r.rotation.x = lerpf(ARM_REST.y, 0.0, _scoop_amt)
-	elbow_l.rotation.x = lerpf(ARM_REST.y, 0.0, _scoop_amt * 0.7)
-	_carry = move_toward(_carry, 1.0 if carrying else 0.0, delta * 5.0)
-	if _carry > 0.0:
-		# [v6feel] Arms up and a little out, steadying the stack; the scooping arm still does its job.
-		var ce: float = _carry * _carry * (3.0 - 2.0 * _carry)
-		var up_r: float = ce * (1.0 - _scoop_amt)
-		var up_l: float = ce * (1.0 - _scoop_amt * 0.7)
-		_arm_r.rotation.x = lerpf(_arm_r.rotation.x, -2.7 + sin(_t * 2.4) * 0.03, up_r)
-		_arm_l.rotation.x = lerpf(_arm_l.rotation.x, -2.7 + sin(_t * 2.4 + 0.6) * 0.03, up_l)
-		_arm_r.rotation.z = lerpf(_arm_r.rotation.z, 0.22, up_r)
-		_arm_l.rotation.z = lerpf(_arm_l.rotation.z, -0.22, up_l)
-		elbow_r.rotation.x = lerpf(elbow_r.rotation.x, 0.0, up_r)  # straight arms under the load
-		elbow_l.rotation.x = lerpf(elbow_l.rotation.x, 0.0, up_l)
-	_hold = move_toward(_hold, 1.0 if holding else 0.0, delta * 3.0)
-	if _hold > 0.0:
-		var e: float = _hold * _hold * (3.0 - 2.0 * _hold)
-		_arm_r.rotation.x = lerpf(_arm_r.rotation.x, -1.25 + sin(_t * 1.6) * 0.03, e)
-		_arm_r.rotation.z = lerpf(_arm_r.rotation.z, 0.35, e)
-		var elbow_h: Node3D = _arm_r.get_meta("elbow")
-		elbow_h.rotation.x = lerpf(elbow_h.rotation.x, 0.9, e)
-	var pet_e: float = _pet_env(delta)
-	if pet_e > 0.0:
-		# [fauna2] Petting: the right claw reaches down and forward and strokes; the left arm lifts a
-		# little in sympathy, the elbow softens.
-		var stroke: float = sin(_t * 5.5)
-		_arm_r.rotation.x = lerpf(_arm_r.rotation.x, -0.78 + stroke * 0.12, pet_e)
-		_arm_r.rotation.z = lerpf(_arm_r.rotation.z, -0.12 + stroke * 0.05, pet_e)
-		_arm_l.rotation.x = lerpf(_arm_l.rotation.x, -0.25, pet_e * 0.6)
-		var elbow_p: Node3D = _arm_r.get_meta("elbow")
-		elbow_p.rotation.x = lerpf(elbow_p.rotation.x, 0.35 + stroke * 0.08, pet_e)
-	if absf(_air_arm) > 0.01 and _carry < 0.5:
-		# [a1] In a hop: arms pressed down and back while he rises, floating up and out as he falls.
-		var aa: float = _air_arm * (1.0 - _scoop_amt)
-		_arm_r.rotation.x += -aa * 0.55 if aa > 0.0 else -aa * 0.35
-		_arm_l.rotation.x += -aa * 0.55 if aa > 0.0 else -aa * 0.35
-		_arm_r.rotation.z += maxf(aa, 0.0) * 0.75
-		_arm_l.rotation.z -= maxf(aa, 0.0) * 0.75
-		elbow_r.rotation.x = lerpf(elbow_r.rotation.x, -0.25, clampf(aa, 0.0, 1.0))
-		elbow_l.rotation.x = lerpf(elbow_l.rotation.x, -0.25, clampf(aa, 0.0, 1.0))
-	for f: Node3D in _claws:
-		var dir: Vector2 = f.get_meta("dir")
-		var open: float = (0.5 + 0.5 * sin(s * 1.5)) if _scoop_amt > 0.1 else lerpf(0.2, 0.9, _hold)
-		open = lerpf(open, 0.55 + 0.15 * sin(_t * 5.5), pet_e)
-		f.rotation = Vector3(-dir.y, dir.x, 0) * open * 0.6
+	# Arms: rest, the scoop's reach / grab / pull, carrying, the map, petting, a hop ([scoop] _update_arms).
+	var pet_e: float = _update_arms(delta)
 	_update_ground(delta)
 	_update_beam(delta)
 	_update_hopper(delta)
@@ -1205,10 +1151,7 @@ func _update_beam(delta: float) -> void:
 	if _spark_t <= 0.0:
 		_spark_t = 0.16
 		Vfx.burst("sparkle", b, VARIANTS[variant]["glow"], 0.1)
-	# Aim the right arm toward the target.
-	var local: Vector3 = _float.global_transform.affine_inverse() * b
-	var reach: float = clampf(-atan2(local.y - 0.4, -local.z) , -1.4, 0.3)
-	_arm_r.rotation.x = lerpf(_arm_r.rotation.x, reach - 0.3, _beam_amt)
+	# [scoop] The right arm aims at the target in _update_arms (_aim_pose), on its springs.
 
 
 ## World position just above the raised right claw (where the hologram sits).
@@ -1218,13 +1161,381 @@ func hand_point() -> Vector3:
 
 func set_scooping(active: bool) -> void:
 	if active:
-		_scoop_t = 0.15
+		_scoop_t = maxf(_scoop_t, 0.15)
+
+
+# --- [scoop] The scoop, carrying and the arms --------------------------------------------------------
+# Scooping is his core action, done thousands of times, so it is acted, not waved. As the scoop
+# starts he draws the claw back and settles a little, then reaches. Each piece Patch takes
+# (scoop_take) is one grab, timed to the pickup's flight (PickupFx): the open claw points at the
+# piece and lifts with it while the beam draws it up, snaps shut as it reaches the palm, and hauls
+# it in to the chest hopper while the body dips under the weight; the chest takes it with a squash
+# through the body and the arm goes back out for the next. Heavier pieces (a bite of a heap, a whole
+# big piece) dip deeper and pull slower; quick scooping pulls shorter. Held with nothing in reach,
+# the arm sweeps slowly over the ground ahead; with a full chest it rests tucked in. Let go and the
+# arms swing back to rest, a little past it, and settle.
+# The scoop pose is an offset from the rest pose, on springs (_pose_r / _pose_l), so a new take, a
+# release, the carry or a hop never pops, and the rest pose (idle, the run's trailing arms) is the
+# same as before whenever he is not scooping. Carrying bales: the arms sway with his acceleration
+# and the load comes down with a heavier step when he stops (_carry_motion).
+const SCOOP_ANTIC_S := 0.1          # the draw-back before the first reach (s)
+const SCOOP_GRAB_U := 0.55          # share of the pickup's flight when the piece reaches the palm (PickupFx's pull)
+const SCOOP_GULP_U := 0.97          # ... and when it drops into the hopper (PickupFx pops the hopper there)
+const SCOOP_SEARCH_AFTER := 0.45    # s without a take or a beam before the arm starts to search
+const SCOOP_SEARCH_PERIOD := 3.2    # s for one slow sweep across and back
+## Right-arm poses: x = shoulder pitch (+ raises the forearm), y = shoulder yaw (+ inward, across
+## him), z = roll (+ elbow out), w = elbow (+ forearm up). The left arm mirrors y and z.
+## From the play camera (behind him) an arm in front of his chest is hidden by the body: the grab
+## reads as the arm out to the side, open, then a sweep in across to the hopper (_reach_out, POSE_PULL).
+const POSE_COCK := Vector4(0.12, -0.3, 0.42, 0.0)       # drawn back and out a little (anticipation)
+const POSE_LIFT := Vector4(-0.05, -0.35, 0.3, 0.35)     # out to the side, forearm level: lifting with the beam
+const POSE_PULL := Vector4(0.35, 0.7, 0.3, -0.2)        # the claw swept in just in front of the chest hopper, clear of the body
+const POSE_TUCK := Vector4(0.15, 0.45, 0.12, -0.35)     # a full chest: resting in, claw shut
+const POSE_BRACE_L := Vector4(-0.42, 0.12, 0.26, -0.2)  # the left arm ready beside him
+const POSE_TAKE_L := Vector4(0.05, 0.42, 0.14, -0.15)   # the left claw comes in to meet the piece
+const ELBOW_R := Vector3(0.36, 0.41, -0.04)  # the right elbow in float space: aims start here
+const REACH_SPOT := Vector3(0.22, -0.02, -2.0)  # where the scoop reaches with no beam (float space, on the ground)
+var _pose_r := Vector4.ZERO   # sprung offset from the rest pose
+var _pose_rv := Vector4.ZERO
+var _pose_l := Vector4.ZERO
+var _pose_lv := Vector4.ZERO
+var _claw_r := Vector2(0.2, 0.0)   # claw opening (0 shut .. 1 wide) and its speed
+var _claw_l := Vector2(0.2, 0.0)
+var _body := Vector2.ZERO     # whole-body lean from the hover ring (_root): x forward, y to his right (rad)
+var _body_v := Vector2.ZERO
+var _sc_on: bool = false
+var _antic: float = 0.0
+var _release_t: float = 9.0   # s since the scoop was let go
+var _take_t: float = 9.0      # s since the current grab began
+var _take_dur: float = 0.4
+var _take_w: float = 0.0
+var _take_aim := REACH_SPOT   # the piece on the ground (float space), latched as the grab begins
+var _take_gap: float = 0.6    # smoothed s between grabs
+var _grabbed: bool = true
+var _gulps: Array[Vector2] = []   # pieces on their way to the hopper: x = s left, y = weight
+var _idle_scoop: float = 0.0      # s with the scoop held and nothing taken or beamed
+var _search_ph: float = PI * 0.5
+var _fill_ratio: float = 0.0
+var _cw := Vector2.ZERO       # the load's sway on the carrying arms: x pitch, y roll
+var _cw_v := Vector2.ZERO
+var _cv_pos := Vector3.INF
+var _cv_dt: float = 0.0
+var _cv_vel := Vector3.ZERO   # his velocity in his own frame (m/s), from his position
+var _cv_acc := Vector3.ZERO
+var _cv_moving: bool = false
+
+
+## [scoop] Patch took a piece (Patch._take_piece): one grab. `weight` 0 (a light scrap) .. 1 (a heavy
+## bite of a heap or a whole big piece). `dur` is the pickup's flight time (PickupFx.launch), so the
+## claw shuts as the piece reaches it and the body takes it as it drops into the hopper. Pieces taken
+## in the same pulse (Multi-Lock, a cluster) are one grab.
+func scoop_take(weight: float = 0.5, dur: float = 0.4) -> void:
+	var w: float = clampf(weight, 0.0, 1.0)
+	dur = clampf(dur, 0.15, 2.0)
+	_scoop_t = maxf(_scoop_t, 0.2)
+	_idle_scoop = 0.0
+	if not _gulps.is_empty() and absf(_gulps[-1].x - dur * SCOOP_GULP_U) < 0.04:
+		_gulps[-1] = Vector2(_gulps[-1].x, maxf(_gulps[-1].y, w))
+	elif _gulps.size() < 8:
+		_gulps.append(Vector2(dur * SCOOP_GULP_U, w))
+	if _take_t < 0.06:
+		_take_w = maxf(_take_w, w)
+		return
+	if _take_t < 1.5:
+		_take_gap = lerpf(_take_gap, _take_t, 0.5)
+	_take_t = 0.0
+	_take_dur = dur
+	_take_w = w
+	_grabbed = false
+	_take_aim = _reach_target()
+
+
+## [scoop] True while a grab is under way (reach, grab or pull).
+func is_grabbing() -> bool:
+	return _take_t < _take_dur
+
+
+## Where the right claw reaches: the beam's target (float space), else the ground ahead.
+func _reach_target() -> Vector3:
+	if _beam_target != null and is_inside_tree():
+		return _float.global_transform.affine_inverse() * (_beam_target as Vector3)
+	return REACH_SPOT
+
+
+## Out to his side and a little forward, pitched down toward the piece (`aim`): the open claw
+## before a grab, seen beside his body from behind.
+static func _reach_out(aim: Vector4) -> Vector4:
+	return Vector4(clampf(aim.x, -0.7, 0.15) * 0.8 - 0.05, -0.45 + 0.3 * clampf(aim.y, -0.45, 0.6), 0.35, 0.1)
+
+
+## The right-arm pose that points the forearm and open palm at `p` (float space).
+static func _aim_pose(p: Vector3) -> Vector4:
+	var d: Vector3 = p - ELBOW_R
+	var flat: float = maxf(Vector2(d.x, d.z).length(), 0.05)
+	return Vector4(clampf(atan2(d.y, flat), -1.2, 0.45), clampf(atan2(-d.x, -d.z), -0.45, 0.6), -0.06, 0.06)
+
+
+## A damped spring step (semi-implicit, sub-stepped so a long frame cannot blow up): returns [x, v].
+static func _spring4(x: Vector4, v: Vector4, to: Vector4, w: float, z: float, dt: float) -> Array:
+	var n: int = maxi(1, ceili(dt * w / 0.4))
+	var h: float = dt / n
+	for i: int in n:
+		v += ((to - x) * (w * w) - v * (2.0 * z * w)) * h
+		x += v * h
+	return [x, v]
+
+
+static func _spring1(xv: Vector2, to: float, w: float, z: float, dt: float) -> Vector2:
+	var r: Array = _spring4(Vector4(xv.x, 0, 0, 0), Vector4(xv.y, 0, 0, 0), Vector4(to, 0, 0, 0), w, z, dt)
+	return Vector2((r[0] as Vector4).x, (r[1] as Vector4).x)
+
+
+## The claw shuts on the piece: the weight comes onto him (he dips and pitches into it, the arm sags
+## before it hauls the piece in).
+func _grab(w: float) -> void:
+	_claw_r.y -= 3.0
+	_bob_v -= 0.2 + 0.5 * w
+	_body_v.x += 0.25 + 0.45 * w
+	_pose_rv.x -= 0.8 + 1.8 * w
+
+
+## The piece drops into the hopper: a squash through the body as the chest takes it (PickupFx pops
+## the hopper light at the same moment), and he straightens.
+func _gulp(w: float) -> void:
+	_bob_v -= 0.16 + 0.3 * w
+	_body_v.x -= 0.15 + 0.2 * w
+
+
+## Arms, claws and the scoop's body lean for this frame; returns the petting envelope (head tilt).
+func _update_arms(delta: float) -> float:
+	var dt: float = minf(delta, 0.1)
+	var on: bool = _scoop_t > 0.0
+	_scoop_t = maxf(0.0, _scoop_t - delta)
+	_scoop_amt = move_toward(_scoop_amt, 1.0 if on else 0.0, delta * 5.0)
+	if on and not _sc_on:
+		_antic = SCOOP_ANTIC_S if _release_t > 0.3 else 0.0  # picked straight back up: no second draw-back
+		_bob_v -= 0.2
+		_idle_scoop = 0.0
+	elif _sc_on and not on:
+		_release_t = 0.0
+	_sc_on = on
+	_release_t += delta
+	_antic = maxf(0.0, _antic - delta)
+	_take_t += delta
+	var u: float = _take_t / _take_dur
+	if on and _beam_target == null and u >= 1.0:
+		_idle_scoop += delta
+	else:
+		_idle_scoop = 0.0
+	for i: int in range(_gulps.size() - 1, -1, -1):
+		var g: Vector2 = _gulps[i]
+		g.x -= delta
+		if g.x <= 0.0:
+			_gulps.remove_at(i)
+			_gulp(g.y)
+		else:
+			_gulps[i] = g
+	# [hero v2] Rest: arms out and a little up and forward, elbows bent; [art2] they trail under way
+	# and swing through when he stops (_arm_lag).
+	var rest_r := Vector4(ARM_REST.x + 0.08 * sin(_t * 1.3) + _arm_lag, 0.0, ARM_REST.z + 0.04 * sin(_t * 0.9), ARM_REST.y)
+	var rest_l := Vector4(ARM_REST.x + 0.08 * sin(_t * 1.3 + 1.0) + _arm_lag * 0.9, 0.0, ARM_REST.z + 0.04 * sin(_t * 0.9 + 0.7), ARM_REST.y)
+	var to_r: Vector4 = rest_r
+	var to_l: Vector4 = rest_l
+	var cr: float = 0.2
+	var cl: float = 0.2
+	var w_r: float = 14.0
+	var z_r: float = 0.8
+	var w_c: float = 22.0
+	var z_c: float = 0.7
+	var body_to := Vector2.ZERO
+	var w_b: float = 8.0
+	var z_b: float = 0.6
+	if on:
+		var lag: Vector4 = Vector4(_arm_lag * 0.3, 0.0, 0.0, 0.0)
+		var brace: Vector4 = POSE_BRACE_L + lag
+		to_l = brace
+		cl = 0.45
+		if _antic > 0.0:
+			to_r = POSE_COCK
+			to_l = brace + Vector4(0.12, -0.06, 0.06, 0.12)
+			cr = 0.7
+			w_r = 22.0
+			body_to = Vector2(-0.035, -0.01)
+		elif u < SCOOP_GRAB_U:
+			# Reach: the open palm points at the piece, then lifts with it as the beam draws it up.
+			if u < 0.15 and _beam_target != null:
+				_take_aim = _reach_target()
+			var lift: float = smoothstep(0.18, SCOOP_GRAB_U, u)
+			to_r = _reach_out(_aim_pose(_take_aim)).lerp(POSE_LIFT, lift * 0.6) + lag
+			to_l = brace + Vector4(0.1, -0.08, 0.1, 0.0)  # the other arm swings back a little, for balance
+			cr = 0.95
+			w_r = 17.0
+			z_r = 0.62
+			body_to = Vector2(0.07 + 0.04 * _take_w, 0.035)
+		elif u < 1.0:
+			# Grab: the claw snaps shut on it and hauls it in to the hopper; the left claw comes to meet it.
+			if not _grabbed:
+				_grabbed = true
+				_grab(_take_w)
+			# A lone grab sweeps all the way in; a run of quick takes settles into a shorter working pump.
+			var amp: float = clampf((_take_gap - 0.1) / 0.5, 0.45, 1.0)
+			to_r = _reach_out(_aim_pose(_take_aim)).lerp(POSE_PULL, amp)
+			to_l = brace.lerp(POSE_TAKE_L, amp * 0.8)
+			cr = -0.03 if u < SCOOP_GULP_U else 0.3
+			cl = 0.15
+			w_r = lerpf(15.0, 10.0, _take_w * _take_w)
+			if u < SCOOP_GRAB_U + 0.15:
+				w_c = 55.0
+				z_c = 0.45
+			body_to = Vector2(0.03, 0.0)
+		elif _beam_target != null or _idle_scoop < SCOOP_SEARCH_AFTER:
+			# Back out, open, for the next one; with no takes, following a beam (a weld, a cinematic).
+			var aim_b: Vector4 = _aim_pose(_reach_target())
+			to_r = (_reach_out(aim_b) if _take_t < 1.5 else aim_b) + lag
+			cr = 0.65
+			w_r = 12.0
+			body_to = Vector2(0.05, 0.02)
+		elif _fill_ratio >= 1.0:
+			to_r = POSE_TUCK
+			to_l = brace.lerp(POSE_TAKE_L, 0.4)
+			cr = 0.05
+			cl = 0.1
+			w_r = 6.0
+			body_to = Vector2(0.01, 0.0)
+		else:
+			# Nothing in reach: a slow sweep over the ground ahead, the body following it a little.
+			_search_ph += dt * TAU / SCOOP_SEARCH_PERIOD
+			var sw: float = sin(_search_ph)  # 1: out at his side .. -1: in front of him
+			to_r = Vector4(-0.3 + 0.05 * cos(_search_ph * 2.0), -0.2 - 0.35 * sw, 0.26 + 0.06 * sw, 0.1) + lag
+			to_l = brace + Vector4(0.05 * sw, 0.0, 0.06 * sw, 0.0)
+			cr = 0.55
+			w_r = 6.0
+			z_r = 0.95
+			body_to = Vector2(0.05, 0.03 * sw)
+	else:
+		_search_ph = PI * 0.5  # a search starts out at his side, where the last reach was
+		if _release_t < 0.9:
+			w_r = 9.0  # back to rest, a little past it, and settle
+			z_r = 0.45
+			z_b = 0.45
+	var r: Array = _spring4(_pose_r, _pose_rv, to_r - rest_r, w_r, z_r, dt)
+	_pose_r = r[0]
+	_pose_rv = r[1]
+	var w_l: float = 12.0 if on else w_r
+	r = _spring4(_pose_l, _pose_lv, to_l - rest_l, w_l, maxf(z_r, 0.6) if on else z_r, dt)
+	_pose_l = r[0]
+	_pose_lv = r[1]
+	_claw_r = _spring1(_claw_r, cr, w_c, z_c, dt)
+	_claw_r.x = clampf(_claw_r.x, -0.08, 1.1)
+	_claw_l = _spring1(_claw_l, cl, 20.0, 0.75, dt)
+	_claw_l.x = clampf(_claw_l.x, -0.05, 1.1)
+	r = _spring4(Vector4(_body.x, _body.y, 0, 0), Vector4(_body_v.x, _body_v.y, 0, 0), Vector4(body_to.x, body_to.y, 0, 0), w_b, z_b, dt)
+	_body = Vector2((r[0] as Vector4).x, (r[0] as Vector4).y).clamp(Vector2(-0.12, -0.08), Vector2(0.2, 0.08))
+	_body_v = Vector2((r[1] as Vector4).x, (r[1] as Vector4).y)
+	_root.rotation = Vector3(-_body.x, 0.0, -_body.y)
+	var pr: Vector4 = rest_r + _pose_r
+	var pl: Vector4 = rest_l + _pose_l
+	_arm_r.rotation = Vector3(pr.x, pr.y, pr.z)
+	_arm_l.rotation = Vector3(pl.x, -pl.y, -pl.z)
+	var elbow_r: Node3D = _arm_r.get_meta("elbow")
+	var elbow_l: Node3D = _arm_l.get_meta("elbow")
+	elbow_r.rotation.x = pr.w
+	elbow_l.rotation.x = pl.w
+	_carry_motion(dt)
+	_carry = move_toward(_carry, 1.0 if carrying else 0.0, delta * 5.0)
+	if _carry > 0.0:
+		# [v6feel] Arms up and a little out, steadying the stack; the scooping arm still does its job.
+		# [scoop] The load sways on them with his acceleration (_cw).
+		var ce: float = _carry * _carry * (3.0 - 2.0 * _carry)
+		var up_r: float = ce * (1.0 - _scoop_amt)
+		var up_l: float = ce * (1.0 - _scoop_amt * 0.7)
+		_arm_r.rotation.x = lerpf(_arm_r.rotation.x, -2.7 + sin(_t * 2.4) * 0.03 + _cw.x, up_r)
+		_arm_l.rotation.x = lerpf(_arm_l.rotation.x, -2.7 + sin(_t * 2.4 + 0.6) * 0.03 + _cw.x, up_l)
+		_arm_r.rotation.z = lerpf(_arm_r.rotation.z, 0.22 + _cw.y, up_r)
+		_arm_l.rotation.z = lerpf(_arm_l.rotation.z, -0.22 + _cw.y, up_l)
+		elbow_r.rotation.x = lerpf(elbow_r.rotation.x, 0.0, up_r)  # straight arms under the load
+		elbow_l.rotation.x = lerpf(elbow_l.rotation.x, 0.0, up_l)
+	_hold = move_toward(_hold, 1.0 if holding else 0.0, delta * 3.0)
+	if _hold > 0.0:
+		var e: float = _hold * _hold * (3.0 - 2.0 * _hold)
+		_arm_r.rotation.x = lerpf(_arm_r.rotation.x, -1.25 + sin(_t * 1.6) * 0.03, e)
+		_arm_r.rotation.z = lerpf(_arm_r.rotation.z, 0.35, e)
+		elbow_r.rotation.x = lerpf(elbow_r.rotation.x, 0.9, e)
+	var pet_e: float = _pet_env(delta)
+	if pet_e > 0.0:
+		# [fauna2] Petting: the right claw reaches down and forward and strokes; the left arm lifts a
+		# little in sympathy, the elbow softens.
+		var stroke: float = sin(_t * 5.5)
+		_arm_r.rotation.x = lerpf(_arm_r.rotation.x, -0.78 + stroke * 0.12, pet_e)
+		_arm_r.rotation.z = lerpf(_arm_r.rotation.z, -0.12 + stroke * 0.05, pet_e)
+		_arm_l.rotation.x = lerpf(_arm_l.rotation.x, -0.25, pet_e * 0.6)
+		elbow_r.rotation.x = lerpf(elbow_r.rotation.x, 0.35 + stroke * 0.08, pet_e)
+	if absf(_air_arm) > 0.01 and _carry < 0.5:
+		# [a1] In a hop: arms pressed down and back while he rises, floating up and out as he falls.
+		var aa: float = _air_arm * (1.0 - _scoop_amt)
+		_arm_r.rotation.x += -aa * 0.55 if aa > 0.0 else -aa * 0.35
+		_arm_l.rotation.x += -aa * 0.55 if aa > 0.0 else -aa * 0.35
+		_arm_r.rotation.z += maxf(aa, 0.0) * 0.75
+		_arm_l.rotation.z -= maxf(aa, 0.0) * 0.75
+		elbow_r.rotation.x = lerpf(elbow_r.rotation.x, -0.25, clampf(aa, 0.0, 1.0))
+		elbow_l.rotation.x = lerpf(elbow_l.rotation.x, -0.25, clampf(aa, 0.0, 1.0))
+	for f: Node3D in _claws:
+		var dir: Vector2 = f.get_meta("dir")
+		var open: float = _claw_r.x if float(f.get_meta("side", 1.0)) > 0.0 else _claw_l.x
+		open = lerpf(open, 0.9, _hold)
+		open = lerpf(open, 0.55 + 0.15 * sin(_t * 5.5), pet_e)
+		f.rotation = Vector3(-dir.y, dir.x, 0) * open * 0.6
+	return pet_e
+
+
+## [scoop] Carrying: his acceleration in his own frame, from his position (Patch moves him in physics
+## ticks; a render frame without a move adds up until the next one), swings the load on the arms
+## (_cw: lags back as he sets off, swings forward as he brakes, out in a turn), and when he comes to a
+## stop with bales up the load settles through him: a deeper dip and a rock forward.
+func _carry_motion(dt: float) -> void:
+	if is_inside_tree():
+		var gp: Vector3 = global_position
+		_cv_dt += dt
+		if _cv_pos == Vector3.INF:
+			_cv_pos = gp
+			_cv_dt = 0.0
+		elif gp.distance_squared_to(_cv_pos) > 1e-10:
+			var moved: Vector3 = global_transform.basis.inverse() * (gp - _cv_pos)
+			moved.y = 0.0  # hops and steps are not the load swinging
+			if moved.length() > 2.0 or _cv_dt > 0.25:
+				_cv_acc = Vector3.ZERO  # a jump in place (a teleport, a long hitch): no swing from it
+				_cv_vel = Vector3.ZERO
+			else:
+				var v: Vector3 = moved / maxf(_cv_dt, 0.004)
+				_cv_acc = _cv_acc.lerp(((v - _cv_vel) / maxf(_cv_dt, 0.004)).limit_length(40.0), 0.5)
+				_cv_vel = v
+			_cv_pos = gp
+			_cv_dt = 0.0
+		elif _cv_dt > 0.12 and _cv_vel != Vector3.ZERO:
+			_cv_acc = Vector3.ZERO
+			_cv_vel = Vector3.ZERO
+		_cv_acc = _cv_acc.lerp(Vector3.ZERO, clampf(dt * 3.0, 0.0, 1.0))
+	var speed: float = Vector2(_cv_vel.x, _cv_vel.z).length()
+	if speed > 1.2:
+		_cv_moving = true
+	elif _cv_moving and speed < 0.4:
+		_cv_moving = false
+		if _carry > 0.5:
+			_bob_v -= 0.7
+			_body_v.x += 0.4
+			_cw_v.x += 0.9
+	# + pitch swings the raised arms forward and down (braking), - back and up (setting off).
+	var to := Vector2(clampf(_cv_acc.z * 0.011, -0.16, 0.16), clampf(-_cv_acc.x * 0.01, -0.12, 0.12)) * (1.0 if _carry > 0.0 else 0.0)
+	var r: Array = _spring4(Vector4(_cw.x, _cw.y, 0, 0), Vector4(_cw_v.x, _cw_v.y, 0, 0), Vector4(to.x, to.y, 0, 0), 6.5, 0.4, dt)
+	_cw = Vector2((r[0] as Vector4).x, (r[0] as Vector4).y).clamp(Vector2(-0.3, -0.22), Vector2(0.3, 0.22))
+	_cw_v = Vector2((r[1] as Vector4).x, (r[1] as Vector4).y)
 
 
 func set_fill(ratio: float, band: Array) -> void:
 	if _fill_bar == null:
 		return
 	_fill_bar.scale.x = clampf(ratio, 0.01, 1.1)
+	_fill_ratio = ratio  # [scoop] a full chest: the arm rests tucked in instead of searching
 	var m: StandardMaterial3D = _fill_bar.material_override
 	hopper_pulse(0.3)
 	if ratio > float(band[1]) + 0.0001:

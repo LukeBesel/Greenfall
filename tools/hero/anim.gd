@@ -73,6 +73,7 @@ func _ready() -> void:
 	_cam.current = true
 	_len = {"idle": 150, "startstop": 96, "turn": 96, "scoop": 90, "carry": 110, "hop": 66, "react": 110}.get(_clip, 60)
 	seed(7)
+	_scoop_setup()
 
 
 ## What the stick says at frame f of the clip: [direction (world, unit or zero), scoop, carry].
@@ -90,23 +91,12 @@ func _script(f: int) -> void:
 			elif f < 80:
 				_want = Vector3(-1, 0, 0)
 		"scoop":
-			if f == 10:
-				_m.set_scooping(true)
-				_m.shudder(0.15)
-			if f > 10 and f < 60:
-				_m.set_scooping(true)
-				_m.beam_at(_holder.global_position + Vector3(1.1, 0.15, 0.2))
-			if f == 60:
-				_m.beam_at(null)
-			if f in [24, 36, 48]:
-				_m.eye_flash(0.35)
-				_m.hopper_pulse(0.6)
-				_m.squash(0.08)
+			_scoop_script(f)
 		"carry":
-			_m.carrying = f >= 10 and f < 90
-			if f == 10 or f == 90:
+			_m.carrying = f >= 10 and f < 100
+			if f == 10 or f == 100:
 				_m.squash(0.2)
-			if f >= 30 and f < 70:
+			if (f >= 24 and f < 58) or (f >= 70 and f < 84):
 				_want = Vector3(1, 0, 0)
 		"hop":
 			if f >= 4 and f < 50:
@@ -173,8 +163,23 @@ func _process(delta: float) -> void:
 	if _f >= 0:
 		_script(_f)
 	_step(delta)
+	_process_bales()
 	var c: Vector3 = Vector3(_holder.position.x, 0.0, _holder.position.z)
-	if _cam_mode == "play":
+	if _cam_mode == "game":
+		# [scoop] The real follow camera (planet/sphere/sphere_cam.gd): 6.2 m behind the way he faces,
+		# 18 degrees down, looking at 1.1 m over him, 70 degree lens.
+		var back: Vector3 = _holder.global_basis.z
+		back.y = 0.0
+		back = back.normalized()
+		var focus: Vector3 = c + Vector3(0, 1.1, 0)
+		_cam.fov = 70.0
+		_cam.position = focus + back * 6.2 * cos(0.32) + Vector3(0, 6.2 * sin(0.32), 0)
+		_cam.look_at(focus, Vector3.UP)
+	elif _cam_mode == "near":
+		# [scoop] Close, from his front right (in the scoop clip he faces +X): the scooping arm and the chest.
+		_cam.position = c + Vector3(2.0, 1.25, 3.4)
+		_cam.look_at(c + Vector3(0.5, 0.62, 0), Vector3.UP)
+	elif _cam_mode == "play":
 		# from behind and above, as the game camera sits when he runs toward +X
 		_cam.position = c + Vector3(-4.2, 3.4, 1.2)
 		_cam.look_at(c + Vector3(0, 0.7, 0), Vector3.UP)
@@ -182,3 +187,102 @@ func _process(delta: float) -> void:
 		_cam.position = c + Vector3(0.6, 1.25, 6.2)
 		_cam.look_at(c + Vector3(0, 0.95, 0), Vector3.UP)
 	_f += 1
+
+
+# --- [scoop] scoop and carry clips ------------------------------------------------------------------
+# --cam=game is the play camera (6.2 m behind him, 18 degrees down, 70 degree lens).
+# scoop (5.7 s): the scoop pressed at frame 10 and held; four heavy bites of a heap 2.3 m ahead at the
+# game's base rhythm (3 a second, a bite of 1.22 like SphereField.bite), a second with nothing in
+# reach (the searching sweep), a whole big piece, two light scraps, then let go at frame 140.
+# carry: two bales ride over him (CarryPoint), he sets off, stops, sets off again and stops.
+var _fx: PickupFx
+var _heap: MeshInstance3D
+var _loose: Dictionary = {}   # frame -> the piece lying there until that take
+var _arrive: Dictionary = {}  # frame -> chest fill when the piece lands (Patch._piece_arrived)
+var _fill: float = 0.0
+var _bales: Array[MeshInstance3D] = []
+const SCOOP_TAKES := {10: [0.81, 2.3, 0.05], 20: [0.81, 2.3, -0.1], 30: [0.81, 2.25, 0.12], 40: [0.81, 2.3, 0.0], 92: [1.0, 1.9, -0.35], 112: [0.15, 1.6, 0.25], 122: [0.15, 1.7, -0.05]}
+
+
+func _scoop_setup() -> void:
+	if _clip == "scoop":
+		_len = 172
+		_holder.rotation.y = -PI * 0.5  # faces +X, so --cam=play is behind him and --cam=side is his right
+		_yaw_to = _holder.rotation.y
+		_fx = PickupFx.new()
+		_fx.model = _m
+		_holder.add_child(_fx)
+		var dirt := StandardMaterial3D.new()
+		dirt.albedo_color = Color(0.42, 0.36, 0.3)
+		dirt.roughness = 0.95
+		_heap = MeshInstance3D.new()
+		var sm := SphereMesh.new()
+		sm.radius = 0.55
+		sm.height = 0.6
+		_heap.mesh = sm
+		_heap.material_override = dirt
+		_heap.position = Vector3(2.75, 0.05, 0.0)
+		add_child(_heap)
+		for f: int in SCOOP_TAKES:
+			var spec: Array = SCOOP_TAKES[f]
+			if float(spec[0]) > 0.9 or float(spec[0]) < 0.3:
+				var mi := MeshInstance3D.new()
+				mi.mesh = _piece_mesh(float(spec[0]))
+				mi.position = Vector3(float(spec[1]) + 0.45, (mi.mesh as BoxMesh).size.y * 0.5, float(spec[2]))
+				mi.rotation.y = f * 0.7
+				add_child(mi)
+				_loose[f] = mi
+	elif _clip == "carry":
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = Color(0.55, 0.5, 0.42)
+		mat.roughness = 0.9
+		for i: int in 2:
+			var b := MeshInstance3D.new()
+			var bm := BoxMesh.new()
+			bm.size = Vector3.ONE * 0.5
+			b.mesh = bm
+			b.material_override = mat
+			b.visible = false
+			_holder.add_child(b)
+			_bales.append(b)
+
+
+func _piece_mesh(w: float) -> BoxMesh:
+	var bm := BoxMesh.new()
+	bm.size = Vector3(1.0, 0.7, 0.85) * lerpf(0.16, 0.4, w * w)
+	return bm
+
+
+func _scoop_script(f: int) -> void:
+	if f >= 10 and f < 140:
+		_m.set_scooping(true)
+	if f == 10:
+		_m.shudder(0.15)
+	if SCOOP_TAKES.has(f):
+		var spec: Array = SCOOP_TAKES[f]
+		var w: float = float(spec[0])
+		var big: bool = w > 0.9
+		var dur: float = 0.52 if big else 0.4
+		var fwd: Vector3 = -_holder.global_basis.z
+		var right: Vector3 = _holder.global_basis.x
+		var mesh: BoxMesh = _piece_mesh(w)
+		var at: Vector3 = _holder.global_position + fwd * (float(spec[1]) + 0.25) - right * float(spec[2]) + Vector3(0, mesh.size.y * 0.5 + (0.2 if w > 0.5 and not big else 0.0), 0)
+		if _loose.has(f):
+			at = (_loose[f] as Node3D).global_position
+			(_loose[f] as Node3D).visible = false
+		_m.scoop_take(w, dur)  # what Patch._take_piece does
+		_fx.launch(mesh, Transform3D(Basis(Vector3.UP, f * 0.7), at), dur, big, Color(0.6, 0.55, 0.45))
+		_fill += w * 1.5 / 12.0
+		_arrive[f + int(round(dur * 30.0))] = _fill
+	if _arrive.has(f):
+		_m.set_fill(_arrive[f], [0.9, 1.0])
+
+
+func _process_bales() -> void:
+	if _bales.is_empty():
+		return
+	var top: Vector3 = CarryPoint.of(_m, _holder)
+	var fr: Transform3D = CarryPoint.frame(_m, _holder)
+	for i: int in _bales.size():
+		_bales[i].visible = _m.carrying
+		_bales[i].transform = fr * Transform3D(Basis.IDENTITY, top + Vector3(0, 0.25 + i * 0.52, 0))
