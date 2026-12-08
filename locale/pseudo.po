@@ -503,31 +503,31 @@ msgstr "[+%s çûbéš ~]"
 msgid "No loose trash now. Press [%s] for a bale, then put it on the scale."
 msgstr "[Ñô ļôôšé ţŕàšĥ ñôŵ. Þŕéšš [%s] ƒôŕ à bàļé, ţĥéñ þûţ îţ ôñ ţĥé šçàļé. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: fauna/fauna.gd:1741
+#: fauna/fauna.gd:1759
 msgid "E   pet %s"
 msgstr "E   [þéţ %s ~]"
 
-#: fauna/fauna.gd:1742
+#: fauna/fauna.gd:1760
 msgid "E   pet the cat"
 msgstr "E   [þéţ ţĥé çàţ ~]"
 
-#: fauna/fauna.gd:1800
+#: fauna/fauna.gd:1818
 msgid "E   scatter crumbs for the birds"
 msgstr "E   [šçàţţéŕ çŕûmbš ƒôŕ ţĥé bîŕðš ~~~~~~~]"
 
-#: fauna/fauna.gd:1848
+#: fauna/fauna.gd:1866
 msgid "The birds have decided you're all right. Crumb Bag added to your Collection."
 msgstr "[Ţĥé bîŕðš ĥàvé ðéçîðéð ýôû'ŕé àļļ ŕîĝĥţ. Çŕûmb Bàĝ àððéð ţô ýôûŕ Çôļļéçţîôñ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: fauna/fauna.gd:1904
+#: fauna/fauna.gd:1922
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "[Ţĥé çàţ ĥàš ðéçîðéð ýôû'ŕé ĥéŕš. Mééţ %s. Šĥé ļîvéš àţ ţĥîš bàšé ñôŵ. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: fauna/fauna.gd:2234 ui/subtitles.gd:448
+#: fauna/fauna.gd:2257 ui/subtitles.gd:448
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "[Ñéŵ šîĝĥţîñĝ: %s. Îţ'š îñ ţĥé Çôðéx ñôŵ. ~~~~~~~~~~~]"
 
-#: fauna/fauna.gd:2305
+#: fauna/fauna.gd:2328
 msgid "Snap! A %s for your Collection."
 msgstr "[Šñàþ! À %s ƒôŕ ýôûŕ Çôļļéçţîôñ. ~~~~~~~~]"
 
@@ -8431,8 +8431,8 @@ msgid "Harbour Seal"
 msgstr "[Ĥàŕbôûŕ Šéàļ ~]"
 
 #: data/codex.json:animals.seal.hint
-msgid "Where: The Frozen Port shoreline."
-msgstr "[Ŵĥéŕé: Ţĥé Fŕôžéñ Þôŕţ šĥôŕéļîñé. ~~~~~~~~~]"
+msgid "Where: The Frozen Port and clean sea shores."
+msgstr "[Ŵĥéŕé: Ţĥé Fŕôžéñ Þôŕţ àñð çļéàñ šéà šĥôŕéš. ~~~~~~~~~~~~]"
 
 #: data/codex.json:animals.seal.desc
 msgid "Seals haul out on the quay once it's clean, lounge in heaps, and flop back to the water if you come too close."
@@ -8497,6 +8497,66 @@ msgstr "[Ŵĥéŕé: Ţĥé šķîéš ôvéŕ Çŕàðļé Ŕéţûŕñš. ~~~~
 #: data/codex.json:animals.crane.desc
 msgid "White cranes circle high over the landing city on slow wingbeats. The ark's seed vault carried their eggs; this is the first flock to fly free."
 msgstr "[Ŵĥîţé çŕàñéš çîŕçļé ĥîĝĥ ôvéŕ ţĥé ļàñðîñĝ çîţý ôñ šļôŵ ŵîñĝbéàţš. Ţĥé àŕķ'š šééð vàûļţ çàŕŕîéð ţĥéîŕ éĝĝš; ţĥîš îš ţĥé ƒîŕšţ ƒļôçķ ţô ƒļý ƒŕéé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/codex.json:animals.glasswing.name data/fauna.json:species[glasswing].name
+msgid "Glasswing"
+msgstr "[Ĝļàššŵîñĝ ~]"
+
+#: data/codex.json:animals.glasswing.hint
+msgid "Where: High over Sustained and Thriving hexes, by day."
+msgstr "[Ŵĥéŕé: Ĥîĝĥ ôvéŕ Šûšţàîñéð àñð Ţĥŕîvîñĝ ĥéxéš, bý ðàý. ~~~~~~~~~~~~~~~~]"
+
+#: data/codex.json:animals.glasswing.desc
+msgid "Glasswings are Verdance's own, and they only come back where the land below is green again. They circle in pairs, high and slow, and hardly ever flap. With the sun behind them, their long wings shine like thin glass."
+msgstr "[Ĝļàššŵîñĝš àŕé Véŕðàñçé'š ôŵñ, àñð ţĥéý ôñļý çômé bàçķ ŵĥéŕé ţĥé ļàñð béļôŵ îš ĝŕééñ àĝàîñ. Ţĥéý çîŕçļé îñ þàîŕš, ĥîĝĥ àñð šļôŵ, àñð ĥàŕðļý évéŕ ƒļàþ. Ŵîţĥ ţĥé šûñ béĥîñð ţĥém, ţĥéîŕ ļôñĝ ŵîñĝš šĥîñé ļîķé ţĥîñ ĝļàšš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/codex.json:animals.mossback.name data/fauna.json:species[mossback].name
+msgid "Mossback"
+msgstr "[Môššbàçķ ~]"
+
+#: data/codex.json:animals.mossback.hint
+msgid "Where: Growing hexes, city or wild."
+msgstr "[Ŵĥéŕé: Ĝŕôŵîñĝ ĥéxéš, çîţý ôŕ ŵîļð. ~~~~~~~~~]"
+
+#: data/codex.json:animals.mossback.desc
+msgid "A small, slow grazer with a shell on its back and real moss growing on top. Nobody knows where mossbacks hid all those years, but they come back as soon as the grass does. Come too close and one tucks in tight, moss and all."
+msgstr "[À šmàļļ, šļôŵ ĝŕàžéŕ ŵîţĥ à šĥéļļ ôñ îţš bàçķ àñð ŕéàļ môšš ĝŕôŵîñĝ ôñ ţôþ. Ñôbôðý ķñôŵš ŵĥéŕé môššbàçķš ĥîð àļļ ţĥôšé ýéàŕš, bûţ ţĥéý çômé bàçķ àš šôôñ àš ţĥé ĝŕàšš ðôéš. Çômé ţôô çļôšé àñð ôñé ţûçķš îñ ţîĝĥţ, môšš àñð àļļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/codex.json:animals.skipper.name data/fauna.json:species[skipper].name
+msgid "Sand Skipper"
+msgstr "[Šàñð Šķîþþéŕ ~]"
+
+#: data/codex.json:animals.skipper.hint
+msgid "Where: Clean shores, by day."
+msgstr "[Ŵĥéŕé: Çļéàñ šĥôŕéš, bý ðàý. ~~~~~~~]"
+
+#: data/codex.json:animals.skipper.desc
+msgid "Tiny six-legged scuttlers that live where the sand meets the water. A skipper runs in quick bursts, stops dead, then runs again. Listen closely and a busy shore patters like light rain."
+msgstr "[Ţîñý šîx-ļéĝĝéð šçûţţļéŕš ţĥàţ ļîvé ŵĥéŕé ţĥé šàñð mééţš ţĥé ŵàţéŕ. À šķîþþéŕ ŕûñš îñ qûîçķ bûŕšţš, šţôþš ðéàð, ţĥéñ ŕûñš àĝàîñ. Ļîšţéñ çļôšéļý àñð à bûšý šĥôŕé þàţţéŕš ļîķé ļîĝĥţ ŕàîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/codex.json:animals.driftbell.name data/fauna.json:species[driftbell].name
+msgid "Driftbell"
+msgstr "[Ðŕîƒţbéļļ ~]"
+
+#: data/codex.json:animals.driftbell.hint
+msgid "Where: The sea, along the coast."
+msgstr "[Ŵĥéŕé: Ţĥé šéà, àļôñĝ ţĥé çôàšţ. ~~~~~~~~]"
+
+#: data/codex.json:animals.driftbell.desc
+msgid "Pale bells that drift just under the sea's surface, going wherever the current goes. They never make a sound. Driftbells are Verdance's own, and on a calm day you can watch a whole crowd of them slide by."
+msgstr "[Þàļé béļļš ţĥàţ ðŕîƒţ ĵûšţ ûñðéŕ ţĥé šéà'š šûŕƒàçé, ĝôîñĝ ŵĥéŕévéŕ ţĥé çûŕŕéñţ ĝôéš. Ţĥéý ñévéŕ màķé à šôûñð. Ðŕîƒţbéļļš àŕé Véŕðàñçé'š ôŵñ, àñð ôñ à çàļm ðàý ýôû çàñ ŵàţçĥ à ŵĥôļé çŕôŵð ôƒ ţĥém šļîðé bý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/codex.json:animals.longback.name data/fauna.json:species[longback].name
+msgid "Longback"
+msgstr "[Ļôñĝbàçķ ~]"
+
+#: data/codex.json:animals.longback.hint
+msgid "Where: Far out on the open sea."
+msgstr "[Ŵĥéŕé: Fàŕ ôûţ ôñ ţĥé ôþéñ šéà. ~~~~~~~~]"
+
+#: data/codex.json:animals.longback.desc
+msgid "Far out at sea, something huge comes up for air: a long grey back, a slow, misty breath, then two broad flukes, and it's gone. Longbacks are the biggest of Verdance's own animals, and the calmest. Nobody has seen one up close."
+msgstr "[Fàŕ ôûţ àţ šéà, šôméţĥîñĝ ĥûĝé çôméš ûþ ƒôŕ àîŕ: à ļôñĝ ĝŕéý bàçķ, à šļôŵ, mîšţý bŕéàţĥ, ţĥéñ ţŵô bŕôàð ƒļûķéš, àñð îţ'š ĝôñé. Ļôñĝbàçķš àŕé ţĥé bîĝĝéšţ ôƒ Véŕðàñçé'š ôŵñ àñîmàļš, àñð ţĥé çàļméšţ. Ñôbôðý ĥàš šééñ ôñé ûþ çļôšé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/codex.json:homeward.charter.name
 msgid "The Sleepers' Charter"
@@ -10445,6 +10505,46 @@ msgstr "[Þĥôţô: Çŕàðļé Çŕàñé ~~~~]"
 #: data/events.json:trinkets[pic_crane].desc
 msgid "A photo from photo mode. White cranes circle high over the landing city on slow wingbeats."
 msgstr "[À þĥôţô ƒŕôm þĥôţô môðé. Ŵĥîţé çŕàñéš çîŕçļé ĥîĝĥ ôvéŕ ţĥé ļàñðîñĝ çîţý ôñ šļôŵ ŵîñĝbéàţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/events.json:trinkets[pic_glasswing].name
+msgid "Photo: Glasswing"
+msgstr "[Þĥôţô: Ĝļàššŵîñĝ ~~~]"
+
+#: data/events.json:trinkets[pic_glasswing].desc
+msgid "A photo from photo mode. Glasswings are Verdance's own, and they only come back where the land below is green again."
+msgstr "[À þĥôţô ƒŕôm þĥôţô môðé. Ĝļàššŵîñĝš àŕé Véŕðàñçé'š ôŵñ, àñð ţĥéý ôñļý çômé bàçķ ŵĥéŕé ţĥé ļàñð béļôŵ îš ĝŕééñ àĝàîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/events.json:trinkets[pic_mossback].name
+msgid "Photo: Mossback"
+msgstr "[Þĥôţô: Môššbàçķ ~~]"
+
+#: data/events.json:trinkets[pic_mossback].desc
+msgid "A photo from photo mode. A small, slow grazer with a shell on its back and real moss growing on top."
+msgstr "[À þĥôţô ƒŕôm þĥôţô môðé. À šmàļļ, šļôŵ ĝŕàžéŕ ŵîţĥ à šĥéļļ ôñ îţš bàçķ àñð ŕéàļ môšš ĝŕôŵîñĝ ôñ ţôþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/events.json:trinkets[pic_skipper].name
+msgid "Photo: Sand Skipper"
+msgstr "[Þĥôţô: Šàñð Šķîþþéŕ ~~~~]"
+
+#: data/events.json:trinkets[pic_skipper].desc
+msgid "A photo from photo mode. Tiny six-legged scuttlers that live where the sand meets the water."
+msgstr "[À þĥôţô ƒŕôm þĥôţô môðé. Ţîñý šîx-ļéĝĝéð šçûţţļéŕš ţĥàţ ļîvé ŵĥéŕé ţĥé šàñð mééţš ţĥé ŵàţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/events.json:trinkets[pic_driftbell].name
+msgid "Photo: Driftbell"
+msgstr "[Þĥôţô: Ðŕîƒţbéļļ ~~~]"
+
+#: data/events.json:trinkets[pic_driftbell].desc
+msgid "A photo from photo mode. Pale bells that drift just under the sea's surface, going wherever the current goes."
+msgstr "[À þĥôţô ƒŕôm þĥôţô môðé. Þàļé béļļš ţĥàţ ðŕîƒţ ĵûšţ ûñðéŕ ţĥé šéà'š šûŕƒàçé, ĝôîñĝ ŵĥéŕévéŕ ţĥé çûŕŕéñţ ĝôéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/events.json:trinkets[pic_longback].name
+msgid "Photo: Longback"
+msgstr "[Þĥôţô: Ļôñĝbàçķ ~~]"
+
+#: data/events.json:trinkets[pic_longback].desc
+msgid "A photo from photo mode. Longbacks are the biggest of Verdance's own animals, and the calmest."
+msgstr "[À þĥôţô ƒŕôm þĥôţô môðé. Ļôñĝbàçķš àŕé ţĥé bîĝĝéšţ ôƒ Véŕðàñçé'š ôŵñ àñîmàļš, àñð ţĥé çàļméšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/events.json:trinkets[maker_badge].name
 msgid "Settler's Badge"

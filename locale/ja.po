@@ -506,31 +506,31 @@ msgstr "+%s キューブ"
 msgid "No loose trash now. Press [%s] for a bale, then put it on the scale."
 msgstr "もうバラのゴミは入れられないよ。[%s] でベールを作って、はかりにのせよう。"
 
-#: fauna/fauna.gd:1741
+#: fauna/fauna.gd:1759
 msgid "E   pet %s"
 msgstr "E   %s をなでる"
 
-#: fauna/fauna.gd:1742
+#: fauna/fauna.gd:1760
 msgid "E   pet the cat"
 msgstr "E   ネコをなでる"
 
-#: fauna/fauna.gd:1800
+#: fauna/fauna.gd:1818
 msgid "E   scatter crumbs for the birds"
 msgstr "E   鳥にパンくずをまく"
 
-#: fauna/fauna.gd:1848
+#: fauna/fauna.gd:1866
 msgid "The birds have decided you're all right. Crumb Bag added to your Collection."
 msgstr "鳥たちはきみを気に入ったみたい。パンくず袋をコレクションに追加した。"
 
-#: fauna/fauna.gd:1904
+#: fauna/fauna.gd:1922
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "このネコはきみを自分のものだと決めたらしい。%s だよ。これからはこの基地で暮らすって。"
 
-#: fauna/fauna.gd:2234 ui/subtitles.gd:448
+#: fauna/fauna.gd:2257 ui/subtitles.gd:448
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "新しく発見：%s。図鑑に追加されたよ。"
 
-#: fauna/fauna.gd:2305
+#: fauna/fauna.gd:2328
 msgid "Snap! A %s for your Collection."
 msgstr "パシャ！%s の写真をコレクションに追加。"
 
@@ -8417,8 +8417,8 @@ msgid "Harbour Seal"
 msgstr "ゼニガタアザラシ"
 
 #: data/codex.json:animals.seal.hint
-msgid "Where: The Frozen Port shoreline."
-msgstr "場所：フローズンポートの海岸。"
+msgid "Where: The Frozen Port and clean sea shores."
+msgstr "場所：フローズンポートと、きれいな海辺。"
 
 #: data/codex.json:animals.seal.desc
 msgid "Seals haul out on the quay once it's clean, lounge in heaps, and flop back to the water if you come too close."
@@ -8483,6 +8483,66 @@ msgstr "場所：Cradle号の帰還の空。"
 #: data/codex.json:animals.crane.desc
 msgid "White cranes circle high over the landing city on slow wingbeats. The ark's seed vault carried their eggs; this is the first flock to fly free."
 msgstr "白いツルがゆっくりと羽ばたきながら、着陸都市の上空高くを旋回している。アークの種子庫が卵を運んできた。これが自由に空を飛ぶ最初の群れだ。"
+
+#: data/codex.json:animals.glasswing.name data/fauna.json:species[glasswing].name
+msgid "Glasswing"
+msgstr "ガラスツバサ"
+
+#: data/codex.json:animals.glasswing.hint
+msgid "Where: High over Sustained and Thriving hexes, by day."
+msgstr "場所：昼間、維持・繁栄のヘックスの上空高く。"
+
+#: data/codex.json:animals.glasswing.desc
+msgid "Glasswings are Verdance's own, and they only come back where the land below is green again. They circle in pairs, high and slow, and hardly ever flap. With the sun behind them, their long wings shine like thin glass."
+msgstr "ガラスツバサは Verdance 生まれの生きもので、下の土地がまた緑になった場所にだけ戻ってくる。つがいで高いところをゆっくりと輪をえがいて飛び、ほとんど羽ばたかない。太陽を背にすると、長い翼がうすいガラスのように光る。"
+
+#: data/codex.json:animals.mossback.name data/fauna.json:species[mossback].name
+msgid "Mossback"
+msgstr "コケセナカ"
+
+#: data/codex.json:animals.mossback.hint
+msgid "Where: Growing hexes, city or wild."
+msgstr "場所：栽培中のヘックス。街でも野外でも。"
+
+#: data/codex.json:animals.mossback.desc
+msgid "A small, slow grazer with a shell on its back and real moss growing on top. Nobody knows where mossbacks hid all those years, but they come back as soon as the grass does. Come too close and one tucks in tight, moss and all."
+msgstr "小さくてのんびりした草食の生きもの。背中に甲羅があって、その上に本物のコケが生えている。コケセナカが長いあいだどこに隠れていたのかはだれも知らないけれど、草が生えてくるとすぐに戻ってくる。近づきすぎると、コケごと甲羅にぎゅっと引っこんでしまう。"
+
+#: data/codex.json:animals.skipper.name data/fauna.json:species[skipper].name
+msgid "Sand Skipper"
+msgstr "スナハシリ"
+
+#: data/codex.json:animals.skipper.hint
+msgid "Where: Clean shores, by day."
+msgstr "場所：昼間のきれいな岸辺。"
+
+#: data/codex.json:animals.skipper.desc
+msgid "Tiny six-legged scuttlers that live where the sand meets the water. A skipper runs in quick bursts, stops dead, then runs again. Listen closely and a busy shore patters like light rain."
+msgstr "砂と水のさかい目にすむ、六本足の小さな生きもの。スナハシリはちょこちょこ走っては、ぴたっと止まり、また走り出す。耳をすますと、にぎやかな岸辺から小雨のようなパラパラという音が聞こえる。"
+
+#: data/codex.json:animals.driftbell.name data/fauna.json:species[driftbell].name
+msgid "Driftbell"
+msgstr "ウキガネ"
+
+#: data/codex.json:animals.driftbell.hint
+msgid "Where: The sea, along the coast."
+msgstr "場所：海岸ぞいの海。"
+
+#: data/codex.json:animals.driftbell.desc
+msgid "Pale bells that drift just under the sea's surface, going wherever the current goes. They never make a sound. Driftbells are Verdance's own, and on a calm day you can watch a whole crowd of them slide by."
+msgstr "海面のすぐ下をただよう、鐘のような形をした白っぽい生きもの。潮の流れにまかせて、どこへでも流れていく。音はまったく立てない。ウキガネは Verdance 生まれの生きもので、おだやかな日には、たくさんの群れがゆっくり通りすぎていくのが見られる。"
+
+#: data/codex.json:animals.longback.name data/fauna.json:species[longback].name
+msgid "Longback"
+msgstr "ナガセナカ"
+
+#: data/codex.json:animals.longback.hint
+msgid "Where: Far out on the open sea."
+msgstr "場所：沖合いの広い海。"
+
+#: data/codex.json:animals.longback.desc
+msgid "Far out at sea, something huge comes up for air: a long grey back, a slow, misty breath, then two broad flukes, and it's gone. Longbacks are the biggest of Verdance's own animals, and the calmest. Nobody has seen one up close."
+msgstr "はるか沖で、なにか大きなものが息つぎに上がってくる。長い灰色の背中、ゆっくりとした霧のような息、そして幅の広い尾びれ。そして、もう見えなくなる。ナガセナカは Verdance 生まれの生きもののなかでいちばん大きく、いちばんおだやかだ。近くで見た人はまだだれもいない。"
 
 #: data/codex.json:homeward.charter.name
 msgid "The Sleepers' Charter"
@@ -10431,6 +10491,46 @@ msgstr "写真：Cradle ヅル"
 #: data/events.json:trinkets[pic_crane].desc
 msgid "A photo from photo mode. White cranes circle high over the landing city on slow wingbeats."
 msgstr "フォトモードで撮った写真。白いツルがゆっくりと羽ばたきながら、着陸都市の上空高くを旋回している。"
+
+#: data/events.json:trinkets[pic_glasswing].name
+msgid "Photo: Glasswing"
+msgstr "写真：ガラスツバサ"
+
+#: data/events.json:trinkets[pic_glasswing].desc
+msgid "A photo from photo mode. Glasswings are Verdance's own, and they only come back where the land below is green again."
+msgstr "フォトモードで撮った写真。ガラスツバサは Verdance 生まれの生きもので、下の土地がまた緑になった場所にだけ戻ってくる。"
+
+#: data/events.json:trinkets[pic_mossback].name
+msgid "Photo: Mossback"
+msgstr "写真：コケセナカ"
+
+#: data/events.json:trinkets[pic_mossback].desc
+msgid "A photo from photo mode. A small, slow grazer with a shell on its back and real moss growing on top."
+msgstr "フォトモードで撮った写真。小さくてのんびりした草食の生きもの。背中に甲羅があって、その上に本物のコケが生えている。"
+
+#: data/events.json:trinkets[pic_skipper].name
+msgid "Photo: Sand Skipper"
+msgstr "写真：スナハシリ"
+
+#: data/events.json:trinkets[pic_skipper].desc
+msgid "A photo from photo mode. Tiny six-legged scuttlers that live where the sand meets the water."
+msgstr "フォトモードで撮った写真。砂と水のさかい目にすむ、六本足の小さな生きもの。"
+
+#: data/events.json:trinkets[pic_driftbell].name
+msgid "Photo: Driftbell"
+msgstr "写真：ウキガネ"
+
+#: data/events.json:trinkets[pic_driftbell].desc
+msgid "A photo from photo mode. Pale bells that drift just under the sea's surface, going wherever the current goes."
+msgstr "フォトモードで撮った写真。海面のすぐ下をただよう、鐘のような形をした白っぽい生きもの。潮の流れにまかせて、どこへでも流れていく。"
+
+#: data/events.json:trinkets[pic_longback].name
+msgid "Photo: Longback"
+msgstr "写真：ナガセナカ"
+
+#: data/events.json:trinkets[pic_longback].desc
+msgid "A photo from photo mode. Longbacks are the biggest of Verdance's own animals, and the calmest."
+msgstr "フォトモードで撮った写真。ナガセナカは Verdance 生まれの生きもののなかでいちばん大きく、いちばんおだやかだ。"
 
 #: data/events.json:trinkets[maker_badge].name
 msgid "Settler's Badge"
@@ -16660,6 +16760,9 @@ msgstr "あのガントリーは、お金が尽きたとき採掘船団をスク
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いている。帳簿は閉じたわ、{name}。私たちで収支を合わせた。"
+
+#~ msgid "Where: The Frozen Port shoreline."
+#~ msgstr "場所：フローズンポートの海岸。"
 
 #~ msgid "While you were away, your robots earned %s cubes."
 #~ msgstr "るすの間に、ロボットがキューブを%s個かせいだ。"
