@@ -13,7 +13,8 @@ in player/patch_model.gd; junk meshes on the main thread when headless; the offl
 One card, one beam, no bursts (tests/test_guide_clarity.gd; before/after by `--autoplay --clarity-log`):
 - The tower moment is one paced sequence (WREN's first line, her two-line brief, the next step's line). Her missed lines are not
   replayed; her next line waits until the bar has shown the one before; too much speech never drops the line that is next.
-- A finished step is said by the card (green, DONE, chime). The "Objective complete" toast only shows with folded-in cubes.
+- A finished story step is said by the card alone (green, DONE, chime): no "Objective complete" toast; folded goals are paid silently.
+  (The msgid "Objective complete  ·  %s" is now unused; the next `tools/extract_strings.py` drops it.)
 - Goals that already hold never come up on the card one by one: they are paid without a toast or a sound (`Objectives._fold_front`).
 - The Baler's how-to is the next card's why line (no toast on top); a card's why line waits while a menu is open.
 - "Your chest is full" floats once. A far base wakes with one line and one sound; its landmark beam and its station card yield to
