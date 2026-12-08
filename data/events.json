@@ -76,7 +76,7 @@
     "repeat_every": 5
   },
   "liveries": [
-    {"id": "livery_neon", "kind": "livery", "name": "Neon Underglow", "desc": "A cyan glow ring under every robot in the fleet.", "color": "#5fe6ff"},
+    {"id": "livery_neon", "kind": "livery", "name": "Neon Underglow", "desc": "A cyan glow ring under every robot.", "color": "#5fe6ff"},
     {"id": "livery_sunset", "kind": "livery", "name": "Sunset Underglow", "desc": "Warm orange underglow for the whole crew.", "color": "#ff9a3c"},
     {"id": "livery_pennant", "kind": "livery", "name": "Crew Pennants", "desc": "Every robot flies a little Greenfall pennant.", "color": "#9dff8a"},
     {"id": "livery_halo", "kind": "livery", "name": "Holo Halos", "desc": "A slowly turning hologram halo over each robot. Very smug.", "color": "#c08bff"}
@@ -133,7 +133,7 @@
     {"id": "contract_crown", "name": "Contractor's Crown", "source": "contracts", "desc": "Twenty-five contracts. The crown is a bent can. You wear it anyway.", "milestone": 25},
     {"id": "capsule_rubber_frog", "name": "Rubber Frog", "source": "capsule", "desc": "Squeaks in a minor key."},
     {"id": "capsule_tiny_cactus", "name": "Tiny Cactus", "source": "capsule", "desc": "Needs no water. Mocks the Drips."},
-    {"id": "capsule_holo_koi", "name": "Holo Koi", "source": "capsule", "desc": "A hologram fish that swims round your hopper."},
+    {"id": "capsule_holo_koi", "name": "Holo Koi", "source": "capsule", "desc": "A hologram fish that swims round your chest."},
     {"id": "capsule_moon_rock", "name": "Moon Rock", "source": "capsule", "desc": "Not from the moon. From a parking lot. Still beautiful."}
   ],
   "wren": {

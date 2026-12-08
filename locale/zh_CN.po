@@ -21,8 +21,8 @@ msgid "Needs Lift %d"
 msgstr "需要举升力 %d"
 
 #: autoload/Economy.gd:72
-msgid "Every %s in the fleet."
-msgstr "机队中的每台%s。"
+msgid "Every %s you have."
+msgstr ""
 
 #: autoload/Economy.gd:128
 msgid "Base (Mk I, before tier and part rarity)"
@@ -460,8 +460,8 @@ msgid "Every %dth bale to the recycler"
 msgstr "每 %d 个捆包送 1 个去回收炉"
 
 #: automation/telescope.gd:110
-msgid "Requires hub level %d or research: %s."
-msgstr "需要基地等级 %d 或研究：%s。"
+msgid "Requires base level %d or research: %s."
+msgstr ""
 
 #: automation/telescope.gd:112 automation/trash_bin.gd:87 robots/fabricator/bot_fabricator.gd:96
 #: systems/camp/camp.gd:443 systems/camp/hub_builds.gd:73 systems/camp/hub_builds.gd:147
@@ -1323,8 +1323,8 @@ msgid "Not yet."
 msgstr "还不行。"
 
 #: robots/fabricator/bot_fabricator.gd:410
-msgid "Fleet %d / %d"
-msgstr "机队 %d / %d"
+msgid "Robots %d / %d"
+msgstr ""
 
 #: robots/fabricator/bot_fabricator.gd:412
 msgid "Building a %s, %d%%"
@@ -2296,8 +2296,8 @@ msgid "Seed Ark wave %d  ·  %d / %d blooms planet-wide"
 msgstr "种子方舟第 %d 波  ·  全星球 %d / %d 朵花"
 
 #: systems/bloom.gd:208
-msgid "Wilderness: %s. New ground, new junk, new colours under it."
-msgstr "荒野：%s。新的土地，新的废料，底下藏着新的颜色。"
+msgid "Wilderness: %s."
+msgstr ""
 
 #: systems/bloom.gd:255
 msgid "Seed Ark wave %d planted across Verdance. The Cradle drops a gift. Next wave: %d blooms."
@@ -2428,8 +2428,8 @@ msgid "Request done: %s."
 msgstr "委托已领取：%s。"
 
 #: systems/contracts.gd:476
-msgid "Requests reward: %s. Paint your fleet with it in the Locker."
-msgstr "委托奖励：%s。在储物柜里给车队涂装。"
+msgid "Requests reward: %s. Paint your robots with it in the Locker."
+msgstr ""
 
 #: systems/contracts.gd:479
 msgid "Requests reward: %s. Fit it in the Locker."
@@ -2509,8 +2509,8 @@ msgid "Default"
 msgstr "默认"
 
 #: systems/designs.gd:137
-msgid "Best fleet: %s"
-msgstr "最佳机队：%s"
+msgid "Most robots: %s"
+msgstr ""
 
 #: systems/designs.gd:156
 msgid "New look unlocked: %s. Try it on at the Locker."
@@ -2651,8 +2651,8 @@ msgid "The signal faded. The part is still down there; the detector will find it
 msgstr "信号消失了。零件还在下面；探测器会找到它的。"
 
 #: systems/homeward.gd:187
-msgid "Wake %d old stations on %s to level %d (%d so far)"
-msgstr "唤醒 %d 座旧站点(%s)到 %d 级(已完成 %d 座)"
+msgid "Wake %d old bases on %s to level %d (%d so far)"
+msgstr ""
 
 #: systems/homeward.gd:189
 msgid "Restore %s to %d%% (%d%%) or get a base to level %d"
@@ -2948,8 +2948,8 @@ msgid "scoop width"
 msgstr "铲子宽度"
 
 #: systems/research.gd:416
-msgid "compartment size"
-msgstr "储物舱容量"
+msgid "chest size"
+msgstr ""
 
 #: systems/research.gd:417
 msgid "bale value"
@@ -4136,8 +4136,8 @@ msgid "Research done"
 msgstr "完成的研究"
 
 #: ui/codex_screen.gd:826
-msgid "Best hub level"
-msgstr "最高基地等级"
+msgid "Best base level"
+msgstr ""
 
 #: ui/codex_screen.gd:877
 msgid "%s kg"
@@ -4243,8 +4243,8 @@ msgid "The Cradle is home."
 msgstr "Cradle号到家了。"
 
 #: ui/credits_roll.gd:146
-msgid "MADE WITH LOVE AND JUNK"
-msgstr "用爱与废料制作"
+msgid "MADE FROM TRASH, WITH CARE"
+msgstr ""
 
 #: ui/credits_roll.gd:147
 msgid "Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall."
@@ -4527,8 +4527,8 @@ msgid "Bot Fabricator"
 msgstr "机器人制造机"
 
 #: ui/fabricator_panel.gd:20
-msgid "Mix: how many of each it builds in turn. New robots go to the hub that needs them most."
-msgstr "配比：每种依次造几台。新机器人会去最需要它们的基地。"
+msgid "Mix: how many of each it builds in turn. New robots go to the base that needs them most."
+msgstr ""
 
 #: ui/fabricator_panel.gd:77 ui/pause_menu.gd:51
 msgid "Resume"
@@ -4672,16 +4672,16 @@ msgid "%s HEXES CLEAN"
 msgstr "%s 个六角格已清理"
 
 #: ui/globe_view.gd:640
-msgid "Surveyed %s ago%s"
-msgstr "%s前勘测%s"
+msgid "Map made %s ago%s"
+msgstr ""
 
 #: ui/globe_view.gd:640
 msgid "   ·   OUTDATED"
 msgstr "   ·   已过时"
 
 #: ui/globe_view.gd:641
-msgid "Re-survey      %s cubes"
-msgstr "重新勘测      %s 方块"
+msgid "New map      %s cubes"
+msgstr ""
 
 #: ui/globe_view.gd:652
 msgid "%d%% clean"
@@ -6149,8 +6149,8 @@ msgid "Colour-blind palette"
 msgstr "色盲配色"
 
 #: ui/settings_panel.gd:631
-msgid "Okabe-Ito colours for hex progress, the hopper meter and part rarity."
-msgstr "对六角格进度、料斗计量条和零件稀有度使用 Okabe-Ito 配色。"
+msgid "Okabe-Ito colours for hex progress, the chest meter and part rarity."
+msgstr ""
 
 #: ui/settings_panel.gd:632 ui/settings_panel.gd:633
 msgid "Subtitles"
@@ -6201,8 +6201,8 @@ msgid "Auto-route: %s"
 msgstr "自动路线：%s"
 
 #: ui/stations_panel.gd:109
-msgid "Bales recycled %d   ·   Junk destroyed %s kg   ·   Parts %s"
-msgstr "已回收草捆 %d   ·   已销毁垃圾 %s kg   ·   零件 %s"
+msgid "Bales recycled %d   ·   Trash recycled %s kg   ·   Parts %s"
+msgstr ""
 
 #: ui/system_map.gd:690
 msgid "%s  ·  %.2f AU"
@@ -7455,8 +7455,8 @@ msgid "An old CD player on a crate by the fence. It plays the discs you find."
 msgstr "围栏边箱子上的一台旧CD播放器。播放你找到的唱片。"
 
 #: data/camp.json:builds.locker.desc
-msgid "A tall steel locker by the bench. Open it to change Lumi's look, Glim's and your robots'."
-msgstr "工作台旁的高大钢制储物柜。打开它可以更换Lumi、Glim和机器人的外观。"
+msgid "A tall steel locker by the workbench. Open it to change Lumi's look, Glim's and your robots'."
+msgstr ""
 
 #: data/camp.json:builds.nursery.name
 msgid "Robot Nursery"
@@ -7559,8 +7559,8 @@ msgid "Soft, and slowly going back to soil."
 msgstr "软软的，正慢慢变回泥土。"
 
 #: data/codex.json:junk.paper.desc
-msgid "Cardboard boxes, bags and old gloves. Paper is the one kind of junk that is already trying to become soil. Lumi helps it along."
-msgstr "纸箱、袋子和旧手套。纸是唯一一种已经在努力变回泥土的废料。Lumi 帮它一把。"
+msgid "Cardboard boxes, bags and old gloves. Paper is the one kind of trash that is already turning into soil."
+msgstr ""
 
 #: data/codex.json:plants.grass.name
 msgid "Meadow Grass"
@@ -7919,8 +7919,8 @@ msgid "The irony is not lost on Lumi."
 msgstr "Lumi 没有错过这份讽刺。"
 
 #: data/codex.json:landmarks.metal_trash_can.desc
-msgid "The one place junk was supposed to go. Lumi salutes it every time he passes."
-msgstr "废料本该去的唯一地方。Lumi 每次经过都向它敬礼。"
+msgid "The one place trash was supposed to go."
+msgstr ""
 
 #: data/codex.json:landmarks.propane_tank.name
 msgid "Propane Tank"
@@ -8915,16 +8915,16 @@ msgid "Utility / Support"
 msgstr "工具 / 支援"
 
 #: data/designs.json:designs[patch].desc
-msgid "Medic cross, tool box, and a case of spares for any bot in need."
-msgstr "医疗十字、工具箱，还有一箱备用零件，随时帮助有需要的机器人。"
+msgid "Medic cross, tool box, and a case of spares for any robot in need."
+msgstr ""
 
 #: data/designs.json:designs[patch].buff.text
 msgid "+6% robot work speed"
 msgstr "机器人工作速度 +6%"
 
 #: data/designs.json:designs[patch].unlock.text
-msgid "Repair 3 outposts or upgrade a robot fleet to Mk III"
-msgstr "修复 3 座前哨站或将一支机器人队升级到 Mk III"
+msgid "Repair 3 outposts or upgrade one kind of robot to Mk III"
+msgstr ""
 
 #: data/designs.json:designs[patch].unlock.any[0].unit
 msgid "outposts"
@@ -9493,12 +9493,12 @@ msgid "Out in the wild, arms open, guarding a field."
 msgstr "在荒野里，张开双臂，守护着一片田地。"
 
 #: data/eggs.json:eggs[scarecrow].lore
-msgid "A farm robot in a straw hat and an old coat, arms out, guarding a field of junk. No crows have come in three hundred years. It counts that as a win."
-msgstr "一台戴着草帽、穿着旧外套的农场机器人，张开双臂守护着一片满是废料的田地。三百年来一只乌鸦都没来过。它把这算作胜利。"
+msgid "A farm robot in a straw hat and an old coat, arms out, guarding a field of trash. No crows have come in three hundred years."
+msgstr ""
 
 #: data/eggs.json:eggs[scarecrow].toast
-msgid "The scarecrow bot creaks its arms down, then up again. Field secure. It has been a very long shift."
-msgstr "稻草人机器人嘎吱嘎吱地放下手臂，又举了起来。田地安全。这一班站得真久啊。"
+msgid "The scarecrow robot creaks its arms down, then up again. It has been a very long shift."
+msgstr ""
 
 #: data/eggs.json:eggs[fishing_net].name
 msgid "Net Gains"
@@ -10075,8 +10075,8 @@ msgid "Neon Underglow"
 msgstr "霓虹底光"
 
 #: data/events.json:liveries[livery_neon].desc
-msgid "A cyan glow ring under every robot in the fleet."
-msgstr "机队中每台机器人底下都有一圈青色光环。"
+msgid "A cyan glow ring under every robot."
+msgstr ""
 
 #: data/events.json:liveries[livery_sunset].name
 msgid "Sunset Underglow"
@@ -10515,8 +10515,8 @@ msgid "Holo Koi"
 msgstr "全息锦鲤"
 
 #: data/events.json:trinkets[capsule_holo_koi].desc
-msgid "A hologram fish that swims round your hopper."
-msgstr "一条绕着你的料斗游动的全息鱼。"
+msgid "A hologram fish that swims round your chest."
+msgstr ""
 
 #: data/events.json:trinkets[capsule_moon_rock].name
 msgid "Moon Rock"
@@ -14764,12 +14764,12 @@ msgid "Fin"
 msgstr "鳍"
 
 #: data/style_parts.json:options.head[antenna].unlock.cond.unit data/style_parts.json:swatches[mint].unlock.cond.unit
-msgid "hub level"
-msgstr "基地等级"
+msgid "base level"
+msgstr ""
 
 #: data/style_parts.json:options.head[antenna].unlock.text
-msgid "Upgrade a hub to level 2"
-msgstr "将一个基地升到2级"
+msgid "Upgrade a base to level 2"
+msgstr ""
 
 #: data/style_parts.json:options.head[sprout].name
 msgid "Sprout leaf"
@@ -14852,8 +14852,8 @@ msgid "Sky"
 msgstr "天蓝"
 
 #: data/style_parts.json:swatches[mint].unlock.text
-msgid "Upgrade a hub to level 3"
-msgstr "将一个基地升到3级"
+msgid "Upgrade a base to level 3"
+msgstr ""
 
 #: data/style_parts.json:swatches[hazard].name
 msgid "Hazard yellow"
@@ -15664,20 +15664,20 @@ msgid "Wave after wave. We're not finishing a job any more, {name}. We're tendin
 msgstr "一波接一波。我们已经不是在完成一项工作了，{name}。我们是在照料一座花园。"
 
 #: data/wren_lines.json:biome_arrival
-msgid "...new ground... unfamiliar..."
-msgstr "……新的土地……陌生……"
+msgid "New ground. I don't know this place."
+msgstr ""
 
 #: data/wren_lines.json:biome_arrival
-msgid "This is the wild. No streets, no buildings. Just the land and whatever we left on it."
-msgstr "这里是荒野。没有街道，没有建筑。只有土地，和我们留在上面的东西。"
+msgid "This is the wild. No streets, no buildings. Only the land, and what was left on it."
+msgstr ""
 
 #: data/wren_lines.json:biome_arrival
-msgid "Different dirt, different junk. Same job. I love a change of scenery."
-msgstr "不同的泥土，不同的废料。同样的工作。我喜欢换换风景。"
+msgid "Open country. No streets, no walls. The same work."
+msgstr ""
 
 #: data/wren_lines.json:biome_arrival
-msgid "Every corner of Verdance has its own colours under the junk. Let's find out what this one's are."
-msgstr "Verdance 的每个角落，在废料下都有自己的颜色。我们来看看这里是什么颜色。"
+msgid "Every part of Verdance has its own colours under the trash. Let's see what these are."
+msgstr ""
 
 #: data/wren_lines.json:outpost_repaired
 msgid "A light came on, far out. That was you."
@@ -16100,16 +16100,16 @@ msgid "Look at that. Ruined, dusty, nobody's planted anything in centuries. You 
 msgstr "看看这里。满目疮痍，尘土飞扬，几百年都没人种过东西了。你知道该怎么做。"
 
 #: data/wren_lines.json:garden_place
-msgid "...pretty..."
-msgstr "……真好看……"
+msgid "That looks good there."
+msgstr ""
 
 #: data/wren_lines.json:garden_place
 msgid "A place to sit. The Settlers would like that."
 msgstr "一个可以坐下的地方。定居者会喜欢的。"
 
 #: data/wren_lines.json:garden_place
-msgid "A bench, a lamp, a fountain. It's starting to look like somewhere people would want to come back to."
-msgstr "一张长椅，一盏灯，一座喷泉。这里开始像一个人们会想回来的地方了。"
+msgid "A bench, a lamp, a fountain. It looks like a place people would come back to."
+msgstr ""
 
 #: data/wren_lines.json:home_arrive
 msgid "...new sky... two suns..."
@@ -16302,6 +16302,105 @@ msgstr "资金耗尽时，那座龙门吊把采矿船队拆成了废铁。方舟
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了，{name}。我们把它平了。"
+
+#~ msgid "Every %s in the fleet."
+#~ msgstr "机队中的每台%s。"
+
+#~ msgid "Requires hub level %d or research: %s."
+#~ msgstr "需要基地等级 %d 或研究：%s。"
+
+#~ msgid "Fleet %d / %d"
+#~ msgstr "机队 %d / %d"
+
+#~ msgid "Wilderness: %s. New ground, new junk, new colours under it."
+#~ msgstr "荒野：%s。新的土地，新的废料，底下藏着新的颜色。"
+
+#~ msgid "Requests reward: %s. Paint your fleet with it in the Locker."
+#~ msgstr "委托奖励：%s。在储物柜里给车队涂装。"
+
+#~ msgid "Best fleet: %s"
+#~ msgstr "最佳机队：%s"
+
+#~ msgid "Wake %d old stations on %s to level %d (%d so far)"
+#~ msgstr "唤醒 %d 座旧站点(%s)到 %d 级(已完成 %d 座)"
+
+#~ msgid "compartment size"
+#~ msgstr "储物舱容量"
+
+#~ msgid "Best hub level"
+#~ msgstr "最高基地等级"
+
+#~ msgid "MADE WITH LOVE AND JUNK"
+#~ msgstr "用爱与废料制作"
+
+#~ msgid "Mix: how many of each it builds in turn. New robots go to the hub that needs them most."
+#~ msgstr "配比：每种依次造几台。新机器人会去最需要它们的基地。"
+
+#~ msgid "Surveyed %s ago%s"
+#~ msgstr "%s前勘测%s"
+
+#~ msgid "Re-survey      %s cubes"
+#~ msgstr "重新勘测      %s 方块"
+
+#~ msgid "Okabe-Ito colours for hex progress, the hopper meter and part rarity."
+#~ msgstr "对六角格进度、料斗计量条和零件稀有度使用 Okabe-Ito 配色。"
+
+#~ msgid "Bales recycled %d   ·   Junk destroyed %s kg   ·   Parts %s"
+#~ msgstr "已回收草捆 %d   ·   已销毁垃圾 %s kg   ·   零件 %s"
+
+#~ msgid "A tall steel locker by the bench. Open it to change Lumi's look, Glim's and your robots'."
+#~ msgstr "工作台旁的高大钢制储物柜。打开它可以更换Lumi、Glim和机器人的外观。"
+
+#~ msgid "Cardboard boxes, bags and old gloves. Paper is the one kind of junk that is already trying to become soil. Lumi helps it along."
+#~ msgstr "纸箱、袋子和旧手套。纸是唯一一种已经在努力变回泥土的废料。Lumi 帮它一把。"
+
+#~ msgid "The one place junk was supposed to go. Lumi salutes it every time he passes."
+#~ msgstr "废料本该去的唯一地方。Lumi 每次经过都向它敬礼。"
+
+#~ msgid "Medic cross, tool box, and a case of spares for any bot in need."
+#~ msgstr "医疗十字、工具箱，还有一箱备用零件，随时帮助有需要的机器人。"
+
+#~ msgid "Repair 3 outposts or upgrade a robot fleet to Mk III"
+#~ msgstr "修复 3 座前哨站或将一支机器人队升级到 Mk III"
+
+#~ msgid "A farm robot in a straw hat and an old coat, arms out, guarding a field of junk. No crows have come in three hundred years. It counts that as a win."
+#~ msgstr "一台戴着草帽、穿着旧外套的农场机器人，张开双臂守护着一片满是废料的田地。三百年来一只乌鸦都没来过。它把这算作胜利。"
+
+#~ msgid "The scarecrow bot creaks its arms down, then up again. Field secure. It has been a very long shift."
+#~ msgstr "稻草人机器人嘎吱嘎吱地放下手臂，又举了起来。田地安全。这一班站得真久啊。"
+
+#~ msgid "A cyan glow ring under every robot in the fleet."
+#~ msgstr "机队中每台机器人底下都有一圈青色光环。"
+
+#~ msgid "A hologram fish that swims round your hopper."
+#~ msgstr "一条绕着你的料斗游动的全息鱼。"
+
+#~ msgid "hub level"
+#~ msgstr "基地等级"
+
+#~ msgid "Upgrade a hub to level 2"
+#~ msgstr "将一个基地升到2级"
+
+#~ msgid "Upgrade a hub to level 3"
+#~ msgstr "将一个基地升到3级"
+
+#~ msgid "...new ground... unfamiliar..."
+#~ msgstr "……新的土地……陌生……"
+
+#~ msgid "This is the wild. No streets, no buildings. Just the land and whatever we left on it."
+#~ msgstr "这里是荒野。没有街道，没有建筑。只有土地，和我们留在上面的东西。"
+
+#~ msgid "Different dirt, different junk. Same job. I love a change of scenery."
+#~ msgstr "不同的泥土，不同的废料。同样的工作。我喜欢换换风景。"
+
+#~ msgid "Every corner of Verdance has its own colours under the junk. Let's find out what this one's are."
+#~ msgstr "Verdance 的每个角落，在废料下都有自己的颜色。我们来看看这里是什么颜色。"
+
+#~ msgid "...pretty..."
+#~ msgstr "……真好看……"
+
+#~ msgid "A bench, a lamp, a fountain. It's starting to look like somewhere people would want to come back to."
+#~ msgstr "一张长椅，一盏灯，一座喷泉。这里开始像一个人们会想回来的地方了。"
 
 #~ msgid "%s fleet upgraded to %s."
 #~ msgstr "%s机队已升级为 %s。"

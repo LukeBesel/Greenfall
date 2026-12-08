@@ -184,7 +184,7 @@ static func progress_blocker(nd: Dictionary) -> String:
 		var pct_ok: bool = stored_pct(k) >= need - 0.0001 and (lh.x <= 0 or leave_pct_opens(k))
 		if not pct_ok and not base_ok:
 			if lh.x > 0:
-				return TranslationServer.translate("Wake %d old stations on %s to level %d (%d so far)") % [lh.x, planet_name(k), lh.y, hubs_at_level(lh.y) if current_planet() == k else 0]
+				return TranslationServer.translate("Wake %d old bases on %s to level %d (%d so far)") % [lh.x, planet_name(k), lh.y, hubs_at_level(lh.y) if current_planet() == k else 0]
 			if ob > 0:
 				return TranslationServer.translate("Restore %s to %d%% (%d%%) or get a base to level %d") % [planet_name(k), int(round(need * 100.0)), int(floor(stored_pct(k) * 100.0)), ob]
 			return TranslationServer.translate("Restore %s to %d%% (%d%%)") % [planet_name(k), int(round(need * 100.0)), int(floor(stored_pct(k) * 100.0))]

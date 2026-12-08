@@ -21,8 +21,8 @@ msgid "Needs Lift %d"
 msgstr "Braucht Hebekraft %d"
 
 #: autoload/Economy.gd:72
-msgid "Every %s in the fleet."
-msgstr "Jeder %s der Flotte."
+msgid "Every %s you have."
+msgstr ""
 
 #: autoload/Economy.gd:128
 msgid "Base (Mk I, before tier and part rarity)"
@@ -460,8 +460,8 @@ msgid "Every %dth bale to the recycler"
 msgstr "Jeder %d. Ballen zum Recycler"
 
 #: automation/telescope.gd:110
-msgid "Requires hub level %d or research: %s."
-msgstr "Erfordert Basisstufe %d oder Forschung: %s."
+msgid "Requires base level %d or research: %s."
+msgstr ""
 
 #: automation/telescope.gd:112 automation/trash_bin.gd:87 robots/fabricator/bot_fabricator.gd:96
 #: systems/camp/camp.gd:443 systems/camp/hub_builds.gd:73 systems/camp/hub_builds.gd:147
@@ -1325,8 +1325,8 @@ msgid "Not yet."
 msgstr "Noch nicht."
 
 #: robots/fabricator/bot_fabricator.gd:410
-msgid "Fleet %d / %d"
-msgstr "Flotte %d / %d"
+msgid "Robots %d / %d"
+msgstr ""
 
 #: robots/fabricator/bot_fabricator.gd:412
 msgid "Building a %s, %d%%"
@@ -2302,8 +2302,8 @@ msgid "Seed Ark wave %d  ·  %d / %d blooms planet-wide"
 msgstr "Saatarche-Welle %d  ·  %d / %d Blüten planetenweit"
 
 #: systems/bloom.gd:208
-msgid "Wilderness: %s. New ground, new junk, new colours under it."
-msgstr "Wildnis: %s. Neuer Boden, neuer Schrott, neue Farben darunter."
+msgid "Wilderness: %s."
+msgstr ""
 
 #: systems/bloom.gd:255
 msgid "Seed Ark wave %d planted across Verdance. The Cradle drops a gift. Next wave: %d blooms."
@@ -2434,8 +2434,8 @@ msgid "Request done: %s."
 msgstr "Auftrag erledigt: %s."
 
 #: systems/contracts.gd:476
-msgid "Requests reward: %s. Paint your fleet with it in the Locker."
-msgstr "Auftragsbelohnung: %s. Lackiere damit deine Flotte im Spind."
+msgid "Requests reward: %s. Paint your robots with it in the Locker."
+msgstr ""
 
 #: systems/contracts.gd:479
 msgid "Requests reward: %s. Fit it in the Locker."
@@ -2515,8 +2515,8 @@ msgid "Default"
 msgstr "Standard"
 
 #: systems/designs.gd:137
-msgid "Best fleet: %s"
-msgstr "Beste Flotte: %s"
+msgid "Most robots: %s"
+msgstr ""
 
 #: systems/designs.gd:156
 msgid "New look unlocked: %s. Try it on at the Locker."
@@ -2657,8 +2657,8 @@ msgid "The signal faded. The part is still down there; the detector will find it
 msgstr "Das Signal ist verblasst. Das Teil liegt noch da unten; der Detektor findet es."
 
 #: systems/homeward.gd:187
-msgid "Wake %d old stations on %s to level %d (%d so far)"
-msgstr "Weck %d alte Stationen auf %s bis Stufe %d (bisher %d)"
+msgid "Wake %d old bases on %s to level %d (%d so far)"
+msgstr ""
 
 #: systems/homeward.gd:189
 msgid "Restore %s to %d%% (%d%%) or get a base to level %d"
@@ -2960,8 +2960,8 @@ msgid "scoop width"
 msgstr "Schaufelbreite"
 
 #: systems/research.gd:416
-msgid "compartment size"
-msgstr "Fachgröße"
+msgid "chest size"
+msgstr ""
 
 #: systems/research.gd:417
 msgid "bale value"
@@ -4150,8 +4150,8 @@ msgid "Research done"
 msgstr "Forschung erledigt"
 
 #: ui/codex_screen.gd:826
-msgid "Best hub level"
-msgstr "Beste Basisstufe"
+msgid "Best base level"
+msgstr ""
 
 #: ui/codex_screen.gd:877
 msgid "%s kg"
@@ -4259,8 +4259,8 @@ msgid "The Cradle is home."
 msgstr "Die Cradle ist zu Hause."
 
 #: ui/credits_roll.gd:146
-msgid "MADE WITH LOVE AND JUNK"
-msgstr "GEMACHT MIT LIEBE UND SCHROTT"
+msgid "MADE FROM TRASH, WITH CARE"
+msgstr ""
 
 #: ui/credits_roll.gd:147
 msgid "Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall."
@@ -4543,8 +4543,8 @@ msgid "Bot Fabricator"
 msgstr "Bot-Fabrikator"
 
 #: ui/fabricator_panel.gd:20
-msgid "Mix: how many of each it builds in turn. New robots go to the hub that needs them most."
-msgstr "Mix: wie viele er von jeder Sorte der Reihe nach baut. Neue Roboter gehen zu der Basis, die sie am meisten braucht."
+msgid "Mix: how many of each it builds in turn. New robots go to the base that needs them most."
+msgstr ""
 
 #: ui/fabricator_panel.gd:77 ui/pause_menu.gd:51
 msgid "Resume"
@@ -4688,16 +4688,16 @@ msgid "%s HEXES CLEAN"
 msgstr "%s HEXFELDER SAUBER"
 
 #: ui/globe_view.gd:640
-msgid "Surveyed %s ago%s"
-msgstr "Vermessen vor %s%s"
+msgid "Map made %s ago%s"
+msgstr ""
 
 #: ui/globe_view.gd:640
 msgid "   ·   OUTDATED"
 msgstr "   ·   VERALTET"
 
 #: ui/globe_view.gd:641
-msgid "Re-survey      %s cubes"
-msgstr "Neu vermessen      %s Würfel"
+msgid "New map      %s cubes"
+msgstr ""
 
 #: ui/globe_view.gd:652
 msgid "%d%% clean"
@@ -6166,8 +6166,8 @@ msgid "Colour-blind palette"
 msgstr "Farbenblind-Palette"
 
 #: ui/settings_panel.gd:631
-msgid "Okabe-Ito colours for hex progress, the hopper meter and part rarity."
-msgstr "Okabe-Ito-Farben für Hexfeld-Fortschritt, Trichteranzeige und Teile-Seltenheit."
+msgid "Okabe-Ito colours for hex progress, the chest meter and part rarity."
+msgstr ""
 
 #: ui/settings_panel.gd:632 ui/settings_panel.gd:633
 msgid "Subtitles"
@@ -6218,8 +6218,8 @@ msgid "Auto-route: %s"
 msgstr "Auto-Route: %s"
 
 #: ui/stations_panel.gd:109
-msgid "Bales recycled %d   ·   Junk destroyed %s kg   ·   Parts %s"
-msgstr "Ballen recycelt %d   ·   Schrott vernichtet %s kg   ·   Teile %s"
+msgid "Bales recycled %d   ·   Trash recycled %s kg   ·   Parts %s"
+msgstr ""
 
 #: ui/system_map.gd:690
 msgid "%s  ·  %.2f AU"
@@ -7472,8 +7472,8 @@ msgid "An old CD player on a crate by the fence. It plays the discs you find."
 msgstr "Ein alter CD-Spieler auf einer Kiste am Zaun. Er spielt die CDs, die du findest."
 
 #: data/camp.json:builds.locker.desc
-msgid "A tall steel locker by the bench. Open it to change Lumi's look, Glim's and your robots'."
-msgstr "Ein hoher Stahlspind an der Werkbank. Öffne ihn, um Lumis, Glims und das Aussehen deiner Roboter zu ändern."
+msgid "A tall steel locker by the workbench. Open it to change Lumi's look, Glim's and your robots'."
+msgstr ""
 
 #: data/camp.json:builds.nursery.name
 msgid "Robot Nursery"
@@ -7576,8 +7576,8 @@ msgid "Soft, and slowly going back to soil."
 msgstr "Weich, und langsam wird es wieder zu Erde."
 
 #: data/codex.json:junk.paper.desc
-msgid "Cardboard boxes, bags and old gloves. Paper is the one kind of junk that is already trying to become soil. Lumi helps it along."
-msgstr "Pappkartons, Tüten und alte Handschuhe. Papier ist die einzige Schrottsorte, die schon selbst versucht, zu Erde zu werden. Lumi hilft ein bisschen nach."
+msgid "Cardboard boxes, bags and old gloves. Paper is the one kind of trash that is already turning into soil."
+msgstr ""
 
 #: data/codex.json:plants.grass.name
 msgid "Meadow Grass"
@@ -7936,8 +7936,8 @@ msgid "The irony is not lost on Lumi."
 msgstr "Die Ironie entgeht Lumi nicht."
 
 #: data/codex.json:landmarks.metal_trash_can.desc
-msgid "The one place junk was supposed to go. Lumi salutes it every time he passes."
-msgstr "Der eine Ort, an den Schrott eigentlich gehörte. Lumi salutiert jedes Mal, wenn er vorbeikommt."
+msgid "The one place trash was supposed to go."
+msgstr ""
 
 #: data/codex.json:landmarks.propane_tank.name
 msgid "Propane Tank"
@@ -8932,16 +8932,16 @@ msgid "Utility / Support"
 msgstr "Werkzeug / Unterstützung"
 
 #: data/designs.json:designs[patch].desc
-msgid "Medic cross, tool box, and a case of spares for any bot in need."
-msgstr "Sanitätskreuz, Werkzeugkasten und ein Koffer voller Ersatzteile für jeden Bot in Not."
+msgid "Medic cross, tool box, and a case of spares for any robot in need."
+msgstr ""
 
 #: data/designs.json:designs[patch].buff.text
 msgid "+6% robot work speed"
 msgstr "+6 % Arbeitstempo der Roboter"
 
 #: data/designs.json:designs[patch].unlock.text
-msgid "Repair 3 outposts or upgrade a robot fleet to Mk III"
-msgstr "Repariere 3 Außenposten oder rüste eine Roboterflotte auf Mk III auf"
+msgid "Repair 3 outposts or upgrade one kind of robot to Mk III"
+msgstr ""
 
 #: data/designs.json:designs[patch].unlock.any[0].unit
 msgid "outposts"
@@ -9510,12 +9510,12 @@ msgid "Out in the wild, arms open, guarding a field."
 msgstr "Draußen in der Wildnis, Arme offen, bewacht ein Feld."
 
 #: data/eggs.json:eggs[scarecrow].lore
-msgid "A farm robot in a straw hat and an old coat, arms out, guarding a field of junk. No crows have come in three hundred years. It counts that as a win."
-msgstr "Ein Bauernhof-Roboter mit Strohhut und altem Mantel, Arme ausgebreitet, bewacht ein Feld voller Schrott. In dreihundert Jahren ist keine Krähe gekommen. Er wertet das als Sieg."
+msgid "A farm robot in a straw hat and an old coat, arms out, guarding a field of trash. No crows have come in three hundred years."
+msgstr ""
 
 #: data/eggs.json:eggs[scarecrow].toast
-msgid "The scarecrow bot creaks its arms down, then up again. Field secure. It has been a very long shift."
-msgstr "Der Vogelscheuchen-Bot senkt knarzend die Arme und hebt sie wieder. Feld gesichert. Es war eine sehr lange Schicht."
+msgid "The scarecrow robot creaks its arms down, then up again. It has been a very long shift."
+msgstr ""
 
 #: data/eggs.json:eggs[fishing_net].name
 msgid "Net Gains"
@@ -10092,8 +10092,8 @@ msgid "Neon Underglow"
 msgstr "Neon-Unterbodenlicht"
 
 #: data/events.json:liveries[livery_neon].desc
-msgid "A cyan glow ring under every robot in the fleet."
-msgstr "Ein cyanfarbener Leuchtring unter jedem Roboter der Flotte."
+msgid "A cyan glow ring under every robot."
+msgstr ""
 
 #: data/events.json:liveries[livery_sunset].name
 msgid "Sunset Underglow"
@@ -10532,8 +10532,8 @@ msgid "Holo Koi"
 msgstr "Holo-Koi"
 
 #: data/events.json:trinkets[capsule_holo_koi].desc
-msgid "A hologram fish that swims round your hopper."
-msgstr "Ein Hologrammfisch, der um deinen Trichter schwimmt."
+msgid "A hologram fish that swims round your chest."
+msgstr ""
 
 #: data/events.json:trinkets[capsule_moon_rock].name
 msgid "Moon Rock"
@@ -14781,12 +14781,12 @@ msgid "Fin"
 msgstr "Flosse"
 
 #: data/style_parts.json:options.head[antenna].unlock.cond.unit data/style_parts.json:swatches[mint].unlock.cond.unit
-msgid "hub level"
-msgstr "Basisstufe"
+msgid "base level"
+msgstr ""
 
 #: data/style_parts.json:options.head[antenna].unlock.text
-msgid "Upgrade a hub to level 2"
-msgstr "Baue eine Basis auf Stufe 2 aus"
+msgid "Upgrade a base to level 2"
+msgstr ""
 
 #: data/style_parts.json:options.head[sprout].name
 msgid "Sprout leaf"
@@ -14869,8 +14869,8 @@ msgid "Sky"
 msgstr "Himmel"
 
 #: data/style_parts.json:swatches[mint].unlock.text
-msgid "Upgrade a hub to level 3"
-msgstr "Baue eine Basis auf Stufe 3 aus"
+msgid "Upgrade a base to level 3"
+msgstr ""
 
 #: data/style_parts.json:swatches[hazard].name
 msgid "Hazard yellow"
@@ -15681,20 +15681,20 @@ msgid "Wave after wave. We're not finishing a job any more, {name}. We're tendin
 msgstr "Welle um Welle. Wir erledigen keinen Job mehr, {name}. Wir pflegen einen Garten."
 
 #: data/wren_lines.json:biome_arrival
-msgid "...new ground... unfamiliar..."
-msgstr "...neuer Boden... unbekannt..."
+msgid "New ground. I don't know this place."
+msgstr ""
 
 #: data/wren_lines.json:biome_arrival
-msgid "This is the wild. No streets, no buildings. Just the land and whatever we left on it."
-msgstr "Das ist die Wildnis. Keine Straßen, keine Gebäude. Nur das Land und was wir darauf zurückgelassen haben."
+msgid "This is the wild. No streets, no buildings. Only the land, and what was left on it."
+msgstr ""
 
 #: data/wren_lines.json:biome_arrival
-msgid "Different dirt, different junk. Same job. I love a change of scenery."
-msgstr "Anderer Dreck, anderer Schrott. Gleicher Job. Ich liebe Tapetenwechsel."
+msgid "Open country. No streets, no walls. The same work."
+msgstr ""
 
 #: data/wren_lines.json:biome_arrival
-msgid "Every corner of Verdance has its own colours under the junk. Let's find out what this one's are."
-msgstr "Jede Ecke von Verdance hat ihre eigenen Farben unter dem Schrott. Finden wir heraus, welche diese hat."
+msgid "Every part of Verdance has its own colours under the trash. Let's see what these are."
+msgstr ""
 
 #: data/wren_lines.json:outpost_repaired
 msgid "A light came on, far out. That was you."
@@ -16117,16 +16117,16 @@ msgid "Look at that. Ruined, dusty, nobody's planted anything in centuries. You 
 msgstr "Sieh dir das an. Verwüstet, staubig, seit Jahrhunderten hat hier niemand etwas gepflanzt. Du weißt, was zu tun ist."
 
 #: data/wren_lines.json:garden_place
-msgid "...pretty..."
-msgstr "...hübsch..."
+msgid "That looks good there."
+msgstr ""
 
 #: data/wren_lines.json:garden_place
 msgid "A place to sit. The Settlers would like that."
 msgstr "Ein Platz zum Sitzen. Den Siedlern würde das gefallen."
 
 #: data/wren_lines.json:garden_place
-msgid "A bench, a lamp, a fountain. It's starting to look like somewhere people would want to come back to."
-msgstr "Eine Bank, eine Lampe, ein Brunnen. Langsam sieht es nach einem Ort aus, an den Menschen gern zurückkämen."
+msgid "A bench, a lamp, a fountain. It looks like a place people would come back to."
+msgstr ""
 
 #: data/wren_lines.json:home_arrive
 msgid "...new sky... two suns..."
@@ -16319,6 +16319,105 @@ msgstr "Dieser Portalkran verschrottete die Bergbauflotte, als das Geld ausging.
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Eine Rostwelt, grün. Die alten Kräne haben Blumen zu ihren Füßen. Die Bücher sind geschlossen, {name}. Wir haben sie ausgeglichen."
+
+#~ msgid "Every %s in the fleet."
+#~ msgstr "Jeder %s der Flotte."
+
+#~ msgid "Requires hub level %d or research: %s."
+#~ msgstr "Erfordert Basisstufe %d oder Forschung: %s."
+
+#~ msgid "Fleet %d / %d"
+#~ msgstr "Flotte %d / %d"
+
+#~ msgid "Wilderness: %s. New ground, new junk, new colours under it."
+#~ msgstr "Wildnis: %s. Neuer Boden, neuer Schrott, neue Farben darunter."
+
+#~ msgid "Requests reward: %s. Paint your fleet with it in the Locker."
+#~ msgstr "Auftragsbelohnung: %s. Lackiere damit deine Flotte im Spind."
+
+#~ msgid "Best fleet: %s"
+#~ msgstr "Beste Flotte: %s"
+
+#~ msgid "Wake %d old stations on %s to level %d (%d so far)"
+#~ msgstr "Weck %d alte Stationen auf %s bis Stufe %d (bisher %d)"
+
+#~ msgid "compartment size"
+#~ msgstr "Fachgröße"
+
+#~ msgid "Best hub level"
+#~ msgstr "Beste Basisstufe"
+
+#~ msgid "MADE WITH LOVE AND JUNK"
+#~ msgstr "GEMACHT MIT LIEBE UND SCHROTT"
+
+#~ msgid "Mix: how many of each it builds in turn. New robots go to the hub that needs them most."
+#~ msgstr "Mix: wie viele er von jeder Sorte der Reihe nach baut. Neue Roboter gehen zu der Basis, die sie am meisten braucht."
+
+#~ msgid "Surveyed %s ago%s"
+#~ msgstr "Vermessen vor %s%s"
+
+#~ msgid "Re-survey      %s cubes"
+#~ msgstr "Neu vermessen      %s Würfel"
+
+#~ msgid "Okabe-Ito colours for hex progress, the hopper meter and part rarity."
+#~ msgstr "Okabe-Ito-Farben für Hexfeld-Fortschritt, Trichteranzeige und Teile-Seltenheit."
+
+#~ msgid "Bales recycled %d   ·   Junk destroyed %s kg   ·   Parts %s"
+#~ msgstr "Ballen recycelt %d   ·   Schrott vernichtet %s kg   ·   Teile %s"
+
+#~ msgid "A tall steel locker by the bench. Open it to change Lumi's look, Glim's and your robots'."
+#~ msgstr "Ein hoher Stahlspind an der Werkbank. Öffne ihn, um Lumis, Glims und das Aussehen deiner Roboter zu ändern."
+
+#~ msgid "Cardboard boxes, bags and old gloves. Paper is the one kind of junk that is already trying to become soil. Lumi helps it along."
+#~ msgstr "Pappkartons, Tüten und alte Handschuhe. Papier ist die einzige Schrottsorte, die schon selbst versucht, zu Erde zu werden. Lumi hilft ein bisschen nach."
+
+#~ msgid "The one place junk was supposed to go. Lumi salutes it every time he passes."
+#~ msgstr "Der eine Ort, an den Schrott eigentlich gehörte. Lumi salutiert jedes Mal, wenn er vorbeikommt."
+
+#~ msgid "Medic cross, tool box, and a case of spares for any bot in need."
+#~ msgstr "Sanitätskreuz, Werkzeugkasten und ein Koffer voller Ersatzteile für jeden Bot in Not."
+
+#~ msgid "Repair 3 outposts or upgrade a robot fleet to Mk III"
+#~ msgstr "Repariere 3 Außenposten oder rüste eine Roboterflotte auf Mk III auf"
+
+#~ msgid "A farm robot in a straw hat and an old coat, arms out, guarding a field of junk. No crows have come in three hundred years. It counts that as a win."
+#~ msgstr "Ein Bauernhof-Roboter mit Strohhut und altem Mantel, Arme ausgebreitet, bewacht ein Feld voller Schrott. In dreihundert Jahren ist keine Krähe gekommen. Er wertet das als Sieg."
+
+#~ msgid "The scarecrow bot creaks its arms down, then up again. Field secure. It has been a very long shift."
+#~ msgstr "Der Vogelscheuchen-Bot senkt knarzend die Arme und hebt sie wieder. Feld gesichert. Es war eine sehr lange Schicht."
+
+#~ msgid "A cyan glow ring under every robot in the fleet."
+#~ msgstr "Ein cyanfarbener Leuchtring unter jedem Roboter der Flotte."
+
+#~ msgid "A hologram fish that swims round your hopper."
+#~ msgstr "Ein Hologrammfisch, der um deinen Trichter schwimmt."
+
+#~ msgid "hub level"
+#~ msgstr "Basisstufe"
+
+#~ msgid "Upgrade a hub to level 2"
+#~ msgstr "Baue eine Basis auf Stufe 2 aus"
+
+#~ msgid "Upgrade a hub to level 3"
+#~ msgstr "Baue eine Basis auf Stufe 3 aus"
+
+#~ msgid "...new ground... unfamiliar..."
+#~ msgstr "...neuer Boden... unbekannt..."
+
+#~ msgid "This is the wild. No streets, no buildings. Just the land and whatever we left on it."
+#~ msgstr "Das ist die Wildnis. Keine Straßen, keine Gebäude. Nur das Land und was wir darauf zurückgelassen haben."
+
+#~ msgid "Different dirt, different junk. Same job. I love a change of scenery."
+#~ msgstr "Anderer Dreck, anderer Schrott. Gleicher Job. Ich liebe Tapetenwechsel."
+
+#~ msgid "Every corner of Verdance has its own colours under the junk. Let's find out what this one's are."
+#~ msgstr "Jede Ecke von Verdance hat ihre eigenen Farben unter dem Schrott. Finden wir heraus, welche diese hat."
+
+#~ msgid "...pretty..."
+#~ msgstr "...hübsch..."
+
+#~ msgid "A bench, a lamp, a fountain. It's starting to look like somewhere people would want to come back to."
+#~ msgstr "Eine Bank, eine Lampe, ein Brunnen. Langsam sieht es nach einem Ort aus, an den Menschen gern zurückkämen."
 
 #~ msgid "%s fleet upgraded to %s."
 #~ msgstr "%s-Flotte verbessert auf %s."

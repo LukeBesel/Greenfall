@@ -58,7 +58,7 @@
     },
     "locker": {
       "name": "Locker",
-      "desc": "A tall steel locker by the bench. Open it to change Lumi's look, Glim's and your robots'.",
+      "desc": "A tall steel locker by the workbench. Open it to change Lumi's look, Glim's and your robots'.",
       "cost": {"cubes": 600, "parts": 120},
       "requires_level": 2,
       "pos": [-6.4, 4.6],

@@ -17,7 +17,7 @@
     "glass": {"kg_per_unit": 1.8, "hint": "It glints in the dust.", "desc": "Jugs and wine bottles, a few still corked. Sorted by colour, glass melts down beautifully. Lumi likes how the light comes through it."},
     "rubber": {"kg_per_unit": 1.5, "hint": "Squeaky. Bouncy. Sad.", "desc": "Tyres, boots and one very patient rubber duck. Rubber holds water, and water holds mosquitoes. Clearing it makes room for frogs."},
     "electronics": {"kg_per_unit": 1.2, "hint": "It might still remember something.", "desc": "Laptops, radios and televisions with nothing left to say. Inside are tiny useful parts. Lumi keeps the good ones for new friends."},
-    "paper": {"kg_per_unit": 0.4, "hint": "Soft, and slowly going back to soil.", "desc": "Cardboard boxes, bags and old gloves. Paper is the one kind of junk that is already trying to become soil. Lumi helps it along."}
+    "paper": {"kg_per_unit": 0.4, "hint": "Soft, and slowly going back to soil.", "desc": "Cardboard boxes, bags and old gloves. Paper is the one kind of trash that is already turning into soil."}
   },
   "plants": {
     "grass": {"name": "Meadow Grass", "hint": "Plant your first seeds.", "desc": "The first thing to come back, always. Its roots knit the loose dust together so other plants have something to hold on to."},
@@ -64,7 +64,7 @@
     "exterior_aircon_unit": {"name": "Air Conditioner", "hint": "It used to hum.", "desc": "An old outdoor unit with a rusted fan. Small birds have started nesting behind the grille."},
     "electric_stove": {"name": "Abandoned Stove", "hint": "A kitchen, without the kitchen.", "desc": "Someone carried it this far and then set it down. Its oven door still opens with a cheerful squeak."},
     "Barrel_01": {"name": "Old Barrel", "hint": "Dented and rusty.", "desc": "Empty now, thankfully. Turned on its side it makes a decent shelter for a fox."},
-    "metal_trash_can": {"name": "Trash Can", "hint": "The irony is not lost on Lumi.", "desc": "The one place junk was supposed to go. Lumi salutes it every time he passes."},
+    "metal_trash_can": {"name": "Trash Can", "hint": "The irony is not lost on Lumi.", "desc": "The one place trash was supposed to go."},
     "propane_tank": {"name": "Propane Tank", "hint": "Handle with care.", "desc": "Long since empty and safe. Someone painted a flower on the side, a long time ago."},
     "plastic_monobloc_chair_01": {"name": "Plastic Chair", "hint": "Somebody sat here.", "desc": "The most common chair in the world. It faces the horizon, as if someone liked to watch the sunset from here."},
     "dead_tree_trunk": {"name": "Old Tree Trunk", "hint": "It used to be tall.", "desc": "A tree that did not make it. But there are tiny green shoots at its base, and beetles inside, and it is not as dead as it looks."},

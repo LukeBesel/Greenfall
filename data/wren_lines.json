@@ -184,9 +184,9 @@
     ["Wave after wave. We're not finishing a job any more, {name}. We're tending a garden."]
   ],
   "biome_arrival": [
-    ["...new ground... unfamiliar..."],
-    ["This is the wild. No streets, no buildings. Just the land and whatever we left on it.", "Different dirt, different junk. Same job. I love a change of scenery."],
-    ["Every corner of Verdance has its own colours under the junk. Let's find out what this one's are."]
+    ["New ground. I don't know this place."],
+    ["This is the wild. No streets, no buildings. Only the land, and what was left on it.", "Open country. No streets, no walls. The same work."],
+    ["Every part of Verdance has its own colours under the trash. Let's see what these are."]
   ],
   "outpost_repaired": [
     ["A light came on, far out. That was you."],
@@ -287,7 +287,7 @@
   "egg_heirloom_tin": [["...soil... from home..."], ["A bit of the first garden, already spilled on new ground. That's how it starts."], ["Verdance soil on another world. The Settlers would have liked that."]],
   "cradle_mode": [["...the vault... other worlds..."], ["The Cradle's seed vault has a lot more in it than one planet's worth. There are other worlds out here, Lumi. Ruined ones. Waiting."], ["Heirlooms, a whole map of worlds. Verdance stays green; we just take what we learned somewhere new."]],
   "new_world": [["...new ground... new junk..."], ["New world, new sky. Same job. You're better at it than you were the first time."], ["Look at that. Ruined, dusty, nobody's planted anything in centuries. You know what to do."]],
-  "garden_place": [["...pretty..."], ["A place to sit. The Settlers would like that."], ["A bench, a lamp, a fountain. It's starting to look like somewhere people would want to come back to."]],
+  "garden_place": [["That looks good there."], ["A place to sit. The Settlers would like that."], ["A bench, a lamp, a fountain. It looks like a place people would come back to."]],
   "home_arrive": [["...new sky... two suns..."], ["New planet, same two suns. The miners have been here too. You can smell the rust."], ["Another world left for dead. It doesn't know about you yet. It's about to."]],
   "home_half": [["...signal... old one..."], ["Picked up something old on the band. An old message. Want to read it?"], ["Half-way here. Every time this place gets greener, its ghosts start talking. I've got another one for you."]],
   "home_restored": [["...green... all of it..."], ["That's the whole planet breathing again. The Cradle will have seen that from orbit."], ["Another world alive. I logged it for the Cradle: 'Planet restored. Robot insufferably pleased with itself.' Accurate?"]],

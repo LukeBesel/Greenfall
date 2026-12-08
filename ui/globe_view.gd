@@ -637,8 +637,8 @@ func _refresh_text() -> void:
 		((_rows.get_node(k) as HBoxContainer).get_node("Value") as Label).text = _num(int(vals[k]))
 	_big.text = tr("%s HEXES CLEAN") % _num(cleaned)
 	var age: float = float(GameState.stats.get("time_played", 0.0)) - _snapshot_time
-	_age.text = tr("Surveyed %s ago%s") % [_fmt_age(age), tr("   ·   OUTDATED") if age > 600.0 else ""]
-	_resurvey.text = tr("Re-survey      %s cubes") % Settings.fmt(survey_cost())
+	_age.text = tr("Map made %s ago%s") % [_fmt_age(age), tr("   ·   OUTDATED") if age > 600.0 else ""]
+	_resurvey.text = tr("New map      %s cubes") % Settings.fmt(survey_cost())
 	if _system_btn:  # [home]
 		_system_btn.visible = open_system.is_valid() and Homeward.system_open()  # [pace2] partial progress opens the system
 	_ark.text = Bloom.globe_line()

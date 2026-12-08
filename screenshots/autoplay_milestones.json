@@ -51,5 +51,10 @@
   "pct50_verdance_s": 4759.9,
   "rocket_tier_3_s": 5179.8,
   "hop_6_s": 5306.8,
-  "landed_6_s": 5374.7
+  "landed_6_s": 5374.7,
+  "hub_6_s": 5592.9,
+  "drive_5_s": 5600.9,
+  "home_system_open_s": 5601.0,
+  "home_on_verdance_s": 5601.0,
+  "exit_beat_s": 5601.0
 }
