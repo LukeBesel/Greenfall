@@ -1,10 +1,12 @@
 extends SceneTree
 ## [v13goals] Planting is gone (owner, 26 Nov: the player only cleans, clean ground greens by
-## itself). Turns the saves in user://saves_NAME into ones the planting game left: save version 5,
+## itself). Turns the saves in user://saves_NAME into ones the planting game left: save version 5
+## (with the away-earnings keys of that time) or, with --version=6, version 6 (the released game
+## after "no progress while the game is closed", which still had planting),
 ## 37 seeds, the seed tin found and the first sprout up, a compost press hopper, the card on "Plant
 ## the first seed", a Request to plant, a thirsty planted cell in the garden, a Drip and a Seedling
 ## in the crew. With --verify it checks that a later run cleaned all of it out and played on.
-##   godot --headless --path . -s tools/planting_old_save.gd -- --save-dir=NAME [--verify]
+##   godot --headless --path . -s tools/planting_old_save.gd -- --save-dir=NAME [--version=5|6] [--verify]
 ## Used by tools/check_old_planting_save.sh.
 
 ## ORDER_V4's "seed" step (story/objectives.gd): the old card stood on it.
@@ -15,9 +17,12 @@ const SEEDS: float = 37.0
 func _init() -> void:
 	var dir: String = ""
 	var verify: bool = false
+	var version: int = 5
 	for a: String in OS.get_cmdline_user_args():
 		if a.begins_with("--save-dir="):
 			dir = "user://saves_" + a.get_slice("=", 1).validate_filename()
+		elif a.begins_with("--version="):
+			version = int(a.get_slice("=", 1))
 		elif a == "--verify":
 			verify = true
 	var files: Array[String] = []
@@ -33,9 +38,9 @@ func _init() -> void:
 		if verify:
 			bad += _verify(path, d)
 			continue
-		_write_old(d)
+		_write_old(d, version)
 		_write(path, d)
-		print("[old-planting] %s: planting state written (37 seeds, seed step, Drip and Seedling), version 5" % path.get_file())
+		print("[old-planting] %s: planting state written (37 seeds, seed step, Drip and Seedling), version %d" % [path.get_file(), version])
 	if touched == 0:
 		print("[old-planting] FAIL no world save under %s" % dir)
 		bad += 1
@@ -43,7 +48,7 @@ func _init() -> void:
 	quit(1 if bad > 0 else 0)
 
 
-func _write_old(d: Dictionary) -> void:
+func _write_old(d: Dictionary, version: int) -> void:
 	var fl: Dictionary = d["flags"]
 	var cur: Dictionary = d.get("currencies", {}) if d.get("currencies") is Dictionary else {}
 	cur["seeds"] = [SEEDS / 10.0, 1]  # BigNum serialized: mantissa, exponent
@@ -86,14 +91,21 @@ func _write_old(d: Dictionary) -> void:
 		d["world"] = w
 		fl["old_plant_cell"] = hid
 	d["orbit"] = orbit
-	d["version"] = 5
+	if version <= 5:  # before owner item 110: the away keys were still in the save
+		(d["stats"] as Dictionary)["welcome_backs"] = 2
+		(d["stats"] as Dictionary)["offline_best_s"] = 3600.0
+		w["offline_units"] = 12.0
+		d["world"] = w
+	d["version"] = version
 
 
 func _verify(path: String, d: Dictionary) -> int:
 	var fails: Array[String] = []
 	var fl: Dictionary = d["flags"]
-	if int(d.get("version", 0)) < 6:
+	if int(d.get("version", 0)) < 7:
 		fails.append("version %d" % int(d.get("version", 0)))
+	if (d["stats"] as Dictionary).has("welcome_backs") or JSON.stringify(d.get("world", {})).contains("offline_units"):
+		fails.append("away-earnings keys are left")
 	if (d.get("currencies", {}) as Dictionary).has("seeds"):
 		fails.append("a seed balance is left")
 	if fl.has("press_hopper"):

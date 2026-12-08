@@ -107,8 +107,10 @@ func test_it_greens_by_itself() -> void:
 			assert_true((l.get("reward", {}) as Dictionary).is_empty(), "level %d pays nothing: it comes by itself" % int(l["level"]))
 
 
-func test_old_planting_save_migrates() -> void:
-	var d: Dictionary = {"version": 5,
+## Both released versions that had planting: 5 (with away earnings) and 6 (after item 110).
+func test_old_planting_save_migrates(v: int = use_parameters([5, 6])) -> void:
+	assert_eq(GameState.SAVE_VERSION, 7, "planting's removal is save version 7 (6 is the away-earnings removal)")
+	var d: Dictionary = {"version": v,
 		"currencies": {"cubes": BigNum.from_float(100).serialize(), "parts": BigNum.from_float(10).serialize(), "seeds": BigNum.from_float(4).serialize()},
 		"stats": {"plants_planted": 9},
 		"flags": {"seeds_unlocked": true, "press_hopper": 7.5, "objective_step": 12,

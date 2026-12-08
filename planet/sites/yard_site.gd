@@ -102,12 +102,20 @@ func _build(bench: Node3D) -> void:
 	lamp.rotation_degrees = Vector3(-90, 0, 0)
 	shack.add_child(lamp)
 	bits["lamp"] = lamp
-	var sb := StaticBody3D.new()  # the back wall and the front posts (Camp switches them with the build)
+	var sb := StaticBody3D.new()  # the front posts (Camp switches them with the build)
 	sb.collision_layer = PhysLayers.PROP
+	# [v14qa] The back wall's body under its mesh, as the side's: it was always on, an invisible
+	# wall behind the bench before the lean-to was built.
+	var back_sb := StaticBody3D.new()
+	back_sb.name = "BackBody"
+	back_sb.collision_layer = PhysLayers.PROP
 	var back_cs := CollisionShape3D.new()
 	back_cs.shape = PropColliders.box_shape(Vector3(3.3, 2.3, 0.2))
-	back_cs.position = Vector3(0, 1.15, -1.15)
-	sb.add_child(back_cs)
+	back_sb.add_child(back_cs)
+	(bits["back"] as Node3D).add_child(back_sb)
+	if DevHooks.get_s("shack-fault", "") == "old":  # dev: the old colliders (back always on, no side), to show the walk's check fails
+		back_sb.reparent(shack, false)
+		back_sb.position = (bits["back"] as Node3D).position
 	for px: float in [-1.6, 1.6]:
 		var pcs := CollisionShape3D.new()
 		pcs.shape = PropColliders.box_shape(Vector3(0.22, 2.1, 0.22))
@@ -115,6 +123,17 @@ func _build(bench: Node3D) -> void:
 		sb.add_child(pcs)
 		bits["post_l" if px < 0.0 else "post_r"] = pcs
 	shack.add_child(sb)
+	# [v14qa] The side panel stops Lumi too: its own body under the mesh, so Camp's _set_solid
+	# switches it with the panel (shown once the lean-to is built; a far base's ruin leaves it off).
+	var side_sb := StaticBody3D.new()
+	side_sb.name = "SideBody"
+	side_sb.collision_layer = PhysLayers.PROP
+	var side_cs := CollisionShape3D.new()
+	side_cs.shape = PropColliders.box_shape(Vector3(0.14, 1.6, 1.42))
+	side_sb.add_child(side_cs)
+	(bits["side"] as Node3D).add_child(side_sb)
+	if DevHooks.get_s("shack-fault", "") == "old":
+		side_sb.queue_free()
 	if bench:
 		bits["bench"] = bench
 	# Yard lamps: the first is the one Camp drives (street_lamp + street_light), the rest follow it.
@@ -296,12 +315,15 @@ func _yield_to_real_systems() -> void:
 ## (a dark band with a yellow painted border, chevrons toward the yard) and a lamp post that is always
 ## lit, so the bin reads from across the yard, day or night.
 func _bin_bay() -> void:
-	var dep: Vector3 = prefab.anchor_local("depot").origin
-	var bin: Vector3 = prefab.anchor_local("bin").origin
+	add_child(YardSite.bin_bay(prefab.anchor_local("depot").origin, prefab.anchor_local("bin").origin))
+
+
+## [v10base] The bay as a node for any pad (site-local depot and bin spots): the far bases' yards
+## use the same one (planet/sites/far_yard.gd).
+static func bin_bay(dep: Vector3, bin: Vector3) -> Node3D:
 	var bay := Node3D.new()
 	bay.name = "BinBay"
 	bay.position = Vector3(dep.x, 0.07, (dep.z + bin.z) * 0.5)  # on the pad's slab
-	add_child(bay)
 	var sz := Vector2(4.6, absf(dep.z - bin.z) + 4.4)  # x across, z along
 	var k := YardArt.Kit.new()
 	for side: int in 4:  # a dark band inside the paint, so the bay reads against the pale pad
@@ -338,6 +360,7 @@ func _bin_bay() -> void:
 	post.add_child(light)
 	YardArt.set_powered(post, true)
 	YardArt.solid(post, Vector3(0.3, 2.0, 0.3), Vector3(0, 1.0, 0), "PostBody")
+	return bay
 
 
 static func _show(n: Node3D, on: bool) -> void:

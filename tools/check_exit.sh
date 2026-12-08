@@ -81,7 +81,9 @@ run walk_opening -- --fresh --orbit --intro --walk-opening --save-dir=check_exit
 # lake's edge by the bin in every key direction Lumi moves or the way is all lake (he froze there),
 # and with a bale pressed over a buried part E picks the bale up, as the prompt says (it dug);
 # and from behind the Shack's back wall (a CI run paced there) the walker gets to the Bot Bay.
-run walk_opening_spots -- --fresh --orbit --no-intro --detector-on --walk-opening --walk-opening-spot="-7.4,-6.7;-7.0,-3.0;-10.5,7.7@pt:6.0:7.6" --walk-opening-spot-goals=shore,digbale --save-dir=check_exit_spots_$$
+# [v14qa] the lean-to built: W into its side and back walls never takes Lumi through (before it is built no wall stops him);
+# bales left 150-600 m from Lumi stay where they lie (they fell into the planet and dropped onto Lumi).
+run walk_opening_spots -- --fresh --orbit --no-intro --detector-on --walk-opening --walk-opening-spot="-7.4,-6.7;-7.0,-3.0;-10.5,7.7@pt:6.0:7.6;-7.4,-6.7@shackwall+farbale" --walk-opening-spot-goals=shore,digbale --save-dir=check_exit_spots_$$
 # [v9c] The travel steps (rocket, stations 2 and 6, the drive, the end card) played with real
 # input (tools/walk_travel.gd), and a save in the middle of station 2's chain loaded back.
 run walk_travel -- --fresh --orbit --no-intro --walk-travel --quit-after=4000 --save-dir=check_exit_travel_$$
@@ -106,10 +108,21 @@ run walk_map -- --fresh --orbit --no-intro --walk-map --save-dir=check_exit_map_
 # [v10ui] Owner (Nov 20): "Remove new game button if we have profiles thing": the title's profile
 # buttons in every state, Start over and Delete behind their confirm, clicked for real (tools/title_walk.gd).
 run title_walk -- --menu --title-walk --save-dir=check_exit_title_$$
+# [v11jump] Owner (20 Nov): "Also build in jump mechanic". Lumi's hop with real keys and a
+# controller's A (tools/walk_jump.gd): held, tapped, pressed early, with the scoop, with a bale,
+# onto a bale, with the map open, and on the far side of the globe.
+run walk_jump -- --fresh --orbit --no-intro --walk-jump --save-dir=check_exit_jump_$$
 if tools/check_old_ledger_save.sh >screenshots/check_exit_old_ledger.log 2>&1; then  # owner item 105
 	echo "[check_exit] PASS old_ledger_save (a save from mid Ledger arc loads clean and plays on)"
 else
 	echo "[check_exit] FAIL old_ledger_save: see screenshots/check_exit_old_ledger.log"
+	fail=1
+fi
+if tools/check_clock_save.sh >screenshots/check_exit_clock_save.log 2>&1; then  # owner item 110: "not when i log off"
+	echo "[check_exit] PASS clock_save (a save loads as it was saved: closed 2 h / 30 days, clock set back, old save)"
+else
+	echo "[check_exit] FAIL clock_save: see screenshots/check_exit_clock_save.log"
+	grep "^\[clock\] \(DIFF\|FAIL\)" screenshots/check_exit_clock_save.log | head -20
 	fail=1
 fi
 # [v10snd] Owner (Nov 15): the first song plays when the CD by the start pad is found, and the radio
