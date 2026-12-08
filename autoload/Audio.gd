@@ -1350,6 +1350,7 @@ func _generate_all() -> void:
 	_generate_feel()  # [first]
 	_generate_work_cues()
 	FindSounds.register(self)  # [finds] find, find_rare, cd_case, shelf_set (audio/find_sounds.gd)
+	preload("res://audio/crew_synth.gd").register(self)  # each robot kind's own work sounds
 
 
 func _generate_work_cues() -> void:
