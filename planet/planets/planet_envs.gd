@@ -6,6 +6,7 @@ extends RefCounted
 ##   prepare_field(field: HexField) -> void       before HexField.generate (biome junk set)
 ##   dress_view(view: FieldView) -> void          before FieldView.setup (ground layers, fx)
 ##   apply(world: Node, field: HexField, kind: Dictionary) -> void   once the scene is built
+##   globe_junk() -> void                         [planet-looks] on the globe, before its junk: the planet's procedural junk models
 ## Missing entry points are skipped, so an env only needs apply().
 
 const PATH := "res://data/planets.json"
