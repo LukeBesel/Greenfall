@@ -93,7 +93,7 @@ func _bots() -> Array[Robot]:
 
 func _column(title: String, width: float) -> VBoxContainer:
 	var pc := PanelContainer.new()
-	pc.add_theme_stylebox_override("panel", UITheme.box(UITheme.CARD_BG, Color(1, 1, 1, 0.07), 1, 8, 12))
+	pc.add_theme_stylebox_override("panel", MachineKit.plate(MachineKit.STEEL, 12))  # [machines]
 	pc.custom_minimum_size = Vector2(width, 0)
 	add_child(pc)
 	var sc := ScrollContainer.new()
@@ -143,8 +143,8 @@ func _build_mid() -> void:
 	_name_edit.max_length = 16
 	_name_edit.custom_minimum_size = Vector2(150, 36)
 	_name_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_name_edit.add_theme_stylebox_override("normal", UITheme.box(Color(0.04, 0.045, 0.05, 0.95), Color(1, 1, 1, 0.1), 1, 4, 8))
-	_name_edit.add_theme_stylebox_override("focus", UITheme.box(Color(0, 0, 0, 0), UITheme.GOLD, 1, 4, 8))
+	_name_edit.add_theme_stylebox_override("normal", MachineKit.fill(MachineKit.STEEL_DOWN, 3, 8, MachineKit.SEAM))
+	_name_edit.add_theme_stylebox_override("focus", MachineKit.fill(Color(0, 0, 0, 0), 3, 8, Color(MachineKit.CREAM, 0.6)))
 	_name_edit.text_submitted.connect(func(t: String) -> void: _rename(t))
 	_name_edit.focus_exited.connect(func() -> void:
 		if _sel and _name_edit.text != _sel.robot_name:
@@ -163,7 +163,7 @@ func _build_mid() -> void:
 	_retire.custom_minimum_size = Vector2(0, 38)
 	_retire.pressed.connect(_on_retire)
 	nr.add_child(_retire)
-	_trait = UITheme.label("", 14, UITheme.GOLD)
+	_trait = UITheme.label("", 14, MachineKit.MUTED)
 	_trait.autowrap_mode = TextServer.AUTOWRAP_WORD
 	_mid.add_child(_trait)
 	_stats = VBoxContainer.new()
@@ -209,11 +209,6 @@ func _build_stage() -> void:
 	disc.material_override = floor_m
 	disc.position = Vector3(0, -0.03, 0)
 	_vp.add_child(disc)
-	var ring := MeshInstance3D.new()
-	ring.mesh = ProcMesh.torus(1.04, 1.055, 64, 3)
-	ring.material_override = Mats.lamp(Color(0.35, 0.85, 1.0), 1.6)
-	ring.position = Vector3(0, 0.005, 0)
-	_vp.add_child(ring)
 	var cam := Camera3D.new()
 	cam.fov = 34.0
 	cam.position = Vector3(0, 1.25, 3.0)
@@ -262,7 +257,7 @@ func _build_right() -> void:
 	_haggle = UITheme.label("", 12, Color(0.75, 0.85, 0.6))
 	_haggle.autowrap_mode = TextServer.AUTOWRAP_WORD
 	_right.add_child(_haggle)
-	_bin = UITheme.label("", 13, UITheme.GOLD)
+	_bin = UITheme.label("", 13, MachineKit.MUTED)
 	_right.add_child(_bin)
 
 
@@ -295,9 +290,8 @@ func _style_robot_list() -> void:
 		var full: bool = RobotBuilder.is_full_custom(r.build)
 		b.text = "%s%s\n%s %s · %s" % [r.robot_name, "  ★" if full else "", tr(str(Economy.robots.get(r.type_id, {}).get("name", r.type_id))), Economy.tier_name(r.tier), tr(str(RobotBuilder.trait_def(RobotBuilder.trait_of(r)).get("name", "")))]
 		var on: bool = r == _sel
-		var col: Color = RobotBuilder.CREW_COLORS.get(r.role(), UITheme.GOLD)
-		b.add_theme_stylebox_override("normal", UITheme.box(Color(col.r * 0.15 + 0.03, col.g * 0.15 + 0.03, col.b * 0.15 + 0.03, 0.95) if on else UITheme.TEAL, col if on else Color(col, 0.25), 1, 6, 8))
-		b.add_theme_color_override("font_color", Color.WHITE if on else UITheme.CREAM)
+		MachineKit.tab(b, on)  # [machines] the chosen robot is the cream label
+		b.add_theme_color_override("font_color", MachineKit.INK if on else MachineKit.CREAM)
 
 
 func _refresh_all() -> void:
@@ -325,8 +319,8 @@ func _refresh_all() -> void:
 		var b: Button = _slot_btns[s]
 		b.text = "%s   %s" % [RobotBuilder.slot_name(s).to_upper(), tr("Stock") if id == "" else tr(str(RobotBuilder.part(id).get("name", id)))]
 		var on: bool = s == _slot
-		b.add_theme_stylebox_override("normal", UITheme.box(Color(0.2, 0.15, 0.07, 0.9) if on else UITheme.TEAL, UITheme.GOLD if on else UITheme.RUST, 1, 4, 8))
-		b.add_theme_color_override("font_color", UITheme.GOLD if on else (Color.WHITE if id != "" else UITheme.MUTED))
+		MachineKit.tab(b, on)
+		b.add_theme_color_override("font_color", MachineKit.INK if on else (MachineKit.CREAM if id != "" else MachineKit.MUTED))
 	_rebuild_options()
 	_refresh_presets()
 	_refresh_bin()
@@ -365,7 +359,7 @@ func _rebuild_options() -> void:
 			var n: int = RobotBuilder.count(id)
 			if id == cur:
 				line2 = "fitted"
-				col = UITheme.GOLD
+				col = MachineKit.OLIVE
 			elif n > 0:
 				line2 = tr("Unlocked  ·  press to fit")  # [ui2] owned parts fit every robot
 				col = Color.WHITE

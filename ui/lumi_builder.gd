@@ -25,8 +25,8 @@ signal worn
 ## Overlay mode (set by open()): backdrop, input capture, Done closes.
 var standalone: bool = false
 
-const SIDE_W: float = 220.0
-const EDIT_W: float = 360.0  # fits 1280x720 at 125% UI scale
+const SIDE_W: float = 190.0
+const EDIT_W: float = 300.0  # [machines] fits 1280x720 at 150% UI scale beside a usable preview
 
 var world: Node
 var edit: Dictionary = {}
@@ -72,7 +72,7 @@ func _ready() -> void:
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	size_flags_vertical = Control.SIZE_EXPAND_FILL
 	if not standalone:
-		custom_minimum_size = Vector2(1000, 560)
+		custom_minimum_size = Vector2(SIDE_W + EDIT_W + 260.0, 320)
 	_rng.randomize()
 	edit = LumiStyle.current()
 	_orig = edit.duplicate(true)
@@ -84,6 +84,9 @@ func _ready() -> void:
 
 # --- Layout -----------------------------------------------------------------------------------
 
+## [machines] The Locker's look (docs/MACHINE_SCREENS.md): the slots as a plain list on the left
+## (cream label = the one you are changing), Lumi big in the middle, the choices for that slot on
+## the right with one amber button under them.
 func _build() -> void:
 	_root = Control.new()
 	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -91,10 +94,7 @@ func _build() -> void:
 	_root.theme = UITheme.get_theme()
 	add_child(_root)
 	if standalone:
-		var bg := ColorRect.new()
-		bg.color = Color(0.018, 0.02, 0.026, 0.96)
-		bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-		_root.add_child(bg)
+		_root.add_child(MachineKit.backdrop())
 	var mc := MarginContainer.new()
 	mc.set_anchors_preset(Control.PRESET_FULL_RECT)
 	for k: String in ["margin_left", "margin_right"]:
@@ -102,28 +102,23 @@ func _build() -> void:
 	for k: String in ["margin_top", "margin_bottom"]:
 		mc.add_theme_constant_override(k, 18 if standalone else 0)
 	_root.add_child(mc)
+	var host: Control = mc
+	if standalone:  # its own steel plate over the world
+		var pl: PanelContainer = MachineKit.panel(14)
+		mc.add_child(pl)
+		host = pl
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 12)
-	mc.add_child(vb)
-
-	var head := HBoxContainer.new()
-	vb.add_child(head)
-	var t := UITheme.label(tr("CHARACTER BUILDER"), 22, UITheme.CREAM)
-	head.add_child(t)
-	var sp := Control.new()
-	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(sp)
-	_status = UITheme.label("", 15, UITheme.MUTED)
-	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_status.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	_status.custom_minimum_size = Vector2(300, 0)
-	head.add_child(_status)
+	host.add_child(vb)
+	if standalone:
+		vb.add_child(MachineKit.header(tr("LOCKER"), tr("Pick who to dress, then pick a look."), "locker"))
 
 	var body := HBoxContainer.new()
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	body.add_theme_constant_override("separation", 14)
+	body.add_theme_constant_override("separation", 16)
 	vb.add_child(body)
 
+	# Left: the slots, one plain line each.
 	var side_scroll := ScrollContainer.new()
 	side_scroll.custom_minimum_size = Vector2(SIDE_W, 0)
 	side_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -135,35 +130,48 @@ func _build() -> void:
 	side_scroll.add_child(_side)
 	_build_side()
 
+	# Middle: Lumi, big, on a dark inset; the two small tools under it.
+	var mid := VBoxContainer.new()
+	mid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	mid.add_theme_constant_override("separation", 8)
+	body.add_child(mid)
 	var frame := PanelContainer.new()
 	frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	frame.add_theme_stylebox_override("panel", UITheme.box(Color(0.03, 0.035, 0.045, 1.0), Color(1, 1, 1, 0.07), 1, 10, 0))
-	body.add_child(frame)
+	frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	frame.add_theme_stylebox_override("panel", MachineKit.fill(MachineKit.STEEL_DOWN, MachineKit.RADIUS, 0, MachineKit.SEAM))
+	frame.clip_contents = true
+	mid.add_child(frame)
 	_preview = LumiPreview.new(Vector2i(720, 720))
-	_preview.custom_minimum_size = Vector2(260, 300)
+	_preview.custom_minimum_size = Vector2(220, 200)
 	_preview.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_preview.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	frame.add_child(_preview)
 	_preview.show_style(edit)
-	var hint := UITheme.label(tr("Drag to turn  ·  Wheel to zoom"), 13, Color(1, 1, 1, 0.35))
-	hint.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	var tools := HBoxContainer.new()
+	tools.add_theme_constant_override("separation", 8)
+	mid.add_child(tools)
+	var rnd: Button = _foot_btn(tr("Randomize"), "Y", _randomize)
+	MachineKit.quiet(rnd)
+	tools.add_child(rnd)
+	var las: Button = _foot_btn(tr("Test laser"), "X", func() -> void: _preview.demo_beam())
+	MachineKit.quiet(las)
+	tools.add_child(las)
+	# How to turn him: a faint line along the bottom of the preview.
+	var hint: Label = MachineKit.text(tr("Drag to turn  ·  Wheel to zoom"), 13, Color(MachineKit.MUTED, 0.75))
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hint.clip_text = true
 	_preview.add_child(hint)
-	hint.position = Vector2(0, -26)
-	hint.set_deferred("size", Vector2(0, 20))
 	_preview.resized.connect(func() -> void:
-		hint.position = Vector2(0, _preview.size.y - 28)
+		hint.position = Vector2(0, _preview.size.y - 26)
 		hint.size = Vector2(_preview.size.x, 20))
 
-	var right := PanelContainer.new()
-	right.custom_minimum_size = Vector2(EDIT_W, 0)
-	right.add_theme_stylebox_override("panel", UITheme.box(Color(0.05, 0.055, 0.065, 0.95), Color(1, 1, 1, 0.07), 1, 10, 14))
-	body.add_child(right)
+	# Right: the choices for the chosen slot, then what it gives, then the one button.
 	var rv := VBoxContainer.new()
-	rv.add_theme_constant_override("separation", 10)
-	right.add_child(rv)
-	_ed_title = UITheme.label("", 20, Color.WHITE)
+	rv.custom_minimum_size = Vector2(EDIT_W, 0)
+	rv.add_theme_constant_override("separation", 8)
+	body.add_child(rv)
+	_ed_title = MachineKit.heading("", 22)
 	rv.add_child(_ed_title)
 	var ed_scroll := ScrollContainer.new()
 	ed_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -172,32 +180,34 @@ func _build() -> void:
 	rv.add_child(ed_scroll)
 	_editor = VBoxContainer.new()
 	_editor.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_editor.add_theme_constant_override("separation", 8)
+	_editor.add_theme_constant_override("separation", 6)
 	ed_scroll.add_child(_editor)
-	_info = UITheme.label("", 14, UITheme.GOLD)
+	_info = MachineKit.text("", 14, MachineKit.MUTED)
 	_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_info.custom_minimum_size = Vector2(EDIT_W - 40, 40)
+	_info.custom_minimum_size = Vector2(EDIT_W, 0)
 	rv.add_child(_info)
-
+	_status = MachineKit.text("", 13, MachineKit.MUTED)
+	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_status.custom_minimum_size = Vector2(EDIT_W, 0)
+	rv.add_child(_status)
 	var foot := HBoxContainer.new()
-	foot.add_theme_constant_override("separation", 10)
-	vb.add_child(foot)
-	foot.add_child(_foot_btn(tr("Randomize"), "Y", _randomize))
-	foot.add_child(_foot_btn(tr("Reset to preset"), "", _reset))
-	foot.add_child(_foot_btn(tr("Test laser"), "X", func() -> void: _preview.demo_beam()))
-	var sp2 := Control.new()
-	sp2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	foot.add_child(sp2)
-	foot.add_child(_foot_btn(tr("Cancel"), "", _cancel))
+	foot.add_theme_constant_override("separation", 8)
+	rv.add_child(foot)
+	var cancel: Button = _foot_btn(tr("Cancel"), "", _cancel)
+	cancel.custom_minimum_size = Vector2(96, 44)
+	MachineKit.quiet(cancel)
+	foot.add_child(cancel)
 	_done_btn = _foot_btn(tr("Done"), "B", _done) if standalone else _foot_btn(tr("Wear look"), "", _done)
-	UITheme.orange_button(_done_btn)
+	_done_btn.custom_minimum_size = Vector2(0, 44)
+	_done_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	MachineKit.primary(_done_btn)
 	foot.add_child(_done_btn)
 
 
 func _foot_btn(text: String, pad: String, cb: Callable) -> Button:
 	var b := Button.new()
-	b.text = text if pad == "" else "%s  [%s]" % [text, pad]
-	b.custom_minimum_size = Vector2(140, 40)
+	b.text = text if pad == "" else "%s  (%s)" % [text, pad]
+	b.custom_minimum_size = Vector2(0, 34)
 	b.focus_mode = Control.FOCUS_ALL
 	b.pressed.connect(cb)
 	return b
@@ -211,13 +221,13 @@ func _build_side() -> void:
 		var g: String = str(s.get("group", ""))
 		if g != group:
 			group = g
-			var gl := UITheme.label(tr(g).to_upper(), 12, UITheme.MUTED)
-			gl.custom_minimum_size = Vector2(0, 16)
+			var gl: Label = MachineKit.eyebrow(tr(g))
+			gl.custom_minimum_size = Vector2(0, 26)
 			gl.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 			_side.add_child(gl)
 		_side_entry(str(s["id"]), tr(str(s["name"])), str(s.get("kind", "")))
-	var gl2 := UITheme.label(tr("Saved").to_upper(), 12, UITheme.MUTED)
-	gl2.custom_minimum_size = Vector2(0, 16)
+	var gl2: Label = MachineKit.eyebrow(tr("Saved"))
+	gl2.custom_minimum_size = Vector2(0, 26)
 	gl2.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	_side.add_child(gl2)
 	_side_entry("looks", tr("Saved looks"), "")
@@ -236,34 +246,38 @@ func _build_side() -> void:
 
 func _side_entry(slot: String, text: String, kind: String) -> void:
 	var b := Button.new()
-	b.custom_minimum_size = Vector2(SIDE_W - 12, 24)
+	b.custom_minimum_size = Vector2(SIDE_W - 12, 30)
 	b.focus_mode = Control.FOCUS_ALL
 	b.toggle_mode = false
 	var hb := HBoxContainer.new()
 	hb.set_anchors_preset(Control.PRESET_FULL_RECT)
-	hb.offset_left = 10
+	hb.offset_left = 8
 	hb.offset_right = -8
+	hb.add_theme_constant_override("separation", 6)
 	hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(hb)
-	var l := UITheme.label(text, 14, UITheme.CREAM)
+	var l: Label = MachineKit.text(text, 15, MachineKit.CREAM, MachineKit.head_font())
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	l.clip_text = true
 	hb.add_child(l)
+	b.set_meta("name_label", l)
 	if kind == "color":
-		var chip := ColorRect.new()
-		chip.custom_minimum_size = Vector2(18, 12)
+		var chip := Panel.new()
+		chip.custom_minimum_size = Vector2(16, 16)
 		chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		hb.add_child(chip)
 		_side_vals[slot] = chip
 	elif kind != "":
-		var v := UITheme.label("", 12, UITheme.MUTED)
+		var v: Label = MachineKit.text("", 13, MachineKit.MUTED)
 		v.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		v.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		v.custom_minimum_size = Vector2(86, 0)
+		v.custom_minimum_size = Vector2(70, 0)
 		v.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		v.clip_text = true
 		v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		hb.add_child(v)
 		_side_vals[slot] = v
@@ -275,19 +289,24 @@ func _side_entry(slot: String, text: String, kind: String) -> void:
 
 
 func _style_side() -> void:
-	var glow: Color = LumiStyle.col(edit, "glow")
+	var rs: Array[StyleBoxFlat] = MachineKit.row_styles()
 	for slot: String in _side_btns:
 		var b: Button = _side_btns[slot]
 		var on: bool = slot == _slot
-		for st: String in ["normal", "hover", "pressed", "focus"]:
-			var bg := Color(1, 1, 1, 0.07) if on else (Color(1, 1, 1, 0.04) if st in ["hover", "focus"] else Color(0, 0, 0, 0))
-			var sb := UITheme.box(bg, glow if (on or st == "focus") else Color(0, 0, 0, 0), 0, 6, 0)
-			sb.border_width_left = 3 if on else (2 if st == "focus" else 0)
-			b.add_theme_stylebox_override(st, sb)
+		b.add_theme_stylebox_override("normal", rs[2] if on else rs[0])
+		b.add_theme_stylebox_override("hover", rs[2] if on else rs[1])
+		b.add_theme_stylebox_override("pressed", rs[2])
+		b.add_theme_stylebox_override("focus", MachineKit.fill(Color(0, 0, 0, 0), 3, 8, Color(MachineKit.CREAM, 0.5)))
+		var nl: Variant = b.get_meta("name_label", null)
+		if nl is Label:
+			(nl as Label).add_theme_color_override("font_color", MachineKit.INK if on else MachineKit.CREAM)
+		var vc: Variant = _side_vals.get(slot, null)
+		if vc is Label:
+			(vc as Label).add_theme_color_override("font_color", Color(MachineKit.INK, 0.7) if on else MachineKit.MUTED)
 	for slot: String in _side_vals:
 		var c: Control = _side_vals[slot]
-		if c is ColorRect:
-			(c as ColorRect).color = LumiStyle.col(edit, slot)
+		if c is Panel:
+			c.add_theme_stylebox_override("panel", MachineKit.fill(LumiStyle.col(edit, slot), 2, 0, Color(0, 0, 0, 0.35)))
 		elif c is Label:
 			(c as Label).text = _value_text(slot)
 
@@ -323,6 +342,7 @@ func _clear_editor() -> void:
 	_hsv_lbl = null
 	_first_editor = null
 	_info.text = ""
+	_info.add_theme_color_override("font_color", MachineKit.MUTED)
 
 
 func _build_editor() -> void:
@@ -348,32 +368,47 @@ func _build_editor() -> void:
 			_build_bonus()
 
 
-func _note(text: String, color: Color = UITheme.MUTED, size: int = 14) -> Label:
-	var l := UITheme.label(text, size, color)
+func _note(text: String, color: Color = MachineKit.MUTED, size: int = 14) -> Label:
+	var l: Label = MachineKit.text(text, size, color)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.custom_minimum_size = Vector2(EDIT_W - 40, 0)
+	l.custom_minimum_size = Vector2(EDIT_W - 16, 0)
 	_editor.add_child(l)
 	return l
 
 
+## A choice row: name (and a second line); the chosen one is the cream label, locked ones are faint.
+## `accent` is kept for callers (a design's glow): it shows as a small paint chip, not a glow.
 func _row_btn(title: String, sub: String, accent: Color, on: bool, locked: bool) -> Button:
 	var b := Button.new()
-	b.custom_minimum_size = Vector2(EDIT_W - 40, 50 if sub != "" else 38)
+	b.custom_minimum_size = Vector2(EDIT_W - 16, 52 if sub != "" else 36)
 	b.focus_mode = Control.FOCUS_ALL
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.text = title if sub == "" else "%s\n%s" % [title, sub]
 	b.clip_text = true
-	for st: String in ["normal", "hover", "pressed", "focus"]:
-		var lit: bool = st in ["hover", "focus"]
-		var bg := Color(1, 1, 1, 0.09 if on else (0.06 if lit else 0.025))
-		var sb := UITheme.box(bg, accent if (on or lit) else Color(1, 1, 1, 0.06), 1, 8, 10)
-		sb.border_width_left = 4 if on else (2 if lit else 1)
-		b.add_theme_stylebox_override(st, sb)
-	var fc: Color = UITheme.MUTED if locked else (Color.WHITE if on else UITheme.CREAM)
-	b.add_theme_color_override("font_color", fc)
-	b.add_theme_color_override("font_focus_color", Color.WHITE if not locked else UITheme.CREAM)
-	b.add_theme_color_override("font_hover_color", Color.WHITE if not locked else UITheme.CREAM)
-	b.add_theme_font_size_override("font_size", 15)
+	var rs: Array[StyleBoxFlat] = MachineKit.row_styles()
+	for sb: StyleBoxFlat in rs:
+		sb.content_margin_left = 12
+	b.add_theme_stylebox_override("normal", rs[2] if on else rs[0])
+	b.add_theme_stylebox_override("hover", rs[2] if on else rs[1])
+	b.add_theme_stylebox_override("pressed", rs[2] if on else rs[1])
+	b.add_theme_stylebox_override("focus", MachineKit.fill(Color(0, 0, 0, 0), 3, 8, Color(MachineKit.CREAM, 0.5)))
+	var fc: Color = MachineKit.INK if on else (MachineKit.FAINT if locked else MachineKit.CREAM)
+	for k: String in ["font_color", "font_focus_color", "font_pressed_color"]:
+		b.add_theme_color_override(k, fc)
+	b.add_theme_color_override("font_hover_color", MachineKit.INK if on else (MachineKit.MUTED if locked else MachineKit.CREAM))
+	b.add_theme_font_override("font", MachineKit.head_font() if sub == "" else MachineKit.body_font())
+	b.add_theme_font_size_override("font_size", 16 if sub == "" else 14)
+	b.add_theme_constant_override("outline_size", 0)
+	if not locked and accent.a > 0.0 and accent != MachineKit.MUTED:
+		var chip := Panel.new()
+		chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		chip.add_theme_stylebox_override("panel", MachineKit.fill(Color(accent, 1.0), 2, 0, Color(0, 0, 0, 0.3)))
+		chip.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
+		chip.offset_left = -22
+		chip.offset_right = -10
+		chip.offset_top = -6
+		chip.offset_bottom = 6
+		b.add_child(chip)
 	_editor.add_child(b)
 	if _first_editor == null or on:
 		_first_editor = b
@@ -387,7 +422,7 @@ func _build_presets() -> void:
 		var nm: String = tr(str(Designs.def(id).get("name", id))) if unlocked else tr(LumiStyle.LOCKED_NAME)
 		var sub: String = tr(str(Designs.def(id).get("tagline", ""))) if unlocked else (tr("Locked: %s") % Designs.unlock_text(id))
 		var on: bool = unlocked and LumiStyle.same(edit, LumiStyle.preset(id))
-		var b := _row_btn(nm, sub, PatchModel.glow_of(id) if unlocked else UITheme.MUTED, on, not unlocked)
+		var b := _row_btn(nm, sub, PatchModel.glow_of(id) if unlocked else MachineKit.MUTED, on, not unlocked)
 		b.pressed.connect(func() -> void:
 			if not Designs.is_unlocked(id):
 				_locked_feedback(Designs.unlock_text(id), Designs.progress(id))
@@ -401,7 +436,8 @@ func _build_presets() -> void:
 func _build_colors() -> void:
 	var cur: Color = LumiStyle.col(edit, _slot)
 	var sw_on: Dictionary = LumiStyle.swatch_for(cur)
-	var name_l := _note(tr(str(sw_on.get("name", "Custom"))) if not sw_on.is_empty() else tr("Custom colour"), UITheme.CREAM, 15)
+	var name_l := _note(tr(str(sw_on.get("name", "Custom"))) if not sw_on.is_empty() else tr("Custom colour"), MachineKit.CREAM, 15)
+	name_l.add_theme_font_override("font", MachineKit.head_font())
 	var grid := GridContainer.new()
 	grid.columns = 6
 	grid.add_theme_constant_override("h_separation", 6)
@@ -413,16 +449,25 @@ func _build_colors() -> void:
 		var unlocked: bool = LumiStyle.swatch_unlocked(id)
 		var on: bool = not sw_on.is_empty() and str(sw_on["id"]) == id
 		var b := Button.new()
-		b.custom_minimum_size = Vector2(44, 44)
+		b.custom_minimum_size = Vector2(40, 40)
 		b.focus_mode = Control.FOCUS_ALL
 		b.tooltip_text = tr(str(s.get("name", id))) if unlocked else tr(LumiStyle.LOCKED_NAME)
+		# [machines] Painted chips: the chosen one has a cream border, locked ones are bare steel
+		# with a small lock (what opens them shows under the grid).
 		for st: String in ["normal", "hover", "pressed", "focus"]:
 			var lit: bool = st in ["hover", "focus"]
-			var sb := UITheme.box(c if unlocked else Color(0.12, 0.125, 0.14), Color.WHITE if on else (Color(1, 1, 1, 0.75) if lit else Color(1, 1, 1, 0.1)), 3 if on else (2 if lit else 1), 22, 0)
+			var bc: Color = MachineKit.CREAM if on else (Color(MachineKit.CREAM, 0.55) if lit else Color(0, 0, 0, 0.35))
+			var sb: StyleBoxFlat = MachineKit.fill(c if unlocked else MachineKit.STEEL_UP, 3, 0, bc)
+			sb.set_border_width_all(3 if on else (2 if lit else 1))
 			b.add_theme_stylebox_override(st, sb)
 		if not unlocked:
-			b.text = "?"
-			b.add_theme_color_override("font_color", Color(1, 1, 1, 0.45))
+			var lk := BenchKit.Glyph.new("lock", 16, MachineKit.FAINT)
+			lk.set_anchors_preset(Control.PRESET_CENTER)
+			lk.offset_left = -8
+			lk.offset_top = -8
+			lk.offset_right = 8
+			lk.offset_bottom = 8
+			b.add_child(lk)
 		grid.add_child(b)
 		if _first_editor == null or on:
 			_first_editor = b
@@ -443,10 +488,11 @@ func _build_colors() -> void:
 			_build_editor())
 	# Advanced HSV picker.
 	var adv_u: Dictionary = (LumiStyle.data().get("advanced", {}) as Dictionary).get("unlock", {})
-	var sep := HSeparator.new()
+	var sep := Control.new()
+	sep.custom_minimum_size = Vector2(0, 6)
 	_editor.add_child(sep)
 	if not LumiStyle.advanced_unlocked():
-		var b2 := _row_btn(tr("Advanced colour picker"), LumiStyle.unlock_text(adv_u), UITheme.GOLD, false, true)
+		var b2 := _row_btn(tr("Advanced colour picker"), LumiStyle.unlock_text(adv_u), Color(0, 0, 0, 0), false, true)
 		b2.pressed.connect(func() -> void:
 			if LumiStyle.buy("", "advanced_picker"):
 				Audio.play("buy", 1.2, -4.0)
@@ -470,7 +516,7 @@ func _build_colors() -> void:
 	for i: int in 3:
 		var row := HBoxContainer.new()
 		_editor.add_child(row)
-		var l := UITheme.label(names[i], 14, UITheme.MUTED)
+		var l: Label = MachineKit.text(names[i], 14, MachineKit.MUTED)
 		l.custom_minimum_size = Vector2(96, 0)
 		row.add_child(l)
 		var sl := HSlider.new()
@@ -483,7 +529,7 @@ func _build_colors() -> void:
 		sl.value_changed.connect(func(_v: float) -> void: _hsv_changed())
 		row.add_child(sl)
 		_hsv.append(sl)
-	_hsv_lbl = _note("#" + cur.to_html(false), UITheme.MUTED, 13)
+	_hsv_lbl = _note("#" + cur.to_html(false), MachineKit.MUTED, 13)
 
 
 func _hsv_changed() -> void:
@@ -503,7 +549,7 @@ func _build_parts() -> void:
 		var u: Dictionary = o.get("unlock", {})
 		var key: String = LumiStyle.key_of(_slot, id)
 		var sub: String = tr("Equipped") if on else ("" if unlocked else (tr("Locked: %s") % LumiStyle.unlock_text(u)))
-		var b := _row_btn(tr(str(o.get("name", id))) if unlocked else tr(LumiStyle.LOCKED_NAME), sub, LumiStyle.col(edit, "glow") if unlocked else UITheme.MUTED, on, not unlocked)
+		var b := _row_btn(tr(str(o.get("name", id))) if unlocked else tr(LumiStyle.LOCKED_NAME), sub, Color(0, 0, 0, 0), on, not unlocked)
 		b.focus_entered.connect(func() -> void:
 			_info.text = "" if LumiStyle.option_unlocked(_slot, id) else _lock_line(LumiStyle.unlock_text(u), LumiStyle.unlock_progress(u, key)))
 		b.pressed.connect(func() -> void:
@@ -521,7 +567,7 @@ func _build_wear() -> void:
 	_note(tr("How weathered the paint looks: fresh from the ark, or three hundred years of dust."))
 	var row := HBoxContainer.new()
 	_editor.add_child(row)
-	row.add_child(UITheme.label(tr("Fresh"), 14, UITheme.MUTED))
+	row.add_child(MachineKit.text(tr("Fresh"), 14, MachineKit.MUTED))
 	var sl := HSlider.new()
 	sl.min_value = 0.0
 	sl.max_value = 1.0
@@ -530,7 +576,7 @@ func _build_wear() -> void:
 	sl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sl.focus_mode = Control.FOCUS_ALL
 	row.add_child(sl)
-	row.add_child(UITheme.label(tr("Weathered"), 14, UITheme.MUTED))
+	row.add_child(MachineKit.text(tr("Weathered"), 14, MachineKit.MUTED))
 	sl.value_changed.connect(func(v: float) -> void: _set_value("wear", v))
 	_first_editor = sl
 
@@ -541,7 +587,7 @@ func _build_bonus() -> void:
 		var unlocked: bool = Designs.is_unlocked(id)
 		var on: bool = str(edit["bonus"]) == id
 		var sub: String = Designs.buff_text(id) if unlocked else (tr("Locked: %s") % Designs.unlock_text(id))
-		var b := _row_btn(tr(str(Designs.def(id).get("name", id))) if unlocked else tr(LumiStyle.LOCKED_NAME), sub, PatchModel.glow_of(id) if unlocked else UITheme.MUTED, on, not unlocked)
+		var b := _row_btn(tr(str(Designs.def(id).get("name", id))) if unlocked else tr(LumiStyle.LOCKED_NAME), sub, PatchModel.glow_of(id) if unlocked else MachineKit.MUTED, on, not unlocked)
 		b.pressed.connect(func() -> void:
 			if not Designs.is_unlocked(id):
 				_locked_feedback(Designs.unlock_text(id), Designs.progress(id))
@@ -571,9 +617,9 @@ func _build_looks() -> void:
 		_editor.add_child(row)
 		var chip := ColorRect.new()
 		chip.custom_minimum_size = Vector2(10, 36)
-		chip.color = LumiStyle.col(lk, "glow") if not lk.is_empty() else Color(1, 1, 1, 0.08)
+		chip.color = LumiStyle.col(lk, "paint") if not lk.is_empty() else MachineKit.STEEL_UP
 		row.add_child(chip)
-		var l := UITheme.label("%d.  %s" % [i + 1, nm if nm != "" else tr("Empty")], 15, UITheme.CREAM if not lk.is_empty() else UITheme.MUTED)
+		var l: Label = MachineKit.text("%d.  %s" % [i + 1, nm if nm != "" else tr("Empty")], 15, MachineKit.CREAM if not lk.is_empty() else MachineKit.FAINT)
 		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		row.add_child(l)
@@ -581,6 +627,8 @@ func _build_looks() -> void:
 		ld.text = tr("Load")
 		ld.disabled = lk.is_empty()
 		ld.focus_mode = Control.FOCUS_ALL
+		MachineKit.quiet(ld)
+		ld.add_theme_font_size_override("font_size", 14)
 		ld.pressed.connect(func() -> void:
 			_set_style(LumiStyle.look(i))
 			_build_editor())
@@ -588,6 +636,8 @@ func _build_looks() -> void:
 		var sv := Button.new()
 		sv.text = tr("Save here")
 		sv.focus_mode = Control.FOCUS_ALL
+		MachineKit.quiet(sv)
+		sv.add_theme_font_size_override("font_size", 14)
 		sv.pressed.connect(func() -> void:
 			LumiStyle.save_look(i, edit, tr("Look %d") % (i + 1))
 			Audio.play("buy", 1.3, -6.0)
@@ -597,6 +647,8 @@ func _build_looks() -> void:
 		cl.text = tr("Clear")
 		cl.disabled = lk.is_empty()
 		cl.focus_mode = Control.FOCUS_ALL
+		MachineKit.quiet(cl)
+		cl.add_theme_font_size_override("font_size", 14)
 		cl.pressed.connect(func() -> void:
 			LumiStyle.delete_look(i)
 			Audio.play("click", 0.8, -6.0)
@@ -615,6 +667,7 @@ func _lock_line(how: String, p: float) -> String:
 func _locked_feedback(how: String, p: float) -> void:
 	Audio.play("error", 1.0, -6.0)
 	_info.text = _lock_line(how, p)
+	_info.add_theme_color_override("font_color", MachineKit.RED)
 
 
 # --- Editing ----------------------------------------------------------------------------------
@@ -657,7 +710,7 @@ func _update_status() -> void:
 	bits.append(tr("Bonus: %s") % bt + ("  " + tr("(off: looks only)") if Designs.looks_only() else ""))
 	if not LumiStyle.same(edit, _orig):
 		bits.append(tr("Unsaved changes"))
-	_status.text = "   ·   ".join(bits)
+	_status.text = "  ·  ".join(bits)
 
 
 func _process(delta: float) -> void:
@@ -673,6 +726,7 @@ func _done() -> void:
 	if not LumiStyle.allowed(edit):
 		Audio.play("error", 1.0, -6.0)
 		_info.text = tr("Part of this look is still locked.")
+		_info.add_theme_color_override("font_color", MachineKit.RED)
 		return
 	var changed: bool = not LumiStyle.same(edit, _orig) or not LumiStyle.same(edit, LumiStyle.current())
 	LumiStyle.set_current(edit)
