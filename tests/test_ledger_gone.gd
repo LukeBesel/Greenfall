@@ -120,4 +120,8 @@ func test_renamed_pages_exist() -> void:
 	for s: Dictionary in Economy.read_json("res://data/shards.json").get("shards", []):
 		ids.append(str(s["id"]))
 	assert_has(ids, "pause_memo")
-	assert_eq(ids.size(), 8, "still eight memory shards (achievement shard_all)")
+	var every: Dictionary = {}
+	for a: Dictionary in Economy.read_json("res://data/achievements.json").get("achievements", []):
+		if str(a.get("id", "")) == "shard_all":
+			every = a
+	assert_eq(ids.size(), int(every.get("cond", {}).get("target", -1)), "achievement shard_all asks for every memory shard")
