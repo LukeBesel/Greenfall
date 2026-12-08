@@ -1545,18 +1545,33 @@ func _drop_bale(u: Dictionary) -> void:
 ## 88 min, main and v10base): bales Lumi pressed over a lake (Hover Jets) lay on lake cells, and a
 ## Haul Bug that drove up to one stood on a lake cell itself; a land route can neither end nor
 ## start there. The last stretch to the bale is the bale's own spot (_append_goal), as before.
+## An island counts as lake here too (_no_land_way): at 77 bot minutes of a soak both home Haul
+## Bugs went for a bale on a land hex with lake on every side, found no path ("[crew] no path ...
+## to cell 25185 (state 1 blocked false, 0 open nbrs)"), and tried it again every few seconds for
+## the rest of the run while 46 bales waited at base 1.
 func land_cell(c: int) -> int:
-	if c < 0 or cells.state[c] != 5:
+	if c < 0 or not _no_land_way(c):
 		return c
 	for k: int in grid.cells_around(c, 4):
-		if cells.state[k] != 5 and not blocked.has(k):
+		if not blocked.has(k) and not _no_land_way(k):
 			return k
 	return c
 
 
+## A lake cell, or a land cell with lake on every side: no land route starts or ends there.
+func _no_land_way(c: int) -> bool:
+	if cells.state[c] == 5:
+		return true
+	for o: int in grid.neighbors(c):
+		if cells.state[o] != 5:
+			return false
+	return true
+
+
+## Where a Skimmer's bale goes: the nearest shore a Haul Bug can drive to (not an island).
 func _shore_of(c: int) -> Vector3:
 	for k: int in grid.cells_around(c, 4):
-		if cells.state[k] != 5 and not blocked.has(k):
+		if not blocked.has(k) and not _no_land_way(k):
 			return grid.centers[k]
 	return grid.centers[c]
 

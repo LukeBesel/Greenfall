@@ -145,3 +145,50 @@ func test_a_haul_bug_lays_its_load_on_the_hopper_pad_not_in_a_tower() -> void:
 	GameState.world = world
 	GameState.upgrades = ups
 	GameState.stats = stats
+
+
+# --- A bale on an island ------------------------------------------------------------------------
+
+## Soak, 77 bot minutes on: '[crew] no path: Fuse-66 haul to_bale from cell 99758 ... to cell 25185
+## (state 1 blocked false, 0 open nbrs)', again every few seconds from both home Haul Bugs, and
+## '[soak] WARN robot ... (haulbug) stuck'. The bale lay on a land hex with lake on every side.
+func test_haulbug_fetches_a_bale_on_an_island() -> void:
+	if _g5 == null:
+		_g5 = SphereGrid.new()
+		_g5.generate(5)
+		_g5.radius_m = SphereGrid.radius_for(5, 10.0)
+		_t5 = SphereTerrain.new(_g5, 7)
+	var cells := SphereCells.new(_g5.cell_count())
+	cells.junk.fill(0.0)
+	cells.state.fill(1)
+	cells.refresh_all()
+	var surface := SphereSurface.new(_g5.radius_m)
+	surface.height_fn = _t5.height
+	surface.cell_fn = func(p: Vector3, _h: int) -> int: return _g5.cell_at(p)
+	surface.center_fn = func(c: int) -> Vector3: return _g5.centers[c]
+	var crew := SphereCrew.new()
+	crew.visuals = false
+	add_child_autofree(crew)
+	crew.setup(_g5, cells, null, surface, SphereSwarm.new(surface))
+	crew.hub_cell = 100
+	crew.depot_cell = 100
+	var ring3: PackedInt32Array = _g5.cells_around(100, 3)
+	var isle: int = ring3[ring3.size() - 1]
+	var lake: int = -1
+	for c: int in _g5.neighbors(isle):
+		cells.state[c] = 5
+		lake = c
+	assert_eq(cells.state[isle], 1, "the island is land")
+	assert_false(crew.route(100, isle, "haul").is_empty(), "a route to a bale on the island (to the shore across from it)")
+	assert_false(crew.route(isle, 100, "haul").is_empty(), "a route for a Haul Bug standing on the island")
+	var shore: int = _g5.cell_at(crew._shore_of(lake))
+	assert_ne(shore, isle, "a Skimmer's bale does not go on the island")
+	assert_ne(cells.state[shore], 5, "it goes on land")
+	assert_false(crew.route(100, shore, "haul").is_empty(), "where a Haul Bug can drive")
+	crew._bale_seq += 1
+	crew.bales.append({"id": crew._bale_seq, "cell": isle, "dir": _g5.centers[isle], "value": 50.0, "units": 12.0, "claimed": "", "info": SphereBales.bale_info(12.0), "raw": 50.0})
+	crew.spawn("haulbug", 0, 100)
+	var c0: float = crew.cashed
+	crew.run_far(600.0, 1.0)
+	assert_eq(crew.bales.size(), 0, "the bale on the island was fetched")
+	assert_gt(crew.cashed, c0, "and sold")
