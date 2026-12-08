@@ -2065,8 +2065,9 @@ func _in_hatch() -> void:
 	_world_state(1)
 	if DevHooks.has("intro"):
 		var dp: Dictionary = _drop_plan()
-		print("[intro] drop: sill %s tip %s land %s spot %s, hop at %.2f, %.2f s in the air, lands at %.2f" % [
+		print("[intro] drop: sill %s tip %s edge %s land %s spot %s, hop at %.2f, %.2f s in the air, lands at %.2f" % [
 			str((dp["sill"] as Vector3).snapped(Vector3.ONE * 0.01)), str((dp["tip"] as Vector3).snapped(Vector3.ONE * 0.01)),
+			str((dp["edge"] as Vector3).snapped(Vector3.ONE * 0.01)),
 			str((dp["land"] as Vector3).snapped(Vector3.ONE * 0.01)), str((dp["spot"] as Vector3).snapped(Vector3.ONE * 0.01)),
 			float(dp["hop_at"]), float(dp["t_air"]), float(dp["land_at"])])
 
@@ -2094,15 +2095,21 @@ func _run_hatch(lt: float, _u: float, _delta: float) -> void:
 	var dp: Dictionary = _drop_plan()
 	var p: Vector3
 	if lt < float(dp["hop_at"]):
+		# Out over the sill and along the open door, slowly, to near its far edge.
 		var k: float = eased("inout", (lt - float(dp["out_at"])) / float(dp["out_dur"]))
-		p = (dp["inside"] as Vector3).lerp(dp["sill"] as Vector3, k)
+		var a: Vector3 = dp["inside"]
+		var b: Vector3 = dp["sill"]
+		var c: Vector3 = dp["edge"]
+		var ab: float = a.distance_to(b)
+		var d: float = k * (ab + b.distance_to(c))
+		p = a.lerp(b, d / maxf(ab, 0.01)) if d < ab else b.lerp(c, (d - ab) / maxf(b.distance_to(c), 0.01))
 		if model and lt >= float(dp["hop_at"]) - 0.07 and not _acc.has("crouch"):
 			_acc["crouch"] = true
 			model.hop(0.8)
 			_snd("hop", 0.95, -13.0)
 	elif lt < float(dp["land_at"]):
 		var ta: float = lt - float(dp["hop_at"])
-		var s0: Vector3 = dp["sill"]
+		var s0: Vector3 = dp["edge"]
 		var l0: Vector3 = dp["land"]
 		p = s0.lerp(l0, ta / float(dp["t_air"]))
 		p.y = s0.y + float(dp["v_up"]) * ta - 0.5 * float(dp["g"]) * ta * ta
@@ -2116,11 +2123,12 @@ func _run_hatch(lt: float, _u: float, _delta: float) -> void:
 
 
 ## [film-weight] Where the drop out of the pod goes, in site coordinates, worked out from the
-## landed pod's own door: from inside the cabin to the sill, a hop off the sill with the dome's
-## push (shot "hatch" p: hop_up m/s) under Verdance's pull (p: g), down onto the ground (or the
-## foot of the ramp) `land_back` metres short of the door spot; then a catch step, and two heavy
-## steps on to the door spot (shot "look" p: step_at, step_dur). Times: shot seconds ("hatch")
-## and the film clock ("land_t").
+## landed pod's own door (open, it sticks out of the pod as a short platform at sill height):
+## from inside the cabin over the sill out to near the door's far edge (shot "hatch" p:
+## edge_back), a hop off it with the dome's push (p: hop_up m/s) under Verdance's pull (p: g),
+## down onto the ground `land_back` metres short of the door spot; then a catch step, and two
+## heavy steps on to the door spot (shot "look" p: step_at, step_dur). Times: shot seconds
+## ("hatch") and the film clock ("land_t").
 func _drop_plan() -> Dictionary:
 	var hi: int = _shot_index("hatch")
 	var hs: Dictionary = _shots[hi] if hi >= 0 else {}
@@ -2137,17 +2145,20 @@ func _drop_plan() -> Dictionary:
 		var hinge: Vector3 = Vector3(hatch.position.x, hatch.position.y, float(_pod.get_meta("hinge_z", hatch.position.z)))
 		sill = _v(_pod.global_transform * (hinge + Vector3(0, 0.0, 0.06)))
 		tip = _v(_pod.global_transform * (hinge + open_b * Vector3(0, EscapePod.DOOR_Y1 - EscapePod.DOOR_Y0, 0.2)))
-	var land: Vector3 = spot - door * float(hp.get("land_back", 0.45))
-	# Standing height there: the ramp's top face where it still is under him, else the ground.
-	var run := Vector2(tip.x - sill.x, tip.z - sill.z)
-	var f: float = Vector2(land.x - sill.x, land.z - sill.z).dot(run) / maxf(run.length_squared(), 0.01)
-	land.y = maxf(spot.y, lerpf(sill.y, tip.y, f) + 0.03) if f < 1.0 else spot.y
+	# He stands on the door's inner face (a wall's thickness above its hinge line).
+	var deck: float = float(hp.get("deck", 0.05))
+	sill.y += deck
+	tip.y += deck
+	var run: Vector3 = tip - sill
+	var edge: Vector3 = sill + run * clampf(1.0 - float(hp.get("edge_back", 0.22)) / maxf(run.length(), 0.1), 0.0, 1.0)
+	var land: Vector3 = spot - door * float(hp.get("land_back", 0.15))
+	land.y = spot.y
 	var out_at: float = float(hp.get("out_at", 2.85))
-	var out_dur: float = float(hp.get("out_dur", 1.0))
+	var out_dur: float = float(hp.get("out_dur", 1.2))
 	var hop_at: float = out_at + out_dur + float(hp.get("sill_wait", 0.3))
 	var g: float = float(hp.get("g", 9.8))
 	var v_up: float = float(hp.get("hop_up", 1.1))
-	var drop: float = maxf(sill.y - land.y, 0.0)
+	var drop: float = maxf(edge.y - land.y, 0.0)
 	var t_air: float = (v_up + sqrt(v_up * v_up + 2.0 * g * drop)) / g
 	var land_at: float = hop_at + t_air
 	var catch_to: Vector3 = land.lerp(spot, float(hp.get("catch", 0.35)))
@@ -2155,7 +2166,7 @@ func _drop_plan() -> Dictionary:
 	var step_dur: float = float(lp.get("step_dur", 0.85))
 	var hatch_left: float = float(hs.get("d", 5.6)) - land_at
 	return {
-		"inside": inside, "sill": sill, "tip": tip, "land": land, "catch_to": catch_to, "spot": spot,
+		"inside": inside, "sill": sill, "tip": tip, "edge": edge, "land": land, "catch_to": catch_to, "spot": spot,
 		"out_at": out_at, "out_dur": out_dur, "hop_at": hop_at, "g": g, "v_up": v_up, "t_air": t_air,
 		"land_at": land_at, "land_t": float(hs.get("t0", 0.0)) + land_at,
 		"step1": hatch_left + step_at.x, "step2": hatch_left + step_at.y, "step_dur": step_dur,
@@ -2229,7 +2240,7 @@ func _heavy_landing(at: Vector3) -> void:
 	_snd("thud", 1.35, -8.0)
 	_snd("servo", 0.55, -12.0)
 	_trauma = maxf(_trauma, 0.3)
-	_ground_puff(at, 16, 0.5, 1.0)
+	_ground_puff(at, 22, 0.62, 1.25)
 
 
 ## A heavy step set down (i: which step): a small scuff of dust, a low pat, the hover straining.
@@ -2241,13 +2252,14 @@ func _heavy_step(i: int) -> void:
 			model.set_happy(0.3)
 	_snd("land", 0.78 + 0.06 * i, -12.0)
 	_snd("servo", 0.7, -16.0)
-	_ground_puff(_v(_lumi().global_position), 6, 0.32, 0.55)
+	_ground_puff(_v(_lumi().global_position), 9, 0.36, 0.6)
 
 
 ## Dust kicked out flat along the ground round his feet (the film's own particles: a rewatch
 ## stops the game, and the game's Vfx with it).
 func _ground_puff(at: Vector3, n: int, size: float, speed: float) -> void:
-	var ring: CPUParticles3D = _puffs(n, 1.5, Color(0.78, 0.66, 0.52, 0.55), size, true)
+	# Pale, sunlit dust: the pad's own tan read as nothing against it.
+	var ring: CPUParticles3D = _puffs(n, 1.8, Color(0.95, 0.88, 0.77, 0.8), size, true)
 	ring.global_transform = Transform3D(Basis(site_xf.basis.orthonormalized()), _w(at) + _up() * 0.06)
 	ring.direction = Vector3(1, 0, 0)
 	ring.spread = 180.0

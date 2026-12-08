@@ -105,14 +105,14 @@
     },
     {
       "id": "hatch", "set": "world", "dur": 5.6,
-      "cam": {"frame": "pod", "from": [1.25, 1.0, -5.3], "to": [0.95, 0.8, -4.3], "look_from": [0, 1.05, -0.4], "look_to": [0, 0.8, -0.9], "fov": [40, 38], "ease": "inout"},
+      "cam": {"frame": "pod", "from": [1.4, 1.08, -6.1], "to": [1.15, 0.95, -5.35], "look_from": [0, 1.05, -0.4], "look_to": [0.05, 0.8, -1.4], "fov": [40, 38], "ease": "inout"},
       "sfx": [[0.8, "steam", 0.7, -2], [1.6, "hydraulic", 0.8, -4]],
       "cues": [[0.6, "open_hatch"], [2.4, "eyes_open"]],
-      "p": {"show_at": 2.1, "out_at": 2.85, "out_dur": 1.0, "sill_wait": 0.3, "hop_up": 1.1, "g": 9.8, "land_back": 0.45, "catch": 0.35}
+      "p": {"show_at": 2.1, "out_at": 2.85, "out_dur": 1.2, "sill_wait": 0.3, "deck": 0.05, "edge_back": 0.22, "hop_up": 1.1, "g": 9.8, "land_back": 0.15, "catch": 0.35}
     },
     {
       "id": "look", "set": "world", "dur": 5.6,
-      "cam": {"mode": "orbit", "center": "lumi", "angle": [28, 172], "radius": [2.6, 6.2], "height": [0.95, 2.4], "look_up": [0.75, 1.0], "ahead": [0.0, 3.0], "fov": [42, 48], "ease": "inout"},
+      "cam": {"mode": "orbit", "center": "lumi", "angle": [52, 172], "radius": [2.0, 6.2], "height": [0.62, 2.4], "look_up": [0.62, 1.0], "ahead": [0.0, 3.0], "fov": [42, 48], "ease": "inout"},
       "cues": [[0.4, "battery"], [2.3, "look_left"], [3.15, "look_right"], [4.0, "look_far"]],
       "p": {"step_at": [0.35, 1.35], "step_dur": 0.85}
     },
