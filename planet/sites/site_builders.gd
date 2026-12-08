@@ -78,7 +78,41 @@ static func site_for_hub(planet_id: String, hub_index: int) -> String:
 		hubs = list
 	if PlanetCfg.uses_towns(planet_id):  # [v7planet]
 		return "start_yard" if hub_index == 0 else "ruin_block"
+	var chosen: String = hub_prefab(planet_id, hub_index)  # [planet-looks] data/planets.json hubs[].prefab
+	if chosen != "":
+		return chosen
 	return str(hubs[hub_index % hubs.size()]["id"])
+
+
+## [planet-looks] The site a hub names in data/planets.json hubs[] ("prefab": "<site id>"), any
+## kind (a "landmark" site can be a base too: the prefab fills in the standard anchors), or ""
+## when the hub names none or a site the planet does not list (warned once by PlanetCfg.problems).
+static func hub_prefab(planet_id: String, hub_index: int) -> String:
+	var e: Dictionary = HubPlan.entry(planet_id, hub_index)
+	var want: String = str(e.get("prefab", ""))
+	if want == "" or find(planet_id, want).is_empty():
+		return ""
+	return want
+
+
+## [planet-looks] What a planet's own site builder gets as its last argument (when its static
+## build/place/build_async takes a Dictionary there): the hub's index, a per-hub seed, its name,
+## its hubs[] entry ("hub", so one prefab can vary per base: "variant", "town", anything the
+## planet's script reads), "water" (func(x, z) -> bool: a site-local point on a water cell) and
+## "globe" ({terrain, grid, cells, xf, ...}) when the site stands on a globe.
+static func site_opts(planet_id: String, sid: String, opts: Dictionary) -> Dictionary:
+	var hub_i: int = int(opts.get("hub_index", 0))
+	var out: Dictionary = {
+		"seed": int(opts.get("seed", hash(sid) % 100000)) + hub_i * 7919,
+		"hub_index": hub_i,
+		"name": str(opts.get("name", "")),
+		"planet": planet_id,
+		"hub": HubPlan.entry(planet_id, hub_i),
+	}
+	for k: String in ["water", "globe", "flat"]:
+		if opts.has(k):
+			out[k] = opts[k]
+	return out
 
 
 ## Wires prefab.builder / restyler for prefab.planet_id / prefab.site_id.
@@ -110,9 +144,12 @@ static func configure(p: SitePrefab, opts: Dictionary = {}) -> bool:
 			var scr: Script = load(path)
 			p.builder = func(parent: Node3D, st: int, r: float) -> void:
 				if _has_static(scr, "build_async"):  # [orbE] yields behind the loading screen (AnvilSites)
-					await scr.call("build_async", parent, sid, st, r)
+					if _static_argc(scr, "build_async") >= 5:  # [planet-looks] per-hub opts
+						await scr.call("build_async", parent, sid, st, r, site_opts(p.planet_id, sid, opts))
+					else:
+						await scr.call("build_async", parent, sid, st, r)
 					return
-				_call_external(scr, parent, sid, st, r, opts)
+				_call_external(scr, parent, sid, st, r, site_opts(p.planet_id, sid, opts))
 			p.restyler = func(content: Node3D, st: int, r: float) -> bool:
 				for c: Node in content.get_children():
 					if c.has_method("set_state"):  # TideSite / RimeHubSite: stage 0..2
@@ -140,10 +177,18 @@ static func _call_external(scr: Script, parent: Node3D, sid: String, st: int, r:
 		var stage_v: int = tide_stage(st) if nm == "place" else st
 		var call_args: Array = [sid, parent, stage_v, r] if first_string else [parent, sid, stage_v, r]
 		if args.size() >= 5 and int((args[4] as Dictionary).get("type", TYPE_NIL)) == TYPE_DICTIONARY:
-			call_args.append({"seed": int(opts.get("seed", hash(sid) % 100000))})
+			call_args.append(opts)  # [planet-looks] site_opts: seed, hub_index, hub, water, globe
 		scr.callv(nm, call_args)
 		return
 	push_warning("SiteBuilders: %s has no static build/place(…4 args)" % scr.resource_path)
+
+
+## [planet-looks] How many arguments a planet's static site function takes (0 when it has none).
+static func _static_argc(scr: Script, fn: String) -> int:
+	for m: Dictionary in scr.get_script_method_list():
+		if str(m.get("name", "")) == fn:
+			return (m.get("args", []) as Array).size()
+	return 0
 
 
 ## [orbE] Whether a planet's site script has this static function.

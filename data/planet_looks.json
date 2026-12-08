@@ -1,0 +1,1 @@
+{"_doc": "[planet-looks] Starting looks of the later planets on the globe (core/planet_look.gd): junk {biome, tint [r,g,b,amount], density} and palette {name: [r,g,b]}. data/planets.json <id>.look.<block> wins over this file, key by key. The sky, light and weather are data/globe_skies/<id>.json (SkyDirector)."}
