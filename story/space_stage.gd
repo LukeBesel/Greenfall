@@ -1050,6 +1050,7 @@ func sparks(pos: Vector3, count: int, speed: float, dir := Vector3.ZERO) -> void
 ## [g9film] The light of a fire that keeps burning at `pos` (the ark's hit engine block): call it
 ## every frame the wound shows; it flickers slowly and goes out by itself when not called.
 var _wound_light: OmniLight3D
+var _wound_glow: MeshInstance3D
 var _wound_seen: int = -1
 
 
@@ -1060,9 +1061,18 @@ func wound(pos: Vector3, k: float) -> void:
 		_wound_light.omni_range = 9.0
 		_wound_light.shadow_enabled = false
 		_sets["space"].add_child(_wound_light)
+		_wound_glow = MeshInstance3D.new()
+		_wound_glow.mesh = ProcMesh.sphere(1.0, 12, 8)
+		_wound_glow.material_override = glow_mat(Color(1.0, 0.56, 0.24), 2.4, 1.0)
+		_wound_glow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_wound_light.add_child(_wound_glow)
+	var fl: float = 1.0 + 0.22 * sin(_t * 7.0) + 0.12 * sin(_t * 17.3 + 1.0)
 	_wound_light.visible = true
 	_wound_light.global_position = pos + Vector3(0, 0.6, 0)
-	_wound_light.light_energy = k * (2.2 + 0.5 * sin(_t * 7.0) + 0.3 * sin(_t * 17.3 + 1.0))
+	_wound_light.light_energy = k * 2.2 * fl
+	_wound_glow.position = Vector3(0, -0.6, 0)
+	_wound_glow.scale = Vector3.ONE * 1.3 * k * (0.9 + 0.1 * fl)
+	(_wound_glow.material_override as ShaderMaterial).set_shader_parameter("strength", 0.9 * fl)
 	_wound_seen = Engine.get_process_frames()
 
 

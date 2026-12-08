@@ -337,17 +337,17 @@ func _build_dome() -> void:
 	var trunks: Array[Transform3D] = []
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7
-	for i: int in 90:
+	for i: int in 130:
 		var side: float = -1.0 if i % 2 == 0 else 1.0
 		var a: float = rng.randf_range(-1.1, 1.1)
 		var r: float = rng.randf_range(1.9, DOME_R - 0.55)
 		var p := Vector3(side * cos(a) * r, 0.15, sin(a) * r)
 		var sapling: bool = i % 11 == 0
 		var h: float = rng.randf_range(0.5, 0.9) if sapling else rng.randf_range(0.02, 0.12)
-		var cr: float = rng.randf_range(0.2, 0.3) if sapling else rng.randf_range(0.22, 0.48)
+		var cr: float = rng.randf_range(0.2, 0.3) if sapling else rng.randf_range(0.16, 0.34)
 		if sapling:
 			trunks.append(Transform3D(Basis().scaled(Vector3(1, h, 1)), p + Vector3(0, h * 0.5, 0)))
-		var squash: float = rng.randf_range(0.9, 1.3) if sapling else rng.randf_range(0.45, 0.75)
+		var squash: float = rng.randf_range(0.9, 1.3) if sapling else rng.randf_range(0.35, 0.55)
 		crowns.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(cr * rng.randf_range(0.8, 1.3), cr * squash, cr)), p + Vector3(0, h + cr * squash * 0.55, 0)))
 	_add(ProcMesh.cyl(1.7, 1.7, 0.03, 32), _paint(Color(0.3, 0.32, 0.35), 0.6, 0.3), Vector3(0, 0.19, 0), Vector3.ZERO, Vector3.ONE, holder)
 	for spec: Array in [[ProcMesh.cyl(0.035, 0.05, 1.0, 5), bark, trunks], [ProcMesh.sphere(1.0, 8, 5), leaf, crowns]]:
