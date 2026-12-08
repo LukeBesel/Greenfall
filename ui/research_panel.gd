@@ -60,7 +60,7 @@ func _ready() -> void:
 	avb.add_child(UITheme.label(tr("RESEARCHING"), 14, UITheme.MUTED))
 	_active_name = UITheme.label("", 21, UITheme.CREAM)
 	avb.add_child(_active_name)
-	_active_time = UITheme.label("", 17, UITheme.GOLD)
+	_active_time = UITheme.label("", 17, MachineKit.CREAM)
 	avb.add_child(_active_time)
 	_queue_lbl = UITheme.label("", 14, UITheme.MUTED)
 	_queue_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
@@ -79,12 +79,12 @@ func _ready() -> void:
 	_d_desc = UITheme.label("", 16, UITheme.MUTED)
 	_d_desc.autowrap_mode = TextServer.AUTOWRAP_WORD
 	dt.add_child(_d_desc)
-	_d_fx = UITheme.label("", 16, UITheme.GREEN)
+	_d_fx = UITheme.label("", 16, MachineKit.CREAM)
 	_d_fx.autowrap_mode = TextServer.AUTOWRAP_WORD
 	dt.add_child(_d_fx)
 	var crow := HBoxContainer.new()
 	dt.add_child(crow)
-	_d_cost = UITheme.label("", 16, UITheme.GOLD)
+	_d_cost = UITheme.label("", 16, MachineKit.AMBER)
 	_d_cost.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	crow.add_child(_d_cost)
 	_d_hint = UITheme.label("", 14, UITheme.MUTED)
@@ -137,7 +137,7 @@ func focus_first() -> void:
 
 func _glass() -> PanelContainer:
 	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", UITheme.box(Color(0.05, 0.055, 0.065, 0.85), Color(1, 1, 1, 0.08), 1, 12, 12))
+	p.add_theme_stylebox_override("panel", MachineKit.fill(MachineKit.STEEL_DOWN, 3, 12, MachineKit.SEAM))
 	return p
 
 

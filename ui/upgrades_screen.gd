@@ -19,7 +19,7 @@ const TABS: Array[Dictionary] = [
 # l10n:end
 ## [ui2] Old tab ids (dev hooks, other branches) and where they went.
 const TAB_ALIASES: Dictionary = {"upgrades": "patch", "cosmetics": "patch", "builder": "patch", "locker": "patch", "trade": "bots", "hub": "patch", "rockets": "patch"}  # [ui3] Hub and Rockets folded into Upgrades  # [qafix] "upgrades" is the Upgrades tab (id patch)
-const TAB_FONT: int = 19
+const TAB_FONT: int = 18
 
 ## [v10pace] Owner: "Make the bot bay another thing like the tool bench. seperate from other stuff."
 ## Tabs that are not on the workbench: each is a machine's own screen (the Bot Bay: systems/camp/
@@ -157,21 +157,28 @@ func _ready() -> void:
 	_frame.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.add_child(_frame)
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", HoloFrame.GAP)
+	vb.add_theme_constant_override("separation", MachineKit.GAP)
 	_frame.add_child(vb)
-	var hm: PanelContainer = HoloFrame.module(8)
+	# [machines] One painted plate on top: the machine's name with its paint stroke, the wallet and
+	# Close on the first line, the tabs (cream label = open) on the second (docs/MACHINE_SCREENS.md).
+	var hm: PanelContainer = MachineKit.panel(12)
 	vb.add_child(hm)
+	var hv := VBoxContainer.new()
+	hv.add_theme_constant_override("separation", 10)
+	hm.add_child(hv)
 	var header := HBoxContainer.new()
-	hm.add_child(header)
+	hv.add_child(header)
 	header.add_theme_constant_override("separation", 8)
-	header.add_child(HoloFrame.header_title(tr(str(SOLO_TABS[solo])) if solo != "" else tr("WORKBENCH")))
+	header.add_child(MachineKit.header(tr(str(SOLO_TABS[solo])) if solo != "" else tr("WORKBENCH"), "", "botbay" if solo == "bots" else "workbench"))
 	var sp := Control.new()
 	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(sp)
 	# [money] [ui2] The three currencies, same icons and size: cubes, parts, seeds.
 	for cur: String in ["cubes", "parts", "seeds"]:
-		header.add_child(CurrencyIcon.new(cur, 24.0))
-		var l: Label = HoloFrame.mono_label("0", 21, Color.WHITE)
+		var ci := CurrencyIcon.new(cur, 20.0)
+		ci.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		header.add_child(ci)
+		var l: Label = MachineKit.text("0", 20, MachineKit.CREAM, MachineKit.head_font())
 		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		header.add_child(l)
 		match cur:
@@ -179,47 +186,42 @@ func _ready() -> void:
 			"parts": _parts_lbl = l
 			_: _seeds_lbl = l
 		var gap := Control.new()
-		gap.custom_minimum_size = Vector2(12, 0)
+		gap.custom_minimum_size = Vector2(14, 0)
 		header.add_child(gap)
 	var close := Button.new()
 	Settings.bind_text(close, func() -> String: return tr("Close  [%s]") % Settings.glyph("open_upgrades"))  # [deck]
-	close.custom_minimum_size = Vector2(136, 34)
-	BenchKit.style_action(close, BenchKit.HOLO)
+	close.custom_minimum_size = Vector2(120, 36)
+	close.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	MachineKit.quiet(close)
 	close.pressed.connect(close_screen)
 	_close_btn = close
 	header.add_child(close)
-	var tm: PanelContainer = HoloFrame.module(6)
-	vb.add_child(tm)
-	tm.visible = solo == ""  # [v10pace] a machine's own screen has one list and no tabs
 	var tabs := HBoxContainer.new()
-	tabs.add_theme_constant_override("separation", 8)
-	tm.add_child(tabs)
+	tabs.add_theme_constant_override("separation", 4)
+	hv.add_child(tabs)
+	tabs.visible = solo == ""  # [v10pace] a machine's own screen has one list and no tabs
 	for t: Dictionary in TABS:
 		var b := Button.new()
 		b.text = tr(str(t["name"]))
 		b.add_theme_font_size_override("font_size", TAB_FONT)  # [ui2] bigger, readable tabs
 		b.pressed.connect(_set_tab.bind(str(t["id"])))
-		b.custom_minimum_size = Vector2(96, 38)  # [deck] [ui2] 7 tabs fit 1280x800 at 110% interface scale
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.custom_minimum_size = Vector2(104, 34)
 		b.clip_text = true  # [vqa] long German / pseudo tab names shrink with an ellipsis, never widen the panel
 		b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		b.tooltip_text = b.text
 		b.focus_mode = Control.FOCUS_NONE
 		tabs.add_child(b)
-		# [vqa2] Share the row by how long each name is (short "Hub" gives room to a long
-		# "Research"), so long translations fit before any of them needs the ellipsis.
-		var fnt: Font = b.get_theme_font("font")
-		var fsz: int = b.get_theme_font_size("font_size")
-		if fnt:
-			b.size_flags_stretch_ratio = maxf(1.0, (fnt.get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fsz).x + 24.0) / 88.0)
 		_tab_buttons.append(b)
 	_style_tabs()
-	tabs.add_child(PromptLabel.new("  {ui_tab_prev}{ui_tab_next}", 13))  # [deck] tab-switch glyphs
+	var tsp := Control.new()
+	tsp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tabs.add_child(tsp)
+	tabs.add_child(PromptLabel.new("{ui_tab_prev}{ui_tab_next}", 13))  # [deck] tab-switch glyphs
 	# [ui7] List tabs bring their own list + detail modules; the others sit on one glass page.
 	_list_host = VBoxContainer.new()
 	_list_host.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	vb.add_child(_list_host)
-	_page = HoloFrame.module(14)
+	_page = MachineKit.panel(14)
 	_page.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	vb.add_child(_page)
 	var scroll := ScrollContainer.new()
@@ -287,13 +289,13 @@ func _populate() -> void:
 	var w: Node = fleet.world if fleet else null
 	if not tab_open(_tab):  # [ui2] a gated tab: say how it opens
 		_grid.columns = 1
-		var c: Array = BenchKit.card(Color(1, 1, 1, 0.12))
+		var c: Array = BenchKit.card(MachineKit.SEAM)
 		_grid.add_child(c[0])
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 14)
 		(c[1] as VBoxContainer).add_child(row)
-		row.add_child(BenchKit.Glyph.new("lock", 52, UITheme.MUTED))
-		row.add_child(BenchKit.body(str(_gate_hints.get(_tab, "")) if str(_gate_hints.get(_tab, "")) != "" else tr("Not open yet. Keep playing."), UITheme.CREAM, 20))
+		row.add_child(BenchKit.Glyph.new("lock", 40, MachineKit.MUTED))
+		row.add_child(BenchKit.body(str(_gate_hints.get(_tab, "")) if str(_gate_hints.get(_tab, "")) != "" else tr("Not open yet. Keep playing."), MachineKit.CREAM, 20))
 		return
 	if _tab == "contracts":  # [events] contracts board + token shop
 		_grid.columns = 1
@@ -369,12 +371,9 @@ func _style_tabs() -> void:
 		var tid: String = str(TABS[i]["id"])
 		b.visible = (on or tab_visible(tid, fleet.world if fleet else null)) and not (tid in SOLO_TABS)  # [ui2] tabs appear once they are open
 		b.tooltip_text = tr(str(TABS[i]["name"]))
-		# [ui2] Holo tabs: the active one is a lit glass pill, the rest are quiet text.
-		b.add_theme_stylebox_override("normal", BenchKit.holo(Color(BenchKit.HOLO, 0.8), Color(0.1, 0.25, 0.32, 0.55), 1.0, 8, 8) if on else BenchKit.holo(Color(BenchKit.HOLO, 0.12), Color(0, 0, 0, 0.2), 0.0, 8, 8))
-		b.add_theme_stylebox_override("hover", BenchKit.holo(Color(BenchKit.HOLO, 0.5), Color(0.08, 0.18, 0.22, 0.5), 0.6, 8, 8))
-		b.add_theme_color_override("font_color", BenchKit.HOLO.lightened(0.5) if on else UITheme.MUTED)
-		b.add_theme_color_override("font_hover_color", Color.WHITE)
-
+		# [machines] The open tab is the cream label with dark ink, the rest are plain text.
+		MachineKit.tab(b, on)
+		b.add_theme_font_size_override("font_size", TAB_FONT)
 
 ## Gives controller/keyboard players a focused control on every tab. The old tab's children are
 ## only queue_freed, so freed or queued nodes are skipped.
