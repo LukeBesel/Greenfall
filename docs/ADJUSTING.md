@@ -343,6 +343,7 @@ it; nothing about timing or cameras is in code. Shots play in the order they are
 | Where the camera starts and ends, and what it looks at | `cam.from` / `cam.to` and `cam.look_from` / `cam.look_to`: `[x, y, z]` offsets from `cam.anchor` / `cam.look_anchor` (`""` the set's origin, `ark`, `pod`, `lumi`, `glim`, or a yard anchor such as `bench`, `bin`). `"frame": "pod"` turns the offsets with the landed pod (x right of the door, -z out of the door) |
 | How the move feels | `cam.ease`: `linear`, `in`, `out`, `inout`, `in_cubic`, `out_cubic`, `out_quint`, `inout_cubic`, `smoother` |
 | The lens | `cam.fov` `[start, end]` in degrees (a push-in is a smaller end value) |
+| The light on the planet (the hour the film shows) | top-level `film_sun`: `time` is the local time the film's on-planet shots are lit at (0.28: a low golden sun after dawn; the game lands at 0.32), `ease_from` the shot from which the sun climbs to the game's own hour, reached on the last frame. Only the suns' direction moves (SkyDirector.film_sun); the clock and the save do not |
 | Hand-held sway, a tilted horizon, a lagging aim | `cam.hand` (degrees), `cam.roll` `[start, end]`, `cam.look_lag` (seconds the aim trails a moving subject) |
 | A cut, a dip to black, a fade to white | `fade_in` / `fade_out` seconds and `fade_col` `[r, g, b]`; none = a hard cut |
 | When a line is said | `lines`: `[[second, key]]`; the keys are `Intro.lines()` in `story/intro.gd` (the last two come from `data/objectives.json` `brief`, which is also what WREN says if the film was skipped) |
