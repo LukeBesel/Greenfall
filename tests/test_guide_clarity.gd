@@ -132,6 +132,20 @@ func test_tower_moment_is_wake_then_brief_then_the_step_line() -> void:
 	assert_eq((w.hud as Hud).said.size(), 0, "the card says the step is done: no toast repeats its title")
 
 
+func test_wren_does_not_ask_for_what_cannot_be_done_yet() -> void:
+	var w: World = _world()
+	w.wren = Wren.new()
+	w.wren.world = w
+	w.add_child(w.wren)
+	GameState.flags["signal_tower"] = 1
+	GameState.flags["wren_briefed"] = true
+	var o: Objectives = _objectives(w, [{"id": "haul", "text": "Build a Haul Bug", "desc": "Bot Bay.", "hint": "Keep cleaning. WREN is looking for Haul Bug plans.",
+		"wait_flag": "cl_haul_rig", "type": "robot", "key": "haulbug", "target": 1, "lines": ["Build one at the Bot Bay."]}])
+	o._narrate()
+	assert_eq(w.wren._queue.size(), 0, "the card says 'keep cleaning': she does not say 'build one' before the plans are there")
+	assert_eq(Objectives.texts(o.chain[0])[1], "Keep cleaning. WREN is looking for Haul Bug plans.")
+
+
 func test_wren_waits_for_the_bar() -> void:
 	var s := Subtitles.new()
 	add_child_autofree(s)
@@ -361,6 +375,27 @@ func test_nudge_unfolds_the_why_and_swells_the_beam() -> void:
 	assert_true(card._why.visible, "the nudge brings it back")
 	assert_eq(o.waypoint.pulses, 1, "and the beam swells once")
 	assert_eq((w.hud as Hud).said.size(), 0, "no toast")
+
+
+func test_card_says_how_to_get_parts_when_only_parts_are_short() -> void:
+	GameState.currencies["cubes"] = BigNum.from_float(400.0)
+	GameState.currencies["parts"] = BigNum.from_float(24.0)
+	assert_true(Objectives.parts_only_short({"cubes": 400.0, "parts": 40.0}), "cubes covered, parts missing")
+	assert_false(Objectives.parts_only_short({"cubes": 500.0, "parts": 40.0}), "cubes missing too: the chips and 'pick up trash' hold")
+	assert_false(Objectives.parts_only_short({"cubes": 400.0, "parts": 20.0}), "nothing missing")
+	var w: World = _world()
+	var lumi := Lumi.new()
+	w.patch = lumi
+	w.add_child(lumi)
+	var chain: Array = Economy.read_json(Objectives.PATH).get("objectives", [])
+	var o: Objectives = _objectives(w, chain)
+	o.step = chain.map(func(d: Dictionary) -> String: return str(d["id"])).find("glim")
+	var cost: Dictionary = YardBuilds.def("glim").get("cost", {})
+	GameState.currencies["cubes"] = BigNum.from_float(float(cost.get("cubes", 0.0)) + 5.0)
+	GameState.currencies["parts"] = BigNum.zero()
+	var line: String = o.situation_hint(0.25)
+	assert_true(line.contains("parts"), "the hint says how to get parts: '%s'" % line)
+	assert_false(o.situation_price, "it is a hint, not the price sentence the chips replace")
 
 
 # --- D ------------------------------------------------------------------------------------------------

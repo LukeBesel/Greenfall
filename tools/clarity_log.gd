@@ -157,7 +157,8 @@ func _bar_toast() -> void:
 	if text == _last_bar:
 		return
 	_last_bar = text
-	if text == "" or str(cur.get("key", "")).contains("#"):  # a later chunk of a toast already logged
+	var key: String = str(cur.get("key", ""))  # Subtitles.merge_key: digits become "#"; a later chunk ends in "#<n>"
+	if text == "" or (key.length() > 1 and key[key.length() - 1].is_valid_int()):  # a later chunk of a toast already logged
 		return
 	for t: String in _bus_toasts:
 		if t.begins_with(text) or text.begins_with(t):

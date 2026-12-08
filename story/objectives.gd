@@ -1272,6 +1272,13 @@ func _narrate() -> void:
 	GameState.flags["wren_steps"] = said
 	if (def.get("lines", []) as Array).is_empty() and str(def.get("key", "")) in ["hubs_seen", "hubs_woken", "rocket_tier"]:
 		return  # [v13goals] a station step's why is on the card already: WREN does not read it out again (the wake was a burst)
+	var wf: String = str(def.get("wait_flag", ""))
+	if wf != "" and not GameState.flags.get(wf, false):
+		# [clarity] The step waits for plans that come by themselves (the Haul Bug's): the card says
+		# "Keep cleaning. WREN is looking for Haul Bug plans." Her step line said "Build one at the
+		# Bot Bay" in the same seconds, which can't be done yet. She says so when the plans arrive
+		# (systems/research.gd), once.
+		return
 	var ls: Array = step_lines(def)
 	if not ls.is_empty():
 		# [v6story] dropped unsaid if the step is already done when her turn comes
@@ -1565,6 +1572,20 @@ static func arc_price(w: Node, key: String) -> Dictionary:
 	return Hub.far_cost(nf)
 
 
+## [clarity] True when a price lacks parts and nothing else (the cubes are there).
+static func parts_only_short(price: Dictionary) -> bool:
+	var fp: Dictionary = Currencies.fold(price)
+	var parts_short: bool = false
+	for cid: String in Currencies.IDS:
+		var need: float = float(fp.get(cid, 0.0))
+		if need <= GameState.get_currency(cid).to_float() + 0.001:
+			continue
+		if cid != "parts":
+			return false
+		parts_short = true
+	return parts_short
+
+
 func situation_hint(dt: float = 0.0) -> String:
 	situation_price = false
 	situation_to = ""
@@ -1620,6 +1641,11 @@ func situation_hint(dt: float = 0.0) -> String:
 		situation_to = "bench"
 		return tr("Too heavy. Upgrade Lift at the bench.")
 	if short:
+		if parts_only_short(price):
+			# [clarity] Cubes covered, parts missing: the chips say how many, nothing said HOW to get
+			# parts (a full autoplay stood 45 min on "Build a Haul Bug  parts 24 / 40"). The card says it.
+			situation_kind = "part"
+			return tr("Dig up parts and salvage junk to get them.")
 		situation_price = true
 		situation_kind = ""
 		return ListDetail.short_text(price)
