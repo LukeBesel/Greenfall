@@ -439,7 +439,7 @@ func _build_vault() -> void:
 	root.add_child(vault_pod)
 	EscapePod.set_open(vault_pod, true)
 	var bay_lamp := OmniLight3D.new()
-	bay_lamp.light_color = Color(1.0, 0.7, 0.4)
+	bay_lamp.light_color = Color(1.0, 0.84, 0.66)  # [g9film] warm white: orange on the white pod read pink
 	bay_lamp.light_energy = 0.9
 	bay_lamp.omni_range = 3.0
 	bay_lamp.position = Vector3(0, 2.5, 3.2)
@@ -483,7 +483,7 @@ func _build_vault() -> void:
 	root.add_child(key)
 	_vault_lamps.append(key)
 	alarm_light = SpotLight3D.new()
-	alarm_light.light_color = Color(1.0, 0.26, 0.1)  # [g8film] emergency amber, not the hull's alarm red
+	alarm_light.light_color = Color(1.0, 0.3, 0.06)  # [g8film] emergency amber, not the hull's alarm red
 	alarm_light.light_energy = 0.0
 	alarm_light.spot_range = 9.0
 	alarm_light.spot_angle = 52.0
@@ -1284,7 +1284,7 @@ func _process(delta: float) -> void:
 		_wound_light.visible = false
 	# Vault alarm: a sweeping red beacon and the cyan lights breathing toward red.
 	if alarm_light:
-		alarm_light.light_energy = _alarm * 6.0
+		alarm_light.light_energy = _alarm * 4.0
 		alarm_light.rotation = Vector3(-0.9, _t * 3.4, 0)
 		for i: int in _vault_lights.size():
 			# [g9film] A touch of the alarm in the lamps, no more: lit by red, every white in the room
