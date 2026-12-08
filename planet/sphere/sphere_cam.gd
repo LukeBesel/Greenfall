@@ -116,7 +116,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var m: InputEventMouseMotion = event
 		var inv: float = -1.0 if _setting("invert_y", false) else 1.0
-		_look_pending += Vector2(m.relative.x, m.relative.y * inv) * float(_setting("mouse_sensitivity", 0.003))
+		_look_pending += SphereInput.mouse_look(m, inv) * float(_setting("mouse_sensitivity", 0.003))  # [input] screen pixels: one turn in a window, full screen, any UI scale
 		_manual_t = manual_hold
 	elif InputMap.has_action("lens_view") and event.is_action_pressed("lens_view") and view == "follow":  # [orbE]
 		lens_view = not lens_view
