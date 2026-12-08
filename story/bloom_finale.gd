@@ -13,13 +13,13 @@ static var playing: bool = false
 # l10n:begin
 const LINES: Array[Array] = [
 	["Lumi. Stop for a second. Look up.", 3.5],
-	["Your core just hit full. Every bloom on Verdance is shining green, and the Cradle can see all of it.", 6.0],
+	["Your core is full. Verdance is green enough to see from orbit, and the Cradle has seen it.", 6.0],
 	["CRADLE:  GREEN DETECTED.  SEED-KEEPER LM-1 LOCATED.  BEGINNING DESCENT.", 5.5],
-	["Three hundred years we waited up there for proof the soil remembered how. You were the proof.", 6.0],
+	["Three hundred years I looked down for green and saw none. Look at it now.", 6.0],
 	["CRADLE:  WELCOME HOME, SMALL ROBOT.  ...WELCOME HOME, VERDANCE.", 5.0],
 	["It called you small. From the Cradle, that's a compliment. I checked.", 4.5],
-	["The seed bays are open. From now on every bloom, anywhere on Verdance, fills the next Seed Ark wave.", 6.0],
-	["Nothing is waiting to end, {name}. Nobody is keeping score. We're home. We just keep planting.", 5.5],
+	["The seed bays are open. Every bloom on Verdance now goes toward the next Seed Ark wave.", 6.0],
+	["Nothing has to end now, {name}. We are home, and there is always another field to clean.", 5.5],
 ]
 # l10n:end
 ## Where the ark parks, relative to the district spawn.
@@ -224,7 +224,7 @@ func play() -> void:
 		print("[finale] credits rolling")
 		await roll.finished
 		print("[finale] credits done; the game goes on")
-	EventBus.toast.emit(tr("The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the hologram ({open_globe})."), "story")
+	EventBus.toast.emit(tr("The Cradle is home. Every bloom on Verdance now counts toward the next Seed Ark wave. See it on the map ({open_globe})."), "story")
 	await get_tree().create_timer(1.0).timeout
 	queue_free()
 

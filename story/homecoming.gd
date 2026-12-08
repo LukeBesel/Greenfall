@@ -16,24 +16,24 @@ static var playing: bool = false
 # l10n:begin
 const SPACE_LINES: Array[Array] = [
 	["Clear of the air. Look back, {name}. Look at it.", 4.5],
-	["Five worlds, green. They were left as rubbish. You left them as gardens.", 5.5],
-	["CRADLE:  SYSTEM SURVEY: FIVE WORLDS.  FIVE ALIVE.", 4.5],
+	["Five worlds, all green. From up here I cannot see a single heap of trash.", 5.5],
+	["CRADLE:  FIVE WORLDS CHECKED.  FIVE ALIVE.", 4.5],
 	["CRADLE:  CHARTER CONDITION MET.  WAKING SLEEPERS.  OPENING BAY ONE.", 5.0],
-	["It's opening the bay. It's actually opening the bay. Steady... steady...", 5.0],
+	["Bay one is open. I have not opened it in three hundred years. Steady.", 5.0],
 ]
 ## [v7arc] Home needs only fuel and power (docs/STORY_ARC.md). SPACE_LINES above are the better
 ## ending, kept for every planet at 100%; these play when some worlds are still only part green.
 const SPACE_LINES_AWAKE: Array[Array] = [
 	["Clear of the air. Look back, {name}. Look at it.", 4.5],
-	["Five worlds awake. Not all green yet, but robots are planting on every one.", 5.5],
+	["Five worlds awake. Not all green yet. Your robots are still at work on every one.", 5.5],
 	["CRADLE:  FUEL FULL.  POWER FULL.  WAKING SLEEPERS.  OPENING BAY ONE.", 5.0],
-	["It's opening the bay. It's actually opening the bay. Steady... steady...", 5.0],
+	["Bay one is open. I have not opened it in three hundred years. Steady.", 5.0],
 ]
 const VAULT_LINES: Array[Array] = [
 	["The vault. Your vault. It looks exactly like you left it.", 4.5],
 	["You climbed into a pod to save that tray. Now you have brought it home.", 6.0],  # [v11film] it said "three hundred years later": the fall is in the game's own time (the opening film)
-	["Hear that? Below decks. Doors. Voices. They're waking up, {name}.", 5.0],
-	["The first thing they'll see is a world that's green again. You did that. Small. Stubborn. Perfect.", 6.0],
+	["Listen. Below decks. Doors, and voices. They are waking up, {name}.", 5.0],
+	["The first thing they will see from the windows is green. I will tell them who did that.", 6.0],
 ]
 # l10n:end
 
