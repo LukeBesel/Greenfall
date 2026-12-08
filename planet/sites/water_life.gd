@@ -446,6 +446,11 @@ func _is_ocean(c: int) -> bool:
 	var hit: Variant = _body.get(c)
 	if hit != null:
 		return hit
+	for k: int in grid.nbr_count[c]:  # a water neighbour already known is the same body (the ring grows cell by cell)
+		var o0: int = grid.nbr[c * SphereGrid.MAX_N + k]
+		if cells.state[o0] == 5 and _body.has(o0):
+			_body[c] = _body[o0]
+			return _body[o0]
 	var seen: Dictionary = {c: true}
 	var front: Array[int] = [c]
 	var i: int = 0
