@@ -73,15 +73,20 @@ static func run_dev(so: Node) -> void:
 
 
 static func _stage(w: Node, os_: OrbitSites, st: int) -> void:
+	var camp: Camp = Camp.of(w)
 	match st:
 		1:
 			Camp.set_bench_ok(true)
+			if camp:
+				camp.call("_apply_bench", true, false)
 		2:
 			for id: String in ["shack", "generator", "lamps"]:
 				YardBuilds.mark_built(id)
+				YardBuilds.events.built.emit(id)
 		3:
 			for id: String in ["bot_bay", "locker"]:
 				YardBuilds.mark_built(id)
+				YardBuilds.events.built.emit(id)
 		4:
 			GameState.flags["signal_tower"] = 1
 			var tw: Node = w.get_node_or_null("SignalTower")
@@ -91,6 +96,8 @@ static func _stage(w: Node, os_: OrbitSites, st: int) -> void:
 			YardBuilds.mark_built("shuttle")
 			GameState.orbit["rocket_owned"] = true
 			os_._sync_rocket()
+	for r: Node in w.find_children("MachineReveal*", "", false, false):  # the build's reveal beam and name: not in these frames
+		r.queue_free()
 
 
 static func _time(so: Node, t: float) -> void:

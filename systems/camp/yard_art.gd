@@ -23,27 +23,32 @@ extends RefCounted
 ##   depot_pad(radius) / depot_scale(...)            the weigh plate and the dial post
 
 
-# Palette: cosy, saturated, cohesive. Alpha 0 = bare metal.
-const TEAL := Color(0.2, 0.47, 0.49)
-const TEAL_D := Color(0.15, 0.33, 0.36)
-const ORANGE := Color(0.8, 0.4, 0.13)
-const YELLOW := Color(0.85, 0.62, 0.13)
-const CREAM := Color(0.8, 0.76, 0.66)
-const RED := Color(0.68, 0.22, 0.16)
-const GREEN := Color(0.3, 0.47, 0.3)
-const OLIVE := Color(0.33, 0.42, 0.26)
-const BLUE := Color(0.22, 0.34, 0.52)
-const WOOD := Color(0.48, 0.34, 0.21)
+# Palette [art-bases]: one outpost kit, the same family as Lumi and the shuttle. Off-white panels,
+# a muted slate enamel for bodies, graphite structure, and ONE accent: signal orange (the colour of
+# things you use, as on the shuttle's stripe). Yellow is for hazard edges only. The old red, green,
+# olive and blue are tints of the same grey now, so no machine has a colour of its own.
+# Alpha 0 = bare metal.
+const TEAL := Color(0.3, 0.37, 0.39)
+const TEAL_D := Color(0.19, 0.22, 0.24)
+const ORANGE := Color(0.82, 0.41, 0.12)
+const YELLOW := Color(0.8, 0.6, 0.16)
+const CREAM := Color(0.8, 0.78, 0.72)
+const RED := Color(0.56, 0.3, 0.22)
+const GREEN := Color(0.36, 0.42, 0.38)
+const OLIVE := Color(0.36, 0.39, 0.33)
+const BLUE := Color(0.3, 0.36, 0.44)
+const WOOD := Color(0.42, 0.36, 0.3)
 const DARK := Color(0.2, 0.21, 0.23)
 const RUBBER := Color(0.07, 0.07, 0.08)
 const STEEL := Color(0.66, 0.68, 0.7, 0.0)
 const GUNMETAL := Color(0.3, 0.32, 0.35, 0.0)
-const BRASS := Color(0.8, 0.62, 0.32, 0.0)
-# Light colours.
+const BRASS := Color(0.62, 0.58, 0.5, 0.0)
+# Light colours: warm white for work light, amber for "busy / attention", a small green for "ready".
+# Cyan is Lumi's own colour: no machine glows cyan (CYAN is kept as a name; it is a cool white now).
 const WARM := Color(1.0, 0.8, 0.52)
 const AMBER := Color(1.0, 0.6, 0.16)
-const MINT := Color(0.45, 1.0, 0.7)
-const CYAN := Color(0.45, 0.88, 1.0)
+const MINT := Color(0.55, 0.95, 0.68)
+const CYAN := Color(0.86, 0.93, 1.0)
 
 static var _mesh_cache: Dictionary = {}
 static var _mat_cache: Dictionary = {}
@@ -384,7 +389,6 @@ static func dress_board(bits: Dictionary, world: Node3D = null) -> void:
 	var sl: MeshInstance3D = bits.get("street_lamp") as MeshInstance3D
 	if sl:
 		street_lamp().into(sl, 0.15)
-		sl.add_child(lamp_shaft())  # [art4b]
 		var lt: Light3D = bits.get("street_light") as Light3D
 		if lt:
 			lt.position.y = LAMP_HEAD_Y - 0.12
