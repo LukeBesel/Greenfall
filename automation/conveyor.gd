@@ -308,6 +308,31 @@ func _try_feed() -> void:
 	_turn_and_push(cube, line)
 
 
+## [g11] A Haul Bug's bale, straight off its back onto the turntable (SphereCrew._unload).
+## can_take: the turntable is free and the scale's belt has room at its start.
+func can_take() -> bool:
+	if _pending != null or _feed_t > 0.0 or not lines.has("depot"):
+		return false
+	return (lines["depot"] as Line).entry_free(float(stations.def("conveyor").get("gap", 0.75)) if stations else 0.75)
+
+
+## False (and nothing done) when the belt it would ride is backed up.
+func take_bale(cube: JunkCube) -> bool:
+	if _pending != null or _feed_t > 0.0:
+		return false
+	var dest: String = "depot"
+	if lines.has("recycler") and stations:
+		dest = stations.next_route()
+	var line: Line = lines.get(dest, lines["depot"])
+	if not line.entry_free(float(stations.def("conveyor").get("gap", 0.75)) if stations else 0.75):
+		if dest == "recycler":
+			stations.route_count -= 1
+		_feed_t = 0.3
+		return false
+	_turn_and_push(cube, line)
+	return true
+
+
 func _turn_and_push(cube: JunkCube, line: Line) -> void:
 	_pending = cube
 	cube.claimed = true
@@ -327,7 +352,7 @@ func _turn_and_push(cube: JunkCube, line: Line) -> void:
 		if is_instance_valid(cube):
 			var top: Vector3 = (start + center) * 0.5 + Vector3(0, 0.25, 0)
 			cube.global_position = _g(start.lerp(top, t).lerp(top.lerp(center, t), t))
-		, 0.0, 1.0, 0.25)
+		, 0.0, 1.0, clampf(start.distance_to(center) * 0.11, 0.25, 0.8))  # [g11] a bale handed over from a Haul Bug's slot comes a few metres
 	tw.tween_callback(func() -> void:
 		Audio.play("clunk", 1.1, -9.0)
 		Audio.play("servo", 0.9, -12.0))

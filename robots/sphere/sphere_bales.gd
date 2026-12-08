@@ -193,6 +193,8 @@ func adopt_loose(dt: float) -> int:
 		var d: Vector3 = crew.surface.up_at(c.global_position)
 		if fd.angle_to(d) * crew.surface.radius > NEAR_M or not keep_for_haulers(c, depot, float(_rest[key])):
 			continue
+		if crew.haul_cell(crew.grid.cell_at(d), crew.nearest_hub(d)) < 0:
+			continue  # [g11] pressed across the water (Hover Jets): no Haul Bug can drive there, it stays Lumi's
 		adopt(c)
 		seen.erase(key)
 		n += 1

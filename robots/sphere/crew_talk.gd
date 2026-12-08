@@ -64,7 +64,7 @@ static func state(crew: SphereCrew, u: Dictionary) -> int:
 			return HELLO
 		"work", "refill":
 			return HELP if str(u["role"]) == "clean" and bool(crew.short_haul.get(int(u["hub"]), false)) else WORK
-		"to_depot", "to_baler":
+		"to_depot", "to_baler", "unload":
 			return CARRY
 		"go", "to_bale", "to_refill":
 			return MOVE
@@ -95,7 +95,7 @@ static func line(crew: SphereCrew, u: Dictionary) -> String:
 			return TranslationServer.translate(str(WORK_LINE.get(role, WORK_LINE["clean"])))
 		"to_bale":
 			return TranslationServer.translate("Fetching a bale.")
-		"to_depot":
+		"to_depot", "unload":
 			return TranslationServer.translate("Carrying bales home.")
 		"to_baler":
 			return TranslationServer.translate("Tipping junk into the baler.")
