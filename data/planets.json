@@ -63,7 +63,7 @@
       {"site": 2, "order": 5, "id": "fairground", "name": "Fairground", "town": "oldtown",
        "landmark": {"kind": "ferris_wheel", "name": "Big Wheel"},
        "desc": "A power cell that lasts a long flight. A new look for Lumi.",
-       "piece": {"id": "cell", "name": "Power Cell"},
+       "piece": {"id": "cell", "name": "Power Cell", "line": "The Big Wheel's power cell. It turned that wheel for forty summers. It can lift a rocket."},
        "gift": {"design": "pixel"},
        "hint": "The fairground. The Big Wheel's motor ran on a power cell that never ran down."},
       {"site": 4, "order": 6, "id": "stack_works", "name": "Stack Works", "town": "industrial",

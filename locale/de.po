@@ -12475,6 +12475,10 @@ msgstr "Eine Energiezelle, die einen langen Flug durchhält. Ein neuer Look für
 msgid "Power Cell"
 msgstr "Energiezelle"
 
+#: data/planets.json:verdance.hubs[fairground].piece.line
+msgid "The Big Wheel's power cell. It turned that wheel for forty summers. It can lift a rocket."
+msgstr "Die Energiezelle des Riesenrads. Sie hat es vierzig Sommer lang gedreht. Sie kann eine Rakete heben."
+
 #: data/planets.json:verdance.hubs[fairground].hint
 msgid "The fairground. The Big Wheel's motor ran on a power cell that never ran down."
 msgstr "Der Rummelplatz. Der Motor des Riesenrads lief mit einer Energiezelle, die nie leer wurde."

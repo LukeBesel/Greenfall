@@ -12458,6 +12458,10 @@ msgstr "能撑过长途飞行的能量电池。Lumi 的新外观。"
 msgid "Power Cell"
 msgstr "能量电池"
 
+#: data/planets.json:verdance.hubs[fairground].piece.line
+msgid "The Big Wheel's power cell. It turned that wheel for forty summers. It can lift a rocket."
+msgstr "摩天轮的能量电池。它让那只轮子转了四十个夏天。它能托起一枚火箭。"
+
 #: data/planets.json:verdance.hubs[fairground].hint
 msgid "The fairground. The Big Wheel's motor ran on a power cell that never ran down."
 msgstr "这里是游乐场。摩天轮的马达靠一块永不耗尽的能量电池运转。"

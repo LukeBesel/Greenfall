@@ -12297,6 +12297,10 @@ msgstr ""
 msgid "Power Cell"
 msgstr ""
 
+#: data/planets.json:verdance.hubs[fairground].piece.line
+msgid "The Big Wheel's power cell. It turned that wheel for forty summers. It can lift a rocket."
+msgstr ""
+
 #: data/planets.json:verdance.hubs[fairground].hint
 msgid "The fairground. The Big Wheel's motor ran on a power cell that never ran down."
 msgstr ""

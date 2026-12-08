@@ -12472,6 +12472,10 @@ msgstr "[À þôŵéŕ çéļļ ţĥàţ ļàšţš à ļôñĝ ƒļîĝĥţ. À
 msgid "Power Cell"
 msgstr "[Þôŵéŕ Çéļļ ~]"
 
+#: data/planets.json:verdance.hubs[fairground].piece.line
+msgid "The Big Wheel's power cell. It turned that wheel for forty summers. It can lift a rocket."
+msgstr "[Ţĥé Bîĝ Ŵĥééļ'š þôŵéŕ çéļļ. Îţ ţûŕñéð ţĥàţ ŵĥééļ ƒôŕ ƒôŕţý šûmméŕš. Îţ çàñ ļîƒţ à ŕôçķéţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
 #: data/planets.json:verdance.hubs[fairground].hint
 msgid "The fairground. The Big Wheel's motor ran on a power cell that never ran down."
 msgstr "[Ţĥé ƒàîŕĝŕôûñð. Ţĥé Bîĝ Ŵĥééļ'š môţôŕ ŕàñ ôñ à þôŵéŕ çéļļ ţĥàţ ñévéŕ ŕàñ ðôŵñ. ~~~~~~~~~~~~~~~~~~~~~~~~]"

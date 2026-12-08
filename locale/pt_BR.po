@@ -12475,6 +12475,10 @@ msgstr "Uma célula de energia que dura um voo longo. Um novo visual para o Lumi
 msgid "Power Cell"
 msgstr "Célula de energia"
 
+#: data/planets.json:verdance.hubs[fairground].piece.line
+msgid "The Big Wheel's power cell. It turned that wheel for forty summers. It can lift a rocket."
+msgstr "A célula de energia da roda-gigante. Ela girou aquela roda por quarenta verões. Pode erguer um foguete."
+
 #: data/planets.json:verdance.hubs[fairground].hint
 msgid "The fairground. The Big Wheel's motor ran on a power cell that never ran down."
 msgstr "O parque de diversões. O motor da roda-gigante usava uma célula de energia que nunca acabava."

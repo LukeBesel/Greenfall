@@ -12458,6 +12458,10 @@ msgstr "長い旅でも切れないパワーセル。Lumi の新しい見た目�
 msgid "Power Cell"
 msgstr "パワーセル"
 
+#: data/planets.json:verdance.hubs[fairground].piece.line
+msgid "The Big Wheel's power cell. It turned that wheel for forty summers. It can lift a rocket."
+msgstr "観覧車の電力セルだ。40回の夏、あの輪を回してきた。ロケットだって持ち上げられる。"
+
 #: data/planets.json:verdance.hubs[fairground].hint
 msgid "The fairground. The Big Wheel's motor ran on a power cell that never ran down."
 msgstr "遊園地だ。観覧車のモーターは、切れることのないパワーセルで動いていた。"
