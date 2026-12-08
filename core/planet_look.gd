@@ -11,7 +11,8 @@ extends RefCounted
 ## Dictionaries merge key by key; lists and colours replace.
 ##
 ## Blocks:
-##   junk   biome (Economy biome set id, "" = Verdance's), tint [r, g, b, amount], density (x)
+##   junk   biome (Economy biome set id, "" = Verdance's), tint [r, g, b, amount], density (x),
+##          set {path, key}: where the biome set is read from on the globe (key "" = the whole file)
 ##   palette  named colours a planet's builders and the towns kit read (PlanetLook.color)
 
 const PATH := "res://data/planet_looks.json"
@@ -66,6 +67,38 @@ static func block(id: String, key: String) -> Dictionary:
 
 static func junk(id: String) -> Dictionary:
 	return block(id, "junk")
+
+
+## The planet's junk biome set, registered as Economy.biome_sets[biome] if nothing has yet (the
+## flat-era env scripts did it in prepare_field, which the globe never calls), after the env's
+## optional globe_junk() has registered its procedural junk models (Ochre). {} for Verdance.
+static func register_junk(id: String) -> Dictionary:
+	var j: Dictionary = junk(id)
+	var bid: String = str(j.get("biome", ""))
+	if bid == "":
+		return {}
+	PlanetEnvs.call_env(PlanetEnvs.entry(id), "globe_junk", [])
+	if not Economy.biome_sets.has(bid):
+		var src: Variant = j.get("set", {})
+		var path: String = str((src as Dictionary).get("path", "")) if src is Dictionary else ""
+		if path != "" and FileAccess.file_exists(path):
+			var v: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+			var key: String = str((src as Dictionary).get("key", ""))
+			if v is Dictionary and key != "":
+				v = (v as Dictionary).get(key, {})
+			if v is Dictionary and not (v as Dictionary).is_empty():
+				Economy.biome_sets[bid] = v
+	var bs: Dictionary = Economy.biome_set(bid)
+	if bs.is_empty():
+		push_warning("[planet-looks] %s: junk biome set '%s' not found; Verdance's junk" % [id, bid])
+	return bs
+
+
+## The junk coat colour (tint rgb, alpha = amount); alpha 0 = no coat.
+static func junk_coat(id: String) -> Color:
+	var c: Color = to_color(junk(id).get("tint"), Color(1, 1, 1, 0))
+	c.a = clampf(c.a, 0.0, 1.0) if (junk(id).get("tint") is Array and (junk(id)["tint"] as Array).size() > 3) else 0.0
+	return c
 
 
 static func palette(id: String) -> Dictionary:

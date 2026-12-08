@@ -57,15 +57,21 @@ var _rng := RandomNumberGenerator.new()
 
 ## Before the district's field is generated: the procedural junk models and the junk biome set.
 static func prepare(k: Dictionary) -> void:
-	var meshes: Dictionary = OchreProps.junk_meshes()
-	for id: String in meshes:
-		AssetLib._meshes[id] = meshes[id]
-		AssetLib._aabbs[id] = (meshes[id] as Mesh).get_aabb()
+	globe_junk()
 	var biome: String = str(k.get("junk_biome", "ochre_pit"))
 	var set_path: String = DIR + "junk_biome.json"
 	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(set_path))
 	if d is Dictionary:
 		Economy.biome_sets[biome] = d
+
+
+## [planet-looks] Ochre's procedural junk models (ochre_*, OchreProps) as AssetLib models, so the
+## globe's junk (PlanetLook.register_junk) and the flat field draw them. Main thread.
+static func globe_junk() -> void:
+	var meshes: Dictionary = OchreProps.junk_meshes()
+	for id: String in meshes:
+		AssetLib._meshes[id] = meshes[id]
+		AssetLib._aabbs[id] = (meshes[id] as Mesh).get_aabb()
 
 
 ## PlanetEnvs contract (planet/planets/planet_envs.gd): the dev hook's district, a wild hub that is
