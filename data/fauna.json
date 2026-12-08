@@ -49,12 +49,12 @@
     {"id": "glasswing", "name": "Glasswing", "kind": "soarer", "native": true, "regions": ["city", "wild", "cradle_landing"], "where": "land", "levels": [4, 5], "junk": false, "time": "day", "per_hex": [2, 2], "chance": 0.12, "cap": 2, "scale": 1.0,
       "coats": ["#9fb3a8", "#b7ab95", "#8fa1ad"]},
     {"id": "mossback", "name": "Mossback", "kind": "quad", "native": true, "regions": ["city", "wild", "cradle_landing"], "where": "land", "levels": [3, 5], "junk": false, "time": "any", "per_hex": [1, 2], "chance": 0.35, "cap": 6, "scale": 1.0,
-      "coats": ["#6f7d5a", "#7c7a5e", "#5f6f58"]},
+      "coats": ["#7e8f4f", "#8a8a56", "#6c8350"]},
     {"id": "skipper", "name": "Sand Skipper", "kind": "skitter", "native": true, "regions": ["city", "wild", "coast"], "where": "shore", "levels": [1, 5], "junk": false, "time": "day", "per_hex": [2, 4], "chance": 0.5, "cap": 10, "scale": 1.0,
-      "coats": ["#b49a7c", "#a38870", "#c2ab8c"]},
+      "coats": ["#e2cdab", "#d6bd9a", "#e8d8bd"]},
     {"id": "driftbell", "name": "Driftbell", "kind": "drift", "native": true, "regions": ["coast"], "where": "sea", "levels": [0, 5], "junk": false, "time": "any", "per_hex": [3, 6], "chance": 0.5, "cap": 4, "scale": 1.0,
-      "coats": ["#c9d6d2", "#d8cfc4"]},
+      "coats": ["#f4ece0", "#e6ebe3", "#f4e4d6"]},
     {"id": "longback", "name": "Longback", "kind": "surfacer", "native": true, "regions": ["coast"], "where": "sea", "open_sea": true, "levels": [0, 5], "junk": false, "time": "any", "per_hex": [1, 1], "chance": 0.1, "cap": 1, "scale": 1.0,
-      "coats": ["#4d5a60", "#5a5750"]}
+      "coats": ["#54616a", "#625e56"]}
   ]
 }

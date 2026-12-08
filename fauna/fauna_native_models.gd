@@ -233,7 +233,7 @@ static func glasswing() -> Mesh:
 		var n_st: int = 12
 		for i: int in n_st:
 			var s: float = float(i) / float(n_st - 1) * 0.985
-			var pc := Vector3(0.006 * x + 0.03 * x * pow(s, 1.3), y0 + 0.006 - 0.045 * pow(s, 1.6), 0.2 + 0.74 * s)
+			var pc := Vector3(0.006 * x + 0.03 * x * pow(s, 1.3), y0 + 0.006 - 0.05 * pow(s, 1.6), 0.2 + 0.86 * s)
 			var w: float = lerpf(0.0065, 0.0035, minf(s / 0.8, 1.0))
 			if s > 0.8:
 				w += 0.011 * sin(PI * clampf((s - 0.8) / 0.2, 0.0, 1.0)) * (1.0 - 0.35 * smoothstep(0.9, 1.0, s))
@@ -245,7 +245,7 @@ static func glasswing() -> Mesh:
 				cc.append(Color(0.72, 0.72, 0.71, 1.0).lerp(Color(0.42, 0.42, 0.42, 1.0), smoothstep(0.75, 0.95, s)))
 			rings.append(r)
 			cols.append(cc)
-		_loft(b, rings, cols, Vector3.INF, Vector3(0.036 * x, y0 + 0.006 - 0.045, 0.2 + 0.745))
+		_loft(b, rings, cols, Vector3.INF, Vector3(0.036 * x, y0 + 0.006 - 0.05, 0.2 + 0.865))
 	return b.commit()
 
 
@@ -286,6 +286,7 @@ static func _glass_wing(b: FaunaMesh, x: float, w0: float, w1: float) -> void:
 	var glass := Color(0.94, 0.95, 0.94, 0.3)
 	var vein := Color(0.66, 0.67, 0.65, 0.8)
 	var tipc := Color(0.5, 0.5, 0.5, 1.0)
+	var amber := Color(0.97, 0.74, 0.42, 0.12)
 	var rings: Array = []
 	var cols: Array = []
 	for w: float in ws:
@@ -307,6 +308,8 @@ static func _glass_wing(b: FaunaMesh, x: float, w0: float, w1: float) -> void:
 			var c: Color = coat.lerp(tipc, smoothstep(0.66, 1.0, w))
 			var g: float = panel * (1.0 - sp) * (1.0 - te * 0.6)
 			c = c.lerp(vein if is_vein else glass, g)
+			# A warm amber band across the inner wing, to catch a low sun.
+			c = c.lerp(amber if not is_vein else vein.lerp(amber, 0.4), g * smoothstep(0.04, 0.12, w) * (1.0 - smoothstep(0.24, 0.4, w)) * 0.6)
 			c = c.lerp(spar, sp * (1.0 - smoothstep(0.7, 1.0, w)) * 0.85)
 			cc.append(c)
 		rings.append(ring)
@@ -321,293 +324,505 @@ static func _glass_wing(b: FaunaMesh, x: float, w0: float, w1: float) -> void:
 	_loft(b, rings, cols, root, tip)
 
 
-# --- Mossback -----------------------------------------------------------------------------------
+# --- Shared small details -----------------------------------------------------------------------
 
-## [wildlife] Mossback: a low leathery dome with a soft scalloped skirt and a thick lumpy cushion of
-## moss on top that hangs down the sides in tongues (the coat tints the moss), a broad blunt head
-## with small ear nubs that peeks out under the raised front edge, four stubby legs and a tail nub. Tucked: the dome sits on the ground, a dark gap where the head went in and
-## four toes showing under the skirt.
-static func mossback(tuck: bool) -> Mesh:
-	var b := FaunaMesh.new()
-	b.vary = 0.08
-	b.vary_scale = 34.0
-	var skin := Color(0.5, 0.46, 0.39)
-	var shell := Color(0.43, 0.37, 0.29, 0.0)
-	var ring_c := Color(0.36, 0.31, 0.25, 0.0)
-	var rim := Color(0.52, 0.46, 0.36, 0.0)
-	var plastron := Color(0.56, 0.5, 0.4, 0.0)
-	var moss := Color(0.98, 0.98, 0.95, 1.0)
-	var ry: float = 0.07 if not tuck else 0.02
-	var rx: float = 0.158 if not tuck else 0.164
-	var rz: float = 0.2 if not tuck else 0.204
-	var hh: float = 0.094 if not tuck else 0.1
-	var nc: int = 28
-	var scallops: float = 7.0
-	var phis: Array = [0.2, 0.46, 0.72, 0.96, 1.18, 1.36, 1.48, 1.57]
+## A small leaf: from base along dir (unit), side across it (unit), cupped (edges up) and drooping
+## a little toward its tip. 4 stations of a flat diamond section, ~32 triangles.
+static func _leaf(b: FaunaMesh, base: Vector3, dir: Vector3, side: Vector3, length: float, width: float, col: Color, gloss: float = 0.45) -> void:
+	var up: Vector3 = side.cross(dir).normalized()
+	if up.y < 0.0:
+		up = -up
 	var rings: Array = []
 	var cols: Array = []
+	for s: float in [0.14, 0.5, 0.82]:
+		var c: Vector3 = base + dir * length * s - up * length * 0.22 * s * s
+		var w: float = width * 0.5 * sin(PI * pow(s, 0.75))
+		var t: float = maxf(width * 0.05, 0.0005)
+		var r := PackedVector3Array([c - side * w + up * w * 0.35, c + up * t, c + side * w + up * w * 0.35, c - up * t])
+		var cc := PackedColorArray()
+		for q: int in 4:
+			var lc: Color = col.lightened(0.12 * s) if q != 1 else col.darkened(0.08)  # a darker midrib
+			cc.append(Color(lc.r, lc.g, lc.b, 0.0))
+		rings.append(r)
+		cols.append(cc)
+	_loft(b, rings, cols, base, base + dir * length - up * length * 0.24, gloss)
+
+
+## A sprout: a short stem with a pair of leaves opening at its top (the Mossback grows them).
+static func _sprout(b: FaunaMesh, at: Vector3, n: Vector3, h: float, yaw: float, leaf: Color) -> void:
+	var top: Vector3 = at + (n + Vector3.UP * 1.5).normalized() * h
+	b.limb(at - n * 0.004, top, h * 0.07, h * 0.05, leaf.darkened(0.18), 0.0, 4, false)
+	var side := Vector3(cos(yaw), 0, sin(yaw))
+	var fwd: Vector3 = side.cross(Vector3.UP)
+	for sgn: float in [-1.0, 1.0]:
+		var d: Vector3 = (side * sgn * 0.85 + Vector3.UP * 0.55).normalized()
+		_leaf(b, top, d, fwd, h * 0.95, h * 0.62, leaf, 0.45)
+
+
+# --- Mossback -----------------------------------------------------------------------------------
+
+const MB_NC: int = 24
+## The ring of plates below the moss: [phi from, phi to, plates around, plate offset (turns)]. Each
+## plate is a soft pillow whose right edge lies over the next one's left edge, like shingles, and
+## whose lower edge scallops up between plates.
+const MB_TIERS: Array = [[0.8, 1.56, 6.0, 0.5]]
+
+
+## The mossback's smooth dome before plates and moss: polar angle phi from the top (pi/2 = the rim),
+## bearing th (0 = front, -Z). The front edge is raised into a hood the face looks out from.
+static func _mb_dome(phi: float, th: float, tuck: bool) -> Vector3:
+	var rx: float = 0.166 if not tuck else 0.172
+	var rz: float = 0.19 if not tuck else 0.196
+	var y0: float = 0.052 if not tuck else 0.028
+	var hh: float = 0.162 if not tuck else 0.152
+	var s: float = pow(maxf(sin(minf(phi, PI * 0.5)), 0.0), 0.86)
+	var front: float = pow(maxf(cos(th), 0.0), 4.0)
+	var lift: float = (0.046 if not tuck else 0.014) * front * smoothstep(0.7, 1.5, phi)
+	return Vector3(sin(th) * rx * s, y0 + hh * cos(phi) + lift, -cos(th) * rz * s)
+
+
+static func _mb_normal(phi: float, th: float, tuck: bool) -> Vector3:
+	var a: Vector3 = _mb_dome(phi + 0.02, th, tuck) - _mb_dome(phi - 0.02, th, tuck)
+	var c: Vector3 = _mb_dome(maxf(phi, 0.05), th + 0.02, tuck) - _mb_dome(maxf(phi, 0.05), th - 0.02, tuck)
+	var n: Vector3 = c.cross(a).normalized()
+	return n if n.dot(_mb_dome(phi, th, tuck) - Vector3(0, 0.08, 0)) > 0.0 else -n
+
+
+## Shell point with its plate relief: [point, plate (1 centre .. 0 groove), v (0 under the lip
+## above .. 1 at this plate's own lower edge)].
+static func _mb_shell(phi: float, th: float, tuck: bool) -> Array:
+	var p: Vector3 = _mb_dome(phi, th, tuck)
+	var n: Vector3 = _mb_normal(phi, th, tuck)
+	for t: Array in MB_TIERS:
+		if phi >= float(t[0]) - 0.001 and phi <= float(t[1]) + 0.001:
+			var v: float = clampf((phi - float(t[0])) / (float(t[1]) - float(t[0])), 0.0, 1.0)
+			var f: float = fposmod(th / TAU * float(t[2]) + float(t[3]), 1.0)
+			var pil: float = sin(PI * f)
+			var d: float = -0.003 + 0.006 * v + 0.009 * pil * pow(sin(PI * minf(v * 0.85 + 0.15, 1.0)), 0.5) + 0.006 * f * v - 0.004 * pow(1.0 - pil, 3.0)
+			p += n * d
+			p.y += 0.005 * pow(1.0 - pil, 2.0) * v * v * v  # the lower edge scallops up between plates
+			return [p, pil, v, f]
+	return [p, 1.0, 0.5, 0.5]
+
+
+## Where the moss cushion ends (polar angle) at bearing th: it hangs down in soft tongues, shorter
+## over the face.
+static func _mb_moss_edge(th: float) -> float:
+	var tongue: float = pow(0.5 + 0.5 * sin(th * 5.0 + 0.8), 2.0) * 0.7 + 0.3 * (0.5 + 0.5 * _noise2(th * 3.0, 1.7))
+	return minf(0.97 + 0.17 * tongue - 0.17 * pow(maxf(cos(th), 0.0), 3.0), 1.145)
+
+
+## A point on the moss at fraction q of the way from the crown to its edge (q 0..1), and its
+## thickness there. [point, normal, lump].
+static func _mb_moss(q: float, th: float, tuck: bool) -> Array:
+	var phi: float = _mb_moss_edge(th) * q
+	var sh: Array = _mb_shell(phi, th, tuck)
+	var p: Vector3 = sh[0]
+	var n: Vector3 = _mb_normal(phi, th, tuck)
+	var lump: float = _noise2(p.x * 30.0 + 2.0, p.z * 27.0) * 0.6 + 0.4 * sin(p.x * 72.0 + 1.3) * sin(p.z * 64.0 + 0.4)
+	var t: float = (0.014 + 0.012 * lump) * (1.0 - 0.8 * smoothstep(0.6, 1.0, q)) + 0.005
+	return [p + n * t, n, lump]
+
+
+## [wildlife] Mossback: a small calm grazer under a high round shell of overlapping soft plates
+## (two shingled tiers) wearing a thick cushion of moss that hangs down in tongues (the coat tints the
+## moss). Sprouts and two tiny pale flowers grow out of the moss. A small round face with two calm
+## dark eyes and two soft nubs looks out from under the hood of the front plate; four stubby legs
+## stand half hidden under the rim. Tucked: the shell sinks onto the ground, face and legs drawn in,
+## a mossy mound with its sprouts still up.
+static func mossback(tuck: bool) -> Mesh:
+	var b := FaunaMesh.new()
+	b.vary = 0.06
+	b.vary_scale = 30.0
+	var skin := Color(0.62, 0.57, 0.5)
+	var pale := Color(0.87, 0.81, 0.71)
+	var plate := Color(0.5, 0.46, 0.4, 0.0)
+	var plate_hi := Color(0.66, 0.61, 0.53, 0.0)
+	var groove := Color(0.26, 0.23, 0.2, 0.0)
+	var shade := Color(0.36, 0.32, 0.27, 0.0)
+	var under := Color(0.54, 0.5, 0.43, 0.0)
+	var moss := Color(0.98, 0.98, 0.94, 1.0)
+	var leaf := Color(0.53, 0.7, 0.27)
+	var nc: int = MB_NC
 	b.rig(M.BODY)
+	# Shell: from under the moss down over the two plate tiers, curling under to a flat belly plate.
+	var rings: Array = []
+	var cols: Array = []
+	var phis: Array = [0.6]
+	for t: Array in MB_TIERS:
+		for v: float in [0.0, 0.32, 0.62, 0.86, 1.0]:
+			phis.append(lerpf(float(t[0]), float(t[1]), v))
 	for phi: float in phis:
 		var r := PackedVector3Array()
 		var cc := PackedColorArray()
-		var rr: float = pow(sin(phi), 0.7)
-		var h: float = cos(phi)
 		for j: int in nc:
 			var th: float = TAU * j / float(nc)
-			var d := Vector3(sin(th), 0, -cos(th))
-			var notch: float = 0.026 * pow(maxf(cos(th), 0.0), 5.0) + 0.006 * pow(maxf(-cos(th), 0.0), 4.0)
-			var p := Vector3(d.x * rx * rr, ry + hh * h + notch * (1.0 - h), d.z * rz * rr)
-			# Moss: thick on top, hanging down the flanks in soft tongues, thin over the head.
-			var nz: float = _noise2(th * 3.0 + 1.3, phi * 4.0) + 0.5 * sin(th * 7.0 + 0.4)
-			var m: float = smoothstep(0.2, 0.36, h + 0.1 * nz - 0.12 * pow(maxf(cos(th), 0.0), 3.0))
-			var lump: float = _noise2(p.x * 42.0 + 2.0, p.z * 38.0) * 0.75 + 0.25 * sin(p.x * 95.0 + p.z * 70.0)  # lumps fixed in the plan, not radial
-			var nrm := Vector3(d.x * sin(phi) / rx, cos(phi) / hh, d.z * sin(phi) / rz).normalized()
-			p += nrm * m * (0.014 + 0.009 * lump)
-			var growth: float = pow(0.5 + 0.5 * cos(phi * 26.0), 4.0) * smoothstep(0.9, 1.3, phi)  # growth rings
-			var sc: Color = shell.lerp(ring_c, growth * 0.7).lerp(rim, smoothstep(1.4, 1.57, phi))
-			var mc: Color = moss.darkened(0.1 - 0.1 * lump).darkened(0.22 * (1.0 - smoothstep(0.24, 0.5, h + 0.1 * nz)))
-			cc.append(sc.lerp(mc, m))
-			r.append(p)
+			var sh: Array = _mb_shell(phi, th, tuck)
+			r.append(sh[0])
+			var pil: float = sh[1]
+			var v: float = sh[2]
+			var f: float = sh[3]
+			var c: Color = plate.lerp(plate_hi, pil * 0.7 * smoothstep(0.2, 1.0, v))
+			c = c.lerp(groove, (1.0 - smoothstep(0.0, 0.3, f)) * 0.75)  # the tucked edge, in the next plate's shadow
+			c = c.lerp(shade, (1.0 - smoothstep(0.0, 0.35, v)) * 0.6)
+			cc.append(c)
 		rings.append(r)
 		cols.append(cc)
-	# Scalloped skirt curling under to a flat plastron.
-	for lip: Array in [[1.05, -0.006, 1.0, rim], [1.0, -0.018, 0.5, rim.darkened(0.12)], [0.6, -0.025, 0.0, plastron]]:
+	var last: PackedVector3Array = rings[-1]
+	for lip: Array in [[0.97, -0.012, under.darkened(0.15)], [0.62, -0.02, under]]:
+		var r := PackedVector3Array()
+		var cc := PackedColorArray()
+		for j: int in nc:
+			var p: Vector3 = last[j]
+			r.append(Vector3(p.x * float(lip[0]), p.y + float(lip[1]), p.z * float(lip[0])))
+			cc.append(lip[2])
+		rings.append(r)
+		cols.append(cc)
+	var belly_y: float = (rings[-1] as PackedVector3Array)[nc / 4].y
+	_loft(b, rings, cols, Vector3.INF, Vector3(0, belly_y - 0.004, 0), 0.3)  # its top is under the moss
+	# Moss cushion over the crown, its edge tucked in under itself.
+	rings = []
+	cols = []
+	for q: float in [0.16, 0.37, 0.57, 0.75, 0.89, 1.0]:
 		var r := PackedVector3Array()
 		var cc := PackedColorArray()
 		for j: int in nc:
 			var th: float = TAU * j / float(nc)
-			var notch: float = 0.026 * pow(maxf(cos(th), 0.0), 5.0) + 0.006 * pow(maxf(-cos(th), 0.0), 4.0)
-			var sc: float = float(lip[0]) * (1.0 + float(lip[2]) * 0.022 * cos(th * scallops))
-			r.append(Vector3(sin(th) * rx * sc, ry + notch * 0.9 + float(lip[1]) - float(lip[2]) * 0.004 * cos(th * scallops), -cos(th) * rz * sc))
-			cc.append(lip[3])
+			var mo: Array = _mb_moss(q, th, tuck)
+			var p: Vector3 = mo[0]
+			var n: Vector3 = mo[1]
+			var lump: float = mo[2]
+			r.append(p)
+			var c: Color = moss.darkened(0.24 - 0.24 * lump).darkened(0.25 * smoothstep(0.78, 1.0, q))
+			c = c.lerp(Color(1.0, 1.0, 0.74, 1.0), smoothstep(0.3, 0.85, lump) * 0.75 * (1.0 - 0.5 * q))  # sunny tufts
+			c = c.lerp(Color(0.72, 0.8, 0.9, 1.0), smoothstep(0.45, 0.95, -lump) * 0.45)  # cool damp hollows
+			cc.append(c)
 		rings.append(r)
 		cols.append(cc)
-	_loft(b, rings, cols, Vector3(0, ry + hh + 0.02, 0), Vector3(0, ry - 0.026, 0), 0.0)
+	var crown: Array = _mb_moss(0.0, 0.0, tuck)
+	_loft(b, rings, cols, crown[0], Vector3.INF, 0.0)
+	# Sprouts and two pale flowers growing out of the moss: [q, bearing, height, leaf yaw].
+	for s: Array in [[0.12, 2.3, 0.05, 0.3], [0.52, -0.95, 0.04, 1.4], [0.62, 3.7, 0.03, -0.6]]:
+		var mo: Array = _mb_moss(float(s[0]), float(s[1]), tuck)
+		_sprout(b, mo[0], mo[1], float(s[2]), float(s[3]), leaf)
+	for f: Array in [[0.4, 1.05, Color(0.98, 0.95, 0.85)], [0.7, -2.4, Color(0.97, 0.86, 0.88)]]:
+		var mo: Array = _mb_moss(float(f[0]), float(f[1]), tuck)
+		var head: Vector3 = (mo[0] as Vector3) + ((mo[1] as Vector3) + Vector3.UP).normalized() * 0.006
+		b.ell(head, Vector3(0.0085, 0.0045, 0.0085), f[2], 0.0, Vector3.ZERO, 6, 2, 0.2)
+		b.ell(head + Vector3(0, 0.003, 0), Vector3(0.003, 0.002, 0.003), Color(0.95, 0.76, 0.32), 0.0, Vector3.ZERO, 4, 1)
 	if tuck:
-		# Head and legs drawn in: a shadowed gap under the front edge, toes under the skirt.
-		b.ell(Vector3(0, 0.028, -0.184), Vector3(0.045, 0.02, 0.022), skin.darkened(0.55), 0.0, Vector3.ZERO, 8, 4)
-		b.ell(Vector3(0, 0.022, -0.197), Vector3(0.026, 0.015, 0.013), skin.darkened(0.2), 0.0, Vector3.ZERO, 8, 4)
+		# Face and legs drawn in: a shadowed gap under the hood, the tip of the face, four toes.
+		b.ell(Vector3(0, 0.028, -0.18), Vector3(0.05, 0.022, 0.024), skin.darkened(0.6), 0.0, Vector3.ZERO, 8, 3)
+		b.ell(Vector3(0, 0.022, -0.194), Vector3(0.028, 0.016, 0.014), pale.darkened(0.1), 0.0, Vector3.ZERO, 6, 3, 0.15)
 		for x: float in [-1.0, 1.0]:
 			for z: float in [-1.0, 1.0]:
-				b.ell(Vector3(0.126 * x, 0.008, 0.124 * z), Vector3(0.022, 0.01, 0.02), skin.darkened(0.15), 0.0, Vector3(0, 40 * x * z, 0), 8, 3)
+				b.ell(Vector3(0.13 * x, 0.009, 0.13 * z), Vector3(0.022, 0.01, 0.02), skin.darkened(0.12), 0.0, Vector3(0, 40 * x * z, 0), 6, 2)
 		return b.commit()
-	# Legs: short thick columns on broad round feet, hips hidden under the skirt.
+	# Legs: short thick columns on round feet, the tops hidden under the rim.
 	for x: float in [-1.0, 1.0]:
 		for z: float in [-1.0, 1.0]:
-			var hip := Vector3(0.096 * x, 0.07, 0.104 * z)
-			var foot := Vector3(0.116 * x, 0.015, 0.112 * z)
+			var hip := Vector3(0.094 * x, 0.056, 0.098 * z)
+			var foot := Vector3(0.112 * x, 0.015, 0.11 * z)
 			var part: int = (M.LEG_FL if x < 0.0 else M.LEG_FR) if z < 0.0 else (M.LEG_BL if x < 0.0 else M.LEG_BR)
 			b.rig(part, hip)
-			b.limb(hip, foot + Vector3(0, 0.008, 0), 0.031, 0.027, skin, 0.0, 8, false)
-			b.ell(foot, Vector3(0.032, 0.016, 0.034), skin.darkened(0.1), 0.0, Vector3.ZERO, 7, 3)
+			b.limb(hip, foot + Vector3(0, 0.008, 0), 0.033, 0.031, skin, 0.0, 5, false)
+			b.ell(foot, Vector3(0.035, 0.015, 0.037), skin.darkened(0.08), 0.0, Vector3.ZERO, 5, 2)
 	b.rig(M.BODY)
-	b.cone(Vector3(0, 0.058, 0.18), Vector3(0, 0.04, 0.236), 0.019, skin, 0.0, 6)
-	# Head: broad and blunt, small ear nubs; pivots at the neck so a head pitch dips it to graze.
-	b.rig(M.HEAD, Vector3(0, 0.08, -0.13))
-	b.limb(Vector3(0, 0.08, -0.12), Vector3(0, 0.088, -0.2), 0.034, 0.031, skin, 0.0, 8, false)
-	b.ell(Vector3(0, 0.094, -0.224), Vector3(0.05, 0.035, 0.045), skin, 0.0, Vector3(-6, 0, 0), 10, 5)
-	b.ell(Vector3(0, 0.083, -0.256), Vector3(0.038, 0.024, 0.026), skin.lightened(0.08), 0.0, Vector3.ZERO, 8, 4)
-	b.ell(Vector3(0, 0.07, -0.236), Vector3(0.03, 0.014, 0.026), skin.lightened(0.14), 0.0, Vector3.ZERO, 6, 3)  # pale chin
+	b.cone(Vector3(0, 0.05, 0.17), Vector3(0, 0.034, 0.222), 0.02, skin, 0.0, 5)
+	# Face: small and round under the hood, a pale muzzle, two calm dark eyes, two soft nubs. HEAD
+	# pivots behind it, so a head pitch of ~0.7 brings the muzzle to the ground to graze.
+	b.rig(M.HEAD, Vector3(0, 0.072, -0.13))
+	b.ell(Vector3(0, 0.06, -0.198), Vector3(0.062, 0.043, 0.052), skin, 0.0, Vector3(-8, 0, 0), 8, 4, 0.15)
+	b.ell(Vector3(0, 0.043, -0.234), Vector3(0.044, 0.021, 0.024), pale, 0.0, Vector3.ZERO, 7, 3, 0.15)
 	for x: float in [-1.0, 1.0]:
-		_eye(b, Vector3(0.039 * x, 0.102, -0.238), 0.0056, 64.0 * x)
-		b.ell(Vector3(0.036 * x, 0.118, -0.206), Vector3(0.011, 0.009, 0.007), skin.darkened(0.1), 0.0, Vector3(0, 30 * x, -25 * x), 6, 3)  # ear nub
+		var ec := Vector3(0.032 * x, 0.066, -0.238)
+		var yaw: float = 34.0 * x
+		b.ell(ec, Vector3(0.0082, 0.0066, 0.0055), EYE, 0.0, Vector3(0, yaw, 0), 6, 2, 1.0)
+		var fwd: Vector3 = Basis.from_euler(Vector3(0, deg_to_rad(yaw), 0)) * Vector3(0, 0, -1)
+		b.ell(ec + fwd * 0.0045 + Vector3(0.0018 * x, 0.0025, 0), Vector3(0.0018, 0.0018, 0.0011), Color(1, 1, 1), 0.0, Vector3(0, yaw, 0), 4, 2, 1.0)
+		b.ell(Vector3(0.016 * x, 0.096, -0.226), Vector3(0.0085, 0.011, 0.0085), skin.lightened(0.08), 0.0, Vector3(-35, 0, -15 * x), 5, 2, 0.15)
 	return b.commit()
 
 
 # --- Sand Skipper -------------------------------------------------------------------------------
 
-## [wildlife] Sand Skipper: a flat lens of a carapace, sand-coloured with soft darker mottling and
-## a paler rim, six thin legs splayed out sideways close to the sand (two tripods), two short eye
-## stalks at the front with glossy dark eyes. Coat on the carapace and legs.
+## Skipper shell profile, crown to belly: [plan radius fraction, height].
+const SK_PROF: Array = [[0.22, 0.0505], [0.45, 0.0487], [0.66, 0.0447], [0.82, 0.039], [0.93, 0.0315], [0.99, 0.0245],
+	[1.0, 0.019], [0.96, 0.0142], [0.78, 0.0112], [0.42, 0.01]]
+const SK_HW: float = 0.054
+const SK_HL: float = 0.045
+
+
+## A point on the skipper's shell top at plan radius fraction rho (0..1) and bearing th.
+static func _sk_point(rho: float, th: float) -> Vector3:
+	var y: float = 0.051
+	if rho > 0.0:
+		y = float(SK_PROF[0][1])
+		for i: int in 6:
+			var a: Array = SK_PROF[i]
+			var c: Array = SK_PROF[i + 1]
+			if rho >= float(a[0]) and rho <= float(c[0]):
+				y = lerpf(float(a[1]), float(c[1]), (rho - float(a[0])) / (float(c[0]) - float(a[0])))
+		if rho < float(SK_PROF[0][0]):
+			y = lerpf(0.051, float(SK_PROF[0][1]), rho / float(SK_PROF[0][0]))
+	return Vector3(sin(th) * SK_HW * rho, y, -cos(th) * SK_HL * rho)
+
+
+## [wildlife] Sand Skipper: a small friendly shore critter. A smooth round pebble of a shell, pale
+## sand with a darker rim band and a faint speckle, six short jointed legs arching out from under
+## the rim (two tripods), two tiny pincers in front and two short eye stalks with glossy dark eyes.
+## Coat on the shell, legs and pincers.
 static func skipper() -> Mesh:
 	var b := FaunaMesh.new()
-	b.vary = 0.05
-	b.vary_scale = 120.0
-	var sand := Color(0.97, 0.96, 0.93, 1.0)
-	var under := Color(0.88, 0.84, 0.76, 0.3)
-	var leg_c := Color(0.86, 0.83, 0.78)
+	b.vary = 0.03
+	b.vary_scale = 150.0
+	var sand := Color(1.0, 0.99, 0.96, 1.0)
+	var rim := Color(0.64, 0.54, 0.44, 1.0)
+	var under := Color(0.96, 0.92, 0.85, 0.4)
+	var leg_c := Color(0.98, 0.9, 0.8, 0.75)
+	var tip_c := Color(0.55, 0.45, 0.37, 0.5)
 	b.rig(M.BODY)
-	# Carapace: rings out from the crown (plan radius fraction, height), over the rim to the belly.
-	var prof: Array = [[0.2, 0.0335], [0.45, 0.0325], [0.68, 0.03], [0.86, 0.026], [0.96, 0.021], [1.0, 0.016], [0.95, 0.012], [0.6, 0.01]]
 	var rings: Array = []
 	var cols: Array = []
-	var nc: int = 22
-	for i: int in prof.size():
-		var rho: float = float(prof[i][0])
+	var nc: int = 26
+	for i: int in SK_PROF.size():
+		var rho: float = float(SK_PROF[i][0])
 		var r := PackedVector3Array()
 		var cc := PackedColorArray()
 		for j: int in nc:
 			var th: float = TAU * j / float(nc)
-			var notch: float = 1.0 - 0.07 * pow(maxf(cos(th), 0.0), 8.0)  # a shallow notch at the front for the eyes
-			var p := Vector3(sin(th) * 0.05 * rho * notch, float(prof[i][1]), -cos(th) * 0.058 * rho * notch + 0.003)
+			var p := Vector3(sin(th) * SK_HW * rho, float(SK_PROF[i][1]), -cos(th) * SK_HL * rho)
 			r.append(p)
-			var mot: float = 0.5 + 0.5 * _noise2(p.x * 90.0 + 1.0, p.z * 80.0)
-			var c: Color = sand.darkened(0.11 * mot * smoothstep(0.3, 0.6, rho) * (1.0 - smoothstep(0.8, 0.95, rho)))
-			c = c.lerp(sand.lightened(0.04), smoothstep(0.85, 1.0, rho) * 0.6)
-			cc.append(under if i >= 6 else c)
+			var c: Color = sand.darkened(0.06 * (0.5 + 0.5 * _noise2(p.x * 120.0 + 1.0, p.z * 110.0)))
+			c = c.lerp(rim, smoothstep(0.84, 0.97, rho) * (1.0 if i <= 6 else 0.6))
+			cc.append(under if i >= 8 else c)
 		rings.append(r)
 		cols.append(cc)
-	_loft(b, rings, cols, Vector3(0, 0.034, 0.003), Vector3(0, 0.01, 0.003), 0.3)
-	# Legs: [hip z, knee dz, foot dz, part left, part right]; tripod A = L1 R2 L3, B = R1 L2 R3.
-	var legs: Array = [[-0.03, -0.012, -0.03, M.LEG_FL, M.LEG_FR], [-0.004, 0.0, 0.002, M.FRONT, M.HIND],
-		[0.024, 0.014, 0.034, M.LEG_BR, M.LEG_BL]]
+	_loft(b, rings, cols, Vector3(0, 0.051, 0), Vector3(0, 0.0095, 0), 0.35)
+	# A faint speckle: a few small darker flecks lying on the shell.
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 4242
+	for k: int in 7:
+		var rho: float = rng.randf_range(0.25, 0.8)
+		var th: float = rng.randf_range(0.0, TAU)
+		var p: Vector3 = _sk_point(rho, th)
+		var n: Vector3 = (_sk_point(rho + 0.03, th) - _sk_point(rho - 0.03, th)).cross(_sk_point(rho, th + 0.05) - _sk_point(rho, th - 0.05)).normalized()
+		if n.y < 0.0:
+			n = -n
+		var tx: Vector3 = n.cross(Vector3.FORWARD).normalized()
+		var tz: Vector3 = tx.cross(n)
+		var sz: float = rng.randf_range(0.0016, 0.0026)
+		b.add(FaunaMesh._sphere(5, 2), Transform3D(Basis(tx * sz, n * 0.0005, tz * sz * 0.85), p), Color(0.84, 0.75, 0.65), 1.0, 0.3)
+	# Legs: [hip z, foot z, part left, part right]; tripod A = L1 R2 L3, B = R1 L2 R3. Each arches out
+	# from under the rim to a knee just above it and down to a fine dark tip.
+	var legs: Array = [[-0.02, -0.044, M.LEG_FL, M.LEG_FR], [0.0, 0.004, M.FRONT, M.HIND], [0.02, 0.046, M.LEG_BR, M.LEG_BL]]
 	for l: Array in legs:
 		for x: float in [-1.0, 1.0]:
 			var z: float = float(l[0])
-			var hip := Vector3(0.04 * x, 0.016, z)
-			var knee := Vector3(0.068 * x, 0.03, z + float(l[1]))
-			var foot := Vector3(0.092 * x, 0.002, z + float(l[2]))
-			b.rig(int(l[3]) if x < 0.0 else int(l[4]), hip + Vector3(0, 0.015, 0))
-			b.limb(hip, knee, 0.0034, 0.0026, leg_c, 0.7, 4, false)
-			b.limb(knee - (knee - hip).normalized() * 0.002, foot, 0.0026, 0.0011, leg_c.darkened(0.1), 0.7, 4, false)
-	# Eye stalks (HEAD turns them).
-	b.rig(M.HEAD, Vector3(0, 0.03, -0.045))
+			var zf: float = float(l[1])
+			var hip := Vector3(0.042 * x, 0.015, z)
+			var knee := Vector3(0.063 * x, 0.025, lerpf(z, zf, 0.6))
+			var foot := Vector3(0.0755 * x, 0.0016, zf)
+			b.rig(int(l[2]) if x < 0.0 else int(l[3]), hip + Vector3(0, 0.015, 0))
+			b.limb(hip, knee, 0.0056, 0.0047, leg_c, 0.75, 5, false)
+			b.ell(knee, Vector3(0.0052, 0.0052, 0.0052), leg_c, 0.75, Vector3.ZERO, 5, 2)
+			b.limb(knee, foot, 0.0046, 0.0014, leg_c.lerp(tip_c, 0.35), 0.6, 5, false)
+	# Two tiny pincers held in front: a short arm, a round claw, two small fingers.
+	var claw_c := Color(0.99, 0.88, 0.78, 0.7)
 	for x: float in [-1.0, 1.0]:
-		var base := Vector3(0.011 * x, 0.027, -0.046)
-		var top := Vector3(0.016 * x, 0.05, -0.051)
-		b.limb(base, top, 0.0034, 0.0024, sand.darkened(0.04), 1.0, 5, false)
-		b.ell(top + Vector3(0, 0.0025, -0.0005), Vector3(0.0034, 0.0042, 0.0034), Color(0.07, 0.055, 0.045), 0.0, Vector3.ZERO, 6, 4, 1.0)
+		var sh := Vector3(0.022 * x, 0.016, -0.032)
+		var wr := Vector3(0.03 * x, 0.016, -0.05)
+		b.limb(sh, wr, 0.0048, 0.0042, leg_c, 0.75, 5, false)
+		var cl := Vector3(0.031 * x, 0.018, -0.058)
+		b.ell(cl, Vector3(0.0082, 0.0066, 0.0095), claw_c, 0.7, Vector3(0, -18 * x, 0), 6, 3, 0.3)
+		b.cone(cl + Vector3(-0.0015 * x, 0.003, -0.007), Vector3(0.0275 * x, 0.02, -0.0735), 0.003, claw_c.lerp(tip_c, 0.5), 0.5, 4)
+		b.cone(cl + Vector3(0.0024 * x, -0.002, -0.007), Vector3(0.0325 * x, 0.0155, -0.0725), 0.003, claw_c.lerp(tip_c, 0.5), 0.5, 4)
+	# Two short eye stalks (HEAD turns them), glossy dark eyes with a glint.
+	b.rig(M.HEAD, Vector3(0, 0.038, -0.03))
+	for x: float in [-1.0, 1.0]:
+		var base := Vector3(0.012 * x, 0.042, -0.029)
+		var top := Vector3(0.016 * x, 0.058, -0.034)
+		b.limb(base, top, 0.0033, 0.0027, sand.darkened(0.03), 1.0, 5, false)
+		var ec: Vector3 = top + Vector3(0, 0.0042, -0.0005)
+		b.ell(ec, Vector3(0.0052, 0.006, 0.0052), EYE, 0.0, Vector3.ZERO, 6, 3, 1.0)
+		b.ell(ec + Vector3(0.0016 * x, 0.0024, -0.0042), Vector3(0.0014, 0.0014, 0.0009), Color(1, 1, 1), 0.0, Vector3.ZERO, 4, 2, 1.0)
 	return b.commit()
 
 
 # --- Driftbell ----------------------------------------------------------------------------------
 
-## [wildlife] Driftbell: a soft pale bell with six rounded lobes running from crown to rim (from above
-## a six-petalled disc), a small rounded crown, a darker inner face, six margin flaps and six
-## twisting ribbons trailing under them. Flaps and ribbons are hinged on the rim (front / back on the
-## leg parts, sides on the wing parts) so they pulse.
+## Driftbell bell profile, top knob to rim: [radius, height, lobe depth, kind] (kind 0 knob,
+## 1 crown, 2 bell, 3 rim band).
+const DB_OUTER: Array = [[0.016, 0.178, 0.0, 0], [0.024, 0.168, 0.0, 0], [0.044, 0.164, 0.4, 1], [0.062, 0.173, 1.0, 1],
+	[0.077, 0.165, 1.0, 1], [0.073, 0.154, 0.6, 1], [0.118, 0.143, 0.6, 2], [0.152, 0.113, 0.85, 2], [0.168, 0.075, 1.0, 2],
+	[0.168, 0.04, 0.9, 2], [0.157, 0.016, 0.6, 2], [0.165, 0.003, 0.3, 3], [0.172, -0.004, 0.2, 3]]
+
+
+## [wildlife] Driftbell: a pale floating lantern. A rounded bell with six soft ribbed lobes, a
+## scalloped crown round a small knob on top, a narrow waist and below it a lighter, glossier rim of
+## six rounded flaps that reads as faintly see-through, a warm glow inside, and four broad ribbons
+## that trail down and curl at their ends. Flaps and ribbons are hinged on the rim (front / back on
+## the leg parts, sides on the wing parts) so they pulse.
 static func driftbell() -> Mesh:
 	var b := FaunaMesh.new()
-	b.vary = 0.025
+	b.vary = 0.02
 	b.vary_scale = 30.0
-	var nc: int = 30
-	var ribs: float = 6.0
-	var outer: Array = [[0.03, 0.15], [0.066, 0.143], [0.1, 0.127], [0.128, 0.102], [0.148, 0.072], [0.158, 0.05], [0.165, 0.03], [0.171, 0.012], [0.178, -0.002]]
-	var inner: Array = [[0.172, -0.012], [0.154, -0.004], [0.124, 0.03], [0.07, 0.06]]
+	var nc: int = 24
+	var crown := Color(0.99, 0.88, 0.74, 0.6)
+	var skin := Color(1.0, 1.0, 0.99, 1.0)
+	var rib := Color(0.86, 0.81, 0.75, 1.0)
+	var band := Color(1.0, 1.0, 0.99, 0.45)
+	var inside := Color(0.97, 0.82, 0.66, 0.3)
 	var rings: Array = []
 	var cols: Array = []
-	var crown := Color(0.86, 0.85, 0.82, 1.0)
-	var skin := Color(0.98, 0.98, 0.97, 1.0)
-	var inside := Color(0.8, 0.79, 0.77, 1.0)
-	var band := Color(0.9, 0.84, 0.74, 1.0)
 	b.rig(M.BODY)
-	for i: int in outer.size():
-		var t: float = float(i) / float(outer.size() - 1)
+	for i: int in DB_OUTER.size():
+		var o: Array = DB_OUTER[i]
+		var kind: int = int(o[3])
 		var r := PackedVector3Array()
 		var cc := PackedColorArray()
 		for j: int in nc:
 			var th: float = TAU * j / float(nc)
-			var lobe: float = pow(0.5 + 0.5 * cos(th * ribs), 0.7)
-			var amp: float = 0.11 * smoothstep(0.0, 0.3, t) * (1.0 - 0.55 * t)
-			var rad: float = float(outer[i][0]) * (1.0 - amp + amp * lobe)
-			r.append(Vector3(sin(th) * rad, float(outer[i][1]) - 0.008 * (1.0 - lobe) * smoothstep(0.0, 0.4, t), -cos(th) * rad))
-			var c: Color = crown.lerp(skin, smoothstep(0.1, 0.45, t)).darkened(0.24 * (1.0 - lobe) * smoothstep(0.1, 0.5, t))
-			c = c.lerp(band, 0.4 * (1.0 - smoothstep(0.0, 0.22, absf(t - 0.7))))  # a soft warm zone above the rim
-			cc.append(c.darkened(0.06 * smoothstep(0.85, 1.0, t)))
+			var lobe: float = pow(0.5 + 0.5 * cos(th * 6.0), 0.7)
+			var rad: float = float(o[0])
+			var y: float = float(o[1])
+			var c: Color = skin
+			if kind == 1:
+				var sc: float = pow(0.5 + 0.5 * cos(th * 6.0 + PI), 0.6)  # crown scallops sit between the lobes
+				rad *= 1.0 - 0.13 * float(o[2]) + 0.13 * float(o[2]) * sc
+				y += 0.005 * sc * float(o[2])
+				c = crown.lerp(skin, 0.3 * (1.0 - sc))
+			elif kind == 0:
+				c = crown.darkened(0.04)
+			else:
+				var amp: float = 0.075 * float(o[2])
+				rad *= 1.0 - amp + amp * lobe
+				y -= 0.005 * (1.0 - lobe) * float(o[2])
+				c = skin.lerp(rib, pow(1.0 - lobe, 2.0) * 0.8)
+				if i == 10:
+					c = c.lerp(rib, 0.35)  # a soft line round the waist
+				if kind == 3:
+					c = band
+			r.append(Vector3(sin(th) * rad, y, -cos(th) * rad))
+			cc.append(c)
 		rings.append(r)
 		cols.append(cc)
-	for i: int in inner.size():
+	for inn: Array in [[0.158, -0.008], [0.118, 0.03]]:
 		var r := PackedVector3Array()
 		var cc := PackedColorArray()
 		for j: int in nc:
 			var th: float = TAU * j / float(nc)
-			r.append(Vector3(sin(th) * float(inner[i][0]), float(inner[i][1]), -cos(th) * float(inner[i][0])))
-			cc.append(skin.darkened(0.1) if i == 0 else inside)
+			r.append(Vector3(sin(th) * float(inn[0]), float(inn[1]), -cos(th) * float(inn[0])))
+			cc.append(band.darkened(0.06) if inn[1] < 0.0 else inside)
 		rings.append(r)
 		cols.append(cc)
-	_loft(b, rings, cols, Vector3(0, 0.152, 0), Vector3(0, 0.07, 0), 0.4)
-	b.ell(Vector3(0, 0.152, 0), Vector3(0.022, 0.011, 0.022), crown.darkened(0.05), 1.0, Vector3.ZERO, 8, 4, 0.4)
-	# Margin flaps and ribbons, one of each per lobe.
+	_loft(b, rings, cols, Vector3(0, 0.181, 0), Vector3(0, 0.064, 0), 0.45)
+	# Rim flaps (one per lobe) and four broad ribbons on the diagonals.
 	for k: int in 6:
 		var th: float = TAU * float(k) / 6.0
+		b.rig(_db_part(Vector3(sin(th), 0, -cos(th))), Vector3(sin(th), 0, -cos(th)) * 0.168 + Vector3(0, -0.004, 0))
+		_bell_flap(b, th, band)
+	for k: int in 4:
+		var th: float = TAU * (float(k) + 0.5) / 4.0
 		var d := Vector3(sin(th), 0, -cos(th))
-		var tg := Vector3(cos(th), 0, sin(th))
-		var part: int = M.LEG_FL
-		if d.z > 0.5:
-			part = M.LEG_BL
-		elif d.x > 0.5:
-			part = M.WING_R
-		elif d.x < -0.5:
-			part = M.WING_L
-		var hinge: Vector3 = d * 0.168 + Vector3(0, -0.004, 0)
-		b.rig(part, hinge)
-		_bell_flap(b, th, skin.darkened(0.07))
-		_bell_ribbon(b, th, d, tg, k)
+		b.rig(_db_part(d), d * 0.168 + Vector3(0, -0.004, 0))
+		_bell_ribbon(b, th, d, Vector3(cos(th), 0, sin(th)), k)
 	return b.commit()
 
 
-## One margin flap: a curved slab on the arc th +- 28 deg, carrying the bell's flare down ~4 cm.
+## Which rig part pulses a flap or ribbon hanging toward d: front / back legs, side wings.
+static func _db_part(d: Vector3) -> int:
+	if d.z < -0.5:
+		return M.LEG_FL
+	if d.z > 0.5:
+		return M.LEG_BL
+	return M.WING_R if d.x > 0.0 else M.WING_L
+
+
+## One rim flap: a rounded lobe on the arc th +- 30 deg carrying the bell's flare down ~4 cm,
+## lighter and glossier toward its edge.
 static func _bell_flap(b: FaunaMesh, th: float, col: Color) -> void:
 	var rings: Array = []
 	var cols: Array = []
-	var n_st: int = 4
-	for i: int in n_st:
-		var s: float = float(i) / float(n_st - 1)
-		var half: float = deg_to_rad(29.0) * (1.0 - 0.55 * s * s)
-		var rad: float = 0.171 + 0.01 * s - 0.004 * s * s
-		var y: float = -0.002 - 0.042 * s
-		var th_k: float = 0.0012 + 0.003 * (1.0 - s)
+	for s: float in [0.0, 0.25, 0.5, 0.75, 0.94]:
+		var half: float = deg_to_rad(30.5) * sqrt(maxf(1.0 - s * s, 0.0))
+		var rad: float = 0.171 + 0.012 * s - 0.004 * s * s
+		var y: float = -0.002 - 0.044 * s
+		var th_k: float = 0.0012 + 0.0028 * (1.0 - s)
 		var r := PackedVector3Array()
 		var cc := PackedColorArray()
-		for q: int in 8:
-			# 0..3 along the outer face, 4..7 back along the inner face.
-			var f: float = -1.0 + 2.0 * float(q if q < 4 else 7 - q) / 3.0
+		for q: int in 6:
+			# 0..2 along the outer face, 3..5 back along the inner face.
+			var f: float = -1.0 + float(q if q < 3 else 5 - q)
 			var a: float = th + half * f
-			var rr: float = rad + (th_k if q < 4 else -th_k)
+			var rr: float = rad + (th_k if q < 3 else -th_k)
 			r.append(Vector3(sin(a) * rr, y, -cos(a) * rr))
-			cc.append(col.lerp(Color(0.96, 0.96, 0.95, 1.0), s * 0.6))
+			cc.append(col.darkened(0.06 * (1.0 - s)).lerp(Color(1, 1, 1, 0.3), s * 0.5))
 		rings.append(r)
 		cols.append(cc)
-	_loft(b, rings, cols, Vector3.INF, Vector3(sin(th) * 0.178, -0.05, -cos(th) * 0.178), 0.3)
+	_loft(b, rings, cols, Vector3.INF, Vector3(sin(th) * 0.183, -0.047, -cos(th) * 0.183), 0.6)
 
 
-## One trailing ribbon from under a flap: a thin strip that bellies out a little, waves gently,
-## turns half over along its length (so it reads as a ribbon, not a tentacle) and trails back,
-## paler toward its end.
+## One broad ribbon from inside the rim: it hangs down, bellies out a little, turns a quarter over
+## and curls up and outward at its end like a shaving. Paler toward its end.
 static func _bell_ribbon(b: FaunaMesh, th: float, d: Vector3, tg: Vector3, k: int) -> void:
 	var rings: Array = []
 	var cols: Array = []
-	var n_st: int = 8
-	var length: float = 0.16 + 0.03 * float((k * 7) % 3)
-	var turn: float = 2.2 * (1.0 if k % 2 == 0 else -1.0)
+	var n_st: int = 11
+	var length: float = [0.25, 0.31, 0.27, 0.33][k % 4]
+	var turn: float = 1.1 * (1.0 if k % 2 == 0 else -1.0)
+	var c: Vector3 = d * 0.085 + Vector3(0, 0.01, 0)
+	var beta: float = [0.5, -0.9, 1.1, -0.4][k % 4]  # each curls its own way
+	var cd: Vector3 = d * cos(beta) + tg * sin(beta)
+	var ds: float = length / float(n_st - 1)
 	for i: int in n_st:
-		var s: float = float(i) / float(n_st - 1) * 0.98
-		var c: Vector3 = d * (0.156 + 0.018 * sin(PI * s * 0.8)) + tg * (0.012 * sin(TAU * s * 1.1 + float(k) * 1.7) * s)
-		c += Vector3(0, -0.018 - length * s, 0.03 * s * s)
-		var w: float = 0.02 * (1.0 - 0.45 * s)
+		var s: float = float(i) / float(n_st - 1)
+		var a: float = 2.9 * pow(smoothstep(0.35, 1.0, s), 1.6)  # the curl: down, then out and up
+		var dir: Vector3 = (Vector3.DOWN * cos(a) + cd * sin(a) + d * 0.16 * (1.0 - s)).normalized()
+		var w: float = 0.036 * (1.0 - 0.45 * s) * (1.0 - smoothstep(0.86, 1.0, s) * 0.6)
 		var tw: float = turn * s
-		var wa: Vector3 = tg * cos(tw) + d * sin(tw)
-		var ta: Vector3 = d * cos(tw) - tg * sin(tw)
+		var side: Vector3 = (cd.cross(Vector3.UP)).normalized()
+		var wa: Vector3 = side * cos(tw) + side.cross(dir).normalized() * sin(tw)
+		var ta: Vector3 = wa.cross(dir).normalized()
 		var r := PackedVector3Array()
 		var cc := PackedColorArray()
-		for q: int in 4:
-			var a: float = TAU * q / 4.0
-			r.append(c + wa * cos(a) * w + ta * sin(a) * 0.0016)
-			cc.append(Color(0.86, 0.86, 0.85, 1.0).lerp(Color(1, 1, 1, 1), s))
+		var sway: Vector3 = side * 0.012 * sin(TAU * s * 0.9 + float(k) * 1.9) * s
+		# A flat section: two faces and thin edges.
+		for q: Array in [[-1.0, 0.0], [-0.55, 1.0], [0.55, 1.0], [1.0, 0.0], [0.55, -1.0], [-0.55, -1.0]]:
+			r.append(c + sway + wa * float(q[0]) * w + ta * float(q[1]) * 0.0011)
+			cc.append(Color(0.99, 0.97, 0.94, 0.9).lerp(Color(1, 1, 1, 0.6), s) if q[1] != 0.0 else Color(0.97, 0.9, 0.84, 0.9))
 		rings.append(r)
 		cols.append(cc)
-	var tip: Vector3 = d * 0.156 + Vector3(0, -0.018 - length, 0.03)
-	_loft(b, rings, cols, Vector3.INF, tip, 0.2)
+		c += dir * ds
+	var last: PackedVector3Array = rings[-1]
+	_loft(b, rings, cols, Vector3.INF, (last[0] + last[3]) * 0.5, 0.5)
 
 
 # --- Longback -----------------------------------------------------------------------------------
 
 ## Body stations: z, half width, height above / below the centre line, centre y. A blunt head with
-## a raised crown, a shallow dip behind it, the back highest over the shoulders and tapering away.
+## a raised crown, a shallow dip behind it, then a long low broad back tapering away.
 const LB_BODY: Array = [[-3.44, 0.3, 0.13, 0.19, -0.34], [-3.3, 0.52, 0.27, 0.36, -0.31], [-3.08, 0.68, 0.39, 0.5, -0.29],
-	[-2.78, 0.76, 0.47, 0.6, -0.27], [-2.45, 0.78, 0.47, 0.66, -0.26], [-2.15, 0.79, 0.41, 0.7, -0.25],
-	[-1.75, 0.86, 0.53, 0.76, -0.23], [-1.25, 0.92, 0.61, 0.8, -0.22], [-0.6, 0.93, 0.61, 0.8, -0.22],
-	[0.1, 0.88, 0.57, 0.76, -0.22], [0.8, 0.77, 0.5, 0.68, -0.23], [1.45, 0.62, 0.42, 0.56, -0.24],
-	[2.05, 0.45, 0.34, 0.43, -0.25], [2.62, 0.31, 0.26, 0.3, -0.27]]
-const LB_TAIL: Array = [[2.42, 0.34, 0.27, 0.31, -0.27], [2.62, 0.295, 0.24, 0.28, -0.27], [2.9, 0.22, 0.2, 0.22, -0.28],
+	[-2.78, 0.76, 0.47, 0.6, -0.27], [-2.45, 0.79, 0.46, 0.66, -0.26], [-2.15, 0.83, 0.41, 0.7, -0.25],
+	[-1.75, 0.93, 0.49, 0.76, -0.23], [-1.25, 1.0, 0.54, 0.8, -0.22], [-0.6, 1.02, 0.55, 0.8, -0.22],
+	[0.1, 0.97, 0.52, 0.76, -0.22], [0.8, 0.85, 0.46, 0.68, -0.23], [1.45, 0.68, 0.39, 0.56, -0.24],
+	[2.05, 0.48, 0.32, 0.43, -0.25], [2.62, 0.32, 0.26, 0.3, -0.27]]
+const LB_TAIL: Array = [[2.42, 0.35, 0.27, 0.31, -0.27], [2.62, 0.3, 0.24, 0.28, -0.27], [2.9, 0.22, 0.2, 0.22, -0.28],
 	[3.15, 0.165, 0.145, 0.16, -0.29], [3.35, 0.12, 0.09, 0.1, -0.3], [3.47, 0.08, 0.05, 0.055, -0.3]]
+## Plates on the back: [z, x, half width, half length, thickness]. A row down the spine, highest
+## over the shoulders, and a few smaller ones on each shoulder ridge.
+const LB_PLATES: Array = [[-2.0, 0.0, 0.42, 0.34, 0.05], [-1.44, 0.0, 0.6, 0.42, 0.062], [-0.8, 0.0, 0.68, 0.45, 0.066],
+	[-0.14, 0.0, 0.67, 0.45, 0.064], [0.5, 0.0, 0.6, 0.42, 0.058], [1.08, 0.0, 0.48, 0.37, 0.05], [1.58, 0.0, 0.35, 0.31, 0.042],
+	[1.98, 0.0, 0.23, 0.24, 0.034]]
 
 
-## [wildlife] Longback: a long low back with a soft keel and two faint shoulder ridges, a row of
-## rounded knobs down the spine, pale lichen spots, a broad blunt head with a raised crown, two
-## nostril slits on top and small eyes low on the sides, paddle flippers, a slim tail stock and broad
-## swept flukes with a notch. Dark slate coat over a paler belly, a wet sheen. Built to read as a
-## partial silhouette at the water line: head crown, a dip, then the long knobbed back.
+## [wildlife] Longback: one big calm animal of the open sea, kin to the mossback. A long, low,
+## broad back carrying a row of soft rounded plates that overlap like shingles down the spine and a
+## few smaller ones on each shoulder, flecked with moss and pale barnacles; a broad blunt head with a
+## raised crown, two nostril slits on top and small eyes low on the sides, paddle flippers, a slim
+## tail stock and broad rounded flukes with a soft notch. Dark slate coat over a paler belly, a wet
+## sheen. Built to read as a partial silhouette at the water line: head crown, a dip, then the long
+## plated back.
 static func longback() -> Mesh:
 	var b := FaunaMesh.new()
 	b.vary = 0.1
@@ -620,33 +835,17 @@ static func longback() -> Mesh:
 		rings.append(rc[0])
 		cols.append(rc[1])
 	_loft(b, rings, cols, Vector3(0, -0.34, -3.5), Vector3(0, -0.27, 2.68), 0.3)
-	# Knobs down the spine, biggest over the shoulders.
-	for k: int in 10:
-		var z: float = -1.85 + k * 0.45
-		var f: float = lerpf(0.75, 1.0, clampf((z + 1.85) / 0.7, 0.0, 1.0)) * lerpf(1.0, 0.5, clampf((z + 1.1) / 3.3, 0.0, 1.0))
-		b.ell(Vector3(0, _lb_top(z) - 0.03 * f, z), Vector3(0.12, 0.075, 0.15) * f, Color(0.9, 0.89, 0.86), 0.82, Vector3.ZERO, 8, 4, 0.2)
-	# Pale lichen spots on the back and upper flanks.
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 909
-	for k: int in 8:
-		var z: float = rng.randf_range(-2.6, 1.8)
-		var u: float = rng.randf_range(0.06, 0.32) * (1.0 if k % 2 == 0 else -1.0)
-		var p: Vector3 = _lb_point(z, u)
-		var n: Vector3 = (_lb_point(z, u + 0.01) - _lb_point(z, u - 0.01)).cross(_lb_point(z + 0.05, u) - _lb_point(z - 0.05, u)).normalized()
-		if n.y < 0.0:
-			n = -n
-		var tx: Vector3 = n.cross(Vector3.FORWARD).normalized()
-		var tz: Vector3 = tx.cross(n)
-		var sz: float = rng.randf_range(0.04, 0.09)
-		b.add(FaunaMesh._sphere(6, 3), Transform3D(Basis(tx * sz * 0.8, n * 0.008, tz * sz), p), Color(0.64, 0.63, 0.6), 0.6, 0.0)
+	for k: int in LB_PLATES.size():
+		var p: Array = LB_PLATES[k]
+		_lb_plate(b, float(p[0]), float(p[1]), float(p[2]), float(p[3]), float(p[4]), 14, float(k) * 1.7)
 	# Nostril slits on the crown of the head; small eyes low on the sides.
 	for x: float in [-1.0, 1.0]:
 		var zn: float = -2.98
-		b.ell(Vector3(0.085 * x, _lb_top(zn) - 0.05, zn), Vector3(0.03, 0.012, 0.07), Color(0.1, 0.1, 0.11), 0.0, Vector3(0, 14 * x, 0), 6, 3, 0.6)
-		b.ell(Vector3(0.73 * x, -0.37, -2.74), Vector3(0.05, 0.06, 0.06), Color(0.62, 0.62, 0.6), 0.6, Vector3(0, 80 * x, 0), 8, 4)
+		b.ell(Vector3(0.085 * x, _lb_top(zn) - 0.05, zn), Vector3(0.03, 0.012, 0.07), Color(0.1, 0.1, 0.11), 0.0, Vector3(0, 14 * x, 0), 6, 2, 0.6)
+		b.ell(Vector3(0.73 * x, -0.37, -2.74), Vector3(0.05, 0.06, 0.06), Color(0.62, 0.62, 0.6), 0.6, Vector3(0, 80 * x, 0), 7, 3)
 		_eye(b, Vector3(0.765 * x, -0.365, -2.75), 0.04, 80.0 * x)
 		# Paddle flippers, swept back and drooping.
-		b.ell(Vector3(1.0 * x, -0.66, -1.62), Vector3(0.44, 0.05, 0.19), Color(0.9, 0.9, 0.89), 0.9, Vector3(0, -28 * x, -24 * x), 10, 5, 0.25)
+		b.ell(Vector3(1.06 * x, -0.66, -1.62), Vector3(0.46, 0.05, 0.2), Color(0.9, 0.9, 0.89), 0.9, Vector3(0, -28 * x, -24 * x), 10, 5, 0.25)
 	# Tail stock and flukes: HIND, turning about X at the stock (flukes beat or lift).
 	b.rig(M.HIND, Vector3(0, -0.27, 2.5))
 	rings = []
@@ -656,15 +855,16 @@ static func longback() -> Mesh:
 		rings.append(rc[0])
 		cols.append(rc[1])
 	_loft(b, rings, cols, Vector3.INF, Vector3(0, -0.3, 3.53), 0.3)
-	var ws: Array = [-0.985, -0.95, -0.89, -0.8, -0.68, -0.54, -0.38, -0.2, -0.07, 0.0, 0.07, 0.2, 0.38, 0.54, 0.68, 0.8, 0.89, 0.95, 0.985]
+	# Broad rounded flukes: round tips, a convex trailing edge on each lobe, a soft notch.
+	var ws: Array = [-0.985, -0.94, -0.87, -0.77, -0.64, -0.5, -0.34, -0.18, -0.06, 0.0, 0.06, 0.18, 0.34, 0.5, 0.64, 0.77, 0.87, 0.94, 0.985]
 	rings = []
 	cols = []
 	for w: float in ws:
 		var aw: float = absf(w)
-		var z_le: float = 3.12 + 0.56 * pow(aw, 1.6)
-		var ch: float = 0.5 * pow(maxf(1.0 - pow(aw, 2.5), 0.0), 0.6) - 0.09 * exp(-pow(aw / 0.09, 2.0))
-		var y: float = -0.3 + 0.05 * aw * aw
-		var ring: PackedVector3Array = _foil(1.22 * w, y, z_le, ch, maxf(0.085 * ch / 0.5, 0.01), 0.0)
+		var z_le: float = 3.1 + 0.42 * pow(aw, 1.8)
+		var ch: float = 0.64 * pow(maxf(1.0 - pow(aw, 3.0), 0.0), 0.5) - 0.1 * exp(-pow(aw / 0.09, 2.0))
+		var y: float = -0.3 + 0.04 * aw * aw
+		var ring: PackedVector3Array = _foil(LB_FLUKE * w, y, z_le + (0.64 - ch) * 0.25 * aw, ch, maxf(0.085 * ch / 0.5, 0.012), 0.0)
 		var cc := PackedColorArray()
 		for k: int in 10:
 			var up: bool = k > 0 and k < 5
@@ -672,8 +872,57 @@ static func longback() -> Mesh:
 			cc.append(c.darkened(0.15 * smoothstep(0.85, 1.0, _foil_s(k))))
 		rings.append(ring)
 		cols.append(cc)
-	_loft(b, rings, cols, Vector3(-1.225, -0.25, 3.74), Vector3(1.225, -0.25, 3.74), 0.25)
+	var r0: PackedVector3Array = rings[0]
+	var r1: PackedVector3Array = rings[-1]
+	_loft(b, rings, cols, (r0[0] + r0[5]) * 0.5 - Vector3(0.014, 0, 0), (r1[0] + r1[5]) * 0.5 + Vector3(0.014, 0, 0), 0.25)
 	return b.commit()
+
+
+const LB_FLUKE: float = 1.42  # half span of the flukes
+
+
+## One soft plate lying on the back: centre (z0, x0), half width a, half length c, thickness t. Its
+## rear edge stands a little proud so the row overlaps like shingles; the edge tucks into the skin.
+## Faint moss and pale barnacle flecks in the vertex colours, a wet sheen.
+static func _lb_plate(b: FaunaMesh, z0: float, x0: float, a: float, c: float, t: float, nc: int, seed: float) -> void:
+	var rings: Array = []
+	var cols: Array = []
+	var base := Color(0.88, 0.87, 0.84, 0.9)
+	var edge := Color(0.66, 0.65, 0.63, 0.95)
+	var moss := Color(0.56, 0.6, 0.36, 0.3)
+	var barn := Color(0.88, 0.86, 0.8, 0.25)
+	for f: float in [1.0, 0.92, 0.72, 0.46, 0.2]:
+		var r := PackedVector3Array()
+		var cc := PackedColorArray()
+		for j: int in nc:
+			var th: float = TAU * j / float(nc)
+			var lz: float = -cos(th) * c * f
+			var x: float = x0 + sin(th) * a * f
+			var z: float = z0 + lz
+			var h: float = -0.025 if f > 0.99 else t * (0.3 + 0.7 * sqrt(maxf(1.0 - f * f, 0.0))) + 0.035 * (lz / c) * f
+			r.append(Vector3(x, _lb_surface_y(z, x) + h, z))
+			var col: Color = base.lerp(edge, smoothstep(0.75, 0.95, f))
+			col = col.lerp(moss, smoothstep(0.3, 0.8, _noise2(x * 7.0 + seed, z * 6.0 - seed)) * 0.8)
+			col = col.lerp(barn, smoothstep(0.5, 0.8, _noise2(z * 13.0 + seed * 2.0, x * 15.0)) * 0.9)
+			cc.append(col)
+		rings.append(r)
+		cols.append(cc)
+	_loft(b, rings, cols, Vector3.INF, Vector3(x0, _lb_surface_y(z0, x0) + t + 0.004, z0 + c * 0.1), 0.35)
+
+
+## Height of the back's skin at (z, x) (the upper half of the section).
+static func _lb_surface_y(z: float, x: float) -> float:
+	var s: Array = _lb_station(z)
+	var ax: float = minf(absf(x), float(s[1]) * 0.98)
+	var lo: float = -0.72
+	var hi: float = 0.0
+	for k: int in 14:
+		var mid: float = (lo + hi) * 0.5
+		if _lb_eval(s, mid).x > ax:
+			lo = mid
+		else:
+			hi = mid
+	return _lb_eval(s, (lo + hi) * 0.5).y
 
 
 ## Height of the spine (keel crest) at z.

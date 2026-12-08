@@ -11,6 +11,9 @@ extends Node3D
 ##   --group=rabbit,mossback,skipper[;seal,longback]   models side by side for scale: <out>_group<N>_<view>.png
 ##   --sea=longback:0,driftbell:-0.35          these sit at that height in a water plane at y = 0
 ##   --gait=G --head-pitch=P --tail=T          rig pose (phase with --phase; defaults: flying 1.2 / 0.9)
+##   --light=golden [--sun-yaw=Y]              a warm low sun (golden hour, as the style boards), a warm
+##                                            sky, damp dark earth and a darker sea; the default is a
+##                                            neutral midday light for checking colours
 
 var _jobs: Array = []  # [file name, ids, view]
 var _i: int = -1
@@ -39,37 +42,48 @@ func _ready() -> void:
 	for g: int in groups.size():
 		for v: String in views:
 			_jobs.append(["group%d%s" % [g, "_" + v if v != "" else ""], groups[g].split(",", false), v])
+	var golden: bool = DevHooks.get_s("light", "") == "golden"
 	var env := Environment.new()
 	env.background_mode = Environment.BG_SKY
 	var sky := Sky.new()
 	var sm := ProceduralSkyMaterial.new()
-	sm.sky_top_color = Color(0.45, 0.6, 0.8)
-	sm.sky_horizon_color = Color(0.82, 0.8, 0.74)
-	sm.ground_horizon_color = Color(0.7, 0.62, 0.52)
-	sm.ground_bottom_color = Color(0.45, 0.38, 0.3)
+	sm.sky_top_color = Color(0.45, 0.6, 0.8) if not golden else Color(0.3, 0.4, 0.58)
+	sm.sky_horizon_color = Color(0.82, 0.8, 0.74) if not golden else Color(0.98, 0.74, 0.52)
+	sm.ground_horizon_color = Color(0.7, 0.62, 0.52) if not golden else Color(0.4, 0.36, 0.33)
+	sm.ground_bottom_color = Color(0.45, 0.38, 0.3) if not golden else Color(0.2, 0.19, 0.18)
 	sky.sky_material = sm
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	env.ambient_light_energy = 0.9
+	env.ambient_light_energy = 0.9 if not golden else 0.75
 	env.tonemap_mode = Environment.TONE_MAPPER_AGX
 	env.ssao_enabled = true
+	if golden:  # a soft haze toward the low sun
+		env.glow_enabled = true
+		env.glow_intensity = 0.35
+		env.glow_bloom = 0.04
+		env.fog_enabled = true
+		env.fog_light_color = Color(0.62, 0.56, 0.52)
+		env.fog_density = 0.0015
+		env.fog_sun_scatter = 0.12
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
 	var sun := DirectionalLight3D.new()
-	sun.rotation_degrees = Vector3(-38, DevHooks.get_f("sun-yaw", 150.0), 0)
-	sun.light_energy = 2.2
-	sun.light_color = Color(1.0, 0.9, 0.78)
+	sun.rotation_degrees = Vector3(-38 if not golden else -17, DevHooks.get_f("sun-yaw", 150.0), 0)
+	sun.light_energy = 2.2 if not golden else 2.5
+	sun.light_color = Color(1.0, 0.9, 0.78) if not golden else Color(1.0, 0.77, 0.52)
 	sun.shadow_enabled = true
 	add_child(sun)
-	_ground = _plane(Vector2(40, 40), Color(0.5, 0.47, 0.4), 0.0)
+	_ground = _plane(Vector2(40, 40), Color(0.5, 0.47, 0.4) if not golden else Color(0.27, 0.25, 0.22), 0.0)
+	if golden:  # damp earth: a little sheen
+		(_ground.mesh.surface_get_material(0) as StandardMaterial3D).roughness = 0.62
 	# [wildlife] Sea models: a dark green-grey sea surface over a sand floor.
-	_water = _plane(Vector2(80, 80), Color(0.14, 0.24, 0.25, 0.86), 0.0)
+	_water = _plane(Vector2(80, 80), Color(0.14, 0.24, 0.25, 0.86) if not golden else Color(0.1, 0.17, 0.18, 0.84), 0.0)
 	var wm := _water.mesh.surface_get_material(0) as StandardMaterial3D
 	wm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	wm.roughness = 0.08
 	wm.metallic_specular = 0.6
-	_floor = _plane(Vector2(80, 80), Color(0.42, 0.39, 0.32), -3.5)
+	_floor = _plane(Vector2(80, 80), Color(0.42, 0.39, 0.32) if not golden else Color(0.3, 0.27, 0.2), -3.5)
 	_cam = Camera3D.new()
 	_cam.fov = 35.0
 	_cam.near = 0.01
