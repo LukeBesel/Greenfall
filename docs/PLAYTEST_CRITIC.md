@@ -65,7 +65,7 @@ somewhere unreachable. (Known and owned elsewhere: the hub 4 pocket of `--target
 | C12 | On the profiles page "Rename" opens a text box. With a controller alone there is nothing to type with (B leaves it, so nobody is stuck). Hide Rename on a pad, or offer a few ready names. | `--menu --walk-pad-title` | screens (G7) |
 
 | C13 | **Card, toast and prompt say the same thing at the same time.** After the Baler: the card "Sell 3 bales: Press [X] for a bale. Cubes for the signal tower.", a toast "Baler in! Fill your chest, then press [X] for a bale." and the prompt "A Open the workbench" directly above the toast. After the bench: card "Buy an upgrade at the bench" and toast "Workbench fixed! Press A at it to buy upgrades." Say it once (the card), and let the toast only cheer. Also "bench" against the glossary's "workbench". | frames pad/08_baler, pad/02_after_checklist | guidance (G12) / words (G10) |
-| C14 | A rate "+0.53/s" stands beside the cube count from the first minute. It means nothing to a child and jitters. | frames pad/02, pad/08 | screens (G7) |
+| C14 | A rate "+0.53/s" stands beside the cube count from the first minute. It means nothing to a child, and after a purchase it goes negative ("0  -2.2/s", "PARTS 11  -25"): it looks as if cubes are draining away. | frames pad/02, pad/08, pad/09_glim | screens (G7) |
 
 ### Boring
 
