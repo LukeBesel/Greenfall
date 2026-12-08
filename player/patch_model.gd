@@ -118,11 +118,11 @@ const ACC_FIT := {
 const SLOT_DEFAULTS := {"head": "head", "visor": "visor", "ears": "ears", "finger": "finger", "finger_tip": "finger_tip"}
 ## Per-part colours a variant may override (defaults are Aurora's, sampled from the concept).
 const COLOR_DEFAULTS := {"dark": Color(0.114, 0.125, 0.141), "fin": Color(0.12, 0.3, 0.35), "claw": Color(0.6, 0.58, 0.555), "cable": Color(0.06, 0.062, 0.068)}
-const ARM_REST := Vector3(-0.2, -0.75, 0.55)
+const ARM_REST := Vector3(-0.15, -0.6, 0.3)  # [a1] hanging at his sides, a little out (the sheet's front view)
 ## [hero v2] The concept's arms and claws are chunkier than the modelled ones: scale the whole arm
 ## from the shoulder socket, and the claws again on top (fingers spread a little wider).
-const ARM_SCALE := 0.85
-const CLAW_SCALE := 1.15
+const ARM_SCALE := 0.9
+const CLAW_SCALE := 1.2
 const BLINK_CLOSE := 0.07
 const BLINK_HOLD := 0.04
 const BLINK_OPEN := 0.11
@@ -338,7 +338,9 @@ func _build() -> void:
 	var cover: float = float(v.get("coverage", 0.9))
 	var lamp_c: Color = v.get("lamp", accent_c)
 	_mats = {
-		"paint": _paint((v["paint"] as Color), 3.0, cover, float(v.get("metal", 0.0)), 0.3 - float(v.get("metal", 0.0)) * 0.15, 0.75),
+		# [a1] Satin, not glazed: a thin worn lacquer (0.3) over paint with a soft highlight (the
+		# concept's shell has broad dull highlights; the old 0.75 coat read as porcelain).
+		"paint": _paint((v["paint"] as Color), 3.0, cover, float(v.get("metal", 0.0)), 0.42 - float(v.get("metal", 0.0)) * 0.15, 0.3),
 		"trim": _paint((v["trim"] as Color).darkened(0.45), 7.0, cover, 0.35, 0.4),
 		"accent": _paint(accent_c, 11.0, cover - 0.04),
 		# [hero v2] Dark joint metal (sampled #1D2024): metallic with sharp highlights.
@@ -352,7 +354,7 @@ func _build() -> void:
 		# [hero] Rebuild: side-module ring lenses and the hatch frame (thinner, dimmer than the eyes),
 		# the raised chest plate, the fin and the claws.
 		"glow_soft": _lamp(glow, GLOW_SOFT_E),
-		"plate": _paint((v["paint"] as Color).lightened(0.05), 17.0, cover, 0.2, 0.3, 0.5),
+		"plate": _paint((v["paint"] as Color).lightened(0.05), 17.0, cover, 0.2, 0.38, 0.25),
 		"fin": _paint(_col(v, "fin"), 19.0, 0.97, 0.9, 0.28),  # concept: dark teal-grey stalk
 		"claw": _paint(_col(v, "claw"), 23.0, 0.85, 0.3, 0.34),  # [hero v2] light worn-grey finger armour (concept)
 		"paddle": _paint(v.get("paddle", accent_c), 29.0, 0.97, 0.1, 0.3, 0.6),
@@ -366,7 +368,7 @@ func _build() -> void:
 		"wing": _wing_mat(glow),
 		"screen": screen,
 		"thruster": _ring_mat,
-		"thruster_core": _lamp(glow.lightened(0.2), 1.9),  # the lit lower disc is the brightest thing on him (concept)
+		"thruster_core": _lamp(glow.lightened(0.1), 1.35),  # the lit lower disc is the brightest thing on him (concept)
 	}
 	# [hero] The chest plate stays readable: lighter edge wear than the shell.
 	(_mats["plate"] as ShaderMaterial).set_shader_parameter("edge_wear", 0.25)
@@ -413,8 +415,9 @@ func _build() -> void:
 	_part(_float, "thruster")
 	var hover_light := OmniLight3D.new()
 	hover_light.light_color = glow
-	hover_light.light_energy = 0.7  # [hero] tight glow: light the ground, not the whole bot
-	hover_light.omni_range = 0.9
+	hover_light.light_energy = 0.55  # [a1] a wide soft pool (was 0.7 over 0.9 m: a hard dot at his feet)
+	hover_light.omni_range = 2.4
+	hover_light.omni_attenuation = 1.6
 	hover_light.position = Vector3(0, 0.06, 0)
 	hover_light.shadow_enabled = false
 	hover_light.light_cull_mask = 0xFFFFF & ~(1 << 18)  # [fauna2] not on animals (FaunaRig.LAYER): no cyan cats
@@ -422,7 +425,7 @@ func _build() -> void:
 	# His own soft key light (only lights his meshes) so he reads against the busy world.
 	var key := OmniLight3D.new()
 	key.light_color = Color(1.0, 0.93, 0.84)
-	key.light_energy = 0.8
+	key.light_energy = 0.3  # [a1] was 0.8: it flattened him to white in every light and lit him at night
 	key.omni_range = 2.2
 	key.omni_attenuation = 1.2
 	key.light_cull_mask = HERO_LAYER
@@ -431,7 +434,7 @@ func _build() -> void:
 	key.position = Vector3(0.4, 1.5, 0.9)  # above/behind: the side the game camera usually sees
 	_float.add_child(key)
 	var fill := key.duplicate() as OmniLight3D
-	fill.light_energy = 0.45
+	fill.light_energy = 0.15
 	fill.position = Vector3(-0.5, 1.1, -1.0)  # soft front fill for the face and chest
 	_float.add_child(fill)
 	var icon: String = str(v.get("icon", "recycle"))
@@ -475,6 +478,8 @@ func _build() -> void:
 	_part(_head, _slot(v, "ears"), _pivot(_slot(v, "ears")) - _pivot("head"), SIDE_REMAP)
 	_part(_head, _slot(v, "visor"), _pivot(_slot(v, "visor")) - _pivot("head"))
 	_make_anchors()
+	_make_stencil()
+	_make_ground()
 	call_deferred("_find_sun")
 	_build_accessories(v)
 	# Tractor beam from the right claw: a cone of scrolling energy rings (tractor_beam shader)
@@ -518,6 +523,7 @@ var _happy_bias: float = 0.0
 
 func _build_accessories(v: Dictionary) -> void:
 	_sprout = null
+	_fin_pivot = null
 	_holo = null
 	_case = null
 	_gear = null
@@ -528,7 +534,15 @@ func _build_accessories(v: Dictionary) -> void:
 	for a: String in v.get("acc", []):
 		match a:
 			"antenna", "acc_catears", "acc_pixel":
-				var hp: MeshInstance3D = _part(_head, a, _pivot(a) - head_p + acc_fit(a))
+				var hp_parent: Node3D = _head
+				var hp_off := Vector3.ZERO
+				if a == "antenna":  # [a1] the fin swings on its hinge (_weight)
+					_fin_pivot = Node3D.new()
+					_fin_pivot.position = FIN_LOCAL
+					_head.add_child(_fin_pivot)
+					hp_parent = _fin_pivot
+					hp_off = -FIN_LOCAL
+				var hp: MeshInstance3D = _part(hp_parent, a, _pivot(a) - head_p + acc_fit(a) + hp_off)
 				hp.scale = (ACC_FIT.get(a, {}) as Dictionary).get("scale", Vector3.ONE)
 				if a == "acc_pixel":
 					var hearts: MeshInstance3D = _part(_head, "acc_pixel_hearts", _pivot(a) - head_p + acc_fit("acc_pixel_hearts"))
@@ -638,6 +652,11 @@ func _update_accessories(delta: float) -> void:
 		_sprout.rotation = Vector3(sin(_t * 1.3) * 0.05 - _lean.x * 0.6, 0.0, sin(_t * 1.7 + 0.5) * 0.07 - _lean.y * 0.6)
 	# Props show after a few idle seconds and stay a while (then a short break: "occasionally").
 	var want: bool = _idle_t > 2.5 and fmod(_idle_t - 2.5, 26.0) < 18.0
+	# [a1] The holo screen is a Locker choice ("held: holo"): it must SHOW. It is up whenever the
+	# claw is free (it used to wait 2.5 s and then go away for 8 s of every 26, so in the Locker and
+	# in most of play the choice changed nothing); it folds away while he scoops, holds the map or sleeps.
+	if _holo:
+		want = _idle_t > 0.25
 	_prop_amt = move_toward(_prop_amt, 1.0 if want else 0.0, delta * (2.5 if want else 6.0))
 	if _holo:
 		_holo.visible = _prop_amt > 0.01
@@ -739,6 +758,18 @@ var _fwd_prev := Vector3.ZERO
 var _speed_ratio: float = 0.0
 var _glance: float = 0.0
 var _glance_t: float = 3.0
+## [a1] More weight. The fin is a sprung blade (it whips back when he sets off or lands and settles
+## in a few wobbles: his one loose part, so it carries the follow-through); the body tilts into a
+## run far enough to read from the play camera; in a hop the arms are pressed down on the way up
+## and float up and out on the way down (_vy: his speed along his own up, measured here).
+const FIN_LOCAL := BEACON_LOCAL - Vector3(0, 0.026, 0.055)   # the fin's hinge (head space)
+var _fin_pivot: Node3D
+var _fin := Vector2.ZERO      # x = tipped back (+) / forward, y = roll
+var _fin_v := Vector2.ZERO
+var _pos_prev := Vector3.ZERO
+var _vy: float = 0.0
+var _air_arm: float = 0.0     # -1 pressed down (rising) .. +1 floating up (falling)
+var _air_arm_v: float = 0.0
 
 
 func _weight(delta: float) -> void:
@@ -747,16 +778,30 @@ func _weight(delta: float) -> void:
 	_bob = clampf(_bob + _bob_v * dt, -0.07, 0.05)
 	_nod_v += ((-_lean.x * 0.8 - _bob * 2.5 - _nod) * 70.0 - _nod_v * 8.0) * dt
 	_nod = clampf(_nod + _nod_v * dt, -0.3, 0.3)
-	_arm_v += ((minf(_speed_ratio, 1.6) * 0.32 - _arm_lag) * 55.0 - _arm_v * 5.5) * dt
+	_arm_v += ((minf(_speed_ratio, 1.6) * 0.5 - _arm_lag) * 55.0 - _arm_v * 5.5) * dt
 	_arm_lag = clampf(_arm_lag + _arm_v * dt, -0.5, 0.8)
 	if is_inside_tree():
 		var f: Vector3 = -global_basis.z
 		var up: Vector3 = global_basis.y.normalized()
+		var gp: Vector3 = global_position
+		if _pos_prev != Vector3.ZERO and delta > 0.0001:
+			_vy = lerpf(_vy, clampf((gp - _pos_prev).dot(up) / delta, -12.0, 12.0), clampf(delta * 20.0, 0.0, 1.0))
+		_pos_prev = gp
 		var rate: float = 0.0
 		if _fwd_prev != Vector3.ZERO and delta > 0.0001:
 			rate = clampf(_fwd_prev.signed_angle_to(f, up) / delta, -6.0, 6.0)
 		_fwd_prev = f
 		_turn = lerpf(_turn, rate, clampf(delta * 7.0, 0.0, 1.0))
+	var arm_to: float = clampf(-_vy * 0.16, -0.7, 1.0) if air else 0.0
+	_air_arm_v += ((arm_to - _air_arm) * 160.0 - _air_arm_v * 14.0) * dt
+	_air_arm = clampf(_air_arm + _air_arm_v * dt, -1.0, 1.2)
+	# The fin: pushed back by speed and by every upward shove, forward by a drop; lightly damped.
+	var fin_to := Vector2(clampf(minf(_speed_ratio, 1.6) * 0.14 + _vy * 0.05 - _bob_v * 0.35 - _lean_v.x * 0.08, -0.3, 0.38), clampf(-_turn * 0.05 - _lean_v.y * 0.08, -0.3, 0.3))
+	_fin_v += ((fin_to - _fin) * 420.0 - _fin_v * 7.5) * dt
+	_fin += _fin_v * dt
+	_fin = Vector2(clampf(_fin.x, -0.4, 0.5), clampf(_fin.y, -0.4, 0.4))  # the mount turns with it: small angles only
+	if _fin_pivot and is_instance_valid(_fin_pivot):
+		_fin_pivot.rotation = Vector3(_fin.x, 0.0, _fin.y)
 	# Idle: a look to one side every few seconds (never while he looks at something).
 	_glance_t -= delta
 	if _glance_t <= 0.0:
@@ -822,11 +867,21 @@ func _process(delta: float) -> void:
 		_arm_l.rotation.x = lerpf(_arm_l.rotation.x, -0.25, pet_e * 0.6)
 		var elbow_p: Node3D = _arm_r.get_meta("elbow")
 		elbow_p.rotation.x = lerpf(elbow_p.rotation.x, 0.35 + stroke * 0.08, pet_e)
+	if absf(_air_arm) > 0.01 and _carry < 0.5:
+		# [a1] In a hop: arms pressed down and back while he rises, floating up and out as he falls.
+		var aa: float = _air_arm * (1.0 - _scoop_amt)
+		_arm_r.rotation.x += -aa * 0.55 if aa > 0.0 else -aa * 0.35
+		_arm_l.rotation.x += -aa * 0.55 if aa > 0.0 else -aa * 0.35
+		_arm_r.rotation.z += maxf(aa, 0.0) * 0.75
+		_arm_l.rotation.z -= maxf(aa, 0.0) * 0.75
+		elbow_r.rotation.x = lerpf(elbow_r.rotation.x, -0.25, clampf(aa, 0.0, 1.0))
+		elbow_l.rotation.x = lerpf(elbow_l.rotation.x, -0.25, clampf(aa, 0.0, 1.0))
 	for f: Node3D in _claws:
 		var dir: Vector2 = f.get_meta("dir")
 		var open: float = (0.5 + 0.5 * sin(s * 1.5)) if _scoop_amt > 0.1 else lerpf(0.2, 0.9, _hold)
 		open = lerpf(open, 0.55 + 0.15 * sin(_t * 5.5), pet_e)
 		f.rotation = Vector3(-dir.y, dir.x, 0) * open * 0.6
+	_update_ground(delta)
 	_update_beam(delta)
 	_update_hopper(delta)
 	_update_accessories(delta)
@@ -848,7 +903,7 @@ func _process(delta: float) -> void:
 		_root.position = Vector3(randf_range(-1, 1), 0, randf_range(-1, 1)) * 0.01
 	else:
 		_root.position = Vector3.ZERO
-	_float.rotation = Vector3(_lean.x, 0, _lean.y + clampf(_turn * 0.035 * minf(0.4 + _speed_ratio, 1.4), -0.16, 0.16))  # [art2] banks into a turn
+	_float.rotation = Vector3(_lean.x - clampf(_vy * 0.022, -0.12, 0.12) * (1.0 if air else 0.0), 0, _lean.y + clampf(_turn * 0.05 * minf(0.4 + _speed_ratio, 1.4), -0.22, 0.22))  # [art2] banks into a turn; [a1] noses up into a hop, down out of it
 	# Head look and face.
 	_head_yaw = lerp_angle(_head_yaw, _head_yaw_target + _glance, delta * 4.0)
 	_head.rotation.y = _head_yaw + clampf(_turn * 0.085, -0.32, 0.32)  # [art2] the head leads the turn
@@ -896,12 +951,13 @@ func _process(delta: float) -> void:
 
 func set_motion(speed: float, speed_ratio: float, local_accel: Vector2, delta: float) -> void:
 	# [v6feel] The run lean stops growing past twice walking speed: a boost leaned him 30 degrees.
-	var target := Vector2(clampf(-local_accel.y * 0.015, -0.18, 0.18) - minf(speed_ratio, 2.0) * 0.08, clampf(local_accel.x * 0.012, -0.15, 0.15))
+	# [a1] A run tilts him 8 degrees (was under 5: from the play camera he slid along upright).
+	var target := Vector2(clampf(-local_accel.y * 0.02, -0.24, 0.24) - minf(speed_ratio, 2.0) * 0.14, clampf(local_accel.x * 0.014, -0.18, 0.18))
 	# [art2] On a spring: a little overshoot when he sets off, a rock back when he stops.
 	var dt: float = minf(delta, 0.05)
 	_lean_v += ((target - _lean) * 110.0 - _lean_v * 12.0) * dt
 	_lean += _lean_v * dt
-	_lean = Vector2(clampf(_lean.x, -0.32, 0.32), clampf(_lean.y, -0.25, 0.25))
+	_lean = Vector2(clampf(_lean.x, -0.42, 0.34), clampf(_lean.y, -0.28, 0.28))
 	_speed_ratio = speed_ratio
 	_ring_mat.emission_energy_multiplier += speed * 0.1
 
@@ -948,6 +1004,110 @@ func _make_anchors() -> void:
 			parent = _arm_l.get_meta("wrist")
 		parent.add_child(a)
 		_anchors[n] = a
+
+
+## [a1] His unit number, stencilled in graphite on the raised plate at the back of the helmet (the
+## film is "The Fall of LM-1"; docs/ART_DIRECTION.md: one stencil per Settler machine). Position
+## and tilt of the plate: printed by build_aurora.py ("back plate centre").
+const STENCIL_AT := Vector3(0.0, 0.512, 0.3075)
+const STENCIL_TILT := -0.334
+func _make_stencil() -> void:
+	var l: Label3D = Mats.stencil("LM-1", 84, Color(0.17, 0.176, 0.19, 0.9))
+	l.name = "stencil"
+	l.position = STENCIL_AT
+	l.rotation.x = STENCIL_TILT
+	l.layers = 1 | HERO_LAYER
+	_head.add_child(l)
+
+
+## [a1] Where he meets the ground (art review: "a hard cyan dot at day, nothing at night, no soft
+## shadow in shade"): a soft dark patch under him and a wide soft pool of his hover light on top of
+## it. Both are flat discs just above the ground that follow the hop (they stay on the ground, fade
+## and spread as he rises). The hover lamp itself (_build) is wide and soft, not a spot.
+var _ground: Node3D
+var _shade_mat: StandardMaterial3D
+var _pool_mat: StandardMaterial3D
+static var _disc_tex: GradientTexture2D
+const GROUND_Y := 0.035
+func _make_ground() -> void:
+	if _disc_tex == null:
+		var g := Gradient.new()
+		g.offsets = PackedFloat32Array([0.0, 0.35, 0.7, 1.0])
+		g.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 1, 1, 0.62), Color(1, 1, 1, 0.16), Color(1, 1, 1, 0)])
+		_disc_tex = GradientTexture2D.new()
+		_disc_tex.gradient = g
+		_disc_tex.fill = GradientTexture2D.FILL_RADIAL
+		_disc_tex.fill_from = Vector2(0.5, 0.5)
+		_disc_tex.fill_to = Vector2(1.0, 0.5)
+		_disc_tex.width = 64
+		_disc_tex.height = 64
+	_ground = Node3D.new()
+	_ground.name = "ground"
+	_ground.position = Vector3(0, GROUND_Y, 0)
+	add_child(_ground)
+	var q := PlaneMesh.new()
+	q.size = Vector2(1.0, 1.0)
+	_shade_mat = StandardMaterial3D.new()
+	_shade_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_shade_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_shade_mat.albedo_texture = _disc_tex
+	_shade_mat.albedo_color = Color(0.03, 0.035, 0.05, 0.5)
+	_shade_mat.render_priority = -2
+	_pool_mat = StandardMaterial3D.new()
+	_pool_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_pool_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_pool_mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	_pool_mat.albedo_texture = _disc_tex
+	_pool_mat.render_priority = -1
+	for spec: Array in [["shade", _shade_mat, 1.25], ["pool", _pool_mat, 1.9]]:
+		var mi := MeshInstance3D.new()
+		mi.name = spec[0]
+		mi.mesh = q
+		mi.material_override = spec[1]
+		mi.scale = Vector3.ONE * float(spec[2])
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_ground.add_child(mi)
+		if spec[0] == "pool":
+			mi.position.y = 0.004
+
+
+## The discs lie on whatever is really under him: one ray down from his body each frame finds the
+## floor (a pad deck, a kerb, a bale: the drawn ground is often not at the model's origin), so they
+## stay down through a hop, and fade and spread with his height over it.
+var _floor_d: float = 0.0     # how far below the model's origin the floor is (m)
+var _floor_n := Vector3.UP    # its normal, in the model's space
+func _update_ground(delta: float) -> void:
+	if _ground == null or not is_inside_tree():
+		return
+	var up: Vector3 = global_basis.y.normalized()
+	var from: Vector3 = global_position + up * 0.3
+	var q := PhysicsRayQueryParameters3D.create(from, global_position - up * 4.0)
+	q.collide_with_areas = false
+	var body: Node = get_parent()
+	if body is CollisionObject3D:
+		q.exclude = [(body as CollisionObject3D).get_rid()]
+	var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(q)
+	var d_to: float = 0.0
+	var n_to := Vector3.UP
+	if not hit.is_empty():
+		d_to = (global_position - (hit["position"] as Vector3)).dot(up)
+		n_to = (global_basis.inverse() * (hit["normal"] as Vector3)).normalized()
+	# a step in the floor is taken quickly, never popped
+	_floor_d = lerpf(_floor_d, d_to, clampf(delta * 30.0, 0.0, 1.0))
+	_floor_n = _floor_n.lerp(n_to, clampf(delta * 12.0, 0.0, 1.0)).normalized()
+	_ground.position = Vector3(0, GROUND_Y - _floor_d, 0)
+	if absf(_floor_n.y) < 0.999:
+		_ground.basis = Basis(Quaternion(Vector3.UP, _floor_n))
+	else:
+		_ground.basis = Basis.IDENTITY
+	var h: float = maxf(0.0, _floor_d)   # at rest about his ride height; more in a hop
+	var k: float = 1.0 / (1.0 + maxf(0.0, h - 0.3) * 1.6)
+	var glow: Color = _ring_mat.emission
+	var e: float = clampf(_ring_mat.emission_energy_multiplier / RING_E, 0.4, 2.2) * (0.0 if sleeping else 1.0)
+	_pool_mat.albedo_color = Color(glow.r * 0.3 * e * k, glow.g * 0.3 * e * k, glow.b * 0.3 * e * k, 1.0)
+	_shade_mat.albedo_color.a = 0.5 * k
+	(_ground.get_child(0) as Node3D).scale = Vector3.ONE * 1.25 * (1.0 + maxf(0.0, h - 0.3) * 0.5)
+	(_ground.get_child(1) as Node3D).scale = Vector3.ONE * 1.9 * (1.0 + maxf(0.0, h - 0.3) * 0.8)
 
 
 func _make_beacon() -> void:
@@ -1085,8 +1245,9 @@ func squash(amount: float) -> void:
 
 ## [v11jump] Take-off: a two-frame crouch, the thruster ring flares, then he stretches while `air`.
 func hop(amount: float = 1.0) -> void:
-	_crouch_t = 0.05
-	_sq_v -= 6.0 * amount
+	_crouch_t = 0.07
+	_sq_v -= 10.0 * amount
+	_fin_v.x -= 5.0 * amount   # the fin dips with the crouch, then whips back as he goes up
 	_flash = maxf(_flash, 0.5 * amount)
 	air = true
 
@@ -1095,8 +1256,12 @@ func hop(amount: float = 1.0) -> void:
 func land(k: float = 1.0) -> void:
 	air = false
 	_crouch_t = 0.0
-	_sq_v -= lerpf(20.0, 38.0, clampf(k, 0.0, 1.0))
+	_sq_v -= lerpf(26.0, 46.0, clampf(k, 0.0, 1.0))
 	_dip = clampf(_dip + 0.03 * k, 0.0, 0.05)
+	# [a1] The landing goes through him: the head dips after the body, the arms drop and swing, the fin whips.
+	_nod_v -= lerpf(1.5, 3.5, clampf(k, 0.0, 1.0))
+	_arm_v += lerpf(2.0, 4.5, clampf(k, 0.0, 1.0))
+	_fin_v.x -= lerpf(6.0, 12.0, clampf(k, 0.0, 1.0))
 
 
 func look_toward(world_pos: Variant) -> void:

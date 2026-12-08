@@ -53,8 +53,12 @@ var _seed: float = 0.0
 
 const AMBER := Color(1.0, 0.55, 0.12)
 const WARM := Color(1.0, 0.72, 0.25)
-const LIME := Color(0.45, 1.0, 0.55)
-const MINT := Color(0.3, 1.0, 0.82)
+## [a1] docs/ART_DIRECTION.md 4: a worker's running lamps are amber ("you can use this"); green
+## means clean land and cyan means Lumi, so no machine carries them. The two newer tiers used to
+## glow lime and mint: they keep their names here and are now a brighter and a paler amber (a
+## better machine is bigger and cleaner, not a different colour of light).
+const LIME := Color(1.0, 0.66, 0.2)
+const MINT := Color(1.0, 0.78, 0.42)
 
 
 func build(p_type: String, p_look: String) -> void:
@@ -710,7 +714,9 @@ func _build_worker(base_type: String) -> void:
 	# The ring's light on the ground (the owner's world target: a robot's glow on the ground under it).
 	_ground = MeshInstance3D.new()
 	var q := PlaneMesh.new()
-	q.size = Vector2(1.9, 2.4) if base_type == "haulbug" else Vector2(1.8, 2.0)
+	# [a1] Wider than the robot: under the chassis the glow is hidden from the play camera, so what
+	# reads is the spill round it (it was the robot's own footprint: nothing showed).
+	q.size = Vector2(2.9, 3.4) if base_type == "haulbug" else Vector2(2.8, 3.0)
 	_ground.mesh = q
 	_ground_mat = StandardMaterial3D.new()
 	_ground_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -751,7 +757,7 @@ func _tint_ground() -> void:
 	if _ring_mat == null or _ground_mat == null:
 		return
 	var c: Color = _ring_mat.emission
-	var k: float = 0.42 + 0.1 * float(_ring_mat.get_meta("base"))
+	var k: float = 0.62 + 0.14 * float(_ring_mat.get_meta("base"))
 	_ground_mat.albedo_color = Color(c.r * k, c.g * k, c.b * k, 1.0)
 	if _far_mat != null:
 		_far_mat.set_shader_parameter("glow", c)
@@ -765,6 +771,18 @@ func _slow_tick() -> void:
 		return
 	var cam: Camera3D = get_viewport().get_camera_3d()
 	_is_far = cam != null and cam.global_position.distance_squared_to(global_position) > (FAR_M + 2.0) * (FAR_M + 2.0)
+	# [a1] The glow lies on the floor that is really under the robot (a pad deck, a street slab):
+	# one ray down, a few times a second. It sat at a fixed 9 cm over the robot's origin, which on
+	# the globe is under the drawn ground almost everywhere, so it never showed there.
+	if _ground != null and not _is_far:
+		var up: Vector3 = global_basis.y.normalized()
+		var q := PhysicsRayQueryParameters3D.create(global_position + up * 0.35, global_position - up * 1.5)
+		q.collide_with_areas = false
+		var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(q)
+		var gy: float = 0.0
+		if not hit.is_empty():
+			gy = ((hit["position"] as Vector3) - global_position).dot(up)
+		_ground.position.y = clampf(gy, -0.5, 0.3) + 0.04
 	var f: int = Engine.get_process_frames()
 	if f - _sun_frame > 240:
 		_sun_frame = f
