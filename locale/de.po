@@ -15092,13 +15092,13 @@ msgstr ""
 
 #: data/treasures.json:planets.verdance.set.body
 msgid ""
-"If you are reading this, you found my rocket and Gran's beans and Dad's whistle and all the rest. Thank you for keeping them.\n"
+"If you are reading this you found my rocket and Gran's beans and Dad's whistle and all my other things. Thank you for keeping them safe.\n"
 "\n"
-"We have to go to sleep on the big ship for a while. Mum says the town will be clean when we wake up, and that someone will have looked after it.\n"
+"We have to sleep on the big ship for a while. Mum says the town will be clean when we wake up and somebody will have looked after it.\n"
 "\n"
 "Please plant the beans. Please don't wind the rocket four times.\n"
 "\n"
-"- Nell, age 9, Landing Yard"
+"From Nell (I'm 9)"
 msgstr ""
 
 #: data/treasures.json:planets.verdance.set.done
