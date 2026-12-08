@@ -193,6 +193,9 @@ static func problems(id: String) -> Array[String]:
 			var town: String = str(hd.get("town", ""))
 			if kit == "towns" and town != "" and not HubPlan.TOWN_NAMES.has(town):
 				out.append("%s hub %s: town '%s' is not one of %s" % [id, hid, town, HubPlan.TOWN_NAMES.keys()])
+			var pf: String = str(hd.get("prefab", ""))  # [planet-looks] a prefab planet's base per hub
+			if pf != "" and kit != "towns" and SiteBuilders.find(id, pf).is_empty():
+				out.append("%s hub %s: prefab '%s' is not in its sites list" % [id, hid, pf])
 			var lm: Variant = hd.get("landmark", {})
 			var kind: String = str((lm as Dictionary).get("kind", "")) if lm is Dictionary else ""
 			if kit == "towns" and kind == "":
