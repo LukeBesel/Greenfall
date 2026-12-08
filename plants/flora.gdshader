@@ -84,9 +84,13 @@ void fragment() {
 	float mn = min(col.r, min(col.g, col.b));
 	float white = petal * (1.0 - smoothstep(0.1, 0.32, (mx - mn) / max(mx, 0.001)));
 	col = mix(col, col * tint, white);
+	// [regions] the moss card is built as kind 0 (wood) and kept its atlas lime (bright discs on
+	// fresh ground, more of them with the moss-rich communities): green-dominant texels of a wood
+	// card take the leaves' colour steps too; bark (brown, grey, birch white) is not green-dominant
+	float lf = max(leaf, (1.0 - leaf) * smoothstep(0.03, 0.1, col.g - max(col.r, col.b)));
 	// leaves: every plant a little its own green, drier or lusher in patches
 	vec3 var_c = mix(vec3(1.08, 1.03, 0.8), vec3(0.82, 0.98, 0.92), clamp(rnd * 0.7 + patchy * 0.4 + 0.15, 0.0, 1.0)) * mix(0.82, 1.12, fract(rnd * 7.3));
-	col = mix(col, col * var_c, leaf * (1.0 - white));
+	col = mix(col, col * var_c, lf * (1.0 - white));
 	// [light] Leaves sat a lime card on a dark sward. Greens are pulled toward a quieter leaf
 	// green (less yellow), and a clump's foot sinks into the ground's own dark green, so the grass
 	// stands in the lawn instead of on it.
@@ -94,14 +98,14 @@ void fragment() {
 	// its light and dark, its hue is pulled most of the way to that ramp.
 	float lum = dot(col, vec3(0.3, 0.55, 0.15));
 	vec3 olive = mix(vec3(0.085, 0.15, 0.036), vec3(0.25, 0.33, 0.075), smoothstep(0.04, 0.42, lum));
-	col = mix(col, olive * mix(vec3(1.0), var_c, 0.6), 0.72 * leaf * (1.0 - white));
+	col = mix(col, olive * mix(vec3(1.0), var_c, 0.6), 0.72 * lf * (1.0 - white));
 	// [regions] dust and pioneer land: leaves go toward a dry straw khaki (still a plant, never brown)
 	float dl = dot(col, vec3(0.3, 0.55, 0.15));
-	col = mix(col, vec3(1.34, 1.12, 0.58) * dl, clamp(dry, 0.0, 1.0) * 0.8 * leaf * (1.0 - white));
+	col = mix(col, vec3(1.34, 1.12, 0.58) * dl, clamp(dry, 0.0, 1.0) * 0.8 * lf * (1.0 - white));
 	// [regions] Leaves at the art direction's saturation (about 0.5, hue toward moss): in the noon sun
 	// the olive ramp rendered as lime (S 0.75-0.85 at hue 70 on the tufts, frames at S 0.40-0.51).
 	float ll = dot(col, vec3(0.3, 0.55, 0.15));
-	col = mix(col, mix(vec3(ll), col, 0.55) * vec3(0.95, 1.0, 1.14), leaf * (1.0 - white));
+	col = mix(col, mix(vec3(ll), col, 0.55) * vec3(0.95, 1.0, 1.14), lf * (1.0 - white));
 	col *= mix(mix(0.5, 0.36, leaf), 1.0, vc.g);
 	// leaves are painted at their true (dark) reflectance; the game's ground is graded brighter
 	// petals are paper-white at most: at 0.92 a blossom crown glowed under the moon
