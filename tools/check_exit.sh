@@ -113,6 +113,7 @@ run walk_jump -- --fresh --orbit --no-intro --walk-jump --save-dir=check_exit_ju
 # no key reaches Lumi or the camera under a screen, closing gives play back.
 run walk_screens -- --fresh --orbit --no-intro --glim-music --walk-screens --save-dir=check_exit_screens_$$
 run walk_screens_film -- --fresh --orbit --intro --walk-screens --walk-screens-film --save-dir=check_exit_screens_film_$$
+run walk_input -- --fresh --orbit --no-intro --glim --orbit-sled=1 --walk-input --save-dir=check_exit_input_$$
 if tools/check_old_ledger_save.sh >screenshots/check_exit_old_ledger.log 2>&1; then  # owner item 105
 	echo "[check_exit] PASS old_ledger_save (a save from mid Ledger arc loads clean and plays on)"
 else
