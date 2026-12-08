@@ -639,11 +639,11 @@ msgstr "[ŢÔĜÉŢĤÉŔ ŴÉ BĻÔÔM ~~~]"
 msgid "LIGHT  WATER  LIFE"
 msgstr "[ĻÎĜĤŢ  ŴÀŢÉŔ  ĻÎFÉ ~~~]"
 
-#: planet/orbit_layers.gd:182 planet/sites/orbit_sites.gd:266 robots/sphere/command_overlay.gd:195
+#: planet/orbit_layers.gd:183 planet/sites/orbit_sites.gd:266 robots/sphere/command_overlay.gd:195
 msgid "Base %d"
 msgstr "[Bàšé %d ~]"
 
-#: planet/orbit_layers.gd:191
+#: planet/orbit_layers.gd:199
 msgid "Press  {open_globe}  to see how much of the planet is clean"
 msgstr "[Þŕéšš  {open_globe}  ţô šéé ĥôŵ mûçĥ ôƒ ţĥé þļàñéţ îš çļéàñ ~~~~~~~~~~~~~~~~~~]"
 
@@ -813,7 +813,7 @@ msgstr "[Ŕéàðý ţô ŵàķé ~~]"
 msgid "Asleep: %d / %d"
 msgstr "[Àšļééþ: %d / %d ~~]"
 
-#: planet/sites/hub_purpose.gd:458 ui/globe_view.gd:707
+#: planet/sites/hub_purpose.gd:458 ui/globe_view.gd:706
 msgid "%s   %d%% CLEAN"
 msgstr "[%s   %d%% ÇĻÉÀÑ ~~]"
 
@@ -1155,7 +1155,7 @@ msgstr "[Ñôţ éñôûĝĥ þàŕţš ~~~]"
 
 #: robots/fleet.gd:153 robots/fleet.gd:229 robots/water_net.gd:149
 #: systems/research.gd:213 systems/robot_builder.gd:350 systems/robot_builder.gd:402
-#: ui/globe_view.gd:628
+#: ui/globe_view.gd:627
 msgid "Not enough cubes"
 msgstr "[Ñôţ éñôûĝĥ çûbéš ~~~]"
 
@@ -1670,7 +1670,7 @@ msgstr "[Ķééþ þļàýîñĝ: ţĥé ƒîŕšţ ðîšţŕîçţ šţàýš 
 msgid "%dh %02dm"
 msgstr "[%dĥ %02dm ~]"
 
-#: steam/demo_end_screen.gd:124 systems/remote_progress.gd:312 ui/globe_view.gd:814
+#: steam/demo_end_screen.gd:124 systems/remote_progress.gd:312 ui/globe_view.gd:813
 #: ui/upgrade_card.gd:260
 msgid "%d min"
 msgstr "[%d mîñ ~]"
@@ -3468,7 +3468,7 @@ msgstr "[Qûîţ ~]"
 msgid "Close"
 msgstr "[Çļôšé ~]"
 
-#: tools/walk_map.gd:75 ui/hud.gd:429
+#: tools/walk_map.gd:80 ui/hud.gd:429
 msgid "%s  BASE"
 msgstr "[%s  BÀŠÉ ~]"
 
@@ -3572,7 +3572,7 @@ msgstr "[ŠÉÉÐ À ÑÉŴ ŴÔŔĻÐ ~~~]"
 msgid "The Cradle has to come home first."
 msgstr "[Ţĥé Çŕàðļé ĥàš ţô çômé ĥômé ƒîŕšţ. ~~~~~~~~~]"
 
-#: ui/ark_bridge.gd:248 ui/frontier_rockets.gd:42 ui/globe_view.gd:495
+#: ui/ark_bridge.gd:248 ui/frontier_rockets.gd:42 ui/globe_view.gd:494
 #: ui/rockets_panel.gd:88 ui/system_map.gd:745
 msgid "Launch"
 msgstr "[Ļàûñçĥ ~]"
@@ -4682,59 +4682,59 @@ msgstr "[[k]Ðŕàĝ ţô šþîñ   ·   Ŵĥééļ ţô žôôm   ·   [/k][p]
 msgid "Find Lumi"
 msgstr "[Fîñð Ļûmî ~]"
 
-#: ui/globe_view.gd:492
+#: ui/globe_view.gd:491
 msgid "%d sectors away"
 msgstr "[%d šéçţôŕš àŵàý ~~]"
 
-#: ui/globe_view.gd:662
+#: ui/globe_view.gd:661
 msgid "%s HEXES CLEAN"
 msgstr "[%s ĤÉXÉŠ ÇĻÉÀÑ ~~]"
 
-#: ui/globe_view.gd:664
+#: ui/globe_view.gd:663
 msgid "Surveyed %s ago%s"
 msgstr "[Šûŕvéýéð %s àĝô%s ~~~]"
 
-#: ui/globe_view.gd:664
+#: ui/globe_view.gd:663
 msgid "   ·   OUTDATED"
 msgstr "   [·   ÔÛŢÐÀŢÉÐ ~~]"
 
-#: ui/globe_view.gd:665
+#: ui/globe_view.gd:664
 msgid "Re-survey      %s cubes"
 msgstr "[Ŕé-šûŕvéý      %s çûbéš ~~~~~]"
 
-#: ui/globe_view.gd:685 ui/globe_view.gd:694
+#: ui/globe_view.gd:684 ui/globe_view.gd:693
 msgid "%d%% clean"
 msgstr "[%d%% çļéàñ ~]"
 
-#: ui/globe_view.gd:686
+#: ui/globe_view.gd:685
 msgid "%s of %s hexes"
 msgstr "[%s ôƒ %s ĥéxéš ~~]"
 
-#: ui/globe_view.gd:690
+#: ui/globe_view.gd:689
 msgid "This base"
 msgstr "[Ţĥîš bàšé ~]"
 
-#: ui/globe_view.gd:692
+#: ui/globe_view.gd:691
 msgid "%s: %d%% clean"
 msgstr "[%s: %d%% çļéàñ ~~]"
 
-#: ui/globe_view.gd:695
+#: ui/globe_view.gd:694
 msgid "%s of %s hexes around the bases"
 msgstr "[%s ôƒ %s ĥéxéš àŕôûñð ţĥé bàšéš ~~~~~~~~]"
 
-#: ui/globe_view.gd:699
+#: ui/globe_view.gd:698
 msgid "How much is clean"
 msgstr "[Ĥôŵ mûçĥ îš çļéàñ ~~~]"
 
-#: ui/globe_view.gd:700
+#: ui/globe_view.gd:699
 msgid "%d of %d bases clean"
 msgstr "[%d ôƒ %d bàšéš çļéàñ ~~~~]"
 
-#: ui/globe_view.gd:796
+#: ui/globe_view.gd:795
 msgid "of the ground around your bases is clean"
 msgstr "[ôƒ ţĥé ĝŕôûñð àŕôûñð ýôûŕ bàšéš îš çļéàñ ~~~~~~~~~~~]"
 
-#: ui/globe_view.gd:798
+#: ui/globe_view.gd:797
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "[ôƒ ţĥé þļàñéţ ŕéçļàîméð  ·  %s ôƒ %s ļàñð ĥéxéš ~~~~~~~~~~~~~]"
 

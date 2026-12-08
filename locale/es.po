@@ -642,11 +642,11 @@ msgstr "FLOREZCAMOS JUNTOS"
 msgid "LIGHT  WATER  LIFE"
 msgstr "LUZ  AGUA  VIDA"
 
-#: planet/orbit_layers.gd:182 planet/sites/orbit_sites.gd:266 robots/sphere/command_overlay.gd:195
+#: planet/orbit_layers.gd:183 planet/sites/orbit_sites.gd:266 robots/sphere/command_overlay.gd:195
 msgid "Base %d"
 msgstr "Base %d"
 
-#: planet/orbit_layers.gd:191
+#: planet/orbit_layers.gd:199
 msgid "Press  {open_globe}  to see how much of the planet is clean"
 msgstr "Pulsa  {open_globe}  para ver cuánto del planeta está limpio"
 
@@ -816,7 +816,7 @@ msgstr "Listo para despertar"
 msgid "Asleep: %d / %d"
 msgstr "Dormido: %d / %d"
 
-#: planet/sites/hub_purpose.gd:458 ui/globe_view.gd:707
+#: planet/sites/hub_purpose.gd:458 ui/globe_view.gd:706
 msgid "%s   %d%% CLEAN"
 msgstr "%s   %d%% LIMPIO"
 
@@ -1158,7 +1158,7 @@ msgstr "No hay suficientes piezas"
 
 #: robots/fleet.gd:153 robots/fleet.gd:229 robots/water_net.gd:149
 #: systems/research.gd:213 systems/robot_builder.gd:350 systems/robot_builder.gd:402
-#: ui/globe_view.gd:628
+#: ui/globe_view.gd:627
 msgid "Not enough cubes"
 msgstr "No hay cubos suficientes"
 
@@ -1673,7 +1673,7 @@ msgstr "Seguir jugando: el primer distrito sigue abierto, con la base a nivel %d
 msgid "%dh %02dm"
 msgstr "%dh %02dm"
 
-#: steam/demo_end_screen.gd:124 systems/remote_progress.gd:312 ui/globe_view.gd:814
+#: steam/demo_end_screen.gd:124 systems/remote_progress.gd:312 ui/globe_view.gd:813
 #: ui/upgrade_card.gd:260
 msgid "%d min"
 msgstr "%d min"
@@ -3471,7 +3471,7 @@ msgstr "Salir"
 msgid "Close"
 msgstr "Cerrar"
 
-#: tools/walk_map.gd:75 ui/hud.gd:429
+#: tools/walk_map.gd:80 ui/hud.gd:429
 msgid "%s  BASE"
 msgstr "BASE %s"
 
@@ -3575,7 +3575,7 @@ msgstr "SEMBRAR UN MUNDO NUEVO"
 msgid "The Cradle has to come home first."
 msgstr "Primero tiene que volver el Cradle."
 
-#: ui/ark_bridge.gd:248 ui/frontier_rockets.gd:42 ui/globe_view.gd:495
+#: ui/ark_bridge.gd:248 ui/frontier_rockets.gd:42 ui/globe_view.gd:494
 #: ui/rockets_panel.gd:88 ui/system_map.gd:745
 msgid "Launch"
 msgstr "Despegar"
@@ -4685,59 +4685,59 @@ msgstr "[k]Arrastra para girar   ·   Rueda para zoom   ·   [/k][p]{@look}  gir
 msgid "Find Lumi"
 msgstr "Buscar a Lumi"
 
-#: ui/globe_view.gd:492
+#: ui/globe_view.gd:491
 msgid "%d sectors away"
 msgstr "a %d sectores"
 
-#: ui/globe_view.gd:662
+#: ui/globe_view.gd:661
 msgid "%s HEXES CLEAN"
 msgstr "%s HEXÁGONOS LIMPIOS"
 
-#: ui/globe_view.gd:664
+#: ui/globe_view.gd:663
 msgid "Surveyed %s ago%s"
 msgstr "Explorado hace %s%s"
 
-#: ui/globe_view.gd:664
+#: ui/globe_view.gd:663
 msgid "   ·   OUTDATED"
 msgstr "   ·   DESACTUALIZADO"
 
-#: ui/globe_view.gd:665
+#: ui/globe_view.gd:664
 msgid "Re-survey      %s cubes"
 msgstr "Volver a explorar      %s cubos"
 
-#: ui/globe_view.gd:685 ui/globe_view.gd:694
+#: ui/globe_view.gd:684 ui/globe_view.gd:693
 msgid "%d%% clean"
 msgstr "%d%% limpio"
 
-#: ui/globe_view.gd:686
+#: ui/globe_view.gd:685
 msgid "%s of %s hexes"
 msgstr "%s de %s hexágonos"
 
-#: ui/globe_view.gd:690
+#: ui/globe_view.gd:689
 msgid "This base"
 msgstr "Esta base"
 
-#: ui/globe_view.gd:692
+#: ui/globe_view.gd:691
 msgid "%s: %d%% clean"
 msgstr "%s: %d%% limpio"
 
-#: ui/globe_view.gd:695
+#: ui/globe_view.gd:694
 msgid "%s of %s hexes around the bases"
 msgstr "%s de %s hexágonos alrededor de las bases"
 
-#: ui/globe_view.gd:699
+#: ui/globe_view.gd:698
 msgid "How much is clean"
 msgstr "Cuánto está limpio"
 
-#: ui/globe_view.gd:700
+#: ui/globe_view.gd:699
 msgid "%d of %d bases clean"
 msgstr "%d de %d bases limpias"
 
-#: ui/globe_view.gd:796
+#: ui/globe_view.gd:795
 msgid "of the ground around your bases is clean"
 msgstr "del suelo alrededor de tus bases está limpio"
 
-#: ui/globe_view.gd:798
+#: ui/globe_view.gd:797
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "del planeta recuperado  ·  %s de %s hexágonos de tierra"
 

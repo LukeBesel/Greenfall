@@ -642,11 +642,11 @@ msgstr "一起绽放"
 msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  生命"
 
-#: planet/orbit_layers.gd:182 planet/sites/orbit_sites.gd:266 robots/sphere/command_overlay.gd:195
+#: planet/orbit_layers.gd:183 planet/sites/orbit_sites.gd:266 robots/sphere/command_overlay.gd:195
 msgid "Base %d"
 msgstr "基地 %d"
 
-#: planet/orbit_layers.gd:191
+#: planet/orbit_layers.gd:199
 msgid "Press  {open_globe}  to see how much of the planet is clean"
 msgstr "按  {open_globe}  看看星球有多少已经干净"
 
@@ -815,7 +815,7 @@ msgstr "可以唤醒"
 msgid "Asleep: %d / %d"
 msgstr "沉睡中：%d / %d"
 
-#: planet/sites/hub_purpose.gd:458 ui/globe_view.gd:707
+#: planet/sites/hub_purpose.gd:458 ui/globe_view.gd:706
 msgid "%s   %d%% CLEAN"
 msgstr "%s   已清理 %d%%"
 
@@ -1157,7 +1157,7 @@ msgstr "零件不足"
 
 #: robots/fleet.gd:153 robots/fleet.gd:229 robots/water_net.gd:149
 #: systems/research.gd:213 systems/robot_builder.gd:350 systems/robot_builder.gd:402
-#: ui/globe_view.gd:628
+#: ui/globe_view.gd:627
 msgid "Not enough cubes"
 msgstr "方块不足"
 
@@ -1667,7 +1667,7 @@ msgstr "继续游戏：第一个街区仍然开放，基地等级 %d。"
 msgid "%dh %02dm"
 msgstr "%d时%02d分"
 
-#: steam/demo_end_screen.gd:124 systems/remote_progress.gd:312 ui/globe_view.gd:814
+#: steam/demo_end_screen.gd:124 systems/remote_progress.gd:312 ui/globe_view.gd:813
 #: ui/upgrade_card.gd:260
 msgid "%d min"
 msgstr "%d 分钟"
@@ -3459,7 +3459,7 @@ msgstr "退出"
 msgid "Close"
 msgstr "关闭"
 
-#: tools/walk_map.gd:75 ui/hud.gd:429
+#: tools/walk_map.gd:80 ui/hud.gd:429
 msgid "%s  BASE"
 msgstr "%s  基地"
 
@@ -3563,7 +3563,7 @@ msgstr "播种新世界"
 msgid "The Cradle has to come home first."
 msgstr "Cradle号得先回家。"
 
-#: ui/ark_bridge.gd:248 ui/frontier_rockets.gd:42 ui/globe_view.gd:495
+#: ui/ark_bridge.gd:248 ui/frontier_rockets.gd:42 ui/globe_view.gd:494
 #: ui/rockets_panel.gd:88 ui/system_map.gd:745
 msgid "Launch"
 msgstr "发射"
@@ -4669,59 +4669,59 @@ msgstr "[k]拖动旋转   ·   滚轮缩放   ·   [/k][p]{@look}  旋转     {z
 msgid "Find Lumi"
 msgstr "找到 Lumi"
 
-#: ui/globe_view.gd:492
+#: ui/globe_view.gd:491
 msgid "%d sectors away"
 msgstr "相隔 %d 个扇区"
 
-#: ui/globe_view.gd:662
+#: ui/globe_view.gd:661
 msgid "%s HEXES CLEAN"
 msgstr "%s 个六角格已清理"
 
-#: ui/globe_view.gd:664
+#: ui/globe_view.gd:663
 msgid "Surveyed %s ago%s"
 msgstr "%s前勘测%s"
 
-#: ui/globe_view.gd:664
+#: ui/globe_view.gd:663
 msgid "   ·   OUTDATED"
 msgstr "   ·   已过时"
 
-#: ui/globe_view.gd:665
+#: ui/globe_view.gd:664
 msgid "Re-survey      %s cubes"
 msgstr "重新勘测      %s 方块"
 
-#: ui/globe_view.gd:685 ui/globe_view.gd:694
+#: ui/globe_view.gd:684 ui/globe_view.gd:693
 msgid "%d%% clean"
 msgstr "%d%% 干净"
 
-#: ui/globe_view.gd:686
+#: ui/globe_view.gd:685
 msgid "%s of %s hexes"
 msgstr "%s / %s 个六角格"
 
-#: ui/globe_view.gd:690
+#: ui/globe_view.gd:689
 msgid "This base"
 msgstr "这个基地"
 
-#: ui/globe_view.gd:692
+#: ui/globe_view.gd:691
 msgid "%s: %d%% clean"
 msgstr "%s：%d%% 干净"
 
-#: ui/globe_view.gd:695
+#: ui/globe_view.gd:694
 msgid "%s of %s hexes around the bases"
 msgstr "基地周围 %s / %s 个六角格"
 
-#: ui/globe_view.gd:699
+#: ui/globe_view.gd:698
 msgid "How much is clean"
 msgstr "已经干净了多少"
 
-#: ui/globe_view.gd:700
+#: ui/globe_view.gd:699
 msgid "%d of %d bases clean"
 msgstr "%d / %d 座基地已干净"
 
-#: ui/globe_view.gd:796
+#: ui/globe_view.gd:795
 msgid "of the ground around your bases is clean"
 msgstr "基地周围的土地已清理干净"
 
-#: ui/globe_view.gd:798
+#: ui/globe_view.gd:797
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "的星球已收复  ·  %s / %s 个陆地六角格"
 
