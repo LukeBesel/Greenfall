@@ -68,7 +68,7 @@ func test_store_never_drops_and_records_beats_once() -> void:
 	CradleMode.persist = false
 	CradleMode.profile = CradleMode.default_profile()
 	# [end] The cap is the five-planet campaign's (the Deep Drill is found on Ochre). With Ochre
-	# closed nothing caps the core: tests/test_verdance_ending.gd.
+	# closed nothing caps the core: tests/test_one_planet_ending.gd.
 	DevHooks.args["open-planets"] = true
 	assert_eq(CoreCharge.store(0.8), [50] as Array[int], "75% waits for the Deep Drill")
 	assert_almost_eq(CoreCharge.stored(), Homeward.cap_for(0), 0.0001)

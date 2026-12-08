@@ -5,7 +5,7 @@ extends GutTest
 ## companion sun's geometry. The profile is kept in memory (not written).
 ## [end] This is the campaign across the five planets, so every test here runs with the planets
 ## opened (--open-planets). The release ends on Verdance while they are closed: no system map, no
-## drive, no tech cap, the real finale. Those rules are tests/test_verdance_ending.gd.
+## drive, no tech cap, the real finale. Those rules are tests/test_one_planet_ending.gd.
 
 var _keep: Array
 var _profile: Dictionary

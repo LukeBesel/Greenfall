@@ -66,7 +66,7 @@ func test_milestones_unlock_in_order_and_pay_once() -> void:
 	assert_false("verdance_bloom" in got3, "no early finale from three thriving districts")
 	var cradle: Dictionary = {"thriving_hexes": 90, "thriving_districts": 3, "planet_pct": 1.05, "cradle_returned": 1.0}
 	# [end] Where the game ends (the other planets closed) the finale milestone is the ending's own:
-	# no measurement marks it, the finale does (Bloom.end_bloom; tests/test_verdance_ending.gd).
+	# no measurement marks it, the finale does (Bloom.end_bloom; tests/test_one_planet_ending.gd).
 	assert_false("verdance_bloom" in Bloom.check(cradle), "one planet: the ending marks it, not a measurement")
 	DevHooks.args["open-planets"] = true  # the five-planet campaign: the Cradle path marks it
 	assert_true("verdance_bloom" in Bloom.check(cradle))
@@ -82,7 +82,7 @@ func test_seed_ark_locked_until_bloom_then_endless_waves() -> void:
 	assert_false(Bloom.ark_unlocked(), "[end] one planet: no Seed Ark loop, even after the finale")
 	assert_eq(Bloom.ark_step(), 0)
 	Bloom.done_list().clear()
-	DevHooks.args["open-planets"] = true  # [end] the five-planet campaign; on one planet: tests/test_verdance_ending.gd
+	DevHooks.args["open-planets"] = true  # [end] the five-planet campaign; on one planet: tests/test_one_planet_ending.gd
 	assert_false(Bloom.ark_unlocked())
 	assert_eq(Bloom.ark_step(), 0)
 	assert_eq(Bloom.globe_line(), "")

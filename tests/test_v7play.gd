@@ -1,7 +1,7 @@
 extends GutTest
 ## [v7play] Release check for Verdance: the planets this release has not built stay closed
 ## (data/homeward.json planets[k].open, "closed"), with a line on the map and no goal that asks for
-## them. [end] The game ends on Verdance meanwhile (tests/test_verdance_ending.gd): no drive, and an
+## them. [end] The game ends on Verdance meanwhile (tests/test_one_planet_ending.gd): no drive, and an
 ## end card after the finale in place of the old "to be continued" card.
 
 var _profile: Dictionary
