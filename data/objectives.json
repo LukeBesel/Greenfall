@@ -169,7 +169,7 @@
     {
       "id": "shuttle",
       "text": "Build the shuttle",
-      "desc": "Workbench, Build tab. It flies you to the next base.",
+      "desc": "Workbench, Build tab. It flies you to Garden Row.",
       "type": "build",
       "key": "shuttle",
       "target": 1,

@@ -2123,7 +2123,7 @@ msgstr "你的储物舱满了。跟着光束去这个基地的垃圾桶。"
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "你的胸舱满了。回家吧：垃圾桶就在高高的烟柱下面。"
 
-#: story/objectives.gd:1663 tools/walk_travel.gd:367
+#: story/objectives.gd:1663 tools/walk_travel.gd:373
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "把垃圾块搬到这个基地垃圾桶旁的秤上。"
 
@@ -11953,8 +11953,8 @@ msgid "Build the shuttle"
 msgstr "建造穿梭机"
 
 #: data/objectives.json:objectives[shuttle].desc
-msgid "Workbench, Build tab. It flies you to the next base."
-msgstr "工作台，建造页。它能载你飞往下一座基地。"
+msgid "Workbench, Build tab. It flies you to Garden Row."
+msgstr "工作台，建造页。它能载你飞往花园街。"
 
 #: data/objectives.json:objectives[shuttle].lines
 msgid "Lumi, the Cradle still can't find the way down. Our signal is too weak."

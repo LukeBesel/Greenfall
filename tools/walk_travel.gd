@@ -37,6 +37,7 @@ const S2: Dictionary = {"cubes": 1531.0, "parts": 191.0, "upgrades": {"baler": 1
 const S6: Dictionary = {"cubes": 413910.0, "parts": 101.0, "upgrades": {"auto_compactor": 1, "baler": 1, "compartment_size": 12, "lift_strength": 2, "multi_lock": 4, "scoop_speed": 11, "scoop_width": 10, "laser_reach": 7, "magnet_arm": 3, "tread_speed": 12, "hover_jets": 1, "detector_range": 6}}
 
 static var _toasts: Array[String] = []
+static var _wren: Array[String] = []  # every line WREN started since the walk began (the ending checks one said before it looks)
 static var _fails: Array[String] = []
 const TAG: String = "[walk-travel]"
 
@@ -58,6 +59,9 @@ static func run_dev(so: SliceOrbit) -> void:
 			break
 		await tree.create_timer(0.5).timeout
 	EventBus.toast.connect(func(t: String, _k: String) -> void: _toasts.append(t))
+	var wr0: Wren = w.get("wren") as Wren
+	if wr0:
+		wr0.line_started.connect(func(t: String, _st: int) -> void: _wren.append(t))
 	GameState.flags["onboard_brief"] = true
 	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
 	var tut: Tutorial = w.get("tutorial") as Tutorial
@@ -262,12 +266,14 @@ static func _finish_station(so: SliceOrbit, site: int, redirty: bool) -> void:
 	# Short of the price: E is refused with a line.
 	var cost: Dictionary = HubPlan.wake_cost(hp.planet)
 	_set_money(float(cost.get("cubes", 0)) * 0.5, float(cost.get("parts", 0)))
+	var hold_w: Callable = _hold_short(float(cost.get("cubes", 0)) * 0.5)
 	_toasts.clear()
 	await _wait_input(tree, p)  # [v13goals] a story moment (the Bloom Core's 25% memory) may hold Lumi: a player waits it out too
 	print("%s   before E: woken %s, cubes %s, afford %s, prompt '%s'" % [TAG, HubPlan.woken(site), GameState.get_currency("cubes").to_float(), GameState.can_afford_all(cost), ia.prompt(p.global_position)])
 	await _tap(tree, "interact")
 	await _frames(tree, 4)
 	_check(not HubPlan.woken(site) and _said("needs"), "E without the price: not woken, a line why (%s)" % _quote("needs"))
+	EventBus.currency_changed.disconnect(hold_w)
 	_set_money(float(cost.get("cubes", 0)) + 50.0, float(cost.get("parts", 0)) + 2.0)
 	var hs0: int = HubPlan.restored_main(hp.planet)
 	_toasts.clear()
@@ -431,9 +437,11 @@ static func _build_spot(so: SliceOrbit, site: int, id: String, chain: bool = tru
 	var cost: Dictionary = FarYard.cost(hp.planet, id)
 	var keep: Array = [GameState.get_currency("cubes").to_float(), GameState.get_currency("parts").to_float()]
 	_set_money(float(cost.get("cubes", 0)) * 0.5, 0.0)
+	var hold_b: Callable = _hold_short(float(cost.get("cubes", 0)) * 0.5)
 	_toasts.clear()
 	await _tap(tree, "interact")
 	await _frames(tree, 4)
+	EventBus.currency_changed.disconnect(hold_b)
 	_check(not FarYard.is_built(site, id) and _said("needs"), "E without the price: not built, a line why (%s)" % _quote("needs"))
 	_set_money(maxf(float(keep[0]), float(cost.get("cubes", 0)) + 20.0), maxf(float(keep[1]), float(cost.get("parts", 0)) + 2.0))
 	var paid: Array = [0.0]  # the cubes taken in one go (the base's own income keeps coming in)
@@ -829,10 +837,9 @@ static func _ending(so: SliceOrbit) -> void:
 	var hp: HubPurpose = os_.purpose
 	var p: Patch = w.get("patch") as Patch
 	var hd: HomewardDirector = HomewardDirector.of(w)
-	var said: Array[String] = []
-	var wr: Wren = w.get("wren") as Wren
-	if wr:
-		wr.line_started.connect(func(t: String, _st: int) -> void: said.append(t))
+	# WREN's lines from the walk's start: after the full flight the sixth wake is calm enough that she
+	# calls Lumi home before this part begins (the short ending walk reaches it first).
+	var said: Array[String] = _wren
 	_check(Homeward.ends_here() and Homeward.ending_open(), "six stations awake: the ending is on offer")
 	for k: int in 120:
 		if str(ob.current().get("id", "")) == "ending_home":
@@ -1529,6 +1536,17 @@ static func _set_money(cubes: float, parts: float) -> void:
 	GameState.currencies["cubes"] = BigNum.from_float(maxf(cubes, 0.0))
 	GameState.currencies["parts"] = BigNum.from_float(maxf(parts, 0.0))
 	EventBus.currency_changed.emit("cubes", GameState.currencies["cubes"])
+
+
+## Keeps the cubes at `cap` while an "E without the price" check runs: the robots at the woken bases
+## sell bales all the time (x500 and more late on), and one sale between setting the money and the
+## tap could pay a small price (the workbench's 150 cubes). Returns the Callable to disconnect.
+static func _hold_short(cap: float) -> Callable:
+	var hold := func(cur: String, amt: BigNum) -> void:
+		if cur == "cubes" and amt.to_float() > cap:
+			GameState.currencies["cubes"] = BigNum.from_float(cap)
+	EventBus.currency_changed.connect(hold)
+	return hold
 
 
 # --- UI ----------------------------------------------------------------------------------------

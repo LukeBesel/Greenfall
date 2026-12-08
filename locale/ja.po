@@ -2123,7 +2123,7 @@ msgstr "むねのタンクがいっぱい。ビームをたどって、この基
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "胸がいっぱい。おうちへ帰ろう。ゴミ箱は高い煙の下だよ。"
 
-#: story/objectives.gd:1663 tools/walk_travel.gd:367
+#: story/objectives.gd:1663 tools/walk_travel.gd:373
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "ゴミのかたまりを、この基地のゴミ箱の横のはかりへ運ぼう。"
 
@@ -11953,8 +11953,8 @@ msgid "Build the shuttle"
 msgstr "シャトルを建てる"
 
 #: data/objectives.json:objectives[shuttle].desc
-msgid "Workbench, Build tab. It flies you to the next base."
-msgstr "作業台の「建てる」タブ。次の基地まで飛んでいける。"
+msgid "Workbench, Build tab. It flies you to Garden Row."
+msgstr "作業台の「建てる」タブ。ガーデン通りまで飛んでいける。"
 
 #: data/objectives.json:objectives[shuttle].lines
 msgid "Lumi, the Cradle still can't find the way down. Our signal is too weak."

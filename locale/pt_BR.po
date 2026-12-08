@@ -2129,7 +2129,7 @@ msgstr "Seu baú está cheio. Siga o feixe até a lixeira desta base."
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "Seu peito está cheio. Volte para casa: a lixeira fica embaixo da fumaça alta."
 
-#: story/objectives.gd:1663 tools/walk_travel.gd:367
+#: story/objectives.gd:1663 tools/walk_travel.gd:373
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "Leve seu fardo até a balança ao lado da lixeira desta base."
 
@@ -11970,8 +11970,8 @@ msgid "Build the shuttle"
 msgstr "Construa a nave"
 
 #: data/objectives.json:objectives[shuttle].desc
-msgid "Workbench, Build tab. It flies you to the next base."
-msgstr "Bancada, aba Construir. Ela leva você voando até a próxima base."
+msgid "Workbench, Build tab. It flies you to Garden Row."
+msgstr "Bancada, aba Construir. Ela leva você voando até a Rua dos Jardins."
 
 #: data/objectives.json:objectives[shuttle].lines
 msgid "Lumi, the Cradle still can't find the way down. Our signal is too weak."

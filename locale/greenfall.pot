@@ -2115,7 +2115,7 @@ msgstr ""
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr ""
 
-#: story/objectives.gd:1663 tools/walk_travel.gd:367
+#: story/objectives.gd:1663 tools/walk_travel.gd:373
 msgid "Carry your bale to this base's scale by its bin."
 msgstr ""
 
@@ -11792,7 +11792,7 @@ msgid "Build the shuttle"
 msgstr ""
 
 #: data/objectives.json:objectives[shuttle].desc
-msgid "Workbench, Build tab. It flies you to the next base."
+msgid "Workbench, Build tab. It flies you to Garden Row."
 msgstr ""
 
 #: data/objectives.json:objectives[shuttle].lines

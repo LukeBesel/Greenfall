@@ -2126,7 +2126,7 @@ msgstr "[Ýôûŕ çĥéšţ îš ƒûļļ. Fôļļôŵ ţĥé béàm ţô ţĥ�
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "[Ýôûŕ çĥéšţ îš ƒûļļ. Ĥéàð ĥômé: ţĥé bîñ îš ûñðéŕ ţĥé ţàļļ šmôķé. ~~~~~~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:1663 tools/walk_travel.gd:367
+#: story/objectives.gd:1663 tools/walk_travel.gd:373
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "[Çàŕŕý ýôûŕ bàļé ţô ţĥîš bàšé'š šçàļé bý îţš bîñ. ~~~~~~~~~~~~~~]"
 
@@ -11967,8 +11967,8 @@ msgid "Build the shuttle"
 msgstr "[Bûîļð ţĥé šĥûţţļé ~~~]"
 
 #: data/objectives.json:objectives[shuttle].desc
-msgid "Workbench, Build tab. It flies you to the next base."
-msgstr "[Ŵôŕķbéñçĥ, Bûîļð ţàb. Îţ ƒļîéš ýôû ţô ţĥé ñéxţ bàšé. ~~~~~~~~~~~~~~~]"
+msgid "Workbench, Build tab. It flies you to Garden Row."
+msgstr "[Ŵôŕķbéñçĥ, Bûîļð ţàb. Îţ ƒļîéš ýôû ţô Ĝàŕðéñ Ŕôŵ. ~~~~~~~~~~~~~~]"
 
 #: data/objectives.json:objectives[shuttle].lines
 msgid "Lumi, the Cradle still can't find the way down. Our signal is too weak."

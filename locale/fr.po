@@ -2129,7 +2129,7 @@ msgstr "Ton coffre est plein. Suis le rayon jusqu'à la benne de cette base."
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "Ton coffre est plein. Rentre à la maison : la poubelle est sous la grande fumée."
 
-#: story/objectives.gd:1663 tools/walk_travel.gd:367
+#: story/objectives.gd:1663 tools/walk_travel.gd:373
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "Porte ta balle à la balance près de la benne de cette base."
 
@@ -11970,8 +11970,8 @@ msgid "Build the shuttle"
 msgstr "Construis la navette"
 
 #: data/objectives.json:objectives[shuttle].desc
-msgid "Workbench, Build tab. It flies you to the next base."
-msgstr "Établi, onglet Construire. Elle t'emmène à la prochaine base."
+msgid "Workbench, Build tab. It flies you to Garden Row."
+msgstr "Établi, onglet Construire. Elle t'emmène à l'Allée des Jardins."
 
 #: data/objectives.json:objectives[shuttle].lines
 msgid "Lumi, the Cradle still can't find the way down. Our signal is too weak."
