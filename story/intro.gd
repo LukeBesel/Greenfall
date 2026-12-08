@@ -50,6 +50,7 @@ var _stage: SpaceStage
 var _fade: ColorRect
 var _title: Label
 var _title_sub: Label
+var _title_box: Control
 var _skip: Label
 var _battery: Control
 var _battery_pct: Label
@@ -132,6 +133,9 @@ const TABLE_PATH := "res://data/intro_shots.json"
 const FIRE_SHADER := preload("res://art/shaders/cine_fire.gdshader")
 ## Old --intro-from=N phases, as shot ids.
 const PHASE_SHOTS: Array[String] = ["planet", "storm", "apart", "sky", "impact", "hatch"]
+## [opening] The title card's ink and its line from the top of the 720p canvas.
+const TITLE_INK := Color(0.96, 0.92, 0.85)
+const TITLE_TOP: float = 104.0
 
 
 ## Builds the pod prop (also used after the intro as a landmark, and by the cinematic sets).
@@ -1161,13 +1165,17 @@ func _run_planet(lt: float, _u: float, _delta: float) -> void:
 func _cue_title_in() -> void:
 	_title.text = "GREENFALL"
 	var tw := _title.create_tween().set_parallel(true)
-	tw.tween_property(_title, "modulate:a", 1.0, 1.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tw.tween_property(_title, "modulate:a", 1.0, 2.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tw.tween_property(_title_sub, "modulate:a", 0.8, 1.8).set_delay(0.5)
+	# [opening] A slow rise of a few pixels while it is up: the card breathes instead of sitting still.
+	if _title_box:
+		_title_box.offset_top = TITLE_TOP + 6.0
+		tw.tween_property(_title_box, "offset_top", TITLE_TOP, 5.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 
 func _cue_title_out() -> void:
 	var tw := _title.create_tween().set_parallel(true)
-	tw.tween_property(_title, "modulate:a", 0.0, 1.1).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	tw.tween_property(_title, "modulate:a", 0.0, 1.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tw.tween_property(_title_sub, "modulate:a", 0.0, 0.8)
 
 
@@ -2340,14 +2348,21 @@ func _build_overlay() -> void:
 	# The title sits in the upper third, clear of the ark and the subtitle line.
 	var box := VBoxContainer.new()
 	box.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	box.offset_top = 104
+	box.offset_top = TITLE_TOP
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	box.add_theme_constant_override("separation", 2)
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(box)
-	_title = UITheme.label("", 64, Color(1, 1, 1))
+	# [opening] The title card: the same quiet, widely tracked Barlow as the loading screen (warm
+	# white, 36 px on the 720p canvas), so the load hands over to the film without a change of voice.
+	_title_box = box
+	_title = UITheme.label("", 36, TITLE_INK)
+	_title.add_theme_font_override("font", UITheme.face("semibold", 16))
+	_title.add_theme_font_size_override("font_size", 36)
 	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_title.add_theme_constant_override("outline_size", 0)
+	_title.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.35))
+	_title.add_theme_constant_override("shadow_offset_y", 2)
 	_title.modulate.a = 0.0
 	box.add_child(_title)
 	_title_sub = UITheme.label("", 16, Color(0.55, 1.0, 0.72))  # room for a tagline under the title; empty for now
