@@ -67,7 +67,7 @@ def film(d):
 	return hcat(cells, 240)
 
 
-def line(d, name, y0=0.2, y1=0.86):
+def line(d, name, y0=0.1, y1=0.94):
 	im = Image.open("%s/line_%s.png" % (d, name)).convert("RGB")
 	return im.crop((0, int(im.height * y0), im.width, int(im.height * y1)))
 
