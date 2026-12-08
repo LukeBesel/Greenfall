@@ -1,6 +1,9 @@
 class_name AllocationBoard
 extends VBoxContainer
-## Clean / Plant / Water juggle for Multibots, with bottleneck hints and presets.
+## Clean / Plant / Water juggle for Multibots, with bottleneck hints and presets. In the machine
+## screen look (ui/machine_kit.gd): three plain steel fields with the count, quiet buttons.
+
+const JOBS: Array = [["clean", "Clean"], ["plant", "Plant"], ["water", "Water"]]
 
 var fleet: Fleet
 var world: Node
@@ -9,43 +12,54 @@ var _hint: Label
 
 
 func _ready() -> void:
-	add_theme_constant_override("separation", 6)
-	add_child(UITheme.label(tr("ALLOCATION BOARD   ·   MULTIBOTS"), 16, UITheme.CREAM))
+	add_theme_constant_override("separation", 10)
+	add_child(MachineKit.eyebrow(tr("Multibot jobs")))
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 18)
+	row.add_theme_constant_override("separation", 8)
 	add_child(row)
-	for job: String in ["clean", "plant", "water"]:
+	for j: Array in JOBS:
+		var job: String = j[0]
+		var pc := PanelContainer.new()
+		pc.add_theme_stylebox_override("panel", MachineKit.fill(MachineKit.STEEL_DOWN, 3, 8))
+		pc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(pc)
 		var col := VBoxContainer.new()
-		row.add_child(col)
-		col.add_child(UITheme.label(job.to_upper(), 13, UITheme.MUTED))
-		var l := UITheme.label("0", 26, UITheme.CREAM)
+		col.add_theme_constant_override("separation", 4)
+		pc.add_child(col)
+		col.add_child(MachineKit.eyebrow(tr(str(j[1]))))
+		var l: Label = MachineKit.heading("0", 26)
 		col.add_child(l)
 		_counts[job] = l
-		var btns := HBoxContainer.new()
-		col.add_child(btns)
-		for other: String in ["clean", "plant", "water"]:
+		for o: Array in JOBS:
+			var other: String = o[0]
 			if other == job:
 				continue
 			var b := Button.new()
-			b.text = "→ %s" % other
-			b.custom_minimum_size = Vector2(80, 34)
+			b.text = "→ %s" % tr(str(o[1]))
+			MachineKit.quiet(b)
+			b.add_theme_font_size_override("font_size", 14)
+			b.custom_minimum_size = Vector2(0, 30)
 			b.pressed.connect(func() -> void:
 				if fleet.move_job(job, other):
 					Audio.play("click", 1.0, -8.0)
 				refresh())
-			btns.add_child(b)
+			col.add_child(b)
 	var presets := HBoxContainer.new()
+	presets.add_theme_constant_override("separation", 8)
 	add_child(presets)
 	for p: Array in [[tr("Clean Push"), 1.0, 0.0], [tr("Balanced"), 0.5, 0.3], [tr("Garden Mode"), 0.1, 0.45]]:
 		var b := Button.new()
 		b.text = p[0]
-		b.custom_minimum_size = Vector2(120, 36)
+		MachineKit.quiet(b)
+		b.add_theme_font_size_override("font_size", 15)
+		b.custom_minimum_size = Vector2(0, 34)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(func() -> void:
 			fleet.apply_preset(p[1], p[2])
 			Audio.play("click", 1.1, -8.0)
 			refresh())
 		presets.add_child(b)
-	_hint = UITheme.label("", 14, UITheme.GOLD)
+	_hint = MachineKit.text("", 14, MachineKit.MUTED)
 	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD
 	add_child(_hint)
 	refresh()

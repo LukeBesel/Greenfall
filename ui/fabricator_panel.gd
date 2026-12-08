@@ -1,27 +1,50 @@
 class_name FabricatorPanel
 extends VBoxContainer
-## [orbC] The Bot Fabricator's one panel (top of the workbench Bots tab once it is built): one
-## status line, one row per robot type with its share of the mix (- n +) and the cost of one robot,
-## and a Pause / Resume button. Nothing else (owner: simple UI, nothing busy).
+## [orbC] The Bot Fabricator's one panel (the Bot Bay's Fabricator category once it is built), in the
+## machine-screen look (ui/machine_kit.gd, docs/MACHINE_SCREENS.md): what it is making now with a
+## plain progress bar, how big the fleet is, the mix (one row per robot type: its cost and - n +)
+## and one Pause / Resume button. Nothing else (owner: simple UI, nothing busy).
 
 var fab: BotFabricator
+var _now: Label
+var _bar: Bar
 var _status: Label
 var _rows: VBoxContainer
 var _pause: Button
+var _paused_shown: int = -1
 var _counts: Dictionary = {}  # type -> Label
 var _t: float = 0.0
 
 
 func _ready() -> void:
 	add_theme_constant_override("separation", 10)
-	add_child(BenchKit.caps(tr("Bot Fabricator")))
-	_status = BenchKit.body("", UITheme.CREAM)
-	add_child(_status)
-	add_child(BenchKit.body(tr("Mix: how many of each it builds in turn. New robots go to the hub that needs them most."), UITheme.MUTED, BenchKit.SMALL_SIZE))
+	# What it is making now, how big the fleet is, and how far along this robot is.
+	var top := HBoxContainer.new()
+	top.add_theme_constant_override("separation", 10)
+	add_child(top)
+	_now = MachineKit.heading("", 20)
+	_now.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_now.custom_minimum_size.x = 120
+	_now.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(_now)
+	_status = MachineKit.text("", 14, MachineKit.MUTED)
+	_status.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	top.add_child(_status)
+	_bar = Bar.new()
+	add_child(_bar)
+	# The mix: how many of each it builds in turn.
+	var mix: Label = MachineKit.text(tr("Mix: how many of each it builds in turn. New robots go to the hub that needs them most."), 14, MachineKit.MUTED)
+	mix.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	mix.custom_minimum_size.x = 120
+	mix.add_theme_constant_override("line_spacing", -2)
+	add_child(mix)
 	_rows = VBoxContainer.new()
-	_rows.add_theme_constant_override("separation", 6)
+	_rows.add_theme_constant_override("separation", 4)
 	add_child(_rows)
-	_pause = BenchKit.soft_button("")
+	# The one control.
+	_pause = Button.new()
+	_pause.custom_minimum_size = Vector2(0, 44)
+	_pause.focus_mode = Control.FOCUS_ALL
 	_pause.pressed.connect(func() -> void:
 		if fab:
 			fab.set_paused(not fab.paused())
@@ -37,29 +60,39 @@ func _build_rows() -> void:
 		c.queue_free()
 	_counts.clear()
 	for t: String in BotFabricator.types():
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 8)
+		var row := PanelContainer.new()
+		row.add_theme_stylebox_override("panel", MachineKit.fill(MachineKit.STEEL_DOWN, 3, 6))
 		_rows.add_child(row)
-		var nm: Label = BenchKit.body(tr(str(Economy.robots.get(t, {}).get("name", t))), UITheme.CREAM)
+		var hb := HBoxContainer.new()
+		hb.add_theme_constant_override("separation", 8)
+		row.add_child(hb)
+		var nm: Label = MachineKit.heading(tr(str(Economy.robots.get(t, {}).get("name", t))), 17)
 		nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row.add_child(nm)
-		var c: Dictionary = BotFabricator.robot_cost(t)
-		var cost := BenchKit.CostRow.new(18, 16)
-		cost.set_cost(c)
-		row.add_child(cost)
-		row.add_child(_step_button("-", t, -1))
-		var n: Label = BenchKit.body("0", Color.WHITE)
+		nm.clip_text = true
+		nm.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		hb.add_child(nm)
+		hb.add_child(cost_row(BotFabricator.robot_cost(t)))
+		var sp := Control.new()
+		sp.custom_minimum_size = Vector2(6, 0)
+		hb.add_child(sp)
+		hb.add_child(_step_button("-", t, -1))
+		var n: Label = MachineKit.heading("0", 18)
 		n.custom_minimum_size.x = 28
 		n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		row.add_child(n)
+		n.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		hb.add_child(n)
 		_counts[t] = n
-		row.add_child(_step_button("+", t, 1))
+		hb.add_child(_step_button("+", t, 1))
 
 
 func _step_button(text: String, t: String, d: int) -> Button:
-	var b := BenchKit.soft_button(text)
+	var b := Button.new()
+	b.text = text
+	MachineKit.quiet(b)
+	b.add_theme_font_size_override("font_size", 18)
+	b.custom_minimum_size = Vector2(36, 32)
 	b.size_flags_horizontal = Control.SIZE_SHRINK_END
-	b.custom_minimum_size.x = 44
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	b.pressed.connect(func() -> void:
 		if fab:
 			fab.set_weight(t, fab.weight(t) + d)
@@ -68,13 +101,59 @@ func _step_button(text: String, t: String, d: int) -> Button:
 	return b
 
 
+## A quiet price: currency icon and the number, muted (red where you are short).
+static func cost_row(cost: Dictionary) -> HBoxContainer:
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 4)
+	hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var f: Dictionary = Currencies.fold(cost)
+	var any: bool = false
+	for id: String in Currencies.IDS:
+		var v: float = float(f.get(id, 0.0))
+		if v <= 0.0:
+			continue
+		if any:
+			var g := Control.new()
+			g.custom_minimum_size = Vector2(6, 0)
+			hb.add_child(g)
+		any = true
+		var ok: bool = GameState.can_afford(id, BigNum.from_float(v))
+		var ic := CurrencyIcon.new(id, 16, Color(CurrencyIcon.tint(id), 0.8))
+		ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		hb.add_child(ic)
+		var l: Label = MachineKit.text(Settings.fmt(BigNum.from_float(ceilf(v - 0.0001))), 15, MachineKit.MUTED if ok else MachineKit.RED, MachineKit.head_font())
+		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		hb.add_child(l)
+	return hb
+
+
 func refresh() -> void:
 	if fab == null or _status == null:
 		return
-	_status.text = fab.status_line()
+	var st: Dictionary = BotFabricator.state(fab.planet_id)
+	var cur: String = str(st.get("cur", ""))
+	var making: bool = cur != "" and not fab.paused()
+	if making:
+		_now.text = tr("Building a %s, %d%%") % [tr(str(Economy.robots.get(cur, {}).get("name", cur))), int(float(st.get("t", 0.0)) * 100.0)]
+		_bar.frac = clampf(float(st.get("t", 0.0)), 0.0, 1.0)
+	else:
+		_now.text = tr(fab.status) if fab.status != "" else (tr("Paused.") if fab.paused() else "")
+		_bar.frac = 0.0
+	_now.modulate.a = 1.0 if _now.text != "" else 0.0
+	_bar.dim = not making
+	_bar.queue_redraw()
+	_status.text = tr("Fleet %d / %d") % [fab.fleet_size(), fab.cap]
 	for t: String in _counts:
 		(_counts[t] as Label).text = str(fab.weight(t))
-	_pause.text = tr("Resume") if fab.paused() else tr("Pause")
+	var p: int = 1 if fab.paused() else 0
+	if p != _paused_shown:  # restyle only on a change (no flicker under the cursor)
+		_paused_shown = p
+		_pause.text = tr("Resume") if p == 1 else tr("Pause")
+		if p == 1:
+			MachineKit.primary(_pause)  # paused: starting it again is the thing to press
+		else:
+			MachineKit.quiet(_pause)
+			_pause.add_theme_font_size_override("font_size", 17)
 
 
 func _process(delta: float) -> void:
@@ -82,3 +161,20 @@ func _process(delta: float) -> void:
 	if _t >= 0.5:
 		_t = 0.0
 		refresh()
+
+
+## A plain progress bar: a cream fill in an inset steel groove.
+class Bar extends Control:
+	var frac: float = 0.0
+	var dim: bool = false
+
+	func _init() -> void:
+		custom_minimum_size = Vector2(0, 8)
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _draw() -> void:
+		var r := Rect2(Vector2.ZERO, size)
+		draw_style_box(MachineKit.fill(MachineKit.STEEL_DOWN, 3, 0, MachineKit.SEAM), r)
+		if frac > 0.0:
+			var w: float = maxf((size.x - 2.0) * frac, 4.0)
+			draw_style_box(MachineKit.fill(Color(MachineKit.CREAM, 0.45 if dim else 0.85), 2, 0), Rect2(1.0, 1.0, w, size.y - 2.0))
