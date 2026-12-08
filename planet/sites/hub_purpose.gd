@@ -17,7 +17,9 @@ extends Node
 signal woke(site: int)
 
 const POLL_S: float = 0.5
-const BEACON_H: float = 110.0
+## A woken landmark's gold glow: a short soft cone on the landmark itself. (It was a 110 m column:
+## a second beam beside the card's, and over every woken base for good.)
+const BEACON_H: float = 7.0
 const LANDMARK_REACH_M: float = 11.0  # how near the landmark's foot E wakes it
 const GOLD := Color(1.0, 0.82, 0.42)
 const TEAL := Color(0.47, 0.86, 0.78)
@@ -520,7 +522,11 @@ func _refresh() -> void:
 	if not lm.is_empty():
 		_spot.global_position = lm["pos"]
 	var ready_now: bool = far and not lm.is_empty() and can_wake(site)
-	_way.set_target(lm["pos"] if ready_now else null)
+	# One beam at a time: the card's beam (Objectives) stands on the landmark on the wake step. This
+	# base's own beam draws only when the card's beam is not drawn at all (a base off the card's road).
+	var ob: Objectives = so.w.get("objectives") as Objectives
+	var card_beam: bool = ob != null and ob.waypoint_target() is Vector3
+	_way.set_target(lm["pos"] if ready_now and not card_beam else null)
 	_show_beacon(far and not lm.is_empty() and HubPlan.woken(site), lm)
 	_show_mark(far and not lm.is_empty() and not HubPlan.woken(site), lm)
 	# The card.
@@ -596,9 +602,11 @@ func _show_beacon(on: bool, lm: Dictionary) -> void:
 
 ## [v10base] Owner playtest 3 #101 ("Dig landmark out but there is no landmark"): the landmark
 ## stands 50 m off in the ruined town, broken and dark, and nothing marked it until the hexes were
-## done. While it sleeps a big teal pin bobs over its top on a tall thin light, so it can be seen
-## from the pad over the roofs from the moment Lumi lands. (The gold beacon is the woken one.)
-const MARK_H: float = 70.0
+## done. While it sleeps a big teal pin bobs over its top on a short glow, so it can be seen
+## from the pad over the roofs from the moment Lumi lands. (The gold glow is the woken one.)
+## Neither is a beam: the one beam is the card's (story/waypoint.gd).
+## A short teal glow under the pin. (It was a 70 m column: a second beam beside the card's.)
+const MARK_H: float = 5.0
 var _mark: Node3D
 var _mark_site: int = -1
 
