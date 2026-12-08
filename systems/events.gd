@@ -322,6 +322,10 @@ func start(id: String, force: bool = false) -> bool:
 		_clear_props()
 		active = {}
 		return false
+	# The running event itself is not saved (its props and timers live in the scene). Its start
+	# sets the wait for the next one, or a save made now would load with the countdown still at
+	# zero and start a new event the moment the game opens. _finish sets it again from the end.
+	persist_state()["next_in"] = next_delay(rng.randf(), sched())
 	if active.get("pos") is Vector3:
 		arg = compass_label((active["pos"] as Vector3) - world.patch.global_position)
 	if id == "robot_hiccup":
