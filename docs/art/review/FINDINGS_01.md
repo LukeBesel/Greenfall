@@ -74,3 +74,20 @@ weight). I will review on your first push.
 3. Verdance from orbit is a brown blotch-noise texture. `film_ark_006910`
 4. Landing shots: the camera clips through the pod (half the frame is the pod's side) and Lumi is centre-cropped at the knees. `film_impact_009714`
 5. The murals and bunting are in the film's hero shot of the bench; the battery read-out top left is red on tan and unreadable. `film_bench_mid`
+
+## Addendum (travel walk frames, `travel_*.jpg`): screens and far bases, seen after the first send
+G7 Screens (these now rank above the list above):
+- S1. Workbench and Bot Bay: cyan holo corner brackets and scan lines on see-through glass over a busy, bright world; text is hard to read
+  and the world fights it. Graphite panel, hairline, world dimmed and blurred behind (bible 7). `travel_3_bench_rocket`, `travel_botbay_open_9`
+- S2. Three accents in one panel: orange selected row, green action button, cyan frame, plus green "You can buy this now!". One amber. `travel_botbay_open_9`
+- S3. Three panel styles: workbench (cyan brackets), rocket picker (opaque green-tinted card, teal Fly buttons), Locker (a bar and a card,
+  no frame). One panel language. `travel_picker_2`, `travel_locker_open_9`
+- S4. Five messages at once: goal card, base task card, prompt, "HEX CLEAN" label and a toast, with the task card over the base's name
+  sign. `travel_botbay_robot_9`, `travel_outpost_step_7` (and "Rocket piece: Se%d Stock": a format string on screen)
+- S5. The workbench has no picture of the thing being bought; the list is words and a star icon. Show the rocket / robot, lit like the world.
+A3 Bases:
+- B1. A large glowing teal floor or water sheet beside the far pad at night: the brightest thing in the frame and no known material. `travel_2_station_card`
+- B2. Bot Bay: a white box with heavy black outlines and a flat blue trim: reads cel-shaded beside the shuttle. `travel_botbay_robot_9`
+- B3. Night at the far pads: paving goes to black blotches; no lamp pools at bench, bay or rocket. `travel_2_station_card`, `travel_locker_open_9`
+Good, keep: the landmark yard at Signal Heights (dark wet ground, hazard paint, rusted mast, named junk in heaps) is the closest frame in the
+game to the target picture. Use it as the in-game reference for ground and junk. `travel_landmark_8`
