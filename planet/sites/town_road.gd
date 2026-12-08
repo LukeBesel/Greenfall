@@ -16,7 +16,7 @@ static func material(cells: SphereCells, state_w: int, paving: bool = false, see
 	m.set_shader_parameter("surf_alb", AssetLib.tex(id, "diff"))
 	m.set_shader_parameter("surf_nrm", AssetLib.tex(id, "nor_gl"))
 	m.set_shader_parameter("tex_scale", 0.45 if paving else 0.22)
-	m.set_shader_parameter("tint", Color(0.33, 0.32, 0.305) if paving else Color(0.25, 0.25, 0.262))
+	m.set_shader_parameter("tint", Color(0.33, 0.3, 0.285) if paving else Color(0.27, 0.25, 0.235))  # warm greys (docs/ART_DIRECTION.md 2: asphalt #55453d, paving #8c7671)
 	m.set_shader_parameter("paving", 1.0 if paving else 0.0)
 	m.set_shader_parameter("state_w", state_w)
 	m.set_shader_parameter("pos_seed", Vector3(float(seed_v % 977), 0.0, float(seed_v % 613)))
