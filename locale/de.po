@@ -2281,31 +2281,31 @@ msgstr "CRADLE"
 msgid "WE'LL BE BACK"
 msgstr "WIR KOMMEN WIEDER"
 
-#: story/verdance_ending.gd:37
+#: story/verdance_ending.gd:45
 msgid "Lumi. Put the scoop down a moment. Look up."
 msgstr "Lumi. Leg die Schaufel kurz hin. Schau nach oben."
 
-#: story/verdance_ending.gd:38
-msgid "That light is me. The engines took a long time to mend."
-msgstr "Das Licht dort bin ich. Die Triebwerke zu flicken hat lange gedauert."
+#: story/verdance_ending.gd:46
+msgid "That is me, Lumi. The engines took a long time to mend."
+msgstr "Das bin ich, Lumi. Die Triebwerke zu flicken hat lange gedauert."
 
-#: story/verdance_ending.gd:39
+#: story/verdance_ending.gd:47
 msgid "There is green down there now. Enough to come home to."
 msgstr "Da unten ist jetzt Grün. Genug, um heimzukommen."
 
-#: story/verdance_ending.gd:40
-msgid "Three hundred years I saw nothing grow. Then you fell with one tray of seedlings."
-msgstr "Dreihundert Jahre sah ich nichts wachsen. Dann bist du gefallen, mit einer Schale Setzlinge."
+#: story/verdance_ending.gd:48
+msgid "For three hundred years nothing grew. Then you fell."
+msgstr "Dreihundert Jahre lang wuchs nichts. Dann bist du gefallen."
 
-#: story/verdance_ending.gd:41
-msgid "The Settlers are waking. The first thing they will see is what you did."
-msgstr "Die Siedler wachen auf. Als Erstes sehen sie, was du getan hast."
+#: story/verdance_ending.gd:49
+msgid "The Settlers are waking. They will see what you did."
+msgstr "Die Siedler wachen auf. Sie werden sehen, was du getan hast."
 
-#: story/verdance_ending.gd:42
+#: story/verdance_ending.gd:50
 msgid "Welcome home, Lumi."
 msgstr "Willkommen zu Hause, Lumi."
 
-#: story/verdance_ending.gd:44
+#: story/verdance_ending.gd:52
 msgid "The Cradle is home. Verdance is yours to keep cleaning for as long as you like."
 msgstr "Die Cradle ist zu Hause. Räum Verdance weiter auf, so lange du magst."
 
@@ -16705,6 +16705,15 @@ msgstr "Dieser Portalkran verschrottete die Bergbauflotte, als das Geld ausging.
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Eine Rostwelt, grün. Die alten Kräne haben Blumen zu ihren Füßen. Die Bücher sind geschlossen, {name}. Wir haben sie ausgeglichen."
+
+#~ msgid "That light is me. The engines took a long time to mend."
+#~ msgstr "Das Licht dort bin ich. Die Triebwerke zu flicken hat lange gedauert."
+
+#~ msgid "Three hundred years I saw nothing grow. Then you fell with one tray of seedlings."
+#~ msgstr "Dreihundert Jahre sah ich nichts wachsen. Dann bist du gefallen, mit einer Schale Setzlinge."
+
+#~ msgid "The Settlers are waking. The first thing they will see is what you did."
+#~ msgstr "Die Siedler wachen auf. Als Erstes sehen sie, was du getan hast."
 
 #~ msgid "While you were away, your robots earned %s cubes."
 #~ msgstr "Während du weg warst, haben deine Roboter %s Würfel verdient."

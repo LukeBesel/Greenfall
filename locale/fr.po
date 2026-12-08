@@ -2281,31 +2281,31 @@ msgstr "CRADLE"
 msgid "WE'LL BE BACK"
 msgstr "NOUS REVIENDRONS"
 
-#: story/verdance_ending.gd:37
+#: story/verdance_ending.gd:45
 msgid "Lumi. Put the scoop down a moment. Look up."
 msgstr "Lumi. Pose la pelle un instant. Regarde en haut."
 
-#: story/verdance_ending.gd:38
-msgid "That light is me. The engines took a long time to mend."
-msgstr "Cette lumière, c'est moi. Réparer les moteurs a pris longtemps."
+#: story/verdance_ending.gd:46
+msgid "That is me, Lumi. The engines took a long time to mend."
+msgstr "C'est moi, Lumi. Réparer les moteurs a pris longtemps."
 
-#: story/verdance_ending.gd:39
+#: story/verdance_ending.gd:47
 msgid "There is green down there now. Enough to come home to."
 msgstr "Il y a du vert en bas, maintenant. Assez pour rentrer à la maison."
 
-#: story/verdance_ending.gd:40
-msgid "Three hundred years I saw nothing grow. Then you fell with one tray of seedlings."
-msgstr "Trois cents ans sans rien voir pousser. Puis tu es tombé, avec un seul plateau de jeunes pousses."
+#: story/verdance_ending.gd:48
+msgid "For three hundred years nothing grew. Then you fell."
+msgstr "Pendant trois cents ans, rien n'a poussé. Puis tu es tombé."
 
-#: story/verdance_ending.gd:41
-msgid "The Settlers are waking. The first thing they will see is what you did."
-msgstr "Les Colons se réveillent. La première chose qu'ils verront, c'est ce que tu as fait."
+#: story/verdance_ending.gd:49
+msgid "The Settlers are waking. They will see what you did."
+msgstr "Les Colons se réveillent. Ils verront ce que tu as fait."
 
-#: story/verdance_ending.gd:42
+#: story/verdance_ending.gd:50
 msgid "Welcome home, Lumi."
 msgstr "Bienvenue à la maison, Lumi."
 
-#: story/verdance_ending.gd:44
+#: story/verdance_ending.gd:52
 msgid "The Cradle is home. Verdance is yours to keep cleaning for as long as you like."
 msgstr "Le Cradle est rentré. Continue de nettoyer Verdance aussi longtemps que tu veux."
 
@@ -16705,6 +16705,15 @@ msgstr "Ce portique a mis à la casse la flotte minière quand l'argent a manqu�
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Un monde de rouille, vert. Les vieilles grues ont des fleurs à leurs pieds. Les comptes sont clos, {name}. Nous les avons équilibrés."
+
+#~ msgid "That light is me. The engines took a long time to mend."
+#~ msgstr "Cette lumière, c'est moi. Réparer les moteurs a pris longtemps."
+
+#~ msgid "Three hundred years I saw nothing grow. Then you fell with one tray of seedlings."
+#~ msgstr "Trois cents ans sans rien voir pousser. Puis tu es tombé, avec un seul plateau de jeunes pousses."
+
+#~ msgid "The Settlers are waking. The first thing they will see is what you did."
+#~ msgstr "Les Colons se réveillent. La première chose qu'ils verront, c'est ce que tu as fait."
 
 #~ msgid "While you were away, your robots earned %s cubes."
 #~ msgstr "Pendant ton absence, tes robots ont gagné %s cubes."

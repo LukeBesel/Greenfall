@@ -2275,31 +2275,31 @@ msgstr "Cradle号"
 msgid "WE'LL BE BACK"
 msgstr "我们会回来的"
 
-#: story/verdance_ending.gd:37
+#: story/verdance_ending.gd:45
 msgid "Lumi. Put the scoop down a moment. Look up."
 msgstr "Lumi，先把铲子放下。抬头看。"
 
-#: story/verdance_ending.gd:38
-msgid "That light is me. The engines took a long time to mend."
-msgstr "那道光就是我。修好引擎花了很久。"
+#: story/verdance_ending.gd:46
+msgid "That is me, Lumi. The engines took a long time to mend."
+msgstr "那是我，Lumi。修好引擎花了很久。"
 
-#: story/verdance_ending.gd:39
+#: story/verdance_ending.gd:47
 msgid "There is green down there now. Enough to come home to."
 msgstr "下面现在有绿色了。足够让我们回家了。"
 
-#: story/verdance_ending.gd:40
-msgid "Three hundred years I saw nothing grow. Then you fell with one tray of seedlings."
-msgstr "三百年，我没见过一点东西生长。然后你带着一盘幼苗掉了下去。"
+#: story/verdance_ending.gd:48
+msgid "For three hundred years nothing grew. Then you fell."
+msgstr "三百年里，什么都没有生长。然后你掉了下去。"
 
-#: story/verdance_ending.gd:41
-msgid "The Settlers are waking. The first thing they will see is what you did."
-msgstr "定居者们正在醒来。他们第一眼看到的，就是你做的这一切。"
+#: story/verdance_ending.gd:49
+msgid "The Settlers are waking. They will see what you did."
+msgstr "定居者们正在醒来。他们会看到你做的一切。"
 
-#: story/verdance_ending.gd:42
+#: story/verdance_ending.gd:50
 msgid "Welcome home, Lumi."
 msgstr "欢迎回家，Lumi。"
 
-#: story/verdance_ending.gd:44
+#: story/verdance_ending.gd:52
 msgid "The Cradle is home. Verdance is yours to keep cleaning for as long as you like."
 msgstr "Cradle号到家了。Verdance 交给你了，想清理多久都可以。"
 
@@ -16688,6 +16688,15 @@ msgstr "资金耗尽时，那座龙门吊把采矿船队拆成了废铁。方舟
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了，{name}。我们把它平了。"
+
+#~ msgid "That light is me. The engines took a long time to mend."
+#~ msgstr "那道光就是我。修好引擎花了很久。"
+
+#~ msgid "Three hundred years I saw nothing grow. Then you fell with one tray of seedlings."
+#~ msgstr "三百年，我没见过一点东西生长。然后你带着一盘幼苗掉了下去。"
+
+#~ msgid "The Settlers are waking. The first thing they will see is what you did."
+#~ msgstr "定居者们正在醒来。他们第一眼看到的，就是你做的这一切。"
 
 #~ msgid "While you were away, your robots earned %s cubes."
 #~ msgstr "你不在的时候，机器人赚了 %s 个方块。"

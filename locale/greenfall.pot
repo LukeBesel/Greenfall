@@ -2267,31 +2267,31 @@ msgstr ""
 msgid "WE'LL BE BACK"
 msgstr ""
 
-#: story/verdance_ending.gd:37
+#: story/verdance_ending.gd:45
 msgid "Lumi. Put the scoop down a moment. Look up."
 msgstr ""
 
-#: story/verdance_ending.gd:38
-msgid "That light is me. The engines took a long time to mend."
+#: story/verdance_ending.gd:46
+msgid "That is me, Lumi. The engines took a long time to mend."
 msgstr ""
 
-#: story/verdance_ending.gd:39
+#: story/verdance_ending.gd:47
 msgid "There is green down there now. Enough to come home to."
 msgstr ""
 
-#: story/verdance_ending.gd:40
-msgid "Three hundred years I saw nothing grow. Then you fell with one tray of seedlings."
+#: story/verdance_ending.gd:48
+msgid "For three hundred years nothing grew. Then you fell."
 msgstr ""
 
-#: story/verdance_ending.gd:41
-msgid "The Settlers are waking. The first thing they will see is what you did."
+#: story/verdance_ending.gd:49
+msgid "The Settlers are waking. They will see what you did."
 msgstr ""
 
-#: story/verdance_ending.gd:42
+#: story/verdance_ending.gd:50
 msgid "Welcome home, Lumi."
 msgstr ""
 
-#: story/verdance_ending.gd:44
+#: story/verdance_ending.gd:52
 msgid "The Cradle is home. Verdance is yours to keep cleaning for as long as you like."
 msgstr ""
 

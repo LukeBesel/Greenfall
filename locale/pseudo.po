@@ -2278,31 +2278,31 @@ msgstr "[ÇŔÀÐĻÉ ~]"
 msgid "WE'LL BE BACK"
 msgstr "[ŴÉ'ĻĻ BÉ BÀÇĶ ~~]"
 
-#: story/verdance_ending.gd:37
+#: story/verdance_ending.gd:45
 msgid "Lumi. Put the scoop down a moment. Look up."
 msgstr "[Ļûmî. Þûţ ţĥé šçôôþ ðôŵñ à môméñţ. Ļôôķ ûþ. ~~~~~~~~~~~~]"
 
-#: story/verdance_ending.gd:38
-msgid "That light is me. The engines took a long time to mend."
-msgstr "[Ţĥàţ ļîĝĥţ îš mé. Ţĥé éñĝîñéš ţôôķ à ļôñĝ ţîmé ţô méñð. ~~~~~~~~~~~~~~~~]"
+#: story/verdance_ending.gd:46
+msgid "That is me, Lumi. The engines took a long time to mend."
+msgstr "[Ţĥàţ îš mé, Ļûmî. Ţĥé éñĝîñéš ţôôķ à ļôñĝ ţîmé ţô méñð. ~~~~~~~~~~~~~~~~]"
 
-#: story/verdance_ending.gd:39
+#: story/verdance_ending.gd:47
 msgid "There is green down there now. Enough to come home to."
 msgstr "[Ţĥéŕé îš ĝŕééñ ðôŵñ ţĥéŕé ñôŵ. Éñôûĝĥ ţô çômé ĥômé ţô. ~~~~~~~~~~~~~~~~]"
 
-#: story/verdance_ending.gd:40
-msgid "Three hundred years I saw nothing grow. Then you fell with one tray of seedlings."
-msgstr "[Ţĥŕéé ĥûñðŕéð ýéàŕš Î šàŵ ñôţĥîñĝ ĝŕôŵ. Ţĥéñ ýôû ƒéļļ ŵîţĥ ôñé ţŕàý ôƒ šééðļîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+#: story/verdance_ending.gd:48
+msgid "For three hundred years nothing grew. Then you fell."
+msgstr "[Fôŕ ţĥŕéé ĥûñðŕéð ýéàŕš ñôţĥîñĝ ĝŕéŵ. Ţĥéñ ýôû ƒéļļ. ~~~~~~~~~~~~~~~]"
 
-#: story/verdance_ending.gd:41
-msgid "The Settlers are waking. The first thing they will see is what you did."
-msgstr "[Ţĥé Šéţţļéŕš àŕé ŵàķîñĝ. Ţĥé ƒîŕšţ ţĥîñĝ ţĥéý ŵîļļ šéé îš ŵĥàţ ýôû ðîð. ~~~~~~~~~~~~~~~~~~~~~~]"
+#: story/verdance_ending.gd:49
+msgid "The Settlers are waking. They will see what you did."
+msgstr "[Ţĥé Šéţţļéŕš àŕé ŵàķîñĝ. Ţĥéý ŵîļļ šéé ŵĥàţ ýôû ðîð. ~~~~~~~~~~~~~~~]"
 
-#: story/verdance_ending.gd:42
+#: story/verdance_ending.gd:50
 msgid "Welcome home, Lumi."
 msgstr "[Ŵéļçômé ĥômé, Ļûmî. ~~~~]"
 
-#: story/verdance_ending.gd:44
+#: story/verdance_ending.gd:52
 msgid "The Cradle is home. Verdance is yours to keep cleaning for as long as you like."
 msgstr "[Ţĥé Çŕàðļé îš ĥômé. Véŕðàñçé îš ýôûŕš ţô ķééþ çļéàñîñĝ ƒôŕ àš ļôñĝ àš ýôû ļîķé. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
 

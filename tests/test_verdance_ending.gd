@@ -14,7 +14,7 @@ func test_lines_are_in_order_and_never_overlap() -> void:
 func test_lines_are_short_and_end_on_verdance() -> void:
 	for l: Array in VerdanceEnding.LINES + [[0.0, VerdanceEnding.AFTER_TOAST, 0.0]]:
 		var text: String = str(l[1])
-		assert_lt(text.length(), 90, "a line a child can read in one go: %s" % text)
+		assert_lte(text.length(), 60 if text != VerdanceEnding.AFTER_TOAST else 90, "WREN: one line of 60 characters or fewer (docs/ART_DIRECTION.md): %s" % text)
 		for word: String in ["Ochre", "Tidewell", "Rime", "Anvil", "continued", "update", "next planet", "next world"]:
 			assert_false(text.contains(word), "the ending points nowhere else (%s): %s" % [word, text])
 	assert_true(str(VerdanceEnding.LINES[-1][1]).contains("home"), "the last line brings Lumi home")
@@ -26,12 +26,13 @@ func test_shots_run_in_order_and_cover_the_film() -> void:
 		assert_gt(float(VerdanceEnding.SHOTS[i][1]), float(VerdanceEnding.SHOTS[i - 1][1]) + 3.0, "no shot shorter than three seconds")
 	assert_eq(VerdanceEnding.shot_at(0.0), 0)
 	assert_eq(VerdanceEnding.shot_at(VerdanceEnding.TOTAL), VerdanceEnding.SHOTS.size() - 1)
-	assert_lt(VerdanceEnding.FADE_AT + 2.0, VerdanceEnding.TOTAL + 0.01, "the fade is over when the film ends")
+	assert_lt(VerdanceEnding.FADE_AT + 1.8, VerdanceEnding.TITLE_AT + 1.4, "the title stands on black")
+	assert_lt(VerdanceEnding.TITLE_AT + 3.0, VerdanceEnding.TOTAL, "the title is up long enough to read")
 
 
 func test_the_ark_comes_down_once_and_comes_to_rest() -> void:
 	var prev: float = -1.0
-	for i: int in 87:
+	for i: int in 91:
 		var k: float = VerdanceEnding.descent_k(i * 0.5)
 		assert_gte(k, prev, "the ark never goes back up (%.1f s)" % (i * 0.5))
 		prev = k

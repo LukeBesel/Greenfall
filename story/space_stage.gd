@@ -292,7 +292,7 @@ func _build_vault() -> void:
 	var cap := _mesh(root, ProcMesh.torus(VAULT_R - 0.08, VAULT_R + 0.12, 64, 6), orange, Vector3(0, 1.0, 0))
 	cap.scale = Vector3(1, 0.6, 1)
 	# [g8film] The seed drawers: three even rows of drawer fronts all the way round (seams between
-	# them, a pull bar and one small status light each, all the same pale green: every drawer is
+	# them, a pull bar and one small status light each, all the same warm white: every drawer is
 	# alive). It was a scatter of lit dashes in three colours, which read as decoration.
 	var seam := StandardMaterial3D.new()
 	seam.albedo_color = Color(0.3, 0.31, 0.32)
@@ -321,7 +321,7 @@ func _build_vault() -> void:
 	bar_m.albedo_color = Color(0.62, 0.63, 0.64)
 	bar_m.metallic = 0.6
 	bar_m.roughness = 0.35
-	var lamp_m: StandardMaterial3D = Mats.lamp(Color(0.72, 0.95, 0.74), 0.6)
+	var lamp_m: StandardMaterial3D = Mats.lamp(Color(1.0, 0.79, 0.54), 0.6)  # warm: no green lamps on machines (docs/ART_DIRECTION.md)
 	_vault_drawers.append(lamp_m)
 	for part: Array in [[Vector3(0.16, 0.018, 0.03), bar_xf, bar_m], [Vector3(0.012, 0.72, 0.03), post_xf, seam], [Vector3(0.03, 0.012, 0.02), lamp_xf, lamp_m]]:
 		var bm := BoxMesh.new()
@@ -1087,7 +1087,7 @@ func glass_burst(pos: Vector3, dir: Vector3, count: int, speed: float, size_: fl
 func leaf(pos: Vector3, vel: Vector3) -> void:
 	var holder: Node3D = _sets[_set] if _sets.has(_set) else _sets["space"]
 	if _leaf_mat == null:
-		_leaf_mat = Mats.lamp(Color(0.35, 0.8, 0.4), 0.35)  # [g8film] was 1.3: the leaves glowed like lamps
+		_leaf_mat = Mats.lamp(Color(0.35, 0.8, 0.4), 0.08)  # [g8film] was 1.3: the leaves glowed like lamps
 		_leaf_mat.albedo_color = Color(0.3, 0.62, 0.28)
 		_leaf_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	var d := MeshInstance3D.new()

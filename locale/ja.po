@@ -2275,31 +2275,31 @@ msgstr "Cradle号"
 msgid "WE'LL BE BACK"
 msgstr "また帰ってくる"
 
-#: story/verdance_ending.gd:37
+#: story/verdance_ending.gd:45
 msgid "Lumi. Put the scoop down a moment. Look up."
 msgstr "Lumi。少しスコップを置いて。空を見て。"
 
-#: story/verdance_ending.gd:38
-msgid "That light is me. The engines took a long time to mend."
-msgstr "あの光は、わたし。エンジンを直すのに長くかかった。"
+#: story/verdance_ending.gd:46
+msgid "That is me, Lumi. The engines took a long time to mend."
+msgstr "あれは、わたし。Lumi、エンジンを直すのに長くかかった。"
 
-#: story/verdance_ending.gd:39
+#: story/verdance_ending.gd:47
 msgid "There is green down there now. Enough to come home to."
 msgstr "いま、下には緑がある。帰ってこられるだけの緑が。"
 
-#: story/verdance_ending.gd:40
-msgid "Three hundred years I saw nothing grow. Then you fell with one tray of seedlings."
-msgstr "三百年、何も育つのを見なかった。そこへあなたが落ちていった。苗のトレーをひとつ抱えて。"
+#: story/verdance_ending.gd:48
+msgid "For three hundred years nothing grew. Then you fell."
+msgstr "三百年、何も育たなかった。そこへあなたが落ちていった。"
 
-#: story/verdance_ending.gd:41
-msgid "The Settlers are waking. The first thing they will see is what you did."
-msgstr "入植者たちが目を覚ます。最初に目にするのは、あなたがしたこと。"
+#: story/verdance_ending.gd:49
+msgid "The Settlers are waking. They will see what you did."
+msgstr "入植者たちが目を覚ます。あなたのしたことを見るでしょう。"
 
-#: story/verdance_ending.gd:42
+#: story/verdance_ending.gd:50
 msgid "Welcome home, Lumi."
 msgstr "おかえり、Lumi。"
 
-#: story/verdance_ending.gd:44
+#: story/verdance_ending.gd:52
 msgid "The Cradle is home. Verdance is yours to keep cleaning for as long as you like."
 msgstr "Cradle号が帰還した。好きなだけ Verdance の掃除を続けよう。"
 
@@ -16688,6 +16688,15 @@ msgstr "あのガントリーは、お金が尽きたとき採掘船団をスク
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いている。帳簿は閉じたわ、{name}。私たちで収支を合わせた。"
+
+#~ msgid "That light is me. The engines took a long time to mend."
+#~ msgstr "あの光は、わたし。エンジンを直すのに長くかかった。"
+
+#~ msgid "Three hundred years I saw nothing grow. Then you fell with one tray of seedlings."
+#~ msgstr "三百年、何も育つのを見なかった。そこへあなたが落ちていった。苗のトレーをひとつ抱えて。"
+
+#~ msgid "The Settlers are waking. The first thing they will see is what you did."
+#~ msgstr "入植者たちが目を覚ます。最初に目にするのは、あなたがしたこと。"
 
 #~ msgid "While you were away, your robots earned %s cubes."
 #~ msgstr "るすの間に、ロボットがキューブを%s個かせいだ。"

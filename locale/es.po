@@ -2281,31 +2281,31 @@ msgstr "CRADLE"
 msgid "WE'LL BE BACK"
 msgstr "VOLVEREMOS"
 
-#: story/verdance_ending.gd:37
+#: story/verdance_ending.gd:45
 msgid "Lumi. Put the scoop down a moment. Look up."
 msgstr "Lumi. Deja la pala un momento. Mira arriba."
 
-#: story/verdance_ending.gd:38
-msgid "That light is me. The engines took a long time to mend."
-msgstr "Esa luz soy yo. Tardé mucho en arreglar los motores."
+#: story/verdance_ending.gd:46
+msgid "That is me, Lumi. The engines took a long time to mend."
+msgstr "Soy yo, Lumi. Tardé mucho en arreglar los motores."
 
-#: story/verdance_ending.gd:39
+#: story/verdance_ending.gd:47
 msgid "There is green down there now. Enough to come home to."
 msgstr "Ahora hay verde ahí abajo. Suficiente para volver a casa."
 
-#: story/verdance_ending.gd:40
-msgid "Three hundred years I saw nothing grow. Then you fell with one tray of seedlings."
-msgstr "Trescientos años sin ver crecer nada. Y entonces caíste tú, con una bandeja de plantones."
+#: story/verdance_ending.gd:48
+msgid "For three hundred years nothing grew. Then you fell."
+msgstr "Durante trescientos años no creció nada. Luego caíste tú."
 
-#: story/verdance_ending.gd:41
-msgid "The Settlers are waking. The first thing they will see is what you did."
-msgstr "Los Colonos están despertando. Lo primero que verán es lo que hiciste tú."
+#: story/verdance_ending.gd:49
+msgid "The Settlers are waking. They will see what you did."
+msgstr "Los Colonos están despertando. Verán lo que hiciste."
 
-#: story/verdance_ending.gd:42
+#: story/verdance_ending.gd:50
 msgid "Welcome home, Lumi."
 msgstr "Bienvenido a casa, Lumi."
 
-#: story/verdance_ending.gd:44
+#: story/verdance_ending.gd:52
 msgid "The Cradle is home. Verdance is yours to keep cleaning for as long as you like."
 msgstr "El Cradle está en casa. Sigue limpiando Verdance todo el tiempo que quieras."
 
@@ -16705,6 +16705,15 @@ msgstr "Ese pórtico desguazó la flota minera cuando se acabó el dinero. El ar
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Un mundo de óxido, verde. Las viejas grúas tienen flores a sus pies. Las cuentas están cerradas, {name}. Las hemos cuadrado."
+
+#~ msgid "That light is me. The engines took a long time to mend."
+#~ msgstr "Esa luz soy yo. Tardé mucho en arreglar los motores."
+
+#~ msgid "Three hundred years I saw nothing grow. Then you fell with one tray of seedlings."
+#~ msgstr "Trescientos años sin ver crecer nada. Y entonces caíste tú, con una bandeja de plantones."
+
+#~ msgid "The Settlers are waking. The first thing they will see is what you did."
+#~ msgstr "Los Colonos están despertando. Lo primero que verán es lo que hiciste tú."
 
 #~ msgid "While you were away, your robots earned %s cubes."
 #~ msgstr "Mientras no estabas, tus robots ganaron %s cubos."
