@@ -27,7 +27,7 @@ var _scorch_age: PackedFloat32Array = PackedFloat32Array([0.0, 0.0])
 var _next: int = 0
 var _strength: float = 0.0
 var _live: float = 0.0
-var _dust_col: Color = Color(0.82, 0.78, 0.72, 0.95)
+var _dust_col: Color = Color(0.56, 0.52, 0.47, 0.42)  # [launch] thin grey-brown grit, not a white sheet over the pad
 var _glow: Color = Color(0.5, 0.9, 1.0)
 
 
@@ -52,7 +52,7 @@ func _ready() -> void:
 	_dust.scale_amount_min = 0.9
 	_dust.scale_amount_max = 1.8
 	_dust.scale_amount_curve = _curve([0.0, 0.35, 0.3, 1.0, 1.0, 1.9])
-	_dust.color_ramp = _ramp([0.0, 0.0, 0.1, 0.8, 0.5, 0.45, 1.0, 0.0])
+	_dust.color_ramp = _ramp([0.0, 0.0, 0.15, 0.6, 0.5, 0.3, 1.0, 0.0])
 	_dust.angle_min = 0.0
 	_dust.angle_max = 360.0
 	# Grit: small dark bits kicked up and falling back.
@@ -159,11 +159,11 @@ func fly(at: Vector3, ground: Vector3, up: Vector3, alt: float, lift: float) -> 
 		_grit.gravity = up * -9.8
 		_dust.color = Color(_dust_col.r, _dust_col.g, _dust_col.b, _dust_col.a * minf(_strength * 1.6, 1.0))
 		_wash.global_transform = Transform3D(b, ground + up * 0.15)
-		_wash_mat.albedo_color = Color(_glow.r, _glow.g, _glow.b, 0.8 * _strength)
+		_wash_mat.albedo_color = Color(_glow.r, _glow.g, _glow.b, 0.3 * _strength)
 		_light.global_position = ground + up * clampf(alt * 0.6, 0.9, 3.0)
 		_light.light_color = _glow.lerp(Color.WHITE, 0.35)
-		_light.light_energy = 8.0 * _strength
-	_dust.emitting = on
+		_light.light_energy = 3.0 * _strength
+	_dust.emitting = _strength > 0.12  # a little spin of the fans does not raise the pad
 	_grit.emitting = _strength > 0.35
 	_wash.visible = on
 	_light.visible = on
