@@ -815,7 +815,7 @@ msgstr "可以唤醒"
 msgid "Asleep: %d / %d"
 msgstr "沉睡中：%d / %d"
 
-#: planet/sites/hub_purpose.gd:458 ui/globe_view.gd:706
+#: planet/sites/hub_purpose.gd:458 ui/globe_view.gd:707
 msgid "%s   %d%% CLEAN"
 msgstr "%s   已清理 %d%%"
 
@@ -1667,7 +1667,7 @@ msgstr "继续游戏：第一个街区仍然开放，基地等级 %d。"
 msgid "%dh %02dm"
 msgstr "%d时%02d分"
 
-#: steam/demo_end_screen.gd:124 systems/remote_progress.gd:312 ui/globe_view.gd:813
+#: steam/demo_end_screen.gd:124 systems/remote_progress.gd:312 ui/globe_view.gd:814
 #: ui/upgrade_card.gd:260
 msgid "%d min"
 msgstr "%d 分钟"
@@ -4589,7 +4589,7 @@ msgstr "灯笼机器人"
 msgid "Change Glim's looks at the Locker in the yard."
 msgstr "到院子里的储物柜更换Glim的外观。"
 
-#: ui/glim_panel.gd:77 ui/globe_view.gd:1116
+#: ui/glim_panel.gd:77 ui/globe_view.gd:1117
 msgid "%s  close"
 msgstr "%s  关闭"
 
@@ -4665,7 +4665,7 @@ msgstr "{@look}  转动星球     {zoom_out}{zoom_in}  缩放"
 msgid "[k]Drag to spin   ·   Wheel to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_globe}  close"
 msgstr "[k]拖动旋转   ·   滚轮缩放   ·   [/k][p]{@look}  旋转     {zoom_out}{zoom_in}  缩放     {@dpad}  发射列表     [/p]{open_globe}  关闭"
 
-#: ui/globe_view.gd:297 ui/globe_view.gd:1119
+#: ui/globe_view.gd:297 ui/globe_view.gd:1120
 msgid "Find Lumi"
 msgstr "找到 Lumi"
 
@@ -4689,7 +4689,7 @@ msgstr "   ·   已过时"
 msgid "Re-survey      %s cubes"
 msgstr "重新勘测      %s 方块"
 
-#: ui/globe_view.gd:685 ui/globe_view.gd:693
+#: ui/globe_view.gd:685 ui/globe_view.gd:694
 msgid "%d%% clean"
 msgstr "%d%% 干净"
 
@@ -4701,31 +4701,31 @@ msgstr "%s / %s 个六角格"
 msgid "This base"
 msgstr "这个基地"
 
-#: ui/globe_view.gd:691
+#: ui/globe_view.gd:692
 msgid "%s: %d%% clean"
 msgstr "%s：%d%% 干净"
 
-#: ui/globe_view.gd:691 ui/globe_view.gd:699
-msgid "%d of %d bases clean"
-msgstr "%d / %d 座基地已干净"
-
-#: ui/globe_view.gd:694
+#: ui/globe_view.gd:695
 msgid "%s of %s hexes around the bases"
 msgstr "基地周围 %s / %s 个六角格"
 
-#: ui/globe_view.gd:698
+#: ui/globe_view.gd:699
 msgid "How much is clean"
 msgstr "已经干净了多少"
 
-#: ui/globe_view.gd:795
+#: ui/globe_view.gd:700
+msgid "%d of %d bases clean"
+msgstr "%d / %d 座基地已干净"
+
+#: ui/globe_view.gd:796
 msgid "of the ground around your bases is clean"
 msgstr "基地周围的土地已清理干净"
 
-#: ui/globe_view.gd:797
+#: ui/globe_view.gd:798
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "的星球已收复  ·  %s / %s 个陆地六角格"
 
-#: ui/globe_view.gd:1118
+#: ui/globe_view.gd:1119
 msgid "[k]Drag to spin   ·   Wheel to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr "[k]拖动旋转   ·   滚轮缩放   ·   [/k][p]{@look}  旋转     {zoom_out}{zoom_in}  缩放     [/p]{open_globe}  关闭"
 

@@ -815,7 +815,7 @@ msgstr "起こせる"
 msgid "Asleep: %d / %d"
 msgstr "眠っている：%d / %d"
 
-#: planet/sites/hub_purpose.gd:458 ui/globe_view.gd:706
+#: planet/sites/hub_purpose.gd:458 ui/globe_view.gd:707
 msgid "%s   %d%% CLEAN"
 msgstr "%s   %d%% きれい"
 
@@ -1667,7 +1667,7 @@ msgstr "プレイを続ける：最初の地区は基地レベル %d のまま�
 msgid "%dh %02dm"
 msgstr "%d時間%02d分"
 
-#: steam/demo_end_screen.gd:124 systems/remote_progress.gd:312 ui/globe_view.gd:813
+#: steam/demo_end_screen.gd:124 systems/remote_progress.gd:312 ui/globe_view.gd:814
 #: ui/upgrade_card.gd:260
 msgid "%d min"
 msgstr "%d 分"
@@ -4589,7 +4589,7 @@ msgstr "ランタンボット"
 msgid "Change Glim's looks at the Locker in the yard."
 msgstr "Glimの見た目は庭のロッカーで変えよう。"
 
-#: ui/glim_panel.gd:77 ui/globe_view.gd:1116
+#: ui/glim_panel.gd:77 ui/globe_view.gd:1117
 msgid "%s  close"
 msgstr "%s  閉じる"
 
@@ -4665,7 +4665,7 @@ msgstr "{@look}  星を回す     {zoom_out}{zoom_in}  ズーム"
 msgid "[k]Drag to spin   ·   Wheel to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_globe}  close"
 msgstr "[k]ドラッグで回転   ·   ホイールでズーム   ·   [/k][p]{@look}  回転     {zoom_out}{zoom_in}  ズーム     {@dpad}  発射リスト     [/p]{open_globe}  閉じる"
 
-#: ui/globe_view.gd:297 ui/globe_view.gd:1119
+#: ui/globe_view.gd:297 ui/globe_view.gd:1120
 msgid "Find Lumi"
 msgstr "Lumi をさがす"
 
@@ -4689,7 +4689,7 @@ msgstr "   ·   古い情報"
 msgid "Re-survey      %s cubes"
 msgstr "再調査      %s キューブ"
 
-#: ui/globe_view.gd:685 ui/globe_view.gd:693
+#: ui/globe_view.gd:685 ui/globe_view.gd:694
 msgid "%d%% clean"
 msgstr "%d%% きれい"
 
@@ -4701,31 +4701,31 @@ msgstr "%s / %s ヘックス"
 msgid "This base"
 msgstr "この基地"
 
-#: ui/globe_view.gd:691
+#: ui/globe_view.gd:692
 msgid "%s: %d%% clean"
 msgstr "%s：%d%% きれい"
 
-#: ui/globe_view.gd:691 ui/globe_view.gd:699
-msgid "%d of %d bases clean"
-msgstr "%d / %d 基地がきれい"
-
-#: ui/globe_view.gd:694
+#: ui/globe_view.gd:695
 msgid "%s of %s hexes around the bases"
 msgstr "基地のまわり %s / %s ヘックス"
 
-#: ui/globe_view.gd:698
+#: ui/globe_view.gd:699
 msgid "How much is clean"
 msgstr "どれだけきれいになった？"
 
-#: ui/globe_view.gd:795
+#: ui/globe_view.gd:700
+msgid "%d of %d bases clean"
+msgstr "%d / %d 基地がきれい"
+
+#: ui/globe_view.gd:796
 msgid "of the ground around your bases is clean"
 msgstr "基地のまわりの地面がきれいになった"
 
-#: ui/globe_view.gd:797
+#: ui/globe_view.gd:798
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "の土地を取り戻した  ·  陸のヘックス %s / %s"
 
-#: ui/globe_view.gd:1118
+#: ui/globe_view.gd:1119
 msgid "[k]Drag to spin   ·   Wheel to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr "[k]ドラッグで回転   ·   ホイールでズーム   ·   [/k][p]{@look}  回転     {zoom_out}{zoom_in}  ズーム     [/p]{open_globe}  閉じる"
 

@@ -815,7 +815,7 @@ msgstr ""
 msgid "Asleep: %d / %d"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:458 ui/globe_view.gd:706
+#: planet/sites/hub_purpose.gd:458 ui/globe_view.gd:707
 msgid "%s   %d%% CLEAN"
 msgstr ""
 
@@ -1668,7 +1668,7 @@ msgstr ""
 msgid "%dh %02dm"
 msgstr ""
 
-#: steam/demo_end_screen.gd:124 systems/remote_progress.gd:312 ui/globe_view.gd:813
+#: steam/demo_end_screen.gd:124 systems/remote_progress.gd:312 ui/globe_view.gd:814
 #: ui/upgrade_card.gd:260
 msgid "%d min"
 msgstr ""
@@ -4588,7 +4588,7 @@ msgstr ""
 msgid "Change Glim's looks at the Locker in the yard."
 msgstr ""
 
-#: ui/glim_panel.gd:77 ui/globe_view.gd:1116
+#: ui/glim_panel.gd:77 ui/globe_view.gd:1117
 msgid "%s  close"
 msgstr ""
 
@@ -4664,7 +4664,7 @@ msgstr ""
 msgid "[k]Drag to spin   ·   Wheel to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_globe}  close"
 msgstr ""
 
-#: ui/globe_view.gd:297 ui/globe_view.gd:1119
+#: ui/globe_view.gd:297 ui/globe_view.gd:1120
 msgid "Find Lumi"
 msgstr ""
 
@@ -4688,7 +4688,7 @@ msgstr ""
 msgid "Re-survey      %s cubes"
 msgstr ""
 
-#: ui/globe_view.gd:685 ui/globe_view.gd:693
+#: ui/globe_view.gd:685 ui/globe_view.gd:694
 msgid "%d%% clean"
 msgstr ""
 
@@ -4700,31 +4700,31 @@ msgstr ""
 msgid "This base"
 msgstr ""
 
-#: ui/globe_view.gd:691
+#: ui/globe_view.gd:692
 msgid "%s: %d%% clean"
 msgstr ""
 
-#: ui/globe_view.gd:691 ui/globe_view.gd:699
-msgid "%d of %d bases clean"
-msgstr ""
-
-#: ui/globe_view.gd:694
+#: ui/globe_view.gd:695
 msgid "%s of %s hexes around the bases"
 msgstr ""
 
-#: ui/globe_view.gd:698
+#: ui/globe_view.gd:699
 msgid "How much is clean"
 msgstr ""
 
-#: ui/globe_view.gd:795
+#: ui/globe_view.gd:700
+msgid "%d of %d bases clean"
+msgstr ""
+
+#: ui/globe_view.gd:796
 msgid "of the ground around your bases is clean"
 msgstr ""
 
-#: ui/globe_view.gd:797
+#: ui/globe_view.gd:798
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr ""
 
-#: ui/globe_view.gd:1118
+#: ui/globe_view.gd:1119
 msgid "[k]Drag to spin   ·   Wheel to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr ""
 

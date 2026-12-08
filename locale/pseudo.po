@@ -813,7 +813,7 @@ msgstr "[Ŕéàðý ţô ŵàķé ~~]"
 msgid "Asleep: %d / %d"
 msgstr "[Àšļééþ: %d / %d ~~]"
 
-#: planet/sites/hub_purpose.gd:458 ui/globe_view.gd:706
+#: planet/sites/hub_purpose.gd:458 ui/globe_view.gd:707
 msgid "%s   %d%% CLEAN"
 msgstr "[%s   %d%% ÇĻÉÀÑ ~~]"
 
@@ -1670,7 +1670,7 @@ msgstr "[Ķééþ þļàýîñĝ: ţĥé ƒîŕšţ ðîšţŕîçţ šţàýš 
 msgid "%dh %02dm"
 msgstr "[%dĥ %02dm ~]"
 
-#: steam/demo_end_screen.gd:124 systems/remote_progress.gd:312 ui/globe_view.gd:813
+#: steam/demo_end_screen.gd:124 systems/remote_progress.gd:312 ui/globe_view.gd:814
 #: ui/upgrade_card.gd:260
 msgid "%d min"
 msgstr "[%d mîñ ~]"
@@ -4602,7 +4602,7 @@ msgstr "[ļàñţéŕñ bôţ ~]"
 msgid "Change Glim's looks at the Locker in the yard."
 msgstr "[Çĥàñĝé Ĝļîm'š ļôôķš àţ ţĥé Ļôçķéŕ îñ ţĥé ýàŕð. ~~~~~~~~~~~~~]"
 
-#: ui/glim_panel.gd:77 ui/globe_view.gd:1116
+#: ui/glim_panel.gd:77 ui/globe_view.gd:1117
 msgid "%s  close"
 msgstr "[%s  çļôšé ~]"
 
@@ -4678,7 +4678,7 @@ msgstr "[{@look}  ţûŕñ ţĥé þļàñéţ     {zoom_out}{zoom_in}  žôôm 
 msgid "[k]Drag to spin   ·   Wheel to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_globe}  close"
 msgstr "[[k]Ðŕàĝ ţô šþîñ   ·   Ŵĥééļ ţô žôôm   ·   [/k][p]{@look}  šþîñ     {zoom_out}{zoom_in}  žôôm     {@dpad}  ļàûñçĥ ļîšţ     [/p]{open_globe}  çļôšé ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/globe_view.gd:297 ui/globe_view.gd:1119
+#: ui/globe_view.gd:297 ui/globe_view.gd:1120
 msgid "Find Lumi"
 msgstr "[Fîñð Ļûmî ~]"
 
@@ -4702,7 +4702,7 @@ msgstr "   [·   ÔÛŢÐÀŢÉÐ ~~]"
 msgid "Re-survey      %s cubes"
 msgstr "[Ŕé-šûŕvéý      %s çûbéš ~~~~~]"
 
-#: ui/globe_view.gd:685 ui/globe_view.gd:693
+#: ui/globe_view.gd:685 ui/globe_view.gd:694
 msgid "%d%% clean"
 msgstr "[%d%% çļéàñ ~]"
 
@@ -4714,31 +4714,31 @@ msgstr "[%s ôƒ %s ĥéxéš ~~]"
 msgid "This base"
 msgstr "[Ţĥîš bàšé ~]"
 
-#: ui/globe_view.gd:691
+#: ui/globe_view.gd:692
 msgid "%s: %d%% clean"
 msgstr "[%s: %d%% çļéàñ ~~]"
 
-#: ui/globe_view.gd:691 ui/globe_view.gd:699
-msgid "%d of %d bases clean"
-msgstr "[%d ôƒ %d bàšéš çļéàñ ~~~~]"
-
-#: ui/globe_view.gd:694
+#: ui/globe_view.gd:695
 msgid "%s of %s hexes around the bases"
 msgstr "[%s ôƒ %s ĥéxéš àŕôûñð ţĥé bàšéš ~~~~~~~~]"
 
-#: ui/globe_view.gd:698
+#: ui/globe_view.gd:699
 msgid "How much is clean"
 msgstr "[Ĥôŵ mûçĥ îš çļéàñ ~~~]"
 
-#: ui/globe_view.gd:795
+#: ui/globe_view.gd:700
+msgid "%d of %d bases clean"
+msgstr "[%d ôƒ %d bàšéš çļéàñ ~~~~]"
+
+#: ui/globe_view.gd:796
 msgid "of the ground around your bases is clean"
 msgstr "[ôƒ ţĥé ĝŕôûñð àŕôûñð ýôûŕ bàšéš îš çļéàñ ~~~~~~~~~~~]"
 
-#: ui/globe_view.gd:797
+#: ui/globe_view.gd:798
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "[ôƒ ţĥé þļàñéţ ŕéçļàîméð  ·  %s ôƒ %s ļàñð ĥéxéš ~~~~~~~~~~~~~]"
 
-#: ui/globe_view.gd:1118
+#: ui/globe_view.gd:1119
 msgid "[k]Drag to spin   ·   Wheel to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr "[[k]Ðŕàĝ ţô šþîñ   ·   Ŵĥééļ ţô žôôm   ·   [/k][p]{@look}  šþîñ     {zoom_out}{zoom_in}  žôôm     [/p]{open_globe}  çļôšé ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 

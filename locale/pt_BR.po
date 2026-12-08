@@ -816,7 +816,7 @@ msgstr "Pronto para despertar"
 msgid "Asleep: %d / %d"
 msgstr "Adormecido: %d / %d"
 
-#: planet/sites/hub_purpose.gd:458 ui/globe_view.gd:706
+#: planet/sites/hub_purpose.gd:458 ui/globe_view.gd:707
 msgid "%s   %d%% CLEAN"
 msgstr "%s   %d%% LIMPO"
 
@@ -1673,7 +1673,7 @@ msgstr "Continuar jogando: o primeiro distrito continua aberto, com a base no n�
 msgid "%dh %02dm"
 msgstr "%dh %02dm"
 
-#: steam/demo_end_screen.gd:124 systems/remote_progress.gd:312 ui/globe_view.gd:813
+#: steam/demo_end_screen.gd:124 systems/remote_progress.gd:312 ui/globe_view.gd:814
 #: ui/upgrade_card.gd:260
 msgid "%d min"
 msgstr "%d min"
@@ -4605,7 +4605,7 @@ msgstr "robô lanterna"
 msgid "Change Glim's looks at the Locker in the yard."
 msgstr "Mude o visual de Glim no Armário do pátio."
 
-#: ui/glim_panel.gd:77 ui/globe_view.gd:1116
+#: ui/glim_panel.gd:77 ui/globe_view.gd:1117
 msgid "%s  close"
 msgstr "%s  fechar"
 
@@ -4681,7 +4681,7 @@ msgstr "{@look}  girar o planeta     {zoom_out}{zoom_in}  zoom"
 msgid "[k]Drag to spin   ·   Wheel to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_globe}  close"
 msgstr "[k]Arraste para girar   ·   Roda para zoom   ·   [/k][p]{@look}  girar     {zoom_out}{zoom_in}  zoom     {@dpad}  lista de voos     [/p]{open_globe}  fechar"
 
-#: ui/globe_view.gd:297 ui/globe_view.gd:1119
+#: ui/globe_view.gd:297 ui/globe_view.gd:1120
 msgid "Find Lumi"
 msgstr "Achar Lumi"
 
@@ -4705,7 +4705,7 @@ msgstr "   ·   DESATUALIZADO"
 msgid "Re-survey      %s cubes"
 msgstr "Mapear de novo      %s cubos"
 
-#: ui/globe_view.gd:685 ui/globe_view.gd:693
+#: ui/globe_view.gd:685 ui/globe_view.gd:694
 msgid "%d%% clean"
 msgstr "%d%% limpo"
 
@@ -4717,31 +4717,31 @@ msgstr "%s de %s hexágonos"
 msgid "This base"
 msgstr "Esta base"
 
-#: ui/globe_view.gd:691
+#: ui/globe_view.gd:692
 msgid "%s: %d%% clean"
 msgstr "%s: %d%% limpo"
 
-#: ui/globe_view.gd:691 ui/globe_view.gd:699
-msgid "%d of %d bases clean"
-msgstr "%d de %d bases limpas"
-
-#: ui/globe_view.gd:694
+#: ui/globe_view.gd:695
 msgid "%s of %s hexes around the bases"
 msgstr "%s de %s hexágonos ao redor das bases"
 
-#: ui/globe_view.gd:698
+#: ui/globe_view.gd:699
 msgid "How much is clean"
 msgstr "Quanto já está limpo"
 
-#: ui/globe_view.gd:795
+#: ui/globe_view.gd:700
+msgid "%d of %d bases clean"
+msgstr "%d de %d bases limpas"
+
+#: ui/globe_view.gd:796
 msgid "of the ground around your bases is clean"
 msgstr "do chão em volta das suas bases está limpo"
 
-#: ui/globe_view.gd:797
+#: ui/globe_view.gd:798
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "do planeta recuperado  ·  %s de %s hexágonos de terra"
 
-#: ui/globe_view.gd:1118
+#: ui/globe_view.gd:1119
 msgid "[k]Drag to spin   ·   Wheel to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr "[k]Arraste para girar   ·   Roda para zoom   ·   [/k][p]{@look}  girar     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  fechar"
 
