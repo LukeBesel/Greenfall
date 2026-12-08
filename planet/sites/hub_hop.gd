@@ -441,7 +441,7 @@ func _fly_look(pos: Vector3, pad: Vector3, k: float, outbound: bool) -> void:
 	_need_fx()
 	if not _marked and outbound:  # lift-off: a puff and a scorch where it stood
 		_marked = true
-		fx.tint(ShipStyle.glow_color())
+		fx.tint(RocketPlume.WASH)  # the light on the pad is the flame's, not the Locker glow
 		fx.mark(Transform3D(_pad_basis if _pad_basis != Basis() else SphereGrid.frame(up), pad), 0.7)
 	fx.fly(pos, pos - up * alt, up, alt + off * 0.25, ship.lift)
 
@@ -464,7 +464,7 @@ func _spool(pad: Transform3D, cam: SphereCam) -> void:
 	var pitch0: float = cam.pitch
 	var dist0: float = cam.distance
 	_need_fx()
-	fx.tint(ShipStyle.glow_color())
+	fx.tint(RocketPlume.WASH)  # the light on the pad is the flame's, not the Locker glow
 	Audio.play("charge", 2.2 / (s + 0.3), -11.0, 0.0, "hop")  # the fans' whine, timed to peak at lift-off
 	var t: float = 0.0
 	while t < s:
