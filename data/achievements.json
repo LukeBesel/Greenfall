@@ -3,8 +3,8 @@
  "achievements": [
   {
    "id": "first_scoop",
-   "name": "First Scoop",
-   "desc": "Scoop your first piece of junk.",
+   "name": "First Piece",
+   "desc": "Pick up your first piece of trash.",
    "icon": "scoop",
    "cond": {
     "type": "junk_kg",
@@ -25,7 +25,7 @@
   },
   {
    "id": "hex_10",
-   "name": "Tidy Ten",
+   "name": "A Clean Street",
    "desc": "Clean 10 hexes.",
    "icon": "star",
    "cond": {
@@ -47,7 +47,7 @@
   },
   {
    "id": "hex_100",
-   "name": "Century of Hexes",
+   "name": "A Hundred Hexes",
    "desc": "Clean 100 hexes.",
    "icon": "star",
    "cond": {
@@ -69,7 +69,7 @@
   },
   {
    "id": "cube_1",
-   "name": "Bale Begins",
+   "name": "First Bale",
    "desc": "Press your first bale.",
    "icon": "press",
    "cond": {
@@ -80,7 +80,7 @@
   },
   {
    "id": "cube_100",
-   "name": "Bale Baron",
+   "name": "A Hundred Bales",
    "desc": "Press 100 bales.",
    "icon": "press",
    "cond": {
@@ -102,8 +102,8 @@
   },
   {
    "id": "pure_10",
-   "name": "Pure Intentions",
-   "desc": "Press 10 pure bales (one kind of junk only).",
+   "name": "Sorted",
+   "desc": "Press 10 pure bales (one kind of trash only).",
    "icon": "sort",
    "cond": {
     "type": "stat",
@@ -135,7 +135,7 @@
   },
   {
    "id": "lumpy_10",
-   "name": "Lumpy but Loved",
+   "name": "Lumpy Is Fine",
    "desc": "Press 10 lumpy bales. They still count.",
    "icon": "junk",
    "cond": {
@@ -156,7 +156,7 @@
   },
   {
    "id": "earn_100k",
-   "name": "Junk Tycoon",
+   "name": "Deep Pockets",
    "desc": "Earn 100,000 cubes in total.",
    "icon": "data",
    "cond": {
@@ -166,7 +166,7 @@
   },
   {
    "id": "earn_1m",
-   "name": "Million-Cube Planet",
+   "name": "A Million Cubes",
    "desc": "Earn 1,000,000 cubes in total.",
    "icon": "trophy",
    "cond": {
@@ -176,7 +176,7 @@
   },
   {
    "id": "kg_metal",
-   "name": "Heavy Metal",
+   "name": "Scrap Metal",
    "desc": "Clear 500 kg of scrap metal.",
    "icon": "magnet",
    "cond": {
@@ -187,7 +187,7 @@
   },
   {
    "id": "kg_plastic",
-   "name": "Plastic Purge",
+   "name": "Bags and Bottles",
    "desc": "Clear 200 kg of plastic.",
    "icon": "recycle",
    "cond": {
@@ -198,7 +198,7 @@
   },
   {
    "id": "kg_glass",
-   "name": "Glass Act",
+   "name": "Broken Glass",
    "desc": "Clear 200 kg of glass.",
    "icon": "drop",
    "cond": {
@@ -209,7 +209,7 @@
   },
   {
    "id": "kg_rubber",
-   "name": "Bounce Back",
+   "name": "Old Tyres",
    "desc": "Clear 150 kg of rubber.",
    "icon": "junk",
    "cond": {
@@ -220,7 +220,7 @@
   },
   {
    "id": "kg_electronics",
-   "name": "Circuit Breaker",
+   "name": "Dead Radios",
    "desc": "Clear 100 kg of electronics.",
    "icon": "chip",
    "cond": {
@@ -231,7 +231,7 @@
   },
   {
    "id": "kg_paper",
-   "name": "Paper Trail",
+   "name": "Rags and Paper",
    "desc": "Clear 100 kg of paper and fabric.",
    "icon": "book",
    "cond": {
@@ -242,8 +242,8 @@
   },
   {
    "id": "kg_total",
-   "name": "A Tonne of Fun",
-   "desc": "Clear 1,000 kg of junk.",
+   "name": "One Tonne",
+   "desc": "Clear 1,000 kg of trash.",
    "icon": "hopper",
    "cond": {
     "type": "junk_kg",
@@ -254,7 +254,7 @@
   {
    "id": "kg_10t",
    "name": "Ten Tonnes Lighter",
-   "desc": "Clear 10,000 kg of junk.",
+   "desc": "Clear 10,000 kg of trash.",
    "icon": "trophy",
    "cond": {
     "type": "junk_kg",
@@ -308,7 +308,7 @@
   },
   {
    "id": "robot_15",
-   "name": "Fleet Commander",
+   "name": "A Proper Crew",
    "desc": "Build 15 robots.",
    "icon": "swarm",
    "cond": {
@@ -374,7 +374,7 @@
   },
   {
    "id": "shard_all",
-   "name": "Every Story",
+   "name": "All Eight",
    "desc": "Read all eight memory shards.",
    "icon": "book",
    "cond": {
@@ -415,7 +415,7 @@
   },
   {
    "id": "tractor",
-   "name": "Beam Me Up",
+   "name": "Long Arm",
    "desc": "Research the Tractor Beam.",
    "icon": "tractor",
    "cond": {
@@ -437,7 +437,7 @@
   },
   {
    "id": "data_500",
-   "name": "Data Hoarder",
+   "name": "Field Notes",
    "desc": "Log 500 field notes.",
    "icon": "data",
    "cond": {
@@ -459,7 +459,7 @@
   },
   {
    "id": "distance_10k",
-   "name": "Marathon Treads",
+   "name": "Worn Treads",
    "desc": "Roll 10 km.",
    "icon": "map",
    "cond": {
@@ -482,7 +482,7 @@
   {
    "id": "hub_2",
    "name": "Home Improvements",
-   "desc": "Upgrade the hub.",
+   "desc": "Rebuild the base once.",
    "icon": "gear",
    "cond": {
     "type": "hub_level",
@@ -491,8 +491,8 @@
   },
   {
    "id": "hub_5",
-   "name": "Hub Sweet Hub",
-   "desc": "Reach hub level 5.",
+   "name": "Built to Last",
+   "desc": "Rebuild the base to level 5.",
    "icon": "rocket",
    "cond": {
     "type": "hub_level",
@@ -523,8 +523,8 @@
   },
   {
    "id": "codex_20",
-   "name": "Naturalist",
-   "desc": "Fill in 20 codex entries.",
+   "name": "Well Read",
+   "desc": "Fill in 20 Codex entries.",
    "icon": "book",
    "cond": {
     "type": "codex",
@@ -546,7 +546,7 @@
   {
    "id": "ach_25",
    "name": "Overachiever",
-   "desc": "Unlock 25 achievements.",
+   "desc": "Earn 25 achievements.",
    "icon": "trophy",
    "cond": {
     "type": "achievements",
@@ -808,7 +808,7 @@
   },
   {
    "id": "spot_deer",
-   "name": "Oh, Deer",
+   "name": "First Deer",
    "desc": "Spot a deer at the edge of the green.",
    "icon": "leaf",
    "cond": {
@@ -886,7 +886,7 @@
   {
    "id": "late_heirloom_1",
    "name": "Family Heirloom",
-   "desc": "Unlock an Heirloom.",
+   "desc": "Earn an Heirloom.",
    "icon": "star",
    "cond": {
     "type": "stat",
@@ -962,7 +962,7 @@
   },
   {
    "id": "late_eggs_40",
-   "name": "Cabinet of Curiosities",
+   "name": "Full Cabinet",
    "desc": "Find 40 curiosities.",
    "icon": "book",
    "cond": {
@@ -1028,7 +1028,7 @@
   },
   {
    "id": "home_planets_5",
-   "name": "Five Alive",
+   "name": "All Five",
    "desc": "Restore every planet in the system.",
    "icon": "trophy",
    "cond": {
@@ -1050,7 +1050,7 @@
   },
   {
    "id": "home_drive_6",
-   "name": "Fold Space",
+   "name": "Further Out",
    "desc": "Build the Mk VI Interplanetary drive.",
    "icon": "rocket",
    "cond": {
@@ -1070,8 +1070,8 @@
     "key": "homecoming"
    }
   },
-    {"id": "extras_radio_6", "name": "Pirate Radio", "desc": "Unlock 6 songs on the base radio.", "icon": "wave", "cond": {"type": "stat", "key": "radio_songs", "target": 6}},
-    {"id": "extras_radio_all", "name": "Full Rotation", "desc": "Unlock every song on the base radio.", "icon": "star", "cond": {"type": "stat", "key": "radio_songs", "target": 14}},
+    {"id": "extras_radio_6", "name": "Pirate Radio", "desc": "Find 6 songs for the base radio.", "icon": "wave", "cond": {"type": "stat", "key": "radio_songs", "target": 6}},
+    {"id": "extras_radio_all", "name": "Full Rotation", "desc": "Find every song for the base radio.", "icon": "star", "cond": {"type": "stat", "key": "radio_songs", "target": 14}},
     {"id": "extras_album_4", "name": "Then and Now", "desc": "Collect 4 pictures in the photo album.", "icon": "map", "cond": {"type": "stat", "key": "album_shots", "target": 4}},
     {"id": "extras_retire_1", "name": "Happy Retirement", "desc": "Retire a robot to the nursery garden.", "icon": "bot", "cond": {"type": "stat", "key": "robots_retired", "target": 1}},
     {"id": "extras_visits_5", "name": "Garden Party", "desc": "Say hi to the nursery caretakers 5 times.", "icon": "flower", "cond": {"type": "stat", "key": "nursery_visits", "target": 5}},
