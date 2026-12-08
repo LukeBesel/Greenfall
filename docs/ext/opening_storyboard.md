@@ -229,3 +229,26 @@ until it is adopted.
    `ui/` or the film's art folder.
 7. **Checks after adopting**: `tools/check_intro.sh`, `tools/check_rewatch.sh`, `--walk-opening`, the film rendered with
    `--intro-frames` and `python3 tools/intro_sheet.py` beside `art/ext/opening/boards/storyboard_sheet.jpg`.
+
+## 8. Corrections from the renders (8 Dec)
+
+The Blender boards and key art showed that some camera numbers in section 4 can't hold the framing they describe inside
+the 2.39:1 bars. The art uses these numbers instead; the film track should start from them.
+
+| Shot | Section 4 says | Works in the renders | Why |
+|---|---|---|---|
+| S5 | 120 m up, 200 m out, 50 mm | late in the push, about 70 m up | from 120 m a 50 mm frame on the pod holds no horizon |
+| S6 | 12 m from the pod, 40 mm | about 20 m back | at 12 m the pod and an upper-third horizon don't both fit |
+| S8 | crane to 6 m up, 7 m back | 4.4-5.2 m up, 8-11 m back | 6 m / 7 m puts Lumi under the bottom bar |
+| S9 | 0.35 m up, 35 mm | 0.6 m up, 28 mm; about 1 m up with 15-20° tilt for the last 2 s | from 0.35 m the clean patch is a thin strip, and it is the film's key image |
+
+Open points:
+- **The pod**: `ship.glb` has no escape pod, so the space helper and the harbour helper each built their own capsule (warm
+  white, graphite, one orange band). The film's pod is `story/escape_pod.gd`; S3, S4 and the ground shots should be re-rendered
+  with one shared pod before this goes in front of players.
+- **Lumi's eyes**: the in-game face reads as round rings with a pupil, the concept as crescents. `art/ext/opening/lumi/`
+  (the Lumi thread's film model) is the reference to settle it.
+- **Two sets of space key art**: `orbit/key_*.jpg` (helper set) and `orbit/key_*_v2.jpg` (the orbit thread's set). Pick one.
+- **Existing film**: this cut replaces today's 117 s, 21-shot film (`data/intro_shots.json`, timed to `fall_of_lm1.mp3`)
+  and so overlaps PR 33 (`game/film`), which re-shoots that film on the new art. It is a proposal for the owner to choose,
+  not a change to the film's code.
