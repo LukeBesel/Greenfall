@@ -1265,7 +1265,9 @@ func persist_save() -> void:
 ## [v5play] Kept across saves: where the rocket stands, that Lumi owns it, the hubs he has flown to.
 ## (save_world rebuilt GameState.orbit without them: after a hop, a save and a reload, Lumi stood
 ## at the far hub and the rocket was back on the start pad, or gone below base level 5.)
-const ROCKET_KEYS: Array[String] = ["rocket_site", "rocket_owned", "hubs_flown", "hub_plan"]  # [v6hubs] + each hub's purpose state (planet/sites/hub_plan.gd)
+## [g4] + "bot_bays": a far base's bought Bot Bay was forgotten at the next save (a 450-cube build gone within a minute;
+## tests/test_g4_save.gd holds every key written into GameState.orbit from outside to this list).
+const ROCKET_KEYS: Array[String] = ["rocket_site", "rocket_owned", "hubs_flown", "hub_plan", "bot_bays"]  # [v6hubs] + each hub's purpose state (planet/sites/hub_plan.gd)
 
 
 func restore_world() -> void:
