@@ -245,6 +245,34 @@ static func _fly(so: SliceOrbit, to_site: int, what: String) -> void:
 	WalkTravel._check(os_.sm.nearest == to_site and os_.rocket_site() == to_site, "%s: landed (at site %d, rocket at %d)" % [what, os_.sm.nearest, os_.rocket_site()])
 
 
+## With no beam on a cleaning step, the laser outline is the pointer: "" when the outlined hex is one
+## Lumi can finish here, its outline is drawn, and it is within the beam's range of Lumi, in front of
+## the play camera and inside the screen; else what is wrong.
+static func _hex_shown(so: SliceOrbit, pad: Transform3D) -> String:
+	var w: Node = so.w
+	var ob: Objectives = w.get("objectives") as Objectives
+	var p: Patch = w.get("patch") as Patch
+	var f: HexField = w.get("field") as HexField
+	var th: int = ob.target_hex
+	if f == null or th < 0 or th >= f.hex_count():
+		return "no hex is outlined (none near: %s)" % str(ob._none_near)
+	var hc: Vector3 = f.hex_center(th)
+	var d: float = OrbitUp.ground_dist(p.global_position, hc)
+	var cam: Camera3D = p.get_viewport().get_camera_3d()
+	var on: bool = cam != null and not cam.is_position_behind(hc) and p.get_viewport().get_visible_rect().has_point(cam.unproject_position(hc))
+	var lit: bool = ob.outline != null and ob.outline.is_visible_in_tree() and ob.outline.hex == th and ob.outline._alpha > 0.9
+	var info: String = "hex %d, %.1f m from Lumi, %.0f m from the pad, %d%% clean" % [th, d, hc.distance_to(pad.origin), int(f.removed_fraction(th) * 100.0)]
+	if not ob._hex_ok(th):
+		return "the outlined hex cannot be finished now (%s)" % info
+	if not lit:
+		return "the hex's outline is not drawn (%s)" % info
+	if d > Objectives.HEX_BEAM_M or not on:
+		return "the outlined hex is far or out of view with no beam (%s, in view %s)" % [info, str(on)]
+	if hc.distance_to(pad.origin) > 160.0:
+		return "the outlined hex is not at this base (%s)" % info
+	return ""
+
+
 ## What a player sees on landing at `site`.
 static func _arrival(so: SliceOrbit, site: int, first: bool) -> void:
 	var w: Node = so.w
@@ -281,7 +309,7 @@ static func _arrival(so: SliceOrbit, site: int, first: bool) -> void:
 	# the card (never at a woken landmark).
 	for k: int in 24:
 		await WalkTravel._wait(tree, 0.5)
-		if ob.waypoint_target() is Vector3:
+		if ob.waypoint_target() is Vector3 or _hex_shown(so, pad) == "":
 			break
 	var wt: Variant = ob.waypoint_target()
 	var to: String = str(ob.step_target(ob.current()).get("to", ""))
@@ -289,7 +317,14 @@ static func _arrival(so: SliceOrbit, site: int, first: bool) -> void:
 	print("%s   all: %s: card '%s' / '%s', beam %s (%.0f m from the pad), base card '%s'" % [TAG, nm, ob.texts(ob.current())[0] if not ob.current().is_empty() else "",
 		ob.situation, to, far_from, hp.card_text])
 	if site > 0 and not HubPlan.woken(site):
-		WalkTravel._check(wt is Vector3 and far_from < 160.0, "%s: the beam points at this base's step (%s, %.0f m from the pad)" % [nm, to, far_from])
+		# A cleaning step has no beam while its hex is outlined close by and in view (Objectives.hex_beam:
+		# the laser outline is the pointer then; Gantry Works and Stack Works land 10-12 m from theirs).
+		# So: a beam near this base, or this base's finishable hex outlined in view within the beam's range.
+		var shown: String = _hex_shown(so, pad) if not (wt is Vector3) else ""
+		if wt is Vector3:
+			WalkTravel._check(far_from < 160.0, "%s: the beam points at this base's step (%s, %.0f m from the pad)" % [nm, to, far_from])
+		else:
+			WalkTravel._check(to == "hex" and shown == "", "%s: no beam, so the step's hex is outlined in view by Lumi (%s%s)" % [nm, to, "" if shown == "" else "; " + shown])
 	if site > 0 and HubPlan.woken(site):
 		var nx: int = HubPlan.next_site(hp.planet)
 		if nx >= 0 and hp.card_text.contains(HubPlan.hub_name(hp.planet, nx)):  # the card sends Lumi to a base: its Fly must be on
