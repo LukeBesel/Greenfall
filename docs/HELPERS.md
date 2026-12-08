@@ -105,7 +105,7 @@ build bakes black). Look tools: `tools/art_shots.sh`, `tools/frame_stats.py`, `t
   rest look and move like animals (the owner heard a cat that sounded like a helicopter and saw odd ears and fur); they arrive as
   land gets clean and make the world feel alive, calmly; perches and paths that never put an animal inside geometry.
 - **G1 goals** (`game/goals`, from `wt/v13goals`): planting removed, cleaned land greens by itself, short goal chain. Owns `story/**`
-  (not the film: `story/intro.gd`, `story/space_stage.gd`), `plants/**` logic, `data/objectives.json`, goals/achievements/requests/
+  (not the film: `story/intro.gd`, `story/space_stage.gd`; not guidance: `story/waypoint.gd`, `story/tutorial*.gd`, see G12), `plants/**` logic, `data/objectives.json`, goals/achievements/requests/
   research data, `autoload/SaveManager.gd`, `autoload/GameState.gd`, `tools/goal_audit.gd`, `tools/walk_goals.gd`, `tools/walk_home.gd`.
   List: merge main into wt/v13goals (16 conflicted files; main's no-offline work took save version 6: planting's migration gets the
   next version), full tests, hand off; then pacing gaps (30-49 and 80-92 bot minutes; 7-16 saving for the first robot), message
@@ -156,6 +156,14 @@ build bakes black). Look tools: `tools/art_shots.sh`, `tools/frame_stats.py`, `t
   `automation/**` over from G3.) List: robots are the fun heart: what each is doing is readable at a glance, they never get stuck
   or pile bales (a 100-minute soak with `--bale-watch` stays clean), building and upgrading them is one clear step, they keep
   working at other bases while the game runs, and watching them clean is satisfying.
+- **G12 guidance** (`game/guide`, from main; run by the project thread "Polish Greenfall look and feel"): "it should guide you
+  easily". Owns `story/waypoint.gd`, `story/tutorial.gd`, `story/tutorial_marker.gd`, the objective card's UI, `tools/clarity_log.gd`
+  (taken over from G1, which keeps the goal chain and goal data). List: one card, one beam, no bursts for the first 60 minutes:
+  clarity-log runs, every stretch with nothing to do or two things shouting fixed, beam, trail and card rendered and looked at;
+  goal-data text changes go to G1/G10 through the main session.
+- **Q1 broad bug hunt** (`qa/bugs`; a second QA session started by the project coordinator): full suite, soak and autoplay logs for
+  SCRIPT ERROR/WARN, save/load edge cases, a static read of the scripts for crash paths; fixes on its own branch, findings in other
+  tracks' files sent to the main session as short notes. It leaves the QA_VERDANCE list to G3.
 - **G8 film** (`game/film`, from `wt/art-main`): opening film and story moments. Owns `story/intro.gd`, `story/space_stage.gd`,
   `data/intro_shots.json`, `story/homecoming.gd`, `story/bloom_finale.gd`, the ark and pod models. List: the film with the new Lumi,
   light and town (re-render every shot, fix what the art changed); the dome breaking as a real shatter; the hazy sky shot over the
@@ -182,6 +190,8 @@ build bakes black). Look tools: `tools/art_shots.sh`, `tools/frame_stats.py`, `t
 | G9 feel | game/feel | session_01RfzdfEqMCQdqFoiYpKFVNX |
 | G10 words | game/words | session_01RfzdfDhPBcrPQK9y25Ycr6 |
 | G11 robots | game/robots | session_01RfzdfGmaHT1r9gJRVte9eq |
+| G12 guidance | game/guide | session_01RfzdfFeWMp7xjsvowacY5d (project thread) |
+| Q1 broad bug hunt | qa/bugs | session_01RfzdfEaNHJLxxtcM55kvpB (project thread) |
 
 Integration order when hand-offs arrive: G2 travel, G3 qa, G1 goals, then `wt/art-main` (the art base, once its own suite and the
 art guard pass), then art and other tracks as they come; each merge batch gets one full run on the integrator's machine before the
