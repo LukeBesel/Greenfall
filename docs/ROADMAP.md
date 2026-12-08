@@ -43,6 +43,25 @@ Model), and `tools/extract_strings.py` now reads `_tr()`: about 30 workbench, Bo
 Next: far-base and frontier lines once G1's branch is merged (same lines), the Codex and song text, robot status words (two sets,
 with G11), "Bale stations" (a third meaning of station), Lv / level / Mk, and older translations that still use the second word.
 
+## 8 Dec, track G7 (screens): one look, every screen checked at three sizes
+
+- **Look (ui/inst.gd):** every panel, header, tab, row and button is built in one place. Chosen: painted hardware plates for
+  screens (variant b), light glass chips for the in-play HUD; amber is the one action, cream plate = the selected row, no cyan,
+  glow, chamfers, scanlines, LEDs or hazard strips in the interface. `--ui-style=a` shows the other variant. HoloFrame, BenchKit
+  and UITheme keep their APIs and draw the new look. Boards: `docs/qa/screens/style_a.jpg`, `style_b.jpg`.
+- **Checked by rendering** every screen at 1280x720, 1440x900, 1920x1080, scale 1 and 1.5 (`--ui-audit --ui-audit-shots=DIR`,
+  `tools/screens_sheet.py`; sheets and how to remake them in `docs/qa/screens/`). Fixed: HUD text showing through open menus;
+  title list off the bottom with three profiles at scale 1.5; Codex tabs broken inside a word; the event banner across a base's
+  arrival title; end card text across the rocket; the pause key strip after a resize or under Settings.
+- **Message bar:** always whole words (the 150 ms scramble swapped letters for glyphs such as "%": "Se%d Stock").
+- **Workbench:** a level readout on every upgrade row, the reason right above a grey button, locked rows say what unlocks them,
+  "need N" said once. Hotbar: the level bar shows when XP comes in; the chest bar has a chest mark.
+- **One planet:** while the next planet is closed the pause menu has no Garden Mode / Ark Bridge / Solar system and the Codex
+  lists no closed-planet exhibits.
+- **Open:** a real picture of the thing you buy (workbench, Bot Bay, Locker); the end card and the system map card in the new
+  look; the rocket list and the map cards are other tracks' files (still teal); the Bot Bay's own screen, the goals list and
+  the title's Profiles pages are not on the contact sheets yet. Nothing here was seen on a real Mac GPU.
+
 ## Hand-off, 26 Nov 2026 (the owner's usage ran out; all helpers stopped)
 
 Main line `claude/kind-wright-rhxixd` (PR #1) at a15039c, CI green, published as the rolling `latest` release on 26 Nov
