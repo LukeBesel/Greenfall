@@ -159,16 +159,16 @@ func _build_poses() -> void:
 	]
 
 
-## --life[=look]: how a robot carries itself (BotLife), from stills. For the Scoopie and the Haul
-## Bug: ready; looking at Lumi, who stands beside them; resting after a while with no job;
-## waiting for something only the player can give. Views: life_scoopie, life_haulbug, life_look, life_rest.
+## --life[=look]: how a robot carries itself (BotLife), from stills. For the Scoopie, the Haul
+## Bug and the Skimmer: ready; looking at Lumi, who stands beside them; resting after a while with no job;
+## waiting for something only the player can give. Views: life_scoopie, life_haulbug, life_skimmer, life_look, life_rest (and life_skim_look, life_skim_rest).
 func _build_life() -> void:
 	var lk: String = DevHooks.get_s("life", "salvage")
 	if not lk in LOOKS:
 		lk = "salvage"
 	var scr: GDScript = load("res://player/patch_model.gd")
 	var z: float = 0.0
-	for type_id: String in ["scoopie", "haulbug"]:
+	for type_id: String in ["scoopie", "haulbug", "skimmer"]:
 		var x: float = 3.6
 		for state: int in [CrewTalk.MOVE, CrewTalk.IDLE, CrewTalk.IDLE, CrewTalk.HELP]:
 			var v := _pose_bot(type_id, lk, x, z)
@@ -195,6 +195,9 @@ func _build_life() -> void:
 	_views = [
 		["life_scoopie", Vector3(0.0, 1.9, -7.2), Vector3(0.0, 0.5, 0), 40.0],
 		["life_haulbug", Vector3(0.0, 1.9, 4.8), Vector3(0.0, 0.5, 12.0), 40.0],
+		["life_skimmer", Vector3(0.0, 1.9, 17.6), Vector3(0.0, 0.5, 24.0), 40.0],
+		["life_skim_look", Vector3(1.9, 1.3, 21.0), Vector3(1.5, 0.6, 24.0), 40.0],
+		["life_skim_rest", Vector3(-1.2, 1.2, 21.4), Vector3(-1.2, 0.6, 24.0), 40.0],
 		["life_look", Vector3(1.9, 1.3, -3.0), Vector3(1.5, 0.6, 0), 40.0],
 		["life_rest", Vector3(-1.2, 1.2, -2.6), Vector3(-1.2, 0.6, 0), 40.0],
 	]
