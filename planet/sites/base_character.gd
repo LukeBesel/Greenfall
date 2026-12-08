@@ -17,6 +17,13 @@ extends Node3D
 ##                        repaired 2-3, restored 4-5). Called once after build and on every level.
 ## Positions are site-local metres (x east, z south, y = 0 on the flat pad). The pad's flat circle
 ## is c.town_r; the yard (pad, rocket, bin, build spots) is c.YARD_R round the centre: keep out.
+##
+## [arrival] The base's showpiece: the biggest thing its builder placed (showpiece_local()). A
+## builder may name it (c.showpiece = site point, y at the height to look at); otherwise it is the
+## heaviest group of the solids it placed (box volume; boxes within LINK_M of each other are one
+## piece, so a crane's legs and its plate stacks count together). The rocket's touchdown turns
+## Lumi and the play camera so the landmark and the showpiece are in the arrival frame with the
+## rocket beside them (arrival_heading(), HubHop).
 
 const DATA: String = "res://data/base_looks.json"
 const YARD_R: float = 15.0
@@ -33,6 +40,14 @@ var rng := RandomNumberGenerator.new()
 var foot: Array[Rect2] = []
 var _builder: BaseLook
 var _body: StaticBody3D
+## [arrival] Set by a builder to name its showpiece (site-local; y = the height to frame). INF: worked out.
+var showpiece: Vector3 = Vector3.INF
+## [arrival] Every solid() box: [site centre of its base, size, yaw]. Read by showpiece_local().
+var solids: Array = []
+var _show_cache: Vector3 = Vector3.INF
+var _show_n: int = -1
+## [arrival] Solids closer than this (m, footprint to footprint) are parts of one piece.
+const LINK_M: float = 3.0
 
 static var _data: Dictionary = {}
 
@@ -181,6 +196,7 @@ func solid(at: Vector3, size: Vector3, yaw: float = 0.0) -> void:
 		_body.collision_layer = PhysLayers.WORLD | PhysLayers.PROP
 		_body.collision_mask = 0
 		add_child(_body)
+	solids.append([at, size, yaw])  # [arrival]
 	var cs := CollisionShape3D.new()
 	var bx := BoxShape3D.new()
 	bx.size = size
@@ -206,3 +222,183 @@ func add_kit(b: KitMesh.Builder, xf: Transform3D, p_state: String = "", palette:
 ## Site transform for a point and a yaw (rad) on the pad.
 static func at(p: Vector2, yaw: float = 0.0, y: float = 0.0) -> Transform3D:
 	return Transform3D(Basis(Vector3.UP, yaw), Vector3(p.x, y, p.y))
+
+
+# --- [arrival] The showpiece and the arrival frame ----------------------------------------------
+
+## The base's showpiece (site-local; y = the height to frame), or Vector3.INF when the builder
+## placed nothing solid. See the header.
+func showpiece_local() -> Vector3:
+	if showpiece != Vector3.INF:
+		return showpiece
+	if _show_n == solids.size():
+		return _show_cache
+	_show_n = solids.size()
+	_show_cache = BaseCharacter.heaviest_group(solids)
+	return _show_cache
+
+
+## The showpiece in world space, or null.
+func showpiece_world() -> Variant:
+	var p: Vector3 = showpiece_local()
+	if p == Vector3.INF or not is_inside_tree():
+		return null
+	return global_transform * p
+
+
+## The heaviest group of solid boxes ([centre of base, size, yaw] each): its volume-weighted centre
+## on the ground, raised to half the group's height (the point to frame). INF for none.
+static func heaviest_group(boxes: Array) -> Vector3:
+	var n: int = boxes.size()
+	if n == 0:
+		return Vector3.INF
+	var rects: Array[Rect2] = []
+	for b: Array in boxes:
+		var sz: Vector3 = b[1]
+		var yaw: float = float(b[2])
+		var ext := Vector2(sz.x * absf(cos(yaw)) + sz.z * absf(sin(yaw)), sz.x * absf(sin(yaw)) + sz.z * absf(cos(yaw)))
+		var at: Vector3 = b[0]
+		rects.append(Rect2(Vector2(at.x, at.z) - ext * 0.5, ext).grow(LINK_M * 0.5))
+	var root: Array[int] = []  # union-find parents (an Array: the lambda below sees its changes)
+	root.resize(n)
+	for i: int in n:
+		root[i] = i
+	var find := func(i: int) -> int:
+		var r: int = i
+		while root[r] != r:
+			r = root[r]
+		return r
+	for i: int in n:
+		for j: int in range(i + 1, n):
+			if rects[i].intersects(rects[j]):
+				var a: int = find.call(i)
+				var b2: int = find.call(j)
+				if a != b2:
+					root[b2] = a
+	var vol: Dictionary = {}   # root -> total volume
+	var sum: Dictionary = {}   # root -> volume-weighted centre
+	var top: Dictionary = {}   # root -> highest top
+	for i: int in n:
+		var r: int = find.call(i)
+		var sz: Vector3 = boxes[i][1]
+		var at: Vector3 = boxes[i][0]
+		var v: float = maxf(sz.x * sz.y * sz.z, 0.001)
+		vol[r] = float(vol.get(r, 0.0)) + v
+		sum[r] = (sum.get(r, Vector3.ZERO) as Vector3) + Vector3(at.x, 0.0, at.z) * v
+		top[r] = maxf(float(top.get(r, 0.0)), at.y + sz.y)
+	var best: int = -1
+	for r: int in vol:
+		if best < 0 or float(vol[r]) > float(vol[best]):
+			best = r
+	var c: Vector3 = (sum[best] as Vector3) / float(vol[best])
+	return Vector3(c.x, float(top[best]) * 0.5, c.z)
+
+
+## The character layer and the landmark of a built site prefab, in world space:
+## {"character": BaseCharacter or null, "landmark": Vector3 (mid-height) or absent, "showpiece": Vector3 or absent}.
+static func arrival_points(p: SitePrefab) -> Dictionary:
+	var out: Dictionary = {"character": null}
+	if p == null or not p.is_built or p.content == null or not p.is_inside_tree():
+		return out
+	for n: Node in p.content.get_children():
+		var dr: Variant = n.get("dressing")
+		if dr is StreetDressing and (dr as StreetDressing).is_inside_tree() and not out.has("landmark"):
+			var info: Dictionary = (dr as StreetDressing).landmark_info()
+			if str(info["kind"]) != "":
+				var xf: Transform3D = (dr as StreetDressing).global_transform
+				var foot: Vector3 = info["pos"]
+				var tp: Vector3 = info["top"]
+				var h: float = tp.y - foot.y if tp != Vector3.ZERO else 14.0
+				out["landmark"] = xf * Vector3(foot.x, foot.y + maxf(h, 4.0) * 0.45, foot.z)
+		var c: Variant = n.get("character")
+		if c is BaseCharacter and is_instance_valid(c) and out["character"] == null:
+			out["character"] = c
+			var sp: Variant = (c as BaseCharacter).showpiece_world()
+			if sp is Vector3:
+				out["showpiece"] = sp
+	return out
+
+
+## [arrival] Lumi's heading as the rocket sets her down at `at` (world, on the ground) beside the
+## rocket at `rocket`: the one, of 72 round the local up, whose play-camera view frames the points
+## of interest best. `aims`: world points that should be in the frame and near its middle
+## ([point, weight] each: the showpiece, the landmark); the rocket should be in the frame off to
+## one side, never in front of an aim. `fallback`: the old heading (a mild tie-break toward it).
+## cam_dist / pitch / vfov_deg / aspect: the play camera (SphereCam: arm, pitch, Camera3D.fov).
+static func frame_heading(at: Vector3, rocket: Vector3, aims: Array, fallback: Vector3, cam_dist: float = 6.2, pitch: float = -0.32, vfov_deg: float = 70.0, aspect: float = 16.0 / 9.0) -> Vector3:
+	var up: Vector3 = at.normalized()
+	var f0: Vector3 = (fallback - up * fallback.dot(up)).normalized()
+	if f0.length() < 0.5:
+		f0 = up.cross(Vector3.RIGHT if absf(up.x) < 0.9 else Vector3.FORWARD).normalized()
+	if aims.is_empty():
+		return f0
+	var half_v: float = deg_to_rad(vfov_deg) * 0.5
+	var half_h: float = atan(tan(half_v) * aspect)
+	var best: Vector3 = f0
+	var best_s: float = -INF
+	for k: int in 72:
+		var f: Vector3 = f0.rotated(up, TAU * k / 72.0)
+		var s: float = frame_score(at, up, f, rocket, aims, cam_dist, pitch, half_h) + 0.05 * f.dot(f0)
+		if s > best_s + 0.0001:
+			best_s = s
+			best = f
+	return best
+
+
+## How well heading f frames the aims and the rocket (higher is better). See frame_heading.
+static func frame_score(at: Vector3, up: Vector3, f: Vector3, rocket: Vector3, aims: Array, cam_dist: float, pitch: float, half_h: float) -> float:
+	var focus: Vector3 = at + up * 1.1
+	var cam: Vector3 = focus + (-f * cos(pitch) - up * sin(pitch)) * cam_dist
+	var look: Vector3 = (focus - cam).normalized()
+	var right: Vector3 = look.cross(up).normalized()
+	var edge: float = half_h * 0.78  # inside the frame, clear of its edges
+	var bear := func(x: Vector3) -> float:
+		var v: Vector3 = x - cam
+		var z: float = v.dot(look)
+		var xr: float = v.dot(right)
+		return atan2(xr, z)
+	var s: float = 0.0
+	var rb: float = bear.call(rocket + up * 1.6)
+	var rd: float = (rocket - cam).length()
+	var r_half: float = atan2(4.2, maxf(rd, 1.0))  # the rocket's half width as seen from the camera
+	for a: Array in aims:
+		var x: Vector3 = a[0]
+		var w: float = float(a[1])
+		var b: float = bear.call(x)
+		if absf(b) <= edge:
+			s += w * (1.0 - 0.55 * pow(absf(b) / edge, 2.0))
+		else:
+			s -= w * (absf(b) - edge) / half_h
+		if absf(b - rb) < r_half and (x - cam).length() > rd:
+			s -= w * 0.6 * (1.0 - absf(b - rb) / r_half)  # the rocket stands in front of it
+	# The rocket: in the frame and off to one side (a foreground piece, not the subject).
+	var ar: float = absf(rb)
+	if ar <= edge:
+		s += 0.5 * clampf(ar / (half_h * 0.3), 0.3, 1.0)
+	else:
+		s -= 0.5 * minf((ar - edge) / half_h, 1.0)
+	return s
+
+
+## [arrival] The heading for Lumi's touchdown at site i (world, at `at` on the ground), from the
+## site's landmark and showpiece; `fallback` when the base has neither (or is not built).
+static func arrival_heading(sm: SiteManager, i: int, at: Vector3, fallback: Vector3, cam: SphereCam = null) -> Vector3:
+	if sm == null or DevHooks.has("arrive-north"):  # dev: the old touchdown heading (before/after frames)
+		return fallback
+	var pts: Dictionary = BaseCharacter.arrival_points(sm.prefab(i))
+	var aims: Array = []
+	if pts.has("showpiece"):
+		aims.append([pts["showpiece"], 1.2])
+	if pts.has("landmark"):
+		aims.append([pts["landmark"], 1.0])
+	if aims.is_empty():
+		return fallback
+	var dist: float = cam.distance if cam else 6.2
+	var pitch: float = cam.pitch if cam else -0.32
+	var vfov: float = cam.camera.fov if cam and cam.camera else 70.0
+	var aspect: float = 16.0 / 9.0
+	if cam and cam.is_inside_tree():
+		var vs: Vector2 = cam.get_viewport().get_visible_rect().size
+		if vs.y > 1.0:
+			aspect = vs.x / vs.y
+	return BaseCharacter.frame_heading(at, sm.pad_xf(i).origin, aims, fallback, dist, pitch, vfov, aspect)
