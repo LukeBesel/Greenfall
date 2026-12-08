@@ -176,7 +176,7 @@ func setup(p_world: Node) -> void:
 				fl.cleaned_count += 1
 			if fl.is_water(h):
 				world.view.refresh_hex(h, false)
-	if (DevHooks.has("fauna-look") or DevHooks.has("fauna-dense")) and not DevHooks.has("core-beat"):
+	if (DevHooks.has("fauna-look") or DevHooks.has("fauna-dense") or DevHooks.has("fauna-clip")) and not DevHooks.has("core-beat"):
 		# Shots: --future previews would otherwise trigger the Bloom Core story beats (cinematics).
 		var beats: Array = CoreCharge.beats_done()
 		for b: int in [25, 50, 75]:
@@ -192,6 +192,8 @@ func setup(p_world: Node) -> void:
 			print("[fauna] at start: ", census())
 	if DevHooks.has("fauna-tour"):  # [a6] every animal from the play camera, one run
 		FaunaTour.run(self)
+	if _globe and DevHooks.has("fauna-clip"):  # [wildlife] dev: a held camera on one animal for clips (fauna/fauna_clip.gd)
+		FaunaClip.attach(self)
 
 
 # --- Planning ----------------------------------------------------------------------------------
@@ -809,7 +811,7 @@ func _spawn(key: String, e: Dictionary) -> bool:
 		"surfacer":  # [wildlife] the longback: down below first, up in a while
 			a.state = St.IDLE
 			a.bob = LONGBACK_DEEP
-			a.pos.y = _water_y(a.pos) + a.bob
+			a.pos.y = _water_y(a.pos)  # [wildlife] at the water line: the draw adds a.bob (it was counted twice)
 			a.t = _rng.randf_range(12.0, 40.0)  # the first time a little sooner than the usual 40-90 s
 			a.fade = 1.0
 		"skitter":  # [wildlife] sand skippers
@@ -1076,11 +1078,11 @@ func _process(delta: float) -> void:
 		if a.hex >= 0 and (a.home if a.kind in ["soarer", "surfacer"] else a.pos).distance_to(_lumi_pos) > despawn_r:  # [wildlife] circlers and longbacks by the spot they keep to
 			_remove(a)
 			continue
-		var far: bool = a.pos.distance_to(cam_p) > UPDATE_FAR
+		var far: bool = a.pos.distance_to(cam_p) > UPDATE_FAR and not FaunaClip.smooth  # [wildlife] a clip (dev) updates every frame
 		a.acc += delta
 		if far and (_frame + i) % 3 != 0:
 			continue
-		if _globe and (_frame + i) % (6 if far else 3) != 0 and a.pos.distance_to(_lumi_pos) > 10.0 and not _in_view(a.pos):
+		if _globe and not FaunaClip.smooth and (_frame + i) % (6 if far else 3) != 0 and a.pos.distance_to(_lumi_pos) > 10.0 and not _in_view(a.pos):
 			continue  # [orbB] offscreen and not by Lumi: every 3rd frame (far: every 6th)
 		var dt: float = minf(a.acc, 0.25)
 		a.acc = 0.0
@@ -1260,7 +1262,7 @@ func _update_leave(a: Animal, dt: float) -> void:
 			a.fade -= dt * 0.6
 		"surfacer":  # [wildlife] a longback leaves by going down
 			a.bob = maxf(a.bob - dt * 0.8, LONGBACK_DEEP)
-			a.pos.y = _water_y(a.pos) + a.bob
+			a.pos.y = _water_y(a.pos)  # [wildlife] at the water line: the draw adds a.bob (it was counted twice)
 			a.pitch = lerpf(a.pitch, 0.2, minf(dt, 1.0))
 			if a.bob <= LONGBACK_DEEP + 0.01:
 				a.fade = 0.0
@@ -1992,7 +1994,7 @@ func _update_drift(a: Animal, dt: float) -> void:
 ## land with open sea 10 m round (about 25 m clear of the shore), and never near Lumi.
 ## a.bob: the body's height to the water line; a.base: seconds since it started up.
 const LONGBACK_DEEP: float = -3.2
-const LONGBACK_UP: float = -0.45  # the back just out at the surface (tune to the model)
+const LONGBACK_UP: float = 0.0  # the back just out at the surface: the model's y = 0 is its water line (fauna_native_models.gd)
 const LONGBACK_RISE_S: float = 3.0
 const LONGBACK_SWIM_S: float = 10.0
 const LONGBACK_DIVE_S: float = 4.0
@@ -2001,7 +2003,7 @@ const LONGBACK_DIVE_S: float = 4.0
 func _update_surfacer(a: Animal, dt: float) -> void:
 	if a.state != St.SWIM:
 		a.bob = LONGBACK_DEEP
-		a.pos.y = _water_y(a.pos) + a.bob
+		a.pos.y = _water_y(a.pos)  # [wildlife] at the water line: the draw adds a.bob (it was counted twice)
 		a.pitch = 0.0
 		a.tail = 0.0
 		if a.t <= 0.0 and not _longback_route(a):
@@ -2029,7 +2031,7 @@ func _update_surfacer(a: Animal, dt: float) -> void:
 			a.t = _rng.randf_range(40.0, 90.0)
 			a.tail = 0.0
 			a.pitch = 0.0
-	a.pos.y = _water_y(a.pos) + a.bob
+	a.pos.y = _water_y(a.pos)  # [wildlife] at the water line: the draw adds a.bob (it was counted twice)
 	if a.sound_t <= 0.0:
 		a.sound_t = 999.0  # one breath a surfacing
 		if _lumi_dist(a) < 90.0:
@@ -2051,7 +2053,7 @@ func _longback_route(a: Animal) -> bool:
 				ok = false
 				break
 		if ok:
-			a.pos = Vector3(s0.x, _water_y(s0) + LONGBACK_DEEP, s0.z)
+			a.pos = Vector3(s0.x, _water_y(s0), s0.z)
 			a.vel = dir * ln / total
 			a.yaw = atan2(-dir.x, -dir.z)
 			a.state = St.SWIM
@@ -2814,8 +2816,10 @@ func record_photo(sid: String) -> bool:
 ## per minute, calls thinning out while Lumi stands still, and the odd short phrase (a second call
 ## from the same bird a moment later, another take), then real silence. Frogs share a clock too
 ## (they had none: 15 croaks a minute by a pond).
-const SND_CAT: Dictionary = {"flutter": "flutter", "song": "call", "coo": "call", "chirp": "call", "gull": "gull", "quack": "quack", "heron": "call", "frog": "frog"}
-const SND_GAP: Dictionary = {"flutter": Vector2(5.0, 14.0), "call": Vector2(22.0, 50.0), "gull": Vector2(20.0, 60.0), "quack": Vector2(15.0, 40.0), "frog": Vector2(8.0, 40.0)}
+const SND_CAT: Dictionary = {"flutter": "flutter", "song": "call", "coo": "call", "chirp": "call", "gull": "gull", "quack": "quack", "heron": "call", "frog": "frog",
+	"glasswing_call": "glasswing", "skipper_click": "skipper", "mossback_tuck": "mossback", "longback_breath": "longback"}  # [wildlife] own clocks (data/sound.json wildlife.gap_s); the glasswing is not "call": CALL_NEAR (18 m) would mute a bird that circles 18-30 m up
+const SND_GAP: Dictionary = {"flutter": Vector2(5.0, 14.0), "call": Vector2(22.0, 50.0), "gull": Vector2(20.0, 60.0), "quack": Vector2(15.0, 40.0), "frog": Vector2(8.0, 40.0),
+	"glasswing": Vector2(90.0, 200.0), "skipper": Vector2(25.0, 70.0), "mossback": Vector2(15.0, 40.0), "longback": Vector2(120.0, 300.0)}  # [wildlife] fallbacks
 ## Bird calls only when a bird is this close to the listener.
 const CALL_NEAR: float = 18.0
 var _snd_next: Dictionary = {}

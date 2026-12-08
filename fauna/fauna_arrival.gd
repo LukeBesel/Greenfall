@@ -205,7 +205,7 @@ static func begin(fa: Fauna, a: Fauna.Animal) -> void:
 		return
 	if DevHooks.has("fauna-arrival-check"):
 		Check.ensure(fa)
-	if not (a.kind in KINDS) or a.hex < 0 or a.hold or fa.dense or DevHooks.has("fauna-look") or DevHooks.has("fauna-tour"):
+	if not (a.kind in KINDS) or a.hex < 0 or a.hold or fa.dense or DevHooks.has("fauna-look") or DevHooks.has("fauna-tour") or DevHooks.has("fauna-clip"):
 		return
 	var spot: Vector3 = a.pos
 	var lumi_d: float = Vector2(spot.x - fa._lumi_pos.x, spot.z - fa._lumi_pos.z).length()
