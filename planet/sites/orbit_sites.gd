@@ -290,6 +290,7 @@ func _sync_rocket() -> void:
 	if not on:
 		if ship:
 			ship.visible = false
+			HubHop.set_solid(ship, false)  # [v15qa] hidden: no invisible wall
 		return
 	var xf: Transform3D = sm.pad_xf(i)
 	rocket_spot.global_transform = xf
@@ -298,6 +299,42 @@ func _sync_rocket() -> void:
 	ship.visible = true
 	if ship.global_position.distance_to(xf.origin) > 0.5:
 		ship.global_transform = xf
+	if HubHop.set_solid(ship, true):  # [v15qa] QA V15: Lumi walked through the parked rocket
+		_step_out_of_ship(ship, xf)
+
+
+## [v15qa] The rocket has just become solid (built on the pad, or an old save with Lumi standing
+## where it stands): if Lumi is in it, he is put where he steps out after a flight.
+func _step_out_of_ship(ship: ShipModel, pad: Transform3D) -> void:
+	var lumi: Patch = so.w.get("patch") as Patch
+	if lumi == null or not lumi.is_inside_tree():
+		return
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	if not is_instance_valid(ship) or not is_instance_valid(lumi) or hop.flying:
+		return
+	var local: Vector3 = ship.global_transform.affine_inverse() * lumi.global_position
+	if Vector2(local.x, local.z).length() > HubHop.SOLID_REACH_M + 0.6:
+		return
+	var body: Node = ship.get_node_or_null(HubHop.SOLID_NAME)
+	var ball := SphereShape3D.new()
+	ball.radius = 0.45
+	var q := PhysicsShapeQueryParameters3D.new()
+	q.shape = ball
+	q.collision_mask = PhysLayers.PROP
+	var up: Vector3 = lumi.global_position.normalized()
+	var inside: bool = false
+	for h: float in [0.5, 0.9, 1.3]:  # a hollow shell: his middle may be inside it without touching
+		q.transform = Transform3D(Basis(), lumi.global_position + up * h)
+		for hit: Dictionary in lumi.get_world_3d().direct_space_state.intersect_shape(q, 8):
+			inside = inside or hit.get("collider") == body
+	var box: bool = absf(local.x) < 1.3 and local.z > -3.2 and local.z < 3.2  # in the hull's own footprint
+	if not inside and not box:
+		return
+	var step: Vector3 = pad * Vector3(4.5, 0, 3.0)
+	var north: Vector3 = -SphereGrid.frame(step.normalized()).z
+	lumi.place_on_sphere(so.globe.terrain.ground(step.normalized()), north)
+	print("[rocket] Lumi stood in the parked rocket: put beside it")
 
 
 var _rocket_t: float = 0.0

@@ -44,8 +44,13 @@ static func run_dev(p_so: SliceOrbit) -> void:
 	GameState.flags["onboard_brief"] = true
 	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
 	await tree.create_timer(1.0).timeout
+	# 0b. [v15qa] No invisible walls round the start pad: nothing hidden is solid (the Locker's
+	# cabinet stood solid at (8.5, 0.2) before it was built: QA V12).
+	var ghosts: PackedStringArray = hidden_solids(w, p.global_position, 80.0)
+	_check(ghosts.is_empty(), "nothing hidden is solid within 80 m of the start pad%s" % ("" if ghosts.is_empty() else ": " + ", ".join(ghosts)))
 	if DevHooks.has("walk-map-spots-only"):  # (rendered looks: step 8 alone)
-		await _spots_step()
+		if not DevHooks.has("walk-map-no-spots"):
+			await _spots_step()
 		_done()
 		return
 	var headless: bool = DisplayServer.get_name() == "headless"
@@ -282,9 +287,7 @@ static func _spots_step() -> void:
 		print("[walk-map] note: no hand-held map here, the yard spots are not checked")
 		return
 	for id: String in YardBuilds.IDS:
-		# (not the rocket: parked on the pad it has no collider yet, Lumi can stand inside it, and from
-		# inside a model no side is clear. QA_VERDANCE V15; it joins this list when it is solid.)
-		if id != "shuttle" and not YardBuilds.built(id):
+		if not YardBuilds.built(id):  # (the rocket too: parked, it is solid since QA V15)
 			YardBuilds.mark_built(id)
 			YardBuilds.events.built.emit(id)
 	await tree.create_timer(2.0).timeout
@@ -299,8 +302,31 @@ static func _spots_step() -> void:
 	var far: SitePrefab = sm.prefab(1)
 	_check(ok and far != null and far.is_built, "(flown to the next base for the same check)")
 	if ok and far != null:
+		var fg: PackedStringArray = hidden_solids(so.w, (so.w.get("patch") as Node3D).global_position, 80.0)
+		_check(fg.is_empty(), "nothing hidden is solid within 80 m of the far base's pad%s" % ("" if fg.is_empty() else ": " + ", ".join(fg)))
 		var n: int = await _spots_at(far, 1, 4)
 		_check(n >= 4, "and 4 or more times by the far base's machines (%d)" % n)
+
+
+## Enabled colliders (WORLD / PROP static bodies) that are not drawn because they or a parent are
+## hidden, within `reach_m` of `at`: invisible walls. One "name@x,y,z" each.
+static func hidden_solids(root: Node, at: Vector3, reach_m: float) -> PackedStringArray:
+	var out := PackedStringArray()
+	for n: Node in root.find_children("*", "CollisionShape3D", true, false):
+		var cs: CollisionShape3D = n
+		var body: CollisionObject3D = cs.get_parent() as CollisionObject3D
+		if body == null or cs.disabled or cs.shape == null or not (body is StaticBody3D) or not cs.is_inside_tree():
+			continue
+		if body.collision_layer & (PhysLayers.WORLD | PhysLayers.PROP) == 0 or cs.is_visible_in_tree():
+			continue
+		if cs.global_position.distance_to(at) > reach_m:
+			continue
+		var names: Array[String] = [str(body.name)]
+		var par: Node = body.get_parent()
+		if par:
+			names.push_front(str(par.name))
+		out.append("%s@%s" % ["/".join(names), str(cs.global_position.snapped(Vector3.ONE * 0.1))])
+	return out
 
 
 ## Tall solid things of the site within `reach_m` of its pad: [{name, at (world), look (world)}].
@@ -384,6 +410,20 @@ static func _spots_at(pf: SitePrefab, hub: int, cap: int) -> int:
 		so.cam.snap()
 		await tree.create_timer(0.4).timeout
 		var loc: Vector3 = pf.global_transform.affine_inverse() * p.global_position
+		# (The walk puts Lumi down, it does not walk him there: a spot inside something solid, where
+		# he could never stand, is left out.)
+		var ball := SphereShape3D.new()
+		ball.radius = 0.35
+		var bq := PhysicsShapeQueryParameters3D.new()
+		bq.shape = ball
+		bq.collision_mask = PhysLayers.WORLD | PhysLayers.PROP
+		bq.transform = Transform3D(Basis(), p.global_position + up * 1.0)
+		var in_solid: Array = p.get_world_3d().direct_space_state.intersect_shape(bq, 2)
+		var off_spot: float = p.global_position.distance_to(gp)  # (pushed out or up: he was put down in or on something)
+		if not in_solid.is_empty() or off_spot > 0.35:
+			print("[walk-map] note: the spot by %s (site %.1f, %.1f) is no place to stand (%s): left out" % [e["name"], loc.x, loc.z,
+				"inside %s" % str((in_solid[0]["collider"] as Node).name) if not in_solid.is_empty() else "Lumi ends %.2f m from it" % off_spot])
+			continue
 		if DevHooks.has("walk-map-debug"):
 			var mf: Vector3 = -p.model.global_basis.z
 			print("[walk-map] debug %s: Lumi %.2f m from its spot, %.2f m from the solid's middle, facing it %.2f (model %.2f)" % [e["name"], p.global_position.distance_to(gp), p.global_position.distance_to(e["look"]), p.forward().dot(fwd), mf.normalized().dot(fwd)])
