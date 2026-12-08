@@ -145,7 +145,7 @@ static func snapshot(w: Dictionary) -> Dictionary:
 	var p: String = SaveManager.slot_path(slot)
 	if not FileAccess.file_exists(p):
 		return {}
-	return snapshot_from_save(SaveManager.read_dict(p), w)
+	return snapshot_from_save(SaveManager.read_save(p), w)
 
 
 ## Pure: a snapshot from a save dictionary (SaveManager format) and its profile record.

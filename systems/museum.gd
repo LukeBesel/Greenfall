@@ -25,12 +25,17 @@ static func cfg() -> Dictionary:
 	return _cfg
 
 
+## The exhibits the collection lists and the Museum shows. [one planet] Without the ones found
+## on a planet this release has not opened (their "planet"): an old save that holds one keeps it.
 static func exhibits() -> Array:
-	return cfg().get("exhibits", [])
+	var all: Array = cfg().get("exhibits", [])
+	if not OnePlanet.on():
+		return all
+	return all.filter(func(x: Dictionary) -> bool: return not OnePlanet.planet_closed(str(x.get("planet", ""))))
 
 
 static func exhibit(id: String) -> Dictionary:
-	for x: Dictionary in exhibits():
+	for x: Dictionary in cfg().get("exhibits", []):
 		if str(x["id"]) == id:
 			return x
 	return {}

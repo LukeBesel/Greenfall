@@ -49,7 +49,8 @@ JSON_RULES: dict[str, dict] = {
     "shards.json": {"keys": COMMON_KEYS | {"kind"}},
     "events.json": {"keys": COMMON_KEYS, "pools": {"wren"}},
     "songs.json": {"keys": COMMON_KEYS | {"genre", "bio"}},  # [tunes] artists and songs
-    "homeward.json": {"keys": COMMON_KEYS | {"map_line", "drive_lines", "line", "hint"}},  # [v7play] the release gate ("closed")
+    "homeward.json": {"keys": COMMON_KEYS | {"map_line", "home_line", "line", "hint"}},  # [v7play] the release gate ("closed"); [end] the ending
+    "research.json": {"keys": COMMON_KEYS | {"line"}},  # story_unlocks[].line: WREN's Haul Bug and Skimmer plans (were never extracted: English in every language)
     # Data-only files: nothing player-facing (asset lists, tuning, Steam API stat names).
     "assets.json": {"skip": True},
     "intro_shots.json": {"skip": True},  # [v10guide] the film's shot table: "lines" holds line ids (story/intro.gd has the text)

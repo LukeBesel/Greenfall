@@ -313,6 +313,12 @@ func carry_cap() -> int:
 
 func _physics_process(delta: float) -> void:
 	input.update(delta)
+	# The input source may take Lumi out of play inside this tick (the autoplay bot boards the
+	# rocket: HubHop disables him, which takes his body out of the physics space at once). The
+	# rest of the tick then moved a body with no space: 'Parameter "space" is null' in
+	# body_test_motion at every launch of a soak.
+	if not can_process():
+		return
 	_buzz_cooldown = maxf(0.0, _buzz_cooldown - delta)
 	_combo_timer -= delta
 	if _combo_timer <= 0.0:
@@ -527,6 +533,8 @@ func at_water_refill() -> bool:
 
 
 func set_tool(t: int) -> void:
+	if t != Tool.SCOOP and AutoGrow.on():
+		return  # [v13goals] the scoop is Lumi's only tool: clean ground greens by itself
 	if t != Tool.SCOOP and (world == null or world.get("garden") == null or not world.garden.unlocked()):
 		EventBus.toast.emit(tr("Get the seed tin first: follow the beam to the greenhouse.") if GameState.flags.get("seed_signal", false)
 			else tr("No seeds yet. Keep cleaning."), "info")  # [v8seed]
@@ -696,7 +704,7 @@ func _take_piece(pid: int) -> void:
 	var color: Color = Color.html(str(Economy.junk_types[type_id].get("cube_color", "#888888")))
 	compartment.reserve(vol)
 	if world.get("events") != null:
-		world.events.on_patch_take(pid, vol)  # [events] streak, surge share, audit score
+		world.events.on_patch_take(pid, vol)  # [events] streak
 	if whole:
 		world.collect_piece(pid)
 	elif world.has_method("piece_bitten"):  # [orbB] the piece stays; its cell's junk goes down
@@ -794,7 +802,7 @@ func _spawn_cube() -> void:
 	var contents: Dictionary = compartment.take_all()
 	var info: Dictionary = Economy.evaluate_cube(contents, cap)
 	if world.get("events") != null:
-		info = world.events.apply_bale_bonus(info)  # [events] streak tier + Salvage Surge share
+		info = world.events.apply_bale_bonus(info)  # [events] streak tier
 	_was_in_band = false
 	model.set_fill(0.0, [0.9, 1.0])
 	EventBus.compartment_changed.emit(0.0, cap)
@@ -822,9 +830,6 @@ func _spawn_cube() -> void:
 	if info["pure"]:
 		GameState.inc_stat("pure_cubes")
 		label = tr("PURE  %s") % label
-	if float(info.get("surge_frac", 0.0)) > 0.0:
-		label = tr("SURGE  %s") % label
-		color = Color(1.0, 0.82, 0.3)
 	if float(info.get("streak_bonus", 0.0)) > 0.0:
 		label += tr("  (streak +%d%%)") % int(round(float(info["streak_bonus"]) * 100.0))
 	Vfx.float_text(global_position + up() * 1.9, label, color, 0.45, 0.7)

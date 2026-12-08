@@ -160,7 +160,7 @@ static func entries(md_path: String = "res://docs/CREDITS.md") -> Array:
 	out.append(["gap", ""])
 	out.append(["gap", ""])
 	out.append(["sub", TranslationServer.translate("Thank you for playing.")])
-	out.append(["small", TranslationServer.translate("Lumi is still out there, planting. The Seed Ark is open.")])
+	out.append(["small", TranslationServer.translate("Lumi is still out there, keeping Verdance green.")])
 	out.append(["gap", ""])
 	return out
 

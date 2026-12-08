@@ -117,6 +117,27 @@ static func store(c: float) -> Array[int]:
 	return out
 
 
+## [qa] Beats reached but not yet played through (flags.core_beats_played): a beat crossed while
+## a screen was up, or a film cut short by a quit, used to be lost for good (store() marks it
+## reached at once). Saves from before this count every reached beat as played.
+static func owed() -> Array[int]:
+	if not (GameState.flags.get("core_beats_played") is Array):
+		GameState.flags["core_beats_played"] = beats_done().duplicate()
+	var played: Array = GameState.flags["core_beats_played"]
+	var out: Array[int] = []
+	for b: Variant in beats_done():
+		if not (int(b) in played) and not (float(b) in played):
+			out.append(int(b))
+	return out
+
+
+static func mark_played(beat: int) -> void:
+	owed()  # makes the list
+	var played: Array = GameState.flags["core_beats_played"]
+	if not (beat in played) and not (float(beat) in played):
+		played.append(beat)
+
+
 ## Lumi's core glow for the saved state: a little dim until the 50% beat, bright after.
 static func glow_for_flags() -> float:
 	return GLOW_BRIGHT if (50 in beats_done()) else GLOW_DIM
@@ -130,6 +151,7 @@ func _ready() -> void:
 	if not GameState.flags.has("core_charge"):
 		GameState.flags["core_charge"] = START
 	shown = stored()
+	_pending = owed()  # [qa] reached before, not played through (a quit mid-film): plays again
 	_glow_model.call_deferred()
 	if GameState.flags.get("bloom_finale_seen", false) and world:
 		_park_ark.call_deferred()
@@ -143,7 +165,11 @@ func _ready() -> void:
 
 ## Deferred from _ready as a method: the engine drops it if this node is freed first (tests/test_deferred_calls.gd).
 func _park_ark() -> void:
-	BloomFinale.park_ark(world, Vector3(0, 0, 3))
+	var at := Vector3(0, 0, 3)
+	var cp: Variant = GameState.flags.get("cradle_park")  # [end] where the finale left it (over the home base)
+	if cp is Array and (cp as Array).size() == 3:
+		at = Vector3(float(cp[0]), float(cp[1]), float(cp[2]))
+	BloomFinale.park_ark(world, at)
 
 
 ## Deferred from _ready as a method: the engine drops it if this node is freed first (tests/test_deferred_calls.gd).
@@ -188,6 +214,11 @@ func _process(delta: float) -> void:
 func _quiet() -> bool:
 	if world.has_method("any_modal_open") and world.any_modal_open():
 		return false
+	# The map (M) and the rocket's list don't pause: a beat's film under them lost the controls'
+	# hand-back both ways (tests/test_core_beat_overlay.gd).
+	var orb: Variant = world.get("orbit")
+	if orb is SliceOrbit and (orb as SliceOrbit).overlay_open():
+		return false
 	if bool(world.get("launching")):
 		return false
 	var intro: Variant = world.get("intro")
@@ -216,6 +247,7 @@ func _play(beat: int) -> void:
 			var bl: Node = world.get_node_or_null("Bloom")
 			if DevHooks.get_f("core-beat", 0.0) == 100.0 and bl is Bloom:
 				(bl as Bloom).play_finale(true)
+	mark_played(beat)  # [qa] only once it has played through (or was skipped)
 	_busy = false
 
 
@@ -239,7 +271,7 @@ func _beat_memory() -> void:
 		model.set_happy(1.0)
 	Audio.play("chime", 1.2, -8.0)
 	c.caption(tr("Bloom Core  25%"))
-	c.wren(tr("There. The relay just locked on. Lumi, I can hear you properly now. Clear as the old days."), 1)
+	c.wren(tr("There. The signal just locked on. Lumi, I can hear you properly now. Clear as the old days."), 1)
 	if await c.hold(4.6):
 		await c.end()
 		return
@@ -273,7 +305,7 @@ func _beat_memory() -> void:
 			c.wren(tr("Remember the garden deck? You watered every bed twice, just to be sure."), 2)
 		if t > 5.8 and said == 1:
 			said = 2
-			c.wren(tr("Every patch you grow down there is one more bed like these. You're not lost, Lumi. You're replanting."), 2)
+			c.wren(tr("Every patch you clean down there turns into a bed like these. You're not lost, Lumi. You're bringing it back."), 2)
 		await get_tree().process_frame
 	lumi.beam_at(null)
 	await c.end()

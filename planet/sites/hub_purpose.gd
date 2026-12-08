@@ -162,6 +162,8 @@ func _enter(i: int, by_rocket: bool) -> void:
 	var clean: float = sm.region_clean(i)
 	if by_rocket or first:
 		show_title(i, first)
+		if first and not HubPlan.is_home(planet, i):  # [clarity] the arrival's sting is its one sound: no chime from "Fly to the next base" finishing under it
+			Objectives.quiet_until_ms = Time.get_ticks_msec() + 3000
 	# [v9c] An arrival says one thing: the title (name, town, landmark, why we came), then the
 	# station's card with its marker. The hub's `hint` toast repeated the title's reason, and "Home.
 	# The workbench is by the pod." / "The rocket waits on the pad..." landed in the same seconds
@@ -237,6 +239,9 @@ func steps(i: int) -> Array:
 			"build":  # [v10base] this base's own machine on its marked spot (FarYard)
 				d["id"] = str(s.get("id", "bench"))
 				d["have"] = 1 if FarYard.is_built(i, str(d["id"])) else 0
+			"robot":  # this base's own robots, built at its Bot Bay
+				d["need"] = int(s.get("count", 1))
+				d["have"] = mini(int(crew_summary(i).get("robots", 0)), int(d["need"]))
 			"wake":
 				d["have"] = 1 if HubPlan.woken(i) else 0
 		d["done"] = HubPlan.woken(i) or int(d["have"]) >= int(d["need"])
@@ -268,6 +273,10 @@ func step_text(i: int, d: Dictionary) -> String:
 			return tr("Repair an outpost here: %d / %d") % [int(d["have"]), int(d["need"])]
 		"build":
 			return tr("Build on the marked spot: %s (%s)") % [FarYard.title(str(d.get("id", "bench"))), Currencies.cost_text(FarYard.cost(planet, str(d.get("id", "bench"))))]
+		"robot":
+			if int(d.get("need", 1)) <= 1:
+				return tr("Build a robot at the Bot Bay")
+			return tr("Build robots at the Bot Bay: %d / %d") % [int(d["have"]), int(d["need"])]
 		"wake":
 			if HubPlan.at_limit(planet):
 				return tr("Upgrade the rocket, then wake the %s") % HubPlan.landmark_name(planet, i)
@@ -348,18 +357,27 @@ func wake(i: int, free: bool = false) -> bool:
 	var tl: String = HubPlan.trade_line()  # the per-hub multiplier (v6pace's Hub.trade_mult, off SiteManager.built)
 	if tl != "":
 		lines.append(tl)
-	Audio.play("thud", 0.8, -4.0)
-	Audio.music_sting("level_up")
+	Audio.music_sting("level_up")  # [v13goals] one sound for the moment (the thud went)
+	Objectives.quiet_until_ms = Time.get_ticks_msec() + 3000  # [clarity] ...so the finished "Wake base N" step plays no chime on top of it
 	HubPlan.opt_static("res://systems/tunes.gd", "play_moment", ["base_restored"])  # v6sound: a song for the moment, once one is marked
 	EventBus.shake_requested.emit(0.25)
-	EventBus.toast.emit(tr("%s is awake. %s keeps cleaning when you fly on.") % [HubPlan.landmark_name(planet, i), HubPlan.hub_name(planet, i)], "story")
-	for ln: String in lines:  # [v9d] one short line each (the toast queue shows them in turn)
-		EventBus.toast.emit(ln, "story")
+	# [v13goals] Far-bases helper: the wake was six toasts at once. One toast: the line, then what it
+	# gave on one row under it.
+	var head: String = tr("%s is awake. %s keeps cleaning when you move on.") % [HubPlan.landmark_name(planet, i), HubPlan.hub_name(planet, i)]
+	# [clarity] The wake is one moment: one line. It says the base is awake and, under it, the one
+	# thing Lumi came for (the rocket piece). The row of everything else it gave (cubes, boosts, the
+	# trade line) ran over three more lines on the bar; the counters and the card show those.
+	EventBus.toast.emit(wake_line(head, lines), "story")
 	print("[hubs] woke site %d (%s): level %d, bases %d/%d, gave %s" % [i, str(HubPlan.entry(planet, i).get("id", "")), sm.levels[i], HubPlan.restored_main(planet), HubPlan.main_total(planet), str(lines)])
 	woke.emit(i)
 	_lm_site = -1
 	_refresh()
 	return true
+
+
+## [clarity] The wake's one toast: the line, and the first thing the base gave under it.
+static func wake_line(head: String, gave: Array[String]) -> String:
+	return head + ("\n" + gave[0] if not gave.is_empty() else "")
 
 
 ## A woken hub's level follows its region's clean share (2 at the wake, then level_at).
@@ -483,9 +501,13 @@ func outpost_target() -> Variant:
 	return best
 
 
-## [v10base] Where to stand for the base's "build" step (in front of its marked spot), or null.
+## [v10base] Where to stand for the base's "build" step (in front of its marked spot) or its
+## "robot" step (in front of its Bot Bay), or null.
 func build_target() -> Variant:
 	var d: Dictionary = current_step(site) if site > 0 else {}
+	if str(d.get("do", "")) == "robot":  # in front of this base's Bot Bay
+		var bay: BotBay = BotBay.of(so.w, str(site))
+		return bay.stand_point() if bay and bay.is_visible_in_tree() else null
 	if str(d.get("do", "")) != "build":
 		return null
 	var fy: FarYard = sites.get_node_or_null("FarYard") as FarYard
@@ -520,7 +542,13 @@ func _refresh() -> void:
 	if not lm.is_empty():
 		_spot.global_position = lm["pos"]
 	var ready_now: bool = far and not lm.is_empty() and can_wake(site)
-	_way.set_target(lm["pos"] if ready_now else null)
+	# [clarity] ONE beam in the world: the card's (Objectives.waypoint). This one stood on the
+	# landmark next to it whenever the base could be woken. It only shows while the card's beam
+	# has nowhere to point.
+	# [beam] Owner, 8 Dec: the purple beam points only when there is a mission. It stood on the
+	# landmark while the card named another goal with no place ("Pet a stray cat"): now only while
+	# the card has no step at all, and never while the card's own guide is off (a flight, a list).
+	_way.set_target(lm["pos"] if ready_now and _card_empty() else null)
 	_show_beacon(far and not lm.is_empty() and HubPlan.woken(site), lm)
 	_show_mark(far and not lm.is_empty() and not HubPlan.woken(site), lm)
 	# The card.
@@ -538,12 +566,35 @@ func _refresh() -> void:
 			elif HubPlan.is_main(planet, site) and HubPlan.restored_main(planet) >= HubPlan.main_total(planet):
 				# [v9c] The drive is built from this rocket's list (E, Other planets); "fly home" sent
 				# the player away from the rocket the card's beam stands on.
-				body = tr("All %d bases stand. Build the drive at the rocket.") % HubPlan.main_total(planet) if Homeward.drive() < 5 else status_text(site)
+				body = tr("All %d bases stand. Build the drive at the rocket.") % HubPlan.main_total(planet) if Homeward.drive() < 5 and not Homeward.ends_here() else status_text(site)  # [end] one planet: no drive, the card says "Go home"
 	card_text = (title + ": " + body) if body != "" else ""
-	_card.visible = body != "" and not bool(so.w.get("launching")) and not (_title != null and is_instance_valid(_title))  # the name first, then the step
+	# [clarity] ONE card: while the objective card is on this base's own step ("Wake base N": it shows
+	# this same line and count, Objectives._far_step) or on the flight this line names, the station's
+	# card stays away. It shows when the objective card is about something else.
+	_card.visible = body != "" and not bool(so.w.get("launching")) and not (_title != null and is_instance_valid(_title)) and not _card_says_it()  # the name first, then the step
 	if _card.visible:
 		_card_title.text = title.to_upper()
 		_card_body.text = body
+
+
+func _objectives() -> Objectives:
+	return so.w.get("objectives") as Objectives if so and so.w else null
+
+
+## [beam] True when the objective card shows no step (it owns the one beam whenever it does).
+func _card_empty() -> bool:
+	var ob: Objectives = _objectives()
+	return ob != null and ob.current().is_empty() and not ob.guide_off()
+
+
+## [clarity] True when the objective card is on a station step (fly to / wake a base): it already
+## says what this card would.
+func _card_says_it() -> bool:
+	var ob: Objectives = _objectives()
+	if ob == null:
+		return false
+	var def: Dictionary = ob.current()
+	return str(def.get("key", "")) in ["hubs_woken", "hubs_seen"]
 
 
 func _show_beacon(on: bool, lm: Dictionary) -> void:
@@ -907,6 +958,11 @@ func _dev_chain(i: int) -> void:
 			HubPlan.state(i)["outposts"] = int(s.get("count", 1))
 		elif str(s["do"]) == "build":
 			FarYard.mark_built(i, str(s.get("id", "bench")))
+		elif str(s["do"]) == "robot":
+			var cr: SphereCrew = so.crews.crew if so.crews else null
+			var hc: int = int(sm.sites[i]["cell"])
+			while cr != null and cr.hub_robots(hc).size() < int(s.get("count", 1)):
+				cr.spawn("scoopie", 0, cr.depot_of(hc), hc)
 	GameState.add_all(HubPlan.wake_cost(planet))
 	_refresh()
 	var lmd: Dictionary = landmark(i)

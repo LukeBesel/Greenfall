@@ -320,9 +320,11 @@ func update(delta: float) -> void:
 		_log_timer = 0.0
 		_snapshot()
 	if _mgmt_t >= 1.0:
+		var ht: int = Hitch.t()
 		_track_research(_mgmt_t)
 		_mgmt_t = 0.0
 		_manage(p)
+		Hitch.mark("autoplay manage", ht)
 	if _arc(p):
 		return  # [v6pace] rocket in flight / the planet's exit
 	if world.first_seed and world.first_seed.get("_active"):
@@ -484,8 +486,13 @@ const FAR_BENCH_TRIP_M: float = 30.0
 
 func _bench_unreachable() -> bool:
 	var os_: OrbitSites = OrbitSites.of(world)
-	if os_ == null or os_.purpose == null or os_.purpose.site <= 0:
+	if os_ == null or os_.purpose == null:
 		return false
+	if os_.purpose.site <= 0:
+		# [playtest] Out past a far base's edge on its errand (or on the walk there): home's bench is a
+		# flight or a 1.6 km walk away, not a shopping trip (the bot cleaning past Garden Row's edge
+		# for parts walked home for the bench, and the base's robot step waited 20 bot minutes).
+		return _hop_state != 0
 	var bp: Variant = os_.purpose.bench_point()
 	return not (bp is Vector3) or world.patch.global_position.distance_to(bp) > FAR_BENCH_TRIP_M
 
@@ -1104,10 +1111,14 @@ func _planet_line() -> String:
 		int(world.fleet.robot_total()) if world.get("fleet") != null else 0]
 
 
-var _hop_state: int = 0  # 0 home, 1 flying out, 2 at the far hub, 3 flying back
+var _hop_state: int = 0  # 0 home, 1 flying out, 2 at the far hub, 3 flying back, [journey] 4 walking out, 5 at the far hub saving for the rocket
 var _hop_t: float = 0.0
 var _exit_done: bool = false
 var _hop_to: int = -1
+var _walk_path: Array[Vector3] = []  # [journey] a way round, as WalkJourney finds one when the bot snags
+var _walk_best: float = INF
+var _walk_still_t: float = 0.0
+var _walk_snags: int = 0
 
 
 func _far_restored(os_: OrbitSites) -> int:
@@ -1129,6 +1140,63 @@ func _arc(p: Patch) -> bool:
 	var ob: Objectives = world.get("objectives") as Objectives
 	var d: Dictionary = ob.current() if ob else {}
 	match _hop_state:
+		4:  # [journey] the walk to the second base (the card's beam), as a player follows it
+			if os_.purpose != null and os_.purpose.site == _hop_to:
+				_hop_state = 2
+				print("[arc] %.1f min  landed at site %d (walked %.1f min)" % [_now() / 60.0, _hop_to, (_now() - _hop_t) / 60.0])
+				_mark("landed_%d_s" % (_far_restored(os_) + 2))
+				_hop_t = _now()
+				return true
+			_set_task("walk_base")
+			var pad4: Vector3 = os_.sm.pad_xf(_hop_to).origin
+			var left4: float = OrbitUp.ground_dist(p.global_position, pad4)
+			if left4 < _walk_best - 0.3:
+				_walk_best = left4
+				_walk_still_t = _now()
+			elif _walk_still_t <= 0.0:
+				_walk_still_t = _now()
+			var so4: SliceOrbit = world.get("orbit") as SliceOrbit
+			if _now() - _walk_still_t > 3.0 and so4 != null:  # snagged on a fence or a building: look round for the way, as a player does
+				_walk_still_t = _now()
+				_walk_snags += 1
+				_walk_path = WalkJourney._plan_path(so4, p, pad4)
+				if _walk_snags % 5 == 0:
+					print("[arc] %.1f min  walk snag %d at %.0f m left (%s)" % [_now() / 60.0, _walk_snags, left4, "way round" if not _walk_path.is_empty() else "no way round"])
+			while not _walk_path.is_empty() and _walk_path[0].distance_to(p.global_position) < 0.8:
+				_walk_path.pop_front()
+			if not _walk_path.is_empty():
+				_go_raw(p, _walk_path[0], 0.3)
+			else:
+				_go(p, pad4, 3.0)
+			return true
+		5:  # [journey] the first rocket, built on this base's pad once it can be paid; then home by it
+			var fy5: FarYard = FarYard.of(world)
+			if Hub.rocket_built():
+				if ShuttleBuild.building or _now() - _hop_t < 2.0:
+					return true
+				print("[arc] %.1f min  flying home from site %d" % [_now() / 60.0, _hop_to])
+				_hop_state = 3
+				_hop_t = _now()
+				os_.hop_to(0)
+				return true
+			var spot: Variant = fy5.spot_point(_hop_to, FarYard.ROCKET) if fy5 else null
+			if spot is Vector3 and FarYard.rocket_wanted(os_.sm.planet_id, _hop_to) and GameState.can_afford_all(YardBuilds.def("shuttle").get("cost", {})):
+				if p.global_position.distance_to(spot) > 2.5 and _task_t < 60.0:
+					_set_task("far_build")
+					_go(p, spot, 1.0)
+					return true
+				if fy5.build_rocket(_hop_to):
+					_event("build", {"id": "shuttle"})
+					_mark("shuttle_s")
+					print("[arc] %.1f min  rocket built on site %d's pad  %s  cubes=%.0f" % [_now() / 60.0, _hop_to, _planet_line(), GameState.get_currency("cubes").to_float()])
+					_hop_t = _now()
+				return true
+			_far_focus(p, os_)  # earn its price here: clean this base's ground
+			if _focus_hex >= 0 and world.field.hex_center(_focus_hex).distance_to(p.global_position) > 12.0:
+				_set_task("far_walk")
+				_go(p, world.field.hex_center(_focus_hex), 3.0)
+				return true
+			return false
 		1:
 			if _now() - _hop_t < 3.0:
 				return true
@@ -1186,8 +1254,30 @@ func _arc(p: Patch) -> bool:
 						fy.build(_hop_to, bid)
 						return true
 					return false  # earn its price here
+				if stp == "robot":  # the base's first robot: walk to its Bot Bay, pay, build
+					_set_far_step("robot")
+					var bay: BotBay = BotBay.of(world, str(_hop_to))
+					var fl: Fleet = world.get("fleet") as Fleet
+					var rid: String = ""
+					for r: String in Economy.robot_order:
+						if Research.robot_unlocked(r):
+							rid = r
+							break
+					if bay != null and fl != null and rid != "" and fl.build_block_reason(rid) == "":
+						if p.global_position.distance_to(bay.stand_point()) > 2.5 and _task_t < 60.0:
+							_set_task("far_robot")
+							_go(p, bay.stand_point(), 1.0)
+							return true
+						fl.build(rid, bay.build_point())
+						return true
+					return false  # earn its price here
 				if stp == "wake":
 					_set_far_step("wake")
+					# [playtest] Earn the wake's price here first, as for a build: a wake it couldn't pay
+					# failed and the bot went on as if woken (at Garden Row: on to the rocket step, which
+					# only comes after the wake, so it cleaned there for the rest of the run).
+					if not HubPlan.at_limit(os_.purpose.planet) and not GameState.can_afford_all(HubPlan.wake_cost(os_.purpose.planet)):
+						return false
 					var lm: Dictionary = os_.purpose.landmark(_hop_to)
 					if not lm.is_empty() and p.global_position.distance_to(lm["pos"]) > 9.0 and _task_t < 60.0:
 						_set_task("landmark")
@@ -1210,6 +1300,10 @@ func _arc(p: Patch) -> bool:
 			_far_steps = {}
 			print("[arc] %.1f min  hub %d %s (site %d)  x%.1f sales  %s  cubes=%.0f earned=%.0f" % [_now() / 60.0, n0 + 2, "restored" if ok else "NOT restored", _hop_to, Hub.trade_mult(), _planet_line(),
 				GameState.get_currency("cubes").to_float(), BigNum.from_serialized(GameState.stats.get("cubes_earned_total", [0.0, 0])).to_float()])
+			if not Hub.rocket_built() and FarYard.rocket_base(os_.sm.planet_id) == _hop_to:  # [journey] no rocket yet: it is built here
+				_hop_state = 5
+				_hop_t = _now()
+				return true
 			_hop_state = 3
 			_hop_t = _now()
 			os_.hop_to(0)
@@ -1224,6 +1318,16 @@ func _arc(p: Patch) -> bool:
 			_target_piece = -1
 			print("[arc] %.1f min  back at the start hub" % (_now() / 60.0))
 			return false
+	if d.has("_ending") and Homeward.ending_open() and p_ok(p):
+		# [playtest] "Go home": walk to the card's beam (the home base's signal tower) and wait there, as a
+		# player does; the finale starts once Lumi is within HomewardDirector.HOME_R of it. The bench
+		# and the bin are 18-23 m from the tower: the bot's own rounds never brought it close enough.
+		var es: Variant = HomewardDirector.ending_spot(world)
+		if es is Vector3 and os_.purpose.site == 0:
+			if OrbitUp.ground_dist(p.global_position, es) > HomewardDirector.HOME_R * 0.5:
+				_set_task("go_home")
+				_go(p, es, 2.0)
+			return true
 	# The next hub: once the rocket stands on the pad and the restore is paid for. The card's own
 	# price comes first unless the hub is the cheaper of the two (a player takes the near win).
 	var nf: int = _far_restored(os_)
@@ -1240,6 +1344,18 @@ func _arc(p: Patch) -> bool:
 			print("[arc] %.1f min  rocket Mk %d  %s  cubes=%.0f earned=%.0f" % [_now() / 60.0, RocketTiers.tier(), _planet_line(),
 				GameState.get_currency("cubes").to_float(), BigNum.from_serialized(GameState.stats.get("cubes_earned_total", [0.0, 0])).to_float()])
 		return false
+	if ob and ob.walking(d) and _hop_state == 0:  # [journey] the card says walk: off to that base on foot
+		_hop_to = ob.plan_site(int(d.get("walk_to", 2)))
+		if _hop_to > 0:
+			_hop_state = 4
+			_walk_best = INF
+			_walk_still_t = 0.0
+			_walk_path.clear()
+			_hop_t = _now()
+			_focus_hex = -1
+			_target_piece = -1
+			print("[arc] %.1f min  walking to site %d (%.0f m)" % [_now() / 60.0, _hop_to, ob.walk_left_m(d)])
+			return true
 	if want_hub and os_.rocket_unlocked() and not ShuttleBuild.building and p_ok(p) and _at_base(p) and Hub.can_pay(fc) \
 			and arc_turn:  # [v10pace] not while the shuttle is still going up on the pad (a player's E is off then)
 		var to: int = HubPlan.next_site(os_.sm.planet_id) if os_.purpose != null else -1
@@ -1261,13 +1377,15 @@ func _arc(p: Patch) -> bool:
 			HomewardDirector.on_drive_built(world)
 			_mark("drive_%d_s" % Homeward.drive())
 			print("[arc] %.1f min  built the Mk V drive  %s" % [_now() / 60.0, _planet_line()])
-	if Homeward.drive() >= 5 and Homeward.current_planet() == 0 and Homeward.next_closed() and not DevHooks.has("past-exit"):
-		# [v7play] The next planet is closed in this release (data/homeward.json "open"): the drive
-		# and WREN's "to be continued" beat are the end of the road. Give the beat time, then stop.
-		if _now() - float(_report.get("drive_5_s", _now())) > 120.0:
-			print("[arc] %.1f min  next planet closed: to be continued  %s" % [_now() / 60.0, _planet_line()])
+	if Homeward.ends_here() and GameState.flags.get(ToBeContinued.seen_flag(), false) and not DevHooks.has("past-exit"):
+		# [end] The game ends on this planet (data/homeward.json "open"): the finale has played and the
+		# end card is closed. That is the end of the pacing run; free play follows.
+		if not _report.has("ending_s"):
+			_mark("ending_s")
+		if _now() - float(_report.get("ending_s", _now())) > 60.0:
+			print("[arc] %.1f min  the ending played: Verdance is home  %s" % [_now() / 60.0, _planet_line()])
 			_stopping = true
-			_stop_run("drive-built (next planet closed)")
+			_stop_run("ending played (one planet)")
 			return true
 	if str(d.get("key", "")) == "planets_landed" and Homeward.drive() >= 5 and SystemMap.launch_blocker(world, 1) != "" and not DevHooks.has("past-exit"):
 		# [v6pace] The drive is the planet's leave point. If the launch itself stays blocked (the next
@@ -1668,7 +1786,7 @@ func _set_far_step(step: String) -> void:
 
 func _far_steps_line() -> String:
 	var parts: Array[String] = ["landed %.1f" % (_hop_t / 60.0)]
-	for k: String in ["clean", "build", "outposts", "wake"]:
+	for k: String in ["clean", "build", "robot", "outposts", "wake"]:
 		if _far_steps.has(k):
 			parts.append("%s from %.1f" % [k, float(_far_steps[k]) / 60.0])
 	return ", ".join(parts)

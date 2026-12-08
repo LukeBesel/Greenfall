@@ -37,8 +37,7 @@
       "name": "Compost Press",
       "desc": "Presses plant scraps into compost and seeds. Worth building once something grows.",
       "cost": {
-        "cubes": 300,
-        "seeds": 5
+        "cubes": 300
       },
       "requires_level": 1,
       "requires_flag": "first_sprout"
@@ -58,7 +57,7 @@
     },
     "locker": {
       "name": "Locker",
-      "desc": "A tall steel locker by the bench. Open it to change Lumi's look, Glim's and your robots'.",
+      "desc": "A tall steel locker by the workbench. Open it to change Lumi's look, Glim's and your robots'.",
       "cost": {"cubes": 600, "parts": 120},
       "requires_level": 2,
       "pos": [-6.4, 4.6],
@@ -83,19 +82,20 @@
       "yaw_deg": -90.0
     },
     "shuttle": {
-      "_doc": "[v10pace] The shuttle (the Mk I rocket) is built by the player on the launch pad: no rocket stands before (data/hub.json rocket.build). Listed once WREN has said why to fly on (flags.shuttle_plans, set when the story step 'shuttle' starts). The price is the first big save of the game.",
-      "name": "Shuttle",
-      "desc": "A small one-seat shuttle, built on the pad. It flies Lumi to the other old bases.",
+      "_doc": "[v10pace] The shuttle (the Mk I rocket) is built by the player on the launch pad: no rocket stands before (data/hub.json rocket.build). Listed once WREN has said why to fly on (flags.shuttle_plans, set when the story step 'shuttle' starts). The price is the first big save of the game. [journey] far_pad: built on the launch pad of the far base marked first_rocket (data/planets.json; Lumi walks there first), never at the home workbench or on the home pad.",
+      "name": "Rocket",
+      "desc": "A small one-seat rocket. It flies Lumi between the old bases.",
       "cost": {"cubes": 2000, "parts": 100},
       "requires_level": 1,
       "requires_bench": true,
       "requires_flag": "shuttle_plans",
       "hidden_until_unlocked": true,
-      "global": true
+      "global": true,
+      "far_pad": true
     },
     "glim": {
       "name": "Repair Glim",
-      "desc": "The little lantern bot who held on to your pod all the way down. Patch him up and he'll follow you and light the way.",
+      "desc": "The little lantern robot who held on to your pod all the way down. Patch him up and he'll follow you and light the way.",
       "cost": {"cubes": 80, "parts": 25},
       "requires_level": 1,
       "requires_bench": true,
@@ -105,7 +105,7 @@
     },
     "camera_bot": {
       "name": "Blink",
-      "desc": "A little floating camera bot with a big lens for a face. Builds once; then he follows Lumi from base to base and photo mode opens.",
+      "desc": "A little floating camera robot with a big lens for a face. Builds once; then he follows Lumi from base to base and photo mode opens.",
       "cost": {
         "cubes": 400,
         "parts": 80

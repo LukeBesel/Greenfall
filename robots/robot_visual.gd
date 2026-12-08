@@ -493,6 +493,25 @@ var _bump_t: float = 0.0
 var _lod_t: float = 0.0
 var _is_far: bool = false
 var _dumped: bool = false
+## Life (set by BotLife on the globe; the defaults change nothing). `attend`: a world point the
+## head turns to (ZERO: none). `mood`: 0 at work or ready, 1 resting (head down, lids half shut,
+## lights low), 2 waiting for something it cannot get itself (slow looks left and right).
+## `pace`: this robot's own tempo for head moves and glances (about 0.85 to 1.2).
+const MOOD_READY: int = 0
+const MOOD_REST: int = 1
+const MOOD_WAIT: int = 2
+var attend := Vector3.ZERO
+var mood: int = MOOD_READY
+var pace: float = 1.0
+var _rest: float = 0.0         # 0 awake .. 1 settled
+var _plain_pitch: float = 0.0
+
+
+## One small nod: a job done, or a hello. The antenna flicks and the springs take it.
+func nod(strength: float = 1.0) -> void:
+	_head_pitch_v -= 3.2 * strength
+	_whip_v += 5.0 * strength
+	_sq_v += 0.18 * strength
 
 
 static func _load_wparts() -> void:
@@ -833,7 +852,8 @@ func _animate_worker(speed: float, working: bool, delta: float) -> void:
 				_clamp_kick = 0.5
 			_load_seen = _load
 	var heavy: float = 1.0 + 0.2 * minf(float(_load), 8.0)
-	var sag: float = -0.0065 * minf(float(_load), 8.0)
+	_rest = move_toward(_rest, 1.0 if mood == MOOD_REST and speed < 0.15 and not working else 0.0, delta * (0.5 if mood == MOOD_REST else 2.5))
+	var sag: float = -0.0065 * minf(float(_load), 8.0) - 0.014 * _rest
 	# Road: small knocks through the suspension while it rolls (the worn Mk I rattles more).
 	_bump_t -= delta * minf(speed, 3.5)
 	if _bump_t <= 0.0 and speed > 0.2 and not hover:
@@ -921,20 +941,28 @@ func _animate_worker(speed: float, working: bool, delta: float) -> void:
 			_meter.scale.x = lerpf(_meter.scale.x, maxf(want, 0.001), clampf(delta * 6.0, 0.0, 1.0))
 	# Head: watches the work (down at the dig, up after the throw), leads a turn, glances about.
 	if _head != null:
-		_glance_t -= delta
+		_glance_t -= delta * pace
 		if _glance_t <= 0.0:
 			var still: bool = speed < 0.15 and not working
-			_glance = 0.0 if (_glance != 0.0 or not still) else randf_range(0.3, 0.75) * (1.0 if randf() < 0.5 else -1.0)
-			_glance_t = randf_range(0.7, 1.8) if _glance != 0.0 else randf_range(2.2, 5.5)
+			var wide: float = 1.35 if mood == MOOD_WAIT else 1.0
+			_glance = 0.0 if (_glance != 0.0 or not still or _rest > 0.3) else randf_range(0.3, 0.75) * wide * (1.0 if randf() < 0.5 else -1.0)
+			_glance_t = randf_range(0.7, 1.8) * wide if _glance != 0.0 else randf_range(2.2, 5.5) / wide
 		if speed > 0.15 or working:
 			_glance = 0.0
 		var yaw_to: float = _glance + clampf(_turn * 0.16, -0.4, 0.4) + (sin(_t * 0.9 + _seed) * 0.25 if idle else 0.0)
-		var pit_to: float = -_pitch * 0.9 - _sq * 2.0
+		var pit_to: float = -_pitch * 0.9 - _sq * 2.0 - 0.2 * _rest
+		if attend != Vector3.ZERO and not working and is_inside_tree():
+			# Something worth a look (Lumi): the head turns to it as far as the neck goes.
+			var l: Vector3 = (_body.global_transform * Transform3D(Basis.IDENTITY, _head.position)).affine_inverse() * attend
+			var flat: float = Vector2(l.x, l.z).length()
+			if flat > 0.2:
+				yaw_to = clampf(atan2(-l.x, -l.z), -1.0, 1.0) + clampf(_turn * 0.16, -0.4, 0.4)
+				pit_to += clampf(atan2(l.y, flat), -0.3, 0.45)
 		if working and _bucket != null:
 			pit_to += lerpf(-0.42, 0.3, smoothstep(0.3, 1.6, _arm_a))
 		elif working:
 			pit_to -= 0.2
-		_head_yaw_v += ((yaw_to - _head_yaw) * 75.0 - _head_yaw_v * 10.5) * dt
+		_head_yaw_v += ((yaw_to - _head_yaw) * 75.0 * pace - _head_yaw_v * 10.5) * dt
 		_head_yaw = clampf(_head_yaw + _head_yaw_v * dt, -1.0, 1.0)
 		_head_pitch_v += ((pit_to - _head_pitch) * 60.0 - _head_pitch_v * 8.0) * dt
 		_head_pitch = clampf(_head_pitch + _head_pitch_v * dt, -0.6, 0.5)
@@ -950,10 +978,10 @@ func _animate_worker(speed: float, working: bool, delta: float) -> void:
 	if _eye != null and _eye_mat != null:
 		var cyc: float = fmod(_t + _blink_phase, 4.2)
 		var blink: bool = cyc < 0.12 or (cyc > 0.3 and cyc < 0.4 and int(_blink_phase * 10.0) % 2 == 0)
-		_eye.scale.y = lerpf(_eye.scale.y, 0.1 if blink else 1.0, clampf(delta * 30.0, 0.0, 1.0))
+		_eye.scale.y = lerpf(_eye.scale.y, 0.1 if blink else lerpf(1.0, 0.42, _rest), clampf(delta * 30.0, 0.0, 1.0))
 		var e: float = float(_eye_mat.get_meta("base"))
 		var sputter: bool = look == "salvage" and fmod(_t * 1.7 + _blink_phase, 5.0) < 0.3 and sin(_t * 60.0) > 0.0
-		_eye_mat.emission_energy_multiplier = e * (0.3 if sputter else (1.2 if working else 1.0))
+		_eye_mat.emission_energy_multiplier = e * (0.3 if sputter else (1.2 if working else lerpf(1.0, 0.5, _rest)))
 	var pulse: float = 0.88 + 0.12 * sin(_t * 2.6 + _seed)
 	for m: StandardMaterial3D in _glow_mats:
 		if m != _eye_mat:
@@ -965,7 +993,11 @@ func _animate_worker(speed: float, working: bool, delta: float) -> void:
 			_status_mat.emission_energy_multiplier = 0.6 + 2.4 * (1.0 if fmod(_t, 0.5) < 0.25 else 0.0)
 		else:
 			_status_mat.emission = _ring_mat.emission
-			_status_mat.emission_energy_multiplier = 1.8 if speed > 0.15 or _load > 0 else 0.9 + 0.5 * sin(_t * 1.4 + _seed)
+			_status_mat.emission_energy_multiplier = 1.8 if speed > 0.15 or _load > 0 else (0.9 + 0.5 * sin(_t * 1.4 + _seed)) * lerpf(1.0, 0.45, _rest)
+			if mood == MOOD_WAIT and speed < 0.15:
+				# Waiting on the player: amber like work, but a slow even swell, not the work beat.
+				_status_mat.emission = AMBER
+				_status_mat.emission_energy_multiplier = 1.1 + 0.9 * sin(_t * 2.1)
 	if _beacon_mat != null:
 		_beacon_mat.emission_energy_multiplier = 0.8 + (2.4 if fmod(_t + _seed, 1.4) < 0.15 else 0.0)
 	if _beam and _beam.visible:
@@ -1289,8 +1321,8 @@ func animate(speed: float, working: bool, delta: float) -> void:
 	if _eye and _eye_mat:
 		var cycle: float = fmod(_t + _blink_phase, 4.2)
 		var blink: bool = cycle < 0.12 or (cycle > 0.3 and cycle < 0.4 and int(_blink_phase * 10.0) % 2 == 0)
-		_eye.scale.y = lerpf(_eye.scale.y, 0.12 if blink else 1.0, clampf(delta * 30.0, 0.0, 1.0))
-		var e: float = float(_eye_mat.get_meta("base"))
+		_eye.scale.y = lerpf(_eye.scale.y, 0.12 if blink else lerpf(1.0, 0.42, _rest), clampf(delta * 30.0, 0.0, 1.0))
+		var e: float = float(_eye_mat.get_meta("base")) * lerpf(1.0, 0.5, _rest)
 		if look == "salvage":
 			# Loose wire: the old eye sputters now and then.
 			var sputter: bool = fmod(_t * 1.7 + _blink_phase, 5.0) < 0.35 and sin(_t * 60.0) > 0.0
@@ -1298,9 +1330,25 @@ func animate(speed: float, working: bool, delta: float) -> void:
 		else:
 			_eye_mat.emission_energy_multiplier = e * (1.15 if working else 1.0) * (0.92 + 0.08 * sin(_t * 5.0))
 	if _head:
-		var look_y: float = sin(_t * 0.55 + _blink_phase) * 0.35 + sin(_t * 1.7) * 0.05
-		_head.rotation.y = lerpf(_head.rotation.y, 0.0 if working else look_y, clampf(delta * 3.0, 0.0, 1.0))
-		_head.rotation.x = lerpf(_head.rotation.x, -0.25 if working else 0.0, clampf(delta * 3.0, 0.0, 1.0))
+		# The bodies without the worker rig (the Skimmer) take the same life: rest, a look, a nod.
+		_rest = move_toward(_rest, 1.0 if mood == MOOD_REST and speed < 0.15 and not working else 0.0, delta * (0.5 if mood == MOOD_REST else 2.5))
+		var look_y: float = (sin(_t * 0.55 * pace + _blink_phase) * 0.35 * (1.35 if mood == MOOD_WAIT else 1.0) + sin(_t * 1.7) * 0.05) * (1.0 - _rest)
+		var look_x: float = -0.2 * _rest
+		var quick: float = 3.0
+		if attend != Vector3.ZERO and not working and is_inside_tree():
+			var l: Vector3 = ((_head.get_parent() as Node3D).global_transform * Transform3D(Basis.IDENTITY, _head.position)).affine_inverse() * attend
+			var flat: float = Vector2(l.x, l.z).length()
+			if flat > 0.2:
+				look_y = clampf(atan2(-l.x, -l.z), -1.0, 1.0)
+				look_x += clampf(atan2(l.y, flat), -0.3, 0.45)
+				quick = 6.0 * pace
+		var dt: float = minf(delta, 0.05)
+		_head_pitch_v += (-_head_pitch * 60.0 - _head_pitch_v * 8.0) * dt
+		_head_pitch = clampf(_head_pitch + _head_pitch_v * dt, -0.6, 0.5)
+		_head_yaw = lerpf(_head_yaw, 0.0 if working else look_y, clampf(delta * quick, 0.0, 1.0))
+		_plain_pitch = lerpf(_plain_pitch, -0.25 if working else look_x, clampf(delta * 3.0, 0.0, 1.0))
+		_head.rotation.y = _head_yaw
+		_head.rotation.x = _plain_pitch + _head_pitch
 	if _antenna:
 		_antenna.rotation.z = sin(_t * 7.0) * (0.05 + 0.1 * minf(speed, 1.5))
 		_antenna.rotation.x = cos(_t * 5.3) * 0.04

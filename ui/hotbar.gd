@@ -165,6 +165,16 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 
 
+## A bumper held zooms (RB closer, LB farther, as their zoom_in / zoom_out taps). The hotbar takes
+## the bumper press for the tool, so the camera never saw it: once a second tool was found, a
+## controller had no zoom at all.
+func _hold_zoom(delta: float) -> void:
+	var c: Camera3D = get_viewport().get_camera_3d()
+	var sc: SphereCam = c.get_parent() as SphereCam if c else null
+	if sc and sc.input_enabled and _can_take_input():
+		sc.zoom_by(exp(-1.0 * delta * float(_bumper)))
+
+
 # --- Events ----------------------------------------------------------------------------------
 
 func _on_xp(amount: int, _source: String) -> void:
@@ -208,6 +218,8 @@ func _process(delta: float) -> void:
 	_hopper_shake = maxf(0.0, _hopper_shake - delta)
 	if _bumper != 0:
 		_bumper_t += delta
+		if _bumper_t >= HOLD_ZOOM_S:
+			_hold_zoom(delta)
 	# Duck-typed Bloom Core (story/core_charge.gd exposes `shown`), so no hard dependency.
 	var cc: Variant = world.get("core_charge") if world else null
 	if cc is Object and (cc as Object).get("shown") != null:
@@ -231,7 +243,12 @@ func _apply_dev() -> void:
 # --- Drawing ---------------------------------------------------------------------------------
 
 func _row_w() -> float:
-	return TOOLS.size() * SLOT + (TOOLS.size() - 1) * GAP
+	return _shown() * SLOT + (_shown() - 1) * GAP
+
+
+## [v13goals] Slots drawn: only the scoop while nobody plants by hand (no locked seed or can slots).
+func _shown() -> int:
+	return 1 if AutoGrow.on() else TOOLS.size()
 
 
 func _text(pos: Vector2, s: String, sz: int, col: Color, align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_CENTER, outline: bool = true) -> void:
@@ -307,7 +324,7 @@ func _draw_slots(cx: float, y: float) -> void:
 	var x0: float = cx - rw * 0.5
 	var pad: bool = Settings.last_input_pad
 	var multi: bool = unlocked_count() >= 2
-	for i: int in TOOLS.size():
+	for i: int in _shown():
 		var tdef: Dictionary = TOOLS[i]
 		var on: bool = unlocked(i)
 		var s: float = _sel_anim[i]
@@ -403,6 +420,12 @@ func _hopper_color() -> Color:
 	return UITheme.CREAM
 
 
+## The chest's fill beside its bar, in whole units like every other number on the HUD (it read
+## "13.0 / 12"): the fill rounded down, so the number never says full before the bar does.
+static func chest_text(fill: float, capacity: float) -> String:
+	return "%d / %d" % [int(floor(fill + 0.0001)), int(round(capacity))]
+
+
 func _draw_hopper(cx: float, y: float) -> void:
 	var off := Vector2(sin(Time.get_ticks_msec() * 0.08) * 3.0 * _hopper_shake / 0.25, 0)
 	var x0: float = cx - HOPPER_W * 0.5
@@ -420,4 +443,4 @@ func _draw_hopper(cx: float, y: float) -> void:
 		draw_rect(Rect2(o, Vector2(w, 2.0)), _hopper_color())
 	draw_line(o + Vector2(b1, -4.0), o + Vector2(b1, 6.0), Color(1, 1, 1, 0.6), 1.0)
 	if patch and (patch.compartment.fill > 0.0 or Settings.hud_mode == Settings.HudMode.FULL):
-		_text(o + Vector2(HOPPER_W + 8.0, 5.0), "%.1f / %.0f" % [patch.compartment.fill, patch.capacity()], 12, Color(UITheme.MUTED, 0.95), HORIZONTAL_ALIGNMENT_LEFT)
+		_text(o + Vector2(HOPPER_W + 8.0, 5.0), chest_text(patch.compartment.fill, patch.capacity()), 12, Color(UITheme.MUTED, 0.95), HORIZONTAL_ALIGNMENT_LEFT)

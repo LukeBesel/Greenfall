@@ -90,7 +90,7 @@ func _small_texts() -> Array:
 		for k: String in ["why", "hint"]:
 			if d.has(k):
 				out.append(["objective %s %s" % [d["id"], k], str(d[k])])
-	out.append(["hint", "Too heavy. Upgrade Lift at the bench."])
+	out.append(["hint", "Too heavy. Upgrade Lift at the workbench."])
 	return out
 
 
@@ -157,7 +157,7 @@ func test_upgrade_step_is_short() -> void:
 	for s: Dictionary in Tutorial.STEPS:
 		if s["id"] == "upgrade":
 			t = str(s["text"])
-	assert_eq(t, "Buy an upgrade at the bench")
+	assert_eq(t, "Buy an upgrade at the workbench")
 	var card := ObjectiveCard.new()
 	add_child_autofree(card)
 	card.visible = true
@@ -345,7 +345,7 @@ func test_card_shows_the_checklist_picture_not_the_goal_underneath() -> void:
 	var card := ObjectiveCard.new()
 	add_child_autofree(card)
 	var def: Dictionary = {"id": "dump3", "text": "Fill the bin 3 times"}
-	card.set_substep("Fix the Settlers' old bench: press E", [-1.0, ""], "gear")
+	card.set_substep("Fix the old workbench: press E", [-1.0, ""], "gear")
 	card._set_texts(def)
 	assert_eq(card._pic.kind, "gear", "the bench step shows the bench's picture, not the bin")
 	card.set_substep("", [-1.0, ""], "gear")
@@ -484,3 +484,40 @@ func test_map_root_mouse_turns_the_globe_and_not_from_the_card() -> void:
 	g._on_root_input(mag)
 	assert_almost_eq(g._zoom_to, GlobeView.ZOOM_HOME / 1.25, 0.001, "a pinch zooms, once per event")
 	g.is_open = false
+
+
+# --- the map's globe names only what the list names ---------------------------------------------
+
+## The map's list shows a base Lumi has not found as a locked "?". The globe must not write that
+## base's name under its sprout either, until there is a rocket whose list names it.
+func test_the_globe_keeps_back_the_name_of_a_base_not_found_yet() -> void:
+	var keep: Variant = GameState.orbit.get("hub_plan", null)
+	GameState.orbit.erase("hub_plan")
+	var pid: String = "verdance"
+	var home: int = -1
+	var far: int = -1
+	for e: Dictionary in HubPlan.entries(pid):
+		if HubPlan.is_home(pid, int(e["site"])):
+			home = int(e["site"])
+		elif far < 0:
+			far = int(e["site"])
+	assert_true(home >= 0 and far >= 0, "Verdance has a home base and a far base in its plan")
+	assert_true(OrbitLayers.hub_named(pid, home, false), "home is named from the start")
+	assert_false(OrbitLayers.hub_named(pid, far, false), "a base not found yet has no name on the globe")
+	assert_true(OrbitLayers.hub_named(pid, far, true), "with a rocket its list names the base, so the globe does too")
+	GameState.orbit["hub_plan"] = {str(far): {"seen": true}}
+	assert_true(OrbitLayers.hub_named(pid, far, false), "a base Lumi has seen is named")
+	if keep == null:
+		GameState.orbit.erase("hub_plan")
+	else:
+		GameState.orbit["hub_plan"] = keep
+
+
+# --- the chest's number is whole, like the other numbers on the HUD ------------------------------
+
+func test_the_chest_meter_shows_whole_units() -> void:
+	assert_eq(Hotbar.chest_text(13.0, 12.0), "13 / 12", "it read 13.0 / 12")
+	assert_eq(Hotbar.chest_text(11.96, 12.0), "11 / 12", "rounded down: not full before the bar is")
+	assert_eq(Hotbar.chest_text(12.0, 12.0), "12 / 12")
+	assert_eq(Hotbar.chest_text(0.3 * 40.0, 17.0), "12 / 17", "float residue does not drop a unit")
+	assert_false(Hotbar.chest_text(7.4, 12.0).contains("."), "no fraction of a piece of trash")

@@ -188,9 +188,9 @@
           "cond": {
             "type": "hub_level",
             "target": 2,
-            "unit": "hub level"
+            "unit": "base level"
           },
-          "text": "Upgrade a hub to level 2"
+          "text": "Upgrade the base to level 2"
         }
       },
       {
@@ -328,7 +328,7 @@
         ],
         "build": "watering_can",
         "unlock": {
-          "achievement": "plant_100"
+          "achievement": "bloom_50"
         }
       },
       {
@@ -439,9 +439,9 @@
         "cond": {
           "type": "hub_level",
           "target": 3,
-          "unit": "hub level"
+          "unit": "base level"
         },
-        "text": "Upgrade a hub to level 3"
+        "text": "Upgrade the base to level 3"
       }
     },
     {
@@ -662,7 +662,7 @@
       "color": "#e8a99a",
       "unlock": {
         "cost": {
-          "seeds": 25
+          "parts": 40
         }
       }
     }

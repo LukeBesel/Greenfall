@@ -43,7 +43,7 @@ func _ids() -> Array[String]:
 # --- Item 106: whole seeds and parts ------------------------------------------------------------------
 
 func test_seeds_and_parts_are_always_whole() -> void:
-	for id: String in ["seeds", "parts"]:
+	for id: String in ["parts"]:  # [v13goals] seeds are no currency any more
 		var total: float = 0.0
 		for k: int in 37:
 			var amt: float = [0.5, 0.3, 0.12, 1.5, 0.725][k % 5]
@@ -75,10 +75,9 @@ func test_an_old_save_with_half_a_seed_loads_whole() -> void:
 	d["currencies"] = {"seeds": BigNum.from_float(2.5).serialize(), "parts": BigNum.from_float(30.3).serialize(), "cubes": BigNum.from_float(10.5).serialize()}
 	d["flags"] = {}
 	GameState.from_dict(d)
-	assert_eq(GameState.get_currency("seeds").to_float(), 2.0)
 	assert_eq(GameState.get_currency("parts").to_float(), 30.0)
-	GameState.add_currency("seeds", BigNum.from_float(0.5))
-	assert_eq(GameState.get_currency("seeds").to_float(), 3.0, "the carried half joins the next half")
+	GameState.add_currency("parts", BigNum.from_float(0.7))
+	assert_eq(GameState.get_currency("parts").to_float(), 31.0, "the carried part joins the next one")
 	_flags = GameState.flags  # from_dict replaced the dictionaries: restore what the suite had
 	_stats = GameState.stats
 	_orbit = GameState.orbit
@@ -191,49 +190,77 @@ func test_bot_bay_screen_is_robots_only() -> void:
 
 func test_base_one_comes_before_the_first_flight() -> void:
 	var ids: Array[String] = _ids()
-	var order: Array[String] = ["bench2", "robot", "seed", "robot2", "haul", "hex10", "map", "base2", "shuttle", "hub_fly_2"]  # base 2 before the shuttle: something new while saving up (critic 12)
+	# [journey] Owner, 8 Dec: Lumi walks to Garden Row, and the first rocket is built there, after its
+	# wake; the first flight is the step right after it.
+	var order: Array[String] = ["bench2", "robot", "hex3", "robot2", "haul", "hex10", "base2", "hub_fly_2", "hub_wake_2", "shuttle", "hub_fly_3"]  # base 2 before the walk: something new while saving up (critic 12)
 	for i: int in range(1, order.size()):
 		assert_gt(ids.find(order[i]), ids.find(order[i - 1]), "%s comes after %s" % [order[i], order[i - 1]])
 		assert_gt(ids.find(order[i - 1]), -1, order[i - 1])
-	assert_eq(ids.find("hub_fly_2"), ids.find("shuttle") + 1, "the flight is the step right after the shuttle is built")
+	assert_eq(ids.find("hub_fly_3"), ids.find("shuttle") + 1, "the first flight is the step right after the rocket is built")
 	var ch: Array = Economy.read_json("res://data/objectives.json").get("objectives", [])
 	for i: int in ids.find("shuttle"):
-		assert_false(str(ch[i].get("key", "")) in ["hubs_seen", "hubs_woken", "rocket_tier"], "%s: nothing about flying before the shuttle" % ids[i])
+		var key: String = str(ch[i].get("key", ""))
+		assert_false(key == "rocket_tier" or (key == "hubs_seen" and not ch[i].has("walk_to")), "%s: nothing about flying before the rocket is built" % ids[i])
+	var walk: Dictionary = ch[ids.find("hub_fly_2")]
+	assert_eq(int(walk.get("walk_to", 0)), 2, "the way to base 2 is a walk")
+	assert_gte((walk["lines"] as Array).size(), 2, "WREN says why to go, in more than one line")
+	assert_true(bool(walk.get("say_all", false)))
 	var sh: Dictionary = ch[ids.find("shuttle")]
 	assert_eq(str(sh["type"]), "build")
-	assert_gte((sh["lines"] as Array).size(), 2, "WREN says why, in more than one line")
-	assert_true(bool(sh.get("say_all", false)))
-	assert_eq(str(sh["sets_flag"]), str(YardBuilds.def("shuttle")["requires_flag"]), "the step is what lists the Shuttle build")
+	assert_eq(int(sh.get("far_pad", 0)), 2, "the rocket is built on base 2's pad")
+	assert_eq(str(sh["sets_flag"]), str(YardBuilds.def("shuttle")["requires_flag"]), "the step is what asks for the rocket")
+
+
+## [playtest] The card says "Build the rocket"; when it stands on Garden Row's pad, its reveal label and
+## toast read the build's name (ShuttleBuild._finish: "%s built."), and that said "Shuttle". Player words:
+## rocket.
+func test_the_built_rocket_is_called_a_rocket() -> void:
+	assert_eq(str(YardBuilds.def("shuttle").get("name", "")), "Rocket", "the reveal and the toast say 'Rocket built.'")
 
 
 func test_shuttle_has_a_real_price_and_is_hidden_until_asked() -> void:
 	var cost: Dictionary = YardBuilds.def("shuttle").get("cost", {})
-	assert_gte(float(cost.get("cubes", 0.0)), 2000.0, "the biggest buy of the first base")
+	assert_gte(float(cost.get("cubes", 0.0)), 2000.0, "the biggest buy of the first two bases")
 	assert_gt(float(cost.get("cubes", 0.0)), float(Hub.far_cost(0).get("cubes", 0.0)), "more than waking the next station")
 	assert_gt(float(cost.get("parts", 0.0)), 0.0)
 	YardBuilds.state()["bench"] = true
-	assert_false(HubBuilds.listed(null, "shuttle"), "not in the Build tab before WREN asks")
+	var site: int = FarYard.rocket_base("verdance")
+	assert_eq(site, 9, "Garden Row's pad takes the first rocket")
+	assert_false(HubBuilds.listed(null, "shuttle"), "not in the home Build tab")
+	assert_false(FarYard.rocket_wanted("verdance", site), "no marked spot before WREN asks")
 	GameState.flags["shuttle_plans"] = true
-	assert_true(HubBuilds.listed(null, "shuttle"))
+	assert_false(HubBuilds.listed(null, "shuttle"), "[journey] nor once she asks: it is built at Garden Row")
+	assert_true(FarYard.rocket_wanted("verdance", site), "Garden Row's spot is open")
+	assert_false(FarYard.rocket_wanted("verdance", 7), "only there")
 	assert_false(Hub.rocket_built())
-	for k: String in cost:
-		GameState.currencies[k] = BigNum.from_float(float(cost[k]))
-	assert_true(HubBuilds.build(null, "shuttle"))
+	YardBuilds.mark_built("shuttle")
 	assert_true(Hub.rocket_built() and Hub.rocket_open(1))
-	assert_eq(GameState.get_currency("cubes").to_float(), 0.0, "paid")
-	assert_false(HubBuilds.listed(null, "shuttle"), "built once")
+	assert_false(FarYard.rocket_wanted("verdance", site), "built once")
 	var o := Objectives.new()
 	assert_eq(o.value_of({"type": "build", "key": "shuttle"}), 1.0)
 	o.free()
+
+
+## [journey] A save from before the walk (shuttle before hub_fly_2) keeps its place by step id.
+func test_saves_from_before_the_walk_keep_their_place() -> void:
+	var now: Array[String] = _ids()
+	var before: Array[String] = now.duplicate()
+	before.erase("shuttle")
+	before.insert(before.find("hub_fly_2"), "shuttle")
+	assert_eq(now[Objectives.remap_step(before.find("base2"), before, now)], "base2")
+	assert_eq(now[Objectives.remap_step(before.find("shuttle"), before, now)], "hub_fly_2", "saving up for the shuttle at home: now the walk")
+	assert_eq(now[Objectives.remap_step(before.find("hub_fly_2"), before, now)], "hub_fly_2")
+	assert_eq(now[Objectives.remap_step(before.find("hub_wake_2"), before, now)], "hub_wake_2", "then the built rocket's step completes itself")
+	assert_eq(now[Objectives.remap_step(before.find("hub_fly_3"), before, now)], "hub_fly_3")
 
 
 func test_old_saves_keep_their_place_in_the_new_order() -> void:
 	var now: Array[String] = _ids()
 	var before: Array[String] = Objectives.ORDER_V3
 	for id: String in before:
-		assert_true(id in now, "%s is still a step" % id)
+		assert_true(id in now or id in ["scoop_size", "hex2", "seed"], "%s is still a step (v13goals cut three)" % id)
 	# On a step both orders share, with nothing after it moved in front: the same step.
-	for id: String in ["dump3", "baler", "bench2", "robot", "hex3", "seed"]:
+	for id: String in ["dump3", "baler", "bench2", "robot", "hex3"]:
 		assert_eq(now[Objectives.remap_step(before.find(id), before, now)], id)
 	# The rocket stood but the first flight was not made: back to what base 1 still owes.
 	assert_eq(now[Objectives.remap_step(before.find("hub_fly_2"), before, now)], "haul")
@@ -247,7 +274,8 @@ func test_old_saves_keep_their_place_in_the_new_order() -> void:
 	for i: int in before.size():
 		var at: int = Objectives.remap_step(i, before, now)
 		for j: int in range(i, before.size()):
-			assert_lte(at, now.find(before[j]), "old step %s: %s is still ahead" % [before[i], before[j]])
+			if before[j] in now:
+				assert_lte(at, now.find(before[j]), "old step %s: %s is still ahead" % [before[i], before[j]])
 
 
 func test_haul_plans_come_before_the_first_flight() -> void:

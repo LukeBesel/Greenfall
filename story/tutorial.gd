@@ -7,10 +7,10 @@ extends Node
 
 # l10n:begin
 const STEPS: Array[Dictionary] = [
-	{"id": "repair", "text": "Fix the Settlers' old bench: press  {interact}"},
+	{"id": "repair", "text": "Fix the old workbench: press  {interact}"},
 	{"id": "scoop", "text": "Pick up trash: hold  {scoop}", "goal": 8},
 	{"id": "dump", "text": "Bring your chest to the trash bin"},
-	{"id": "upgrade", "text": "Buy an upgrade at the bench"},  # [v10ui] short: the bench's own prompt shows the key
+	{"id": "upgrade", "text": "Buy an upgrade at the workbench"},  # [v10ui] short: the bench's own prompt shows the key
 ]
 # [onboard2] QA P2: every early step uses what Lumi has at the start (the broken bench, his scoop,
 # the trash bin). Bales come later, with the Baler (story objectives, data/objectives.json).
@@ -30,6 +30,7 @@ var _target_t: float = 0.0
 
 func _ready() -> void:
 	step = int(GameState.flags.get("tutorial_step", 0))
+	_count = maxi(0, int(GameState.flags.get("tutorial_count", 0)))  # [clarity] the "3 / 8" survives a reload (a save from before: 0)
 	if DevHooks.has("objective"):  # [v1guide] dev: jumping to an objective skips the checklist
 		step = STEPS.size()
 		GameState.flags["tutorial_step"] = step
@@ -193,6 +194,7 @@ func _progress(id: String) -> void:
 	var s: Dictionary = STEPS[step]
 	if s.has("goal"):
 		_count += 1
+		GameState.flags["tutorial_count"] = _count
 		if _count < int(s["goal"]):
 			return
 	_advance()
@@ -201,6 +203,7 @@ func _progress(id: String) -> void:
 func _advance() -> void:
 	step += 1
 	_count = 0
+	GameState.flags["tutorial_count"] = 0
 	_target_t = 0.0
 	GameState.flags["tutorial_step"] = step
 	if DevHooks.has("autoplay"):  # pacing log

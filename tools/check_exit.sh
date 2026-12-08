@@ -49,9 +49,15 @@ run quit_on_hop -- --fresh --orbit --no-intro --orbit-hop=4 --quit-on-hop=4
 # [v8hex] Owner (Nov 13): every start-area hex clears with the starter tools, and no big item
 # stands round base 1 (exit 1 lists the stuck hexes and the big things).
 run hex_audit -- --fresh --orbit --no-intro --hex-audit --hex-audit-quit
-# [v8seed] "Plant the first seed" played with real key and mouse events (tools/seed_walk.gd): the
-# bot's own path hid that a player could not plant (owner, 2026-11-13).
-run seed_walk -- --fresh --orbit --no-intro --seed-walk --save-dir=check_exit_seed_$$
+# [v13goals] Planting is gone (owner, 26 Nov: the player only cleans): a save from the planting game
+# (seeds, a planted and watered garden, Seedling and Drip robots, the seed step) loads and plays on.
+if tools/check_old_planting_save.sh >screenshots/check_exit_old_planting.log 2>&1; then
+	echo "[check_exit] PASS old_planting (a save from the planting game loads and plays on)"
+else
+	echo "[check_exit] FAIL old_planting: see screenshots/check_exit_old_planting.log"
+	tail -n 20 screenshots/check_exit_old_planting.log
+	fail=1
+fi
 # [v9intro] The opening film leaves the same world watched or skipped (just before the crash).
 if tools/check_intro.sh --quick >screenshots/check_exit_intro.log 2>&1; then
 	echo "[check_exit] PASS intro (watched = skipped)"
@@ -78,12 +84,17 @@ run walk_opening -- --fresh --orbit --intro --walk-opening --save-dir=check_exit
 # [v14qa] the lean-to built: W into its side and back walls never takes Lumi through (before it is built no wall stops him);
 # bales left 150-600 m from Lumi stay where they lie (they fell into the planet and dropped onto Lumi).
 run walk_opening_spots -- --fresh --orbit --no-intro --detector-on --walk-opening --walk-opening-spot="-7.4,-6.7;-7.0,-3.0;-10.5,7.7@pt:6.0:7.6;-7.4,-6.7@shackwall+farbale" --walk-opening-spot-goals=shore,digbale --save-dir=check_exit_spots_$$
-# [v9c] The travel steps (rocket, stations 2 and 6, the drive, the end card) played with real
+# [v9c] The travel steps (rocket, stations 2 and 6, then the ending: home, the finale, the end card) played with real
 # input (tools/walk_travel.gd), and a save in the middle of station 2's chain loaded back.
 run walk_travel -- --fresh --orbit --no-intro --walk-travel --quit-after=4000 --save-dir=check_exit_travel_$$
 # [v10base] Owner playtest 3 #103/#100: fly to station 2 and back with a Continue at each end; the
 # workbench, bin and the rest of the yard still stand and answer E; the ship flies nose first.
+# Every station's own setup: Workbench, Locker and Bot Bay built at far bases, robots built there with base 1's crew full, at work there.
+run walk_stations -- --fresh --orbit --no-intro --hop-skip --walk-stations --time-scale=4 --quit-after=6000 --save-dir=check_exit_stations_$$
 run walk_travel_back -- --fresh --orbit --no-intro --walk-travel --walk-travel-back --quit-after=1500 --save-dir=check_exit_travelb_$$
+# The pause key in the air (the flight waits), Quit and Continue mid-flight and during the landing:
+# Lumi on the ground by the rocket, nothing lost.
+run walk_travel_midflight -- --fresh --orbit --no-intro --walk-travel --walk-travel-midflight --quit-after=1100 --save-dir=check_exit_travelm_$$
 run walk_travel_end -- --orbit --no-intro --walk-travel --walk-travel-end --quit-after=600 --save-dir=check_exit_travel_$$
 run walk_travel_save -- --fresh --orbit --no-intro --walk-travel --walk-travel-save --quit-after=2000 --save-dir=check_exit_travelr_$$
 run walk_travel_resume -- --orbit --no-intro --walk-travel --walk-travel-resume --quit-after=1500 --save-dir=check_exit_travelr_$$
@@ -93,9 +104,15 @@ run hex_audit_hubs -- --fresh --orbit --no-intro --hex-audit --hex-audit-hubs --
 # [v9d] Every goal and achievement left on Verdance can complete (tools/goal_audit.gd on the globe),
 # and one goal of each kind a player does by hand moves when played with real input (tools/walk_goals.gd).
 run walk_goals -- --fresh --orbit --no-intro --walk-goals --save-dir=check_exit_goals_$$
+# Owner (8 Dec): the purple mission beam shows only when the card names a place, leads to it on
+# reachable ground (or the rocket), moves on with the step and comes back after a reload: every story
+# step, the goal chain, the far bases' chains and the ending (tools/beam_audit.gd, about 9 min).
+run beam_audit -- --fresh --orbit --no-intro --beam-audit --save-dir=check_exit_beam_$$
 # [v9b] The home steps after the first robot (hex2 .. base3, the garden, the Requests board) played
 # with real keys and mouse clicks on the workbench (tools/walk_home.gd).
 run walk_home -- --fresh --orbit --no-intro --walk-home --save-dir=check_exit_home_$$
+# [journey] the walk to Garden Row with real keys, its wake, the first rocket built on its pad, the flight home
+run walk_journey -- --fresh --orbit --no-intro --walk-journey --quit-after=1500 --save-dir=check_exit_journey_$$
 # [v10ui] Owner (Nov 20): "I should be able to manipulate globe with mouse": the M map turned by a
 # real mouse drag, zoomed by wheel / trackpad, Find Lumi, and play back after closing (tools/walk_map.gd).
 run walk_map -- --fresh --orbit --no-intro --walk-map --save-dir=check_exit_map_$$
@@ -106,6 +123,11 @@ run title_walk -- --menu --title-walk --save-dir=check_exit_title_$$
 # controller's A (tools/walk_jump.gd): held, tapped, pressed early, with the scoop, with a bale,
 # onto a bale, with the map open, and on the far side of the globe.
 run walk_jump -- --fresh --orbit --no-intro --walk-jump --save-dir=check_exit_jump_$$
+# Screens stacked with real keys and a controller (tools/walk_screens.gd): one screen at a time,
+# no key reaches Lumi or the camera under a screen, closing gives play back.
+run walk_screens -- --fresh --orbit --no-intro --glim-music --walk-screens --save-dir=check_exit_screens_$$
+run walk_screens_film -- --fresh --orbit --intro --walk-screens --walk-screens-film --save-dir=check_exit_screens_film_$$
+run walk_input -- --fresh --orbit --no-intro --glim --orbit-sled=1 --walk-input --save-dir=check_exit_input_$$
 if tools/check_old_ledger_save.sh >screenshots/check_exit_old_ledger.log 2>&1; then  # owner item 105
 	echo "[check_exit] PASS old_ledger_save (a save from mid Ledger arc loads clean and plays on)"
 else
@@ -117,6 +139,14 @@ if tools/check_clock_save.sh >screenshots/check_exit_clock_save.log 2>&1; then  
 else
 	echo "[check_exit] FAIL clock_save: see screenshots/check_exit_clock_save.log"
 	grep "^\[clock\] \(DIFF\|FAIL\)" screenshots/check_exit_clock_save.log | head -20
+	fail=1
+fi
+# [journey] A save from before the walk that built its rocket at home still flies to Garden Row.
+if tools/check_home_rocket_save.sh >screenshots/check_exit_home_rocket.log 2>&1; then
+	echo "[check_exit] PASS home_rocket_save (an old save with the rocket built at home flies to Garden Row)"
+else
+	echo "[check_exit] FAIL home_rocket_save: see screenshots/check_exit_home_rocket.log"
+	grep "^\[home-rocket\] FAIL" screenshots/check_exit_home_rocket.log | head -10
 	fail=1
 fi
 # [v10snd] Owner (Nov 15): the first song plays when the CD by the start pad is found, and the radio

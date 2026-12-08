@@ -37,6 +37,7 @@ static func planet_data(planet: String) -> Dictionary:
 ## Tests: drop the cached data and boosts.
 static func reload() -> void:
 	_data = {}
+	_entries_cache = {}
 	_reasons = {}
 	_mods_for = "?"
 
@@ -80,14 +81,25 @@ static var _reasons: Dictionary = {}
 
 
 ## The planet's hub entries in main-path order.
+## [perf] entries() is asked many times a frame (the HUD's "Bases n/6" walks the hubs and asks
+## is_main / main_total for each, each of which sorted the list again: 1-3 ms a frame headless).
+## The sorted list is kept per planet while its "hubs" array is the same one, same size.
+static var _entries_cache: Dictionary = {}
+
+
 static func entries(planet: String) -> Array:
-	var out: Array = []
 	var hs: Variant = planet_data(planet).get("hubs", [])
+	var hit: Variant = _entries_cache.get(planet)
+	if hit is Array and hs is Array and is_same((hit as Array)[0], hs) and int((hit as Array)[1]) == (hs as Array).size():
+		return ((hit as Array)[2] as Array).duplicate()
+	var out: Array = []
 	if hs is Array:
 		for e: Variant in hs:
 			if e is Dictionary and (e as Dictionary).has("site"):
 				out.append(e)
 	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.get("order", 99)) < int(b.get("order", 99)))
+	if hs is Array:
+		_entries_cache[planet] = [hs, (hs as Array).size(), out.duplicate()]
 	return out
 
 
@@ -140,7 +152,8 @@ static func landmark_name(planet: String, site: int) -> String:
 	return TranslationServer.translate(n) if n != "" else TranslationServer.translate("landmark")
 
 
-## The local steps of a far hub: [{do: "clean", hexes}, {do: "outposts", count}, {do: "wake"}].
+## The local steps of a far hub: [{do: "clean", hexes}, {do: "build", id}, {do: "robot", count},
+## {do: "outposts", count}, {do: "wake"}].
 ## Always ends in the wake. The home hub has none.
 static func chain(planet: String, site: int) -> Array:
 	var e: Dictionary = entry(planet, site)
@@ -150,7 +163,7 @@ static func chain(planet: String, site: int) -> Array:
 	var own: Variant = e.get("chain", null)
 	if own is Array:
 		for s: Variant in own:
-			if s is Dictionary and str((s as Dictionary).get("do", "")) in ["clean", "outposts", "build"]:
+			if s is Dictionary and str((s as Dictionary).get("do", "")) in ["clean", "outposts", "build", "robot"]:
 				out.append(s)
 	else:
 		var df: Dictionary = defaults(planet)
@@ -160,6 +173,8 @@ static func chain(planet: String, site: int) -> Array:
 		if bl is Array:
 			for b: Variant in bl:
 				out.append({"do": "build", "id": str(b)})
+		if int(df.get("robots", 0)) > 0:  # the base's first robots, built at its own Bot Bay before the wake
+			out.append({"do": "robot", "count": int(df.get("robots", 0))})
 		if int(df.get("outposts", 0)) > 0:
 			out.append({"do": "outposts", "count": int(df.get("outposts", 0))})
 	out.append({"do": "wake"})
@@ -301,6 +316,17 @@ static func trade_line() -> String:
 
 # --- The wake's rewards --------------------------------------------------------------------------
 
+## [calm] What a wake gave, as ONE line for the message bar ("Rocket piece: Seed Stock · +30 Seeds").
+## Sentences lose their full stop so the parts read as a list. "" when it gave nothing.
+static func gain_line(lines: Array[String]) -> String:
+	var parts: PackedStringArray = []
+	for ln: String in lines:
+		var t: String = ln.strip_edges().trim_suffix(".").trim_suffix("。")
+		if t != "":
+			parts.append(t)
+	return " · ".join(parts)
+
+
 ## Marks the hub woken and gives what only it gives. Returns the lines to show the player.
 static func wake(planet: String, site: int) -> Array[String]:
 	var out: Array[String] = []
@@ -314,7 +340,9 @@ static func wake(planet: String, site: int) -> Array[String]:
 	if piece is Dictionary and str((piece as Dictionary).get("id", "")) != "":
 		GameState.flags["rocket_piece_" + str(piece["id"])] = true
 		GameState.flags["rocket_pieces"] = int(GameState.flags.get("rocket_pieces", 0)) + 1
-		out.append(TranslationServer.translate("Rocket piece: %s") % TranslationServer.translate(str(piece.get("name", ""))))
+		# [one planet] Each base on the route makes the signal stronger; all of them awake bring the
+		# Cradle home. (The flags keep their old names for the saves.)
+		out.append(TranslationServer.translate("Signal: %d of %d bases") % [restored_main(planet), main_total(planet)])
 	var gift: Variant = e.get("gift", null)
 	if gift is Dictionary:
 		out.append_array(grant(gift))

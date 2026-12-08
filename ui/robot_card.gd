@@ -230,7 +230,7 @@ func refresh() -> void:
 	var cap: int = fleet.crew_cap()
 	var in_crew: int = fleet.crew_size(crew)
 	_crew_pips.set_counts(mini(in_crew, cap), cap)
-	_crew_lbl.text = (tr("%d built  ·  full: more spots with hub levels") % n) if in_crew >= cap else (tr("%d built  ·  %d free") % [n, cap - in_crew])
+	_crew_lbl.text = (tr("%d built  ·  full: more spots with base levels") % n) if in_crew >= cap else (tr("%d built  ·  %d free") % [n, cap - in_crew])
 	_mk_pips.set_counts(t + 1, Economy.robot_tiers.size())
 	if str(Economy.robots[type_id].get("role", "")) == "water" and fleet.water_net and n > 0:
 		var wn: WaterNet = fleet.water_net

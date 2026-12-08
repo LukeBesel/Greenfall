@@ -249,6 +249,26 @@ func _notification(what: int) -> void:
 			save_game()
 
 
+## True while a rocket hop between hubs is in the air (planet/sites/hub_hop.gd). Lumi is 45 m up
+## between two pads and the rocket still stands on the pad it left: a save then (the window closed
+## mid-flight) loaded Lumi by the far hub with the rocket back at the hub he left. The last
+## autosave (before the flight) is the consistent one; the next comes after the landing.
+func in_flight() -> bool:
+	for n: Node in get_tree().get_nodes_in_group(&"hub_hop"):
+		if n.get("flying") == true:
+			return true
+	return false
+
+
+## True behind the loading screen (ui/loading_screen.gd, from the start of a load to the end of its
+## fade). Nothing is saved then: before the scene's build has loaded the save, GameState still
+## holds the blank state the game starts with (or the state of the title), and a focus loss
+## during a load (the player clicks on another window) wrote that over the save on disk.
+func loading() -> bool:
+	var l: Node = get_node_or_null("/root/Loader")
+	return l != null and bool(l.get("active"))
+
+
 func slot_path(s: int = -1) -> String:
 	return "%s/slot_%d.save" % [save_dir(), slot if s < 0 else s]  # [steam] save_dir()
 
@@ -262,6 +282,8 @@ func has_save(s: int = -1) -> bool:
 func save_game(gather: bool = true, background: bool = false) -> bool:
 	if not (enabled or dev_dir != "") or not is_inside_tree():  # [beat] --save-dir saves even with --fresh
 		return false
+	if loading():
+		return false
 	finish_write()
 	var h: int = Hitch.t()
 	if gather:
@@ -269,6 +291,8 @@ func save_game(gather: bool = true, background: bool = false) -> bool:
 		# (or the save travel_to writes on arrival) is the consistent one.
 		var sc: Node = get_tree().current_scene
 		if sc and sc.get("launching") == true:
+			return false
+		if in_flight():
 			return false
 		get_tree().call_group("persist", "persist_save")
 	if background:
@@ -292,12 +316,32 @@ func load_game() -> bool:
 	finish_write()  # [v5load]
 	if not has_save():
 		return false
-	var d: Dictionary = read_dict(slot_path())
-	if d.is_empty():
-		# [beat] A crash between removing the old save and renaming the new one leaves only the .tmp.
-		d = read_dict(slot_path() + ".tmp")
+	var path: String = slot_path()
+	# The newest copy that reads and has a save's shape: the file, then the .tmp a crash between
+	# the two renames leaves ([beat]), then the save before it (BACKUP_EXT).
+	var d: Dictionary = {}
+	for ext: String in ["", ".tmp", BACKUP_EXT]:
+		if FileAccess.file_exists(path + ext):
+			d = read_dict(path + ext)
+			if not d.is_empty() and well_formed(d):
+				if ext != "":  # back under the save's own name: has_save() and the title look for that
+					DirAccess.rename_absolute(path + ext, path)
+				break
+			d = {}
+			if ext == "":
+				# Out of the way, so the next save never rotates the unreadable file over the good backup.
+				DirAccess.remove_absolute(path + BROKEN_EXT)
+				DirAccess.rename_absolute(path, path + BROKEN_EXT)
+				push_warning("[save] %s could not be read: kept as %s, loading the copy before it if there is one" % [path, (path + BROKEN_EXT).get_file()])
 	if d.is_empty():
 		return false
+	if int(d.get("version", 0)) > GameState.SAVE_VERSION:
+		# A save from a newer build (Steam Cloud, a second machine): this build loads what it knows
+		# and its next save would drop the rest for good. The newer file stays next to the slot.
+		var newer: String = "%s.v%d" % [path, int(d["version"])]
+		if not FileAccess.file_exists(newer):
+			DirAccess.copy_absolute(path, newer)
+		push_warning("[save] %s is from a newer version (%d > %d): a copy stays as %s" % [path, int(d["version"]), GameState.SAVE_VERSION, newer.get_file()])
 	GameState.from_dict(migrate(d))
 	Pace.sync_flags()  # [pace]
 	EventBus.game_loaded.emit()
@@ -306,23 +350,63 @@ func load_game() -> bool:
 
 func delete_save(s: int = -1) -> void:
 	finish_write()  # [v5load]
-	if has_save(s):
-		DirAccess.remove_absolute(slot_path(s))
-		SteamService.on_deleted(slot_path(s))  # [steam]
+	var path: String = slot_path(s)
+	var dir: String = path.get_base_dir()
+	if DirAccess.dir_exists_absolute(dir):
+		for nm: String in DirAccess.get_files_at(dir):  # or the erased game comes back from an older copy
+			var ext: String = nm.trim_prefix(path.get_file())
+			if ext != nm and (ext in [".tmp", BACKUP_EXT, BROKEN_EXT] or (ext.begins_with(".v") and ext.substr(2).is_valid_int())):
+				DirAccess.remove_absolute(dir.path_join(nm))
+	if FileAccess.file_exists(path):
+		DirAccess.remove_absolute(path)
+		SteamService.on_deleted(path)  # [steam]
+
+
+## The save written before the current one stays next to it as <name>.bak: what load_game and the
+## title fall back to when the newest file cannot be read (a crash or a full disk mid-write, a
+## damaged file). <name>.broken is an unreadable file moved out of the way by load_game.
+const BACKUP_EXT: String = ".bak"
+const BROKEN_EXT: String = ".broken"
 
 
 static func write_dict(path: String, d: Dictionary) -> bool:
 	var tmp: String = path + ".tmp"
+	var bytes: PackedByteArray = JSON.stringify(d).to_utf8_buffer()
 	var f := FileAccess.open_compressed(tmp, FileAccess.WRITE, FileAccess.COMPRESSION_ZSTD)
 	if f == null:
 		push_error("Could not open save for writing: %s" % tmp)
 		return false
-	f.store_string(JSON.stringify(d))
+	f.store_buffer(bytes)
 	f.close()
-	# Write-then-rename so a crash mid-save never corrupts the previous save.
+	# The compressed file reaches the disk at close(), which reports nothing: read it back. A write
+	# that did not land whole (disk full) must never replace the save that is there.
+	var back := FileAccess.open_compressed(tmp, FileAccess.READ, FileAccess.COMPRESSION_ZSTD)
+	if back == null or back.get_length() != bytes.size() or back.get_buffer(bytes.size()) != bytes:
+		push_error("Save did not reach the disk whole, the last save is kept: %s" % tmp)
+		back = null
+		DirAccess.remove_absolute(tmp)
+		return false
+	back = null
+	# Write-then-rename so a crash mid-save never corrupts the previous save, which stays as .bak.
 	if FileAccess.file_exists(path):
-		DirAccess.remove_absolute(path)
+		DirAccess.remove_absolute(path + BACKUP_EXT)
+		if DirAccess.rename_absolute(path, path + BACKUP_EXT) != OK:
+			DirAccess.remove_absolute(path)
 	return DirAccess.rename_absolute(tmp, path) == OK
+
+
+## A save file's dictionary, or the newest readable copy next to it when the file itself cannot be
+## read: the .tmp of a save cut off between its two renames, then the save before it (.bak).
+## {} when there is no save at `path` at all (a .bak alone is an erased game's leftover, not a save).
+static func read_save(path: String) -> Dictionary:
+	var has_main: bool = FileAccess.file_exists(path)
+	if not has_main and not FileAccess.file_exists(path + ".tmp"):
+		return {}
+	var d: Dictionary = read_dict(path) if has_main else {}
+	for ext: String in [".tmp", BACKUP_EXT]:
+		if d.is_empty() and FileAccess.file_exists(path + ext):
+			d = read_dict(path + ext)
+	return d
 
 
 static func read_dict(path: String) -> Dictionary:
@@ -333,8 +417,61 @@ static func read_dict(path: String) -> Dictionary:
 	return parsed if parsed is Dictionary else {}
 
 
+## What each top-level key of a save must be (JSON numbers come back as floats). A file that
+## parses but has, say, text where the flags should be is not a save the game can load.
+const SAVE_SHAPE: Dictionary = {"currencies": TYPE_DICTIONARY, "upgrades": TYPE_DICTIONARY, "stats": TYPE_DICTIONARY,
+	"flags": TYPE_DICTIONARY, "world": TYPE_DICTIONARY, "districts": TYPE_DICTIONARY, "planet_state": TYPE_DICTIONARY,
+	"orbit": TYPE_DICTIONARY, "parts": TYPE_ARRAY, "version": TYPE_FLOAT, "created_unix": TYPE_FLOAT, "saved_unix": TYPE_FLOAT,
+	"current_hub": TYPE_FLOAT}
+
+
+## True when every top-level key that is there has its type (missing keys are fine: old saves).
+## load_game treats a file that fails this like an unreadable one and falls back to the copy before.
+static func well_formed(d: Dictionary) -> bool:
+	for k: String in SAVE_SHAPE:
+		if not d.has(k):
+			continue
+		var t: int = typeof(d[k])
+		if t != int(SAVE_SHAPE[k]) and not (int(SAVE_SHAPE[k]) == TYPE_FLOAT and t == TYPE_INT):
+			return false
+	if d.get("districts") is Dictionary:
+		for v: Variant in (d["districts"] as Dictionary).values():
+			if not (v is Dictionary):
+				return false
+	return true
+
+
+static func _number(v: Variant) -> bool:
+	return (v is float or v is int) and is_finite(float(v))
+
+
+## Drops single values no reader can use, in place: a currency that is not a number or a
+## [mantissa, exponent] pair of numbers or is below zero, an upgrade level that is not a number, a stat saved as
+## null (JSON writes NaN as null). The currency or level then starts from zero instead of stopping
+## the load half-way with an empty world in memory.
+static func mend(d: Dictionary) -> void:
+	if d.get("currencies") is Dictionary:
+		var cur: Dictionary = d["currencies"]
+		for k: Variant in cur.keys():
+			var c: Variant = cur[k]
+			if not (_number(c) or (c is Array and (c as Array).size() == 2 and _number(c[0]) and _number(c[1]))) \
+					or float(c[0] if c is Array else c) < 0.0:  # no balance is ever below zero
+				cur.erase(k)
+	if d.get("upgrades") is Dictionary:
+		var ups: Dictionary = d["upgrades"]
+		for k: Variant in ups.keys():
+			if not _number(ups[k]):
+				ups.erase(k)
+	if d.get("stats") is Dictionary:
+		var st: Dictionary = d["stats"]
+		for k: Variant in st.keys():
+			if st[k] == null:
+				st.erase(k)
+
+
 ## Upgrades older save dictionaries to the current version, one step at a time.
 static func migrate(d: Dictionary) -> Dictionary:
+	mend(d)
 	var v: int = int(d.get("version", 0))
 	if v < 1:
 		# v0 (pre-release prototype) stored currency as a plain float.
@@ -359,6 +496,9 @@ static func migrate(d: Dictionary) -> Dictionary:
 	if v < 6:
 		d = drop_offline(d)  # owner item 110: nothing happens while the game is closed
 		v = 6
+	if v < 7:
+		d = drop_planting(d)  # [v13goals] owner 26 Nov (item 117): the player only cleans
+		v = 7
 	d["version"] = v
 	return d
 
@@ -450,6 +590,54 @@ const LEDGER_FLAGS: Array[String] = ["ledger_act", "ledger_resolved", "ledger_re
 const LEDGER_STATS: Array[String] = ["ledger_drops", "ledger_jammed", "ledger_seed_drops"]
 const LEDGER_ONCE: Array[String] = ["toast_ledger_note", "wren_ledger_drop", "toast_ledger_drone"]
 const LEDGER_RENAMED: Dictionary = {"shards:ledger_memo": "shards:pause_memo", "homeward:ledger_system": "homeward:buried_worlds"}
+
+
+## v6 -> v7 [v13goals], owner 26 Nov (item 117): "forget about the whole planting thing and only clean up
+## planet". Seeds are no currency any more: what a save held becomes cubes (data/currencies.json
+## legacy save rate, 25 each). The compost press's hopper is dropped. Seedling and Drip robots
+## (every robot record anywhere in the save: crews, far hubs, kits) become Scoopies of the same tier,
+## and a Multibot set to plant or water cleans. The garden's plants stay: they grow by themselves now.
+## Objective steps are remapped by id in Objectives (flag objectives_v5). Running it twice changes
+## nothing more.
+const PLANTING_ROBOTS: Array[String] = ["seedling", "drip"]
+static func drop_planting(d: Dictionary) -> Dictionary:
+	if d.get("currencies") is Dictionary and (d["currencies"] as Dictionary).has("seeds"):
+		var cur: Dictionary = d["currencies"]
+		var res: Dictionary = Currencies.migrate_serialized(cur)
+		var out: Dictionary = res["currencies"]
+		for id: String in Currencies.IDS:
+			if not out.has(id):
+				out[id] = BigNum.zero().serialize()
+		d["currencies"] = out
+	var flags: Dictionary = d.get("flags", {}) if d.get("flags") is Dictionary else {}
+	flags.erase("press_hopper")
+	var cs: Variant = flags.get("contracts")  # Requests to plant, bloom or sustain are gone: their slots wait for a new offer
+	if cs is Dictionary and (cs as Dictionary).get("slots") is Array:
+		var slots: Array = cs["slots"]
+		for i: int in slots.size():
+			if slots[i] is Dictionary and str((slots[i] as Dictionary).get("tpl", "")) in ["plant", "bloom", "sustain"]:
+				slots[i] = {"state": "wait", "wait": 30.0}
+	flags["planting_dropped"] = true
+	d["flags"] = flags
+	_retype_robots(d)
+	return d
+
+
+static func _retype_robots(v: Variant) -> void:
+	if v is Dictionary:
+		var dd: Dictionary = v
+		if dd.has("type") and (dd.has("tier") or dd.has("role") or dd.has("name")):
+			if str(dd["type"]) in PLANTING_ROBOTS:
+				dd["type"] = "scoopie"
+			if str(dd.get("role", "")) in ["plant", "water"]:
+				dd["role"] = "clean"
+		for k: Variant in dd:
+			if dd[k] is Dictionary or dd[k] is Array:
+				_retype_robots(dd[k])
+	elif v is Array:
+		for e: Variant in v:
+			if e is Dictionary or e is Array:
+				_retype_robots(e)
 
 
 static func drop_ledger(d: Dictionary) -> Dictionary:

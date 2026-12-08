@@ -3,6 +3,9 @@ extends GutTest
 ## (systems/solar_system.gd): planet restoration math, the system %, charts and drive gates,
 ## relics and Heirloom picks, fixed planet worlds in the profile, the finale redirect rule and the
 ## companion sun's geometry. The profile is kept in memory (not written).
+## [end] This is the campaign across the five planets, so every test here runs with the planets
+## opened (--open-planets). The release ends on Verdance while they are closed: no system map, no
+## drive, no tech cap, the real finale. Those rules are tests/test_one_planet_ending.gd.
 
 var _keep: Array
 var _profile: Dictionary
@@ -20,9 +23,11 @@ func before_each() -> void:
 	GameState.world = {}
 	GameState.districts = {0: GameState.world}
 	GameState.current_hub = 0
+	DevHooks.args["open-planets"] = true  # [end] the five-planet campaign
 
 
 func after_each() -> void:
+	DevHooks.args.erase("open-planets")
 	CradleMode.profile = _profile
 	GameState.currencies = _keep[0]
 	GameState.flags = _keep[1]

@@ -265,7 +265,7 @@ func play_repair() -> void:
 	GameState.inc_stat("glim_found")
 	var key: String = Settings.glyph("glim_scan")
 	get_tree().create_timer(6.0).timeout.connect(func() -> void:
-		EventBus.toast.emit(tr("Tap %s: Glim scans your hex for junk you missed. Hold %s for his upgrades.") % [key, key], "hint"))
+		EventBus.toast.emit(tr("Tap %s: Glim scans your hex for trash you missed. Hold %s for his upgrades.") % [key, key], "hint"))
 	print("[glim] repaired at %.1f min played" % (float(GameState.stats.get("time_played", 0.0)) / 60.0))
 
 
@@ -285,11 +285,11 @@ func find_now(reason: String = "junk") -> void:
 		return
 	var key: String = Settings.glyph("glim_scan")
 	if reason == "dusk":
-		EventBus.toast.emit(tr("A little lantern bot flickers awake in the junk beside you: Glim! He'll light the way at night."), "story")
+		EventBus.toast.emit(tr("A little lantern robot flickers awake in the trash beside you: Glim! He'll light the way at night."), "story")
 	else:
-		EventBus.toast.emit(tr("Something in the junk blinks back at you: Glim, a little lantern bot! He'll light the way at night."), "story")
+		EventBus.toast.emit(tr("Something in the trash blinks back at you: Glim, a little lantern robot! He'll light the way at night."), "story")
 	get_tree().create_timer(4.0).timeout.connect(func() -> void:
-		EventBus.toast.emit(tr("Tap %s: Glim scans your hex for junk you missed. Hold %s for his upgrades.") % [key, key], "tip"))
+		EventBus.toast.emit(tr("Tap %s: Glim scans your hex for trash you missed. Hold %s for his upgrades.") % [key, key], "tip"))
 	GameState.inc_stat("glim_found")
 	print("[glim] found (%s) at %.1f min played" % [reason, float(GameState.stats.get("time_played", 0.0)) / 60.0])
 
@@ -389,10 +389,12 @@ func _process(delta: float) -> void:
 
 func _input_poll(delta: float) -> void:
 	if world.get("bot") != null or _blocked():
-		_hold = -1.0
+		# A press that is still down when the panel (or a menu) shuts is spent: the F that closed
+		# the panel scanned on its release, and F still held after Esc opened the panel again.
+		_hold = -2.0 if Input.is_action_pressed("glim_scan") else -1.0
 		return
 	if Input.is_action_pressed("glim_scan"):
-		if _hold < 0.0:
+		if _hold == -1.0:
 			_hold = 0.0
 		elif _hold >= 0.0:
 			_hold += delta

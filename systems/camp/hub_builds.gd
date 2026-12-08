@@ -104,9 +104,14 @@ static func listed(world: Node, id: String) -> bool:
 		return false
 	if id in Homeward.hidden_builds():  # [v7play] nothing to do with the next planet closed (data/homeward.json closed.hide_builds)
 		return false
+	if bool(YardBuilds.def(id).get("far_pad", false)) and FarYard.rocket_base(PlanetCfg.current_or("verdance")) > 0:
+		return false  # [journey] built on a far base's pad (FarYard ROCKET), not from this workbench
 	match id:
 		"trash_bin":
 			return true
+		"composter":  # [v13goals] no seeds to press: the compost press is only for the planting game
+			if AutoGrow.on():
+				return false
 		"signal_tower":
 			return world != null and world.get_node_or_null("SignalTower") != null
 		"air_scrubber":
@@ -142,7 +147,7 @@ static func entry(world: Node, id: String) -> Dictionary:
 			var tiers: Array = SignalTower.cfg().get("tiers", [])
 			var td: Dictionary = tiers[SignalTower.tier()] if SignalTower.tier() < tiers.size() else {}
 			e["name"] = str(td.get("name", "Signal Tower"))
-			e["desc"] = TranslationServer.translate("WREN can only reach you through the relay. Each tier makes her clearer.")
+			e["desc"] = TranslationServer.translate("WREN can only reach you through the signal tower. Each tier makes her clearer.")
 			e["cost"] = SignalTower.next_cost()
 			e["reason"] = "" if Hub.can_pay(e["cost"]) else TranslationServer.translate("Not enough materials.")
 			if SignalTower.tier() > 0:

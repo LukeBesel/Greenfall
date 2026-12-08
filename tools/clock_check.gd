@@ -83,7 +83,7 @@ func _on_toast(text: String, _kind: String = "") -> void:
 static func state(p_so: SliceOrbit) -> Dictionary:
 	var g: OrbitPlanet = p_so.globe
 	var out: Dictionary = {}
-	for id: String in ["cubes", "parts", "seeds"]:
+	for id: String in ["cubes", "parts"]:
 		out[id] = snappedf(GameState.get_currency(id).to_float(), 0.001)
 	out["hexes_stat"] = int(GameState.stats.get("hexes_cleaned", 0))
 	out["hexes_clean"] = g.field.cleaned_count
@@ -137,8 +137,8 @@ static func _snap_path() -> String:
 func _run_save() -> void:
 	var tree: SceneTree = get_tree()
 	await tree.create_timer(2.0).timeout
-	# A few seeds in the ground, watered, on the land hexes round the pad.
-	GameState.add_currency("seeds", BigNum.from_float(12.0))
+	# Plants in the ground on the land hexes round the pad (planting is gone, owner item 117:
+	# the garden sows clean ground by itself; the check sows a few at once so the save has them).
 	GameState.add_currency("cubes", BigNum.from_float(6000.0))
 	var gdn: Garden = so.w.get("garden") as Garden
 	var planted: int = 0
@@ -161,13 +161,10 @@ func _run_save() -> void:
 	if gdn != null:
 		for c: int in so.globe.grid.cells_around(start, 5):
 			if planted >= 6 or so.globe.field.is_water(c) or so.globe.cells.is_dirty(c):
-				continue  # seeds go in clean ground, as in play
+				continue  # plants come up on clean ground, as in play
 			gdn.ensure_hex(c)
-			for s: int in gdn.hex_slots.get(c, PackedInt32Array()):
-				if planted < 6 and gdn.slot_species[s] < 0 and gdn.plantable(s) and gdn.plant(s):
-					gdn.water(s, 20.0 + 10.0 * planted)
-					planted += 1
-					break
+			if gdn.sow_auto(c, 1.0):
+				planted += 1
 	# A research on the go and the rocket's cells refilling: the two timers that used the system clock.
 	var started: String = ""
 	for id: String in Research.ids():
@@ -191,8 +188,8 @@ func _run_save() -> void:
 	if f != null:
 		f.store_string(JSON.stringify(st, "\t"))
 		f.close()
-	print("[clock] saved (%s): cubes %s, parts %s, seeds %s, hexes %d, junk left %s, bales %d + %d, plants %d (planted %d), robots %d, research %s %.1f s left, rocket %.1f s left, played %.1f s" % [
-		"ok" if ok and f != null else "FAILED", str(st["cubes"]), str(st["parts"]), str(st["seeds"]), int(st["hexes_clean"]), str(st["junk_left"]), int(st["bales_loose"]), int(st.get("bales_crew", 0)),
+	print("[clock] saved (%s): cubes %s, parts %s, hexes %d, junk left %s, bales %d + %d, plants %d (planted %d), robots %d, research %s %.1f s left, rocket %.1f s left, played %.1f s" % [
+		"ok" if ok and f != null else "FAILED", str(st["cubes"]), str(st["parts"]), int(st["hexes_clean"]), str(st["junk_left"]), int(st["bales_loose"]), int(st.get("bales_crew", 0)),
 		(st["plants"] as Array).size(), planted, (st["robots"] as Array).size(), str(st["research"]), float(st["research_left"]), float(st["rocket_left"]), float(st["played"])])
 	var thin: Array[String] = []
 	if (st["robots"] as Array).is_empty():
@@ -235,9 +232,9 @@ func _compare() -> void:
 	if GameState.flags.has("rocket_ready_unix"):
 		diffs.append("old key rocket_ready_unix still in the loaded state")
 	var gap: float = Time.get_unix_time_from_system() - GameState.saved_unix
-	print("[clock] loaded a save stamped %s (%.1f h %s the system clock): cubes %s, parts %s, seeds %s, hexes %d, junk left %s, bales %d + %d, plants %d, robots %d, research %s %.1f s left, rocket %.1f s left, played %.1f s" % [
+	print("[clock] loaded a save stamped %s (%.1f h %s the system clock): cubes %s, parts %s, hexes %d, junk left %s, bales %d + %d, plants %d, robots %d, research %s %.1f s left, rocket %.1f s left, played %.1f s" % [
 		Time.get_datetime_string_from_unix_time(int(GameState.saved_unix)), absf(gap) / 3600.0, "behind" if gap >= 0.0 else "AHEAD of",
-		str(_loaded["cubes"]), str(_loaded["parts"]), str(_loaded["seeds"]), int(_loaded["hexes_clean"]), str(_loaded["junk_left"]), int(_loaded["bales_loose"]), int(_loaded.get("bales_crew", 0)),
+		str(_loaded["cubes"]), str(_loaded["parts"]), int(_loaded["hexes_clean"]), str(_loaded["junk_left"]), int(_loaded["bales_loose"]), int(_loaded.get("bales_crew", 0)),
 		(_loaded["plants"] as Array).size(), (_loaded["robots"] as Array).size(), str(_loaded["research"]), float(_loaded["research_left"]), float(_loaded["rocket_left"]), float(_loaded["played"])])
 
 
