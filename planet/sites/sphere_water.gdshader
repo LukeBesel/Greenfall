@@ -18,6 +18,7 @@ instance uniform float clarity = 0.0;
 uniform vec3 sky_zen : source_color = vec3(0.18, 0.38, 0.75);
 uniform vec3 sky_hor : source_color = vec3(0.62, 0.66, 0.66);
 uniform float sky_day = 1.0;
+uniform float sky_low = 0.0;  // [light] 1 with the sun on the horizon: the far water takes the warm band
 uniform vec3 sun_dir = vec3(0.0, 1.0, 0.0);
 uniform vec3 sun_col : source_color = vec3(1.0, 0.95, 0.85);
 uniform float sun_vis = 1.0;
@@ -128,10 +129,10 @@ void fragment() {
 	// horizon colour at grazing angles, dimmed by night; murky water mirrors less.
 	vec3 rv = reflect(-vw, nw);
 	float el = clamp(dot(rv, up), 0.0, 1.0);
-	vec3 sky = mix(sky_hor, sky_zen, 0.3 + 0.7 * smoothstep(0.0, 0.45, el));  // blue-leaning: the dusty horizon alone read as concrete
+	vec3 sky = mix(sky_hor, sky_zen, mix(0.3, 0.05, sky_low) + mix(0.7, 0.95, sky_low) * smoothstep(0.0, 0.45, el));  // blue-leaning by day: the dusty horizon alone read as concrete
 	// [art1] sky_zen / sky_hor already are the night colours at night; the old extra 0.25 left the
 	// night lake black. Calm night water mirrors more of the low sky than the capped day value.
-	vec3 em = sky * min(fres, mix(0.9, 0.6, sky_day)) * mix(0.55, 0.62, c) * (1.0 - foam * 0.8) * mix(1.5, 1.0, sky_day);
+	vec3 em = sky * min(fres, mix(0.9, mix(0.6, 0.85, sky_low), sky_day)) * mix(0.55, 0.62, c) * (1.0 - foam * 0.8) * mix(1.5, 1.0, sky_day);
 	// Sun glints on the wave facets (and a broad sheen), only with the sun up.
 	vec3 h = normalize(sun_dir + vw);
 	float nh = clamp(dot(nw, h), 0.0, 1.0);

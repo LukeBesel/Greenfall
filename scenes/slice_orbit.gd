@@ -283,6 +283,7 @@ func build(p_world: Node3D) -> void:
 	if DevHooks.has("hex-audit"):  # [v8hex] start-area hexes that can't be cleared with the starter tools
 		HexAudit.attach(self)
 	LifeDev.attach(self)  # [v6life] --life-clean / --life-report
+	LightTour.attach(self)  # [light] --light-tour (tools/light_tour.gd)
 	if DevHooks.has("feel"):  # [v6feel] scripted feel checks (tools/feel_probe.gd)
 		FeelProbe.attach(self)
 
