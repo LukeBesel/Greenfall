@@ -527,9 +527,11 @@ func _panel(n: String) -> Dictionary:
 	layer.add_child(root)
 	root.add_child(MachineKit.backdrop())
 	var pc: PanelContainer = MachineKit.panel(18)
-	pc.set_anchors_preset(Control.PRESET_CENTER)
-	pc.custom_minimum_size = Vector2(1120, 640)
-	pc.position = Vector2(-560, -320)
+	pc.set_anchors_preset(Control.PRESET_FULL_RECT)  # the workbench's margins, at any UI scale
+	pc.offset_left = 80
+	pc.offset_right = -80
+	pc.offset_top = 40
+	pc.offset_bottom = -40
 	root.add_child(pc)
 	var sc := ScrollContainer.new()
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
