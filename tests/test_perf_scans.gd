@@ -185,3 +185,23 @@ func test_astar_grid_gives_the_same_paths_as_before() -> void:
 			found += 1
 	assert_gt(found, 5, "some searches find a path")
 	assert_gt(failed, 5, "some run into the cap or a wall")
+
+
+func test_hub_plan_entries_cache_follows_the_data() -> void:
+	var was: Dictionary = HubPlan._data
+	HubPlan.reload()
+	var first: Array = HubPlan.entries("verdance")
+	assert_gt(first.size(), 1)
+	first.clear()  # a caller changing its copy does not change the next answer
+	var again: Array = HubPlan.entries("verdance")
+	assert_gt(again.size(), 1)
+	for k: int in again.size() - 1:
+		assert_true(int(again[k].get("order", 99)) <= int(again[k + 1].get("order", 99)), "sorted by order")
+	HubPlan._data = {"verdance": {"hubs": [{"site": 3, "order": 2}, {"site": 1, "order": 1}]}}
+	var swapped: Array = HubPlan.entries("verdance")
+	assert_eq(swapped.size(), 2, "new data, new list")
+	assert_eq(int(swapped[0]["site"]), 1)
+	(HubPlan._data["verdance"]["hubs"] as Array).append({"site": 5, "order": 0})
+	assert_eq(int(HubPlan.entries("verdance")[0]["site"]), 5, "a hub added to the same list shows")
+	HubPlan.reload()
+	HubPlan._data = was
