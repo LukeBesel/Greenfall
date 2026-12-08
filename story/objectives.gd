@@ -552,14 +552,15 @@ func _complete_goal() -> void:
 
 # --- The target hex -----------------------------------------------------------------------------
 
-func _hex_ok(h: int) -> bool:
+## lc: Lumi's lift class when the caller has it (one stat lookup per search, not per hex), else -1.
+func _hex_ok(h: int, lc: int = -1) -> bool:
 	var f: HexField = world.field
 	# [v9c] A hex whose pieces aren't laid yet looked finishable to Pace.hex_clearable (no pieces, so
 	# nothing too heavy): the card could outline a far hex a third full of junk over Lumi's lift.
 	var mz: Variant = f.get("materialized")
 	if mz is PackedByteArray and h >= 0 and h < (mz as PackedByteArray).size() and (mz as PackedByteArray)[h] == 0:
 		return false
-	return h >= 0 and h < f.hex_count() and not f.is_clean(h) and f.hex_hub[h] == 0 and not f.is_water(h) and not f.locked.has(h) and Pace.hex_clearable(f, h)  # [v2feel] clearable now
+	return h >= 0 and h < f.hex_count() and not f.is_clean(h) and f.hex_hub[h] == 0 and not f.is_water(h) and not f.locked.has(h) and Pace.hex_clearable(f, h, lc)  # [v2feel] clearable now
 
 
 ## The hex to finish: kept while it is unfinished, so the outline doesn't flicker as Lumi walks.
@@ -576,20 +577,21 @@ func _pick_hex() -> int:
 	var at: Vector3 = p.global_position
 	var fh: int = p.focus_hex()
 	var h: int = target_hex
-	if _hex_ok(h):
-		if fh != h and _hex_ok(fh) and f.removed_fraction(fh) > f.removed_fraction(h) + 0.15:
+	var lc: int = Pace.lift_class()  # [frame-cpu] once per search
+	if _hex_ok(h, lc):
+		if fh != h and _hex_ok(fh, lc) and f.removed_fraction(fh) > f.removed_fraction(h) + 0.15:
 			h = fh
 		elif OrbitUp.ground_dist(at, f.hex_center(h)) > f.hex_size * 6.0:  # [orbB] along the ground
 			h = -1
 	else:
 		h = -1
 	if h < 0:
-		if _hex_ok(fh):
+		if _hex_ok(fh, lc):
 			h = fh
 		else:
 			var best: float = -INF
 			for hid: int in f.hexes_near(at, 2):
-				if not _hex_ok(hid):
+				if not _hex_ok(hid, lc):
 					continue
 				var score: float = f.removed_fraction(hid) - f.hex_center(hid).distance_to(at) * 0.01
 				if score > best:
@@ -607,7 +609,7 @@ func _pick_hex() -> int:
 							lay_d = dd
 							lay = hid
 						continue
-					if not _hex_ok(hid):
+					if not _hex_ok(hid, lc):
 						continue
 					if dd < bd:
 						bd = dd
@@ -644,6 +646,7 @@ func _far_hex(p: Patch, f: HexField) -> int:
 	var lay: int = -1
 	var lay_d: float = INF
 	var mz: Variant = f.get("materialized")
+	var lc: int = Pace.lift_class()  # [frame-cpu] once per search
 	for hid: int in f.hexes_near(at, HEX_FAR_RINGS):
 		if f.is_clean(hid) or f.hex_hub[hid] != 0 or f.is_water(hid) or f.locked.has(hid):
 			continue
@@ -653,7 +656,7 @@ func _far_hex(p: Patch, f: HexField) -> int:
 				lay_d = dd
 				lay = hid
 			continue
-		if dd < bd and _hex_ok(hid):
+		if dd < bd and _hex_ok(hid, lc):
 			bd = dd
 			_far_h = hid
 	if lay >= 0 and lay_d < bd and f.has_method("materialize_step"):

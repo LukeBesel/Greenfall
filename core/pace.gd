@@ -87,8 +87,15 @@ static func hex_clearable(field: HexField, h: int, max_size: int = -1) -> bool:
 	if lc >= SIZE_LARGE or h < 0 or h >= field.hex_pieces.size():
 		return true
 	var heavy: float = 0.0
+	# [frame-cpu] piece_size(field, pid) inlined for the packed size table: the objective card asks
+	# this of every hex six rings round Lumi four times a second while he walks (15k lookups by
+	# property name, 5-10 ms a refresh).
+	var psv: Variant = field.get("piece_size")
+	var ps: PackedByteArray = psv if psv is PackedByteArray else PackedByteArray()
+	var has_ps: bool = psv is PackedByteArray
+	var alive: PackedByteArray = field.piece_alive
 	for pid: int in field.hex_pieces[h]:
-		if field.piece_alive[pid] == 1 and piece_size(field, pid) > lc:
+		if alive[pid] == 1 and (int(ps[pid]) if has_ps and pid < ps.size() else piece_size(field, pid)) > lc:
 			heavy += field.piece_vol[pid]
 	return heavy <= (1.0 - field.clean_threshold) * field.hex_total[h] + 0.001
 
