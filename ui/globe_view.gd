@@ -1170,7 +1170,7 @@ const HAND_R: float = 0.46  # the hologram's radius, m ([v15qa] was 0.38: the gl
 const HAND_UP: float = 1.8  # its middle over Lumi's feet (the antenna's tip stays under it)
 const HAND_CAM_MIN: float = 0.9  # the camera never comes closer to the globe's middle than this
 const SHADE_R: float = 2.4  # m round the globe that keep their light
-const SHADE_A: float = 0.62
+const SHADE_A: float = 0.5  # (0.62 was heavy in the art overhaul's darker light)
 const SHADE_COL := Color(0.03, 0.07, 0.08)
 var _shade: MeshInstance3D
 var _shade_mat: StandardMaterial3D
