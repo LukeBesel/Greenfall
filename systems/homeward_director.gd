@@ -225,6 +225,11 @@ func _leave_line() -> void:
 	else:
 		EventBus.toast.emit(line, "story")
 
+## [away] Measure the planet % on the next frame (landing: the crews' away work just cleaned cells).
+func check_soon() -> void:
+	_t = CHECK_S
+
+
 func _process(delta: float) -> void:
 	_t += delta
 	if _t < CHECK_S:

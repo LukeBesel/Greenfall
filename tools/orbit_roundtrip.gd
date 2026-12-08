@@ -677,11 +677,26 @@ static func run(rt: Node, check: Callable) -> void:
 		check.call("orbit_closed_time_pays_nothing", true, same)
 		# Play time on another planet does count: 2 h of it at the full pace is what the fleet's
 		# rate says (10%), and the crews' regions are really cleaned.
+		# [away] What another planet shows for this one meanwhile: the save's crew_regions read back
+		# (RemoteProgress.globe_snapshot) and estimated (SphereWork.estimate) on the cells as they are now.
+		var sm2: SiteManager = so2.globe.site_manager
+		var pc0: Vector2i = sm2.planet_counts()
+		var hud0: float = sm2.planet_fraction()
+		var snap: Dictionary = RemoteProgress.globe_snapshot({}, {"schema": 1, "robots": so2.crews.save_crew(), "crew_regions": so2.crews.region_summary(sm2)})
+		var est: Dictionary = SphereWork.estimate(snap["hubs"], 7200.0, 1.0)
 		var res: Dictionary = so2.crews.catch_up(7200.0, 1.0)
 		var flat: Dictionary = CrewRate.fleet_work([{"type": "scoopie", "tier": 1}, {"type": "haulbug", "tier": 0}], 7200.0)
 		var fc: float = float(flat["cubes"]) + float(flat["waiting_value"])
 		var oc: float = float(res.get("cubes", 0.0)) + float(res.get("waiting_value", 0.0))
 		check.call("orbit_other_planet_2h_play_within_10pct", true, fc > 0.0 and absf(oc - fc) / fc <= 0.10 and int(res.get("cells", 0)) > 0)
+		# The cells catch_up cleaned show in the HUD's planet % at once (no cache to refresh), and the
+		# estimate said so within two cells.
+		var pc1: Vector2i = sm2.planet_counts()
+		print("[roundtrip] away: HUD planet %% %.3f -> %.3f, %d cells cleaned that count, estimated %.1f; saved crew_regions %s" % [
+			hud0 * 100.0, sm2.planet_fraction() * 100.0, pc1.x - pc0.x, float(est["cells"]), str(GameState.orbit.has("crew_regions"))])
+		check.call("orbit_away_work_moves_the_hud_pct", true, pc1.x > pc0.x and sm2.planet_fraction() > hud0)
+		check.call("orbit_away_estimate_within_2_cells", true, absf(float(est["cells"]) - float(pc1.x - pc0.x)) <= 2.0)
+		check.call("orbit_save_keeps_crew_regions", true, (GameState.orbit.get("crew_regions", {}) as Dictionary).has("pct"))
 	s2.queue_free()
 	await tree.process_frame
 	# [v7planet] Old flat saves migrate onto Verdance's grid only (OrbitMigrate.can_migrate): on any

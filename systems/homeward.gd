@@ -389,30 +389,66 @@ static func restored(k: int) -> bool:
 	return stored_pct(k) >= 0.9999
 
 
-## Live restoration of the current world (GameState), if it is a system planet.
+## Live restoration of the current world, if it is a system planet: the HUD's planet % (owner's
+## design, Dec 8: the % that matters is the one the HUD shows, SiteManager.planet_fraction over
+## every hub region), on every planet, Verdance too (it was the Bloom Core charge, flags.core_charge,
+## which now only drives the Bloom Core's own ring and beats). With no globe up (tests, loading)
+## there is nothing new to measure: the stored value. store_current keeps the best (never drops)
+## and caps it at cap_for (needs_tech) as before.
 static func measure_current() -> float:
 	var k: int = current_planet()
 	if k < 0:
 		return 0.0
-	if k == 0:
-		if GameState.flags.get("cradle_returned", false):
-			return 1.0
-		return clampf(float(GameState.flags.get("core_charge", 0.0)), 0.0, 1.0)
-	var thriving: int = 0
-	var start_share: float = 0.0
-	for key: Variant in GameState.districts:
-		var d: Variant = GameState.world if int(key) == GameState.current_hub else GameState.districts[key]
-		if d is Dictionary:
-			var s: Vector2i = Bloom.district_summary(d)
-			thriving += s.x
-			if int(key) == 0:
-				start_share = float(s.x) / maxf(1.0, float(s.y))
-	if not GameState.districts.has(GameState.current_hub):
-		var s2: Vector2i = Bloom.district_summary(GameState.world)
-		thriving += s2.x
-		if GameState.current_hub == 0:
-			start_share = float(s2.x) / maxf(1.0, float(s2.y))
-	return planet_pct(planet_def(k), thriving, Frontiers.bases_at_level(5), start_share)
+	var f: float = hud_fraction(false)
+	return f if f >= 0.0 else stored_pct(k)
+
+
+## Tests: the walked globe's planet % (>= 0) without a globe; -1 = read the real one.
+static var hud_override: float = -1.0
+static var _hud_val: float = -1.0
+static var _hud_ms: int = 0
+static var _hud_sm: int = 0  # the SiteManager it was read from (instance id)
+
+
+## [away] The HUD's planet % (0..1) of the globe Lumi walks (OrbitSites.planet_fraction), or -1 with
+## no globe up. `cached`: the value from the last 0.25 s on the same globe (it walks every hub-region
+## cell: a few ms on Anvil, so callers that ask every frame share one walk).
+static func hud_fraction(cached: bool = true) -> float:
+	if hud_override >= 0.0:
+		return hud_override
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	var os_: OrbitSites = OrbitSites.of(tree.current_scene) if tree and tree.current_scene else null
+	if os_ == null or os_.sm == null:
+		return -1.0
+	var now: int = Time.get_ticks_msec()
+	var id: int = os_.sm.get_instance_id()
+	if cached and _hud_sm == id and _hud_val >= 0.0 and now - _hud_ms < 250:
+		return _hud_val
+	_hud_val = clampf(os_.planet_fraction(), 0.0, 1.0)
+	_hud_ms = now
+	_hud_sm = id
+	return _hud_val
+
+
+## [away] How clean planet k is (0..1), as the HUD's planet % counts it: live on the planet Lumi
+## walks; on another visited planet the % its save holds plus what its crews have cleaned since
+## (RemoteProgress.estimate_gain: play time only); an older save without those numbers starts
+## from the stored % instead; 0 for a planet not visited yet. The leave gate and the system map
+## read this; the stored % (stored_pct) is the best value kept for relics, techs and the system %.
+static func planet_clean(k: int) -> float:
+	if k < 0 or k >= planets().size():
+		return 0.0
+	if k == current_planet():
+		var f: float = hud_fraction()
+		return f if f >= 0.0 else stored_pct(k)
+	var wi: int = world_of(k)
+	if wi < 0:
+		return 0.0
+	var w: Dictionary = CradleMode.worlds()[wi]
+	var base: float = RemoteProgress.saved_pct(w)
+	if base < 0.0:
+		base = stored_pct(k)
+	return clampf(base + RemoteProgress.estimate_gain(w), 0.0, 1.0)
 
 
 ## Raises the stored value of the current planet (never lowers). Returns planets newly restored.

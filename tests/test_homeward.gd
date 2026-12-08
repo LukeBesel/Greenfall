@@ -23,6 +23,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	Homeward.hud_override = -1.0
 	CradleMode.profile = _profile
 	GameState.currencies = _keep[0]
 	GameState.flags = _keep[1]
@@ -73,11 +74,38 @@ func test_store_never_drops_and_restoring_gives_relic_and_pick() -> void:
 	assert_eq(int(GameState.stats["planets_restored"]), 1)
 
 
-func test_verdance_pct_is_the_bloom_core() -> void:
-	GameState.flags["core_charge"] = 0.42
-	assert_almost_eq(Homeward.measure_current(), 0.42, 0.0001)
+## [away] Owner's design (Dec 8): the planet % that matters is the HUD's (SiteManager
+## .planet_fraction), on Verdance too; it was the Bloom Core charge there. Changed on purpose.
+func test_stored_pct_is_the_hud_planet_fraction() -> void:
+	GameState.flags["core_charge"] = 0.9
 	GameState.flags["cradle_returned"] = true
-	assert_almost_eq(Homeward.measure_current(), 1.0, 0.0001)
+	Homeward.hud_override = 0.3
+	assert_almost_eq(Homeward.measure_current(), 0.3, 0.0001, "the HUD's %, not the Bloom Core charge")
+	Homeward.store_current(Homeward.measure_current())
+	assert_almost_eq(Homeward.stored_pct(0), 0.3, 0.0001)
+	Homeward.hud_override = 0.2
+	Homeward.store_current(Homeward.measure_current())
+	assert_almost_eq(Homeward.stored_pct(0), 0.3, 0.0001, "never drops")
+	Homeward.hud_override = 0.95
+	Homeward.store_current(Homeward.measure_current())
+	assert_almost_eq(Homeward.stored_pct(0), Homeward.cap_for(0), 0.0001, "the needs_tech cap holds on the new number")
+	Homeward.hud_override = -1.0
+	assert_almost_eq(Homeward.measure_current(), Homeward.stored_pct(0), 0.0001, "no globe up: nothing new measured")
+
+
+## [away] planet_clean: live HUD % where Lumi is, saved % + the crews' away work elsewhere, 0 unvisited.
+func test_planet_clean_live_here_stored_elsewhere_zero_unvisited() -> void:
+	Homeward.hud_override = 0.27
+	(Homeward.state()["pct"] as Dictionary)["verdance"] = 0.4  # e.g. an older save's Bloom Core value
+	assert_almost_eq(Homeward.planet_clean(0), 0.27, 0.0001, "here: the HUD's % as it is now")
+	assert_eq(Homeward.planet_clean(1), 0.0, "Ochre not visited yet")
+	var w: Dictionary = Homeward.make_planet_world(1)
+	w["slot"] = 9876  # no save on disk: its stored %, nothing estimated
+	(Homeward.state()["pct"] as Dictionary)["ochre"] = 0.31
+	w["away_s"] = 4000.0
+	assert_almost_eq(Homeward.planet_clean(1), 0.31, 0.0001)
+	assert_eq(Homeward.planet_clean(-1), 0.0)
+	assert_eq(Homeward.planet_clean(99), 0.0)
 
 
 func test_reach_needs_drive_and_chart() -> void:

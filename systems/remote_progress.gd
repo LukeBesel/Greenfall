@@ -9,7 +9,9 @@ extends RefCounted
 ##   - landing on a world pays its crews for its `away_s` and sets it back to 0 (arrive()): on the
 ##     round planet the crews' hub regions are really cleaned (OrbitCrews.catch_up), so the same
 ##     junk can't pay twice;
-##   - the telescope shows the same number live while you watch (pending()).
+##   - the telescope shows the same number live while you watch (pending()), and the system map
+##     the planet % it will have when Lumi lands (estimate_gain(), Homeward.planet_clean): both are
+##     arrive()'s maths on the numbers the planet's globe save keeps (orbit.robots, crew_regions).
 ## Closing the game stops the count; the clock moving (either way) changes nothing.
 ## Hard caps: CAP_S of away play time per stay, and the junk the crews' regions have left.
 ## Snapshots of other worlds are read-only: their saves are read, never written.
@@ -30,6 +32,13 @@ static var _dirty: bool = false
 static var _cfg: Dictionary = {}
 ## Dev / screenshots: a synthetic visited world (no save on disk), see sample_snapshot().
 static var sample: Dictionary = {}
+## [away] Snapshots read from other worlds' saves, per slot: {"mtime", "snap"}. A save is only
+## written while Lumi is on that world, so one read per world and session is enough.
+static var _snaps: Dictionary = {}
+## [away] estimate_gain per slot: {"away", "boost", "snap", "gain"}, recomputed when the count moves.
+static var _gains: Dictionary = {}
+## Cells per picture hex of the telescope's district model for a globe save (radius 3: 36 land hexes).
+const PICTURE_RADIUS: int = 3
 
 
 static func cfg() -> Dictionary:
@@ -145,13 +154,22 @@ static func snapshot(w: Dictionary) -> Dictionary:
 	var p: String = SaveManager.slot_path(slot)
 	if not FileAccess.file_exists(p):
 		return {}
-	return snapshot_from_save(SaveManager.read_dict(p), w)
+	var mt: int = FileAccess.get_modified_time(p)
+	var c: Variant = _snaps.get(slot)
+	if c is Dictionary and int((c as Dictionary)["mtime"]) == mt:
+		return (c as Dictionary)["snap"]
+	var snap: Dictionary = snapshot_from_save(SaveManager.read_dict(p), w)
+	_snaps[slot] = {"mtime": mt, "snap": snap}
+	return snap
 
 
 ## Pure: a snapshot from a save dictionary (SaveManager format) and its profile record.
 static func snapshot_from_save(d: Dictionary, w: Dictionary = {}) -> Dictionary:
 	if d.is_empty():
 		return {}
+	var od: Variant = d.get("orbit")
+	if od is Dictionary and int((od as Dictionary).get("schema", 0)) >= 1:
+		return globe_snapshot(d, od, w)
 	var hub: int = int(d.get("current_hub", 0))
 	var dist: Dictionary = d.get("world", {})
 	var ds: Dictionary = d.get("districts", {})
@@ -187,7 +205,108 @@ static func snapshot_from_save(d: Dictionary, w: Dictionary = {}) -> Dictionary:
 	}
 
 
-## A believable mid-game world for screenshots and the dev hook (--scope-sample).
+## [away] A round planet's snapshot from its save (GameState.orbit): the crew as saved
+## (orbit.robots: type, tier, hub), the HUD planet %'s counts and each crew hub's junk as
+## OrbitCrews.region_summary wrote them (orbit.crew_regions). An older globe save without those
+## numbers is read from its cells (SphereCells.to_dict): each region is guessed as big as
+## SphereWork.region_rings makes it and as dirty as the whole planet ("guessed": true). Also a
+## small hex picture of the planet % for the telescope's district model (clean, levels, radius,
+## hex_units). Pure.
+static func globe_snapshot(d: Dictionary, od: Dictionary, w: Dictionary = {}) -> Dictionary:
+	var pid: String = str(od.get("planet_id", w.get("planet_id", w.get("planet", "verdance"))))
+	var robots: Array = []
+	var by_hub: Dictionary = {}
+	var rd: Variant = od.get("robots", {})
+	for r: Variant in ((rd as Dictionary).get("robots", []) if rd is Dictionary else []):
+		if r is Dictionary:
+			var e: Dictionary = {"type": str(r.get("type", "scoopie")), "tier": int(r.get("tier", 0)), "hub": int(r.get("hub", -1))}
+			robots.append(e)
+			if not by_hub.has(e["hub"]):
+				by_hub[e["hub"]] = []
+			(by_hub[e["hub"]] as Array).append({"type": e["type"], "tier": e["tier"]})
+	var sums: Dictionary = od.get("crew_regions", {}) if od.get("crew_regions") is Dictionary else {}
+	var pct: Array = sums.get("pct", []) if sums.get("pct") is Array else []
+	var guessed: bool = pct.size() != 2 or not (sums.get("hubs") is Dictionary)
+	var ok: int = 0
+	var n: int = 0
+	var per_hub: Dictionary = {}
+	if not guessed:
+		ok = int(pct[0])
+		n = int(pct[1])
+		per_hub = sums["hubs"]
+	else:
+		var g: Dictionary = _guess_regions(od, pid, by_hub.keys())
+		ok = int(g["ok"])
+		n = int(g["n"])
+		per_hub = g["hubs"]
+	var hubs: Array = []
+	var dirty: float = 0.0
+	var dirty_u: float = 0.0
+	for h: Variant in by_hub:
+		var e: Array = per_hub.get(str(h), []) if per_hub.get(str(h)) is Array else []
+		var nums: Array = [0.0, 0.0, 0, 0.0, []]
+		for i: int in mini(e.size(), 5):
+			nums[i] = e[i]
+		hubs.append({"cell": int(h), "robots": by_hub[h], "land_units": float(nums[0]), "water_units": float(nums[1]),
+			"dirty": int(nums[2]), "dirty_units": float(nums[3]), "steps": nums[4] if nums[4] is Array else []})
+		dirty += float(nums[2])
+		dirty_u += float(nums[3])
+	var share: float = float(ok) / float(n) if n > 0 else 0.0
+	# The telescope's district model: 36 land hexes round the base, as clean as the planet %; one
+	# picture hex stands for n / 36 counted cells, so its piles shrink as the planet % grows.
+	var axial: Array[Vector2i] = Hex.spiral(PICTURE_RADIUS)
+	var clean := PackedByteArray()
+	var levels := PackedByteArray()
+	clean.resize(axial.size())
+	levels.resize(axial.size())
+	clean[0] = 1
+	var land: int = axial.size() - 1
+	var done: int = clampi(int(floor(share * land + 0.0001)), 0, land)
+	for i: int in range(1, 1 + done):
+		clean[i] = 1
+		levels[i] = 1
+	var per_cell: float = dirty_u / dirty if dirty > 0.0 else SphereWork.UNITS_PER_CELL
+	var hw: Dictionary = od.get("hub_worlds", {}) if od.get("hub_worlds") is Dictionary else {}
+	var h0: Dictionary = hw.get("0", {}) if hw.get("0") is Dictionary else {}
+	return {
+		"name": str(w.get("name", pid.capitalize())), "type": str(w.get("type", "")), "index": int(w.get("index", 0)),
+		"planet_id": pid, "globe": true, "guessed": guessed,
+		"saved_unix": float(d.get("saved_unix", 0.0)), "hub": 0, "hub_level": int(h0.get("hub_level", 1)),
+		"robots": robots, "hubs": hubs, "pct_ok": ok, "pct_n": n, "share": share,
+		"radius": PICTURE_RADIUS, "clean": clean, "levels": levels, "junk_hexes": land - done,
+		"hex_units": maxf(1.0, per_cell * float(n) / float(land)),
+	}
+
+
+## An older globe save (no crew_regions): its cells (SphereCells.to_dict) give the planet's dirty
+## land share and junk; every crew region and planet-% region is taken as a full hex disc of its
+## rings (SphereWork.region_rings, SiteManager.REGION_RINGS) that dirty. {ok, n, hubs}.
+static func _guess_regions(od: Dictionary, pid: String, hub_cells: Array) -> Dictionary:
+	var cd: Dictionary = od.get("cells", {}) if od.get("cells") is Dictionary else {}
+	var junk: PackedFloat32Array = Marshalls.base64_to_raw(str(cd.get("junk", ""))).to_float32_array()
+	var st: PackedByteArray = Marshalls.base64_to_raw(str(cd.get("state", "")))
+	var land: int = 0
+	var dirty: int = 0
+	var units: float = 0.0
+	for i: int in mini(junk.size(), st.size()):
+		if st[i] == 5:
+			continue
+		land += 1
+		if st[i] == 0 and junk[i] > SphereCells.CLEAN_LEFT:
+			dirty += 1
+			units += junk[i] * SphereWork.UNITS_PER_CELL
+	var share_dirty: float = float(dirty) / float(land) if land > 0 else 1.0
+	var per_cell: float = units / float(dirty) if dirty > 0 else SphereWork.UNITS_PER_CELL
+	var cells_n: int = int(od.get("cells_n", junk.size()))
+	var crew_rings: int = SphereWork.region_rings(cells_n, SphereWork.hub_count(pid))
+	var disc := func(r: int) -> int: return 3 * r * (r + 1) + 1
+	var pct_cells: int = disc.call(SiteManager.REGION_RINGS)
+	var counted: float = float(disc.call(mini(crew_rings, SiteManager.REGION_RINGS))) * share_dirty
+	var hubs: Dictionary = {}
+	for h: Variant in hub_cells:
+		hubs[str(h)] = [float(disc.call(crew_rings)) * share_dirty * per_cell, 0.0, int(round(counted)), round(counted) * per_cell]
+	var n: int = SphereWork.hub_count(pid) * pct_cells
+	return {"ok": int(round(float(n) * (1.0 - share_dirty))), "n": n, "hubs": hubs}
 static func make_sample() -> void:
 	var radius: int = 3
 	var axial: Array[Vector2i] = Hex.spiral(radius)
@@ -268,9 +387,66 @@ static func flush() -> void:
 		CradleMode.save_profile()
 
 
-## What the crew on a saved world has earned since Lumi left it (live, for the telescope).
+## What the crew on a saved world has earned since Lumi left it (live, for the telescope). A round
+## planet's save: estimate() (its crews' own regions, as arrive() will clean them).
 static func pending(snap: Dictionary, w: Dictionary, extra_s: float = 0.0) -> Dictionary:
+	if bool(snap.get("globe", false)):
+		return estimate(snap, w, extra_s)
 	return compute_boosted(snap.get("robots", []), away_s(w) + extra_s, junk_left(snap), boost_used(w))
+
+
+## [away] What landing on round planet `w` would pay and clean now (`extra_s` more seconds of play
+## from now): arrive()'s maths (the care package's share of extra seconds, factor(), CAP_S) run by
+## SphereWork.estimate on the save's per-hub numbers. Keys: seconds, units, cubes, waiting_value,
+## cells (counted cells cleaned), gain (planet % added, 0..1), elapsed.
+static func estimate(snap: Dictionary, w: Dictionary, extra_s: float = 0.0) -> Dictionary:
+	var t: float = minf(away_s(w) + maxf(extra_s, 0.0), CAP_S)
+	var fleet: Array = snap.get("robots", [])
+	var r: Dictionary = SphereWork.estimate(snap.get("hubs", []), t * boost_share(fleet, t, boost_used(w)), factor())
+	r["elapsed"] = t
+	var n: int = int(snap.get("pct_n", 0))
+	r["gain"] = clampf(float(r["cells"]) / float(n), 0.0, 1.0) if n > 0 else 0.0
+	return r
+
+
+## A care package's extra seconds as a factor on `t` (its extra is capped, compute_boosted).
+static func boost_share(fleet: Array, t: float, bo: float) -> float:
+	if bo <= 0.0:
+		return 1.0
+	var plain: Dictionary = compute(fleet, t)
+	var boosted: Dictionary = compute_boosted(fleet, t, INF, bo)
+	return float(boosted["units"]) / float(plain["units"]) if float(plain["units"]) > 0.0 else 1.0
+
+
+## [away] Planet % (0..1) the crews on world `w` have added since Lumi left it: what landing there
+## now would add to its HUD %. 0 under min_away_s (landing then pays nothing), for a world with no
+## round save, or for the world Lumi is on. Cheap enough to call every frame: the snapshot is read
+## once per world and the result is kept until the away count or the save moves.
+static func estimate_gain(w: Dictionary) -> float:
+	if w.is_empty() or int(w.get("index", -1)) == CradleMode.current_index():
+		return 0.0
+	var t: float = away_s(w)
+	if t < float(cfg().get("min_away_s", DEFAULT_MIN_AWAY_S)):
+		return 0.0
+	var snap: Dictionary = snapshot(w)
+	if not bool(snap.get("globe", false)):
+		return 0.0
+	var key: int = int(w.get("slot", w.get("index", -1)))
+	var c: Variant = _gains.get(key)
+	if c is Dictionary and float(c["away"]) == t and float(c["boost"]) == boost_used(w) and is_same(c["snap"], snap):
+		return float(c["gain"])
+	var g: float = float(estimate(snap, w)["gain"])
+	_gains[key] = {"away": t, "boost": boost_used(w), "snap": snap, "gain": g}
+	return g
+
+
+## [away] The HUD planet % world `w` had when its save was written (0..1), or -1 when the save has
+## no round planet's numbers (none, flat, or an older globe save whose regions are only guessed).
+static func saved_pct(w: Dictionary) -> float:
+	var snap: Dictionary = snapshot(w)
+	if not bool(snap.get("globe", false)) or bool(snap.get("guessed", false)) or int(snap.get("pct_n", 0)) <= 0:
+		return -1.0
+	return float(snap["share"])
 
 
 ## Called once when a world is up (scenes/slice_orbit.gd, after the crew is restored): this
@@ -286,6 +462,8 @@ static func arrive(crews: OrbitCrews) -> Dictionary:
 		w.erase(k)
 	if had:
 		CradleMode.save_profile()
+	_snaps.clear()  # [away] a new world is up: the other saves are read again when asked
+	_gains.clear()
 	if WeeklyChallenge.active or crews == null or crews.crew == null or crews.crew.robots().is_empty():
 		return {}
 	if t < float(cfg().get("min_away_s", DEFAULT_MIN_AWAY_S)):
@@ -294,11 +472,12 @@ static func arrive(crews: OrbitCrews) -> Dictionary:
 	var fleet: Array = []
 	for u: Dictionary in crews.crew.robots():
 		fleet.append({"type": u["type"], "tier": u["tier"]})
-	var plain: Dictionary = compute(fleet, t)
-	var boosted: Dictionary = compute_boosted(fleet, t, INF, bo)
-	var k_boost: float = float(boosted["units"]) / float(plain["units"]) if float(plain["units"]) > 0.0 else 1.0
-	var res: Dictionary = crews.catch_up(minf(t, CAP_S) * k_boost, factor())
+	# [away] The HUD's planet % before and after: what the arrival line says the robots cleaned.
+	var sm: SiteManager = crews.globe.site_manager if crews.globe != null else null
+	var before: float = sm.planet_fraction() if sm != null else 0.0
+	var res: Dictionary = crews.catch_up(minf(t, CAP_S) * boost_share(fleet, minf(t, CAP_S), bo), factor())
 	res["elapsed"] = minf(t, CAP_S)
+	res["pct_gain"] = maxf(0.0, sm.planet_fraction() - before) if sm != null else 0.0
 	var pay: float = float(res["cubes"]) + float(res["waiting_value"])
 	if pay > 0.0:
 		GameState.add_currency("cubes", BigNum.from_float(pay))

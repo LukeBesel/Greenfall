@@ -34,6 +34,7 @@ var _piece_xf: Array[Transform3D] = []
 var _base_units: float = 0.0  # pending units at open
 var _live_units: float = 0.0
 var _rate: float = 0.0  # remote units per second (estimate)
+var _hex_units: float = RemoteProgress.AVG_HEX_UNITS  # junk units one hex of the model stands for
 var _noise: FastNoiseLite
 var _rng := RandomNumberGenerator.new()
 var _bale_mesh: Mesh
@@ -44,6 +45,7 @@ var _spray_mat: StandardMaterial3D
 func setup(p_snap: Dictionary, p_world: Dictionary) -> void:
 	snap = p_snap
 	world_rec = p_world
+	_hex_units = float(snap.get("hex_units", RemoteProgress.AVG_HEX_UNITS))  # [away] a round planet: n / 36 cells a hex
 	_rng.seed = int(snap.get("index", 0)) * 7919 + 13
 	axial = Hex.spiral(int(snap.get("radius", 3)))
 	var clean: PackedByteArray = snap.get("clean", PackedByteArray())
@@ -168,13 +170,13 @@ func _apply_units(units: float) -> void:
 	for i: int in _junk_order():
 		if left <= 0.0:
 			break
-		var need: float = (1.0 - prog[i]) * RemoteProgress.AVG_HEX_UNITS
+		var need: float = (1.0 - prog[i]) * _hex_units
 		if left >= need:
 			left -= need
 			prog[i] = 1.0
 			state[i] = 1
 		else:
-			prog[i] += left / RemoteProgress.AVG_HEX_UNITS
+			prog[i] += left / _hex_units
 			left = 0.0
 
 
@@ -564,9 +566,9 @@ func _process(delta: float) -> void:
 		_live_units += du
 		var flipped: bool = false
 		for i: int in before:
-			var need: float = (1.0 - prog[i]) * RemoteProgress.AVG_HEX_UNITS
+			var need: float = (1.0 - prog[i]) * _hex_units
 			var take: float = minf(du, need)
-			prog[i] += take / RemoteProgress.AVG_HEX_UNITS
+			prog[i] += take / _hex_units
 			du -= take
 			if prog[i] >= 0.999:
 				state[i] = 1

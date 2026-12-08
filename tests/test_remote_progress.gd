@@ -189,3 +189,160 @@ func test_care_package_runs_on_play_time() -> void:
 	assert_true(RemoteProgress.send_care(w), "again once it's over")
 	GameState.currencies["cubes"] = BigNum.from_float(1.0)
 	assert_ne(RemoteProgress.care_block_reason({"index": 78}), "", "needs cubes")
+
+
+# --- [away] Round planets: the globe save, the estimate, the planet % ---------------------------
+
+## A round planet's save as slice_orbit writes it: the crew in orbit.robots, the HUD planet %'s
+## counts and each crew hub's region junk in orbit.crew_regions (OrbitCrews.region_summary).
+func _globe_save(pct: Array = [1200, 10000], hubs: Dictionary = {"500": [80000.0, 0.0, 3000, 76000.0], "900": [40000.0, 90.0, 1000, 30000.0]}) -> Dictionary:
+	return {"saved_unix": 1000.0, "current_hub": 0,
+		"world": {"robots": [{"type": "drip", "tier": 2}]},  # the flat keys of an older save: not read on a globe
+		"orbit": {"schema": 1, "planet_id": "ochre",
+			"robots": {"v": 1, "robots": [
+				{"name": "A", "type": "scoopie", "tier": 1, "hub": 500, "dir": [0, 1, 0]},
+				{"name": "B", "type": "haulbug", "tier": 0, "hub": 500, "dir": [0, 1, 0]},
+				{"name": "C", "type": "scoopie", "tier": 0, "hub": 900, "dir": [0, 1, 0]}]},
+			"crew_regions": {"pct": pct, "hubs": hubs},
+			"hub_worlds": {"0": {"hub_level": 3}}}}
+
+
+func test_globe_snapshot_reads_the_orbit_save() -> void:
+	var save: Dictionary = _globe_save()
+	var before: String = JSON.stringify(save)
+	var s: Dictionary = RemoteProgress.snapshot_from_save(save, {"name": "Ochre", "index": 1, "type": "desert_world"})
+	assert_eq(JSON.stringify(save), before, "the save dict is not changed")
+	assert_true(bool(s["globe"]))
+	assert_false(bool(s["guessed"]))
+	assert_eq((s["robots"] as Array).size(), 3, "the globe's crew, not the flat world's")
+	assert_eq(str((s["robots"] as Array)[0]["type"]), "scoopie")
+	assert_eq(int(s["hub_level"]), 3)
+	assert_almost_eq(float(s["share"]), 0.12, 0.0001, "the HUD planet % when it was saved")
+	assert_eq((s["hubs"] as Array).size(), 2)
+	for h: Dictionary in s["hubs"]:
+		if int(h["cell"]) == 500:
+			assert_eq((h["robots"] as Array).size(), 2)
+			assert_almost_eq(float(h["land_units"]), 80000.0, 0.001)
+			assert_eq(int(h["dirty"]), 3000)
+	var clean: int = 0
+	for i: int in range(1, (s["clean"] as PackedByteArray).size()):
+		clean += (s["clean"] as PackedByteArray)[i]
+	assert_eq(clean, 4, "the telescope's model: 12% of its 36 hexes")
+
+
+func test_globe_estimate_is_capped_by_the_junk_left() -> void:
+	var s: Dictionary = RemoteProgress.snapshot_from_save(_globe_save([900, 1000], {"500": [50.0, 0.0, 2, 50.0], "900": [0.0, 0.0, 0, 0.0]}))
+	var long: Dictionary = RemoteProgress.estimate(s, {"away_s": RemoteProgress.CAP_S})
+	assert_almost_eq(float(long["units"]), 50.0, 0.001, "never more than the regions hold")
+	assert_almost_eq(float(long["cells"]), 2.0, 0.001)
+	assert_almost_eq(float(long["gain"]), 0.002, 0.00001, "2 of 1000 counted cells")
+	var none: Dictionary = RemoteProgress.estimate(s, {})
+	assert_eq(float(none["gain"]), 0.0, "no play time elsewhere, nothing gained")
+
+
+func test_globe_estimate_follows_the_arrival_maths() -> void:
+	var s: Dictionary = RemoteProgress.snapshot_from_save(_globe_save([0, 100000], {"500": [1e9, 0.0, 99999, 1e9], "900": [1e9, 0.0, 0, 0.0]}))
+	var w: Dictionary = {"away_s": 3600.0}
+	var e: Dictionary = RemoteProgress.estimate(s, w)
+	var land_500: Dictionary = CrewRate.fleet_work([{"type": "scoopie", "tier": 1}, {"type": "haulbug", "tier": 0}], 3600.0, 1e9, RemoteProgress.factor())
+	var land_900: Dictionary = CrewRate.fleet_work([{"type": "scoopie", "tier": 0}], 3600.0, 1e9, RemoteProgress.factor())
+	assert_almost_eq(float(e["units"]), float(land_500["units"]) + float(land_900["units"]), 0.01, "each hub's crew on its own region, at factor()")
+	assert_almost_eq(float(e["cubes"]) + float(e["waiting_value"]), float(land_500["cubes"]) + float(land_900["waiting_value"]), 0.01,
+		"hub 900 has no hauler: its bales wait (paid all the same)")
+	var capped: Dictionary = RemoteProgress.estimate(s, {"away_s": RemoteProgress.CAP_S * 3.0})
+	var at_cap: Dictionary = RemoteProgress.estimate(s, {"away_s": RemoteProgress.CAP_S})
+	assert_almost_eq(float(capped["units"]), float(at_cap["units"]), 0.001, "CAP_S of play at most")
+	assert_eq(RemoteProgress.pending(s, w), e, "the telescope's pending is the same estimate on a globe")
+
+
+## The estimate on the save's numbers lands within a cell or two of what catch_up really cleans.
+func test_globe_estimate_matches_the_real_catch_up() -> void:
+	var g := SphereGrid.new()
+	g.generate(5)
+	g.radius_m = SphereGrid.radius_for(5, 10.0)
+	var cells := SphereCells.new(g.cell_count())
+	var hub: int = 300
+	var rings: int = 6
+	var list: PackedInt32Array = SphereWork.region(g, cells, hub, rings)
+	for i: int in list.size():  # Lumi already scooped a few near the hub, some only half
+		if i < 6:
+			cells.set_junk(list[i], 0.0)
+		elif i < 14:
+			cells.set_junk(list[i], 0.5)
+	var dirty: int = 0
+	var du: float = 0.0
+	var ok0: int = 0
+	for c: int in list:
+		if cells.is_dirty(c):
+			dirty += 1
+			du += cells.junk[c] * SphereWork.UNITS_PER_CELL
+		else:
+			ok0 += 1
+	var fleet: Array = [{"type": "scoopie", "tier": 1}, {"type": "scoopie", "tier": 0}, {"type": "haulbug", "tier": 0}]
+	var steps: Array = SphereWork.clean_steps(cells, list, func(_c: int) -> bool: return true)
+	assert_eq(steps.size(), SphereWork.STEPS)
+	var est: Dictionary = SphereWork.estimate([{"cell": hub, "robots": fleet, "land_units": SphereWork.units_left(cells, list),
+		"water_units": 0.0, "dirty": dirty, "dirty_units": du, "steps": steps}], 1800.0, 0.5)
+	var plain: float = SphereWork.cells_for_units(float(est["units"]), dirty, du, [])
+	var real: Dictionary = SphereWork.catch_up(g, cells, null, [{"cell": hub, "robots": fleet, "rings": rings}], 1800.0, "verdance", 0.5)
+	var ok1: int = 0
+	for c: int in list:
+		ok1 += 0 if cells.is_dirty(c) else 1
+	assert_gt(ok1 - ok0, 3, "the crew cleaned whole cells")
+	assert_almost_eq(float(est["units"]), float(real["units"]), 0.01)
+	assert_almost_eq(float(est["cubes"]), float(real["cubes"]), 0.01)
+	assert_almost_eq(float(est["cells"]), float(ok1 - ok0), 1.5, "estimated %.1f cells, cleaned %d" % [float(est["cells"]), ok1 - ok0])
+	assert_lt(plain, float(est["cells"]), "without the steps (an older save) the half-scooped cells are missed: %.1f" % plain)
+	assert_almost_eq(SphereWork.cells_for_units(1e9, dirty, du, steps), float(dirty), 0.001, "never more than the dirty cells")
+
+
+## An older globe save without crew_regions: the crew is still read, the regions are guessed from
+## its cells (as dirty as the whole planet), and its saved % does not count (saved_pct -1).
+func test_older_globe_save_is_guessed_from_its_cells() -> void:
+	var save: Dictionary = _globe_save()
+	(save["orbit"] as Dictionary).erase("crew_regions")
+	var n: int = 2000
+	var junk := PackedFloat32Array()
+	junk.resize(n)
+	junk.fill(1.0)
+	var st := PackedByteArray()
+	st.resize(n)
+	for i: int in 500:  # a quarter clean
+		junk[i] = 0.0
+		st[i] = 1
+	(save["orbit"] as Dictionary)["cells_n"] = n
+	(save["orbit"] as Dictionary)["cells"] = {"n": n, "junk": Marshalls.raw_to_base64(junk.to_byte_array()), "state": Marshalls.raw_to_base64(st)}
+	var s: Dictionary = RemoteProgress.snapshot_from_save(save)
+	assert_true(bool(s["guessed"]))
+	assert_eq((s["robots"] as Array).size(), 3)
+	assert_almost_eq(float(s["share"]), 0.25, 0.01, "the planet's clean share")
+	var e: Dictionary = RemoteProgress.estimate(s, {"away_s": 3600.0})
+	assert_gt(float(e["gain"]), 0.0)
+
+
+## The system map's number: a visited planet's saved % plus its crews' away work, from its save on
+## disk, recomputed when the count moves, nothing under min_away_s or on the world Lumi stands on.
+func test_estimate_gain_reads_the_planet_save() -> void:
+	var keep_dir: String = SaveManager.dev_dir
+	SaveManager.dev_dir = "away_test"
+	CradleMode.profile = CradleMode.default_profile()
+	var w: Dictionary = Homeward.make_planet_world(1)
+	var p: String = SaveManager.slot_path(int(w["slot"]))
+	DirAccess.make_dir_recursive_absolute(p.get_base_dir())
+	assert_true(SaveManager.write_dict(p, _globe_save()))
+	w["away_s"] = 60.0
+	assert_eq(RemoteProgress.estimate_gain(w), 0.0, "under min_away_s: landing would pay nothing")
+	w["away_s"] = 3600.0
+	var g1: float = RemoteProgress.estimate_gain(w)
+	assert_gt(g1, 0.0)
+	assert_almost_eq(g1, float(RemoteProgress.estimate(RemoteProgress.snapshot(w), w)["gain"]), 0.000001)
+	assert_almost_eq(RemoteProgress.saved_pct(w), 0.12, 0.0001)
+	assert_almost_eq(Homeward.planet_clean(1), 0.12 + g1, 0.000001, "saved % + the crews' work since")
+	w["away_s"] = 7200.0
+	assert_gt(RemoteProgress.estimate_gain(w), g1, "more play elsewhere, more cleaned")
+	DirAccess.remove_absolute(p)
+	DirAccess.remove_absolute(p.get_base_dir())
+	SaveManager.dev_dir = keep_dir
+	RemoteProgress._snaps.clear()
+	RemoteProgress._gains.clear()
+
