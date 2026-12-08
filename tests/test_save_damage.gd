@@ -195,3 +195,105 @@ func test_an_erased_game_stays_erased() -> void:
 	assert_true(SaveManager.read_save(SaveManager.slot_path()).is_empty())
 	for ext: String in ["", ".tmp", SaveManager.BACKUP_EXT]:
 		assert_false(FileAccess.file_exists(SaveManager.slot_path() + ext), "no slot file '%s' left" % ext)
+
+
+# --- Files that parse but are not a save the game can use ---------------------------------------
+
+const WRONG: Array = ["text", 7.0, null, [1.0, "a"], {"a": "b"}, true, -1e300, 1e300]
+
+
+## Any top-level key with a value of the wrong type: the file counts as damaged (the save before it
+## loads), and no script stops half-way through a load.
+func test_a_wrong_typed_key_loads_the_save_before_it() -> void:
+	_play(100.0)
+	assert_true(SaveManager.save_game(false))
+	_play(200.0)
+	var good: Dictionary = JSON.parse_string(JSON.stringify(GameState.to_dict()))
+	var n: int = 0
+	for key: String in good.keys():
+		for bad: Variant in WRONG:
+			var d: Dictionary = good.duplicate(true)
+			d[key] = bad
+			if SaveManager.well_formed(d):
+				continue  # a number where a number belongs
+			n += 1
+			_play(100.0)
+			assert_true(SaveManager.save_game(false))
+			assert_true(SaveManager.write_dict(SaveManager.slot_path(), d))  # the first save is the .bak now
+			GameState.new_game()
+			assert_true(SaveManager.load_game(), "%s = %s: a game loads" % [key, str(bad)])
+			assert_almost_eq(_cubes(), 100.0, 0.01, "%s = %s: the save before it" % [key, str(bad)])
+			assert_true(SaveManager.has_save(), "and it is the save now")
+			assert_true(FileAccess.file_exists(SaveManager.slot_path() + SaveManager.BROKEN_EXT), "the odd file is kept aside, not written over")
+	assert_gt(n, 60, "cases tried")
+	assert_engine_error_count(0, "no script stopped")
+
+
+## With no older copy the load fails cleanly, and the file is still there (as .broken).
+func test_a_wrong_typed_save_alone_is_set_aside() -> void:
+	_play(200.0)
+	var d: Dictionary = GameState.to_dict()
+	d["flags"] = "text"
+	assert_true(SaveManager.write_dict(SaveManager.slot_path(), d))
+	GameState.new_game()
+	assert_false(SaveManager.load_game())
+	assert_false(SaveManager.has_save())
+	assert_false(SaveManager.read_dict(SaveManager.slot_path() + SaveManager.BROKEN_EXT).is_empty())
+	assert_engine_error_count(0, "no script stopped")
+
+
+## Single unusable values, every migration step: the load goes through and the rest is kept.
+func test_bad_values_inside_never_stop_a_load() -> void:
+	_play(200.0)
+	GameState.upgrades = {"scoop_width": 3, "chest": 2}
+	var good: Dictionary = JSON.parse_string(JSON.stringify(GameState.to_dict()))
+	for version: Variant in [null, 0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0]:
+		for bad: Variant in WRONG + [[null, 0.0], [1.0, null], [1.0], []]:
+			var d: Dictionary = good.duplicate(true)
+			if version == null:
+				d.erase("version")
+			else:
+				d["version"] = version
+			d["currencies"]["parts"] = bad
+			d["upgrades"]["chest"] = bad
+			d["stats"]["distance_m"] = null  # a NaN goes into JSON as null
+			GameState.from_dict(SaveManager.migrate(d))
+			assert_almost_eq(_cubes(), 200.0, 0.01, "v%s, %s: cubes kept" % [str(version), str(bad)])
+			assert_eq(GameState.level_of("scoop_width"), 3, "v%s, %s: the other upgrade kept" % [str(version), str(bad)])
+			assert_eq(str(GameState.flags.get("damage_test", "")), "kept")
+			assert_true(GameState.get_currency("parts").to_float() >= 0.0, "v%s, %s: no balance below zero" % [str(version), str(bad)])
+			assert_true(GameState.stats.get("distance_m", 0.0) != null)
+	assert_engine_error_count(0, "no script stopped")
+
+
+## Missing keys are an old or cut-down save, not a damaged one.
+func test_missing_keys_load() -> void:
+	_play(200.0)
+	var good: Dictionary = GameState.to_dict()
+	for key: String in good.keys():
+		var d: Dictionary = good.duplicate(true)
+		d.erase(key)
+		assert_true(SaveManager.well_formed(d), key)
+		GameState.from_dict(SaveManager.migrate(d))
+	assert_true(SaveManager.well_formed({}))
+	GameState.from_dict(SaveManager.migrate({}))
+	assert_engine_error_count(0, "no script stopped")
+
+
+## A save from a newer build loads what this build knows; the newer file is kept before this
+## build's next save drops what it does not know.
+func test_a_newer_save_is_kept_aside() -> void:
+	_play(200.0)
+	var d: Dictionary = GameState.to_dict()
+	d["version"] = GameState.SAVE_VERSION + 3
+	d["from_the_future"] = {"moons": 4}
+	assert_true(SaveManager.write_dict(SaveManager.slot_path(), d))
+	GameState.new_game()
+	assert_true(SaveManager.load_game())
+	assert_almost_eq(_cubes(), 200.0, 0.01)
+	assert_true(SaveManager.save_game(false))
+	assert_true(SaveManager.save_game(false))
+	var kept: Dictionary = SaveManager.read_dict("%s.v%d" % [SaveManager.slot_path(), GameState.SAVE_VERSION + 3])
+	assert_eq(int((kept.get("from_the_future", {}) as Dictionary).get("moons", 0)), 4)
+	SaveManager.delete_save()
+	assert_eq(DirAccess.get_files_at(SaveManager.save_dir()).size(), 0, "erasing the game erases the copies: %s" % str(DirAccess.get_files_at(SaveManager.save_dir())))

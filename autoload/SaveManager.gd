@@ -293,18 +293,31 @@ func load_game() -> bool:
 	if not has_save():
 		return false
 	var path: String = slot_path()
-	var d: Dictionary = read_dict(path) if FileAccess.file_exists(path) else {}
-	if d.is_empty():
-		# [beat] A crash between moving the old save away and renaming the new one leaves only the
-		# .tmp; a file damaged on disk leaves the save before it (BACKUP_EXT).
-		d = read_save(path)
-		if FileAccess.file_exists(path):
-			# Out of the way, so the next save never rotates the unreadable file over the good backup.
-			DirAccess.remove_absolute(path + BROKEN_EXT)
-			DirAccess.rename_absolute(path, path + BROKEN_EXT)
-			push_warning("[save] %s could not be read: %s" % [path, "loaded the save before it" if not d.is_empty() else "no older copy either"])
+	# The newest copy that reads and has a save's shape: the file, then the .tmp a crash between
+	# the two renames leaves ([beat]), then the save before it (BACKUP_EXT).
+	var d: Dictionary = {}
+	for ext: String in ["", ".tmp", BACKUP_EXT]:
+		if FileAccess.file_exists(path + ext):
+			d = read_dict(path + ext)
+			if not d.is_empty() and well_formed(d):
+				if ext != "":  # back under the save's own name: has_save() and the title look for that
+					DirAccess.rename_absolute(path + ext, path)
+				break
+			d = {}
+			if ext == "":
+				# Out of the way, so the next save never rotates the unreadable file over the good backup.
+				DirAccess.remove_absolute(path + BROKEN_EXT)
+				DirAccess.rename_absolute(path, path + BROKEN_EXT)
+				push_warning("[save] %s could not be read: kept as %s, loading the copy before it if there is one" % [path, (path + BROKEN_EXT).get_file()])
 	if d.is_empty():
 		return false
+	if int(d.get("version", 0)) > GameState.SAVE_VERSION:
+		# A save from a newer build (Steam Cloud, a second machine): this build loads what it knows
+		# and its next save would drop the rest for good. The newer file stays next to the slot.
+		var newer: String = "%s.v%d" % [path, int(d["version"])]
+		if not FileAccess.file_exists(newer):
+			DirAccess.copy_absolute(path, newer)
+		push_warning("[save] %s is from a newer version (%d > %d): a copy stays as %s" % [path, int(d["version"]), GameState.SAVE_VERSION, newer.get_file()])
 	GameState.from_dict(migrate(d))
 	Pace.sync_flags()  # [pace]
 	EventBus.game_loaded.emit()
@@ -314,9 +327,12 @@ func load_game() -> bool:
 func delete_save(s: int = -1) -> void:
 	finish_write()  # [v5load]
 	var path: String = slot_path(s)
-	for ext: String in [".tmp", BACKUP_EXT, BROKEN_EXT]:  # or the erased game comes back from its older copy
-		if FileAccess.file_exists(path + ext):
-			DirAccess.remove_absolute(path + ext)
+	var dir: String = path.get_base_dir()
+	if DirAccess.dir_exists_absolute(dir):
+		for nm: String in DirAccess.get_files_at(dir):  # or the erased game comes back from an older copy
+			var ext: String = nm.trim_prefix(path.get_file())
+			if ext != nm and (ext in [".tmp", BACKUP_EXT, BROKEN_EXT] or (ext.begins_with(".v") and ext.substr(2).is_valid_int())):
+				DirAccess.remove_absolute(dir.path_join(nm))
 	if FileAccess.file_exists(path):
 		DirAccess.remove_absolute(path)
 		SteamService.on_deleted(path)  # [steam]
@@ -377,8 +393,61 @@ static func read_dict(path: String) -> Dictionary:
 	return parsed if parsed is Dictionary else {}
 
 
+## What each top-level key of a save must be (JSON numbers come back as floats). A file that
+## parses but has, say, text where the flags should be is not a save the game can load.
+const SAVE_SHAPE: Dictionary = {"currencies": TYPE_DICTIONARY, "upgrades": TYPE_DICTIONARY, "stats": TYPE_DICTIONARY,
+	"flags": TYPE_DICTIONARY, "world": TYPE_DICTIONARY, "districts": TYPE_DICTIONARY, "planet_state": TYPE_DICTIONARY,
+	"orbit": TYPE_DICTIONARY, "parts": TYPE_ARRAY, "version": TYPE_FLOAT, "created_unix": TYPE_FLOAT, "saved_unix": TYPE_FLOAT,
+	"current_hub": TYPE_FLOAT}
+
+
+## True when every top-level key that is there has its type (missing keys are fine: old saves).
+## load_game treats a file that fails this like an unreadable one and falls back to the copy before.
+static func well_formed(d: Dictionary) -> bool:
+	for k: String in SAVE_SHAPE:
+		if not d.has(k):
+			continue
+		var t: int = typeof(d[k])
+		if t != int(SAVE_SHAPE[k]) and not (int(SAVE_SHAPE[k]) == TYPE_FLOAT and t == TYPE_INT):
+			return false
+	if d.get("districts") is Dictionary:
+		for v: Variant in (d["districts"] as Dictionary).values():
+			if not (v is Dictionary):
+				return false
+	return true
+
+
+static func _number(v: Variant) -> bool:
+	return (v is float or v is int) and is_finite(float(v))
+
+
+## Drops single values no reader can use, in place: a currency that is not a number or a
+## [mantissa, exponent] pair of numbers or is below zero, an upgrade level that is not a number, a stat saved as
+## null (JSON writes NaN as null). The currency or level then starts from zero instead of stopping
+## the load half-way with an empty world in memory.
+static func mend(d: Dictionary) -> void:
+	if d.get("currencies") is Dictionary:
+		var cur: Dictionary = d["currencies"]
+		for k: Variant in cur.keys():
+			var c: Variant = cur[k]
+			if not (_number(c) or (c is Array and (c as Array).size() == 2 and _number(c[0]) and _number(c[1]))) \
+					or float(c[0] if c is Array else c) < 0.0:  # no balance is ever below zero
+				cur.erase(k)
+	if d.get("upgrades") is Dictionary:
+		var ups: Dictionary = d["upgrades"]
+		for k: Variant in ups.keys():
+			if not _number(ups[k]):
+				ups.erase(k)
+	if d.get("stats") is Dictionary:
+		var st: Dictionary = d["stats"]
+		for k: Variant in st.keys():
+			if st[k] == null:
+				st.erase(k)
+
+
 ## Upgrades older save dictionaries to the current version, one step at a time.
 static func migrate(d: Dictionary) -> Dictionary:
+	mend(d)
 	var v: int = int(d.get("version", 0))
 	if v < 1:
 		# v0 (pre-release prototype) stored currency as a plain float.
