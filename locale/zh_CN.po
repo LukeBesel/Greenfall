@@ -534,15 +534,15 @@ msgstr "新发现：%s。已收入图鉴。"
 msgid "Snap! A %s for your Collection."
 msgstr "咔嚓！一张%s的照片，收进你的收藏。"
 
-#: planet/cd_finds.gd:354
+#: planet/cd_finds.gd:356
 msgid "A scratched CD turned up in the rubble."
 msgstr "瓦砾里冒出了一张刮花的CD。"
 
-#: planet/cd_finds.gd:354
+#: planet/cd_finds.gd:356
 msgid "Something shiny turned up in the cleared rubble. An old CD!"
 msgstr "清理过的瓦砾里有东西在闪光。一张旧CD！"
 
-#: planet/cd_finds.gd:417
+#: planet/cd_finds.gd:419
 msgid "Your CD case is full."
 msgstr "你的CD盒满了。"
 
@@ -1599,11 +1599,11 @@ msgstr "E   修理工作台"
 msgid "E   Open the workbench"
 msgstr "E   打开工作台"
 
-#: scenes/slice_orbit.gd:1057
+#: scenes/slice_orbit.gd:1066
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "升级需要工作台。回基地去吧。"
 
-#: scenes/slice_orbit.gd:1157 systems/camp/camp.gd:252
+#: scenes/slice_orbit.gd:1166 systems/camp/camp.gd:252
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "工作台修好了！在它旁边按 %s 购买升级。"
 
@@ -2206,6 +2206,22 @@ msgstr "%s  暂停   ·   %s  跳过"
 #: story/story_pause.gd:46
 msgid "Space  pause   ·   Esc  skip"
 msgstr "空格  暂停   ·   Esc  跳过"
+
+#: story/treasures.gd:264
+msgid "E   Pick up the CD"
+msgstr ""
+
+#: story/treasures.gd:265
+msgid "E   Pick up the %s"
+msgstr ""
+
+#: story/treasures.gd:407
+msgid "Found: %s. Kept in Pause > Keepsakes > Treasures."
+msgstr ""
+
+#: story/treasures.gd:417
+msgid "New CD: %s. Press %s to play it any time."
+msgstr ""
 
 #: story/tutorial.gd:10
 msgid "Fix the Settlers' old bench: press  {interact}"
@@ -3261,7 +3277,7 @@ msgstr "收音机新歌：%s"
 msgid "Not this week: %s"
 msgstr "本周不行：%s"
 
-#: systems/extras/weekly.gd:266 ui/extras_panel.gd:9 ui/extras_panel.gd:380
+#: systems/extras/weekly.gd:266 ui/extras_panel.gd:9 ui/extras_panel.gd:383
 #: data/achievements.json:achievements[extras_weekly_1].name
 msgid "Seed of the Week"
 msgstr "每周种子"
@@ -3286,7 +3302,7 @@ msgstr "目标"
 msgid "Clean %d hexes"
 msgstr "清理 %d 个六角格"
 
-#: systems/extras/weekly_run.gd:92 ui/extras_panel.gd:384
+#: systems/extras/weekly_run.gd:92 ui/extras_panel.gd:387
 msgid "Seed"
 msgstr "种子"
 
@@ -3322,7 +3338,7 @@ msgstr "第 %d 周，%d 年"
 msgid "Start the clock"
 msgstr "开始计时"
 
-#: systems/extras/weekly_run.gd:96 systems/extras/weekly_run.gd:123 ui/extras_panel.gd:388
+#: systems/extras/weekly_run.gd:96 systems/extras/weekly_run.gd:123 ui/extras_panel.gd:391
 msgid "Return home"
 msgstr "回家"
 
@@ -3936,7 +3952,7 @@ msgid "%d / %d entries"
 msgstr "条目 %d / %d"
 
 #: ui/codex_screen.gd:347 ui/codex_screen.gd:467 ui/codex_screen.gd:633
-#: ui/codex_screen.gd:648
+#: ui/codex_screen.gd:648 ui/treasure_shelf.gd:69
 msgid "Not found yet"
 msgstr "尚未发现"
 
@@ -4305,85 +4321,93 @@ msgstr "委托已就绪  ·  到工作台领取"
 msgid "%d REQUESTS READY  ·  claim them at the workbench"
 msgstr "%d 个委托已就绪  ·  到工作台领取"
 
-#: ui/extras_cd_list.gd:64
-msgid "CDS  ·  %d / %d"
-msgstr "CD  ·  %d / %d"
+#: ui/extras_cd_list.gd:38
+msgid "Hidden under the trash in %s"
+msgstr ""
 
-#: ui/extras_cd_list.gd:65 ui/extras_cd_list.gd:107
-msgid "Shuffle"
-msgstr "随机播放"
-
-#: ui/extras_cd_list.gd:65
-msgid "All your CDs, at random"
-msgstr "你所有的CD，随机播放"
-
-#: ui/extras_cd_list.gd:68
-msgid "CD player: shuffle"
-msgstr "CD播放器：随机"
-
-#: ui/extras_cd_list.gd:78 ui/extras_cd_list.gd:111
-msgid "by %s, from %s"
-msgstr "演奏：%s，来自%s"
-
-#: ui/extras_cd_list.gd:80
+#: ui/extras_cd_list.gd:39
 msgid "Found on %s"
 msgstr "可在%s找到"
 
-#: ui/extras_cd_list.gd:83
-msgid "Not found yet: CDs turn up in the rubble on %s."
-msgstr "尚未找到：这张CD藏在%s的瓦砾里。"
+#: ui/extras_cd_list.gd:73
+msgid "CDS  ·  %d / %d"
+msgstr "CD  ·  %d / %d"
 
-#: ui/extras_cd_list.gd:86 ui/tunes_picker.gd:141
+#: ui/extras_cd_list.gd:74 ui/extras_cd_list.gd:116
+msgid "Shuffle"
+msgstr "随机播放"
+
+#: ui/extras_cd_list.gd:74
+msgid "All your CDs, at random"
+msgstr "你所有的CD，随机播放"
+
+#: ui/extras_cd_list.gd:77
+msgid "CD player: shuffle"
+msgstr "CD播放器：随机"
+
+#: ui/extras_cd_list.gd:87 ui/extras_cd_list.gd:120
+msgid "by %s, from %s"
+msgstr "演奏：%s，来自%s"
+
+#: ui/extras_cd_list.gd:92
+msgid "Not found yet: %s."
+msgstr ""
+
+#: ui/extras_cd_list.gd:95 ui/tunes_picker.gd:141
 msgid "Now playing: %s by %s"
 msgstr "正在播放：%s，演奏：%s"
 
-#: ui/extras_cd_list.gd:93
+#: ui/extras_cd_list.gd:102
 msgid "CD CASE  ·  SCRATCHED, ONE PLAY EACH  ·  %d / %d"
 msgstr "CD盒  ·  刮花的CD，每张只能播放一次  ·  %d / %d"
 
-#: ui/extras_cd_list.gd:95
+#: ui/extras_cd_list.gd:104
 msgid "Play once: %s"
 msgstr "播放一次：%s"
 
-#: ui/extras_cd_list.gd:95
+#: ui/extras_cd_list.gd:104
 msgid "by %s"
 msgstr "演奏：%s"
 
-#: ui/extras_cd_list.gd:97
+#: ui/extras_cd_list.gd:106
 msgid "Last play: %s by %s"
 msgstr "最后一次播放：%s，演奏：%s"
 
-#: ui/extras_cd_list.gd:103
+#: ui/extras_cd_list.gd:112
 msgid "NOW PLAYING"
 msgstr "正在播放"
 
-#: ui/extras_cd_list.gd:115
+#: ui/extras_cd_list.gd:124
 msgid "Turn off (back to the day's music)"
 msgstr "关闭（回到日常音乐）"
 
-#: ui/extras_cd_list.gd:117
+#: ui/extras_cd_list.gd:126
 msgid "The CD player goes quiet. The day's music comes back."
 msgstr "CD播放器安静下来，日常音乐回来了。"
 
-#: ui/extras_cd_list.gd:122
+#: ui/extras_cd_list.gd:131
 msgid "The day's music"
 msgstr "日常音乐"
 
-#: ui/extras_cd_list.gd:123
+#: ui/extras_cd_list.gd:132
 msgid "Your CDs come on now and then while you work, with quiet in between. Pick one here, or Shuffle, to play them back to back."
 msgstr "你工作时，CD会时不时地播放，中间有安静的间隙。在这里选一张或选择随机播放，就能连续播放。"
 
-#: ui/extras_cd_list.gd:125
+#: ui/extras_cd_list.gd:134
 msgid "Press %s anywhere for the radio."
 msgstr "在任何地方按 %s 打开收音机。"
 
-#: ui/extras_cd_list.gd:127
+#: ui/extras_cd_list.gd:136
 msgid "The music comes from the CD player, so it's softer far away from it."
 msgstr "音乐来自CD播放器，离得越远声音越轻。"
 
-#: ui/extras_cd_list.gd:128
+#: ui/extras_cd_list.gd:137
 msgid "New CDs turn up in the rubble as you clean. Each planet hides its own."
 msgstr "清理时，瓦砾中会出现新的CD。每个星球都藏着自己的CD。"
+
+#: ui/extras_panel.gd:9
+msgid "Treasures"
+msgstr ""
 
 #: ui/extras_panel.gd:9 data/camp.json:builds.radio.name
 msgid "CD Player"
@@ -4397,135 +4421,135 @@ msgstr "相册"
 msgid "Nursery"
 msgstr "苗圃"
 
-#: ui/extras_panel.gd:82
+#: ui/extras_panel.gd:84
 msgid "KEEPSAKES"
 msgstr "纪念"
 
-#: ui/extras_panel.gd:94
+#: ui/extras_panel.gd:96
 msgid "%s / %s  switch tabs"
 msgstr "%s / %s  切换标签"
 
-#: ui/extras_panel.gd:235
+#: ui/extras_panel.gd:238
 msgid "DISTRICTS"
 msgstr "街区"
 
-#: ui/extras_panel.gd:237
+#: ui/extras_panel.gd:240
 msgid "Lumi takes a picture of each district on arrival, and \"after\" pictures as it is restored."
 msgstr "Lumi 到达每个街区时会拍一张照片，修复过程中还会拍“之后”的照片。"
 
-#: ui/extras_panel.gd:241
+#: ui/extras_panel.gd:244
 msgid "Before only"
 msgstr "只有之前"
 
-#: ui/extras_panel.gd:249
+#: ui/extras_panel.gd:252
 msgid "PHOTOS  ·  %d"
 msgstr "照片  ·  %d"
 
-#: ui/extras_panel.gd:261
+#: ui/extras_panel.gd:264
 msgid "Photo"
 msgstr "照片"
 
-#: ui/extras_panel.gd:270
+#: ui/extras_panel.gd:273
 msgid "Photos you take in photo mode show up here."
 msgstr "在拍照模式中拍的照片会出现在这里。"
 
-#: ui/extras_panel.gd:274 ui/photo_panel.gd:59
+#: ui/extras_panel.gd:277 ui/photo_panel.gd:59
 msgid "PHOTO MODE"
 msgstr "拍照模式"
 
-#: ui/extras_panel.gd:284
+#: ui/extras_panel.gd:287
 msgid "No pictures yet."
 msgstr "还没有照片。"
 
-#: ui/extras_panel.gd:295
+#: ui/extras_panel.gd:298
 msgid "BEFORE"
 msgstr "之前"
 
-#: ui/extras_panel.gd:314
+#: ui/extras_panel.gd:317
 msgid "not yet"
 msgstr "尚未"
 
-#: ui/extras_panel.gd:324
+#: ui/extras_panel.gd:327
 msgid "The \"after\" picture comes when the district is half clean."
 msgstr "街区清理过半时会拍下“之后”的照片。"
 
-#: ui/extras_panel.gd:330
+#: ui/extras_panel.gd:333
 msgid "CARETAKERS  ·  %d"
 msgstr "园丁  ·  %d"
 
-#: ui/extras_panel.gd:331
+#: ui/extras_panel.gd:334
 msgid "Garden bonus: plants grow %d%% faster (up to %d%%)."
 msgstr "花园加成：植物生长快 %d%%（最多 %d%%）。"
 
-#: ui/extras_panel.gd:334
+#: ui/extras_panel.gd:337
 msgid "No one has retired yet. Old or Mk I-II robots can retire here; they'll look after the nursery garden at the base."
 msgstr "还没有机器人退休。老机器人或 Mk I-II 机器人可以在这里退休；它们会照料基地的苗圃花园。"
 
-#: ui/extras_panel.gd:343
+#: ui/extras_panel.gd:346
 msgid "RETIRE A ROBOT"
 msgstr "让机器人退休"
 
-#: ui/extras_panel.gd:345
+#: ui/extras_panel.gd:348
 msgid "Retiring gives a few parts back, and the robot keeps its name and personality in the nursery."
 msgstr "退休会返还一些零件，机器人在苗圃里保留它的名字和个性。"
 
-#: ui/extras_panel.gd:347
+#: ui/extras_panel.gd:350
 msgid "No robots in this district."
 msgstr "这个街区没有机器人。"
 
-#: ui/extras_panel.gd:354
+#: ui/extras_panel.gd:357
 msgid "Press again to retire (+%d parts)"
 msgstr "再按一次确认退休（+%d 零件）"
 
-#: ui/extras_panel.gd:354
+#: ui/extras_panel.gd:357
 msgid "Retire  (+%d parts)"
 msgstr "退休  （+%d 零件）"
 
-#: ui/extras_panel.gd:379
+#: ui/extras_panel.gd:382
 msgid "WEEK %d, %d"
 msgstr "第 %d 周，%d 年"
 
-#: ui/extras_panel.gd:381
+#: ui/extras_panel.gd:384
 msgid "The same seed and twist for everyone this week. Clean %d hexes as fast as you can. It has its own save, so your world is untouched."
 msgstr "本周所有人都是同样的种子和变化。尽快清理 %d 个六角格。它有独立存档，你的世界不受影响。"
 
-#: ui/extras_panel.gd:382
+#: ui/extras_panel.gd:385
 msgid "Twist: %s"
 msgstr "变化：%s"
 
-#: ui/extras_panel.gd:385
+#: ui/extras_panel.gd:388
 msgid "Best time"
 msgstr "最佳时间"
 
-#: ui/extras_panel.gd:386
+#: ui/extras_panel.gd:389
 msgid "Best score"
 msgstr "最高得分"
 
-#: ui/extras_panel.gd:392
+#: ui/extras_panel.gd:395
 msgid "Restart this week's run"
 msgstr "重新开始本周挑战"
 
-#: ui/extras_panel.gd:396
+#: ui/extras_panel.gd:399
 msgid "Resume this week's run"
 msgstr "继续本周挑战"
 
-#: ui/extras_panel.gd:396
+#: ui/extras_panel.gd:399
 msgid "Start the challenge"
 msgstr "开始挑战"
 
-#: ui/extras_panel.gd:400
+#: ui/extras_panel.gd:403
 msgid "PAINT CHIPS  ·  %d"
 msgstr "色片  ·  %d"
 
-#: ui/extras_panel.gd:401
+#: ui/extras_panel.gd:404
 msgid "Finish a week's challenge for its paint chip. Chips unlock the weekly decorations in Garden Mode and paint them."
 msgstr "完成一周的挑战即可获得那周的色片。色片能解锁花园模式的每周装饰并为它们上色。"
 
-#: ui/extras_panel.gd:414
+#: ui/extras_panel.gd:417
 msgid "No chips yet."
 msgstr "还没有色片。"
 
-#: ui/extras_panel.gd:447
+#: ui/extras_panel.gd:450
 msgid "No picture yet"
 msgstr "还没有照片"
 
@@ -6435,6 +6459,30 @@ msgstr "通过望远镜记录：%s。图鉴新条目。"
 #: ui/telescope_view.gd:759
 msgid "Codex: %s"
 msgstr "图鉴：%s"
+
+#: ui/treasure_shelf.gd:41
+msgid "%s's things"
+msgstr ""
+
+#: ui/treasure_shelf.gd:41
+msgid "TREASURES"
+msgstr ""
+
+#: ui/treasure_shelf.gd:44
+msgid "%d of %d found"
+msgstr ""
+
+#: ui/treasure_shelf.gd:65
+msgid "Nothing to show yet."
+msgstr ""
+
+#: ui/treasure_shelf.gd:72
+msgid "Found in %s"
+msgstr ""
+
+#: ui/treasure_shelf.gd:86
+msgid "Read the letter"
+msgstr ""
 
 #: ui/tunes_picker.gd:42 ui/tunes_picker.gd:76
 msgid "RADIO"
@@ -15021,6 +15069,97 @@ msgstr "粉碎机"
 msgid "A clean white shredder with twin rotors and a scanner seam. It shreds every bale and pays the best rate."
 msgstr "洁白的双转子粉碎机，带一道扫描缝。每个垃圾块都会被粉碎，给出最好的价格。"
 
+#: data/treasures.json:planets.verdance.set.title
+msgid "To whoever finds my things"
+msgstr ""
+
+#: data/treasures.json:planets.verdance.set.body
+msgid ""
+"If you are reading this, you found my rocket and Gran's beans and Dad's whistle and all the rest. Thank you for keeping them.\n"
+"\n"
+"We have to go to sleep on the big ship for a while. Mum says the town will be clean when we wake up, and that someone will have looked after it.\n"
+"\n"
+"Please plant the beans. Please don't wind the rocket four times.\n"
+"\n"
+"- Nell, age 9, Landing Yard"
+msgstr ""
+
+#: data/treasures.json:planets.verdance.set.done
+msgid "All of Nell's things are safe. When the Settlers wake, Lumi can give them back."
+msgstr ""
+
+#: data/treasures.json:planets.verdance.treasures[tin_rocket].name
+msgid "Tin Rocket"
+msgstr ""
+
+#: data/treasures.json:planets.verdance.treasures[tin_rocket].note
+msgid "Nell's rocket. It goes up if you wind it three times. Not four."
+msgstr ""
+
+#: data/treasures.json:planets.verdance.treasures[tin_rocket].hint
+msgid "Under the trash close to the Landing Yard pad."
+msgstr ""
+
+#: data/treasures.json:planets.verdance.treasures[seed_tin].name
+msgid "Gran's Seed Tin"
+msgstr ""
+
+#: data/treasures.json:planets.verdance.treasures[seed_tin].note
+msgid "Runner beans from Gran's garden. Plant them after it rains."
+msgstr ""
+
+#: data/treasures.json:planets.verdance.treasures[seed_tin].hint
+msgid "Under the trash somewhere in Garden Row."
+msgstr ""
+
+#: data/treasures.json:planets.verdance.treasures[work_whistle].name
+msgid "Work Whistle"
+msgstr ""
+
+#: data/treasures.json:planets.verdance.treasures[work_whistle].note
+msgid "Dad blew this at the end of every shift. Two short and one long means home time."
+msgstr ""
+
+#: data/treasures.json:planets.verdance.treasures[work_whistle].hint
+msgid "Under the trash somewhere in Gantry Works."
+msgstr ""
+
+#: data/treasures.json:planets.verdance.treasures[hand_radio].name
+msgid "Hand Radio"
+msgstr ""
+
+#: data/treasures.json:planets.verdance.treasures[hand_radio].note
+msgid "Channel 4 is ours. Say \"over\" when you stop talking."
+msgstr ""
+
+#: data/treasures.json:planets.verdance.treasures[hand_radio].hint
+msgid "Under the trash somewhere in Signal Heights."
+msgstr ""
+
+#: data/treasures.json:planets.verdance.treasures[ride_token].name
+msgid "Ride Token"
+msgstr ""
+
+#: data/treasures.json:planets.verdance.treasures[ride_token].note
+msgid "One free ride on the Big Wheel. Saving it for when the wheel turns again."
+msgstr ""
+
+#: data/treasures.json:planets.verdance.treasures[ride_token].hint
+msgid "Under the trash somewhere in the Fairground."
+msgstr ""
+
+#: data/treasures.json:planets.verdance.treasures[harmonica].name
+msgid "Harmonica"
+msgstr ""
+
+#: data/treasures.json:planets.verdance.treasures[harmonica].note
+msgid "Mum played this on the roof at night. I only know one song on it."
+msgstr ""
+
+#: data/treasures.json:planets.verdance.treasures[harmonica].hint
+msgid "Under the trash somewhere in Stack Works."
+msgstr ""
+
 #: data/upgrades.json:upgrades[baler].name
 msgid "Baler"
 msgstr "打包机"
@@ -16660,6 +16799,9 @@ msgstr "资金耗尽时，那座龙门吊把采矿船队拆成了废铁。方舟
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了，{name}。我们把它平了。"
+
+#~ msgid "Not found yet: CDs turn up in the rubble on %s."
+#~ msgstr "尚未找到：这张CD藏在%s的瓦砾里。"
 
 #~ msgid "While you were away, your robots earned %s cubes."
 #~ msgstr "你不在的时候，机器人赚了 %s 个方块。"

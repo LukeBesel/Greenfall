@@ -1,0 +1,25 @@
+{
+  "_doc": "Treasures (story/treasures.gd, ui/treasure_shelf.gd): a few hidden things the player picks up and keeps. One per base on a planet, placed once per save at a fixed spot (seeded by the globe and the base). reveal: 'open' = lying in plain view; 'clean' = under the trash, it shows when its hex is cleaned. max_m: only hexes this close to the base's pad (the first find, met while the first hexes get cleaned). The spot is chosen on the first visit and saved (flags.treasure_spots), so it never moves. cd_sites: the bases (site ids) that hide the planet's CDs, one CD each in song order, round the list (story/treasures.gd cds(); they unlock songs for the CD player). Found treasures live in flags.treasures (a list of ids) and are shown on Pause > Keepsakes > Treasures with their note. When every treasure of a planet is found, that planet's 'set' letter opens once and stays readable on the shelf. kind = the model (story/treasure_props.gd). Text is English data; tr() at display.",
+  "glint_m": 26.0,
+  "use_m": 2.4,
+  "min_spawn_m": 22.0,
+  "planets": {
+    "verdance": {
+      "owner": "Nell Hollis",
+      "cd_sites": [9, 7, 8, 2, 4, 5, 1, 3, 6],
+      "set": {
+        "title": "To whoever finds my things",
+        "body": "If you are reading this, you found my rocket and Gran's beans and Dad's whistle and all the rest. Thank you for keeping them.\n\nWe have to go to sleep on the big ship for a while. Mum says the town will be clean when we wake up, and that someone will have looked after it.\n\nPlease plant the beans. Please don't wind the rocket four times.\n\n- Nell, age 9, Landing Yard",
+        "done": "All of Nell's things are safe. When the Settlers wake, Lumi can give them back."
+      },
+      "treasures": [
+        {"id": "tin_rocket", "site": 0, "kind": "tin_rocket", "reveal": "clean", "max_m": 48.0, "name": "Tin Rocket", "note": "Nell's rocket. It goes up if you wind it three times. Not four.", "hint": "Under the trash close to the Landing Yard pad."},
+        {"id": "seed_tin", "site": 9, "kind": "seed_tin", "reveal": "clean", "name": "Gran's Seed Tin", "note": "Runner beans from Gran's garden. Plant them after it rains.", "hint": "Under the trash somewhere in Garden Row."},
+        {"id": "work_whistle", "site": 7, "kind": "work_whistle", "reveal": "clean", "name": "Work Whistle", "note": "Dad blew this at the end of every shift. Two short and one long means home time.", "hint": "Under the trash somewhere in Gantry Works."},
+        {"id": "hand_radio", "site": 8, "kind": "hand_radio", "reveal": "clean", "name": "Hand Radio", "note": "Channel 4 is ours. Say \"over\" when you stop talking.", "hint": "Under the trash somewhere in Signal Heights."},
+        {"id": "ride_token", "site": 2, "kind": "ride_token", "reveal": "clean", "name": "Ride Token", "note": "One free ride on the Big Wheel. Saving it for when the wheel turns again.", "hint": "Under the trash somewhere in the Fairground."},
+        {"id": "harmonica", "site": 4, "kind": "harmonica", "reveal": "clean", "name": "Harmonica", "note": "Mum played this on the roof at night. I only know one song on it.", "hint": "Under the trash somewhere in Stack Works."}
+      ]
+    }
+  }
+}

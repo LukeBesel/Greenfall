@@ -782,6 +782,15 @@ func _build_hub_frame() -> void:
 		eg.frame_cells = f.region()
 		eg.setup()
 		return eg)
+	hub_frame.host("Treasures", func(f: HubFrame, hub: int) -> Node:  # [treasures] this base's hidden keepsake
+		var tr_ := Treasures.new()
+		tr_.name = "Treasures"
+		tr_.world = w
+		tr_.hub_index = hub
+		f.add_child(tr_)
+		tr_.frame_cells = f.region()
+		tr_.setup()
+		return tr_)
 	await BuildBudget.idle()  # [v5load] the eggs plan and spawn across frames
 	var op0: Node = hub_frame.node("Outposts")
 	while BuildBudget.current != null and is_instance_valid(op0) and op0.get("building") == true:  # [v6qa] the outposts too
