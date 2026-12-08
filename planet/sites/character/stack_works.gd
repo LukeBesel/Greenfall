@@ -22,6 +22,7 @@ var _proc: Vector2i = Vector2i(99, 99)
 var _tanks: Vector2i = Vector2i(99, 99)
 var _bullets: Vector2i = Vector2i(99, 99)
 var _meshes: Array[MeshInstance3D] = []
+var _tufts: MultiMeshInstance3D
 var _slab: MeshInstance3D  # the works' own concrete: darker, oil-stained (reads from the rocket)
 var _broken_only: Array[Node3D] = []
 var _restored_only: Array[Node3D] = []
@@ -113,6 +114,24 @@ func build(c: BaseCharacter) -> void:
 		_bullet_row(c, _rect(c, _bullets))
 		await BuildBudget.check("site:character")
 		_rack(c, pr, _rect(c, _bullets))
+	var w: Array[Vector2] = []
+	var r := RandomNumberGenerator.new()
+	r.seed = c.hub_index * 7 + 5
+	if _tanks.x != 99:
+		var tc: Vector2 = _rect(c, _tanks).get_center()
+		for t: Array in [[Vector2(-5.6, -5.0), 3.8], [Vector2(5.6, -5.0), 3.8], [Vector2(0.0, 5.2), 4.6]]:
+			for k: int in 14:
+				var a: float = r.randf() * TAU
+				w.append(tc + (t[0] as Vector2) + Vector2(cos(a), sin(a)) * (float(t[1]) + r.randf_range(0.45, 0.9)))
+		var hs: float = _rect(c, _tanks).size.x * 0.5 - 0.55
+		for k2: int in 30:
+			var e: float = r.randf_range(-hs, hs)
+			w.append(tc + ([Vector2(e, -hs), Vector2(e, hs), Vector2(-hs, e), Vector2(hs, e)][k2 % 4] as Vector2))
+	for av: Vector3 in _avoid:
+		for k3: int in 8:
+			var a2: float = r.randf() * TAU
+			w.append(Vector2(av.x, av.y) + Vector2(cos(a2), sin(a2)) * (av.z * 0.75 + r.randf_range(0.3, 0.8)))
+	_weeds(c, w)
 	if DevHooks.has("load-report") or DevHooks.has("base-tour"):
 		print("[base-look] stack_works process %s tanks %s bullets %s: %d meshes, %d solids" % [_proc, _tanks, _bullets, _meshes.size(), c.foot.size()])
 
@@ -374,8 +393,31 @@ func _rack(c: BaseCharacter, pr: Rect2, nr: Rect2) -> void:
 		c.solid(Vector3(vp.x, 0, vp.y), Vector3(1.6, 1.2, 0.8), yaw)
 
 
+## Weeds through the concrete (kerbs, rails, bases): dry while broken, green once restored.
+func _weeds(c: BaseCharacter, pts: Array[Vector2]) -> void:
+	if pts.is_empty():
+		return
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = KitMesh.grass_tuft(11, 0.42)
+	mm.instance_count = pts.size()
+	var r := RandomNumberGenerator.new()
+	r.seed = c.hub_index * 31 + pts.size()
+	for i: int in pts.size():
+		var s: float = r.randf_range(1.1, 2.6)
+		var bas := Basis(Vector3.UP, r.randf() * TAU).scaled(Vector3(s, s * r.randf_range(0.8, 1.3), s))
+		mm.set_instance_transform(i, Transform3D(bas, Vector3(pts[i].x, 0.04, pts[i].y)))
+	_tufts = MultiMeshInstance3D.new()
+	_tufts.name = "Weeds"
+	_tufts.multimesh = mm
+	_tufts.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	c.add_child(_tufts)
+
+
 func set_state(_c: BaseCharacter, state: String, level: int) -> void:
 	var powered: bool = level >= 2 and state != "broken"
+	if is_instance_valid(_tufts):
+		_tufts.material_override = KitMat.foliage(state)
 	for mi: MeshInstance3D in _meshes:
 		if is_instance_valid(mi):
 			KitMat.apply(mi, state, powered, PAL)
