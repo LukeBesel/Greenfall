@@ -84,6 +84,8 @@ func _setup() -> void:
 		WalkJump.run_dev(so)
 	if DevHooks.has("walk-screens"):  # dev: screens stacked with real keys and a controller (tools/walk_screens.gd)
 		WalkScreens.run_dev(so)
+	if DevHooks.has("walk-input"):  # dev: input edge cases with real keys, wheel, trackpad (tools/walk_input.gd)
+		WalkInput.run_dev(so)
 	if DevHooks.has("walk-radio"):  # [v10snd] dev: the first CD and the radio, real input (tools/walk_radio.gd)
 		WalkRadio.run_dev(so)
 	if DevHooks.has("walk-home"):  # [v9b] dev: the home steps after the first robot, real input (tools/walk_home.gd)
