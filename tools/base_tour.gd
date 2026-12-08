@@ -9,6 +9,14 @@ extends RefCounted
 ##   --base-tour-hubs=0,9,7   which bases (SiteManager index; default all)
 ##   --base-tour-views=play,air   only these views
 ##   --base-tour-wait=S       wall seconds before the first base (default 115: the loader fades)
+## --base-tour-arrive: the arrival instead, as the player gets it: a real rocket hop to each base
+## in the list (the last one may be home: hop away first), and the play camera exactly as HubHop
+## leaves it at touchdown. PREFIX_b<i>_arrive.png 1.2 s after touchdown (the town's title up) and
+## PREFIX_b<i>_arrive_clean.png a few seconds on (the same view, the title gone, the junk streamed
+## in). A `[base-tour] arrive` line per base: Lumi's heading, the landmark's and the showpiece's
+## bearings from the camera (deg, + right) and whether each is inside the frame.
+##   --base-tour-time=T   the local time of day at each base as it lands (0..1, the sun held there),
+##                        so the bases are compared in the same light (default: the globe's clock)
 
 const AIR: Array = [Vector3(0, 170, 150), 0.0]
 const HIGH: Array = [Vector3(0, 420, 300), 0.0]
@@ -28,6 +36,11 @@ static func run(os: OrbitSites) -> void:
 	else:
 		for s: String in hs.split(",", false):
 			hubs.append(int(s))
+	if DevHooks.has("base-tour-arrive"):
+		await _arrive_tour(os, pre, hubs)
+		print("[base-tour] done")
+		tree.quit()
+		return
 	var views: PackedStringArray = DevHooks.get_s("base-tour-views", "play,back,air,high").split(",", false)
 	var cam := Camera3D.new()
 	cam.name = "BaseTourCam"
@@ -138,3 +151,67 @@ static func _shot(tree: SceneTree, path: String) -> void:
 		await tree.process_frame
 	await RenderingServer.frame_post_draw
 	DevHooks.save_viewport(path)
+
+
+## --base-tour-arrive: hop to each base and save the touchdown frame (see the header).
+static func _arrive_tour(os: OrbitSites, pre: String, hubs: Array[int]) -> void:
+	var sm: SiteManager = os.sm
+	var so: SliceOrbit = os.so
+	var tree: SceneTree = os.get_tree()
+	for i: int in hubs:
+		if i == (sm.nearest if sm.nearest >= 0 else 0):
+			print("[base-tour] base %d: Lumi is here already (no hop, no arrival)" % i)
+			continue
+		var ok: bool = await os.hop_to(i)
+		if not ok:
+			print("[base-tour] base %d: hop refused" % i)
+			continue
+		if DevHooks.has("base-tour-time"):
+			_local_time(so, DevHooks.get_f("base-tour-time", 0.42))
+		var t0: int = Time.get_ticks_msec()
+		var gt0: float = 0.0
+		while gt0 < 1.2 and Time.get_ticks_msec() - t0 < 20000:  # game seconds: the title fades in
+			await tree.process_frame
+			gt0 += tree.root.get_process_delta_time()
+		await RenderingServer.frame_post_draw
+		DevHooks.save_viewport("%s_b%d_arrive.png" % [pre, i])
+		_arrive_report(os, i)
+		await DevHooks.wait_wall_for(DevHooks.get_f("base-tour-arrive-wait", 14.0))
+		await RenderingServer.frame_post_draw
+		DevHooks.save_viewport("%s_b%d_arrive_clean.png" % [pre, i])
+
+
+## Holds the sun at local time t over Lumi (as HubPurpose's landmark shots do).
+static func _local_time(so: SliceOrbit, t: float) -> void:
+	var sky: Variant = so.w.get("sky_director")
+	var p: Node3D = so.w.get("patch") as Node3D
+	if sky is SkyDirector and p:
+		(sky as SkyDirector).time_of_day = t
+		(sky as SkyDirector).spin = SkyDirector.spin_for_local_time(t, p.global_position)
+		(sky as SkyDirector).frozen = true
+
+
+## Where the landmark and the base's showpiece sit in the arrival frame.
+static func _arrive_report(os: OrbitSites, i: int) -> void:
+	var cam: Camera3D = os.so.cam.camera if os.so.cam else null
+	var p: Node3D = os.so.w.get("patch") as Node3D
+	if cam == null or p == null:
+		return
+	var entry: Dictionary = HubPlan.entry("verdance", i)
+	var parts: Array[String] = []
+	var lm: Dictionary = os.purpose.landmark(i) if os.purpose else {}
+	var pts: Array = []
+	if not lm.is_empty():
+		pts.append(["landmark", lm["pos"]])
+	var c: BaseCharacter = BaseCharacter.of_prefab(os.sm.prefab(i))
+	if c and c.has_method("showpiece_world"):
+		var sp: Variant = c.call("showpiece_world")
+		if sp is Vector3:
+			pts.append(["showpiece", sp])
+	pts.append(["rocket", os.sm.pad_xf(i).origin])
+	for pt: Array in pts:
+		var w: Vector3 = pt[1]
+		var on: bool = not cam.is_position_behind(w) and Rect2(Vector2.ZERO, cam.get_viewport().get_visible_rect().size).has_point(cam.unproject_position(w))
+		var v: Vector3 = cam.global_basis.inverse() * (w - cam.global_position)
+		parts.append("%s %.0f deg %s (%.0f m)" % [pt[0], rad_to_deg(atan2(v.x, -v.z)), "in" if on else "OUT", w.distance_to(p.global_position)])
+	print("[base-tour] arrive base %d %s: %s" % [i, str(entry.get("name", "?")), ", ".join(parts)])

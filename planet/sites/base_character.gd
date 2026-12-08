@@ -81,6 +81,17 @@ static func for_site(p_site: VerdanceSite, id: String) -> BaseCharacter:
 	return c
 
 
+## The character layer of a built site prefab (null when it has none or is not built).
+static func of_prefab(p: SitePrefab) -> BaseCharacter:
+	if p == null or not p.is_built or p.content == null:
+		return null
+	for n: Node in p.content.get_children():
+		var c: Variant = n.get("character")
+		if c is BaseCharacter and is_instance_valid(c):
+			return c
+	return null
+
+
 func plan() -> void:
 	_builder.plan(self)
 
