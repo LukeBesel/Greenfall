@@ -9,6 +9,14 @@ Rules and the track list with file ownership: `docs/HELPERS.md`. The integrator 
 its `studio/HANDOFF.md`) is merged onto main as `wt/art-main` (conflicts: the hop's `_sq` spring vs the art body spring, now `_bob`
 in player/patch_model.gd; junk meshes on the main thread when headless; the offline dev hook dropped) and is in test.
 
+## Track G3 (qa), 8 Dec: stage 1
+
+- **World events and saves:** the event running at save time is saved and comes back at load (systems/events.gd, `tests/test_event_save.gd`).
+- **Map (M) by a machine:** opens on a side of Lumi with nothing solid, collider or drawn mesh, in its view; the camera stops before a wall (ui/globe_view.gd). `--walk-map` step 8: 26 openings by the built start yard's machines, in the lean-to and at base 2; rendered frames looked at.
+- **Hub 4 pocket:** kerb wrecks keep clear of sidewalk props; `--target-reach` PASS on 10 hubs; `target_reach` and `city_walk` in tools/check_exit.sh.
+- `tools/check_old_ledger_save.sh` no longer writes into a tracked file.
+- **Open (docs/QA_VERDANCE.md):** V15 the parked rocket has no collider; V12 the art guard's walk-through props and invisible walls; the play-tester's map notes (controls said three times, globe small against a busy world, labels overlapping, WREN's subtitle over the map, the card leading with "0% clean").
+
 ## Hand-off, 26 Nov 2026 (the owner's usage ran out; all helpers stopped)
 
 Main line `claude/kind-wright-rhxixd` (PR #1) at a15039c, CI green, published as the rolling `latest` release on 26 Nov

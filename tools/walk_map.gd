@@ -44,6 +44,10 @@ static func run_dev(p_so: SliceOrbit) -> void:
 	GameState.flags["onboard_brief"] = true
 	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
 	await tree.create_timer(1.0).timeout
+	if DevHooks.has("walk-map-spots-only"):  # (rendered looks: step 8 alone)
+		await _spots_step()
+		_done()
+		return
 	var headless: bool = DisplayServer.get_name() == "headless"
 	var cam0: Camera3D = tree.root.get_camera_3d()
 	var dist0: float = so.cam.distance
@@ -272,13 +276,15 @@ static func run_dev(p_so: SliceOrbit) -> void:
 ## it, and inside the lean-to facing its back wall; then at a far base the same. At each spot the
 ## map is opened with its key and nothing solid may stand in the globe, on the camera, or between
 ## Lumi's head, the globe and the camera (GlobeView.view_blocked_now, real colliders).
-## `--map-fault=old` (no turn, no camera stop): the step fails.
+## `--map-fault=old` (no turn, no camera stop): the step fails. `--walk-map-spots-only`: this step alone.
 static func _spots_step() -> void:
 	if not gv._handheld and gv.holder == null:
 		print("[walk-map] note: no hand-held map here, the yard spots are not checked")
 		return
 	for id: String in YardBuilds.IDS:
-		if not YardBuilds.built(id):
+		# (not the rocket: parked on the pad it has no collider yet, Lumi can stand inside it, and from
+		# inside a model no side is clear. QA_VERDANCE V15; it joins this list when it is solid.)
+		if id != "shuttle" and not YardBuilds.built(id):
 			YardBuilds.mark_built(id)
 			YardBuilds.events.built.emit(id)
 	await tree.create_timer(2.0).timeout

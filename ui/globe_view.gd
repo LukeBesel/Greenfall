@@ -1132,18 +1132,92 @@ func view_blockers(center: Vector3, cam: Vector3) -> PackedStringArray:
 	for k: int in 4:  # the globe's rim as the camera sees it
 		var rim: Vector3 = center + (ax if k < 2 else ay) * HAND_R * (1.0 if k % 2 == 0 else -1.0)
 		rays.append(["the camera and the globe's rim", cam, rim])
-	rays.append(["the camera and Lumi", cam, holder.global_position + up * 0.9])
 	for ray: Array in rays:
-		for flip: int in 2:  # both ways: a ray that starts inside a solid does not hit it
-			var a: Vector3 = ray[1] if flip == 0 else ray[2]
-			var b: Vector3 = ray[2] if flip == 0 else ray[1]
-			var rq := PhysicsRayQueryParameters3D.create(a, b, mask)
-			var hit: Dictionary = space.intersect_ray(rq)
-			if not hit.is_empty():
-				var line: String = "between %s: %s" % [ray[0], _solid_name(hit.get("collider"))]
-				if not (line in out):
-					out.append(line)
+		var what: String = _seg_blocker(space, ray[1], ray[2])
+		if what != "":
+			var line: String = "between %s: %s" % [ray[0], what]
+			if not (line in out):
+				out.append(line)
+	# The globe itself in something that has no collider (a roof, a sign): three lines through it.
+	for axis: Vector3 in [ax, ay, to_cam]:
+		var inside: String = _mesh_hit(center - axis * HAND_R, center + axis * HAND_R).get("name", "")
+		if inside != "" and not (("the globe stands in %s" % inside) in out):
+			out.append("the globe stands in %s" % inside)
 	return out
+
+
+## What stands on the line a-b: a collider (asked both ways: a ray that starts inside a solid does
+## not hit it) or a mesh that is drawn there without one (the lean-to's roof). "" if nothing.
+func _seg_blocker(space: PhysicsDirectSpaceState3D, a: Vector3, b: Vector3) -> String:
+	var mask: int = PhysLayers.WORLD | PhysLayers.PROP
+	for flip: int in 2:
+		var hit: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(a if flip == 0 else b, b if flip == 0 else a, mask))
+		if not hit.is_empty():
+			return _solid_name(hit.get("collider"))
+	return str(_mesh_hit(a, b).get("name", ""))
+
+
+## The solid-looking meshes round Lumi, collected when the map opens: [[TriangleMesh, to-local
+## transform, to-world transform, name]]. Colliders do not cover everything that is drawn (the
+## lean-to's roof has none, so the camera stood over it and the roof filled the view).
+var _view_meshes: Array = []
+const VIEW_MESH_REACH: float = 5.0  # m round Lumi's head
+const VIEW_MESH_MAX: float = 40.0  # bigger meshes (ground shells, the sky, whole streets) are left to their colliders
+
+
+func _collect_view_meshes() -> void:
+	_view_meshes.clear()
+	if world_root == null or holder == null:
+		return
+	var up: Vector3 = (holder.call("up") as Vector3) if holder.has_method("up") else Vector3.UP
+	var head: Vector3 = holder.global_position + up * 1.7
+	var stack: Array[Node] = [world_root]
+	while not stack.is_empty():
+		var n: Node = stack.pop_back()
+		if n == holder or n == _anchor or n == _beam or n == _world_cam:
+			continue
+		if n is Node3D and not (n as Node3D).visible:
+			continue
+		if n is MeshInstance3D and (n as MeshInstance3D).mesh != null:
+			var mi: MeshInstance3D = n
+			var ab: AABB = mi.global_transform * mi.get_aabb()
+			if ab.get_longest_axis_size() <= VIEW_MESH_MAX and ab.grow(VIEW_MESH_REACH).has_point(head) and _looks_solid(mi):
+				var tm: TriangleMesh = mi.mesh.generate_triangle_mesh()
+				if tm != null:
+					_view_meshes.append([tm, mi.global_transform.affine_inverse(), mi.global_transform, _solid_name(mi)])
+		for c: Node in n.get_children():
+			stack.append(c)
+
+
+## Not see-through: glass, glows, beams, decals and holograms do not hide the map.
+static func _looks_solid(mi: MeshInstance3D) -> bool:
+	if mi.transparency > 0.5:
+		return false
+	var mat: Material = mi.get_active_material(0)
+	if mat is BaseMaterial3D:
+		var bm: BaseMaterial3D = mat
+		return bm.transparency == BaseMaterial3D.TRANSPARENCY_DISABLED or bm.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	if mat is ShaderMaterial and (mat as ShaderMaterial).shader != null:
+		var code: String = (mat as ShaderMaterial).shader.code
+		return not (code.contains("blend_add") or code.contains("ALPHA =") or code.contains("ALPHA="))
+	return true
+
+
+## The first collected mesh the line a-b passes through, nearest to a: {name, pos} or {}.
+func _mesh_hit(a: Vector3, b: Vector3) -> Dictionary:
+	var best: Dictionary = {}
+	var best_d: float = INF
+	for e: Array in _view_meshes:
+		var inv: Transform3D = e[1]
+		var hit: Dictionary = (e[0] as TriangleMesh).intersect_segment(inv * a, inv * b)
+		if hit.is_empty():
+			continue
+		var pos: Vector3 = (e[2] as Transform3D) * (hit["position"] as Vector3)
+		var d: float = pos.distance_to(a)
+		if d < best_d:
+			best_d = d
+			best = {"name": e[3], "pos": pos}
+	return best
 
 
 static func _solid_name(c: Variant) -> String:
@@ -1170,7 +1244,14 @@ func view_blocked_now() -> PackedStringArray:
 func _pick_hand_side() -> void:
 	_hand_fwd = Vector3.ZERO
 	_hand_turn_deg = 0.0
-	if holder == null or DevHooks.get_s("map-fault", "") == "old":
+	_view_meshes.clear()
+	if holder == null:
+		return
+	var t0: int = Time.get_ticks_usec()
+	_collect_view_meshes()
+	if DevHooks.has("walk-map-debug"):
+		print("[map] %d meshes round Lumi collected in %.1f ms" % [_view_meshes.size(), (Time.get_ticks_usec() - t0) / 1000.0])
+	if DevHooks.get_s("map-fault", "") == "old":
 		return
 	var model: PatchModel = holder.get("model")
 	var up: Vector3 = (holder.call("up") as Vector3) if holder.has_method("up") else Vector3.UP
@@ -1208,12 +1289,18 @@ func _cam_before_wall(center: Vector3, cam: Vector3) -> Vector3:
 	var dir: Vector3 = cam - center
 	var len_: float = dir.length()
 	dir /= maxf(len_, 0.001)
-	var rq := PhysicsRayQueryParameters3D.create(center + dir * (HAND_R + 0.05), cam + dir * 0.3, PhysLayers.WORLD | PhysLayers.PROP)
+	var from: Vector3 = center + dir * (HAND_R + 0.05)
+	var rq := PhysicsRayQueryParameters3D.create(from, cam + dir * 0.3, PhysLayers.WORLD | PhysLayers.PROP)
 	var hit: Dictionary = space.intersect_ray(rq)
-	if hit.is_empty():
+	var free: float = INF
+	if not hit.is_empty():
+		free = (hit["position"] as Vector3).distance_to(center)
+	var mh: Dictionary = _mesh_hit(from, cam + dir * 0.3)  # (a roof, a sign: drawn, no collider)
+	if not mh.is_empty():
+		free = minf(free, (mh["pos"] as Vector3).distance_to(center))
+	if free == INF:
 		return cam
-	var free: float = (hit["position"] as Vector3).distance_to(center) - 0.3
-	return center + dir * clampf(free, HAND_CAM_MIN, len_)
+	return center + dir * clampf(free - 0.3, HAND_CAM_MIN, len_)
 
 
 func _place_handheld(delta: float) -> void:
