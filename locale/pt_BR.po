@@ -1597,27 +1597,27 @@ msgstr "Vá até o foguete na plataforma de lançamento e aperte [%s] para escol
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "Células de energia recarregando: %s. Melhorias do foguete recarregam mais rápido."
 
-#: scenes/slice_orbit.gd:425
+#: scenes/slice_orbit.gd:427
 msgid "HEX CLEAN!  +%s"
 msgstr "HEXÁGONO LIMPO!  +%s"
 
-#: scenes/slice_orbit.gd:441
+#: scenes/slice_orbit.gd:443
 msgid "Milestone: %d hexes clean!"
 msgstr "Marco: %d hexágonos limpos!"
 
-#: scenes/slice_orbit.gd:519 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:565
+#: scenes/slice_orbit.gd:521 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:565
 msgid "E   Fix the workbench"
 msgstr "E   Consertar a bancada"
 
-#: scenes/slice_orbit.gd:519 systems/camp/camp.gd:205
+#: scenes/slice_orbit.gd:521 systems/camp/camp.gd:205
 msgid "E   Open the workbench"
 msgstr "E   Abrir a bancada"
 
-#: scenes/slice_orbit.gd:1058
+#: scenes/slice_orbit.gd:1060
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "Melhorias precisam de uma bancada. Volte para a base."
 
-#: scenes/slice_orbit.gd:1158 systems/camp/camp.gd:252
+#: scenes/slice_orbit.gd:1160 systems/camp/camp.gd:252
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Bancada consertada! Aperte %s nela para comprar melhorias."
 
@@ -2177,11 +2177,11 @@ msgstr "Volte para casa: siga o feixe até a fumaça alta."
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "Nada para pegar aqui. Ande até onde tem mais lixo."
 
-#: story/objectives.gd:1493 ui/rocket_picker.gd:153
+#: story/objectives.gd:1502 ui/rocket_picker.gd:153
 msgid "%.1f km"
 msgstr "%.1f km"
 
-#: story/objectives.gd:1494
+#: story/objectives.gd:1503
 msgid "%d m"
 msgstr "%d m"
 
@@ -12204,15 +12204,15 @@ msgid "Walk to Garden Row"
 msgstr "Caminhe até Rua dos Jardins"
 
 #: data/objectives.json:objectives[hub_fly_2].lines
-msgid "Lumi, the seed tin is almost empty. Without seeds, Verdance can't turn green."
-msgstr "Lumi, a lata de sementes está quase vazia. Sem sementes, Verdance não fica verde."
+msgid "The Cradle still cannot find the way down, Lumi. Our signal is too weak."
+msgstr "A Cradle ainda não encontra o caminho para descer, Lumi. Nosso sinal está fraco demais."
 
 #: data/objectives.json:objectives[hub_fly_2].lines
-msgid "There's an old base on the coast, Garden Row. It kept a big seed store."
-msgstr "Há uma base antiga no litoral, Rua dos Jardins. Ela guardava um grande estoque de sementes."
+msgid "The nearest old base is Garden Row, down on the coast."
+msgstr "A base antiga mais próxima é Rua dos Jardins, lá embaixo no litoral."
 
 #: data/objectives.json:objectives[hub_fly_2].lines
-msgid "It's a long walk. Your robots will keep this base clean while you're gone."
+msgid "It is a long walk. Your robots will keep this base clean while you are gone."
 msgstr "É uma caminhada longa. Seus robôs vão manter esta base limpa enquanto você estiver fora."
 
 #: data/objectives.json:objectives[hub_wake_2].text
@@ -12224,16 +12224,16 @@ msgid "Build the rocket"
 msgstr "Construa o foguete"
 
 #: data/objectives.json:objectives[shuttle].desc
-msgid "On Garden Row's launch pad. Then you can fly between bases."
-msgstr "Na plataforma de lançamento de Rua dos Jardins. Depois você poderá voar entre as bases."
+msgid "A rocket can fly you between the old bases."
+msgstr "Um foguete pode levar você de uma base antiga a outra."
 
 #: data/objectives.json:objectives[shuttle].lines
-msgid "Garden Row still has its launch pad. Build a rocket on it, Lumi."
-msgstr "Rua dos Jardins ainda tem sua plataforma de lançamento. Construa um foguete nela, Lumi."
+msgid "Garden Row still has its launch pad. Someone kept it swept."
+msgstr "Rua dos Jardins ainda tem sua plataforma de lançamento. Alguém sempre a manteve varrida."
 
 #: data/objectives.json:objectives[shuttle].lines
-msgid "With a rocket, every old base is a short flight away. Home too."
-msgstr "Com um foguete, toda base antiga fica a um voo curto. A sua casa também."
+msgid "From here, home is a short flight. So is everywhere else."
+msgstr "Daqui, a sua casa fica a um voo curto. Todo o resto também."
 
 #: data/objectives.json:objectives[hub_wake_3].text
 msgid "Wake base 3 of 6"
@@ -14498,8 +14498,8 @@ msgid "Other old stations are waiting to be woken up."
 msgstr "Outras velhas estações esperam para ser acordadas."
 
 #: data/story_reasons.json:goal_reasons
-msgid "The seed tin is nearly empty. Garden Row kept the seed store."
-msgstr "A lata de sementes está quase vazia. Garden Row guardava o depósito de sementes."
+msgid "Garden Row grew the Settlers' food. Some may still be growing."
+msgstr "Rua dos Jardins cultivava a comida dos Colonos. Talvez algo ainda esteja crescendo."
 
 #: data/story_reasons.json:goal_reasons
 msgid "The rocket's skin is too thin for space. Gantry Works made hulls."
@@ -16059,28 +16059,28 @@ msgid "Wave after wave. We're not finishing a job any more, {name}. We're tendin
 msgstr "Onda após onda. A gente não está mais terminando um trabalho, {name}. Está cuidando de um jardim."
 
 #: data/wren_lines.json:walk_half
-msgid "...halfway... keep going..."
-msgstr "...metade do caminho... continue..."
+msgid "...halfway..."
+msgstr "...metade do caminho..."
 
 #: data/wren_lines.json:walk_half
-msgid "Halfway, Lumi. The base is still working behind you."
-msgstr "Metade do caminho, Lumi. A base continua trabalhando atrás de você."
+msgid "Halfway, Lumi. Your robots are still at work behind you."
+msgstr "Metade do caminho, Lumi. Seus robôs continuam trabalhando atrás de você."
 
 #: data/wren_lines.json:walk_half
-msgid "Halfway. Your robots are still working back home."
-msgstr "Metade do caminho. Seus robôs continuam trabalhando em casa."
+msgid "Halfway. Behind you, the first base is still turning green."
+msgstr "Metade do caminho. Atrás de você, a primeira base continua ficando verde."
 
 #: data/wren_lines.json:walk_sea
-msgid "...water ahead... the sea..."
-msgstr "...água à frente... o mar..."
+msgid "...the sea..."
+msgstr "...o mar..."
 
 #: data/wren_lines.json:walk_sea
-msgid "That's the sea. Garden Row is on the shore."
+msgid "That is the sea. Garden Row is on the shore."
 msgstr "Aquilo é o mar. Rua dos Jardins fica na beira."
 
 #: data/wren_lines.json:walk_sea
-msgid "That's the sea, Lumi. Garden Row is right on the shore."
-msgstr "Aquilo é o mar, Lumi. Rua dos Jardins fica bem na beira."
+msgid "That is the sea. Three hundred years, and it is still blue."
+msgstr "Aquilo é o mar. Trezentos anos, e ele ainda é azul."
 
 #: data/wren_lines.json:biome_arrival
 msgid "...new ground... unfamiliar..."
@@ -16733,6 +16733,45 @@ msgstr "Aquele pórtico sucateou a frota de mineração quando o dinheiro acabou
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Um mundo de ferrugem, verde. Os velhos guindastes têm flores aos pés. As contas estão fechadas, {name}. Nós as equilibramos."
+
+#~ msgid "Lumi, the seed tin is almost empty. Without seeds, Verdance can't turn green."
+#~ msgstr "Lumi, a lata de sementes está quase vazia. Sem sementes, Verdance não fica verde."
+
+#~ msgid "There's an old base on the coast, Garden Row. It kept a big seed store."
+#~ msgstr "Há uma base antiga no litoral, Rua dos Jardins. Ela guardava um grande estoque de sementes."
+
+#~ msgid "It's a long walk. Your robots will keep this base clean while you're gone."
+#~ msgstr "É uma caminhada longa. Seus robôs vão manter esta base limpa enquanto você estiver fora."
+
+#~ msgid "On Garden Row's launch pad. Then you can fly between bases."
+#~ msgstr "Na plataforma de lançamento de Rua dos Jardins. Depois você poderá voar entre as bases."
+
+#~ msgid "Garden Row still has its launch pad. Build a rocket on it, Lumi."
+#~ msgstr "Rua dos Jardins ainda tem sua plataforma de lançamento. Construa um foguete nela, Lumi."
+
+#~ msgid "With a rocket, every old base is a short flight away. Home too."
+#~ msgstr "Com um foguete, toda base antiga fica a um voo curto. A sua casa também."
+
+#~ msgid "The seed tin is nearly empty. Garden Row kept the seed store."
+#~ msgstr "A lata de sementes está quase vazia. Garden Row guardava o depósito de sementes."
+
+#~ msgid "...halfway... keep going..."
+#~ msgstr "...metade do caminho... continue..."
+
+#~ msgid "Halfway, Lumi. The base is still working behind you."
+#~ msgstr "Metade do caminho, Lumi. A base continua trabalhando atrás de você."
+
+#~ msgid "Halfway. Your robots are still working back home."
+#~ msgstr "Metade do caminho. Seus robôs continuam trabalhando em casa."
+
+#~ msgid "...water ahead... the sea..."
+#~ msgstr "...água à frente... o mar..."
+
+#~ msgid "That's the sea. Garden Row is on the shore."
+#~ msgstr "Aquilo é o mar. Rua dos Jardins fica na beira."
+
+#~ msgid "That's the sea, Lumi. Garden Row is right on the shore."
+#~ msgstr "Aquilo é o mar, Lumi. Rua dos Jardins fica bem na beira."
 
 #~ msgid "Build the shuttle"
 #~ msgstr "Construa a nave"

@@ -224,14 +224,14 @@
     ["Wave after wave. We're not finishing a job any more, {name}. We're tending a garden."]
   ],
   "walk_half": [
-    ["...halfway... keep going..."],
-    ["Halfway, Lumi. The base is still working behind you."],
-    ["Halfway. Your robots are still working back home."]
+    ["...halfway..."],
+    ["Halfway, Lumi. Your robots are still at work behind you."],
+    ["Halfway. Behind you, the first base is still turning green."]
   ],
   "walk_sea": [
-    ["...water ahead... the sea..."],
-    ["That's the sea. Garden Row is on the shore."],
-    ["That's the sea, Lumi. Garden Row is right on the shore."]
+    ["...the sea..."],
+    ["That is the sea. Garden Row is on the shore."],
+    ["That is the sea. Three hundred years, and it is still blue."]
   ],
   "biome_arrival": [
     ["...new ground... unfamiliar..."],

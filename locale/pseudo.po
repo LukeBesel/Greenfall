@@ -1594,27 +1594,27 @@ msgstr "[Ŵàļķ ţô ţĥé ŕôçķéţ ôñ ţĥé ļàûñçĥ þàð àñ�
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "[Éñéŕĝý çéļļš ŕéçĥàŕĝîñĝ: %s. Ŕôçķéţ ûþĝŕàðéš ŕéƒîļļ ţĥém ƒàšţéŕ. ~~~~~~~~~~~~~~~~~~~]"
 
-#: scenes/slice_orbit.gd:425
+#: scenes/slice_orbit.gd:427
 msgid "HEX CLEAN!  +%s"
 msgstr "[ĤÉX ÇĻÉÀÑ!  +%s ~~]"
 
-#: scenes/slice_orbit.gd:441
+#: scenes/slice_orbit.gd:443
 msgid "Milestone: %d hexes clean!"
 msgstr "[Mîļéšţôñé: %d ĥéxéš çļéàñ! ~~~~~~]"
 
-#: scenes/slice_orbit.gd:519 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:565
+#: scenes/slice_orbit.gd:521 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:565
 msgid "E   Fix the workbench"
 msgstr "E   [Fîx ţĥé ŵôŕķbéñçĥ ~~~]"
 
-#: scenes/slice_orbit.gd:519 systems/camp/camp.gd:205
+#: scenes/slice_orbit.gd:521 systems/camp/camp.gd:205
 msgid "E   Open the workbench"
 msgstr "E   [Ôþéñ ţĥé ŵôŕķbéñçĥ ~~~]"
 
-#: scenes/slice_orbit.gd:1058
+#: scenes/slice_orbit.gd:1060
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "[Ûþĝŕàðéš ñééð à ŵôŕķbéñçĥ. Ĥéàð bàçķ ţô ţĥé bàšé. ~~~~~~~~~~~~~~]"
 
-#: scenes/slice_orbit.gd:1158 systems/camp/camp.gd:252
+#: scenes/slice_orbit.gd:1160 systems/camp/camp.gd:252
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "[Ŵôŕķbéñçĥ ƒîxéð! Þŕéšš %s àţ îţ ţô bûý ûþĝŕàðéš. ~~~~~~~~~~~~~~]"
 
@@ -2174,11 +2174,11 @@ msgstr "[Ĥéàð ĥômé: ƒôļļôŵ ţĥé béàm ţô ţĥé ţàļļ šmô
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "[Ñôţĥîñĝ ţô þîçķ ûþ ĥéŕé. Ŵàļķ ţô môŕé ţŕàšĥ. ~~~~~~~~~~~~]"
 
-#: story/objectives.gd:1493 ui/rocket_picker.gd:153
+#: story/objectives.gd:1502 ui/rocket_picker.gd:153
 msgid "%.1f km"
 msgstr "[%.1f ķm ~]"
 
-#: story/objectives.gd:1494
+#: story/objectives.gd:1503
 msgid "%d m"
 msgstr "[%d m ~]"
 
@@ -12201,16 +12201,16 @@ msgid "Walk to Garden Row"
 msgstr "[Ŵàļķ ţô Ĝàŕðéñ Ŕôŵ ~~~]"
 
 #: data/objectives.json:objectives[hub_fly_2].lines
-msgid "Lumi, the seed tin is almost empty. Without seeds, Verdance can't turn green."
-msgstr "[Ļûmî, ţĥé šééð ţîñ îš àļmôšţ émþţý. Ŵîţĥôûţ šééðš, Véŕðàñçé çàñ'ţ ţûŕñ ĝŕééñ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "The Cradle still cannot find the way down, Lumi. Our signal is too weak."
+msgstr "[Ţĥé Çŕàðļé šţîļļ çàññôţ ƒîñð ţĥé ŵàý ðôŵñ, Ļûmî. Ôûŕ šîĝñàļ îš ţôô ŵéàķ. ~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/objectives.json:objectives[hub_fly_2].lines
-msgid "There's an old base on the coast, Garden Row. It kept a big seed store."
-msgstr "[Ţĥéŕé'š àñ ôļð bàšé ôñ ţĥé çôàšţ, Ĝàŕðéñ Ŕôŵ. Îţ ķéþţ à bîĝ šééð šţôŕé. ~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "The nearest old base is Garden Row, down on the coast."
+msgstr "[Ţĥé ñéàŕéšţ ôļð bàšé îš Ĝàŕðéñ Ŕôŵ, ðôŵñ ôñ ţĥé çôàšţ. ~~~~~~~~~~~~~~~~]"
 
 #: data/objectives.json:objectives[hub_fly_2].lines
-msgid "It's a long walk. Your robots will keep this base clean while you're gone."
-msgstr "[Îţ'š à ļôñĝ ŵàļķ. Ýôûŕ ŕôbôţš ŵîļļ ķééþ ţĥîš bàšé çļéàñ ŵĥîļé ýôû'ŕé ĝôñé. ~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "It is a long walk. Your robots will keep this base clean while you are gone."
+msgstr "[Îţ îš à ļôñĝ ŵàļķ. Ýôûŕ ŕôbôţš ŵîļļ ķééþ ţĥîš bàšé çļéàñ ŵĥîļé ýôû àŕé ĝôñé. ~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/objectives.json:objectives[hub_wake_2].text
 msgid "Wake base 2 of 6"
@@ -12221,16 +12221,16 @@ msgid "Build the rocket"
 msgstr "[Bûîļð ţĥé ŕôçķéţ ~~~]"
 
 #: data/objectives.json:objectives[shuttle].desc
-msgid "On Garden Row's launch pad. Then you can fly between bases."
-msgstr "[Ôñ Ĝàŕðéñ Ŕôŵ'š ļàûñçĥ þàð. Ţĥéñ ýôû çàñ ƒļý béţŵééñ bàšéš. ~~~~~~~~~~~~~~~~~~]"
+msgid "A rocket can fly you between the old bases."
+msgstr "[À ŕôçķéţ çàñ ƒļý ýôû béţŵééñ ţĥé ôļð bàšéš. ~~~~~~~~~~~~]"
 
 #: data/objectives.json:objectives[shuttle].lines
-msgid "Garden Row still has its launch pad. Build a rocket on it, Lumi."
-msgstr "[Ĝàŕðéñ Ŕôŵ šţîļļ ĥàš îţš ļàûñçĥ þàð. Bûîļð à ŕôçķéţ ôñ îţ, Ļûmî. ~~~~~~~~~~~~~~~~~~~]"
+msgid "Garden Row still has its launch pad. Someone kept it swept."
+msgstr "[Ĝàŕðéñ Ŕôŵ šţîļļ ĥàš îţš ļàûñçĥ þàð. Šôméôñé ķéþţ îţ šŵéþţ. ~~~~~~~~~~~~~~~~~~]"
 
 #: data/objectives.json:objectives[shuttle].lines
-msgid "With a rocket, every old base is a short flight away. Home too."
-msgstr "[Ŵîţĥ à ŕôçķéţ, évéŕý ôļð bàšé îš à šĥôŕţ ƒļîĝĥţ àŵàý. Ĥômé ţôô. ~~~~~~~~~~~~~~~~~~~]"
+msgid "From here, home is a short flight. So is everywhere else."
+msgstr "[Fŕôm ĥéŕé, ĥômé îš à šĥôŕţ ƒļîĝĥţ. Šô îš évéŕýŵĥéŕé éļšé. ~~~~~~~~~~~~~~~~~]"
 
 #: data/objectives.json:objectives[hub_wake_3].text
 msgid "Wake base 3 of 6"
@@ -14495,8 +14495,8 @@ msgid "Other old stations are waiting to be woken up."
 msgstr "[Ôţĥéŕ ôļð šţàţîôñš àŕé ŵàîţîñĝ ţô bé ŵôķéñ ûþ. ~~~~~~~~~~~~~]"
 
 #: data/story_reasons.json:goal_reasons
-msgid "The seed tin is nearly empty. Garden Row kept the seed store."
-msgstr "[Ţĥé šééð ţîñ îš ñéàŕļý émþţý. Ĝàŕðéñ Ŕôŵ ķéþţ ţĥé šééð šţôŕé. ~~~~~~~~~~~~~~~~~~]"
+msgid "Garden Row grew the Settlers' food. Some may still be growing."
+msgstr "[Ĝàŕðéñ Ŕôŵ ĝŕéŵ ţĥé Šéţţļéŕš' ƒôôð. Šômé màý šţîļļ bé ĝŕôŵîñĝ. ~~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_reasons.json:goal_reasons
 msgid "The rocket's skin is too thin for space. Gantry Works made hulls."
@@ -16056,28 +16056,28 @@ msgid "Wave after wave. We're not finishing a job any more, {name}. We're tendin
 msgstr "[Ŵàvé àƒţéŕ ŵàvé. Ŵé'ŕé ñôţ ƒîñîšĥîñĝ à ĵôb àñý môŕé, {name}. Ŵé'ŕé ţéñðîñĝ à ĝàŕðéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/wren_lines.json:walk_half
-msgid "...halfway... keep going..."
-msgstr "[...ĥàļƒŵàý... ķééþ ĝôîñĝ... ~~~~~~]"
+msgid "...halfway..."
+msgstr "[...ĥàļƒŵàý... ~~]"
 
 #: data/wren_lines.json:walk_half
-msgid "Halfway, Lumi. The base is still working behind you."
-msgstr "[Ĥàļƒŵàý, Ļûmî. Ţĥé bàšé îš šţîļļ ŵôŕķîñĝ béĥîñð ýôû. ~~~~~~~~~~~~~~~]"
+msgid "Halfway, Lumi. Your robots are still at work behind you."
+msgstr "[Ĥàļƒŵàý, Ļûmî. Ýôûŕ ŕôbôţš àŕé šţîļļ àţ ŵôŕķ béĥîñð ýôû. ~~~~~~~~~~~~~~~~~]"
 
 #: data/wren_lines.json:walk_half
-msgid "Halfway. Your robots are still working back home."
-msgstr "[Ĥàļƒŵàý. Ýôûŕ ŕôbôţš àŕé šţîļļ ŵôŕķîñĝ bàçķ ĥômé. ~~~~~~~~~~~~~~]"
+msgid "Halfway. Behind you, the first base is still turning green."
+msgstr "[Ĥàļƒŵàý. Béĥîñð ýôû, ţĥé ƒîŕšţ bàšé îš šţîļļ ţûŕñîñĝ ĝŕééñ. ~~~~~~~~~~~~~~~~~~]"
 
 #: data/wren_lines.json:walk_sea
-msgid "...water ahead... the sea..."
-msgstr "[...ŵàţéŕ àĥéàð... ţĥé šéà... ~~~~~~~]"
+msgid "...the sea..."
+msgstr "[...ţĥé šéà... ~~]"
 
 #: data/wren_lines.json:walk_sea
-msgid "That's the sea. Garden Row is on the shore."
-msgstr "[Ţĥàţ'š ţĥé šéà. Ĝàŕðéñ Ŕôŵ îš ôñ ţĥé šĥôŕé. ~~~~~~~~~~~~]"
+msgid "That is the sea. Garden Row is on the shore."
+msgstr "[Ţĥàţ îš ţĥé šéà. Ĝàŕðéñ Ŕôŵ îš ôñ ţĥé šĥôŕé. ~~~~~~~~~~~~]"
 
 #: data/wren_lines.json:walk_sea
-msgid "That's the sea, Lumi. Garden Row is right on the shore."
-msgstr "[Ţĥàţ'š ţĥé šéà, Ļûmî. Ĝàŕðéñ Ŕôŵ îš ŕîĝĥţ ôñ ţĥé šĥôŕé. ~~~~~~~~~~~~~~~~]"
+msgid "That is the sea. Three hundred years, and it is still blue."
+msgstr "[Ţĥàţ îš ţĥé šéà. Ţĥŕéé ĥûñðŕéð ýéàŕš, àñð îţ îš šţîļļ bļûé. ~~~~~~~~~~~~~~~~~~]"
 
 #: data/wren_lines.json:biome_arrival
 msgid "...new ground... unfamiliar..."

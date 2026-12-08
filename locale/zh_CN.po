@@ -1591,27 +1591,27 @@ msgstr "走到发射台上的火箭旁，按 [%s] 选择要飞去的地方。"
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "能量电池充能中：%s。火箭升级能让它们充得更快。"
 
-#: scenes/slice_orbit.gd:425
+#: scenes/slice_orbit.gd:427
 msgid "HEX CLEAN!  +%s"
 msgstr "六角格清理完毕！  +%s"
 
-#: scenes/slice_orbit.gd:441
+#: scenes/slice_orbit.gd:443
 msgid "Milestone: %d hexes clean!"
 msgstr "里程碑：%d 个六角格已清理！"
 
-#: scenes/slice_orbit.gd:519 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:565
+#: scenes/slice_orbit.gd:521 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:565
 msgid "E   Fix the workbench"
 msgstr "E   修理工作台"
 
-#: scenes/slice_orbit.gd:519 systems/camp/camp.gd:205
+#: scenes/slice_orbit.gd:521 systems/camp/camp.gd:205
 msgid "E   Open the workbench"
 msgstr "E   打开工作台"
 
-#: scenes/slice_orbit.gd:1058
+#: scenes/slice_orbit.gd:1060
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "升级需要工作台。回基地去吧。"
 
-#: scenes/slice_orbit.gd:1158 systems/camp/camp.gd:252
+#: scenes/slice_orbit.gd:1160 systems/camp/camp.gd:252
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "工作台修好了！在它旁边按 %s 购买升级。"
 
@@ -2171,11 +2171,11 @@ msgstr "回家吧：跟着光柱走到高高的烟柱那里。"
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "这里没有东西可捡。走到垃圾更多的地方去。"
 
-#: story/objectives.gd:1493 ui/rocket_picker.gd:153
+#: story/objectives.gd:1502 ui/rocket_picker.gd:153
 msgid "%.1f km"
 msgstr "%.1f 公里"
 
-#: story/objectives.gd:1494
+#: story/objectives.gd:1503
 msgid "%d m"
 msgstr "%d 米"
 
@@ -12187,16 +12187,16 @@ msgid "Walk to Garden Row"
 msgstr "步行前往花园街"
 
 #: data/objectives.json:objectives[hub_fly_2].lines
-msgid "Lumi, the seed tin is almost empty. Without seeds, Verdance can't turn green."
-msgstr "Lumi，种子罐快空了。没有种子，Verdance 就绿不起来。"
+msgid "The Cradle still cannot find the way down, Lumi. Our signal is too weak."
+msgstr "Cradle号还是找不到下来的路，Lumi。我们的信号太弱了。"
 
 #: data/objectives.json:objectives[hub_fly_2].lines
-msgid "There's an old base on the coast, Garden Row. It kept a big seed store."
-msgstr "海岸边有一座旧基地，叫花园街。那里存着很多种子。"
+msgid "The nearest old base is Garden Row, down on the coast."
+msgstr "最近的旧基地是花园街，在下面的海岸边。"
 
 #: data/objectives.json:objectives[hub_fly_2].lines
-msgid "It's a long walk. Your robots will keep this base clean while you're gone."
-msgstr "路很远。你不在的时候，机器人会继续打扫这里。"
+msgid "It is a long walk. Your robots will keep this base clean while you are gone."
+msgstr "路很远。你不在的时候，机器人会把这座基地打扫干净。"
 
 #: data/objectives.json:objectives[hub_wake_2].text
 msgid "Wake base 2 of 6"
@@ -12207,16 +12207,16 @@ msgid "Build the rocket"
 msgstr "建造火箭"
 
 #: data/objectives.json:objectives[shuttle].desc
-msgid "On Garden Row's launch pad. Then you can fly between bases."
-msgstr "在花园街的发射台上。之后就能在基地之间飞行了。"
+msgid "A rocket can fly you between the old bases."
+msgstr "火箭能载你往返各座旧基地。"
 
 #: data/objectives.json:objectives[shuttle].lines
-msgid "Garden Row still has its launch pad. Build a rocket on it, Lumi."
-msgstr "花园街的发射台还在。在上面造一枚火箭吧，Lumi。"
+msgid "Garden Row still has its launch pad. Someone kept it swept."
+msgstr "花园街的发射台还在。有人一直把它扫得干干净净。"
 
 #: data/objectives.json:objectives[shuttle].lines
-msgid "With a rocket, every old base is a short flight away. Home too."
-msgstr "有了火箭，每座旧基地都只是一小段飞行。家也一样。"
+msgid "From here, home is a short flight. So is everywhere else."
+msgstr "从这里回家，只是一小段飞行。去别处也一样。"
 
 #: data/objectives.json:objectives[hub_wake_3].text
 msgid "Wake base 3 of 6"
@@ -14481,8 +14481,8 @@ msgid "Other old stations are waiting to be woken up."
 msgstr "还有别的旧清理站在等着被唤醒。"
 
 #: data/story_reasons.json:goal_reasons
-msgid "The seed tin is nearly empty. Garden Row kept the seed store."
-msgstr "种子罐快空了。Garden Row 保存着种子库。"
+msgid "Garden Row grew the Settlers' food. Some may still be growing."
+msgstr "花园街曾为定居者种粮食。也许还有些仍在生长。"
 
 #: data/story_reasons.json:goal_reasons
 msgid "The rocket's skin is too thin for space. Gantry Works made hulls."
@@ -16042,28 +16042,28 @@ msgid "Wave after wave. We're not finishing a job any more, {name}. We're tendin
 msgstr "一波接一波。我们已经不是在完成一项工作了，{name}。我们是在照料一座花园。"
 
 #: data/wren_lines.json:walk_half
-msgid "...halfway... keep going..."
-msgstr "……一半了……继续……"
+msgid "...halfway..."
+msgstr "……一半了……"
 
 #: data/wren_lines.json:walk_half
-msgid "Halfway, Lumi. The base is still working behind you."
-msgstr "走了一半了，Lumi。身后的基地还在工作。"
+msgid "Halfway, Lumi. Your robots are still at work behind you."
+msgstr "走了一半了，Lumi。你的机器人还在身后干活。"
 
 #: data/wren_lines.json:walk_half
-msgid "Halfway. Your robots are still working back home."
-msgstr "走了一半了。你的机器人还在家里工作。"
+msgid "Halfway. Behind you, the first base is still turning green."
+msgstr "走了一半了。身后，第一座基地还在继续变绿。"
 
 #: data/wren_lines.json:walk_sea
-msgid "...water ahead... the sea..."
-msgstr "……前面有水……是大海……"
+msgid "...the sea..."
+msgstr "……大海……"
 
 #: data/wren_lines.json:walk_sea
-msgid "That's the sea. Garden Row is on the shore."
+msgid "That is the sea. Garden Row is on the shore."
 msgstr "那是大海。花园街就在海边。"
 
 #: data/wren_lines.json:walk_sea
-msgid "That's the sea, Lumi. Garden Row is right on the shore."
-msgstr "那是大海，Lumi。花园街就在岸边。"
+msgid "That is the sea. Three hundred years, and it is still blue."
+msgstr "那是大海。三百年了，它还是蓝的。"
 
 #: data/wren_lines.json:biome_arrival
 msgid "...new ground... unfamiliar..."
@@ -16716,6 +16716,45 @@ msgstr "资金耗尽时，那座龙门吊把采矿船队拆成了废铁。方舟
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了，{name}。我们把它平了。"
+
+#~ msgid "Lumi, the seed tin is almost empty. Without seeds, Verdance can't turn green."
+#~ msgstr "Lumi，种子罐快空了。没有种子，Verdance 就绿不起来。"
+
+#~ msgid "There's an old base on the coast, Garden Row. It kept a big seed store."
+#~ msgstr "海岸边有一座旧基地，叫花园街。那里存着很多种子。"
+
+#~ msgid "It's a long walk. Your robots will keep this base clean while you're gone."
+#~ msgstr "路很远。你不在的时候，机器人会继续打扫这里。"
+
+#~ msgid "On Garden Row's launch pad. Then you can fly between bases."
+#~ msgstr "在花园街的发射台上。之后就能在基地之间飞行了。"
+
+#~ msgid "Garden Row still has its launch pad. Build a rocket on it, Lumi."
+#~ msgstr "花园街的发射台还在。在上面造一枚火箭吧，Lumi。"
+
+#~ msgid "With a rocket, every old base is a short flight away. Home too."
+#~ msgstr "有了火箭，每座旧基地都只是一小段飞行。家也一样。"
+
+#~ msgid "The seed tin is nearly empty. Garden Row kept the seed store."
+#~ msgstr "种子罐快空了。Garden Row 保存着种子库。"
+
+#~ msgid "...halfway... keep going..."
+#~ msgstr "……一半了……继续……"
+
+#~ msgid "Halfway, Lumi. The base is still working behind you."
+#~ msgstr "走了一半了，Lumi。身后的基地还在工作。"
+
+#~ msgid "Halfway. Your robots are still working back home."
+#~ msgstr "走了一半了。你的机器人还在家里工作。"
+
+#~ msgid "...water ahead... the sea..."
+#~ msgstr "……前面有水……是大海……"
+
+#~ msgid "That's the sea. Garden Row is on the shore."
+#~ msgstr "那是大海。花园街就在海边。"
+
+#~ msgid "That's the sea, Lumi. Garden Row is right on the shore."
+#~ msgstr "那是大海，Lumi。花园街就在岸边。"
 
 #~ msgid "Build the shuttle"
 #~ msgstr "建造穿梭机"

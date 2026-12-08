@@ -1591,27 +1591,27 @@ msgstr "発射台のロケットまで歩いて、[%s]を押して行き先を�
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "エネルギーセル充電中：%s。ロケットのアップグレードで充電が速くなる。"
 
-#: scenes/slice_orbit.gd:425
+#: scenes/slice_orbit.gd:427
 msgid "HEX CLEAN!  +%s"
 msgstr "ヘックス クリーン！  +%s"
 
-#: scenes/slice_orbit.gd:441
+#: scenes/slice_orbit.gd:443
 msgid "Milestone: %d hexes clean!"
 msgstr "マイルストーン：きれいなヘックス %d 個！"
 
-#: scenes/slice_orbit.gd:519 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:565
+#: scenes/slice_orbit.gd:521 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:565
 msgid "E   Fix the workbench"
 msgstr "E   作業台を直す"
 
-#: scenes/slice_orbit.gd:519 systems/camp/camp.gd:205
+#: scenes/slice_orbit.gd:521 systems/camp/camp.gd:205
 msgid "E   Open the workbench"
 msgstr "E   作業台を開く"
 
-#: scenes/slice_orbit.gd:1058
+#: scenes/slice_orbit.gd:1060
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "アップグレードには作業台が必要。基地に戻ろう。"
 
-#: scenes/slice_orbit.gd:1158 systems/camp/camp.gd:252
+#: scenes/slice_orbit.gd:1160 systems/camp/camp.gd:252
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "作業台が直った！そばで %s を押してアップグレードを買おう。"
 
@@ -2171,11 +2171,11 @@ msgstr "おうちへ帰ろう。光の柱を追って高い煙のところへ。
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "ここには拾うものがない。もっとゴミのあるところへ歩こう。"
 
-#: story/objectives.gd:1493 ui/rocket_picker.gd:153
+#: story/objectives.gd:1502 ui/rocket_picker.gd:153
 msgid "%.1f km"
 msgstr "%.1f km"
 
-#: story/objectives.gd:1494
+#: story/objectives.gd:1503
 msgid "%d m"
 msgstr "%d m"
 
@@ -12187,15 +12187,15 @@ msgid "Walk to Garden Row"
 msgstr "ガーデン通りまで歩こう"
 
 #: data/objectives.json:objectives[hub_fly_2].lines
-msgid "Lumi, the seed tin is almost empty. Without seeds, Verdance can't turn green."
-msgstr "Lumi、種の缶がもうすぐ空っぽ。種がないと Verdance は緑にならない。"
+msgid "The Cradle still cannot find the way down, Lumi. Our signal is too weak."
+msgstr "Cradle号はまだ降りる道を見つけられません、Lumi。私たちの信号が弱すぎるのです。"
 
 #: data/objectives.json:objectives[hub_fly_2].lines
-msgid "There's an old base on the coast, Garden Row. It kept a big seed store."
-msgstr "海岸に古い基地、ガーデン通りがあります。大きな種の倉庫がありました。"
+msgid "The nearest old base is Garden Row, down on the coast."
+msgstr "いちばん近い古い基地はガーデン通り。下の海岸にあります。"
 
 #: data/objectives.json:objectives[hub_fly_2].lines
-msgid "It's a long walk. Your robots will keep this base clean while you're gone."
+msgid "It is a long walk. Your robots will keep this base clean while you are gone."
 msgstr "長い道のりです。留守の間、ロボットがこの基地をきれいにしてくれます。"
 
 #: data/objectives.json:objectives[hub_wake_2].text
@@ -12207,16 +12207,16 @@ msgid "Build the rocket"
 msgstr "ロケットを作ろう"
 
 #: data/objectives.json:objectives[shuttle].desc
-msgid "On Garden Row's launch pad. Then you can fly between bases."
-msgstr "ガーデン通りの発射台で。そうすれば基地の間を飛べます。"
+msgid "A rocket can fly you between the old bases."
+msgstr "ロケットがあれば、古い基地から基地へ飛べます。"
 
 #: data/objectives.json:objectives[shuttle].lines
-msgid "Garden Row still has its launch pad. Build a rocket on it, Lumi."
-msgstr "ガーデン通りにはまだ発射台があります。そこにロケットを作って、Lumi。"
+msgid "Garden Row still has its launch pad. Someone kept it swept."
+msgstr "ガーデン通りにはまだ発射台があります。誰かがずっと掃いていたようです。"
 
 #: data/objectives.json:objectives[shuttle].lines
-msgid "With a rocket, every old base is a short flight away. Home too."
-msgstr "ロケットがあれば、どの古い基地もひとっ飛びです。家にもね。"
+msgid "From here, home is a short flight. So is everywhere else."
+msgstr "ここからなら、家までひとっ飛びです。ほかのどこへでも。"
 
 #: data/objectives.json:objectives[hub_wake_3].text
 msgid "Wake base 3 of 6"
@@ -14481,8 +14481,8 @@ msgid "Other old stations are waiting to be woken up."
 msgstr "ほかの古いステーションも、起こしてもらうのを待っている。"
 
 #: data/story_reasons.json:goal_reasons
-msgid "The seed tin is nearly empty. Garden Row kept the seed store."
-msgstr "種の缶はもうすぐ空っぽ。Garden Row には種の倉庫が残っている。"
+msgid "Garden Row grew the Settlers' food. Some may still be growing."
+msgstr "ガーデン通りは入植者たちの食べ物を育てていた。まだ育っているものがあるかもしれない。"
 
 #: data/story_reasons.json:goal_reasons
 msgid "The rocket's skin is too thin for space. Gantry Works made hulls."
@@ -16042,28 +16042,28 @@ msgid "Wave after wave. We're not finishing a job any more, {name}. We're tendin
 msgstr "波また波。もう仕事を終わらせようとしてるんじゃないんだ、{name}。庭の世話をしてるんだよ。"
 
 #: data/wren_lines.json:walk_half
-msgid "...halfway... keep going..."
-msgstr "……半分……そのまま……"
+msgid "...halfway..."
+msgstr "……半分……"
 
 #: data/wren_lines.json:walk_half
-msgid "Halfway, Lumi. The base is still working behind you."
-msgstr "半分まで来たよ、Lumi。後ろで基地はまだ動いています。"
+msgid "Halfway, Lumi. Your robots are still at work behind you."
+msgstr "半分まで来ました、Lumi。後ろでロボットたちがまだ働いています。"
 
 #: data/wren_lines.json:walk_half
-msgid "Halfway. Your robots are still working back home."
-msgstr "半分まで来ました。ロボットたちは家でまだ働いています。"
+msgid "Halfway. Behind you, the first base is still turning green."
+msgstr "半分まで来ました。後ろで、最初の基地はまだ緑に変わりつつあります。"
 
 #: data/wren_lines.json:walk_sea
-msgid "...water ahead... the sea..."
-msgstr "……前に水……海だ……"
+msgid "...the sea..."
+msgstr "……海……"
 
 #: data/wren_lines.json:walk_sea
-msgid "That's the sea. Garden Row is on the shore."
+msgid "That is the sea. Garden Row is on the shore."
 msgstr "あれは海です。ガーデン通りは岸辺にあります。"
 
 #: data/wren_lines.json:walk_sea
-msgid "That's the sea, Lumi. Garden Row is right on the shore."
-msgstr "あれは海だよ、Lumi。ガーデン通りはすぐ岸辺です。"
+msgid "That is the sea. Three hundred years, and it is still blue."
+msgstr "あれは海です。三百年たっても、まだ青い。"
 
 #: data/wren_lines.json:biome_arrival
 msgid "...new ground... unfamiliar..."
@@ -16716,6 +16716,45 @@ msgstr "あのガントリーは、お金が尽きたとき採掘船団をスク
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いている。帳簿は閉じたわ、{name}。私たちで収支を合わせた。"
+
+#~ msgid "Lumi, the seed tin is almost empty. Without seeds, Verdance can't turn green."
+#~ msgstr "Lumi、種の缶がもうすぐ空っぽ。種がないと Verdance は緑にならない。"
+
+#~ msgid "There's an old base on the coast, Garden Row. It kept a big seed store."
+#~ msgstr "海岸に古い基地、ガーデン通りがあります。大きな種の倉庫がありました。"
+
+#~ msgid "It's a long walk. Your robots will keep this base clean while you're gone."
+#~ msgstr "長い道のりです。留守の間、ロボットがこの基地をきれいにしてくれます。"
+
+#~ msgid "On Garden Row's launch pad. Then you can fly between bases."
+#~ msgstr "ガーデン通りの発射台で。そうすれば基地の間を飛べます。"
+
+#~ msgid "Garden Row still has its launch pad. Build a rocket on it, Lumi."
+#~ msgstr "ガーデン通りにはまだ発射台があります。そこにロケットを作って、Lumi。"
+
+#~ msgid "With a rocket, every old base is a short flight away. Home too."
+#~ msgstr "ロケットがあれば、どの古い基地もひとっ飛びです。家にもね。"
+
+#~ msgid "The seed tin is nearly empty. Garden Row kept the seed store."
+#~ msgstr "種の缶はもうすぐ空っぽ。Garden Row には種の倉庫が残っている。"
+
+#~ msgid "...halfway... keep going..."
+#~ msgstr "……半分……そのまま……"
+
+#~ msgid "Halfway, Lumi. The base is still working behind you."
+#~ msgstr "半分まで来たよ、Lumi。後ろで基地はまだ動いています。"
+
+#~ msgid "Halfway. Your robots are still working back home."
+#~ msgstr "半分まで来ました。ロボットたちは家でまだ働いています。"
+
+#~ msgid "...water ahead... the sea..."
+#~ msgstr "……前に水……海だ……"
+
+#~ msgid "That's the sea. Garden Row is on the shore."
+#~ msgstr "あれは海です。ガーデン通りは岸辺にあります。"
+
+#~ msgid "That's the sea, Lumi. Garden Row is right on the shore."
+#~ msgstr "あれは海だよ、Lumi。ガーデン通りはすぐ岸辺です。"
 
 #~ msgid "Build the shuttle"
 #~ msgstr "シャトルを建てる"
