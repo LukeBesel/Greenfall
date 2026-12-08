@@ -27,7 +27,7 @@ const FIRST_MIN_M: float = 5.0
 const FIRST_RINGS: int = 5
 const FIRST_DISC_R: float = 0.6  # the first CD shows as a big disc on edge, turning over the junk: seen from the pad
 const FIRST_DISC_UP: float = 1.0  # over the hovering spot: its middle is about Lumi's head height
-const FIRST_RAY_H: float = 9.0
+const FIRST_RAY_H: float = 4.0  # a short pale shaft (was a 9 m gold beam: see _first_guide_free)
 const OFFSET := Vector3(-0.9, 0.04, 1.1)
 
 var world: Node
@@ -37,6 +37,7 @@ var _t: float = 0.0
 var _spin: float = 0.0
 var _first_t: float = 0.0
 var _first_done: bool = false
+var _first_show: float = 0.0  # 0..1: the first CD's shaft (0 during the opening checklist)
 
 
 func _ready() -> void:
@@ -365,10 +366,17 @@ func _process(delta: float) -> void:
 		var n: Node3D = _discs[id]
 		n.visible = not film
 		var glint: OmniLight3D = n.get_node_or_null("Glint") as OmniLight3D
+		var quiet: bool = false
 		if id.begins_with(FIRST_KEY):
 			_face_first(n)
+			quiet = not _first_guide_free()
+			_first_show = move_toward(_first_show, 0.0 if quiet else 1.0, delta / 1.5)
+			var ray: MeshInstance3D = n.get_node_or_null("Face/Ray") as MeshInstance3D
+			if ray:
+				ray.visible = _first_show > 0.001
+				(ray.material_override as ShaderMaterial).set_shader_parameter("show", _first_show)
 		if glint:
-			glint.light_energy = 0.5 + 0.35 * maxf(0.0, sin(_spin * 2.4 + float(id.length())))
+			glint.light_energy = (0.5 + 0.35 * maxf(0.0, sin(_spin * 2.4 + float(id.length())))) * (0.35 if quiet else 1.0)
 	_t += delta
 	if _t < 0.12 or world == null:
 		return
@@ -389,7 +397,7 @@ func _process(delta: float) -> void:
 		var first: bool = id.begins_with(FIRST_KEY)
 		if first:  # a sparkle now and then
 			_first_t += 0.12
-			if _first_t > 2.5:
+			if _first_t > 2.5 and _first_guide_free():
 				_first_t = 0.0
 				Vfx.burst("sparkle", n.to_global(Vector3(0, FIRST_DISC_UP, 0)), Color(1.0, 0.9, 0.55), 0.7)
 		if n.global_position.distance_to(patch.global_position) < (FIRST_PICK_R if first else PICK_R):
@@ -468,6 +476,16 @@ static func build_first_cd() -> Node3D:
 	return root
 
 
+## One guide at a time. During the opening checklist ("Fix the workbench", scoop, the bin...) the
+## amber beam is the only thing that says "go here": the first CD stands a few metres from the
+## workbench, and its 9 m gold ray was brighter than the beam by day and read as the next step.
+## Until the checklist is done the CD is a disc with a low glint: no shaft, no sparkles. After it
+## the shaft comes up, short and pale.
+func _first_guide_free() -> bool:
+	var tut: Variant = world.get("tutorial") if world else null
+	return not (tut is Tutorial) or (tut as Tutorial).done()
+
+
 ## Turns the first CD's face to the camera (about the ground's up) and bobs the disc.
 func _face_first(n: Node3D) -> void:
 	var face: Node3D = n.get_node_or_null("Face") as Node3D
@@ -493,11 +511,14 @@ static func _ray_shader() -> Shader:
 		_ray = Shader.new()
 		_ray.code = """shader_type spatial;
 render_mode unshaded, blend_mix, cull_disabled, depth_draw_never, shadows_disabled;
+uniform float show = 0.0;  // 0 while the opening checklist runs, then fades in
 void fragment() {
 	float side = 1.0 - abs(UV.x - 0.5) * 2.0;
 	float up = UV.y;  // 1 at the foot
-	ALBEDO = vec3(1.0, 0.8, 0.25);
-	ALPHA = 0.7 * smoothstep(0.0, 0.7, side) * up * smoothstep(2.0, 6.0, length(VERTEX));  // fades out near the camera: never a yellow screen
+	// Pale, cool light, as off a disc: amber is the guide beam's colour (the one next step) and
+	// nothing else in the world wears it.
+	ALBEDO = vec3(0.84, 0.92, 1.0);
+	ALPHA = 0.34 * show * smoothstep(0.0, 0.7, side) * up * up * smoothstep(2.0, 6.0, length(VERTEX));  // fades out near the camera: never a white screen
 }
 """
 	return _ray
