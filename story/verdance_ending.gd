@@ -165,6 +165,9 @@ func _ready() -> void:
 			_hidden.append([n, (n as Node3D).visible, n.process_mode])
 			n.process_mode = Node.PROCESS_MODE_DISABLED
 			(n as Node3D).visible = false
+			var edge: Variant = n.get("arrow")  # the guide's arrow on the screen edge
+			if edge is CanvasItem:
+				(edge as CanvasItem).visible = false
 	if patch.get("cine_hold") != null:  # Lumi stands still and does not doze off
 		patch.set("cine_hold", true)
 	var sd: Variant = world.get("sky_director")
@@ -307,13 +310,22 @@ func _process(delta: float) -> void:
 		return
 	_t += delta
 	while _line_i < LINES.size() and _t >= float(LINES[_line_i][0]):
-		var wr: Variant = world.get("wren")
-		if wr != null and (wr as Object).has_signal("line_started"):
-			(wr as Object).emit_signal("line_started", tr(str(LINES[_line_i][1])), 2)
+		_subs().queue_line(tr(str(LINES[_line_i][1])), "wren")
 		_line_i += 1
 	_frame(minf(_t, TOTAL))
 	if _t >= TOTAL:
 		_end()
+
+
+## The game's subtitle bar (straight to it, as the opening film does: WREN's own signal gate would
+## drop the lines in a save with no signal tower), or one of the film's own.
+func _subs() -> Subtitles:
+	if Subtitles.current and is_instance_valid(Subtitles.current):
+		return Subtitles.current
+	var sub := Subtitles.new()
+	sub.world = world
+	add_child(sub)
+	return sub
 
 
 func _unhandled_input(event: InputEvent) -> void:
