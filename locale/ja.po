@@ -1591,27 +1591,27 @@ msgstr "発射台のロケットまで歩いて、[%s]を押して行き先を�
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "エネルギーセル充電中：%s。ロケットのアップグレードで充電が速くなる。"
 
-#: scenes/slice_orbit.gd:424
+#: scenes/slice_orbit.gd:426
 msgid "HEX CLEAN!  +%s"
 msgstr "ヘックス クリーン！  +%s"
 
-#: scenes/slice_orbit.gd:440
+#: scenes/slice_orbit.gd:442
 msgid "Milestone: %d hexes clean!"
 msgstr "マイルストーン：きれいなヘックス %d 個！"
 
-#: scenes/slice_orbit.gd:518 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:565
+#: scenes/slice_orbit.gd:520 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:565
 msgid "E   Fix the workbench"
 msgstr "E   作業台を直す"
 
-#: scenes/slice_orbit.gd:518 systems/camp/camp.gd:205
+#: scenes/slice_orbit.gd:520 systems/camp/camp.gd:205
 msgid "E   Open the workbench"
 msgstr "E   作業台を開く"
 
-#: scenes/slice_orbit.gd:1057
+#: scenes/slice_orbit.gd:1059
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "アップグレードには作業台が必要。基地に戻ろう。"
 
-#: scenes/slice_orbit.gd:1157 systems/camp/camp.gd:252
+#: scenes/slice_orbit.gd:1159 systems/camp/camp.gd:252
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "作業台が直った！そばで %s を押してアップグレードを買おう。"
 
@@ -2879,7 +2879,65 @@ msgstr "すべての台座が埋まった。博物館は完成：Lumiが見つ�
 msgid "Profile %d"
 msgstr "プロフィール %d"
 
-#: systems/profile_slots.gd:106
+#. Profiles page, last played: "Today, 19:30".
+#: systems/profile_slots.gd:123
+msgid "Today, %s"
+msgstr "今日 %s"
+
+#. Profiles page, last played: "Yesterday, 19:30".
+#: systems/profile_slots.gd:126
+msgid "Yesterday, %s"
+msgstr "昨日 %s"
+
+#: systems/profile_slots.gd:127 ui/main_menu.gd:940
+msgid "Jan"
+msgstr "1月"
+
+#: systems/profile_slots.gd:127 ui/main_menu.gd:940
+msgid "Feb"
+msgstr "2月"
+
+#: systems/profile_slots.gd:127 ui/main_menu.gd:940
+msgid "Mar"
+msgstr "3月"
+
+#: systems/profile_slots.gd:128 ui/main_menu.gd:940
+msgid "Apr"
+msgstr "4月"
+
+#: systems/profile_slots.gd:128 ui/main_menu.gd:940
+msgid "May"
+msgstr "5月"
+
+#: systems/profile_slots.gd:128 ui/main_menu.gd:940
+msgid "Jun"
+msgstr "6月"
+
+#: systems/profile_slots.gd:128 ui/main_menu.gd:940
+msgid "Jul"
+msgstr "7月"
+
+#: systems/profile_slots.gd:129 ui/main_menu.gd:940
+msgid "Aug"
+msgstr "8月"
+
+#: systems/profile_slots.gd:129 ui/main_menu.gd:940
+msgid "Sep"
+msgstr "9月"
+
+#: systems/profile_slots.gd:129 ui/main_menu.gd:940
+msgid "Oct"
+msgstr "10月"
+
+#: systems/profile_slots.gd:129 ui/main_menu.gd:940
+msgid "Nov"
+msgstr "11月"
+
+#: systems/profile_slots.gd:130 ui/main_menu.gd:940
+msgid "Dec"
+msgstr "12月"
+
+#: systems/profile_slots.gd:141
 msgid "%d:%02d h"
 msgstr "%d:%02d 時間"
 
@@ -3423,34 +3481,34 @@ msgstr "Glim はまだスキャン中。少し待ってからもう一度。"
 msgid "Watch the opening again"
 msgstr "オープニングをもう一度見る"
 
-#: tools/title_walk.gd:70 ui/main_menu.gd:436 ui/profile_picker.gd:110
+#: tools/title_walk.gd:70 ui/main_menu.gd:436 ui/profile_picker.gd:225
 msgid "Continue"
 msgstr "つづきから"
 
 #: tools/title_walk.gd:70 tools/title_walk.gd:81 tools/title_walk.gd:86
-#: ui/profile_picker.gd:114
+#: ui/profile_picker.gd:229
 msgid "Start over"
 msgstr "最初から"
 
-#: tools/title_walk.gd:70 tools/title_walk.gd:80 ui/profile_picker.gd:115
+#: tools/title_walk.gd:70 tools/title_walk.gd:80 ui/profile_picker.gd:230
 msgid "Rename"
 msgstr "名前変更"
 
 #: tools/title_walk.gd:70 tools/title_walk.gd:72 tools/title_walk.gd:77
-#: tools/title_walk.gd:78 ui/profile_picker.gd:117 ui/profile_picker.gd:236
+#: tools/title_walk.gd:78 ui/profile_picker.gd:232 ui/profile_picker.gd:466
 msgid "Delete"
 msgstr "削除"
 
 #: tools/title_walk.gd:75 tools/title_walk.gd:84 ui/lumi_builder.gd:191
-#: ui/profile_picker.gd:255 ui/profile_picker.gd:272
+#: ui/profile_picker.gd:486 ui/profile_picker.gd:529
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: tools/title_walk.gd:80 ui/main_menu.gd:448 ui/profile_picker.gd:112
+#: tools/title_walk.gd:80 ui/main_menu.gd:448 ui/profile_picker.gd:227
 msgid "Play"
 msgstr "あそぶ"
 
-#: tools/title_walk.gd:87 ui/profile_picker.gd:216
+#: tools/title_walk.gd:87 ui/profile_picker.gd:446
 msgid "Erase and start"
 msgstr "消去して始める"
 
@@ -4985,7 +5043,7 @@ msgstr "買う"
 msgid "LOCKED"
 msgstr "未解放"
 
-#: ui/list_detail.gd:513 ui/profile_picker.gd:97
+#: ui/list_detail.gd:513 ui/profile_picker.gd:203
 msgid "ACTIVE"
 msgstr "進行中"
 
@@ -5130,7 +5188,7 @@ msgstr "この外見を着る"
 msgid "Presets"
 msgstr "プリセット"
 
-#: ui/lumi_builder.gd:219
+#: ui/lumi_builder.gd:219 ui/save_indicator.gd:51
 msgid "Saved"
 msgstr "保存済み"
 
@@ -5251,63 +5309,15 @@ msgid "%dm"
 msgstr "%d分"
 
 #. Continue button subtitle: the planet, play time, cube count (e.g. "Verdance · 1h 05m · 3.4K cubes").
-#: ui/main_menu.gd:936 ui/profile_picker.gd:136
+#: ui/main_menu.gd:936 ui/profile_picker.gd:296
 msgid "%s cubes"
 msgstr "%s キューブ"
-
-#: ui/main_menu.gd:940
-msgid "Jan"
-msgstr "1月"
-
-#: ui/main_menu.gd:940
-msgid "Feb"
-msgstr "2月"
-
-#: ui/main_menu.gd:940
-msgid "Mar"
-msgstr "3月"
-
-#: ui/main_menu.gd:940
-msgid "Apr"
-msgstr "4月"
-
-#: ui/main_menu.gd:940
-msgid "May"
-msgstr "5月"
-
-#: ui/main_menu.gd:940
-msgid "Jun"
-msgstr "6月"
-
-#: ui/main_menu.gd:940
-msgid "Jul"
-msgstr "7月"
-
-#: ui/main_menu.gd:940
-msgid "Aug"
-msgstr "8月"
-
-#: ui/main_menu.gd:940
-msgid "Sep"
-msgstr "9月"
-
-#: ui/main_menu.gd:940
-msgid "Oct"
-msgstr "10月"
-
-#: ui/main_menu.gd:940
-msgid "Nov"
-msgstr "11月"
-
-#: ui/main_menu.gd:940
-msgid "Dec"
-msgstr "12月"
 
 #: ui/main_menu.gd:1095
 msgid "CREDITS"
 msgstr "クレジット"
 
-#: ui/main_menu.gd:1110 ui/profile_picker.gd:49 ui/settings_panel.gd:164
+#: ui/main_menu.gd:1110 ui/profile_picker.gd:83 ui/settings_panel.gd:164
 #: ui/settings_panel.gd:275 ui/world_picker.gd:53
 msgid "Back"
 msgstr "戻る"
@@ -5374,7 +5384,7 @@ msgstr "モノクロ"
 msgid "Holo Blue"
 msgstr "ホロブルー"
 
-#: ui/photo_filters.gd:24
+#: ui/photo_filters.gd:24 ui/profile_picker.gd:251
 msgid "Bloom"
 msgstr "ブルーム"
 
@@ -5592,58 +5602,70 @@ msgstr "ドラッグ 回転/視点 · ホイール 距離 · WASD 移動 · R/F 
 msgid "PHOTO MODE   Tab"
 msgstr "フォトモード   Tab"
 
-#: ui/profile_picker.gd:38
+#: ui/profile_picker.gd:64
 msgid "SAVE PROFILES"
 msgstr "セーブプロフィール"
 
-#: ui/profile_picker.gd:39
+#: ui/profile_picker.gd:66
 msgid "Each profile has its own planets and progress. Settings are shared."
 msgstr "プロフィールごとに惑星と進行状況が別々。設定は共通。"
 
-#: ui/profile_picker.gd:125
+#: ui/profile_picker.gd:205 ui/profile_picker.gd:285
 msgid "Empty slot"
 msgstr "空きスロット"
 
-#. Save profile summary: play time, number of planets, the current planet's name.
-#: ui/profile_picker.gd:128
-msgid "%s  ·  %s  ·  on %s"
-msgstr "%s  ·  %s  ·  %s にいる"
+#: ui/profile_picker.gd:244
+msgid "Planet"
+msgstr "惑星"
 
-#: ui/profile_picker.gd:129
+#: ui/profile_picker.gd:245
+msgid "Play time"
+msgstr "プレイ時間"
+
+#: ui/profile_picker.gd:248
+msgid "Last played"
+msgstr "最終プレイ"
+
+#: ui/profile_picker.gd:277 ui/profile_picker.gd:289
 msgid "%d planet"
 msgid_plural "%d planets"
 msgstr[0] "%d 個の惑星"
 
+#. Save profile summary: play time, number of planets, the current planet's name.
+#: ui/profile_picker.gd:288
+msgid "%s  ·  %s  ·  on %s"
+msgstr "%s  ·  %s  ·  %s にいる"
+
 #. Save profile summary: how far the Bloom (restoration milestones) has come.
-#: ui/profile_picker.gd:134
+#: ui/profile_picker.gd:294
 msgid "Bloom %d%%"
 msgstr "ブルーム %d%%"
 
-#: ui/profile_picker.gd:137
+#: ui/profile_picker.gd:297
 msgid "%s seeds"
 msgstr "種 %s 個"
 
-#: ui/profile_picker.gd:214
+#: ui/profile_picker.gd:444
 msgid "START OVER IN %s?"
 msgstr "%s でやり直す？"
 
-#: ui/profile_picker.gd:215
+#: ui/profile_picker.gd:445
 msgid "Every world, Heirloom and Starseed in this profile will be erased. The other profiles stay as they are."
 msgstr "このプロフィールのすべての世界、家宝、スターシードが消去される。ほかのプロフィールはそのまま。"
 
-#: ui/profile_picker.gd:234
+#: ui/profile_picker.gd:464
 msgid "DELETE %s?"
 msgstr "%s を削除する？"
 
-#: ui/profile_picker.gd:235
+#: ui/profile_picker.gd:465
 msgid "This profile's worlds and progress will be erased. This can't be undone."
 msgstr "このプロフィールの世界と進行状況が消去される。元に戻せない。"
 
-#: ui/profile_picker.gd:241
+#: ui/profile_picker.gd:471
 msgid "RENAME PROFILE"
 msgstr "プロフィール名を変更"
 
-#: ui/profile_picker.gd:255
+#: ui/profile_picker.gd:486
 msgid "Save"
 msgstr "保存"
 

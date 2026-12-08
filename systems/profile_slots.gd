@@ -99,6 +99,41 @@ static func rename(n: int, new_name: String) -> bool:
 	return ok
 
 
+## When a profile was last played, in local time, for the Profiles page: "Today, 19:30",
+## "Yesterday, 08:05", "28 Nov, 19:30", "28 Nov 2025" (a year ago or more, or a clock set back);
+## "" without a stamp. Reads the clock for the date shown only (see tests/test_offline_gone.gd).
+static func played_on(saved_unix: float) -> String:
+	if saved_unix <= 0.0:
+		return ""
+	var bias_s: int = int(Time.get_time_zone_from_system().get("bias", 0)) * 60
+	return played_on_at(saved_unix, Time.get_unix_time_from_system(), bias_s)
+
+
+## played_on with the clock and the time zone (seconds east of UTC) passed in (pure).
+static func played_on_at(saved_unix: float, now_unix: float, bias_s: int) -> String:
+	if saved_unix <= 0.0:
+		return ""
+	var d: Dictionary = Time.get_datetime_dict_from_unix_time(int(saved_unix) + bias_s)
+	var n: Dictionary = Time.get_datetime_dict_from_unix_time(int(now_unix) + bias_s)
+	var day_saved: int = floori((saved_unix + bias_s) / 86400.0)
+	var day_now: int = floori((now_unix + bias_s) / 86400.0)
+	var clock: String = "%02d:%02d" % [int(d["hour"]), int(d["minute"])]
+	if day_saved == day_now:
+		# TRANSLATORS: Profiles page, last played: "Today, 19:30".
+		return TranslationServer.translate("Today, %s") % clock
+	if day_saved == day_now - 1:
+		# TRANSLATORS: Profiles page, last played: "Yesterday, 19:30".
+		return TranslationServer.translate("Yesterday, %s") % clock
+	var months: Array[String] = [TranslationServer.translate("Jan"), TranslationServer.translate("Feb"), TranslationServer.translate("Mar"),
+		TranslationServer.translate("Apr"), TranslationServer.translate("May"), TranslationServer.translate("Jun"), TranslationServer.translate("Jul"),
+		TranslationServer.translate("Aug"), TranslationServer.translate("Sep"), TranslationServer.translate("Oct"), TranslationServer.translate("Nov"),
+		TranslationServer.translate("Dec")]
+	var mon: String = months[clampi(int(d["month"]) - 1, 0, 11)]
+	if int(d["year"]) == int(n["year"]) and day_saved < day_now:
+		return "%d %s, %s" % [int(d["day"]), mon, clock]
+	return "%d %s %d" % [int(d["day"]), mon, int(d["year"])]
+
+
 ## "2:05 h" style play time (pure).
 static func hours(s: float) -> String:
 	var m: int = int(s / 60.0)
