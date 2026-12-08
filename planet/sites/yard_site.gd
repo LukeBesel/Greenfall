@@ -46,6 +46,7 @@ static func build(p_world: Node, p_prefab: SitePrefab, bench: Node3D) -> YardSit
 
 
 var _slots: Dictionary = {}  # anchor name -> Node3D
+var _night_t: float = 0.0
 var _shack: Node3D
 var _bench: Node3D
 
@@ -95,9 +96,9 @@ func _build(bench: Node3D) -> void:
 	(bits["bulb"] as Node3D).position = Vector3(0, 2.15, -0.4)
 	var lamp := SpotLight3D.new()
 	lamp.light_color = Color(1.0, 0.85, 0.65)
-	lamp.light_energy = 2.0
-	lamp.spot_range = 3.5
-	lamp.spot_angle = 50.0
+	lamp.spot_range = 5.0
+	lamp.spot_angle = 58.0
+	YardArt.night_light(lamp, 9.0)  # [art-bases] the bench's work light: a pool you can see at night
 	lamp.position = Vector3(0, 2.2, -0.4)
 	lamp.rotation_degrees = Vector3(-90, 0, 0)
 	shack.add_child(lamp)
@@ -144,8 +145,9 @@ func _build(bench: Node3D) -> void:
 		holder.add_child(sl)
 		var light := SpotLight3D.new()
 		light.light_color = Color(1.0, 0.82, 0.6)
-		light.spot_range = 12.0
-		light.spot_angle = 55.0
+		light.spot_range = 11.0
+		light.spot_angle = 62.0
+		YardArt.night_light(light, YardArt.LAMP_ENERGY)
 		light.shadow_enabled = i == 0
 		light.rotation_degrees = Vector3(-90, 0, 0)
 		holder.add_child(light)
@@ -154,8 +156,7 @@ func _build(bench: Node3D) -> void:
 			bits["street_light"] = light
 		else:
 			YardArt.street_lamp().into(sl, 0.15)
-			light.position.y = YardArt.LAMP_HEAD_Y - 0.12
-			light.light_energy = 2.6
+			light.position.y = YardArt.LAMP_HEAD_Y - 0.3
 			_extra_lamps.append(holder)
 	await BuildBudget.check("yard site")  # [v5load]
 	var gen_holder: Node3D = _slot("generator")
@@ -244,6 +245,12 @@ func _build(bench: Node3D) -> void:
 
 
 func _process(delta: float) -> void:
+	_night_t -= delta
+	if _night_t <= 0.0:  # [art-bases] lamps and machine lights follow the sun (YardArt.drive_night_lights)
+		_night_t = 0.25
+		var sky: Variant = world.get("sky_director") if world else null
+		if sky is SkyDirector and (sky as SkyDirector).sun:
+			YardArt.drive_night_lights(get_tree(), (sky as SkyDirector).sun.global_basis.z)
 	_poll -= delta
 	if _poll <= 0.0:
 		_poll = 1.0
@@ -351,9 +358,9 @@ static func bin_bay(dep: Vector3, bin: Vector3) -> Node3D:
 	var light := SpotLight3D.new()
 	light.name = "BayLight"
 	light.light_color = Color(1.0, 0.86, 0.62)
-	light.light_energy = 3.0
 	light.spot_range = 8.0
-	light.spot_angle = 50.0
+	light.spot_angle = 56.0
+	YardArt.night_light(light, 14.0)  # [art-bases] the bin bay's lamp: the brightest pool of the yard
 	light.position = Vector3(0, YardArt.LAMP_HEAD_Y - 0.12, 0)
 	light.rotation_degrees = Vector3(-72, -135, 0)
 	post.add_child(light)

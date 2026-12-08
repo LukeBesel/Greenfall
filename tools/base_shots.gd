@@ -49,6 +49,10 @@ static func run_dev(so: Node) -> void:
 	await DevHooks.wait_wall_for(6.0)
 	var w: Node = so.get("w")
 	var os_: OrbitSites = OrbitSites.of(w)
+	if DevHooks.has("base-shots-light-x"):  # test: every local light K times brighter (do the lamps reach the pad at all?)
+		for l: Node in tree.root.find_children("*", "Light3D", true, false):
+			if not (l is DirectionalLight3D):
+				(l as Light3D).light_energy *= DevHooks.get_f("base-shots-light-x", 4.0)
 	var top: int = 0
 	for s: String in stages:
 		top = maxi(top, int(s))
@@ -65,10 +69,23 @@ static func run_dev(so: Node) -> void:
 				var d: Array = VIEWS[v]
 				_stand(so, os_, d[0], d[1], float(d[2]), float(d[3]))
 				await DevHooks.wait_wall_for(4.0)
-				await RenderingServer.frame_post_draw
+				if DisplayServer.get_name() != "headless":
+					await RenderingServer.frame_post_draw
 				DevHooks.save_viewport("%s_s%d_%s_%s.png" % [prefix, st, v, tm])
 				await tree.process_frame
 				print("[base-shots] s%d %s %s" % [st, v, tm])
+	if DevHooks.has("base-shots-lights"):  # how many local lights the frame asks for (Compatibility draws 32, 8 per mesh)
+		var n_on: int = 0
+		var near: Array = []
+		var patch: Patch = w.get("patch")
+		for l: Node in tree.root.find_children("*", "Light3D", true, false):
+			if l is DirectionalLight3D or not (l as Light3D).is_visible_in_tree():
+				continue
+			n_on += 1
+			var d: float = (l as Light3D).global_position.distance_to(patch.global_position)
+			if d < 30.0:
+				near.append("%s/%s e=%.1f d=%.0f" % [l.get_parent().name, l.name, (l as Light3D).light_energy, d])
+		print("[base-shots] lights on: %d; within 30 m: %s" % [n_on, str(near)])
 	tree.quit()
 
 
@@ -88,16 +105,19 @@ static func _stage(w: Node, os_: OrbitSites, st: int) -> void:
 				YardBuilds.mark_built(id)
 				YardBuilds.events.built.emit(id)
 		4:
-			GameState.flags["signal_tower"] = 1
 			var tw: Node = w.get_node_or_null("SignalTower")
-			if tw and tw.has_method("_build"):
+			GameState.flags["signal_tower"] = maxi(1, int(DevHooks.get_f("base-shots-tower", 1.0)))
+			if tw:
 				tw.call("_build")
+				tw.call("_show_built")
 		5:
 			YardBuilds.mark_built("shuttle")
 			GameState.orbit["rocket_owned"] = true
 			os_._sync_rocket()
-	for r: Node in w.find_children("MachineReveal*", "", false, false):  # the build's reveal beam and name: not in these frames
-		r.queue_free()
+	if not DevHooks.has("base-shots-reveal"):  # the build's reveal pillar, trail and name: not in these frames
+		for r: Node in w.get_children():
+			if r is MachineReveal:
+				r.queue_free()
 
 
 static func _time(so: Node, t: float) -> void:

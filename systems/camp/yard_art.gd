@@ -51,7 +51,7 @@ const BRASS := Color(0.6, 0.57, 0.5, 0.0)
 const WARM := Color(1.0, 0.79, 0.54)
 const AMBER := Color(1.0, 0.7, 0.26)
 const MINT := Color(1.0, 0.86, 0.66)
-const CYAN := Color(1.0, 0.9, 0.76)
+const CYAN := Color(0.3, 0.235, 0.15)  # screens and light strips: a dim warm glow, never a white slab
 
 static var _mesh_cache: Dictionary = {}
 static var _mat_cache: Dictionary = {}
@@ -61,7 +61,10 @@ static var _mat_cache: Dictionary = {}
 
 ## Kit state for a wear value: >= 0.5 broken, >= 0.08 repaired, else restored (art/kit, docs/ART_KIT.md).
 static func state_for(wear: float) -> String:
-	return "broken" if wear >= 0.5 else ("repaired" if wear >= 0.08 else "restored")  # [art4] was 0.25: a working machine is used, not showroom-new
+	# [art-bases] 0.14: what the player builds new (Bot Bay, Locker, bins; wear 0.12) is "restored": clean
+	# paint, light edge wear, dirt from the ground. At "repaired" the shell white drew brown rust blots
+	# on every edge (art review A3-2, A3-4). The old town's things (lamps, lean-to; 0.15) stay "repaired".
+	return "broken" if wear >= 0.5 else ("repaired" if wear >= 0.14 else "restored")
 
 
 # --- Meshes ---------------------------------------------------------------------------------------
@@ -290,13 +293,46 @@ class Kit:
 			var ol := OmniLight3D.new()
 			ol.position = l[0]
 			ol.light_color = l[1]
-			ol.light_energy = l[2]
+			YardArt.night_light(ol, float(l[2]) * YardArt.KIT_LIGHT_X)
 			ol.omni_range = l[3]
 			ol.omni_attenuation = 1.6
 			ol.shadow_enabled = false
 			ol.visible = false
 			ol.set_meta("yard_light", true)
 			m.add_child(ol)
+
+
+# --- Night light ------------------------------------------------------------------------------------
+
+## [art-bases] The yard's lamps and machine lights at night. Rendered by night (tools/base_shots.sh)
+## the old energies (lamps 2.6, machine lights 0.2-0.9) left no pool on the moonlit pad at all: a
+## base was a dark shape with lit lenses. Now each light has a night energy that gives a warm pool
+## (docs/ART_DIRECTION.md 5: "pools of warm light at every lamp, bench and base"), and is turned
+## down to DAY_K of it while the sun is up where it stands, so the pools do not show at noon.
+const NIGHT_GROUP: StringName = &"yard_night_light"
+const LAMP_ENERGY: float = 13.0
+const KIT_LIGHT_X: float = 5.0
+const DAY_K: float = 0.12
+
+
+static func night_light(l: Light3D, energy: float) -> void:
+	l.set_meta("night_e", energy)
+	l.light_energy = energy
+	if not l.is_in_group(NIGHT_GROUP):
+		l.add_to_group(NIGHT_GROUP)
+
+
+## Sets every night light for the sun's direction (`to_sun`: unit vector toward the sun, world space).
+## On the globe "up" at a light is away from the planet's centre. Cheap: a few dozen lights.
+static func drive_night_lights(tree: SceneTree, to_sun: Vector3) -> void:
+	for n: Node in tree.get_nodes_in_group(NIGHT_GROUP):
+		var l: Light3D = n as Light3D
+		if l == null or not l.is_inside_tree() or not l.visible:
+			continue
+		var at: Vector3 = l.global_position
+		var up: Vector3 = at.normalized() if at.length() > 500.0 else Vector3.UP
+		var night: float = smoothstep(0.22, -0.04, to_sun.dot(up))
+		l.light_energy = float(l.get_meta("night_e", l.light_energy)) * lerpf(DAY_K, 1.0, night)
 
 
 # --- States ---------------------------------------------------------------------------------------
@@ -395,7 +431,8 @@ static func dress_board(bits: Dictionary, world: Node3D = null) -> void:
 		var lt: Light3D = bits.get("street_light") as Light3D
 		if lt:
 			lt.position.y = LAMP_HEAD_Y - 0.12
-			lt.light_energy = 2.6
+			lt.position.y = LAMP_HEAD_Y - 0.3  # under the lantern's base ring (it threw a round shadow straight down)
+			night_light(lt, LAMP_ENERGY)
 			var follow := func() -> void: set_powered(sl, lt.visible)
 			lt.visibility_changed.connect(follow)
 			follow.call()
@@ -820,7 +857,7 @@ static func bench_state(bench: Node3D, ok: bool, animate: bool) -> void:
 	var scraps: Node3D = body.get_node_or_null("Scraps") as Node3D
 	var up_xf: Transform3D = Transform3D.IDENTITY if ok else Transform3D(Basis.from_euler(Vector3(-0.32, 0.04, 0.1)), Vector3(0.1, -0.42, -0.2))
 	var dr_xf := Transform3D(Basis(), Vector3(-0.65, 0.54, 0.0)) if ok else Transform3D(Basis.from_euler(Vector3(0.5, 0.0, 0.22)), Vector3(-0.62, 0.42, 0.34))
-	set_wear(body, 0.12 if ok else 0.72)
+	set_wear(body, 0.15 if ok else 0.72)  # [art-bases] old-town furniture Lumi mended: "repaired" (used), not a new machine
 	set_powered(body, ok)
 	if scraps:
 		scraps.visible = not ok
@@ -1019,7 +1056,7 @@ static func _wheelie() -> Dictionary:
 	# its lid thrown back; and the tech bolted on later: a sensor pod on a bracket with its cable
 	# (dark: nothing is lit until the yard has power).
 	var k := Kit.new()
-	var col: Color = Color(0.2, 0.31, 0.27)
+	var col: Color = ENAMEL_D  # [art-bases] the dented bin found at landing is old-town street furniture
 	var patch := Color(0.6, 0.6, 0.56)
 	var w: float = 0.86
 	var d: float = 0.92
@@ -1074,7 +1111,7 @@ static func _wheelie() -> Dictionary:
 
 static func _skip(l: int) -> Dictionary:
 	var smart: bool = l >= 5
-	var body_col: Color = Color(0.86, 0.87, 0.86) if smart else Color(0.2, 0.34, 0.29)
+	var body_col: Color = CREAM if smart else TEAL  # [art-bases] Settler livery (was a green skip)
 	var trim: Color = TEAL if smart else YELLOW
 	var k := Kit.new()
 	var w: float = 2.6
@@ -2043,15 +2080,15 @@ static func bot_bay() -> Kit:
 	k.cyl(0.045, 0.016, Vector3(-0.94, 1.66, -1.04), STEEL, Vector3(90, 0, 0), 0.004, 8)
 	k.box(Vector3(0.03, 0.3, 0.02), Vector3(-0.66, 1.48, -1.04), WOOD, Vector3.ZERO, 0.006)
 	k.box(Vector3(0.13, 0.05, 0.04), Vector3(-0.66, 1.64, -1.035), GUNMETAL, Vector3.ZERO, 0.008)
-	k.ring(0.1, 0.016, Vector3(-0.38, 1.5, -1.035), ORANGE)
+	k.ring(0.1, 0.016, Vector3(-0.38, 1.5, -1.035), STEEL)
 	k.vent(0.44, 0.28, Vector3(0.75, 0.62, -1.066), TEAL_D, Vector3.ZERO, 4)
 	k.decal("logo", Vector2(0.4, 0.4), Vector3(0.0, 2.05, -1.066))
 	# the arm, folded on its wall bracket: shoulder, two links with a hose, a gripper
 	k.box(Vector3(0.24, 0.24, 0.1), Vector3(0.62, 1.7, -1.03), GUNMETAL, Vector3.ZERO, 0.02)
 	k.cyl(0.085, 0.14, Vector3(0.62, 1.7, -0.93), DARK, Vector3(90, 0, 0), 0.02, 12)
-	k.box(Vector3(0.09, 0.56, 0.09), Vector3(0.75, 1.47, -0.9), ORANGE, Vector3(0, 0, 28), 0.02)
+	k.box(Vector3(0.09, 0.56, 0.09), Vector3(0.75, 1.47, -0.9), CREAM, Vector3(0, 0, 28), 0.02)
 	k.cyl(0.065, 0.13, Vector3(0.88, 1.23, -0.9), DARK, Vector3(90, 0, 0), 0.015, 12)
-	k.box(Vector3(0.075, 0.46, 0.075), Vector3(0.74, 1.1, -0.9), ORANGE, Vector3(0, 0, -36), 0.016)
+	k.box(Vector3(0.075, 0.46, 0.075), Vector3(0.74, 1.1, -0.9), CREAM, Vector3(0, 0, -36), 0.016)
 	k.cyl(0.045, 0.08, Vector3(0.6, 0.93, -0.9), GUNMETAL, Vector3(0, 0, -36), 0.01, 10)
 	for s: float in [-1.0, 1.0]:
 		k.box(Vector3(0.02, 0.1, 0.035), Vector3(0.57 + s * 0.035, 0.86, -0.9), STEEL, Vector3(0, 0, -36 + s * 14.0), 0.005)
@@ -2061,18 +2098,18 @@ static func bot_bay() -> Kit:
 	for z: float in [-1.1, -0.2, 0.7]:
 		k.ibeam_x(Vector3(0, 2.5, z), 2.76, 0.12, 0.1, TEAL)
 	k.corrugated(Vector2(2.96, 2.0), Vector3(0, 2.585, -0.2), galv.darkened(0.06), Vector3.ZERO, 0.18)
-	k.cyl(0.13, 2.5, Vector3(0, 2.36, 0.74), GUNMETAL, Vector3(0, 0, 90), 0.02, 12)
+	k.cyl(0.13, 2.5, Vector3(0, 2.36, 0.74), TEAL_D, Vector3(0, 0, 90), 0.02, 12)
 	for s: float in [-1.0, 1.0]:
 		k.box(Vector3(0.03, 0.34, 0.3), Vector3(s * 1.26, 2.36, 0.76), TEAL_D, Vector3.ZERO, 0.008)
 	for i: int in 2:
-		k.box(Vector3(2.44, 0.085, 0.016), Vector3(0, 2.18 - i * 0.09, 0.84), CREAM.darkened(0.14), Vector3.ZERO, 0.004)
+		k.box(Vector3(2.44, 0.085, 0.016), Vector3(0, 2.18 - i * 0.09, 0.84), ORANGE, Vector3.ZERO, 0.004)  # [art-bases] the bay's one service-orange band: the shutter's two slats
 	k.box(Vector3(2.44, 0.03, 0.03), Vector3(0, 2.05, 0.84), GUNMETAL, Vector3.ZERO, 0.006)
 	# Runway beam and chain hoist over the pad.
-	k.ibeam_z(Vector3(0, 2.38, -0.2), 1.76, 0.12, 0.09, YELLOW)
+	k.ibeam_z(Vector3(0, 2.38, -0.2), 1.76, 0.12, 0.09, TEAL_D)
 	k.box(Vector3(0.2, 0.1, 0.24), Vector3(0, 2.28, 0.0), GUNMETAL, Vector3.ZERO, 0.015)
 	for s: float in [-1.0, 1.0]:
 		k.cyl(0.035, 0.03, Vector3(s * 0.07, 2.36, 0.0), STEEL, Vector3(0, 0, 90), 0.006, 10)
-	k.box(Vector3(0.17, 0.2, 0.17), Vector3(0, 2.14, 0.0), ORANGE, Vector3.ZERO, 0.03)
+	k.box(Vector3(0.17, 0.2, 0.17), Vector3(0, 2.14, 0.0), CREAM, Vector3.ZERO, 0.03)
 	k.chain(Vector3(0, 2.04, 0.0), Vector3(0, 1.72, 0.0))
 	k.chain(Vector3(0.07, 2.08, 0.05), Vector3(0.07, 1.4, 0.05))
 	k.box(Vector3(0.06, 0.08, 0.04), Vector3(0, 1.68, 0.0), GUNMETAL, Vector3.ZERO, 0.012)
@@ -2112,7 +2149,23 @@ static func bot_bay() -> Kit:
 	k.glow_box(Vector3(0.14, 0.03, 0.01), Vector3(0.95, 0.38, -0.798), CYAN)
 	k.box(Vector3(0.06, 0.03, 1.7), Vector3(1.08, 0.215, -0.1), DARK, Vector3.ZERO, 0.008)
 	k.cable([Vector3(1.28, 0.25, 0.8), Vector3(1.12, 0.24, 0.72), Vector3(1.08, 0.24, 0.6)], 0.02)
-	k.light(Vector3(0, 1.9, 0.9), CYAN, 0.3, 2.2)
+	# [art-bases] The bay is where every robot is made: it is lit inside (a strip lamp under the middle
+	# roof bow, on whenever the bay has power) and a rack on the left wall holds the parts robots are
+	# made of: two wheels, two shell domes, a drive unit. So the mouth is never a dark hole and you
+	# can tell what comes out of it.
+	k.box(Vector3(1.0, 0.05, 0.14), Vector3(0, 2.41, -0.5), TEAL_D, Vector3.ZERO, 0.01)
+	k.glow_box(Vector3(0.9, 0.02, 0.09), Vector3(0, 2.38, -0.5), WARM)
+	k.light(Vector3(0, 2.1, -0.3), WARM, 0.55, 3.8)
+	for y: float in [0.82, 1.42]:
+		k.box(Vector3(0.26, 0.03, 1.3), Vector3(-1.07, y, -0.35), TEAL_D, Vector3.ZERO, 0.006)
+	for z: float in [-0.72, -0.36]:
+		k.cyl(0.15, 0.1, Vector3(-1.07, 0.985, z), RUBBER, Vector3(0, 0, 90), 0.03, 12)
+		k.cyl(0.07, 0.11, Vector3(-1.07, 0.985, z), STEEL, Vector3(0, 0, 90), 0.0, 8)
+	k.box(Vector3(0.2, 0.2, 0.3), Vector3(-1.07, 0.935, 0.02), TEAL_D, Vector3.ZERO, 0.03)
+	k.cyl(0.05, 0.06, Vector3(-1.07, 0.935, 0.2), STEEL, Vector3(90, 0, 0), 0.01, 10)
+	for z: float in [-0.7, -0.22]:
+		k.dome(0.17, 0.2, Vector3(-1.07, 1.435, z), "paint", CREAM)
+	k.light(Vector3(0, 1.9, 0.9), WARM, 0.3, 2.2)
 	return k
 
 
