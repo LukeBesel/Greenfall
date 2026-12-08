@@ -161,8 +161,9 @@ static func ark_step() -> int:
 static func globe_line() -> String:
 	if not ark_unlocked():
 		var next: Dictionary = {}
+		var held: bool = Homeward.finale_closed()  # [qa] the held finale milestone is no "next" (check)
 		for ms: Dictionary in milestones():
-			if not is_done(str(ms["id"])):
+			if not is_done(str(ms["id"])) and not (held and bool(ms.get("finale", false))):
 				next = ms
 				break
 		if done_list().is_empty() or next.is_empty():

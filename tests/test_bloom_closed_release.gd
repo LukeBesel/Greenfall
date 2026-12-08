@@ -72,6 +72,11 @@ func test_the_milestone_waits_while_the_next_planet_is_closed() -> void:
 	assert_null(_cradle_film(), "The Cradle Answers does not play")
 	assert_false(CradleAnswers.playing, "no Cradle film running")
 	assert_false(Homeward.answered(), "the Cradle's answer is not marked heard")
+	for id: String in ["first_meadow", "thriving_district", "green_shoots"]:
+		if not Bloom.is_done(id):
+			Bloom.done_list().append(id)
+	assert_false(Bloom.globe_line().ends_with(TranslationServer.translate("Verdance Bloom")),
+		"the map's line does not name the held milestone as next ('%s')" % Bloom.globe_line())
 
 
 func test_an_old_save_with_the_milestone_plays_no_off_planet_film() -> void:
