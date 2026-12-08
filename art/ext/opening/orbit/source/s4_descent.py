@@ -12,7 +12,7 @@ import bpy
 import orbit_common as C
 import orbit_textures as T
 from mathutils import Vector
-from PIL import Image
+from PIL import Image, ImageFilter
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(C.SCRATCH, "key_descent.jpg")
 W = int(sys.argv[2]) if len(sys.argv) > 2 else 1920
@@ -40,12 +40,12 @@ def coast_map(N=2048):
 	near = np.exp(-(((X + 0.10) / 0.075) ** 2 + (Y / 0.17) ** 2)) * (e > 0.004)
 	blocks = T.fbm((X * 70, Y * 70, np.zeros_like(X)), 1.0, 2, 14, billow=True)
 	streets = (np.abs(((X * 0.8 + Y * 0.6) * 150) % 1 - 0.5) < 0.42) & (np.abs(((X * -0.6 + Y * 0.8) * 110) % 1 - 0.5) < 0.40)
-	town = np.clip(near * 1.5 * (0.5 + 1.4 * blocks) * (0.6 + 0.4 * streets), 0, 1)
+	town = np.clip(near * 1.5 * (0.5 + 1.4 * blocks) * (0.8 + 0.2 * streets), 0, 1)
 	land = T.mixc(land, T.srgb("#9d8b7c"), town * 0.85)
 	drifts = T.sstep(0.1, 0.4, T.fbm(p, 7.0, 4, 15)) * np.clip(near * 2.5, 0, 1) * 0.5     # pale drifts of trash round the town
 	land = T.mixc(land, T.srgb("#b3a48f"), drifts)
 	depth = np.clip(-e / 0.25, 0, 1)
-	water = T.mixc(T.srgb("#4d5c58"), T.srgb("#27343a"), depth ** 0.5)
+	water = T.mixc(T.srgb("#72786c"), T.srgb("#535d55"), depth ** 0.5)
 	alb = np.where(sea[..., None], water, land)
 	# the harbour: two straight moles with an offset gap, and three piers inside them
 	from PIL import ImageDraw
@@ -59,7 +59,11 @@ def coast_map(N=2048):
 	for yy in (-0.07, -0.02, 0.03, 0.08):
 		dr.line([px(-0.130, yy), px(-0.195, yy)], fill=255, width=3)
 	bw = (np.asarray(mk) > 0) & sea
-	alb[bw] = T.srgb("#94857a")
+	alb[bw] = T.srgb("#a09385")
+	# distance: everything drifts toward the haze colour and loses its hard edges
+	alb = alb * 0.62 + T.srgb("#b3a08c") * 0.38
+	a8 = Image.fromarray((np.clip(alb, 0, 1) * 255 + 0.5).astype(np.uint8)).filter(ImageFilter.GaussianBlur(N / 2048 * 1.6))
+	alb = np.asarray(a8, np.float32) / 255.0
 	return np.clip(alb, 0, 1).astype(np.float32), sea.astype(np.float32)
 
 
@@ -75,10 +79,10 @@ alb, sea = coast_map(2048)
 gm = bpy.data.materials.new("coast"); gm.use_nodes = True; nt = gm.node_tree; b = nt.nodes["Principled BSDF"]
 ta = nt.nodes.new("ShaderNodeTexImage"); ta.image = C.np_image("coast_alb", alb); ta.extension = 'EXTEND'
 ts = nt.nodes.new("ShaderNodeTexImage"); ts.image = C.np_image("coast_sea", sea, 'Non-Color'); ts.extension = 'EXTEND'
-rg = nt.nodes.new("ShaderNodeMapRange"); rg.inputs[3].default_value = 0.92; rg.inputs[4].default_value = 0.30
+rg = nt.nodes.new("ShaderNodeMapRange"); rg.inputs[3].default_value = 0.92; rg.inputs[4].default_value = 0.62
 nt.links.new(ts.outputs[0], rg.inputs[0]); nt.links.new(rg.outputs[0], b.inputs["Roughness"])
 nt.links.new(ta.outputs[0], b.inputs["Base Color"])
-nt.links.new(ta.outputs[0], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = float(os.environ.get("SKYLIT", "0.45"))
+nt.links.new(ta.outputs[0], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = float(os.environ.get("SKYLIT", "0.7"))
 ground = C.prim('box', "coast", gm, scale=(GROUND, GROUND, 1.0), loc=(0, 0, -0.5))
 far = C.prim('box', "far", C.mat_plain("far", "#6a5847", 0.9), scale=(GROUND * 8, GROUND * 8, 1.0), loc=(0, 0, -2.0))
 me = ground.data; uvl = me.uv_layers.new(name="UVMap")
@@ -144,7 +148,7 @@ em = nt.nodes.new("ShaderNodeEmission"); nt.links.new(ramp.outputs[2], em.inputs
 st = nt.nodes.new("ShaderNodeMath"); st.operation = 'MULTIPLY'; st.inputs[1].default_value = float(os.environ.get("HEAT", "7.0"))
 nt.links.new(pw.outputs[0], st.inputs[0]); nt.links.new(st.outputs[0], em.inputs[1])
 o = nt.nodes.new("ShaderNodeOutputMaterial"); nt.links.new(em.outputs[0], o.inputs["Volume"])
-cushion = C.prim('sphere', "heat", hm, loc=base + vel * 0.28, scale=(2.35, 2.35, 0.95), seg=32)
+cushion = C.prim('sphere', "heat", hm, loc=base + vel * 0.10, scale=(2.2, 2.2, 0.62), seg=32)
 cushion.rotation_euler = q.to_euler()
 ld = bpy.data.lights.new("heat", 'POINT'); ld.energy = 2600; ld.color = (1.0, 0.5, 0.2); ld.shadow_soft_size = 0.8
 lo = C.link(bpy.data.objects.new("heat", ld)); lo.location = base + vel * 0.9
@@ -163,9 +167,10 @@ ml = nt.nodes.new("ShaderNodeMath"); ml.operation = 'MULTIPLY'; nt.links.new(dn.
 vs = nt.nodes.new("ShaderNodeVolumeScatter"); vs.inputs["Color"].default_value = (0.5, 0.48, 0.46, 1)
 nt.links.new(ml.outputs[0], vs.inputs["Density"])
 o = nt.nodes.new("ShaderNodeOutputMaterial"); nt.links.new(vs.outputs[0], o.inputs["Volume"])
-TL = 46.0
-trail = C.prim('cyl', "trail", tm, loc=P - vel * (C.POD_H / 2 + 0.3 + TL / 2), scale=(1, 1, TL), r1=0.5, r2=1.5, seg=24)
-trail.rotation_euler = q.to_euler()
+if os.environ.get('TRAIL'):
+	TL = 46.0
+	trail = C.prim('cyl', "trail", tm, loc=P - vel * (C.POD_H / 2 + 0.3 + TL / 2), scale=(1, 1, TL), r1=0.5, r2=1.5, seg=24)
+	trail.rotation_euler = q.to_euler()
 
 # --- light: a low warm sun, and a sky that is dark slate above and warm haze at the horizon
 C.sun((-0.80, 0.52, 0.42), 6.5, (1.0, 0.84, 0.66), 1.0)      # low and ahead: the cloud tops are rim-lit, the sea glints
