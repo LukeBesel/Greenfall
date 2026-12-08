@@ -415,8 +415,9 @@ func _build() -> void:
 	_part(_float, "thruster")
 	var hover_light := OmniLight3D.new()
 	hover_light.light_color = glow
-	hover_light.light_energy = 0.7  # [hero] tight glow: light the ground, not the whole bot
-	hover_light.omni_range = 0.9
+	hover_light.light_energy = 0.55  # [a1] a wide soft pool (was 0.7 over 0.9 m: a hard dot at his feet)
+	hover_light.omni_range = 2.4
+	hover_light.omni_attenuation = 1.6
 	hover_light.position = Vector3(0, 0.06, 0)
 	hover_light.shadow_enabled = false
 	hover_light.light_cull_mask = 0xFFFFF & ~(1 << 18)  # [fauna2] not on animals (FaunaRig.LAYER): no cyan cats
@@ -477,6 +478,8 @@ func _build() -> void:
 	_part(_head, _slot(v, "ears"), _pivot(_slot(v, "ears")) - _pivot("head"), SIDE_REMAP)
 	_part(_head, _slot(v, "visor"), _pivot(_slot(v, "visor")) - _pivot("head"))
 	_make_anchors()
+	_make_stencil()
+	_make_ground()
 	call_deferred("_find_sun")
 	_build_accessories(v)
 	# Tractor beam from the right claw: a cone of scrolling energy rings (tractor_beam shader)
@@ -878,6 +881,7 @@ func _process(delta: float) -> void:
 		var open: float = (0.5 + 0.5 * sin(s * 1.5)) if _scoop_amt > 0.1 else lerpf(0.2, 0.9, _hold)
 		open = lerpf(open, 0.55 + 0.15 * sin(_t * 5.5), pet_e)
 		f.rotation = Vector3(-dir.y, dir.x, 0) * open * 0.6
+	_update_ground(delta)
 	_update_beam(delta)
 	_update_hopper(delta)
 	_update_accessories(delta)
@@ -1000,6 +1004,110 @@ func _make_anchors() -> void:
 			parent = _arm_l.get_meta("wrist")
 		parent.add_child(a)
 		_anchors[n] = a
+
+
+## [a1] His unit number, stencilled in graphite on the raised plate at the back of the helmet (the
+## film is "The Fall of LM-1"; docs/ART_DIRECTION.md: one stencil per Settler machine). Position
+## and tilt of the plate: printed by build_aurora.py ("back plate centre").
+const STENCIL_AT := Vector3(0.0, 0.512, 0.3075)
+const STENCIL_TILT := -0.334
+func _make_stencil() -> void:
+	var l: Label3D = Mats.stencil("LM-1", 84, Color(0.17, 0.176, 0.19, 0.9))
+	l.name = "stencil"
+	l.position = STENCIL_AT
+	l.rotation.x = STENCIL_TILT
+	l.layers = 1 | HERO_LAYER
+	_head.add_child(l)
+
+
+## [a1] Where he meets the ground (art review: "a hard cyan dot at day, nothing at night, no soft
+## shadow in shade"): a soft dark patch under him and a wide soft pool of his hover light on top of
+## it. Both are flat discs just above the ground that follow the hop (they stay on the ground, fade
+## and spread as he rises). The hover lamp itself (_build) is wide and soft, not a spot.
+var _ground: Node3D
+var _shade_mat: StandardMaterial3D
+var _pool_mat: StandardMaterial3D
+static var _disc_tex: GradientTexture2D
+const GROUND_Y := 0.035
+func _make_ground() -> void:
+	if _disc_tex == null:
+		var g := Gradient.new()
+		g.offsets = PackedFloat32Array([0.0, 0.35, 0.7, 1.0])
+		g.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 1, 1, 0.62), Color(1, 1, 1, 0.16), Color(1, 1, 1, 0)])
+		_disc_tex = GradientTexture2D.new()
+		_disc_tex.gradient = g
+		_disc_tex.fill = GradientTexture2D.FILL_RADIAL
+		_disc_tex.fill_from = Vector2(0.5, 0.5)
+		_disc_tex.fill_to = Vector2(1.0, 0.5)
+		_disc_tex.width = 64
+		_disc_tex.height = 64
+	_ground = Node3D.new()
+	_ground.name = "ground"
+	_ground.position = Vector3(0, GROUND_Y, 0)
+	add_child(_ground)
+	var q := PlaneMesh.new()
+	q.size = Vector2(1.0, 1.0)
+	_shade_mat = StandardMaterial3D.new()
+	_shade_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_shade_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_shade_mat.albedo_texture = _disc_tex
+	_shade_mat.albedo_color = Color(0.03, 0.035, 0.05, 0.5)
+	_shade_mat.render_priority = -2
+	_pool_mat = StandardMaterial3D.new()
+	_pool_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_pool_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_pool_mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	_pool_mat.albedo_texture = _disc_tex
+	_pool_mat.render_priority = -1
+	for spec: Array in [["shade", _shade_mat, 1.25], ["pool", _pool_mat, 1.9]]:
+		var mi := MeshInstance3D.new()
+		mi.name = spec[0]
+		mi.mesh = q
+		mi.material_override = spec[1]
+		mi.scale = Vector3.ONE * float(spec[2])
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_ground.add_child(mi)
+		if spec[0] == "pool":
+			mi.position.y = 0.004
+
+
+## The discs lie on whatever is really under him: one ray down from his body each frame finds the
+## floor (a pad deck, a kerb, a bale: the drawn ground is often not at the model's origin), so they
+## stay down through a hop, and fade and spread with his height over it.
+var _floor_d: float = 0.0     # how far below the model's origin the floor is (m)
+var _floor_n := Vector3.UP    # its normal, in the model's space
+func _update_ground(delta: float) -> void:
+	if _ground == null or not is_inside_tree():
+		return
+	var up: Vector3 = global_basis.y.normalized()
+	var from: Vector3 = global_position + up * 0.3
+	var q := PhysicsRayQueryParameters3D.create(from, global_position - up * 4.0)
+	q.collide_with_areas = false
+	var body: Node = get_parent()
+	if body is CollisionObject3D:
+		q.exclude = [(body as CollisionObject3D).get_rid()]
+	var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(q)
+	var d_to: float = 0.0
+	var n_to := Vector3.UP
+	if not hit.is_empty():
+		d_to = (global_position - (hit["position"] as Vector3)).dot(up)
+		n_to = (global_basis.inverse() * (hit["normal"] as Vector3)).normalized()
+	# a step in the floor is taken quickly, never popped
+	_floor_d = lerpf(_floor_d, d_to, clampf(delta * 30.0, 0.0, 1.0))
+	_floor_n = _floor_n.lerp(n_to, clampf(delta * 12.0, 0.0, 1.0)).normalized()
+	_ground.position = Vector3(0, GROUND_Y - _floor_d, 0)
+	if absf(_floor_n.y) < 0.999:
+		_ground.basis = Basis(Quaternion(Vector3.UP, _floor_n))
+	else:
+		_ground.basis = Basis.IDENTITY
+	var h: float = maxf(0.0, _floor_d)   # at rest about his ride height; more in a hop
+	var k: float = 1.0 / (1.0 + maxf(0.0, h - 0.3) * 1.6)
+	var glow: Color = _ring_mat.emission
+	var e: float = clampf(_ring_mat.emission_energy_multiplier / RING_E, 0.4, 2.2) * (0.0 if sleeping else 1.0)
+	_pool_mat.albedo_color = Color(glow.r * 0.3 * e * k, glow.g * 0.3 * e * k, glow.b * 0.3 * e * k, 1.0)
+	_shade_mat.albedo_color.a = 0.5 * k
+	(_ground.get_child(0) as Node3D).scale = Vector3.ONE * 1.25 * (1.0 + maxf(0.0, h - 0.3) * 0.5)
+	(_ground.get_child(1) as Node3D).scale = Vector3.ONE * 1.9 * (1.0 + maxf(0.0, h - 0.3) * 0.8)
 
 
 func _make_beacon() -> void:

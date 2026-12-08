@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # [a1] One staged render of everything about Lumi: studio views, the six designs and every Locker
 # part choice (tools/hero/lineup.tscn), the play camera by day / dusk / night, the film shots he is in, the title screen.
-# Usage: tools/hero/stage_render.sh OUTDIR [studio designs play film title]
+# Usage: tools/hero/stage_render.sh OUTDIR [studio designs play workers film title]
 # Software GL, one render at a time (each tool takes /tmp/gf-render.lock). About 40 minutes for all.
 cd "$(dirname "$0")/../.."
 OUT="${1:?outdir}"; shift || true
-SETS="${*:-studio designs play film title}"
+SETS="${*:-studio designs play workers film title}"
 mkdir -p "$OUT"
 gl() { # name, scene-or-empty, resolution, args...
   local name="$1" scene="$2" res="$3"; shift 3
@@ -27,6 +27,11 @@ for s in $SETS; do
       mkdir -p "$OUT/play"
       TIMEOUT=1500 gl play "" 960x540 --quality=0 --orbit --no-intro --no-hud --life-tour="$OUT/play/p" --life-tour-start=${YARD_START:-105} \
         --life-tour-stops="0,0,0,0.5,8;0,0,0,0.735,8;0,0,0,0.0,8;0,0,150,0.5,8,3.2,-0.3;0,0,150,0.735,8,3.2,-0.3;0,0,150,0.0,8,3.2,-0.3;0,0,-40,0.5,8,3.2,-0.3" --quit-after=100000 ;;
+    workers)
+      # the play camera by a Scoopie and a Haul Bug at work: noon, dusk, night (Lumi stands beside them)
+      mkdir -p "$OUT/workers"
+      TIMEOUT=1500 gl workers "" 960x540 --quality=0 --orbit --no-intro --no-hud --robots=${WORKERS:-scoopie:2,haulbug:2} --crew-tour="$OUT/workers/w" --crew-tour-start=${YARD_START:-105} \
+        --crew-tour-stops="0,0.5,7,4.5,-0.32;0,0.735,7,4.5,-0.32;0,0.0,7,4.5,-0.32;2,0.5,7,4.5,-0.32;2,0.735,7,4.5,-0.32;2,0.0,7,4.5,-0.32" --quit-after=100000 ;;
     film)
       # the shots Lumi is in (film seconds from data/intro_shots.json: tend 21.5-29.7, seal 49.5-55, voice 94.5-100.8)
       for sh in tend:29.5 seal:54.8; do
