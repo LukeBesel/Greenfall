@@ -1318,7 +1318,7 @@ msgstr "离另一个水箱太近"
 msgid "Water Tank placed. Waterers nearby will refill here."
 msgstr "水箱已放置。附近的浇水机器人会来这里补水。"
 
-#: robots/water_net.gd:308 ui/hotbar.gd:28
+#: robots/water_net.gd:308 ui/hotbar.gd:39
 msgid "WATER"
 msgstr "水"
 
@@ -2279,7 +2279,7 @@ msgstr "我们会回来的"
 msgid "%d achievements unlocked. See them in the Codex ({open_codex})."
 msgstr "已解锁 %d 个成就。在图鉴（{open_codex}）里查看。"
 
-#: systems/achievements.gd:178 ui/notify_stack.gd:38 ui/subtitles.gd:446
+#: systems/achievements.gd:178 ui/notify_stack.gd:40 ui/subtitles.gd:446
 msgid "Achievement: %s. %s"
 msgstr "成就：%s。%s"
 
@@ -3459,7 +3459,7 @@ msgstr "退出"
 msgid "Close"
 msgstr "关闭"
 
-#: tools/walk_map.gd:69 ui/hud.gd:429
+#: tools/walk_map.gd:69 ui/hud.gd:510
 msgid "%s  BASE"
 msgstr "%s  基地"
 
@@ -4188,14 +4188,6 @@ msgstr "新委托即将到来"
 msgid "Claim"
 msgstr "领取"
 
-#: ui/core_meter.gd:22
-msgid "BLOOM CORE"
-msgstr "绽放核心"
-
-#: ui/core_meter.gd:42
-msgid "BLOOM CORE   %d%%"
-msgstr "绽放核心   %d%%"
-
 #: ui/cosmetics_panel.gd:35
 msgid "DESIGNS"
 msgstr "外观"
@@ -4293,15 +4285,15 @@ msgstr "{interact}  [k]/ Esc  [/k]关闭"
 msgid "M E M O R Y   S H A R D   ·   %s"
 msgstr "记 忆 碎 片   ·   %s"
 
-#: ui/event_hud.gd:127
+#: ui/event_hud.gd:185
 msgid "STREAK"
 msgstr "连击"
 
-#: ui/event_hud.gd:192
+#: ui/event_hud.gd:261
 msgid "REQUEST READY  ·  claim it at the workbench"
 msgstr "委托已就绪  ·  到工作台领取"
 
-#: ui/event_hud.gd:192
+#: ui/event_hud.gd:261
 msgid "%d REQUESTS READY  ·  claim them at the workbench"
 msgstr "%d 个委托已就绪  ·  到工作台领取"
 
@@ -4729,19 +4721,23 @@ msgstr "目标完成  ·  %s%s"
 msgid "+%s seeds"
 msgstr "+%s 种子"
 
-#: ui/hotbar.gd:26
+#: ui/hotbar.gd:37
 msgid "SCOOP"
 msgstr "铲子"
 
-#: ui/hotbar.gd:27
+#: ui/hotbar.gd:38
 msgid "PLANT"
 msgstr "种植"
 
-#: ui/hotbar.gd:281
+#: ui/hotbar.gd:281 ui/list_detail.gd:721
+msgid "Level"
+msgstr "等级"
+
+#: ui/hotbar.gd:291
 msgid "+%d XP"
 msgstr "+%d 经验"
 
-#: ui/hotbar.gd:291
+#: ui/hotbar.gd:301
 msgid "CORE %d%%"
 msgstr "核心 %d%%"
 
@@ -4833,64 +4829,64 @@ msgstr ""
 msgid "All built"
 msgstr "已全部建成"
 
-#: ui/hud.gd:88
+#: ui/hud.gd:105
 msgid "Lumi reached level %d%s"
 msgstr "Lumi 达到了 %d 级%s"
 
-#: ui/hud.gd:185
+#: ui/hud.gd:207
 msgid "OLD TOWN   0%"
 msgstr "老城区   0%"
 
-#: ui/hud.gd:369
+#: ui/hud.gd:446
 msgid "WREN SIGNAL   %d%%"
 msgstr "WREN 信号   %d%%"
 
-#: ui/hud.gd:425
+#: ui/hud.gd:506
 msgid "HEX  %d%% CLEAR"
 msgstr "六角格  已清理 %d%%"
 
-#: ui/hud.gd:445
+#: ui/hud.gd:526
 msgid "CARRYING %d/%d"
 msgstr "携带 %d/%d"
 
-#: ui/hud.gd:500
+#: ui/hud.gd:599
 msgid "HEX  CLEAR"
 msgstr "六角格  已清理"
 
-#: ui/hud.gd:504
+#: ui/hud.gd:603
 msgid "HEX  %s"
 msgstr "六角格  %s"
 
-#: ui/hud.gd:507
+#: ui/hud.gd:606
 msgid "  SUSTAIN %d%%"
 msgstr "  稳定 %d%%"
 
-#: ui/hud.gd:509
+#: ui/hud.gd:608
 msgid "  THIRSTY"
 msgstr "  缺水"
 
 #. %s is the interact key or pad button glyph (E / A).
-#: ui/hud.gd:539
+#: ui/hud.gd:638
 msgid "%s   pick up bale"
 msgstr "%s   拿起捆包"
 
-#: ui/hud.gd:540
+#: ui/hud.gd:639
 msgid "%s   dig up part"
 msgstr "%s   挖出零件"
 
-#: ui/hud.gd:541
+#: ui/hud.gd:640
 msgid "%s   read memory shard"
 msgstr "%s   阅读记忆碎片"
 
-#: ui/hud.gd:542
+#: ui/hud.gd:641
 msgid "%s   pick up the seed tin"
 msgstr "%s   拿起种子罐"
 
-#: ui/hud.gd:543
+#: ui/hud.gd:642
 msgid "%s   set bale down"
 msgstr "%s   放下捆包"
 
-#: ui/hud.gd:544
+#: ui/hud.gd:643
 msgid "%s   workbench"
 msgstr "%s   工作台"
 
@@ -5007,10 +5003,6 @@ msgstr "需要   %s"
 #: ui/list_detail.gd:702
 msgid "You can buy this now!"
 msgstr "现在可以买了！"
-
-#: ui/list_detail.gd:721
-msgid "Level"
-msgstr "等级"
 
 #: ui/list_detail.gd:722
 msgid "Now"
@@ -16660,6 +16652,12 @@ msgstr "资金耗尽时，那座龙门吊把采矿船队拆成了废铁。方舟
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了，{name}。我们把它平了。"
+
+#~ msgid "BLOOM CORE"
+#~ msgstr "绽放核心"
+
+#~ msgid "BLOOM CORE   %d%%"
+#~ msgstr "绽放核心   %d%%"
 
 #~ msgid "While you were away, your robots earned %s cubes."
 #~ msgstr "你不在的时候，机器人赚了 %s 个方块。"
