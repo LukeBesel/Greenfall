@@ -76,9 +76,7 @@ func start() -> void:
 	rect.set_anchors_preset(Control.PRESET_FULL_RECT)
 	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	mask = ShaderMaterial.new()
-	var sh := Shader.new()
-	sh.code = MASK_SHADER
-	mask.shader = sh
+	mask.shader = ShaderWarmup.shared_shader(MASK_SHADER)  # [stutter] one compile per session, warmed at load
 	rect.material = mask
 	_layer.add_child(rect)
 	cam.current = true

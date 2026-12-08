@@ -513,8 +513,7 @@ func _make_cube() -> Node3D:
 func _make_holo() -> Node3D:
 	var root := Node3D.new()
 	_props.add_child(root)
-	var sh := Shader.new()
-	sh.code = """shader_type spatial;
+	var sh: Shader = ShaderWarmup.shared_shader("""shader_type spatial;
 render_mode unshaded, blend_add, depth_draw_never, cull_disabled;
 uniform vec4 col : source_color = vec4(0.3, 0.88, 1.0, 1.0);
 varying vec3 lp;
@@ -533,7 +532,7 @@ void fragment() {
 	EMISSION = col.rgb * a * 1.4;
 	ALPHA = clamp(a, 0.0, 1.0);
 }
-"""
+""")  # [stutter] one compile per session, warmed at load
 	var mat := ShaderMaterial.new()
 	mat.shader = sh
 	mat.set_shader_parameter("col", LumiStyle.glow_of_model(model))  # [style]

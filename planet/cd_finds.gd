@@ -490,8 +490,7 @@ func _face_first(n: Node3D) -> void:
 static var _ray: Shader
 static func _ray_shader() -> Shader:
 	if _ray == null:
-		_ray = Shader.new()
-		_ray.code = """shader_type spatial;
+		_ray = ShaderWarmup.shared_shader("""shader_type spatial;
 render_mode unshaded, blend_mix, cull_disabled, depth_draw_never, shadows_disabled;
 void fragment() {
 	float side = 1.0 - abs(UV.x - 0.5) * 2.0;
@@ -499,7 +498,7 @@ void fragment() {
 	ALBEDO = vec3(1.0, 0.8, 0.25);
 	ALPHA = 0.7 * smoothstep(0.0, 0.7, side) * up * smoothstep(2.0, 6.0, length(VERTEX));  // fades out near the camera: never a yellow screen
 }
-"""
+""")  # [stutter] one compile, warmed at load
 	return _ray
 
 

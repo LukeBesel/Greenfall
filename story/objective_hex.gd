@@ -78,14 +78,12 @@ func _ready() -> void:
 	top_level = true
 	add_to_group("guide_3d")  # [v11film] a rewatch of the opening film hides the guide marks
 	if _shader == null:
-		_shader = Shader.new()
-		_shader.code = SHADER_CODE
+		_shader = ShaderWarmup.shared_shader(SHADER_CODE)  # [stutter] one compile, warmed at load
 	_mat = ShaderMaterial.new()
 	_mat.shader = _shader
 	if strength >= 1.0:  # [v10guide] critic 21: the objective's outline reads in daylight
 		if _shader_mix == null:
-			_shader_mix = Shader.new()
-			_shader_mix.code = SHADER_CODE.replace("blend_add", "blend_mix")
+			_shader_mix = ShaderWarmup.shared_shader(SHADER_CODE.replace("blend_add", "blend_mix"))
 		_mat.shader = _shader_mix
 		_mat.set_shader_parameter("energy", 1.0)
 		_mat.set_shader_parameter("hot", 0.55)

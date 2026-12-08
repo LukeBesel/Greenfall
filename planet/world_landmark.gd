@@ -155,8 +155,7 @@ static var _glow: Shader
 
 static func _glow_shader() -> Shader:
 	if _glow == null:
-		_glow = Shader.new()
-		_glow.code = "shader_type spatial;\nrender_mode unshaded, shadows_disabled;\nuniform float energy = 1.5;\nvoid fragment() { ALBEDO = COLOR.rgb * energy; }\n"
+		_glow = ShaderWarmup.shared_shader("shader_type spatial;\nrender_mode unshaded, shadows_disabled;\nuniform float energy = 1.5;\nvoid fragment() { ALBEDO = COLOR.rgb * energy; }\n")  # [stutter] one compile, warmed at load
 	return _glow
 
 

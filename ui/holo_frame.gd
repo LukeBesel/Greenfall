@@ -100,12 +100,11 @@ static func show_hud(layers: Array[CanvasLayer]) -> void:
 static func vignette() -> ColorRect:
 	var cr := ColorRect.new()
 	cr.set_anchors_preset(Control.PRESET_FULL_RECT)
-	var sh := Shader.new()
-	sh.code = """shader_type canvas_item;
+	var sh: Shader = ShaderWarmup.shared_shader("""shader_type canvas_item;
 void fragment() {
 	vec2 d = (UV - vec2(0.5, 0.54)) * vec2(1.0, 1.2);
 	COLOR = vec4(0.0, 0.015, 0.025, smoothstep(0.3, 0.85, length(d)) * 0.55 + 0.06);
-}"""
+}""")  # [stutter] one compile per session (every screen opened made a new one), warmed at load
 	var m := ShaderMaterial.new()
 	m.shader = sh
 	cr.material = m

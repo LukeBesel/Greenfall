@@ -156,10 +156,8 @@ func _mm(mesh: Mesh, mat: Material, colors: bool, custom: bool) -> MultiMeshInst
 
 
 func _shader_mat(code: String) -> ShaderMaterial:
-	var sh := Shader.new()
-	sh.code = code
 	var m := ShaderMaterial.new()
-	m.shader = sh
+	m.shader = ShaderWarmup.shared_shader(code)  # [stutter] one compile per session, warmed at load
 	return m
 
 

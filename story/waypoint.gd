@@ -95,15 +95,13 @@ func _ready() -> void:
 	top_level = true
 	add_to_group("guide_3d")  # [v11film] a rewatch of the opening film hides the guide marks
 	if _shader == null:
-		_shader = Shader.new()
-		_shader.code = SHADER_CODE
+		_shader = ShaderWarmup.shared_shader(SHADER_CODE)  # [stutter] one compile, warmed at load
 	_mat = ShaderMaterial.new()
 	_mat.shader = _shader
 	# [qafix] QA #36: additive chevrons washed out to a thin white line on pale ground; the trail
 	# blends normally so it stays purple everywhere (the beam and ring still glow additively).
 	if _shader_mix == null:
-		_shader_mix = Shader.new()
-		_shader_mix.code = SHADER_CODE.replace("blend_add", "blend_mix")
+		_shader_mix = ShaderWarmup.shared_shader(SHADER_CODE.replace("blend_add", "blend_mix"))
 	_mat_trail = ShaderMaterial.new()
 	_mat_trail.shader = _shader_mix
 	_mat_trail.set_shader_parameter("energy", 1.0)
