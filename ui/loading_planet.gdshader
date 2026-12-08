@@ -1,12 +1,13 @@
 shader_type canvas_item;
-// The loading screen's picture (ui/loading_screen.gd): Verdance from orbit at golden hour.
+// The loading screen's picture (ui/loading_screen.gd): the destination planet from orbit at golden
+// hour (Verdance by default; the planet's colours are the uniforms below, set per planet).
 // A huge planet limb across the lower part of the screen, a low sun just behind its left edge,
 // a thin dusty atmosphere, faint stars. `progress` greens the lit land from the left (moss, a
 // soft ragged front) and a small cyan light (Lumi) rides the front with a soft glow and a short
 // fading trail. Seas have depth (teal shallows at the coast, deep blue offshore) and a warm sheen
 // where they face the low sun. A faint green airglow band sits high over the dusk side.
-// Kept cheap (it runs full screen): 13 value-noise lookups per planet pixel, 1 in the sky, 4 hashes
-// for the stars; no loops over lights.
+// Kept cheap (it runs full screen): 15 value-noise lookups per planet pixel, 1 in the sky, 4 hashes
+// for the stars; no loops over lights, no textures.
 
 uniform float progress : hint_range(0.0, 1.0) = 0.0;
 uniform float t = 0.0;
