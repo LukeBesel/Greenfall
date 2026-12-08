@@ -1351,6 +1351,8 @@ var _idl_wake_t: float = -1.0
 var _idl_wake_k: float = 0.0
 var _idl_pool: float = 1.0
 var _idl_pool_c := Color.BLACK
+var _idl_hover: OmniLight3D   # the hover lamp (_build), found on first use
+var _idl_hover_e: float = 0.0
 
 
 ## How much of the idle layer shows, 0..1 (LumiIdle eases it out while he is busy). The model has
@@ -1460,7 +1462,7 @@ func _apply_idle(delta: float) -> void:
 	elbow_r.rotation.x -= 0.12 * relax
 	elbow_l.rotation.x -= 0.12 * relax
 	_float.position.y += (n[Idl.SINK] - 0.014 * n[Idl.DROWSY]) * g
-	var pitch: float = (n[Idl.SINK] * 2.5 - 0.11 * n[Idl.DROWSY] + n[Idl.NOD]) * g
+	var pitch: float = (n[Idl.SINK] * 2.5 - 0.14 * n[Idl.DROWSY] + n[Idl.NOD]) * g
 	# The idle gaze takes the head over from look_toward; the body turns part of the way under it.
 	var lw: float = n[Idl.LOOK_W] * g
 	if lw > 0.0:
@@ -1498,11 +1500,21 @@ func _apply_idle(delta: float) -> void:
 		_face_mat.set_shader_parameter("blink", maxf(float(_face_mat.get_shader_parameter("blink")), lid))
 
 
-## The ground pool follows the ring down as he gets drowsy, and fades (not snaps) when he dozes off
-## or wakes (_update_ground turns it off at once while sleeping).
+## The ground pool and the hover lamp follow the ring down as he gets drowsy, and fade (not snap)
+## when he dozes off or wakes (_update_ground turns the pool off at once while sleeping).
 func _idle_pool(delta: float) -> void:
 	if _pool_mat == null:
 		return
+	if _idl_hover == null or not is_instance_valid(_idl_hover):
+		_idl_hover = null
+		for ch: Node in _float.get_children():
+			if ch is OmniLight3D and (ch as OmniLight3D).light_cull_mask != HERO_LAYER:  # not his key / fill
+				_idl_hover = ch
+				_idl_hover_e = _idl_hover.light_energy
+				break
+	if _idl_hover:
+		var lamp: float = lerpf(1.0, 0.45, _idl_now[Idl.DROWSY] * idle_amount())
+		_idl_hover.light_energy = _idl_hover_e * lamp * lerpf(0.4, 1.0, _idl_pool)
 	var c: Color = _pool_mat.albedo_color
 	if sleeping:
 		if idle_amount() <= 0.0 and _idl_pool >= 1.0:

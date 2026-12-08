@@ -7,8 +7,9 @@ extends RefCounted
 ##   3 s on   attention: every few seconds he looks at something real nearby (an animal, a robot,
 ##            junk within 8 m, a bale, the guide beam's target): eyes first, then the head, then the
 ##            body turns part of the way after it. With nothing about he looks off to one side.
-##   7-20 s   now and then one small fidget, never the same one twice running: a dust-off shake, a
-##            look down at his chest hopper, a flex of the claws, a fin flick, a shift on his hover.
+##   7-12 s   the first of the rare fidgets, then one every 8-20 s, never the same twice running: a
+##            dust-off shake, a look down at his chest hopper, a flex of the claws, a fin flick, a
+##            shift on his hover.
 ##   30-45 s  drowsy: slow heavy blinks, lids a little lower, the head droops and nods, the ring and
 ##            his glow dim. At 45 s Patch puts him to sleep (PatchModel.sleeping); he breathes slowly.
 ##   waking   when a stretch he was drowsy in ends: a small startle (the body spring pops, the head
@@ -17,6 +18,8 @@ extends RefCounted
 ## petting, holding the map, or a film or menu has the controls. The clock is Patch._idle_time
 ## (tick_patch resets it while busy); the choices come from one seedable RandomNumberGenerator, so a
 ## test can replay a stretch exactly. The poses are PatchModel's idle_* calls (end of patch_model.gd).
+## Dev: add --idle-watch to a run (headless is fine) for [idle] lines: each look with what was on
+## offer, each fidget, the doze and the wake. Studio: res://tools/hero/anim.tscn --clip=idle_long.
 
 const SETTLE_END: float = 3.0
 const ATTEND_FROM: float = 3.2
@@ -92,6 +95,9 @@ var _blink_at: float = 0.0
 var _blink_t: float = -1.0
 var _nod_at: float = 0.0
 var _nod_t: float = -1.0
+var _kinds_t: float = 0.0
+var _watch: int = -1          # --idle-watch: [idle] lines in a running game (-1 = not read yet)
+var _watch_key: String = ""
 
 
 func _init(seed_: int = -1) -> void:
@@ -214,6 +220,11 @@ func _pick(t: float, xf: Transform3D) -> void:
 		if _recent.has(c.get("id")):
 			w *= 0.2
 		opts.append([w, c])
+	if _watch == 1:
+		var n: Dictionary = {}
+		for o: Array in opts:
+			n[o[1]["kind"]] = int(n.get(o[1]["kind"], 0)) + 1
+		print("[idle] options: %s of %d found" % [str(n), cands.size()])
 	# Looking off to one side (or a little up): always possible, the only choice with nothing about.
 	var side: float = (1.0 if rng.randf() < 0.5 else -1.0) * rng.randf_range(0.45, 1.0)
 	var at: Vector3 = xf * Vector3(-sin(side) * 5.0, EYE_H + rng.randf_range(-0.4, 0.9), -cos(side) * 5.0)
@@ -381,10 +392,30 @@ func tick_patch(p: Patch, delta: float, p_idle_time: float) -> float:
 		scan = func() -> Array:
 			var pp: Patch = wr.get_ref() as Patch
 			return LumiIdle.scan_around(pp.get_tree(), pp.world, pp.global_position, pp.up()) if pp and pp.is_inside_tree() else []
-	kinds = p.model.idle_kinds()
+	_kinds_t -= delta
+	if _kinds_t <= 0.0:  # the Locker can swap the fin or a held prop: look again now and then
+		_kinds_t = 1.0
+		kinds = p.model.idle_kinds()
 	tick(delta, p_idle_time, b, p.model.global_transform)
 	apply(p.model)
+	if _watch < 0:
+		_watch = 1 if DevHooks.has("idle-watch") else 0
+	if _watch == 1:
+		_print_watch(p)
 	return p_idle_time
+
+
+## Dev: --idle-watch prints each look (with what was on offer), fidget, doze and wake.
+func _print_watch(p: Patch) -> void:
+	var key: String = "%s|%s|%s|%s" % [str(busy), fidget, str(target.get("kind", "")), str(target.get("id", ""))]
+	if key == _watch_key and woke <= 0.0 and not (idle_time > SLEEP_AT and idle_time - SLEEP_AT < 0.01):
+		return
+	_watch_key = key
+	var at: String = ""
+	if not target.is_empty():
+		var tp: Variant = target["at"] if target.has("at") else (target["pos"] as Callable).call()
+		at = " %.1f m" % (tp as Vector3).distance_to(p.global_position) if tp is Vector3 else ""
+	print("[idle] t=%.1f busy=%s fidget=%s look=%s%s drowsy=%.2f woke=%.2f" % [idle_time, str(busy), fidget, str(target.get("kind", "-")), at, drowsy, woke])
 
 
 ## Lumi is doing something (or someone else has him): no idle life.

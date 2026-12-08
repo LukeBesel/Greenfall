@@ -187,9 +187,11 @@ func _process(delta: float) -> void:
 		_idle_tick(delta)
 	var c: Vector3 = Vector3(_holder.position.x, 0.0, _holder.position.z)
 	if _cam_mode == "front":
-		# [idle] three-quarter front at play distance (from his front right), to see the face and claws
-		_cam.position = c + Basis(Vector3.UP, _holder.rotation.y) * Vector3(3.3, 2.2, -4.6)
-		_cam.look_at(c + Vector3(0, 0.75, 0), Vector3.UP)
+		# [idle] from in front of him (a little to his right) at play distance, to see the face, the
+		# claws and what he looks at
+		var hb := Basis(Vector3.UP, _holder.rotation.y)
+		_cam.position = c + hb * Vector3(0.8, 3.0, -7.4)
+		_cam.look_at(c + hb * Vector3(0, 0.45, -0.9), Vector3.UP)
 	elif _cam_mode == "play":
 		# from behind and above, as the game camera sits when he runs toward +X
 		_cam.position = c + Vector3(-4.2, 3.4, 1.2)
@@ -218,12 +220,12 @@ func _idle_setup() -> void:
 		_idle.script_fidgets = [[4.0, "shake"], [6.6, "hopper"], [10.4, "claws"], [13.6, "fin"], [15.8, "shift"]]
 		return
 	_holder.position.x = -2.57  # an 0.6 s walk along +X ends about at the origin
-	var box := _stand_in(BoxMesh.new(), Color(0.45, 0.35, 0.26), Vector3(2.3, 0.16, -1.5))
+	var box := _stand_in(BoxMesh.new(), Color(0.45, 0.35, 0.26), Vector3(0.9, 0.16, -1.8))
 	(box.mesh as BoxMesh).size = Vector3(0.36, 0.32, 0.3)
 	box.rotation.y = 0.5
 	var bot := Node3D.new()
 	add_child(bot)
-	bot.position = Vector3(5.5, 0.0, -4.0)
+	bot.position = Vector3(1.0, 0.0, 1.9)
 	var body := CylinderMesh.new()
 	body.top_radius = 0.22
 	body.bottom_radius = 0.28
@@ -281,9 +283,9 @@ func _idle_tick(delta: float) -> void:
 	if _critter:
 		# Wanders in from his right, stops, then crosses in front of him to his left and sits.
 		var s: float = _f / 30.0
-		var a := Vector3(3.4, 0, 2.8)
-		var b := Vector3(2.7, 0, 0.2)
-		var c := Vector3(1.9, 0, -3.0)
+		var a := Vector3(2.4, 0, 2.0)
+		var b := Vector3(2.1, 0, 0.3)
+		var c := Vector3(2.2, 0, -1.6)
 		var p: Vector3 = a.lerp(b, smoothstep(5.0, 13.0, s)) if s < 20.0 else b.lerp(c, smoothstep(20.0, 30.0, s))
 		var d: Vector3 = p - _critter.position
 		if d.length() > 0.0005:
