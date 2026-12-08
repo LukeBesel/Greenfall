@@ -26,6 +26,7 @@ const SPOOL_S: float = 0.8
 const LAUNCH_PITCH: float = -0.13
 const LAUNCH_DIST: float = 9.5
 const CLIMB_DIST: float = 19.0
+const LAND_DIST: float = 10.5
 const VEIL := Color(0.66, 0.8, 0.95)
 
 var ship: ShipModel
@@ -409,6 +410,8 @@ func _leg(dir_a: Vector3, axis: Vector3, a0: float, a1: float, outbound: bool, t
 		_cue("gear", k >= (0.12 if outbound else 0.44), "servo", 0.9, -13.0)
 		if cam and outbound:  # the view opens out as the ship climbs away from it
 			cam.distance = lerpf(dist0, maxf(dist0, CLIMB_DIST), smoothstep(0.05, 0.9, k))
+		elif cam:  # and closes in for the touchdown, so the landing is seen, not a dot among roofs
+			cam.distance = lerpf(dist0, minf(dist0, LAND_DIST), smoothstep(0.45, 0.95, k))
 		_focus.global_position = pos + d * 2.0
 		lumi.global_position = pos
 		prev = pos
