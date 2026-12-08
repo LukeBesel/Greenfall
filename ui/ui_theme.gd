@@ -1,6 +1,7 @@
 class_name UITheme
 extends RefCounted
-## Chunky, rounded, bright theme built in code. Rusty panel frames (warm orange borders on plum).
+## The interface theme, built in code: graphite glass panels, hairline borders, cream text, one
+## amber accent (docs/ART_DIRECTION.md "Interface" on art/direction). Typeface: Barlow (see face()).
 
 # Industrial palette: dark translucent slate panels, hairline borders, one amber accent.
 const PLUM := Color(0.055, 0.06, 0.065, 0.62)        # panel background
@@ -16,15 +17,48 @@ static var _theme: Theme
 
 
 static var _font: FontVariation
+static var _faces: Dictionary = {}
+
+## The interface typeface: Barlow (OFL, ui/fonts/barlow/), a plain grotesque drawn from road and
+## rail signage, so text reads like labels on real hardware. project.godot's gui/theme/custom_font
+## makes Barlow Medium the engine's fallback font, so every `ThemeDB.fallback_font` in the game is
+## Barlow too, and CJKFallback hangs the Chinese / Japanese subsets off it.
+const FACES: Dictionary = {
+	"regular": "res://ui/fonts/barlow/Barlow-Regular.ttf",
+	"medium": "res://ui/fonts/barlow/Barlow-Medium.ttf",
+	"semibold": "res://ui/fonts/barlow/Barlow-SemiBold.ttf",
+	"bold": "res://ui/fonts/barlow/Barlow-Bold.ttf",
+	"cond": "res://ui/fonts/barlow/BarlowSemiCondensed-Medium.ttf",
+	"cond_semibold": "res://ui/fonts/barlow/BarlowSemiCondensed-SemiBold.ttf",
+}
 
 
-## Thin variant of the default UI font.
+## One weight of the interface typeface (see FACES). Glyphs Barlow lacks (CJK) come from the
+## engine fallback font's own fallbacks. `tracking` adds space between letters (caps headings).
+static func face(weight: String = "regular", tracking: int = 0) -> Font:
+	var key: String = "%s:%d" % [weight, tracking]
+	if _faces.has(key):
+		return _faces[key]
+	var path: String = str(FACES.get(weight, FACES["regular"]))
+	var base: Font = load(path) as Font if ResourceLoader.exists(path) else null
+	if base == null:
+		base = ThemeDB.fallback_font
+	elif base != ThemeDB.fallback_font and ThemeDB.fallback_font != null and not base.fallbacks.has(ThemeDB.fallback_font):
+		var fb: Array[Font] = base.fallbacks.duplicate()
+		fb.append(ThemeDB.fallback_font)
+		base.fallbacks = fb
+	var v := FontVariation.new()
+	v.base_font = base
+	v.spacing_glyph = tracking
+	_faces[key] = v
+	return v
+
+
+## The body font of every themed control (Barlow Regular, a hair of tracking for small sizes).
 static func font() -> FontVariation:
 	if _font == null:
-		_font = FontVariation.new()
-		_font.base_font = ThemeDB.fallback_font
-		_font.variation_embolden = -0.35
-		_font.spacing_glyph = 1
+		_font = face("regular", 0) as FontVariation
+		_font.spacing_glyph = 0
 	return _font
 
 
