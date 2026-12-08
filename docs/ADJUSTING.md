@@ -169,6 +169,16 @@ then `check_audio.py --repeat` on the log and `--wav` on each bus's recording.
   minute with uneven gaps (cv 0.30). The first version had a fixed shortest gap and was a metronome (a tick every 2.2 s, 62 robot
   sounds a minute): `--repeat` failed it. Pacing: `crew` in `data/sound.json`.
 - Not fixed: the refusal buzz (a 100 Hz buzz by design) trips the low-tremolo rule in one 10 s stretch of `ui.wav` at -57 dBFS.
+- The opening film, recorded the same way (`--intro --audio-capture`). The SFX bus reached full scale (371 samples) at the
+  meteor, the breach and the landing, and that stretch was 85% under 80 Hz: the hits were the cube's thud at 0.4-0.5 of its
+  pitch and up to +4 dB, a 50-70 Hz thump. A sound made for the job, `impact` (a body falling from 190 to 95 Hz, a crack of
+  noise, a tail of debris; 28% of it over 200 Hz), plays there now. After: SFX peak -1.8 dBFS, no sample at full scale, master
+  peak -3.6 and all 21 of its stretches pass. Left: three stretches of the SFX bus are still over 30% under 80 Hz, from whooshes
+  the film plays at 0.3-0.5 of their pitch (story/intro.gd, track G8).
+- Later in a game (autoplay to minute 73, `--repeat` on minutes 30-73): all pass but the scoop beam's hum, which by then starts
+  ten times a minute as one take at one pitch; a loop now starts a little higher or lower each time (`variety.pitch_spread`
+  `"beam_hum": 0.06`). The hex-clean stinger played for every hex a crew cleaned anywhere on the planet (one every 23 s on
+  average); it now plays for hexes within 30 m of the camera.
 
 | To change | Edit (`data/sound.json`) |
 |---|---|

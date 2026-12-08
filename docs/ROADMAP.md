@@ -22,6 +22,10 @@ Nobody can listen in the cloud box: every line here is a measurement (docs/ADJUS
 - The globe's robots made no sound at work: `audio/crew_sounds.gd` (scoop, press, load, tip, greet).
 - Music on the globe: every base gets the base mood (was base 1 only); the ending's mood ends after the credits (it never ended);
   `tools/check_planet_music.sh` in check_exit. Closing the map and opening the Locker have a sound.
+- Stage 2: the opening film's hits no longer reach full scale and read on small speakers (new sound `impact`; 4 lines in
+  story/intro.gd); the beam hum varies its pitch per start; the hex-clean stinger only for hexes within 30 m of the camera.
+- Open: the film's whooshes at 0.3-0.5 pitch are sub-bass (story/intro.gd, G8); globe flights are one whoosh and one thud
+  (planet/sites/hub_hop.gd, A9: `roar` and `impact` are there to use).
 - Open: focus blips on the title follow the Sound effects slider, not Interface (ui/main_menu.gd, G7); the launch has no recorded
   song; the owner's ears on a Mac are the only real test of all of this.
 

@@ -39,6 +39,11 @@ player. See [DECISIONS.md](DECISIONS.md) for how the planet audio was designed.
 
 ## Handoff
 
+- Sounds made for a job that other tracks can play by name (`Audio.play(name, pitch, dB)`): `impact` (a big hit that reads
+  on small speakers: the film's meteor, breach and landing), `roar` (a thruster burn, three takes, overlap for a long burn),
+  `robot_start` (a latch and a two-note boot chirp), `bin_spill` (scrap into a hollow bin). Play them near pitch 1: a sound
+  pitched far down (a whoosh or a thud at 0.3-0.5) turns into sub-bass a laptop cannot play and eats the headroom.
+
 - For dedicated ship sounds on the globe, replace the existing cues in the travel owner's
   [HubHop](../planet/sites/hub_hop.gd). Use the same short thrust rise for `hop_with` and
   `depart_with`, then one gear impact for `hop_with` and `_step_off`. Check a complete
