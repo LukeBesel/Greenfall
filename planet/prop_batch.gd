@@ -52,6 +52,7 @@ static func merge(root: Node3D) -> Dictionary:
 		out.cast_shadow = mode
 		out.set_meta("no_collide", true)  # the originals' colliders were made at build time
 		root.add_child(out)
+		ShadowProxy.apply(out)  # [perf] one shadow draw instead of one per material
 		n_out += (by_shadow[mode] as ArrayMesh).get_surface_count()
 	for mi: MeshInstance3D in hidden:
 		mi.visible = false

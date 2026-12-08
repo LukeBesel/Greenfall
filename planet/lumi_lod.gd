@@ -40,6 +40,11 @@ func rebuild() -> void:
 		var mi: MeshInstance3D = n
 		if mi.mesh == null or not mi.is_visible_in_tree() or mi.skin != null:
 			continue
+		if mi.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY:
+			mi.visibility_range_end = SWITCH_M  # [perf] a part's ShadowProxy goes with the rig
+			mi.visibility_range_end_margin = MARGIN_M
+			mi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED
+			continue
 		var xf: Transform3D = _relative(mi)
 		for s: int in mi.mesh.get_surface_count():
 			var mat: Material = mi.get_active_material(s)

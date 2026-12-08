@@ -14,6 +14,7 @@ var near_radius: float = 32.0   # full meshes inside this (metres to the cell ce
 var heavy_radius: float = 16.0  # heavy models (stalled importer LODs) switch closer
 var budget: int = 600           # [orbB] pieces shown/hidden per frame when the ring moves
 const PUMP_US: int = 2500       # [v5load] and at most this much time a frame
+const SHADOW_MIN_M: float = 0.4  # [perf] a junk kind smaller than this (longest side) casts no shadow
 var _hidden_xf := Transform3D(Basis(Vector3.ZERO, Vector3.ZERO, Vector3.ZERO), Vector3.ZERO)
 var _mound_mesh_res: ArrayMesh
 var _cell_mounds: Dictionary = {}  # [orbB] cell -> Array of [MeshInstance3D, StaticBody3D, Vector4]
@@ -98,6 +99,11 @@ func _group_for(model: String, vol: float, look: String = "") -> int:
 	var heavy: bool = JunkLod._tris(near_mesh) > JunkLod.HEAVY_TRIS if has and kit_mesh == null else false
 	_g_heavy.append(1 if heavy else 0)
 	var far_mesh: Mesh = near_mesh  # until _process builds the light one (JunkLod.far_mesh is slow)
+	# [perf] Kinds under SHADOW_MIN_M (bottles, cans, a football: the art budget's rule) cast no shadow:
+	# a few soft texels at the sun's shadow resolution, mostly on the heap around them, and the piece
+	# shader already darkens its own contact with the ground. A/B: --no-junk-shadow-size.
+	var sz: Vector3 = near_mesh.get_aabb().size
+	var big: bool = maxf(sz.x, maxf(sz.y, sz.z)) >= SHADOW_MIN_M or DevHooks.has("no-junk-shadow-size")
 	if has:
 		_far_todo.append(g)
 	for k: int in 2:
@@ -109,7 +115,7 @@ func _group_for(model: String, vol: float, look: String = "") -> int:
 		mmi.name = "Junk_%s%s" % [gkey.replace("#", "_"), "" if k == 0 else "_far"]
 		mmi.multimesh = mm
 		mmi.extra_cull_margin = 4.0
-		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if vol >= 1.2 and k == 0 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if vol >= 1.2 and k == 0 and big else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mmi.visible = false
 		add_child(mmi)
 		_g_mm.append(mm)

@@ -240,6 +240,8 @@ static func from_geometry(b: StaticBody3D, root: Node3D, min_h: float = 0.5, cel
 
 ## Glass panes, holo fields and light: nothing to bump into.
 static func _see_through(mi: MeshInstance3D) -> bool:
+	if mi.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY:
+		return true  # [perf] a ShadowProxy: its mesh is already measured
 	var m: Material = mi.material_override if mi.material_override else (mi.mesh.surface_get_material(0) if mi.mesh.get_surface_count() > 0 else null)
 	if m is BaseMaterial3D:
 		var bm := m as BaseMaterial3D

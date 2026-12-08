@@ -54,6 +54,7 @@ static func merge(root: Node3D) -> Dictionary:
 	out.mesh = am
 	out.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	root.add_child(out)
+	ShadowProxy.apply(out)  # [perf] one shadow draw instead of one per material
 	return {"buildings": n_bld, "surfaces_in": n_in, "surfaces_out": am.get_surface_count()}
 
 

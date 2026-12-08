@@ -120,6 +120,7 @@ static func _merge_into(host: Node3D, keep: Dictionary, skip: Array[String]) -> 
 		out.cast_shadow = mode
 		out.set_meta("no_collide", true)
 		host.add_child(out)
+		ShadowProxy.apply(out)  # [perf] one shadow draw instead of one per material
 		n_out += (by_shadow[mode] as ArrayMesh).get_surface_count()
 	for mi: MeshInstance3D in hidden:
 		mi.visible = false

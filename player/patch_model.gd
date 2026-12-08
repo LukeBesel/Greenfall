@@ -498,6 +498,9 @@ func _build() -> void:
 	_beam.visible = false
 	add_child(_beam)
 	LumiStyle.after_build(self)  # [style] eyes, side modules, hover ring, extra add-ons, laser colour
+	# [perf] One shadow draw per part instead of one per material (art/shadow_proxy.gd): the same
+	# triangles cast the same shadow; 95 shadow surfaces became about 27 per shadow split.
+	ShadowProxy.apply_tree(self)
 
 
 # --- Design add-ons -----------------------------------------------------------------------------

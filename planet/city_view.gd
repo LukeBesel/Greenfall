@@ -161,6 +161,7 @@ func _flush_batches() -> void:
 		if minf(bb.x, minf(bb.y, bb.z)) < FLAT_PIECE_M and not DevHooks.has("no-shadow-trim"):
 			mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(mmi)
+		ShadowProxy.apply_multimesh(mmi, xfs)  # [perf] one shadow draw per piece, not one per material
 	_batches.clear()
 
 

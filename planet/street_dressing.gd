@@ -1651,6 +1651,8 @@ func _mm(nm: String, mesh: Mesh, items: Array, mat: Material, shadows: bool, col
 	mmi.visibility_range_end = 160.0
 	mmi.visibility_range_end_margin = VIS_MARGIN  # [v8bld]
 	_cur.add_child(mmi)
+	if shadows:  # [perf] one shadow draw per prop kind, not one per material (art/shadow_proxy.gd)
+		ShadowProxy.apply_multimesh(mmi, mmi.get_meta("inst_xf"))
 	return mmi
 
 

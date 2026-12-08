@@ -97,6 +97,11 @@ func _flush_inst(b: Dictionary, parent: Node, out: Array[GeometryInstance3D]) ->
 	_finish(g, b["mat"], b["shadow"])
 	parent.add_child(g)
 	out.append(g)
+	# [perf] One shadow draw per batch instead of one per material (art/shadow_proxy.gd).
+	if g is MultiMeshInstance3D:
+		ShadowProxy.apply_multimesh(g as MultiMeshInstance3D, xfs)
+	else:
+		ShadowProxy.apply(g as MeshInstance3D)
 
 
 func _flush_merge(b: Dictionary, parent: Node, out: Array[GeometryInstance3D]) -> void:
