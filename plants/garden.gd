@@ -444,11 +444,11 @@ func _recount(hid: int) -> void:
 	var cell: int = hid if sparse else world.slice_cells[hid]  # [orbB] cell ids are planet ids on the globe
 	var before: int = planet.state[cell]
 	if life >= float(cfg.get("restored_life", 0.8)):
-		planet.state[cell] = PlanetData.State.RESTORED
+		planet.set_green(cell, PlanetData.State.RESTORED)
 	elif life >= 0.35:
-		planet.state[cell] = PlanetData.State.GROWING
+		planet.set_green(cell, PlanetData.State.GROWING)
 	elif planted > 0:
-		planet.state[cell] = PlanetData.State.PLANTED
+		planet.set_green(cell, PlanetData.State.PLANTED)
 	if sparse and before != planet.state[cell]:  # [orbB] the globe's cells (far shell, planet %) follow
 		var so: Node = world.get("orbit")
 		if so:

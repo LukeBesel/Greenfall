@@ -176,3 +176,25 @@ func test_old_planting_rules_still_there_to_turn_back() -> void:
 	g.free()
 	var hl: Dictionary = Economy.read_json("res://data/hex_levels.json")
 	assert_eq(str((hl["levels"] as Array)[2]["name"]), "Planted", "the planting levels are kept")
+
+
+## The save round trip found it: a cell the garden greens while the survey data still holds it as
+## junk was not counted as clean until the next load (the planet's clean share jumped on a reload).
+func test_greened_cell_counts_as_clean_at_once() -> void:
+	var p := PlanetData.new(5, 3, 10.0)
+	p.generate()
+	p.recount()
+	var cell: int = -1
+	for i: int in p.cell_count():
+		if p.state[i] == PlanetData.State.JUNK:
+			cell = i
+			break
+	assert_gt(cell, -1)
+	var before: int = p.restored_count()
+	p.set_green(cell, PlanetData.State.PLANTED)
+	assert_eq(p.restored_count(), before + 1, "counted when it greens")
+	p.set_green(cell, PlanetData.State.RESTORED)
+	assert_eq(p.restored_count(), before + 1, "and only once")
+	var live: int = p.restored_count()
+	p.recount()
+	assert_eq(p.restored_count(), live, "a load counts the same")
