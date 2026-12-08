@@ -393,6 +393,7 @@ func piece_bitten(pid: int) -> void:
 	var hid: int = globe.field.piece_hex[pid]
 	var became_clean: bool = globe.field.check_clean(hid)  # [v8hex] a bite can carry a hex over 95%
 	globe.write_cell(hid)
+	globe.junk_view.piece_bitten(pid)  # [junk2] the piece on the ground gets smaller
 	globe.junk_view.refresh_hex(hid, became_clean)
 	if became_clean:
 		on_hex_clean(hid)
