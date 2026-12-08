@@ -21,7 +21,7 @@ const VIEWS: Dictionary = {
 	"east": [Vector3(2.4, 0, 4.0), Vector3(8.4, 0, 4.2), 5.6, -0.18],
 	"botbay": [Vector3(4.6, 0, 6.4), Vector3(8.0, 0, 7.6), 3.2, -0.1],
 	"locker": [Vector3(5.6, 0, 1.4), Vector3(8.5, 0, 0.2), 2.8, -0.1],
-	"tower": [Vector3(5.4, 0, -4.0), Vector3(9.4, 0, -7.5), 5.0, -0.02],
+	"tower": [Vector3(4.0, 0, -3.0), Vector3(9.4, 0, -7.5), 6.5, 0.02],
 	"ship": [Vector3(4.4, 0, -2.4), Vector3(0.0, 0, -6.5), 5.0, -0.16],
 	"shipwide": [Vector3(-5.0, 0, 3.0), Vector3(0.0, 0, -6.5), 9.5, -0.26],
 }
@@ -55,7 +55,7 @@ static func run_dev(so: Node) -> void:
 		_stage(w, os_, st)
 		if not stages.has(str(st)):
 			continue
-		await DevHooks.wait_wall_for(3.0)
+		await DevHooks.wait_wall_for(4.0)  # YardSite polls the build state once a second
 		for tm: String in times:
 			_time(so, float(TIMES.get(tm, 0.5)))
 			for v: String in STAGE_VIEWS[st]:
@@ -90,9 +90,6 @@ static func _stage(w: Node, os_: OrbitSites, st: int) -> void:
 			YardBuilds.mark_built("shuttle")
 			GameState.orbit["rocket_owned"] = true
 			os_._sync_rocket()
-	for id: String in YardBuilds.IDS:
-		if YardBuilds.built(id):
-			YardBuilds.events.built.emit(id)
 
 
 static func _time(so: Node, t: float) -> void:
