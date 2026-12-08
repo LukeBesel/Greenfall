@@ -39,15 +39,16 @@ rocket fails.
 | 3. The bridge | The Wend lift bridge | A trash jam has locked the lift bridge for three hundred years. Clear it, repair the lift, lower it. Robots can cross. | "Nobody has crossed this bridge in three hundred years. Go on. I am watching." |
 | 4. The far bank | Bellford, far bank | Wake the far bank's base, build its crew, clean it. Enough Parts for a rocket. | Lumi builds the rocket he thinks will take him home. |
 | 5. Too heavy to leave | The launch, then Garden Row | He launches for the Cradle. The engines strain, the climb stalls, the rocket tips over and comes down on the coast at Garden Row. He is fine. The rocket is not. | The maths (lines below). It turns a failure into a shopping list. |
-| 6. The hunt | Gantry Works, the Fairground, Stack Works, Signal Heights | One rocket piece in each town: a frame, thrusters, fuel cells, guidance. Each town wakes a base and leaves a crew behind. | One line per piece (below). |
+| 6. The hunt | Gantry Works, the Fairground, Stack Works, Signal Heights | Bigger thrusters are built from Parts at the workbench; the towns hold what cannot be built: hull plates, a power cell, rocket fuel and the star chart. Each town wakes a base and leaves a crew behind. | One line per piece (below). |
 | 7. A quarter of Verdance | All six places | The crews hold the towns; the green spreads between them. | The reason lines for 17%, 21% and 25% (below). |
-| 8. Off the ground | Bellford's pad | The four pieces fitted to the Mk V. This time it climbs, and keeps climbing. | "There. That is the sky, Lumi. You did the sums." |
+| 8. Off the ground | Bellford's pad | The thrusters and the four pieces fitted to the Mk V. This time it climbs, and keeps climbing. | "There. That is the sky, Lumi. You did the sums." |
 
 Six places before a quarter clean: Bellford (both banks), Garden Row, and four towns. The names
 Bellford and the Wend are proposals for the river city the map threads are building; the town
 names are the bases the game already has. Which town holds which piece follows what each place
-made: the crane yard rolled hull plates, the fair's Rocket Ride ran on real surplus thrusters, the
-Stack Works filled fuel cells, and Signal Heights kept the guidance unit with the star chart.
+made, and matches the pieces already in data/planets.json (`hubs[].piece`): the crane yard rolled
+hull plates, the Big Wheel ran on a big power cell, the Stack Works made rocket fuel, and Signal
+Heights kept the star chart.
 
 ### Lines for the Verdance arc
 
@@ -58,14 +59,15 @@ The failed launch, in the air (very short, the climb stalling):
 After the crash at Garden Row, said once, in this order:
 1. "Lumi. Are you in one piece? Good. The rocket is not."
 2. "I did the sums. Verdance pulls three times harder than the dome ever did. You learned weight up here, and so did I."
-3. "To get off the ground the rocket needs four things: thrusters, a frame that holds, fuel cells and guidance. The old towns kept all four."
+3. "I did the sums twice. Bigger thrusters, a power cell to drive them, a frame that holds, fuel, and a chart to find the Cradle. We can build the thrusters. The old towns kept the rest."
 
 One line per rocket piece found:
-- Frame (Gantry Works): "Hull plates from the crane yard. This frame will not fold."
-- Thrusters (the Fairground): "The Rocket Ride's thrusters. Real ones. The fair bought them as surplus and painted them red."
-- Fuel cells (Stack Works): "Fuel cells, still sealed. They filled these for the last launch and kept four back."
-- Guidance (Signal Heights): "The mast's guidance unit. It still knows where the stars are."
-- All four fitted: "Thrusters, frame, fuel, guidance. I checked the sums again. They hold."
+- Thrusters (workbench, from Parts): "Four times the thrust. Build them heavy. Verdance will not let go of anything light."
+- Hull Plates (Gantry Works): "Hull plates from the crane yard. This frame will not fold."
+- Power Cell (the Fairground): "The Big Wheel's power cell. It turned that wheel for forty summers. It can lift a rocket."
+- Rocket Fuel (Stack Works): "Rocket fuel, still sealed. They filled it for the last launch and kept some back."
+- Star Chart (Signal Heights): "The mast's star chart. It still knows where the stars are."
+- All fitted: "Thrusters, plates, power, fuel, chart. I checked the sums again. They hold."
 
 Reason lines for the planet marks (under 80 characters):
 - 17%: "The more ground is clean, the more the crews can keep clean without you."
