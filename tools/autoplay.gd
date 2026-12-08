@@ -1104,7 +1104,7 @@ func _planet_line() -> String:
 		int(world.fleet.robot_total()) if world.get("fleet") != null else 0]
 
 
-var _hop_state: int = 0  # 0 home, 1 flying out, 2 at the far hub, 3 flying back
+var _hop_state: int = 0  # 0 home, 1 flying out, 2 at the far hub, 3 flying back, [journey] 4 walking out, 5 at the far hub saving for the rocket
 var _hop_t: float = 0.0
 var _exit_done: bool = false
 var _hop_to: int = -1
@@ -1129,6 +1129,44 @@ func _arc(p: Patch) -> bool:
 	var ob: Objectives = world.get("objectives") as Objectives
 	var d: Dictionary = ob.current() if ob else {}
 	match _hop_state:
+		4:  # [journey] the walk to the second base (the card's beam), as a player follows it
+			if os_.purpose != null and os_.purpose.site == _hop_to:
+				_hop_state = 2
+				print("[arc] %.1f min  landed at site %d (walked %.1f min)" % [_now() / 60.0, _hop_to, (_now() - _hop_t) / 60.0])
+				_mark("landed_%d_s" % (_far_restored(os_) + 2))
+				_hop_t = _now()
+				return true
+			_set_task("walk_base")
+			_go(p, os_.sm.pad_xf(_hop_to).origin, 3.0)
+			return true
+		5:  # [journey] the first rocket, built on this base's pad once it can be paid; then home by it
+			var fy5: FarYard = FarYard.of(world)
+			if Hub.rocket_built():
+				if ShuttleBuild.building or _now() - _hop_t < 2.0:
+					return true
+				print("[arc] %.1f min  flying home from site %d" % [_now() / 60.0, _hop_to])
+				_hop_state = 3
+				_hop_t = _now()
+				os_.hop_to(0)
+				return true
+			var spot: Variant = fy5.spot_point(_hop_to, FarYard.ROCKET) if fy5 else null
+			if spot is Vector3 and FarYard.rocket_wanted(os_.sm.planet_id, _hop_to) and GameState.can_afford_all(YardBuilds.def("shuttle").get("cost", {})):
+				if p.global_position.distance_to(spot) > 2.5 and _task_t < 60.0:
+					_set_task("far_build")
+					_go(p, spot, 1.0)
+					return true
+				if fy5.build_rocket(_hop_to):
+					_event("build", {"id": "shuttle"})
+					_mark("shuttle_s")
+					print("[arc] %.1f min  rocket built on site %d's pad  %s  cubes=%.0f" % [_now() / 60.0, _hop_to, _planet_line(), GameState.get_currency("cubes").to_float()])
+					_hop_t = _now()
+				return true
+			_far_focus(p, os_)  # earn its price here: clean this base's ground
+			if _focus_hex >= 0 and world.field.hex_center(_focus_hex).distance_to(p.global_position) > 12.0:
+				_set_task("far_walk")
+				_go(p, world.field.hex_center(_focus_hex), 3.0)
+				return true
+			return false
 		1:
 			if _now() - _hop_t < 3.0:
 				return true
@@ -1210,6 +1248,10 @@ func _arc(p: Patch) -> bool:
 			_far_steps = {}
 			print("[arc] %.1f min  hub %d %s (site %d)  x%.1f sales  %s  cubes=%.0f earned=%.0f" % [_now() / 60.0, n0 + 2, "restored" if ok else "NOT restored", _hop_to, Hub.trade_mult(), _planet_line(),
 				GameState.get_currency("cubes").to_float(), BigNum.from_serialized(GameState.stats.get("cubes_earned_total", [0.0, 0])).to_float()])
+			if not Hub.rocket_built() and FarYard.rocket_base(os_.sm.planet_id) == _hop_to:  # [journey] no rocket yet: it is built here
+				_hop_state = 5
+				_hop_t = _now()
+				return true
 			_hop_state = 3
 			_hop_t = _now()
 			os_.hop_to(0)
@@ -1240,6 +1282,15 @@ func _arc(p: Patch) -> bool:
 			print("[arc] %.1f min  rocket Mk %d  %s  cubes=%.0f earned=%.0f" % [_now() / 60.0, RocketTiers.tier(), _planet_line(),
 				GameState.get_currency("cubes").to_float(), BigNum.from_serialized(GameState.stats.get("cubes_earned_total", [0.0, 0])).to_float()])
 		return false
+	if ob and ob.walking(d) and _hop_state == 0:  # [journey] the card says walk: off to that base on foot
+		_hop_to = ob.plan_site(int(d.get("walk_to", 2)))
+		if _hop_to > 0:
+			_hop_state = 4
+			_hop_t = _now()
+			_focus_hex = -1
+			_target_piece = -1
+			print("[arc] %.1f min  walking to site %d (%.0f m)" % [_now() / 60.0, _hop_to, ob.walk_left_m(d)])
+			return true
 	if want_hub and os_.rocket_unlocked() and not ShuttleBuild.building and p_ok(p) and _at_base(p) and Hub.can_pay(fc) \
 			and arc_turn:  # [v10pace] not while the shuttle is still going up on the pad (a player's E is off then)
 		var to: int = HubPlan.next_site(os_.sm.planet_id) if os_.purpose != null else -1

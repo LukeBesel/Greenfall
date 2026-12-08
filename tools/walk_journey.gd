@@ -29,7 +29,8 @@ static var _live: bool = false
 
 
 static func run_dev(so: SliceOrbit) -> void:
-	if _live:
+	if _live:  # a Continue built the world again: the walk running picks it up (WalkTravel._reload)
+		WalkTravel._reborn = so
 		return
 	_live = true
 	var tree: SceneTree = so.w.get_tree()
@@ -46,6 +47,10 @@ static func run_dev(so: SliceOrbit) -> void:
 		tut.step = Tutorial.STEPS.size()
 		tut.call("_announce")
 	EventBus.toast.connect(func(t: String, _k: String) -> void: WalkTravel._toasts.append(t))
+	if DevHooks.has("walk-journey-clip"):
+		await _clip(so)
+		tree.quit(0)
+		return
 	_ground(so)
 	await _before(so)
 	await walk_there(so)
@@ -301,6 +306,19 @@ static func _rocket(so: SliceOrbit, site: int) -> void:
 	_check(str(ob.current().get("id", "")).begins_with("hub_fly_") or str(ob.current().get("key", "")) in ["hubs_seen", "hub_level"] or str(ob.current().get("id", "")) != "shuttle", "the card moves on: '%s'" % ob.texts(ob.current())[0])
 	var dests: Array = os_.destinations()
 	_check(not dests.is_empty() and bool((dests[0] as Dictionary).get("home", false)), "the rocket's list starts with home")
+	# Quit and Continue here: the rocket, the base and the moved pad all come back.
+	var pad_was: Vector3 = pad.origin
+	so = await WalkTravel._reload(so, "at Garden Row with its rocket")
+	if so == null:
+		return
+	os_ = so.sites
+	await WalkTravel._wait(so.w.get_tree(), 2.0)
+	pad = os_.sm.pad_xf(site)
+	_check(so.globe.shore_v == JourneyGround.VERSION and pad.origin.distance_to(pad_was) < 1.0,
+		"after Continue the journey ground is kept (shore %d)" % so.globe.shore_v)
+	_check(os_.rocket_site() == site and os_.rocket_spot.visible and os_.rocket_spot.global_position.distance_to(pad.origin) < 1.0, "after Continue the rocket stands on Garden Row's pad")
+	dests = os_.destinations()
+	_check(not dests.is_empty() and bool((dests[0] as Dictionary).get("home", false)), "after Continue the rocket's list starts with home (%d rows)" % dests.size())
 	await WalkTravel._fly_by_click(so, 0, false)
 	_check(os_.purpose.site == 0 or os_.sm.nearest == 0, "the rocket flies home from Garden Row (at site %d)" % os_.sm.nearest)
 
@@ -458,3 +476,55 @@ static func _check(ok: bool, what: String) -> void:
 	print("%s %s %s" % [TAG, "PASS" if ok else "FAIL", what])
 	if not ok:
 		_fails.append(what)
+
+
+# --- Clips (a rendered run with --fixed-fps 15) ------------------------------------------------------
+
+## --walk-journey-clip=PREFIX [--walk-journey-clip-from=M] [--walk-journey-clip-s=S]: the last stretch
+## into Garden Row, every frame saved (PREFIX_walk_NNNN.png): Lumi M m out on the straight way from
+## home (default 240), the town built first, then S s (default 10) of W toward the beam, the arrival
+## title included. Then, with --walk-journey-clip-rocket, the rocket going up on its pad
+## (PREFIX_rocket_NNNN.png). Make a GIF with ffmpeg.
+static func _clip(so: SliceOrbit) -> void:
+	var w: Node = so.w
+	var tree: SceneTree = w.get_tree()
+	var ob: Objectives = w.get("objectives") as Objectives
+	var os_: OrbitSites = so.sites
+	var p: Patch = w.get("patch") as Patch
+	var pre: String = DevHooks.get_s("walk-journey-clip", "screenshots/journey/clip")
+	var hud: Variant = w.get("hud")
+	GameState.flags["signal_tower"] = maxi(SignalTower.tier(), 1)
+	YardBuilds.state()["bench"] = true
+	WalkTravel._set_story(ob, "hub_fly_2")
+	var site: int = _site(so)
+	var pad: Vector3 = os_.sm.pad_xf(site).origin
+	var home: Vector3 = os_.sm.pad_xf(0).origin
+	var from_m: float = DevHooks.get_f("walk-journey-clip-from", 240.0)
+	var at: Vector3 = pad.normalized().slerp(home.normalized(), from_m / (pad.normalized().angle_to(home.normalized()) * so.globe.terrain.R))
+	WalkTravel._stand(so, p, at * so.globe.terrain.R, pad)
+	print("%s clip: Lumi %.0f m from Garden Row's pad" % [TAG, OrbitUp.ground_dist(p.global_position, pad)])
+	await tree.create_timer(DevHooks.get_f("walk-journey-clip-settle", 20.0)).timeout  # the town and the hinterland build
+	var n: int = int(DevHooks.get_f("walk-journey-clip-s", 10.0) * 15.0)
+	for f: int in n:
+		var d: Vector3 = _flat(p, (ob.waypoint_target() if ob.waypoint_target() is Vector3 else pad) - p.global_position)
+		_keys(p, _steer(p, d.normalized(), 1.6, 1))
+		await RenderingServer.frame_post_draw
+		DevHooks.save_viewport("%s_walk_%04d.png" % [pre, f])
+	_release()
+	print("%s clip: walked to %.0f m from the pad; at site %d" % [TAG, OrbitUp.ground_dist(p.global_position, pad), os_.purpose.site])
+	if not DevHooks.has("walk-journey-clip-rocket"):
+		return
+	HubPlan.state(site)["woken"] = true
+	GameState.flags["shuttle_plans"] = true
+	for k: int in 40:
+		if FarYard.of(w) and FarYard.of(w).spot_point(site, FarYard.ROCKET) is Vector3:
+			break
+		await tree.create_timer(0.5).timeout
+	var xf: Transform3D = os_.sm.pad_xf(site)
+	WalkTravel._stand(so, p, xf * Vector3(7.0, 0, 9.0), xf.origin)
+	await tree.create_timer(4.0).timeout
+	FarYard.of(w).build_rocket(site, true)
+	for f: int in int((ShuttleBuild.BUILD_S + 3.0) * 15.0):
+		await RenderingServer.frame_post_draw
+		DevHooks.save_viewport("%s_rocket_%04d.png" % [pre, f])
+	print("%s clip: rocket built %s, standing %s" % [TAG, Hub.rocket_built(), os_.rocket_spot.visible])

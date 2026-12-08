@@ -176,6 +176,7 @@ func _place_hubs(n: int, fresh: bool, saved := PackedInt32Array()) -> void:
 		picks.append(best)
 	if saved.is_empty() and shore_v >= 1 and JourneyGround.applies(str(spec.get("id", "verdance"))):
 		_second_on_shore(picks)
+	_hubs_name_picks(picks)
 	var blocked := func(c: int) -> bool: return cells.state[c] == WATER
 	for i: int in picks.size():
 		var r: float = START_SITE_M if i == 0 else (VERDANCE_HUB_SITE_M if PlanetCfg.uses_towns(str(spec.get("id", "verdance"))) else HUB_SITE_M)  # [v7planet] towns kit
@@ -205,6 +206,28 @@ func _second_on_shore(picks: Array[int]) -> void:
 			stats["second_moved_m"] = int(grid.centers[c].angle_to(grid.centers[picks[i]]) * grid.radius_m)
 			picks[i] = c
 		return
+
+
+## [journey] Every pad stands on a cell of the survey's hub list (the rocket's list and the map
+## match sites to it: a pad off the list was missing from the rocket's list). A pick that is not on
+## it (the second base moved to the shore) takes the place of the nearest hub nobody picked, the same
+## on a new game and on every load of it.
+func _hubs_name_picks(picks: Array[int]) -> void:
+	var n: int = planet.base_hub_count if planet.base_hub_count > 0 else planet.hubs.size()
+	for c: int in picks:
+		if planet.hubs.has(c):
+			continue
+		var best: int = -1
+		var best_a: float = INF
+		for k: int in n:
+			if picks.has(planet.hubs[k]):
+				continue
+			var a: float = grid.centers[planet.hubs[k]].angle_to(grid.centers[c])
+			if a < best_a:
+				best_a = a
+				best = k
+		if best >= 0:
+			planet.hubs[best] = c
 
 
 func _clear_site(s: Dictionary, hub_cell: int, i: int) -> void:

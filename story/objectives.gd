@@ -432,7 +432,7 @@ func progress() -> Array:
 	var def: Dictionary = current()
 	if def.is_empty():
 		return [-1.0, ""]
-	if def.has("walk_to"):  # [journey] the way to the next base, counted down
+	if walking(def):  # [journey] the way to the next base, counted down
 		var left: float = walk_left_m(def)
 		if left >= 0.0:
 			var whole: float = maxf(float(GameState.flags.get("walk_from_m", left)), left)
@@ -1274,7 +1274,7 @@ func _step_price() -> Dictionary:
 ## go and earn); wake -> the landmark of the far station Lumi is at, else the rocket. Null when the
 ## step is not one of these or there is nothing to point at.
 func _arc_beam(def: Dictionary, key: String) -> Variant:
-	if def.has("walk_to"):  # [journey] on foot: the beam stands on that base's pad
+	if walking(def):  # [journey] on foot: the beam stands on that base's pad
 		return walk_point(def)
 	var sid: String = str(def.get("id", ""))
 	var kind: String = ""
@@ -1447,9 +1447,18 @@ func walk_left_m(def: Dictionary) -> float:
 	return OrbitUp.ground_dist(p.global_position, at as Vector3)
 
 
+## Whether step `def` is a walk now: it has walk_to, is not done, and no rocket stands (a save from
+## before the walk built its rocket at home: that one flies, as it did).
+func walking(def: Dictionary) -> bool:
+	if not def.has("walk_to") or value_of(def) >= target_of(def):
+		return false
+	var os_: OrbitSites = OrbitSites.of(world) if world else null
+	return os_ == null or not os_.rocket_unlocked()
+
+
 ## The name of the base the current step walks to ("" when the step is not a walk, or it is done).
 func walk_name(def: Dictionary) -> String:
-	if not def.has("walk_to") or value_of(def) >= target_of(def):
+	if not walking(def):
 		return ""
 	var i: int = plan_site(int(def.get("walk_to", -1)))
 	return HubPlan.hub_name(PlanetCfg.current_or("verdance"), i) if i > 0 else ""
@@ -1474,7 +1483,7 @@ func far_pad_point(def: Dictionary) -> Variant:
 ## [journey] WREN twice on the long walk, once each: halfway, and when the sea comes into view
 ## (data/wren_lines.json walk_half, walk_sea). Nothing else talks over the walk.
 func _walk_beats(def: Dictionary) -> void:
-	if not def.has("walk_to") or value_of(def) >= target_of(def):
+	if not walking(def):
 		return
 	var left: float = walk_left_m(def)
 	var whole: float = float(GameState.flags.get("walk_from_m", -1.0))

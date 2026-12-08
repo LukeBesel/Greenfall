@@ -217,7 +217,6 @@
       "id": "hub_fly_2",
       "text": "Walk to Garden Row",
       "short": "Walk to Garden Row",
-      "desc": "Follow the beam. Your robots keep cleaning here.",
       "type": "stat",
       "key": "hubs_seen",
       "target": 1,
@@ -245,6 +244,7 @@
       "target": 1,
       "sets_flag": "shuttle_plans",
       "far_pad": 2,
+      "say_all": true,
       "lines": [
         "Garden Row still has its launch pad. Build a rocket on it, Lumi.",
         "With a rocket, every old base is a short flight away. Home too."
