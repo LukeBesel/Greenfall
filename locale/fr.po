@@ -3542,6 +3542,22 @@ msgstr "Fermer"
 msgid "%s  BASE"
 msgstr "BASE %s"
 
+#: tools/walk_menus.gd:507 ui/settings_panel.gd:445 ui/settings_panel.gd:847
+msgid "System default"
+msgstr "Langue du système"
+
+#: tools/walk_menus.gd:509 ui/settings_panel.gd:570
+msgid "Standard (Forward+)"
+msgstr "Standard (Forward+)"
+
+#: tools/walk_menus.gd:509 ui/settings_panel.gd:570
+msgid "Light (Mobile)"
+msgstr "Léger (Mobile)"
+
+#: tools/walk_menus.gd:545
+msgid "More settings"
+msgstr ""
+
 #: ui/allocation_board.gd:13
 msgid "ALLOCATION BOARD   ·   MULTIBOTS"
 msgstr "TABLEAU D'AFFECTATION   ·   MULTIBOTS"
@@ -5998,10 +6014,6 @@ msgstr "Préréglage"
 msgid "Mouse sensitivity"
 msgstr "Sensibilité souris"
 
-#: ui/settings_panel.gd:445 ui/settings_panel.gd:847
-msgid "System default"
-msgstr "Langue du système"
-
 #: ui/settings_panel.gd:446 ui/settings_panel.gd:844 ui/settings_panel.gd:848
 msgid "Language"
 msgstr "Langue"
@@ -6101,14 +6113,6 @@ msgstr "Bas retire l'IG, le brouillard et les détails d'ombres ; Ultra ajoute l
 #: ui/settings_panel.gd:570
 msgid "Renderer"
 msgstr "Moteur de rendu"
-
-#: ui/settings_panel.gd:570
-msgid "Standard (Forward+)"
-msgstr "Standard (Forward+)"
-
-#: ui/settings_panel.gd:570
-msgid "Light (Mobile)"
-msgstr "Léger (Mobile)"
 
 #: ui/settings_panel.gd:572
 msgid "Light suits older integrated graphics. Takes effect after restarting the game (now: %s)."

@@ -3530,6 +3530,22 @@ msgstr "閉じる"
 msgid "%s  BASE"
 msgstr "%s  基地"
 
+#: tools/walk_menus.gd:507 ui/settings_panel.gd:445 ui/settings_panel.gd:847
+msgid "System default"
+msgstr "システムの設定"
+
+#: tools/walk_menus.gd:509 ui/settings_panel.gd:570
+msgid "Standard (Forward+)"
+msgstr "標準（Forward+）"
+
+#: tools/walk_menus.gd:509 ui/settings_panel.gd:570
+msgid "Light (Mobile)"
+msgstr "軽量（Mobile）"
+
+#: tools/walk_menus.gd:545
+msgid "More settings"
+msgstr ""
+
 #: ui/allocation_board.gd:13
 msgid "ALLOCATION BOARD   ·   MULTIBOTS"
 msgstr "割り当てボード   ·   MULTIBOT"
@@ -5981,10 +5997,6 @@ msgstr "画質プリセット"
 msgid "Mouse sensitivity"
 msgstr "マウス感度"
 
-#: ui/settings_panel.gd:445 ui/settings_panel.gd:847
-msgid "System default"
-msgstr "システムの設定"
-
 #: ui/settings_panel.gd:446 ui/settings_panel.gd:844 ui/settings_panel.gd:848
 msgid "Language"
 msgstr "言語"
@@ -6084,14 +6096,6 @@ msgstr "低はGI、霧、影の細部をオフ、最高は反射を追加。"
 #: ui/settings_panel.gd:570
 msgid "Renderer"
 msgstr "レンダラー"
-
-#: ui/settings_panel.gd:570
-msgid "Standard (Forward+)"
-msgstr "標準（Forward+）"
-
-#: ui/settings_panel.gd:570
-msgid "Light (Mobile)"
-msgstr "軽量（Mobile）"
 
 #: ui/settings_panel.gd:572
 msgid "Light suits older integrated graphics. Takes effect after restarting the game (now: %s)."

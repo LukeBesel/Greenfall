@@ -3530,6 +3530,22 @@ msgstr "关闭"
 msgid "%s  BASE"
 msgstr "%s  基地"
 
+#: tools/walk_menus.gd:507 ui/settings_panel.gd:445 ui/settings_panel.gd:847
+msgid "System default"
+msgstr "跟随系统"
+
+#: tools/walk_menus.gd:509 ui/settings_panel.gd:570
+msgid "Standard (Forward+)"
+msgstr "标准（Forward+）"
+
+#: tools/walk_menus.gd:509 ui/settings_panel.gd:570
+msgid "Light (Mobile)"
+msgstr "轻量（Mobile）"
+
+#: tools/walk_menus.gd:545
+msgid "More settings"
+msgstr ""
+
 #: ui/allocation_board.gd:13
 msgid "ALLOCATION BOARD   ·   MULTIBOTS"
 msgstr "分配面板   ·   MULTIBOT"
@@ -5981,10 +5997,6 @@ msgstr "画质预设"
 msgid "Mouse sensitivity"
 msgstr "鼠标灵敏度"
 
-#: ui/settings_panel.gd:445 ui/settings_panel.gd:847
-msgid "System default"
-msgstr "跟随系统"
-
 #: ui/settings_panel.gd:446 ui/settings_panel.gd:844 ui/settings_panel.gd:848
 msgid "Language"
 msgstr "语言"
@@ -6084,14 +6096,6 @@ msgstr "低：关闭全局光照、雾和阴影细节；超高：增加反射。
 #: ui/settings_panel.gd:570
 msgid "Renderer"
 msgstr "渲染器"
-
-#: ui/settings_panel.gd:570
-msgid "Standard (Forward+)"
-msgstr "标准（Forward+）"
-
-#: ui/settings_panel.gd:570
-msgid "Light (Mobile)"
-msgstr "轻量（Mobile）"
 
 #: ui/settings_panel.gd:572
 msgid "Light suits older integrated graphics. Takes effect after restarting the game (now: %s)."

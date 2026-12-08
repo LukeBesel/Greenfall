@@ -9,6 +9,10 @@ extends RefCounted
 
 const FONT_SC: String = "res://ui/fonts/cjk/NotoSansSC-Subset.otf"
 const FONT_JP: String = "res://ui/fonts/cjk/NotoSansJP-Subset.otf"
+## [menus] Symbols the interface typeface (Barlow) lacks: capital sharp s, arrows, music notes,
+## ticks, stars, block and geometric shapes. A subset of DejaVu Sans (tools: pyftsubset), first in
+## line so they never fall through to whatever the player's system has.
+const FONT_SYMBOLS: String = "res://ui/fonts/symbols/DejaVuSans-UISymbols.ttf"
 
 static var _cache: Dictionary = {}
 
@@ -34,13 +38,17 @@ static func fonts_for(locale: String) -> Array[Font]:
 
 ## Puts the CJK fallbacks (ordered for `locale`) after any other fallbacks of the UI fonts.
 static func apply(locale: String) -> void:
-	var ours: Array[Font] = fonts_for(locale)
+	var ours: Array[Font] = []
+	var sym: Font = _font(FONT_SYMBOLS)
+	if sym != null:
+		ours.append(sym)
+	ours.append_array(fonts_for(locale))
 	for base: Font in [ThemeDB.fallback_font, HoloFrame.mono()]:
 		if base == null:
 			continue
 		var kept: Array[Font] = []
 		for f: Font in base.fallbacks:
-			if f != null and not (f.resource_path in [FONT_SC, FONT_JP]):
+			if f != null and not (f.resource_path in [FONT_SC, FONT_JP, FONT_SYMBOLS]):
 				kept.append(f)
 		kept.append_array(ours)
 		base.fallbacks = kept

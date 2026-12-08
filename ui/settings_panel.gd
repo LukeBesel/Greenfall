@@ -133,6 +133,11 @@ func _ready() -> void:
 	_scroll.custom_minimum_size = Vector2(0, 400)
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_scroll.follow_focus = true
+	# [menus] follow_focus scrolls inside the range the list had last layout; right after a window
+	# or interface-scale change that range lags the rows by a few px, so the bottom row stopped
+	# short of the edge (tools/walk_menus.gd). Scroll to the focused row once more a frame later.
+	get_viewport().gui_focus_changed.connect(_follow_focus_late)
+	_scroll.resized.connect(func() -> void: _follow_focus_late(get_viewport().gui_get_focus_owner()))
 	_scroll.add_theme_constant_override("scrollbar_v_separation", 6)
 	_thin_scrollbar(_scroll.get_v_scroll_bar())
 	_body_mc = _pad(_scroll, PAD_X - ROW_PAD, 10, PAD_X - ROW_PAD, 10)
@@ -1274,3 +1279,12 @@ func _slider_hint(p: VBoxContainer, text: String, value: float, lo: float, hi: f
 			n.get_parent().move_child(h, n.get_index() + 1)
 			return
 	p.add_child(h)  # a row of another shape: the line still shows, under it
+
+
+## [menus] See _scroll.follow_focus in _ready: the focused row, fully in view, after layout settles.
+func _follow_focus_late(c: Control) -> void:
+	if c == null or not is_open or _scroll == null or not _scroll.is_ancestor_of(c):
+		return
+	await get_tree().process_frame
+	if is_instance_valid(c) and c.has_focus() and is_instance_valid(_scroll):
+		_scroll.ensure_control_visible(c)

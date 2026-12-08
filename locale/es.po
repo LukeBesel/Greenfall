@@ -3542,6 +3542,22 @@ msgstr "Cerrar"
 msgid "%s  BASE"
 msgstr "BASE %s"
 
+#: tools/walk_menus.gd:507 ui/settings_panel.gd:445 ui/settings_panel.gd:847
+msgid "System default"
+msgstr "Predeterminado del sistema"
+
+#: tools/walk_menus.gd:509 ui/settings_panel.gd:570
+msgid "Standard (Forward+)"
+msgstr "Estándar (Forward+)"
+
+#: tools/walk_menus.gd:509 ui/settings_panel.gd:570
+msgid "Light (Mobile)"
+msgstr "Ligero (Mobile)"
+
+#: tools/walk_menus.gd:545
+msgid "More settings"
+msgstr ""
+
 #: ui/allocation_board.gd:13
 msgid "ALLOCATION BOARD   ·   MULTIBOTS"
 msgstr "TABLERO DE ASIGNACIÓN   ·   MULTIBOTS"
@@ -5998,10 +6014,6 @@ msgstr "Calidad"
 msgid "Mouse sensitivity"
 msgstr "Sensibilidad del ratón"
 
-#: ui/settings_panel.gd:445 ui/settings_panel.gd:847
-msgid "System default"
-msgstr "Predeterminado del sistema"
-
 #: ui/settings_panel.gd:446 ui/settings_panel.gd:844 ui/settings_panel.gd:848
 msgid "Language"
 msgstr "Idioma"
@@ -6101,14 +6113,6 @@ msgstr "Bajo quita la GI, la niebla y detalle de sombras; Ultra añade reflejos.
 #: ui/settings_panel.gd:570
 msgid "Renderer"
 msgstr "Renderizador"
-
-#: ui/settings_panel.gd:570
-msgid "Standard (Forward+)"
-msgstr "Estándar (Forward+)"
-
-#: ui/settings_panel.gd:570
-msgid "Light (Mobile)"
-msgstr "Ligero (Mobile)"
 
 #: ui/settings_panel.gd:572
 msgid "Light suits older integrated graphics. Takes effect after restarting the game (now: %s)."

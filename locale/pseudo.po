@@ -3539,6 +3539,22 @@ msgstr "[Çļôšé ~]"
 msgid "%s  BASE"
 msgstr "[%s  BÀŠÉ ~]"
 
+#: tools/walk_menus.gd:507 ui/settings_panel.gd:445 ui/settings_panel.gd:847
+msgid "System default"
+msgstr "[Šýšţém ðéƒàûļţ ~~]"
+
+#: tools/walk_menus.gd:509 ui/settings_panel.gd:570
+msgid "Standard (Forward+)"
+msgstr "[Šţàñðàŕð (Fôŕŵàŕð+) ~~~~]"
+
+#: tools/walk_menus.gd:509 ui/settings_panel.gd:570
+msgid "Light (Mobile)"
+msgstr "[Ļîĝĥţ (Môbîļé) ~~]"
+
+#: tools/walk_menus.gd:545
+msgid "More settings"
+msgstr "[Môŕé šéţţîñĝš ~~]"
+
 #: ui/allocation_board.gd:13
 msgid "ALLOCATION BOARD   ·   MULTIBOTS"
 msgstr "[ÀĻĻÔÇÀŢÎÔÑ BÔÀŔÐ   ·   MÛĻŢÎBÔŢŠ ~~~~~~~~]"
@@ -5995,10 +6011,6 @@ msgstr "[Qûàļîţý þŕéšéţ ~~]"
 msgid "Mouse sensitivity"
 msgstr "[Môûšé šéñšîţîvîţý ~~~]"
 
-#: ui/settings_panel.gd:445 ui/settings_panel.gd:847
-msgid "System default"
-msgstr "[Šýšţém ðéƒàûļţ ~~]"
-
 #: ui/settings_panel.gd:446 ui/settings_panel.gd:844 ui/settings_panel.gd:848
 msgid "Language"
 msgstr "[Ļàñĝûàĝé ~]"
@@ -6098,14 +6110,6 @@ msgstr "[Ļôŵ ðŕôþš ĜÎ, ƒôĝ àñð šĥàðôŵš ðéţàîļ; Ûļ
 #: ui/settings_panel.gd:570
 msgid "Renderer"
 msgstr "[Ŕéñðéŕéŕ ~]"
-
-#: ui/settings_panel.gd:570
-msgid "Standard (Forward+)"
-msgstr "[Šţàñðàŕð (Fôŕŵàŕð+) ~~~~]"
-
-#: ui/settings_panel.gd:570
-msgid "Light (Mobile)"
-msgstr "[Ļîĝĥţ (Môbîļé) ~~]"
 
 #: ui/settings_panel.gd:572
 msgid "Light suits older integrated graphics. Takes effect after restarting the game (now: %s)."
