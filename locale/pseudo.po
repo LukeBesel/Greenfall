@@ -1586,27 +1586,27 @@ msgstr "[Ŵàļķ ţô ţĥé ŕôçķéţ ôñ ţĥé ļàûñçĥ þàð àñ�
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "[Éñéŕĝý çéļļš ŕéçĥàŕĝîñĝ: %s. Ŕôçķéţ ûþĝŕàðéš ŕéƒîļļ ţĥém ƒàšţéŕ. ~~~~~~~~~~~~~~~~~~~]"
 
-#: scenes/slice_orbit.gd:424
+#: scenes/slice_orbit.gd:426
 msgid "HEX CLEAN!  +%s"
 msgstr "[ĤÉX ÇĻÉÀÑ!  +%s ~~]"
 
-#: scenes/slice_orbit.gd:440
+#: scenes/slice_orbit.gd:442
 msgid "Milestone: %d hexes clean!"
 msgstr "[Mîļéšţôñé: %d ĥéxéš çļéàñ! ~~~~~~]"
 
-#: scenes/slice_orbit.gd:518 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:565
+#: scenes/slice_orbit.gd:520 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:565
 msgid "E   Fix the workbench"
 msgstr "E   [Fîx ţĥé ŵôŕķbéñçĥ ~~~]"
 
-#: scenes/slice_orbit.gd:518 systems/camp/camp.gd:205
+#: scenes/slice_orbit.gd:520 systems/camp/camp.gd:205
 msgid "E   Open the workbench"
 msgstr "E   [Ôþéñ ţĥé ŵôŕķbéñçĥ ~~~]"
 
-#: scenes/slice_orbit.gd:1057
+#: scenes/slice_orbit.gd:1059
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "[Ûþĝŕàðéš ñééð à ŵôŕķbéñçĥ. Ĥéàð bàçķ ţô ţĥé bàšé. ~~~~~~~~~~~~~~]"
 
-#: scenes/slice_orbit.gd:1157 systems/camp/camp.gd:252
+#: scenes/slice_orbit.gd:1159 systems/camp/camp.gd:252
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "[Ŵôŕķbéñçĥ ƒîxéð! Þŕéšš %s àţ îţ ţô bûý ûþĝŕàðéš. ~~~~~~~~~~~~~~]"
 
@@ -2879,7 +2879,65 @@ msgstr "[Évéŕý þļîñţĥ îš ƒûļļ. Ţĥé Mûšéûm îš çômþļ�
 msgid "Profile %d"
 msgstr "[Þŕôƒîļé %d ~]"
 
-#: systems/profile_slots.gd:106
+#. Profiles page, last played: "Today, 19:30".
+#: systems/profile_slots.gd:123
+msgid "Today, %s"
+msgstr "[Ţôðàý, %s ~]"
+
+#. Profiles page, last played: "Yesterday, 19:30".
+#: systems/profile_slots.gd:126
+msgid "Yesterday, %s"
+msgstr "[Ýéšţéŕðàý, %s ~~]"
+
+#: systems/profile_slots.gd:127 ui/main_menu.gd:660
+msgid "Jan"
+msgstr "[Ĵàñ ~]"
+
+#: systems/profile_slots.gd:127 ui/main_menu.gd:660
+msgid "Feb"
+msgstr "[Féb ~]"
+
+#: systems/profile_slots.gd:127 ui/main_menu.gd:660
+msgid "Mar"
+msgstr "[Màŕ ~]"
+
+#: systems/profile_slots.gd:128 ui/main_menu.gd:660
+msgid "Apr"
+msgstr "[Àþŕ ~]"
+
+#: systems/profile_slots.gd:128 ui/main_menu.gd:660
+msgid "May"
+msgstr "[Màý ~]"
+
+#: systems/profile_slots.gd:128 ui/main_menu.gd:660
+msgid "Jun"
+msgstr "[Ĵûñ ~]"
+
+#: systems/profile_slots.gd:128 ui/main_menu.gd:660
+msgid "Jul"
+msgstr "[Ĵûļ ~]"
+
+#: systems/profile_slots.gd:129 ui/main_menu.gd:660
+msgid "Aug"
+msgstr "[Àûĝ ~]"
+
+#: systems/profile_slots.gd:129 ui/main_menu.gd:660
+msgid "Sep"
+msgstr "[Šéþ ~]"
+
+#: systems/profile_slots.gd:129 ui/main_menu.gd:660
+msgid "Oct"
+msgstr "[Ôçţ ~]"
+
+#: systems/profile_slots.gd:129 ui/main_menu.gd:660
+msgid "Nov"
+msgstr "[Ñôv ~]"
+
+#: systems/profile_slots.gd:130 ui/main_menu.gd:660
+msgid "Dec"
+msgstr "[Ðéç ~]"
+
+#: systems/profile_slots.gd:141
 msgid "%d:%02d h"
 msgstr "[%d:%02d ĥ ~]"
 
@@ -3423,34 +3481,34 @@ msgstr "[Ĝļîm îš šţîļļ šçàññîñĝ. Ţŕý àĝàîñ îñ à mô
 msgid "Watch the opening again"
 msgstr "[Ŵàţçĥ ţĥé ôþéñîñĝ àĝàîñ ~~~~~]"
 
-#: tools/title_walk.gd:70 ui/main_menu.gd:381 ui/profile_picker.gd:110
+#: tools/title_walk.gd:70 ui/main_menu.gd:381 ui/profile_picker.gd:225
 msgid "Continue"
 msgstr "[Çôñţîñûé ~]"
 
 #: tools/title_walk.gd:70 tools/title_walk.gd:81 tools/title_walk.gd:86
-#: ui/profile_picker.gd:114
+#: ui/profile_picker.gd:229
 msgid "Start over"
 msgstr "[Šţàŕţ ôvéŕ ~]"
 
-#: tools/title_walk.gd:70 tools/title_walk.gd:80 ui/profile_picker.gd:115
+#: tools/title_walk.gd:70 tools/title_walk.gd:80 ui/profile_picker.gd:230
 msgid "Rename"
 msgstr "[Ŕéñàmé ~]"
 
 #: tools/title_walk.gd:70 tools/title_walk.gd:72 tools/title_walk.gd:77
-#: tools/title_walk.gd:78 ui/profile_picker.gd:117 ui/profile_picker.gd:236
+#: tools/title_walk.gd:78 ui/profile_picker.gd:232 ui/profile_picker.gd:466
 msgid "Delete"
 msgstr "[Ðéļéţé ~]"
 
 #: tools/title_walk.gd:75 tools/title_walk.gd:84 ui/lumi_builder.gd:191
-#: ui/profile_picker.gd:255 ui/profile_picker.gd:272
+#: ui/profile_picker.gd:486 ui/profile_picker.gd:529
 msgid "Cancel"
 msgstr "[Çàñçéļ ~]"
 
-#: tools/title_walk.gd:80 ui/main_menu.gd:393 ui/profile_picker.gd:112
+#: tools/title_walk.gd:80 ui/main_menu.gd:393 ui/profile_picker.gd:227
 msgid "Play"
 msgstr "[Þļàý ~]"
 
-#: tools/title_walk.gd:87 ui/profile_picker.gd:216
+#: tools/title_walk.gd:87 ui/profile_picker.gd:446
 msgid "Erase and start"
 msgstr "[Éŕàšé àñð šţàŕţ ~~]"
 
@@ -4997,7 +5055,7 @@ msgstr "[Bûý ~]"
 msgid "LOCKED"
 msgstr "[ĻÔÇĶÉÐ ~]"
 
-#: ui/list_detail.gd:513 ui/profile_picker.gd:97
+#: ui/list_detail.gd:513 ui/profile_picker.gd:203
 msgid "ACTIVE"
 msgstr "[ÀÇŢÎVÉ ~]"
 
@@ -5142,7 +5200,7 @@ msgstr "[Ŵéàŕ ļôôķ ~]"
 msgid "Presets"
 msgstr "[Þŕéšéţš ~]"
 
-#: ui/lumi_builder.gd:219
+#: ui/lumi_builder.gd:219 ui/save_indicator.gd:51
 msgid "Saved"
 msgstr "[Šàvéð ~]"
 
@@ -5259,57 +5317,9 @@ msgid "%dm"
 msgstr "[%dm ~]"
 
 #. Continue button subtitle: the planet, play time, cube count (e.g. "Verdance · 1h 05m · 3.4K cubes").
-#: ui/main_menu.gd:656 ui/profile_picker.gd:136
+#: ui/main_menu.gd:656 ui/profile_picker.gd:296
 msgid "%s cubes"
 msgstr "[%s çûbéš ~]"
-
-#: ui/main_menu.gd:660
-msgid "Jan"
-msgstr "[Ĵàñ ~]"
-
-#: ui/main_menu.gd:660
-msgid "Feb"
-msgstr "[Féb ~]"
-
-#: ui/main_menu.gd:660
-msgid "Mar"
-msgstr "[Màŕ ~]"
-
-#: ui/main_menu.gd:660
-msgid "Apr"
-msgstr "[Àþŕ ~]"
-
-#: ui/main_menu.gd:660
-msgid "May"
-msgstr "[Màý ~]"
-
-#: ui/main_menu.gd:660
-msgid "Jun"
-msgstr "[Ĵûñ ~]"
-
-#: ui/main_menu.gd:660
-msgid "Jul"
-msgstr "[Ĵûļ ~]"
-
-#: ui/main_menu.gd:660
-msgid "Aug"
-msgstr "[Àûĝ ~]"
-
-#: ui/main_menu.gd:660
-msgid "Sep"
-msgstr "[Šéþ ~]"
-
-#: ui/main_menu.gd:660
-msgid "Oct"
-msgstr "[Ôçţ ~]"
-
-#: ui/main_menu.gd:660
-msgid "Nov"
-msgstr "[Ñôv ~]"
-
-#: ui/main_menu.gd:660
-msgid "Dec"
-msgstr "[Ðéç ~]"
 
 #: ui/main_menu.gd:775
 msgid "Credits"
@@ -5319,7 +5329,7 @@ msgstr "[Çŕéðîţš ~]"
 msgid "CREDITS"
 msgstr "[ÇŔÉÐÎŢŠ ~]"
 
-#: ui/main_menu.gd:816 ui/profile_picker.gd:49 ui/settings_panel.gd:123
+#: ui/main_menu.gd:816 ui/profile_picker.gd:83 ui/settings_panel.gd:123
 #: ui/settings_panel.gd:148 ui/world_picker.gd:53
 msgid "Back"
 msgstr "[Bàçķ ~]"
@@ -5390,7 +5400,7 @@ msgstr "[Môñô ~]"
 msgid "Holo Blue"
 msgstr "[Ĥôļô Bļûé ~]"
 
-#: ui/photo_filters.gd:24
+#: ui/photo_filters.gd:24 ui/profile_picker.gd:251
 msgid "Bloom"
 msgstr "[Bļôôm ~]"
 
@@ -5608,59 +5618,71 @@ msgstr "[Ðŕàĝ ôŕbîţ/ļôôķ · Ŵĥééļ ðîšţàñçé · ŴÀŠÐ 
 msgid "PHOTO MODE   Tab"
 msgstr "[ÞĤÔŢÔ MÔÐÉ   Ţàb ~~~]"
 
-#: ui/profile_picker.gd:38
+#: ui/profile_picker.gd:64
 msgid "SAVE PROFILES"
 msgstr "[ŠÀVÉ ÞŔÔFÎĻÉŠ ~~]"
 
-#: ui/profile_picker.gd:39
+#: ui/profile_picker.gd:66
 msgid "Each profile has its own planets and progress. Settings are shared."
 msgstr "[Éàçĥ þŕôƒîļé ĥàš îţš ôŵñ þļàñéţš àñð þŕôĝŕéšš. Šéţţîñĝš àŕé šĥàŕéð. ~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/profile_picker.gd:125
+#: ui/profile_picker.gd:205 ui/profile_picker.gd:285
 msgid "Empty slot"
 msgstr "[Émþţý šļôţ ~]"
 
-#. Save profile summary: play time, number of planets, the current planet's name.
-#: ui/profile_picker.gd:128
-msgid "%s  ·  %s  ·  on %s"
-msgstr "[%s  ·  %s  ·  ôñ %s ~~~~]"
+#: ui/profile_picker.gd:244
+msgid "Planet"
+msgstr "[Þļàñéţ ~]"
 
-#: ui/profile_picker.gd:129
+#: ui/profile_picker.gd:245
+msgid "Play time"
+msgstr "[Þļàý ţîmé ~]"
+
+#: ui/profile_picker.gd:248
+msgid "Last played"
+msgstr "[Ļàšţ þļàýéð ~]"
+
+#: ui/profile_picker.gd:277 ui/profile_picker.gd:289
 msgid "%d planet"
 msgid_plural "%d planets"
 msgstr[0] "[%d þļàñéţ ~]"
 msgstr[1] "[%d þļàñéţš ~]"
 
+#. Save profile summary: play time, number of planets, the current planet's name.
+#: ui/profile_picker.gd:288
+msgid "%s  ·  %s  ·  on %s"
+msgstr "[%s  ·  %s  ·  ôñ %s ~~~~]"
+
 #. Save profile summary: how far the Bloom (restoration milestones) has come.
-#: ui/profile_picker.gd:134
+#: ui/profile_picker.gd:294
 msgid "Bloom %d%%"
 msgstr "[Bļôôm %d%% ~]"
 
-#: ui/profile_picker.gd:137
+#: ui/profile_picker.gd:297
 msgid "%s seeds"
 msgstr "[%s šééðš ~]"
 
-#: ui/profile_picker.gd:214
+#: ui/profile_picker.gd:444
 msgid "START OVER IN %s?"
 msgstr "[ŠŢÀŔŢ ÔVÉŔ ÎÑ %s? ~~~]"
 
-#: ui/profile_picker.gd:215
+#: ui/profile_picker.gd:445
 msgid "Every world, Heirloom and Starseed in this profile will be erased. The other profiles stay as they are."
 msgstr "[Évéŕý ŵôŕļð, Ĥéîŕļôôm àñð Šţàŕšééð îñ ţĥîš þŕôƒîļé ŵîļļ bé éŕàšéð. Ţĥé ôţĥéŕ þŕôƒîļéš šţàý àš ţĥéý àŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/profile_picker.gd:234
+#: ui/profile_picker.gd:464
 msgid "DELETE %s?"
 msgstr "[ÐÉĻÉŢÉ %s? ~]"
 
-#: ui/profile_picker.gd:235
+#: ui/profile_picker.gd:465
 msgid "This profile's worlds and progress will be erased. This can't be undone."
 msgstr "[Ţĥîš þŕôƒîļé'š ŵôŕļðš àñð þŕôĝŕéšš ŵîļļ bé éŕàšéð. Ţĥîš çàñ'ţ bé ûñðôñé. ~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/profile_picker.gd:241
+#: ui/profile_picker.gd:471
 msgid "RENAME PROFILE"
 msgstr "[ŔÉÑÀMÉ ÞŔÔFÎĻÉ ~~]"
 
-#: ui/profile_picker.gd:255
+#: ui/profile_picker.gd:486
 msgid "Save"
 msgstr "[Šàvé ~]"
 

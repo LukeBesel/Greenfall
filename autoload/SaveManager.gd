@@ -309,6 +309,7 @@ func delete_save(s: int = -1) -> void:
 	if has_save(s):
 		DirAccess.remove_absolute(slot_path(s))
 		SteamService.on_deleted(slot_path(s))  # [steam]
+	SaveThumb.remove_for(slot_path(s))  # its picture on the Profiles page (systems/save_thumb.gd)
 
 
 static func write_dict(path: String, d: Dictionary) -> bool:

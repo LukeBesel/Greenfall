@@ -1589,27 +1589,27 @@ msgstr "Geh zur Rakete auf der Startrampe und drück [%s], um dein Ziel zu wähl
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "Energiezellen laden: %s. Raketen-Upgrades füllen sie schneller."
 
-#: scenes/slice_orbit.gd:424
+#: scenes/slice_orbit.gd:426
 msgid "HEX CLEAN!  +%s"
 msgstr "HEXFELD SAUBER!  +%s"
 
-#: scenes/slice_orbit.gd:440
+#: scenes/slice_orbit.gd:442
 msgid "Milestone: %d hexes clean!"
 msgstr "Meilenstein: %d Hexfelder sauber!"
 
-#: scenes/slice_orbit.gd:518 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:565
+#: scenes/slice_orbit.gd:520 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:565
 msgid "E   Fix the workbench"
 msgstr "E   Werkbank reparieren"
 
-#: scenes/slice_orbit.gd:518 systems/camp/camp.gd:205
+#: scenes/slice_orbit.gd:520 systems/camp/camp.gd:205
 msgid "E   Open the workbench"
 msgstr "E   Werkbank öffnen"
 
-#: scenes/slice_orbit.gd:1057
+#: scenes/slice_orbit.gd:1059
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "Upgrades brauchen eine Werkbank. Zurück zur Basis."
 
-#: scenes/slice_orbit.gd:1157 systems/camp/camp.gd:252
+#: scenes/slice_orbit.gd:1159 systems/camp/camp.gd:252
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Werkbank repariert! Drück dort %s, um Upgrades zu kaufen."
 
@@ -2882,7 +2882,65 @@ msgstr "Jeder Sockel ist besetzt. Das Museum ist vollständig: alles, was Lumi f
 msgid "Profile %d"
 msgstr "Profil %d"
 
-#: systems/profile_slots.gd:106
+#. Profiles page, last played: "Today, 19:30".
+#: systems/profile_slots.gd:123
+msgid "Today, %s"
+msgstr "Heute, %s"
+
+#. Profiles page, last played: "Yesterday, 19:30".
+#: systems/profile_slots.gd:126
+msgid "Yesterday, %s"
+msgstr "Gestern, %s"
+
+#: systems/profile_slots.gd:127 ui/main_menu.gd:660
+msgid "Jan"
+msgstr "Jan."
+
+#: systems/profile_slots.gd:127 ui/main_menu.gd:660
+msgid "Feb"
+msgstr "Feb."
+
+#: systems/profile_slots.gd:127 ui/main_menu.gd:660
+msgid "Mar"
+msgstr "März"
+
+#: systems/profile_slots.gd:128 ui/main_menu.gd:660
+msgid "Apr"
+msgstr "Apr."
+
+#: systems/profile_slots.gd:128 ui/main_menu.gd:660
+msgid "May"
+msgstr "Mai"
+
+#: systems/profile_slots.gd:128 ui/main_menu.gd:660
+msgid "Jun"
+msgstr "Juni"
+
+#: systems/profile_slots.gd:128 ui/main_menu.gd:660
+msgid "Jul"
+msgstr "Juli"
+
+#: systems/profile_slots.gd:129 ui/main_menu.gd:660
+msgid "Aug"
+msgstr "Aug."
+
+#: systems/profile_slots.gd:129 ui/main_menu.gd:660
+msgid "Sep"
+msgstr "Sep."
+
+#: systems/profile_slots.gd:129 ui/main_menu.gd:660
+msgid "Oct"
+msgstr "Okt."
+
+#: systems/profile_slots.gd:129 ui/main_menu.gd:660
+msgid "Nov"
+msgstr "Nov."
+
+#: systems/profile_slots.gd:130 ui/main_menu.gd:660
+msgid "Dec"
+msgstr "Dez."
+
+#: systems/profile_slots.gd:141
 msgid "%d:%02d h"
 msgstr "%d:%02d h"
 
@@ -3426,34 +3484,34 @@ msgstr "Glim scannt noch. Versuch es gleich noch mal."
 msgid "Watch the opening again"
 msgstr "Den Anfang noch einmal ansehen"
 
-#: tools/title_walk.gd:70 ui/main_menu.gd:381 ui/profile_picker.gd:110
+#: tools/title_walk.gd:70 ui/main_menu.gd:381 ui/profile_picker.gd:225
 msgid "Continue"
 msgstr "Weiter"
 
 #: tools/title_walk.gd:70 tools/title_walk.gd:81 tools/title_walk.gd:86
-#: ui/profile_picker.gd:114
+#: ui/profile_picker.gd:229
 msgid "Start over"
 msgstr "Neu anfangen"
 
-#: tools/title_walk.gd:70 tools/title_walk.gd:80 ui/profile_picker.gd:115
+#: tools/title_walk.gd:70 tools/title_walk.gd:80 ui/profile_picker.gd:230
 msgid "Rename"
 msgstr "Umbenennen"
 
 #: tools/title_walk.gd:70 tools/title_walk.gd:72 tools/title_walk.gd:77
-#: tools/title_walk.gd:78 ui/profile_picker.gd:117 ui/profile_picker.gd:236
+#: tools/title_walk.gd:78 ui/profile_picker.gd:232 ui/profile_picker.gd:466
 msgid "Delete"
 msgstr "Löschen"
 
 #: tools/title_walk.gd:75 tools/title_walk.gd:84 ui/lumi_builder.gd:191
-#: ui/profile_picker.gd:255 ui/profile_picker.gd:272
+#: ui/profile_picker.gd:486 ui/profile_picker.gd:529
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: tools/title_walk.gd:80 ui/main_menu.gd:393 ui/profile_picker.gd:112
+#: tools/title_walk.gd:80 ui/main_menu.gd:393 ui/profile_picker.gd:227
 msgid "Play"
 msgstr "Spielen"
 
-#: tools/title_walk.gd:87 ui/profile_picker.gd:216
+#: tools/title_walk.gd:87 ui/profile_picker.gd:446
 msgid "Erase and start"
 msgstr "Löschen und starten"
 
@@ -5000,7 +5058,7 @@ msgstr "Kaufen"
 msgid "LOCKED"
 msgstr "GESPERRT"
 
-#: ui/list_detail.gd:513 ui/profile_picker.gd:97
+#: ui/list_detail.gd:513 ui/profile_picker.gd:203
 msgid "ACTIVE"
 msgstr "AKTIV"
 
@@ -5145,7 +5203,7 @@ msgstr "Look tragen"
 msgid "Presets"
 msgstr "Vorlagen"
 
-#: ui/lumi_builder.gd:219
+#: ui/lumi_builder.gd:219 ui/save_indicator.gd:51
 msgid "Saved"
 msgstr "Gespeichert"
 
@@ -5262,57 +5320,9 @@ msgid "%dm"
 msgstr "%d Min."
 
 #. Continue button subtitle: the planet, play time, cube count (e.g. "Verdance · 1h 05m · 3.4K cubes").
-#: ui/main_menu.gd:656 ui/profile_picker.gd:136
+#: ui/main_menu.gd:656 ui/profile_picker.gd:296
 msgid "%s cubes"
 msgstr "%s Würfel"
-
-#: ui/main_menu.gd:660
-msgid "Jan"
-msgstr "Jan."
-
-#: ui/main_menu.gd:660
-msgid "Feb"
-msgstr "Feb."
-
-#: ui/main_menu.gd:660
-msgid "Mar"
-msgstr "März"
-
-#: ui/main_menu.gd:660
-msgid "Apr"
-msgstr "Apr."
-
-#: ui/main_menu.gd:660
-msgid "May"
-msgstr "Mai"
-
-#: ui/main_menu.gd:660
-msgid "Jun"
-msgstr "Juni"
-
-#: ui/main_menu.gd:660
-msgid "Jul"
-msgstr "Juli"
-
-#: ui/main_menu.gd:660
-msgid "Aug"
-msgstr "Aug."
-
-#: ui/main_menu.gd:660
-msgid "Sep"
-msgstr "Sep."
-
-#: ui/main_menu.gd:660
-msgid "Oct"
-msgstr "Okt."
-
-#: ui/main_menu.gd:660
-msgid "Nov"
-msgstr "Nov."
-
-#: ui/main_menu.gd:660
-msgid "Dec"
-msgstr "Dez."
 
 #: ui/main_menu.gd:775
 msgid "Credits"
@@ -5322,7 +5332,7 @@ msgstr "Mitwirkende"
 msgid "CREDITS"
 msgstr "MITWIRKENDE"
 
-#: ui/main_menu.gd:816 ui/profile_picker.gd:49 ui/settings_panel.gd:123
+#: ui/main_menu.gd:816 ui/profile_picker.gd:83 ui/settings_panel.gd:123
 #: ui/settings_panel.gd:148 ui/world_picker.gd:53
 msgid "Back"
 msgstr "Zurück"
@@ -5393,7 +5403,7 @@ msgstr "Mono"
 msgid "Holo Blue"
 msgstr "Holo-Blau"
 
-#: ui/photo_filters.gd:24
+#: ui/photo_filters.gd:24 ui/profile_picker.gd:251
 msgid "Bloom"
 msgstr "Glühen"
 
@@ -5611,59 +5621,71 @@ msgstr "Ziehen kreisen/schauen · Rad Abstand · WASD bewegen · R/F Höhe · Q/
 msgid "PHOTO MODE   Tab"
 msgstr "FOTOMODUS   Tab"
 
-#: ui/profile_picker.gd:38
+#: ui/profile_picker.gd:64
 msgid "SAVE PROFILES"
 msgstr "SPIELSTÄNDE"
 
-#: ui/profile_picker.gd:39
+#: ui/profile_picker.gd:66
 msgid "Each profile has its own planets and progress. Settings are shared."
 msgstr "Jedes Profil hat eigene Planeten und eigenen Fortschritt. Einstellungen gelten für alle."
 
-#: ui/profile_picker.gd:125
+#: ui/profile_picker.gd:205 ui/profile_picker.gd:285
 msgid "Empty slot"
 msgstr "Leerer Platz"
 
-#. Save profile summary: play time, number of planets, the current planet's name.
-#: ui/profile_picker.gd:128
-msgid "%s  ·  %s  ·  on %s"
-msgstr "%s  ·  %s  ·  auf %s"
+#: ui/profile_picker.gd:244
+msgid "Planet"
+msgstr "Planet"
 
-#: ui/profile_picker.gd:129
+#: ui/profile_picker.gd:245
+msgid "Play time"
+msgstr "Spielzeit"
+
+#: ui/profile_picker.gd:248
+msgid "Last played"
+msgstr "Zuletzt gespielt"
+
+#: ui/profile_picker.gd:277 ui/profile_picker.gd:289
 msgid "%d planet"
 msgid_plural "%d planets"
 msgstr[0] "%d Planet"
 msgstr[1] "%d Planeten"
 
+#. Save profile summary: play time, number of planets, the current planet's name.
+#: ui/profile_picker.gd:288
+msgid "%s  ·  %s  ·  on %s"
+msgstr "%s  ·  %s  ·  auf %s"
+
 #. Save profile summary: how far the Bloom (restoration milestones) has come.
-#: ui/profile_picker.gd:134
+#: ui/profile_picker.gd:294
 msgid "Bloom %d%%"
 msgstr "Blüte %d%%"
 
-#: ui/profile_picker.gd:137
+#: ui/profile_picker.gd:297
 msgid "%s seeds"
 msgstr "%s Samen"
 
-#: ui/profile_picker.gd:214
+#: ui/profile_picker.gd:444
 msgid "START OVER IN %s?"
 msgstr "IN %s NEU ANFANGEN?"
 
-#: ui/profile_picker.gd:215
+#: ui/profile_picker.gd:445
 msgid "Every world, Heirloom and Starseed in this profile will be erased. The other profiles stay as they are."
 msgstr "Jede Welt, jedes Erbstück und jeder Sternsamen in diesem Profil wird gelöscht. Die anderen Profile bleiben, wie sie sind."
 
-#: ui/profile_picker.gd:234
+#: ui/profile_picker.gd:464
 msgid "DELETE %s?"
 msgstr "%s LÖSCHEN?"
 
-#: ui/profile_picker.gd:235
+#: ui/profile_picker.gd:465
 msgid "This profile's worlds and progress will be erased. This can't be undone."
 msgstr "Die Welten und der Fortschritt dieses Profils werden gelöscht. Das lässt sich nicht rückgängig machen."
 
-#: ui/profile_picker.gd:241
+#: ui/profile_picker.gd:471
 msgid "RENAME PROFILE"
 msgstr "PROFIL UMBENENNEN"
 
-#: ui/profile_picker.gd:255
+#: ui/profile_picker.gd:486
 msgid "Save"
 msgstr "Speichern"
 
