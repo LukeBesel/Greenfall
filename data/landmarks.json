@@ -6,11 +6,11 @@
 	"kinds": {
 		"water_tower": {"accent": "#3f6a6c", "height": 11.0, "radius": 3.2, "tank_height": 4.6, "foot": 5.5},
 		"windpump": {"accent": "#3f6a6c", "height": 10.5, "wheel_radius": 3.0, "blades": 5, "spin": 0.9, "foot": 6.6},
-		"crane": {"main": "yellow", "accent": "teal", "span": 12.0, "height": 11.0, "run": 7.6, "foot": 7.8},
+		"crane": {"accent": "#c98a2b", "span": 12.0, "height": 11.0, "run": 7.6, "foot": 7.8},
 		"radio_mast": {"accent": "#5a6670", "height": 26.0, "spin": 0.7, "foot": 6.8},
 		"ferris_wheel": {"main": "cream", "accent": "#d9475e", "radius": 8.5, "gondolas": 12, "gondola_a": "yellow", "gondola_b": "teal", "spin": 0.12, "foot": 8.4},
-		"smokestack": {"main": "#c8694a", "accent": "cream", "height": 26.0, "foot": 7.3},
-		"tower_crane": {"main": "yellow", "accent": "teal", "height": 20.0, "jib": 13.0, "spin": 0.06, "foot": 4.6},
+		"smokestack": {"accent": "#a8482f", "height": 26.0, "foot": 7.3},
+		"tower_crane": {"accent": "#c98a2b", "height": 20.0, "jib": 13.0, "spin": 0.06, "foot": 4.6},
 		"old_bus": {"main": "cream", "accent": "orange", "length": 9.0, "foot": 6.0},
 		"lighthouse": {"accent": "#a8482f", "height": 16.0, "foot": 5.6}
 	},
