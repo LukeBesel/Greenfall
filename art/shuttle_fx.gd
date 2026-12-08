@@ -159,9 +159,10 @@ func fly(at: Vector3, ground: Vector3, up: Vector3, alt: float, lift: float) -> 
 		_grit.gravity = up * -9.8
 		_dust.color = Color(_dust_col.r, _dust_col.g, _dust_col.b, _dust_col.a * minf(_strength * 1.6, 1.0))
 		_wash.global_transform = Transform3D(b, ground + up * 0.15)
-		_wash_mat.albedo_color = Color(_glow.r, _glow.g, _glow.b, 0.8 * _strength)
+		var hot: Color = RocketPlume.LIGHT.lerp(_glow, 0.2)  # [art-bases] the exhaust's own light with a little of the Locker's glow, not a cyan disc
+		_wash_mat.albedo_color = Color(hot.r, hot.g, hot.b, 0.4 * _strength)
 		_light.global_position = ground + up * clampf(alt * 0.6, 0.9, 3.0)
-		_light.light_color = _glow.lerp(Color.WHITE, 0.35)
+		_light.light_color = hot
 		_light.light_energy = 8.0 * _strength
 	_dust.emitting = on
 	_grit.emitting = _strength > 0.35
