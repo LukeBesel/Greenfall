@@ -246,6 +246,8 @@ func _process(delta: float) -> void:
 			var tree := get_tree()
 			tree.paused = false
 			BuildBudget.begin(tree)  # [leftovers] the new scene may build across frames
+			if BuildBudget.lap_on:  # [perf] --load-report
+				print("[loader] build starts at %d ms" % (Time.get_ticks_msec() - _shown_ms))
 			_build_frames = -1
 			_build_still = 0
 			if ps:
@@ -257,6 +259,8 @@ func _process(delta: float) -> void:
 				target = maxf(target, 0.2 + 0.65 * BuildBudget.current.progress())
 			elif _scene_changed and get_tree().current_scene != null:
 				BuildBudget.end()
+				if BuildBudget.lap_on:  # [perf] --load-report
+					print("[loader] build ends at %d ms" % (Time.get_ticks_msec() - _shown_ms))
 				_stage = 3
 				target = maxf(target, 0.86)
 				_status.text = _status_text(2)
@@ -284,6 +288,7 @@ func _process(delta: float) -> void:
 								if is_instance_valid(sc):
 									load("res://tools/world_hash.gd").dump(sc, "_late"))
 					if BuildBudget.lap_on:  # [v5load]
+						BuildBudget.prof_dump()
 						print("[loader] longest frame by main-thread CPU time: %.0f ms (stage %s); longest build slice %.0f ms at %s" % [_max_cpu_us / 1000.0, ["idle", "load", "pre-build", "warm-up", "fade", "switch", "build"][_cpu_stage], BuildBudget.longest_cpu_us / 1000.0, BuildBudget.longest_cpu_at])
 		4:
 			_alpha = maxf(0.0, _alpha - real / 0.45)

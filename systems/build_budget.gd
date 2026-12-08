@@ -56,6 +56,8 @@ static func begin(p_tree: SceneTree) -> BuildBudget:
 		_lap_cpu = cpu_us()
 		_since_cpu = _lap_cpu
 		longest_cpu_us = 0
+		prof.clear()  # [perf]
+		_prof_cpu = _lap_cpu
 	return current
 
 
@@ -87,6 +89,7 @@ static func pause(at: String = "") -> void:
 	if lap_on:
 		_since_cpu = cpu_us()
 		_lap_cpu = _since_cpu
+		_prof_add("(frames)", _since_cpu)
 	var f: int = b._since - t0
 	if f > 500000 and DevHooks.has("load-report"):
 		print("[budget] a %.0f ms frame after %s" % [f / 1000.0, at])
@@ -300,6 +303,7 @@ static func lap(label: String) -> void:
 	var cpu: int = cpu_us()
 	if _lap_us > 0 and now - _lap_us > 40000:
 		print("[lap] %.0f ms (cpu %.0f): %s" % [(now - _lap_us) / 1000.0, (cpu - _lap_cpu) / 1000.0, label])
+	_prof_add("lap:" + label, cpu)
 	_lap_us = now
 	_lap_cpu = cpu
 
@@ -326,7 +330,9 @@ static var _report_us: int = -1  # [v6qa] --budget-report-ms=N (default 80), rea
 func _note(at: String) -> void:
 	var d: int = Time.get_ticks_usec() - _since
 	if lap_on:
-		var c: int = cpu_us() - _since_cpu
+		var now_cpu: int = cpu_us()
+		_prof_add("yield:" + (at.get_slice(" ", 0) if at.begins_with("preload ") or at.begins_with("load ") else at), now_cpu)  # [perf] per model: one line
+		var c: int = now_cpu - _since_cpu
 		if c > longest_cpu_us:
 			longest_cpu_us = c
 			longest_cpu_at = at
@@ -337,3 +343,33 @@ func _note(at: String) -> void:
 	if d > longest_us:
 		longest_us = d
 		longest_at = at
+
+
+## [perf] --load-report: the build's main-thread CPU time by step, summed over the load. Each
+## stretch between two marks counts for the later one: "yield:<at>" the work that ended at a yield,
+## "lap:<label>" the work that ended at a lap, "(frames)" the loader's own frames in between.
+## Printed as `[load-cpu]` lines when the loader is ready (prof_dump).
+static var prof: Dictionary = {}
+static var _prof_cpu: int = 0
+
+
+static func _prof_add(label: String, cpu: int) -> void:
+	if _prof_cpu > 0 and cpu >= _prof_cpu:
+		var e: Array = prof.get(label, [0, 0])
+		e[0] += cpu - _prof_cpu
+		e[1] += 1
+		prof[label] = e
+	_prof_cpu = cpu
+
+
+static func prof_dump() -> void:
+	var keys: Array = prof.keys()
+	keys.sort_custom(func(a: String, b: String) -> bool: return int(prof[a][0]) > int(prof[b][0]))
+	var tot: int = 0
+	for k: String in keys:
+		tot += int(prof[k][0])
+	print("[load-cpu] %.0f ms of main-thread CPU in the build; the largest steps:" % [tot / 1000.0])
+	for i: int in mini(keys.size(), 20):
+		if int(prof[keys[i]][0]) < 20000:
+			break
+		print("[load-cpu] %7.0f ms x%-4d %s" % [int(prof[keys[i]][0]) / 1000.0, int(prof[keys[i]][1]), keys[i]])
