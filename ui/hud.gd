@@ -345,6 +345,7 @@ func _process(delta: float) -> void:
 		_planet_t -= get_process_delta_time()
 		if _planet_t <= 0.0:
 			_planet_t = 0.25
+			var ht: int = Hitch.t()
 			var pl: PlanetData = world.planet if world.get("planet") != null else null
 			_planet_frac = pl.restored_fraction() if pl else 0.0
 			var orb: Variant = world.get("orbit")  # [orbD] globe: planet % over the hub regions
@@ -352,6 +353,7 @@ func _process(delta: float) -> void:
 				_planet_frac = (orb as SliceOrbit).sites.planet_fraction()
 			elif world.has_method("planet_fraction"):
 				_planet_frac = world.planet_fraction()
+			Hitch.mark("hud planet %", ht)
 		var frac: float = _planet_frac
 		_planet_label.text = "%s   %s%%" % [str(Economy.planet.get("name", "Verdance")).to_upper(), _fmt_small_pct(frac * 100.0)]
 		if world.get("orbit") is SliceOrbit:  # [orbB] the globe has no district: one planet line (hub regions), its bar
@@ -359,7 +361,9 @@ func _process(delta: float) -> void:
 			_field_frac = frac
 			_planet_label.visible = false
 			var hp: HubPurpose = (world.get("orbit") as SliceOrbit).sites.purpose if (world.get("orbit") as SliceOrbit).sites else null
+			var hlt: int = Hitch.t()
 			var hl: Dictionary = hp.hud_lines() if hp and hp.is_processing() else {}
+			Hitch.mark("hud base lines", hlt)
 			if not hl.is_empty():  # [v6hubs] this base's clean %, and the bases restored (the way onward) instead of a planet % that drops at each new base
 				_field_label.text = str(hl["field"])
 				_field_frac = float(hl["frac"])

@@ -70,12 +70,15 @@ static func frame(where: String) -> void:
 			if c > worst_us:
 				worst_us = c
 				worst_what = what
-			print("[hitch] t=%.1fs frame %.0f ms (cpu %.0f) %s: %s" % [(now - _t0) / 1e6, wall / 1000.0, c / 1000.0, where, what])
+			print("[hitch] t=%.1fs frame %.0f ms (cpu %.0f, last process %.0f physics %.0f) %s: %s" % [(now - _t0) / 1e6, wall / 1000.0, c / 1000.0,
+				Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0, Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0, where, what])
 	_marks.clear()
 	_last_us = now
 	_last_cpu = cpu
 	if now - _sum_t > 20000000:
-		print("[hitch] %.0fs: %d frames, %d over %d ms, longest %.0f ms (cpu)" % [(now - _t0) / 1e6, _frames, _long, limit_us / 1000, _max_us / 1000.0])
+		print("[hitch] %.0fs: %d frames, %d over %d ms, longest %.0f ms (cpu); nodes %d, objects %d, orphans %d, mem %.0f MB" % [(now - _t0) / 1e6, _frames, _long, limit_us / 1000, _max_us / 1000.0,
+			Performance.get_monitor(Performance.OBJECT_NODE_COUNT), Performance.get_monitor(Performance.OBJECT_COUNT),
+			Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT), Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0])
 		_sum_t = now
 		_frames = 0
 		_long = 0
