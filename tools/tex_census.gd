@@ -22,6 +22,7 @@ static func print_census(root: Node) -> void:
 	# Textures only scripts hold (model caches, the preloaded model files): loaded, so on the GPU,
 	# but not drawn by any node now. Listed as "held:<dir>".
 	var in_tree: Dictionary = texs.duplicate()
+	var tree_seen: Dictionary = seen_mats.duplicate()
 	for d: Dictionary in [AssetLib._meshes, AssetLib._lite, AssetLib._parts, AssetLib._lite_by_rid]:
 		for m: Variant in d.values():
 			if m is Mesh:
@@ -62,6 +63,8 @@ static func print_census(root: Node) -> void:
 	kinds.sort_custom(func(a: String, b: String) -> bool: return float(by_kind[a][1]) > float(by_kind[b][1]))
 	for kd: String in kinds:
 		print("[texcensus-kind] %8.1f MB n=%-4d %s" % [float(by_kind[kd][1]) / 1048576.0, int(by_kind[kd][0]), kd])
+	if OS.get_environment("TEX_CENSUS_MESH") != "":
+		_mesh_census(root, seen_mats, tree_seen)
 	var rs := RenderingServer
 	print("[texcensus] total textures=%d est=%.1f MB | renderer tex_mem=%.1f MB buffer_mem=%.1f MB video_mem=%.1f MB | static=%.1f MB (max %.1f) | objects=%d resources=%d nodes=%d | rss=%s | %d ms" % [
 		rows.size(), total / 1048576.0,
@@ -72,6 +75,44 @@ static func print_census(root: Node) -> void:
 		Performance.get_monitor(Performance.MEMORY_STATIC_MAX) / 1048576.0,
 		int(Performance.get_monitor(Performance.OBJECT_COUNT)), int(Performance.get_monitor(Performance.OBJECT_RESOURCE_COUNT)),
 		int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)), _rss(), Time.get_ticks_msec() - t0])
+
+
+## `TEX_CENSUS_MESH=1`: GPU bytes of every mesh (vertex, attribute, index and LOD index data, read
+## back from the renderer: slow) reachable from the tree or only from the caches ("held"), and of
+## the MultiMesh instance buffers.
+static func _mesh_census(root: Node, seen: Dictionary, tree_seen: Dictionary) -> void:
+	var rows: Array = []
+	var sums: Dictionary = {"tree": 0, "held": 0}
+	for m: Variant in seen.keys():
+		if not (m is Mesh):
+			continue
+		var b: int = 0
+		var tris: int = 0
+		for si: int in (m as Mesh).get_surface_count():
+			var d: Dictionary = RenderingServer.mesh_get_surface((m as Mesh).get_rid(), si)
+			for k: String in ["vertex_data", "attribute_data", "skin_data", "index_data"]:
+				b += (d.get(k, PackedByteArray()) as PackedByteArray).size()
+			for lod: Dictionary in d.get("lods", []):
+				b += (lod.get("index_data", PackedByteArray()) as PackedByteArray).size()
+			@warning_ignore("integer_division")
+			tris += int(d.get("index_count", d.get("vertex_count", 0))) / 3
+		var where: String = "tree" if tree_seen.has(m) else "held"
+		sums[where] = int(sums[where]) + b
+		var nm: String = (m as Mesh).resource_path if (m as Mesh).resource_path != "" else "<%s %s>" % [(m as Mesh).get_class(), (m as Mesh).resource_name]
+		rows.append([b, where, tris, nm])
+	rows.sort_custom(func(a: Array, c: Array) -> bool: return int(a[0]) > int(c[0]))
+	for i: int in mini(rows.size(), 40):
+		print("[meshcensus] %7.2f MB %-4s tris=%-7d %s" % [int(rows[i][0]) / 1048576.0, rows[i][1], int(rows[i][2]), rows[i][3]])
+	var mm_bytes: int = 0
+	var mm_n: int = 0
+	for n: Node in root.find_children("*", "MultiMeshInstance3D", true, false):
+		var mm: MultiMesh = (n as MultiMeshInstance3D).multimesh
+		if mm:
+			var floats: int = (12 if mm.transform_format == MultiMesh.TRANSFORM_3D else 8) + (4 if mm.use_colors else 0) + (4 if mm.use_custom_data else 0)
+			mm_bytes += mm.instance_count * floats * 4
+			mm_n += 1
+	print("[meshcensus] meshes=%d tree=%.1f MB held-only=%.1f MB | multimesh buffers=%d %.1f MB" % [rows.size(),
+		int(sums["tree"]) / 1048576.0, int(sums["held"]) / 1048576.0, mm_n, mm_bytes / 1048576.0])
 
 
 static func _rss() -> String:
