@@ -11,13 +11,13 @@ static var playing: bool = false
 
 # l10n:begin
 const LINES: Array[Array] = [
-	["Lumi. Look up. That star isn't moving like a star.", 4.0],
-	["CRADLE:  BEACON RECEIVED.  GREEN DETECTED ON VERDANCE.  SEED-KEEPER LM-1 LOCATED.", 5.5],
-	["CRADLE:  LANDING DENIED.  SYSTEM SURVEY: FIVE WORLDS.  ONE ALIVE.  SLEEPERS REMAIN UNDER.", 6.0],
-	["It's the charter. The Settlers sleep in the Cradle's lower decks, and it won't wake them into a dying system.", 6.0],
-	["And it is dying. Long ago, miners dug every world out here hollow and left the trash behind. Verdance was only the first.", 6.5],
-	["So we fix all of it. Ochre, Tidewell, Rime, Anvil. One planet at a time.", 5.0],
-	["Then we build a rocket big enough to reach the Cradle, and we carry the last seed up ourselves.", 5.5],
+	["Lumi. Look up. That star is not moving like a star.", 4.0],
+	["CRADLE:  SIGNAL RECEIVED.  GREEN DETECTED ON VERDANCE.  SEED-KEEPER LM-1 LOCATED.", 5.5],
+	["CRADLE:  LANDING DENIED.  FIVE WORLDS CHECKED.  ONE ALIVE.  SLEEPERS STAY ASLEEP.", 6.0],
+	["That is the charter. The Settlers sleep on the lower decks, and the Cradle will not wake them into a dying system.", 6.0],
+	["And it is dying. Miners dug every world out here hollow and left their trash behind.", 6.5],
+	["So we clean the others too. Ochre, Tidewell, Rime, Anvil.", 5.0],
+	["Then we build a rocket that can reach the Cradle, and we knock on the door ourselves.", 5.5],
 	["CRADLE:  ACKNOWLEDGED.  HOLDING ORBIT.  WE WILL WAIT FOR YOU, SMALL ROBOT.", 5.0],
 ]
 # l10n:end
@@ -78,7 +78,7 @@ func play() -> void:
 	Homeward.save()
 	await c.end()
 	playing = false
-	EventBus.toast.emit(tr("The Cradle is holding orbit. Restore the whole system: the solar map is on the hologram ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell."), "story")
+	EventBus.toast.emit(tr("The Cradle is holding orbit. The solar map is on the hologram ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell."), "story")
 	Codex.unlock("homeward:charter")
 	Codex.unlock("homeward:buried_worlds")
 	queue_free()

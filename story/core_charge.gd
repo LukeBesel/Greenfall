@@ -239,7 +239,7 @@ func _beat_memory() -> void:
 		model.set_happy(1.0)
 	Audio.play("chime", 1.2, -8.0)
 	c.caption(tr("Bloom Core  25%"))
-	c.wren(tr("There. The relay just locked on. Lumi, I can hear you properly now. Clear as the old days."), 1)
+	c.wren(tr("There. I can hear you properly now. You sound the way you did on the Cradle."), 1)
 	if await c.hold(4.6):
 		await c.end()
 		return
@@ -270,10 +270,10 @@ func _beat_memory() -> void:
 		lumi.beam_at(g + Vector3(0.1 + sin(t * 0.8) * 0.3, 0.1, 0.3))
 		if t > 1.0 and said == 0:
 			said = 1
-			c.wren(tr("Remember the garden deck? You watered every bed twice, just to be sure."), 2)
+			c.wren(tr("Remember the garden deck? You checked every bed twice, just to be sure."), 2)
 		if t > 5.8 and said == 1:
 			said = 2
-			c.wren(tr("Every patch you grow down there is one more bed like these. You're not lost, Lumi. You're replanting."), 2)
+			c.wren(tr("The ground you clean down there turns green on its own. It is the same garden, Lumi. Only bigger."), 2)
 		await get_tree().process_frame
 	lumi.beam_at(null)
 	await c.end()
@@ -297,7 +297,7 @@ func _beat_glow() -> void:
 	Audio.play("fanfare", 1.3, -10.0)
 	EventBus.toast.emit(tr("Bloom Core 50%: Lumi's glow is back, brighter than it has been in years."), "story")
 	if world.get("wren") != null:
-		world.wren.line_started.emit(tr("Half charged. You're glowing, Lumi. Properly glowing. I'd forgotten you could be this bright."), 2)
+		world.wren.line_started.emit(tr("Half charged. You are glowing, Lumi."), 2)
 	await get_tree().create_timer(2.0).timeout
 
 
