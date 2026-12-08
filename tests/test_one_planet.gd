@@ -180,7 +180,10 @@ func test_achievements_shown_do_not_point_away() -> void:
 func test_research_for_other_planets_is_not_listed() -> void:
 	var ids: Array[String] = Research.shown_ids()
 	assert_false("observatory" in ids)
-	assert_eq(ids.size(), Research.ids().size() - 1)
+	var gone: Array = Research.ids().filter(func(id: String) -> bool: return not (id in ids))
+	gone.sort()
+	# The Telescope's lenses (closed.hide_research) and the five projects that need a closed planet's tool.
+	assert_eq(gone, ["ark_beacon", "dune_charts", "heat_pumps", "observatory", "pump_works", "thermal_lance"], "only these leave the list")
 	assert_ne(Research.reason("observatory"), "", "and can't be started")
 	for id: String in ids:
 		_clean("%s | %s" % [Research.def(id).get("name", ""), Research.def(id).get("desc", "")], "research %s" % id, ["telescope"])

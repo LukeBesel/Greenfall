@@ -135,7 +135,7 @@ func test_old_save_drops_the_away_keys_and_keeps_its_timers() -> void:
 		assert_false(text.contains(key), "%s is dropped" % key)
 	assert_eq(int(m["stats"]["hexes_cleaned"]), 12)
 	assert_almost_eq(float(m["stats"]["remote_cubes"]), 40.0, 0.001, "what other planets' crews earned in play stays counted")
-	assert_almost_eq(BigNum.from_serialized(m["currencies"]["cubes"]).to_float(), 250.0, 0.001, "nothing is paid or taken")
+	assert_almost_eq(BigNum.from_serialized(m["currencies"]["cubes"]).to_float(), 250.0 + 3.0 * 25.0, 0.001, "nothing is paid or taken for the time away (the 3 seeds become 25 cubes each: planting is gone, save version 7)")
 	assert_eq(int(m["orbit"]["hub_worlds"]["0"]["hub_level"]), 2, "the base itself is untouched")
 	assert_true((m["orbit"]["hub_worlds"]["0"] as Dictionary).has("garden"))
 	# The timers keep what they had left when the game was saved, now on the play clock (900 s).
