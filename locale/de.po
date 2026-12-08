@@ -11113,6 +11113,10 @@ msgid "Clean 50 hexes"
 msgstr "Räum 50 Hexfelder"
 
 #: data/goals.json:goals[base2_4].text
+msgid "Fix up the new base to level 4"
+msgstr ""
+
+#: data/goals.json:goals[base2_4].short
 msgid "New base to level 4"
 msgstr "Neue Basis auf Stufe 4"
 

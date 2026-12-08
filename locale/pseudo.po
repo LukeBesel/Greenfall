@@ -11110,6 +11110,10 @@ msgid "Clean 50 hexes"
 msgstr "[Çļéàñ 50 ĥéxéš ~~]"
 
 #: data/goals.json:goals[base2_4].text
+msgid "Fix up the new base to level 4"
+msgstr "[Fîx ûþ ţĥé ñéŵ bàšé ţô ļévéļ 4 ~~~~~~~]"
+
+#: data/goals.json:goals[base2_4].short
 msgid "New base to level 4"
 msgstr "[Ñéŵ bàšé ţô ļévéļ 4 ~~~~]"
 
