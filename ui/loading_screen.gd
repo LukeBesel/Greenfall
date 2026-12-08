@@ -380,12 +380,13 @@ func _dev_shot() -> void:
 ## [loader2] Dev, rendered: the hand-over from the title into the game as frames. With --menu
 ## (and a throwaway --save-dir), --handover-frames=PREFIX presses New Game (--handover-continue:
 ## Continue) after --handover-at=S seconds on the title (default 4), then saves PREFIX_NNNNN_tag.png:
-## the title, every frame of its fade and the loader's fade-in, one frame every 3 s of the load,
+## (S counted from the moment the title is up, after the start-up load) the title, every frame of its fade and the loader's fade-in, one frame every 3 s of the load,
 ## every frame of the loader's fade-out and the first 5 s after it, then one every 0.5 s, and quits
 ## 12 s after the cover is gone. Pace it with --fixed-fps 10.
 var _hc_prefix: String = ""
 var _hc_t: float = 0.0
 var _hc_press: float = -1.0
+var _hc_title: float = -1.0
 var _hc_out: float = -1.0
 var _hc_last: float = -100.0
 var _hc_n: int = 0
@@ -395,8 +396,13 @@ func _handover_capture(delta: float) -> void:
 	var tag: String = ""
 	if _hc_press < 0.0:
 		var sc: Node = get_tree().current_scene
-		if _hc_t >= at - 0.25 and not active and sc != null and sc.has_method("_start_new"):
-			if _hc_t >= at:
+		if active or sc == null or not sc.has_method("_start_new"):
+			_hc_title = -1.0
+			return
+		if _hc_title < 0.0:
+			_hc_title = _hc_t
+		if _hc_t - _hc_title >= at - 0.25:
+			if _hc_t - _hc_title >= at:
 				_hc_press = _hc_t
 				print("[handover] press at %.1fs" % _hc_t)
 				if DevHooks.has("handover-continue"):
