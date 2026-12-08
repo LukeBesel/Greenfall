@@ -321,7 +321,7 @@ static func _power() -> void:
 	await _secs(1.5)
 	_check(_p.compartment.fill >= f0 - 0.01, "power: the bin takes no loose junk after the Baler")
 	var said: String = ", ".join(_floats_since(fl0)) + " | " + ", ".join(_toasts)
-	_check(said.contains(TranslationServer.translate("No loose trash now. Press [%s] for a bale, then put it on the scale.") % Settings.glyph("cube")), "power: at the bin with loose junk, a line says to press a bale (%s)" % said)
+	_check(said.contains(KeyText.plain(TranslationServer.translate("No loose trash now. Press {cube} for a bale, then put it on the scale."))), "power: at the bin with loose junk, a line says to press a bale (%s)" % said)
 	for k: int in 4:
 		if int(GameState.stats.get("cubes_cashed", 0)) >= 3:
 			break
@@ -1037,7 +1037,7 @@ static func _card_place() -> Variant:
 	if line != "" and not _ob.situation_price:
 		if _ob.situation_kind == "bale":  # "Carry your bale to the scale" (home: under the tall smoke)
 			return rocket if rocket is Vector3 else (_w.get("depot") as Node3D).global_position
-		var press: String = TranslationServer.translate("Your chest is full. Press [%s] to make a bale.") % Settings.glyph("cube")
+		var press: String = TranslationServer.translate("Your chest is full. Press {cube} to make a bale.")  # [keys] the card's line, its key a token
 		if _ob.situation_kind == "chest" and line != press:  # "Bring it to the bin" (pressing a bale: no place, the step's target holds)
 			return rocket if rocket is Vector3 else Objectives.bin_point(_w)
 		if _ob.situation_kind == "lock":  # "Upgrade Lift at the bench"

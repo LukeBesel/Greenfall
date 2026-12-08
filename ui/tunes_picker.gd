@@ -13,7 +13,7 @@ var is_open: bool = false
 var _root: Control
 var _list: VBoxContainer
 var _title: Label
-var _hint: Label
+var _hint: PromptLabel
 
 
 func _ready() -> void:
@@ -50,7 +50,7 @@ func _ready() -> void:
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_list.add_theme_constant_override("separation", 4)
 	sc.add_child(_list)
-	_hint = UITheme.label("", 11, UITheme.MUTED)
+	_hint = PromptLabel.new(tr("{open_radio} / {ui_cancel}  close"), 11, UITheme.MUTED)  # [keys] badges, no "Esc" on a pad
 	vb.add_child(_hint)
 	_root.visible = false
 
@@ -74,7 +74,6 @@ func open() -> void:
 		return
 	is_open = true
 	_title.text = tr("GLIM'S RADIO") if Tunes.glim_built() else tr("RADIO")
-	_hint.text = tr("%s / Esc  close") % Settings.glyph(ACTION)
 	_fill()
 	_root.visible = true
 	get_tree().paused = true

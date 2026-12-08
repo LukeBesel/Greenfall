@@ -53,7 +53,7 @@ func _ready() -> void:
 	var codex_btn: Button = _button(vb, tr("Codex"), func() -> void:
 		close_menu()
 		codex_requested.emit())
-	Settings.bind_text(codex_btn, func() -> String: return tr("Codex  [%s]") % Settings.glyph("open_codex"))  # [deck]
+	BadgeTexture.on_button(codex_btn, "open_codex", "open_codex", 15)  # [deck] [keys] the key as a badge, not "[J]" text
 	buttons.append(codex_btn)
 	# [v11film] Owner: "add rewatch option to cut scene for a little bit after it happens". Shown
 	# for the first half hour of play while Lumi is near the pod (Intro.rewatch_offered); after
@@ -65,20 +65,20 @@ func _ready() -> void:
 			get_tree().create_timer(0.25).timeout.connect((it as Intro).replay))
 	film_btn.name = "FilmBtn"
 	buttons.append(film_btn)
-	var photo_btn: Button = _button(vb, tr("Photo mode  [%s]") % Settings.glyph("photo_mode"), func() -> void:  # [photo]
+	var photo_btn: Button = _button(vb, tr("Photo mode"), func() -> void:  # [photo]
 		close_menu()
 		photo_requested.emit())
 	photo_btn.name = "PhotoBtn"  # [camp3] hidden until Blink, the camera bot, is built
-	Settings.bind_text(photo_btn, func() -> String: return PromptGlyph.shortcut(tr("Photo mode  [%s]"), "photo_mode"))  # [prompts] no "[P]" on a pad
+	BadgeTexture.on_button(photo_btn, "photo_mode", "photo_mode", 15)  # [prompts] [keys] a badge; none on a pad (no binding there)
 	buttons.append(photo_btn)
-	var radio_btn: Button = _button(vb, tr("Radio  [%s]") % Settings.glyph(TunesPicker.ACTION), func() -> void:  # [v10snd]
+	var radio_btn: Button = _button(vb, tr("Radio"), func() -> void:  # [v10snd]
 		close_menu()
 		var w: Node = get_tree().current_scene
 		var pk: Node = w.find_child("TunesPicker", true, false) if w else null
 		if pk:
 			pk.call_deferred("open"))
 	radio_btn.name = "RadioBtn"  # hidden until the first CD is found
-	Settings.bind_text(radio_btn, func() -> String: return PromptGlyph.shortcut(tr("Radio  [%s]"), TunesPicker.ACTION))  # [prompts]
+	BadgeTexture.on_button(radio_btn, TunesPicker.ACTION, TunesPicker.ACTION, 15)  # [prompts] [keys]
 	buttons.append(radio_btn)
 	buttons.append_array(LateMenu.add_buttons(self, vb, _button))  # [late] Garden Mode, Ark Bridge
 	var keeps: Button = _button(vb, tr("Keepsakes"), func() -> void:  # [extras] radio, album, nursery, Seed of the Week

@@ -30,20 +30,34 @@ func _ready() -> void:
 	var t := UITheme.label(tr("Paused"), 26, Color(0.95, 0.94, 0.9))
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(t)
-	var h := UITheme.label("", 13, Color(1, 1, 1, 0.6))
-	h.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	Settings.bind_text(h, func() -> String:
-		return tr("%s  resume   ·   %s  skip") % ([tr("Space"), tr("Esc")] if not Settings.last_input_pad else [Settings.glyph("ui_accept"), Settings.glyph("ui_cancel")]))
+	var h := PromptLabel.new(tr("{ui_accept}  resume   ·   {ui_cancel}  skip"), 13, Color(1, 1, 1, 0.6))  # [keys] badges of the device in use
+	h.alignment = BoxContainer.ALIGNMENT_CENTER
 	vb.add_child(h)
 	_card = c
 	c.visible = false
 
 
-## Hint text for the cinematic's corner label.
+## [keys] The cinematic's corner hint as a PromptLabel template (badges of the device in use).
+static func hint_template() -> String:
+	return TranslationServer.translate("{ui_accept}  pause   ·   {ui_cancel}  skip")
+
+
+## The corner hint as words ("[Enter]  pause   ·   [Esc]  skip").
 static func hint() -> String:
-	if Settings.last_input_pad:
-		return TranslationServer.translate("%s  pause   ·   %s  skip") % [Settings.glyph("ui_accept"), Settings.glyph("ui_cancel")]
-	return TranslationServer.translate("Space  pause   ·   Esc  skip")
+	return KeyText.plain(hint_template())
+
+
+## [keys] The corner hint for a cinematic (story/intro.gd, story/cine.gd): top right, its badges
+## following the device in use.
+static func hint_label(px: int, color: Color) -> PromptLabel:
+	var l := PromptLabel.new(hint_template(), px, color)
+	l.alignment = BoxContainer.ALIGNMENT_END
+	l.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	l.offset_left = -300
+	l.offset_right = -24
+	l.offset_top = 24
+	l.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	return l
 
 
 ## True for the pause/resume key (Space, Enter, pad A).

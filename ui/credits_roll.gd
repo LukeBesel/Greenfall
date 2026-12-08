@@ -15,7 +15,7 @@ const FADE_S: float = 1.2
 
 var _bg: ColorRect
 var _col: VBoxContainer
-var _hint: Label
+var _hint: PromptLabel
 var _t: float = 0.0
 var _done: bool = false
 var _was_paused: bool = false
@@ -49,13 +49,14 @@ func _ready() -> void:
 	_w = minf(vp.x - 32.0, 760.0)
 	for e: Array in entries():
 		_col.add_child(_line(str(e[0]), str(e[1])))
-	_hint = UITheme.label(tr("Esc  Skip"), 13, UITheme.MUTED)
+	_hint = PromptLabel.new(tr("{ui_cancel}  skip"), 13, UITheme.MUTED)  # [keys] any key or button skips; the badge is the device's own
+	_hint.alignment = BoxContainer.ALIGNMENT_END
 	_hint.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	_hint.offset_left = -140
+	_hint.offset_left = -200
 	_hint.offset_top = -40
 	_hint.offset_right = -24
 	_hint.offset_bottom = -16
-	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_hint.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	_hint.modulate.a = 0.0
 	add_child(_hint)
 	var tw := create_tween()

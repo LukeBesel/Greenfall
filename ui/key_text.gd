@@ -1,0 +1,157 @@
+class_name KeyText
+extends RefCounted
+## [keys] Keys inside running text. One markup for "a key goes here", read three ways:
+##  - "{action}"                 a token in source text (data, tr() strings): "Hold {scoop} to pick up trash"
+##  - "[key=action]NAME[/key]"   the same key with its current name kept beside it, for text that
+##                               is also read as words (Tutorial.glyphs_bb, the checklist card, the
+##                               walks that look for "LMB" in the card)
+##  - plain()                    words only: "Hold [LMB] to pick up trash" (logs, tests, world text
+##                               that can't hold a badge, a Label's own measure)
+## KeyLabel draws either markup with real badges (PromptGlyph) inline; the name in a mark is never
+## trusted for drawing: the badge is always the action's binding on the device in use, so an old
+## line follows a device switch or a rebind at once.
+## Only real actions (InputMap) and the badge pseudo-actions (@move, @look, @dpad, #N pad buttons)
+## count: "{fuel}" or "{planet}" in a format string stays as it is.
+
+const OPEN: String = "[key="
+const CLOSE: String = "[/key]"
+
+
+## True when `a` names something a badge can be drawn for.
+static func is_key(a: String) -> bool:
+	if a == "":
+		return false
+	if a in ["@move", "@look", "@dpad"]:
+		return true
+	if a.begins_with("#"):
+		return a.substr(1).is_valid_int()
+	return InputMap.has_action(a)
+
+
+## The key's short name on the device in use ("E", "LMB", "A", "RT", "WASD").
+static func name_of(a: String) -> String:
+	if a.begins_with("@") or a.begins_with("#"):
+		var t: String = str(PromptGlyph.spec_for(a, Settings.last_input_pad).get("text", ""))
+		if t != "":
+			return t
+		match a:
+			"@look": return TranslationServer.translate("Mouse") if not Settings.last_input_pad else "R"
+			"@dpad": return TranslationServer.translate("D-pad")
+		return "—"
+	return Settings.glyph(a)
+
+
+## One key as a mark: "[key=scoop]LMB[/key]".
+static func mark(a: String) -> String:
+	return "%s%s]%s%s" % [OPEN, a, name_of(a), CLOSE]
+
+
+## Every "{action}" token as a mark (other "{...}" stay).
+static func marks(t: String) -> String:
+	var out: String = ""
+	for p: Array in parts(t):
+		out += mark(str(p[1])) if p[0] == "key" else str(p[1])
+	return out
+
+
+## The text as words: each key as its name, in brackets by default ("Press [E] to open").
+static func plain(t: String, brackets: bool = true) -> String:
+	var out: String = ""
+	for p: Array in parts(t):
+		if p[0] == "key":
+			out += ("[%s]" if brackets else "%s") % name_of(str(p[1]))
+		else:
+			out += str(p[1])
+	return out
+
+
+## True when the text holds at least one key (token or mark).
+static func has_keys(t: String) -> bool:
+	if not ("{" in t or OPEN in t):
+		return false
+	return parts(t).any(func(p: Array) -> bool: return p[0] == "key")
+
+
+## [["text", s] | ["key", action]] in order; neighbouring text merged. Pure apart from InputMap.
+static func parts(t: String) -> Array:
+	var out: Array = []
+	var buf: String = ""
+	var i: int = 0
+	var n: int = t.length()
+	while i < n:
+		var c: String = t[i]
+		if c == "{":
+			var j: int = t.find("}", i + 1)
+			if j > i:
+				var a: String = t.substr(i + 1, j - i - 1)
+				if is_key(a):
+					if buf != "":
+						out.append(["text", buf])
+						buf = ""
+					out.append(["key", a])
+					i = j + 1
+					continue
+		elif c == "[" and t.substr(i, OPEN.length()) == OPEN:
+			var e: int = t.find("]", i + OPEN.length())
+			var k: int = t.find(CLOSE, e + 1) if e > 0 else -1
+			if e > 0 and k > 0:
+				var a2: String = t.substr(i + OPEN.length(), e - i - OPEN.length())
+				if is_key(a2):
+					if buf != "":
+						out.append(["text", buf])
+						buf = ""
+					out.append(["key", a2])
+					i = k + CLOSE.length()
+					continue
+		buf += c
+		i += 1
+	if buf != "":
+		out.append(["text", buf])
+	return out
+
+
+## [keys] The keyed line for `shown`, a plain(src) that a layout broke into lines (a space made a
+## "\n", or a "\n" put between two CJK characters): the same breaks, the keys as "{action}"
+## tokens, so plain() of the result is `shown` again. "" when `shown` is not that (scrambled,
+## renamed, a break inside a key).
+static func rekey(shown: String, src: String) -> String:
+	var out: String = ""
+	var i: int = 0
+	var n: int = shown.length()
+	for p: Array in parts(src):
+		if p[0] == "key":
+			if i < n and shown[i] == "\n":
+				out += "\n"
+				i += 1
+			var nm: String = "[%s]" % name_of(str(p[1]))
+			if shown.substr(i, nm.length()) != nm:
+				return ""
+			out += "{%s}" % str(p[1])
+			i += nm.length()
+			continue
+		for c: String in str(p[1]):
+			if i >= n:
+				return ""
+			var d: String = shown[i]
+			if d == c:
+				out += c
+				i += 1
+			elif d == "\n" and c == " ":
+				out += "\n"
+				i += 1
+			elif d == "\n" and i + 1 < n and shown[i + 1] == c:
+				out += "\n" + c
+				i += 2
+			else:
+				return ""
+	return out if i == n else ""
+
+
+## A card line from checklist text: other BBCode tags out, marks kept, spaces evened
+## ("Hold  [key=scoop]LMB[/key]  to scoop" -> "Hold [key=scoop]LMB[/key] to scoop").
+static func squash(t: String) -> String:
+	var re := RegEx.create_from_string("\\[(?!key=|/key\\])[^\\]]*\\]")
+	var s: String = re.sub(t, "", true).strip_edges()
+	while "  " in s:
+		s = s.replace("  ", " ")
+	return s

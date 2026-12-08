@@ -182,21 +182,26 @@ func _build() -> void:
 	var foot := HBoxContainer.new()
 	foot.add_theme_constant_override("separation", 10)
 	vb.add_child(foot)
-	foot.add_child(_foot_btn(tr("Randomize"), "Y", _randomize))
+	foot.add_child(_foot_btn(tr("Randomize"), "#%d" % JOY_BUTTON_Y, _randomize))
 	foot.add_child(_foot_btn(tr("Reset to preset"), "", _reset))
-	foot.add_child(_foot_btn(tr("Test laser"), "X", func() -> void: _preview.demo_beam()))
+	foot.add_child(_foot_btn(tr("Test laser"), "#%d" % JOY_BUTTON_X, func() -> void: _preview.demo_beam()))
 	var sp2 := Control.new()
 	sp2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	foot.add_child(sp2)
 	foot.add_child(_foot_btn(tr("Cancel"), "", _cancel))
-	_done_btn = _foot_btn(tr("Done"), "B", _done) if standalone else _foot_btn(tr("Wear look"), "", _done)
+	_done_btn = _foot_btn(tr("Done"), "ui_cancel", _done) if standalone else _foot_btn(tr("Wear look"), "", _done)
 	UITheme.orange_button(_done_btn)
 	foot.add_child(_done_btn)
 
 
-func _foot_btn(text: String, pad: String, cb: Callable) -> Button:
+## [keys] `key`: the action (or "#N" pad button) whose badge sits on the button's right: the
+## binding of the device in use, in the pad family's own art (a PlayStation pad shows its Triangle,
+## not a "Y"). A pad-only shortcut shows no badge on keyboard.
+func _foot_btn(text: String, key: String, cb: Callable) -> Button:
 	var b := Button.new()
-	b.text = text if pad == "" else "%s  [%s]" % [text, pad]
+	b.text = text
+	if key != "":
+		BadgeTexture.on_button(b, "" if key.begins_with("#") else key, key)
 	b.custom_minimum_size = Vector2(140, 40)
 	b.focus_mode = Control.FOCUS_ALL
 	b.pressed.connect(cb)

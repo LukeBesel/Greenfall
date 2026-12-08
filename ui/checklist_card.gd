@@ -3,7 +3,8 @@ extends PanelContainer
 ## [first] The restart checklist as a compact HUD card (top-right, above the goal tracker), styled
 ## like the hotbar slots: soft glass backing, a hairline border, rounded corners.
 ##   caption   "FIRST STEPS" + one dot per step (done green, current ringed)
-##   text      the one thing to do now, key glyphs in amber (Tutorial.glyphs_bb)
+##   text      the one thing to do now, its keys as real badges inline (Tutorial.glyphs_bb marks,
+##             drawn by KeyLabel: they follow the device in use and a rebind at once)
 ##   progress  a hairline bar + "3 / 8" for counted steps (scoops, hex %)
 ## A finished step ticks green for a beat, then the next one slides in. After the last step the
 ## card says so and fades away. Other systems can borrow it for a one-off "NEXT STEP" (first seed).
@@ -11,11 +12,12 @@ extends PanelContainer
 const W: float = 300.0
 const CYAN := Color(0.55, 0.9, 1.0)
 const DONE_HOLD_S: float = 2.6
+const TICK := Color("9edba8")  # a finished line
 
 var tutorial: Tutorial
 var _cap: Label
 var _dots: Control
-var _text: RichTextLabel
+var _text: KeyLabel
 var _bar: Control
 var _bar_label: Label
 var _progress: float = -1.0
@@ -51,15 +53,10 @@ func _ready() -> void:
 	_dots.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_dots.draw.connect(_draw_dots)
 	head.add_child(_dots)
-	_text = RichTextLabel.new()
-	_text.bbcode_enabled = true
-	_text.fit_content = true
-	_text.scroll_active = false
-	_text.autowrap_mode = TextServer.AUTOWRAP_WORD
+	_text = KeyLabel.make("", 17, UITheme.CREAM)  # [keys] keys as badges in the line
+	_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_text.custom_minimum_size = Vector2(W - 28.0, 0)
-	_text.add_theme_font_size_override("normal_font_size", 17)
-	_text.add_theme_color_override("default_color", UITheme.CREAM)
 	_text.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.55))
 	_text.add_theme_constant_override("shadow_outline_size", 4)
 	vb.add_child(_text)
@@ -104,7 +101,8 @@ func set_text(text: String) -> void:
 
 func _show(text: String, slide: bool) -> void:
 	_current = text
-	_text.text = text
+	_text.set_keyed(KeyText.squash(text))  # a badge carries its own space: single spaces round it
+	_text.add_theme_color_override("font_color", UITheme.CREAM)
 	_flash = 0.0
 	var in_tutorial: bool = tutorial != null and not tutorial.done()
 	_cap.text = tr("FIRST STEPS") if in_tutorial else tr("NEXT STEP")
@@ -125,7 +123,8 @@ func _show(text: String, slide: bool) -> void:
 ## Green tick on the finished line for a beat, then run `next`.
 func _tick_then(next: Callable) -> void:
 	_busy = true
-	_text.text = "[color=#9edba8]%s[/color]" % _strip_bb(_current)
+	_text.set_keyed(KeyText.squash(_current))  # the keys stay badges while the words tick green
+	_text.add_theme_color_override("font_color", TICK)
 	var tw := create_tween().set_ignore_time_scale(true)
 	tw.tween_method(func(t: float) -> void:
 		_flash = t
@@ -143,7 +142,8 @@ func _tick_then(next: Callable) -> void:
 
 
 func _show_done() -> void:
-	_text.text = "[color=#9edba8]%s[/color]" % tr(Tutorial.DONE_TEXT)
+	_text.set_keyed(tr(Tutorial.DONE_TEXT))
+	_text.add_theme_color_override("font_color", TICK)
 	_text.modulate.a = 1.0
 	_cap.text = tr("FIRST STEPS  ·  DONE")
 	_progress = -1.0

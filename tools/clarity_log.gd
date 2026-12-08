@@ -143,8 +143,8 @@ static func card_text(w: Node, with_count: bool = true) -> String:
 	var ck: ChecklistCard = gp.checklist
 	if ck and ck.visible:
 		var tx: Variant = ck.get("_text")
-		if tx is RichTextLabel:
-			parts.append("checklist: " + ChecklistCard._strip_bb((tx as RichTextLabel).text))
+		if tx is Label:  # [keys] a KeyLabel: its text is the line as words
+			parts.append("checklist: " + (tx as Label).text)
 	return " | ".join(parts)
 
 

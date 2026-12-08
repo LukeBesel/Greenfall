@@ -252,7 +252,7 @@ static func press_hint(patch: Node3D, field: HexField) -> bool:
 	if now - _hint_t < 4000 or not press_ready(patch, field):
 		return false
 	_hint_t = now
-	Vfx.float_text(patch.global_position + patch.call("up") * 1.9, TranslationServer.translate("Nothing here fits. Press [%s] to make a bale.") % Settings.glyph("cube"), Color(0.85, 1.0, 0.7), 0.4, 0.8)
+	Vfx.float_text(patch.global_position + patch.call("up") * 1.9, KeyText.plain(TranslationServer.translate("Nothing here fits. Press {cube} to make a bale.")), Color(0.85, 1.0, 0.7), 0.4, 0.8)
 	Audio.play("ding", 1.2, -12.0)
 	return true
 
@@ -338,7 +338,7 @@ static func bin_refused_hint(patch: Node3D, bin_pos: Vector3) -> void:
 		return
 	_hint_t = now
 	Audio.play("buzz", 1.2, -12.0)
-	Vfx.float_text(patch.global_position + OrbitUp.up(patch.global_position) * 1.9, TranslationServer.translate("No loose trash now. Press [%s] for a bale, then put it on the scale.") % Settings.glyph("cube"), Color(1.0, 0.85, 0.5), 0.45, 0.8)
+	Vfx.float_text(patch.global_position + OrbitUp.up(patch.global_position) * 1.9, KeyText.plain(TranslationServer.translate("No loose trash now. Press {cube} for a bale, then put it on the scale.")), Color(1.0, 0.85, 0.5), 0.45, 0.8)
 
 
 ## Per-frame check from the depot (and anything else Lumi can empty into): dumps when Lumi is

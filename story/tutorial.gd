@@ -60,12 +60,13 @@ static func glyphs(t: String) -> String:
 	return _glyphs(t, false)
 
 
-## [first] Same, with each glyph as a coloured BBCode key for the checklist card.
+## [first] Same, with each key as a [key=action]NAME[/key] mark: the checklist and objective
+## cards draw it as a real badge inline (ui/key_label.gd); the name stays in the text for readers.
 static func glyphs_bb(t: String) -> String:
-	return _glyphs(t, true)
+	return KeyText.marks(t)
 
 
-static func _glyphs(t: String, bb: bool) -> String:
+static func _glyphs(t: String, _bb: bool) -> String:
 	var out: String = t
 	while "{" in out and "}" in out:
 		var a: int = out.find("{")
@@ -73,8 +74,6 @@ static func _glyphs(t: String, bb: bool) -> String:
 		if b < 0:
 			break
 		var g: String = Settings.glyph(out.substr(a + 1, b - a - 1))
-		if bb:
-			g = "[color=#ffb347]%s[/color]" % g
 		out = out.substr(0, a) + g + out.substr(b + 1)
 	return out
 
@@ -98,7 +97,7 @@ func step_id() -> String:
 	return "" if done() else str(STEPS[step]["id"])
 
 
-## Step text with key glyphs (BBCode colour), no counter.
+## Step text with key marks (badges on the card), no counter.
 func current_text() -> String:
 	if done():
 		return ""

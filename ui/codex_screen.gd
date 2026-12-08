@@ -105,7 +105,8 @@ func _ready() -> void:
 				Subtitles.say(tr("Go back to your pod to watch it.")))
 	header.add_child(story)
 	var close := Button.new()
-	Settings.bind_text(close, func() -> String: return tr("Close  [%s]") % Settings.glyph("open_codex" if not Settings.last_input_pad else "ui_cancel"))  # [deck]
+	close.text = tr("Close")
+	BadgeTexture.on_button(close, "open_codex", "ui_cancel")  # [deck] [keys] the key as a badge (B on a pad)
 	close.custom_minimum_size = Vector2(140, 44)
 	close.focus_mode = Control.FOCUS_NONE
 	close.pressed.connect(close_screen)

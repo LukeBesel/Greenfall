@@ -6,13 +6,13 @@ extends RefCounted
 
 
 static func add_buttons(menu: Node, vb: Control, make: Callable) -> Array[Button]:
-	var garden: Button = make.call(vb, TranslationServer.translate("Garden Mode  [%s]") % Settings.glyph("garden_mode"), func() -> void:
+	var garden: Button = make.call(vb, TranslationServer.translate("Garden Mode"), func() -> void:
 		menu.call("close_menu")
 		var d: LateDirector = LateDirector.of(menu.get_parent())
 		if d:
 			d.open_garden())
 	garden.name = "LateGarden"
-	Settings.bind_text(garden, func() -> String: return PromptGlyph.shortcut(TranslationServer.translate("Garden Mode  [%s]"), "garden_mode"))  # [prompts]
+	BadgeTexture.on_button(garden, "garden_mode", "garden_mode", 15)  # [prompts] [keys] the key as a badge
 	var ark: Button = make.call(vb, TranslationServer.translate("Ark Bridge"), func() -> void:
 		menu.call("close_menu")
 		var d: LateDirector = LateDirector.of(menu.get_parent())

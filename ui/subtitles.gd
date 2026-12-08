@@ -82,7 +82,8 @@ var _hush_s: float = 0.0  # [v7look] hush()
 var _mc: MarginContainer
 var _pill: PanelContainer
 var _tag: Label
-var _label: Label
+var _label: KeyLabel  # [keys] a toast's keys show as badges in the line
+var _keys: String = ""  # [keys] the line on screen with its keys as tokens ("" = none)
 var _queue: Array[Dictionary] = []
 var _cur: Dictionary = {}
 var _phase: int = 0  # 0 idle, 1 fade in, 2 hold, 3 fade out, 4 gap
@@ -427,7 +428,7 @@ func _ready() -> void:
 	_tag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_tag.set_meta(&"a11y_text_fixed", true)  # [a11y] sized here: preset x Text size (font_sizes)
 	row.add_child(_tag)
-	_label = UITheme.label("", 19, Color(0.95, 0.94, 0.9))
+	_label = KeyLabel.make("", 19, Color(0.95, 0.94, 0.9))
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_label.set_meta(&"a11y_text_fixed", true)
@@ -495,6 +496,10 @@ func queue_toast(text: String, kind: String = "info") -> void:
 	text = tr(text) if text != "" else text
 	if text.strip_edges() == "":
 		return
+	var keyed: String = ""  # [keys] "{interact}" / [key=...] marks: the words here, the badges drawn by the label
+	if KeyText.has_keys(text):
+		keyed = text
+		text = KeyText.plain(text)
 	kind = toast_kind(text, kind)
 	if kind in CUT_KINDS:  # [v4calm] item 49
 		cut_count += 1
@@ -506,12 +511,14 @@ func queue_toast(text: String, kind: String = "info") -> void:
 	for q: Dictionary in _queue:
 		if q.has("key") and str(q["key"]) == key:
 			q["text"] = text  # the newer numbers win; one line instead of several
+			q["keys"] = keyed if not q.has("key") or not str(q["key"]).contains("#") else ""
 			q["t"] = _clock
 			return
 	var cs: PackedStringArray = chunks(text)
 	var items: Array[Dictionary] = []
 	for i: int in cs.size():
-		items.append({"text": cs[i], "speaker": "toast:" + kind, "last": i == cs.size() - 1, "prio": prio, "t": _clock, "key": key if i == 0 else key + "#%d" % i})
+		items.append({"text": cs[i], "speaker": "toast:" + kind, "last": i == cs.size() - 1, "prio": prio, "t": _clock, "key": key if i == 0 else key + "#%d" % i,
+			"keys": keyed if cs.size() == 1 else ""})
 	_enqueue(items)
 	# Too many toasts waiting: the lowest-value, oldest go (story is kept).
 	var n: int = 0
@@ -641,11 +648,12 @@ func _next() -> void:
 	var gm: Array = glitch_mask(str(_cur["text"]))
 	_chars = gm[0]
 	_mask = gm[1]
+	_keys = str(_cur.get("keys", ""))
 	_choose_lines()
 	_heavy = _mask.has(true)
 	_calm_drawn = false
 	_bottom_y = -1.0  # [a11y] a new line fades in where it belongs (no glide across the prompt from the last spot)
-	_app_t = 0.0
+	_app_t = 0.15 if _keys != "" else 0.0  # [keys] a line with key badges fades in steady (no letter scramble)
 	_noise_t = 0.0
 	_hold = duration_for(_chars)
 	_phase = 1
@@ -666,14 +674,14 @@ func _next() -> void:
 ## between Lumi's feet and the HUD in play (never covering her or the prompt wins over line length).
 func _choose_lines() -> void:
 	var wrapped: String = wrap_two(_chars)
-	_label.text = wrapped
+	_put(wrapped)
 	_fit_width()
 	if wrapped != _chars and not _is_low() and not _fits_play():
-		_label.text = _chars
+		_put(_chars)
 		_fit_width()
 		if _label.autowrap_mode == TextServer.AUTOWRAP_OFF and _fits_play():
 			return  # one line it is (_chars and _mask stay as they are)
-		_label.text = wrapped
+		_put(wrapped)
 		_fit_width()
 	if wrapped.length() > _chars.length():  # CJK: a break was inserted, not swapped for a space
 		_mask.insert(wrapped.find("\n"), false)
@@ -697,7 +705,7 @@ func _glitch(delta: float) -> void:
 	if Settings.reduced_motion:
 		if not _calm_drawn:
 			_calm_drawn = true
-			_label.text = calm_text(_chars, _mask)
+			_put(calm_text(_chars, _mask))
 			_label.add_theme_color_override("font_color", _col)
 			offset = Vector2.ZERO
 			_dirty = false
@@ -732,8 +740,18 @@ func _glitch(delta: float) -> void:
 		offset = Vector2.ZERO
 		_label.add_theme_color_override("font_color", _col)
 		if not _heavy:
-			_label.text = _chars
+			_put(_chars)
 		_dirty = false
+
+
+## [keys] Puts `s` on the line: a toast's keys as badges when `s` is its words (wrapped or not),
+## else plain text (a scrambled frame, speech).
+func _put(s: String) -> void:
+	var k: String = KeyText.rekey(s, _keys) if _keys != "" else ""
+	if k != "":
+		_label.set_keyed(k)
+	else:
+		_label.text = s
 
 
 ## [a11y] The line with its heavy-glitch characters as a steady block (reduced motion). Pure.

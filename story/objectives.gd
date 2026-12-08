@@ -367,14 +367,16 @@ static func step_lines(def: Dictionary) -> Array:
 
 
 ## Card text for an objective: [title, why]. The why is the "hint" until its wait_flag is set.
-static func texts(def: Dictionary) -> Array[String]:
+static func texts(def: Dictionary, keys: bool = false) -> Array[String]:
 	var why: String = step_why(def)
 	var wf: String = str(def.get("wait_flag", ""))
 	if wf != "" and not GameState.flags.get(wf, false) and def.has("hint"):
 		why = str(def["hint"])
 	if bench_short(def) and def.has("hint"):  # [v9b] the tab it needs isn't on the bench yet
 		why = str(def["hint"])
-	return [TranslationServer.translate(str(def.get("text", ""))), glyphs(TranslationServer.translate(why))]
+	why = TranslationServer.translate(why)
+	# [keys] keys: the "{action}" tokens stay for a KeyLabel (ui/objective_card.gd draws badges)
+	return [TranslationServer.translate(str(def.get("text", ""))), why if keys else glyphs(why)]
 
 
 ## [v1guide] "{cube}" style action names in a why line become the current key glyph ([C], [X]...).
@@ -1046,15 +1048,17 @@ func _narrate() -> void:
 # --- [v1guide] How to make a bale -----------------------------------------------------------------
 
 ## Owner 2026-11-08 #21: after the Baler there was no word on how to make a bale.
-static func bale_howto() -> String:
-	return TranslationServer.translate("Baler in! Fill your chest, then press [%s] for a bale.") % Settings.glyph("cube")
+## [keys] keys = true: the key as a "{cube}" token (the message line draws it as a badge).
+static func bale_howto(keys: bool = false) -> String:
+	var t: String = TranslationServer.translate("Baler in! Fill your chest, then press {cube} for a bale.")
+	return t if keys else KeyText.plain(t)
 
 
 func _on_upgrade_bought(id: String, lv: int) -> void:
 	if id != Pace.UP_BALER or lv < 1 or GameState.flags.get("bale_howto", false):
 		return
 	GameState.flags["bale_howto"] = true
-	EventBus.toast.emit(bale_howto(), "hint")
+	EventBus.toast.emit(bale_howto(true), "hint")
 
 
 var _bale_nag_t: float = 0.0
@@ -1069,7 +1073,7 @@ func _bale_reminder(delta: float) -> void:
 	if p == null or p.compartment == null or p.compartment.fill < p.capacity() * 0.95:
 		return
 	_bale_nag_t = 9.0
-	Vfx.float_text(p.global_position + OrbitUp.up(p.global_position) * 2.0, tr("Your chest is full. Press [%s] to make a bale.") % Settings.glyph("cube"), Color(1.0, 0.86, 0.45), 0.55, 0.6)
+	Vfx.float_text(p.global_position + OrbitUp.up(p.global_position) * 2.0, KeyText.plain(tr("Your chest is full. Press {cube} to make a bale.")), Color(1.0, 0.86, 0.45), 0.55, 0.6)  # [keys] world text: the key's name
 
 
 # --- The part detector -------------------------------------------------------------------------
@@ -1305,10 +1309,11 @@ func situation_hint(dt: float = 0.0) -> String:
 	var cap: float = p.capacity()
 	var full: bool = p.compartment.fill >= cap * 0.98 and cap > 0.0
 	var press: bool = Pace.baler_unlocked() and not Pace.dump_allowed()
-	var full_line: String = (tr("Your chest is full. Press [%s] to make a bale.") % Settings.glyph("cube")) if press \
+	# [keys] The card draws "{cube}" as a badge (ui/key_label.gd); over Lumi it is the key's name.
+	var full_line: String = tr("Your chest is full. Press {cube} to make a bale.") if press \
 		else tr("Your chest is full. Bring it to the bin.")
 	if full and not _was_full:  # the moment it fills: say it over Lumi too, with a sound
-		Vfx.float_text(p.global_position + OrbitUp.up(p.global_position) * 2.0, full_line, Color(1.0, 0.86, 0.45), 0.55, 0.6)
+		Vfx.float_text(p.global_position + OrbitUp.up(p.global_position) * 2.0, KeyText.plain(full_line), Color(1.0, 0.86, 0.45), 0.55, 0.6)
 		Audio.play("ding", 0.8, -8.0)
 	_was_full = full
 	var far: bool = is_lost()

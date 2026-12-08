@@ -259,7 +259,9 @@ func test_early_game_strings_translated() -> void:
 	TranslationServer.set_locale("ja")
 	assert_ne(tr("Hover Jets"), "Hover Jets")
 	TranslationServer.set_locale("fr")
-	assert_true(tr("Your chest is full. Press [%s] to make a bale.").contains("[%s]"))
+	var chest: String = "Your chest is full. Press {cube} to make a bale."  # [keys] the key is a token now (was "[%s]")
+	assert_ne(tr(chest), chest, "translated")
+	assert_true(tr(chest).contains("{cube}"), "the key token survives")
 
 
 ## [i18n] With a CJK locale active, the UI and mono fonts render every character its .po uses.

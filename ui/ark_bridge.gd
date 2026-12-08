@@ -153,7 +153,7 @@ func _rebuild(gain: int = 0) -> void:
 		_heir_box.add_child(_heirloom_row(h))
 	var foot := HBoxContainer.new()
 	outer.add_child(foot)
-	var hint := UITheme.label(tr("Enter / A  choose      Esc / B  back"), 12, UITheme.MUTED)
+	var hint := PromptLabel.new(tr("{ui_accept}  choose      {ui_cancel}  back"), 12, UITheme.MUTED)  # [keys] the device's own badges
 	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	foot.add_child(hint)
 	var back := Button.new()

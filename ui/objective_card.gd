@@ -12,6 +12,8 @@ extends PanelContainer
 ##   why       the reason, small: shown for WHY_S at the start of a step, then folded away; the
 ##             goals key (toggle_goals) unfolds it with the full title
 ## A finished objective ticks green for a beat, then the next one slides in.
+## [keys] Title, why and hint are KeyLabels: a key in the line ("Press {cube} for a bale") is a real
+## badge, following the device in use; their `text` stays the words ("Press [C] for a bale").
 
 const W: float = 300.0
 const PIC: float = 56.0
@@ -26,9 +28,9 @@ var objectives: Objectives
 var _cap: Label
 var _pic: StepIcons.Picture
 var _count: Label
-var _title: Label
-var _why: Label
-var _hint: Label
+var _title: KeyLabel
+var _why: KeyLabel
+var _hint: KeyLabel
 var _hint_row: HBoxContainer
 var _hint_pic: StepIcons.Picture
 var _bar: Control
@@ -78,7 +80,7 @@ func _ready() -> void:
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(vb)
 	var tw: float = W - 24.0 - PIC - 10.0
-	_title = UITheme.label("", 20, UITheme.CREAM)
+	_title = KeyLabel.make("", 20, UITheme.CREAM)
 	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_title.custom_minimum_size = Vector2(tw, 0)
 	# [v10ui] Never cut with "…" (owner: "press E at the what?"): the title wraps and the card grows.
@@ -108,7 +110,7 @@ func _ready() -> void:
 	_chips.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_chips.visible = false
 	vb.add_child(_chips)
-	_hint = UITheme.label("", 14, HINT)  # [v6story] the situation line
+	_hint = KeyLabel.make("", 14, HINT)  # [v6story] the situation line
 	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_hint.custom_minimum_size = Vector2(tw, 0)
 	_hint.visible = false
@@ -121,7 +123,7 @@ func _ready() -> void:
 	_hint_row.add_child(_hint_pic)
 	_hint_row.add_child(_hint)
 	vb.add_child(_hint_row)
-	_why = UITheme.label("", 13, WHY)
+	_why = KeyLabel.make("", 13, WHY)
 	_why.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_why.custom_minimum_size = Vector2(tw, 0)
 	vb.add_child(_why)
@@ -181,6 +183,14 @@ static func title_of(def: Dictionary, full: bool = false) -> String:
 	return Objectives.glyphs(TranslationServer.translate(t))
 
 
+## [keys] The same title with its keys left as "{action}" tokens (the card draws them as badges).
+static func title_keys(def: Dictionary, full: bool = false) -> String:
+	var t: String = str(def.get("text", ""))
+	if not full and def.has("short"):
+		t = str(def["short"])
+	return TranslationServer.translate(t)
+
+
 ## [v10ui] The title in full, always: it wraps and the card grows. A long line (two key presses
 ## in one instruction, a long language) drops to a smaller size so it still reads at a glance.
 const TITLE_PX: int = 20
@@ -189,8 +199,8 @@ const TITLE_LINES: int = 3
 
 
 func set_title(t: String) -> void:
-	if t != _title.text:
-		_title.text = t
+	if t != _title.keyed():
+		_title.set_keyed(t)
 		_fit_key = ""
 	_fit_title()
 
@@ -220,7 +230,7 @@ func _set_texts(def: Dictionary) -> void:
 			raw = ""
 		set_title(substep)
 		_pic.set_kind(substep_pic if substep_pic != "" else picture_of(def))
-		_why.text = raw
+		_why.set_keyed(raw)
 		_why.add_theme_color_override("font_color", HINT)
 		_why.visible = raw != ""
 		_hint.visible = false
@@ -228,11 +238,11 @@ func _set_texts(def: Dictionary) -> void:
 		_chips.visible = false
 		return
 	_why.add_theme_color_override("font_color", WHY)
-	var t: Array[String] = Objectives.texts(def)
+	var t: Array[String] = Objectives.texts(def, true)
 	var big: bool = expanded()
-	set_title(title_of(def, big))
+	set_title(title_keys(def, big))
 	_pic.set_kind(picture_of(def))
-	_why.text = t[1]
+	_why.set_keyed(t[1])
 	_why.visible = _why.text != "" and (big or _step_t < WHY_S)
 	# The price of the step, when it is short: chips (the sentence it used to say is dropped).
 	if objectives and objectives.has_method("step_price"):
@@ -244,7 +254,7 @@ func _set_texts(def: Dictionary) -> void:
 					_price[cid] = float(fp[cid])
 			if raw == ListDetail.short_text(pr) or objectives.situation_price:
 				raw = ""
-	_hint.text = _hint_now
+	_hint.set_keyed(_hint_now)
 	_hint.visible = _hint.text != ""
 	_hint_row.visible = _hint.visible
 	var hk: String = objectives.situation_kind if objectives and "situation_kind" in objectives else ""

@@ -31,8 +31,8 @@ var _root: Control
 var _title: Label
 var _name: Label
 var _info: Label
-var _reason: Label
-var _hint: Label
+var _reason: KeyLabel
+var _hint: KeyLabel
 var _cam_target: Node3D
 var _cam_dist: float = 6.2
 var _cam_pitch: float = -0.3
@@ -91,9 +91,9 @@ func _build_ui() -> void:
 	_info = UITheme.label("", 13, UITheme.MUTED)
 	_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(_info)
-	_reason = UITheme.label("", 13, UITheme.GOLD)
+	_reason = KeyLabel.make("", 13, UITheme.GOLD)  # [keys] "{scoop} to pick it up" as a badge
 	vb.add_child(_reason)
-	_hint = UITheme.label("", 12, UITheme.MUTED)
+	_hint = KeyLabel.make("", 12, UITheme.MUTED)  # [keys] the keys as badges, wrapping with the words
 	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(_hint)
 
@@ -240,12 +240,11 @@ func _refresh() -> void:
 	_info.text = "%s\n%s   ·   %s" % [tr(str(d.get("desc", ""))), Decor.cost_text(t), tr("charm +%.1f") % float(d.get("charm", 0.0))]
 	var under: int = decor.item_at(cell)
 	if under >= 0:
-		_reason.text = tr("%s here: %s to pick it up") % [tr(str(Decor.def(str(decor.items[under]["t"])).get("name", ""))), Settings.glyph("scoop")]
+		_reason.set_keyed(tr("%s here: {scoop} to pick it up") % tr(str(Decor.def(str(decor.items[under]["t"])).get("name", ""))))
 	else:
 		_reason.text = why if why != "" else buy
 	_title.text = tr("GARDEN MODE   ·   Charm %.1f   ·   +%.1f%% plant growth here") % [decor.charm(), Decor.charm_bonus(decor.charm()) * 100.0]
-	_hint.text = tr("[%s] place   [%s] rotate   [%s / %s] item   [%s] pick up   [%s] done") % [Settings.glyph("interact"), Settings.glyph("cube"),
-		Settings.glyph("tool_plant"), Settings.glyph("tool_water"), Settings.glyph("scoop"), Settings.glyph("drop")]
+	_hint.set_keyed(tr("{interact} place   {cube} rotate   {tool_plant} / {tool_water} item   {scoop} pick up   {drop} done"))
 
 
 func _draw_tiles(t: String, ok: bool) -> void:

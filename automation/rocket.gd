@@ -47,7 +47,7 @@ var _dot: MeshInstance3D
 var _ui: CanvasLayer
 var _bars: Array[ColorRect] = []
 var _fade: ColorRect
-var _hint: Label
+var _hint: Control
 var _base_y: float = 0.0
 var _roar_next: float = 0.0
 var _siren_next: float = 0.0
@@ -863,10 +863,8 @@ func _build_ui() -> void:
 	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_ui.add_child(_fade)
-	_hint = Label.new()
-	_hint.text = tr("Space / Esc  skip")
-	_hint.add_theme_font_size_override("font_size", 15)
-	_hint.add_theme_color_override("font_color", Color(0.75, 0.9, 1.0))
+	_hint = PromptLabel.new(tr("{ui_cancel}  skip"), 15, Color(0.9, 0.9, 0.87, 0.85))  # [keys] Esc / B badge, not "Space / Esc" words on a pad
+	(_hint as PromptLabel).alignment = BoxContainer.ALIGNMENT_END
 	_hint.anchor_left = 1.0
 	_hint.anchor_right = 1.0
 	_hint.anchor_top = 0.93

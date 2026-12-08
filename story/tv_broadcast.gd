@@ -115,7 +115,7 @@ func _build_overlay(tex: Texture2D) -> void:
 	_caption.custom_minimum_size = Vector2(W * 2.0, 0)
 	_caption.autowrap_mode = TextServer.AUTOWRAP_WORD
 	vb.add_child(_caption)
-	var hint := PromptLabel.new(tr("{interact}  [k]/ Esc  [/k]turn it off"), 13, Color(0.6, 0.58, 0.52))
+	var hint := PromptLabel.new(tr("{interact}  [k]/ {ui_cancel}  [/k]turn it off"), 13, Color(0.6, 0.58, 0.52))
 	vb.add_child(hint)
 
 

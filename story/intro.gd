@@ -50,7 +50,7 @@ var _stage: SpaceStage
 var _fade: ColorRect
 var _title: Label
 var _title_sub: Label
-var _skip: Label
+var _skip: Control
 var _battery: Control
 var _battery_pct: Label
 var _battery_cells: Array[ColorRect] = []
@@ -2345,13 +2345,9 @@ func _build_overlay() -> void:
 	_title_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_title_sub.modulate.a = 0.0
 	box.add_child(_title_sub)
-	_skip = UITheme.label("", 12, Color(1, 1, 1, 0.45))
-	Settings.bind_text(_skip, func() -> String: return StoryPause.hint())  # [deck] [intro2]
+	_skip = StoryPause.hint_label(12, Color(1, 1, 1, 0.45))  # [deck] [intro2] [keys] badges, not "Space / Esc" on a pad
 	_pauser = StoryPause.new()
 	_layer.add_child(_pauser)
-	_skip.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	_skip.offset_left = -260
-	_skip.offset_top = 24
 	root.add_child(_skip)
 	_build_battery(root)
 

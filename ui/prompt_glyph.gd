@@ -198,7 +198,9 @@ func _draw() -> void:
 
 
 ## Draws one badge into `rect` on any canvas item (also used by the HUD prompt and key strip).
-static func draw_badge(ci: CanvasItem, rect: Rect2, spec: Dictionary, tint: Color, fs: int, dimmed: bool = false, progress: float = 0.0) -> void:
+## [keys] `ci` is a CanvasItem inside its _draw, or anything with the same draw_* calls
+## (BadgeTexture.RidCanvas: a badge as a texture, e.g. a Button's icon).
+static func draw_badge(ci: Object, rect: Rect2, spec: Dictionary, tint: Color, fs: int, dimmed: bool = false, progress: float = 0.0) -> void:
 	var a: float = DIM_A if dimmed else 1.0
 	var ink := Color(tint, tint.a * a)
 	var bg := Color(BG, BG.a * (0.75 if dimmed else 1.0))
@@ -329,7 +331,7 @@ static func _cap_box(bg: Color, edge: Color, radius: int) -> StyleBoxFlat:
 
 
 ## The hold's progress as a soft amber fill from the left, inside the cap.
-static func _fill_rect(ci: CanvasItem, r: Rect2, progress: float, radius: int) -> void:
+static func _fill_rect(ci: Object, r: Rect2, progress: float, radius: int) -> void:
 	if progress <= 0.0:
 		return
 	var inner := r.grow(-1.0)
@@ -341,7 +343,7 @@ static func _fill_rect(ci: CanvasItem, r: Rect2, progress: float, radius: int) -
 	ci.draw_style_box(sb, inner)
 
 
-static func _mouse(ci: CanvasItem, rect: Rect2, button: String, ink: Color, bg: Color, edge: Color, progress: float) -> void:
+static func _mouse(ci: Object, rect: Rect2, button: String, ink: Color, bg: Color, edge: Color, progress: float) -> void:
 	var h: float = rect.size.y
 	var mw: float = roundf(h * 0.72)
 	var body := Rect2(rect.position, Vector2(mw, h))
@@ -379,7 +381,7 @@ static func _mouse(ci: CanvasItem, rect: Rect2, button: String, ink: Color, bg: 
 			ci.draw_colored_polygon(PackedVector2Array([tip, Vector2(ax - 2.8, ay + (1.0 if up else -1.0)), Vector2(ax + 2.8, ay + (1.0 if up else -1.0))]), lit)
 
 
-static func _arrow(ci: CanvasItem, c: Vector2, d: Vector2, s: float, col: Color) -> void:
+static func _arrow(ci: Object, c: Vector2, d: Vector2, s: float, col: Color) -> void:
 	var side := Vector2(-d.y, d.x)
 	var tip: Vector2 = c + d * s
 	ci.draw_colored_polygon(PackedVector2Array([tip, c - d * s * 0.1 + side * s * 0.85, c - d * s * 0.1 - side * s * 0.85]), col)
@@ -387,7 +389,7 @@ static func _arrow(ci: CanvasItem, c: Vector2, d: Vector2, s: float, col: Color)
 
 
 ## Text with its cap middle on `centre`, on a whole-pixel baseline.
-static func _text(ci: CanvasItem, f: Font, t: String, centre: Vector2, fs: int, col: Color) -> void:
+static func _text(ci: Object, f: Font, t: String, centre: Vector2, fs: int, col: Color) -> void:
 	if t == "":
 		return
 	var tw: float = f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x

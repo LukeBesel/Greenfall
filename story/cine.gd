@@ -66,13 +66,9 @@ func begin() -> void:
 	_cap.offset_bottom = -30
 	_cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	root.add_child(_cap)
-	var skip := UITheme.label("", 12, Color(1, 1, 1, 0.45))
-	Settings.bind_text(skip, func() -> String: return StoryPause.hint())
+	var skip := StoryPause.hint_label(12, Color(1, 1, 1, 0.45))  # [keys] badges of the device in use
 	_pauser = StoryPause.new()
 	_layer.add_child(_pauser)
-	skip.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	skip.offset_left = -260
-	skip.offset_top = 24
 	root.add_child(skip)
 	_fade = ColorRect.new()
 	_fade.color = Color(0, 0, 0, 0)
