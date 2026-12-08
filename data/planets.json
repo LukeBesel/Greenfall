@@ -80,7 +80,7 @@
        "desc": "An old base off the route. Wake it for cubes.", "gift": {"cubes": 20000}},
       {"site": 3, "order": 9, "id": "tank_hill", "name": "Tank Hill", "town": "suburb",
        "landmark": {"kind": "water_tower", "name": "Hill Tank"},
-       "desc": "An old station off the route. Wake it for Seeds.", "gift": {"seeds": 120}},
+       "desc": "An old base off the route. Wake it for seeds.", "gift": {"seeds": 120}},
       {"site": 6, "order": 10, "id": "lake_light", "name": "Lake Light", "town": "suburb",
        "landmark": {"kind": "lighthouse", "name": "Lighthouse"},
        "desc": "An old base off the route. Wake it for cubes.", "gift": {"cubes": 30000}}
@@ -90,7 +90,7 @@
     "globe": {"radius": 1.6, "frequency": 205, "hub_count": 16},
     "name": "Rime",
     "world_type": "ice_moon",
-    "tagline": "An ice moon, core-mined until it froze.",
+    "tagline": "An ice moon. The miners took its heat, and it froze.",
     "env": "res://planet/planets/rime/env.gd",
     "biome": "rime",
     "sky": {
@@ -146,10 +146,10 @@
     "sites": {
       "_doc": "[p_seas] Placeable hub-site prefabs (planet/planets/rime/rime_site.gd): RimeHubSite.place(id, root, stage 0-2, restoration 0-1, {radius, seed}); a local ice patch about 80-90 m across (walkable trimesh, PROP colliders on every structure). Preview: res://planet/planets/rime/site_preview.tscn -- --site=<id>.",
       "script": "res://planet/planets/rime/rime_site.gd",
-      "hub_camp": {"kind": "hub", "name": "Drill Camp", "size_m": 88, "desc": "Cabins on skids round a plated yard, a greenhouse dome, fuel tanks, a comms mast and a snowcat."},
-      "derrick": {"kind": "landmark", "name": "Frozen Derrick", "size_m": 84, "desc": "An old core-drill derrick frozen into the ice; a geothermal tap when restored."},
-      "borehole": {"kind": "landmark", "name": "The Borehole", "size_m": 92, "desc": "The shaft under its headframe and winder house; cold mist, then a warm glow."},
-      "hot_springs": {"kind": "landmark", "name": "Hot Springs", "size_m": 80, "desc": "Geothermal pools with a bathhouse and boardwalk; frozen, then steaming."}
+      "hub_camp": {"kind": "hub", "name": "Drill Camp", "size_m": 88, "desc": "Cabins on skids around a yard, with a greenhouse dome, fuel tanks and a snowcat."},
+      "derrick": {"kind": "landmark", "name": "Frozen Derrick", "size_m": 84, "desc": "An old drill tower frozen into the ice. Wake it and it taps the warm rock below."},
+      "borehole": {"kind": "landmark", "name": "The Borehole", "size_m": 92, "desc": "A deep shaft under its winding house. Cold mist now, and a warm glow once it wakes."},
+      "hot_springs": {"kind": "landmark", "name": "Hot Springs", "size_m": 80, "desc": "Warm pools with a bathhouse and a boardwalk. Frozen over, until they steam again."}
     }
   },
   "ochre": {
@@ -208,7 +208,7 @@
     "ground_tint": [0.8, 0.55, 0.32, 0.62],
     "env": "res://planet/planets/ochre/env.gd",
     "biome": "ochre_pit",
-    "tagline": "The miners' first open-pit strip mine, closest to the twin suns.",
+    "tagline": "The miners' first open pit, closest to the two suns.",
     "no_lakes": true,
     "pieces_mult": 1.6,
     "exposure": 0.82,
@@ -443,37 +443,37 @@
         "kind": "hub",
         "name": "Anchored Raft",
         "size_m": 92,
-        "desc": "Timber raft deck on rusted pontoons: workshop shack, store, deck crane, fuel tank, moorings."
+        "desc": "A timber raft on rusted floats, with a workshop shed, a deck crane and a fuel tank."
       },
       "hub_stilts": {
         "kind": "hub",
         "name": "Stilt Yard",
         "size_m": 96,
-        "desc": "A sandy islet with a stilt deck and huts over the water, boardwalk, beached skiff."
+        "desc": "A sandy islet with huts on stilts over the water and a small boat pulled up on the beach."
       },
       "wreck": {
         "kind": "landmark",
         "name": "Ore Barge Wreck",
         "size_m": 100,
-        "desc": "A half-sunk mining barge by a sandbar; hoppers turn to planters when restored."
+        "desc": "A half-sunk mining barge by a sandbar. Once it is clean, green grows in its old ore hoppers."
       },
       "dredge_rig": {
         "kind": "landmark",
         "name": "Dredge Rig",
         "size_m": 88,
-        "desc": "An old jack-up dredging rig with bucket ladder, derrick and crane."
+        "desc": "An old dredging rig standing in the shallows, its bucket ladder still down."
       },
       "reef_garden": {
         "kind": "landmark",
         "name": "Reef Garden",
         "size_m": 84,
-        "desc": "Bleached coral breaking the surface among nets; live coral and floating gardens when restored."
+        "desc": "White, dead coral tangled in old nets. Clean it and the coral comes back to life."
       },
       "buoy_field": {
         "kind": "landmark",
         "name": "Buoy Field",
         "size_m": 80,
-        "desc": "Rows of mooring buoys strung with rope and ghost nets; light caps when futuristic."
+        "desc": "Rows of mooring buoys strung with rope and lost fishing nets."
       }
     }
   },
@@ -634,7 +634,7 @@
         "script": "res://planet/planets/anvil/anvil_sites.gd",
         "size_m": 96,
         "clear_core_m": 12,
-        "desc": "hub base: casting hall, two stacks, conveyor truss and hopper, ore spur, ember slag tip, buried hauler"
+        "desc": "Your base here. A casting hall, two chimneys, a long conveyor and an ore truck half buried in slag."
       },
       {
         "id": "foundry_tower",
@@ -642,7 +642,7 @@
         "name": "Foundry Tower",
         "script": "res://planet/planets/anvil/anvil_sites.gd",
         "size_m": 84,
-        "desc": "a colossal 130 m foundry stack on buttresses, pipes and slag tips"
+        "desc": "A foundry chimney 130 metres tall, braced on huge buttresses."
       },
       {
         "id": "lava_forge",
@@ -650,7 +650,7 @@
         "name": "Lava Forge",
         "script": "res://planet/planets/anvil/anvil_sites.gd",
         "size_m": 92,
-        "desc": "running furnace pouring molten slag down a channel to a pool; ladle crane; cools as restored"
+        "desc": "A furnace still pouring molten slag into a pool. It cools as the ground around it is cleaned."
       },
       {
         "id": "ruined_smelter",
@@ -658,7 +658,7 @@
         "name": "Ruined Smelter",
         "script": "res://planet/planets/anvil/anvil_sites.gd",
         "size_m": 84,
-        "desc": "collapsed smelter hall frame, tipped and spilled pots, a toppled stack; restored as a planted pergola"
+        "desc": "A fallen smelter hall with tipped pots and a toppled chimney. Clean it, and green climbs the old frame."
       }
     ],
     "sites_api": "AnvilSites.build(site_root: Node3D, site_id, stage 1..5, restoration 0..1) -> Node3D; local +Y up, locally flat patch at the root's origin"
