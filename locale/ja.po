@@ -575,8 +575,8 @@ msgid "GROW TOGETHER"
 msgstr "いっしょに育とう"
 
 #: planet/future_layer.gd:32
-msgid "THANK YOU, PATCH"
-msgstr "ありがとう、PATCH"
+msgid "THANK YOU, LUMI"
+msgstr "ありがとう、LUMI"
 
 #: planet/future_layer.gd:32
 msgid "EVERY SEED COUNTS"
@@ -615,8 +615,8 @@ msgid "NEXT GLIDER  2 MIN"
 msgstr "次のグライダー  2分後"
 
 #: planet/future_layer.gd:34
-msgid "BUILT BY HANDS & BOTS"
-msgstr "人とボットの手づくり"
+msgid "BUILT BY HANDS & ROBOTS"
+msgstr "人とロボットの手づくり"
 
 #: planet/future_layer.gd:39
 msgid "WELCOME TO THE NEW GREENFALL"
@@ -627,16 +627,16 @@ msgid "THE CITY IS BREATHING AGAIN"
 msgstr "街がまた息をしている"
 
 #: planet/future_layer.gd:39
-msgid "PLANT SOMETHING TODAY"
-msgstr "今日なにか植えよう"
+msgid "PICNICS ON THE GREEN"
+msgstr "芝生でピクニック"
 
 #: planet/future_layer.gd:40
 msgid "SKYWAY OPEN  ALL ABOARD"
 msgstr "スカイウェイ開通  ご乗車ください"
 
 #: planet/future_layer.gd:40
-msgid "TOGETHER WE BLOOM"
-msgstr "いっしょに咲こう"
+msgid "PARK OPEN TILL DUSK"
+msgstr "公園は日暮れまで"
 
 #: planet/future_layer.gd:40
 msgid "LIGHT  WATER  LIFE"
@@ -864,8 +864,8 @@ msgid "%s site"
 msgstr "%sの地点"
 
 #: planet/sites/sphere_water.gd:269
-msgid "The water... I can see the bottom. Lumi, there's something moving down there."
-msgstr "水が……底が見える。Lumi、下で何かが動いてる。"
+msgid "Clear to the bottom. Lumi, something is moving down there."
+msgstr "底まで澄んでいる。Lumi、下で何かが動いている。"
 
 #: plants/composter.gd:82
 msgid "E   compost press  ·  dormant until something grows"
@@ -940,8 +940,8 @@ msgid "+1 SEED"
 msgstr "+1 種"
 
 #: plants/seed_finds.gd:46
-msgid "A dry old seed, still sealed in its husk. Junk hides a few of these."
-msgstr "殻に包まれたままの、古くて乾いた種。ガラクタの中にいくつか隠れている。"
+msgid "A dry old seed, still sealed in its husk. A few turn up in the trash."
+msgstr "殻に包まれたままの、古くて乾いた種。ゴミの中からときどき見つかる。"
 
 #: player/detector.gd:77
 msgid "BURIED PART  %s  ·  %.1f m"
@@ -1311,8 +1311,8 @@ msgid "Too close to another tank"
 msgstr "ほかのタンクに近すぎる"
 
 #: robots/water_net.gd:159
-msgid "Water Tank placed. Waterers nearby will refill here."
-msgstr "給水タンクを設置。近くの水やりロボはここで補給する。"
+msgid "Water Tank placed. Sprayers nearby will refill here."
+msgstr "給水タンクを設置。近くの散水係はここで補給する。"
 
 #: robots/water_net.gd:308 ui/hotbar.gd:28
 msgid "WATER"
@@ -1339,12 +1339,12 @@ msgid "Haulers"
 msgstr "運搬係"
 
 #: robots/sphere/command_overlay.gd:17
-msgid "Planters"
-msgstr "植え付け係"
+msgid "Gardeners"
+msgstr "園芸係"
 
 #: robots/sphere/command_overlay.gd:17
-msgid "Waterers"
-msgstr "水やり係"
+msgid "Sprayers"
+msgstr "散水係"
 
 #: robots/sphere/command_overlay.gd:17
 msgid "Skimmers"
@@ -1355,12 +1355,12 @@ msgid "Paint the ground you want cleaned first."
 msgstr "先に片づけたい地面をぬろう。"
 
 #: robots/sphere/command_overlay.gd:18
-msgid "Paint where to plant."
-msgstr "植える場所をぬろう。"
+msgid "Paint where your Gardeners go first."
+msgstr "園芸係が先に行く場所をぬろう。"
 
 #: robots/sphere/command_overlay.gd:19
-msgid "Paint where to water."
-msgstr "水をやる場所をぬろう。"
+msgid "Paint where your Sprayers go first."
+msgstr "散水係が先に行く場所をぬろう。"
 
 #: robots/sphere/command_overlay.gd:19
 msgid "Paint the water to skim first."
@@ -1580,12 +1580,12 @@ msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "エネルギーセル充電中：%s。ロケットのアップグレードで充電が速くなる。"
 
 #: scenes/slice_orbit.gd:424
-msgid "HEX CLEAN!  +%s"
-msgstr "ヘックス クリーン！  +%s"
+msgid "HEX CLEAN  +%s"
+msgstr "ヘックス クリーン  +%s"
 
 #: scenes/slice_orbit.gd:440
-msgid "Milestone: %d hexes clean!"
-msgstr "マイルストーン：きれいなヘックス %d 個！"
+msgid "Milestone: %d hexes clean."
+msgstr "マイルストーン：きれいなヘックス %d 個。"
 
 #: scenes/slice_orbit.gd:518 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:565
 msgid "E   Fix the workbench"
@@ -1600,8 +1600,8 @@ msgid "Upgrades need a workbench. Head back to the base."
 msgstr "アップグレードには作業台が必要。基地に戻ろう。"
 
 #: scenes/slice_orbit.gd:1157 systems/camp/camp.gd:252
-msgid "Workbench fixed! Press %s at it to buy upgrades."
-msgstr "作業台が直った！そばで %s を押してアップグレードを買おう。"
+msgid "Workbench fixed. Press %s at it to buy upgrades."
+msgstr "作業台が直った。そばで %s を押してアップグレードを買おう。"
 
 #: scenes/story_preview.gd:156 ui/loading_screen.gd:170
 msgid "Setting the scene"
@@ -1713,20 +1713,20 @@ msgid "Bloom Core  25%"
 msgstr "ブルームコア  25%"
 
 #: story/core_charge.gd:242
-msgid "There. The relay just locked on. Lumi, I can hear you properly now. Clear as the old days."
-msgstr "よし。リレーがつながった。Lumi、やっとちゃんと聞こえる。昔みたいにはっきりと。"
+msgid "There. I can hear you properly now. You sound the way you did on the Cradle."
+msgstr "よし。これでちゃんと聞こえる。Cradle にいた頃と同じ声だ。"
 
 #: story/core_charge.gd:262
 msgid "A memory  ·  the garden deck of the Cradle"
 msgstr "ある記憶  ·  Cradle号の庭園デッキ"
 
 #: story/core_charge.gd:273
-msgid "Remember the garden deck? You watered every bed twice, just to be sure."
-msgstr "庭園デッキのこと、覚えてる？念のためにって、どの苗床も2回ずつ水をあげてたよね。"
+msgid "Remember the garden deck? You checked every bed twice, just to be sure."
+msgstr "庭園デッキを覚えている？念のためにと、どの苗床も2回ずつ確かめていた。"
 
 #: story/core_charge.gd:276
-msgid "Every patch you grow down there is one more bed like these. You're not lost, Lumi. You're replanting."
-msgstr "下で育てる一区画一区画が、こういう苗床がまたひとつ増えるってこと。君は迷子じゃないよ、Lumi。植えなおしてるんだ。"
+msgid "The ground you clean down there turns green on its own. It is the same garden, Lumi. Only bigger."
+msgstr "下できれいにした地面は、ひとりでに緑になる。同じ庭だ、Lumi。少し広くなっただけ。"
 
 #: story/core_charge.gd:280
 msgid "Bloom Core 25%: WREN's signal is clear now."
@@ -1736,9 +1736,9 @@ msgstr "ブルームコア 25%：WREN のシグナルがはっきりした。"
 msgid "Bloom Core 50%: Lumi's glow is back, brighter than it has been in years."
 msgstr "ブルームコア 50%：Lumi の輝きが戻った。ここ何年でいちばん明るい。"
 
-#: story/core_charge.gd:300
-msgid "Half charged. You're glowing, Lumi. Properly glowing. I'd forgotten you could be this bright."
-msgstr "半分充電。光ってるよ、Lumi。ちゃんと光ってる。こんなに明るくなれるの、忘れてた。"
+#: story/core_charge.gd:300 data/wren_lines.json:core_50
+msgid "Half charged. You are glowing, Lumi."
+msgstr "半分充電。光っている、Lumi。"
 
 #: story/core_charge.gd:334
 msgid "That night..."
@@ -1757,32 +1757,32 @@ msgid "Bloom Core 75%: the Cradle is on its way home. Look for it crossing the n
 msgstr "ブルームコア 75%：Cradle号が帰ってくる。夜空を横切るのを探してみよう。"
 
 #: story/cradle_answers.gd:14
-msgid "Lumi. Look up. That star isn't moving like a star."
-msgstr "Lumi、上を見て。あの星、星らしい動き方をしてない。"
+msgid "Lumi. Look up. That star is not moving like a star."
+msgstr "Lumi、上を見て。あの星は、星らしい動き方をしていない。"
 
 #: story/cradle_answers.gd:15
-msgid "CRADLE:  BEACON RECEIVED.  GREEN DETECTED ON VERDANCE.  SEED-KEEPER LM-1 LOCATED."
-msgstr "CRADLE：ビーコン受信。Verdance に緑を検知。種の番人 LM-1 の位置を特定。"
+msgid "CRADLE:  SIGNAL RECEIVED.  GREEN DETECTED ON VERDANCE.  SEED-KEEPER LM-1 LOCATED."
+msgstr "CRADLE：信号受信。Verdance に緑を検知。種の番人 LM-1 の位置を特定。"
 
 #: story/cradle_answers.gd:16
-msgid "CRADLE:  LANDING DENIED.  SYSTEM SURVEY: FIVE WORLDS.  ONE ALIVE.  SLEEPERS REMAIN UNDER."
-msgstr "CRADLE：着陸を拒否。星系調査：5つの世界。生存は1つ。眠る者たちは眠ったまま。"
+msgid "CRADLE:  LANDING DENIED.  FIVE WORLDS CHECKED.  ONE ALIVE.  SLEEPERS STAY ASLEEP."
+msgstr "CRADLE：着陸を拒否。5つの世界を確認。生存は1つ。眠る者たちは眠ったまま。"
 
 #: story/cradle_answers.gd:17
-msgid "It's the charter. The Settlers sleep in the Cradle's lower decks, and it won't wake them into a dying system."
-msgstr "憲章のせいよ。入植者は Cradle の下層デッキで眠っていて、死にかけた星系の中では彼らを起こさないの。"
+msgid "That is the charter. The Settlers sleep on the lower decks, and the Cradle will not wake them into a dying system."
+msgstr "それが憲章だ。入植者は下層デッキで眠っている。Cradle は、死にかけた星系の中で彼らを起こさない。"
 
 #: story/cradle_answers.gd:18
-msgid "And it is dying. Long ago, miners dug every world out here hollow and left the trash behind. Verdance was only the first."
-msgstr "そして死にかけている。ずっと昔、採掘者たちがこのあたりの星をすべて掘り尽くし、ゴミを残していった。Verdance は最初のひとつにすぎない。"
+msgid "And it is dying. Miners dug every world out here hollow and left their trash behind."
+msgstr "そして、本当に死にかけている。採掘者たちがこのあたりの星をすべて掘り尽くし、ゴミを残していった。"
 
 #: story/cradle_answers.gd:19
-msgid "So we fix all of it. Ochre, Tidewell, Rime, Anvil. One planet at a time."
-msgstr "だから全部直すの。Ochre、Tidewell、Rime、Anvil。1つずつね。"
+msgid "So we clean the others too. Ochre, Tidewell, Rime, Anvil."
+msgstr "だから、ほかの星もきれいにする。Ochre、Tidewell、Rime、Anvil。"
 
 #: story/cradle_answers.gd:20
-msgid "Then we build a rocket big enough to reach the Cradle, and we carry the last seed up ourselves."
-msgstr "それから Cradle に届くほど大きなロケットを造って、最後の種を自分たちで運び上げる。"
+msgid "Then we build a rocket that can reach the Cradle, and we knock on the door ourselves."
+msgstr "それから Cradle まで届くロケットを造って、自分たちで扉をノックする。"
 
 #: story/cradle_answers.gd:21
 msgid "CRADLE:  ACKNOWLEDGED.  HOLDING ORBIT.  WE WILL WAIT FOR YOU, SMALL ROBOT."
@@ -1793,8 +1793,8 @@ msgid "Cradle Returns  ·  the ark answers"
 msgstr "Cradle号の帰還 ・ 方舟の応答"
 
 #: story/cradle_answers.gd:81
-msgid "The Cradle is holding orbit. Restore the whole system: the solar map is on the hologram ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell."
-msgstr "Cradle は軌道上で待機中。星系をまるごと再生しよう。太陽系マップはホログラム（{open_globe}）にある。Mk V オービタル推進を造れば Ochre と Tidewell に行ける。"
+msgid "The Cradle is holding orbit. The solar map is on the hologram ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell."
+msgstr "Cradle は軌道上で待機中。太陽系マップはホログラム（{open_globe}）にある。Mk V オービタル推進を造れば Ochre と Tidewell に行ける。"
 
 #: story/egg_props.gd:187
 msgid "SELECT  A1  ·  B4  ·  C7"
@@ -1911,12 +1911,12 @@ msgid "SOLD OUT"
 msgstr "売り切れ"
 
 #: story/eggs.gd:787
-msgid "QUACK!"
-msgstr "グワッ！"
+msgid "QUACK"
+msgstr "グワッ"
 
 #: story/eggs.gd:805
-msgid "NEW CHALLENGER!"
-msgstr "新たな挑戦者！"
+msgid "NEW CHALLENGER"
+msgstr "新たな挑戦者"
 
 #: story/eggs.gd:808
 msgid "GAME OVER  ·  SCORE 12"
@@ -2216,7 +2216,7 @@ msgid "Empty your chest into the trash bin"
 msgstr "胸のゴミをゴミ箱に空ける"
 
 #: story/tutorial.gd:13 data/goals.json:goals[upgrade_1].text
-msgid "Buy an upgrade at the bench"
+msgid "Buy an upgrade at the workbench"
 msgstr "作業台でアップグレードを買う"
 
 #: story/tutorial.gd:19
@@ -2416,12 +2416,12 @@ msgid "The Requests board is ready to build: workbench, Upgrades tab, Request Bo
 msgstr "依頼ボードを作れるようになったよ：作業台、アップグレードタブ、依頼ボード。"
 
 #: systems/contracts.gd:346
-msgid "New at the workbench: the Requests board. Small jobs, real rewards."
-msgstr "作業台に新機能：依頼ボード。小さな仕事、ちゃんとした報酬。"
+msgid "New at the workbench: the Requests board. Small jobs, each with a reward."
+msgstr "作業台に新機能：依頼ボード。小さな仕事で、どれにも報酬がある。"
 
 #: systems/contracts.gd:349
-msgid "The relay's strong enough now to hear the Cradle's old work orders. They're on the Requests board at the workbench."
-msgstr "中継器がやっとクレイドルの古い作業指示を拾えるようになったわ。作業台の依頼ボードにあるよ。"
+msgid "The signal tower can reach the Cradle's old work orders now. Three hundred years old, and not one crossed off."
+msgstr "信号塔が Cradle の古い作業指示を拾えるようになった。三百年前のもので、ひとつも済んでいない。"
 
 #: systems/contracts.gd:434
 msgid "Request done: %s."
@@ -2631,12 +2631,12 @@ msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "%s はどこかへ行ってしまった。どこか緑のある場所にまた現れるよ。"
 
 #: systems/events.gd:992
-msgid "Snap! The %s is in your Collection. %s"
-msgstr "パシャ！%s がコレクションに入った。%s"
+msgid "Got it. The %s is in your Collection. %s"
+msgstr "撮れた。%s がコレクションに入った。%s"
 
 #: systems/events.gd:992
-msgid "Snap! Another lovely shot of the %s. %s"
-msgstr "パシャ！%s のすてきな写真をもう一枚。%s"
+msgid "Another good photo of the %s. %s"
+msgstr "%s のいい写真がもう一枚。%s"
 
 #: systems/events.gd:1043
 msgid "Signal %d%%"
@@ -3072,8 +3072,8 @@ msgid "A Settler Fragment was tucked inside it: +%d parts."
 msgstr "中に入植者の欠片が入っていた：+%d パーツ。"
 
 #: systems/robot_builder.gd:569
-msgid "%s spotted something green and lucky: a Lucky Clover!"
-msgstr "%s が緑で縁起のいいものを見つけた：幸運のクローバー！"
+msgid "%s found a Lucky Clover in the grass."
+msgstr "%s が草の中で幸運のクローバーを見つけた。"
 
 #: systems/robot_builder.gd:572
 msgid "%s found a Settler Fragment in the trash: +%d parts."
@@ -3339,8 +3339,8 @@ msgid "Score"
 msgstr "スコア"
 
 #: systems/extras/weekly_run.gd:122
-msgid "New paint chip! (%d in all) Weekly decorations in Garden Mode use them."
-msgstr "新しいペイントチップ！（全部で %d 枚）ガーデンモードの週替わりデコに使われる。"
+msgid "New paint chip (%d in all). Weekly decorations in Garden Mode use them."
+msgstr "新しいペイントチップ（全部で %d 枚）。ガーデンモードの週替わりデコに使われる。"
 
 #: systems/extras/weekly_run.gd:123
 msgid "CHALLENGE COMPLETE"
@@ -3775,8 +3775,8 @@ msgid "BOUGHT  %d / %d"
 msgstr "購入済み  %d / %d"
 
 #: ui/bench_lists.gd:252
-msgid "Bale stations"
-msgstr "ベールステーション"
+msgid "Bale machines"
+msgstr "ベール機械"
 
 #: ui/bench_lists.gd:260
 msgid "Telescope"
@@ -16030,10 +16030,6 @@ msgid "...you are brighter..."
 msgstr "……明るくなった……"
 
 #: data/wren_lines.json:core_50
-msgid "Half charged. You are glowing, Lumi."
-msgstr "半分充電。光っている、Lumi。"
-
-#: data/wren_lines.json:core_50
 msgid "Half full. The Cradle's sensors logged you as a new star. I did not correct them."
 msgstr "半分。Cradle号のセンサーが、きみを新しい星として記録した。訂正はしなかった。"
 
@@ -16432,6 +16428,114 @@ msgstr "あのガントリーは、お金が尽きたとき採掘船団をスク
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いている。帳簿は閉じたわ、{name}。私たちで収支を合わせた。"
+
+#~ msgid "THANK YOU, PATCH"
+#~ msgstr "ありがとう、PATCH"
+
+#~ msgid "BUILT BY HANDS & BOTS"
+#~ msgstr "人とボットの手づくり"
+
+#~ msgid "PLANT SOMETHING TODAY"
+#~ msgstr "今日なにか植えよう"
+
+#~ msgid "TOGETHER WE BLOOM"
+#~ msgstr "いっしょに咲こう"
+
+#~ msgid "The water... I can see the bottom. Lumi, there's something moving down there."
+#~ msgstr "水が……底が見える。Lumi、下で何かが動いてる。"
+
+#~ msgid "A dry old seed, still sealed in its husk. Junk hides a few of these."
+#~ msgstr "殻に包まれたままの、古くて乾いた種。ガラクタの中にいくつか隠れている。"
+
+#~ msgid "Water Tank placed. Waterers nearby will refill here."
+#~ msgstr "給水タンクを設置。近くの水やりロボはここで補給する。"
+
+#~ msgid "Planters"
+#~ msgstr "植え付け係"
+
+#~ msgid "Waterers"
+#~ msgstr "水やり係"
+
+#~ msgid "Paint where to plant."
+#~ msgstr "植える場所をぬろう。"
+
+#~ msgid "Paint where to water."
+#~ msgstr "水をやる場所をぬろう。"
+
+#~ msgid "HEX CLEAN!  +%s"
+#~ msgstr "ヘックス クリーン！  +%s"
+
+#~ msgid "Milestone: %d hexes clean!"
+#~ msgstr "マイルストーン：きれいなヘックス %d 個！"
+
+#~ msgid "Workbench fixed! Press %s at it to buy upgrades."
+#~ msgstr "作業台が直った！そばで %s を押してアップグレードを買おう。"
+
+#~ msgid "There. The relay just locked on. Lumi, I can hear you properly now. Clear as the old days."
+#~ msgstr "よし。リレーがつながった。Lumi、やっとちゃんと聞こえる。昔みたいにはっきりと。"
+
+#~ msgid "Remember the garden deck? You watered every bed twice, just to be sure."
+#~ msgstr "庭園デッキのこと、覚えてる？念のためにって、どの苗床も2回ずつ水をあげてたよね。"
+
+#~ msgid "Every patch you grow down there is one more bed like these. You're not lost, Lumi. You're replanting."
+#~ msgstr "下で育てる一区画一区画が、こういう苗床がまたひとつ増えるってこと。君は迷子じゃないよ、Lumi。植えなおしてるんだ。"
+
+#~ msgid "Half charged. You're glowing, Lumi. Properly glowing. I'd forgotten you could be this bright."
+#~ msgstr "半分充電。光ってるよ、Lumi。ちゃんと光ってる。こんなに明るくなれるの、忘れてた。"
+
+#~ msgid "Lumi. Look up. That star isn't moving like a star."
+#~ msgstr "Lumi、上を見て。あの星、星らしい動き方をしてない。"
+
+#~ msgid "CRADLE:  BEACON RECEIVED.  GREEN DETECTED ON VERDANCE.  SEED-KEEPER LM-1 LOCATED."
+#~ msgstr "CRADLE：ビーコン受信。Verdance に緑を検知。種の番人 LM-1 の位置を特定。"
+
+#~ msgid "CRADLE:  LANDING DENIED.  SYSTEM SURVEY: FIVE WORLDS.  ONE ALIVE.  SLEEPERS REMAIN UNDER."
+#~ msgstr "CRADLE：着陸を拒否。星系調査：5つの世界。生存は1つ。眠る者たちは眠ったまま。"
+
+#~ msgid "It's the charter. The Settlers sleep in the Cradle's lower decks, and it won't wake them into a dying system."
+#~ msgstr "憲章のせいよ。入植者は Cradle の下層デッキで眠っていて、死にかけた星系の中では彼らを起こさないの。"
+
+#~ msgid "And it is dying. Long ago, miners dug every world out here hollow and left the trash behind. Verdance was only the first."
+#~ msgstr "そして死にかけている。ずっと昔、採掘者たちがこのあたりの星をすべて掘り尽くし、ゴミを残していった。Verdance は最初のひとつにすぎない。"
+
+#~ msgid "So we fix all of it. Ochre, Tidewell, Rime, Anvil. One planet at a time."
+#~ msgstr "だから全部直すの。Ochre、Tidewell、Rime、Anvil。1つずつね。"
+
+#~ msgid "Then we build a rocket big enough to reach the Cradle, and we carry the last seed up ourselves."
+#~ msgstr "それから Cradle に届くほど大きなロケットを造って、最後の種を自分たちで運び上げる。"
+
+#~ msgid "The Cradle is holding orbit. Restore the whole system: the solar map is on the hologram ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell."
+#~ msgstr "Cradle は軌道上で待機中。星系をまるごと再生しよう。太陽系マップはホログラム（{open_globe}）にある。Mk V オービタル推進を造れば Ochre と Tidewell に行ける。"
+
+#~ msgid "QUACK!"
+#~ msgstr "グワッ！"
+
+#~ msgid "NEW CHALLENGER!"
+#~ msgstr "新たな挑戦者！"
+
+#~ msgid "Buy an upgrade at the bench"
+#~ msgstr "作業台でアップグレードを買う"
+
+#~ msgid "New at the workbench: the Requests board. Small jobs, real rewards."
+#~ msgstr "作業台に新機能：依頼ボード。小さな仕事、ちゃんとした報酬。"
+
+#~ msgid "The relay's strong enough now to hear the Cradle's old work orders. They're on the Requests board at the workbench."
+#~ msgstr "中継器がやっとクレイドルの古い作業指示を拾えるようになったわ。作業台の依頼ボードにあるよ。"
+
+#~ msgid "Snap! The %s is in your Collection. %s"
+#~ msgstr "パシャ！%s がコレクションに入った。%s"
+
+#~ msgid "Snap! Another lovely shot of the %s. %s"
+#~ msgstr "パシャ！%s のすてきな写真をもう一枚。%s"
+
+#~ msgid "%s spotted something green and lucky: a Lucky Clover!"
+#~ msgstr "%s が緑で縁起のいいものを見つけた：幸運のクローバー！"
+
+#~ msgid "New paint chip! (%d in all) Weekly decorations in Garden Mode use them."
+#~ msgstr "新しいペイントチップ！（全部で %d 枚）ガーデンモードの週替わりデコに使われる。"
+
+#~ msgid "Bale stations"
+#~ msgstr "ベールステーション"
 
 #~ msgid "My zone is done. Paint more ground for me."
 #~ msgstr "ゾーンは終わったよ。もっと地面をぬって。"

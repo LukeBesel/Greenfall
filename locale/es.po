@@ -575,8 +575,8 @@ msgid "GROW TOGETHER"
 msgstr "CRECER JUNTOS"
 
 #: planet/future_layer.gd:32
-msgid "THANK YOU, PATCH"
-msgstr "GRACIAS, PATCH"
+msgid "THANK YOU, LUMI"
+msgstr "GRACIAS, LUMI"
 
 #: planet/future_layer.gd:32
 msgid "EVERY SEED COUNTS"
@@ -615,8 +615,8 @@ msgid "NEXT GLIDER  2 MIN"
 msgstr "PRÓXIMO PLANEADOR  2 MIN"
 
 #: planet/future_layer.gd:34
-msgid "BUILT BY HANDS & BOTS"
-msgstr "HECHO POR MANOS Y BOTS"
+msgid "BUILT BY HANDS & ROBOTS"
+msgstr "HECHO POR MANOS Y ROBOTS"
 
 #: planet/future_layer.gd:39
 msgid "WELCOME TO THE NEW GREENFALL"
@@ -627,16 +627,16 @@ msgid "THE CITY IS BREATHING AGAIN"
 msgstr "LA CIUDAD VUELVE A RESPIRAR"
 
 #: planet/future_layer.gd:39
-msgid "PLANT SOMETHING TODAY"
-msgstr "PLANTA ALGO HOY"
+msgid "PICNICS ON THE GREEN"
+msgstr "PICNIC EN EL CÉSPED"
 
 #: planet/future_layer.gd:40
 msgid "SKYWAY OPEN  ALL ABOARD"
 msgstr "SKYWAY ABIERTO  ¡AL TREN!"
 
 #: planet/future_layer.gd:40
-msgid "TOGETHER WE BLOOM"
-msgstr "FLOREZCAMOS JUNTOS"
+msgid "PARK OPEN TILL DUSK"
+msgstr "PARQUE ABIERTO HASTA EL ANOCHECER"
 
 #: planet/future_layer.gd:40
 msgid "LIGHT  WATER  LIFE"
@@ -865,8 +865,8 @@ msgid "%s site"
 msgstr "Lugar: %s"
 
 #: planet/sites/sphere_water.gd:269
-msgid "The water... I can see the bottom. Lumi, there's something moving down there."
-msgstr "El agua... veo el fondo. Lumi, algo se mueve ahí abajo."
+msgid "Clear to the bottom. Lumi, something is moving down there."
+msgstr "Transparente hasta el fondo. Lumi, algo se mueve ahí abajo."
 
 #: plants/composter.gd:82
 msgid "E   compost press  ·  dormant until something grows"
@@ -941,8 +941,8 @@ msgid "+1 SEED"
 msgstr "+1 SEMILLA"
 
 #: plants/seed_finds.gd:46
-msgid "A dry old seed, still sealed in its husk. Junk hides a few of these."
-msgstr "Una semilla vieja y seca, aún sellada en su cáscara. La chatarra esconde algunas."
+msgid "A dry old seed, still sealed in its husk. A few turn up in the trash."
+msgstr "Una semilla vieja y seca, aún sellada en su cáscara. Aparecen algunas entre la basura."
 
 #: player/detector.gd:77
 msgid "BURIED PART  %s  ·  %.1f m"
@@ -1313,8 +1313,8 @@ msgid "Too close to another tank"
 msgstr "Demasiado cerca de otro tanque"
 
 #: robots/water_net.gd:159
-msgid "Water Tank placed. Waterers nearby will refill here."
-msgstr "Tanque de agua colocado. Los regadores cercanos recargarán aquí."
+msgid "Water Tank placed. Sprayers nearby will refill here."
+msgstr "Tanque de agua colocado. Los aspersores cercanos recargarán aquí."
 
 #: robots/water_net.gd:308 ui/hotbar.gd:28
 msgid "WATER"
@@ -1341,12 +1341,12 @@ msgid "Haulers"
 msgstr "Transportistas"
 
 #: robots/sphere/command_overlay.gd:17
-msgid "Planters"
-msgstr "Plantadores"
+msgid "Gardeners"
+msgstr "Jardineros"
 
 #: robots/sphere/command_overlay.gd:17
-msgid "Waterers"
-msgstr "Regadores"
+msgid "Sprayers"
+msgstr "Aspersores"
 
 #: robots/sphere/command_overlay.gd:17
 msgid "Skimmers"
@@ -1357,12 +1357,12 @@ msgid "Paint the ground you want cleaned first."
 msgstr "Pinta el suelo que quieres limpiar primero."
 
 #: robots/sphere/command_overlay.gd:18
-msgid "Paint where to plant."
-msgstr "Pinta dónde plantar."
+msgid "Paint where your Gardeners go first."
+msgstr "Pinta adónde van primero tus jardineros."
 
 #: robots/sphere/command_overlay.gd:19
-msgid "Paint where to water."
-msgstr "Pinta dónde regar."
+msgid "Paint where your Sprayers go first."
+msgstr "Pinta adónde van primero tus aspersores."
 
 #: robots/sphere/command_overlay.gd:19
 msgid "Paint the water to skim first."
@@ -1586,12 +1586,12 @@ msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "Celdas de energía recargando: %s. Las mejoras del cohete las recargan más rápido."
 
 #: scenes/slice_orbit.gd:424
-msgid "HEX CLEAN!  +%s"
-msgstr "¡HEXÁGONO LIMPIO!  +%s"
+msgid "HEX CLEAN  +%s"
+msgstr "HEXÁGONO LIMPIO  +%s"
 
 #: scenes/slice_orbit.gd:440
-msgid "Milestone: %d hexes clean!"
-msgstr "Hito: ¡%d hexágonos limpios!"
+msgid "Milestone: %d hexes clean."
+msgstr "Hito: %d hexágonos limpios."
 
 #: scenes/slice_orbit.gd:518 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:565
 msgid "E   Fix the workbench"
@@ -1606,8 +1606,8 @@ msgid "Upgrades need a workbench. Head back to the base."
 msgstr "Las mejoras necesitan un banco de trabajo. Vuelve a la base."
 
 #: scenes/slice_orbit.gd:1157 systems/camp/camp.gd:252
-msgid "Workbench fixed! Press %s at it to buy upgrades."
-msgstr "¡Banco de trabajo arreglado! Pulsa %s en él para comprar mejoras."
+msgid "Workbench fixed. Press %s at it to buy upgrades."
+msgstr "Banco de trabajo arreglado. Pulsa %s en él para comprar mejoras."
 
 #: scenes/story_preview.gd:156 ui/loading_screen.gd:170
 msgid "Setting the scene"
@@ -1719,20 +1719,20 @@ msgid "Bloom Core  25%"
 msgstr "Núcleo Floral  25%"
 
 #: story/core_charge.gd:242
-msgid "There. The relay just locked on. Lumi, I can hear you properly now. Clear as the old days."
-msgstr "Ahí. El relé acaba de engancharse. Lumi, ahora te oigo bien. Claro como en los viejos tiempos."
+msgid "There. I can hear you properly now. You sound the way you did on the Cradle."
+msgstr "Ahí. Ahora te oigo bien. Suenas como en el Cradle."
 
 #: story/core_charge.gd:262
 msgid "A memory  ·  the garden deck of the Cradle"
 msgstr "Un recuerdo  ·  la cubierta jardín del Cradle"
 
 #: story/core_charge.gd:273
-msgid "Remember the garden deck? You watered every bed twice, just to be sure."
-msgstr "¿Recuerdas la cubierta jardín? Regabas cada bancal dos veces, solo para asegurarte."
+msgid "Remember the garden deck? You checked every bed twice, just to be sure."
+msgstr "¿Recuerdas la cubierta jardín? Revisabas cada bancal dos veces, solo para asegurarte."
 
 #: story/core_charge.gd:276
-msgid "Every patch you grow down there is one more bed like these. You're not lost, Lumi. You're replanting."
-msgstr "Cada parcela que haces crecer ahí abajo es un bancal más como estos. No estás perdido, Lumi. Estás replantando."
+msgid "The ground you clean down there turns green on its own. It is the same garden, Lumi. Only bigger."
+msgstr "El suelo que limpias ahí abajo se vuelve verde solo. Es el mismo jardín, Lumi. Solo que más grande."
 
 #: story/core_charge.gd:280
 msgid "Bloom Core 25%: WREN's signal is clear now."
@@ -1742,9 +1742,9 @@ msgstr "Núcleo Floral 25%: la señal de WREN ya es clara."
 msgid "Bloom Core 50%: Lumi's glow is back, brighter than it has been in years."
 msgstr "Núcleo Floral 50%: el brillo de Lumi ha vuelto, más intenso que en años."
 
-#: story/core_charge.gd:300
-msgid "Half charged. You're glowing, Lumi. Properly glowing. I'd forgotten you could be this bright."
-msgstr "Media carga. Estás brillando, Lumi. Brillando de verdad. Había olvidado lo luminoso que podías ser."
+#: story/core_charge.gd:300 data/wren_lines.json:core_50
+msgid "Half charged. You are glowing, Lumi."
+msgstr "Media carga. Estás brillando, Lumi."
 
 #: story/core_charge.gd:334
 msgid "That night..."
@@ -1763,32 +1763,32 @@ msgid "Bloom Core 75%: the Cradle is on its way home. Look for it crossing the n
 msgstr "Núcleo Floral 75%: el Cradle vuelve a casa. Búscalo cruzando el cielo de noche."
 
 #: story/cradle_answers.gd:14
-msgid "Lumi. Look up. That star isn't moving like a star."
+msgid "Lumi. Look up. That star is not moving like a star."
 msgstr "Lumi. Mira arriba. Esa estrella no se mueve como una estrella."
 
 #: story/cradle_answers.gd:15
-msgid "CRADLE:  BEACON RECEIVED.  GREEN DETECTED ON VERDANCE.  SEED-KEEPER LM-1 LOCATED."
-msgstr "CRADLE:  BALIZA RECIBIDA.  VERDE DETECTADO EN VERDANCE.  GUARDIÁN DE SEMILLAS LM-1 LOCALIZADO."
+msgid "CRADLE:  SIGNAL RECEIVED.  GREEN DETECTED ON VERDANCE.  SEED-KEEPER LM-1 LOCATED."
+msgstr "CRADLE:  SEÑAL RECIBIDA.  VERDE DETECTADO EN VERDANCE.  GUARDIÁN DE SEMILLAS LM-1 LOCALIZADO."
 
 #: story/cradle_answers.gd:16
-msgid "CRADLE:  LANDING DENIED.  SYSTEM SURVEY: FIVE WORLDS.  ONE ALIVE.  SLEEPERS REMAIN UNDER."
-msgstr "CRADLE:  ATERRIZAJE DENEGADO.  ESTUDIO DEL SISTEMA: CINCO MUNDOS.  UNO VIVO.  LOS DURMIENTES SIGUEN DORMIDOS."
+msgid "CRADLE:  LANDING DENIED.  FIVE WORLDS CHECKED.  ONE ALIVE.  SLEEPERS STAY ASLEEP."
+msgstr "CRADLE:  ATERRIZAJE DENEGADO.  CINCO MUNDOS REVISADOS.  UNO VIVO.  LOS DURMIENTES SIGUEN DORMIDOS."
 
 #: story/cradle_answers.gd:17
-msgid "It's the charter. The Settlers sleep in the Cradle's lower decks, and it won't wake them into a dying system."
-msgstr "Es la carta. Los Colonos duermen en las cubiertas inferiores del Cradle, y no los despertará en un sistema moribundo."
+msgid "That is the charter. The Settlers sleep on the lower decks, and the Cradle will not wake them into a dying system."
+msgstr "Es la carta. Los Colonos duermen en las cubiertas inferiores, y el Cradle no los despertará en un sistema moribundo."
 
 #: story/cradle_answers.gd:18
-msgid "And it is dying. Long ago, miners dug every world out here hollow and left the trash behind. Verdance was only the first."
-msgstr "Y se está muriendo. Hace mucho, unos mineros vaciaron cada mundo de por aquí y dejaron la basura. Verdance fue solo el primero."
+msgid "And it is dying. Miners dug every world out here hollow and left their trash behind."
+msgstr "Y se está muriendo. Unos mineros vaciaron cada mundo de por aquí y dejaron atrás su basura."
 
 #: story/cradle_answers.gd:19
-msgid "So we fix all of it. Ochre, Tidewell, Rime, Anvil. One planet at a time."
-msgstr "Así que lo arreglamos todo. Ochre, Tidewell, Rime, Anvil. Un planeta cada vez."
+msgid "So we clean the others too. Ochre, Tidewell, Rime, Anvil."
+msgstr "Así que limpiamos también los demás. Ochre, Tidewell, Rime, Anvil."
 
 #: story/cradle_answers.gd:20
-msgid "Then we build a rocket big enough to reach the Cradle, and we carry the last seed up ourselves."
-msgstr "Luego construimos un cohete lo bastante grande para llegar al Cradle y subimos nosotros mismos la última semilla."
+msgid "Then we build a rocket that can reach the Cradle, and we knock on the door ourselves."
+msgstr "Luego construimos un cohete que llegue al Cradle, y llamamos a la puerta nosotros mismos."
 
 #: story/cradle_answers.gd:21
 msgid "CRADLE:  ACKNOWLEDGED.  HOLDING ORBIT.  WE WILL WAIT FOR YOU, SMALL ROBOT."
@@ -1799,8 +1799,8 @@ msgid "Cradle Returns  ·  the ark answers"
 msgstr "Regreso del Cradle  ·  el arca responde"
 
 #: story/cradle_answers.gd:81
-msgid "The Cradle is holding orbit. Restore the whole system: the solar map is on the hologram ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell."
-msgstr "El Cradle mantiene la órbita. Restaura todo el sistema: el mapa del sistema solar está en el holograma ({open_globe}). Construye el motor Mk V Orbital para llegar a Ochre y Tidewell."
+msgid "The Cradle is holding orbit. The solar map is on the hologram ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell."
+msgstr "El Cradle mantiene la órbita. El mapa del sistema solar está en el holograma ({open_globe}). Construye el motor Mk V Orbital para llegar a Ochre y Tidewell."
 
 #: story/egg_props.gd:187
 msgid "SELECT  A1  ·  B4  ·  C7"
@@ -1917,12 +1917,12 @@ msgid "SOLD OUT"
 msgstr "AGOTADO"
 
 #: story/eggs.gd:787
-msgid "QUACK!"
-msgstr "¡CUAC!"
+msgid "QUACK"
+msgstr "CUAC"
 
 #: story/eggs.gd:805
-msgid "NEW CHALLENGER!"
-msgstr "¡NUEVO RIVAL!"
+msgid "NEW CHALLENGER"
+msgstr "NUEVO RIVAL"
 
 #: story/eggs.gd:808
 msgid "GAME OVER  ·  SCORE 12"
@@ -2222,8 +2222,8 @@ msgid "Empty your chest into the trash bin"
 msgstr "Vacía tu pecho en el cubo de basura"
 
 #: story/tutorial.gd:13 data/goals.json:goals[upgrade_1].text
-msgid "Buy an upgrade at the bench"
-msgstr "Compra una mejora en el banco"
+msgid "Buy an upgrade at the workbench"
+msgstr "Compra una mejora en el banco de trabajo"
 
 #: story/tutorial.gd:19
 msgid "Lumi is back on the job"
@@ -2422,12 +2422,12 @@ msgid "The Requests board is ready to build: workbench, Upgrades tab, Request Bo
 msgstr "El tablón de encargos ya se puede construir: banco de trabajo, pestaña Mejoras, Tablón de encargos."
 
 #: systems/contracts.gd:346
-msgid "New at the workbench: the Requests board. Small jobs, real rewards."
-msgstr "Nuevo en el banco de trabajo: el tablón de encargos. Trabajos pequeños, premios de verdad."
+msgid "New at the workbench: the Requests board. Small jobs, each with a reward."
+msgstr "Nuevo en el banco de trabajo: el tablón de encargos. Trabajos pequeños, cada uno con su premio."
 
 #: systems/contracts.gd:349
-msgid "The relay's strong enough now to hear the Cradle's old work orders. They're on the Requests board at the workbench."
-msgstr "El relé ya capta las viejas órdenes de trabajo del Cradle. Están en el tablón de encargos del banco de trabajo."
+msgid "The signal tower can reach the Cradle's old work orders now. Three hundred years old, and not one crossed off."
+msgstr "La torre de señal ya capta las viejas órdenes de trabajo del Cradle. Trescientos años, y ninguna tachada."
 
 #: systems/contracts.gd:434
 msgid "Request done: %s."
@@ -2637,12 +2637,12 @@ msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "%s se ha marchado. Volverá a algún sitio verde."
 
 #: systems/events.gd:992
-msgid "Snap! The %s is in your Collection. %s"
-msgstr "¡Clic! %s ya está en tu colección. %s"
+msgid "Got it. The %s is in your Collection. %s"
+msgstr "Hecho. %s ya está en tu colección. %s"
 
 #: systems/events.gd:992
-msgid "Snap! Another lovely shot of the %s. %s"
-msgstr "¡Clic! Otra foto preciosa: %s. %s"
+msgid "Another good photo of the %s. %s"
+msgstr "Otra buena foto: %s. %s"
 
 #: systems/events.gd:1043
 msgid "Signal %d%%"
@@ -3084,8 +3084,8 @@ msgid "A Settler Fragment was tucked inside it: +%d parts."
 msgstr "Dentro había un fragmento de los Colonos: +%d piezas."
 
 #: systems/robot_builder.gd:569
-msgid "%s spotted something green and lucky: a Lucky Clover!"
-msgstr "¡%s vio algo verde y afortunado: un trébol de la suerte!"
+msgid "%s found a Lucky Clover in the grass."
+msgstr "%s encontró un trébol de la suerte en la hierba."
 
 #: systems/robot_builder.gd:572
 msgid "%s found a Settler Fragment in the trash: +%d parts."
@@ -3351,8 +3351,8 @@ msgid "Score"
 msgstr "Puntuación"
 
 #: systems/extras/weekly_run.gd:122
-msgid "New paint chip! (%d in all) Weekly decorations in Garden Mode use them."
-msgstr "¡Nueva ficha de pintura! (%d en total) Las decoraciones semanales del modo Jardín las usan."
+msgid "New paint chip (%d in all). Weekly decorations in Garden Mode use them."
+msgstr "Nueva ficha de pintura (%d en total). Las decoraciones semanales del modo Jardín las usan."
 
 #: systems/extras/weekly_run.gd:123
 msgid "CHALLENGE COMPLETE"
@@ -3787,8 +3787,8 @@ msgid "BOUGHT  %d / %d"
 msgstr "COMPRADAS  %d / %d"
 
 #: ui/bench_lists.gd:252
-msgid "Bale stations"
-msgstr "Estaciones de pacas"
+msgid "Bale machines"
+msgstr "Máquinas de pacas"
 
 #: ui/bench_lists.gd:260
 msgid "Telescope"
@@ -16047,10 +16047,6 @@ msgid "...you are brighter..."
 msgstr "...estás más brillante..."
 
 #: data/wren_lines.json:core_50
-msgid "Half charged. You are glowing, Lumi."
-msgstr "Media carga. Estás brillando, Lumi."
-
-#: data/wren_lines.json:core_50
 msgid "Half full. The Cradle's sensors logged you as a new star. I did not correct them."
 msgstr "Medio lleno. Los sensores del Cradle te han registrado como una estrella nueva. No los he corregido."
 
@@ -16449,6 +16445,114 @@ msgstr "Ese pórtico desguazó la flota minera cuando se acabó el dinero. El ar
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Un mundo de óxido, verde. Las viejas grúas tienen flores a sus pies. Las cuentas están cerradas, {name}. Las hemos cuadrado."
+
+#~ msgid "THANK YOU, PATCH"
+#~ msgstr "GRACIAS, PATCH"
+
+#~ msgid "BUILT BY HANDS & BOTS"
+#~ msgstr "HECHO POR MANOS Y BOTS"
+
+#~ msgid "PLANT SOMETHING TODAY"
+#~ msgstr "PLANTA ALGO HOY"
+
+#~ msgid "TOGETHER WE BLOOM"
+#~ msgstr "FLOREZCAMOS JUNTOS"
+
+#~ msgid "The water... I can see the bottom. Lumi, there's something moving down there."
+#~ msgstr "El agua... veo el fondo. Lumi, algo se mueve ahí abajo."
+
+#~ msgid "A dry old seed, still sealed in its husk. Junk hides a few of these."
+#~ msgstr "Una semilla vieja y seca, aún sellada en su cáscara. La chatarra esconde algunas."
+
+#~ msgid "Water Tank placed. Waterers nearby will refill here."
+#~ msgstr "Tanque de agua colocado. Los regadores cercanos recargarán aquí."
+
+#~ msgid "Planters"
+#~ msgstr "Plantadores"
+
+#~ msgid "Waterers"
+#~ msgstr "Regadores"
+
+#~ msgid "Paint where to plant."
+#~ msgstr "Pinta dónde plantar."
+
+#~ msgid "Paint where to water."
+#~ msgstr "Pinta dónde regar."
+
+#~ msgid "HEX CLEAN!  +%s"
+#~ msgstr "¡HEXÁGONO LIMPIO!  +%s"
+
+#~ msgid "Milestone: %d hexes clean!"
+#~ msgstr "Hito: ¡%d hexágonos limpios!"
+
+#~ msgid "Workbench fixed! Press %s at it to buy upgrades."
+#~ msgstr "¡Banco de trabajo arreglado! Pulsa %s en él para comprar mejoras."
+
+#~ msgid "There. The relay just locked on. Lumi, I can hear you properly now. Clear as the old days."
+#~ msgstr "Ahí. El relé acaba de engancharse. Lumi, ahora te oigo bien. Claro como en los viejos tiempos."
+
+#~ msgid "Remember the garden deck? You watered every bed twice, just to be sure."
+#~ msgstr "¿Recuerdas la cubierta jardín? Regabas cada bancal dos veces, solo para asegurarte."
+
+#~ msgid "Every patch you grow down there is one more bed like these. You're not lost, Lumi. You're replanting."
+#~ msgstr "Cada parcela que haces crecer ahí abajo es un bancal más como estos. No estás perdido, Lumi. Estás replantando."
+
+#~ msgid "Half charged. You're glowing, Lumi. Properly glowing. I'd forgotten you could be this bright."
+#~ msgstr "Media carga. Estás brillando, Lumi. Brillando de verdad. Había olvidado lo luminoso que podías ser."
+
+#~ msgid "Lumi. Look up. That star isn't moving like a star."
+#~ msgstr "Lumi. Mira arriba. Esa estrella no se mueve como una estrella."
+
+#~ msgid "CRADLE:  BEACON RECEIVED.  GREEN DETECTED ON VERDANCE.  SEED-KEEPER LM-1 LOCATED."
+#~ msgstr "CRADLE:  BALIZA RECIBIDA.  VERDE DETECTADO EN VERDANCE.  GUARDIÁN DE SEMILLAS LM-1 LOCALIZADO."
+
+#~ msgid "CRADLE:  LANDING DENIED.  SYSTEM SURVEY: FIVE WORLDS.  ONE ALIVE.  SLEEPERS REMAIN UNDER."
+#~ msgstr "CRADLE:  ATERRIZAJE DENEGADO.  ESTUDIO DEL SISTEMA: CINCO MUNDOS.  UNO VIVO.  LOS DURMIENTES SIGUEN DORMIDOS."
+
+#~ msgid "It's the charter. The Settlers sleep in the Cradle's lower decks, and it won't wake them into a dying system."
+#~ msgstr "Es la carta. Los Colonos duermen en las cubiertas inferiores del Cradle, y no los despertará en un sistema moribundo."
+
+#~ msgid "And it is dying. Long ago, miners dug every world out here hollow and left the trash behind. Verdance was only the first."
+#~ msgstr "Y se está muriendo. Hace mucho, unos mineros vaciaron cada mundo de por aquí y dejaron la basura. Verdance fue solo el primero."
+
+#~ msgid "So we fix all of it. Ochre, Tidewell, Rime, Anvil. One planet at a time."
+#~ msgstr "Así que lo arreglamos todo. Ochre, Tidewell, Rime, Anvil. Un planeta cada vez."
+
+#~ msgid "Then we build a rocket big enough to reach the Cradle, and we carry the last seed up ourselves."
+#~ msgstr "Luego construimos un cohete lo bastante grande para llegar al Cradle y subimos nosotros mismos la última semilla."
+
+#~ msgid "The Cradle is holding orbit. Restore the whole system: the solar map is on the hologram ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell."
+#~ msgstr "El Cradle mantiene la órbita. Restaura todo el sistema: el mapa del sistema solar está en el holograma ({open_globe}). Construye el motor Mk V Orbital para llegar a Ochre y Tidewell."
+
+#~ msgid "QUACK!"
+#~ msgstr "¡CUAC!"
+
+#~ msgid "NEW CHALLENGER!"
+#~ msgstr "¡NUEVO RIVAL!"
+
+#~ msgid "Buy an upgrade at the bench"
+#~ msgstr "Compra una mejora en el banco"
+
+#~ msgid "New at the workbench: the Requests board. Small jobs, real rewards."
+#~ msgstr "Nuevo en el banco de trabajo: el tablón de encargos. Trabajos pequeños, premios de verdad."
+
+#~ msgid "The relay's strong enough now to hear the Cradle's old work orders. They're on the Requests board at the workbench."
+#~ msgstr "El relé ya capta las viejas órdenes de trabajo del Cradle. Están en el tablón de encargos del banco de trabajo."
+
+#~ msgid "Snap! The %s is in your Collection. %s"
+#~ msgstr "¡Clic! %s ya está en tu colección. %s"
+
+#~ msgid "Snap! Another lovely shot of the %s. %s"
+#~ msgstr "¡Clic! Otra foto preciosa: %s. %s"
+
+#~ msgid "%s spotted something green and lucky: a Lucky Clover!"
+#~ msgstr "¡%s vio algo verde y afortunado: un trébol de la suerte!"
+
+#~ msgid "New paint chip! (%d in all) Weekly decorations in Garden Mode use them."
+#~ msgstr "¡Nueva ficha de pintura! (%d en total) Las decoraciones semanales del modo Jardín las usan."
+
+#~ msgid "Bale stations"
+#~ msgstr "Estaciones de pacas"
 
 #~ msgid "My zone is done. Paint more ground for me."
 #~ msgstr "Mi zona está lista. Píntame más suelo."
