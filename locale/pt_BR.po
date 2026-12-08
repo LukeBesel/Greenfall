@@ -642,7 +642,7 @@ msgstr "JUNTOS FLORESCEMOS"
 msgid "LIGHT  WATER  LIFE"
 msgstr "LUZ  ÁGUA  VIDA"
 
-#: planet/orbit_layers.gd:182 planet/sites/orbit_sites.gd:264 robots/sphere/command_overlay.gd:195
+#: planet/orbit_layers.gd:182 planet/sites/orbit_sites.gd:266 robots/sphere/command_overlay.gd:195
 msgid "Base %d"
 msgstr "Base %d"
 
@@ -654,31 +654,31 @@ msgstr "Aperte  {open_globe}  para ver quanto do planeta está limpo"
 msgid "Your robot cleaned a hex! It counts: %d / %d"
 msgstr "Seu robô limpou um hexágono! Conta: %d / %d"
 
-#: planet/sites/far_yard.gd:93 data/workbench.json:tiers[0].name
+#: planet/sites/far_yard.gd:94 data/workbench.json:tiers[0].name
 msgid "Workbench"
 msgstr "Bancada"
 
-#: planet/sites/far_yard.gd:95 data/camp.json:builds.locker.name
+#: planet/sites/far_yard.gd:96 data/camp.json:builds.locker.name
 msgid "Locker"
 msgstr "Armário"
 
-#: planet/sites/far_yard.gd:97 data/camp.json:builds.bot_bay.name data/workbench.json:tiers[1].name
+#: planet/sites/far_yard.gd:98 data/camp.json:builds.bot_bay.name data/workbench.json:tiers[1].name
 msgid "Bot Bay"
 msgstr "Baia de robôs"
 
-#: planet/sites/far_yard.gd:279 systems/camp/locker_cabinet.gd:45 tools/ui_audit_run.gd:223
+#: planet/sites/far_yard.gd:291 systems/camp/locker_cabinet.gd:45 tools/ui_audit_run.gd:223
 msgid "E   open locker"
 msgstr "E   abrir armário"
 
-#: planet/sites/far_yard.gd:281
+#: planet/sites/far_yard.gd:293
 msgid "E   Build here: %s  (%s)"
 msgstr "E   Construir aqui: %s  (%s)"
 
-#: planet/sites/far_yard.gd:302
+#: planet/sites/far_yard.gd:314
 msgid "Building it needs %s."
 msgstr "Para construir, faltam %s."
 
-#: planet/sites/far_yard.gd:315
+#: planet/sites/far_yard.gd:328
 msgid "Built: %s. It is this base's own."
 msgstr "Construído: %s. É desta base."
 
@@ -710,31 +710,31 @@ msgstr "Cidade portuária"
 msgid "landmark"
 msgstr "marco"
 
-#: planet/sites/hub_plan.gd:298
+#: planet/sites/hub_plan.gd:301
 msgid "Everything sells for x%s now."
 msgstr "Agora tudo vende por x%s."
 
-#: planet/sites/hub_plan.gd:317
+#: planet/sites/hub_plan.gd:320
 msgid "Rocket piece: %s"
 msgstr "Peça do foguete: %s"
 
-#: planet/sites/hub_plan.gd:339
+#: planet/sites/hub_plan.gd:342
 msgid "+%s Cubes"
 msgstr "+%s Cubos"
 
-#: planet/sites/hub_plan.gd:341
+#: planet/sites/hub_plan.gd:344
 msgid "+%d Parts"
 msgstr "+%d Peças"
 
-#: planet/sites/hub_plan.gd:343
+#: planet/sites/hub_plan.gd:346
 msgid "+%d Seeds"
 msgstr "+%d Sementes"
 
-#: planet/sites/hub_plan.gd:347
+#: planet/sites/hub_plan.gd:350
 msgid "New: %s"
 msgstr "Novo: %s"
 
-#: planet/sites/hub_plan.gd:351
+#: planet/sites/hub_plan.gd:354
 msgid "New Lumi design: %s"
 msgstr "Novo visual do Lumi: %s"
 
@@ -742,125 +742,133 @@ msgstr "Novo visual do Lumi: %s"
 msgid "%s: %d%% clean, up %d%% while you were away."
 msgstr "%s: %d%% limpo, +%d%% enquanto você estava fora."
 
-#: planet/sites/hub_purpose.gd:266
+#: planet/sites/hub_purpose.gd:269
 msgid "Clean hexes here to wake the %s: %d / %d"
 msgstr "Limpe hexágonos aqui para acordar: %s. %d / %d"
 
-#: planet/sites/hub_purpose.gd:268
+#: planet/sites/hub_purpose.gd:271
 msgid "Repair an outpost here: %d / %d"
 msgstr "Conserte um posto aqui: %d / %d"
 
-#: planet/sites/hub_purpose.gd:270
+#: planet/sites/hub_purpose.gd:273
 msgid "Build on the marked spot: %s (%s)"
 msgstr "Construa no lugar marcado: %s (%s)"
 
-#: planet/sites/hub_purpose.gd:273
+#: planet/sites/hub_purpose.gd:276
+msgid "Build a robot at the Bot Bay"
+msgstr "Construa um robô na Baia de robôs"
+
+#: planet/sites/hub_purpose.gd:277
+msgid "Build robots at the Bot Bay: %d / %d"
+msgstr "Construa robôs na Baia de robôs: %d / %d"
+
+#: planet/sites/hub_purpose.gd:280
 msgid "Upgrade the rocket, then wake the %s"
 msgstr "Melhore o foguete e depois desperte: %s"
 
-#: planet/sites/hub_purpose.gd:274
+#: planet/sites/hub_purpose.gd:281
 msgid "Wake the %s (%s)"
 msgstr "Desperte: %s (%s)"
 
-#: planet/sites/hub_purpose.gd:308 tools/ui_audit_run.gd:626
+#: planet/sites/hub_purpose.gd:315 tools/ui_audit_run.gd:626
 msgid "E   Wake the %s  (%s)"
 msgstr "E   Despertar: %s  (%s)"
 
-#: planet/sites/hub_purpose.gd:309
+#: planet/sites/hub_purpose.gd:316
 msgid "%s: asleep. %s"
 msgstr "%s: adormecido. %s"
 
-#: planet/sites/hub_purpose.gd:314
+#: planet/sites/hub_purpose.gd:321
 msgid "The rocket can carry supplies to %d bases. Upgrade it at the workbench."
 msgstr "O foguete consegue levar suprimentos a %d bases. Melhore-o na bancada."
 
-#: planet/sites/hub_purpose.gd:330
+#: planet/sites/hub_purpose.gd:337
 msgid "Waking the %s needs %s."
 msgstr "Para despertar (%s) faltam %s."
 
-#: planet/sites/hub_purpose.gd:355
+#: planet/sites/hub_purpose.gd:362
 msgid "%s is awake. %s keeps cleaning when you fly on."
 msgstr "%s despertou. %s continua limpando quando você seguir viagem."
 
-#: planet/sites/hub_purpose.gd:382
+#: planet/sites/hub_purpose.gd:389
 msgid "%s grows: level %d."
 msgstr "%s cresce: nível %d."
 
-#: planet/sites/hub_purpose.gd:413
+#: planet/sites/hub_purpose.gd:420
 msgid "Cleans by itself: %d hexes a minute"
 msgstr "Limpa sozinha: %d hexágonos por minuto"
 
-#: planet/sites/hub_purpose.gd:417
+#: planet/sites/hub_purpose.gd:424
 msgid "%d robot working"
 msgid_plural "%d robots working"
 msgstr[0] "%d robô trabalhando"
 msgstr[1] "%d robôs trabalhando"
 
-#: planet/sites/hub_purpose.gd:439
+#: planet/sites/hub_purpose.gd:446
 msgid "Home: %d%% clean"
 msgstr "Casa: %d%% limpo"
 
-#: planet/sites/hub_purpose.gd:441
+#: planet/sites/hub_purpose.gd:448
 msgid "Restored: %d%% clean"
 msgstr "Restaurado: %d%% limpo"
 
-#: planet/sites/hub_purpose.gd:443
+#: planet/sites/hub_purpose.gd:450
 msgid "New"
 msgstr "Novo"
 
-#: planet/sites/hub_purpose.gd:446
+#: planet/sites/hub_purpose.gd:453
 msgid "Ready to wake"
 msgstr "Pronto para despertar"
 
-#: planet/sites/hub_purpose.gd:447
+#: planet/sites/hub_purpose.gd:454
 msgid "Asleep: %d / %d"
 msgstr "Adormecido: %d / %d"
 
-#: planet/sites/hub_purpose.gd:458 ui/globe_view.gd:667
+#: planet/sites/hub_purpose.gd:465 ui/globe_view.gd:667
 msgid "%s   %d%% CLEAN"
 msgstr "%s   %d%% LIMPO"
 
-#: planet/sites/hub_purpose.gd:460
+#: planet/sites/hub_purpose.gd:467
 msgid "%s   BASES %d/%d"
 msgstr "%s   BASES %d/%d"
 
-#: planet/sites/hub_purpose.gd:537
+#: planet/sites/hub_purpose.gd:548
 msgid "Restored. Next: take the rocket to %s."
 msgstr "Restaurado. A seguir: pegue o foguete para %s."
 
-#: planet/sites/hub_purpose.gd:541
+#: planet/sites/hub_purpose.gd:552
 msgid "All %d bases stand. Build the drive at the rocket."
 msgstr "As %d bases estão de pé. Construa o propulsor no foguete."
 
-#: planet/sites/hub_purpose.gd:774
+#: planet/sites/hub_purpose.gd:785
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
-#: planet/sites/orbit_sites.gd:140
+#: planet/sites/orbit_sites.gd:142
 msgid "The rocket is in flight."
 msgstr "O foguete está voando."
 
-#: planet/sites/orbit_sites.gd:165
+#: planet/sites/orbit_sites.gd:167
 msgid "Bases restored: %d of %d"
 msgstr "Bases restauradas: %d de %d"
 
-#: planet/sites/orbit_sites.gd:203
+#: planet/sites/orbit_sites.gd:205
 msgid "E   Rocket: choose a destination"
 msgstr "E   Foguete: escolha um destino"
 
-#: planet/sites/orbit_sites.gd:243
+#: planet/sites/orbit_sites.gd:245
 msgid "HOME"
 msgstr "CASA"
 
-#: planet/sites/orbit_sites.gd:243
+#: planet/sites/orbit_sites.gd:245
 msgid "NEXT STOP"
 msgstr "PRÓXIMA PARADA"
 
-#: planet/sites/orbit_sites.gd:245
+#: planet/sites/orbit_sites.gd:247
 msgid "Upgrade the rocket first"
 msgstr "Primeiro melhore o foguete"
 
-#: planet/sites/orbit_sites.gd:263
+#: planet/sites/orbit_sites.gd:265
 msgid "%s site"
 msgstr "Local: %s"
 
@@ -1577,7 +1585,7 @@ msgid_plural "While you were away, your robots here cleaned %d hexes and earned 
 msgstr[0] "Enquanto você esteve fora, seus robôs daqui limparam %d hexágono e ganharam %s cubos."
 msgstr[1] "Enquanto você esteve fora, seus robôs daqui limparam %d hexágonos e ganharam %s cubos."
 
-#: robots/sphere/sphere_fleet.gd:57
+#: robots/sphere/sphere_fleet.gd:68
 msgid "%s %s assembled. It looks around, then gets to work."
 msgstr "%s %s montado. Ele olha em volta e começa a trabalhar."
 
@@ -2109,7 +2117,7 @@ msgstr "Objetivo concluído  ·  %s"
 msgid "Baler in! Fill your chest, then press [%s] for a bale."
 msgstr "Enfardadeira instalada! Encha o baú e aperte [%s] para um fardo."
 
-#: story/objectives.gd:1072 story/objectives.gd:1308 tools/walk_opening.gd:1040
+#: story/objectives.gd:1072 story/objectives.gd:1313 tools/walk_opening.gd:1040
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "Seu peito está cheio. Aperte [%s] para fazer um fardo."
 
@@ -2121,43 +2129,43 @@ msgstr "Seu detector achou uma peça de robô enterrada aqui perto. Siga a leitu
 msgid "A part is buried nearby! Walk toward it until it beeps, then dig it up."
 msgstr "Tem uma peça enterrada aqui perto! Ande até ela até apitar e desenterre."
 
-#: story/objectives.gd:1309
+#: story/objectives.gd:1314
 msgid "Your chest is full. Bring it to the bin."
 msgstr "Seu peito está cheio. Leve até a lixeira."
 
-#: story/objectives.gd:1326 story/objectives.gd:1350
+#: story/objectives.gd:1331 story/objectives.gd:1355
 msgid "Too heavy. Upgrade Lift at the bench."
 msgstr "Pesado demais. Melhore a Força de levantamento na bancada."
 
-#: story/objectives.gd:1337
+#: story/objectives.gd:1342
 msgid "Your chest is full. Follow the beam to this base's bin."
 msgstr "Seu baú está cheio. Siga o feixe até a lixeira desta base."
 
-#: story/objectives.gd:1337
+#: story/objectives.gd:1342
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "Seu peito está cheio. Volte para casa: a lixeira fica embaixo da fumaça alta."
 
-#: story/objectives.gd:1343 tools/walk_travel.gd:360
+#: story/objectives.gd:1348 tools/walk_travel.gd:366
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "Leve seu fardo até a balança ao lado da lixeira desta base."
 
-#: story/objectives.gd:1344
+#: story/objectives.gd:1349
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "Leve seu fardo para casa: a balança fica embaixo da fumaça alta."
 
-#: story/objectives.gd:1344
+#: story/objectives.gd:1349
 msgid "Carry your bale to the scale by the bin."
 msgstr "Leve seu fardo até a balança, ao lado da lixeira."
 
-#: story/objectives.gd:1360
+#: story/objectives.gd:1365
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "O foguete espera na plataforma. Casa é o primeiro da lista."
 
-#: story/objectives.gd:1361
+#: story/objectives.gd:1366
 msgid "Head home: follow the beam to the tall smoke."
 msgstr "Volte para casa: siga o feixe até a fumaça alta."
 
-#: story/objectives.gd:1372
+#: story/objectives.gd:1377
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "Nada para pegar aqui. Ande até onde tem mais lixo."
 
@@ -3265,7 +3273,7 @@ msgstr "parado"
 msgid "mood music"
 msgstr "música ambiente"
 
-#: systems/extras/radio.gd:236
+#: systems/extras/radio.gd:239
 msgid "New song on the radio: %s"
 msgstr "Nova música no rádio: %s"
 

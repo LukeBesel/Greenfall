@@ -140,7 +140,8 @@ static func landmark_name(planet: String, site: int) -> String:
 	return TranslationServer.translate(n) if n != "" else TranslationServer.translate("landmark")
 
 
-## The local steps of a far hub: [{do: "clean", hexes}, {do: "outposts", count}, {do: "wake"}].
+## The local steps of a far hub: [{do: "clean", hexes}, {do: "build", id}, {do: "robot", count},
+## {do: "outposts", count}, {do: "wake"}].
 ## Always ends in the wake. The home hub has none.
 static func chain(planet: String, site: int) -> Array:
 	var e: Dictionary = entry(planet, site)
@@ -150,7 +151,7 @@ static func chain(planet: String, site: int) -> Array:
 	var own: Variant = e.get("chain", null)
 	if own is Array:
 		for s: Variant in own:
-			if s is Dictionary and str((s as Dictionary).get("do", "")) in ["clean", "outposts", "build"]:
+			if s is Dictionary and str((s as Dictionary).get("do", "")) in ["clean", "outposts", "build", "robot"]:
 				out.append(s)
 	else:
 		var df: Dictionary = defaults(planet)
@@ -160,6 +161,8 @@ static func chain(planet: String, site: int) -> Array:
 		if bl is Array:
 			for b: Variant in bl:
 				out.append({"do": "build", "id": str(b)})
+		if int(df.get("robots", 0)) > 0:  # the base's first robots, built at its own Bot Bay before the wake
+			out.append({"do": "robot", "count": int(df.get("robots", 0))})
 		if int(df.get("outposts", 0)) > 0:
 			out.append({"do": "outposts", "count": int(df.get("outposts", 0))})
 	out.append({"do": "wake"})

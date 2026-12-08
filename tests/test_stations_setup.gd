@@ -124,3 +124,20 @@ func test_an_unbuilt_locker_is_not_a_wall() -> void:
 	for c: Node in shapes:
 		assert_false((c as CollisionShape3D).disabled, "built: it is solid")
 	GameState.world = had
+
+
+## Every far base's chain asks for its own Bot Bay and a first robot before the wake: no base is
+## restored without a crew of its own.
+func test_every_far_base_asks_for_a_bot_bay_and_a_robot_before_the_wake() -> void:
+	for e: Dictionary in HubPlan.entries("verdance"):
+		var s: int = int(e["site"])
+		if HubPlan.is_home("verdance", s):
+			continue
+		var ch: Array = HubPlan.chain("verdance", s)
+		var ids: Array = ch.map(func(d: Dictionary) -> String: return str(d["do"]) + (":" + str(d["id"]) if d.has("id") else ""))
+		var bench: int = ids.find("build:bench")
+		var bay: int = ids.find("build:bot_bay")
+		var robot: int = ids.find("robot")
+		var wake: int = ids.find("wake")
+		assert_true(bench >= 0 and bay > bench and robot > bay and wake > robot, "base %d: bench, Bot Bay, a robot, then the wake (%s)" % [s, str(ids)])
+		assert_gte(int((ch[robot] as Dictionary).get("count", 0)), 1)

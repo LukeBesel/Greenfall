@@ -1186,6 +1186,23 @@ func _arc(p: Patch) -> bool:
 						fy.build(_hop_to, bid)
 						return true
 					return false  # earn its price here
+				if stp == "robot":  # the base's first robot: walk to its Bot Bay, pay, build
+					_set_far_step("robot")
+					var bay: BotBay = BotBay.of(world, str(_hop_to))
+					var fl: Fleet = world.get("fleet") as Fleet
+					var rid: String = ""
+					for r: String in Economy.robot_order:
+						if Research.robot_unlocked(r):
+							rid = r
+							break
+					if bay != null and fl != null and rid != "" and fl.build_block_reason(rid) == "":
+						if p.global_position.distance_to(bay.stand_point()) > 2.5 and _task_t < 60.0:
+							_set_task("far_robot")
+							_go(p, bay.stand_point(), 1.0)
+							return true
+						fl.build(rid, bay.build_point())
+						return true
+					return false  # earn its price here
 				if stp == "wake":
 					_set_far_step("wake")
 					var lm: Dictionary = os_.purpose.landmark(_hop_to)
@@ -1668,7 +1685,7 @@ func _set_far_step(step: String) -> void:
 
 func _far_steps_line() -> String:
 	var parts: Array[String] = ["landed %.1f" % (_hop_t / 60.0)]
-	for k: String in ["clean", "build", "outposts", "wake"]:
+	for k: String in ["clean", "build", "robot", "outposts", "wake"]:
 		if _far_steps.has(k):
 			parts.append("%s from %.1f" % [k, float(_far_steps[k]) / 60.0])
 	return ", ".join(parts)
