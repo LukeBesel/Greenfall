@@ -94,7 +94,7 @@ func _refresh_glyph() -> void:
 func _relayout() -> void:
 	var limit: float = avail_w()
 	_laid_limit = limit
-	_lay = lay_out(shown.get("parts", []), str(shown.get("reason", "")), _specs, _font(), px, limit)
+	_lay = lay_out(shown.get("parts", []), str(shown.get("reason", "")), _specs, _font(), draw_px(), limit)
 	if not shown.is_empty():
 		_hold_w = minf(maxf(_hold_w, content_width()), maxf(limit, content_width()))
 		_box_w = minf(_box_w, _hold_w)
@@ -108,9 +108,16 @@ func _font() -> Font:
 	return get_theme_font("font") if is_inside_tree() else ThemeDB.fallback_font
 
 
+## [hud2] The size the words and the badge are drawn at: every size here goes through it (the
+## layout, the height, the draw), so a text-size rule only has to change this one place.
+func draw_px() -> int:
+	return px
+
+
 ## One line's height: the words or the key badge, whichever is taller.
 func line_h() -> float:
-	return maxf(_font().get_height(px), float(PromptGlyph.badge_h(px)) + 2.0)
+	var dpx: int = draw_px()
+	return maxf(_font().get_height(dpx), float(PromptGlyph.badge_h(dpx)) + 2.0)
 
 
 ## [hud2] The widest the prompt may draw now (max_w, else the viewport less the safe margins).
@@ -128,7 +135,7 @@ func measure(t: String) -> Dictionary:
 	var specs: Array = []
 	for part: Array in p["parts"]:
 		specs.append(PromptGlyph.spec_for(str(part[1]), Settings.last_input_pad) if part[0] == "glyph" else null)
-	var lay: Dictionary = lay_out(p["parts"], str(p["reason"]), specs, _font(), px, avail_w())
+	var lay: Dictionary = lay_out(p["parts"], str(p["reason"]), specs, _font(), draw_px(), avail_w())
 	return {"w": float(lay["w"]), "lines": (lay["lines"] as Array).size()}
 
 
@@ -385,8 +392,9 @@ func _draw() -> void:
 	var f: Font = _font()
 	var box: float = maxf(_box_w, content_width())
 	var x0: float = roundf((size.x - box) * 0.5)
-	var asc: float = f.get_ascent(px)
-	var desc: float = f.get_descent(px)
+	var dpx: int = draw_px()
+	var asc: float = f.get_ascent(dpx)
+	var desc: float = f.get_descent(dpx)
 	var lines: Array = _lay.get("lines", [])
 	var lh: float = line_h()
 	var top: float = (size.y - (lh * lines.size() + LINE_GAP * maxf(0.0, lines.size() - 1))) * 0.5
@@ -396,14 +404,14 @@ func _draw() -> void:
 	var rc := Color(REASON, _alpha)
 	for li: int in lines.size():
 		var base: float = roundf(top + li * (lh + LINE_GAP) + lh * 0.5 + (asc - desc) * 0.5)  # this line's baseline
-		var cap_mid: float = base - float(px) * PromptGlyph.CAP * 0.5
+		var cap_mid: float = base - float(dpx) * PromptGlyph.CAP * 0.5
 		for it: Array in lines[li]:
 			var x: float = x0 + float(it[2])
 			if it[0] == "glyph":
 				var spec: Dictionary = _spec(int(it[1]))
-				var bh: float = float(PromptGlyph.badge_h(px))
+				var bh: float = float(PromptGlyph.badge_h(dpx))
 				var r := Rect2(Vector2(x, roundf(cap_mid - bh * 0.5)), Vector2(float(it[3]), bh))
-				PromptGlyph.draw_badge(self, r, spec, Color(UITheme.CREAM, _alpha), PromptGlyph.inner_px(px), dim)
+				PromptGlyph.draw_badge(self, r, spec, Color(UITheme.CREAM, _alpha), PromptGlyph.inner_px(dpx), dim)
 			else:
 				var s: String = str(it[1])
 				var fpx: int = int(it[4])

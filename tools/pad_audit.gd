@@ -61,6 +61,11 @@ func _run() -> void:
 		while not (get_tree().current_scene and get_tree().current_scene.has_method("open_upgrades") and get_tree().current_scene.get("upgrades") != null) and Time.get_ticks_msec() - t0 < 120000:
 			await _frames(5)
 		await _frames(20)
+	else:  # [hud2] the title comes through the loader too (boot.tscn first): wait for its menu
+		var t1: int = Time.get_ticks_msec()
+		while not (get_tree().current_scene and get_tree().current_scene.get("_ui") is Control) and Time.get_ticks_msec() - t1 < 60000:
+			await _frames(5)
+		await _frames(20)
 	print("[pad] screen %s (interface scale %.2f)" % [get_tree().root.get_visible_rect().size, Settings.ui_scale])
 	Settings.last_input_pad = true
 	Settings.input_device_changed.emit(true)  # prompts switch to pad glyphs

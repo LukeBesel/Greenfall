@@ -22,6 +22,7 @@ var _panel: PanelContainer
 var _title: Label
 var _vb: VBoxContainer
 var _btn_box: VBoxContainer
+var _btn_pad: MarginContainer  # the list's side margins: a gutter for the scroll bar when it scrolls
 var _scroll: ScrollContainer
 var _hints: KeyHints
 var _fit_sig: String = ""
@@ -31,6 +32,8 @@ var _fit_sig: String = ""
 const EDGE: float = 16.0
 ## Per level: [button height, gap between buttons, panel padding, title px].
 const FIT: Array = [[46.0, 10, 22, 28], [40.0, 5, 14, 22]]
+## Space between the buttons and the scroll bar when the list scrolls.
+const SCROLL_GAP: float = 6.0
 ## The key strip's bottom margin, and the clear gap it keeps under the menu (else it stays hidden).
 const KEYS_BOTTOM: int = 28
 const KEYS_GAP: float = 14.0
@@ -78,7 +81,10 @@ func _ready() -> void:
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 10)
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_scroll.add_child(vb)
+	_btn_pad = MarginContainer.new()
+	_btn_pad.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_scroll.add_child(_btn_pad)
+	_btn_pad.add_child(vb)
 	_btn_box = vb
 	var buttons: Array[Button] = []
 	_first = _button(vb, tr("Resume"), close_menu)
@@ -267,6 +273,7 @@ func _fit() -> void:
 	var room: float = view.y - 2.0 * EDGE
 	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_scroll.custom_minimum_size.y = 0.0
+	_set_gutter(0.0)
 	for lv: int in FIT.size():
 		_set_level(lv)
 		if _panel.get_combined_minimum_size().y <= room:
@@ -275,7 +282,14 @@ func _fit() -> void:
 	if ph > room:  # still too tall: the list scrolls (the focus keeps the chosen entry in view)
 		var list_h: float = _btn_box.get_combined_minimum_size().y
 		_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
-		_scroll.custom_minimum_size.y = maxf(list_h - (ph - room), 120.0)
+		# Whole buttons only: the list's window ends on a button's edge, never on a sliver of one.
+		var sep: float = float(_btn_box.get_theme_constant("separation"))
+		var row: float = _buttons[0].get_combined_minimum_size().y + sep
+		var rows: int = maxi(3, floori((list_h - (ph - room) + sep) / row))
+		_scroll.custom_minimum_size.y = rows * row - sep
+		# The bar gets a gutter of its own and the buttons stay centred under the title: as much
+		# room on their left as the bar and its gap take on their right.
+		_set_gutter(_scroll.get_v_scroll_bar().get_combined_minimum_size().x + SCROLL_GAP)
 		ph = _panel.get_combined_minimum_size().y
 	if _center_keys == null or _hints == null:
 		return
@@ -284,6 +298,11 @@ func _fit() -> void:
 	var keys_top: float = view.y - KEYS_BOTTOM - _hints.height_at(_hints.wrap_w)
 	var menu_bottom: float = (view.y + ph) * 0.5
 	_center_keys.visible = _menu.visible and not (_settings and _settings.is_open) and keys_top >= menu_bottom + KEYS_GAP
+
+
+func _set_gutter(w: float) -> void:
+	_btn_pad.add_theme_constant_override("margin_left", roundi(w))
+	_btn_pad.add_theme_constant_override("margin_right", roundi(SCROLL_GAP) if w > 0.0 else 0)
 
 
 ## One step of the fit: button height, gaps, padding and title size (FIT).

@@ -69,6 +69,11 @@ func test_pause_menu_fits_every_scale_and_its_keys_never_overlap() -> void:
 	Settings.apply_ui_scale()
 	await wait_frames(3)
 	assert_gt(int(pm.fit_state()["level"]) + (1 if pm.fit_state()["scrolls"] else 0), 0, "a short screen packs or scrolls the long menu")
+	if pm.fit_state()["scrolls"]:
+		var sc: ScrollContainer = pm.get("_scroll")
+		var sep: float = float((pm.get("_btn_box") as Control).get_theme_constant("separation"))
+		var row: float = (pm.get("_first") as Control).get_combined_minimum_size().y + sep
+		assert_almost_eq(fposmod(sc.custom_minimum_size.y + sep, row), 0.0, 0.5, "the list's window shows whole buttons")
 	assert_false(bool(pm.fit_state()["keys"]), "no key strip where it can't clear the long menu")
 	Settings.ui_scale = 1.0
 	Settings.apply_ui_scale()
