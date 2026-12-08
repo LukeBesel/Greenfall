@@ -1,10 +1,17 @@
 {
   "_doc": "[money] The single source of truth for currencies (core/currencies.gd). The game has exactly three: Cubes (the main money, from bales sold), Parts (robot parts and building stock, from scooped junk, dug-up robot parts and the recycler) and Seeds (planting; the compost press makes them). legacy maps every retired currency id to one of the three at `rate` new units per old unit: GameState.add_currency/get_currency/spend/can_afford accept the old ids (with a push_warning in debug builds) so older code keeps working, and SaveManager's v2 migration converts old saves with the same table. `save` (optional) overrides the rate for save migration only; `into` names a non-currency home for the old balance (compost -> the press hopper).",
   "currencies": [
-    {"id": "cubes", "name": "Cubes", "short": "CUBES", "icon": "cube", "color": "#f4ecd8", "desc": "Clean building blocks. The bin's recycler makes them from trash and bales. Everything is built from cubes, and bigger machines need many more. Pays for upgrades, robots, base levels, research, rockets and decorations."},
+    {"id": "cubes", "money": "cubes", "name": "Cubes", "short": "CUBES", "unit": "cubes", "icon": "cube", "color": "#f4ecd8", "desc": "Clean building blocks. The bin's recycler makes them from trash and bales. Everything is built from cubes, and bigger machines need many more. Pays for upgrades, robots, base levels, research, rockets and decorations."},
     {"id": "parts", "name": "Parts", "short": "PARTS", "icon": "part", "color": "#9fd3ff", "desc": "Robot parts and building stock salvaged from junk, dug up with the detector, or made by the recycler. Pays for robots and their Mk tiers, base levels, stations, Locker styles, rocket stages and outpost repairs."},
     {"id": "seeds", "name": "Seeds", "short": "SEEDS", "icon": "seed", "color": "#a8e08a", "desc": "For planting. The compost press turns paper, card and spent blooms into seeds."}
   ],
+  "local": {
+    "_doc": "[planets-money] Each planet is its own world save, so the \"cubes\" balance already is that planet's own money. Only what the player sees changes, by planet id (core/currencies.gd local_def): these keys replace the cubes entry's on that planet. money: the word set L10nFmt counts with (its translate_plural forms); unit: the money in a sentence (\"Not enough glass\"). Verdance and any planet not listed keep Cubes. The id stays \"cubes\" everywhere (saves, costs, code).",
+    "ochre": {"money": "glass", "name": "Glass", "short": "GLASS", "unit": "glass", "icon": "glass", "color": "#e3a857", "desc": "Glass bricks, melted from slag and sand. The bin's recycler makes them from trash and bales, and everything on Ochre is built from glass."},
+    "tidewell": {"money": "salt", "name": "Salt", "short": "SALT", "unit": "salt", "icon": "salt", "color": "#e2eef6", "desc": "Salt blocks, boiled down from brine and pressed hard. The bin's recycler makes them from trash and bales, and everything on Tidewell is built from salt."},
+    "rime": {"money": "ice", "name": "Ice", "short": "ICE", "unit": "ice", "icon": "ice", "color": "#a9d4ee", "desc": "Clear ice bricks, frozen from meltwater. The bin's recycler makes them from trash and bales, and everything on Rime is built from ice."},
+    "anvil": {"money": "ingots", "name": "Ingots", "short": "INGOTS", "unit": "ingots", "icon": "ingot", "color": "#b9a89a", "desc": "Iron bars, melted down from scrap. The bin's recycler makes them from trash and bales, and everything on Anvil is built from ingots."}
+  },
   "legacy": {
     "bolts": {"to": "parts", "rate": 5.0},
     "sheet_metal": {"to": "parts", "rate": 1.0},
