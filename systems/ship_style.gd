@@ -8,7 +8,9 @@ const PATH: String = "res://data/ship_style.json"
 const SLOTS: Array[String] = ["paints", "trims", "glows"]
 const KEY: Dictionary = {"paints": "paint", "trims": "trim", "glows": "glow"}
 ## The ship's own colours (ShipModel's PEARL / ACCENT / GLOW) when nothing is chosen.
-const DEFAULTS: Dictionary = {"paints": Color(0.93, 0.93, 0.91), "trims": Color(1.0, 0.5, 0.16), "glows": Color(0.3, 0.88, 1.0)}
+## [art-bases] The Settler livery (docs/ART_DIRECTION.md): shell white, one service-orange band; the
+## line lights and engine glow are amber by default (cyan is Lumi's colour: a later Locker choice).
+const DEFAULTS: Dictionary = {"paints": Color(0.85, 0.82, 0.77), "trims": Color(0.85, 0.47, 0.17), "glows": Color(1.0, 0.7, 0.26)}
 
 static var _cfg: Dictionary = {}
 
