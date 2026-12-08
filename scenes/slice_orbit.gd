@@ -1195,9 +1195,20 @@ func on_modal_closed() -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
+## A screen that leaves the game running is up: the map (M), the system map, the rocket's list.
+## They are not in any_modal_open() (story beats and the card keep going behind them), but the
+## world's hotkeys must not act underneath: the Codex or the workbench opened on top of the map,
+## the Command view switched behind it, and closing one screen gave the controls back while the
+## other was still open (tests/test_overlay_keys.gd).
+func overlay_open() -> bool:
+	if layers and ((layers.survey and layers.survey.is_open) or (layers.system_map and layers.system_map.is_open)):
+		return true
+	return sites != null and sites.picker != null and sites.picker.is_open
+
+
 func unhandled_input(event: InputEvent) -> void:
 	var pm: PauseMenu = w.get("pause_menu")
-	if any_screen_open():
+	if any_screen_open() or overlay_open():
 		return
 	if event.is_action_pressed("open_codex") and w.get("codex"):
 		open_codex()
