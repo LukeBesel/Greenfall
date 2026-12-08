@@ -24,6 +24,11 @@ static var total_long: int = 0
 static var total_frames: int = 0
 static var worst_us: int = 0
 static var worst_what: String = ""
+## [stutter] Time the autoplay bot spends thinking (its own scans and logs, `Hitch.bot`): not the
+## game's, so a frame is judged without it. Frames that were long only with it are counted apart.
+static var _bot_us: int = 0
+static var total_long_with_bot: int = 0
+static var longest_us: int = 0  # [stutter] the longest frame of the run, long or not
 
 
 static func start(limit_ms: float) -> void:
@@ -46,6 +51,17 @@ static func mark(label: String, t0: int) -> void:
 		_marks[label] = int(_marks.get(label, 0)) + d
 
 
+## [stutter] Like mark(), for the autoplay bot's own work (tools/autoplay.gd): shown on the line as
+## "bot ...", left out when judging the frame.
+static func bot(label: String, t0: int) -> void:
+	if not on:
+		return
+	var d: int = Time.get_ticks_usec() - t0
+	_bot_us += d
+	if d >= 1000:
+		_marks["bot " + label] = int(_marks.get("bot " + label, 0)) + d
+
+
 ## Once a frame (OrbitDev._process). `where`: a short position note for the line.
 static func frame(where: String) -> void:
 	if not on:
@@ -54,10 +70,14 @@ static func frame(where: String) -> void:
 	var cpu: int = BuildBudget.cpu_us()
 	if _last_us > 0:
 		var wall: int = now - _last_us
-		var c: int = cpu - _last_cpu if cpu > 0 else wall
+		var c_all: int = cpu - _last_cpu if cpu > 0 else wall
+		var c: int = maxi(0, c_all - _bot_us)
 		_frames += 1
 		total_frames += 1
 		_max_us = maxi(_max_us, c)
+		longest_us = maxi(longest_us, c)
+		if c_all > limit_us and c <= limit_us:
+			total_long_with_bot += 1
 		if c > limit_us:
 			_long += 1
 			total_long += 1
@@ -70,8 +90,9 @@ static func frame(where: String) -> void:
 			if c > worst_us:
 				worst_us = c
 				worst_what = what
-			print("[hitch] t=%.1fs frame %.0f ms (cpu %.0f) %s: %s" % [(now - _t0) / 1e6, wall / 1000.0, c / 1000.0, where, what])
+			print("[hitch] t=%.1fs frame %.0f ms (cpu %.0f%s) %s: %s" % [(now - _t0) / 1e6, wall / 1000.0, c / 1000.0, (" + bot %.0f" % (_bot_us / 1000.0)) if _bot_us >= 1000 else "", where, what])
 	_marks.clear()
+	_bot_us = 0
 	_last_us = now
 	_last_cpu = cpu
 	if now - _sum_t > 20000000:
@@ -83,4 +104,5 @@ static func frame(where: String) -> void:
 
 
 static func summary() -> String:
-	return "%d frames, %d over %d ms, worst %.0f ms (%s)" % [total_frames, total_long, limit_us / 1000, worst_us / 1000.0, worst_what]
+	var bot_note: String = (" (%d more only with the autoplay bot's own thinking)" % total_long_with_bot) if total_long_with_bot > 0 else ""
+	return "%d frames, %d over %d ms%s, longest %.0f ms, worst %.0f ms (%s)" % [total_frames, total_long, limit_us / 1000, bot_note, longest_us / 1000.0, worst_us / 1000.0, worst_what]

@@ -294,6 +294,12 @@ func _set_task(t: String) -> void:
 # --- Main loop -------------------------------------------------------------------------
 
 func update(delta: float) -> void:
+	var h: int = Hitch.t()
+	_update(delta)
+	Hitch.bot("autoplay", h)  # [stutter] the bot's own thinking: --hitch judges frames without it
+
+
+func _update(delta: float) -> void:
 	var p: Patch = world.patch
 	if p == null:
 		return
