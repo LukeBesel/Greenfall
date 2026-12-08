@@ -129,8 +129,8 @@ void fragment() {
 	// Slow swell: two drifting octaves, broad and soft (one draw at a distance).
 	vec3 drift = vec3(0.9, 0.25, 0.6) * TIME;
 	float sw = vnoise(wpos * 0.0065 + drift * 0.0065) * 0.6 + vnoise(wpos * 0.02 - drift * 0.012) * 0.4;
-	vec3 sea_clean = mix(vec3(0.01, 0.13, 0.33), vec3(0.02, 0.2, 0.41), smoothstep(0.3, 0.7, n));  // deep rich blue (a little green: the warm haze turned it lilac)
-	sea_clean = mix(sea_clean, vec3(0.04, 0.38, 0.46), smoothstep(0.15, 0.75, shallow));  // teal shallows
+	vec3 sea_clean = mix(vec3(0.015, 0.19, 0.48), vec3(0.03, 0.26, 0.55), smoothstep(0.3, 0.7, n));  // rich blue: bright and a little green, or the warm haze greys it to lilac
+	sea_clean = mix(sea_clean, vec3(0.04, 0.42, 0.5), smoothstep(0.15, 0.75, shallow));   // teal shallows
 	sea_clean = mix(sea_clean, vec3(0.16, 0.6, 0.56), smoothstep(0.7, 1.0, shallow));     // light turquoise rim
 	vec3 sea_dirty = mix(vec3(0.12, 0.13, 0.09), vec3(0.17, 0.16, 0.1), smoothstep(0.3, 0.7, n));
 	sea_dirty = mix(sea_dirty, vec3(0.30, 0.28, 0.18), smoothstep(0.3, 1.0, shallow));  // murky silt
