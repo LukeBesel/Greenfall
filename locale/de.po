@@ -3444,7 +3444,7 @@ msgstr "Umbenennen"
 msgid "Delete"
 msgstr "Löschen"
 
-#: tools/title_walk.gd:75 tools/title_walk.gd:84 ui/lumi_builder.gd:191
+#: tools/title_walk.gd:75 tools/title_walk.gd:84 ui/lumi_builder.gd:193
 #: ui/profile_picker.gd:255 ui/profile_picker.gd:272
 msgid "Cancel"
 msgstr "Abbrechen"
@@ -3458,12 +3458,12 @@ msgid "Erase and start"
 msgstr "Löschen und starten"
 
 #: tools/title_walk.gd:153 ui/main_menu.gd:411 ui/main_menu.gd:775
-#: ui/pause_menu.gd:87
+#: ui/pause_menu.gd:89
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: tools/title_walk.gd:153 tools/walk_opening.gd:867 tools/walk_pad.gd:334
-#: ui/main_menu.gd:413 ui/pause_menu.gd:91
+#: tools/title_walk.gd:153 tools/walk_opening.gd:867 tools/walk_pad.gd:469
+#: ui/main_menu.gd:413 ui/pause_menu.gd:93
 msgid "Quit"
 msgstr "Beenden"
 
@@ -4216,7 +4216,7 @@ msgstr "BLÜTENKERN   %d%%"
 msgid "DESIGNS"
 msgstr "DESIGNS"
 
-#: ui/cosmetics_panel.gd:39 ui/lumi_builder.gd:552
+#: ui/cosmetics_panel.gd:39 ui/lumi_builder.gd:554
 msgid "Looks only (no bonuses)"
 msgstr "Nur Optik (keine Boni)"
 
@@ -4236,11 +4236,11 @@ msgstr "Freigeschaltet"
 msgid "Locked  %d%%"
 msgstr "Gesperrt  %d%%"
 
-#: ui/cosmetics_panel.gd:175 ui/lumi_builder.gd:657
+#: ui/cosmetics_panel.gd:175 ui/lumi_builder.gd:659
 msgid "Bonus: %s"
 msgstr "Bonus: %s"
 
-#: ui/cosmetics_panel.gd:175 ui/lumi_builder.gd:657
+#: ui/cosmetics_panel.gd:175 ui/lumi_builder.gd:659
 msgid "(off: looks only)"
 msgstr "(aus: nur Optik)"
 
@@ -4252,8 +4252,8 @@ msgstr "Eigener Look mit diesem Bonus"
 msgid "Unlocked. Press to wear."
 msgstr "Freigeschaltet. Drücken zum Anziehen."
 
-#: ui/cosmetics_panel.gd:182 ui/lumi_builder.gd:388 ui/lumi_builder.gd:505
-#: ui/lumi_builder.gd:543 ui/lumi_builder.gd:611 ui/lumi_builder.gd:612
+#: ui/cosmetics_panel.gd:182 ui/lumi_builder.gd:390 ui/lumi_builder.gd:507
+#: ui/lumi_builder.gd:545 ui/lumi_builder.gd:613 ui/lumi_builder.gd:614
 msgid "Locked: %s"
 msgstr "Gesperrt: %s"
 
@@ -5117,119 +5117,123 @@ msgstr "Bots"
 msgid "CHARACTER BUILDER"
 msgstr "CHARAKTER-EDITOR"
 
-#: ui/lumi_builder.gd:148
+#: ui/lumi_builder.gd:148 ui/lumi_builder.gd:150
 msgid "Drag to turn  ·  Wheel to zoom"
 msgstr "Ziehen zum Drehen  ·  Mausrad zum Zoomen"
 
-#: ui/lumi_builder.gd:185
+#: ui/lumi_builder.gd:150
+msgid "Right stick to turn  ·  Triggers to zoom"
+msgstr "Rechter Stick: drehen  ·  Trigger: zoomen"
+
+#: ui/lumi_builder.gd:187
 msgid "Randomize"
 msgstr "Zufällig"
 
-#: ui/lumi_builder.gd:186
+#: ui/lumi_builder.gd:188
 msgid "Reset to preset"
 msgstr "Auf Vorlage zurücksetzen"
 
-#: ui/lumi_builder.gd:187
+#: ui/lumi_builder.gd:189
 msgid "Test laser"
 msgstr "Laser testen"
 
-#: ui/lumi_builder.gd:192
+#: ui/lumi_builder.gd:194
 msgid "Done"
 msgstr "Fertig"
 
-#: ui/lumi_builder.gd:192
+#: ui/lumi_builder.gd:194
 msgid "Wear look"
 msgstr "Look tragen"
 
-#: ui/lumi_builder.gd:208 ui/lumi_builder.gd:331
+#: ui/lumi_builder.gd:210 ui/lumi_builder.gd:333
 msgid "Presets"
 msgstr "Vorlagen"
 
-#: ui/lumi_builder.gd:219
+#: ui/lumi_builder.gd:221
 msgid "Saved"
 msgstr "Gespeichert"
 
-#: ui/lumi_builder.gd:223 ui/lumi_builder.gd:335
+#: ui/lumi_builder.gd:225 ui/lumi_builder.gd:337
 msgid "Saved looks"
 msgstr "Gespeicherte Looks"
 
-#: ui/lumi_builder.gd:384
+#: ui/lumi_builder.gd:386
 msgid "A design's full look. Every slot can be changed afterwards."
 msgstr "Der komplette Look eines Designs. Jeder Platz lässt sich danach ändern."
 
-#: ui/lumi_builder.gd:404
+#: ui/lumi_builder.gd:406
 msgid "Custom colour"
 msgstr "Eigene Farbe"
 
-#: ui/lumi_builder.gd:449 data/style_parts.json:advanced.name
+#: ui/lumi_builder.gd:451 data/style_parts.json:advanced.name
 msgid "Advanced colour picker"
 msgstr "Erweiterte Farbwahl"
 
-#: ui/lumi_builder.gd:459
+#: ui/lumi_builder.gd:461
 msgid "Advanced (hue, saturation, brightness)"
 msgstr "Erweitert (Farbton, Sättigung, Helligkeit)"
 
-#: ui/lumi_builder.gd:468
+#: ui/lumi_builder.gd:470
 msgid "Hue"
 msgstr "Farbton"
 
-#: ui/lumi_builder.gd:468 ui/photo_mode.gd:374
+#: ui/lumi_builder.gd:470 ui/photo_mode.gd:374
 msgid "Saturation"
 msgstr "Sättigung"
 
-#: ui/lumi_builder.gd:468
+#: ui/lumi_builder.gd:470
 msgid "Brightness"
 msgstr "Helligkeit"
 
-#: ui/lumi_builder.gd:505
+#: ui/lumi_builder.gd:507
 msgid "Equipped"
 msgstr "Ausgerüstet"
 
-#: ui/lumi_builder.gd:521
+#: ui/lumi_builder.gd:523
 msgid "How weathered the paint looks: fresh from the ark, or three hundred years of dust."
 msgstr "Wie verwittert der Lack aussieht: frisch von der Arche oder dreihundert Jahre Staub."
 
-#: ui/lumi_builder.gd:524
+#: ui/lumi_builder.gd:526
 msgid "Fresh"
 msgstr "Frisch"
 
-#: ui/lumi_builder.gd:533
+#: ui/lumi_builder.gd:535
 msgid "Weathered"
 msgstr "Verwittert"
 
-#: ui/lumi_builder.gd:539
+#: ui/lumi_builder.gd:541
 msgid "A custom look can use the bonus of any design you have unlocked."
 msgstr "Ein eigener Look kann den Bonus jedes freigeschalteten Designs nutzen."
 
-#: ui/lumi_builder.gd:563
+#: ui/lumi_builder.gd:565
 msgid "Keep up to %d looks. Load one to edit it, then press Done to wear it."
 msgstr "Bis zu %d Looks speichern. Lade einen zum Bearbeiten und drücke Fertig, um ihn zu tragen."
 
-#: ui/lumi_builder.gd:568 ui/lumi_builder.gd:592
+#: ui/lumi_builder.gd:570 ui/lumi_builder.gd:594
 msgid "Look %d"
 msgstr "Look %d"
 
-#: ui/lumi_builder.gd:576
+#: ui/lumi_builder.gd:578
 msgid "Empty"
 msgstr "Leer"
 
-#: ui/lumi_builder.gd:581 data/robot_parts.json:stats[load].name
+#: ui/lumi_builder.gd:583 data/robot_parts.json:stats[load].name
 msgid "Load"
 msgstr "Last"
 
-#: ui/lumi_builder.gd:589
+#: ui/lumi_builder.gd:591
 msgid "Save here"
 msgstr "Hier speichern"
 
-#: ui/lumi_builder.gd:597 ui/photo_mode.gd:26
+#: ui/lumi_builder.gd:599 ui/photo_mode.gd:26
 msgid "Clear"
 msgstr "Leeren"
 
-#: ui/lumi_builder.gd:659
+#: ui/lumi_builder.gd:661
 msgid "Unsaved changes"
 msgstr "Ungespeicherte Änderungen"
 
-#: ui/lumi_builder.gd:675
+#: ui/lumi_builder.gd:677
 msgid "Part of this look is still locked."
 msgstr "Ein Teil dieses Looks ist noch gesperrt."
 
@@ -5353,15 +5357,15 @@ msgstr "PAUSE"
 msgid "Codex  [%s]"
 msgstr "Kodex  [%s]"
 
-#: ui/pause_menu.gd:68
+#: ui/pause_menu.gd:68 ui/pause_menu.gd:71
 msgid "Photo mode  [%s]"
 msgstr "Fotomodus  [%s]"
 
-#: ui/pause_menu.gd:73
+#: ui/pause_menu.gd:74 ui/pause_menu.gd:80
 msgid "Radio  [%s]"
 msgstr "Radio  [%s]"
 
-#: ui/pause_menu.gd:82 data/achievements.json:achievements[home_relics].name
+#: ui/pause_menu.gd:84 data/achievements.json:achievements[home_relics].name
 msgid "Keepsakes"
 msgstr "Andenken"
 

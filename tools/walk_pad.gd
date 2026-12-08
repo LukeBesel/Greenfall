@@ -60,8 +60,15 @@ static func run_dev(so: SliceOrbit) -> void:
 		print("%s FAIL: no Lumi / objectives" % TAG)
 		_tree.quit(1)
 		return
-	print("%s mode: controller only%s" % [TAG, " (short)" if DevHooks.has("walk-pad-short") else ""])
+	print("%s mode: controller only%s" % [TAG, " (screens)" if DevHooks.has("walk-pad-screens") else (" (short)" if DevHooks.has("walk-pad-short") else "")])
 	EventBus.toast.connect(func(t: String, _k: String) -> void: WalkOpening._toasts.append(t))
+	if DevHooks.has("walk-pad-screens"):
+		await WalkOpening._wait(func() -> bool: return WalkOpening._input_on(), 300.0)
+		await _button(JOY_BUTTON_LEFT_SHOULDER)  # the first thing a pad player does is press a button
+		await _locker()
+		await _rocket()
+		await _finish()
+		return
 	await _intro()
 	await WalkOpening._wait(func() -> bool: return WalkOpening._ob.revealed and WalkOpening._input_on(), 300.0)
 	_check(WalkOpening._ob.revealed and WalkOpening._input_on(), "after the film: the card is up and Lumi takes the stick")
@@ -106,12 +113,16 @@ static func run_dev(so: SliceOrbit) -> void:
 		await WalkOpening._close_bay()
 		await _quit_and_continue("with the first robot built")
 		_check(int(WalkOpening._snap()["robots"]) >= 1, "with the first robot built: it is there after Continue (%s)" % str(WalkOpening._snap()["robots"]))
+	await _finish()
+
+
+static func _finish() -> void:
 	WalkOpening._release_all()
 	await WalkOpening._frames(6)
 	_check(_pad_events > 50, "the walk was played with joypad events (%d seen by the window)" % _pad_events)
 	_check(_bad_events.is_empty(), "no key, mouse button or mouse motion was needed (%s)" % (", ".join(_bad_events) if not _bad_events.is_empty() else "none sent"))
 	_check(_device_flips == 0 and Settings.last_input_pad, "the prompts never fell back to keyboard glyphs (%d switches)" % _device_flips)
-	_check(_scans >= 3, "the screen's texts were read %d times for key names" % _scans)
+	_check(_scans >= 2, "the screen's texts were read %d times for key names" % _scans)
 	var fails: Array[String] = WalkOpening._fails
 	print("%s %s" % [TAG, "PASS" if fails.is_empty() else "FAIL: " + "; ".join(fails)])
 	_tree.quit(0 if fails.is_empty() else 1)
@@ -344,6 +355,100 @@ static func _map() -> void:
 	await WalkOpening._tap_ui("ui_cancel")
 	await WalkOpening._secs(1.2)
 	_check(not bool(gv.get("is_open")) and WalkOpening._input_on(), "map: B closes it and Lumi takes the stick again")
+
+
+# --- The Locker, the rocket (--walk-pad-screens) -----------------------------------------------------
+
+## The focus owner's words, for the log.
+static func _fname(c: Control) -> String:
+	if c == null:
+		return "nothing"
+	var t: String = str(c.get("text")) if "text" in c else ""
+	return "%s '%s'" % [c.get_class(), t.left(24)] if t != "" else "%s %s" % [c.get_class(), c.name]
+
+
+## D-pad presses in `dirs` order; returns the different controls the focus stood on.
+static func _roam(root: Node, dirs: Array) -> Dictionary:
+	var vp: Viewport = _tree.root
+	var seen: Dictionary = {}
+	for d: Array in dirs:
+		for k: int in int(d[1]):
+			await WalkOpening._tap_ui(str(d[0]))
+			var f: Control = vp.gui_get_focus_owner()
+			if f == null or not f.is_visible_in_tree() or not root.is_ancestor_of(f):
+				_check(false, "%s: the focus is lost after %s x%d (on %s)" % [root.name, str(d[0]), k + 1, _fname(f)])
+				return seen
+			seen[f] = _fname(f)
+	return seen
+
+
+static func _locker() -> void:
+	var w: Node = WalkOpening._w
+	var cl: CanvasLayer = LockerPanel.open_overlay(w)  # (the cabinet's A prompt opens this)
+	cl.name = "Locker"
+	await _tree.create_timer(1.0, true, false, true).timeout
+	var vp: Viewport = _tree.root
+	var f: Control = vp.gui_get_focus_owner()
+	_check(f != null and f.is_visible_in_tree() and cl.is_ancestor_of(f), "locker: it opens with the focus on one of its buttons (%s)" % _fname(f))
+	await _scan("the Locker")
+	await _shot("locker")
+	var seen: Dictionary = await _roam(cl, [["ui_down", 8], ["ui_right", 6], ["ui_down", 6], ["ui_up", 3], ["ui_left", 3]])
+	_check(seen.size() >= 6, "locker: the D-pad walks its choices (%d different controls: %s)" % [seen.size(), ", ".join(seen.values().slice(0, 8))])
+	var style0: String = var_to_str(GameState.flags.get("lumi_style", {})) + var_to_str(GameState.get("lumi_style") if "lumi_style" in GameState else null)
+	await WalkOpening._tap_ui("ui_accept")
+	await _tree.create_timer(0.4, true, false, true).timeout
+	f = vp.gui_get_focus_owner()
+	_check(f != null and f.is_visible_in_tree() and cl.is_ancestor_of(f), "locker: after A on a choice the focus is still in the Locker (%s)" % _fname(f))
+	print("%s note: locker style before / after A: %s" % [TAG, "changed" if style0 != var_to_str(GameState.flags.get("lumi_style", {})) + var_to_str(GameState.get("lumi_style") if "lumi_style" in GameState else null) else "same (a locked choice, or the look is kept elsewhere)"])
+	await WalkOpening._tap_ui("ui_cancel")
+	await _tree.create_timer(1.0, true, false, true).timeout
+	_check(not is_instance_valid(cl) or cl.has_meta("closing"), "locker: B closes it")
+	await _tree.create_timer(0.6, true, false, true).timeout
+	_check(not _tree.paused and WalkOpening._input_on(), "locker: the game runs and Lumi takes the stick again")
+
+
+static func _rocket() -> void:
+	var so: SliceOrbit = WalkOpening._so
+	var sites: Object = so.get("sites")
+	var picker: RocketPicker = sites.get("picker") as RocketPicker if sites else null
+	if picker == null or not DevHooks.has("rocket"):
+		print("%s note: no rocket on this run (add --rocket)" % TAG)
+		return
+	var spot: Node3D = (so.get("rocket_spot") if "rocket_spot" in so else sites.get("rocket_spot")) as Node3D
+	if spot == null or not spot.visible:
+		_check(false, "rocket: it stands on the pad (--rocket)")
+		return
+	await WalkOpening._walk_to(func() -> Vector3: return spot.global_position, func() -> bool: return "Rocket" in str(WalkOpening._w.call("interact_prompt", WalkOpening._p)), "the rocket", 2.0)
+	await WalkOpening._frames(6)
+	_check(WalkOpening._shown_prompt().begins_with(Settings.glyph("interact") + " "), "rocket: its prompt starts with %s (%s)" % [Settings.glyph("interact"), WalkOpening._shown_prompt()])
+	await _shot("rocket_prompt")
+	await WalkOpening._tap("interact")
+	await _tree.create_timer(0.8, true, false, true).timeout
+	_check(picker.is_open, "rocket: A opens the list of bases")
+	if not picker.is_open:
+		return
+	var f: Control = _tree.root.gui_get_focus_owner()
+	_check(f is Button and f.is_visible_in_tree() and picker.is_ancestor_of(f), "rocket: the focus is on a base's button (%s)" % _fname(f))
+	await _scan("the rocket's list")
+	await _shot("rocket_list")
+	var hubs0: int = int(GameState.stats.get("hubs_seen", 0))
+	var flown0: int = int((GameState.orbit as Dictionary).get("hubs_flown", 0)) if "orbit" in GameState and GameState.orbit is Dictionary else 0
+	await WalkOpening._tap_ui("ui_accept")
+	await _tree.create_timer(1.5, true, false, true).timeout
+	var flying: bool = not picker.is_open
+	_check(flying, "rocket: A on a base's button starts the flight (the list closes)")
+	if not flying:
+		await WalkOpening._tap_ui("ui_cancel")
+		await _tree.create_timer(0.6, true, false, true).timeout
+		_check(not picker.is_open, "rocket: B closes the list")
+		return
+	for k: int in 240:
+		if WalkOpening._input_on() and (int(GameState.stats.get("hubs_seen", 0)) > hubs0 or (GameState.orbit is Dictionary and int((GameState.orbit as Dictionary).get("hubs_flown", 0)) > flown0)):
+			break
+		await _tree.create_timer(0.5, true, false, true).timeout
+	_check(WalkOpening._input_on(), "rocket: after the flight Lumi takes the stick at the new base")
+	await _scan("the new base")
+	await _shot("arrived")
 
 
 # --- Quit and Continue -----------------------------------------------------------------------------

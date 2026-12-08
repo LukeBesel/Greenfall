@@ -111,6 +111,11 @@ run walk_jump -- --fresh --orbit --no-intro --walk-jump --save-dir=check_exit_ju
 # map, Quit and Continue from the title twice. Any key or mouse event fails it, and so does a key
 # name on screen ("Mouse sensitivity", "[P]").
 run walk_pad -- --fresh --orbit --intro --walk-pad --save-dir=check_exit_pad_$$
+# [g4pad] The Locker (D-pad over its choices, A, B) and the rocket (A at the rocket, A on Fly, the
+# flight, the new base) on a controller alone, and the title screen: PLAY, the profile buttons,
+# Settings, the Profiles page with Delete behind its question and the Rename box a pad can leave.
+run walk_pad_screens -- --fresh --orbit --no-intro --rocket --locker --walk-pad --walk-pad-screens --save-dir=check_exit_pads_$$
+run walk_pad_title -- --menu --walk-pad-title --save-dir=check_exit_padt_$$
 if tools/check_old_ledger_save.sh >screenshots/check_exit_old_ledger.log 2>&1; then  # owner item 105
 	echo "[check_exit] PASS old_ledger_save (a save from mid Ledger arc loads clean and plays on)"
 else
