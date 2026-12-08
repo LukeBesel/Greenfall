@@ -292,10 +292,17 @@ func load_game() -> bool:
 	finish_write()  # [v5load]
 	if not has_save():
 		return false
-	var d: Dictionary = read_dict(slot_path())
+	var path: String = slot_path()
+	var d: Dictionary = read_dict(path) if FileAccess.file_exists(path) else {}
 	if d.is_empty():
-		# [beat] A crash between removing the old save and renaming the new one leaves only the .tmp.
-		d = read_dict(slot_path() + ".tmp")
+		# [beat] A crash between moving the old save away and renaming the new one leaves only the
+		# .tmp; a file damaged on disk leaves the save before it (BACKUP_EXT).
+		d = read_save(path)
+		if FileAccess.file_exists(path):
+			# Out of the way, so the next save never rotates the unreadable file over the good backup.
+			DirAccess.remove_absolute(path + BROKEN_EXT)
+			DirAccess.rename_absolute(path, path + BROKEN_EXT)
+			push_warning("[save] %s could not be read: %s" % [path, "loaded the save before it" if not d.is_empty() else "no older copy either"])
 	if d.is_empty():
 		return false
 	GameState.from_dict(migrate(d))
@@ -306,23 +313,60 @@ func load_game() -> bool:
 
 func delete_save(s: int = -1) -> void:
 	finish_write()  # [v5load]
-	if has_save(s):
-		DirAccess.remove_absolute(slot_path(s))
-		SteamService.on_deleted(slot_path(s))  # [steam]
+	var path: String = slot_path(s)
+	for ext: String in [".tmp", BACKUP_EXT, BROKEN_EXT]:  # or the erased game comes back from its older copy
+		if FileAccess.file_exists(path + ext):
+			DirAccess.remove_absolute(path + ext)
+	if FileAccess.file_exists(path):
+		DirAccess.remove_absolute(path)
+		SteamService.on_deleted(path)  # [steam]
+
+
+## The save written before the current one stays next to it as <name>.bak: what load_game and the
+## title fall back to when the newest file cannot be read (a crash or a full disk mid-write, a
+## damaged file). <name>.broken is an unreadable file moved out of the way by load_game.
+const BACKUP_EXT: String = ".bak"
+const BROKEN_EXT: String = ".broken"
 
 
 static func write_dict(path: String, d: Dictionary) -> bool:
 	var tmp: String = path + ".tmp"
+	var bytes: PackedByteArray = JSON.stringify(d).to_utf8_buffer()
 	var f := FileAccess.open_compressed(tmp, FileAccess.WRITE, FileAccess.COMPRESSION_ZSTD)
 	if f == null:
 		push_error("Could not open save for writing: %s" % tmp)
 		return false
-	f.store_string(JSON.stringify(d))
+	f.store_buffer(bytes)
 	f.close()
-	# Write-then-rename so a crash mid-save never corrupts the previous save.
+	# The compressed file reaches the disk at close(), which reports nothing: read it back. A write
+	# that did not land whole (disk full) must never replace the save that is there.
+	var back := FileAccess.open_compressed(tmp, FileAccess.READ, FileAccess.COMPRESSION_ZSTD)
+	if back == null or back.get_length() != bytes.size() or back.get_buffer(bytes.size()) != bytes:
+		push_error("Save did not reach the disk whole, the last save is kept: %s" % tmp)
+		back = null
+		DirAccess.remove_absolute(tmp)
+		return false
+	back = null
+	# Write-then-rename so a crash mid-save never corrupts the previous save, which stays as .bak.
 	if FileAccess.file_exists(path):
-		DirAccess.remove_absolute(path)
+		DirAccess.remove_absolute(path + BACKUP_EXT)
+		if DirAccess.rename_absolute(path, path + BACKUP_EXT) != OK:
+			DirAccess.remove_absolute(path)
 	return DirAccess.rename_absolute(tmp, path) == OK
+
+
+## A save file's dictionary, or the newest readable copy next to it when the file itself cannot be
+## read: the .tmp of a save cut off between its two renames, then the save before it (.bak).
+## {} when there is no save at `path` at all (a .bak alone is an erased game's leftover, not a save).
+static func read_save(path: String) -> Dictionary:
+	var has_main: bool = FileAccess.file_exists(path)
+	if not has_main and not FileAccess.file_exists(path + ".tmp"):
+		return {}
+	var d: Dictionary = read_dict(path) if has_main else {}
+	for ext: String in [".tmp", BACKUP_EXT]:
+		if d.is_empty() and FileAccess.file_exists(path + ext):
+			d = read_dict(path + ext)
+	return d
 
 
 static func read_dict(path: String) -> Dictionary:

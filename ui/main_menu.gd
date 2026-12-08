@@ -47,7 +47,7 @@ func _ready() -> void:
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if SaveManager.has_save() and not DevHooks.has("menu-nosave"):  # [v7look] dev: the title as on a first launch
-		_save = SaveManager.read_dict(SaveManager.slot_path())
+		_save = SaveManager.read_save(SaveManager.slot_path())
 	if DevHooks.has("menu-long-save"):  # [v8ui] the longest Continue line (ui audit, title shots)
 		_save = long_save()
 	Tunes.setup_title(_save)  # [tunes] a random song (the synth score if there are no files)
