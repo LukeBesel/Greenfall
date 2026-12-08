@@ -917,7 +917,7 @@ func _process(delta: float) -> void:
 		_cam.frustum_offset = _off_from.lerp(_off_to, e)
 	else:
 		# Overview: a slow drift so the starfield shells slide past each other.
-		var drift := Transform3D(Basis(Vector3.UP, sin(_t * 0.07) * 0.08), Vector3.ZERO) * _ov_xf
+		var drift := Transform3D(Basis(Vector3.UP, sin(Calm.t(_t) * 0.07) * 0.08), Vector3.ZERO) * _ov_xf  # [a11y] still under Reduced motion
 		_cam.global_transform = _cam.global_transform.interpolate_with(drift, clampf(delta * 0.8, 0.0, 1.0))
 		_cam.frustum_offset = _ov_off
 	# Restoration can change while the map is open: retint the globes, don't rebuild.
@@ -933,8 +933,9 @@ func _process(delta: float) -> void:
 				g.set_restoration(Homeward.stored_pct(k))
 	if _ship and not (_fly_t >= 0.0 and _fly_from >= 0 and _fly_to >= 0):  # [ship] parked by the current planet
 		var hk: int = clampi(Homeward.current_planet(), 0, _planets.size() - 1)
-		_ship.position = _planet_pos(hk) + Vector3(cos(_t * 0.25), 0.35, sin(_t * 0.25)) * 1.7
-		ShipModel.face_along(_ship, Vector3(-sin(_t * 0.25), 0, cos(_t * 0.25)))
+		var st: float = Calm.t(_t)  # [a11y] parked, not circling, under Reduced motion
+		_ship.position = _planet_pos(hk) + Vector3(cos(st * 0.25), 0.35, sin(st * 0.25)) * 1.7
+		ShipModel.face_along(_ship, Vector3(-sin(st * 0.25), 0, cos(st * 0.25)))
 	# Interplanetary flight marker.
 	if _fly_t >= 0.0 and _fly_from >= 0 and _fly_to >= 0:
 		_fly_t = minf(1.0, _fly_t + delta / _fly_dur)

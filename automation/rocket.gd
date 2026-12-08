@@ -767,7 +767,7 @@ func _once(key: String, at: float, f: Callable) -> void:
 
 func _flash(c: Color, a: float) -> void:
 	if _fade:
-		_fade.color = Color(c.r, c.g, c.b, a)
+		_fade.color = Color(c.r, c.g, c.b, Calm.flash(a))  # [a11y] no full-screen flash under Reduced motion
 
 
 func _soft_tex() -> GradientTexture2D:

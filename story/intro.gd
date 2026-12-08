@@ -810,15 +810,18 @@ func _pose(delta: float) -> void:
 	if fo > 0.0 and _lt > d - fo:
 		a = maxf(a, eased("inout", (_lt - (d - fo)) / fo))
 	var fc: Vector3 = _v3(s.get("fade_col"), Vector3.ZERO)
+	if Calm.still():  # [a11y] Reduced motion: the re-entry white-out dims to a soft warm dusk instead
+		fc *= STILL_FADE_K
 	_fade.color = Color(fc.x, fc.y, fc.z, a)
 	_film_dust(s, u)
 	# Low battery: the core and eyes stutter, the readout blinks.
 	if _flicker > 0.0:
 		var model: PatchModel = _model()
-		var g: float = 0.22 + 0.12 * sin(_t * 3.0) + 0.05 * sin(_t * 13.0)
+		var mt: float = Calm.t(_t)  # [a11y] Reduced motion: a steady low glow, the readout does not blink
+		var g: float = 0.22 + 0.12 * sin(mt * 3.0) + 0.05 * sin(mt * 13.0)
 		if model:
 			model.core_glow = maxf(0.08, g)
-		var on: bool = fmod(_t, 1.0) < 0.6
+		var on: bool = Calm.still() or fmod(_t, 1.0) < 0.6
 		_battery_pct.modulate.a = 1.0 if on else 0.35
 		_battery_cells[0].color = Color(1.0, 0.35, 0.25, 0.9 if on else 0.4)
 
@@ -826,6 +829,9 @@ func _pose(delta: float) -> void:
 ## [v10guide] Critic 23: on the planet the film's sky is the dead world's dusty one (the shot's
 ## "dust", default FILM_DUST); it clears over the hand-off into the game's own sky.
 const FILM_DUST: float = 1.0
+## [a11y] Under Reduced motion a shot's fade colour is scaled by this: the re-entry's fade through
+## warm white (a full-screen white flash between space and the sky) becomes a dim warm dusk.
+const STILL_FADE_K: float = 0.3
 
 
 func _film_dust(s: Dictionary, u: float) -> void:
@@ -1056,9 +1062,10 @@ func _aim_camera(s: Dictionary, u: float, delta: float) -> void:
 	var roll: Vector2 = _pair(c.get("roll"), 0.0, 0.0)
 	var r: float = deg_to_rad(lerpf(roll.x, roll.y, e))
 	# Hand-held sway (slow) and shake from hits (fast, decaying): rotations, plus a small shove.
-	var hand: float = deg_to_rad(float(c.get("hand", 0.0)))
+	# [a11y] Reduced motion: a locked-off camera (no sway, no shake); the Camera shake setting scales the hits.
+	var hand: float = 0.0 if Calm.still() else deg_to_rad(float(c.get("hand", 0.0)))
 	var sw: Vector3 = Vector3(sin(_t * 0.9) + sin(_t * 1.7 + 1.0) * 0.5, sin(_t * 1.1 + 2.0) + sin(_t * 2.3) * 0.5, sin(_t * 0.7 + 0.5)) * hand
-	var tr2: float = _trauma * _trauma
+	var tr2: float = _trauma * _trauma * Calm.shake()
 	var sh: Vector3 = SpaceStage.shake_offset(_t, tr2)
 	xf.basis = xf.basis * Basis.from_euler(Vector3(sw.x + sh.x * 0.022, sw.y + sh.y * 0.022, r + sw.z * 0.5 + sh.z * 0.03))
 	xf.origin += xf.basis * Vector3(sh.y, sh.x, 0.0) * 0.07
@@ -2234,9 +2241,12 @@ func _impact_fx() -> void:
 	column.damping_max = 3.2
 	column.gravity = -up * 0.4
 	column.emitting = true
+	# [a11y] Reduced motion: the hit is a short soft glow that fades where it is (no swelling ball
+	# filling the frame, a quarter of the light), and no camera shake.
+	var still: bool = Calm.still()
 	var flash := MeshInstance3D.new()
 	flash.mesh = ProcMesh.sphere(1.0, 20, 12)
-	var fm: ShaderMaterial = SpaceStage.glow_mat(Color(1.0, 0.82, 0.55), 2.6, 0.95)
+	var fm: ShaderMaterial = SpaceStage.glow_mat(Color(1.0, 0.82, 0.55), 2.6, 0.35 if still else 0.95)
 	flash.material_override = fm
 	flash.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(flash)
@@ -2245,11 +2255,12 @@ func _impact_fx() -> void:
 	flash.scale = Vector3.ONE * 1.5
 	var light := OmniLight3D.new()
 	light.light_color = Color(1.0, 0.75, 0.45)
-	light.light_energy = 9.0
+	light.light_energy = 2.5 if still else 9.0
 	light.omni_range = 26.0
 	flash.add_child(light)
 	var tw := flash.create_tween().set_parallel(true)
-	tw.tween_property(flash, "scale", Vector3.ONE * 4.5, 0.45).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+	if not still:
+		tw.tween_property(flash, "scale", Vector3.ONE * 4.5, 0.45).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
 	tw.tween_property(fm, "shader_parameter/strength", 0.0, 0.5).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_SINE)
 	tw.tween_property(light, "light_energy", 0.0, 0.8).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 	for i: int in 5:

@@ -14,6 +14,8 @@ extends Control
 ## Everything is drawn in _draw with hairlines, so it stays crisp at any UI scale.
 ## [hudpro] The level bar, the slot row's frame and the hopper share one width and one centre line;
 ## Lumi's own things (the selected tool, her level) are cyan; nothing breathes, bobs or shakes.
+## [a11y] Reduced motion (Calm): the selected slot stands raised at once, a level-up neither
+## brightens nor slides (the reward line fades). Drawn text follows Text size (DrawnText).
 
 const SLOT: float = 52.0
 const GAP: float = 10.0
@@ -98,7 +100,7 @@ func set_core_charge(f: float) -> void:
 func set_hopper(fill: float, cap: float) -> void:
 	var r: float = fill / maxf(cap, 0.01)
 	if r >= 1.0 and _hopper >= 1.0 and r > _hopper + 0.0001:
-		_hopper_flash = 0.4
+		_hopper_flash = Calm.flash(0.4)  # [a11y] none under Reduced motion
 	_hopper = r
 
 
@@ -202,7 +204,8 @@ func _process(delta: float) -> void:
 		_apply_dev()
 	if patch:
 		for i: int in TOOLS.size():
-			_sel_anim[i] = move_toward(_sel_anim[i], 1.0 if patch.tool == i else 0.0, delta * 7.0)
+			var want: float = 1.0 if patch.tool == i else 0.0
+			_sel_anim[i] = want if Calm.still() else move_toward(_sel_anim[i], want, delta * 7.0)  # [a11y] no rise
 	if _lvl_t > 0.0 and not DevHooks.has("lumi-levelup"):
 		_lvl_t = maxf(0.0, _lvl_t - delta)
 	elif _lvl_t > 0.0:
@@ -245,7 +248,19 @@ func _row_w() -> float:
 	return TOOLS.size() * SLOT + (TOOLS.size() - 1) * GAP
 
 
+## [a11y] Width of `s` as _text draws it (the size `sz` asked for, after the floor and Text size).
+func _tw(s: String, sz: int) -> float:
+	return _font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, DrawnText.px(sz)).x
+
+
+## [a11y] Extra room above the slots for the captions when Text size is up (0 at 1.0).
+func _grow() -> float:
+	return roundf((DrawnText.k() - 1.0) * HudReadable.PX_CAPTION)
+
+
+## Text at `sz` px as asked; drawn at DrawnText.px(sz) ([a11y] the floor and Text size, like every Label).
 func _text(pos: Vector2, s: String, sz: int, col: Color, align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_CENTER, outline: bool = true) -> void:
+	sz = DrawnText.px(sz)
 	var w: float = _font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, sz).x
 	var x: float = pos.x - (w * 0.5 if align == HORIZONTAL_ALIGNMENT_CENTER else (w if align == HORIZONTAL_ALIGNMENT_RIGHT else 0.0))
 	if outline:  # [hudpro] the labels' halo (HudReadable), a pixel low
@@ -258,7 +273,7 @@ func _draw() -> void:
 	var bottom: float = size.y
 	var hop_y: float = bottom - 12.0
 	var slot_y: float = hop_y - 12.0 - SLOT
-	var lvl_y: float = slot_y - RAISE - 18.0
+	var lvl_y: float = slot_y - RAISE - 18.0 - _grow()  # [a11y] the tool name keeps clear of the bar at a larger Text size
 	_draw_level(cx, lvl_y)
 	_draw_slots(cx, slot_y)
 	_draw_hopper(cx, hop_y)
@@ -267,7 +282,7 @@ func _draw() -> void:
 func _draw_level(cx: float, y: float) -> void:
 	var x0: float = cx - LEVEL_W * 0.5
 	var since: float = LVL_S - _lvl_t if _lvl_t > 0.0 else 99.0  # seconds into a level-up
-	var flash: float = 1.0 - clampf(since / 1.2, 0.0, 1.0)  # [hudpro] bright at once, eases back over 1.2 s
+	var flash: float = 0.0 if Calm.still() else 1.0 - clampf(since / 1.2, 0.0, 1.0)  # [hudpro] bright at once, eases back over 1.2 s; [a11y] none under Reduced motion
 	# Track and fill: one hairline bar, no ticks or head dot.
 	draw_rect(Rect2(x0 - 1.0, y - 1.0, LEVEL_W + 2.0, 5.0), Color(0, 0, 0, 0.3))
 	draw_rect(Rect2(x0, y, LEVEL_W, 3.0), Color(1, 1, 1, 0.14))
@@ -280,8 +295,8 @@ func _draw_level(cx: float, y: float) -> void:
 	# "LEVEL 7": a caption and the number, centred over the bar (the number alone read as a stray digit).
 	var cap: String = tr("Level").to_upper()
 	var num: String = str(_shown_level)
-	var wc: float = _font.get_string_size(cap, HORIZONTAL_ALIGNMENT_LEFT, -1, HudReadable.PX_CAPTION).x
-	var wn: float = _font.get_string_size(num, HORIZONTAL_ALIGNMENT_LEFT, -1, HudReadable.PX_TITLE).x
+	var wc: float = _tw(cap, HudReadable.PX_CAPTION)
+	var wn: float = _tw(num, HudReadable.PX_TITLE)
 	var lx: float = cx - (wc + 6.0 + wn) * 0.5
 	_text(Vector2(lx, y - 8.0), cap, HudReadable.PX_CAPTION, Color(UITheme.MUTED, 0.95).lerp(Color.WHITE, flash * 0.5), HORIZONTAL_ALIGNMENT_LEFT)
 	_text(Vector2(lx + wc + 6.0, y - 8.0), num, HudReadable.PX_TITLE, UITheme.CREAM.lerp(XP_COL, 0.35).lerp(Color.WHITE, flash * 0.7), HORIZONTAL_ALIGNMENT_LEFT)
@@ -303,7 +318,7 @@ func _draw_level(cx: float, y: float) -> void:
 	# holds and fades; "LEVEL 8" itself never moves. No extra line up into the subtitle's room.
 	if _lvl_t > 0.0 and _lvl_text != "":
 		var a2: float = clampf(_lvl_t / 0.6, 0.0, 1.0) * clampf(since / 0.3, 0.0, 1.0)
-		var slide: float = (1.0 - clampf(since / 0.4, 0.0, 1.0)) * 4.0
+		var slide: float = 0.0 if Calm.still() else (1.0 - clampf(since / 0.4, 0.0, 1.0)) * 4.0  # [a11y] a fade alone
 		_text(Vector2(lx + wc + 6.0 + wn + 12.0 - slide, y - 8.0), "·  " + _lvl_text, HudReadable.PX_CAPTION, Color(UITheme.CREAM, 0.95 * a2), HORIZONTAL_ALIGNMENT_LEFT)
 
 
@@ -372,9 +387,12 @@ func _draw_slots(cx: float, y: float) -> void:
 
 
 func _pill(c: Vector2, s: String) -> void:
-	var r := Rect2(c - Vector2(15, 9), Vector2(30, 18))
+	var k: float = DrawnText.k()  # [a11y] the pill grows with its text, away from the slots
+	var half := Vector2(15, 9) * k
+	c.x += (half.x - 15.0) * signf(c.x - size.x * 0.5)
+	var r := Rect2(c - half, half * 2.0)
 	draw_style_box(UITheme.box(Color(0, 0, 0, 0.3), Color(1, 1, 1, 0.35), 1, 9, 0), r)
-	_text(c + Vector2(0, 4.5), s, 12, Color(UITheme.CREAM, 0.85), HORIZONTAL_ALIGNMENT_CENTER, false)
+	_text(c + Vector2(0, 4.5 * k), s, 12, Color(UITheme.CREAM, 0.85), HORIZONTAL_ALIGNMENT_CENTER, false)
 
 
 ## A tiny D-pad with the bound direction lit, or the button name for other bindings.

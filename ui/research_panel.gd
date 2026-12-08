@@ -342,8 +342,12 @@ class Graph extends Control:
 					total += 1
 					done += 1 if Research.has(id) else 0
 			var x0: float = i * cw + (cw - ResearchNodeCard.W) * 0.5
-			draw_string(f, Vector2(x0, 22), tr(str(br[i]["name"])).to_upper(), HORIZONTAL_ALIGNMENT_LEFT, ResearchNodeCard.W, 17, col)
-			draw_string(f, Vector2(x0, 22), "%d/%d" % [done, total], HORIZONTAL_ALIGNMENT_RIGHT, ResearchNodeCard.W, 14, UITheme.MUTED)
+			var cnt: String = "%d/%d" % [done, total]
+			var cpx: int = DrawnText.px(14)  # [a11y] Text size; the branch name steps down to keep clear of the count
+			var nm: String = tr(str(br[i]["name"])).to_upper()
+			var room: float = ResearchNodeCard.W - f.get_string_size(cnt, HORIZONTAL_ALIGNMENT_LEFT, -1, cpx).x - 8.0
+			draw_string(f, Vector2(x0, 22), nm, HORIZONTAL_ALIGNMENT_LEFT, ResearchNodeCard.W, DrawnText.fit_px(f, nm, 17, room), col)
+			draw_string(f, Vector2(x0, 22), cnt, HORIZONTAL_ALIGNMENT_RIGHT, ResearchNodeCard.W, cpx, UITheme.MUTED)
 			draw_rect(Rect2(x0, 28, ResearchNodeCard.W, 2), Color(1, 1, 1, 0.07))
 			draw_rect(Rect2(x0, 28, ResearchNodeCard.W * done / maxf(total, 1.0), 2), col)
 		# Connectors behind the cards.

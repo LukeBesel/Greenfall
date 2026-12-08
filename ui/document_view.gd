@@ -32,7 +32,7 @@ func _ready() -> void:
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 10)
 	_paper.add_child(vb)
-	_kind = UITheme.label("", 12, Color(0.35, 0.33, 0.3))
+	_kind = DrawnText.caps_label(UITheme.label("", 12, Color(0.35, 0.33, 0.3)))  # [a11y] the caps title style
 	vb.add_child(_kind)
 	_title = UITheme.label("", 20, Color(0.15, 0.14, 0.12))
 	_title.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
@@ -72,7 +72,10 @@ func show_doc(doc: Dictionary) -> void:
 		"letter": paper_col = Color(0.95, 0.93, 0.86)
 		"contract": paper_col = Color(0.92, 0.93, 0.9)
 	_paper.add_theme_stylebox_override("panel", UITheme.box(paper_col, Color(0, 0, 0, 0.2), 1, 2, 28))
-	_kind.text = tr(str(doc["header"])) if doc.has("header") else tr("M E M O R Y   S H A R D   ·   %s") % tr(str(doc.get("kind", ""))).to_upper()
+	# The header in the caps title style: translated words, upper-cased, the font spaces the letters
+	# (it was typed "M E M O R Y   S H A R D", which no language could translate).
+	var head: String = tr(str(doc["header"])) if doc.has("header") else tr("Memory shard  ·  %s") % tr(str(doc.get("kind", "")))
+	_kind.text = DrawnText.caps(head)
 	_title.text = tr(str(doc.get("title", "")))
 	_body.text = tr(str(doc.get("body", "")))
 	is_open = true

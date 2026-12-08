@@ -145,7 +145,7 @@ func _on_buy(n: int) -> void:
 	if got <= 0:
 		Audio.play("buzz", 1.3, -8.0)
 		Refuse.say(Economy.lock_reason(upgrade_id) if not Economy.is_unlocked(upgrade_id) else ListDetail.short_text({"cubes": Economy.upgrade_cost(upgrade_id).to_float()}))  # [v9d] say why
-		if Settings.reduced_motion:  # [a11y] no jiggle (the buzz and the line say it)
+		if Calm.still():  # [a11y] no jiggle (the buzz and the line say it)
 			return
 		var tw := create_tween()
 		tw.tween_property(self, "position:x", position.x + 8, 0.04)
@@ -155,18 +155,19 @@ func _on_buy(n: int) -> void:
 	Audio.play("buy", 1.0, -2.0)
 	Audio.play("coin", 1.0 + minf(got, 10) * 0.03, -6.0)
 	Audio.play("confirm", 1.0 + minf(got - 1, 6) * 0.025, -6.0)  # [first] two-note confirm
-	_flash.color.a = 0.0 if Settings.reduced_motion else 0.55  # [a11y] no flash or pop
-	var tw2 := create_tween().set_parallel(true)
-	tw2.tween_property(_flash, "color:a", 0.0, 0.35)
-	_shine.position = Vector2(-80, -60)
-	_shine.color.a = 0.45
-	tw2.tween_property(_shine, "position:x", size.x + 80, 0.4).set_trans(Tween.TRANS_QUAD)
-	tw2.tween_property(_shine, "color:a", 0.0, 0.4)
-	pivot_offset = size * 0.5
-	scale = Vector2.ONE if Settings.reduced_motion else Vector2(1.06, 1.06)
-	tw2.tween_property(self, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
-	_particles.position = size * 0.5
-	_particles.restart()
+	if not Calm.still():  # [a11y] Reduced motion: no flash, shine sweep, pop or sparks (the sound and the gold level say it)
+		_flash.color.a = 0.55
+		var tw2 := create_tween().set_parallel(true)
+		tw2.tween_property(_flash, "color:a", 0.0, 0.35)
+		_shine.position = Vector2(-80, -60)
+		_shine.color.a = 0.45
+		tw2.tween_property(_shine, "position:x", size.x + 80, 0.4).set_trans(Tween.TRANS_QUAD)
+		tw2.tween_property(_shine, "color:a", 0.0, 0.4)
+		pivot_offset = size * 0.5
+		scale = Vector2(1.06, 1.06)
+		tw2.tween_property(self, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+		_particles.position = size * 0.5
+		_particles.restart()
 	_level.add_theme_color_override("font_color", UITheme.GOLD)
 	var tw3 := create_tween()
 	tw3.tween_interval(0.4)

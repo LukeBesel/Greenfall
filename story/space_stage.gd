@@ -1111,7 +1111,7 @@ func _process(delta: float) -> void:
 		cam.global_transform = _from.interpolate_with(_to, e)
 		cam.fov = lerpf(_fov_from, _fov_to, e)
 	if shake > 0.0:
-		var o: Vector3 = shake_offset(_t, shake)
+		var o: Vector3 = shake_offset(_t, shake) * Calm.shake()  # [a11y] the Camera shake setting; none with Reduced motion
 		cam.global_position += o * 0.12
 		cam.rotate_object_local(Vector3(0, 0, 1), o.z * 0.006)
 		shake = maxf(0.0, shake - delta * 0.8)

@@ -569,8 +569,9 @@ func _set_handheld(on: bool) -> void:
 		_world_cam.current = true
 		_dim.visible = false
 		_svc.visible = false
-		_anchor.scale = Vector3.ONE * 0.01
-		create_tween().tween_property(_anchor, "scale", Vector3.ONE * 0.38, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		_anchor.scale = Vector3.ONE * (0.38 if Calm.still() else 0.01)  # [a11y] Reduced motion: no zoom-in pop
+		if not Calm.still():
+			create_tween().tween_property(_anchor, "scale", Vector3.ONE * 0.38, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		Audio.play("sparkle", 0.6, -10.0)
 		if world_root.get("hud") != null:
 			world_root.hud.visible = false
@@ -896,7 +897,7 @@ func _process(delta: float) -> void:
 		_fly_t += delta / _fly_dur
 		var t: float = clampf(_fly_t, 0.0, 1.0)
 		var dir: Vector3 = _fly_from.slerp(_fly_to, t).normalized()
-		_marker.position = dir * (1.02 + sin(t * PI) * 0.25)
+		_marker.position = dir * (1.02 + (0.0 if Calm.still() else sin(t * PI) * 0.25))  # [a11y] no hop
 		_yaw = lerp_angle(_yaw, -atan2(dir.x, dir.z), delta * 3.0)
 		_pitch = lerpf(_pitch, asin(clampf(dir.y, -1.0, 1.0)), delta * 3.0)
 		_pivot.basis = turn_basis(_yaw, _pitch)
@@ -906,7 +907,7 @@ func _process(delta: float) -> void:
 	var pc: int = patch_cell_provider.call()
 	if pc >= 0:
 		_marker.position = (sphere_grid.centers[pc] if sphere_grid else planet.grid.centers[pc]) * 1.02  # [orbE]
-		_marker.scale = Vector3.ONE * (1.0 + 0.3 * sin(Time.get_ticks_msec() * 0.008))
+		_marker.scale = Vector3.ONE * (1.0 + 0.3 * sin(Calm.t(Time.get_ticks_msec() * 0.008)))  # [a11y] steady under Reduced motion
 		if sphere_grid:  # [orbE] "you are here": a gold pin standing on Lumi's big hex
 			_here_pin(sphere_grid.centers[pc])
 	if Engine.get_process_frames() % 30 == 0:
@@ -1146,7 +1147,7 @@ func _here_pin(dir: Vector3) -> void:
 	if not _pod_placed and Engine.get_process_frames() % 60 == 0:  # the start site may still be building
 		_place_glyphs()
 	var up: Vector3 = dir.normalized()
-	_pin.position = up * (1.006 + 0.004 * sin(Time.get_ticks_msec() * 0.004))
+	_pin.position = up * (1.006 + 0.004 * sin(Calm.t(Time.get_ticks_msec() * 0.004)))  # [a11y] no bob
 	_declutter(up)
 
 

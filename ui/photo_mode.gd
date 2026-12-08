@@ -893,7 +893,7 @@ func capture() -> String:
 		img.save_png(dst.path_join(abs_path.get_file()))
 	print("[photo] saved %s (%dx%d)" % [abs_path, img.get_width(), img.get_height()])
 	Audio.play("click", 0.55, -4.0)
-	if _flash:
+	if _flash and not Calm.still():  # [a11y] no camera flash under Reduced motion (the click and the toast say it)
 		_flash.color.a = 0.35
 		create_tween().tween_property(_flash, "color:a", 0.0, 0.35)
 	if _panel:

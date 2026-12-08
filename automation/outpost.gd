@@ -8,6 +8,10 @@ extends Node3D
 ## and a wider plate; level 3 adds a recharge pad.
 ## Local frame: +Z faces the hub. The scale pad sits at PAD; the kiosk at KIOSK.
 
+## [a11y] The outposts' sign lettering: the default font, letter-spaced (_sign_text).
+static var _sign_font: FontVariation = null
+## The widest a sign's line may run (the ruin's board is 1.9 m).
+const SIGN_MAX_W: float = 1.7
 const PAD := Vector3(0.0, 0.0, 0.9)
 const KIOSK := Vector3(3.3, 0.0, -0.6)
 const DRUM := Vector3(-3.0, 0.0, -0.8)
@@ -327,6 +331,22 @@ func _concrete(tint: Color) -> StandardMaterial3D:
 
 # --- Ruin ------------------------------------------------------------------------------
 
+## [a11y] Sign lettering: the translated words in capitals with real letter spacing (it was typed
+## "W E I G H   S T A T I O N", untranslated); a long translation steps its size down to stay on
+## the 1.9 m board.
+func _sign_text(words: String, size: int, col: Color, pos: Vector3, emissive: bool = false) -> Label3D:
+	var l: Label3D = EggProps.label(DrawnText.caps(words), size, col, pos, Vector3.ZERO, emissive)
+	if _sign_font == null:
+		_sign_font = FontVariation.new()
+		_sign_font.base_font = ThemeDB.fallback_font
+		_sign_font.spacing_glyph = 5
+	l.font = _sign_font
+	var w: float = l.font.get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x * l.pixel_size
+	if w > SIGN_MAX_W:
+		l.font_size = maxi(12, int(floor(size * SIGN_MAX_W / w)))
+	return l
+
+
 func _build_ruin() -> void:
 	_ruin = Node3D.new()
 	_ruin.name = "Ruin"
@@ -386,8 +406,8 @@ func _build_ruin() -> void:
 	_ruin.add_child(board)
 	var board_mat: ShaderMaterial = Mats.worn_paint(Color(0.18, 0.42, 0.45), 0.4, 0.85, 65.0 + index, 0.8)
 	board.add_child(EggProps.mesh(ProcMesh.box(Vector3(1.9, 0.6, 0.05)), board_mat, Vector3(0.95, -0.3, 0)))
-	board.add_child(EggProps.label("W E I G H   S T A T I O N", 30, Color(0.85, 0.82, 0.72, 0.55), Vector3(0.95, -0.24, 0.03)))
-	board.add_child(EggProps.label("O U T P O S T  %d" % (index + 1), 22, Color(0.85, 0.82, 0.72, 0.45), Vector3(0.95, -0.44, 0.03)))
+	board.add_child(_sign_text(tr("Weigh station"), 30, Color(0.85, 0.82, 0.72, 0.55), Vector3(0.95, -0.24, 0.03)))
+	board.add_child(_sign_text(tr("Outpost %d") % (index + 1), 22, Color(0.85, 0.82, 0.72, 0.45), Vector3(0.95, -0.44, 0.03)))
 	# Dead lamp post, bent over.
 	var lamp_n := Node3D.new()
 	lamp_n.position = LAMP
@@ -624,7 +644,7 @@ func _build_fixed(lv: int, drop_lv: int) -> void:
 	_holo.add_child(EggProps.mesh(ProcMesh.box(Vector3(2.1, 0.72, 0.01)), _holo_mat(Color(0.25, 0.75, 1.0), 0.16)))
 	for yy: float in [-0.36, 0.36]:
 		_holo.add_child(_strip(Vector3(-1.05, yy, 0), Vector3(1.05, yy, 0), 0.015, cyan))
-	var t1: Label3D = EggProps.label("W E I G H   S T A T I O N", 30, Color(0.65, 0.97, 1.0), Vector3(0, 0.1, 0.01), Vector3.ZERO, true)
+	var t1: Label3D = _sign_text(tr("Weigh station"), 30, Color(0.65, 0.97, 1.0), Vector3(0, 0.1, 0.01), true)
 	t1.double_sided = true
 	_holo.add_child(t1)
 	var t2: Label3D = EggProps.label(tr("OUTPOST %d  ·  ONLINE") % (index + 1), 22, Color(1.0, 0.65, 0.3), Vector3(0, -0.13, 0.01), Vector3.ZERO, true)

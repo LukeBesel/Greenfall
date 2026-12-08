@@ -11,6 +11,12 @@ const W: float = 280.0
 const ROW_W: float = W  ## titles must fit (tests/test_qa_fixes_c.gd)
 const CYAN := Color(0.55, 0.9, 1.0)
 const DIM_AFTER_S: float = 6.0
+## Height of a goal's progress line at Text size 1.0 (it grows with its numbers: _line_h()).
+const LINE_H: float = 12.0
+## [a11y] Size of the numbers on a goal's line, asked (DrawnText scales it).
+const LINE_PX: int = 12
+## The shortest the progress bar gets when the numbers need the room.
+const MIN_BAR: float = 48.0
 
 var hud: Node
 var expanded: bool = false
@@ -47,7 +53,7 @@ func _ready() -> void:
 static func _cap(t: String) -> Label:
 	var l := UITheme.label(t, 12, UITheme.MUTED)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	return l
+	return DrawnText.caps_label(l)  # [a11y] the caps title style: real letter spacing, translated words
 
 
 func _make_row() -> Dictionary:
@@ -62,7 +68,7 @@ func _make_row() -> Dictionary:
 	title.custom_minimum_size = Vector2(W, 0)
 	wrap_.add_child(title)
 	var line := Control.new()
-	line.custom_minimum_size = Vector2(W, 12)
+	line.custom_minimum_size = Vector2(W, LINE_H)
 	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	wrap_.add_child(line)
 	var r: Dictionary = {"wrap": wrap_, "title": title, "line": line, "goal": -1, "shown": 0.0, "flash": 0.0, "busy": false}
@@ -154,7 +160,8 @@ func _process(delta: float) -> void:
 	var done: int = _goals.done_count()
 	var show_n: int = 3 if expanded else 1
 	_head.visible = expanded and not _timeline()
-	_head.text = ("G O A L S    %d / %d" % [done, total]) if done < total else "A L L   G O A L S   D O N E"
+	# [a11y] A translated caps title (the label's font spaces the letters; it read "G O A L S").
+	_head.text = DrawnText.caps(tr("Goals  %d / %d") % [done, total] if done < total else tr("All goals done"))
 	var sig: String = ""
 	for k: int in _rows.size():
 		var r: Dictionary = _rows[k]
@@ -168,6 +175,7 @@ func _process(delta: float) -> void:
 				_assign(r, nxt, gi >= 0)
 			continue
 		r["shown"] = lerpf(float(r["shown"]), _goals.progress(gi), clampf(delta * 6.0, 0.0, 1.0))
+		(r["line"] as Control).custom_minimum_size.y = _line_h()
 		sig += "%d:%.3f," % [gi, _goals.progress(gi)]
 		(r["line"] as Control).queue_redraw()
 	# Minimal: dim after a few seconds without progress.
@@ -220,6 +228,8 @@ func _draw_line(r: Dictionary) -> void:
 		return
 	var w: float = line.size.x
 	var y: float = 3.0
+	var px: int = DrawnText.px(LINE_PX)  # [a11y] Text size; the line's height follows (_line_h)
+	var base: float = y + 8.0 + (px - LINE_PX) * 0.5  # the numbers' baseline: caps level with the bar as before
 	var f: float = clampf(float(r["shown"]), 0.0, 1.0)
 	var fl: float = float(r["flash"])
 	var col: Color = CYAN.lerp(UITheme.GREEN, fl)
@@ -229,23 +239,35 @@ func _draw_line(r: Dictionary) -> void:
 	var txt: String = ("%s / %s" % [_n(floorf(v)), _n(tgt)]) if tgt > 1.0 else ""
 	if fl > 0.0:
 		txt = tr("DONE")
+	var rw: String = reward_text(_goals.reward_of(gi), 1.0) if expanded else ""
+	var tw: float = font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x if txt != "" else 0.0
+	var w2: float = font.get_string_size(rw, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x if rw != "" else 0.0
 	var lw: float = 150.0 if expanded else 120.0
+	# [a11y] Everything stays inside the row: the bar gives way to the numbers (down to MIN_BAR),
+	# then the reward (the toast says it again) is left out.
+	var words: float = (tw + 8.0 if txt != "" else 0.0) + (w2 + 12.0 if rw != "" else 0.0)
+	if lw + words > w:
+		lw = maxf(MIN_BAR, w - words)
+		if lw + words > w:
+			rw = ""
+			lw = maxf(MIN_BAR, w - (tw + 8.0 if txt != "" else 0.0))
 	var x0: float = w - lw
 	line.draw_rect(Rect2(x0, y, lw, 2.0), Color(1, 1, 1, 0.14))
 	line.draw_rect(Rect2(x0, y, lw * (1.0 if fl > 0.0 else f), 2.0), col)
 	var tx: float = x0 - 8.0
 	if txt != "":
-		var tw: float = font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
 		tx -= tw
-		line.draw_string_outline(font, Vector2(tx, y + 8.0), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 4, Color(0, 0, 0, 0.4))
-		line.draw_string(font, Vector2(tx, y + 8.0), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, UITheme.GREEN if fl > 0.0 else UITheme.MUTED)
+		line.draw_string_outline(font, Vector2(tx, base), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, px, 4, Color(0, 0, 0, 0.4))
+		line.draw_string(font, Vector2(tx, base), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, px, UITheme.GREEN if fl > 0.0 else UITheme.MUTED)
 		tx -= 12.0
-	if expanded:
-		var rw: String = reward_text(_goals.reward_of(gi), 1.0)
-		if rw != "":
-			var w2: float = font.get_string_size(rw, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
-			line.draw_string_outline(font, Vector2(tx - w2, y + 8.0), rw, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 4, Color(0, 0, 0, 0.4))
-			line.draw_string(font, Vector2(tx - w2, y + 8.0), rw, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(UITheme.GOLD, 0.9))
+	if rw != "":
+		line.draw_string_outline(font, Vector2(tx - w2, base), rw, HORIZONTAL_ALIGNMENT_LEFT, -1, px, 4, Color(0, 0, 0, 0.4))
+		line.draw_string(font, Vector2(tx - w2, base), rw, HORIZONTAL_ALIGNMENT_LEFT, -1, px, Color(UITheme.GOLD, 0.9))
+
+
+## [a11y] A goal line's height: room for its numbers at the Text size in force.
+static func _line_h() -> float:
+	return LINE_H + float(DrawnText.px(LINE_PX) - LINE_PX)
 
 
 func _on_completed(gi: int) -> void:

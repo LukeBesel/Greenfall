@@ -250,9 +250,10 @@ func _build_skyline() -> void:
 
 func _place_camera() -> void:
 	# Slow swing across the front of the robot, keeping the low sun in the background.
-	var a: float = 0.2 + sin(_t * 0.07) * 0.55
+	var mt: float = Calm.t(_t)  # [a11y] Reduced motion: a still shot
+	var a: float = 0.2 + sin(mt * 0.07) * 0.55
 	var r: float = 3.5
-	_cam.position = Vector3(sin(a) * r, 1.15 + sin(_t * 0.21) * 0.08, -cos(a) * r)
+	_cam.position = Vector3(sin(a) * r, 1.15 + sin(mt * 0.21) * 0.08, -cos(a) * r)
 	_cam.look_at(Vector3(0, 0.62, 0), Vector3.UP)
 
 
@@ -264,9 +265,10 @@ func _process(delta: float) -> void:
 	if _cine:
 		_cine.step(delta)  # [pod2] camera and Lumi
 	else:
-		_pivot.position.y = 0.32 + sin(_t * 1.3) * 0.06
-		_pivot.rotation.y = sin(_t * 0.35) * 0.35
-		_pivot.rotation.z = sin(_t * 0.9) * 0.025
+		var mt: float = Calm.t(_t)  # [a11y] no bob or sway under Reduced motion
+		_pivot.position.y = 0.32 + sin(mt * 1.3) * 0.06
+		_pivot.rotation.y = sin(mt * 0.35) * 0.35
+		_pivot.rotation.z = sin(mt * 0.9) * 0.025
 		_model.look_toward(_cam.global_position)
 		_place_camera()
 	if _intro_ms >= 0 and not _leaving:

@@ -100,7 +100,7 @@ func step(delta: float) -> void:
 	var look: Vector3
 	var hoff: float = 0.0
 	if not DevHooks.has("title-old"):
-		var d: Array = _drift(_t)
+		var d: Array = _drift(Calm.t(_t))  # [a11y] Reduced motion: the camera holds the opening frame
 		cam.position = d[0]
 		cam.look_at(d[1], Vector3.UP)
 		cam.h_offset = 0.0
@@ -146,7 +146,7 @@ func _clean(delta: float) -> void:
 				n.transform = p["home"]
 				n.visible = true
 	_hop = maxf(0.0, _hop - delta * 2.5)
-	var bob: float = sin(_t * 1.3) * 0.06 + sin(_hop * PI) * 0.18
+	var bob: float = 0.0 if Calm.still() else sin(_t * 1.3) * 0.06 + sin(_hop * PI) * 0.18  # [a11y] no bob or hop
 	if _t < (26.0 if DevHooks.has("title-old") else 4.0):
 		# Camera still high (the old path): Lumi idles in the clearing.
 		pivot.position = pivot.position.lerp(_home + Vector3(0, 0.32 + bob, 0), minf(1.0, delta * 1.5))

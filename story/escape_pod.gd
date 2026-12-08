@@ -1128,6 +1128,9 @@ static func animate(pod: Node3D, t: float, delta: float) -> void:
 		return
 	var stage: int = int(pod.get_meta("condition", 2))
 	var lamps: Array = pod.get_meta("fin_lamps", [])
+	if Calm.still():  # [a11y] Reduced motion: no flicker, strobe or sway; every light holds steady
+		_hold_still(pod, kit, stage, lamps)
+		return
 	match stage:
 		0:
 			var seam: StandardMaterial3D = pod.get_meta("seam")
@@ -1161,6 +1164,29 @@ static func animate(pod: Node3D, t: float, delta: float) -> void:
 			(pod.get_node("HoverLight") as OmniLight3D).light_energy = 0.8 + 0.2 * sin(t * 2.1)
 			for i: int in lamps.size():
 				(lamps[i] as StandardMaterial3D).emission_energy_multiplier = 3.2 if fmod(t * 0.7 + i * 0.33, 1.0) < 0.14 else 1.2
+
+
+## [a11y] animate()'s lights at a steady level, for Reduced motion (the damaged pod's seams and
+## wires glow low, its alarm lamp stays lit, the fin lamps and hover glow sit at their resting level).
+static func _hold_still(pod: Node3D, kit: Dictionary, stage: int, lamps: Array) -> void:
+	match stage:
+		0:
+			(pod.get_meta("seam") as StandardMaterial3D).emission = CYAN
+			(pod.get_meta("seam") as StandardMaterial3D).emission_energy_multiplier = 0.8
+			(pod.get_meta("glyph") as StandardMaterial3D).emission_energy_multiplier = 1.0
+			(kit["wires_m"] as StandardMaterial3D).emission_energy_multiplier = 2.0
+			(kit["wire_light"] as OmniLight3D).light_energy = 0.6
+			var cab: Dictionary = pod.get_meta("cabin", {})
+			if not cab.is_empty():
+				((cab["alarm"] as MeshInstance3D).material_override as StandardMaterial3D).emission_energy_multiplier = 1.5
+		1:
+			for m: Variant in lamps:
+				(m as StandardMaterial3D).emission_energy_multiplier = 1.2
+		_:
+			((pod.get_node("HoverGlow") as MeshInstance3D).material_override as StandardMaterial3D).albedo_color.a = 0.4
+			(pod.get_node("HoverLight") as OmniLight3D).light_energy = 0.8
+			for m: Variant in lamps:
+				(m as StandardMaterial3D).emission_energy_multiplier = 1.2
 
 
 ## A spark from the torn panel: kicks the wire light, returns where to burst.

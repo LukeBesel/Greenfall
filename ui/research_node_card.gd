@@ -68,6 +68,8 @@ func _process(delta: float) -> void:
 
 ## Started (or queued): a quick pop and a spray of accent sparks.
 func pop() -> void:
+	if Calm.still():  # [a11y] Reduced motion: the card's new state says it
+		return
 	_flash = 0.7
 	_burst(accent, 18)
 	var tw := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -78,6 +80,8 @@ func pop() -> void:
 
 ## Research finished: big flash and a green-gold burst.
 func celebrate() -> void:
+	if Calm.still():  # [a11y] Reduced motion: the card's new state says it
+		return
 	_flash = 1.0
 	_burst(Color(0.75, 1.0, 0.7), 34)
 	var tw := create_tween().set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
@@ -87,6 +91,8 @@ func celebrate() -> void:
 
 ## Can't do that: a little head-shake.
 func shake() -> void:
+	if Calm.still():  # [a11y] no head-shake (the buzz and the reason say it)
+		return
 	var x0: float = position.x
 	var tw := create_tween()
 	for k: int in 4:
@@ -124,7 +130,7 @@ func _draw() -> void:
 			name_col = UITheme.CREAM
 			icon_col = accent
 		"active":
-			var pulse: float = 0.6 + 0.4 * sin(_glow_t * 4.0)
+			var pulse: float = 0.6 + 0.4 * sin(Calm.t(_glow_t) * 4.0)  # [a11y] a steady border under Reduced motion
 			bg = Color(0.14, 0.12, 0.08, 0.97)
 			border = Color(UITheme.GOLD, 0.6 + 0.4 * pulse)
 			name_col = Color.WHITE
@@ -158,16 +164,19 @@ func _draw() -> void:
 		ResearchIcons.draw(self, "lock", Vector2(size.x - 15, 15), 9.0, Color(1, 1, 1, 0.25), 1.6)
 	elif state == "queued":
 		var qp: int = Research.queue_position(node_id) + 1
-		draw_style_box(UITheme.box(UITheme.GOLD, Color(0, 0, 0, 0), 0, 8, 0), Rect2(Vector2(size.x - 34, 7), Vector2(26, 17)))
-		draw_string(UITheme.font(), Vector2(size.x - 34, 20), "#%d" % qp, HORIZONTAL_ALIGNMENT_CENTER, 26, 12, Color(0.1, 0.07, 0.03))
-	# Text.
+		var qk: float = DrawnText.k()  # [a11y] the badge grows with its number
+		draw_style_box(UITheme.box(UITheme.GOLD, Color(0, 0, 0, 0), 0, 8, 0), Rect2(Vector2(size.x - 8 - 26 * qk, 7), Vector2(26, 17) * qk))
+		draw_string(UITheme.font(), Vector2(size.x - 8 - 26 * qk, 7 + 13 * qk), "#%d" % qp, HORIZONTAL_ALIGNMENT_CENTER, 26 * qk, DrawnText.px(12), Color(0.1, 0.07, 0.03))
+	# Text. [a11y] Text size reaches it (DrawnText); the lines spread inside the card's fixed height.
 	var f: Font = UITheme.font()
 	var tx: float = 62.0
-	var lines: PackedStringArray = _wrap(f, tr(str(d.get("name", node_id))), size.x - tx - 22.0, 16)
-	var y0: float = 36.0 if lines.size() == 1 else 28.0
+	var k: float = DrawnText.k()
+	var name_px: int = DrawnText.px(16)
+	var lines: PackedStringArray = _wrap(f, tr(str(d.get("name", node_id))), size.x - tx - 22.0, name_px)
+	var y0: float = 36.0 + (k - 1.0) * 4.0 if lines.size() == 1 else 28.0 - (k - 1.0) * 3.0
 	for i: int in lines.size():
-		draw_string(f, Vector2(tx, y0 + i * 19.0), lines[i], HORIZONTAL_ALIGNMENT_LEFT, size.x - tx - 8.0, 16, name_col)
-	var sub_y: float = 62.0 if lines.size() == 1 else 72.0
+		draw_string(f, Vector2(tx, y0 + i * 19.0 * k), lines[i], HORIZONTAL_ALIGNMENT_LEFT, size.x - tx - 8.0, name_px, name_col)
+	var sub_y: float = y0 + 19.0 * k * (lines.size() - 1) + (26.0 if lines.size() == 1 else 25.0) + (k - 1.0) * 12.0
 	var sub: String = ""
 	var sub_col: Color = UITheme.MUTED
 	match state:
@@ -183,7 +192,7 @@ func _draw() -> void:
 		_:
 			sub = tr("%s  ·  %s") % [L10nFmt.amount("cubes", Research.cost(node_id).to_float()), Research.time_text(Research.duration(node_id))]
 			sub_col = UITheme.GOLD if state == "available" and _affordable else UITheme.MUTED
-	draw_string(f, Vector2(tx, sub_y), sub, HORIZONTAL_ALIGNMENT_LEFT, size.x - tx - 8.0, 14, sub_col)
+	draw_string(f, Vector2(tx, sub_y), sub, HORIZONTAL_ALIGNMENT_LEFT, size.x - tx - 8.0, DrawnText.fit_px(f, sub, 14, size.x - tx - 8.0), sub_col)
 	if _flash > 0.0:
 		draw_style_box(UITheme.box(Color(1, 0.95, 0.8, _flash * 0.45), Color(0, 0, 0, 0), 0, 12, 0), rect)
 

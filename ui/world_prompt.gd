@@ -56,7 +56,18 @@ func _ready() -> void:
 	Settings.input_device_changed.connect(_on_device)
 	Settings.changed.connect(_refresh_glyph)
 	_refresh_glyph()
-	custom_minimum_size.y = maxf(_font().get_height(px), float(PromptGlyph.badge_h(px)) + 2.0)
+	_fit_height()
+
+
+## [a11y] The size the words are drawn at: `px` after the floor and Text size (DrawnText), as the
+## Label's own size is (ReadableUI); the badge grows with it.
+func draw_px() -> int:
+	return DrawnText.px(px)
+
+
+func _fit_height() -> void:
+	var dpx: int = draw_px()
+	custom_minimum_size.y = maxf(_font().get_height(dpx), float(PromptGlyph.badge_h(dpx)) + 2.0)
 
 
 func _on_device(_pad: bool) -> void:
@@ -65,6 +76,7 @@ func _on_device(_pad: bool) -> void:
 
 ## The badges follow the device in use and the bindings at once (no fade).
 func _refresh_glyph() -> void:
+	_fit_height()  # [a11y] a Text size change reaches the prompt's height too
 	_specs = []
 	for p: Array in shown.get("parts", []):
 		_specs.append(PromptGlyph.spec_for(str(p[1]), Settings.last_input_pad) if p[0] == "glyph" else null)
@@ -210,18 +222,19 @@ func _show(p: Dictionary) -> void:
 ## Width of what is shown now: badges, words and the reason, with their gaps.
 func content_width() -> float:
 	var f: Font = _font()
+	var dpx: int = draw_px()
 	var w: float = 0.0
 	var n: int = 0
 	var parts: Array = shown.get("parts", [])
 	for i: int in parts.size():
 		var p: Array = parts[i]
 		if p[0] == "glyph":
-			w += PromptGlyph.badge_w(_spec(i), px)
+			w += PromptGlyph.badge_w(_spec(i), dpx)
 		else:
-			w += f.get_string_size(str(p[1]), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+			w += f.get_string_size(str(p[1]), HORIZONTAL_ALIGNMENT_LEFT, -1, dpx).x
 		n += 1
 	if str(shown.get("reason", "")) != "":
-		w += f.get_string_size(str(shown["reason"]), HORIZONTAL_ALIGNMENT_LEFT, -1, px - 2).x
+		w += f.get_string_size(str(shown["reason"]), HORIZONTAL_ALIGNMENT_LEFT, -1, dpx - 2).x
 		n += 1
 	return ceilf(w + GAP * maxf(0.0, n - 1))
 
@@ -237,12 +250,13 @@ func _draw() -> void:
 	if _alpha <= 0.0 or shown.is_empty():
 		return
 	var f: Font = _font()
+	var dpx: int = draw_px()
 	var box: float = maxf(_box_w, content_width())
 	var x: float = roundf((size.x - box) * 0.5)
-	var asc: float = f.get_ascent(px)
-	var desc: float = f.get_descent(px)
+	var asc: float = f.get_ascent(dpx)
+	var desc: float = f.get_descent(dpx)
 	var base: float = roundf(size.y * 0.5 + (asc - desc) * 0.5)  # baseline of a line centred in the label
-	var cap_mid: float = base - float(px) * PromptGlyph.CAP * 0.5
+	var cap_mid: float = base - float(dpx) * PromptGlyph.CAP * 0.5
 	var dim: bool = bool(shown.get("dim", false))
 	var words: Color = Color(WORDS_DIM if dim else color, (WORDS_DIM.a if dim else color.a) * _alpha)
 	var halo := Color(HudReadable.HALO, HudReadable.HALO.a * _alpha)
@@ -251,18 +265,18 @@ func _draw() -> void:
 		var p: Array = parts[i]
 		if p[0] == "glyph":
 			var spec: Dictionary = _spec(i)
-			var bw: float = PromptGlyph.badge_w(spec, px)
-			var bh: float = float(PromptGlyph.badge_h(px))
+			var bw: float = PromptGlyph.badge_w(spec, dpx)
+			var bh: float = float(PromptGlyph.badge_h(dpx))
 			var r := Rect2(Vector2(x, roundf(cap_mid - bh * 0.5)), Vector2(bw, bh))
-			PromptGlyph.draw_badge(self, r, spec, Color(UITheme.CREAM, _alpha), PromptGlyph.inner_px(px), dim)
+			PromptGlyph.draw_badge(self, r, spec, Color(UITheme.CREAM, _alpha), PromptGlyph.inner_px(dpx), dim)
 			x += bw + GAP
 		else:
 			var s: String = str(p[1])
-			draw_string_outline(f, Vector2(x, base + 1.0), s, HORIZONTAL_ALIGNMENT_LEFT, -1, px, HudReadable.HALO_PX, halo)
-			draw_string(f, Vector2(x, base), s, HORIZONTAL_ALIGNMENT_LEFT, -1, px, words)
-			x += f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + GAP
+			draw_string_outline(f, Vector2(x, base + 1.0), s, HORIZONTAL_ALIGNMENT_LEFT, -1, dpx, HudReadable.HALO_PX, halo)
+			draw_string(f, Vector2(x, base), s, HORIZONTAL_ALIGNMENT_LEFT, -1, dpx, words)
+			x += f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, dpx).x + GAP
 	var reason: String = str(shown.get("reason", ""))
 	if reason != "":
 		var rc := Color(REASON, _alpha)
-		draw_string_outline(f, Vector2(x, base + 1.0), reason, HORIZONTAL_ALIGNMENT_LEFT, -1, px - 2, HudReadable.HALO_PX, halo)
-		draw_string(f, Vector2(x, base), reason, HORIZONTAL_ALIGNMENT_LEFT, -1, px - 2, rc)
+		draw_string_outline(f, Vector2(x, base + 1.0), reason, HORIZONTAL_ALIGNMENT_LEFT, -1, dpx - 2, HudReadable.HALO_PX, halo)
+		draw_string(f, Vector2(x, base), reason, HORIZONTAL_ALIGNMENT_LEFT, -1, dpx - 2, rc)

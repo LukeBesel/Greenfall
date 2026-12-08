@@ -74,7 +74,7 @@ func _ready() -> void:
 	_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(_flash)
 	if events:
-		events.streak_tier_up.connect(func(_t2: int) -> void: _pulse = 1.0)
+		events.streak_tier_up.connect(func(_t2: int) -> void: _pulse = Calm.flash(1.0))  # [a11y] no brighten under Reduced motion
 
 
 func _build_banner() -> void:
@@ -216,7 +216,7 @@ static func tier_color(tier: int, max_tier: int) -> Color:
 
 
 func flash() -> void:
-	if Settings.reduced_motion:  # [a11y] no full-screen flash
+	if Calm.still():  # [a11y] no full-screen flash
 		return
 	_flash.color.a = 0.85
 	var tw := create_tween()
@@ -364,7 +364,7 @@ func _draw_marker() -> void:
 ## "12 m" centred on a point, in the HUD's caption size with its halo.
 func _dist_text(at: Vector2, dist: float) -> void:
 	var f: Font = HudReadable.font()
-	var px: int = HudReadable.PX_CAPTION
+	var px: int = DrawnText.px(HudReadable.PX_CAPTION)  # [a11y] Text size
 	var t: String = "%d m" % int(dist)
 	var w: float = f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
 	var p := Vector2(at.x - w * 0.5, at.y)

@@ -146,7 +146,7 @@ func _process(delta: float) -> void:
 	var x: float = -STRIP * 0.5 - 0.8 + (STRIP + 1.0) * progress
 	_lumi.position.x = lerpf(_lumi.position.x, x, minf(1.0, delta * 5.0))
 	_hop = maxf(0.0, _hop - delta * 3.0)
-	_lumi.position.y = 0.3 + sin(_t * 2.6) * 0.04 + sin(_hop * PI) * 0.12
+	_lumi.position.y = 0.3 + (0.0 if Calm.still() else sin(_t * 2.6) * 0.04 + sin(_hop * PI) * 0.12)  # [a11y] no bob or hop
 	var pm: PatchModel = _model as PatchModel
 	var target: Variant = null
 	for p: Dictionary in _pieces:

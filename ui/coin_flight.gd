@@ -38,6 +38,8 @@ static func coin_count(value: float) -> int:
 func _on_cashed(v: BigNum, world_pos: Vector3) -> void:
 	if cluster == null or not is_visible_in_tree() or not cluster.is_visible_in_tree():
 		return
+	if Calm.still():  # [a11y] Reduced motion: nothing flies; the counter takes the value at once
+		return
 	var cam: Camera3D = get_viewport().get_camera_3d()
 	if cam == null or cam.is_position_behind(world_pos):
 		return

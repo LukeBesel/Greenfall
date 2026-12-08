@@ -37,6 +37,8 @@ const ANIM_DT_MAX: float = 1.0 / 30.0  # [v1menu] most animation per frame: no j
 const PLANET_R: float = 64.0
 const RING_R: float = 92.0
 const ORBIT := Vector2(170.0, 52.0)  # Lumi's orbit radii (an ellipse seen from slightly above)
+## [a11y] Where Lumi waits under Reduced motion: in front of the planet, lower right of the ring.
+const STILL_ORBIT_A: float = PI * 0.3
 const SKY_TOP := Color(0.02, 0.03, 0.07)
 const SKY_BOTTOM := Color(0.06, 0.05, 0.11)
 const SEA := Color(0.1, 0.36, 0.42)
@@ -353,6 +355,10 @@ func _centre() -> Vector2:
 
 
 func _update_lumi(dt: float) -> void:
+	if Calm.still():  # [a11y] Reduced motion: Lumi waits at the front of the orbit, eyes open
+		_orbit_a = STILL_ORBIT_A
+		_blink = 0.0
+		return
 	_orbit_a = fmod(_orbit_a + dt * 0.9, TAU)
 	_blink_wait -= dt
 	if _blink_wait <= 0.0:
@@ -368,8 +374,9 @@ func _draw_bar() -> void:
 	# Sky: a soft vertical gradient and slowly twinkling stars.
 	c.draw_polygon(PackedVector2Array([Vector2.ZERO, Vector2(sz.x, 0), sz, Vector2(0, sz.y)]),
 		PackedColorArray([SKY_TOP, SKY_TOP, SKY_BOTTOM, SKY_BOTTOM]))
+	var mt: float = Calm.t(_t)  # [a11y] the stars, lands, bob and antenna hold still under Reduced motion
 	for st: Vector3 in _stars:
-		var tw: float = 0.35 + 0.3 * sin(_t * 1.3 + st.z)
+		var tw: float = 0.35 + 0.3 * sin(mt * 1.3 + st.z)
 		c.draw_circle(Vector2(st.x * sz.x, st.y * sz.y), 0.6 + fmod(st.z, 1.0), Color(CREAM, tw * 0.55))
 	# Lumi behind the planet first (the far half of the orbit).
 	var lp: Vector2 = ctr + Vector2(cos(_orbit_a) * ORBIT.x, sin(_orbit_a) * ORBIT.y)
@@ -389,12 +396,14 @@ func _draw_bar() -> void:
 		_draw_lumi(c, lp, depth)
 	var font: Font = UITheme.font()
 	var title: String = "GREENFALL"
-	var tw2: float = font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 30).x
-	var ty: float = maxf(ctr.y - RING_R - 90.0, TITLE_TOP + font.get_ascent(30))
-	c.draw_string(font, Vector2((sz.x - tw2) * 0.5, ty), title, HORIZONTAL_ALIGNMENT_LEFT, -1, 30, Color(CREAM, 0.85))
+	var tpx: int = DrawnText.px(30)  # [a11y] Text size reaches drawn text too
+	var tw2: float = font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, tpx).x
+	var ty: float = maxf(ctr.y - RING_R - 90.0, TITLE_TOP + font.get_ascent(tpx))
+	c.draw_string(font, Vector2((sz.x - tw2) * 0.5, ty), title, HORIZONTAL_ALIGNMENT_LEFT, -1, tpx, Color(CREAM, 0.85))
 	var pct: String = "%d%%" % int(round(shown * 100.0))
-	var pw: float = font.get_string_size(pct, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
-	c.draw_string(font, Vector2((sz.x - pw) * 0.5, ctr.y + RING_R + ORBIT.y * 0.2 + 40.0), pct, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(CREAM, 0.5))
+	var ppx: int = DrawnText.px(14)
+	var pw: float = font.get_string_size(pct, HORIZONTAL_ALIGNMENT_LEFT, -1, ppx).x
+	c.draw_string(font, Vector2((sz.x - pw) * 0.5, ctr.y + RING_R + ORBIT.y * 0.2 + 40.0), pct, HORIZONTAL_ALIGNMENT_LEFT, -1, ppx, Color(CREAM, 0.5))
 
 
 ## A small round Verdance: sea, a few green lands, a lit side and a soft atmosphere rim.
@@ -402,7 +411,7 @@ func _draw_planet(c: Control, ctr: Vector2) -> void:
 	for k: int in 6:
 		c.draw_circle(ctr, PLANET_R + 34.0 - k * 6.0, Color(ATMO, 0.012 + k * 0.006))
 	c.draw_circle(ctr, PLANET_R, SEA)
-	var spin: float = _t * 0.12  # the lands drift slowly round
+	var spin: float = Calm.t(_t) * 0.12  # the lands drift slowly round
 	for i: int in 7:
 		var a: float = spin + i * 2.4
 		var lat: float = sin(i * 1.7) * 0.7
@@ -435,8 +444,9 @@ func _draw_trail(c: Control, ctr: Vector2) -> void:
 func _draw_lumi(c: Control, at: Vector2, depth: float = 1.0) -> void:
 	var dir: float = -1.0 if sin(_orbit_a) > 0.0 else 1.0  # faces the way he flies
 	var s: float = LUMI_SCALE * (0.62 + 0.38 * depth)
-	at.y += sin(_t * 3.2) * 3.0
-	var tilt: float = sin(_t * 1.7) * 0.05 + 0.08 * dir
+	var mt: float = Calm.t(_t)
+	at.y += sin(mt * 3.2) * 3.0
+	var tilt: float = sin(mt * 1.7) * 0.05 + 0.08 * dir
 	c.draw_set_transform(at, tilt, Vector2(s * dir, s))
 	var dim: Color = Color(1, 1, 1).lerp(Color(0.55, 0.55, 0.7), 1.0 - depth)
 	c.draw_circle(Vector2(-20, 6), 6.0, Color(GLOW, 0.3))
@@ -464,7 +474,7 @@ func _draw_lumi(c: Control, at: Vector2, depth: float = 1.0) -> void:
 			c.draw_circle(e, 3.0, Color(1.0, 0.5, 0.65))
 			c.draw_circle(e + Vector2(-0.9, -1.0), 0.9, Color(1, 1, 1, 0.9))
 	c.draw_line(Vector2(2, -16), Vector2(5, -25), WHITE * dim, 2.0)
-	var pulse: float = 0.6 + 0.4 * sin(_t * 5.0)
+	var pulse: float = 0.6 + 0.4 * sin(mt * 5.0)
 	c.draw_circle(Vector2(5, -26), 4.5, Color(GLOW, 0.25 * pulse))
 	c.draw_circle(Vector2(5, -26), 2.5, Color(1.0, 0.55, 0.7))
 	c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)

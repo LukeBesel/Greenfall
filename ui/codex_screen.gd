@@ -144,10 +144,11 @@ func open_screen(tab: String = "") -> void:
 		_tween.kill()
 	_root.modulate.a = 0.0
 	_panel.pivot_offset = _panel.size * 0.5
-	_panel.scale = Vector2(0.97, 0.97)
+	_panel.scale = Calm.pick(Vector2(0.97, 0.97), Vector2.ONE)  # [a11y] Reduced motion: a fade alone
 	_tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_tween.tween_property(_root, "modulate:a", 1.0, 0.18)
-	_tween.tween_property(_panel, "scale", Vector2.ONE, 0.22)
+	if not Calm.still():
+		_tween.tween_property(_panel, "scale", Vector2.ONE, 0.22)
 
 
 func close_screen() -> void:
@@ -161,7 +162,8 @@ func close_screen() -> void:
 	_panel.pivot_offset = _panel.size * 0.5
 	_tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
 	_tween.tween_property(_root, "modulate:a", 0.0, 0.14)
-	_tween.tween_property(_panel, "scale", Vector2(0.97, 0.97), 0.14)
+	if not Calm.still():  # [a11y]
+		_tween.tween_property(_panel, "scale", Vector2(0.97, 0.97), 0.14)
 	_tween.chain().tween_callback(func() -> void:
 		if not is_open:
 			_root.visible = false)
