@@ -1576,10 +1576,17 @@ func _drop_bale(u: Dictionary) -> void:
 func land_cell(c: int) -> int:
 	if c < 0 or not _no_land_way(c):
 		return c
-	for k: int in grid.cells_around(c, 4):
+	for k: int in grid.cells_around(c, SHORE_RINGS):
 		if not blocked.has(k) and not _no_land_way(k):
 			return k
 	return c
+
+
+## How far (hexes) a shore is looked for from a lake hex. It was 4: a Skimmer in the middle of a
+## wider lake pressed its bale onto the water, where no route ends ("[crew] no path: ... to cell
+## 100200 (state 5 blocked false, 0 open nbrs)", four such bales at 100 bot minutes, tried by both
+## home Haul Bugs every half minute).
+const SHORE_RINGS: int = 12
 
 
 ## A lake cell, or a land cell with lake on every side: no land route starts or ends there.
@@ -1594,7 +1601,7 @@ func _no_land_way(c: int) -> bool:
 
 ## Where a Skimmer's bale goes: the nearest shore a Haul Bug can drive to (not an island).
 func _shore_of(c: int) -> Vector3:
-	for k: int in grid.cells_around(c, 4):
+	for k: int in grid.cells_around(c, SHORE_RINGS):
 		if not blocked.has(k) and not _no_land_way(k):
 			return grid.centers[k]
 	return grid.centers[c]

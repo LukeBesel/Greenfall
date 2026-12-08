@@ -307,3 +307,39 @@ func test_haulers_leave_a_bale_shut_in_by_buildings_to_lumi() -> void:
 	assert_eq(cubes[0].get_parent(), w._cubes_root, "the bale in the nook stays Lumi's")
 	assert_eq(cubes[1].get_parent(), crew.bale_view, "the bale by the wall is the crew's")
 	assert_eq(crew.bales.size(), 1)
+
+
+# --- A Skimmer's bale in the middle of a wide lake -------------------------------------------------
+
+## Soak (reloaded at 90 bot minutes, 20 more played): '[crew] no path: Piston-50 haul to_bale ... to
+## cell 100200 (state 5 blocked false, 0 open nbrs)' for four bales, again and again. A shore was
+## looked for 4 hexes round a lake hex; the lake was wider, so the Skimmer's bale went on the water.
+func test_a_skimmers_bale_reaches_the_shore_of_a_wide_lake() -> void:
+	if _g5 == null:
+		_g5 = SphereGrid.new()
+		_g5.generate(5)
+		_g5.radius_m = SphereGrid.radius_for(5, 10.0)
+		_t5 = SphereTerrain.new(_g5, 7)
+	var cells := SphereCells.new(_g5.cell_count())
+	cells.junk.fill(0.0)
+	cells.state.fill(1)
+	cells.refresh_all()
+	var surface := SphereSurface.new(_g5.radius_m)
+	surface.height_fn = _t5.height
+	surface.cell_fn = func(p: Vector3, _h: int) -> int: return _g5.cell_at(p)
+	surface.center_fn = func(c: int) -> Vector3: return _g5.centers[c]
+	var crew := SphereCrew.new()
+	crew.visuals = false
+	add_child_autofree(crew)
+	crew.setup(_g5, cells, null, surface, SphereSwarm.new(surface))
+	crew.hub_cell = 100
+	crew.depot_cell = 100
+	var far: PackedInt32Array = _g5.cells_around(100, 12)
+	var mid: int = far[far.size() - 1]
+	for c: int in _g5.cells_around(mid, 6):  # a lake 13 hexes across
+		cells.state[c] = 5
+	assert_ne(cells.state[100], 5, "the hub is on land")
+	var shore: int = _g5.cell_at(crew._shore_of(mid))
+	assert_ne(cells.state[shore], 5, "the Skimmer's bale goes on land, not on the water")
+	assert_false(crew.route(100, shore, "haul").is_empty(), "where a Haul Bug can drive")
+	assert_false(crew.route(100, mid, "haul").is_empty(), "a bale left in the middle of the lake by an older save still has a route (to the shore)")
