@@ -86,6 +86,26 @@ static func run_dev(so: Node) -> void:
 			if d < 30.0:
 				near.append("%s/%s e=%.1f d=%.0f" % [l.get_parent().name, l.name, (l as Light3D).light_energy, d])
 		print("[base-shots] lights on: %d; within 30 m: %s" % [n_on, str(near)])
+	if DevHooks.has("base-shots-glow"):  # what draws unlit or see-through near Lumi (who owns a glow in the frame)
+		var lumi: Patch = w.get("patch")
+		for n: Node in tree.root.find_children("*", "MeshInstance3D", true, false):
+			var m: MeshInstance3D = n as MeshInstance3D
+			if not m.is_visible_in_tree() or m.mesh == null or m.mesh.get_surface_count() == 0:
+				continue
+			if m.global_position.distance_to(lumi.global_position) > 45.0:
+				continue
+			var mat: Material = m.get_active_material(0)
+			var why: String = ""
+			if mat is BaseMaterial3D:
+				var bm: BaseMaterial3D = mat as BaseMaterial3D
+				if bm.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED or bm.shading_mode == BaseMaterial3D.SHADING_MODE_UNSHADED:
+					why = "std %s" % str(bm.albedo_color)
+			elif mat is ShaderMaterial and (mat as ShaderMaterial).shader:
+				var code: String = (mat as ShaderMaterial).shader.code
+				if code.contains("unshaded") or code.contains("blend_add"):
+					why = "shader %s" % (mat as ShaderMaterial).shader.resource_path
+			if why != "":
+				print("[base-shots] glow %s size %s: %s" % [str(m.get_path()), str(m.get_aabb().size.snapped(Vector3.ONE * 0.1)), why])
 	tree.quit()
 
 
