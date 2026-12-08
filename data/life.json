@@ -3,12 +3,12 @@
  "planets": {
   "_default": {
    "ground": {
-    "_doc": "green_per_level: how green a clean cell grows, per hex level 0..5 (0 = none, 1 = closed lush sward; 6 numbers). grow_s: seconds a freshly cleaned cell takes from bare to fully green ([regions] 110, was 340: the first grass shows about half a minute after cleaning, and the green catches up with each new hex level in about 20 s, so what stands follows the level). tufts_per_cell / tuft_rings: grass tufts per cell and rings of cells round Lumi that carry them, per quality preset Low..Ultra (4 numbers each). flower_share: share of tufts that are flowers. petals: flower colours.",
+    "_doc": "green_per_level: how green a clean cell grows, per hex level 0..5 (0 = none, 1 = closed lush sward; 6 numbers). grow_s: seconds a freshly cleaned cell takes from bare to fully green ([regions] 110, was 340: the first grass shows about half a minute after cleaning, and the green catches up with each new hex level in about 20 s, so what stands follows the level). tufts_per_cell / tuft_rings: grass tufts per cell and rings of cells round Lumi that carry them, per quality preset Low..Ultra (4 numbers each). flower_share: flower spots per cell as a share of the tufts ([regions] 0.3, was 0.14: they stand in a few drifts, each one kind and colour, and only open drifts show, so more spots make denser patches, not more confetti; times the region's flower_k). petals: the first is the cream the flowering bushes start from; [regions] flower kinds and colours are each region's (flora).",
     "green_per_level": [0.0, 0.34, 0.52, 0.72, 0.86, 1.0],
     "grow_s": 110.0,
     "tufts_per_cell": [70, 84, 100, 120],
     "tuft_rings": [4, 4, 5, 5],
-    "flower_share": 0.14,
+    "flower_share": 0.3,
     "petals": ["#faf5e6", "#ffdb4d", "#f59ec7", "#a899f2", "#ff994d"]
    },
    "town": {
@@ -27,9 +27,156 @@
     "max": 24,
     "rings": 4,
     "colors": ["#ff9e26", "#f5f2d9", "#6699ff", "#ffd940", "#e673b8"]
+   },
+   "flora": {
+    "_doc": "Each part of the planet grows its own plants (plants/flora_regions.gd, drawn by plants/cell_verdure.gd; the look only, nothing saved). A clean cell takes the community of its nearest base: hubs (a base's id, per planet) first, else towns (the base's town look), else default; where the land round it is marsh, dust or frost, biomes lays that biome's community over it by its share of the cells within edge_rings. Two bases' communities blend over blend_m metres either side of the line halfway between them, so no border is hard. A community: trees, bushes = weights of the kit's species (FloraKit.TREES, FloraKit.BUSHES); flowers = [kind (daisy, poppy, umbel, lupin, aster), petal colour, weight]: a drift is one of these, so keep each community to a few calm colours of the olive world (no lime, nothing over saturation 0.6); bush_petal = the flowering bush's (bush_b) colour. Numbers (1 = the kit as before regions): tree_k, bush_k, flower_k = how many tree, bush and flower spots a cell has; grass_h = grass height; grass_k = share of grass spots that grow (at most 1: sparse); tall_k = seed-head clumps; fern_k, moss_k = ferns, moss; dry = leaf colour toward dry straw (0 green .. 1 tan).",
+    "blend_m": 320,
+    "edge_rings": 3,
+    "default": "meadow",
+    "towns": {"oldtown": "meadow", "suburb": "garden", "harbour": "garden", "industrial": "pioneer", "downtown": "upland"},
+    "biomes": {"fungal_marsh": "marsh", "sunken_city": "marsh", "dust_dunes": "dry", "dust_flats": "dry", "frostcap": "frost", "frozen_port": "frost"},
+    "communities": {
+     "meadow": {
+      "_doc": "Old town: oaks and a wildflower meadow.",
+      "trees": {"oak": 5, "birch": 2, "blossom": 1, "pine": 1},
+      "bushes": {"bush_c": 3, "bush_a": 2, "bush_b": 1},
+      "bush_petal": "#ecd9d4",
+      "flowers": [["daisy", "#efe9d6", 3], ["umbel", "#efe9d6", 2], ["daisy", "#e9cf6a", 2], ["poppy", "#cc7a5a", 2], ["aster", "#a59fcf", 1], ["lupin", "#9fb2d4", 1]],
+      "tree_k": 1.0,
+      "bush_k": 1.0,
+      "flower_k": 1.2,
+      "grass_h": 1.05,
+      "grass_k": 1.0,
+      "tall_k": 1.0,
+      "fern_k": 0.8,
+      "moss_k": 1.0,
+      "dry": 0.05
+     },
+     "garden": {
+      "_doc": "Suburb and shore: blossom and oak, hedges, flower drifts round the old gardens.",
+      "trees": {"blossom": 4, "oak": 3, "birch": 1},
+      "bushes": {"bush_b": 3, "bush_a": 3, "bush_c": 1},
+      "bush_petal": "#e6c6cc",
+      "flowers": [["lupin", "#a59fcf", 2], ["daisy", "#efe9d6", 2], ["aster", "#dfa9b4", 2], ["poppy", "#e0a070", 1], ["umbel", "#efe9d6", 1], ["lupin", "#dfa9b4", 1]],
+      "tree_k": 0.9,
+      "bush_k": 1.5,
+      "flower_k": 1.45,
+      "grass_h": 0.9,
+      "grass_k": 1.0,
+      "tall_k": 0.6,
+      "fern_k": 0.6,
+      "moss_k": 0.8,
+      "dry": 0.0
+     },
+     "pioneer": {
+      "_doc": "Industrial yards: birch and pioneer scrub, tall seed-head grass, few flowers.",
+      "trees": {"birch": 6, "pine": 1, "oak": 1},
+      "bushes": {"bush_a": 2, "bush_c": 2},
+      "bush_petal": "#e9dccb",
+      "flowers": [["umbel", "#efe9d6", 2], ["daisy", "#d8bb5a", 2], ["lupin", "#c08aa8", 1]],
+      "tree_k": 0.85,
+      "bush_k": 1.2,
+      "flower_k": 0.45,
+      "grass_h": 1.15,
+      "grass_k": 0.95,
+      "tall_k": 2.2,
+      "fern_k": 0.6,
+      "moss_k": 1.5,
+      "dry": 0.3
+     },
+     "upland": {
+      "_doc": "Downtown heights: pines, hardy short grass, small pale flowers.",
+      "trees": {"pine": 5, "birch": 2, "oak": 1},
+      "bushes": {"bush_c": 2, "bush_a": 1},
+      "bush_petal": "#e9dccb",
+      "flowers": [["aster", "#9fb2d4", 2], ["daisy", "#efe9d6", 2], ["daisy", "#e9cf6a", 1]],
+      "tree_k": 0.9,
+      "bush_k": 0.8,
+      "flower_k": 0.6,
+      "grass_h": 0.7,
+      "grass_k": 1.0,
+      "tall_k": 0.5,
+      "fern_k": 0.6,
+      "moss_k": 1.3,
+      "dry": 0.12
+     },
+     "marsh": {
+      "_doc": "Marsh land: ferns and tall grass, a few birches, meadowsweet and loosestrife.",
+      "trees": {"birch": 3, "oak": 1},
+      "bushes": {"bush_a": 2, "bush_c": 1},
+      "bush_petal": "#e9dccb",
+      "flowers": [["umbel", "#efe9d6", 3], ["lupin", "#c08aa8", 2], ["daisy", "#e9cf6a", 1]],
+      "tree_k": 0.6,
+      "bush_k": 0.9,
+      "flower_k": 0.75,
+      "grass_h": 1.3,
+      "grass_k": 1.0,
+      "tall_k": 2.5,
+      "fern_k": 2.4,
+      "moss_k": 1.3,
+      "dry": 0.0
+     },
+     "dry": {
+      "_doc": "Dust land: sparse dry tan-green grass, a few pines, ochre flowers.",
+      "trees": {"pine": 2, "birch": 1, "oak": 1},
+      "bushes": {"bush_c": 1, "bush_a": 1},
+      "bush_petal": "#e9dccb",
+      "flowers": [["daisy", "#c69c55", 2], ["aster", "#efe9d6", 1]],
+      "tree_k": 0.45,
+      "bush_k": 0.6,
+      "flower_k": 0.45,
+      "grass_h": 0.8,
+      "grass_k": 0.6,
+      "tall_k": 1.3,
+      "fern_k": 0.2,
+      "moss_k": 0.6,
+      "dry": 0.75
+     },
+     "frost": {
+      "_doc": "Frost land: pines, moss, short grass, very few flowers.",
+      "trees": {"pine": 6, "birch": 2},
+      "bushes": {"bush_c": 1},
+      "bush_petal": "#e9dccb",
+      "flowers": [["aster", "#efe9d6", 1], ["daisy", "#efe9d6", 1]],
+      "tree_k": 0.8,
+      "bush_k": 0.5,
+      "flower_k": 0.35,
+      "grass_h": 0.7,
+      "grass_k": 0.8,
+      "tall_k": 0.6,
+      "fern_k": 0.5,
+      "moss_k": 2.0,
+      "dry": 0.2
+     }
+    }
    }
   },
-  "verdance": {},
-  "testworld": {"_doc": "[v7planet] Dev stub planet (docs/NEW_PLANET.md): only what differs from _default.", "ground": {"grow_s": 120, "petals": ["#ffd27a", "#ff9e5e", "#f4f1e8"]}, "flutter": {"colors": ["#ffcf6b", "#ffffff"]}}
+  "verdance": {
+   "flora": {
+    "_doc": "Verdance's bases (data/planets.json verdance.hubs ids).",
+    "hubs": {
+     "landing_yard": "meadow",
+     "garden_row": "garden",
+     "gantry_works": "pioneer",
+     "signal_heights": "upland",
+     "fairground": "meadow",
+     "stack_works": "pioneer",
+     "bus_depot": "meadow",
+     "crane_court": "upland",
+     "tank_hill": "garden",
+     "lake_light": "garden"
+    }
+   }
+  },
+  "testworld": {
+   "_doc": "[v7planet] Dev stub planet (docs/NEW_PLANET.md): only what differs from _default.",
+   "ground": {
+    "grow_s": 120,
+    "petals": ["#ffd27a", "#ff9e5e", "#f4f1e8"]
+   },
+   "flutter": {
+    "colors": ["#ffcf6b", "#ffffff"]
+   }
+  }
  }
 }

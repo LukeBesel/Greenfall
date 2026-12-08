@@ -22,6 +22,11 @@ extends Node3D
 ## cells of Lumi (full blades within GRASS_NEAR, cards beyond); bushes and trees out to `_far`
 ## rings, low-detail past the near rings. Built a few cells a frame under a time budget and touched
 ## again only when that cell's green or its distance band changes.
+## [regions] What grows where: each part of the planet has its own plant community (the nearest
+## base's, or the marsh, dust or frost land's; plants/flora_regions.gd, data/life.json "flora"):
+## its trees, bushes, flower drifts and petal colours, grass height and how dry its leaves are.
+## Communities blend at their edges, patch by patch. Flowers come in drifts a few metres across
+## that open from their middle as a cell goes from Blooming to Thriving.
 
 ## Green a cell grows to, per hex level 0..5 (a clean cell that HexLevels doesn't track counts as 1).
 ## These come from data/life.json "ground" (core/life_cfg.gd); the values here are the fallbacks.
@@ -73,6 +78,8 @@ var _zone: Dictionary = {}  # cell in range -> 0 (round Lumi), 1 (near), 2 (far:
 var _site_of: Dictionary = {}
 var _shown: Dictionary = {}  # cell -> small plants standing on it
 var _dev_k: float = 1.0  # dev (--life-green=F): every target times F, to look at an early stage
+var regions: FloraRegions  # [regions] the plant communities (set up from data/life.json "flora")
+var _region: Dictionary = {}  # cell in range -> its region (FloraRegions.region)
 
 
 # --- The mask: the same value noise as the ground shader --------------------------------------
@@ -162,6 +169,11 @@ func setup(p_world: Node, globe: OrbitPlanet) -> void:
 	for s: Dictionary in globe.sites:
 		for c: int in s["cells"]:
 			_site_of[c] = int(s["index"])
+	regions = FloraRegions.from_cfg(LifeCfg.section("flora"))
+	regions.radius = terrain.R
+	for s: Dictionary in globe.sites:
+		var e: Dictionary = HubPlan.entry(LifeCfg.planet_id, int(s["index"]))
+		regions.add_hub(grid.centers[int(s["cell"])], str(e.get("id", "")), str(e.get("town", "")))
 	seed_all()
 	cells.cell_changed.connect(_on_cell)
 	cells.green_changed.connect(_on_green)
@@ -247,10 +259,13 @@ const GRASS_NEAR: int = 2
 ## Rings of cells that carry bushes and trees, per quality preset.
 const FAR_RINGS: Array[int] = [9, 11, 13, 14]
 const PIONEERS: int = 8  # moss, weeds and ferns per cell
-## [light] Which species an area grows (indices into FloraKit.TREES: birch, oak, pine, blossom):
-## green woods with a blossom tree now and then (one pick in four was blossom: a pink-white wood).
-const TREE_MIX: Array[int] = [0, 1, 2, 1, 0, 2, 3, 1]
+## [regions] Which species, bushes and flowers an area grows comes from its community
+## (FloraRegions); the old one fixed planet-wide tree mix is the "meadow" community's now.
 const YELLOW := Color(1.0, 0.82, 0.22)
+## [regions] A flower drift: its spots lie within this share of the cell's radius of its middle.
+const DRIFT_R: float = 0.34
+## Most flower spots a community asks for, per FLOWER_SHARE (sizes the flower batches).
+const FLOWER_K_MAX: float = 1.6
 const ZERO := Transform3D(Basis(Vector3.ZERO, Vector3.ZERO, Vector3.ZERO), Vector3.ZERO)
 
 
@@ -267,16 +282,17 @@ func _build_meshes() -> void:
 	_kind("grass_a", close * _per, mat, false)
 	_kind("grass_lod", near * _per, mat, false)
 	@warning_ignore("integer_division")
-	_kind("grass_b", near * (_per / 4 + 2), mat, false)
+	_kind("grass_b", near * (_per / 2 + 2), mat, false)  # [regions] seed heads: up to half the clumps (marsh, yards)
 	for nm: String in ["moss", "weed", "fern"]:
 		_kind(nm, near * PIONEERS, mat, false)
 	for nm: String in FloraKit.FLOWERS:
-		_kind(nm, near * _fper, mat, false)
+		_kind(nm, near * int(ceil(_fper * FLOWER_K_MAX)), mat, false)
+	var fade: ShaderMaterial = FloraKit.material_near_fade()  # [regions] crowns thin out in front of the camera
 	for nm: String in FloraKit.BUSHES:
-		_kind(nm, far * 2, mat, true)
+		_kind(nm, far * 3, fade, true)
 	for sp: int in FloraKit.TREES.size():
 		for age: int in 3:
-			_kind(FloraKit.tree(sp, age, false), (near + 12) * 2 if age > 0 else far * 2, mat, age > 0)
+			_kind(FloraKit.tree(sp, age, false), (near + 12) * 2 if age > 0 else far * 2, fade, age > 0)
 			if age > 0:
 				_kind(FloraKit.tree(sp, age, true), far * 2, mat, true)
 
@@ -338,6 +354,9 @@ func _track() -> void:
 	for j: int in _cache.keys():
 		if not now.has(j):
 			_cache.erase(j)
+	for j: int in _region.keys():
+		if not now.has(j):
+			_region.erase(j)
 
 
 func _on_green(i: int) -> void:
@@ -408,6 +427,37 @@ func _spot_ok(c: int, p: Vector3, towns: Array, slots: PackedInt32Array, garden:
 	return true
 
 
+## [regions] A cell's plant community weights and blended numbers (FloraRegions.region): the nearest
+## bases' communities, and a marsh, dust or frost community by that land's share of the cells round it.
+func region_of(c: int) -> Dictionary:
+	var r: Variant = _region.get(c)
+	if r != null:
+		return r
+	if regions == null:
+		regions = FloraRegions.from_cfg(LifeCfg.section("flora"))
+	var share: Dictionary = {}
+	if grid != null and regions.edge_rings > 0 and not regions.biome_comm.is_empty():
+		var land: int = 0
+		for n: int in grid.cells_around(c, regions.edge_rings):
+			if cells.state[n] == 5:
+				continue
+			land += 1
+			var b: int = cells.biome[n]
+			if regions.biome_comm.has(b):
+				share[b] = int(share.get(b, 0)) + 1
+		for b: Variant in share:
+			share[b] = float(share[b]) / float(maxi(land, 1))
+	var reg: Dictionary = regions.region(regions.weights(grid.centers[c] if grid != null else Vector3.UP, share))
+	_region[c] = reg
+	return reg
+
+
+## [regions] Which of the cell's communities a spot at `p` takes: a slow noise (patches some tens of
+## metres across, so a border between two is a ragged mix of patches) with a little per-spot jitter.
+static func comm_u(p: Vector3, rr: float) -> float:
+	return clampf(vnoise(p * 0.021 + Vector3(5.1, -2.3, 8.7)) * 1.7 - 0.35 + (rr - 0.5) * 0.2, 0.0, 0.999)
+
+
 ## The cell's spots: per spot its class, a full-size transform on the ground (local up from the
 ## spot's own direction: the world is a sphere), the mask there and a random. Classes come in a
 ## fixed order from one seeded generator (trees, bushes, then the small plants), so a far cell
@@ -422,22 +472,30 @@ func _make_cache(c: int, small: bool, deadline_us: int = 0x7FFFFFFFFFFFFFFF) -> 
 		var r0 := RandomNumberGenerator.new()
 		r0.seed = c * 7919 + 13
 		var x0: Array[Transform3D] = []
-		var n_tree: int = (1 if r0.randf() < 0.62 else 0) + (1 if r0.randf() < 0.2 else 0)
-		var n_bush: int = int(r0.randf() * 2.7)
+		# [regions] how many of each the cell has follows its community (1 = the kit as before)
+		var rk: Dictionary = region_of(c)["k"]
+		var tk: float = clampf(float(rk["tree_k"]), 0.0, 1.5)
+		var n_tree: int = (1 if r0.randf() < 0.62 * tk else 0) + (1 if r0.randf() < 0.2 * tk else 0)
+		var n_bush: int = int(r0.randf() * 2.7 * clampf(float(rk["bush_k"]), 0.0, 1.6))
 		# three drift centres for the flowers of this cell (tangent metres from its middle)
 		var d0 := PackedVector2Array()
+		var dp := PackedVector3Array()
+		var up0: Vector3 = grid.centers[c]
+		var f0: Basis = SphereGrid.frame(up0)
 		for k: int in 3:
 			var da: float = r0.randf() * TAU
-			d0.append(Vector2(cos(da), sin(da)) * sqrt(r0.randf()) * hex_r * 0.75)
+			var dv: Vector2 = Vector2(cos(da), sin(da)) * sqrt(r0.randf()) * hex_r * 0.6
+			d0.append(dv)
+			dp.append(terrain.ground((up0 + (f0.x * dv.x + f0.z * dv.y) / terrain.R).normalized()))
+		var moss_n: int = clampi(int(round(3.0 * float(rk["moss_k"]))), 0, 6)
+		var fern_n: int = clampi(int(round(2.0 * float(rk["fern_k"]))), 0, 5)
+		var weed_n: int = clampi(PIONEERS - moss_n - fern_n, 1, 3)
 		@warning_ignore("integer_division")
-		var moss_n: int = PIONEERS * 3 / 8
-		@warning_ignore("integer_division")
-		var fern_n: int = PIONEERS / 4
-		@warning_ignore("integer_division")
-		var tall_n: int = _per / 5
+		var tall_n: int = clampi(int(round(float(_per / 5) * float(rk["tall_k"]))), 0, _per / 2)
+		var flower_n: int = clampi(int(round(_fper * float(rk["flower_k"]))), 0, int(ceil(_fper * FLOWER_K_MAX)))
 		e = {"xf": x0, "m": PackedFloat32Array(), "rnd": PackedFloat32Array(), "cls": PackedByteArray(), "slots": slots.size(), "rng": r0,
-			"plan": [[C_TREE, n_tree], [C_BUSH, n_bush], [C_FLOWER, _fper], [C_MOSS, moss_n], [C_WEED, PIONEERS - moss_n - fern_n], [C_FERN, fern_n], [C_TALL, tall_n], [C_GRASS, _per - tall_n]],
-			"phase": 0, "made": 0, "attempt": 0, "drifts": d0, "done": false, "small": false}
+			"plan": [[C_TREE, n_tree], [C_BUSH, n_bush], [C_FLOWER, flower_n], [C_MOSS, moss_n], [C_WEED, weed_n], [C_FERN, fern_n], [C_TALL, tall_n], [C_GRASS, _per - tall_n]],
+			"phase": 0, "made": 0, "attempt": 0, "drifts": d0, "dpos": dp, "done": false, "small": false}
 	var in_town: bool = cells.has_flag(c, SphereCells.F_SITE)
 	var towns: Array = garden._towns() if garden and in_town else []
 	var rng: RandomNumberGenerator = e["rng"]
@@ -470,8 +528,8 @@ func _make_cache(c: int, small: bool, deadline_us: int = 0x7FFFFFFFFFFFFFFF) -> 
 		var size: float = rng.randf_range(0.75, 1.25)
 		var rr: float = rng.randf()
 		var off := Vector2(cos(a), sin(a)) * r
-		if cl == C_FLOWER:  # a drift: close round one of the cell's centres
-			off = drifts[int(e["attempt"]) % drifts.size()] + Vector2(cos(a), sin(a)) * r * 0.26
+		if cl == C_FLOWER:  # a drift round one of the cell's centres, thicker in its middle
+			off = drifts[int(e["attempt"]) % drifts.size()] + Vector2(cos(a), sin(a)) * pow(r / hex_r, 1.5) * hex_r * DRIFT_R
 		elif cl == C_TREE or cl == C_BUSH:
 			off *= 0.8  # woody plants keep off the cell's rim (a restored cell's light seams run there)
 		var d: Vector3 = (up + (f.x * off.x + f.z * off.y) / terrain.R).normalized()
@@ -511,6 +569,14 @@ static func _area_pick(p: Vector3, freq: float, salt: float, n: int, rr: float) 
 	return (i + 1 + int(rr * 97.0) % maxi(n - 1, 1)) % n if fmod(rr * 13.0, 1.0) < 0.14 else i
 
 
+## [regions] The plant's random (0..1) and its land's dryness in one number for the shader
+## (plants/flora.gdshader: the whole part is dryness in eighths, dithered by the random so a
+## dryness between two steps comes out as a mix of the two, not a step at a cell's edge).
+static func pack_rnd(rr: float, dry: float) -> float:
+	var lv: int = clampi(int(floor(clampf(dry, 0.0, 1.0) * 8.0 + fmod(rr * 17.31, 1.0))), 0, 8)
+	return float(lv) + minf(rr, 0.99)
+
+
 ## Writes a cell's plants. Returns false when its spot search ran out of time (it goes on next frame).
 func _write_block(c: int, deadline_us: int = 0x7FFFFFFFFFFFFFFF) -> bool:
 	var g: float = float(cells.green[c]) / 255.0
@@ -541,6 +607,27 @@ func _write_block(c: int, deadline_us: int = 0x7FFFFFFFFFFFFFFF) -> bool:
 	var bloom: float = smoothstep(2.3, 3.0, st)    # flowers, taller grass
 	var lush: float = smoothstep(3.3, 4.0, st)     # ferns, tall clumps, young trees
 	var thrive: float = smoothstep(4.3, 5.0, st)   # grown trees
+	# [regions] the cell's communities, and how far its flower drifts have opened
+	var reg: Dictionary = region_of(c)
+	var rk: Dictionary = reg["k"]
+	var comms: Array[Dictionary] = regions.comms
+	var ids: PackedInt32Array = reg["ids"]
+	var cm0: Dictionary = comms[ids[0]]
+	var single: bool = ids.size() == 1
+	var dpos: PackedVector3Array = e.get("dpos", PackedVector3Array())
+	# Blooming opens the first drifts (the stage frame at 0.36 showed next to none), Lush most of them
+	var bloom_open: float = (0.46 * bloom + 0.17 * lush + 0.07 * thrive) * clampf(0.55 + 0.45 * float(rk["flower_k"]), 0.6, 1.15)
+	# per drift: how far it has opened (many stay shut), its community and its kind and colour
+	var d_open := PackedFloat32Array()
+	var d_comm: Array[Dictionary] = []
+	var d_pick := PackedInt32Array()
+	if bloom > 0.0:
+		for q: int in dpos.size():
+			var act: float = clampf(vnoise(dpos[q] * 0.03 + Vector3(7.7, 1.3, -4.1)) * 1.6 - 0.3, 0.0, 1.0)
+			d_open.append(clampf((bloom_open - act) * 2.2, 0.0, 1.0))
+			var fc: Dictionary = cm0 if single else comms[FloraRegions.pick(reg, comm_u(dpos[q], 0.5))]
+			d_comm.append(fc)
+			d_pick.append(_area_pick(dpos[q], 0.045, 3.1, (fc["flowers"] as Array).size(), 0.5))
 	for j: int in xf.size():
 		var cl: int = cls[j]
 		if not small and cl > C_BUSH:
@@ -552,32 +639,51 @@ func _write_block(c: int, deadline_us: int = 0x7FFFFFFFFFFFFFFF) -> bool:
 		var nm: String = ""
 		var sc := Vector3.ONE
 		var tint := Color.WHITE
+		var cm: Dictionary = cm0 if single or cl == C_FLOWER else comms[FloraRegions.pick(reg, comm_u(o, rr))]
 		match cl:
 			C_GRASS:
 				var s: float = smoothstep(0.0, 0.25, k)
-				if s <= 0.0:
+				if s <= 0.0 or fmod(rr * 3.7, 1.0) >= float(cm["grass_k"]):  # dry land: sparse
 					continue
 				nm = "grass_a" if zone == 0 else "grass_lod"
 				# young and thin at Clean, a short even lawn at Grassy, longer from Blooming on
 				var w: float = (0.6 + 0.3 * s) * (0.8 + 0.5 * rr) * lerpf(0.7, 1.0, lawn)
-				var h: float = (0.16 + 0.2 * s) * lerpf(0.8, 1.0, lawn) * (1.0 + 0.45 * bloom + 0.35 * lush) * (0.7 + 0.6 * rr * rr)
+				var h: float = (0.16 + 0.2 * s) * lerpf(0.8, 1.0, lawn) * (1.0 + 0.45 * bloom + 0.35 * lush) * (0.7 + 0.6 * rr * rr) * float(cm["grass_h"])
 				sc = Vector3(w, h, w)
 			C_TALL:
 				var s: float = smoothstep(0.02, 0.3, k) * maxf(bloom * 0.6, lush)  # seed heads: a few at Blooming, all at Lush
 				if s <= 0.0 or (lush < 1.0 and rr > 0.35 + 0.65 * lush):
 					continue
 				nm = "grass_b" if zone == 0 or rr < 0.6 else "grass_lod"
-				var h: float = (0.4 + 0.45 * s) * gg * (0.8 + 0.4 * rr)
+				var h: float = (0.4 + 0.45 * s) * gg * (0.8 + 0.4 * rr) * lerpf(1.0, float(cm["grass_h"]), 0.7)
 				sc = Vector3(0.7, h, 0.7) if nm == "grass_b" else Vector3(0.7, h * 0.75, 0.7)
 			C_FLOWER:
-				# small and few (the art direction): a third of the spots at Blooming, two thirds from Lush
+				# [regions] drifts, not confetti: a drift is one kind and colour of its community (a stray
+				# now and then), opens from its middle as the cell blooms, and many drifts stay shut, so
+				# Blooming land is grass with a few soft patches of flowers and Thriving land has more
 				var s: float = smoothstep(0.1, 0.4, k) * bloom
-				if s <= 0.0 or fmod(rr * 7.0, 1.0) > 0.34 + 0.33 * lush:
+				if s <= 0.0 or d_open.is_empty():
 					continue
-				var kind: int = _area_pick(o, 0.045, 3.1, FloraKit.FLOWERS.size(), rr)
+				var di: int = 0
+				var dd: float = INF
+				for q: int in dpos.size():
+					var dq: float = o.distance_squared_to(dpos[q])
+					if dq < dd:
+						dd = dq
+						di = q
+				var dn: float = sqrt(dd) / (hex_r * DRIFT_R)
+				if dn > d_open[di] + (fmod(rr * 11.0, 1.0) - 0.5) * 0.2:
+					continue
+				cm = d_comm[di]
+				var fl: Array = cm["flowers"]
+				var fi: int = d_pick[di]
+				if fl.size() > 1 and fmod(rr * 13.0, 1.0) < 0.12:  # a stray of another kind in the drift
+					fi = (fi + 1 + int(rr * 97.0) % (fl.size() - 1)) % fl.size()
+				var fe: Array = fl[fi]
+				var kind: int = fe[0]
 				nm = FloraKit.FLOWERS[kind]
-				tint = PETALS[(_area_pick(o, 0.06, 9.7, PETALS.size(), rr) + kind) % PETALS.size()]
-				var fs: float = (0.4 + 0.6 * s) * (0.6 if kind != 3 else 0.85)
+				tint = fe[1]
+				var fs: float = (0.5 + 0.5 * s) * (0.74 if kind != 3 else 0.92) * (0.85 + 0.3 * fmod(rr * 5.1, 1.0)) * (1.0 - 0.25 * clampf(dn, 0.0, 1.0))
 				sc = Vector3(fs, fs, fs)
 			C_MOSS:
 				var s: float = smoothstep(-0.45, -0.2, k) * smoothstep(0.0, 0.08, g)
@@ -604,8 +710,9 @@ func _write_block(c: int, deadline_us: int = 0x7FFFFFFFFFFFFFFF) -> bool:
 				var s: float = smoothstep(0.3, 0.7, k) * maxf(bloom * 0.55, lush)
 				if s <= 0.0:
 					continue
-				nm = FloraKit.BUSHES[_area_pick(o, 0.03, 5.3, FloraKit.BUSHES.size(), rr)]
-				tint = PETALS[0].lerp(PETALS[2 % PETALS.size()], fmod(rr * 5.0, 1.0))
+				var bl: PackedStringArray = cm["bushes"]
+				nm = bl[_area_pick(o, 0.03, 5.3, bl.size(), rr)]
+				tint = PETALS[0].lerp(cm["bush_petal"], 0.4 + 0.6 * fmod(rr * 5.0, 1.0))
 				var bs: float = 0.35 + 0.65 * s
 				sc = Vector3(bs, bs, bs)
 			C_TREE:
@@ -615,7 +722,8 @@ func _write_block(c: int, deadline_us: int = 0x7FFFFFFFFFFFFFFF) -> bool:
 				if age < 0:
 					continue
 				var into: float = [smoothstep(2.7, 3.4, st), lush, thrive][age]
-				nm = FloraKit.tree(TREE_MIX[_area_pick(o, 0.012, 1.7, TREE_MIX.size(), rr)], age, zone > 0)
+				var tl: PackedInt32Array = cm["trees"]
+				nm = FloraKit.tree(tl[_area_pick(o, 0.012, 1.7, tl.size(), rr)], age, zone > 0)
 				tint = Color(1.0, 0.82, 0.9).lerp(Color(1.0, 0.97, 0.94), fmod(rr * 3.0, 1.0))
 				var ts: float = [0.5, 0.62, 0.72][age] + [0.5, 0.38, 0.28][age] * into
 				sc = Vector3(ts, ts, ts)
@@ -643,7 +751,7 @@ func _write_block(c: int, deadline_us: int = 0x7FFFFFFFFFFFFFFF) -> bool:
 		used[ki] = mine
 		var mm: MultiMesh = kd["mm"]
 		mm.set_instance_transform(slot, Transform3D(t.basis * Basis.from_scale(sc), o))
-		mm.set_instance_custom_data(slot, Color(tint.r, tint.g, tint.b, rr))
+		mm.set_instance_custom_data(slot, Color(tint.r, tint.g, tint.b, pack_rnd(rr, float(cm["dry"]))))
 		if cl > C_BUSH:
 			shown += 1
 	for ki: int in old:  # what the cell no longer needs
