@@ -434,6 +434,25 @@ func _open_set_letter() -> void:
 	(dv as DocumentView).show_doc(doc)
 
 
+func _dev_frame(patch: Node3D, at: Vector3) -> void:
+	var so: Node = world.get("orbit")
+	var cam: Variant = so.get("cam") if so else null
+	var u: Vector3 = OrbitUp.up(patch.global_position)
+	var to: Vector3 = at - patch.global_position
+	to = (to - u * to.dot(u)).normalized()
+	var mot: Variant = patch.get("sphere_motor")
+	if mot:
+		(mot as SphereMotor).face(patch, to)
+	if cam is SphereCam:
+		var a: PackedStringArray = DevHooks.get_s("treasure-cam", "4.5,-0.5").split(",")
+		var back: Vector3 = -to.rotated(u, 0.4)
+		(cam as SphereCam).frame = Basis(u.cross(back).normalized(), u, back)
+		(cam as SphereCam).distance = float(a[0])
+		if a.size() > 1:
+			(cam as SphereCam).pitch = float(a[1])
+		(cam as SphereCam).snap()
+
+
 func _dev_shelf() -> void:
 	if DevHooks.has("treasure-sample"):  # dev: --treasure-sample=N marks the first N treasures of this planet found
 		for d: Dictionary in list(planet).slice(0, int(DevHooks.get_f("treasure-sample", 3))):
@@ -459,6 +478,8 @@ func _dev_go(id: String) -> void:
 		var side: Vector3 = n.global_transform.basis.z.normalized()
 		side = (side - up * side.dot(up)).normalized()
 		patch.global_position = n.global_position + side * DevHooks.get_f("treasure-dist", 1.6) + up * 0.2
+		if DevHooks.has("treasure-cam"):  # dev: --treasure-cam=D,P frames Lumi and the find from behind (clips)
+			_dev_frame(patch, n.global_position)
 		print("[treasures] dev: Lumi by %s at %s (shown %s)" % [e["id"], str(n.global_position), str(n.visible)])
 		if DevHooks.has("treasure-use") and _dev_use.is_empty():
 			_dev_use = e
