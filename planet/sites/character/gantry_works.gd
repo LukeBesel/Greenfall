@@ -17,7 +17,7 @@ const PAL: Dictionary = {
 	"main": "#d29a22", "broken_main": "#8f7341",   # crane yellow
 	"accent": "#5f6d68", "broken_accent": "#4f5551",  # shed cladding, grey-green
 	"oxide": "#8a3d27", "primer": "#77797a", "timber": "#5e4630", "wagon": "#4a3b34",
-	"roof": "#3f4644", "door": "#9b8a62",
+	"roof": "#3f4644", "door": "#9b8a62", "line": "#c8a03a",
 }
 
 var _yard: Vector2i = Vector2i(99, 99)
@@ -25,6 +25,7 @@ var _wagon: Vector2i = Vector2i(99, 99)
 var _shed: Vector2i = Vector2i(99, 99)
 var _shed_dir: int = 1
 var _meshes: Array[MeshInstance3D] = []
+var _slab: MeshInstance3D  # the works' own concrete: darker, oil-stained (reads from the rocket)
 var _broken_only: Array[Node3D] = []
 var _restored_only: Array[Node3D] = []
 var _lights: Array[OmniLight3D] = []
@@ -106,7 +107,11 @@ func build(c: BaseCharacter) -> void:
 			continue
 		var r: Rect2 = _rect(c, k)
 		slab.box("concrete", Vector3(r.size.x, 0.06, r.size.y), Transform3D(Basis(), Vector3(r.get_center().x - yc.x, 0.0, r.get_center().y - yc.y)), 0.02)
-	_kit(c, slab, BaseCharacter.at(yc))
+	# Painted lines: the crane's travel zone inside each rail, a walkway along the track.
+	for sx: float in [-1.0, 1.0]:
+		slab.box("paint:line", Vector3(0.16, 0.02, yr.size.y - 0.6), Transform3D(Basis(), Vector3(sx * (SPAN * 0.5 - 1.1), 0.035, 0)), 0.0)
+		slab.box("paint:line", Vector3(0.12, 0.02, yr.size.y - 0.6), Transform3D(Basis(), Vector3(sx * 2.6, 0.035, 0)), 0.0)
+	_slab = _kit(c, slab, BaseCharacter.at(yc))
 	await BuildBudget.check("site:character")
 	_track(c, yr)
 	await BuildBudget.check("site:character")
@@ -116,6 +121,7 @@ func build(c: BaseCharacter) -> void:
 	await BuildBudget.check("site:character")
 	if _wagon.x != 99:
 		_wagons(c, yr)
+		_plates(c, _rect(c, _wagon), false)
 	await BuildBudget.check("site:character")
 	if _shed.x != 99:
 		_fab_shed(c, _rect(c, _shed))
@@ -274,9 +280,9 @@ func _plate_stack(b: KitMesh.Builder, at: Vector3, n: int, l: float, w: float, k
 		b.box(k2, Vector3(w, 0.1, l), Transform3D(Basis(Vector3.UP, b.rng.randf_range(-0.03, 0.03)), at + j + Vector3(0, 0.27 + float(i) * 0.105, 0)), 0.015)
 
 
-func _plates(c: BaseCharacter, yr: Rect2) -> void:
+func _plates(c: BaseCharacter, yr: Rect2, hull: bool = true) -> void:
 	var yc: Vector2 = yr.get_center()
-	var b := _new(c.hub_index * 13 + 6)
+	var b := _new(c.hub_index * 13 + 6 + int(absf(yr.position.y)))
 	var spots: Array = [
 		[Vector2(-5.6, -5.2), 9, "paint:oxide"], [Vector2(5.6, -5.2), 7, "paint:primer"],
 		[Vector2(-5.6, 4.6), 12, "paint:primer"], [Vector2(5.6, 4.6), 5, "paint:oxide"],
@@ -290,6 +296,8 @@ func _plates(c: BaseCharacter, yr: Rect2) -> void:
 		_plate_stack(b, Vector3(p.x, 0.03, p.y), n, 6.0, 2.2, s[2])
 		c.solid(Vector3(yc.x + p.x, 0, yc.y + p.y), Vector3(2.6, 0.3 + n * 0.105, 6.2))
 	_kit(c, b, BaseCharacter.at(yc))
+	if not hull:
+		return
 	# A curved hull section on a timber cradle, in the shed's corner of the yard.
 	var hp := yc + Vector2(-_shed_dir * 7.0, 8.4 * (1.0 if yc.y < 0.0 else -1.0))
 	var hr := Rect2(hp - Vector2(2.4, 3.6), Vector2(4.8, 7.2))
@@ -467,6 +475,8 @@ func set_state(_c: BaseCharacter, state: String, level: int) -> void:
 	for mi: MeshInstance3D in _meshes:
 		if is_instance_valid(mi):
 			KitMat.apply(mi, state, powered, PAL)
+	if is_instance_valid(_slab):
+		_slab.set_surface_override_material(0, KitMat.concrete(state, Color(0.36, 0.355, 0.34)))
 	for n: Node3D in _broken_only:
 		if is_instance_valid(n):
 			n.visible = state == "broken"

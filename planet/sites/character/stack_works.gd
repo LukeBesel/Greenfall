@@ -22,6 +22,7 @@ var _proc: Vector2i = Vector2i(99, 99)
 var _tanks: Vector2i = Vector2i(99, 99)
 var _bullets: Vector2i = Vector2i(99, 99)
 var _meshes: Array[MeshInstance3D] = []
+var _slab: MeshInstance3D  # the works' own concrete: darker, oil-stained (reads from the rocket)
 var _broken_only: Array[Node3D] = []
 var _restored_only: Array[Node3D] = []
 var _lights: Array[OmniLight3D] = []
@@ -99,7 +100,7 @@ func build(c: BaseCharacter) -> void:
 			continue
 		var r: Rect2 = _rect(c, k)
 		slab.box("concrete", Vector3(r.size.x, 0.06, r.size.y), Transform3D(Basis(), Vector3(r.get_center().x - pr.get_center().x, 0.0, r.get_center().y - pr.get_center().y)), 0.02)
-	_kit(c, slab, BaseCharacter.at(pr.get_center()))
+	_slab = _kit(c, slab, BaseCharacter.at(pr.get_center()))
 	await BuildBudget.check("site:character")
 	_process(c, pr)
 	await BuildBudget.check("site:character")
@@ -377,6 +378,8 @@ func set_state(_c: BaseCharacter, state: String, level: int) -> void:
 	for mi: MeshInstance3D in _meshes:
 		if is_instance_valid(mi):
 			KitMat.apply(mi, state, powered, PAL)
+	if is_instance_valid(_slab):
+		_slab.set_surface_override_material(0, KitMat.concrete(state, Color(0.33, 0.335, 0.33)))
 	for n: Node3D in _broken_only:
 		if is_instance_valid(n):
 			n.visible = state == "broken"

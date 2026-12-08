@@ -29,25 +29,22 @@ var _lights: Array[OmniLight3D] = []
 
 
 func plan(c: BaseCharacter) -> void:
-	# South of the yard first: the crane tops 35 m there, clear of the rocket pad on the north side.
-	var opts: Array = [
-		[Vector2i(1, 1), Vector2i(2, 1)], [Vector2i(-1, 1), Vector2i(-2, 1)],
-		[Vector2i(1, 1), Vector2i(1, 2)], [Vector2i(-1, 1), Vector2i(-1, 2)],
-		[Vector2i(1, -1), Vector2i(2, -1)], [Vector2i(-1, -1), Vector2i(-2, -1)],
-	]
-	for o: Array in opts:
-		if _ok_block(c, o[0]) and _ok_block(c, o[1]):
-			_a = o[0]
-			_b = o[1]
+	# Site A (the tall crane, an eight-floor frame) south of the yard, clear of the rocket pad on the
+	# north side; site B (a lower crane, a four-floor frame, the huts) north, in the play view.
+	for k: Vector2i in [Vector2i(1, 1), Vector2i(-1, 1), Vector2i(1, 2), Vector2i(-1, 2), Vector2i(2, 1), Vector2i(-2, 1)]:
+		if _ok_block(c, k):
+			_a = k
+			break
+	for k2: Vector2i in [Vector2i(1, -1), Vector2i(-1, -1), Vector2i(2, -1), Vector2i(-2, -1), Vector2i(2, 0), Vector2i(-2, 0)]:
+		if _ok_block(c, k2) and k2 != _a:
+			_b = k2
 			break
 	if _a.x == 99:
-		for k: Vector2i in [Vector2i(1, -1), Vector2i(-1, -1), Vector2i(1, 1), Vector2i(-1, 1)]:
-			if _ok_block(c, k):
-				_a = k
-				break
-	for k2: Vector2i in [_a, _b]:
-		if k2.x != 99:
-			c.clear_block(k2, WORKS_LOT)
+		_a = _b
+		_b = Vector2i(99, 99)
+	for k3: Vector2i in [_a, _b]:
+		if k3.x != 99:
+			c.clear_block(k3, WORKS_LOT)
 
 
 func _ok_block(c: BaseCharacter, k: Vector2i) -> bool:
@@ -102,22 +99,33 @@ func build(c: BaseCharacter) -> void:
 		ground.box("dirt", Vector3(r.size.x, 0.05, r.size.y), Transform3D(Basis(), Vector3(r.get_center().x - ac.x, 0.0, r.get_center().y - ac.y)), 0.01)
 	_kit(c, ground, BaseCharacter.at(ac))
 	await BuildBudget.check("site:character")
-	# Site A: a six-floor frame on the far side of the block, the crane on the near corner.
+	# Site A: the frame on the far side of the block, the crane on the near corner.
 	var fa := ac + Vector2(0, -face_z * 2.6)
-	_mast_h = MAST_SOUTH if ac.y > 0.0 else MAST_NORTH
-	_frame(c, fa, Vector2(15.6, 11.2), 8 if ac.y > 0.0 else 6, face_z, 1)
+	var south: bool = ac.y > 0.0
+	_mast_h = MAST_SOUTH if south else MAST_NORTH
+	_frame(c, fa, Vector2(15.6, 11.2), 8 if south else 6, face_z, 1)
 	await BuildBudget.check("site:character")
 	var cx: float = -signf(ac.x) * 7.2 if absf(ac.x) > 1.0 else 7.2
-	_crane(c, ac + Vector2(cx, face_z * 7.6), atan2(fa.x - (ac.x + cx), fa.y - (ac.y + face_z * 7.6)))
+	_crane(c, ac + Vector2(cx, face_z * 7.6), atan2(fa.x - (ac.x + cx), fa.y - (ac.y + face_z * 7.6)), 40)
 	await BuildBudget.check("site:character")
 	_hoarding(c, ar, face_z)
+	_materials(c, ar, face_z)
 	if _b.x != 99:
 		var br: Rect2 = _rect(c, _b)
 		var bc: Vector2 = br.get_center()
-		_frame(c, bc + Vector2(0, -face_z * 3.6), Vector2(11.4, 9.2), 4, face_z, 2)
+		var to_b: Vector2 = -bc.normalized()
+		var fb_z: float = signf(to_b.y) if absf(to_b.y) > 0.1 else 1.0
+		var fb := bc + Vector2(0, -fb_z * 3.6)
+		_frame(c, fb, Vector2(11.4, 9.2), 4, fb_z, 2)
 		await BuildBudget.check("site:character")
-		_yard_b(c, br, face_z)
-		_hoarding(c, br, face_z)
+		# B's crane: the lower mast (B may be on the rocket's side), beside the frame's back half.
+		_mast_h = MAST_NORTH if bc.y < 0.0 else MAST_SOUTH
+		var bx: float = signf(bc.x) * 8.2 if absf(bc.x) > 1.0 else 8.2
+		var cp := bc + Vector2(bx, -fb_z * 4.4)
+		_crane(c, cp, atan2(fb.x - cp.x, fb.y - cp.y) + 0.5 * signf(bx), 45)
+		await BuildBudget.check("site:character")
+		_yard_b(c, br, fb_z)
+		_hoarding(c, br, fb_z)
 	print("[base-look] crane_court sites %s %s: %d meshes, %d solids" % [_a, _b, _meshes.size(), c.foot.size()])
 
 
@@ -220,8 +228,8 @@ func _frame(c: BaseCharacter, p: Vector2, size: Vector2, floors: int, face_z: fl
 
 # --- Tower crane ---------------------------------------------------------------------------------
 
-func _crane(c: BaseCharacter, p: Vector2, yaw: float) -> void:
-	var b := _new(c.hub_index * 19 + 40)
+func _crane(c: BaseCharacter, p: Vector2, yaw: float, sd: int) -> void:
+	var b := _new(c.hub_index * 19 + sd)
 	var m: float = 0.8   # half mast width
 	b.box("concrete", Vector3(4.6, 0.9, 4.6), Transform3D(Basis(), Vector3(0, 0.45, 0)), 0.05)
 	for cx: float in [-m, m]:
@@ -284,7 +292,7 @@ func _crane(c: BaseCharacter, p: Vector2, yaw: float) -> void:
 	b.box("hazard", Vector3(0.8, 0.9, 0.5), Transform3D(Basis(), Vector3(0, hook_y + 0.3, tz)), 0.03)
 	_kit(c, b, BaseCharacter.at(p, yaw))
 	# The load on the hook: a bundle of rebar on two slings.
-	var lb := _new(c.hub_index * 19 + 41)
+	var lb := _new(c.hub_index * 19 + sd + 1)
 	lb.rod("steel", Vector3(0, hook_y - 0.1, tz), Vector3(-1.6, hook_y - 2.0, tz), 0.02)
 	lb.rod("steel", Vector3(0, hook_y - 0.1, tz), Vector3(1.6, hook_y - 2.0, tz), 0.02)
 	for k4: int in 7:
@@ -342,8 +350,10 @@ func _yard_b(c: BaseCharacter, br: Rect2, face_z: float) -> void:
 		b.box("concrete", Vector3(0.6 + 0.1 * float(r), 0.35, 0.5), Transform3D(Basis(Vector3.UP, float(r) * 0.7), kp + Vector3(-0.4 + 0.2 * float(r), 1.35, -1.0 + 0.5 * float(r))), 0.04)
 	c.solid(Vector3(bc.x + kp.x, 0, bc.y + kp.z), Vector3(1.9, 1.4, 3.5))
 	_kit(c, b, BaseCharacter.at(bc))
-	# Materials in site A's open corner: pallets of blocks, rebar, concrete pipes, a sand heap.
-	var ar: Rect2 = _rect(c, _a)
+
+
+## Materials in site A's open corner: pallets of blocks, rebar, concrete pipes, a sand heap.
+func _materials(c: BaseCharacter, ar: Rect2, face_z: float) -> void:
 	var mb := _new(c.hub_index * 19 + 51)
 	var ac: Vector2 = ar.get_center()
 	var mx: float = signf(ac.x) * 5.6 if absf(ac.x) > 1.0 else -5.6
@@ -360,6 +370,8 @@ func _yard_b(c: BaseCharacter, br: Rect2, face_z: float) -> void:
 	mb.add("dirt", KitMesh.lathe(heap, 14), Transform3D(Basis(), Vector3(mx - 1.0, 0.0, mz + face_z * 1.3)))
 	c.keep_off(Rect2(Vector2(ac.x + mx - 3.0, ac.y + mz + face_z * 1.3 - 2.0), Vector2(4.0, 4.0)))
 	_kit(c, mb, BaseCharacter.at(ac))
+
+
 
 
 ## A timber hoarding along the block's street sides, with a gate gap facing the town centre.
