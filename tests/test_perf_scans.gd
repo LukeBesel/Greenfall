@@ -205,3 +205,35 @@ func test_hub_plan_entries_cache_follows_the_data() -> void:
 	assert_eq(int(HubPlan.entries("verdance")[0]["site"]), 5, "a hub added to the same list shows")
 	HubPlan.reload()
 	HubPlan._data = was
+
+
+func test_obstacles_near_matches_the_linear_scan() -> void:
+	var surface := SphereSurface.new()
+	var sw := SphereSwarm.new(surface)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 12
+	var centre := Vector3(0.3, 0.8, -0.5).normalized()
+	var obs: Array = []
+	for i: int in 400:  # building circles within ~300 m of a town centre, a few big ones
+		var off := Vector3(rng.randf_range(-1, 1), rng.randf_range(-1, 1), rng.randf_range(-1, 1)) * (300.0 / surface.radius)
+		obs.append([(centre + off).normalized(), rng.randf_range(0.5, 6.0) if i % 25 != 0 else rng.randf_range(15.0, 40.0)])
+	sw.obstacles = obs
+	var hits: int = 0
+	for q: int in 300:
+		var off := Vector3(rng.randf_range(-1, 1), rng.randf_range(-1, 1), rng.randf_range(-1, 1)) * (320.0 / surface.radius)
+		var d: Vector3 = (centre + off).normalized()
+		if q % 10 == 0:
+			d *= surface.radius  # a caller passing a point, not a direction
+		var r: float = [0.4, 2.5, 6.0, 12.0, 30.0][q % 5]
+		var want: Array = []
+		for o: Array in obs:
+			if d.angle_to(o[0]) < r / surface.radius + float(o[1]) / surface.radius:
+				want.append(o)
+		var got: Array = sw.obstacles_near(d, r)
+		assert_eq(got, want, "query %d r %.1f" % [q, r])
+		hits += want.size()
+	assert_gt(hits, 100, "the queries meet obstacles")
+	sw.obstacles = obs.slice(0, 200)  # a new list from the crew: the index follows it
+	var d2: Vector3 = (obs[150][0] as Vector3)
+	assert_true(obs[150] in sw.obstacles_near(d2, 1.0))
+	assert_false(obs[300] in sw.obstacles_near(obs[300][0], 1.0) and not (obs[300] in sw.obstacles), "dropped obstacles are gone")
