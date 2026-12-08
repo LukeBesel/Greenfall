@@ -43,6 +43,7 @@ var _alarm: float = 0.0
 var _t: float = 0.0
 var _vault_lights: Array[OmniLight3D] = []
 var _leaf_mat: StandardMaterial3D
+var _leaf_mesh: ArrayMesh
 ## [v9intro] Warm bounce light off the planet (fills the ark's belly, which was black on black).
 var fill: DirectionalLight3D
 ## [v9intro] Drifting specks around the camera in the space set: they give speed and depth to a
@@ -260,17 +261,23 @@ func _build_vault() -> void:
 	orange.albedo_color = CradleShip.TANGERINE
 	orange.roughness = 0.4
 	# Floor: a deck of plates, a lit ring round the middle, a walkway to the pod bay and the glass.
-	var floor_mi := _mesh(root, ProcMesh.cyl(VAULT_R + 0.3, VAULT_R + 0.3, 0.2, 48), dark, Vector3(0, -0.1, 0))
-	floor_mi.name = "Floor"
 	var deck := StandardMaterial3D.new()
 	deck.albedo_color = Color(0.3, 0.32, 0.35)
 	deck.roughness = 0.6
 	deck.metallic = 0.3
+	# [g8film] The whole floor is deck plate a shade under the walkway (it was near black: Lumi's
+	# own light drew a blue square on the one plate that could take light).
+	var under := StandardMaterial3D.new()
+	under.albedo_color = Color(0.27, 0.29, 0.32)
+	under.roughness = 0.6
+	under.metallic = 0.3
+	var floor_mi := _mesh(root, ProcMesh.cyl(VAULT_R + 0.3, VAULT_R + 0.3, 0.2, 48), under, Vector3(0, -0.1, 0))
+	floor_mi.name = "Floor"
 	_mesh(root, ProcMesh.cyl(1.9, 1.9, 0.03, 40), deck, Vector3(0, 0.012, 0))
 	for z: float in [2.6, -2.6]:
 		var path := _mesh(root, ProcMesh.box(Vector3(1.5, 0.03, 3.4)), deck, Vector3(0, 0.012, z))
 		path.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var ring := _mesh(root, ProcMesh.torus(1.86, 1.94, 48, 6), Mats.lamp(CradleShip.CYAN, 1.2), Vector3(0, 0.03, 0))
+	var ring := _mesh(root, ProcMesh.torus(1.86, 1.94, 48, 6), Mats.lamp(Color(0.86, 0.93, 0.9), 0.7), Vector3(0, 0.03, 0))
 	ring.scale = Vector3(1, 0.3, 1)
 	# The low wall the glass stands on, with a tangerine cap and rows of seed drawers.
 	var wall := CylinderMesh.new()
@@ -284,33 +291,51 @@ func _build_vault() -> void:
 	_mesh(root, wall, white, Vector3(0, 0.5, 0))
 	var cap := _mesh(root, ProcMesh.torus(VAULT_R - 0.08, VAULT_R + 0.12, 64, 6), orange, Vector3(0, 1.0, 0))
 	cap.scale = Vector3(1, 0.6, 1)
-	var tile := BoxMesh.new()
-	tile.size = Vector3(0.24, 0.045, 0.03)
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 11
-	var drawer_cols: Array[Color] = [CradleShip.CYAN, Color(0.55, 1.0, 0.65), Color(1.0, 0.75, 0.35)]
-	var drawer_xf: Array = [[], [], []]
-	for row: int in 3:
-		for col: int in 72:
-			var a: float = TAU * (col + (row % 2) * 0.5) / 72.0
-			var pick: float = rng.randf()
-			if absf(wrapf(a - PI * 0.5, -PI, PI)) < 0.5 or pick > 0.5:
-				continue  # the pod bay; an unlit drawer
-			var which: int = 0 if pick < 0.34 else (1 if pick < 0.44 else 2)
-			(drawer_xf[which] as Array).append(Transform3D(Basis(Vector3.UP, -a + PI * 0.5), Vector3(cos(a) * (VAULT_R - 0.02), 0.26 + row * 0.24, sin(a) * (VAULT_R - 0.02))))
-	for ci: int in drawer_cols.size():
+	# [g8film] The seed drawers: three even rows of drawer fronts all the way round (seams between
+	# them, a pull bar and one small status light each, all the same pale green: every drawer is
+	# alive). It was a scatter of lit dashes in three colours, which read as decoration.
+	var seam := StandardMaterial3D.new()
+	seam.albedo_color = Color(0.3, 0.31, 0.32)
+	seam.roughness = 0.6
+	for y: float in [0.14, 0.38, 0.62, 0.86]:
+		var line := _mesh(root, ProcMesh.torus(VAULT_R - 0.012, VAULT_R + 0.03, 96, 4), seam, Vector3(0, y, 0))
+		line.scale = Vector3(1, 0.25, 1)
+		line.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var bar_xf: Array = []
+	var post_xf: Array = []
+	var lamp_xf: Array = []
+	var n_col: int = 60
+	for col: int in n_col:
+		var a: float = TAU * col / n_col
+		if absf(wrapf(a - PI * 0.5, -PI, PI)) < 0.34:
+			continue  # the pod bay
+		var face := Basis(Vector3.UP, -a + PI * 0.5)
+		var out := Vector3(cos(a), 0, sin(a))
+		var edge_a: float = a + TAU * 0.5 / n_col
+		post_xf.append(Transform3D(Basis(Vector3.UP, -edge_a + PI * 0.5), Vector3(cos(edge_a), 0, sin(edge_a)) * (VAULT_R + 0.02) + Vector3(0, 0.5, 0)))
+		for row: int in 3:
+			var y: float = 0.26 + row * 0.24
+			bar_xf.append(Transform3D(face, out * (VAULT_R - 0.01) + Vector3(0, y - 0.03, 0)))
+			lamp_xf.append(Transform3D(face, out * (VAULT_R + 0.0) + Vector3(0, y + 0.06, 0) + face.x * 0.17))
+	var bar_m := StandardMaterial3D.new()
+	bar_m.albedo_color = Color(0.62, 0.63, 0.64)
+	bar_m.metallic = 0.6
+	bar_m.roughness = 0.35
+	var lamp_m: StandardMaterial3D = Mats.lamp(Color(0.72, 0.95, 0.74), 0.6)
+	_vault_drawers.append(lamp_m)
+	for part: Array in [[Vector3(0.16, 0.018, 0.03), bar_xf, bar_m], [Vector3(0.012, 0.72, 0.03), post_xf, seam], [Vector3(0.03, 0.012, 0.02), lamp_xf, lamp_m]]:
+		var bm := BoxMesh.new()
+		bm.size = part[0]
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
-		mm.mesh = tile
-		var xs: Array = drawer_xf[ci]
+		mm.mesh = bm
+		var xs: Array = part[1]
 		mm.instance_count = xs.size()
 		for i: int in xs.size():
 			mm.set_instance_transform(i, xs[i])
 		var mmi := MultiMeshInstance3D.new()
 		mmi.multimesh = mm
-		var dm: StandardMaterial3D = Mats.lamp(drawer_cols[ci].lerp(Color.WHITE, 0.35), 0.7)
-		_vault_drawers.append(dm)
-		mmi.material_override = dm
+		mmi.material_override = part[2]
 		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		root.add_child(mmi)
 	# The glass dome (the ark's own dome shader, seen from inside) and the world outside it.
@@ -441,11 +466,11 @@ func _build_vault() -> void:
 	root.add_child(key)
 	_vault_lamps.append(key)
 	alarm_light = SpotLight3D.new()
-	alarm_light.light_color = CradleShip.ALARM
+	alarm_light.light_color = Color(1.0, 0.36, 0.16)  # [g8film] emergency amber, not the hull's alarm red
 	alarm_light.light_energy = 0.0
 	alarm_light.spot_range = 9.0
-	alarm_light.spot_angle = 38.0
-	alarm_light.position = Vector3(0, 4.2, 0)
+	alarm_light.spot_angle = 52.0
+	alarm_light.position = Vector3(0, 4.0, 2.4)
 	root.add_child(alarm_light)
 	_build_vault_wind(root)
 	lumi = PatchModel.new()
@@ -457,7 +482,7 @@ func _build_vault() -> void:
 ## The planting beds and what grows in them (each plant its own node, so the wind can bend it).
 func _build_beds(root: Node3D, soil: StandardMaterial3D, white: StandardMaterial3D) -> void:
 	var kinds: Array = [["fern_02", 1.5, 2500], ["shrub_01", 1.0, 2500], ["shrub_02", 1.0, 2500], ["pine_sapling_small", 1.3, 2500],
-		["periwinkle_plant", 1.6, 2000], ["flower_gazania", 1.5, 1500], ["grass_medium_01", 1.2, 1500], ["grass_medium_02", 1.2, 1500]]
+		["periwinkle_plant", 1.6, 2000], ["flower_gazania", 1.5, 1500]]  # [g8film] no grass cards: cut down to a lite mesh they drew as flat green boards
 	var meshes: Array = []
 	for k: Array in kinds:
 		if AssetLib.has_model(str(k[0])):
@@ -506,17 +531,14 @@ func _build_vault_wind(root: Node3D) -> void:
 	var hole: Vector3 = vault_hole() - VAULT_AT
 	var leaf_m := StandardMaterial3D.new()
 	leaf_m.albedo_color = Color(0.3, 0.55, 0.22)
-	leaf_m.emission_enabled = true
-	leaf_m.emission = Color(0.3, 0.7, 0.3)
-	leaf_m.emission_energy_multiplier = 0.12
+	leaf_m.roughness = 0.8
 	leaf_m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	leaf_m.vertex_color_use_as_albedo = true
-	var lq := QuadMesh.new()
-	lq.size = Vector2(0.07, 0.03)
-	lq.material = leaf_m
+	var lq: ArrayMesh = torn_leaf_mesh(0.06)  # [g8film] a leaf's outline (it was a flat green rectangle)
+	lq.surface_set_material(0, leaf_m)
 	_vault_leaves = CPUParticles3D.new()
 	_vault_leaves.mesh = lq
-	_vault_leaves.amount = 150
+	_vault_leaves.amount = 90
 	_vault_leaves.lifetime = 1.5
 	_vault_leaves.local_coords = false
 	_vault_leaves.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
@@ -575,6 +597,26 @@ func _build_vault_wind(root: Node3D) -> void:
 	_vault_mist.emitting = false
 	_vault_mist.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	root.add_child(_vault_mist)
+
+
+## [g8film] One torn leaf, `len` long along +X: a pointed oval, folded a little along its midrib.
+static func torn_leaf_mesh(len: float) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var n: int = 6
+	var prev: Array = []
+	for i: int in n + 1:
+		var u: float = float(i) / n
+		var hw: float = 0.24 * len * pow(sin(PI * u), 0.7) * (1.0 - 0.35 * u)
+		var row: Array = [Vector3(u * len, 0.25 * hw, -hw), Vector3(u * len, 0.0, 0.0), Vector3(u * len, 0.25 * hw, hw)]
+		if i > 0:
+			for k: int in 2:
+				for v: Vector3 in [prev[k], row[k], row[k + 1], prev[k], row[k + 1], prev[k + 1]]:
+					st.set_color(Color.WHITE)
+					st.add_vertex(v - Vector3(len * 0.5, 0, 0))
+		prev = row
+	st.generate_normals()
+	return st.commit()
 
 
 ## Drop every leaf and wisp in the air (a shot that starts in still air starts clean).
@@ -933,7 +975,7 @@ func meteor(a: Vector3, b: Vector3, dur: float, size_: float = 1.0) -> void:
 
 ## A flash with a shock shell, a light pulse and flying debris: a white-hot core that swells and
 ## fades, a slower orange bloom behind it and a thin ring racing outward.
-func blast(pos: Vector3, scale_k: float = 1.0, col: Color = Color(1.0, 0.7, 0.35)) -> void:
+func blast(pos: Vector3, scale_k: float = 1.0, col: Color = Color(1.0, 0.7, 0.35), chunks: bool = true) -> void:
 	var holder: Node3D = _sets[_set] if _sets.has(_set) else _sets["space"]
 	var n := Node3D.new()
 	holder.add_child(n)
@@ -970,7 +1012,8 @@ func blast(pos: Vector3, scale_k: float = 1.0, col: Color = Color(1.0, 0.7, 0.35
 	n.add_child(light)
 	tw.tween_property(light, "light_energy", 0.0, 1.1).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 	tw.chain().tween_callback(n.queue_free)
-	debris(pos, 14, 8.0 * scale_k, 0.6 * scale_k)
+	if chunks:
+		debris(pos, 14, 8.0 * scale_k, 0.6 * scale_k)
 	shake = maxf(shake, 0.6 * scale_k)
 
 
@@ -991,17 +1034,67 @@ func debris(pos: Vector3, count: int, speed: float, size_: float = 1.0, dir := V
 		_fx.append({"node": d, "vel": v, "spin": Vector3(randf_range(-6, 6), randf_range(-6, 6), randf_range(-6, 6)), "life": life, "life0": life})
 
 
+## [g8film] Broken glass: thin shards flying out along `dir` and tumbling, each catching the sun
+## as it turns (the dome's panes when the storm breaks it).
+var _shard_mat: StandardMaterial3D
+var _shard_meshes: Array[ArrayMesh] = []
+
+
+func glass_burst(pos: Vector3, dir: Vector3, count: int, speed: float, size_: float = 1.0, spread: float = 0.75) -> void:
+	var holder: Node3D = _sets[_set] if _sets.has(_set) else _sets["space"]
+	if _shard_mat == null:
+		_shard_mat = StandardMaterial3D.new()
+		_shard_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		_shard_mat.albedo_color = Color(0.82, 0.93, 0.97, 0.42)
+		_shard_mat.metallic = 0.35
+		_shard_mat.roughness = 0.04
+		_shard_mat.metallic_specular = 1.0
+		_shard_mat.emission_enabled = true
+		_shard_mat.emission = Color(0.8, 0.92, 1.0)
+		_shard_mat.emission_energy_multiplier = 0.12
+		_shard_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 5
+		for i: int in 6:  # six shard outlines: long splinters and broad three- and four-cornered plates
+			var st := SurfaceTool.new()
+			st.begin(Mesh.PRIMITIVE_TRIANGLES)
+			var long_k: float = rng.randf_range(0.6, 2.4)
+			var pts: Array[Vector3] = [Vector3(-0.5 * long_k, 0, rng.randf_range(-0.3, 0.3)), Vector3(0.5 * long_k, 0, rng.randf_range(-0.15, 0.15)), Vector3(rng.randf_range(-0.2, 0.3), 0, rng.randf_range(0.35, 0.6))]
+			if i % 2 == 0:
+				pts.append(Vector3(rng.randf_range(-0.6, -0.3) * long_k, 0, rng.randf_range(0.3, 0.5)))
+			for k: int in pts.size() - 2:
+				for v: Vector3 in [pts[0], pts[k + 1], pts[k + 2]]:
+					st.set_normal(Vector3.UP)
+					st.add_vertex(v)
+			_shard_meshes.append(st.commit())
+	var d0: Vector3 = dir.normalized()
+	for i: int in count:
+		var d := MeshInstance3D.new()
+		d.mesh = _shard_meshes[i % _shard_meshes.size()]
+		d.material_override = _shard_mat
+		d.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		holder.add_child(d)
+		var off := Vector3(randf_range(-1, 1), randf_range(-1, 1), randf_range(-1, 1))
+		d.global_position = pos + (off - d0 * off.dot(d0)) * 0.9 * size_
+		d.rotation = Vector3(randf() * TAU, randf() * TAU, randf() * TAU)
+		d.scale = Vector3.ONE * size_ * randf_range(0.25, 1.0)
+		var v: Vector3 = (d0 + off.normalized() * spread * randf()).normalized() * speed * randf_range(0.35, 1.25)
+		var life: float = randf_range(2.6, 4.5)
+		_fx.append({"node": d, "vel": v, "spin": Vector3(randf_range(-5, 5), randf_range(-5, 5), randf_range(-5, 5)), "life": life, "life0": life})
+
+
 ## [v11film] A torn leaf tumbling away (the garden pouring out of the broken dome).
 func leaf(pos: Vector3, vel: Vector3) -> void:
 	var holder: Node3D = _sets[_set] if _sets.has(_set) else _sets["space"]
 	if _leaf_mat == null:
-		_leaf_mat = Mats.lamp(Color(0.4, 1.0, 0.45), 1.3)
-		_leaf_mat.albedo_color = Color(0.3, 0.75, 0.3)
+		_leaf_mat = Mats.lamp(Color(0.35, 0.8, 0.4), 0.35)  # [g8film] was 1.3: the leaves glowed like lamps
+		_leaf_mat.albedo_color = Color(0.3, 0.62, 0.28)
 		_leaf_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	var d := MeshInstance3D.new()
-	var q := QuadMesh.new()
-	q.size = Vector2(randf_range(0.14, 0.3), randf_range(0.08, 0.16))
-	d.mesh = q
+	if _leaf_mesh == null:
+		_leaf_mesh = torn_leaf_mesh(1.0)
+	d.mesh = _leaf_mesh
+	d.scale = Vector3.ONE * randf_range(0.14, 0.26)
 	d.material_override = _leaf_mat
 	d.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	holder.add_child(d)
