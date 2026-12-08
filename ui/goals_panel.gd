@@ -281,7 +281,7 @@ static func reward_text(reward: Dictionary, t: float) -> String:
 	var parts: Array[String] = []
 	for k: String in ["cubes", "seeds"]:
 		if float(reward.get(k, 0.0)) > 0.0:
-			parts.append((TranslationServer.translate("+%s cubes") if k == "cubes" else TranslationServer.translate("+%s seeds")) % _n(round(float(reward[k]) * t)))
+			parts.append(Currencies.local_amount(round(float(reward[k]) * t), "", true) if k == "cubes" else TranslationServer.translate("+%s seeds") % _n(round(float(reward[k]) * t)))  # [planets-money] "+12 glass"
 	return "  ".join(parts)
 
 

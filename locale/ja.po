@@ -316,10 +316,11 @@ msgstr "修理済みです。"
 msgid "Clear the junk around it first (%d%% of %d%%)."
 msgstr "まず周りのガラクタを片づけよう（%d%% / %d%%）。"
 
-#: automation/outposts.gd:377 automation/outposts.gd:392 automation/stations.gd:131
+#. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
+#: automation/outposts.gd:377 automation/outposts.gd:392 automation/stations.gd:132
 #: systems/camp/hub_builds.gd:73 ui/refuse.gd:12
-msgid "Not enough cubes or parts."
-msgstr "キューブかパーツが足りない。"
+msgid "Not enough %s or parts."
+msgstr "%sかパーツが足りない。"
 
 #: automation/outposts.gd:386
 msgid "Repair it first."
@@ -405,9 +406,9 @@ msgstr "最高ティア"
 msgid "Needs the Rocket Cargo research"
 msgstr "研究「ロケット貨物」が必要"
 
-#: automation/rocket_tiers.gd:62 systems/homeward.gd:596
-msgid "Not enough cubes or parts"
-msgstr "キューブかパーツが足りない"
+#: automation/rocket_tiers.gd:62
+msgid "Not enough %s or parts"
+msgstr "%sかパーツが足りない"
 
 #: automation/rocket_tiers.gd:76
 msgid "Rocket upgraded: %s."
@@ -427,35 +428,35 @@ msgstr "研究が必要：%s。"
 msgid "Requires base level %d."
 msgstr "基地レベル %d が必要。"
 
-#: automation/stations.gd:146
+#: automation/stations.gd:147
 msgid "Conveyor Feeder online. Drop bales on the yellow pad."
 msgstr "コンベアフィーダー稼働。黄色いパッドにベールを置こう。"
 
-#: automation/stations.gd:152
+#: automation/stations.gd:153
 msgid "Recycler lit. Bales that go in here are gone for good."
 msgstr "リサイクラー点火。ここに入れたベールは完全に消える。"
 
-#: automation/stations.gd:158
+#: automation/stations.gd:159
 msgid "Auto-baler dropped at the cleaning frontier. Cleaners will tip their hoppers into it."
 msgstr "オートベーラーを清掃の最前線に設置。清掃ロボたちがホッパーの中身をここに空ける。"
 
-#: automation/stations.gd:271
+#: automation/stations.gd:272
 msgid "Off: every bale to the scale"
 msgstr "オフ：全ベールをはかりへ"
 
-#: automation/stations.gd:273
+#: automation/stations.gd:274
 msgid "All bales to the recycler"
 msgstr "全ベールをリサイクラーへ"
 
-#: automation/stations.gd:275
+#: automation/stations.gd:276
 msgid "Every 2nd bale to the recycler"
 msgstr "ベール2個に1個をリサイクラーへ"
 
-#: automation/stations.gd:277
+#: automation/stations.gd:278
 msgid "Every 3rd bale to the recycler"
 msgstr "ベール3個に1個をリサイクラーへ"
 
-#: automation/stations.gd:278
+#: automation/stations.gd:279
 msgid "Every %dth bale to the recycler"
 msgstr "ベール%d個に1個をリサイクラーへ"
 
@@ -497,10 +498,6 @@ msgstr "もう入らない。[%s] を押してベールを作ろう。"
 #: core/pace.gd:267
 msgid "No Baler yet. Bring your chest to the bin."
 msgstr "ベーラーがまだない。胸のゴミをゴミ箱へ運ぼう。"
-
-#: core/pace.gd:323 systems/events.gd:513 ui/goals_panel.gd:284
-msgid "+%s cubes"
-msgstr "+%s キューブ"
 
 #: core/pace.gd:341 tools/walk_opening.gd:324
 msgid "No loose trash now. Press [%s] for a bale, then put it on the scale."
@@ -718,23 +715,24 @@ msgstr "すべての売値が x%s になった。"
 msgid "Rocket piece: %s"
 msgstr "ロケットの部品：%s"
 
-#: planet/sites/hub_plan.gd:339
-msgid "+%s Cubes"
-msgstr "+%s キューブ"
+#. a gift of the planet's money: {amount} is a number, {money} the money by name (Cubes, Glass, Salt, Ice, Ingots).
+#: planet/sites/hub_plan.gd:340
+msgid "+{amount} {money}"
+msgstr "+{amount} {money}"
 
-#: planet/sites/hub_plan.gd:341
+#: planet/sites/hub_plan.gd:342
 msgid "+%d Parts"
 msgstr "+%d パーツ"
 
-#: planet/sites/hub_plan.gd:343
+#: planet/sites/hub_plan.gd:344
 msgid "+%d Seeds"
 msgstr "+%d 種"
 
-#: planet/sites/hub_plan.gd:347
+#: planet/sites/hub_plan.gd:348
 msgid "New: %s"
 msgstr "新しい：%s"
 
-#: planet/sites/hub_plan.gd:351
+#: planet/sites/hub_plan.gd:352
 msgid "New Lumi design: %s"
 msgstr "Lumi の新デザイン：%s"
 
@@ -815,7 +813,7 @@ msgstr "起こせる"
 msgid "Asleep: %d / %d"
 msgstr "眠っている：%d / %d"
 
-#: planet/sites/hub_purpose.gd:458 ui/globe_view.gd:667
+#: planet/sites/hub_purpose.gd:458 ui/globe_view.gd:668
 msgid "%s   %d%% CLEAN"
 msgstr "%s   %d%% きれい"
 
@@ -875,23 +873,25 @@ msgstr "E   コンポストプレス  ·  何かが育つまで休止中"
 msgid "E   compost press  ·  Lv %d (max)"
 msgstr "E   コンポストプレス  ·  Lv %d（最大）"
 
-#: plants/composter.gd:85
-msgid "E   upgrade compost press to Lv %d  ·  %s cubes"
-msgstr "E   コンポストプレスを Lv %d に  ·  %s キューブ"
+#. %d is the next level, %s the price with its money ("120 cubes", "120 glass").
+#: plants/composter.gd:86
+msgid "E   upgrade compost press to Lv %d  ·  %s"
+msgstr "E   コンポストプレスを Lv %d に  ·  %s"
 
-#: plants/composter.gd:90
+#: plants/composter.gd:91
 msgid "The press is cold. Grow something first: it runs on what plants leave behind."
 msgstr "プレスは冷えている。まず何かを育てよう。植物が残したもので動くんだ。"
 
-#: plants/composter.gd:96
-msgid "Not enough cubes to upgrade the press."
-msgstr "プレスのアップグレードに必要なキューブが足りない。"
+#. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
+#: plants/composter.gd:98
+msgid "Not enough %s to upgrade the press."
+msgstr "プレスのアップグレードに必要な%sが足りない。"
 
-#: plants/composter.gd:105
+#: plants/composter.gd:107
 msgid "Compost press Lv %d: %.0f s cycles, %.1f seeds each."
 msgstr "コンポストプレス Lv %d：%.0f 秒サイクル、各 %.1f 粒の種。"
 
-#: plants/composter.gd:159
+#: plants/composter.gd:161
 msgid ""
 "COMPOST PRESS\n"
 "dormant"
@@ -899,7 +899,7 @@ msgstr ""
 "コンポストプレス\n"
 "休止中"
 
-#: plants/composter.gd:161
+#: plants/composter.gd:163
 msgid ""
 "COMPOST PRESS  Lv %d\n"
 "hopper %d%%  →  seeds"
@@ -1155,11 +1155,12 @@ msgstr "クルーが満員（%d/%d）：基地をアップグレードしよう"
 msgid "Not enough parts"
 msgstr "パーツが足りません"
 
+#. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
 #: robots/fleet.gd:153 robots/fleet.gd:229 robots/water_net.gd:149
-#: systems/research.gd:213 systems/robot_builder.gd:350 systems/robot_builder.gd:402
+#: systems/research.gd:214 systems/robot_builder.gd:350 systems/robot_builder.gd:402
 #: ui/globe_view.gd:604
-msgid "Not enough cubes"
-msgstr "キューブが足りない"
+msgid "Not enough %s"
+msgstr "%sが足りない"
 
 #: robots/fleet.gd:191
 msgid "%s %s assembled. It looks around, then gets to work.%s"
@@ -1222,7 +1223,7 @@ msgstr "%s で補給中（%d%%）"
 msgid "base barrel"
 msgstr "基地のたる"
 
-#: robots/robot.gd:263 systems/research.gd:419
+#: robots/robot.gd:263 systems/research.gd:420
 msgid "tank"
 msgstr "タンク"
 
@@ -1333,6 +1334,11 @@ msgstr "フリート %d / %d"
 #: robots/fabricator/bot_fabricator.gd:412
 msgid "Building a %s, %d%%"
 msgstr "%s を製造中、%d%%"
+
+#. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
+#: robots/fabricator/bot_fabricator.gd:416
+msgid "Waiting for %s and parts."
+msgstr "%sとパーツを待っています。"
 
 #: robots/sphere/command_overlay.gd:17
 msgid "Cleaners"
@@ -1562,14 +1568,16 @@ msgid "While you were away, your robots here cleaned %d hex."
 msgid_plural "While you were away, your robots here cleaned %d hexes."
 msgstr[0] "るすの間に、ここのロボットが%dヘックスを片づけた。"
 
-#: robots/sphere/crew_talk.gd:158
-msgid "While you were away, your robots here earned %s cubes."
-msgstr "るすの間に、ここのロボットがキューブを%s個かせいだ。"
-
+#. %s is an amount of the planet's money with its word ("320 cubes", "320 glass").
 #: robots/sphere/crew_talk.gd:159
-msgid "While you were away, your robots here cleaned %d hex and earned %s cubes."
-msgid_plural "While you were away, your robots here cleaned %d hexes and earned %s cubes."
-msgstr[0] "るすの間に、ここのロボットが%dヘックスを片づけ、キューブを%s個かせいだ。"
+msgid "While you were away, your robots here earned %s."
+msgstr "るすの間に、ここのロボットが%sかせいだ。"
+
+#. %d is a number of hexes; %s an amount of the planet's money with its word ("320 cubes").
+#: robots/sphere/crew_talk.gd:161
+msgid "While you were away, your robots here cleaned %d hex and earned %s."
+msgid_plural "While you were away, your robots here cleaned %d hexes and earned %s."
+msgstr[0] "るすの間に、ここのロボットが%dヘックスを片づけ、%sかせいだ。"
 
 #: robots/sphere/sphere_fleet.gd:57
 msgid "%s %s assembled. It looks around, then gets to work."
@@ -1639,11 +1647,11 @@ msgstr "片づけたヘックス"
 msgid "Bales made"
 msgstr "作ったベール"
 
-#: steam/demo_end_screen.gd:62 ui/codex_screen.gd:811
+#: steam/demo_end_screen.gd:62 ui/codex_screen.gd:812
 msgid "Robots built"
 msgstr "作ったロボット"
 
-#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:819
+#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:820
 msgid "Time played"
 msgstr "プレイ時間"
 
@@ -1663,11 +1671,11 @@ msgstr "タイトル画面"
 msgid "Keep playing: the first district stays open, at base level %d."
 msgstr "プレイを続ける：最初の地区は基地レベル %d のまま遊べます。"
 
-#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:889 ui/main_menu.gd:649
+#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:890 ui/main_menu.gd:649
 msgid "%dh %02dm"
 msgstr "%d時間%02d分"
 
-#: steam/demo_end_screen.gd:124 systems/remote_progress.gd:312 ui/globe_view.gd:758
+#: steam/demo_end_screen.gd:124 systems/remote_progress.gd:312 ui/globe_view.gd:759
 #: ui/upgrade_card.gd:260
 msgid "%d min"
 msgstr "%d 分"
@@ -2710,6 +2718,10 @@ msgstr "まずすべての惑星を再生しよう（%d%%）"
 msgid "Build it at Verdance's Cradle Returns"
 msgstr "Verdance の Cradle号の帰還で建造しよう"
 
+#: systems/homeward.gd:596
+msgid "Not enough cubes or parts"
+msgstr "キューブかパーツが足りない"
+
 #: systems/homeward.gd:610
 msgid "Rocket drive built: %s."
 msgstr "ロケット推進を建造：%s。"
@@ -2746,59 +2758,103 @@ msgstr "E   最後の種を植える"
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "最後の種が土に入った。準備は全部できた。もう一度ここで {interact} を押すと、ふるさとへ発射する。"
 
-#: systems/l10n_fmt.gd:21
-msgid "+%d cube"
-msgid_plural "+%d cubes"
-msgstr[0] "+%d キューブ"
-
-#: systems/l10n_fmt.gd:23
+#: systems/l10n_fmt.gd:24
 msgid "+%d seed"
 msgid_plural "+%d seeds"
 msgstr[0] "+%d 種"
 
-#: systems/l10n_fmt.gd:25
+#: systems/l10n_fmt.gd:26
 msgid "+%d part"
 msgid_plural "+%d parts"
 msgstr[0] "+%d パーツ"
 
-#: systems/l10n_fmt.gd:48
-msgid "%s cube"
-msgid_plural "%s cubes"
-msgstr[0] "%s キューブ"
-
-#: systems/l10n_fmt.gd:50
+#: systems/l10n_fmt.gd:52
 msgid "%s seed"
 msgid_plural "%s seeds"
 msgstr[0] "%s 種"
 
-#: systems/l10n_fmt.gd:52
+#: systems/l10n_fmt.gd:54
 msgid "%s part"
 msgid_plural "%s parts"
 msgstr[0] "%s パーツ"
 
+#. an amount of Ochre's money, glass bricks ("12 glass"). %s is the number.
+#: systems/l10n_fmt.gd:66
+msgid "%s glass"
+msgid_plural "%s glass"
+msgstr[0] "%s ガラス"
+
+#. an amount of Tidewell's money, salt blocks ("12 salt"). %s is the number.
+#: systems/l10n_fmt.gd:69
+msgid "%s salt"
+msgid_plural "%s salt"
+msgstr[0] "%s 塩"
+
+#. an amount of Rime's money, ice bricks ("12 ice"). %s is the number.
+#: systems/l10n_fmt.gd:72
+msgid "%s ice"
+msgid_plural "%s ice"
+msgstr[0] "%s 氷"
+
+#. an amount of Anvil's money, iron bars ("12 ingots"). %s is the number.
+#: systems/l10n_fmt.gd:75
+msgid "%s ingot"
+msgid_plural "%s ingots"
+msgstr[0] "%s インゴット"
+
+#: systems/l10n_fmt.gd:76
+msgid "%s cube"
+msgid_plural "%s cubes"
+msgstr[0] "%s キューブ"
+
+#: systems/l10n_fmt.gd:83
+msgid "+%d glass"
+msgid_plural "+%d glass"
+msgstr[0] "+%d ガラス"
+
+#: systems/l10n_fmt.gd:85
+msgid "+%d salt"
+msgid_plural "+%d salt"
+msgstr[0] "+%d 塩"
+
+#: systems/l10n_fmt.gd:87
+msgid "+%d ice"
+msgid_plural "+%d ice"
+msgstr[0] "+%d 氷"
+
+#: systems/l10n_fmt.gd:89
+msgid "+%d ingot"
+msgid_plural "+%d ingots"
+msgstr[0] "+%d インゴット"
+
+#: systems/l10n_fmt.gd:90
+msgid "+%d cube"
+msgid_plural "+%d cubes"
+msgstr[0] "+%d キューブ"
+
 #. a part's name. {rarity} is an adjective (Rusty, Polished, Rare...), {part} a part type
-#: systems/l10n_fmt.gd:79
+#: systems/l10n_fmt.gd:114
 msgctxt "part name"
 msgid "{rarity} {part}"
 msgstr "{rarity}{part}"
 
 #. research effect, e.g. "+20% scoop width". {stat} is a stat name.
-#: systems/l10n_fmt.gd:89
+#: systems/l10n_fmt.gd:124
 msgid "+{amount}% {stat}"
 msgstr "{stat} +{amount}%"
 
 #. research effect, e.g. "+2 tank". {stat} is a stat name.
-#: systems/l10n_fmt.gd:91
+#: systems/l10n_fmt.gd:126
 msgid "+{amount} {stat}"
 msgstr "{stat} +{amount}"
 
 #. research effect for one robot model, e.g. "+10% Scoopie speed".
-#: systems/l10n_fmt.gd:94
+#: systems/l10n_fmt.gd:129
 msgid "+{amount}% {robot} {stat}"
 msgstr "{robot} の{stat} +{amount}%"
 
 #. research effect for one robot model, e.g. "+1 Drip tank".
-#: systems/l10n_fmt.gd:96
+#: systems/l10n_fmt.gd:131
 msgid "+{amount} {robot} {stat}"
 msgstr "{robot} の{stat} +{amount}"
 
@@ -2826,9 +2882,10 @@ msgstr "実績：%s"
 msgid "Buy for %s"
 msgstr "%sで購入"
 
-#: systems/museum.gd:119 systems/camp/hub_builds.gd:74 ui/glim_bench.gd:43
-msgid "Not enough cubes, parts or seeds"
-msgstr "キューブ、パーツ、種が足りません"
+#. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
+#: systems/museum.gd:119 systems/camp/hub_builds.gd:74 ui/glim_bench.gd:44
+msgid "Not enough %s, parts or seeds"
+msgstr "%s、パーツ、種が足りません"
 
 #: systems/museum.gd:186
 msgid "FUTURE MUSEUM"
@@ -2866,11 +2923,11 @@ msgstr "E   ノーム・パトロールに敬礼"
 msgid "Every plinth is full. The Museum is complete: everything Lumi found, kept for whoever comes next."
 msgstr "すべての台座が埋まった。博物館は完成：Lumiが見つけたすべてを、あとから来る誰かのために。"
 
-#: systems/profile_slots.gd:48 ui/world_picker.gd:138
+#: systems/profile_slots.gd:49 ui/world_picker.gd:138
 msgid "Profile %d"
 msgstr "プロフィール %d"
 
-#: systems/profile_slots.gd:106
+#: systems/profile_slots.gd:107
 msgid "%d:%02d h"
 msgstr "%d:%02d 時間"
 
@@ -2900,8 +2957,8 @@ msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "なめらかに動くようグラフィックを%sに設定しました。設定で変更できます。"
 
 #: systems/remote_progress.gd:313
-msgid "While you were on another planet (%s of play), your robots here earned %s cubes."
-msgstr "別の星にいるあいだ（プレイ時間 %s）、ここのロボットが %s キューブかせいだよ。"
+msgid "While you were on another planet (%s of play), your robots here earned %s."
+msgstr "別の星にいるあいだ（プレイ時間 %s）、ここのロボットが %s かせいだよ。"
 
 #: systems/remote_progress.gd:325
 msgid "No world in view."
@@ -2912,8 +2969,8 @@ msgid "A care package is already on its way."
 msgstr "支援物資はもう向かっている。"
 
 #: systems/remote_progress.gd:329
-msgid "Needs %s cubes."
-msgstr "%s キューブが必要。"
+msgid "Needs %s."
+msgstr "%s が必要。"
 
 #: systems/research.gd:187
 msgid "Unknown research"
@@ -2935,95 +2992,95 @@ msgstr "すでに予約済み"
 msgid "Queue is full"
 msgstr "予約がいっぱい"
 
-#: systems/research.gd:359 ui/codex_screen.gd:893
+#: systems/research.gd:360 ui/codex_screen.gd:894
 msgid "%ds"
 msgstr "%d秒"
 
-#: systems/research.gd:406 systems/research.gd:467
+#: systems/research.gd:407 systems/research.gd:468
 msgid "Research: %s"
 msgstr "研究：%s"
 
-#: systems/research.gd:416
+#: systems/research.gd:417
 msgid "scoop reach"
 msgstr "スコップの届く距離"
 
-#: systems/research.gd:416
+#: systems/research.gd:417
 msgid "scoop width"
 msgstr "スコップの幅"
 
-#: systems/research.gd:416
+#: systems/research.gd:417
 msgid "compartment size"
 msgstr "コンテナ容量"
 
-#: systems/research.gd:417
+#: systems/research.gd:418
 msgid "bale value"
 msgstr "ベールの価値"
 
-#: systems/research.gd:417
+#: systems/research.gd:418
 msgid "magnet radius"
 msgstr "磁石の範囲"
 
-#: systems/research.gd:417
+#: systems/research.gd:418
 msgid "scoop speed"
 msgstr "スコップの速さ"
 
-#: systems/research.gd:418
+#: systems/research.gd:419
 msgid "field-note cubes"
 msgstr "フィールドノートのキューブ"
 
-#: systems/research.gd:418
+#: systems/research.gd:419
 msgid "research speed"
 msgstr "研究速度"
 
-#: systems/research.gd:418
+#: systems/research.gd:419
 msgid "lake clarity"
 msgstr "湖の透明度"
 
-#: systems/research.gd:419
+#: systems/research.gd:420
 msgid "speed"
 msgstr "速度"
 
-#: systems/research.gd:419
+#: systems/research.gd:420
 msgid "work rate"
 msgstr "作業効率"
 
-#: systems/research.gd:419
+#: systems/research.gd:420
 msgid "range"
 msgstr "範囲"
 
-#: systems/research.gd:420
+#: systems/research.gd:421
 msgid "bale quality"
 msgstr "ベールの品質"
 
-#: systems/research.gd:420
+#: systems/research.gd:421
 msgid "carry"
 msgstr "運搬量"
 
-#: systems/research.gd:421
+#: systems/research.gd:422
 msgid "plant growth"
 msgstr "植物の成長"
 
-#: systems/research.gd:421
+#: systems/research.gd:422
 msgid "seeds per bloom"
 msgstr "花1輪あたりの種"
 
-#: systems/research.gd:442
+#: systems/research.gd:443
 msgid "Unlocks the %s robot"
 msgstr "ロボット %s を解放"
 
-#: systems/research.gd:444
+#: systems/research.gd:445
 msgid "Unlocks %s seeds"
 msgstr "%sの種を解放"
 
-#: systems/research.gd:446
+#: systems/research.gd:447
 msgid "Unlocks: %s"
 msgstr "解放：%s"
 
-#: systems/research.gd:657
+#: systems/research.gd:658
 msgid "New robot plans: %s. %s"
 msgstr "新しいロボットの設計図：%s。%s"
 
-#: systems/research.gd:662
+#: systems/research.gd:663
 msgid "Research complete: %s."
 msgstr "研究完了：%s。"
 
@@ -3358,7 +3415,7 @@ msgstr "探索を続ける"
 msgid "Find Glim first"
 msgstr "まず Glim を見つけよう"
 
-#: systems/glim/glim.gd:14 ui/glim_bench.gd:59 ui/glim_panel.gd:173
+#: systems/glim/glim.gd:14 ui/glim_bench.gd:60 ui/glim_panel.gd:173
 msgid "Maxed"
 msgstr "最大"
 
@@ -3887,7 +3944,7 @@ msgstr "%sのがれきで彼らのCDを見つけよう。"
 msgid "Your CDs (%d / %d): %s"
 msgstr "持っているCD（%d / %d）：%s"
 
-#: ui/codex_screen.gd:15 ui/codex_screen.gd:825
+#: ui/codex_screen.gd:15 ui/codex_screen.gd:826
 msgid "Achievements"
 msgstr "実績"
 
@@ -4078,87 +4135,88 @@ msgstr "でこぼこベール"
 msgid "Bales cashed in"
 msgstr "換金したベール"
 
-#: ui/codex_screen.gd:803
-msgid "Cubes earned"
-msgstr "稼いだキューブ"
+#. a stat line; {money} is the planet's money by name (Cubes, Glass, Salt, Ice, Ingots).
+#: ui/codex_screen.gd:804
+msgid "{money} earned"
+msgstr "稼いだ{money}"
 
-#: ui/codex_screen.gd:805 ui/globe_view.gd:233 data/hex_levels.json:levels[3].name
+#: ui/codex_screen.gd:806 ui/globe_view.gd:233 data/hex_levels.json:levels[3].name
 msgid "Growing"
 msgstr "栽培"
 
-#: ui/codex_screen.gd:806
+#: ui/codex_screen.gd:807
 msgid "Seeds planted"
 msgstr "植えた種"
 
-#: ui/codex_screen.gd:807
+#: ui/codex_screen.gd:808
 msgid "Plants bloomed"
 msgstr "咲いた植物"
 
-#: ui/codex_screen.gd:808
+#: ui/codex_screen.gd:809
 msgid "Air filtered"
 msgstr "ろ過した空気"
 
-#: ui/codex_screen.gd:810 data/codex.json:categories[robots].name
+#: ui/codex_screen.gd:811 data/codex.json:categories[robots].name
 msgid "Robots"
 msgstr "ロボット"
 
-#: ui/codex_screen.gd:812
+#: ui/codex_screen.gd:813
 msgid "Bales by robots"
 msgstr "ロボットのベール"
 
-#: ui/codex_screen.gd:813
+#: ui/codex_screen.gd:814
 msgid "Parts dug up"
 msgstr "掘り出したパーツ"
 
-#: ui/codex_screen.gd:815
+#: ui/codex_screen.gd:816
 msgid "Exploring"
 msgstr "探索"
 
-#: ui/codex_screen.gd:816
+#: ui/codex_screen.gd:817
 msgid "Distance rolled"
 msgstr "走った距離"
 
-#: ui/codex_screen.gd:817
+#: ui/codex_screen.gd:818
 msgid "Memory shards read"
 msgstr "読んだメモリーの破片"
 
-#: ui/codex_screen.gd:818
+#: ui/codex_screen.gd:819
 msgid "Codex entries"
 msgstr "図鑑の項目"
 
-#: ui/codex_screen.gd:821
+#: ui/codex_screen.gd:822
 msgid "Progress"
 msgstr "進行状況"
 
-#: ui/codex_screen.gd:822
+#: ui/codex_screen.gd:823
 msgid "Upgrades bought"
 msgstr "購入したアップグレード"
 
-#: ui/codex_screen.gd:823
+#: ui/codex_screen.gd:824
 msgid "Field notes logged"
 msgstr "記録したフィールドノート"
 
-#: ui/codex_screen.gd:824
+#: ui/codex_screen.gd:825
 msgid "Research done"
 msgstr "完了した研究"
 
-#: ui/codex_screen.gd:826
+#: ui/codex_screen.gd:827
 msgid "Best hub level"
 msgstr "最高基地レベル"
 
-#: ui/codex_screen.gd:877
+#: ui/codex_screen.gd:878
 msgid "%s kg"
 msgstr "%s kg"
 
-#: ui/codex_screen.gd:878
+#: ui/codex_screen.gd:879
 msgid "%.1f kg"
 msgstr "%.1f kg"
 
-#: ui/codex_screen.gd:882
+#: ui/codex_screen.gd:883
 msgid "%.2f km"
 msgstr "%.2f km"
 
-#: ui/codex_screen.gd:892
+#: ui/codex_screen.gd:893
 msgid "%dm %02ds"
 msgstr "%d分%02d秒"
 
@@ -4573,7 +4631,7 @@ msgstr "[%s] 置く   [%s] 回す   [%s / %s] アイテム   [%s] 拾う   [%s] 
 msgid "Picked up: %s. Put it down somewhere else, or leave it in storage."
 msgstr "拾った：%s。別の場所に置くか、しまっておこう。"
 
-#: ui/glim_bench.gd:59 ui/hub_panel.gd:64 ui/upgrades_panel.gd:144
+#: ui/glim_bench.gd:60 ui/hub_panel.gd:64 ui/upgrades_panel.gd:144
 msgid "Upgrade"
 msgstr "アップグレード"
 
@@ -4689,31 +4747,32 @@ msgstr "%s前に調査%s"
 msgid "   ·   OUTDATED"
 msgstr "   ·   古い情報"
 
-#: ui/globe_view.gd:641
-msgid "Re-survey      %s cubes"
-msgstr "再調査      %s キューブ"
+#. %s is the price with its money ("40 cubes", "40 glass").
+#: ui/globe_view.gd:642
+msgid "Re-survey      %s"
+msgstr "再調査      %s"
 
-#: ui/globe_view.gd:652
+#: ui/globe_view.gd:653
 msgid "%d%% clean"
 msgstr "%d%% きれい"
 
-#: ui/globe_view.gd:655
+#: ui/globe_view.gd:656
 msgid "%s of %s hexes around the bases"
 msgstr "基地のまわり %s / %s ヘックス"
 
-#: ui/globe_view.gd:658
+#: ui/globe_view.gd:659
 msgid "How much is clean"
 msgstr "どれだけきれいになった？"
 
-#: ui/globe_view.gd:660
+#: ui/globe_view.gd:661
 msgid "%d of %d bases clean"
 msgstr "%d / %d 基地がきれい"
 
-#: ui/globe_view.gd:740
+#: ui/globe_view.gd:741
 msgid "of the ground around your bases is clean"
 msgstr "基地のまわりの地面がきれいになった"
 
-#: ui/globe_view.gd:742
+#: ui/globe_view.gd:743
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "の土地を取り戻した  ·  陸のヘックス %s / %s"
 
@@ -5024,11 +5083,11 @@ msgstr "次"
 msgid "Cost"
 msgstr "コスト"
 
-#: ui/list_detail.gd:775
+#: ui/list_detail.gd:775 ui/robot_card.gd:197
 msgid "Need %s."
 msgstr "あと %s 必要。"
 
-#: ui/list_detail.gd:775 ui/list_detail.gd:787
+#: ui/list_detail.gd:775 ui/list_detail.gd:787 ui/robot_card.gd:197
 msgid "%s more %s"
 msgstr "%s %s"
 
@@ -5244,11 +5303,6 @@ msgstr "Godot で制作"
 #: ui/main_menu.gd:649
 msgid "%dm"
 msgstr "%d分"
-
-#. Continue button subtitle: the planet, play time, cube count (e.g. "Verdance · 1h 05m · 3.4K cubes").
-#: ui/main_menu.gd:656 ui/profile_picker.gd:136
-msgid "%s cubes"
-msgstr "%s キューブ"
 
 #: ui/main_menu.gd:660
 msgid "Jan"
@@ -5650,11 +5704,11 @@ msgstr "プロフィール名を変更"
 msgid "Save"
 msgstr "保存"
 
-#: ui/research_node_card.gd:175 ui/research_panel.gd:198
+#: ui/research_node_card.gd:175 ui/research_panel.gd:199
 msgid "Researched"
 msgstr "研究済み"
 
-#: ui/research_node_card.gd:178 ui/research_panel.gd:201
+#: ui/research_node_card.gd:178 ui/research_panel.gd:202
 msgid "%s left"
 msgstr "残り %s"
 
@@ -5662,57 +5716,55 @@ msgstr "残り %s"
 msgid "Queued  ·  %s"
 msgstr "予約中  ·  %s"
 
-#: ui/research_node_card.gd:184 ui/research_panel.gd:207
+#: ui/research_node_card.gd:184 ui/research_panel.gd:208
 msgid "%s  ·  %s"
 msgstr "%s  ·  %s"
 
-#: ui/research_panel.gd:34 data/currencies.json:currencies[cubes].short
-msgid "CUBES"
-msgstr "キューブ"
+#. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
+#: ui/research_panel.gd:42
+msgid "Research costs %s and takes time. It keeps going while you play."
+msgstr "研究には%sと時間がかかるよ。遊んでいるあいだ進むよ。"
 
-#: ui/research_panel.gd:41
-msgid "Research costs cubes and takes time. It keeps going while you play."
-msgstr "研究にはキューブと時間がかかるよ。遊んでいるあいだ進むよ。"
-
-#: ui/research_panel.gd:60
+#: ui/research_panel.gd:61
 msgid "RESEARCHING"
 msgstr "研究中"
 
-#: ui/research_panel.gd:167
+#: ui/research_panel.gd:168
 msgid "Nothing yet"
 msgstr "まだなし"
 
-#: ui/research_panel.gd:168
+#: ui/research_panel.gd:169
 msgid "Pick a glowing card below"
 msgstr "下の光っているカードを選ぼう"
 
-#: ui/research_panel.gd:173
+#: ui/research_panel.gd:174
 msgid "%s left  ·  %d%%"
 msgstr "残り %s  ·  %d%%"
 
-#: ui/research_panel.gd:179
+#: ui/research_panel.gd:180
 msgid "Queue: empty  (%d slots)"
 msgstr "予約：なし（%d 枠）"
 
-#: ui/research_panel.gd:202 ui/research_panel.gd:205
+#: ui/research_panel.gd:203 ui/research_panel.gd:206
 msgid "Press again to cancel (refund)"
 msgstr "もう一度押すとキャンセル（返却）"
 
-#: ui/research_panel.gd:204
+#: ui/research_panel.gd:205
 msgid "Queued #%d"
 msgstr "予約 %d 番目"
 
-#: ui/research_panel.gd:209
+#: ui/research_panel.gd:210
 msgid "Press to research"
 msgstr "押して研究"
 
-#: ui/research_panel.gd:209
+#: ui/research_panel.gd:210
 msgid "Press to queue"
 msgstr "押して予約"
 
-#: ui/research_panel.gd:218
-msgid "%s cancelled. Cubes refunded."
-msgstr "%s を中止。キューブを返却。"
+#. {name} is a research; {money} the planet's money by name: Cubes, Glass, Salt, Ice or Ingots.
+#: ui/research_panel.gd:220
+msgid "{name} cancelled. {money} refunded."
+msgstr "{name} を中止。{money}を返却。"
 
 #: ui/robot_card.gd:78
 msgid "Crew"
@@ -5737,14 +5789,6 @@ msgstr "Lv %d  ·  %s%s（最大）"
 #: ui/robot_card.gd:189 ui/upgrade_card.gd:87 ui/upgrade_card.gd:216
 msgid "Max"
 msgstr "最大"
-
-#: ui/robot_card.gd:195
-msgid "+  %s cubes"
-msgstr "+  %s キューブ"
-
-#: ui/robot_card.gd:197
-msgid "Need %s more cubes"
-msgstr "キューブがあと%s必要"
 
 #: ui/robot_card.gd:223
 msgid "Unlock with research: %s"
@@ -6408,31 +6452,32 @@ msgstr ""
 "\n"
 "支援物資  残り %d:%02d"
 
-#: ui/telescope_view.gd:657
+#. the first %s is an amount of that planet's money with its word ("320 cubes", "320 glass"); the second an optional line.
+#: ui/telescope_view.gd:658
 msgid ""
 "Your robots there work while you play here.\n"
-"Waiting for you: %s cubes%s"
+"Waiting for you: %s%s"
 msgstr ""
-"ここで遊んでいるあいだ、あっちのロボットも働くよ。\n"
-"待っているキューブ：%s%s"
+"あちらのロボットは、君がここで遊んでいるあいだも働くよ。\n"
+"受け取り待ち：%s%s"
 
-#: ui/telescope_view.gd:660
-msgid "Send a care package (%s cubes)"
-msgstr "支援物資を送る（%s キューブ）"
+#: ui/telescope_view.gd:661
+msgid "Send a care package (%s)"
+msgstr "支援物資を送る（%s）"
 
-#: ui/telescope_view.gd:674
+#: ui/telescope_view.gd:675
 msgid "Care package away. The crew on %s works at double speed for %d minutes."
 msgstr "支援物資を送った。%s のクルーが %d 分間、倍の速さで働く。"
 
-#: ui/telescope_view.gd:757
+#: ui/telescope_view.gd:758
 msgid "Deer"
 msgstr "シカ"
 
-#: ui/telescope_view.gd:758
+#: ui/telescope_view.gd:759
 msgid "Logged through the telescope: %s. New Codex entry."
 msgstr "望遠鏡で記録：%s。図鑑に新しい項目。"
 
-#: ui/telescope_view.gd:759
+#: ui/telescope_view.gd:760
 msgid "Codex: %s"
 msgstr "図鑑：%s"
 
@@ -8712,6 +8757,14 @@ msgstr "極から極まで古い工業地帯。サビの大地と広がる街。
 msgid "Cubes"
 msgstr "キューブ"
 
+#: data/currencies.json:currencies[cubes].short
+msgid "CUBES"
+msgstr "キューブ"
+
+#: data/currencies.json:currencies[cubes].unit
+msgid "cubes"
+msgstr "キューブ"
+
 #: data/currencies.json:currencies[cubes].desc
 msgid "Clean building blocks. The bin's recycler makes them from trash and bales. Everything is built from cubes, and bigger machines need many more. Pays for upgrades, robots, base levels, research, rockets and decorations."
 msgstr "きれいな積み木ブロック。ゴミ箱のリサイクラーがゴミやベールから作る。なんでもキューブで作るので、大きな機械ほどたくさん必要。アップグレード、ロボット、基地レベル、研究、ロケット、飾りに使う。"
@@ -8735,6 +8788,70 @@ msgstr "種"
 #: data/currencies.json:currencies[seeds].desc
 msgid "For planting. The compost press turns paper, card and spent blooms into seeds."
 msgstr "植えるためのもの。コンポストプレスが紙、段ボール、咲き終わった花を種に変える。"
+
+#: data/currencies.json:local.ochre.name data/junk.json:types[glass].name
+msgid "Glass"
+msgstr "ガラス"
+
+#: data/currencies.json:local.ochre.short
+msgid "GLASS"
+msgstr "ガラス"
+
+#: data/currencies.json:local.ochre.unit
+msgid "glass"
+msgstr "ガラス"
+
+#: data/currencies.json:local.ochre.desc
+msgid "Glass bricks, melted from slag and sand. The bin's recycler makes them from trash and bales, and everything on Ochre is built from glass."
+msgstr "スラグと砂をとかして作ったガラスのレンガ。ゴミ箱のリサイクラーがゴミやベールから作る。Ochreでは、なんでもガラスで作る。"
+
+#: data/currencies.json:local.tidewell.name
+msgid "Salt"
+msgstr "塩"
+
+#: data/currencies.json:local.tidewell.short
+msgid "SALT"
+msgstr "塩"
+
+#: data/currencies.json:local.tidewell.unit
+msgid "salt"
+msgstr "塩"
+
+#: data/currencies.json:local.tidewell.desc
+msgid "Salt blocks, boiled down from brine and pressed hard. The bin's recycler makes them from trash and bales, and everything on Tidewell is built from salt."
+msgstr "塩水をにつめて、ぎゅっと固めた塩のブロック。ゴミ箱のリサイクラーがゴミやベールから作る。Tidewellでは、なんでも塩で作る。"
+
+#: data/currencies.json:local.rime.name
+msgid "Ice"
+msgstr "氷"
+
+#: data/currencies.json:local.rime.short
+msgid "ICE"
+msgstr "氷"
+
+#: data/currencies.json:local.rime.unit
+msgid "ice"
+msgstr "氷"
+
+#: data/currencies.json:local.rime.desc
+msgid "Clear ice bricks, frozen from meltwater. The bin's recycler makes them from trash and bales, and everything on Rime is built from ice."
+msgstr "とけた水をこおらせた、すきとおった氷のレンガ。ゴミ箱のリサイクラーがゴミやベールから作る。Rimeでは、なんでも氷で作る。"
+
+#: data/currencies.json:local.anvil.name
+msgid "Ingots"
+msgstr "インゴット"
+
+#: data/currencies.json:local.anvil.short
+msgid "INGOTS"
+msgstr "インゴット"
+
+#: data/currencies.json:local.anvil.unit
+msgid "ingots"
+msgstr "インゴット"
+
+#: data/currencies.json:local.anvil.desc
+msgid "Iron bars, melted down from scrap. The bin's recycler makes them from trash and bales, and everything on Anvil is built from ingots."
+msgstr "くず鉄をとかして作った鉄の棒。ゴミ箱のリサイクラーがゴミやベールから作る。Anvilでは、なんでもインゴットで作る。"
 
 #: data/decor.json:types[path].name
 msgid "Stone Path"
@@ -9961,8 +10078,8 @@ msgid "Salvage Surge"
 msgstr "サルベージラッシュ"
 
 #: data/events.json:events[salvage_surge].toast
-msgid "Salvage Surge! A glowing hex %s of you: 3x cubes."
-msgstr "サルベージ・サージ！君の%sに光るヘックス：キューブ3倍。"
+msgid "Salvage Surge! A glowing hex %s of you: its junk is worth 3x."
+msgstr "サルベージ・サージ！君の%sに光るヘックス：そこのゴミは3倍の価値。"
 
 #: data/events.json:events[salvage_surge].hud
 msgid "Junk from the glowing hex is worth 3x"
@@ -11837,10 +11954,6 @@ msgstr "金属くず"
 #: data/junk.json:types[plastic].name
 msgid "Plastic"
 msgstr "プラスチック"
-
-#: data/junk.json:types[glass].name
-msgid "Glass"
-msgstr "ガラス"
 
 #: data/junk.json:types[rubber].name
 msgid "Rubber"
@@ -14986,8 +15099,8 @@ msgid "Dented Bin"
 msgstr "へこんだゴミ箱"
 
 #: data/trash_bin.json:levels[0].desc
-msgid "A dented bin on a rusty weigh plate. The recycler under it turns trash into cubes."
-msgstr "さびたはかり台にのった、へこんだゴミ箱。下のリサイクラーがゴミをキューブに変える。"
+msgid "A dented bin on a rusty weigh plate. The recycler under it turns trash into building blocks."
+msgstr "さびたはかり台にのった、へこんだゴミ箱。下のリサイクラーがゴミを建材ブロックに変える。"
 
 #: data/trash_bin.json:levels[1].name
 msgid "Scrap Skip"
@@ -15026,8 +15139,8 @@ msgid "Baler"
 msgstr "ベーラー"
 
 #: data/upgrades.json:upgrades[baler].desc
-msgid "Fit the bale press in your chest. A tight bale recycles with nothing wasted: far more cubes than loose trash."
-msgstr "胸にベールプレスを取りつける。ぎゅっと固めたベールはむだなくリサイクルできて、ばらのゴミよりずっと多くのキューブになる。"
+msgid "Fit the bale press in your chest. A tight bale recycles with nothing wasted: it pays far more than loose trash."
+msgstr "胸にベールプレスを取りつける。ぎゅっと固めたベールはむだなくリサイクルできて、ばらのゴミよりずっと多くかせげる。"
 
 #: data/upgrades.json:upgrades[lift_strength].name
 msgid "Lift Strength"
@@ -16660,6 +16773,79 @@ msgstr "あのガントリーは、お金が尽きたとき採掘船団をスク
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いている。帳簿は閉じたわ、{name}。私たちで収支を合わせた。"
+
+#~ msgid "Not enough cubes or parts."
+#~ msgstr "キューブかパーツが足りない。"
+
+#~ msgid "+%s cubes"
+#~ msgstr "+%s キューブ"
+
+#~ msgid "+%s Cubes"
+#~ msgstr "+%s キューブ"
+
+#~ msgid "E   upgrade compost press to Lv %d  ·  %s cubes"
+#~ msgstr "E   コンポストプレスを Lv %d に  ·  %s キューブ"
+
+#~ msgid "Not enough cubes to upgrade the press."
+#~ msgstr "プレスのアップグレードに必要なキューブが足りない。"
+
+#~ msgid "Not enough cubes"
+#~ msgstr "キューブが足りない"
+
+#~ msgid "While you were away, your robots here earned %s cubes."
+#~ msgstr "るすの間に、ここのロボットがキューブを%s個かせいだ。"
+
+#~ msgid "While you were away, your robots here cleaned %d hex and earned %s cubes."
+#~ msgstr[0] "るすの間に、ここのロボットが%dヘックスを片づけ、キューブを%s個かせいだ。"
+
+#~ msgid "Not enough cubes, parts or seeds"
+#~ msgstr "キューブ、パーツ、種が足りません"
+
+#~ msgid "While you were on another planet (%s of play), your robots here earned %s cubes."
+#~ msgstr "別の星にいるあいだ（プレイ時間 %s）、ここのロボットが %s キューブかせいだよ。"
+
+#~ msgid "Needs %s cubes."
+#~ msgstr "%s キューブが必要。"
+
+#~ msgid "Cubes earned"
+#~ msgstr "稼いだキューブ"
+
+#~ msgid "Re-survey      %s cubes"
+#~ msgstr "再調査      %s キューブ"
+
+#~ msgid "%s cubes"
+#~ msgstr "%s キューブ"
+
+#~ msgid "Research costs cubes and takes time. It keeps going while you play."
+#~ msgstr "研究にはキューブと時間がかかるよ。遊んでいるあいだ進むよ。"
+
+#~ msgid "%s cancelled. Cubes refunded."
+#~ msgstr "%s を中止。キューブを返却。"
+
+#~ msgid "+  %s cubes"
+#~ msgstr "+  %s キューブ"
+
+#~ msgid "Need %s more cubes"
+#~ msgstr "キューブがあと%s必要"
+
+#~ msgid ""
+#~ "Your robots there work while you play here.\n"
+#~ "Waiting for you: %s cubes%s"
+#~ msgstr ""
+#~ "ここで遊んでいるあいだ、あっちのロボットも働くよ。\n"
+#~ "待っているキューブ：%s%s"
+
+#~ msgid "Send a care package (%s cubes)"
+#~ msgstr "支援物資を送る（%s キューブ）"
+
+#~ msgid "Salvage Surge! A glowing hex %s of you: 3x cubes."
+#~ msgstr "サルベージ・サージ！君の%sに光るヘックス：キューブ3倍。"
+
+#~ msgid "A dented bin on a rusty weigh plate. The recycler under it turns trash into cubes."
+#~ msgstr "さびたはかり台にのった、へこんだゴミ箱。下のリサイクラーがゴミをキューブに変える。"
+
+#~ msgid "Fit the bale press in your chest. A tight bale recycles with nothing wasted: far more cubes than loose trash."
+#~ msgstr "胸にベールプレスを取りつける。ぎゅっと固めたベールはむだなくリサイクルできて、ばらのゴミよりずっと多くのキューブになる。"
 
 #~ msgid "While you were away, your robots earned %s cubes."
 #~ msgstr "るすの間に、ロボットがキューブを%s個かせいだ。"
@@ -19743,9 +19929,6 @@ msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いて
 #~ msgid "PLASTIC"
 #~ msgstr "プラスチック"
 
-#~ msgid "GLASS"
-#~ msgstr "ガラス"
-
 #~ msgid "DATA"
 #~ msgstr "データ"
 
@@ -19764,17 +19947,11 @@ msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いて
 #~ msgid "%d CONTRACTS READY  ·  claim them at the workbench"
 #~ msgstr "依頼 %d 件達成  ·  作業台で受け取ろう"
 
-#~ msgid "cubes"
-#~ msgstr "キューブ"
-
 #~ msgid "sheet metal"
 #~ msgstr "金属板"
 
 #~ msgid "plastic stock"
 #~ msgstr "プラスチック在庫"
-
-#~ msgid "glass"
-#~ msgstr "ガラス"
 
 #~ msgid "bolts"
 #~ msgstr "ボルト"

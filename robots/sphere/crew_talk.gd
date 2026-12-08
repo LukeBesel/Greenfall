@@ -151,9 +151,11 @@ static func hub_summary(crew: SphereCrew, hub: int) -> Dictionary:
 static func away_text(cells: int, cubes: float) -> String:
 	if cells <= 0 and cubes < 1.0:
 		return ""
-	var cu: String = BigNum.from_float(cubes).format()
+	var cu: String = Currencies.local_amount(cubes)  # [planets-money] "320 cubes" / "320 glass"
 	if cubes < 1.0:
 		return TranslationServer.translate_plural("While you were away, your robots here cleaned %d hex.", "While you were away, your robots here cleaned %d hexes.", cells) % cells
 	if cells <= 0:
-		return TranslationServer.translate("While you were away, your robots here earned %s cubes.") % cu
-	return TranslationServer.translate_plural("While you were away, your robots here cleaned %d hex and earned %s cubes.", "While you were away, your robots here cleaned %d hexes and earned %s cubes.", cells) % [cells, cu]
+		# TRANSLATORS: %s is an amount of the planet's money with its word ("320 cubes", "320 glass").
+		return TranslationServer.translate("While you were away, your robots here earned %s.") % cu
+	# TRANSLATORS: %d is a number of hexes; %s an amount of the planet's money with its word ("320 cubes").
+	return TranslationServer.translate_plural("While you were away, your robots here cleaned %d hex and earned %s.", "While you were away, your robots here cleaned %d hexes and earned %s.", cells) % [cells, cu]

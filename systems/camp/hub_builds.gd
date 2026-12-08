@@ -70,8 +70,8 @@ static func _hub_level(world: Node) -> int:
 
 ## Whether a block reason only means "can't afford it yet" (the button shows the cost then).
 static func not_enough(reason: String) -> bool:
-	return reason in [TranslationServer.translate("Not enough materials."), TranslationServer.translate("Not enough cubes or parts."),
-		TranslationServer.translate("Not enough cubes, parts or seeds")]
+	return reason in [TranslationServer.translate("Not enough materials."), TranslationServer.translate("Not enough %s or parts.") % Currencies.local_unit(),
+		TranslationServer.translate("Not enough %s, parts or seeds") % Currencies.local_unit()]  # [planets-money] the planet's money
 
 
 ## True once a one-time build stands (tiered builds never count as done while a tier is left).

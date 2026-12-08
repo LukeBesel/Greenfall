@@ -82,7 +82,8 @@ func prompt() -> String:
 		return tr("E   compost press  ·  dormant until something grows")
 	if level >= max_level():
 		return tr("E   compost press  ·  Lv %d (max)") % level
-	return tr("E   upgrade compost press to Lv %d  ·  %s cubes") % [level + 1, Settings.fmt(upgrade_cost())]
+	# TRANSLATORS: %d is the next level, %s the price with its money ("120 cubes", "120 glass").
+	return tr("E   upgrade compost press to Lv %d  ·  %s") % [level + 1, Currencies.local_amount(upgrade_cost().to_float())]  # [planets-money]
 
 
 func interact() -> void:
@@ -93,7 +94,8 @@ func interact() -> void:
 	if level >= max_level():
 		return
 	if not GameState.spend("cubes", upgrade_cost()):
-		EventBus.toast.emit(tr("Not enough cubes to upgrade the press."), "info")
+		# TRANSLATORS: %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
+		EventBus.toast.emit(tr("Not enough %s to upgrade the press.") % Currencies.local_unit(), "info")  # [planets-money]
 		Audio.play("buzz", 1.2, -10.0)
 		return
 	level += 1

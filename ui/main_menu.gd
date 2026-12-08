@@ -647,13 +647,13 @@ func _save_summary() -> String:
 	var secs: int = int(float(stats.get("time_played", 0.0)))
 	@warning_ignore("integer_division")
 	var played: String = tr("%dh %02dm") % [secs / 3600, (secs / 60) % 60] if secs >= 3600 else tr("%dm") % maxi(1, secs / 60)
-	var cubes: String = "0"
+	var cubes: float = 0.0
 	var cur: Dictionary = _save.get("currencies", {})
 	if cur.has("cubes"):
-		cubes = Settings.fmt(BigNum.from_serialized(cur["cubes"]))
+		cubes = BigNum.from_serialized(cur["cubes"]).to_float()
 	# TRANSLATORS: Continue button subtitle: the planet, play time, cube count (e.g. "Verdance · 1h 05m · 3.4K cubes").
 	# [v7play] The planet's name, not "Hub N": on the globe current_hub is the flat world's and was always 1.
-	var parts: Array[String] = [tr(CradleMode.world_name()), played, tr("%s cubes") % cubes]
+	var parts: Array[String] = [tr(CradleMode.world_name()), played, Currencies.local_amount(cubes, Currencies.world_planet())]  # [planets-money] that world's money
 	var saved: float = float(_save.get("saved_unix", 0.0))
 	if saved > 0.0:
 		var dt: Dictionary = Time.get_datetime_dict_from_unix_time(int(saved + Time.get_time_zone_from_system().get("bias", 0) * 60))

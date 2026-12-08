@@ -116,7 +116,7 @@ static func blocker() -> String:
 	if not unlocked():
 		return TranslationServer.translate("The Cradle has to answer first (Cradle Returns)")
 	if not GameState.can_afford_all(cost()):
-		return TranslationServer.translate("Not enough cubes, parts or seeds")
+		return TranslationServer.translate("Not enough %s, parts or seeds") % Currencies.local_unit()  # [planets-money]
 	return ""
 
 
