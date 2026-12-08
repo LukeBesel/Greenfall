@@ -52,6 +52,10 @@ steam/app_id=480
 steam/demo_app_id=480
 steam/cloud_mode="remote_storage"
 
+[gui]
+
+theme/custom_font="res://ui/fonts/barlow/Barlow-Medium.ttf"
+
 [input_devices]
 
 pointing/emulate_touch_from_mouse=false
