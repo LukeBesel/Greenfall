@@ -55,7 +55,7 @@
     "anvil_ingot": {"name": "Anvil Ingot", "desc": "The foundry's last ingot, recast as a plain ring with a seed stamped in it."}
   },
   "drive": [
-    {"tier": 5, "name": "Mk V Orbital", "desc": "Your hop rocket, rebuilt for space out of a mountain of cubes. It reaches the near planets, Ochre and Tidewell.", "cost": {"cubes": 700000, "parts": 300}, "requires_planet_pct": [0, 0.5], "or_base_level": 3},
+    {"tier": 5, "name": "Mk V Orbital", "desc": "Your hop rocket, rebuilt for space out of a mountain of cubes. It reaches the near planets, Ochre and Tidewell.", "cost": {"cubes": 500000, "parts": 300}, "requires_planet_pct": [0, 0.5], "or_base_level": 3},
     {"tier": 6, "name": "Mk VI Interplanetary", "desc": "A fold drive salvaged from an old ore hauler: reaches Rime and Anvil.", "cost": {"cubes": 1200000, "parts": 500}, "requires_other_pct": 0.5},
     {"tier": 7, "name": "Mk VII Homeward", "desc": "A great green-light rocket, filled with the fuel and power of every world you woke. One trip: up to the Cradle.", "cost": {"cubes": 8000000, "parts": 2000}, "requires_home": true, "home_only": true}
   ],
