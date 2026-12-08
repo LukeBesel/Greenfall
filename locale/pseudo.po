@@ -403,7 +403,7 @@ msgstr "[Ţôþ ţîéŕ ~]"
 msgid "Needs the Rocket Cargo research"
 msgstr "[Ñééðš ţĥé Ŕôçķéţ Çàŕĝô ŕéšéàŕçĥ ~~~~~~~~]"
 
-#: automation/rocket_tiers.gd:62
+#: automation/rocket_tiers.gd:62 systems/homeward.gd:661
 msgid "Not enough %s or parts"
 msgstr "[Ñôţ éñôûĝĥ %s ôŕ þàŕţš ~~~~~]"
 
@@ -2664,67 +2664,67 @@ msgstr "[Ţĥàţ ŵàš ţĥé šîĝñàļ: à šţàšĥ ŵîţĥ à ŕàŕé
 msgid "The signal faded. The part is still down there; the detector will find it."
 msgstr "[Ţĥé šîĝñàļ ƒàðéð. Ţĥé þàŕţ îš šţîļļ ðôŵñ ţĥéŕé; ţĥé ðéţéçţôŕ ŵîļļ ƒîñð îţ. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/homeward.gd:187
+#: systems/homeward.gd:189
 msgid "Wake %d old stations on %s to level %d (%d so far)"
 msgstr "[Ŵàķé %d ôļð šţàţîôñš ôñ %s ţô ļévéļ %d (%d šô ƒàŕ) ~~~~~~~~~~~~~~~]"
 
-#: systems/homeward.gd:189
+#: systems/homeward.gd:191
 msgid "Restore %s to %d%% (%d%%) or get a base to level %d"
 msgstr "[Ŕéšţôŕé %s ţô %d%% (%d%%) ôŕ ĝéţ à bàšé ţô ļévéļ %d ~~~~~~~~~~~~~~~]"
 
-#: systems/homeward.gd:190
+#: systems/homeward.gd:192
 msgid "Restore %s to %d%% (%d%%)"
 msgstr "[Ŕéšţôŕé %s ţô %d%% (%d%%) ~~~~~~]"
 
-#: systems/homeward.gd:197
+#: systems/homeward.gd:199
 msgid "Restore another planet to %d%% (best %d%%)"
 msgstr "[Ŕéšţôŕé àñôţĥéŕ þļàñéţ ţô %d%% (béšţ %d%%) ~~~~~~~~~~~~]"
 
-#: systems/homeward.gd:286
+#: systems/homeward.gd:241
+msgid "Clean %d%% of %s (%d%% now)"
+msgstr "[Çļéàñ %d%% ôƒ %s (%d%% ñôŵ) ~~~~~~]"
+
+#: systems/homeward.gd:306
 msgid "Needs %s: found on %s"
 msgstr "[Ñééðš %s: ƒôûñð ôñ %s ~~~~]"
 
-#: systems/homeward.gd:467
+#: systems/homeward.gd:487
 msgid "New tech: %s. %s"
 msgstr "[Ñéŵ ţéçĥ: %s. %s ~~~]"
 
-#: systems/homeward.gd:520
+#: systems/homeward.gd:542
 msgid "Needs the %s drive"
 msgstr "[Ñééðš ţĥé %s ðŕîvé ~~~]"
 
-#: systems/homeward.gd:522
+#: systems/homeward.gd:546
 msgid "No chart yet: restore %s to %d%%"
 msgstr "[Ñô çĥàŕţ ýéţ: ŕéšţôŕé %s ţô %d%% ~~~~~~~~]"
 
-#: systems/homeward.gd:616
+#: systems/homeward.gd:645
 msgid "The Homeward rocket is built"
 msgstr "[Ţĥé Ĥôméŵàŕð ŕôçķéţ îš bûîļţ ~~~~~~~]"
 
-#: systems/homeward.gd:619 systems/museum.gd:117
+#: systems/homeward.gd:648 systems/museum.gd:117
 msgid "The Cradle has to answer first (Cradle Returns)"
 msgstr "[Ţĥé Çŕàðļé ĥàš ţô àñšŵéŕ ƒîŕšţ (Çŕàðļé Ŕéţûŕñš) ~~~~~~~~~~~~~]"
 
-#: systems/homeward.gd:624
+#: systems/homeward.gd:653
 msgid "Needs full fuel and power. %s"
 msgstr "[Ñééðš ƒûļļ ƒûéļ àñð þôŵéŕ. %s ~~~~~~~]"
 
-#: systems/homeward.gd:626
+#: systems/homeward.gd:655
 msgid "Needs %d planet relics (%d)"
 msgstr "[Ñééðš %d þļàñéţ ŕéļîçš (%d) ~~~~~~]"
 
-#: systems/homeward.gd:628
+#: systems/homeward.gd:657
 msgid "Restore every planet first (%d%%)"
 msgstr "[Ŕéšţôŕé évéŕý þļàñéţ ƒîŕšţ (%d%%) ~~~~~~~~~]"
 
-#: systems/homeward.gd:630
+#: systems/homeward.gd:659
 msgid "Build it at Verdance's Cradle Returns"
 msgstr "[Bûîļð îţ àţ Véŕðàñçé'š Çŕàðļé Ŕéţûŕñš ~~~~~~~~~~]"
 
-#: systems/homeward.gd:632
-msgid "Not enough cubes or parts"
-msgstr "[Ñôţ éñôûĝĥ çûbéš ôŕ þàŕţš ~~~~~~]"
-
-#: systems/homeward.gd:646
+#: systems/homeward.gd:675
 msgid "Rocket drive built: %s."
 msgstr "[Ŕôçķéţ ðŕîvé bûîļţ: %s. ~~~~~]"
 
@@ -2748,15 +2748,15 @@ msgstr "[Ŕéļîç: %s. Ĥéîŕļôôm þîçķ +1 (Àŕķ Bŕîðĝé). ~~~~~
 msgid "Every planet in the system is alive. The Settlers will wake to five green worlds."
 msgstr "[Évéŕý þļàñéţ îñ ţĥé šýšţém îš àļîvé. Ţĥé Šéţţļéŕš ŵîļļ ŵàķé ţô ƒîvé ĝŕééñ ŵôŕļðš. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/homeward_director.gd:574
+#: systems/homeward_director.gd:576
 msgid "E   launch home"
 msgstr "E   [ļàûñçĥ ĥômé ~]"
 
-#: systems/homeward_director.gd:574
+#: systems/homeward_director.gd:576
 msgid "E   plant the last seed"
 msgstr "E   [þļàñţ ţĥé ļàšţ šééð ~~~~]"
 
-#: systems/homeward_director.gd:585
+#: systems/homeward_director.gd:587
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "[Ţĥé ļàšţ šééð îš îñ ţĥé ĝŕôûñð. Évéŕýţĥîñĝ îš ŕéàðý. Þŕéšš {interact} àĝàîñ ĥéŕé ţô ļàûñçĥ ĥômé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
@@ -11566,21 +11566,33 @@ msgid "Verdance"
 msgstr "[Véŕðàñçé ~]"
 
 #: data/homeward.json:planets[verdance].leave.toast
-msgid "Six stations awake, Lumi. Their robots can look after Verdance now."
-msgstr "[Šîx šţàţîôñš àŵàķé, Ļûmî. Ţĥéîŕ ŕôbôţš çàñ ļôôķ àƒţéŕ Véŕðàñçé ñôŵ. ~~~~~~~~~~~~~~~~~~~~]"
+msgid "Your robots can look after Verdance now, Lumi. The next world is open."
+msgstr "[Ýôûŕ ŕôbôţš çàñ ļôôķ àƒţéŕ Véŕðàñçé ñôŵ, Ļûmî. Ţĥé ñéxţ ŵôŕļð îš ôþéñ. ~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/homeward.json:planets[ochre].name data/planets.json:ochre.name data/telescope.json:planets_default[ochre].name
 msgid "Ochre"
 msgstr "[Ôçĥŕé ~]"
+
+#: data/homeward.json:planets[ochre].leave.toast
+msgid "Ochre will keep going without us. Tidewell is open."
+msgstr "[Ôçĥŕé ŵîļļ ķééþ ĝôîñĝ ŵîţĥôûţ ûš. Ţîðéŵéļļ îš ôþéñ. ~~~~~~~~~~~~~~~]"
 
 #: data/homeward.json:planets[tidewell].name data/planets.json:tidewell.name data/planets.json:tidewell.district.name
 #: data/telescope.json:planets_default[tidewell].name
 msgid "Tidewell"
 msgstr "[Ţîðéŵéļļ ~]"
 
+#: data/homeward.json:planets[tidewell].leave.toast
+msgid "The harbour can manage now. Rime is open."
+msgstr "[Ţĥé ĥàŕbôûŕ çàñ màñàĝé ñôŵ. Ŕîmé îš ôþéñ. ~~~~~~~~~~~]"
+
 #: data/homeward.json:planets[rime].name data/planets.json:rime.name data/telescope.json:planets_default[rime].name
 msgid "Rime"
 msgstr "[Ŕîmé ~]"
+
+#: data/homeward.json:planets[rime].leave.toast
+msgid "Rime is warming, slowly. Anvil is open."
+msgstr "[Ŕîmé îš ŵàŕmîñĝ, šļôŵļý. Àñvîļ îš ôþéñ. ~~~~~~~~~~~]"
 
 #: data/homeward.json:planets[anvil].name data/planets.json:anvil.name data/telescope.json:planets_default[anvil].name
 msgid "Anvil"
@@ -11683,16 +11695,16 @@ msgid "Mk V Orbital"
 msgstr "[Mķ V Ôŕbîţàļ ~]"
 
 #: data/homeward.json:drive[0].desc
-msgid "Your hop rocket, rebuilt for space out of a mountain of cubes. It reaches the near planets, Ochre and Tidewell."
-msgstr "[Ýôûŕ ĥôþ ŕôçķéţ, ŕébûîļţ ƒôŕ šþàçé ôûţ ôƒ à môûñţàîñ ôƒ çûbéš. Îţ ŕéàçĥéš ţĥé ñéàŕ þļàñéţš, Ôçĥŕé àñð Ţîðéŵéļļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Lumi's rocket, rebuilt for space. It reaches the near planets, Ochre and Tidewell."
+msgstr "[Ļûmî'š ŕôçķéţ, ŕébûîļţ ƒôŕ šþàçé. Îţ ŕéàçĥéš ţĥé ñéàŕ þļàñéţš, Ôçĥŕé àñð Ţîðéŵéļļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/homeward.json:drive[1].name
 msgid "Mk VI Interplanetary"
 msgstr "[Mķ VÎ Îñţéŕþļàñéţàŕý ~~~~]"
 
 #: data/homeward.json:drive[1].desc
-msgid "A fold drive salvaged from an old ore hauler: reaches Rime and Anvil."
-msgstr "[À ƒôļð ðŕîvé šàļvàĝéð ƒŕôm àñ ôļð ôŕé ĥàûļéŕ: ŕéàçĥéš Ŕîmé àñð Àñvîļ. ~~~~~~~~~~~~~~~~~~~~~]"
+msgid "A fold drive salvaged from an old ore hauler. It reaches the far planets, Rime and Anvil."
+msgstr "[À ƒôļð ðŕîvé šàļvàĝéð ƒŕôm àñ ôļð ôŕé ĥàûļéŕ. Îţ ŕéàçĥéš ţĥé ƒàŕ þļàñéţš, Ŕîmé àñð Àñvîļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/homeward.json:drive[2].name
 msgid "Mk VII Homeward"

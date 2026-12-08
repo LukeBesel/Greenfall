@@ -65,8 +65,19 @@ static func hidden_builds() -> Array:
 
 
 ## [v7play] A goal that needs the next planet, hidden while that planet is closed.
+## [planets] Also the goals the round game has nothing for yet (data/homeward.json later.goals: the old
+## flat-world Ark and Heirloom goals, and the long "restore N planets" ones that would hold the
+## card for hours), with every planet open.
 static func goal_hidden(id: String) -> bool:
+	if id in (later_cfg().get("goals", []) as Array):
+		return true
 	return next_closed() and id in (closed_cfg().get("hide_goals", []) as Array)
+
+
+## [planets] data/homeward.json "later": goals and achievements kept out of the game while it has
+## nothing that completes them (they stay in the data for saves and Steam).
+static func later_cfg() -> Dictionary:
+	return cfg().get("later", {})
 
 
 static func planet_index(id: String) -> int:
@@ -171,6 +182,8 @@ static func progress_blocker(nd: Dictionary) -> String:
 	if pp is Array and (pp as Array).size() >= 2:
 		var k: int = int(pp[0])
 		var need: float = float(pp[1])
+		if leave_pct(k) > 0.0:  # [planets] the planet's own clean share opens the drive, nothing else
+			return "" if leave_ready(k) else leave_text(k)
 		# [pace2] or a base that far along there. [v6pace] Owner note 58: leaving a planet is not tied
 		# to cleaning it. Each planet names its own leave gate (planets[k].leave.base_level); the
 		# drive's or_base_level is the fallback.
@@ -219,6 +232,30 @@ static func leave_hubs(k: int) -> Vector2i:
 	if not (lv is Dictionary) or int((lv as Dictionary).get("hubs", 0)) <= 0:
 		return Vector2i.ZERO
 	return Vector2i(int((lv as Dictionary)["hubs"]), int((lv as Dictionary).get("hub_level", 2)))
+
+
+## [planets] Planet k's clean share that opens the way onward (data/homeward.json planets[k].leave.pct,
+## the HUD planet %: SiteManager.planet_fraction), 0 when the planet names none (old gates apply).
+static func leave_pct(k: int) -> float:
+	var lv: Variant = planet_def(k).get("leave", {})
+	return float((lv as Dictionary).get("pct", 0.0)) if lv is Dictionary else 0.0
+
+
+## [planets] True once planet k is clean enough to move on (its leave.pct reached on planet_clean).
+static func leave_ready(k: int) -> bool:
+	var need: float = leave_pct(k)
+	return need > 0.0 and clean_share(k) >= need - 0.0001
+
+
+## [planets] The share the gates read: the live clean share (planet_clean), or the stored % when that
+## is higher (a planet whose save is not on this machine yet, an older profile).
+static func clean_share(k: int) -> float:
+	return maxf(stored_pct(k), planet_clean(k))
+
+
+## [planets] "Clean 25% of Verdance (17% now)": the one line the gate shows while it is shut.
+static func leave_text(k: int) -> String:
+	return TranslationServer.translate("Clean %d%% of %s (%d%% now)") % [int(round(leave_pct(k) * 100.0)), planet_name(k), int(floor(clean_share(k) * 100.0 + 0.0001))]
 
 
 ## Hubs of the world Lumi is on at base level `l` or better: the round planet's sites
@@ -505,6 +542,8 @@ static func charted(k: int, pcts: Array) -> bool:
 	# [v7play] planets[k-1].leave.chart "leave": the way to planet k is charted once k-1's own exit beat
 	# has played (on Verdance: six stations awake; Signal Heights gives the star chart), not only at
 	# chart_at. Verdance's % is its Bloom Core charge, which is not tied to the stations.
+	if leave_pct(k - 1) > 0.0:  # [planets] the previous planet's clean share charts the way (pcts = planet_clean)
+		return float(pcts[k - 1]) >= leave_pct(k - 1) - 0.0001
 	var lv: Variant = planet_def(k - 1).get("leave", {})
 	if lv is Dictionary and str((lv as Dictionary).get("chart", "")) == "leave" and beat_done(StoryArc.exit_beat(k - 1)):
 		return true
@@ -519,14 +558,18 @@ static func reach_blocker(k: int, drive_t: int, pcts: Array) -> String:
 	if drive_t < int(d.get("nav", 0)):
 		return TranslationServer.translate("Needs the %s drive") % TranslationServer.translate(str(drive_def(int(d.get("nav", 5))).get("name", "")))
 	if not charted(k, pcts):
+		if leave_pct(k - 1) > 0.0:  # [planets]
+			return leave_text(k - 1)
 		return TranslationServer.translate("No chart yet: restore %s to %d%%") % [planet_name(k - 1), int(round(float(cfg().get("chart_at", 0.5)) * 100.0))]
 	return ""
 
 
+## Per planet, the larger of the stored % and the live clean share ([planets] planet_clean: the HUD %
+## here, the save's % plus the away crews' estimate elsewhere).
 static func pct_list() -> Array:
 	var out: Array = []
 	for k: int in planets().size():
-		out.append(stored_pct(k))
+		out.append(clean_share(k))
 	return out
 
 
@@ -550,7 +593,10 @@ static func discovered_of(k: int, pcts: Array, seen: Array, visited: Array) -> b
 		return true
 	if str(planet_def(k).get("id", "")) in seen:
 		return true
-	return float(pcts[k - 1]) >= float(cfg().get("discover_at", 0.25)) - 0.0001
+	var at: float = float(cfg().get("discover_at", 0.25))
+	if leave_pct(k - 1) > 0.0:  # [planets] found when the planet before it opens the way
+		at = minf(at, leave_pct(k - 1))
+	return float(pcts[k - 1]) >= at - 0.0001
 
 
 static func _visited_list() -> Array:
@@ -629,7 +675,7 @@ static func drive_blocker(at_home_site: bool = false) -> String:
 	if bool(nd.get("home_only", false)) and not at_home_site:
 		return TranslationServer.translate("Build it at Verdance's Cradle Returns")
 	if not cost_ok(nd.get("cost", {})):
-		return TranslationServer.translate("Not enough cubes or parts")
+		return TranslationServer.translate("Not enough %s or parts") % Currencies.local_unit()
 	return ""
 
 

@@ -416,6 +416,8 @@ static func launch_planet(w: Node, k: int) -> bool:
 
 
 static func _launch(w: Node, target: int) -> bool:
+	if w == null:  # [planets] nothing to fly from (a test, a map opened with no world)
+		return false
 	if bool(w.get("launching")):
 		return false
 	if OrbitSites.of(w):  # [orbD] on a walkable globe: lift off from the hub's pad, then switch worlds

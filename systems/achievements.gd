@@ -26,7 +26,8 @@ static func defs() -> Array:
 ## (data/homeward.json closed.hide_achievements, while the next planet is closed).
 static func shown_defs() -> Array:
 	var weekly: bool = WeeklyChallenge.enabled()
-	var hide: Array = Homeward.closed_cfg().get("hide_achievements", []) if Homeward.next_closed() else []
+	var hide: Array = (Homeward.closed_cfg().get("hide_achievements", []) as Array).duplicate() if Homeward.next_closed() else []
+	hide.append_array(Homeward.later_cfg().get("achievements", []))  # [planets] nothing on the round world completes these yet
 	if weekly and hide.is_empty():
 		return defs()
 	var out: Array = []

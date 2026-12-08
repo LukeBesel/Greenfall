@@ -162,6 +162,8 @@ static func exit_lines(k: int, m: Vector2i) -> Array[String]:
 static func leave_open(k: int) -> bool:
 	if k < 0:
 		return false
+	if Homeward.leave_pct(k) > 0.0:  # [planets] the planet's clean share (the HUD %) alone
+		return Homeward.leave_ready(k)
 	if k == Homeward.current_planet():
 		var lh: Vector2i = Homeward.leave_hubs(k)
 		if lh.x > 0:  # [v7play] a planet with a station gate leaves by it alone: at 50% Bloom Core with
