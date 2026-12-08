@@ -94,6 +94,9 @@ func _ready() -> void:
 	hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	Settings.bind_text(hint, func() -> String: return "   " + tr("%s / %s  switch tabs") % [Settings.glyph("ui_tab_prev"), Settings.glyph("ui_tab_next")])
 	head.add_child(hint)
+	var close_hint := PromptLabel.new(tr("{ui_cancel}  close"), 13)  # [machines] Close on the right, as on every machine screen
+	close_hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	head.add_child(close_hint)
 	_body = HBoxContainer.new()
 	_body.add_theme_constant_override("separation", 16)
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
