@@ -182,8 +182,9 @@ static func _checklist() -> void:
 	await _secs(0.6)
 	_check(_beam_at(_w.call("bench_pos")), "checklist 1: the beam stands on the bench")
 	await _walk_to(func() -> Vector3: return _w.call("bench_pos"), func() -> bool: return bool(_w.call("near_bench")), "the bench")
-	var pr: String = str(_w.call("interact_prompt", _p))
-	_check(Settings.glyph("interact") in pr, "checklist 1: at the bench the prompt names %s (%s)" % [Settings.glyph("interact"), pr])
+	await _frames(3)
+	var pr: String = _shown_prompt()
+	_check(pr.begins_with(Settings.glyph("interact") + " "), "checklist 1: at the bench the prompt names %s (%s)" % [Settings.glyph("interact"), pr])
 	await _tap("interact")
 	await _wait(func() -> bool: return tut.step_id() != "repair", 30.0)
 	_check(Camp.bench_ok() and tut.step_id() == "scoop", "checklist 1: E fixed the bench")
@@ -1386,6 +1387,14 @@ static func _open_bench() -> void:
 		await _secs(0.8)
 		print("%s debug second E: open %s" % [TAG, str(scr.is_open)])
 	_check(scr.is_open, "bench: E at the bench opens the workbench")
+
+
+## [g4pad] The prompt line as the HUD shows it: the world's prompts are written "E   ..." and
+## the HUD puts the key or pad button in use in front (ui/hud.gd _prompt_text).
+static func _shown_prompt() -> String:
+	var hud: Node = _w.get("hud")
+	var pl: Label = hud.get("_prompt") as Label if hud else null
+	return pl.text if pl else str(_w.call("interact_prompt", _p))
 
 
 static func _close_bench() -> void:

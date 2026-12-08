@@ -99,7 +99,14 @@ func _items() -> Array:
 static func items_for(full: bool, baler: bool) -> Array:
 	if not full:
 		return SHORT
-	return FULL.filter(func(it: Array) -> bool: return (baler or str(it[0]) != "cube") and (str(it[0]) != "photo_mode" or CameraBot.available()))  # [camp3]
+	return FULL.filter(func(it: Array) -> bool:
+		return (baler or str(it[0]) != "cube") and (str(it[0]) != "photo_mode" or CameraBot.available()) and on_device(str(it[0])))  # [camp3]
+
+
+## [g4pad] False for an action the device in use has no button for (photo mode on a controller:
+## it is in the pause menu). The list then leaves it out; it showed the keyboard's "P" to a pad player.
+static func on_device(action: String) -> bool:
+	return not Settings.last_input_pad or Settings.binding(action, true) != null
 
 
 func _signature() -> String:
@@ -128,7 +135,7 @@ func _rebuild() -> void:
 		cap.add_theme_stylebox_override("panel", sb)
 		var g: String = Settings.glyph(str(it[0]))
 		if str(it[0]) == "tool_scoop":
-			g = "%s %s %s" % [g, Settings.glyph("tool_plant"), Settings.glyph("tool_water")]
+			g = tools_glyph()
 		var lv: Array = COMPACT[compact] if mode == Mode.HUD else COMPACT[0]
 		cap.add_child(UITheme.label(g, int(lv[0]), KEY_COLOR))
 		row.add_child(cap)
@@ -141,6 +148,16 @@ func _rebuild() -> void:
 	_fit.call_deferred()
 
 
+## [g4pad] The cap for the three tools: "1 2 3" on the keyboard; on a controller the D-pad's
+## three directions as one cap ("D-pad up / left / right"; it read "D-pad up D-pad left D-pad right").
+static func tools_glyph() -> String:
+	var gs: Array[String] = [Settings.glyph("tool_scoop"), Settings.glyph("tool_plant"), Settings.glyph("tool_water")]
+	const PRE: String = "D-pad "
+	if gs[0].begins_with(PRE) and gs[1].begins_with(PRE) and gs[2].begins_with(PRE):
+		return "%s%s / %s / %s" % [PRE, gs[0].trim_prefix(PRE), gs[1].trim_prefix(PRE), gs[2].trim_prefix(PRE)]
+	return " ".join(gs)
+
+
 ## One row when it fits (the HUD's short list), else wrap at the cap.
 ## [v7look] The widest row of each compact level, measured with the theme font (for _pick_compact).
 func row_width(level: int) -> float:
@@ -149,7 +166,7 @@ func row_width(level: int) -> float:
 	var w: float = 0.0
 	var items: Array = _items()
 	for it: Array in items:
-		var g: String = Settings.glyph(str(it[0]))
+		var g: String = tools_glyph() if str(it[0]) == "tool_scoop" else Settings.glyph(str(it[0]))
 		w += f.get_string_size(g, HORIZONTAL_ALIGNMENT_LEFT, -1, int(lv[0])).x + 14.0
 		if bool(lv[3]):
 			var nm: String = tr("tools") if str(it[0]) == "tool_scoop" else tr(str(it[1]))

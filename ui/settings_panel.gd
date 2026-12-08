@@ -167,6 +167,9 @@ func open_panel() -> void:
 	visible = true
 	if _tab == 0:
 		_set_more(false)  # [ui2] start simple; the full tabs stay open if you were in one
+	if _look_slider and not is_equal_approx(_look_slider.value, snappedf(_look_speed(), 0.1)):
+		_look_slider.set_value_no_signal(_look_speed())  # [g4pad] the stick's speed on a pad, the mouse's otherwise
+		(_look_slider.get_parent().get_child(1) as Label).text = "x%.1f" % _look_slider.value  # (no signal: opening Settings writes nothing)
 	modulate.a = 0.0
 	_panel.scale = Vector2(0.97, 0.97)
 	_panel.pivot_offset = _panel.size * 0.5
@@ -248,6 +251,14 @@ static func picker_languages() -> Array:
 		return str(l[0]) != "pseudo" or Settings.language == "pseudo" or Settings.locale_override == "pseudo")
 
 
+var _look_slider: HSlider
+
+
+## [g4pad] The look speed of the device in use, as the Basics row shows it (x0.5 .. x2.0).
+static func _look_speed() -> float:
+	return clampf(Settings.stick_sensitivity if Settings.last_input_pad else Settings.mouse_sensitivity / 0.0035, 0.3, 2.3)
+
+
 ## [ui2] The few settings most players want, then a way to everything else.
 func _build_basics(p: VBoxContainer) -> void:
 	# [ui5] No "Basics" caption (the tab says it), so the last row fits above the footer.
@@ -262,9 +273,17 @@ func _build_basics(p: VBoxContainer) -> void:
 	_toggle(p, tr("Fullscreen"), Settings.fullscreen, func(v: bool) -> void:
 		Settings.fullscreen = v
 		Settings.apply_display())
-	_slider(p, tr("Mouse sensitivity"), Settings.mouse_sensitivity, 0.001, 0.008, 0.00025,
-		func(v: float) -> String: return "x%.1f" % (v / 0.0035),
-		func(v: float) -> void: Settings.mouse_sensitivity = v)
+	# [g4pad] One "Look speed" row for the device in the player's hands: the right stick on a
+	# controller, the mouse otherwise (a pad player saw "Mouse sensitivity" here). Both stay on the
+	# Controls tab. The row follows the device each time Settings opens.
+	_slider(p, tr("Look speed"), _look_speed(), 0.3, 2.3, 0.1,
+		func(v: float) -> String: return "x%.1f" % v,
+		func(v: float) -> void:
+			if Settings.last_input_pad:
+				Settings.stick_sensitivity = clampf(v, 0.5, 2.0)
+			else:
+				Settings.mouse_sensitivity = v * 0.0035)
+	_look_slider = p.get_child(p.get_child_count() - 1).find_children("*", "HSlider", true, false)[0] as HSlider
 	var langs: Array = picker_languages()  # [v6screens] no "Pseudo (test)" for players
 	var codes: Array = langs.map(func(l: Array) -> String: return str(l[0]))
 	var names: Array = langs.map(func(l: Array) -> String: return tr("System default") if str(l[0]) == "" else str(l[1]))
