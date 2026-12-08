@@ -92,16 +92,16 @@ void fragment() {
 	float biome = floor(st.b * 255.0 / 17.0 + 0.5);
 	float n = dot(tri(tex_rubble, wpos * mix(0.031, 0.002, far_shell), w), vec3(0.33));
 	float dirty = smoothstep(0.38, 0.62, junk + (n - 0.45) * 0.7);
-	vec3 dirt = mix(tri(tex_dirt, p, w), tri(tex_rubble, p * 1.3, w), 0.55) * vec3(0.43, 0.4, 0.37);  // [a2] dark damp grime, as the owner's world target (was 0.6, 0.53, 0.46: pale tan under the noon sun)  // [v1world] grimier (was 0.78, 0.7, 0.62): trashed ground reads dark, as on the flat field
+	vec3 dirt = mix(tri(tex_dirt, p, w), tri(tex_rubble, p * 1.3, w), 0.55) * vec3(0.6, 0.53, 0.46);  // [v1world] grimier (was 0.78, 0.7, 0.62): trashed ground reads dark, as on the flat field
 	// [v1world] Past the litter carpet's reach the junk ground still reads as trash: bags, rust and
 	// paper mottled from the rubble texture (mipmapped, so stable far off), fading in with distance.
 	float far_k = far_shell > 0.5 ? 1.0 : smoothstep(45.0, 95.0, length(VERTEX));
 	float tl = dot(tri(tex_rubble, wpos * 0.09, w), vec3(0.333));
 	float tl2 = dot(tri(tex_rubble, wpos * 0.23 + 3.7, w), vec3(0.333));
-	vec3 trash = mix(vec3(0.05, 0.05, 0.055), vec3(0.24, 0.195, 0.15), smoothstep(0.3, 0.46, tl));
-	trash = mix(trash, vec3(0.46, 0.44, 0.39), smoothstep(0.52, 0.62, tl2) * 0.7);  // [a2] quieter: was a pale speckle
+	vec3 trash = mix(vec3(0.07, 0.07, 0.08), vec3(0.4, 0.31, 0.22), smoothstep(0.3, 0.46, tl));
+	trash = mix(trash, vec3(0.74, 0.7, 0.6), smoothstep(0.52, 0.62, tl2) * 0.85);
 	dirt = mix(dirt, trash, far_k * 0.7) * tint_dirt;
-	vec3 clean = tri(tex_clean, p, w) * vec3(0.4, 0.397, 0.395) * tint_clean;  // [a2] swept dark stone (was 0.95: pale concrete that the puddles turned into white blotches)
+	vec3 clean = tri(tex_clean, p, w) * vec3(0.95, 0.93, 0.9) * tint_clean;
 	vec3 grass = tri(tex_grass, p * 0.8, w) * vec3(0.85, 1.0, 0.8) * tint_grass;
 	float green = smoothstep(1.5, 2.5, state + (n - 0.45));
 	// [v6life] Clean ground greens over time (plants/cell_verdure.gd): grass creeps in from patches
@@ -118,7 +118,8 @@ void fragment() {
 		// Our own greens over the grass texture's light and dark (the texture itself is a dry yellow).
 		float gl = dot(grass, vec3(0.3, 0.5, 0.2));
 		float lush = smoothstep(0.02, 0.3, k) * smoothstep(0.3, 0.9, verd);
-		gcol = mix(vec3(0.3, 0.4, 0.13), vec3(0.11, 0.27, 0.07), lush) * (0.35 + 1.6 * gl) * (0.8 + 0.5 * n) * tint_grass;
+		// [light] The closed sward is a mid green (0.11, 0.27, 0.07 read as a dark olive floor under lime tufts).
+		gcol = mix(vec3(0.27, 0.33, 0.12), vec3(0.15, 0.25, 0.07), lush) * (0.35 + 1.6 * gl) * (0.8 + 0.5 * n) * tint_grass;
 		// [v7look] Break the lawn up (it rendered as one flat lime carpet, which the owner has rejected
 		// before): darker clumps and sunlit dry tips at two scales, a little warmer where it is thin.
 		float clump = vnoise3(wpos * 1.9) * 0.6 + vnoise3(wpos * 5.3) * 0.4;
@@ -128,10 +129,11 @@ void fragment() {
 		clean = mix(clean, clean * vec3(0.78, 0.86, 0.7), smoothstep(-0.25, 0.0, k) * (1.0 - gcov) * 0.7);
 		// [art7] The first comers, ahead of the grass edge: moss along wandering cracks and in the damp
 		// hollows (where the mask is low, the same spots the grass reaches first). Near only.
-		float crack = (1.0 - smoothstep(0.012, 0.06, abs(vnoise3(wpos * 0.8 + 7.3) - 0.5))) * smoothstep(0.42, 0.62, vnoise3(wpos * 0.6 + 17.0));  // [a2] short runs, not closed loops
+		// [light] The cracks are thin and broken (they drew as a net of dark worms across clean ground).
+		float crack = (1.0 - smoothstep(0.004, 0.022, abs(vnoise3(wpos * 0.8 + 7.3) - 0.5))) * smoothstep(0.35, 0.7, vnoise3(wpos * 0.31 + 2.0));
 		float damp = (1.0 - smoothstep(0.25, 0.5, m)) * smoothstep(0.45, 0.75, clump);
 		float pion = smoothstep(-0.6, -0.12, k) * smoothstep(0.0, 0.06, verd) * (1.0 - gcov) * near_k;
-		clean = mix(clean, vec3(0.11, 0.17, 0.06) * (0.6 + 0.9 * fine) * tint_grass, max(crack, damp) * pion * 0.85);
+		clean = mix(clean, vec3(0.17, 0.25, 0.08) * (0.6 + 0.9 * fine) * tint_grass, max(crack, damp * 0.75) * pion * 0.85);  // [light] moss green (it read as oil stains)
 		// [art7] Under the grass clumps the sward is deep and shaded, not lime: the plants of the flora
 		// kit carry the light greens. Far off, where no plants are drawn, the land that would carry
 		// bushes and trees darkens in crown-sized blots, so a restored district reads wooded from afar.
@@ -195,14 +197,14 @@ void fragment() {
 	float pn = vnoise3(wpos * 0.31) * 0.6 + vnoise3(wpos * 1.17 + 9.0) * 0.4;
 	float level = smoothstep(0.985, 0.998, dot(wnrm, normalize(wpos)));
 	float soak = wetness * (1.0 - green * 0.8) * (1.0 - water);
-	float damp = smoothstep(0.3, 0.7, pn) * soak;
-	float puddle = smoothstep(0.68, 0.75, pn) * soak * level * (1.0 - far_shell) * (1.0 - dirty * 0.85);  // [a2] fewer, smaller; grime drinks the sheen
+	float damp = smoothstep(0.3, 0.56, pn) * soak;
+	float puddle = smoothstep(0.6, 0.64, pn) * soak * level * (1.0 - far_shell);
 	col *= mix(1.0, 0.66, wetness * (1.0 - green * 0.6) * (1.0 - water) * 0.6);  // the whole ground sits darker
-	col *= mix(1.0, 0.78, damp);
-	col = mix(col, col * 0.7, puddle);  // [a2] shallow water over the stone (at 0.4 a puddle read as a hole from above)
+	col *= mix(1.0, 0.7, damp);
+	col = mix(col, col * 0.4 + vec3(0.004, 0.006, 0.008), puddle);
 	col = mix(col, col * lod_color, lod_tint);
 	ALBEDO = col;
-	ROUGHNESS = mix(mix(mix(0.95, 0.6, water), 1.0, ow), 0.62, damp * (1.0 - ow) * (1.0 - dirty * 0.8));  // [v1world] was 0.12 / 0.6: glossy banks mirrored the sky as a white strip
+	ROUGHNESS = mix(mix(mix(0.95, 0.6, water), 1.0, ow), 0.5, damp * (1.0 - ow));  // [v1world] was 0.12 / 0.6: glossy banks mirrored the sky as a white strip
 	ROUGHNESS = mix(ROUGHNESS, 0.05, puddle);
 	SPECULAR = mix(mix(mix(0.35, 0.4, water), 0.0, ow), 0.6, puddle);  // [v4world] open water: the sky is our own (wem)
 	EMISSION = wem * ow;
