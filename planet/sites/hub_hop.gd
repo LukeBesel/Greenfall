@@ -22,11 +22,12 @@ const LEG_M: float = 260.0
 const LEG_S: float = 2.8
 const FADE_S: float = 0.6
 ## The engines' run-up on the pad before the ship leaves it (s), and how the view sits for it.
-const SPOOL_S: float = 0.8
+const SPOOL_S: float = 1.6
 const LAUNCH_PITCH: float = -0.13
 const LAUNCH_DIST: float = 9.5
 const CLIMB_DIST: float = 19.0
 const LAND_DIST: float = 10.5
+const BOARD_ARC: float = 1.5  # how high Lumi rises getting into or out of the seat (m)
 const VEIL := Color(0.66, 0.8, 0.95)
 
 var ship: ShipModel
@@ -147,7 +148,7 @@ func hop_with(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTerra
 	cam.reset_frame(out_fwd)
 	# Out leg: the engines run up, then lift off and head toward the target.
 	_pad_basis = a.basis.orthonormalized()
-	await _spool(a, cam)
+	await _spool(a, cam, lumi)
 	if not _skipped:
 		await _leg(dir_a, axis, 0.0, leg_ang, true, terrain, lumi, a.origin, cam)
 	await _fade(1.0)
@@ -228,7 +229,7 @@ func depart_with(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTe
 	var axis: Vector3 = SphereGrid.frame(dir_a).x
 	_board(a, lumi, cam)
 	_pad_basis = a.basis.orthonormalized()
-	await _spool(a, cam)
+	await _spool(a, cam, lumi)
 	if not _skipped:
 		await _leg(dir_a, axis, 0.0, cfg("leg_m", LEG_M) / terrain.R, true, terrain, lumi, a.origin, cam)
 	_skipped = false
@@ -459,7 +460,7 @@ func _need_fx() -> void:
 ## The moment before lift-off. The lift engines run up while the ship still stands on its gear:
 ## the fans spin, the gear unloads, dust starts to move across the pad, and the view comes in
 ## low and close so the ship has sky to climb into. Skipped like a leg (E / jump).
-func _spool(pad: Transform3D, cam: SphereCam) -> void:
+func _spool(pad: Transform3D, cam: SphereCam, lumi: Patch = null) -> void:
 	var s: float = spool_s()
 	if s <= 0.0 or ship == null:
 		return
@@ -468,25 +469,63 @@ func _spool(pad: Transform3D, cam: SphereCam) -> void:
 	var pitch0: float = cam.pitch
 	var dist0: float = cam.distance
 	_need_fx()
+	_cues.clear()
 	fx.tint(RocketPlume.WASH)  # the light on the pad is the flame's, not the Locker glow
-	Audio.play("charge", 2.2 / (s + 0.3), -11.0, 0.0, "hop")  # the fans' whine, timed to peak at lift-off
+	# Boarding, in the same moment: the canopy lifts, Lumi goes up from where he stands into the
+	# seat, the canopy shuts over him. Look only (his model; the body is already out of play).
+	var m: Node3D = lumi.model if lumi and is_instance_valid(lumi.model) else null
+	var seat: Vector3 = lumi.to_local(ship.to_global(ShipModel.seat(ship.tier))) if m else Vector3.ZERO
+	var board: bool = m != null and not Settings.reduced_motion and seat.length() < 12.0
+	if board:
+		lumi.visible = true
+		Audio.play("hydraulic", 1.3, -13.0, 0.03, "hop")
 	var t: float = 0.0
 	while t < s:
 		t += get_process_delta_time()
 		if t > skip_t and _skip_hint != null and (Input.is_action_just_pressed("interact") or Input.is_action_just_pressed("jump") or Input.is_action_just_pressed("ui_accept") or DevHooks.has("hop-skip")):
 			_skipped = true
+			_aboard(lumi, m, board)
 			return
 		var k: float = clampf(t / s, 0.0, 1.0)
 		var e: float = k * k * (3.0 - 2.0 * k)
-		ship.set_lift(0.55 * k * k)
+		# Lumi gets in over the first half; the fans run up over the second, whining to lift-off.
+		var kf: float = smoothstep(0.45, 1.0, k)
+		ship.set_lift(0.55 * kf * kf)
+		_cue("whine", k >= 0.45, "charge", 2.2 / (s * 0.55 + 0.3), -11.0)
 		fx.fly(pad.origin, pad.origin, up, 0.0, ship.lift)
 		cam.pitch = lerpf(pitch0, maxf(pitch0, LAUNCH_PITCH), e)
 		cam.distance = lerpf(dist0, LAUNCH_DIST, e)
 		_focus.global_position = pad.origin + up * 2.0
+		if board:
+			var kb: float = smoothstep(0.04, 0.48, k)
+			# A high arc: from the play camera's side of the pad he is often behind the hull, so he
+			# rises over its roof and drops into the seat in view.
+			m.position = seat * kb + Vector3.UP * sin(PI * kb) * BOARD_ARC
+			m.scale = Vector3.ONE * lerpf(1.0, 0.4, kb)
+			ship.set_canopy(smoothstep(0.0, 0.1, k) * (1.0 - smoothstep(0.5, 0.68, k)))
+			for bk: float in [0.15, 0.25, 0.35]:  # dev: Lumi on his way in (tools/shuttle_shots.gd)
+				var key: String = "board_%d" % int(bk * 100.0)
+				if shot_prefix != "" and k >= bk and not _shot_done.has(key):
+					_shot_done[key] = true
+					await RenderingServer.frame_post_draw
+					DevHooks.save_viewport("%s_%s.png" % [shot_prefix, key])
 		await get_tree().process_frame
+	_aboard(lumi, m, board)
 	if shot_prefix != "":  # dev: the run-up's last frame (tools/shuttle_shots.gd)
 		await RenderingServer.frame_post_draw
 		DevHooks.save_viewport("%s_spool.png" % shot_prefix)
+
+
+## Lumi is in the ship: his model back to rest on his (hidden) body, the canopy shut.
+func _aboard(lumi: Patch, m: Node3D, board: bool) -> void:
+	if not board:
+		return
+	if is_instance_valid(m):
+		m.position = Vector3.ZERO
+		m.scale = Vector3.ONE
+	lumi.visible = false
+	if ship:
+		ship.set_canopy(0.0)
 
 
 ## Arriving: the canopy lifts, Lumi comes up out of the seat and over to where he stands, and the
@@ -515,7 +554,7 @@ func _climb_out(lumi: Patch, s: ShipModel) -> void:
 		if not is_instance_valid(m):
 			return
 		var e: float = k * k * (3.0 - 2.0 * k)
-		m.position = from.lerp(Vector3.ZERO, e) + Vector3.UP * sin(PI * k) * 0.7
+		m.position = from.lerp(Vector3.ZERO, e) + Vector3.UP * sin(PI * k) * BOARD_ARC
 		m.scale = Vector3.ONE * lerpf(0.4, 1.0, e), 0.0, 1.0, 0.62)
 	_out_tw.tween_interval(0.35)
 	_out_tw.tween_method(s.set_canopy, 1.0, 0.0, 0.5).set_trans(Tween.TRANS_SINE)
