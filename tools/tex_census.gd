@@ -57,8 +57,8 @@ static func print_census(root: Node) -> void:
 	var lim: int = rows.size() if OS.get_environment("TEX_CENSUS_ALL") != "" else mini(rows.size(), 60)
 	for i: int in lim:
 		var r: Dictionary = rows[i]
-		print("[texcensus] %7.2f MB %4dx%-4d %-10s mips=%s users=%d %s" % [float(r["bytes"]) / 1048576.0, int(r["w"]), int(r["h"]),
-			r["fmt"], "y" if r["mips"] else "n", int(r["users"]), r["name"]])
+		print("[texcensus] %7.2f MB %4dx%-4d %-10s mips=%s users=%d %s%s" % [float(r["bytes"]) / 1048576.0, int(r["w"]), int(r["h"]),
+			r["fmt"], "y" if r["mips"] else "n", int(r["users"]), "held " if str(r["dir"]).begins_with("held:") else "", r["name"]])
 	var kinds: Array = by_kind.keys()
 	kinds.sort_custom(func(a: String, b: String) -> bool: return float(by_kind[a][1]) > float(by_kind[b][1]))
 	for kd: String in kinds:
@@ -113,6 +113,25 @@ static func _mesh_census(root: Node, seen: Dictionary, tree_seen: Dictionary) ->
 			mm_n += 1
 	print("[meshcensus] meshes=%d tree=%.1f MB held-only=%.1f MB | multimesh buffers=%d %.1f MB" % [rows.size(),
 		int(sums["tree"]) / 1048576.0, int(sums["held"]) / 1048576.0, mm_n, mm_bytes / 1048576.0])
+	# Collision shapes: triangle soups and height maps (their data, before the physics engine's own copy).
+	var shapes: Dictionary = {}
+	var by_kind: Dictionary = {}
+	for n: Node in root.find_children("*", "CollisionShape3D", true, false):
+		var sh: Shape3D = (n as CollisionShape3D).shape
+		if sh == null or shapes.has(sh):
+			continue
+		shapes[sh] = true
+		var b: int = 0
+		if sh is ConcavePolygonShape3D:
+			b = (sh as ConcavePolygonShape3D).get_faces().size() * 12
+		elif sh is HeightMapShape3D:
+			b = (sh as HeightMapShape3D).map_data.size() * 4
+		elif sh is ConvexPolygonShape3D:
+			b = (sh as ConvexPolygonShape3D).points.size() * 12
+		var e: Array = by_kind.get(sh.get_class(), [0, 0])
+		by_kind[sh.get_class()] = [int(e[0]) + 1, int(e[1]) + b]
+	for k: String in by_kind:
+		print("[meshcensus] shapes %s n=%d data=%.1f MB" % [k, int(by_kind[k][0]), int(by_kind[k][1]) / 1048576.0])
 
 
 static func _rss() -> String:
