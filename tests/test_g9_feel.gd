@@ -126,8 +126,8 @@ class Target:
 		add_child(model)
 
 
-func _cam(walls: Array = []) -> Array:
-	var t := Target.new()
+func _cam(walls: Array = [], tgt: Target = null) -> Array:
+	var t: Target = tgt if tgt != null else Target.new()
 	add_child_autofree(t)
 	t.global_position = Vector3(0, R, 0)
 	var cam := SphereCam.new()
@@ -136,9 +136,9 @@ func _cam(walls: Array = []) -> Array:
 	cam.input_enabled = false
 	add_child_autofree(cam)
 	cam.set_process(false)
-	for wl: Array in walls:  # [centre (x, z), size]
+	for wl: Array in walls:  # [centre (x, z), size, layer (WORLD if left out)]
 		var b := StaticBody3D.new()
-		b.collision_layer = PhysLayers.WORLD
+		b.collision_layer = int(wl[2]) if wl.size() > 2 else PhysLayers.WORLD
 		var cs := CollisionShape3D.new()
 		var box := BoxShape3D.new()
 		box.size = wl[1]
@@ -241,3 +241,225 @@ func test_trackpad_zooms() -> void:
 		pan.delta = Vector2(0, 4.0 + i * 0.001)
 		cam._unhandled_input(pan)
 	assert_almost_eq(cam.distance, cam.max_distance, 0.001, "never past the far limit")
+
+
+# --- [lumicam] the look point's lead and the lazy follow -------------------------------------------
+
+class Keys:
+	extends InputSource
+	var v := Vector3.ZERO  # as the player's keys: x right, z back, read in the camera's frame
+	var scoop: bool = false
+
+	func get_world_move(_cam_yaw: float) -> Vector3:
+		return v
+
+	func scoop_held() -> bool:
+		return scoop
+
+
+class Mover:
+	extends Target
+	var input: InputSource = Keys.new()
+
+
+func _mover() -> Array:
+	var t := Mover.new()
+	t.sphere_motor = SphereMotor.new(SphereSurface.new(R))
+	var rig: Array = await _cam([], t)
+	(rig[0] as SphereCam).input_enabled = true  # the keys are read in its frame (no look is held here)
+	return rig
+
+
+## One frame of Patch's rule: the camera folds first (its physics step comes before his), the keys are
+## read in its frame, he speeds up / slows down toward that way (as data/patch.json, roughly), then the
+## camera follows.
+func _step(cam: SphereCam, t: Mover, speed: float = 4.6) -> void:
+	cam._physics_process(DT)
+	var u: Vector3 = t.global_position.normalized()
+	var k: Vector3 = (t.input as Keys).v
+	var wish: Vector3 = SphereMath.tangent(cam.frame.x * k.x + cam.frame.z * k.z, u)
+	var to: Vector3 = wish.normalized() * speed if wish.length() > 0.01 else Vector3.ZERO
+	var m: SphereMotor = t.sphere_motor
+	m.hv = SphereMath.tangent(m.hv, u).move_toward(to, (15.0 if to.length() > m.hv.length() else 20.0) * DT)
+	t.global_position = (t.global_position + m.hv * DT).normalized() * R
+	cam.update_camera(DT)
+
+
+## Signed angle (radians, + = left) from the way the view faces to `v`, along the ground under him.
+func _view_to(cam: SphereCam, t: Node3D, v: Vector3) -> float:
+	var u: Vector3 = t.global_position.normalized()
+	return SphereMath.tangent(-cam.view_frame().z, u).signed_angle_to(SphereMath.tangent(v, u), u)
+
+
+# Walking, the view looks a little ahead of him (eased in); stopping, it settles back on him with no
+# swing past, and the camera itself never runs back: only the look point moves.
+func test_the_view_leads_a_walk_and_settles_back() -> void:
+	var rig: Array = await _mover()
+	var cam: SphereCam = rig[0]
+	var t: Mover = rig[1]
+	(t.input as Keys).v = Vector3(0, 0, -1)
+	var worst_turn: float = 0.0
+	var last_f: Vector3 = -cam.camera.global_basis.z
+	var early: float = 0.0
+	for i: int in 180:
+		_step(cam, t)
+		if i == 12:
+			early = cam.lead.length()
+		worst_turn = maxf(worst_turn, last_f.angle_to(-cam.camera.global_basis.z) / DT)
+		last_f = -cam.camera.global_basis.z
+	var way: Vector3 = t.sphere_motor.hv.normalized()
+	assert_lt(early, 0.3, "0.2 s in the view has hardly started to lead (%.2f m): a beat of weight" % early)
+	assert_between(cam.lead.length(), 1.0, SphereCam.LEAD_AHEAD + 0.01, "at a walk it looks %.2f m ahead of him" % cam.lead.length())
+	assert_gt(cam.lead.normalized().dot(way), 0.98, "the way he goes")
+	(t.input as Keys).v = Vector3.ZERO
+	var along0: float = cam.camera.global_position.dot(way)
+	var furthest: float = along0
+	var back: float = 0.0
+	var behind: float = 0.0
+	var settled_at: int = -1
+	for i: int in 150:
+		_step(cam, t)
+		var al: float = cam.camera.global_position.dot(way)
+		furthest = maxf(furthest, al)
+		back = maxf(back, furthest - al)
+		behind = minf(behind, cam.lead.dot(way))
+		if settled_at < 0 and cam.lead.length() < 0.03:
+			settled_at = i
+		worst_turn = maxf(worst_turn, last_f.angle_to(-cam.camera.global_basis.z) / DT)
+		last_f = -cam.camera.global_basis.z
+	assert_lt(back, 0.01, "the camera never runs back once he stops (%.3f m)" % back)
+	assert_gt(behind, -0.01, "the look point never swings past him (%.3f m)" % behind)
+	assert_between(settled_at * DT, 0.5, 1.6, "it is back on him %.2f s after letting go" % (settled_at * DT))
+	assert_lt(rad_to_deg(worst_turn), 8.0, "and the view never turns faster than %.1f degrees/s doing it" % rad_to_deg(worst_turn))
+
+
+# Keys held on a diagonal, look untouched: the view comes round behind his heading, slowly, and his
+# path does not bend (the keys stay read in the frame they were pressed in). A key change then reads
+# the keys in the view on screen, and the picture does not jump.
+func test_lazy_follow_turns_the_view_not_his_path() -> void:
+	var rig: Array = await _mover()
+	var cam: SphereCam = rig[0]
+	var t: Mover = rig[1]
+	(t.input as Keys).v = Vector3(0.7071, 0, -0.7071)  # W+D
+	for i: int in 60:
+		_step(cam, t)
+	var head0: Vector3 = t.sphere_motor.hv.normalized()
+	var a0: float = _view_to(cam, t, head0)
+	assert_almost_eq(rad_to_deg(a0), -45.0, 2.0, "he heads 45 degrees right of the view (%.1f)" % rad_to_deg(a0))
+	var fastest: float = 0.0
+	var last: float = a0
+	var at3: float = 0.0
+	for i: int in 480:
+		_step(cam, t)
+		var a: float = _view_to(cam, t, t.sphere_motor.hv)
+		fastest = maxf(fastest, absf(a - last) / DT)
+		last = a
+		if i == 60:
+			at3 = a
+	var u: Vector3 = t.global_position.normalized()
+	var bend: float = rad_to_deg(SphereMath.tangent(head0, u).angle_to(SphereMath.tangent(t.sphere_motor.hv, u)))
+	assert_almost_eq(rad_to_deg(at3), rad_to_deg(a0), 1.0, "nothing for the first 3 s without a look")
+	assert_lt(absf(rad_to_deg(last)), 15.0, "then the view comes round behind him (%.1f degrees off at 9 s)" % rad_to_deg(last))
+	assert_lt(fastest, SphereCam.FOLLOW_MAX * 1.02, "slowly (at most %.2f rad/s)" % fastest)
+	assert_lt(bend, 0.5, "and his path does not bend (%.2f degrees)" % bend)
+	var vf0: Vector3 = -cam.view_frame().z
+	(t.input as Keys).v = Vector3(0, 0, -1)  # let go of D
+	_step(cam, t)
+	assert_lt(absf(cam._auto_off), 0.01, "the key change hands the turn to the keys' frame (%.4f rad left)" % cam._auto_off)
+	assert_lt(rad_to_deg(vf0.angle_to(-cam.view_frame().z)), 0.5, "without a jump on screen")
+	var w: Vector3 = SphereMath.tangent(-cam.frame.z, t.global_position.normalized())
+	assert_lt(rad_to_deg(w.angle_to(SphereMath.tangent(head0, t.global_position.normalized()))), 15.0, "W is now the way the view faces, near enough the way he was going")
+
+
+# The lazy follow keeps out of the way: not with the scoop held, not while the player looks round,
+# not walking sideways, not in the Command view; the boost's swing no longer spins the view when he
+# boosts toward the camera.
+func test_lazy_follow_holds_off() -> void:
+	for kind: String in ["scoop", "look", "sideways", "command", "boost back"]:
+		var rig: Array = await _mover()
+		var cam: SphereCam = rig[0]
+		var t: Mover = rig[1]
+		var keys: Keys = t.input
+		keys.v = Vector3(0.7071, 0, -0.7071)
+		keys.scoop = kind == "scoop"
+		if kind == "sideways":
+			keys.v = Vector3(1, 0, 0)
+		if kind == "command":
+			cam.view = "command"
+		if kind == "boost back":
+			keys.v = Vector3(0, 0, 1)
+			t.sphere_motor.boost_t = 1.0
+		var yaw0: Vector3 = -cam.view_frame().z
+		var turned: float = 0.0
+		for i: int in 540:
+			if kind == "look" and i % 120 == 0:
+				cam._looked()
+			_step(cam, t, 18.0 if kind == "boost back" else 4.6)
+			var u: Vector3 = t.global_position.normalized()
+			var f: Vector3 = -cam.view_frame().z
+			turned += SphereMath.tangent(yaw0, u).signed_angle_to(SphereMath.tangent(f, u), u)
+			yaw0 = f
+		assert_lt(absf(rad_to_deg(turned)), 2.0, "%s: the view turned %.1f degrees in 9 s" % [kind, rad_to_deg(turned)])
+
+
+# [lumicam] Street props (PROP layer): a parked van the view turns onto brings the arm in front of it,
+# over several frames (no pop), and Lumi stays in view.
+func test_a_prop_coming_round_shortens_the_arm_gently() -> void:
+	# The van stands to his right; the view turns left, which swings the camera round to that side.
+	var rig: Array = await _cam([[Vector2(3.6, 0.0), Vector3(2.0, 2.2, 4.5), PhysLayers.PROP]])
+	var cam: SphereCam = rig[0]
+	for i: int in 30:
+		cam.update_camera(DT)
+	assert_gt(cam._arm, cam.distance - 0.05, "facing away from it, the arm is long (%.2f m)" % cam._arm)
+	var worst: float = 0.0
+	var last: float = cam._arm
+	var turned: float = 0.0
+	while turned < PI * 0.5:
+		cam.add_yaw(1.4 * DT)
+		turned += 1.4 * DT
+		cam.update_camera(DT)
+		worst = maxf(worst, last - cam._arm)
+		last = cam._arm
+	for i: int in 90:
+		cam.update_camera(DT)
+	await wait_physics_frames(1)
+	# Over the van (the wall climb) or in front of it: either way he is in sight.
+	var t: Node3D = rig[1]
+	var to: Vector3 = t.global_position + t.global_position.normalized() * 0.7
+	var hit: Dictionary = cam.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(cam.camera.global_position, to, PhysLayers.PROP))
+	assert_true(hit.is_empty(), "with the van behind him, the view to him is clear (arm %.2f m, tilt %.2f)" % [cam._arm, cam._tilt])
+	assert_true(cam._free_at(cam.camera.global_position, 0.2), "and the camera is not in the van")
+	assert_lt(worst, 0.45, "the arm never came in more than %.2f m in a frame" % worst)
+	assert_false(cam.hides_target(), "and he is drawn")
+
+
+# [lumicam] A post across the arm is looked past, as a wall post is.
+func test_a_prop_post_is_looked_past() -> void:
+	var rig: Array = await _cam([[Vector2(0.0, 3.0), Vector3(0.3, 5.0, 0.3), PhysLayers.PROP]])
+	var cam: SphereCam = rig[0]
+	for i: int in 60:
+		cam.update_camera(DT)
+	assert_gt(cam._arm, cam.distance - 0.3, "arm %.2f m" % cam._arm)
+
+
+# [lumicam] A low prop right behind him (nearer than PROP_NEAR along the arm) is looked past: pulling in
+# front of it would put the camera in his head.
+func test_a_prop_beside_him_is_looked_past() -> void:
+	var rig: Array = await _cam([[Vector2(0.0, 1.0), Vector3(2.0, 1.6, 0.6), PhysLayers.PROP]])
+	var cam: SphereCam = rig[0]
+	for i: int in 60:
+		cam.update_camera(DT)
+	assert_gt(cam._arm, cam.distance - 0.3, "arm %.2f m" % cam._arm)
+	assert_false(cam.hides_target())
+
+
+# [lumicam] Zooming out on open ground is not held back by the prop rule (it waits only after a prop).
+func test_zoom_out_is_not_held_back() -> void:
+	var rig: Array = await _cam()
+	var cam: SphereCam = rig[0]
+	for i: int in 30:
+		cam.update_camera(DT)
+	cam.distance = 10.0
+	for i: int in 30:
+		cam.update_camera(DT)
+	assert_gt(cam._arm, 8.5, "half a second after zooming out the arm is %.2f m of 10" % cam._arm)

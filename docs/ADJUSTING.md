@@ -267,7 +267,65 @@ each leg's end; `[cam]` lines):
   for the wrong property), so the old 45% and 12 degrees were never seen; now 22% and 5 degrees.
 - A MacBook trackpad: two fingers up and down and a pinch zoom (`PAN_ZOOM`). The stick's look eases in and a small push turns slowly.
 - Not changed: the arm (6.2 m), the pitch (18 degrees down), the lens (62 degrees). Props (layer PROP) still do not stop the
-  arm, on purpose (posts would yank it): that is where the two "prop" rows come from.
+  arm, on purpose (posts would yank it): that is where the two "prop" rows come from. (Since 8 Dec they do, softly: below.)
+
+#### Weight, the lazy follow and street props (`[lumicam]`, 8 Dec)
+Three more things the follow camera does (planet/sphere/sphere_cam.gd, `LEAD_*`, `FOLLOW_*`, `PROP_*` at the top), measured
+with `--feel=numbers` (the `framing` and `follow` lines, new) and `--feel=camtown --feel-hubs=0` / `=9`:
+
+- **It looks a little ahead of him.** The point the view looks at runs ahead by `LEAD_S` (0.36) seconds of his travel, at most
+  `LEAD_AHEAD` 1.5 m ahead, `LEAD_SIDE` 0.9 m to a side, `LEAD_BACK` 0.5 m toward the camera, on a critically damped spring
+  (`LEAD_SMOOTH_IN` 0.8 s as it grows, `LEAD_SMOOTH_OUT` 0.5 s as it goes). Only the look point moves: the camera's own place,
+  the arm and its sweeps are as before, so the lead cannot put the camera in a wall, the camera never runs back when he stops,
+  and nothing overshoots; the view tilts by a few degrees. Bigger `LEAD_AHEAD` = more ground ahead in view (and more tilt
+  when he starts and stops); a longer `LEAD_SMOOTH_IN` = more of a beat before the view catches up.
+- **It turns lazily behind him while he walks**, once the look (mouse or right stick) has been left alone `FOLLOW_IDLE_S` 3 s:
+  at `FOLLOW_RATE` 0.45 of the angle per second, never over `FOLLOW_MAX` 0.3 rad/s (17 degrees/s), easing in over about
+  1.5 s, and only while he heads within `FOLLOW_CONE_IN` 46 degrees of the view (none past `FOLLOW_CONE_OUT` 72): walking
+  sideways or toward the camera never swings it round. Never with the scoop held, while boosting (the boost has its own swing),
+  in the Command view, the map, a film or the lens view, or with Reduced motion on. Touching the look stops it at once.
+  It is a constant, not a setting (there is no camera-follow key in Settings yet).
+- **A held key never bends his path.** The view's own turns (this follow and the boost's swing) are kept apart from `frame`,
+  the frame the keys and stick are read in, and handed over only when the movement input turns (`FOLD_GAIN` times as fast as
+  it turns: a key change hands it all over at once, a stick steered round smoothly) or is let go. Before, the boost's swing
+  turned the keys with it: W+D on a boost bent his path 49 degrees in 1.6 s (a circle), S on a boost spun the view round
+  for as long as it was held. The boost's swing now also stops short of turning right round (`BOOST_CONE_*`).
+- **Street props shorten the arm, softly.** A prop on the arm's line (a parked wreck, a shelter, a kiosk) brings the camera in
+  front of it at no more than `PROP_IN_RATE` 14 m/s (`PROP_IN_FAST` 26 m/s while the camera is already inside it), and
+  the arm goes back out only after the line has been clear `PROP_HOLD_S` 0.6 s, eased. Posts are looked past as walls' posts
+  are; props nearer than `PROP_NEAR` 1.6 m along the arm are looked past too (in front of those the camera would be in his
+  head). Only the line itself counts: with the side whiskers and the wall climb seeing props as well, the arm was cut to
+  3.9 m all over the start yard (its kit is PROP) and a hop there pumped the camera up 0.5 m.
+
+| What (`--feel=numbers`, start straight) | Before | Now |
+|---|---|---|
+| Where the view looks during a walk | 0.37 m behind him, all along | 0.17 m behind at the start, then 1.12 m ahead (settled in 1.6 s) |
+| Lumi's middle on screen, walk and stop | 54-56% of the height | 55-60% (a little lower while he walks: more ground ahead) |
+| After he stops | the camera is at rest 0.12 s later | the same; the look point is back on him 1.2 s after he is still, nothing runs back (0.00 m) |
+| The camera's own path, start and stop | at most 17.4 m/s2, jerk 208 m/s3 | the same |
+| The view turning, start and stop | 0.2 degrees/s | at most 4.5 degrees/s (angular acceleration 22 degrees/s2) |
+| W held 6 s | path 0, view 0 degrees | the same |
+| W+D held 6 s, the view 45 degrees off his way | the view stays 45 degrees off | it comes round behind him: 2, 15, 27, 35, 39, 42 degrees after 1..6 s, at most 15 degrees/s; path 0 |
+| The same with the scoop held / with the look touched every second | 0 degrees | 0 degrees |
+| Boost on W+D, 1.6 s | path bends 48.7 degrees, the view turns 60 at up to 58 degrees/s | path 0, the view turns 37 at up to 47 degrees/s |
+| Boost: the look point behind him | 1.32 m | 0.09 m (the camera itself still trails; the view looks where he goes) |
+| Hop: the camera rises | 0.09 m | 0.09 m |
+
+| `--feel=camtown`, about 375 s of camera | Start town before | now | Garden Row before | now |
+|---|---|---|---|---|
+| Pops / pitch swings | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| Lumi not drawn (camera in his head) | 0.6% | 0.6% | 0.4% | 0.4% |
+| Lumi hidden behind something | 0.8% | 0.5% | 1.9% | 1.5% |
+| Camera inside something | 0.1% | 0.2% | 0.4% | 0.3% |
+| Arm under 2 m | 1.1% | 1.3% | 0.6% | 0.6% |
+| The camera's own work a frame (new `[cam]` line) | 133 us | 161 us | | 148 us |
+
+What is left behind props is mostly a low prop within 1.6 m of him (a bench) or the top edge of a car hiding his middle while
+his head shows (the probe's line runs to his middle, the arm's from his head), in the look-rounds at the end of each leg.
+The camera inside a prop is 3 to 6 frames of a post passing through the camera's spot in an 80 degrees/s look-round.
+Awnings still have no collider (planet/street_dressing.gd, planet/building_detail.gd), so nothing here can keep the camera
+out from under one; a camera-only collider there would. `--feel-debug` with `--feel=camtown` prints what the arm saw each
+frame the camera was inside or behind something; `--feel-inside-min=0` lists even the shortest.
 
 Other probes: `--feel=sweep [--feel-baler] [--feel-sweep-s=60]` (the scoop's rhythm along a lane of junk), `--feel=townmap
 --feel-out=/abs/x.png` (a 1 m map of a town), `--feel=camshot` and `--feel=cam --feel-out=PREFIX` in a rendered run (stills and
