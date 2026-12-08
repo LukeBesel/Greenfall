@@ -1019,6 +1019,30 @@ func _generate_all() -> void:
 
 
 func _generate_work_cues() -> void:
+	# Impact: the film's big hits (the meteor, the breach, the pod's landing). They were the cube's
+	# thud played at 0.4-0.5 of its pitch and up to +4 dB: a 50-70 Hz thump (85% of the SFX bus
+	# under 80 Hz in that stretch of the recorded film) that went over full scale on the bus, so a
+	# laptop played a limiter working and little else. This one is made for the job at pitch 1: a
+	# body that falls from about 190 to 95 Hz, a crack of noise on top, a tail of debris.
+	for take: int in 3:
+		var hit := _buf(0.95)
+		var ph: float = 0.0
+		var fast: float = 0.0
+		var mid: float = 0.0
+		var slow: float = 0.0
+		for i: int in hit.size():
+			var t: float = float(i) / RATE
+			var f: float = (95.0 + 7.0 * take) * (1.0 + exp(-t * 14.0))
+			ph += TAU * f / RATE
+			var body: float = (sin(ph) + 0.35 * sin(ph * 1.5)) * exp(-t * 5.5) + 0.5 * sin(ph * 2.52) * exp(-t * 16.0)
+			var n: float = _rng.randf_range(-1.0, 1.0)
+			fast = lerpf(fast, n, 0.45)
+			mid = lerpf(mid, n, 0.1)
+			slow = lerpf(slow, mid, 0.02)
+			var crack: float = (fast - mid) * exp(-t * 28.0)
+			var debris: float = (mid - slow) * exp(-t * 4.0) * smoothstep(0.0, 0.06, t)
+			hit[i] = tanh((body * 0.5 + crack * 1.5 + debris * 1.1) * 1.3) * 0.72
+		_add("impact", _declick(hit))
 	for take: int in 3:
 		var bin := _buf(0.37)
 		var fast: float = 0.0
@@ -1118,15 +1142,20 @@ func _generate_rocket() -> void:
 		var lp: float = 0.0
 		var lp2: float = 0.0
 		var low: float = 0.0
+		var air: float = 0.0
 		for i: int in b.size():
 			var t: float = float(i) / RATE
 			var n: float = _rng.randf_range(-1.0, 1.0)
 			lp += (n - lp) * (0.04 + 0.01 * v)
 			lp2 += (lp - lp2) * 0.2
 			low = lerpf(low, lp2, 0.036)
+			# Air tearing over the rumble (about 150 Hz to 1 kHz). The film plays the roar at 0.6-0.7
+			# of its pitch for the re-entry; with the rumble alone that stretch of the recorded film
+			# was 82% under 80 Hz.
+			air = lerpf(air, n, 0.3)
 			var rum: float = sin(TAU * (112.0 + 13.0 * v) * t + sin(TAU * 2.0 * t) * 1.3) * 0.12
 			var env: float = smoothstep(0.0, 0.25, t) * (1.0 - smoothstep(2.0, 2.6, t))
-			b[i] = tanh((lp2 - low) * 4.0 + rum) * 0.52 * env
+			b[i] = tanh((lp2 - low) * 4.0 + rum + (air - lp) * 0.3) * 0.5 * env
 		_add("roar", b)
 	var sb := _buf(1.6)
 	var ph: float = 0.0
