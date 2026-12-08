@@ -730,11 +730,18 @@ is the rate maths, the same per-robot numbers the far crews on the round planet 
   `SphereWork.catch_up`), Lumi gets the cubes, and `away_s` goes back to 0, so nothing can pay twice. Under
   120 s (`min_away_s`) pays nothing. Loading a save never pays: the system clock is not read.
 - **Care package:** 5 minutes of play at double speed for that crew (it waits while the game is closed).
-- Other planets are closed in this release (data/homeward.json `closed`), so this path is covered by unit
-  tests and the save round trip only, not by a played flight.
-- **What the telescope shows** is the same number live (`RemoteProgress.pending`): the district % and
-  "waiting for you" cubes tick up at the remote rate; piles shrink and hexes turn clean nearest the base first.
-  Estimates use the current world's upgrades; the payout on arrival uses the visited world's own.
+- Other planets are closed in this release (data/homeward.json `closed`); with `--open-planets` a played
+  trip Verdance -> Ochre -> Verdance (664 s of play away) landed with 7 cells cleaned, planet % +0.084
+  (estimated +0.086) and 198 cubes (estimated 198) (`[away]` line on landing).
+- **The planet % (Dec 8):** the stored per-planet % is the HUD's planet % (`SiteManager.planet_fraction`),
+  best value kept, capped by needs_tech. `Homeward.planet_clean(k)`: live on the planet Lumi walks; elsewhere
+  the % its save holds plus `RemoteProgress.estimate_gain` (arrive()'s maths on the save's
+  `orbit.crew_regions`: each crew hub's junk and the budgets at which each tenth of its counted cells turns
+  clean); 0 unvisited. The system map and the telescope show it.
+- **What the telescope shows** is the same number live (`RemoteProgress.pending`): on a round planet the
+  planet % and "waiting for you" cubes tick up at the remote rate; piles shrink and hexes turn clean nearest
+  the base first. Estimates use the current world's upgrades; the payout on arrival uses the visited world's own.
+- **On landing:** one line, "Your robots cleaned 4% of Verdance while we were away. +1,240 Cubes."
 - **Size of it:** a Mk I Scoopie earns about 0.1 cubes/s remotely (~360 cubes/h, with a hauler in the crew).
   A full 24 h away banks what that crew makes in about 12 h with Lumi there, and never more junk than its
   hub region has left.
