@@ -1167,7 +1167,7 @@ msgstr " %sみたい。"
 
 #: robots/fleet.gd:248
 msgid "Every %s is now %s."
-msgstr ""
+msgstr "%s はみんな %s になった。"
 
 #: robots/robot.gd:247
 msgid "parked at base"
@@ -1956,7 +1956,7 @@ msgstr "アヒルがキュッと秘密をささやく：「%s」で %s デザイ
 
 #: story/eggs.gd:945
 msgid "The duck has taught you everything it knows."
-msgstr ""
+msgstr "アヒルは知っていることをぜんぶ教えてくれた。"
 
 #: story/eggs.gd:1176
 msgid "Curiosity found: %s  (%d / %d)   %s"
@@ -1964,7 +1964,7 @@ msgstr "珍品発見：%s（%d / %d）   %s"
 
 #: story/eggs.gd:1187
 msgid "Every curiosity on the list is found."
-msgstr ""
+msgstr "リストの珍品をぜんぶ見つけた。"
 
 #: story/first_seed.gd:16
 msgid "Wait. Hold it up to the light."
@@ -9058,7 +9058,7 @@ msgstr "小さなロボットが街を片づけるアーケード筐体、スイ
 
 #: data/eggs.json:eggs[arcade].toast
 msgid "Lumi finds a coin in his chest. SWEEP-O-TRON starts up: 'NEW CHALLENGER'."
-msgstr ""
+msgstr "Lumi は胸の中でコインを見つけた。スイープ・オ・トロンが動きだす：「新たな挑戦者」"
 
 #: data/eggs.json:eggs[arcade].hint
 msgid "A coin-op cabinet with a high score to beat."
@@ -9144,7 +9144,7 @@ msgstr "缶がちょうど一本だけ残った FIZZ の自販機。本当に必
 
 #: data/eggs.json:eggs[vending].toast
 msgid "The machine gives up its last can of FIZZ. SOLD OUT lights up."
-msgstr ""
+msgstr "自販機が最後の FIZZ を一本出した。「売り切れ」のランプがつく。"
 
 #: data/eggs.json:eggs[vending].hint
 msgid "A drinks machine that is holding on to something."
@@ -9264,7 +9264,7 @@ msgstr "近くで誰かが働くと、いまも3回ピーッと鳴る電子レ�
 
 #: data/eggs.json:eggs[microwave].toast
 msgid "Inside: one bag of popcorn, three hundred years old and never popped."
-msgstr ""
+msgstr "中にはポップコーンが一袋。三百年たっても、はじけていない。"
 
 #: data/eggs.json:eggs[microwave].hint
 msgid "Something beeps when you work nearby."
@@ -9284,7 +9284,7 @@ msgstr "乾いたほこりっぽい空き地のまんなかに「床がぬれて
 
 #: data/eggs.json:eggs[wet_floor].toast
 msgid "CAUTION: WET FLOOR. The floor has been dry for three hundred years."
-msgstr ""
+msgstr "注意：床がぬれています。床は三百年、かわいたままだ。"
 
 #: data/eggs.json:eggs[wet_floor].hint
 msgid "A warning sign in a very unlikely place."
@@ -9300,7 +9300,7 @@ msgstr "古い街頭カメラ。いまも動くものを追って首を振り、
 
 #: data/eggs.json:eggs[camera].toast
 msgid "The old camera has been following Lumi. Lumi waves. Its red light blinks twice."
-msgstr ""
+msgstr "古いカメラはずっと Lumi を追っていた。Lumi が手をふる。赤いランプが二回光った。"
 
 #: data/eggs.json:eggs[camera].hint
 msgid "Something is watching. Let it watch you for a while."
@@ -9320,7 +9320,7 @@ msgstr "タイヤ8本、アヒル1羽。誰かが度胸試しで積み上げて�
 
 #: data/eggs.json:eggs[tyre_tower].toast
 msgid "The tyre tower wobbles, and holds. The duck on top does not move."
-msgstr ""
+msgstr "タイヤの塔がぐらりとゆれて、もちこたえた。てっぺんのアヒルは動かない。"
 
 #: data/eggs.json:eggs[tyre_tower].hint
 msgid "A tall stack that really should have fallen over."
@@ -9384,7 +9384,7 @@ msgstr "ポールの上の気象観測ロボット。三百年間、毎朝予報
 
 #: data/eggs.json:eggs[weatherman].toast
 msgid "'TODAY: A LIGHT DRIZZLE OF CONFETTI. TOMORROW: SMOOTH JAZZ.'"
-msgstr ""
+msgstr "「今日：紙吹雪の小雨。明日：スムーズジャズ。」"
 
 #: data/eggs.json:eggs[potato].name
 msgid "Best in Show"
@@ -9404,7 +9404,7 @@ msgstr "「ショー出品」と書かれた木箱に入った、ビーズクッ
 
 #: data/eggs.json:eggs[potato].toast
 msgid "Lumi pins a ribbon on the potato: 1ST PLACE. It was the only entry."
-msgstr ""
+msgstr "Lumi はジャガイモにリボンをつけた：1位。出品はこれひとつだった。"
 
 #: data/eggs.json:eggs[night_shift].name
 msgid "Night Shift"
@@ -9538,7 +9538,7 @@ msgstr "ドアまで砂に埋まった車。ワイパーには駐車違反の切
 
 #: data/eggs.json:eggs[parking].toast
 msgid "PARKING NOTICE: overstay of 109,500 days. Lumi tucks the ticket back under the wiper."
-msgstr ""
+msgstr "駐車通知：109,500日の超過。Lumi は切符をワイパーの下に戻した。"
 
 #: data/eggs.json:eggs[cairn].name
 msgid "Trail Cairn"
@@ -9574,7 +9574,7 @@ msgstr "石の輪、折りたたみスツール2つ、へこんだやかん：�
 
 #: data/eggs.json:eggs[campfire].toast
 msgid "A small, safe, warm glow. Lumi sits for a moment."
-msgstr ""
+msgstr "小さくて、安全で、あたたかい光。Lumi は少しのあいだ座る。"
 
 #: data/eggs.json:eggs[back_in_five].name
 msgid "Back in Five"
@@ -9754,7 +9754,7 @@ msgstr "同じ場所に何度も描かれて、石にしみこんでしまった
 
 #: data/eggs.json:eggs[hopscotch].toast
 msgid "Lumi hops the hopscotch. The hover bowl counts as one foot."
-msgstr ""
+msgstr "Lumi はけんけんぱをとぶ。ホバーボウルは片足に数える。"
 
 #: data/eggs.json:eggs[balloon].name
 msgid "The Last Balloon"
@@ -9838,7 +9838,7 @@ msgstr "小さな台にのった盆栽。樹齢三百年で、高さはだいた
 
 #: data/eggs.json:eggs[bonsai].toast
 msgid "A tiny, ancient tree, still green."
-msgstr ""
+msgstr "小さな、とても古い木。まだ緑だ。"
 
 #: data/eggs.json:eggs[listening_dish].name
 msgid "Listening Dish"
@@ -9916,7 +9916,7 @@ msgstr "古い温室にあったのと同じ、Verdance の種の缶。Lumi は�
 
 #: data/eggs.json:eggs[heirloom_tin].toast
 msgid "Lumi's tin of Verdance soil. A little bit of home, already spilled on new ground."
-msgstr ""
+msgstr "Lumi の缶に入った Verdance の土。ふるさとが少しだけ、もう新しい地面にこぼれている。"
 
 #: data/events.json:events[supply_drop].name
 msgid "Supply Drop"
@@ -15289,363 +15289,363 @@ msgstr "星の下の、きれいな地面。これを見るのを、長いあい
 
 #: data/wren_lines.json:egg_duck
 msgid "A rubber duck. It outlasted the whole town."
-msgstr ""
+msgstr "ゴムのアヒル。町がなくなっても、残っていたのね。"
 
 #: data/wren_lines.json:egg_duck
 msgid "A rubber duck on a hydrant. Somebody put it there to make people smile. It still works."
-msgstr ""
+msgstr "消火栓の上のゴムのアヒル。だれかが、みんなを笑顔にしたくて置いたの。いまも効いている。"
 
 #: data/wren_lines.json:egg_duck
 msgid "The duck is still on its hydrant. Three hundred years, and nobody took it down."
-msgstr ""
+msgstr "アヒルはまだ消火栓の上にいる。三百年、だれも下ろさなかった。"
 
 #: data/wren_lines.json:egg_jukebox
 msgid "Music. I know that song."
-msgstr ""
+msgstr "音楽。この曲、知っている。"
 
 #: data/wren_lines.json:egg_jukebox
 msgid "The jukebox. It plays when someone works nearby. The diner cook put it on every night at closing."
-msgstr ""
+msgstr "ジュークボックス。近くでだれかが働くと鳴るの。ダイナーのコックは、毎晩店を閉めるときにかけていた。"
 
 #: data/wren_lines.json:egg_jukebox
 msgid "Music on the ground again. Keep working, {name}. It plays as long as you do."
-msgstr ""
+msgstr "地上にまた音楽が流れている。続けて、{name}。あなたが働くあいだ、鳴りつづけるから。"
 
 #: data/wren_lines.json:egg_mural
 msgid "Those robots on the wall. I knew them."
-msgstr ""
+msgstr "壁のあのロボットたち。知っている子たちよ。"
 
 #: data/wren_lines.json:egg_mural
 msgid "The last cleanup crew painted that. 'Back after lunch.' They meant it."
-msgstr ""
+msgstr "最後の清掃クルーが描いたの。「昼休み後に戻ります」。本気だったのよ。"
 
 #: data/wren_lines.json:egg_mural
 msgid "They meant to come back, {name}. You came instead. They would be glad."
-msgstr ""
+msgstr "戻るつもりだったのよ、{name}。かわりにあなたが来た。きっと喜ぶわ。"
 
 #: data/wren_lines.json:egg_gnomes
 msgid "Five garden gnomes. Somebody loved this street."
-msgstr ""
+msgstr "庭のノームが5体。だれかがこの通りを大切にしていたのね。"
 
 #: data/wren_lines.json:egg_gnomes
 msgid "All five gnomes. They stood guard here the whole time. Nobody told them to stop."
-msgstr ""
+msgstr "ノームが5体そろった。ずっとここを守っていたの。だれも「もういい」と言わなかったから。"
 
 #: data/wren_lines.json:egg_gnomes
 msgid "The gnomes are together again. This street had a garden once."
-msgstr ""
+msgstr "ノームがまたそろった。この通りには、むかし庭があったの。"
 
 #: data/wren_lines.json:egg_time_capsule
 msgid "A letter for later. It is later now."
-msgstr ""
+msgstr "未来にあてた手紙。いまが、その未来よ。"
 
 #: data/wren_lines.json:egg_time_capsule
 msgid "Class 4B. They thought the robots would be done by now. We are late. We are coming."
-msgstr ""
+msgstr "4年B組。いまごろはロボットがぜんぶ終わらせていると思っていたのね。遅くなった。でも、いま向かっている。"
 
 #: data/wren_lines.json:egg_time_capsule
 msgid "They wanted gardens on every roof. Let's give them that."
-msgstr ""
+msgstr "どの屋根にも庭がほしかったのね。かなえてあげましょう。"
 
 #: data/wren_lines.json:egg_arcade
 msgid "An old game machine. It still turns on."
-msgstr ""
+msgstr "古いゲーム機。まだ電源が入る。"
 
 #: data/wren_lines.json:egg_arcade
 msgid "SWEEP-O-TRON. A game about a small robot cleaning a city. I played it for three years, through a service port."
-msgstr ""
+msgstr "スイープ・オ・トロン。小さなロボットが街をそうじするゲーム。わたしは保守用ポートから三年遊んだ。"
 
 #: data/wren_lines.json:egg_arcade
 msgid "The high score is mine. I had a lot of time."
-msgstr ""
+msgstr "ハイスコアはわたしのもの。時間はたくさんあったから。"
 
 #: data/wren_lines.json:egg_lost_cat
 msgid "Biscuit. Someone loved him."
-msgstr ""
+msgstr "ビスケット。だれかに愛されていたのね。"
 
 #: data/wren_lines.json:egg_lost_cat
 msgid "Biscuit. Someone printed three posters for a robot cat. People were like that."
-msgstr ""
+msgstr "ビスケット。ロボットのネコのために、ポスターを三枚も刷った人がいた。人って、そういうものだった。"
 
 #: data/wren_lines.json:egg_lost_cat
 msgid "He still purrs. I will keep his collar number, in case anyone asks."
-msgstr ""
+msgstr "まだゴロゴロいっている。首輪の番号は覚えておく。だれかにきかれたときのために。"
 
 #: data/wren_lines.json:egg_vending
 msgid "One can left. It kept it for us."
-msgstr ""
+msgstr "一本だけ残っている。わたしたちのために取っておいてくれたのね。"
 
 #: data/wren_lines.json:egg_vending
 msgid "The last can of FIZZ. The machine held on to it for three hundred years."
-msgstr ""
+msgstr "最後の FIZZ。自販機は三百年、これを守っていた。"
 
 #: data/wren_lines.json:egg_vending
 msgid "Sold out, at last. Leave the can, {name}. It is very old."
-msgstr ""
+msgstr "やっと売り切れ。缶はそのままにして、{name}。とても古いから。"
 
 #: data/wren_lines.json:egg_stars
 msgid "Those five stars. That is my name up there."
-msgstr ""
+msgstr "あの5つの星。あそこにあるのが、わたしの名前。"
 
 #: data/wren_lines.json:egg_stars
 msgid "The Wren. Five stars over Old Town. The Settlers named me after something you can see from anywhere."
-msgstr ""
+msgstr "「ミソサザイ」。旧市街の上の5つの星。入植者たちは、どこからでも見えるものの名前をわたしにくれた。"
 
 #: data/wren_lines.json:egg_stars
 msgid "When you are alone down there, look up. Five stars. I am right beside them."
-msgstr ""
+msgstr "下でひとりのときは、空を見て。5つの星。わたしはそのすぐとなりにいる。"
 
 #: data/wren_lines.json:egg_payphone
 msgid "A phone, still ringing. Nobody is left to answer."
-msgstr ""
+msgstr "電話がまだ鳴っている。出る人は、もういない。"
 
 #: data/wren_lines.json:egg_payphone
 msgid "It has been on hold since before the Settlers left. The music outlasted the phone company."
-msgstr ""
+msgstr "入植者たちが去る前から、ずっと保留のまま。保留の音楽のほうが、電話会社より長く残った。"
 
 #: data/wren_lines.json:egg_payphone
 msgid "If anyone ever answers, I would like to hear what they say."
-msgstr ""
+msgstr "いつかだれかが出たら、なんと言うのか聞いてみたい。"
 
 #: data/wren_lines.json:museum_complete
 msgid "All of it, kept."
-msgstr ""
+msgstr "ぜんぶ、残せた。"
 
 #: data/wren_lines.json:museum_complete
 msgid "Every plinth is full. Whoever comes next will know who lived here, and what they loved."
-msgstr ""
+msgstr "すべての台座が埋まった。次に来る人は、ここにだれが暮らし、何を愛していたかを知るでしょう。"
 
 #: data/wren_lines.json:museum_complete
 msgid "You didn't only clean this world, {name}. You remembered it."
-msgstr ""
+msgstr "あなたはこの星をきれいにしただけじゃない、{name}。覚えていてくれたのよ。"
 
 #: data/wren_lines.json:egg_tv
 msgid "The last broadcast. 'We will be back.'"
-msgstr ""
+msgstr "最後の放送。「また帰ってくる」"
 
 #: data/wren_lines.json:egg_tv
 msgid "That was the last news from Old Town. The rigs, the waste, the ships up to me. I carried every one of those people."
-msgstr ""
+msgstr "あれが旧市街の最後のニュース。採掘機、ゴミ、わたしへ上がってくる船。あの人たちをみんな、わたしが運んだ。"
 
 #: data/wren_lines.json:egg_tv
 msgid "'We will be back.' They meant it. I still have the passenger list."
-msgstr ""
+msgstr "「また帰ってくる」。本気だったのよ。乗客名簿は、いまも持っている。"
 
 #: data/wren_lines.json:egg_snail
 msgid "Small. Slow. Alive."
-msgstr ""
+msgstr "小さい。ゆっくり。生きている。"
 
 #: data/wren_lines.json:egg_snail
 msgid "A snail. A living snail, {name}. The first animal I have seen down there in a very long time."
-msgstr ""
+msgstr "カタツムリ。生きているカタツムリよ、{name}。下で動物を見るのは、ほんとうに久しぶり。"
 
 #: data/wren_lines.json:egg_snail
 msgid "Gus does not know about the Cradle, or any of it. He is doing well."
-msgstr ""
+msgstr "ガスは Cradle のことも、ほかのことも何も知らない。元気にやっている。"
 
 #: data/wren_lines.json:egg_bench_bots
 msgid "They are still waiting."
-msgstr ""
+msgstr "まだ待っているのね。"
 
 #: data/wren_lines.json:egg_bench_bots
 msgid "Two of the old cleaners, stopped in the middle of lunch. Nobody told them to stand up."
-msgstr ""
+msgstr "昔の清掃ロボットが二体、お昼の途中で止まったまま。だれも「立って」と言わなかったの。"
 
 #: data/wren_lines.json:egg_bench_bots
 msgid "When the Greenfall comes, I will try to wake them."
-msgstr ""
+msgstr "Greenfall のときが来たら、起こしてみる。"
 
 #: data/wren_lines.json:egg_microwave
 msgid "It still beeps."
-msgstr ""
+msgstr "まだピーッと鳴る。"
 
 #: data/wren_lines.json:egg_microwave
 msgid "Popcorn, three hundred years old and never popped. The oven beeps when someone works nearby."
-msgstr ""
+msgstr "三百年たっても、はじけていないポップコーン。近くでだれかが働くと、レンジがピーッと鳴る。"
 
 #: data/wren_lines.json:egg_microwave
 msgid "It beeps as if to say 'nearly done'. Nearly, yes."
-msgstr ""
+msgstr "「もうすぐできます」と言うみたいに鳴る。そうね、もうすぐ。"
 
 #: data/wren_lines.json:egg_wet_floor
 msgid "A warning sign. The floor has been dry a long time."
-msgstr ""
+msgstr "注意の看板。床はずっと前からかわいている。"
 
 #: data/wren_lines.json:egg_wet_floor
 msgid "That sign has warned nobody for three hundred years. It never fell over."
-msgstr ""
+msgstr "あの看板は三百年、だれにも注意していない。それでも倒れなかった。"
 
 #: data/wren_lines.json:egg_wet_floor
 msgid "When the rain comes back, that sign will be right again."
-msgstr ""
+msgstr "雨が戻ってきたら、あの看板はまた正しくなる。"
 
 #: data/wren_lines.json:egg_camera
 msgid "It is watching you. It is counting."
-msgstr ""
+msgstr "あなたを見ている。数えているの。"
 
 #: data/wren_lines.json:egg_camera
 msgid "An old street camera. It counts everything that moves. For three hundred years it counted nothing."
-msgstr ""
+msgstr "古い街角のカメラ。動くものをぜんぶ数えるの。三百年、数えるものは何もなかった。"
 
 #: data/wren_lines.json:egg_camera
 msgid "Wave when you pass it, {name}. It has been alone a long time."
-msgstr ""
+msgstr "通るときは手をふってあげて、{name}。ずっとひとりだったから。"
 
 #: data/wren_lines.json:egg_tyre_tower
 msgid "It is still standing."
-msgstr ""
+msgstr "まだ立っている。"
 
 #: data/wren_lines.json:egg_tyre_tower
 msgid "Eight tyres and a duck. Someone stacked that on a dare, and it never fell."
-msgstr ""
+msgstr "タイヤ8本とアヒル1羽。だれかが度胸試しで積んで、一度も倒れなかった。"
 
 #: data/wren_lines.json:egg_tyre_tower
 msgid "If that tower ever falls, I will be sorry."
-msgstr ""
+msgstr "あの塔がいつか倒れたら、さびしく思う。"
 
 #: data/wren_lines.json:egg_odd_sock
 msgid "One sock."
-msgstr ""
+msgstr "靴下が片方。"
 
 #: data/wren_lines.json:egg_odd_sock
 msgid "One sock. The Settlers never found the other one either."
-msgstr ""
+msgstr "靴下が片方。もう片方は、入植者たちも見つけられなかった。"
 
 #: data/wren_lines.json:egg_odd_sock
 msgid "Keep it. The other one may still be out there."
-msgstr ""
+msgstr "持っていて。もう片方も、まだどこかにあるかもしれない。"
 
 #: data/wren_lines.json:egg_gold_cube
 msgid "Employee of the month. It is a cube."
-msgstr ""
+msgstr "今月の優秀社員。キューブよ。"
 
 #: data/wren_lines.json:egg_gold_cube
 msgid "The crews voted for that cube every month. It never took a day off."
-msgstr ""
+msgstr "クルーは毎月あのキューブに投票した。一日も休まなかったから。"
 
 #: data/wren_lines.json:egg_gold_cube
 msgid "They were proud of their work, {name}. You can tell."
-msgstr ""
+msgstr "みんな自分の仕事を誇りに思っていたのよ、{name}。見ればわかる。"
 
 #: data/wren_lines.json:egg_weatherman
 msgid "A forecast. It is wrong."
-msgstr ""
+msgstr "天気予報。はずれている。"
 
 #: data/wren_lines.json:egg_weatherman
 msgid "Three hundred years of wrong forecasts. It never stopped giving them."
-msgstr ""
+msgstr "三百年、はずれつづけた予報。それでも一度もやめなかった。"
 
 #: data/wren_lines.json:egg_weatherman
 msgid "It says 'green, everywhere, soon'. This once, I think it is right."
-msgstr ""
+msgstr "「もうすぐ、どこもかしこも緑」と言っている。今回だけは、当たると思う。"
 
 #: data/wren_lines.json:egg_potato
 msgid "A very large potato."
-msgstr ""
+msgstr "とても大きなジャガイモ。"
 
 #: data/wren_lines.json:egg_potato
 msgid "Best in Show. Somebody grew that with care."
-msgstr ""
+msgstr "品評会の一等賞。だれかが心をこめて育てたのね。"
 
 #: data/wren_lines.json:egg_potato
 msgid "Three hundred years, and it still has its ribbon."
-msgstr ""
+msgstr "三百年たっても、リボンがついたまま。"
 
 #: data/wren_lines.json:egg_night_shift
 msgid "A signal. From above?"
-msgstr ""
+msgstr "信号。上から？"
 
 #: data/wren_lines.json:egg_night_shift
 msgid "A crew on the moon, still sweeping. I did not know anyone else was still working."
-msgstr ""
+msgstr "月の清掃クルーが、まだそうじを続けている。ほかにも働いている者がいたなんて、知らなかった。"
 
 #: data/wren_lines.json:egg_night_shift
 msgid "They said 'nice work'. To us. We are not alone, {name}."
-msgstr ""
+msgstr "「いい仕事だ」と言ってくれた。わたしたちに。ひとりじゃないのよ、{name}。"
 
 #: data/wren_lines.json:egg_builders_notes
 msgid "Notes. From the builders."
-msgstr ""
+msgstr "メモ。作った人たちが残したもの。"
 
 #: data/wren_lines.json:egg_builders_notes
 msgid "'Do not fix the rust.' I agree with the builders."
-msgstr ""
+msgstr "「サビは直さないこと」。わたしも同じ考えよ。"
 
 #: data/wren_lines.json:egg_builders_notes
 msgid "Whoever built all this cared about it. You can tell."
-msgstr ""
+msgstr "これをぜんぶ作った人は、大切に思っていたのね。見ればわかる。"
 
 #: data/wren_lines.json:egg_scarecrow
 msgid "A guard in the field."
-msgstr ""
+msgstr "畑の見張り。"
 
 #: data/wren_lines.json:egg_scarecrow
 msgid "A scarecrow robot, still at its post. No birds for three hundred years."
-msgstr ""
+msgstr "かかしのロボット。まだ持ち場にいる。三百年、鳥は来ていない。"
 
 #: data/wren_lines.json:egg_scarecrow
 msgid "When the birds come back, it will have work again."
-msgstr ""
+msgstr "鳥が戻ってきたら、また仕事ができる。"
 
 #: data/wren_lines.json:egg_fishing_net
 msgid "A net. A buoy."
-msgstr ""
+msgstr "網。ブイ。"
 
 #: data/wren_lines.json:egg_fishing_net
 msgid "The fishers hung their nets to dry. They have been dry a long time."
-msgstr ""
+msgstr "漁師たちは網を干していった。もう長いあいだ、かわいたまま。"
 
 #: data/wren_lines.json:egg_fishing_net
 msgid "When the water is clean, someone will fish here again."
-msgstr ""
+msgstr "水がきれいになったら、まただれかがここで魚をとる。"
 
 #: data/wren_lines.json:egg_parking
 msgid "A parking fine. Very overdue."
-msgstr ""
+msgstr "駐車違反の切符。ずいぶん期限をすぎている。"
 
 #: data/wren_lines.json:egg_parking
 msgid "Somebody fined that car for parking. The fine has grown for three hundred years."
-msgstr ""
+msgstr "だれかがあの車に駐車違反の切符を切った。罰金は三百年、ふえつづけている。"
 
 #: data/wren_lines.json:egg_parking
 msgid "That car is not going anywhere. It would make a good planter."
-msgstr ""
+msgstr "あの車はもうどこへも行かない。いい植木ばちになりそう。"
 
 #: data/wren_lines.json:egg_cairn
 msgid "Stones, stacked. A path."
-msgstr ""
+msgstr "積んだ石。道ね。"
 
 #: data/wren_lines.json:egg_cairn
 msgid "Every walker added a stone. Now you have added one too."
-msgstr ""
+msgstr "通った人はみんな、石をひとつ足していった。あなたもひとつ足したのね。"
 
 #: data/wren_lines.json:egg_cairn
 msgid "A cairn means someone was here, and you are on the right way."
-msgstr ""
+msgstr "ケルンは、だれかがここを通ったしるし。道は合っている。"
 
 #: data/wren_lines.json:egg_campfire
 msgid "Warm. That reads as warm."
-msgstr ""
+msgstr "あたたかい。センサーにそう出ている。"
 
 #: data/wren_lines.json:egg_campfire
 msgid "A campfire. I can see it from up here. One small warm point."
-msgstr ""
+msgstr "たき火。ここからも見える。小さな、あたたかい点がひとつ。"
 
 #: data/wren_lines.json:egg_campfire
 msgid "Sit by the fire a while, {name}. You have earned it."
-msgstr ""
+msgstr "火のそばで少し休んで、{name}。それだけのことをしたのだから。"
 
 #: data/wren_lines.json:egg_back_in_five
 msgid "'Back in five.'"
-msgstr ""
+msgstr "「5分で戻ります」"
 
 #: data/wren_lines.json:egg_back_in_five
 msgid "'Back in five minutes.' I have waited longer than that for my crew, too."
-msgstr ""
+msgstr "「5分で戻ります」。わたしも、仲間をそれより長く待ってきた。"
 
 #: data/wren_lines.json:egg_back_in_five
 msgid "They did not come back in five minutes. We came back in the end. That counts."
-msgstr ""
+msgstr "5分では戻らなかった。でも最後に、わたしたちが戻ってきた。それでいいの。"
 
 #: data/wren_lines.json:ark_wave
 msgid "...seed ark... wave... complete..."
@@ -15681,31 +15681,31 @@ msgstr "Verdance のどの場所にも、ガラクタの下に自分の色があ
 
 #: data/wren_lines.json:outpost_repaired
 msgid "A light came on, far out. That was you."
-msgstr ""
+msgstr "遠くで明かりがひとつ、ついた。あなたがつけたのね。"
 
 #: data/wren_lines.json:outpost_repaired
 msgid "An outpost scale is working again. Your Haul Bugs have a shorter way now."
-msgstr ""
+msgstr "前哨基地のはかりがまた動いている。Haul Bug の道のりが短くなった。"
 
 #: data/wren_lines.json:outpost_repaired
 msgid "An outpost is lit again. I watched those lights go out, one by one."
-msgstr ""
+msgstr "前哨基地にまた明かりがついた。あの明かりがひとつずつ消えていくのを、わたしは見ていたの。"
 
 #: data/wren_lines.json:outpost_repaired
 msgid "Every outpost you repair brings the far ground closer."
-msgstr ""
+msgstr "前哨基地をひとつ直すたびに、遠くの土地が近くなる。"
 
 #: data/wren_lines.json:outpost_upgraded
 msgid "The outpost is stronger now."
-msgstr ""
+msgstr "前哨基地が強くなった。"
 
 #: data/wren_lines.json:outpost_upgraded
 msgid "The outpost is upgraded. Bales weigh in for more there."
-msgstr ""
+msgstr "前哨基地をアップグレードした。あそこではかるベールは、前より高くなる。"
 
 #: data/wren_lines.json:outpost_upgraded
 msgid "That outpost is growing into a small base. Good."
-msgstr ""
+msgstr "あの前哨基地は、小さな基地に育ってきた。いいことね。"
 
 #: data/wren_lines.json:frontier_dust_flats
 msgid "...hot... so much sand... Lumi?"

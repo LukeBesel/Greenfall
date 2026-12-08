@@ -1168,7 +1168,7 @@ msgstr " Il a l'air %s."
 
 #: robots/fleet.gd:248
 msgid "Every %s is now %s."
-msgstr ""
+msgstr "Chaque %s est maintenant %s."
 
 #: robots/robot.gd:247
 msgid "parked at base"
@@ -1962,7 +1962,7 @@ msgstr "Le canard couine un secret : « %s » débloque le design %s."
 
 #: story/eggs.gd:945
 msgid "The duck has taught you everything it knows."
-msgstr ""
+msgstr "Le canard t'a appris tout ce qu'il sait."
 
 #: story/eggs.gd:1176
 msgid "Curiosity found: %s  (%d / %d)   %s"
@@ -1970,7 +1970,7 @@ msgstr "Curiosité trouvée : %s  (%d / %d)   %s"
 
 #: story/eggs.gd:1187
 msgid "Every curiosity on the list is found."
-msgstr ""
+msgstr "Toutes les curiosités de la liste sont trouvées."
 
 #: story/first_seed.gd:16
 msgid "Wait. Hold it up to the light."
@@ -9075,7 +9075,7 @@ msgstr "BALAI-O-TRON, une borne d'arcade sur un petit robot qui nettoie une vill
 
 #: data/eggs.json:eggs[arcade].toast
 msgid "Lumi finds a coin in his chest. SWEEP-O-TRON starts up: 'NEW CHALLENGER'."
-msgstr ""
+msgstr "Lumi trouve une pièce dans son coffre. BALAI-O-TRON démarre : « NOUVEAU CHALLENGER »."
 
 #: data/eggs.json:eggs[arcade].hint
 msgid "A coin-op cabinet with a high score to beat."
@@ -9161,7 +9161,7 @@ msgstr "Un distributeur FIZZ avec exactement une canette restante. Il la gardait
 
 #: data/eggs.json:eggs[vending].toast
 msgid "The machine gives up its last can of FIZZ. SOLD OUT lights up."
-msgstr ""
+msgstr "La machine lâche sa dernière canette de FIZZ. ÉPUISÉ s'allume."
 
 #: data/eggs.json:eggs[vending].hint
 msgid "A drinks machine that is holding on to something."
@@ -9281,7 +9281,7 @@ msgstr "Un micro-ondes qui bipe encore trois fois dès que quelqu'un travaille �
 
 #: data/eggs.json:eggs[microwave].toast
 msgid "Inside: one bag of popcorn, three hundred years old and never popped."
-msgstr ""
+msgstr "Dedans : un sachet de pop-corn, vieux de trois cents ans, jamais éclaté."
 
 #: data/eggs.json:eggs[microwave].hint
 msgid "Something beeps when you work nearby."
@@ -9301,7 +9301,7 @@ msgstr "Un panneau SOL GLISSANT au milieu d'un terrain sec et poussiéreux. Quel
 
 #: data/eggs.json:eggs[wet_floor].toast
 msgid "CAUTION: WET FLOOR. The floor has been dry for three hundred years."
-msgstr ""
+msgstr "ATTENTION : SOL GLISSANT. Le sol est sec depuis trois cents ans."
 
 #: data/eggs.json:eggs[wet_floor].hint
 msgid "A warning sign in a very unlikely place."
@@ -9317,7 +9317,7 @@ msgstr "Une vieille caméra de rue. Elle pivote encore pour suivre tout ce qui b
 
 #: data/eggs.json:eggs[camera].toast
 msgid "The old camera has been following Lumi. Lumi waves. Its red light blinks twice."
-msgstr ""
+msgstr "La vieille caméra suivait Lumi. Lumi fait signe. Son voyant rouge clignote deux fois."
 
 #: data/eggs.json:eggs[camera].hint
 msgid "Something is watching. Let it watch you for a while."
@@ -9337,7 +9337,7 @@ msgstr "Huit pneus, un canard. Quelqu'un a empilé ça pour un défi, et ça n'e
 
 #: data/eggs.json:eggs[tyre_tower].toast
 msgid "The tyre tower wobbles, and holds. The duck on top does not move."
-msgstr ""
+msgstr "La tour de pneus vacille, et tient. Le canard au sommet ne bouge pas."
 
 #: data/eggs.json:eggs[tyre_tower].hint
 msgid "A tall stack that really should have fallen over."
@@ -9401,7 +9401,7 @@ msgstr "Un robot de station météo sur un poteau. Il a donné une prévision ch
 
 #: data/eggs.json:eggs[weatherman].toast
 msgid "'TODAY: A LIGHT DRIZZLE OF CONFETTI. TOMORROW: SMOOTH JAZZ.'"
-msgstr ""
+msgstr "« AUJOURD'HUI : LÉGÈRE BRUINE DE CONFETTIS. DEMAIN : JAZZ DOUX. »"
 
 #: data/eggs.json:eggs[potato].name
 msgid "Best in Show"
@@ -9421,7 +9421,7 @@ msgstr "Une patate grosse comme un pouf dans une caisse marquée ENTRÉE DU SPEC
 
 #: data/eggs.json:eggs[potato].toast
 msgid "Lumi pins a ribbon on the potato: 1ST PLACE. It was the only entry."
-msgstr ""
+msgstr "Lumi épingle un ruban sur la patate : 1RE PLACE. C'était la seule candidate."
 
 #: data/eggs.json:eggs[night_shift].name
 msgid "Night Shift"
@@ -9555,7 +9555,7 @@ msgstr "Une voiture enfoncée dans le sable jusqu'aux portières, une contravent
 
 #: data/eggs.json:eggs[parking].toast
 msgid "PARKING NOTICE: overstay of 109,500 days. Lumi tucks the ticket back under the wiper."
-msgstr ""
+msgstr "AMENDE : dépassement de 109 500 jours. Lumi remet le papier sous l'essuie-glace."
 
 #: data/eggs.json:eggs[cairn].name
 msgid "Trail Cairn"
@@ -9591,7 +9591,7 @@ msgstr "Un cercle de pierres, deux tabourets pliants et une bouilloire cabossée
 
 #: data/eggs.json:eggs[campfire].toast
 msgid "A small, safe, warm glow. Lumi sits for a moment."
-msgstr ""
+msgstr "Une petite lueur, sûre et chaude. Lumi s'assoit un moment."
 
 #: data/eggs.json:eggs[back_in_five].name
 msgid "Back in Five"
@@ -9771,7 +9771,7 @@ msgstr "Une marelle à la craie, dessinée tant de fois au même endroit qu'elle
 
 #: data/eggs.json:eggs[hopscotch].toast
 msgid "Lumi hops the hopscotch. The hover bowl counts as one foot."
-msgstr ""
+msgstr "Lumi joue à la marelle. Le bol de lévitation compte pour un pied."
 
 #: data/eggs.json:eggs[balloon].name
 msgid "The Last Balloon"
@@ -9855,7 +9855,7 @@ msgstr "Un bonsaï sur un petit support, vieux de trois cents ans et haut d'une 
 
 #: data/eggs.json:eggs[bonsai].toast
 msgid "A tiny, ancient tree, still green."
-msgstr ""
+msgstr "Un arbre minuscule, très ancien, encore vert."
 
 #: data/eggs.json:eggs[listening_dish].name
 msgid "Listening Dish"
@@ -9933,7 +9933,7 @@ msgstr "Une boîte à graines de Verdance, comme celle de la vieille serre. Lumi
 
 #: data/eggs.json:eggs[heirloom_tin].toast
 msgid "Lumi's tin of Verdance soil. A little bit of home, already spilled on new ground."
-msgstr ""
+msgstr "La boîte de terre de Verdance de Lumi. Un peu de chez lui, déjà versé sur un sol nouveau."
 
 #: data/events.json:events[supply_drop].name
 msgid "Supply Drop"
@@ -15306,363 +15306,363 @@ msgstr "Un sol propre sous les étoiles. J'ai attendu longtemps pour voir ça."
 
 #: data/wren_lines.json:egg_duck
 msgid "A rubber duck. It outlasted the whole town."
-msgstr ""
+msgstr "Un canard en caoutchouc. Il a duré plus longtemps que toute la ville."
 
 #: data/wren_lines.json:egg_duck
 msgid "A rubber duck on a hydrant. Somebody put it there to make people smile. It still works."
-msgstr ""
+msgstr "Un canard en caoutchouc sur une bouche d'incendie. Quelqu'un l'a posé là pour faire sourire les gens. Ça marche encore."
 
 #: data/wren_lines.json:egg_duck
 msgid "The duck is still on its hydrant. Three hundred years, and nobody took it down."
-msgstr ""
+msgstr "Le canard est toujours sur sa bouche d'incendie. Trois cents ans, et personne ne l'a enlevé."
 
 #: data/wren_lines.json:egg_jukebox
 msgid "Music. I know that song."
-msgstr ""
+msgstr "De la musique. Je connais cette chanson."
 
 #: data/wren_lines.json:egg_jukebox
 msgid "The jukebox. It plays when someone works nearby. The diner cook put it on every night at closing."
-msgstr ""
+msgstr "Le juke-box. Il joue quand quelqu'un travaille tout près. Le cuisinier du diner le mettait chaque soir à la fermeture."
 
 #: data/wren_lines.json:egg_jukebox
 msgid "Music on the ground again. Keep working, {name}. It plays as long as you do."
-msgstr ""
+msgstr "De la musique au sol, de nouveau. Continue, {name}. Il joue tant que tu travailles."
 
 #: data/wren_lines.json:egg_mural
 msgid "Those robots on the wall. I knew them."
-msgstr ""
+msgstr "Ces robots sur le mur. Je les ai connus."
 
 #: data/wren_lines.json:egg_mural
 msgid "The last cleanup crew painted that. 'Back after lunch.' They meant it."
-msgstr ""
+msgstr "Les derniers robots nettoyeurs ont peint ça. « De retour après le déjeuner. » Ils le pensaient."
 
 #: data/wren_lines.json:egg_mural
 msgid "They meant to come back, {name}. You came instead. They would be glad."
-msgstr ""
+msgstr "Ils voulaient revenir, {name}. C'est toi qui es venu. Ils en seraient heureux."
 
 #: data/wren_lines.json:egg_gnomes
 msgid "Five garden gnomes. Somebody loved this street."
-msgstr ""
+msgstr "Cinq nains de jardin. Quelqu'un aimait cette rue."
 
 #: data/wren_lines.json:egg_gnomes
 msgid "All five gnomes. They stood guard here the whole time. Nobody told them to stop."
-msgstr ""
+msgstr "Les cinq nains. Ils ont monté la garde ici tout ce temps. Personne ne leur a dit d'arrêter."
 
 #: data/wren_lines.json:egg_gnomes
 msgid "The gnomes are together again. This street had a garden once."
-msgstr ""
+msgstr "Les nains sont de nouveau ensemble. Cette rue avait un jardin, autrefois."
 
 #: data/wren_lines.json:egg_time_capsule
 msgid "A letter for later. It is later now."
-msgstr ""
+msgstr "Une lettre pour plus tard. Plus tard, c'est maintenant."
 
 #: data/wren_lines.json:egg_time_capsule
 msgid "Class 4B. They thought the robots would be done by now. We are late. We are coming."
-msgstr ""
+msgstr "La classe 4B. Ils pensaient que les robots auraient fini à cette heure. Nous sommes en retard. Nous arrivons."
 
 #: data/wren_lines.json:egg_time_capsule
 msgid "They wanted gardens on every roof. Let's give them that."
-msgstr ""
+msgstr "Ils voulaient des jardins sur chaque toit. Donnons-les-leur."
 
 #: data/wren_lines.json:egg_arcade
 msgid "An old game machine. It still turns on."
-msgstr ""
+msgstr "Une vieille borne de jeu. Elle s'allume encore."
 
 #: data/wren_lines.json:egg_arcade
 msgid "SWEEP-O-TRON. A game about a small robot cleaning a city. I played it for three years, through a service port."
-msgstr ""
+msgstr "BALAI-O-TRON. Un jeu sur un petit robot qui nettoie une ville. J'y ai joué trois ans, par un port de maintenance."
 
 #: data/wren_lines.json:egg_arcade
 msgid "The high score is mine. I had a lot of time."
-msgstr ""
+msgstr "Le meilleur score est le mien. J'avais beaucoup de temps."
 
 #: data/wren_lines.json:egg_lost_cat
 msgid "Biscuit. Someone loved him."
-msgstr ""
+msgstr "Biscuit. Quelqu'un l'aimait."
 
 #: data/wren_lines.json:egg_lost_cat
 msgid "Biscuit. Someone printed three posters for a robot cat. People were like that."
-msgstr ""
+msgstr "Biscuit. Quelqu'un a imprimé trois affiches pour un chat-robot. Les gens étaient comme ça."
 
 #: data/wren_lines.json:egg_lost_cat
 msgid "He still purrs. I will keep his collar number, in case anyone asks."
-msgstr ""
+msgstr "Il ronronne encore. Je garde son numéro de collier, au cas où quelqu'un demanderait."
 
 #: data/wren_lines.json:egg_vending
 msgid "One can left. It kept it for us."
-msgstr ""
+msgstr "Il reste une canette. Elle l'a gardée pour nous."
 
 #: data/wren_lines.json:egg_vending
 msgid "The last can of FIZZ. The machine held on to it for three hundred years."
-msgstr ""
+msgstr "La dernière canette de FIZZ. La machine l'a gardée trois cents ans."
 
 #: data/wren_lines.json:egg_vending
 msgid "Sold out, at last. Leave the can, {name}. It is very old."
-msgstr ""
+msgstr "Épuisé, enfin. Laisse la canette, {name}. Elle est très vieille."
 
 #: data/wren_lines.json:egg_stars
 msgid "Those five stars. That is my name up there."
-msgstr ""
+msgstr "Ces cinq étoiles. C'est mon nom, là-haut."
 
 #: data/wren_lines.json:egg_stars
 msgid "The Wren. Five stars over Old Town. The Settlers named me after something you can see from anywhere."
-msgstr ""
+msgstr "Le Troglodyte. Cinq étoiles au-dessus de la Vieille Ville. Les Colons m'ont donné le nom d'une chose qu'on voit de partout."
 
 #: data/wren_lines.json:egg_stars
 msgid "When you are alone down there, look up. Five stars. I am right beside them."
-msgstr ""
+msgstr "Quand tu es seul en bas, lève les yeux. Cinq étoiles. Je suis juste à côté."
 
 #: data/wren_lines.json:egg_payphone
 msgid "A phone, still ringing. Nobody is left to answer."
-msgstr ""
+msgstr "Un téléphone, qui sonne encore. Il n'y a plus personne pour répondre."
 
 #: data/wren_lines.json:egg_payphone
 msgid "It has been on hold since before the Settlers left. The music outlasted the phone company."
-msgstr ""
+msgstr "Il est en attente depuis avant le départ des Colons. La musique a duré plus longtemps que la compagnie de téléphone."
 
 #: data/wren_lines.json:egg_payphone
 msgid "If anyone ever answers, I would like to hear what they say."
-msgstr ""
+msgstr "Si quelqu'un répond un jour, j'aimerais entendre ce qu'il dit."
 
 #: data/wren_lines.json:museum_complete
 msgid "All of it, kept."
-msgstr ""
+msgstr "Tout cela, gardé."
 
 #: data/wren_lines.json:museum_complete
 msgid "Every plinth is full. Whoever comes next will know who lived here, and what they loved."
-msgstr ""
+msgstr "Chaque socle est occupé. Ceux qui viendront après sauront qui vivait ici, et ce qu'ils aimaient."
 
 #: data/wren_lines.json:museum_complete
 msgid "You didn't only clean this world, {name}. You remembered it."
-msgstr ""
+msgstr "Tu n'as pas seulement nettoyé ce monde, {name}. Tu t'en es souvenu."
 
 #: data/wren_lines.json:egg_tv
 msgid "The last broadcast. 'We will be back.'"
-msgstr ""
+msgstr "La dernière émission. « Nous reviendrons. »"
 
 #: data/wren_lines.json:egg_tv
 msgid "That was the last news from Old Town. The rigs, the waste, the ships up to me. I carried every one of those people."
-msgstr ""
+msgstr "C'étaient les dernières nouvelles de la Vieille Ville. Les foreuses, les déchets, les vaisseaux qui montaient vers moi. J'ai porté chacune de ces personnes."
 
 #: data/wren_lines.json:egg_tv
 msgid "'We will be back.' They meant it. I still have the passenger list."
-msgstr ""
+msgstr "« Nous reviendrons. » Ils le pensaient. J'ai encore la liste des passagers."
 
 #: data/wren_lines.json:egg_snail
 msgid "Small. Slow. Alive."
-msgstr ""
+msgstr "Petit. Lent. Vivant."
 
 #: data/wren_lines.json:egg_snail
 msgid "A snail. A living snail, {name}. The first animal I have seen down there in a very long time."
-msgstr ""
+msgstr "Un escargot. Un escargot vivant, {name}. Le premier animal que je vois en bas depuis très longtemps."
 
 #: data/wren_lines.json:egg_snail
 msgid "Gus does not know about the Cradle, or any of it. He is doing well."
-msgstr ""
+msgstr "Gus ne sait rien du Cradle, ni de tout le reste. Il va bien."
 
 #: data/wren_lines.json:egg_bench_bots
 msgid "They are still waiting."
-msgstr ""
+msgstr "Ils attendent toujours."
 
 #: data/wren_lines.json:egg_bench_bots
 msgid "Two of the old cleaners, stopped in the middle of lunch. Nobody told them to stand up."
-msgstr ""
+msgstr "Deux des vieux robots nettoyeurs, arrêtés en plein déjeuner. Personne ne leur a dit de se lever."
 
 #: data/wren_lines.json:egg_bench_bots
 msgid "When the Greenfall comes, I will try to wake them."
-msgstr ""
+msgstr "Quand le Greenfall viendra, j'essaierai de les réveiller."
 
 #: data/wren_lines.json:egg_microwave
 msgid "It still beeps."
-msgstr ""
+msgstr "Il bipe encore."
 
 #: data/wren_lines.json:egg_microwave
 msgid "Popcorn, three hundred years old and never popped. The oven beeps when someone works nearby."
-msgstr ""
+msgstr "Du pop-corn, vieux de trois cents ans, jamais éclaté. Le four bipe quand quelqu'un travaille tout près."
 
 #: data/wren_lines.json:egg_microwave
 msgid "It beeps as if to say 'nearly done'. Nearly, yes."
-msgstr ""
+msgstr "Il bipe comme pour dire « presque prêt ». Presque, oui."
 
 #: data/wren_lines.json:egg_wet_floor
 msgid "A warning sign. The floor has been dry a long time."
-msgstr ""
+msgstr "Un panneau d'avertissement. Le sol est sec depuis longtemps."
 
 #: data/wren_lines.json:egg_wet_floor
 msgid "That sign has warned nobody for three hundred years. It never fell over."
-msgstr ""
+msgstr "Ce panneau n'a prévenu personne pendant trois cents ans. Il n'est jamais tombé."
 
 #: data/wren_lines.json:egg_wet_floor
 msgid "When the rain comes back, that sign will be right again."
-msgstr ""
+msgstr "Quand la pluie reviendra, ce panneau aura de nouveau raison."
 
 #: data/wren_lines.json:egg_camera
 msgid "It is watching you. It is counting."
-msgstr ""
+msgstr "Elle te regarde. Elle compte."
 
 #: data/wren_lines.json:egg_camera
 msgid "An old street camera. It counts everything that moves. For three hundred years it counted nothing."
-msgstr ""
+msgstr "Une vieille caméra de rue. Elle compte tout ce qui bouge. Pendant trois cents ans, elle n'a rien compté."
 
 #: data/wren_lines.json:egg_camera
 msgid "Wave when you pass it, {name}. It has been alone a long time."
-msgstr ""
+msgstr "Fais-lui signe en passant, {name}. Elle est restée seule longtemps."
 
 #: data/wren_lines.json:egg_tyre_tower
 msgid "It is still standing."
-msgstr ""
+msgstr "Elle tient encore debout."
 
 #: data/wren_lines.json:egg_tyre_tower
 msgid "Eight tyres and a duck. Someone stacked that on a dare, and it never fell."
-msgstr ""
+msgstr "Huit pneus et un canard. Quelqu'un a empilé ça par défi, et ce n'est jamais tombé."
 
 #: data/wren_lines.json:egg_tyre_tower
 msgid "If that tower ever falls, I will be sorry."
-msgstr ""
+msgstr "Si cette tour tombe un jour, j'en serai triste."
 
 #: data/wren_lines.json:egg_odd_sock
 msgid "One sock."
-msgstr ""
+msgstr "Une chaussette."
 
 #: data/wren_lines.json:egg_odd_sock
 msgid "One sock. The Settlers never found the other one either."
-msgstr ""
+msgstr "Une chaussette. Les Colons n'ont jamais trouvé l'autre non plus."
 
 #: data/wren_lines.json:egg_odd_sock
 msgid "Keep it. The other one may still be out there."
-msgstr ""
+msgstr "Garde-la. L'autre est peut-être encore quelque part."
 
 #: data/wren_lines.json:egg_gold_cube
 msgid "Employee of the month. It is a cube."
-msgstr ""
+msgstr "Employé du mois. C'est un cube."
 
 #: data/wren_lines.json:egg_gold_cube
 msgid "The crews voted for that cube every month. It never took a day off."
-msgstr ""
+msgstr "Les équipes votaient pour ce cube chaque mois. Il n'a jamais pris un jour de congé."
 
 #: data/wren_lines.json:egg_gold_cube
 msgid "They were proud of their work, {name}. You can tell."
-msgstr ""
+msgstr "Ils étaient fiers de leur travail, {name}. Ça se voit."
 
 #: data/wren_lines.json:egg_weatherman
 msgid "A forecast. It is wrong."
-msgstr ""
+msgstr "Une prévision. Elle est fausse."
 
 #: data/wren_lines.json:egg_weatherman
 msgid "Three hundred years of wrong forecasts. It never stopped giving them."
-msgstr ""
+msgstr "Trois cents ans de prévisions fausses. Il n'a jamais cessé d'en donner."
 
 #: data/wren_lines.json:egg_weatherman
 msgid "It says 'green, everywhere, soon'. This once, I think it is right."
-msgstr ""
+msgstr "Il dit « vert, partout, bientôt ». Cette fois, je crois qu'il a raison."
 
 #: data/wren_lines.json:egg_potato
 msgid "A very large potato."
-msgstr ""
+msgstr "Une très grosse patate."
 
 #: data/wren_lines.json:egg_potato
 msgid "Best in Show. Somebody grew that with care."
-msgstr ""
+msgstr "Meilleur du concours. Quelqu'un l'a cultivée avec soin."
 
 #: data/wren_lines.json:egg_potato
 msgid "Three hundred years, and it still has its ribbon."
-msgstr ""
+msgstr "Trois cents ans, et elle a toujours son ruban."
 
 #: data/wren_lines.json:egg_night_shift
 msgid "A signal. From above?"
-msgstr ""
+msgstr "Un signal. Venu d'en haut ?"
 
 #: data/wren_lines.json:egg_night_shift
 msgid "A crew on the moon, still sweeping. I did not know anyone else was still working."
-msgstr ""
+msgstr "Une équipe sur la lune, qui balaie encore. Je ne savais pas que quelqu'un d'autre travaillait encore."
 
 #: data/wren_lines.json:egg_night_shift
 msgid "They said 'nice work'. To us. We are not alone, {name}."
-msgstr ""
+msgstr "Ils ont dit « beau travail ». À nous. Nous ne sommes pas seuls, {name}."
 
 #: data/wren_lines.json:egg_builders_notes
 msgid "Notes. From the builders."
-msgstr ""
+msgstr "Des notes. Des bâtisseurs."
 
 #: data/wren_lines.json:egg_builders_notes
 msgid "'Do not fix the rust.' I agree with the builders."
-msgstr ""
+msgstr "« Ne réparez pas la rouille. » Je suis d'accord avec les bâtisseurs."
 
 #: data/wren_lines.json:egg_builders_notes
 msgid "Whoever built all this cared about it. You can tell."
-msgstr ""
+msgstr "Ceux qui ont bâti tout cela y tenaient. Ça se voit."
 
 #: data/wren_lines.json:egg_scarecrow
 msgid "A guard in the field."
-msgstr ""
+msgstr "Un gardien dans le champ."
 
 #: data/wren_lines.json:egg_scarecrow
 msgid "A scarecrow robot, still at its post. No birds for three hundred years."
-msgstr ""
+msgstr "Un robot épouvantail, toujours à son poste. Pas un oiseau depuis trois cents ans."
 
 #: data/wren_lines.json:egg_scarecrow
 msgid "When the birds come back, it will have work again."
-msgstr ""
+msgstr "Quand les oiseaux reviendront, il aura de nouveau du travail."
 
 #: data/wren_lines.json:egg_fishing_net
 msgid "A net. A buoy."
-msgstr ""
+msgstr "Un filet. Une bouée."
 
 #: data/wren_lines.json:egg_fishing_net
 msgid "The fishers hung their nets to dry. They have been dry a long time."
-msgstr ""
+msgstr "Les pêcheurs ont mis leurs filets à sécher. Ils sont secs depuis longtemps."
 
 #: data/wren_lines.json:egg_fishing_net
 msgid "When the water is clean, someone will fish here again."
-msgstr ""
+msgstr "Quand l'eau sera propre, quelqu'un pêchera de nouveau ici."
 
 #: data/wren_lines.json:egg_parking
 msgid "A parking fine. Very overdue."
-msgstr ""
+msgstr "Une amende. Très en retard."
 
 #: data/wren_lines.json:egg_parking
 msgid "Somebody fined that car for parking. The fine has grown for three hundred years."
-msgstr ""
+msgstr "Quelqu'un a mis une amende à cette voiture pour stationnement. L'amende grossit depuis trois cents ans."
 
 #: data/wren_lines.json:egg_parking
 msgid "That car is not going anywhere. It would make a good planter."
-msgstr ""
+msgstr "Cette voiture n'ira plus nulle part. Elle ferait une bonne jardinière."
 
 #: data/wren_lines.json:egg_cairn
 msgid "Stones, stacked. A path."
-msgstr ""
+msgstr "Des pierres, empilées. Un chemin."
 
 #: data/wren_lines.json:egg_cairn
 msgid "Every walker added a stone. Now you have added one too."
-msgstr ""
+msgstr "Chaque marcheur a ajouté une pierre. Maintenant, tu en as ajouté une aussi."
 
 #: data/wren_lines.json:egg_cairn
 msgid "A cairn means someone was here, and you are on the right way."
-msgstr ""
+msgstr "Un cairn veut dire que quelqu'un est passé ici, et que tu es sur le bon chemin."
 
 #: data/wren_lines.json:egg_campfire
 msgid "Warm. That reads as warm."
-msgstr ""
+msgstr "Chaud. Ma mesure dit : chaud."
 
 #: data/wren_lines.json:egg_campfire
 msgid "A campfire. I can see it from up here. One small warm point."
-msgstr ""
+msgstr "Un feu de camp. Je le vois d'ici, là-haut. Un petit point chaud."
 
 #: data/wren_lines.json:egg_campfire
 msgid "Sit by the fire a while, {name}. You have earned it."
-msgstr ""
+msgstr "Assieds-toi un moment près du feu, {name}. Tu l'as mérité."
 
 #: data/wren_lines.json:egg_back_in_five
 msgid "'Back in five.'"
-msgstr ""
+msgstr "« De retour dans cinq. »"
 
 #: data/wren_lines.json:egg_back_in_five
 msgid "'Back in five minutes.' I have waited longer than that for my crew, too."
-msgstr ""
+msgstr "« De retour dans cinq minutes. » Moi aussi, j'ai attendu les miens plus longtemps que ça."
 
 #: data/wren_lines.json:egg_back_in_five
 msgid "They did not come back in five minutes. We came back in the end. That counts."
-msgstr ""
+msgstr "Ils ne sont pas revenus en cinq minutes. Nous, nous avons fini par revenir. Ça compte."
 
 #: data/wren_lines.json:ark_wave
 msgid "...seed ark... wave... complete..."
@@ -15698,31 +15698,31 @@ msgstr "Chaque coin de Verdance a ses propres couleurs sous la ferraille. Décou
 
 #: data/wren_lines.json:outpost_repaired
 msgid "A light came on, far out. That was you."
-msgstr ""
+msgstr "Une lumière s'est allumée, très loin. C'était toi."
 
 #: data/wren_lines.json:outpost_repaired
 msgid "An outpost scale is working again. Your Haul Bugs have a shorter way now."
-msgstr ""
+msgstr "La balance d'un avant-poste marche de nouveau. Tes Haul Bugs ont maintenant moins de chemin."
 
 #: data/wren_lines.json:outpost_repaired
 msgid "An outpost is lit again. I watched those lights go out, one by one."
-msgstr ""
+msgstr "Un avant-poste est de nouveau éclairé. J'ai vu ces lumières s'éteindre, une par une."
 
 #: data/wren_lines.json:outpost_repaired
 msgid "Every outpost you repair brings the far ground closer."
-msgstr ""
+msgstr "Chaque avant-poste que tu répares rapproche les terres lointaines."
 
 #: data/wren_lines.json:outpost_upgraded
 msgid "The outpost is stronger now."
-msgstr ""
+msgstr "L'avant-poste est plus fort maintenant."
 
 #: data/wren_lines.json:outpost_upgraded
 msgid "The outpost is upgraded. Bales weigh in for more there."
-msgstr ""
+msgstr "L'avant-poste est amélioré. Les balles y rapportent plus."
 
 #: data/wren_lines.json:outpost_upgraded
 msgid "That outpost is growing into a small base. Good."
-msgstr ""
+msgstr "Cet avant-poste devient une petite base. Bien."
 
 #: data/wren_lines.json:frontier_dust_flats
 msgid "...hot... so much sand... Lumi?"

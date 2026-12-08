@@ -1167,7 +1167,7 @@ msgstr " 看起来%s。"
 
 #: robots/fleet.gd:248
 msgid "Every %s is now %s."
-msgstr ""
+msgstr "所有 %s 现在都是 %s 了。"
 
 #: robots/robot.gd:247
 msgid "parked at base"
@@ -1956,7 +1956,7 @@ msgstr "鸭子吱吱地说出一个秘密：“%s”可以解锁 %s 外观。"
 
 #: story/eggs.gd:945
 msgid "The duck has taught you everything it knows."
-msgstr ""
+msgstr "鸭子知道的，都教给你了。"
 
 #: story/eggs.gd:1176
 msgid "Curiosity found: %s  (%d / %d)   %s"
@@ -1964,7 +1964,7 @@ msgstr "发现奇物：%s（%d / %d）   %s"
 
 #: story/eggs.gd:1187
 msgid "Every curiosity on the list is found."
-msgstr ""
+msgstr "清单上的奇物都找到了。"
 
 #: story/first_seed.gd:16
 msgid "Wait. Hold it up to the light."
@@ -9058,7 +9058,7 @@ msgstr "扫地大王，一台关于小机器人打扫城市的街机。最高分
 
 #: data/eggs.json:eggs[arcade].toast
 msgid "Lumi finds a coin in his chest. SWEEP-O-TRON starts up: 'NEW CHALLENGER'."
-msgstr ""
+msgstr "Lumi 在胸舱里找到一枚硬币。扫地大王启动了：“新挑战者”。"
 
 #: data/eggs.json:eggs[arcade].hint
 msgid "A coin-op cabinet with a high score to beat."
@@ -9144,7 +9144,7 @@ msgstr "一台只剩一罐的 FIZZ 售货机。它一直替真正需要的人留
 
 #: data/eggs.json:eggs[vending].toast
 msgid "The machine gives up its last can of FIZZ. SOLD OUT lights up."
-msgstr ""
+msgstr "售货机交出了最后一罐 FIZZ。“售罄”亮了起来。"
 
 #: data/eggs.json:eggs[vending].hint
 msgid "A drinks machine that is holding on to something."
@@ -9264,7 +9264,7 @@ msgstr "一台有人在附近干活时还会响三声的微波炉。里面有一
 
 #: data/eggs.json:eggs[microwave].toast
 msgid "Inside: one bag of popcorn, three hundred years old and never popped."
-msgstr ""
+msgstr "里面：一袋爆米花，放了三百年，一直没爆开。"
 
 #: data/eggs.json:eggs[microwave].hint
 msgid "Something beeps when you work nearby."
@@ -9284,7 +9284,7 @@ msgstr "干燥多尘的空地中央立着一块“小心地滑”的牌子。几
 
 #: data/eggs.json:eggs[wet_floor].toast
 msgid "CAUTION: WET FLOOR. The floor has been dry for three hundred years."
-msgstr ""
+msgstr "小心地滑。这块地已经干了三百年。"
 
 #: data/eggs.json:eggs[wet_floor].hint
 msgid "A warning sign in a very unlikely place."
@@ -9300,7 +9300,7 @@ msgstr "一台旧的街头摄像头。它还在转着头跟着所有会动的东
 
 #: data/eggs.json:eggs[camera].toast
 msgid "The old camera has been following Lumi. Lumi waves. Its red light blinks twice."
-msgstr ""
+msgstr "那台旧摄像头一直跟着 Lumi 转。Lumi 挥了挥手。它的红灯闪了两下。"
 
 #: data/eggs.json:eggs[camera].hint
 msgid "Something is watching. Let it watch you for a while."
@@ -9320,7 +9320,7 @@ msgstr "八个轮胎，一只鸭子。有人打赌把它叠起来，结果它就
 
 #: data/eggs.json:eggs[tyre_tower].toast
 msgid "The tyre tower wobbles, and holds. The duck on top does not move."
-msgstr ""
+msgstr "轮胎塔晃了晃，没有倒。顶上的鸭子一动不动。"
 
 #: data/eggs.json:eggs[tyre_tower].hint
 msgid "A tall stack that really should have fallen over."
@@ -9384,7 +9384,7 @@ msgstr "杆子上的一台气象站机器人。三百年来它每天早上都发
 
 #: data/eggs.json:eggs[weatherman].toast
 msgid "'TODAY: A LIGHT DRIZZLE OF CONFETTI. TOMORROW: SMOOTH JAZZ.'"
-msgstr ""
+msgstr "“今天：小雨般的彩纸。明天：轻柔爵士。”"
 
 #: data/eggs.json:eggs[potato].name
 msgid "Best in Show"
@@ -9404,7 +9404,7 @@ msgstr "一个标着“参展”的木箱里，有一颗懒人沙发那么大的
 
 #: data/eggs.json:eggs[potato].toast
 msgid "Lumi pins a ribbon on the potato: 1ST PLACE. It was the only entry."
-msgstr ""
+msgstr "Lumi 给土豆别上一条丝带：第一名。参展的只有它一个。"
 
 #: data/eggs.json:eggs[night_shift].name
 msgid "Night Shift"
@@ -9538,7 +9538,7 @@ msgstr "一辆陷进沙里、沙子没到车门的汽车，雨刷下压着一张
 
 #: data/eggs.json:eggs[parking].toast
 msgid "PARKING NOTICE: overstay of 109,500 days. Lumi tucks the ticket back under the wiper."
-msgstr ""
+msgstr "停车通知：超时 109,500 天。Lumi 把罚单塞回雨刷下面。"
 
 #: data/eggs.json:eggs[cairn].name
 msgid "Trail Cairn"
@@ -9574,7 +9574,7 @@ msgstr "一圈石头、两张折叠凳和一把凹陷的水壶：某人在定居
 
 #: data/eggs.json:eggs[campfire].toast
 msgid "A small, safe, warm glow. Lumi sits for a moment."
-msgstr ""
+msgstr "一点小小的、安全的、温暖的光。Lumi 坐了一会儿。"
 
 #: data/eggs.json:eggs[back_in_five].name
 msgid "Back in Five"
@@ -9754,7 +9754,7 @@ msgstr "一个粉笔画的跳房子格子，在同一个地方画了太多次，
 
 #: data/eggs.json:eggs[hopscotch].toast
 msgid "Lumi hops the hopscotch. The hover bowl counts as one foot."
-msgstr ""
+msgstr "Lumi 跳了一遍跳房子。悬浮底座算一只脚。"
 
 #: data/eggs.json:eggs[balloon].name
 msgid "The Last Balloon"
@@ -9838,7 +9838,7 @@ msgstr "小架子上的一盆盆景，三百岁了，大约三十厘米高。一
 
 #: data/eggs.json:eggs[bonsai].toast
 msgid "A tiny, ancient tree, still green."
-msgstr ""
+msgstr "一棵很小、很老的树，还是绿的。"
 
 #: data/eggs.json:eggs[listening_dish].name
 msgid "Listening Dish"
@@ -9916,7 +9916,7 @@ msgstr "一个来自 Verdance 的种子罐，和旧温室里的那个一样。Lu
 
 #: data/eggs.json:eggs[heirloom_tin].toast
 msgid "Lumi's tin of Verdance soil. A little bit of home, already spilled on new ground."
-msgstr ""
+msgstr "Lumi 那罐 Verdance 的土。一点点家乡，已经洒在了新的土地上。"
 
 #: data/events.json:events[supply_drop].name
 msgid "Supply Drop"
@@ -15289,363 +15289,363 @@ msgstr "星空下干净的土地。我等了很久才看到。"
 
 #: data/wren_lines.json:egg_duck
 msgid "A rubber duck. It outlasted the whole town."
-msgstr ""
+msgstr "一只橡皮鸭。整座城都不在了，它还在。"
 
 #: data/wren_lines.json:egg_duck
 msgid "A rubber duck on a hydrant. Somebody put it there to make people smile. It still works."
-msgstr ""
+msgstr "消防栓上的橡皮鸭。有人把它放在那里，想让大家笑一笑。现在还管用。"
 
 #: data/wren_lines.json:egg_duck
 msgid "The duck is still on its hydrant. Three hundred years, and nobody took it down."
-msgstr ""
+msgstr "鸭子还在消防栓上。三百年了，没有人把它拿下来。"
 
 #: data/wren_lines.json:egg_jukebox
 msgid "Music. I know that song."
-msgstr ""
+msgstr "音乐。这首歌我认得。"
 
 #: data/wren_lines.json:egg_jukebox
 msgid "The jukebox. It plays when someone works nearby. The diner cook put it on every night at closing."
-msgstr ""
+msgstr "点唱机。附近有人干活，它就会响。餐馆的厨师每晚关门时都放它。"
 
 #: data/wren_lines.json:egg_jukebox
 msgid "Music on the ground again. Keep working, {name}. It plays as long as you do."
-msgstr ""
+msgstr "地面上又有音乐了。继续干吧，{name}。你不停，它就不停。"
 
 #: data/wren_lines.json:egg_mural
 msgid "Those robots on the wall. I knew them."
-msgstr ""
+msgstr "墙上的那些机器人。我认识它们。"
 
 #: data/wren_lines.json:egg_mural
 msgid "The last cleanup crew painted that. 'Back after lunch.' They meant it."
-msgstr ""
+msgstr "那是最后一支清洁队画的。“午饭后回来。”他们是真心的。"
 
 #: data/wren_lines.json:egg_mural
 msgid "They meant to come back, {name}. You came instead. They would be glad."
-msgstr ""
+msgstr "他们本想回来的，{name}。来的是你。他们会高兴的。"
 
 #: data/wren_lines.json:egg_gnomes
 msgid "Five garden gnomes. Somebody loved this street."
-msgstr ""
+msgstr "五个花园地精。有人爱过这条街。"
 
 #: data/wren_lines.json:egg_gnomes
 msgid "All five gnomes. They stood guard here the whole time. Nobody told them to stop."
-msgstr ""
+msgstr "五个地精都在。它们一直守在这里。没有人叫它们停下。"
 
 #: data/wren_lines.json:egg_gnomes
 msgid "The gnomes are together again. This street had a garden once."
-msgstr ""
+msgstr "地精又聚在一起了。这条街从前有过一座花园。"
 
 #: data/wren_lines.json:egg_time_capsule
 msgid "A letter for later. It is later now."
-msgstr ""
+msgstr "一封留给以后的信。现在就是以后了。"
 
 #: data/wren_lines.json:egg_time_capsule
 msgid "Class 4B. They thought the robots would be done by now. We are late. We are coming."
-msgstr ""
+msgstr "四年级 B 班。他们以为到这时候机器人早就干完了。我们来晚了。我们正在来。"
 
 #: data/wren_lines.json:egg_time_capsule
 msgid "They wanted gardens on every roof. Let's give them that."
-msgstr ""
+msgstr "他们想要每个屋顶上都有花园。我们给他们吧。"
 
 #: data/wren_lines.json:egg_arcade
 msgid "An old game machine. It still turns on."
-msgstr ""
+msgstr "一台旧游戏机。还能开机。"
 
 #: data/wren_lines.json:egg_arcade
 msgid "SWEEP-O-TRON. A game about a small robot cleaning a city. I played it for three years, through a service port."
-msgstr ""
+msgstr "扫地大王。一个小机器人打扫城市的游戏。我通过维护端口玩了三年。"
 
 #: data/wren_lines.json:egg_arcade
 msgid "The high score is mine. I had a lot of time."
-msgstr ""
+msgstr "最高分是我的。我有很多时间。"
 
 #: data/wren_lines.json:egg_lost_cat
 msgid "Biscuit. Someone loved him."
-msgstr ""
+msgstr "饼干。有人爱过它。"
 
 #: data/wren_lines.json:egg_lost_cat
 msgid "Biscuit. Someone printed three posters for a robot cat. People were like that."
-msgstr ""
+msgstr "饼干。有人为一只机器猫印了三张海报。人就是这样的。"
 
 #: data/wren_lines.json:egg_lost_cat
 msgid "He still purrs. I will keep his collar number, in case anyone asks."
-msgstr ""
+msgstr "它还会打呼噜。我会记着它项圈上的号码，万一有人来问。"
 
 #: data/wren_lines.json:egg_vending
 msgid "One can left. It kept it for us."
-msgstr ""
+msgstr "还剩一罐。它替我们留着。"
 
 #: data/wren_lines.json:egg_vending
 msgid "The last can of FIZZ. The machine held on to it for three hundred years."
-msgstr ""
+msgstr "最后一罐 FIZZ。这台机器守了它三百年。"
 
 #: data/wren_lines.json:egg_vending
 msgid "Sold out, at last. Leave the can, {name}. It is very old."
-msgstr ""
+msgstr "终于售罄了。罐子别动，{name}。它很旧了。"
 
 #: data/wren_lines.json:egg_stars
 msgid "Those five stars. That is my name up there."
-msgstr ""
+msgstr "那五颗星。那上面是我的名字。"
 
 #: data/wren_lines.json:egg_stars
 msgid "The Wren. Five stars over Old Town. The Settlers named me after something you can see from anywhere."
-msgstr ""
+msgstr "“鹪鹩”。老城区上空的五颗星。定居者给我取名时，选了一个在哪里都看得见的东西。"
 
 #: data/wren_lines.json:egg_stars
 msgid "When you are alone down there, look up. Five stars. I am right beside them."
-msgstr ""
+msgstr "你在下面觉得孤单时，就抬头看。五颗星。我就在它们旁边。"
 
 #: data/wren_lines.json:egg_payphone
 msgid "A phone, still ringing. Nobody is left to answer."
-msgstr ""
+msgstr "一部电话，还在响。已经没有人来接了。"
 
 #: data/wren_lines.json:egg_payphone
 msgid "It has been on hold since before the Settlers left. The music outlasted the phone company."
-msgstr ""
+msgstr "定居者离开之前，它就一直在等待接通。等待的音乐比电话公司留得还久。"
 
 #: data/wren_lines.json:egg_payphone
 msgid "If anyone ever answers, I would like to hear what they say."
-msgstr ""
+msgstr "如果有一天有人接了，我想听听他们说什么。"
 
 #: data/wren_lines.json:museum_complete
 msgid "All of it, kept."
-msgstr ""
+msgstr "全都留住了。"
 
 #: data/wren_lines.json:museum_complete
 msgid "Every plinth is full. Whoever comes next will know who lived here, and what they loved."
-msgstr ""
+msgstr "每个展台都摆满了。以后来的人会知道谁在这里生活过，他们爱过什么。"
 
 #: data/wren_lines.json:museum_complete
 msgid "You didn't only clean this world, {name}. You remembered it."
-msgstr ""
+msgstr "你不只是打扫了这个世界，{name}。你记住了它。"
 
 #: data/wren_lines.json:egg_tv
 msgid "The last broadcast. 'We will be back.'"
-msgstr ""
+msgstr "最后一次广播。“我们会回来的。”"
 
 #: data/wren_lines.json:egg_tv
 msgid "That was the last news from Old Town. The rigs, the waste, the ships up to me. I carried every one of those people."
-msgstr ""
+msgstr "那是老城区最后的新闻。采矿钻机，垃圾，飞向我的飞船。那些人，每一个都是我带走的。"
 
 #: data/wren_lines.json:egg_tv
 msgid "'We will be back.' They meant it. I still have the passenger list."
-msgstr ""
+msgstr "“我们会回来的。”他们是真心的。乘客名单我还留着。"
 
 #: data/wren_lines.json:egg_snail
 msgid "Small. Slow. Alive."
-msgstr ""
+msgstr "小小的。慢慢的。活的。"
 
 #: data/wren_lines.json:egg_snail
 msgid "A snail. A living snail, {name}. The first animal I have seen down there in a very long time."
-msgstr ""
+msgstr "一只蜗牛。活的蜗牛，{name}。这是我很久很久以来在下面看到的第一只动物。"
 
 #: data/wren_lines.json:egg_snail
 msgid "Gus does not know about the Cradle, or any of it. He is doing well."
-msgstr ""
+msgstr "Gus 不知道 Cradle，也不知道这一切。它过得很好。"
 
 #: data/wren_lines.json:egg_bench_bots
 msgid "They are still waiting."
-msgstr ""
+msgstr "它们还在等。"
 
 #: data/wren_lines.json:egg_bench_bots
 msgid "Two of the old cleaners, stopped in the middle of lunch. Nobody told them to stand up."
-msgstr ""
+msgstr "两台旧清洁机器人，午饭吃到一半就停下了。没有人叫它们站起来。"
 
 #: data/wren_lines.json:egg_bench_bots
 msgid "When the Greenfall comes, I will try to wake them."
-msgstr ""
+msgstr "等 Greenfall 到来时，我会试着唤醒它们。"
 
 #: data/wren_lines.json:egg_microwave
 msgid "It still beeps."
-msgstr ""
+msgstr "它还会滴滴响。"
 
 #: data/wren_lines.json:egg_microwave
 msgid "Popcorn, three hundred years old and never popped. The oven beeps when someone works nearby."
-msgstr ""
+msgstr "爆米花，放了三百年，一直没爆开。附近有人干活，微波炉就会滴滴响。"
 
 #: data/wren_lines.json:egg_microwave
 msgid "It beeps as if to say 'nearly done'. Nearly, yes."
-msgstr ""
+msgstr "它滴滴响，好像在说“快好了”。是啊，快了。"
 
 #: data/wren_lines.json:egg_wet_floor
 msgid "A warning sign. The floor has been dry a long time."
-msgstr ""
+msgstr "一块警示牌。地早就干了。"
 
 #: data/wren_lines.json:egg_wet_floor
 msgid "That sign has warned nobody for three hundred years. It never fell over."
-msgstr ""
+msgstr "那块牌子三百年没提醒到任何人。它一直没倒。"
 
 #: data/wren_lines.json:egg_wet_floor
 msgid "When the rain comes back, that sign will be right again."
-msgstr ""
+msgstr "等雨回来了，那块牌子就又说对了。"
 
 #: data/wren_lines.json:egg_camera
 msgid "It is watching you. It is counting."
-msgstr ""
+msgstr "它在看着你。它在数数。"
 
 #: data/wren_lines.json:egg_camera
 msgid "An old street camera. It counts everything that moves. For three hundred years it counted nothing."
-msgstr ""
+msgstr "一台旧的街道摄像头。会动的东西它都数。三百年里，它什么也没数到。"
 
 #: data/wren_lines.json:egg_camera
 msgid "Wave when you pass it, {name}. It has been alone a long time."
-msgstr ""
+msgstr "路过时向它挥挥手，{name}。它孤单了很久。"
 
 #: data/wren_lines.json:egg_tyre_tower
 msgid "It is still standing."
-msgstr ""
+msgstr "它还立着。"
 
 #: data/wren_lines.json:egg_tyre_tower
 msgid "Eight tyres and a duck. Someone stacked that on a dare, and it never fell."
-msgstr ""
+msgstr "八个轮胎和一只鸭子。有人打赌把它叠起来，它一直没倒。"
 
 #: data/wren_lines.json:egg_tyre_tower
 msgid "If that tower ever falls, I will be sorry."
-msgstr ""
+msgstr "那座塔要是倒了，我会难过的。"
 
 #: data/wren_lines.json:egg_odd_sock
 msgid "One sock."
-msgstr ""
+msgstr "一只袜子。"
 
 #: data/wren_lines.json:egg_odd_sock
 msgid "One sock. The Settlers never found the other one either."
-msgstr ""
+msgstr "一只袜子。另一只，定居者也一直没找到。"
 
 #: data/wren_lines.json:egg_odd_sock
 msgid "Keep it. The other one may still be out there."
-msgstr ""
+msgstr "留着吧。另一只也许还在外面。"
 
 #: data/wren_lines.json:egg_gold_cube
 msgid "Employee of the month. It is a cube."
-msgstr ""
+msgstr "本月最佳员工。是一个方块。"
 
 #: data/wren_lines.json:egg_gold_cube
 msgid "The crews voted for that cube every month. It never took a day off."
-msgstr ""
+msgstr "清洁队每个月都投票给那个方块。它一天假也没请过。"
 
 #: data/wren_lines.json:egg_gold_cube
 msgid "They were proud of their work, {name}. You can tell."
-msgstr ""
+msgstr "他们为自己的工作骄傲，{name}。看得出来。"
 
 #: data/wren_lines.json:egg_weatherman
 msgid "A forecast. It is wrong."
-msgstr ""
+msgstr "一份天气预报。是错的。"
 
 #: data/wren_lines.json:egg_weatherman
 msgid "Three hundred years of wrong forecasts. It never stopped giving them."
-msgstr ""
+msgstr "三百年的错预报。它一次也没停过。"
 
 #: data/wren_lines.json:egg_weatherman
 msgid "It says 'green, everywhere, soon'. This once, I think it is right."
-msgstr ""
+msgstr "它说“很快，到处都是绿色”。这一次，我想它说对了。"
 
 #: data/wren_lines.json:egg_potato
 msgid "A very large potato."
-msgstr ""
+msgstr "一颗很大的土豆。"
 
 #: data/wren_lines.json:egg_potato
 msgid "Best in Show. Somebody grew that with care."
-msgstr ""
+msgstr "最佳展品。有人用心种出来的。"
 
 #: data/wren_lines.json:egg_potato
 msgid "Three hundred years, and it still has its ribbon."
-msgstr ""
+msgstr "三百年了，丝带还在它身上。"
 
 #: data/wren_lines.json:egg_night_shift
 msgid "A signal. From above?"
-msgstr ""
+msgstr "一个信号。从上面来的？"
 
 #: data/wren_lines.json:egg_night_shift
 msgid "A crew on the moon, still sweeping. I did not know anyone else was still working."
-msgstr ""
+msgstr "月球上有一支清扫队，还在清扫。我不知道还有别人在干活。"
 
 #: data/wren_lines.json:egg_night_shift
 msgid "They said 'nice work'. To us. We are not alone, {name}."
-msgstr ""
+msgstr "他们说“干得漂亮”。是对我们说的。我们不是孤单的，{name}。"
 
 #: data/wren_lines.json:egg_builders_notes
 msgid "Notes. From the builders."
-msgstr ""
+msgstr "笔记。建造者留下的。"
 
 #: data/wren_lines.json:egg_builders_notes
 msgid "'Do not fix the rust.' I agree with the builders."
-msgstr ""
+msgstr "“不要修掉锈迹。”我同意建造者的话。"
 
 #: data/wren_lines.json:egg_builders_notes
 msgid "Whoever built all this cared about it. You can tell."
-msgstr ""
+msgstr "建造这一切的人很在乎它。看得出来。"
 
 #: data/wren_lines.json:egg_scarecrow
 msgid "A guard in the field."
-msgstr ""
+msgstr "田里的一名守卫。"
 
 #: data/wren_lines.json:egg_scarecrow
 msgid "A scarecrow robot, still at its post. No birds for three hundred years."
-msgstr ""
+msgstr "一台稻草人机器人，还守在岗位上。三百年没有鸟了。"
 
 #: data/wren_lines.json:egg_scarecrow
 msgid "When the birds come back, it will have work again."
-msgstr ""
+msgstr "等鸟回来了，它就又有活干了。"
 
 #: data/wren_lines.json:egg_fishing_net
 msgid "A net. A buoy."
-msgstr ""
+msgstr "一张网。一个浮标。"
 
 #: data/wren_lines.json:egg_fishing_net
 msgid "The fishers hung their nets to dry. They have been dry a long time."
-msgstr ""
+msgstr "渔民把网挂起来晾干。它们已经干了很久。"
 
 #: data/wren_lines.json:egg_fishing_net
 msgid "When the water is clean, someone will fish here again."
-msgstr ""
+msgstr "等水干净了，会有人再来这里打鱼。"
 
 #: data/wren_lines.json:egg_parking
 msgid "A parking fine. Very overdue."
-msgstr ""
+msgstr "一张停车罚单。早就过期了。"
 
 #: data/wren_lines.json:egg_parking
 msgid "Somebody fined that car for parking. The fine has grown for three hundred years."
-msgstr ""
+msgstr "有人给那辆车开了停车罚单。罚款涨了三百年。"
 
 #: data/wren_lines.json:egg_parking
 msgid "That car is not going anywhere. It would make a good planter."
-msgstr ""
+msgstr "那辆车哪儿也去不了了。它可以做个好花盆。"
 
 #: data/wren_lines.json:egg_cairn
 msgid "Stones, stacked. A path."
-msgstr ""
+msgstr "石头，叠起来的。一条路。"
 
 #: data/wren_lines.json:egg_cairn
 msgid "Every walker added a stone. Now you have added one too."
-msgstr ""
+msgstr "每个走过的人都添了一块石头。现在你也添了一块。"
 
 #: data/wren_lines.json:egg_cairn
 msgid "A cairn means someone was here, and you are on the right way."
-msgstr ""
+msgstr "石堆的意思是：有人来过，你走对了路。"
 
 #: data/wren_lines.json:egg_campfire
 msgid "Warm. That reads as warm."
-msgstr ""
+msgstr "暖的。读数显示是暖的。"
 
 #: data/wren_lines.json:egg_campfire
 msgid "A campfire. I can see it from up here. One small warm point."
-msgstr ""
+msgstr "一堆篝火。我在上面看得见。一个小小的暖点。"
 
 #: data/wren_lines.json:egg_campfire
 msgid "Sit by the fire a while, {name}. You have earned it."
-msgstr ""
+msgstr "在火边坐一会儿吧，{name}。这是你应得的。"
 
 #: data/wren_lines.json:egg_back_in_five
 msgid "'Back in five.'"
-msgstr ""
+msgstr "“5 分钟后回来。”"
 
 #: data/wren_lines.json:egg_back_in_five
 msgid "'Back in five minutes.' I have waited longer than that for my crew, too."
-msgstr ""
+msgstr "“5 分钟后回来。”我等我的伙伴们，也等得比这久。"
 
 #: data/wren_lines.json:egg_back_in_five
 msgid "They did not come back in five minutes. We came back in the end. That counts."
-msgstr ""
+msgstr "他们没有在五分钟后回来。最后是我们回来了。这也算数。"
 
 #: data/wren_lines.json:ark_wave
 msgid "...seed ark... wave... complete..."
@@ -15681,31 +15681,31 @@ msgstr "Verdance 的每个角落，在废料下都有自己的颜色。我们来
 
 #: data/wren_lines.json:outpost_repaired
 msgid "A light came on, far out. That was you."
-msgstr ""
+msgstr "很远的地方亮起了一盏灯。那是你点亮的。"
 
 #: data/wren_lines.json:outpost_repaired
 msgid "An outpost scale is working again. Your Haul Bugs have a shorter way now."
-msgstr ""
+msgstr "一座前哨站的秤又能用了。你的 Haul Bug 可以少走些路了。"
 
 #: data/wren_lines.json:outpost_repaired
 msgid "An outpost is lit again. I watched those lights go out, one by one."
-msgstr ""
+msgstr "一座前哨站又亮了。我看着那些灯一盏一盏熄灭。"
 
 #: data/wren_lines.json:outpost_repaired
 msgid "Every outpost you repair brings the far ground closer."
-msgstr ""
+msgstr "你每修好一座前哨站，远处的土地就近了一些。"
 
 #: data/wren_lines.json:outpost_upgraded
 msgid "The outpost is stronger now."
-msgstr ""
+msgstr "前哨站更强了。"
 
 #: data/wren_lines.json:outpost_upgraded
 msgid "The outpost is upgraded. Bales weigh in for more there."
-msgstr ""
+msgstr "前哨站升级了。捆包在那里称出来更值钱。"
 
 #: data/wren_lines.json:outpost_upgraded
 msgid "That outpost is growing into a small base. Good."
-msgstr ""
+msgstr "那座前哨站正在长成一座小基地。很好。"
 
 #: data/wren_lines.json:frontier_dust_flats
 msgid "...hot... so much sand... Lumi?"
