@@ -519,6 +519,8 @@ func _build_water() -> void:
 	water.setup_globe(so.globe)
 	if DevHooks.has("lake-view"):  # [v4world] dev: Lumi on a lake shore (water look renders)
 		SphereWater.dev_view(so)
+	if DevHooks.has("sea-view"):  # [water] sea-view: dev, Lumi on the sea shore by Garden Row (tools/sea_view.gd)
+		load("res://tools/sea_view.gd").call("run", so)
 	if DevHooks.has("water-report"):
 		get_tree().create_timer(DevHooks.get_f("water-report", 6.0)).timeout.connect(func() -> void:
 			print("[water] %d lake cells shown, %d fish" % [water.count(), water.fish_count()]))
