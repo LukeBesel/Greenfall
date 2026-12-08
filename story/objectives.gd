@@ -77,6 +77,9 @@ func _ready() -> void:
 	add_child(focus_outline)
 	waypoint = Waypoint.new()
 	waypoint.world = world
+	# [beam] The pause menu pauses the tree: a paused beam kept its last frame on screen behind the
+	# menu. Running always, it sees the menu (world.any_modal_open) and fades like for any other.
+	waypoint.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(waypoint)
 	if not GameState.flags.get("onboard_brief", false) and _veteran():
 		GameState.flags["onboard_brief"] = true  # an older save: no brief, no toasts for the backlog
@@ -558,7 +561,7 @@ func _process(delta: float) -> void:
 		_t -= delta
 		if _t <= 0.0:
 			_t = REFRESH_S
-			waypoint.set_target(waypoint_target())
+			waypoint.set_target(null if guide_off() else waypoint_target())
 		return
 	_explain_signal()
 	_narrate()  # [v2guide]
@@ -580,7 +583,7 @@ func _process(delta: float) -> void:
 	if sf != "" and _hold <= 0.0 and not GameState.flags.get(sf, false):
 		GameState.flags[sf] = true
 	situation = situation_hint(REFRESH_S)  # [v3clear]
-	waypoint.set_target(waypoint_target())
+	waypoint.set_target(null if guide_off() else waypoint_target())
 	if def.is_empty() or _hold > 0.0:
 		_set_hex(-1)
 		return
@@ -967,14 +970,15 @@ const BENCH_STATS: Array[String] = ["upgrades_bought", "robots_built", "research
 	"decor_placed", "decor_kinds", "decor_charm_best", "greenhouses_built", "water_tanks", "heaters_placed", "drive_tier", "robots_retired", "radio_plays"]
 ## [v9d] Goal stats done at a yard build: the beam stands on it (they pointed at the bench before).
 const YARD_STATS: Dictionary = {"radio_plays": "radio", "robots_retired": "nursery", "builder_parts_fitted": "locker", "builder_full_custom": "locker"}
-const DEPOT_STATS: Array[String] = ["cubes_cashed", "junk_dumps", "robot_bales", "bales_recycled"]
+const DEPOT_STATS: Array[String] = ["cubes_cashed", "junk_dumps"]
 const HEX_STATS: Array[String] = ["hexes_cleaned", "junk_scooped", "cubes_made", "perfect_cubes", "hexes_restored", "hexes_thawed",
 	"plants_planted", "plants_bloomed", "garden_stipend", "eggs_found", "cats_petted"]
 ## [clarity] Goal stats with no place to walk to (a cat, a perfect bale, clean air, curiosities,
 ## decorations set down in Garden Mode): no beam and no hex outline. They outlined a dirty hex or
 ## pointed at the bench, which said "clean this" / "buy here" for a goal that is neither; the
 ## card's why line says how.
-const NO_PLACE_STATS: Array[String] = ["cats_petted", "perfect_cubes", "air_filtered", "eggs_found", "decor_placed", "decor_kinds",
+## [beam] "Robots press N bales": the robots do it wherever they work; the beam stood on the scale.
+const NO_PLACE_STATS: Array[String] = ["robot_bales", "cats_petted", "perfect_cubes", "air_filtered", "eggs_found", "decor_placed", "decor_kinds",
 	"decor_charm_best", "heirloom_levels"]
 
 
@@ -1040,7 +1044,7 @@ func step_target(def: Dictionary) -> Dictionary:
 					out["to"] = "hex"
 			_:
 				out["to"] = "bench"
-		return _resolve(out)
+		return _resolve(_earn_first(def, out))
 	match typ:
 		"upgrade":
 			out = {"to": "bench", "row": ["patch", key]}
@@ -1050,6 +1054,8 @@ func step_target(def: Dictionary) -> Dictionary:
 			out = {"to": "bench", "row": ["research", key]}
 		"hub_level", "bases_l5", "frontier_base":
 			out = {"to": "bench", "row": ["patch", "hub_level"]}
+			if str(def.get("hub", "")) == "second":
+				out = _second_base_target(int(def.get("target", 3)))
 		"districts":  # [v5play] "Launch the rocket onward": the beam stands on the rocket (base level 5 builds it)
 			var so: Variant = world.get("orbit")
 			var spot: Variant = (so as SliceOrbit).sites.rocket_spot if so is SliceOrbit and (so as SliceOrbit).sites != null else null
@@ -1081,6 +1087,12 @@ func step_target(def: Dictionary) -> Dictionary:
 				out = _grow_target(HexLevels.MAX_LEVEL)
 			elif key in YARD_STATS and _yard_point(str(YARD_STATS[key])) is Vector3:  # [v9d] the radio, nursery and locker stand in the yard, not at the bench
 				out = {"to": "place", "pos": _yard_point(str(YARD_STATS[key])), "row": []}
+			elif key == "bales_recycled":  # [beam] at the Recycler's feed plate (it stood on the scale), else build one
+				var stn: Stations = Stations.of(world)
+				if stn and stn.recycler and stn.recycler.is_inside_tree():
+					out = {"to": "place", "pos": stn.recycler.to_global(Recycler.PAD_LOCAL), "row": []}
+				else:
+					out = {"to": "bench", "row": ["build", "recycler"]}
 			elif key in DEPOT_STATS:
 				out["to"] = "depot" if key != "cubes_cashed" or (p and not p.carried.is_empty()) else "hex"
 			elif key in BENCH_STATS:
@@ -1094,7 +1106,34 @@ func step_target(def: Dictionary) -> Dictionary:
 				out["to"] = "hex"
 		_:
 			out["to"] = "hex"
-	return _resolve(out)
+	return _resolve(_earn_first(def, out))
+
+
+## [beam] A step paid at the bench (or the Bot Bay) whose price can't be paid yet: the beam goes out
+## to the junk to earn it, the bench row stays the step's (the card's chips say what is missing).
+## "Rebuild the base to level 2", the rocket's Mk II and the goals' upgrades, base levels and robots
+## pointed at the bench while it could only say no; the early steps already did this one by one.
+func _earn_first(def: Dictionary, out: Dictionary) -> Dictionary:
+	if str(out.get("to", "")) != "bench" or def.is_empty() or str(def.get("id", "")) != str(current().get("id", "")):
+		return out
+	var pr: Dictionary = _step_price()
+	if not pr.is_empty() and not GameState.can_afford_all(pr):
+		out["to"] = "hex"
+	return out
+
+
+## [beam] "Fix up the new base to level N": a far base grows by cleaning its own ground
+## (HubPurpose._update_levels), not at the home bench, where the beam stood. At a woken far base
+## still below N: its hexes; anywhere else: the rocket there.
+func _second_base_target(level: int) -> Dictionary:
+	var os_: OrbitSites = OrbitSites.of(world) if world else null
+	if os_ == null or os_.purpose == null:
+		return {"to": "hex", "row": []}
+	var site: int = os_.purpose.site
+	if site > 0 and HubPlan.woken(site) and site < os_.sm.levels.size() and os_.sm.levels[site] < level:
+		return {"to": "hex", "row": []}
+	var r: Variant = away_rocket() if away_rocket() is Vector3 else os_.purpose.goal_target("rocket")
+	return {"to": "place", "pos": r, "row": []} if r is Vector3 else {"to": "hex", "row": []}
 
 
 ## [v9d] Planting goals: the nearest clean land hex whose level is still under `below` (a place
@@ -1207,12 +1246,37 @@ func waypoint_target() -> Variant:
 	return pos
 
 
+## [beam] Owner, 8 Dec: the beam points only when there is a mission to walk to. Nothing to walk
+## to while the rocket flies or is about to (its list open, the launch), while the finale, the
+## credits or the end card are up: the beam stood in the sky through the flight and over the list.
+## (Menus, the bench and the map: Waypoint itself hides through world.any_modal_open and the HUD.)
+func guide_off() -> bool:
+	if world == null:
+		return true
+	var os_: OrbitSites = OrbitSites.of(world)
+	if os_ and ((os_.hop and os_.hop.flying) or (os_.picker and os_.picker.is_open)):
+		return true
+	if world.get("launching") == true or BloomFinale.playing:
+		return true
+	var hd: HomewardDirector = HomewardDirector.of(world)
+	if hd and hd.tbc and hd.tbc.is_open:
+		return true
+	for n: Node in world.get_children():
+		if n is CreditsRoll:
+			return true
+	return false
+
+
 ## [v10guide] Critic 5 (the trail ran to the next dirty hex while the card said "Carry your bale
 ## to the scale"; after Continue the beam stood on the bench): when the card's situation line names
 ## a place, the beam stands there: [pos], or [] when the line names no place and the step's own
 ## target holds. Away from home with a rocket, a place at home is reached by the rocket.
 func situation_target() -> Array:
 	if situation == "" or situation_to == "":
+		return []
+	# [beam] "Too heavy. Upgrade Lift at the bench.": the bench only when the next Lift can be paid;
+	# else the step's own target holds (it sent a player with no cubes to a bench that says no).
+	if situation_to == "bench" and not GameState.can_afford("cubes", Economy.upgrade_cost("lift_strength")):
 		return []
 	match situation_to:
 		"home":
@@ -1572,6 +1636,12 @@ func _arc_beam(def: Dictionary, key: String) -> Variant:
 			return bt if bt is Vector3 else "hex"
 		var lm: Variant = os_.purpose.goal_target("landmark")
 		if lm is Vector3:
+			# [beam] Short of the wake's price the landmark refuses E: go and earn first, as every
+			# other step with a price does (the beam stood on the landmark with the card saying
+			# "Need N more cubes").
+			var wp: Dictionary = _step_price()
+			if not wp.is_empty() and not GameState.can_afford_all(wp):
+				return "hex"
 			return lm
 	var price: Dictionary = _step_price()
 	if not price.is_empty() and not GameState.can_afford_all(price):
