@@ -4757,7 +4757,7 @@ msgstr "du sol autour de tes bases est propre"
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "de la planète reconquis  ·  %s sur %s hexagones de terre"
 
-#: ui/goals_panel.gd:231 ui/list_detail.gd:509 ui/objective_card.gd:358
+#: ui/goals_panel.gd:231 ui/list_detail.gd:509 ui/objective_card.gd:360
 msgid "DONE"
 msgstr "FAIT"
 
@@ -14546,16 +14546,16 @@ msgid "Wake the Tall Stack. Its tanks still hold fuel for the rocket."
 msgstr "Réveille la Grande cheminée. Ses réservoirs gardent encore du carburant pour la fusée."
 
 #: data/story_reasons.json:goal_reasons
-msgid "Six bases are awake. Help their crews clean the land between them."
-msgstr "Six bases sont réveillées. Aide leurs équipes à nettoyer la terre entre elles."
+msgid "The more ground is clean, the more the crews can keep clean without you."
+msgstr "Plus le sol est propre, plus les équipes peuvent le garder propre sans toi."
 
 #: data/story_reasons.json:goal_reasons
-msgid "The air is clearing over the towns. Keep the crews busy."
-msgstr "L'air s'éclaircit au-dessus des villes. Garde les équipes au travail."
+msgid "Green is spreading between the towns. The Cradle can see it from up here."
+msgstr "Le vert gagne entre les villes. La Cradle le voit d'ici, là-haut."
 
 #: data/story_reasons.json:goal_reasons
-msgid "A quarter clean, and the robots can keep it going. Then we fly on."
-msgstr "Un quart propre, et les robots continueront. Ensuite, on repart."
+msgid "A quarter clean, and Verdance can look after itself. Then we fly on."
+msgstr "Un quart propre, et Verdance pourra veiller sur elle-même. Ensuite, on repart."
 
 #: data/story_reasons.json:goal_reasons
 msgid "A strong second base keeps its side of Verdance clean."
@@ -16757,6 +16757,15 @@ msgstr "Ce portique a mis à la casse la flotte minière quand l'argent a manqu�
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Un monde de rouille, vert. Les vieilles grues ont des fleurs à leurs pieds. Les comptes sont clos, {name}. Nous les avons équilibrés."
+
+#~ msgid "Six bases are awake. Help their crews clean the land between them."
+#~ msgstr "Six bases sont réveillées. Aide leurs équipes à nettoyer la terre entre elles."
+
+#~ msgid "The air is clearing over the towns. Keep the crews busy."
+#~ msgstr "L'air s'éclaircit au-dessus des villes. Garde les équipes au travail."
+
+#~ msgid "A quarter clean, and the robots can keep it going. Then we fly on."
+#~ msgstr "Un quart propre, et les robots continueront. Ensuite, on repart."
 
 #~ msgid "+%s seeds"
 #~ msgstr "+%s graines"

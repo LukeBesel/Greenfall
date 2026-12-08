@@ -4741,7 +4741,7 @@ msgstr "基地周围的土地已清理干净"
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "的星球已收复  ·  %s / %s 个陆地六角格"
 
-#: ui/goals_panel.gd:231 ui/list_detail.gd:509 ui/objective_card.gd:358
+#: ui/goals_panel.gd:231 ui/list_detail.gd:509 ui/objective_card.gd:360
 msgid "DONE"
 msgstr "完成"
 
@@ -14529,16 +14529,16 @@ msgid "Wake the Tall Stack. Its tanks still hold fuel for the rocket."
 msgstr "唤醒高烟囱。它的储罐里还有给火箭用的燃料。"
 
 #: data/story_reasons.json:goal_reasons
-msgid "Six bases are awake. Help their crews clean the land between them."
-msgstr "六座基地都醒了。帮它们的机器人清理基地之间的土地。"
+msgid "The more ground is clean, the more the crews can keep clean without you."
+msgstr "干净的地越多，机器人们不靠你也能守住的地方就越多。"
 
 #: data/story_reasons.json:goal_reasons
-msgid "The air is clearing over the towns. Keep the crews busy."
-msgstr "城镇上空的空气正在变清。让机器人们继续干活。"
+msgid "Green is spreading between the towns. The Cradle can see it from up here."
+msgstr "绿色正在城镇之间蔓延。Cradle号从上面就能看到。"
 
 #: data/story_reasons.json:goal_reasons
-msgid "A quarter clean, and the robots can keep it going. Then we fly on."
-msgstr "清理完四分之一，机器人就能接着干。然后我们继续飞。"
+msgid "A quarter clean, and Verdance can look after itself. Then we fly on."
+msgstr "清理完四分之一，Verdance就能照顾好自己。然后我们继续飞。"
 
 #: data/story_reasons.json:goal_reasons
 msgid "A strong second base keeps its side of Verdance clean."
@@ -16740,6 +16740,15 @@ msgstr "资金耗尽时，那座龙门吊把采矿船队拆成了废铁。方舟
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了，{name}。我们把它平了。"
+
+#~ msgid "Six bases are awake. Help their crews clean the land between them."
+#~ msgstr "六座基地都醒了。帮它们的机器人清理基地之间的土地。"
+
+#~ msgid "The air is clearing over the towns. Keep the crews busy."
+#~ msgstr "城镇上空的空气正在变清。让机器人们继续干活。"
+
+#~ msgid "A quarter clean, and the robots can keep it going. Then we fly on."
+#~ msgstr "清理完四分之一，机器人就能接着干。然后我们继续飞。"
 
 #~ msgid "+%s seeds"
 #~ msgstr "+%s 种子"

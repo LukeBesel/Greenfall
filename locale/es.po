@@ -4757,7 +4757,7 @@ msgstr "del suelo alrededor de tus bases está limpio"
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "del planeta recuperado  ·  %s de %s hexágonos de tierra"
 
-#: ui/goals_panel.gd:231 ui/list_detail.gd:509 ui/objective_card.gd:358
+#: ui/goals_panel.gd:231 ui/list_detail.gd:509 ui/objective_card.gd:360
 msgid "DONE"
 msgstr "HECHO"
 
@@ -14546,16 +14546,16 @@ msgid "Wake the Tall Stack. Its tanks still hold fuel for the rocket."
 msgstr "Despierta la Chimenea alta. Sus tanques aún tienen combustible para el cohete."
 
 #: data/story_reasons.json:goal_reasons
-msgid "Six bases are awake. Help their crews clean the land between them."
-msgstr "Seis bases están despiertas. Ayuda a sus equipos a limpiar la tierra entre ellas."
+msgid "The more ground is clean, the more the crews can keep clean without you."
+msgstr "Cuanto más suelo limpio, más pueden mantener limpio los equipos sin ti."
 
 #: data/story_reasons.json:goal_reasons
-msgid "The air is clearing over the towns. Keep the crews busy."
-msgstr "El aire se aclara sobre los pueblos. Mantén ocupados a los equipos."
+msgid "Green is spreading between the towns. The Cradle can see it from up here."
+msgstr "El verde se extiende entre los pueblos. La Cradle lo ve desde aquí arriba."
 
 #: data/story_reasons.json:goal_reasons
-msgid "A quarter clean, and the robots can keep it going. Then we fly on."
-msgstr "Una cuarta parte limpia, y los robots seguirán solos. Luego seguimos volando."
+msgid "A quarter clean, and Verdance can look after itself. Then we fly on."
+msgstr "Una cuarta parte limpia, y Verdance podrá cuidarse sola. Luego seguimos volando."
 
 #: data/story_reasons.json:goal_reasons
 msgid "A strong second base keeps its side of Verdance clean."
@@ -16757,6 +16757,15 @@ msgstr "Ese pórtico desguazó la flota minera cuando se acabó el dinero. El ar
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Un mundo de óxido, verde. Las viejas grúas tienen flores a sus pies. Las cuentas están cerradas, {name}. Las hemos cuadrado."
+
+#~ msgid "Six bases are awake. Help their crews clean the land between them."
+#~ msgstr "Seis bases están despiertas. Ayuda a sus equipos a limpiar la tierra entre ellas."
+
+#~ msgid "The air is clearing over the towns. Keep the crews busy."
+#~ msgstr "El aire se aclara sobre los pueblos. Mantén ocupados a los equipos."
+
+#~ msgid "A quarter clean, and the robots can keep it going. Then we fly on."
+#~ msgstr "Una cuarta parte limpia, y los robots seguirán solos. Luego seguimos volando."
 
 #~ msgid "+%s seeds"
 #~ msgstr "+%s semillas"
