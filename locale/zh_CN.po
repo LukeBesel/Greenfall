@@ -405,7 +405,7 @@ msgstr "最高等级"
 msgid "Needs the Rocket Cargo research"
 msgstr "需要研究“火箭货运”"
 
-#: automation/rocket_tiers.gd:62 systems/homeward.gd:596
+#: automation/rocket_tiers.gd:62 systems/homeward.gd:610
 msgid "Not enough cubes or parts"
 msgstr "方块或零件不足"
 
@@ -654,31 +654,31 @@ msgstr "按  {open_globe}  看看星球有多少已经干净"
 msgid "Your robot cleaned a hex! It counts: %d / %d"
 msgstr "你的机器人清理了一个六边形！也算数：%d / %d"
 
-#: planet/sites/far_yard.gd:93 data/workbench.json:tiers[0].name
+#: planet/sites/far_yard.gd:97 data/workbench.json:tiers[0].name
 msgid "Workbench"
 msgstr "工作台"
 
-#: planet/sites/far_yard.gd:95 data/camp.json:builds.locker.name
+#: planet/sites/far_yard.gd:99 data/camp.json:builds.locker.name
 msgid "Locker"
 msgstr "储物柜"
 
-#: planet/sites/far_yard.gd:97 data/camp.json:builds.bot_bay.name data/workbench.json:tiers[1].name
+#: planet/sites/far_yard.gd:101 data/camp.json:builds.bot_bay.name data/workbench.json:tiers[1].name
 msgid "Bot Bay"
 msgstr "机器人舱"
 
-#: planet/sites/far_yard.gd:279 systems/camp/locker_cabinet.gd:45 tools/ui_audit_run.gd:223
+#: planet/sites/far_yard.gd:286 systems/camp/locker_cabinet.gd:45 tools/ui_audit_run.gd:223
 msgid "E   open locker"
 msgstr "E   打开储物柜"
 
-#: planet/sites/far_yard.gd:281
+#: planet/sites/far_yard.gd:288
 msgid "E   Build here: %s  (%s)"
 msgstr "E   在这里建造：%s  (%s)"
 
-#: planet/sites/far_yard.gd:302
+#: planet/sites/far_yard.gd:309
 msgid "Building it needs %s."
 msgstr "建造它需要 %s。"
 
-#: planet/sites/far_yard.gd:315
+#: planet/sites/far_yard.gd:322
 msgid "Built: %s. It is this base's own."
 msgstr "建好了：%s。它属于这座基地。"
 
@@ -827,11 +827,11 @@ msgstr "%s   基地 %d/%d"
 msgid "Restored. Next: take the rocket to %s."
 msgstr "已修复。下一步：乘火箭前往 %s。"
 
-#: planet/sites/hub_purpose.gd:545
+#: planet/sites/hub_purpose.gd:548
 msgid "All %d bases stand. Build the drive at the rocket."
 msgstr "%d 个基地都立起来了。到火箭那里造推进器吧。"
 
-#: planet/sites/hub_purpose.gd:778
+#: planet/sites/hub_purpose.gd:781
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
@@ -1557,19 +1557,19 @@ msgstr[0] "%d 台机器人在这里工作"
 msgid "%s, about %d hexes an hour"
 msgstr "%s，每小时约 %d 个六角格"
 
-#: robots/sphere/crew_talk.gd:156
-msgid "While you were away, your robots here cleaned %d hex."
-msgid_plural "While you were away, your robots here cleaned %d hexes."
-msgstr[0] "你不在的时候，这里的机器人清理了 %d 个六角格。"
-
-#: robots/sphere/crew_talk.gd:158
-msgid "While you were away, your robots here earned %s cubes."
-msgstr "你不在的时候，这里的机器人赚了 %s 个方块。"
+#: robots/sphere/crew_talk.gd:157
+msgid "Your robots here cleaned %d hex."
+msgid_plural "Your robots here cleaned %d hexes."
+msgstr[0] "这里的机器人清理了 %d 个六角格。"
 
 #: robots/sphere/crew_talk.gd:159
-msgid "While you were away, your robots here cleaned %d hex and earned %s cubes."
-msgid_plural "While you were away, your robots here cleaned %d hexes and earned %s cubes."
-msgstr[0] "你不在的时候，这里的机器人清理了 %d 个六角格，赚了 %s 个方块。"
+msgid "Your robots here earned %s cubes."
+msgstr "这里的机器人赚了 %s 个方块。"
+
+#: robots/sphere/crew_talk.gd:160
+msgid "Your robots here cleaned %d hex and earned %s cubes."
+msgid_plural "Your robots here cleaned %d hexes and earned %s cubes."
+msgstr[0] "这里的机器人清理了 %d 个六角格，赚了 %s 个方块。"
 
 #: robots/sphere/sphere_fleet.gd:57
 msgid "%s %s assembled. It looks around, then gets to work."
@@ -2103,7 +2103,7 @@ msgstr "目标完成  ·  %s"
 msgid "Baler in! Fill your chest, then press [%s] for a bale."
 msgstr "打包机装好了！装满箱子，然后按 [%s] 打包。"
 
-#: story/objectives.gd:1072 story/objectives.gd:1308 tools/walk_opening.gd:1040
+#: story/objectives.gd:1072 story/objectives.gd:1310 tools/walk_opening.gd:1040
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "你的胸舱满了。按 [%s] 压一个捆包。"
 
@@ -2115,43 +2115,43 @@ msgstr "你的探测器发现附近埋着一个机器人零件。跟着“埋藏
 msgid "A part is buried nearby! Walk toward it until it beeps, then dig it up."
 msgstr "附近埋着一个零件！朝它走，听到哔哔声就把它挖出来。"
 
-#: story/objectives.gd:1309
+#: story/objectives.gd:1311
 msgid "Your chest is full. Bring it to the bin."
 msgstr "你的胸舱满了。带到垃圾桶去。"
 
-#: story/objectives.gd:1326 story/objectives.gd:1350
+#: story/objectives.gd:1328 story/objectives.gd:1352
 msgid "Too heavy. Upgrade Lift at the bench."
 msgstr "太重了。去工作台升级举升力。"
 
-#: story/objectives.gd:1337
+#: story/objectives.gd:1339
 msgid "Your chest is full. Follow the beam to this base's bin."
 msgstr "你的储物舱满了。跟着光束去这个基地的垃圾桶。"
 
-#: story/objectives.gd:1337
+#: story/objectives.gd:1339
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "你的胸舱满了。回家吧：垃圾桶就在高高的烟柱下面。"
 
-#: story/objectives.gd:1343 tools/walk_travel.gd:364
+#: story/objectives.gd:1345 tools/walk_travel.gd:364
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "把垃圾块搬到这个基地垃圾桶旁的秤上。"
 
-#: story/objectives.gd:1344
+#: story/objectives.gd:1346
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "把捆包搬回家：秤就在高高的烟柱下面。"
 
-#: story/objectives.gd:1344
+#: story/objectives.gd:1346
 msgid "Carry your bale to the scale by the bin."
 msgstr "把捆包搬到垃圾桶旁边的秤上。"
 
-#: story/objectives.gd:1360
+#: story/objectives.gd:1362
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "火箭停在发射台上。目的地列表的第一项就是家。"
 
-#: story/objectives.gd:1361
+#: story/objectives.gd:1363
 msgid "Head home: follow the beam to the tall smoke."
 msgstr "回家吧：跟着光柱走到高高的烟柱那里。"
 
-#: story/objectives.gd:1372
+#: story/objectives.gd:1374
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "这里没有东西可捡。走到垃圾更多的地方去。"
 
@@ -2654,95 +2654,95 @@ msgstr "原来是这个信号：一个藏着稀有零件的储藏点。%s"
 msgid "The signal faded. The part is still down there; the detector will find it."
 msgstr "信号消失了。零件还在下面；探测器会找到它的。"
 
-#: systems/homeward.gd:187
+#: systems/homeward.gd:201
 msgid "Wake %d old stations on %s to level %d (%d so far)"
 msgstr "唤醒 %d 座旧站点(%s)到 %d 级(已完成 %d 座)"
 
-#: systems/homeward.gd:189
+#: systems/homeward.gd:203
 msgid "Restore %s to %d%% (%d%%) or get a base to level %d"
 msgstr "将 %s 恢复到 %d%%（%d%%），或把一座基地升到 %d 级"
 
-#: systems/homeward.gd:190
+#: systems/homeward.gd:204
 msgid "Restore %s to %d%% (%d%%)"
 msgstr "将 %s 恢复到 %d%%（%d%%）"
 
-#: systems/homeward.gd:197
+#: systems/homeward.gd:211
 msgid "Restore another planet to %d%% (best %d%%)"
 msgstr "将另一颗星球恢复到 %d%%（最高 %d%%）"
 
-#: systems/homeward.gd:286
+#: systems/homeward.gd:300
 msgid "Needs %s: found on %s"
 msgstr "需要 %s：在 %s 上找到"
 
-#: systems/homeward.gd:431
+#: systems/homeward.gd:445
 msgid "New tech: %s. %s"
 msgstr "新技术：%s。%s"
 
-#: systems/homeward.gd:484
+#: systems/homeward.gd:498
 msgid "Needs the %s drive"
 msgstr "需要 %s 推进器"
 
-#: systems/homeward.gd:486
+#: systems/homeward.gd:500
 msgid "No chart yet: restore %s to %d%%"
 msgstr "还没有星图：把 %s 恢复到 %d%%"
 
-#: systems/homeward.gd:580
+#: systems/homeward.gd:594
 msgid "The Homeward rocket is built"
 msgstr "归乡火箭已建成"
 
-#: systems/homeward.gd:583 systems/museum.gd:117
+#: systems/homeward.gd:597 systems/museum.gd:117
 msgid "The Cradle has to answer first (Cradle Returns)"
 msgstr "Cradle 号得先回应（Cradle号归来）"
 
-#: systems/homeward.gd:588
+#: systems/homeward.gd:602
 msgid "Needs full fuel and power. %s"
 msgstr "需要燃料和能量都满。%s"
 
-#: systems/homeward.gd:590
+#: systems/homeward.gd:604
 msgid "Needs %d planet relics (%d)"
 msgstr "需要 %d 件星球遗物（%d）"
 
-#: systems/homeward.gd:592
+#: systems/homeward.gd:606
 msgid "Restore every planet first (%d%%)"
 msgstr "先恢复每一个星球（%d%%）"
 
-#: systems/homeward.gd:594
+#: systems/homeward.gd:608
 msgid "Build it at Verdance's Cradle Returns"
 msgstr "在 Verdance 的 Cradle号归来建造"
 
-#: systems/homeward.gd:610
+#: systems/homeward.gd:624
 msgid "Rocket drive built: %s."
 msgstr "火箭推进器已建成：%s。"
 
-#: systems/homeward_director.gd:337
+#: systems/homeward_director.gd:415
 msgid "Intercepted: %s"
 msgstr "截获：%s"
 
-#: systems/homeward_director.gd:352
+#: systems/homeward_director.gd:430
 msgid "%s: %s"
 msgstr "%s：%s"
 
-#: systems/homeward_director.gd:362
+#: systems/homeward_director.gd:440
 msgid "%s is restored. System: %d%%."
 msgstr "%s 已恢复。星系：%d%%。"
 
-#: systems/homeward_director.gd:365
+#: systems/homeward_director.gd:443
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "遗物：%s。传家宝选择 +1（方舟舰桥）。"
 
-#: systems/homeward_director.gd:373
+#: systems/homeward_director.gd:451
 msgid "Every planet in the system is alive. The Settlers will wake to five green worlds."
 msgstr "星系里的每个星球都活过来了。定居者醒来时会看到五个绿色的世界。"
 
-#: systems/homeward_director.gd:569
+#: systems/homeward_director.gd:647
 msgid "E   launch home"
 msgstr "E   发射回家"
 
-#: systems/homeward_director.gd:569
+#: systems/homeward_director.gd:647
 msgid "E   plant the last seed"
 msgstr "E   种下最后一颗种子"
 
-#: systems/homeward_director.gd:580
+#: systems/homeward_director.gd:658
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "最后一颗种子已经入土。一切就绪。在这里再按一次 {interact} 就能发射回家。"
 
@@ -11426,25 +11426,13 @@ msgstr "Anvil"
 msgid "Coming in a future update"
 msgstr "将在后续更新中推出"
 
-#: data/homeward.json:closed.drive_lines
-msgid "The drive is ready, Lumi. But we can't reach Ochre yet. Its sky is still full of dust."
-msgstr "引擎准备好了，Lumi。可我们还到不了 Ochre，那里的天空还满是尘土。"
-
-#: data/homeward.json:closed.drive_lines
-msgid "So we stay a while. Every town we clean makes Verdance greener for the Settlers."
-msgstr "所以我们先留下来。每清理一座小镇，Verdance 就为定居者们变得更绿一点。"
-
-#: data/homeward.json:closed.toast
-msgid "To be continued: the trip to Ochre comes in a future update. Keep restoring Verdance!"
-msgstr "未完待续：前往 Ochre 的旅程将在后续更新中推出。继续让 Verdance 恢复生机吧！"
-
 #: data/homeward.json:closed.card.title
-msgid "To be continued"
-msgstr "未完待续"
+msgid "Verdance is awake"
+msgstr "维丹斯醒来了"
 
 #: data/homeward.json:closed.card.line
-msgid "Your robots keep cleaning while you wait. Stay as long as you like and keep making Verdance green."
-msgstr "等待的时候，你的机器人会继续清理。想待多久就待多久，继续让 Verdance 变绿吧。"
+msgid "All six bases stand, and the planet is turning green again. Stay as long as you like and keep cleaning."
+msgstr "六座基地都立起来了，星球正在重新变绿。想待多久就待多久，继续打扫吧。"
 
 #: data/homeward.json:closed.card.hint
 msgid "{interact}  continue"
@@ -16660,6 +16648,30 @@ msgstr "资金耗尽时，那座龙门吊把采矿船队拆成了废铁。方舟
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了，{name}。我们把它平了。"
+
+#~ msgid "While you were away, your robots here cleaned %d hex."
+#~ msgstr[0] "你不在的时候，这里的机器人清理了 %d 个六角格。"
+
+#~ msgid "While you were away, your robots here earned %s cubes."
+#~ msgstr "你不在的时候，这里的机器人赚了 %s 个方块。"
+
+#~ msgid "While you were away, your robots here cleaned %d hex and earned %s cubes."
+#~ msgstr[0] "你不在的时候，这里的机器人清理了 %d 个六角格，赚了 %s 个方块。"
+
+#~ msgid "The drive is ready, Lumi. But we can't reach Ochre yet. Its sky is still full of dust."
+#~ msgstr "引擎准备好了，Lumi。可我们还到不了 Ochre，那里的天空还满是尘土。"
+
+#~ msgid "So we stay a while. Every town we clean makes Verdance greener for the Settlers."
+#~ msgstr "所以我们先留下来。每清理一座小镇，Verdance 就为定居者们变得更绿一点。"
+
+#~ msgid "To be continued: the trip to Ochre comes in a future update. Keep restoring Verdance!"
+#~ msgstr "未完待续：前往 Ochre 的旅程将在后续更新中推出。继续让 Verdance 恢复生机吧！"
+
+#~ msgid "To be continued"
+#~ msgstr "未完待续"
+
+#~ msgid "Your robots keep cleaning while you wait. Stay as long as you like and keep making Verdance green."
+#~ msgstr "等待的时候，你的机器人会继续清理。想待多久就待多久，继续让 Verdance 变绿吧。"
 
 #~ msgid "While you were away, your robots earned %s cubes."
 #~ msgstr "你不在的时候，机器人赚了 %s 个方块。"

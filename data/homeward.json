@@ -32,13 +32,10 @@
   "closed": {
     "_doc": "[v7play] Release gate. A planet with \"open\": false (above) is not built for this release: the system map shows it with map_line, no launch goes there, the goals in hide_goals leave the chain and the Codex hides the achievements in hide_achievements and the workbench the builds in hide_builds (the Telescope: it watches crews on other worlds; one already built stays) while the next planet is closed, and when the Mk V drive is built WREN says drive_lines and the toast shows instead of the usual drive lines; when she is done the card (ui/to_be_continued.gd) shows once per save: card.title, the home meter (data/story_arc.json), card.line, card.hint. To open a planet, set its \"open\" to true (or delete the key). Dev: --open-planets opens them all.",
     "map_line": "Coming in a future update",
-    "drive_lines": [
-      "The drive is ready, Lumi. But we can't reach Ochre yet. Its sky is still full of dust.",
-      "So we stay a while. Every town we clean makes Verdance greener for the Settlers."
-    ],
-    "toast": "To be continued: the trip to Ochre comes in a future update. Keep restoring Verdance!",
-    "hide_goals": ["home_land_1", "home_restore_2", "home_drive_6", "home_restore_4", "home_restore_5", "home_drive_7", "home_last_seed", "home_launch", "ark_1", "ark_3", "late_ark_5", "late_bridge", "late_heirloom_1", "late_heirloom_10", "late_world_1", "late_world_2"],
-    "card": {"title": "To be continued", "line": "Your robots keep cleaning while you wait. Stay as long as you like and keep making Verdance green.", "hint": "{interact}  continue"},
+    "drive_lines": [],
+    "toast": "",
+    "hide_goals": ["home_drive_5", "home_land_1", "home_restore_2", "home_drive_6", "home_restore_4", "home_restore_5", "home_drive_7", "home_last_seed", "home_launch", "ark_1", "ark_3", "late_ark_5", "late_bridge", "late_heirloom_1", "late_heirloom_10", "late_world_1", "late_world_2"],
+    "card": {"title": "Verdance is awake", "line": "All six bases stand, and the planet is turning green again. Stay as long as you like and keep cleaning.", "hint": "{interact}  continue"},
     "hide_builds": ["telescope"],
     "hide_achievements": ["home_answered", "home_landed", "home_planets_2", "home_planets_4", "home_planets_5", "home_relics", "home_drive_6", "home_homecoming", "late_bridge", "late_world_1", "late_world_3", "late_heirloom_1", "late_heirloom_20", "late_starseeds_100", "late_older_pod", "ark_1", "ark_10", "late_eggs_40"]
   },

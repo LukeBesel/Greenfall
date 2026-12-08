@@ -69,7 +69,7 @@ static func texts() -> Dictionary:
 	var c: Dictionary = Homeward.closed_cfg().get("card", {})
 	return {
 		"title": TranslationServer.translate(str(c.get("title", "To be continued"))),
-		"meter": StoryArc.format_meter(StoryArc.meter()),
+		"meter": "" if Homeward.one_planet() else StoryArc.format_meter(StoryArc.meter()),  # one planet: no fuel and power for a flight home
 		"line": TranslationServer.translate(str(c.get("line", ""))),
 		"hint": str(c.get("hint", "{interact}  continue")),
 	}
@@ -85,6 +85,7 @@ func open_card() -> void:
 	var t: Dictionary = texts()
 	_title.text = str(t["title"]).to_upper()
 	_meter.text = str(t["meter"])
+	_meter.visible = _meter.text != ""
 	_line.text = str(t["line"])
 	_hint.set_template(TranslationServer.translate(str(t["hint"])))
 	is_open = true

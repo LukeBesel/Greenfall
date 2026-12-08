@@ -247,7 +247,9 @@ func _process(delta: float) -> void:
 	# awake is not "past": the beat is still owed (the drive could be bought in the seconds before
 	# this check, e.g. right after a reload), so it is spoken, not marked silently.
 	var past: bool = k == 0 and (Homeward.answered() or (Homeward.drive() >= 5 and not StoryArc.leave_open(0)))
-	if not ("exit" in _queue) and not Homeward.beat_done(StoryArc.exit_beat(k)) and (past or StoryArc.leave_open(k)):
+	# One planet in this release: no way onward, so no exit beat (its lines and the fuel and power
+	# meters point at the flight home); the ending plays here instead (maybe_show_ending).
+	if not Homeward.one_planet() and not ("exit" in _queue) and not Homeward.beat_done(StoryArc.exit_beat(k)) and (past or StoryArc.leave_open(k)):
 		if past:
 			Homeward.mark_beat(StoryArc.exit_beat(k))
 		else:
@@ -255,6 +257,82 @@ func _process(delta: float) -> void:
 	_on_restored(got)
 	_pump()
 	maybe_show_tbc()
+	_ending_tick()
+
+
+# --- The ending of this release, on Verdance ------------------------------------------------------
+
+## Set by the ending film (story/verdance_ending.gd) when it has played; by the card below until
+## that film is in the game.
+const ENDING_FLAG: String = "verdance_ending_seen"
+const ENDING_SCRIPT: String = "res://story/verdance_ending.gd"
+## The last base's own wake (its line, its gifts) is over and nothing else has been on screen for
+## this long before the ending starts.
+const ENDING_CALM_S: float = 6.0
+
+var _calm: float = 0.0
+static var _ending_script: Variant = null  # the film's script once looked for (false: not in this build)
+
+
+## The ending film's class (VerdanceEnding: static play(world), static var playing, static seen()),
+## or null while it is not in the game.
+static func ending_film() -> Script:
+	if _ending_script == null:
+		_ending_script = load(ENDING_SCRIPT) if ResourceLoader.exists(ENDING_SCRIPT) else false
+	return _ending_script as Script if _ending_script is Script else null
+
+
+static func ending_playing() -> bool:
+	var f: Script = ending_film()
+	return f != null and bool(f.get("playing"))
+
+
+static func ending_seen() -> bool:
+	return bool(GameState.flags.get(ENDING_FLAG, false))
+
+
+## True when the ending is owed: one planet, every base awake, not yet seen.
+static func ending_due() -> bool:
+	return Homeward.one_planet() and Homeward.verdance_done() and not ending_seen()
+
+
+func _ending_tick() -> void:
+	if not ending_due() or not _ending_clear():
+		_calm = 0.0
+		return
+	_calm += CHECK_S
+	if _calm >= (0.0 if DevHooks.has("ending-now") else ENDING_CALM_S):
+		maybe_show_ending()
+
+
+## Nothing else is on screen or being said, and Lumi stands on the ground (not in a flight).
+func _ending_clear() -> bool:
+	if tbc == null or tbc.is_open or _busy or not _queue.is_empty() or not _quiet():
+		return false
+	var subs: Subtitles = Subtitles.current
+	if subs and is_instance_valid(subs) and subs.is_busy():
+		return false
+	var os_: OrbitSites = OrbitSites.of(world)
+	return os_ == null or os_.hop == null or not os_.hop.flying
+
+
+## Verdance's ending: the sixth base is awake. The ending film plays in the live world
+## (VerdanceEnding.play, which sets ENDING_FLAG); until that film is in the game, the end card
+## (ui/to_be_continued.gd with the one-planet text). Once per save; free play goes on after it.
+func maybe_show_ending() -> bool:
+	if not ending_due() or not _ending_clear():
+		return false
+	_calm = 0.0
+	var f: Script = ending_film()
+	print("[home] Verdance's ending (%s)" % ("film" if f else "card"))
+	if f:
+		f.call("play", world)
+		if not ending_seen() and not ending_playing():  # the film did not start: never ask again every second
+			GameState.flags[ENDING_FLAG] = true
+		return true
+	GameState.flags[ENDING_FLAG] = true
+	tbc.open_card()
+	return true
 
 
 ## [v7play] The "to be continued" card: the drive that would reach the next planet is built, that
@@ -264,8 +342,8 @@ func maybe_show_tbc() -> bool:
 	if tbc == null or tbc.is_open or _busy or not _queue.is_empty():
 		return false
 	var k: int = Homeward.current_planet()
-	if k < 0 or not Homeward.next_closed() or GameState.flags.get(ToBeContinued.seen_flag(), false):
-		return false
+	if k < 0 or not Homeward.next_closed() or Homeward.one_planet() or GameState.flags.get(ToBeContinued.seen_flag(), false):
+		return false  # one planet: the ending (maybe_show_ending) is the end of the road, not this card
 	if Homeward.drive() < int(Homeward.planet_def(k + 1).get("nav", 5)) or not Homeward.beat_done(StoryArc.exit_beat(k)):
 		return false
 	if k == 0 and not Homeward.beat_done("verdance_drive"):
@@ -286,7 +364,7 @@ func _on_restored(got: Array[int]) -> void:
 func _quiet() -> bool:
 	if world.has_method("any_modal_open") and world.any_modal_open():
 		return false
-	if bool(world.get("launching")) or BloomFinale.playing or CradleAnswers.playing or Homecoming.playing:
+	if bool(world.get("launching")) or BloomFinale.playing or CradleAnswers.playing or Homecoming.playing or ending_playing():
 		return false
 	if map and map.is_open:
 		return false
