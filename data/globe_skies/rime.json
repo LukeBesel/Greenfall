@@ -1,6 +1,49 @@
 {
-  "_doc": "[sky] Rime's sky on the globe (SkyDirector._load_planet_sky). shader: sky uniforms (a key_clean value is the healed planet's, eased by clarity). light: tints for the sun, fill, fog and moon. weather: cloud_min/max(_clean), storm_chance, storm_amount.",
-  "shader": {},
-  "light": {},
-  "weather": {}
+  "_doc": "[sky] Rime's sky on the globe (SkyDirector._load_planet_sky). shader: sky uniforms (a key_clean value is the healed planet's, eased by clarity). light: tints for the sun, fill, fog and moon. weather: cloud_min/max(_clean), storm_chance, storm_amount. Rime: the far ice world. Thin air (its own dome in planet/orbit/sky_rime.gdshaderinc), small weak suns, stars by day, the ringed giant Vane, a 22-degree halo, aurora at night; ice fog while dirty.",
+  "shader": {
+    "rime_on": 1.0,
+    "day_stars": 0.45,
+    "day_stars_clean": 0.75,
+    "rime_zenith": [0.045, 0.075, 0.15],
+    "rime_zenith_clean": [0.012, 0.035, 0.11],
+    "rime_horizon": [0.5, 0.6, 0.68],
+    "rime_horizon_clean": [0.4, 0.62, 0.78],
+    "rime_band": 6.0,
+    "rime_band_clean": 10.0,
+    "rime_fog_amt": 0.55,
+    "rime_fog_amt_clean": 0.0,
+    "rime_halo": 0.16,
+    "rime_halo_clean": 0.08,
+    "rime_aurora": 0.45,
+    "rime_aurora_clean": 1.0,
+    "rime_giant_lon": -2.0,
+    "rime_giant_lat": -0.3,
+    "rime_giant_r": 0.14,
+    "rime_giant_pole": [-0.517, 0.822, -0.236],
+    "rime_giant_fade": 0.3,
+    "rime_giant_fade_clean": 0.12,
+    "zenith_night": [0.006, 0.01, 0.026],
+    "horizon_night": [0.035, 0.055, 0.1],
+    "ground_bounce": [0.62, 0.68, 0.76]
+  },
+  "light": {
+    "sun": [0.95, 0.97, 1.05],
+    "ambient_day": [0.86, 0.95, 1.12],
+    "ambient_night": [0.9, 1.0, 1.1],
+    "fog_day": [0.66, 0.84, 1.08],
+    "fog_day_clean": [0.85, 0.95, 1.0],
+    "fog_night": [0.8, 0.95, 1.1],
+    "fog_mult": 1.5,
+    "fog_mult_clean": 0.8,
+    "moon": [1.05, 1.0, 0.95],
+    "moon_energy": 0.9,
+    "saturation": 0.95
+  },
+  "weather": {
+    "cloud_min": 0.0,
+    "cloud_max": 0.12,
+    "cloud_min_clean": 0.0,
+    "cloud_max_clean": 0.05
+  },
+  "preview_ground": ["snow_02", [0.92, 0.95, 1.0]]
 }

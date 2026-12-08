@@ -78,3 +78,15 @@ func test_golden_hour_key_is_amber() -> void:
 	assert_gt(_sd.sun.light_energy, 0.3, "still sunlit")
 	var c: Color = _sd.sun.light_color
 	assert_gt(c.r - c.b, 0.4, "amber, not white (%s)" % c)
+
+
+func test_every_planet_sky_file_names_real_uniforms() -> void:
+	var names: Dictionary = {}
+	for u: Dictionary in (preload("res://planet/orbit/orbit_sky.gdshader") as Shader).get_shader_uniform_list(true):
+		names[str(u["name"])] = true
+	assert_true(names.has("clarity") and names.has("day_stars") and names.has("rime_on"), "the sky's own uniforms are listed")
+	for id: String in ["verdance", "ochre", "tidewell", "anvil", "rime"]:
+		var sky: Dictionary = SkyDirector.load_planet_sky(id)
+		assert_false(sky.is_empty(), "data/globe_skies/%s.json parses" % id)
+		for k: String in sky.get("shader", {}):
+			assert_true(names.has(k.trim_suffix("_clean")), "%s: %s is a sky uniform" % [id, k])

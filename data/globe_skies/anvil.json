@@ -1,6 +1,163 @@
 {
-  "_doc": "[sky] Anvil's sky on the globe (SkyDirector._load_planet_sky). shader: sky uniforms (a key_clean value is the healed planet's, eased by clarity). light: tints for the sun, fill, fog and moon. weather: cloud_min/max(_clean), storm_chance, storm_amount.",
-  "shader": {},
-  "light": {},
-  "weather": {}
+  "_doc": "[sky] Anvil's sky on the globe (SkyDirector._load_planet_sky). shader: sky uniforms (a key_clean value is the healed planet's, eased by clarity). light: tints for the sun, fill, fog and moon. weather: cloud_min/max(_clean), storm_chance, storm_amount. Anvil: a smog lid while dirty (brown overhead, sulphur band, copper sun, no stars, foundry glow at night, planet/orbit/sky_anvil.gdshaderinc); healed: a cool steel-blue to violet sky, white clouds, deep red sunsets, stars.",
+  "shader": {
+    "anvil_on": 1.0,
+    "zenith_day": [
+      0.36,
+      0.3,
+      0.26
+    ],
+    "zenith_clear": [
+      0.3,
+      0.32,
+      0.4
+    ],
+    "zenith_clear_clean": [
+      0.14,
+      0.32,
+      0.7
+    ],
+    "horizon_day": [
+      0.84,
+      0.6,
+      0.36
+    ],
+    "horizon_clear": [
+      0.7,
+      0.58,
+      0.46
+    ],
+    "horizon_clear_clean": [
+      0.58,
+      0.68,
+      0.86
+    ],
+    "haze_day": [
+      0.5,
+      0.36,
+      0.24
+    ],
+    "zenith_night": [
+      0.03,
+      0.025,
+      0.024
+    ],
+    "zenith_night_clean": [
+      0.02,
+      0.028,
+      0.07
+    ],
+    "horizon_night": [
+      0.12,
+      0.075,
+      0.06
+    ],
+    "horizon_night_clean": [
+      0.08,
+      0.09,
+      0.17
+    ],
+    "ground_bounce": [
+      0.48,
+      0.28,
+      0.18
+    ],
+    "dusk": [
+      1.0,
+      0.34,
+      0.12
+    ],
+    "dust": [
+      0.56,
+      0.32,
+      0.18
+    ],
+    "moon_color": [
+      0.92,
+      0.84,
+      0.76
+    ],
+    "anvil_smog": 1.0,
+    "anvil_glow": 1.4,
+    "anvil_smog_top": [
+      0.33,
+      0.3,
+      0.27
+    ],
+    "anvil_smog_low": [
+      0.72,
+      0.6,
+      0.44
+    ],
+    "anvil_smog_dusk": [
+      0.78,
+      0.3,
+      0.14
+    ]
+  },
+  "light": {
+    "sun": [
+      1.0,
+      0.82,
+      0.64
+    ],
+    "sun_clean": [
+      1.0,
+      0.97,
+      0.94
+    ],
+    "sun_energy": 0.92,
+    "ambient_day": [
+      1.0,
+      0.9,
+      0.8
+    ],
+    "ambient_day_clean": [
+      0.94,
+      0.97,
+      1.05
+    ],
+    "ambient_night": [
+      1.25,
+      0.88,
+      0.75
+    ],
+    "fog_day": [
+      1.0,
+      0.85,
+      0.66
+    ],
+    "fog_day_clean": [
+      0.92,
+      0.97,
+      1.06
+    ],
+    "fog_night": [
+      1.9,
+      0.95,
+      0.6
+    ],
+    "fog_mult": 1.6,
+    "fog_mult_clean": 0.85,
+    "moon": [
+      1.0,
+      0.9,
+      0.8
+    ],
+    "saturation": 0.94
+  },
+  "weather": {
+    "cloud_min": 0.35,
+    "cloud_max": 0.85,
+    "cloud_min_clean": 0.12,
+    "cloud_max_clean": 0.6
+  },
+  "preview_ground": [
+    "dirt",
+    [
+      0.6,
+      0.46,
+      0.4
+    ]
+  ]
 }
