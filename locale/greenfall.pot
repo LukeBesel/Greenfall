@@ -111,7 +111,7 @@ msgstr ""
 msgid "Lens view"
 msgstr ""
 
-#: autoload/Settings.gd:20 ui/codex_screen.gd:14 ui/pause_menu.gd:53
+#: autoload/Settings.gd:20 ui/codex_screen.gd:14 ui/pause_menu.gd:94
 msgid "Codex"
 msgstr ""
 
@@ -131,7 +131,7 @@ msgstr ""
 msgid "Zoom out"
 msgstr ""
 
-#: autoload/Settings.gd:23
+#: autoload/Settings.gd:23 ui/pause_menu.gd:108
 msgid "Photo mode"
 msgstr ""
 
@@ -1665,6 +1665,7 @@ msgid "Keep playing: the first district stays open, at base level %d."
 msgstr ""
 
 #: steam/demo_end_screen.gd:124 ui/codex_screen.gd:889 ui/main_menu.gd:649
+#: ui/pause_menu.gd:359
 msgid "%dh %02dm"
 msgstr ""
 
@@ -2175,7 +2176,7 @@ msgstr ""
 msgid "Relay signal %d%%. WREN comes through clearer."
 msgstr ""
 
-#: story/story_pause.gd:30
+#: story/story_pause.gd:30 ui/pause_menu.gd:76
 msgid "Paused"
 msgstr ""
 
@@ -2872,20 +2873,20 @@ msgstr ""
 msgid "%d:%02d h"
 msgstr ""
 
-#: systems/quality_detect.gd:139 ui/settings_panel.gd:261 ui/settings_panel.gd:365
+#: systems/quality_detect.gd:139 ui/settings_panel.gd:438 ui/settings_panel.gd:552
 msgid "Low"
 msgstr ""
 
-#: systems/quality_detect.gd:139 ui/settings_panel.gd:261 ui/settings_panel.gd:365
-#: ui/settings_panel.gd:635
+#: systems/quality_detect.gd:139 ui/settings_panel.gd:438 ui/settings_panel.gd:552
+#: ui/settings_panel.gd:859
 msgid "Medium"
 msgstr ""
 
-#: systems/quality_detect.gd:139 ui/settings_panel.gd:261 ui/settings_panel.gd:365
+#: systems/quality_detect.gd:139 ui/settings_panel.gd:438 ui/settings_panel.gd:552
 msgid "High"
 msgstr ""
 
-#: systems/quality_detect.gd:139 ui/settings_panel.gd:261 ui/settings_panel.gd:365
+#: systems/quality_detect.gd:139 ui/settings_panel.gd:438 ui/settings_panel.gd:552
 msgid "Ultra"
 msgstr ""
 
@@ -3408,7 +3409,7 @@ msgstr ""
 msgid "Glim is still scanning. Try again in a moment."
 msgstr ""
 
-#: tools/rewatch_check.gd:216 ui/codex_screen.gd:93 ui/pause_menu.gd:61
+#: tools/rewatch_check.gd:216 ui/codex_screen.gd:93 ui/pause_menu.gd:101
 msgid "Watch the opening again"
 msgstr ""
 
@@ -3444,12 +3445,12 @@ msgid "Erase and start"
 msgstr ""
 
 #: tools/title_walk.gd:153 ui/main_menu.gd:411 ui/main_menu.gd:775
-#: ui/pause_menu.gd:87
+#: ui/pause_menu.gd:127 ui/settings_panel.gd:87 ui/settings_panel.gd:276
 msgid "Settings"
 msgstr ""
 
 #: tools/title_walk.gd:153 tools/walk_opening.gd:866 ui/main_menu.gd:413
-#: ui/pause_menu.gd:91
+#: ui/pause_menu.gd:147
 msgid "Quit"
 msgstr ""
 
@@ -3473,7 +3474,7 @@ msgstr ""
 msgid "Balanced"
 msgstr ""
 
-#: ui/allocation_board.gd:39
+#: ui/allocation_board.gd:39 ui/late_menu.gd:10
 msgid "Garden Mode"
 msgstr ""
 
@@ -3586,7 +3587,7 @@ msgstr ""
 msgid "Starting kit: %s"
 msgstr ""
 
-#: ui/ark_bridge.gd:303 ui/settings_panel.gd:616
+#: ui/ark_bridge.gd:303 ui/settings_panel.gd:840
 msgid "Full"
 msgstr ""
 
@@ -4536,7 +4537,7 @@ msgstr ""
 msgid "Mix: how many of each it builds in turn. New robots go to the hub that needs them most."
 msgstr ""
 
-#: ui/fabricator_panel.gd:77 ui/pause_menu.gd:51
+#: ui/fabricator_panel.gd:77 ui/pause_menu.gd:92
 msgid "Resume"
 msgstr ""
 
@@ -4644,7 +4645,7 @@ msgstr ""
 msgid "Hubs"
 msgstr ""
 
-#: ui/globe_view.gd:250 ui/late_menu.gd:21
+#: ui/globe_view.gd:250 ui/late_menu.gd:22
 msgid "Solar system"
 msgstr ""
 
@@ -4939,11 +4940,7 @@ msgstr ""
 msgid "tools"
 msgstr ""
 
-#: ui/late_menu.gd:9
-msgid "Garden Mode  [%s]"
-msgstr ""
-
-#: ui/late_menu.gd:15
+#: ui/late_menu.gd:16
 msgid "Ark Bridge"
 msgstr ""
 
@@ -5235,7 +5232,7 @@ msgstr ""
 msgid "Made with Godot"
 msgstr ""
 
-#: ui/main_menu.gd:649
+#: ui/main_menu.gd:649 ui/pause_menu.gd:359
 msgid "%dm"
 msgstr ""
 
@@ -5300,8 +5297,8 @@ msgstr ""
 msgid "CREDITS"
 msgstr ""
 
-#: ui/main_menu.gd:816 ui/profile_picker.gd:49 ui/settings_panel.gd:123
-#: ui/settings_panel.gd:148 ui/world_picker.gd:53
+#: ui/main_menu.gd:816 ui/profile_picker.gd:49 ui/settings_panel.gd:164
+#: ui/settings_panel.gd:275 ui/world_picker.gd:53
 msgid "Back"
 msgstr ""
 
@@ -5320,24 +5317,24 @@ msgstr ""
 msgid "%s [color=#%s]by %s[/color]"
 msgstr ""
 
-#: ui/pause_menu.gd:44
-msgid "PAUSED"
+#: ui/pause_menu.gd:113
+msgid "Radio"
 msgstr ""
 
-#: ui/pause_menu.gd:56
-msgid "Codex  [%s]"
-msgstr ""
-
-#: ui/pause_menu.gd:68
-msgid "Photo mode  [%s]"
-msgstr ""
-
-#: ui/pause_menu.gd:73
-msgid "Radio  [%s]"
-msgstr ""
-
-#: ui/pause_menu.gd:82 data/achievements.json:achievements[home_relics].name
+#: ui/pause_menu.gd:122 data/achievements.json:achievements[home_relics].name
 msgid "Keepsakes"
+msgstr ""
+
+#: ui/pause_menu.gd:149
+msgid "Saves and returns to the title"
+msgstr ""
+
+#: ui/pause_menu.gd:375
+msgid "Saved just now"
+msgstr ""
+
+#: ui/pause_menu.gd:375
+msgid "Saved %d min ago"
 msgstr ""
 
 #: ui/photo_filters.gd:11
@@ -5408,7 +5405,7 @@ msgstr ""
 msgid "Photo mode isn't available during a cinematic."
 msgstr ""
 
-#: ui/photo_mode.gd:359 ui/photo_mode.gd:412 ui/settings_panel.gd:425
+#: ui/photo_mode.gd:359 ui/photo_mode.gd:412 ui/settings_panel.gd:612
 msgid "Camera"
 msgstr ""
 
@@ -5416,7 +5413,7 @@ msgstr ""
 msgid "Mode"
 msgstr ""
 
-#: ui/photo_mode.gd:361 ui/settings_panel.gd:433
+#: ui/photo_mode.gd:361 ui/settings_panel.gd:620
 msgid "Field of view"
 msgstr ""
 
@@ -5453,7 +5450,7 @@ msgid "Blur"
 msgstr ""
 
 #: ui/photo_mode.gd:369 ui/photo_panel.gd:243 ui/photo_panel.gd:245
-#: ui/photo_panel.gd:283 ui/settings_panel.gd:725
+#: ui/photo_panel.gd:283 ui/settings_panel.gd:1107
 msgid "Off"
 msgstr ""
 
@@ -5566,7 +5563,7 @@ msgid "Exit"
 msgstr ""
 
 #: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
-#: ui/settings_panel.gd:725
+#: ui/settings_panel.gd:1107
 msgid "On"
 msgstr ""
 
@@ -5914,275 +5911,267 @@ msgstr ""
 msgid "Accessibility"
 msgstr ""
 
-#: ui/settings_panel.gd:63
-msgid "SETTINGS"
-msgstr ""
-
-#: ui/settings_panel.gd:66
-msgid "{ui_tab_prev}{ui_tab_next}  switch tabs     {ui_cancel}  back"
-msgstr ""
-
-#: ui/settings_panel.gd:70
+#: ui/settings_panel.gd:91 ui/settings_panel.gd:277
 msgid "{ui_cancel}  back"
 msgstr ""
 
-#: ui/settings_panel.gd:118
+#: ui/settings_panel.gd:254
 msgid "Changes are saved automatically."
 msgstr ""
 
-#: ui/settings_panel.gd:261 ui/settings_panel.gd:365
+#: ui/settings_panel.gd:438 ui/settings_panel.gd:552
 msgid "Quality preset"
 msgstr ""
 
-#: ui/settings_panel.gd:262 ui/settings_panel.gd:382
+#: ui/settings_panel.gd:439 ui/settings_panel.gd:569
 msgid "Fullscreen"
 msgstr ""
 
-#: ui/settings_panel.gd:265 ui/settings_panel.gd:426
+#: ui/settings_panel.gd:442 ui/settings_panel.gd:613
 msgid "Mouse sensitivity"
 msgstr ""
 
-#: ui/settings_panel.gd:270 ui/settings_panel.gd:603
+#: ui/settings_panel.gd:447 ui/settings_panel.gd:827
 msgid "System default"
 msgstr ""
 
-#: ui/settings_panel.gd:271 ui/settings_panel.gd:600 ui/settings_panel.gd:604
+#: ui/settings_panel.gd:448 ui/settings_panel.gd:824 ui/settings_panel.gd:828
 msgid "Language"
 msgstr ""
 
-#: ui/settings_panel.gd:276
+#: ui/settings_panel.gd:453
 msgid "More settings  (sound, graphics, controls, accessibility)"
 msgstr ""
 
-#: ui/settings_panel.gd:284
+#: ui/settings_panel.gd:461
 msgid "Everything else"
 msgstr ""
 
-#: ui/settings_panel.gd:329
+#: ui/settings_panel.gd:516
 msgid "Sound effects"
 msgstr ""
 
-#: ui/settings_panel.gd:333
+#: ui/settings_panel.gd:520
 msgid "Reward sounds"
 msgstr ""
 
-#: ui/settings_panel.gd:337
+#: ui/settings_panel.gd:524
 msgid "Wind and animals"
 msgstr ""
 
-#: ui/settings_panel.gd:343
+#: ui/settings_panel.gd:530
 msgid "Volume"
 msgstr ""
 
-#: ui/settings_panel.gd:351 ui/settings_panel.gd:613 ui/settings_panel.gd:621
+#: ui/settings_panel.gd:538 ui/settings_panel.gd:837 ui/settings_panel.gd:845
 msgid "Interface"
 msgstr ""
 
-#: ui/settings_panel.gd:358
+#: ui/settings_panel.gd:545
 msgid "Rendering"
 msgstr ""
 
-#: ui/settings_panel.gd:359
+#: ui/settings_panel.gd:546
 msgid "Low drops GI and fog; Ultra adds reflections."
 msgstr ""
 
-#: ui/settings_panel.gd:360
+#: ui/settings_panel.gd:547
 msgid "This renderer always uses the Low preset."
 msgstr ""
 
-#: ui/settings_panel.gd:362
+#: ui/settings_panel.gd:549
 msgid "Detected: %s for %s. "
 msgstr ""
 
-#: ui/settings_panel.gd:363
+#: ui/settings_panel.gd:550
 msgid "Your choice (hardware: %s). "
 msgstr ""
 
-#: ui/settings_panel.gd:364
+#: ui/settings_panel.gd:551
 msgid "Low drops GI, fog and shadows detail; Ultra adds reflections."
 msgstr ""
 
-#: ui/settings_panel.gd:370
+#: ui/settings_panel.gd:557
 msgid "Renderer"
 msgstr ""
 
-#: ui/settings_panel.gd:370
+#: ui/settings_panel.gd:557
 msgid "Standard (Forward+)"
 msgstr ""
 
-#: ui/settings_panel.gd:370
+#: ui/settings_panel.gd:557
 msgid "Light (Mobile)"
 msgstr ""
 
-#: ui/settings_panel.gd:372
+#: ui/settings_panel.gd:559
 msgid "Light suits older integrated graphics. Takes effect after restarting the game (now: %s)."
 msgstr ""
 
-#: ui/settings_panel.gd:378
+#: ui/settings_panel.gd:565
 msgid "Render scale"
 msgstr ""
 
-#: ui/settings_panel.gd:380
+#: ui/settings_panel.gd:567
 msgid "Lower renders 3D at a smaller size; the interface stays sharp."
 msgstr ""
 
-#: ui/settings_panel.gd:381
+#: ui/settings_panel.gd:568
 msgid "Display"
 msgstr ""
 
-#: ui/settings_panel.gd:385
+#: ui/settings_panel.gd:572
 msgid "V-Sync"
 msgstr ""
 
-#: ui/settings_panel.gd:391 ui/settings_panel.gd:420
+#: ui/settings_panel.gd:578 ui/settings_panel.gd:607
 msgid "Bindings"
 msgstr ""
 
-#: ui/settings_panel.gd:394
+#: ui/settings_panel.gd:581
 msgid "ACTION   (select a binding to rebind it)"
 msgstr ""
 
-#: ui/settings_panel.gd:397
+#: ui/settings_panel.gd:584
 msgid "KEYBOARD / MOUSE"
 msgstr ""
 
-#: ui/settings_panel.gd:397
+#: ui/settings_panel.gd:584
 msgid "CONTROLLER"
 msgstr ""
 
-#: ui/settings_panel.gd:413
+#: ui/settings_panel.gd:600
 msgid "Reset to defaults"
 msgstr ""
 
-#: ui/settings_panel.gd:420
+#: ui/settings_panel.gd:607
 msgid "Restore every key and controller binding."
 msgstr ""
 
-#: ui/settings_panel.gd:422
+#: ui/settings_panel.gd:609
 msgid "Button prompts"
 msgstr ""
 
-#: ui/settings_panel.gd:424
+#: ui/settings_panel.gd:611
 msgid "Controller art: Automatic follows the connected pad."
 msgstr ""
 
-#: ui/settings_panel.gd:429
+#: ui/settings_panel.gd:616
 msgid "Stick look speed"
 msgstr ""
 
-#: ui/settings_panel.gd:432
+#: ui/settings_panel.gd:619
 msgid "Invert look Y"
 msgstr ""
 
-#: ui/settings_panel.gd:436
+#: ui/settings_panel.gd:623
 msgid "Mouse smoothing"
 msgstr ""
 
-#: ui/settings_panel.gd:437
+#: ui/settings_panel.gd:624
 msgid "Eases mouse look over a few frames."
 msgstr ""
 
-#: ui/settings_panel.gd:438
+#: ui/settings_panel.gd:625
 msgid "Scooping"
 msgstr ""
 
-#: ui/settings_panel.gd:439
+#: ui/settings_panel.gd:626
 msgid "Scoop button"
 msgstr ""
 
-#: ui/settings_panel.gd:439
+#: ui/settings_panel.gd:626
 msgid "Hold"
 msgstr ""
 
-#: ui/settings_panel.gd:439
+#: ui/settings_panel.gd:626
 msgid "Toggle"
 msgstr ""
 
-#: ui/settings_panel.gd:480
+#: ui/settings_panel.gd:702
 msgid "press a button…"
 msgstr ""
 
-#: ui/settings_panel.gd:480
+#: ui/settings_panel.gd:702
 msgid "press a key…"
 msgstr ""
 
-#: ui/settings_panel.gd:512
+#: ui/settings_panel.gd:736
 msgid "Conflict: %s is used by both %s and %s."
 msgstr ""
 
-#: ui/settings_panel.gd:608
+#: ui/settings_panel.gd:832
 msgid "Comfort"
 msgstr ""
 
-#: ui/settings_panel.gd:609
+#: ui/settings_panel.gd:833
 msgid "Camera shake"
 msgstr ""
 
-#: ui/settings_panel.gd:611
+#: ui/settings_panel.gd:835
 msgid "Reduced motion"
 msgstr ""
 
-#: ui/settings_panel.gd:612
+#: ui/settings_panel.gd:836
 msgid "Calmer camera and fewer bouncy effects."
 msgstr ""
 
-#: ui/settings_panel.gd:616
+#: ui/settings_panel.gd:840
 msgid "HUD"
 msgstr ""
 
-#: ui/settings_panel.gd:616
+#: ui/settings_panel.gd:840
 msgid "Minimal"
 msgstr ""
 
-#: ui/settings_panel.gd:616
+#: ui/settings_panel.gd:840
 msgid "Hidden"
 msgstr ""
 
-#: ui/settings_panel.gd:617
+#: ui/settings_panel.gd:841
 msgid "Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."
 msgstr ""
 
-#: ui/settings_panel.gd:627
+#: ui/settings_panel.gd:851
 msgid "Interface scale"
 msgstr ""
 
-#: ui/settings_panel.gd:629
+#: ui/settings_panel.gd:853
 msgid "Size of menus, HUD and subtitles."
 msgstr ""
 
-#: ui/settings_panel.gd:630
+#: ui/settings_panel.gd:854
 msgid "Colour-blind palette"
 msgstr ""
 
-#: ui/settings_panel.gd:631
+#: ui/settings_panel.gd:855
 msgid "Okabe-Ito colours for hex progress, the hopper meter and part rarity."
 msgstr ""
 
-#: ui/settings_panel.gd:632 ui/settings_panel.gd:633
+#: ui/settings_panel.gd:856 ui/settings_panel.gd:857
 msgid "Subtitles"
 msgstr ""
 
-#: ui/settings_panel.gd:634
+#: ui/settings_panel.gd:858
 msgid "WREN's lines."
 msgstr ""
 
-#: ui/settings_panel.gd:635
+#: ui/settings_panel.gd:859
 msgid "Subtitle size"
 msgstr ""
 
-#: ui/settings_panel.gd:635
+#: ui/settings_panel.gd:859
 msgid "Small"
 msgstr ""
 
-#: ui/settings_panel.gd:635
+#: ui/settings_panel.gd:859
 msgid "Large"
 msgstr ""
 
-#: ui/settings_panel.gd:637
+#: ui/settings_panel.gd:861
 msgid "Subtitle background"
 msgstr ""
 
-#: ui/settings_panel.gd:638
+#: ui/settings_panel.gd:862
 msgid "A solid backdrop behind subtitle text."
 msgstr ""
 
