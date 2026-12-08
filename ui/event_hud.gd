@@ -153,6 +153,8 @@ static func tier_color(tier: int, max_tier: int) -> Color:
 
 
 func flash() -> void:
+	if Settings.reduced_motion:  # [a11y] no full-screen flash
+		return
 	_flash.color.a = 0.85
 	var tw := create_tween()
 	tw.tween_property(_flash, "color:a", 0.0, 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
@@ -207,7 +209,7 @@ func _update_banner() -> void:
 		tw.tween_property(_banner, "modulate:a", 1.0, 0.35)
 		Audio.play("blip", 1.5, -10.0)
 	_b_icon.add_theme_color_override("font_color", col)
-	_b_icon.modulate.a = 0.65 + 0.35 * sin(_t * 4.0)
+	_b_icon.modulate.a = 1.0 if Settings.reduced_motion else 0.65 + 0.35 * sin(_t * 4.0)  # [a11y] no blink
 	_b_title.add_theme_color_override("font_color", col)
 	_b_title.text = tr(str(a.get("name", ""))).to_upper()
 	_b_hint.text = tr(str(a.get("hint", "")))
@@ -257,7 +259,7 @@ func _draw_marker() -> void:
 		dist = (p as Vector3).distance_to(w.patch.global_position)
 	var margin: float = 56.0
 	var on_screen: bool = not behind and sp.x > margin and sp.x < vs.x - margin and sp.y > margin and sp.y < vs.y - margin
-	var bob: float = sin(_t * 3.0) * 4.0
+	var bob: float = 0.0 if Settings.reduced_motion else sin(_t * 3.0) * 4.0  # [a11y]
 	if on_screen:
 		if dist < 4.0:
 			return

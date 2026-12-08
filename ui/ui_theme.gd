@@ -181,6 +181,8 @@ static func juice(c: Control, grow: float = 1.035) -> void:
 		if not c.is_inside_tree():
 			return
 		var tw: Tween = c.create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		if Settings.reduced_motion:  # [a11y] brighten only, no growing
+			s = 1.0
 		tw.tween_property(c, "scale", Vector2(s, s), 0.14)
 		tw.tween_property(c, "modulate", Color(bright, bright, bright, 1.0), 0.14)
 	var on: Callable = func() -> void: to.call(grow, 1.12)
@@ -198,7 +200,9 @@ static func juice(c: Control, grow: float = 1.035) -> void:
 
 # --- Colour-blind friendly palette (Settings.colorblind) ------------------------------------
 # Okabe-Ito: distinguishable under protanopia, deuteranopia and tritanopia. Every helper returns
-# the normal art colour when the option is off.
+# the normal art colour when the option is off. [a11y] For what is not 2D interface (the survey
+# globe and its legend, part rarity in the world); the interface itself is remapped per mode by
+# ColorblindPalette.
 
 const OKABE_ORANGE := Color("#E69F00")
 const OKABE_SKY := Color("#56B4E9")
@@ -237,9 +241,8 @@ static func globe_state_color(state: int, normal: Color) -> Color:
 
 
 ## Hopper meter colours: band (Perfect zone tint), good (fill inside the band), over (overfilled).
+## [a11y] One set for every mode: the HUD's colour-blind remap (ColorblindPalette) turns this red.
 static func meter_colors() -> Dictionary:
-	if colorblind():
-		return {"band": Color(OKABE_SKY, 0.22), "good": OKABE_SKY, "over": OKABE_VERMILLION}
 	return {"band": Color(1.0, 0.7, 0.26, 0.18), "good": Color(1.0, 0.7, 0.26), "over": Color(0.95, 0.4, 0.35)}
 
 
@@ -250,9 +253,6 @@ static func rarity_color(idx: int) -> Color:
 	return Color.html(str(Economy.rarity(idx).get("color", "#ffffff")))
 
 
-## Subtitle font sizes for Settings.subtitle_size: [speaker/header, body].
+## Subtitle font sizes for Settings.subtitle_size: [speaker/header, body] ([a11y] Subtitles.font_sizes).
 static func subtitle_sizes() -> Array[int]:
-	match Settings.subtitle_size:
-		Settings.SubtitleSize.SMALL: return [11, 16]
-		Settings.SubtitleSize.LARGE: return [15, 25]
-	return [12, 19]
+	return Subtitles.font_sizes()

@@ -199,67 +199,67 @@ msgstr ""
 msgid "Paddle 1"
 msgstr ""
 
-#: autoload/Settings.gd:597
+#: autoload/Settings.gd:674
 msgid "LMB"
 msgstr ""
 
-#: autoload/Settings.gd:598
+#: autoload/Settings.gd:675
 msgid "RMB"
 msgstr ""
 
-#: autoload/Settings.gd:599
+#: autoload/Settings.gd:676
 msgid "MMB"
 msgstr ""
 
-#: autoload/Settings.gd:600
+#: autoload/Settings.gd:677
 msgid "Wheel up"
 msgstr ""
 
-#: autoload/Settings.gd:601
+#: autoload/Settings.gd:678
 msgid "Wheel down"
 msgstr ""
 
-#: autoload/Settings.gd:602
+#: autoload/Settings.gd:679
 msgid "Mouse %d"
 msgstr ""
 
-#: autoload/Settings.gd:604
+#: autoload/Settings.gd:681
 msgid "Button %d"
 msgstr ""
 
-#: autoload/Settings.gd:609
+#: autoload/Settings.gd:686
 msgid "LS left"
 msgstr ""
 
-#: autoload/Settings.gd:609
+#: autoload/Settings.gd:686
 msgid "LS right"
 msgstr ""
 
-#: autoload/Settings.gd:610
+#: autoload/Settings.gd:687
 msgid "LS up"
 msgstr ""
 
-#: autoload/Settings.gd:610
+#: autoload/Settings.gd:687
 msgid "LS down"
 msgstr ""
 
-#: autoload/Settings.gd:611
+#: autoload/Settings.gd:688
 msgid "RS left"
 msgstr ""
 
-#: autoload/Settings.gd:611
+#: autoload/Settings.gd:688
 msgid "RS right"
 msgstr ""
 
-#: autoload/Settings.gd:612
+#: autoload/Settings.gd:689
 msgid "RS up"
 msgstr ""
 
-#: autoload/Settings.gd:612
+#: autoload/Settings.gd:689
 msgid "RS down"
 msgstr ""
 
-#: autoload/Settings.gd:623
+#: autoload/Settings.gd:700
 msgid "hold %s"
 msgstr ""
 
@@ -525,7 +525,7 @@ msgstr ""
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr ""
 
-#: fauna/fauna.gd:2234 ui/subtitles.gd:448
+#: fauna/fauna.gd:2234 ui/subtitles.gd:539
 msgid "New sighting: %s. It's in the Codex now."
 msgstr ""
 
@@ -2271,7 +2271,7 @@ msgstr ""
 msgid "%d achievements unlocked. See them in the Codex ({open_codex})."
 msgstr ""
 
-#: systems/achievements.gd:178 ui/notify_stack.gd:38 ui/subtitles.gd:446
+#: systems/achievements.gd:178 ui/notify_stack.gd:38 ui/subtitles.gd:537
 msgid "Achievement: %s. %s"
 msgstr ""
 
@@ -2877,7 +2877,7 @@ msgid "Low"
 msgstr ""
 
 #: systems/quality_detect.gd:139 ui/settings_panel.gd:261 ui/settings_panel.gd:365
-#: ui/settings_panel.gd:635
+#: ui/settings_panel.gd:638
 msgid "Medium"
 msgstr ""
 
@@ -3586,7 +3586,7 @@ msgstr ""
 msgid "Starting kit: %s"
 msgstr ""
 
-#: ui/ark_bridge.gd:303 ui/settings_panel.gd:616
+#: ui/ark_bridge.gd:303 ui/settings_panel.gd:612
 msgid "Full"
 msgstr ""
 
@@ -3620,7 +3620,7 @@ msgid "need %s"
 msgstr ""
 
 #: ui/bench_lists.gd:11 ui/photo_mode.gd:385 ui/photo_mode.gd:412
-#: ui/upgrades_panel.gd:32
+#: ui/settings_panel.gd:863 ui/upgrades_panel.gd:32
 msgid "Lumi"
 msgstr ""
 
@@ -3733,7 +3733,8 @@ msgstr ""
 msgid "Refill"
 msgstr ""
 
-#: ui/builder_panel.gd:21 ui/globe_view.gd:223 data/hex_levels.json:levels[1].name
+#: ui/builder_panel.gd:21 ui/globe_view.gd:223 ui/settings_panel.gd:863
+#: data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr ""
 
@@ -4157,6 +4158,23 @@ msgstr ""
 
 #: ui/codex_screen.gd:892
 msgid "%dm %02ds"
+msgstr ""
+
+#: ui/colorblind_palette.gd:24 ui/photo_mode.gd:369 ui/photo_panel.gd:243
+#: ui/photo_panel.gd:245 ui/photo_panel.gd:283 ui/settings_panel.gd:738
+msgid "Off"
+msgstr ""
+
+#: ui/colorblind_palette.gd:24
+msgid "Protanopia (red-weak)"
+msgstr ""
+
+#: ui/colorblind_palette.gd:24
+msgid "Deuteranopia (green-weak)"
+msgstr ""
+
+#: ui/colorblind_palette.gd:24
+msgid "Tritanopia (blue-weak)"
 msgstr ""
 
 #: ui/contracts_panel.gd:75
@@ -5452,11 +5470,6 @@ msgstr ""
 msgid "Blur"
 msgstr ""
 
-#: ui/photo_mode.gd:369 ui/photo_panel.gd:243 ui/photo_panel.gd:245
-#: ui/photo_panel.gd:283 ui/settings_panel.gd:725
-msgid "Off"
-msgstr ""
-
 #: ui/photo_mode.gd:370
 msgid "Exposure"
 msgstr ""
@@ -5566,7 +5579,7 @@ msgid "Exit"
 msgstr ""
 
 #: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
-#: ui/settings_panel.gd:725
+#: ui/settings_panel.gd:738
 msgid "On"
 msgstr ""
 
@@ -5974,7 +5987,7 @@ msgstr ""
 msgid "Volume"
 msgstr ""
 
-#: ui/settings_panel.gd:351 ui/settings_panel.gd:613 ui/settings_panel.gd:621
+#: ui/settings_panel.gd:351 ui/settings_panel.gd:609
 msgid "Interface"
 msgstr ""
 
@@ -6110,80 +6123,129 @@ msgstr ""
 msgid "Conflict: %s is used by both %s and %s."
 msgstr ""
 
-#: ui/settings_panel.gd:608
-msgid "Comfort"
-msgstr ""
-
-#: ui/settings_panel.gd:609
-msgid "Camera shake"
-msgstr ""
-
-#: ui/settings_panel.gd:611
-msgid "Reduced motion"
-msgstr ""
-
 #: ui/settings_panel.gd:612
-msgid "Calmer camera and fewer bouncy effects."
-msgstr ""
-
-#: ui/settings_panel.gd:616
 msgid "HUD"
 msgstr ""
 
-#: ui/settings_panel.gd:616
+#: ui/settings_panel.gd:612
 msgid "Minimal"
 msgstr ""
 
-#: ui/settings_panel.gd:616
+#: ui/settings_panel.gd:612
 msgid "Hidden"
 msgstr ""
 
-#: ui/settings_panel.gd:617
+#: ui/settings_panel.gd:613
 msgid "Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."
 msgstr ""
 
-#: ui/settings_panel.gd:627
+#: ui/settings_panel.gd:620
+msgid "Text"
+msgstr ""
+
+#: ui/settings_panel.gd:625
+msgid "Text size"
+msgstr ""
+
+#: ui/settings_panel.gd:626
+msgid "Larger text everywhere: menus, HUD, cards and subtitles."
+msgstr ""
+
+#: ui/settings_panel.gd:632
 msgid "Interface scale"
 msgstr ""
 
-#: ui/settings_panel.gd:629
+#: ui/settings_panel.gd:634
 msgid "Size of menus, HUD and subtitles."
 msgstr ""
 
-#: ui/settings_panel.gd:630
-msgid "Colour-blind palette"
-msgstr ""
-
-#: ui/settings_panel.gd:631
-msgid "Okabe-Ito colours for hex progress, the hopper meter and part rarity."
-msgstr ""
-
-#: ui/settings_panel.gd:632 ui/settings_panel.gd:633
+#: ui/settings_panel.gd:635 ui/settings_panel.gd:636
 msgid "Subtitles"
 msgstr ""
 
-#: ui/settings_panel.gd:634
-msgid "WREN's lines."
-msgstr ""
-
-#: ui/settings_panel.gd:635
-msgid "Subtitle size"
-msgstr ""
-
-#: ui/settings_panel.gd:635
-msgid "Small"
-msgstr ""
-
-#: ui/settings_panel.gd:635
-msgid "Large"
-msgstr ""
-
 #: ui/settings_panel.gd:637
-msgid "Subtitle background"
+msgid "WREN's lines and story captions, with the speaker's name."
 msgstr ""
 
 #: ui/settings_panel.gd:638
-msgid "A solid backdrop behind subtitle text."
+msgid "Subtitle size"
+msgstr ""
+
+#: ui/settings_panel.gd:638
+msgid "Small"
+msgstr ""
+
+#: ui/settings_panel.gd:638
+msgid "Large"
+msgstr ""
+
+#: ui/settings_panel.gd:638
+msgid "Extra large"
+msgstr ""
+
+#: ui/settings_panel.gd:640
+msgid "Subtitle backing"
+msgstr ""
+
+#: ui/settings_panel.gd:640 data/style_parts.json:options.head[none].name data/style_parts.json:options.shoulders[none].name
+#: data/style_parts.json:options.held[none].name data/style_parts.json:options.companion[none].name
+msgid "None"
+msgstr ""
+
+#: ui/settings_panel.gd:640
+msgid "Soft"
+msgstr ""
+
+#: ui/settings_panel.gd:640
+msgid "Solid"
+msgstr ""
+
+#: ui/settings_panel.gd:641
+msgid "The dark band behind subtitle text."
+msgstr ""
+
+#: ui/settings_panel.gd:643
+msgid "Colour"
+msgstr ""
+
+#: ui/settings_panel.gd:644
+msgid "Colour-blind mode"
+msgstr ""
+
+#: ui/settings_panel.gd:645
+msgid "Changes the interface's red, green and amber to colours your eyes can tell apart."
+msgstr ""
+
+#: ui/settings_panel.gd:647
+msgid "Motion"
+msgstr ""
+
+#: ui/settings_panel.gd:648
+msgid "Reduced motion"
+msgstr ""
+
+#: ui/settings_panel.gd:649
+msgid "No screen flashes, shaking or flicker; a steadier camera."
+msgstr ""
+
+#: ui/settings_panel.gd:650
+msgid "Camera shake"
+msgstr ""
+
+#: ui/settings_panel.gd:834
+msgid "WREN"
+msgstr ""
+
+#: ui/settings_panel.gd:838
+msgid "Bring every cube to the bench by the pod."
+msgstr ""
+
+#: ui/settings_panel.gd:863
+msgid "Next step"
+msgstr ""
+
+#: ui/settings_panel.gd:863
+msgid "Can't / danger"
 msgstr ""
 
 #: ui/stations_panel.gd:15
@@ -14561,11 +14623,6 @@ msgstr ""
 
 #: data/style_parts.json:options.eye_shape[heart].unlock.text
 msgid "Find 8 Collection trinkets"
-msgstr ""
-
-#: data/style_parts.json:options.head[none].name data/style_parts.json:options.shoulders[none].name data/style_parts.json:options.held[none].name
-#: data/style_parts.json:options.companion[none].name
-msgid "None"
 msgstr ""
 
 #: data/style_parts.json:options.head[fin].name

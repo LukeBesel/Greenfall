@@ -87,7 +87,7 @@ func set_core_charge(f: float) -> void:
 func set_hopper(fill: float, cap: float) -> void:
 	var r: float = fill / maxf(cap, 0.01)
 	if r >= 1.0 and _hopper >= 1.0:
-		_hopper_shake = 0.25
+		_hopper_shake = 0.0 if Settings.reduced_motion else 0.25  # [a11y]
 	_hopper = r
 
 
@@ -318,7 +318,7 @@ func _draw_slots(cx: float, y: float) -> void:
 			draw_style_box(_sb_slot, r)
 			if s > 0.01:
 				_sb_sel.border_color = Color(CYAN, 0.9 * s)
-				_sb_sel.shadow_color = Color(CYAN, (0.18 + 0.06 * sin(_t * 2.4)) * s)
+				_sb_sel.shadow_color = Color(CYAN, (0.18 + (0.0 if Settings.reduced_motion else 0.06 * sin(_t * 2.4))) * s)  # [a11y]
 				_sb_sel.bg_color = Color(0.05, 0.09, 0.11, 0.62 * s)
 				draw_style_box(_sb_sel, r)
 		var c: Vector2 = r.get_center() + Vector2(0, -1)
