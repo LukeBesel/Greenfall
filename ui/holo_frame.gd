@@ -75,7 +75,7 @@ static func show_hud(layers: Array[CanvasLayer]) -> void:
 static func vignette() -> ColorRect:
 	var cr := ColorRect.new()
 	cr.set_anchors_preset(Control.PRESET_FULL_RECT)
-	cr.color = Color(0.02, 0.022, 0.025, 0.38)
+	cr.color = Color(0.02, 0.022, 0.025, 0.5)  # the world at half behind an open screen (art review 2)
 	return cr
 
 

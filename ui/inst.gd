@@ -138,8 +138,10 @@ static func header(name_: String) -> Control:
 		var l: Label = text(name_.to_upper(), 17, CREAM, stencil())
 		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		return l
+	# The off-white plate means one thing, "this is the selected one" (art review 2), so the name
+	# plate is dark painted metal: the orange band, the stencilled name in cream.
 	var plate := PanelContainer.new()
-	var sb := box(SHELL, Color(0, 0, 0, 0), 0, 0)
+	var sb := box(Color(0.215, 0.225, 0.24), Color(0.075, 0.078, 0.085), 1, 0)
 	sb.content_margin_right = 14
 	plate.add_theme_stylebox_override("panel", sb)
 	plate.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -150,7 +152,7 @@ static func header(name_: String) -> Control:
 	band.color = ORANGE
 	band.custom_minimum_size = Vector2(10, 30)
 	hb.add_child(band)
-	var l2: Label = text(name_.to_upper(), 17, INK, stencil())
+	var l2: Label = text(name_.to_upper(), 17, CREAM, stencil())
 	l2.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	hb.add_child(l2)
 	return plate
@@ -159,7 +161,7 @@ static func header(name_: String) -> Control:
 ## The text colour of a tab: the open one stands out from the others in both variants.
 static func tab_ink(on: bool) -> Color:
 	if b():
-		return INK if on else CREAM
+		return CREAM if on else MUTED
 	return CREAM if on else MUTED
 
 
@@ -169,8 +171,16 @@ static func tab(btn: Button, on: bool) -> void:
 	var normal: StyleBoxFlat
 	var hover: StyleBoxFlat
 	if b():
-		normal = box(SHELL if on else Color(0.215, 0.225, 0.24), Color(0.075, 0.078, 0.085), 1, 8)
-		hover = box(SHELL if on else Color(0.27, 0.28, 0.3), Color(0.075, 0.078, 0.085), 1, 8)
+		# A key: the open one is pressed in (darker) with the amber edge under it; not off-white.
+		normal = box(Color(0.12, 0.125, 0.135) if on else Color(0.215, 0.225, 0.24), Color(0.075, 0.078, 0.085), 1, 8)
+		hover = box(Color(0.12, 0.125, 0.135) if on else Color(0.27, 0.28, 0.3), Color(0.075, 0.078, 0.085), 1, 8)
+		if on:
+			for sbk: StyleBoxFlat in [normal, hover]:
+				sbk.border_color = AMBER
+				sbk.border_width_left = 0
+				sbk.border_width_right = 0
+				sbk.border_width_top = 0
+				sbk.border_width_bottom = 3
 	else:
 		normal = box(Color(1, 1, 1, 0.05 if on else 0.0), Color(0, 0, 0, 0), 0, 8)
 		normal.border_color = AMBER if on else LINE
