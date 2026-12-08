@@ -306,7 +306,7 @@ static func research() -> Array:
 				for r: String in Research.requires(id):
 					if not Research.has(r):
 						names.append(_tr(str(Research.def(r).get("name", r))))
-				it["requires"] = ", ".join(names) if not names.is_empty() else Research.reason(id)
+				it["requires"] = (_tr("Needs research: %s") % ", ".join(names)) if not names.is_empty() else Research.reason(id)  # [machines] plain words, not a bare name
 			_:
 				var why: String = Research.reason(id)
 				it["state"] = "ready" if Research.can_start(id) else ("short" if not GameState.can_afford("cubes", Research.cost(id)) else "locked")

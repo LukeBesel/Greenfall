@@ -1,38 +1,36 @@
 class_name BenchKit
 extends RefCounted
 ## [ui2] Shared pieces for the workbench tabs so every tab reads the same: one card style, one
-## title / body size, a big primary button, a cost row with the currency icons (red when short),
+## title / body size, a big primary button, a cost row with the currency icons (muted when short),
 ## and "spot" pips (crew spots, Mk steps, hub levels).
 
-## [ui2] Holographic look (owner playtest 2: "simple, smaller, futuristic"): dark glass, thin cyan
-## frame with a soft outer glow; green = you can afford it, dim / red = you can't (with what's missing).
-const HOLO := Color(0.55, 0.9, 1.0)
-const GLASS := Color(0.025, 0.05, 0.065, 0.82)
-const OK := Color(0.45, 0.95, 0.6)
+## [machines] The painted-hardware look (ui/machine_kit.gd, docs/MACHINE_SCREENS.md): the old
+## holo names stay so every screen built on them changes with it. HOLO is plain cream ink now (cyan
+## is Lumi's alone), OK is the olive "done / yours", SHORT the red "can't".
+const HOLO: Color = MachineKit.CREAM
+const GLASS: Color = MachineKit.STEEL_DOWN
+const OK: Color = MachineKit.OLIVE
 const TITLE_SIZE: int = 24
 const BODY_SIZE: int = 17
 const SMALL_SIZE: int = 15
 const BTN_SIZE: int = 19
-const BTN_H: float = 54.0
-const CARD_BG := Color(0.03, 0.055, 0.07, 0.78)
-const SHORT := Color(1.0, 0.5, 0.42)
-const CYAN := Color(0.45, 0.85, 1.0)
+const BTN_H: float = 50.0
+const CARD_BG: Color = MachineKit.STEEL_DOWN
+const SHORT: Color = MachineKit.RED
+const CYAN: Color = MachineKit.MUTED
 
 
-## A glass panel with a thin glowing frame (`glow` 0..1 sets the outer glow).
-static func holo(border: Color = Color(HOLO, 0.32), bg: Color = CARD_BG, glow: float = 0.5, radius: int = 10, pad: int = 14) -> StyleBoxFlat:
-	var sb: StyleBoxFlat = UITheme.box(bg, border, 1, radius, pad)
-	sb.shadow_color = Color(border.r, border.g, border.b, 0.16 * glow)
-	sb.shadow_size = int(round(7.0 * glow))
-	sb.anti_aliasing = true
-	sb.corner_detail = 1  # [ui7] chamfered (cut) corners, the holo frame's look
-	return sb
+## A flat painted field with a hairline (was a glass panel with a glow): `border` keeps its hue at
+## a quiet strength, `glow` is ignored (nothing glows on a machine screen).
+static func holo(border: Color = Color(HOLO, 0.32), bg: Color = CARD_BG, _glow: float = 0.5, radius: int = 10, pad: int = 14) -> StyleBoxFlat:
+	var edge := Color(border, minf(border.a, 0.35)) if border.a > 0.0 else Color(0, 0, 0, 0)
+	return MachineKit.fill(bg, mini(radius, MachineKit.RADIUS), pad, edge)
 
 
-## A card: [PanelContainer, VBoxContainer body]. `accent` tints the thin frame.
-static func card(accent: Color = Color(HOLO, 0.28), min_w: float = 0.0) -> Array:
+## A card: [PanelContainer, VBoxContainer body]. `accent` tints the hairline.
+static func card(accent: Color = MachineKit.SEAM, min_w: float = 0.0) -> Array:
 	var pc := PanelContainer.new()
-	pc.add_theme_stylebox_override("panel", holo(accent, CARD_BG, 0.4, 10, 14))
+	pc.add_theme_stylebox_override("panel", holo(accent, CARD_BG, 0.0, 4, 14))
 	pc.custom_minimum_size = Vector2(min_w, 0)
 	pc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var vb := VBoxContainer.new()
@@ -42,54 +40,45 @@ static func card(accent: Color = Color(HOLO, 0.28), min_w: float = 0.0) -> Array
 
 
 static func set_accent(pc: PanelContainer, accent: Color, bg: Color = CARD_BG) -> void:
-	pc.add_theme_stylebox_override("panel", holo(accent, bg, 1.0 if accent.a > 0.5 else 0.4, 10, 14))
+	pc.add_theme_stylebox_override("panel", holo(accent, bg, 0.0, 4, 14))
 
 
-static func title(text: String, col: Color = Color.WHITE) -> Label:
-	var l: Label = UITheme.label(text, TITLE_SIZE, col)
-	l.add_theme_constant_override("outline_size", 0)
-	return l
+static func title(text: String, col: Color = MachineKit.CREAM) -> Label:
+	return MachineKit.heading(text, TITLE_SIZE, col)
 
 
-static func body(text: String, col: Color = UITheme.MUTED, size: int = BODY_SIZE) -> Label:
-	var l: Label = UITheme.label(text, size, col)
+static func body(text: String, col: Color = MachineKit.MUTED, size: int = BODY_SIZE) -> Label:
+	var l: Label = MachineKit.text(text, size, col)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	l.custom_minimum_size.x = 120
 	return l
 
 
-## A small caps heading with tracking, e.g. "NEXT LEVEL".
-static func caps(text: String, col: Color = CYAN) -> Label:
-	var l: Label = UITheme.label(text.to_upper(), 13, col)
-	l.add_theme_constant_override("outline_size", 0)
-	return l
+## A small caps heading, e.g. "NEXT LEVEL".
+static func caps(text: String, col: Color = MachineKit.MUTED) -> Label:
+	return MachineKit.eyebrow(text, col)
 
 
-## The big primary action of a card: green glass with a glow when it can be pressed, dim when not.
+## The one main action: amber paint, dark ink (MachineKit.primary); steel when it can't be pressed.
 static func big_button(text: String = "") -> Button:
 	var b := Button.new()
 	b.text = text
 	b.custom_minimum_size = Vector2(0, BTN_H)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	b.add_theme_font_size_override("font_size", BTN_SIZE)
 	b.clip_text = true
 	b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	style_action(b, OK)
+	MachineKit.primary(b)
+	b.add_theme_font_size_override("font_size", BTN_SIZE)
 	return b
 
 
-## Holographic button style in `col` (normal / hover / pressed glow, a dim disabled state).
+## Button style by meaning: the OK / amber colours are the main action, anything else is quiet.
 static func style_action(b: Button, col: Color) -> void:
-	b.add_theme_stylebox_override("normal", holo(Color(col, 0.75), Color(col.r * 0.22, col.g * 0.22, col.b * 0.22, 0.85), 0.8, 8, 8))
-	b.add_theme_stylebox_override("hover", holo(col, Color(col.r * 0.32, col.g * 0.32, col.b * 0.32, 0.9), 1.2, 8, 8))
-	b.add_theme_stylebox_override("pressed", holo(col, Color(col.r * 0.45, col.g * 0.45, col.b * 0.45, 0.95), 1.4, 8, 8))
-	b.add_theme_stylebox_override("disabled", holo(Color(1, 1, 1, 0.1), Color(0.05, 0.06, 0.07, 0.6), 0.0, 8, 8))
-	b.add_theme_stylebox_override("focus", holo(Color.WHITE, Color(0, 0, 0, 0), 0.6, 8, 8))
-	b.add_theme_color_override("font_color", col.lightened(0.55))
-	b.add_theme_color_override("font_hover_color", Color.WHITE)
-	b.add_theme_color_override("font_pressed_color", Color.WHITE)
-	b.add_theme_color_override("font_disabled_color", Color(0.6, 0.62, 0.64, 0.8))
+	if col == OK or col == MachineKit.AMBER or col == UITheme.GOLD:
+		MachineKit.primary(b)
+	else:
+		MachineKit.quiet(b)
 
 
 ## A quieter secondary button (same height as big_button).
@@ -98,10 +87,10 @@ static func soft_button(text: String = "") -> Button:
 	b.text = text
 	b.custom_minimum_size = Vector2(0, BTN_H)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	b.add_theme_font_size_override("font_size", BTN_SIZE - 1)
 	b.clip_text = true
 	b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	style_action(b, HOLO)
+	MachineKit.quiet(b)
+	b.add_theme_font_size_override("font_size", BTN_SIZE - 1)
 	return b
 
 
@@ -154,18 +143,16 @@ class CostRow extends HBoxContainer:
 				add_child(gap)
 			any = true
 			var ok: bool = GameState.can_afford(id, BigNum.from_float(v))
-			add_child(CurrencyIcon.new(id, px, CurrencyIcon.tint(id) if ok else BenchKit.SHORT))
-			var l: Label = UITheme.label(Settings.fmt(BigNum.from_float(ceilf(v - 0.0001))), font_size, BenchKit.OK if ok else BenchKit.SHORT)
-			l.add_theme_constant_override("outline_size", 0)
+			add_child(CurrencyIcon.new(id, px, CurrencyIcon.tint(id) if ok else MachineKit.MUTED))
+			var l: Label = MachineKit.text(Settings.fmt(BigNum.from_float(ceilf(v - 0.0001))), font_size, MachineKit.CREAM if ok else MachineKit.MUTED, MachineKit.head_font())
 			l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			add_child(l)
 			if not ok and show_missing:  # [ui2] say what's missing, not just "red"
-				var ml: Label = UITheme.label(TranslationServer.translate("need %s") % Currencies.missing_text(id, v), maxi(font_size - 4, 12), Color(BenchKit.SHORT, 0.85))
-				ml.add_theme_constant_override("outline_size", 0)
+				var ml: Label = MachineKit.text(TranslationServer.translate("need %s") % Currencies.missing_text(id, v), maxi(font_size - 4, 12), MachineKit.RED)
 				ml.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 				add_child(ml)
 		if not any and free_text != "":
-			add_child(UITheme.label(free_text, font_size - 2, UITheme.MUTED))
+			add_child(MachineKit.text(free_text, font_size - 2, MachineKit.MUTED))
 
 
 ## A row of spot pips: `filled` of `total` lit in `col`, the rest hollow. Round (crew spots) or
@@ -201,17 +188,15 @@ class Pips extends Control:
 			if bars:
 				var r := Rect2(x, 2.0 + pip * 0.25, pip * 2.2, pip * 0.5)
 				if on:
-					draw_rect(r.grow(2.0), Color(col, 0.18))
 					draw_rect(r, col)
 				else:
-					draw_rect(r, Color(1, 1, 1, 0.28), false, 1.2)
+					draw_rect(r, Color(MachineKit.FAINT, 0.9), false, 1.0)
 			else:
 				var c := Vector2(x + pip * 0.5, 2.0 + pip * 0.5)
 				if on:
-					draw_circle(c, pip * 0.5 + 2.0, Color(col, 0.18))
-					draw_circle(c, pip * 0.5, col)
+					draw_circle(c, pip * 0.5, col, true, -1.0, true)
 				else:
-					draw_arc(c, pip * 0.5 - 0.6, 0.0, TAU, 20, Color(1, 1, 1, 0.32), 1.3, true)
+					draw_arc(c, pip * 0.5 - 0.6, 0.0, TAU, 20, Color(MachineKit.FAINT, 0.9), 1.2, true)
 
 
 ## A drawn HudIcons glyph as a Control (role icons on the robot cards, etc.).
@@ -227,8 +212,6 @@ class Glyph extends Control:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 		size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
-	func _draw() -> void:
+	func _draw() -> void:  # [machines] the bare painted glyph: no circle behind it
 		var r: float = minf(size.x, size.y) * 0.5
-		draw_circle(size * 0.5, r, Color(col, 0.08))
-		draw_arc(size * 0.5, r - 1.0, 0.0, TAU, 40, Color(col, 0.35), 1.2, true)
-		HudIcons.draw(self, kind, size * 0.5, r * 0.62, col, w)
+		HudIcons.draw(self, kind, size * 0.5, r * 0.7, col, w)
