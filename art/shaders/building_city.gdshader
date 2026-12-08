@@ -456,12 +456,18 @@ void fragment() {
 			// Ivy: climbs from the foot of some walls and hangs over some parapets. Mostly dry and
 			// brown-green in a dirty town; a clean block's ivy is in leaf.
 			if (tex_id <= 2 && h_base < 99.0) {
+				// [greening] The ivy spreads as the block is cleaned (life.g, eased by TownLife): more
+				// walls carry it, it climbs higher, its mass closes and more hangs from the parapets.
+				// A dirty block keeps a few dry stems at the wall feet.
+				float spread = life.g;
 				float wall_k = h21(vec2(salt, 3.1));
-				float reach = 1.0 + 13.0 * smoothstep(0.42, 0.9, vnoise(vec2(fp.x * 0.16, 5.0 + wall_k * 9.0))) * step(0.45, wall_k);
+				float reach = 1.0 + 13.0 * smoothstep(0.42, 0.9, vnoise(vec2(fp.x * 0.16, 5.0 + wall_k * 9.0))) * step(mix(0.62, 0.3, spread), wall_k);
+				reach *= mix(0.45, 1.15, spread);
 				float body = vnoise(fp * 0.4 + 13.0) * 0.7 + vnoise(fp * 1.9 + 3.0) * 0.3;
-				float iv = (1.0 - smoothstep(reach * 0.45, reach, h_base)) * smoothstep(0.38, 0.56, body);
-				float hang = 0.6 + 3.2 * vnoise(vec2(fp.x * 0.45, 8.0)) * step(0.5, fract(wall_k * 7.0));
-				iv = max(iv, (1.0 - smoothstep(hang * 0.5, hang, h_top)) * smoothstep(0.42, 0.56, vnoise(vec2(fp.x * 0.3, 21.0 + wall_k))));
+				float thin = 0.09 * (1.0 - spread);
+				float iv = (1.0 - smoothstep(reach * 0.45, reach, h_base)) * smoothstep(0.38 + thin, 0.56 + thin, body);
+				float hang = (0.6 + 3.2 * vnoise(vec2(fp.x * 0.45, 8.0)) * step(mix(0.62, 0.4, spread), fract(wall_k * 7.0))) * mix(0.5, 1.1, spread);
+				iv = max(iv, (1.0 - smoothstep(hang * 0.5, hang, h_top)) * smoothstep(0.42 + thin, 0.56 + thin, vnoise(vec2(fp.x * 0.3, 21.0 + wall_k))));
 				if (iv > 0.02) {
 					// Leaf by leaf up close (each its own green, darker at its edge); a soft mass far off.
 					vec2 lf = leaves(fp * 7.0);
@@ -540,8 +546,9 @@ void fragment() {
 		metal = 0.5 * cell * (1.0 - dust2);
 		spec = 0.7;
 	} else if (kind == 5) {
-		// Dry planter soil with leaf litter.
+		// Dry planter soil with leaf litter; [greening] dark and moist again once the block is clean.
 		alb = tint * (0.7 + 0.5 * vnoise(wp.xz * 9.0)) * (0.85 + 0.3 * h21(floor(wp.xz * 30.0)));
+		alb *= mix(1.0, 0.7, smoothstep(0.5, 0.95, life.g));
 		rough = 1.0;
 	} else if (kind == 6) {
 		// Flat colour (fabric, plastic, wood, dead plants); optional awning stripes, sun-faded.
@@ -553,6 +560,18 @@ void fragment() {
 		alb = mix(alb, vec3(lum(alb)) * vec3(1.0, 0.97, 0.9), 0.3 * dirty);
 		alb *= 1.0 - 0.35 * smoothstep(0.5, 0.85, vnoise(fp * 1.6 + 8.0)) * dirty;
 		rough = 0.85;
+		if ((flags & 8192) != 0) {
+			// [greening] A rooftop or terrace planting (BuildingDetail.F_PLANT): dry stalks and a
+			// withered shrub while the block is dirty, back in leaf (olive, plant by plant) as it is
+			// cleaned, and a few pale flowers once it is planted too (stage 3).
+			float th = 0.55 + 0.3 * h21(floor(wp.xz * 1.3) + 7.0);  // each planting its own moment
+			float wake = smoothstep(th, th + 0.15, life.g);
+			vec3 leaf = vec3(0.11, 0.17, 0.05) * (0.8 + 0.45 * vnoise(wp.xz * 7.0 + wp.y * 5.0));
+			alb = mix(alb, leaf, wake);
+			float bloom = step(0.84, h21(floor(wp.xz * 11.0) + floor(wp.y * 11.0) * 3.1)) * smoothstep(0.85, 1.0, life.b) * wake;
+			alb = mix(alb, vec3(0.66, 0.64, 0.56), bloom);
+			rough = mix(rough, 0.75, wake);
+		}
 	} else if (kind == 7) {
 		// Coping / cornice: cast stone, weathered grey with dark runs from its top.
 		vec3 c = texture(tex_concrete, fp * 0.3).rgb;
