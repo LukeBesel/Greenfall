@@ -1250,11 +1250,6 @@ func scoop_take(weight: float = 0.5, dur: float = 0.4) -> void:
 	_take_aim = _reach_target()
 
 
-## [scoop] True while a grab is under way (reach, grab or pull).
-func is_grabbing() -> bool:
-	return _take_t < _take_dur
-
-
 ## Where the right claw reaches: the beam's target (float space), else the ground ahead.
 func _reach_target() -> Vector3:
 	if _beam_target != null and is_inside_tree():
@@ -1306,6 +1301,16 @@ func _gulp(w: float) -> void:
 	_body_v.x -= 0.15 + 0.2 * w
 
 
+## The arms' rest pose (pitch, yaw inward, roll outward, elbow; the left arm mirrored by the caller):
+## everything else (the scoop, carrying, the map, petting, a hop) is laid over it.
+## [hero v2] Out and a little up and forward, elbows bent; [art2] they trail under way and swing
+## through when he stops (_arm_lag).
+func _rest_pose(left: bool) -> Vector4:
+	if left:
+		return Vector4(ARM_REST.x + 0.08 * sin(_t * 1.3 + 1.0) + _arm_lag * 0.9, 0.0, ARM_REST.z + 0.04 * sin(_t * 0.9 + 0.7), ARM_REST.y)
+	return Vector4(ARM_REST.x + 0.08 * sin(_t * 1.3) + _arm_lag, 0.0, ARM_REST.z + 0.04 * sin(_t * 0.9), ARM_REST.y)
+
+
 ## Arms, claws and the scoop's body lean for this frame; returns the petting envelope (head tilt).
 func _update_arms(delta: float) -> float:
 	var dt: float = minf(delta, 0.1)
@@ -1335,10 +1340,8 @@ func _update_arms(delta: float) -> float:
 			_gulp(g.y)
 		else:
 			_gulps[i] = g
-	# [hero v2] Rest: arms out and a little up and forward, elbows bent; [art2] they trail under way
-	# and swing through when he stops (_arm_lag).
-	var rest_r := Vector4(ARM_REST.x + 0.08 * sin(_t * 1.3) + _arm_lag, 0.0, ARM_REST.z + 0.04 * sin(_t * 0.9), ARM_REST.y)
-	var rest_l := Vector4(ARM_REST.x + 0.08 * sin(_t * 1.3 + 1.0) + _arm_lag * 0.9, 0.0, ARM_REST.z + 0.04 * sin(_t * 0.9 + 0.7), ARM_REST.y)
+	var rest_r: Vector4 = _rest_pose(false)
+	var rest_l: Vector4 = _rest_pose(true)
 	var to_r: Vector4 = rest_r
 	var to_l: Vector4 = rest_l
 	var cr: float = 0.2
