@@ -391,7 +391,7 @@ func _build_vault() -> void:
 	# The planter table in the middle, the tray on it, the grow lamp over it.
 	_mesh(root, ProcMesh.cyl(0.36, 0.5, 0.74, 24), white, Vector3(0, 0.37, 0))
 	_mesh(root, ProcMesh.cyl(0.52, 0.52, 0.07, 24), white, Vector3(0, 0.775, 0))
-	var lip := _mesh(root, ProcMesh.torus(0.5, 0.535, 32, 6), orange, Vector3(0, 0.79, 0))
+	var lip := _mesh(root, ProcMesh.torus(0.5, 0.535, 32, 6), dark, Vector3(0, 0.79, 0))  # [g9film] graphite, not a second orange
 	lip.scale = Vector3(1, 0.5, 1)
 	tray = build_tray()
 	tray.position = Vector3(0, 0.84, 0)
