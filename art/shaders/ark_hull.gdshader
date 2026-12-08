@@ -34,6 +34,9 @@ uniform float lit_share : hint_range(0.0, 1.0) = 0.42;
 uniform float run_len = 3.4;
 // How dark the belly goes (0 = no darker), and a frame line every `frame_step` metres along.
 uniform float belly_dark : hint_range(0.0, 1.0) = 0.55;
+// [space2] Grid mode only: 1 = each window row is a graphite deck band with wide slot windows in
+// it (the ring); 0 = small square windows on the paint.
+uniform float strip : hint_range(0.0, 1.0) = 0.0;
 uniform float frame_step = 5.5;
 varying vec3 lp;
 varying vec3 ln;
@@ -118,11 +121,15 @@ void fragment() {
 		vec2 wf = fract(wu);
 		vec2 d = abs(wf - 0.5);
 		vec2 aw = fwidth(wu) * 0.9;
-		float sh = (1.0 - smoothstep(0.22 - aw.x, 0.22 + aw.x, d.x)) * (1.0 - smoothstep(0.16 - aw.y, 0.16 + aw.y, d.y));
-		float frame = (1.0 - smoothstep(0.34, 0.4, d.x)) * gate;
+		vec2 half_win = mix(vec2(0.22, 0.16), vec2(0.36, 0.2), strip);
+		float sh = (1.0 - smoothstep(half_win.x - aw.x, half_win.x + aw.x, d.x)) * (1.0 - smoothstep(half_win.y - aw.y, half_win.y + aw.y, d.y));
+		float frame = (1.0 - smoothstep(0.34, 0.4, d.x)) * gate * (1.0 - strip);
 		col = mix(col, vec3(0.03, 0.032, 0.036), frame * 0.5);
+		// The deck band: graphite across the row, a thin warm-white sill above and below.
+		float bandv = (1.0 - smoothstep(0.34 - aw.y, 0.34 + aw.y, d.y)) * gate * strip;
+		col = mix(col, vec3(0.05, 0.052, 0.056), bandv * 0.8);
 		win = sh * gate;
-		vec2 rid = vec2(floor(UV.x / run_len), wc.y);
+		vec2 rid = vec2(floor(UV.x / run_len + 3.0 * hash2(vec2(wc.y, 1.0))), wc.y);
 		lit = step(1.0 - lit_share, hash2(rid + 5.0)) * step(0.15, hash2(wc + 7.0));
 		lit *= step(hash2(rid + 31.0), power * 1.02);
 		wid = hash2(rid + 13.0);

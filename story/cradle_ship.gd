@@ -159,7 +159,7 @@ static func lathe(rows: Array, sides: int, sx: float = 1.0, girth: float = 30.0,
 
 ## A ring round the Z axis: major radius `big`, tube half sizes (radial, axial). Windows are
 ## allowed on its outer shoulders. UV in metres.
-static func ring_mesh(big: float, ra: float, rz: float, major: int = 64, minor: int = 12) -> ArrayMesh:
+static func ring_mesh(big: float, ra: float, rz: float, major: int = 64, minor: int = 16) -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var around: float = TAU * big
@@ -167,7 +167,9 @@ static func ring_mesh(big: float, ra: float, rz: float, major: int = 64, minor: 
 	for i: int in major:
 		for j: int in minor:
 			var mid: float = TAU * (j + 0.5) / minor  # 0 = the outer rim, PI/2 = facing aft (+Z)
-			var win: bool = absf(sin(mid)) > 0.8 and cos(mid) > 0.0  # [g9film] one deck row each side
+			# [space2] Two deck rows each side (16 sides: rows at 56 and 79 degrees); one row of
+			# small square windows read as a line of dots.
+			var win: bool = absf(sin(mid)) > 0.8 and cos(mid) > 0.0
 			var band: bool = cos(mid) > 0.92
 			var col: Color = (GRAPHITE if band else PEARL)
 			col.a = 1.0 if win else 0.0
@@ -317,8 +319,12 @@ func _build_dome() -> void:
 	_add(ProcMesh.cyl(DOME_R + 0.25, DOME_R + 0.6, 0.9, 48), dark, Vector3(0, -0.35, 0), Vector3.ZERO, Vector3.ONE, holder)
 	_add(ProcMesh.torus(DOME_R + 0.12, DOME_R + 0.3, 64, 6), _paint(PEARL, 0.45, 0.2), Vector3(0, 0.1, 0), Vector3.ZERO, Vector3(1, 0.8, 1), holder)
 	_dome_mat = dome_material()
-	_dome_mat.set_shader_parameter("rib_w", 0.018)  # [g9film] fine ribs (the thick white ones read as a cage)
-	_dome_mat.set_shader_parameter("rib", Color(0.62, 0.6, 0.56))
+	# [g9film] fine ribs (the thick white ones read as a cage). [space2] Finer still, more of them
+	# and graphite, like a real glazed frame: pale ribs still read as a bold cage in the close-up.
+	_dome_mat.set_shader_parameter("rib_w", 0.011)
+	_dome_mat.set_shader_parameter("ribs_round", 18.0)
+	_dome_mat.set_shader_parameter("ribs_up", 4.0)
+	_dome_mat.set_shader_parameter("rib", Color(0.3, 0.3, 0.3))
 	var glass := _add(dome_mesh(DOME_R, DOME_SY), _dome_mat, Vector3(0, 0.1, 0), Vector3.ZERO, Vector3.ONE, holder)
 	glass.name = "Glass"
 	glass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -333,8 +339,10 @@ func _build_dome() -> void:
 	var leaf := Mats.lamp(Color(0.3, 0.5, 0.22), 0.05)
 	leaf.albedo_color = Color(0.16, 0.26, 0.1)  # [g9film] olive, in the dome's shade
 	leaf.roughness = 0.85
+	leaf.vertex_color_use_as_albedo = true  # [space2] each clump its own shade (see tones)
 	var crowns: Array[Transform3D] = []
 	var trunks: Array[Transform3D] = []
+	var tones: Array[Color] = []
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7
 	for i: int in 130:
@@ -348,16 +356,31 @@ func _build_dome() -> void:
 		if sapling:
 			trunks.append(Transform3D(Basis().scaled(Vector3(1, h, 1)), p + Vector3(0, h * 0.5, 0)))
 		var squash: float = rng.randf_range(0.9, 1.3) if sapling else rng.randf_range(0.35, 0.55)
-		crowns.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(cr * rng.randf_range(0.8, 1.3), cr * squash, cr)), p + Vector3(0, h + cr * squash * 0.55, 0)))
+		# [space2] A shrub is a clump of three smaller, uneven lobes in a few shades of olive (one
+		# smooth flattened sphere each read as a ball in the close-up).
+		var lobes: int = 2 if sapling else 3
+		var tone: Color = Color(1, 1, 1).lerp(Color(1.25, 1.1, 0.75), rng.randf() * 0.6) * rng.randf_range(0.7, 1.15)
+		for l: int in lobes:
+			var la: float = rng.randf() * TAU
+			var off := Vector3(cos(la), 0, sin(la)) * cr * rng.randf_range(0.3, 0.6)
+			var lr: float = cr * rng.randf_range(0.6, 0.8)
+			var lsq: float = squash * rng.randf_range(0.8, 1.25)
+			off.y = lr * lsq * rng.randf_range(0.1, 0.5)
+			crowns.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).rotated(Vector3.RIGHT, rng.randf_range(-0.25, 0.25)).scaled(Vector3(lr * rng.randf_range(0.8, 1.3), lr * lsq, lr)), p + Vector3(0, h + lr * lsq * 0.55, 0) + off))
+			tones.append(Color(tone.r * rng.randf_range(0.9, 1.1), tone.g * rng.randf_range(0.92, 1.08), tone.b, 1.0))
 	_add(ProcMesh.cyl(1.7, 1.7, 0.03, 32), _paint(Color(0.3, 0.32, 0.35), 0.6, 0.3), Vector3(0, 0.19, 0), Vector3.ZERO, Vector3.ONE, holder)
 	for spec: Array in [[ProcMesh.cyl(0.035, 0.05, 1.0, 5), bark, trunks], [ProcMesh.sphere(1.0, 8, 5), leaf, crowns]]:
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
+		var shaded: bool = spec[1] == leaf
+		mm.use_colors = shaded
 		mm.mesh = spec[0]
 		var xs: Array[Transform3D] = spec[2]
 		mm.instance_count = xs.size()
 		for i: int in xs.size():
 			mm.set_instance_transform(i, xs[i])
+			if shaded:
+				mm.set_instance_color(i, tones[i])
 		var mmi := MultiMeshInstance3D.new()
 		mmi.multimesh = mm
 		mmi.material_override = spec[1]
@@ -381,7 +404,10 @@ func _build_ring() -> void:
 	_ring.position = Vector3(0, 0, RING_Z)
 	add_child(_ring)
 	_ring_mat = hull_material()
-	_ring_mat.set_shader_parameter("window_cell", Vector2(0.5, 0.75))
+	# [space2] One window row per mesh row (the tube's girth / 16 sides), as wide slots in a
+	# graphite deck band (the hull shader's "strip" mode), lit in runs.
+	_ring_mat.set_shader_parameter("window_cell", Vector2(0.62, PI * (1.25 + 1.6) / 16.0))
+	_ring_mat.set_shader_parameter("strip", 1.0)
 	_ring_mat.set_shader_parameter("plate", Vector2(3.2, 1.4))
 	var tube := MeshInstance3D.new()
 	tube.mesh = ring_mesh(RING_R, 1.25, 1.6)
