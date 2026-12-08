@@ -126,3 +126,25 @@ func test_slots_size_and_cap() -> void:
 	assert_almost_eq(s.custom_minimum_size.x, 3 * BenchBots.Slots.W + 2 * BenchBots.Slots.GAP, 0.01)
 	s.set_counts(2, BenchBots.Slots.MAX_SHOWN + 1)
 	assert_false(s.visible, "too many spots: the count line says it")
+
+
+func test_fabricator_shows_what_it_builds_next() -> void:
+	var f := BotFabricator.new()
+	add_child_autofree(f)
+	f.planet_id = "test_portrait"
+	f.set_process(false)
+	BotFabricator.state("test_portrait")["built"] = true
+	f.cap = 6
+	f.only_types = ["scoopie"]
+	f.count_fn = func() -> int: return 0
+	var p := FabricatorPanel.new()
+	p.fab = f
+	add_child_autofree(p)
+	await wait_process_frames(2)
+	p.refresh()
+	await wait_process_frames(2)
+	var ps: Array = p.find_children("*", "RobotPortrait", true, false)
+	assert_eq(ps.size(), 1, "one picture beside the progress")
+	assert_eq((ps[0] as RobotPortrait).type_id, "scoopie", "the robot it builds next")
+	assert_false((ps[0] as RobotPortrait).locked)
+	assert_eq(_viewports(p), 1)

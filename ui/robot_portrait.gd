@@ -16,15 +16,15 @@ const PITCH_DEG: float = 17.0
 const BG := Color(0.058, 0.053, 0.047)
 const POOL := Color(0.235, 0.205, 0.168)  # the lit floor behind and under the robot
 const SIL := Color(0.035, 0.031, 0.027)  # a locked robot
-const SIL_RIM := Color(0.62, 0.47, 0.28)  # its edge, caught by the golden back light
+const SIL_RIM := Color(0.70, 0.53, 0.31)  # its edge, caught by the golden back light
 ## A locked robot: flat dark paint with a warm edge, so its shape reads on the dark floor.
 const SIL_SHADER: String = """shader_type spatial;
 render_mode unshaded, cull_back;
 uniform vec3 body : source_color;
 uniform vec3 rim : source_color;
 void fragment() {
-	float f = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
-	ALBEDO = mix(body, rim, f * 0.75);
+	float f = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 2.2);
+	ALBEDO = mix(body, rim, f * 0.9);
 }
 """
 
