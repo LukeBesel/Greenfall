@@ -81,3 +81,41 @@ func test_planet_fraction_and_region_counts_match_the_plain_scan() -> void:
 		for i: int in sites.size():
 			assert_eq(sm.region_counts(i), _ref_counts(sm, Array(sm.regions[i])), "region %d round %d" % [i, round_i])
 	far["pct_over"] = was_over
+
+
+func _ref_clearable(f: HexField, h: int, lc: int) -> bool:
+	var heavy: float = 0.0
+	for pid: int in f.hex_pieces[h]:
+		if f.piece_alive[pid] == 1 and Pace.piece_size(f, pid) > lc:
+			heavy += f.piece_vol[pid]
+	return heavy <= (1.0 - f.clean_threshold) * f.hex_total[h] + 0.001
+
+
+func test_hex_clearable_matches_the_full_sum() -> void:
+	var f := HexField.new(4, 3.2, 4471)
+	var types: Array = []
+	for id: String in Economy.junk_ids:
+		types.append(Economy.junk_types[id])
+	f.generate(types, Vector2i(20, 30))
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5
+	f.clean_threshold = 0.95
+	var n: int = f.piece_alive.size()
+	assert_gt(n, 100)
+	var checked: int = 0
+	var both: Dictionary = {}
+	for round_i: int in 6:
+		f.piece_size.resize(n)
+		for pid: int in n:
+			f.piece_alive[pid] = 1 if rng.randf() < 0.7 else 0
+			f.piece_size[pid] = [Pace.SIZE_SMALL, Pace.SIZE_SMALL, Pace.SIZE_SMALL, Pace.SIZE_MEDIUM, Pace.SIZE_LARGE][rng.randi() % 5]
+		if round_i == 5:
+			f.piece_size.resize(n / 2)  # pieces past piece_size fall back to Pace.piece_size's model test
+		for h: int in f.hex_pieces.size():
+			for lc: int in [Pace.SIZE_SMALL, Pace.SIZE_MEDIUM]:
+				var want: bool = _ref_clearable(f, h, lc)
+				assert_eq(Pace.hex_clearable(f, h, lc), want, "hex %d lift %d round %d" % [h, lc, round_i])
+				both[want] = true
+				checked += 1
+	assert_gt(checked, 50)
+	assert_eq(both.size(), 2, "both answers came up")
