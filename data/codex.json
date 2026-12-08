@@ -51,11 +51,11 @@
   "shards": {
     "back_soon": {"desc": "A hand-lettered sign from a bakery. Marta promised to be back soon."},
     "kid_drawing": {"desc": "A crayon drawing, folded small enough to fit a pocket."},
-    "gardener_list": {"desc": "Someone's to-do list for a garden. Half the items are ticked."},
+    "gardener_list": {"desc": "A gardener's to-do list. None of it got done."},
     "receipt": {"desc": "A till receipt from the last ordinary day."},
-    "maint_log": {"desc": "A maintenance log for a unit that looked a lot like Lumi."},
-    "pause_memo": {"desc": "An office memo about the evacuation. Very polite. Very tired."},
-    "voicemail": {"desc": "A voicemail transcript. Someone was calling to say they were safe."},
+    "maint_log": {"desc": "The log of a cleaning robot that waited at its dock for a very long time."},
+    "pause_memo": {"desc": "An office memo telling the town's cleaning robots to stop and wait."},
+    "voicemail": {"desc": "A voicemail from a dad, the night before the town left."},
     "poster": {"desc": "A faded safety poster. The smiling robot on it is waving."}
   },
   "landmarks": {
