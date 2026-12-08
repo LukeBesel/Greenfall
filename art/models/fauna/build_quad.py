@@ -56,7 +56,7 @@ def asis(c):
 	"""Baked coats. Tuned by eye in the game's own light (tools/fauna_lineup.tscn): plain sRGB
 	values came out washed, 2.2 came out near black under the AgX tonemap."""
 	l = 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]
-	return tuple((k + (l - k) * 0.32) ** 1.5 for k in c)
+	return tuple((k + (l - k) * 0.5) ** 1.35 for k in c)
 
 
 def mixc(a, b, t):
@@ -786,7 +786,7 @@ def animate(rig, s):
 		for f in range(1, n + 2, 6):
 			t = (f - 1) / float(n)
 			br = math.sin(t * math.tau * 2)
-			rot = {"hips": (4, 0, 0), "spine": (-2, 0, -8), "chest": (-2 + 1.0 * br, 0, -8), "neck": (-38, 0, -14), "head": (-6, 0, -12),
+			rot = {"hips": (4, 0, 12), "spine": (-2, 0, -20), "chest": (-2 + 1.0 * br, 0, -22), "neck": (-30, 0, -30), "head": (-8, 0, -26),
 				"tail0": (-6, 0, 55), "tail1": (0, 0, 50), "tail2": (0, 0, 45), "tail3": (0, 0, 40), "tail4": (0, 0, 30), "ear.L": (0, 0, 8), "ear.R": (0, 0, -8)}
 			feet = planted(rig, {
 				"hL": (V(0.016 * k, 0.045 * k, 0), 0.0, 66.0), "hR": (V(-0.006 * k, 0.045 * k, 0), 0.0, 66.0),

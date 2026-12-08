@@ -34,6 +34,23 @@ Worst first.
   a foot takes the weight. Idles are five seconds long: breathing, one shift of weight, one look, one ear flick.
 - Rabbit, fish, robin and frog recoloured to what the animal is; painted catchlights removed.
 
+## Stage 1b (after the art direction, docs/ART_DIRECTION.md)
+Boards for review, play camera and close, noon and night, one run of `tools/fauna_tour.sh` with
+`TIMES=0.5,0.0 CLEAN=7,5`: `docs/art/fauna/day_play.jpg`, `day_close.jpg`, `night_play.jpg`, `night_close.jpg`.
+- Coats one more step down (bible 2: muted naturals, nothing over S 0.6): ginger and calico cats, the fox and
+  deer bake, robin breast, pigeon breast and neck, mallard chest and wing patch, rabbit (buff, was chocolate),
+  frog (olive, was lime: green is for plants).
+- Fish are 0.62 of their size and swim 7 cm deeper: no fin stands out of the water.
+- The cat sleeps with its head turned to its paws.
+- A walking animal stops in front of a thin prop (a frog hopped through a lamp post: the ends and the middle of
+  its path were free, the line was not). Test in `tests/test_fauna_space.gd`.
+- The tour's close camera now sees birds (they are not drawn within 3 m of a camera: it stands back and zooms).
+- Seen and still wrong: by day the fish read as pale ovals under the surface; the sleeping cat is still long and
+  flat from the play camera; a rabbit sat half inside a stack of paving slabs at night (the grid said "IN A
+  PROP": it was standing there, not walking); bees are 6 cm striped pills; at play distance by night no animal
+  reads at all except by movement (calm, but the player will not know a cat is there). No deer, heron or rat
+  spawned in these runs.
+
 ## Open after stage 1 (seen in the last tour, not fixed yet)
 1. Fish: still read as dark torpedoes as long as the duck, drawn at the surface. Wants a smaller fish, under the
    surface, seen as a shadow and a flank, never from the side out of the water.

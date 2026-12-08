@@ -88,6 +88,12 @@ static func run(fa: Fauna) -> void:
 			var focus: Vector3 = fa._w(a.pos) + up * size * 0.45
 			var side: Vector3 = fwd.cross(up).normalized()
 			var eye: Vector3 = focus - fwd * size * 3.2 + side * size * 2.0 + up * size * 1.1
+			close.fov = 32.0
+			if a.kind in Fauna.NEAR_CAM_KINDS:
+				# Birds are not drawn within NEAR_CAM_M of a camera: stand back and zoom.
+				var back: float = Fauna.NEAR_CAM_M + 3.6
+				close.fov = clampf(32.0 * (focus - eye).length() / back, 3.0, 32.0)
+				eye = focus + (eye - focus).normalized() * back
 			close.global_transform = Transform3D(Basis.looking_at(focus - eye, up), eye)
 			close.current = true
 			await _frames(tree, 3)

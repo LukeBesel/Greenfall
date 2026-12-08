@@ -732,7 +732,7 @@ func _spawn(key: String, e: Dictionary) -> bool:
 		"school":
 			for k: int in int(e["n"]):
 				a.members.append([Vector3(_rng.randf_range(-0.7, 0.7), _rng.randf_range(-0.01, 0.01), _rng.randf_range(-0.9, 0.9)), _rng.randf() * TAU])
-			a.pos.y = _water_y(a.pos) - (HexField.WATER_Y - 0.055)  # [orbB] (0.055 on the flat game)
+			a.pos.y = _water_y(a.pos) - (HexField.WATER_Y - 0.055) - FISH_DEEP  # [orbB] (0.055 on the flat game)
 			a.state = St.SWIM
 		"swarm":
 			for k: int in int(e["n"]):
@@ -1070,9 +1070,18 @@ func _step(a: Animal, speed: float, dt: float, stop: float = 0.15) -> bool:
 	if d <= stop:
 		return true
 	var mv: float = minf(speed * dt, d)
-	a.pos += to / d * mv
+	var np: Vector3 = a.pos + to / d * mv
 	if a.kind != "swim" and a.kind != "school":
-		a.pos.y = _ground_y(a.pos)
+		# [a6] A thin prop (a lamp post, a bollard) between here and the target: the end points and
+		# the middle were free, the line was not. Stop in front of it; never when already inside
+		# something (it must be able to walk out).
+		if space != null and a.alt <= 0.01:
+			var r: float = FaunaSpace.radius_of(a.sp, a.kind) * a.size * 0.6
+			if space.blocked(np, r) and not space.blocked(a.pos, r):
+				a.target = a.pos
+				return true
+		np.y = _ground_y(np)
+	a.pos = np
 	_face(a, to, dt)
 	return false
 
@@ -1510,6 +1519,9 @@ func _update_soar(a: Animal, dt: float) -> void:
 			_sound_at("gull", a.pos, -12.0)
 
 
+## [a6] How far under the old swimming depth the fish keep: a dorsal fin stood out of the water before.
+const FISH_DEEP: float = 0.07
+
 ## Fish: a school drifts around the lake hex, darts away when Lumi comes close.
 func _update_school(a: Animal, dt: float) -> void:
 	var f: HexField = world.field
@@ -1536,7 +1548,7 @@ func _update_school(a: Animal, dt: float) -> void:
 	if to.length() > 0.01:
 		a.vel = a.vel.lerp(to.normalized() * spd, minf(dt * (5.0 if a.state == St.FLEE else 1.2), 1.0))
 	a.pos += a.vel * dt
-	a.pos.y = _water_y(a.pos) - (HexField.WATER_Y - 0.055)  # [orbB]
+	a.pos.y = _water_y(a.pos) - (HexField.WATER_Y - 0.055) - FISH_DEEP  # [orbB]
 	a.phase += dt * (25.0 if a.state == St.FLEE else 7.0)
 	a.gait = 0.9 if a.state == St.FLEE else 0.35
 	_face(a, a.vel, dt, 3.0)

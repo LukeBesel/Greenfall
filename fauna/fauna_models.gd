@@ -424,7 +424,7 @@ static func lizard() -> Mesh:
 
 static func frog() -> Mesh:
 	var b := FaunaMesh.new()
-	var skin := Color(0.45, 0.52, 0.27)  # [a6] a pond frog is olive, not signal green
+	var skin := Color(0.44, 0.46, 0.34)  # [a6] a pond frog is olive, not signal green
 	var belly := Color(0.7, 0.69, 0.52)
 	b.ell(Vector3(0, 0.045, 0.0), Vector3(0.05, 0.035, 0.06), skin, 0.4, Vector3(-15, 0, 0), 12, 7, 0.4)
 	b.ell(Vector3(0, 0.035, -0.005), Vector3(0.045, 0.025, 0.055), belly, 0.0)
@@ -592,9 +592,9 @@ static func bird_params(id: String) -> Dictionary:
 				"tail": 0.08, "legh": 0.04, "neckl": 0.0, "span": 0.42, "tilt": -22.0, "tipc": Color(0.3, 0.22, 0.16), "bars": 1, "streaks": Color(0.2, 0.14, 0.1),
 				"cap": Color(0.52, 0.52, 0.55), "cheek": Color(0.92, 0.9, 0.86), "bib": Color(0.12, 0.1, 0.1), "nape": Color(0.6, 0.36, 0.2), "chord": 1.1}
 		"songbird":
-			return {"s": 0.55, "body": Color(0.5, 0.44, 0.34), "breast": Color(0.95, 0.47, 0.18), "head": Color(0.5, 0.44, 0.34), "neck": Color(0.95, 0.47, 0.18),
+			return {"s": 0.55, "body": Color(0.5, 0.44, 0.34), "breast": Color(0.72, 0.56, 0.45), "head": Color(0.5, 0.44, 0.34), "neck": Color(0.72, 0.56, 0.45),
 				"wing": Color(0.46, 0.4, 0.31), "bar": Color(0.46, 0.4, 0.31), "beak": Color(0.15, 0.12, 0.1), "leg": Color(0.5, 0.4, 0.33), "eye": EYE_DARK,
-				"tail": 0.09, "legh": 0.05, "neckl": 0.0, "span": 0.42, "tilt": -25.0, "tipc": Color(0.3, 0.26, 0.2), "face": Color(0.95, 0.47, 0.18),
+				"tail": 0.09, "legh": 0.05, "neckl": 0.0, "span": 0.42, "tilt": -25.0, "tipc": Color(0.3, 0.26, 0.2), "face": Color(0.72, 0.56, 0.45),
 				"belly": Color(0.95, 0.94, 0.9), "chord": 1.1}
 		"gull":
 			return {"s": 1.45, "body": Color(0.97, 0.97, 0.97), "breast": Color(0.99, 0.99, 0.99), "head": Color(0.99, 0.99, 0.99), "neck": Color(0.98, 0.98, 0.98),
@@ -775,7 +775,7 @@ static func duck(flying: bool) -> Mesh:
 	var bill := Color(0.92, 0.8, 0.25)
 	var black := Color(0.07, 0.07, 0.08)
 	var backc := Color(0.48, 0.42, 0.34)
-	var spec := Color(0.18, 0.28, 0.8)
+	var spec := Color(0.4, 0.45, 0.6)
 	var by: float = 0.065 if not flying else 0.0
 	b.rig(M.BODY)
 	b.ell(Vector3(0, by, 0.01), Vector3(0.1, 0.07, 0.19), grey, 0.0, Vector3.ZERO, 16, 10)
@@ -798,8 +798,8 @@ static func duck(flying: bool) -> Mesh:
 			b.ell(wr + Vector3(half * 0.26 * x, 0, 0.045), Vector3(half * 0.29, 0.01, 0.06), backc, 0.0, Vector3(0, -12 * x, 0), 12, 5)
 			b.ell(wr + Vector3(half * 0.42 * x, -0.002, 0.06), Vector3(half * 0.15, 0.008, 0.04), backc.darkened(0.3), 0.0, Vector3(0, -18 * x, 0), 10, 4)
 			b.rig(M.BODY)
-			b.limb(Vector3(0.025 * x, by - 0.02, 0.12), Vector3(0.03 * x, by - 0.02, 0.2), 0.008, 0.006, Color(0.95, 0.55, 0.15), 0.0, 5)
-			b.ell(Vector3(0.03 * x, by - 0.02, 0.22), Vector3(0.022, 0.004, 0.025), Color(0.95, 0.55, 0.15), 0.0)
+			b.limb(Vector3(0.025 * x, by - 0.02, 0.12), Vector3(0.03 * x, by - 0.02, 0.2), 0.008, 0.006, Color(0.8, 0.52, 0.27), 0.0, 5)
+			b.ell(Vector3(0.03 * x, by - 0.02, 0.22), Vector3(0.022, 0.004, 0.025), Color(0.8, 0.52, 0.27), 0.0)
 		else:
 			var wrot := Vector3(-4, 4 * x, 0)
 			b.ell(Vector3(0.072 * x, by + 0.03, 0.05), Vector3(0.026, 0.04, 0.13), backc.lightened(0.12), 0.0, wrot, 12, 7)
