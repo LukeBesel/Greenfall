@@ -86,7 +86,12 @@ static func rows(fleet: Fleet, build_at: Callable) -> Array:
 						[_tr("Next"), "%s  ·  x%s" % [_tr(str(nt["name"])), str(snappedf(float(nt["mult"]), 0.1))]],
 						[_tr("Robots"), str(n)], [_tr("Cost"), Currencies.cost_text(tc)]],
 					"requires": "", "action": _tr("Upgrade to %s") % _tr(str(nt["name"])),
-					"act": func() -> bool: return fleet.upgrade_tier(rid)})
+					"act": func() -> bool: return fleet.upgrade_tier(rid),
+					"custom": func(_w: Node) -> Control:  # [machines2] the new look
+						var tp := TierPlate.new()
+						tp.type_id = rid
+						tp.tier = t + 1
+						return tp})
 	# Multibot jobs: a custom detail (the allocation board) once there are multibots.
 	if fleet.count("multibot") > 0:
 		out.append({"id": "multibot_jobs", "cat": "build", "icon": "star", "name": _tr("Multibot jobs"), "desc": "",
@@ -138,67 +143,91 @@ static func counter(fleet: Fleet) -> String:
 	return line
 
 
-## [machines] The Bot Bay's detail for a robot type (docs/MACHINE_SCREENS.md): the spots at this
-## base as painted squares (filled = robots working here, empty = room for one more) with the plain
-## count, the tier, and the Water Tanks for Drips. It keeps itself up to date while it is shown.
+## [machines] The Bot Bay's detail for a robot type (docs/MACHINE_SCREENS.md): [machines2] its
+## picture (RobotPortrait: the real model in its tier look, a dark silhouette while locked) and
+## beside it the spots at this base as painted slots (filled = a robot working here, outline =
+## room for one more) with the plain count, and the Water Tanks for Drips. A locked type shows
+## what it will do; ListDetail says what opens it under the plate. It keeps itself up to date
+## while it is shown (twice a second, cheap: the portrait rebuilds only when its robot changes).
 class BuildPlate extends VBoxContainer:
 	var fleet: Fleet
 	var type_id: String = ""
 	var locked: bool = false  # only the one line of what it does (ListDetail hides desc on locked rows)
+	var portrait: RobotPortrait
+	var _row: HBoxContainer
 	var _slots: Slots
 	var _count: Label
-	var _tier: Label
 	var _extra: Label
 	var _t: float = 0.0
 
 	func _ready() -> void:
 		add_theme_constant_override("separation", 6)
+		var gap := Control.new()
+		gap.custom_minimum_size = Vector2(0, 2)
+		add_child(gap)
+		_row = HBoxContainer.new()
+		_row.add_theme_constant_override("separation", 14)
+		add_child(_row)
+		portrait = RobotPortrait.take()
+		var h: float = RobotPortrait.height_for(self)
+		portrait.set_px(Vector2(roundf(h * 1.22), h))
+		portrait.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		portrait.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		_row.add_child(portrait)
+		_side()
+		refresh()
+
+	## The column beside the picture: the spots (built type) or what it will do (locked).
+	func _side() -> void:
+		for c: Node in _row.get_children():
+			if c != portrait:
+				_row.remove_child(c)
+				c.queue_free()
+		_slots = null
+		_count = null
+		_extra = null
+		var col := VBoxContainer.new()
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		col.add_theme_constant_override("separation", 8)
+		_row.add_child(col)
 		if locked:
 			var d: Label = MachineKit.text(TranslationServer.translate(str(Economy.robots.get(type_id, {}).get("desc", ""))), 16, MachineKit.MUTED)
 			d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			d.custom_minimum_size.x = 120
-			add_child(d)
+			col.add_child(d)
 			return
-		var gap := Control.new()
-		gap.custom_minimum_size = Vector2(0, 4)
-		add_child(gap)
-		add_child(MachineKit.eyebrow(TranslationServer.translate("At this base")))
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 12)
-		add_child(row)
+		col.add_child(MachineKit.eyebrow(TranslationServer.translate("At this base")))
 		_slots = Slots.new()
-		row.add_child(_slots)
+		col.add_child(_slots)
 		_count = MachineKit.text("", 16, MachineKit.CREAM)
-		_count.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		_count.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_count.custom_minimum_size.x = 120
-		_count.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		row.add_child(_count)
-		var tr_row := HBoxContainer.new()
-		tr_row.add_theme_constant_override("separation", 10)
-		add_child(tr_row)
-		var tl: Label = MachineKit.eyebrow(TranslationServer.translate("Tier"))
-		tl.custom_minimum_size.x = 0
-		tl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		tr_row.add_child(tl)
-		_tier = MachineKit.heading("", 16)
-		tr_row.add_child(_tier)
+		col.add_child(_count)
 		_extra = MachineKit.text("", 14, MachineKit.MUTED)
 		_extra.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_extra.custom_minimum_size.x = 120
-		add_child(_extra)
-		refresh()
+		col.add_child(_extra)
 
 	func refresh() -> void:
-		if fleet == null or not is_instance_valid(fleet) or _count == null:
+		if fleet == null or not is_instance_valid(fleet):
 			return
 		var n: int = fleet.count(type_id)
+		var now_locked: bool = not Research.robot_unlocked(type_id) and n == 0
+		if now_locked != locked:  # opened (or lost) while the Bot Bay is open
+			locked = now_locked
+			_side()
+		if portrait != null and is_instance_valid(portrait):
+			var design: Dictionary = RobotDesign.of(type_id)
+			portrait.show_robot(type_id, fleet.tier_of(type_id), locked,
+				RobotDesign.parts(type_id) if design.has("parts") else {}, str(design.get("glow", "")))
+		if _count == null:
+			return
 		var cap: int = fleet.crew_cap()
 		var in_crew: int = mini(fleet.crew_size(Fleet.crew_of_type(type_id)), cap)
 		_slots.set_counts(in_crew, cap)
 		_count.text = (TranslationServer.translate("%d built  ·  full: more spots with hub levels") % n) if in_crew >= cap \
 				else (TranslationServer.translate("%d built  ·  %d free") % [n, cap - in_crew])
-		_tier.text = Economy.tier_name(fleet.tier_of(type_id))
 		var water: bool = str(Economy.robots.get(type_id, {}).get("role", "")) == "water" and fleet.water_net != null and n > 0
 		_extra.visible = water
 		if water:
@@ -211,17 +240,41 @@ class BuildPlate extends VBoxContainer:
 			refresh()
 
 
-## Spots as small painted squares: filled cream for a robot here, an outline for a free spot.
+## [machines2] The Tiers detail: the new look, in the same one portrait as the Build rows.
+class TierPlate extends VBoxContainer:
+	var type_id: String = ""
+	var tier: int = 0  # the look to show (the next Mk)
+	var portrait: RobotPortrait
+
+	func _ready() -> void:
+		portrait = RobotPortrait.take()
+		portrait.set_px(Vector2(0, roundf(RobotPortrait.height_for(self) * 0.74)))  # under the now -> next line: lower
+		portrait.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		add_child(portrait)
+		var design: Dictionary = RobotDesign.of(type_id)
+		portrait.show_robot(type_id, tier, false, RobotDesign.parts(type_id) if design.has("parts") else {}, str(design.get("glow", "")))
+
+
+## Spots as small painted slots: a filled cream plate with two closed happy eyes for a robot
+## working here, a faint outline for a free spot. More than MAX_SHOWN: the count line says it.
 class Slots extends Control:
-	const PX: float = 14.0
-	const GAP: float = 5.0
+	const W: float = 20.0
+	const H: float = 24.0
+	const GAP: float = 6.0
 	const MAX_SHOWN: int = 12
 	var filled: int = 0
 	var total: int = 0
+	var _on: StyleBoxFlat
+	var _off: StyleBoxFlat
 
 	func _init() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 		size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		_on = MachineKit.fill(MachineKit.CREAM, 4, 0)
+		_on.border_color = Color(1.0, 0.98, 0.92, 0.55)  # a lit top edge on the paint
+		_on.border_width_top = 1
+		_off = MachineKit.fill(MachineKit.STEEL_DOWN, 4, 0, Color(MachineKit.CREAM, 0.32))
 
 	func set_counts(f: int, t: int) -> void:
 		if f == filled and t == total:
@@ -229,7 +282,7 @@ class Slots extends Control:
 		filled = f
 		total = t
 		var shown: int = total if total <= MAX_SHOWN else 0
-		custom_minimum_size = Vector2(maxf(shown * (PX + GAP) - GAP, 0.0), PX)
+		custom_minimum_size = Vector2(maxf(shown * (W + GAP) - GAP, 0.0), H)
 		visible = shown > 0
 		queue_redraw()
 
@@ -237,11 +290,14 @@ class Slots extends Control:
 		if total > MAX_SHOWN:
 			return
 		for i: int in total:
-			var r := Rect2(i * (PX + GAP), 0.0, PX, PX)
+			var r := Rect2(i * (W + GAP), 0.0, W, H)
 			if i < filled:
-				draw_style_box(MachineKit.fill(Color(MachineKit.CREAM, 0.9), 2, 0), r)
+				draw_style_box(_on, r)
+				var y: float = r.position.y + H * 0.5
+				for s: float in [-1.0, 1.0]:
+					draw_arc(Vector2(r.get_center().x + s * W * 0.2, y), W * 0.12, PI * 1.12, PI * 1.88, 8, MachineKit.INK, 1.7, true)
 			else:
-				draw_style_box(MachineKit.fill(MachineKit.STEEL_DOWN, 2, 0, Color(MachineKit.CREAM, 0.28)), r)
+				draw_style_box(_off, r)
 
 
 ## [machines] The Bot Bay header's one plain line (MachineKit.header sub).
