@@ -48,6 +48,42 @@ const PLANET_SHADER := preload("res://ui/loading_planet.gdshader")
 ## [opening] Title, status line and hairline bar (warm white on the golden-hour picture).
 const INK := Color(0.96, 0.92, 0.85)
 const HAIR_W: float = 260.0
+## [loader2] Hand-over fades (seconds, eased): in over the title's own 0.45 s fade to black (or
+## over the boot splash's colour at start-up), out to what is under the cover: the film's black
+## on a new game (its first shot then fades in from black), the world on Continue, the title.
+const FADE_IN_S: float = 0.45
+const FADE_OUT_S: float = 0.7
+## [loader2] The picture's colours per planet (shader uniforms of ui/loading_planet.gdshader): the
+## destination of a trip, or of New Game / Continue. A planet's data/planets.json "look": {"loader":
+## {...}} block overrides any of these keys ([r, g, b] lists, numbers). The green that spreads with
+## the progress and Lumi's light are the same on every planet.
+const PLANET_LOOKS: Dictionary = {
+	"verdance": {  # ochre dust and slate seas, a warm gold haze
+		"land_a": Vector3(0.36, 0.25, 0.16), "land_b": Vector3(0.52, 0.38, 0.24), "land_dark": Vector3(0.20, 0.15, 0.12),
+		"sea_shallow": Vector3(0.17, 0.30, 0.29), "sea_deep": Vector3(0.035, 0.085, 0.13), "sea_level": 0.40, "green_sea": 0.0,
+		"cloud": Vector3(0.80, 0.70, 0.58), "cloud_amt": 0.26,
+		"haze": Vector3(1.00, 0.66, 0.34), "sun_col": Vector3(1.00, 0.84, 0.60), "sky_low": Vector3(0.096, 0.068, 0.056)},
+	"ochre": {  # dry amber dunes and terracotta ridges, no sea, a dusty amber sky
+		"land_a": Vector3(0.50, 0.28, 0.12), "land_b": Vector3(0.70, 0.47, 0.22), "land_dark": Vector3(0.36, 0.15, 0.08),
+		"sea_shallow": Vector3(0.17, 0.30, 0.29), "sea_deep": Vector3(0.035, 0.085, 0.13), "sea_level": 0.0, "green_sea": 0.0,
+		"cloud": Vector3(0.86, 0.64, 0.42), "cloud_amt": 0.20,
+		"haze": Vector3(1.00, 0.58, 0.26), "sun_col": Vector3(1.00, 0.80, 0.52), "sky_low": Vector3(0.115, 0.070, 0.042)},
+	"tidewell": {  # nearly all ocean, a scatter of sandy islands, soft sea-light haze
+		"land_a": Vector3(0.42, 0.36, 0.25), "land_b": Vector3(0.66, 0.59, 0.43), "land_dark": Vector3(0.24, 0.20, 0.15),
+		"sea_shallow": Vector3(0.13, 0.42, 0.41), "sea_deep": Vector3(0.03, 0.11, 0.18), "sea_level": 0.62, "green_sea": 1.0,
+		"cloud": Vector3(0.88, 0.83, 0.76), "cloud_amt": 0.34,
+		"haze": Vector3(0.96, 0.72, 0.48), "sun_col": Vector3(1.00, 0.88, 0.70), "sky_low": Vector3(0.080, 0.070, 0.066)},
+	"rime": {  # pale ice sheets over blue-grey rock, frozen seas, a cool sky with a pale gold edge
+		"land_a": Vector3(0.46, 0.52, 0.58), "land_b": Vector3(0.74, 0.80, 0.86), "land_dark": Vector3(0.24, 0.28, 0.34),
+		"sea_shallow": Vector3(0.36, 0.52, 0.62), "sea_deep": Vector3(0.09, 0.17, 0.28), "sea_level": 0.36, "green_sea": 0.0,
+		"cloud": Vector3(0.88, 0.89, 0.92), "cloud_amt": 0.30,
+		"haze": Vector3(0.92, 0.74, 0.56), "sun_col": Vector3(1.00, 0.90, 0.78), "sky_low": Vector3(0.060, 0.064, 0.084)},
+	"anvil": {  # rust plains and dark iron, small soot-black basins, a red-orange haze
+		"land_a": Vector3(0.40, 0.15, 0.08), "land_b": Vector3(0.56, 0.24, 0.11), "land_dark": Vector3(0.11, 0.085, 0.075),
+		"sea_shallow": Vector3(0.15, 0.12, 0.11), "sea_deep": Vector3(0.045, 0.040, 0.042), "sea_level": 0.33, "green_sea": 0.0,
+		"cloud": Vector3(0.66, 0.42, 0.30), "cloud_amt": 0.22,
+		"haze": Vector3(1.00, 0.48, 0.24), "sun_col": Vector3(1.00, 0.76, 0.52), "sky_low": Vector3(0.110, 0.055, 0.040)},
+}
 
 var active: bool = false
 ## Displayed (smoothed) progress 0..1 and the target it eases toward.
@@ -76,6 +112,9 @@ var _sky: ColorRect
 var _sky_mat: ShaderMaterial
 ## Longest gap between two loader frames during this load (ms), and when the last frame ran.
 var max_stall_ms: float = 0.0
+## [loader2] Whose colours the picture shows (a PLANET_LOOKS key).
+var planet_id: String = ""
+static var _planets_json: Dictionary = {}
 var _stall_stage: int = 0
 var _last_frame_us: int = 0
 var _build_frames: int = -1
@@ -119,6 +158,7 @@ func _ready() -> void:
 	_root.add_child(_status)
 	visible = false
 	get_tree().scene_changed.connect(func() -> void: _scene_changed = true)
+	_hc_prefix = DevHooks.get_s("handover-frames", "")
 
 
 func busy() -> bool:
@@ -163,9 +203,12 @@ func goto(path: String) -> void:
 	_reset_pieces()
 	_ensure_vignette()
 	_status.text = _status_text(0)
+	set_planet(_planet_for(path))
 	visible = true
 	if _alpha <= 0.0:
-		_alpha = 1.0 if get_tree().current_scene == null or _is_boot() else 0.0
+		# [loader2] Fades in over whatever is under it: the title's fade to black, the game, or at
+		# start-up the boot splash's colour (the project's clear colour), never a hard cut.
+		_alpha = 0.0
 	_apply_alpha()
 	_threaded = BuildBudget.threads_ok()
 	var err: int = ResourceLoader.load_threaded_request(path, "PackedScene", true) if _threaded else OK
@@ -209,11 +252,13 @@ func _ensure_vignette() -> void:
 
 
 func _apply_alpha() -> void:
-	_root.modulate.a = _alpha
+	_root.modulate.a = smoothstep(0.0, 1.0, _alpha)  # [loader2] eased, as the title's sine fade
 	visible = _alpha > 0.001
 
 
 func _process(delta: float) -> void:
+	if _hc_prefix != "":
+		_handover_capture(delta)
 	if not visible and not active:
 		return
 	if active:
@@ -235,7 +280,7 @@ func _process(delta: float) -> void:
 	real = minf(real, 0.1)
 	_t += real
 	if not _fading_out and _alpha < 1.0:
-		_alpha = minf(1.0, _alpha + real / 0.25)
+		_alpha = minf(1.0, _alpha + real / FADE_IN_S)
 		_apply_alpha()
 	match _stage:
 		1:
@@ -297,7 +342,7 @@ func _process(delta: float) -> void:
 					if BuildBudget.lap_on:  # [v5load]
 						print("[loader] longest frame by main-thread CPU time: %.0f ms (stage %s); longest build slice %.0f ms at %s" % [_max_cpu_us / 1000.0, ["idle", "load", "pre-build", "warm-up", "fade", "switch", "build"][_cpu_stage], BuildBudget.longest_cpu_us / 1000.0, BuildBudget.longest_cpu_at])
 		4:
-			_alpha = maxf(0.0, _alpha - real / 0.45)
+			_alpha = maxf(0.0, _alpha - real / FADE_OUT_S)
 			_apply_alpha()
 			if _alpha <= 0.0:
 				_stage = 0
@@ -332,6 +377,59 @@ func _dev_shot() -> void:
 	print("[loader] shot %d at %.1fs (stage %d)" % [_shots, _t, _stage])
 
 
+## [loader2] Dev, rendered: the hand-over from the title into the game as frames. With --menu
+## (and a throwaway --save-dir), --handover-frames=PREFIX presses New Game (--handover-continue:
+## Continue) after --handover-at=S seconds on the title (default 4), then saves PREFIX_NNNNN_tag.png:
+## the title, every frame of its fade and the loader's fade-in, one frame every 3 s of the load,
+## every frame of the loader's fade-out and the first 5 s after it, then one every 0.5 s, and quits
+## 12 s after the cover is gone. Pace it with --fixed-fps 10.
+var _hc_prefix: String = ""
+var _hc_t: float = 0.0
+var _hc_press: float = -1.0
+var _hc_out: float = -1.0
+var _hc_last: float = -100.0
+var _hc_n: int = 0
+func _handover_capture(delta: float) -> void:
+	_hc_t += delta
+	var at: float = DevHooks.get_f("handover-at", 4.0)
+	var tag: String = ""
+	if _hc_press < 0.0:
+		var sc: Node = get_tree().current_scene
+		if _hc_t >= at - 0.25 and not active and sc != null and sc.has_method("_start_new"):
+			if _hc_t >= at:
+				_hc_press = _hc_t
+				print("[handover] press at %.1fs" % _hc_t)
+				if DevHooks.has("handover-continue"):
+					sc.call("_go", true)
+				else:
+					sc.call("_start_new")
+			tag = "title"
+	elif _hc_out < 0.0:
+		if _hc_t - _hc_press < 1.5:
+			tag = "in"
+		elif _stage == 4:
+			_hc_out = _hc_t
+			tag = "out"
+		elif _hc_t - _hc_last >= 3.0:
+			tag = "load"
+	else:
+		var k: float = _hc_t - _hc_out
+		if k < FADE_OUT_S + 5.0:
+			tag = "out" if active else "film"
+		elif k < 12.0:
+			tag = "film" if _hc_t - _hc_last >= 0.5 else ""
+		else:
+			print("[handover] done, %d frames" % _hc_n)
+			get_tree().quit()
+			_hc_prefix = ""
+			return
+	if tag == "":
+		return
+	_hc_last = _hc_t
+	_hc_n += 1
+	get_viewport().get_texture().get_image().save_png("%s_%05d_%s.png" % [_hc_prefix, int(round(_hc_t * 10.0)), tag])
+
+
 ## [leftovers] The new scene is still building across frames (scenes/slice.gd `building`). A
 ## build coroutine stopped by a script error would never finish: after 60 loader frames with
 ## no build frame, carry on with what exists.
@@ -361,6 +459,50 @@ func _headless() -> bool:
 
 func _reset_pieces() -> void:
 	pass
+
+
+## [loader2] The planet the load is going to: the game's current planet (already the destination
+## on a trip: CradleMode switches the world before it calls goto), Verdance for the title, a fresh
+## profile, a world beyond the system or an unknown id. Dev: --loader-planet=ID.
+func _planet_for(path: String) -> String:
+	var dev: String = DevHooks.get_s("loader-planet", "")
+	if dev != "":
+		return dev
+	if not path.ends_with("slice.tscn") or CradleMode.profile.is_empty():
+		return "verdance"
+	var id: String = str(Homeward.planet_def(Homeward.current_planet()).get("id", ""))
+	return id if PLANET_LOOKS.has(id) else "verdance"
+
+
+## [loader2] Paints the picture in planet `id`'s colours (PLANET_LOOKS, then its data/planets.json
+## "look"."loader" keys on top).
+func set_planet(id: String) -> void:
+	if not PLANET_LOOKS.has(id):
+		id = "verdance"
+	planet_id = id
+	var look: Dictionary = (PLANET_LOOKS[id] as Dictionary).duplicate()
+	var over: Dictionary = _data_look(id)
+	for k: String in over:
+		if look.has(k):
+			var v: Variant = over[k]
+			if v is Array and (v as Array).size() >= 3:
+				look[k] = Vector3(float(v[0]), float(v[1]), float(v[2]))
+			elif v is float or v is int:
+				look[k] = float(v)
+	for k: String in look:
+		_sky_mat.set_shader_parameter(k, look[k])
+
+
+## data/planets.json "<id>"."look"."loader", or {} (the key is optional; any shape is tolerated).
+static func _data_look(id: String) -> Dictionary:
+	if _planets_json.is_empty():
+		_planets_json = Economy.read_json("res://data/planets.json")
+		if _planets_json.is_empty():
+			_planets_json = {"_": {}}
+	var p: Variant = _planets_json.get(id)
+	var look: Variant = (p as Dictionary).get("look") if p is Dictionary else null
+	var ld: Variant = (look as Dictionary).get("loader") if look is Dictionary else null
+	return ld if ld is Dictionary else {}
 
 
 ## Kept for the old callers: the picture's slow clock (the shader drifts the land and twinkles).
