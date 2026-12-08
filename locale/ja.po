@@ -261,6 +261,67 @@ msgid "RS down"
 msgstr "Rスティック下"
 
 #: autoload/Settings.gd:630
+#: autoload/Settings.gd:674
+msgid "LMB"
+msgstr "左クリック"
+
+#: autoload/Settings.gd:675
+msgid "RMB"
+msgstr "右クリック"
+
+#: autoload/Settings.gd:676
+msgid "MMB"
+msgstr "中クリック"
+
+#: autoload/Settings.gd:677
+msgid "Wheel up"
+msgstr "ホイール上"
+
+#: autoload/Settings.gd:678
+msgid "Wheel down"
+msgstr "ホイール下"
+
+#: autoload/Settings.gd:679
+msgid "Mouse %d"
+msgstr "マウス %d"
+
+#: autoload/Settings.gd:681
+msgid "Button %d"
+msgstr "ボタン %d"
+
+#: autoload/Settings.gd:686
+msgid "LS left"
+msgstr "Lスティック左"
+
+#: autoload/Settings.gd:686
+msgid "LS right"
+msgstr "Lスティック右"
+
+#: autoload/Settings.gd:687
+msgid "LS up"
+msgstr "Lスティック上"
+
+#: autoload/Settings.gd:687
+msgid "LS down"
+msgstr "Lスティック下"
+
+#: autoload/Settings.gd:688
+msgid "RS left"
+msgstr "Rスティック左"
+
+#: autoload/Settings.gd:688
+msgid "RS right"
+msgstr "Rスティック右"
+
+#: autoload/Settings.gd:689
+msgid "RS up"
+msgstr "Rスティック上"
+
+#: autoload/Settings.gd:689
+msgid "RS down"
+msgstr "Rスティック下"
+
+#: autoload/Settings.gd:700
 msgid "hold %s"
 msgstr "%s 長押し"
 
@@ -526,7 +587,7 @@ msgstr "鳥たちはきみを気に入ったみたい。パンくず袋をコレ
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "このネコはきみを自分のものだと決めたらしい。%s だよ。これからはこの基地で暮らすって。"
 
-#: fauna/fauna.gd:2234 ui/subtitles.gd:448
+#: fauna/fauna.gd:2234 ui/subtitles.gd:539
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "新しく発見：%s。図鑑に追加されたよ。"
 
@@ -2280,6 +2341,7 @@ msgid "%d achievements unlocked. See them in the Codex ({open_codex})."
 msgstr "実績を %d 個解除。図鑑（{open_codex}）で見られます。"
 
 #: systems/achievements.gd:178 ui/notify_stack.gd:40 ui/subtitles.gd:446
+#: systems/achievements.gd:178 ui/notify_stack.gd:38 ui/subtitles.gd:537
 msgid "Achievement: %s. %s"
 msgstr "実績：%s。%s"
 
@@ -2879,7 +2941,7 @@ msgid "Low"
 msgstr "低"
 
 #: systems/quality_detect.gd:139 ui/settings_panel.gd:261 ui/settings_panel.gd:365
-#: ui/settings_panel.gd:635
+#: ui/settings_panel.gd:638
 msgid "Medium"
 msgstr "中"
 
@@ -3598,7 +3660,7 @@ msgstr "スタート装備：Lumi だけ。家宝で増やせる。"
 msgid "Starting kit: %s"
 msgstr "スタート装備：%s"
 
-#: ui/ark_bridge.gd:303 ui/settings_panel.gd:616
+#: ui/ark_bridge.gd:303 ui/settings_panel.gd:612
 msgid "Full"
 msgstr "フル"
 
@@ -3632,7 +3694,7 @@ msgid "need %s"
 msgstr "あと%s"
 
 #: ui/bench_lists.gd:11 ui/photo_mode.gd:385 ui/photo_mode.gd:412
-#: ui/upgrades_panel.gd:32
+#: ui/settings_panel.gd:863 ui/upgrades_panel.gd:32
 msgid "Lumi"
 msgstr "Lumi"
 
@@ -3744,7 +3806,8 @@ msgstr "散水範囲"
 msgid "Refill"
 msgstr "補給"
 
-#: ui/builder_panel.gd:21 ui/globe_view.gd:223 data/hex_levels.json:levels[1].name
+#: ui/builder_panel.gd:21 ui/globe_view.gd:223 ui/settings_panel.gd:863
+#: data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr "清掃"
 
@@ -4171,6 +4234,23 @@ msgstr "%.2f km"
 #: ui/codex_screen.gd:892
 msgid "%dm %02ds"
 msgstr "%d分%02d秒"
+
+#: ui/colorblind_palette.gd:24 ui/photo_mode.gd:369 ui/photo_panel.gd:243
+#: ui/photo_panel.gd:245 ui/photo_panel.gd:283 ui/settings_panel.gd:738
+msgid "Off"
+msgstr "オフ"
+
+#: ui/colorblind_palette.gd:24
+msgid "Protanopia (red-weak)"
+msgstr "P型色覚（赤）"
+
+#: ui/colorblind_palette.gd:24
+msgid "Deuteranopia (green-weak)"
+msgstr "D型色覚（緑）"
+
+#: ui/colorblind_palette.gd:24
+msgid "Tritanopia (blue-weak)"
+msgstr "T型色覚（青）"
 
 #: ui/contracts_panel.gd:75
 msgid "%d done"
@@ -5635,11 +5715,6 @@ msgstr "ピント距離"
 msgid "Blur"
 msgstr "ぼかし"
 
-#: ui/photo_mode.gd:369 ui/photo_panel.gd:243 ui/photo_panel.gd:245
-#: ui/photo_panel.gd:283 ui/settings_panel.gd:725
-msgid "Off"
-msgstr "オフ"
-
 #: ui/photo_mode.gd:370
 msgid "Exposure"
 msgstr "露出"
@@ -5749,7 +5824,7 @@ msgid "Exit"
 msgstr "終了"
 
 #: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
-#: ui/settings_panel.gd:725
+#: ui/settings_panel.gd:738
 msgid "On"
 msgstr "オン"
 
@@ -6185,7 +6260,7 @@ msgstr "風と動物"
 msgid "Volume"
 msgstr "音量"
 
-#: ui/settings_panel.gd:351 ui/settings_panel.gd:613 ui/settings_panel.gd:621
+#: ui/settings_panel.gd:351 ui/settings_panel.gd:609
 msgid "Interface"
 msgstr "インターフェース"
 
@@ -6321,81 +6396,130 @@ msgstr "キーを押してください…"
 msgid "Conflict: %s is used by both %s and %s."
 msgstr "重複：%s が %s と %s の両方に使われています。"
 
-#: ui/settings_panel.gd:608
-msgid "Comfort"
-msgstr "快適さ"
-
-#: ui/settings_panel.gd:609
-msgid "Camera shake"
-msgstr "カメラの揺れ"
-
-#: ui/settings_panel.gd:611
-msgid "Reduced motion"
-msgstr "動きを減らす"
-
 #: ui/settings_panel.gd:612
-msgid "Calmer camera and fewer bouncy effects."
-msgstr "カメラを落ち着かせ、弾むエフェクトを減らします。"
-
-#: ui/settings_panel.gd:616
 msgid "HUD"
 msgstr "HUD"
 
-#: ui/settings_panel.gd:616
+#: ui/settings_panel.gd:612
 msgid "Minimal"
 msgstr "最小"
 
-#: ui/settings_panel.gd:616
+#: ui/settings_panel.gd:612
 msgid "Hidden"
 msgstr "非表示"
 
-#: ui/settings_panel.gd:617
+#: ui/settings_panel.gd:613
 msgid "Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."
 msgstr "最小は数秒後に補助表示を消します。非表示はプロンプトとメッセージだけを残します。"
 
-#: ui/settings_panel.gd:627
+#: ui/settings_panel.gd:620
+msgid "Text"
+msgstr "文字"
+
+#: ui/settings_panel.gd:625
+msgid "Text size"
+msgstr "文字サイズ"
+
+#: ui/settings_panel.gd:626
+msgid "Larger text everywhere: menus, HUD, cards and subtitles."
+msgstr "すべての文字を大きく：メニュー、HUD、カード、字幕。"
+
+#: ui/settings_panel.gd:632
 msgid "Interface scale"
 msgstr "UI の大きさ"
 
-#: ui/settings_panel.gd:629
+#: ui/settings_panel.gd:634
 msgid "Size of menus, HUD and subtitles."
 msgstr "メニュー、HUD、字幕の大きさ。"
 
-#: ui/settings_panel.gd:630
-msgid "Colour-blind palette"
-msgstr "色覚サポート配色"
-
-#: ui/settings_panel.gd:631
-msgid "Okabe-Ito colours for hex progress, the hopper meter and part rarity."
-msgstr "ヘックスの進行、ホッパーメーター、パーツのレア度に Okabe-Ito 配色を使います。"
-
-#: ui/settings_panel.gd:632 ui/settings_panel.gd:633
+#: ui/settings_panel.gd:635 ui/settings_panel.gd:636
 msgid "Subtitles"
 msgstr "字幕"
 
-#: ui/settings_panel.gd:634
-msgid "WREN's lines."
-msgstr "WREN のセリフ。"
+#: ui/settings_panel.gd:637
+msgid "WREN's lines and story captions, with the speaker's name."
+msgstr "WRENのセリフとストーリーの字幕。話し手の名前つき。"
 
-#: ui/settings_panel.gd:635
+#: ui/settings_panel.gd:638
 msgid "Subtitle size"
 msgstr "字幕の大きさ"
 
-#: ui/settings_panel.gd:635
+#: ui/settings_panel.gd:638
 msgid "Small"
 msgstr "小"
 
-#: ui/settings_panel.gd:635
+#: ui/settings_panel.gd:638
 msgid "Large"
 msgstr "大"
 
-#: ui/settings_panel.gd:637
-msgid "Subtitle background"
+#: ui/settings_panel.gd:638
+msgid "Extra large"
+msgstr "特大"
+
+#: ui/settings_panel.gd:640
+msgid "Subtitle backing"
 msgstr "字幕の背景"
 
-#: ui/settings_panel.gd:638
-msgid "A solid backdrop behind subtitle text."
-msgstr "字幕テキストの後ろに不透明な背景を表示します。"
+#: ui/settings_panel.gd:640 data/style_parts.json:options.head[none].name data/style_parts.json:options.shoulders[none].name
+#: data/style_parts.json:options.held[none].name data/style_parts.json:options.companion[none].name
+msgid "None"
+msgstr "なし"
+
+#: ui/settings_panel.gd:640
+msgid "Soft"
+msgstr "うすめ"
+
+#: ui/settings_panel.gd:640
+msgid "Solid"
+msgstr "不透明"
+
+#: ui/settings_panel.gd:641
+msgid "The dark band behind subtitle text."
+msgstr "字幕の文字の後ろの暗い帯。"
+
+#: ui/settings_panel.gd:643
+msgid "Colour"
+msgstr "色"
+
+#: ui/settings_panel.gd:644
+msgid "Colour-blind mode"
+msgstr "色覚モード"
+
+#: ui/settings_panel.gd:645
+msgid "Changes the interface's red, green and amber to colours your eyes can tell apart."
+msgstr "画面の赤・緑・琥珀色を、見分けやすい色に変えます。"
+
+#: ui/settings_panel.gd:647
+msgid "Motion"
+msgstr "動き"
+
+#: ui/settings_panel.gd:648
+msgid "Reduced motion"
+msgstr "動きを減らす"
+
+#: ui/settings_panel.gd:649
+msgid "No screen flashes, shaking or flicker; a steadier camera."
+msgstr "画面のフラッシュ・揺れ・ちらつきなし。カメラも穏やかに。"
+
+#: ui/settings_panel.gd:650
+msgid "Camera shake"
+msgstr "カメラの揺れ"
+
+#: ui/settings_panel.gd:834
+msgid "WREN"
+msgstr "WREN"
+
+#: ui/settings_panel.gd:838
+msgid "Bring every cube to the bench by the pod."
+msgstr "キューブはすべてポッドのそばの作業台へ。"
+
+#: ui/settings_panel.gd:863
+msgid "Next step"
+msgstr "次の手順"
+
+#: ui/settings_panel.gd:863
+msgid "Can't / danger"
+msgstr "不可／危険"
 
 #: ui/stations_panel.gd:15
 msgid "BALE AUTOMATION  &  RECYCLING"
@@ -15007,11 +15131,6 @@ msgstr "個の発見"
 msgid "Find 8 Collection trinkets"
 msgstr "コレクションの小物を8個見つける"
 
-#: data/style_parts.json:options.head[none].name data/style_parts.json:options.shoulders[none].name data/style_parts.json:options.held[none].name
-#: data/style_parts.json:options.companion[none].name
-msgid "None"
-msgstr "なし"
-
 #: data/style_parts.json:options.head[fin].name
 msgid "Fin"
 msgstr "フィン"
@@ -16885,6 +17004,26 @@ msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いて
 
 #~ msgid "BLOOM CORE   %d%%"
 #~ msgstr "ブルームコア   %d%%"
+#~ msgid "Comfort"
+#~ msgstr "快適さ"
+
+#~ msgid "Calmer camera and fewer bouncy effects."
+#~ msgstr "カメラを落ち着かせ、弾むエフェクトを減らします。"
+
+#~ msgid "Colour-blind palette"
+#~ msgstr "色覚サポート配色"
+
+#~ msgid "Okabe-Ito colours for hex progress, the hopper meter and part rarity."
+#~ msgstr "ヘックスの進行、ホッパーメーター、パーツのレア度に Okabe-Ito 配色を使います。"
+
+#~ msgid "WREN's lines."
+#~ msgstr "WREN のセリフ。"
+
+#~ msgid "Subtitle background"
+#~ msgstr "字幕の背景"
+
+#~ msgid "A solid backdrop behind subtitle text."
+#~ msgstr "字幕テキストの後ろに不透明な背景を表示します。"
 
 #~ msgid "While you were away, your robots earned %s cubes."
 #~ msgstr "るすの間に、ロボットがキューブを%s個かせいだ。"

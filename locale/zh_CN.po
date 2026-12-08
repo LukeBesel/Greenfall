@@ -261,6 +261,67 @@ msgid "RS down"
 msgstr "右摇杆下"
 
 #: autoload/Settings.gd:630
+#: autoload/Settings.gd:674
+msgid "LMB"
+msgstr "左键"
+
+#: autoload/Settings.gd:675
+msgid "RMB"
+msgstr "右键"
+
+#: autoload/Settings.gd:676
+msgid "MMB"
+msgstr "中键"
+
+#: autoload/Settings.gd:677
+msgid "Wheel up"
+msgstr "滚轮上"
+
+#: autoload/Settings.gd:678
+msgid "Wheel down"
+msgstr "滚轮下"
+
+#: autoload/Settings.gd:679
+msgid "Mouse %d"
+msgstr "鼠标 %d"
+
+#: autoload/Settings.gd:681
+msgid "Button %d"
+msgstr "按键 %d"
+
+#: autoload/Settings.gd:686
+msgid "LS left"
+msgstr "左摇杆左"
+
+#: autoload/Settings.gd:686
+msgid "LS right"
+msgstr "左摇杆右"
+
+#: autoload/Settings.gd:687
+msgid "LS up"
+msgstr "左摇杆上"
+
+#: autoload/Settings.gd:687
+msgid "LS down"
+msgstr "左摇杆下"
+
+#: autoload/Settings.gd:688
+msgid "RS left"
+msgstr "右摇杆左"
+
+#: autoload/Settings.gd:688
+msgid "RS right"
+msgstr "右摇杆右"
+
+#: autoload/Settings.gd:689
+msgid "RS up"
+msgstr "右摇杆上"
+
+#: autoload/Settings.gd:689
+msgid "RS down"
+msgstr "右摇杆下"
+
+#: autoload/Settings.gd:700
 msgid "hold %s"
 msgstr "按住 %s"
 
@@ -526,7 +587,7 @@ msgstr "鸟儿们觉得你还不错。面包屑袋已加入你的收藏。"
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "这只猫认定你是她的了。来认识一下%s吧。她现在住在这个基地。"
 
-#: fauna/fauna.gd:2234 ui/subtitles.gd:448
+#: fauna/fauna.gd:2234 ui/subtitles.gd:539
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "新发现：%s。已收入图鉴。"
 
@@ -2280,6 +2341,7 @@ msgid "%d achievements unlocked. See them in the Codex ({open_codex})."
 msgstr "已解锁 %d 个成就。在图鉴（{open_codex}）里查看。"
 
 #: systems/achievements.gd:178 ui/notify_stack.gd:40 ui/subtitles.gd:446
+#: systems/achievements.gd:178 ui/notify_stack.gd:38 ui/subtitles.gd:537
 msgid "Achievement: %s. %s"
 msgstr "成就：%s。%s"
 
@@ -2879,7 +2941,7 @@ msgid "Low"
 msgstr "低"
 
 #: systems/quality_detect.gd:139 ui/settings_panel.gd:261 ui/settings_panel.gd:365
-#: ui/settings_panel.gd:635
+#: ui/settings_panel.gd:638
 msgid "Medium"
 msgstr "中"
 
@@ -3598,7 +3660,7 @@ msgstr "初始配置：只有 Lumi。传家宝会添加更多。"
 msgid "Starting kit: %s"
 msgstr "初始配置：%s"
 
-#: ui/ark_bridge.gd:303 ui/settings_panel.gd:616
+#: ui/ark_bridge.gd:303 ui/settings_panel.gd:612
 msgid "Full"
 msgstr "完整"
 
@@ -3632,7 +3694,7 @@ msgid "need %s"
 msgstr "还差%s"
 
 #: ui/bench_lists.gd:11 ui/photo_mode.gd:385 ui/photo_mode.gd:412
-#: ui/upgrades_panel.gd:32
+#: ui/settings_panel.gd:863 ui/upgrades_panel.gd:32
 msgid "Lumi"
 msgstr "Lumi"
 
@@ -3744,7 +3806,8 @@ msgstr "喷洒范围"
 msgid "Refill"
 msgstr "补水"
 
-#: ui/builder_panel.gd:21 ui/globe_view.gd:223 data/hex_levels.json:levels[1].name
+#: ui/builder_panel.gd:21 ui/globe_view.gd:223 ui/settings_panel.gd:863
+#: data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr "清理"
 
@@ -4171,6 +4234,23 @@ msgstr "%.2f 公里"
 #: ui/codex_screen.gd:892
 msgid "%dm %02ds"
 msgstr "%d分%02d秒"
+
+#: ui/colorblind_palette.gd:24 ui/photo_mode.gd:369 ui/photo_panel.gd:243
+#: ui/photo_panel.gd:245 ui/photo_panel.gd:283 ui/settings_panel.gd:738
+msgid "Off"
+msgstr "关"
+
+#: ui/colorblind_palette.gd:24
+msgid "Protanopia (red-weak)"
+msgstr "红色盲"
+
+#: ui/colorblind_palette.gd:24
+msgid "Deuteranopia (green-weak)"
+msgstr "绿色盲"
+
+#: ui/colorblind_palette.gd:24
+msgid "Tritanopia (blue-weak)"
+msgstr "蓝色盲"
 
 #: ui/contracts_panel.gd:75
 msgid "%d done"
@@ -5635,11 +5715,6 @@ msgstr "对焦距离"
 msgid "Blur"
 msgstr "模糊"
 
-#: ui/photo_mode.gd:369 ui/photo_panel.gd:243 ui/photo_panel.gd:245
-#: ui/photo_panel.gd:283 ui/settings_panel.gd:725
-msgid "Off"
-msgstr "关"
-
 #: ui/photo_mode.gd:370
 msgid "Exposure"
 msgstr "曝光"
@@ -5749,7 +5824,7 @@ msgid "Exit"
 msgstr "退出"
 
 #: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
-#: ui/settings_panel.gd:725
+#: ui/settings_panel.gd:738
 msgid "On"
 msgstr "开"
 
@@ -6185,7 +6260,7 @@ msgstr "风声和动物"
 msgid "Volume"
 msgstr "音量"
 
-#: ui/settings_panel.gd:351 ui/settings_panel.gd:613 ui/settings_panel.gd:621
+#: ui/settings_panel.gd:351 ui/settings_panel.gd:609
 msgid "Interface"
 msgstr "界面"
 
@@ -6321,81 +6396,130 @@ msgstr "请按一个键…"
 msgid "Conflict: %s is used by both %s and %s."
 msgstr "冲突：%s 同时被 %s 和 %s 使用。"
 
-#: ui/settings_panel.gd:608
-msgid "Comfort"
-msgstr "舒适度"
-
-#: ui/settings_panel.gd:609
-msgid "Camera shake"
-msgstr "镜头晃动"
-
-#: ui/settings_panel.gd:611
-msgid "Reduced motion"
-msgstr "减少动态效果"
-
 #: ui/settings_panel.gd:612
-msgid "Calmer camera and fewer bouncy effects."
-msgstr "更平稳的镜头，更少的弹跳效果。"
-
-#: ui/settings_panel.gd:616
 msgid "HUD"
 msgstr "HUD"
 
-#: ui/settings_panel.gd:616
+#: ui/settings_panel.gd:612
 msgid "Minimal"
 msgstr "精简"
 
-#: ui/settings_panel.gd:616
+#: ui/settings_panel.gd:612
 msgid "Hidden"
 msgstr "隐藏"
 
-#: ui/settings_panel.gd:617
+#: ui/settings_panel.gd:613
 msgid "Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."
 msgstr "精简：几秒后淡出额外信息。隐藏：只保留提示和消息。"
 
-#: ui/settings_panel.gd:627
+#: ui/settings_panel.gd:620
+msgid "Text"
+msgstr "文字"
+
+#: ui/settings_panel.gd:625
+msgid "Text size"
+msgstr "文字大小"
+
+#: ui/settings_panel.gd:626
+msgid "Larger text everywhere: menus, HUD, cards and subtitles."
+msgstr "放大所有文字：菜单、HUD、卡片和字幕。"
+
+#: ui/settings_panel.gd:632
 msgid "Interface scale"
 msgstr "界面缩放"
 
-#: ui/settings_panel.gd:629
+#: ui/settings_panel.gd:634
 msgid "Size of menus, HUD and subtitles."
 msgstr "菜单、HUD 和字幕的大小。"
 
-#: ui/settings_panel.gd:630
-msgid "Colour-blind palette"
-msgstr "色盲配色"
-
-#: ui/settings_panel.gd:631
-msgid "Okabe-Ito colours for hex progress, the hopper meter and part rarity."
-msgstr "对六角格进度、料斗计量条和零件稀有度使用 Okabe-Ito 配色。"
-
-#: ui/settings_panel.gd:632 ui/settings_panel.gd:633
+#: ui/settings_panel.gd:635 ui/settings_panel.gd:636
 msgid "Subtitles"
 msgstr "字幕"
 
-#: ui/settings_panel.gd:634
-msgid "WREN's lines."
-msgstr "WREN 的台词。"
+#: ui/settings_panel.gd:637
+msgid "WREN's lines and story captions, with the speaker's name."
+msgstr "WREN 的台词和剧情字幕，并显示说话者的名字。"
 
-#: ui/settings_panel.gd:635
+#: ui/settings_panel.gd:638
 msgid "Subtitle size"
 msgstr "字幕大小"
 
-#: ui/settings_panel.gd:635
+#: ui/settings_panel.gd:638
 msgid "Small"
 msgstr "小"
 
-#: ui/settings_panel.gd:635
+#: ui/settings_panel.gd:638
 msgid "Large"
 msgstr "大"
 
-#: ui/settings_panel.gd:637
-msgid "Subtitle background"
+#: ui/settings_panel.gd:638
+msgid "Extra large"
+msgstr "特大"
+
+#: ui/settings_panel.gd:640
+msgid "Subtitle backing"
 msgstr "字幕背景"
 
-#: ui/settings_panel.gd:638
-msgid "A solid backdrop behind subtitle text."
-msgstr "在字幕文字后加一层实色背景。"
+#: ui/settings_panel.gd:640 data/style_parts.json:options.head[none].name data/style_parts.json:options.shoulders[none].name
+#: data/style_parts.json:options.held[none].name data/style_parts.json:options.companion[none].name
+msgid "None"
+msgstr "无"
+
+#: ui/settings_panel.gd:640
+msgid "Soft"
+msgstr "半透明"
+
+#: ui/settings_panel.gd:640
+msgid "Solid"
+msgstr "不透明"
+
+#: ui/settings_panel.gd:641
+msgid "The dark band behind subtitle text."
+msgstr "字幕文字后面的深色底条。"
+
+#: ui/settings_panel.gd:643
+msgid "Colour"
+msgstr "颜色"
+
+#: ui/settings_panel.gd:644
+msgid "Colour-blind mode"
+msgstr "色盲模式"
+
+#: ui/settings_panel.gd:645
+msgid "Changes the interface's red, green and amber to colours your eyes can tell apart."
+msgstr "把界面中的红、绿和琥珀色换成你能分清的颜色。"
+
+#: ui/settings_panel.gd:647
+msgid "Motion"
+msgstr "动态效果"
+
+#: ui/settings_panel.gd:648
+msgid "Reduced motion"
+msgstr "减少动态效果"
+
+#: ui/settings_panel.gd:649
+msgid "No screen flashes, shaking or flicker; a steadier camera."
+msgstr "无闪屏、震动和闪烁；镜头更平稳。"
+
+#: ui/settings_panel.gd:650
+msgid "Camera shake"
+msgstr "镜头晃动"
+
+#: ui/settings_panel.gd:834
+msgid "WREN"
+msgstr "WREN"
+
+#: ui/settings_panel.gd:838
+msgid "Bring every cube to the bench by the pod."
+msgstr "把每个方块都送到逃生舱旁的工作台。"
+
+#: ui/settings_panel.gd:863
+msgid "Next step"
+msgstr "下一步"
+
+#: ui/settings_panel.gd:863
+msgid "Can't / danger"
+msgstr "不可 / 危险"
 
 #: ui/stations_panel.gd:15
 msgid "BALE AUTOMATION  &  RECYCLING"
@@ -15007,11 +15131,6 @@ msgstr "件发现"
 msgid "Find 8 Collection trinkets"
 msgstr "找到8件收藏小玩意"
 
-#: data/style_parts.json:options.head[none].name data/style_parts.json:options.shoulders[none].name data/style_parts.json:options.held[none].name
-#: data/style_parts.json:options.companion[none].name
-msgid "None"
-msgstr "无"
-
 #: data/style_parts.json:options.head[fin].name
 msgid "Fin"
 msgstr "鳍"
@@ -16885,6 +17004,26 @@ msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了
 
 #~ msgid "BLOOM CORE   %d%%"
 #~ msgstr "绽放核心   %d%%"
+#~ msgid "Comfort"
+#~ msgstr "舒适度"
+
+#~ msgid "Calmer camera and fewer bouncy effects."
+#~ msgstr "更平稳的镜头，更少的弹跳效果。"
+
+#~ msgid "Colour-blind palette"
+#~ msgstr "色盲配色"
+
+#~ msgid "Okabe-Ito colours for hex progress, the hopper meter and part rarity."
+#~ msgstr "对六角格进度、料斗计量条和零件稀有度使用 Okabe-Ito 配色。"
+
+#~ msgid "WREN's lines."
+#~ msgstr "WREN 的台词。"
+
+#~ msgid "Subtitle background"
+#~ msgstr "字幕背景"
+
+#~ msgid "A solid backdrop behind subtitle text."
+#~ msgstr "在字幕文字后加一层实色背景。"
 
 #~ msgid "While you were away, your robots earned %s cubes."
 #~ msgstr "你不在的时候，机器人赚了 %s 个方块。"

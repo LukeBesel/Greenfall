@@ -261,6 +261,67 @@ msgid "RS down"
 msgstr "JD abajo"
 
 #: autoload/Settings.gd:630
+#: autoload/Settings.gd:674
+msgid "LMB"
+msgstr "Clic izq."
+
+#: autoload/Settings.gd:675
+msgid "RMB"
+msgstr "Clic der."
+
+#: autoload/Settings.gd:676
+msgid "MMB"
+msgstr "Clic central"
+
+#: autoload/Settings.gd:677
+msgid "Wheel up"
+msgstr "Rueda arriba"
+
+#: autoload/Settings.gd:678
+msgid "Wheel down"
+msgstr "Rueda abajo"
+
+#: autoload/Settings.gd:679
+msgid "Mouse %d"
+msgstr "Ratón %d"
+
+#: autoload/Settings.gd:681
+msgid "Button %d"
+msgstr "Botón %d"
+
+#: autoload/Settings.gd:686
+msgid "LS left"
+msgstr "JI izquierda"
+
+#: autoload/Settings.gd:686
+msgid "LS right"
+msgstr "JI derecha"
+
+#: autoload/Settings.gd:687
+msgid "LS up"
+msgstr "JI arriba"
+
+#: autoload/Settings.gd:687
+msgid "LS down"
+msgstr "JI abajo"
+
+#: autoload/Settings.gd:688
+msgid "RS left"
+msgstr "JD izquierda"
+
+#: autoload/Settings.gd:688
+msgid "RS right"
+msgstr "JD derecha"
+
+#: autoload/Settings.gd:689
+msgid "RS up"
+msgstr "JD arriba"
+
+#: autoload/Settings.gd:689
+msgid "RS down"
+msgstr "JD abajo"
+
+#: autoload/Settings.gd:700
 msgid "hold %s"
 msgstr "mantén %s"
 
@@ -526,7 +587,7 @@ msgstr "Los pájaros han decidido que eres de fiar. Bolsa de migas añadida a tu
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "La gata ha decidido que eres suyo. Te presento a %s. Ahora vive en esta base."
 
-#: fauna/fauna.gd:2234 ui/subtitles.gd:448
+#: fauna/fauna.gd:2234 ui/subtitles.gd:539
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "Nuevo avistamiento: %s. Ya está en el Códice."
 
@@ -2286,6 +2347,7 @@ msgid "%d achievements unlocked. See them in the Codex ({open_codex})."
 msgstr "%d logros desbloqueados. Míralos en el Códice ({open_codex})."
 
 #: systems/achievements.gd:178 ui/notify_stack.gd:40 ui/subtitles.gd:446
+#: systems/achievements.gd:178 ui/notify_stack.gd:38 ui/subtitles.gd:537
 msgid "Achievement: %s. %s"
 msgstr "Logro: %s. %s"
 
@@ -2891,7 +2953,7 @@ msgid "Low"
 msgstr "Bajo"
 
 #: systems/quality_detect.gd:139 ui/settings_panel.gd:261 ui/settings_panel.gd:365
-#: ui/settings_panel.gd:635
+#: ui/settings_panel.gd:638
 msgid "Medium"
 msgstr "Medio"
 
@@ -3610,7 +3672,7 @@ msgstr "Equipo inicial: solo Lumi. Las herencias añaden más."
 msgid "Starting kit: %s"
 msgstr "Equipo inicial: %s"
 
-#: ui/ark_bridge.gd:303 ui/settings_panel.gd:616
+#: ui/ark_bridge.gd:303 ui/settings_panel.gd:612
 msgid "Full"
 msgstr "Completo"
 
@@ -3644,7 +3706,7 @@ msgid "need %s"
 msgstr "faltan %s"
 
 #: ui/bench_lists.gd:11 ui/photo_mode.gd:385 ui/photo_mode.gd:412
-#: ui/upgrades_panel.gd:32
+#: ui/settings_panel.gd:863 ui/upgrades_panel.gd:32
 msgid "Lumi"
 msgstr "Lumi"
 
@@ -3757,7 +3819,8 @@ msgstr "Alcance de riego"
 msgid "Refill"
 msgstr "Recarga"
 
-#: ui/builder_panel.gd:21 ui/globe_view.gd:223 data/hex_levels.json:levels[1].name
+#: ui/builder_panel.gd:21 ui/globe_view.gd:223 ui/settings_panel.gd:863
+#: data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr "Limpiar"
 
@@ -4185,6 +4248,23 @@ msgstr "%.2f km"
 #: ui/codex_screen.gd:892
 msgid "%dm %02ds"
 msgstr "%dm %02ds"
+
+#: ui/colorblind_palette.gd:24 ui/photo_mode.gd:369 ui/photo_panel.gd:243
+#: ui/photo_panel.gd:245 ui/photo_panel.gd:283 ui/settings_panel.gd:738
+msgid "Off"
+msgstr "No"
+
+#: ui/colorblind_palette.gd:24
+msgid "Protanopia (red-weak)"
+msgstr "Protanopía (rojo)"
+
+#: ui/colorblind_palette.gd:24
+msgid "Deuteranopia (green-weak)"
+msgstr "Deuteranopía (verde)"
+
+#: ui/colorblind_palette.gd:24
+msgid "Tritanopia (blue-weak)"
+msgstr "Tritanopía (azul)"
 
 #: ui/contracts_panel.gd:75
 msgid "%d done"
@@ -5651,11 +5731,6 @@ msgstr "Distancia de enfoque"
 msgid "Blur"
 msgstr "Desenfoque"
 
-#: ui/photo_mode.gd:369 ui/photo_panel.gd:243 ui/photo_panel.gd:245
-#: ui/photo_panel.gd:283 ui/settings_panel.gd:725
-msgid "Off"
-msgstr "No"
-
 #: ui/photo_mode.gd:370
 msgid "Exposure"
 msgstr "Exposición"
@@ -5765,7 +5840,7 @@ msgid "Exit"
 msgstr "Salir"
 
 #: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
-#: ui/settings_panel.gd:725
+#: ui/settings_panel.gd:738
 msgid "On"
 msgstr "Sí"
 
@@ -6202,7 +6277,7 @@ msgstr "Viento y animales"
 msgid "Volume"
 msgstr "Volumen"
 
-#: ui/settings_panel.gd:351 ui/settings_panel.gd:613 ui/settings_panel.gd:621
+#: ui/settings_panel.gd:351 ui/settings_panel.gd:609
 msgid "Interface"
 msgstr "Interfaz"
 
@@ -6338,81 +6413,130 @@ msgstr "pulsa una tecla…"
 msgid "Conflict: %s is used by both %s and %s."
 msgstr "Conflicto: %s lo usan %s y %s."
 
-#: ui/settings_panel.gd:608
-msgid "Comfort"
-msgstr "Comodidad"
-
-#: ui/settings_panel.gd:609
-msgid "Camera shake"
-msgstr "Vibración de cámara"
-
-#: ui/settings_panel.gd:611
-msgid "Reduced motion"
-msgstr "Movimiento reducido"
-
 #: ui/settings_panel.gd:612
-msgid "Calmer camera and fewer bouncy effects."
-msgstr "Cámara más tranquila y menos efectos de rebote."
-
-#: ui/settings_panel.gd:616
 msgid "HUD"
 msgstr "HUD"
 
-#: ui/settings_panel.gd:616
+#: ui/settings_panel.gd:612
 msgid "Minimal"
 msgstr "Mínimo"
 
-#: ui/settings_panel.gd:616
+#: ui/settings_panel.gd:612
 msgid "Hidden"
 msgstr "Oculto"
 
-#: ui/settings_panel.gd:617
+#: ui/settings_panel.gd:613
 msgid "Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."
 msgstr "Mínimo atenúa los extras tras unos segundos. Oculto solo deja indicaciones y mensajes."
 
-#: ui/settings_panel.gd:627
+#: ui/settings_panel.gd:620
+msgid "Text"
+msgstr "Texto"
+
+#: ui/settings_panel.gd:625
+msgid "Text size"
+msgstr "Tamaño del texto"
+
+#: ui/settings_panel.gd:626
+msgid "Larger text everywhere: menus, HUD, cards and subtitles."
+msgstr "Texto más grande en todo: menús, HUD, tarjetas y subtítulos."
+
+#: ui/settings_panel.gd:632
 msgid "Interface scale"
 msgstr "Escala de interfaz"
 
-#: ui/settings_panel.gd:629
+#: ui/settings_panel.gd:634
 msgid "Size of menus, HUD and subtitles."
 msgstr "Tamaño de menús, HUD y subtítulos."
 
-#: ui/settings_panel.gd:630
-msgid "Colour-blind palette"
-msgstr "Paleta para daltonismo"
-
-#: ui/settings_panel.gd:631
-msgid "Okabe-Ito colours for hex progress, the hopper meter and part rarity."
-msgstr "Colores Okabe-Ito para el progreso de hexágonos, el medidor de tolva y la rareza de piezas."
-
-#: ui/settings_panel.gd:632 ui/settings_panel.gd:633
+#: ui/settings_panel.gd:635 ui/settings_panel.gd:636
 msgid "Subtitles"
 msgstr "Subtítulos"
 
-#: ui/settings_panel.gd:634
-msgid "WREN's lines."
-msgstr "Las frases de WREN."
+#: ui/settings_panel.gd:637
+msgid "WREN's lines and story captions, with the speaker's name."
+msgstr "Las frases de WREN y los textos de la historia, con el nombre de quien habla."
 
-#: ui/settings_panel.gd:635
+#: ui/settings_panel.gd:638
 msgid "Subtitle size"
 msgstr "Tamaño de subtítulos"
 
-#: ui/settings_panel.gd:635
+#: ui/settings_panel.gd:638
 msgid "Small"
 msgstr "Pequeño"
 
-#: ui/settings_panel.gd:635
+#: ui/settings_panel.gd:638
 msgid "Large"
 msgstr "Grande"
 
-#: ui/settings_panel.gd:637
-msgid "Subtitle background"
+#: ui/settings_panel.gd:638
+msgid "Extra large"
+msgstr "Muy grande"
+
+#: ui/settings_panel.gd:640
+msgid "Subtitle backing"
 msgstr "Fondo de subtítulos"
 
-#: ui/settings_panel.gd:638
-msgid "A solid backdrop behind subtitle text."
-msgstr "Un fondo sólido detrás del texto de los subtítulos."
+#: ui/settings_panel.gd:640 data/style_parts.json:options.head[none].name data/style_parts.json:options.shoulders[none].name
+#: data/style_parts.json:options.held[none].name data/style_parts.json:options.companion[none].name
+msgid "None"
+msgstr "Ninguno"
+
+#: ui/settings_panel.gd:640
+msgid "Soft"
+msgstr "Suave"
+
+#: ui/settings_panel.gd:640
+msgid "Solid"
+msgstr "Opaco"
+
+#: ui/settings_panel.gd:641
+msgid "The dark band behind subtitle text."
+msgstr "La franja oscura detrás del texto de los subtítulos."
+
+#: ui/settings_panel.gd:643
+msgid "Colour"
+msgstr "Color"
+
+#: ui/settings_panel.gd:644
+msgid "Colour-blind mode"
+msgstr "Modo daltónico"
+
+#: ui/settings_panel.gd:645
+msgid "Changes the interface's red, green and amber to colours your eyes can tell apart."
+msgstr "Cambia el rojo, el verde y el ámbar de la interfaz por colores que puedas distinguir."
+
+#: ui/settings_panel.gd:647
+msgid "Motion"
+msgstr "Movimiento"
+
+#: ui/settings_panel.gd:648
+msgid "Reduced motion"
+msgstr "Movimiento reducido"
+
+#: ui/settings_panel.gd:649
+msgid "No screen flashes, shaking or flicker; a steadier camera."
+msgstr "Sin destellos, sacudidas ni parpadeos; una cámara más estable."
+
+#: ui/settings_panel.gd:650
+msgid "Camera shake"
+msgstr "Vibración de cámara"
+
+#: ui/settings_panel.gd:834
+msgid "WREN"
+msgstr "WREN"
+
+#: ui/settings_panel.gd:838
+msgid "Bring every cube to the bench by the pod."
+msgstr "Lleva cada cubo al banco de trabajo junto a la cápsula."
+
+#: ui/settings_panel.gd:863
+msgid "Next step"
+msgstr "Siguiente paso"
+
+#: ui/settings_panel.gd:863
+msgid "Can't / danger"
+msgstr "No se puede / peligro"
 
 #: ui/stations_panel.gd:15
 msgid "BALE AUTOMATION  &  RECYCLING"
@@ -15024,11 +15148,6 @@ msgstr "hallazgos"
 msgid "Find 8 Collection trinkets"
 msgstr "Encuentra 8 baratijas de la Colección"
 
-#: data/style_parts.json:options.head[none].name data/style_parts.json:options.shoulders[none].name data/style_parts.json:options.held[none].name
-#: data/style_parts.json:options.companion[none].name
-msgid "None"
-msgstr "Ninguno"
-
 #: data/style_parts.json:options.head[fin].name
 msgid "Fin"
 msgstr "Aleta"
@@ -16902,6 +17021,26 @@ msgstr "Un mundo de óxido, verde. Las viejas grúas tienen flores a sus pies. L
 
 #~ msgid "BLOOM CORE   %d%%"
 #~ msgstr "NÚCLEO FLORAL   %d%%"
+#~ msgid "Comfort"
+#~ msgstr "Comodidad"
+
+#~ msgid "Calmer camera and fewer bouncy effects."
+#~ msgstr "Cámara más tranquila y menos efectos de rebote."
+
+#~ msgid "Colour-blind palette"
+#~ msgstr "Paleta para daltonismo"
+
+#~ msgid "Okabe-Ito colours for hex progress, the hopper meter and part rarity."
+#~ msgstr "Colores Okabe-Ito para el progreso de hexágonos, el medidor de tolva y la rareza de piezas."
+
+#~ msgid "WREN's lines."
+#~ msgstr "Las frases de WREN."
+
+#~ msgid "Subtitle background"
+#~ msgstr "Fondo de subtítulos"
+
+#~ msgid "A solid backdrop behind subtitle text."
+#~ msgstr "Un fondo sólido detrás del texto de los subtítulos."
 
 #~ msgid "While you were away, your robots earned %s cubes."
 #~ msgstr "Mientras no estabas, tus robots ganaron %s cubos."
