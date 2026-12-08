@@ -119,13 +119,16 @@ static func _station_two(so: SliceOrbit) -> void:
 	_check(site == 9, "the next station is Garden Row (site %d)" % site)
 	_apply_state(S2)
 	var cost: Dictionary = HubPlan.wake_cost(hp.planet)
-	# 1. Short of the station's price: no beam on the rocket yet, the card says what is missing.
+	# 1. Short of the base's wake price: the flight is free, so the beam stands on the rocket all the
+	# same and the fly step shows no price (play-tester: "cubes 61K / 200K" on "Fly to the next base"
+	# read as the flight's price; the wake step carries it, where it is paid).
 	_set_money(float(cost.get("cubes", 0)) * 0.5, 0.0)
 	await _wait(tree, 1.6)
 	_check(os_.rocket_spot.visible, "the rocket stands on the pad once the shuttle is built")
 	var tgt: Dictionary = ob.step_target(ob.current())
-	_check(str(ob.current().get("id", "")) == "hub_fly_2" and tgt.get("pos", null) == null and ob.situation != "",
-		"short of the price: no beam on the rocket, the card says what is missing ('%s')" % ob.situation)
+	_check(str(ob.current().get("id", "")) == "hub_fly_2" and tgt.get("pos", null) is Vector3 and (tgt["pos"] as Vector3).distance_to(os_.rocket_spot.global_position) < 1.0
+		and ob.step_price().is_empty() and not ob.situation_price,
+		"short of the wake price: the fly step has no price and the beam stands on the rocket (situation '%s')" % ob.situation)
 	# 2. Enough for the station: the beam stands on the rocket.
 	_set_money(float(S2["cubes"]), float(S2["parts"]))
 	await _wait(tree, 1.6)
