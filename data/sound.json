@@ -68,12 +68,12 @@
   "band:ding": -80.0,
   "crunch": -4.0,
   "pop": -4.0,
-  "hydraulic": -4.0,
+  "hydraulic": -6.0,
   "clunk": -3.0,
-  "groan": -3.0,
+  "groan": -6.0,
   "roar": -4.0,
   "dig": -3.0,
-  "thunk": -2.0
+  "thunk": -4.0
  },
  "min_gap_s": {
   "_default": 0.04,
@@ -114,6 +114,10 @@
    "lumi:squeak": [12.0, 2.0, 6.0],
    "sweep:whoosh": [8.0, 1.5, 4.5],
    "thunk": [30.0, 1.0, 3.0],
+   "hydraulic": [30.0, 1.0, 3.0],
+   "groan": [30.0, 1.0, 3.0],
+   "clunk": [30.0, 1.0, 3.0],
+   "whoosh": [30.0, 1.0, 3.0],
    "crunch": [30.0, 1.0, 3.0],
    "coin": [30.0, 1.0, 3.0],
    "chime": [20.0, 2.0, 6.0],
@@ -124,7 +128,7 @@
   "ladder_roots": [0, 2, -3, -5]
  },
  "_doc_wildlife": "[v9s] The wildlife's calls (fauna/fauna.gd), every planet. gap_s: [shortest, longest] seconds between two calls of a category: call (every bird call in the game shares one clock, also the life bed's birds; twice as long at night), flutter (a flock's wings), frog (all frogs share one clock, mostly near the short end with now and then a long hush; frog_night_mult at night). species_gap_s: one kind of call never twice within about this many seconds. calls_per_min: at most this many bird calls in any minute. While Lumi stands still the bird gap grows from 1x at still_after_s to still_mult at still_full_s. phrase: sound -> [chance, shortest s, longest s]: after a call the same bird calls once more that much later (another take), then silence.",
- "_doc_polish": "Scooping played five layers per piece (clink 35, pop 18, servo 18, whoosh 13 and sparkle 13 a minute in a 10-minute autoplay); now the clink carries it and the others come at most every 0.9 s (pop), 1.5 s (whoosh), 1.6 s (servo) and 4 s (sparkle); Lumi's tread squeak at most every 5 s. [polish] Owner, 2026-12-08: 'bird chirping was constant and annoying, same for other things ... professional sound, just enough but not too much'. Birds: one call in 80-120 s (was 50-120; the test keeps the world from going silent for over 2 minutes by day), one species at most every 200-260 s (was 100-130), so the same bird is not heard twice in a few minutes, fewer answering phrases, flocks' wings 35-90 s, frogs 60-150 s; the life bed's birdsong and creaks at most once in 3-4 minutes, its wind and leaves beds 2 dB lower; a robot's greeting chirp once in 25-60 s for the crew (was 2-4 s). Measured, not heard.",
+ "_doc_polish": "Mix pass (13-minute autoplay recorded per bus): a chest press played nine sounds in 1.7 s every 18 s (two dings, hydraulic, groan, crunch, thunk, two clunks, pop) and a sale three more, the loudest repeating thing in the game. The chest's band ding now passes its tag, so band:ding mutes it as intended; hydraulic and groan sit 2-3 dB lower, thunk 2 dB; and hydraulic, groan, clunk and whoosh soften by 1 dB per repeat within 30 s (at most 3), like thunk and crunch: the first press is full, the twentieth is a background. Scooping played five layers per piece (clink 35, pop 18, servo 18, whoosh 13 and sparkle 13 a minute in a 10-minute autoplay); now the clink carries it and the others come at most every 0.9 s (pop), 1.5 s (whoosh), 1.6 s (servo) and 4 s (sparkle); Lumi's tread squeak at most every 5 s. [polish] Owner, 2026-12-08: 'bird chirping was constant and annoying, same for other things ... professional sound, just enough but not too much'. Birds: one call in 80-120 s (was 50-120; the test keeps the world from going silent for over 2 minutes by day), one species at most every 200-260 s (was 100-130), so the same bird is not heard twice in a few minutes, fewer answering phrases, flocks' wings 35-90 s, frogs 60-150 s; the life bed's birdsong and creaks at most once in 3-4 minutes, its wind and leaves beds 2 dB lower; a robot's greeting chirp once in 25-60 s for the crew (was 2-4 s). Measured, not heard.",
  "wildlife": {
   "gap_s": {"call": [80.0, 120.0], "flutter": [35.0, 90.0], "frog": [60.0, 150.0]},
   "frog_night_mult": 0.85,

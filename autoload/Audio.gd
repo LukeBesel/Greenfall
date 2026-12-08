@@ -1397,18 +1397,36 @@ func _generate_work_cues() -> void:
 	var bsr := RandomNumberGenerator.new()  # robot_start's own (the bin's spill keeps drawing _rng)
 	bsr.seed = 5126
 	for take: int in 3:
+		# Scrap into the bin. [polish] It was filtered noise plus a 178/550 Hz sine "hit", and on the
+		# bus every sale put a 15-80 Hz flutter under the coin (check_audio --wav, a 13-minute run).
+		# Now a cascade: 9-13 small pieces land at uneven, thinning times (bolts, tin, plastic), each a
+		# few inharmonic modes and a noise contact, on a hollow steel bin whose own modes (about 260,
+		# 430, 720 Hz, not a low boom) ring softly under them. The old noise's _rng draws are still
+		# taken, so every later sound stays as it was.
 		var bin := _buf(0.37)
-		var fast: float = 0.0
-		var slow: float = 0.0
 		for i: int in bin.size():
-			var t: float = float(i) / RATE
-			fast = lerpf(fast, _rng.randf_range(-1.0, 1.0), 0.32)
-			slow = lerpf(slow, fast, 0.026)
-			var spill: float = smoothstep(0.0, 0.035, t) * exp(-t * 9.0)
-			var hit: float = maxf(0.0, t - (0.085 + 0.012 * take))
-			var metal: float = sin(TAU * (178.0 + 17.0 * take) * hit) + 0.42 * sin(TAU * (550.0 + 31.0 * take) * hit)
-			bin[i] = (fast - slow) * spill * 0.46 + metal * exp(-hit * 24.0) * 0.27
-		_add("bin_spill", bin)
+			_rng.randf()
+		var bnr := RandomNumberGenerator.new()
+		bnr.seed = 8810 + take
+		var t_at: float = 0.004
+		var pieces: int = bnr.randi_range(9, 13)
+		var hb: float = bnr.randf_range(0.94, 1.06)
+		for k: int in pieces:
+			var g: float = exp(-t_at * 6.0) * bnr.randf_range(0.45, 1.0)
+			var f0: float = bnr.randf_range(1300.0, 3400.0)
+			var mat: int = bnr.randi_range(0, 2)  # 0 metal, 1 tin, 2 plastic
+			var dec: float = [55.0, 90.0, 160.0][mat]
+			_strike(bin, t_at, [Vector3(f0, 0.16 * g, dec), Vector3(f0 * [2.76, 2.31, 1.93][mat], 0.07 * g, dec * 1.6),
+				Vector3(f0 * [5.4, 3.9, 3.1][mat], 0.03 * g, dec * 2.4)], 0.0006)
+			_burst(bin, t_at, bnr.randf_range(2500.0, 5000.0), 0.9, 0.0025, 0.12 * g, bnr)
+			if k < 4:  # the first pieces knock the bin itself
+				_strike(bin, t_at + 0.001, [Vector3(262.0 * hb, 0.07 * g, 22.0), Vector3(431.0 * hb, 0.05 * g, 26.0),
+					Vector3(718.0 * hb, 0.035 * g, 30.0), Vector3(1093.0 * hb, 0.02 * g, 36.0)], 0.002)
+			t_at += bnr.randf_range(0.008, 0.03) * (1.0 + 2.2 * float(k) / pieces)
+			if t_at > 0.3:
+				break
+		_burst(bin, 0.006, 1800.0, 0.6, 0.06, 0.05, bnr)  # the slide of the heap
+		_add("bin_spill", _fit(bin, -11.0, 0.04))
 
 		# A robot built, or greeting Lumi. [polish] It was a 212 Hz sine latch and a two-note sine
 		# chirp: a beep. Now a latch (a catch and its seat: noise ticks on a few stiff metal modes),

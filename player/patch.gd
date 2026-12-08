@@ -731,7 +731,7 @@ func _piece_arrived(type_id: String, vol: float, color: Color) -> void:
 	model.set_fill(compartment.ratio(cap), band)
 	var in_band: bool = compartment.in_perfect_band(cap, band)
 	if in_band and not _was_in_band:
-		Audio.play("ding", 1.0, -6.0)
+		Audio.play("ding", 1.0, -6.0, 0.04, "band")  # [polish] tagged: data/sound.json sound_db "band:ding" mutes it (the bale's own ding rewards)
 		model.flash()
 	_was_in_band = in_band
 	if stat("auto_compactor") >= 1.0 and Pace.baler_unlocked() and not compartment.can_accept(cap) and _cubing <= 0.0:  # [pace]
