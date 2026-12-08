@@ -97,6 +97,13 @@ build bakes black). Look tools: `tools/art_shots.sh`, `tools/frame_stats.py`, `t
   and `plants/cell_verdure.gd` visuals. List: day, dusk, night all readable (night crush, washed-out day frames behind the map),
   `--look-fx` reviewed as far as software GL allows, regrowth stages that look great (it becomes the game's main reward once
   planting is removed: coordinate with G1 through the main session), wind, light through leaves.
+- **A5 art-fx** (`art/fx`): effects and the feel of the job. Owns `art/vfx.gd`, `art/feel_fx.gd`, `player/pickup_fx.gd`, the scoop
+  beam and bale press effects, the hex clean-up reveal and outline (`story/objective_hex.gd` visuals, hex overlays), dust, sparks,
+  toasts' motion. List: the Moon Sweepers satisfaction: scooping leaves a visibly clean trail, a hex finishing is a small quiet
+  event you feel, a bale pressed and sold has weight; every effect restrained, physical and in the palette; nothing cyan by default.
+- **A6 art-fauna** (`art/fauna`): animals and small life. Owns `fauna/**`, `art/models/fauna/**`. List: cats, birds, fish and the
+  rest look and move like animals (the owner heard a cat that sounded like a helicopter and saw odd ears and fur); they arrive as
+  land gets clean and make the world feel alive, calmly; perches and paths that never put an animal inside geometry.
 - **G1 goals** (`game/goals`, from `wt/v13goals`): planting removed, cleaned land greens by itself, short goal chain. Owns `story/**`
   (not the film: `story/intro.gd`, `story/space_stage.gd`), `plants/**` logic, `data/objectives.json`, goals/achievements/requests/
   research data, `autoload/SaveManager.gd`, `autoload/GameState.gd`, `tools/goal_audit.gd`, `tools/walk_goals.gd`, `tools/walk_home.gd`.
@@ -110,10 +117,9 @@ build bakes black). Look tools: `tools/art_shots.sh`, `tools/frame_stats.py`, `t
   merge main; far Locker sign in the camera's line at the rocket; arrivals rendered at all five far bases; 851 cubes missing after
   Ochre and back; leaving Verdance ends in a proper, satisfying end card for this release.
 - **G3 qa** (`game/qa`, from main): base 1 faults. Owns `planet/sites/yard_site.gd` colliders, `ui/globe_view.gd`, `tools/walk_map.gd`,
-  `tools/walk_opening.gd`, `robots/sphere/sphere_crew.gd`, `robots/sphere/sphere_bales.gd`, `automation/**`, `systems/events.gd`,
+  `tools/walk_opening.gd`, `systems/events.gd`,
   `planet/sites/jump_reach.gd`, town placement rules for pockets, `docs/QA_VERDANCE.md`. List (docs/QA_VERDANCE.md "First 90 minutes
-  at base 1, again"): map view opens inside a yard machine; the art guard's walk-through props and invisible walls; a 100-minute soak
-  proving the home pad stays clear of loose bales; a world event running at save time is not saved (a new event starts at every
+  at base 1, again"): map view opens inside a yard machine; the art guard's walk-through props and invisible walls; a world event running at save time is not saved (a new event starts at every
   load); hub 4 pocket (`--target-reach` exits 1); add target_reach and city_walk to tools/check_exit.sh; check_old_ledger_save.sh
   writes into a tracked file.
 - **G4 playtest** (`game/playtest`, from main): play-tester and controller. Owns `docs/PLAYTEST_CRITIC.md`, new `tools/walk_pad*.gd`,
@@ -135,6 +141,21 @@ build bakes black). Look tools: `tools/art_shots.sh`, `tools/frame_stats.py`, `t
   workbench, Bot Bay, Locker, pause, settings, Codex, HUD at 1280x720, 1440x900 (MacBook), 1920x1080 and with big interface scale:
   nothing overlaps, cut off or unreadable; a look that fits "super futuristic, real hardware" (holo panels done properly); the
   upgrade and build flows a child understands without reading much.
+- **G9 feel** (`game/feel`, from main): how Lumi handles. Owns `player/patch.gd`, `planet/sphere/sphere_motor.gd`,
+  `planet/sphere/sphere_cam.gd`, `planet/sphere/sphere_input.gd`, `data/patch.json`, `tools/feel_probe.gd`. List: movement, turning,
+  stopping, the hop, the scoop's reach and rhythm, carrying, the camera in town and by walls, on keyboard+mouse, trackpad and pad:
+  measured (feel_probe) and tuned so the job feels calm, weighty and precise; no snag points, no camera clipping; nothing here may
+  break the walks.
+- **G10 words** (`game/words`, from main): every word the player reads. Owns `locale/**`, WREN's lines and other story text data,
+  Codex text, names of places, robots and upgrades, `tools/extract_strings.py`, `docs/LOCALIZATION.md`. Text inside goal data
+  (`data/objectives.json` and friends) belongs to G1: send G1 the rewrite through the main session. List: read all player text in
+  play order; rewrite what sounds generated, padded or cute into short, plain, human lines with one voice for WREN; one name per
+  thing everywhere; six languages kept complete and natural; nothing said twice.
+- **G11 robots** (`game/robots`, from main): the crew. Owns `robots/**` logic (not visuals), `automation/**`, the Command view and
+  Bot Bay screens' behaviour, `tools/walk_home.gd` robot steps. (Takes `robots/sphere/sphere_crew.gd`, `sphere_bales.gd` and
+  `automation/**` over from G3.) List: robots are the fun heart: what each is doing is readable at a glance, they never get stuck
+  or pile bales (a 100-minute soak with `--bale-watch` stays clean), building and upgrading them is one clear step, they keep
+  working at other bases while the game runs, and watching them clean is satisfying.
 - **G8 film** (`game/film`, from `wt/art-main`): opening film and story moments. Owns `story/intro.gd`, `story/space_stage.gd`,
   `data/intro_shots.json`, `story/homecoming.gd`, `story/bloom_finale.gd`, the ark and pod models. List: the film with the new Lumi,
   light and town (re-render every shot, fix what the art changed); the dome breaking as a real shatter; the hazy sky shot over the
