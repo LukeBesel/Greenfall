@@ -179,6 +179,10 @@ func _process(delta: float) -> void:
 		# [scoop] Close, from his front right (in the scoop clip he faces +X): the scooping arm and the chest.
 		_cam.position = c + Vector3(2.0, 1.25, 3.4)
 		_cam.look_at(c + Vector3(0.5, 0.62, 0), Vector3.UP)
+	elif _cam_mode == "front":
+		# [scoop] From his front left, a little above: the claw sweeping in across the chest hopper.
+		_cam.position = c + Vector3(2.7, 1.55, -2.3)
+		_cam.look_at(c + Vector3(0.25, 0.55, 0.1), Vector3.UP)
 	elif _cam_mode == "play":
 		# from behind and above, as the game camera sits when he runs toward +X
 		_cam.position = c + Vector3(-4.2, 3.4, 1.2)
