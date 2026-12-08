@@ -102,30 +102,56 @@ static func _buf(seconds: float) -> PackedFloat32Array:
 ## --audio-capture) every purr put a 25-27 Hz beat of depth 0.2-0.36 on the Ambience bus, 14 dB over
 ## the bed. tools/check_audio.py passed it because it only failed a chop on a bass-heavy sound.
 static func mew(v: float) -> PackedFloat32Array:
+	var rng := RandomNumberGenerator.new()  # its own draws: the shared order stays as it was
+	rng.seed = 8100 + int(v * 1000.0)
 	var b := _buf(0.36)
 	var ph: float = 0.0
+	var nz: float = 0.0
 	for i: int in b.size():
 		var t: float = float(i) / RATE
 		var x: float = t / 0.36
 		var f: float = (640.0 + 190.0 * sin(PI * minf(x * 1.5, 1.0)) - 120.0 * x) * (1.0 + v)
 		ph += TAU * f / RATE
-		var open_: float = 0.5 + 0.5 * sin(PI * x)
-		var s: float = sin(ph) * 0.62 + sin(ph * 2.0) * 0.26 * open_ + sin(ph * 3.0) * 0.1 * open_
-		b[i] = s * pow(sin(PI * pow(x, 0.8)), 1.5) * 0.11
-	return b
+		nz += (rng.randf_range(-1.0, 1.0) - nz) * 0.1
+		b[i] = _cat_sample(ph, f, 900.0 + 700.0 * sin(PI * minf(x * 1.3, 1.0)), nz) * pow(sin(PI * pow(x, 0.8)), 1.5)
+	return _norm(b, -21.6)
 
 
 static func meow(v: float) -> PackedFloat32Array:
+	var rng := RandomNumberGenerator.new()  # its own draws: the shared order stays as it was
+	rng.seed = 8200 + int(v * 1000.0)
 	var b := _buf(0.62)
 	var ph: float = 0.0
+	var nz: float = 0.0
 	for i: int in b.size():
 		var t: float = float(i) / RATE
 		var x: float = t / 0.62
 		var f: float = (560.0 + 260.0 * sin(PI * minf(x * 1.3, 1.0)) - 180.0 * x) * (1.0 + v)
 		ph += TAU * f / RATE
-		var formant: float = 0.6 + 0.4 * sin(PI * x)
-		var s: float = sin(ph) * 0.6 + sin(ph * 2.0) * 0.3 * formant + sin(ph * 3.0) * 0.12 * formant
-		b[i] = s * sin(PI * pow(x, 0.7)) * 0.16
+		nz += (rng.randf_range(-1.0, 1.0) - nz) * 0.1
+		b[i] = _cat_sample(ph, f, 800.0 + 900.0 * sin(PI * minf(x * 1.2, 1.0)), nz) * sin(PI * pow(x, 0.7))
+	return _norm(b, -18.0)
+
+
+## [birds] One sample of a cat's voice: eight partials of `f` (phases spread, so no spiky sum)
+## shaped by a formant at `fm` that opens from a nasal "m" to an open "a" and closes to "ow", and a
+## breath of noise `nz` in the loudness. The mew and meow were near-pure tones.
+static func _cat_sample(ph: float, f: float, fm: float, nz: float) -> float:
+	var s: float = 0.0
+	for h: int in 8:
+		var hf: float = f * (h + 1)
+		s += (0.3 / (h + 1) + exp(-pow((hf - fm) / 420.0, 2.0))) * sin((h + 1) * ph + PI * h * h / 8.0)
+	return s * (1.0 + 1.2 * nz)
+
+
+## Sets `b`'s peak to `peak_db`, in place.
+static func _norm(b: PackedFloat32Array, peak_db: float) -> PackedFloat32Array:
+	var pk: float = 0.0
+	for x: float in b:
+		pk = maxf(pk, absf(x))
+	var gain: float = db_to_linear(peak_db) / maxf(pk, 1e-6)
+	for i: int in b.size():
+		b[i] *= gain
 	return b
 
 
@@ -340,52 +366,72 @@ static func song(rng: RandomNumberGenerator, v: int) -> PackedFloat32Array:
 
 
 ## [birds] A call heard across a meadow, not in the ear: the air takes the top off (two poles at
-## `lp_hz`), then a soft tail of scattered reflections (sparse taps from `wet_db` down 2 dB each,
+## `lp_hz`), then a soft tail of scattered reflections (sparse taps from `wet_db` down 2.5 dB each,
 ## darker than the call, smeared by two all-passes), and the take's peak is set to `peak_db`.
-const _TAP_S: Array[float] = [0.017, 0.031, 0.047, 0.067, 0.089, 0.113, 0.149, 0.193]
+## Three passes over the samples: it runs at load for every take.
+const _TAP_S: Array[float] = [0.017, 0.037, 0.061, 0.089, 0.127, 0.181]
 
 
 static func _distant(b: PackedFloat32Array, lp_hz: float, wet_db: float, peak_db: float, tail_s: float) -> PackedFloat32Array:
 	var n0: int = b.size()
 	var n: int = n0 + int(tail_s * RATE)
-	_lowpass(b, lp_hz, 2)
-	var dark: PackedFloat32Array = b.duplicate()
-	_lowpass(dark, lp_hz * 0.5, 1)
-	var wet := _zeros(n)
-	for k: int in _TAP_S.size():
-		var d: int = int(_TAP_S[k] * RATE)
-		var g: float = db_to_linear(wet_db - 2.0 * k)
-		for i: int in mini(n0, n - d):
-			wet[i + d] += dark[i] * g
-	for ap: Vector2 in [Vector2(0.0051, 0.6), Vector2(0.0137, 0.5)]:
-		var d: int = int(ap.x * RATE)
-		var dl := _zeros(d)
-		var p: int = 0
-		for i: int in n:
-			var z: float = dl[p]
-			var w: float = wet[i] + ap.y * z
-			wet[i] = z - ap.y * w
-			dl[p] = w
-			p = (p + 1) % d
+	var pad: int = int(_TAP_S[_TAP_S.size() - 1] * RATE) + 1
+	var out := _zeros(n)
+	var dark := _zeros(n + pad)  # the darker copy the reflections are made of, after `pad` zeros
+	var a: float = 1.0 - exp(-TAU * lp_hz / RATE)
+	var a2: float = 1.0 - exp(-TAU * lp_hz * 0.5 / RATE)
+	var y1: float = 0.0
+	var y2: float = 0.0
+	var y3: float = 0.0
+	for i: int in n0:
+		y1 += (b[i] - y1) * a
+		y2 += (y1 - y2) * a
+		y3 += (y2 - y3) * a2
+		out[i] = y2
+		dark[pad + i] = y3
+	var o: Array[int] = []
+	var g: Array[float] = []
+	for k: int in 6:
+		o.append(pad - int(_TAP_S[k] * RATE))
+		g.append(db_to_linear(wet_db - 2.5 * k))
+	var o0: int = o[0]
+	var o1: int = o[1]
+	var o2: int = o[2]
+	var o3: int = o[3]
+	var o4: int = o[4]
+	var o5: int = o[5]
+	var g0: float = g[0]
+	var g1: float = g[1]
+	var g2: float = g[2]
+	var g3: float = g[3]
+	var g4: float = g[4]
+	var g5: float = g[5]
+	var d1: int = int(0.0051 * RATE)
+	var d2: int = int(0.0137 * RATE)
+	var l1 := _zeros(d1)
+	var l2 := _zeros(d2)
+	var p1: int = 0
+	var p2: int = 0
 	var pk: float = 0.0
 	for i: int in n:
-		wet[i] += b[i] if i < n0 else 0.0
-		pk = maxf(pk, absf(wet[i]))
+		var x: float = dark[o0 + i] * g0 + dark[o1 + i] * g1 + dark[o2 + i] * g2 + dark[o3 + i] * g3 + dark[o4 + i] * g4 + dark[o5 + i] * g5
+		var z: float = l1[p1]
+		var w: float = x + 0.6 * z
+		l1[p1] = w
+		x = z - 0.6 * w
+		p1 = p1 + 1 if p1 < d1 - 1 else 0
+		z = l2[p2]
+		w = x + 0.5 * z
+		l2[p2] = w
+		x = z - 0.5 * w + out[i]
+		p2 = p2 + 1 if p2 < d2 - 1 else 0
+		out[i] = x
+		pk = maxf(pk, absf(x))
 	var gain: float = db_to_linear(peak_db) / maxf(pk, 1e-6)
-	var fade: int = int(minf(0.05, tail_s * 0.5) * RATE)
+	var fade: int = maxi(int(minf(0.05, tail_s * 0.5) * RATE), 1)
 	for i: int in n:
-		wet[i] *= gain * (minf(float(n - 1 - i) / fade, 1.0) if fade > 0 else 1.0)
-	return wet
-
-
-## In-place low-pass: `poles` one-pole stages at `hz`.
-static func _lowpass(b: PackedFloat32Array, hz: float, poles: int) -> void:
-	var a: float = 1.0 - exp(-TAU * hz / RATE)
-	for _p: int in poles:
-		var y: float = 0.0
-		for i: int in b.size():
-			y += (b[i] - y) * a
-			b[i] = y
+		out[i] *= gain * minf(float(n - 1 - i) / fade, 1.0)
+	return out
 
 
 static func _zeros(n: int) -> PackedFloat32Array:
@@ -576,13 +622,7 @@ static func crickets(rng: RandomNumberGenerator) -> PackedFloat32Array:
 				_cricket_chirp(b, rng, t, float(vo[0]) * rng.randf_range(0.996, 1.004), float(vo[2]) * rng.randf_range(0.6, 1.0))
 				t += float(vo[1]) * rng.randf_range(0.88, 1.15)
 			t += rng.randf_range(vo[4].x, vo[4].y)
-	var pk: float = 0.0
-	for i: int in b.size():
-		pk = maxf(pk, absf(b[i]))
-	var gain: float = db_to_linear(-27.0) / maxf(pk, 1e-6)
-	for i: int in b.size():
-		b[i] *= gain
-	return b
+	return _norm(b, -27.0)
 
 
 # --- [fauna2] Frontier ambience ------------------------------------------------------------------
