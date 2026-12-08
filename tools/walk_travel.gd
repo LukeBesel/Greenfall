@@ -991,9 +991,11 @@ static func _fly_by_click(so: SliceOrbit, to_site: int, first: bool) -> void:
 		var cl: Label = hud.get("_context") as Label
 		_check(pl != null and cl != null and pl.text.strip_edges() != "" and (cl.modulate.a < 0.05 or not cl.text.contains("BASE")),
 			"by the rocket only the prompt shows, not the base's name under it (prompt '%s', name '%s' at %.2f)" % [pl.text.strip_edges() if pl else "-", cl.text if cl else "-", cl.modulate.a if cl else -1.0])
+	var ia_now: Interactables = w.get("interactables") as Interactables
+	var at_press: String = ia_now.prompt(p.global_position) if ia_now else "-"
 	await _tap(tree, "interact")
 	await _frames(tree, 4)
-	_check(os_.picker.is_open, "E at the rocket opens its list")
+	_check(os_.picker.is_open, "E at the rocket opens its list (the prompt at the press: '%s'; flying %s, modal %s, input %s)" % [at_press, os_.hop.flying, so.any_modal_open(), (p.input as PlayerInput).enabled])
 	_check(Subtitles.current == null or Subtitles.current.hushed(), "while the rocket's list is open no WREN line shows through it")
 	await _shot(tree, "picker_%d" % to_site)
 	# Play-tester item 10: a woken base "keeps cleaning when you fly on"; its row must not say
