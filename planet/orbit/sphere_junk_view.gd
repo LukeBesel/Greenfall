@@ -272,15 +272,21 @@ func rebuild_async(near: PackedInt32Array) -> void:
 			await BuildBudget.check("junk colours")
 		var q: int = quality
 		var lm_tris: int = LANDMARK_TRIS[clampi(Settings.quality, 0, 3)]
-		var warm := func() -> void:
-			for m: String in todo:
-				var nm: Mesh = AssetLib.model_mesh_lite(m, [320, 500, 700, 700][q])
-				var fm: Mesh = JunkLod.far_mesh(m, JunkLod.FAR_TRIS[q] * (4 if JunkLod._tris(nm) > JunkLod.HEAVY_TRIS else 1))
-				if not DevHooks.has("no-far-single"):
-					JunkFarSingle.single(fm)
-			for m: String in marks:
+		var jobs: Array = []  # [perf] the junk models, then the landmarks: one per call (a yield between them headless)
+		for m: String in todo:
+			jobs.append([m, false])
+		for m: String in marks:
+			jobs.append([m, true])
+		var warm := func(job: Array) -> void:
+			var m: String = job[0]
+			if job[1]:
 				AssetLib.model_mesh_lite(m, lm_tris)
-		await BuildBudget.run_mesh_task(warm, "junk meshes")  # [v12load] on this thread when headless
+				return
+			var nm: Mesh = AssetLib.model_mesh_lite(m, [320, 500, 700, 700][q])
+			var fm: Mesh = JunkLod.far_mesh(m, JunkLod.FAR_TRIS[q] * (4 if JunkLod._tris(nm) > JunkLod.HEAVY_TRIS else 1))
+			if not DevHooks.has("no-far-single"):
+				JunkFarSingle.single(fm)
+		await BuildBudget.run_mesh_items(jobs, warm, "junk meshes")  # [v12load] on this thread when headless
 		# [art3] The looks, on the main thread (materials and small meshes): the scans in the piece
 		# shader, near and far, and the junk kit's pieces, so a model first met in play costs nothing.
 		if JunkLooks.enabled():

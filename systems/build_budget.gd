@@ -265,6 +265,22 @@ static func run_mesh_task(c: Callable, label: String) -> void:
 	await join(add_task(c, label))
 
 
+## [perf] run_mesh_task over a list: fn(item) for every item, in order. On a worker thread (one task
+## for the whole list) where threads_ok(); otherwise here on the main thread, yielding between
+## items whenever the frame's slice is used up. As one run_mesh_task call headless, a list of model
+## meshes and simplifications (20-250 ms each) ran in a single frame: 4.9 s of frozen loading
+## screen at "preload meshes", 1.9 s at "junk meshes". Same calls in the same order either way.
+static func run_mesh_items(items: Array, fn: Callable, label: String) -> void:
+	if threads_ok():
+		await join(add_task(func() -> void:
+			for it: Variant in items:
+				fn.call(it), label))
+		return
+	for it: Variant in items:
+		fn.call(it)
+		await check(label)
+
+
 ## Loads a resource file on a loader thread while the loading screen keeps drawing, and returns
 ## it (hold it until it is used: then load(path) is a cache hit). Without a budget, or when it is
 ## cached already, it returns null at once and the caller's own load() does the work.
