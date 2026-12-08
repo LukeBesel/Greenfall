@@ -12,11 +12,11 @@ msgstr ""
 "Language: ja\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: art/feel_fx.gd:165
+#: art/feel_fx.gd:164
 msgid "NEW CREWMATE  ·  %s"
 msgstr "新しい仲間  ·  %s"
 
-#: art/vfx.gd:499
+#: art/vfx.gd:508
 msgid "Needs Lift %d"
 msgstr "リフト力 %d が必要"
 
@@ -2279,11 +2279,11 @@ msgstr "実績を %d 個解除。図鑑（{open_codex}）で見られます。"
 msgid "Achievement: %s. %s"
 msgstr "実績：%s。%s"
 
-#: systems/achievements.gd:183
+#: systems/achievements.gd:185
 msgid "Codex: %d new entries."
 msgstr "図鑑：新しい項目 %d 件。"
 
-#: systems/achievements.gd:186
+#: systems/achievements.gd:188
 msgid "Codex entry: %s"
 msgstr "図鑑の項目：%s"
 
@@ -4713,7 +4713,7 @@ msgstr "基地のまわりの地面がきれいになった"
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "の土地を取り戻した  ·  陸のヘックス %s / %s"
 
-#: ui/goals_panel.gd:231 ui/list_detail.gd:509 ui/objective_card.gd:358
+#: ui/goals_panel.gd:231 ui/list_detail.gd:509 ui/objective_card.gd:360
 msgid "DONE"
 msgstr "完了"
 

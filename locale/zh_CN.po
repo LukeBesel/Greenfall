@@ -12,11 +12,11 @@ msgstr ""
 "Language: zh_CN\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: art/feel_fx.gd:165
+#: art/feel_fx.gd:164
 msgid "NEW CREWMATE  ·  %s"
 msgstr "新船员  ·  %s"
 
-#: art/vfx.gd:499
+#: art/vfx.gd:508
 msgid "Needs Lift %d"
 msgstr "需要举升力 %d"
 
@@ -2279,11 +2279,11 @@ msgstr "已解锁 %d 个成就。在图鉴（{open_codex}）里查看。"
 msgid "Achievement: %s. %s"
 msgstr "成就：%s。%s"
 
-#: systems/achievements.gd:183
+#: systems/achievements.gd:185
 msgid "Codex: %d new entries."
 msgstr "图鉴：%d 条新条目。"
 
-#: systems/achievements.gd:186
+#: systems/achievements.gd:188
 msgid "Codex entry: %s"
 msgstr "图鉴条目：%s"
 
@@ -4713,7 +4713,7 @@ msgstr "基地周围的土地已清理干净"
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "的星球已收复  ·  %s / %s 个陆地六角格"
 
-#: ui/goals_panel.gd:231 ui/list_detail.gd:509 ui/objective_card.gd:358
+#: ui/goals_panel.gd:231 ui/list_detail.gd:509 ui/objective_card.gd:360
 msgid "DONE"
 msgstr "完成"
 

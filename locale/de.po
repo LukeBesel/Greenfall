@@ -12,11 +12,11 @@ msgstr ""
 "Language: de\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: art/feel_fx.gd:165
+#: art/feel_fx.gd:164
 msgid "NEW CREWMATE  ·  %s"
 msgstr "NEUES CREWMITGLIED  ·  %s"
 
-#: art/vfx.gd:499
+#: art/vfx.gd:508
 msgid "Needs Lift %d"
 msgstr "Braucht Hebekraft %d"
 
@@ -2285,11 +2285,11 @@ msgstr "%d Erfolge freigeschaltet. Sieh sie dir im Kodex an ({open_codex})."
 msgid "Achievement: %s. %s"
 msgstr "Erfolg: %s. %s"
 
-#: systems/achievements.gd:183
+#: systems/achievements.gd:185
 msgid "Codex: %d new entries."
 msgstr "Kodex: %d neue Einträge."
 
-#: systems/achievements.gd:186
+#: systems/achievements.gd:188
 msgid "Codex entry: %s"
 msgstr "Kodex-Eintrag: %s"
 
@@ -4729,7 +4729,7 @@ msgstr "des Bodens rund um deine Basen ist sauber"
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "des Planeten zurückgewonnen  ·  %s von %s Land-Hexfeldern"
 
-#: ui/goals_panel.gd:231 ui/list_detail.gd:509 ui/objective_card.gd:358
+#: ui/goals_panel.gd:231 ui/list_detail.gd:509 ui/objective_card.gd:360
 msgid "DONE"
 msgstr "FERTIG"
 
