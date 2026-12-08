@@ -314,7 +314,8 @@ static func wake(planet: String, site: int) -> Array[String]:
 	if piece is Dictionary and str((piece as Dictionary).get("id", "")) != "":
 		GameState.flags["rocket_piece_" + str(piece["id"])] = true
 		GameState.flags["rocket_pieces"] = int(GameState.flags.get("rocket_pieces", 0)) + 1
-		out.append(TranslationServer.translate("Rocket piece: %s") % TranslationServer.translate(str(piece.get("name", ""))))
+		var pl: String = str(piece.get("line", ""))  # [missions] the piece's own found line (WREN), in place of the plain one
+		out.append(TranslationServer.translate(pl) if pl != "" else TranslationServer.translate("Rocket piece: %s") % TranslationServer.translate(str(piece.get("name", ""))))
 	var gift: Variant = e.get("gift", null)
 	if gift is Dictionary:
 		out.append_array(grant(gift))

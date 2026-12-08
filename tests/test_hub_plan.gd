@@ -200,3 +200,15 @@ func test_hop_timings_come_from_data() -> void:
 	assert_almost_eq(HubHop.duration(), float(h["leg_s"]) * 2.0 + float(h["fade_s"]) * 2.0, 0.001)
 	assert_lt(HubHop.duration(), 10.0)
 	assert_almost_eq(HubHop.leg_alt(1.0, true), float(h["cruise_alt_m"]), 0.01)
+
+
+## [missions] A rocket piece with its own found line says that line on the wake, in place of the plain
+## "Rocket piece: <name>" (one line either way: no extra toast); a piece without one keeps the plain line.
+func test_a_rocket_piece_says_its_own_line() -> void:
+	var lines: Array[String] = HubPlan.wake("verdance", 7)  # Gantry Works: the hull plates
+	assert_true(bool(GameState.flags.get("rocket_piece_plates", false)))
+	assert_has(lines, "Hull plates from the crane yard. This frame will not fold.")
+	for l: String in lines:
+		assert_false(l.begins_with("Rocket piece:"), "the plain line is replaced, not added to: %s" % l)
+	var seeds: Array[String] = HubPlan.wake("verdance", 9)  # Garden Row's Seed Stock has no line of its own
+	assert_has(seeds, "Rocket piece: Seed Stock")

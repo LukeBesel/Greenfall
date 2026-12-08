@@ -722,27 +722,27 @@ msgstr "Wahrzeichen"
 msgid "Everything sells for x%s now."
 msgstr "Alles verkauft sich jetzt für x%s."
 
-#: planet/sites/hub_plan.gd:317
+#: planet/sites/hub_plan.gd:318
 msgid "Rocket piece: %s"
 msgstr "Raketenteil: %s"
 
-#: planet/sites/hub_plan.gd:339
+#: planet/sites/hub_plan.gd:340
 msgid "+%s Cubes"
 msgstr "+%s Würfel"
 
-#: planet/sites/hub_plan.gd:341
+#: planet/sites/hub_plan.gd:342
 msgid "+%d Parts"
 msgstr "+%d Teile"
 
-#: planet/sites/hub_plan.gd:343
+#: planet/sites/hub_plan.gd:344
 msgid "+%d Seeds"
 msgstr "+%d Samen"
 
-#: planet/sites/hub_plan.gd:347
+#: planet/sites/hub_plan.gd:348
 msgid "New: %s"
 msgstr "Neu: %s"
 
-#: planet/sites/hub_plan.gd:351
+#: planet/sites/hub_plan.gd:352
 msgid "New Lumi design: %s"
 msgstr "Neues Lumi-Design: %s"
 
@@ -12427,6 +12427,10 @@ msgstr "Rumpfplatten, damit die Rakete die Kälte des Weltraums aushält."
 msgid "Hull Plates"
 msgstr "Rumpfplatten"
 
+#: data/planets.json:verdance.hubs[gantry_works].piece.line
+msgid "Hull plates from the crane yard. This frame will not fold."
+msgstr "Rumpfplatten aus dem Kranhof. Dieser Rahmen knickt nicht ein."
+
 #: data/planets.json:verdance.hubs[gantry_works].hint
 msgid "The shipyard. The Gantry Crane can lift the hull plates the rocket needs."
 msgstr "Die Werft. Der Portalkran kann die Rumpfplatten heben, die die Rakete braucht."
@@ -12446,6 +12450,10 @@ msgstr "Die Sternenkarte der Siedler: Sie zeigt, wohin die Rakete fliegen kann."
 #: data/planets.json:verdance.hubs[signal_heights].piece.name
 msgid "Star Chart"
 msgstr "Sternenkarte"
+
+#: data/planets.json:verdance.hubs[signal_heights].piece.line
+msgid "The mast's star chart. It still knows where the stars are."
+msgstr "Die Sternkarte des Masts. Sie weiß noch, wo die Sterne stehen."
 
 #: data/planets.json:verdance.hubs[signal_heights].hint
 msgid "The city centre. The Signal Mast kept the star chart of every route out."
@@ -12486,6 +12494,10 @@ msgstr "Treibstoff für die Rakete: das letzte Teil."
 #: data/planets.json:verdance.hubs[stack_works].piece.name
 msgid "Rocket Fuel"
 msgstr "Raketentreibstoff"
+
+#: data/planets.json:verdance.hubs[stack_works].piece.line
+msgid "Rocket fuel, still sealed. They filled it for the last launch and kept some back."
+msgstr "Raketentreibstoff, noch versiegelt. Sie haben ihn für den letzten Start abgefüllt und etwas zurückbehalten."
 
 #: data/planets.json:verdance.hubs[stack_works].hint
 msgid "The fuel works. The tanks under the Tall Stack are still full."

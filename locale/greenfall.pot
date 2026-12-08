@@ -721,27 +721,27 @@ msgstr ""
 msgid "Everything sells for x%s now."
 msgstr ""
 
-#: planet/sites/hub_plan.gd:317
+#: planet/sites/hub_plan.gd:318
 msgid "Rocket piece: %s"
 msgstr ""
 
-#: planet/sites/hub_plan.gd:339
+#: planet/sites/hub_plan.gd:340
 msgid "+%s Cubes"
 msgstr ""
 
-#: planet/sites/hub_plan.gd:341
+#: planet/sites/hub_plan.gd:342
 msgid "+%d Parts"
 msgstr ""
 
-#: planet/sites/hub_plan.gd:343
+#: planet/sites/hub_plan.gd:344
 msgid "+%d Seeds"
 msgstr ""
 
-#: planet/sites/hub_plan.gd:347
+#: planet/sites/hub_plan.gd:348
 msgid "New: %s"
 msgstr ""
 
-#: planet/sites/hub_plan.gd:351
+#: planet/sites/hub_plan.gd:352
 msgid "New Lumi design: %s"
 msgstr ""
 
@@ -12249,6 +12249,10 @@ msgstr ""
 msgid "Hull Plates"
 msgstr ""
 
+#: data/planets.json:verdance.hubs[gantry_works].piece.line
+msgid "Hull plates from the crane yard. This frame will not fold."
+msgstr ""
+
 #: data/planets.json:verdance.hubs[gantry_works].hint
 msgid "The shipyard. The Gantry Crane can lift the hull plates the rocket needs."
 msgstr ""
@@ -12267,6 +12271,10 @@ msgstr ""
 
 #: data/planets.json:verdance.hubs[signal_heights].piece.name
 msgid "Star Chart"
+msgstr ""
+
+#: data/planets.json:verdance.hubs[signal_heights].piece.line
+msgid "The mast's star chart. It still knows where the stars are."
 msgstr ""
 
 #: data/planets.json:verdance.hubs[signal_heights].hint
@@ -12307,6 +12315,10 @@ msgstr ""
 
 #: data/planets.json:verdance.hubs[stack_works].piece.name
 msgid "Rocket Fuel"
+msgstr ""
+
+#: data/planets.json:verdance.hubs[stack_works].piece.line
+msgid "Rocket fuel, still sealed. They filled it for the last launch and kept some back."
 msgstr ""
 
 #: data/planets.json:verdance.hubs[stack_works].hint

@@ -722,27 +722,27 @@ msgstr "ランドマーク"
 msgid "Everything sells for x%s now."
 msgstr "すべての売値が x%s になった。"
 
-#: planet/sites/hub_plan.gd:317
+#: planet/sites/hub_plan.gd:318
 msgid "Rocket piece: %s"
 msgstr "ロケットの部品：%s"
 
-#: planet/sites/hub_plan.gd:339
+#: planet/sites/hub_plan.gd:340
 msgid "+%s Cubes"
 msgstr "+%s キューブ"
 
-#: planet/sites/hub_plan.gd:341
+#: planet/sites/hub_plan.gd:342
 msgid "+%d Parts"
 msgstr "+%d パーツ"
 
-#: planet/sites/hub_plan.gd:343
+#: planet/sites/hub_plan.gd:344
 msgid "+%d Seeds"
 msgstr "+%d 種"
 
-#: planet/sites/hub_plan.gd:347
+#: planet/sites/hub_plan.gd:348
 msgid "New: %s"
 msgstr "新しい：%s"
 
-#: planet/sites/hub_plan.gd:351
+#: planet/sites/hub_plan.gd:352
 msgid "New Lumi design: %s"
 msgstr "Lumi の新デザイン：%s"
 
@@ -12410,6 +12410,10 @@ msgstr "船体プレート。ロケットが宇宙の寒さに耐えられるよ
 msgid "Hull Plates"
 msgstr "船体プレート"
 
+#: data/planets.json:verdance.hubs[gantry_works].piece.line
+msgid "Hull plates from the crane yard. This frame will not fold."
+msgstr "クレーン置き場の船体プレートだ。このフレームなら折れない。"
+
 #: data/planets.json:verdance.hubs[gantry_works].hint
 msgid "The shipyard. The Gantry Crane can lift the hull plates the rocket needs."
 msgstr "造船所だ。ガントリークレーンならロケットに必要な船体プレートを持ち上げられる。"
@@ -12429,6 +12433,10 @@ msgstr "入植者の星図。ロケットの行き先がわかる。"
 #: data/planets.json:verdance.hubs[signal_heights].piece.name
 msgid "Star Chart"
 msgstr "星図"
+
+#: data/planets.json:verdance.hubs[signal_heights].piece.line
+msgid "The mast's star chart. It still knows where the stars are."
+msgstr "マストの星図だ。星の場所をまだ覚えている。"
 
 #: data/planets.json:verdance.hubs[signal_heights].hint
 msgid "The city centre. The Signal Mast kept the star chart of every route out."
@@ -12469,6 +12477,10 @@ msgstr "ロケットの燃料：最後の部品。"
 #: data/planets.json:verdance.hubs[stack_works].piece.name
 msgid "Rocket Fuel"
 msgstr "ロケット燃料"
+
+#: data/planets.json:verdance.hubs[stack_works].piece.line
+msgid "Rocket fuel, still sealed. They filled it for the last launch and kept some back."
+msgstr "ロケット燃料、まだ封がしてある。最後の打ち上げ用に詰めて、少し取っておいたんだ。"
 
 #: data/planets.json:verdance.hubs[stack_works].hint
 msgid "The fuel works. The tanks under the Tall Stack are still full."
