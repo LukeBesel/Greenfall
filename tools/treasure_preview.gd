@@ -2,7 +2,7 @@ extends Control
 ## [treasures] The Treasures shelf alone, no globe (about 20 s rendered): one picture per world with
 ## a sample of finds, to look at the models and the layout.
 ##   xvfb-run -a -s "-screen 0 1280x720x24" godot --path . --rendering-driver opengl3 --resolution 1280x720 \
-##     res://tools/treasure_preview.tscn -- --out=/abs/prefix [--found=2] [--planets=verdance,ochre]
+##     res://tools/treasure_preview.tscn -- --out=/abs/prefix [--found=2] [--planets=verdance,ochre] [--select=mitten]
 ## Writes PREFIX_<planet>.png. It changes GameState.flags in memory only (no save).
 
 var _out: String = "user://treasure_preview"
@@ -41,6 +41,9 @@ func _shot(pid: String) -> void:
 	pc.add_child(body)
 	TreasureShelf.shown = pid
 	TreasureShelf.selected = str(Treasures.list(pid)[0]["id"])
+	for want: String in DevHooks.get_s("select", "").split(",", false):  # --select=mitten: that card in the detail column
+		if Treasures.planet_of(want) == pid:
+			TreasureShelf.selected = want
 	TreasureShelf.build(self, body, func(_b: Control) -> void: pass, func() -> void: pass)
 	for i: int in 40:
 		await get_tree().process_frame

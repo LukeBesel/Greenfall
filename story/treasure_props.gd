@@ -245,24 +245,55 @@ static func _thermos(b: Node3D) -> void:
 	_part(b, _cyl(0.06, 0.055, 0.08, 20), mat(GRAPHITE, 0.55, 0.3), Vector3(0, 0.3, 0))
 
 
-## One knitted mitten, lying flat: a body and a thumb, a white cuff.
+## One knitted mitten lying flat: rust-red wool, a cream cuff and one cream band, the thumb out.
 static func _mitten(b: Node3D) -> void:
-	var wool: Material = mat(Color(0.5, 0.18, 0.14), 0.95)
-	var body := _part(b, _cyl(0.07, 0.075, 0.035, 18), wool, Vector3(0, 0.018, 0.02))
-	body.scale = Vector3(1, 1, 1.5)
-	var thumb := _part(b, _cyl(0.025, 0.028, 0.03, 12), wool, Vector3(0.08, 0.016, 0.0))
-	thumb.scale = Vector3(1, 1, 1.6)
-	thumb.rotation_degrees = Vector3(0, 30, 0)
-	_part(b, _box(Vector3(0.15, 0.04, 0.05)), mat(WHITE, 0.95), Vector3(0, 0.02, -0.11))
+	var wool: Material = mat(Color(0.55, 0.2, 0.15), 0.97)
+	var cream: Material = mat(WHITE, 0.97)
+	var flat := Node3D.new()
+	flat.scale = Vector3(1.2, 0.42, 1)  # wool lies flat and wide
+	flat.position = Vector3(0, 0.025, 0)
+	b.add_child(flat)
+	_part(flat, _cyl(0.058, 0.058, 0.13, 18), wool, Vector3(0, 0, -0.005), Vector3(90, 0, 0))  # the hand
+	var tip := SphereMesh.new()
+	tip.radius = 0.058
+	tip.height = 0.116
+	tip.radial_segments = 18
+	tip.rings = 8
+	_part(flat, tip, wool, Vector3(0, 0, 0.06))  # round finger end
+	var thumb := CapsuleMesh.new()
+	thumb.radius = 0.024
+	thumb.height = 0.1
+	thumb.radial_segments = 12
+	_part(flat, thumb, wool, Vector3(0.05, 0, -0.005), Vector3(90, 42, 0))
+	_part(flat, _cyl(0.0595, 0.0595, 0.018, 18), cream, Vector3(0, 0, 0.035), Vector3(90, 0, 0))  # the knitted band
+	_part(flat, _cyl(0.06, 0.06, 0.05, 18), cream, Vector3(0, 0, -0.095), Vector3(90, 0, 0))  # cuff
+	for z: float in [-0.08, -0.1]:
+		_part(flat, _cyl(0.0612, 0.0612, 0.005, 18), mat(WHITE.darkened(0.12), 0.97), Vector3(0, 0, z), Vector3(90, 0, 0))  # rib
 
 
-## A pocket thermometer in a brass case, lid open, the glass tube inside.
+## A dial pocket thermometer lying face up: brass case and ring, cream face, one red needle.
 static func _pocket_thermometer(b: Node3D) -> void:
-	_part(b, _box(Vector3(0.06, 0.025, 0.22)), mat(BRASS, 0.35, 0.85), Vector3(0, 0.0125, 0))
-	_part(b, _box(Vector3(0.045, 0.004, 0.19)), mat(WHITE, 0.6), Vector3(0, 0.026, 0))
-	_part(b, _cyl(0.006, 0.006, 0.16, 8), mat(Color(0.75, 0.8, 0.85), 0.1, 0.2), Vector3(0, 0.032, 0.005), Vector3(90, 0, 0))
-	_part(b, _cyl(0.011, 0.011, 0.012, 10), mat(Color(0.55, 0.1, 0.08), 0.3), Vector3(0, 0.032, 0.09), Vector3(90, 0, 0))
-	_part(b, _box(Vector3(0.06, 0.004, 0.22)), mat(BRASS, 0.35, 0.85), Vector3(0, 0.06, -0.03), Vector3(-60, 0, 0))  # the lid
+	var brass: Material = mat(BRASS, 0.35, 0.85)
+	_part(b, _cyl(0.068, 0.07, 0.022, 28), brass, Vector3(0, 0.011, 0))
+	_part(b, _cyl(0.071, 0.071, 0.006, 28), mat(BRASS.darkened(0.15), 0.3, 0.9), Vector3(0, 0.022, 0))  # bezel
+	_part(b, _cyl(0.058, 0.058, 0.004, 28), mat(WHITE, 0.7), Vector3(0, 0.024, 0))  # face
+	for k: int in 9:
+		var a: float = deg_to_rad(-120.0 + 30.0 * k)  # a 240 degree scale
+		var d := Vector3(sin(a), 0, -cos(a))
+		var tick := _part(b, _box(Vector3(0.003, 0.002, 0.012 if k % 2 == 0 else 0.007)), mat(GRAPHITE, 0.6), d * 0.046 + Vector3(0, 0.0265, 0))
+		tick.rotation.y = -a
+	var na: float = deg_to_rad(40.0)
+	var nd := Vector3(sin(na), 0, -cos(na))
+	var needle := _part(b, _box(Vector3(0.003, 0.002, 0.044)), mat(Color(0.62, 0.12, 0.08), 0.4), nd * 0.02 + Vector3(0, 0.028, 0))
+	needle.rotation.y = -na
+	_part(b, _cyl(0.006, 0.006, 0.004, 10), mat(GRAPHITE, 0.4, 0.5), Vector3(0, 0.029, 0))  # pin
+	_part(b, _cyl(0.007, 0.007, 0.012, 10), brass, Vector3(0, 0.012, -0.075), Vector3(90, 0, 0))  # stem
+	var ring := TorusMesh.new()
+	ring.inner_radius = 0.011
+	ring.outer_radius = 0.017
+	ring.rings = 16
+	ring.ring_segments = 8
+	_part(b, ring, brass, Vector3(0, 0.012, -0.095))
 
 
 # --- Anvil: Edwin Marsh, Accounts --------------------------------------------------------------
