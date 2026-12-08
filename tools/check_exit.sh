@@ -84,6 +84,9 @@ run walk_travel -- --fresh --orbit --no-intro --walk-travel --quit-after=4000 --
 # [v10base] Owner playtest 3 #103/#100: fly to station 2 and back with a Continue at each end; the
 # workbench, bin and the rest of the yard still stand and answer E; the ship flies nose first.
 run walk_travel_back -- --fresh --orbit --no-intro --walk-travel --walk-travel-back --quit-after=1500 --save-dir=check_exit_travelb_$$
+# The pause key in the air (the flight waits), Quit and Continue mid-flight and during the landing:
+# Lumi on the ground by the rocket, nothing lost.
+run walk_travel_midflight -- --fresh --orbit --no-intro --walk-travel --walk-travel-midflight --quit-after=1100 --save-dir=check_exit_travelm_$$
 run walk_travel_end -- --orbit --no-intro --walk-travel --walk-travel-end --quit-after=600 --save-dir=check_exit_travel_$$
 run walk_travel_save -- --fresh --orbit --no-intro --walk-travel --walk-travel-save --quit-after=2000 --save-dir=check_exit_travelr_$$
 run walk_travel_resume -- --orbit --no-intro --walk-travel --walk-travel-resume --quit-after=1500 --save-dir=check_exit_travelr_$$
