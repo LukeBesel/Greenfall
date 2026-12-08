@@ -62,7 +62,8 @@ static func warm() -> void:
 			_held.append(r)
 		_paths.remove_at(_paths.find(tp))
 	# Meshing a model (merging its parts) and simplifying it (the "lite" meshes) are 50-150 ms
-	# each and can't be split, so one worker task does them all while the loader keeps drawing.
+	# each and can't be split, so one worker task does them all while the loader keeps drawing
+	# (headless: on this thread, a frame handed back between models; BuildBudget.run_mesh_items).
 	# Nothing else builds meanwhile (the build awaits this), so AssetLib's caches have one writer.
 	# First, here on the main thread, a copy of every listed model's surfaces (AssetLib.snapshot):
 	# the worker must not read meshes back from the rendering server.
@@ -76,22 +77,20 @@ static func warm() -> void:
 		elif sid.begins_with("part:"):
 			sid = sid.substr(5).get_slice("::", 0)
 		await snapshot(sid)
-	var work := func() -> void:
-		for e: Variant in todo:
-			var id: String = str(e)
-			if id.begins_with("tex:"):
-				continue  # textures: start() asked for them; held above
-			if id.begins_with("lite:"):
-				var spec: String = id.substr(5)
-				if AssetLib.has_model(spec.get_slice("@", 0)):
-					AssetLib.model_mesh_lite(spec.get_slice("@", 0), int(spec.get_slice("@", 1)))
-			elif id.begins_with("part:"):
-				if AssetLib.has_model(id.substr(5).get_slice("::", 0)):
-					AssetLib.model_part(id.substr(5).get_slice("::", 0), id.substr(5).get_slice("::", 1))
-			elif AssetLib.has_model(id):
-				AssetLib.model_mesh(id)
+	var meshes: Array = todo.filter(func(e: Variant) -> bool: return not str(e).begins_with("tex:"))  # textures: start() asked for them; held above
+	var one := func(e: Variant) -> void:
+		var id: String = str(e)
+		if id.begins_with("lite:"):
+			var spec: String = id.substr(5)
+			if AssetLib.has_model(spec.get_slice("@", 0)):
+				AssetLib.model_mesh_lite(spec.get_slice("@", 0), int(spec.get_slice("@", 1)))
+		elif id.begins_with("part:"):
+			if AssetLib.has_model(id.substr(5).get_slice("::", 0)):
+				AssetLib.model_part(id.substr(5).get_slice("::", 0), id.substr(5).get_slice("::", 1))
+		elif AssetLib.has_model(id):
+			AssetLib.model_mesh(id)
 	AssetLib.tracing = false  # fetched: not blocking loads
-	await BuildBudget.run_mesh_task(work, "preload meshes")  # [v12load] on this thread when headless
+	await BuildBudget.run_mesh_items(meshes, one, "preload meshes")  # [v12load] on this thread when headless, a model at a time [perf]
 	AssetLib.tracing = was
 
 
