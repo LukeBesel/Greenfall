@@ -249,6 +249,17 @@ func _notification(what: int) -> void:
 			save_game()
 
 
+## True while a rocket hop between hubs is in the air (planet/sites/hub_hop.gd). Lumi is 45 m up
+## between two pads and the rocket still stands on the pad it left: a save then (the window closed
+## mid-flight) loaded Lumi by the far hub with the rocket back at the hub he left. The last
+## autosave (before the flight) is the consistent one; the next comes after the landing.
+func in_flight() -> bool:
+	for n: Node in get_tree().get_nodes_in_group(&"hub_hop"):
+		if n.get("flying") == true:
+			return true
+	return false
+
+
 ## True behind the loading screen (ui/loading_screen.gd, from the start of a load to the end of its
 ## fade). Nothing is saved then: before the scene's build has loaded the save, GameState still
 ## holds the blank state the game starts with (or the state of the title), and a focus loss
@@ -280,6 +291,8 @@ func save_game(gather: bool = true, background: bool = false) -> bool:
 		# (or the save travel_to writes on arrival) is the consistent one.
 		var sc: Node = get_tree().current_scene
 		if sc and sc.get("launching") == true:
+			return false
+		if in_flight():
 			return false
 		get_tree().call_group("persist", "persist_save")
 	if background:

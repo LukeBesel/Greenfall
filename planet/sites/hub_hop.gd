@@ -35,6 +35,12 @@ const APPROACH_DIST: float = 20.0
 var _skipped: bool = false
 var _shot_done: Dictionary = {}
 var _skip_hint: CanvasLayer
+## SaveManager writes no save while a hop of this group is flying (autoload/SaveManager.gd in_flight).
+const FLIGHT_GROUP: StringName = &"hub_hop"
+
+
+func _enter_tree() -> void:
+	add_to_group(FLIGHT_GROUP)
 
 
 func _show_skip_hint(on: bool) -> void:
