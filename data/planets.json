@@ -87,7 +87,11 @@
     ]
   },
   "rime": {
-    "globe": {"radius": 1.6, "frequency": 205, "hub_count": 16},
+    "globe": {
+      "radius": 1.6,
+      "frequency": 205,
+      "hub_count": 16
+    },
     "name": "Rime",
     "world_type": "ice_moon",
     "tagline": "An ice moon, core-mined until it froze.",
@@ -95,62 +99,483 @@
     "biome": "rime",
     "sky": {
       "shader": "res://planet/planets/rime/rime_sky.gdshader",
-      "zenith": [0.004, 0.008, 0.026],
-      "horizon": [0.1, 0.19, 0.32],
+      "zenith": [
+        0.004,
+        0.008,
+        0.026
+      ],
+      "horizon": [
+        0.1,
+        0.19,
+        0.32
+      ],
       "stars_day": 0.8,
-      "giant_dir": [-0.36, 0.38, -0.85],
+      "giant_dir": [
+        -0.36,
+        0.38,
+        -0.85
+      ],
       "giant_radius_deg": 6.5,
       "ring_tilt_deg": 0.0,
       "aurora": 0.55,
       "giant_fade": 0.18,
-      "night_zenith": [0.004, 0.008, 0.022]
+      "night_zenith": [
+        0.004,
+        0.008,
+        0.022
+      ]
     },
     "fog": {
-      "color": [0.55, 0.68, 0.9],
+      "color": [
+        0.55,
+        0.68,
+        0.9
+      ],
       "density": 0.0006,
       "aerial": 0.35,
       "height": 1.6,
       "height_density": 0.006
     },
     "sun": {
-      "color": [0.95, 0.96, 1.0],
+      "color": [
+        0.95,
+        0.96,
+        1.0
+      ],
       "energy": 1.9,
       "size_mult": 0.32,
       "energy_mult": 0.62
     },
     "ambient": {
-      "color": [0.6, 0.72, 0.92],
+      "color": [
+        0.6,
+        0.72,
+        0.92
+      ],
       "energy": 1.0,
       "sky_contribution": 0.4
     },
     "palette": {
-      "ice": [0.3, 0.55, 0.78],
-      "ice_deep": [0.06, 0.2, 0.42],
-      "snow": [0.93, 0.96, 1.0],
-      "crevasse": [0.3, 0.7, 1.0],
-      "rust": [0.42, 0.24, 0.16],
-      "rig_paint": [0.86, 0.42, 0.12],
-      "moss": [0.3, 0.42, 0.17],
-      "pool": [0.16, 0.62, 0.66],
-      "lantern": [1.0, 0.78, 0.5],
-      "future_line": [0.62, 0.9, 1.0]
+      "ice": [
+        0.3,
+        0.55,
+        0.78
+      ],
+      "ice_deep": [
+        0.06,
+        0.2,
+        0.42
+      ],
+      "snow": [
+        0.93,
+        0.96,
+        1.0
+      ],
+      "crevasse": [
+        0.3,
+        0.7,
+        1.0
+      ],
+      "rust": [
+        0.42,
+        0.24,
+        0.16
+      ],
+      "rig_paint": [
+        0.86,
+        0.42,
+        0.12
+      ],
+      "moss": [
+        0.3,
+        0.42,
+        0.17
+      ],
+      "pool": [
+        0.16,
+        0.62,
+        0.66
+      ],
+      "lantern": [
+        1.0,
+        0.78,
+        0.5
+      ],
+      "future_line": [
+        0.62,
+        0.9,
+        1.0
+      ]
     },
-    "junk_tint": [0.86, 0.93, 1.0, 0.6],
+    "junk_tint": [
+      0.86,
+      0.93,
+      1.0,
+      0.6
+    ],
     "music_mood": "rime_ice",
     "night": {
       "giantshine": 1.05,
       "ambient": 1.0,
       "exposure": 1.95,
-      "ambient_color": [0.4, 0.5, 0.74]
+      "ambient_color": [
+        0.4,
+        0.5,
+        0.74
+      ]
     },
     "sites": {
       "_doc": "[p_seas] Placeable hub-site prefabs (planet/planets/rime/rime_site.gd): RimeHubSite.place(id, root, stage 0-2, restoration 0-1, {radius, seed}); a local ice patch about 80-90 m across (walkable trimesh, PROP colliders on every structure). Preview: res://planet/planets/rime/site_preview.tscn -- --site=<id>.",
       "script": "res://planet/planets/rime/rime_site.gd",
-      "hub_camp": {"kind": "hub", "name": "Drill Camp", "size_m": 88, "desc": "Cabins on skids round a plated yard, a greenhouse dome, fuel tanks, a comms mast and a snowcat."},
-      "derrick": {"kind": "landmark", "name": "Frozen Derrick", "size_m": 84, "desc": "An old core-drill derrick frozen into the ice; a geothermal tap when restored."},
-      "borehole": {"kind": "landmark", "name": "The Borehole", "size_m": 92, "desc": "The shaft under its headframe and winder house; cold mist, then a warm glow."},
-      "hot_springs": {"kind": "landmark", "name": "Hot Springs", "size_m": 80, "desc": "Geothermal pools with a bathhouse and boardwalk; frozen, then steaming."}
-    }
+      "hub_camp": {
+        "kind": "hub",
+        "name": "Drill Camp",
+        "size_m": 88,
+        "desc": "Cabins on skids round a plated yard, a greenhouse dome, fuel tanks, a comms mast and a snowcat."
+      },
+      "derrick": {
+        "kind": "landmark",
+        "name": "Frozen Derrick",
+        "size_m": 84,
+        "desc": "An old core-drill derrick frozen into the ice; a geothermal tap when restored."
+      },
+      "borehole": {
+        "kind": "landmark",
+        "name": "The Borehole",
+        "size_m": 92,
+        "desc": "The shaft under its headframe and winder house; cold mist, then a warm glow."
+      },
+      "hot_springs": {
+        "kind": "landmark",
+        "name": "Hot Springs",
+        "size_m": 80,
+        "desc": "Geothermal pools with a bathhouse and boardwalk; frozen, then steaming."
+      },
+      "hub_springs": {
+        "kind": "hub",
+        "name": "Thaw Springs",
+        "size_m": 88,
+        "desc": "A Rime base (planet/planets/rime/rime_bases.gd)."
+      },
+      "hub_derrick": {
+        "kind": "hub",
+        "name": "Derrick Nine",
+        "size_m": 88,
+        "desc": "A Rime base (planet/planets/rime/rime_bases.gd)."
+      },
+      "hub_lake": {
+        "kind": "hub",
+        "name": "Lantern Lake",
+        "size_m": 88,
+        "desc": "A Rime base (planet/planets/rime/rime_bases.gd)."
+      },
+      "hub_melt": {
+        "kind": "hub",
+        "name": "Melt Works",
+        "size_m": 88,
+        "desc": "A Rime base (planet/planets/rime/rime_bases.gd)."
+      },
+      "hub_borehole": {
+        "kind": "hub",
+        "name": "The Borehole",
+        "size_m": 88,
+        "desc": "A Rime base (planet/planets/rime/rime_bases.gd)."
+      },
+      "hub_glasshouse": {
+        "kind": "hub",
+        "name": "Glasshouse Ridge",
+        "size_m": 88,
+        "desc": "A Rime base (planet/planets/rime/rime_bases.gd)."
+      },
+      "hub_depot": {
+        "kind": "hub",
+        "name": "Snowcat Depot",
+        "size_m": 88,
+        "desc": "A Rime base (planet/planets/rime/rime_bases.gd)."
+      },
+      "hub_relay": {
+        "kind": "hub",
+        "name": "Relay Ridge",
+        "size_m": 88,
+        "desc": "A Rime base (planet/planets/rime/rime_bases.gd)."
+      }
+    },
+    "hub_defaults": {
+      "main_path": 7,
+      "clean_hexes": 6
+    },
+    "hubs": [
+      {
+        "site": 0,
+        "order": 1,
+        "id": "drill_camp",
+        "home": true,
+        "name": "Drill Camp",
+        "town": "industrial",
+        "prefab": "hub_camp",
+        "variant": 0,
+        "landmark": {
+          "kind": "radio_mast",
+          "name": "Camp Mast"
+        },
+        "desc": "Home on Rime. The camp, the workbench and the first robots."
+      },
+      {
+        "site": 1,
+        "order": 2,
+        "id": "thaw_springs",
+        "name": "Thaw Springs",
+        "town": "industrial",
+        "prefab": "hub_springs",
+        "variant": 0,
+        "landmark": {
+          "kind": "water_tower",
+          "name": "Spring Tank"
+        },
+        "desc": "Warm water still runs under the ice. Wake it and the camp has heat.",
+        "gift": {
+          "parts": 200
+        }
+      },
+      {
+        "site": 2,
+        "order": 3,
+        "id": "derrick_nine",
+        "name": "Derrick Nine",
+        "town": "industrial",
+        "prefab": "hub_derrick",
+        "variant": 0,
+        "landmark": {
+          "kind": "crane",
+          "name": "Drill Derrick"
+        },
+        "desc": "The ninth drill rig. Its sledges still hold ice for fuel.",
+        "gift": {
+          "cubes": 20000
+        }
+      },
+      {
+        "site": 3,
+        "order": 4,
+        "id": "lantern_lake",
+        "name": "Lantern Lake",
+        "town": "industrial",
+        "prefab": "hub_lake",
+        "variant": 0,
+        "landmark": {
+          "kind": "lighthouse",
+          "name": "Lantern Tower"
+        },
+        "desc": "Fishing huts on a frozen lake. Under the ice, the water moves.",
+        "gift": {
+          "seeds": 40
+        }
+      },
+      {
+        "site": 4,
+        "order": 5,
+        "id": "melt_works",
+        "name": "Melt Works",
+        "town": "industrial",
+        "prefab": "hub_melt",
+        "variant": 0,
+        "landmark": {
+          "kind": "smokestack",
+          "name": "Melt Stack"
+        },
+        "desc": "Where the miners turned ice into rocket fuel. Wake it for Parts.",
+        "gift": {
+          "parts": 400
+        }
+      },
+      {
+        "site": 5,
+        "order": 6,
+        "id": "the_borehole",
+        "name": "The Borehole",
+        "town": "industrial",
+        "prefab": "hub_borehole",
+        "variant": 0,
+        "landmark": {
+          "kind": "crane",
+          "name": "Headframe"
+        },
+        "desc": "The shaft they drilled to the moon's warm heart.",
+        "gift": {
+          "cubes": 40000
+        }
+      },
+      {
+        "site": 6,
+        "order": 7,
+        "id": "glasshouse_ridge",
+        "name": "Glasshouse Ridge",
+        "town": "industrial",
+        "prefab": "hub_glasshouse",
+        "variant": 0,
+        "landmark": {
+          "kind": "water_tower",
+          "name": "Ridge Tank"
+        },
+        "desc": "Domes kept warm by the springs. The first green on Rime.",
+        "gift": {
+          "seeds": 80
+        }
+      },
+      {
+        "site": 7,
+        "order": 8,
+        "id": "snowcat_depot",
+        "name": "Snowcat Depot",
+        "town": "industrial",
+        "prefab": "hub_depot",
+        "variant": 0,
+        "landmark": {
+          "kind": "old_bus",
+          "name": "Last Snowcat"
+        },
+        "desc": "An old station off the route. Wake it for Parts.",
+        "gift": {
+          "parts": 250
+        }
+      },
+      {
+        "site": 8,
+        "order": 9,
+        "id": "relay_ridge",
+        "name": "Relay Ridge",
+        "town": "industrial",
+        "prefab": "hub_relay",
+        "variant": 0,
+        "landmark": {
+          "kind": "radio_mast",
+          "name": "Relay Mast"
+        },
+        "desc": "An old station off the route. Wake it for Ice.",
+        "gift": {
+          "cubes": 30000
+        }
+      },
+      {
+        "site": 9,
+        "order": 10,
+        "id": "cold_store",
+        "name": "Cold Store",
+        "town": "industrial",
+        "prefab": "hub_melt",
+        "variant": 1,
+        "landmark": {
+          "kind": "smokestack",
+          "name": "Store Stack"
+        },
+        "desc": "An old station off the route. Wake it for Ice.",
+        "gift": {
+          "cubes": 30000
+        }
+      },
+      {
+        "site": 10,
+        "order": 11,
+        "id": "mess_hall",
+        "name": "Mess Hall",
+        "town": "industrial",
+        "prefab": "hub_springs",
+        "variant": 1,
+        "landmark": {
+          "kind": "water_tower",
+          "name": "Hall Tank"
+        },
+        "desc": "An old station off the route. Wake it for Seeds.",
+        "gift": {
+          "seeds": 100
+        }
+      },
+      {
+        "site": 11,
+        "order": 12,
+        "id": "ice_road",
+        "name": "Ice Road Halt",
+        "town": "industrial",
+        "prefab": "hub_depot",
+        "variant": 1,
+        "landmark": {
+          "kind": "old_bus",
+          "name": "Road Snowcat"
+        },
+        "desc": "An old station off the route. Wake it for Parts.",
+        "gift": {
+          "parts": 300
+        }
+      },
+      {
+        "site": 12,
+        "order": 13,
+        "id": "north_shaft",
+        "name": "North Shaft",
+        "town": "industrial",
+        "prefab": "hub_borehole",
+        "variant": 1,
+        "landmark": {
+          "kind": "crane",
+          "name": "North Headframe"
+        },
+        "desc": "An old station off the route. Wake it for Ice.",
+        "gift": {
+          "cubes": 40000
+        }
+      },
+      {
+        "site": 13,
+        "order": 14,
+        "id": "ferry_cut",
+        "name": "Ferry Cut",
+        "town": "industrial",
+        "prefab": "hub_lake",
+        "variant": 1,
+        "landmark": {
+          "kind": "lighthouse",
+          "name": "Ferry Lantern"
+        },
+        "desc": "An old station off the route. Wake it for Seeds.",
+        "gift": {
+          "seeds": 120
+        }
+      },
+      {
+        "site": 14,
+        "order": 15,
+        "id": "weather_hut",
+        "name": "Weather Hut",
+        "town": "industrial",
+        "prefab": "hub_relay",
+        "variant": 1,
+        "landmark": {
+          "kind": "radio_mast",
+          "name": "Weather Mast"
+        },
+        "desc": "An old station off the route. Wake it for Ice.",
+        "gift": {
+          "cubes": 40000
+        }
+      },
+      {
+        "site": 15,
+        "order": 16,
+        "id": "pipe_bend",
+        "name": "Pipe Bend",
+        "town": "industrial",
+        "prefab": "hub_derrick",
+        "variant": 1,
+        "landmark": {
+          "kind": "crane",
+          "name": "Pipe Derrick"
+        },
+        "desc": "An old station off the route. Wake it for Parts.",
+        "gift": {
+          "parts": 400
+        }
+      }
+    ]
   },
   "ochre": {
     "globe": {"radius": 0.85, "frequency": 109, "hub_count": 8},
