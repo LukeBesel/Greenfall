@@ -4,13 +4,13 @@
     "_doc": "[v2guide] WREN once the signal tower carries her (story/objectives.gd _narrate): who she is and the plan home. Then each new story step speaks its lines[0], once.",
     "lines": [
       "I run the Cradle, our big ship. I never stopped listening for you.",
-      "Clean the ground, and Verdance turns green by itself. That green fills your Bloom Core, and it shows the Cradle the way home."
+      "Every green patch fills your Bloom Core a little. That light shows the Cradle the way home."
     ]
   },
   "brief": {
     "lines": [
       "Lumi... it's WREN. Can you hear me? I can hardly reach you down there.",
-      "Fix the old workbench. Pick up trash, find parts, and build a signal tower so we can [glitch]talk ag[/glitch]"
+      "Start with the old workbench. Pick up trash, find parts, then build a signal tower so we can [glitch]talk ag[/glitch]"
     ]
   },
   "objectives": [
@@ -75,7 +75,7 @@
       "type": "flag",
       "key": "glim_repaired",
       "target": 1,
-      "lines": ["Something is still holding on to your pod. It held on the whole way down."]
+      "lines": ["A light is still blinking in your pod. I do not think it is the pod."]
     },
     {
       "id": "hex",
@@ -92,7 +92,7 @@
     {
       "id": "bench2",
       "text": "Build the Bot Bay",
-      "desc": "One small robot cannot clean a whole planet.",
+      "desc": "The Bot Bay builds robots from the parts you find.",
       "type": "bench",
       "target": 2,
       "lines": [
@@ -113,12 +113,12 @@
     {
       "id": "hex3",
       "text": "Clean 3 hexes",
-      "desc": "Your robot cleans on its own. Clean ground turns green.",
+      "desc": "Your robot cleans on its own. Work beside it.",
       "type": "stat",
       "key": "hexes_cleaned",
       "target": 3,
       "lines": [
-        "Look at your clean hex, Lumi. Grass, coming back all by itself. The old seeds were only sleeping."
+        "Look at your clean hex, Lumi. Grass. The old seeds were only sleeping."
       ]
     },
     {
@@ -229,7 +229,7 @@
       "key": "research_done",
       "target": 1,
       "lines": [
-        "The Settlers left plans in everything they built. Your workbench can read them."
+        "The Settlers wrote plans into everything they built. They expected to need them again."
       ]
     },
     {

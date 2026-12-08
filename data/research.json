@@ -8,7 +8,7 @@
   "story_unlocks": [
     {"id": "haul_rig", "icon": "bot", "name": "Haul Bug Plans", "hint": "WREN is looking for Haul Bug plans. Keep your Scoopie busy.", "requires": ["salvage_logic"],
      "when": [["since_first_robot", 420], ["stat", "hexes_cleaned", 4]], "any": [["owned", "haulbug", 1], ["hub_level", 3]],
-     "line": "Your Scoopie's bales are piling up, Lumi. I found plans for a Haul Bug: it carries bales to the scale. Build one at the Bot Bay!",
+     "line": "Found them. The Haul Bug plans were in a Settler file marked 'Do not lose'.",
      "effects": [{"unlock_robot": "haulbug"}]},
     {"id": "skimmer_rig", "icon": "bot", "name": "Skimmer Plans", "hint": "Comes later: WREN will send Skimmer plans once the land is greening.", "requires": ["haul_rig"],
      "when": [["since_first_robot", 2100], ["stat", "hexes_cleaned", 6]], "any": [["owned", "skimmer", 1], ["hub_level", 3]],

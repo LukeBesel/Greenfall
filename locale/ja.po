@@ -11777,16 +11777,16 @@ msgid "I run the Cradle, our big ship. I never stopped listening for you."
 msgstr "私たちの大きな船、Cradle号を動かしているの。ずっとあなたの声を探していたよ。"
 
 #: data/objectives.json:wren_brief.lines
-msgid "Clean the ground, and Verdance turns green by itself. That green fills your Bloom Core, and it shows the Cradle the way home."
-msgstr "地面をきれいにすれば、Verdanceは ひとりでに緑になる。その緑が きみのブルームコアを満たして、クレイドルに帰り道を教えるの。"
+msgid "Every green patch fills your Bloom Core a little. That light shows the Cradle the way home."
+msgstr ""
 
 #: data/objectives.json:brief.lines
 msgid "Lumi... it's WREN. Can you hear me? I can hardly reach you down there."
 msgstr "Lumi……WREN よ。聞こえる？そこまでほとんど届かないの。"
 
 #: data/objectives.json:brief.lines
-msgid "Fix the old workbench. Pick up trash, find parts, and build a signal tower so we can [glitch]talk ag[/glitch]"
-msgstr "古い作業台を直して。ゴミを拾って、パーツを見つけて、信号塔を建てて。そうすればまた[glitch]話せ[/glitch]"
+msgid "Start with the old workbench. Pick up trash, find parts, then build a signal tower so we can [glitch]talk ag[/glitch]"
+msgstr ""
 
 #: data/objectives.json:objectives[dump3].text
 msgid "Fill the trash bin 3 times"
@@ -11857,8 +11857,8 @@ msgid "He lights the dark and spots trash you missed."
 msgstr "暗いところを照らして、見落としたゴミを見つけてくれる。"
 
 #: data/objectives.json:objectives[glim].lines
-msgid "Something is still holding on to your pod. It held on the whole way down."
-msgstr "まだ何かがあなたのポッドにつかまっている。落ちるあいだ、ずっと離さなかった。"
+msgid "A light is still blinking in your pod. I do not think it is the pod."
+msgstr ""
 
 #: data/objectives.json:objectives[hex].text
 msgid "Clean the glowing hex"
@@ -11877,8 +11877,8 @@ msgid "Build the Bot Bay"
 msgstr "ボットベイを建てる"
 
 #: data/objectives.json:objectives[bench2].desc
-msgid "One small robot cannot clean a whole planet."
-msgstr "小さなロボット1体で、星をまるごときれいにはできない。"
+msgid "The Bot Bay builds robots from the parts you find."
+msgstr ""
 
 #: data/objectives.json:objectives[bench2].lines
 msgid "The Settlers never sent one robot to do a job. Neither will I."
@@ -11897,12 +11897,12 @@ msgid "The Bot Bay is humming. I had forgotten that sound."
 msgstr "ボットベイがうなっている。この音を忘れていた。"
 
 #: data/objectives.json:objectives[hex3].desc
-msgid "Your robot cleans on its own. Clean ground turns green."
-msgstr "ロボットは自分でそうじする。きれいな地面は緑になる。"
+msgid "Your robot cleans on its own. Work beside it."
+msgstr ""
 
 #: data/objectives.json:objectives[hex3].lines
-msgid "Look at your clean hex, Lumi. Grass, coming back all by itself. The old seeds were only sleeping."
-msgstr "きれいにしたヘックスを見て、Lumi。草が ひとりでに戻ってきてる。古いたねは 眠っていただけなのね。"
+msgid "Look at your clean hex, Lumi. Grass. The old seeds were only sleeping."
+msgstr ""
 
 #: data/objectives.json:objectives[robot2].text
 msgid "Build a second robot"
@@ -11997,8 +11997,8 @@ msgid "First add the Research Desk: workbench, Upgrades tab."
 msgstr "まず研究デスクを付けよう：作業台、アップグレードタブ。"
 
 #: data/objectives.json:objectives[research1].lines
-msgid "The Settlers left plans in everything they built. Your workbench can read them."
-msgstr "入植者たちは、作ったものすべてに設計図を残した。あなたの作業台なら読める。"
+msgid "The Settlers wrote plans into everything they built. They expected to need them again."
+msgstr ""
 
 #: data/objectives.json:objectives[hex20].desc data/story_reasons.json:goal_reasons
 msgid "Green ground gives green light for your Bloom Core."
@@ -14295,8 +14295,8 @@ msgid "Your robots turn trash into cubes while you do other things."
 msgstr "ほかのことをしている間も、ロボットがゴミをキューブに変えてくれる。"
 
 #: data/story_reasons.json:goal_reasons
-msgid "More robots, more clean ground, even while you are away."
-msgstr "ロボットが増えれば、きれいな地面も増える。あなたがいないあいだも。"
+msgid "More robots clean more ground at once."
+msgstr ""
 
 #: data/story_reasons.json:goal_reasons
 msgid "The Recycler turns bales into parts for robots."
@@ -16359,6 +16359,30 @@ msgstr "あのガントリーは、お金が尽きたとき採掘船団をスク
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いている。帳簿は閉じたわ、{name}。私たちで収支を合わせた。"
+
+#~ msgid "Clean the ground, and Verdance turns green by itself. That green fills your Bloom Core, and it shows the Cradle the way home."
+#~ msgstr "地面をきれいにすれば、Verdanceは ひとりでに緑になる。その緑が きみのブルームコアを満たして、クレイドルに帰り道を教えるの。"
+
+#~ msgid "Fix the old workbench. Pick up trash, find parts, and build a signal tower so we can [glitch]talk ag[/glitch]"
+#~ msgstr "古い作業台を直して。ゴミを拾って、パーツを見つけて、信号塔を建てて。そうすればまた[glitch]話せ[/glitch]"
+
+#~ msgid "Something is still holding on to your pod. It held on the whole way down."
+#~ msgstr "まだ何かがあなたのポッドにつかまっている。落ちるあいだ、ずっと離さなかった。"
+
+#~ msgid "One small robot cannot clean a whole planet."
+#~ msgstr "小さなロボット1体で、星をまるごときれいにはできない。"
+
+#~ msgid "Your robot cleans on its own. Clean ground turns green."
+#~ msgstr "ロボットは自分でそうじする。きれいな地面は緑になる。"
+
+#~ msgid "Look at your clean hex, Lumi. Grass, coming back all by itself. The old seeds were only sleeping."
+#~ msgstr "きれいにしたヘックスを見て、Lumi。草が ひとりでに戻ってきてる。古いたねは 眠っていただけなのね。"
+
+#~ msgid "The Settlers left plans in everything they built. Your workbench can read them."
+#~ msgstr "入植者たちは、作ったものすべてに設計図を残した。あなたの作業台なら読める。"
+
+#~ msgid "More robots, more clean ground, even while you are away."
+#~ msgstr "ロボットが増えれば、きれいな地面も増える。あなたがいないあいだも。"
 
 #~ msgid "Buy an upgrade at the workbench"
 #~ msgstr "作業台でアップグレードを買う"

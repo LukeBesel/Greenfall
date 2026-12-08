@@ -11794,16 +11794,16 @@ msgid "I run the Cradle, our big ship. I never stopped listening for you."
 msgstr "Yo llevo el Cradle, nuestra gran nave. Nunca dejé de escucharte."
 
 #: data/objectives.json:wren_brief.lines
-msgid "Clean the ground, and Verdance turns green by itself. That green fills your Bloom Core, and it shows the Cradle the way home."
-msgstr "Limpia el suelo y Verdance reverdecerá sola. Ese verde llena tu Núcleo Floral y le muestra a la Cradle el camino a casa."
+msgid "Every green patch fills your Bloom Core a little. That light shows the Cradle the way home."
+msgstr ""
 
 #: data/objectives.json:brief.lines
 msgid "Lumi... it's WREN. Can you hear me? I can hardly reach you down there."
 msgstr "Lumi... soy WREN. ¿Me oyes? Casi no te alcanzo ahí abajo."
 
 #: data/objectives.json:brief.lines
-msgid "Fix the old workbench. Pick up trash, find parts, and build a signal tower so we can [glitch]talk ag[/glitch]"
-msgstr "Arregla el viejo banco de trabajo. Recoge basura, busca piezas y construye una torre de señal para que podamos [glitch]hablar ot[/glitch]"
+msgid "Start with the old workbench. Pick up trash, find parts, then build a signal tower so we can [glitch]talk ag[/glitch]"
+msgstr ""
 
 #: data/objectives.json:objectives[dump3].text
 msgid "Fill the trash bin 3 times"
@@ -11874,8 +11874,8 @@ msgid "He lights the dark and spots trash you missed."
 msgstr "Alumbra en la oscuridad y ve la basura que se te escapó."
 
 #: data/objectives.json:objectives[glim].lines
-msgid "Something is still holding on to your pod. It held on the whole way down."
-msgstr "Algo sigue agarrado a tu cápsula. Se agarró durante toda la caída."
+msgid "A light is still blinking in your pod. I do not think it is the pod."
+msgstr ""
 
 #: data/objectives.json:objectives[hex].text
 msgid "Clean the glowing hex"
@@ -11894,8 +11894,8 @@ msgid "Build the Bot Bay"
 msgstr "Construye la bahía de robots"
 
 #: data/objectives.json:objectives[bench2].desc
-msgid "One small robot cannot clean a whole planet."
-msgstr "Un robot pequeño no puede limpiar un planeta entero."
+msgid "The Bot Bay builds robots from the parts you find."
+msgstr ""
 
 #: data/objectives.json:objectives[bench2].lines
 msgid "The Settlers never sent one robot to do a job. Neither will I."
@@ -11914,12 +11914,12 @@ msgid "The Bot Bay is humming. I had forgotten that sound."
 msgstr "La bahía de robots está zumbando. Había olvidado ese sonido."
 
 #: data/objectives.json:objectives[hex3].desc
-msgid "Your robot cleans on its own. Clean ground turns green."
-msgstr "Tu robot limpia por su cuenta. El suelo limpio reverdece."
+msgid "Your robot cleans on its own. Work beside it."
+msgstr ""
 
 #: data/objectives.json:objectives[hex3].lines
-msgid "Look at your clean hex, Lumi. Grass, coming back all by itself. The old seeds were only sleeping."
-msgstr "Mira tu hexágono limpio, Lumi. Hierba, volviendo ella sola. Las semillas viejas solo dormían."
+msgid "Look at your clean hex, Lumi. Grass. The old seeds were only sleeping."
+msgstr ""
 
 #: data/objectives.json:objectives[robot2].text
 msgid "Build a second robot"
@@ -12014,8 +12014,8 @@ msgid "First add the Research Desk: workbench, Upgrades tab."
 msgstr "Primero añade la mesa de investigación: banco de trabajo, pestaña Mejoras."
 
 #: data/objectives.json:objectives[research1].lines
-msgid "The Settlers left plans in everything they built. Your workbench can read them."
-msgstr "Los Colonos dejaron planos en todo lo que construyeron. Tu banco de trabajo puede leerlos."
+msgid "The Settlers wrote plans into everything they built. They expected to need them again."
+msgstr ""
 
 #: data/objectives.json:objectives[hex20].desc data/story_reasons.json:goal_reasons
 msgid "Green ground gives green light for your Bloom Core."
@@ -14312,8 +14312,8 @@ msgid "Your robots turn trash into cubes while you do other things."
 msgstr "Tus robots convierten basura en cubos mientras tú haces otras cosas."
 
 #: data/story_reasons.json:goal_reasons
-msgid "More robots, more clean ground, even while you are away."
-msgstr "Más robots, más suelo limpio, incluso mientras no estás."
+msgid "More robots clean more ground at once."
+msgstr ""
 
 #: data/story_reasons.json:goal_reasons
 msgid "The Recycler turns bales into parts for robots."
@@ -16376,6 +16376,30 @@ msgstr "Ese pórtico desguazó la flota minera cuando se acabó el dinero. El ar
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Un mundo de óxido, verde. Las viejas grúas tienen flores a sus pies. Las cuentas están cerradas, {name}. Las hemos cuadrado."
+
+#~ msgid "Clean the ground, and Verdance turns green by itself. That green fills your Bloom Core, and it shows the Cradle the way home."
+#~ msgstr "Limpia el suelo y Verdance reverdecerá sola. Ese verde llena tu Núcleo Floral y le muestra a la Cradle el camino a casa."
+
+#~ msgid "Fix the old workbench. Pick up trash, find parts, and build a signal tower so we can [glitch]talk ag[/glitch]"
+#~ msgstr "Arregla el viejo banco de trabajo. Recoge basura, busca piezas y construye una torre de señal para que podamos [glitch]hablar ot[/glitch]"
+
+#~ msgid "Something is still holding on to your pod. It held on the whole way down."
+#~ msgstr "Algo sigue agarrado a tu cápsula. Se agarró durante toda la caída."
+
+#~ msgid "One small robot cannot clean a whole planet."
+#~ msgstr "Un robot pequeño no puede limpiar un planeta entero."
+
+#~ msgid "Your robot cleans on its own. Clean ground turns green."
+#~ msgstr "Tu robot limpia por su cuenta. El suelo limpio reverdece."
+
+#~ msgid "Look at your clean hex, Lumi. Grass, coming back all by itself. The old seeds were only sleeping."
+#~ msgstr "Mira tu hexágono limpio, Lumi. Hierba, volviendo ella sola. Las semillas viejas solo dormían."
+
+#~ msgid "The Settlers left plans in everything they built. Your workbench can read them."
+#~ msgstr "Los Colonos dejaron planos en todo lo que construyeron. Tu banco de trabajo puede leerlos."
+
+#~ msgid "More robots, more clean ground, even while you are away."
+#~ msgstr "Más robots, más suelo limpio, incluso mientras no estás."
 
 #~ msgid "Buy an upgrade at the workbench"
 #~ msgstr "Compra una mejora en el banco de trabajo"

@@ -11791,16 +11791,16 @@ msgid "I run the Cradle, our big ship. I never stopped listening for you."
 msgstr "[Î ŕûñ ţĥé Çŕàðļé, ôûŕ bîĝ šĥîþ. Î ñévéŕ šţôþþéð ļîšţéñîñĝ ƒôŕ ýôû. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/objectives.json:wren_brief.lines
-msgid "Clean the ground, and Verdance turns green by itself. That green fills your Bloom Core, and it shows the Cradle the way home."
-msgstr "[Çļéàñ ţĥé ĝŕôûñð, àñð Véŕðàñçé ţûŕñš ĝŕééñ bý îţšéļƒ. Ţĥàţ ĝŕééñ ƒîļļš ýôûŕ Bļôôm Çôŕé, àñð îţ šĥôŵš ţĥé Çŕàðļé ţĥé ŵàý ĥômé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Every green patch fills your Bloom Core a little. That light shows the Cradle the way home."
+msgstr "[Évéŕý ĝŕééñ þàţçĥ ƒîļļš ýôûŕ Bļôôm Çôŕé à ļîţţļé. Ţĥàţ ļîĝĥţ šĥôŵš ţĥé Çŕàðļé ţĥé ŵàý ĥômé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/objectives.json:brief.lines
 msgid "Lumi... it's WREN. Can you hear me? I can hardly reach you down there."
 msgstr "[Ļûmî... îţ'š ŴŔÉÑ. Çàñ ýôû ĥéàŕ mé? Î çàñ ĥàŕðļý ŕéàçĥ ýôû ðôŵñ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/objectives.json:brief.lines
-msgid "Fix the old workbench. Pick up trash, find parts, and build a signal tower so we can [glitch]talk ag[/glitch]"
-msgstr "[Fîx ţĥé ôļð ŵôŕķbéñçĥ. Þîçķ ûþ ţŕàšĥ, ƒîñð þàŕţš, àñð bûîļð à šîĝñàļ ţôŵéŕ šô ŵé çàñ [glitch]ţàļķ àĝ[/glitch] ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Start with the old workbench. Pick up trash, find parts, then build a signal tower so we can [glitch]talk ag[/glitch]"
+msgstr "[Šţàŕţ ŵîţĥ ţĥé ôļð ŵôŕķbéñçĥ. Þîçķ ûþ ţŕàšĥ, ƒîñð þàŕţš, ţĥéñ bûîļð à šîĝñàļ ţôŵéŕ šô ŵé çàñ [glitch]ţàļķ àĝ[/glitch] ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/objectives.json:objectives[dump3].text
 msgid "Fill the trash bin 3 times"
@@ -11871,8 +11871,8 @@ msgid "He lights the dark and spots trash you missed."
 msgstr "[Ĥé ļîĝĥţš ţĥé ðàŕķ àñð šþôţš ţŕàšĥ ýôû mîššéð. ~~~~~~~~~~~~~]"
 
 #: data/objectives.json:objectives[glim].lines
-msgid "Something is still holding on to your pod. It held on the whole way down."
-msgstr "[Šôméţĥîñĝ îš šţîļļ ĥôļðîñĝ ôñ ţô ýôûŕ þôð. Îţ ĥéļð ôñ ţĥé ŵĥôļé ŵàý ðôŵñ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "A light is still blinking in your pod. I do not think it is the pod."
+msgstr "[À ļîĝĥţ îš šţîļļ bļîñķîñĝ îñ ýôûŕ þôð. Î ðô ñôţ ţĥîñķ îţ îš ţĥé þôð. ~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/objectives.json:objectives[hex].text
 msgid "Clean the glowing hex"
@@ -11891,8 +11891,8 @@ msgid "Build the Bot Bay"
 msgstr "[Bûîļð ţĥé Bôţ Bàý ~~~]"
 
 #: data/objectives.json:objectives[bench2].desc
-msgid "One small robot cannot clean a whole planet."
-msgstr "[Ôñé šmàļļ ŕôbôţ çàññôţ çļéàñ à ŵĥôļé þļàñéţ. ~~~~~~~~~~~~]"
+msgid "The Bot Bay builds robots from the parts you find."
+msgstr "[Ţĥé Bôţ Bàý bûîļðš ŕôbôţš ƒŕôm ţĥé þàŕţš ýôû ƒîñð. ~~~~~~~~~~~~~~~]"
 
 #: data/objectives.json:objectives[bench2].lines
 msgid "The Settlers never sent one robot to do a job. Neither will I."
@@ -11911,12 +11911,12 @@ msgid "The Bot Bay is humming. I had forgotten that sound."
 msgstr "[Ţĥé Bôţ Bàý îš ĥûmmîñĝ. Î ĥàð ƒôŕĝôţţéñ ţĥàţ šôûñð. ~~~~~~~~~~~~~~~]"
 
 #: data/objectives.json:objectives[hex3].desc
-msgid "Your robot cleans on its own. Clean ground turns green."
-msgstr "[Ýôûŕ ŕôbôţ çļéàñš ôñ îţš ôŵñ. Çļéàñ ĝŕôûñð ţûŕñš ĝŕééñ. ~~~~~~~~~~~~~~~~]"
+msgid "Your robot cleans on its own. Work beside it."
+msgstr "[Ýôûŕ ŕôbôţ çļéàñš ôñ îţš ôŵñ. Ŵôŕķ béšîðé îţ. ~~~~~~~~~~~~~]"
 
 #: data/objectives.json:objectives[hex3].lines
-msgid "Look at your clean hex, Lumi. Grass, coming back all by itself. The old seeds were only sleeping."
-msgstr "[Ļôôķ àţ ýôûŕ çļéàñ ĥéx, Ļûmî. Ĝŕàšš, çômîñĝ bàçķ àļļ bý îţšéļƒ. Ţĥé ôļð šééðš ŵéŕé ôñļý šļééþîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Look at your clean hex, Lumi. Grass. The old seeds were only sleeping."
+msgstr "[Ļôôķ àţ ýôûŕ çļéàñ ĥéx, Ļûmî. Ĝŕàšš. Ţĥé ôļð šééðš ŵéŕé ôñļý šļééþîñĝ. ~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/objectives.json:objectives[robot2].text
 msgid "Build a second robot"
@@ -12011,8 +12011,8 @@ msgid "First add the Research Desk: workbench, Upgrades tab."
 msgstr "[Fîŕšţ àðð ţĥé Ŕéšéàŕçĥ Ðéšķ: ŵôŕķbéñçĥ, Ûþĝŕàðéš ţàb. ~~~~~~~~~~~~~~~~]"
 
 #: data/objectives.json:objectives[research1].lines
-msgid "The Settlers left plans in everything they built. Your workbench can read them."
-msgstr "[Ţĥé Šéţţļéŕš ļéƒţ þļàñš îñ évéŕýţĥîñĝ ţĥéý bûîļţ. Ýôûŕ ŵôŕķbéñçĥ çàñ ŕéàð ţĥém. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "The Settlers wrote plans into everything they built. They expected to need them again."
+msgstr "[Ţĥé Šéţţļéŕš ŵŕôţé þļàñš îñţô évéŕýţĥîñĝ ţĥéý bûîļţ. Ţĥéý éxþéçţéð ţô ñééð ţĥém àĝàîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/objectives.json:objectives[hex20].desc data/story_reasons.json:goal_reasons
 msgid "Green ground gives green light for your Bloom Core."
@@ -14309,8 +14309,8 @@ msgid "Your robots turn trash into cubes while you do other things."
 msgstr "[Ýôûŕ ŕôbôţš ţûŕñ ţŕàšĥ îñţô çûbéš ŵĥîļé ýôû ðô ôţĥéŕ ţĥîñĝš. ~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_reasons.json:goal_reasons
-msgid "More robots, more clean ground, even while you are away."
-msgstr "[Môŕé ŕôbôţš, môŕé çļéàñ ĝŕôûñð, évéñ ŵĥîļé ýôû àŕé àŵàý. ~~~~~~~~~~~~~~~~~]"
+msgid "More robots clean more ground at once."
+msgstr "[Môŕé ŕôbôţš çļéàñ môŕé ĝŕôûñð àţ ôñçé. ~~~~~~~~~~]"
 
 #: data/story_reasons.json:goal_reasons
 msgid "The Recycler turns bales into parts for robots."
