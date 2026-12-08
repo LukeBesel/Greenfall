@@ -47,7 +47,9 @@ static func install(src: Object, parent: Node, lumi: Node3D, cam: SphereCam, wri
 		crew.hubs.append(hc)
 		if hc != start and st.get("transform") is Transform3D:
 			var o: Transform3D = st["transform"]
-			crew.depot_points[hc] = crew.surface.up_at(o * Vector3(5.0, 0.0, 3.0))
+			# A far base's haulers unload at its own scale and bin (FarYard), not on open pad.
+			var at: Vector3 = FarYard.DEPOT_AT if PlanetCfg.uses_towns(crew.planet_id) else Vector3(5.0, 0.0, 3.0)
+			crew.depot_points[hc] = crew.surface.up_at(o * at)
 	crew.junk_view = src.junk_view
 	crew.world = parent
 	if parent.has_method("add_cube"):

@@ -83,6 +83,8 @@ run walk_opening_spots -- --fresh --orbit --no-intro --detector-on --walk-openin
 run walk_travel -- --fresh --orbit --no-intro --walk-travel --quit-after=4000 --save-dir=check_exit_travel_$$
 # [v10base] Owner playtest 3 #103/#100: fly to station 2 and back with a Continue at each end; the
 # workbench, bin and the rest of the yard still stand and answer E; the ship flies nose first.
+# Every station's own setup: Workbench, Locker and Bot Bay built at far bases, robots built there with base 1's crew full, at work there.
+run walk_stations -- --fresh --orbit --no-intro --hop-skip --walk-stations --time-scale=4 --quit-after=6000 --save-dir=check_exit_stations_$$
 run walk_travel_back -- --fresh --orbit --no-intro --walk-travel --walk-travel-back --quit-after=1500 --save-dir=check_exit_travelb_$$
 run walk_travel_end -- --orbit --no-intro --walk-travel --walk-travel-end --quit-after=600 --save-dir=check_exit_travel_$$
 run walk_travel_save -- --fresh --orbit --no-intro --walk-travel --walk-travel-save --quit-after=2000 --save-dir=check_exit_travelr_$$

@@ -477,7 +477,6 @@ static func _build_spot(so: SliceOrbit, site: int, id: String, chain: bool = tru
 		_check(bay != null and bay.is_visible_in_tree(), "this base's Bot Bay stands on its spot")
 		if bay == null:
 			return
-		Research.grant("salvage_logic")  # the Scoopie's plans: base 1's Bot Bay gives them when it is built (BenchTiers.buy), long before a flight
 		_stand(so, p, bay.stand_point(), bay.global_position)
 		await _frames(tree, 6)
 		var bpr: String = ia.prompt(p.global_position) if ia else ""
