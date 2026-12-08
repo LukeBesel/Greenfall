@@ -106,6 +106,11 @@ run title_walk -- --menu --title-walk --save-dir=check_exit_title_$$
 # controller's A (tools/walk_jump.gd): held, tapped, pressed early, with the scoop, with a bale,
 # onto a bale, with the map open, and on the far side of the globe.
 run walk_jump -- --fresh --orbit --no-intro --walk-jump --save-dir=check_exit_jump_$$
+# [g4pad] The whole opening on a controller alone (tools/walk_pad.gd): the film's A / B, the key
+# strip's buttons, stick and bumpers, the bench and Bot Bay by D-pad and A, Start and Settings, the
+# map, Quit and Continue from the title twice. Any key or mouse event fails it, and so does a key
+# name on screen ("Mouse sensitivity", "[P]").
+run walk_pad -- --fresh --orbit --intro --walk-pad --save-dir=check_exit_pad_$$
 if tools/check_old_ledger_save.sh >screenshots/check_exit_old_ledger.log 2>&1; then  # owner item 105
 	echo "[check_exit] PASS old_ledger_save (a save from mid Ledger arc loads clean and plays on)"
 else
