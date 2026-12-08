@@ -124,3 +124,15 @@ func test_an_unbuilt_locker_is_not_a_wall() -> void:
 	for c: Node in shapes:
 		assert_false((c as CollisionShape3D).disabled, "built: it is solid")
 	GameState.world = had
+
+
+
+## [playtest] A far base's Bot Bay outlives a save. SliceOrbit.save_world rebuilds GameState.orbit
+## and carries over only SliceOrbit.kept_keys: without "bot_bays" the arc bot paid for Gantry
+## Works' Bot Bay again at every autosave (once a minute) and the base's chain never moved on.
+func test_a_far_bot_bay_survives_a_save() -> void:
+	BotBay.mark_built("7")
+	assert_true(FarYard.is_built(7, "bot_bay"), "base 7's Bot Bay is built")
+	GameState.orbit = {"schema": 1}.merged(SliceOrbit.kept_keys(GameState.orbit))  # what save_world writes
+	assert_true(BotBay.built("7"), "still built after a save")
+	assert_true(FarYard.is_built(7, "bot_bay"), "the base's build step stays done after a save")
