@@ -35,17 +35,21 @@ func test_remote_is_a_fraction_of_the_full_rate() -> void:
 	assert_almost_eq(float(rem["units"]), float(full["units"]) * 0.25, 0.001)
 
 
+## Dec 8 (owner's design: leave each planet at 25%, the crews left behind keep it moving): half
+## speed away, was a quarter. Changed on purpose.
 func test_default_factor_from_data() -> void:
-	assert_almost_eq(RemoteProgress.factor(), 0.25, 0.0001)
+	assert_almost_eq(RemoteProgress.factor(), 0.5, 0.0001)
 	var a: Dictionary = RemoteProgress.compute(FLEET, 600.0)
-	var b: Dictionary = RemoteProgress.compute(FLEET, 600.0, INF, 0.0, 1.0, 0.25)
+	var b: Dictionary = RemoteProgress.compute(FLEET, 600.0, INF, 0.0, 1.0, 0.5)
 	assert_almost_eq(float(a["cubes"]), float(b["cubes"]), 0.0001)
 
 
-func test_capped_at_eight_hours_of_play_elsewhere() -> void:
+## Dec 8: a day of play per stay (was 8 h). Changed on purpose.
+func test_capped_at_a_day_of_play_elsewhere() -> void:
+	assert_almost_eq(RemoteProgress.CAP_S, 24.0 * 3600.0, 0.001)
 	var a: Dictionary = RemoteProgress.compute(FLEET, RemoteProgress.CAP_S)
 	var b: Dictionary = RemoteProgress.compute(FLEET, RemoteProgress.CAP_S * 20.0)
-	assert_almost_eq(float(a["cubes"]), float(b["cubes"]), 0.001, "one stay elsewhere pays for 8 h of play at most")
+	assert_almost_eq(float(a["cubes"]), float(b["cubes"]), 0.001, "one stay elsewhere pays for 24 h of play at most")
 	assert_almost_eq(float(b["elapsed"]), RemoteProgress.CAP_S, 0.001)
 
 

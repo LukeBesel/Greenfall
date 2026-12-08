@@ -16,10 +16,10 @@ extends RefCounted
 ## Pure helpers are static and tested in tests/test_remote_progress.gd.
 
 const CFG_PATH: String = "res://data/telescope.json"
-const DEFAULT_FACTOR: float = 0.25
+const DEFAULT_FACTOR: float = 0.5
 const DEFAULT_MIN_AWAY_S: float = 120.0
-## The most away play time one stay elsewhere can pay for.
-const CAP_S: float = 8.0 * 3600.0
+## The most away play time one stay elsewhere can pay for (a day of play).
+const CAP_S: float = 24.0 * 3600.0
 ## Mean junk units per district hex (37 hexes of 10 m, measured on Verdance's Old Town).
 const AVG_HEX_UNITS: float = 337.0
 
