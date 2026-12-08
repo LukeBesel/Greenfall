@@ -520,6 +520,7 @@ var _happy_bias: float = 0.0
 
 func _build_accessories(v: Dictionary) -> void:
 	_sprout = null
+	_fin_pivot = null
 	_holo = null
 	_case = null
 	_gear = null
@@ -530,7 +531,15 @@ func _build_accessories(v: Dictionary) -> void:
 	for a: String in v.get("acc", []):
 		match a:
 			"antenna", "acc_catears", "acc_pixel":
-				var hp: MeshInstance3D = _part(_head, a, _pivot(a) - head_p + acc_fit(a))
+				var hp_parent: Node3D = _head
+				var hp_off := Vector3.ZERO
+				if a == "antenna":  # [a1] the fin swings on its hinge (_weight)
+					_fin_pivot = Node3D.new()
+					_fin_pivot.position = FIN_LOCAL
+					_head.add_child(_fin_pivot)
+					hp_parent = _fin_pivot
+					hp_off = -FIN_LOCAL
+				var hp: MeshInstance3D = _part(hp_parent, a, _pivot(a) - head_p + acc_fit(a) + hp_off)
 				hp.scale = (ACC_FIT.get(a, {}) as Dictionary).get("scale", Vector3.ONE)
 				if a == "acc_pixel":
 					var hearts: MeshInstance3D = _part(_head, "acc_pixel_hearts", _pivot(a) - head_p + acc_fit("acc_pixel_hearts"))
@@ -746,6 +755,18 @@ var _fwd_prev := Vector3.ZERO
 var _speed_ratio: float = 0.0
 var _glance: float = 0.0
 var _glance_t: float = 3.0
+## [a1] More weight. The fin is a sprung blade (it whips back when he sets off or lands and settles
+## in a few wobbles: his one loose part, so it carries the follow-through); the body tilts into a
+## run far enough to read from the play camera; in a hop the arms are pressed down on the way up
+## and float up and out on the way down (_vy: his speed along his own up, measured here).
+const FIN_LOCAL := BEACON_LOCAL - Vector3(0, 0.026, 0.055)   # the fin's hinge (head space)
+var _fin_pivot: Node3D
+var _fin := Vector2.ZERO      # x = tipped back (+) / forward, y = roll
+var _fin_v := Vector2.ZERO
+var _pos_prev := Vector3.ZERO
+var _vy: float = 0.0
+var _air_arm: float = 0.0     # -1 pressed down (rising) .. +1 floating up (falling)
+var _air_arm_v: float = 0.0
 
 
 func _weight(delta: float) -> void:
@@ -754,16 +775,30 @@ func _weight(delta: float) -> void:
 	_bob = clampf(_bob + _bob_v * dt, -0.07, 0.05)
 	_nod_v += ((-_lean.x * 0.8 - _bob * 2.5 - _nod) * 70.0 - _nod_v * 8.0) * dt
 	_nod = clampf(_nod + _nod_v * dt, -0.3, 0.3)
-	_arm_v += ((minf(_speed_ratio, 1.6) * 0.32 - _arm_lag) * 55.0 - _arm_v * 5.5) * dt
+	_arm_v += ((minf(_speed_ratio, 1.6) * 0.5 - _arm_lag) * 55.0 - _arm_v * 5.5) * dt
 	_arm_lag = clampf(_arm_lag + _arm_v * dt, -0.5, 0.8)
 	if is_inside_tree():
 		var f: Vector3 = -global_basis.z
 		var up: Vector3 = global_basis.y.normalized()
+		var gp: Vector3 = global_position
+		if _pos_prev != Vector3.ZERO and delta > 0.0001:
+			_vy = lerpf(_vy, clampf((gp - _pos_prev).dot(up) / delta, -12.0, 12.0), clampf(delta * 20.0, 0.0, 1.0))
+		_pos_prev = gp
 		var rate: float = 0.0
 		if _fwd_prev != Vector3.ZERO and delta > 0.0001:
 			rate = clampf(_fwd_prev.signed_angle_to(f, up) / delta, -6.0, 6.0)
 		_fwd_prev = f
 		_turn = lerpf(_turn, rate, clampf(delta * 7.0, 0.0, 1.0))
+	var arm_to: float = clampf(-_vy * 0.16, -0.7, 1.0) if air else 0.0
+	_air_arm_v += ((arm_to - _air_arm) * 160.0 - _air_arm_v * 14.0) * dt
+	_air_arm = clampf(_air_arm + _air_arm_v * dt, -1.0, 1.2)
+	# The fin: pushed back by speed and by every upward shove, forward by a drop; lightly damped.
+	var fin_to := Vector2(clampf(minf(_speed_ratio, 1.6) * 0.14 + _vy * 0.05 - _bob_v * 0.35 - _lean_v.x * 0.08, -0.3, 0.38), clampf(-_turn * 0.05 - _lean_v.y * 0.08, -0.3, 0.3))
+	_fin_v += ((fin_to - _fin) * 420.0 - _fin_v * 7.5) * dt
+	_fin += _fin_v * dt
+	_fin = Vector2(clampf(_fin.x, -0.4, 0.5), clampf(_fin.y, -0.4, 0.4))  # the mount turns with it: small angles only
+	if _fin_pivot and is_instance_valid(_fin_pivot):
+		_fin_pivot.rotation = Vector3(_fin.x, 0.0, _fin.y)
 	# Idle: a look to one side every few seconds (never while he looks at something).
 	_glance_t -= delta
 	if _glance_t <= 0.0:
@@ -829,6 +864,15 @@ func _process(delta: float) -> void:
 		_arm_l.rotation.x = lerpf(_arm_l.rotation.x, -0.25, pet_e * 0.6)
 		var elbow_p: Node3D = _arm_r.get_meta("elbow")
 		elbow_p.rotation.x = lerpf(elbow_p.rotation.x, 0.35 + stroke * 0.08, pet_e)
+	if absf(_air_arm) > 0.01 and _carry < 0.5:
+		# [a1] In a hop: arms pressed down and back while he rises, floating up and out as he falls.
+		var aa: float = _air_arm * (1.0 - _scoop_amt)
+		_arm_r.rotation.x += -aa * 0.55 if aa > 0.0 else -aa * 0.35
+		_arm_l.rotation.x += -aa * 0.55 if aa > 0.0 else -aa * 0.35
+		_arm_r.rotation.z += maxf(aa, 0.0) * 0.75
+		_arm_l.rotation.z -= maxf(aa, 0.0) * 0.75
+		elbow_r.rotation.x = lerpf(elbow_r.rotation.x, -0.25, clampf(aa, 0.0, 1.0))
+		elbow_l.rotation.x = lerpf(elbow_l.rotation.x, -0.25, clampf(aa, 0.0, 1.0))
 	for f: Node3D in _claws:
 		var dir: Vector2 = f.get_meta("dir")
 		var open: float = (0.5 + 0.5 * sin(s * 1.5)) if _scoop_amt > 0.1 else lerpf(0.2, 0.9, _hold)
@@ -855,7 +899,7 @@ func _process(delta: float) -> void:
 		_root.position = Vector3(randf_range(-1, 1), 0, randf_range(-1, 1)) * 0.01
 	else:
 		_root.position = Vector3.ZERO
-	_float.rotation = Vector3(_lean.x, 0, _lean.y + clampf(_turn * 0.035 * minf(0.4 + _speed_ratio, 1.4), -0.16, 0.16))  # [art2] banks into a turn
+	_float.rotation = Vector3(_lean.x - clampf(_vy * 0.022, -0.12, 0.12) * (1.0 if air else 0.0), 0, _lean.y + clampf(_turn * 0.05 * minf(0.4 + _speed_ratio, 1.4), -0.22, 0.22))  # [art2] banks into a turn; [a1] noses up into a hop, down out of it
 	# Head look and face.
 	_head_yaw = lerp_angle(_head_yaw, _head_yaw_target + _glance, delta * 4.0)
 	_head.rotation.y = _head_yaw + clampf(_turn * 0.085, -0.32, 0.32)  # [art2] the head leads the turn
@@ -903,12 +947,13 @@ func _process(delta: float) -> void:
 
 func set_motion(speed: float, speed_ratio: float, local_accel: Vector2, delta: float) -> void:
 	# [v6feel] The run lean stops growing past twice walking speed: a boost leaned him 30 degrees.
-	var target := Vector2(clampf(-local_accel.y * 0.015, -0.18, 0.18) - minf(speed_ratio, 2.0) * 0.08, clampf(local_accel.x * 0.012, -0.15, 0.15))
+	# [a1] A run tilts him 8 degrees (was under 5: from the play camera he slid along upright).
+	var target := Vector2(clampf(-local_accel.y * 0.02, -0.24, 0.24) - minf(speed_ratio, 2.0) * 0.14, clampf(local_accel.x * 0.014, -0.18, 0.18))
 	# [art2] On a spring: a little overshoot when he sets off, a rock back when he stops.
 	var dt: float = minf(delta, 0.05)
 	_lean_v += ((target - _lean) * 110.0 - _lean_v * 12.0) * dt
 	_lean += _lean_v * dt
-	_lean = Vector2(clampf(_lean.x, -0.32, 0.32), clampf(_lean.y, -0.25, 0.25))
+	_lean = Vector2(clampf(_lean.x, -0.42, 0.34), clampf(_lean.y, -0.28, 0.28))
 	_speed_ratio = speed_ratio
 	_ring_mat.emission_energy_multiplier += speed * 0.1
 
@@ -1092,8 +1137,9 @@ func squash(amount: float) -> void:
 
 ## [v11jump] Take-off: a two-frame crouch, the thruster ring flares, then he stretches while `air`.
 func hop(amount: float = 1.0) -> void:
-	_crouch_t = 0.05
-	_sq_v -= 6.0 * amount
+	_crouch_t = 0.07
+	_sq_v -= 10.0 * amount
+	_fin_v.x -= 5.0 * amount   # the fin dips with the crouch, then whips back as he goes up
 	_flash = maxf(_flash, 0.5 * amount)
 	air = true
 
@@ -1102,8 +1148,12 @@ func hop(amount: float = 1.0) -> void:
 func land(k: float = 1.0) -> void:
 	air = false
 	_crouch_t = 0.0
-	_sq_v -= lerpf(20.0, 38.0, clampf(k, 0.0, 1.0))
+	_sq_v -= lerpf(26.0, 46.0, clampf(k, 0.0, 1.0))
 	_dip = clampf(_dip + 0.03 * k, 0.0, 0.05)
+	# [a1] The landing goes through him: the head dips after the body, the arms drop and swing, the fin whips.
+	_nod_v -= lerpf(1.5, 3.5, clampf(k, 0.0, 1.0))
+	_arm_v += lerpf(2.0, 4.5, clampf(k, 0.0, 1.0))
+	_fin_v.x -= lerpf(6.0, 12.0, clampf(k, 0.0, 1.0))
 
 
 func look_toward(world_pos: Variant) -> void:
