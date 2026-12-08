@@ -1,6 +1,15 @@
 # Greenfall draft PR review · #52–#74
 
-Static review of the open draft diffs and their recorded checks. “Reported” means reproduced or recorded by the branch author. “Risk” identifies a path that still needs a check on the integrated five-world build. Shared filenames indicate overlap. A stacked PR can legitimately carry the same change as its parent.
+Review of the open draft diffs and their recorded checks. **Reported** identifies a result from the branch author. **Reproduced** describes a check made for this review. **Risk** calls for a check on the integrated build. Shared files in a stacked PR may contain the same inherited change.
+
+## Integrate around the player route
+
+| Gate | Why it matters | Minimum check |
+| --- | --- | --- |
+| Verdance opening and bridge | #60 changes the route and #61 changes the first flight. #74's earlier walk tests describe a different mission order. | A fresh slot and a pre-Bellford slot both get a reachable objective after their first crew and recover to the right place on Continue. |
+| Settings | #55's radial input path and richer accessibility options overlap #65's sliders and saved fields. | Raise the dead zone on a drifting pad, save all subtitle choices, then reopen the title and pause settings. |
+| Later worlds | #69, #72, and #73 share #71's base layout code. Tidewell's landmark checks fail, and Anvil's crew has only passed a home-base run in this review. | Complete one cleanup → bale sale → wake loop on a far base per world, then save and resume there. |
+| Final return | #56 and #74 carry an older ending while #57 requires five worlds fully clean. | Complete Verdance early, then finish the last outstanding world and test exactly one homecoming. |
 
 ## #52 · Sky and light
 
@@ -19,7 +28,7 @@ Static review of the open draft diffs and their recorded checks. “Reported” 
 
 ## #55 · HUD, controls, and accessibility
 
-- **Conflict.** The HUD's `InputFeel` shapes the direct stick path using its own inner dead zone. #65's slider changes InputMap's dead zone. Raising the displayed slider can leave direct movement clipping unchanged unless the two paths are wired together.
+- **Reproduced input-path conflict.** #55 bypasses InputMap's dead zone with `Input.get_vector(..., 0.0)` and uses a 0.16 radial inner value. #65 only writes InputMap's setting. In a standalone Godot 4.7.2 probe at 30% stick deflection, setting the slider equivalent to 50% drove normal InputMap movement to zero while the #55 path still produced 0.102. The integrated move and look controls need a single effective dead zone. [Movement path](https://github.com/LukeBesel/Greenfall/blob/158880f707075e7f07ac86db31fbcd0b3ca9565d/planet/sphere/sphere_input.gd#L230)
 - **Conflict.** Preserve four subtitle sizes, three backing options, and color modes across the alternate settings UI in #65. Check old settings, saved new settings, and maximum text and UI scale with a pad. Preserve the new glyph logic in the mission cards and #70 camera. [Diff](https://github.com/LukeBesel/Greenfall/pull/55/files)
 
 ## #56 · Opening film and loading
@@ -44,7 +53,8 @@ Static review of the open draft diffs and their recorded checks. “Reported” 
 
 ## #60 · Bellford and the Wend
 
-- **Reported blocker.** The author says robots and autoplay do not path over the repaired bridge. Lumi's `Patch._water_at` exception handles player crossing, while a crew routing through the same span still sees the river. Try a hauling route over the repaired deck and back with a loaded bale.
+- **Reproduced player crossing.** At `ecbb27f`, six Bellford GUT tests passed. The real-input branch walk saw the 20% refusal, deducted 25 Parts after the fixture supplied eligibility, crossed to the east bank and back, and saved the repair flag.
+- **Reported crew blocker.** The author says robots and autoplay do not path over the repaired bridge. Lumi's `Patch._water_at` exception handles player crossing, while a crew routing through the same span still sees the river. Try a hauling route over the repaired deck and back with a loaded bale.
 - **Save and route conflict.** The river is new-game-only and #61 proposes gating the short rocket on `bellford_banks_clean`. Old saves that never receive bridge state need a coherent route into the revised story. Check a clean pre-Bellford save, a newly repaired bridge, and a save made on either side. [Diff](https://github.com/LukeBesel/Greenfall/pull/60/files)
 
 ## #61 · Fitted rocket pieces and wreck
@@ -65,7 +75,7 @@ Static review of the open draft diffs and their recorded checks. “Reported” 
 ## #64 · Opening clarity
 
 - **Reported bugs.** Around the signal tower, a hex instruction can precede Glim's greeting, and several cues compete in roughly 40 seconds. Near the first base wake in the earlier route, the objective briefly says to go home. The draft's text edits leave both ordering problems open.
-- **Conflict.** #43 still carries the old Garden Row walk, and #60/#61 implement a different sequence. Re-read the chipout and WREN order on the new route. Confirm that the older timed 3x event and its copy are gone from the combined branch. The localization draft supplies the 10 missing keys. [Diff](https://github.com/LukeBesel/Greenfall/pull/64/files)
+- **Conflict.** #43 still carries the old Garden Row walk, and #60/#61 implement a different sequence. Re-read the chipout and WREN order on the new route. Confirm that the older timed 3x event and its copy are gone from the combined branch. The localization draft supplies 12 keys. Running the branch extractor exposed two revised event notices absent from the checked-in POT. [Diff](https://github.com/LukeBesel/Greenfall/pull/64/files)
 
 ## #65 · Menus, settings, and saves
 
@@ -104,12 +114,12 @@ Static review of the open draft diffs and their recorded checks. “Reported” 
 
 ## #72 · Anvil bases
 
-- **Reported blocker.** The author reports that Haul Bugs find no routes on Anvil. A direct walk to Coilworks and wake/save smoke pass can still leave an automated base unable to earn Ingots. Observe a bale carried from the yard edge to its destination at both Cinder Gate and a far base.
-- **World risk.** Barge Cut's canal needs the world water callback, and site indices are survey order. Verify traversal and landing clearances as the main path goes outward. Resolve `data/planets.json` by planet with #69 and #73. [Diff](https://github.com/LukeBesel/Greenfall/pull/72/files)
+- **Reported routing fault, home run passed.** The original report describes Haul Bugs with no route. A fresh direct start at `b7adc84` with three Scoopies, two Haul Bugs, and the author's accelerated 120-second run recorded six deliveries per Haul Bug, 33 credited on the crew ledger, and zero stuck robots. All five crew members were near Cinder Gate. Test the original failing layout or save and at least one far base before treating the routing issue as resolved.
+- **Plan and world risk.** The runtime build logged 20 Anvil hub frames and `anvil.globe.hub_count` is 20, while `anvil.hubs` defines ten named entries. Decide how the extra frames should appear on the map or remove them from the route. Also test the Barge Cut canal against the world water callback and validate landing clearances as the route goes outward. Resolve `data/planets.json` by planet with #69 and #73. [Diff](https://github.com/LukeBesel/Greenfall/pull/72/files)
 
 ## #73 · Tidewell bases and chain
 
-- **Reported smoke failures.** Prefab landmarks are missing at wake targets and a fresh direct start sees Mk II already open. Test the authored landmark/anchor functions with #71, distinguish a travel arrival from a developer start, and exercise a real next-base unlock. Sail or route a crew between machines on an outer island with the same tests.
+- **Reproduced smoke failures.** The standalone `6d7ff3b` head loaded 12 sites. Lumi walked, hopped to North Quay, and woke it to level 2. The write phase flagged empty registered landmark types where Saltpan Landing expects a lighthouse and North Quay expects a wind pump. It also flagged `rocket_tier_2` after the direct-start hop. The separate read phase restored Lumi at the saved position and the woken base at level 2. The missing landmark registration and the direct-start tier check are distinct from whether a travel arrival can wake a hub. Run both arrivals with #71's shared hook before treating progression as covered.
 - **Chain and overlap risk.** `PlanetSteps.own_chain()` falls back if its JSON is missing. Verify `data/chains/tidewell.json` in each packaged export and that a loaded save finds the same step IDs. This draft includes older robot and look commits. Preserve #66's work and #57's rate and currency rules. [Diff](https://github.com/LukeBesel/Greenfall/pull/73/files)
 
 ## #74 · Integrated playtest fixes
