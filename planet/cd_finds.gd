@@ -194,6 +194,7 @@ func _place_first() -> void:
 	if hid < 0 or world.field.is_clean(hid):  # nowhere dirty to lie, or its hex came clean: given, never lost
 		pending().erase(key)
 		if Tunes.find_first_cd():
+			Audio.play("find_rare", 1.0, -6.0)  # [finds]
 			_show_card(Tunes.first_cd_text(song))
 		return
 	pending()[key] = {"hub": 0, "hex": hid, "planet": SolarSystem.current_id(), "first": true}
@@ -246,6 +247,7 @@ func _take_first(id: String) -> void:
 			Vfx.burst("sparkle", n.global_position, Color(0.8, 0.95, 1.0), 1.0)
 			n.queue_free()
 		if Tunes.find_first_cd():
+			Audio.play("find_rare", 1.0, -6.0)  # [finds] the motif's first notes (find_first_cd plays no sound of its own)
 			_show_card(Tunes.first_cd_text(song))
 	if patch == null or not is_inside_tree():
 		land.call()
