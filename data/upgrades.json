@@ -48,7 +48,7 @@
       "name": "Scoop Width",
       "tab": "patch",
       "icon": "scoop",
-      "desc": "A wider sweep.",
+      "desc": "A wider sweep. More trash in one pass.",
       "stat": "scoop_width",
       "mode": "add",
       "amount": 0.2,
