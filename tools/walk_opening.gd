@@ -277,9 +277,19 @@ static func _baler() -> void:
 	_toasts.clear()
 	await _click_tag("baler")
 	_check(Pace.baler_unlocked(), "baler: bought by a click")
-	_check(_said("bale"), "baler: a line says how to make a bale (%s)" % str(_toasts))
+	# [clarity] One instruction, said once: the next card's why line says how to press a bale (the
+	# toast said it a second time in the same seconds). It must still be on the card when the
+	# bench closes, however long the player stayed in the menu.
+	_check(not _said("bale"), "baler: no toast repeats the card (%s)" % str(_toasts))
+	await _secs(ObjectiveCard.WHY_S + 2.0)  # a player who lingers at the bench
 	await _close_bench()
 	await _done("baler")
+	var hud: Node = _w.get("hud")
+	var gp: Node = hud.get("goals") as Node if hud else null
+	var oc: ObjectiveCard = gp.get("objective") as ObjectiveCard if gp else null
+	var why: Label = oc.get("_why") as Label if oc else null
+	_check(why != null and why.is_visible_in_tree() and why.text.contains("[%s]" % Settings.glyph("cube")),
+		"baler: the card says how to make a bale ('%s', shown %s)" % [why.text if why else "-", str(why.is_visible_in_tree()) if why else "-"])
 
 
 static func _power() -> void:
