@@ -638,11 +638,11 @@ func _next() -> void:
 	_tag.add_theme_color_override("font_color", sp["tag_col"])
 	_col = sp["col"]
 	_label.add_theme_color_override("font_color", _col)
+	_lumi_t = 0.0  # [hud2] Lumi's feet measured now, not up to LUMI_EVERY_S ago (another screen size)
+	_measure_feet(_root.get_rect(), 0.0)
 	var gm: Array = glitch_mask(str(_cur["text"]))
 	_chars = gm[0]
 	_mask = gm[1]
-	_lumi_t = 0.0  # [hud2] Lumi's feet measured now, not up to LUMI_EVERY_S ago (another screen size)
-	_measure_feet(_root.get_rect(), 0.0)
 	_choose_lines()
 	_heavy = _mask.has(true)
 	_calm_drawn = false
