@@ -34,6 +34,13 @@ uniform vec3 sun_col : source_color = vec3(1.0, 0.95, 0.85);
 uniform float sun_vis = 1.0;
 uniform vec3 moon_dir = vec3(0.0, -1.0, 0.0);  // [art1] the moon's path on the water
 uniform float moon_vis = 0.0;
+// [water] sky: a low sun's sky differs round the horizon (orbit_sky.gdshader low_sky()): warm
+// toward the sun, cool or a pink belt away from it, a golden glow round the sun. SphereWater
+// .sky_params feeds both horizons, how much the low sky shows and the glow (0 on an older sky).
+uniform vec3 sky_sun_hor : source_color = vec3(0.62, 0.66, 0.66);
+uniform vec3 sky_anti_hor : source_color = vec3(0.62, 0.66, 0.66);
+uniform float sky_dir = 0.0;
+uniform float sky_gold = 0.0;
 // [v5load] Per-pixel cost. The three shortest waves (1.3 m and under) and the value-noise chop
 // fade out between 0.6 x ripple_far and ripple_far from the camera, where they are a few pixels
 // wide or less, and are not computed past it (SphereWater sets it by preset: Low 60 m, Medium
@@ -214,7 +221,22 @@ void fragment() {
 	// horizon colour at grazing angles, dimmed by night; murky water mirrors less.
 	vec3 rv = reflect(-vw, nw);
 	float el = clamp(dot(rv, up), 0.0, 1.0);
-	vec3 sky = mix(sky_hor, sky_zen, mix(0.3, 0.05, sky_low) + mix(0.7, 0.95, sky_low) * smoothstep(0.0, 0.45, el));  // blue-leaning by day: the dusty horizon alone read as concrete
+	// [water] sky: the horizon on the mirrored ray's side of the sun; toward it the warm colours
+	// climb higher, and a low sun's golden glow (as orbit_sky.gdshader) lies round its glitter.
+	vec3 hor = sky_hor;
+	float sky_reach = 0.45;
+	if (sky_dir > 0.001) {
+		vec3 rh = rv - up * dot(rv, up);
+		vec3 sh = sun_dir - up * dot(sun_dir, up);
+		float sw = smoothstep(0.08, 0.75, dot(rh, sh) * inversesqrt(max(dot(rh, rh) * dot(sh, sh), 1e-8)) * 0.5 + 0.5);
+		hor = mix(sky_anti_hor, sky_sun_hor, sw);
+		sky_reach += 0.35 * sw * sky_dir;
+	}
+	vec3 sky = mix(hor, sky_zen, mix(0.3, 0.05, sky_low) + mix(0.7, 0.95, sky_low) * smoothstep(0.0, sky_reach, el));  // blue-leaning by day: the dusty horizon alone read as concrete
+	if (sky_gold > 0.001) {
+		float a1 = 2.0 * asin(clamp(length(rv - sun_dir) * 0.5, 0.0, 1.0));
+		sky += (vec3(1.0, 0.62, 0.28) * exp(-a1 / 0.34) * 0.4 + vec3(1.0, 0.78, 0.5) * exp(-a1 / 0.09) * 0.34) * sky_gold;
+	}
 	// [water] A film on stagnant water: the sky it mirrors is greyed and yellowed, not blue.
 	vec3 dull = vec3(dot(sky, vec3(0.3, 0.5, 0.2))) * vec3(0.95, 0.98, 0.84);
 	sky = mix(mix(sky, dull, 0.5), sky, c);

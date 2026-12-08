@@ -34,6 +34,11 @@ uniform float sun_vis = 1.0;
 uniform vec3 moon_dir = vec3(0.0, -1.0, 0.0);  // [art1]
 uniform float moon_vis = 0.0;
 uniform float sky_low = 0.0;  // [water] 1 with the sun on the horizon (SphereWater.sky_params), as the lake surface
+// [water] sky: the low sun's horizons and glow for the far water, as the lake surface (SphereWater.sky_params)
+uniform vec3 sky_sun_hor : source_color = vec3(0.62, 0.66, 0.66);
+uniform vec3 sky_anti_hor : source_color = vec3(0.62, 0.66, 0.66);
+uniform float sky_dir = 0.0;
+uniform float sky_gold = 0.0;
 
 // [water] The lake surface's colours and long waves (planet/sites/sphere_water.gdshader, as on the
 // water/surface branch): the far water past the near ring uses the same numbers, so the two meet
@@ -267,7 +272,20 @@ void fragment() {
 		float fres = 0.02 + 0.98 * pow(1.0 - ndv, 5.0);
 		vec3 rv = reflect(-vw, nw);
 		float el = clamp(dot(rv, up) + sl * 2.0, 0.0, 1.0);
-		vec3 sky = mix(sky_hor, sky_zen, mix(0.3, 0.05, sky_low) + mix(0.7, 0.95, sky_low) * smoothstep(0.0, 0.45, el));
+		vec3 hor = sky_hor;  // [water] sky: as sphere_water.gdshader, by the mirrored ray's side of the sun
+		float sky_reach = 0.45;
+		if (sky_dir > 0.001) {
+			vec3 rh = rv - up * dot(rv, up);
+			vec3 sh = sun_dir - up * dot(sun_dir, up);
+			float sw = smoothstep(0.08, 0.75, dot(rh, sh) * inversesqrt(max(dot(rh, rh) * dot(sh, sh), 1e-8)) * 0.5 + 0.5);
+			hor = mix(sky_anti_hor, sky_sun_hor, sw);
+			sky_reach += 0.35 * sw * sky_dir;
+		}
+		vec3 sky = mix(hor, sky_zen, mix(0.3, 0.05, sky_low) + mix(0.7, 0.95, sky_low) * smoothstep(0.0, sky_reach, el));
+		if (sky_gold > 0.001) {
+			float a1 = 2.0 * asin(clamp(length(rv - sun_dir) * 0.5, 0.0, 1.0));
+			sky += (vec3(1.0, 0.62, 0.28) * exp(-a1 / 0.34) * 0.4 + vec3(1.0, 0.78, 0.5) * exp(-a1 / 0.09) * 0.34) * sky_gold;
+		}
 		float matte = (1.0 - foam * 0.8) * (1.0 - scum_w * 0.6);
 		wem = sky * min(fres, mix(0.9, mix(0.8, 0.88, sky_low), sky_day)) * mix(0.5, mix(0.72, 0.82, sea), c) * matte * mix(1.5, 1.0, sky_day);
 		vec3 hv = normalize(sun_dir + vw);

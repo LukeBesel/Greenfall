@@ -246,7 +246,83 @@ static func sky_params(sm: ShaderMaterial, cam: Camera3D) -> Dictionary:
 	out["sun_vis"] = smoothstep(-0.03, 0.12, s1.normalized().dot(up))
 	var warm: float = 1.0 - smoothstep(0.05, 0.4, s1.normalized().dot(up))  # low sun: a warmer glint
 	out["sun_col"] = Vector3(1.0, 0.95, 0.85).lerp(Vector3(1.0, 0.62, 0.32), warm)
+	# [water] sky: art/sky's sky (it has `clarity`, set by SkyDirector) paints a low sun's sky
+	# differently round the horizon, and the water follows it (_follow_low_sky). An older sky: one
+	# horizon all round and no glow, so the shaders draw exactly what they drew before.
+	out["sky_sun_hor"] = out["sky_hor"]
+	out["sky_anti_hor"] = out["sky_hor"]
+	out["sky_dir"] = 0.0
+	out["sky_gold"] = 0.0
+	if sm.get_shader_parameter("clarity") != null:
+		_follow_low_sky(out, gv, s1.normalized(), up, zc, zd, hc, hd, zn * lift, hn * lift, haze, day)
 	return out
+
+
+## [water] sky: the sky the water mirrors, from art/sky's orbit_sky.gdshader (sky(), low_sky()):
+## clarity deepens the day's blue and whitens its horizon; over the golden hour (g) a low sun's
+## sky takes over, warm toward the sun and cool away from it, then a pink belt over the planet's
+## shadow once the sun is down; through twilight the dome dims, the sun's side last. Horizons are
+## sampled low (sines 0.04 and 0.13: what open water mostly mirrors), the zenith high. The day
+## colours keep the water's own bluer mirror (haze * 0.4, not the sky's dusty 0.7: concrete-grey
+## water), and no fog band (the water's own depth fog does that). Sets the sun-side and anti-sun
+## horizons the shaders blend by the mirrored ray's side, the glow round a low sun, the glint.
+static func _follow_low_sky(out: Dictionary, gv: Callable, s1: Vector3, up: Vector3, zc: Color, zd: Color,
+		hc: Color, hd: Color, zn: Color, hn: Color, haze: float, day: float) -> void:
+	var clar: float = clampf(float(gv.call("clarity", 0.0)), 0.0, 1.0)
+	var morning: float = float(gv.call("morning", 0.0))
+	var rain: float = clampf(float(gv.call("rain", 0.0)), 0.0, 1.0)
+	var storm: float = clampf(float(gv.call("storm", 0.0)), 0.0, 1.0)
+	var s: float = s1.dot(up)
+	var s2: float = (gv.call("sun2_dir", s1) as Vector3).normalized().dot(up)
+	var zen_d: Color = zc.lerp(Color(0.09, 0.27, 0.7), clar).lerp(zd, haze * 0.4)
+	var hor_d: Color = hc.lerp(Color(0.66, 0.79, 0.95), clar * 0.85).lerp(hd, haze * 0.4)
+	var g: float = 1.0 - smoothstep(0.0, 0.5, s)
+	g *= sqrt(g)
+	var tw: float = smoothstep(-0.25, 0.01, maxf(s, s2 - 0.04))
+	var dim: float = lerpf(0.3, 1.0, smoothstep(-0.2, 0.02, s))
+	var grey: Color = Color(0.56, 0.6, 0.66) * lerpf(0.25, 1.0, day)  # a shower greys it
+	var sky := func(day_c: Color, low_c: Color, night_c: Color, h: float, side: float) -> Vector3:
+		var keep: float = lerpf(tw * tw * tw, tw, side * side * lerpf(0.55, 1.0, 1.0 - h))
+		var c: Color = night_c.lerp(day_c.lerp(low_c, g) * dim, maxf(keep, day * (1.0 - g * 0.5))).lerp(grey, rain * 0.65)
+		return Vector3(c.r, c.g, c.b)
+	var band := func(side: float) -> Color:
+		return (_low_sky(0.04, side, s, morning, haze, clar) + _low_sky(0.13, side, s, morning, haze, clar)) * 0.5
+	out["sky_zen"] = sky.call(zen_d, _low_sky(0.7, 0.5, s, morning, haze, clar), zn, 0.7, 0.5)
+	out["sky_hor"] = sky.call(hor_d, band.call(0.5), hn, 0.05, 0.5)
+	out["sky_sun_hor"] = sky.call(hor_d, band.call(1.0), hn, 0.05, 1.0)
+	out["sky_anti_hor"] = sky.call(hor_d, band.call(0.0), hn, 0.05, 0.0)
+	out["sky_dir"] = g
+	# The golden hour's glow round a low sun (the shaders add it by the mirrored ray's angle to it).
+	var gold: float = (1.0 - smoothstep(0.04, 0.42, s)) * smoothstep(-0.02, 0.02, s) * (1.0 - storm * 0.8) * (1.0 - rain * 0.7)
+	out["sky_gold"] = gold * lerpf(1.0, 0.75, clar)
+	# The glint takes the sun light's colour (SkyDirector): deep orange on the horizon, gold, noon white.
+	var sc: Color = Color(1.0, 0.52, 0.28).lerp(Color(1.0, 0.72, 0.45), smoothstep(0.0, 0.14, s)).lerp(Color(1.0, 0.95, 0.85), smoothstep(0.2, 0.55, s))
+	out["sun_col"] = Vector3(sc.r, sc.g, sc.b)
+
+
+## [water] sky: orbit_sky.gdshader's low_sky() (art/sky) line for line: a low sun's sky at view
+## elevation h, `side` round the horizon (1 toward the sun), sun elevation s (all sines).
+static func _low_sky(h: float, side: float, s: float, morning: float, haze: float, clar: float) -> Color:
+	var rise: float = 1.0 - smoothstep(-0.04, 0.08, s)  # 0 golden hour .. 1 sun down
+	var reach: float = lerpf(0.08, lerpf(0.32, 0.22, rise), side * side)  # how high the warm colours climb
+	var t: float = h / reach
+	var warm: Color = Color(1.0, 0.34, 0.1).lerp(Color(1.0, 0.56, 0.24), smoothstep(0.0, 0.22, t))
+	warm = warm.lerp(Color(1.0, 0.72, 0.5), smoothstep(0.18, 0.55, t))
+	warm = warm.lerp(Color(0.74, 0.6, 0.7), smoothstep(0.5, 1.0, t))
+	var dawn: Color = Color(1.0, 0.48, 0.3).lerp(Color(1.0, 0.7, 0.44), smoothstep(0.0, 0.25, t))
+	dawn = dawn.lerp(Color(0.97, 0.78, 0.72), smoothstep(0.2, 0.55, t))
+	dawn = dawn.lerp(Color(0.68, 0.66, 0.82), smoothstep(0.5, 1.0, t))
+	warm = warm.lerp(dawn, morning * 0.8)
+	warm = warm.lerp(Color(warm.r * 0.92 + 0.04, warm.g * 0.86 + 0.04, warm.b * 0.8 + 0.04), haze * 0.5)
+	var zen_low: Color = Color(0.17, 0.25, 0.5).lerp(Color(0.12, 0.21, 0.5), clar)
+	var c: Color = warm.lerp(zen_low, smoothstep(0.75, 2.2, t))
+	var shadow_h: float = clampf(-s * 0.55, 0.0, 0.09)
+	var belt_on: float = 1.0 - smoothstep(-0.02, 0.14, s)
+	var belt: Color = Color(0.84, 0.65, 0.7).lerp(Color(0.34, 0.34, 0.54), smoothstep(0.06, 0.18, -s))
+	var anti: Color = Color(0.5, 0.6, 0.8).lerp(belt, belt_on)
+	anti = anti.lerp(zen_low, smoothstep(shadow_h + 0.05, shadow_h + 0.3, h))
+	anti = Color(0.19, 0.25, 0.43).lerp(anti, smoothstep(shadow_h - 0.012, shadow_h + 0.02, h) * belt_on + (1.0 - belt_on))
+	return anti.lerp(c, smoothstep(0.08, 0.75, side))
 
 
 static func _c(v: Variant) -> Color:
