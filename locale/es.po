@@ -1722,6 +1722,10 @@ msgstr "Nada está esperando a terminar, {name}. Nadie lleva la cuenta. Estamos 
 msgid "The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the hologram ({open_globe})."
 msgstr "El Cradle está en casa. El Arca de Semillas está abierta: cada flor de Verdance cuenta para la próxima oleada. El progreso se ve en el holograma ({open_globe})."
 
+#: story/chapters.gd:123
+msgid "Chapter %d · %s"
+msgstr "Capítulo %d · %s"
+
 #: story/core_charge.gd:215
 msgid "Bloom Core 100%. Lumi's core is full of green light."
 msgstr "Núcleo Floral 100%. El núcleo de Lumi está lleno de luz verde."
@@ -2101,87 +2105,87 @@ msgstr "Mis motores no funcionan. No puedo ir a por ti."
 msgid "Lumi— I will find you— I will find—"
 msgstr "Lumi— te encontraré— te encon—"
 
-#: story/objectives.gd:305
+#: story/objectives.gd:307
 msgid "Reward: %s"
 msgstr "Recompensa: %s"
 
-#: story/objectives.gd:555
+#: story/objectives.gd:556
 msgid "Objective complete  ·  %s"
 msgstr "Objetivo cumplido  ·  %s"
 
-#: story/objectives.gd:582
+#: story/objectives.gd:585
 msgid "Goal complete  ·  %s"
 msgstr "Objetivo cumplido  ·  %s"
 
-#: story/objectives.gd:1105
+#: story/objectives.gd:1200
 msgid "Baler in! Fill your chest, then press [%s] for a bale."
 msgstr "¡Empacadora lista! Llena tu cofre y pulsa [%s] para una bala."
 
-#: story/objectives.gd:1127 story/objectives.gd:1365 tools/walk_opening.gd:1040
+#: story/objectives.gd:1222 story/objectives.gd:1460 tools/walk_opening.gd:1040
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "Tu pecho está lleno. Pulsa [%s] para hacer un fardo."
 
-#: story/objectives.gd:1143
+#: story/objectives.gd:1238
 msgid "Your detector's found a robot part buried nearby. Follow the BURIED PART reading; it beeps once you're right on top of it."
 msgstr "Tu detector ha encontrado una pieza de robot enterrada cerca. Sigue la lectura PIEZA ENTERRADA; pita cuando estás justo encima."
 
-#: story/objectives.gd:1145
+#: story/objectives.gd:1240
 msgid "A part is buried nearby! Walk toward it until it beeps, then dig it up."
 msgstr "¡Hay una pieza enterrada cerca! Camina hacia ella hasta que pite y desentiérrala."
 
-#: story/objectives.gd:1366
+#: story/objectives.gd:1461
 msgid "Your chest is full. Bring it to the bin."
 msgstr "Tu pecho está lleno. Llévalo al cubo."
 
-#: story/objectives.gd:1383 story/objectives.gd:1415
+#: story/objectives.gd:1478 story/objectives.gd:1510
 msgid "Too heavy. Upgrade Lift at the bench."
 msgstr "Pesa demasiado. Mejora la Fuerza de elevación en el banco."
 
-#: story/objectives.gd:1394
+#: story/objectives.gd:1489
 msgid "Your chest is full. %s has a bin too."
 msgstr "Tu cofre está lleno. %s también tiene un contenedor."
 
-#: story/objectives.gd:1398
+#: story/objectives.gd:1493
 msgid "Carry your bale on to %s. It has a scale."
 msgstr "Lleva tu fardo hasta %s. Allí hay una báscula."
 
-#: story/objectives.gd:1402
+#: story/objectives.gd:1497
 msgid "Your chest is full. Follow the beam to this base's bin."
 msgstr "Tu cofre está lleno. Sigue el haz hasta el contenedor de esta base."
 
-#: story/objectives.gd:1402
+#: story/objectives.gd:1497
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "Tu pecho está lleno. Vuelve a casa: el cubo está bajo el humo alto."
 
-#: story/objectives.gd:1408 tools/walk_travel.gd:360
+#: story/objectives.gd:1503 tools/walk_travel.gd:360
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "Lleva tu bala a la báscula junto al contenedor de esta base."
 
-#: story/objectives.gd:1409
+#: story/objectives.gd:1504
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "Lleva tu fardo a casa: la báscula está bajo el humo alto."
 
-#: story/objectives.gd:1409
+#: story/objectives.gd:1504
 msgid "Carry your bale to the scale by the bin."
 msgstr "Lleva tu fardo a la báscula, junto al cubo."
 
-#: story/objectives.gd:1425
+#: story/objectives.gd:1520
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "El cohete espera en la plataforma. Casa es lo primero de su lista."
 
-#: story/objectives.gd:1426
+#: story/objectives.gd:1521
 msgid "Head home: follow the beam to the tall smoke."
 msgstr "Vuelve a casa: sigue el rayo hasta el humo alto."
 
-#: story/objectives.gd:1437
+#: story/objectives.gd:1532
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "Aquí no hay nada que recoger. Camina hasta donde haya más basura."
 
-#: story/objectives.gd:1524 ui/rocket_picker.gd:153
+#: story/objectives.gd:1619 ui/rocket_picker.gd:153
 msgid "%.1f km"
 msgstr "%.1f km"
 
-#: story/objectives.gd:1525
+#: story/objectives.gd:1620
 msgid "%d m"
 msgstr "%d m"
 
@@ -4757,7 +4761,7 @@ msgstr "del suelo alrededor de tus bases está limpio"
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "del planeta recuperado  ·  %s de %s hexágonos de tierra"
 
-#: ui/goals_panel.gd:231 ui/list_detail.gd:509 ui/objective_card.gd:360
+#: ui/goals_panel.gd:231 ui/list_detail.gd:509 ui/objective_card.gd:389
 msgid "DONE"
 msgstr "HECHO"
 
@@ -7544,6 +7548,90 @@ msgstr "Blink"
 #: data/camp.json:builds.camera_bot.desc
 msgid "A little floating camera bot with a big lens for a face. Builds once; then he follows Lumi from base to base and photo mode opens."
 msgstr "Un pequeño robot cámara flotante con un gran objetivo por cara. Se construye una vez; luego sigue a Lumi de base en base y se abre el modo foto."
+
+#: data/chapters.json:verdance[crash_yard].title
+msgid "The crash yard"
+msgstr "El patio del accidente"
+
+#: data/chapters.json:verdance[crash_yard].line
+msgid "Start with the yard, Lumi. One load at a time."
+msgstr "Empieza por el patio, Lumi. Una carga cada vez."
+
+#: data/chapters.json:verdance[crash_yard].done
+msgid "The old base has power again."
+msgstr "La vieja base vuelve a tener energía."
+
+#: data/chapters.json:verdance[voice].title
+msgid "A voice on the air"
+msgstr "Una voz en el aire"
+
+#: data/chapters.json:verdance[voice].line
+msgid "Power's back. Now a signal, so we can talk."
+msgstr "Ya hay energía. Ahora una señal, para que podamos hablar."
+
+#: data/chapters.json:verdance[voice].done
+msgid "WREN can reach you, and Glim is back."
+msgstr "WREN ya puede hablarte, y Glim ha vuelto."
+
+#: data/chapters.json:verdance[first_crew].title
+msgid "The first crew"
+msgstr "El primer equipo"
+
+#: data/chapters.json:verdance[first_crew].line
+msgid "This base used to build robots. It still remembers how."
+msgstr "Esta base fabricaba robots. Todavía recuerda cómo."
+
+#: data/chapters.json:verdance[first_crew].done
+msgid "Three robots now work on their own."
+msgstr "Ahora tres robots trabajan solos."
+
+#: data/chapters.json:verdance[coast].title
+msgid "The walk to the coast"
+msgstr "El camino a la costa"
+
+#: data/chapters.json:verdance[coast].line
+msgid "You've done all you can here for now."
+msgstr "Por ahora has hecho todo lo que podías aquí."
+
+#: data/chapters.json:verdance[coast].done
+msgid "Garden Row is awake, and a rocket stands on its pad."
+msgstr "La Calle de los Jardines ha despertado, y hay un cohete en su plataforma."
+
+#: data/chapters.json:verdance[by_air].title
+msgid "Bases by air"
+msgstr "Bases por aire"
+
+#: data/chapters.json:verdance[by_air].line
+msgid "No more long walks, Lumi. The rocket can carry you now."
+msgstr "Se acabaron las largas caminatas, Lumi. Ahora el cohete puede llevarte."
+
+#: data/chapters.json:verdance[by_air].done
+msgid "All six bases are awake again."
+msgstr "Las seis bases han vuelto a despertar."
+
+#: data/chapters.json:verdance[quarter].title
+msgid "A quarter of Verdance"
+msgstr "Un cuarto de Verdance"
+
+#: data/chapters.json:verdance[quarter].line
+msgid "Six bases, six crews. Now we clean the land between them."
+msgstr "Seis bases, seis equipos. Ahora limpiamos la tierra entre ellas."
+
+#: data/chapters.json:verdance[quarter].done
+msgid "A quarter of Verdance is clean."
+msgstr "Un cuarto de Verdance está limpio."
+
+#: data/chapters.json:verdance[off_ground].title
+msgid "Off the ground"
+msgstr "Despegar"
+
+#: data/chapters.json:verdance[off_ground].line
+msgid "Verdance is on its way back. Other worlds still need you."
+msgstr "Verdance se está recuperando. Otros mundos todavía te necesitan."
+
+#: data/chapters.json:verdance[off_ground].done
+msgid "The rocket can leave Verdance now."
+msgstr "El cohete ya puede salir de Verdance."
 
 #: data/codex.json:categories[junk].name data/hex_levels.json:levels[0].name
 msgid "Junk"

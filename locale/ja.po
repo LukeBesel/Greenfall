@@ -1716,6 +1716,10 @@ msgstr "終わりを待っているものは何もないよ、{name}。誰も点
 msgid "The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the hologram ({open_globe})."
 msgstr "Cradle号が帰還した。シードアークが開いた：Verdance で咲く花はすべて次の波に数えられる。進行はホログラム（{open_globe}）で。"
 
+#: story/chapters.gd:123
+msgid "Chapter %d · %s"
+msgstr "第%d章 · %s"
+
 #: story/core_charge.gd:215
 msgid "Bloom Core 100%. Lumi's core is full of green light."
 msgstr "ブルームコア 100%。Lumi のコアは緑の光でいっぱい。"
@@ -2095,87 +2099,87 @@ msgstr "エンジンがやられた。追いかけられない。"
 msgid "Lumi— I will find you— I will find—"
 msgstr "Lumi— 必ず見つける— 必ず見つ—"
 
-#: story/objectives.gd:305
+#: story/objectives.gd:307
 msgid "Reward: %s"
 msgstr "報酬：%s"
 
-#: story/objectives.gd:555
+#: story/objectives.gd:556
 msgid "Objective complete  ·  %s"
 msgstr "目標達成  ·  %s"
 
-#: story/objectives.gd:582
+#: story/objectives.gd:585
 msgid "Goal complete  ·  %s"
 msgstr "目標達成  ·  %s"
 
-#: story/objectives.gd:1105
+#: story/objectives.gd:1200
 msgid "Baler in! Fill your chest, then press [%s] for a bale."
 msgstr "ベーラー設置！チェストを満たして [%s] でベールを作ろう。"
 
-#: story/objectives.gd:1127 story/objectives.gd:1365 tools/walk_opening.gd:1040
+#: story/objectives.gd:1222 story/objectives.gd:1460 tools/walk_opening.gd:1040
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "胸がいっぱい。[%s] を押してベールを作ろう。"
 
-#: story/objectives.gd:1143
+#: story/objectives.gd:1238
 msgid "Your detector's found a robot part buried nearby. Follow the BURIED PART reading; it beeps once you're right on top of it."
 msgstr "探知機が近くに埋まったロボットのパーツを見つけたよ。「埋もれたパーツ」の表示を追って。真上に来るとピッと鳴るよ。"
 
-#: story/objectives.gd:1145
+#: story/objectives.gd:1240
 msgid "A part is buried nearby! Walk toward it until it beeps, then dig it up."
 msgstr "近くにパーツが埋まっている！ピッと鳴るまで近づいて、掘り出そう。"
 
-#: story/objectives.gd:1366
+#: story/objectives.gd:1461
 msgid "Your chest is full. Bring it to the bin."
 msgstr "胸がいっぱい。ゴミ箱へ運ぼう。"
 
-#: story/objectives.gd:1383 story/objectives.gd:1415
+#: story/objectives.gd:1478 story/objectives.gd:1510
 msgid "Too heavy. Upgrade Lift at the bench."
 msgstr "重すぎる。作業台でリフト力をアップグレードしよう。"
 
-#: story/objectives.gd:1394
+#: story/objectives.gd:1489
 msgid "Your chest is full. %s has a bin too."
 msgstr "チェストがいっぱいです。%s にもゴミ箱があります。"
 
-#: story/objectives.gd:1398
+#: story/objectives.gd:1493
 msgid "Carry your bale on to %s. It has a scale."
 msgstr "ベールを %s まで運ぼう。はかりがあります。"
 
-#: story/objectives.gd:1402
+#: story/objectives.gd:1497
 msgid "Your chest is full. Follow the beam to this base's bin."
 msgstr "むねのタンクがいっぱい。ビームをたどって、この基地のゴミ箱へ。"
 
-#: story/objectives.gd:1402
+#: story/objectives.gd:1497
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "胸がいっぱい。おうちへ帰ろう。ゴミ箱は高い煙の下だよ。"
 
-#: story/objectives.gd:1408 tools/walk_travel.gd:360
+#: story/objectives.gd:1503 tools/walk_travel.gd:360
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "ゴミのかたまりを、この基地のゴミ箱の横のはかりへ運ぼう。"
 
-#: story/objectives.gd:1409
+#: story/objectives.gd:1504
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "ベールをおうちへ運ぼう。はかりは高い煙の下だよ。"
 
-#: story/objectives.gd:1409
+#: story/objectives.gd:1504
 msgid "Carry your bale to the scale by the bin."
 msgstr "ベールをゴミ箱のそばのはかりへ運ぼう。"
 
-#: story/objectives.gd:1425
+#: story/objectives.gd:1520
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "ロケットは発着場で待っている。リストの一番上がホームだ。"
 
-#: story/objectives.gd:1426
+#: story/objectives.gd:1521
 msgid "Head home: follow the beam to the tall smoke."
 msgstr "おうちへ帰ろう。光の柱を追って高い煙のところへ。"
 
-#: story/objectives.gd:1437
+#: story/objectives.gd:1532
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "ここには拾うものがない。もっとゴミのあるところへ歩こう。"
 
-#: story/objectives.gd:1524 ui/rocket_picker.gd:153
+#: story/objectives.gd:1619 ui/rocket_picker.gd:153
 msgid "%.1f km"
 msgstr "%.1f km"
 
-#: story/objectives.gd:1525
+#: story/objectives.gd:1620
 msgid "%d m"
 msgstr "%d m"
 
@@ -4741,7 +4745,7 @@ msgstr "基地のまわりの地面がきれいになった"
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "の土地を取り戻した  ·  陸のヘックス %s / %s"
 
-#: ui/goals_panel.gd:231 ui/list_detail.gd:509 ui/objective_card.gd:360
+#: ui/goals_panel.gd:231 ui/list_detail.gd:509 ui/objective_card.gd:389
 msgid "DONE"
 msgstr "完了"
 
@@ -7527,6 +7531,90 @@ msgstr "Blink"
 #: data/camp.json:builds.camera_bot.desc
 msgid "A little floating camera bot with a big lens for a face. Builds once; then he follows Lumi from base to base and photo mode opens."
 msgstr "大きなレンズの顔をした、浮かぶ小さなカメラボット。一度建てると拠点から拠点へルミについて来て、フォトモードが開く。"
+
+#: data/chapters.json:verdance[crash_yard].title
+msgid "The crash yard"
+msgstr "墜落地点"
+
+#: data/chapters.json:verdance[crash_yard].line
+msgid "Start with the yard, Lumi. One load at a time."
+msgstr "まずはこの広場から、Lumi。一回ずつでいいよ。"
+
+#: data/chapters.json:verdance[crash_yard].done
+msgid "The old base has power again."
+msgstr "古い基地に電気が戻った。"
+
+#: data/chapters.json:verdance[voice].title
+msgid "A voice on the air"
+msgstr "電波にのった声"
+
+#: data/chapters.json:verdance[voice].line
+msgid "Power's back. Now a signal, so we can talk."
+msgstr "電気が戻ったね。次は信号。そうすれば話せる。"
+
+#: data/chapters.json:verdance[voice].done
+msgid "WREN can reach you, and Glim is back."
+msgstr "WRENの声が届き、Glimも戻ってきた。"
+
+#: data/chapters.json:verdance[first_crew].title
+msgid "The first crew"
+msgstr "はじめての仲間"
+
+#: data/chapters.json:verdance[first_crew].line
+msgid "This base used to build robots. It still remembers how."
+msgstr "この基地は昔ロボットを作っていた。やり方はまだ覚えてる。"
+
+#: data/chapters.json:verdance[first_crew].done
+msgid "Three robots now work on their own."
+msgstr "これで3台のロボットが自分で働いている。"
+
+#: data/chapters.json:verdance[coast].title
+msgid "The walk to the coast"
+msgstr "海岸への道"
+
+#: data/chapters.json:verdance[coast].line
+msgid "You've done all you can here for now."
+msgstr "ここでできることは、今はもう全部やったね。"
+
+#: data/chapters.json:verdance[coast].done
+msgid "Garden Row is awake, and a rocket stands on its pad."
+msgstr "ガーデン通りが目を覚まし、発射台にはロケットが立っている。"
+
+#: data/chapters.json:verdance[by_air].title
+msgid "Bases by air"
+msgstr "空から基地へ"
+
+#: data/chapters.json:verdance[by_air].line
+msgid "No more long walks, Lumi. The rocket can carry you now."
+msgstr "もう長く歩かなくていいよ、Lumi。これからはロケットが運んでくれる。"
+
+#: data/chapters.json:verdance[by_air].done
+msgid "All six bases are awake again."
+msgstr "6つの基地がすべて目を覚ました。"
+
+#: data/chapters.json:verdance[quarter].title
+msgid "A quarter of Verdance"
+msgstr "Verdanceの4分の1"
+
+#: data/chapters.json:verdance[quarter].line
+msgid "Six bases, six crews. Now we clean the land between them."
+msgstr "6つの基地に、6つの仲間。次はその間の土地をきれいにしよう。"
+
+#: data/chapters.json:verdance[quarter].done
+msgid "A quarter of Verdance is clean."
+msgstr "Verdanceの4分の1がきれいになった。"
+
+#: data/chapters.json:verdance[off_ground].title
+msgid "Off the ground"
+msgstr "地上をはなれて"
+
+#: data/chapters.json:verdance[off_ground].line
+msgid "Verdance is on its way back. Other worlds still need you."
+msgstr "Verdanceは元に戻りつつある。ほかの星も、まだ助けを待ってる。"
+
+#: data/chapters.json:verdance[off_ground].done
+msgid "The rocket can leave Verdance now."
+msgstr "ロケットはもうVerdanceを出られる。"
 
 #: data/codex.json:categories[junk].name data/hex_levels.json:levels[0].name
 msgid "Junk"

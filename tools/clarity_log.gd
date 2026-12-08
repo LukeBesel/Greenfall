@@ -24,6 +24,8 @@ var _wren_hooked: bool = false
 var _fleet_t: float = 0.0
 var _last_fleet: String = "-"
 var _last_beam: String = "-"  # [v7play] the purple beam's target, as a place name
+var _obj_hooked: bool = false  # [chapters]
+var _last_chapter: String = ""
 
 
 func _init(w: Node = null) -> void:
@@ -79,6 +81,13 @@ func _process(delta: float) -> void:
 			(wr as Wren).line_out.connect(func(text: String, _st: int) -> void:  # [v4calm] what reaches the screen
 				_wren_n += 1
 				_say("WREN: " + text))
+	if not _obj_hooked:  # [chapters] the completion notice goes to the HUD, not EventBus.toast: log it here
+		var ob: Variant = world.get("objectives")
+		if ob is Objectives:
+			_obj_hooked = true
+			(ob as Objectives).completed.connect(func(_i: int) -> void:
+				_toasts += 1
+				_say("toast(goal): " + (ob as Objectives).last_notice))
 	_t -= delta / maxf(Engine.time_scale, 0.001)
 	if _t > 0.0:
 		return
@@ -88,6 +97,10 @@ func _process(delta: float) -> void:
 		_last_card = card
 		_cards += 1
 		_say("card: " + (card_text(world, true) if card != "" else "(none)"))
+	var ch: String = chapter_text(world)  # [chapters] the card's chapter label
+	if ch != "" and ch != _last_chapter:  # (between two steps the card is hidden: not a change)
+		_last_chapter = ch
+		_say("chapter: " + ch)
 	var now: float = _minutes() * 60.0
 	if card == "":
 		if _empty_since < 0.0:
@@ -146,6 +159,15 @@ static func card_text(w: Node, with_count: bool = true) -> String:
 		if tx is RichTextLabel:
 			parts.append("checklist: " + ChecklistCard._strip_bb((tx as RichTextLabel).text))
 	return " | ".join(parts)
+
+
+## [chapters] The objective card's chapter label ("" when none shows).
+static func chapter_text(w: Node) -> String:
+	var hud: Variant = w.get("hud") if w else null
+	if not hud is HUD or (hud as HUD).goals == null:
+		return ""
+	var oc: ObjectiveCard = (hud as HUD).goals.objective
+	return oc.chapter_text() if oc and oc.visible else ""
 
 
 ## [v7play] Where the purple beam stands, named by the nearest yard object (bin, bench, rocket,

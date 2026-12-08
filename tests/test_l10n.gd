@@ -173,7 +173,7 @@ func test_full_translations_complete() -> void:
 ## and tools/l10n_merge_draft.py (docs/LOCALIZATION.md).
 const EARLY_SOURCES: Array[String] = [
 	"data/objectives.json", "data/goals.json", "data/workbench.json", "data/upgrades.json",
-	"data/camp.json", "data/research.json", "data/robots.json",
+	"data/camp.json", "data/research.json", "data/robots.json", "data/chapters.json", "story/chapters.gd",
 	"story/objectives.gd", "story/tutorial.gd", "story/first_seed.gd", "core/pace.gd",
 	"autoload/Story.gd", "scenes/slice_orbit.gd", "planet/sites/", "player/patch.gd",
 	"systems/camp/camp.gd", "systems/glim/glim_director.gd", "systems/research.gd",
