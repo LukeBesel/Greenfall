@@ -58,7 +58,8 @@ func _build() -> void:
 			sky.spin = SkyDirector.spin_for_local_time(sky.time_of_day, patch.global_position)
 		sky.frozen = true
 	w.set("sky_director", sky)
-	LocalAir.attach(w, g.grid, g.cells, sky)  # haze and loose dust follow the land round Lumi
+	LocalAir.attach(w, g.grid, g.cells, sky)  # the haze follows the land round Lumi
+	Rainfall.attach(w, sky)  # showers under a thick deck where the air is clear
 	# [v1yard] Glim, the light buddy, comes as on the flat game: GlimDirector finds him in the junk
 	# (5 min and 25 pieces in, or the first dusk) and keeps his body. Not at the start.
 	_sync_glim()

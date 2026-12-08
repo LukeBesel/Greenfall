@@ -24,6 +24,7 @@ uniform float haze = 1.0;         // 1 dusty (Act 1) .. 0 clear
 uniform float clouds = 0.35;      // cloud cover 0..1
 uniform float cloud_t = 0.0;      // seconds (wind drift)
 uniform float storm = 0.0;        // dust storm 0..1
+uniform float rain = 0.0;         // a shower 0..1 (planet/rainfall.gd): the deck closes and greys
 uniform float night_lift = 1.0;   // brighter early nights (SkyDirector.night_lift)
 uniform float night_dark = 0.0;   // Long Nights
 uniform vec3 fog_col : source_color = vec3(0.9, 0.82, 0.7);  // [v5look] the depth fog's colour (SkyDirector)
@@ -100,6 +101,8 @@ void sky() {
 	float cm = dot(d, moon_dir);
 	float vism = smoothstep(-0.03, 0.03, dot(moon_dir, up_dir));
 	col += moon_color * (pow(max(cm, 0.0), 24.0) * 0.08 + pow(max(cm, 0.0), 500.0) * 0.35) * (1.0 - day) * vism;
+	// A shower: grey behind the deck's gaps, not blue.
+	col = mix(col, vec3(0.56, 0.6, 0.66) * mix(0.25, 1.0, day), rain * 0.65);
 	// Dust storm: the whole dome goes ochre.
 	col = mix(col, dust * mix(0.25, 1.0, day), storm * 0.75);
 	// Sun disks and halos (only above the local horizon).
@@ -146,6 +149,7 @@ void sky() {
 			vec3 wind = vec3(cloud_t * 3.0, 0.0, cloud_t * 1.4);
 			float n = fbm((hit + wind) / 520.0);
 			float cover = mix(0.72, 0.38, clouds);
+			cover = mix(cover, 0.2, rain);
 			float a = smoothstep(cover, cover + 0.16, n);
 			a *= smoothstep(-0.02, 0.12, e) * (1.0 - smoothstep(1800.0, 5200.0, t) * 0.7);
 			// Lit side: warm white by day, pink-orange at dusk, moon-grey at night; denser = darker underside.
@@ -155,6 +159,7 @@ void sky() {
 			vec3 lit_night = vec3(0.16, 0.19, 0.27) * lift + moon_color * pow(max(cm, 0.0), 8.0) * (1.0 - thick) * 0.22 * vism;  // [art1] moonlit edges
 			vec3 cc = mix(lit_night, lit_day, day);
 			cc = mix(cc, dust * mix(0.3, 0.9, day), storm * 0.6);
+			cc = mix(cc, vec3(0.5, 0.53, 0.58) * mix(0.3, 1.0, day), rain * 0.7);
 			// Silver lining toward a sun.
 			cc += sun1_color * pow(max(c1, 0.0), 18.0) * (1.0 - thick) * 0.6 * vis1;
 			col = mix(col, cc, a * 0.92);
