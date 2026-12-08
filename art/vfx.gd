@@ -3,6 +3,8 @@ extends Node
 ## CPUParticles3D everywhere so it works on Forward+, Mobile and Compatibility.
 
 const POOL_PER_KIND: int = 6
+## [fx] Kinds that are drawn as a puff of dust (kind -> share of the dust burst's amount).
+const CALMED: Dictionary = {"sparkle": 0.5, "big_sparkle": 0.9, "confetti": 0.9}
 const TEXT_POOL: int = 24
 
 var _pools: Dictionary = {}  # kind -> Array[CPUParticles3D]
@@ -225,6 +227,13 @@ func _make(kind: String) -> CPUParticles3D:
 func burst(kind: String, pos: Vector3, color: Color = Color.WHITE, amount_scale: float = 1.0) -> void:
 	if not _pools.has(kind):
 		return
+	# [fx] docs/ART_DIRECTION.md section 8: "No sparkles, stars, confetti". Some eighty callers
+	# across the game ask for them; here each becomes one small low puff of warm dust, so a find, a
+	# build or a level still has its moment and nothing glitters.
+	if kind in CALMED:
+		amount_scale = minf(amount_scale, 1.0) * float(CALMED[kind])
+		kind = "dust"
+		color = FxPalette.dust(0.4)
 	var list: Array = _pools[kind]
 	var idx: int = _pool_idx[kind]
 	_pool_idx[kind] = (idx + 1) % list.size()
@@ -331,7 +340,7 @@ func ring(pos: Vector3, radius: float, color: Color, duration: float = 0.6) -> v
 	var m := StandardMaterial3D.new()
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	color.a = minf(color.a, 0.6)
+	color.a = minf(color.a, 0.45)
 	m.albedo_color = color
 	t.material = m
 	mi.mesh = t
@@ -451,7 +460,7 @@ func pillar(pos: Vector3, color: Color, height: float = 6.0, duration: float = 1
 ## A red-amber ring round the piece and "Needs Lift N" over it, kept while the scoop keeps finding
 ## it (call every pulse), gone HEAVY_HOLD_S after the last call. One at a time.
 const HEAVY_HOLD_S: float = 3.0  # long enough to see, between pulses and a step aside
-const HEAVY_COL: Color = Color(1.0, 0.42, 0.25)
+const HEAVY_COL: Color = FxPalette.DANGER  # signal red: too heavy (docs/ART_DIRECTION.md section 4)
 var heavy_node: Node3D
 var _heavy_label: Label3D
 var _heavy_ring: MeshInstance3D

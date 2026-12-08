@@ -9,7 +9,8 @@ extends Node3D
 ## Big pieces start slower and roll less. Before a take, one thin ring (and a small bead over it,
 ## seen over Lumi's head) marks the piece the next pulse will take.
 ## Everything is drawn from a fixed pool of flyer meshes plus ONE ImmediateMesh (the light, the ring,
-## the pop in a single additive draw), so a pickup allocates no nodes. Colours: FxPalette.
+## the pop in a single additive draw), so a pickup allocates no nodes. Colours: FxPalette (the
+## beam is Lumi's cyan, docs/ART_DIRECTION.md section 4; it is thin and soft, one per piece).
 
 const POOL: int = 12
 const POP_TIME: float = 0.14
@@ -206,7 +207,7 @@ func _process(delta: float) -> void:
 	if _aim_a > 0.01:
 		var close: float = lerpf(1.35, 1.0, 1.0 - pow(1.0 - clampf(_aim_t / 0.12, 0.0, 1.0), 3.0))
 		# [fx] One thin ring on the ground round the piece (it closes in on a new one), steady. It
-		# was two counter-turning bracket rings, a pulsing bead and a light stalk, all cyan.
+		# was two counter-turning bracket rings, a pulsing bead and a light stalk.
 		var sz: float = (minf(_aim_r, 0.45) * 1.3 + 0.2) * close
 		_flat(_aim_pos + up_dir * 0.06, sz, Color(_glow(), 0.8 * _aim_a), 0.0)
 		# and a small bead over it, high enough to show over Lumi's head: the ring lies under the
@@ -263,7 +264,7 @@ func _animate(s: Slot, _delta: float) -> void:
 			model.hopper_pulse(0.7 if s.big else 0.4)
 
 
-## The tool light: the Locker's laser colour if the player chose one, else FxPalette.WORK.  [skins]
+## The tool light: the worn design's laser colour, else FxPalette.LUMI (cyan is Lumi's).  [skins]
 func _glow() -> Color:
 	return FxPalette.work_of(model)
 

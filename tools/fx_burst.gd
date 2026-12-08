@@ -199,24 +199,28 @@ static func _sell() -> void:
 	await WalkHome._frames(20)
 	await WalkHome._tap("interact")
 	await WalkHome._frames(20)
-	var side: Vector3 = _home - pad
-	side = (side - up * side.dot(up)).normalized()
-	WalkHome._stand(pad + side * 6.0, pad)
+	# The bin's body is where a player walks to; the scale's plate takes the bale off his back.
+	var bin: Variant = Objectives.bin_point(WalkHome.w)
+	var goal: Vector3 = bin if bin is Vector3 else pad
+	var gu: Vector3 = goal.normalized()
+	var side: Vector3 = _home - goal
+	side = (side - gu * side.dot(gu)).normalized()
+	WalkHome._stand(goal + side * 7.0, goal)
 	WalkHome.so.cam.snap()
 	await WalkHome._frames(20)
-	print("%s sell: carrying %d, %.1f m to the scale (pad radius %.1f)" % [TAG, p.carried.size(), p.global_position.distance_to(pad), depot.pad_radius])
+	var cashed0: int = int(GameState.stats.get("cubes_cashed", 0))
+	print("%s sell: carrying %d, %.1f m to the bin, %.1f m to the scale plate (radius %.1f)" % [TAG, p.carried.size(), p.global_position.distance_to(goal), p.global_position.distance_to(pad), depot.pad_radius])
 	WalkHome._send("move_forward", true)
-	await _grab("carry", 12)
-	for k: int in 300:
-		if p.global_position.distance_to(pad) < depot.pad_radius + 0.9:
+	await _grab("carry", 10)
+	for k: int in 400:  # walk in until the scale takes the bale
+		if int(GameState.stats.get("cubes_cashed", 0)) > cashed0 or p.carried.is_empty():
 			break
 		await WalkHome.tree.physics_frame
 	WalkHome._send("move_forward", false)
-	await WalkHome._tap("interact")
 	_every = 2
 	await _grab("sell", 30)
 	_every = maxi(1, int(DevHooks.get_f("fx-burst-every", 3.0)))
-	print("%s sell: bales cashed %d" % [TAG, int(GameState.stats.get("cubes_cashed", 0))])
+	print("%s sell: bales cashed %d" % [TAG, int(GameState.stats.get("cubes_cashed", 0)) - cashed0])
 
 
 static func _hex() -> void:

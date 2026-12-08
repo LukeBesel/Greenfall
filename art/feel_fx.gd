@@ -13,7 +13,7 @@ extends Node
 ## squash and stretch is skipped with Reduced motion.
 
 const RIPPLE_SPEED: float = 5.0  ## matches ground_pbr.gdshader ripple_speed
-const ROBOT_CYAN := FxPalette.WORK  # [fx] the first robot's arrival in the tool's warm white (was cyan)
+const ROBOT_CYAN := FxPalette.MARK  # [fx] cyan is Lumi's alone (docs/ART_DIRECTION.md): a new robot's marks are amber
 
 var world: Node
 var _pending_robot: String = ""
@@ -85,7 +85,7 @@ static func hex_done(center: Vector3, radius: float, bonus: BigNum) -> void:
 ## [fx] A bale is sold on the scale: one clean moment. It drops into the chute with its own weight
 ## (no tumble through the air), one clunk, the pay as a small pale number, a little dust.
 static func bale_sold(at: Vector3, up: Vector3, value: BigNum, perfect: bool) -> void:
-	Vfx.float_text(at + up * 0.3, "+" + Settings.fmt(value), FxPalette.PAY if not perfect else Color(1.0, 0.86, 0.55), 0.55, 0.8)
+	Vfx.float_text(at + up * 0.3, "+" + Settings.fmt(value), FxPalette.PAY if not perfect else FxPalette.MARK, 0.55, 0.8)
 	Vfx.burst("dust", at - up * 0.3, FxPalette.dust(0.45), 0.6)
 	EventBus.shake_requested.emit(0.04)
 

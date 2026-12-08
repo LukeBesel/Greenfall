@@ -38,22 +38,40 @@ func test_map_point_lookup() -> void:
 	t.free()
 
 
-func test_palette_is_not_cyan() -> void:
-	for c: Color in [FxPalette.WORK, FxPalette.MARK, FxPalette.DUST, FxPalette.PAY, FxPalette.DANGER]:
-		assert_true(c.b <= c.r + 0.001 and c.b <= c.g + 0.001, "a warm or neutral colour, not blue or cyan: %s" % str(c))
+func test_palette_is_the_art_directions() -> void:
+	# docs/ART_DIRECTION.md section 4: four accents, each with one meaning.
+	assert_eq(FxPalette.LUMI, Color("#3fd6e6"), "cyan is Lumi's")
+	assert_eq(FxPalette.MARK, Color("#ffb342"), "amber is the next step")
+	assert_eq(FxPalette.DANGER, Color("#e2472f"), "signal red is no / too heavy")
+	for c: Color in [FxPalette.DUST, FxPalette.PAY]:
+		assert_lt(c.s, 0.25, "dust and pay are neutrals: %s" % str(c))
+		assert_true(c.b <= c.r + 0.001, "and warm, not blue")
+	assert_eq(Vfx.HEAVY_COL, FxPalette.DANGER)
 
 
-func test_pickup_light_is_the_palette_unless_the_player_chose() -> void:
+func test_tool_light_is_lumis_or_the_worn_designs() -> void:
 	var fx := PickupFx.new()
-	assert_eq(fx._glow(), FxPalette.WORK, "no model: the tool's warm white")
+	assert_eq(fx._glow(), FxPalette.LUMI, "no model: Lumi's cyan")
 	var m := Node3D.new()
-	assert_eq(FxPalette.work_of(m), FxPalette.WORK, "a model without a Locker laser colour")
-	m.set_meta("lumi_laser", PatchModel.glow_of("aurora"))
-	assert_eq(FxPalette.work_of(m), FxPalette.WORK, "an untouched style (laser = the design's cyan glow) is not a choice")
+	assert_eq(FxPalette.work_of(m), FxPalette.LUMI)
 	m.set_meta("lumi_laser", Color("#ff6a3d"))
-	assert_eq(FxPalette.work_of(m), Color("#ff6a3d"), "the Locker's laser colour is the player's choice")
+	assert_eq(FxPalette.work_of(m), Color("#ff6a3d"), "a Locker design recolours Lumi's tool")
 	fx.free()
 	m.free()
+
+
+func test_no_sparkles_or_confetti() -> void:
+	# docs/ART_DIRECTION.md section 8. Every such burst is drawn as a small puff of dust.
+	for kind: String in ["sparkle", "big_sparkle", "confetti"]:
+		assert_true(Vfx.CALMED.has(kind), "%s is calmed" % kind)
+		var pool: Array = Vfx._pools[kind]
+		Vfx.burst(kind, Vector3(0, 300, 0), Color(1.0, 0.9, 0.3))
+		for p: CPUParticles3D in pool:
+			assert_false(p.emitting, "no %s emitter runs" % kind)
+	var dust_on: bool = false
+	for p: CPUParticles3D in Vfx._pools["dust"]:
+		dust_on = dust_on or p.emitting
+	assert_true(dust_on, "a puff of dust stands in")
 
 
 func test_ground_shader_reads_the_trail() -> void:

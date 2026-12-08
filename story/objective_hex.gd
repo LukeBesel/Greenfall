@@ -3,11 +3,11 @@ extends Node3D
 ## [onboard] Outlines an objective's target hex on the ground: a line that follows the hex's
 ## natural border (the same HexField.border_warp the junk placement and the ground use); the % is on
 ## the card and the HUD line. Fades between targets; hides with the HUD (cinematics, menus).
-## [fx] Owner's direction of 8 Dec (calm, professional, nothing glowing cyan): the objective's line
-## is one survey-paint amber (FxPalette.MARK) laid on the ground, steady in colour, with a slow soft
-## beat and a low haze over it so it reads over the junk. It was a saturated cyan-to-green laser
-## with a white-hot core, a runner light, an inner wash and a 1.5 m curtain: the loudest thing on
-## screen. The dim focus outline is the same line in the tool's warm white.
+## [fx] Owner's direction of 8 Dec and docs/ART_DIRECTION.md section 4 (amber = your next step;
+## cyan is Lumi's alone): the objective's line is one amber (FxPalette.MARK) laid on the ground,
+## steady in colour, with a slow soft beat and a low haze over it so it reads over the junk. It was
+## a saturated cyan-to-green laser with a white-hot core, a runner light, an inner wash and a 1.5 m
+## curtain: the loudest thing on screen. The dim focus outline is the same line in cream.
 
 ## [v10guide] Critic 21 ("Clean the glowing hex" does not glow: by day one thin pale line). The
 ## additive cyan line went white on the pale dusty ground in daylight. The objective's outline now
@@ -28,7 +28,7 @@ const HEIGHT_REFRESH_S: float = 0.6
 const SHADER_CODE: String = """
 shader_type spatial;
 render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
-uniform vec4 tint : source_color = vec4(1.0, 0.72, 0.2, 1.0);
+uniform vec4 tint : source_color = vec4(1.0, 0.7, 0.26, 1.0);
 uniform float alpha = 1.0;
 uniform float energy = 2.1;
 uniform float run = 1.0;
@@ -136,7 +136,7 @@ func _process(delta: float) -> void:
 		_mat.set_shader_parameter("tint", FxPalette.MARK)
 	else:
 		_mat.set_shader_parameter("alpha", strength * _alpha * (0.8 + 0.2 * sin(Time.get_ticks_msec() * 0.0021)))
-		_mat.set_shader_parameter("tint", FxPalette.WORK)
+		_mat.set_shader_parameter("tint", FxPalette.PAY)
 	_mat.set_shader_parameter("run", 0.0)  # [fx] no runner light
 	_label.text = "%d%%" % int(floor(frac * 100.0))
 	_label.visible = show_label
