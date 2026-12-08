@@ -36,7 +36,7 @@ static func run_dev(so: SliceOrbit) -> void:
 	WalkHome._base_state()
 	await _secs(1.0)
 	_check(WalkScreens._input_on(), "play: Lumi takes input")
-	for step: Callable in [_held_across_map, _glim_close, _sled_use, _zoom, _bench_spam, _jump_spam]:
+	for step: Callable in [_held_across_map, _glim_close, _sled_use, _zoom, _bumpers, _bench_spam, _jump_spam]:
 		await _reset()
 		await step.call()
 	print("%s %s" % [TAG, "PASS" if _fails.is_empty() else "FAIL (%d): %s" % [_fails.size(), "; ".join(_fails)]])
@@ -209,11 +209,59 @@ static func _zoom() -> void:
 	cam.distance = d0
 
 
-static func _wheel(b: MouseButton) -> void:
+## Plant tool found (the hotbar has two tools): a bumper tapped picks the next tool, held it
+## zooms the camera (ui/hotbar.gd); Ctrl + wheel still zooms.
+static func _bumpers() -> void:
+	var had: bool = bool(GameState.flags.get("seeds_unlocked", false))
+	GameState.flags["seeds_unlocked"] = true
+	await _secs(0.3)
+	var cam: SphereCam = _so.cam
+	var d0: float = cam.distance
+	var t0: int = int(_p.tool)
+	await _pad_button(JOY_BUTTON_RIGHT_SHOULDER, 0.1)
+	await _secs(0.3)
+	_check(int(_p.tool) != t0 and is_equal_approx(cam.distance, d0), "RB tapped: the next tool (%d -> %d), the camera stays (%.2f)" % [t0, int(_p.tool), cam.distance])
+	await _pad_button(JOY_BUTTON_LEFT_SHOULDER, 0.1)
+	await _secs(0.3)
+	_check(int(_p.tool) == t0, "LB tapped: back to the first tool")
+	await _pad_button(JOY_BUTTON_RIGHT_SHOULDER, 1.2)
+	await _secs(0.3)
+	_check(cam.distance < d0 - 0.3 and int(_p.tool) == t0, "RB held: the camera comes closer, the tool stays (%.2f -> %.2f, tool %d)" % [d0, cam.distance, int(_p.tool)])
+	var d1: float = cam.distance
+	await _pad_button(JOY_BUTTON_LEFT_SHOULDER, 1.2)
+	await _secs(0.3)
+	_check(cam.distance > d1 + 0.3 and int(_p.tool) == t0, "LB held: the camera backs off (%.2f -> %.2f)" % [d1, cam.distance])
+	cam.distance = d0
+	for k: int in 3:
+		_wheel(MOUSE_BUTTON_WHEEL_UP, true)
+		await _tree.process_frame
+	_check(cam.distance < d0 - 0.3 and int(_p.tool) == t0, "Ctrl + wheel: the camera zooms, the tool stays (%.2f -> %.2f)" % [d0, cam.distance])
+	cam.distance = d0
+	GameState.flags["seeds_unlocked"] = had
+	if _p.tool != t0:
+		_p.set_tool(t0)
+
+
+static func _pad_button(b: JoyButton, hold: float) -> void:
+	await _tree.physics_frame
+	for down: bool in [true, false]:
+		var e := InputEventJoypadButton.new()
+		e.button_index = b
+		e.device = 0
+		e.pressed = down
+		e.pressure = 1.0 if down else 0.0
+		Input.parse_input_event(e)
+		Input.flush_buffered_events()
+		if down:
+			await _secs(hold)
+
+
+static func _wheel(b: MouseButton, ctrl: bool = false) -> void:
 	for down: bool in [true, false]:
 		var e := InputEventMouseButton.new()
 		e.button_index = b
 		e.pressed = down
+		e.ctrl_pressed = ctrl
 		e.factor = 1.0
 		e.position = Vector2(480, 270)
 		_tree.root.push_input(e, true)
