@@ -12,6 +12,8 @@ __pycache__/
 /screenshots/**/*.wav
 /screenshots/**/*.ogg
 /screenshots/**/*.mp3
+/screenshots/art_guard/
+/screenshots/check_exit_sound.txt
 /screenshots/autoplay_milestones_*.json
 godot-dl/
 /screenshots/sound_log_summary.json
@@ -20,3 +22,4 @@ godot-dl/
 
 # Translation drafts (docs/LOCALIZATION.md "Filling a content drop"): merged into locale/*.po, never committed
 .l10n_work/
+/.claude/worktrees/
