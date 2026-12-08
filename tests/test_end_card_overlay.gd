@@ -1,6 +1,6 @@
 extends GutTest
-## The end of this release's road on Verdance: the "to be continued" card (ui/to_be_continued.gd,
-## shown by HomewardDirector.maybe_show_tbc once the drive is built). The map (M) and the rocket's
+## The end of this release's road on Verdance: the end card (ui/to_be_continued.gd, shown by
+## HomewardDirector.maybe_show_tbc after the finale, with the six bases awake). The map (M) and the rocket's
 ## list do not pause the game, so the card could come up over them; a key closed the card and gave
 ## Lumi's controls back while the map or the list was still open underneath (Lumi walked off under
 ## the map). The card waits until those screens are closed, and closing it never hands the controls
@@ -27,6 +27,7 @@ func before_all() -> void:
 		await get_tree().process_frame
 	for k: int in 30:
 		await get_tree().physics_frame
+	HomewardDirector.of(_world).set_process(false)  # the test asks for the card itself (its own tick would race it)
 
 
 func after_all() -> void:
@@ -48,16 +49,22 @@ func _input_on() -> bool:
 	return ((_world.get("patch") as Patch).input as PlayerInput).enabled
 
 
-## The state a player is in once the drive is built with the six bases awake: every beat before the
-## card said, the card not seen yet.
+## The state a player is in at the end of the one-planet game (owner, 8 Dec; HomewardDirector
+## maybe_show_tbc): the six bases awake (data/homeward.json planets[0].leave), WREN's call home said,
+## the finale played, the card not seen yet.
 func _ready_for_card() -> void:
 	var tbc: ToBeContinued = HomewardDirector.of(_world).tbc
 	if tbc.is_open:
 		tbc.close_card()
 	GameState.flags.erase(ToBeContinued.seen_flag())
-	Homeward.state()["drive"] = maxi(Homeward.drive(), 5)
-	Homeward.mark_beat(StoryArc.exit_beat(0))
-	Homeward.mark_beat("verdance_drive")
+	# Under GUT the current scene is the runner, not this world, so Homeward.hubs_at_level counts the
+	# saved districts (as tests/test_one_planet_ending.gd's _six_awake).
+	var lh: Vector2i = Homeward.leave_hubs(0)
+	for k: int in range(1, lh.x + 1):
+		GameState.districts[k] = {"hub_level": lh.y}
+	GameState.flags["ending_called"] = true
+	GameState.flags["bloom_finale_seen"] = true
+	assert_true(Homeward.ending_open(), "six bases awake: the ending is on offer")
 	var subs: Subtitles = Subtitles.current
 	if subs and is_instance_valid(subs):
 		subs.clear()
