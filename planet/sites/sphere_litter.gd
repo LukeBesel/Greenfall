@@ -54,7 +54,7 @@ const KINDS: Array = [
 const ITEM_SLOTS: Array[int] = [1, 2, 1, 2, 3, 1, 2, 3, 1]  # the nine tiny-item draws -> bottle, can, tin
 const LOGIC_MESHES: int = 13  # the piece stream still draws among 4 sheets + 9 items
 const SHEET_TILT: float = 0.5  # share of the old tilt a (larger, flatter) sheet keeps
-const GAP_KEEP: float = 0.14  # [a2] share of the pieces drawn between the drifts
+const GAP_KEEP: float = 0.22  # [a2] share of the pieces drawn between the drifts
 const SHEET_LIFT: float = 0.035  # metres: the drawn ground can stand a few cm over the height the carpet is laid on
 var _art: bool = false
 var _litter_mat: ShaderMaterial
@@ -304,7 +304,7 @@ func _compute_cell(c: int) -> Dictionary:
 		var col: Color = _color(rng) if m < 4 else Color.WHITE
 		if _art and m < 4:
 			# [art3] a kind for this spot: paper and cardboard in the drifts, small dark stuff between
-			var drift: float = smoothstep(0.5, 0.64, _grid_h(zg, lx, lz))
+			var drift: float = smoothstep(0.45, 0.6, _grid_h(zg, lx, lz))
 			var pick: float = lr.randf() * lerpf(w_gap, w_drift, drift)
 			var kind: int = KINDS.size() - 1
 			for ki: int in KINDS.size():

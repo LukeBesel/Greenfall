@@ -92,7 +92,7 @@ void fragment() {
 	float biome = floor(st.b * 255.0 / 17.0 + 0.5);
 	float n = dot(tri(tex_rubble, wpos * mix(0.031, 0.002, far_shell), w), vec3(0.33));
 	float dirty = smoothstep(0.38, 0.62, junk + (n - 0.45) * 0.7);
-	vec3 dirt = mix(tri(tex_dirt, p, w), tri(tex_rubble, p * 1.3, w), 0.55) * vec3(0.4, 0.365, 0.33);  // [a2] dark damp grime, as the owner's world target (was 0.6, 0.53, 0.46: pale tan under the noon sun)  // [v1world] grimier (was 0.78, 0.7, 0.62): trashed ground reads dark, as on the flat field
+	vec3 dirt = mix(tri(tex_dirt, p, w), tri(tex_rubble, p * 1.3, w), 0.55) * vec3(0.43, 0.4, 0.37);  // [a2] dark damp grime, as the owner's world target (was 0.6, 0.53, 0.46: pale tan under the noon sun)  // [v1world] grimier (was 0.78, 0.7, 0.62): trashed ground reads dark, as on the flat field
 	// [v1world] Past the litter carpet's reach the junk ground still reads as trash: bags, rust and
 	// paper mottled from the rubble texture (mipmapped, so stable far off), fading in with distance.
 	float far_k = far_shell > 0.5 ? 1.0 : smoothstep(45.0, 95.0, length(VERTEX));

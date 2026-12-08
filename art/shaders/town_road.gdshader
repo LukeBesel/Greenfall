@@ -17,7 +17,7 @@ uniform float tex_scale = 0.22;
 uniform vec3 tint : source_color = vec3(0.3, 0.3, 0.31);
 uniform float paving = 0.0;      // 1: pavement slabs (joints, kerb stones) instead of asphalt
 uniform float wetness = 0.8;
-uniform vec3 film : source_color = vec3(0.13, 0.112, 0.094);  // the dust and grime over an uncleaned stretch
+uniform vec3 film : source_color = vec3(0.15, 0.135, 0.118);  // the dust and grime over an uncleaned stretch
 uniform vec3 pos_seed = vec3(0.0);  // per town: the same street pattern does not repeat from town to town
 
 varying float v_junk;
@@ -99,7 +99,9 @@ void fragment() {
 	float dry = 1.0;
 	// the film over an uncleaned stretch: dust, dried mud, stains; it drinks the water's sheen
 	float fn = vnoise(p * 0.5 + 50.0) * 0.5 + vnoise(p * 2.3) * 0.3 + tl * 0.6;
-	float dirty = smoothstep(0.08, 0.5, v_junk) * smoothstep(0.3, 0.95, fn + v_junk * 0.3);
+	// patchy: dried mud lies in sheets with the surface showing between them, thicker in the gutters
+	float sheet = smoothstep(0.38, 0.62, vnoise(p * 0.21 + 90.0) * 0.6 + vnoise(p * 0.9 + 13.0) * 0.4 + gut * 0.25);
+	float dirty = smoothstep(0.08, 0.5, v_junk) * mix(0.35, 1.0, sheet) * smoothstep(0.3, 0.95, fn + v_junk * 0.3);
 	float stain = smoothstep(0.55, 0.75, vnoise(p * 0.37 + 70.0)) * smoothstep(0.05, 0.3, v_junk);
 	dry = 1.0 - dirty * 0.85;
 	float damp = smoothstep(0.3, 0.75, pn) * wetness;
