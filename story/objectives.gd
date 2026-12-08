@@ -1226,7 +1226,7 @@ func _step_price() -> Dictionary:
 		var fa: Fleet = world.get("fleet")
 		if fa.robot_total() < int(def.get("target", 1)):
 			for rid: String in Economy.robots:
-				if Research.robot_unlocked(rid):
+				if Research.robot_unlocked(rid) and PlanetRobots.allowed_here(rid):  # [planets]
 					return {"cubes": fa.build_cost(rid).to_float(), "parts": fa.build_parts(rid).to_float()}
 	if typ == "robot" and world != null and world.get("fleet") is Fleet and Economy.robots.has(key) and Research.robot_unlocked(key):
 		var fl: Fleet = world.get("fleet")

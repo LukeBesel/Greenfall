@@ -50,6 +50,8 @@ var _fill_node: Node3D
 var _fill: float = 1.0
 var _blink_phase: float = 0.0
 var _seed: float = 0.0
+## [planets] Body script of a later planet's robot (PlanetRobots.body), null for Verdance's crew.
+var _kind: Script = null
 
 const AMBER := Color(1.0, 0.55, 0.12)
 const WARM := Color(1.0, 0.72, 0.25)
@@ -61,7 +63,8 @@ func build(p_type: String, p_look: String) -> void:
 	type_id = p_type
 	look = p_look
 	hover = look == "hover"
-	floats = type_id == "skimmer"
+	floats = type_id == "skimmer" or PlanetRobots.floats(type_id)
+	_kind = PlanetRobots.body(type_id)  # [planets] a later planet's own robot, or the Keeper
 	_fill_node = null
 	for c: Node in get_children():
 		remove_child(c)
@@ -97,11 +100,13 @@ func build(p_type: String, p_look: String) -> void:
 	_body = Node3D.new()
 	add_child(_body)
 	var base_type: String = "scoopie" if type_id in ["seedling", "drip", "multibot"] else type_id
-	if base_type == "skimmer":
+	if _kind != null:
+		_kind.call("build", self)
+	elif base_type == "skimmer":
 		_skim()
 	else:
 		_build_worker(base_type)
-	if type_id != base_type:
+	if type_id != base_type and _kind == null:
 		_job_kit(type_id)
 	_build_beam()
 
@@ -277,24 +282,12 @@ static var _rbox_cache: Dictionary = {}
 
 
 static func _rbox(size: Vector3, radius: float, seg: int = 4) -> ArrayMesh:
+	# [planets] ProcMesh.rounded_box already winds its faces outward; the old extra flip here
+	# turned every rounded box inside out (the Skimmer's deck drew black, its hopper hollow).
 	var key: String = "%s|%.4f|%d" % [size, radius, seg]
-	if _rbox_cache.has(key):
-		return _rbox_cache[key]
-	var src: ArrayMesh = ProcMesh.rounded_box(size, radius, seg)
-	var arr: Array = src.surface_get_arrays(0)
-	for idx: int in [Mesh.ARRAY_VERTEX, Mesh.ARRAY_NORMAL, Mesh.ARRAY_COLOR]:
-		var a = arr[idx]
-		if a == null:
-			continue
-		for t: int in range(0, a.size(), 3):
-			var tmp = a[t + 1]
-			a[t + 1] = a[t + 2]
-			a[t + 2] = tmp
-		arr[idx] = a
-	var out := ArrayMesh.new()
-	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
-	_rbox_cache[key] = out
-	return out
+	if not _rbox_cache.has(key):
+		_rbox_cache[key] = ProcMesh.rounded_box(size, radius, seg)
+	return _rbox_cache[key]
 
 
 func _mi(parent: Node3D, mesh: Mesh, mat: Material, pos: Vector3, rot: Vector3 = Vector3.ZERO, scl: Vector3 = Vector3.ONE) -> MeshInstance3D:
@@ -1271,6 +1264,8 @@ func animate(speed: float, working: bool, delta: float) -> void:
 			_idle_t = 0.0
 			_body.rotation.y = lerpf(_body.rotation.y, 0.0, clampf(delta * 5.0, 0.0, 1.0))
 	_animate_kit_bits(delta)
+	if _kind != null:
+		_kind.call("animate", self, speed, working, delta)
 	for r: Node3D in _rings:
 		r.rotate_object_local(Vector3.UP, float(r.get_meta("spd", 1.0)) * delta * (2.5 if working else 1.0))
 	for f: Node3D in _floaters:

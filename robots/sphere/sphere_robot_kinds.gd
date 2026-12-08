@@ -15,6 +15,12 @@ const PROFILES: Dictionary = {
 	"drip": {"turn": 3.4, "body": 0.35, "tilt": 0.5, "hover": 0.08},     # hover tank
 	"skimmer": {"turn": 2.0, "body": 0.45, "tilt": 0.2, "hover": 0.12},  # floats, drifts round corners
 	"multibot": {"turn": 3.0, "body": 0.45, "tilt": 0.7, "hover": 0.0},
+	# [planets] One robot per later planet (robots/kinds/, data/robots.json "planet").
+	"frost_plow": {"turn": 1.8, "body": 0.6, "tilt": 0.95, "hover": 0.0},   # Rime: low, wide, on tracks; slow, steady turns
+	"sand_sifter": {"turn": 2.6, "body": 0.55, "tilt": 0.85, "hover": 0.0}, # Ochre: soft tyres ride the dunes
+	"dredger": {"turn": 1.6, "body": 0.6, "tilt": 0.15, "hover": 0.14},     # Tidewell: a float, slow to swing round
+	"scrap_cutter": {"turn": 1.5, "body": 0.65, "tilt": 0.95, "hover": 0.0},# Anvil: heavy tracks, the slowest turner
+	"keeper": {"turn": 1.2, "body": 0.45, "tilt": 0.3, "hover": 0.0},       # stays at a base the player has left
 }
 
 

@@ -36,6 +36,8 @@ static func rows(fleet: Fleet, build_at: Callable) -> Array:
 	var tiers_n: int = Economy.robot_tiers.size()
 	for rid: String in Economy.robot_order:
 		var def: Dictionary = Economy.robots[rid]
+		if not PlanetRobots.allowed_here(rid, fleet.count(rid)):
+			continue  # [planets] another planet's own robot: its workbench builds it
 		var name_: String = _tr(str(def.get("name", rid)))
 		var icon: String = str(ROLE_ICON.get(str(def.get("role", "clean")), "star"))
 		var n: int = fleet.count(rid)
