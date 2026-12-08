@@ -836,8 +836,24 @@ func _film_dust(s: Dictionary, u: float) -> void:
 	if str(s["id"]) == "handoff":
 		d *= 1.0 - u
 	(sd as SkyDirector).film_dust = d
+	(sd as SkyDirector).film_sun = _film_sun(sd as SkyDirector) if str(s["set"]) == "world" else 0.0
 	if _replay and (sd as SkyDirector).sphere:
 		(sd as SkyDirector).call("_apply_sphere")  # the game is stopped: its sky does not update itself
+
+
+## [film-gold] Owner's look (style/vibe_old_town.png): a low golden sun through warm dust. The
+## film shows the landing in the hour after dawn (table "film_sun": "time", local 0..1); from the
+## shot "ease_from" on, the sun climbs to the game's own hour, which it reaches on the film's last
+## frame (the game's clock never moved: skipping or watching leave the same sky).
+func _film_sun(sd: SkyDirector) -> float:
+	var fs: Dictionary = _table.get("film_sun", {}) as Dictionary
+	if fs.is_empty() or not sd.sphere:
+		return 0.0
+	var shift: float = (float(fs.get("time", sd.time_of_day)) - sd.time_of_day) * TAU
+	var i0: int = _shot_index(str(fs.get("ease_from", "handoff")))
+	var a: float = float(_shots[maxi(i0, 0)]["t0"])
+	var b: float = float(_shots[-1]["t1"])
+	return shift * (1.0 - eased("inout", clampf((_t - a) / maxf(b - a, 0.1), 0.0, 1.0)))
 
 
 func _enter(i: int, lt: float) -> void:
@@ -2206,7 +2222,8 @@ func _puffs(amount: int, life: float, col: Color, size: float, one_shot: bool) -
 func _ensure_trail() -> void:
 	if _trail and is_instance_valid(_trail):
 		return
-	_trail = _puffs(190, 3.8, Color(0.3, 0.27, 0.25, 0.62), 6.0, false)
+	# [film-gold] A thin warm wisp that thins out fast, not a grey rope of smoke balls (owner: no big smoke).
+	_trail = _puffs(140, 2.0, Color(0.7, 0.55, 0.42, 0.3), 3.4, false)
 	_trail.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
 	_trail.emission_box_extents = Vector3(0.5, 0.5, 0.5)
 	_trail.direction = Vector3.UP
@@ -2217,54 +2234,56 @@ func _ensure_trail() -> void:
 	_trail.emitting = false
 
 
-## The hit: a flash, a ring of dust racing out along the ground, a column thrown up, flying bits.
+## The hit, a held breath let go: a short warm flash, a low skirt of dust that rolls out and
+## settles, a thin puff that is gone in a moment, a few bits. [film-gold] Owner: no big smoke,
+## nothing busy (the column and the flash ball were cut down to a breath).
 func _impact_fx() -> void:
 	var at: Vector3 = _w(POD_POS)
 	var up: Vector3 = _up()
 	var frame := Basis(site_xf.basis.orthonormalized())
-	var ring: CPUParticles3D = _puffs(64, 3.8, Color(0.55, 0.46, 0.37, 0.78), 4.4, true)
+	var ring: CPUParticles3D = _puffs(44, 5.2, Color(0.72, 0.58, 0.44, 0.46), 3.0, true)
 	ring.global_transform = Transform3D(frame, at + up * 0.5)
 	ring.direction = Vector3(1, 0, 0)
 	ring.spread = 180.0
-	ring.flatness = 0.92
-	ring.initial_velocity_min = 5.0
-	ring.initial_velocity_max = 11.0
-	ring.damping_min = 3.2
-	ring.damping_max = 4.4
-	ring.gravity = up * 0.25
+	ring.flatness = 0.97
+	ring.initial_velocity_min = 4.0
+	ring.initial_velocity_max = 8.5
+	ring.damping_min = 2.6
+	ring.damping_max = 3.6
+	ring.gravity = up * 0.04
 	ring.emitting = true
-	var column: CPUParticles3D = _puffs(34, 4.6, Color(0.46, 0.39, 0.32, 0.8), 4.6, true)
+	var column: CPUParticles3D = _puffs(9, 2.0, Color(0.7, 0.58, 0.46, 0.3), 2.2, true)
 	column.global_transform = Transform3D(frame, at + up * 0.8)
 	column.direction = Vector3(0, 1, 0)
 	column.spread = 32.0
-	column.initial_velocity_min = 4.0
-	column.initial_velocity_max = 12.0
+	column.initial_velocity_min = 1.5
+	column.initial_velocity_max = 4.0
 	column.damping_min = 2.2
 	column.damping_max = 3.2
 	column.gravity = -up * 0.4
 	column.emitting = true
 	var flash := MeshInstance3D.new()
 	flash.mesh = ProcMesh.sphere(1.0, 20, 12)
-	var fm: ShaderMaterial = SpaceStage.glow_mat(Color(1.0, 0.82, 0.55), 2.6, 0.95)
+	var fm: ShaderMaterial = SpaceStage.glow_mat(Color(1.0, 0.78, 0.5), 1.5, 0.8)
 	flash.material_override = fm
 	flash.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(flash)
 	_fx_nodes.append(flash)
 	flash.global_position = at + up * 1.0
-	flash.scale = Vector3.ONE * 1.5
+	flash.scale = Vector3.ONE * 0.8
 	var light := OmniLight3D.new()
-	light.light_color = Color(1.0, 0.75, 0.45)
-	light.light_energy = 9.0
-	light.omni_range = 26.0
+	light.light_color = Color(1.0, 0.72, 0.42)
+	light.light_energy = 6.0
+	light.omni_range = 22.0
 	flash.add_child(light)
 	var tw := flash.create_tween().set_parallel(true)
-	tw.tween_property(flash, "scale", Vector3.ONE * 4.5, 0.45).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
-	tw.tween_property(fm, "shader_parameter/strength", 0.0, 0.5).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_SINE)
-	tw.tween_property(light, "light_energy", 0.0, 0.8).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
-	for i: int in 5:
-		var a: float = TAU * i / 5.0
-		Vfx.burst("bits", at + up * 0.5 + frame * Vector3(cos(a), 0, sin(a)) * 1.2, Color(0.4, 0.38, 0.34), 1.0)
-	Vfx.burst("dust", at + up * 0.4, Color(0.6, 0.55, 0.48, 0.8), 1.6)
+	tw.tween_property(flash, "scale", Vector3.ONE * 2.2, 0.28).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+	tw.tween_property(fm, "shader_parameter/strength", 0.0, 0.3).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(light, "light_energy", 0.0, 0.9).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	for i: int in 3:
+		var a: float = TAU * i / 3.0 + 0.4
+		Vfx.burst("bits", at + up * 0.4 + frame * Vector3(cos(a), 0, sin(a)) * 1.2, Color(0.42, 0.38, 0.33), 0.8)
+	Vfx.burst("dust", at + up * 0.3, Color(0.7, 0.6, 0.48, 0.6), 1.2)
 
 
 func _clear_fx() -> void:
@@ -2439,6 +2458,7 @@ func _finish() -> void:
 	var sd: Variant = world.get("sky_director") if world else null
 	if sd is SkyDirector:  # [v10guide] the game's own sky, watched or skipped
 		(sd as SkyDirector).film_dust = 0.0
+		(sd as SkyDirector).film_sun = 0.0
 	_flicker = 0.0
 	if not _replay:
 		GameState.flags["intro_done"] = true
@@ -2454,13 +2474,35 @@ func _finish() -> void:
 	if _handoff_done and not _skipped and not _replay:
 		_apply_end_state()
 		_fade.color.a = 0.0
-		_done()
+		# [film-gold] A calm hand-off: the HUD eases in once the camera has settled, and the guide
+		# (its card, beams and rings start on `finished`) a breath after that, not all at once.
+		_ease_in_hud()
+		get_tree().create_timer(GUIDE_BREATH).timeout.connect(_done)
 		return
 	var tw := create_tween()
 	tw.tween_property(_fade, "color", Color(0, 0, 0, 1), 0.4)
 	tw.tween_callback(_apply_end_state)
 	tw.tween_property(_fade, "color", Color(0, 0, 0, 0), 0.8)
 	tw.tween_callback(_done)
+
+
+## [film-gold] Seconds between the end of the hand-off and the guide's start (watched to the end).
+const GUIDE_BREATH: float = 1.0
+
+
+## The HUD fades up over the game view instead of popping on (its layer is shown at once; a
+## CanvasModulate on its canvas lifts it from clear to full and then goes away).
+func _ease_in_hud() -> void:
+	var hud: Variant = world.get("hud") if world else null
+	if not (hud is CanvasLayer) or not (hud as CanvasLayer).visible:
+		return
+	var cm := CanvasModulate.new()
+	cm.name = "FilmHudFade"
+	cm.color = Color(1, 1, 1, 0)
+	(hud as CanvasLayer).add_child(cm)
+	var tw := cm.create_tween()
+	tw.tween_property(cm, "color", Color(1, 1, 1, 1), 1.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_callback(cm.queue_free)
 
 
 ## Everything the game needs after the film, the same whether it was watched or skipped: the pod
