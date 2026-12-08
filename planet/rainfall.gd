@@ -3,7 +3,8 @@ extends Node3D
 ## Rain comes back to Verdance. The dusty planet has no rain: a shower needs a thick cloud deck
 ## AND clear air where Lumi stands, so it falls on the land that has been cleaned (and, late in
 ## the game, anywhere). Light, straight, quiet rain round the camera, the sun a little dimmer and
-## the far land a little softer while it lasts. Nothing is saved: the cloud cover is (SkyDirector).
+## the far land a little softer while it lasts, and the ground darker with more puddles until it
+## dries. Nothing is saved: the cloud cover is (SkyDirector).
 ##
 ## One call from OrbitLayers: Rainfall.attach(world, sky). Renders and tests: --rain=0..1 holds
 ## the amount, --no-rain turns it off.
@@ -17,12 +18,16 @@ const ALPHA: float = 0.5
 var sky: SkyDirector
 ## 0 dry .. 1 a steady shower. Eased: a shower builds and thins over about 20 s.
 var amount: float = 0.0
+## How wet the ground is from rain, 0..1: soaks in a shower, dries over a few minutes after it.
+var wet: float = 0.0
+var ground: ShaderMaterial  # the near ground (planet/sphere/sphere_ground.gdshader `wetness`)
+var _ground_base: float = 0.85
 var drops: CPUParticles3D
 var _mat: StandardMaterial3D
 var _held: bool = false
 
 
-static func attach(world: Node, p_sky: SkyDirector) -> Rainfall:
+static func attach(world: Node, p_sky: SkyDirector, p_ground: ShaderMaterial = null) -> Rainfall:
 	if DevHooks.has("no-rain"):
 		return null
 	var r := Rainfall.new()
@@ -32,6 +37,9 @@ static func attach(world: Node, p_sky: SkyDirector) -> Rainfall:
 	if DevHooks.has("rain"):
 		r._held = true
 		r.amount = clampf(DevHooks.get_f("rain", 1.0), 0.0, 1.0)
+	r.ground = p_ground
+	if p_ground and p_ground.get_shader_parameter("wetness") != null:
+		r._ground_base = float(p_ground.get_shader_parameter("wetness"))
 	r._build()
 	return r
 
@@ -42,12 +50,24 @@ static func wanted(clouds: float, haze: float) -> float:
 	return smoothstep(0.6, 0.8, clouds) * (1.0 - smoothstep(0.4, 0.7, haze))
 
 
+## The ground's wetness after `delta` s: it soaks toward the shower's strength in about 25 s and
+## dries in about 4 min once the rain thins.
+static func soak(p_wet: float, p_amount: float, delta: float) -> float:
+	if p_amount > p_wet:
+		return move_toward(p_wet, p_amount, delta / 25.0)
+	return move_toward(p_wet, p_amount, delta / 240.0)
+
+
 func _process(delta: float) -> void:
 	if sky == null or drops == null:
 		return
 	if not _held:
 		amount = move_toward(amount, wanted(sky.clouds, sky.haze), delta * 0.05)
 	sky.rain = amount
+	var w0: float = wet
+	wet = amount if _held else soak(wet, amount, delta)
+	if ground and (not is_equal_approx(wet, w0) or _held):  # darker, more puddles; back to the art's own value when dry
+		ground.set_shader_parameter("wetness", lerpf(_ground_base, 1.0, wet))
 	var in_play: bool = sky.fog_scale >= 1.0 and not (sky.space_fn.is_valid() and bool(sky.space_fn.call()))
 	drops.visible = in_play
 	drops.emitting = in_play and amount > 0.03
@@ -56,8 +76,9 @@ func _process(delta: float) -> void:
 	var e: Vector3 = sky.eye_fn.call()
 	drops.global_transform = Transform3D(SphereGrid.frame(e), e + e.normalized() * 2.0)
 	# Lit by the sky it falls from: pale by day, a dim blue at night.
-	var c: Color = Color(0.86, 0.9, 0.95).lerp(Color(0.4, 0.47, 0.62), 1.0 - sky.daylight)
-	_mat.albedo_color = Color(c.r, c.g, c.b, ALPHA * amount)
+	# (Looked at by night: at the day's strength the streaks read as beams of light.)
+	var c: Color = Color(0.86, 0.9, 0.95).lerp(Color(0.36, 0.42, 0.58), 1.0 - sky.daylight)
+	_mat.albedo_color = Color(c.r, c.g, c.b, ALPHA * amount * lerpf(0.7, 1.0, sky.daylight))
 
 
 func _build() -> void:
