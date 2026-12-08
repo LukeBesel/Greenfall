@@ -801,6 +801,15 @@ func show_title(i: int, first: bool = false) -> void:
 		why.add_theme_color_override("font_outline_color", Color(0.03, 0.06, 0.05, 0.85))
 		why.modulate.a = 0.92
 		vb.add_child(why)
+	# A soft dark plate behind the lines: over a bright wall or the day sky the small lines could
+	# not be read (rendered at Signal Heights by day, 8 Dec).
+	var plate := StyleBoxFlat.new()
+	plate.bg_color = Color(0.03, 0.06, 0.05, 0.46)
+	plate.set_corner_radius_all(12)
+	plate.shadow_color = Color(0.03, 0.06, 0.05, 0.3)
+	plate.shadow_size = 18
+	vb.draw.connect(func() -> void: vb.draw_style_box(plate, Rect2(Vector2(-20, -8), vb.size + Vector2(40, 18))))
+	vb.resized.connect(vb.queue_redraw)
 	_layer.get_child(0).add_child(vb)
 	_title = vb
 	fit_title()
