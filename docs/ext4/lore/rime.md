@@ -24,7 +24,7 @@ The yard kept drill sleeves on timber racks with a strip of canvas tied around e
 
 ## Switch House
 
-The valves that sent heat toward the lakes and the export line were worked from the same narrow room. The night operator spent her breaks on the top step, where she could feel the warmth coming through the sill. After the export line was shut, she left a small quilt folded there.
+The operator turned the valves to send heat either toward the lakes or down the export line. The glass over the lake gauge clouded first when the office ordered another export run. From then on a shift could know which way the heat was going by touching the sill inside the door.
 
 ## Drift Halt
 
@@ -32,4 +32,4 @@ Sleds waited here when snow blew across the tracks on the way to the lakes. The 
 
 ## Lake Gauge
 
-The gauge keeper lowered a measuring rod down the same hole every morning to check how much ice the heat line had lost. In the early books the numbers go up and down with the seasons. The last page leaves room for one more winter.
+Before the heat went out, the gauge keeper took two readings every morning, ice thickness below the landing and warm-water depth in the return. When the return stopped flowing, the second number turned into a dash. The keeper kept measuring the first one until the ladder iced over.

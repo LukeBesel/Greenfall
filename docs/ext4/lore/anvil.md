@@ -28,7 +28,7 @@ The towers kept the cooling water moving from the foundry back around to the pum
 
 ## Barge Cut
 
-At low water the loader couldn't get its bucket down into a barge without swinging over the towpath. Someone stationed a child-sized bench on the safe side of the line where the crew could wait between loads. The lead loader sat there to eat his lunch long after the painted warning had worn off.
+Barrow traffic along the towpath had right of way until the loaders put out a white board. In low water the crane had to swing farther out just to put its bucket down in the first hold. The board needed two faces because a crew on the far bank kept trying to wave their loads through under it.
 
 ## The Pour
 
@@ -40,4 +40,4 @@ After the old hall shut, its roof frame gave the neighborhood a sheltered place 
 
 ## Tallstack
 
-The top of the foundry tower caught the sun before any of the roofs at its foot. Children made a game of guessing which rung would light up first on winter mornings. The maintenance crew painted the lowest rung white so you could see where their game started.
+Tallstack was high enough to put half the yard in shadow when the smaller sun came up. The first shift clock stood exactly where that shadow reached. Workers setting their watches stepped out into the light, then came back to punch in at the same cold brick wall.

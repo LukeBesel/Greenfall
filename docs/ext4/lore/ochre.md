@@ -4,11 +4,11 @@ Display names and landmarks follow [the Ochre base draft](https://github.com/Luk
 
 ## Old Haul Depot
 
-Every shift began at the Ore Silo, where a driver pulled a brass number from a board and took whichever truck matched. When the pit stopped paying, the numbers stayed on their hooks. The only gap is OH-7, whose driver took the token with her when she set out on the last run.
+The Ore Silo served as the shift office before the open pit warranted a building of its own. A driver took a brass number off the board for whichever truck was ready. OH-7 is the only number still missing. Returning it was the last thing a driver did after a run.
 
 ## The Fallen Wheel
 
-The bucket wheel stopped halfway through taking a bite out of the first pit. The repair team set up a tea table in the shadow of its rim while they waited for a replacement bearing. By the time the bearing came, there was no repair team to sign for it.
+At first the wheel took the pit down one small step at a time. The day the main bearing failed, the crew dragged the fat part of a cable drum into the shade of the rim and ate there. Over the next month the tea ring on their table got darker while they waited for a part.
 
 ## Spring Terraces
 
@@ -28,8 +28,8 @@ Truck OH-7 came to a stop on the level strip by the road marker. The driver set 
 
 ## Slag Dunes
 
-The smelter dumped its slag leeward of the stack until the ridge grew almost as high as the lower windows. Each fall the wind moved the crest a little farther over the service road. The last crew painted a mark on the stack to show where the road used to meet it.
+The stack stood on a bare rise when it was built. The old smelter tipped its clinker on the sheltered side, and a band of red dust gathered behind each load. After a few dry seasons the service road was high enough to step straight in through the smelter's lower windows.
 
 ## Sun-Glass Flats
 
-The survey mast was set out across a flat crust left by an old spill of fused sand. The crew wore leather over their boot soles and brought their water in felt bags so the glass wouldn't cut them. They left the mast bare at the top for a strip of cloth that showed which way the wind was blowing.
+At dawn the flats still held a little of the heat from the old melt beds. The survey team started early, before the shimmer made the mast impossible to sight from the far marker. The first measurement in the book is usually good. Later ones have question marks in the margin.

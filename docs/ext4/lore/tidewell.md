@@ -8,11 +8,11 @@ The Pan Light told the salt crews when the night landing was open. You could see
 
 ## North Quay
 
-The quay crew planted mangroves in gaps in the old retaining wall. For weeks a radio message asked the next boat to check on them, even after the berths had emptied. The pump's old inspection rail is just high enough now to hold the first row of branches.
+The first mangroves went in during a run of bad pump days, when the quay workers needed something that could hold a bank with its own roots. They made a recording asking the next boat to look in on the plantings. The harbor radio calls it North Quay twice, with the location repeated in case the first part cuts out.
 
 ## Ledger Rig
 
-At the end of each shift someone wrote the weight of the dredge run on the ladder housing in grease pencil. The smaller figures near the bottom record the last loads, once the buckets began bringing up more sand than ore. The crane was left facing the spoil bank.
+The managers at Ledger Rig paid by the load. The bucket crews kept a second tally on the ladder housing for the number of scoops that came up full of nothing but sand. The official total kept going up. The crew's tally tells when the seabed stopped giving them anything worth landing.
 
 ## The Ore Barge
 
@@ -32,7 +32,7 @@ The hill pump fed the highest standpipe on the island. In dry weeks its handle w
 
 ## Old Ferry Dock
 
-The ferry crane loaded sacks and bicycles onto the morning run before the ramp was lowered for passengers. Its operator set the last bike down with one wheel pointing back toward shore. The faded chalk strike on the decking is where she wanted the kickstand to land.
+The ferry crane once carried an entire school outing's bicycles to the upper deck. After that the morning ferry took riders on foot and carried their bikes separately, two to a sling. The hooks still have worn blankets stitched around them from the day the crane started taking paint off the frames.
 
 ## Kelp Shallows
 
@@ -48,4 +48,4 @@ When the pier's seaward end went under, the station's little stack was the last 
 
 ## Far Rig
 
-The last shift left the crane on its rest with the hook high enough for a supply boat to pass underneath. There was a kettle strapped beside the cabin stove and another one lashed to the rail, where the spray had spoiled it. The crew used the rustier one to hold spare bolts.
+Far Rig was a long enough passage that crews spent a week aboard. A boat home was marked on the cabin wall with the departure day, the wind, and a guess at the sea state. Beside the last set of marks someone has penciled the ordinary Friday list, though the day in the margin is Tuesday.
