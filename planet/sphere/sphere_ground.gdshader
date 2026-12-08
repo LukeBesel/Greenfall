@@ -236,7 +236,7 @@ void fragment() {
 		float calm = 1.0 - c;
 		float far_m = far_shell > 0.5 ? 1.0 : smoothstep(70.0, 170.0, length(VERTEX));
 		// Water seen a few hundred metres off is mostly the ocean's (small lakes shrink to slivers):
-		// it takes the sea's bluer body and longer waves (the near lake knows its own; we can't).
+		// it takes the sea's bluer body and full long waves (the near lake knows which it is; we cannot).
 		float sea = smoothstep(140.0, 380.0, length(VERTEX)) * 0.8;
 		float drift = TIME * 0.012;
 		float wpat = vnoise3(wpos * 0.017 + vec3(drift, drift * 0.4, -drift * 0.7)) * 0.65 + vnoise3(wpos * 0.055 + vec3(-drift * 1.6, 0.0, drift * 1.3)) * 0.35;
