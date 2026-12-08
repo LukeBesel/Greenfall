@@ -303,22 +303,35 @@ func region_summary(sm: SiteManager) -> Dictionary:
 		return {}
 	var cells: SphereCells = globe.cells
 	var pc: Vector2i = sm.planet_counts() if sm != null else Vector2i.ZERO
+	var all_r: bool = sm.all_regions_count() if sm != null else false
+	var counts: Callable = func(c: int) -> bool: return sm != null and sm.counts_for_pct(c, all_r)
 	var hubs: Dictionary = {}
 	for u: Dictionary in crew.robots():
 		var h: int = int(u["hub"])
 		if hubs.has(str(h)) or h < 0:
 			continue
-		var list: PackedInt32Array = SphereWork.region(globe.grid, cells, h, crew.rings)
+		var reg: Array = _region_lists(h)
+		var list: PackedInt32Array = reg[0]
 		var dirty: int = 0
 		var du: float = 0.0
 		for c: int in list:
-			if cells.is_dirty(c) and sm != null and sm.counts_for_pct(c):
+			if cells.is_dirty(c) and counts.call(c):
 				dirty += 1
 				du += cells.junk[c] * SphereWork.UNITS_PER_CELL
-		var wu: float = SphereWork.units_left(cells, SphereWork.region_water(globe.grid, cells, h, crew.rings))
-		var steps: Array = SphereWork.clean_steps(cells, list, func(c: int) -> bool: return sm != null and sm.counts_for_pct(c))
-		hubs[str(h)] = [snappedf(SphereWork.units_left(cells, list), 0.01), snappedf(wu, 0.01), dirty, snappedf(du, 0.01), steps]
+		hubs[str(h)] = [snappedf(SphereWork.units_left(cells, list), 0.01), snappedf(SphereWork.units_left(cells, reg[1]), 0.01), dirty,
+			snappedf(du, 0.01), SphereWork.clean_steps(cells, list, counts)]
 	return {"pct": [pc.x, pc.y], "hubs": hubs}
+
+
+## A hub's crew region as [land cells, lake cells] (SphereWork.region / region_water), kept: the
+## grid and the lakes never change, and a save asks every minute.
+var _regions: Dictionary = {}
+
+
+func _region_lists(h: int) -> Array:
+	if not _regions.has(h):
+		_regions[h] = [SphereWork.region(globe.grid, globe.cells, h, crew.rings), SphereWork.region_water(globe.grid, globe.cells, h, crew.rings)]
+	return _regions[h]
 
 
 ## This planet's crews catch up on `play_s` seconds of PLAY they worked while Lumi was on another

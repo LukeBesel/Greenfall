@@ -499,7 +499,7 @@ func planet_fraction() -> float:
 func planet_counts() -> Vector2i:
 	if cells == null:
 		return Vector2i.ZERO
-	var all_regions: bool = _all_regions()
+	var all_regions: bool = all_regions_count()
 	var n: int = 0
 	var ok: int = 0
 	for c: Variant in _region_of:
@@ -517,16 +517,18 @@ func planet_counts() -> Vector2i:
 	return Vector2i(ok, n)
 
 
-## [away] Whether cell c counts for the planet % (planet_counts' rule for one cell).
-func counts_for_pct(c: int) -> bool:
+## [away] Whether cell c counts for the planet % (planet_counts' rule for one cell). `all_regions`:
+## all_regions_count(), read once by a caller that asks for many cells.
+func counts_for_pct(c: int, all_regions: bool) -> bool:
 	if cells == null or not _region_of.has(c):
 		return false
-	if built[int(_region_of[c])] == 0 and not _all_regions():
+	if built[int(_region_of[c])] == 0 and not all_regions:
 		return false
 	return cells.state[c] != 5 and not (cells.flags[c] & SphereCells.F_HUB)
 
 
-func _all_regions() -> bool:
+## data/hub.json far_hub.pct_over "all_regions": every hub region counts, woken or not.
+func all_regions_count() -> bool:
 	return str(Hub.far_cfg().get("pct_over", "built_regions")) == "all_regions"
 
 
