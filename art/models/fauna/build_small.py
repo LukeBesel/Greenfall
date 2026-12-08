@@ -402,7 +402,7 @@ def glossy_eye(name, piv, ec, r, fwd_x):
 
 
 def rabbit_parts():
-	fur, belly, pink = (0.5, 0.44, 0.36), (0.8, 0.77, 0.7), (0.62, 0.48, 0.44)
+	fur, belly, pink = (0.64, 0.57, 0.48), (0.86, 0.83, 0.77), (0.68, 0.54, 0.5)
 	parts = []
 
 	def furc(co, n):
@@ -511,8 +511,8 @@ def fish_parts():
 		if n.y > 0.25:
 			return (1, 1, 1, 1.0)  # back: coat tint
 		if n.y < -0.5:
-			return (0.7, 0.69, 0.62, 0)
-		return (0.5, 0.53, 0.46, 0.55)
+			return (0.8, 0.79, 0.72, 0)
+		return (0.66, 0.68, 0.6, 0.35)
 	body = [fb.ellipsoid(V(0, 0, 0), V(0.036, 0.052, 0.14)), fb.ellipsoid(V(0, -0.006, -0.135), V(0.016, 0.012, 0.012))]
 	parts = [Part("FLEX", V(0, 0, -0.06), body, fishc, voxel=0.004, smooth=6)]
 	fins = []

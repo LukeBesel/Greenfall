@@ -2,7 +2,8 @@
 
 How to look: `tools/fauna_tour.sh OUTDIR` (every animal from the play camera, noon and dusk, a still, a close
 view and a burst of frames, one globe load), `tools/fauna_lineup.tscn` (one model, the game's shader, no globe),
-`tools/fauna_sheet.py` (contact sheets). Boards: `docs/art/fauna_before.jpg`, `docs/art/fauna_stage1.jpg`.
+`tools/fauna_sheet.py` (contact sheets). Boards: `docs/art/fauna_before.jpg` and `fauna_before_play.jpg` (8 Dec, before), `docs/art/fauna_stage1.jpg` (lineup,
+the game's shader) and `fauna_stage1_play.jpg` (play camera and close views in the cleaned start town).
 All renders here are software GL, Low, 960x540: nothing below is evidence about a real GPU.
 
 ## What the first look found (8 Dec, before any change)
@@ -32,6 +33,21 @@ Worst first.
   four-beat lateral walk (hind, then the fore on that side), the fox trots, deer and fox bound. The body sinks as
   a foot takes the weight. Idles are five seconds long: breathing, one shift of weight, one look, one ear flick.
 - Rabbit, fish, robin and frog recoloured to what the animal is; painted catchlights removed.
+
+## Open after stage 1 (seen in the last tour, not fixed yet)
+1. Fish: still read as dark torpedoes as long as the duck, drawn at the surface. Wants a smaller fish, under the
+   surface, seen as a shadow and a flank, never from the side out of the water.
+2. The sleeping cat lies flatter and longer in play than in the lineup (looks stretched): check the blend into
+   Sleep and the pose from the play camera.
+3. Robin breast still the most saturated thing in a frame; frog eyes still large; ducks' speculum is pure blue.
+4. Birds' wings in flight are two paddles; perched and flying birds were not judged this stage (they left the
+   close camera). Heron, rat and bees not seen. Night not rendered.
+5. The ginger cat on sunlit asphalt is still bright; coats may want one more step down once the art direction
+   palette (track A0) exists.
+6. Deer did not spawn in the last run (they need the edge of a level 4+ area): seen in the run before it and in
+   the lineup only. Arrival as land gets clean (who comes first, how the player notices) is not reworked yet.
+7. `tools/fauna_tour.sh`'s close camera loses small animals that move; a rabbit stood "IN A PROP" once in the
+   first run (the prop grid said so; not reproduced).
 
 ## For track G6 (sound), what each animal needs
 - Cat: nothing while it walks or sits. One soft mew when petted (exists). No purr.

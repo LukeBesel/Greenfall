@@ -424,7 +424,7 @@ static func lizard() -> Mesh:
 
 static func frog() -> Mesh:
 	var b := FaunaMesh.new()
-	var skin := Color(0.33, 0.4, 0.2)  # [a6] a pond frog is olive, not signal green
+	var skin := Color(0.45, 0.52, 0.27)  # [a6] a pond frog is olive, not signal green
 	var belly := Color(0.7, 0.69, 0.52)
 	b.ell(Vector3(0, 0.045, 0.0), Vector3(0.05, 0.035, 0.06), skin, 0.4, Vector3(-15, 0, 0), 12, 7, 0.4)
 	b.ell(Vector3(0, 0.035, -0.005), Vector3(0.045, 0.025, 0.055), belly, 0.0)
