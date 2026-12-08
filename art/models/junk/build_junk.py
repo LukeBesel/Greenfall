@@ -1,6 +1,7 @@
 # Builds the junk kit: recognisable trash for the junk field (CRT monitor, open PC case, keyboard,
 # cardboard boxes, a crate of parts, PET bottle, drink can, tarp heap, paper pile, e-waste pile).
 #   python3 art/models/junk/build_junk.py            (the Blender 5.3 Python module; it bakes)
+#   KIT=b python3 ...                                (the colony hardware kit: junk_kit_b.*)
 #   ONLY=crt_monitor,keyboard python3 ...            (a subset, for a quick look)
 #   SIZE=1024 PREVIEW=out.png python3 ...            (atlas size; a Cycles still of the low meshes)
 # Method (studio brief, toggle-studio 02/04): every piece is built twice in code. The HIGH version
@@ -28,6 +29,8 @@ SIZE = int(os.environ.get("SIZE", "2048"))
 ONLY = [s for s in os.environ.get("ONLY", "").split(",") if s]
 PREVIEW = os.environ.get("PREVIEW", "")
 AO_SAMPLES = int(os.environ.get("AO_SAMPLES", "48"))
+KIT = os.environ.get("KIT", "a")  # a: the old-world kit (junk_kit.*), b: colony hardware (junk_kit_b.*)
+OUT = "junk_kit" if KIT == "a" else "junk_kit_" + KIT
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 import addon_utils
@@ -1207,11 +1210,396 @@ def ewaste_pile():
 	return hi, lo, -0.04
 
 
-PIECES = [crt_monitor, pc_case, keyboard, box_open, box_crushed, crate_parts, bottle_pet, can_crushed, tarp_heap, paper_pile, ewaste_pile]
+# ----------------------------------------------------------------------------------------------
+# Kit B: what Verdance's own people threw away. Colony hardware, in the game's material language:
+# off-white hull paint that chips to steel, graphite composite, bare alloy, one ochre marking
+# colour, dark glass. Every part has a job you can read (a handle, a valve, a hinge, a terminal).
+
+def M_HULL():
+	return painted_metal("hull_white", paint=(0.56, 0.55, 0.50), rough=0.5, chips=-0.4)
+def M_HULL_GREY():
+	return painted_metal("hull_grey", paint=(0.30, 0.31, 0.31), rough=0.55, chips=0.2)
+def M_OCHRE():
+	return painted_metal("mark_ochre", paint=(0.55, 0.31, 0.08), rough=0.55, chips=0.8)
+def M_GRAPHITE():
+	return flat("graphite", (0.055, 0.057, 0.062), rough=0.55, var=0.12, bump=0.25)
+def M_SHEATH():
+	return flat("sheath_ochre", (0.42, 0.21, 0.06), rough=0.62, var=0.14, bump=0.1)
+
+
+def pv(name="pv_cell"):
+	"""Photovoltaic glass: blue-black cells, fine silver bus lines, a dust film in patches."""
+	if name in MATS:
+		return MATS[name]
+	m, nt, bsdf = _nodes(name)
+	br = nt.nodes.new("ShaderNodeTexBrick")
+	br.inputs["Scale"].default_value = 7.0
+	br.inputs["Mortar Size"].default_value = 0.012
+	br.offset = 0.0
+	br.inputs["Color1"].default_value = (0, 0, 0, 1)
+	br.inputs["Color2"].default_value = (0, 0, 0, 1)
+	br.inputs["Mortar"].default_value = (1, 1, 1, 1)
+	tc = nt.nodes.new("ShaderNodeTexCoord")
+	nt.links.new(tc.outputs["Object"], br.inputs["Vector"])
+	col = _mix(nt, _ramp(nt, _noise(nt, 3.0, 2.0), 0.3, 0.7), (0.012, 0.022, 0.06), (0.02, 0.035, 0.085))
+	col = _mix(nt, _math(nt, 'MULTIPLY', br.outputs["Color"], 0.8), col, (0.42, 0.43, 0.44))
+	dust = _ramp(nt, _noise(nt, 5.0, 5.0, 0.7), 0.42, 0.8)
+	col = _mix(nt, _math(nt, 'MULTIPLY', dust, 0.6), col, (0.28, 0.25, 0.20))
+	r = _math(nt, 'ADD', _math(nt, 'MULTIPLY', dust, 0.55), 0.08)
+	MATS[name] = _finish(m, nt, bsdf, col, r)
+	return MATS[name]
+
+
+def prism(name, pts, z0, z1, mat=None):
+	"""An upright prism over a 2D outline (counter-clockwise)."""
+	bm = bmesh.new()
+	lo_v = [bm.verts.new((x, y, z0)) for (x, y) in pts]
+	hi_v = [bm.verts.new((x, y, z1)) for (x, y) in pts]
+	n = len(pts)
+	for i in range(n):
+		bm.faces.new((lo_v[i], lo_v[(i + 1) % n], hi_v[(i + 1) % n], hi_v[i]))
+	bm.faces.new(list(reversed(lo_v)))
+	bm.faces.new(hi_v)
+	bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+	return new_obj(name, bm, mat)
+
+
+def ball(name, r, scale, loc, mat=None, sub=3):
+	bm = bmesh.new()
+	bmesh.ops.create_icosphere(bm, subdivisions=sub, radius=r)
+	for v in bm.verts:
+		v.co = Vector((v.co.x * scale[0], v.co.y * scale[1], v.co.z * scale[2]))
+	o = new_obj(name, bm, mat, smooth_angle=60)
+	o.location = loc
+	return o
+
+
+def power_cell():
+	"""A spent energy cell: ribbed graphite body between two hull-white collars, an ochre band, a
+	dead charge window, a carry handle and the terminal on top."""
+	R, H = 0.062, 0.26
+	prof = [(0.0, 0.0), (R - 0.006, 0.0), (R, 0.006), (R, 0.05)]
+	z = 0.05
+	for k in range(7):  # cooling ribs
+		prof += [(R - 0.007, z + 0.003), (R - 0.007, z + 0.011), (R - 0.001, z + 0.014), (R - 0.001, z + 0.019)]
+		z += 0.02
+	prof += [(R, z + 0.004), (R, H - 0.006), (R - 0.006, H), (0.0, H)]
+	body = lathe("cell_body", prof, 24, M_GRAPHITE())
+	body.data.materials.append(M_HULL())
+	body.data.materials.append(M_OCHRE())
+	bm = bmesh.new()
+	bm.from_mesh(body.data)
+	for f in bm.faces:
+		c = f.calc_center_median()
+		if c.z < 0.05 or c.z > 0.196:
+			f.material_index = 1
+		if 0.200 < c.z < 0.222 and abs(f.normal.z) < 0.5:
+			f.material_index = 2
+	bm.to_mesh(body.data)
+	bm.free()
+	hi = [body]
+	# the charge window: a dark glass strip let into the ribs, five dead segments behind it
+	hi.append(box("win", (0.022, 0.008, 0.12), (0, -R + 0.002, 0.12), crt_glass("cell_glass"), 0.002))
+	hi.append(box("win_frame", (0.032, 0.006, 0.13), (0, -R + 0.004, 0.12), M_HULL_GREY(), 0.002))
+	# top: terminal post, a recessed plate, the handle
+	hi.append(cyl("plate", R - 0.014, 0.006, (0, 0, H + 0.002), M_HULL_GREY(), 20))
+	hi.append(cyl("term", 0.014, 0.022, (0.022, 0, H + 0.012), M_ALU(), 12, bevel=0.002))
+	hi.append(cyl("term_nut", 0.019, 0.006, (0.022, 0, H + 0.007), M_STEEL(), 6))
+	pts = [(-0.04, 0.0, H - 0.002), (-0.04, 0.0, H + 0.02), (-0.03, 0.0, H + 0.036), (-0.015, 0.006, H + 0.04), (-0.005, 0.02, H + 0.036), (-0.005, 0.034, H + 0.02), (-0.005, 0.036, H - 0.002)]
+	hi.append(tube("handle", pts, 0.005, M_STEEL(), 8))
+	# a stencilled label plate on the collar
+	hi.append(box("label", (0.05, 0.003, 0.022), (0.0, -R - 0.0005, 0.026), striped("cell_label", (0.50, 0.49, 0.44), (0.10, 0.10, 0.10), 80.0, 0.6, 0, 0.5, 0.35)))
+	lo = lathe("lo", [(0.0, 0.0), (R + 0.001, 0.0), (R + 0.001, H), (R - 0.016, H + 0.002), (R - 0.02, H + 0.04), (0.0, H + 0.04)], 10)
+	return hi, lo, 0.012
+
+
+def coolant_tank():
+	"""A coolant bottle from a machine bay: domed pressure tank, grab bars on two sides, a hand valve
+	with an ochre wheel, a dent where it was thrown."""
+	R, H = 0.105, 0.24
+	prof = [(0.0, 0.0), (R - 0.012, 0.0), (R, 0.012), (R, 0.03), (R - 0.004, 0.034), (R - 0.004, 0.038), (R, 0.042), (R, H - 0.07)]
+	for k in range(1, 7):
+		a = k / 6.0 * math.pi * 0.5
+		prof.append((R * math.cos(a) * 0.98 + 0.002, H - 0.07 + 0.07 * math.sin(a)))
+	prof.append((0.0, H))
+	body = lathe("tank", prof, 28, M_HULL())
+	subdivide(body, 1)
+	bm = bmesh.new()
+	bm.from_mesh(body.data)
+	for v in bm.verts:  # one deep dent on the shoulder, a smaller one low down
+		for (dx, dy, dz, rr, depth) in ((0.07, -0.07, 0.15, 0.06, 0.028), (-0.09, 0.03, 0.07, 0.04, 0.012)):
+			d = (v.co - Vector((dx, dy, dz))).length
+			k = math.exp(-(d / rr) ** 2)
+			v.co -= Vector((dx, dy, 0)).normalized() * depth * k
+	bm.to_mesh(body.data)
+	bm.free()
+	for p in body.data.polygons:
+		p.use_smooth = True
+	hi = [body]
+	hi.append(lathe("band", [(R + 0.0015, 0.088), (R + 0.0015, 0.118)], 28, M_OCHRE()))
+	hi.append(box("plate", (0.06, 0.003, 0.04), (-0.02, -R - 0.0005, 0.065), striped("tank_label", (0.50, 0.49, 0.44), (0.10, 0.10, 0.10), 70.0, 0.6, 2, 0.5, 0.35)))
+	for sx in (-1, 1):  # grab bars hugging the wall
+		x = sx * (R + 0.012)
+		pts = [(sx * (R - 0.002), 0.0, 0.05), (x, 0.0, 0.058), (x, 0.0, 0.10), (x, 0.0, 0.142), (sx * (R - 0.002), 0.0, 0.15)]
+		hi.append(tube("grab%d" % sx, pts, 0.006, M_STEEL(), 8))
+	# valve: neck, body, outlet stub, a spoked hand wheel
+	hi.append(cyl("neck", 0.026, 0.03, (0, 0, H + 0.012), M_STEEL(), 14, bevel=0.003))
+	hi.append(box("valve", (0.04, 0.04, 0.03), (0, 0, H + 0.04), M_ALU(), 0.004))
+	hi.append(cyl("outlet", 0.012, 0.035, (0.03, 0, H + 0.04), M_ALU(), 10, (0, 90, 0)))
+	hi.append(cyl("stem", 0.006, 0.02, (0, 0, H + 0.062), M_STEEL(), 8))
+	wheel = [(math.cos(a) * 0.034, math.sin(a) * 0.034, H + 0.072) for a in [i * math.tau / 10 for i in range(10)]]
+	hi.append(tube("wheel", wheel, 0.005, M_OCHRE(), 8, True))
+	for k in range(3):
+		a = k * math.tau / 3.0
+		hi.append(box("spoke%d" % k, (0.034, 0.006, 0.004), (math.cos(a) * 0.017, math.sin(a) * 0.017, H + 0.072), M_OCHRE(), rot=(0, 0, math.degrees(a))))
+	lo_a = lathe("lo_a", [(0.0, 0.0), (R + 0.001, 0.0), (R + 0.001, H - 0.07), (R * 0.72, H - 0.02), (0.03, H), (0.0, H)], 10)
+	lo_b = cyl("lo_b", 0.04, 0.08, (0, 0, H + 0.04), None, 6)
+	return hi, join("coolant_tank", [lo_a, lo_b]), 0.02
+
+
+def hull_panel():
+	"""A plate torn off a hauler: bowed skin with a rivet line, an ochre stripe, a stencil, one corner
+	curled up where it ripped."""
+	W, D, T = 0.44, 0.30, 0.010
+	def bend(v):
+		x, y = v.x / (W * 0.5), v.y / (D * 0.5)
+		z = 0.035 * (1.0 - x * x) + 0.004
+		c = max(0.0, x - 0.35) * max(0.0, y - 0.2)  # the torn corner lifts
+		return z + 0.14 * c
+	def sheet(name, w, d, t, loc, mat, cuts=14, lift=0.0):
+		o = box(name, (w, d, t), loc, mat)
+		subdivide(o, cuts)
+		bake_xf(o)
+		bm = bmesh.new()
+		bm.from_mesh(o.data)
+		for v in bm.verts:
+			v.co.z += bend(v.co) + lift
+		bm.to_mesh(o.data)
+		bm.free()
+		for p in o.data.polygons:
+			p.use_smooth = True
+		return o
+	hi = [sheet("skin", W, D, T, (0, 0, T * 0.5), M_HULL())]
+	hi.append(sheet("stripe", 0.07, D - 0.004, 0.0015, (-0.10, 0, T + 0.0005), M_OCHRE(), 8))
+	hi.append(sheet("stencil", 0.10, 0.035, 0.0012, (0.06, -0.08, T + 0.0005), striped("panel_stencil", (0.10, 0.10, 0.10), (0.50, 0.49, 0.44), 60.0, 0.6, 0, 0.5, 0.3), 4))
+	for k in range(9):  # rivets along both long edges
+		for sy in (-1, 1):
+			p = Vector((-W * 0.5 + 0.03 + k * (W - 0.06) / 8.0, sy * (D * 0.5 - 0.018), 0))
+			hi.append(cyl("rv", 0.005, 0.004, (p.x, p.y, T + bend(p) + 0.001), M_STEEL(), 8))
+	# a hinge lug still bolted on
+	hi.append(box("lug", (0.05, 0.03, 0.014), (-0.17, -0.11, T + 0.014), M_HULL_GREY(), 0.003))
+	hi.append(cyl("lug_pin", 0.006, 0.06, (-0.17, -0.11, T + 0.024), M_STEEL(), 8, (0, 90, 0)))
+	for o in hi:
+		bake_xf(o)
+	lo = heightcap("hull_panel", hi, 10, 7, floor=0.003)
+	return hi, lo, -0.03
+
+
+def cable_spool():
+	"""A reel of power cable lying on one flange: graphite flanges with a steel hub, ochre-sheathed
+	cable wound on the core, the loose end thrown over the top."""
+	R, H = 0.15, 0.17
+	hi = []
+	for z in (0.008, H - 0.008):
+		hi.append(cyl("flange", R, 0.016, (0, 0, z), M_GRAPHITE(), 28, bevel=0.003))
+	hi.append(cyl("hub", 0.035, 0.012, (0, 0, H + 0.004), M_STEEL(), 16, bevel=0.002))
+	hi.append(cyl("bore", 0.016, 0.014, (0, 0, H + 0.006), flat("bore_dark", (0.02, 0.02, 0.02), 0.8), 12))
+	for k in range(5):  # flange ribs
+		a = k * math.tau / 5.0
+		hi.append(box("frib%d" % k, (R - 0.05, 0.016, 0.006), (math.cos(a) * (R * 0.5 + 0.015), math.sin(a) * (R * 0.5 + 0.015), H + 0.002), M_GRAPHITE(), 0.002, rot=(0, 0, math.degrees(a))))
+	# the wound cable: stacked turns with a little wander
+	rnd = random.Random(3)
+	turns = 9
+	for k in range(turns):
+		z = 0.024 + (k + 0.5) * (H - 0.048) / turns
+		rr = R - 0.03 + rnd.uniform(-0.006, 0.004) - (0.02 if k > 6 else 0.0)
+		pts = [(math.cos(a) * rr, math.sin(a) * rr, z + 0.002 * math.sin(a * 3 + k)) for a in [i * math.tau / 14 for i in range(14)]]
+		hi.append(tube("turn%d" % k, pts, 0.0085, M_SHEATH(), 8, True))
+	hi.append(cyl("core", R - 0.045, H - 0.03, (0, 0, H * 0.5), M_RUBBER(), 16))
+	# the loose end: up over the top flange, ending in a plug
+	pts = [(R - 0.03, 0.0, H - 0.03), (R + 0.004, 0.02, H - 0.012), (R - 0.01, 0.05, H + 0.009), (0.09, 0.08, H + 0.009), (0.03, 0.10, H + 0.009), (-0.04, 0.085, H + 0.009), (-0.08, 0.04, H + 0.009)]
+	hi.append(tube("loose", pts, 0.0085, M_SHEATH(), 8))
+	hi.append(cyl("plug", 0.013, 0.04, (-0.09, 0.025, H + 0.011), M_HULL_GREY(), 10, (90, 0, 28)))
+	lo = lathe("lo", [(0.0, 0.0), (R, 0.0), (R, 0.018), (R - 0.022, 0.022), (R - 0.022, H - 0.022), (R, H - 0.018), (R, H + 0.002), (0.04, H + 0.012), (0.0, H + 0.012)], 12)
+	return hi, lo, 0.02
+
+
+def solar_shard():
+	"""A broken piece of a sun panel: blue-black cells under cracked glass, the alloy frame left on
+	two sides, the junction box and a tail of cable."""
+	T = 0.022
+	outline = [(-0.22, -0.15), (0.20, -0.15), (0.22, -0.02), (0.10, 0.06), (0.03, 0.15), (-0.22, 0.15)]
+	inner = [(-0.205, -0.135), (0.195, -0.135), (0.212, -0.022), (0.094, 0.052), (0.024, 0.142), (-0.205, 0.142)]
+	hi = [prism("back", outline, 0.0, T - 0.004, M_HULL_GREY())]
+	hi.append(prism("cells", inner, T - 0.004, T - 0.001, pv()))
+	# frame on the two whole sides
+	hi.append(box("fr_a", (0.44, 0.016, T + 0.004), (-0.005, -0.15, (T + 0.004) * 0.5), M_ALU(), 0.002))
+	hi.append(box("fr_b", (0.016, 0.30, T + 0.004), (-0.22, 0.0, (T + 0.004) * 0.5), M_ALU(), 0.002))
+	# cracks from the impact point, as pale lines in the glass
+	glass_white = flat("crack", (0.50, 0.52, 0.52), 0.7, var=0.05)
+	rnd = random.Random(9)
+	cx, cy = 0.08, -0.02
+	for k in range(9):
+		a = k * math.tau / 9.0 + rnd.uniform(-0.2, 0.2)
+		ln = rnd.uniform(0.05, 0.16)
+		mx, my = cx + math.cos(a) * ln * 0.5, cy + math.sin(a) * ln * 0.5
+		if abs(mx) < 0.19 and abs(my) < 0.12 and not (mx > 0.05 and my > 0.02):
+			hi.append(box("crk%d" % k, (ln, 0.0016, 0.001), (mx, my, T - 0.0005), glass_white, rot=(0, 0, math.degrees(a))))
+	hi.append(cyl("hit", 0.012, 0.001, (cx, cy, T - 0.0005), glass_white, 9))
+	# junction box and cable on the whole corner
+	hi.append(box("jbox", (0.07, 0.05, 0.016), (-0.15, 0.09, T + 0.007), M_GRAPHITE(), 0.003))
+	pts = [(-0.115, 0.09, T + 0.006), (-0.08, 0.10, T + 0.005), (-0.05, 0.085, T + 0.004), (-0.03, 0.10, T + 0.004), (-0.01, 0.12, T + 0.004)]
+	hi.append(tube("tail", pts, 0.004, M_RUBBER(), 6))
+	lo_a = prism("lo_a", [(x * 1.01, y * 1.01) for (x, y) in outline], 0.0, T + 0.002)
+	lo_b = box("lo_b", (0.072, 0.052, 0.018), (-0.15, 0.09, T + 0.008))
+	return hi, join("solar_shard", [lo_a, lo_b]), 0.008
+
+
+def drone_shell():
+	"""A courier drone that came down: hull-white pod with a dark lens, graphite arms, three ducted
+	rotors left (the fourth arm snapped), an ochre tail number band."""
+	hi = []
+	hi.append(ball("pod", 0.5, (0.30, 0.22, 0.11), (0, 0, 0.062), M_HULL(), 4))
+	hi.append(ball("pod_top", 0.5, (0.17, 0.13, 0.06), (0, 0.02, 0.10), M_HULL_GREY(), 3))
+	hi.append(box("band", (0.03, 0.2, 0.004), (0.05, 0.0, 0.113), M_OCHRE(), 0.001, rot=(0, 6, 0)))
+	hi.append(cyl("lens_ring", 0.03, 0.02, (0, -0.105, 0.06), M_GRAPHITE(), 14, (90, 0, 0), bevel=0.002))
+	hi.append(cyl("lens", 0.021, 0.022, (0, -0.108, 0.06), crt_glass("lens_glass"), 14, (90, 0, 0)))
+	hi.append(box("skid_l", (0.012, 0.16, 0.012), (-0.07, 0, 0.006), M_GRAPHITE(), 0.003))
+	hi.append(box("skid_r", (0.012, 0.16, 0.012), (0.07, 0, 0.006), M_GRAPHITE(), 0.003))
+	arms = ((-1, -1, True), (1, -1, True), (-1, 1, True), (1, 1, False))
+	for (sx, sy, whole) in arms:
+		a = math.atan2(sy * 0.15, sx * 0.19)
+		ln = 0.12 if whole else 0.05
+		ax, ay = sx * 0.13, sy * 0.10
+		hi.append(box("arm", (ln, 0.024, 0.016), (ax + math.cos(a) * ln * 0.4, ay + math.sin(a) * ln * 0.4, 0.06), M_GRAPHITE(), 0.003, rot=(0, 0, math.degrees(a))))
+		if not whole:
+			hi.append(tube("wire", [(ax + math.cos(a) * 0.05, ay + math.sin(a) * 0.05, 0.06), (ax + math.cos(a) * 0.08, ay + math.sin(a) * 0.075, 0.045), (ax + math.cos(a) * 0.085, ay + math.sin(a) * 0.10, 0.012)], 0.003, M_SHEATH(), 6))
+			continue
+		rx, ry = sx * 0.215, sy * 0.165
+		hi.append(cyl("duct", 0.07, 0.03, (rx, ry, 0.06), M_HULL_GREY(), 20, bevel=0.003))
+		hi.append(cyl("duct_in", 0.06, 0.004, (rx, ry, 0.0745), flat("duct_dark", (0.025, 0.025, 0.028), 0.7), 18))
+		hi.append(cyl("hubcap", 0.014, 0.012, (rx, ry, 0.08), M_ALU(), 10, bevel=0.002))
+		for b in range(3):
+			ba = b * math.tau / 3.0 + sx + sy
+			hi.append(box("blade", (0.05, 0.012, 0.002), (rx + math.cos(ba) * 0.032, ry + math.sin(ba) * 0.032, 0.078), M_GRAPHITE(), rot=(8, 0, math.degrees(ba))))
+	# low: the pod, the three ducts and the four arms as plain solids (a height grid lost the arms)
+	lo = [ball("lo_pod", 0.5, (0.31, 0.23, 0.135), (0, 0.004, 0.066), None, 2)]
+	for (sx, sy, whole) in arms:
+		a = math.atan2(sy * 0.15, sx * 0.19)
+		ln = 0.13 if whole else 0.06
+		lo.append(box("lo_arm", (ln, 0.028, 0.02), (sx * 0.13 + math.cos(a) * ln * 0.4, sy * 0.10 + math.sin(a) * ln * 0.4, 0.06), rot=(0, 0, math.degrees(a))))
+		if whole:
+			lo.append(cyl("lo_duct", 0.072, 0.036, (sx * 0.215, sy * 0.165, 0.063), None, 8))
+	return hi, join("drone_shell", lo), 0.016
+
+
+def servo_arm():
+	"""A machine arm broken off at the shoulder: two joint drums, hull-white beams, a bare piston,
+	a two-finger gripper, the feed cable still clipped on."""
+	hi = []
+	j0, j1, tip = Vector((-0.20, -0.04, 0)), Vector((0.02, 0.05, 0)), Vector((0.19, -0.06, 0))
+	def beam(name, a, b, w, h, mat, z):
+		d = b - a
+		return box(name, (d.length, w, h), ((a.x + b.x) * 0.5, (a.y + b.y) * 0.5, z), mat, 0.006, rot=(0, 0, math.degrees(math.atan2(d.y, d.x))))
+	hi.append(beam("upper", j0, j1, 0.06, 0.05, M_HULL(), 0.035))
+	hi.append(beam("fore", j1, tip, 0.045, 0.04, M_HULL(), 0.03))
+	for k, (p, r, h) in enumerate(((j0, 0.055, 0.08), (j1, 0.045, 0.07))):
+		hi.append(cyl("drum%d" % k, r, h, (p.x, p.y, h * 0.5), M_GRAPHITE(), 20, bevel=0.004))
+		hi.append(cyl("cap%d" % k, r * 0.6, 0.008, (p.x, p.y, h + 0.003), M_ALU(), 14, bevel=0.002))
+		for b in range(5):
+			a = b * math.tau / 5.0
+			hi.append(cyl("bolt", 0.005, 0.005, (p.x + math.cos(a) * r * 0.8, p.y + math.sin(a) * r * 0.8, h + 0.002), M_STEEL(), 6))
+	# the torn shoulder plate
+	hi.append(box("mount", (0.02, 0.11, 0.07), (j0.x - 0.06, j0.y, 0.035), M_HULL_GREY(), 0.004, rot=(0, 0, 12)))
+	# piston alongside the upper beam
+	d = (j1 - j0).normalized()
+	nrm = Vector((-d.y, d.x, 0))
+	pa, pb = j0 + d * 0.05 + nrm * 0.05, j0 + d * 0.15 + nrm * 0.05
+	ang = math.degrees(math.atan2(d.y, d.x))
+	hi.append(cyl("pist", 0.014, 0.10, ((pa.x + pb.x) * 0.5, (pa.y + pb.y) * 0.5, 0.05), M_ALU(), 12, (0, 90, ang), bevel=0.002))
+	pc = pb + d * 0.05
+	hi.append(cyl("rod", 0.006, 0.09, (pc.x, pc.y, 0.05), M_STEEL(), 8, (0, 90, ang)))
+	# stripe and stencil
+	mid = (j0 + j1) * 0.5
+	hi.append(box("stripe", (0.03, 0.062, 0.002), (mid.x, mid.y, 0.0605), M_OCHRE(), rot=(0, 0, ang)))
+	# gripper: palm and two fingers
+	d2 = (tip - j1).normalized()
+	a2 = math.degrees(math.atan2(d2.y, d2.x))
+	hi.append(box("palm", (0.04, 0.07, 0.045), (tip.x, tip.y, 0.03), M_GRAPHITE(), 0.005, rot=(0, 0, a2)))
+	n2 = Vector((-d2.y, d2.x, 0))
+	for s in (-1, 1):
+		c = tip + d2 * 0.05 + n2 * (0.026 * s)
+		hi.append(box("finger%d" % s, (0.075, 0.014, 0.03), (c.x, c.y, 0.028), M_STEEL(), 0.003, rot=(0, 0, a2 - 12 * s), taper=None))
+		hi.append(box("pad%d" % s, (0.03, 0.006, 0.024), (c.x + d2.x * 0.02 - n2.x * 0.008 * s, c.y + d2.y * 0.02 - n2.y * 0.008 * s, 0.028), M_RUBBER(), rot=(0, 0, a2 - 12 * s)))
+	# feed cable clipped along the forearm
+	pts = []
+	for i in range(7):
+		t = i / 6.0
+		p = j1 + (tip - j1) * t - n2 * 0.03
+		pts.append((p.x, p.y, 0.03 + 0.012 * math.sin(t * 9.0)))
+	hi.append(tube("feed", pts, 0.005, M_SHEATH(), 6))
+	for o in hi:
+		bake_xf(o)
+	lo = heightcap("servo_arm", hi, 20, 10, floor=0.004)
+	return hi, lo, -0.04
+
+
+def work_helmet():
+	"""A ground crew helmet: hull-white shell with an ochre crest stripe, a cracked dark visor, a
+	graphite neck ring, the comms pods on the sides."""
+	R = 0.125
+	dome = ball("dome", R, (0.92, 1.05, 1.0), (0, 0, 0.0), M_HULL(), 4)
+	dome.data.materials.append(crt_glass("visor_glass"))
+	dome.data.materials.append(M_OCHRE())
+	bm = bmesh.new()
+	bm.from_mesh(dome.data)
+	for f in [f for f in bm.faces if f.calc_center_median().z < -0.035]:
+		bm.faces.remove(f)
+	for f in bm.faces:
+		c = f.calc_center_median()
+		if c.y < -0.035 and -0.02 < c.z < 0.06 and abs(c.x) < 0.095:
+			f.material_index = 1
+		elif abs(c.x) < 0.014 and c.z > 0.05:
+			f.material_index = 2
+	for v in bm.verts:
+		v.co.z += 0.045
+	bm.to_mesh(dome.data)
+	bm.free()
+	hi = [dome]
+	hi.append(cyl("ring", R * 0.9, 0.03, (0, 0.004, 0.015), M_GRAPHITE(), 24, bevel=0.004))
+	# visor frame: a brow bar over the glass
+	brow = [(math.sin(a) * R * 0.95, -math.cos(a) * R * 1.07, 0.108) for a in [(-0.85 + i * 0.283) for i in range(7)]]
+	hi.append(tube("brow", brow, 0.006, M_HULL_GREY(), 6))
+	for sx in (-1, 1):
+		hi.append(cyl("pod%d" % sx, 0.03, 0.022, (sx * R * 0.92, 0.01, 0.07), M_HULL_GREY(), 14, (0, 90, 0), bevel=0.003))
+		hi.append(cyl("podcap%d" % sx, 0.016, 0.006, (sx * (R * 0.92 + 0.012), 0.01, 0.07), M_ALU(), 10, (0, 90, 0)))
+	# the crack across the visor
+	crack = flat("crack", (0.50, 0.52, 0.52), 0.7, var=0.05)
+	pts = [(-0.05, -R * 1.02, 0.10), (-0.02, -R * 1.058, 0.085), (0.0, -R * 1.062, 0.07), (0.035, -R * 1.045, 0.06), (0.05, -R * 1.0, 0.04)]
+	hi.append(tube("crack", pts, 0.0012, crack, 4))
+	lo_a = lathe("lo_a", [(0.0, 0.0), (R * 0.93, 0.0), (R * 0.95, 0.03), (R * 1.0, 0.06), (R * 0.93, 0.105), (R * 0.72, 0.145), (R * 0.38, 0.168), (0.0, 0.174)], 12)
+	bm = bmesh.new()
+	bm.from_mesh(lo_a.data)
+	for v in bm.verts:
+		v.co.x *= 0.95
+		v.co.y *= 1.07
+	bm.to_mesh(lo_a.data)
+	bm.free()
+	lo_b = cyl("lo_b", 0.032, R * 1.9 + 0.03, (0, 0.01, 0.07), None, 6, (0, 90, 0))
+	return hi, join("work_helmet", [lo_a, lo_b]), 0.02
+
+
+KITS = {
+	"a": [crt_monitor, pc_case, keyboard, box_open, box_crushed, crate_parts, bottle_pet, can_crushed, tarp_heap, paper_pile, ewaste_pile],
+	"b": [power_cell, coolant_tank, hull_panel, cable_spool, solar_shard, drone_shell, servo_arm, work_helmet],
+}
+PIECES = KITS[KIT]
 # Texel share: small things get more of the atlas than their area (they are seen as close as big ones).
-UV_BOOST = {"bottle_pet": 2.2, "can_crushed": 2.6, "keyboard": 1.5, "paper_pile": 1.1, "ewaste_pile": 1.3, "tarp_heap": 0.75, "box_crushed": 0.85}
+UV_BOOST = {"bottle_pet": 2.2, "can_crushed": 2.6, "keyboard": 1.5, "paper_pile": 1.1, "ewaste_pile": 1.3, "tarp_heap": 0.75, "box_crushed": 0.85,
+	"power_cell": 1.5, "work_helmet": 1.3, "solar_shard": 1.2, "servo_arm": 1.2}
 # LOD1 triangle share of LOD0
-LOD1 = {"crt_monitor": 0.3, "pc_case": 0.35, "keyboard": 0.35, "box_open": 0.5, "box_crushed": 0.3, "crate_parts": 0.45, "bottle_pet": 0.35, "can_crushed": 0.4, "tarp_heap": 0.25, "paper_pile": 0.25, "ewaste_pile": 0.22}
+LOD1 = {"crt_monitor": 0.3, "pc_case": 0.35, "keyboard": 0.35, "box_open": 0.5, "box_crushed": 0.3, "crate_parts": 0.45, "bottle_pet": 0.35, "can_crushed": 0.4, "tarp_heap": 0.25, "paper_pile": 0.25, "ewaste_pile": 0.22,
+	"power_cell": 0.45, "coolant_tank": 0.45, "hull_panel": 0.3, "cable_spool": 0.45, "solar_shard": 0.6, "drone_shell": 0.25, "servo_arm": 0.25, "work_helmet": 0.4}
 
 
 # ----------------------------------------------------------------------------------------------
@@ -1384,10 +1772,10 @@ print("[junk] texels with no surface under them (filled as dirt): %.2f%%" % (100
 # Cavity shading (04: multiplied into the colour so it reads in shade and under flat ambient).
 cav = np.clip((ao - 0.15) / 0.75, 0.0, 1.0) ** 0.8
 albedo = col * (0.42 + 0.58 * cav)
-img_albedo = save("junk_kit_albedo", albedo, False)  # the image is sRGB: Blender encodes linear floats on save
+img_albedo = save(OUT + "_albedo", albedo, False)  # the image is sRGB: Blender encodes linear floats on save
 orm = np.concatenate([np.clip(ao, 0, 1) ** 0.7, rough_px[:, :, :1], metal_px[:, :, :1]], axis=2)
-img_orm = save("junk_kit_orm", orm, True)
-img_nrm = save("junk_kit_normal", nrm_px, True)
+img_orm = save(OUT + "_orm", orm, True)
+img_nrm = save(OUT + "_normal", nrm_px, True)
 
 # LODs and export
 exports = []
@@ -1468,6 +1856,10 @@ if not ONLY:
 		o.data.materials.clear()
 		o.hide_render = False
 	select_only(*exports)
-	bpy.ops.export_scene.gltf(filepath=os.path.join(HERE, "junk_kit.glb"), export_format='GLB', use_selection=True, export_apply=True,
+	bpy.ops.export_scene.gltf(filepath=os.path.join(HERE, OUT + ".glb"), export_format='GLB', use_selection=True, export_apply=True,
 		export_materials='NONE', export_normals=True, export_tangents=False, export_texcoords=True, export_yup=True)
+	# no primitive without a material (Godot would draw it default white; tools/art_guard.sh checks)
+	sys.path.insert(0, HERE)
+	import glb_material
+	print("[junk] placeholder material on %d primitives" % glb_material.patch(os.path.join(HERE, OUT + ".glb")))
 	print("[junk] wrote junk_kit.glb with %d meshes" % len(exports))
