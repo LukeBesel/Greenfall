@@ -276,6 +276,13 @@ func _process(delta: float) -> void:
 						_warm.queue_free()
 						_warm = null
 					print("[loader] ready in %d ms, longest frame %.0f ms (ending in stage %s) (%s)" % [Time.get_ticks_msec() - _shown_ms, max_stall_ms, ["idle", "load", "pre-build", "warm-up", "fade", "switch", "build"][_stall_stage], _path])
+					if DevHooks.has("world-hash"):  # [perf] tools/world_hash.gd (--world-hash-late=S: again S s later)
+						load("res://tools/world_hash.gd").dump(get_tree().current_scene)
+						if DevHooks.has("world-hash-late"):
+							var sc: Node = get_tree().current_scene
+							get_tree().create_timer(DevHooks.get_f("world-hash-late", 15.0)).timeout.connect(func() -> void:
+								if is_instance_valid(sc):
+									load("res://tools/world_hash.gd").dump(sc, "_late"))
 					if BuildBudget.lap_on:  # [v5load]
 						print("[loader] longest frame by main-thread CPU time: %.0f ms (stage %s); longest build slice %.0f ms at %s" % [_max_cpu_us / 1000.0, ["idle", "load", "pre-build", "warm-up", "fade", "switch", "build"][_cpu_stage], BuildBudget.longest_cpu_us / 1000.0, BuildBudget.longest_cpu_at])
 		4:
