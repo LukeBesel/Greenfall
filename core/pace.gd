@@ -320,7 +320,7 @@ static func dump_compartment(patch: Node3D, at: Vector3, into: Object = null) ->
 	Vfx.burst("sparkle", at + up * 0.25, Color(1.0, 0.82, 0.4), 1.4)
 	Vfx.ring(at - up * 0.75, 1.5, Color(1.0, 0.8, 0.35, 0.85), 0.55)
 	if paid > 0.0:
-		Vfx.float_text(at + up * 0.6, TranslationServer.translate("+%s cubes") % Settings.fmt(BigNum.from_float(paid)), Color(1.0, 0.86, 0.45), 0.6, 1.0)
+		Vfx.float_text(at + up * 0.6, Currencies.local_amount(paid, "", true), Color(1.0, 0.86, 0.45), 0.6, 1.0)
 		CoinFlight.fly(at, paid)
 	return paid
 

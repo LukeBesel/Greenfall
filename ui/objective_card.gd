@@ -331,7 +331,7 @@ static func picture_of(def: Dictionary) -> String:
 		"hex_level":
 			return "sprout"
 		"earned":
-			return "cube"
+			return Currencies.local_icon()  # [planets-money] the planet's money (Verdance: the cube)
 	return str(KEY_PICS.get(key, "star"))
 
 

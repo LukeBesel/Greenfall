@@ -1,0 +1,183 @@
+extends GutTest
+## [planets-money] Each planet has its own money. Every planet is its own world save, so the
+## "cubes" balance already is that planet's money; only what the player sees changes by planet
+## (data/currencies.json "local", core/currencies.gd local_def): Verdance Cubes, Ochre Glass,
+## Tidewell Salt, Rime Ice, Anvil Ingots. The id stays "cubes" everywhere.
+
+const WANT: Dictionary = {
+	"verdance": {"name": "Cubes", "short": "CUBES", "unit": "cubes", "icon": "cube", "color": "#f4ecd8"},
+	"ochre": {"name": "Glass", "short": "GLASS", "unit": "glass", "icon": "glass", "color": "#e3a857"},
+	"tidewell": {"name": "Salt", "short": "SALT", "unit": "salt", "icon": "salt", "color": "#e2eef6"},
+	"rime": {"name": "Ice", "short": "ICE", "unit": "ice", "icon": "ice", "color": "#a9d4ee"},
+	"anvil": {"name": "Ingots", "short": "INGOTS", "unit": "ingots", "icon": "ingot", "color": "#b9a89a"},
+}
+
+var _locale: String
+var _planet: String
+var _profile: Dictionary
+
+
+func before_each() -> void:
+	_locale = TranslationServer.get_locale()
+	_planet = PlanetCfg.current
+	_profile = CradleMode.profile
+	TranslationServer.set_locale("en")
+
+
+func after_each() -> void:
+	TranslationServer.set_locale(_locale)
+	PlanetCfg.current = _planet
+	CradleMode.profile = _profile
+
+
+func test_each_planet_has_its_own_name_icon_and_colour() -> void:
+	for pid: String in WANT:
+		var w: Dictionary = WANT[pid]
+		assert_eq(Currencies.local_name(pid), str(w["name"]), "%s name" % pid)
+		assert_eq(Currencies.local_unit(pid), str(w["unit"]), "%s word" % pid)
+		assert_eq(Currencies.local_icon(pid), str(w["icon"]), "%s icon" % pid)
+		assert_eq(Currencies.local_color(pid), Color.html(str(w["color"])), "%s colour" % pid)
+		assert_eq(str(Currencies.local_def(pid).get("short", "")), str(w["short"]), "%s short name" % pid)
+		assert_ne(str(Currencies.local_def(pid).get("desc", "")), "", "%s has a desc" % pid)
+		# The hook everything reads through (display_name, short_name, icon, CurrencyIcon.tint).
+		PlanetCfg.current = pid
+		assert_eq(Currencies.display_name("cubes"), str(w["name"]), "%s: display_name follows the planet" % pid)
+		assert_eq(Currencies.short_name("cubes"), str(w["short"]), "%s: short_name follows the planet" % pid)
+		assert_eq(Currencies.icon("cubes"), str(w["icon"]), "%s: icon follows the planet" % pid)
+		assert_eq(CurrencyIcon.tint("cubes"), Color.html(str(w["color"])), "%s: the icon colour follows the planet" % pid)
+		assert_eq(Currencies.local_is_cubes(), pid == "verdance")
+
+
+func test_every_system_planet_is_covered_and_the_names_differ() -> void:
+	var seen: Dictionary = {}
+	for p: Dictionary in Homeward.planets():
+		var pid: String = str(p.get("id", ""))
+		assert_true(WANT.has(pid), "planet %s has a money in this test" % pid)
+		var nm: String = Currencies.local_name(pid)
+		assert_false(seen.has(nm), "%s's money is its own (%s)" % [pid, nm])
+		seen[nm] = true
+
+
+func test_every_money_icon_is_drawn_by_hud_icons() -> void:
+	var src: String = FileAccess.get_file_as_string("res://ui/hud_icons.gd")
+	for pid: String in WANT:
+		var kind: String = Currencies.local_icon(pid)
+		assert_true(src.contains("\"%s\":" % kind), "HudIcons draws '%s' (not the fallback ring)" % kind)
+
+
+func test_salt_reads_different_from_cubes_on_the_hud() -> void:
+	var cream: Color = Currencies.local_color("verdance")
+	var salt: Color = Currencies.local_color("tidewell")
+	# Cubes' cream is warm (red over blue), Salt is cool (blue over red), and they sit apart.
+	assert_gt(cream.r - cream.b, 0.05)
+	assert_gt(salt.b - salt.r, 0.05)
+	assert_gt(Vector3(cream.r - salt.r, cream.g - salt.g, cream.b - salt.b).length(), 0.12)
+	var hud_cubes: Color = UITheme.CREAM.lerp(UITheme.GOLD, 0.35)  # the HUD's resting cube (ui/currency_cluster.gd)
+	assert_gt(Vector3(hud_cubes.r - salt.r, hud_cubes.g - salt.g, hud_cubes.b - salt.b).length(), 0.2)
+	assert_ne(Currencies.local_icon("tidewell"), Currencies.local_icon("verdance"))
+
+
+func test_amount_text_uses_the_planet_word_and_plural() -> void:
+	assert_eq(L10nFmt.amount("cubes", 12.0, false, "ochre"), "12 glass")
+	assert_eq(L10nFmt.amount("cubes", 1.0, false, "ochre"), "1 glass")
+	assert_eq(L10nFmt.amount("cubes", 3.0, false, "tidewell"), "3 salt")
+	assert_eq(L10nFmt.amount("cubes", 7.0, true, "rime"), "+7 ice")
+	assert_eq(L10nFmt.amount("cubes", 1.0, false, "anvil"), "1 ingot")
+	assert_eq(L10nFmt.amount("cubes", 2.0, false, "anvil"), "2 ingots")
+	assert_eq(L10nFmt.amount("cubes", 2.0, false, "verdance"), "2 cubes")
+	assert_eq(L10nFmt.reward("cubes", 1, "anvil"), "+1 ingot")
+	assert_eq(L10nFmt.reward("cubes", 5, "rime"), "+5 ice")
+	assert_eq(Currencies.local_amount(40.0, "tidewell"), "40 salt")
+	# The current planet: costs, balances and rewards in its money; parts and seeds unchanged.
+	PlanetCfg.current = "ochre"
+	assert_eq(Currencies.amount_text("cubes", 4.2), "5 glass", "costs round up")
+	assert_eq(Currencies.cost_text({"cubes": 1500, "parts": 40}), "%s glass  ·  40 parts" % Settings.fmt(BigNum.from_float(1500)))
+	assert_eq(L10nFmt.rewards({"cubes": 25, "parts": 1}), "+25 glass  +1 part")
+	assert_eq(Homeward.cost_text({"cubes": 3}), "3 glass")
+	PlanetCfg.current = "anvil"
+	assert_eq(L10nFmt.amount("cubes", 1.0), "1 ingot")
+	assert_eq(L10nFmt.reward("cubes", 2), "+2 ingots")
+
+
+func test_the_words_translate() -> void:
+	TranslationServer.set_locale("de")
+	assert_eq(L10nFmt.amount("cubes", 3.0, false, "anvil"), "3 Barren")
+	assert_eq(Currencies.local_name("ochre"), "Glas")
+	TranslationServer.set_locale("fr")
+	assert_eq(L10nFmt.amount("cubes", 1.0, false, "anvil"), "1 lingot")
+	assert_eq(L10nFmt.amount("cubes", 2.0, false, "anvil"), "2 lingots")
+	assert_eq(Currencies.local_unit("rime"), "glace")
+	for l: String in ["de", "es", "fr", "ja", "pt_BR", "zh_CN"]:
+		TranslationServer.set_locale(l)
+		for pid: String in ["ochre", "tidewell", "rime", "anvil"]:
+			var en: String = str(WANT[pid]["name"])
+			assert_ne(Currencies.local_name(pid), en, "%s translates %s" % [l, en])
+			assert_ne(Currencies.local_unit(pid), str(WANT[pid]["unit"]), "%s translates the word %s" % [l, WANT[pid]["unit"]])
+			assert_true(L10nFmt.amount("cubes", 5.0, false, pid).contains("5"), "%s %s amount" % [l, pid])
+
+
+func test_falls_back_to_cubes_with_no_planet_or_profile() -> void:
+	PlanetCfg.current = ""
+	CradleMode.profile = {}
+	assert_eq(Currencies.planet_id(), "verdance")
+	assert_true(CradleMode.profile.is_empty(), "asking does not make a profile")
+	assert_eq(Currencies.local_name(), "Cubes")
+	assert_eq(Currencies.icon("cubes"), "cube")
+	assert_eq(Currencies.amount_text("cubes", 3.0), "3 cubes")
+	assert_eq(L10nFmt.reward("cubes", 1), "+1 cube")
+	assert_eq(Currencies.local_name("testworld"), "Cubes", "a planet without its own money keeps Cubes")
+	assert_eq(Currencies.local_name("no_such_planet"), "Cubes")
+	assert_eq(Currencies.local_name("_doc"), "Cubes", "the data's doc key is not a planet")
+
+
+func test_the_profile_world_names_the_planet() -> void:
+	PlanetCfg.current = ""
+	assert_eq(Currencies.world_planet({"planet": "rime"}), "rime")
+	assert_eq(Currencies.world_planet({"planet": Homeward.planet_index("anvil")}), "anvil", "an int index is read too")
+	assert_eq(Currencies.world_planet({"index": 0}), "verdance")
+	assert_eq(Currencies.world_planet({"index": 3, "name": "Quinaris"}), "verdance", "Cradle Mode worlds use Cubes")
+	CradleMode.profile = CradleMode.default_profile()
+	(CradleMode.profile["worlds"] as Array).append({"index": 1, "seed": 5, "planet": "tidewell"})
+	CradleMode.profile["current"] = (CradleMode.profile["worlds"] as Array).size() - 1
+	assert_eq(Currencies.planet_id(), "tidewell", "no globe yet: the profile's current world")
+	assert_eq(Currencies.local_name(), "Salt")
+	PlanetCfg.current = "ochre"
+	assert_eq(Currencies.planet_id(), "ochre", "the globe being played wins (--orbit-planet)")
+
+
+func test_the_balance_id_stays_cubes() -> void:
+	PlanetCfg.current = "ochre"
+	assert_eq(Currencies.IDS, ["cubes", "parts", "seeds"] as Array[String])
+	assert_false(Currencies.is_currency("glass"))
+	assert_eq(str(Currencies.def("cubes").get("id", "")), "cubes")
+	assert_eq(str(Currencies.local_def("anvil").get("id", "")), "cubes")
+	var before: float = GameState.get_currency("cubes").to_float()
+	GameState.add_currency("cubes", BigNum.from_float(10.0))
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), before + 10.0, 0.001, "Glass is paid into the cubes balance")
+	GameState.spend("cubes", BigNum.from_float(10.0))
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), before, 0.001)
+	# Parts and seeds keep their own names on every planet.
+	assert_eq(Currencies.display_name("parts"), "Parts")
+	assert_eq(Currencies.display_name("seeds"), "Seeds")
+
+
+func test_refusals_name_the_planet_money_and_still_read_as_not_enough() -> void:
+	PlanetCfg.current = "rime"
+	var lack: String = TranslationServer.translate("Not enough %s or parts.") % Currencies.local_unit()
+	assert_eq(lack, "Not enough ice or parts.")
+	assert_true(HubBuilds.not_enough(lack), "the bench still shows the cost for it")
+	assert_true(HubBuilds.not_enough(TranslationServer.translate("Not enough %s, parts or seeds") % Currencies.local_unit()))
+	PlanetCfg.current = "verdance"
+	assert_eq(TranslationServer.translate("Not enough %s") % Currencies.local_unit(), "Not enough cubes", "Verdance reads as before")
+	assert_true(CrewTalk.away_text(3, 320.0).ends_with("earned 320 cubes."))
+	PlanetCfg.current = "anvil"
+	assert_true(CrewTalk.away_text(3, 320.0).ends_with("earned 320 ingots."), CrewTalk.away_text(3, 320.0))
+
+
+func test_title_profile_line_uses_that_worlds_money() -> void:
+	PlanetCfg.current = "ochre"  # a stale globe planet must not leak into another profile's line
+	var prof: Dictionary = {"current": 1, "worlds": [{"index": 0, "name": "Verdance"}, {"index": 1, "name": "Rime", "planet": "rime"}]}
+	var save: Dictionary = {"currencies": {"cubes": BigNum.from_float(1200.0).serialize()}}
+	var s: Dictionary = ProfileSlots.summary_from(prof, save, 1)
+	assert_eq(str(s["planet"]), "rime")
+	assert_string_contains(ProfilePicker.summary_text(s)[1], " ice")

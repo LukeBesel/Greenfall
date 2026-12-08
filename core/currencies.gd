@@ -40,11 +40,104 @@ static func is_legacy(id: String) -> bool:
 	return (cfg().get("legacy", {}) as Dictionary).has(id)
 
 
+## A currency's display entry (name, short, icon, color, desc). [planets-money] "cubes" gives the
+## current planet's money (local_def), so every name, icon and colour that reads through here
+## follows the planet.
 static func def(id: String) -> Dictionary:
+	if id == CUBES:
+		return local_def()
+	return _base_def(id)
+
+
+static func _base_def(id: String) -> Dictionary:
 	for c: Dictionary in cfg().get("currencies", []):
 		if str(c["id"]) == id:
 			return c
 	return {}
+
+
+# --- [planets-money] Each planet's own money -------------------------------------------------
+# Each planet is its own world save, so the "cubes" balance already is that planet's money. Only
+# what the player sees changes: data/currencies.json "local" gives each planet its own name, icon,
+# colour and words (Ochre: Glass, Tidewell: Salt, Rime: Ice, Anvil: Ingots). Verdance, Cradle Mode
+# worlds and any planet not listed keep Cubes. The id stays "cubes" in saves, costs and code.
+
+const VERDANCE: String = "verdance"
+static var _local: Dictionary = {}  # planet id -> merged display entry
+
+
+## The planet whose money the player sees now: the globe's planet (PlanetCfg.use_planet, which
+## --orbit-planet also sets), else the profile's current world, else Verdance. Safe with no
+## profile or world loaded (tests, title screen).
+static func planet_id() -> String:
+	if PlanetCfg.current != "":
+		return PlanetCfg.current
+	return world_planet()
+
+
+## The planet of a profile world record (`w`; empty = the profile's current world, if one is
+## loaded). Worlds without a system planet (Cradle Mode) use Verdance's money.
+static func world_planet(w: Dictionary = {}) -> String:
+	if w.is_empty():
+		if CradleMode.profile.is_empty():
+			return VERDANCE
+		w = CradleMode.current_world()
+	var v: Variant = w.get("planet", "")
+	if v is int or v is float:
+		v = Homeward.planet_def(int(v)).get("id", "")
+	var id: String = str(v)
+	return id if id != "" else VERDANCE
+
+
+## The cubes entry as planet `planet` shows it ("" = the current planet): its own name, short
+## name, unit word, icon, colour and desc. Unknown planets get Verdance's Cubes.
+static func local_def(planet: String = "") -> Dictionary:
+	var pid: String = planet if planet != "" else planet_id()
+	if _local.has(pid):
+		return _local[pid]
+	var out: Dictionary = _base_def(CUBES).duplicate()
+	var over: Variant = (cfg().get("local", {}) as Dictionary).get(pid)
+	if over is Dictionary and not pid.begins_with("_"):
+		out.merge(over as Dictionary, true)
+	out["id"] = CUBES
+	out["money"] = str(out.get("money", CUBES))
+	_local[pid] = out
+	return out
+
+
+## The planet's money word set for counted text (L10nFmt): cubes, glass, salt, ice or ingots.
+static func local_money(planet: String = "") -> String:
+	return str(local_def(planet).get("money", CUBES))
+
+
+## "Cubes" / "Glass" / "Salt" / "Ice" / "Ingots" (translated): the money's name, for titles.
+static func local_name(planet: String = "") -> String:
+	return TranslationServer.translate(str(local_def(planet).get("name", "Cubes")))
+
+
+## The money inside a sentence, translated: "cubes", "glass", "salt", "ice", "ingots"
+## ("Not enough %s").
+static func local_unit(planet: String = "") -> String:
+	return TranslationServer.translate(str(local_def(planet).get("unit", "cubes")))
+
+
+## HudIcons kind of the planet's money (cube, glass, salt, ice, ingot).
+static func local_icon(planet: String = "") -> String:
+	return str(local_def(planet).get("icon", "cube"))
+
+
+static func local_color(planet: String = "") -> Color:
+	return Color.html(str(local_def(planet).get("color", "#f4ecd8")))
+
+
+## True where the money is Verdance's Cubes (the HUD keeps its cream-and-gold cube there).
+static func local_is_cubes(planet: String = "") -> bool:
+	return local_money(planet) == CUBES
+
+
+## "12 glass" / "1 ingot": an amount of planet `planet`'s money ("" = the current planet).
+static func local_amount(v: float, planet: String = "", plus: bool = false) -> String:
+	return L10nFmt.amount(CUBES, v, plus, planet)
 
 
 ## Player-facing name (translated at display time).

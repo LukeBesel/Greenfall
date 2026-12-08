@@ -496,7 +496,7 @@ static func arrival_text(res: Dictionary, planet: String = "") -> String:
 	var pay: float = float(res.get("cubes", 0.0)) + float(res.get("waiting_value", 0.0))
 	if planet == "":
 		planet = TranslationServer.translate(str(Economy.planet.get("name", "Verdance")))
-	var money: String = "+%s %s" % [Settings.fmt(BigNum.from_float(pay)), Currencies.display_name("cubes")]
+	var money: String = Currencies.local_amount(pay, "", true)  # "+320 glass"
 	var pct: float = float(res.get("pct_gain", 0.0)) * 100.0
 	if pct < 0.05:
 		return TranslationServer.translate("Your robots kept working on %s while we were away. %s.") % [planet, money]
@@ -517,7 +517,7 @@ static func care_block_reason(w: Dictionary) -> String:
 	if boost_left(w) > 0.0:
 		return TranslationServer.translate("A care package is already on its way.")
 	if not GameState.can_afford("cubes", BigNum.from_float(care_cost())):
-		return TranslationServer.translate("Needs %s cubes.") % Settings.fmt(BigNum.from_float(care_cost()))
+		return TranslationServer.translate("Needs %s.") % Currencies.local_amount(care_cost())  # [planets-money] the planet's money
 	return ""
 
 

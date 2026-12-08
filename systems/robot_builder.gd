@@ -347,7 +347,7 @@ static func craft_block_reason(id: String) -> String:
 	if not GameState.can_afford("parts", BigNum.from_float(craft_parts(id))):  # [ui2]
 		return TranslationServer.translate("Needs %s") % L10nFmt.amount("parts", craft_parts(id))
 	if not GameState.can_afford("cubes", BigNum.from_float(float(src.get("cubes", 0)))):
-		return TranslationServer.translate("Not enough cubes")
+		return TranslationServer.translate("Not enough %s") % Currencies.local_unit()  # [planets-money]
 	return ""
 
 
@@ -399,7 +399,7 @@ static func haggle_block_reason(id: String) -> String:
 		return TranslationServer.translate("Can't be bought")
 	var src: Dictionary = part(id).get("source", {})
 	if not GameState.can_afford("cubes", BigNum.from_float(float(src.get("cubes", 0)))):
-		return TranslationServer.translate("Not enough cubes")
+		return TranslationServer.translate("Not enough %s") % Currencies.local_unit()  # [planets-money]
 	if not GameState.can_afford("parts", BigNum.from_float(float(src.get("parts", 0)))):  # [money]
 		return TranslationServer.translate("Needs %s") % L10nFmt.amount("parts", float(src.get("parts", 0)))
 	return ""

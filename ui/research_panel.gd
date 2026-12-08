@@ -31,14 +31,15 @@ func _ready() -> void:
 	var dvb := VBoxContainer.new()
 	dvb.add_theme_constant_override("separation", 2)
 	dbox.add_child(dvb)
-	dvb.add_child(UITheme.label(tr("CUBES"), 14, UITheme.MUTED))  # [ui2] readable sizes
+	dvb.add_child(UITheme.label(Currencies.short_name("cubes"), 14, UITheme.MUTED))  # [ui2] readable sizes; [planets-money] the planet's money
 	var drow := HBoxContainer.new()
 	drow.add_theme_constant_override("separation", 8)
 	dvb.add_child(drow)
 	drow.add_child(CurrencyIcon.new("cubes", 30.0))
 	_data_lbl = UITheme.label("0", 30, UITheme.CREAM)
 	drow.add_child(_data_lbl)
-	var earn := UITheme.label(tr("Research costs cubes and takes time. It keeps going while you play."), 14, UITheme.MUTED)
+	# TRANSLATORS: %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
+	var earn := UITheme.label(tr("Research costs %s and takes time. It keeps going while you play.") % Currencies.local_unit(), 14, UITheme.MUTED)
 	earn.autowrap_mode = TextServer.AUTOWRAP_WORD
 	earn.custom_minimum_size = Vector2(200, 0)
 	dvb.add_child(earn)
@@ -215,7 +216,8 @@ func _on_card_pressed(id: String) -> void:
 	if st == "active" or st == "queued":
 		Research.cancel(id)
 		Audio.play("click", 0.8, -6.0)
-		EventBus.toast.emit(tr("%s cancelled. Cubes refunded.") % tr(str(Research.def(id).get("name", id))), "info")
+		# TRANSLATORS: {name} is a research; {money} the planet's money by name: Cubes, Glass, Salt, Ice or Ingots.
+		EventBus.toast.emit(tr("{name} cancelled. {money} refunded.").format({"name": tr(str(Research.def(id).get("name", id))), "money": Currencies.local_name()}), "info")
 	elif Research.start(id):
 		Audio.play("buy", 1.1, -3.0)
 		c.pop()

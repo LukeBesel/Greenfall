@@ -32,6 +32,14 @@ static func draw(ci: CanvasItem, kind: String, c: Vector2, r: float, col: Color,
 			ci.draw_arc(cc, rr * 0.6, PI * 0.55, PI * 0.95, 8, Color(col, 0.6), w * 0.8, true)
 		"cube":
 			_cube(ci, c, r, col, w)  # [ui2]
+		"glass":
+			_glass(ci, c, r, col, w)  # [planets-money] Ochre's money
+		"salt":
+			_salt(ci, c, r, col, w)  # [planets-money] Tidewell's money
+		"ice":
+			_ice(ci, c, r, col, w)  # [planets-money] Rime's money
+		"ingot":
+			_ingot(ci, c, r, col, w)  # [planets-money] Anvil's money
 		"seed":
 			_seed(ci, c, r, col, w)  # [ui2]
 		"compost":
@@ -92,6 +100,66 @@ static func _cube(ci: CanvasItem, c: Vector2, r: float, col: Color, w: float) ->
 	ci.draw_polyline(PackedVector2Array([tl, m, tr]), Color(col, 0.8), w * 0.85, true)
 	ci.draw_line(m, b, Color(col, 0.8), w * 0.85, true)
 	ci.draw_circle(m, maxf(w * 0.9, r * 0.07), Color(1, 1, 1, 0.85).lerp(col, 0.3))
+
+
+# --- [planets-money] The other planets' money: the same hairline-and-glow look as the cube ------
+
+static func _pts(c: Vector2, r: float, xy: Array) -> PackedVector2Array:
+	var out := PackedVector2Array()
+	for p: Vector2 in xy:
+		out.append(c + p * r)
+	return out
+
+
+## Glass (Ochre): a glass brick seen face-on: the outer pane, the inner frame of the pressed
+## face and one glint across the top corner.
+static func _glass(ci: CanvasItem, c: Vector2, r: float, col: Color, w: float) -> void:
+	var outer := _pts(c, r, [Vector2(-0.78, -0.62), Vector2(0.78, -0.62), Vector2(0.78, 0.62), Vector2(-0.78, 0.62), Vector2(-0.78, -0.62)])
+	var inner := _pts(c, r, [Vector2(-0.44, -0.3), Vector2(0.44, -0.3), Vector2(0.44, 0.3), Vector2(-0.44, 0.3), Vector2(-0.44, -0.3)])
+	ci.draw_colored_polygon(outer.slice(0, 4), Color(col, 0.16))
+	ci.draw_colored_polygon(inner.slice(0, 4), Color(col, 0.3))
+	_glow(ci, outer, col, w)
+	ci.draw_polyline(inner, Color(col, 0.7), w * 0.85, true)
+	ci.draw_line(c + Vector2(-0.6, -0.08) * r, c + Vector2(-0.26, -0.46) * r, Color(1, 1, 1, 0.8).lerp(col, 0.3), w * 0.9, true)
+
+
+## Salt (Tidewell): a pressed block seen a little from above: the bright top band, the edge line
+## where it meets the front, and the block's outline.
+static func _salt(ci: CanvasItem, c: Vector2, r: float, col: Color, w: float) -> void:
+	var outer := _pts(c, r, [Vector2(-0.8, -0.66), Vector2(0.8, -0.66), Vector2(0.8, 0.66), Vector2(-0.8, 0.66), Vector2(-0.8, -0.66)])
+	ci.draw_colored_polygon(_pts(c, r, [Vector2(-0.8, -0.66), Vector2(0.8, -0.66), Vector2(0.8, -0.2), Vector2(-0.8, -0.2)]), Color(col, 0.36))
+	ci.draw_colored_polygon(_pts(c, r, [Vector2(-0.8, -0.2), Vector2(0.8, -0.2), Vector2(0.8, 0.66), Vector2(-0.8, 0.66)]), Color(col, 0.12))
+	_glow(ci, outer, col, w)
+	ci.draw_line(c + Vector2(-0.8, -0.2) * r, c + Vector2(0.8, -0.2) * r, Color(col, 0.85), w * 0.85, true)
+	ci.draw_circle(c + Vector2(-0.8, -0.2) * r, maxf(w * 0.8, r * 0.06), Color(1, 1, 1, 0.85).lerp(col, 0.3))
+
+
+## Ice (Rime): a clear shard standing on end: its outline, the ridge down the middle and a
+## brighter left facet.
+static func _ice(ci: CanvasItem, c: Vector2, r: float, col: Color, w: float) -> void:
+	var tip := Vector2(0.06, -0.92)
+	var ridge := Vector2(0.0, 0.86)
+	var outline := _pts(c, r, [tip, Vector2(0.6, -0.24), Vector2(0.42, 0.76), ridge, Vector2(-0.42, 0.78), Vector2(-0.6, -0.14), tip])
+	ci.draw_colored_polygon(_pts(c, r, [tip, ridge, Vector2(-0.42, 0.78), Vector2(-0.6, -0.14)]), Color(col, 0.32))
+	ci.draw_colored_polygon(_pts(c, r, [tip, Vector2(0.6, -0.24), Vector2(0.42, 0.76), ridge]), Color(col, 0.12))
+	_glow(ci, outline, col, w)
+	ci.draw_line(c + tip * r, c + ridge * r, Color(col, 0.8), w * 0.85, true)
+
+
+## Ingots (Anvil): a cast bar, wider at the foot: the sloped front, the narrower top face and the
+## edge between them.
+static func _ingot(ci: CanvasItem, c: Vector2, r: float, col: Color, w: float) -> void:
+	var bl := Vector2(-0.9, 0.54)
+	var br := Vector2(0.9, 0.54)
+	var fr := Vector2(0.62, -0.12)
+	var fl := Vector2(-0.62, -0.12)
+	var tr := Vector2(0.44, -0.52)
+	var tl := Vector2(-0.44, -0.52)
+	ci.draw_colored_polygon(_pts(c, r, [fl, fr, tr, tl]), Color(col, 0.36))
+	ci.draw_colored_polygon(_pts(c, r, [bl, br, fr, fl]), Color(col, 0.15))
+	_glow(ci, _pts(c, r, [bl, br, fr, tr, tl, fl, bl]), col, w)
+	ci.draw_line(c + fl * r, c + fr * r, Color(col, 0.85), w * 0.85, true)
+	ci.draw_circle(c + fl * r, maxf(w * 0.8, r * 0.06), Color(1, 1, 1, 0.85).lerp(col, 0.3))
 
 
 ## Parts: an eight-tooth gear with a hex bolt hole.

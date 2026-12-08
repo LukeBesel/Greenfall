@@ -210,7 +210,8 @@ static func reason(id: String) -> String:
 	if not active().is_empty() and queue().size() >= max_queue():
 		return TranslationServer.translate("Queue is full")
 	if not GameState.can_afford(CURRENCY, cost(id)):
-		return TranslationServer.translate("Not enough cubes")
+		# TRANSLATORS: %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
+		return TranslationServer.translate("Not enough %s") % Currencies.local_unit()  # [planets-money]
 	return ""
 
 

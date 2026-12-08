@@ -9,7 +9,7 @@ static var _last: Dictionary = {}
 
 static func say(text: String) -> void:
 	if text.strip_edges() == "":
-		text = TranslationServer.translate("Not enough cubes or parts.")
+		text = TranslationServer.translate("Not enough %s or parts.") % Currencies.local_unit()  # [planets-money]
 	var now: int = Time.get_ticks_msec()
 	if now - int(_last.get(text, -100000)) < GAP_MS:
 		return

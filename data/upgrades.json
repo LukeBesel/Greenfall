@@ -6,7 +6,7 @@
       "name": "Baler",
       "tab": "patch",
       "icon": "press",
-      "desc": "Fit the bale press in your chest. A tight bale recycles with nothing wasted: far more cubes than loose trash.",
+      "desc": "Fit the bale press in your chest. A tight bale recycles with nothing wasted: it pays far more than loose trash.",
       "stat": "baler_unlocked",
       "mode": "add",
       "amount": 1.0,
