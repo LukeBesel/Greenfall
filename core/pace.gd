@@ -336,12 +336,14 @@ static func dump_compartment(patch: Node3D, at: Vector3, into: Object = null) ->
 ## (goal audit): say what to do instead, at most every few seconds.
 static func bin_refused_hint(patch: Node3D, bin_pos: Vector3) -> void:
 	var comp: Compartment = patch.get("compartment") if patch else null
-	if comp == null or comp.is_empty() or dump_allowed():
+	if comp == null or comp.is_empty():
 		return
 	var d: Vector3 = patch.global_position - bin_pos
 	d -= bin_pos.normalized() * d.dot(bin_pos.normalized())
+	if d.length() > BIN_RADIUS or dump_allowed():  # [frame-cpu] the cheap distance test before the stat lookup (the depot asks every tick)
+		return
 	var now: int = Time.get_ticks_msec()
-	if d.length() > BIN_RADIUS or now - _hint_t < 5000:
+	if now - _hint_t < 5000:
 		return
 	_hint_t = now
 	Audio.play("buzz", 1.2, -12.0)
@@ -351,14 +353,14 @@ static func bin_refused_hint(patch: Node3D, bin_pos: Vector3) -> void:
 ## Per-frame check from the depot (and anything else Lumi can empty into): dumps when Lumi is
 ## within `radius` of `pos` with junk in his chest and dumping is allowed.
 static func try_dump(patch: Node3D, pos: Vector3, radius: float, into: Object = null) -> float:
-	if patch == null or not dump_allowed():
+	if patch == null:
 		return 0.0
 	var d: Vector3 = patch.global_position - pos
 	if JunkCube.planet_radius > 0.0:  # [orbit] round planet: drop the local-up part
 		d -= pos.normalized() * d.dot(pos.normalized())
 	else:
 		d.y = 0.0
-	if d.length() > radius:
+	if d.length() > radius or not dump_allowed():  # [frame-cpu] distance first: dump_allowed is a stat lookup, asked up to 3 times a tick
 		return 0.0
 	return dump_compartment(patch, pos + OrbitUp.up(pos) * 0.8, into)  # [v1guide] the bin's mouth on the globe too
 
