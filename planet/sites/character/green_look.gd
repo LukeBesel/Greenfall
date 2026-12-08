@@ -102,15 +102,6 @@ func _hedge_ring(b: KitMesh.Builder, h: float, gate: float = 3.4) -> void:
 ## Triangles in this layer's meshes (for the [base-look] line).
 func _tris() -> int:
 	var n: int = 0
-	var by: Dictionary = {}
-	for mi: MeshInstance3D in mis:
-		var am2: ArrayMesh = mi.mesh as ArrayMesh
-		if am2:
-			for i: int in am2.get_surface_count():
-				var kk: String = mi.name.get_slice("_", 0) + "/" + mi.name.get_slice("_", 1) + "/" + am2.surface_get_name(i)
-				by[kk] = int(by.get(kk, 0)) + am2.surface_get_array_index_len(i) / 3
-	if OS.has_environment("GF_TRIS"):
-		print(by)
 	for mi: MeshInstance3D in mis:
 		var am: ArrayMesh = mi.mesh as ArrayMesh
 		if am:

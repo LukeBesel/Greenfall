@@ -101,7 +101,8 @@ func _shore(c: BaseCharacter) -> void:
 	var bs: Dictionary = _builders(c.rng.randi() % 9000 + 301)
 	var s: KitMesh.Builder = bs["s"]
 	var broken: bool = c.state == "broken"
-	var span: float = 0.5
+	# the shore path covers ~70 m of the water's edge, whatever its distance
+	var span: float = clampf(35.0 / maxf(float(water.get("r", 100.0)), 40.0), 0.3, 0.85)
 	var n: int = 24
 	var pts: Array[Vector3] = []
 	var shore: Array[float] = []
@@ -112,7 +113,7 @@ func _shore(c: BaseCharacter) -> void:
 		if near:
 			rs = K.shore_r(c, a, 20.0, c.town_r + 40.0)
 			if rs > 0.0:
-				re = minf(re, rs - 2.5)
+				re = minf(re, rs - 3.2)
 		shore.append(rs)
 		pts.append(Vector3(cos(a) * re, 0.15, sin(a) * re))
 	# shore path: runs of free points, a timber path with a rope on posts on the water side
@@ -120,7 +121,7 @@ func _shore(c: BaseCharacter) -> void:
 	var lamp_tops: Array[Vector3] = []
 	for k: int in pts.size():
 		var p: Vector3 = pts[k]
-		var ok: bool = c.is_free(Rect2(Vector2(p.x, p.z) - Vector2(1.6, 1.6), Vector2(3.2, 3.2)), 0.0)
+		var ok: bool = c.is_free(Rect2(Vector2(p.x, p.z) - Vector2(1.2, 1.2), Vector2(2.4, 2.4)), 0.0)
 		if ok:
 			run.append(p)
 		if (not ok or k == pts.size() - 1) and run.size() >= 2:

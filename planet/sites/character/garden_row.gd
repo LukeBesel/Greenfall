@@ -46,6 +46,7 @@ func build(c: BaseCharacter) -> void:
 		_block(c, r, ROLES[i % ROLES.size()], i)
 		await BuildBudget.check("site:character")
 	_seafront(c)
+	_beach_pier(c)
 	print("[base-look] garden_row: sea %s, gardens %s, %s" % [
 		"none" if sea.is_empty() else "%.0f m at %.0f deg" % [float(sea["r"]), rad_to_deg(sea_a)], str(gardens), str(stats)] + " tris %d" % _tris())
 
@@ -58,7 +59,7 @@ func _block(c: BaseCharacter, r: Rect2, role: String, i: int) -> void:
 	var h: float = r.size.x * 0.5 - 0.6
 	# lawn under the whole block (dry khaki while broken, green from repaired)
 	K.bx(bs["g"], "leaves", Vector3(h * 2.0 + 0.6, 0.04, h * 2.0 + 0.6), K.x(Vector3(0, 0.02, 0)))
-	K.bx(bs["d"], "dirt", Vector3(h * 2.0 + 0.6, 0.04, h * 2.0 + 0.6), K.x(Vector3(0, 0.02, 0)))
+	K.bx(bs["d"], "paint:#5e5236", Vector3(h * 2.0 + 0.6, 0.04, h * 2.0 + 0.6), K.x(Vector3(0, 0.02, 0)))  # rank dry grass
 	_hedge_ring(s, h)
 	match role:
 		"store":
@@ -312,3 +313,77 @@ func _seafront(c: BaseCharacter) -> void:
 					dk.rod(K.TIMBER_DARK, Vector3(pp.x, -8.0, pp.y), Vector3(pp.x, c.rng.randf_range(0.4, 1.6), pp.y) + lean, 0.17, 6)
 				_bump("piles")
 	_commit(c, bs, Transform3D.IDENTITY, "Seafront")
+
+
+## On the globe, where the sea lies past the pad: the street that runs towards it ends at the beach
+## in a timber pier on piles, with rows of old piles beside it in the water. The pier's frame follows
+## the ground there (the planet curves away ~1 degree every 32 m).
+func _beach_pier(c: BaseCharacter) -> void:
+	var g: Dictionary = c.site.globe_ctx if c.site else {}
+	if g.is_empty() or sea.is_empty() or float(sea["r"]) > 470.0 or float(sea["r"]) < c.town_r + 8.0:
+		return
+	var terrain: SphereTerrain = g.get("terrain")
+	if terrain == null:
+		return
+	var xf: Transform3D = g["xf"]
+	var inv: Transform3D = xf.affine_inverse()
+	var R: float = terrain.R
+	var up0: Vector3 = xf.basis.y.normalized()
+	var fx: Vector3 = xf.basis.x.normalized()
+	var fz: Vector3 = xf.basis.z.normalized()
+	var to_local := func(x: float, z: float) -> Vector3:
+		var dd: float = sqrt(x * x + z * z)
+		var dir: Vector3 = up0
+		if dd > 0.001:
+			var a: float = dd / R
+			dir = (up0 * cos(a) + (fx * x + fz * z) / dd * sin(a)).normalized()
+		return inv * terrain.ground(dir)
+	var sd := Vector2(cos(sea_a), sin(sea_a))
+	var ax: Vector2 = Vector2(signf(sd.x), 0.0) if absf(sd.x) >= absf(sd.y) else Vector2(0.0, signf(sd.y))
+	var lat := Vector2(-ax.y, ax.x)
+	var lat_d: float = sd.dot(lat) * float(sea["r"])
+	var off: float = roundf((lat_d - 18.0) / 36.0) * 36.0 + 18.0 + 6.5  # beside the street nearest the water
+	var shore: float = -1.0
+	var d: float = c.town_r
+	while d < 520.0:
+		var q: Vector2 = ax * d + lat * off
+		if c.wet(q.x, q.y):
+			shore = d
+			break
+		d += 2.0
+	if shore < 0.0:
+		return
+	var sp: Vector2 = ax * shore + lat * off
+	var o: Vector3 = to_local.call(sp.x, sp.y)
+	var o_in: Vector3 = to_local.call(sp.x - ax.x * 4.0, sp.y - ax.y * 4.0)
+	var up_l: Vector3 = (inv.basis * (xf.basis * Vector3.UP)).normalized()
+	var up_here: Vector3 = (o - inv * Vector3.ZERO).normalized()  # the radial direction at the shore
+	if up_here.length() > 0.5:
+		up_l = up_here
+	var fwd := Vector3(ax.x, 0, ax.y)
+	fwd = (fwd - up_l * fwd.dot(up_l)).normalized()
+	var fr := Transform3D(Basis(fwd, up_l, fwd.cross(up_l)), o + up_l * maxf(0.0, (o_in - o).dot(up_l)))
+	var bs: Dictionary = _builders(c.rng.randi() % 9000 + 911)
+	var b: KitMesh.Builder = bs["s"]
+	var broken: bool = c.state == "broken"
+	var pts := PackedVector3Array()
+	for k: int in 11:
+		pts.append(Vector3(-10.0 + k * 3.8, 0.9, 0))
+	K.boardwalk(b, pts, 3.0, -7.0, 1.0, broken)
+	K.boardwalk(b, PackedVector3Array([Vector3(28.0, 0.9, -6.0), Vector3(28.0, 0.9, 6.0)]), 3.0, -7.0, 0.0, broken)
+	for k: int in 6:
+		K.dolphin(b, Vector3(6.0 + k * 4.2, 0, -3.2 if k % 2 else 3.2), -7.0, 1.9)
+	# the old pier beside it: two rows of leaning stumps
+	for k: int in 9:
+		for sdz: float in [-8.0, -10.5]:
+			if c.rng.randf() < 0.25:
+				continue
+			var pp := Vector3(2.0 + k * 3.4, 0, sdz)
+			var top: float = c.rng.randf_range(0.2, 1.8)
+			b.rod(K.TIMBER_DARK, Vector3(pp.x, -7.0, pp.z), Vector3(pp.x + c.rng.randf_range(-0.4, 0.4), top, pp.z + c.rng.randf_range(-0.4, 0.4)), 0.17, 6)
+	KitProps.lamp_post(b, K.x(Vector3(28.0, 0.9, 5.0)), 3.8, "repaired")
+	KitProps.lamp_post(b, K.x(Vector3(-8.0, 0.9, 2.0)), 3.8, "repaired")
+	lights.append_array(K.lamps(c, b, fr, 2))
+	_bump("pier_m", 38.0)
+	stats["pier_at"] = "%.0f m" % shore
+	_commit(c, bs, fr, "BeachPier")

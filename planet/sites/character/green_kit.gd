@@ -31,7 +31,7 @@ static func garden_leaves(state: String) -> Material:
 	if _mats.has(state):
 		return _mats[state]
 	var m: StandardMaterial3D = (KitMat.leaves(state) as StandardMaterial3D).duplicate()
-	m.albedo_color = Color(0.46, 0.6, 0.3) if state != "broken" else Color(0.62, 0.5, 0.3)
+	m.albedo_color = Color(0.46, 0.6, 0.3) if state != "broken" else Color(0.42, 0.36, 0.22)  # dead hedges: dark twigs, not the desert's khaki
 	m.roughness = 0.9
 	_mats[state] = m
 	return m
