@@ -18,5 +18,6 @@
     {"id": "module", "name": "Special Module", "model": "classic_laptop"}
   ],
   "chance_per_hex": 0.45,
+  "hex_salvage": {"_doc": "[pacing] Parts salvaged from every hex cleaned for the first time, by Lumi or a robot (systems/hex_salvage.gd): parts + per_hub x far bases woken; fractions carry over.", "parts": 1.0, "per_hub": 0.5},
   "detector": {"range": 16.0, "dig_range": 1.4, "dig_time": 1.3, "min_interval": 0.08, "max_interval": 1.4}
 }
