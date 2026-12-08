@@ -136,3 +136,23 @@ func test_leave_lines_are_translated() -> void:
 		for t: Variant in texts:
 			assert_ne(TranslationServer.translate(str(t)), str(t), "%s has a %s translation" % [t, loc])
 	TranslationServer.set_locale(was)
+
+
+## The arrival card on a later planet lists that planet's own kit in its own money (it said
+## "just Lumi. Heirlooms add to it." from the old Seed Mission while four robots stood at the pad).
+func test_arrival_card_lists_the_planets_own_kit() -> void:
+	for k: int in range(1, Homeward.planets().size()):
+		var a: Dictionary = Homeward.arrival_kit(k)
+		var t: String = WorldBanner.kit_text(k)
+		var pid: String = str(Homeward.planet_def(k).get("id", ""))
+		assert_false("just Lumi" in t, "%s: the kit is listed ('%s')" % [pid, t])
+		if float(a.get("cubes", 0)) > 0.0:
+			assert_true(Currencies.local_name(pid).to_lower() in t.to_lower(), "%s: the money is named %s ('%s')" % [pid, Currencies.local_name(pid), t])
+		var bots: int = (a.get("robots", []) as Array).size()
+		if bots > 0:
+			assert_true(str(bots) in t, "%s: %d robots waiting ('%s')" % [pid, bots, t])
+	var was: String = TranslationServer.get_locale()
+	for loc: String in ["de", "fr", "es", "pt_BR", "zh_CN", "ja"]:
+		TranslationServer.set_locale(loc)
+		assert_ne(TranslationServer.translate("PLANET %d OF %d"), "PLANET %d OF %d", "the card's header has a %s translation" % loc)
+	TranslationServer.set_locale(was)

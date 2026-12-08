@@ -90,6 +90,7 @@ run walk_travel_resume -- --orbit --no-intro --walk-travel --walk-travel-resume 
 # [planets] Verdance to Ochre and back with real input: the 25% gate, the drive, the system map,
 # a new planet (its money, the starter crew), the flight home, the away line, quit and Continue.
 run walk_planets -- --fresh --orbit --no-intro --walk-planets --quit-after=2400 --save-dir=check_exit_planets_$$
+run walk_planets_all -- --fresh --orbit --no-intro --walk-planets --walk-planets-all --quit-after=2400 --save-dir=check_exit_planets_all_$$
 # [v9c] Every far station has its count of hexes finishable with the starting Lift (0)
 # within 100 m of its pad (exit 1 lists the short ones).
 run hex_audit_hubs -- --fresh --orbit --no-intro --hex-audit --hex-audit-hubs --hex-audit-lift=0 --hex-audit-quit

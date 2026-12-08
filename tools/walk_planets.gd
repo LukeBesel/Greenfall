@@ -12,18 +12,26 @@ extends RefCounted
 ##     away work was paid with one line; quit to the title and Continue keep all of it.
 ## --walk-planets[=S] (after S s, default 8) on `--fresh --orbit --no-intro --save-dir=NAME`:
 ## [walk-planets] lines, exit 1 on a failure. tools/check_exit.sh runs it.
+## --walk-planets-film=/abs/PREFIX (a rendered run, --fixed-fps 15): saves PREFIX_00001.jpg... frames of
+## the moments a player sees (the map, the lift-off, the landing on Ochre, the flight home), for clips.
+## --walk-planets-all: after Verdance, on through every planet (Ochre, Tidewell with its Mk VI drive,
+## Rime, Anvil), each landing checked (money, crew, card, input, the planets left saved at 25%).
 ## How the start state is made (dev): the rocket built and owned, a small crew, the HUD % held at
 ## 20% then 26% (Homeward.hud_override: the gate reads the HUD %, which real cleaning moves too
 ## slowly for a check; the pacing runs prove the %), and the drive's price given.
 
 const TAG: String = "[walk-planets]"
 const CREW: Array[String] = ["scoopie", "scoopie", "haulbug"]
+const MONEY: Array[String] = ["Cubes", "Glass", "Salt", "Ice", "Ingots"]  # data/currencies.json "local", by planet
 
 static var _live: bool = false
 static var _reborn: SliceOrbit = null
 static var _fails: Array[String] = []
 static var _toasts: Array[String] = []
 static var _left_pct: float = 0.0  # Verdance's own cleaned share in its save when Lumi left
+static var _film_on: bool = false
+static var _film_n: int = 0
+static var _film_skip: int = 0
 
 
 static func run_dev(so: SliceOrbit) -> void:
@@ -36,6 +44,10 @@ static func run_dev(so: SliceOrbit) -> void:
 	await _ready(so)
 	EventBus.toast.connect(func(t: String, _k: String) -> void: _toasts.append(t))
 	var crew_home: int = await _leave_verdance(so)
+	if DevHooks.has("walk-planets-all"):
+		await _tour(tree)
+		_end(tree)
+		return
 	var och: SliceOrbit = await _next_world(tree, "Ochre")
 	if och != null:
 		await _on_ochre(och)
@@ -95,6 +107,7 @@ static func _leave_verdance(so: SliceOrbit) -> int:
 	var dc: Dictionary = Homeward.next_drive().get("cost", {})
 	_set_money(float(dc.get("cubes", 0)) + 5000.0, float(dc.get("parts", 0)) + 20.0)
 	await _wait(tree, 1.0)
+	_film(true)
 	await _open_rocket(so)
 	var other: Button = _find_button(os_.picker, tr_("Other planets"))
 	_check(other != null, "at 25% the rocket's list offers Other planets")
@@ -121,6 +134,8 @@ static func _leave_verdance(so: SliceOrbit) -> int:
 	await _click(tree, go)
 	Homeward.hud_override = -1.0  # the save on take-off is written; Ochre reads its own HUD %
 	_left_pct = Homeward.hud_fraction(false)
+	await tree.create_timer(9.0, true, false, false).timeout  # the lift-off, on film
+	_film(false)
 	return crew
 
 
@@ -141,6 +156,7 @@ static func _on_ochre(so: SliceOrbit) -> void:
 	_check(ob != null and ob.revealed and not ob.current().is_empty(), "the card has a step at once, no crash briefing ('%s')" % (ob.texts(ob.current())[0] if ob and not ob.current().is_empty() else ""))
 	var p: Patch = w.get("patch") as Patch
 	_check(p != null and (p.input as PlayerInput).enabled, "Lumi can move")
+	await _close_docs(so)
 	# Play a while (more than the away minimum) so Verdance's crew earns something.
 	Engine.time_scale = 4.0
 	await tree.create_timer(45.0 * 4.0, true, false, false).timeout
@@ -150,6 +166,7 @@ static func _on_ochre(so: SliceOrbit) -> void:
 		"the map's Verdance %% holds while away (%.3f, cleaned share %.4f, %.4f on leaving)" % [est, Homeward.planet_clean(0), _left_pct])
 	print("%s   Verdance on the map %.3f while on Ochre" % [TAG, est])
 	# Fly back: E at the rocket, Other planets, the arrow keys to Verdance, Launch.
+	_film(true)
 	await _open_rocket(so)
 	var other: Button = _find_button(so.sites.picker, tr_("Other planets"))
 	_check(other != null, "Ochre's rocket list offers Other planets")
@@ -173,6 +190,8 @@ static func _on_ochre(so: SliceOrbit) -> void:
 		return
 	_reborn = null
 	await _click(tree, go)
+	await tree.create_timer(9.0, true, false, false).timeout
+	_film(false)
 
 
 # --- Home again -------------------------------------------------------------------------------
@@ -205,7 +224,144 @@ static func _back_home(so: SliceOrbit, crew_home: int) -> void:
 	_check(n2 >= crew_home, "after Continue the crew is there (%d)" % n2)
 
 
+# --- The whole system (--walk-planets-all) ----------------------------------------------------
+
+## On from Ochre through every planet, the way a player goes: Ochre at 25% opens Tidewell (the same
+## drive reaches it), Tidewell at 25% builds the Mk VI drive and opens Rime, Rime at 25% opens
+## Anvil. Every landing is checked the same way; on Anvil the Homeward drive stays shut while the
+## other planets are only a quarter clean (the real ending wants all five clean).
+static func _tour(tree: SceneTree) -> void:
+	var n: int = Homeward.planets().size()
+	for k: int in range(1, n):
+		var so: SliceOrbit = await _next_world(tree, Homeward.planet_name(k))
+		if so == null:
+			return
+		await _land(so, k)
+		if k + 1 >= n:
+			await _last(so, k)
+			return
+		if not await _fly_on(so, k, k + 1):
+			return
+
+
+## A landing on planet k (k > 0): its own money and arrival kit, its crew, a step on the card,
+## Lumi free to move, every planet left behind saved and at its quarter or more.
+static func _land(so: SliceOrbit, k: int) -> void:
+	var w: Node = so.w
+	var pn: String = Homeward.planet_name(k)
+	_check(Homeward.current_planet() == k, "landed on %s (%s)" % [pn, Homeward.planet_name(Homeward.current_planet())])
+	var want: String = tr_(MONEY[k]) if k < MONEY.size() else ""
+	_check(Currencies.local_name() == want, "%s's money is %s ('%s')" % [pn, want, Currencies.local_name()])
+	_check(GameState.get_currency("cubes").to_float() < 1.0e5, "%s starts on its own arrival money (%.0f)" % [pn, GameState.get_currency("cubes").to_float()])
+	var fl: Variant = w.get("fleet")
+	var n: int = (fl as Fleet).robot_total() if fl is Fleet else 0
+	var kit: int = (Homeward.arrival_kit(k).get("robots", []) as Array).size()
+	_check(fl is SphereFleet and n >= kit, "%s: the starter crew is in the globe crew (%d of %d)" % [pn, n, kit])
+	for j: int in k:
+		_check(_save_on_disk(j) and Homeward.clean_share(j) >= Homeward.leave_pct(j) - 0.0001,
+			"%s: %s's save is kept at %.0f%% or more (%.3f)" % [pn, Homeward.planet_name(j), Homeward.leave_pct(j) * 100.0, Homeward.clean_share(j)])
+	var ob: Objectives = w.get("objectives") as Objectives
+	var step: String = ob.texts(ob.current())[0] if ob and not ob.current().is_empty() else ""
+	_check(ob != null and ob.revealed and step != "", "%s: the card has a step at once ('%s')" % [pn, step])
+	var p: Patch = w.get("patch") as Patch
+	_check(p != null and (p.input as PlayerInput).enabled, "%s: Lumi can move" % pn)
+	_check(bool(GameState.flags.get("wren_briefed", false)), "%s: WREN's Verdance briefing is not replayed" % pn)
+	await _close_docs(so)
+	var hud: float = Homeward.hud_fraction(false)
+	_check(hud < Homeward.leave_pct(k) or Homeward.leave_pct(k) <= 0.0, "%s starts below its gate (HUD %.3f)" % [pn, hud])
+	print("%s   %s: HUD %.3f, money %s %.0f, crew %d, card '%s'" % [TAG, pn, hud, Currencies.local_name(), GameState.get_currency("cubes").to_float(), n, step])
+
+
+## Planet k to planet `to`: shut below the gate, open at it (the exit beat, the drive if the next
+## planet needs a better one, bought on the map with this planet's money), then the real Launch.
+static func _fly_on(so: SliceOrbit, k: int, to: int) -> bool:
+	var w: Node = so.w
+	var tree: SceneTree = w.get_tree()
+	var pn: String = Homeward.planet_name(k)
+	var tn: String = Homeward.planet_name(to)
+	Homeward.hud_override = maxf(Homeward.leave_pct(k) - 0.05, 0.0)
+	await _wait(tree, 1.0)
+	_check(SystemMap.launch_blocker(w, to) != "", "%s below its gate: %s stays shut ('%s')" % [pn, tn, SystemMap.launch_blocker(w, to)])
+	Homeward.hud_override = Homeward.leave_pct(k) + 0.01
+	for i: int in 40:
+		if Homeward.beat_done(StoryArc.exit_beat(k)):
+			break
+		await _wait(tree, 0.5)
+	_check(Homeward.beat_done(StoryArc.exit_beat(k)), "%s at its gate: the leave beat plays" % pn)
+	_check(Homeward.stored_pct(k) >= Homeward.leave_pct(k), "%s's quarter is stored (%.2f)" % [pn, Homeward.stored_pct(k)])
+	var need: bool = Homeward.drive() < int(Homeward.planet_def(to).get("nav", 0))
+	if need:
+		var dc: Dictionary = Homeward.next_drive().get("cost", {})
+		_set_money(float(dc.get("cubes", 0)) + 5000.0, float(dc.get("parts", 0)) + 20.0)
+		await _wait(tree, 1.0)
+	await _open_rocket(so)
+	var other: Button = _find_button(so.sites.picker, tr_("Other planets"))
+	_check(other != null, "%s's rocket list offers Other planets" % pn)
+	if other == null:
+		return false
+	await _click(tree, other)
+	await _wait(tree, 1.5)
+	var sm_: SystemMap = _map(w)
+	if sm_ == null or not sm_.is_open:
+		_check(false, "the system map opens on %s" % pn)
+		return false
+	for i: int in 8:
+		if sm_.selected == to:
+			break
+		await _tap(tree, "ui_right" if sm_.selected < to else "ui_left")
+		await _frames(tree, 4)
+	_check(sm_.selected == to, "the arrow keys pick %s (%s)" % [tn, Homeward.planet_name(sm_.selected)])
+	if need:
+		var before: int = Homeward.drive()
+		var db: Button = _find_button(sm_, tr_("Build the drive"))
+		_check(db != null and not db.disabled, "%s: Build the drive shows, ready, for %s" % [pn, tn])
+		if db:
+			await _click(tree, db)
+			await _wait(tree, 0.8)
+		_check(Homeward.drive() > before, "%s: a click builds the next drive (Mk %d)" % [pn, Homeward.drive()])
+		_check(GameState.get_currency("cubes").to_float() < 10000.0, "%s: the drive took its price in %s" % [pn, Currencies.local_name()])
+	var go: Button = _launch_button(sm_)
+	_check(go != null and not go.disabled, "Launch to %s is on" % tn)
+	if go == null:
+		return false
+	_reborn = null
+	await _click(tree, go)
+	Homeward.hud_override = -1.0
+	await tree.create_timer(9.0, true, false, false).timeout
+	return true
+
+
+## The last planet: no gate onward, and the Homeward drive stays shut while the other planets are
+## only a quarter clean, even with this one fully clean (the real ending wants all five).
+static func _last(so: SliceOrbit, k: int) -> void:
+	var pn: String = Homeward.planet_name(k)
+	_check(Homeward.leave_pct(k) <= 0.0, "%s is the last planet: no leave gate" % pn)
+	Homeward.hud_override = 1.0
+	await _wait(so.w.get_tree(), 2.0)
+	var nd: Dictionary = Homeward.next_drive()
+	var why: String = Homeward.drive_blocker()
+	_check(not nd.is_empty() and why != "" and Homeward.system_pct() < 0.9999,
+		"%s clean, the rest at a quarter: %s stays shut (system %.0f%%, '%s')" % [pn, str(nd.get("name", "")), Homeward.system_pct() * 100.0, why])
+	Homeward.hud_override = -1.0
+
+
 # --- Steps ------------------------------------------------------------------------------------
+
+## A planet's arrival document (the closure notice and the like) pauses play until it is closed:
+## Esc closes it, as a player does, and play goes on.
+static func _close_docs(so: SliceOrbit) -> void:
+	var w: Node = so.w
+	var tree: SceneTree = w.get_tree()
+	var closed: int = 0
+	for i: int in 16:
+		if w.has_method("any_modal_open") and bool(w.call("any_modal_open")):
+			await _tap(tree, "ui_cancel")
+			await _frames(tree, 6)
+			closed += 1
+		else:
+			await tree.create_timer(0.5, true, false, true).timeout
+	var still: bool = w.has_method("any_modal_open") and bool(w.call("any_modal_open"))
+	_check(not still, "%s: what opened on landing closes with Esc (%d closed), play goes on" % [Homeward.planet_name(Homeward.current_planet()), closed])
 
 ## Waits for the next world's slice (another planet, or Continue) and for it to be ready.
 static func _next_world(tree: SceneTree, what: String) -> SliceOrbit:
@@ -213,12 +369,15 @@ static func _next_world(tree: SceneTree, what: String) -> SliceOrbit:
 		if _reborn != null and is_instance_valid(_reborn.w):
 			break
 		await tree.create_timer(0.5).timeout
+	_film(true)  # the landing
 	_check(_reborn != null, "%s's world is built" % what)
 	if _reborn == null:
 		return null
 	var so: SliceOrbit = _reborn
 	await _ready(so)
 	await tree.create_timer(6.0).timeout  # the landing and its first lines
+	await tree.create_timer(4.0, true, false, false).timeout
+	_film(false)
 	return so
 
 
@@ -332,6 +491,41 @@ static func _check(ok: bool, what: String) -> void:
 	print("%s %s %s" % [TAG, "PASS" if ok else "FAIL", what])
 	if not ok:
 		_fails.append(what)
+
+
+# --- Film (--walk-planets-film) ----------------------------------------------------------------
+
+static func _film(on: bool) -> void:
+	if not DevHooks.has("walk-planets-film"):
+		return
+	if not RenderingServer.frame_post_draw.is_connected(_grab):
+		RenderingServer.frame_post_draw.connect(_grab)
+	_film_on = on
+
+
+## Films for `s` game seconds.
+static func _film_for(tree: SceneTree, s: float) -> void:
+	_film(true)
+	await tree.create_timer(s, true, false, false).timeout
+	_film(false)
+
+
+static func _grab() -> void:
+	if not _film_on:
+		return
+	_film_skip += 1
+	if _film_skip % 2 != 0:  # every other frame: 7.5 a second of a 15 fps run
+		return
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	if tree == null or tree.root == null:
+		return
+	var img: Image = tree.root.get_texture().get_image()
+	if img == null or img.is_empty():
+		return
+	_film_n += 1
+	var path: String = "%s_%05d.jpg" % [DevHooks.get_s("walk-planets-film", "/tmp/walk_planets"), _film_n]
+	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
+	img.save_jpg(path, 0.9)
 
 
 # Input helpers: the walk travel's (real events through Input).

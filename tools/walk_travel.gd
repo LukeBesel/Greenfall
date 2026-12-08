@@ -966,6 +966,17 @@ static func _fly_by_click(so: SliceOrbit, to_site: int, first: bool) -> void:
 		var cl: Label = hud.get("_context") as Label
 		_check(pl != null and cl != null and pl.text.strip_edges() != "" and (cl.modulate.a < 0.05 or not cl.text.contains("BASE")),
 			"by the rocket only the prompt shows, not the base's name under it (prompt '%s', name '%s' at %.2f)" % [pl.text.strip_edges() if pl else "-", cl.text if cl else "-", cl.modulate.a if cl else -1.0])
+	# A cat can wander up in the wait above and take the E prompt (a player steps round it): stand
+	# again, on each side of the ship in turn, until the prompt is the rocket's.
+	if ia and ia.prompt(p.global_position) != os_.rocket_prompt():
+		var rx2: Transform3D = os_.sm.pad_xf(os_.rocket_site())
+		for i: int in 8:
+			var o: Vector3 = [Vector3(4.5, 0, 3.0), Vector3(-4.5, 0, 3.0), Vector3(4.5, 0, -3.0), Vector3(-4.5, 0, -3.0)][i % 4]
+			_stand(so, p, rx2 * o, rx2.origin)
+			await _frames(tree, 6)
+			if ia.prompt(p.global_position) == os_.rocket_prompt():
+				break
+		print("%s   an animal took the E prompt by the rocket; stood again (prompt '%s')" % [TAG, ia.prompt(p.global_position)])
 	await _tap(tree, "interact")
 	await _frames(tree, 4)
 	_check(os_.picker.is_open, "E at the rocket opens its list")

@@ -223,7 +223,9 @@ func _arrive_new_world() -> void:
 		GameState.get_currency("cubes").format(), GameState.get_currency(Research.CURRENCY).format(), str(GameState.flags.get("seeds_unlocked", false)),
 		fl.robot_total() if fl else 0, Research.done_list().size()])
 	GameState.inc_stat("worlds_landed")
-	if world.get("wren") != null:
+	# [planets] On a campaign planet WREN's own arrival lines (HomewardDirector, data/story_arc.json)
+	# greet the landing; the generic "new world" bark would talk over them.
+	if world.get("wren") != null and (Homeward.current_planet() <= 0 or StoryArc.arrive_lines(Homeward.current_planet()).is_empty()):
 		get_tree().create_timer(5.0, false).timeout.connect(func() -> void: world.wren.say("new_world", 1.0, true))
 
 

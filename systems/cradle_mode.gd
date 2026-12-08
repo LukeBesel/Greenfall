@@ -453,6 +453,8 @@ static func prepare_new_world_state(carry: Dictionary) -> void:
 		# once with the planet's own steps, and the bench at the landing yard works.
 		GameState.flags["onboard_brief"] = true
 		GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
+		GameState.flags["wren_briefed"] = true  # WREN's "who I am, make Verdance green" lines
+		GameState.flags["signal_explained"] = true  # the detector's first-part line
 		YardBuilds.state()["bench"] = true
 	mirror_stats()
 

@@ -406,7 +406,7 @@ msgstr "Palier max"
 msgid "Needs the Rocket Cargo research"
 msgstr "Nécessite la recherche Fret de fusée"
 
-#: automation/rocket_tiers.gd:62 systems/homeward.gd:661
+#: automation/rocket_tiers.gd:62 systems/homeward.gd:678
 msgid "Not enough %s or parts"
 msgstr "Pas assez de %s ou de pièces"
 
@@ -639,7 +639,7 @@ msgstr "ENSEMBLE, FLEURISSONS"
 msgid "LIGHT  WATER  LIFE"
 msgstr "LUMIÈRE  EAU  VIE"
 
-#: planet/orbit_layers.gd:182 planet/sites/orbit_sites.gd:266 robots/sphere/command_overlay.gd:195
+#: planet/orbit_layers.gd:182 planet/sites/orbit_sites.gd:268 robots/sphere/command_overlay.gd:195
 msgid "Base %d"
 msgstr "Base %d"
 
@@ -834,31 +834,31 @@ msgstr "Les %d bases sont debout. Construis le propulseur à la fusée."
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
-#: planet/sites/orbit_sites.gd:142
+#: planet/sites/orbit_sites.gd:144
 msgid "The rocket is in flight."
 msgstr "La fusée est en vol."
 
-#: planet/sites/orbit_sites.gd:167
+#: planet/sites/orbit_sites.gd:169
 msgid "Bases restored: %d of %d"
 msgstr "Bases restaurées : %d sur %d"
 
-#: planet/sites/orbit_sites.gd:205
+#: planet/sites/orbit_sites.gd:207
 msgid "E   Rocket: choose a destination"
 msgstr "E   Fusée : choisir une destination"
 
-#: planet/sites/orbit_sites.gd:245
+#: planet/sites/orbit_sites.gd:247
 msgid "HOME"
 msgstr "MAISON"
 
-#: planet/sites/orbit_sites.gd:245
+#: planet/sites/orbit_sites.gd:247
 msgid "NEXT STOP"
 msgstr "PROCHAIN ARRÊT"
 
-#: planet/sites/orbit_sites.gd:247
+#: planet/sites/orbit_sites.gd:249
 msgid "Upgrade the rocket first"
 msgstr "Améliore d'abord la fusée"
 
-#: planet/sites/orbit_sites.gd:265
+#: planet/sites/orbit_sites.gd:267
 msgid "%s site"
 msgstr "Site : %s"
 
@@ -2288,19 +2288,19 @@ msgstr "CRADLE"
 msgid "WE'LL BE BACK"
 msgstr "NOUS REVIENDRONS"
 
-#: systems/achievements.gd:171
+#: systems/achievements.gd:172
 msgid "%d achievements unlocked. See them in the Codex ({open_codex})."
 msgstr "%d succès débloqués. Retrouve-les dans le Codex ({open_codex})."
 
-#: systems/achievements.gd:178 ui/notify_stack.gd:38 ui/subtitles.gd:446
+#: systems/achievements.gd:179 ui/notify_stack.gd:38 ui/subtitles.gd:446
 msgid "Achievement: %s. %s"
 msgstr "Succès : %s. %s"
 
-#: systems/achievements.gd:183
+#: systems/achievements.gd:184
 msgid "Codex: %d new entries."
 msgstr "Codex : %d nouvelles entrées."
 
-#: systems/achievements.gd:186
+#: systems/achievements.gd:187
 msgid "Codex entry: %s"
 msgstr "Entrée du Codex : %s"
 
@@ -2667,67 +2667,67 @@ msgstr "C'était donc ça, le signal : une cachette avec une pièce rare. %s"
 msgid "The signal faded. The part is still down there; the detector will find it."
 msgstr "Le signal s'est éteint. La pièce est toujours là-dessous ; le détecteur la trouvera."
 
-#: systems/homeward.gd:189
+#: systems/homeward.gd:200
 msgid "Wake %d old stations on %s to level %d (%d so far)"
 msgstr "Réveille %d anciennes stations sur %s au niveau %d (%d pour l'instant)"
 
-#: systems/homeward.gd:191
+#: systems/homeward.gd:202
 msgid "Restore %s to %d%% (%d%%) or get a base to level %d"
 msgstr "Restaure %s à %d%% (%d%%) ou monte une base au niveau %d"
 
-#: systems/homeward.gd:192
+#: systems/homeward.gd:203
 msgid "Restore %s to %d%% (%d%%)"
 msgstr "Restaure %s à %d%% (%d%%)"
 
-#: systems/homeward.gd:199
+#: systems/homeward.gd:210
 msgid "Restore another planet to %d%% (best %d%%)"
 msgstr "Restaure une autre planète à %d%% (record %d%%)"
 
-#: systems/homeward.gd:241
+#: systems/homeward.gd:258
 msgid "Clean %d%% of %s (%d%% now)"
 msgstr "Nettoie %d%% de %s (%d%% maintenant)"
 
-#: systems/homeward.gd:306
+#: systems/homeward.gd:323
 msgid "Needs %s: found on %s"
 msgstr "Nécessite %s : se trouve sur %s"
 
-#: systems/homeward.gd:487
+#: systems/homeward.gd:504
 msgid "New tech: %s. %s"
 msgstr "Nouvelle techno : %s. %s"
 
-#: systems/homeward.gd:542
+#: systems/homeward.gd:559
 msgid "Needs the %s drive"
 msgstr "Nécessite la propulsion %s"
 
-#: systems/homeward.gd:546
+#: systems/homeward.gd:563
 msgid "No chart yet: restore %s to %d%%"
 msgstr "Pas encore de carte : restaure %s à %d%%"
 
-#: systems/homeward.gd:645
+#: systems/homeward.gd:662
 msgid "The Homeward rocket is built"
 msgstr "La fusée du Retour est construite"
 
-#: systems/homeward.gd:648 systems/museum.gd:117
+#: systems/homeward.gd:665 systems/museum.gd:117
 msgid "The Cradle has to answer first (Cradle Returns)"
 msgstr "Le Cradle doit d'abord répondre (Retour du Cradle)"
 
-#: systems/homeward.gd:653
+#: systems/homeward.gd:670
 msgid "Needs full fuel and power. %s"
 msgstr "Il faut le plein de carburant et d'énergie. %s"
 
-#: systems/homeward.gd:655
+#: systems/homeward.gd:672
 msgid "Needs %d planet relics (%d)"
 msgstr "Nécessite %d reliques planétaires (%d)"
 
-#: systems/homeward.gd:657
+#: systems/homeward.gd:674
 msgid "Restore every planet first (%d%%)"
 msgstr "Restaure d'abord chaque planète (%d%%)"
 
-#: systems/homeward.gd:659
+#: systems/homeward.gd:676
 msgid "Build it at Verdance's Cradle Returns"
 msgstr "Construis-la au Retour du Cradle, sur Verdance"
 
-#: systems/homeward.gd:675
+#: systems/homeward.gd:692
 msgid "Rocket drive built: %s."
 msgstr "Propulsion construite : %s."
 
@@ -3543,6 +3543,10 @@ msgstr "Fermer"
 msgid "%s  BASE"
 msgstr "BASE %s"
 
+#: tools/walk_travel.gd:924 ui/system_map.gd:841
+msgid "Rocket not ready"
+msgstr "Fusée pas prête"
+
 #: ui/allocation_board.gd:13
 msgid "ALLOCATION BOARD   ·   MULTIBOTS"
 msgstr "TABLEAU D'AFFECTATION   ·   MULTIBOTS"
@@ -3652,19 +3656,19 @@ msgstr "Décoller"
 msgid "%d seeds"
 msgstr "%d graines"
 
-#: ui/ark_bridge.gd:270
+#: ui/ark_bridge.gd:270 ui/world_banner.gd:91
 msgid "robots waiting: %d"
 msgstr "robots qui attendent : %d"
 
-#: ui/ark_bridge.gd:272
+#: ui/ark_bridge.gd:272 ui/world_banner.gd:93
 msgid "research tier %d known"
 msgstr "palier de recherche %d connu"
 
-#: ui/ark_bridge.gd:274
+#: ui/ark_bridge.gd:274 ui/world_banner.gd:95
 msgid "Starting kit: just Lumi. Heirlooms add to it."
 msgstr "Kit de départ : juste Lumi. Les héritages y ajoutent."
 
-#: ui/ark_bridge.gd:275
+#: ui/ark_bridge.gd:275 ui/world_banner.gd:96
 msgid "Starting kit: %s"
 msgstr "Kit de départ : %s"
 
@@ -6338,10 +6342,6 @@ msgstr "Construis le propulseur"
 msgid "Not discovered yet"
 msgstr "Pas encore découvert"
 
-#: ui/system_map.gd:841
-msgid "Rocket not ready"
-msgstr "Fusée pas prête"
-
 #: ui/telescope_panel.gd:40
 msgid "Built. Walk up to it and press {interact}."
 msgstr "Construit. Approche-toi et appuie sur {interact}."
@@ -6615,11 +6615,15 @@ msgstr "ÉTABLI"
 msgid "Not open yet. Keep playing."
 msgstr "Pas encore ouvert. Continue à jouer."
 
-#: ui/world_banner.gd:37
+#: ui/world_banner.gd:39
+msgid "PLANET %d OF %d"
+msgstr "PLANÈTE %d SUR %d"
+
+#: ui/world_banner.gd:39
 msgid "SEED MISSION  ·  WORLD %d"
 msgstr "MISSION SEMENCES  ·  MONDE %d"
 
-#: ui/world_banner.gd:70
+#: ui/world_banner.gd:74
 msgid "Lumi's pod is down on %s. A new world, ruined and waiting. Grow something."
 msgstr "La capsule de Lumi s'est posée sur %s. Un nouveau monde, en ruine, qui attend. Fais pousser quelque chose."
 
