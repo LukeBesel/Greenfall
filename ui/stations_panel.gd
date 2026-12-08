@@ -12,9 +12,9 @@ var _cards: Array[UpgradeCard] = []
 
 func _ready() -> void:
 	add_theme_constant_override("separation", 8)
-	add_child(UITheme.label(tr("BALE AUTOMATION  &  RECYCLING"), 18, UITheme.CREAM))
+	add_child(MachineKit.eyebrow(tr("BALE AUTOMATION  &  RECYCLING")))  # [machines]
 	for id: String in ["conveyor", "auto_baler", "recycler"]:
-		var l := UITheme.label("", 15, UITheme.CREAM)
+		var l := MachineKit.text("", 15, MachineKit.CREAM)
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD
 		add_child(l)
 		var row := HBoxContainer.new()
@@ -22,11 +22,13 @@ func _ready() -> void:
 		add_child(row)
 		var b := Button.new()
 		b.custom_minimum_size = Vector2(320, 44)
+		MachineKit.quiet(b)
 		b.pressed.connect(_on_build.bind(id))
 		row.add_child(b)
 		if id == "auto_baler":
 			_relocate = Button.new()
 			_relocate.custom_minimum_size = Vector2(240, 44)
+			MachineKit.quiet(_relocate)
 			_relocate.text = tr("Move to frontier")
 			_relocate.pressed.connect(func() -> void:
 				var s: Stations = _stations()
@@ -39,6 +41,7 @@ func _ready() -> void:
 		if id == "recycler":
 			_route_btn = Button.new()
 			_route_btn.custom_minimum_size = Vector2(320, 44)
+			MachineKit.quiet(_route_btn)
 			_route_btn.pressed.connect(func() -> void:
 				var s: Stations = _stations()
 				if s:
@@ -47,7 +50,7 @@ func _ready() -> void:
 				refresh())
 			add_child(_route_btn)
 		_rows[id] = {"label": l, "btn": b}
-	_stats = UITheme.label("", 14, UITheme.MUTED)
+	_stats = MachineKit.text("", 14, MachineKit.MUTED)
 	add_child(_stats)
 	var grid := GridContainer.new()
 	grid.columns = 2

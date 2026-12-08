@@ -8,12 +8,13 @@ var _btn: Button
 
 func _ready() -> void:
 	add_theme_constant_override("separation", 8)
-	add_child(UITheme.label(tr("OBSERVATORY"), 18, UITheme.CREAM))
-	_label = UITheme.label("", 15, UITheme.CREAM)
+	add_child(MachineKit.eyebrow(tr("OBSERVATORY")))  # [machines]
+	_label = MachineKit.text("", 15, MachineKit.CREAM)
 	_label.autowrap_mode = TextServer.AUTOWRAP_WORD
 	add_child(_label)
 	_btn = Button.new()
 	_btn.custom_minimum_size = Vector2(320, 44)
+	MachineKit.quiet(_btn)
 	_btn.pressed.connect(func() -> void:
 		var t: Telescope = Telescope.of(self)
 		if t and t.build():

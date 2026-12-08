@@ -3,7 +3,8 @@ extends RefCounted
 ## [tunes] The Keepsakes "CD Player" tab (ui/extras_panel.gd): your CDs with the artist, locked
 ## ones with a lock and where they are found, a Shuffle row on top, and what is playing now.
 
-const CD_COLOR := Color(0.62, 0.86, 1.0)
+## [machines] The radio's walnut (MachineKit.PAINT "radio"); was a cyan.
+const CD_COLOR := Color("#c78f55")
 
 
 static func _t(s: String) -> String:
@@ -12,7 +13,7 @@ static func _t(s: String) -> String:
 
 static func _col(body: Control, width: float, title: String) -> VBoxContainer:
 	var pc := PanelContainer.new()
-	pc.add_theme_stylebox_override("panel", UITheme.box(UITheme.CARD_BG, Color(1, 1, 1, 0.06), 1, 8, 12))
+	pc.add_theme_stylebox_override("panel", MachineKit.fill(MachineKit.STEEL_DOWN, 3, 12, MachineKit.SEAM))
 	pc.custom_minimum_size = Vector2(width, 0)
 	if width <= 0.0:
 		pc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -20,21 +21,53 @@ static func _col(body: Control, width: float, title: String) -> VBoxContainer:
 	var sc := ScrollContainer.new()
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	sc.follow_focus = true
+	style_scroll(sc)
 	pc.add_child(sc)
 	var vb := VBoxContainer.new()
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 6)
+	vb.add_theme_constant_override("separation", 4)
 	sc.add_child(vb)
 	if title != "":
-		vb.add_child(UITheme.label(title, 12, Color(0.4, 0.75, 1.0)))
+		vb.add_child(MachineKit.eyebrow(title))
 	return vb
 
 
 static func _wrap(text: String, size: int, col: Color) -> Label:
-	var l: Label = UITheme.label(text, size, col)
+	var l: Label = MachineKit.text(text, size, col)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	return l
+
+
+## [machines] A thin steel scrollbar (the default one had a grey track and a round knob).
+static func style_scroll(sc: ScrollContainer) -> void:
+	var vs: VScrollBar = sc.get_v_scroll_bar()
+	var track := MachineKit.fill(Color(MachineKit.CREAM, 0.05), 2, 0)
+	track.content_margin_left = 4.0
+	track.content_margin_right = 4.0
+	vs.add_theme_stylebox_override("scroll", track)
+	vs.add_theme_stylebox_override("scroll_focus", track)
+	vs.add_theme_stylebox_override("grabber", MachineKit.fill(Color(MachineKit.CREAM, 0.22), 2, 0))
+	vs.add_theme_stylebox_override("grabber_highlight", MachineKit.fill(Color(MachineKit.CREAM, 0.36), 2, 0))
+	vs.add_theme_stylebox_override("grabber_pressed", MachineKit.fill(Color(MachineKit.CREAM, 0.5), 2, 0))
+	for k: String in ["increment", "decrement", "increment_highlight", "decrement_highlight", "increment_pressed", "decrement_pressed"]:
+		vs.add_theme_icon_override(k, ImageTexture.new())
+
+
+## [machines] A list row: plain, a shade lighter on hover; `on` (playing, chosen) is the cream
+## label with dark ink. `dim` greys the text (locked).
+static func style_row(b: Button, on: bool, dim: bool = false) -> void:
+	var st: Array[StyleBoxFlat] = MachineKit.row_styles()
+	b.add_theme_stylebox_override("normal", st[2] if on else st[0])
+	b.add_theme_stylebox_override("hover", st[2] if on else st[1])
+	b.add_theme_stylebox_override("pressed", st[2])
+	b.add_theme_stylebox_override("disabled", st[0])
+	b.add_theme_stylebox_override("focus", MachineKit.fill(Color(0, 0, 0, 0), 3, 8, Color(MachineKit.CREAM, 0.7)))
+	b.add_theme_font_override("font", MachineKit.head_font() if on else MachineKit.body_font())
+	var fc: Color = MachineKit.INK if on else (MachineKit.FAINT if dim else MachineKit.CREAM)
+	for k: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+		b.add_theme_color_override(k, fc)
+	b.add_theme_color_override("font_disabled_color", MachineKit.FAINT)
 
 
 static func _row(parent: Control, text: String, icon: String, icon_col: Color, cb: Callable, h: float = 52.0) -> Button:
@@ -43,15 +76,16 @@ static func _row(parent: Control, text: String, icon: String, icon_col: Color, c
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.clip_text = true
 	b.custom_minimum_size = Vector2(0, h)
-	b.add_theme_font_size_override("font_size", 14)
+	b.add_theme_font_size_override("font_size", 15)
+	style_row(b, false)
 	b.pressed.connect(func() -> void:
 		Audio.play("click", 1.0, -6.0)
 		cb.call())
 	parent.add_child(b)
 	if icon != "":
-		var iv := ResearchIcons.IconView.new(icon, 26, icon_col, false)
+		var iv := ResearchIcons.IconView.new(icon, 22, icon_col, false)
 		iv.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT)
-		iv.position.x -= 10
+		iv.position.x -= 18
 		b.add_child(iv)
 	return b
 
@@ -63,11 +97,11 @@ static func build(_panel: Node, body: Control, on_btn: Callable, rebuild: Callab
 	var now: String = Tunes.now_playing()
 	var left: VBoxContainer = _col(body, 440, _t("CDS  ·  %d / %d") % [Tunes.found_count(), avail.size()])
 	var shuf: Button = _row(left, "%s%s\n%s" % ["▶  " if mode == Tunes.SHUFFLE else "", _t("Shuffle"), _t("All your CDs, at random")],
-		"recycle", CD_COLOR, func() -> void:
+		"recycle", MachineKit.MUTED, func() -> void:
 			if Radio.play(Tunes.SHUFFLE):
 				EventBus.toast.emit(_t("CD player: shuffle"), "low")
 			rebuild.call())
-	shuf.add_theme_color_override("font_color", UITheme.GOLD if mode == Tunes.SHUFFLE else UITheme.CREAM)
+	style_row(shuf, mode == Tunes.SHUFFLE)
 	on_btn.call(shuf)
 	var focus: Button = shuf if mode == Tunes.SHUFFLE else null
 	for id: String in avail:
@@ -78,25 +112,24 @@ static func build(_panel: Node, body: Control, on_btn: Callable, rebuild: Callab
 			txt = "%s%s\n%s" % ["▶  " if cur else "", _t(Tunes.title(id)), _t("by %s, from %s") % [_t(Tunes.artist_name(id)), Tunes.planet_name(Tunes.home(id))]]
 		else:
 			txt = "? ? ?\n%s" % (_t("Found on %s") % Tunes.planet_name(Tunes.found_on(id)))
-		var b: Button = _row(left, txt, "" if ok else "lock", Color(UITheme.MUTED, 0.7), func() -> void:
+		var b: Button = _row(left, txt, "" if ok else "lock", Color(MachineKit.FAINT, 0.9), func() -> void:
 			if not ok:
 				EventBus.toast.emit(_t("Not found yet: CDs turn up in the rubble on %s.") % Tunes.planet_name(Tunes.found_on(id)), "hint")
 				return
 			if Radio.play(id):
 				EventBus.toast.emit(_t("Now playing: %s by %s") % [_t(Tunes.title(id)), _t(Tunes.artist_name(id))], "low")
 			rebuild.call())
-		b.add_theme_color_override("font_color", UITheme.GOLD if cur else (UITheme.CREAM if ok else UITheme.MUTED))
+		style_row(b, cur, not ok)
 		on_btn.call(b)
 		if cur:
 			focus = b
 	if not Tunes.held().is_empty():
-		left.add_child(UITheme.label(_t("CD CASE  ·  SCRATCHED, ONE PLAY EACH  ·  %d / %d") % [Tunes.held().size(), Tunes.case_size()], 12, Color(0.4, 0.75, 1.0)))
+		left.add_child(MachineKit.eyebrow(_t("CD CASE  ·  SCRATCHED, ONE PLAY EACH  ·  %d / %d") % [Tunes.held().size(), Tunes.case_size()]))
 		for id: String in Tunes.held():
 			var sb: Button = _row(left, "%s\n%s" % [_t("Play once: %s") % _t(Tunes.title(id)), _t("by %s") % _t(Tunes.artist_name(id))], "", Color.WHITE, func() -> void:
 				if Tunes.play_scratched(id):
 					EventBus.toast.emit(_t("Last play: %s by %s") % [_t(Tunes.title(id)), _t(Tunes.artist_name(id))], "low")
 				rebuild.call())
-			sb.add_theme_color_override("font_color", Color(0.75, 0.8, 0.86))
 			on_btn.call(sb)
 	if focus:
 		focus.call_deferred("grab_focus")
@@ -104,14 +137,14 @@ static func build(_panel: Node, body: Control, on_btn: Callable, rebuild: Callab
 	if mode != "" and (mode == Tunes.SHUFFLE or Tunes.is_found(mode)):
 		var id: String = now if now != "" else (mode if mode != Tunes.SHUFFLE else "")
 		if mode == Tunes.SHUFFLE:
-			right.add_child(UITheme.label(_t("Shuffle"), 14, CD_COLOR))
+			right.add_child(MachineKit.eyebrow(_t("Shuffle")))
 		if id != "":
-			right.add_child(UITheme.label(_t(Tunes.title(id)), 26, Color.WHITE))
+			right.add_child(MachineKit.heading(_t(Tunes.title(id)), 28))
 			var a: Dictionary = Tunes.artist(str(Tunes.song(id).get("artist", "")))
-			right.add_child(UITheme.label(_t("by %s, from %s") % [_t(str(a.get("name", ""))), Tunes.planet_name(Tunes.home(id))], 16, UITheme.GOLD))
+			right.add_child(MachineKit.text(_t("by %s, from %s") % [_t(str(a.get("name", ""))), Tunes.planet_name(Tunes.home(id))], 16, MachineKit.CREAM))
 			if str(Tunes.song(id).get("desc", "")) != "":
-				right.add_child(_wrap(_t(str(Tunes.song(id).get("desc", ""))), 15, UITheme.MUTED))
-			right.add_child(_wrap("%s  ·  %s" % [_t(str(a.get("genre", ""))), _t(str(a.get("bio", "")))], 13, UITheme.MUTED))
+				right.add_child(_wrap(_t(str(Tunes.song(id).get("desc", ""))), 15, MachineKit.MUTED))
+			right.add_child(_wrap("%s  ·  %s" % [_t(str(a.get("genre", ""))), _t(str(a.get("bio", "")))], 14, MachineKit.MUTED))
 		var off: Button = _row(right, _t("Turn off (back to the day's music)"), "", Color.WHITE, func() -> void:
 			Radio.play("")
 			EventBus.toast.emit(_t("The CD player goes quiet. The day's music comes back."), "info")
@@ -119,10 +152,10 @@ static func build(_panel: Node, body: Control, on_btn: Callable, rebuild: Callab
 		UITheme.orange_button(off)
 		on_btn.call(off)
 	else:
-		right.add_child(UITheme.label(_t("The day's music"), 26, Color.WHITE))
-		right.add_child(_wrap(_t("Your CDs come on now and then while you work, with quiet in between. Pick one here, or Shuffle, to play them back to back."), 15, UITheme.MUTED))
+		right.add_child(MachineKit.heading(_t("The day's music"), 28))
+		right.add_child(_wrap(_t("Your CDs come on now and then while you work, with quiet in between. Pick one here, or Shuffle, to play them back to back."), 15, MachineKit.MUTED))
 	if Tunes.glim_music():
-		right.add_child(_wrap(_t("Press %s anywhere for the radio.") % Settings.glyph(TunesPicker.ACTION), 13, UITheme.GREEN))  # [v10snd]
+		right.add_child(_wrap(_t("Press %s anywhere for the radio.") % Settings.glyph(TunesPicker.ACTION), 14, MachineKit.MUTED))  # [v10snd]
 	else:
-		right.add_child(_wrap(_t("The music comes from the CD player, so it's softer far away from it."), 13, UITheme.MUTED))
-	right.add_child(_wrap(_t("New CDs turn up in the rubble as you clean. Each planet hides its own."), 13, UITheme.GREEN))
+		right.add_child(_wrap(_t("The music comes from the CD player, so it's softer far away from it."), 14, MachineKit.MUTED))
+	right.add_child(_wrap(_t("New CDs turn up in the rubble as you clean. Each planet hides its own."), 14, MachineKit.MUTED))

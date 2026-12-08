@@ -48,8 +48,7 @@ func _ready() -> void:
 	lr.add_child(_lv_lbl)
 	_lv_pips = BenchKit.Pips.new(5, true, BenchKit.HOLO)
 	lr.add_child(_lv_pips)
-	_name = UITheme.label("", 32, Color.WHITE)
-	_name.add_theme_constant_override("outline_size", 0)
+	_name = MachineKit.heading("", 32)  # [machines]
 	hv.add_child(_name)
 	_desc = BenchKit.body("", UITheme.MUTED)
 	hv.add_child(_desc)
@@ -254,8 +253,7 @@ func _set_gains(lines: Array[String]) -> void:
 	for l: String in lines:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 10)
-		var dot: Label = UITheme.label("+", 20, UITheme.GREEN)
-		dot.add_theme_constant_override("outline_size", 0)
+		var dot: Label = MachineKit.heading("+", 20, MachineKit.OLIVE)
 		row.add_child(dot)
 		row.add_child(BenchKit.body(l, UITheme.CREAM))
 		_gains.add_child(row)
