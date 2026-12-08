@@ -49,9 +49,15 @@ run quit_on_hop -- --fresh --orbit --no-intro --orbit-hop=4 --quit-on-hop=4
 # [v8hex] Owner (Nov 13): every start-area hex clears with the starter tools, and no big item
 # stands round base 1 (exit 1 lists the stuck hexes and the big things).
 run hex_audit -- --fresh --orbit --no-intro --hex-audit --hex-audit-quit
-# [v8seed] "Plant the first seed" played with real key and mouse events (tools/seed_walk.gd): the
-# bot's own path hid that a player could not plant (owner, 2026-11-13).
-run seed_walk -- --fresh --orbit --no-intro --seed-walk --save-dir=check_exit_seed_$$
+# [v13goals] Planting is gone (owner, 26 Nov: the player only cleans): a save from the planting game
+# (seeds, a planted and watered garden, Seedling and Drip robots, the seed step) loads and plays on.
+if tools/check_old_planting_save.sh >screenshots/check_exit_old_planting.log 2>&1; then
+	echo "[check_exit] PASS old_planting (a save from the planting game loads and plays on)"
+else
+	echo "[check_exit] FAIL old_planting: see screenshots/check_exit_old_planting.log"
+	tail -n 20 screenshots/check_exit_old_planting.log
+	fail=1
+fi
 # [v9intro] The opening film leaves the same world watched or skipped (just before the crash).
 if tools/check_intro.sh --quick >screenshots/check_exit_intro.log 2>&1; then
 	echo "[check_exit] PASS intro (watched = skipped)"
@@ -78,7 +84,7 @@ run walk_opening -- --fresh --orbit --intro --walk-opening --save-dir=check_exit
 # [v14qa] the lean-to built: W into its side and back walls never takes Lumi through (before it is built no wall stops him);
 # bales left 150-600 m from Lumi stay where they lie (they fell into the planet and dropped onto Lumi).
 run walk_opening_spots -- --fresh --orbit --no-intro --detector-on --walk-opening --walk-opening-spot="-7.4,-6.7;-7.0,-3.0;-10.5,7.7@pt:6.0:7.6;-7.4,-6.7@shackwall+farbale" --walk-opening-spot-goals=shore,digbale --save-dir=check_exit_spots_$$
-# [v9c] The travel steps (rocket, stations 2 and 6, the drive, the end card) played with real
+# [v9c] The travel steps (rocket, stations 2 and 6, then the ending: home, the finale, the end card) played with real
 # input (tools/walk_travel.gd), and a save in the middle of station 2's chain loaded back.
 run walk_travel -- --fresh --orbit --no-intro --walk-travel --quit-after=4000 --save-dir=check_exit_travel_$$
 # [v10base] Owner playtest 3 #103/#100: fly to station 2 and back with a Continue at each end; the
@@ -96,6 +102,10 @@ run hex_audit_hubs -- --fresh --orbit --no-intro --hex-audit --hex-audit-hubs --
 # [v9d] Every goal and achievement left on Verdance can complete (tools/goal_audit.gd on the globe),
 # and one goal of each kind a player does by hand moves when played with real input (tools/walk_goals.gd).
 run walk_goals -- --fresh --orbit --no-intro --walk-goals --save-dir=check_exit_goals_$$
+# Owner (8 Dec): the purple mission beam shows only when the card names a place, leads to it on
+# reachable ground (or the rocket), moves on with the step and comes back after a reload: every story
+# step, the goal chain, the far bases' chains and the ending (tools/beam_audit.gd, about 9 min).
+run beam_audit -- --fresh --orbit --no-intro --beam-audit --save-dir=check_exit_beam_$$
 # [v9b] The home steps after the first robot (hex2 .. base3, the garden, the Requests board) played
 # with real keys and mouse clicks on the workbench (tools/walk_home.gd).
 run walk_home -- --fresh --orbit --no-intro --walk-home --save-dir=check_exit_home_$$

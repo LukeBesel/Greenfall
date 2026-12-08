@@ -42,8 +42,11 @@ func test_gate_holds_story_lines_until_the_tower() -> void:  # [onboard]
 	assert_eq(got, ["Her last message."], "her last message gets through")
 	GameState.flags["signal_tower"] = 1
 	wren.on_signal_raised(1)
-	assert_eq(GameState.flags["wren_backlog"], [], "the backlog is delivered")
-	assert_true(wren._queue.any(func(q: Dictionary) -> bool: return q["text"] == "A story beat."))
+	# [clarity] Owner, 8 Dec ("no bursts"): the tower moment is her first line, the briefing and the
+	# next step's line. What she couldn't send before is dropped, not replayed on top of it.
+	assert_eq(GameState.flags["wren_backlog"], [], "the backlog is cleared")
+	assert_false(wren._queue.any(func(q: Dictionary) -> bool: return q["text"] == "A story beat."), "and not replayed")
+	assert_eq(wren._queue.size(), 1, "her first line after the tower stands alone")
 
 
 func test_chatter_is_rare_and_spaced() -> void:  # [onboard]
@@ -124,13 +127,13 @@ func test_wren_briefs_then_narrates_each_step_once() -> void:
 	assert_eq(wren._queue.size(), 0, "nothing during a modal")
 	w.set("modal", false)
 	ob._narrate()
-	assert_eq(wren._queue.size(), 3, "the briefing: who she is, the ark, the way home")
+	assert_eq(wren._queue.size(), 2, "the briefing in two lines (v13goals: a burst at the tower was three): who she is, the green and the way home")
 	var brief: String = " ".join(wren._queue.map(func(l: Dictionary) -> String: return str(l["text"])))
 	assert_true(brief.contains("Cradle") and brief.contains("Verdance") and brief.contains("home"))
 	ob._narrate()
-	assert_eq(wren._queue.size(), 4, "then the current step's line")
+	assert_eq(wren._queue.size(), 3, "then the current step's line")
 	ob._narrate()
-	assert_eq(wren._queue.size(), 4, "one line per step")
+	assert_eq(wren._queue.size(), 3, "one line per step")
 	for d: Dictionary in ob.chain:
 		var ls: Array = Objectives.step_lines(d)  # [v6pace] hub steps: their story reason
 		# [v10pace] a step with say_all (the shuttle: why fly on) may speak up to three short lines

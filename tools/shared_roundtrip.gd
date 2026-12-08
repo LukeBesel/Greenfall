@@ -199,12 +199,13 @@ static func _old_save_migration(check: Callable) -> void:
 	Currencies.warn_legacy = true
 	check.call("old_save_loads", true, ok)
 	check.call("old_save_version", GameState.SAVE_VERSION, int(GameState.to_dict()["version"]))
-	check.call("old_save_ids", JSON.stringify(["cubes", "parts", "seeds"]), JSON.stringify(_sorted_keys(GameState.currencies)))
-	check.call("old_save_cubes", 2000.0 + 75.0 * 10.0 + 3.0 * 150.0, snappedf(GameState.get_currency("cubes").to_float(), 0.01))
+	# Planting is gone (owner item 117, save version 7): the 15 seeds become 25 cubes each, the
+	# compost that version 2 put in the press's hopper is dropped with the press.
+	check.call("old_save_ids", JSON.stringify(["cubes", "parts"]), JSON.stringify(_sorted_keys(GameState.currencies)))
+	check.call("old_save_cubes", 2000.0 + 75.0 * 10.0 + 3.0 * 150.0 + 15.0 * 25.0, snappedf(GameState.get_currency("cubes").to_float(), 0.01))
 	check.call("old_save_parts", 40.0 * 5.0 + 120.0 + 60.0 + 30.0 + 11.0 * 5.0 + 2.0 * 25.0 + 10.0 + 150.0, snappedf(GameState.get_currency("parts").to_float(), 0.01))
 	check.call("old_save_no_part_items", 0, GameState.parts.size())  # [ui2]
-	check.call("old_save_seeds", 15.0, snappedf(GameState.get_currency("seeds").to_float(), 0.01))
-	check.call("old_save_hopper", 9.0, snappedf(Composter.hopper(), 0.01))
+	check.call("old_save_no_press_hopper", false, GameState.flags.has("press_hopper"))
 	check.call("old_save_builder_inv", 1, RobotBuilder.count("treads"))
 	check.call("old_save_pace_baler", true, Pace.baler_unlocked())  # [pace] old saves keep their bale press
 	check.call("old_save_pace_lift", Pace.SIZE_LARGE, Pace.lift_class())

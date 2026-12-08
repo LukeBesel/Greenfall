@@ -36,7 +36,7 @@ func _ready() -> void:
 	vb.add_theme_constant_override("separation", 10)
 	pc.add_child(vb)
 	vb.add_child(UITheme.label(tr("SAVE PROFILES"), 26, UITheme.GOLD))
-	var sub := UITheme.label(tr("Each profile has its own planets and progress. Settings are shared."), 14, UITheme.MUTED)
+	var sub := UITheme.label(tr("Each profile has its own progress. Settings are shared."), 14, UITheme.MUTED)
 	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(sub)
 	_list = VBoxContainer.new()
@@ -127,6 +127,9 @@ static func summary_text(s: Dictionary) -> Array[String]:
 	# TRANSLATORS: Save profile summary: play time, number of planets, the current planet's name.
 	var a: String = TranslationServer.translate("%s  ·  %s  ·  on %s") % [ProfileSlots.hours(float(s["time_s"])),
 		TranslationServer.translate_plural("%d planet", "%d planets", w) % w, str(s["world"])]
+	if w <= 1:  # [one planet] a count of one planet only hints at others
+		# TRANSLATORS: Save profile summary: play time and the planet's name.
+		a = TranslationServer.translate("%s  ·  on %s") % [ProfileSlots.hours(float(s["time_s"])), str(s["world"])]
 	var parts: Array[String] = []
 	if str(s.get("district", "")) != "":
 		parts.append(str(s["district"]))
@@ -212,7 +215,7 @@ func _new(n: int, empty: bool) -> void:
 		start.call()
 		return
 	_confirm(tr("START OVER IN %s?") % ProfileSlots.summary(n)["name"],
-		tr("Every world, Heirloom and Starseed in this profile will be erased. The other profiles stay as they are."),
+		tr("Everything in this profile will be erased. The other profiles stay as they are."),
 		tr("Erase and start"), start, Vector2i(n - 1, 1))
 
 
@@ -232,7 +235,7 @@ func _delete(n: int) -> void:
 		_rebuild()
 		_focus(Vector2i(n - 1, 0))
 	_confirm(tr("DELETE %s?") % ProfileSlots.summary(n)["name"],
-		tr("This profile's worlds and progress will be erased. This can't be undone."),
+		tr("This profile's progress will be erased. This can't be undone."),
 		tr("Delete"), del, Vector2i(n - 1, 0))
 
 
