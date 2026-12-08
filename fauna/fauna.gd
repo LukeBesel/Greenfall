@@ -782,6 +782,7 @@ func _spawn(key: String, e: Dictionary) -> bool:
 				_attach_rig(a, "stag" if hash(a.key) % 3 == 0 else "deer")
 			elif sid in ["fox", "fennec", "arctic_fox"]:
 				_attach_rig(a, sid)
+	FaunaArrival.begin(self, a)  # [wildlife] in view or near Lumi: walks in to its spot (fauna/fauna_arrival.gd)
 	animals.append(a)
 	return true
 
@@ -1141,6 +1142,8 @@ func _update(a: Animal, dt: float) -> void:
 	if a.state == St.LEAVE:
 		_update_leave(a, dt)
 		return
+	if a.has_meta("arrive") and FaunaArrival.step(self, a, dt):  # [wildlife] still walking in to its spot
+		return
 	# Never stand in junk: a stray piece moves the animal on.
 	a.check_t -= dt
 	if a.check_t <= 0.0:
@@ -1347,17 +1350,17 @@ func _update_bird(a: Animal, dt: float) -> void:
 		var hd: float = Vector2(to.x, to.z).length()
 		if a.alt > 0.5:
 			# Climbing / cruising: circle out then head for the landing spot.
-			var want := Vector3(to.x, 0, to.z).normalized() * (5.0 if not heron else 3.0)
+			var want := Vector3(to.x, 0, to.z).normalized() * FaunaArrival.landing_speed(hd, 5.0 if not heron else 3.0)  # [wildlife] eases off to land softly
 			var cruise: float = maxf(a.alt * 4.0, 2.5)
 			want.y = clampf((a.target.y + cruise) - a.pos.y, -2.5, 3.0)
 			if hd < 6.0:
 				want.y = clampf((a.target.y + hd * 0.35) - a.pos.y, -3.0, 1.0)
-			a.vel = a.vel.lerp(want, minf(dt * 2.0, 1.0))
+			a.vel = a.vel.lerp(want, minf(dt * FaunaArrival.landing_turn(hd), 1.0))  # [wildlife]
 			a.pos += a.vel * dt
 			a.gait = 0.95 if a.vel.y > -0.4 else 0.25
 			_face(a, a.vel, dt, 4.0)
 			a.roll = lerpf(a.roll, clampf(wrapf(atan2(-a.vel.x, -a.vel.z) - a.yaw, -PI, PI) * 2.0, -0.6, 0.6), dt * 3.0)
-			if hd < 0.4 and absf(a.pos.y - a.target.y) < 0.4:
+			if FaunaArrival.touched_down(hd, a.pos.y - a.target.y):  # [wildlife] (was within 0.4 m)
 				a.pos = a.target
 				a.state = St.PERCH if a.perch else St.PECK
 				a.alt = 0.0
