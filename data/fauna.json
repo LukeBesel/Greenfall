@@ -1,5 +1,5 @@
 {
-  "_doc": "[wild] Ambient animals (fauna/fauna.gd, rules in fauna/fauna_rules.gd, meshes in fauna/fauna_models.gd). regions: city (ordinary city districts), wild (ordinary wilderness districts), or a frontier biome id (dust_flats, frozen_port, sunken_city, cradle_landing). where: land, water (a lake/flood hex), shore (a land hex next to water), district (anywhere; count is per district). levels [min, max]: hex level (0 Junk, 1 Clean, 2 Planted, 3 Growing, 4 Sustained, 5 Thriving); hub ground counts as level 1. junk: true = only on hexes that still have junk (rats; fewer as the hex is cleaned), false = clean ground only. edge: only Sustained+ hexes at the edge of the restored area (deer). time: any, day or night. per_hex [min, max] animals on a qualifying hex (flock size for birds, school size for fish); chance: share of qualifying hexes that get them. cap: most of this species in a district (groups for swarms and schools). coats: tints for the coat mask (variety). kind picks the behaviour. Water species also need the lake hex cleaned; fish numbers grow with lake clarity (research).",
+  "_doc": "[wild] Ambient animals (fauna/fauna.gd, rules in fauna/fauna_rules.gd, meshes in fauna/fauna_models.gd). regions: city (ordinary city districts), wild (ordinary wilderness districts), or a frontier biome id (dust_flats, frozen_port, sunken_city, cradle_landing). where: land, water (a lake/flood hex), shore (a land hex next to water), district (anywhere; count is per district). levels [min, max]: hex level (0 Junk, 1 Clean, 2 Planted, 3 Growing, 4 Sustained, 5 Thriving); hub ground counts as level 1. junk: true = only on hexes that still have junk (rats; fewer as the hex is cleaned), false = clean ground only. edge: only Sustained+ hexes at the edge of the restored area (deer). time: any, day or night. per_hex [min, max] animals on a qualifying hex (flock size for birds, school size for fish); chance: share of qualifying hexes that get them. cap: most of this species in a district (groups for swarms and schools). coats: tints for the coat mask (variety). kind picks the behaviour. Water species also need the lake hex cleaned; fish numbers grow with lake clarity (research). [wildlife] native: true marks Verdance's own species (glasswing, mossback, skipper, driftbell, longback). Region coast: added when the hub region touches the sea (a large water body, fauna/fauna_sea.gd). where sea: sea cells only; open_sea: sea cells away from the shore; sea_shore_on_coast: in a coast hub this species keeps to the sea's shore.",
   "max_agents": 90,
   "spawn_radius": 55.0,
   "despawn_radius": 70.0,
@@ -34,9 +34,9 @@
       "coats": ["#c9a46a", "#a8875a", "#8fa06a"]},
     {"id": "fennec", "name": "Fennec Fox", "kind": "quad", "regions": ["dust_flats", "wild_dust"], "where": "land", "levels": [2, 5], "junk": false, "time": "any", "per_hex": [1, 1], "chance": 0.25, "cap": 2, "scale": 1.0,
       "coats": ["#ffffff"]},
-    {"id": "seal", "name": "Harbour Seal", "kind": "seal", "regions": ["frozen_port", "wild_frost"], "where": "shore", "levels": [1, 5], "ice_ok": true, "junk": false, "time": "any", "per_hex": [1, 2], "chance": 0.6, "cap": 6, "scale": 1.0,
+    {"id": "seal", "name": "Harbour Seal", "kind": "seal", "regions": ["frozen_port", "wild_frost", "coast"], "sea_shore_on_coast": true, "where": "shore", "levels": [1, 5], "ice_ok": true, "junk": false, "time": "any", "per_hex": [1, 2], "chance": 0.6, "cap": 6, "scale": 1.0,
       "coats": ["#c3c7cc", "#a39a90", "#d6d0c4"]},
-    {"id": "gull", "name": "Herring Gull", "kind": "bird", "regions": ["frozen_port", "sunken_city", "wild_coast"], "where": "land", "levels": [1, 5], "ice_ok": true, "junk": false, "time": "day", "per_hex": [2, 4], "chance": 0.4, "cap": 10, "scale": 1.0, "soar": 3,
+    {"id": "gull", "name": "Herring Gull", "kind": "bird", "regions": ["frozen_port", "sunken_city", "wild_coast", "coast"], "sea_shore_on_coast": true, "where": "land", "levels": [1, 5], "ice_ok": true, "junk": false, "time": "day", "per_hex": [2, 4], "chance": 0.4, "cap": 10, "scale": 1.0, "soar": 3,
       "coats": ["#ffffff"]},
     {"id": "arctic_fox", "name": "Arctic Fox", "kind": "quad", "regions": ["frozen_port", "wild_frost"], "where": "land", "levels": [2, 5], "ice_ok": true, "junk": false, "time": "any", "per_hex": [1, 1], "chance": 0.25, "cap": 2, "scale": 1.0,
       "coats": ["#ffffff"]},
@@ -45,6 +45,16 @@
     {"id": "turtle", "name": "Pond Turtle", "kind": "swim", "regions": ["sunken_city"], "where": "water", "levels": [0, 5], "junk": false, "time": "any", "per_hex": [1, 2], "chance": 0.5, "cap": 6, "scale": 1.0,
       "coats": ["#ffffff"]},
     {"id": "crane", "name": "Cradle Crane", "kind": "soarer", "regions": ["cradle_landing"], "where": "district", "levels": [0, 5], "junk": false, "time": "day", "per_hex": [4, 5], "chance": 1.0, "cap": 5, "scale": 1.0,
-      "coats": ["#ffffff"]}
+      "coats": ["#ffffff"]},
+    {"id": "glasswing", "name": "Glasswing", "kind": "soarer", "native": true, "regions": ["city", "wild", "cradle_landing"], "where": "land", "levels": [4, 5], "junk": false, "time": "day", "per_hex": [1, 1], "chance": 0.12, "cap": 3, "scale": 1.0,
+      "coats": ["#9fb3a8", "#b7ab95", "#8fa1ad"]},
+    {"id": "mossback", "name": "Mossback", "kind": "quad", "native": true, "regions": ["city", "wild", "cradle_landing"], "where": "land", "levels": [3, 5], "junk": false, "time": "any", "per_hex": [1, 2], "chance": 0.35, "cap": 6, "scale": 1.0,
+      "coats": ["#6f7d5a", "#7c7a5e", "#5f6f58"]},
+    {"id": "skipper", "name": "Sand Skipper", "kind": "skitter", "native": true, "regions": ["city", "wild", "coast"], "where": "shore", "levels": [1, 5], "junk": false, "time": "day", "per_hex": [2, 4], "chance": 0.5, "cap": 10, "scale": 1.0,
+      "coats": ["#b49a7c", "#a38870", "#c2ab8c"]},
+    {"id": "driftbell", "name": "Driftbell", "kind": "drift", "native": true, "regions": ["coast"], "where": "sea", "levels": [0, 5], "junk": false, "time": "any", "per_hex": [3, 6], "chance": 0.5, "cap": 4, "scale": 1.0,
+      "coats": ["#c9d6d2", "#d8cfc4"]},
+    {"id": "longback", "name": "Longback", "kind": "surfacer", "native": true, "regions": ["coast"], "where": "sea", "open_sea": true, "levels": [0, 5], "junk": false, "time": "any", "per_hex": [1, 1], "chance": 0.1, "cap": 1, "scale": 1.0,
+      "coats": ["#4d5a60", "#5a5750"]}
   ]
 }
