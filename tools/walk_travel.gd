@@ -566,12 +566,15 @@ static func _robot_step(so: SliceOrbit, site: int) -> void:
 	_check(hp.card_text.contains("Bot Bay"), "the robot step: the card asks for a robot at the Bot Bay ('%s')" % hp.card_text)
 	var wt: Variant = ob.waypoint_target()
 	_check(wt is Vector3 and (wt as Vector3).distance_to(bay.stand_point()) < 1.5, "the robot step: the beam stands in front of this base's Bot Bay")
+	# The price in hand before E, as a player walks up with it: the screen's rows refresh four times a
+	# second, so money given 4 frames before the click left the Scoopie's row "short" and the click was
+	# refused ("Not enough cubes or parts.") whenever Lumi came short of it (--walk-journey, a fresh game).
+	_set_money(maxf(keep[0], fl.build_cost("scoopie").to_float() + 20.0), maxf(keep[1], fl.build_parts("scoopie").to_float() + 2.0))
 	_stand(so, p, bay.stand_point(), bay.global_position)
 	await _frames(tree, 6)
 	await _tap(tree, "interact")
 	await _wait(tree, 1.0)
 	_check(bay.is_open(), "the robot step: E at the Bot Bay opens its screen")
-	_set_money(maxf(keep[0], fl.build_cost("scoopie").to_float() + 20.0), maxf(keep[1], fl.build_parts("scoopie").to_float() + 2.0))
 	await _frames(tree, 4)
 	var ld: ListDetail = bay.screen.get("_panel") as ListDetail if bay.is_open() else null
 	var row: Button = (ld.get("_rows") as Dictionary).get("build_scoopie") as Button if ld else null
