@@ -337,8 +337,7 @@ static func _arrival(so: SliceOrbit, site: int, first: bool) -> void:
 		WalkTravel._check(lm.is_empty() or not (wt is Vector3 and (wt as Vector3).distance_to(lm["pos"]) < 1.0), "%s: nothing points at its woken landmark" % nm)
 	if site > 0 and first:  # [v14travel] no sign post between the play camera and Lumi at this base's E spots
 		var blocked: PackedStringArray = await sightlines(so, site)
-		# OPEN (not a check yet): the far Locker spot's sign stands on this line at the rocket (far_yard.gd SPOTS, untested move to (8.5, 0, 3.9))
-		print("%s   all: %s sightlines: %s" % [TAG, nm, "clear" if blocked.is_empty() else "BLOCKED " + "; ".join(blocked)])
+		WalkTravel._check(blocked.is_empty(), "%s: no sign post stands between the play camera and Lumi at the rocket, the bin, the scale and the build spots%s" % [nm, "" if blocked.is_empty() else " (BLOCKED " + "; ".join(blocked) + ")"])
 	# Lumi drives off the landing spot.
 	var at0: Vector3 = p.global_position
 	await WalkTravel._hold(tree, "move_back", 0.8)
@@ -381,7 +380,7 @@ static func _chain(so: SliceOrbit, site: int) -> void:
 		fy.build(site, id, true)
 	await WalkTravel._wait(so.w.get_tree(), 1.0)
 	var blocked: PackedStringArray = await sightlines(so, site)
-	print("%s   all: %s with its machines built, sightlines: %s" % [TAG, HubPlan.hub_name(hp.planet, site), "clear" if blocked.is_empty() else "BLOCKED " + "; ".join(blocked)])
+	WalkTravel._check(blocked.is_empty(), "%s with its machines built: no sign post or machine stands between the play camera and Lumi at its E spots%s" % [HubPlan.hub_name(hp.planet, site), "" if blocked.is_empty() else " (BLOCKED " + "; ".join(blocked) + ")"])
 	for k: String in ["cubes", "parts"]:
 		WalkTravel._check(GameState.get_currency(k).to_float() >= 0.0, "the purse holds %s %.0f" % [k, GameState.get_currency(k).to_float()])
 
