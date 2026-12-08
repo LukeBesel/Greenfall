@@ -580,22 +580,19 @@ func complete() -> void:
 		_complete_goal()
 		return
 	var i: int = step
-	var t: Array[String] = texts(chain[i])
 	step += 1
 	GameState.flags["objective_step"] = step
 	if DevHooks.has("autoplay"):  # pacing log
 		print("[onboard] objective %s done at %.1f min" % [str(chain[i].get("id", "")), float(GameState.stats.get("time_played", 0.0)) / 60.0])
 	_hold = NEXT_DELAY_S
 	_set_hex(-1)
-	var folded: String = _fold_goals()  # [v1guide] goals that already hold ride along
+	_fold_goals()  # [v1guide] goals that already hold ride along (paid, without a word)
 	if step >= chain.size():
 		_fold_front()  # [clarity] the story is done: the goals it already covered don't come up one by one
-	# [clarity] The card is the message: it turns green, says DONE, and the next step slides in. A
-	# toast that only repeats the card's title is one message too many on every step change; it
-	# shows only when it has news (the cubes of the goals folded in).
-	var hud: Variant = world.get("hud") if world else null
-	if folded != "" and hud != null and (hud as Object).has_method("notify"):
-		hud.call("notify", (tr("Objective complete  ·  %s") % t[0]) + folded, "goal")
+	# [clarity] The card is the message: it turns green, says DONE, and the next step slides in. The
+	# "Objective complete · <title>  +N cubes" toast repeated the card on every step change (the
+	# first four steps each fold a goal in, so it came every time, on top of the Baler's and the
+	# tower's own lines). The folded cubes are paid; the counter shows them.
 	if Time.get_ticks_msec() >= quiet_until_ms:  # a moment with its own sound (a base waking) keeps to that one
 		chimes += 1
 		Audio.play("chime", 1.2, -8.0)

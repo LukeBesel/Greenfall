@@ -273,7 +273,8 @@ func test_goals_that_already_hold_fold_in_quietly() -> void:
 	o.complete()  # the last story step
 	assert_true(g.is_done(0) and g.is_done(1), "the goals the story already covered are paid")
 	assert_eq(int(o.current().get("_goal", -1)), 2, "the card goes straight to the first goal still to do")
-	assert_eq((w.hud as Hud).said.size(), 1, "one notice for the step (with the cubes), none per goal: %s" % str((w.hud as Hud).said))
+	assert_eq((w.hud as Hud).said.size(), 0, "no toast for the step (the card says DONE) and none per goal: %s" % str((w.hud as Hud).said))
+	assert_eq(GameState.get_currency("cubes").to_float(), 20.0, "the folded goals are paid all the same")
 	assert_false(g.is_done(3), "a met goal behind an unmet one waits (no windfall)")
 	# The player does the goal on the card: that one is announced, the met ones behind it are not.
 	(w.hud as Hud).said.clear()
