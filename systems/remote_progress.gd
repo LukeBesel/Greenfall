@@ -457,6 +457,8 @@ static func arrive(crews: OrbitCrews) -> Dictionary:
 	var w: Dictionary = CradleMode.current_world()
 	var t: float = away_s(w)
 	var bo: float = boost_used(w)
+	# What the other planets showed for this one (the loaded save's numbers), for the [away] line.
+	var est: Dictionary = estimate(globe_snapshot({}, GameState.orbit, w), w) if GameState.orbit.has("crew_regions") and t > 0.0 else {}
 	var had: bool = w.has("away_s") or w.has("boost_left_s") or w.has("boost_used_s")
 	for k: String in ["away_s", "boost_left_s", "boost_used_s"]:
 		w.erase(k)
@@ -482,6 +484,9 @@ static func arrive(crews: OrbitCrews) -> Dictionary:
 	if pay > 0.0:
 		GameState.add_currency("cubes", BigNum.from_float(pay))
 		GameState.inc_stat("remote_cubes", pay)
+	print("[away] landed on %s after %.0f s of play elsewhere: %d cells cleaned, planet %% +%.3f (estimated +%.3f), %.0f cubes (estimated %.0f)" % [
+		str(w.get("name", "?")), t, int(res.get("cells", 0)), float(res["pct_gain"]) * 100.0, float(est.get("gain", 0.0)) * 100.0, pay,
+		float(est.get("cubes", 0.0)) + float(est.get("waiting_value", 0.0))])
 	return res
 
 

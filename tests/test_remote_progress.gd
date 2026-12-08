@@ -342,6 +342,7 @@ func test_estimate_gain_reads_the_planet_save() -> void:
 	assert_gt(RemoteProgress.estimate_gain(w), g1, "more play elsewhere, more cleaned")
 	DirAccess.remove_absolute(p)
 	DirAccess.remove_absolute(p.get_base_dir())
+	DirAccess.remove_absolute(p.get_base_dir().get_base_dir())
 	SaveManager.dev_dir = keep_dir
 	RemoteProgress._snaps.clear()
 	RemoteProgress._gains.clear()
