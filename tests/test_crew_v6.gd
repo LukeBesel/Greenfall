@@ -308,7 +308,7 @@ func test_command_view_offers_only_jobs_you_have_robots_for() -> void:
 	for l: Dictionary in lines:
 		all += str(l["text"]) + "|"
 	assert_true(all.contains("3"), "the card counts the hub's robots: %s" % all)
-	assert_true(all.contains(tr("Cleaners")) and all.contains(tr("Haulers")) and all.contains(tr("Waterers")), "with a legend row per job: %s" % all)
+	assert_true(all.contains(tr("Cleaners")) and all.contains(tr("Haulers")) and all.contains(tr("Sprayers")), "with a legend row per job: %s" % all)
 	var hints: Array = CommandOverlay.hint_lines(cmd)
 	assert_eq(str(hints[0]), tr("Paint the ground you want cleaned first."))
 	cmd.using_pad = true

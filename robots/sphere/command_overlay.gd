@@ -14,9 +14,9 @@ extends Control
 
 const ROLE_COL: Dictionary = BotBadge.ROLE_COL
 # l10n:begin
-const ROLE_NAME: Dictionary = {"clean": "Cleaners", "haul": "Haulers", "plant": "Planters", "water": "Waterers", "skim": "Skimmers"}
-const PAINT_WHAT: Dictionary = {"clean": "Paint the ground you want cleaned first.", "plant": "Paint where to plant.",
-	"water": "Paint where to water.", "skim": "Paint the water to skim first."}
+const ROLE_NAME: Dictionary = {"clean": "Cleaners", "haul": "Haulers", "plant": "Gardeners", "water": "Sprayers", "skim": "Skimmers"}
+const PAINT_WHAT: Dictionary = {"clean": "Paint the ground you want cleaned first.", "plant": "Paint where your Gardeners go first.",
+	"water": "Paint where your Sprayers go first.", "skim": "Paint the water to skim first."}
 # l10n:end
 const LEGEND_ORDER: Array[String] = ["clean", "haul", "plant", "water", "skim"]
 const CLUSTER_PX: float = 26.0

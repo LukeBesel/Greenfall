@@ -156,7 +156,7 @@ func place_tank(pos: Vector3) -> bool:
 		return false
 	GameState.spend("cubes", tank_cost())
 	_add_tank(pos, float(cfg().get("capacity", 80.0)), true)
-	EventBus.toast.emit(tr("Water Tank placed. Waterers nearby will refill here."), "info")
+	EventBus.toast.emit(tr("Water Tank placed. Sprayers nearby will refill here."), "info")
 	GameState.inc_stat("water_tanks")
 	return true
 
