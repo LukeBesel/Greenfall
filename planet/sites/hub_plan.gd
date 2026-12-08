@@ -301,6 +301,17 @@ static func trade_line() -> String:
 
 # --- The wake's rewards --------------------------------------------------------------------------
 
+## [calm] What a wake gave, as ONE line for the message bar ("Rocket piece: Seed Stock · +30 Seeds").
+## Sentences lose their full stop so the parts read as a list. "" when it gave nothing.
+static func gain_line(lines: Array[String]) -> String:
+	var parts: PackedStringArray = []
+	for ln: String in lines:
+		var t: String = ln.strip_edges().trim_suffix(".").trim_suffix("。")
+		if t != "":
+			parts.append(t)
+	return " · ".join(parts)
+
+
 ## Marks the hub woken and gives what only it gives. Returns the lines to show the player.
 static func wake(planet: String, site: int) -> Array[String]:
 	var out: Array[String] = []
