@@ -936,11 +936,29 @@ func waypoint_target() -> Variant:
 		return sit[0]
 	var stt: Dictionary = step_target(current())
 	var pos: Variant = stt.get("pos", null)
+	if pos is Vector3 and saving_up(stt):
+		# [pacing] Owner 8 Dec: the beam brings you where you need to be. While a bench or Bot Bay buy
+		# can't be paid, that is the junk (it stood on the counter for up to 11 bot minutes).
+		pos = null
+		stt["to"] = "hex"
 	if pos == null and str(stt.get("to", "")) == "hex" and not (is_lost() and needs_home()):
 		pos = hex_beam()  # [v9d] a cleaning step always points somewhere: the outlined hex, when far or off screen
 	if pos == null and is_lost() and needs_home():  # [v3clear] lost on the way home: the beam stands on home (a place, owner #37)
 		pos = away_rocket() if away_rocket() is Vector3 else home_pos()  # [v6pace] from a far base home is a rocket hop
 	return pos
+
+
+## [pacing] The step's target is a counter (the bench, a field bench, the Bot Bay) and its price
+## can't be paid yet: there is nothing to do there, so the beam points at junk to earn with.
+func saving_up(stt: Dictionary) -> bool:
+	if stt.get("fly_home", false):
+		return false
+	var row: Array = stt.get("row", [])
+	var counter: bool = str(stt.get("to", "")) == "bench" or (str(stt.get("to", "")) == "place" and not row.is_empty())
+	if not counter:
+		return false
+	var price: Dictionary = _step_price()
+	return not price.is_empty() and not GameState.can_afford_all(price)
 
 
 ## [v10guide] Critic 5 (the trail ran to the next dirty hex while the card said "Carry your bale

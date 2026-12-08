@@ -414,6 +414,7 @@ func on_hex_clean(hid: int, quiet: bool = false) -> void:
 	GameState.add_currency("cubes", bonus)
 	if first:
 		GameState.inc_stat("hexes_cleaned")
+		HexSalvage.pay()  # [pacing] a little Parts from every new clean hex (Parts walls)
 	var center: Vector3 = field.hex_center(hid)
 	var u: Vector3 = center.normalized()
 	var patch: Patch = w.get("patch")
