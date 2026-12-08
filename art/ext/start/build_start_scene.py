@@ -59,8 +59,9 @@ LOOKS = {
                  cloud_lit="#ffc79a", cloud_dark="#4f5870", cover=0.50, air=1.3, dust=1.6),
     "day": dict(elev=33, az=48, key="#ffe9c8", key_w=7.0, sky=0.13, exposure=-0.5, haze=0.0024, haze_col="#d6c4b2",
                 cloud_lit="#f4ece2", cloud_dark="#8d8f98", cover=0.42, air=1.0, dust=2.4),
-    "night": dict(elev=38, az=-50, key="#9fb4d8", key_w=0.42, sky=0.0, exposure=2.75, haze=0.0030, haze_col="#56688c",
-                  cloud_lit="#3a4a6c", cloud_dark="#0d1424", cover=0.45, air=1.0, dust=1.0),
+    "night": dict(elev=42, az=-112, key="#9fb4d8", key_w=0.42, sky=0.0, exposure=2.9, haze=0.0011, haze_col="#56688c",
+                  cloud_lit="#3a4a6c", cloud_dark="#0d1424", cover=0.45, air=1.0, dust=1.0,
+                  street_wet=0.76, street_rim=0.8),
 }
 LOOKS["fixed"] = dict(LOOKS["dusk"])
 LK = LOOKS[A.look]
@@ -417,7 +418,9 @@ M = {}
 
 
 def build_materials():
-    M["asphalt"] = ground_mat("asphalt", "worn_asphalt", 0.22, "#4a3d37", 0.62, 0.2, damp=1.0, tint_amt=0.95, rim=0.42, dark=0.62)
+    # At night a damp street mirrors the whole sky at a low angle and reads as snow, so the night look keeps it drier.
+    M["asphalt"] = ground_mat("asphalt", "worn_asphalt", 0.22, "#4a3d37", LK.get("street_wet", 0.62), 0.2, damp=1.0, tint_amt=0.95,
+                              rim=LK.get("street_rim", 0.42), dark=0.62)
     M["slab"] = ground_mat("slab", "concrete_pavement", 0.3, P["slab"], 0.58, 0.33, damp=0.6, tint_amt=0.85)
     M["kerb"] = tex_mat("kerb", "dirty_concrete", 0.45, "#7c6a64", 0.6, 0.85, 0.0)
     M["brick_a"] = tex_mat("brick_a", "red_brick", 0.42, P["brick"], 0.72, 1.0, 2.2)

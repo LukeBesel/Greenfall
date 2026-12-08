@@ -1,6 +1,6 @@
 # Builds the two boards in art/ext/start/renders/ from the stills:
 #   board_hours.jpg    the same play view at dusk, by day and at night, with the bench-fixed frame
-#   board_palette.jpg  the palette of the starting scene: art-direction values beside what the dusk frame measures
+#   board_palette.jpg  the palette the scene is built from, and the twelve main colours of each frame by share
 #   python3 art/ext/start/make_board.py
 import os
 
@@ -34,49 +34,55 @@ def hours():
     board.save(os.path.join(OUT, "board_hours.jpg"), quality=90)
 
 
-# name, art-direction value, where to sample it in start_dusk_wake.jpg / start_dusk_play.jpg (file, x, y as fractions)
+# name, art-direction value (docs/ART_DIRECTION.md sections 2 and 4)
 SWATCHES = [
-    ("Slab, concrete", "#8c7671", ("start_dusk_play.jpg", 0.60, 0.80)),
-    ("Asphalt", "#55453d", ("start_dusk_wide.jpg", 0.25, 0.55)),
-    ("Brick", "#6b4a40", ("start_dusk_play.jpg", 0.82, 0.30)),
-    ("Shell white", "#d9d2c4", ("start_dusk_wake.jpg", 0.38, 0.33)),
-    ("Graphite", "#2b2d30", ("start_dusk_wake.jpg", 0.74, 0.54)),
-    ("Old-town teal", "#6f8f84", ("start_dusk_wake.jpg", 0.74, 0.47)),
-    ("Service orange", "#d9772b", ("start_dusk_wake.jpg", 0.72, 0.385)),
-    ("Sky warm", "#cda287", ("start_dusk_play.jpg", 0.30, 0.22)),
-    ("Sky cool", "#7f8ea6", ("start_dusk_wake.jpg", 0.10, 0.06)),
-    ("Lumi cyan", "#3fd6e6", ("start_dusk_wake.jpg", 0.345, 0.50)),
-    ("Low power red", "#e2472f", None),
-    ("Amber (off until the bench is fixed)", "#ffb342", None),
+    ("Slab, concrete", "#8c7671"), ("Asphalt", "#55453d"), ("Brick", "#6b4a40"), ("Shell white", "#d9d2c4"),
+    ("Graphite", "#2b2d30"), ("Old-town teal", "#6f8f84"), ("Service orange", "#d9772b"), ("Sky warm", "#cda287"),
+    ("Sky cool", "#7f8ea6"), ("Lumi cyan", "#3fd6e6"), ("Low power red", "#e2472f"), ("Amber: bench fixed", "#ffb342"),
 ]
+FRAMES = [("start_dusk_play.jpg", "dusk, play"), ("start_dusk_wake.jpg", "dusk, wake"), ("start_fixed_play.jpg", "dusk, bench on"),
+          ("start_day_play.jpg", "mid-morning"), ("start_night_play.jpg", "night")]
+
+
+def made_of(path, n=12):
+    """The frame boiled down to n colours, largest share first: [(share, rgb)]."""
+    im = Image.open(path).convert("RGB").resize((320, 180), Image.BOX)
+    q = im.quantize(colors=n, method=Image.MEDIANCUT, dither=Image.Dither.NONE)
+    pal = q.getpalette()
+    counts = sorted(q.getcolors(), reverse=True)
+    total = sum(c for c, _ in counts)
+    return [(c / total, tuple(pal[i * 3:i * 3 + 3])) for c, i in counts]
 
 
 def palette():
-    sw, sh, pad, cap = 150, 96, 14, 44
+    sw, sh, pad = 150, 84, 14
     n = len(SWATCHES)
-    board = Image.new("RGB", (pad + n * (sw + pad), pad * 2 + sh * 2 + cap + 40), PAPER)
+    width = pad + n * (sw + pad)
+    bar_h, row = 46, 74
+    board = Image.new("RGB", (width, pad * 2 + 34 + sh + 50 + 40 + row * len(FRAMES)), PAPER)
     d = ImageDraw.Draw(board)
-    d.text((pad, pad), "Top: the art-direction value.   Bottom: the same material in the dusk frames, in that light.", fill=INK, font=font(16))
+    d.text((pad, pad), "The palette the scene is built from (art direction, sections 2 and 4)", fill=INK, font=font(16))
     y0 = pad + 34
-    cache = {}
-    for i, (name, hexv, pick) in enumerate(SWATCHES):
+    for i, (name, hexv) in enumerate(SWATCHES):
         x = pad + i * (sw + pad)
-        rgb = tuple(int(hexv[k:k + 2], 16) for k in (1, 3, 5))
-        d.rectangle([x, y0, x + sw, y0 + sh], fill=rgb)
-        if pick and os.path.exists(os.path.join(OUT, pick[0])):
-            im = cache.setdefault(pick[0], Image.open(os.path.join(OUT, pick[0])).convert("RGB"))
-            px, py = int(pick[1] * im.width), int(pick[2] * im.height)
-            patch = im.crop((px - 6, py - 6, px + 6, py + 6)).resize((1, 1), Image.BOX).getpixel((0, 0))
-            d.rectangle([x, y0 + sh, x + sw, y0 + sh * 2], fill=patch)
-        else:
-            d.rectangle([x, y0 + sh, x + sw, y0 + sh * 2], outline=RULE)
-        words = name.split(" ")
-        line1, line2 = name, ""
-        if len(name) > 16:
-            k = len(words) // 2 if len(words) < 4 else 1
-            line1, line2 = " ".join(words[:k]), " ".join(words[k:])
-        d.text((x, y0 + sh * 2 + 6), line1, fill=INK, font=font(13))
-        d.text((x, y0 + sh * 2 + 22), (line2 + "  " if line2 else "") + hexv, fill=INK, font=font(12))
+        d.rectangle([x, y0, x + sw, y0 + sh], fill=tuple(int(hexv[k:k + 2], 16) for k in (1, 3, 5)))
+        d.text((x, y0 + sh + 6), name, fill=INK, font=font(13))
+        d.text((x, y0 + sh + 23), hexv, fill=INK, font=font(12))
+    y = y0 + sh + 62
+    d.text((pad, y), "What each frame is made of: its twelve main colours, by share of the picture", fill=INK, font=font(16))
+    y += 32
+    for name, label in FRAMES:
+        path = os.path.join(OUT, name)
+        if not os.path.exists(path):
+            continue
+        x = pad + 150
+        d.text((pad, y + 14), label, fill=INK, font=font(14))
+        span = width - pad - x
+        for share, rgb in made_of(path):
+            w = max(1, round(share * span))
+            d.rectangle([x, y, x + w, y + bar_h], fill=rgb)
+            x += w
+        y += row
     board.save(os.path.join(OUT, "board_palette.jpg"), quality=92)
 
 
