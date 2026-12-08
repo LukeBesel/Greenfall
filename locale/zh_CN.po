@@ -642,7 +642,7 @@ msgstr "公园开放至黄昏"
 msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  生命"
 
-#: planet/orbit_layers.gd:182 planet/sites/orbit_sites.gd:266 robots/sphere/command_overlay.gd:195
+#: planet/orbit_layers.gd:182 planet/sites/orbit_sites.gd:267 robots/sphere/command_overlay.gd:195
 msgid "Base %d"
 msgstr "基地 %d"
 
@@ -839,27 +839,27 @@ msgstr "%s  ·  %s"
 msgid "The rocket is in flight."
 msgstr "火箭正在飞行。"
 
-#: planet/sites/orbit_sites.gd:167
+#: planet/sites/orbit_sites.gd:168
 msgid "Bases restored: %d of %d"
 msgstr "已修复基地：%d / %d"
 
-#: planet/sites/orbit_sites.gd:205
+#: planet/sites/orbit_sites.gd:206
 msgid "E   Rocket: choose a destination"
 msgstr "E   火箭：选择目的地"
 
-#: planet/sites/orbit_sites.gd:245
+#: planet/sites/orbit_sites.gd:246
 msgid "HOME"
 msgstr "家"
 
-#: planet/sites/orbit_sites.gd:245
+#: planet/sites/orbit_sites.gd:246
 msgid "NEXT STOP"
 msgstr "下一站"
 
-#: planet/sites/orbit_sites.gd:247
+#: planet/sites/orbit_sites.gd:248
 msgid "Upgrade the rocket first"
 msgstr "先升级火箭"
 
-#: planet/sites/orbit_sites.gd:265
+#: planet/sites/orbit_sites.gd:266
 msgid "%s site"
 msgstr "%s地点"
 
@@ -12417,6 +12417,122 @@ msgstr "传感器模块"
 #: data/parts.json:types[module].name
 msgid "Special Module"
 msgstr "特殊模块"
+
+#: data/place_lines.json:verdance
+msgid "The water tower's ladder is painted orange. The early shift used it to find their way in fog."
+msgstr ""
+
+#: data/place_lines.json:verdance
+msgid "Half of Landing Yard is clean. The market had bunting once. I can see where it hung."
+msgstr ""
+
+#: data/place_lines.json:verdance
+msgid "There were jam jars along that low wall. Families left spare seedlings in them for anyone."
+msgstr ""
+
+#: data/place_lines.json:verdance
+msgid "The windpump still turns at night. Nobody asked it to."
+msgstr ""
+
+#: data/place_lines.json:verdance
+msgid "Garden Row is half clean. Something is coming up between the paving stones."
+msgstr ""
+
+#: data/place_lines.json:verdance
+msgid "See the chalk mark on the slab? The crane driver could set a hull plate on it to a thumb's width."
+msgstr ""
+
+#: data/place_lines.json:verdance
+msgid "The red lamp on top of the crane is still on. I could always find the works by it."
+msgstr ""
+
+#: data/place_lines.json:verdance
+msgid "Half clean. The works sounds different now. Less wind in loose metal."
+msgstr ""
+
+#: data/place_lines.json:verdance
+msgid "On a clear morning you could hear the school announcements from halfway down this hill."
+msgstr ""
+
+#: data/place_lines.json:verdance
+msgid "The mast is the tallest thing on Verdance. At night it is the first thing I look for."
+msgstr ""
+
+#: data/place_lines.json:verdance
+msgid "Signal Heights is half clean. The school roof is green."
+msgstr ""
+
+#: data/place_lines.json:verdance
+msgid "The ticket booth has a little stool, for children who could not reach the counter."
+msgstr ""
+
+#: data/place_lines.json:verdance
+msgid "The Big Wheel at night. They used to light every spoke."
+msgstr ""
+
+#: data/place_lines.json:verdance
+msgid "Half of the Fairground is clean. Somebody will want to ride that wheel again."
+msgstr ""
+
+#: data/place_lines.json:verdance
+msgid "The afternoon shift read the stack's shadow like a clock. When it touched the gate, the kettle went on."
+msgstr ""
+
+#: data/place_lines.json:verdance
+msgid "No smoke from the stack tonight. The first clean night here in a very long time."
+msgstr ""
+
+#: data/place_lines.json:verdance
+msgid "Stack Works is half clean. The air over the tanks has stopped shimmering."
+msgstr ""
+
+#: data/place_lines.json:verdance
+msgid "The last bus still has its school-run sign behind the windscreen. Cardboard, written by hand."
+msgstr ""
+
+#: data/place_lines.json:verdance
+msgid "The depot clock stopped at ten past six. The last bus left at six."
+msgstr ""
+
+#: data/place_lines.json:verdance
+msgid "Half clean. The bays are numbered again. Someone repainted them every spring."
+msgstr ""
+
+#: data/place_lines.json:verdance
+msgid "Every door in the flats has a row of hooks for work gloves. Some still have gloves on them."
+msgstr ""
+
+#: data/place_lines.json:verdance
+msgid "Crane Court was the loudest street on Verdance at night. Music from every balcony."
+msgstr ""
+
+#: data/place_lines.json:verdance
+msgid "Half of Crane Court is clean. The tower crane could reach every roof from where it stands."
+msgstr ""
+
+#: data/place_lines.json:verdance
+msgid "The tank has height marks painted up its side, with names beside them."
+msgstr ""
+
+#: data/place_lines.json:verdance
+msgid "The top mark on the tank says Amir. He was on his toes. His mother said it did not count."
+msgstr ""
+
+#: data/place_lines.json:verdance
+msgid "Tank Hill is half clean. You can see the whole valley from the top now."
+msgstr ""
+
+#: data/place_lines.json:verdance
+msgid "The keeper put a second lamp at the foot of the steps on foggy nights. It is still there."
+msgstr ""
+
+#: data/place_lines.json:verdance
+msgid "The lighthouse is dark, but the lake is not. The water is clear enough to hold the stars."
+msgstr ""
+
+#: data/place_lines.json:verdance
+msgid "Half of Lake Light is clean. The keeper's steps go all the way down to the water again."
+msgstr ""
 
 #: data/planets.json:verdance.hubs[landing_yard].name
 msgid "Landing Yard"

@@ -639,7 +639,7 @@ msgstr "[ÞÀŔĶ ÔÞÉÑ ŢÎĻĻ ÐÛŠĶ ~~~~]"
 msgid "LIGHT  WATER  LIFE"
 msgstr "[ĻÎĜĤŢ  ŴÀŢÉŔ  ĻÎFÉ ~~~]"
 
-#: planet/orbit_layers.gd:182 planet/sites/orbit_sites.gd:266 robots/sphere/command_overlay.gd:195
+#: planet/orbit_layers.gd:182 planet/sites/orbit_sites.gd:267 robots/sphere/command_overlay.gd:195
 msgid "Base %d"
 msgstr "[Bàšé %d ~]"
 
@@ -837,27 +837,27 @@ msgstr "[%s  ·  ţĥé %s ~~]"
 msgid "The rocket is in flight."
 msgstr "[Ţĥé ŕôçķéţ îš îñ ƒļîĝĥţ. ~~~~~]"
 
-#: planet/sites/orbit_sites.gd:167
+#: planet/sites/orbit_sites.gd:168
 msgid "Bases restored: %d of %d"
 msgstr "[Bàšéš ŕéšţôŕéð: %d ôƒ %d ~~~~~]"
 
-#: planet/sites/orbit_sites.gd:205
+#: planet/sites/orbit_sites.gd:206
 msgid "E   Rocket: choose a destination"
 msgstr "E   [Ŕôçķéţ: çĥôôšé à ðéšţîñàţîôñ ~~~~~~~]"
 
-#: planet/sites/orbit_sites.gd:245
+#: planet/sites/orbit_sites.gd:246
 msgid "HOME"
 msgstr "[ĤÔMÉ ~]"
 
-#: planet/sites/orbit_sites.gd:245
+#: planet/sites/orbit_sites.gd:246
 msgid "NEXT STOP"
 msgstr "[ÑÉXŢ ŠŢÔÞ ~]"
 
-#: planet/sites/orbit_sites.gd:247
+#: planet/sites/orbit_sites.gd:248
 msgid "Upgrade the rocket first"
 msgstr "[Ûþĝŕàðé ţĥé ŕôçķéţ ƒîŕšţ ~~~~~]"
 
-#: planet/sites/orbit_sites.gd:265
+#: planet/sites/orbit_sites.gd:266
 msgid "%s site"
 msgstr "[%s šîţé ~]"
 
@@ -12431,6 +12431,122 @@ msgstr "[Šéñšôŕ Môðûļé ~~]"
 #: data/parts.json:types[module].name
 msgid "Special Module"
 msgstr "[Šþéçîàļ Môðûļé ~~]"
+
+#: data/place_lines.json:verdance
+msgid "The water tower's ladder is painted orange. The early shift used it to find their way in fog."
+msgstr "[Ţĥé ŵàţéŕ ţôŵéŕ'š ļàððéŕ îš þàîñţéð ôŕàñĝé. Ţĥé éàŕļý šĥîƒţ ûšéð îţ ţô ƒîñð ţĥéîŕ ŵàý îñ ƒôĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/place_lines.json:verdance
+msgid "Half of Landing Yard is clean. The market had bunting once. I can see where it hung."
+msgstr "[Ĥàļƒ ôƒ Ļàñðîñĝ Ýàŕð îš çļéàñ. Ţĥé màŕķéţ ĥàð bûñţîñĝ ôñçé. Î çàñ šéé ŵĥéŕé îţ ĥûñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/place_lines.json:verdance
+msgid "There were jam jars along that low wall. Families left spare seedlings in them for anyone."
+msgstr "[Ţĥéŕé ŵéŕé ĵàm ĵàŕš àļôñĝ ţĥàţ ļôŵ ŵàļļ. Fàmîļîéš ļéƒţ šþàŕé šééðļîñĝš îñ ţĥém ƒôŕ àñýôñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/place_lines.json:verdance
+msgid "The windpump still turns at night. Nobody asked it to."
+msgstr "[Ţĥé ŵîñðþûmþ šţîļļ ţûŕñš àţ ñîĝĥţ. Ñôbôðý àšķéð îţ ţô. ~~~~~~~~~~~~~~~~]"
+
+#: data/place_lines.json:verdance
+msgid "Garden Row is half clean. Something is coming up between the paving stones."
+msgstr "[Ĝàŕðéñ Ŕôŵ îš ĥàļƒ çļéàñ. Šôméţĥîñĝ îš çômîñĝ ûþ béţŵééñ ţĥé þàvîñĝ šţôñéš. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/place_lines.json:verdance
+msgid "See the chalk mark on the slab? The crane driver could set a hull plate on it to a thumb's width."
+msgstr "[Šéé ţĥé çĥàļķ màŕķ ôñ ţĥé šļàb? Ţĥé çŕàñé ðŕîvéŕ çôûļð šéţ à ĥûļļ þļàţé ôñ îţ ţô à ţĥûmb'š ŵîðţĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/place_lines.json:verdance
+msgid "The red lamp on top of the crane is still on. I could always find the works by it."
+msgstr "[Ţĥé ŕéð ļàmþ ôñ ţôþ ôƒ ţĥé çŕàñé îš šţîļļ ôñ. Î çôûļð àļŵàýš ƒîñð ţĥé ŵôŕķš bý îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/place_lines.json:verdance
+msgid "Half clean. The works sounds different now. Less wind in loose metal."
+msgstr "[Ĥàļƒ çļéàñ. Ţĥé ŵôŕķš šôûñðš ðîƒƒéŕéñţ ñôŵ. Ļéšš ŵîñð îñ ļôôšé méţàļ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/place_lines.json:verdance
+msgid "On a clear morning you could hear the school announcements from halfway down this hill."
+msgstr "[Ôñ à çļéàŕ môŕñîñĝ ýôû çôûļð ĥéàŕ ţĥé šçĥôôļ àññôûñçéméñţš ƒŕôm ĥàļƒŵàý ðôŵñ ţĥîš ĥîļļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/place_lines.json:verdance
+msgid "The mast is the tallest thing on Verdance. At night it is the first thing I look for."
+msgstr "[Ţĥé màšţ îš ţĥé ţàļļéšţ ţĥîñĝ ôñ Véŕðàñçé. Àţ ñîĝĥţ îţ îš ţĥé ƒîŕšţ ţĥîñĝ Î ļôôķ ƒôŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/place_lines.json:verdance
+msgid "Signal Heights is half clean. The school roof is green."
+msgstr "[Šîĝñàļ Ĥéîĝĥţš îš ĥàļƒ çļéàñ. Ţĥé šçĥôôļ ŕôôƒ îš ĝŕééñ. ~~~~~~~~~~~~~~~~]"
+
+#: data/place_lines.json:verdance
+msgid "The ticket booth has a little stool, for children who could not reach the counter."
+msgstr "[Ţĥé ţîçķéţ bôôţĥ ĥàš à ļîţţļé šţôôļ, ƒôŕ çĥîļðŕéñ ŵĥô çôûļð ñôţ ŕéàçĥ ţĥé çôûñţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/place_lines.json:verdance
+msgid "The Big Wheel at night. They used to light every spoke."
+msgstr "[Ţĥé Bîĝ Ŵĥééļ àţ ñîĝĥţ. Ţĥéý ûšéð ţô ļîĝĥţ évéŕý šþôķé. ~~~~~~~~~~~~~~~~]"
+
+#: data/place_lines.json:verdance
+msgid "Half of the Fairground is clean. Somebody will want to ride that wheel again."
+msgstr "[Ĥàļƒ ôƒ ţĥé Fàîŕĝŕôûñð îš çļéàñ. Šômébôðý ŵîļļ ŵàñţ ţô ŕîðé ţĥàţ ŵĥééļ àĝàîñ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/place_lines.json:verdance
+msgid "The afternoon shift read the stack's shadow like a clock. When it touched the gate, the kettle went on."
+msgstr "[Ţĥé àƒţéŕñôôñ šĥîƒţ ŕéàð ţĥé šţàçķ'š šĥàðôŵ ļîķé à çļôçķ. Ŵĥéñ îţ ţôûçĥéð ţĥé ĝàţé, ţĥé ķéţţļé ŵéñţ ôñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/place_lines.json:verdance
+msgid "No smoke from the stack tonight. The first clean night here in a very long time."
+msgstr "[Ñô šmôķé ƒŕôm ţĥé šţàçķ ţôñîĝĥţ. Ţĥé ƒîŕšţ çļéàñ ñîĝĥţ ĥéŕé îñ à véŕý ļôñĝ ţîmé. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/place_lines.json:verdance
+msgid "Stack Works is half clean. The air over the tanks has stopped shimmering."
+msgstr "[Šţàçķ Ŵôŕķš îš ĥàļƒ çļéàñ. Ţĥé àîŕ ôvéŕ ţĥé ţàñķš ĥàš šţôþþéð šĥîmméŕîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/place_lines.json:verdance
+msgid "The last bus still has its school-run sign behind the windscreen. Cardboard, written by hand."
+msgstr "[Ţĥé ļàšţ bûš šţîļļ ĥàš îţš šçĥôôļ-ŕûñ šîĝñ béĥîñð ţĥé ŵîñðšçŕééñ. Çàŕðbôàŕð, ŵŕîţţéñ bý ĥàñð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/place_lines.json:verdance
+msgid "The depot clock stopped at ten past six. The last bus left at six."
+msgstr "[Ţĥé ðéþôţ çļôçķ šţôþþéð àţ ţéñ þàšţ šîx. Ţĥé ļàšţ bûš ļéƒţ àţ šîx. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/place_lines.json:verdance
+msgid "Half clean. The bays are numbered again. Someone repainted them every spring."
+msgstr "[Ĥàļƒ çļéàñ. Ţĥé bàýš àŕé ñûmbéŕéð àĝàîñ. Šôméôñé ŕéþàîñţéð ţĥém évéŕý šþŕîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/place_lines.json:verdance
+msgid "Every door in the flats has a row of hooks for work gloves. Some still have gloves on them."
+msgstr "[Évéŕý ðôôŕ îñ ţĥé ƒļàţš ĥàš à ŕôŵ ôƒ ĥôôķš ƒôŕ ŵôŕķ ĝļôvéš. Šômé šţîļļ ĥàvé ĝļôvéš ôñ ţĥém. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/place_lines.json:verdance
+msgid "Crane Court was the loudest street on Verdance at night. Music from every balcony."
+msgstr "[Çŕàñé Çôûŕţ ŵàš ţĥé ļôûðéšţ šţŕééţ ôñ Véŕðàñçé àţ ñîĝĥţ. Mûšîç ƒŕôm évéŕý bàļçôñý. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/place_lines.json:verdance
+msgid "Half of Crane Court is clean. The tower crane could reach every roof from where it stands."
+msgstr "[Ĥàļƒ ôƒ Çŕàñé Çôûŕţ îš çļéàñ. Ţĥé ţôŵéŕ çŕàñé çôûļð ŕéàçĥ évéŕý ŕôôƒ ƒŕôm ŵĥéŕé îţ šţàñðš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/place_lines.json:verdance
+msgid "The tank has height marks painted up its side, with names beside them."
+msgstr "[Ţĥé ţàñķ ĥàš ĥéîĝĥţ màŕķš þàîñţéð ûþ îţš šîðé, ŵîţĥ ñàméš béšîðé ţĥém. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/place_lines.json:verdance
+msgid "The top mark on the tank says Amir. He was on his toes. His mother said it did not count."
+msgstr "[Ţĥé ţôþ màŕķ ôñ ţĥé ţàñķ šàýš Àmîŕ. Ĥé ŵàš ôñ ĥîš ţôéš. Ĥîš môţĥéŕ šàîð îţ ðîð ñôţ çôûñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/place_lines.json:verdance
+msgid "Tank Hill is half clean. You can see the whole valley from the top now."
+msgstr "[Ţàñķ Ĥîļļ îš ĥàļƒ çļéàñ. Ýôû çàñ šéé ţĥé ŵĥôļé vàļļéý ƒŕôm ţĥé ţôþ ñôŵ. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/place_lines.json:verdance
+msgid "The keeper put a second lamp at the foot of the steps on foggy nights. It is still there."
+msgstr "[Ţĥé ķééþéŕ þûţ à šéçôñð ļàmþ àţ ţĥé ƒôôţ ôƒ ţĥé šţéþš ôñ ƒôĝĝý ñîĝĥţš. Îţ îš šţîļļ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/place_lines.json:verdance
+msgid "The lighthouse is dark, but the lake is not. The water is clear enough to hold the stars."
+msgstr "[Ţĥé ļîĝĥţĥôûšé îš ðàŕķ, bûţ ţĥé ļàķé îš ñôţ. Ţĥé ŵàţéŕ îš çļéàŕ éñôûĝĥ ţô ĥôļð ţĥé šţàŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/place_lines.json:verdance
+msgid "Half of Lake Light is clean. The keeper's steps go all the way down to the water again."
+msgstr "[Ĥàļƒ ôƒ Ļàķé Ļîĝĥţ îš çļéàñ. Ţĥé ķééþéŕ'š šţéþš ĝô àļļ ţĥé ŵàý ðôŵñ ţô ţĥé ŵàţéŕ àĝàîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets.json:verdance.hubs[landing_yard].name
 msgid "Landing Yard"
