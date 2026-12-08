@@ -9,6 +9,33 @@ robots help; cleaned land turns green. The round planet is the only game. Kid-si
 Read first: `CLAUDE.md` (commands and every check), the top of `docs/ROADMAP.md` (hand-off of 26 Nov), `docs/OWNER_FEEDBACK.md`
 (the owner's words; items 89-116 are the current spec), `docs/QA_VERDANCE.md`.
 
+## The owner's direction, 8 Dec (overrides anything older; every track follows it)
+"Focus on perfecting vibe and feel / looks. This needs to look really good and have no bugs. It should guide you easily through the
+game and solely just focus on this one planet. Moon sweeper vibes but dont make it feel like ai. Like a professional sci-fi game to
+clean up this planet."
+
+What that means for the work:
+- **One planet.** Verdance is the whole game for this release. No work on other planets, the system map beyond what leaving
+  Verdance needs, Cradle modes or post-game. Where the game points at other planets, it should end well on Verdance instead.
+- **Looks and feel come first**, then bugs, then guidance. New features only when they serve those three.
+- **Moon Sweepers mood:** a calm, satisfying clean-up job on a lonely world. Slow sweeps that leave a clean trail, chunky readable
+  machines doing honest work, quiet atmosphere, the pleasure of a tidy patch growing. Not loud, not busy, not jokey.
+- **Professional sci-fi, not "made by AI".** The usual tells to remove: everything glowing cyan; a different style on every object;
+  random greebles with no function; noise textures that mean nothing; purple-pink gradients; over-saturated colour; too many things
+  moving and popping at once; walls of text and toasts; names and lines that sound generated. What a studio does instead: ONE
+  restrained palette and material language used everywhere (see docs/ART_DIRECTION.md once track A0 has written it); forms that
+  follow function (you can see how a machine opens, lifts, rolls, is serviced); light with a clear key and soft fill; empty space
+  left empty; few, deliberate accent colours with a meaning (one colour = interact, one = danger, one = Lumi); motion with weight
+  and a reason; short plain text, said once.
+- **No bugs:** a fault found in play is fixed at its cause with a check that fails before the fix. Nothing is "known flaky".
+- **Easy guidance:** at every moment a new player knows the one next thing to do and where; one card, one beam, no bursts.
+
+## Words (track G10's glossary: one name per thing in everything the player reads)
+trash (never junk) · base (never station or hub) · rocket (never shuttle) · signal tower (never relay) · workbench (never bench) ·
+robot (never bot or helper, except the name Bot Bay) · map (never globe or survey) · "pick up" as the verb, "scoop" only as the
+tool's name · upgrades: Bale Pressure, Auto Bale, Scoop Reach. WREN is a tired, kind ship's mind: short, plain, never repeats the
+card. Code names and file names stay as they are; only player text changes.
+
 ## Rules for every track
 - Work only on your own branch (named in your prompt). Push only to it. Never push to `claude/kind-wright-rhxixd`, never force-push,
   never touch another track's branch. Open no pull request unless your prompt says so (if your session's own rules make you open a
@@ -50,6 +77,13 @@ futuristic; real far-future hardware and places in real light; big changes welco
 Blender 4.0 (`blender -b --python x.py`); for bakes `pip install --break-system-packages bpy` (Blender 5.3 as a module; the 4.0
 build bakes black). Look tools: `tools/art_shots.sh`, `tools/frame_stats.py`, `tools/art_board.py`, `--life-tour` flags.
 
+- **A0 art-direction** (`art/direction`): the art director and looks critic. Owns `docs/ART_DIRECTION.md`, `docs/art/review/**`,
+  `tools/art_shots.sh`, `tools/art_board.py`, `tools/frame_stats.py`. List: write the style bible first (palette with values, the
+  material set, light rules per time of day, shape language for machines and buildings, the accent colours and their meaning, UI
+  and effects rules, a "do not" list with pictures from the current game), short enough to follow; then tour the whole game from
+  the play camera (yard, town, lake, far bases, flight, screens, film) on every art and screens branch as they push, and send each
+  track, through the main session, a numbered list of what breaks the bible or looks cheap or generated, worst first, with frames.
+  You judge and direct; you change only your own files.
 - **A1 art-lumi** (`art/lumi`): Lumi and the worker robots. Owns `player/patch_model.gd`, `player/lumi_style_rig.gd`,
   `art/models/aurora/**`, `tools/hero/**`, `scenes/hero_preview.*`, robot visuals (`robots/**` visual code only, `art/models/robots/**`),
   `docs/HANDOVER_AURORA.md`. List: staged render of everything unrendered (portrait, play camera, the six designs, Locker choices,
@@ -69,8 +103,22 @@ build bakes black). Look tools: `tools/art_shots.sh`, `tools/frame_stats.py`, `t
   and `plants/cell_verdure.gd` visuals. List: day, dusk, night all readable (night crush, washed-out day frames behind the map),
   `--look-fx` reviewed as far as software GL allows, regrowth stages that look great (it becomes the game's main reward once
   planting is removed: coordinate with G1 through the main session), wind, light through leaves.
+- **A5 art-fx** (`art/fx`): effects and the feel of the job. Owns `art/vfx.gd`, `art/feel_fx.gd`, `player/pickup_fx.gd`, the scoop
+  beam and bale press effects, the hex clean-up reveal and outline (`story/objective_hex.gd` visuals, hex overlays), dust, sparks,
+  toasts' motion. List: the Moon Sweepers satisfaction: scooping leaves a visibly clean trail, a hex finishing is a small quiet
+  event you feel, a bale pressed and sold has weight; every effect restrained, physical and in the palette; nothing cyan by default.
+- **A6 art-fauna** (`art/fauna`): animals and small life. Owns `fauna/**`, `art/models/fauna/**`. List: cats, birds, fish and the
+  rest look and move like animals (the owner heard a cat that sounded like a helicopter and saw odd ears and fur); they arrive as
+  land gets clean and make the world feel alive, calmly; perches and paths that never put an animal inside geometry.
+- **A7 art-landmarks** (`art/landmarks`, from `wt/art-main`; run by the project thread "Redesign Greenfall buildings"): the nine
+  hub landmarks and the Future Layer. Owns `planet/sites/hub_landmarks.gd`, `planet/sites/hub_landmark_node.gd`,
+  `data/landmarks.json`, `planet/future_layer.gd`, `planet/future_layer_sphere.gd`, its lineup tool, `tests/test_landmarks_*.gd`.
+  Visuals only (kinds, foot, solids, kiosk spot and states unchanged); the Future Layer pulled back from "everything glows".
+- **A8 art-junk** (`art/junk`, from `wt/art-main`; run by a project thread, "redesign trash"): junk and litter looks, taken over
+  from A2. Owns `planet/junk_looks.gd`, `data/junk_looks.json`, `art/models/junk/**`, junk/litter shaders, the looks part of
+  `planet/orbit/sphere_junk_view.gd` and `planet/sites/sphere_litter.gd`, `tools/junk_lookdev.*`. A2 keeps buildings, streets, ground.
 - **G1 goals** (`game/goals`, from `wt/v13goals`): planting removed, cleaned land greens by itself, short goal chain. Owns `story/**`
-  (not the film: `story/intro.gd`, `story/space_stage.gd`), `plants/**` logic, `data/objectives.json`, goals/achievements/requests/
+  (not the film: `story/intro.gd`, `story/space_stage.gd`; not guidance: `story/waypoint.gd`, `story/tutorial*.gd`, see G12), `plants/**` logic, `data/objectives.json`, goals/achievements/requests/
   research data, `autoload/SaveManager.gd`, `autoload/GameState.gd`, `tools/goal_audit.gd`, `tools/walk_goals.gd`, `tools/walk_home.gd`.
   List: merge main into wt/v13goals (16 conflicted files; main's no-offline work took save version 6: planting's migration gets the
   next version), full tests, hand off; then pacing gaps (30-49 and 80-92 bot minutes; 7-16 saving for the first robot), message
@@ -82,10 +130,9 @@ build bakes black). Look tools: `tools/art_shots.sh`, `tools/frame_stats.py`, `t
   merge main; far Locker sign in the camera's line at the rocket; arrivals rendered at all five far bases; 851 cubes missing after
   Ochre and back; leaving Verdance ends in a proper, satisfying end card for this release.
 - **G3 qa** (`game/qa`, from main): base 1 faults. Owns `planet/sites/yard_site.gd` colliders, `ui/globe_view.gd`, `tools/walk_map.gd`,
-  `tools/walk_opening.gd`, `robots/sphere/sphere_crew.gd`, `robots/sphere/sphere_bales.gd`, `automation/**`, `systems/events.gd`,
+  `tools/walk_opening.gd`, `systems/events.gd`,
   `planet/sites/jump_reach.gd`, town placement rules for pockets, `docs/QA_VERDANCE.md`. List (docs/QA_VERDANCE.md "First 90 minutes
-  at base 1, again"): map view opens inside a yard machine; the art guard's walk-through props and invisible walls; a 100-minute soak
-  proving the home pad stays clear of loose bales; a world event running at save time is not saved (a new event starts at every
+  at base 1, again"): map view opens inside a yard machine; the art guard's walk-through props and invisible walls; a world event running at save time is not saved (a new event starts at every
   load); hub 4 pocket (`--target-reach` exits 1); add target_reach and city_walk to tools/check_exit.sh; check_old_ledger_save.sh
   writes into a tracked file.
 - **G4 playtest** (`game/playtest`, from main): play-tester and controller. Owns `docs/PLAYTEST_CRITIC.md`, new `tools/walk_pad*.gd`,
@@ -107,7 +154,60 @@ build bakes black). Look tools: `tools/art_shots.sh`, `tools/frame_stats.py`, `t
   workbench, Bot Bay, Locker, pause, settings, Codex, HUD at 1280x720, 1440x900 (MacBook), 1920x1080 and with big interface scale:
   nothing overlaps, cut off or unreadable; a look that fits "super futuristic, real hardware" (holo panels done properly); the
   upgrade and build flows a child understands without reading much.
+- **G9 feel** (`game/feel`, from main): how Lumi handles. Owns `player/patch.gd`, `planet/sphere/sphere_motor.gd`,
+  `planet/sphere/sphere_cam.gd`, `planet/sphere/sphere_input.gd`, `data/patch.json`, `tools/feel_probe.gd`. List: movement, turning,
+  stopping, the hop, the scoop's reach and rhythm, carrying, the camera in town and by walls, on keyboard+mouse, trackpad and pad:
+  measured (feel_probe) and tuned so the job feels calm, weighty and precise; no snag points, no camera clipping; nothing here may
+  break the walks.
+- **G10 words** (`game/words`, from main): every word the player reads. Owns `locale/**`, WREN's lines and other story text data,
+  Codex text, names of places, robots and upgrades, `tools/extract_strings.py`, `docs/LOCALIZATION.md`. Text inside goal data
+  (`data/objectives.json` and friends) belongs to G1: send G1 the rewrite through the main session. List: read all player text in
+  play order; rewrite what sounds generated, padded or cute into short, plain, human lines with one voice for WREN; one name per
+  thing everywhere; six languages kept complete and natural; nothing said twice.
+- **G11 robots** (`game/robots`, from main): the crew. Owns `robots/**` logic (not visuals), `automation/**`, the Command view and
+  Bot Bay screens' behaviour, `tools/walk_home.gd` robot steps. (Takes `robots/sphere/sphere_crew.gd`, `sphere_bales.gd` and
+  `automation/**` over from G3.) List: robots are the fun heart: what each is doing is readable at a glance, they never get stuck
+  or pile bales (a 100-minute soak with `--bale-watch` stays clean), building and upgrading them is one clear step, they keep
+  working at other bases while the game runs, and watching them clean is satisfying.
+- **G12 guidance** (`game/guide`, from main; run by the project thread "Polish Greenfall look and feel"): "it should guide you
+  easily". Owns `story/waypoint.gd`, `story/tutorial.gd`, `story/tutorial_marker.gd`, the objective card's UI, `tools/clarity_log.gd`
+  (taken over from G1, which keeps the goal chain and goal data). List: one card, one beam, no bursts for the first 60 minutes:
+  clarity-log runs, every stretch with nothing to do or two things shouting fixed, beam, trail and card rendered and looked at;
+  goal-data text changes go to G1/G10 through the main session.
+- **Q1 broad bug hunt** (`qa/bugs`; a second QA session started by the project coordinator): full suite, soak and autoplay logs for
+  SCRIPT ERROR/WARN, save/load edge cases, a static read of the scripts for crash paths; fixes on its own branch, findings in other
+  tracks' files sent to the main session as short notes. It leaves the QA_VERDANCE list to G3.
 - **G8 film** (`game/film`, from `wt/art-main`): opening film and story moments. Owns `story/intro.gd`, `story/space_stage.gd`,
   `data/intro_shots.json`, `story/homecoming.gd`, `story/bloom_finale.gd`, the ark and pod models. List: the film with the new Lumi,
   light and town (re-render every shot, fix what the art changed); the dome breaking as a real shatter; the hazy sky shot over the
   city; the ending moment when Verdance is done; `tools/check_intro.sh` and `tools/check_rewatch.sh` green.
+
+## Sessions started 8 Dec (for the integrator: send_message / get_session ids)
+| Track | Branch | Session |
+|---|---|---|
+| A0 art-direction | art/direction | session_01RfzdfFaaTm2QGUtd6mhdNE |
+| A1 art-lumi | art/lumi | session_01RfzdfDcahv9C7hC2MN9q44 |
+| A2 art-town | art/town | session_01RfzdfDG9PZ2kx8RP6jGkDE |
+| A3 art-bases | art/bases | session_01RfzdfFFjtP5vdAC3X8q8gF |
+| A4 art-light | art/light | session_01RfzdfDCMh7eZ4ARvZ1TSj7 |
+| A5 art-fx | art/fx | session_01RfzdfFfFzmwiRfnAkbgxMo |
+| A6 art-fauna | art/fauna | session_01RfzdfE5JJbjyePckRAByh9 |
+| G1 goals | game/goals | session_01RfzdfFeDFLDERi8Xdd2d2H |
+| G2 travel | game/travel | session_01RfzdfDC7ZBXq6LqX5uxhZ2 |
+| G3 qa | game/qa | session_01RfzdfGywBXrA2Agyad9kai |
+| G4 playtest | game/playtest | session_01RfzdfCxSn7HJK1wGbdFZYt |
+| G5 perf | game/perf | session_01RfzdfF4eeZDPeZe9niLwHz |
+| G6 sound | game/sound | session_01RfzdfDe7yuc26g5pPVeS59 |
+| G7 screens | game/screens | session_01RfzdfCPqUdJgu52UbxNVXH |
+| G8 film | game/film | session_01RfzdfFHq9DEtBiqya2EUZR |
+| G9 feel | game/feel | session_01RfzdfEqMCQdqFoiYpKFVNX |
+| G10 words | game/words | session_01RfzdfDhPBcrPQK9y25Ycr6 |
+| G11 robots | game/robots | session_01RfzdfGmaHT1r9gJRVte9eq |
+| A7 art-landmarks | art/landmarks | session_01RfzdfCxHbzeveTxzj6iFQw (project thread) |
+| A8 art-junk | art/junk | session_01RfzdfE8Nbf3Wt6Cm7Rnz7N (project thread) |
+| G12 guidance | game/guide | session_01RfzdfFeWMp7xjsvowacY5d (project thread) |
+| Q1 broad bug hunt | qa/bugs | session_01RfzdfEaNHJLxxtcM55kvpB (project thread) |
+
+Integration order when hand-offs arrive: G2 travel, G3 qa, G1 goals, then `wt/art-main` (the art base, once its own suite and the
+art guard pass), then art and other tracks as they come; each merge batch gets one full run on the integrator's machine before the
+push to `claude/kind-wright-rhxixd`.
