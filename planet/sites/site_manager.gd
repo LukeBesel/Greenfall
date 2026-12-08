@@ -402,21 +402,40 @@ func region_clean(i: int) -> float:
 
 ## [v10ui] Hub i's region as (clean cells, cells that count): the one source for an area's % on the
 ## HUD, the rocket list and the map's progress card.
+## [frame-cpu] The HUD asks every frame: the counts are kept until a cell changes (SphereCells.version).
 func region_counts(i: int) -> Vector2i:
 	if cells == null or i >= regions.size():
 		return Vector2i.ZERO
+	if _rc_ver != cells.version or not is_same(_rc_cells, cells):
+		_rc.clear()
+		_rc_ver = cells.version
+		_rc_cells = cells
+	var v: Variant = _rc.get(i)
+	if v != null:
+		return v
 	var reg: PackedInt32Array = regions[i]
+	var st: PackedByteArray = cells.state
+	var fl: PackedByteArray = cells.flags
+	var jk: PackedFloat32Array = cells.junk
 	var n: int = 0
 	var ok: int = 0
 	for c: int in reg:
-		if cells.state[c] == 5:  # water
+		var sc: int = st[c]
+		if sc == 5:  # water
 			continue
-		if cells.flags[c] & SphereCells.F_HUB:
+		if fl[c] & SphereCells.F_HUB:
 			continue  # [v3city] hub ground (the yard, under the town's buildings): not a junk hex
 		n += 1
-		if not cells.is_dirty(c):
+		if not (sc == 0 and jk[c] > SphereCells.CLEAN_LEFT):  # SphereCells.is_dirty, inlined
 			ok += 1
-	return Vector2i(ok, n)
+	var out := Vector2i(ok, n)
+	_rc[i] = out
+	return out
+
+
+var _rc: Dictionary = {}  # [frame-cpu] hub -> region_counts, while cells.version holds
+var _rc_ver: int = -1
+var _rc_cells: SphereCells
 
 
 ## Restoration shown on hub i's prefab: its region's clean share.
@@ -489,25 +508,51 @@ func set_built(i: int, on: bool = true) -> void:
 ## [v6pace] data/hub.json far_hub.pct_over "all_regions": over every hub region's land instead (the
 ## playable world: the number only goes up, it doesn't drop when a new region is woken). The
 ## whole-globe share stays in SphereCells.clean_fraction() for a planet's later "100%".
+## [frame-cpu] Kept until a cell or a hub's built flag changes (it walked ~20k cells through a
+## Dictionary, 3-5 ms, every quarter second for the HUD); the walk is over packed arrays.
 func planet_fraction() -> float:
 	if cells == null:
 		return 0.0
 	var all_regions: bool = str(Hub.far_cfg().get("pct_over", "built_regions")) == "all_regions"
+	if _pf_ver == cells.version and is_same(_pf_cells, cells) and _pf_all == all_regions and _pf_built == built and _pf_n == _region_of.size():
+		return _pf_val
+	if _pf_keys.size() != _region_of.size():
+		_pf_keys = PackedInt32Array(_region_of.keys())
+		_pf_hub = PackedInt32Array(_region_of.values())
+	var st: PackedByteArray = cells.state
+	var fl: PackedByteArray = cells.flags
+	var jk: PackedFloat32Array = cells.junk
 	var n: int = 0
 	var ok: int = 0
-	for c: Variant in _region_of:
-		var i: int = _region_of[c]
-		if built[i] == 0 and not all_regions:
+	for k: int in _pf_keys.size():
+		if built[_pf_hub[k]] == 0 and not all_regions:
 			continue
-		var ci: int = c
-		if cells.state[ci] == 5:
+		var ci: int = _pf_keys[k]
+		var sc: int = st[ci]
+		if sc == 5:
 			continue
-		if cells.flags[ci] & SphereCells.F_HUB:
+		if fl[ci] & SphereCells.F_HUB:
 			continue  # [v3city] hub ground: not a junk hex, never counted
 		n += 1
-		if not cells.is_dirty(ci):
+		if not (sc == 0 and jk[ci] > SphereCells.CLEAN_LEFT):  # SphereCells.is_dirty, inlined
 			ok += 1
-	return float(ok) / maxf(1.0, float(n))
+	_pf_val = float(ok) / maxf(1.0, float(n))
+	_pf_ver = cells.version
+	_pf_cells = cells
+	_pf_all = all_regions
+	_pf_built = built.duplicate()
+	_pf_n = _region_of.size()
+	return _pf_val
+
+
+var _pf_keys := PackedInt32Array()  # [frame-cpu] _region_of as packed arrays (it is made once, in setup)
+var _pf_hub := PackedInt32Array()
+var _pf_val: float = 0.0
+var _pf_ver: int = -1
+var _pf_cells: SphereCells
+var _pf_all: bool = false
+var _pf_built := PackedByteArray()
+var _pf_n: int = -1
 
 
 ## Grows each built hub's greening radius by how well its region thrives, and restores the

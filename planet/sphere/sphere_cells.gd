@@ -27,6 +27,11 @@ var image: Image
 var texture: ImageTexture
 var _dirty: bool = false
 var _dirty_count: int = 0
+## [frame-cpu] Goes up with every write through this class that can change a cell's junk, state,
+## level or flags, and with a bulk load (refresh_all, apply_dict): a reader can keep a count over
+## many cells until it moves (SiteManager.region_counts, planet_fraction). Writing the packed arrays
+## directly from outside does not move it; call refresh_all() after such a write.
+var version: int = 0
 
 signal cell_changed(cell: int)
 signal green_changed(cell: int)  # [v6life] only the far shell and the verdure layer listen
@@ -59,6 +64,7 @@ static func from_planet(p: PlanetData) -> SphereCells:
 
 
 func refresh_all() -> void:
+	version += 1
 	_write_all()  # [orbE]
 	texture.update(image)
 	_dirty = false
@@ -136,6 +142,7 @@ func is_dirty(i: int) -> bool:
 
 
 func _touch(i: int) -> void:
+	version += 1
 	_write(i)
 	_dirty = true
 	_dirty_count += 1
