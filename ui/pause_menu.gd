@@ -88,7 +88,9 @@ func _ready() -> void:
 	buttons.append(_settings_btn)
 	# [ui2] No Save button: the game autosaves every minute and on quit. Quit saves and goes to
 	# the title screen (Quit to desktop lives on the title screen).
-	buttons.append(_button(vb, tr("Quit"), _quit_to_title))
+	var quit_btn: Button = _button(vb, tr("Quit"), _quit_to_title)
+	quit_btn.tooltip_text = tr("Saves the game and goes back to the title screen.")  # [focus] no Save button: say it saves
+	buttons.append(quit_btn)
 	_buttons = buttons
 	_link_focus()
 	# [onboard] The controls at a glance, under the menu (in game: hold Tab away from the workbench).
