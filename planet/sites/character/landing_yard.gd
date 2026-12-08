@@ -46,7 +46,7 @@ func _market(c: BaseCharacter, bt: Batch, side: float) -> void:
 	for z: float in [-2.1, 2.1]:
 		var p: Vector2 = first_free(c, [Vector2(side * 26.6, z), Vector2(side * 27.4, z)], Vector2(0.5, 0.5), 0.6)
 		if p != Vector2.INF:
-			hooks.append(lantern(c, bt, p, 6.4, 0.0 if side < 0.0 else PI))
+			hooks.append(lantern(c, bt, p, 7.0, 0.0 if side < 0.0 else PI))
 	if hooks.size() == 2:
 		bunting(c, bt, hooks[0], hooks[1], 0.35)
 	for hk: Vector3 in hooks:
@@ -55,7 +55,7 @@ func _market(c: BaseCharacter, bt: Batch, side: float) -> void:
 			if w.is_empty():
 				continue
 			var wp: Vector2 = w["p"]
-			var wy: float = clampf(float(w["h"]) - 1.2, 5.2, 7.0)
+			var wy: float = clampf(float(w["h"]) - 1.2, 5.9, 7.2)  # flags stay above 4.5 m
 			bunting(c, bt, hk, Vector3(wp.x, wy, wp.y), 0.5)
 
 
@@ -85,10 +85,10 @@ func _main_street(c: BaseCharacter, bt: Batch, sz: float) -> void:
 			if p != Vector2.INF:
 				planter(c, bt, p, PI * 0.5, 2.0)
 	if sz < 0.0:
-		var cp: Vector2 = first_free(c, [Vector2(5.6, -24.2), Vector2(-5.6, -24.2), Vector2(6.5, -26.0), Vector2(-6.5, -26.0)], Vector2(1.0, 1.0), 0.8)
+		var cp: Vector2 = first_free(c, [Vector2(9.2, -24.2), Vector2(-9.2, -24.2), Vector2(8.0, -26.0), Vector2(-8.0, -26.0)], Vector2(1.0, 1.0), 0.8)  # beside the yard sign, not behind it
 		if cp != Vector2.INF:
 			clock_post(c, bt, cp, 0.0)
-		var fc: Vector2 = first_free(c, [Vector2(-cp.x if cp != Vector2.INF else -6.0, -25.4), Vector2(-7.5, -26.5), Vector2(7.5, -26.5)], Vector2(2.2, 1.6), 0.6)
+		var fc: Vector2 = first_free(c, [Vector2(-cp.x if cp != Vector2.INF else -9.0, -25.2), Vector2(-7.5, -26.5), Vector2(7.5, -26.5)], Vector2(2.2, 1.6), 0.6)
 		if fc != Vector2.INF:
 			flower_cart(c, bt, fc, 0.25 if fc.x < 0.0 else -0.25)
 	# the corners of the square: a tree and a planter on each, where the kerb is free

@@ -10,7 +10,7 @@ var _fair: Vector2i = Vector2i(99, 99)
 
 func plan(c: BaseCharacter) -> void:
 	var bl: Dictionary = c.blocks()
-	for key: Vector2i in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, 1), Vector2i(0, -1), Vector2i(-1, 1), Vector2i(1, 1), Vector2i(-1, -1), Vector2i(1, -1)]:
+	for key: Vector2i in [Vector2i(0, -1), Vector2i(-1, -1), Vector2i(1, -1), Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 1), Vector2i(1, 1)]:  # north first: in the play camera's view
 		if not bl.has(key):
 			continue
 		var r: Rect2 = (bl[key] as Dictionary)["rect"]
@@ -68,10 +68,10 @@ func _fairground(c: BaseCharacter, bt: Batch, r: Rect2) -> void:
 			var p: Vector2 = ctr + side * s * (r.size.x * 0.5 - 0.8) + to_yard * f * (r.size.y * 0.5 - 0.8)
 			var q: Vector2 = first_free(c, [p, p - side * s * 1.2, p - to_yard * f * 1.2], Vector2(0.5, 0.5), 0.4)
 			if q != Vector2.INF:
-				hooks.append(lantern(c, bt, q, 6.6, atan2(-side.x * s, -side.y * s) - PI * 0.5))
+				hooks.append(lantern(c, bt, q, 7.2, atan2(-side.x * s, -side.y * s) - PI * 0.5))
 	if crown != Vector3.INF:
 		for hk: Vector3 in hooks:
-			bunting(c, bt, crown, hk, 0.7)
+			bunting(c, bt, crown, hk, 0.45)
 	for z: int in hooks.size():
 		if z + 1 < hooks.size() and absf(hooks[z].distance_to(hooks[z + 1])) < 26.0:
 			bunting(c, bt, hooks[z], hooks[z + 1], 0.6)

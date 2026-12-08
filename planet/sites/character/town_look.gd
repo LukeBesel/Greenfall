@@ -219,8 +219,8 @@ func bunting(c: BaseCharacter, bt: Batch, a: Vector3, b: Vector3, sag: float = 0
 	var along: Vector3 = (b - a)
 	along.y = 0.0
 	var yaw: float = atan2(-along.z, along.x)
-	var nflags: int = int(l / 0.5)
-	var flag: Array = _flag(0.32, 0.42)
+	var nflags: int = int(l / 0.6)
+	var flag: Array = _flag(0.42, 0.55)
 	for grp: String in ["alive", "broken"]:
 		var w: KitMesh.Builder = bt.g(grp)
 		for k: int in seg:
