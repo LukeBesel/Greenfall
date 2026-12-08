@@ -123,6 +123,10 @@ fi
 # (N) plays a found song at will: a new game with real keys and clicks, two reloads (tools/walk_radio.gd).
 run walk_radio -- --fresh --orbit --no-intro --walk-radio --save-dir=check_exit_radio_$$
 run walk_radio_clean -- --fresh --orbit --no-intro --walk-radio --walk-radio-clean --save-dir=check_exit_radioc_$$
+# [machines2] Every machine screen with real keys and pad buttons (tools/walk_machines.gd): E opens it,
+# the HUD hides, W is ignored, up/down/RB/LB, one buy per double press, a refusal says why, Esc /
+# Tab / B close it, 20 quick opens leave nothing behind, a Quit and Continue keeps what was bought.
+run walk_machines -- --fresh --orbit --no-intro --walk-machines --save-dir=check_exit_machines_$$
 # [v9s] Owner (Nov 13): "super annoying to hear the same bird chirp so many times over and over".
 # Two and a half minutes standing on green ground by the start (birds, frogs, the life bed), every
 # sound logged; tools/check_audio.py --repeat fails on a sound that repeats more than its category

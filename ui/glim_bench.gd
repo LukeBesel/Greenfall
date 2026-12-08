@@ -3,6 +3,8 @@ extends VBoxContainer
 ## [buddy] The "Glim" section of the workbench Upgrades tab (ui/upgrades_panel.gd): one BenchRow
 ## per Glim track (Lantern, Hex Scanner, Auto-Scan, Tidy Tug, Music). Hidden until Glim is found.
 ## Buying goes through Glim.buy (cubes / parts / seeds); the hold-F Glim panel stays a shortcut.
+## [machines2] MachineKit: a plain eyebrow and one line saying what Glim's tracks are; each row's
+## level as "Now → Next" ("1 → 2"), its cost, and one amber Upgrade that says what is missing.
 
 var world: Node
 var _rows: Dictionary = {}  # track id -> BenchRow
@@ -10,7 +12,11 @@ var _rows: Dictionary = {}  # track id -> BenchRow
 
 func _ready() -> void:
 	add_theme_constant_override("separation", 10)
-	add_child(BenchKit.caps(tr("Glim")))
+	add_child(MachineKit.eyebrow(tr("Glim")))
+	var sub: Label = MachineKit.text(tr("Glim's tools. He uses them by himself once he has them."), 14, MachineKit.MUTED)
+	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	sub.custom_minimum_size.x = 160
+	add_child(sub)
 	for t: Variant in Glim.tracks():
 		var id: String = str((t as Dictionary)["id"])
 		var row := BenchRow.new()
@@ -55,5 +61,7 @@ func refresh() -> void:
 		var mx: int = Glim.max_tier(id)
 		var maxed: bool = tier >= mx
 		var reason: String = reason_text(id)
-		row.show_entry(tr(str(t.get("name", id))), "%d / %d" % [tier, mx], tr(str(t.get("desc", ""))),
-			{} if maxed else Glim.next_cost(id), tr("Maxed") if maxed else tr("Upgrade"), reason, HubBuilds.not_enough(reason))
+		var cost: Dictionary = {} if maxed else Glim.next_cost(id)
+		var lv: String = (tr("Level %d") % tier) if maxed else ("%d → %d" % [tier, tier + 1])
+		row.show_entry(tr(str(t.get("name", id))), lv, tr(str(t.get("desc", ""))),
+			cost, tr("Maxed") if maxed else BuildPanel.verb_or_why(tr("Upgrade"), cost, reason), reason, HubBuilds.not_enough(reason))

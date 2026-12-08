@@ -62,37 +62,41 @@ func _ready() -> void:
 	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.theme = UITheme.get_theme()
 	add_child(_root)
-	var dim := ColorRect.new()
-	dim.color = Color(0.03, 0.035, 0.04, 0.6)
-	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_root.add_child(dim)
+	_root.add_child(MachineKit.backdrop())
 	var cc := CenterContainer.new()
 	cc.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.add_child(cc)
-	var pc := PanelContainer.new()
+	# [machines] Painted steel, old brass in the header, MachineKit tabs (docs/MACHINE_SCREENS.md).
+	var pc: PanelContainer = MachineKit.panel(20)
 	pc.custom_minimum_size = Vector2(980, 560)
-	pc.add_theme_stylebox_override("panel", UITheme.box(Color(0.06, 0.065, 0.07, 0.92), Color(1, 1, 1, 0.1), 1, 10, 20))
 	cc.add_child(pc)
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 12)
+	vb.add_theme_constant_override("separation", 14)
 	pc.add_child(vb)
 	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 8)
+	head.add_theme_constant_override("separation", 6)
 	vb.add_child(head)
-	var title: Label = UITheme.label(tr("KEEPSAKES"), 24, Color.WHITE)
+	var title: HBoxContainer = MachineKit.header(tr("KEEPSAKES"), tr("Your CDs, photos and retired robots."), "keepsakes")
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(title)
 	for t: String in TABS:
 		var b := Button.new()
 		b.text = tr(str(TAB_NAMES[t]))
-		b.custom_minimum_size = Vector2(0, 38)
+		b.custom_minimum_size = Vector2(0, 36)
+		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		b.focus_mode = Control.FOCUS_NONE
+		b.add_theme_font_size_override("font_size", 16)
+		MachineKit.tab(b, false)
 		b.pressed.connect(func() -> void: _set_tab(t))
 		head.add_child(b)
 		_tab_btns[t] = b
-	var hint: Label = UITheme.label("", 12, UITheme.MUTED)
-	Settings.bind_text(hint, func() -> String: return tr("%s / %s  switch tabs") % [Settings.glyph("ui_tab_prev"), Settings.glyph("ui_tab_next")])
+	var hint: Label = MachineKit.text("", 13, MachineKit.MUTED, MachineKit.head_font())
+	hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	Settings.bind_text(hint, func() -> String: return "   " + tr("%s / %s  switch tabs") % [Settings.glyph("ui_tab_prev"), Settings.glyph("ui_tab_next")])
 	head.add_child(hint)
+	var close_hint := PromptLabel.new(tr("{ui_cancel}  close"), 13)  # [machines] Close on the right, as on every machine screen
+	close_hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	head.add_child(close_hint)
 	_body = HBoxContainer.new()
 	_body.add_theme_constant_override("separation", 16)
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -140,8 +144,7 @@ func _set_tab(t: String) -> void:
 	for k: String in _tab_btns:
 		var b: Button = _tab_btns[k]
 		var on: bool = k == t
-		b.add_theme_stylebox_override("normal", UITheme.box(Color(0.2, 0.15, 0.07, 0.9) if on else UITheme.TEAL, UITheme.GOLD if on else Color(1, 1, 1, 0.08), 1, 6, 10))
-		b.add_theme_color_override("font_color", UITheme.GOLD if on else UITheme.CREAM)
+		MachineKit.tab(b, on)
 	_rebuild()
 
 
@@ -165,7 +168,7 @@ func _rebuild() -> void:
 
 func _col(width: float, title: String = "") -> VBoxContainer:
 	var pc := PanelContainer.new()
-	pc.add_theme_stylebox_override("panel", UITheme.box(UITheme.CARD_BG, Color(1, 1, 1, 0.06), 1, 8, 12))
+	pc.add_theme_stylebox_override("panel", MachineKit.fill(MachineKit.STEEL_DOWN, 3, 12, MachineKit.SEAM))
 	pc.custom_minimum_size = Vector2(width, 0)
 	if width <= 0.0:
 		pc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -173,13 +176,14 @@ func _col(width: float, title: String = "") -> VBoxContainer:
 	var sc := ScrollContainer.new()
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	sc.follow_focus = true
+	ExtrasCdList.style_scroll(sc)
 	pc.add_child(sc)
 	var vb := VBoxContainer.new()
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 6)
+	vb.add_theme_constant_override("separation", 4)
 	sc.add_child(vb)
 	if title != "":
-		vb.add_child(UITheme.label(title, 12, Color(0.4, 0.75, 1.0)))
+		vb.add_child(MachineKit.eyebrow(title))
 	return vb
 
 
@@ -189,7 +193,8 @@ func _btn(parent: Control, text: String, cb: Callable, h: float = 44.0) -> Butto
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.clip_text = true
 	b.custom_minimum_size = Vector2(0, h)
-	b.add_theme_font_size_override("font_size", 14)
+	b.add_theme_font_size_override("font_size", 15)
+	ExtrasCdList.style_row(b, false)
 	b.pressed.connect(func() -> void:
 		Audio.play("click", 1.0, -6.0)
 		cb.call())
@@ -200,7 +205,7 @@ func _btn(parent: Control, text: String, cb: Callable, h: float = 44.0) -> Butto
 
 
 func _wrap(text: String, size: int, col: Color) -> Label:
-	var l: Label = UITheme.label(text, size, col)
+	var l: Label = MachineKit.text(text, size, col)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	return l
@@ -234,7 +239,7 @@ func _build_album() -> void:
 			_album_hub = hubs[0]
 	var left: VBoxContainer = _col(250, tr("DISTRICTS"))
 	if hubs.is_empty():
-		left.add_child(_wrap(tr("Lumi takes a picture of each district on arrival, and \"after\" pictures as it is restored."), 13, UITheme.MUTED))
+		left.add_child(_wrap(tr("Lumi takes a picture of each district on arrival, and \"after\" pictures as it is restored."), 14, MachineKit.MUTED))
 	for h: int in hubs:
 		var e: Dictionary = PhotoAlbum.entry(h)
 		var after: String = PhotoAlbum.latest_after(h)
@@ -244,9 +249,9 @@ func _build_album() -> void:
 			_album_kind = ""
 			_rebuild(), 52)
 		if h == _album_hub and _album_photo < 0:
-			b.add_theme_color_override("font_color", UITheme.GOLD)
+			ExtrasCdList.style_row(b, true)
 			_first = b
-	left.add_child(UITheme.label(tr("PHOTOS  ·  %d") % photos.size(), 12, Color(0.4, 0.75, 1.0)))
+	left.add_child(MachineKit.eyebrow(tr("PHOTOS  ·  %d") % photos.size()))
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 6)
@@ -267,26 +272,26 @@ func _build_album() -> void:
 		if idx == _album_photo:
 			_first = tb
 	if photos.is_empty():
-		left.add_child(_wrap(tr("Photos you take in photo mode show up here."), 13, UITheme.MUTED))
+		left.add_child(_wrap(tr("Photos you take in photo mode show up here."), 14, MachineKit.MUTED))
 	var right: VBoxContainer = _col(0)
 	if _album_photo >= 0 and _album_photo < photos.size():
 		var p2: Dictionary = photos[_album_photo]
-		right.add_child(UITheme.label(tr("PHOTO MODE"), 12, Color(0.4, 0.75, 1.0)))
+		right.add_child(MachineKit.eyebrow(tr("PHOTO MODE")))
 		var tr_ := TextureRect.new()
 		tr_.custom_minimum_size = VIEW_SIZE
 		tr_.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tr_.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		tr_.texture = _tex(str(p2.get("src", ""))) if _tex(str(p2.get("src", ""))) else _tex(str(p2.get("thumb", "")))
 		right.add_child(tr_)
-		right.add_child(UITheme.label(Time.get_datetime_string_from_unix_time(int(float(p2.get("unix", 0.0))), true), 13, UITheme.MUTED))
+		right.add_child(UITheme.label(Time.get_datetime_string_from_unix_time(int(float(p2.get("unix", 0.0))), true), 14, MachineKit.MUTED))
 		return
 	if _album_hub < 0:
-		right.add_child(_wrap(tr("No pictures yet."), 15, UITheme.MUTED))
+		right.add_child(_wrap(tr("No pictures yet."), 15, MachineKit.MUTED))
 		return
 	var e2: Dictionary = PhotoAlbum.entry(_album_hub)
 	if _album_kind == "" or not PhotoAlbum.has_shot(_album_hub, _album_kind):
 		_album_kind = PhotoAlbum.latest_after(_album_hub)
-	right.add_child(UITheme.label(tr(str(e2.get("name", ""))).to_upper(), 12, Color(0.4, 0.75, 1.0)))
+	right.add_child(MachineKit.eyebrow(tr(str(e2.get("name", ""))).to_upper()))
 	_view = BeforeAfterView.new()
 	_view.custom_minimum_size = VIEW_SIZE
 	_view.before = _tex(str(e2.get("before", "")))
@@ -314,24 +319,24 @@ func _build_album() -> void:
 		mb.text = PhotoAlbum.milestone_name(m) if has else "%s  ·  %s" % [PhotoAlbum.milestone_name(m), tr("not yet")]
 		mb.disabled = not has
 		mb.custom_minimum_size = Vector2(0, 36)
-		mb.add_theme_color_override("font_color", UITheme.GOLD if m == _album_kind else UITheme.CREAM)
+		MachineKit.tab(mb, m == _album_kind)
 		var mm: String = m
 		mb.pressed.connect(func() -> void:
 			_album_kind = mm
 			_rebuild())
 		row.add_child(mb)
 	if _album_kind == "":
-		right.add_child(_wrap(tr("The \"after\" picture comes when the district is half clean."), 13, UITheme.MUTED))
+		right.add_child(_wrap(tr("The \"after\" picture comes when the district is half clean."), 14, MachineKit.MUTED))
 
 
 # --- Nursery -----------------------------------------------------------------------------
 
 func _build_nursery() -> void:
 	var left: VBoxContainer = _col(440, tr("CARETAKERS  ·  %d") % Nursery.count())
-	left.add_child(_wrap(tr("Garden bonus: plants grow %d%% faster (up to %d%%).") % [int(round(Nursery.garden_bonus() * 100.0)), int(round(Nursery.BONUS_CAP * 100.0))], 14, UITheme.GREEN))
+	left.add_child(_wrap(tr("Garden bonus: plants grow %d%% faster (up to %d%%).") % [int(round(Nursery.garden_bonus() * 100.0)), int(round(Nursery.BONUS_CAP * 100.0))], 14, MachineKit.OLIVE))
 	var recs: Array = Nursery.list()
 	if recs.is_empty():
-		left.add_child(_wrap(tr("No one has retired yet. Old or Mk I-II robots can retire here; they'll look after the nursery garden at the base."), 14, UITheme.MUTED))
+		left.add_child(_wrap(tr("No one has retired yet. Old or Mk I-II robots can retire here; they'll look after the nursery garden at the base."), 14, MachineKit.MUTED))
 	for i: int in range(recs.size() - 1, -1, -1):
 		var r: Dictionary = recs[i]
 		var tdef: Dictionary = RobotBuilder.trait_def(str(r.get("trait", "")))
@@ -342,9 +347,9 @@ func _build_nursery() -> void:
 		left.add_child(row)
 	var right: VBoxContainer = _col(0, tr("RETIRE A ROBOT"))
 	var fl: Fleet = world.get("fleet") as Fleet if world else null
-	right.add_child(_wrap(tr("Retiring gives a few parts back, and the robot keeps its name and personality in the nursery."), 13, UITheme.MUTED))
+	right.add_child(_wrap(tr("Retiring gives a few parts back, and the robot keeps its name and personality in the nursery."), 14, MachineKit.MUTED))
 	if fl == null or fl.robots().is_empty():
-		right.add_child(_wrap(tr("No robots in this district."), 14, UITheme.MUTED))
+		right.add_child(_wrap(tr("No robots in this district."), 14, MachineKit.MUTED))
 		return
 	for rb: Robot in fl.robots():
 		var why: String = Nursery.retire_block_reason(rb)
@@ -365,7 +370,7 @@ func _build_nursery() -> void:
 			_confirm = ""
 			Nursery.retire(fl, robot)
 			_rebuild(), 52)
-		b.add_theme_color_override("font_color", UITheme.GOLD if _confirm == key else (UITheme.CREAM if why == "" else UITheme.MUTED))
+		ExtrasCdList.style_row(b, _confirm == key, why != "")
 		if _confirm == key:
 			_first = b
 
@@ -377,10 +382,10 @@ func _build_weekly() -> void:
 	var tw: Dictionary = WeeklyChallenge.twist()
 	var wr: Dictionary = WeeklyChallenge.week_rec()
 	var left: VBoxContainer = _col(520, tr("WEEK %d, %d") % [w.y, w.x])
-	left.add_child(UITheme.label(tr("Seed of the Week"), 26, Color.WHITE))
-	left.add_child(_wrap(tr("The same seed and twist for everyone this week. Clean %d hexes as fast as you can. It has its own save, so your world is untouched.") % WeeklyChallenge.goal_hexes(), 14, UITheme.MUTED))
+	left.add_child(MachineKit.heading(tr("Seed of the Week"), 28))
+	left.add_child(_wrap(tr("The same seed and twist for everyone this week. Clean %d hexes as fast as you can. It has its own save, so your world is untouched.") % WeeklyChallenge.goal_hexes(), 14, MachineKit.MUTED))
 	left.add_child(UITheme.stat_row(UITheme.GOLD, tr("Twist: %s") % tr(str(tw.get("name", ""))), ""))
-	left.add_child(_wrap(tr(str(tw.get("desc", ""))), 13, UITheme.MUTED))
+	left.add_child(_wrap(tr(str(tw.get("desc", ""))), 14, MachineKit.MUTED))
 	left.add_child(UITheme.stat_row(UITheme.CREAM, tr("Seed"), str(WeeklyChallenge.current_seed())))
 	left.add_child(UITheme.stat_row(UITheme.CREAM, tr("Best time"), WeeklyChallenge.clock_text(float(wr["best_time"])) if float(wr.get("best_time", 0.0)) > 0.0 else "--"))
 	left.add_child(UITheme.stat_row(UITheme.CREAM, tr("Best score"), str(int(wr.get("best_score", 0))) if int(wr.get("best_score", 0)) > 0 else "--"))
@@ -398,7 +403,7 @@ func _build_weekly() -> void:
 			WeeklyChallenge.start(get_tree()))
 		UITheme.orange_button(go)
 	var right: VBoxContainer = _col(0, tr("PAINT CHIPS  ·  %d") % WeeklyChallenge.chip_count())
-	right.add_child(_wrap(tr("Finish a week's challenge for its paint chip. Chips unlock the weekly decorations in Garden Mode and paint them."), 13, UITheme.MUTED))
+	right.add_child(_wrap(tr("Finish a week's challenge for its paint chip. Chips unlock the weekly decorations in Garden Mode and paint them."), 14, MachineKit.MUTED))
 	var grid := GridContainer.new()
 	grid.columns = 6
 	grid.add_theme_constant_override("h_separation", 8)
@@ -411,7 +416,7 @@ func _build_weekly() -> void:
 		chip.add_theme_stylebox_override("panel", UITheme.box(Color.html(str((c as Dictionary).get("color", "#e8a33d"))), Color(1, 1, 1, 0.5), 1, 4, 0))
 		grid.add_child(chip)
 	if WeeklyChallenge.chips().is_empty():
-		right.add_child(_wrap(tr("No chips yet."), 14, UITheme.MUTED))
+		right.add_child(_wrap(tr("No chips yet."), 14, MachineKit.MUTED))
 
 
 func _unhandled_input(event: InputEvent) -> void:

@@ -72,7 +72,7 @@ func _build_vignette() -> void:
 
 func _build_card() -> void:
 	_card = PanelContainer.new()
-	_card.add_theme_stylebox_override("panel", UITheme.box(Color(0.04, 0.045, 0.055, 0.86), Color(ExtrasCdList.CD_COLOR, 0.35), 1, 12, 14))
+	_card.add_theme_stylebox_override("panel", MachineKit.plate(MachineKit.STEEL, 14))
 	_card.anchor_left = 0.5
 	_card.anchor_right = 0.5
 	_card.offset_left = -200
@@ -83,13 +83,13 @@ func _build_card() -> void:
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 2)
 	_card.add_child(vb)
-	var head: Label = UITheme.label(tr("NOW PLAYING  ·  LAST PLAY"), 11, ExtrasCdList.CD_COLOR)
+	var head: Label = MachineKit.eyebrow(tr("NOW PLAYING  ·  LAST PLAY"))
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(head)
-	_card_title = UITheme.label("", 22, Color.WHITE)
+	_card_title = MachineKit.heading("", 22)
 	_card_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(_card_title)
-	_card_by = UITheme.label("", 13, UITheme.MUTED)
+	_card_by = MachineKit.text("", 14, MachineKit.MUTED)
 	_card_by.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_card_by.autowrap_mode = TextServer.AUTOWRAP_WORD
 	vb.add_child(_card_by)
@@ -97,22 +97,22 @@ func _build_card() -> void:
 
 
 func _build_ask() -> void:
-	_ask = PanelContainer.new()
-	_ask.add_theme_stylebox_override("panel", UITheme.box(Color(0.05, 0.055, 0.065, 0.95), Color(1, 1, 1, 0.1), 1, 12, 20))
+	# [machines] Painted steel with the radio's walnut in the header (docs/MACHINE_SCREENS.md).
+	_ask = MachineKit.panel(20)
 	_ask.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	_ask.custom_minimum_size = Vector2(520, 0)
+	_ask.custom_minimum_size = Vector2(540, 0)
 	_ask.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_ask.grow_vertical = Control.GROW_DIRECTION_BOTH
 	_root.add_child(_ask)
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 10)
+	vb.add_theme_constant_override("separation", 12)
 	_ask.add_child(vb)
-	vb.add_child(UITheme.label(tr("SCRATCHED CD"), 13, ExtrasCdList.CD_COLOR))
-	_ask_text = UITheme.label("", 18, Color.WHITE)
+	vb.add_child(MachineKit.header(tr("SCRATCHED CD"), tr("It plays once, then breaks."), "radio"))
+	_ask_text = MachineKit.text("", 18, MachineKit.CREAM)
 	_ask_text.autowrap_mode = TextServer.AUTOWRAP_WORD
 	_ask_text.custom_minimum_size = Vector2(480, 0)
 	vb.add_child(_ask_text)
-	_ask_hint = UITheme.label("", 13, UITheme.MUTED)
+	_ask_hint = MachineKit.text("", 14, MachineKit.MUTED)
 	_ask_hint.autowrap_mode = TextServer.AUTOWRAP_WORD
 	_ask_hint.custom_minimum_size = Vector2(480, 0)
 	vb.add_child(_ask_hint)
@@ -122,7 +122,9 @@ func _build_ask() -> void:
 	_play = _button(row, tr("Play now"), func() -> void: _answer("play"))
 	UITheme.orange_button(_play)
 	_keep = _button(row, tr("Keep for later"), func() -> void: _answer("keep"))
+	MachineKit.quiet(_keep)
 	_leave = _button(row, tr("Leave it"), func() -> void: _answer("leave"))
+	MachineKit.quiet(_leave)
 	_ask.visible = false
 
 

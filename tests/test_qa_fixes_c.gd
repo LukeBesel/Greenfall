@@ -69,9 +69,9 @@ func test_upgrades_screen_tab_closes_and_focus_follows_tabs() -> void:
 	if owner_:
 		assert_false(owner_.is_queued_for_deletion())
 		assert_true(scr._grid.is_ancestor_of(owner_) or scr._list_host.is_ancestor_of(owner_), "focus is inside the research panel")  # [ui7] list tabs float in _list_host
-	# Active tab lit ([ui2] holo), the others quiet.
-	assert_eq(scr._tab_buttons[3].get_theme_color("font_color"), BenchKit.HOLO.lightened(0.5))
-	assert_eq(scr._tab_buttons[0].get_theme_color("font_color"), UITheme.MUTED)
+	# Active tab is the cream label with dark ink ([machines] docs/MACHINE_SCREENS.md), the others quiet.
+	assert_eq(scr._tab_buttons[3].get_theme_color("font_color"), MachineKit.INK)
+	assert_eq(scr._tab_buttons[0].get_theme_color("font_color"), MachineKit.MUTED)
 	# RB from Build goes to the next tab on screen (Research), per TABS order ([v10pace] Bots is the Bot Bay's own screen).
 	scr._tab = "build"
 	var ev := InputEventAction.new()

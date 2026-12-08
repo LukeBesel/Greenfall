@@ -43,7 +43,7 @@ func _ready() -> void:
 	var top := HBoxContainer.new()
 	top.add_theme_constant_override("separation", 10)
 	vb.add_child(top)
-	_icon = UIIcon.new(str(def.get("icon", "cube")), 40, BenchKit.HOLO)  # [ui2] smaller, holo
+	_icon = UIIcon.new(str(def.get("icon", "cube")), 40, MachineKit.MUTED)  # [machines] quiet ink
 	top.add_child(_icon)
 	var tvb := VBoxContainer.new()
 	tvb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -53,8 +53,8 @@ func _ready() -> void:
 	tvb.add_child(_name)
 	_level = UITheme.label(tr("Lv 0"), 16, UITheme.MUTED)
 	tvb.add_child(_level)
-	_tag = UITheme.label(tr("BEST VALUE"), 13, Color(0.15, 0.1, 0.05))
-	_tag.add_theme_stylebox_override("normal", UITheme.box(UITheme.GOLD, Color(0, 0, 0, 0), 0, 8, 4))
+	_tag = MachineKit.text(tr("BEST VALUE"), 13, MachineKit.INK, MachineKit.caps_font())
+	_tag.add_theme_stylebox_override("normal", MachineKit.fill(MachineKit.CREAM, 3, 4))
 	_tag.add_theme_constant_override("outline_size", 0)
 	_tag.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	_tag.visible = false
@@ -67,7 +67,7 @@ func _ready() -> void:
 	var cost_row := HBoxContainer.new()
 	vb.add_child(cost_row)
 	cost_row.add_child(CurrencyIcon.new("cubes", 22.0))  # [ui2] the same cube glyph everywhere
-	_cost = UITheme.label("", 19, BenchKit.OK)
+	_cost = MachineKit.text("", 19, MachineKit.AMBER, MachineKit.head_font())
 	cost_row.add_child(_cost)
 	var sp := Control.new()
 	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -83,8 +83,11 @@ func _ready() -> void:
 	btns.add_theme_constant_override("separation", 8)
 	vb.add_child(btns)
 	_btn1 = _make_btn(tr("Buy"), 1, btns)
+	_btn1.clip_text = true  # [machines2] "Need 1.2K more cubes." stays inside the card
+	_btn1.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_btn10 = _make_btn("x10", 10, btns)
 	_btnmax = _make_btn(tr("Max"), 0, btns)
+	MachineKit.quiet(_btnmax)  # [machines2] one amber verb per card: Buy; Max is the quiet second
 	_btn10.visible = false  # [ui2] Buy and Max are enough
 	_breakdown = UITheme.label("", 13, UITheme.MUTED)
 	_breakdown.autowrap_mode = TextServer.AUTOWRAP_WORD
@@ -194,22 +197,24 @@ func refresh() -> void:
 		_change.add_theme_color_override("font_color", UITheme.MUTED)
 	elif maxed:
 		_change.text = tr("%s%s  (max)") % [_fmt(before), unit]
-		_change.add_theme_color_override("font_color", UITheme.GOLD)
+		_change.add_theme_color_override("font_color", MachineKit.OLIVE)
 	elif str(def["stat"]) in ["auto_compactor", "baler_unlocked", "signal_finder"]:  # [pace] on/off unlocks
 		_change.text = tr("Off  →  On")
-		_change.add_theme_color_override("font_color", UITheme.GREEN)
+		_change.add_theme_color_override("font_color", MachineKit.CREAM)
 	else:
 		_change.text = "%s%s  →  %s%s" % [_fmt(before), unit, _fmt(after), unit]
-		_change.add_theme_color_override("font_color", UITheme.GREEN)
+		_change.add_theme_color_override("font_color", MachineKit.CREAM)
 	var money: BigNum = GameState.get_currency("cubes")
 	var cost: BigNum = Economy.upgrade_cost(upgrade_id)
 	_cost.text = tr("MAX") if maxed else Settings.fmt(cost)
 	var ratio: float = 1.0 if maxed else clampf(money.ratio_to(cost), 0.0, 1.0)
 	_bar.value = ratio
 	_affordable = unlocked and not maxed and ratio >= 1.0
-	_cost.add_theme_color_override("font_color", BenchKit.OK if _affordable or maxed else (BenchKit.SHORT if ratio < 1.0 else UITheme.MUTED))  # [ui2] green = affordable, red = short; [ui4] muted = locked
+	_cost.add_theme_color_override("font_color", MachineKit.AMBER if _affordable else (MachineKit.OLIVE if maxed else MachineKit.MUTED))  # [machines] amber = you can pay, muted = not yet
 	var can10: int = Economy.max_affordable(upgrade_id)
 	_btn1.disabled = not _affordable
+	var why: String = ListDetail.need_text({"cubes": cost.to_float()}) if unlocked and not maxed and not _affordable else ""
+	_btn1.text = why if why != "" else tr("Buy")  # [machines2] the button says what is missing
 	_btn10.disabled = not unlocked or maxed or can10 < 2
 	_btn10.text = "x%d" % mini(10, maxi(can10, 2)) if can10 >= 2 else "x10"
 	_btnmax.disabled = not unlocked or maxed or can10 < 1
@@ -226,10 +231,10 @@ func refresh() -> void:
 	for b: Dictionary in Economy.stat_breakdown(def["stat"]):
 		lines.append("%s %s" % [b["source"], tr(str(b["text"]))])
 	_breakdown.text = tr("Where it comes from:  %s") % "  ·  ".join(lines)
-	# [ui2] Holo card: a green glowing frame when you can buy it, a quiet one when you can't.
-	add_theme_stylebox_override("panel", BenchKit.holo(Color(BenchKit.OK, 0.7) if _affordable else Color(BenchKit.HOLO, 0.2), BenchKit.CARD_BG, 0.9 if _affordable else 0.2, 10, 12))
-	modulate = Color(1, 1, 1, 0.55) if not unlocked else (Color.WHITE if _affordable or maxed else Color(0.82, 0.84, 0.86))
-	_bar.modulate = BenchKit.OK if _affordable else BenchKit.HOLO
+	# [machines] A plain painted card: the amber price says you can buy it, no glowing frame.
+	add_theme_stylebox_override("panel", MachineKit.fill(MachineKit.STEEL_DOWN, 3, 12, MachineKit.SEAM))
+	modulate = Color(1, 1, 1, 0.55) if not unlocked else Color.WHITE
+	_bar.modulate = MachineKit.AMBER if _affordable else MachineKit.MUTED
 
 
 ## Relative stat gain per cube spent (for the Best Value tag).

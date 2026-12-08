@@ -19,7 +19,7 @@ const TABS: Array[Dictionary] = [
 # l10n:end
 ## [ui2] Old tab ids (dev hooks, other branches) and where they went.
 const TAB_ALIASES: Dictionary = {"upgrades": "patch", "cosmetics": "patch", "builder": "patch", "locker": "patch", "trade": "bots", "hub": "patch", "rockets": "patch"}  # [ui3] Hub and Rockets folded into Upgrades  # [qafix] "upgrades" is the Upgrades tab (id patch)
-const TAB_FONT: int = 19
+const TAB_FONT: int = 18
 
 ## [v10pace] Owner: "Make the bot bay another thing like the tool bench. seperate from other stuff."
 ## Tabs that are not on the workbench: each is a machine's own screen (the Bot Bay: systems/camp/
@@ -121,6 +121,7 @@ var _currency: Label
 var _parts_lbl: Label  # [money] the other two currencies, small, next to cubes
 var _seeds_lbl: Label
 var _tab_buttons: Array[Button] = []
+var _tabs_row: HBoxContainer
 var _tab: String = "patch"
 var _refresh_t: float = 0.0
 var _trade_t: float = 0.0
@@ -157,21 +158,28 @@ func _ready() -> void:
 	_frame.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.add_child(_frame)
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", HoloFrame.GAP)
+	vb.add_theme_constant_override("separation", MachineKit.GAP)
 	_frame.add_child(vb)
-	var hm: PanelContainer = HoloFrame.module(8)
+	# [machines] One painted plate on top: the machine's name with its paint stroke, the wallet and
+	# Close on the first line, the tabs (cream label = open) on the second (docs/MACHINE_SCREENS.md).
+	var hm: PanelContainer = MachineKit.panel(12)
 	vb.add_child(hm)
+	var hv := VBoxContainer.new()
+	hv.add_theme_constant_override("separation", 10)
+	hm.add_child(hv)
 	var header := HBoxContainer.new()
-	hm.add_child(header)
+	hv.add_child(header)
 	header.add_theme_constant_override("separation", 8)
-	header.add_child(HoloFrame.header_title(tr(str(SOLO_TABS[solo])) if solo != "" else tr("WORKBENCH")))
+	header.add_child(MachineKit.header(tr(str(SOLO_TABS[solo])) if solo != "" else tr("WORKBENCH"), BenchBots.subtitle() if solo == "bots" else "", "botbay" if solo == "bots" else "workbench"))
 	var sp := Control.new()
 	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(sp)
 	# [money] [ui2] The three currencies, same icons and size: cubes, parts, seeds.
 	for cur: String in ["cubes", "parts", "seeds"]:
-		header.add_child(CurrencyIcon.new(cur, 24.0))
-		var l: Label = HoloFrame.mono_label("0", 21, Color.WHITE)
+		var ci := CurrencyIcon.new(cur, 20.0)
+		ci.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		header.add_child(ci)
+		var l: Label = MachineKit.text("0", 20, MachineKit.CREAM, MachineKit.head_font())
 		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		header.add_child(l)
 		match cur:
@@ -179,47 +187,44 @@ func _ready() -> void:
 			"parts": _parts_lbl = l
 			_: _seeds_lbl = l
 		var gap := Control.new()
-		gap.custom_minimum_size = Vector2(12, 0)
+		gap.custom_minimum_size = Vector2(14, 0)
 		header.add_child(gap)
 	var close := Button.new()
 	Settings.bind_text(close, func() -> String: return tr("Close  [%s]") % Settings.glyph("open_upgrades"))  # [deck]
-	close.custom_minimum_size = Vector2(136, 34)
-	BenchKit.style_action(close, BenchKit.HOLO)
+	close.custom_minimum_size = Vector2(120, 36)
+	close.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	MachineKit.quiet(close)
 	close.pressed.connect(close_screen)
 	_close_btn = close
 	header.add_child(close)
-	var tm: PanelContainer = HoloFrame.module(6)
-	vb.add_child(tm)
-	tm.visible = solo == ""  # [v10pace] a machine's own screen has one list and no tabs
 	var tabs := HBoxContainer.new()
-	tabs.add_theme_constant_override("separation", 8)
-	tm.add_child(tabs)
+	tabs.add_theme_constant_override("separation", 4)
+	hv.add_child(tabs)
+	tabs.visible = solo == ""  # [v10pace] a machine's own screen has one list and no tabs
 	for t: Dictionary in TABS:
 		var b := Button.new()
 		b.text = tr(str(t["name"]))
 		b.add_theme_font_size_override("font_size", TAB_FONT)  # [ui2] bigger, readable tabs
 		b.pressed.connect(_set_tab.bind(str(t["id"])))
-		b.custom_minimum_size = Vector2(96, 38)  # [deck] [ui2] 7 tabs fit 1280x800 at 110% interface scale
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.clip_text = true  # [vqa] long German / pseudo tab names shrink with an ellipsis, never widen the panel
-		b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		b.custom_minimum_size = Vector2(104, 34)
+		b.clip_text = true  # [vqa] long German / pseudo tab names never widen the panel ...
+		b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS  # ... [machines2] and _fit_tabs sizes them so nothing is cut
 		b.tooltip_text = b.text
 		b.focus_mode = Control.FOCUS_NONE
 		tabs.add_child(b)
-		# [vqa2] Share the row by how long each name is (short "Hub" gives room to a long
-		# "Research"), so long translations fit before any of them needs the ellipsis.
-		var fnt: Font = b.get_theme_font("font")
-		var fsz: int = b.get_theme_font_size("font_size")
-		if fnt:
-			b.size_flags_stretch_ratio = maxf(1.0, (fnt.get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fsz).x + 24.0) / 88.0)
 		_tab_buttons.append(b)
 	_style_tabs()
-	tabs.add_child(PromptLabel.new("  {ui_tab_prev}{ui_tab_next}", 13))  # [deck] tab-switch glyphs
+	var tsp := Control.new()
+	tsp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tabs.add_child(tsp)
+	tabs.add_child(PromptLabel.new("{ui_tab_prev}{ui_tab_next}", 13))  # [deck] tab-switch glyphs
+	_tabs_row = tabs
+	tabs.resized.connect(_fit_tabs)
 	# [ui7] List tabs bring their own list + detail modules; the others sit on one glass page.
 	_list_host = VBoxContainer.new()
 	_list_host.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	vb.add_child(_list_host)
-	_page = HoloFrame.module(14)
+	_page = MachineKit.panel(14)
 	_page.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	vb.add_child(_page)
 	var scroll := ScrollContainer.new()
@@ -229,9 +234,20 @@ func _ready() -> void:
 	_page.add_child(scroll)
 	_grid = GridContainer.new()
 	_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_grid.size_flags_vertical = Control.SIZE_EXPAND_FILL  # [machines2] the Requests page's foot line sits at the bottom
 	_grid.add_theme_constant_override("h_separation", 14)
 	_grid.add_theme_constant_override("v_separation", 14)
-	scroll.add_child(_grid)
+	# [machines2] When the page has to scroll (Requests at a big interface scale) its content
+	# steps clear of the scroll bar instead of running under it.
+	var gpad := MarginContainer.new()
+	gpad.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	gpad.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	gpad.add_theme_constant_override("margin_right", 0)
+	scroll.add_child(gpad)
+	gpad.add_child(_grid)
+	var vbar: VScrollBar = scroll.get_v_scroll_bar()
+	vbar.visibility_changed.connect(func() -> void:
+		gpad.add_theme_constant_override("margin_right", 12 if vbar.visible else 0))
 	_populate()
 	_root.resized.connect(_relayout)
 	_relayout()
@@ -287,13 +303,13 @@ func _populate() -> void:
 	var w: Node = fleet.world if fleet else null
 	if not tab_open(_tab):  # [ui2] a gated tab: say how it opens
 		_grid.columns = 1
-		var c: Array = BenchKit.card(Color(1, 1, 1, 0.12))
+		var c: Array = BenchKit.card(MachineKit.SEAM)
 		_grid.add_child(c[0])
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 14)
 		(c[1] as VBoxContainer).add_child(row)
-		row.add_child(BenchKit.Glyph.new("lock", 52, UITheme.MUTED))
-		row.add_child(BenchKit.body(str(_gate_hints.get(_tab, "")) if str(_gate_hints.get(_tab, "")) != "" else tr("Not open yet. Keep playing."), UITheme.CREAM, 20))
+		row.add_child(BenchKit.Glyph.new("lock", 40, MachineKit.MUTED))
+		row.add_child(BenchKit.body(str(_gate_hints.get(_tab, "")) if str(_gate_hints.get(_tab, "")) != "" else tr("Not open yet. Keep playing."), MachineKit.CREAM, 20))
 		return
 	if _tab == "contracts":  # [events] contracts board + token shop
 		_grid.columns = 1
@@ -325,6 +341,9 @@ func _populate() -> void:
 				ld.provider = BenchLists.research
 				ld.categories = BenchLists.research_cats()
 				ld.counter = BenchLists.research_counter
+		if _tab != "bots":  # [machines2] what opens more, under a short list (the Bot Bay says its own)
+			var tab_id: String = _tab
+			ld.foot = func(cat: String, rows: Array) -> String: return BenchLists.foot_text(tab_id, cat, rows, w)
 		ld.modules = true  # [ui7] list and detail float as their own glass modules
 		_list_host.add_child(ld)
 		_panel = ld
@@ -369,12 +388,49 @@ func _style_tabs() -> void:
 		var tid: String = str(TABS[i]["id"])
 		b.visible = (on or tab_visible(tid, fleet.world if fleet else null)) and not (tid in SOLO_TABS)  # [ui2] tabs appear once they are open
 		b.tooltip_text = tr(str(TABS[i]["name"]))
-		# [ui2] Holo tabs: the active one is a lit glass pill, the rest are quiet text.
-		b.add_theme_stylebox_override("normal", BenchKit.holo(Color(BenchKit.HOLO, 0.8), Color(0.1, 0.25, 0.32, 0.55), 1.0, 8, 8) if on else BenchKit.holo(Color(BenchKit.HOLO, 0.12), Color(0, 0, 0, 0.2), 0.0, 8, 8))
-		b.add_theme_stylebox_override("hover", BenchKit.holo(Color(BenchKit.HOLO, 0.5), Color(0.08, 0.18, 0.22, 0.5), 0.6, 8, 8))
-		b.add_theme_color_override("font_color", BenchKit.HOLO.lightened(0.5) if on else UITheme.MUTED)
-		b.add_theme_color_override("font_hover_color", Color.WHITE)
+		# [machines] The open tab is the cream label with dark ink, the rest are plain text.
+		MachineKit.tab(b, on)
+		b.add_theme_font_size_override("font_size", TAB_FONT)
+	_fit_tabs()
 
+
+## [machines2] Every tab shows its whole name: each is as wide as its name (at least 104 px), and
+## when the row is too narrow for that (French, German at UI 1.5) the names step down to 14 px.
+func _fit_tabs() -> void:
+	if _tabs_row == null or _tab_buttons.is_empty():
+		return
+	var shown: Array[Button] = []
+	for b: Button in _tab_buttons:
+		if b.visible:
+			shown.append(b)
+	if shown.is_empty():
+		return
+	var room: float = _tabs_row.size.x
+	var other: float = 0.0  # the glyphs and the gaps
+	for c: Node in _tabs_row.get_children():
+		if c is Control and (c as Control).visible and not (c is Button):  # the row holds only the tab buttons, a spacer and the glyphs
+			other += (c as Control).get_combined_minimum_size().x
+	other += float(_tabs_row.get_theme_constant("separation")) * float(shown.size() + 1)
+	var font: Font = shown[0].get_theme_font("font")
+	var pad: float = shown[0].get_theme_stylebox("normal").get_minimum_size().x + 6.0
+	var px: int = TAB_FONT
+	var widths: Array[float] = []
+	while true:
+		widths.clear()
+		var total: float = other
+		for b: Button in shown:
+			var w: float = maxf(font.get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + pad, 104.0 if px == TAB_FONT else 72.0)
+			widths.append(w)
+			total += w
+		if total <= room or px <= 14 or room <= 1.0:
+			break
+		px -= 1
+	for i: int in shown.size():
+		var b: Button = shown[i]
+		if b.get_theme_font_size("font_size") != px:
+			b.add_theme_font_size_override("font_size", px)
+		if absf(b.custom_minimum_size.x - widths[i]) > 0.5:
+			b.custom_minimum_size.x = widths[i]
 
 ## Gives controller/keyboard players a focused control on every tab. The old tab's children are
 ## only queue_freed, so freed or queued nodes are skipped.
@@ -540,6 +596,10 @@ func _process(delta: float) -> void:
 		_refresh_t = 0.25
 		_refresh_all()
 		_wire_focus()
+		# [machines2] Focus is always drawn: when a bought or claimed row went away and took the
+		# focus with it, the pad gets the screen's first stop back (never nothing).
+		if get_viewport().gui_get_focus_owner() == null:
+			_focus_default()
 	_trade_t -= delta
 	if _trade_t <= 0.0:
 		_trade_t = 1.0

@@ -16,15 +16,27 @@ extends VBoxContainer
 
 signal acted(id: String)
 
-const ROW_H: float = 48.0  # [v3clear] big readable rows (owner item 41)
-const GOAL := Color(0.55, 0.9, 1.0)  # [v3clear] the row the objective card asks for
-const TAG_OK := Color(1.0, 0.55, 0.18)
-const SEL_BG := Color(1.0, 0.55, 0.18, 0.9)
-const LOCK_GREY := Color(0.5, 0.52, 0.55)
+const ROW_H: float = 40.0  # [v3clear] big readable rows (owner item 41)
+## [machines2] A long list steps its rows down to this height before it scrolls (the Lumi list at
+## 1280x720 scrolled by a row or two): 19 px names still read easily on a 32 px row.
+const ROW_MIN_H: float = 32.0
+## [machines2] Room round the list for the focused row's cream outline (the scroll clips it).
+const RING_PAD: int = 4
+## [machines] The painted-hardware look (ui/machine_kit.gd): the goal's row gets an amber tick on
+## its left edge, prices are amber ink when you can pay and muted when not, the selected row is the
+## cream label with dark ink, locked rows are faint and say what opens them.
+const GOAL: Color = MachineKit.AMBER  # [v3clear] the row the objective card asks for
+const TAG_OK: Color = MachineKit.AMBER
+const SEL_BG: Color = MachineKit.CREAM
+const LOCK_GREY: Color = MachineKit.FAINT
 
 var provider: Callable
 var categories: Array = []
 var counter: Callable
+## [machines2] Optional Callable(cat: String, rows: Array) -> String: one quiet line at the foot of
+## the list saying what opens more ("Each base level opens more."). Shown only when the rows leave
+## room for it, so a short list reads as a list with a note, not a broken empty panel.
+var foot: Callable
 var world: Node
 var title: String = ""
 ## [ui7] Float the list and the detail as separate glass modules (ui/holo_frame.gd): the category
@@ -58,6 +70,16 @@ var _d_btn: Button
 var _d_cost: BenchKit.CostRow
 var _t: float = 0.0
 var _goal: String = ""  # [v3clear] id of the row the current goal needs
+var _body: HBoxContainer  # [machines] list + detail side by side
+var _dpanel: Control  # the detail panel (shrinks to its content)
+var _dsc: ScrollContainer  # the detail's text
+var _foot: VBoxContainer  # cost + main button
+var _d_costs: HBoxContainer  # "COST" + the chips
+var _d_line_box: PanelContainer  # the inset round the now -> next line
+var _lsc: ScrollContainer  # [machines2] the list's scroll
+var _foot_box: VBoxContainer  # [machines2] the hairline and the "what opens more" line
+var _foot_lbl: Label
+var _row_h: float = ROW_H
 
 
 func _ready() -> void:
@@ -70,7 +92,7 @@ func _ready() -> void:
 	_cat_row.add_theme_constant_override("separation", 6)
 	_cat_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(_cat_row)
-	_counter = HoloFrame.mono_label("", 13, Color(HoloFrame.EDGE, 0.7)) if modules else UITheme.label("", 14, UITheme.MUTED)
+	_counter = MachineKit.eyebrow("", MachineKit.MUTED)
 	_counter.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_counter.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # [v6screens] was clipped ("RECHERCHÉ…" at UI 1.5): it wraps
 	_counter.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -94,33 +116,69 @@ func _ready() -> void:
 	sc.custom_minimum_size = Vector2(0, 160 if modules else 300)
 	sc.follow_focus = true
 	(lp[1] as VBoxContainer).add_child(sc)
+	_lsc = sc
+	var lm := MarginContainer.new()  # [machines2] room for the focus outline inside the scroll's clip
+	lm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for side: String in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:
+		lm.add_theme_constant_override(side, RING_PAD)
+	sc.add_child(lm)
 	_list = VBoxContainer.new()
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_list.add_theme_constant_override("separation", 3)
-	sc.add_child(_list)
-	_empty = BenchKit.body(tr("Nothing here yet. Keep playing."), UITheme.MUTED, BenchKit.SMALL_SIZE)
+	_list.add_theme_constant_override("separation", 2)
+	lm.add_child(_list)
+	_empty = BenchKit.body(tr("Nothing here yet. Keep playing."), MachineKit.MUTED, BenchKit.SMALL_SIZE)
 	(lp[1] as VBoxContainer).add_child(_empty)
+	_foot_box = VBoxContainer.new()  # [machines2] a hairline, then one quiet line
+	_foot_box.add_theme_constant_override("separation", 8)
+	var rule := ColorRect.new()
+	rule.color = MachineKit.SEAM
+	rule.custom_minimum_size = Vector2(0, 1)
+	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_foot_box.add_child(rule)
+	_foot_lbl = MachineKit.text("", 15, MachineKit.MUTED, MachineKit.body_font())
+	_foot_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_foot_lbl.custom_minimum_size.x = 120
+	_foot_box.add_child(_foot_lbl)
+	_foot_box.visible = false
+	(lp[1] as VBoxContainer).add_child(_foot_box)
+	sc.resized.connect(_fit_rows)
 	# Right: the detail panel.
 	var dp: Array = _panel()
 	(dp[0] as Control).size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	(dp[0] as Control).size_flags_stretch_ratio = 0.9
+	# [machines] The detail is as tall as what it says (no big empty middle); its text scrolls only
+	# when the screen is too short for it (_fit_detail).
+	# [machines2] In both layouts (the Locker's flat one too): a short detail never has an empty middle.
+	(dp[0] as Control).size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	body.add_child(dp[0])
+	_body = body
+	_dpanel = dp[0]
 	# [v6screens] The detail scrolls when the screen is short (interface scale 1.5 at 720p), so the
 	# frame never runs off the bottom (tools/ui_audit.gd).
-	_detail_hide = (dp[1] as Node).get_parent().get_parent().get_parent()
+	_detail_hide = dp[0]  # [machines] only the detail panel hides when nothing is selected
 	var dsc := ScrollContainer.new()
 	dsc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	dsc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	dsc.follow_focus = true
 	(dp[1] as VBoxContainer).add_child(dsc)
+	_dsc = dsc
 	_detail = VBoxContainer.new()
 	_detail.add_theme_constant_override("separation", 8)
 	_detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_detail.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	dsc.add_child(_detail)
-	_d_eyebrow = BenchKit.caps("", TAG_OK)
+	# [machines2] When the detail text has to scroll (a long locked note, a big interface scale) it
+	# steps clear of the scroll bar instead of running into it.
+	var dpad := MarginContainer.new()
+	dpad.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	dpad.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	dpad.add_theme_constant_override("margin_right", 0)
+	dsc.add_child(dpad)
+	dpad.add_child(_detail)
+	var dbar: VScrollBar = dsc.get_v_scroll_bar()
+	dbar.visibility_changed.connect(func() -> void:
+		dpad.add_theme_constant_override("margin_right", 10 if dbar.visible else 0))
+	_d_eyebrow = MachineKit.eyebrow("", MachineKit.MUTED)
 	if modules:
-		_d_eyebrow.add_theme_font_override("font", HoloFrame.mono())
 		var er := HBoxContainer.new()
 		er.add_theme_constant_override("separation", 10)
 		_detail.add_child(er)
@@ -135,73 +193,68 @@ func _ready() -> void:
 	var nv := VBoxContainer.new()
 	nv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	nr.add_child(nv)
-	_d_name = UITheme.label("", 26, Color.WHITE)
-	_d_name.add_theme_constant_override("outline_size", 0)
+	_d_name = MachineKit.heading("", 26, MachineKit.CREAM)
 	_d_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_d_name.custom_minimum_size.x = 120
 	nv.add_child(_d_name)
-	_d_desc = BenchKit.body("", UITheme.MUTED, BenchKit.SMALL_SIZE + 1)
+	_d_desc = BenchKit.body("", MachineKit.MUTED, BenchKit.SMALL_SIZE + 1)
 	nv.add_child(_d_desc)
 	_d_icon_box = CenterContainer.new()
-	_d_icon_box.custom_minimum_size = Vector2(56, 56) if modules else Vector2(72, 72)
+	_d_icon_box.custom_minimum_size = Vector2(44, 44) if modules else Vector2(64, 64)
+	_d_icon_box.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	_d_icon_box.visible = false  # [machines] the picture sits on the now -> next line, once
 	nr.add_child(_d_icon_box)
 	_d_table = GridContainer.new()
 	_d_table.columns = 2
-	_d_table.add_theme_constant_override("h_separation", 18)
-	_d_table.add_theme_constant_override("v_separation", 4)
+	_d_table.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_d_table.add_theme_constant_override("h_separation", 16)
+	_d_table.add_theme_constant_override("v_separation", 6)
 	_detail.add_child(_d_table)
-	_d_req = UITheme.label("", BenchKit.SMALL_SIZE, UITheme.MUTED)
+	_d_req = MachineKit.text("", BenchKit.SMALL_SIZE + 1, MachineKit.MUTED)
 	_d_req.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_d_req.custom_minimum_size.x = 120
 	_detail.add_child(_d_req)
-	_detail.add_child(BenchKit.spacer(0, true))
-	_d_cost = BenchKit.CostRow.new(20, 18)
-	_d_cost.alignment = BoxContainer.ALIGNMENT_CENTER
-	_detail.add_child(_d_cost)
+	_d_cost = BenchKit.CostRow.new(20, 20)
+	_d_cost.alignment = BoxContainer.ALIGNMENT_BEGIN
+	_d_cost.show_missing = false  # [machines] the button says what is missing
 	_d_btn = BenchKit.big_button("")
 	if modules:  # [ui7] a little more compact inside the floating frame
-		_d_btn.custom_minimum_size.y = 44
-		_detail.add_theme_constant_override("separation", 5)
-		_d_table.add_theme_constant_override("v_separation", 2)
+		_d_btn.custom_minimum_size.y = 46
+		_detail.add_theme_constant_override("separation", 10)
 	_d_btn.pressed.connect(func() -> void: _do(_sel))
 	_d_btn.set_meta("primary_action", true)  # [v9d] tools/ui_audit.gd: never cut, scrolling or not
 	# [v9d] The price and the button sit under the scrolling info, always fully on screen.
 	var foot := VBoxContainer.new()
-	foot.add_theme_constant_override("separation", 4)
+	foot.add_theme_constant_override("separation", 8)
 	(dp[1] as VBoxContainer).add_child(foot)
-	_detail.remove_child(_d_cost)
-	foot.add_child(_d_cost)
+	_foot = foot
+	var costs := HBoxContainer.new()  # [machines] "COSTS  [cube] 35", left, above the button
+	costs.add_theme_constant_override("separation", 10)
+	costs.add_child(MachineKit.eyebrow(tr("Cost")))
+	(costs.get_child(0) as Control).size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	costs.add_child(_d_cost)
+	foot.add_child(costs)
+	_d_costs = costs
 	foot.add_child(_d_btn)
 	_d_line = HBoxContainer.new()  # [v9d] ONE "now -> next" line with a picture
-	_d_line.add_theme_constant_override("separation", 8)
-	_detail.add_child(_d_line)
-	_detail.move_child(_d_line, _d_table.get_index())
+	_d_line.add_theme_constant_override("separation", 10)
+	var lp_: PanelContainer = PanelContainer.new()  # [machines] an inset field: "12  →  17"
+	lp_.add_theme_stylebox_override("panel", MachineKit.fill(MachineKit.STEEL_DOWN, 3, 10, MachineKit.SEAM))
+	lp_.add_child(_d_line)
+	_d_line_box = lp_
+	_detail.add_child(lp_)
+	_detail.move_child(lp_, _d_table.get_index())
+	_body.resized.connect(_fit_detail)
 	refresh(true)
 
 
-## A dark panel with an orange hazard edge on top: [PanelContainer, VBoxContainer body].
+## A painted-steel panel (MachineKit.panel): [PanelContainer, VBoxContainer body].
 func _panel() -> Array:
-	if modules:  # [ui7] a floating glass module, no hazard edge
-		var m: PanelContainer = HoloFrame.module(12)
-		var mv := VBoxContainer.new()
-		mv.add_theme_constant_override("separation", 8)
-		m.add_child(mv)
-		return [m, mv]
-	var pc := PanelContainer.new()
-	pc.add_theme_stylebox_override("panel", BenchKit.holo(Color(BenchKit.HOLO, 0.25), Color(0.02, 0.035, 0.045, 0.85), 0.3, 8, 0))
-	var outer := VBoxContainer.new()
-	outer.add_theme_constant_override("separation", 0)
-	pc.add_child(outer)
-	outer.add_child(_HazardEdge.new())  # drawn, not UITheme.hazard_strip's static texture (a static Resource crashed the quit)
-	var mc := MarginContainer.new()
-	mc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	for side: String in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:
-		mc.add_theme_constant_override(side, 12)
-	outer.add_child(mc)
-	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 8)
-	mc.add_child(vb)
-	return [pc, vb]
+	var m: PanelContainer = MachineKit.panel(14)
+	var mv := VBoxContainer.new()
+	mv.add_theme_constant_override("separation", 10)
+	m.add_child(mv)
+	return [m, mv]
 
 
 func first_button() -> Button:
@@ -252,7 +305,40 @@ func refresh(force: bool = false) -> void:
 	for it: Dictionary in rows:
 		_style_row(_rows.get(str(it["id"])), it)
 	_empty.visible = rows.is_empty()
+	var ft: String = str(foot.call(_cat, rows)) if foot.is_valid() else ""  # [machines2]
+	if ft != _foot_lbl.text:
+		_foot_lbl.text = ft
+		_fit_rows.call_deferred()
 	_show_detail(_find(_sel))
+
+
+## [machines2] The rows fill the list panel without scrolling when they can: a long list steps its
+## rows down from ROW_H to ROW_MIN_H; a short one shows the foot line under a hairline when the
+## rows leave room for it (the panel keeps its height: one stable frame per screen).
+func _fit_rows() -> void:
+	if not is_instance_valid(_lsc) or _lsc.size.y <= 1.0:
+		return
+	var n: int = _list.get_child_count()
+	var sep: float = float(_list.get_theme_constant("separation"))
+	var fh: float = 0.0
+	if _foot_lbl.text != "":
+		var w: float = maxf(_lsc.size.x, 120.0)
+		fh = _foot_lbl.get_theme_font("font").get_multiline_string_size(_foot_lbl.text, HORIZONTAL_ALIGNMENT_LEFT, w, 15).y + 9.0 + 10.0
+	var room: float = _lsc.size.y + (_foot_box.size.y + 10.0 if _foot_box.visible else 0.0) - RING_PAD * 2.0
+	var natural: float = n * ROW_H + maxf(n - 1, 0) * sep
+	var show_foot: bool = _foot_lbl.text != "" and n > 0 and natural + fh <= room
+	var rows_room: float = room - (fh if show_foot else 0.0)
+	var need: float = ROW_MIN_H  # never shorter than a row's content (a locked row's two-line note)
+	for c: Node in _list.get_children():
+		if c.get_child_count() > 0 and c.get_child(0) is Control:
+			need = maxf(need, ceilf((c.get_child(0) as Control).get_combined_minimum_size().y))
+	var h: float = ROW_H if n == 0 else clampf(floorf((rows_room - (n - 1) * sep) / n), need, maxf(ROW_H, need))
+	if show_foot != _foot_box.visible:
+		_foot_box.visible = show_foot
+	if absf(h - _row_h) > 0.5:
+		_row_h = h
+		for c: Node in _list.get_children():
+			(c as Control).custom_minimum_size.y = h
 
 
 func _find(id: String) -> Dictionary:
@@ -274,14 +360,12 @@ func _rebuild_cats(cats_here: Array[String]) -> void:
 		if not (cid in cats_here):
 			continue
 		var b := Button.new()
-		b.text = tr(str(c[1])).to_upper()
-		b.custom_minimum_size = Vector2(0, 32)
-		b.add_theme_font_size_override("font_size", 14)
+		b.text = tr(str(c[1]))
+		b.custom_minimum_size = Vector2(0, 30)
 		b.focus_mode = Control.FOCUS_NONE  # LB / RB style: the list keeps the focus
 		var on: bool = cid == _cat
-		b.add_theme_stylebox_override("normal", BenchKit.holo(Color(TAG_OK, 0.9) if on else Color(BenchKit.HOLO, 0.15), Color(TAG_OK, 0.18) if on else Color(0, 0, 0, 0.2), 0.6 if on else 0.0, 6, 6))
-		b.add_theme_stylebox_override("hover", BenchKit.holo(Color(TAG_OK, 0.6), Color(TAG_OK, 0.12), 0.4, 6, 6))
-		b.add_theme_color_override("font_color", Color.WHITE if on else UITheme.MUTED)
+		MachineKit.tab(b, on)  # [machines] the chosen one is the cream label
+		b.add_theme_font_size_override("font_size", 16)
 		b.pressed.connect(func() -> void: set_category(cid))
 		_cat_row.add_child(b)
 		_cat_btns[cid] = b
@@ -336,8 +420,9 @@ func _rebuild_rows(rows: Array) -> void:
 	for it: Dictionary in rows:
 		var id: String = str(it["id"])
 		var b := Button.new()
-		b.custom_minimum_size = Vector2(0, ROW_H)
+		b.custom_minimum_size = Vector2(0, _row_h)  # [machines2] _fit_rows sets the height
 		b.focus_mode = Control.FOCUS_ALL
+		b.resized.connect(_fit_tag.bind(b))  # [machines2] the name and a locked row's note share the width
 		b.focus_entered.connect(func() -> void: _select(id))
 		b.gui_input.connect(func(ev: InputEvent) -> void:
 			# Left / right on the list flips the category (the shoulders still change tabs).
@@ -358,28 +443,27 @@ func _rebuild_rows(rows: Array) -> void:
 				_do(id))
 		var hb := HBoxContainer.new()
 		hb.set_anchors_preset(Control.PRESET_FULL_RECT)
-		hb.offset_left = 10
-		hb.offset_right = -8
+		hb.offset_left = 12
+		hb.offset_right = -10
 		hb.add_theme_constant_override("separation", 10)
 		hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(hb)
 		var icon_box := CenterContainer.new()
-		icon_box.custom_minimum_size = Vector2(24, 24)
+		icon_box.custom_minimum_size = Vector2(16, 16)
 		icon_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		hb.add_child(icon_box)
-		var nm: Label = UITheme.label("", 19, UITheme.CREAM)  # [v3clear] 17 -> 19
-		nm.add_theme_constant_override("outline_size", 0)
+		var nm: Label = MachineKit.text("", NAME_PX, MachineKit.CREAM, MachineKit.head_font())  # [machines] SemiCondensed SemiBold
 		nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		nm.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		nm.clip_text = true
 		nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		nm.resized.connect(_fit_name.bind(nm))  # [v6screens] long names step the font down before they cut
 		hb.add_child(nm)
-		var pips := BenchKit.Pips.new(3, false, TAG_OK)
-		pips.pip = 7.0
+		var pips := BenchKit.Pips.new(3, false, MachineKit.CREAM)
+		pips.pip = 6.0
 		hb.add_child(pips)
 		var tag := PanelContainer.new()
-		tag.custom_minimum_size = Vector2(78, 0)
+		tag.custom_minimum_size = Vector2(64, 0)
 		tag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		tag.mouse_filter = Control.MOUSE_FILTER_STOP  # [v1guide] the price square is the buy button
 		tag.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -392,8 +476,8 @@ func _rebuild_rows(rows: Array) -> void:
 				_do(id))
 		hb.add_child(tag)
 		var tl := HBoxContainer.new()
-		tl.alignment = BoxContainer.ALIGNMENT_CENTER
-		tl.add_theme_constant_override("separation", 3)
+		tl.alignment = BoxContainer.ALIGNMENT_END
+		tl.add_theme_constant_override("separation", 4)
 		tag.add_child(tl)
 		b.set_meta("parts", [icon_box, nm, pips, tag, tl])
 		b.set_meta("icon_key", "")
@@ -414,6 +498,7 @@ func _rebuild_rows(rows: Array) -> void:
 		var f: Button = first_button()
 		if f:
 			f.grab_focus.call_deferred()
+	_fit_rows.call_deferred()
 
 
 static func _icon(kind: String, set_: String, px: float, col: Color) -> Control:
@@ -428,20 +513,6 @@ static func _icon(kind: String, set_: String, px: float, col: Color) -> Control:
 			return g
 	var hg := BenchKit.Glyph.new(kind, px, col)
 	return hg
-
-
-## A thin orange / dark diagonal hazard edge along the top of a panel.
-class _HazardEdge extends Control:
-	func _init() -> void:
-		custom_minimum_size = Vector2(0, 5)
-		mouse_filter = Control.MOUSE_FILTER_IGNORE
-
-	func _draw() -> void:
-		draw_rect(Rect2(Vector2.ZERO, size), Color(0.08, 0.08, 0.09, 0.9))
-		var x: float = -size.y
-		while x < size.x:
-			draw_colored_polygon(PackedVector2Array([Vector2(x, size.y), Vector2(x + size.y, 0), Vector2(x + size.y + 6, 0), Vector2(x + 6, size.y)]), Color(1.0, 0.62, 0.18, 0.75))
-			x += 12.0
 
 
 class _ResearchGlyph extends Control:
@@ -467,59 +538,63 @@ func _style_row(b: Button, it: Dictionary) -> void:
 	var st: String = str(it.get("state", "ready"))
 	var locked: bool = st == "locked"
 	var on: bool = str(it["id"]) == _sel
+	# [machines] Ink: dark on the cream label, cream on steel, faint when locked.
+	var ink: Color = MachineKit.INK if on else (LOCK_GREY if locked else MachineKit.CREAM)
 	var ikey: String = "%s|%s|%s|%s" % [it.get("icon", ""), it.get("icon_set", "hud"), str(locked), str(on)]
 	if str(b.get_meta("icon_key")) != ikey:
 		b.set_meta("icon_key", ikey)
 		for c: Node in icon_box.get_children():
 			icon_box.remove_child(c)
 			c.queue_free()
-		if not locked:
-			var ic: Control = _icon(str(it.get("icon", "cube")), str(it.get("icon_set", "hud")), 22.0, Color(0.08, 0.06, 0.04) if on else BenchKit.HOLO)
+		if locked:  # [machines] the list is words: name, pips, price; a lock marks what is shut
+			var ic: Control = _icon("lock", "hud", 18.0, MachineKit.INK if on else LOCK_GREY)
 			ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			icon_box.add_child(ic)
-	# [v3clear] Locked rows keep their name (the detail says what unlocks them); the goal's row is cyan;
-	# rows you can't pay yet are dimmer than the ones you can.
+	# [v3clear] Locked rows keep their name (the tag says what opens them); the goal's row has an
+	# amber tick on its left edge; rows you can't pay yet are a little dimmer.
 	var goal: bool = str(it["id"]) == _goal and not locked and st != "done"
-	nm.text = ("▸ " if goal else "") + str(it.get("name", ""))
+	nm.text = str(it.get("name", ""))
 	_fit_name(nm)  # [v6screens]
-	nm.add_theme_color_override("font_color", Color(0.08, 0.06, 0.04) if on else (LOCK_GREY if locked else (GOAL if goal else (UITheme.CREAM if st == "ready" else UITheme.CREAM.darkened(0.25)))))
+	nm.add_theme_color_override("font_color", ink if on or locked or st != "short" else Color(MachineKit.CREAM, 0.8))
 	var mx: int = int(it.get("max", 0))
 	pips.visible = mx > 0 and not locked and mx <= 10
 	if pips.visible:
-		pips.col = Color(0.08, 0.06, 0.04) if on else TAG_OK
+		pips.col = MachineKit.INK if on else MachineKit.CREAM
 		pips.set_counts(int(it.get("lv", 0)), mx)
 		pips.queue_redraw()
-	# Price tag: orange when you can pay, dim red when short, grey LOCKED / DONE.
-	var tsig: String = "%s|%s|%s" % [st, JSON.stringify(it.get("price", {})), str(on)]
+	# Price tag: amber ink when you can pay, muted when not; LOCKED says what opens it; DONE olive.
+	var tsig: String = "%s|%s|%s|%s" % [st, JSON.stringify(it.get("price", {})), str(on), str(it.get("requires", ""))]
 	if str(tag.get_meta("sig", "")) != tsig:
 		tag.set_meta("sig", tsig)
 		for c: Node in tl.get_children():
 			tl.remove_child(c)
 			c.queue_free()
-		var bg: Color = TAG_OK
-		var fg: Color = Color(0.1, 0.06, 0.02) if not on else TAG_OK.lightened(0.3)  # on the orange row the tag turns dark: light text
+		tag.tooltip_text = tr("Buy")
 		match st:
 			"locked":
-				bg = Color(0.3, 0.31, 0.33, 0.9)
-				fg = Color(0.75, 0.76, 0.78)
-				tl.add_child(_tag_label(tr("LOCKED"), fg))
+				var req: String = str(it.get("requires", ""))
+				var ll: Label = _tag_label(req if req != "" else tr("LOCKED"), MachineKit.INK if on else LOCK_GREY)
+				ll.add_theme_font_override("font", MachineKit.body_font())
+				ll.add_theme_font_size_override("font_size", 14)
+				ll.clip_text = true
+				ll.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+				ll.custom_minimum_size.x = minf(MachineKit.body_font().get_string_size(ll.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x + 2.0, 190.0)
+				ll.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+				ll.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+				tl.add_child(ll)
+				b.set_meta("req_label", ll)
+				tag.tooltip_text = (tr("LOCKED.  To unlock: %s") % req) if req != "" else tr("LOCKED")
 			"done":
-				bg = Color(BenchKit.OK, 0.25)
-				fg = BenchKit.OK
-				tl.add_child(_tag_label(tr("DONE"), fg))
+				tl.add_child(_tag_label(tr("DONE"), MachineKit.INK if on else MachineKit.OLIVE))
 			"busy":
-				bg = Color(BenchKit.HOLO, 0.25)
-				fg = BenchKit.HOLO
-				tl.add_child(_tag_label(str(it.get("tag", tr("ACTIVE"))), fg))
+				tl.add_child(_tag_label(str(it.get("tag", tr("ACTIVE"))), MachineKit.INK if on else MachineKit.CREAM))
 			_:
-				if st == "short":
-					bg = Color(0.55, 0.16, 0.1, 0.85)
-					fg = Color(1.0, 0.82, 0.76)
+				var fg: Color = MachineKit.AMBER if st == "ready" else MachineKit.MUTED
+				if on:
+					fg = MachineKit.INK
 				var price: Dictionary = Currencies.fold(it.get("price", {}))
 				if str(it.get("tag", "")) != "" and price.is_empty():  # [ui7] WORN / OWNED style tags
-					bg = Color(BenchKit.HOLO, 0.22)
-					fg = BenchKit.HOLO
-					tl.add_child(_tag_label(str(it["tag"]), fg))
+					tl.add_child(_tag_label(str(it["tag"]), MachineKit.INK if on else MachineKit.OLIVE))
 					price = {"_": 1.0}
 				var shown: int = 0
 				for cid: String in Currencies.IDS:
@@ -527,35 +602,88 @@ func _style_row(b: Button, it: Dictionary) -> void:
 					if v <= 0.0 or shown >= 2:
 						continue
 					shown += 1
-					var ic := CurrencyIcon.new(cid, 14.0, fg)
+					var ic := CurrencyIcon.new(cid, 15.0, fg)
 					tl.add_child(ic)
 					tl.add_child(_tag_label(Settings.fmt(BigNum.from_float(ceilf(v))), fg))
 				if shown == 0 and not price.has("_"):
 					tl.add_child(_tag_label(tr("FREE"), fg))
-		if on and st != "locked":
-			bg = Color(0.08, 0.06, 0.04, 0.85)
-		tag.add_theme_stylebox_override("panel", UITheme.box(bg, Color(0, 0, 0, 0), 0, 4, 4))
-	# Row background: solid orange when selected.
-	var sel_sb: StyleBoxFlat = UITheme.box(SEL_BG, Color(0, 0, 0, 0), 0, 5, 6)
-	var idle: StyleBoxFlat = UITheme.box(Color(1, 1, 1, 0.03), Color(0, 0, 0, 0), 0, 5, 6)
-	if goal:  # [v3clear] the row the current goal needs: a cyan frame
-		idle = UITheme.box(Color(GOAL, 0.12), Color(GOAL, 0.9), 2, 5, 6)
-	elif st == "ready":  # [v3clear] affordable rows stand out
-		idle = UITheme.box(Color(TAG_OK, 0.1), Color(TAG_OK, 0.35), 1, 5, 6)
-	b.add_theme_stylebox_override("normal", sel_sb if on else idle)
-	b.add_theme_stylebox_override("hover", sel_sb if on else UITheme.box(Color(1, 1, 1, 0.08), Color(0, 0, 0, 0), 0, 5, 6))
-	b.add_theme_stylebox_override("pressed", sel_sb)
-	b.add_theme_stylebox_override("focus", UITheme.box(Color(0, 0, 0, 0), Color.WHITE, 1, 5, 6))
+		# [machines] A price is ink on the row, not a sticker: an affordable one sits on a small
+		# dark plate so it reads as the thing to press, the rest have no plate.
+		var plate: bool = st == "ready" and not on
+		var tsb: StyleBoxFlat = MachineKit.fill(MachineKit.STEEL_DOWN if plate else Color(0, 0, 0, 0), 3, 6)
+		if st == "locked":  # [machines2] a two-line note needs the row's whole height
+			tsb.content_margin_top = 0
+			tsb.content_margin_bottom = 0
+			tsb.content_margin_right = 2
+		else:
+			b.remove_meta("req_label")
+			tsb.content_margin_top = 3  # [machines2] slim plates: on a long list's 32 px rows they don't stack into a column
+			tsb.content_margin_bottom = 3
+		tag.add_theme_stylebox_override("panel", tsb)
+		_fit_tag(b)
+	# Row background: the cream label when selected, plain steel otherwise.
+	var rs: Array[StyleBoxFlat] = MachineKit.row_styles()
+	for sb: StyleBoxFlat in rs:
+		sb.content_margin_left = 8
+		sb.content_margin_right = 8
+	var idle: StyleBoxFlat = rs[0]
+	var hov: StyleBoxFlat = rs[1]
+	if goal:  # [v3clear] the row the current goal needs: an amber tick on its left edge
+		for sb: StyleBoxFlat in [idle, hov]:
+			sb.border_color = GOAL
+			sb.border_width_left = 3
+	b.add_theme_stylebox_override("normal", rs[2] if on else idle)
+	b.add_theme_stylebox_override("hover", rs[2] if on else hov)
+	b.add_theme_stylebox_override("pressed", rs[2])
+	b.add_theme_stylebox_override("focus", _ring())  # [machines2] focus is always drawn
+
+
+## [machines2] The focused row: a quiet cream outline just outside the row (the cream label when
+## it is also the selected one). The list's RING_PAD margin keeps it inside the scroll's clip.
+static var _ring_sb: StyleBoxFlat
+
+
+static func _ring() -> StyleBoxFlat:
+	if _ring_sb == null:
+		_ring_sb = MachineKit.fill(Color(0, 0, 0, 0), 5, 8, Color(MachineKit.CREAM, 0.85))
+		_ring_sb.set_border_width_all(2)
+		_ring_sb.set_expand_margin_all(3)
+	return _ring_sb
+
+
+## [machines2] A locked row's note ("Needs Baler Lv 1") and the name share the row: the note gets
+## what the name leaves (at least 40% of the row); when that is too little it wraps to two lines.
+func _fit_tag(b: Button) -> void:
+	if b == null or not is_instance_valid(b) or b.size.x <= 1.0 or not b.has_meta("req_label"):
+		return
+	var ll: Label = b.get_meta("req_label") as Label
+	if ll == null or not is_instance_valid(ll):
+		return
+	var nm: Label = (b.get_meta("parts") as Array)[1]
+	var f: Font = MachineKit.body_font()
+	var tw: float = f.get_string_size(ll.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x + 2.0
+	var nw: float = nm.get_theme_font("font").get_string_size(nm.text, HORIZONTAL_ALIGNMENT_LEFT, -1, NAME_PX).x
+	# The row's fixed parts: the box's insets (12 + 10), the lock (16), two gaps (10 each), the tag's pad.
+	var room: float = b.size.x - 22.0 - 16.0 - 20.0 - 8.0 - nw
+	var cap: float = clampf(room, minf(tw, b.size.x * 0.4), 260.0)
+	var wrap: bool = tw > cap + 0.5
+	var w: float = minf(tw, cap)
+	if wrap:  # two lines at 13 px: the narrowest width that holds it
+		w = clampf(f.get_string_size(ll.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x * 0.55 + 16.0, minf(cap, 90.0), cap)
+	# A wrapped label asks for no height of its own: give it its two lines.
+	var hy: float = ceilf(f.get_height(13) * 2.0 - 2.0) if wrap else 0.0
+	if absf(ll.custom_minimum_size.x - w) > 0.5 or absf(ll.custom_minimum_size.y - hy) > 0.5:
+		ll.custom_minimum_size = Vector2(w, hy)
+	if wrap != (ll.autowrap_mode != TextServer.AUTOWRAP_OFF):
+		_fit_rows.call_deferred()  # the row may need to be taller now
+	ll.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if wrap else TextServer.AUTOWRAP_OFF
+	ll.max_lines_visible = 2 if wrap else -1
+	ll.add_theme_font_size_override("font_size", 13 if wrap else 14)
+	ll.add_theme_constant_override("line_spacing", -2 if wrap else 0)
 
 
 func _tag_label(t: String, col: Color) -> Label:
-	var l: Label = UITheme.label(t, 14, col)
-	l.add_theme_constant_override("outline_size", 0)
-	l.add_theme_constant_override("shadow_outline_size", 0)
-	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
-	if modules:
-		l.add_theme_font_override("font", HoloFrame.mono())
-	return l
+	return MachineKit.text(t, 16, col, MachineKit.head_font())
 
 
 func _select(id: String) -> void:
@@ -566,6 +694,12 @@ func _select(id: String) -> void:
 	for it: Dictionary in _cat_items():
 		_style_row(_rows.get(str(it["id"])), it)
 	_show_detail(_find(id))
+	# [machines2] A click on a row's price selects it: the focus follows, so the outline and the
+	# cream label never sit on two different rows.
+	var fo: Control = get_viewport().gui_get_focus_owner() if is_inside_tree() else null
+	var b: Button = _rows.get(id)
+	if b and fo and fo != b and _list.is_ancestor_of(fo):
+		b.grab_focus()
 
 
 ## [v9b] A double click on a price tag acted twice: on a research row the second click hit the
@@ -607,8 +741,8 @@ func _flash_row(id: String) -> void:
 	for c: Control in [b, _d_name]:
 		if c == null or not c.is_inside_tree():
 			continue
-		c.modulate = Color(1.8, 1.7, 1.2)
-		c.create_tween().set_ignore_time_scale(true).tween_property(c, "modulate", Color.WHITE, 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		c.modulate = Color(1.15, 1.12, 1.04)  # [machines] a quiet lift, not a flash
+		c.create_tween().set_ignore_time_scale(true).tween_property(c, "modulate", Color.WHITE, 0.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 
 ## [v6screens] A row name that does not fit its width steps down from 19 px to 14 px before the
@@ -648,7 +782,7 @@ func _show_detail(it: Dictionary) -> void:
 		for c: Node in _d_icon_box.get_children():
 			_d_icon_box.remove_child(c)
 			c.queue_free()
-		_d_icon_box.add_child(_icon("lock" if locked else str(it.get("icon", "cube")), "hud" if locked else str(it.get("icon_set", "hud")), 64.0, LOCK_GREY if locked else BenchKit.HOLO))
+		_d_icon_box.add_child(_icon("lock" if locked else str(it.get("icon", "cube")), "hud" if locked else str(it.get("icon_set", "hud")), 40.0, LOCK_GREY if locked else MachineKit.MUTED))
 	# A custom detail body (e.g. the launch pad) replaces the table.
 	var cf: Variant = it.get("custom")
 	var cid: String = str(it["id"]) if cf is Callable else ""
@@ -666,9 +800,9 @@ func _show_detail(it: Dictionary) -> void:
 	var rows_in: Array = it.get("table", [])
 	var squeezed: Array = squeeze_table(rows_in)  # [v9d] level to the eyebrow, cost to the chips, now/next to one line
 	if str(squeezed[0]) != "":
-		_d_eyebrow.text = "%s   %s" % [cat_name.to_upper(), str(squeezed[0])]
+		_d_eyebrow.text = "%s   ·   %s %s" % [cat_name.to_upper(), tr("Level").to_upper(), str(squeezed[0]).to_upper()]
 	_set_line(str(squeezed[1]), str(squeezed[2]), "lock" if locked else str(it.get("icon", "cube")), str(it.get("icon_set", "hud")))
-	_d_line.visible = not locked and (str(squeezed[1]) != "" or str(squeezed[2]) != "")
+	_d_line_box.visible = not locked and (str(squeezed[1]) != "" or str(squeezed[2]) != "")
 	it = it.duplicate()
 	it["table"] = squeezed[3]
 	var tsig: String = JSON.stringify(it.get("table", []))
@@ -680,35 +814,53 @@ func _show_detail(it: Dictionary) -> void:
 		for row: Variant in it.get("table", []):
 			if not (row is Array) or (row as Array).size() < 2:
 				continue
-			var k: Label = UITheme.label(str(row[0]).to_upper(), 13, UITheme.MUTED)
-			k.add_theme_constant_override("outline_size", 0)
-			if modules:
-				k.add_theme_font_override("font", HoloFrame.mono())
+			var k: Label = MachineKit.eyebrow(str(row[0]))
+			k.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			_d_table.add_child(k)
-			var v: Label = UITheme.label(str(row[1]), 17, Color.WHITE)
-			v.add_theme_constant_override("outline_size", 0)
+			var v: Label = MachineKit.text(str(row[1]), 17, MachineKit.CREAM)
+			v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			v.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			v.custom_minimum_size.x = 120
 			_d_table.add_child(v)
 	_d_table.visible = _d_table.get_child_count() > 0 and not locked
 	var req: String = str(it.get("requires", ""))
-	if locked:
-		_d_req.text = (tr("LOCKED.  To unlock: %s") % req) if req != "" else tr("Locked. Keep playing to unlock it.")  # [v3clear]
-		_d_req.add_theme_color_override("font_color", Color(1.0, 0.6, 0.45))
+	var action: String = str(it.get("action", ""))
+	var need: String = need_text(it.get("price", {})) if st == "short" and it.get("price") is Dictionary else ""
+	var why: String = need if req == "" else req
+	# [machines] One status line: what opens a locked thing, or what is missing. When the button can
+	# say it ("Need 40 more cubes."), the button says it and the line keeps quiet.
+	if locked:  # [machines] plain words: "Needs base level 2", the eyebrow says LOCKED
+		_d_req.text = req if req != "" else tr("Locked. Keep playing to unlock it.")  # [v3clear]
+		_d_req.add_theme_color_override("font_color", MachineKit.CREAM)
+		_d_eyebrow.text = "%s   ·   %s" % [_d_eyebrow.text, tr("LOCKED")]
 	elif req != "":
 		_d_req.text = tr("REQUIRES   %s") % req
-		_d_req.add_theme_color_override("font_color", Color(1.0, 0.6, 0.45) if st == "short" else UITheme.MUTED)
+		_d_req.add_theme_color_override("font_color", MachineKit.RED if st == "short" else MachineKit.MUTED)
 	else:
-		_d_req.text = tr("You can buy this now!") if st == "ready" else (need_text(it.get("price", {})) if st == "short" else "")  # [v3clear] [v9d] the one blocking need
-		_d_req.add_theme_color_override("font_color", BenchKit.OK if st == "ready" else Color(1.0, 0.6, 0.45))
-	_d_req.visible = _d_req.text != ""
-	var action: String = str(it.get("action", ""))
+		_d_req.text = need  # [v3clear] [v9d] the one blocking need
+		_d_req.add_theme_color_override("font_color", MachineKit.RED)
+	var says_why: bool = action != "" and not locked and st == "short" and why != "" and why.length() <= 34
+	_d_req.visible = _d_req.text != "" and not (says_why and why == need)
 	_d_btn.visible = action != "" and not locked
-	_d_btn.text = action
+	_d_btn.text = why if says_why else action  # [machines] the button says why it can't be pressed
 	_d_btn.disabled = st != "ready"
-	_d_cost.visible = _d_btn.visible and st in ["ready", "short"]
-	if _d_cost.visible:
+	_d_btn.tooltip_text = tr("You can buy this now!") if st == "ready" else ""
+	_d_costs.visible = _d_btn.visible and st in ["ready", "short"]
+	if _d_costs.visible:
 		_d_cost.set_cost(it.get("price", {}), " ")
+	_fit_detail.call_deferred()
+
+
+## [machines] The detail panel is as tall as its content; when that is taller than the room, its
+## text scrolls and the cost and button stay in view.
+func _fit_detail() -> void:
+	if _body == null or not is_instance_valid(_dsc):
+		return
+	var want: float = _detail.get_combined_minimum_size().y
+	var room: float = _body.size.y - _foot.get_combined_minimum_size().y - 14.0 * 2.0 - 12.0
+	var h: float = clampf(want, 40.0, maxf(room, 40.0))
+	if absf(_dsc.custom_minimum_size.y - h) > 0.5:
+		_dsc.custom_minimum_size.y = h
 
 
 ## [v9d] Table rows, sorted for a quick read: [level text, now, next, the other rows]. "Level" goes
@@ -751,17 +903,26 @@ func _set_line(now: String, next: String, icon: String, icon_set: String) -> voi
 	for c: Node in _d_line.get_children():
 		_d_line.remove_child(c)
 		c.queue_free()
-	_d_line.add_child(_icon(icon, icon_set, 28.0, BenchKit.HOLO))
+	var ic: Control = _icon(icon, icon_set, 24.0, MachineKit.MUTED)
+	ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_d_line.add_child(ic)
+	# [machines] "Now → Next": now in muted ink, the arrow faint, next in cream, one line.
 	if now != "":
-		var a: Label = UITheme.label(now, 16, UITheme.MUTED)
-		a.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		a.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var a: Label = MachineKit.text(now, 18, MachineKit.MUTED, MachineKit.head_font())
+		if next == "":
+			a.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		a.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		a.size_flags_horizontal = Control.SIZE_EXPAND_FILL if next == "" else Control.SIZE_FILL
+		a.size_flags_stretch_ratio = 1.0
 		_d_line.add_child(a)
 	if now != "" and next != "":
-		_d_line.add_child(UITheme.label("→", 18, BenchKit.HOLO))
+		var arr: Label = MachineKit.text("→", 20, MachineKit.FAINT, MachineKit.head_font())
+		arr.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		_d_line.add_child(arr)
 	if next != "":
-		var b: Label = UITheme.label(next, 17, BenchKit.OK)
+		var b: Label = MachineKit.text(next, 20, MachineKit.CREAM, MachineKit.head_font())
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		_d_line.add_child(b)
 

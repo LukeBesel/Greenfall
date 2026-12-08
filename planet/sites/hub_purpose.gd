@@ -723,7 +723,8 @@ func _build_ui() -> void:
 	_card = PanelContainer.new()
 	_card.name = "HubCard"
 	_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_card.add_theme_stylebox_override("panel", UITheme.box(Color(0.05, 0.11, 0.1, 0.78), Color(TEAL, 0.5), 1, 8, 10))
+	# [machines2] Painted steel like the machine screens (MachineKit), not teal glass.
+	_card.add_theme_stylebox_override("panel", MachineKit.plate(MachineKit.STEEL, 10, MachineKit.SEAM))
 	_card.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	_card.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_card.offset_top = 64.0
@@ -732,10 +733,10 @@ func _build_ui() -> void:
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 0)
 	_card.add_child(vb)
-	_card_title = UITheme.label("", 11, Color(TEAL, 0.95))
+	_card_title = MachineKit.eyebrow("", MachineKit.MUTED)
 	_card_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(_card_title)
-	_card_body = UITheme.label("", 15, CREAM)
+	_card_body = MachineKit.text("", 15, MachineKit.CREAM)
 	_card_body.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(_card_body)
 	EventBus.ui_modal_changed.connect(func(open: bool) -> void: _layer.visible = not open)
