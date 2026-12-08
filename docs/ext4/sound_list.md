@@ -11,8 +11,8 @@ Build the palette from close, dry recordings of tools and materials. Give the fi
 | Empty, press, and drop a bale | Loose pieces falling into a lined bin, a short loaded motor and a single settled weight. The bale drop should scale with mass. |
 | Workbench and repair | Wood-backed tool contact, one turn of a ratchet, then the sound of the actual part taking load. |
 | UI focus and confirm | A cloth-damped mechanical switch. Make focus quieter than confirm. Neither needs a pitched tone. |
-| Clean boundary or collectible | One scrape, fabric brush, or object tap. Offer a visual equivalent for the confirmation. |
-| WREN and radio | A dry, low mic contact or threaded speaker cloth before speech. Let the words or subtitle arrive without a separate high cue. |
+| Clean boundary or collectible | Use the object’s own material: a tin settles, a card slides, paper folds. Keep the same confirmation readable on screen. |
+| WREN and radio | A low, dry mic contact at the start of a radio exchange. Leave it off repeated lines in that exchange and give the subtitle its full read time. |
 | Rocket departure and landing | Low pressure rising slowly, two landing feet settling, then falling away into the local wind. Fade the mix during a skip. |
 
 ## Planet beds and local effects
@@ -38,7 +38,7 @@ Build the palette from close, dry recordings of tools and materials. Give the fi
 | Rime | Surface contact | Powder dragged over a crust, with a short coarse crunch where a track breaks through. |
 | Rime | Frozen debris | A brittle rim separating from steel, with a muted impact when it drops into the chest. |
 | Rime | Drill Camp and derrick | Tight cabin timber, then a small belt slip under load at the geothermal tap. |
-| Rime | Hot Springs | Close steam and a small, steady seep. Vane and the aurora can stay silent. |
+| Rime | Hot Springs | Close steam and a small, steady seep. Steam has a local source at the pool and falls away behind the bathhouse. |
 | Anvil | Foundry air | A low draft through an open stack, with distant plant noise only while the machinery is turning. |
 | Anvil | Yard surfaces and scrap | Short rough track movement on slag, dull steel contact on the floor, and quieter steps inside the sheds. |
 | Anvil | Coilworks crane | A tired geared lift, cable settling against its drum, and one clear loaded hook sound. |
@@ -61,10 +61,21 @@ Build the palette from close, dry recordings of tools and materials. Give the fi
 | Scrap Cutter | Heavy tread with one slack joint at stops. | A low saw load against scrap, dropping in pitch with resistance and stopping at contact release. |
 | Keeper | Stationary shell and a faint textile-damped mast swivel. | A gentle dish detent. A visual lamp can show that a report was sent. |
 
-## Mix and test
+## Trigger and mix notes
 
-- Keep interface, rewards, crew effects, music, and ambience separately controllable. Check the relative levels with room speakers as well as headphones.
-- Use a few recorded variations for repeated actions. At a busy base, allow one close example of each machine sound and turn down distant duplicates.
-- Check the crowded Bot Bay, a windy Ochre pit, and a rainy Tidewell quay at normal play speed. Readiness, failure, and progress should remain understandable at zero volume.
+| Layer | Start and stop | Mix behavior |
+| --- | --- | --- |
+| Long work loops | Start only while the tool is turning under load. Fade the loop before the final contact sound. Keep an open spool, an idle crane, and an unstaffed machine quiet. | Keep the nearest example of a tool foregrounded. Attenuate other examples in the same group before they reach the SFX bus. |
+| Contacts | Record three or four materially different takes of each high-frequency contact. Use the actual pickup or timed tool-contact moment. Gate several light objects in one burst to one chest sound. | Play contacts in world space. Prefer pitch movement from the recorded action over random pitch movement on the whole take. |
+| World beds | Seamless low beds for air and water, plus a few quiet local layers from a fixed source. Keep near water, distant weather, and wildlife separately adjustable in the mix. | Route weather and intermittent animal calls through Ambience. Crossfade by location. A change from hard rain to sheltered air should leave the foreground tool readable. |
+| UI and confirmation | Focus is a short, dry tap. Consecutive focus moves can share a quiet gap. Reserve a different, lower contact for a blocked button. | Keep UI, Jingles, and world SFX separate so existing volume controls remain meaningful. One kept object uses one short confirmation even when the associated notice and shelf both update. |
+| Dialogue | Have one radio start and one short close for a sequence. Leave a gap before the next local machine transient if the same action also triggers WREN. | Duck the space around speech, then release it gently. Captions or the card should identify the speaker and any action the player needs. |
+
+## Listening checks
+
+- At a busy Bot Bay, move between one pressed bale and three working robots. The nearby contact should read once, and the other crews should still sound farther away.
+- Stand beside a quay pump during a shower, then step inside a shack. The rain layer should change before the pump level does. Read WREN's line at the same spot.
+- Complete the same action at a quiet ice base and on an active Anvil floor. The contact should be recognizable on both, with the surface changing its attack and tail.
+- Turn Ambience, Jingles, and UI down independently. With all sound muted, verify that readiness, refusal, and progress remain visible.'"
 
 The role and movement descriptions follow [the robot draft](https://github.com/LukeBesel/Greenfall/pull/66). Compare the shared cues against [the sound pass](https://github.com/LukeBesel/Greenfall/pull/54) and [the wildlife pass](https://github.com/LukeBesel/Greenfall/pull/68) before adding new recordings.
