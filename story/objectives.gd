@@ -597,9 +597,10 @@ func complete() -> void:
 	if folded != "" and hud != null and (hud as Object).has_method("notify"):
 		hud.call("notify", (tr("Objective complete  ·  %s") % t[0]) + folded, "goal")
 	if Time.get_ticks_msec() >= quiet_until_ms:  # a moment with its own sound (a base waking) keeps to that one
+		chimes += 1
 		Audio.play("chime", 1.2, -8.0)
 	completed.emit(i)
-	if not done():
+	if not done() and is_inside_tree():
 		get_tree().create_timer(NEXT_DELAY_S).timeout.connect(func() -> void:
 			changed.emit(step))  # [v2guide] WREN's line for the step: _narrate
 	else:
@@ -627,7 +628,10 @@ func _complete_goal() -> void:
 	if hud != null and (hud as Object).has_method("notify"):
 		hud.call("notify", tr("Goal complete  ·  %s") % text + (("    " + rw) if rw != "" else "") + folded, "goal")
 	completed.emit(step)
-	get_tree().create_timer(NEXT_DELAY_S).timeout.connect(func() -> void: changed.emit(step))
+	if is_inside_tree():
+		get_tree().create_timer(NEXT_DELAY_S).timeout.connect(func() -> void: changed.emit(step))
+	else:
+		changed.emit(step)
 
 
 ## [clarity] The goal that stood on the card unmet (-1: none yet). A goal that already holds when
@@ -672,6 +676,7 @@ const NUDGE_S: float = 50.0
 const NUDGE_GAP_S: float = 120.0
 
 var nudges: int = 0
+var chimes: int = 0  ## finished steps that played their chime (tests)
 var _nudge_t: float = 0.0
 var _nudge_gap: float = 0.0
 var _nudge_sig: String = ""
@@ -694,7 +699,7 @@ func _nudge_paused() -> bool:
 		return true
 	if world.has_method("any_modal_open") and bool(world.call("any_modal_open")):
 		return true
-	if bool(world.get("launching")):
+	if world.get("launching") == true:
 		return true
 	var intro: Variant = world.get("intro")
 	if intro is Intro and (intro as Intro).busy():
@@ -1328,7 +1333,7 @@ var full_floats: int = 0
 
 
 ## The one "chest is full" text over Lumi's head. False when one is still up.
-func _float_full(p: Patch, line: String) -> bool:
+func _float_full(p: Node3D, line: String) -> bool:
 	if _full_float_t > 0.0:
 		return false
 	_full_float_t = FULL_FLOAT_GAP_S

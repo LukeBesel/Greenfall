@@ -245,6 +245,8 @@ func _set_texts(def: Dictionary) -> void:
 	var big: bool = expanded()
 	set_title(title_of(def, big))
 	_pic.set_kind(picture_of(def))
+	if t[1] != _why.text and _why.text != "" and _step_t >= WHY_S:
+		_step_t = 0.0  # [clarity] the why changed under a folded card (a far base's next step, plans that arrived): show it
 	_why.text = t[1]
 	_why.visible = _why.text != "" and (big or _step_t < WHY_S)
 	# The price of the step, when it is short: chips (the sentence it used to say is dropped).
