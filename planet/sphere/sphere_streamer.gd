@@ -36,6 +36,11 @@ var near_m: float = 70.0
 var hysteresis_m: float = 40.0
 var max_jobs: int = 4
 var apply_per_frame: int = 2
+## [stutter] A frame applies a second (third) finished chunk only while the ones before it took
+## less than this: an LOD-0 chunk with its collision is 5-15 ms on the main thread, and two of them
+## landing together made a 25-30 ms frame. The first chunk always applies, so nothing waits longer
+## than a frame or two; the chunks, their order and their collision are the same.
+var apply_budget_us: int = 6000
 var update_every: float = 0.15
 var outlines: bool = false:
 	set(v):
@@ -213,7 +218,7 @@ func _process(delta: float) -> void:
 		_update_wants()
 		Hitch.mark("chunk wants (near ring)", h)
 	h = Hitch.t()
-	_pump(apply_per_frame)
+	_pump(apply_per_frame, apply_budget_us)
 	Hitch.mark("chunk apply", h)
 	if _rebuild_shell_later and _jobs.is_empty():
 		_rebuild_shell_later = false
@@ -275,16 +280,25 @@ func desired() -> Dictionary:
 	return want
 
 
-func _wants_collision(c: int) -> bool:
-	for key: Variant in _centres:
-		var cc: Dictionary = _centres[key]
-		var p: Vector3 = cc["pos"]
-		if terrain.altitude(p) > collide_m * 2.0:
-			continue
-		var d: float = (grid.chunk_center[c].angle_to(p.normalized()) - grid.chunk_radius[c]) * terrain.R  # [orbB] chunk_center
+func _wants_collision(c: int, dirs: Array[Vector3]) -> bool:
+	for pd: Vector3 in dirs:
+		var d: float = (grid.chunk_center[c].angle_to(pd) - grid.chunk_radius[c]) * terrain.R  # [orbB] chunk_center
 		if d < collide_m + hysteresis_m * 0.5:
 			return true
 	return false
+
+
+## [stutter] The centres low enough to want collision under them, as unit directions. The altitude
+## is a terrain sample: once per centre for a whole wants pass, not once per centre per chunk (the
+## pass asked it for every wanted chunk: up to 10 ms in one frame).
+func _collision_dirs() -> Array[Vector3]:
+	var out: Array[Vector3] = []
+	for key: Variant in _centres:
+		var p: Vector3 = (_centres[key] as Dictionary)["pos"]
+		if terrain.altitude(p) > collide_m * 2.0:
+			continue
+		out.append(p.normalized())
+	return out
 
 
 func _update_wants() -> void:
@@ -297,9 +311,10 @@ func _update_wants() -> void:
 	for c: int in _pending.keys():
 		if not want.has(c):
 			_pending.erase(c)
+	var dirs: Array[Vector3] = _collision_dirs()
 	for c: int in want:
 		var l: int = want[c]
-		var coll: bool = _wants_collision(c)
+		var coll: bool = _wants_collision(c, dirs)
 		if _chunks.has(c):
 			var ch: Dictionary = _chunks[c]
 			if int(ch["lod"]) != l or (coll and ch["body"] == null):
@@ -317,11 +332,13 @@ func _queue(c: int, l: int) -> void:
 	_pending[c] = l
 
 
-func _pump(max_apply: int) -> void:
+## budget_us [stutter]: in play, no further apply once the frame's applies took this long (0: none).
+func _pump(max_apply: int, budget_us: int = 0) -> void:
 	# Apply finished jobs.
 	var applied: int = 0
+	var t0: int = Time.get_ticks_usec()
 	for c: int in _jobs.keys():
-		if applied >= max_apply:
+		if applied >= max_apply or (budget_us > 0 and applied > 0 and Time.get_ticks_usec() - t0 >= budget_us):
 			break
 		var j: Dictionary = _jobs[c]
 		var task: int = j["task"]
@@ -358,7 +375,7 @@ func _start(c: int, l: int) -> void:
 	job.terrain = terrain
 	job.state = cells.state  # copy-on-write snapshot
 	job.warp = _warp
-	job.want_collision = l == 0 and _wants_collision(c)
+	job.want_collision = l == 0 and _wants_collision(c, _collision_dirs())
 	job.want_outlines = outlines and l == 0
 	var task: int = WorkerThreadPool.add_task(job.run, false, "sphere chunk")
 	_jobs[c] = {"job": job, "task": task, "stamp": _stamp}
