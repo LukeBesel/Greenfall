@@ -39,17 +39,48 @@ static func reload() -> void:
 	_data = {}
 	_reasons = {}
 	_mods_for = "?"
+	_memo = {}
 
 
 static func defaults(planet: String) -> Dictionary:
+	return _defaults_ro(planet).duplicate(true)
+
+
+## [frame-cpu] The planet's sorted hubs and merged hub_defaults, made once per data and shared by
+## the lookups below: the HUD's "BASES n/6" asks every frame, and that was 31 sorted copies of the
+## hub list and 11 deep merges a frame. Keyed on the data's own arrays and dictionaries (a test that
+## swaps _data, reload()), so other data remakes them. Callers outside get copies.
+static var _memo: Dictionary = {}
+
+
+static func _defaults_ro(planet: String) -> Dictionary:
 	# [v7planet] "_default".hub_defaults (data/planets.json) with the planet's own keys on top.
-	var out: Dictionary = {}
 	var base: Variant = planet_data("_default").get("hub_defaults", {})
+	var d: Variant = planet_data(planet).get("hub_defaults", {})
+	var m: Variant = _memo.get("d:" + planet)
+	if m is Array and is_same(m[0], base) and is_same(m[1], d):
+		return m[2]
+	var out: Dictionary = {}
 	if base is Dictionary:
 		out = (base as Dictionary).duplicate(true)
-	var d: Variant = planet_data(planet).get("hub_defaults", {})
 	if d is Dictionary:
 		PlanetCfg.deep_merge(out, d as Dictionary)
+	_memo["d:" + planet] = [base, d, out]
+	return out
+
+
+static func _entries_ro(planet: String) -> Array:
+	var hs: Variant = planet_data(planet).get("hubs", [])
+	var m: Variant = _memo.get("e:" + planet)
+	if m is Array and is_same(m[0], hs) and int(m[1]) == ((hs as Array).size() if hs is Array else -1):
+		return m[2]
+	var out: Array = []
+	if hs is Array:
+		for e: Variant in hs:
+			if e is Dictionary and (e as Dictionary).has("site"):
+				out.append(e)
+	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.get("order", 99)) < int(b.get("order", 99)))
+	_memo["e:" + planet] = [hs, (hs as Array).size() if hs is Array else -1, out]
 	return out
 
 
@@ -81,22 +112,15 @@ static var _reasons: Dictionary = {}
 
 ## The planet's hub entries in main-path order.
 static func entries(planet: String) -> Array:
-	var out: Array = []
-	var hs: Variant = planet_data(planet).get("hubs", [])
-	if hs is Array:
-		for e: Variant in hs:
-			if e is Dictionary and (e as Dictionary).has("site"):
-				out.append(e)
-	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.get("order", 99)) < int(b.get("order", 99)))
-	return out
+	return _entries_ro(planet).duplicate()
 
 
 static func has_plan(planet: String) -> bool:
-	return not entries(planet).is_empty()
+	return not _entries_ro(planet).is_empty()
 
 
 static func entry(planet: String, site: int) -> Dictionary:
-	for e: Dictionary in entries(planet):
+	for e: Dictionary in _entries_ro(planet):
 		if int(e["site"]) == site:
 			return e
 	return {}
@@ -109,7 +133,7 @@ static func is_home(planet: String, site: int) -> bool:
 
 ## Hubs on the main path (the start hub included).
 static func main_total(planet: String) -> int:
-	return mini(int(defaults(planet).get("main_path", 6)), maxi(entries(planet).size(), 1))
+	return mini(int(_defaults_ro(planet).get("main_path", 6)), maxi(_entries_ro(planet).size(), 1))
 
 
 static func is_main(planet: String, site: int) -> bool:
@@ -202,7 +226,7 @@ static func seen(site: int) -> bool:
 ## Far hubs woken on this planet.
 static func woken_count(planet: String) -> int:
 	var n: int = 0
-	for e: Dictionary in entries(planet):
+	for e: Dictionary in _entries_ro(planet):
 		if not is_home(planet, int(e["site"])) and woken(int(e["site"])):
 			n += 1
 	return n
@@ -211,7 +235,7 @@ static func woken_count(planet: String) -> int:
 ## Bases restored on the main path, the home hub included: the HUD's "Bases n/6".
 static func restored_main(planet: String) -> int:
 	var n: int = 0
-	for e: Dictionary in entries(planet):
+	for e: Dictionary in _entries_ro(planet):
 		var s: int = int(e["site"])
 		if is_main(planet, s) and (is_home(planet, s) or woken(s)):
 			n += 1
@@ -220,7 +244,7 @@ static func restored_main(planet: String) -> int:
 
 ## The next hub on the path that is not woken yet (-1: all are).
 static func next_site(planet: String) -> int:
-	for e: Dictionary in entries(planet):
+	for e: Dictionary in _entries_ro(planet):
 		var s: int = int(e["site"])
 		if not is_home(planet, s) and not woken(s):
 			return s
@@ -364,11 +388,13 @@ static func stat_mod(stat_id: String, value: float) -> float:
 	var hp: Variant = GameState.orbit.get("hub_plan", null)
 	if not (hp is Dictionary):
 		return value
+	if not _any_boosts(active_planet):  # [frame-cpu] nothing to multiply: skip hashing the hub state on every stat lookup
+		return value
 	var key: String = active_planet + ":" + str((hp as Dictionary).hash())
 	if key != _mods_for:
 		_mods_for = key
 		_mods = {}
-		for e: Dictionary in entries(active_planet):
+		for e: Dictionary in _entries_ro(active_planet):
 			if not woken(int(e["site"])):
 				continue
 			var bs: Variant = e.get("boosts", [])
@@ -386,6 +412,24 @@ static func stat_mod(stat_id: String, value: float) -> float:
 	return value * m
 
 
+## [frame-cpu] Whether any hub of the planet lists a boost (Verdance's don't): without one the
+## boosts below are always empty. Kept per hub list (_entries_ro).
+static func _any_boosts(planet: String) -> bool:
+	var es: Array = _entries_ro(planet)
+	var m: Variant = _memo.get("b:" + planet)
+	if m is Array and is_same(m[0], es):
+		return m[1]
+	var any: bool = false
+	for e: Dictionary in es:
+		var bs: Variant = e.get("boosts", [])
+		if bs is Array:
+			for b: Variant in bs:
+				if b is Dictionary:
+					any = true
+	_memo["b:" + planet] = [es, any]
+	return any
+
+
 ## Lines for the stat tooltip ("no hidden multipliers").
 static func breakdown(stat_id: String) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
@@ -393,7 +437,7 @@ static func breakdown(stat_id: String) -> Array[Dictionary]:
 		return out
 	var dot: int = stat_id.find(".")
 	var wild: String = "*" + stat_id.substr(dot) if dot >= 0 else "?"
-	for e: Dictionary in entries(active_planet):
+	for e: Dictionary in _entries_ro(active_planet):
 		if not woken(int(e["site"])):
 			continue
 		var bs: Variant = e.get("boosts", [])
