@@ -112,7 +112,7 @@ msgstr "地球儀マップ"
 msgid "Lens view"
 msgstr "レンズビュー"
 
-#: autoload/Settings.gd:20 ui/codex_screen.gd:14 ui/pause_menu.gd:53
+#: autoload/Settings.gd:20 ui/codex_screen.gd:14 ui/pause_menu.gd:94
 msgid "Codex"
 msgstr "図鑑"
 
@@ -132,15 +132,15 @@ msgstr "ズームイン"
 msgid "Zoom out"
 msgstr "ズームアウト"
 
-#: autoload/Settings.gd:23
+#: autoload/Settings.gd:23 ui/pause_menu.gd:108
 msgid "Photo mode"
 msgstr "フォトモード"
 
-#: autoload/Settings.gd:24
+#: autoload/Settings.gd:24 ui/pause_menu.gd:113
 msgid "Radio"
 msgstr "ラジオ"
 
-#: autoload/Settings.gd:24 ui/allocation_board.gd:39
+#: autoload/Settings.gd:24 ui/allocation_board.gd:39 ui/late_menu.gd:10
 msgid "Garden Mode"
 msgstr "ガーデンモード"
 
@@ -1672,6 +1672,7 @@ msgid "Keep playing: the first district stays open, at base level %d."
 msgstr "プレイを続ける：最初の地区は基地レベル %d のまま遊べます。"
 
 #: steam/demo_end_screen.gd:124 ui/codex_screen.gd:889 ui/main_menu.gd:649
+#: ui/pause_menu.gd:359
 msgid "%dh %02dm"
 msgstr "%d時間%02d分"
 
@@ -2191,7 +2192,7 @@ msgstr "中継信号 %d%%。WRENの声が届く。"
 msgid "Relay signal %d%%. WREN comes through clearer."
 msgstr "中継信号 %d%%。WRENの声がはっきりしてきた。"
 
-#: story/story_pause.gd:30
+#: story/story_pause.gd:30 ui/pause_menu.gd:76
 msgid "Paused"
 msgstr "一時停止"
 
@@ -2882,20 +2883,20 @@ msgstr "プロフィール %d"
 msgid "%d:%02d h"
 msgstr "%d:%02d 時間"
 
-#: systems/quality_detect.gd:139 ui/settings_panel.gd:261 ui/settings_panel.gd:378
+#: systems/quality_detect.gd:139 ui/settings_panel.gd:438 ui/settings_panel.gd:565
 msgid "Low"
 msgstr "低"
 
-#: systems/quality_detect.gd:139 ui/settings_panel.gd:261 ui/settings_panel.gd:378
-#: ui/settings_panel.gd:655
+#: systems/quality_detect.gd:139 ui/settings_panel.gd:438 ui/settings_panel.gd:565
+#: ui/settings_panel.gd:879
 msgid "Medium"
 msgstr "中"
 
-#: systems/quality_detect.gd:139 ui/settings_panel.gd:261 ui/settings_panel.gd:378
+#: systems/quality_detect.gd:139 ui/settings_panel.gd:438 ui/settings_panel.gd:565
 msgid "High"
 msgstr "高"
 
-#: systems/quality_detect.gd:139 ui/settings_panel.gd:261 ui/settings_panel.gd:378
+#: systems/quality_detect.gd:139 ui/settings_panel.gd:438 ui/settings_panel.gd:565
 msgid "Ultra"
 msgstr "最高"
 
@@ -3418,7 +3419,7 @@ msgstr "大きいものだけ残っている"
 msgid "Glim is still scanning. Try again in a moment."
 msgstr "Glim はまだスキャン中。少し待ってからもう一度。"
 
-#: tools/rewatch_check.gd:216 ui/codex_screen.gd:93 ui/pause_menu.gd:61
+#: tools/rewatch_check.gd:216 ui/codex_screen.gd:93 ui/pause_menu.gd:101
 msgid "Watch the opening again"
 msgstr "オープニングをもう一度見る"
 
@@ -3454,12 +3455,12 @@ msgid "Erase and start"
 msgstr "消去して始める"
 
 #: tools/title_walk.gd:153 ui/main_menu.gd:411 ui/main_menu.gd:775
-#: ui/pause_menu.gd:87
+#: ui/pause_menu.gd:127 ui/settings_panel.gd:87 ui/settings_panel.gd:276
 msgid "Settings"
 msgstr "設定"
 
 #: tools/title_walk.gd:153 tools/walk_opening.gd:866 ui/main_menu.gd:413
-#: ui/pause_menu.gd:91
+#: ui/pause_menu.gd:147
 msgid "Quit"
 msgstr "終了"
 
@@ -3592,7 +3593,7 @@ msgstr "スタート装備：Lumi だけ。家宝で増やせる。"
 msgid "Starting kit: %s"
 msgstr "スタート装備：%s"
 
-#: ui/ark_bridge.gd:303 ui/settings_panel.gd:636
+#: ui/ark_bridge.gd:303 ui/settings_panel.gd:860
 msgid "Full"
 msgstr "フル"
 
@@ -4541,7 +4542,7 @@ msgstr "ボットファブリケーター"
 msgid "Mix: how many of each it builds in turn. New robots go to the hub that needs them most."
 msgstr "ミックス：それぞれを何台ずつ順番に作るか。新しいロボットは、いちばん必要な基地へ行く。"
 
-#: ui/fabricator_panel.gd:77 ui/pause_menu.gd:51
+#: ui/fabricator_panel.gd:77 ui/pause_menu.gd:92
 msgid "Resume"
 msgstr "再開"
 
@@ -4649,7 +4650,7 @@ msgstr "都市"
 msgid "Hubs"
 msgstr "基地"
 
-#: ui/globe_view.gd:250 ui/late_menu.gd:21
+#: ui/globe_view.gd:250 ui/late_menu.gd:22
 msgid "Solar system"
 msgstr "太陽系"
 
@@ -4946,11 +4947,7 @@ msgstr "ジャンプ"
 msgid "tools"
 msgstr "ツール"
 
-#: ui/late_menu.gd:9
-msgid "Garden Mode  [%s]"
-msgstr "ガーデンモード  [%s]"
-
-#: ui/late_menu.gd:15
+#: ui/late_menu.gd:16
 msgid "Ark Bridge"
 msgstr "アークブリッジ"
 
@@ -5165,7 +5162,7 @@ msgstr "色相"
 msgid "Saturation"
 msgstr "彩度"
 
-#: ui/lumi_builder.gd:468 ui/settings_panel.gd:368
+#: ui/lumi_builder.gd:468 ui/settings_panel.gd:555
 msgid "Brightness"
 msgstr "明るさ"
 
@@ -5245,7 +5242,7 @@ msgstr "名前変更、最初から、削除"
 msgid "Made with Godot"
 msgstr "Godot で制作"
 
-#: ui/main_menu.gd:649
+#: ui/main_menu.gd:649 ui/pause_menu.gd:359
 msgid "%dm"
 msgstr "%d分"
 
@@ -5310,8 +5307,8 @@ msgstr "クレジット"
 msgid "CREDITS"
 msgstr "クレジット"
 
-#: ui/main_menu.gd:816 ui/profile_picker.gd:49 ui/settings_panel.gd:123
-#: ui/settings_panel.gd:148 ui/world_picker.gd:53
+#: ui/main_menu.gd:816 ui/profile_picker.gd:49 ui/settings_panel.gd:164
+#: ui/settings_panel.gd:275 ui/world_picker.gd:53
 msgid "Back"
 msgstr "戻る"
 
@@ -5333,25 +5330,21 @@ msgstr "サードパーティ素材：CC0、Poly Haven（polyhaven.com）。"
 msgid "%s [color=#%s]by %s[/color]"
 msgstr "%s [color=#%s]作者：%s[/color]"
 
-#: ui/pause_menu.gd:44
-msgid "PAUSED"
-msgstr "ポーズ中"
-
-#: ui/pause_menu.gd:56
-msgid "Codex  [%s]"
-msgstr "図鑑  [%s]"
-
-#: ui/pause_menu.gd:68
-msgid "Photo mode  [%s]"
-msgstr "フォトモード  [%s]"
-
-#: ui/pause_menu.gd:73
-msgid "Radio  [%s]"
-msgstr "ラジオ  [%s]"
-
-#: ui/pause_menu.gd:82 data/achievements.json:achievements[home_relics].name
+#: ui/pause_menu.gd:122 data/achievements.json:achievements[home_relics].name
 msgid "Keepsakes"
 msgstr "思い出の品"
+
+#: ui/pause_menu.gd:149
+msgid "Saves and returns to the title"
+msgstr "保存してタイトル画面へ"
+
+#: ui/pause_menu.gd:375
+msgid "Saved just now"
+msgstr "たった今保存済み"
+
+#: ui/pause_menu.gd:375
+msgid "Saved %d min ago"
+msgstr "%d 分前に保存済み"
 
 #: ui/photo_filters.gd:11
 msgid "Natural"
@@ -5421,7 +5414,7 @@ msgstr "ロケット飛行中はフォトモードを使えません。"
 msgid "Photo mode isn't available during a cinematic."
 msgstr "ムービー中はフォトモードを使えません。"
 
-#: ui/photo_mode.gd:359 ui/photo_mode.gd:412 ui/settings_panel.gd:398
+#: ui/photo_mode.gd:359 ui/photo_mode.gd:412 ui/settings_panel.gd:585
 msgid "Camera"
 msgstr "カメラ"
 
@@ -5429,7 +5422,7 @@ msgstr "カメラ"
 msgid "Mode"
 msgstr "モード"
 
-#: ui/photo_mode.gd:361 ui/settings_panel.gd:408
+#: ui/photo_mode.gd:361 ui/settings_panel.gd:595
 msgid "Field of view"
 msgstr "視野角"
 
@@ -5466,7 +5459,7 @@ msgid "Blur"
 msgstr "ぼかし"
 
 #: ui/photo_mode.gd:369 ui/photo_panel.gd:243 ui/photo_panel.gd:245
-#: ui/photo_panel.gd:283 ui/settings_panel.gd:745
+#: ui/photo_panel.gd:283 ui/settings_panel.gd:1127
 msgid "Off"
 msgstr "オフ"
 
@@ -5579,7 +5572,7 @@ msgid "Exit"
 msgstr "終了"
 
 #: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
-#: ui/settings_panel.gd:745
+#: ui/settings_panel.gd:1127
 msgid "On"
 msgstr "オン"
 
@@ -5926,355 +5919,347 @@ msgstr "ゲームプレイ"
 msgid "Accessibility"
 msgstr "アクセシビリティ"
 
-#: ui/settings_panel.gd:63
-msgid "SETTINGS"
-msgstr "設定"
-
-#: ui/settings_panel.gd:66
-msgid "{ui_tab_prev}{ui_tab_next}  switch tabs     {ui_cancel}  back"
-msgstr "{ui_tab_prev}{ui_tab_next}  タブ切り替え     {ui_cancel}  戻る"
-
-#: ui/settings_panel.gd:70
+#: ui/settings_panel.gd:91 ui/settings_panel.gd:277
 msgid "{ui_cancel}  back"
 msgstr "{ui_cancel}  戻る"
 
-#: ui/settings_panel.gd:118
+#: ui/settings_panel.gd:254
 msgid "Changes are saved automatically."
 msgstr "変更は自動で保存されます。"
 
-#: ui/settings_panel.gd:261 ui/settings_panel.gd:378
+#: ui/settings_panel.gd:438 ui/settings_panel.gd:565
 msgid "Quality preset"
 msgstr "画質プリセット"
 
-#: ui/settings_panel.gd:263 ui/settings_panel.gd:399
+#: ui/settings_panel.gd:440 ui/settings_panel.gd:586
 msgid "Mouse sensitivity"
 msgstr "マウス感度"
 
-#: ui/settings_panel.gd:268 ui/settings_panel.gd:623
+#: ui/settings_panel.gd:445 ui/settings_panel.gd:847
 msgid "System default"
 msgstr "システムの設定"
 
-#: ui/settings_panel.gd:269 ui/settings_panel.gd:620 ui/settings_panel.gd:624
+#: ui/settings_panel.gd:446 ui/settings_panel.gd:844 ui/settings_panel.gd:848
 msgid "Language"
 msgstr "言語"
 
-#: ui/settings_panel.gd:274
+#: ui/settings_panel.gd:451
 msgid "More settings  (sound, graphics, controls, accessibility)"
 msgstr "その他の設定  （サウンド、グラフィック、操作、アクセシビリティ）"
 
-#: ui/settings_panel.gd:282
+#: ui/settings_panel.gd:459
 msgid "Everything else"
 msgstr "その他すべて"
 
-#: ui/settings_panel.gd:327
+#: ui/settings_panel.gd:514
 msgid "Sound effects"
 msgstr "効果音"
 
-#: ui/settings_panel.gd:331
+#: ui/settings_panel.gd:518
 msgid "Reward sounds"
 msgstr "ごほうびの音"
 
-#: ui/settings_panel.gd:335
+#: ui/settings_panel.gd:522
 msgid "Wind and animals"
 msgstr "風と動物"
 
-#: ui/settings_panel.gd:341
+#: ui/settings_panel.gd:528
 msgid "Volume"
 msgstr "音量"
 
-#: ui/settings_panel.gd:349 ui/settings_panel.gd:633 ui/settings_panel.gd:641
+#: ui/settings_panel.gd:536 ui/settings_panel.gd:857 ui/settings_panel.gd:865
 msgid "Interface"
 msgstr "インターフェース"
 
-#: ui/settings_panel.gd:353
+#: ui/settings_panel.gd:540
 msgid "Mute in the background"
 msgstr "バックグラウンドでミュート"
 
-#: ui/settings_panel.gd:354
+#: ui/settings_panel.gd:541
 msgid "Silence the game while you are in another window."
 msgstr "ほかのウィンドウを使っている間、ゲームの音を消します。"
 
-#: ui/settings_panel.gd:359
+#: ui/settings_panel.gd:546
 msgid "Display"
 msgstr "ディスプレイ"
 
-#: ui/settings_panel.gd:360
+#: ui/settings_panel.gd:547
 msgid "Borderless fills the screen and switches to other apps quickly."
 msgstr "ボーダーレスは画面いっぱいに表示し、ほかのアプリへすばやく切り替えられます。"
 
-#: ui/settings_panel.gd:361
+#: ui/settings_panel.gd:548
 msgid "V-Sync"
 msgstr "垂直同期"
 
-#: ui/settings_panel.gd:363
+#: ui/settings_panel.gd:550
 msgid "Matches your screen's refresh rate to stop tearing."
 msgstr "画面のリフレッシュレートに合わせ、ティアリングを防ぎます。"
 
-#: ui/settings_panel.gd:364
+#: ui/settings_panel.gd:551
 msgid "Unlimited"
 msgstr "無制限"
 
-#: ui/settings_panel.gd:365
+#: ui/settings_panel.gd:552
 msgid "Frame-rate limit"
 msgstr "フレームレート上限"
 
-#: ui/settings_panel.gd:367
+#: ui/settings_panel.gd:554
 msgid "A lower limit saves power and keeps laptops cooler."
 msgstr "上限を下げると省電力になり、ノートPCも熱くなりにくくなります。"
 
-#: ui/settings_panel.gd:370
+#: ui/settings_panel.gd:557
 msgid "Raise it if nights look too dark on your screen."
 msgstr "夜が暗すぎて見づらいときは上げてください。"
 
-#: ui/settings_panel.gd:371
+#: ui/settings_panel.gd:558
 msgid "Rendering"
 msgstr "レンダリング"
 
-#: ui/settings_panel.gd:372
+#: ui/settings_panel.gd:559
 msgid "Low drops GI and fog; Ultra adds reflections."
 msgstr "低はGIと霧をオフ、最高は反射を追加。"
 
-#: ui/settings_panel.gd:373
+#: ui/settings_panel.gd:560
 msgid "This renderer always uses the Low preset."
 msgstr "このレンダラーは常に「低」プリセットを使います。"
 
-#: ui/settings_panel.gd:375
+#: ui/settings_panel.gd:562
 msgid "Detected: %s for %s. "
 msgstr "検出：%s（%s 向け）。"
 
-#: ui/settings_panel.gd:376
+#: ui/settings_panel.gd:563
 msgid "Your choice (hardware: %s). "
 msgstr "あなたの選択（ハードウェア：%s）。"
 
-#: ui/settings_panel.gd:377
+#: ui/settings_panel.gd:564
 msgid "Low drops GI, fog and shadows detail; Ultra adds reflections."
 msgstr "低はGI、霧、影の細部をオフ、最高は反射を追加。"
 
-#: ui/settings_panel.gd:383
+#: ui/settings_panel.gd:570
 msgid "Renderer"
 msgstr "レンダラー"
 
-#: ui/settings_panel.gd:383
+#: ui/settings_panel.gd:570
 msgid "Standard (Forward+)"
 msgstr "標準（Forward+）"
 
-#: ui/settings_panel.gd:383
+#: ui/settings_panel.gd:570
 msgid "Light (Mobile)"
 msgstr "軽量（Mobile）"
 
-#: ui/settings_panel.gd:385
+#: ui/settings_panel.gd:572
 msgid "Light suits older integrated graphics. Takes effect after restarting the game (now: %s)."
 msgstr "軽量は古い内蔵グラフィック向け。ゲームの再起動後に反映されます（現在：%s）。"
 
-#: ui/settings_panel.gd:391
+#: ui/settings_panel.gd:578
 msgid "Render scale"
 msgstr "レンダースケール"
 
-#: ui/settings_panel.gd:393
+#: ui/settings_panel.gd:580
 msgid "Lower renders 3D at a smaller size; the interface stays sharp."
 msgstr "下げると3Dを小さく描画します。UIはくっきりしたまま。"
 
-#: ui/settings_panel.gd:402
+#: ui/settings_panel.gd:589
 msgid "Stick look speed"
 msgstr "スティックの視点速度"
 
-#: ui/settings_panel.gd:405
+#: ui/settings_panel.gd:592
 msgid "Invert look X"
 msgstr "視点の左右を反転"
 
-#: ui/settings_panel.gd:406
+#: ui/settings_panel.gd:593
 msgid "Swap left and right when you turn the camera."
 msgstr "カメラを回すときの左右を入れ替えます。"
 
-#: ui/settings_panel.gd:407
+#: ui/settings_panel.gd:594
 msgid "Invert look Y"
 msgstr "視点の上下を反転"
 
-#: ui/settings_panel.gd:411
+#: ui/settings_panel.gd:598
 msgid "Mouse smoothing"
 msgstr "マウススムージング"
 
-#: ui/settings_panel.gd:412
+#: ui/settings_panel.gd:599
 msgid "Eases mouse look over a few frames."
 msgstr "マウスの視点移動を数フレームかけてなめらかにします。"
 
-#: ui/settings_panel.gd:413
+#: ui/settings_panel.gd:600
 msgid "Controller"
 msgstr "コントローラー"
 
-#: ui/settings_panel.gd:414
+#: ui/settings_panel.gd:601
 msgid "Button prompts"
 msgstr "ボタン表示"
 
-#: ui/settings_panel.gd:416
+#: ui/settings_panel.gd:603
 msgid "Controller art: Automatic follows the connected pad."
 msgstr "コントローラー表示：「自動」は接続中のパッドに合わせます。"
 
-#: ui/settings_panel.gd:417
+#: ui/settings_panel.gd:604
 msgid "Stick dead zone"
 msgstr "スティックのデッドゾーン"
 
-#: ui/settings_panel.gd:419
+#: ui/settings_panel.gd:606
 msgid "Raise it if Lumi or the camera drifts with the stick let go."
 msgstr "スティックを離してもLumiやカメラが動くときは上げてください。"
 
-#: ui/settings_panel.gd:420
+#: ui/settings_panel.gd:607
 msgid "Vibration"
 msgstr "振動"
 
-#: ui/settings_panel.gd:423
+#: ui/settings_panel.gd:610
 msgid "Rumble for landings, heavy lifts and launches."
 msgstr "着地、重い物の持ち上げ、打ち上げで振動します。"
 
-#: ui/settings_panel.gd:424
+#: ui/settings_panel.gd:611
 msgid "Vibration strength"
 msgstr "振動の強さ"
 
-#: ui/settings_panel.gd:426
+#: ui/settings_panel.gd:613
 msgid "How strong the rumble feels."
 msgstr "振動の強さを調整します。"
 
-#: ui/settings_panel.gd:427
+#: ui/settings_panel.gd:614
 msgid "Scooping"
 msgstr "すくう操作"
 
-#: ui/settings_panel.gd:428
+#: ui/settings_panel.gd:615
 msgid "Scoop button"
 msgstr "すくうボタン"
 
-#: ui/settings_panel.gd:428
+#: ui/settings_panel.gd:615
 msgid "Hold"
 msgstr "長押し"
 
-#: ui/settings_panel.gd:428
+#: ui/settings_panel.gd:615
 msgid "Toggle"
 msgstr "切り替え"
 
-#: ui/settings_panel.gd:430 ui/settings_panel.gd:459
+#: ui/settings_panel.gd:617 ui/settings_panel.gd:646
 msgid "Bindings"
 msgstr "キー割り当て"
 
-#: ui/settings_panel.gd:433
+#: ui/settings_panel.gd:620
 msgid "ACTION   (select a binding to rebind it)"
 msgstr "アクション   （割り当てを選んで変更）"
 
-#: ui/settings_panel.gd:436
+#: ui/settings_panel.gd:623
 msgid "KEYBOARD / MOUSE"
 msgstr "キーボード / マウス"
 
-#: ui/settings_panel.gd:436
+#: ui/settings_panel.gd:623
 msgid "CONTROLLER"
 msgstr "コントローラー"
 
-#: ui/settings_panel.gd:452
+#: ui/settings_panel.gd:639
 msgid "Reset to defaults"
 msgstr "初期設定に戻す"
 
-#: ui/settings_panel.gd:459
+#: ui/settings_panel.gd:646
 msgid "Restore every key and controller binding."
 msgstr "キーとコントローラーの割り当てをすべて元に戻します。"
 
-#: ui/settings_panel.gd:500
+#: ui/settings_panel.gd:722
 msgid "press a button…"
 msgstr "ボタンを押してください…"
 
-#: ui/settings_panel.gd:500
+#: ui/settings_panel.gd:722
 msgid "press a key…"
 msgstr "キーを押してください…"
 
-#: ui/settings_panel.gd:532
+#: ui/settings_panel.gd:756
 msgid "Conflict: %s is used by both %s and %s."
 msgstr "重複：%s が %s と %s の両方に使われています。"
 
-#: ui/settings_panel.gd:628
+#: ui/settings_panel.gd:852
 msgid "Comfort"
 msgstr "快適さ"
 
-#: ui/settings_panel.gd:629
+#: ui/settings_panel.gd:853
 msgid "Camera shake"
 msgstr "カメラの揺れ"
 
-#: ui/settings_panel.gd:631
+#: ui/settings_panel.gd:855
 msgid "Reduced motion"
 msgstr "動きを減らす"
 
-#: ui/settings_panel.gd:632
+#: ui/settings_panel.gd:856
 msgid "Calmer camera and fewer bouncy effects."
 msgstr "カメラを落ち着かせ、弾むエフェクトを減らします。"
 
-#: ui/settings_panel.gd:636
+#: ui/settings_panel.gd:860
 msgid "HUD"
 msgstr "HUD"
 
-#: ui/settings_panel.gd:636
+#: ui/settings_panel.gd:860
 msgid "Minimal"
 msgstr "最小"
 
-#: ui/settings_panel.gd:636
+#: ui/settings_panel.gd:860
 msgid "Hidden"
 msgstr "非表示"
 
-#: ui/settings_panel.gd:637
+#: ui/settings_panel.gd:861
 msgid "Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."
 msgstr "最小は数秒後に補助表示を消します。非表示はプロンプトとメッセージだけを残します。"
 
-#: ui/settings_panel.gd:647
+#: ui/settings_panel.gd:871
 msgid "Interface scale"
 msgstr "UI の大きさ"
 
-#: ui/settings_panel.gd:649
+#: ui/settings_panel.gd:873
 msgid "Size of menus, HUD and subtitles."
 msgstr "メニュー、HUD、字幕の大きさ。"
 
-#: ui/settings_panel.gd:650
+#: ui/settings_panel.gd:874
 msgid "Colour-blind palette"
 msgstr "色覚サポート配色"
 
-#: ui/settings_panel.gd:651
+#: ui/settings_panel.gd:875
 msgid "Okabe-Ito colours for hex progress, the hopper meter and part rarity."
 msgstr "ヘックスの進行、ホッパーメーター、パーツのレア度に Okabe-Ito 配色を使います。"
 
-#: ui/settings_panel.gd:652 ui/settings_panel.gd:653
+#: ui/settings_panel.gd:876 ui/settings_panel.gd:877
 msgid "Subtitles"
 msgstr "字幕"
 
-#: ui/settings_panel.gd:654
+#: ui/settings_panel.gd:878
 msgid "WREN's lines."
 msgstr "WREN のセリフ。"
 
-#: ui/settings_panel.gd:655
+#: ui/settings_panel.gd:879
 msgid "Subtitle size"
 msgstr "字幕の大きさ"
 
-#: ui/settings_panel.gd:655
+#: ui/settings_panel.gd:879
 msgid "Small"
 msgstr "小"
 
-#: ui/settings_panel.gd:655
+#: ui/settings_panel.gd:879
 msgid "Large"
 msgstr "大"
 
-#: ui/settings_panel.gd:657
+#: ui/settings_panel.gd:881
 msgid "Subtitle background"
 msgstr "字幕の背景"
 
-#: ui/settings_panel.gd:658
+#: ui/settings_panel.gd:882
 msgid "A solid backdrop behind subtitle text."
 msgstr "字幕テキストの後ろに不透明な背景を表示します。"
 
-#: ui/settings_panel.gd:823
+#: ui/settings_panel.gd:1259
 msgid "Display mode"
 msgstr "表示モード"
 
-#: ui/settings_panel.gd:823
+#: ui/settings_panel.gd:1259
 msgid "Windowed"
 msgstr "ウィンドウ"
 
-#: ui/settings_panel.gd:823
+#: ui/settings_panel.gd:1259
 msgid "Borderless"
 msgstr "ボーダーレス"
 
-#: ui/settings_panel.gd:823
+#: ui/settings_panel.gd:1259
 msgid "Fullscreen"
 msgstr "フルスクリーン"
 
@@ -16744,6 +16729,27 @@ msgstr "あのガントリーは、お金が尽きたとき採掘船団をスク
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いている。帳簿は閉じたわ、{name}。私たちで収支を合わせた。"
+
+#~ msgid "Garden Mode  [%s]"
+#~ msgstr "ガーデンモード  [%s]"
+
+#~ msgid "PAUSED"
+#~ msgstr "ポーズ中"
+
+#~ msgid "Codex  [%s]"
+#~ msgstr "図鑑  [%s]"
+
+#~ msgid "Photo mode  [%s]"
+#~ msgstr "フォトモード  [%s]"
+
+#~ msgid "Radio  [%s]"
+#~ msgstr "ラジオ  [%s]"
+
+#~ msgid "SETTINGS"
+#~ msgstr "設定"
+
+#~ msgid "{ui_tab_prev}{ui_tab_next}  switch tabs     {ui_cancel}  back"
+#~ msgstr "{ui_tab_prev}{ui_tab_next}  タブ切り替え     {ui_cancel}  戻る"
 
 #~ msgid "While you were away, your robots earned %s cubes."
 #~ msgstr "るすの間に、ロボットがキューブを%s個かせいだ。"

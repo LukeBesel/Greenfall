@@ -3,14 +3,15 @@ extends RefCounted
 ## [late] The pause menu's post-game entries: Garden Mode and the Ark Bridge. Hidden until they
 ## are open (Decor.unlocked / CradleMode.unlocked); `refresh` runs each time the menu opens and
 ## rebuilds the focus chain over the visible buttons so the pad never lands on a hidden one.
+## `make` is PauseMenu._button(parent, text, callback, glyph_action = "").
 
 
 static func add_buttons(menu: Node, vb: Control, make: Callable) -> Array[Button]:
-	var garden: Button = make.call(vb, TranslationServer.translate("Garden Mode  [%s]") % Settings.glyph("garden_mode"), func() -> void:
+	var garden: Button = make.call(vb, TranslationServer.translate("Garden Mode"), func() -> void:
 		menu.call("close_menu")
 		var d: LateDirector = LateDirector.of(menu.get_parent())
 		if d:
-			d.open_garden())
+			d.open_garden(), "garden_mode")  # [menus] its key / button as a glyph on the right
 	garden.name = "LateGarden"
 	var ark: Button = make.call(vb, TranslationServer.translate("Ark Bridge"), func() -> void:
 		menu.call("close_menu")

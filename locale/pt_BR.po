@@ -112,7 +112,7 @@ msgstr "Mapa global"
 msgid "Lens view"
 msgstr "Visão de lente"
 
-#: autoload/Settings.gd:20 ui/codex_screen.gd:14 ui/pause_menu.gd:53
+#: autoload/Settings.gd:20 ui/codex_screen.gd:14 ui/pause_menu.gd:94
 msgid "Codex"
 msgstr "Códice"
 
@@ -132,15 +132,15 @@ msgstr "Aproximar"
 msgid "Zoom out"
 msgstr "Afastar"
 
-#: autoload/Settings.gd:23
+#: autoload/Settings.gd:23 ui/pause_menu.gd:108
 msgid "Photo mode"
 msgstr "Modo foto"
 
-#: autoload/Settings.gd:24
+#: autoload/Settings.gd:24 ui/pause_menu.gd:113
 msgid "Radio"
 msgstr "Rádio"
 
-#: autoload/Settings.gd:24 ui/allocation_board.gd:39
+#: autoload/Settings.gd:24 ui/allocation_board.gd:39 ui/late_menu.gd:10
 msgid "Garden Mode"
 msgstr "Modo jardim"
 
@@ -1678,6 +1678,7 @@ msgid "Keep playing: the first district stays open, at base level %d."
 msgstr "Continuar jogando: o primeiro distrito continua aberto, com a base no nível %d."
 
 #: steam/demo_end_screen.gd:124 ui/codex_screen.gd:889 ui/main_menu.gd:649
+#: ui/pause_menu.gd:359
 msgid "%dh %02dm"
 msgstr "%dh %02dm"
 
@@ -2197,7 +2198,7 @@ msgstr "Sinal do relé %d%%. WREN consegue falar com você."
 msgid "Relay signal %d%%. WREN comes through clearer."
 msgstr "Sinal do relé %d%%. WREN chega mais clara."
 
-#: story/story_pause.gd:30
+#: story/story_pause.gd:30 ui/pause_menu.gd:76
 msgid "Paused"
 msgstr "Pausado"
 
@@ -2894,20 +2895,20 @@ msgstr "Perfil %d"
 msgid "%d:%02d h"
 msgstr "%d:%02d h"
 
-#: systems/quality_detect.gd:139 ui/settings_panel.gd:261 ui/settings_panel.gd:378
+#: systems/quality_detect.gd:139 ui/settings_panel.gd:438 ui/settings_panel.gd:565
 msgid "Low"
 msgstr "Baixo"
 
-#: systems/quality_detect.gd:139 ui/settings_panel.gd:261 ui/settings_panel.gd:378
-#: ui/settings_panel.gd:655
+#: systems/quality_detect.gd:139 ui/settings_panel.gd:438 ui/settings_panel.gd:565
+#: ui/settings_panel.gd:879
 msgid "Medium"
 msgstr "Médio"
 
-#: systems/quality_detect.gd:139 ui/settings_panel.gd:261 ui/settings_panel.gd:378
+#: systems/quality_detect.gd:139 ui/settings_panel.gd:438 ui/settings_panel.gd:565
 msgid "High"
 msgstr "Alto"
 
-#: systems/quality_detect.gd:139 ui/settings_panel.gd:261 ui/settings_panel.gd:378
+#: systems/quality_detect.gd:139 ui/settings_panel.gd:438 ui/settings_panel.gd:565
 msgid "Ultra"
 msgstr "Ultra"
 
@@ -3430,7 +3431,7 @@ msgstr "Só sobraram peças grandes"
 msgid "Glim is still scanning. Try again in a moment."
 msgstr "Glim ainda está escaneando. Tente de novo em instantes."
 
-#: tools/rewatch_check.gd:216 ui/codex_screen.gd:93 ui/pause_menu.gd:61
+#: tools/rewatch_check.gd:216 ui/codex_screen.gd:93 ui/pause_menu.gd:101
 msgid "Watch the opening again"
 msgstr "Ver o começo de novo"
 
@@ -3466,12 +3467,12 @@ msgid "Erase and start"
 msgstr "Apagar e começar"
 
 #: tools/title_walk.gd:153 ui/main_menu.gd:411 ui/main_menu.gd:775
-#: ui/pause_menu.gd:87
+#: ui/pause_menu.gd:127 ui/settings_panel.gd:87 ui/settings_panel.gd:276
 msgid "Settings"
 msgstr "Configurações"
 
 #: tools/title_walk.gd:153 tools/walk_opening.gd:866 ui/main_menu.gd:413
-#: ui/pause_menu.gd:91
+#: ui/pause_menu.gd:147
 msgid "Quit"
 msgstr "Sair"
 
@@ -3604,7 +3605,7 @@ msgstr "Kit inicial: só Lumi. As relíquias acrescentam mais."
 msgid "Starting kit: %s"
 msgstr "Kit inicial: %s"
 
-#: ui/ark_bridge.gd:303 ui/settings_panel.gd:636
+#: ui/ark_bridge.gd:303 ui/settings_panel.gd:860
 msgid "Full"
 msgstr "Completo"
 
@@ -4557,7 +4558,7 @@ msgstr "Fabricador de bots"
 msgid "Mix: how many of each it builds in turn. New robots go to the hub that needs them most."
 msgstr "Mistura: quantos de cada tipo ele constrói, um por vez. Robôs novos vão para a base que mais precisa."
 
-#: ui/fabricator_panel.gd:77 ui/pause_menu.gd:51
+#: ui/fabricator_panel.gd:77 ui/pause_menu.gd:92
 msgid "Resume"
 msgstr "Continuar"
 
@@ -4665,7 +4666,7 @@ msgstr "Cidades"
 msgid "Hubs"
 msgstr "Bases"
 
-#: ui/globe_view.gd:250 ui/late_menu.gd:21
+#: ui/globe_view.gd:250 ui/late_menu.gd:22
 msgid "Solar system"
 msgstr "Sistema solar"
 
@@ -4962,11 +4963,7 @@ msgstr "pular"
 msgid "tools"
 msgstr "ferramentas"
 
-#: ui/late_menu.gd:9
-msgid "Garden Mode  [%s]"
-msgstr "Modo jardim  [%s]"
-
-#: ui/late_menu.gd:15
+#: ui/late_menu.gd:16
 msgid "Ark Bridge"
 msgstr "Ponte da Arca"
 
@@ -5181,7 +5178,7 @@ msgstr "Matiz"
 msgid "Saturation"
 msgstr "Saturação"
 
-#: ui/lumi_builder.gd:468 ui/settings_panel.gd:368
+#: ui/lumi_builder.gd:468 ui/settings_panel.gd:555
 msgid "Brightness"
 msgstr "Brilho"
 
@@ -5261,7 +5258,7 @@ msgstr "Renomear, recomeçar, apagar"
 msgid "Made with Godot"
 msgstr "Feito com Godot"
 
-#: ui/main_menu.gd:649
+#: ui/main_menu.gd:649 ui/pause_menu.gd:359
 msgid "%dm"
 msgstr "%d min"
 
@@ -5326,8 +5323,8 @@ msgstr "Créditos"
 msgid "CREDITS"
 msgstr "CRÉDITOS"
 
-#: ui/main_menu.gd:816 ui/profile_picker.gd:49 ui/settings_panel.gd:123
-#: ui/settings_panel.gd:148 ui/world_picker.gd:53
+#: ui/main_menu.gd:816 ui/profile_picker.gd:49 ui/settings_panel.gd:164
+#: ui/settings_panel.gd:275 ui/world_picker.gd:53
 msgid "Back"
 msgstr "Voltar"
 
@@ -5349,25 +5346,21 @@ msgstr "Recursos de terceiros: CC0, Poly Haven (polyhaven.com)."
 msgid "%s [color=#%s]by %s[/color]"
 msgstr "%s [color=#%s]por %s[/color]"
 
-#: ui/pause_menu.gd:44
-msgid "PAUSED"
-msgstr "PAUSADO"
-
-#: ui/pause_menu.gd:56
-msgid "Codex  [%s]"
-msgstr "Códice  [%s]"
-
-#: ui/pause_menu.gd:68
-msgid "Photo mode  [%s]"
-msgstr "Modo foto  [%s]"
-
-#: ui/pause_menu.gd:73
-msgid "Radio  [%s]"
-msgstr "Rádio  [%s]"
-
-#: ui/pause_menu.gd:82 data/achievements.json:achievements[home_relics].name
+#: ui/pause_menu.gd:122 data/achievements.json:achievements[home_relics].name
 msgid "Keepsakes"
 msgstr "Lembranças"
+
+#: ui/pause_menu.gd:149
+msgid "Saves and returns to the title"
+msgstr "Salva e volta para a tela de título"
+
+#: ui/pause_menu.gd:375
+msgid "Saved just now"
+msgstr "Salvo agora mesmo"
+
+#: ui/pause_menu.gd:375
+msgid "Saved %d min ago"
+msgstr "Salvo há %d min"
 
 #: ui/photo_filters.gd:11
 msgid "Natural"
@@ -5437,7 +5430,7 @@ msgstr "O modo foto não está disponível durante um voo de foguete."
 msgid "Photo mode isn't available during a cinematic."
 msgstr "O modo foto não está disponível durante uma cena."
 
-#: ui/photo_mode.gd:359 ui/photo_mode.gd:412 ui/settings_panel.gd:398
+#: ui/photo_mode.gd:359 ui/photo_mode.gd:412 ui/settings_panel.gd:585
 msgid "Camera"
 msgstr "Câmera"
 
@@ -5445,7 +5438,7 @@ msgstr "Câmera"
 msgid "Mode"
 msgstr "Modo"
 
-#: ui/photo_mode.gd:361 ui/settings_panel.gd:408
+#: ui/photo_mode.gd:361 ui/settings_panel.gd:595
 msgid "Field of view"
 msgstr "Campo de visão"
 
@@ -5482,7 +5475,7 @@ msgid "Blur"
 msgstr "Desfoque"
 
 #: ui/photo_mode.gd:369 ui/photo_panel.gd:243 ui/photo_panel.gd:245
-#: ui/photo_panel.gd:283 ui/settings_panel.gd:745
+#: ui/photo_panel.gd:283 ui/settings_panel.gd:1127
 msgid "Off"
 msgstr "Desligado"
 
@@ -5595,7 +5588,7 @@ msgid "Exit"
 msgstr "Sair"
 
 #: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
-#: ui/settings_panel.gd:745
+#: ui/settings_panel.gd:1127
 msgid "On"
 msgstr "Ligado"
 
@@ -5943,355 +5936,347 @@ msgstr "Jogo"
 msgid "Accessibility"
 msgstr "Acessibilidade"
 
-#: ui/settings_panel.gd:63
-msgid "SETTINGS"
-msgstr "CONFIGURAÇÕES"
-
-#: ui/settings_panel.gd:66
-msgid "{ui_tab_prev}{ui_tab_next}  switch tabs     {ui_cancel}  back"
-msgstr "{ui_tab_prev}{ui_tab_next}  trocar de aba     {ui_cancel}  voltar"
-
-#: ui/settings_panel.gd:70
+#: ui/settings_panel.gd:91 ui/settings_panel.gd:277
 msgid "{ui_cancel}  back"
 msgstr "{ui_cancel}  voltar"
 
-#: ui/settings_panel.gd:118
+#: ui/settings_panel.gd:254
 msgid "Changes are saved automatically."
 msgstr "As alterações são salvas automaticamente."
 
-#: ui/settings_panel.gd:261 ui/settings_panel.gd:378
+#: ui/settings_panel.gd:438 ui/settings_panel.gd:565
 msgid "Quality preset"
 msgstr "Predefinição de qualidade"
 
-#: ui/settings_panel.gd:263 ui/settings_panel.gd:399
+#: ui/settings_panel.gd:440 ui/settings_panel.gd:586
 msgid "Mouse sensitivity"
 msgstr "Sensibilidade do mouse"
 
-#: ui/settings_panel.gd:268 ui/settings_panel.gd:623
+#: ui/settings_panel.gd:445 ui/settings_panel.gd:847
 msgid "System default"
 msgstr "Padrão do sistema"
 
-#: ui/settings_panel.gd:269 ui/settings_panel.gd:620 ui/settings_panel.gd:624
+#: ui/settings_panel.gd:446 ui/settings_panel.gd:844 ui/settings_panel.gd:848
 msgid "Language"
 msgstr "Idioma"
 
-#: ui/settings_panel.gd:274
+#: ui/settings_panel.gd:451
 msgid "More settings  (sound, graphics, controls, accessibility)"
 msgstr "Mais configurações  (som, gráficos, controles, acessibilidade)"
 
-#: ui/settings_panel.gd:282
+#: ui/settings_panel.gd:459
 msgid "Everything else"
 msgstr "Todo o resto"
 
-#: ui/settings_panel.gd:327
+#: ui/settings_panel.gd:514
 msgid "Sound effects"
 msgstr "Efeitos sonoros"
 
-#: ui/settings_panel.gd:331
+#: ui/settings_panel.gd:518
 msgid "Reward sounds"
 msgstr "Sons de recompensa"
 
-#: ui/settings_panel.gd:335
+#: ui/settings_panel.gd:522
 msgid "Wind and animals"
 msgstr "Vento e animais"
 
-#: ui/settings_panel.gd:341
+#: ui/settings_panel.gd:528
 msgid "Volume"
 msgstr "Volume"
 
-#: ui/settings_panel.gd:349 ui/settings_panel.gd:633 ui/settings_panel.gd:641
+#: ui/settings_panel.gd:536 ui/settings_panel.gd:857 ui/settings_panel.gd:865
 msgid "Interface"
 msgstr "Interface"
 
-#: ui/settings_panel.gd:353
+#: ui/settings_panel.gd:540
 msgid "Mute in the background"
 msgstr "Silenciar em segundo plano"
 
-#: ui/settings_panel.gd:354
+#: ui/settings_panel.gd:541
 msgid "Silence the game while you are in another window."
 msgstr "Silencia o jogo enquanto você está em outra janela."
 
-#: ui/settings_panel.gd:359
+#: ui/settings_panel.gd:546
 msgid "Display"
 msgstr "Tela"
 
-#: ui/settings_panel.gd:360
+#: ui/settings_panel.gd:547
 msgid "Borderless fills the screen and switches to other apps quickly."
 msgstr "Sem bordas preenche a tela e troca rápido para outros apps."
 
-#: ui/settings_panel.gd:361
+#: ui/settings_panel.gd:548
 msgid "V-Sync"
 msgstr "V-Sync"
 
-#: ui/settings_panel.gd:363
+#: ui/settings_panel.gd:550
 msgid "Matches your screen's refresh rate to stop tearing."
 msgstr "Acompanha a taxa de atualização da tela para evitar cortes."
 
-#: ui/settings_panel.gd:364
+#: ui/settings_panel.gd:551
 msgid "Unlimited"
 msgstr "Sem limite"
 
-#: ui/settings_panel.gd:365
+#: ui/settings_panel.gd:552
 msgid "Frame-rate limit"
 msgstr "Limite de FPS"
 
-#: ui/settings_panel.gd:367
+#: ui/settings_panel.gd:554
 msgid "A lower limit saves power and keeps laptops cooler."
 msgstr "Um limite menor economiza energia e deixa o notebook mais fresco."
 
-#: ui/settings_panel.gd:370
+#: ui/settings_panel.gd:557
 msgid "Raise it if nights look too dark on your screen."
 msgstr "Aumente se as noites parecerem escuras demais na sua tela."
 
-#: ui/settings_panel.gd:371
+#: ui/settings_panel.gd:558
 msgid "Rendering"
 msgstr "Renderização"
 
-#: ui/settings_panel.gd:372
+#: ui/settings_panel.gd:559
 msgid "Low drops GI and fog; Ultra adds reflections."
 msgstr "Baixo remove GI e neblina; Ultra adiciona reflexos."
 
-#: ui/settings_panel.gd:373
+#: ui/settings_panel.gd:560
 msgid "This renderer always uses the Low preset."
 msgstr "Este renderizador sempre usa a predefinição Baixo."
 
-#: ui/settings_panel.gd:375
+#: ui/settings_panel.gd:562
 msgid "Detected: %s for %s. "
 msgstr "Detectado: %s para %s."
 
-#: ui/settings_panel.gd:376
+#: ui/settings_panel.gd:563
 msgid "Your choice (hardware: %s). "
 msgstr "Sua escolha (hardware: %s)."
 
-#: ui/settings_panel.gd:377
+#: ui/settings_panel.gd:564
 msgid "Low drops GI, fog and shadows detail; Ultra adds reflections."
 msgstr "Baixo remove GI, neblina e detalhes de sombra; Ultra adiciona reflexos."
 
-#: ui/settings_panel.gd:383
+#: ui/settings_panel.gd:570
 msgid "Renderer"
 msgstr "Renderizador"
 
-#: ui/settings_panel.gd:383
+#: ui/settings_panel.gd:570
 msgid "Standard (Forward+)"
 msgstr "Padrão (Forward+)"
 
-#: ui/settings_panel.gd:383
+#: ui/settings_panel.gd:570
 msgid "Light (Mobile)"
 msgstr "Leve (Mobile)"
 
-#: ui/settings_panel.gd:385
+#: ui/settings_panel.gd:572
 msgid "Light suits older integrated graphics. Takes effect after restarting the game (now: %s)."
 msgstr "Leve combina com gráficos integrados antigos. Vale depois de reiniciar o jogo (agora: %s)."
 
-#: ui/settings_panel.gd:391
+#: ui/settings_panel.gd:578
 msgid "Render scale"
 msgstr "Escala de renderização"
 
-#: ui/settings_panel.gd:393
+#: ui/settings_panel.gd:580
 msgid "Lower renders 3D at a smaller size; the interface stays sharp."
 msgstr "Menor renderiza o 3D num tamanho menor; a interface continua nítida."
 
-#: ui/settings_panel.gd:402
+#: ui/settings_panel.gd:589
 msgid "Stick look speed"
 msgstr "Velocidade do analógico"
 
-#: ui/settings_panel.gd:405
+#: ui/settings_panel.gd:592
 msgid "Invert look X"
 msgstr "Inverter eixo X"
 
-#: ui/settings_panel.gd:406
+#: ui/settings_panel.gd:593
 msgid "Swap left and right when you turn the camera."
 msgstr "Troca esquerda e direita ao girar a câmera."
 
-#: ui/settings_panel.gd:407
+#: ui/settings_panel.gd:594
 msgid "Invert look Y"
 msgstr "Inverter eixo Y"
 
-#: ui/settings_panel.gd:411
+#: ui/settings_panel.gd:598
 msgid "Mouse smoothing"
 msgstr "Suavização do mouse"
 
-#: ui/settings_panel.gd:412
+#: ui/settings_panel.gd:599
 msgid "Eases mouse look over a few frames."
 msgstr "Suaviza o olhar com o mouse por alguns quadros."
 
-#: ui/settings_panel.gd:413
+#: ui/settings_panel.gd:600
 msgid "Controller"
 msgstr "Controle"
 
-#: ui/settings_panel.gd:414
+#: ui/settings_panel.gd:601
 msgid "Button prompts"
 msgstr "Ícones de botões"
 
-#: ui/settings_panel.gd:416
+#: ui/settings_panel.gd:603
 msgid "Controller art: Automatic follows the connected pad."
 msgstr "Arte do controle: Automático segue o controle conectado."
 
-#: ui/settings_panel.gd:417
+#: ui/settings_panel.gd:604
 msgid "Stick dead zone"
 msgstr "Zona morta do analógico"
 
-#: ui/settings_panel.gd:419
+#: ui/settings_panel.gd:606
 msgid "Raise it if Lumi or the camera drifts with the stick let go."
 msgstr "Aumente se Lumi ou a câmera se moverem com o analógico solto."
 
-#: ui/settings_panel.gd:420
+#: ui/settings_panel.gd:607
 msgid "Vibration"
 msgstr "Vibração"
 
-#: ui/settings_panel.gd:423
+#: ui/settings_panel.gd:610
 msgid "Rumble for landings, heavy lifts and launches."
 msgstr "Vibra em pousos, cargas pesadas e lançamentos."
 
-#: ui/settings_panel.gd:424
+#: ui/settings_panel.gd:611
 msgid "Vibration strength"
 msgstr "Intensidade da vibração"
 
-#: ui/settings_panel.gd:426
+#: ui/settings_panel.gd:613
 msgid "How strong the rumble feels."
 msgstr "A força da vibração."
 
-#: ui/settings_panel.gd:427
+#: ui/settings_panel.gd:614
 msgid "Scooping"
 msgstr "Recolhimento"
 
-#: ui/settings_panel.gd:428
+#: ui/settings_panel.gd:615
 msgid "Scoop button"
 msgstr "Botão da pá"
 
-#: ui/settings_panel.gd:428
+#: ui/settings_panel.gd:615
 msgid "Hold"
 msgstr "Segurar"
 
-#: ui/settings_panel.gd:428
+#: ui/settings_panel.gd:615
 msgid "Toggle"
 msgstr "Alternar"
 
-#: ui/settings_panel.gd:430 ui/settings_panel.gd:459
+#: ui/settings_panel.gd:617 ui/settings_panel.gd:646
 msgid "Bindings"
 msgstr "Atalhos"
 
-#: ui/settings_panel.gd:433
+#: ui/settings_panel.gd:620
 msgid "ACTION   (select a binding to rebind it)"
 msgstr "AÇÃO   (selecione um atalho para trocar)"
 
-#: ui/settings_panel.gd:436
+#: ui/settings_panel.gd:623
 msgid "KEYBOARD / MOUSE"
 msgstr "TECLADO / MOUSE"
 
-#: ui/settings_panel.gd:436
+#: ui/settings_panel.gd:623
 msgid "CONTROLLER"
 msgstr "CONTROLE"
 
-#: ui/settings_panel.gd:452
+#: ui/settings_panel.gd:639
 msgid "Reset to defaults"
 msgstr "Restaurar padrões"
 
-#: ui/settings_panel.gd:459
+#: ui/settings_panel.gd:646
 msgid "Restore every key and controller binding."
 msgstr "Restaura todas as teclas e botões do controle."
 
-#: ui/settings_panel.gd:500
+#: ui/settings_panel.gd:722
 msgid "press a button…"
 msgstr "aperte um botão…"
 
-#: ui/settings_panel.gd:500
+#: ui/settings_panel.gd:722
 msgid "press a key…"
 msgstr "aperte uma tecla…"
 
-#: ui/settings_panel.gd:532
+#: ui/settings_panel.gd:756
 msgid "Conflict: %s is used by both %s and %s."
 msgstr "Conflito: %s é usado por %s e por %s."
 
-#: ui/settings_panel.gd:628
+#: ui/settings_panel.gd:852
 msgid "Comfort"
 msgstr "Conforto"
 
-#: ui/settings_panel.gd:629
+#: ui/settings_panel.gd:853
 msgid "Camera shake"
 msgstr "Tremor da câmera"
 
-#: ui/settings_panel.gd:631
+#: ui/settings_panel.gd:855
 msgid "Reduced motion"
 msgstr "Movimento reduzido"
 
-#: ui/settings_panel.gd:632
+#: ui/settings_panel.gd:856
 msgid "Calmer camera and fewer bouncy effects."
 msgstr "Câmera mais calma e menos efeitos saltitantes."
 
-#: ui/settings_panel.gd:636
+#: ui/settings_panel.gd:860
 msgid "HUD"
 msgstr "HUD"
 
-#: ui/settings_panel.gd:636
+#: ui/settings_panel.gd:860
 msgid "Minimal"
 msgstr "Mínimo"
 
-#: ui/settings_panel.gd:636
+#: ui/settings_panel.gd:860
 msgid "Hidden"
 msgstr "Oculto"
 
-#: ui/settings_panel.gd:637
+#: ui/settings_panel.gd:861
 msgid "Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."
 msgstr "Mínimo esmaece os extras depois de alguns segundos. Oculto mantém só avisos e mensagens."
 
-#: ui/settings_panel.gd:647
+#: ui/settings_panel.gd:871
 msgid "Interface scale"
 msgstr "Escala da interface"
 
-#: ui/settings_panel.gd:649
+#: ui/settings_panel.gd:873
 msgid "Size of menus, HUD and subtitles."
 msgstr "Tamanho de menus, HUD e legendas."
 
-#: ui/settings_panel.gd:650
+#: ui/settings_panel.gd:874
 msgid "Colour-blind palette"
 msgstr "Paleta para daltonismo"
 
-#: ui/settings_panel.gd:651
+#: ui/settings_panel.gd:875
 msgid "Okabe-Ito colours for hex progress, the hopper meter and part rarity."
 msgstr "Cores Okabe-Ito para progresso dos hexágonos, medidor da caçamba e raridade das peças."
 
-#: ui/settings_panel.gd:652 ui/settings_panel.gd:653
+#: ui/settings_panel.gd:876 ui/settings_panel.gd:877
 msgid "Subtitles"
 msgstr "Legendas"
 
-#: ui/settings_panel.gd:654
+#: ui/settings_panel.gd:878
 msgid "WREN's lines."
 msgstr "As falas da WREN."
 
-#: ui/settings_panel.gd:655
+#: ui/settings_panel.gd:879
 msgid "Subtitle size"
 msgstr "Tamanho das legendas"
 
-#: ui/settings_panel.gd:655
+#: ui/settings_panel.gd:879
 msgid "Small"
 msgstr "Pequeno"
 
-#: ui/settings_panel.gd:655
+#: ui/settings_panel.gd:879
 msgid "Large"
 msgstr "Grande"
 
-#: ui/settings_panel.gd:657
+#: ui/settings_panel.gd:881
 msgid "Subtitle background"
 msgstr "Fundo das legendas"
 
-#: ui/settings_panel.gd:658
+#: ui/settings_panel.gd:882
 msgid "A solid backdrop behind subtitle text."
 msgstr "Um fundo sólido atrás do texto das legendas."
 
-#: ui/settings_panel.gd:823
+#: ui/settings_panel.gd:1259
 msgid "Display mode"
 msgstr "Modo de exibição"
 
-#: ui/settings_panel.gd:823
+#: ui/settings_panel.gd:1259
 msgid "Windowed"
 msgstr "Janela"
 
-#: ui/settings_panel.gd:823
+#: ui/settings_panel.gd:1259
 msgid "Borderless"
 msgstr "Sem bordas"
 
-#: ui/settings_panel.gd:823
+#: ui/settings_panel.gd:1259
 msgid "Fullscreen"
 msgstr "Tela cheia"
 
@@ -16761,6 +16746,27 @@ msgstr "Aquele pórtico sucateou a frota de mineração quando o dinheiro acabou
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Um mundo de ferrugem, verde. Os velhos guindastes têm flores aos pés. As contas estão fechadas, {name}. Nós as equilibramos."
+
+#~ msgid "Garden Mode  [%s]"
+#~ msgstr "Modo jardim  [%s]"
+
+#~ msgid "PAUSED"
+#~ msgstr "PAUSADO"
+
+#~ msgid "Codex  [%s]"
+#~ msgstr "Códice  [%s]"
+
+#~ msgid "Photo mode  [%s]"
+#~ msgstr "Modo foto  [%s]"
+
+#~ msgid "Radio  [%s]"
+#~ msgstr "Rádio  [%s]"
+
+#~ msgid "SETTINGS"
+#~ msgstr "CONFIGURAÇÕES"
+
+#~ msgid "{ui_tab_prev}{ui_tab_next}  switch tabs     {ui_cancel}  back"
+#~ msgstr "{ui_tab_prev}{ui_tab_next}  trocar de aba     {ui_cancel}  voltar"
 
 #~ msgid "While you were away, your robots earned %s cubes."
 #~ msgstr "Enquanto você esteve fora, seus robôs ganharam %s cubos."
