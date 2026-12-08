@@ -31,7 +31,7 @@ msgstr ""
 msgid "Base"
 msgstr ""
 
-#: autoload/Economy.gd:136 autoload/Economy.gd:138 ui/upgrade_card.gd:191
+#: autoload/Economy.gd:136 autoload/Economy.gd:138 ui/upgrade_card.gd:194
 msgid "%s Lv %d"
 msgstr ""
 
@@ -823,7 +823,7 @@ msgstr ""
 msgid "%s   BASES %d/%d"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:537 tools/machine_shots.gd:579
+#: planet/sites/hub_purpose.gd:537 tools/machine_shots.gd:592
 msgid "Restored. Next: take the rocket to %s."
 msgstr ""
 
@@ -1669,7 +1669,7 @@ msgid "%dh %02dm"
 msgstr ""
 
 #: steam/demo_end_screen.gd:124 systems/remote_progress.gd:312 ui/globe_view.gd:758
-#: ui/upgrade_card.gd:260
+#: ui/upgrade_card.gd:265
 msgid "%d min"
 msgstr ""
 
@@ -3632,7 +3632,7 @@ msgstr ""
 msgid "Water Tanks %d / %d  ·  place them from the Command view"
 msgstr ""
 
-#: ui/bench_kit.gd:151 ui/upgrade_card.gd:223
+#: ui/bench_kit.gd:151 ui/upgrade_card.gd:228
 msgid "need %s"
 msgstr ""
 
@@ -5013,6 +5013,7 @@ msgid "Cost"
 msgstr ""
 
 #: ui/list_detail.gd:392 ui/list_detail.gd:493 ui/upgrade_card.gd:85
+#: ui/upgrade_card.gd:217
 msgid "Buy"
 msgstr ""
 
@@ -5048,11 +5049,11 @@ msgstr ""
 msgid "You can buy this now!"
 msgstr ""
 
-#: ui/list_detail.gd:733 ui/stations_panel.gd:88
+#: ui/list_detail.gd:733 ui/stations_panel.gd:85
 msgid "Now"
 msgstr ""
 
-#: ui/list_detail.gd:734 ui/stations_panel.gd:89
+#: ui/list_detail.gd:734 ui/stations_panel.gd:86
 msgid "Next"
 msgstr ""
 
@@ -5760,7 +5761,7 @@ msgstr ""
 msgid "Lv %d  ·  %s%s (max)"
 msgstr ""
 
-#: ui/robot_card.gd:202 ui/upgrade_card.gd:87 ui/upgrade_card.gd:216
+#: ui/robot_card.gd:202 ui/upgrade_card.gd:89 ui/upgrade_card.gd:221
 msgid "Max"
 msgstr ""
 
@@ -6208,39 +6209,35 @@ msgstr ""
 msgid "A solid backdrop behind subtitle text."
 msgstr ""
 
-#: ui/stations_panel.gd:80
+#: ui/stations_panel.gd:77
 msgid "Recycler route"
 msgstr ""
 
-#: ui/stations_panel.gd:91
+#: ui/stations_panel.gd:88
 msgid "Change"
 msgstr ""
 
-#: ui/stations_panel.gd:106
+#: ui/stations_panel.gd:103
 msgid "Move the Auto-baler"
 msgstr ""
 
-#: ui/stations_panel.gd:107
+#: ui/stations_panel.gd:104
 msgid "It goes to where the most junk is left, so your cleaners walk less."
 msgstr ""
 
-#: ui/stations_panel.gd:176
-msgid "Built"
-msgstr ""
-
-#: ui/stations_panel.gd:187 ui/telescope_panel.gd:69 ui/yard_builds_panel.gd:135
+#: ui/stations_panel.gd:183 ui/telescope_panel.gd:69 ui/yard_builds_panel.gd:135
 msgid "Free"
 msgstr ""
 
-#: ui/stations_panel.gd:190
+#: ui/stations_panel.gd:186
 msgid "Busy pressing a bale"
 msgstr ""
 
-#: ui/stations_panel.gd:193
+#: ui/stations_panel.gd:189
 msgid "Move to frontier"
 msgstr ""
 
-#: ui/stations_panel.gd:195
+#: ui/stations_panel.gd:191
 msgid "Bales recycled %d   ·   Junk destroyed %s kg   ·   Parts %s"
 msgstr ""
 
@@ -6483,39 +6480,39 @@ msgstr ""
 msgid "BEST VALUE"
 msgstr ""
 
-#: ui/upgrade_card.gd:180
+#: ui/upgrade_card.gd:183
 msgid "Lv %d%s"
 msgstr ""
 
-#: ui/upgrade_card.gd:185
+#: ui/upgrade_card.gd:188
 msgid "Build the %s first (Build tab)"
 msgstr ""
 
-#: ui/upgrade_card.gd:192
+#: ui/upgrade_card.gd:195
 msgid "Requires %s"
 msgstr ""
 
-#: ui/upgrade_card.gd:196
+#: ui/upgrade_card.gd:199
 msgid "%s%s  (max)"
 msgstr ""
 
-#: ui/upgrade_card.gd:199
+#: ui/upgrade_card.gd:202
 msgid "Off  →  On"
 msgstr ""
 
-#: ui/upgrade_card.gd:206
+#: ui/upgrade_card.gd:209
 msgid "MAX"
 msgstr ""
 
-#: ui/upgrade_card.gd:216
+#: ui/upgrade_card.gd:221
 msgid "Max (%d)"
 msgstr ""
 
-#: ui/upgrade_card.gd:223
+#: ui/upgrade_card.gd:228
 msgid "need %s · ~%s"
 msgstr ""
 
-#: ui/upgrade_card.gd:228
+#: ui/upgrade_card.gd:233
 msgid "Where it comes from:  %s"
 msgstr ""
 

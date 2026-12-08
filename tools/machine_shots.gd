@@ -565,7 +565,8 @@ func _panel(n: String) -> Dictionary:
 
 
 ## [machines2] The outpost step card (planet/sites/hub_purpose.gd, top centre while Lumi is at a
-## base that still has a step): shown with its own refresh, on the start base.
+## base that still has a step): a copy of it on its own layer (the real one follows the step every
+## frame), with sample text.
 func _hub_card() -> Dictionary:
 	var hp: Node = null
 	for c: Node in w.find_children("*", "", true, false):
@@ -574,14 +575,23 @@ func _hub_card() -> Dictionary:
 			break
 	if hp == null:
 		return {"skip": "no hub card (HubPurpose) in this world"}
-	var card: PanelContainer = hp.get("_card")
-	(hp.get("_card_title") as Label).text = "START TOWN"
-	(hp.get("_card_body") as Label).text = tr("Restored. Next: take the rocket to %s.") % "Brightwater"
+	var src: PanelContainer = hp.get("_card")
+	var layer := CanvasLayer.new()
+	layer.layer = 40
+	w.add_child(layer)
+	var root := Control.new()
+	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.theme = UITheme.get_theme()
+	layer.add_child(root)
+	var card: PanelContainer = src.duplicate() as PanelContainer
+	root.add_child(card)
+	var labels: Array[Node] = card.find_children("*", "Label", true, false)
+	if labels.size() >= 2:
+		(labels[0] as Label).text = "GARDEN ROW"
+		(labels[1] as Label).text = tr("Restored. Next: take the rocket to %s.") % "Brightwater"
 	card.visible = true
-	var layer: CanvasLayer = card.get_parent().get_parent() as CanvasLayer
-	if layer:
-		layer.visible = true
 	await _frames(3)
 	return {"close": func() -> void:
-		card.visible = false
+		layer.queue_free()
 		await _frames(1)}

@@ -32,7 +32,7 @@ msgstr "Base (Mk I, avant palier et rareté des pièces)"
 msgid "Base"
 msgstr "Base"
 
-#: autoload/Economy.gd:136 autoload/Economy.gd:138 ui/upgrade_card.gd:191
+#: autoload/Economy.gd:136 autoload/Economy.gd:138 ui/upgrade_card.gd:194
 msgid "%s Lv %d"
 msgstr "%s Niv %d"
 
@@ -824,7 +824,7 @@ msgstr "%s   %d%% PROPRE"
 msgid "%s   BASES %d/%d"
 msgstr "%s   BASES %d/%d"
 
-#: planet/sites/hub_purpose.gd:537 tools/machine_shots.gd:579
+#: planet/sites/hub_purpose.gd:537 tools/machine_shots.gd:592
 msgid "Restored. Next: take the rocket to %s."
 msgstr "Restauré. Ensuite : prends la fusée pour %s."
 
@@ -1674,7 +1674,7 @@ msgid "%dh %02dm"
 msgstr "%dh %02dm"
 
 #: steam/demo_end_screen.gd:124 systems/remote_progress.gd:312 ui/globe_view.gd:758
-#: ui/upgrade_card.gd:260
+#: ui/upgrade_card.gd:265
 msgid "%d min"
 msgstr "%d min"
 
@@ -3646,7 +3646,7 @@ msgstr "%d construits  ·  %d libres"
 msgid "Water Tanks %d / %d  ·  place them from the Command view"
 msgstr "Réservoirs d'eau %d / %d  ·  à placer depuis la vue Commande"
 
-#: ui/bench_kit.gd:151 ui/upgrade_card.gd:223
+#: ui/bench_kit.gd:151 ui/upgrade_card.gd:228
 msgid "need %s"
 msgstr "manque %s"
 
@@ -5035,6 +5035,7 @@ msgid "Cost"
 msgstr "Coût"
 
 #: ui/list_detail.gd:392 ui/list_detail.gd:493 ui/upgrade_card.gd:85
+#: ui/upgrade_card.gd:217
 msgid "Buy"
 msgstr "Acheter"
 
@@ -5070,11 +5071,11 @@ msgstr "REQUIS   %s"
 msgid "You can buy this now!"
 msgstr "Tu peux l'acheter maintenant !"
 
-#: ui/list_detail.gd:733 ui/stations_panel.gd:88
+#: ui/list_detail.gd:733 ui/stations_panel.gd:85
 msgid "Now"
 msgstr "Actuel"
 
-#: ui/list_detail.gd:734 ui/stations_panel.gd:89
+#: ui/list_detail.gd:734 ui/stations_panel.gd:86
 msgid "Next"
 msgstr "Suivant"
 
@@ -5785,7 +5786,7 @@ msgstr "Ouvrir la Recherche"
 msgid "Lv %d  ·  %s%s (max)"
 msgstr "Niv %d  ·  %s%s (max)"
 
-#: ui/robot_card.gd:202 ui/upgrade_card.gd:87 ui/upgrade_card.gd:216
+#: ui/robot_card.gd:202 ui/upgrade_card.gd:89 ui/upgrade_card.gd:221
 msgid "Max"
 msgstr "Max"
 
@@ -6233,39 +6234,35 @@ msgstr "Fond des sous-titres"
 msgid "A solid backdrop behind subtitle text."
 msgstr "Un fond opaque derrière le texte des sous-titres."
 
-#: ui/stations_panel.gd:80
+#: ui/stations_panel.gd:77
 msgid "Recycler route"
 msgstr "Trajet du recycleur"
 
-#: ui/stations_panel.gd:91
+#: ui/stations_panel.gd:88
 msgid "Change"
 msgstr "Changer"
 
-#: ui/stations_panel.gd:106
+#: ui/stations_panel.gd:103
 msgid "Move the Auto-baler"
 msgstr "Déplacer la presse auto"
 
-#: ui/stations_panel.gd:107
+#: ui/stations_panel.gd:104
 msgid "It goes to where the most junk is left, so your cleaners walk less."
 msgstr "Elle va là où il reste le plus de déchets, pour que tes nettoyeurs marchent moins."
 
-#: ui/stations_panel.gd:176
-msgid "Built"
-msgstr "Construit"
-
-#: ui/stations_panel.gd:187 ui/telescope_panel.gd:69 ui/yard_builds_panel.gd:135
+#: ui/stations_panel.gd:183 ui/telescope_panel.gd:69 ui/yard_builds_panel.gd:135
 msgid "Free"
 msgstr "Gratuit"
 
-#: ui/stations_panel.gd:190
+#: ui/stations_panel.gd:186
 msgid "Busy pressing a bale"
 msgstr "Occupée à presser une balle"
 
-#: ui/stations_panel.gd:193
+#: ui/stations_panel.gd:189
 msgid "Move to frontier"
 msgstr "Déplacer vers la frontière"
 
-#: ui/stations_panel.gd:195
+#: ui/stations_panel.gd:191
 msgid "Bales recycled %d   ·   Junk destroyed %s kg   ·   Parts %s"
 msgstr "Balles recyclées %d   ·   Déchets détruits %s kg   ·   Pièces %s"
 
@@ -6527,39 +6524,39 @@ msgstr "Niv 0"
 msgid "BEST VALUE"
 msgstr "MEILLEUR RAPPORT"
 
-#: ui/upgrade_card.gd:180
+#: ui/upgrade_card.gd:183
 msgid "Lv %d%s"
 msgstr "Niv %d%s"
 
-#: ui/upgrade_card.gd:185
+#: ui/upgrade_card.gd:188
 msgid "Build the %s first (Build tab)"
 msgstr "Construis d'abord : %s (onglet Construire)"
 
-#: ui/upgrade_card.gd:192
+#: ui/upgrade_card.gd:195
 msgid "Requires %s"
 msgstr "Nécessite %s"
 
-#: ui/upgrade_card.gd:196
+#: ui/upgrade_card.gd:199
 msgid "%s%s  (max)"
 msgstr "%s%s  (max)"
 
-#: ui/upgrade_card.gd:199
+#: ui/upgrade_card.gd:202
 msgid "Off  →  On"
 msgstr "Off  →  On"
 
-#: ui/upgrade_card.gd:206
+#: ui/upgrade_card.gd:209
 msgid "MAX"
 msgstr "MAX"
 
-#: ui/upgrade_card.gd:216
+#: ui/upgrade_card.gd:221
 msgid "Max (%d)"
 msgstr "Max (%d)"
 
-#: ui/upgrade_card.gd:223
+#: ui/upgrade_card.gd:228
 msgid "need %s · ~%s"
 msgstr "manque %s · ~%s"
 
-#: ui/upgrade_card.gd:228
+#: ui/upgrade_card.gd:233
 msgid "Where it comes from:  %s"
 msgstr "D'où ça vient :  %s"
 
@@ -16723,6 +16720,9 @@ msgstr "Ce portique a mis à la casse la flotte minière quand l'argent a manqu�
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Un monde de rouille, vert. Les vieilles grues ont des fleurs à leurs pieds. Les comptes sont clos, {name}. Nous les avons équilibrés."
+
+#~ msgid "Built"
+#~ msgstr "Construit"
 
 #~ msgid "Next: base level %d"
 #~ msgstr "Suivant : base niveau %d"

@@ -32,7 +32,7 @@ msgstr "基础（Mk I，未计等级和零件稀有度）"
 msgid "Base"
 msgstr "基础"
 
-#: autoload/Economy.gd:136 autoload/Economy.gd:138 ui/upgrade_card.gd:191
+#: autoload/Economy.gd:136 autoload/Economy.gd:138 ui/upgrade_card.gd:194
 msgid "%s Lv %d"
 msgstr "%s %d 级"
 
@@ -823,7 +823,7 @@ msgstr "%s   已清理 %d%%"
 msgid "%s   BASES %d/%d"
 msgstr "%s   基地 %d/%d"
 
-#: planet/sites/hub_purpose.gd:537 tools/machine_shots.gd:579
+#: planet/sites/hub_purpose.gd:537 tools/machine_shots.gd:592
 msgid "Restored. Next: take the rocket to %s."
 msgstr "已修复。下一步：乘火箭前往 %s。"
 
@@ -1668,7 +1668,7 @@ msgid "%dh %02dm"
 msgstr "%d时%02d分"
 
 #: steam/demo_end_screen.gd:124 systems/remote_progress.gd:312 ui/globe_view.gd:758
-#: ui/upgrade_card.gd:260
+#: ui/upgrade_card.gd:265
 msgid "%d min"
 msgstr "%d 分钟"
 
@@ -3634,7 +3634,7 @@ msgstr "已建%d台  ·  空位%d"
 msgid "Water Tanks %d / %d  ·  place them from the Command view"
 msgstr "储水罐 %d / %d  ·  在指挥视图中放置"
 
-#: ui/bench_kit.gd:151 ui/upgrade_card.gd:223
+#: ui/bench_kit.gd:151 ui/upgrade_card.gd:228
 msgid "need %s"
 msgstr "还差%s"
 
@@ -5019,6 +5019,7 @@ msgid "Cost"
 msgstr "费用"
 
 #: ui/list_detail.gd:392 ui/list_detail.gd:493 ui/upgrade_card.gd:85
+#: ui/upgrade_card.gd:217
 msgid "Buy"
 msgstr "购买"
 
@@ -5054,11 +5055,11 @@ msgstr "需要   %s"
 msgid "You can buy this now!"
 msgstr "现在可以买了！"
 
-#: ui/list_detail.gd:733 ui/stations_panel.gd:88
+#: ui/list_detail.gd:733 ui/stations_panel.gd:85
 msgid "Now"
 msgstr "当前"
 
-#: ui/list_detail.gd:734 ui/stations_panel.gd:89
+#: ui/list_detail.gd:734 ui/stations_panel.gd:86
 msgid "Next"
 msgstr "下一级"
 
@@ -5768,7 +5769,7 @@ msgstr "打开研究"
 msgid "Lv %d  ·  %s%s (max)"
 msgstr "%d级  ·  %s%s（满级）"
 
-#: ui/robot_card.gd:202 ui/upgrade_card.gd:87 ui/upgrade_card.gd:216
+#: ui/robot_card.gd:202 ui/upgrade_card.gd:89 ui/upgrade_card.gd:221
 msgid "Max"
 msgstr "满级"
 
@@ -6216,39 +6217,35 @@ msgstr "字幕背景"
 msgid "A solid backdrop behind subtitle text."
 msgstr "在字幕文字后加一层实色背景。"
 
-#: ui/stations_panel.gd:80
+#: ui/stations_panel.gd:77
 msgid "Recycler route"
 msgstr "回收炉路线"
 
-#: ui/stations_panel.gd:91
+#: ui/stations_panel.gd:88
 msgid "Change"
 msgstr "更改"
 
-#: ui/stations_panel.gd:106
+#: ui/stations_panel.gd:103
 msgid "Move the Auto-baler"
 msgstr "移动自动打包机"
 
-#: ui/stations_panel.gd:107
+#: ui/stations_panel.gd:104
 msgid "It goes to where the most junk is left, so your cleaners walk less."
 msgstr "它会去垃圾剩得最多的地方，清扫机器人就能少走路。"
 
-#: ui/stations_panel.gd:176
-msgid "Built"
-msgstr "已建造"
-
-#: ui/stations_panel.gd:187 ui/telescope_panel.gd:69 ui/yard_builds_panel.gd:135
+#: ui/stations_panel.gd:183 ui/telescope_panel.gd:69 ui/yard_builds_panel.gd:135
 msgid "Free"
 msgstr "免费"
 
-#: ui/stations_panel.gd:190
+#: ui/stations_panel.gd:186
 msgid "Busy pressing a bale"
 msgstr "正在压制草捆"
 
-#: ui/stations_panel.gd:193
+#: ui/stations_panel.gd:189
 msgid "Move to frontier"
 msgstr "移到边境"
 
-#: ui/stations_panel.gd:195
+#: ui/stations_panel.gd:191
 msgid "Bales recycled %d   ·   Junk destroyed %s kg   ·   Parts %s"
 msgstr "已回收草捆 %d   ·   已销毁垃圾 %s kg   ·   零件 %s"
 
@@ -6510,39 +6507,39 @@ msgstr "0 级"
 msgid "BEST VALUE"
 msgstr "最划算"
 
-#: ui/upgrade_card.gd:180
+#: ui/upgrade_card.gd:183
 msgid "Lv %d%s"
 msgstr "%d 级%s"
 
-#: ui/upgrade_card.gd:185
+#: ui/upgrade_card.gd:188
 msgid "Build the %s first (Build tab)"
 msgstr "先建造%s（建造页签）"
 
-#: ui/upgrade_card.gd:192
+#: ui/upgrade_card.gd:195
 msgid "Requires %s"
 msgstr "需要%s"
 
-#: ui/upgrade_card.gd:196
+#: ui/upgrade_card.gd:199
 msgid "%s%s  (max)"
 msgstr "%s%s（满级）"
 
-#: ui/upgrade_card.gd:199
+#: ui/upgrade_card.gd:202
 msgid "Off  →  On"
 msgstr "关  →  开"
 
-#: ui/upgrade_card.gd:206
+#: ui/upgrade_card.gd:209
 msgid "MAX"
 msgstr "满级"
 
-#: ui/upgrade_card.gd:216
+#: ui/upgrade_card.gd:221
 msgid "Max (%d)"
 msgstr "满级（%d）"
 
-#: ui/upgrade_card.gd:223
+#: ui/upgrade_card.gd:228
 msgid "need %s · ~%s"
 msgstr "还差%s · 约%s"
 
-#: ui/upgrade_card.gd:228
+#: ui/upgrade_card.gd:233
 msgid "Where it comes from:  %s"
 msgstr "来源：  %s"
 
@@ -16706,6 +16703,9 @@ msgstr "资金耗尽时，那座龙门吊把采矿船队拆成了废铁。方舟
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了，{name}。我们把它平了。"
+
+#~ msgid "Built"
+#~ msgstr "已建造"
 
 #~ msgid "Next: base level %d"
 #~ msgstr "下一步：基地%d级"

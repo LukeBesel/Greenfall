@@ -32,7 +32,7 @@ msgstr "基本（Mk I、ティアとパーツのレア度を除く）"
 msgid "Base"
 msgstr "基本"
 
-#: autoload/Economy.gd:136 autoload/Economy.gd:138 ui/upgrade_card.gd:191
+#: autoload/Economy.gd:136 autoload/Economy.gd:138 ui/upgrade_card.gd:194
 msgid "%s Lv %d"
 msgstr "%s Lv %d"
 
@@ -823,7 +823,7 @@ msgstr "%s   %d%% きれい"
 msgid "%s   BASES %d/%d"
 msgstr "%s   基地 %d/%d"
 
-#: planet/sites/hub_purpose.gd:537 tools/machine_shots.gd:579
+#: planet/sites/hub_purpose.gd:537 tools/machine_shots.gd:592
 msgid "Restored. Next: take the rocket to %s."
 msgstr "復旧完了。次はロケットで %s へ。"
 
@@ -1668,7 +1668,7 @@ msgid "%dh %02dm"
 msgstr "%d時間%02d分"
 
 #: steam/demo_end_screen.gd:124 systems/remote_progress.gd:312 ui/globe_view.gd:758
-#: ui/upgrade_card.gd:260
+#: ui/upgrade_card.gd:265
 msgid "%d min"
 msgstr "%d 分"
 
@@ -3634,7 +3634,7 @@ msgstr "%d台  ·  空き%d"
 msgid "Water Tanks %d / %d  ·  place them from the Command view"
 msgstr "給水タンク %d / %d  ·  コマンドビューで設置"
 
-#: ui/bench_kit.gd:151 ui/upgrade_card.gd:223
+#: ui/bench_kit.gd:151 ui/upgrade_card.gd:228
 msgid "need %s"
 msgstr "あと%s"
 
@@ -5019,6 +5019,7 @@ msgid "Cost"
 msgstr "コスト"
 
 #: ui/list_detail.gd:392 ui/list_detail.gd:493 ui/upgrade_card.gd:85
+#: ui/upgrade_card.gd:217
 msgid "Buy"
 msgstr "買う"
 
@@ -5054,11 +5055,11 @@ msgstr "必要条件   %s"
 msgid "You can buy this now!"
 msgstr "いま買えるよ！"
 
-#: ui/list_detail.gd:733 ui/stations_panel.gd:88
+#: ui/list_detail.gd:733 ui/stations_panel.gd:85
 msgid "Now"
 msgstr "現在"
 
-#: ui/list_detail.gd:734 ui/stations_panel.gd:89
+#: ui/list_detail.gd:734 ui/stations_panel.gd:86
 msgid "Next"
 msgstr "次"
 
@@ -5768,7 +5769,7 @@ msgstr "研究を開く"
 msgid "Lv %d  ·  %s%s (max)"
 msgstr "Lv %d  ·  %s%s（最大）"
 
-#: ui/robot_card.gd:202 ui/upgrade_card.gd:87 ui/upgrade_card.gd:216
+#: ui/robot_card.gd:202 ui/upgrade_card.gd:89 ui/upgrade_card.gd:221
 msgid "Max"
 msgstr "最大"
 
@@ -6216,39 +6217,35 @@ msgstr "字幕の背景"
 msgid "A solid backdrop behind subtitle text."
 msgstr "字幕テキストの後ろに不透明な背景を表示します。"
 
-#: ui/stations_panel.gd:80
+#: ui/stations_panel.gd:77
 msgid "Recycler route"
 msgstr "リサイクラーの振り分け"
 
-#: ui/stations_panel.gd:91
+#: ui/stations_panel.gd:88
 msgid "Change"
 msgstr "変更"
 
-#: ui/stations_panel.gd:106
+#: ui/stations_panel.gd:103
 msgid "Move the Auto-baler"
 msgstr "オートベーラーを移す"
 
-#: ui/stations_panel.gd:107
+#: ui/stations_panel.gd:104
 msgid "It goes to where the most junk is left, so your cleaners walk less."
 msgstr "ガラクタがいちばん多く残る場所へ移すので、掃除ロボットの移動が減ります。"
 
-#: ui/stations_panel.gd:176
-msgid "Built"
-msgstr "建設済み"
-
-#: ui/stations_panel.gd:187 ui/telescope_panel.gd:69 ui/yard_builds_panel.gd:135
+#: ui/stations_panel.gd:183 ui/telescope_panel.gd:69 ui/yard_builds_panel.gd:135
 msgid "Free"
 msgstr "無料"
 
-#: ui/stations_panel.gd:190
+#: ui/stations_panel.gd:186
 msgid "Busy pressing a bale"
 msgstr "ベールを圧縮中"
 
-#: ui/stations_panel.gd:193
+#: ui/stations_panel.gd:189
 msgid "Move to frontier"
 msgstr "辺境へ移す"
 
-#: ui/stations_panel.gd:195
+#: ui/stations_panel.gd:191
 msgid "Bales recycled %d   ·   Junk destroyed %s kg   ·   Parts %s"
 msgstr "リサイクルしたベール %d   ·   破壊したガラクタ %s kg   ·   パーツ %s"
 
@@ -6510,39 +6507,39 @@ msgstr "Lv 0"
 msgid "BEST VALUE"
 msgstr "お得"
 
-#: ui/upgrade_card.gd:180
+#: ui/upgrade_card.gd:183
 msgid "Lv %d%s"
 msgstr "Lv %d%s"
 
-#: ui/upgrade_card.gd:185
+#: ui/upgrade_card.gd:188
 msgid "Build the %s first (Build tab)"
 msgstr "先に%sを建てよう（建設タブ）"
 
-#: ui/upgrade_card.gd:192
+#: ui/upgrade_card.gd:195
 msgid "Requires %s"
 msgstr "%s が必要"
 
-#: ui/upgrade_card.gd:196
+#: ui/upgrade_card.gd:199
 msgid "%s%s  (max)"
 msgstr "%s%s（最大）"
 
-#: ui/upgrade_card.gd:199
+#: ui/upgrade_card.gd:202
 msgid "Off  →  On"
 msgstr "オフ  →  オン"
 
-#: ui/upgrade_card.gd:206
+#: ui/upgrade_card.gd:209
 msgid "MAX"
 msgstr "最大"
 
-#: ui/upgrade_card.gd:216
+#: ui/upgrade_card.gd:221
 msgid "Max (%d)"
 msgstr "最大（%d）"
 
-#: ui/upgrade_card.gd:223
+#: ui/upgrade_card.gd:228
 msgid "need %s · ~%s"
 msgstr "あと%s · 約%s"
 
-#: ui/upgrade_card.gd:228
+#: ui/upgrade_card.gd:233
 msgid "Where it comes from:  %s"
 msgstr "入手方法：  %s"
 
@@ -16706,6 +16703,9 @@ msgstr "あのガントリーは、お金が尽きたとき採掘船団をスク
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いている。帳簿は閉じたわ、{name}。私たちで収支を合わせた。"
+
+#~ msgid "Built"
+#~ msgstr "建設済み"
 
 #~ msgid "Next: base level %d"
 #~ msgstr "次：基地レベル%d"

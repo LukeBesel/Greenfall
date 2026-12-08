@@ -4,7 +4,7 @@ extends VBoxContainer
 ## workbench Build tab's "Bale stations" row (ui/bench_lists.gd, Machines). Building one lives in
 ## the Build list itself; this only shows once one stands. [machines2] The MachineKit detail
 ## skeleton (docs/MACHINE_SCREENS.md):
-##   - what stands: one line per machine, its name, the first sentence of what it does, BUILT;
+##   - what stands: one line per machine, its name and the first sentence of what it does;
 ##     under them one muted line of totals (bales recycled, junk destroyed, parts);
 ##   - Recycler route: Now → Next and a quiet Change button (only with the recycler and the feeder);
 ##   - Auto-baler: one sentence, the fee, and the screen's one amber button "Move to frontier",
@@ -14,7 +14,7 @@ extends VBoxContainer
 
 const IDS: Array[String] = ["conveyor", "auto_baler", "recycler"]
 
-var _rows: Dictionary = {}  # id -> {"row": HBoxContainer, "name": Label, "desc": Label, "tag": Label}
+var _rows: Dictionary = {}  # id -> {"row": HBoxContainer, "name": Label, "desc": Label}
 var _route_box: VBoxContainer
 var _route_now: Label
 var _route_next: Label
@@ -44,7 +44,7 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	add_theme_constant_override("separation", 12)
+	add_theme_constant_override("separation", 10)
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	# What stands.
 	var list := VBoxContainer.new()
@@ -55,7 +55,7 @@ func _ready() -> void:
 		row.add_theme_constant_override("separation", 12)
 		list.add_child(row)
 		var nm: Label = MachineKit.heading("", 17)
-		nm.custom_minimum_size.x = 150
+		nm.custom_minimum_size.x = 140
 		nm.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 		row.add_child(nm)
 		var ds: Label = MachineKit.text("", 14, MachineKit.MUTED)
@@ -64,10 +64,7 @@ func _ready() -> void:
 		ds.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		ds.custom_minimum_size.x = 120
 		row.add_child(ds)
-		var tag: Label = MachineKit.tag("", MachineKit.OLIVE)
-		tag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		row.add_child(tag)
-		_rows[id] = {"row": row, "name": nm, "desc": ds, "tag": tag}
+		_rows[id] = {"row": row, "name": nm, "desc": ds}  # only built ones show: the list row says DONE
 	# What they have done so far.
 	_stats = MachineKit.text("", 14, MachineKit.MUTED)
 	_stats.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -173,7 +170,6 @@ func refresh() -> void:
 		(r["row"] as Control).visible = s.built(id)
 		(r["name"] as Label).text = tr(str(d.get("name", id)))
 		(r["desc"] as Label).text = first_sentence(tr(str(d.get("desc", ""))))
-		(r["tag"] as Label).text = tr("Built").to_upper()
 	# Route: only with the recycler and the feeder.
 	_route_box.visible = s.recycler != null and s.conveyor != null
 	if _route_box.visible:
