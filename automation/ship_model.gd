@@ -37,12 +37,21 @@ const HATCH_Y: float = 1.5
 const SQUAT_REST: float = 0.035
 const SQUAT_HANG: float = -0.03
 const SQUAT_MAX: float = 0.085
+## [pieces] The rocket pieces Lumi hunts town by town, each fitted visibly to the hull
+## (art/ship_pieces/ship_pieces.gd builds them), and the hull's condition after the failed first hop.
+const PIECES: Array[String] = ["thrusters", "plates", "cell", "fuel", "chart"]
+const COND_SOUND: int = 0
+const COND_WRECK: int = 1
+const COND_PATCHED: int = 2
 
 static var _parts: Dictionary = {}
 static var _subs: Dictionary = {}  # part -> its moving pieces' names
 static var _pts: Dictionary = {}
 
 var tier: int = 1
+## [pieces] Fitted pieces (ids from PIECES) and the hull's condition (COND_*); set them with set_look().
+var pieces: PackedStringArray = PackedStringArray()
+var condition: int = COND_SOUND
 var plume: RocketPlume
 ## The canopy hinge (opens for boarding); kept under the old name for callers.
 var hatch: Node3D
@@ -84,6 +93,9 @@ var _squat_v: float = 0.0
 var _squat_shown: float = 0.0
 var _wake: float = 0.0
 var _glow_col: Color = GLOW
+var _piece_nodes: Dictionary = {}  # id -> Node3D holding that piece's meshes
+var _leg_bias: Dictionary = {}  # leg pivot -> extra fold (a wreck's collapsed gear)
+var _canopy_bias: Vector3 = Vector3.ZERO  # a wreck's canopy, popped and skewed
 
 
 static func _load() -> void:
@@ -207,6 +219,11 @@ func build(p_tier: int) -> void:
 	_build_marks()
 	_build_engines(want)
 	_build_tier_extras()
+	_piece_nodes.clear()
+	_leg_bias.clear()
+	_canopy_bias = Vector3.ZERO
+	if condition != COND_SOUND or not pieces.is_empty():
+		ShipPieces.dress(self)
 	if tier >= 7:
 		_build_banners()
 	if ground_lights:
@@ -547,6 +564,20 @@ func _build_banners() -> void:
 			_banners.append(mi)
 
 
+## [pieces] Sets the tier, the fitted pieces and the condition together and rebuilds.
+func set_look(p_tier: int, p_pieces: PackedStringArray, p_condition: int) -> void:
+	pieces = p_pieces.duplicate()
+	condition = clampi(p_condition, COND_SOUND, COND_PATCHED)
+	build(p_tier)
+
+
+## [pieces] The Node3D holding every mesh of a fitted piece (null when it is not fitted). Its
+## transform after build() is its rest pose: the piece's centre on the hull, scale 1.
+func piece_node(id: String) -> Node3D:
+	var n: Variant = _piece_nodes.get(id)
+	return n as Node3D if is_instance_valid(n) else null
+
+
 ## 0..1 extra brightness on the glow parts (charging before take-off).
 func set_charge(c: float) -> void:
 	_charge = c
@@ -557,6 +588,8 @@ func set_legs(k: float) -> void:
 	_legs_k = k
 	for leg: Node3D in _legs:
 		var a: float = (1.0 - k) * float(leg.get_meta("angle", 1.45))
+		if _leg_bias.has(leg):  # a wreck's gear stays where the crash bent it
+			a = float(_leg_bias[leg])
 		if int(leg.get_meta("axis", 0)) == 2:
 			leg.rotation.z = a
 		else:
@@ -567,7 +600,7 @@ func set_legs(k: float) -> void:
 func set_canopy(k: float) -> void:
 	_canopy_k = k
 	if hatch:
-		hatch.rotation.x = -k * 0.95
+		hatch.rotation = Vector3(-k * 0.95, 0.0, 0.0) + _canopy_bias
 
 
 ## 0..1: VTOL lift engines.
