@@ -942,7 +942,7 @@ func _duck_hint() -> String:
 	for sid: String in Designs.ids():  # [skins]
 		if not (sid in have) and PatchModel.VARIANTS.has(sid):
 			return tr("The duck squeaks a secret: \"%s\" unlocks the %s design.") % [Designs.unlock_text(sid), tr(str(PatchModel.VARIANTS[sid]["name"]))]
-	return tr("The duck has taught you everything it knows. Quack.")
+	return tr("The duck has taught you everything it knows.")
 
 
 func _play_jukebox() -> void:
@@ -1184,4 +1184,4 @@ func found(id: String) -> void:
 				w.say("egg_found", 1.0, true))
 	if found_count() == defs.size():
 		get_tree().create_timer(6.0, false).timeout.connect(func() -> void:
-			EventBus.toast.emit(tr("Every curiosity on the list, found. Lumi's collection compartment is very full of memories."), "story"))
+			EventBus.toast.emit(tr("Every curiosity on the list is found."), "story"))

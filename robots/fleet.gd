@@ -245,7 +245,7 @@ func upgrade_tier(type_id: String) -> bool:
 			r.rebuild_visual()
 			Vfx.burst("big_sparkle", r.global_position + Vector3(0, 0.6, 0), Color(0.5, 0.9, 1.0) if t >= 2 else Color(1.0, 0.8, 0.4))
 	Audio.play("fanfare", 1.0, -6.0)
-	EventBus.toast.emit(tr("%s fleet upgraded to %s.") % [tr(str(Economy.robots[type_id]["name"])), Economy.tier_name(t)], "story")
+	EventBus.toast.emit(tr("Every %s is now %s.") % [tr(str(Economy.robots[type_id]["name"])), Economy.tier_name(t)], "story")
 	return true
 
 
