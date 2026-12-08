@@ -794,7 +794,7 @@ func _build_stats() -> Control:
 	for t: String in Economy.junk_ids:
 		junk_rows.append([Color.html(str(Economy.junk_types[t].get("cube_color", "#888888"))).lightened(0.25), tr(str(Economy.junk_types[t].get("name", t))), _kg(Codex.junk_kg(t))])
 	junk_rows.append([UITheme.GOLD, tr("Total"), _kg(Codex.junk_kg("*"))])
-	var first: Control = _stat_card(grid, tr("Junk removed"), tr("by type"), junk_rows)
+	var first: Control = _stat_card(grid, tr("Trash removed"), tr("by type"), junk_rows)
 	_stat_card(grid, tr("Cleaning"), "", [
 		[UITheme.GOLD, tr("Hexes cleaned"), _int(st.get("hexes_cleaned", 0))],
 		[UITheme.GREEN, tr("Hexes restored"), _int(st.get("hexes_restored", 0))],
@@ -826,7 +826,7 @@ func _build_stats() -> Control:
 		[Color(0.45, 0.8, 1.0), tr("Field notes logged"), _int(st.get("data_earned", 0))],
 		[Color(0.45, 0.8, 1.0), tr("Research done"), "%d / %d" % [Research.finished_count() if not OnePlanet.on() else Research.shown_done(), Research.shown_ids().size()]],
 		[UITheme.GOLD, tr("Achievements"), "%d / %d" % [Achievements.shown_unlocked_count(), Achievements.shown_defs().size()]],
-		[UITheme.CREAM, tr("Best hub level"), str(Achievements.best_hub_level())],
+		[UITheme.CREAM, tr("Best base level"), str(Achievements.best_hub_level())],
 	])
 	return first
 

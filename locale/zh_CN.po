@@ -68,9 +68,9 @@ msgstr "向左"
 msgid "Move right"
 msgstr "向右"
 
-#: autoload/Settings.gd:17
-msgid "Scoop junk"
-msgstr "铲废料"
+#: autoload/Settings.gd:17 data/goals.json:goals[scoop_15].short
+msgid "Pick up trash"
+msgstr "捡垃圾"
 
 #: autoload/Settings.gd:17
 msgid "Make a bale"
@@ -104,9 +104,9 @@ msgstr "升级"
 msgid "Command view"
 msgstr "指挥视图"
 
-#: autoload/Settings.gd:19
-msgid "Globe map"
-msgstr "星球地图"
+#: autoload/Settings.gd:19 ui/globe_view.gd:197
+msgid "Map"
+msgstr "地图"
 
 #: autoload/Settings.gd:20
 msgid "Lens view"
@@ -273,8 +273,8 @@ msgid "Locked. Upgrade your base to level %d to build the launch pad."
 msgstr "未解锁。把基地升到 %d 级来建造发射台。"
 
 #: automation/hub.gd:87
-msgid "No shuttle yet. Build it at the workbench when WREN finds a place to fly to."
-msgstr "还没有穿梭机。等 WREN 找到要去的地方，就在工作台建造它。"
+msgid "No rocket yet. WREN will tell you where to build one."
+msgstr "还没有火箭。WREN 会告诉你在哪里建造。"
 
 #: automation/hub.gd:170
 msgid "Base upgraded: %s."
@@ -313,8 +313,8 @@ msgid "Already repaired."
 msgstr "已经修好了。"
 
 #: automation/outposts.gd:375
-msgid "Clear the junk around it first (%d%% of %d%%)."
-msgstr "先清理周围的废料（%d%% / %d%%）。"
+msgid "Clear the trash around it first (%d%% of %d%%)."
+msgstr "先清理周围的垃圾（%d%% / %d%%）。"
 
 #: automation/outposts.gd:377 automation/outposts.gd:392 automation/stations.gd:131
 #: systems/camp/hub_builds.gd:73 ui/refuse.gd:12
@@ -570,83 +570,83 @@ msgstr "%s 三座边境基地全部达到 5 级（%d）"
 msgid "%s Every frontier %d%% Growing or better (lowest %d%%)"
 msgstr "%s 每片边境 %d%% 达到生长中或更好（最低 %d%%）"
 
-#: planet/future_layer.gd:32
+#: planet/future_layer.gd:52
 msgid "GROW TOGETHER"
 msgstr "一起成长"
 
-#: planet/future_layer.gd:32
+#: planet/future_layer.gd:52
 msgid "THANK YOU, PATCH"
 msgstr "谢谢你，PATCH"
 
-#: planet/future_layer.gd:32
+#: planet/future_layer.gd:52
 msgid "EVERY SEED COUNTS"
 msgstr "每颗种子都重要"
 
-#: planet/future_layer.gd:32
+#: planet/future_layer.gd:52
 msgid "TOMORROW IS GROWING"
 msgstr "明天正在生长"
 
-#: planet/future_layer.gd:33
+#: planet/future_layer.gd:53
 msgid "HELLO, NEIGHBOR!"
 msgstr "你好，邻居！"
 
-#: planet/future_layer.gd:33
+#: planet/future_layer.gd:53
 msgid "CLEAN AIR TODAY  98%"
 msgstr "今日空气清新度  98%"
 
-#: planet/future_layer.gd:33
+#: planet/future_layer.gd:53
 msgid "FRESH SPROUTS DAILY"
 msgstr "每日新鲜嫩芽"
 
-#: planet/future_layer.gd:33
+#: planet/future_layer.gd:53
 msgid "SOLAR GRID  100%"
 msgstr "太阳能电网  100%"
 
-#: planet/future_layer.gd:34
+#: planet/future_layer.gd:54
 msgid "OPEN SKY  OPEN HEARTS"
 msgstr "天空敞开  心扉敞开"
 
-#: planet/future_layer.gd:34
+#: planet/future_layer.gd:54
 msgid "WATER IS LIFE"
 msgstr "水就是生命"
 
-#: planet/future_layer.gd:34
+#: planet/future_layer.gd:54
 msgid "NEXT GLIDER  2 MIN"
 msgstr "下一班滑翔机  2 分钟"
 
-#: planet/future_layer.gd:34
+#: planet/future_layer.gd:54
 msgid "BUILT BY HANDS & BOTS"
 msgstr "人与机器人共建"
 
-#: planet/future_layer.gd:39
+#: planet/future_layer.gd:59
 msgid "WELCOME TO THE NEW GREENFALL"
 msgstr "欢迎来到新 GREENFALL"
 
-#: planet/future_layer.gd:39
+#: planet/future_layer.gd:59
 msgid "THE CITY IS BREATHING AGAIN"
 msgstr "城市重新呼吸"
 
-#: planet/future_layer.gd:39
+#: planet/future_layer.gd:59
 msgid "PLANT SOMETHING TODAY"
 msgstr "今天种点什么吧"
 
-#: planet/future_layer.gd:40
+#: planet/future_layer.gd:60
 msgid "SKYWAY OPEN  ALL ABOARD"
 msgstr "空中轨道开放  请上车"
 
-#: planet/future_layer.gd:40
+#: planet/future_layer.gd:60
 msgid "TOGETHER WE BLOOM"
 msgstr "一起绽放"
 
-#: planet/future_layer.gd:40
+#: planet/future_layer.gd:60
 msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  生命"
 
-#: planet/orbit_layers.gd:183 planet/sites/orbit_sites.gd:274 robots/sphere/command_overlay.gd:195
+#: planet/orbit_layers.gd:185 planet/sites/orbit_sites.gd:274 robots/sphere/command_overlay.gd:195
 msgid "Base %d"
 msgstr "基地 %d"
 
-#: planet/orbit_layers.gd:199
+#: planet/orbit_layers.gd:201
 msgid "Press  {open_globe}  to see how much of the planet is clean"
 msgstr "按  {open_globe}  看看星球有多少已经干净"
 
@@ -690,7 +690,7 @@ msgstr "建造它需要 %s。"
 msgid "Built: %s. It is this base's own."
 msgstr "建好了：%s。它属于这座基地。"
 
-#: planet/sites/hub_hop.gd:66
+#: planet/sites/hub_hop.gd:93
 msgid "{interact}  skip"
 msgstr "{interact}  跳过"
 
@@ -795,8 +795,8 @@ msgid "Waking the %s needs %s."
 msgstr "唤醒（%s）需要 %s。"
 
 #: planet/sites/hub_purpose.gd:366
-msgid "%s is awake. %s keeps cleaning when you fly on."
-msgstr "%s 醒来了。你飞走以后，%s 会继续清理。"
+msgid "%s is awake. %s keeps cleaning when you move on."
+msgstr "%s 醒来了。你离开以后，%s 会继续清理。"
 
 #: planet/sites/hub_purpose.gd:400
 msgid "%s grows: level %d."
@@ -1476,8 +1476,8 @@ msgid "Watering the plants."
 msgstr "正在给植物浇水。"
 
 #: robots/sphere/crew_talk.gd:21
-msgid "Skimming junk off the lake."
-msgstr "正在打捞湖面的垃圾。"
+msgid "Skimming trash off the lake."
+msgstr "正在撇去湖面的垃圾。"
 
 #: robots/sphere/crew_talk.gd:23
 msgid "No dirty ground left around this base."
@@ -1508,8 +1508,8 @@ msgid "No water nearby to fill my tank."
 msgstr "附近没有水可以加满水箱。"
 
 #: robots/sphere/crew_talk.gd:30
-msgid "No junk on the lakes here."
-msgstr "这里的湖面上没有垃圾。"
+msgid "No trash on the lakes here."
+msgstr "这里的湖上没有垃圾。"
 
 #: robots/sphere/crew_talk.gd:31
 msgid "I can't find a way there. Trying another spot."
@@ -1536,7 +1536,7 @@ msgid "Carrying bales home."
 msgstr "正在把捆包运回去。"
 
 #: robots/sphere/crew_talk.gd:101
-msgid "Tipping junk into the baler."
+msgid "Tipping trash into the baler."
 msgstr "正在把垃圾倒进打包机。"
 
 #: robots/sphere/crew_talk.gd:103
@@ -1595,27 +1595,27 @@ msgstr "走到发射台上的火箭旁，按 [%s] 选择要飞去的地方。"
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "能量电池充能中：%s。火箭升级能让它们充得更快。"
 
-#: scenes/slice_orbit.gd:436
+#: scenes/slice_orbit.gd:437
 msgid "HEX CLEAN!  +%s"
 msgstr "六角格清理完毕！  +%s"
 
-#: scenes/slice_orbit.gd:452
+#: scenes/slice_orbit.gd:453
 msgid "Milestone: %d hexes clean!"
 msgstr "里程碑：%d 个六角格已清理！"
 
-#: scenes/slice_orbit.gd:530 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:569
+#: scenes/slice_orbit.gd:531 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:569
 msgid "E   Fix the workbench"
 msgstr "E   修理工作台"
 
-#: scenes/slice_orbit.gd:530 systems/camp/camp.gd:205
+#: scenes/slice_orbit.gd:531 systems/camp/camp.gd:205
 msgid "E   Open the workbench"
 msgstr "E   打开工作台"
 
-#: scenes/slice_orbit.gd:1088
+#: scenes/slice_orbit.gd:1089
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "升级需要工作台。回基地去吧。"
 
-#: scenes/slice_orbit.gd:1188 systems/camp/camp.gd:252
+#: scenes/slice_orbit.gd:1189 systems/camp/camp.gd:252
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "工作台修好了！在它旁边按 %s 购买升级。"
 
@@ -1721,8 +1721,8 @@ msgid "Bloom Core  25%"
 msgstr "绽放核心  25%"
 
 #: story/core_charge.gd:274
-msgid "There. The relay just locked on. Lumi, I can hear you properly now. Clear as the old days."
-msgstr "好了。中继刚刚锁定。Lumi，我终于能好好听见你了。清楚得像从前一样。"
+msgid "There. The signal just locked on. Lumi, I can hear you properly now. Clear as the old days."
+msgstr "好了。信号刚刚锁定。Lumi，我终于能好好听见你了。清楚得像从前一样。"
 
 #: story/core_charge.gd:294
 msgid "A memory  ·  the garden deck of the Cradle"
@@ -2124,7 +2124,7 @@ msgid "Your chest is full. Bring it to the bin."
 msgstr "你的胸舱满了。带到垃圾桶去。"
 
 #: story/objectives.gd:1782 story/objectives.gd:1814
-msgid "Too heavy. Upgrade Lift at the bench."
+msgid "Too heavy. Upgrade Lift at the workbench."
 msgstr "太重了。去工作台升级举升力。"
 
 #: story/objectives.gd:1793
@@ -2156,8 +2156,8 @@ msgid "Carry your bale to the scale by the bin."
 msgstr "把捆包搬到垃圾桶旁边的秤上。"
 
 #: story/objectives.gd:1820 ui/list_detail.gd:789
-msgid "Dig up parts and salvage junk to get them."
-msgstr "挖出零件、拆解废料就能得到。"
+msgid "Dig up parts and pick up trash to get them."
+msgstr "挖出零件、捡起垃圾，就能获得零件。"
 
 #: story/objectives.gd:1829
 msgid "The rocket waits on the pad. Home is first on its list."
@@ -2200,12 +2200,12 @@ msgid "The tower needs %s."
 msgstr "信号塔需要 %s。"
 
 #: story/signal_tower.gd:135
-msgid "Relay signal %d%%. WREN can reach you."
-msgstr "中继信号 %d%%。WREN 能联系到你了。"
+msgid "Signal %d%%. WREN can reach you."
+msgstr "信号 %d%%。WREN 能联系上你了。"
 
 #: story/signal_tower.gd:135
-msgid "Relay signal %d%%. WREN comes through clearer."
-msgstr "中继信号 %d%%。WREN 的声音更清楚了。"
+msgid "Signal %d%%. WREN comes through clearer."
+msgstr "信号 %d%%。WREN 的声音更清楚了。"
 
 #: story/story_pause.gd:30
 msgid "Paused"
@@ -2232,8 +2232,8 @@ msgid "Space  pause   ·   Esc  skip"
 msgstr "空格  暂停   ·   Esc  跳过"
 
 #: story/tutorial.gd:10
-msgid "Fix the Settlers' old bench: press  {interact}"
-msgstr "修理定居者的旧工作台：按  {interact}"
+msgid "Fix the old workbench: press  {interact}"
+msgstr "修理旧工作台：按  {interact}"
 
 #: story/tutorial.gd:11
 msgid "Pick up trash: hold  {scoop}"
@@ -2244,7 +2244,7 @@ msgid "Bring your chest to the trash bin"
 msgstr "把胸舱带到垃圾桶"
 
 #: story/tutorial.gd:13 data/goals.json:goals[upgrade_1].text
-msgid "Buy an upgrade at the bench"
+msgid "Buy an upgrade at the workbench"
 msgstr "在工作台购买一项升级"
 
 #: story/tutorial.gd:19
@@ -2444,8 +2444,8 @@ msgid "New at the workbench: the Requests board. Small jobs, real rewards."
 msgstr "工作台新功能：委托板。小活儿，真奖励。"
 
 #: systems/contracts.gd:347
-msgid "The relay's strong enough now to hear the Cradle's old work orders. They're on the Requests board at the workbench."
-msgstr "中继信号终于强到能收到摇篮号的旧工作单了。它们在工作台的委托板上。"
+msgid "The signal's strong enough now to hear the Cradle's old work orders."
+msgstr "信号已经够强，能听到 Cradle号以前的工作指令了。"
 
 #: systems/contracts.gd:432
 msgid "Request done: %s."
@@ -2891,7 +2891,7 @@ msgid "Low"
 msgstr "低"
 
 #: systems/quality_detect.gd:139 ui/settings_panel.gd:261 ui/settings_panel.gd:365
-#: ui/settings_panel.gd:651
+#: ui/settings_panel.gd:653
 msgid "Medium"
 msgstr "中"
 
@@ -3096,7 +3096,7 @@ msgid "%s spotted something green and lucky: a Lucky Clover!"
 msgstr "%s 发现了一样又绿又幸运的东西：幸运草！"
 
 #: systems/robot_builder.gd:572
-msgid "%s spotted a Settler Fragment glinting in the junk: +%d parts."
+msgid "%s spotted a Settler Fragment glinting in the trash: +%d parts."
 msgstr "%s 在垃圾里发现了一块闪光的定居者碎片：+%d 零件。"
 
 #: systems/robot_builder.gd:579
@@ -3178,8 +3178,8 @@ msgid "Trash bin, level %d of %d"
 msgstr "垃圾桶，%d / %d级"
 
 #: systems/camp/hub_builds.gd:150
-msgid "WREN can only reach you through the relay. Each tier makes her clearer."
-msgstr "WREN 只能通过中继联系你。每升一级她的声音更清晰。"
+msgid "WREN can only reach you through the signal tower. Each tier makes her clearer."
+msgstr "WREN 只能通过信号塔联系你。每升一级，她的声音就更清楚。"
 
 #: systems/camp/hub_builds.gd:154
 msgid "Tier %d of %d"
@@ -3403,8 +3403,8 @@ msgid "Glim"
 msgstr "Glim"
 
 #: systems/glim/glim.gd:14
-msgid "Find the little lantern bot in the junk"
-msgstr "在垃圾堆里找到那个小灯笼机器人"
+msgid "Find the little lantern robot in the trash"
+msgstr "在垃圾里找到小灯笼机器人"
 
 #: systems/glim/glim_director.gd:248
 msgid "Glim! He held on to your pod the whole way down, just to stay with you. Welcome back, little light."
@@ -3415,15 +3415,15 @@ msgid "Glim blinks awake. He held on to the pod the whole way down, just to stay
 msgstr "Glim 眨眨眼醒了。他一路紧紧抓着逃生舱掉下来，只为了陪着 Lumi。"
 
 #: systems/glim/glim_director.gd:268 systems/glim/glim_director.gd:292
-msgid "Tap %s: Glim scans your hex for junk you missed. Hold %s for his upgrades."
+msgid "Tap %s: Glim scans your hex for trash you missed. Hold %s for his upgrades."
 msgstr "轻按 %s：Glim 会扫描你所在的六角格，找出漏掉的垃圾。长按 %s 查看他的升级。"
 
 #: systems/glim/glim_director.gd:288
-msgid "A little lantern bot flickers awake in the junk beside you: Glim! He'll light the way at night."
-msgstr "你身旁的垃圾堆里，一个小灯笼机器人闪着光醒来了：Glim！夜里他会为你照路。"
+msgid "A little lantern robot flickers awake in the trash beside you: Glim! He'll light the way at night."
+msgstr "你身边的垃圾里，一个小灯笼机器人闪烁着醒来：Glim！夜里他会为你照路。"
 
 #: systems/glim/glim_director.gd:290
-msgid "Something in the junk blinks back at you: Glim, a little lantern bot! He'll light the way at night."
+msgid "Something in the trash blinks back at you: Glim, a little lantern robot! He'll light the way at night."
 msgstr "垃圾堆里有什么在朝你眨眼：Glim，一个小灯笼机器人！夜里他会为你照路。"
 
 #: systems/glim/glim_director.gd:347
@@ -3456,12 +3456,12 @@ msgid "Rename"
 msgstr "重命名"
 
 #: tools/title_walk.gd:70 tools/title_walk.gd:72 tools/title_walk.gd:77
-#: tools/title_walk.gd:78 ui/profile_picker.gd:117 ui/profile_picker.gd:239
+#: tools/title_walk.gd:78 ui/profile_picker.gd:117 ui/profile_picker.gd:240
 msgid "Delete"
 msgstr "删除"
 
 #: tools/title_walk.gd:75 tools/title_walk.gd:84 ui/lumi_builder.gd:191
-#: ui/profile_picker.gd:258 ui/profile_picker.gd:275
+#: ui/profile_picker.gd:259 ui/profile_picker.gd:276
 msgid "Cancel"
 msgstr "取消"
 
@@ -3469,7 +3469,7 @@ msgstr "取消"
 msgid "Play"
 msgstr "开始游戏"
 
-#: tools/title_walk.gd:87 ui/profile_picker.gd:219
+#: tools/title_walk.gd:87 ui/profile_picker.gd:220
 msgid "Erase and start"
 msgstr "删除并开始"
 
@@ -3616,7 +3616,7 @@ msgstr "初始配置：只有 Lumi。传家宝会添加更多。"
 msgid "Starting kit: %s"
 msgstr "初始配置：%s"
 
-#: ui/ark_bridge.gd:303 ui/settings_panel.gd:632
+#: ui/ark_bridge.gd:303 ui/settings_panel.gd:634
 msgid "Full"
 msgstr "完整"
 
@@ -3659,7 +3659,7 @@ msgid "Machines"
 msgstr "机器"
 
 #: ui/bench_lists.gd:11 ui/globe_view.gd:265 ui/locker_panel.gd:250
-#: ui/upgrades_panel.gd:49
+#: ui/upgrades_panel.gd:49 data/camp.json:builds.shuttle.name
 msgid "Rocket"
 msgstr "火箭"
 
@@ -4076,8 +4076,8 @@ msgid "Total"
 msgstr "总计"
 
 #: ui/codex_screen.gd:797
-msgid "Junk removed"
-msgstr "清除的废料"
+msgid "Trash removed"
+msgstr "已清除的垃圾"
 
 #: ui/codex_screen.gd:797
 msgid "by type"
@@ -4135,7 +4135,8 @@ msgstr "开花的植物"
 msgid "Air filtered"
 msgstr "过滤的空气"
 
-#: ui/codex_screen.gd:813 data/codex.json:categories[robots].name
+#: ui/codex_screen.gd:813 ui/locker_panel.gd:248 ui/upgrades_screen.gd:15
+#: data/codex.json:categories[robots].name
 msgid "Robots"
 msgstr "机器人"
 
@@ -4180,7 +4181,7 @@ msgid "Research done"
 msgstr "完成的研究"
 
 #: ui/codex_screen.gd:829
-msgid "Best hub level"
+msgid "Best base level"
 msgstr "最高基地等级"
 
 #: ui/codex_screen.gd:880
@@ -4311,8 +4312,8 @@ msgid "Thank you for playing."
 msgstr "感谢游玩。"
 
 #: ui/credits_roll.gd:163
-msgid "Lumi is still out there, planting. The Seed Ark is open."
-msgstr "Lumi 还在外面种着花草。种子方舟已经开启。"
+msgid "Lumi is still out there, keeping Verdance green."
+msgstr "Lumi 仍在那里，守护着 Verdance 的绿色。"
 
 #: ui/design_toast.gd:58
 msgid "NEW DESIGN UNLOCKED"
@@ -4567,7 +4568,7 @@ msgid "Bot Fabricator"
 msgstr "机器人制造机"
 
 #: ui/fabricator_panel.gd:20
-msgid "Mix: how many of each it builds in turn. New robots go to the hub that needs them most."
+msgid "Mix: how many of each it builds in turn. New robots go to the base that needs them most."
 msgstr "配比：每种依次造几台。新机器人会去最需要它们的基地。"
 
 #: ui/fabricator_panel.gd:77 ui/pause_menu.gd:51
@@ -4615,7 +4616,7 @@ msgid "GLIM"
 msgstr "GLIM"
 
 #: ui/glim_panel.gd:42
-msgid "lantern bot"
+msgid "lantern robot"
 msgstr "灯笼机器人"
 
 #: ui/glim_panel.gd:72
@@ -4638,15 +4639,13 @@ msgstr "外观"
 msgid "???  %s"
 msgstr "???  %s"
 
-#: ui/globe_view.gd:197
-msgid "Survey"
-msgstr "勘测"
+#: ui/globe_view.gd:197 data/homeward.json:planets[verdance].name data/planets.json:verdance.name
+#: data/telescope.json:planets_default[verdance].name
+msgid "Verdance"
+msgstr "Verdance"
 
-#: ui/globe_view.gd:197
-msgid "Verdance  ·  seed-keeper's survey"
-msgstr "Verdance  ·  种子守护者的勘测"
-
-#: ui/globe_view.gd:223
+#: ui/globe_view.gd:223 data/codex.json:categories[junk].name data/hex_levels.json:auto_levels[0].name
+#: data/hex_levels.json:levels[0].name
 msgid "Trash"
 msgstr "垃圾"
 
@@ -4679,7 +4678,7 @@ msgid "Cities"
 msgstr "城市"
 
 #: ui/globe_view.gd:235
-msgid "Hubs"
+msgid "Bases"
 msgstr "基地"
 
 #: ui/globe_view.gd:250 ui/late_menu.gd:21
@@ -4719,16 +4718,16 @@ msgid "%s HEXES CLEAN"
 msgstr "%s 个六角格已清理"
 
 #: ui/globe_view.gd:641
-msgid "Surveyed %s ago%s"
-msgstr "%s前勘测%s"
+msgid "Updated %s ago%s"
+msgstr "%s前更新%s"
 
 #: ui/globe_view.gd:641
 msgid "   ·   OUTDATED"
 msgstr "   ·   已过时"
 
 #: ui/globe_view.gd:642
-msgid "Re-survey      %s cubes"
-msgstr "重新勘测      %s 方块"
+msgid "Update map      %s cubes"
+msgstr "更新地图      %s 方块"
 
 #: ui/globe_view.gd:653
 msgid "%d%% clean"
@@ -5126,10 +5125,6 @@ msgstr "在建造页签建好储物柜，然后在院子里打开它。"
 msgid "Style Lumi and every robot: colours, eyes, head pieces, toppers, fleet paint. New pieces unlock as you play."
 msgstr "装扮Lumi和每台机器人：颜色、眼睛、头饰、顶饰、车队涂装。新部件会在游戏中逐步解锁。"
 
-#: ui/locker_panel.gd:248 ui/upgrades_screen.gd:15
-msgid "Bots"
-msgstr "机器人"
-
 #: ui/lumi_builder.gd:111
 msgid "CHARACTER BUILDER"
 msgstr "角色编辑器"
@@ -5450,7 +5445,7 @@ msgstr "火箭飞行期间无法使用拍照模式。"
 msgid "Photo mode isn't available during a cinematic."
 msgstr "过场动画期间无法使用拍照模式。"
 
-#: ui/photo_mode.gd:361 ui/photo_mode.gd:414 ui/settings_panel.gd:425
+#: ui/photo_mode.gd:361 ui/photo_mode.gd:414 ui/settings_panel.gd:427
 msgid "Camera"
 msgstr "相机"
 
@@ -5458,7 +5453,7 @@ msgstr "相机"
 msgid "Mode"
 msgstr "模式"
 
-#: ui/photo_mode.gd:363 ui/settings_panel.gd:433
+#: ui/photo_mode.gd:363 ui/settings_panel.gd:435
 msgid "Field of view"
 msgstr "视野"
 
@@ -5495,7 +5490,7 @@ msgid "Blur"
 msgstr "模糊"
 
 #: ui/photo_mode.gd:371 ui/photo_panel.gd:243 ui/photo_panel.gd:245
-#: ui/photo_panel.gd:283 ui/settings_panel.gd:741
+#: ui/photo_panel.gd:283 ui/settings_panel.gd:743
 msgid "Off"
 msgstr "关"
 
@@ -5608,7 +5603,7 @@ msgid "Exit"
 msgstr "退出"
 
 #: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
-#: ui/settings_panel.gd:741
+#: ui/settings_panel.gd:743
 msgid "On"
 msgstr "开"
 
@@ -5660,31 +5655,31 @@ msgstr "%s  ·  位于 %s"
 msgid "Bloom %d%%"
 msgstr "复苏 %d%%"
 
-#: ui/profile_picker.gd:140
+#: ui/profile_picker.gd:141
 msgid "%s seeds"
 msgstr "%s 颗种子"
 
-#: ui/profile_picker.gd:217
+#: ui/profile_picker.gd:218
 msgid "START OVER IN %s?"
 msgstr "要在 %s 中重新开始吗？"
 
-#: ui/profile_picker.gd:218
+#: ui/profile_picker.gd:219
 msgid "Everything in this profile will be erased. The other profiles stay as they are."
 msgstr "此存档中的所有内容都将被清除。其他存档保持不变。"
 
-#: ui/profile_picker.gd:237
+#: ui/profile_picker.gd:238
 msgid "DELETE %s?"
 msgstr "要删除 %s 吗？"
 
-#: ui/profile_picker.gd:238
+#: ui/profile_picker.gd:239
 msgid "This profile's progress will be erased. This can't be undone."
 msgstr "此存档的进度将被清除。此操作无法撤销。"
 
-#: ui/profile_picker.gd:244
+#: ui/profile_picker.gd:245
 msgid "RENAME PROFILE"
 msgstr "重命名存档"
 
-#: ui/profile_picker.gd:258
+#: ui/profile_picker.gd:259
 msgid "Save"
 msgstr "保存"
 
@@ -5789,7 +5784,7 @@ msgid "Unlock with research: %s"
 msgstr "通过研究解锁：%s"
 
 #: ui/robot_card.gd:233
-msgid "%d built  ·  full: more spots with hub levels"
+msgid "%d built  ·  full: more spots with base levels"
 msgstr "已建%d台  ·  已满：基地升级可增加名额"
 
 #: ui/robot_card.gd:233
@@ -5829,8 +5824,8 @@ msgid "{ui_cancel}  close"
 msgstr "{ui_cancel}  关闭"
 
 #: ui/rocket_picker.gd:136
-msgid "No other hubs found yet."
-msgstr "还没有发现其他基地。"
+msgid "No other bases found yet."
+msgstr "还没有找到其他基地。"
 
 #: ui/rocket_picker.gd:170
 msgid "Fly"
@@ -5980,15 +5975,15 @@ msgstr "画质预设"
 msgid "Fullscreen"
 msgstr "全屏"
 
-#: ui/settings_panel.gd:265 ui/settings_panel.gd:426
+#: ui/settings_panel.gd:265 ui/settings_panel.gd:428
 msgid "Mouse sensitivity"
 msgstr "鼠标灵敏度"
 
-#: ui/settings_panel.gd:270 ui/settings_panel.gd:619
+#: ui/settings_panel.gd:270 ui/settings_panel.gd:621
 msgid "System default"
 msgstr "跟随系统"
 
-#: ui/settings_panel.gd:271 ui/settings_panel.gd:616 ui/settings_panel.gd:620
+#: ui/settings_panel.gd:271 ui/settings_panel.gd:618 ui/settings_panel.gd:622
 msgid "Language"
 msgstr "语言"
 
@@ -6016,7 +6011,7 @@ msgstr "风声和动物"
 msgid "Volume"
 msgstr "音量"
 
-#: ui/settings_panel.gd:351 ui/settings_panel.gd:629 ui/settings_panel.gd:637
+#: ui/settings_panel.gd:351 ui/settings_panel.gd:631 ui/settings_panel.gd:639
 msgid "Interface"
 msgstr "界面"
 
@@ -6076,7 +6071,7 @@ msgstr "显示"
 msgid "V-Sync"
 msgstr "垂直同步"
 
-#: ui/settings_panel.gd:391 ui/settings_panel.gd:420
+#: ui/settings_panel.gd:391 ui/settings_panel.gd:422
 msgid "Bindings"
 msgstr "按键绑定"
 
@@ -6092,139 +6087,139 @@ msgstr "键盘 / 鼠标"
 msgid "CONTROLLER"
 msgstr "手柄"
 
-#: ui/settings_panel.gd:413
+#: ui/settings_panel.gd:415
 msgid "Reset to defaults"
 msgstr "恢复默认"
 
-#: ui/settings_panel.gd:420
+#: ui/settings_panel.gd:422
 msgid "Restore every key and controller binding."
 msgstr "恢复所有键盘和手柄绑定。"
 
-#: ui/settings_panel.gd:422
+#: ui/settings_panel.gd:424
 msgid "Button prompts"
 msgstr "按键图标"
 
-#: ui/settings_panel.gd:424
+#: ui/settings_panel.gd:426
 msgid "Controller art: Automatic follows the connected pad."
 msgstr "手柄图标：“自动”会跟随已连接的手柄。"
 
-#: ui/settings_panel.gd:429
+#: ui/settings_panel.gd:431
 msgid "Stick look speed"
 msgstr "摇杆视角速度"
 
-#: ui/settings_panel.gd:432
+#: ui/settings_panel.gd:434
 msgid "Invert look Y"
 msgstr "反转 Y 轴视角"
 
-#: ui/settings_panel.gd:436
+#: ui/settings_panel.gd:438
 msgid "Mouse smoothing"
 msgstr "鼠标平滑"
 
-#: ui/settings_panel.gd:437
+#: ui/settings_panel.gd:439
 msgid "Eases mouse look over a few frames."
 msgstr "在几帧内平滑鼠标视角。"
 
-#: ui/settings_panel.gd:438
+#: ui/settings_panel.gd:440
 msgid "Scooping"
 msgstr "铲取"
 
-#: ui/settings_panel.gd:439
+#: ui/settings_panel.gd:441
 msgid "Scoop button"
 msgstr "铲取按键"
 
-#: ui/settings_panel.gd:439
+#: ui/settings_panel.gd:441
 msgid "Hold"
 msgstr "按住"
 
-#: ui/settings_panel.gd:439
+#: ui/settings_panel.gd:441
 msgid "Toggle"
 msgstr "切换"
 
-#: ui/settings_panel.gd:480
+#: ui/settings_panel.gd:482
 msgid "press a button…"
 msgstr "请按一个按钮…"
 
-#: ui/settings_panel.gd:480
+#: ui/settings_panel.gd:482
 msgid "press a key…"
 msgstr "请按一个键…"
 
-#: ui/settings_panel.gd:512
+#: ui/settings_panel.gd:514
 msgid "Conflict: %s is used by both %s and %s."
 msgstr "冲突：%s 同时被 %s 和 %s 使用。"
 
-#: ui/settings_panel.gd:624
+#: ui/settings_panel.gd:626
 msgid "Comfort"
 msgstr "舒适度"
 
-#: ui/settings_panel.gd:625
+#: ui/settings_panel.gd:627
 msgid "Camera shake"
 msgstr "镜头晃动"
 
-#: ui/settings_panel.gd:627
+#: ui/settings_panel.gd:629
 msgid "Reduced motion"
 msgstr "减少动态效果"
 
-#: ui/settings_panel.gd:628
+#: ui/settings_panel.gd:630
 msgid "Calmer camera and fewer bouncy effects."
 msgstr "更平稳的镜头，更少的弹跳效果。"
 
-#: ui/settings_panel.gd:632
+#: ui/settings_panel.gd:634
 msgid "HUD"
 msgstr "HUD"
 
-#: ui/settings_panel.gd:632
+#: ui/settings_panel.gd:634
 msgid "Minimal"
 msgstr "精简"
 
-#: ui/settings_panel.gd:632
+#: ui/settings_panel.gd:634
 msgid "Hidden"
 msgstr "隐藏"
 
-#: ui/settings_panel.gd:633
+#: ui/settings_panel.gd:635
 msgid "Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."
 msgstr "精简：几秒后淡出额外信息。隐藏：只保留提示和消息。"
 
-#: ui/settings_panel.gd:643
+#: ui/settings_panel.gd:645
 msgid "Interface scale"
 msgstr "界面缩放"
 
-#: ui/settings_panel.gd:645
+#: ui/settings_panel.gd:647
 msgid "Size of menus, HUD and subtitles."
 msgstr "菜单、HUD 和字幕的大小。"
 
-#: ui/settings_panel.gd:646
+#: ui/settings_panel.gd:648
 msgid "Colour-blind palette"
 msgstr "色盲配色"
 
-#: ui/settings_panel.gd:647
+#: ui/settings_panel.gd:649
 msgid "Okabe-Ito colours for hex progress, the hopper meter and part rarity."
 msgstr "对六角格进度、料斗计量条和零件稀有度使用 Okabe-Ito 配色。"
 
-#: ui/settings_panel.gd:648 ui/settings_panel.gd:649
+#: ui/settings_panel.gd:650 ui/settings_panel.gd:651
 msgid "Subtitles"
 msgstr "字幕"
 
-#: ui/settings_panel.gd:650
+#: ui/settings_panel.gd:652
 msgid "WREN's lines."
 msgstr "WREN 的台词。"
 
-#: ui/settings_panel.gd:651
+#: ui/settings_panel.gd:653
 msgid "Subtitle size"
 msgstr "字幕大小"
 
-#: ui/settings_panel.gd:651
+#: ui/settings_panel.gd:653
 msgid "Small"
 msgstr "小"
 
-#: ui/settings_panel.gd:651
+#: ui/settings_panel.gd:653
 msgid "Large"
 msgstr "大"
 
-#: ui/settings_panel.gd:653
+#: ui/settings_panel.gd:655
 msgid "Subtitle background"
 msgstr "字幕背景"
 
-#: ui/settings_panel.gd:654
+#: ui/settings_panel.gd:656
 msgid "A solid backdrop behind subtitle text."
 msgstr "在字幕文字后加一层实色背景。"
 
@@ -6603,8 +6598,8 @@ msgid "First Scoop"
 msgstr "第一铲"
 
 #: data/achievements.json:achievements[first_scoop].desc
-msgid "Scoop your first piece of junk."
-msgstr "铲起你的第一块废料。"
+msgid "Pick up your first piece of trash."
+msgstr "捡起你的第一件垃圾。"
 
 #: data/achievements.json:achievements[hex_1].name
 msgid "Clean Slate"
@@ -6675,8 +6670,8 @@ msgid "Pure Intentions"
 msgstr "纯粹的心意"
 
 #: data/achievements.json:achievements[pure_10].desc
-msgid "Press 10 pure bales (one kind of junk only)."
-msgstr "压制 10 个纯净捆包（只含一种废料）。"
+msgid "Press 10 pure bales (one kind of trash only)."
+msgstr "压制 10 个纯净捆包（只用一种垃圾）。"
 
 #: data/achievements.json:achievements[perfect_1].name
 msgid "Just Right"
@@ -6711,8 +6706,8 @@ msgid "Earn 1,000 cubes in total."
 msgstr "总共赚到 1,000 方块。"
 
 #: data/achievements.json:achievements[earn_100k].name
-msgid "Junk Tycoon"
-msgstr "废料大亨"
+msgid "Trash Tycoon"
+msgstr "垃圾大亨"
 
 #: data/achievements.json:achievements[earn_100k].desc
 msgid "Earn 100,000 cubes in total."
@@ -6779,16 +6774,16 @@ msgid "A Tonne of Fun"
 msgstr "一吨的快乐"
 
 #: data/achievements.json:achievements[kg_total].desc
-msgid "Clear 1,000 kg of junk."
-msgstr "清理 1,000 千克废料。"
+msgid "Clear 1,000 kg of trash."
+msgstr "清理 1,000 公斤垃圾。"
 
 #: data/achievements.json:achievements[kg_10t].name
 msgid "Ten Tonnes Lighter"
 msgstr "轻了十吨"
 
 #: data/achievements.json:achievements[kg_10t].desc
-msgid "Clear 10,000 kg of junk."
-msgstr "清理 10,000 千克废料。"
+msgid "Clear 10,000 kg of trash."
+msgstr "清理 10,000 公斤垃圾。"
 
 #: data/achievements.json:achievements[upgrade_1].name
 msgid "Tinkerer"
@@ -6955,15 +6950,15 @@ msgid "Home Improvements"
 msgstr "家居改造"
 
 #: data/achievements.json:achievements[hub_2].desc
-msgid "Upgrade the hub."
+msgid "Upgrade the base."
 msgstr "升级基地。"
 
 #: data/achievements.json:achievements[hub_5].name
-msgid "Hub Sweet Hub"
+msgid "Home Sweet Base"
 msgstr "基地甜蜜的家"
 
 #: data/achievements.json:achievements[hub_5].desc
-msgid "Reach hub level 5."
+msgid "Reach base level 5."
 msgstr "基地达到 5 级。"
 
 #: data/achievements.json:achievements[parts_10].name
@@ -7487,7 +7482,7 @@ msgid "A chunky old CD player on a crate by the fence. Plays the discs you find.
 msgstr "围栏边木箱上一台笨重的老式CD机。播放你找到的唱片。"
 
 #: data/camp.json:builds.locker.desc
-msgid "A tall steel locker by the bench. Open it to change Lumi's look, Glim's and your robots'."
+msgid "A tall steel locker by the workbench. Open it to change Lumi's look, Glim's and your robots'."
 msgstr "工作台旁的高大钢制储物柜。打开它可以更换Lumi、Glim和机器人的外观。"
 
 #: data/camp.json:builds.nursery.name
@@ -7502,20 +7497,16 @@ msgstr "一片围着矮墙、种着花坛的草坪，退休的机器人在这里
 msgid "A robot workshop of its own in the yard. Walk up to it to build robots."
 msgstr "院子里一座独立的机器人工坊。走过去就能造机器人。"
 
-#: data/camp.json:builds.shuttle.name
-msgid "Shuttle"
-msgstr "穿梭机"
-
 #: data/camp.json:builds.shuttle.desc
-msgid "A small one-seat shuttle, built on the pad. It flies Lumi to the other old bases."
-msgstr "一架单座小穿梭机，在发射台上建造。它能载 Lumi 飞往其他旧基地。"
+msgid "A small one-seat rocket. It flies Lumi between the old bases."
+msgstr "一架小小的单座火箭。它载着 Lumi 往返于各个旧基地之间。"
 
 #: data/camp.json:builds.glim.name data/objectives.json:objectives[glim].text
 msgid "Repair Glim"
 msgstr "修好 Glim"
 
 #: data/camp.json:builds.glim.desc
-msgid "The little lantern bot who held on to your pod all the way down. Patch him up and he'll follow you and light the way."
+msgid "The little lantern robot who held on to your pod all the way down. Patch him up and he'll follow you and light the way."
 msgstr "一路紧紧抓着你的逃生舱掉下来的小灯笼机器人。把他修好，他就会跟着你，为你照亮前路。"
 
 #: data/camp.json:builds.camera_bot.name
@@ -7523,12 +7514,8 @@ msgid "Blink"
 msgstr "Blink"
 
 #: data/camp.json:builds.camera_bot.desc
-msgid "A little floating camera bot with a big lens for a face. Builds once; then he follows Lumi from base to base and photo mode opens."
-msgstr "一个漂浮的小相机机器人，脸是一枚大镜头。建造一次后，他会跟着卢米走遍各个基地，拍照模式随之开启。"
-
-#: data/codex.json:categories[junk].name data/hex_levels.json:auto_levels[0].name data/hex_levels.json:levels[0].name
-msgid "Junk"
-msgstr "废料"
+msgid "A little floating camera robot with a big lens for a face. Builds once; then he follows Lumi from base to base and photo mode opens."
+msgstr "一个漂浮的小相机机器人，脸是一枚大镜头。建造一次后，他会跟着 Lumi 走遍各个基地，拍照模式随之开启。"
 
 #: data/codex.json:categories[plants].name
 msgid "Plants"
@@ -7831,8 +7818,8 @@ msgid "Research the Multibot Blueprint."
 msgstr "研究 Multibot 蓝图。"
 
 #: data/codex.json:robots.multibot.desc
-msgid "A helper that cleans or carries bales. Not the fastest at anything, but always where it is needed."
-msgstr "一个会清理或搬运垃圾块的帮手。哪样都不算最快，但总在需要它的地方。"
+msgid "A robot that cleans or carries bales. Not the fastest at anything, but always where it is needed."
+msgstr "一台会清理或搬运捆包的机器人。哪样都不算最快，但总在需要它的地方。"
 
 #: data/codex.json:robots.skimmer.hint
 msgid "Build a Skimmer."
@@ -8723,8 +8710,8 @@ msgid "PARTS"
 msgstr "零件"
 
 #: data/currencies.json:currencies[parts].desc
-msgid "Robot parts and building stock salvaged from junk, dug up with the detector, or made by the recycler. Pays for robots and their Mk tiers, base levels, stations, Locker styles, rocket stages and outpost repairs."
-msgstr "从垃圾中回收、用探测器挖出或由回收炉制造的机器人零件和建材。用于支付机器人及其 Mk 等级、基地等级、设施、储物柜外观、火箭级段和前哨维修。"
+msgid "Robot parts and building stock salvaged from trash, dug up with the detector, or made by the recycler. Pays for robots and their Mk tiers, base levels, Locker styles, rocket stages and outpost repairs."
+msgstr "从垃圾中回收、用探测器挖出或由回收炉制造的机器人零件和建材。用于支付机器人及其 Mk 等级、基地等级、储物柜外观、火箭级段和前哨维修。"
 
 #: data/decor.json:types[path].name
 msgid "Stone Path"
@@ -9952,7 +9939,7 @@ msgstr "阵雨"
 
 #: data/events.json:events[rain_shower].toast
 msgid "Rain. The clean ground greens faster while it lasts."
-msgstr ""
+msgstr "下雨了。雨停之前，干净的地面会更快变绿。"
 
 #: data/events.json:events[rain_shower].hud
 msgid "Clean ground greens faster in the rain"
@@ -10043,12 +10030,12 @@ msgid "Press %d Perfect bales"
 msgstr "压制 %d 个完美捆包"
 
 #: data/events.json:contracts.templates[pure_bales].text
-msgid "Press %d Pure bales (one junk type)"
-msgstr "压制 %d 个纯净捆包（单一废料）"
+msgid "Press %d Pure bales (one trash type)"
+msgstr "压制 %d 个纯净捆包（单一垃圾）"
 
 #: data/events.json:contracts.templates[scoop].text
-msgid "Scoop %d pieces of junk"
-msgstr "铲起 %d 块废料"
+msgid "Pick up %d pieces of trash"
+msgstr "捡起 %d 件垃圾"
 
 #: data/events.json:contracts.templates[dig_parts].text
 msgid "Dig up %d buried parts"
@@ -10639,7 +10626,7 @@ msgid "Hex Scanner"
 msgstr "六角格扫描仪"
 
 #: data/glim.json:tracks[scan].desc
-msgid "Pings the junk left in your hex. Upgrades reach the hexes around you and recharge faster."
+msgid "Pings the trash left in your hex. Upgrades reach the hexes around you and recharge faster."
 msgstr "探测你所在六角格里剩下的垃圾。升级后可覆盖周围的六角格，充能也更快。"
 
 #: data/glim.json:tracks[auto].name
@@ -10714,10 +10701,6 @@ msgstr "光环"
 msgid "Pick up 15 pieces of trash"
 msgstr "捡起 15 块垃圾"
 
-#: data/goals.json:goals[scoop_15].short
-msgid "Pick up trash"
-msgstr "捡垃圾"
-
 #: data/goals.json:goals[dump_1].text
 msgid "Empty your chest in the bin"
 msgstr "把胸舱里的垃圾倒进垃圾桶"
@@ -10790,7 +10773,7 @@ msgstr "清理 7 个六角格"
 msgid "Clean 10 hexes"
 msgstr "清理 10 个六角格"
 
-#: data/goals.json:goals[base_2].text
+#: data/goals.json:goals[base_2].text data/style_parts.json:options.head[antenna].unlock.text
 msgid "Upgrade the base to level 2"
 msgstr "将基地升到 2 级"
 
@@ -10826,7 +10809,7 @@ msgstr "清理 17 个六角格"
 msgid "Clean 20 hexes"
 msgstr "清理 20 个六角格"
 
-#: data/goals.json:goals[base_3].text
+#: data/goals.json:goals[base_3].text data/style_parts.json:swatches[mint].unlock.text
 msgid "Upgrade the base to level 3"
 msgstr "将基地升到 3 级"
 
@@ -11168,8 +11151,8 @@ msgid "Find 30 curiosities"
 msgstr "找到 30 件奇物"
 
 #: data/hex_levels.json:auto_levels[0].hint data/hex_levels.json:levels[0].hint
-msgid "Clear every piece of junk"
-msgstr "清除每一块废料"
+msgid "Pick up every piece of trash"
+msgstr "捡起所有垃圾"
 
 #: data/hex_levels.json:auto_levels[1].hint
 msgid "Grass comes back by itself"
@@ -11222,10 +11205,6 @@ msgstr "稳定"
 #: data/hex_levels.json:levels[4].hint
 msgid "Bring every plant to bloom"
 msgstr "让每株植物都开花"
-
-#: data/homeward.json:planets[verdance].name data/planets.json:verdance.name data/telescope.json:planets_default[verdance].name
-msgid "Verdance"
-msgstr "Verdance"
 
 #: data/homeward.json:planets[verdance].leave.toast
 msgid "Six bases awake, Lumi. Their robots can look after Verdance now."
@@ -11613,8 +11592,8 @@ msgstr ""
 "— T. Hale，会计部"
 
 #: data/hub.json:levels[0].desc
-msgid "An old Settler cleanup station: pipe frame, tin roof, a bench."
-msgstr "定居者留下的旧清理站：管架、铁皮屋顶、一张工作台。"
+msgid "An old Settler cleanup base: pipe frame, tin roof, a workbench."
+msgstr "定居者的旧清洁基地：管架、铁皮屋顶、一张工作台。"
 
 #: data/hub.json:levels[1].name
 msgid "Workshop"
@@ -11625,8 +11604,8 @@ msgid "Walls, a roll-up door, floodlights. Bales sell for more at a proper scale
 msgstr "墙壁、卷帘门、探照灯。在像样的磅秤上，捆包卖得更贵。"
 
 #: data/hub.json:levels[2].name
-msgid "Depot Station"
-msgstr "仓库站"
+msgid "Depot"
+msgstr "仓库"
 
 #: data/hub.json:levels[2].desc
 msgid "A second building, a radio mast and a sorting table."
@@ -11641,8 +11620,8 @@ msgid "Solar panels and a greenhouse frame. Power for bigger machines."
 msgstr "太阳能板和温室框架。为更大的机器供电。"
 
 #: data/hub.json:levels[4].name
-msgid "Garden Station"
-msgstr "花园站"
+msgid "Garden Base"
+msgstr "花园基地"
 
 #: data/hub.json:levels[4].desc
 msgid "A wind turbine, clean paint, planters, and a pad that could take a rocket."
@@ -11781,7 +11760,7 @@ msgid "Fill the bin"
 msgstr "装满垃圾桶"
 
 #: data/objectives.json:objectives[dump3].desc
-msgid "The bin turns trash into cubes. The bench builds with them."
+msgid "The bin turns trash into cubes. The workbench builds with them."
 msgstr "垃圾桶把垃圾变成方块。工作台用方块来建造。"
 
 #: data/objectives.json:objectives[dump3].lines
@@ -11797,8 +11776,8 @@ msgid "Workbench: Chest Size. Fewer trips to the bin."
 msgstr "工作台：胸舱容量。少跑几趟垃圾桶。"
 
 #: data/objectives.json:objectives[compartment].lines
-msgid "A bigger chest means fewer trips. The bench can fit one."
-msgstr "胸舱更大，就能少跑几趟。工作台可以装一个。"
+msgid "A bigger chest means fewer trips. The workbench can fit one."
+msgstr "胸舱越大，往返越少。工作台可以帮你装一个。"
 
 #: data/objectives.json:objectives[baler].text
 msgid "Save up for the Baler"
@@ -11809,8 +11788,8 @@ msgid "A tight bale wastes nothing, so it makes more cubes."
 msgstr "结实的捆包一点也不浪费，所以能变出更多方块。"
 
 #: data/objectives.json:objectives[baler].lines
-msgid "Save up for the Baler. A tight bale wastes nothing, so it makes far more cubes."
-msgstr "攒钱买打包机吧。结实的捆包一点也不浪费，能变出多得多的方块。"
+msgid "It's a big buy. Every load in the bin brings it closer."
+msgstr "这可是一笔大开销。每往垃圾桶倒一次，就离它更近一步。"
 
 #: data/objectives.json:objectives[power].text
 msgid "Sell 3 bales"
@@ -11841,7 +11820,7 @@ msgid "Build tab. He lights the dark and finds missed trash."
 msgstr "建造页签。他能照亮黑夜，还能找到漏掉的垃圾。"
 
 #: data/objectives.json:objectives[glim].lines
-msgid "Lumi... something's still holding on to your pod. Small. Lantern-shaped. Patch him up at the bench."
+msgid "Lumi... something's still holding on to your pod. Small. Lantern-shaped. Patch him up at the workbench."
 msgstr "Lumi……有个东西还抓着你的逃生舱。小小的。像个灯笼。到工作台把他修好吧。"
 
 #: data/objectives.json:objectives[hex].text
@@ -11877,8 +11856,8 @@ msgid "Press {interact} at the Bot Bay. Robots clean for you."
 msgstr "在机器人舱按 {interact}。机器人会替你清理。"
 
 #: data/objectives.json:objectives[robot].lines
-msgid "The Bot Bay hums! Walk up to it and build a helper."
-msgstr "机器人舱嗡嗡响了！走过去造一个帮手吧。"
+msgid "The Bot Bay hums! It still remembers how."
+msgstr "机器人舱嗡嗡作响！它还记得怎么做。"
 
 #: data/objectives.json:objectives[hex3].desc
 msgid "Your robot cleans on its own. Clean ground turns green."
@@ -11946,7 +11925,7 @@ msgstr "Verdance 上有六座老基地。每唤醒一座，信号就更强一些
 
 #: data/objectives.json:objectives[hub_fly_2].lines
 msgid "The next one is Garden Row, on the coast. It's a long walk. Your robots will keep this base clean."
-msgstr ""
+msgstr "下一个是花园街，在海边。路很远。你的机器人会把这个基地打扫干净。"
 
 #: data/objectives.json:objectives[hub_wake_2].text
 msgid "Wake base 2 of 6"
@@ -11981,8 +11960,8 @@ msgid "Workbench. A stronger signal lets WREN look further."
 msgstr "工作台。信号越强，WREN 就能看得越远。"
 
 #: data/objectives.json:objectives[tower2].lines
-msgid "Boost the tower. With a stronger signal I can look further for you."
-msgstr "把信号塔加强吧。信号更强，我就能帮你看得更远。"
+msgid "Every boost, I hear you a little better, Lumi."
+msgstr "每加强一次，我就能把你听得更清楚一点，Lumi。"
 
 #: data/objectives.json:objectives[research1].desc
 msgid "Workbench, Research tab. Research unlocks new robots."
@@ -11993,8 +11972,8 @@ msgid "First add the Research Desk: workbench, Upgrades tab."
 msgstr "先装上研究桌：工作台，升级标签页。"
 
 #: data/objectives.json:objectives[research1].lines
-msgid "Your bench can study now. Research unlocks new machines."
-msgstr "你的工作台现在可以研究了。研究会解锁新机器。"
+msgid "Your workbench can study now. Pick something to learn."
+msgstr "你的工作台现在可以研究了。挑一样来学吧。"
 
 #: data/objectives.json:objectives[hex20].desc
 msgid "More clean ground means more room to grow."
@@ -12532,6 +12511,10 @@ msgstr "Haul Bug 图纸"
 msgid "WREN is looking for Haul Bug plans. Keep your Scoopie busy."
 msgstr "WREN 正在找 Haul Bug 的图纸。让你的 Scoopie 多干活吧。"
 
+#: data/research.json:story_unlocks[haul_rig].line
+msgid "Your Scoopie's bales are piling up, Lumi. I found plans for a Haul Bug: it carries bales to the scale. Build one at the Bot Bay!"
+msgstr "Lumi，你的 Scoopie 压的捆包越堆越多了。我找到了 Haul Bug 的图纸：它会把捆包运到秤那里。去机器人舱造一台吧！"
+
 #: data/research.json:story_unlocks[skimmer_rig].name
 msgid "Skimmer Plans"
 msgstr "Skimmer 图纸"
@@ -12539,6 +12522,10 @@ msgstr "Skimmer 图纸"
 #: data/research.json:story_unlocks[skimmer_rig].hint
 msgid "Comes later: WREN will send Skimmer plans once the land is greening."
 msgstr "以后才有：等大地开始变绿，WREN 会发来 Skimmer 的图纸。"
+
+#: data/research.json:story_unlocks[skimmer_rig].line
+msgid "The lakes are full of floating trash. I've sent you plans for a Skimmer: it nets what floats. Build one at the Bot Bay."
+msgstr "湖里漂满了垃圾。我把 Skimmer 的图纸发给你了：它能把漂着的东西捞起来。去机器人舱造一台吧。"
 
 #: data/research.json:branches[robotics].name
 msgid "Robotics"
@@ -12605,8 +12592,8 @@ msgid "Salvage Logic"
 msgstr "回收逻辑"
 
 #: data/research.json:nodes[salvage_logic].desc
-msgid "Lumi rewrites the base's old assembly logic. The base can build a helper again: the Scoopie."
-msgstr "Lumi 重写了基地陈旧的组装逻辑。基地又能制造帮手了：Scoopie。"
+msgid "Lumi rewrites the base's old assembly logic. The base can build a robot again: the Scoopie."
+msgstr "Lumi 重写了基地陈旧的组装逻辑。基地又能制造机器人了：Scoopie。"
 
 #: data/research.json:nodes[seedling_blueprint].name
 msgid "Sorting Arms"
@@ -12637,8 +12624,8 @@ msgid "Multibot Blueprint"
 msgstr "Multibot 蓝图"
 
 #: data/research.json:nodes[multibot_blueprint].desc
-msgid "A helper that cleans or carries bales, wherever the crew is short. Jack of all trades."
-msgstr "哪个队伍缺人，它就去清理或搬运垃圾块。样样都能干。"
+msgid "A robot that cleans or carries bales, wherever the crew is short. Jack of all trades."
+msgstr "哪个队伍缺人，它就去清理或搬运捆包。样样都能干的机器人。"
 
 #: data/research.json:nodes[swarm_sync].name
 msgid "Swarm Sync"
@@ -12761,8 +12748,8 @@ msgid "Auto-Baler"
 msgstr "自动打包机"
 
 #: data/research.json:nodes[auto_baler].desc
-msgid "A hub station that presses loose junk into bales by itself."
-msgstr "一座能自己把散落废料压成捆包的基地设施。"
+msgid "A base machine that presses loose trash into bales by itself."
+msgstr "一台能自动把散落垃圾压成捆包的基地机器。"
 
 #: data/research.json:nodes[haul_routes].name
 msgid "Haul Routes"
@@ -12785,8 +12772,8 @@ msgid "Rocket Cargo"
 msgstr "火箭货运"
 
 #: data/research.json:nodes[rocket_cargo].desc
-msgid "Cargo pods for the rocket. Hubs can trade with each other."
-msgstr "火箭用的货运舱。基地之间可以互相交易。"
+msgid "Cargo pods for the rocket. Bases can trade with each other."
+msgstr "火箭用的货舱。基地之间可以互相交易。"
 
 #: data/research.json:nodes[observatory].name
 msgid "Observatory Optics"
@@ -13185,8 +13172,8 @@ msgid "Scoopie"
 msgstr "Scoopie"
 
 #: data/robots.json:types[scoopie].desc
-msgid "Small cleaner. Picks junk in its hex and leaves bales behind."
-msgstr "小型清洁机器人。捡起所在六角格的废料，并留下捆包。"
+msgid "Small cleaner. Picks up the trash in its hex and leaves bales behind."
+msgstr "小型清洁工。捡起所在六角格的垃圾，留下捆包。"
 
 #: data/robots.json:types[scoopie].upgrades[0].name data/robots.json:types[haulbug].upgrades[0].name data/robots.json:types[multibot].upgrades[0].name
 msgid "Drive Motors"
@@ -13231,8 +13218,8 @@ msgid "Skimmer"
 msgstr "Skimmer"
 
 #: data/robots.json:types[skimmer].desc
-msgid "Hover pontoon bot with a net arm. Skims floating junk off the lake and leaves bales on the shore for haulers."
-msgstr "带捕网臂的悬浮浮筒机器人。撇去湖面的漂浮废料，把捆包留在岸边给运输队。"
+msgid "Hover pontoon robot with a net arm. Skims floating trash off the lake and leaves bales on the shore for haulers."
+msgstr "带捕网臂的悬浮浮筒机器人。撇去湖面的漂浮垃圾，把捆包留在岸边给运输队。"
 
 #: data/robots.json:types[skimmer].upgrades[0].name
 msgid "Hover Fans"
@@ -13251,8 +13238,8 @@ msgid "Multibot"
 msgstr "Multibot"
 
 #: data/robots.json:types[multibot].desc
-msgid "General helper. It cleans or carries bales, wherever its crew is short. Slower than a specialist."
-msgstr "通用帮手。哪个队伍缺人，它就去清理或搬运垃圾块。比专门机器人慢。"
+msgid "All-round robot. It cleans or carries bales, wherever its crew is short. Slower than a specialist."
+msgstr "多面手机器人。哪个队伍缺人，它就去清理或搬运捆包。比专门机器人慢。"
 
 #: data/robots.json:tiers[1].name
 msgid "Mk II"
@@ -14271,8 +14258,8 @@ msgid "Big machines are built from a great many cubes."
 msgstr "大机器要用非常多的方块才能造出来。"
 
 #: data/story_reasons.json:goal_reasons
-msgid "The bench studies what you find and learns to build it."
-msgstr "工作台会研究你找到的东西，学会怎么把它造出来。"
+msgid "The workbench studies what you find and learns to build it."
+msgstr "工作台会研究你找到的东西，学会把它造出来。"
 
 #: data/story_reasons.json:goal_reasons
 msgid "The animals are coming back. Say hello."
@@ -14327,8 +14314,8 @@ msgid "Your robots work hard. Let them look their best."
 msgstr "你的机器人干活很辛苦。把它们打扮得漂亮一点吧。"
 
 #: data/story_reasons.json:goal_reasons
-msgid "One helper that cleans or carries, wherever the crew is short."
-msgstr "哪个队伍缺人，它就去清理或搬运。"
+msgid "One robot that cleans or carries, wherever the crew is short."
+msgstr "一台哪里缺人就去清理或搬运的机器人。"
 
 #: data/story_reasons.json:goal_reasons
 msgid "A Mk II robot does the same job faster."
@@ -14375,7 +14362,7 @@ msgid "Five worlds are buried in trash. The Cradle waits for all of them."
 msgstr "五个世界埋在垃圾里。Cradle号在等它们全部。"
 
 #: data/story_reasons.json:goal_reasons
-msgid "The bench learns to build something new."
+msgid "The workbench learns to build something new."
 msgstr "工作台学会建造新东西。"
 
 #: data/story_reasons.json:goal_reasons
@@ -14500,12 +14487,8 @@ msgid "Fin"
 msgstr "鳍"
 
 #: data/style_parts.json:options.head[antenna].unlock.cond.unit data/style_parts.json:swatches[mint].unlock.cond.unit
-msgid "hub level"
+msgid "base level"
 msgstr "基地等级"
-
-#: data/style_parts.json:options.head[antenna].unlock.text
-msgid "Upgrade a hub to level 2"
-msgstr "将一个基地升到2级"
 
 #: data/style_parts.json:options.head[sprout].name
 msgid "Sprout leaf"
@@ -14586,10 +14569,6 @@ msgstr "橙色"
 #: data/style_parts.json:swatches[sky].name
 msgid "Sky"
 msgstr "天蓝"
-
-#: data/style_parts.json:swatches[mint].unlock.text
-msgid "Upgrade a hub to level 3"
-msgstr "将一个基地升到3级"
 
 #: data/style_parts.json:swatches[hazard].name
 msgid "Hazard yellow"
@@ -14736,7 +14715,7 @@ msgid "Lift Strength"
 msgstr "举升力"
 
 #: data/upgrades.json:upgrades[lift_strength].desc
-msgid "Stronger lift beams. Level 1: medium junk (jerrycans, crates). Level 2: large junk (tyres, TVs, fridges)."
+msgid "Stronger lift beams. Level 1: medium trash (jerrycans, crates). Level 2: large trash (tyres, TVs, fridges)."
 msgstr "更强的举升光束。1 级：中型垃圾（油桶、板条箱）。2 级：大件垃圾（轮胎、电视、冰箱）。"
 
 #: data/upgrades.json:upgrades[compartment_size].name
@@ -14845,8 +14824,8 @@ msgid "Laser Reach"
 msgstr "激光范围"
 
 #: data/upgrades.json:upgrades[laser_reach].desc
-msgid "Longer focusing lenses: grab junk from further away."
-msgstr "更长的聚焦镜片：从更远处抓取废料。"
+msgid "Longer focusing lenses: pick up trash from further away."
+msgstr "更长的聚焦镜片：能从更远处捡起垃圾。"
 
 #: data/upgrades.json:upgrades[multi_lock].name
 msgid "Scoop Size"
@@ -14921,12 +14900,12 @@ msgid "The Haul Bugs are on holiday. Every bale goes to the scale by hand."
 msgstr "Haul Bug 们去度假了。每个捆包都要手动送到秤上。"
 
 #: data/workbench.json:tiers[0].desc
-msgid "The repaired bench: upgrades for Lumi and things to build."
-msgstr "修好的工作台：给 Lumi 的升级，还有可以建造的东西。"
+msgid "The repaired workbench: upgrades for Lumi and things to build."
+msgstr "修好的工作台：为 Lumi 升级，还能建造东西。"
 
 #: data/workbench.json:tiers[1].desc
-msgid "A robot workshop of its own in the yard. Walk up to it to build helpers that keep cleaning while you work."
-msgstr "院子里一座独立的机器人工坊。走过去，造出在你干活时也不停清理的帮手。"
+msgid "A robot workshop of its own in the yard. Walk up to it to build robots that keep cleaning while you work."
+msgstr "院子里专属的机器人工坊。走过去就能建造在你忙碌时继续清理的机器人。"
 
 #: data/workbench.json:tiers[2].name
 msgid "Workbench Mk III: Research Desk"
@@ -15153,12 +15132,12 @@ msgid "Every lit hex on that map is yours. I counted. Twice."
 msgstr "地图上每一个亮起的六角格都是你的。我数过。数了两遍。"
 
 #: data/wren_lines.json:first_robot_hint
-msgid "With enough parts, the Bot Bay can put a helper together. One button."
-msgstr "零件够了，机器人舱就能拼出一个帮手。只要按一个按钮。"
+msgid "With enough parts, the Bot Bay can put a robot together. One button."
+msgstr "零件够了，机器人舱就能组装一台机器人。一个按钮就行。"
 
 #: data/wren_lines.json:first_robot_hint
-msgid "Electronics junk sometimes hides parts. So does the ground, if you listen for it."
-msgstr "电子废料里有时藏着零件。地下也有，只要你仔细听。"
+msgid "Old electronics sometimes hide parts. So does the ground, if you listen for it."
+msgstr "旧电子设备里有时藏着零件。地底下也有，只要你仔细听。"
 
 #: data/wren_lines.json:night
 msgid "...dark... the dark used to frighten the fleet. Not you, though."
@@ -15377,8 +15356,8 @@ msgid "...broadcast... we'll be... back..."
 msgstr "……播报……我们会……回来……"
 
 #: data/wren_lines.json:egg_tv
-msgid "That was the last news out of Old Town. The rigs, the waste, the shuttles up to me. I carried every one of those people."
-msgstr "那是老城区最后的新闻。钻机、垃圾、升到我这里的飞船。那些人，我一个一个都载走了。"
+msgid "That was the last news out of Old Town. The rigs, the waste, the rockets up to me. I carried every one of those people."
+msgstr "那是老城区最后的新闻。钻机、垃圾、升到我这里的火箭。那些人，我一个一个都载走了。"
 
 #: data/wren_lines.json:egg_tv
 msgid "'We'll be back.' They meant it. I still have the passenger list."
@@ -15717,20 +15696,12 @@ msgid "Wave after wave. We're not finishing a job any more, {name}. We're tendin
 msgstr "一波接一波。我们已经不是在完成一项工作了，{name}。我们是在照料一座花园。"
 
 #: data/wren_lines.json:walk_half
-msgid "...halfway... keep going..."
-msgstr "……一半了……继续……"
-
-#: data/wren_lines.json:walk_half
 msgid "Halfway, Lumi. The base is still working behind you."
 msgstr "走了一半了，Lumi。身后的基地还在工作。"
 
 #: data/wren_lines.json:walk_half
 msgid "Halfway. Your robots are still working back home."
 msgstr "走了一半了。你的机器人还在家里工作。"
-
-#: data/wren_lines.json:walk_sea
-msgid "...water ahead... the sea..."
-msgstr "……前面有水……是大海……"
 
 #: data/wren_lines.json:walk_sea
 msgid "That's the sea. Garden Row is on the shore."
@@ -16391,6 +16362,267 @@ msgstr "资金耗尽时，那座龙门吊把采矿船队拆成了废铁。方舟
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了，{name}。我们把它平了。"
+
+#~ msgid "Tap %s: Glim scans your hex for junk you missed. Hold %s for his upgrades."
+#~ msgstr "轻按 %s：Glim 会扫描你所在的六角格，找出漏掉的垃圾。长按 %s 查看他的升级。"
+
+#~ msgid "...halfway... keep going..."
+#~ msgstr "……一半了……继续……"
+
+#~ msgid "...water ahead... the sea..."
+#~ msgstr "……前面有水……是大海……"
+
+#~ msgid "%s is awake. %s keeps cleaning when you fly on."
+#~ msgstr "%s 醒来了。你飞走以后，%s 会继续清理。"
+
+#~ msgid "A helper that cleans or carries bales. Not the fastest at anything, but always where it is needed."
+#~ msgstr "一个会清理或搬运垃圾块的帮手。哪样都不算最快，但总在需要它的地方。"
+
+#~ msgid "A helper that cleans or carries bales, wherever the crew is short. Jack of all trades."
+#~ msgstr "哪个队伍缺人，它就去清理或搬运垃圾块。样样都能干。"
+
+#~ msgid "Scoop junk"
+#~ msgstr "铲废料"
+
+#~ msgid "Globe map"
+#~ msgstr "星球地图"
+
+#~ msgid "No shuttle yet. Build it at the workbench when WREN finds a place to fly to."
+#~ msgstr "还没有穿梭机。等 WREN 找到要去的地方，就在工作台建造它。"
+
+#~ msgid "Clear the junk around it first (%d%% of %d%%)."
+#~ msgstr "先清理周围的废料（%d%% / %d%%）。"
+
+#~ msgid "Skimming junk off the lake."
+#~ msgstr "正在打捞湖面的垃圾。"
+
+#~ msgid "No junk on the lakes here."
+#~ msgstr "这里的湖面上没有垃圾。"
+
+#~ msgid "Tipping junk into the baler."
+#~ msgstr "正在把垃圾倒进打包机。"
+
+#~ msgid "There. The relay just locked on. Lumi, I can hear you properly now. Clear as the old days."
+#~ msgstr "好了。中继刚刚锁定。Lumi，我终于能好好听见你了。清楚得像从前一样。"
+
+#~ msgid "Too heavy. Upgrade Lift at the bench."
+#~ msgstr "太重了。去工作台升级举升力。"
+
+#~ msgid "Dig up parts and salvage junk to get them."
+#~ msgstr "挖出零件、拆解废料就能得到。"
+
+#~ msgid "Relay signal %d%%. WREN can reach you."
+#~ msgstr "中继信号 %d%%。WREN 能联系到你了。"
+
+#~ msgid "Relay signal %d%%. WREN comes through clearer."
+#~ msgstr "中继信号 %d%%。WREN 的声音更清楚了。"
+
+#~ msgid "Fix the Settlers' old bench: press  {interact}"
+#~ msgstr "修理定居者的旧工作台：按  {interact}"
+
+#~ msgid "Buy an upgrade at the bench"
+#~ msgstr "在工作台购买一项升级"
+
+#~ msgid "The relay's strong enough now to hear the Cradle's old work orders. They're on the Requests board at the workbench."
+#~ msgstr "中继信号终于强到能收到摇篮号的旧工作单了。它们在工作台的委托板上。"
+
+#~ msgid "%s spotted a Settler Fragment glinting in the junk: +%d parts."
+#~ msgstr "%s 在垃圾里发现了一块闪光的定居者碎片：+%d 零件。"
+
+#~ msgid "WREN can only reach you through the relay. Each tier makes her clearer."
+#~ msgstr "WREN 只能通过中继联系你。每升一级她的声音更清晰。"
+
+#~ msgid "Find the little lantern bot in the junk"
+#~ msgstr "在垃圾堆里找到那个小灯笼机器人"
+
+#~ msgid "A little lantern bot flickers awake in the junk beside you: Glim! He'll light the way at night."
+#~ msgstr "你身旁的垃圾堆里，一个小灯笼机器人闪着光醒来了：Glim！夜里他会为你照路。"
+
+#~ msgid "Something in the junk blinks back at you: Glim, a little lantern bot! He'll light the way at night."
+#~ msgstr "垃圾堆里有什么在朝你眨眼：Glim，一个小灯笼机器人！夜里他会为你照路。"
+
+#~ msgid "Junk removed"
+#~ msgstr "清除的废料"
+
+#~ msgid "Best hub level"
+#~ msgstr "最高基地等级"
+
+#~ msgid "Lumi is still out there, planting. The Seed Ark is open."
+#~ msgstr "Lumi 还在外面种着花草。种子方舟已经开启。"
+
+#~ msgid "Mix: how many of each it builds in turn. New robots go to the hub that needs them most."
+#~ msgstr "配比：每种依次造几台。新机器人会去最需要它们的基地。"
+
+#~ msgid "lantern bot"
+#~ msgstr "灯笼机器人"
+
+#~ msgid "Survey"
+#~ msgstr "勘测"
+
+#~ msgid "Verdance  ·  seed-keeper's survey"
+#~ msgstr "Verdance  ·  种子守护者的勘测"
+
+#~ msgid "Hubs"
+#~ msgstr "基地"
+
+#~ msgid "Surveyed %s ago%s"
+#~ msgstr "%s前勘测%s"
+
+#~ msgid "Re-survey      %s cubes"
+#~ msgstr "重新勘测      %s 方块"
+
+#~ msgid "Bots"
+#~ msgstr "机器人"
+
+#~ msgid "%d built  ·  full: more spots with hub levels"
+#~ msgstr "已建%d台  ·  已满：基地升级可增加名额"
+
+#~ msgid "No other hubs found yet."
+#~ msgstr "还没有发现其他基地。"
+
+#~ msgid "Scoop your first piece of junk."
+#~ msgstr "铲起你的第一块废料。"
+
+#~ msgid "Press 10 pure bales (one kind of junk only)."
+#~ msgstr "压制 10 个纯净捆包（只含一种废料）。"
+
+#~ msgid "Junk Tycoon"
+#~ msgstr "废料大亨"
+
+#~ msgid "Clear 1,000 kg of junk."
+#~ msgstr "清理 1,000 千克废料。"
+
+#~ msgid "Clear 10,000 kg of junk."
+#~ msgstr "清理 10,000 千克废料。"
+
+#~ msgid "Upgrade the hub."
+#~ msgstr "升级基地。"
+
+#~ msgid "Hub Sweet Hub"
+#~ msgstr "基地甜蜜的家"
+
+#~ msgid "Reach hub level 5."
+#~ msgstr "基地达到 5 级。"
+
+#~ msgid "A tall steel locker by the bench. Open it to change Lumi's look, Glim's and your robots'."
+#~ msgstr "工作台旁的高大钢制储物柜。打开它可以更换Lumi、Glim和机器人的外观。"
+
+#~ msgid "Shuttle"
+#~ msgstr "穿梭机"
+
+#~ msgid "A small one-seat shuttle, built on the pad. It flies Lumi to the other old bases."
+#~ msgstr "一架单座小穿梭机，在发射台上建造。它能载 Lumi 飞往其他旧基地。"
+
+#~ msgid "The little lantern bot who held on to your pod all the way down. Patch him up and he'll follow you and light the way."
+#~ msgstr "一路紧紧抓着你的逃生舱掉下来的小灯笼机器人。把他修好，他就会跟着你，为你照亮前路。"
+
+#~ msgid "A little floating camera bot with a big lens for a face. Builds once; then he follows Lumi from base to base and photo mode opens."
+#~ msgstr "一个漂浮的小相机机器人，脸是一枚大镜头。建造一次后，他会跟着卢米走遍各个基地，拍照模式随之开启。"
+
+#~ msgid "Junk"
+#~ msgstr "废料"
+
+#~ msgid "Robot parts and building stock salvaged from junk, dug up with the detector, or made by the recycler. Pays for robots and their Mk tiers, base levels, stations, Locker styles, rocket stages and outpost repairs."
+#~ msgstr "从垃圾中回收、用探测器挖出或由回收炉制造的机器人零件和建材。用于支付机器人及其 Mk 等级、基地等级、设施、储物柜外观、火箭级段和前哨维修。"
+
+#~ msgid "Press %d Pure bales (one junk type)"
+#~ msgstr "压制 %d 个纯净捆包（单一废料）"
+
+#~ msgid "Scoop %d pieces of junk"
+#~ msgstr "铲起 %d 块废料"
+
+#~ msgid "Pings the junk left in your hex. Upgrades reach the hexes around you and recharge faster."
+#~ msgstr "探测你所在六角格里剩下的垃圾。升级后可覆盖周围的六角格，充能也更快。"
+
+#~ msgid "Clear every piece of junk"
+#~ msgstr "清除每一块废料"
+
+#~ msgid "An old Settler cleanup station: pipe frame, tin roof, a bench."
+#~ msgstr "定居者留下的旧清理站：管架、铁皮屋顶、一张工作台。"
+
+#~ msgid "Depot Station"
+#~ msgstr "仓库站"
+
+#~ msgid "Garden Station"
+#~ msgstr "花园站"
+
+#~ msgid "The bin turns trash into cubes. The bench builds with them."
+#~ msgstr "垃圾桶把垃圾变成方块。工作台用方块来建造。"
+
+#~ msgid "A bigger chest means fewer trips. The bench can fit one."
+#~ msgstr "胸舱更大，就能少跑几趟。工作台可以装一个。"
+
+#~ msgid "Save up for the Baler. A tight bale wastes nothing, so it makes far more cubes."
+#~ msgstr "攒钱买打包机吧。结实的捆包一点也不浪费，能变出多得多的方块。"
+
+#~ msgid "Lumi... something's still holding on to your pod. Small. Lantern-shaped. Patch him up at the bench."
+#~ msgstr "Lumi……有个东西还抓着你的逃生舱。小小的。像个灯笼。到工作台把他修好吧。"
+
+#~ msgid "The Bot Bay hums! Walk up to it and build a helper."
+#~ msgstr "机器人舱嗡嗡响了！走过去造一个帮手吧。"
+
+#~ msgid "Boost the tower. With a stronger signal I can look further for you."
+#~ msgstr "把信号塔加强吧。信号更强，我就能帮你看得更远。"
+
+#~ msgid "Your bench can study now. Research unlocks new machines."
+#~ msgstr "你的工作台现在可以研究了。研究会解锁新机器。"
+
+#~ msgid "Lumi rewrites the base's old assembly logic. The base can build a helper again: the Scoopie."
+#~ msgstr "Lumi 重写了基地陈旧的组装逻辑。基地又能制造帮手了：Scoopie。"
+
+#~ msgid "A hub station that presses loose junk into bales by itself."
+#~ msgstr "一座能自己把散落废料压成捆包的基地设施。"
+
+#~ msgid "Cargo pods for the rocket. Hubs can trade with each other."
+#~ msgstr "火箭用的货运舱。基地之间可以互相交易。"
+
+#~ msgid "Small cleaner. Picks junk in its hex and leaves bales behind."
+#~ msgstr "小型清洁机器人。捡起所在六角格的废料，并留下捆包。"
+
+#~ msgid "Hover pontoon bot with a net arm. Skims floating junk off the lake and leaves bales on the shore for haulers."
+#~ msgstr "带捕网臂的悬浮浮筒机器人。撇去湖面的漂浮废料，把捆包留在岸边给运输队。"
+
+#~ msgid "General helper. It cleans or carries bales, wherever its crew is short. Slower than a specialist."
+#~ msgstr "通用帮手。哪个队伍缺人，它就去清理或搬运垃圾块。比专门机器人慢。"
+
+#~ msgid "The bench studies what you find and learns to build it."
+#~ msgstr "工作台会研究你找到的东西，学会怎么把它造出来。"
+
+#~ msgid "One helper that cleans or carries, wherever the crew is short."
+#~ msgstr "哪个队伍缺人，它就去清理或搬运。"
+
+#~ msgid "The bench learns to build something new."
+#~ msgstr "工作台学会建造新东西。"
+
+#~ msgid "hub level"
+#~ msgstr "基地等级"
+
+#~ msgid "Upgrade a hub to level 2"
+#~ msgstr "将一个基地升到2级"
+
+#~ msgid "Upgrade a hub to level 3"
+#~ msgstr "将一个基地升到3级"
+
+#~ msgid "Stronger lift beams. Level 1: medium junk (jerrycans, crates). Level 2: large junk (tyres, TVs, fridges)."
+#~ msgstr "更强的举升光束。1 级：中型垃圾（油桶、板条箱）。2 级：大件垃圾（轮胎、电视、冰箱）。"
+
+#~ msgid "Longer focusing lenses: grab junk from further away."
+#~ msgstr "更长的聚焦镜片：从更远处抓取废料。"
+
+#~ msgid "The repaired bench: upgrades for Lumi and things to build."
+#~ msgstr "修好的工作台：给 Lumi 的升级，还有可以建造的东西。"
+
+#~ msgid "A robot workshop of its own in the yard. Walk up to it to build helpers that keep cleaning while you work."
+#~ msgstr "院子里一座独立的机器人工坊。走过去，造出在你干活时也不停清理的帮手。"
+
+#~ msgid "With enough parts, the Bot Bay can put a helper together. One button."
+#~ msgstr "零件够了，机器人舱就能拼出一个帮手。只要按一个按钮。"
+
+#~ msgid "Electronics junk sometimes hides parts. So does the ground, if you listen for it."
+#~ msgstr "电子废料里有时藏着零件。地下也有，只要你仔细听。"
+
+#~ msgid "That was the last news out of Old Town. The rigs, the waste, the shuttles up to me. I carried every one of those people."
+#~ msgstr "那是老城区最后的新闻。钻机、垃圾、升到我这里的飞船。那些人，我一个一个都载走了。"
 
 #~ msgid "Rocket piece: %s"
 #~ msgstr "火箭部件：%s"
@@ -19054,9 +19286,6 @@ msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了
 
 #~ msgid "Verdance  ·  hand-held projection"
 #~ msgstr "Verdance  ·  手持投影"
-
-#~ msgid "Bases"
-#~ msgstr "基地"
 
 #~ msgid "A whole hex is clean! The ground remembers its colors."
 #~ msgstr "整片六角格都干净了！大地想起了它的颜色。"

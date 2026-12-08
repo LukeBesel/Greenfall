@@ -101,7 +101,7 @@ func test_it_greens_by_itself() -> void:
 	g.free()
 	var hl: Dictionary = Economy.read_json("res://data/hex_levels.json")
 	var names: Array = (hl.get("auto_levels", []) as Array).map(func(l: Dictionary) -> String: return str(l["name"]))
-	assert_eq(names, ["Junk", "Clean", "Grassy", "Blooming", "Lush", "Thriving"])
+	assert_eq(names, ["Trash", "Clean", "Grassy", "Blooming", "Lush", "Thriving"])
 	for l: Dictionary in hl.get("auto_levels", []):
 		if int(l["level"]) >= 2:
 			assert_true((l.get("reward", {}) as Dictionary).is_empty(), "level %d pays nothing: it comes by itself" % int(l["level"]))
@@ -143,4 +143,5 @@ func test_card_on_the_seed_step_moves_on() -> void:
 	assert_eq(Objectives.remap_step(Objectives.ORDER_V4.find("hex2"), Objectives.ORDER_V4, now), now.find("hex3"))
 	assert_eq(Objectives.remap_step(Objectives.ORDER_V4.find("map"), Objectives.ORDER_V4, now), now.find("base2"))
 	assert_eq(Objectives.remap_step(Objectives.ORDER_V4.find("scoop_size"), Objectives.ORDER_V4, now), now.find("baler"))
-	assert_eq(Objectives.remap_step(Objectives.ORDER_V4.find("shuttle"), Objectives.ORDER_V4, now), now.find("shuttle"))
+	# [journey] Saving up for the rocket at home in the old order: the walk to Garden Row comes first now.
+	assert_eq(Objectives.remap_step(Objectives.ORDER_V4.find("shuttle"), Objectives.ORDER_V4, now), now.find("hub_fly_2"))

@@ -6,7 +6,7 @@
       "requires_research": "salvage_logic",
       "name": "Scoopie",
       "role": "clean",
-      "desc": "Small cleaner. Picks junk in its hex and leaves bales behind.",
+      "desc": "Small cleaner. Picks up the trash in its hex and leaves bales behind.",
       "recipe": [
         "chassis",
         "locomotion",
@@ -109,7 +109,7 @@
       "requires_research": "skimmer_rig",
       "name": "Skimmer",
       "role": "skim",
-      "desc": "Hover pontoon bot with a net arm. Skims floating junk off the lake and leaves bales on the shore for haulers.",
+      "desc": "Hover pontoon robot with a net arm. Skims floating trash off the lake and leaves bales on the shore for haulers.",
       "recipe": [
         "chassis",
         "locomotion",
@@ -162,7 +162,7 @@
       "requires_research": "multibot_blueprint",
       "name": "Multibot",
       "role": "any",
-      "desc": "General helper. It cleans or carries bales, wherever its crew is short. Slower than a specialist.",
+      "desc": "All-round robot. It cleans or carries bales, wherever its crew is short. Slower than a specialist.",
       "recipe": [
         "chassis",
         "locomotion",

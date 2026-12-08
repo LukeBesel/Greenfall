@@ -28,7 +28,7 @@
       "id": "scan",
       "name": "Hex Scanner",
       "icon": "scan",
-      "desc": "Pings the junk left in your hex. Upgrades reach the hexes around you and recharge faster.",
+      "desc": "Pings the trash left in your hex. Upgrades reach the hexes around you and recharge faster.",
       "values": [{"ring": 0, "cooldown": 8.0}, {"ring": 0, "cooldown": 4.0}, {"ring": 1, "cooldown": 4.0}, {"ring": 2, "cooldown": 3.0}],
       "tiers": [
         {"cost": {"cubes": 90}},

@@ -141,6 +141,14 @@ else
 	grep "^\[clock\] \(DIFF\|FAIL\)" screenshots/check_exit_clock_save.log | head -20
 	fail=1
 fi
+# [journey] A save from before the walk that built its rocket at home still flies to Garden Row.
+if tools/check_home_rocket_save.sh >screenshots/check_exit_home_rocket.log 2>&1; then
+	echo "[check_exit] PASS home_rocket_save (an old save with the rocket built at home flies to Garden Row)"
+else
+	echo "[check_exit] FAIL home_rocket_save: see screenshots/check_exit_home_rocket.log"
+	grep "^\[home-rocket\] FAIL" screenshots/check_exit_home_rocket.log | head -10
+	fail=1
+fi
 # [v10snd] Owner (Nov 15): the first song plays when the CD by the start pad is found, and the radio
 # (N) plays a found song at will: a new game with real keys and clicks, two reloads (tools/walk_radio.gd).
 run walk_radio -- --fresh --orbit --no-intro --walk-radio --save-dir=check_exit_radio_$$

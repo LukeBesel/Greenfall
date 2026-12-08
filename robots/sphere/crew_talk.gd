@@ -18,7 +18,7 @@ const PILE_PER_HAULER: int = 14
 
 # l10n:begin
 const WORK_LINE: Dictionary = {"clean": "Cleaning this hex.", "plant": "Planting here.", "water": "Watering the plants.",
-	"skim": "Skimming junk off the lake."}
+	"skim": "Skimming trash off the lake."}
 const IDLE_LINE: Dictionary = {
 	"zone clean": "No dirty ground left around this base.",
 	"zone done": "My zone is done. Paint more ground for me.",
@@ -27,7 +27,7 @@ const IDLE_LINE: Dictionary = {
 	"out of seeds": "Out of seeds.",
 	"nothing to water": "Nothing to water yet. Plant something first.",
 	"no water": "No water nearby to fill my tank.",
-	"no lake junk": "No junk on the lakes here.",
+	"no lake junk": "No trash on the lakes here.",
 	"no path": "I can't find a way there. Trying another spot.",
 }
 # l10n:end
@@ -98,7 +98,7 @@ static func line(crew: SphereCrew, u: Dictionary) -> String:
 		"to_depot":
 			return TranslationServer.translate("Carrying bales home.")
 		"to_baler":
-			return TranslationServer.translate("Tipping junk into the baler.")
+			return TranslationServer.translate("Tipping trash into the baler.")
 		"to_refill", "refill":
 			return TranslationServer.translate("Filling my water tank.")
 	var why: String = str(u["idle"])

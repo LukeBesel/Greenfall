@@ -405,6 +405,8 @@ func _build_controls(p: VBoxContainer) -> void:
 	hm.add_child(head)
 	p.add_child(hm)
 	for e: Array in Settings.REBINDABLE:
+		if AutoGrow.on() and str(e[0]) in ["tool_plant", "tool_water"]:
+			continue  # [v13goals] planting is gone: no seed or watering-can key to set
 		_binding_row(p, e[0], tr(e[1]))
 	_bind_warning = UITheme.label("", 13, Color(1.0, 0.45, 0.35))
 	_bind_warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

@@ -1786,7 +1786,7 @@ func situation_hint(dt: float = 0.0) -> String:
 	# those few seconds it comes before the step's price (v9b's "Needs Lift N" met v9a's price rule).
 	if Time.get_ticks_msec() - Pace.heavy_at < HEAVY_MS and Pace.heavy_at > 0:
 		situation_to = "bench"
-		return Pace.heavy_line() if Pace.heavy_need > 0 else tr("Too heavy. Upgrade Lift at the bench.")  # [v9b] which Lift
+		return Pace.heavy_line() if Pace.heavy_need > 0 else tr("Too heavy. Upgrade Lift at the workbench.")  # [v9b] which Lift
 	var price: Dictionary = _step_price()
 	var short: bool = not price.is_empty() and not GameState.can_afford_all(price)
 	situation_kind = "chest"
@@ -1818,13 +1818,13 @@ func situation_hint(dt: float = 0.0) -> String:
 			and (field_bench() is Vector3 or away_rocket() is Vector3) and _hold <= 0.0:
 		situation_kind = "lock"
 		situation_to = "bench"
-		return tr("Too heavy. Upgrade Lift at the bench.")
+		return tr("Too heavy. Upgrade Lift at the workbench.")
 	if short:
 		if parts_only_short(price):
 			# [clarity] Cubes covered, parts missing: the chips say how many, nothing said HOW to get
 			# parts (a full autoplay stood 45 min on "Build a Haul Bug  parts 24 / 40"). The card says it.
 			situation_kind = "part"
-			return tr("Dig up parts and salvage junk to get them.")
+			return tr("Dig up parts and pick up trash to get them.")
 		situation_price = true
 		situation_kind = ""
 		return ListDetail.short_text(price)
