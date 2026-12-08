@@ -57,3 +57,17 @@ func test_back_to_sleep_has_no_wake() -> void:
 	n.set_level(1)
 	assert_false(n.waking())
 	assert_false(n.is_processing())
+
+
+func test_asleep_look_fades_off_then_goes() -> void:
+	var n: HubLandmarkNode = HubLandmarks.create("windpump", 1, 1, "verdance")
+	add_child_autofree(n)
+	n.set_level(2)
+	var ghosts: Array[Node] = n.find_children("Asleep*", "MeshInstance3D", true, false)
+	assert_eq(ghosts.size(), 2, "the old body and the old rotor stay for the fade")
+	assert_eq((ghosts[0] as GeometryInstance3D).transparency, 0.0, "fully there at first")
+	n._process(HubLandmarkNode.FADE_S * 0.5)
+	assert_between((ghosts[0] as GeometryInstance3D).transparency, 0.05, 0.95, "half way it is fading")
+	n._process(HubLandmarkNode.FADE_S)
+	await get_tree().process_frame
+	assert_eq(n.find_children("Asleep*", "MeshInstance3D", true, false).size(), 0, "gone once faded")

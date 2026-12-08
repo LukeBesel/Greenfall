@@ -22,6 +22,10 @@ var _angle: float = 0.0
 const WAKE_S: float = 2.6
 var _wake_t: float = -1.0
 var _light_e: Array[float] = []
+## The asleep look, kept over the woken one for the first part of the wake and faded out, so rust and
+## dirt clear off instead of vanishing in one frame.
+const FADE_S: float = 1.6
+var _ghosts: Array[GeometryInstance3D] = []
 
 
 func _ready() -> void:
@@ -42,6 +46,10 @@ func set_state(st: String) -> void:
 	var waking: bool = state == "broken" and st != "broken" and data != null and is_inside_tree()
 	state = st
 	powered = st != "broken"
+	_clear_ghosts()
+	if waking:
+		_keep_ghost(_body)
+		_keep_ghost(_spin)
 	data = HubLandmarks.data_for(kind, st, seed_i, planet)
 	if _body == null:
 		_body = MeshInstance3D.new()
@@ -104,6 +112,30 @@ func set_state(st: String) -> void:
 	set_process(_turning() or waking)
 
 
+## A copy of what stands now (mesh, materials, pose), drawn over the new look while it fades.
+func _keep_ghost(src: MeshInstance3D) -> void:
+	if src == null or src.mesh == null:
+		return
+	var g := MeshInstance3D.new()
+	g.name = "Asleep" + src.name
+	g.mesh = src.mesh
+	for i: int in src.get_surface_override_material_count():
+		g.set_surface_override_material(i, src.get_surface_override_material(i))
+	g.material_override = src.material_override
+	# A hair larger, so where the old and new looks share a surface the old one is in front while it fades.
+	g.transform = Transform3D(src.transform.basis.scaled(Vector3.ONE * 1.004), src.transform.origin * 1.004)
+	g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(g)
+	_ghosts.append(g)
+
+
+func _clear_ghosts() -> void:
+	for g: GeometryInstance3D in _ghosts:
+		if is_instance_valid(g):
+			g.queue_free()
+	_ghosts.clear()
+
+
 func waking() -> bool:
 	return _wake_t >= 0.0
 
@@ -114,6 +146,11 @@ func _wake_k() -> float:
 
 
 func _wake_pose() -> void:
+	var fade: float = 1.0 if _wake_t < 0.0 else smoothstep(0.0, FADE_S, _wake_t)
+	for g: GeometryInstance3D in _ghosts:
+		g.transparency = fade
+	if fade >= 1.0 and not _ghosts.is_empty():
+		_clear_ghosts()
 	var n: int = _lights.size()
 	for i: int in n:
 		var lag: float = 0.45 * float(i) / maxf(1.0, float(n - 1))
