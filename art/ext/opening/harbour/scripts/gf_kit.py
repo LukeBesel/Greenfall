@@ -397,8 +397,8 @@ def m_ground(wet=0.5, dirt_from=0.12):
     # heap: beige / grey / brown scraps packed in dirt
     cell = b.voronoi(p, 15.0, "F1", "Color")
     cellv = b.sep(cell)["X"]
-    scrap = b.ramp(cellv, [(0.0, srgb("#2c2520")), (0.4, srgb("#3d3128")), (0.65, srgb("#4a423a")),
-                           (0.85, srgb("#6a5a46")), (0.97, srgb("#6a665f"))])
+    scrap = b.ramp(cellv, [(0.0, srgb("#241f1c")), (0.45, srgb("#332a24")), (0.7, srgb("#3d3732")),
+                           (0.9, srgb("#584b3c")), (0.98, srgb("#5c5954"))])
     big = b.noise(p, 0.35, 4.0, 0.6)
     scrap = b.mix(b.math("MULTIPLY", b.ramp(big, [(0.35, 0.0), (0.65, 1.0)]), 0.6), scrap, srgb("#2a2624"))
     dn = b.noise(p, 2.2, 5.0, 0.6)
@@ -415,7 +415,7 @@ def m_ground(wet=0.5, dirt_from=0.12):
     rough = b.mix(pudf, b.mix(heap, rough_flat, (0.85, 0.85, 0.85, 1)), (0.03, 0.03, 0.03, 1))
     cd = b.voronoi(p, 15.0, "F1", "Distance")
     h_flat = b.math("ADD", b.math("MULTIPLY", fine, 0.3), b.math("MULTIPLY", crack, -1.0))
-    h_heap = b.math("ADD", b.math("MULTIPLY", cd, 4.0), b.math("MULTIPLY", dn, 2.5))
+    h_heap = b.math("ADD", b.math("MULTIPLY", b.noise(p, 9.0, 6.0, 0.7), 1.6), b.math("ADD", b.math("MULTIPLY", dn, 2.0), b.math("MULTIPLY", cd, 0.8)))
     h = b.mix(b.math("MAXIMUM", heap, torn), h_flat, h_heap)
     nrm = b.bump(b.math("MULTIPLY", h, b.math("SUBTRACT", 1.0, pudf)), 0.4, 0.012)
     b.set(color=col, rough=rough, normal=nrm)

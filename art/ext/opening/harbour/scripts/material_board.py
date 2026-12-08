@@ -53,6 +53,6 @@ for i, (label, mat) in enumerate(SW):
     if row == 1:
         t.location = (x, y - 0.2, z0 + 0.012)
     t.rotation_euler = (math.radians(20), 0, 0)
-K.camera((0.0, -10.5, 6.6), (0.0, 1.0, 0.75), 41)
+K.camera((0.0, -10.5, 6.6), (0.0, 1.0, 0.75), 33)
 os.makedirs(OUT, exist_ok=True)
 K.render(os.path.join(OUT, "material_board.jpg"))
