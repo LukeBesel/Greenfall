@@ -107,7 +107,7 @@
    "sparkle": [10.0, 1.5, 4.5],
    "ding": [8.0, 1.5, 4.5]
   },
-  "pitch_spread": {"coin": 0.03, "thunk": 0.05, "crunch": 0.06, "hydraulic": 0.04, "groan": 0.05, "clunk": 0.05, "pop": 0.05},
+  "pitch_spread": {"beam_hum": 0.06, "coin": 0.03, "thunk": 0.05, "crunch": 0.06, "hydraulic": 0.04, "groan": 0.05, "clunk": 0.05, "pop": 0.05},
   "ladder_roots": [0, 2, -3, -5]
  },
  "_doc_wildlife": "[v9s] The wildlife's calls (fauna/fauna.gd), every planet. gap_s: [shortest, longest] seconds between two calls of a category: call (every bird call in the game shares one clock, also the life bed's birds; twice as long at night), flutter (a flock's wings), frog (all frogs share one clock, mostly near the short end with now and then a long hush; frog_night_mult at night). species_gap_s: one kind of call never twice within about this many seconds. calls_per_min: at most this many bird calls in any minute. While Lumi stands still the bird gap grows from 1x at still_after_s to still_mult at still_full_s. phrase: sound -> [chance, shortest s, longest s]: after a call the same bird calls once more that much later (another take), then silence.",

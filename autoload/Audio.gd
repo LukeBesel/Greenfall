@@ -57,6 +57,7 @@ var _duck: float = 0.0  # 0..1, smoothed
 const HUSH_FADE_S: float = 1.5
 var _hush_by: Dictionary = {}  # owner -> true
 var _hush: float = 0.0  # 0..1, smoothed
+var _loop_tune: Dictionary = {}  # loop name -> pitch factor picked when it last started
 var _sting_last: Dictionary = {}  # sting name -> real second it last played
 var _tunes_hush: bool = false  # [tunes] a song (or the quiet between songs) owns the music
 ## [v6sound] Game seconds (follows the time scale): the per-sound gap gate and the sound log.
@@ -387,8 +388,15 @@ func loop(sound: String, level: float, pitch: float = 1.0) -> void:
 		add_child(p)
 		_loop_players[sound] = p
 	AudioVol.set_db(p, linear_to_db(level) - 22.0)  # [qafix] crash fix: loops are re-levelled every frame
-	p.pitch_scale = pitch
-	if not p.playing and not holds(p):  # [v8pause] a paused loop stays paused
+	# Each time a loop starts from silence it sits a little higher or lower (data/sound.json
+	# variety.pitch_spread, e.g. "beam_hum": 0.06). Late in a game the scoop's hum starts ten times
+	# a minute: the very same drone every time failed the repeat rule (one take, no pitch spread).
+	var starting: bool = not p.playing and not holds(p)  # [v8pause] a paused loop stays paused
+	if starting:
+		var spread: float = SoundCfg.pitch_spread(sound)
+		_loop_tune[sound] = 1.0 + randf_range(-spread, spread)
+	p.pitch_scale = pitch * float(_loop_tune.get(sound, 1.0))
+	if starting:
 		p.play()
 
 

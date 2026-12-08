@@ -108,3 +108,19 @@ func test_frogs_share_a_clock_and_timers_have_jitter() -> void:
 	assert_gte(Fauna.sound_gap("frog", 0.0, 0.0), 6.0, "frogs croak in turns, not all at once")
 	assert_gt(Fauna.sound_gap("frog", 0.0, 1.0), Fauna.sound_gap("frog", 0.0, 0.0), "a random gap, not a metronome")
 	assert_gt(Fauna.sound_gap("call", 0.0, 1.0), Fauna.sound_gap("call", 0.0, 0.0))
+
+
+## Late in a game the scoop beam's hum starts about ten times a minute. One take at one pitch is
+## the very same drone every time (tools/check_audio.py --repeat failed it on minutes 30-73).
+func test_the_beam_hum_starts_at_a_slightly_different_pitch_each_time() -> void:
+	assert_gte(SoundCfg.pitch_spread("beam_hum"), 0.06, "the least spread the repeat rule asks of a busy sound")
+	var seen: Dictionary = {}
+	for i: int in 12:
+		Audio.loop("beam_hum", 0.5)
+		var p: AudioStreamPlayer = Audio._loop_players["beam_hum"]
+		assert_between(p.pitch_scale, 0.93, 1.07, "a small change, the same hum")
+		seen[snappedf(p.pitch_scale, 0.001)] = true
+		Audio.loop("beam_hum", 0.5)
+		assert_true(seen.has(snappedf(p.pitch_scale, 0.001)), "steady while it plays")
+		Audio.loop("beam_hum", 0.0)
+	assert_gt(seen.size(), 6, "not the same pitch every time (%d different of 12)" % seen.size())
