@@ -22,7 +22,7 @@ msgstr "Precisa de Força de levantamento %d"
 
 #: autoload/Economy.gd:72
 msgid "Every %s you have."
-msgstr ""
+msgstr "Cada %s que você tem."
 
 #: autoload/Economy.gd:128
 msgid "Base (Mk I, before tier and part rarity)"
@@ -461,7 +461,7 @@ msgstr "1 a cada %d fardos para o reciclador"
 
 #: automation/telescope.gd:110
 msgid "Requires base level %d or research: %s."
-msgstr ""
+msgstr "Requer base nível %d ou a pesquisa: %s."
 
 #: automation/telescope.gd:112 automation/trash_bin.gd:87 robots/fabricator/bot_fabricator.gd:96
 #: systems/camp/camp.gd:443 systems/camp/hub_builds.gd:73 systems/camp/hub_builds.gd:147
@@ -1326,7 +1326,7 @@ msgstr "Ainda não."
 
 #: robots/fabricator/bot_fabricator.gd:410
 msgid "Robots %d / %d"
-msgstr ""
+msgstr "Robôs %d / %d"
 
 #: robots/fabricator/bot_fabricator.gd:412
 msgid "Building a %s, %d%%"
@@ -2303,7 +2303,7 @@ msgstr "Onda da Arca %d  ·  %d / %d flores no planeta"
 
 #: systems/bloom.gd:208
 msgid "Wilderness: %s."
-msgstr ""
+msgstr "Natureza selvagem: %s."
 
 #: systems/bloom.gd:255
 msgid "Seed Ark wave %d planted across Verdance. The Cradle drops a gift. Next wave: %d blooms."
@@ -2435,7 +2435,7 @@ msgstr "Pedido pago: %s."
 
 #: systems/contracts.gd:476
 msgid "Requests reward: %s. Paint your robots with it in the Locker."
-msgstr ""
+msgstr "Recompensa de pedidos: %s. Pinte seus robôs com ela no Armário."
 
 #: systems/contracts.gd:479
 msgid "Requests reward: %s. Fit it in the Locker."
@@ -2516,7 +2516,7 @@ msgstr "Padrão"
 
 #: systems/designs.gd:137
 msgid "Most robots: %s"
-msgstr ""
+msgstr "Mais robôs: %s"
 
 #: systems/designs.gd:156
 msgid "New look unlocked: %s. Try it on at the Locker."
@@ -2658,7 +2658,7 @@ msgstr "O sinal sumiu. A peça continua lá embaixo; o detector vai achar."
 
 #: systems/homeward.gd:187
 msgid "Wake %d old bases on %s to level %d (%d so far)"
-msgstr ""
+msgstr "Acorde %d bases antigas em %s até o nível %d (%d até agora)"
 
 #: systems/homeward.gd:189
 msgid "Restore %s to %d%% (%d%%) or get a base to level %d"
@@ -2961,7 +2961,7 @@ msgstr "largura da pá"
 
 #: systems/research.gd:416
 msgid "chest size"
-msgstr ""
+msgstr "tamanho do peito"
 
 #: systems/research.gd:417
 msgid "bale value"
@@ -4151,7 +4151,7 @@ msgstr "Pesquisas feitas"
 
 #: ui/codex_screen.gd:826
 msgid "Best base level"
-msgstr ""
+msgstr "Melhor nível de base"
 
 #: ui/codex_screen.gd:877
 msgid "%s kg"
@@ -4260,7 +4260,7 @@ msgstr "A Cradle está em casa."
 
 #: ui/credits_roll.gd:146
 msgid "MADE FROM TRASH, WITH CARE"
-msgstr ""
+msgstr "FEITO DE LIXO, COM CARINHO"
 
 #: ui/credits_roll.gd:147
 msgid "Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall."
@@ -4544,7 +4544,7 @@ msgstr "Fabricador de bots"
 
 #: ui/fabricator_panel.gd:20
 msgid "Mix: how many of each it builds in turn. New robots go to the base that needs them most."
-msgstr ""
+msgstr "Mistura: quantos de cada tipo ele constrói, um por vez. Robôs novos vão para a base que mais precisa."
 
 #: ui/fabricator_panel.gd:77 ui/pause_menu.gd:51
 msgid "Resume"
@@ -4689,7 +4689,7 @@ msgstr "%s HEXÁGONOS LIMPOS"
 
 #: ui/globe_view.gd:640
 msgid "Map made %s ago%s"
-msgstr ""
+msgstr "Mapa feito há %s%s"
 
 #: ui/globe_view.gd:640
 msgid "   ·   OUTDATED"
@@ -4697,7 +4697,7 @@ msgstr "   ·   DESATUALIZADO"
 
 #: ui/globe_view.gd:641
 msgid "New map      %s cubes"
-msgstr ""
+msgstr "Mapa novo      %s cubos"
 
 #: ui/globe_view.gd:652
 msgid "%d%% clean"
@@ -6167,7 +6167,7 @@ msgstr "Paleta para daltonismo"
 
 #: ui/settings_panel.gd:631
 msgid "Okabe-Ito colours for hex progress, the chest meter and part rarity."
-msgstr ""
+msgstr "Cores Okabe-Ito para progresso dos hexágonos, medidor do peito e raridade das peças."
 
 #: ui/settings_panel.gd:632 ui/settings_panel.gd:633
 msgid "Subtitles"
@@ -6219,7 +6219,7 @@ msgstr "Rota automática: %s"
 
 #: ui/stations_panel.gd:109
 msgid "Bales recycled %d   ·   Trash recycled %s kg   ·   Parts %s"
-msgstr ""
+msgstr "Fardos reciclados %d   ·   Lixo reciclado %s kg   ·   Peças %s"
 
 #: ui/system_map.gd:690
 msgid "%s  ·  %.2f AU"
@@ -7473,7 +7473,7 @@ msgstr "Um velho CD player numa caixa perto da cerca. Ele toca os discos que voc
 
 #: data/camp.json:builds.locker.desc
 msgid "A tall steel locker by the workbench. Open it to change Lumi's look, Glim's and your robots'."
-msgstr ""
+msgstr "Um armário alto de aço junto à bancada. Abra-o para mudar o visual de Lumi, de Glim e dos seus robôs."
 
 #: data/camp.json:builds.nursery.name
 msgid "Robot Nursery"
@@ -7577,7 +7577,7 @@ msgstr "Macio, e voltando aos poucos a ser terra."
 
 #: data/codex.json:junk.paper.desc
 msgid "Cardboard boxes, bags and old gloves. Paper is the one kind of trash that is already turning into soil."
-msgstr ""
+msgstr "Caixas de papelão, sacolas e luvas velhas. Papel é o único tipo de lixo que já está virando terra."
 
 #: data/codex.json:plants.grass.name
 msgid "Meadow Grass"
@@ -7937,7 +7937,7 @@ msgstr "A ironia não passa despercebida para Lumi."
 
 #: data/codex.json:landmarks.metal_trash_can.desc
 msgid "The one place trash was supposed to go."
-msgstr ""
+msgstr "O único lugar para onde o lixo devia ir."
 
 #: data/codex.json:landmarks.propane_tank.name
 msgid "Propane Tank"
@@ -8933,7 +8933,7 @@ msgstr "Utilitário / Suporte"
 
 #: data/designs.json:designs[patch].desc
 msgid "Medic cross, tool box, and a case of spares for any robot in need."
-msgstr ""
+msgstr "Cruz médica, caixa de ferramentas e uma maleta de peças para qualquer robô em apuros."
 
 #: data/designs.json:designs[patch].buff.text
 msgid "+6% robot work speed"
@@ -8941,7 +8941,7 @@ msgstr "+6% de velocidade de trabalho dos robôs"
 
 #: data/designs.json:designs[patch].unlock.text
 msgid "Repair 3 outposts or upgrade one kind of robot to Mk III"
-msgstr ""
+msgstr "Conserte 3 postos avançados ou melhore um tipo de robô para Mk III"
 
 #: data/designs.json:designs[patch].unlock.any[0].unit
 msgid "outposts"
@@ -9511,11 +9511,11 @@ msgstr "Na natureza, braços abertos, guardando um campo."
 
 #: data/eggs.json:eggs[scarecrow].lore
 msgid "A farm robot in a straw hat and an old coat, arms out, guarding a field of trash. No crows have come in three hundred years."
-msgstr ""
+msgstr "Um robô fazendeiro de chapéu de palha e casaco velho, braços abertos, guardando um campo de lixo. Nenhum corvo apareceu em trezentos anos."
 
 #: data/eggs.json:eggs[scarecrow].toast
 msgid "The scarecrow robot creaks its arms down, then up again. It has been a very long shift."
-msgstr ""
+msgstr "O robô espantalho abaixa os braços rangendo e levanta de novo. Foi um turno muito longo."
 
 #: data/eggs.json:eggs[fishing_net].name
 msgid "Net Gains"
@@ -10093,7 +10093,7 @@ msgstr "Luz neon embaixo"
 
 #: data/events.json:liveries[livery_neon].desc
 msgid "A cyan glow ring under every robot."
-msgstr ""
+msgstr "Um anel de luz ciano embaixo de cada robô."
 
 #: data/events.json:liveries[livery_sunset].name
 msgid "Sunset Underglow"
@@ -10533,7 +10533,7 @@ msgstr "Carpa holo"
 
 #: data/events.json:trinkets[capsule_holo_koi].desc
 msgid "A hologram fish that swims round your chest."
-msgstr ""
+msgstr "Um peixe holográfico que nada em volta do seu peito."
 
 #: data/events.json:trinkets[capsule_moon_rock].name
 msgid "Moon Rock"
@@ -14782,11 +14782,11 @@ msgstr "Barbatana"
 
 #: data/style_parts.json:options.head[antenna].unlock.cond.unit data/style_parts.json:swatches[mint].unlock.cond.unit
 msgid "base level"
-msgstr ""
+msgstr "nível da base"
 
 #: data/style_parts.json:options.head[antenna].unlock.text
 msgid "Upgrade a base to level 2"
-msgstr ""
+msgstr "Melhore uma base para o nível 2"
 
 #: data/style_parts.json:options.head[sprout].name
 msgid "Sprout leaf"
@@ -14870,7 +14870,7 @@ msgstr "Céu"
 
 #: data/style_parts.json:swatches[mint].unlock.text
 msgid "Upgrade a base to level 3"
-msgstr ""
+msgstr "Melhore uma base para o nível 3"
 
 #: data/style_parts.json:swatches[hazard].name
 msgid "Hazard yellow"
@@ -15682,19 +15682,19 @@ msgstr "Onda após onda. A gente não está mais terminando um trabalho, {name}.
 
 #: data/wren_lines.json:biome_arrival
 msgid "New ground. I don't know this place."
-msgstr ""
+msgstr "Chão novo. Não conheço este lugar."
 
 #: data/wren_lines.json:biome_arrival
 msgid "This is the wild. No streets, no buildings. Only the land, and what was left on it."
-msgstr ""
+msgstr "Essa é a natureza selvagem. Sem ruas, sem prédios. Só a terra, e o que ficou nela."
 
 #: data/wren_lines.json:biome_arrival
 msgid "Open country. No streets, no walls. The same work."
-msgstr ""
+msgstr "Campo aberto. Sem ruas, sem muros. O mesmo trabalho."
 
 #: data/wren_lines.json:biome_arrival
 msgid "Every part of Verdance has its own colours under the trash. Let's see what these are."
-msgstr ""
+msgstr "Cada parte de Verdance tem suas próprias cores debaixo do lixo. Vamos ver quais são estas."
 
 #: data/wren_lines.json:outpost_repaired
 msgid "A light came on, far out. That was you."
@@ -16118,7 +16118,7 @@ msgstr "Olha só. Arruinado, empoeirado, ninguém planta nada aqui há séculos.
 
 #: data/wren_lines.json:garden_place
 msgid "That looks good there."
-msgstr ""
+msgstr "Ficou bom aí."
 
 #: data/wren_lines.json:garden_place
 msgid "A place to sit. The Settlers would like that."
@@ -16126,7 +16126,7 @@ msgstr "Um lugar para sentar. Os Colonos iam gostar."
 
 #: data/wren_lines.json:garden_place
 msgid "A bench, a lamp, a fountain. It looks like a place people would come back to."
-msgstr ""
+msgstr "Um banco, uma luminária, uma fonte. Parece um lugar para onde as pessoas voltariam."
 
 #: data/wren_lines.json:home_arrive
 msgid "...new sky... two suns..."
