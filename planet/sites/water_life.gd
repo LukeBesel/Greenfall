@@ -771,8 +771,8 @@ static func _reed_mesh() -> Mesh:
 static func _pad_mesh() -> Mesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var ctr := Color(0.08, 0.16, 0.07)
-	var rimc := Color(0.14, 0.23, 0.09)
+	var ctr := Color(0.065, 0.13, 0.06)  # [water] at noon brighter ones read lime on the clear water
+	var rimc := Color(0.11, 0.185, 0.075)
 	var n: int = 13
 	var notch: float = deg_to_rad(10.0)
 	for i: int in n:
