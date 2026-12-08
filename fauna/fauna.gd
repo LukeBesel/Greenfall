@@ -147,6 +147,7 @@ func setup(p_world: Node) -> void:
 		_dev_to_sea_shore()
 	dense = DevHooks.has("fauna-dense")
 	FaunaSounds.ensure()
+	FaunaNativeSounds.ensure()  # [wildlife] Verdance's own animals' calls
 	_crickets = AudioStreamPlayer.new()
 	_crickets.bus = "Ambience"  # [v6sound] wildlife beds follow the Ambience slider
 	_crickets.stream = FaunaSounds.crickets_loop()
@@ -2468,7 +2469,7 @@ func _batch(model: String) -> MultiMeshInstance3D:
 	# hands the shader COLOR = 0, so every shader-rigged animal drew black. White instance colours
 	# cost 4 floats an animal and are right on every renderer (tools/fauna_lineup.tscn shows it).
 	mm.use_colors = true
-	mm.mesh = FaunaModels.mesh(_mesh_id(model))  # [wildlife] (a stand-in while a native model is missing)
+	mm.mesh = FaunaModels.mesh(model)
 	mm.instance_count = 8
 	mm.visible_instance_count = 0
 	var mi := MultiMeshInstance3D.new()
@@ -2521,22 +2522,6 @@ func _flush_batches() -> void:
 			mm.set_instance_color(k, Color.WHITE)
 			mm.set_instance_custom_data(k, list[k][1])
 		list.clear()
-
-
-## [wildlife] TEMPORARY stand-ins for Verdance's own species until their meshes land (the native
-## models branch, fauna/fauna_native_models.gd): used only while FaunaModels.IDS lacks the id and that
-## file is missing. Remove once merged.
-const NATIVE_STANDIN: Dictionary = {"glasswing_fly": "crane_fly", "mossback": "turtle", "mossback_tuck": "turtle",
-	"skipper": "frog", "driftbell": "fish", "longback": "seal"}
-static var _native_models: int = -1
-
-
-static func _mesh_id(model: String) -> String:
-	if not NATIVE_STANDIN.has(model) or model in FaunaModels.IDS:
-		return model
-	if _native_models < 0:
-		_native_models = 1 if ResourceLoader.exists("res://fauna/fauna_native_models.gd") else 0
-	return model if _native_models == 1 else str(NATIVE_STANDIN[model])
 
 
 ## Procedural meshes carry the rig (CUSTOM0); the vendor rat keeps its own materials.

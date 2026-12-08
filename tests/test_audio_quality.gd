@@ -161,10 +161,10 @@ func test_cat_sounds_are_not_a_helicopter() -> void:
 ## history: rattling wind, a helicopter cat, too many birds, the same chirp over and over).
 func test_native_animal_sounds_are_soft_and_varied() -> void:
 	var sounds: Dictionary = {}
-	FaunaSounds._synth_all(sounds)
+	FaunaNativeSounds.synth_all(sounds)
 	var want: Dictionary = {"glasswing_call": 5, "skipper_click": 6, "mossback_tuck": 4, "longback_breath": 4}
 	for nm: String in want:
-		assert_true(nm in FaunaSounds.NAMES, "%s is registered on Audio" % nm)
+		assert_true(nm in FaunaNativeSounds.NAMES, "%s is registered on Audio" % nm)
 		var list: Array = sounds.get(nm, [])
 		assert_gte(list.size(), int(want[nm]), "%s takes" % nm)
 		var sigs: Dictionary = {}

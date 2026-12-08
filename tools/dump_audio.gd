@@ -65,6 +65,7 @@ func _process(_dt: float) -> void:
 	_wav("fauna_crickets", FaunaSounds.crickets_loop(), "bed")
 	var animals: Dictionary = {}  # the wildlife's calls (mew, meow, birds, ...), fauna/fauna_sounds.gd
 	FaunaSounds._synth_all(animals)
+	FaunaNativeSounds.synth_all(animals)  # [wildlife] Verdance's own animals (fauna/fauna_native_sounds.gd)
 	for n: String in animals:
 		var list: Array = animals[n]
 		for v: int in list.size():
