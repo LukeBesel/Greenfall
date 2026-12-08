@@ -13,7 +13,11 @@ Mac GPU. Frames named `screenshots/...` are not in git (the folder is ignored); 
 - Step frames, the checklist's four cards and story steps 0-10, Lumi stood 12 m from the step's target:
   `tools/shot.sh guide/steps_day --orbit --no-intro --step-shots=6 --step-shots-checklist --step-shots-to=10 --step-shots-goals=0
   --step-shots-tag=_day` (before the fixes) and the same with `--orbit-time=0.02 --step-shots-tag=_night` (after the first fixes).
-  Boards: `docs/qa/guide/steps_day_before.jpg`, `docs/qa/guide/steps_night_after1.jpg`.
+  Boards: `docs/qa/guide/steps_day_before.jpg`, `docs/qa/guide/steps_night_after1.jpg`, and the day frames again after all
+  the fixes, `docs/qa/guide/steps_day_after.jpg`.
+- After the fixes: `--walk-opening` PASS and `--walk-home` PASS (17 reloads) on the first stage (74228c2); `tools/check_guide.sh`
+  PASS on the second (15 game minutes played, 0 faults; after the load the card and guide were up in 0.1 s); the full
+  `tools/run_tests.sh` on the merge with main: see the hand-off message.
 
 ## Found
 | # | What | Where seen | Whose | State |
@@ -40,9 +44,11 @@ that state; in play the step starts with the eight pieces just scooped in the ch
 ## Fixed (each with a check that fails without it)
 - **One beam** (`story/waypoint.gd`): every Waypoint is listed; the card's (child of Objectives) goes first, another waits while it
   has a place. `tests/test_guide.gd` (3 tests).
-- **A fade, never a slide** (`story/waypoint.gd` `_settle`): the beam shows a first place at once; a new place must be asked for
-  0.6 s, then the old beam fades out and the new one fades in (about 1.4 s in all). A flip shorter than 0.6 s moves nothing.
-  `tests/test_guide.gd` (5 tests).
+- **A fade, never a slide** (`story/waypoint.gd` `_settle`): the beam shows a first place at once and stays there as long as that
+  place is asked for at least once every 0.6 s; then it fades out and comes up wherever is asked now (about 1.4 s in all). A flip
+  shorter than 0.6 s moves nothing. `tests/test_guide.gd` (7 tests). The first version waited for the NEW place to be asked 0.6 s
+  without a break: a cleaning step's hex beam flickers with the camera (it is asked for only while the hex is off screen), so the
+  beam stayed 19 m from the card's place. The log's own `mismatch` check caught it (`screenshots/guide/clarity_dbg.log`, 2.2 min).
 - **The amber marker stays off places the beam marks** (`story/tutorial.gd` `marker_yields`). With the fix taken out,
   `--clarity-log --clarity-strict` writes `FAULT(two): 2 guides at once for 1.5 s: beam, marker` and exits 1
   (`screenshots/guide/clarity_before_fix.log`); with it, 0 faults.
@@ -56,4 +62,11 @@ that state; in play the step starts with the eight pieces just scooped in the ch
 - **`tools/check_guide.sh`** (in `tools/check_exit.sh`): a new game played about a quarter of an hour and its save loaded, strict.
 
 ## Left
+- For G1, new: a cleaning step's beam is asked for only while its hex is off screen or over 15 m away (`Objectives.hex_beam`), so
+  the ask flickers as the camera turns while Lumi works 6 m from the hex. The beam now holds steady through it, but a beam on the
+  hex Lumi is already working beside adds nothing: ask for it only when Lumi is outside the hex and some way off.
+- For G10: the checklist's lines in `story/tutorial.gd` say "bench" ("Fix the Settlers' old bench", "Buy an upgrade at the
+  bench"); the glossary says workbench. Left to the words track with its six translations.
+- Not looked at: the guide at the far bases in rendered frames (the log's `cards` and `two` checks will speak there), a controller,
+  the High preset, a real Mac.
 See the table: 6 (CD ray), 7 (beam look and colours), 8-10 (goal logic), 11 (far-base card and marks), 12 (bursts), 13 (title width).
