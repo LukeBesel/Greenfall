@@ -22,12 +22,32 @@ const LEG_M: float = 260.0
 const LEG_S: float = 2.8
 const FADE_S: float = 0.6
 ## The engines' run-up on the pad before the ship leaves it (s), and how the view sits for it.
-const SPOOL_S: float = 1.6
+const SPOOL_S: float = 2.0
 const LAUNCH_PITCH: float = -0.13
 const LAUNCH_DIST: float = 9.5
 const CLIMB_DIST: float = 19.0
 const LAND_DIST: float = 10.5
-const BOARD_ARC: float = 1.5  # how high Lumi rises getting into or out of the seat (m)
+## [launch] The flight never passes through the town: before each leg the ground along its path
+## is probed for colliders (the buildings' boxes) and the ship holds CLEAR_M over whatever is
+## under or just ahead of it, climbing toward a roof at no more than CLIMB_SLOPE m per m. It
+## rises straight up off the pad before it moves (RISE_K of the out leg) and comes down
+## straight onto the pad from HOVER_M at the end of the in leg (land_s seconds plus a fifth of
+## the leg).
+const CLEAR_M: float = 7.0
+const CLIMB_SLOPE: float = 0.7
+const HOVER_M: float = 10.0
+const RISE_K: float = 0.3
+const LAND_S: float = 0.8
+const PROBE_STEP_M: float = 4.0
+const PROBE_SIDE_M: float = 4.5
+## [launch] Getting in and out (owner, 8 Dec: "animation of him getting into rocket is bad"; it was
+## a shrinking robot sailing through the air). Now he moves as he does in play: turns and glides
+## over the ground to beside the cockpit, crouches, hops up and drops into the seat with a squash,
+## and settles down behind the sill as the canopy shuts. Climbing out is the same, backwards.
+const BOARD_SIDE_M: float = 1.5   # where he stands beside the cockpit to hop in (m out from the seat)
+const BOARD_HOP_M: float = 0.75   # how far the hop rises over the straight line to the seat
+const BOARD_SINK_M: float = 0.45  # how far he settles below the seat point once in
+const BOARD_S: float = 1.45       # seconds of the climb, either way
 const VEIL := Color(0.66, 0.8, 0.95)
 
 var ship: ShipModel
@@ -87,6 +107,10 @@ static func spool_s() -> float:
 	return cfg("spool_s", SPOOL_S)
 
 
+static func land_s() -> float:
+	return cfg("land_s", LAND_S)
+
+
 static func fade_s() -> float:
 	return cfg("fade_s", FADE_S)
 
@@ -97,7 +121,7 @@ static func cruise_alt() -> float:
 
 ## Seconds a hop is on screen (the build behind the veil comes on top).
 static func duration(_dist_m: float = 0.0) -> float:
-	return spool_s() + leg_s() * 2.0 + fade_s() * 2.0
+	return spool_s() + leg_s() * 2.0 + land_s() + fade_s() * 2.0
 
 
 ## Altitude along a leg 0..1: out leg climbs to the cruise height, in leg descends from it.
@@ -222,6 +246,7 @@ func hop_with(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTerra
 	cam.reset_frame(north)
 	cam.snap()
 	_focus.queue_free()
+	print("[hop] least clearance over the town %.1f m" % clear_min)
 	Audio.play("thud", 1.0, -6.0)
 	flying = false
 	hopped.emit(to_i)
@@ -386,6 +411,11 @@ static func nose_along(fwd: Vector3, up: Vector3) -> Basis:
 var _pad_basis: Basis = Basis()
 ## The least (nose direction . direction of travel) seen in flight: 1 = nose first, -1 = tail first (checks).
 var nose_dot_min: float = 1.0
+## [launch] The least clearance over what stands under the ship seen in flight, away from the
+## pads (m; checks: never below zero, or it flew through something).
+var clear_min: float = INF
+var _probe_h: PackedFloat32Array = PackedFloat32Array()
+var _probe_req: PackedFloat32Array = PackedFloat32Array()
 
 
 ## One visible leg along the great circle from angle a0 to a1 (radians around `axis` from dir_a).
@@ -393,8 +423,13 @@ var nose_dot_min: float = 1.0
 func _leg(dir_a: Vector3, axis: Vector3, a0: float, a1: float, outbound: bool, terrain: SphereTerrain, lumi: Node3D, land_at: Vector3, cam: SphereCam = null) -> void:
 	var t: float = 0.0
 	var prev: Vector3 = ship.global_position
-	var leg_t: float = leg_s()
+	var leg_t: float = leg_s() + (0.0 if outbound else land_s())
+	var land_k: float = 1.0 - (land_s() + 0.2 * leg_s()) / leg_t  # in leg: over the pad from here on
 	var dist0: float = cam.distance if cam else 0.0
+	await _probe(dir_a, axis, a0, a1, terrain, lumi)
+	var span: float = absf(a1 - a0) * terrain.R
+	var r0: float = maxf(_req(0.0), HOVER_M * 0.8)  # how high the ship rises before it moves off
+	var hover: float = maxf(_req(1.0), HOVER_M)     # the height it comes down from onto the pad
 	_lift0 = ship.lift if outbound else 0.0
 	_cues.clear()
 	if outbound:  # the ship leaves the pad: one burn for the whole leg, never retriggered
@@ -411,9 +446,18 @@ func _leg(dir_a: Vector3, axis: Vector3, a0: float, a1: float, outbound: bool, t
 			return
 		var k: float = clampf(t / leg_t, 0.0, 1.0)
 		progress = k * 0.5 + (0.0 if outbound else 0.5)
-		var e: float = smoothstep(0.15, 1.0, k) if outbound else smoothstep(0.0, 0.85, k)
+		var e: float = smoothstep(RISE_K, 1.0, k) if outbound else smoothstep(0.0, land_k, k)
 		var d: Vector3 = dir_a.rotated(axis, lerpf(a0, a1, e))
-		var pos: Vector3 = terrain.ground(d) + d * leg_alt(k, outbound)
+		var alt: float
+		if outbound:
+			alt = r0 * smoothstep(0.0, RISE_K, k) if k < RISE_K else maxf(maxf(_req(e), r0), leg_alt(k, true))
+		elif k < land_k:
+			alt = maxf(maxf(_req(e), hover), cruise_alt() * (1.0 - smoothstep(0.15, land_k, k)))
+		else:
+			alt = hover * (1.0 - smoothstep(land_k, 1.0, k))  # straight down, easing onto the gear
+		var pos: Vector3 = terrain.ground(d) + d * alt
+		if e * span > 8.0 and (outbound or (1.0 - e) * span > 8.0):  # away from the pads: the clearance kept
+			clear_min = minf(clear_min, alt - _under(e))
 		if not outbound and k >= 1.0:
 			pos = land_at
 		var fwd: Vector3 = pos - prev
@@ -424,18 +468,17 @@ func _leg(dir_a: Vector3, axis: Vector3, a0: float, a1: float, outbound: bool, t
 		# +Z (ShipModel), and looking_at points -Z down the path. nose_along leads with the nose; near
 		# the pad the ship turns between how it stands parked and its heading while it hovers.
 		var fly: Basis = nose_along(fwd, d)
-		var turn: float = smoothstep(0.02, 0.3, k) if outbound else 1.0 - smoothstep(0.72, 0.98, k)
+		var turn: float = smoothstep(0.05, RISE_K + 0.05, k) if outbound else 1.0 - smoothstep(land_k, land_k + (1.0 - land_k) * 0.75, k)
 		ship.global_transform = Transform3D(_pad_basis.slerp(fly, turn).orthonormalized() if _pad_basis != Basis() else fly, pos)
 		if turn > 0.99:
 			nose_dot_min = minf(nose_dot_min, ship.global_basis.z.normalized().dot(fwd.normalized()))
-		ship.set_lift(smoothstep(0.0, 0.25, k) if outbound else 1.0 - smoothstep(0.7, 1.0, k))
-		_fly_look(pos, land_at, k, outbound)  # [art5] look only: gear, main engines, the ground effects
-		_cue("mains", outbound and k >= 0.24, "whoosh", 0.6, -8.0)
-		_cue("gear", k >= (0.12 if outbound else 0.44), "servo", 0.9, -13.0)
+		_fly_look(pos, land_at, k, outbound, land_k)  # [art5] look only: gear, main engines, the ground effects
+		_cue("mains", outbound and k >= RISE_K - 0.04, "whoosh", 0.6, -8.0)
+		_cue("gear", k >= (0.12 if outbound else land_k), "servo", 0.9, -13.0)
 		if cam and outbound:  # the view opens out as the ship climbs away from it
 			cam.distance = lerpf(dist0, maxf(dist0, CLIMB_DIST), smoothstep(0.05, 0.9, k))
 		elif cam:  # and closes in for the touchdown, so the landing is seen, not a dot among roofs
-			cam.distance = lerpf(dist0, minf(dist0, LAND_DIST), smoothstep(0.45, 0.95, k))
+			cam.distance = lerpf(dist0, minf(dist0, LAND_DIST), smoothstep(land_k - 0.2, land_k + 0.2, k))
 		_focus.global_position = pos + d * 2.0
 		lumi.global_position = pos
 		prev = pos
@@ -449,18 +492,76 @@ func _leg(dir_a: Vector3, axis: Vector3, a0: float, a1: float, outbound: bool, t
 		await get_tree().process_frame
 
 
+## [launch] What stands along a leg: for samples every PROBE_STEP_M from a0 to a1, the highest
+## collider top (m above the ground) on the path and PROBE_SIDE_M either side (the wings).
+## Then the height the ship must hold at each sample: CLEAR_M over anything under it or within
+## its length behind, and over anything ahead less CLIMB_SLOPE per metre still to go, so it
+## climbs early and smoothly toward a roof instead of jumping.
+func _probe(dir_a: Vector3, axis: Vector3, a0: float, a1: float, terrain: SphereTerrain, lumi: Node3D) -> void:
+	await get_tree().physics_frame  # a site built this frame needs its colliders in the space
+	var span: float = absf(a1 - a0) * terrain.R
+	var n: int = maxi(2, int(ceil(span / PROBE_STEP_M)) + 1)
+	_probe_h = PackedFloat32Array()
+	_probe_h.resize(n)
+	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
+	var ex: Array[RID] = []
+	for co: Node in ship.find_children("*", "CollisionObject3D", true, false):
+		ex.append((co as CollisionObject3D).get_rid())
+	if lumi is CollisionObject3D:
+		ex.append((lumi as CollisionObject3D).get_rid())
+	for i: int in n:
+		var d: Vector3 = dir_a.rotated(axis, lerpf(a0, a1, float(i) / (n - 1)))
+		var g: Vector3 = terrain.ground(d)
+		var top: float = 0.0
+		for side: float in [-PROBE_SIDE_M, 0.0, PROBE_SIDE_M]:
+			var q := PhysicsRayQueryParameters3D.create(g + d * 320.0 + axis * side, g - d * 4.0 + axis * side)
+			q.exclude = ex
+			var hit: Dictionary = space.intersect_ray(q)
+			if not hit.is_empty():
+				top = maxf(top, ((hit["position"] as Vector3) - g).dot(d))
+		_probe_h[i] = top
+	var back: int = int(ceil(6.0 / PROBE_STEP_M))
+	var step: float = span / (n - 1)
+	_probe_req = PackedFloat32Array()
+	_probe_req.resize(n)
+	for i: int in n:
+		var r: float = 0.0
+		for j: int in range(maxi(0, i - back), n):
+			var ahead: float = maxf(0.0, float(j - i) * step - 6.0)
+			r = maxf(r, _probe_h[j] + CLEAR_M - CLIMB_SLOPE * ahead)
+		_probe_req[i] = r
+
+
+## The height the ship must hold at e (0..1 along the probed leg).
+func _req(e: float) -> float:
+	return _sample(_probe_req, e)
+
+
+## The highest thing under the ship at e.
+func _under(e: float) -> float:
+	return _sample(_probe_h, e)
+
+
+static func _sample(a: PackedFloat32Array, e: float) -> float:
+	if a.is_empty():
+		return 0.0
+	var x: float = clampf(e, 0.0, 1.0) * (a.size() - 1)
+	var i: int = mini(int(x), a.size() - 2) if a.size() > 1 else 0
+	return lerpf(a[i], a[mini(i + 1, a.size() - 1)], x - i)
+
+
 ## [art5] The flight's look (never its path): the main engines burn on the way, the gear hangs
 ## and folds once clear of the pad and comes down before the landing, and the lift engines blow
 ## dust along the ground near the pad (art/shuttle_fx.gd, laid out on the pad's local up).
-func _fly_look(pos: Vector3, pad: Vector3, k: float, outbound: bool) -> void:
+func _fly_look(pos: Vector3, pad: Vector3, k: float, outbound: bool, land_k: float = 0.7) -> void:
 	var up: Vector3 = pad.normalized()
 	var alt: float = maxf((pos - pad).dot(up), 0.0)
 	var off: float = (pos - pad - up * alt).length()
-	ship.plume.power = smoothstep(0.22, 0.5, k) if outbound else 1.0 - smoothstep(0.3, 0.62, k)
+	ship.plume.power = smoothstep(RISE_K - 0.08, RISE_K + 0.2, k) if outbound else 1.0 - smoothstep(land_k - 0.3, land_k, k)
 	# The lift engines carry the ship whenever it is slow: full from the first moment of a launch
 	# and until the feet are down on a landing, eased back while the main engines push it along.
-	ship.set_lift(lerpf(_lift0, 1.0, smoothstep(0.0, 0.035, k)) * (1.0 - 0.6 * smoothstep(0.35, 0.7, k)) if outbound else 0.4 + 0.6 * smoothstep(0.35, 0.62, k))
-	ship.set_legs(1.0 - smoothstep(0.1, 0.32, k) if outbound else smoothstep(0.42, 0.7, k))
+	ship.set_lift(lerpf(_lift0, 1.0, smoothstep(0.0, 0.035, k)) * (1.0 - 0.6 * smoothstep(RISE_K, RISE_K + 0.4, k)) if outbound else 0.4 + 0.6 * smoothstep(land_k - 0.3, land_k, k))
+	ship.set_legs(1.0 - smoothstep(0.1, 0.32, k) if outbound else smoothstep(land_k, land_k + (1.0 - land_k) * 0.6, k))
 	ship.set_airborne(alt > 0.04)
 	_need_fx()
 	if not _marked and outbound:  # lift-off: a puff and a scorch where it stood
@@ -490,13 +591,16 @@ func _spool(pad: Transform3D, cam: SphereCam, lumi: Patch = null) -> void:
 	_need_fx()
 	_cues.clear()
 	fx.tint(RocketPlume.WASH)  # the light on the pad is the flame's, not the Locker glow
-	# Boarding, in the same moment: the canopy lifts, Lumi goes up from where he stands into the
-	# seat, the canopy shuts over him. Look only (his model; the body is already out of play).
+	# Boarding first: the canopy lifts, Lumi glides to beside the cockpit, hops in and settles, the
+	# canopy shuts over him (_board_pose). Look only (his model; the body is already out of play).
 	var m: Node3D = lumi.model if lumi and is_instance_valid(lumi.model) else null
 	var seat: Vector3 = lumi.to_local(ship.to_global(ShipModel.seat(ship.tier))) if m else Vector3.ZERO
 	var board: bool = m != null and not Settings.reduced_motion and seat.length() < 12.0
+	var kb_end: float = minf(0.72, BOARD_S / s)  # the climb in takes this share of the time on the pad
 	if board:
 		lumi.visible = true
+		_board_u = 0.0
+		m.process_mode = Node.PROCESS_MODE_ALWAYS  # his springs and lean run while the body is parked
 		Audio.play("hydraulic", 1.3, -13.0, 0.03, "hop")
 	var t: float = 0.0
 	while t < s:
@@ -507,22 +611,20 @@ func _spool(pad: Transform3D, cam: SphereCam, lumi: Patch = null) -> void:
 			return
 		var k: float = clampf(t / s, 0.0, 1.0)
 		var e: float = k * k * (3.0 - 2.0 * k)
-		# Lumi gets in over the first half; the fans run up over the second, whining to lift-off.
-		var kf: float = smoothstep(0.45, 1.0, k)
+		# Lumi gets in first; the fans run up as he settles, whining to lift-off.
+		var f0: float = (kb_end - 0.12) if board else 0.0
+		var kf: float = smoothstep(f0, 1.0, k)
 		ship.set_lift(0.55 * kf * kf)
-		_cue("whine", k >= 0.45, "charge", 2.2 / (s * 0.55 + 0.3), -11.0)
+		_cue("whine", k >= f0, "charge", 2.2 / (s * (1.0 - f0) + 0.3), -11.0)
 		fx.fly(pad.origin, pad.origin, up, 0.0, ship.lift)
 		cam.pitch = lerpf(pitch0, maxf(pitch0, LAUNCH_PITCH), e)
 		cam.distance = lerpf(dist0, LAUNCH_DIST, e)
 		_focus.global_position = pad.origin + up * 2.0
 		if board:
-			var kb: float = smoothstep(0.04, 0.48, k)
-			# A high arc: from the play camera's side of the pad he is often behind the hull, so he
-			# rises over its roof and drops into the seat in view.
-			m.position = seat * kb + Vector3.UP * sin(PI * kb) * BOARD_ARC
-			m.scale = Vector3.ONE * lerpf(1.0, 0.4, kb)
-			ship.set_canopy(smoothstep(0.0, 0.1, k) * (1.0 - smoothstep(0.5, 0.68, k)))
-			for bk: float in [0.15, 0.25, 0.35]:  # dev: Lumi on his way in (tools/shuttle_shots.gd)
+			var kb: float = clampf(k / kb_end, 0.0, 1.0)
+			_board_pose(m, seat, kb)
+			ship.set_canopy(smoothstep(0.0, 0.25, kb) * (1.0 - smoothstep(0.92, 1.0, kb) * smoothstep(0.0, 0.12, k - kb_end)))
+			for bk: float in [0.2, 0.4, 0.55]:  # dev: Lumi on his way in (tools/shuttle_shots.gd)
 				var key: String = "board_%d" % int(bk * 100.0)
 				if shot_prefix != "" and k >= bk and not _shot_done.has(key):
 					_shot_done[key] = true
@@ -540,15 +642,15 @@ func _aboard(lumi: Patch, m: Node3D, board: bool) -> void:
 	if not board:
 		return
 	if is_instance_valid(m):
-		m.position = Vector3.ZERO
-		m.scale = Vector3.ONE
+		m.transform = Transform3D.IDENTITY
+		m.process_mode = Node.PROCESS_MODE_INHERIT
 	lumi.visible = false
 	if ship:
 		ship.set_canopy(0.0)
 
 
-## Arriving: the canopy lifts, Lumi comes up out of the seat and over to where he stands, and the
-## canopy shuts behind him. Look only: his body is already on the ground beside the ship with
+## Arriving: the canopy lifts, Lumi rises out of the seat, hops down beside the cockpit and glides
+## to where he stands, and the canopy shuts behind him (_board_pose, backwards). Look only: his body is already on the ground beside the ship with
 ## control back (saves, checks and the player's first step do not wait for it); only his model
 ## is carried from the seat, and Reduced motion leaves it out.
 func _climb_out(lumi: Patch, s: ShipModel) -> void:
@@ -556,28 +658,63 @@ func _climb_out(lumi: Patch, s: ShipModel) -> void:
 	if Settings.reduced_motion or lumi == null or s == null or not is_instance_valid(lumi.model):
 		return
 	var m: Node3D = lumi.model
-	var from: Vector3 = lumi.to_local(s.to_global(ShipModel.seat(s.tier)))
-	if from.length() > 12.0:  # not beside this ship (a skipped or odd landing): no show
+	var seat: Vector3 = lumi.to_local(s.to_global(ShipModel.seat(s.tier)))
+	if seat.length() > 12.0:  # not beside this ship (a skipped or odd landing): no show
 		return
 	_out_model = m
 	_out_ship = s
-	m.visible = false
+	_board_u = 1.0
+	_board_pose(m, seat, 1.0)
+	m.process_mode = Node.PROCESS_MODE_ALWAYS  # his springs and lean run while the body is parked
 	Audio.play("hydraulic", 1.3, -13.0, 0.03, "hop")
 	_out_tw = create_tween()
-	_out_tw.tween_method(s.set_canopy, 0.0, 1.0, 0.28).set_trans(Tween.TRANS_SINE)
-	_out_tw.tween_callback(func() -> void:
-		m.position = from
-		m.scale = Vector3.ONE * 0.4
-		m.visible = true)
+	_out_tw.tween_method(s.set_canopy, 0.0, 1.0, 0.3).set_trans(Tween.TRANS_SINE)
 	_out_tw.tween_method(func(k: float) -> void:
-		if not is_instance_valid(m):
-			return
-		var e: float = k * k * (3.0 - 2.0 * k)
-		m.position = from.lerp(Vector3.ZERO, e) + Vector3.UP * sin(PI * k) * BOARD_ARC
-		m.scale = Vector3.ONE * lerpf(0.4, 1.0, e), 0.0, 1.0, 0.62)
-	_out_tw.tween_interval(0.35)
-	_out_tw.tween_method(s.set_canopy, 1.0, 0.0, 0.5).set_trans(Tween.TRANS_SINE)
+		if is_instance_valid(m):
+			_board_pose(m, seat, 1.0 - k)
+			if is_instance_valid(s):
+				s.set_canopy(1.0 - smoothstep(0.55, 0.9, k)), 0.0, 1.0, BOARD_S)
 	_out_tw.tween_callback(_end_climb_out)
+
+
+## Lumi on his way between where he stands (u = 0) and the seat (u = 1), in his body's frame:
+## glide to beside the cockpit facing where he goes, crouch, hop in, squash, settle. The hop and
+## the landing fire as u passes them in either direction.
+func _board_pose(m: Node3D, seat: Vector3, u: float) -> void:
+	var flat := Vector3(seat.x, 0.0, seat.z)
+	var out: Vector3 = -flat.normalized() if flat.length() > 0.01 else Vector3.BACK
+	var side: Vector3 = flat + out * BOARD_SIDE_M if flat.length() > BOARD_SIDE_M else Vector3.ZERO
+	var pos: Vector3
+	var face: Vector3 = side if side.length() > 0.05 else flat
+	if u < 0.55:  # glide over the ground to beside the cockpit
+		var g: float = smoothstep(0.0, 0.55, u)
+		pos = side * g
+	elif u < 0.62:  # crouch, facing the seat
+		pos = side
+		face = flat - side
+	elif u < 0.9:  # the hop in
+		var v: float = (u - 0.62) / 0.28
+		pos = side.lerp(seat, smoothstep(0.0, 1.0, v)) + Vector3.UP * sin(PI * v) * BOARD_HOP_M
+		face = flat - side
+	else:  # in: settle down behind the sill
+		pos = seat - Vector3.UP * BOARD_SINK_M * smoothstep(0.9, 1.0, u)
+		face = flat - side
+	var yaw: float = atan2(-face.x, -face.z) if face.length() > 0.01 else 0.0
+	# Turn from how he stood at the start (and back to it at the end of a climb-out).
+	yaw = lerp_angle(0.0, yaw, smoothstep(0.0, 0.12, u))
+	m.transform = Transform3D(Basis(Vector3.UP, yaw), pos)
+	if m.has_method("set_motion") and u < 0.55:
+		var spd: float = (side.length() / (0.55 * BOARD_S)) * sin(PI * u / 0.55)
+		m.call("set_motion", spd, spd / 3.0, Vector2(0.0, -spd * 2.0), get_process_delta_time())
+	var hop_u: float = 0.6
+	var land_u: float = 0.9
+	if (_board_u < hop_u) != (u < hop_u) and m.has_method("hop"):
+		m.call("hop", 0.8)
+		Audio.play("whoosh", 1.6, -16.0, 0.05, "hop")
+	if (_board_u < land_u) != (u < land_u) and m.has_method("land"):
+		m.call("land", 0.5)
+		Audio.play("clunk", 1.2, -12.0, 0.05, "hop")
+	_board_u = u
 
 
 ## Lumi's model back on his body and the canopy shut, whatever the climb-out was doing.
@@ -586,9 +723,9 @@ func _end_climb_out() -> void:
 		_out_tw.kill()
 	_out_tw = null
 	if is_instance_valid(_out_model):
-		_out_model.position = Vector3.ZERO
-		_out_model.scale = Vector3.ONE
+		_out_model.transform = Transform3D.IDENTITY
 		_out_model.visible = true
+		_out_model.process_mode = Node.PROCESS_MODE_INHERIT
 	if is_instance_valid(_out_ship):
 		_out_ship.set_canopy(0.0)
 	_out_model = null
@@ -639,6 +776,7 @@ var _cues: Dictionary = {}  # the leg's sounds already played
 var _out_tw: Tween          # the climb-out after a landing
 var _out_model: Node3D
 var _out_ship: ShipModel
+var _board_u: float = 0.0     # where the last boarding pose was (hop / land fire as it passes them)
 
 
 ## Sky-blue veil over the screen (a = 0 clear, 1 covered).

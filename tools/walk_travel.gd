@@ -993,6 +993,7 @@ static func _fly_by_click(so: SliceOrbit, to_site: int, first: bool) -> void:
 	await _frames(tree, 3)
 	_check(os_.hop.flying, "the click on Fly lifts off")
 	os_.hop.nose_dot_min = 1.0
+	os_.hop.clear_min = INF
 	if DevHooks.has("walk-travel-back") and first:  # the whole flight, unskipped: the nose leads all the way
 		for k: int in 400:
 			if not os_.hop.flying:
@@ -1000,6 +1001,7 @@ static func _fly_by_click(so: SliceOrbit, to_site: int, first: bool) -> void:
 			await tree.create_timer(0.25).timeout
 	await _wait(tree, 1.0)
 	_check(os_.hop.nose_dot_min > 0.9, "the ship flies nose first (nose . travel %.2f at worst)" % os_.hop.nose_dot_min)
+	_check(os_.hop.clear_min > 1.0, "the ship never flies through a building (least clearance %.1f m)" % os_.hop.clear_min)
 	if os_.hop.flying:
 		await _tap(tree, "interact")  # skip the flight
 	for k: int in 240:
