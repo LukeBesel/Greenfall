@@ -106,10 +106,10 @@ func tree(c: BaseCharacter, bt: Batch, p: Vector2, h: float = 7.0) -> void:
 		var q: Vector3 = tips[k]
 		for j: int in 2:
 			var o := Vector3(c.rng.randf_range(-0.6, 0.6), c.rng.randf_range(-0.7, 0.2), c.rng.randf_range(-0.6, 0.6))
-			g.add("leaves", KitMesh.pebble(c.rng.randi() % 4), t * Transform3D(Basis(Vector3.UP, c.rng.randf() * TAU).scaled(Vector3(1.0, 0.8, 1.0) * c.rng.randf_range(0.75, 1.05)), q + o), -1.0, 0.5)
+			g.add("leaves", KitMesh.pebble(c.rng.randi() % 4), t * Transform3D(Basis(Vector3.UP, c.rng.randf() * TAU).scaled(Vector3(1.0, 0.8, 1.0) * c.rng.randf_range(0.95, 1.3)), q + o), -1.0, 0.5)
 	for j: int in 4:
 		var a: float = TAU * j / 4.0
-		g.add("leaves", KitMesh.pebble(j), t * Transform3D(Basis(Vector3.UP, a).scaled(Vector3(1.1, 0.85, 1.1)), Vector3(cos(a) * 0.7, h * 0.74 + (j % 2) * 0.5, sin(a) * 0.7)), -1.0, 0.5)
+		g.add("leaves", KitMesh.pebble(j), t * Transform3D(Basis(Vector3.UP, a).scaled(Vector3(1.35, 1.0, 1.35)), Vector3(cos(a) * 0.8, h * 0.74 + (j % 2) * 0.5, sin(a) * 0.8)), -1.0, 0.5)
 	c.solid(Vector3(p.x, 0, p.y), Vector3(0.6, 3.0, 0.6))
 
 
