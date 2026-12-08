@@ -626,6 +626,7 @@ func _build_yard_systems() -> void:
 	cc.name = "CoreCharge"
 	cc.world = w
 	w.add_child(cc)
+	VerdanceEnding.on_world_ready(w)  # [g8film] the ark over the town in a save that has seen the ending; dev --verdance-ending
 	BuildBudget.lap("yard:cc")
 	await BuildBudget.check("yard:cc")  # [v5load]
 	w.set("core_charge", cc)

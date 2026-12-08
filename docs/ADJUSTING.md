@@ -402,6 +402,20 @@ of the pod (120 m: the film is shot round the pod); the Codex has the same butto
 it plays the game is stopped (the tree is paused), a stand-in plays Lumi and the film uses a pod of
 its own, so the save and the world cannot change (`tools/check_rewatch.sh`).
 
+The ending of this release (`story/verdance_ending.gd`, class `VerdanceEnding`): the Cradle comes
+home to Verdance. It answers the opening's last line ("I will find you"): five shots in the live
+world (behind Lumi; a long lens on one moving light in the sky; the ark coming down over the town;
+close on Lumi; high and wide with the title), WREN's six lines, then the credits, and the game
+carries on with the ark at rest over the town. Everything is in tables at the top of the file:
+`LINES` (second, text, seconds), `SHOTS` (start second, camera from/to and look from/to as offsets
+from Lumi with -z toward the ark, lens), `PARK` / `FAR` (where the ark rests and comes from),
+`DESCENT` (when it starts down and when it is at rest). The travel code starts it with
+`VerdanceEnding.play(world)`; `VerdanceEnding.playing` is true while it owns the screen. See it:
+`... godot --path . --rendering-driver opengl3 --resolution 960x540 --fixed-fps 10 -- --fresh --orbit --no-intro --verdance-ending=4 --quality=1 --intro-frames=screenshots/g8/end/x --intro-every=5`
+(headless without `--intro-frames`: `[ending]` lines). Rules held by `tests/test_verdance_ending.gd`:
+lines never overlap, none names another planet or a later update, the ark is at rest before
+"Welcome home, Lumi."
+
 See it (nobody can watch it in real time in the cloud box, so it is rendered as frames):
 
 - Off-world shots, no planet needed (about 6 minutes for all of them):
