@@ -7,11 +7,23 @@ extends RefCounted
 ## district should have now: Array of {sp, hex, n}, nearest hexes first, capped per species and
 ## for the district. Counts are stable (seeded by district, hex and species), so animals don't
 ## flicker as the plan is re-made.
+## [wildlife] On the globe a context also says sea (a water cell of the sea, FaunaSea), sea_far (a sea
+## cell FaunaSea.FAR_RINGS or more rings from land), sea_clean (the sea cell's floating junk is gone,
+## or the shore near it is mostly clean), sea_shore (land next to the sea) and lake_shore (land next to
+## other water; "fresh" species want it when on the sea's shore). Fauna adds the region
+## "coast" when its hub region holds sea.
 
 const PATH: String = "res://data/fauna.json"
 
 static var _cfg: Dictionary = {}
 static var _by_id: Dictionary = {}
+
+## Kinds planned as one group per hex (one entry, n members), not n animals.
+const GROUP_KINDS: Array[String] = ["swarm", "school", "drift"]  # [wildlife] drift: driftbells
+
+
+static func is_group(kind: String) -> bool:
+	return kind in GROUP_KINDS
 
 
 static func cfg() -> Dictionary:
@@ -79,9 +91,17 @@ static func suits(d: Dictionary, ctx: Dictionary, regs: Array, night: bool) -> b
 	if where == "district":
 		return false  # handled per district
 	var lv: Array = d.get("levels", [0, 5])
+	if where == "sea":  # [wildlife] the sea's own animals: back once its junk is gone or the shore near it is mostly clean
+		if not bool(ctx.get("sea", false)):
+			return false
+		if not bool(ctx.get("clean", false)) and not bool(ctx.get("sea_clean", false)):
+			return false
+		return not bool(d.get("open_sea", false)) or bool(ctx.get("sea_far", false))
 	if where == "water":
 		if not bool(ctx.get("water", false)) or not bool(ctx.get("clean", false)):
 			return false
+		if bool(ctx.get("sea", false)):
+			return false  # [wildlife] lake fish, ducks and turtles keep to the lakes
 		return not d.has("near_level") or int(ctx.get("near_level", 0)) >= int(d["near_level"])
 	if bool(ctx.get("water", false)):
 		return false
@@ -89,6 +109,10 @@ static func suits(d: Dictionary, ctx: Dictionary, regs: Array, night: bool) -> b
 		return false
 	if where == "shore" and not bool(ctx.get("shore", false)):
 		return false
+	if bool(d.get("sea_shore_on_coast", false)) and "coast" in regs and not bool(ctx.get("sea_shore", false)):
+		return false  # [wildlife] in a coast hub gulls and seals keep to the sea's shore, not a lake's
+	if bool(d.get("fresh", false)) and bool(ctx.get("sea_shore", false)) and not bool(ctx.get("lake_shore", true)):
+		return false  # [wildlife] frogs: fresh water only (a shore on the sea alone won't do)
 	var level: int = int(ctx.get("level", -1))
 	if bool(ctx.get("hub", false)):
 		if not bool(d.get("hub_ok", false)):
@@ -148,7 +172,7 @@ static func plan(contexts: Array, regs: Array, night: bool, district_seed: int, 
 		for ctx: Dictionary in order:
 			if used >= cap:
 				break
-			var group: bool = str(d.get("kind", "")) in ["swarm", "school"]
+			var group: bool = is_group(str(d.get("kind", "")))  # [wildlife]
 			var n: int = count_for(d, ctx, regs, night, district_seed, clarity)
 			if not group:
 				n = mini(n, cap - used)
@@ -157,14 +181,14 @@ static func plan(contexts: Array, regs: Array, night: bool, district_seed: int, 
 			out.append({"sp": sid, "hex": int(ctx["hex"]), "n": n})
 			used += 1 if group else n
 			total += 1 if group else n
-	# District cap: drop the farthest entries first (swarms and schools count once).
+	# District cap: drop the farthest entries first (swarms, schools and driftbells count once).
 	if total > max_total:
 		out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 			return float(focus_d.get(int(a["hex"]), 0.0)) < float(focus_d.get(int(b["hex"]), 0.0)))
 		var kept: Array = []
 		var acc: int = 0
 		for e: Dictionary in out:
-			var w: int = 1 if str(def(str(e["sp"])).get("kind", "")) in ["swarm", "school"] else int(e["n"])
+			var w: int = 1 if is_group(str(def(str(e["sp"])).get("kind", ""))) else int(e["n"])
 			if acc + w > max_total:
 				continue
 			acc += w
@@ -214,13 +238,25 @@ static func _contexts_cells(field: SphereField, level_of: Callable, cells: Packe
 	for h: int in cells:
 		inr[h] = true
 		lv[h] = int(level_of.call(h))
+	# [wildlife] The sea (FaunaSea: cached per field; a shore counts clean like the contexts' own "clean").
+	var sea := FaunaSea.of(field)
+	var wf: Callable = field.is_water
+	var nf: Callable = field.grid.neighbors
+	var land_clean: Callable = func(c: int) -> bool: return field.is_clean(c) or field.hex_hub[c] != 0
 	for h: int in cells:
 		var water: bool = field.is_water(h)
 		var hub: bool = field.hex_hub[h] != 0
 		var near: int = -1
 		var edge: bool = false
 		var shore: bool = false
+		var sea_shore: bool = false
+		var lake_shore: bool = false
 		for j: int in field.grid.neighbors(h):
+			if not water and field.is_water(j):  # [wildlife] (outside the region too: water is water)
+				if sea.is_sea(j, wf, nf):
+					sea_shore = true
+				else:
+					lake_shore = true
 			if not inr.has(j):
 				edge = true
 				continue
@@ -230,9 +266,14 @@ static func _contexts_cells(field: SphereField, level_of: Callable, cells: Packe
 			near = maxi(near, 1 if field.hex_hub[j] != 0 else int(lv[j]))
 			if int(lv[j]) < 4 and field.hex_hub[j] == 0:
 				edge = true
-		out.append({"hex": h, "level": int(lv[h]), "hub": hub, "water": water, "shore": shore and not water,
+		var c: Dictionary = {"hex": h, "level": int(lv[h]), "hub": hub, "water": water, "shore": (shore or sea_shore) and not water,
 			"clean": field.is_clean(h) or hub, "removed": field.removed_fraction(h), "locked": field.locked.has(h),
-			"edge": edge and int(lv[h]) >= 4, "near_level": near})
+			"edge": edge and int(lv[h]) >= 4, "near_level": near, "sea_shore": sea_shore, "lake_shore": lake_shore}
+		if water and sea.is_sea(h, wf, nf):  # [wildlife]
+			c["sea"] = true
+			c["sea_far"] = sea.land_rings(h, wf, nf) >= FaunaSea.FAR_RINGS
+			c["sea_clean"] = bool(c["clean"]) or sea.shore_clean(h, wf, nf, land_clean)
+		out.append(c)
 	return out
 
 
