@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dy2fhk65xhdc4"
-path="res://.godot/imported/field_play_camera.jpg-a3d87b3721f1d34347594d3ce05f2d70.ctex"
+uid="uid://uresqux53wq8"
+path="res://.godot/imported/litter_board.jpg-00615167eed920d19ad67f530c4a4c2c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://docs/art/junk/field_play_camera.jpg"
-dest_files=["res://.godot/imported/field_play_camera.jpg-a3d87b3721f1d34347594d3ce05f2d70.ctex"]
+source_file="res://docs/art/junk/litter_board.jpg"
+dest_files=["res://.godot/imported/litter_board.jpg-00615167eed920d19ad67f530c4a4c2c.ctex"]
 
 [params]
 

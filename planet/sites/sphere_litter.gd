@@ -49,7 +49,7 @@ const KINDS: Array = [
 	[0.21, 0.30, 3.0, 0.25], [0.22, 0.22, 2.0, 0.3], [0.34, 0.44, 1.6, 0.1], [0.40, 0.34, 2.2, 0.15],
 	[0.62, 0.50, 1.5, 0.04], [0.20, 0.16, 1.6, 0.5], [0.42, 0.36, 1.5, 0.15], [0.38, 0.32, 0.8, 0.12],
 	[0.16, 0.11, 0.9, 0.5], [0.30, 0.30, 0.8, 2.4], [0.11, 0.08, 0.6, 2.6], [0.12, 0.07, 0.8, 0.5],
-	[0.26, 0.26, 1.0, 2.2], [0.36, 0.28, 0.5, 0.08], [0.09, 0.24, 0.8, 0.3], [0.50, 0.50, 0.5, 2.0],
+	[0.26, 0.26, 1.0, 2.2], [0.36, 0.28, 0.5, 0.08], [0.09, 0.24, 0.8, 0.3], [0.24, 0.22, 0.4, 0.7],  # [junk2] the grit clump was 0.5 m and common in the gaps: dark discs like manhole covers
 ]
 const ITEM_SLOTS: Array[int] = [1, 2, 1, 2, 3, 1, 2, 3, 1]  # the nine tiny-item draws -> bottle, can, tin
 const LOGIC_MESHES: int = 13  # the piece stream still draws among 4 sheets + 9 items
@@ -72,11 +72,10 @@ func setup_globe(g: Node) -> void:
 	var st: SphereStreamer = g.get("streamer")
 	if st:
 		st.near_changed.connect(_on_near)
-		var near: Array[int] = []
-		for c: int in cells.n:
-			if cells.has_flag(c, SphereCells.F_NEAR):
-				near.append(c)
-		_on_near(PackedInt32Array(near), PackedInt32Array())
+		# [junk2] The ring as it stands now. This used to scan the cells for F_NEAR, a flag nothing
+		# sets, so a ring laid while the meshes loaded (a rendered run with `--litter-art`: its few
+		# assets load across frames) was missed and no litter appeared until Lumi crossed a cell.
+		_on_near(st.near_cells(), PackedInt32Array())
 	cells.cell_changed.connect(func(c: int) -> void:
 		if _cell.has(c):
 			refresh_hex(c))
@@ -135,9 +134,10 @@ func _process(_delta: float) -> void:
 
 ## [art3] The new carpet's meshes: one sheet (a shallow tent, 4 triangles) and three small items.
 func _build_meshes() -> void:
-	# Off by default until it has been seen in a rendered game frame: the first render showed no sheets
-	# (laid under the drawn ground); SHEET_LIFT is the fix, not yet looked at. `--litter-art` turns it on.
-	if not JunkLooks.enabled() or not DevHooks.has("litter-art"):
+	# [junk2] On by default now that it has been seen in rendered game frames (docs/art/junk). It
+	# never showed before because the near ring was missed (setup_globe), not because of its height.
+	# `--no-litter-art`: the old carpet of tinted paper quads.
+	if not JunkLooks.enabled() or DevHooks.has("no-litter-art"):
 		await super()
 		return
 	_art = true
