@@ -16,7 +16,7 @@ msgstr ""
 msgid "NEW CREWMATE  ·  %s"
 msgstr "新船员  ·  %s"
 
-#: art/vfx.gd:458
+#: art/vfx.gd:487
 msgid "Needs Lift %d"
 msgstr "需要举升力 %d"
 
@@ -44,7 +44,7 @@ msgstr "需要%s %d级"
 msgid "Needs research: %s"
 msgstr "需要研究：%s"
 
-#: autoload/Economy.gd:195 systems/research.gd:208
+#: autoload/Economy.gd:195 systems/research.gd:211
 msgid "Needs base level %d"
 msgstr "需要基地等级 %d"
 
@@ -144,119 +144,123 @@ msgstr "Glim：扫描（按住：升级）"
 msgid "Hover boost"
 msgstr "悬浮加速"
 
-#: autoload/Settings.gd:31
+#: autoload/Settings.gd:26
+msgid "Jump"
+msgstr "跳跃"
+
+#: autoload/Settings.gd:35
 msgid "View"
 msgstr "视图"
 
-#: autoload/Settings.gd:31
+#: autoload/Settings.gd:35
 msgid "Menu"
 msgstr "菜单"
 
-#: autoload/Settings.gd:31
+#: autoload/Settings.gd:35
 msgid "LS"
 msgstr "左摇杆"
 
-#: autoload/Settings.gd:32
+#: autoload/Settings.gd:36
 msgid "RS"
 msgstr "右摇杆"
 
-#: autoload/Settings.gd:32
+#: autoload/Settings.gd:36
 msgid "LB"
 msgstr "LB"
 
-#: autoload/Settings.gd:32
+#: autoload/Settings.gd:36
 msgid "RB"
 msgstr "RB"
 
-#: autoload/Settings.gd:33
+#: autoload/Settings.gd:37
 msgid "D-pad up"
 msgstr "方向键上"
 
-#: autoload/Settings.gd:33
+#: autoload/Settings.gd:37
 msgid "D-pad down"
 msgstr "方向键下"
 
-#: autoload/Settings.gd:34
+#: autoload/Settings.gd:38
 msgid "D-pad left"
 msgstr "方向键左"
 
-#: autoload/Settings.gd:34
+#: autoload/Settings.gd:38
 msgid "D-pad right"
 msgstr "方向键右"
 
-#: autoload/Settings.gd:35
+#: autoload/Settings.gd:39
 msgid "Share"
 msgstr "分享"
 
-#: autoload/Settings.gd:36
+#: autoload/Settings.gd:40
 msgid "Touchpad"
 msgstr "触摸板"
 
-#: autoload/Settings.gd:36
+#: autoload/Settings.gd:40
 msgid "Paddle 1"
 msgstr "背键 1"
 
-#: autoload/Settings.gd:560
+#: autoload/Settings.gd:597
 msgid "LMB"
 msgstr "左键"
 
-#: autoload/Settings.gd:561
+#: autoload/Settings.gd:598
 msgid "RMB"
 msgstr "右键"
 
-#: autoload/Settings.gd:562
+#: autoload/Settings.gd:599
 msgid "MMB"
 msgstr "中键"
 
-#: autoload/Settings.gd:563
+#: autoload/Settings.gd:600
 msgid "Wheel up"
 msgstr "滚轮上"
 
-#: autoload/Settings.gd:564
+#: autoload/Settings.gd:601
 msgid "Wheel down"
 msgstr "滚轮下"
 
-#: autoload/Settings.gd:565
+#: autoload/Settings.gd:602
 msgid "Mouse %d"
 msgstr "鼠标 %d"
 
-#: autoload/Settings.gd:567
+#: autoload/Settings.gd:604
 msgid "Button %d"
 msgstr "按键 %d"
 
-#: autoload/Settings.gd:572
+#: autoload/Settings.gd:609
 msgid "LS left"
 msgstr "左摇杆左"
 
-#: autoload/Settings.gd:572
+#: autoload/Settings.gd:609
 msgid "LS right"
 msgstr "左摇杆右"
 
-#: autoload/Settings.gd:573
+#: autoload/Settings.gd:610
 msgid "LS up"
 msgstr "左摇杆上"
 
-#: autoload/Settings.gd:573
+#: autoload/Settings.gd:610
 msgid "LS down"
 msgstr "左摇杆下"
 
-#: autoload/Settings.gd:574
+#: autoload/Settings.gd:611
 msgid "RS left"
 msgstr "右摇杆左"
 
-#: autoload/Settings.gd:574
+#: autoload/Settings.gd:611
 msgid "RS right"
 msgstr "右摇杆右"
 
-#: autoload/Settings.gd:575
+#: autoload/Settings.gd:612
 msgid "RS up"
 msgstr "右摇杆上"
 
-#: autoload/Settings.gd:575
+#: autoload/Settings.gd:612
 msgid "RS down"
 msgstr "右摇杆下"
 
-#: autoload/Settings.gd:586
+#: autoload/Settings.gd:623
 msgid "hold %s"
 msgstr "按住 %s"
 
@@ -393,23 +397,23 @@ msgstr "升空"
 msgid "Space / Esc  skip"
 msgstr "空格 / Esc  跳过"
 
-#: automation/rocket_tiers.gd:56 ui/robot_card.gd:252
+#: automation/rocket_tiers.gd:57 ui/robot_card.gd:252
 msgid "Top tier"
 msgstr "最高等级"
 
-#: automation/rocket_tiers.gd:59
+#: automation/rocket_tiers.gd:60
 msgid "Needs the Rocket Cargo research"
 msgstr "需要研究“火箭货运”"
 
-#: automation/rocket_tiers.gd:61 systems/homeward.gd:596
+#: automation/rocket_tiers.gd:62 systems/homeward.gd:596
 msgid "Not enough cubes or parts"
 msgstr "方块或零件不足"
 
-#: automation/rocket_tiers.gd:75
+#: automation/rocket_tiers.gd:76
 msgid "Rocket upgraded: %s."
 msgstr "火箭已升级：%s。"
 
-#: automation/stations.gd:122 automation/telescope.gd:103 robots/fabricator/bot_fabricator.gd:92
+#: automation/stations.gd:122 automation/telescope.gd:106 robots/fabricator/bot_fabricator.gd:92
 #: systems/camp/yard_builds.gd:88 ui/stations_panel.gd:97
 msgid "Built."
 msgstr "已建造。"
@@ -455,32 +459,28 @@ msgstr "每 3 个捆包送 1 个去回收炉"
 msgid "Every %dth bale to the recycler"
 msgstr "每 %d 个捆包送 1 个去回收炉"
 
-#: automation/telescope.gd:107
+#: automation/telescope.gd:110
 msgid "Requires hub level %d or research: %s."
 msgstr "需要基地等级 %d 或研究：%s。"
 
-#: automation/telescope.gd:109 automation/trash_bin.gd:87 robots/fabricator/bot_fabricator.gd:96
+#: automation/telescope.gd:112 automation/trash_bin.gd:87 robots/fabricator/bot_fabricator.gd:96
 #: systems/camp/camp.gd:443 systems/camp/hub_builds.gd:73 systems/camp/hub_builds.gd:150
 #: systems/camp/hub_builds.gd:160 systems/camp/hub_builds.gd:188 systems/camp/yard_builds.gd:98
 #: ui/telescope_panel.gd:41
 msgid "Not enough materials."
 msgstr "材料不足。"
 
-#: automation/telescope.gd:120
+#: automation/telescope.gd:123
 msgid "Telescope built. Walk up to it and press {interact} to look across the system."
 msgstr "望远镜已建成。走过去按 {interact}，眺望整个星系。"
 
-#: automation/telescope.gd:265 ui/telescope_panel.gd:11
+#: automation/telescope.gd:268 ui/telescope_panel.gd:11
 msgid "OBSERVATORY"
 msgstr "天文台"
 
-#: automation/telescope.gd:317
+#: automation/telescope.gd:320
 msgid "E   Telescope: look across the system"
 msgstr "E   望远镜：眺望整个星系"
-
-#: core/offline.gd:147
-msgid "While you were away, your robots earned %s cubes."
-msgstr "你不在的时候，机器人赚了 %s 个方块。"
 
 #: core/pace.gd:209
 msgid "This hex needs Lift %d to finish. Upgrade at the workbench."
@@ -642,7 +642,7 @@ msgstr "一起绽放"
 msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  生命"
 
-#: planet/orbit_layers.gd:182 planet/sites/orbit_sites.gd:249 robots/sphere/command_overlay.gd:195
+#: planet/orbit_layers.gd:182 planet/sites/orbit_sites.gd:262 robots/sphere/command_overlay.gd:195
 msgid "Base %d"
 msgstr "基地 %d"
 
@@ -650,9 +650,37 @@ msgstr "基地 %d"
 msgid "Press  {open_globe}  to see how much of the planet is clean"
 msgstr "按  {open_globe}  看看星球有多少已经干净"
 
-#: planet/orbit/orbit_crews.gd:226
+#: planet/orbit/orbit_crews.gd:221
 msgid "Your robot cleaned a hex! It counts: %d / %d"
 msgstr "你的机器人清理了一个六边形！也算数：%d / %d"
+
+#: planet/sites/far_yard.gd:93 data/workbench.json:tiers[0].name
+msgid "Workbench"
+msgstr "工作台"
+
+#: planet/sites/far_yard.gd:95 data/camp.json:builds.locker.name
+msgid "Locker"
+msgstr "储物柜"
+
+#: planet/sites/far_yard.gd:97 data/camp.json:builds.bot_bay.name data/workbench.json:tiers[1].name
+msgid "Bot Bay"
+msgstr "机器人舱"
+
+#: planet/sites/far_yard.gd:279 systems/camp/locker_cabinet.gd:45 tools/ui_audit_run.gd:223
+msgid "E   open locker"
+msgstr "E   打开储物柜"
+
+#: planet/sites/far_yard.gd:281
+msgid "E   Build here: %s  (%s)"
+msgstr "E   在这里建造：%s  (%s)"
+
+#: planet/sites/far_yard.gd:302
+msgid "Building it needs %s."
+msgstr "建造它需要 %s。"
+
+#: planet/sites/far_yard.gd:315
+msgid "Built: %s. It is this base's own."
+msgstr "建好了：%s。它属于这座基地。"
 
 #: planet/sites/hub_hop.gd:49
 msgid "{interact}  skip"
@@ -682,148 +710,156 @@ msgstr "港口镇"
 msgid "landmark"
 msgstr "地标"
 
-#: planet/sites/hub_plan.gd:294
+#: planet/sites/hub_plan.gd:298
 msgid "Everything sells for x%s now."
 msgstr "现在所有东西的售价 x%s。"
 
-#: planet/sites/hub_plan.gd:313
+#: planet/sites/hub_plan.gd:317
 msgid "Rocket piece: %s"
 msgstr "火箭部件：%s"
 
-#: planet/sites/hub_plan.gd:335
+#: planet/sites/hub_plan.gd:339
 msgid "+%s Cubes"
 msgstr "+%s 方块"
 
-#: planet/sites/hub_plan.gd:337
+#: planet/sites/hub_plan.gd:341
 msgid "+%d Parts"
 msgstr "+%d 零件"
 
-#: planet/sites/hub_plan.gd:339
+#: planet/sites/hub_plan.gd:343
 msgid "+%d Seeds"
 msgstr "+%d 种子"
 
-#: planet/sites/hub_plan.gd:343
+#: planet/sites/hub_plan.gd:347
 msgid "New: %s"
 msgstr "新获得：%s"
 
-#: planet/sites/hub_plan.gd:347
+#: planet/sites/hub_plan.gd:351
 msgid "New Lumi design: %s"
 msgstr "新的 Lumi 外观：%s"
 
-#: planet/sites/hub_purpose.gd:178
+#: planet/sites/hub_purpose.gd:177
 msgid "%s: %d%% clean, up %d%% while you were away."
 msgstr "%s：已清理 %d%%，你离开期间增加了 %d%%。"
 
-#: planet/sites/hub_purpose.gd:262
-msgid "Dig the landmark out. Clean hexes here: %d / %d"
-msgstr "把地标挖出来。清理这里的格子：%d / %d"
+#: planet/sites/hub_purpose.gd:266
+msgid "Clean hexes here to wake the %s: %d / %d"
+msgstr "清理这里的格子来唤醒：%s  %d / %d"
 
-#: planet/sites/hub_purpose.gd:264
+#: planet/sites/hub_purpose.gd:268
 msgid "Repair an outpost here: %d / %d"
 msgstr "修好这里的前哨站：%d / %d"
 
-#: planet/sites/hub_purpose.gd:267
+#: planet/sites/hub_purpose.gd:270
+msgid "Build on the marked spot: %s (%s)"
+msgstr "在标记的位置建造：%s (%s)"
+
+#: planet/sites/hub_purpose.gd:273
 msgid "Upgrade the rocket, then wake the %s"
 msgstr "先升级火箭，再唤醒：%s"
 
-#: planet/sites/hub_purpose.gd:268
+#: planet/sites/hub_purpose.gd:274
 msgid "Wake the %s (%s)"
 msgstr "唤醒：%s（%s）"
 
-#: planet/sites/hub_purpose.gd:302 tools/ui_audit_run.gd:626
+#: planet/sites/hub_purpose.gd:308 tools/ui_audit_run.gd:626
 msgid "E   Wake the %s  (%s)"
 msgstr "E   唤醒：%s  （%s）"
 
-#: planet/sites/hub_purpose.gd:303
+#: planet/sites/hub_purpose.gd:309
 msgid "%s: asleep. %s"
 msgstr "%s：沉睡中。%s"
 
-#: planet/sites/hub_purpose.gd:308
+#: planet/sites/hub_purpose.gd:314
 msgid "The rocket can carry supplies to %d bases. Upgrade it at the workbench."
 msgstr "火箭最多能给 %d 个基地运送补给。去工作台升级火箭。"
 
-#: planet/sites/hub_purpose.gd:324
+#: planet/sites/hub_purpose.gd:330
 msgid "Waking the %s needs %s."
 msgstr "唤醒（%s）需要 %s。"
 
-#: planet/sites/hub_purpose.gd:350
+#: planet/sites/hub_purpose.gd:356
 msgid "%s is awake. %s keeps cleaning when you fly on."
 msgstr "%s 醒来了。你飞走以后，%s 会继续清理。"
 
-#: planet/sites/hub_purpose.gd:376
+#: planet/sites/hub_purpose.gd:382
 msgid "%s grows: level %d."
 msgstr "%s 成长了：等级 %d。"
 
-#: planet/sites/hub_purpose.gd:404
+#: planet/sites/hub_purpose.gd:413
+msgid "Cleans by itself: %d hexes a minute"
+msgstr "自动清理：每分钟 %d 格"
+
+#: planet/sites/hub_purpose.gd:417
 msgid "%d robot working"
 msgid_plural "%d robots working"
 msgstr[0] "%d 台机器人在工作"
 
-#: planet/sites/hub_purpose.gd:426
+#: planet/sites/hub_purpose.gd:439
 msgid "Home: %d%% clean"
 msgstr "家：已清理 %d%%"
 
-#: planet/sites/hub_purpose.gd:428
+#: planet/sites/hub_purpose.gd:441
 msgid "Restored: %d%% clean"
 msgstr "已修复：已清理 %d%%"
 
-#: planet/sites/hub_purpose.gd:430
+#: planet/sites/hub_purpose.gd:443
 msgid "New"
 msgstr "新建"
 
-#: planet/sites/hub_purpose.gd:433
+#: planet/sites/hub_purpose.gd:446
 msgid "Ready to wake"
 msgstr "可以唤醒"
 
-#: planet/sites/hub_purpose.gd:434
+#: planet/sites/hub_purpose.gd:447
 msgid "Asleep: %d / %d"
 msgstr "沉睡中：%d / %d"
 
-#: planet/sites/hub_purpose.gd:445 ui/globe_view.gd:667
+#: planet/sites/hub_purpose.gd:458 ui/globe_view.gd:667
 msgid "%s   %d%% CLEAN"
 msgstr "%s   已清理 %d%%"
 
-#: planet/sites/hub_purpose.gd:447
+#: planet/sites/hub_purpose.gd:460
 msgid "%s   BASES %d/%d"
 msgstr "%s   基地 %d/%d"
 
-#: planet/sites/hub_purpose.gd:516
+#: planet/sites/hub_purpose.gd:537
 msgid "Restored. Next: take the rocket to %s."
 msgstr "已修复。下一步：乘火箭前往 %s。"
 
-#: planet/sites/hub_purpose.gd:520
+#: planet/sites/hub_purpose.gd:541
 msgid "All %d bases stand. Build the drive at the rocket."
 msgstr "%d 个基地都立起来了。到火箭那里造推进器吧。"
 
-#: planet/sites/hub_purpose.gd:699
+#: planet/sites/hub_purpose.gd:774
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
-#: planet/sites/orbit_sites.gd:130
+#: planet/sites/orbit_sites.gd:138
 msgid "The rocket is in flight."
 msgstr "火箭正在飞行。"
 
-#: planet/sites/orbit_sites.gd:152
+#: planet/sites/orbit_sites.gd:163
 msgid "Bases restored: %d of %d"
 msgstr "已修复基地：%d / %d"
 
-#: planet/sites/orbit_sites.gd:190
+#: planet/sites/orbit_sites.gd:201
 msgid "E   Rocket: choose a destination"
 msgstr "E   火箭：选择目的地"
 
-#: planet/sites/orbit_sites.gd:228
+#: planet/sites/orbit_sites.gd:241
 msgid "HOME"
 msgstr "家"
 
-#: planet/sites/orbit_sites.gd:228
+#: planet/sites/orbit_sites.gd:241
 msgid "NEXT STOP"
 msgstr "下一站"
 
-#: planet/sites/orbit_sites.gd:230
+#: planet/sites/orbit_sites.gd:243
 msgid "Upgrade the rocket first"
 msgstr "先升级火箭"
 
-#: planet/sites/orbit_sites.gd:248
+#: planet/sites/orbit_sites.gd:261
 msgid "%s site"
 msgstr "%s地点"
 
@@ -871,7 +907,7 @@ msgstr ""
 "堆肥压机  等级 %d\n"
 "料斗 %d%%  →  种子"
 
-#: plants/garden.gd:456
+#: plants/garden.gd:458
 msgid "A hex is fully restored. Something small is already living in it."
 msgstr "一个六角格完全恢复了。已经有小东西住在里面了。"
 
@@ -915,79 +951,79 @@ msgstr "埋藏零件  %s  ·  %.1f 米"
 msgid "BURIED PART  ·  SIGNAL %d%%"
 msgstr "埋藏零件  ·  信号 %d%%"
 
-#: player/patch.gd:178
+#: player/patch.gd:330
 msgid "Lumi rattles back up into the yard. That was odd."
 msgstr "Lumi 哐啷哐啷地回到了院子里。真奇怪。"
 
-#: player/patch.gd:246
+#: player/patch.gd:398
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumi 不会游泳。在工作台装上悬浮喷口，他就能飘过湖面。"
 
-#: player/patch.gd:373
+#: player/patch.gd:533
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "先去拿种子罐：跟着光束走到温室。"
 
-#: player/patch.gd:374
+#: player/patch.gd:534
 msgid "No seeds yet. Keep cleaning."
 msgstr "还没有种子。继续清理吧。"
 
-#: player/patch.gd:417 player/patch.gd:445
+#: player/patch.gd:577 player/patch.gd:605
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "种子用完了。开花的植物会掉落更多。"
 
-#: player/patch.gd:424
+#: player/patch.gd:584
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "先种下：按  {tool_plant}  拿出种子"
 
-#: player/patch.gd:428
+#: player/patch.gd:588
 msgid "Watering can is empty. Refill at the base."
 msgstr "水壶空了。回基地补水。"
 
-#: player/patch.gd:447
+#: player/patch.gd:607
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "先把这个六边形清理干净。种子需要干净的土地。"
 
-#: player/patch.gd:449
+#: player/patch.gd:609
 msgid "Something is growing here already. Try a free spot."
 msgstr "这里已经长着东西了。换个空位试试。"
 
-#: player/patch.gd:450
+#: player/patch.gd:610
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "种子要种在泥土里，不能种在路上或平台上。试试温室的苗床。"
 
-#: player/patch.gd:451
+#: player/patch.gd:611
 msgid "Seeds need soil, not road or the pad."
 msgstr "种子要种在泥土里，不能种在路上或平台上。"
 
-#: player/patch.gd:612
+#: player/patch.gd:776
 msgid "Your chest is empty. Scoop some trash first."
 msgstr "你的箱子是空的。先去捡些垃圾。"
 
-#: player/patch.gd:652
+#: player/patch.gd:816
 msgid "PERFECT BALE  %s"
 msgstr "完美捆包  %s"
 
-#: player/patch.gd:658
+#: player/patch.gd:822
 msgid "OVERSTUFFED  %s"
 msgstr "塞爆了  %s"
 
-#: player/patch.gd:662
+#: player/patch.gd:826
 msgid "PURE  %s"
 msgstr "纯净  %s"
 
-#: player/patch.gd:664
+#: player/patch.gd:828
 msgid "SURGE  %s"
 msgstr "冲劲  %s"
 
-#: player/patch.gd:667
+#: player/patch.gd:831
 msgid "  (streak +%d%%)"
 msgstr "  （连击 +%d%%）"
 
-#: player/patch.gd:718
+#: player/patch.gd:882
 msgid "Salvaged: %s"
 msgstr "回收：%s"
 
-#: player/patch.gd:749
+#: player/patch.gd:913
 msgid "Recovered: %s"
 msgstr "找回：%s"
 
@@ -1120,7 +1156,7 @@ msgid "Not enough parts"
 msgstr "零件不足"
 
 #: robots/fleet.gd:155 robots/fleet.gd:231 robots/water_net.gd:149
-#: systems/research.gd:212 systems/robot_builder.gd:350 systems/robot_builder.gd:402
+#: systems/research.gd:215 systems/robot_builder.gd:350 systems/robot_builder.gd:402
 #: ui/globe_view.gd:604
 msgid "Not enough cubes"
 msgstr "方块不足"
@@ -1186,7 +1222,7 @@ msgstr "正在补水：%s（%d%%）"
 msgid "base barrel"
 msgstr "基地水桶"
 
-#: robots/robot.gd:263 systems/research.gd:418
+#: robots/robot.gd:263 systems/research.gd:421
 msgid "tank"
 msgstr "水箱"
 
@@ -1539,35 +1575,35 @@ msgstr[0] "你不在的时候，这里的机器人清理了 %d 个六角格，�
 msgid "%s %s assembled. It looks around, then gets to work."
 msgstr "%s %s 组装完成。它四下看了看，就开始干活了。"
 
-#: scenes/slice.gd:134 ui/rockets_panel.gd:60
+#: scenes/slice.gd:133 ui/rockets_panel.gd:60
 msgid "Walk to the rocket on the launch pad and press [%s] to choose where to fly."
 msgstr "走到发射台上的火箭旁，按 [%s] 选择要飞去的地方。"
 
-#: scenes/slice.gd:144 ui/rockets_panel.gd:39
+#: scenes/slice.gd:143 ui/rockets_panel.gd:39
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "能量电池充能中：%s。火箭升级能让它们充得更快。"
 
-#: scenes/slice_orbit.gd:426
+#: scenes/slice_orbit.gd:425
 msgid "HEX CLEAN!  +%s"
 msgstr "六角格清理完毕！  +%s"
 
-#: scenes/slice_orbit.gd:442
+#: scenes/slice_orbit.gd:441
 msgid "Milestone: %d hexes clean!"
 msgstr "里程碑：%d 个六角格已清理！"
 
-#: scenes/slice_orbit.gd:520 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:565
+#: scenes/slice_orbit.gd:519 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:565
 msgid "E   Fix the workbench"
 msgstr "E   修理工作台"
 
-#: scenes/slice_orbit.gd:520 systems/camp/camp.gd:205
+#: scenes/slice_orbit.gd:519 systems/camp/camp.gd:205
 msgid "E   Open the workbench"
 msgstr "E   打开工作台"
 
-#: scenes/slice_orbit.gd:1064
+#: scenes/slice_orbit.gd:1063
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "升级需要工作台。回基地去吧。"
 
-#: scenes/slice_orbit.gd:1164 systems/camp/camp.gd:252
+#: scenes/slice_orbit.gd:1163 systems/camp/camp.gd:252
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "工作台修好了！在它旁边按 %s 购买升级。"
 
@@ -1631,8 +1667,8 @@ msgstr "继续游戏：第一个街区仍然开放，基地等级 %d。"
 msgid "%dh %02dm"
 msgstr "%d时%02d分"
 
-#: steam/demo_end_screen.gd:124 systems/remote_progress.gd:287 systems/extras/welcome_back.gd:56
-#: ui/globe_view.gd:758 ui/upgrade_card.gd:259
+#: steam/demo_end_screen.gd:124 systems/remote_progress.gd:312 ui/globe_view.gd:758
+#: ui/upgrade_card.gd:260
 msgid "%d min"
 msgstr "%d 分钟"
 
@@ -2067,51 +2103,59 @@ msgstr "目标完成  ·  %s"
 msgid "Goal complete  ·  %s"
 msgstr "目标完成  ·  %s"
 
-#: story/objectives.gd:1097
+#: story/objectives.gd:1107
 msgid "Baler in! Fill your chest, then press [%s] for a bale."
 msgstr "打包机装好了！装满箱子，然后按 [%s] 打包。"
 
-#: story/objectives.gd:1119 story/objectives.gd:1348 tools/walk_opening.gd:918
+#: story/objectives.gd:1129 story/objectives.gd:1365 tools/walk_opening.gd:1021
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "你的胸舱满了。按 [%s] 压一个捆包。"
 
-#: story/objectives.gd:1135
+#: story/objectives.gd:1145
 msgid "Your detector's found a robot part buried nearby. Follow the BURIED PART reading; it beeps once you're right on top of it."
 msgstr "你的探测器发现附近埋着一个机器人零件。跟着“埋藏零件”的读数走；走到正上方时它会哔哔响。"
 
-#: story/objectives.gd:1137
+#: story/objectives.gd:1147
 msgid "A part is buried nearby! Walk toward it until it beeps, then dig it up."
 msgstr "附近埋着一个零件！朝它走，听到哔哔声就把它挖出来。"
 
-#: story/objectives.gd:1349
+#: story/objectives.gd:1366
 msgid "Your chest is full. Bring it to the bin."
 msgstr "你的胸舱满了。带到垃圾桶去。"
 
-#: story/objectives.gd:1366 story/objectives.gd:1382
+#: story/objectives.gd:1383 story/objectives.gd:1407
 msgid "Too heavy. Upgrade Lift at the bench."
 msgstr "太重了。去工作台升级举升力。"
 
-#: story/objectives.gd:1372
+#: story/objectives.gd:1394
+msgid "Your chest is full. Follow the beam to this base's bin."
+msgstr "你的储物舱满了。跟着光束去这个基地的垃圾桶。"
+
+#: story/objectives.gd:1394
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "你的胸舱满了。回家吧：垃圾桶就在高高的烟柱下面。"
 
-#: story/objectives.gd:1376
+#: story/objectives.gd:1400 tools/walk_travel.gd:360
+msgid "Carry your bale to this base's scale by its bin."
+msgstr "把垃圾块搬到这个基地垃圾桶旁的秤上。"
+
+#: story/objectives.gd:1401
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "把捆包搬回家：秤就在高高的烟柱下面。"
 
-#: story/objectives.gd:1376
+#: story/objectives.gd:1401
 msgid "Carry your bale to the scale by the bin."
 msgstr "把捆包搬到垃圾桶旁边的秤上。"
 
-#: story/objectives.gd:1392
+#: story/objectives.gd:1417
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "火箭停在发射台上。目的地列表的第一项就是家。"
 
-#: story/objectives.gd:1393
+#: story/objectives.gd:1418
 msgid "Head home: follow the beam to the tall smoke."
 msgstr "回家吧：跟着光柱走到高高的烟柱那里。"
 
-#: story/objectives.gd:1404
+#: story/objectives.gd:1429
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "这里没有东西可捡。走到垃圾更多的地方去。"
 
@@ -2415,19 +2459,19 @@ msgstr "完成 %d 个委托后解锁"
 msgid "Locked"
 msgstr "未解锁"
 
-#: systems/cradle_mode.gd:263
+#: systems/cradle_mode.gd:264
 msgid "Heirloom unlocked: %s, level %d. It travels with Lumi to every world."
 msgstr "传家宝已解锁：%s，等级 %d。它会随 Lumi 去往每个世界。"
 
-#: systems/cradle_mode.gd:313 systems/cradle_mode.gd:319
+#: systems/cradle_mode.gd:314 systems/cradle_mode.gd:320
 msgid "Fully grown"
 msgstr "已满级"
 
-#: systems/cradle_mode.gd:320
+#: systems/cradle_mode.gd:321
 msgid "Restore a planet for a pick, or unlocks with Ark milestones (next: %s, at %d restoration)"
 msgstr "恢复一个星球可获得一次选择，或随方舟里程碑解锁（下一个：%s，恢复度 %d）"
 
-#: systems/cradle_mode.gd:333
+#: systems/cradle_mode.gd:334
 msgid "Heirloom: %s, level %d. It travels with Lumi to every world."
 msgstr "传家宝：%s，等级 %d。它会随 Lumi 前往每一个世界。"
 
@@ -2439,7 +2483,7 @@ msgstr "需要 %d 件收藏品（目前 %d 件）"
 msgid "Needs %d Seed of the Week paint chips (%d so far)"
 msgstr "需要 %d 枚“每周种子”色片（目前 %d 枚）"
 
-#: systems/decor.gd:124 systems/research.gd:204 systems/robot_builder.gd:348
+#: systems/decor.gd:124 systems/research.gd:207 systems/robot_builder.gd:348
 #: systems/robot_builder.gd:404 ui/stations_panel.gd:101 ui/telescope_panel.gd:44
 msgid "Needs %s"
 msgstr "需要 %s"
@@ -2863,135 +2907,131 @@ msgstr "经帧率检测后降低"
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "画质已设为%s，以保持流畅。你可以在设置中更改。"
 
-#: systems/remote_progress.gd:288
-msgid "While you were away (%s), the crew here kept at it at a steady remote pace: %s cubes."
-msgstr "你离开的这段时间（%s），这里的机器人队伍以远程节奏稳稳地干着活：%s 方块。"
+#: systems/remote_progress.gd:313
+msgid "While you were on another planet (%s of play), your robots here earned %s cubes."
+msgstr "你在别的星球时（游戏时间 %s），这里的机器人赚了 %s 个方块。"
 
-#: systems/remote_progress.gd:302
+#: systems/remote_progress.gd:325
 msgid "No world in view."
 msgstr "视野中没有世界。"
 
-#: systems/remote_progress.gd:304
+#: systems/remote_progress.gd:327
 msgid "A care package is already on its way."
 msgstr "补给包已经在路上了。"
 
-#: systems/remote_progress.gd:306
+#: systems/remote_progress.gd:329
 msgid "Needs %s cubes."
 msgstr "需要 %s 方块。"
 
-#: systems/research.gd:186
+#: systems/research.gd:189
 msgid "Unknown research"
 msgstr "未知研究"
 
-#: systems/research.gd:194
+#: systems/research.gd:197
 msgid "Already researched"
 msgstr "已研究"
 
-#: systems/research.gd:196
+#: systems/research.gd:199
 msgid "Researching now"
 msgstr "正在研究"
 
-#: systems/research.gd:198
+#: systems/research.gd:201
 msgid "Already queued"
 msgstr "已在队列中"
 
-#: systems/research.gd:210
+#: systems/research.gd:213
 msgid "Queue is full"
 msgstr "队列已满"
 
-#: systems/research.gd:358 ui/codex_screen.gd:893
+#: systems/research.gd:361 ui/codex_screen.gd:893
 msgid "%ds"
 msgstr "%d秒"
 
-#: systems/research.gd:405 systems/research.gd:466
+#: systems/research.gd:408 systems/research.gd:469
 msgid "Research: %s"
 msgstr "研究：%s"
 
-#: systems/research.gd:415
+#: systems/research.gd:418
 msgid "scoop reach"
 msgstr "铲子范围"
 
-#: systems/research.gd:415
+#: systems/research.gd:418
 msgid "scoop width"
 msgstr "铲子宽度"
 
-#: systems/research.gd:415
+#: systems/research.gd:418
 msgid "compartment size"
 msgstr "储物舱容量"
 
-#: systems/research.gd:416
+#: systems/research.gd:419
 msgid "bale value"
 msgstr "捆包价值"
 
-#: systems/research.gd:416
+#: systems/research.gd:419
 msgid "magnet radius"
 msgstr "磁铁半径"
 
-#: systems/research.gd:416
+#: systems/research.gd:419
 msgid "scoop speed"
 msgstr "铲子速度"
 
-#: systems/research.gd:417
+#: systems/research.gd:420
 msgid "field-note cubes"
 msgstr "野外笔记方块"
 
-#: systems/research.gd:417
+#: systems/research.gd:420
 msgid "research speed"
 msgstr "研究速度"
 
-#: systems/research.gd:417
+#: systems/research.gd:420
 msgid "lake clarity"
 msgstr "湖水清澈度"
 
-#: systems/research.gd:418
+#: systems/research.gd:421
 msgid "speed"
 msgstr "速度"
 
-#: systems/research.gd:418
+#: systems/research.gd:421
 msgid "work rate"
 msgstr "工作效率"
 
-#: systems/research.gd:418
+#: systems/research.gd:421
 msgid "range"
 msgstr "范围"
 
-#: systems/research.gd:419
+#: systems/research.gd:422
 msgid "bale quality"
 msgstr "捆包品质"
 
-#: systems/research.gd:419
+#: systems/research.gd:422
 msgid "carry"
 msgstr "载重"
 
-#: systems/research.gd:420
+#: systems/research.gd:423
 msgid "plant growth"
 msgstr "植物生长"
 
-#: systems/research.gd:420
+#: systems/research.gd:423
 msgid "seeds per bloom"
 msgstr "每朵花的种子"
 
-#: systems/research.gd:441
+#: systems/research.gd:444
 msgid "Unlocks the %s robot"
 msgstr "解锁 %s 机器人"
 
-#: systems/research.gd:443
+#: systems/research.gd:446
 msgid "Unlocks %s seeds"
 msgstr "解锁%s种子"
 
-#: systems/research.gd:445
+#: systems/research.gd:448
 msgid "Unlocks: %s"
 msgstr "解锁：%s"
 
-#: systems/research.gd:626
-msgid "While you were away, research finished: %s."
-msgstr "你离开期间，研究完成了：%s。"
-
-#: systems/research.gd:665
+#: systems/research.gd:659
 msgid "New robot plans: %s. %s"
 msgstr "新的机器人图纸：%s。%s"
 
-#: systems/research.gd:670
+#: systems/research.gd:664
 msgid "Research complete: %s."
 msgstr "研究完成：%s。"
 
@@ -3136,10 +3176,6 @@ msgstr "博物馆"
 #: systems/camp/hub_builds.gd:178
 msgid "A hall with a plinth for everything Lumi found, for whoever comes next."
 msgstr "一座大厅，为卢米找到的每件东西都设了展台，留给后来的人。"
-
-#: systems/camp/locker_cabinet.gd:45 tools/ui_audit_run.gd:223
-msgid "E   open locker"
-msgstr "E   打开储物柜"
 
 #: systems/camp/machine_reveal.gd:46
 msgid "%s built."
@@ -3326,58 +3362,6 @@ msgstr "挑战完成"
 msgid "Keep exploring"
 msgstr "继续探索"
 
-#: systems/extras/welcome_back.gd:57
-msgid "%d h %d min"
-msgstr "%d 小时 %d 分钟"
-
-#: systems/extras/welcome_back.gd:69
-msgid "baled about %d bales"
-msgstr "压了大约 %d 个捆包"
-
-#: systems/extras/welcome_back.gd:71
-msgid "kept the base tidy"
-msgstr "把基地收拾得整整齐齐"
-
-#: systems/extras/welcome_back.gd:74 ui/codex_screen.gd:803
-msgid "Cubes earned"
-msgstr "赚到的方块"
-
-#: systems/extras/welcome_back.gd:76
-msgid "No hauler: Lumi cashed the stacked bales. A Haul Bug keeps them moving."
-msgstr "没有搬运机器人：Lumi 兑现了堆着的捆包。有 Haul Bug 才能让它们流转起来。"
-
-#: systems/extras/welcome_back.gd:78
-msgid "Plants grew"
-msgstr "植物生长"
-
-#: systems/extras/welcome_back.gd:80
-msgid "Flowers bloomed"
-msgstr "花开了"
-
-#: systems/extras/welcome_back.gd:82
-msgid "Bloomed (seeds)"
-msgstr "开花（种子）"
-
-#: systems/extras/welcome_back.gd:84
-msgid "Scrubbers cleaned the air"
-msgstr "净化器清洁了空气"
-
-#: systems/extras/welcome_back.gd:143
-msgid "WELCOME BACK"
-msgstr "欢迎回来"
-
-#: systems/extras/welcome_back.gd:144
-msgid "Away %s"
-msgstr "离开了 %s"
-
-#: systems/extras/welcome_back.gd:165
-msgid "Robots work up to %d h while you're away."
-msgstr "你不在时，机器人最多工作 %d 小时。"
-
-#: systems/extras/welcome_back.gd:168
-msgid "Back to work"
-msgstr "回去干活"
-
 #: systems/glim/glim.gd:14
 msgid "Find Glim first"
 msgstr "先找到 Glim"
@@ -3474,7 +3458,7 @@ msgstr "删除并开始"
 msgid "Settings"
 msgstr "设置"
 
-#: tools/title_walk.gd:153 tools/walk_opening.gd:737 ui/main_menu.gd:413
+#: tools/title_walk.gd:153 tools/walk_opening.gd:847 ui/main_menu.gd:413
 #: ui/pause_menu.gd:91
 msgid "Quit"
 msgstr "退出"
@@ -3641,7 +3625,7 @@ msgstr "车队"
 msgid "Fabricator"
 msgstr "制造机"
 
-#: ui/bench_kit.gd:163 ui/upgrade_card.gd:222
+#: ui/bench_kit.gd:163 ui/upgrade_card.gd:223
 msgid "need %s"
 msgstr "还差%s"
 
@@ -4102,6 +4086,10 @@ msgstr "不平整捆包"
 #: ui/codex_screen.gd:802
 msgid "Bales cashed in"
 msgstr "兑现的捆包"
+
+#: ui/codex_screen.gd:803
+msgid "Cubes earned"
+msgstr "赚到的方块"
 
 #: ui/codex_screen.gd:805 ui/globe_view.gd:233 data/hex_levels.json:levels[3].name
 msgid "Growing"
@@ -4878,48 +4866,48 @@ msgstr "WREN 信号   %d%%"
 msgid "HEX  %d%% CLEAR"
 msgstr "六角格  已清理 %d%%"
 
-#: ui/hud.gd:444
+#: ui/hud.gd:445
 msgid "CARRYING %d/%d"
 msgstr "携带 %d/%d"
 
-#: ui/hud.gd:495
+#: ui/hud.gd:500
 msgid "HEX  CLEAR"
 msgstr "六角格  已清理"
 
-#: ui/hud.gd:499
+#: ui/hud.gd:504
 msgid "HEX  %s"
 msgstr "六角格  %s"
 
-#: ui/hud.gd:502
+#: ui/hud.gd:507
 msgid "  SUSTAIN %d%%"
 msgstr "  稳定 %d%%"
 
-#: ui/hud.gd:504
+#: ui/hud.gd:509
 msgid "  THIRSTY"
 msgstr "  缺水"
 
 #. %s is the interact key or pad button glyph (E / A).
-#: ui/hud.gd:534
+#: ui/hud.gd:539
 msgid "%s   pick up bale"
 msgstr "%s   拿起捆包"
 
-#: ui/hud.gd:535
+#: ui/hud.gd:540
 msgid "%s   dig up part"
 msgstr "%s   挖出零件"
 
-#: ui/hud.gd:536
+#: ui/hud.gd:541
 msgid "%s   read memory shard"
 msgstr "%s   阅读记忆碎片"
 
-#: ui/hud.gd:537
+#: ui/hud.gd:542
 msgid "%s   pick up the seed tin"
 msgstr "%s   拿起种子罐"
 
-#: ui/hud.gd:538
+#: ui/hud.gd:543
 msgid "%s   set bale down"
 msgstr "%s   放下捆包"
 
-#: ui/hud.gd:539
+#: ui/hud.gd:544
 msgid "%s   workbench"
 msgstr "%s   工作台"
 
@@ -4962,6 +4950,10 @@ msgstr "工作台"
 #: ui/key_hints.gd:33
 msgid "photo"
 msgstr "拍照"
+
+#: ui/key_hints.gd:33
+msgid "jump"
+msgstr "跳"
 
 #: ui/key_hints.gd:135 ui/key_hints.gd:155
 msgid "tools"
@@ -5696,8 +5688,8 @@ msgid "CUBES"
 msgstr "方块"
 
 #: ui/research_panel.gd:41
-msgid "Research costs cubes and takes real time. It keeps going while you play or are away."
-msgstr "研究需要方块和真实时间。无论你在玩还是离开，它都会继续。"
+msgid "Research costs cubes and takes time. It keeps going while you play."
+msgstr "研究要花方块，也要花时间。你玩的时候它会继续。"
 
 #: ui/research_panel.gd:60
 msgid "RESEARCHING"
@@ -6439,11 +6431,11 @@ msgstr ""
 
 #: ui/telescope_view.gd:657
 msgid ""
-"Remote pace (%d%% of offline)\n"
+"Your robots there work while you play here.\n"
 "Waiting for you: %s cubes%s"
 msgstr ""
-"远程节奏（离线的 %d%%）\n"
-"等你来取：%s 方块%s"
+"你在这里玩的时候，那边的机器人也在干活。\n"
+"等你来拿：%s 个方块%s"
 
 #: ui/telescope_view.gd:660
 msgid "Send a care package (%s cubes)"
@@ -6525,11 +6517,11 @@ msgstr "满级"
 msgid "Max (%d)"
 msgstr "满级（%d）"
 
-#: ui/upgrade_card.gd:222
+#: ui/upgrade_card.gd:223
 msgid "need %s · ~%s"
 msgstr "还差%s · 约%s"
 
-#: ui/upgrade_card.gd:227
+#: ui/upgrade_card.gd:228
 msgid "Where it comes from:  %s"
 msgstr "来源：  %s"
 
@@ -7477,10 +7469,6 @@ msgstr "把植物残渣压成堆肥和种子。有东西长出来后就值得建
 msgid "A chunky old CD player on a crate by the fence. Plays the discs you find."
 msgstr "围栏边木箱上一台笨重的老式CD机。播放你找到的唱片。"
 
-#: data/camp.json:builds.locker.name
-msgid "Locker"
-msgstr "储物柜"
-
 #: data/camp.json:builds.locker.desc
 msgid "A tall steel locker by the bench. Open it to change Lumi's look, Glim's and your robots'."
 msgstr "工作台旁的高大钢制储物柜。打开它可以更换Lumi、Glim和机器人的外观。"
@@ -7492,10 +7480,6 @@ msgstr "机器人育儿所"
 #: data/camp.json:builds.nursery.desc
 msgid "A walled lawn with flower beds where retired robots tend the garden and lend your crew a hand."
 msgstr "一片围着矮墙、种着花坛的草坪，退休的机器人在这里照料花园，还会给你的队伍搭把手。"
-
-#: data/camp.json:builds.bot_bay.name data/workbench.json:tiers[1].name
-msgid "Bot Bay"
-msgstr "机器人舱"
 
 #: data/camp.json:builds.bot_bay.desc
 msgid "A robot workshop of its own in the yard. Walk up to it to build robots."
@@ -14951,10 +14935,6 @@ msgstr "没有搬运工"
 msgid "The Haul Bugs are on holiday. Every bale goes to the scale by hand."
 msgstr "Haul Bug 们去度假了。每个捆包都要手动送到秤上。"
 
-#: data/workbench.json:tiers[0].name
-msgid "Workbench"
-msgstr "工作台"
-
 #: data/workbench.json:tiers[0].desc
 msgid "The repaired bench: upgrades for Lumi and things to build."
 msgstr "修好的工作台：给 Lumi 的升级，还有可以建造的东西。"
@@ -16403,488 +16383,69 @@ msgstr "资金耗尽时，那座龙门吊把采矿船队拆成了废铁。方舟
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了，{name}。我们把它平了。"
 
-#~ msgid "Every patch you grow down there is one more bed like these. You're not lost, Lumi. You're replanting."
-#~ msgstr "你在下面种出的每一小片，都是又一块这样的苗床。你没有迷路，Lumi。你在重新播种。"
+#~ msgid "While you were away, your robots earned %s cubes."
+#~ msgstr "你不在的时候，机器人赚了 %s 个方块。"
 
-#~ msgid "The First Seed"
-#~ msgstr "第一颗种子"
+#~ msgid "While you were away, research finished: %s."
+#~ msgstr "你离开期间，研究完成了：%s。"
 
-#~ msgid "Find the first seed."
-#~ msgstr "找到第一颗种子。"
+#~ msgid "%d h %d min"
+#~ msgstr "%d 小时 %d 分钟"
 
-#~ msgid "Plant a seed."
-#~ msgstr "种下一颗种子。"
+#~ msgid "baled about %d bales"
+#~ msgstr "压了大约 %d 个捆包"
 
-#~ msgid "Gardener"
-#~ msgstr "园丁"
+#~ msgid "kept the base tidy"
+#~ msgstr "把基地收拾得整整齐齐"
 
-#~ msgid "Plant 100 seeds."
-#~ msgstr "种下 100 颗种子。"
+#~ msgid "No hauler: Lumi cashed the stacked bales. A Haul Bug keeps them moving."
+#~ msgstr "没有搬运机器人：Lumi 兑现了堆着的捆包。有 Haul Bug 才能让它们流转起来。"
 
-#~ msgid "Plant your first seeds."
-#~ msgstr "种下你的第一批种子。"
+#~ msgid "Plants grew"
+#~ msgstr "植物生长"
 
-#~ msgid "Keep planting."
-#~ msgstr "继续种吧。"
+#~ msgid "Flowers bloomed"
+#~ msgstr "花开了"
 
-#~ msgid "Golden today, a puff of wishes tomorrow. Each seed rides the wind to a new patch of clean ground. It plants itself, if you let it."
-#~ msgstr "今天金灿灿，明天就是一团愿望。每颗种子都乘着风飞向一片新的干净土地。只要你允许，它会自己种下自己。"
+#~ msgid "Bloomed (seeds)"
+#~ msgstr "开花（种子）"
 
-#~ msgid "Knee-high today. In a hundred years, a forest that smells of resin and rain. Lumi plants it carefully, for whoever comes after."
-#~ msgstr "今天只有膝盖高。一百年后，会是一片散发着松脂和雨水气息的森林。Lumi 小心地种下它，为了后来的人。"
+#~ msgid "Scrubbers cleaned the air"
+#~ msgstr "净化器清洁了空气"
 
-#~ msgid "Plant in the Dust Flats."
-#~ msgstr "种在尘土平原。"
+#~ msgid "WELCOME BACK"
+#~ msgstr "欢迎回来"
 
-#~ msgid "A cold-hardy seed for the Frozen Port."
-#~ msgstr "适合冰封港口的耐寒种子。"
+#~ msgid "Away %s"
+#~ msgstr "离开了 %s"
 
-#~ msgid "Plant on the drained streets of the Sunken City."
-#~ msgstr "种在沉没之城排干的街道上。"
+#~ msgid "Robots work up to %d h while you're away."
+#~ msgstr "你不在时，机器人最多工作 %d 小时。"
 
-#~ msgid "Plant in the Sunken City."
-#~ msgstr "种在沉没之城。"
+#~ msgid "Back to work"
+#~ msgstr "回去干活"
 
-#~ msgid "Research the Seedling Blueprint."
-#~ msgstr "研究 Seedling 蓝图。"
+#~ msgid "Buried drip lines. The meadow drinks while you are busy."
+#~ msgstr "埋在地下的滴灌管。你忙别的时候，草地自己喝水。"
 
-#~ msgid "A planter bot with a seed hopper on its back. It pats every seed into the soil, twice, just to be sure."
-#~ msgstr "一台背着种子料斗的种植机器人。它会把每颗种子拍进土里两次，就为了保险。"
+#~ msgid "While you were away (%s), the crew here kept at it at a steady remote pace: %s cubes."
+#~ msgstr "你离开的这段时间（%s），这里的机器人队伍以远程节奏稳稳地干着活：%s 方块。"
 
-#~ msgid "Research the Drip Blueprint."
-#~ msgstr "研究 Drip 蓝图。"
+#~ msgid "Research costs cubes and takes real time. It keeps going while you play or are away."
+#~ msgstr "研究需要方块和真实时间。无论你在玩还是离开，它都会继续。"
 
-#~ msgid "A watering bot with a sloshy tank. It makes a little happy gurgle when a plant drinks."
-#~ msgstr "一台带着晃荡水箱的浇水机器人。植物喝水时它会开心地咕噜一声。"
-
-#~ msgid "A helper that can clean, plant or water. Not the fastest at anything, but always where it is needed."
-#~ msgstr "一位能清理、种植或浇水的帮手。哪样都不是最快的，但总在需要它的地方。"
-
-#~ msgid "Old salt flats where a solar farm once powered half a continent. Sandstorms roll in every few minutes and bury cleaned ground again; Sustained hexes shelter their neighbours. The well is dry: Drips need Water Tanks."
-#~ msgstr "古老的盐滩，曾有一座太阳能电站为半个大陆供电。每隔几分钟就会刮起沙暴，再次掩埋清理过的地面；稳定的六角格能庇护邻格。井已经干了：Drip 需要水箱。"
-
-#~ msgid "The wind picks up junk from the open flats and drops it on clean ground. Planted hexes are never touched, and Sustained hexes break the wind for every hex next to them."
-#~ msgstr "风会卷起空旷平原上的废料，丢到干净的地面上。种了植物的六角格永远不会被波及，稳定的六角格还能为相邻的每一格挡风。"
-
-#~ msgid "A ring of hexes in front of the base where the Cradle will set down. It has to be clean and Sustained before the ark will trust it."
-#~ msgstr "基地前的一圈六角格，Cradle号将在这里降落。它必须干净且稳定，方舟才会信任它。"
-
-#~ msgid "Where: The edges of Sustained ground."
-#~ msgstr "出没：稳定地块的边缘。"
-
-#~ msgid "Where: Sustained and Thriving hexes."
-#~ msgstr "出没：稳定和繁茂的六角格。"
-
-#~ msgid "Where: Flowers on Sustained hexes."
-#~ msgstr "出没：稳定六角格上的花丛。"
-
-#~ msgid "Bees came back with the blooms. Every flower bed that stays watered gets its own little hum."
-#~ msgstr "蜜蜂随着花朵一起回来了。每一片一直有人浇水的花坛，都有属于自己的小小嗡嗡声。"
-
-#~ msgid "Where: Lake shores once they're planted."
-#~ msgstr "出没：种上植物后的湖岸。"
-
-#~ msgid "Where: Planted ground in the Dust Flats."
-#~ msgstr "出没：尘土平原种了植物的地面。"
-
-#~ msgid "Where: Planted ground at the Frozen Port."
-#~ msgstr "出没：冰封港口种了植物的地面。"
-
-#~ msgid "8% more seeds per bloom per level; each new world starts with 40 seeds per level in the pod (ready for when Lumi finds that world's seed tin)."
-#~ msgstr "每级每次开花多得 8% 种子；每个新世界开局时，着陆舱里每级额外有 40 颗种子（等 Lumi 找到那个世界的种子罐时就能用）。"
-
-#~ msgid "Seeds"
-#~ msgstr "种子"
-
-#~ msgid "SEEDS"
-#~ msgstr "种子"
-
-#~ msgid "For planting. The compost press turns paper, card and spent blooms into seeds."
-#~ msgstr "用来种植。堆肥压机把纸、纸板和凋谢的花变成种子。"
-
-#~ msgid "Rain! Your plants stay watered while it lasts."
-#~ msgstr "下雨了！雨停之前植物都不会缺水。"
-
-#~ msgid "Plants stay watered while it rains"
-#~ msgstr "下雨时植物保持湿润"
-
-#~ msgid "Plant %d sprouts"
-#~ msgstr "种下 %d 株嫩芽"
-
-#~ msgid "Grow %d plants to bloom"
-#~ msgstr "让 %d 株植物开花"
-
-#~ msgid "Get %d more hexes to Sustained"
-#~ msgstr "让另外 %d 个六角格达到稳定"
-
-#~ msgid "Get one more hex to Sustained"
-#~ msgstr "让再一个六角格达到稳定"
-
-#~ msgid "Needs no water. Mocks the Drips."
-#~ msgstr "不需要水。嘲笑 Drip。"
-
-#~ msgid "Find the seed tin"
-#~ msgstr "找到种子罐"
-
-#~ msgid "Plant the Settler seed"
-#~ msgstr "种下定居者的种子"
-
-#~ msgid "Get a hex to Planted"
-#~ msgstr "让一个六角格达到“已种植”"
-
-#~ msgid "Build a Seedling planter"
-#~ msgstr "建造一台 Seedling 种植机器人"
-
-#~ msgid "Plant 25 seeds"
-#~ msgstr "种下 25 颗种子"
-
-#~ msgid "Build a Drip watering robot"
-#~ msgstr "建造一台 Drip 浇水机器人"
-
-#~ msgid "Grow 5 flowers to bloom"
-#~ msgstr "让 5 朵花开放"
-
-#~ msgid "Get a hex to Growing"
-#~ msgstr "让一个六角格达到“生长中”"
-
-#~ msgid "Grow 25 flowers to bloom"
-#~ msgstr "让 25 朵花开放"
-
-#~ msgid "Plant 60 seeds"
-#~ msgstr "种下 60 颗种子"
-
-#~ msgid "Run 2 Drip robots"
-#~ msgstr "让 2 台 Drip 运转"
-
-#~ msgid "Get a hex to Sustained"
-#~ msgstr "让一个六角格达到稳定"
-
-#~ msgid "Run 4 Drip robots"
-#~ msgstr "让 4 台 Drip 运转"
-
-#~ msgid "Get 3 hexes to Sustained"
-#~ msgstr "让 3 个六角格达到稳定"
-
-#~ msgid "Get a hex to Thriving"
-#~ msgstr "让一个六角格达到繁茂"
-
-#~ msgid "Get 5 hexes to Sustained"
-#~ msgstr "让 5 个六角格达到稳定"
-
-#~ msgid "Plant 100 seeds"
-#~ msgstr "种下 100 颗种子"
-
-#~ msgid "Get 3 hexes to Thriving"
-#~ msgstr "让 3 个六角格达到繁茂"
-
-#~ msgid "Get 8 hexes to Sustained"
-#~ msgstr "让 8 个六角格达到稳定"
-
-#~ msgid "Grow 300 flowers to bloom"
-#~ msgstr "让 300 朵花开放"
-
-#~ msgid "Garden stipend: 2,000 cubes"
-#~ msgstr "花园补贴：2,000 方块"
-
-#~ msgid "Get 8 hexes to Thriving"
-#~ msgstr "让 8 个六角格达到繁茂"
-
-#~ msgid "Get 10 hexes to Sustained"
-#~ msgstr "让 10 个六角格达到稳定"
-
-#~ msgid "Get 15 hexes to Sustained"
-#~ msgstr "让 15 个六角格达到稳定"
-
-#~ msgid "Get 15 hexes to Thriving"
-#~ msgstr "让 15 个六角格达到繁茂"
-
-#~ msgid "Get 20 hexes to Sustained"
-#~ msgstr "让 20 个六角格达到稳定"
-
-#~ msgid "Garden stipend: 5,000 cubes"
-#~ msgstr "花园补贴：5,000 方块"
-
-#~ msgid "Grow 500 flowers to bloom"
-#~ msgstr "让 500 朵花开放"
-
-#~ msgid "Get 20 hexes to Thriving"
-#~ msgstr "让 20 个六角格达到繁茂"
-
-#~ msgid "Garden stipend: 7,500 cubes"
-#~ msgstr "花园补贴：7,500 方块"
-
-#~ msgid "Garden stipend: 10,000 cubes"
-#~ msgstr "花园补贴：10,000 方块"
-
-#~ msgid "Get 25 hexes to Thriving"
-#~ msgstr "让 25 个六角格达到繁茂"
-
-#~ msgid "Garden stipend: 20,000 cubes"
-#~ msgstr "花园补贴：20,000 方块"
-
-#~ msgid "Grow 800 flowers to bloom"
-#~ msgstr "让 800 朵花开放"
-
-#~ msgid "Fully restore 40 hexes"
-#~ msgstr "完全恢复 40 个六角格"
-
-#~ msgid "Plant a Seed Ark wave"
-#~ msgstr "种下一波种子方舟"
-
-#~ msgid "Plant three Seed Ark waves"
-#~ msgstr "种下三波种子方舟"
-
-#~ msgid "Plant five Seed Ark waves"
-#~ msgstr "完成五次种子方舟波次"
-
-#~ msgid "The Cradle can't land on a dead world. Let's make Verdance green again."
-#~ msgstr "Cradle号没法降落在死去的世界上。我们一起让 Verdance 重新变绿吧。"
-
-#~ msgid "Plants make green light. It fills your Bloom Core, and it shows the Cradle the way home."
-#~ msgstr "植物会发出绿光。绿光能充满你的绽放核心，还能为 Cradle号照亮回家的路。"
-
-#~ msgid "Buy Scoop Size"
-#~ msgstr "购买铲斗容量"
-
-#~ msgid "Workbench: grab more trash at once."
-#~ msgstr "工作台：一次抓起更多垃圾。"
-
-#~ msgid "A wider scoop. More trash per grab, less walking."
-#~ msgstr "更宽的铲斗。每次抓得更多，走得更少。"
-
-#~ msgid "Plants only grow on clean ground. Clear the outline."
-#~ msgstr "植物只在干净的土地上生长。把轮廓里清理干净。"
-
-#~ msgid "Clean 2 hexes"
-#~ msgstr "清理 2 个六角格"
-
-#~ msgid "Your robot cleans on its own. Clean one more hex."
-#~ msgstr "你的机器人会自己打扫。再清理一个六角格。"
-
-#~ msgid "One hex clean. Now one more, Lumi."
-#~ msgstr "一个六角格干净了。再来一个，Lumi。"
-
-#~ msgid "Your robot helps now. Clean ground lets the garden spread."
-#~ msgstr "现在你的机器人也来帮忙了。干净的土地让花园蔓延开来。"
-
-#~ msgid "Your robot cleans on its own. One more hex, Lumi."
-#~ msgstr "你的机器人会自己打扫。再来一个六角格，Lumi。"
-
-#~ msgid "Plant the first seed"
-#~ msgstr "种下第一颗种子"
-
-#~ msgid "Plants fill your Bloom Core."
-#~ msgstr "植物会充满你的绽放核心。"
-
-#~ msgid "Keep cleaning. Seeds turn up in clean ground."
-#~ msgstr "继续清理。干净的土地里会冒出种子。"
-
-#~ msgid "Lumi. I'm getting a signal. Green, faint, east of the base. An old greenhouse. Go look."
-#~ msgstr "Lumi。我收到一个信号。绿色的，很微弱，在基地东边。一座旧温室。去看看。"
-
-#~ msgid "Your robots help. Clean ground is room to plant."
-#~ msgstr "你的机器人会帮忙。干净的地面才能种东西。"
-
-#~ msgid "Look at the map"
-#~ msgstr "看看地图"
-
-#~ msgid "Press {open_globe}. See how much of Verdance is clean."
-#~ msgstr "按 {open_globe}。看看 Verdance 有多少已经干净了。"
-
-#~ msgid "Open the map, Lumi. It shows how much of Verdance is still buried."
-#~ msgstr "打开地图，Lumi。它会显示 Verdance 还有多少被埋着。"
-
-#~ msgid "Workbench, Build tab. Garden Row has the seeds we need."
-#~ msgstr "工作台，建造页签。花园街有我们需要的种子。"
-
-#~ msgid "Lumi, the seed tin is almost empty. Without seeds, Verdance can't turn green."
-#~ msgstr "Lumi，种子罐快空了。没有种子，Verdance 就绿不起来。"
-
-#~ msgid "I found another old base, far away: Garden Row. It kept a big seed store."
-#~ msgstr "我在很远的地方找到了另一座旧基地：花园街。那里存着一大批种子。"
-
-#~ msgid "Too far to walk. Your robots keep cleaning here. Build a shuttle on the pad and fly there."
-#~ msgstr "走路太远了。你的机器人会留在这里继续清理。在发射台上造一架穿梭机，飞过去吧。"
-
-#~ msgid "Your bench can study now. Research unlocks new machines and seeds."
-#~ msgstr "你的工作台现在可以做研究了。研究能解锁新机器和新种子。"
-
-#~ msgid "The Settlers' seed store: seeds to take to the next world."
-#~ msgstr "定居者的种子库：带去下一个世界的种子。"
-
-#~ msgid "An old station off the route. Wake it for Seeds."
-#~ msgstr "航线之外的一座旧清理站。唤醒它可以得到种子。"
-
-#~ msgid "Seedling Blueprint"
-#~ msgstr "Seedling 蓝图"
-
-#~ msgid "Plans for a small planter bot. Build it at the workbench."
-#~ msgstr "一台小型种植机器人的设计图。在工作台建造它。"
-
-#~ msgid "Drip Blueprint"
-#~ msgstr "Drip 蓝图"
-
-#~ msgid "A watering bot with a sloshy tank. Plants will love it."
-#~ msgstr "一台带着晃荡水箱的浇水机器人。植物会爱上它的。"
-
-#~ msgid "A helper that can clean, plant or water. Jack of all trades."
-#~ msgstr "一位能清理、种植或浇水的帮手。样样都会。"
-
-#~ msgid "Nettles grow anywhere. Stingy, stubborn, and good for the soil."
-#~ msgstr "荨麻哪儿都能长。扎人、倔强，对土壤很好。"
-
-#~ msgid "A fresh green smell drifts over the cleared hexes."
-#~ msgstr "清理过的六角格上飘来一阵清新的绿意。"
-
-#~ msgid "Count the visitors. The bees are back: every plant grows much faster, blooms drop more seeds, and Seedlings learn where flowers want to be."
-#~ msgstr "数数来访者。蜜蜂回来了：每株植物都长得快多了，花朵掉落更多种子，Seedling 也学会了花儿想长在哪里。"
-
-#~ msgid "Dense little hedges. Birds will need somewhere to sit. Gardens grow a little faster again."
-#~ msgstr "茂密的小树篱。鸟儿需要地方歇脚。花园又长得快了一点。"
-
-#~ msgid "Tiny pines. In a hundred years, a forest. Blooms drop more seeds."
-#~ msgstr "小小的松树。一百年后，就是一片森林。花朵掉落更多种子。"
-
-#~ msgid "Big Tanks"
-#~ msgstr "大水箱"
-
-#~ msgid "Drip and Multibot carry more water per trip."
-#~ msgstr "Drip 和 Multibot 每趟能带更多水。"
-
-#~ msgid "Spray Heads"
-#~ msgstr "喷头"
-
-#~ msgid "A misting nozzle. Water bots reach further and work faster."
-#~ msgstr "一个雾化喷嘴。浇水机器人喷得更远、干得更快。"
-
-#~ msgid "Pump Lines"
-#~ msgstr "泵水管线"
-
-#~ msgid "Hoses from the lake to the hub. Water bots refill faster."
-#~ msgstr "从湖边接到基地的水管。浇水机器人补水更快。"
-
-#~ msgid "Irrigation"
-#~ msgstr "灌溉"
+#~ msgid ""
+#~ "Remote pace (%d%% of offline)\n"
+#~ "Waiting for you: %s cubes%s"
+#~ msgstr ""
+#~ "远程节奏（离线的 %d%%）\n"
+#~ "等你来取：%s 方块%s"
 
 #~ msgid "Buried drip lines. The meadow drinks while you sleep."
 #~ msgstr "埋在地下的滴灌管。你睡觉时草地也在喝水。"
 
-#~ msgid "Brush fences and hedges that break the wind. Sustained hexes shelter two rings around them, and sandstorms carry less."
-#~ msgstr "挡风的柴篱和树篱。稳定的六角格能庇护周围两圈，沙暴带来的废料也更少。"
-
-#~ msgid "Cold-Hardy Seeds"
-#~ msgstr "耐寒种子"
-
-#~ msgid "Seeds bred from the few things that survived the cold. Ferns, nettles, pines, periwinkle and frost moss can grow outdoors at the Frozen Port."
-#~ msgstr "用少数在严寒中存活下来的植物培育的种子。蕨类、荨麻、松树、长春花和霜苔可以在冰封港口的室外生长。"
-
-#~ msgid "Dew Condensers"
-#~ msgstr "露水冷凝器"
-
-#~ msgid "Cold fins on every Water Tank pull water out of the night air. Tanks refill much faster where the ground is dry."
-#~ msgstr "每个水箱上的冷却鳍片能从夜间空气中提取水分。在干燥的地方，水箱补水快得多。"
-
-#~ msgid "Seedling"
-#~ msgstr "Seedling"
-
-#~ msgid "Plants seeds in clean ground. Uses your seed stock."
-#~ msgstr "在干净的地面上播种。使用你的种子库存。"
-
-#~ msgid "Drip"
-#~ msgstr "Drip"
-
-#~ msgid "Waters the thirstiest plants in its zone with a spray arc. Refills at the base barrel, a Water Tank or a clean lake."
-#~ msgstr "用弧形喷水给区域内最缺水的植物浇水。在基地水桶、水箱或干净的湖边补水。"
-
-#~ msgid "Bigger Tank"
-#~ msgstr "更大的水箱"
-
-#~ msgid "Wide Nozzle"
-#~ msgstr "宽喷嘴"
-
-#~ msgid "Fast Pump"
-#~ msgstr "快速水泵"
-
-#~ msgid "General helper. Assign it to Clean, Plant or Water on the Allocation Board. Slower than a specialist."
-#~ msgstr "通用帮手。在分配面板上指派它清理、种植或浇水。比专精机器人慢。"
-
-#~ msgid "The seed tin is nearly empty. Garden Row kept the seed store."
-#~ msgstr "种子罐快空了。Garden Row 保存着种子库。"
-
-#~ msgid "Plants only grow on clean ground."
-#~ msgstr "植物只在干净的土地上生长。"
-
-#~ msgid "Nothing grows by itself here any more. You need seeds."
-#~ msgstr "这里已经没有东西会自己长出来了。你需要种子。"
-
-#~ msgid "Plants give green light for your Bloom Core."
-#~ msgstr "植物会给你的绽放核心送去绿光。"
-
-#~ msgid "Planted ground starts to give green light."
-#~ msgstr "种上植物的地面开始发出绿光。"
-
-#~ msgid "Every bloom gives green light, and a seed back."
-#~ msgstr "每一朵花都会发出绿光，还会还给你一颗种子。"
-
-#~ msgid "Watered plants grow, and growing plants give more green light."
-#~ msgstr "浇过水的植物会长大，长大的植物会发出更多绿光。"
-
-#~ msgid "A Seedling plants for you, so green spreads faster."
-#~ msgstr "Seedling 会替你播种，绿色就能蔓延得更快。"
-
-#~ msgid "Thirsty plants stop growing. A Drip waters them for you."
-#~ msgstr "口渴的植物会停止生长。Drip 会替你给它们浇水。"
-
-#~ msgid "One helper that can clean, plant or water."
-#~ msgstr "一个既能清理、又能播种和浇水的帮手。"
-
-#~ msgid "Bees carry pollen. With bees, every plant grows faster."
-#~ msgstr "蜜蜂会传播花粉。有了蜜蜂，每一株植物都长得更快。"
-
-#~ msgid "A tank near the plants saves your Drips a long trip."
-#~ msgstr "把水箱放在植物旁边，Drip 就不用跑远路了。"
-
-#~ msgid "Ground that stays watered can look after itself."
-#~ msgstr "一直有水的土地能自己照顾自己。"
-
-#~ msgid "Healthy gardens pay you back, all by themselves."
-#~ msgstr "健康的花园会自己回报你。"
-
-#~ msgid "Old robots have earned a rest in the garden."
-#~ msgstr "老机器人该在花园里好好歇一歇了。"
-
-#~ msgid "Adds a research desk. Study what you dig up to unlock machines and seeds."
-#~ msgstr "加装研究桌。研究你挖出的东西，解锁机器和种子。"
-
-#~ msgid "Sand to the edge of the world. There used to be a whole power grid out here. The well is dry, so the Drips will need tanks."
-#~ msgstr "沙子一直延伸到世界尽头。这里曾经有一整张电网。井已经干了，所以 Drip 需要水箱。"
-
-#~ msgid "The Dust Flats. I remember the photos: blue panels to the horizon, humming. We can do that again. Plant windbreaks first."
-#~ msgstr "尘土平原。我记得那些照片：蓝色的面板一直铺到地平线，嗡嗡作响。我们可以再做到。先种防风林。"
-
-#~ msgid "The Frozen Port. Ships came in here every hour once. Thaw it, and the plants will need a greenhouse, or very stubborn seeds."
-#~ msgstr "冰封港口。以前每小时都有船进港。把它解冻，植物还需要温室，或者非常倔强的种子。"
-
-#~ msgid "Lumi. This is the launch field. I watched it from orbit the night we left. Clean the pad, plant it, keep it alive. Then we call them home."
-#~ msgstr "Lumi。这就是发射场。我们离开的那晚，我从轨道上看着它。清理平台，种上植物，让它活着。然后我们就召唤他们回家。"
-
-#~ msgid "Wind's rising. Planted hexes hold, and Sustained ones shelter their neighbours. The rest, well."
-#~ msgstr "风越来越大了。种了植物的六角格能挺住，稳定的还能庇护邻格。其余的嘛，就那样了。"
-
-#~ msgid "There. The wind gave some of it back. Plant a windbreak and it won't next time."
-#~ msgstr "好了。风把一些废料吹回来了。种一道防风林，下次就不会了。"
-
-#~ msgid "The landing pad is clean. Now it needs to be alive. Plant it and keep it Sustained."
-#~ msgstr "着陆平台干净了。现在它需要焕发生机。种上植物，让它保持稳定。"
-
-#~ msgid "Your core's low. Plant something, Lumi. Anything. Green light is green light."
-#~ msgstr "你的核心电量低。种点东西，Lumi。什么都行。绿光就是绿光。"
-
-#~ msgid "Running a little dim. A few blooms will fix that."
-#~ msgstr "有点暗了。开几朵花就好了。"
-
-#~ msgid "Look at that. Ruined, dusty, nobody's planted anything in centuries. You know what to do."
-#~ msgstr "看看这里。满目疮痍，尘土飞扬，几百年都没人种过东西了。你知道该怎么做。"
+#~ msgid "Dig the landmark out. Clean hexes here: %d / %d"
+#~ msgstr "把地标挖出来。清理这里的格子：%d / %d"
 
 #~ msgid "New Game"
 #~ msgstr "新游戏"

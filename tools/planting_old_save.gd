@@ -92,7 +92,7 @@ func _write_old(d: Dictionary) -> void:
 func _verify(path: String, d: Dictionary) -> int:
 	var fails: Array[String] = []
 	var fl: Dictionary = d["flags"]
-	if int(d.get("version", 0)) < 6:
+	if int(d.get("version", 0)) < 7:
 		fails.append("version %d" % int(d.get("version", 0)))
 	if (d.get("currencies", {}) as Dictionary).has("seeds"):
 		fails.append("a seed balance is left")

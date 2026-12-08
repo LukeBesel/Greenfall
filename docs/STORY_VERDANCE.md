@@ -149,7 +149,7 @@ What the game says at each station (v6hubs' steps, v6story's wording):
   fly. Signal Heights kept the star chart."
 - *On arrival*: the station's own line, e.g. "The fuel works. The tanks under the Tall Stack are
   still full."
-- *Clean first*: "Dig the landmark out. Clean hexes here: 3 / 8".
+- *Clean first*: "Clean hexes here to wake the Windpump: 3 / 4" (a teal pin marks the sleeping landmark).
 - *Wake it* (costs cubes): "Gantry Crane is awake. Gantry Works keeps cleaning when you fly on.", then
   "Rocket piece: Hull Plates" and "The recycling network grew: everything sells for x2.5 now."
 - *Too many stations for the rocket*: "The rocket can carry supplies to 2 bases. Upgrade it at the
@@ -162,7 +162,7 @@ What the game says at each station (v6hubs' steps, v6story's wording):
 |---|---|---|---|---|
 | E0 | Has six stations restored to level 2 | Six crews are enough to keep Verdance going without Lumi; the launch kit is complete | WREN, first line of the exit beat: "Six stations awake, Lumi. Their robots can look after Verdance now." (homeward.json `leave.toast`); before that the map says "Wake 6 old stations on Verdance to level 2 (N so far)" | in game (v6pace gate, v6story text) |
 | E1 | Sees the solar map open | The star chart shows five worlds buried in trash; the Cradle waits for all of them | WREN, same beat, spoken once: data/story_arc.json `planets.verdance` (home line, leave line, Ochre's reason; docs/STORY_ARC.md) | **fixed** (there was no line at all: the map button just appeared) |
-| E2 | Builds the Mk V Orbital drive (700K cubes, the biggest price on Verdance; v13goals raised it from 500K, see owner item 116) | It is the hop rocket rebuilt for space out of a mountain of cubes | homeward.json drive desc; goal reason "The hop rocket can't leave the planet. A drive can." | **fixed** (the desc was a spec sheet) |
+| E2 | Builds the Mk V Orbital drive (700K cubes, the biggest price on Verdance; v13goals raised it from 500K, see owner item 117) | It is the hop rocket rebuilt for space out of a mountain of cubes | homeward.json drive desc; goal reason "The hop rocket can't leave the planet. A drive can." | **fixed** (the desc was a spec sheet) |
 | E3 | Launches to Ochre | Verdance isn't finished and that is all right; some of its trash needs tools left on other worlds; Lumi will be back | WREN `exit.drive_built` (two lines, once) + the Verdance line on the map ("Your robots keep cleaning it while you are away") | **fixed** |
 
 ### E. The goal chain after the story steps
