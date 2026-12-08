@@ -35,6 +35,7 @@ func build(c: BaseCharacter) -> void:
 	var bt2 := Batch.new(c.rng.seed + 31)
 	_roof_masts(c, bt2)
 	flush(c, bt2, "roofs")
+	print("[base-look] signal_heights: star-chart house on block %s, %d solids" % [str(_obs), c.foot.size()])
 
 
 ## Masts and dishes on the roofs of the tall, unbroken towers near the yard.

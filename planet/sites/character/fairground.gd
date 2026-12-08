@@ -34,8 +34,9 @@ func build(c: BaseCharacter) -> void:
 		flush(c, bt, "fair")
 		await BuildBudget.check("site:character")
 	var bt2 := Batch.new(c.rng.seed + 5)
-	_pier(c, bt2)
+	var pier: bool = _pier(c, bt2)
 	flush(c, bt2, "pier")
+	print("[base-look] fairground: fair on block %s, pier %s, %d solids" % [str(_fair), "yes" if pier else "no water in reach", c.foot.size()])
 
 
 func _fairground(c: BaseCharacter, bt: Batch, r: Rect2) -> void:
@@ -146,7 +147,7 @@ func ticket_booth(c: BaseCharacter, bt: Batch, p: Vector2, yaw: float) -> void:
 
 ## The pier: from the nearest shore out over the water, a timber deck on pilings with a rail and
 ## lamp posts. Nothing when the town has no water in reach.
-func _pier(c: BaseCharacter, bt: Batch) -> void:
+func _pier(c: BaseCharacter, bt: Batch) -> bool:
 	var length: float = 24.0
 	var cands: Array = []  # [shore r, angle]
 	for k: int in 48:
@@ -180,7 +181,7 @@ func _pier(c: BaseCharacter, bt: Batch) -> void:
 			dir = d
 			break
 	if start == Vector2.INF:
-		return
+		return false
 	var yaw: float = atan2(dir.x, dir.y)
 	var t := Transform3D(_yaw(yaw), Vector3(start.x, 0, start.y))
 	var b: KitMesh.Builder = bt.g("all")
@@ -205,3 +206,4 @@ func _pier(c: BaseCharacter, bt: Batch) -> void:
 	# the deck: a walkway Lumi can stand on, junk keeps off
 	var mid: Vector3 = t * Vector3(0, 0, length * 0.5)
 	c.solid(Vector3(mid.x, -0.4, mid.z), Vector3(w, 0.64, length), yaw)
+	return true

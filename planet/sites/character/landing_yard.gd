@@ -20,6 +20,7 @@ func build(c: BaseCharacter) -> void:
 		flush(c, bt, "street_n" if sz < 0.0 else "street_s")
 		await BuildBudget.check("site:character")
 	# The town's own ivy cards already climb these fronts (docs/art/TOWN_LOOK.md): no second ivy here.
+	print("[base-look] landing_yard: %d solids" % c.foot.size())
 
 
 ## One forecourt beside the yard (side -1 west, +1 east): a row of stalls with their backs to the

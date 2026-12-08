@@ -48,6 +48,7 @@ func build(c: BaseCharacter) -> void:
 		var bt := Batch.new(c.rng.seed + 17)
 		_park_block(c, bt, (bl[_park] as Dictionary)["rect"])
 		flush(c, bt, "bus_park")
+	print("[base-look] bus_depot: garage on block %s, bus park on %s, %d solids" % [str(_garage), str(_park), c.foot.size()])
 
 
 ## Local frame of a block: origin at its centre, +Z towards the yard.
