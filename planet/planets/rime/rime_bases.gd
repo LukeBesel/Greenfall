@@ -84,6 +84,26 @@ static func plan(s: RimeHubSite) -> void:
 		s._flat.append(Vector3(p.x, p.z, float(f[2])))
 
 
+## The yard's steel deck plates laid as walks, not strewn: from the way in to the launch plate,
+## and from the bench and the trash bin over to it (RimeHubSite._pad_dressing calls this).
+static func yard_plates(s: RimeHubSite, a: KitMesh.Builder) -> void:
+	var rp: Vector3 = s._anchor_d["rocket_pad"][0]
+	for nm: String in ["door", "bench", "depot"]:
+		var q: Vector3 = s._anchor_d[nm][0]
+		var dir: Vector3 = (rp - q) * Vector3(1, 0, 1)
+		var ln: float = dir.length() - 5.0  # stop at the launch plate's edge
+		if ln < 1.0:
+			continue
+		dir = dir.normalized()
+		var yaw: float = atan2(dir.x, dir.z)
+		# The way in gets a full walk; the bench and the bin an apron of two plates.
+		var n: int = int(ln / 1.45) if nm == "door" else 2
+		for k: int in n:
+			var p: Vector3 = q + dir * (1.2 + k * 1.45)
+			p.y = s.ground_y(p.x, p.z) + 0.03
+			TideProps.box(a, p, Basis(Vector3.UP, yaw), Vector3.ZERO, Vector3(1.4 if nm == "door" else 1.6, 0.08, 1.3), M("steel"), Vector3(s._rng.randf_range(-0.8, 0.8), s._rng.randf_range(-4.0, 4.0), s._rng.randf_range(-0.8, 0.8)), 0.03)
+
+
 ## Remembers a structure's footprint (junk and clutter keep off it).
 static func foot(s: RimeHubSite, p: Vector3, r: float) -> void:
 	s._decks.append(Vector3(p.x, p.z, r))
@@ -161,28 +181,47 @@ static func _yard(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 	TideProps.decal(a, sb, sbs, Vector3(-0.9, 2.0, 0.12), Vector3(0, 0, 1), 0.6, 0.6, "logo")
 	TideProps.lamp(a, g, sb, sbs, Vector3(0, 2.65, 0.1), Vector3(0, 0, 1), M("steel"), M("lamp_warm"))
 	# Junk. Ruined: drifted heaps all round the yard edge and the structures; restored: tidy.
+	# Heaps, not a sprinkle: six or seven drifts of junk round the yard edge, each a tight pile
+	# (big things low, small things on top), so the ruin reads as heaps from the play camera.
 	var heap: Array[Transform3D] = []
-	for k: int in 70:
-		if heap.size() >= 46:
+	var centres: Array[Vector3] = []
+	for k: int in 40:
+		if centres.size() >= 7:
 			break
 		var ang: float = s._rng.randf() * TAU
-		var d: float = s._rng.randf_range(3.0, s.pad_r + 14.0)
-		var p := Vector3(cos(ang) * d, 0, sin(ang) * d)
-		if s._on_deck(p) or s.in_keep(p, 0.6):
+		var d: float = s._rng.randf_range(6.5, s.pad_r + 6.0)
+		var c := Vector3(cos(ang) * d, 0, sin(ang) * d)
+		if s._on_deck(c) or s.in_keep(c, 2.0):
 			continue
-		p.y = s.ground_y(p.x, p.z) - 0.08
-		heap.append(Transform3D(Basis(Vector3.UP, s._rng.randf() * TAU).rotated(Vector3.RIGHT, s._rng.randf_range(-0.35, 0.35)), p))
+		var near: bool = false
+		for o: Vector3 in centres:
+			if o.distance_to(c) < 7.0:
+				near = true
+		if not near:
+			centres.append(c)
+	for c: Vector3 in centres:
+		var n: int = 0
+		for k: int in 14:
+			if n >= 7:
+				break
+			var ang: float = s._rng.randf() * TAU
+			var p: Vector3 = c + Vector3(cos(ang), 0, sin(ang)) * sqrt(s._rng.randf()) * 2.2
+			if s._on_deck(p) or s.in_keep(p, 0.6):
+				continue
+			p.y = s.ground_y(p.x, p.z) - 0.08
+			heap.append(Transform3D(Basis(Vector3.UP, s._rng.randf() * TAU).rotated(Vector3.RIGHT, s._rng.randf_range(-0.35, 0.35)), p))
+			n += 1
 	var junk: Array = ["cardboard_box_01", "Barrel_01", "Television_01", "old_tyre", "can_rusted", "trashbag", "plastic_crate_01", "metal_jerrycan"]
 	if s.variant == 1:
 		junk = ["wooden_crate_02", "vintage_microwave", "old_tyre", "Barrel_01", "trashbag", "russian_food_cans_01", "rusted_wheel_rim_01", "cardboard_box_01"]
 	s._scatter_models(junk, heap, s._groups["ruin"], 200.0)
-	# Snow banked on the junk heaps, sheet metal half buried.
-	for k: int in 10:
-		var t: Transform3D = heap[(k * 5) % maxi(1, heap.size())] if not heap.is_empty() else Transform3D()
-		var p: Vector3 = t.origin + Vector3(s._rng.randf_range(-0.6, 0.6), -0.15, s._rng.randf_range(-0.6, 0.6))
-		TideProps.add_mesh(r, M("snow"), s._lumpy(k % 5, 0.35, 1.6), TidewellEnv._lxf(p, Vector3(0, s._rng.randf() * 360.0, 0), Vector3(s._rng.randf_range(0.8, 1.5), 0.32, s._rng.randf_range(0.6, 1.1))))
-		if k % 2 == 0:
-			TideProps.box(r, p, Basis(), Vector3(0.6, 0.18, 0), Vector3(s._rng.randf_range(1.0, 1.8), 0.05, s._rng.randf_range(0.6, 1.0)), M(["red", "slate", "orange", "teal"][k % 4]), Vector3(s._rng.randf_range(-18, 18), s._rng.randf() * 360.0, s._rng.randf_range(-14, 14)), 0.02)
+	# Snow banked against each heap, a sheet of painted metal half buried in it.
+	for k: int in centres.size():
+		var c: Vector3 = centres[k]
+		var p: Vector3 = c + Vector3(s._rng.randf_range(-0.5, 0.5), 0, s._rng.randf_range(-0.5, 0.5))
+		p.y = s.ground_y(p.x, p.z) - 0.2
+		TideProps.add_mesh(r, M("snow"), s._lumpy(k % 5, 0.35, 1.6), TidewellEnv._lxf(p, Vector3(0, s._rng.randf() * 360.0, 0), Vector3(s._rng.randf_range(1.8, 2.4), 0.42, s._rng.randf_range(1.3, 1.8))))
+		TideProps.box(r, p, Basis(), Vector3(0.9, 0.3, 0), Vector3(s._rng.randf_range(1.2, 1.8), 0.05, s._rng.randf_range(0.7, 1.0)), M(["red", "slate", "orange", "teal"][k % 4]), Vector3(s._rng.randf_range(-24, 24), s._rng.randf() * 360.0, s._rng.randf_range(-18, 18)), 0.02)
 	# Lived-in things that stay: a few drums and gas bottles by the structures.
 	var keep: Array[Transform3D] = []
 	for k: int in 24:
@@ -562,7 +601,10 @@ static func _lake(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 	# flat just proud of the snow, with a frosted, snow-banked rim.
 	var pm := ShaderMaterial.new()
 	pm.shader = RimeHubSite.POOL_SHADER
-	pm.set_shader_parameter("ice", Color(0.36, 0.52, 0.64))
+	pm.set_shader_parameter("ice", Color(0.24, 0.4, 0.54))
+	pm.set_shader_parameter("frost_from", 0.72)
+	pm.set_shader_parameter("frozen_rough", 0.42)
+	pm.set_shader_parameter("frozen_spec", 0.2)
 	var disc := CylinderMesh.new()
 	disc.top_radius = 0.5
 	disc.bottom_radius = 0.5
@@ -572,7 +614,7 @@ static func _lake(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 	var mi := MeshInstance3D.new()
 	mi.mesh = disc
 	mi.material_override = pm
-	mi.position = lc + Vector3(0, 0.0, 0)
+	mi.position = lc + Vector3(0, 0.1, 0)  # proud of the flattened snow, or the ground hides it
 	mi.scale = Vector3(lr * 2.0, 0.1, lr * 1.7)
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	s._groups["always"].add_child(mi)
@@ -911,7 +953,7 @@ static func _depot(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Ki
 	# Shallow pitched roof with snow on it.
 	for sd: float in [-1.0, 1.0]:
 		TideProps.box(a, o, bs, Vector3(0, h + 0.55, sd * d * 0.26), Vector3(w + 1.0, 0.2, d * 0.56), M(P(s, "red", "navy")), Vector3(sd * 9.0, 0, 0), 0.05)
-	TideProps.add_mesh(a, M("snow"), s._lumpy(2, 0.2, 1.2), Transform3D(bs * Basis.from_scale(Vector3(w * 0.45, 0.4, d * 0.4)), o + bs * Vector3(0, h + 0.75, 0)))
+	TideProps.add_mesh(a, M("snow"), s._lumpy(2, 0.2, 1.2), Transform3D(bs * Basis.from_scale(Vector3(w * 0.42, 0.16, d * 0.12)), o + bs * Vector3(0, h + 0.62, 0)))
 	TideProps.pipe(a, o, bs, Vector3(-w * 0.3, h + 0.6, -d * 0.3), Vector3(-w * 0.3, h + 2.4, -d * 0.3), 0.18, M("steel"), 8)
 	TideProps.solid_box(s._groups["always"], o, bs, Vector3(0, h * 0.5, -0.3), Vector3(w, h + 0.4, d - 0.6))
 	foot(s, o, 11.0)

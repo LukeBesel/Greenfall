@@ -244,6 +244,9 @@ func _pad_dressing() -> void:
 	var o := Vector3.ZERO
 	var bs := Basis()
 	var n: int = int(pad_r * pad_r * 0.06)
+	if RimeBases.has(site_id):
+		n = 0
+		RimeBases.yard_plates(self, a)
 	for k: int in n:
 		var ang: float = _rng.randf() * TAU
 		var d: float = sqrt(_rng.randf()) * pad_r * 0.9
