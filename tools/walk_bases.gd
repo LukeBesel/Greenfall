@@ -427,6 +427,23 @@ static func _quit_mid_flight(so: SliceOrbit, to_site: int) -> SliceOrbit:
 	await WalkTravel._click(tree, b)
 	await WalkTravel._frames(tree, 3)
 	WalkTravel._check(os_.hop.flying, "quit in flight: the ship lifts off")
+	# The flight stops with the game: under the pause menu the ship does not fly on, and the key
+	# that closes the menu does not skip the flight.
+	await WalkTravel._wait(tree, 0.6)
+	await WalkTravel._tap(tree, "pause")
+	await WalkTravel._frames(tree, 6)
+	var pm: PauseMenu = w.get("pause_menu") as PauseMenu
+	WalkTravel._check(pm != null and pm.is_open and tree.paused, "in flight: the pause key opens the pause menu")
+	var k0: float = os_.hop.progress
+	var at0: Vector3 = os_.hop.ship.global_position if os_.hop.ship else Vector3.ZERO
+	await tree.create_timer(2.5, true, false, true).timeout
+	WalkTravel._check(os_.hop.flying and absf(os_.hop.progress - k0) < 0.001 and os_.hop.ship != null and os_.hop.ship.global_position.distance_to(at0) < 0.05,
+		"in flight under the pause menu the ship stands still for 2.5 s (progress %.3f -> %.3f, moved %.2f m)" % [k0, os_.hop.progress, os_.hop.ship.global_position.distance_to(at0) if os_.hop.ship else -1.0])
+	await WalkTravel._tap(tree, "pause")
+	await WalkTravel._frames(tree, 6)
+	WalkTravel._check(not tree.paused and os_.hop.flying, "the pause key closes the menu and the flight goes on (flying %s)" % os_.hop.flying)
+	await WalkTravel._wait(tree, 0.5)
+	WalkTravel._check(os_.hop.progress > k0 or not os_.hop.flying, "the ship flies on after the pause (progress %.3f -> %.3f)" % [k0, os_.hop.progress])
 	var so2: SliceOrbit = await WalkTravel._reload(so, "in flight")
 	if so2 == null:
 		return null
