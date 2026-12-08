@@ -30,19 +30,39 @@ static func model_ids() -> PackedStringArray:
 const LIST: String = "res://data/orbit_preload.json"
 
 
+## [perf] One list per quality preset ("q0".."q3"): the junk, litter and landmark meshes are
+## simplified to the preset's triangle budget ("lite:<id>@<tris>"), so a list recorded on one
+## preset made the wrong lite meshes on another (and its own ones on the main thread mid-build).
+## Each recording replaces its preset's list, so models the build stopped using drop out.
 static func listed() -> Array:
-	return Economy.read_json(LIST).get("models", []) if FileAccess.file_exists(LIST) else []
+	var key: String = "q%d" % clampi(Settings.quality, 0, 3)
+	if _list_key != key:
+		var d: Dictionary = Economy.read_json(LIST) if FileAccess.file_exists(LIST) else {}
+		_list = d.get(key, d.get("models", []))
+		_list_key = key
+	return _list
+
+
+static var _list: Array = []
+static var _list_key: String = ""
 
 
 static func record(traced: Array[String]) -> void:
-	var have: Array = listed()
+	var d: Dictionary = Economy.read_json(LIST) if FileAccess.file_exists(LIST) else {}
+	var key: String = "q%d" % clampi(Settings.quality, 0, 3)
+	var have: Array = []
 	for id: String in traced:
 		if not have.has(id):
 			have.append(id)
+	d.erase("models")
+	d[key] = have
+	d["_note"] = "Per quality preset (q0 Low .. q3 Ultra): what a fresh globe build loads or meshes on the main thread (planet/orbit_preload.gd warm). Regenerate each preset: godot --headless --path . -- --fresh --orbit --no-intro --quality=N --record-preload --quit-after=30"
 	var f := FileAccess.open(LIST, FileAccess.WRITE)
-	f.store_string(JSON.stringify({"_note": "Models the globe build loads on the main thread (planet/orbit_preload.gd warm). Regenerate: godot --headless --path . -- --fresh --orbit --record-preload --quit-after=30", "models": have}, "\t") + "\n")
+	f.store_string(JSON.stringify(d, "\t") + "\n")
 	f.close()
-	print("[orbit-load] preload list: %d models (%d this build)" % [have.size(), traced.size()])
+	_list_key = ""
+	print("[orbit-load] preload list %s: %d models" % [key, have.size()])
+
 
 
 ## [v5load] Behind the loading screen: wait (yielding frames) for each listed model's file, which
@@ -52,6 +72,26 @@ static func warm() -> void:
 	if not BuildBudget.active() or DevHooks.has("orbit-no-preload") or DevHooks.has("record-preload"):
 		return
 	var was: bool = AssetLib.tracing
+	AssetLib.surf_on = true  # [perf] meshes made from here to done() keep their arrays for the loader's later readers
+	if not BuildBudget.threads_ok():
+		# [perf] Headless (no loader threads, no worker meshing): nothing reads a surface off the main
+		# thread, so no surface copies. The listed files load and the meshes are made right here, in
+		# the list's order, one entry between yields (it was 3.8 s of copies, then all the meshing in
+		# one 5 s frame).
+		AssetLib.tracing = false
+		for e: Variant in _entries():
+			var hid: String = str(e)
+			if hid.begins_with("tex:"):
+				var hp: String = hid.substr(4)
+				if ResourceLoader.exists(hp):
+					var r: Resource = load(hp)
+					if r:
+						_held.append(r)
+			else:
+				_mesh(hid)
+			await BuildBudget.check("preload mesh")
+		AssetLib.tracing = was
+		return
 	for tp: String in _paths.duplicate():  # the build's textures: wait for them, then hold them
 		if not tp.contains("/textures/"):
 			continue
@@ -66,7 +106,7 @@ static func warm() -> void:
 	# Nothing else builds meanwhile (the build awaits this), so AssetLib's caches have one writer.
 	# First, here on the main thread, a copy of every listed model's surfaces (AssetLib.snapshot):
 	# the worker must not read meshes back from the rendering server.
-	var todo: Array = listed()
+	var todo: Array = _entries()
 	for e: Variant in todo:
 		var sid: String = str(e)
 		if sid.begins_with("tex:"):
@@ -79,17 +119,8 @@ static func warm() -> void:
 	var work := func() -> void:
 		for e: Variant in todo:
 			var id: String = str(e)
-			if id.begins_with("tex:"):
-				continue  # textures: start() asked for them; held above
-			if id.begins_with("lite:"):
-				var spec: String = id.substr(5)
-				if AssetLib.has_model(spec.get_slice("@", 0)):
-					AssetLib.model_mesh_lite(spec.get_slice("@", 0), int(spec.get_slice("@", 1)))
-			elif id.begins_with("part:"):
-				if AssetLib.has_model(id.substr(5).get_slice("::", 0)):
-					AssetLib.model_part(id.substr(5).get_slice("::", 0), id.substr(5).get_slice("::", 1))
-			elif AssetLib.has_model(id):
-				AssetLib.model_mesh(id)
+			if not id.begins_with("tex:"):  # textures: start() asked for them; held above
+				_mesh(id)
 	AssetLib.tracing = false  # fetched: not blocking loads
 	await BuildBudget.run_mesh_task(work, "preload meshes")  # [v12load] on this thread when headless
 	AssetLib.tracing = was
@@ -99,7 +130,33 @@ static func warm() -> void:
 static var _snapped: Dictionary = {}
 
 
+## [perf] What warm() makes: the preset's list, then every junk and landmark model the near ring's
+## junk view meshes later (it loads them untraced, so the recording never lists them; without
+## this they were merged on the main thread in its "junk colours" pass on a player's machine).
+static func _entries() -> Array:
+	var out: Array = listed().duplicate()
+	for jid: String in model_ids():
+		if not out.has(jid):
+			out.append(jid)
+	return out
+
+
+## One preload entry's mesh: a model, a model part or a lite (simplified) model.
+static func _mesh(id: String) -> void:
+	if id.begins_with("lite:"):
+		var spec: String = id.substr(5)
+		if AssetLib.has_model(spec.get_slice("@", 0)):
+			AssetLib.model_mesh_lite(spec.get_slice("@", 0), int(spec.get_slice("@", 1)))
+	elif id.begins_with("part:"):
+		if AssetLib.has_model(id.substr(5).get_slice("::", 0)):
+			AssetLib.model_part(id.substr(5).get_slice("::", 0), id.substr(5).get_slice("::", 1))
+	elif AssetLib.has_model(id):
+		AssetLib.model_mesh(id)
+
+
 static func snapshot(id: String) -> void:
+	if not BuildBudget.threads_ok():  # [perf] headless: the mesh tasks run on this thread and read the server
+		return
 	if _snapped.has(id) or not AssetLib.has_model(id):
 		return
 	_snapped[id] = true

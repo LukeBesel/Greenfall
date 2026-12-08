@@ -91,7 +91,7 @@ static func snapshot_model(id: String) -> void:
 ## A mesh just built from `surfaces` (one arrays Array per surface, no LODs): later readers get
 ## these instead of asking the server. Only while snapshots are in use (the loader).
 static func surf_note(m: Mesh, surfaces: Array) -> void:
-	if _surf.is_empty() or m == null:
+	if (_surf.is_empty() and not surf_on) or m == null:
 		return
 	var list: Array = []
 	for a: Variant in surfaces:
@@ -101,6 +101,13 @@ static func surf_note(m: Mesh, surfaces: Array) -> void:
 
 static func surf_clear() -> void:
 	_surf.clear()
+	surf_on = false
+
+
+## [perf] The loader's mesh warm-up is running (OrbitPreload.warm .. done): note new meshes even
+## before any snapshot exists (headless takes none), so their readers get the arrays they were
+## made from, exactly as when snapshots are in use.
+static var surf_on: bool = false
 
 
 ## Lighter version of any mesh (see model_mesh_lite).
