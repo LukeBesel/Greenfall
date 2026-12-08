@@ -487,6 +487,10 @@ static func _quit_and_continue(label: String) -> void:
 	_check(menu != null, "%s: A on Quit saves and shows the title, Continue is offered" % label)
 	if menu == null:
 		return
+	for k: int in 120:  # the loading veil fades over the title: a player presses when he sees the buttons
+		if not Loader.busy():
+			break
+		await WalkOpening._secs(0.5)
 	await WalkOpening._secs(1.0)
 	var cont: Button = menu.get("_continue") as Button
 	_check(cont.get_viewport().gui_get_focus_owner() == cont, "%s: on the title the focus is on Continue (%s)" % [label, str(cont.get_viewport().gui_get_focus_owner())])
