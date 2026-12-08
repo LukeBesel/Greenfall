@@ -4,17 +4,17 @@ extends VBoxContainer
 ## workbench Build tab's "Bale stations" row (ui/bench_lists.gd, Machines). Building one lives in
 ## the Build list itself; this only shows once one stands. [machines2] The MachineKit detail
 ## skeleton (docs/MACHINE_SCREENS.md):
-##   - what stands: one line per machine, its name and the first sentence of what it does;
-##     under them one muted line of totals (bales recycled, junk destroyed, parts);
-##   - Recycler route: Now → Next and a quiet Change button (only with the recycler and the feeder);
+##   - what stands: one plain line of the machines' names;
 ##   - Auto-baler: one sentence, the fee, and the screen's one amber button "Move to frontier",
 ##     which says why when it can't be pressed ("Busy pressing a bale", "Need 40 more cubes.");
+##   - Recycler route: Now → Next and a quiet Change button (only with the recycler and the feeder);
+##   - one muted line of totals (bales recycled, junk destroyed, parts).
 ## The machine upgrades (upgrades.json tab "hub") are UpgradeCards in a grid at the end; the
 ## workbench hides that grid (the Upgrades tab has them).
 
 const IDS: Array[String] = ["conveyor", "auto_baler", "recycler"]
 
-var _rows: Dictionary = {}  # id -> {"row": HBoxContainer, "name": Label, "desc": Label}
+var _standing: Label
 var _route_box: VBoxContainer
 var _route_now: Label
 var _route_next: Label
@@ -46,25 +46,11 @@ func _init() -> void:
 func _ready() -> void:
 	add_theme_constant_override("separation", 10)
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	# What stands.
-	var list := VBoxContainer.new()
-	list.add_theme_constant_override("separation", 4)
-	add_child(list)
-	for id: String in IDS:
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 12)
-		list.add_child(row)
-		var nm: Label = MachineKit.heading("", 17)
-		nm.custom_minimum_size.x = 140
-		nm.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-		row.add_child(nm)
-		var ds: Label = MachineKit.text("", 14, MachineKit.MUTED)
-		ds.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		ds.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		ds.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		ds.custom_minimum_size.x = 120
-		row.add_child(ds)
-		_rows[id] = {"row": row, "name": nm, "desc": ds}  # only built ones show: the list row says DONE
+	# What stands: one plain line of names (the list row already says DONE).
+	_standing = MachineKit.text("", 16, MachineKit.CREAM, MachineKit.head_font())
+	_standing.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_standing.custom_minimum_size.x = 160
+	add_child(_standing)
 	# What they have done so far.
 	_stats = MachineKit.text("", 14, MachineKit.MUTED)
 	_stats.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -123,7 +109,10 @@ func _ready() -> void:
 			Audio.play("buzz", 1.2, -8.0)
 		refresh())
 	mr.add_child(_relocate)
-	move_child(_grid, -1)  # the upgrade cards last
+	# The one amber button high enough to be seen at 150% UI scale: what stands, Move, the route,
+	# the totals, and the upgrade cards last.
+	for i: int in [_standing, _move_box, _route_box, _stats, _grid].size():
+		move_child([_standing, _move_box, _route_box, _stats, _grid][i], i)
 	refresh()
 
 
@@ -164,12 +153,11 @@ func refresh() -> void:
 		visible = false
 		return
 	visible = true
-	for id: String in _rows:
-		var r: Dictionary = _rows[id]
-		var d: Dictionary = s.def(id)
-		(r["row"] as Control).visible = s.built(id)
-		(r["name"] as Label).text = tr(str(d.get("name", id)))
-		(r["desc"] as Label).text = first_sentence(tr(str(d.get("desc", ""))))
+	var names: Array[String] = []
+	for id: String in IDS:
+		if s.built(id):
+			names.append(tr(str(s.def(id).get("name", id))))
+	_standing.text = "  ·  ".join(names)
 	# Route: only with the recycler and the feeder.
 	_route_box.visible = s.recycler != null and s.conveyor != null
 	if _route_box.visible:
