@@ -211,6 +211,13 @@ func test_base_one_comes_before_the_first_flight() -> void:
 	assert_eq(str(sh["sets_flag"]), str(YardBuilds.def("shuttle")["requires_flag"]), "the step is what asks for the rocket")
 
 
+## [playtest] The card says "Build the rocket"; when it stands on Garden Row's pad, its reveal label and
+## toast read the build's name (ShuttleBuild._finish: "%s built."), and that said "Shuttle". Player words:
+## rocket.
+func test_the_built_rocket_is_called_a_rocket() -> void:
+	assert_eq(str(YardBuilds.def("shuttle").get("name", "")), "Rocket", "the reveal and the toast say 'Rocket built.'")
+
+
 func test_shuttle_has_a_real_price_and_is_hidden_until_asked() -> void:
 	var cost: Dictionary = YardBuilds.def("shuttle").get("cost", {})
 	assert_gte(float(cost.get("cubes", 0.0)), 2000.0, "the biggest buy of the first two bases")
