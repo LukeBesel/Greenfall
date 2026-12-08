@@ -498,7 +498,7 @@ msgstr "Plus rien ne rentre. Appuie sur [%s] pour faire un ballot."
 msgid "No Baler yet. Bring your chest to the bin."
 msgstr "Pas encore de presse à balles. Apporte ton coffre à la poubelle."
 
-#: core/pace.gd:323 systems/events.gd:513 ui/goals_panel.gd:284
+#: core/pace.gd:323 systems/events.gd:513
 msgid "+%s cubes"
 msgstr "+%s cubes"
 
@@ -1597,27 +1597,27 @@ msgstr "Va jusqu'à la fusée sur l'aire de lancement et appuie sur [%s] pour ch
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "Cellules d'énergie en recharge : %s. Les améliorations de fusée les remplissent plus vite."
 
-#: scenes/slice_orbit.gd:425
+#: scenes/slice_orbit.gd:428
 msgid "HEX CLEAN!  +%s"
 msgstr "HEXAGONE PROPRE !  +%s"
 
-#: scenes/slice_orbit.gd:441
+#: scenes/slice_orbit.gd:444
 msgid "Milestone: %d hexes clean!"
 msgstr "Étape : %d hexagones propres !"
 
-#: scenes/slice_orbit.gd:519 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:565
+#: scenes/slice_orbit.gd:522 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:565
 msgid "E   Fix the workbench"
 msgstr "E   Réparer l'établi"
 
-#: scenes/slice_orbit.gd:519 systems/camp/camp.gd:205
+#: scenes/slice_orbit.gd:522 systems/camp/camp.gd:205
 msgid "E   Open the workbench"
 msgstr "E   Ouvrir l'établi"
 
-#: scenes/slice_orbit.gd:1058
+#: scenes/slice_orbit.gd:1061
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "Les améliorations demandent un établi. Retourne à la base."
 
-#: scenes/slice_orbit.gd:1158 systems/camp/camp.gd:252
+#: scenes/slice_orbit.gd:1161 systems/camp/camp.gd:252
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Établi réparé ! Appuie sur %s devant lui pour acheter des améliorations."
 
@@ -2105,83 +2105,83 @@ msgstr "Lumi— je te retrouverai— je te retrou—"
 msgid "Reward: %s"
 msgstr "Récompense : %s"
 
-#: story/objectives.gd:551
+#: story/objectives.gd:555
 msgid "Objective complete  ·  %s"
 msgstr "Objectif atteint  ·  %s"
 
-#: story/objectives.gd:578
+#: story/objectives.gd:582
 msgid "Goal complete  ·  %s"
 msgstr "Objectif atteint  ·  %s"
 
-#: story/objectives.gd:1083
+#: story/objectives.gd:1105
 msgid "Baler in! Fill your chest, then press [%s] for a bale."
 msgstr "Presse installée ! Remplis ton coffre, puis appuie sur [%s] pour une balle."
 
-#: story/objectives.gd:1105 story/objectives.gd:1343 tools/walk_opening.gd:1040
+#: story/objectives.gd:1127 story/objectives.gd:1365 tools/walk_opening.gd:1040
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "Ton coffre est plein. Appuie sur [%s] pour faire un ballot."
 
-#: story/objectives.gd:1121
+#: story/objectives.gd:1143
 msgid "Your detector's found a robot part buried nearby. Follow the BURIED PART reading; it beeps once you're right on top of it."
 msgstr "Ton détecteur a trouvé une pièce de robot enterrée tout près. Suis l'indication PIÈCE ENTERRÉE ; il bipe quand tu es juste au-dessus."
 
-#: story/objectives.gd:1123
+#: story/objectives.gd:1145
 msgid "A part is buried nearby! Walk toward it until it beeps, then dig it up."
 msgstr "Une pièce est enterrée près d'ici ! Avance vers elle jusqu'au bip, puis déterre-la."
 
-#: story/objectives.gd:1344
+#: story/objectives.gd:1366
 msgid "Your chest is full. Bring it to the bin."
 msgstr "Ton coffre est plein. Apporte-le à la poubelle."
 
-#: story/objectives.gd:1361 story/objectives.gd:1393
+#: story/objectives.gd:1383 story/objectives.gd:1415
 msgid "Too heavy. Upgrade Lift at the bench."
 msgstr "Trop lourd. Améliore la Force de levage à l'établi."
 
-#: story/objectives.gd:1372
+#: story/objectives.gd:1394
 msgid "Your chest is full. %s has a bin too."
 msgstr "Ton coffre est plein. %s a aussi une benne."
 
-#: story/objectives.gd:1376
+#: story/objectives.gd:1398
 msgid "Carry your bale on to %s. It has a scale."
 msgstr "Porte ta balle jusqu'à %s. Il y a une balance."
 
-#: story/objectives.gd:1380
+#: story/objectives.gd:1402
 msgid "Your chest is full. Follow the beam to this base's bin."
 msgstr "Ton coffre est plein. Suis le rayon jusqu'à la benne de cette base."
 
-#: story/objectives.gd:1380
+#: story/objectives.gd:1402
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "Ton coffre est plein. Rentre à la maison : la poubelle est sous la grande fumée."
 
-#: story/objectives.gd:1386 tools/walk_travel.gd:360
+#: story/objectives.gd:1408 tools/walk_travel.gd:360
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "Porte ta balle à la balance près de la benne de cette base."
 
-#: story/objectives.gd:1387
+#: story/objectives.gd:1409
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "Rapporte ton ballot à la maison : la balance est sous la grande fumée."
 
-#: story/objectives.gd:1387
+#: story/objectives.gd:1409
 msgid "Carry your bale to the scale by the bin."
 msgstr "Porte ton ballot à la balance, près de la poubelle."
 
-#: story/objectives.gd:1403
+#: story/objectives.gd:1425
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "La fusée attend sur l'aire. La maison est en tête de sa liste."
 
-#: story/objectives.gd:1404
+#: story/objectives.gd:1426
 msgid "Head home: follow the beam to the tall smoke."
 msgstr "Rentre à la maison : suis le faisceau jusqu'à la grande fumée."
 
-#: story/objectives.gd:1415
+#: story/objectives.gd:1437
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "Rien à ramasser ici. Va là où il y a plus de déchets."
 
-#: story/objectives.gd:1493 ui/rocket_picker.gd:153
+#: story/objectives.gd:1524 ui/rocket_picker.gd:153
 msgid "%.1f km"
 msgstr "%.1f km"
 
-#: story/objectives.gd:1494
+#: story/objectives.gd:1525
 msgid "%d m"
 msgstr "%d m"
 
@@ -4764,10 +4764,6 @@ msgstr "FAIT"
 #: ui/goals_panel.gd:257
 msgid "Goal complete  ·  %s%s"
 msgstr "Objectif atteint  ·  %s%s"
-
-#: ui/goals_panel.gd:284
-msgid "+%s seeds"
-msgstr "+%s graines"
 
 #: ui/hotbar.gd:26
 msgid "SCOOP"
@@ -10909,10 +10905,6 @@ msgstr "Les robots pressent 20 balles"
 msgid "Clean 12 hexes"
 msgstr "Nettoie 12 hexagones"
 
-#: data/goals.json:goals[hexlv_2].text
-msgid "Get a hex to Planted"
-msgstr "Amène un hexagone à Planté"
-
 #: data/goals.json:goals[hex_15].text
 msgid "Clean 15 hexes"
 msgstr "Nettoie 15 hexagones"
@@ -10933,10 +10925,6 @@ msgstr "Monte la base au niveau 3"
 msgid "Base to level 3"
 msgstr "Base au niveau 3"
 
-#: data/goals.json:goals[seedling_1].text
-msgid "Build a Seedling planter"
-msgstr "Construis un planteur Seedling"
-
 #: data/goals.json:goals[base_4].text
 msgid "Upgrade the base to level 4"
 msgstr "Monte la base au niveau 4"
@@ -10954,10 +10942,6 @@ msgstr "Vole vers la prochaine base"
 msgid "Wake base 5 of 6"
 msgstr "Réveille la base 5 sur 6"
 
-#: data/goals.json:goals[plant_25].text
-msgid "Plant 25 seeds"
-msgstr "Plante 25 graines"
-
 #: data/goals.json:goals[rocket_tier_3].text
 msgid "Upgrade the rocket to Mk III"
 msgstr "Améliore la fusée en Mk III"
@@ -10965,10 +10949,6 @@ msgstr "Améliore la fusée en Mk III"
 #: data/goals.json:goals[rocket_tier_3].short
 msgid "Rocket to Mk III"
 msgstr "Fusée en Mk III"
-
-#: data/goals.json:goals[drip_1].text
-msgid "Build a Drip watering robot"
-msgstr "Construis un robot arroseur Drip"
 
 #: data/goals.json:goals[base_5].text
 msgid "Upgrade the base to level 5"
@@ -10982,6 +10962,30 @@ msgstr "Base au niveau 5"
 msgid "Wake base 6 of 6"
 msgstr "Réveille la base 6 sur 6"
 
+#: data/goals.json:goals[pct_17].text
+msgid "Clean Verdance to 17%"
+msgstr "Nettoie Verdance à 17 %"
+
+#: data/goals.json:goals[tier_1].text
+msgid "Upgrade a robot type to Mk II"
+msgstr "Améliore un type de robot en Mk II"
+
+#: data/goals.json:goals[tier_1].short
+msgid "A robot type to Mk II"
+msgstr "Un type de robot en Mk II"
+
+#: data/goals.json:goals[pct_21].text
+msgid "Clean Verdance to 21%"
+msgstr "Nettoie Verdance à 21 %"
+
+#: data/goals.json:goals[pct_25].text
+msgid "Clean a quarter of Verdance"
+msgstr "Nettoie un quart de Verdance"
+
+#: data/goals.json:goals[pct_25].short
+msgid "Clean Verdance to 25%"
+msgstr "Nettoie Verdance à 25 %"
+
 #: data/goals.json:goals[home_drive_5].text
 msgid "Build the Mk V Orbital drive"
 msgstr "Construis la propulsion Mk V Orbitale"
@@ -10993,6 +10997,22 @@ msgstr "Construis le moteur Mk V"
 #: data/goals.json:goals[home_land_1].text
 msgid "Fly to another planet"
 msgstr "Vole vers une autre planète"
+
+#: data/goals.json:goals[hexlv_2].text
+msgid "Get a hex to Planted"
+msgstr "Amène un hexagone à Planté"
+
+#: data/goals.json:goals[plant_25].text
+msgid "Plant 25 seeds"
+msgstr "Plante 25 graines"
+
+#: data/goals.json:goals[seedling_1].text
+msgid "Build a Seedling planter"
+msgstr "Construis un planteur Seedling"
+
+#: data/goals.json:goals[drip_1].text
+msgid "Build a Drip watering robot"
+msgstr "Construis un robot arroseur Drip"
 
 #: data/goals.json:goals[perfect_1].text
 msgid "Make a perfect bale"
@@ -11265,14 +11285,6 @@ msgstr "Termine 20 projets de recherche"
 #: data/goals.json:goals[multibot_1].text
 msgid "Build a Multibot"
 msgstr "Construis un Multibot"
-
-#: data/goals.json:goals[tier_1].text
-msgid "Upgrade a robot type to Mk II"
-msgstr "Améliore un type de robot en Mk II"
-
-#: data/goals.json:goals[tier_1].short
-msgid "A robot type to Mk II"
-msgstr "Un type de robot en Mk II"
 
 #: data/goals.json:goals[stipend_20k].text
 msgid "Garden stipend: 20,000 cubes"
@@ -14534,6 +14546,18 @@ msgid "Wake the Tall Stack. Its tanks still hold fuel for the rocket."
 msgstr "Réveille la Grande cheminée. Ses réservoirs gardent encore du carburant pour la fusée."
 
 #: data/story_reasons.json:goal_reasons
+msgid "Six bases are awake. Help their crews clean the land between them."
+msgstr "Six bases sont réveillées. Aide leurs équipes à nettoyer la terre entre elles."
+
+#: data/story_reasons.json:goal_reasons
+msgid "The air is clearing over the towns. Keep the crews busy."
+msgstr "L'air s'éclaircit au-dessus des villes. Garde les équipes au travail."
+
+#: data/story_reasons.json:goal_reasons
+msgid "A quarter clean, and the robots can keep it going. Then we fly on."
+msgstr "Un quart propre, et les robots continueront. Ensuite, on repart."
+
+#: data/story_reasons.json:goal_reasons
 msgid "A strong second base keeps its side of Verdance clean."
 msgstr "Une deuxième base solide garde son côté de Verdance propre."
 
@@ -16733,6 +16757,9 @@ msgstr "Ce portique a mis à la casse la flotte minière quand l'argent a manqu�
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Un monde de rouille, vert. Les vieilles grues ont des fleurs à leurs pieds. Les comptes sont clos, {name}. Nous les avons équilibrés."
+
+#~ msgid "+%s seeds"
+#~ msgstr "+%s graines"
 
 #~ msgid "Build the shuttle"
 #~ msgstr "Construis la navette"

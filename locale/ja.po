@@ -498,7 +498,7 @@ msgstr "もう入らない。[%s] を押してベールを作ろう。"
 msgid "No Baler yet. Bring your chest to the bin."
 msgstr "ベーラーがまだない。胸のゴミをゴミ箱へ運ぼう。"
 
-#: core/pace.gd:323 systems/events.gd:513 ui/goals_panel.gd:284
+#: core/pace.gd:323 systems/events.gd:513
 msgid "+%s cubes"
 msgstr "+%s キューブ"
 
@@ -1591,27 +1591,27 @@ msgstr "発射台のロケットまで歩いて、[%s]を押して行き先を�
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "エネルギーセル充電中：%s。ロケットのアップグレードで充電が速くなる。"
 
-#: scenes/slice_orbit.gd:425
+#: scenes/slice_orbit.gd:428
 msgid "HEX CLEAN!  +%s"
 msgstr "ヘックス クリーン！  +%s"
 
-#: scenes/slice_orbit.gd:441
+#: scenes/slice_orbit.gd:444
 msgid "Milestone: %d hexes clean!"
 msgstr "マイルストーン：きれいなヘックス %d 個！"
 
-#: scenes/slice_orbit.gd:519 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:565
+#: scenes/slice_orbit.gd:522 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:565
 msgid "E   Fix the workbench"
 msgstr "E   作業台を直す"
 
-#: scenes/slice_orbit.gd:519 systems/camp/camp.gd:205
+#: scenes/slice_orbit.gd:522 systems/camp/camp.gd:205
 msgid "E   Open the workbench"
 msgstr "E   作業台を開く"
 
-#: scenes/slice_orbit.gd:1058
+#: scenes/slice_orbit.gd:1061
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "アップグレードには作業台が必要。基地に戻ろう。"
 
-#: scenes/slice_orbit.gd:1158 systems/camp/camp.gd:252
+#: scenes/slice_orbit.gd:1161 systems/camp/camp.gd:252
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "作業台が直った！そばで %s を押してアップグレードを買おう。"
 
@@ -2099,83 +2099,83 @@ msgstr "Lumi— 必ず見つける— 必ず見つ—"
 msgid "Reward: %s"
 msgstr "報酬：%s"
 
-#: story/objectives.gd:551
+#: story/objectives.gd:555
 msgid "Objective complete  ·  %s"
 msgstr "目標達成  ·  %s"
 
-#: story/objectives.gd:578
+#: story/objectives.gd:582
 msgid "Goal complete  ·  %s"
 msgstr "目標達成  ·  %s"
 
-#: story/objectives.gd:1083
+#: story/objectives.gd:1105
 msgid "Baler in! Fill your chest, then press [%s] for a bale."
 msgstr "ベーラー設置！チェストを満たして [%s] でベールを作ろう。"
 
-#: story/objectives.gd:1105 story/objectives.gd:1343 tools/walk_opening.gd:1040
+#: story/objectives.gd:1127 story/objectives.gd:1365 tools/walk_opening.gd:1040
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "胸がいっぱい。[%s] を押してベールを作ろう。"
 
-#: story/objectives.gd:1121
+#: story/objectives.gd:1143
 msgid "Your detector's found a robot part buried nearby. Follow the BURIED PART reading; it beeps once you're right on top of it."
 msgstr "探知機が近くに埋まったロボットのパーツを見つけたよ。「埋もれたパーツ」の表示を追って。真上に来るとピッと鳴るよ。"
 
-#: story/objectives.gd:1123
+#: story/objectives.gd:1145
 msgid "A part is buried nearby! Walk toward it until it beeps, then dig it up."
 msgstr "近くにパーツが埋まっている！ピッと鳴るまで近づいて、掘り出そう。"
 
-#: story/objectives.gd:1344
+#: story/objectives.gd:1366
 msgid "Your chest is full. Bring it to the bin."
 msgstr "胸がいっぱい。ゴミ箱へ運ぼう。"
 
-#: story/objectives.gd:1361 story/objectives.gd:1393
+#: story/objectives.gd:1383 story/objectives.gd:1415
 msgid "Too heavy. Upgrade Lift at the bench."
 msgstr "重すぎる。作業台でリフト力をアップグレードしよう。"
 
-#: story/objectives.gd:1372
+#: story/objectives.gd:1394
 msgid "Your chest is full. %s has a bin too."
 msgstr "チェストがいっぱいです。%s にもゴミ箱があります。"
 
-#: story/objectives.gd:1376
+#: story/objectives.gd:1398
 msgid "Carry your bale on to %s. It has a scale."
 msgstr "ベールを %s まで運ぼう。はかりがあります。"
 
-#: story/objectives.gd:1380
+#: story/objectives.gd:1402
 msgid "Your chest is full. Follow the beam to this base's bin."
 msgstr "むねのタンクがいっぱい。ビームをたどって、この基地のゴミ箱へ。"
 
-#: story/objectives.gd:1380
+#: story/objectives.gd:1402
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "胸がいっぱい。おうちへ帰ろう。ゴミ箱は高い煙の下だよ。"
 
-#: story/objectives.gd:1386 tools/walk_travel.gd:360
+#: story/objectives.gd:1408 tools/walk_travel.gd:360
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "ゴミのかたまりを、この基地のゴミ箱の横のはかりへ運ぼう。"
 
-#: story/objectives.gd:1387
+#: story/objectives.gd:1409
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "ベールをおうちへ運ぼう。はかりは高い煙の下だよ。"
 
-#: story/objectives.gd:1387
+#: story/objectives.gd:1409
 msgid "Carry your bale to the scale by the bin."
 msgstr "ベールをゴミ箱のそばのはかりへ運ぼう。"
 
-#: story/objectives.gd:1403
+#: story/objectives.gd:1425
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "ロケットは発着場で待っている。リストの一番上がホームだ。"
 
-#: story/objectives.gd:1404
+#: story/objectives.gd:1426
 msgid "Head home: follow the beam to the tall smoke."
 msgstr "おうちへ帰ろう。光の柱を追って高い煙のところへ。"
 
-#: story/objectives.gd:1415
+#: story/objectives.gd:1437
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "ここには拾うものがない。もっとゴミのあるところへ歩こう。"
 
-#: story/objectives.gd:1493 ui/rocket_picker.gd:153
+#: story/objectives.gd:1524 ui/rocket_picker.gd:153
 msgid "%.1f km"
 msgstr "%.1f km"
 
-#: story/objectives.gd:1494
+#: story/objectives.gd:1525
 msgid "%d m"
 msgstr "%d m"
 
@@ -4748,10 +4748,6 @@ msgstr "完了"
 #: ui/goals_panel.gd:257
 msgid "Goal complete  ·  %s%s"
 msgstr "目標達成  ·  %s%s"
-
-#: ui/goals_panel.gd:284
-msgid "+%s seeds"
-msgstr "+%s 種"
 
 #: ui/hotbar.gd:26
 msgid "SCOOP"
@@ -10892,10 +10888,6 @@ msgstr "ロボットがベールを20個圧縮"
 msgid "Clean 12 hexes"
 msgstr "ヘックスを12個片づける"
 
-#: data/goals.json:goals[hexlv_2].text
-msgid "Get a hex to Planted"
-msgstr "ヘックスを「植え付け済み」にする"
-
 #: data/goals.json:goals[hex_15].text
 msgid "Clean 15 hexes"
 msgstr "ヘックスを15個片づける"
@@ -10916,10 +10908,6 @@ msgstr "基地をレベル3にする"
 msgid "Base to level 3"
 msgstr "基地をレベル3に"
 
-#: data/goals.json:goals[seedling_1].text
-msgid "Build a Seedling planter"
-msgstr "Seedling の植え付けロボを作る"
-
 #: data/goals.json:goals[base_4].text
 msgid "Upgrade the base to level 4"
 msgstr "基地をレベル4にする"
@@ -10937,10 +10925,6 @@ msgstr "次の基地へ飛ぼう"
 msgid "Wake base 5 of 6"
 msgstr "基地5/6を目覚めさせよう"
 
-#: data/goals.json:goals[plant_25].text
-msgid "Plant 25 seeds"
-msgstr "種を25個植える"
-
 #: data/goals.json:goals[rocket_tier_3].text
 msgid "Upgrade the rocket to Mk III"
 msgstr "ロケットをMk IIIに強化しよう"
@@ -10948,10 +10932,6 @@ msgstr "ロケットをMk IIIに強化しよう"
 #: data/goals.json:goals[rocket_tier_3].short
 msgid "Rocket to Mk III"
 msgstr "ロケットを Mk III に"
-
-#: data/goals.json:goals[drip_1].text
-msgid "Build a Drip watering robot"
-msgstr "Drip 水やりロボを作る"
 
 #: data/goals.json:goals[base_5].text
 msgid "Upgrade the base to level 5"
@@ -10965,6 +10945,30 @@ msgstr "基地をレベル5に"
 msgid "Wake base 6 of 6"
 msgstr "基地6/6を目覚めさせよう"
 
+#: data/goals.json:goals[pct_17].text
+msgid "Clean Verdance to 17%"
+msgstr "Verdanceを17%きれいにする"
+
+#: data/goals.json:goals[tier_1].text
+msgid "Upgrade a robot type to Mk II"
+msgstr "ロボットタイプを Mk II にする"
+
+#: data/goals.json:goals[tier_1].short
+msgid "A robot type to Mk II"
+msgstr "ロボットの型を Mk II に"
+
+#: data/goals.json:goals[pct_21].text
+msgid "Clean Verdance to 21%"
+msgstr "Verdanceを21%きれいにする"
+
+#: data/goals.json:goals[pct_25].text
+msgid "Clean a quarter of Verdance"
+msgstr "Verdanceの4分の1をきれいにする"
+
+#: data/goals.json:goals[pct_25].short
+msgid "Clean Verdance to 25%"
+msgstr "Verdanceを25%きれいにする"
+
 #: data/goals.json:goals[home_drive_5].text
 msgid "Build the Mk V Orbital drive"
 msgstr "Mk V オービタル推進を造る"
@@ -10976,6 +10980,22 @@ msgstr "Mk V ドライブを作る"
 #: data/goals.json:goals[home_land_1].text
 msgid "Fly to another planet"
 msgstr "別の惑星へ飛ぶ"
+
+#: data/goals.json:goals[hexlv_2].text
+msgid "Get a hex to Planted"
+msgstr "ヘックスを「植え付け済み」にする"
+
+#: data/goals.json:goals[plant_25].text
+msgid "Plant 25 seeds"
+msgstr "種を25個植える"
+
+#: data/goals.json:goals[seedling_1].text
+msgid "Build a Seedling planter"
+msgstr "Seedling の植え付けロボを作る"
+
+#: data/goals.json:goals[drip_1].text
+msgid "Build a Drip watering robot"
+msgstr "Drip 水やりロボを作る"
 
 #: data/goals.json:goals[perfect_1].text
 msgid "Make a perfect bale"
@@ -11248,14 +11268,6 @@ msgstr "研究を20件完了する"
 #: data/goals.json:goals[multibot_1].text
 msgid "Build a Multibot"
 msgstr "Multibot を作る"
-
-#: data/goals.json:goals[tier_1].text
-msgid "Upgrade a robot type to Mk II"
-msgstr "ロボットタイプを Mk II にする"
-
-#: data/goals.json:goals[tier_1].short
-msgid "A robot type to Mk II"
-msgstr "ロボットの型を Mk II に"
 
 #: data/goals.json:goals[stipend_20k].text
 msgid "Garden stipend: 20,000 cubes"
@@ -14517,6 +14529,18 @@ msgid "Wake the Tall Stack. Its tanks still hold fuel for the rocket."
 msgstr "高い煙突を起こそう。そのタンクには、まだロケットの燃料が残っているよ。"
 
 #: data/story_reasons.json:goal_reasons
+msgid "Six bases are awake. Help their crews clean the land between them."
+msgstr "6つの基地が目覚めた。あいだの土地をロボットたちと一緒にきれいにしよう。"
+
+#: data/story_reasons.json:goal_reasons
+msgid "The air is clearing over the towns. Keep the crews busy."
+msgstr "町の上の空気が澄んできた。ロボットたちを働かせ続けよう。"
+
+#: data/story_reasons.json:goal_reasons
+msgid "A quarter clean, and the robots can keep it going. Then we fly on."
+msgstr "4分の1がきれいになれば、あとはロボットが続けてくれる。そうしたら次へ飛ぼう。"
+
+#: data/story_reasons.json:goal_reasons
 msgid "A strong second base keeps its side of Verdance clean."
 msgstr "強い第二の基地があれば、Verdance のそちら側もきれいに保てる。"
 
@@ -16716,6 +16740,9 @@ msgstr "あのガントリーは、お金が尽きたとき採掘船団をスク
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いている。帳簿は閉じたわ、{name}。私たちで収支を合わせた。"
+
+#~ msgid "+%s seeds"
+#~ msgstr "+%s 種"
 
 #~ msgid "Build the shuttle"
 #~ msgstr "シャトルを建てる"

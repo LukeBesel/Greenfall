@@ -98,6 +98,8 @@ func value_of(i: int) -> float:
 			if str(g.get("hub", "")) == "second":  # [v5play] "the new base": never the first hub's level
 				return float(second_base_level())
 			return float(GameState.world.get("hub_level", 1))
+		"planet_pct":  # [missions] the HUD's planet % (0..1): the share of this planet's land that is clean
+			return planet_pct(world)
 		"hex_level":
 			var hl: HexLevels = (world.get("hex_levels") as HexLevels) if world else null
 			return float(hl.count_at_least(int(g.get("key", 1)))) if hl else 0.0
@@ -127,6 +129,17 @@ func value_of(i: int) -> float:
 				var gf: float = Frontiers.growing_frac(hi) if hi >= 0 else 0.0
 				worst = minf(worst, gf)
 			return worst
+	return 0.0
+
+
+## [missions] The planet % the HUD shows (SiteManager.planet_fraction(): clean share of every hub
+## region's land), 0..1. 0 off the globe or before the sites are up.
+static func planet_pct(w: Node) -> float:
+	if w == null:
+		return 0.0
+	var orb: Variant = w.get("orbit")
+	if orb is SliceOrbit and (orb as SliceOrbit).sites:
+		return (orb as SliceOrbit).sites.planet_fraction()
 	return 0.0
 
 
