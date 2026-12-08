@@ -40,7 +40,7 @@
     "scoop_speed": 5
   },
   "move": {
-    "_doc": "[v6feel] How Lumi meets things on a round planet. max_step: kerbs, steps and low planters up to this high (m) are hovered over. round_keep: the share of his speed kept while rounding a prop he clipped nearly head-on (0 = a plain slide). [g9] A little mass: accel / decel (m/s2) are the hardest he speeds up and slows down; ease_rate (1/s): close to the speed asked for the push fades with what is left (never under ease_floor m/s2), so he eases onto his top speed and settles to a stop (0 = plain ramps). turn_rate (1/s) and turn_max (rad/s): how fast his body turns to face the way he goes, and the cap on it. boost_mult / boost_ramp: the hover-boost's top speed (x walk) and the seconds to reach it. scoop_walk: the share of his walking speed he keeps with the scoop running. tools/feel_probe.gd --feel=numbers prints what these come to.",
+    "_doc": "[v6feel] How Lumi meets things on a round planet. max_step: kerbs, steps and low planters up to this high (m) are hovered over. round_keep: the share of his speed kept while rounding a prop he clipped nearly head-on (0 = a plain slide). [g9] A little mass: accel / decel (m/s2) are the hardest he speeds up and slows down; ease_rate (1/s): close to the speed asked for the push fades with what is left (never under ease_floor m/s2), so he eases onto his top speed and settles to a stop (0 = plain ramps). turn_rate (1/s) and turn_max (rad/s): how fast his body turns to face the way he goes, and the cap on it. boost_mult / boost_ramp: the hover-boost's top speed (x walk) and the seconds to reach it. scoop_walk: the share of his walking speed he keeps with the scoop running; scoop_work: the share while the scoop is taking trash in (till 0.2 s after the last take): slow enough that a walk with the scoop held leaves a clean trail at the starter rate (--feel=sweep --feel-sweep-walk measures it). tools/feel_probe.gd --feel=numbers prints what these come to.",
     "max_step": 0.45,
     "round_keep": 0.6,
     "accel": 15.0,
@@ -51,7 +51,8 @@
     "turn_max": 9.0,
     "boost_mult": 4.0,
     "boost_ramp": 0.8,
-    "scoop_walk": 0.55
+    "scoop_walk": 0.55,
+    "scoop_work": 0.24
   },
   "jump": {
     "_doc": "[v11jump] Lumi's hop (Space / A; player/patch.gd apply_jump_cfg, planet/sphere/sphere_motor.gd). height_m: how high a held hop lifts him. He gets onto things up to about height_m + 0.25 m high (his body rides 0.25 m off the ground): bales, kerbs, benches, low crates; NOT fences, walls, the workbench or junk heaps (heaps stop him at any height). Raising it changes what he can reach: rerun --city-walk and --target-reach (they list what a hop can get onto and fail on a spot he could hop into and not out of). rise_s / fall_s: seconds up to the top and back down from it. cut_speed: letting go early drops his rise to this speed (m/s), so a tap is a small hop. coyote_s: he can still hop this long after gliding off an edge. buffer_s: a press this long before landing hops on landing. air_control: share of his ground steering he keeps in the air. puff / dust: size of the take-off haze and the landing dust (1 = normal). hop_db / land_db: loudness of the two sounds (quiet on purpose).",

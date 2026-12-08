@@ -463,3 +463,47 @@ func test_zoom_out_is_not_held_back() -> void:
 	for i: int in 30:
 		cam.update_camera(DT)
 	assert_gt(cam._arm, 8.5, "half a second after zooming out the arm is %.2f m of 10" % cam._arm)
+
+
+# --- the scoop's pace ------------------------------------------------------------------------------
+
+class View:
+	extends Node3D
+	var frame := Basis()
+
+
+func _real_lumi() -> Array:
+	var surf := SphereSurface.new(R)
+	var lumi := Patch.new()
+	var inp := FeelProbe.FeelInput.new()
+	lumi.input = inp
+	var view := View.new()
+	add_child_autofree(view)
+	lumi.enable_sphere(surf, view)
+	add_child_autofree(lumi)
+	lumi.place_on_sphere(Vector3.UP * R, Vector3.FORWARD)
+	view.frame = lumi.global_basis
+	for k: int in 4:
+		await get_tree().physics_frame
+	return [lumi, inp, view]
+
+
+# With the scoop running he walks slower, and slower still while it is taking trash in.
+func test_scoop_slows_him_more_while_it_works() -> void:
+	var rig: Array = await _real_lumi()
+	var lumi: Patch = rig[0]
+	var inp: FeelProbe.FeelInput = rig[1]
+	var walk: float = lumi.stat("move_speed")
+	inp.scoop = true
+	inp.stick = Vector3(0, 0, -1)
+	for k: int in int(Engine.physics_ticks_per_second * 0.8):
+		await get_tree().physics_frame
+	assert_almost_eq(lumi.sphere_motor.hv.length(), walk * lumi.scoop_walk, 0.05, "nothing in reach: the scoop walk")
+	for k: int in int(Engine.physics_ticks_per_second * 0.8):
+		lumi._scoop_busy = 0.3  # as after each take
+		await get_tree().physics_frame
+	assert_lt(lumi.scoop_work, lumi.scoop_walk - 0.1, "data/patch.json move.scoop_work is the slower one")
+	assert_almost_eq(lumi.sphere_motor.hv.length(), walk * lumi.scoop_work, 0.05, "taking trash in: he works it before he moves on")
+	for k: int in int(Engine.physics_ticks_per_second * 1.0):
+		await get_tree().physics_frame
+	assert_almost_eq(lumi.sphere_motor.hv.length(), walk * lumi.scoop_walk, 0.05, "and picks his pace up again a moment after the last take")

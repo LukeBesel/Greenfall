@@ -63,6 +63,9 @@ var sphere_cam: Node3D  # SphereCam (anything with a `frame: Basis`)
 var _shape: CollisionShape3D
 ## [g9] The share of his walking speed he keeps with the scoop running (data/patch.json "move").
 var scoop_walk: float = 0.55
+## [g9] ... and the share he keeps while the scoop is taking trash in (till a moment after the last take).
+var scoop_work: float = 0.55
+var _scoop_busy: float = 0.0
 var _hop_fx: Dictionary = {}  # [v11jump] data/patch.json "jump" (puff, dust and sound levels)
 var water: float = 0.0
 var _plant_t: float = 0.0
@@ -145,6 +148,7 @@ func apply_move_cfg(mv: Dictionary) -> void:
 	m.boost_mult = float(mv.get("boost_mult", m.boost_mult))
 	m.boost_ramp = float(mv.get("boost_ramp", m.boost_ramp))
 	scoop_walk = float(mv.get("scoop_walk", scoop_walk))
+	scoop_work = float(mv.get("scoop_work", scoop_walk))
 
 
 ## [v11jump] The hop's numbers (data/patch.json "jump") on the motor: height_m and rise_s give the
@@ -438,7 +442,13 @@ func _move(delta: float) -> void:
 				wish = f.x * mv.x + f.z * mv.z
 		else:
 			wish = input.get_world_move(cam_yaw_provider.call())
-	var speed: float = stat("move_speed") * (scoop_walk if input.scoop_held() and wish.length() > 0.1 else 1.0)
+	# [g9] With the scoop running he walks slower, and slower still while it is taking trash in
+	# (scoop_work): a plain walk with the scoop held outran it and left two thirds of a lane behind.
+	_scoop_busy = maxf(0.0, _scoop_busy - delta)
+	var scoop_k: float = 1.0
+	if input.scoop_held() and wish.length() > 0.1:
+		scoop_k = scoop_work if _scoop_busy > 0.0 else scoop_walk
+	var speed: float = stat("move_speed") * scoop_k
 	# Wading: Patch can't swim yet. Shallow lake water slows him and splashes.
 	var here: int = world.field.hex_at_exact(global_position) if world and world.field else -1  # [v9a] as _water_at
 	var hover: bool = can_hover_water()
@@ -711,6 +721,7 @@ func _handle_scoop(delta: float) -> void:
 				_take_piece(e)
 	if took > 0:
 		_scoop_timer = 1.0 / maxf(stat("scoop_rate"), 0.5)
+		_scoop_busy = _scoop_timer + 0.2  # [g9] he works the trash in reach before he moves on
 
 
 func _take_piece(pid: int) -> void:
