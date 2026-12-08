@@ -1468,8 +1468,8 @@ msgid "No dirty ground left around this base."
 msgstr "这个基地周围已经没有脏地面了。"
 
 #: robots/sphere/crew_talk.gd:24
-msgid "My zone is done. Paint more ground for me."
-msgstr "我的区域干完了。再给我涂些地面吧。"
+msgid "Zone done. Paint more ground for it to clean."
+msgstr "区域已完成。再涂一些地面让它清理。"
 
 #: robots/sphere/crew_talk.gd:25
 msgid "No bales to carry right now."
@@ -1484,20 +1484,20 @@ msgid "Out of seeds."
 msgstr "种子用完了。"
 
 #: robots/sphere/crew_talk.gd:28
-msgid "Nothing to water yet. Plant something first."
-msgstr "还没有东西可浇。先种点什么吧。"
+msgid "Nothing to water yet."
+msgstr "还没有要浇水的东西。"
 
 #: robots/sphere/crew_talk.gd:29
-msgid "No water nearby to fill my tank."
-msgstr "附近没有水可以加满水箱。"
+msgid "No water nearby to fill its tank."
+msgstr "附近没有水能加满它的水箱。"
 
 #: robots/sphere/crew_talk.gd:30
 msgid "No trash on the lakes here."
 msgstr "这里的湖面上没有垃圾。"
 
 #: robots/sphere/crew_talk.gd:31
-msgid "I can't find a way there. Trying another spot."
-msgstr "我找不到过去的路。换个地方试试。"
+msgid "No way through. Trying another spot."
+msgstr "过不去。换个地方试试。"
 
 #: robots/sphere/crew_talk.gd:57
 msgid "Bales are piling up. One more Haul Bug would help."
@@ -1508,8 +1508,8 @@ msgid "Just built. Looking around."
 msgstr "刚造好。四处看看。"
 
 #: robots/sphere/crew_talk.gd:91
-msgid "On my way to work."
-msgstr "正在去干活的路上。"
+msgid "Heading to work."
+msgstr "正在去干活。"
 
 #: robots/sphere/crew_talk.gd:97
 msgid "Fetching a bale."
@@ -1524,7 +1524,7 @@ msgid "Tipping trash into the baler."
 msgstr "正在把垃圾倒进打包机。"
 
 #: robots/sphere/crew_talk.gd:103
-msgid "Filling my water tank."
+msgid "Filling its water tank."
 msgstr "正在加满水箱。"
 
 #: robots/sphere/crew_talk.gd:107
@@ -1673,16 +1673,16 @@ msgid "Lumi. Stop for a second. Look up."
 msgstr "Lumi。停一下。抬头看。"
 
 #: story/bloom_finale.gd:16
-msgid "Your core just hit full. Every bloom on Verdance is shining green, and the Cradle can see all of it."
-msgstr "你的核心刚刚充满了。Verdance 上的每一朵花都在闪着绿光，Cradle号全都看得见。"
+msgid "Your core is full. Verdance is green enough to see from orbit, and the Cradle has seen it."
+msgstr "你的核心满了。Verdance 已经绿到从轨道上都能看见，Cradle号也看见了。"
 
 #: story/bloom_finale.gd:17
 msgid "CRADLE:  GREEN DETECTED.  SEED-KEEPER LM-1 LOCATED.  BEGINNING DESCENT."
 msgstr "CRADLE号：检测到绿色。已定位守种者 LM-1。开始下降。"
 
 #: story/bloom_finale.gd:18
-msgid "Three hundred years we waited up there for proof the soil remembered how. You were the proof."
-msgstr "我们在上面等了三百年，等一个证明，证明土地还记得怎么生长。你就是那个证明。"
+msgid "Three hundred years I looked down for green and saw none. Look at it now."
+msgstr "三百年来，我一直往下找绿色，一点也没找到。现在你看看。"
 
 #: story/bloom_finale.gd:19
 msgid "CRADLE:  WELCOME HOME, SMALL ROBOT.  ...WELCOME HOME, VERDANCE."
@@ -1693,16 +1693,16 @@ msgid "It called you small. From the Cradle, that's a compliment. I checked."
 msgstr "它说你小。从 Cradle号嘴里说出来，这是夸奖。我查过了。"
 
 #: story/bloom_finale.gd:21
-msgid "The seed bays are open. From now on every bloom, anywhere on Verdance, fills the next Seed Ark wave."
-msgstr "种子舱打开了。从现在起，Verdance 上任何地方的每一朵花，都会填充下一波种子方舟。"
+msgid "The seed bays are open. Every bloom on Verdance now goes toward the next Seed Ark wave."
+msgstr "种子舱打开了。现在 Verdance 上的每一朵花，都会计入下一波种子方舟。"
 
 #: story/bloom_finale.gd:22
-msgid "Nothing is waiting to end, {name}. Nobody is keeping score. We're home. We just keep planting."
-msgstr "没有什么在等着结束，{name}。没有人在计分。我们到家了。我们只是继续种下去。"
+msgid "Nothing has to end now, {name}. We are home, and there is always another field to clean."
+msgstr "现在什么都不必结束，{name}。我们到家了，而且总还有下一片地可以清理。"
 
 #: story/bloom_finale.gd:227
-msgid "The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the hologram ({open_globe})."
-msgstr "Cradle号到家了。种子方舟已开启：Verdance 上的每一朵花都计入下一波。进度显示在全息图上（{open_globe}）。"
+msgid "The Cradle is home. Every bloom on Verdance now counts toward the next Seed Ark wave. See it on the map ({open_globe})."
+msgstr "Cradle号到家了。现在 Verdance 上的每一朵花都计入下一波种子方舟。在地图上查看（{open_globe}）。"
 
 #: story/core_charge.gd:215
 msgid "Bloom Core 100%. Lumi's core is full of green light."
@@ -1971,32 +1971,32 @@ msgid "Wait. Hold it up to the light."
 msgstr "等等。对着光举起来看看。"
 
 #: story/first_seed.gd:17
-msgid "A seed tin! The Settlers left it here, long ago."
-msgstr "一个种子罐！很久以前，拓荒者把它留在了这里。"
+msgid "A seed tin. The Settlers left it here, a long time ago."
+msgstr "一个种子罐。定居者很久以前把它留在了这里。"
 
 #: story/first_seed.gd:18
-msgid "Nothing grows here on its own any more. Somebody has to plant it."
-msgstr "这里再也不会自己长出东西了。得有人把它种下去。"
+msgid "Nothing has grown here for three hundred years. The trash saw to that."
+msgstr "三百年来，这里什么都没长出来。都是垃圾害的。"
 
 #: story/first_seed.gd:19
-msgid "That somebody is you, Lumi. Small. Stubborn. Perfect."
-msgstr "这个人就是你，Lumi。小小的，倔强的，刚刚好。"
+msgid "Clean ground is different, Lumi. Give it a little time."
+msgstr "干净的土地不一样，Lumi。给它一点时间。"
 
 #: story/first_seed.gd:20
-msgid "Find clean ground. Plant the seed. Then water it."
-msgstr "找一块干净的地。种下种子。然后浇水。"
+msgid "Keep cleaning. The ground will do the rest."
+msgstr "继续清理。剩下的交给土地。"
 
 #: story/first_seed.gd:165
 msgid "Press  {tool_water}  for the watering can, then hold  {scoop}  to water the seed"
 msgstr "按  {tool_water}  拿起洒水壶，然后按住  {scoop}  给种子浇水"
 
 #: story/first_seed.gd:304
-msgid "...It's green. Lumi, it's actually green."
-msgstr "……是绿色的。Lumi，真的是绿色的。"
+msgid "Green. Lumi, that is green."
+msgstr "绿色。Lumi，那是绿色。"
 
 #: story/first_seed.gd:306
-msgid "Keep it watered. Every bloom gives seeds back, and a little green light for your core. This is how it starts."
-msgstr "记得浇水。每次开花都会还你种子，还会给你的核心一点绿光。一切就是这样开始的。"
+msgid "Clean ground remembers how to grow. This is how it starts."
+msgstr "干净的土地记得怎么生长。一切就是这样开始的。"
 
 #: story/first_seed.gd:571
 msgid "Press  {tool_plant}  for the seed. Then hold  {scoop}  on a greenhouse bed"
@@ -2007,24 +2007,24 @@ msgid "Clear of the air. Look back, {name}. Look at it."
 msgstr "离开大气层了。回头看看，{name}。好好看看。"
 
 #: story/homecoming.gd:19
-msgid "Five worlds, green. They were left as rubbish. You left them as gardens."
-msgstr "五个世界，全绿了。它们被当成垃圾丢下。你把它们变成了花园。"
+msgid "Five worlds, all green. From up here I cannot see a single heap of trash."
+msgstr "五个世界，全都绿了。从这上面，我连一堆垃圾都看不到。"
 
 #: story/homecoming.gd:20
-msgid "CRADLE:  SYSTEM SURVEY: FIVE WORLDS.  FIVE ALIVE."
-msgstr "CRADLE：星系勘测：五个世界。五个存活。"
+msgid "CRADLE:  FIVE WORLDS CHECKED.  FIVE ALIVE."
+msgstr "CRADLE：五个世界已检查。五个存活。"
 
 #: story/homecoming.gd:21
 msgid "CRADLE:  CHARTER CONDITION MET.  WAKING SLEEPERS.  OPENING BAY ONE."
 msgstr "CRADLE：宪章条件已满足。唤醒沉睡者。打开一号舱。"
 
 #: story/homecoming.gd:22 story/homecoming.gd:30
-msgid "It's opening the bay. It's actually opening the bay. Steady... steady..."
-msgstr "它在打开舱门。它真的在打开舱门。稳住……稳住……"
+msgid "Bay one is open. I have not opened it in three hundred years. Steady."
+msgstr "一号舱门开了。我已经三百年没打开过它了。稳住。"
 
 #: story/homecoming.gd:28
-msgid "Five worlds awake. Not all green yet, but robots are planting on every one."
-msgstr "五个世界都醒了。还没全部变绿，但每个世界上都有机器人在种植。"
+msgid "Five worlds awake. Not all green yet. Your robots are still at work on every one."
+msgstr "五个世界都醒了。还没全部变绿。你的机器人还在每一个世界上工作。"
 
 #: story/homecoming.gd:29
 msgid "CRADLE:  FUEL FULL.  POWER FULL.  WAKING SLEEPERS.  OPENING BAY ONE."
@@ -2039,12 +2039,12 @@ msgid "You climbed into a pod to save that tray. Now you have brought it home."
 msgstr "你为了救那盘小苗，钻进了逃生舱。现在，你把它带回家了。"
 
 #: story/homecoming.gd:35
-msgid "Hear that? Below decks. Doors. Voices. They're waking up, {name}."
-msgstr "听到了吗？甲板下面。开门声。说话声。他们正在醒来，{name}。"
+msgid "Listen. Below decks. Doors, and voices. They are waking up, {name}."
+msgstr "听。甲板下面。开门声，还有说话声。他们正在醒来，{name}。"
 
 #: story/homecoming.gd:36
-msgid "The first thing they'll see is a world that's green again. You did that. Small. Stubborn. Perfect."
-msgstr "他们看到的第一样东西，会是一个重新变绿的世界。是你做到的。小小的，倔强的，完美的。"
+msgid "The first thing they will see from the windows is green. I will tell them who did that."
+msgstr "他们从窗口看到的第一样东西会是绿色。我会告诉他们是谁做到的。"
 
 #: story/homecoming.gd:141 data/achievements.json:achievements[home_homecoming].name data/codex.json:homeward.homecoming.name
 #: data/radio.json:songs[homecoming].name
@@ -2068,20 +2068,20 @@ msgid "Lumi. Come away from the glass."
 msgstr "Lumi。离玻璃远一点。"
 
 #: story/intro.gd:407
-msgid "The glass is breaking! Take the tray. Get to the pod!"
-msgstr "玻璃要碎了！拿上那盘小苗。快去逃生舱！"
+msgid "The glass is breaking. Take the tray and get to the pod."
+msgstr "玻璃要碎了。拿上托盘，快去逃生舱。"
 
 #: story/intro.gd:408
-msgid "I can't keep you safe here. I have to let you go."
-msgstr "在这里我保护不了你。我只能放你走。"
+msgid "I cannot keep you safe up here. I have to let you go."
+msgstr "在这上面我保护不了你。我只能放你走。"
 
 #: story/intro.gd:409
-msgid "My engines are gone. I can't come after you."
-msgstr "我的引擎坏了。我没法去追你。"
+msgid "My engines are gone. I cannot follow you."
+msgstr "我的引擎没了。我没法跟着你。"
 
 #: story/intro.gd:410
-msgid "Lumi— I will find you— I will find—"
-msgstr "Lumi—我会找到你—我会找—"
+msgid "Lumi. I will find you. I will find"
+msgstr "Lumi。我会找到你。我会找"
 
 #: story/objectives.gd:282
 msgid "Reward: %s"
@@ -7673,8 +7673,8 @@ msgid "Jugs and wine bottles, a few still corked. Sorted by colour, glass melts 
 msgstr "水壶和酒瓶，有几个还塞着软木塞。按颜色分好，玻璃熔得很漂亮。Lumi 喜欢光透过它的样子。"
 
 #: data/codex.json:junk.rubber.hint
-msgid "Squeaky. Bouncy. Sad."
-msgstr "吱吱响。弹弹的。有点忧伤。"
+msgid "It still bounces."
+msgstr "它还能弹。"
 
 #: data/codex.json:junk.rubber.desc
 msgid "Tyres, boots and one very patient rubber duck. Rubber holds water, and water holds mosquitoes. Clearing it makes room for frogs."
@@ -7685,8 +7685,8 @@ msgid "It might still remember something."
 msgstr "它也许还记得些什么。"
 
 #: data/codex.json:junk.electronics.desc
-msgid "Laptops, radios and televisions with nothing left to say. Inside are tiny useful parts. Lumi keeps the good ones for new friends."
-msgstr "笔记本电脑、收音机和再也无话可说的电视机。里面有很多有用的小零件。Lumi 会把好的留给新朋友。"
+msgid "Laptops, radios and televisions with nothing left to say. Inside are tiny useful parts. Lumi keeps the good ones for building robots."
+msgstr "笔记本电脑、收音机和电视机，都已无话可说。里面有很多有用的小零件。Lumi 会把好的留下来造机器人。"
 
 #: data/codex.json:junk.paper.hint
 msgid "Soft, and slowly going back to soil."
@@ -7701,8 +7701,8 @@ msgid "Meadow Grass"
 msgstr "草甸草"
 
 #: data/codex.json:plants.grass.hint
-msgid "Plant your first seeds."
-msgstr "种下你的第一批种子。"
+msgid "The first green on clean ground."
+msgstr "干净土地上的第一抹绿。"
 
 #: data/codex.json:plants.grass.desc
 msgid "The first thing to come back, always. Its roots knit the loose dust together so other plants have something to hold on to."
@@ -7713,8 +7713,8 @@ msgid "Tufted Grass"
 msgstr "丛生草"
 
 #: data/codex.json:plants.grass2.hint
-msgid "Keep planting."
-msgstr "继续种吧。"
+msgid "Look where the grass has spread."
+msgstr "看看草长到哪儿了。"
 
 #: data/codex.json:plants.grass2.desc
 msgid "A slightly scruffier cousin. It grows in clumps, and small beetles like to live between them."
@@ -7737,8 +7737,8 @@ msgid "Gazania"
 msgstr "勋章菊"
 
 #: data/codex.json:plants.gazania.hint
-msgid "Bold stripes, big smile."
-msgstr "条纹醒目，笑容灿烂。"
+msgid "Striped petals."
+msgstr "条纹花瓣。"
 
 #: data/codex.json:plants.gazania.desc
 msgid "A tough little sun-lover with striped petals. It does not mind poor soil. It seems to enjoy proving people wrong."
@@ -7801,8 +7801,8 @@ msgid "Needs Hardy Nettles research."
 msgstr "需要研究“坚韧荨麻”。"
 
 #: data/codex.json:plants.nettle.desc
-msgid "Stingy, stubborn and wonderful. Nettles pull nutrients up from deep down, and caterpillars adore them."
-msgstr "扎人、倔强又美好。荨麻能把深处的养分拉上来，毛毛虫最爱它了。"
+msgid "Stinging and stubborn. Nettles pull goodness up from deep in the ground, and caterpillars love them."
+msgstr "会扎人，又很倔强。荨麻能把深层土壤里的养分拉上来，毛毛虫很爱它。"
 
 #: data/codex.json:plants.mint.name data/research.json:nodes[wild_mint].name
 msgid "Wild Mint"
@@ -7825,8 +7825,8 @@ msgid "Needs Hedgerows research."
 msgstr "需要研究“树篱”。"
 
 #: data/codex.json:plants.hedge.desc
-msgid "A dense green wall, alive with small rustlings. Hedges are highways for hedgehogs, and hotels for wrens."
-msgstr "一堵茂密的绿墙，里面满是窸窸窣窣的小动静。树篱是刺猬的高速公路，也是鹪鹩的旅馆。"
+msgid "A dense green wall, full of small rustlings. Hedgehogs travel along it, and wrens nest inside."
+msgstr "一堵茂密的绿墙，满是窸窸窣窣的小动静。刺猬沿着它走，鹪鹩在里面筑巢。"
 
 #: data/codex.json:plants.pine.name
 msgid "Pine Sapling"
@@ -7837,16 +7837,16 @@ msgid "Needs Evergreen Saplings research."
 msgstr "需要研究“常青树苗”。"
 
 #: data/codex.json:plants.pine.desc
-msgid "Knee-high today. In a hundred years, a forest that smells of resin and rain. Lumi plants it carefully, for whoever comes after."
-msgstr "今天只有膝盖高。一百年后，会是一片散发着松脂和雨水气息的森林。Lumi 小心地种下它，为了后来的人。"
+msgid "Knee-high today. In a hundred years, a forest that smells of resin and rain. It is growing for whoever comes after."
+msgstr "今天只有膝盖高。一百年后，会是一片带着松脂和雨水气味的森林。它为后来的人而长。"
 
 #: data/codex.json:plants.iceplant.name
 msgid "Crystalline Iceplant"
 msgstr "晶冰花"
 
 #: data/codex.json:plants.iceplant.hint data/codex.json:plants.rooibos.hint data/codex.json:plants.ursinia.hint
-msgid "Plant in the Dust Flats."
-msgstr "种在尘土平原。"
+msgid "Grows in the Dust Flats."
+msgstr "生长在尘土平原。"
 
 #: data/codex.json:plants.iceplant.desc
 msgid "A desert succulent whose leaves are covered in tiny glassy blisters that store water. It glitters at noon and needs almost nothing to drink."
@@ -7873,8 +7873,8 @@ msgid "Periwinkle"
 msgstr "长春花"
 
 #: data/codex.json:plants.periwinkle.hint data/codex.json:plants.frost_moss.hint
-msgid "A cold-hardy seed for the Frozen Port."
-msgstr "适合冰封港口的耐寒种子。"
+msgid "Grows in the cold of the Frozen Port."
+msgstr "生长在冰封港口的寒冷中。"
 
 #: data/codex.json:plants.periwinkle.desc
 msgid "An evergreen groundcover with violet flowers. It keeps its leaves under snow and simply carries on in spring."
@@ -7893,8 +7893,8 @@ msgid "Marsh Reed"
 msgstr "沼泽芦苇"
 
 #: data/codex.json:plants.reed.hint
-msgid "Plant on the drained streets of the Sunken City."
-msgstr "种在沉没之城排干的街道上。"
+msgid "Grows on the drained streets of the Sunken City."
+msgstr "生长在沉没之城排干了水的街道上。"
 
 #: data/codex.json:plants.reed.desc
 msgid "Tall reeds that drink the silt dry and filter the last of the floodwater. Little birds sit on them and complain about the wind."
@@ -7905,8 +7905,8 @@ msgid "Marsh Mint"
 msgstr "水薄荷"
 
 #: data/codex.json:plants.marsh_mint.hint
-msgid "Plant in the Sunken City."
-msgstr "种在沉没之城。"
+msgid "Grows in the Sunken City."
+msgstr "生长在沉没之城。"
 
 #: data/codex.json:plants.marsh_mint.desc
 msgid "Mint that does not mind wet feet. The drained streets smell of it on warm evenings."
@@ -7925,24 +7925,24 @@ msgid "Research the Seedling Blueprint."
 msgstr "研究 Seedling 蓝图。"
 
 #: data/codex.json:robots.seedling.desc
-msgid "A planter bot with a seed hopper on its back. It pats every seed into the soil, twice, just to be sure."
-msgstr "一台背着种子料斗的种植机器人。它会把每颗种子拍进土里两次，就为了保险。"
+msgid "A small robot with a seed hopper on its back. It pats every seed into clean soil, twice, just to be sure."
+msgstr "一台背着种子料斗的小机器人。它把每颗种子拍进干净的土里，拍两次，以防万一。"
 
 #: data/codex.json:robots.drip.hint
 msgid "Research the Drip Blueprint."
 msgstr "研究 Drip 蓝图。"
 
 #: data/codex.json:robots.drip.desc
-msgid "A watering bot with a sloshy tank. It makes a little happy gurgle when a plant drinks."
-msgstr "一台带着晃荡水箱的浇水机器人。植物喝水时它会开心地咕噜一声。"
+msgid "A robot with a sloshing water tank. It looks after young plants on dry ground."
+msgstr "一台水箱晃荡作响的机器人。它照看干燥土地上的幼苗。"
 
 #: data/codex.json:robots.multibot.hint
 msgid "Research the Multibot Blueprint."
 msgstr "研究 Multibot 蓝图。"
 
 #: data/codex.json:robots.multibot.desc
-msgid "A helper that can clean, plant or water. Not the fastest at anything, but always where it is needed."
-msgstr "一位能清理、种植或浇水的帮手。哪样都不是最快的，但总在需要它的地方。"
+msgid "A robot that can do a bit of every job. It is never the fastest, and it is always where it is needed."
+msgstr "一台每样活都能干一点的机器人。它从来不是最快的，却总在需要它的地方。"
 
 #: data/codex.json:robots.skimmer.hint
 msgid "Build a Skimmer."
@@ -7961,24 +7961,24 @@ msgid "A crayon drawing, folded small enough to fit a pocket."
 msgstr "一幅蜡笔画，折得小小的，刚好能放进口袋。"
 
 #: data/codex.json:shards.gardener_list.desc
-msgid "Someone's to-do list for a garden. Half the items are ticked."
-msgstr "某人的花园待办清单。一半已经打了勾。"
+msgid "A gardener's to-do list. None of it got done."
+msgstr "一位园丁的待办清单。一项也没做完。"
 
 #: data/codex.json:shards.receipt.desc
 msgid "A till receipt from the last ordinary day."
 msgstr "最后一个平常日子的收银小票。"
 
 #: data/codex.json:shards.maint_log.desc
-msgid "A maintenance log for a unit that looked a lot like Lumi."
-msgstr "一份维修日志，记录的机器和 Lumi 很像。"
+msgid "The log of a cleaning robot that waited at its dock for a very long time."
+msgstr "一台清洁机器人的日志。它在停靠站等了很久很久。"
 
 #: data/codex.json:shards.pause_memo.desc
-msgid "An office memo about the evacuation. Very polite. Very tired."
-msgstr "一份关于撤离的办公室备忘录。非常礼貌。非常疲惫。"
+msgid "An office memo telling the town's cleaning robots to stop and wait."
+msgstr "一份办公室备忘录，让镇上的清洁机器人停下来等待。"
 
 #: data/codex.json:shards.voicemail.desc
-msgid "A voicemail transcript. Someone was calling to say they were safe."
-msgstr "一段语音留言的文字记录。有人打电话来报平安。"
+msgid "A voicemail from a dad, the night before the town left."
+msgstr "一位爸爸的语音留言，留在全镇离开的前一晚。"
 
 #: data/codex.json:shards.poster.desc
 msgid "A faded safety poster. The smiling robot on it is waving."
@@ -8049,8 +8049,8 @@ msgid "Trash Can"
 msgstr "垃圾桶"
 
 #: data/codex.json:landmarks.metal_trash_can.hint
-msgid "The irony is not lost on Lumi."
-msgstr "Lumi 没有错过这份讽刺。"
+msgid "Still waiting to be used."
+msgstr "还在等着被用上。"
 
 #: data/codex.json:landmarks.metal_trash_can.desc
 msgid "The one place trash was supposed to go."
@@ -8125,8 +8125,8 @@ msgid "Where a forest used to be."
 msgstr "这里曾经是一片森林。"
 
 #: data/codex.json:landmarks.tree_stump_01.desc
-msgid "Cut, not fallen. The rings count back further than the town. Moss has started a quiet negotiation with the bark."
-msgstr "是被砍的，不是自己倒的。年轮比这座城还要久远。苔藓已经悄悄和树皮谈判起来了。"
+msgid "Cut, not fallen. The rings count back further than the town. Moss is slowly climbing the bark."
+msgstr "是被砍倒的，不是自己倒的。年轮比这座镇子还要古老。苔藓正慢慢爬上树皮。"
 
 #: data/codex.json:landmarks.ocean_buoy.name
 msgid "Washed-up Buoy"
@@ -8161,8 +8161,8 @@ msgid "Where the wind carries sand."
 msgstr "在风卷着沙子的地方。"
 
 #: data/codex.json:landmarks.barrel_03.desc
-msgid "Centuries of wind have polished this drum down to bare, shining metal. In the dunes even the junk gets buffed."
-msgstr "几个世纪的风把这个油桶磨得只剩光亮的金属。在沙丘里，连废料都会被抛光。"
+msgid "Centuries of wind have polished this drum down to bare, shining metal. In the dunes even the trash gets polished."
+msgstr "几个世纪的风把这个油桶磨得只剩光亮的金属。在沙丘里，连垃圾都会被磨亮。"
 
 #: data/codex.json:landmarks.dead_quiver_trunk.name
 msgid "Dead Quiver Tree"
@@ -8185,8 +8185,8 @@ msgid "Scattered over the Dust Flats."
 msgstr "散落在尘土平原上。"
 
 #: data/codex.json:landmarks.namaqualand_rocks_01.desc
-msgid "Wind-polished stones. Lumi swears one of them looks like WREN's logo. WREN says it does not."
-msgstr "被风磨光的石头。Lumi 发誓其中一块长得像 WREN 的标志。WREN 说并不像。"
+msgid "Wind-polished stones. One of them looks a lot like WREN's logo. WREN says it does not."
+msgstr "被风磨光的石头。其中一块很像 WREN 的标志。WREN 说不像。"
 
 #: data/codex.json:landmarks.small_lpg_tank.name
 msgid "Gas Bottle"
@@ -8197,8 +8197,8 @@ msgid "Frozen into the port yard."
 msgstr "冻在港口的场地里。"
 
 #: data/codex.json:landmarks.small_lpg_tank.desc
-msgid "A small gas bottle with a frozen valve. The harbour heaters once ran on these. Now they run on Lumi."
-msgstr "一个阀门冻住的小煤气罐。港口的加热器以前靠这个运转。现在它们靠 Lumi。"
+msgid "A small gas bottle with a frozen valve. The harbour heaters once ran on these. The port has been cold ever since they ran out."
+msgstr "一个阀门冻住的小煤气罐。港口的加热器以前靠它运转。煤气用完以后，港口就一直冷着。"
 
 #: data/codex.json:landmarks.portable_generator.name
 msgid "Field Generator"
@@ -8241,8 +8241,8 @@ msgid "Research Dune Charts and fly there."
 msgstr "研究“沙丘海图”后飞往该地。"
 
 #: data/codex.json:frontiers.dust_flats.desc
-msgid "Old salt flats where a solar farm once powered half a continent. Sandstorms roll in every few minutes and bury cleaned ground again; Sustained hexes shelter their neighbours. The well is dry: Drips need Water Tanks."
-msgstr "古老的盐滩，曾有一座太阳能电站为半个大陆供电。每隔几分钟就会刮起沙暴，再次掩埋清理过的地面；稳定的六角格能庇护邻格。井已经干了：Drip 需要水箱。"
+msgid "Old salt flats where a solar farm once powered half a continent. Sandstorms roll in every few minutes and bury clean ground again. Sustained hexes shelter the ones next to them."
+msgstr "古老的盐滩，曾有一座太阳能电站为半个大陆供电。每隔几分钟就会刮来沙暴，把干净的地面再次掩埋。稳定的六角格能庇护相邻的格子。"
 
 #: data/codex.json:frontiers.frozen_port.name data/frontiers.json:kinds[frozen_port].name data/junk.json:biomes.frozen_port.name
 msgid "Frozen Port"
@@ -8253,8 +8253,8 @@ msgid "Research the Thermal Lance and fly there."
 msgstr "研究“热能长矛”后飞往该地。"
 
 #: data/codex.json:frontiers.frozen_port.desc
-msgid "A container harbour frozen solid. Junk is locked in ice until it is thawed: Lumi's beam melts it slowly, heaters melt it fast and warm the hexes around them. Plants need a greenhouse, or Cold-Hardy Seeds."
-msgstr "一座冻得结结实实的集装箱港口。废料被锁在冰里，直到解冻：Lumi 的光束融化得很慢，加热器融化得很快，还会温暖周围的六角格。植物需要温室或耐寒种子。"
+msgid "A container harbour frozen solid. The trash is locked in ice. Lumi's beam melts it slowly. A heater melts it fast and warms the hexes around it."
+msgstr "一座冻得结结实实的集装箱港口。垃圾被锁在冰里。Lumi 的光束融化得很慢。加热器融化得很快，还会温暖周围的六角格。"
 
 #: data/codex.json:frontiers.sunken_city.name data/frontiers.json:kinds[sunken_city].name data/junk.json:biomes.sunken_city.name
 msgid "Sunken City"
@@ -8265,8 +8265,8 @@ msgid "Research Pump Works and fly there."
 msgstr "研究“泵站”后飞往该地。"
 
 #: data/codex.json:frontiers.sunken_city.desc
-msgid "A downtown that went under when the sea walls failed. Skimmers net the floating junk; once most of a ring is clean, the old pumps run and the water drops, revealing streets full of stranded debris."
-msgstr "海堤失守后沉入水下的市中心。Skimmer 捞起漂浮的废料；一圈大部分干净后，老水泵就会运转，水位下降，露出满是搁浅残骸的街道。"
+msgid "A downtown that went under when the sea walls failed. Skimmers net the floating trash. Once most of a ring is clean, the old pumps run, the water drops, and streets full of trash come back up."
+msgstr "海堤失守后沉入水下的市中心。Skimmer 捞起漂浮的垃圾。一圈大部分清理干净后，老水泵就会运转，水位下降，满是垃圾的街道重新露出来。"
 
 #: data/codex.json:frontiers.cradle_returns.name data/frontiers.json:kinds[cradle_returns].name data/junk.json:biomes.cradle_landing.name
 msgid "Cradle Returns"
@@ -8277,8 +8277,8 @@ msgid "Restore all three frontiers and research the Ark Beacon."
 msgstr "恢复全部三片边境，并研究“方舟信标”。"
 
 #: data/codex.json:frontiers.cradle_returns.desc
-msgid "The launch city the Cradle left from. Its towers were kept by ground crews, but the landing field is buried. Clean and green the pad, and the ark can come home."
-msgstr "Cradle号出发时所在的发射之城。地勤人员一直维护着它的高塔，但着陆场被掩埋了。把平台清理干净、种上绿色，方舟就能回家了。"
+msgid "The launch city the Cradle left from. Its towers were kept by ground crews, but the landing field is buried. Clean the pad, and the ark can come home."
+msgstr "Cradle号出发时所在的发射之城。地勤人员一直维护着它的高塔，但着陆场被掩埋了。把平台清理干净，方舟就能回家了。"
 
 #: data/codex.json:frontiers.sandstorm.name
 msgid "Sandstorms"
@@ -8289,8 +8289,8 @@ msgid "Wait for the wind in the Dust Flats."
 msgstr "在尘土平原等风来。"
 
 #: data/codex.json:frontiers.sandstorm.desc
-msgid "The wind picks up junk from the open flats and drops it on clean ground. Planted hexes are never touched, and Sustained hexes break the wind for every hex next to them."
-msgstr "风会卷起空旷平原上的废料，丢到干净的地面上。种了植物的六角格永远不会被波及，稳定的六角格还能为相邻的每一格挡风。"
+msgid "The wind picks up trash from the open flats and drops it on clean ground. Green hexes are never touched, and Sustained hexes break the wind for every hex next to them."
+msgstr "风会卷起空旷平原上的垃圾，丢到干净的地面上。绿色的六角格永远不会被波及，稳定的六角格还能为相邻的每一格挡风。"
 
 #: data/codex.json:frontiers.thaw.name
 msgid "Thawing"
@@ -8385,8 +8385,8 @@ msgid "Where: Wherever trash is still piled up."
 msgstr "出没：垃圾还堆着的地方。"
 
 #: data/codex.json:animals.rat.desc
-msgid "Rats live in the gaps between the piles. They are not villains, just tenants: clean a hex and they pack up and move to the next heap."
-msgstr "老鼠住在废料堆之间的缝隙里。它们不是坏蛋，只是房客：清理一片六角格，它们就会收拾行李搬到下一堆去。"
+msgid "Rats live in the gaps between the piles. Clean a hex and they pack up and move to the next heap."
+msgstr "老鼠住在垃圾堆之间的缝隙里。清理一片六角格，它们就会收拾行李，搬到下一堆去。"
 
 #: data/codex.json:animals.rabbit.name data/fauna.json:species[rabbit].name
 msgid "Rabbit"
@@ -8433,8 +8433,8 @@ msgid "Where: Flowers on Sustained hexes."
 msgstr "出没：稳定六角格上的花丛。"
 
 #: data/codex.json:animals.bee.desc
-msgid "Bees came back with the blooms. Every flower bed that stays watered gets its own little hum."
-msgstr "蜜蜂随着花朵一起回来了。每一片一直有人浇水的花坛，都有属于自己的小小嗡嗡声。"
+msgid "Bees came back with the blooms. Every flower bed gets its own small hum."
+msgstr "蜜蜂随着花朵一起回来了。每一片花坛都有属于自己的小小嗡嗡声。"
 
 #: data/codex.json:animals.songbird.name data/fauna.json:species[songbird].name
 msgid "Robin"
@@ -8489,8 +8489,8 @@ msgid "Green Frog"
 msgstr "青蛙"
 
 #: data/codex.json:animals.frog.hint
-msgid "Where: Lake shores once they're planted."
-msgstr "出没：种上植物后的湖岸。"
+msgid "Where: Green lake shores."
+msgstr "出没：绿色的湖岸。"
 
 #: data/codex.json:animals.frog.desc
 msgid "Frogs sit at the water's edge and sing in the evening. Get too close and plop: into the water they go."
@@ -8513,8 +8513,8 @@ msgid "Fennec Fox"
 msgstr "耳廓狐"
 
 #: data/codex.json:animals.fennec.hint
-msgid "Where: Planted ground in the Dust Flats."
-msgstr "出没：尘土平原种了植物的地面。"
+msgid "Where: Green ground in the Dust Flats."
+msgstr "出没：尘土平原的绿地。"
 
 #: data/codex.json:animals.fennec.desc
 msgid "A tiny desert fox with enormous ears. It hears Lumi's hover fans long before it sees him."
@@ -8549,8 +8549,8 @@ msgid "Arctic Fox"
 msgstr "北极狐"
 
 #: data/codex.json:animals.arctic_fox.hint
-msgid "Where: Planted ground at the Frozen Port."
-msgstr "出没：冰封港口种了植物的地面。"
+msgid "Where: Green ground at the Frozen Port."
+msgstr "出没：冰封港口的绿地。"
 
 #: data/codex.json:animals.arctic_fox.desc
 msgid "White as the snow it hunts on. It shows up when the greenhouses do, curious about the warm air."
@@ -8601,16 +8601,16 @@ msgid "Light the Cradle Returns beacon."
 msgstr "点亮 Cradle号归来的信标。"
 
 #: data/codex.json:homeward.charter.desc
-msgid "When the Settlers left Verdance, most of them went into the long sleep in the Cradle's lower decks. Their charter was one line long: wake us when the system can feed us. Not one world. All five. The Cradle has kept that promise for three hundred years, and it will not break it for anybody, even a very persuasive small robot."
-msgstr "定居者离开 Verdance 时，大多数人在 Cradle 号的下层甲板进入了长眠。他们的宪章只有一行：等星系能养活我们时再叫醒我们。不是一个世界，是全部五个。Cradle 号守了这个承诺三百年，不会为任何人打破它，哪怕是一个很有说服力的小机器人。"
+msgid "When the Settlers left Verdance, most of them went into the long sleep in the Cradle's lower decks. Their charter was one line long: wake us when the worlds can feed us. One green world is not enough. The Cradle has kept that promise for three hundred years, and it will not break it for anybody, even a very persuasive small robot."
+msgstr "定居者离开 Verdance 时，大多数人在 Cradle号的下层甲板进入了长眠。他们的约定只有一行：等这些世界能养活我们时，再叫醒我们。一个绿色的世界还不够。Cradle号守了这个承诺三百年，不会为任何人打破它，哪怕是一个很会说服人的小机器人。"
 
 #: data/codex.json:homeward.buried_worlds.name
 msgid "The Buried Worlds"
 msgstr "被掩埋的世界"
 
 #: data/codex.json:homeward.buried_worlds.desc
-msgid "Verdance was never the only one. Long ago, miners dug up every world around the two suns: Ochre's sands, Tidewell's seabed, Rime's warm core, Anvil's whole crust. When the ore ran out they packed up and left five planets under their trash. Nobody came back to clean it up. Until now."
-msgstr "Verdance 从来不是唯一的一个。很久以前，矿工们挖遍了两颗太阳周围的每个世界：Ochre 的沙、Tidewell 的海底、Rime 温暖的核心、Anvil 的整个地壳。矿挖完了，他们收拾东西走了，把五颗行星留在垃圾底下。没有人回来打扫。直到现在。"
+msgid "Verdance was never the only one. Long ago, miners dug up every world around the two suns: Ochre's sands, Tidewell's seabed, Rime's warm core, Anvil's whole crust. When the ore ran out they packed up and left five planets under their trash. Nobody came back to clean it up. Lumi is the first."
+msgstr "Verdance 从来不是唯一的一个。很久以前，矿工们挖遍了两颗太阳周围的每个世界：Ochre 的沙、Tidewell 的海底、Rime 温暖的核心、Anvil 的整个地壳。矿挖完了，他们收拾东西走了，把五颗行星留在垃圾底下。没有人回来打扫。Lumi 是第一个。"
 
 #: data/codex.json:homeward.binary_suns.name
 msgid "Hearth and Ember"
@@ -8625,12 +8625,12 @@ msgid "The Verdance system has two suns: Hearth, warm and white, and Ember, its 
 msgstr "Verdance 星系有两个太阳：温暖洁白的 Hearth，和它小小的橙色伴星 Ember。每个世界都能看到两颗。在 Ochre 上它们巨大而炽热；从 Rime 看去只是两个亮点，白天也能看见星星。"
 
 #: data/codex.json:homeward.homecoming.hint
-msgid "Restore every world and launch home."
-msgstr "恢复每一个世界，然后发射回家。"
+msgid "Wake every world and fly home."
+msgstr "唤醒每一个世界，然后飞回家。"
 
 #: data/codex.json:homeward.homecoming.desc
-msgid "Five worlds alive again. A rocket built from all of them. One seed planted in a bed with a yellow fence. The Cradle opened its bay for a small robot with a seedling tray, and below decks the Settlers woke up to a green sky."
-msgstr "五个世界重获生机。一枚用它们全部造成的火箭。一颗种在黄色栅栏花坛里的种子。Cradle 号为一个抱着育苗托盘的小机器人打开了舱门，而在甲板下，定居者在绿色的天空下醒来。"
+msgid "Five worlds awake again, and a rocket built from all of them. The Cradle opened its bay for a small robot with a seedling tray, and below decks the Settlers woke up to a green sky."
+msgstr "五个世界重新醒来，还有一枚用它们全部造成的火箭。Cradle号为一个抱着育苗托盘的小机器人打开了舱门，而在甲板下，定居者醒来，看见了绿色的天空。"
 
 #: data/codex.json:sightings.first_light.name
 msgid "First Light"
@@ -8821,8 +8821,8 @@ msgid "Cubes"
 msgstr "方块"
 
 #: data/currencies.json:currencies[cubes].desc
-msgid "Clean building blocks. The bin makes them from trash and bales. Everything is built from cubes. Bigger machines need many more."
-msgstr "干净的积木块。垃圾桶把垃圾和捆包变成方块。所有东西都用方块建造。越大的机器需要的方块越多。"
+msgid "Clean building blocks. The bin presses them from trash, and a tight bale makes the most. Everything on Verdance is built from cubes."
+msgstr "干净的建筑方块。垃圾桶用垃圾把它们压出来，压得紧实的捆包出得最多。Verdance 上的一切都用方块建造。"
 
 #: data/currencies.json:currencies[parts].short
 msgid "PARTS"
@@ -8841,8 +8841,8 @@ msgid "SEEDS"
 msgstr "种子"
 
 #: data/currencies.json:currencies[seeds].desc
-msgid "For planting. The compost press turns paper, card and spent blooms into seeds."
-msgstr "用来种植。堆肥压机把纸、纸板和凋谢的花变成种子。"
+msgid "Seeds. The compost press makes them from paper, card and old blooms."
+msgstr "种子。堆肥压制机用纸、纸板和凋谢的花制成种子。"
 
 #: data/decor.json:types[path].name
 msgid "Stone Path"
@@ -9166,13 +9166,13 @@ msgstr "致打开它的人"
 
 #: data/eggs.json:eggs[time_capsule].doc.body
 msgid ""
-"Hello from Class 4B! We are burying this under the playground so you can find it in 100 years. By then the robots will have cleaned everything up and there will be gardens on every roof (Mira says). We put in: one marble, a drawing of our class snail (his name is Gus), and this letter. Please water the school garden. It is the one with the yellow fence. If you are a robot, hello robot. You are doing a great job.\n"
+"Hello from Class 4B! We are burying this under the playground so you can find it in 100 years. By then the robots will have cleaned everything up and there will be gardens on every roof (Mira says). We put in: one marble, a drawing of our class snail (his name is Gus), and this letter. Please look after the school garden. It is the one with the yellow fence. If you are a robot, hello robot. You are doing a great job.\n"
 "\n"
-"— Class 4B, last spring"
+"Class 4B, last spring"
 msgstr ""
-"四年级 B 班向你问好！我们把这个埋在操场下面，这样你们 100 年后就能找到它。到那时机器人会把一切都打扫干净，每个屋顶上都会有花园（Mira 说的）。我们放进去了：一颗弹珠、一幅我们班蜗牛的画（它叫 Gus），还有这封信。请给学校的花园浇水。就是那个有黄色篱笆的。如果你是机器人，你好呀，机器人。你干得太棒了。\n"
+"四年级 B 班向你问好！我们把这个埋在操场下面，这样你们 100 年后就能找到它。到那时机器人会把一切都打扫干净，每个屋顶上都会有花园（Mira 说的）。我们放进去了：一颗弹珠、一幅我们班蜗牛的画（它叫 Gus），还有这封信。请照顾好学校的花园。就是那个有黄色篱笆的。如果你是机器人，你好呀，机器人。你干得太棒了。\n"
 "\n"
-"—— 四年级 B 班，最后一个春天"
+"四年级 B 班，去年春天"
 
 #: data/eggs.json:eggs[time_capsule].hint
 msgid "Buried under the trash. Clean the ground to find it."
@@ -9215,8 +9215,8 @@ msgid "LOST CAT. Answers to Biscuit. Orange, friendly, runs on two AA batteries.
 msgstr "寻猫启事。名叫饼干。橙色，友善，靠两节五号电池运转。三张海报，一条线索。"
 
 #: data/eggs.json:eggs[lost_cat].toast
-msgid "Biscuit! A little robot cat shell, curled up exactly where the posters said. It purrs."
-msgstr "饼干！一只小小的机器猫外壳，正好蜷在海报说的地方。它发出呼噜声。"
+msgid "Biscuit. A little robot cat shell, curled up exactly where the posters said. It purrs."
+msgstr "饼干。一只小小的机器猫外壳，正好蜷在海报上说的地方。它在打呼噜。"
 
 #: data/eggs.json:eggs[lost_cat].posters[0].title
 msgid "LOST CAT"
@@ -9224,13 +9224,13 @@ msgstr "寻猫启事"
 
 #: data/eggs.json:eggs[lost_cat].posters[0].body
 msgid ""
-"LOST CAT — BISCUIT\n"
+"LOST CAT: BISCUIT\n"
 "Orange, stripy, very friendly. Purrs when you pat his head (that is his reset button). Last seen chasing a leaf toward the market.\n"
 "If found please call the number on his collar. Reward: one (1) fresh-baked muffin."
 msgstr ""
-"寻猫启事——饼干\n"
-"橙色，有条纹，非常友善。摸它的头会发出呼噜声（那是它的重启按钮）。最后一次被看到是在追一片叶子往市场跑。\n"
-"如有发现，请拨打它项圈上的号码。酬谢：一（1）个刚出炉的松饼。"
+"寻猫：饼干\n"
+"橘色，有条纹，非常亲人。摸摸它的头它就会打呼噜（那是它的重启按钮）。最后一次看见它，是在追一片叶子往市场跑。\n"
+"如有发现，请拨打它项圈上的号码。酬谢：刚出炉的松饼一（1）个。"
 
 #: data/eggs.json:eggs[lost_cat].posters[1].title
 msgid "STILL LOST"
@@ -9293,8 +9293,8 @@ msgid "E   look through the telescope"
 msgstr "E   用望远镜看"
 
 #: data/eggs.json:eggs[stars].lore
-msgid "Old Town's amateur telescope still points at the five stars the Settlers called 'the Wren'. The Cradle's AI was named after them."
-msgstr "老城区的业余望远镜依然对着定居者称为“鹪鹩”的五颗星。Cradle号的 AI 就是以它们命名的。"
+msgid "Old Town's amateur telescope still points at the five stars the Settlers called 'the Wren'. The Cradle's mind was named after them."
+msgstr "老城区的业余望远镜依然对着定居者称为“鹪鹩”的五颗星。Cradle号的心智就是以它们命名的。"
 
 #: data/eggs.json:eggs[stars].toast
 msgid "Five stars over Old Town line up into a little bird. And next to it, faint, the letters W R E N."
@@ -9333,8 +9333,8 @@ msgid "E   adjust the antenna"
 msgstr "E   调整天线"
 
 #: data/eggs.json:eggs[tv].lore
-msgid "A television on a lawn chair, still looping Old Town's last news broadcast: the spring seed swap, the mining rigs coming down on their cables, the two suns' worlds strip-mined and buried in waste, the shuttles rising to the Cradle, and a banner on the town hall that says WE'LL BE BACK. Then static."
-msgstr "草坪椅上的一台电视，循环播放着老城区最后的新闻：春天的种子交换会，采矿钻机沿缆绳降下，两颗太阳的世界被掠夺开采、埋进垃圾，飞船升向Cradle号，还有市政厅上写着“我们会回来的”的横幅。然后是雪花。"
+msgid "A television on a lawn chair, still looping Old Town's last news broadcast: the spring seed swap, the mining rigs coming down on their cables, the worlds around the two suns dug out and buried in waste, the rockets rising to the Cradle, and a banner on the town hall that says WE'LL BE BACK. Then static."
+msgstr "草坪椅上的一台电视，还在循环播放老城区最后的新闻：春天的种子交换会，采矿钻机沿着缆绳降下，两颗太阳周围的世界被挖空、埋在垃圾里，火箭升向 Cradle号，还有市政厅上写着“我们会回来的”的横幅。然后是雪花。"
 
 #: data/eggs.json:eggs[tv].toast
 msgid "The broadcast ends in snow. Somebody left it running for whoever came back."
@@ -9357,8 +9357,8 @@ msgid "A snail on top of a barrel. Class 4B's class pet was called Gus. This mig
 msgstr "一只趴在油桶上的蜗牛。四年级 B 班的班宠叫 Gus。这可能是它的曾曾（很多个曾）孙蜗牛。"
 
 #: data/eggs.json:eggs[snail].toast
-msgid "A snail. Small, slow, unbothered. Lumi decides his name is Gus."
-msgstr "一只蜗牛。小小的、慢慢的、不慌不忙。Lumi 决定它的名字叫 Gus。"
+msgid "A snail, in no hurry at all. Lumi decides his name is Gus."
+msgstr "一只蜗牛，一点也不着急。Lumi 决定它叫 Gus。"
 
 #: data/eggs.json:eggs[snail].hint
 msgid "Small, slow, and on top of a barrel."
@@ -9385,8 +9385,8 @@ msgid "Two old workers on the longest lunch break."
 msgstr "两个在最长午休中的老员工。"
 
 #: data/eggs.json:eggs[microwave].name
-msgid "Ding!"
-msgstr "叮！"
+msgid "Ding"
+msgstr "叮"
 
 #: data/eggs.json:eggs[microwave].prompt
 msgid "E   open the door"
@@ -9517,8 +9517,8 @@ msgid "A weather-station robot on a pole. It has given a forecast every morning 
 msgstr "杆子上的一台气象站机器人。三百年来它每天早上都发布天气预报，每一次都错，而且信心十足。"
 
 #: data/eggs.json:eggs[weatherman].toast
-msgid "'TODAY: A LIGHT DRIZZLE OF CONFETTI. TOMORROW: SMOOTH JAZZ.'"
-msgstr "“今天：小雨般的彩纸。明天：轻柔爵士。”"
+msgid "'TOMORROW: RAIN, THEN SNOW, THEN A HEAT WAVE.' The sky is clear in every direction."
+msgstr "“明天：先下雨，再下雪，然后是热浪。”四面八方的天空都很晴朗。"
 
 #: data/eggs.json:eggs[potato].name
 msgid "Best in Show"
@@ -9588,7 +9588,7 @@ msgstr "建造笔记（请勿整理）"
 msgid ""
 "Day 1. Made a small blue robot. It is rusty on purpose. Do not fix the rust.\n"
 "\n"
-"Day 4. The junk should look like candy, not like sadness. Teal bottles. Orange cones. Yellow ducks. Lots of ducks.\n"
+"Day 4. Made the trash bright. Teal bottles. Orange cones. Yellow ducks. Lots of ducks.\n"
 "\n"
 "Day 9. Added a snail. Nobody asked for a snail. The snail stays.\n"
 "\n"
@@ -9598,21 +9598,21 @@ msgid ""
 "\n"
 "Day 30. If you are reading this: thank you for cleaning up. We hid a few more things. Go and look.\n"
 "\n"
-"— the builders"
+"the builders"
 msgstr ""
 "第 1 天。做了一个蓝色的小机器人。它是故意生锈的。不要修好锈迹。\n"
 "\n"
-"第 4 天。废料应该看起来像糖果，而不是悲伤。青绿色的瓶子。橙色的路锥。黄色的鸭子。很多鸭子。\n"
+"第 4 天。把垃圾做得色彩鲜亮。青绿色的瓶子。橙色的路锥。黄色的鸭子。很多鸭子。\n"
 "\n"
 "第 9 天。加了一只蜗牛。没人要蜗牛。蜗牛留下。\n"
 "\n"
-"第 15 天。试着把方块叠得更高。它们倒了。还是叠得更高了。\n"
+"第 15 天。试着把方块叠得更高。它们倒了。还是让它们叠得更高了。\n"
 "\n"
 "第 22 天。WREN 总能拿到最好的台词。这似乎很公平。\n"
 "\n"
 "第 30 天。如果你在读这个：谢谢你打扫。我们还藏了几样东西。去找找吧。\n"
 "\n"
-"—— 建造者"
+"建造者们"
 
 #: data/eggs.json:eggs[scarecrow].name
 msgid "The Last Scarecrow"
@@ -9707,8 +9707,8 @@ msgid "A ring of stones, two folding stools and a dented kettle: somebody's last
 msgstr "一圈石头、两张折叠凳和一把凹陷的水壶：某人在定居者离开前的最后一次露营。灰烬已经冷了三百年。"
 
 #: data/eggs.json:eggs[campfire].toast
-msgid "A small, safe, warm glow. Lumi sits for a moment."
-msgstr "一点小小的、安全的、温暖的光。Lumi 坐了一会儿。"
+msgid "The fire catches. Lumi sits by it for a moment."
+msgstr "火点着了。Lumi 在火边坐了一会儿。"
 
 #: data/eggs.json:eggs[back_in_five].name
 msgid "Back in Five"
@@ -9747,8 +9747,8 @@ msgid "Lumi presses one key. A single wobbly note rolls across the flats, and so
 msgstr "Lumi 按下一个琴键。一个颤巍巍的音符滚过平原，远处某座沙丘回应了它。"
 
 #: data/eggs.json:eggs[snow_bot].name
-msgid "Snowbot"
-msgstr "雪人机器人"
+msgid "The Snow Loader"
+msgstr "扫雪车"
 
 #: data/eggs.json:eggs[snow_bot].prompt
 msgid "E   straighten its scarf"
@@ -9763,8 +9763,8 @@ msgid "The port crews built a snowman around a dead loader robot every winter, f
 msgstr "港口工人每年冬天都会在一台报废的装卸机器人外面堆一个雪人，图个好运。这一个已经站了三百个冬天。围巾还算比较新。"
 
 #: data/eggs.json:eggs[snow_bot].toast
-msgid "Lumi straightens the snowbot's scarf. Its old lamp eyes flicker once, as if to say thanks."
-msgstr "Lumi 帮雪人机器人整理好围巾。它那双旧灯泡眼睛闪了一下，好像在说谢谢。"
+msgid "Lumi straightens the snowman's scarf. The loader's old lamps flicker once, as if to say thanks."
+msgstr "Lumi 把雪人的围巾理好。扫雪车的旧车灯闪了一下，好像在说谢谢。"
 
 #: data/eggs.json:eggs[bottle_message].name data/songs.json:songs[message_in_a_bottle].title
 msgid "Message in a Bottle"
@@ -9794,19 +9794,19 @@ msgstr "致把这里的水排干的人"
 msgid ""
 "The water is at the second-floor windows now. Most people went up to the Cradle. Some of us stayed, because somebody has to remember where the streets were.\n"
 "\n"
-"The pumps are fine, by the way. They only need someone to clean the intakes. Ask for Dot at the pump house; if Dot is not there, the big red lever goes DOWN, not up. Ignore the sign.\n"
+"The pumps are fine, by the way. They only need someone to clean the intakes. Ask for Dot at the pump house. If Dot isn't there, the big red lever goes DOWN, not up. Ignore the sign.\n"
 "\n"
-"If you are reading this, the water went down. Good. Plant something where the bakery was. It always smelled nice there.\n"
+"If you're reading this, the water went down. Good. I hope something grows where the bakery was. It always smelled nice there.\n"
 "\n"
-"— R., who stayed"
+"R., who stayed"
 msgstr ""
 "水已经涨到二楼的窗户了。大多数人都上了 Cradle号。我们有几个人留了下来，因为总得有人记得街道原来在哪儿。\n"
 "\n"
-"顺便说一句，水泵没坏。只需要有人把进水口清理干净。去泵房找 Dot；要是 Dot 不在，那根红色的大拉杆是往下拉，不是往上。别管那块牌子。\n"
+"顺便说一句，水泵没坏。只需要有人把进水口清理干净。去泵房找 Dot。要是 Dot 不在，那根红色的大拉杆是往下拉，不是往上。别管那块牌子。\n"
 "\n"
-"如果你读到了这封信，说明水退了。太好了。在原来面包店的地方种点东西吧。那里总是很香。\n"
+"如果你读到了这封信，说明水退了。太好了。希望原来面包店的地方能长出点什么。那里总是很香。\n"
 "\n"
-"—— 留下来的 R."
+"留下来的 R."
 
 #: data/eggs.json:eggs[welcome_home].name
 msgid "Welcome Home"
@@ -9817,8 +9817,8 @@ msgid "At Cradle Returns: the ground crews made a sign. It took them three hundr
 msgstr "在 Cradle号归来：地勤人员做了一块招牌。他们花了三百年才把字写对。"
 
 #: data/eggs.json:eggs[welcome_home].lore
-msgid "A hand-painted banner on two poles at the edge of the old landing field. The ground crews kept repainting it for every generation of the ark that never came back. Until now."
-msgstr "一条挂在两根杆子上的手绘横幅，立在旧着陆场边上。方舟一代又一代都没有回来，地勤人员就一遍又一遍地重新漆它。直到现在。"
+msgid "A hand-painted banner on two poles at the edge of the old landing field. The ground crews repainted it every year for an ark that did not come."
+msgstr "旧着陆场边上，两根杆子撑着一条手绘横幅。地勤人员每年都为一艘没有来的方舟重新漆一遍。"
 
 #: data/eggs.json:eggs[welcome_home].toast
 msgid "WELCOME HOME, CRADLE. Someone has crossed out the earlier spellings very neatly."
@@ -9851,26 +9851,26 @@ msgstr "《晨邮报》· 谜题版"
 #: data/eggs.json:eggs[crossword].doc.body
 msgid ""
 "ACROSS\n"
-"1. Rubbish, but bigger (4) — JUNK\n"
-"4. It runs on the hour, then stops for good (5) — CLOCK\n"
-"7. What the robots were for (8) — CLEANING\n"
-"9. Last thing anyone saw of the Cradle (5) — LIGHT\n"
+"1. What the bins were for (5): TRASH\n"
+"4. It runs on the hour, then stops for good (5): CLOCK\n"
+"7. What the robots were for (8): CLEANING\n"
+"9. Last thing anyone saw of the Cradle (5): LIGHT\n"
 "\n"
 "DOWN\n"
-"2. What the cleaning robots did when the power ran low (6) — PAUSED\n"
-"3. What grows back if you let it (5) — G R E E N\n"
+"2. What the cleaning robots did when the power ran low (6): PAUSED\n"
+"3. What grows back if you let it (5): G R E E N\n"
 "\n"
 "(The last answer is in a different pen. The letters are very careful, like a robot wrote them.)"
 msgstr ""
 "横向\n"
-"1. 垃圾，但更大块（2字）—— 废料\n"
-"4. 整点报时，然后永远停下（2字）—— 时钟\n"
-"7. 机器人原本是做什么的（2字）—— 清扫\n"
-"9. 人们最后一次看到的 Cradle号（2字）—— 光芒\n"
+"1. 垃圾桶是用来装什么的（2字）：垃圾\n"
+"4. 整点报时，然后永远停下（2字）：时钟\n"
+"7. 机器人原本是做什么的（2字）：清扫\n"
+"9. 人们最后一次看到的 Cradle号（2字）：光芒\n"
 "\n"
 "纵向\n"
-"2. 电不够时，清洁机器人做了什么（2字）—— 暂停\n"
-"3. 只要你让它，它就会长回来（1字）—— 绿\n"
+"2. 电不够时，清洁机器人做了什么（2字）：暂停\n"
+"3. 只要你让它，它就会长回来（1字）：绿\n"
 "\n"
 "（最后一个答案是用另一支笔写的。字写得非常工整，像是机器人写的。）"
 
@@ -9942,7 +9942,7 @@ msgid ""
 "\n"
 "When you get here, the street with the blue door is ours. The flower box is mine. It has a tomato in it (it is not a flower but it is allowed).\n"
 "\n"
-"Please water it. Also please don't scoop the cat. He is orange and he is not junk, even when he sits on junk.\n"
+"Please say hello to it. Also please don't scoop the cat. He is orange and he is not trash, even when he sits on trash.\n"
 "\n"
 "Thank you for cleaning up,\n"
 "Pip (age 7)"
@@ -9953,7 +9953,7 @@ msgstr ""
 "\n"
 "你来的时候，有蓝色门的那条街就是我们家。那个花箱是我的。里面种着一棵番茄（它不是花，但是可以的）。\n"
 "\n"
-"请给它浇水。还有，请不要把猫铲走。他是橘色的，他不是废料，就算他坐在废料上也不是。\n"
+"请跟它打个招呼。还有，请不要把猫铲走。他是橘色的，他不是垃圾，就算他坐在垃圾上也不是。\n"
 "\n"
 "谢谢你打扫卫生，\n"
 "Pip（7岁）"
@@ -9991,8 +9991,8 @@ msgid "A homemade satellite dish on a tripod, pointed at the sky. A note taped t
 msgstr "一面架在三脚架上、对着天空的自制卫星天线。上面贴着一张纸条：“继续听。他们说过会打来的。”"
 
 #: data/eggs.json:eggs[listening_dish].toast
-msgid "Lumi turns the dish a few degrees. For a second there's a faint carrier tone: the Cradle's beacon, three hundred years late and right on time."
-msgstr "Lumi 把天线转了几度。有那么一秒钟，传来微弱的载波声：Cradle号的信标，迟到了三百年，又恰好准时。"
+msgid "Lumi turns the dish a few degrees. For a second there is a faint tone. It is the Cradle's beacon."
+msgstr "Lumi 把天线转了几度。有那么一秒，传来一声微弱的音调。那是 Cradle号的信标。"
 
 #: data/eggs.json:eggs[older_pod].prompt
 msgid "E   open the old pod"
@@ -10018,23 +10018,23 @@ msgstr "舱内日志 · 种子守护者单元 SK-0"
 msgid ""
 "Day 1. Landed. Nothing here is green. Planted the first tray anyway.\n"
 "\n"
-"Day 40. The junk is heavier than at home. The rain is kind.\n"
+"Day 40. The trash is heavier than at home. The rain is kind.\n"
 "\n"
 "Day 212. Battery low. Tray 3 is flowering. I think it will be fine without me now.\n"
 "\n"
 "If another seed-keeper comes: start by the water. The ground remembers more than it looks like it does.\n"
 "\n"
-"— SK-0"
+"SK-0"
 msgstr ""
 "第 1 天。着陆。这里没有一点绿色。我还是种下了第一盘。\n"
 "\n"
-"第 40 天。这里的废料比家里的重。雨水很温柔。\n"
+"第 40 天。这里的垃圾比家里的重。雨水很温柔。\n"
 "\n"
 "第 212 天。电量低。第 3 盘开花了。我想现在没有我它也能好好的。\n"
 "\n"
 "如果还有别的种子守护者来：从水边开始。大地记得的比看上去多。\n"
 "\n"
-"—— SK-0"
+"SK-0"
 
 #: data/eggs.json:eggs[heirloom_tin].name
 msgid "The Heirloom Tin"
@@ -10661,112 +10661,112 @@ msgid "Not from the moon. From a parking lot. Still beautiful."
 msgstr "不是来自月球。来自停车场。依然很美。"
 
 #: data/events.json:wren
-msgid "Crate inbound. From... me? I don't remember sending that. Open it."
-msgstr "箱子来了。寄件人……是我？我不记得寄过。打开看看。"
+msgid "A crate, coming down. I do not remember sending it."
+msgstr "一个箱子正在落下来。我不记得寄过它。"
 
 #: data/events.json:wren
-msgid "Supply drop! I found an old Cradle pod still in orbit and nudged it down."
-msgstr "补给空投！我找到一个还在轨道上的 Cradle号旧舱，轻轻推了它一下。"
+msgid "I found an old Cradle pod still in orbit. I nudged it down to you."
+msgstr "我找到一个还在轨道上的 Cradle号旧舱。我把它轻轻推下去给你了。"
 
 #: data/events.json:wren
-msgid "Another care package. I've been saving them for good days. This is one."
-msgstr "又一个爱心包裹。我一直留着它们给好日子。今天就是。"
+msgid "Another crate. I have been saving them for good days. This is one."
+msgstr "又一个箱子。我一直把它们留给好日子。今天就是。"
 
 #: data/events.json:wren
-msgid "That hex is glowing. Readings say... valuable. Hurry."
-msgstr "那个六角格在发光。读数显示……很值钱。快去。"
+msgid "That hex is glowing. Something good is buried there."
+msgstr "那个六角格在发光。那里埋着好东西。"
 
 #: data/events.json:wren
-msgid "Surge! The old buried cables light up when the junk shifts. Grab it while it's bright."
-msgstr "热潮！废料一动，埋在地下的旧电缆就会亮起来。趁它亮着赶紧抓。"
+msgid "The old cables under that hex light up when the trash shifts. It will not last long."
+msgstr "垃圾一动，那个六角格下面的旧电缆就会亮起来。亮不了多久。"
 
 #: data/events.json:wren
-msgid "Look at that glow. Three times the value, two minutes. Go go go."
-msgstr "看那光。三倍价值，两分钟。冲冲冲。"
+msgid "Look at that glow. The old cables are still alive down there."
+msgstr "看那光。下面的旧电缆还活着。"
 
 #: data/events.json:wren
-msgid "Is that... water? From the sky?"
-msgstr "那是……水？从天上来的？"
+msgid "Water. From the sky."
+msgstr "水。从天上来的。"
 
 #: data/events.json:wren
-msgid "Rain. I'd forgotten the sound. Your plants hadn't."
-msgstr "下雨了。我都忘了这个声音。你的植物可没忘。"
+msgid "Rain. I had forgotten the sound of it on a roof."
+msgstr "下雨了。我都忘了雨打在屋顶上的声音。"
 
 #: data/events.json:wren
-msgid "Rain on clean ground. It smells like a memory."
-msgstr "雨落在干净的地面上。闻起来像一段回忆。"
+msgid "Rain on clean ground. The grass will be up by morning."
+msgstr "雨落在干净的地面上。到早上草就会冒出来。"
 
 #: data/events.json:wren
-msgid "One of your helpers is stuck. Hic."
-msgstr "你的一个帮手卡住了。嗝。"
+msgid "One of your robots is stuck."
+msgstr "你的一个机器人卡住了。"
 
 #: data/events.json:wren
-msgid "{robot} has the hiccups. Try a firm pat on the chassis."
-msgstr "{robot} 打嗝了。试着在底盘上用力拍一下。"
+msgid "{robot} has the hiccups. A firm pat usually does it."
+msgstr "{robot} 打嗝了。用力拍一下通常就好。"
 
 #: data/events.json:wren
-msgid "{robot} needs you. Gently, they're sensitive."
-msgstr "{robot} 需要你。轻一点，它们很敏感。"
+msgid "{robot} needs you. Gently. It is an old design."
+msgstr "{robot} 需要你。轻一点。它是老型号了。"
 
 #: data/events.json:wren
-msgid "Something alive is moving out there. Not a robot."
-msgstr "外面有活的东西在动。不是机器人。"
+msgid "Something alive, out there."
+msgstr "外面有活的东西。"
 
 #: data/events.json:wren
-msgid "A visitor! Go slowly. Take a picture, it lasts longer."
-msgstr "有访客！慢慢来。拍张照，留得更久。"
+msgid "A visitor. Go slowly, and it may stay for a picture."
+msgstr "有客人来了。慢慢靠近，它也许会留下来让你拍张照。"
 
 #: data/events.json:wren
-msgid "The thriving hexes are calling things home. Look."
-msgstr "繁茂的六角格在召唤生命回家。看。"
+msgid "The green is bringing them back. Look, by the hedge."
+msgstr "绿色把它们带回来了。看，在树篱边。"
 
 #: data/events.json:wren
 msgid "Strong signal. Something old and well made."
 msgstr "强信号。是古老又做工精良的东西。"
 
 #: data/events.json:wren
-msgid "That ping is Settler-grade. Follow the violet light."
-msgstr "那个信号是定居者级的。跟着紫光走。"
+msgid "That ping is Settler work. They built things to last."
+msgstr "那个信号是定居者的手艺。他们造的东西都很耐用。"
 
 #: data/events.json:wren
 msgid "A rare part, close. I can almost hear it."
 msgstr "一个稀有零件，就在附近。我几乎能听见它。"
 
 #: data/events.json:wren
-msgid "Well done. That's going in my log."
-msgstr "干得好。这要记进我的日志。"
+msgid "That is going in my log."
+msgstr "这要记进我的日志。"
 
 #: data/events.json:wren
 msgid "Nicely handled."
 msgstr "处理得漂亮。"
 
 #: data/events.json:wren
-msgid "You make this look easy."
-msgstr "你让这看起来好简单。"
+msgid "Done. I watched the whole thing."
+msgstr "完成了。我从头看到了尾。"
 
 #: data/events.json:wren
-msgid "You're on a roll!"
-msgstr "你越来越顺手了！"
+msgid "That is a lot of trash."
+msgstr "这可真是不少垃圾。"
 
 #: data/events.json:wren
-msgid "Max streak. The scoop is singing."
-msgstr "最高连击。铲子在唱歌。"
+msgid "The scoop has not stopped for a while."
+msgstr "铲子已经好一阵没停过了。"
 
 #: data/events.json:wren
-msgid "Look at you go."
-msgstr "看看你多厉害。"
+msgid "I have stopped counting the pieces."
+msgstr "我已经不数有多少块了。"
 
 #: data/events.json:wren
-msgid "Contract complete. Collect at the workbench."
-msgstr "委托完成。去工作台领取。"
+msgid "Request done."
+msgstr "委托完成。"
 
 #: data/events.json:wren
-msgid "Another contract done. Tokens are waiting."
-msgstr "又完成一个委托。代币在等你。"
+msgid "Another request done. Someone will be pleased."
+msgstr "又完成一个委托。有人会高兴的。"
 
 #: data/events.json:wren
-msgid "Contract fulfilled. The board's lit up green."
-msgstr "委托达成。面板亮绿灯了。"
+msgid "Another one done. The board is green again."
+msgstr "又完成一个。面板又亮绿灯了。"
 
 #: data/frontiers.json:kinds[dust_flats].tagline
 msgid "Sand dunes, half-buried wrecks and a dead solar farm."
@@ -11502,8 +11502,8 @@ msgid "Wildlife has moved in"
 msgstr "野生动物已经入住"
 
 #: data/homeward.json:planets[verdance].leave.toast
-msgid "Six stations awake, Lumi. Their robots can look after Verdance now."
-msgstr "六座站点都醒了,Lumi。它们的机器人现在可以照看 Verdance 了。"
+msgid "Six bases awake, Lumi. Their robots can look after Verdance now."
+msgstr "六座基地都醒了，Lumi。现在它们的机器人可以照看 Verdance 了。"
 
 #: data/homeward.json:planets[ochre].name data/planets.json:ochre.name data/telescope.json:planets_default[ochre].name
 msgid "Ochre"
@@ -11527,24 +11527,24 @@ msgid "Coming in a future update"
 msgstr "将在后续更新中推出"
 
 #: data/homeward.json:closed.drive_lines
-msgid "The drive is ready, Lumi. But we can't reach Ochre yet. Its sky is still full of dust."
-msgstr "引擎准备好了，Lumi。可我们还到不了 Ochre，那里的天空还满是尘土。"
+msgid "The drive is ready. Ochre is not. Its sky is still thick with dust."
+msgstr "引擎准备好了。Ochre 还没有。那里的天空还满是尘土。"
 
 #: data/homeward.json:closed.drive_lines
-msgid "So we stay a while. Every town we clean makes Verdance greener for the Settlers."
-msgstr "所以我们先留下来。每清理一座小镇，Verdance 就为定居者们变得更绿一点。"
+msgid "So we stay a while longer. There is plenty here still to clean."
+msgstr "所以我们再待一阵。这里还有很多要清理。"
 
 #: data/homeward.json:closed.toast
-msgid "To be continued: the trip to Ochre comes in a future update. Keep restoring Verdance!"
-msgstr "未完待续：前往 Ochre 的旅程将在后续更新中推出。继续让 Verdance 恢复生机吧！"
+msgid "To be continued. The trip to Ochre comes in a future update. Verdance still has plenty to clean."
+msgstr "未完待续。前往 Ochre 的旅程将在后续更新中推出。Verdance 还有很多地方要清理。"
 
 #: data/homeward.json:closed.card.title
 msgid "To be continued"
 msgstr "未完待续"
 
 #: data/homeward.json:closed.card.line
-msgid "Your robots keep cleaning while you wait. Stay as long as you like and keep making Verdance green."
-msgstr "等待的时候，你的机器人会继续清理。想待多久就待多久，继续让 Verdance 变绿吧。"
+msgid "Your robots keep cleaning while you wait. Stay on Verdance as long as you like."
+msgstr "等待的时候，你的机器人会继续清理。想在 Verdance 待多久都可以。"
 
 #: data/homeward.json:closed.card.hint
 msgid "{interact}  continue"
@@ -11555,8 +11555,8 @@ msgid "Deep Drill"
 msgstr "深层钻机"
 
 #: data/homeward.json:tech[deep_drill].desc
-msgid "Ochre's miners bored through bedrock. On Verdance it breaks open the buried landfill of the Dust Flats."
-msgstr "Ochre 的矿工曾钻穿基岩。在 Verdance 上，它能凿开尘土平原下埋藏的垃圾填埋场。"
+msgid "The drill Ochre's miners used on bedrock. On Verdance it breaks open the landfill buried under the Dust Flats."
+msgstr "Ochre 的矿工用来钻基岩的钻头。在 Verdance 上，它能凿开埋在尘土平原下的垃圾填埋场。"
 
 #: data/homeward.json:tech[tide_pump].name
 msgid "Tide Pump"
@@ -11571,24 +11571,24 @@ msgid "Cryo Beacon"
 msgstr "低温信标"
 
 #: data/homeward.json:tech[cryo_beacon].desc
-msgid "A beacon that sings through deep cold: what Verdance's Ark Beacon was missing."
-msgstr "一座能在极寒中鸣唱的信标：正是 Verdance 的方舟信标所缺少的。"
+msgid "A beacon built to work in deep cold. It is the part Verdance's Ark Beacon was missing."
+msgstr "一座专为极寒打造的信标。Verdance 的方舟信标缺的正是它。"
 
 #: data/homeward.json:tech[heat_core].name
 msgid "Heat Core"
 msgstr "热能核心"
 
 #: data/homeward.json:tech[heat_core].desc
-msgid "Anvil's forge heart. Wound into the beam, it melts the Frozen Port's ice on Verdance."
-msgstr "Anvil 的熔炉之心。缠入光束后，它能融化 Verdance 冰封港口的冰。"
+msgid "The core of Anvil's forge. Fitted to Lumi's beam, it melts the ice in Verdance's Frozen Port."
+msgstr "Anvil 熔炉的核心。装到 Lumi 的光束上，它能融化 Verdance 冰封港口的冰。"
 
 #: data/homeward.json:relics.ochre_glass.name data/museum.json:exhibits[ochre_glass].name
 msgid "Ochre Sun-Glass"
 msgstr "Ochre 日光玻璃"
 
 #: data/homeward.json:relics.ochre_glass.desc
-msgid "Slag fused clear by the dune winds. It holds a little of Ochre's light."
-msgstr "被沙丘之风熔得透明的矿渣。里面留着一点 Ochre 的光。"
+msgid "Slag the two suns melted into clear glass. It holds a little of Ochre's light."
+msgstr "被两颗太阳熔成透明玻璃的矿渣。里面留着一点 Ochre 的光。"
 
 #: data/homeward.json:relics.tidewell_pearl.name data/museum.json:exhibits[tidewell_pearl].name
 msgid "Tidewell Pearl"
@@ -11627,16 +11627,16 @@ msgid "Mk VI Interplanetary"
 msgstr "Mk VI 星际"
 
 #: data/homeward.json:drive[1].desc
-msgid "A fold drive salvaged from an old ore hauler: reaches Rime and Anvil."
-msgstr "从一艘旧矿石运输船上拆下的折叠引擎：可到达 Rime 和 Anvil。"
+msgid "A fold drive taken from an old ore hauler. It reaches Rime and Anvil."
+msgstr "从一艘旧矿石运输船上拆下的折叠引擎。它能到达 Rime 和 Anvil。"
 
 #: data/homeward.json:drive[2].name
 msgid "Mk VII Homeward"
 msgstr "Mk VII 归乡"
 
 #: data/homeward.json:drive[2].desc
-msgid "A great green-light rocket, filled with the fuel and power of every world you woke. One trip: up to the Cradle."
-msgstr "一枚巨大的绿光火箭，装满了你唤醒的每个世界的燃料和能量。只有一趟旅程：飞向 Cradle号。"
+msgid "A big rocket filled with the fuel and power of every world you woke. It makes one trip, up to the Cradle."
+msgstr "一枚大火箭，装满了你唤醒的每个世界的燃料和能量。它只飞一趟：上到 Cradle号。"
 
 #: data/homeward.json:docs.ochre_arrive.header data/homeward.json:docs.tidewell_arrive.header data/homeward.json:docs.rime_arrive.header
 msgid "M I N E   O F F I C E   ·   I N T E R N A L"
@@ -11656,17 +11656,17 @@ msgid ""
 "Residents: none of our concern; contracts expired.\n"
 "\n"
 "Thank you for your years of service.\n"
-"— Mine Office"
+"Mine Office"
 msgstr ""
 "OCHRE 一号露天矿：已关闭\n"
 "\n"
-"矿石品位低于阈值。所有开采在换班时结束。\n"
+"矿石品位低于标准。所有开采在换班时结束。\n"
 "剩余设备：原地弃置（运走不划算）。\n"
 "废石、矿渣和包装：留在原地。\n"
 "居民：与我们无关；合同已到期。\n"
 "\n"
 "感谢你多年来的服务。\n"
-"— 矿务办公室"
+"矿务办公室"
 
 #: data/homeward.json:docs.ochre_half.title
 msgid "Haul truck log, unit OH-7"
@@ -11750,19 +11750,19 @@ msgstr "漂流瓶"
 msgid ""
 "To whoever finds this,\n"
 "\n"
-"The sea used to be so green you could see it from the hill. Grandad said it would come back if someone gave it a reason.\n"
+"The sea used to be so green you could see it from the hill. Grandad says it will come back if someone gives it a reason.\n"
 "\n"
-"Thank you for being the reason.\n"
+"If you're reading this, I think it came back. Say hi to the fish for me.\n"
 "\n"
-"— Pim, age 9, Tidewell"
+"Pim, age 9, Tidewell"
 msgstr ""
 "给发现这个的人：\n"
 "\n"
 "以前大海绿得从山上都能看见。爷爷说，只要有人给它一个理由，它就会回来。\n"
 "\n"
-"谢谢你成为那个理由。\n"
+"如果你读到了这封信，我想它已经回来了。替我跟鱼儿们打个招呼。\n"
 "\n"
-"— Pim，9 岁，Tidewell"
+"Pim，9 岁，Tidewell"
 
 #: data/homeward.json:docs.rime_arrive.title
 msgid "Core tap report, Rime"
@@ -11796,11 +11796,11 @@ msgstr "温室管理员的日记"
 msgid ""
 "Day 1. The heaters are off. Moved the seedlings to the kitchen.\n"
 "Day 9. Kitchen's cold too. Wrapped them in my coat.\n"
-"Day 30. We're leaving on the last shuttle. I left the coat. And a note: please keep them warm. I know that's silly. You're a frozen moon."
+"Day 30. We're leaving on the last rocket. I left the coat. And a note: please keep them warm. I know that's silly. You're a frozen moon."
 msgstr ""
 "第 1 天。暖气停了。把幼苗搬进了厨房。\n"
 "第 9 天。厨房也冷了。用我的外套把它们裹起来。\n"
-"第 30 天。我们要坐最后一班穿梭机走了。外套留下了。还有一张纸条：请让它们保持温暖。我知道这很傻。你是一颗冰冻的卫星。"
+"第 30 天。我们要坐最后一班火箭走了。外套留下了。还有一张纸条：请让它们保持温暖。我知道这很傻。你是一颗冰冻的卫星。"
 
 #: data/homeward.json:docs.rime_restored.title
 msgid "A note pinned in a thawed greenhouse"
@@ -11808,17 +11808,17 @@ msgstr "钉在解冻温室里的纸条"
 
 #: data/homeward.json:docs.rime_restored.body
 msgid ""
-"[Under the note from Day 30, a new line in bright ink:]\n"
+"[Under the note from Day 30, a new line in neat print:]\n"
 "\n"
-"Kept them warm. They're fine. They're more than fine.\n"
+"They are warm. Lumi sat with them through the long nights. They are doing well.\n"
 "\n"
-"— LM-1 (and WREN, who wants it known she helped)"
+"WREN"
 msgstr ""
-"［在第 30 天的纸条下面，用明亮的墨水写着新的一行：］\n"
+"［在第 30 天的纸条下面，有一行工整的新字：］\n"
 "\n"
-"一直让它们暖着。它们很好。好得不得了。\n"
+"它们很暖和。漫长的夜里，Lumi 一直陪着它们。它们长得很好。\n"
 "\n"
-"— LM-1（还有 WREN，她希望大家知道她帮了忙）"
+"WREN"
 
 #: data/homeward.json:docs.anvil_arrive.header
 msgid "M I N E   H E A D   O F F I C E"
@@ -11833,14 +11833,14 @@ msgid ""
 "ITEM 1: The system is spent. Motion to dissolve: carried.\n"
 "ITEM 2: Clean-up costs. Motion to not: carried.\n"
 "ITEM 3: The Settlers' ark keeps asking about a 'charter'. Motion to ignore: carried.\n"
-"ITEM 4: Audit drones to continue indefinitely, for form's sake.\n"
+"ITEM 4: The counting robot to keep counting, for form's sake.\n"
 "\n"
 "Meeting closed. Lights left on."
 msgstr ""
 "议题一：星系已耗尽。解散动议：通过。\n"
 "议题二：清理费用。不清理动议：通过。\n"
 "议题三：定居者的方舟一直在询问一份“宪章”。忽略动议：通过。\n"
-"议题四：审计无人机为了形式无限期继续运行。\n"
+"议题四：计数机器人继续计数，走个形式。\n"
 "\n"
 "散会。灯没关。"
 
@@ -11876,7 +11876,7 @@ msgid ""
 "\n"
 "If you're reading this in a garden on Anvil, then someone finally balanced the account. Thank you.\n"
 "\n"
-"— T. Hale, Accounts"
+"T. Hale, Accounts"
 msgstr ""
 "不管你是谁：\n"
 "\n"
@@ -11884,7 +11884,7 @@ msgstr ""
 "\n"
 "如果你是在 Anvil 的花园里读到这封信，那终于有人把账算平了。谢谢你。\n"
 "\n"
-"— T. Hale，会计部"
+"T. Hale，会计部"
 
 #: data/hub.json:levels[0].desc
 msgid "An old Settler cleanup base: a pipe frame, a tin roof, a workbench."
@@ -12563,8 +12563,8 @@ msgid "Hill Tank"
 msgstr "山顶水罐"
 
 #: data/planets.json:verdance.hubs[tank_hill].desc
-msgid "An old station off the route. Wake it for Seeds."
-msgstr "航线之外的一座旧清理站。唤醒它可以得到种子。"
+msgid "An old base off the route. Wake it for seeds."
+msgstr "航线之外的一座旧基地。唤醒它可以得到种子。"
 
 #: data/planets.json:verdance.hubs[lake_light].name
 msgid "Lake Light"
@@ -12575,44 +12575,44 @@ msgid "Lighthouse"
 msgstr "灯塔"
 
 #: data/planets.json:rime.tagline
-msgid "An ice moon, core-mined until it froze."
-msgstr "一颗冰卫星，被采矿直至核心，直到冻结。"
+msgid "An ice moon. The miners took its heat, and it froze."
+msgstr "一颗冰卫星。矿工们拿走了它的热量，它就冻住了。"
 
 #: data/planets.json:rime.sites.hub_camp.name
 msgid "Drill Camp"
 msgstr "钻探营地"
 
 #: data/planets.json:rime.sites.hub_camp.desc
-msgid "Cabins on skids round a plated yard, a greenhouse dome, fuel tanks, a comms mast and a snowcat."
-msgstr "滑橇上的小屋围着一片铺板的院子，还有温室圆顶、燃料罐、通讯桅杆和一辆雪地车。"
+msgid "Cabins on skids around a yard, with a greenhouse dome, fuel tanks and a snowcat."
+msgstr "滑橇上的小屋围着一片院子，还有温室圆顶、燃料罐和一辆雪地车。"
 
 #: data/planets.json:rime.sites.derrick.name
 msgid "Frozen Derrick"
 msgstr "冰封井架"
 
 #: data/planets.json:rime.sites.derrick.desc
-msgid "An old core-drill derrick frozen into the ice; a geothermal tap when restored."
-msgstr "一座冻在冰里的旧岩芯钻塔；修复后成为地热井。"
+msgid "An old drill tower frozen into the ice. Wake it and it taps the warm rock below."
+msgstr "一座冻在冰里的旧钻塔。唤醒它，就能取用下面温暖岩层的热量。"
 
 #: data/planets.json:rime.sites.borehole.name
 msgid "The Borehole"
 msgstr "钻井"
 
 #: data/planets.json:rime.sites.borehole.desc
-msgid "The shaft under its headframe and winder house; cold mist, then a warm glow."
-msgstr "井架和绞车房下面的竖井；先是冷雾，后来透出暖光。"
+msgid "A deep shaft under its winding house. Cold mist now, and a warm glow once it wakes."
+msgstr "绞车房下面的一口深井。现在是冷雾，醒来后会透出暖光。"
 
 #: data/planets.json:rime.sites.hot_springs.name
 msgid "Hot Springs"
 msgstr "温泉"
 
 #: data/planets.json:rime.sites.hot_springs.desc
-msgid "Geothermal pools with a bathhouse and boardwalk; frozen, then steaming."
-msgstr "带澡堂和木栈道的地热池；先是结冰，后来冒起热气。"
+msgid "Warm pools with a bathhouse and a boardwalk. Frozen over, until they steam again."
+msgstr "带澡堂和木栈道的温泉池。现在结着冰，直到它们重新冒出热气。"
 
 #: data/planets.json:ochre.tagline
-msgid "The miners' first open-pit strip mine, closest to the twin suns."
-msgstr "矿工们的第一座露天矿，离双子太阳最近。"
+msgid "The miners' first open pit, closest to the two suns."
+msgstr "矿工们的第一座露天矿，离两颗太阳最近。"
 
 #: data/planets.json:ochre.sites.list.hub_base.name
 msgid "Old Haul Depot"
@@ -12639,80 +12639,80 @@ msgid "Anchored Raft"
 msgstr "锚定木筏"
 
 #: data/planets.json:tidewell.sites.hub_raft.desc
-msgid "Timber raft deck on rusted pontoons: workshop shack, store, deck crane, fuel tank, moorings."
-msgstr "锈蚀浮筒上的木筏甲板：工棚、商店、甲板吊车、燃料罐、系泊处。"
+msgid "A timber raft on rusted floats, with a workshop shed, a deck crane and a fuel tank."
+msgstr "锈蚀浮筒上的木筏，有工棚、甲板吊车和燃料罐。"
 
 #: data/planets.json:tidewell.sites.hub_stilts.name
 msgid "Stilt Yard"
 msgstr "高脚屋场"
 
 #: data/planets.json:tidewell.sites.hub_stilts.desc
-msgid "A sandy islet with a stilt deck and huts over the water, boardwalk, beached skiff."
-msgstr "一座沙质小岛，水上有高脚平台和小屋，还有木栈道和搁浅的小艇。"
+msgid "A sandy islet with huts on stilts over the water and a small boat pulled up on the beach."
+msgstr "一座沙质小岛，水上有高脚小屋，海滩上拖着一条小船。"
 
 #: data/planets.json:tidewell.sites.wreck.name
 msgid "Ore Barge Wreck"
 msgstr "矿石驳船残骸"
 
 #: data/planets.json:tidewell.sites.wreck.desc
-msgid "A half-sunk mining barge by a sandbar; hoppers turn to planters when restored."
-msgstr "沙洲旁一艘半沉的采矿驳船；修复后料斗变成花槽。"
+msgid "A half-sunk mining barge by a sandbar. Once it is clean, green grows in its old ore hoppers."
+msgstr "沙洲旁一艘半沉的采矿驳船。清理干净后，旧矿石料斗里会长出绿色。"
 
 #: data/planets.json:tidewell.sites.dredge_rig.name
 msgid "Dredge Rig"
 msgstr "挖泥平台"
 
 #: data/planets.json:tidewell.sites.dredge_rig.desc
-msgid "An old jack-up dredging rig with bucket ladder, derrick and crane."
-msgstr "一座旧的自升式挖泥平台，带斗链、钻塔和吊车。"
+msgid "An old dredging rig standing in the shallows, its bucket ladder still down."
+msgstr "一座立在浅水中的旧挖泥平台，斗链还放在水下。"
 
 #: data/planets.json:tidewell.sites.reef_garden.name
 msgid "Reef Garden"
 msgstr "珊瑚花园"
 
 #: data/planets.json:tidewell.sites.reef_garden.desc
-msgid "Bleached coral breaking the surface among nets; live coral and floating gardens when restored."
-msgstr "白化的珊瑚在渔网间露出水面；恢复后会长出活珊瑚和漂浮花园。"
+msgid "White, dead coral tangled in old nets. Clean it and the coral comes back to life."
+msgstr "缠在旧渔网里的白色死珊瑚。清理干净，珊瑚就会重新活过来。"
 
 #: data/planets.json:tidewell.sites.buoy_field.name
 msgid "Buoy Field"
 msgstr "浮标场"
 
 #: data/planets.json:tidewell.sites.buoy_field.desc
-msgid "Rows of mooring buoys strung with rope and ghost nets; light caps when futuristic."
-msgstr "一排排挂着绳索和幽灵渔网的系泊浮标；未来化后会戴上发光灯帽。"
+msgid "Rows of mooring buoys strung with rope and lost fishing nets."
+msgstr "一排排系泊浮标，挂着绳索和丢失的渔网。"
 
 #: data/planets.json:anvil.sites[foundry_yard].name
 msgid "Foundry Yard"
 msgstr "铸造场"
 
 #: data/planets.json:anvil.sites[foundry_yard].desc
-msgid "hub base: casting hall, two stacks, conveyor truss and hopper, ore spur, ember slag tip, buried hauler"
-msgstr "主基地：铸造大厅、两座烟囱、输送桁架和料斗、矿石支线、余烬矿渣堆、被埋的运输车"
+msgid "Your base here. A casting hall, two chimneys, a long conveyor and an ore truck half buried in slag."
+msgstr "你在这里的基地。一座铸造大厅、两座烟囱、一条长长的传送带，还有一辆半埋在矿渣里的运矿车。"
 
 #: data/planets.json:anvil.sites[foundry_tower].name
 msgid "Foundry Tower"
 msgstr "铸造塔"
 
 #: data/planets.json:anvil.sites[foundry_tower].desc
-msgid "a colossal 130 m foundry stack on buttresses, pipes and slag tips"
-msgstr "一座高130米的巨型铸造烟囱，立在扶壁上，周围是管道和渣堆"
+msgid "A foundry chimney 130 metres tall, braced on huge buttresses."
+msgstr "一座高 130 米的铸造烟囱，由巨大的扶壁撑着。"
 
 #: data/planets.json:anvil.sites[lava_forge].name
 msgid "Lava Forge"
 msgstr "熔岩锻炉"
 
 #: data/planets.json:anvil.sites[lava_forge].desc
-msgid "running furnace pouring molten slag down a channel to a pool; ladle crane; cools as restored"
-msgstr "运转中的熔炉把熔渣顺着沟槽倒进池子；钢包吊车；修复后会冷却"
+msgid "A furnace still pouring molten slag into a pool. It cools as the ground around it is cleaned."
+msgstr "一座熔炉还在把熔渣倒进池子。周围的地面清理干净后，它就会冷却下来。"
 
 #: data/planets.json:anvil.sites[ruined_smelter].name
 msgid "Ruined Smelter"
 msgstr "冶炼厂废墟"
 
 #: data/planets.json:anvil.sites[ruined_smelter].desc
-msgid "collapsed smelter hall frame, tipped and spilled pots, a toppled stack; restored as a planted pergola"
-msgstr "倒塌的冶炼大厅骨架、翻倒洒出的炉罐、一座倒下的烟囱；修复后成为种满植物的花架"
+msgid "A fallen smelter hall with tipped pots and a toppled chimney. Clean it, and green climbs the old frame."
+msgstr "一座倒塌的冶炼大厅，炉罐翻倒，烟囱倒下。清理干净后，绿色会爬上旧骨架。"
 
 #: data/radio.json:songs[verdance_sprout].name data/songs.json:songs[sprout_step].title
 msgid "Sprout Step"
@@ -12827,8 +12827,8 @@ msgid "Foundry Heart"
 msgstr "熔炉之心"
 
 #: data/radio.json:songs[anvil_foundry].desc
-msgid "A dark, groovy forge that learns to hope."
-msgstr "一座学会希望的幽暗律动熔炉。"
+msgid "A dark, groovy forge that slowly brightens."
+msgstr "一座幽暗又有律动的熔炉，慢慢亮起来。"
 
 #: data/radio.json:songs[anvil_foundry].hint
 msgid "Land on Anvil"
@@ -12859,8 +12859,8 @@ msgid "A base on Anvil at level 5"
 msgstr "Anvil 上一个基地达到 5 级"
 
 #: data/radio.json:songs[homecoming].desc
-msgid "The ark's theme, for the journey home."
-msgstr "方舟的主题曲，献给回家的旅程。"
+msgid "The Cradle's theme, for the flight home."
+msgstr "Cradle号的主题曲，献给回家的飞行。"
 
 #: data/radio.json:songs[homecoming].hint
 msgid "Bring the Cradle home"
@@ -13625,8 +13625,8 @@ msgid "Multibot"
 msgstr "Multibot"
 
 #: data/robots.json:types[multibot].desc
-msgid "General helper. Assign it to Clean, Plant or Water on the Allocation Board. Slower than a specialist."
-msgstr "通用帮手。在分配面板上指派它清理、种植或浇水。比专精机器人慢。"
+msgid "Does any robot's job, a little slower than the robot built for it."
+msgstr "能干任何机器人的活，只是比专门的机器人慢一点。"
 
 #: data/robots.json:tiers[1].name
 msgid "Mk II"
@@ -13684,19 +13684,19 @@ msgstr "商店告示，手写"
 msgid ""
 "BACK SOON\n"
 "\n"
-"Gone to the evacuation briefing.\n"
-"If you need bread, the key is under the blue pot.\n"
+"Gone to the meeting about the Cradle.\n"
+"If you need bread, the key's under the blue pot.\n"
 "Pay me next week.\n"
 "\n"
-"— Marta"
+"Marta"
 msgstr ""
 "马上回来\n"
 "\n"
-"去参加撤离说明会了。\n"
+"去参加关于 Cradle号的会了。\n"
 "要面包的话，钥匙在蓝色花盆下面。\n"
 "下周再付钱给我。\n"
 "\n"
-"—— Marta"
+"Marta"
 
 #: data/shards.json:shards[kid_drawing].kind
 msgid "drawing"
@@ -13737,14 +13737,14 @@ msgid ""
 "- water the tomatoes (again)\n"
 "- ask the council about the haze, AGAIN\n"
 "- seed swap Saturday\n"
-"- tell the cleanup units the park is not a dumping zone, they keep sorting the benches\n"
+"- tell the cleaning robots the park benches are not trash, they keep stacking them\n"
 "- buy gloves\n"
 "- don't cry about the oak"
 msgstr ""
 "- 给番茄浇水（又要浇）\n"
 "- 去问议会雾霾的事，又要问\n"
 "- 周六种子交换会\n"
-"- 告诉清理机器人公园不是垃圾场，它们一直在给长椅分类\n"
+"- 告诉清洁机器人公园长椅不是垃圾，它们老是把长椅堆起来\n"
 "- 买手套\n"
 "- 别为那棵橡树哭"
 
@@ -13833,22 +13833,22 @@ msgid ""
 "RE: Pause\n"
 "\n"
 "The town is leaving for the Cradle.\n"
-"There is not enough power left to keep every robot running.\n"
-"All robots will pause until we come back.\n"
+"There isn't enough power left to keep every robot running, so all robots will pause until we come back.\n"
 "\n"
-"Thank you for your work.\n"
-"We will be back."
+"Thank you for your work. The streets never looked better.\n"
+"\n"
+"J. Pell, Office Manager"
 msgstr ""
 "致：全体清洁机器人\n"
 "发自：城镇清洁办公室\n"
 "事由：暂停\n"
 "\n"
 "全城正动身前往 Cradle号。\n"
-"剩下的电不够让每台机器人继续运转。\n"
-"所有机器人暂停，直到我们回来。\n"
+"剩下的电不够让每台机器人继续运转，所以所有机器人暂停，直到我们回来。\n"
 "\n"
-"谢谢你们的工作。\n"
-"我们会回来的。"
+"谢谢你们的工作。街道从没这么干净过。\n"
+"\n"
+"J. Pell，办公室主任"
 
 #: data/shards.json:shards[voicemail].kind
 msgid "voicemail"
@@ -13860,11 +13860,11 @@ msgstr "语音留言文字记录"
 
 #: data/shards.json:shards[voicemail].body
 msgid ""
-"\"Hi, it's Dad. The shuttle's tomorrow at six. They said one bag each, so... pick your favorite stuffed animal, not all of them, okay? And... we're leaving the cleanup bots running. They'll keep it tidy for when we come back. It won't be long. Love you. Bye.\"\n"
+"\"Hi, it's Dad. The rocket's tomorrow at six. They said one bag each, so pick your favourite stuffed animal, not all of them, okay? And we're leaving the cleaning robots running. They'll keep it tidy for when we come back. It won't be long. Love you. Bye.\"\n"
 "\n"
 "[Message saved]"
 msgstr ""
-"“嗨，是爸爸。穿梭机明天六点出发。他们说每人一个包，所以……挑你最喜欢的毛绒玩具，别全带，好吗？还有……我们会让清理机器人继续运转。它们会保持整洁，等我们回来。不会太久的。爱你。拜拜。”\n"
+"“嗨，是爸爸。火箭明天六点出发。他们说每人一个包，所以挑你最喜欢的一个毛绒玩具，别全带，好吗？还有，我们会让清洁机器人继续运转。它们会把家里收拾整齐，等我们回来。不会太久的。爱你。拜拜。”\n"
 "\n"
 "[留言已保存]"
 
@@ -13883,7 +13883,7 @@ msgid ""
 "Every seed. Every spore. Every egg.\n"
 "Safe in orbit until the Greenfall.\n"
 "\n"
-"KEEP YOUR STREETS CLEAN — THE ROBOTS CAN'T DO IT ALONE\n"
+"KEEP YOUR STREETS CLEAN. THE ROBOTS CAN'T DO IT ALONE.\n"
 "\n"
 "(Someone has scratched underneath: \"they can if you let them\")"
 msgstr ""
@@ -13892,7 +13892,7 @@ msgstr ""
 "每一颗种子。每一个孢子。每一枚卵。\n"
 "在轨道上安然无恙，直到 Greenfall。\n"
 "\n"
-"保持街道整洁——机器人无法独自完成\n"
+"保持街道整洁。机器人无法独自完成。\n"
 "\n"
 "（有人在下面刻着：“你们让它们做，它们就能”）"
 
@@ -13985,8 +13985,8 @@ msgid "Chiptune"
 msgstr "芯片音乐"
 
 #: data/songs.json:artists[rustbucket].bio
-msgid "A retired sweeper bot who refused to stop making beats. Every track was recorded on its own diagnostic beeper, between error codes."
-msgstr "一台退休的清扫机器人，坚持不停地做节拍。每首曲子都是用它自己的诊断蜂鸣器在错误代码之间录下的。"
+msgid "A retired sweeper robot that never stopped making beats. Every track was recorded on its own warning beeper."
+msgstr "一台退休的清扫机器人，从来没停止做节拍。每首曲子都是用它自己的警报蜂鸣器录的。"
 
 #: data/songs.json:artists[recycle_bin].name
 msgid "DJ Recycle Bin"
@@ -14045,8 +14045,8 @@ msgid "Island pop"
 msgstr "海岛流行"
 
 #: data/songs.json:artists[salty_buoys].bio
-msgid "A beach band that played on floating junk rafts, drifting between islands mid-song. Their tour schedule depended entirely on the tide."
-msgstr "一支在漂浮垃圾筏上演出的海滩乐队，唱着唱着就漂到了另一座岛。巡演日程完全取决于潮汐。"
+msgid "A beach band that played on rafts of floating trash, drifting between islands mid-song. Their tour dates depended entirely on the tide."
+msgstr "一支在漂浮垃圾筏上演出的海滩乐队，唱着唱着就漂到了另一座岛。巡演日期完全取决于潮汐。"
 
 #: data/songs.json:artists[barnacle_trio].name
 msgid "Barnacle Bossa Trio"
@@ -14081,8 +14081,8 @@ msgid "Frozen piano"
 msgstr "冰封钢琴"
 
 #: data/songs.json:artists[mittens].bio
-msgid "Rime's beloved pianist, who played every concert in mittens. Critics called it muffled genius. Mittens called it frostbite prevention."
-msgstr "Rime最受爱戴的钢琴家，每场音乐会都戴着连指手套演奏。评论家称之为闷声天才，Mittens说这只是为了防冻伤。"
+msgid "Rime's favourite pianist, who played every concert in mittens. Critics said it sounded muffled. She said it was forty below."
+msgstr "Rime 最受喜爱的钢琴家，每场音乐会都戴着连指手套演奏。评论家说声音发闷。她说外面是零下四十度。"
 
 #: data/songs.json:artists[smelter].name
 msgid "Smelter Skelter"
@@ -14485,8 +14485,8 @@ msgid "The star map shows four more worlds. Every one is buried in trash. Why?"
 msgstr "星图上还有四个世界。每一个都埋在垃圾里。为什么？"
 
 #: data/story_arc.json:planets.ochre.reason
-msgid "Its sun and wind can fill up our power."
-msgstr "那里的太阳和风能帮我们充满能量。"
+msgid "Two suns and steady wind. It has the power we need."
+msgstr "两颗太阳，加上稳定的风。那里有我们需要的能量。"
 
 #: data/story_arc.json:planets.ochre.arrive
 msgid "Ochre. Hot sand and two big suns. The miners dug their very first pit here."
@@ -14513,8 +14513,8 @@ msgid "Its ice is frozen fuel, and there is lots of it."
 msgstr "那里的冰是冻住的燃料，而且多得很。"
 
 #: data/story_arc.json:planets.rime.arrive
-msgid "Rime. So cold, Lumi. The miners took this moon's warm heart."
-msgstr "Rime。好冷啊，Lumi。矿工们拿走了这颗卫星温暖的心。"
+msgid "Rime. Ice to the horizon. The miners drilled out this moon's warm heart."
+msgstr "Rime。冰一直延伸到地平线。矿工们钻走了这颗卫星温暖的心。"
 
 #: data/story_arc.json:planets.rime.leave
 msgid "Every mine memo comes from one head office. It is on Anvil."
@@ -14529,8 +14529,8 @@ msgid "Anvil. Rust from top to bottom, and the office lights are still on."
 msgstr "Anvil。从上到下全是锈，办公室的灯还亮着。"
 
 #: data/story_arc.json:planets.anvil.leave
-msgid "The old reactor is running again. It is giving us its power."
-msgstr "旧反应堆又转起来了。它把电力给了我们。"
+msgid "The old reactor is running again. It dug these worlds out. Now it takes us home."
+msgstr "旧反应堆又转起来了。它曾把这些世界挖空。现在它送我们回家。"
 
 #: data/story_arc.json:cradle.reason
 msgid "Fuel and power are full. Back to Verdance: build the Homeward rocket and fly home."
@@ -15146,8 +15146,8 @@ msgid "Scoop Width"
 msgstr "铲子宽度"
 
 #: data/upgrades.json:upgrades[scoop_width].desc
-msgid "A wider sweep."
-msgstr "扫得更宽。"
+msgid "A wider sweep. More trash in one pass."
+msgstr "扫得更宽。一趟能捡更多垃圾。"
 
 #: data/upgrades.json:upgrades[tread_speed].name
 msgid "Tread Speed"
@@ -15314,24 +15314,24 @@ msgid "The repaired workbench: upgrades for Lumi and things to build."
 msgstr "修好的工作台：Lumi 的升级和可以建造的东西。"
 
 #: data/workbench.json:tiers[1].desc
-msgid "A robot workshop of its own in the yard. Walk up to it to build helpers that keep cleaning while you work."
-msgstr "院子里一座独立的机器人工坊。走过去，造出在你干活时也不停清理的帮手。"
+msgid "A robot workshop in the yard. Build robots here that keep cleaning while you are busy, or far away."
+msgstr "院子里的机器人工坊。在这里造机器人，你忙的时候、走远的时候，它们都会继续清理。"
 
 #: data/workbench.json:tiers[2].name
 msgid "Workbench Mk III: Research Desk"
 msgstr "工作台 Mk III：研究桌"
 
 #: data/workbench.json:tiers[2].desc
-msgid "Adds a research desk. Study what you dig up to unlock machines and seeds."
-msgstr "加装研究桌。研究你挖出的东西，解锁机器和种子。"
+msgid "Adds a research desk. Study what you dig up and learn to build new machines."
+msgstr "加装研究桌。研究你挖出的东西，学会建造新机器。"
 
 #: data/workbench.json:tiers[3].name
 msgid "Workbench Mk IV: Request Board"
 msgstr "工作台 Mk IV：委托板"
 
 #: data/workbench.json:tiers[3].desc
-msgid "Adds a request board. Take on jobs for tokens and rare parts."
-msgstr "加装委托板。接下委托，赚取代币和稀有零件。"
+msgid "Adds a request board. Do small jobs for rare parts."
+msgstr "加装委托板。做些小活，换取稀有零件。"
 
 #: data/wren_lines.json:wake
 msgid "Lumi. There you are."
@@ -15354,8 +15354,8 @@ msgid "Clear now. As if you were still up here in the dome."
 msgstr "现在很清楚。就像你还在上面的圆顶里一样。"
 
 #: data/wren_lines.json:robot_built
-msgid "One of the old cleaners, working again. I had stopped hoping to see that."
-msgstr "一台旧的清洁机器人，又开始干活了。我本来已经不指望能看到了。"
+msgid "A robot at work again. I had stopped hoping to see that."
+msgstr "又有机器人在干活了。我本来已经不指望能看到了。"
 
 #: data/wren_lines.json:robot_built
 msgid "A robot at work down there. The first in three hundred years."
@@ -15374,7 +15374,7 @@ msgid "{robot} is at work. The Settlers would know that sound."
 msgstr "{robot} 在干活了。定居者会认得这个声音。"
 
 #: data/wren_lines.json:robot_built
-msgid "You are building a crew, Lumi. You won't be alone down there much longer."
+msgid "You are building a crew, Lumi. You will not be alone down there for long."
 msgstr "你在组建一支队伍，Lumi。你在下面不会孤单太久了。"
 
 #: data/wren_lines.json:globe
@@ -15382,8 +15382,8 @@ msgid "That is Verdance. All of it."
 msgstr "那就是 Verdance。全部都是。"
 
 #: data/wren_lines.json:globe
-msgid "The whole planet. Blue is water. The rest is waiting for you."
-msgstr "整个星球。蓝色是水。其余的在等你。"
+msgid "The whole planet. I knew every coast of it once."
+msgstr "整个星球。我曾经熟悉它的每一段海岸。"
 
 #: data/wren_lines.json:globe
 msgid "I have looked at this map every day for three hundred years. Today a part of it changed."
@@ -15402,7 +15402,7 @@ msgid "Parts hide in old electronics, and under the ground. Your detector beeps 
 msgstr "零件藏在旧电器里，也藏在地下。附近有零件时，你的探测器会响。"
 
 #: data/wren_lines.json:night
-msgid "Night on your side. I'm still here."
+msgid "Night on your side. I am still here."
 msgstr "你那边是夜里了。我还在这儿。"
 
 #: data/wren_lines.json:night
@@ -15434,12 +15434,12 @@ msgid "Music. I know that song."
 msgstr "音乐。这首歌我认得。"
 
 #: data/wren_lines.json:egg_jukebox
-msgid "The jukebox. It plays when someone works nearby. The diner cook put it on every night at closing."
-msgstr "点唱机。附近有人干活，它就会响。餐馆的厨师每晚关门时都放它。"
+msgid "The diner jukebox. The cook played this one every night at closing."
+msgstr "餐馆的点唱机。厨师每晚关门时都放这一首。"
 
 #: data/wren_lines.json:egg_jukebox
-msgid "Music on the ground again. Keep working, {name}. It plays as long as you do."
-msgstr "地面上又有音乐了。继续干吧，{name}。你不停，它就不停。"
+msgid "Music on the ground again, {name}. The cook would have turned it up."
+msgstr "地面上又有音乐了，{name}。那位厨师一定会把音量调大。"
 
 #: data/wren_lines.json:egg_mural
 msgid "Those robots on the wall. I knew them."
@@ -15474,8 +15474,8 @@ msgid "Class 4B. They thought the robots would be done by now. We are late. We a
 msgstr "四年级 B 班。他们以为到这时候机器人早就干完了。我们来晚了。我们正在来。"
 
 #: data/wren_lines.json:egg_time_capsule
-msgid "They wanted gardens on every roof. Let's give them that."
-msgstr "他们想要每个屋顶上都有花园。我们给他们吧。"
+msgid "They wanted gardens on every roof. Two of the roofs have moss on them already."
+msgstr "他们想让每个屋顶上都有花园。已经有两个屋顶长出青苔了。"
 
 #: data/wren_lines.json:egg_arcade
 msgid "An old game machine. It still turns on."
@@ -15546,8 +15546,8 @@ msgid "Every plinth is full. Whoever comes next will know who lived here, and wh
 msgstr "每个展台都摆满了。以后来的人会知道谁在这里生活过，他们爱过什么。"
 
 #: data/wren_lines.json:museum_complete
-msgid "You didn't only clean this world, {name}. You remembered it."
-msgstr "你不只是打扫了这个世界，{name}。你记住了它。"
+msgid "The Settlers left in a hurry, {name}. Their things are in order now."
+msgstr "定居者走得很匆忙，{name}。现在他们的东西都收拾好了。"
 
 #: data/wren_lines.json:egg_tv
 msgid "The last broadcast. 'We will be back.'"
@@ -15562,8 +15562,8 @@ msgid "'We will be back.' They meant it. I still have the passenger list."
 msgstr "“我们会回来的。”他们是真心的。乘客名单我还留着。"
 
 #: data/wren_lines.json:egg_snail
-msgid "Small. Slow. Alive."
-msgstr "小小的。慢慢的。活的。"
+msgid "A snail. Alive."
+msgstr "一只蜗牛。活的。"
 
 #: data/wren_lines.json:egg_snail
 msgid "A snail. A living snail, {name}. The first animal I have seen down there in a very long time."
@@ -15682,8 +15682,8 @@ msgid "Three hundred years, and it still has its ribbon."
 msgstr "三百年了，丝带还在它身上。"
 
 #: data/wren_lines.json:egg_night_shift
-msgid "A signal. From above?"
-msgstr "一个信号。从上面来的？"
+msgid "A signal. From above."
+msgstr "一个信号。从上面来的。"
 
 #: data/wren_lines.json:egg_night_shift
 msgid "A crew on the moon, still sweeping. I did not know anyone else was still working."
@@ -15702,8 +15702,8 @@ msgid "'Do not fix the rust.' I agree with the builders."
 msgstr "“不要修掉锈迹。”我同意建造者的话。"
 
 #: data/wren_lines.json:egg_builders_notes
-msgid "Whoever built all this cared about it. You can tell."
-msgstr "建造这一切的人很在乎它。看得出来。"
+msgid "Whoever built all this meant it to last. It nearly did."
+msgstr "建造这一切的人，想让它长久留存。它也差一点做到了。"
 
 #: data/wren_lines.json:egg_scarecrow
 msgid "A guard in the field."
@@ -15738,8 +15738,8 @@ msgid "Somebody fined that car for parking. The fine has grown for three hundred
 msgstr "有人给那辆车开了停车罚单。罚款涨了三百年。"
 
 #: data/wren_lines.json:egg_parking
-msgid "That car is not going anywhere. It would make a good planter."
-msgstr "那辆车哪儿也去不了了。它可以做个好花盆。"
+msgid "That car is not going anywhere. There is grass coming up through the floor."
+msgstr "那辆车哪儿也去不了了。草正从车底板钻出来。"
 
 #: data/wren_lines.json:egg_cairn
 msgid "Stones, stacked. A path."
@@ -15762,8 +15762,8 @@ msgid "A campfire. I can see it from up here. One small warm point."
 msgstr "一堆篝火。我在上面看得见。一个小小的暖点。"
 
 #: data/wren_lines.json:egg_campfire
-msgid "Sit by the fire a while, {name}. You have earned it."
-msgstr "在火边坐一会儿吧，{name}。这是你应得的。"
+msgid "Sit by the fire a while, {name}. The trash will still be there in the morning."
+msgstr "在火边坐一会儿吧，{name}。垃圾明天早上还在那儿。"
 
 #: data/wren_lines.json:egg_back_in_five
 msgid "'Back in five.'"
@@ -15778,23 +15778,23 @@ msgid "They did not come back in five minutes. We came back in the end. That cou
 msgstr "他们没有在五分钟后回来。最后是我们回来了。这也算数。"
 
 #: data/wren_lines.json:ark_wave
-msgid "...seed ark... wave... complete..."
-msgstr "……种子方舟……一波……完成……"
+msgid "...more green..."
+msgstr "……更多绿色……"
 
 #: data/wren_lines.json:ark_wave
-msgid "Seed Ark wave done. The Cradle is already loading the next one. More seeds, more green. More light for your core."
-msgstr "种子方舟这一波完成了。Cradle号已经在装载下一波了。更多种子，更多绿色。给你的核心更多光。"
+msgid "More green across the planet. I did not ask it to grow. It grew anyway."
+msgstr "星球上又多了一片绿。我没有叫它长。它还是长了。"
 
 #: data/wren_lines.json:ark_wave
-msgid "Another wave planted across the planet. The Cradle hums a little louder each time."
-msgstr "又一波种遍了星球。Cradle号每次都哼得更响一点。"
+msgid "Another stretch of green on the map. The Cradle hums a little louder each time."
+msgstr "地图上又多了一片绿。Cradle号每次都哼得更响一点。"
 
 #: data/wren_lines.json:ark_wave
-msgid "Wave after wave. We're not finishing a job any more, {name}. We're tending a garden."
-msgstr "一波接一波。我们已经不是在完成一项工作了，{name}。我们是在照料一座花园。"
+msgid "Grass where the trash was, {name}. I keep checking the map to be sure."
+msgstr "原来堆垃圾的地方长出了草，{name}。我一直在看地图确认。"
 
 #: data/wren_lines.json:biome_arrival
-msgid "New ground. I don't know this place."
+msgid "New ground. I do not know this place."
 msgstr "新的土地。我不认识这里。"
 
 #: data/wren_lines.json:biome_arrival
@@ -15802,12 +15802,12 @@ msgid "This is the wild. No streets, no buildings. Only the land, and what was l
 msgstr "这里是荒野。没有街道，没有建筑。只有土地，和留在上面的东西。"
 
 #: data/wren_lines.json:biome_arrival
-msgid "Open country. No streets, no walls. The same work."
-msgstr "开阔的原野。没有街道，没有墙。同样的工作。"
+msgid "Open country. The trash got out here too."
+msgstr "开阔的原野。垃圾也跑到这里来了。"
 
 #: data/wren_lines.json:biome_arrival
-msgid "Every part of Verdance has its own colours under the trash. Let's see what these are."
-msgstr "Verdance 的每个地方，在垃圾下都有自己的颜色。我们来看看这里是什么颜色。"
+msgid "Every part of Verdance has its own colours under the trash. I would like to see these."
+msgstr "Verdance 的每个地方，在垃圾下都有自己的颜色。我想看看这里的颜色。"
 
 #: data/wren_lines.json:outpost_repaired
 msgid "A light came on, far out. That was you."
@@ -15822,124 +15822,124 @@ msgid "An outpost is lit again. I watched those lights go out, one by one."
 msgstr "一座前哨站又亮了。我看着那些灯一盏一盏熄灭。"
 
 #: data/wren_lines.json:outpost_repaired
-msgid "Every outpost you repair brings the far ground closer."
-msgstr "你每修好一座前哨站，远处的土地就近了一些。"
+msgid "Another light on the far ground. I can count them from here."
+msgstr "远方的土地上又亮起一盏灯。我在这里能数得清。"
 
 #: data/wren_lines.json:outpost_upgraded
-msgid "The outpost is stronger now."
-msgstr "前哨站更强了。"
+msgid "The outpost is bigger now."
+msgstr "前哨站变大了。"
 
 #: data/wren_lines.json:outpost_upgraded
-msgid "The outpost is upgraded. Bales weigh in for more there."
-msgstr "前哨站升级了。捆包在那里称出来更值钱。"
+msgid "The outpost pays more for bales now."
+msgstr "现在前哨站收捆包给的价更高了。"
 
 #: data/wren_lines.json:outpost_upgraded
 msgid "That outpost is growing into a small base. Good."
 msgstr "那座前哨站正在长成一座小基地。很好。"
 
 #: data/wren_lines.json:frontier_dust_flats
-msgid "...hot... so much sand... Lumi?"
-msgstr "……好热……好多沙子……Lumi？"
+msgid "...so much sand..."
+msgstr "……好多沙子……"
 
 #: data/wren_lines.json:frontier_dust_flats
 msgid "The Dust Flats. That glitter on the horizon is a solar farm, or what is left of it. Mind the wind, Lumi. It moves things."
 msgstr "尘土平原。地平线上那片闪光是一座太阳能电站，或者说是它剩下的部分。小心风，Lumi。它会把东西吹走。"
 
 #: data/wren_lines.json:frontier_dust_flats
-msgid "Sand to the edge of the world. There used to be a whole power grid out here. The well is dry, so the Drips will need tanks."
-msgstr "沙子一直延伸到世界尽头。这里曾经有一整张电网。井已经干了，所以 Drip 需要水箱。"
+msgid "Sand to the edge of the world. There used to be a whole power grid out here."
+msgstr "沙子一直延伸到世界尽头。这里曾经有一整张电网。"
 
 #: data/wren_lines.json:frontier_dust_flats
-msgid "The Dust Flats. I remember the photos: blue panels to the horizon, humming. We can do that again. Plant windbreaks first."
-msgstr "尘土平原。我记得那些照片：蓝色的面板一直铺到地平线，嗡嗡作响。我们可以再做到。先种防风林。"
+msgid "The Dust Flats. I remember the photos: blue panels to the horizon, humming. Somebody kept them clean once."
+msgstr "尘土平原。我记得那些照片：蓝色的面板一直铺到地平线，嗡嗡作响。曾经有人把它们擦得干干净净。"
 
 #: data/wren_lines.json:frontier_frozen_port
-msgid "...cold... ice on the lens..."
-msgstr "……好冷……镜头上结冰了……"
+msgid "...ice on the lens..."
+msgstr "……镜头上结冰了……"
 
 #: data/wren_lines.json:frontier_frozen_port
-msgid "The Frozen Port. Everything is locked in ice, junk included. Your beam can melt it, slowly. Heaters do it properly."
-msgstr "冰封港口。一切都被锁在冰里，废料也是。你的光束能融化它，很慢。加热器才是正经办法。"
+msgid "The Frozen Port. Everything is locked in ice, the trash too. Your beam can melt it, slowly. Heaters do it properly."
+msgstr "冰封港口。一切都被锁在冰里，垃圾也是。你的光束能融化它，只是很慢。加热器才是正经办法。"
 
 #: data/wren_lines.json:frontier_frozen_port
 msgid "A harbour frozen in mid-shift. The cranes still have containers hanging off them. Bring heaters, Lumi."
 msgstr "一座在班次中途冻住的港口。起重机上还挂着集装箱。带上加热器，Lumi。"
 
 #: data/wren_lines.json:frontier_frozen_port
-msgid "The Frozen Port. Ships came in here every hour once. Thaw it, and the plants will need a greenhouse, or very stubborn seeds."
-msgstr "冰封港口。以前每小时都有船进港。把它解冻，植物还需要温室，或者非常倔强的种子。"
+msgid "The Frozen Port. Ships came in here every hour once. Somebody rang a bell for each one."
+msgstr "冰封港口。以前每小时都有船进港。每来一艘，都有人敲一次钟。"
 
 #: data/wren_lines.json:frontier_sunken_city
-msgid "...water... everywhere... rooftops?"
-msgstr "……水……到处都是……屋顶？"
+msgid "...rooftops..."
+msgstr "……屋顶……"
 
 #: data/wren_lines.json:frontier_sunken_city
-msgid "The Sunken City. That's the old downtown under there. Skimmers first: clean the water and the old pumps can run again."
-msgstr "沉没之城。下面就是老市中心。先派 Skimmer：把水清干净，老水泵就能重新运转。"
+msgid "The Sunken City. That is the old downtown under there. Clean the water and the old pumps can run again."
+msgstr "沉没之城。下面就是老市中心。把水清干净，老水泵就能重新运转。"
 
 #: data/wren_lines.json:frontier_sunken_city
 msgid "A whole city under the waterline. Rooftops like stepping stones. Clear the drains, and the streets will come back up."
 msgstr "一整座城市沉在水面之下。屋顶像踏脚石一样。清通排水口，街道就会重新浮现。"
 
 #: data/wren_lines.json:frontier_sunken_city
-msgid "The Sunken City. I had friends in those towers. Their names are in my archive. Let's bring the streets back up for them."
-msgstr "沉没之城。我在那些高楼里有朋友。他们的名字在我的档案里。为了他们，把街道找回来吧。"
+msgid "The Sunken City. I had friends in those towers. Their names are in my archive. I would like them to have their streets back."
+msgstr "沉没之城。我在那些高楼里有朋友。他们的名字在我的档案里。我希望他们能找回自己的街道。"
 
 #: data/wren_lines.json:frontier_cradle_returns
-msgid "...Cradle... signal... strong..."
-msgstr "……Cradle号……信号……很强……"
+msgid "...the Cradle..."
+msgstr "……Cradle号……"
 
 #: data/wren_lines.json:frontier_cradle_returns
-msgid "This is where the Cradle left from. The launch city. The ground crews kept the towers shining. Only the landing field is buried."
-msgstr "Cradle号就是从这里出发的。发射之城。地勤人员一直让高塔闪闪发亮。只有着陆场被掩埋了。"
+msgid "This is where the Cradle left from. The ground crews kept the towers shining. Only the landing field is buried."
+msgstr "Cradle号就是从这里出发的。地勤人员一直让高塔闪闪发亮。只有着陆场被掩埋了。"
 
 #: data/wren_lines.json:frontier_cradle_returns
-msgid "Cradle Returns. If we clean and green that pad, the ark can land. I mean really land. Here."
-msgstr "Cradle号归来。如果我们把那个平台清理干净、种上绿色，方舟就能降落了。我是说真正地降落。就在这里。"
+msgid "If that pad is clean and green again, the Cradle can land. Really land. Here."
+msgstr "如果那个平台重新变得干净、变绿，Cradle号就能降落了。真正地降落。就在这里。"
 
 #: data/wren_lines.json:frontier_cradle_returns
-msgid "Lumi. This is the launch field. I watched it from orbit the night we left. Clean the pad, plant it, keep it alive. Then we call them home."
-msgstr "Lumi。这就是发射场。我们离开的那晚，我从轨道上看着它。清理平台，种上植物，让它活着。然后我们就召唤他们回家。"
+msgid "Lumi. This is the launch field. I watched it from orbit the night we left. Clean the pad and let it grow over. Then we call them home."
+msgstr "Lumi。这就是发射场。我们离开的那晚，我从轨道上看着它。把平台清理干净，让草长满它。然后我们就叫他们回家。"
 
 #: data/wren_lines.json:sandstorm_warn
-msgid "...wind... coming..."
-msgstr "……风……要来了……"
+msgid "...wind..."
+msgstr "……风……"
 
 #: data/wren_lines.json:sandstorm_warn
 msgid "Sandstorm on the horizon. Anything clean and bare out there is going to get buried again."
 msgstr "沙暴将至。外面所有干净又裸露的地方都会再次被掩埋。"
 
 #: data/wren_lines.json:sandstorm_warn
-msgid "Wind's rising. Planted hexes hold, and Sustained ones shelter their neighbours. The rest, well."
-msgstr "风越来越大了。种了植物的六角格能挺住，稳定的还能庇护邻格。其余的嘛，就那样了。"
+msgid "The wind is rising. Green ground holds. Bare ground may not."
+msgstr "风越来越大了。绿色的土地能挺住。光秃秃的土地就未必了。"
 
 #: data/wren_lines.json:sandstorm_warn
-msgid "Storm front from the flats. Get the robots home or keep sweeping, your choice. The hedges will hold."
-msgstr "平原上来的风暴前锋。让机器人回家，或者继续清扫，你来决定。树篱会挺住的。"
+msgid "Storm front from the flats. The hedges will hold. I would keep the robots close."
+msgstr "平原上来了风暴前锋。树篱能挺住。要是我，会让机器人待在近处。"
 
 #: data/wren_lines.json:sandstorm_over
-msgid "...quiet... again..."
-msgstr "……又……安静了……"
+msgid "...quiet again..."
+msgstr "……又安静了……"
 
 #: data/wren_lines.json:sandstorm_over
-msgid "Storm's past. It dropped junk on {n} hexes. The sheltered ones came through clean."
-msgstr "沙暴过去了。它往 {n} 个六角格上倒了废料。有庇护的那些安然无恙。"
+msgid "The storm has passed. It dropped trash on {n} hexes. The sheltered ones came through clean."
+msgstr "风暴过去了。它往 {n} 个六角格上倒了垃圾。有遮挡的那些还是干干净净。"
 
 #: data/wren_lines.json:sandstorm_over
-msgid "There. The wind gave some of it back. Plant a windbreak and it won't next time."
-msgstr "好了。风把一些废料吹回来了。种一道防风林，下次就不会了。"
+msgid "There. The wind gave some of it back. The green hexes held."
+msgstr "好了。风把一些垃圾吹回来了。绿色的六角格挺住了。"
 
 #: data/wren_lines.json:sandstorm_over
-msgid "Storm over. Every Sustained hex out there is a wall now. Good walls."
-msgstr "沙暴结束。外面每一个稳定的六角格现在都是一堵墙。好墙。"
+msgid "Storm over. The green hexes stood like walls."
+msgstr "风暴结束了。绿色的六角格像墙一样立着。"
 
 #: data/wren_lines.json:thaw_first
-msgid "...melting... good..."
-msgstr "……在融化……很好……"
+msgid "...melting..."
+msgstr "……在融化……"
 
 #: data/wren_lines.json:thaw_first
-msgid "There, the ice let go. The junk underneath is just junk again. Scoop away."
-msgstr "好了，冰松开了。下面的废料又只是废料了。铲吧。"
+msgid "There. The ice let go. The trash under it is only trash again."
+msgstr "好了。冰松开了。下面的垃圾又只是垃圾了。"
 
 #: data/wren_lines.json:thaw_first
 msgid "First hex thawed. A heater keeps warming the hexes around it, too."
@@ -15950,284 +15950,284 @@ msgid "Thawed. The ground underneath has been waiting three hundred years for th
 msgstr "解冻了。下面的土地为此等了三百年。"
 
 #: data/wren_lines.json:greenhouse_built
-msgid "...glass... warm..."
-msgstr "……玻璃……温暖……"
+msgid "...warm glass..."
+msgstr "……温暖的玻璃……"
 
 #: data/wren_lines.json:greenhouse_built
 msgid "A greenhouse. Inside it, anything grows. Even here."
 msgstr "一座温室。在里面，什么都能长。连这里都行。"
 
 #: data/wren_lines.json:greenhouse_built
-msgid "Glass, a frame and a little heat. That's all a garden needs, apparently."
-msgstr "玻璃、一个框架，加一点热量。看来花园需要的就只有这些。"
+msgid "Glass and a little heat. Apparently that is all a garden needs."
+msgstr "玻璃，加一点热量。看来花园需要的就只有这些。"
 
 #: data/wren_lines.json:greenhouse_built
 msgid "A greenhouse on the Frozen Port. The Cradle had nine of them. I used to visit the tomatoes."
 msgstr "冰封港口的一座温室。Cradle号上有九座。我以前常去看番茄。"
 
 #: data/wren_lines.json:drain_stage
-msgid "...pumps... running..."
-msgstr "……水泵……运转中……"
+msgid "...pumps running..."
+msgstr "……水泵在转……"
 
 #: data/wren_lines.json:drain_stage
-msgid "The pumps are running! The water's going down. Look, a street."
-msgstr "水泵转起来了！水位在下降。看，一条街。"
+msgid "The pumps are running. The water is going down. Look, a street."
+msgstr "水泵转起来了。水位在下降。看，一条街。"
 
 #: data/wren_lines.json:drain_stage
-msgid "Water level dropped. There's a whole ring of streets out there now, and a lot of stranded junk on them."
-msgstr "水位下降了。外面现在露出一整圈街道，上面有很多搁浅的废料。"
+msgid "The water dropped. There is a whole ring of streets out there now, and a lot of trash on them."
+msgstr "水位下降了。外面现在露出一整圈街道，上面有很多垃圾。"
 
 #: data/wren_lines.json:drain_stage
 msgid "The pumps remember how. Another ring of the city is back above water. I can see the old tram lines."
 msgstr "水泵还记得怎么干活。城市又一圈露出了水面。我能看到旧电车轨道了。"
 
 #: data/wren_lines.json:cradle_pad
-msgid "...pad... lights..."
-msgstr "……平台……灯光……"
+msgid "...pad lights..."
+msgstr "……平台的灯……"
 
 #: data/wren_lines.json:cradle_pad
-msgid "The landing pad is clean. Now it needs to be alive. Plant it and keep it Sustained."
-msgstr "着陆平台干净了。现在它需要焕发生机。种上植物，让它保持稳定。"
+msgid "The landing pad is clean. Give it time and it will green over."
+msgstr "着陆平台干净了。给它一些时间，它会长满绿色。"
 
 #: data/wren_lines.json:cradle_pad
-msgid "Pad's clear. The ark won't land on bare concrete, though. It wants green under it."
-msgstr "平台清空了。不过方舟不会降落在光秃秃的水泥上。它想要下面有绿色。"
+msgid "The pad is clear. The Cradle will not land on bare concrete. It wants green under it."
+msgstr "平台清空了。Cradle号不会降落在光秃秃的水泥上。它想要下面有绿色。"
 
 #: data/wren_lines.json:cradle_pad
-msgid "The pad lights are on. The Cradle can see them from orbit. It's watching, Lumi."
-msgstr "平台的灯亮了。Cradle号在轨道上能看见。它在看着，Lumi。"
+msgid "The pad lights are on, Lumi. I can see them from orbit."
+msgstr "平台的灯亮了，Lumi。我在轨道上能看见。"
 
 #: data/wren_lines.json:cradle_complete
-msgid "...Cradle... coming... home..."
-msgstr "……Cradle号……要……回家了……"
+msgid "...coming home..."
+msgstr "……要回家了……"
 
 #: data/wren_lines.json:cradle_complete
-msgid "Lumi. The beacon is lit. The Cradle has answered. It's coming home."
-msgstr "Lumi。信标亮了。Cradle号回应了。它要回家了。"
+msgid "Lumi. The pad is lit. The Cradle is coming home."
+msgstr "Lumi。平台亮了。Cradle号要回家了。"
 
 #: data/wren_lines.json:cradle_complete
-msgid "Pad green, district thriving, beacon lit. Ark Cradle, you are clear to land. I have waited a long time to say that."
-msgstr "平台绿了，街区繁茂，信标点亮。方舟 Cradle号，准许降落。这句话我等了好久好久。"
+msgid "Cradle, you are clear to land. I have waited a long time to say that."
+msgstr "Cradle号，准许降落。这句话我等了很久。"
 
 #: data/wren_lines.json:cradle_complete
-msgid "Lumi. The Cradle is coming home. Because of you. Small, blue, stubborn you."
-msgstr "Lumi。Cradle号要回家了。因为你。小小的、蓝色的、倔强的你。"
+msgid "Lumi. We are coming home. I will wake the crew myself."
+msgstr "Lumi。我们要回家了。我会亲自叫醒船员。"
 
 #: data/wren_lines.json:core_25
-msgid "...relay locking... Lumi? Lumi, I can hear you. Properly."
-msgstr "……中继锁定中……Lumi？Lumi，我能听见你了。清清楚楚。"
+msgid "...Lumi? I can hear you..."
+msgstr "……Lumi？我能听见你了……"
 
 #: data/wren_lines.json:core_25
-msgid "Quarter charge. The relay finally stopped crackling. Hello, properly this time."
-msgstr "充了四分之一。中继终于不再噼啪响了。你好，这次是真的好好打招呼了。"
+msgid "A quarter charged. The line has stopped crackling. Hello, properly this time."
+msgstr "充了四分之一。线路不再噼啪响了。你好，这次是正式的。"
 
 #: data/wren_lines.json:core_25
 msgid "A quarter full. I can hear you humming again."
 msgstr "四分之一满了。我又能听见你哼歌了。"
 
 #: data/wren_lines.json:core_50
-msgid "...brighter... you're brighter..."
-msgstr "……更亮了……你更亮了……"
+msgid "...you are brighter..."
+msgstr "……你更亮了……"
 
 #: data/wren_lines.json:core_50
-msgid "Half charged. You're glowing, Lumi. Properly glowing."
-msgstr "充了一半。你在发光，Lumi。真正地发光。"
+msgid "Half charged. You are glowing, Lumi."
+msgstr "充了一半。你在发光，Lumi。"
 
 #: data/wren_lines.json:core_50
-msgid "Half full. The ark's sensors flagged you as a new star. I didn't correct them."
-msgstr "一半满了。方舟的传感器把你标记成了一颗新星。我没有纠正它们。"
+msgid "Half full. The Cradle's sensors logged you as a new star. I did not correct them."
+msgstr "一半满了。Cradle号的传感器把你记录成了一颗新星。我没有纠正它们。"
 
 #: data/wren_lines.json:core_75
-msgid "...look up... tonight... look up..."
-msgstr "……今晚……抬头看……抬头看……"
+msgid "...look up tonight..."
+msgstr "……今晚抬头看……"
 
 #: data/wren_lines.json:core_75
-msgid "Look up tonight. The steady light, west to east. That's us. We're coming."
-msgstr "今晚抬头看看。那道平稳的光，从西到东。那是我们。我们来了。"
+msgid "Look up tonight. The steady light, moving west to east. That is us."
+msgstr "今晚抬头看看。那道平稳的光，从西向东移动。那就是我们。"
 
 #: data/wren_lines.json:core_75
-msgid "The Cradle is close enough to see now. Every night, a little closer."
+msgid "The Cradle is close enough to see now. A bit closer every night."
 msgstr "Cradle号已经近得能看见了。每晚都更近一点。"
 
 #: data/wren_lines.json:low_core
-msgid "...you're dim... find green... any green..."
-msgstr "……你很暗……找绿色……任何绿色……"
+msgid "...find green..."
+msgstr "……找绿色……"
 
 #: data/wren_lines.json:low_core
-msgid "Your core's low. Plant something, Lumi. Anything. Green light is green light."
-msgstr "你的核心电量低。种点东西，Lumi。什么都行。绿光就是绿光。"
+msgid "Your core is low, Lumi. Stay near the green for a while."
+msgstr "你的核心电量低了，Lumi。在绿色旁边待一会儿吧。"
 
 #: data/wren_lines.json:low_core
-msgid "Running a little dim. A few blooms will fix that."
-msgstr "有点暗了。开几朵花就好了。"
+msgid "You are running dim. Sit in the green a while."
+msgstr "你的光变暗了。在绿地里坐一会儿吧。"
 
 #: data/wren_lines.json:egg_sand_piano
-msgid "...music... out here?..."
-msgstr "……音乐……在这种地方？……"
+msgid "...music, out here..."
+msgstr "……这种地方，有音乐……"
 
 #: data/wren_lines.json:egg_sand_piano
-msgid "A piano. In the desert. I have so many questions and none of them will be answered."
-msgstr "一架钢琴。在沙漠里。我有好多问题，而且一个都不会有答案。"
+msgid "A piano, in the desert. Nobody will ever tell me how."
+msgstr "沙漠里有一架钢琴。永远不会有人告诉我这是怎么回事。"
 
 #: data/wren_lines.json:egg_sand_piano
-msgid "It's out of tune in a way that sounds deliberate now. Like the dunes learned a song."
-msgstr "它走调走得现在听起来像是故意的了。就像沙丘学会了一首歌。"
+msgid "It is out of tune in a way that sounds on purpose now. The sand has been playing it."
+msgstr "它走调走得现在听起来像是故意的了。一直是沙子在弹它。"
 
 #: data/wren_lines.json:egg_snow_bot
-msgid "...someone dressed it... for the cold..."
-msgstr "……有人给它穿上了……御寒的……"
+msgid "...it has a scarf..."
+msgstr "……它围着围巾……"
 
 #: data/wren_lines.json:egg_snow_bot
-msgid "They built snowmen around the old loaders for luck. I think it worked, a bit. It's still standing."
-msgstr "他们在旧装卸机外面堆雪人，图个好运。我觉得多少有点用。它还站着呢。"
+msgid "They built snowmen around the old loaders for luck. This one is still standing."
+msgstr "他们以前在旧装卸车外面堆雪人，图个好运。这一个还立着。"
 
 #: data/wren_lines.json:egg_snow_bot
 msgid "Every winter, a new scarf. Someone kept that up for a very long time."
 msgstr "每年冬天，一条新围巾。有人坚持了很久很久。"
 
 #: data/wren_lines.json:egg_bottle_message
-msgid "...a letter... from before the water..."
-msgstr "……一封信……来自大水之前……"
+msgid "...a letter in a bottle..."
+msgstr "……瓶子里的一封信……"
 
 #: data/wren_lines.json:egg_bottle_message
-msgid "Somebody stayed to remember where the streets were. We should plant where the bakery was."
-msgstr "有人留下来，记住街道原来在哪里。我们应该在原来面包店的地方种点东西。"
+msgid "Somebody stayed to remember where the streets were. The bakery was on the corner."
+msgstr "有人留了下来，好记住街道原来在哪里。面包店就在街角。"
 
 #: data/wren_lines.json:egg_bottle_message
 msgid "Red lever goes down, not up. Noted. Thank you, R."
 msgstr "红色拉杆往下拉，不是往上。记下了。谢谢你，R。"
 
 #: data/wren_lines.json:egg_welcome_home
-msgid "...welcome... home..."
-msgstr "……欢迎……回家……"
+msgid "...welcome home..."
+msgstr "……欢迎回家……"
 
 #: data/wren_lines.json:egg_welcome_home
-msgid "They kept repainting it. Three hundred years of 'welcome home' for a ship that hadn't come yet."
-msgstr "他们一遍又一遍地重新漆它。三百年的“欢迎回家”，献给一艘还没回来的船。"
+msgid "They kept repainting it. Three hundred years of 'welcome home' for a ship that had not come yet."
+msgstr "他们一遍又一遍地重新漆它。三百年的“欢迎回家”，献给一艘还没来的船。"
 
 #: data/wren_lines.json:egg_welcome_home
 msgid "We came, though. Tell them we came."
 msgstr "可我们回来了。告诉他们，我们回来了。"
 
 #: data/wren_lines.json:egg_crossword
-msgid "...a puzzle... one left..."
-msgstr "……一道谜题……还剩一个……"
+msgid "...one clue left..."
+msgstr "……还剩一条线索……"
 
 #: data/wren_lines.json:egg_crossword
-msgid "Five letters, what grows back if you let it. You got it on the first try."
-msgstr "一个字，只要你让它，它就会长回来。你一下就答对了。"
+msgid "Five letters: what grows back if you let it. You got it on the first try."
+msgstr "一个字：只要你让它，它就会长回来。你一下就答对了。"
 
 #: data/wren_lines.json:egg_crossword
 msgid "The last clue was the easy one. I think they left it for you."
 msgstr "最后一条线索是最简单的。我想他们是留给你的。"
 
 #: data/wren_lines.json:egg_hopscotch
-msgid "...hop... hop..."
-msgstr "……跳……跳……"
+msgid "...hopscotch..."
+msgstr "……跳房子……"
 
 #: data/wren_lines.json:egg_hopscotch
-msgid "One, two, three... I'm counting the hover bowl as a foot. Don't tell anyone."
-msgstr "一、二、三……悬浮底座我就算作一只脚了。别告诉别人。"
+msgid "One, two, three. I am counting the hover bowl as a foot. Do not tell anyone."
+msgstr "一、二、三。悬浮底座我就算作一只脚了。别告诉别人。"
 
 #: data/wren_lines.json:egg_hopscotch
 msgid "Square seven still has the pebble on it. Somebody was winning."
 msgstr "第七格上还放着那颗石子。当时有人快赢了。"
 
 #: data/wren_lines.json:egg_balloon
-msgid "...up... it went up..."
-msgstr "……上去了……它飞上去了……"
+msgid "...a red balloon..."
+msgstr "……一只红气球……"
 
 #: data/wren_lines.json:egg_balloon
-msgid "It's heading for the Cradle. I'll tell the bridge to watch for a red balloon."
-msgstr "它正朝 Cradle号飞去。我会让舰桥留意一只红气球。"
+msgid "It is heading my way. I will watch for a red balloon."
+msgstr "它正朝我这边飞来。我会留意一只红气球。"
 
 #: data/wren_lines.json:egg_balloon
 msgid "Three hundred years holding its breath. It earned the trip."
 msgstr "屏住呼吸三百年。这趟旅程是它应得的。"
 
 #: data/wren_lines.json:egg_mailbox
-msgid "...a letter... for you..."
-msgstr "……一封信……给你的……"
+msgid "...a letter..."
+msgstr "……一封信……"
 
 #: data/wren_lines.json:egg_mailbox
-msgid "'Please don't scoop the cat.' Excellent advice. Still valid."
-msgstr "“请不要把猫铲走。”非常好的建议。至今有效。"
+msgid "'Please don't scoop the cat.' Good advice. Still true."
+msgstr "“请不要把猫铲走。”好建议。至今有效。"
 
 #: data/wren_lines.json:egg_mailbox
-msgid "The blue door, the flower box, the tomato that counts as a flower. Let's find it."
-msgstr "蓝色的门，花箱，还有算作花的番茄。我们去找找吧。"
+msgid "The blue door, the flower box, the tomato that counts as a flower. I would like to see that house."
+msgstr "蓝色的门，花箱，还有算作花的番茄。我想看看那栋房子。"
 
 #: data/wren_lines.json:egg_bonsai
-msgid "...small... old... patient..."
-msgstr "……小小的……古老的……耐心的……"
+msgid "...a small tree..."
+msgstr "……一棵小树……"
 
 #: data/wren_lines.json:egg_bonsai
 msgid "Three hundred years old and thirty centimetres tall. It took its time. Good for it."
 msgstr "三百岁，三十厘米高。它慢慢来。挺好的。"
 
 #: data/wren_lines.json:egg_bonsai
-msgid "It looks like it's been expecting you. Trees are like that."
-msgstr "它看起来像是一直在等你。树就是这样。"
+msgid "It looks as if it expected you. Trees are like that."
+msgstr "它看起来像是在等你。树就是这样。"
 
 #: data/wren_lines.json:egg_listening_dish
-msgid "...a signal... faint..."
-msgstr "……一个信号……很微弱……"
+msgid "...a faint signal..."
+msgstr "……微弱的信号……"
 
 #: data/wren_lines.json:egg_listening_dish
-msgid "That tone. That's the Cradle's beacon. Somebody out here kept listening the whole time."
-msgstr "那个声音。那是 Cradle号的信标。外面有人一直在听，从没停过。"
+msgid "That tone is the Cradle's call sign. Somebody out here kept listening the whole time."
+msgstr "那个声音是 Cradle号的呼号。这里一直有人在听，从没停过。"
 
 #: data/wren_lines.json:egg_listening_dish
 msgid "'They said they'd call.' We did. Late, but we did."
 msgstr "“他们说过会打来的。”我们打来了。晚了点，但我们打来了。"
 
 #: data/wren_lines.json:egg_older_pod
-msgid "...another pod... older..."
-msgstr "……另一个舱……更古老……"
+msgid "...an older pod..."
+msgstr "……一个更古老的舱……"
 
 #: data/wren_lines.json:egg_older_pod
-msgid "SK-0. A seed-keeper before you. I didn't know there were any. The Cradle never told me."
-msgstr "SK-0。在你之前的一位种子守护者。我都不知道还有别的守护者。Cradle号从没告诉过我。"
+msgid "SK-0. A seed-keeper before you. I did not know there was one. Nobody told me."
+msgstr "SK-0。在你之前的一位种子守护者。我都不知道有过。没人告诉过我。"
 
 #: data/wren_lines.json:egg_older_pod
 msgid "'Start by the water.' Good advice, from someone who knew."
 msgstr "“从水边开始。”好建议，出自一个懂行的人。"
 
 #: data/wren_lines.json:egg_heirloom_tin
-msgid "...soil... from home..."
-msgstr "……泥土……来自家乡……"
+msgid "...soil from home..."
+msgstr "……家乡的泥土……"
 
 #: data/wren_lines.json:egg_heirloom_tin
-msgid "A bit of the first garden, already spilled on new ground. That's how it starts."
-msgstr "第一座花园的一点点，已经撒在新的土地上了。一切就是这样开始的。"
+msgid "A bit of the first garden, spilled on new ground. That is how it starts."
+msgstr "第一座花园的一点点，撒在了新的土地上。一切就是这样开始的。"
 
 #: data/wren_lines.json:egg_heirloom_tin
 msgid "Verdance soil on another world. The Settlers would have liked that."
 msgstr "Verdance 的泥土落在了另一个世界。定居者们一定会喜欢的。"
 
 #: data/wren_lines.json:cradle_mode
-msgid "...the vault... other worlds..."
-msgstr "……种子库……其他世界……"
+msgid "...other worlds..."
+msgstr "……别的世界……"
 
 #: data/wren_lines.json:cradle_mode
-msgid "The Cradle's seed vault has a lot more in it than one planet's worth. There are other worlds out here, Lumi. Ruined ones. Waiting."
-msgstr "Cradle号的种子库里装的，远不止一个星球的份。外面还有别的世界，Lumi。满目疮痍的世界。在等着。"
+msgid "There are other worlds out here, Lumi. The miners dug them out too, and left."
+msgstr "外面还有别的世界，Lumi。矿工们也把它们挖空，然后走了。"
 
 #: data/wren_lines.json:cradle_mode
-msgid "Heirlooms, a whole map of worlds. Verdance stays green; we just take what we learned somewhere new."
-msgstr "传家宝，一整张世界地图。Verdance 依然葱绿；我们只是把学到的带去别处。"
+msgid "Verdance will keep greening while you are gone. The robots will see to it."
+msgstr "你不在的时候，Verdance 会继续变绿。机器人会照看好它。"
 
 #: data/wren_lines.json:new_world
-msgid "...new ground... new junk..."
-msgstr "……新的土地……新的废料……"
+msgid "...new ground..."
+msgstr "……新的土地……"
 
 #: data/wren_lines.json:new_world
-msgid "New world, new sky. Same job. You're better at it than you were the first time."
-msgstr "新世界，新天空。还是老活儿。你比第一次干得更好了。"
+msgid "A new sky. The same job. You are better at it than you were the first time."
+msgstr "新的天空。还是那份活儿。你比第一次干得更好了。"
 
 #: data/wren_lines.json:new_world
-msgid "Look at that. Ruined, dusty, nobody's planted anything in centuries. You know what to do."
-msgstr "看看这里。满目疮痍，尘土飞扬，几百年都没人种过东西了。你知道该怎么做。"
+msgid "Dust and trash, and nobody here for centuries. You know where to start."
+msgstr "尘土和垃圾，几百年没有人来过。你知道该从哪儿开始。"
 
 #: data/wren_lines.json:garden_place
 msgid "That looks good there."
@@ -16238,68 +16238,68 @@ msgid "A place to sit. The Settlers would like that."
 msgstr "一个可以坐下的地方。定居者会喜欢的。"
 
 #: data/wren_lines.json:garden_place
-msgid "A bench, a lamp, a fountain. It looks like a place people would come back to."
-msgstr "一张长椅，一盏灯，一座喷泉。这里像一个人们会回来的地方。"
+msgid "A lamp by the path. It looks like a place people would come back to."
+msgstr "小路边有一盏灯。这里像一个人们会回来的地方。"
 
 #: data/wren_lines.json:home_arrive
-msgid "...new sky... two suns..."
-msgstr "……新的天空……两个太阳……"
+msgid "...two suns..."
+msgstr "……两个太阳……"
 
 #: data/wren_lines.json:home_arrive
 msgid "New planet, same two suns. The miners have been here too. You can smell the rust."
 msgstr "新的行星，还是那两颗太阳。矿工们也来过这里。闻得到铁锈味。"
 
 #: data/wren_lines.json:home_arrive
-msgid "Another world left for dead. It doesn't know about you yet. It's about to."
-msgstr "又一个被丢下等死的世界。它还不知道你。马上就知道了。"
+msgid "Another world left for dead. The miners did not even switch the lights off."
+msgstr "又一个被丢下等死的世界。矿工们连灯都没关。"
 
 #: data/wren_lines.json:home_half
-msgid "...signal... old one..."
-msgstr "……信号……很旧的……"
+msgid "...an old message..."
+msgstr "……一条旧消息……"
 
 #: data/wren_lines.json:home_half
-msgid "Picked up something old on the band. An old message. Want to read it?"
-msgstr "我在频段上收到了一些旧东西。一条旧消息。想读吗？"
+msgid "I picked up an old message on the band. It is yours if you want it."
+msgstr "我在频段上收到一条旧消息。你想要的话，就给你。"
 
 #: data/wren_lines.json:home_half
-msgid "Half-way here. Every time this place gets greener, its ghosts start talking. I've got another one for you."
-msgstr "这里过半了。每次这地方变绿一点，它的幽灵就开始说话。我又给你找到一个。"
+msgid "Half of it clean. The greener it gets, the more the old voices come through. Here is another."
+msgstr "已经清理了一半。这里越绿，旧日的声音就传来得越多。这里又有一条。"
 
 #: data/wren_lines.json:home_restored
-msgid "...green... all of it..."
-msgstr "……绿色……全部……"
+msgid "...all of it green..."
+msgstr "……全都绿了……"
 
 #: data/wren_lines.json:home_restored
-msgid "That's the whole planet breathing again. The Cradle will have seen that from orbit."
-msgstr "整个星球又开始呼吸了。Cradle 号在轨道上一定看见了。"
+msgid "The whole planet is green again. I watched it happen from orbit."
+msgstr "整个星球又绿了。我在轨道上看着它变绿。"
 
 #: data/wren_lines.json:home_restored
-msgid "Another world alive. I logged it for the Cradle: 'Planet restored. Robot insufferably pleased with itself.' Accurate?"
-msgstr "又一个世界活过来了。我给 Cradle 号记了一笔：“星球已恢复。机器人得意得让人受不了。”准确吗？"
+msgid "Another world green. I wrote it in the log, and then I read it twice."
+msgstr "又一个世界绿了。我把它写进日志，然后读了两遍。"
 
 #: data/wren_lines.json:home_system_done
-msgid "...five... five..."
-msgstr "……五个……五个……"
+msgid "...all five..."
+msgstr "……五个都……"
 
 #: data/wren_lines.json:home_system_done
-msgid "Five worlds. All of them green. Lumi, I think the charter's met. Let's go home."
-msgstr "五个世界。全都绿了。Lumi，我觉得宪章已经满足了。我们回家吧。"
+msgid "Five worlds, all of them green. Lumi, I think we can go home."
+msgstr "五个世界，全都绿了。Lumi，我想我们可以回家了。"
 
 #: data/wren_lines.json:home_system_done
-msgid "Every world around both suns, alive. Back to Verdance. Build the big one. It's time."
-msgstr "两个太阳周围的每个世界都活过来了。回 Verdance 去。造那个大家伙。是时候了。"
+msgid "Every world around both suns, green. Back to Verdance, Lumi. It is time to build the big one."
+msgstr "两颗太阳周围的每个世界，都绿了。回 Verdance 去吧，Lumi。是时候造那个大家伙了。"
 
 #: data/wren_lines.json:home_rocket
-msgid "...big... very big..."
-msgstr "……好大……非常大……"
+msgid "...very big..."
+msgstr "……非常大……"
 
 #: data/wren_lines.json:home_rocket
-msgid "That is the biggest rocket I've ever seen, and I've seen the inside of a cargo pod at re-entry."
-msgstr "这是我见过的最大的火箭，而我可是见过再入大气层时货运舱里面的样子。"
+msgid "That is the biggest rocket I have ever seen. I have seen a great many rockets."
+msgstr "这是我见过的最大的火箭。我见过非常多的火箭。"
 
 #: data/wren_lines.json:home_rocket
-msgid "The Homeward rocket. Made from all five worlds. Plant the last seed, Lumi, and then we fly."
-msgstr "归乡火箭。用全部五个世界造成。种下最后一颗种子，Lumi，然后我们就出发。"
+msgid "The Homeward rocket. Built from all five worlds. When you are ready, Lumi, we fly."
+msgstr "归乡火箭。用全部五个世界造成。你准备好了，Lumi，我们就出发。"
 
 #: data/wren_lines.json:home_last_seed
 msgid "...last one..."
@@ -16310,16 +16310,16 @@ msgid "Last seed. Yellow fence and everything. Class 4B would approve."
 msgstr "最后一颗种子。连黄色栅栏都有。4B 班一定会点头的。"
 
 #: data/wren_lines.json:home_last_seed
-msgid "There. The last seed, in the ground where the Cradle left from. Now it's our turn to leave, and come back properly."
-msgstr "好了。最后一颗种子，种在 Cradle 号出发的土地上。现在轮到我们出发，然后好好地回来。"
+msgid "There. The last seed, in the ground where the Cradle left from. Now we leave, and come back properly."
+msgstr "好了。最后一颗种子，落在 Cradle号出发的那片土地上。现在我们出发，然后好好地回来。"
 
 #: data/wren_lines.json:world_ice_moon_arrival
-msgid "An ice moon. The miners kept their cold storage out here. Cold keeps things, {name}. Even old secrets."
-msgstr "一颗冰卫星。矿工们把冷库设在这里。寒冷能保存东西，{name}。连旧秘密也是。"
+msgid "An ice moon. The miners kept their cold storage out here. Cold keeps things, {name}. Their trash, mostly."
+msgstr "一颗冰卫星。矿工们把冷库设在这里。寒冷能保存东西，{name}。保存下来的大多是他们的垃圾。"
 
 #: data/wren_lines.json:world_ice_moon_arrival
-msgid "Everything froze where they dropped it. Even the junk looks like it's waiting for a refund."
-msgstr "一切都冻在了他们随手丢下的地方。连垃圾看起来都在等退款。"
+msgid "Everything froze where they dropped it. There is a coffee cup down there, still half full."
+msgstr "所有东西都冻在了他们丢下的地方。下面有一个咖啡杯，还剩半杯。"
 
 #: data/wren_lines.json:world_ice_moon_memory_1
 msgid "Old ice-haul lists, still in the silo's memory. The miners melted this moon's lakes for coolant and shipped the water off-world. The trash, they left right here."
@@ -16330,56 +16330,56 @@ msgid "Halfway. The lakes under the ice are filling again. Nobody planned for th
 msgstr "一半了。冰下的湖又在蓄水。没人想到东西还会回来。"
 
 #: data/wren_lines.json:world_ice_moon_memory_2
-msgid "That silo was a seed vault before the miners made it a depot. Someone kept seeds hidden in the bottom tier anyway. I'd have liked to meet them."
-msgstr "那座筒仓在矿工们把它改成仓库之前，是个种子库。还是有人在最底层藏了种子。真想见见那个人。"
+msgid "That silo was a seed vault before the miners made it a depot. Someone kept seeds hidden in the bottom tier anyway. I would have liked to meet them."
+msgstr "那座筒仓在矿工们把它改成仓库之前，是个种子库。还是有人在最底层藏了种子。我真想见见那个人。"
 
 #: data/wren_lines.json:world_ice_moon_restored
 msgid "Green under a ringed sky. The miners wrote this moon off as a loss. They were wrong about that too."
 msgstr "带环的天空下，一片绿。矿工们把这颗卫星当成亏损一笔勾销。这一点他们也错了。"
 
 #: data/wren_lines.json:world_desert_world_arrival
-msgid "A desert world. It wasn't always one. The miners pumped its water dry and sold it by the litre."
+msgid "A desert world. It was not always one. The miners pumped its water dry and sold it by the litre."
 msgstr "一个沙漠世界。它以前不是这样的。矿工们把它的水抽干，按升卖掉了。"
 
 #: data/wren_lines.json:world_desert_world_arrival
-msgid "Sun, sand and one very small robot. I like our odds. Mostly."
-msgstr "阳光、沙子，还有一个非常小的机器人。我觉得我们胜算不小。大概吧。"
+msgid "Two suns and a great deal of sand. Keep to the shade where you can."
+msgstr "两个太阳，还有好多好多沙子。能待在阴凉处就待在阴凉处。"
 
 #: data/wren_lines.json:world_desert_world_memory_1
-msgid "Old survey file, partial: 'Remaining yield negligible. Recommend abandonment in place.' In place. That's their phrase for leaving the mess."
-msgstr "旧勘测档案，残缺：“剩余产量可忽略。建议就地废弃。”就地。他们管留下烂摊子叫这个。"
+msgid "Old mining file, partial: 'Remaining yield negligible. Recommend abandonment in place.' In place. That is their phrase for leaving the mess."
+msgstr "旧采矿档案，残缺：“剩余产量可忽略。建议就地废弃。”就地。他们管留下烂摊子叫这个。"
 
 #: data/wren_lines.json:world_desert_world_halfway
-msgid "Halfway green, on a planet they filed as 'negligible'. I'm keeping a list of their mistakes. It's getting long."
-msgstr "一半变绿了，在一颗被他们归档为“可忽略”的星球上。我在列一张他们犯错的清单。越来越长了。"
+msgid "Halfway green, on a planet they filed as 'negligible'. I am keeping a list of their mistakes. It is getting long."
+msgstr "一颗被他们归档为“可忽略”的星球，已经绿了一半。我在列一张他们犯错的清单。越来越长了。"
 
 #: data/wren_lines.json:world_desert_world_memory_2
-msgid "That solar tower powered the pumps. When the water ran out they stopped paying for the mirrors, and they fell over one by one. You're standing them back up."
-msgstr "那座太阳能塔曾为水泵供电。水用光后，他们就不再为镜子付钱，镜子一面接一面倒下了。你正在把它们扶起来。"
+msgid "That solar tower powered the pumps. When the water ran out they stopped paying for the mirrors, and they fell over one by one."
+msgstr "那座太阳能塔曾为水泵供电。水用光后，他们就不再为镜子付钱，镜子一面接一面倒下了。"
 
 #: data/wren_lines.json:world_desert_world_restored
-msgid "Shade, water, flowers in the sand. 'Negligible', they said. I'm framing that word."
-msgstr "树荫、水、沙中的花。“可忽略”，他们说过。我要把这个词裱起来。"
+msgid "Shade and water, and flowers in the sand. 'Negligible', they said. I am keeping that word."
+msgstr "树荫和水，还有沙中的花。“可忽略”，他们说。这个词我要留着。"
 
 #: data/wren_lines.json:world_ocean_world_arrival
 msgid "An ocean world. The miners dredged its sea floor for metals and dumped the tailings along every coast. Mind the edges."
 msgstr "一个海洋世界。矿工们为了金属挖遍了海底，把尾矿倒在每一段海岸上。小心边缘。"
 
 #: data/wren_lines.json:world_ocean_world_arrival
-msgid "Salt in the air, salt on the junk. Don't lick anything, {name}."
-msgstr "空气里是盐，垃圾上也是盐。什么都别舔，{name}。"
+msgid "Salt on everything, {name}. Even the trash has a crust."
+msgstr "什么东西上都是盐，{name}。连垃圾都结了一层壳。"
 
 #: data/wren_lines.json:world_ocean_world_memory_1
 msgid "I found the dumping schedule. Every tide for forty years. They called it 'coastal storage'. The sea called it something else."
 msgstr "我找到了倾倒时间表。每次涨潮，持续四十年。他们管这叫“海岸储存”。大海可不这么叫。"
 
 #: data/wren_lines.json:world_ocean_world_halfway
-msgid "Halfway. The water's clearing. The fish are cautiously reconsidering."
-msgstr "过半了。海水在变清。鱼儿们正谨慎地重新考虑。"
+msgid "Halfway. The water is clearing. I saw a fish by the old pier this morning."
+msgstr "过半了。海水在变清。今天早上我在旧码头边看见了一条鱼。"
 
 #: data/wren_lines.json:world_ocean_world_memory_2
-msgid "Those surge gates kept the dredging yards dry. When they left, nobody closed them, and the sea took the yards back. Fair."
-msgstr "那些防潮闸让挖泥场保持干燥。他们走的时候没人关闸，大海就把场地收了回去。公平。"
+msgid "Those flood gates kept the dredging yards dry. When the miners left, nobody closed them, and the sea took the yards back. That seems fair."
+msgstr "那些防洪闸曾让挖泥场保持干燥。矿工们走的时候没人关闸，大海就把场地收了回去。这样也算公平。"
 
 #: data/wren_lines.json:world_ocean_world_restored
 msgid "Green to the waterline, clear water past it. 'Coastal storage' is just coast again."
@@ -16390,31 +16390,31 @@ msgid "A marsh world. The old chemical works drained into these valleys for a ce
 msgstr "一个沼泽世界。旧化工厂往这些山谷里排了一个世纪的废水。这里什么都长，多半是不该长的先长。"
 
 #: data/wren_lines.json:world_fungal_world_arrival
-msgid "Mist on everything. If you get lost, follow the squelching. That'll be you."
-msgstr "到处是雾。要是迷路了，就跟着啪嗒啪嗒的声音走。那就是你。"
+msgid "Mist on everything. I can only see your lamp from here. That will do."
+msgstr "到处是雾。从这里我只看得见你的灯。这就够了。"
 
 #: data/wren_lines.json:world_fungal_world_memory_1
-msgid "Old report: 'Runoff within acceptable limits.' Acceptable to whom, I'd like to ask. The frogs weren't consulted."
-msgstr "旧报告：“径流在可接受范围内。”对谁可接受，我倒想问问。没人问过青蛙。"
+msgid "Old report: 'Runoff within acceptable limits.' Acceptable to whom. Nobody asked the frogs."
+msgstr "旧报告：“径流在可接受范围内。”对谁可接受。没人问过青蛙。"
 
 #: data/wren_lines.json:world_fungal_world_halfway
-msgid "Halfway. The mist smells less like a laboratory every morning. Progress has a smell. It's mud."
-msgstr "过半了。雾气每天早上都少一点实验室的味道。进步是有气味的。是泥巴味。"
+msgid "Halfway. The mist smells less like a laboratory every morning. More like mud. Good mud."
+msgstr "过半了。雾气每天早上都少一点实验室的味道。多了点泥巴味。好泥巴。"
 
 #: data/wren_lines.json:world_fungal_world_memory_2
-msgid "That cooling tower ran the chemical works. The fungi moved in after the miners moved out. They've been cleaning up longer than we have. Respect."
-msgstr "那座冷却塔供着化工厂运转。矿工们搬走后，真菌搬了进来。它们打扫的时间比我们还长。佩服。"
+msgid "That cooling tower ran the chemical works. The fungi moved in after the miners moved out. They have been cleaning up longer than we have."
+msgstr "那座冷却塔曾带动化工厂运转。矿工们搬走后，真菌搬了进来。它们打扫的时间比我们还长。"
 
 #: data/wren_lines.json:world_fungal_world_restored
-msgid "Clear air over the marsh. Reeds, frogs, real flowers. The runoff is just rain now."
-msgstr "沼泽上空气清新。芦苇、青蛙、真正的花。排放物如今只是雨水。"
+msgid "Clear air over the marsh, and frogs in the reeds. The runoff is just rain now."
+msgstr "沼泽上空气清新，芦苇里有青蛙。现在流下来的只是雨水。"
 
 #: data/wren_lines.json:world_rust_world_arrival
 msgid "A rust world. This is where the miners broke up their old ships. Pole to pole, and nothing switched off properly."
 msgstr "一个锈蚀的世界。矿工们就在这里拆他们的旧飞船。从一极到另一极，没有一样东西好好关掉。"
 
 #: data/wren_lines.json:world_rust_world_arrival
-msgid "The air tastes like old pennies. I don't have a tongue. I can still tell."
+msgid "The air tastes like old pennies. I do not have a tongue. I can still tell."
 msgstr "空气尝起来像旧硬币。我没有舌头。但我还是尝得出来。"
 
 #: data/wren_lines.json:world_rust_world_memory_1
@@ -16422,8 +16422,8 @@ msgid "The miners' books: the tonnage stripped from every planet in the system, 
 msgstr "矿工们的账本：从这个星系每颗行星上剥走的吨数，都归档在这里。他们把自己怎么毁掉一切，记得清清楚楚。"
 
 #: data/wren_lines.json:world_rust_world_halfway
-msgid "Halfway. Less rust in the wind. I don't have lungs, but I have standards."
-msgstr "过半了。风里的锈少了。我没有肺，但我有标准。"
+msgid "Halfway. Less rust in the wind. The cranes have stopped creaking at night."
+msgstr "过半了。风里的锈少了。吊车夜里不再吱嘎作响了。"
 
 #: data/wren_lines.json:world_rust_world_memory_2
 msgid "That gantry scrapped the mining fleet when the money ran out. The ark was on the list. Someone took it off. I think about that a lot."
@@ -16432,6 +16432,1151 @@ msgstr "资金耗尽时，那座龙门吊把采矿船队拆成了废铁。方舟
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了，{name}。我们把它平了。"
+
+#~ msgid "My zone is done. Paint more ground for me."
+#~ msgstr "我的区域干完了。再给我涂些地面吧。"
+
+#~ msgid "Nothing to water yet. Plant something first."
+#~ msgstr "还没有东西可浇。先种点什么吧。"
+
+#~ msgid "No water nearby to fill my tank."
+#~ msgstr "附近没有水可以加满水箱。"
+
+#~ msgid "I can't find a way there. Trying another spot."
+#~ msgstr "我找不到过去的路。换个地方试试。"
+
+#~ msgid "On my way to work."
+#~ msgstr "正在去干活的路上。"
+
+#~ msgid "Filling my water tank."
+#~ msgstr "正在加满水箱。"
+
+#~ msgid "Your core just hit full. Every bloom on Verdance is shining green, and the Cradle can see all of it."
+#~ msgstr "你的核心刚刚充满了。Verdance 上的每一朵花都在闪着绿光，Cradle号全都看得见。"
+
+#~ msgid "Three hundred years we waited up there for proof the soil remembered how. You were the proof."
+#~ msgstr "我们在上面等了三百年，等一个证明，证明土地还记得怎么生长。你就是那个证明。"
+
+#~ msgid "The seed bays are open. From now on every bloom, anywhere on Verdance, fills the next Seed Ark wave."
+#~ msgstr "种子舱打开了。从现在起，Verdance 上任何地方的每一朵花，都会填充下一波种子方舟。"
+
+#~ msgid "Nothing is waiting to end, {name}. Nobody is keeping score. We're home. We just keep planting."
+#~ msgstr "没有什么在等着结束，{name}。没有人在计分。我们到家了。我们只是继续种下去。"
+
+#~ msgid "The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the hologram ({open_globe})."
+#~ msgstr "Cradle号到家了。种子方舟已开启：Verdance 上的每一朵花都计入下一波。进度显示在全息图上（{open_globe}）。"
+
+#~ msgid "A seed tin! The Settlers left it here, long ago."
+#~ msgstr "一个种子罐！很久以前，拓荒者把它留在了这里。"
+
+#~ msgid "Nothing grows here on its own any more. Somebody has to plant it."
+#~ msgstr "这里再也不会自己长出东西了。得有人把它种下去。"
+
+#~ msgid "That somebody is you, Lumi. Small. Stubborn. Perfect."
+#~ msgstr "这个人就是你，Lumi。小小的，倔强的，刚刚好。"
+
+#~ msgid "Find clean ground. Plant the seed. Then water it."
+#~ msgstr "找一块干净的地。种下种子。然后浇水。"
+
+#~ msgid "...It's green. Lumi, it's actually green."
+#~ msgstr "……是绿色的。Lumi，真的是绿色的。"
+
+#~ msgid "Keep it watered. Every bloom gives seeds back, and a little green light for your core. This is how it starts."
+#~ msgstr "记得浇水。每次开花都会还你种子，还会给你的核心一点绿光。一切就是这样开始的。"
+
+#~ msgid "Five worlds, green. They were left as rubbish. You left them as gardens."
+#~ msgstr "五个世界，全绿了。它们被当成垃圾丢下。你把它们变成了花园。"
+
+#~ msgid "CRADLE:  SYSTEM SURVEY: FIVE WORLDS.  FIVE ALIVE."
+#~ msgstr "CRADLE：星系勘测：五个世界。五个存活。"
+
+#~ msgid "It's opening the bay. It's actually opening the bay. Steady... steady..."
+#~ msgstr "它在打开舱门。它真的在打开舱门。稳住……稳住……"
+
+#~ msgid "Five worlds awake. Not all green yet, but robots are planting on every one."
+#~ msgstr "五个世界都醒了。还没全部变绿，但每个世界上都有机器人在种植。"
+
+#~ msgid "Hear that? Below decks. Doors. Voices. They're waking up, {name}."
+#~ msgstr "听到了吗？甲板下面。开门声。说话声。他们正在醒来，{name}。"
+
+#~ msgid "The first thing they'll see is a world that's green again. You did that. Small. Stubborn. Perfect."
+#~ msgstr "他们看到的第一样东西，会是一个重新变绿的世界。是你做到的。小小的，倔强的，完美的。"
+
+#~ msgid "The glass is breaking! Take the tray. Get to the pod!"
+#~ msgstr "玻璃要碎了！拿上那盘小苗。快去逃生舱！"
+
+#~ msgid "I can't keep you safe here. I have to let you go."
+#~ msgstr "在这里我保护不了你。我只能放你走。"
+
+#~ msgid "My engines are gone. I can't come after you."
+#~ msgstr "我的引擎坏了。我没法去追你。"
+
+#~ msgid "Lumi— I will find you— I will find—"
+#~ msgstr "Lumi—我会找到你—我会找—"
+
+#~ msgid "Squeaky. Bouncy. Sad."
+#~ msgstr "吱吱响。弹弹的。有点忧伤。"
+
+#~ msgid "Laptops, radios and televisions with nothing left to say. Inside are tiny useful parts. Lumi keeps the good ones for new friends."
+#~ msgstr "笔记本电脑、收音机和再也无话可说的电视机。里面有很多有用的小零件。Lumi 会把好的留给新朋友。"
+
+#~ msgid "Plant your first seeds."
+#~ msgstr "种下你的第一批种子。"
+
+#~ msgid "Keep planting."
+#~ msgstr "继续种吧。"
+
+#~ msgid "Bold stripes, big smile."
+#~ msgstr "条纹醒目，笑容灿烂。"
+
+#~ msgid "Stingy, stubborn and wonderful. Nettles pull nutrients up from deep down, and caterpillars adore them."
+#~ msgstr "扎人、倔强又美好。荨麻能把深处的养分拉上来，毛毛虫最爱它了。"
+
+#~ msgid "A dense green wall, alive with small rustlings. Hedges are highways for hedgehogs, and hotels for wrens."
+#~ msgstr "一堵茂密的绿墙，里面满是窸窸窣窣的小动静。树篱是刺猬的高速公路，也是鹪鹩的旅馆。"
+
+#~ msgid "Knee-high today. In a hundred years, a forest that smells of resin and rain. Lumi plants it carefully, for whoever comes after."
+#~ msgstr "今天只有膝盖高。一百年后，会是一片散发着松脂和雨水气息的森林。Lumi 小心地种下它，为了后来的人。"
+
+#~ msgid "Plant in the Dust Flats."
+#~ msgstr "种在尘土平原。"
+
+#~ msgid "A cold-hardy seed for the Frozen Port."
+#~ msgstr "适合冰封港口的耐寒种子。"
+
+#~ msgid "Plant on the drained streets of the Sunken City."
+#~ msgstr "种在沉没之城排干的街道上。"
+
+#~ msgid "Plant in the Sunken City."
+#~ msgstr "种在沉没之城。"
+
+#~ msgid "A planter bot with a seed hopper on its back. It pats every seed into the soil, twice, just to be sure."
+#~ msgstr "一台背着种子料斗的种植机器人。它会把每颗种子拍进土里两次，就为了保险。"
+
+#~ msgid "A watering bot with a sloshy tank. It makes a little happy gurgle when a plant drinks."
+#~ msgstr "一台带着晃荡水箱的浇水机器人。植物喝水时它会开心地咕噜一声。"
+
+#~ msgid "A helper that can clean, plant or water. Not the fastest at anything, but always where it is needed."
+#~ msgstr "一位能清理、种植或浇水的帮手。哪样都不是最快的，但总在需要它的地方。"
+
+#~ msgid "Someone's to-do list for a garden. Half the items are ticked."
+#~ msgstr "某人的花园待办清单。一半已经打了勾。"
+
+#~ msgid "A maintenance log for a unit that looked a lot like Lumi."
+#~ msgstr "一份维修日志，记录的机器和 Lumi 很像。"
+
+#~ msgid "An office memo about the evacuation. Very polite. Very tired."
+#~ msgstr "一份关于撤离的办公室备忘录。非常礼貌。非常疲惫。"
+
+#~ msgid "A voicemail transcript. Someone was calling to say they were safe."
+#~ msgstr "一段语音留言的文字记录。有人打电话来报平安。"
+
+#~ msgid "The irony is not lost on Lumi."
+#~ msgstr "Lumi 没有错过这份讽刺。"
+
+#~ msgid "Cut, not fallen. The rings count back further than the town. Moss has started a quiet negotiation with the bark."
+#~ msgstr "是被砍的，不是自己倒的。年轮比这座城还要久远。苔藓已经悄悄和树皮谈判起来了。"
+
+#~ msgid "Centuries of wind have polished this drum down to bare, shining metal. In the dunes even the junk gets buffed."
+#~ msgstr "几个世纪的风把这个油桶磨得只剩光亮的金属。在沙丘里，连废料都会被抛光。"
+
+#~ msgid "Wind-polished stones. Lumi swears one of them looks like WREN's logo. WREN says it does not."
+#~ msgstr "被风磨光的石头。Lumi 发誓其中一块长得像 WREN 的标志。WREN 说并不像。"
+
+#~ msgid "A small gas bottle with a frozen valve. The harbour heaters once ran on these. Now they run on Lumi."
+#~ msgstr "一个阀门冻住的小煤气罐。港口的加热器以前靠这个运转。现在它们靠 Lumi。"
+
+#~ msgid "Old salt flats where a solar farm once powered half a continent. Sandstorms roll in every few minutes and bury cleaned ground again; Sustained hexes shelter their neighbours. The well is dry: Drips need Water Tanks."
+#~ msgstr "古老的盐滩，曾有一座太阳能电站为半个大陆供电。每隔几分钟就会刮起沙暴，再次掩埋清理过的地面；稳定的六角格能庇护邻格。井已经干了：Drip 需要水箱。"
+
+#~ msgid "A container harbour frozen solid. Junk is locked in ice until it is thawed: Lumi's beam melts it slowly, heaters melt it fast and warm the hexes around them. Plants need a greenhouse, or Cold-Hardy Seeds."
+#~ msgstr "一座冻得结结实实的集装箱港口。废料被锁在冰里，直到解冻：Lumi 的光束融化得很慢，加热器融化得很快，还会温暖周围的六角格。植物需要温室或耐寒种子。"
+
+#~ msgid "A downtown that went under when the sea walls failed. Skimmers net the floating junk; once most of a ring is clean, the old pumps run and the water drops, revealing streets full of stranded debris."
+#~ msgstr "海堤失守后沉入水下的市中心。Skimmer 捞起漂浮的废料；一圈大部分干净后，老水泵就会运转，水位下降，露出满是搁浅残骸的街道。"
+
+#~ msgid "The launch city the Cradle left from. Its towers were kept by ground crews, but the landing field is buried. Clean and green the pad, and the ark can come home."
+#~ msgstr "Cradle号出发时所在的发射之城。地勤人员一直维护着它的高塔，但着陆场被掩埋了。把平台清理干净、种上绿色，方舟就能回家了。"
+
+#~ msgid "The wind picks up junk from the open flats and drops it on clean ground. Planted hexes are never touched, and Sustained hexes break the wind for every hex next to them."
+#~ msgstr "风会卷起空旷平原上的废料，丢到干净的地面上。种了植物的六角格永远不会被波及，稳定的六角格还能为相邻的每一格挡风。"
+
+#~ msgid "Rats live in the gaps between the piles. They are not villains, just tenants: clean a hex and they pack up and move to the next heap."
+#~ msgstr "老鼠住在废料堆之间的缝隙里。它们不是坏蛋，只是房客：清理一片六角格，它们就会收拾行李搬到下一堆去。"
+
+#~ msgid "Bees came back with the blooms. Every flower bed that stays watered gets its own little hum."
+#~ msgstr "蜜蜂随着花朵一起回来了。每一片一直有人浇水的花坛，都有属于自己的小小嗡嗡声。"
+
+#~ msgid "Where: Lake shores once they're planted."
+#~ msgstr "出没：种上植物后的湖岸。"
+
+#~ msgid "Where: Planted ground in the Dust Flats."
+#~ msgstr "出没：尘土平原种了植物的地面。"
+
+#~ msgid "Where: Planted ground at the Frozen Port."
+#~ msgstr "出没：冰封港口种了植物的地面。"
+
+#~ msgid "When the Settlers left Verdance, most of them went into the long sleep in the Cradle's lower decks. Their charter was one line long: wake us when the system can feed us. Not one world. All five. The Cradle has kept that promise for three hundred years, and it will not break it for anybody, even a very persuasive small robot."
+#~ msgstr "定居者离开 Verdance 时，大多数人在 Cradle 号的下层甲板进入了长眠。他们的宪章只有一行：等星系能养活我们时再叫醒我们。不是一个世界，是全部五个。Cradle 号守了这个承诺三百年，不会为任何人打破它，哪怕是一个很有说服力的小机器人。"
+
+#~ msgid "Verdance was never the only one. Long ago, miners dug up every world around the two suns: Ochre's sands, Tidewell's seabed, Rime's warm core, Anvil's whole crust. When the ore ran out they packed up and left five planets under their trash. Nobody came back to clean it up. Until now."
+#~ msgstr "Verdance 从来不是唯一的一个。很久以前，矿工们挖遍了两颗太阳周围的每个世界：Ochre 的沙、Tidewell 的海底、Rime 温暖的核心、Anvil 的整个地壳。矿挖完了，他们收拾东西走了，把五颗行星留在垃圾底下。没有人回来打扫。直到现在。"
+
+#~ msgid "Restore every world and launch home."
+#~ msgstr "恢复每一个世界，然后发射回家。"
+
+#~ msgid "Five worlds alive again. A rocket built from all of them. One seed planted in a bed with a yellow fence. The Cradle opened its bay for a small robot with a seedling tray, and below decks the Settlers woke up to a green sky."
+#~ msgstr "五个世界重获生机。一枚用它们全部造成的火箭。一颗种在黄色栅栏花坛里的种子。Cradle 号为一个抱着育苗托盘的小机器人打开了舱门，而在甲板下，定居者在绿色的天空下醒来。"
+
+#~ msgid "Clean building blocks. The bin makes them from trash and bales. Everything is built from cubes. Bigger machines need many more."
+#~ msgstr "干净的积木块。垃圾桶把垃圾和捆包变成方块。所有东西都用方块建造。越大的机器需要的方块越多。"
+
+#~ msgid "For planting. The compost press turns paper, card and spent blooms into seeds."
+#~ msgstr "用来种植。堆肥压机把纸、纸板和凋谢的花变成种子。"
+
+#~ msgid ""
+#~ "Hello from Class 4B! We are burying this under the playground so you can find it in 100 years. By then the robots will have cleaned everything up and there will be gardens on every roof (Mira says). We put in: one marble, a drawing of our class snail (his name is Gus), and this letter. Please water the school garden. It is the one with the yellow fence. If you are a robot, hello robot. You are doing a great job.\n"
+#~ "\n"
+#~ "— Class 4B, last spring"
+#~ msgstr ""
+#~ "四年级 B 班向你问好！我们把这个埋在操场下面，这样你们 100 年后就能找到它。到那时机器人会把一切都打扫干净，每个屋顶上都会有花园（Mira 说的）。我们放进去了：一颗弹珠、一幅我们班蜗牛的画（它叫 Gus），还有这封信。请给学校的花园浇水。就是那个有黄色篱笆的。如果你是机器人，你好呀，机器人。你干得太棒了。\n"
+#~ "\n"
+#~ "—— 四年级 B 班，最后一个春天"
+
+#~ msgid "Biscuit! A little robot cat shell, curled up exactly where the posters said. It purrs."
+#~ msgstr "饼干！一只小小的机器猫外壳，正好蜷在海报说的地方。它发出呼噜声。"
+
+#~ msgid ""
+#~ "LOST CAT — BISCUIT\n"
+#~ "Orange, stripy, very friendly. Purrs when you pat his head (that is his reset button). Last seen chasing a leaf toward the market.\n"
+#~ "If found please call the number on his collar. Reward: one (1) fresh-baked muffin."
+#~ msgstr ""
+#~ "寻猫启事——饼干\n"
+#~ "橙色，有条纹，非常友善。摸它的头会发出呼噜声（那是它的重启按钮）。最后一次被看到是在追一片叶子往市场跑。\n"
+#~ "如有发现，请拨打它项圈上的号码。酬谢：一（1）个刚出炉的松饼。"
+
+#~ msgid "Old Town's amateur telescope still points at the five stars the Settlers called 'the Wren'. The Cradle's AI was named after them."
+#~ msgstr "老城区的业余望远镜依然对着定居者称为“鹪鹩”的五颗星。Cradle号的 AI 就是以它们命名的。"
+
+#~ msgid "A television on a lawn chair, still looping Old Town's last news broadcast: the spring seed swap, the mining rigs coming down on their cables, the two suns' worlds strip-mined and buried in waste, the shuttles rising to the Cradle, and a banner on the town hall that says WE'LL BE BACK. Then static."
+#~ msgstr "草坪椅上的一台电视，循环播放着老城区最后的新闻：春天的种子交换会，采矿钻机沿缆绳降下，两颗太阳的世界被掠夺开采、埋进垃圾，飞船升向Cradle号，还有市政厅上写着“我们会回来的”的横幅。然后是雪花。"
+
+#~ msgid "A snail. Small, slow, unbothered. Lumi decides his name is Gus."
+#~ msgstr "一只蜗牛。小小的、慢慢的、不慌不忙。Lumi 决定它的名字叫 Gus。"
+
+#~ msgid "Ding!"
+#~ msgstr "叮！"
+
+#~ msgid "'TODAY: A LIGHT DRIZZLE OF CONFETTI. TOMORROW: SMOOTH JAZZ.'"
+#~ msgstr "“今天：小雨般的彩纸。明天：轻柔爵士。”"
+
+#~ msgid ""
+#~ "Day 1. Made a small blue robot. It is rusty on purpose. Do not fix the rust.\n"
+#~ "\n"
+#~ "Day 4. The junk should look like candy, not like sadness. Teal bottles. Orange cones. Yellow ducks. Lots of ducks.\n"
+#~ "\n"
+#~ "Day 9. Added a snail. Nobody asked for a snail. The snail stays.\n"
+#~ "\n"
+#~ "Day 15. Tried to make the cubes stack higher. They fell over. Made them stack higher anyway.\n"
+#~ "\n"
+#~ "Day 22. WREN keeps getting the best lines. That seems fair.\n"
+#~ "\n"
+#~ "Day 30. If you are reading this: thank you for cleaning up. We hid a few more things. Go and look.\n"
+#~ "\n"
+#~ "— the builders"
+#~ msgstr ""
+#~ "第 1 天。做了一个蓝色的小机器人。它是故意生锈的。不要修好锈迹。\n"
+#~ "\n"
+#~ "第 4 天。废料应该看起来像糖果，而不是悲伤。青绿色的瓶子。橙色的路锥。黄色的鸭子。很多鸭子。\n"
+#~ "\n"
+#~ "第 9 天。加了一只蜗牛。没人要蜗牛。蜗牛留下。\n"
+#~ "\n"
+#~ "第 15 天。试着把方块叠得更高。它们倒了。还是叠得更高了。\n"
+#~ "\n"
+#~ "第 22 天。WREN 总能拿到最好的台词。这似乎很公平。\n"
+#~ "\n"
+#~ "第 30 天。如果你在读这个：谢谢你打扫。我们还藏了几样东西。去找找吧。\n"
+#~ "\n"
+#~ "—— 建造者"
+
+#~ msgid "A small, safe, warm glow. Lumi sits for a moment."
+#~ msgstr "一点小小的、安全的、温暖的光。Lumi 坐了一会儿。"
+
+#~ msgid "Snowbot"
+#~ msgstr "雪人机器人"
+
+#~ msgid "Lumi straightens the snowbot's scarf. Its old lamp eyes flicker once, as if to say thanks."
+#~ msgstr "Lumi 帮雪人机器人整理好围巾。它那双旧灯泡眼睛闪了一下，好像在说谢谢。"
+
+#~ msgid ""
+#~ "The water is at the second-floor windows now. Most people went up to the Cradle. Some of us stayed, because somebody has to remember where the streets were.\n"
+#~ "\n"
+#~ "The pumps are fine, by the way. They only need someone to clean the intakes. Ask for Dot at the pump house; if Dot is not there, the big red lever goes DOWN, not up. Ignore the sign.\n"
+#~ "\n"
+#~ "If you are reading this, the water went down. Good. Plant something where the bakery was. It always smelled nice there.\n"
+#~ "\n"
+#~ "— R., who stayed"
+#~ msgstr ""
+#~ "水已经涨到二楼的窗户了。大多数人都上了 Cradle号。我们有几个人留了下来，因为总得有人记得街道原来在哪儿。\n"
+#~ "\n"
+#~ "顺便说一句，水泵没坏。只需要有人把进水口清理干净。去泵房找 Dot；要是 Dot 不在，那根红色的大拉杆是往下拉，不是往上。别管那块牌子。\n"
+#~ "\n"
+#~ "如果你读到了这封信，说明水退了。太好了。在原来面包店的地方种点东西吧。那里总是很香。\n"
+#~ "\n"
+#~ "—— 留下来的 R."
+
+#~ msgid "A hand-painted banner on two poles at the edge of the old landing field. The ground crews kept repainting it for every generation of the ark that never came back. Until now."
+#~ msgstr "一条挂在两根杆子上的手绘横幅，立在旧着陆场边上。方舟一代又一代都没有回来，地勤人员就一遍又一遍地重新漆它。直到现在。"
+
+#~ msgid ""
+#~ "ACROSS\n"
+#~ "1. Rubbish, but bigger (4) — JUNK\n"
+#~ "4. It runs on the hour, then stops for good (5) — CLOCK\n"
+#~ "7. What the robots were for (8) — CLEANING\n"
+#~ "9. Last thing anyone saw of the Cradle (5) — LIGHT\n"
+#~ "\n"
+#~ "DOWN\n"
+#~ "2. What the cleaning robots did when the power ran low (6) — PAUSED\n"
+#~ "3. What grows back if you let it (5) — G R E E N\n"
+#~ "\n"
+#~ "(The last answer is in a different pen. The letters are very careful, like a robot wrote them.)"
+#~ msgstr ""
+#~ "横向\n"
+#~ "1. 垃圾，但更大块（2字）—— 废料\n"
+#~ "4. 整点报时，然后永远停下（2字）—— 时钟\n"
+#~ "7. 机器人原本是做什么的（2字）—— 清扫\n"
+#~ "9. 人们最后一次看到的 Cradle号（2字）—— 光芒\n"
+#~ "\n"
+#~ "纵向\n"
+#~ "2. 电不够时，清洁机器人做了什么（2字）—— 暂停\n"
+#~ "3. 只要你让它，它就会长回来（1字）—— 绿\n"
+#~ "\n"
+#~ "（最后一个答案是用另一支笔写的。字写得非常工整，像是机器人写的。）"
+
+#~ msgid ""
+#~ "Dear robot,\n"
+#~ "\n"
+#~ "Mum says the cleaning robots will come back when the paperwork is sorted. I don't know what paperwork is but it sounds very slow.\n"
+#~ "\n"
+#~ "When you get here, the street with the blue door is ours. The flower box is mine. It has a tomato in it (it is not a flower but it is allowed).\n"
+#~ "\n"
+#~ "Please water it. Also please don't scoop the cat. He is orange and he is not junk, even when he sits on junk.\n"
+#~ "\n"
+#~ "Thank you for cleaning up,\n"
+#~ "Pip (age 7)"
+#~ msgstr ""
+#~ "亲爱的机器人：\n"
+#~ "\n"
+#~ "妈妈说，等文书工作办好了，清洁机器人就会回来。我不知道文书工作是什么，但听起来好慢啊。\n"
+#~ "\n"
+#~ "你来的时候，有蓝色门的那条街就是我们家。那个花箱是我的。里面种着一棵番茄（它不是花，但是可以的）。\n"
+#~ "\n"
+#~ "请给它浇水。还有，请不要把猫铲走。他是橘色的，他不是废料，就算他坐在废料上也不是。\n"
+#~ "\n"
+#~ "谢谢你打扫卫生，\n"
+#~ "Pip（7岁）"
+
+#~ msgid "Lumi turns the dish a few degrees. For a second there's a faint carrier tone: the Cradle's beacon, three hundred years late and right on time."
+#~ msgstr "Lumi 把天线转了几度。有那么一秒钟，传来微弱的载波声：Cradle号的信标，迟到了三百年，又恰好准时。"
+
+#~ msgid ""
+#~ "Day 1. Landed. Nothing here is green. Planted the first tray anyway.\n"
+#~ "\n"
+#~ "Day 40. The junk is heavier than at home. The rain is kind.\n"
+#~ "\n"
+#~ "Day 212. Battery low. Tray 3 is flowering. I think it will be fine without me now.\n"
+#~ "\n"
+#~ "If another seed-keeper comes: start by the water. The ground remembers more than it looks like it does.\n"
+#~ "\n"
+#~ "— SK-0"
+#~ msgstr ""
+#~ "第 1 天。着陆。这里没有一点绿色。我还是种下了第一盘。\n"
+#~ "\n"
+#~ "第 40 天。这里的废料比家里的重。雨水很温柔。\n"
+#~ "\n"
+#~ "第 212 天。电量低。第 3 盘开花了。我想现在没有我它也能好好的。\n"
+#~ "\n"
+#~ "如果还有别的种子守护者来：从水边开始。大地记得的比看上去多。\n"
+#~ "\n"
+#~ "—— SK-0"
+
+#~ msgid "Crate inbound. From... me? I don't remember sending that. Open it."
+#~ msgstr "箱子来了。寄件人……是我？我不记得寄过。打开看看。"
+
+#~ msgid "Supply drop! I found an old Cradle pod still in orbit and nudged it down."
+#~ msgstr "补给空投！我找到一个还在轨道上的 Cradle号旧舱，轻轻推了它一下。"
+
+#~ msgid "Another care package. I've been saving them for good days. This is one."
+#~ msgstr "又一个爱心包裹。我一直留着它们给好日子。今天就是。"
+
+#~ msgid "That hex is glowing. Readings say... valuable. Hurry."
+#~ msgstr "那个六角格在发光。读数显示……很值钱。快去。"
+
+#~ msgid "Surge! The old buried cables light up when the junk shifts. Grab it while it's bright."
+#~ msgstr "热潮！废料一动，埋在地下的旧电缆就会亮起来。趁它亮着赶紧抓。"
+
+#~ msgid "Look at that glow. Three times the value, two minutes. Go go go."
+#~ msgstr "看那光。三倍价值，两分钟。冲冲冲。"
+
+#~ msgid "Is that... water? From the sky?"
+#~ msgstr "那是……水？从天上来的？"
+
+#~ msgid "Rain. I'd forgotten the sound. Your plants hadn't."
+#~ msgstr "下雨了。我都忘了这个声音。你的植物可没忘。"
+
+#~ msgid "Rain on clean ground. It smells like a memory."
+#~ msgstr "雨落在干净的地面上。闻起来像一段回忆。"
+
+#~ msgid "One of your helpers is stuck. Hic."
+#~ msgstr "你的一个帮手卡住了。嗝。"
+
+#~ msgid "{robot} has the hiccups. Try a firm pat on the chassis."
+#~ msgstr "{robot} 打嗝了。试着在底盘上用力拍一下。"
+
+#~ msgid "{robot} needs you. Gently, they're sensitive."
+#~ msgstr "{robot} 需要你。轻一点，它们很敏感。"
+
+#~ msgid "Something alive is moving out there. Not a robot."
+#~ msgstr "外面有活的东西在动。不是机器人。"
+
+#~ msgid "A visitor! Go slowly. Take a picture, it lasts longer."
+#~ msgstr "有访客！慢慢来。拍张照，留得更久。"
+
+#~ msgid "The thriving hexes are calling things home. Look."
+#~ msgstr "繁茂的六角格在召唤生命回家。看。"
+
+#~ msgid "That ping is Settler-grade. Follow the violet light."
+#~ msgstr "那个信号是定居者级的。跟着紫光走。"
+
+#~ msgid "Well done. That's going in my log."
+#~ msgstr "干得好。这要记进我的日志。"
+
+#~ msgid "You make this look easy."
+#~ msgstr "你让这看起来好简单。"
+
+#~ msgid "You're on a roll!"
+#~ msgstr "你越来越顺手了！"
+
+#~ msgid "Max streak. The scoop is singing."
+#~ msgstr "最高连击。铲子在唱歌。"
+
+#~ msgid "Look at you go."
+#~ msgstr "看看你多厉害。"
+
+#~ msgid "Contract complete. Collect at the workbench."
+#~ msgstr "委托完成。去工作台领取。"
+
+#~ msgid "Another contract done. Tokens are waiting."
+#~ msgstr "又完成一个委托。代币在等你。"
+
+#~ msgid "Contract fulfilled. The board's lit up green."
+#~ msgstr "委托达成。面板亮绿灯了。"
+
+#~ msgid "Six stations awake, Lumi. Their robots can look after Verdance now."
+#~ msgstr "六座站点都醒了,Lumi。它们的机器人现在可以照看 Verdance 了。"
+
+#~ msgid "The drive is ready, Lumi. But we can't reach Ochre yet. Its sky is still full of dust."
+#~ msgstr "引擎准备好了，Lumi。可我们还到不了 Ochre，那里的天空还满是尘土。"
+
+#~ msgid "So we stay a while. Every town we clean makes Verdance greener for the Settlers."
+#~ msgstr "所以我们先留下来。每清理一座小镇，Verdance 就为定居者们变得更绿一点。"
+
+#~ msgid "To be continued: the trip to Ochre comes in a future update. Keep restoring Verdance!"
+#~ msgstr "未完待续：前往 Ochre 的旅程将在后续更新中推出。继续让 Verdance 恢复生机吧！"
+
+#~ msgid "Your robots keep cleaning while you wait. Stay as long as you like and keep making Verdance green."
+#~ msgstr "等待的时候，你的机器人会继续清理。想待多久就待多久，继续让 Verdance 变绿吧。"
+
+#~ msgid "Ochre's miners bored through bedrock. On Verdance it breaks open the buried landfill of the Dust Flats."
+#~ msgstr "Ochre 的矿工曾钻穿基岩。在 Verdance 上，它能凿开尘土平原下埋藏的垃圾填埋场。"
+
+#~ msgid "A beacon that sings through deep cold: what Verdance's Ark Beacon was missing."
+#~ msgstr "一座能在极寒中鸣唱的信标：正是 Verdance 的方舟信标所缺少的。"
+
+#~ msgid "Anvil's forge heart. Wound into the beam, it melts the Frozen Port's ice on Verdance."
+#~ msgstr "Anvil 的熔炉之心。缠入光束后，它能融化 Verdance 冰封港口的冰。"
+
+#~ msgid "Slag fused clear by the dune winds. It holds a little of Ochre's light."
+#~ msgstr "被沙丘之风熔得透明的矿渣。里面留着一点 Ochre 的光。"
+
+#~ msgid "A fold drive salvaged from an old ore hauler: reaches Rime and Anvil."
+#~ msgstr "从一艘旧矿石运输船上拆下的折叠引擎：可到达 Rime 和 Anvil。"
+
+#~ msgid "A great green-light rocket, filled with the fuel and power of every world you woke. One trip: up to the Cradle."
+#~ msgstr "一枚巨大的绿光火箭，装满了你唤醒的每个世界的燃料和能量。只有一趟旅程：飞向 Cradle号。"
+
+#~ msgid ""
+#~ "OCHRE OPEN PIT 1: CLOSED\n"
+#~ "\n"
+#~ "Ore grade below threshold. All extraction ends at shift change.\n"
+#~ "Remaining equipment: abandon in place (removal not cost-effective).\n"
+#~ "Waste rock, slag and packaging: leave on site.\n"
+#~ "Residents: none of our concern; contracts expired.\n"
+#~ "\n"
+#~ "Thank you for your years of service.\n"
+#~ "— Mine Office"
+#~ msgstr ""
+#~ "OCHRE 一号露天矿：已关闭\n"
+#~ "\n"
+#~ "矿石品位低于阈值。所有开采在换班时结束。\n"
+#~ "剩余设备：原地弃置（运走不划算）。\n"
+#~ "废石、矿渣和包装：留在原地。\n"
+#~ "居民：与我们无关；合同已到期。\n"
+#~ "\n"
+#~ "感谢你多年来的服务。\n"
+#~ "— 矿务办公室"
+
+#~ msgid ""
+#~ "To whoever finds this,\n"
+#~ "\n"
+#~ "The sea used to be so green you could see it from the hill. Grandad said it would come back if someone gave it a reason.\n"
+#~ "\n"
+#~ "Thank you for being the reason.\n"
+#~ "\n"
+#~ "— Pim, age 9, Tidewell"
+#~ msgstr ""
+#~ "给发现这个的人：\n"
+#~ "\n"
+#~ "以前大海绿得从山上都能看见。爷爷说，只要有人给它一个理由，它就会回来。\n"
+#~ "\n"
+#~ "谢谢你成为那个理由。\n"
+#~ "\n"
+#~ "— Pim，9 岁，Tidewell"
+
+#~ msgid ""
+#~ "Day 1. The heaters are off. Moved the seedlings to the kitchen.\n"
+#~ "Day 9. Kitchen's cold too. Wrapped them in my coat.\n"
+#~ "Day 30. We're leaving on the last shuttle. I left the coat. And a note: please keep them warm. I know that's silly. You're a frozen moon."
+#~ msgstr ""
+#~ "第 1 天。暖气停了。把幼苗搬进了厨房。\n"
+#~ "第 9 天。厨房也冷了。用我的外套把它们裹起来。\n"
+#~ "第 30 天。我们要坐最后一班穿梭机走了。外套留下了。还有一张纸条：请让它们保持温暖。我知道这很傻。你是一颗冰冻的卫星。"
+
+#~ msgid ""
+#~ "[Under the note from Day 30, a new line in bright ink:]\n"
+#~ "\n"
+#~ "Kept them warm. They're fine. They're more than fine.\n"
+#~ "\n"
+#~ "— LM-1 (and WREN, who wants it known she helped)"
+#~ msgstr ""
+#~ "［在第 30 天的纸条下面，用明亮的墨水写着新的一行：］\n"
+#~ "\n"
+#~ "一直让它们暖着。它们很好。好得不得了。\n"
+#~ "\n"
+#~ "— LM-1（还有 WREN，她希望大家知道她帮了忙）"
+
+#~ msgid ""
+#~ "ITEM 1: The system is spent. Motion to dissolve: carried.\n"
+#~ "ITEM 2: Clean-up costs. Motion to not: carried.\n"
+#~ "ITEM 3: The Settlers' ark keeps asking about a 'charter'. Motion to ignore: carried.\n"
+#~ "ITEM 4: Audit drones to continue indefinitely, for form's sake.\n"
+#~ "\n"
+#~ "Meeting closed. Lights left on."
+#~ msgstr ""
+#~ "议题一：星系已耗尽。解散动议：通过。\n"
+#~ "议题二：清理费用。不清理动议：通过。\n"
+#~ "议题三：定居者的方舟一直在询问一份“宪章”。忽略动议：通过。\n"
+#~ "议题四：审计无人机为了形式无限期继续运行。\n"
+#~ "\n"
+#~ "散会。灯没关。"
+
+#~ msgid ""
+#~ "Whoever you are,\n"
+#~ "\n"
+#~ "I kept the books for forty years. I wrote down every ton we took. I never wrote down what we left.\n"
+#~ "\n"
+#~ "If you're reading this in a garden on Anvil, then someone finally balanced the account. Thank you.\n"
+#~ "\n"
+#~ "— T. Hale, Accounts"
+#~ msgstr ""
+#~ "不管你是谁：\n"
+#~ "\n"
+#~ "我记了四十年的账。我们拿走的每一吨我都记下了。我们留下的，我从来没记过。\n"
+#~ "\n"
+#~ "如果你是在 Anvil 的花园里读到这封信，那终于有人把账算平了。谢谢你。\n"
+#~ "\n"
+#~ "— T. Hale，会计部"
+
+#~ msgid "An old station off the route. Wake it for Seeds."
+#~ msgstr "航线之外的一座旧清理站。唤醒它可以得到种子。"
+
+#~ msgid "An ice moon, core-mined until it froze."
+#~ msgstr "一颗冰卫星，被采矿直至核心，直到冻结。"
+
+#~ msgid "Cabins on skids round a plated yard, a greenhouse dome, fuel tanks, a comms mast and a snowcat."
+#~ msgstr "滑橇上的小屋围着一片铺板的院子，还有温室圆顶、燃料罐、通讯桅杆和一辆雪地车。"
+
+#~ msgid "An old core-drill derrick frozen into the ice; a geothermal tap when restored."
+#~ msgstr "一座冻在冰里的旧岩芯钻塔；修复后成为地热井。"
+
+#~ msgid "The shaft under its headframe and winder house; cold mist, then a warm glow."
+#~ msgstr "井架和绞车房下面的竖井；先是冷雾，后来透出暖光。"
+
+#~ msgid "Geothermal pools with a bathhouse and boardwalk; frozen, then steaming."
+#~ msgstr "带澡堂和木栈道的地热池；先是结冰，后来冒起热气。"
+
+#~ msgid "The miners' first open-pit strip mine, closest to the twin suns."
+#~ msgstr "矿工们的第一座露天矿，离双子太阳最近。"
+
+#~ msgid "Timber raft deck on rusted pontoons: workshop shack, store, deck crane, fuel tank, moorings."
+#~ msgstr "锈蚀浮筒上的木筏甲板：工棚、商店、甲板吊车、燃料罐、系泊处。"
+
+#~ msgid "A sandy islet with a stilt deck and huts over the water, boardwalk, beached skiff."
+#~ msgstr "一座沙质小岛，水上有高脚平台和小屋，还有木栈道和搁浅的小艇。"
+
+#~ msgid "A half-sunk mining barge by a sandbar; hoppers turn to planters when restored."
+#~ msgstr "沙洲旁一艘半沉的采矿驳船；修复后料斗变成花槽。"
+
+#~ msgid "An old jack-up dredging rig with bucket ladder, derrick and crane."
+#~ msgstr "一座旧的自升式挖泥平台，带斗链、钻塔和吊车。"
+
+#~ msgid "Bleached coral breaking the surface among nets; live coral and floating gardens when restored."
+#~ msgstr "白化的珊瑚在渔网间露出水面；恢复后会长出活珊瑚和漂浮花园。"
+
+#~ msgid "Rows of mooring buoys strung with rope and ghost nets; light caps when futuristic."
+#~ msgstr "一排排挂着绳索和幽灵渔网的系泊浮标；未来化后会戴上发光灯帽。"
+
+#~ msgid "hub base: casting hall, two stacks, conveyor truss and hopper, ore spur, ember slag tip, buried hauler"
+#~ msgstr "主基地：铸造大厅、两座烟囱、输送桁架和料斗、矿石支线、余烬矿渣堆、被埋的运输车"
+
+#~ msgid "a colossal 130 m foundry stack on buttresses, pipes and slag tips"
+#~ msgstr "一座高130米的巨型铸造烟囱，立在扶壁上，周围是管道和渣堆"
+
+#~ msgid "running furnace pouring molten slag down a channel to a pool; ladle crane; cools as restored"
+#~ msgstr "运转中的熔炉把熔渣顺着沟槽倒进池子；钢包吊车；修复后会冷却"
+
+#~ msgid "collapsed smelter hall frame, tipped and spilled pots, a toppled stack; restored as a planted pergola"
+#~ msgstr "倒塌的冶炼大厅骨架、翻倒洒出的炉罐、一座倒下的烟囱；修复后成为种满植物的花架"
+
+#~ msgid "A dark, groovy forge that learns to hope."
+#~ msgstr "一座学会希望的幽暗律动熔炉。"
+
+#~ msgid "The ark's theme, for the journey home."
+#~ msgstr "方舟的主题曲，献给回家的旅程。"
+
+#~ msgid "General helper. Assign it to Clean, Plant or Water on the Allocation Board. Slower than a specialist."
+#~ msgstr "通用帮手。在分配面板上指派它清理、种植或浇水。比专精机器人慢。"
+
+#~ msgid ""
+#~ "BACK SOON\n"
+#~ "\n"
+#~ "Gone to the evacuation briefing.\n"
+#~ "If you need bread, the key is under the blue pot.\n"
+#~ "Pay me next week.\n"
+#~ "\n"
+#~ "— Marta"
+#~ msgstr ""
+#~ "马上回来\n"
+#~ "\n"
+#~ "去参加撤离说明会了。\n"
+#~ "要面包的话，钥匙在蓝色花盆下面。\n"
+#~ "下周再付钱给我。\n"
+#~ "\n"
+#~ "—— Marta"
+
+#~ msgid ""
+#~ "- water the tomatoes (again)\n"
+#~ "- ask the council about the haze, AGAIN\n"
+#~ "- seed swap Saturday\n"
+#~ "- tell the cleanup units the park is not a dumping zone, they keep sorting the benches\n"
+#~ "- buy gloves\n"
+#~ "- don't cry about the oak"
+#~ msgstr ""
+#~ "- 给番茄浇水（又要浇）\n"
+#~ "- 去问议会雾霾的事，又要问\n"
+#~ "- 周六种子交换会\n"
+#~ "- 告诉清理机器人公园不是垃圾场，它们一直在给长椅分类\n"
+#~ "- 买手套\n"
+#~ "- 别为那棵橡树哭"
+
+#~ msgid ""
+#~ "TO: All Cleaning Robots\n"
+#~ "FROM: Town Cleaning Office\n"
+#~ "RE: Pause\n"
+#~ "\n"
+#~ "The town is leaving for the Cradle.\n"
+#~ "There is not enough power left to keep every robot running.\n"
+#~ "All robots will pause until we come back.\n"
+#~ "\n"
+#~ "Thank you for your work.\n"
+#~ "We will be back."
+#~ msgstr ""
+#~ "致：全体清洁机器人\n"
+#~ "发自：城镇清洁办公室\n"
+#~ "事由：暂停\n"
+#~ "\n"
+#~ "全城正动身前往 Cradle号。\n"
+#~ "剩下的电不够让每台机器人继续运转。\n"
+#~ "所有机器人暂停，直到我们回来。\n"
+#~ "\n"
+#~ "谢谢你们的工作。\n"
+#~ "我们会回来的。"
+
+#~ msgid ""
+#~ "\"Hi, it's Dad. The shuttle's tomorrow at six. They said one bag each, so... pick your favorite stuffed animal, not all of them, okay? And... we're leaving the cleanup bots running. They'll keep it tidy for when we come back. It won't be long. Love you. Bye.\"\n"
+#~ "\n"
+#~ "[Message saved]"
+#~ msgstr ""
+#~ "“嗨，是爸爸。穿梭机明天六点出发。他们说每人一个包，所以……挑你最喜欢的毛绒玩具，别全带，好吗？还有……我们会让清理机器人继续运转。它们会保持整洁，等我们回来。不会太久的。爱你。拜拜。”\n"
+#~ "\n"
+#~ "[留言已保存]"
+
+#~ msgid ""
+#~ "THE CRADLE IS WATCHING OVER US\n"
+#~ "\n"
+#~ "Every seed. Every spore. Every egg.\n"
+#~ "Safe in orbit until the Greenfall.\n"
+#~ "\n"
+#~ "KEEP YOUR STREETS CLEAN — THE ROBOTS CAN'T DO IT ALONE\n"
+#~ "\n"
+#~ "(Someone has scratched underneath: \"they can if you let them\")"
+#~ msgstr ""
+#~ "CRADLE号守护着我们\n"
+#~ "\n"
+#~ "每一颗种子。每一个孢子。每一枚卵。\n"
+#~ "在轨道上安然无恙，直到 Greenfall。\n"
+#~ "\n"
+#~ "保持街道整洁——机器人无法独自完成\n"
+#~ "\n"
+#~ "（有人在下面刻着：“你们让它们做，它们就能”）"
+
+#~ msgid "A retired sweeper bot who refused to stop making beats. Every track was recorded on its own diagnostic beeper, between error codes."
+#~ msgstr "一台退休的清扫机器人，坚持不停地做节拍。每首曲子都是用它自己的诊断蜂鸣器在错误代码之间录下的。"
+
+#~ msgid "A beach band that played on floating junk rafts, drifting between islands mid-song. Their tour schedule depended entirely on the tide."
+#~ msgstr "一支在漂浮垃圾筏上演出的海滩乐队，唱着唱着就漂到了另一座岛。巡演日程完全取决于潮汐。"
+
+#~ msgid "Rime's beloved pianist, who played every concert in mittens. Critics called it muffled genius. Mittens called it frostbite prevention."
+#~ msgstr "Rime最受爱戴的钢琴家，每场音乐会都戴着连指手套演奏。评论家称之为闷声天才，Mittens说这只是为了防冻伤。"
+
+#~ msgid "Its sun and wind can fill up our power."
+#~ msgstr "那里的太阳和风能帮我们充满能量。"
+
+#~ msgid "Rime. So cold, Lumi. The miners took this moon's warm heart."
+#~ msgstr "Rime。好冷啊，Lumi。矿工们拿走了这颗卫星温暖的心。"
+
+#~ msgid "The old reactor is running again. It is giving us its power."
+#~ msgstr "旧反应堆又转起来了。它把电力给了我们。"
+
+#~ msgid "A wider sweep."
+#~ msgstr "扫得更宽。"
+
+#~ msgid "A robot workshop of its own in the yard. Walk up to it to build helpers that keep cleaning while you work."
+#~ msgstr "院子里一座独立的机器人工坊。走过去，造出在你干活时也不停清理的帮手。"
+
+#~ msgid "Adds a research desk. Study what you dig up to unlock machines and seeds."
+#~ msgstr "加装研究桌。研究你挖出的东西，解锁机器和种子。"
+
+#~ msgid "Adds a request board. Take on jobs for tokens and rare parts."
+#~ msgstr "加装委托板。接下委托，赚取代币和稀有零件。"
+
+#~ msgid "One of the old cleaners, working again. I had stopped hoping to see that."
+#~ msgstr "一台旧的清洁机器人，又开始干活了。我本来已经不指望能看到了。"
+
+#~ msgid "You are building a crew, Lumi. You won't be alone down there much longer."
+#~ msgstr "你在组建一支队伍，Lumi。你在下面不会孤单太久了。"
+
+#~ msgid "The whole planet. Blue is water. The rest is waiting for you."
+#~ msgstr "整个星球。蓝色是水。其余的在等你。"
+
+#~ msgid "Night on your side. I'm still here."
+#~ msgstr "你那边是夜里了。我还在这儿。"
+
+#~ msgid "The jukebox. It plays when someone works nearby. The diner cook put it on every night at closing."
+#~ msgstr "点唱机。附近有人干活，它就会响。餐馆的厨师每晚关门时都放它。"
+
+#~ msgid "Music on the ground again. Keep working, {name}. It plays as long as you do."
+#~ msgstr "地面上又有音乐了。继续干吧，{name}。你不停，它就不停。"
+
+#~ msgid "They wanted gardens on every roof. Let's give them that."
+#~ msgstr "他们想要每个屋顶上都有花园。我们给他们吧。"
+
+#~ msgid "You didn't only clean this world, {name}. You remembered it."
+#~ msgstr "你不只是打扫了这个世界，{name}。你记住了它。"
+
+#~ msgid "Small. Slow. Alive."
+#~ msgstr "小小的。慢慢的。活的。"
+
+#~ msgid "A signal. From above?"
+#~ msgstr "一个信号。从上面来的？"
+
+#~ msgid "Whoever built all this cared about it. You can tell."
+#~ msgstr "建造这一切的人很在乎它。看得出来。"
+
+#~ msgid "That car is not going anywhere. It would make a good planter."
+#~ msgstr "那辆车哪儿也去不了了。它可以做个好花盆。"
+
+#~ msgid "Sit by the fire a while, {name}. You have earned it."
+#~ msgstr "在火边坐一会儿吧，{name}。这是你应得的。"
+
+#~ msgid "...seed ark... wave... complete..."
+#~ msgstr "……种子方舟……一波……完成……"
+
+#~ msgid "Seed Ark wave done. The Cradle is already loading the next one. More seeds, more green. More light for your core."
+#~ msgstr "种子方舟这一波完成了。Cradle号已经在装载下一波了。更多种子，更多绿色。给你的核心更多光。"
+
+#~ msgid "Another wave planted across the planet. The Cradle hums a little louder each time."
+#~ msgstr "又一波种遍了星球。Cradle号每次都哼得更响一点。"
+
+#~ msgid "Wave after wave. We're not finishing a job any more, {name}. We're tending a garden."
+#~ msgstr "一波接一波。我们已经不是在完成一项工作了，{name}。我们是在照料一座花园。"
+
+#~ msgid "New ground. I don't know this place."
+#~ msgstr "新的土地。我不认识这里。"
+
+#~ msgid "Open country. No streets, no walls. The same work."
+#~ msgstr "开阔的原野。没有街道，没有墙。同样的工作。"
+
+#~ msgid "Every part of Verdance has its own colours under the trash. Let's see what these are."
+#~ msgstr "Verdance 的每个地方，在垃圾下都有自己的颜色。我们来看看这里是什么颜色。"
+
+#~ msgid "Every outpost you repair brings the far ground closer."
+#~ msgstr "你每修好一座前哨站，远处的土地就近了一些。"
+
+#~ msgid "The outpost is stronger now."
+#~ msgstr "前哨站更强了。"
+
+#~ msgid "The outpost is upgraded. Bales weigh in for more there."
+#~ msgstr "前哨站升级了。捆包在那里称出来更值钱。"
+
+#~ msgid "...hot... so much sand... Lumi?"
+#~ msgstr "……好热……好多沙子……Lumi？"
+
+#~ msgid "Sand to the edge of the world. There used to be a whole power grid out here. The well is dry, so the Drips will need tanks."
+#~ msgstr "沙子一直延伸到世界尽头。这里曾经有一整张电网。井已经干了，所以 Drip 需要水箱。"
+
+#~ msgid "The Dust Flats. I remember the photos: blue panels to the horizon, humming. We can do that again. Plant windbreaks first."
+#~ msgstr "尘土平原。我记得那些照片：蓝色的面板一直铺到地平线，嗡嗡作响。我们可以再做到。先种防风林。"
+
+#~ msgid "...cold... ice on the lens..."
+#~ msgstr "……好冷……镜头上结冰了……"
+
+#~ msgid "The Frozen Port. Everything is locked in ice, junk included. Your beam can melt it, slowly. Heaters do it properly."
+#~ msgstr "冰封港口。一切都被锁在冰里，废料也是。你的光束能融化它，很慢。加热器才是正经办法。"
+
+#~ msgid "The Frozen Port. Ships came in here every hour once. Thaw it, and the plants will need a greenhouse, or very stubborn seeds."
+#~ msgstr "冰封港口。以前每小时都有船进港。把它解冻，植物还需要温室，或者非常倔强的种子。"
+
+#~ msgid "...water... everywhere... rooftops?"
+#~ msgstr "……水……到处都是……屋顶？"
+
+#~ msgid "The Sunken City. That's the old downtown under there. Skimmers first: clean the water and the old pumps can run again."
+#~ msgstr "沉没之城。下面就是老市中心。先派 Skimmer：把水清干净，老水泵就能重新运转。"
+
+#~ msgid "The Sunken City. I had friends in those towers. Their names are in my archive. Let's bring the streets back up for them."
+#~ msgstr "沉没之城。我在那些高楼里有朋友。他们的名字在我的档案里。为了他们，把街道找回来吧。"
+
+#~ msgid "...Cradle... signal... strong..."
+#~ msgstr "……Cradle号……信号……很强……"
+
+#~ msgid "This is where the Cradle left from. The launch city. The ground crews kept the towers shining. Only the landing field is buried."
+#~ msgstr "Cradle号就是从这里出发的。发射之城。地勤人员一直让高塔闪闪发亮。只有着陆场被掩埋了。"
+
+#~ msgid "Cradle Returns. If we clean and green that pad, the ark can land. I mean really land. Here."
+#~ msgstr "Cradle号归来。如果我们把那个平台清理干净、种上绿色，方舟就能降落了。我是说真正地降落。就在这里。"
+
+#~ msgid "Lumi. This is the launch field. I watched it from orbit the night we left. Clean the pad, plant it, keep it alive. Then we call them home."
+#~ msgstr "Lumi。这就是发射场。我们离开的那晚，我从轨道上看着它。清理平台，种上植物，让它活着。然后我们就召唤他们回家。"
+
+#~ msgid "...wind... coming..."
+#~ msgstr "……风……要来了……"
+
+#~ msgid "Wind's rising. Planted hexes hold, and Sustained ones shelter their neighbours. The rest, well."
+#~ msgstr "风越来越大了。种了植物的六角格能挺住，稳定的还能庇护邻格。其余的嘛，就那样了。"
+
+#~ msgid "Storm front from the flats. Get the robots home or keep sweeping, your choice. The hedges will hold."
+#~ msgstr "平原上来的风暴前锋。让机器人回家，或者继续清扫，你来决定。树篱会挺住的。"
+
+#~ msgid "...quiet... again..."
+#~ msgstr "……又……安静了……"
+
+#~ msgid "Storm's past. It dropped junk on {n} hexes. The sheltered ones came through clean."
+#~ msgstr "沙暴过去了。它往 {n} 个六角格上倒了废料。有庇护的那些安然无恙。"
+
+#~ msgid "There. The wind gave some of it back. Plant a windbreak and it won't next time."
+#~ msgstr "好了。风把一些废料吹回来了。种一道防风林，下次就不会了。"
+
+#~ msgid "Storm over. Every Sustained hex out there is a wall now. Good walls."
+#~ msgstr "沙暴结束。外面每一个稳定的六角格现在都是一堵墙。好墙。"
+
+#~ msgid "...melting... good..."
+#~ msgstr "……在融化……很好……"
+
+#~ msgid "There, the ice let go. The junk underneath is just junk again. Scoop away."
+#~ msgstr "好了，冰松开了。下面的废料又只是废料了。铲吧。"
+
+#~ msgid "...glass... warm..."
+#~ msgstr "……玻璃……温暖……"
+
+#~ msgid "Glass, a frame and a little heat. That's all a garden needs, apparently."
+#~ msgstr "玻璃、一个框架，加一点热量。看来花园需要的就只有这些。"
+
+#~ msgid "...pumps... running..."
+#~ msgstr "……水泵……运转中……"
+
+#~ msgid "The pumps are running! The water's going down. Look, a street."
+#~ msgstr "水泵转起来了！水位在下降。看，一条街。"
+
+#~ msgid "Water level dropped. There's a whole ring of streets out there now, and a lot of stranded junk on them."
+#~ msgstr "水位下降了。外面现在露出一整圈街道，上面有很多搁浅的废料。"
+
+#~ msgid "...pad... lights..."
+#~ msgstr "……平台……灯光……"
+
+#~ msgid "The landing pad is clean. Now it needs to be alive. Plant it and keep it Sustained."
+#~ msgstr "着陆平台干净了。现在它需要焕发生机。种上植物，让它保持稳定。"
+
+#~ msgid "Pad's clear. The ark won't land on bare concrete, though. It wants green under it."
+#~ msgstr "平台清空了。不过方舟不会降落在光秃秃的水泥上。它想要下面有绿色。"
+
+#~ msgid "The pad lights are on. The Cradle can see them from orbit. It's watching, Lumi."
+#~ msgstr "平台的灯亮了。Cradle号在轨道上能看见。它在看着，Lumi。"
+
+#~ msgid "...Cradle... coming... home..."
+#~ msgstr "……Cradle号……要……回家了……"
+
+#~ msgid "Lumi. The beacon is lit. The Cradle has answered. It's coming home."
+#~ msgstr "Lumi。信标亮了。Cradle号回应了。它要回家了。"
+
+#~ msgid "Pad green, district thriving, beacon lit. Ark Cradle, you are clear to land. I have waited a long time to say that."
+#~ msgstr "平台绿了，街区繁茂，信标点亮。方舟 Cradle号，准许降落。这句话我等了好久好久。"
+
+#~ msgid "Lumi. The Cradle is coming home. Because of you. Small, blue, stubborn you."
+#~ msgstr "Lumi。Cradle号要回家了。因为你。小小的、蓝色的、倔强的你。"
+
+#~ msgid "...relay locking... Lumi? Lumi, I can hear you. Properly."
+#~ msgstr "……中继锁定中……Lumi？Lumi，我能听见你了。清清楚楚。"
+
+#~ msgid "Quarter charge. The relay finally stopped crackling. Hello, properly this time."
+#~ msgstr "充了四分之一。中继终于不再噼啪响了。你好，这次是真的好好打招呼了。"
+
+#~ msgid "...brighter... you're brighter..."
+#~ msgstr "……更亮了……你更亮了……"
+
+#~ msgid "Half charged. You're glowing, Lumi. Properly glowing."
+#~ msgstr "充了一半。你在发光，Lumi。真正地发光。"
+
+#~ msgid "Half full. The ark's sensors flagged you as a new star. I didn't correct them."
+#~ msgstr "一半满了。方舟的传感器把你标记成了一颗新星。我没有纠正它们。"
+
+#~ msgid "...look up... tonight... look up..."
+#~ msgstr "……今晚……抬头看……抬头看……"
+
+#~ msgid "Look up tonight. The steady light, west to east. That's us. We're coming."
+#~ msgstr "今晚抬头看看。那道平稳的光，从西到东。那是我们。我们来了。"
+
+#~ msgid "The Cradle is close enough to see now. Every night, a little closer."
+#~ msgstr "Cradle号已经近得能看见了。每晚都更近一点。"
+
+#~ msgid "...you're dim... find green... any green..."
+#~ msgstr "……你很暗……找绿色……任何绿色……"
+
+#~ msgid "Your core's low. Plant something, Lumi. Anything. Green light is green light."
+#~ msgstr "你的核心电量低。种点东西，Lumi。什么都行。绿光就是绿光。"
+
+#~ msgid "Running a little dim. A few blooms will fix that."
+#~ msgstr "有点暗了。开几朵花就好了。"
+
+#~ msgid "...music... out here?..."
+#~ msgstr "……音乐……在这种地方？……"
+
+#~ msgid "A piano. In the desert. I have so many questions and none of them will be answered."
+#~ msgstr "一架钢琴。在沙漠里。我有好多问题，而且一个都不会有答案。"
+
+#~ msgid "It's out of tune in a way that sounds deliberate now. Like the dunes learned a song."
+#~ msgstr "它走调走得现在听起来像是故意的了。就像沙丘学会了一首歌。"
+
+#~ msgid "...someone dressed it... for the cold..."
+#~ msgstr "……有人给它穿上了……御寒的……"
+
+#~ msgid "They built snowmen around the old loaders for luck. I think it worked, a bit. It's still standing."
+#~ msgstr "他们在旧装卸机外面堆雪人，图个好运。我觉得多少有点用。它还站着呢。"
+
+#~ msgid "...a letter... from before the water..."
+#~ msgstr "……一封信……来自大水之前……"
+
+#~ msgid "Somebody stayed to remember where the streets were. We should plant where the bakery was."
+#~ msgstr "有人留下来，记住街道原来在哪里。我们应该在原来面包店的地方种点东西。"
+
+#~ msgid "...welcome... home..."
+#~ msgstr "……欢迎……回家……"
+
+#~ msgid "They kept repainting it. Three hundred years of 'welcome home' for a ship that hadn't come yet."
+#~ msgstr "他们一遍又一遍地重新漆它。三百年的“欢迎回家”，献给一艘还没回来的船。"
+
+#~ msgid "...a puzzle... one left..."
+#~ msgstr "……一道谜题……还剩一个……"
+
+#~ msgid "Five letters, what grows back if you let it. You got it on the first try."
+#~ msgstr "一个字，只要你让它，它就会长回来。你一下就答对了。"
+
+#~ msgid "...hop... hop..."
+#~ msgstr "……跳……跳……"
+
+#~ msgid "One, two, three... I'm counting the hover bowl as a foot. Don't tell anyone."
+#~ msgstr "一、二、三……悬浮底座我就算作一只脚了。别告诉别人。"
+
+#~ msgid "...up... it went up..."
+#~ msgstr "……上去了……它飞上去了……"
+
+#~ msgid "It's heading for the Cradle. I'll tell the bridge to watch for a red balloon."
+#~ msgstr "它正朝 Cradle号飞去。我会让舰桥留意一只红气球。"
+
+#~ msgid "...a letter... for you..."
+#~ msgstr "……一封信……给你的……"
+
+#~ msgid "'Please don't scoop the cat.' Excellent advice. Still valid."
+#~ msgstr "“请不要把猫铲走。”非常好的建议。至今有效。"
+
+#~ msgid "The blue door, the flower box, the tomato that counts as a flower. Let's find it."
+#~ msgstr "蓝色的门，花箱，还有算作花的番茄。我们去找找吧。"
+
+#~ msgid "...small... old... patient..."
+#~ msgstr "……小小的……古老的……耐心的……"
+
+#~ msgid "It looks like it's been expecting you. Trees are like that."
+#~ msgstr "它看起来像是一直在等你。树就是这样。"
+
+#~ msgid "...a signal... faint..."
+#~ msgstr "……一个信号……很微弱……"
+
+#~ msgid "That tone. That's the Cradle's beacon. Somebody out here kept listening the whole time."
+#~ msgstr "那个声音。那是 Cradle号的信标。外面有人一直在听，从没停过。"
+
+#~ msgid "...another pod... older..."
+#~ msgstr "……另一个舱……更古老……"
+
+#~ msgid "SK-0. A seed-keeper before you. I didn't know there were any. The Cradle never told me."
+#~ msgstr "SK-0。在你之前的一位种子守护者。我都不知道还有别的守护者。Cradle号从没告诉过我。"
+
+#~ msgid "...soil... from home..."
+#~ msgstr "……泥土……来自家乡……"
+
+#~ msgid "A bit of the first garden, already spilled on new ground. That's how it starts."
+#~ msgstr "第一座花园的一点点，已经撒在新的土地上了。一切就是这样开始的。"
+
+#~ msgid "...the vault... other worlds..."
+#~ msgstr "……种子库……其他世界……"
+
+#~ msgid "The Cradle's seed vault has a lot more in it than one planet's worth. There are other worlds out here, Lumi. Ruined ones. Waiting."
+#~ msgstr "Cradle号的种子库里装的，远不止一个星球的份。外面还有别的世界，Lumi。满目疮痍的世界。在等着。"
+
+#~ msgid "Heirlooms, a whole map of worlds. Verdance stays green; we just take what we learned somewhere new."
+#~ msgstr "传家宝，一整张世界地图。Verdance 依然葱绿；我们只是把学到的带去别处。"
+
+#~ msgid "...new ground... new junk..."
+#~ msgstr "……新的土地……新的废料……"
+
+#~ msgid "New world, new sky. Same job. You're better at it than you were the first time."
+#~ msgstr "新世界，新天空。还是老活儿。你比第一次干得更好了。"
+
+#~ msgid "Look at that. Ruined, dusty, nobody's planted anything in centuries. You know what to do."
+#~ msgstr "看看这里。满目疮痍，尘土飞扬，几百年都没人种过东西了。你知道该怎么做。"
+
+#~ msgid "A bench, a lamp, a fountain. It looks like a place people would come back to."
+#~ msgstr "一张长椅，一盏灯，一座喷泉。这里像一个人们会回来的地方。"
+
+#~ msgid "...new sky... two suns..."
+#~ msgstr "……新的天空……两个太阳……"
+
+#~ msgid "Another world left for dead. It doesn't know about you yet. It's about to."
+#~ msgstr "又一个被丢下等死的世界。它还不知道你。马上就知道了。"
+
+#~ msgid "...signal... old one..."
+#~ msgstr "……信号……很旧的……"
+
+#~ msgid "Picked up something old on the band. An old message. Want to read it?"
+#~ msgstr "我在频段上收到了一些旧东西。一条旧消息。想读吗？"
+
+#~ msgid "Half-way here. Every time this place gets greener, its ghosts start talking. I've got another one for you."
+#~ msgstr "这里过半了。每次这地方变绿一点，它的幽灵就开始说话。我又给你找到一个。"
+
+#~ msgid "...green... all of it..."
+#~ msgstr "……绿色……全部……"
+
+#~ msgid "That's the whole planet breathing again. The Cradle will have seen that from orbit."
+#~ msgstr "整个星球又开始呼吸了。Cradle 号在轨道上一定看见了。"
+
+#~ msgid "Another world alive. I logged it for the Cradle: 'Planet restored. Robot insufferably pleased with itself.' Accurate?"
+#~ msgstr "又一个世界活过来了。我给 Cradle 号记了一笔：“星球已恢复。机器人得意得让人受不了。”准确吗？"
+
+#~ msgid "...five... five..."
+#~ msgstr "……五个……五个……"
+
+#~ msgid "Five worlds. All of them green. Lumi, I think the charter's met. Let's go home."
+#~ msgstr "五个世界。全都绿了。Lumi，我觉得宪章已经满足了。我们回家吧。"
+
+#~ msgid "Every world around both suns, alive. Back to Verdance. Build the big one. It's time."
+#~ msgstr "两个太阳周围的每个世界都活过来了。回 Verdance 去。造那个大家伙。是时候了。"
+
+#~ msgid "...big... very big..."
+#~ msgstr "……好大……非常大……"
+
+#~ msgid "That is the biggest rocket I've ever seen, and I've seen the inside of a cargo pod at re-entry."
+#~ msgstr "这是我见过的最大的火箭，而我可是见过再入大气层时货运舱里面的样子。"
+
+#~ msgid "The Homeward rocket. Made from all five worlds. Plant the last seed, Lumi, and then we fly."
+#~ msgstr "归乡火箭。用全部五个世界造成。种下最后一颗种子，Lumi，然后我们就出发。"
+
+#~ msgid "There. The last seed, in the ground where the Cradle left from. Now it's our turn to leave, and come back properly."
+#~ msgstr "好了。最后一颗种子，种在 Cradle 号出发的土地上。现在轮到我们出发，然后好好地回来。"
+
+#~ msgid "An ice moon. The miners kept their cold storage out here. Cold keeps things, {name}. Even old secrets."
+#~ msgstr "一颗冰卫星。矿工们把冷库设在这里。寒冷能保存东西，{name}。连旧秘密也是。"
+
+#~ msgid "Everything froze where they dropped it. Even the junk looks like it's waiting for a refund."
+#~ msgstr "一切都冻在了他们随手丢下的地方。连垃圾看起来都在等退款。"
+
+#~ msgid "That silo was a seed vault before the miners made it a depot. Someone kept seeds hidden in the bottom tier anyway. I'd have liked to meet them."
+#~ msgstr "那座筒仓在矿工们把它改成仓库之前，是个种子库。还是有人在最底层藏了种子。真想见见那个人。"
+
+#~ msgid "A desert world. It wasn't always one. The miners pumped its water dry and sold it by the litre."
+#~ msgstr "一个沙漠世界。它以前不是这样的。矿工们把它的水抽干，按升卖掉了。"
+
+#~ msgid "Sun, sand and one very small robot. I like our odds. Mostly."
+#~ msgstr "阳光、沙子，还有一个非常小的机器人。我觉得我们胜算不小。大概吧。"
+
+#~ msgid "Old survey file, partial: 'Remaining yield negligible. Recommend abandonment in place.' In place. That's their phrase for leaving the mess."
+#~ msgstr "旧勘测档案，残缺：“剩余产量可忽略。建议就地废弃。”就地。他们管留下烂摊子叫这个。"
+
+#~ msgid "Halfway green, on a planet they filed as 'negligible'. I'm keeping a list of their mistakes. It's getting long."
+#~ msgstr "一半变绿了，在一颗被他们归档为“可忽略”的星球上。我在列一张他们犯错的清单。越来越长了。"
+
+#~ msgid "That solar tower powered the pumps. When the water ran out they stopped paying for the mirrors, and they fell over one by one. You're standing them back up."
+#~ msgstr "那座太阳能塔曾为水泵供电。水用光后，他们就不再为镜子付钱，镜子一面接一面倒下了。你正在把它们扶起来。"
+
+#~ msgid "Shade, water, flowers in the sand. 'Negligible', they said. I'm framing that word."
+#~ msgstr "树荫、水、沙中的花。“可忽略”，他们说过。我要把这个词裱起来。"
+
+#~ msgid "Salt in the air, salt on the junk. Don't lick anything, {name}."
+#~ msgstr "空气里是盐，垃圾上也是盐。什么都别舔，{name}。"
+
+#~ msgid "Halfway. The water's clearing. The fish are cautiously reconsidering."
+#~ msgstr "过半了。海水在变清。鱼儿们正谨慎地重新考虑。"
+
+#~ msgid "Those surge gates kept the dredging yards dry. When they left, nobody closed them, and the sea took the yards back. Fair."
+#~ msgstr "那些防潮闸让挖泥场保持干燥。他们走的时候没人关闸，大海就把场地收了回去。公平。"
+
+#~ msgid "Mist on everything. If you get lost, follow the squelching. That'll be you."
+#~ msgstr "到处是雾。要是迷路了，就跟着啪嗒啪嗒的声音走。那就是你。"
+
+#~ msgid "Old report: 'Runoff within acceptable limits.' Acceptable to whom, I'd like to ask. The frogs weren't consulted."
+#~ msgstr "旧报告：“径流在可接受范围内。”对谁可接受，我倒想问问。没人问过青蛙。"
+
+#~ msgid "Halfway. The mist smells less like a laboratory every morning. Progress has a smell. It's mud."
+#~ msgstr "过半了。雾气每天早上都少一点实验室的味道。进步是有气味的。是泥巴味。"
+
+#~ msgid "That cooling tower ran the chemical works. The fungi moved in after the miners moved out. They've been cleaning up longer than we have. Respect."
+#~ msgstr "那座冷却塔供着化工厂运转。矿工们搬走后，真菌搬了进来。它们打扫的时间比我们还长。佩服。"
+
+#~ msgid "Clear air over the marsh. Reeds, frogs, real flowers. The runoff is just rain now."
+#~ msgstr "沼泽上空气清新。芦苇、青蛙、真正的花。排放物如今只是雨水。"
+
+#~ msgid "The air tastes like old pennies. I don't have a tongue. I can still tell."
+#~ msgstr "空气尝起来像旧硬币。我没有舌头。但我还是尝得出来。"
+
+#~ msgid "Halfway. Less rust in the wind. I don't have lungs, but I have standards."
+#~ msgstr "过半了。风里的锈少了。我没有肺，但我有标准。"
 
 #~ msgid "Tiers"
 #~ msgstr "等级"
