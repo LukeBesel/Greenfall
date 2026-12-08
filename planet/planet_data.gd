@@ -65,39 +65,53 @@ func generate(water_fraction: float = 0.25, city_count: int = 24) -> void:
 	city.resize(n)
 	junk.resize(n)
 	state.resize(n)
+	# [perf] The per-cell passes read local copies of the arrays and precomputed biome indices (the
+	# same values in the same order: it was BIOMES.find() per cell and an array slice per neighbour
+	# list, ~0.2 s of the survey on the loading screen).
+	var centers: PackedVector3Array = grid.centers
 	for i: int in n:
-		elevation[i] = noise.get_noise_3dv(grid.centers[i] * 1.5)
-		city[i] = -1
-		junk[i] = 1.0
+		elevation[i] = noise.get_noise_3dv(centers[i] * 1.5)
+	city.fill(-1)
+	junk.fill(1.0)
 	# Sea level at the requested water percentile (lakes and inland seas, no huge oceans:
 	# the noise keeps water broken into many bodies).
-	var sorted: Array = Array(elevation)
+	var sorted: PackedFloat32Array = elevation.duplicate()
 	sorted.sort()
-	var sea: float = float(sorted[int(n * water_fraction)])
+	var sea: float = sorted[int(n * water_fraction)]
+	var b_lake: int = BIOMES.find("lake")
+	var b_rust: int = BIOMES.find("rustlands")
+	var b_frost: int = BIOMES.find("frostcap")
+	var b_dust: int = BIOMES.find("dust_dunes")
+	var b_marsh: int = BIOMES.find("fungal_marsh")
+	var water: int = State.WATER
+	var half_pi: float = PI * 0.5
 	for i: int in n:
-		var c: Vector3 = grid.centers[i]
-		var lat: float = absf(asin(clampf(c.y, -1.0, 1.0))) / (PI * 0.5)
-		var m: float = moist.get_noise_3dv(c * 2.0)
 		if elevation[i] < sea:
-			biome[i] = BIOMES.find("lake")
-			state[i] = State.WATER
+			biome[i] = b_lake
+			state[i] = water
 			continue
+		var c: Vector3 = centers[i]
+		var lat: float = absf(asin(clampf(c.y, -1.0, 1.0))) / half_pi
+		var m: float = moist.get_noise_3dv(c * 2.0)
 		state[i] = State.JUNK
-		var b: String = "rustlands"
+		var b: int = b_rust
 		if lat > frost_lat:  # [late] thresholds from the world mix
-			b = "frostcap"
+			b = b_frost
 		elif m < dust_m and lat < dust_lat:
-			b = "dust_dunes"
+			b = b_dust
 		elif m > marsh_m:
-			b = "fungal_marsh"
-		biome[i] = BIOMES.find(b)
+			b = b_marsh
+		biome[i] = b
 	# Coasts become boardwalk/beach biome.
+	var b_coast: int = BIOMES.find("neon_coast")
+	var ns: PackedInt32Array = grid.neighbor_start
+	var nl: PackedInt32Array = grid.neighbor_list
 	for i: int in n:
-		if state[i] == State.WATER:
+		if biome[i] != b_rust or state[i] == water:
 			continue
-		for j: int in grid.neighbors(i):
-			if state[j] == State.WATER and biome[i] == BIOMES.find("rustlands"):
-				biome[i] = BIOMES.find("neon_coast")
+		for k: int in range(ns[i], ns[i + 1]):
+			if state[nl[k]] == water:
+				biome[i] = b_coast
 				break
 	_place_cities(city_count)
 	_place_hubs()
