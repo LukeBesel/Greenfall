@@ -111,7 +111,8 @@ func _build(c: int) -> void:
 		mi.material_override = dm
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mi.transform = xf
-	mi.set_instance_shader_parameter("sea", _sea_of(c))  # [water] ocean or lake (sphere_water.gdshader)
+	# [water] Ocean or lake (sphere_water.gdshader); dev: --water-sea=0..1 forces it (the ocean look on a near lake).
+	mi.set_instance_shader_parameter("sea", DevHooks.get_f("water-sea", 1.0) if DevHooks.has("water-sea") else _sea_of(c))
 	add_child(mi)
 	_cell[c] = mi
 	_tint(c, true)
@@ -327,7 +328,8 @@ func _sea_of(c: int) -> float:
 static func water_body(g: SphereGrid, cs: SphereCells, c: int, cap: int) -> PackedInt32Array:
 	var out := PackedInt32Array([c])
 	var seen := PackedByteArray()
-	seen.resize(cs.n)  # zeroed
+	seen.resize(cs.n)
+	seen.fill(0)
 	seen[c] = 1
 	var i: int = 0
 	while i < out.size() and out.size() < cap:

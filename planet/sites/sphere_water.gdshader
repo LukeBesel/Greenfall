@@ -43,11 +43,12 @@ uniform float moon_vis = 0.0;
 uniform float ripple_far = 250.0;
 
 // [water] Lakes blue-green, the ocean a deeper blue-teal; murky water grey-green with a brown cast.
-const vec3 CLEAR_DEEP = vec3(0.008, 0.052, 0.06);
+const vec3 CLEAR_DEEP = vec3(0.01, 0.058, 0.07);
 const vec3 CLEAR_SHALLOW = vec3(0.035, 0.165, 0.135);
 const vec3 SEA_DEEP = vec3(0.004, 0.038, 0.082);
 const vec3 SEA_SHALLOW = vec3(0.025, 0.155, 0.18);
-const vec3 SAND_BED = vec3(0.3, 0.27, 0.18);  // the light bed seen through clean shallows
+const vec3 AQUA = vec3(0.06, 0.23, 0.2);  // clean shallows over a light bed: turquoise
+const vec3 SAND_BED = vec3(0.3, 0.28, 0.19);  // the bed itself, right at the edge
 const vec3 MURKY_DEEP = vec3(0.042, 0.047, 0.033);  // [light] grey-green, not khaki
 const vec3 MURKY_SHALLOW = vec3(0.088, 0.086, 0.06);
 const vec3 SCUM = vec3(0.17, 0.16, 0.1);  // yellowed, dried-looking film
@@ -176,9 +177,11 @@ void fragment() {
 	// Body: shallow -> deep, murky -> clear; the ocean bluer and deeper than a lake.
 	vec3 cl_sh = mix(CLEAR_SHALLOW, SEA_SHALLOW, s);
 	vec3 cl_dp = mix(CLEAR_DEEP, SEA_DEEP, s);
-	// Clean shallows: the light sandy bed shows through near the bank.
+	// Clean shallows: the light bed shows through near the bank, turquoise a few metres out and
+	// sandy right at the edge (a milky mix of the two read as murk).
 	float bed = (1.0 - smoothstep(0.8, mix(5.0, 9.0, s), land_m)) * c;
-	cl_sh = mix(cl_sh, SAND_BED, bed * 0.45);
+	cl_sh = mix(cl_sh, AQUA, bed * 0.6);
+	cl_sh = mix(cl_sh, SAND_BED, (1.0 - smoothstep(0.6, 2.4, land_m)) * c * 0.3);
 	vec3 shallow = mix(MURKY_SHALLOW, cl_sh, c);
 	vec3 deep_c = mix(MURKY_DEEP, cl_dp, c);
 	vec3 col = mix(shallow, deep_c, smoothstep(0.0, 1.0, deep));
@@ -245,6 +248,6 @@ void fragment() {
 
 	// See-through over the shallows once it is clean; murky water stays nearly opaque.
 	float a_sh = mix(0.88, 0.4, c);
-	float a_dp = mix(0.97, mix(0.9, 0.94, s), c);
+	float a_dp = mix(0.97, mix(0.93, 0.96, s), c);  // [water] deep clean water: its own colour, not the mud bed
 	ALPHA = clamp(mix(a_sh, a_dp, smoothstep(0.0, 0.7, deep)) + fres * 0.25 + foam * 0.4 + lap * 0.08, 0.0, 1.0);
 }
