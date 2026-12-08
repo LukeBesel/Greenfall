@@ -64,6 +64,28 @@ static func record(traced: Array[String]) -> void:
 	print("[orbit-load] preload list %s: %d models" % [key, have.size()])
 
 
+## [perf] warm() beside the globe build: the build's first second is mostly waits on worker tasks
+## (the survey, the cell ledger, the far shell) with the main thread idle. begin_warm() starts it
+## (it yields like any build step, so the two share the loader's frames) and wait_warm() is where
+## the build used to call warm(). The globe build doesn't touch AssetLib's model caches, so the
+## worker mesh task still has them to itself.
+static var _warming: bool = false
+
+
+static func begin_warm() -> void:
+	_warming = true
+	_run_warm()
+
+
+static func _run_warm() -> void:
+	await warm()
+	_warming = false
+
+
+static func wait_warm() -> void:
+	while _warming and BuildBudget.active():
+		await BuildBudget.pause("preload")
+
 
 ## [v5load] Behind the loading screen: wait (yielding frames) for each listed model's file, which
 ## the loader threads have been reading since start(), then build its mesh within the frame

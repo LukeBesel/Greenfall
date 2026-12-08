@@ -84,6 +84,7 @@ func build(p_world: Node3D) -> void:
 	if DevHooks.has("load-report"):  # [orbE] the stretch before the first yield
 		print("[orbit-load] before globe: %d ms" % (Time.get_ticks_msec() - t0))
 	BuildBudget.span(0.0, 0.5)  # [orbE] loading bar: the globe is the first half
+	OrbitPreload.begin_warm()  # [perf] the build's own models beside the globe build (its main thread mostly waits on workers)
 	globe.refill_old_pads = not od.is_empty() and int(od.get("pads", 1)) < OrbitPlanet.PADS_V  # [v10base] an older save: junk back round the far pads
 	await globe.build(seed_v, spec, int(DevHooks.get_f("orbit-hubs", -1.0)), od.get("planet", {}), od.get("cells", {}), OrbitSave.site_cells(od), hook)
 	BuildBudget.span(0.5, 0.65)
@@ -124,7 +125,7 @@ func build(p_world: Node3D) -> void:
 	w.set("_cubes_root", cubes_root)
 	await BuildBudget.check("orbit crews")  # [orbE]
 	var tq: int = Time.get_ticks_msec()  # [orbE] load breakdown
-	await OrbitPreload.warm()  # [v5load] the build's own models: files from the loader threads, meshes within budget
+	await OrbitPreload.wait_warm()  # [v5load] the build's own models: files from the loader threads, meshes within budget
 	var site: Node3D = await globe.build_start_site()
 	BuildBudget.lap("orbit start site")
 	if DevHooks.has("load-report"):  # [orbE] what the start site loads on the main thread
