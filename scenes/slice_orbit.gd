@@ -1182,7 +1182,7 @@ func open_codex(tab: String = "") -> void:
 func set_input(on: bool) -> void:
 	var patch: Patch = w.get("patch")
 	if patch and patch.input is PlayerInput:
-		(patch.input as PlayerInput).enabled = on  # Command view: the move keys pan the view (SphereCommand)
+		(patch.input as PlayerInput).enabled = on and cam.view != "command"  # Command view: the move keys pan the view (SphereCommand)
 	cam.input_enabled = on
 
 
