@@ -267,7 +267,7 @@
       "requires_research": "multibot_blueprint",
       "name": "Multibot",
       "role": "any",
-      "desc": "General helper. Assign it to Clean, Plant or Water on the Allocation Board. Slower than a specialist.",
+      "desc": "Does any robot's job, a little slower than the robot built for it.",
       "recipe": [
         "chassis",
         "locomotion",
