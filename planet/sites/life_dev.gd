@@ -110,6 +110,22 @@ static func report(so: Node) -> String:
 	var cv: Variant = w.get_node_or_null("CellVerdure")
 	if cv is CellVerdure:
 		out.append("verdure %s" % str((cv as CellVerdure).stats))
+		# What stands on the green by kind (bushes and trees need a cell well inside the green,
+		# which a hex gets from its level: levels rise by themselves since planting was removed).
+		var used: Dictionary = {}
+		for k: Variant in (cv as CellVerdure).get("_kinds"):
+			var kd: Dictionary = k
+			var n: int = int(kd.get("top", 0)) - (kd.get("free", []) as Array).size()
+			if n > 0:
+				var group: String = str(kd.get("name", "")).get_slice("_", 0)
+				used[group] = int(used.get(group, 0)) + n
+		out.append("plants %s" % str(used))
+	var hl: Variant = w.get("hex_levels")
+	if hl is HexLevels:
+		var lv: Array[int] = []
+		for l: int in range(1, 6):
+			lv.append((hl as HexLevels).count_at_least(l))
+		out.append("hexes at level 1+..5+ %s, game %.0f s" % [str(lv), float(GameState.stats.get("time_played", 0.0))])
 	var fl: Variant = w.get_node_or_null("Flutter")
 	if fl is Flutter:
 		out.append("flutter %d" % (fl as Flutter).shown)
