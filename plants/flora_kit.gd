@@ -47,7 +47,7 @@ static func material() -> ShaderMaterial:
 static func material_near_fade() -> ShaderMaterial:
 	if _mat_fade == null:
 		_mat_fade = material().duplicate() as ShaderMaterial
-		_mat_fade.set_shader_parameter("near_fade", 1.0)
+		_mat_fade.set_shader_parameter("near_fade", 4.5)  # metres: whole from 4.5 m, gone inside about 2 m
 	return _mat_fade
 
 

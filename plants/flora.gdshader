@@ -15,7 +15,8 @@ uniform float gain = 1.0;
 uniform float leaf_gain = 1.0;
 // 0 = this plant's own colours; towards 1 the far crowns sink into the ground's green.
 uniform float lush = 1.0;
-// [regions] 1 on trees and bushes (FloraKit.material_near_fade): thinned out close to the camera.
+// [greening] Metres round the camera in which the plant dissolves (a street tree's crown over the
+// sidewalk, the camera behind Lumi); 0 = off (plants/town_green.gd sets it on its own copy).
 uniform float near_fade = 0.0;
 
 varying vec4 vc;
@@ -65,12 +66,9 @@ void fragment() {
 		NORMAL = -NORMAL;
 	}
 	ALPHA = t.a;
-	if (near_fade > 0.5) {
-		// a crown the camera is in thins out in a fine dither (it hid Lumi); from 4.5 m it is whole
-		// (at 4-9 m a birch beside Lumi showed as a stipple)
-		float keep = smoothstep(1.5, 4.5, length(VERTEX));
+	if (near_fade > 0.0) {
 		float ign = fract(52.9829189 * fract(dot(FRAGCOORD.xy, vec2(0.06711056, 0.00583715))));
-		if (keep < ign) {
+		if (smoothstep(near_fade * 0.45, near_fade, length(VERTEX)) < ign) {
 			discard;
 		}
 	}
