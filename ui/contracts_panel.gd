@@ -130,7 +130,10 @@ func _rebuild() -> void:
 		var done: bool = st == "done"
 		var pc := PanelContainer.new()
 		# [machines] A plain inset line per request; a finished one gets an olive edge.
-		pc.add_theme_stylebox_override("panel", MachineKit.fill(MachineKit.STEEL_DOWN, 3, 12, Color(MachineKit.OLIVE, 0.6) if done else MachineKit.SEAM))
+		var psb: StyleBoxFlat = MachineKit.fill(MachineKit.STEEL_DOWN, 3, 12, Color(MachineKit.OLIVE, 0.6) if done else MachineKit.SEAM)
+		psb.content_margin_top = 7  # [machines2] slimmer lines: three requests fit at 1.5x on 1280x720
+		psb.content_margin_bottom = 7
+		pc.add_theme_stylebox_override("panel", psb)
 		_rows.add_child(pc)
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 16)
@@ -161,7 +164,7 @@ func _rebuild() -> void:
 			pay.add_child(al)
 			row.add_child(pay)
 		var b := BenchKit.big_button(tr("Claim"))
-		b.custom_minimum_size = Vector2(130, 40)
+		b.custom_minimum_size = Vector2(130, 36)
 		b.add_theme_font_size_override("font_size", 17)
 		b.size_flags_horizontal = Control.SIZE_SHRINK_END
 		b.disabled = not done

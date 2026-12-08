@@ -237,7 +237,17 @@ func _ready() -> void:
 	_grid.size_flags_vertical = Control.SIZE_EXPAND_FILL  # [machines2] the Requests page's foot line sits at the bottom
 	_grid.add_theme_constant_override("h_separation", 14)
 	_grid.add_theme_constant_override("v_separation", 14)
-	scroll.add_child(_grid)
+	# [machines2] When the page has to scroll (Requests at a big interface scale) its content
+	# steps clear of the scroll bar instead of running under it.
+	var gpad := MarginContainer.new()
+	gpad.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	gpad.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	gpad.add_theme_constant_override("margin_right", 0)
+	scroll.add_child(gpad)
+	gpad.add_child(_grid)
+	var vbar: VScrollBar = scroll.get_v_scroll_bar()
+	vbar.visibility_changed.connect(func() -> void:
+		gpad.add_theme_constant_override("margin_right", 12 if vbar.visible else 0))
 	_populate()
 	_root.resized.connect(_relayout)
 	_relayout()
