@@ -27,7 +27,6 @@ const FIRST_MIN_M: float = 5.0
 const FIRST_RINGS: int = 5
 const FIRST_DISC_R: float = 0.6  # the first CD shows as a big disc on edge, turning over the junk: seen from the pad
 const FIRST_DISC_UP: float = 1.0  # over the hovering spot: its middle is about Lumi's head height
-const FIRST_RAY_H: float = 9.0
 const OFFSET := Vector3(-0.9, 0.04, 1.1)
 
 var world: Node
@@ -419,8 +418,9 @@ func _take_scratched(song_id: String) -> void:
 
 ## [v10snd] The first CD as the player sees it (the jewel case, even at 2.2x, was lost among the
 ## junk from the game camera): a big CD at head height, its flat side always to the camera, self-lit,
-## dark-rimmed so it stands out against pale litter, bobbing, in a ray of gold light. Gold, not the
-## guide's purple: it is a find, not the next step. No collider.
+## dark-rimmed so it stands out against pale litter, bobbing. No collider.
+## [palette] Its ray of gold light is gone: the guide's beam is amber now (the next step) and stood
+## beside it at the bench, fainter than the CD's ray (one guide at a time; a find is not the next step).
 static func build_first_cd() -> Node3D:
 	var root := Node3D.new()
 	root.name = "CD"
@@ -447,17 +447,6 @@ static func build_first_cd() -> Node3D:
 		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		m.albedo_color = row[2]
 		disc.add_child(EggProps.mesh(ProcMesh.cyl(r * float(row[0]), r * float(row[0]), float(row[1]), 40), m))
-	var q := QuadMesh.new()  # the ray: a strip of gold light behind the CD, strongest at the foot
-	q.size = Vector2(1.3, FIRST_RAY_H)
-	q.center_offset = Vector3(0, FIRST_RAY_H * 0.5, -0.1)
-	var mi := MeshInstance3D.new()
-	mi.name = "Ray"
-	mi.mesh = q
-	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var sm := ShaderMaterial.new()
-	sm.shader = _ray_shader()
-	mi.material_override = sm
-	face.add_child(mi)
 	var glint := OmniLight3D.new()
 	glint.name = "Glint"
 	glint.light_color = Color(1.0, 0.9, 0.6)
@@ -485,22 +474,6 @@ func _face_first(n: Node3D) -> void:
 		disc.visible = cam.global_position.distance_to(disc.global_position) > 2.6  # not a wall of CD when the camera passes through it
 		disc.position.y = FIRST_DISC_UP + 0.1 * sin(_spin * 2.0)
 		disc.rotation.z = 0.25 * sin(_spin * 1.3)  # a slow wobble
-
-
-static var _ray: Shader
-static func _ray_shader() -> Shader:
-	if _ray == null:
-		_ray = Shader.new()
-		_ray.code = """shader_type spatial;
-render_mode unshaded, blend_mix, cull_disabled, depth_draw_never, shadows_disabled;
-void fragment() {
-	float side = 1.0 - abs(UV.x - 0.5) * 2.0;
-	float up = UV.y;  // 1 at the foot
-	ALBEDO = vec3(1.0, 0.8, 0.25);
-	ALPHA = 0.7 * smoothstep(0.0, 0.7, side) * up * smoothstep(2.0, 6.0, length(VERTEX));  // fades out near the camera: never a yellow screen
-}
-"""
-	return _ray
 
 
 ## A CD in a cracked jewel case, lying half out of it in the dirt. Scratched: a duller, greyer

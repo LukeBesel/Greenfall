@@ -71,7 +71,7 @@ func test_eligibility_from_context() -> void:
 	assert_false(early["wildlife_visit"], "wildlife needs a Sustained hex")
 	assert_false(early.has("ledger_audit"), "the audit event is gone")
 	var fresh: Dictionary = WorldEvents.eligible_ids({"junk_hexes": 30, "parts_left": 3, "flags": {}})  # [pace]
-	assert_false(fresh["rare_part_signal"], "the violet beam needs the Signal Finder")
+	assert_false(fresh["rare_part_signal"], "the signal beam needs the Signal Finder")
 	assert_false(fresh["salvage_surge"], "bale bonuses need the Baler")
 	var late: Dictionary = WorldEvents.eligible_ids({"junk_hexes": 0, "planted": 40, "robots": 6, "max_hex_level": 5, "parts_left": 0})
 	assert_false(late["supply_drop"])

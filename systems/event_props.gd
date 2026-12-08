@@ -5,11 +5,11 @@ extends RefCounted
 ## hiccup marker. Unshaded additive glow where the "futuristic" look fits, worn paint elsewhere.
 
 
-static func glow_mat(col: Color, alpha: float = 1.0, energy: float = 1.0) -> StandardMaterial3D:
+static func glow_mat(col: Color, alpha: float = 1.0, energy: float = 1.0, add: bool = true) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD if add else BaseMaterial3D.BLEND_MODE_MIX
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	m.vertex_color_use_as_albedo = true
 	m.albedo_color = Color(col.r * energy, col.g * energy, col.b * energy, alpha)
@@ -34,6 +34,8 @@ static func _no_shadow(m: MeshInstance3D) -> MeshInstance3D:
 
 
 ## A soft vertical light pillar (fades out toward the top), visible from across the district.
+## [palette] Blended normally, at the event's own colour: added up over a pale sky or pad the
+## amber summed to a white streak (white beams are retired; the story guide's beam does the same).
 static func beacon(col: Color, height: float = 26.0, radius: float = 0.35) -> Node3D:
 	var n := Node3D.new()
 	n.name = "Beacon"
@@ -53,10 +55,10 @@ static func beacon(col: Color, height: float = 26.0, radius: float = 0.35) -> No
 			st.add_vertex(v[0])
 	var beam := MeshInstance3D.new()
 	beam.mesh = st.commit()
-	beam.material_override = glow_mat(col, 1.0, 1.4)
+	beam.material_override = glow_mat(col, 1.0, 1.0, false)
 	_no_shadow(beam)
 	n.add_child(beam)
-	var core := _mi(n, ProcMesh.cyl(radius * 0.18, radius * 0.25, height * 0.6, 8), glow_mat(col, 0.5, 2.0), Vector3(0, height * 0.3, 0))
+	var core := _mi(n, ProcMesh.cyl(radius * 0.18, radius * 0.25, height * 0.6, 8), glow_mat(col, 0.5, 1.0, false), Vector3(0, height * 0.3, 0))
 	_no_shadow(core)
 	return n
 

@@ -8,7 +8,7 @@ extends Node3D
 ##   rain_shower       rain keeps every plant watered (2 min), puddles shimmer
 ##   robot_hiccup      a helper robot freezes; walk over and press E to fix it
 ##   wildlife_visit    a rare animal visits a Sustained/Thriving hex; press E for a photo
-##   rare_part_signal  a violet beam marks a buried part; dig it up for a bonus rare part
+##   rare_part_signal  an amber beam marks a buried part; dig it up for a bonus rare part
 ## Nothing is ever lost: an event that times out just ends. Rewards scale with progress (see
 ## progress_cubes) so they stay a spike, never a flood. Also owns the cleaning streak (Streak)
 ## and the per-bale bonus (streak tier + surge share), applied by Patch when a bale is pressed.
@@ -1034,10 +1034,7 @@ func _start_signal(_d: Dictionary, force: bool) -> bool:
 
 
 func _update_signal() -> void:
-	var ring: MeshInstance3D = active.get("ring")
-	if is_instance_valid(ring):
-		var s: float = 1.0 + 0.06 * sin(_anim_t * 5.0)
-		ring.scale = Vector3(s, 1, s)
+	# [palette] The signal's ring stands still (it breathed at 0.8 Hz: a busy gold ring now it is amber).
 	var idx: int = int(active["part"])
 	var d: float = Vector2(world.field.part_pos[idx].x - world.patch.global_position.x, world.field.part_pos[idx].z - world.patch.global_position.z).length()
 	active["progress"] = tr("Signal %d%%") % int(clampf(1.0 - d / 40.0, 0.0, 1.0) * 100.0)

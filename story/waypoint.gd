@@ -1,7 +1,7 @@
 class_name Waypoint
 extends Node3D
 ## [onboard] "Where do I go?" (playtest 2: "Read a memory shard ... I don't know where to go").
-## A soft purple light beam stands on the current objective's target, a thin ring at its foot,
+## A soft light beam stands on the current objective's target, a thin ring at its foot,
 ## and a short trail of glowing chevrons runs along the ground from Lumi toward it, flowing
 ## forward. Hidden near the target, with the HUD, and while there is nothing to point at.
 ## Reduced motion: the chevrons don't flow.
@@ -62,11 +62,11 @@ void fragment() {
 	vec3 col = tint.rgb * energy;
 	if (beam) {
 		float across = 1.0 - abs(UV.x - 0.5) * 2.0;
-		float up = 1.0 - UV.y;  // 0 at the top, 1 at the foot
-		float body = pow(across, 1.8) * (0.15 + 0.85 * pow(up, 1.5));
-		float core = pow(across, 10.0) * (0.3 + 0.7 * up);
-		a = body * 0.5 + core * 0.4;
-		col = mix(col, mix(col, vec3(1.0, 0.93, 0.78), 0.45), core);  // a lighter amber core, never white
+		float up = UV.y;  // 1 at the foot, 0 at the top ([palette] it was 1.0 - UV.y: the beam was brightest 70 m up, off screen, and faint where it is seen)
+		float body = pow(across, 1.3) * (0.22 + 0.78 * pow(up, 1.2));
+		float core = pow(across, 6.0) * (0.35 + 0.65 * up);
+		a = body * 0.58 + core * 0.4;
+		col = mix(col, vec3(1.0, 0.86, 0.6), core * 0.3);  // a little lighter at the core, still amber
 	} else if (disc) {
 		float r = length(UV - vec2(0.5)) * 2.0;  // 0 centre, 1 edge
 		a = (1.0 - smoothstep(0.0, 1.0, r)) * 0.32 * step(r, 1.0);  // soft light where the beam meets the ground
