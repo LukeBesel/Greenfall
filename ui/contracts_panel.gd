@@ -114,6 +114,11 @@ static func _clock(s: float) -> String:
 
 
 func _rebuild() -> void:
+	# [machines2] Pad: a Claim that had the focus (or a new one) keeps it, so A claims the next
+	# one and the focus never falls to nothing when the claimed button goes.
+	var fo: Control = get_viewport().gui_get_focus_owner() if is_inside_tree() else null
+	var had_focus: bool = fo == null or _rows.is_ancestor_of(fo)
+	var claims_before: int = _claimable()
 	for c: Node in _rows.get_children():
 		_rows.remove_child(c)
 		c.queue_free()
@@ -174,6 +179,18 @@ func _rebuild() -> void:
 		row.add_child(b)
 		refs["btn"] = b
 		_row_refs.append(refs)
+	var f: Button = first_button()
+	if f and is_visible_in_tree() and (had_focus or _claimable() > claims_before):
+		f.grab_focus.call_deferred()
+
+
+func _claimable() -> int:
+	var n: int = 0
+	for r: Dictionary in _row_refs:
+		var b: Button = r.get("btn")
+		if is_instance_valid(b) and not b.disabled and not b.is_queued_for_deletion():
+			n += 1
+	return n
 
 
 func _tick() -> void:

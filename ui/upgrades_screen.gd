@@ -586,6 +586,10 @@ func _process(delta: float) -> void:
 		_refresh_t = 0.25
 		_refresh_all()
 		_wire_focus()
+		# [machines2] Focus is always drawn: when a bought or claimed row went away and took the
+		# focus with it, the pad gets the screen's first stop back (never nothing).
+		if get_viewport().gui_get_focus_owner() == null:
+			_focus_default()
 	_trade_t -= delta
 	if _trade_t <= 0.0:
 		_trade_t = 1.0
