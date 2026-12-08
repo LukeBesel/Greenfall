@@ -647,7 +647,7 @@ msgstr "[Bàšé %d ~]"
 msgid "Press  {open_globe}  to see how much of the planet is clean"
 msgstr "[Þŕéšš  {open_globe}  ţô šéé ĥôŵ mûçĥ ôƒ ţĥé þļàñéţ îš çļéàñ ~~~~~~~~~~~~~~~~~~]"
 
-#: planet/orbit/orbit_crews.gd:221
+#: planet/orbit/orbit_crews.gd:235
 msgid "Your robot cleaned a hex! It counts: %d / %d"
 msgstr "[Ýôûŕ ŕôbôţ çļéàñéð à ĥéx! Îţ çôûñţš: %d / %d ~~~~~~~~~~~~]"
 
@@ -905,7 +905,7 @@ msgstr ""
 "[ÇÔMÞÔŠŢ ÞŔÉŠŠ  Ļv %d\n"
 "ĥôþþéŕ %d%%  →  šééðš ~~~~~~~~~~~~]"
 
-#: plants/garden.gd:458
+#: plants/garden.gd:466
 msgid "A hex is fully restored. Something small is already living in it."
 msgstr "[À ĥéx îš ƒûļļý ŕéšţôŕéð. Šôméţĥîñĝ šmàļļ îš àļŕéàðý ļîvîñĝ îñ îţ. ~~~~~~~~~~~~~~~~~~~~]"
 
@@ -1594,7 +1594,7 @@ msgstr "[ĤÉX ÇĻÉÀÑ!  +%s ~~]"
 msgid "Milestone: %d hexes clean!"
 msgstr "[Mîļéšţôñé: %d ĥéxéš çļéàñ! ~~~~~~]"
 
-#: scenes/slice_orbit.gd:519 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:565
+#: scenes/slice_orbit.gd:519 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:778
 msgid "E   Fix the workbench"
 msgstr "E   [Fîx ţĥé ŵôŕķbéñçĥ ~~~]"
 
@@ -1680,8 +1680,8 @@ msgid "Lumi. Look up."
 msgstr "[Ļûmî. Ļôôķ ûþ. ~~]"
 
 #: story/bloom_finale.gd:19
-msgid "CRADLE:  SIX STATIONS HEARD.  GREEN FOUND ON VERDANCE.  COMING DOWN."
-msgstr "[ÇŔÀÐĻÉ:  ŠÎX ŠŢÀŢÎÔÑŠ ĤÉÀŔÐ.  ĜŔÉÉÑ FÔÛÑÐ ÔÑ VÉŔÐÀÑÇÉ.  ÇÔMÎÑĜ ÐÔŴÑ. ~~~~~~~~~~~~~~~~~~~~~]"
+msgid "CRADLE:  SIX BASES HEARD.  GREEN FOUND ON VERDANCE.  COMING DOWN."
+msgstr "[ÇŔÀÐĻÉ:  ŠÎX BÀŠÉŠ ĤÉÀŔÐ.  ĜŔÉÉÑ FÔÛÑÐ ÔÑ VÉŔÐÀÑÇÉ.  ÇÔMÎÑĜ ÐÔŴÑ. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: story/bloom_finale.gd:20
 msgid "It waited a long time for green to come back. You cleaned the ground, and it did."
@@ -3266,7 +3266,7 @@ msgstr "[%s ĥûmš ţô ţĥé šééðļîñĝš. Ŕéţîŕéméñţ šûîţ
 msgid "%s points proudly at a new bud."
 msgstr "[%s þôîñţš þŕôûðļý àţ à ñéŵ bûð. ~~~~~~~~]"
 
-#: systems/extras/radio.gd:186 tools/orbit_roundtrip.gd:586
+#: systems/extras/radio.gd:186 tools/orbit_roundtrip.gd:799
 msgid "E   CD player: %s"
 msgstr "E   [ÇÐ þļàýéŕ: %s ~~]"
 
@@ -11258,8 +11258,8 @@ msgid "Verdance"
 msgstr "[Véŕðàñçé ~]"
 
 #: data/homeward.json:planets[verdance].leave.toast
-msgid "Six stations awake, Lumi. Their robots can look after Verdance now."
-msgstr "[Šîx šţàţîôñš àŵàķé, Ļûmî. Ţĥéîŕ ŕôbôţš çàñ ļôôķ àƒţéŕ Véŕðàñçé ñôŵ. ~~~~~~~~~~~~~~~~~~~~]"
+msgid "Six bases awake, Lumi. Their robots can look after Verdance now."
+msgstr "[Šîx bàšéš àŵàķé, Ļûmî. Ţĥéîŕ ŕôbôţš çàñ ļôôķ àƒţéŕ Véŕðàñçé ñôŵ. ~~~~~~~~~~~~~~~~~~~]"
 
 #: data/homeward.json:planets[ochre].name data/planets.json:ochre.name data/telescope.json:planets_default[ochre].name
 msgid "Ochre"
@@ -11283,8 +11283,8 @@ msgid "Coming in a future update"
 msgstr "[Çômîñĝ îñ à ƒûţûŕé ûþðàţé ~~~~~~]"
 
 #: data/homeward.json:closed.home_line
-msgid "Six stations awake. The Cradle can hear us now. Come home, Lumi."
-msgstr "[Šîx šţàţîôñš àŵàķé. Ţĥé Çŕàðļé çàñ ĥéàŕ ûš ñôŵ. Çômé ĥômé, Ļûmî. ~~~~~~~~~~~~~~~~~~~]"
+msgid "Six bases awake. The Cradle can hear us now. Come home, Lumi."
+msgstr "[Šîx bàšéš àŵàķé. Ţĥé Çŕàðļé çàñ ĥéàŕ ûš ñôŵ. Çômé ĥômé, Ļûmî. ~~~~~~~~~~~~~~~~~~]"
 
 #: data/homeward.json:closed.home_step.text
 msgid "Go home"

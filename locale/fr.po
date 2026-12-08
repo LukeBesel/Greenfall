@@ -650,7 +650,7 @@ msgstr "Base %d"
 msgid "Press  {open_globe}  to see how much of the planet is clean"
 msgstr "Appuie sur  {open_globe}  pour voir la part propre de la planète"
 
-#: planet/orbit/orbit_crews.gd:221
+#: planet/orbit/orbit_crews.gd:235
 msgid "Your robot cleaned a hex! It counts: %d / %d"
 msgstr "Ton robot a nettoyé un hex ! Il compte : %d / %d"
 
@@ -908,7 +908,7 @@ msgstr ""
 "PRESSE À COMPOST  Niv %d\n"
 "trémie %d%%  →  graines"
 
-#: plants/garden.gd:458
+#: plants/garden.gd:466
 msgid "A hex is fully restored. Something small is already living in it."
 msgstr "Un hexagone est entièrement restauré. Quelque chose de tout petit y vit déjà."
 
@@ -1597,7 +1597,7 @@ msgstr "HEXAGONE PROPRE !  +%s"
 msgid "Milestone: %d hexes clean!"
 msgstr "Étape : %d hexagones propres !"
 
-#: scenes/slice_orbit.gd:519 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:565
+#: scenes/slice_orbit.gd:519 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:778
 msgid "E   Fix the workbench"
 msgstr "E   Réparer l'établi"
 
@@ -1683,7 +1683,7 @@ msgid "Lumi. Look up."
 msgstr "Lumi. Regarde en haut."
 
 #: story/bloom_finale.gd:19
-msgid "CRADLE:  SIX STATIONS HEARD.  GREEN FOUND ON VERDANCE.  COMING DOWN."
+msgid "CRADLE:  SIX BASES HEARD.  GREEN FOUND ON VERDANCE.  COMING DOWN."
 msgstr "CRADLE :  SIX STATIONS ENTENDUES.  DU VERT TROUVÉ SUR VERDANCE.  DESCENTE EN COURS."
 
 #: story/bloom_finale.gd:20
@@ -3269,7 +3269,7 @@ msgstr "%s fredonne pour les semis. La retraite lui va bien."
 msgid "%s points proudly at a new bud."
 msgstr "%s montre fièrement un nouveau bourgeon."
 
-#: systems/extras/radio.gd:186 tools/orbit_roundtrip.gd:586
+#: systems/extras/radio.gd:186 tools/orbit_roundtrip.gd:799
 msgid "E   CD player: %s"
 msgstr "E   Lecteur CD : %s"
 
@@ -11261,7 +11261,7 @@ msgid "Verdance"
 msgstr "Verdance"
 
 #: data/homeward.json:planets[verdance].leave.toast
-msgid "Six stations awake, Lumi. Their robots can look after Verdance now."
+msgid "Six bases awake, Lumi. Their robots can look after Verdance now."
 msgstr "Six stations réveillées, Lumi. Leurs robots peuvent veiller sur Verdance maintenant."
 
 #: data/homeward.json:planets[ochre].name data/planets.json:ochre.name data/telescope.json:planets_default[ochre].name
@@ -11286,7 +11286,7 @@ msgid "Coming in a future update"
 msgstr "Arrive dans une prochaine mise à jour"
 
 #: data/homeward.json:closed.home_line
-msgid "Six stations awake. The Cradle can hear us now. Come home, Lumi."
+msgid "Six bases awake. The Cradle can hear us now. Come home, Lumi."
 msgstr "Six stations réveillées. Le Cradle peut nous entendre maintenant. Rentre à la maison, Lumi."
 
 #: data/homeward.json:closed.home_step.text

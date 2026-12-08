@@ -16,7 +16,7 @@ static var wrapping_up: bool = false
 # l10n:begin
 const LINES: Array[Array] = [
 	["Lumi. Look up.", 3.5],
-	["CRADLE:  SIX STATIONS HEARD.  GREEN FOUND ON VERDANCE.  COMING DOWN.", 5.5],
+	["CRADLE:  SIX BASES HEARD.  GREEN FOUND ON VERDANCE.  COMING DOWN.", 5.5],
 	["It waited a long time for green to come back. You cleaned the ground, and it did.", 6.0],
 	["CRADLE:  WELCOME HOME, VERDANCE.", 5.0],
 	["The Settlers can come home now.", 4.5],
