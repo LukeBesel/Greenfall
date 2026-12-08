@@ -1442,6 +1442,23 @@ func _free_spot(d: Vector3) -> Vector3:
 	return d
 
 
+## Whether a Haul Bug can drive up to a bale lying at `d`: the spot itself, or a spot within its
+## reach of the bale (ARRIVE_M), is clear of the buildings. A bale Lumi put down in a nook between
+## buildings was taken for the crew's, and a Haul Bug stood 10 m from it, stalled, again and again
+## ("[soak] WARN robot Piston-50 (haulbug) stuck ... mode to_bale").
+const HAUL_STAND_M: float = 2.0
+
+
+func hauler_can_reach(d: Vector3) -> bool:
+	if swarm == null or not _inside_building(d, HAUL_CLEAR_M):
+		return true
+	for k: int in 8:
+		var side: Vector3 = SphereMath.any_perpendicular(d).rotated(d, float(k) / 8.0 * TAU)
+		if not _inside_building(SphereMath.advance(d, side, HAUL_STAND_M / surface.radius)[0], HAUL_CLEAR_M):
+			return true
+	return false
+
+
 func _inside_building(d: Vector3, margin: float = 0.35) -> bool:
 	for ob: Array in swarm.obstacles_near(d, margin + 0.05):
 		if d.angle_to(ob[0]) * surface.radius < float(ob[1]) + margin:

@@ -247,3 +247,63 @@ func test_a_stalled_haul_bug_takes_another_bale() -> void:
 	assert_eq(first, near_id, "it goes for the nearest bale first")
 	assert_eq(after, far_id, "after the stall it goes for the other bale, not the same one again")
 
+
+# --- A bale Lumi left where no Haul Bug can get to it ------------------------------------------------
+
+class BaleWorld extends Node3D:
+	var _cubes_root: Node3D
+	var depot: Node3D = null
+
+
+## Soak: a Haul Bug stalled 10 m from a bale of Lumi's that lay in a nook between buildings (inside
+## their keep-off circles on every side), dropped it and went for it again, for minutes. Such a
+## bale stays Lumi's; one beside a single wall is still fetched.
+func test_haulers_leave_a_bale_shut_in_by_buildings_to_lumi() -> void:
+	if _g5 == null:
+		_g5 = SphereGrid.new()
+		_g5.generate(5)
+		_g5.radius_m = SphereGrid.radius_for(5, 10.0)
+		_t5 = SphereTerrain.new(_g5, 7)
+	var cells := SphereCells.new(_g5.cell_count())
+	var surface := SphereSurface.new(_g5.radius_m)
+	surface.height_fn = _t5.height
+	var w := BaleWorld.new()
+	add_child_autofree(w)
+	w._cubes_root = Node3D.new()
+	w.add_child(w._cubes_root)
+	var crew := SphereCrew.new()
+	w.add_child(crew)
+	crew.setup(_g5, cells, null, surface, SphereSwarm.new(surface))
+	crew.world = w
+	crew.set_process(false)
+	crew.bale_view.set_process(false)
+	var lumi := Node3D.new()
+	w.add_child(lumi)
+	var d0: Vector3 = _g5.centers[100]
+	lumi.global_position = surface.ground(d0)
+	crew.focus = lumi
+	crew.spawn("haulbug", 0, 100)
+	var side: Vector3 = SphereMath.any_perpendicular(d0)
+	# Two bales, 30 m apart: one in a ring of building circles (r 2 m, as the soak's: 1.3 to 4.9 m
+	# round the bale), one 2.6 m from a single circle's centre (leaning on one wall).
+	var nook: Vector3 = SphereMath.advance(d0, side, 15.0 / surface.radius)[0]
+	var wall: Vector3 = SphereMath.advance(d0, -side, 15.0 / surface.radius)[0]
+	var circles: Array = []
+	for k: int in 8:
+		var out: Vector3 = SphereMath.any_perpendicular(nook).rotated(nook, float(k) / 8.0 * TAU)
+		circles.append([SphereMath.advance(nook, out, 2.6 / surface.radius)[0], 2.0])
+	circles.append([SphereMath.advance(wall, SphereMath.any_perpendicular(wall), 2.6 / surface.radius)[0], 2.0])
+	crew.swarm.obstacles = circles
+	assert_false(crew.hauler_can_reach(nook), "no Haul Bug gets to the nook")
+	assert_true(crew.hauler_can_reach(wall), "one gets to the bale by the wall")
+	var cubes: Array[JunkCube] = []
+	for at: Vector3 in [nook, wall]:
+		var c := JunkCube.create(BigNum.from_float(40.0), SphereBales.bale_info(10.0))
+		w._cubes_root.add_child(c)
+		c.freeze = true
+		c.global_position = surface.ground(at) + at * 0.3
+		cubes.append(c)
+	assert_eq(crew.bale_view.adopt_loose(5.0), 1, "the haulers take the one they can get to")
+	assert_eq(cubes[0].get_parent(), w._cubes_root, "the bale in the nook stays Lumi's")
+	assert_eq(cubes[1].get_parent(), crew.bale_view, "the bale by the wall is the crew's")
+	assert_eq(crew.bales.size(), 1)
