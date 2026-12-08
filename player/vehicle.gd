@@ -126,6 +126,8 @@ func _set_lit(on: bool) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if lumi == null or not event.is_action_pressed("interact"):
 		return
+	if lumi.input is PlayerInput and not (lumi.input as PlayerInput).enabled:
+		return  # a screen has the keys (the map leaves the game running): E there threw Lumi off the sled
 	if mounted:
 		dismount()
 	elif owned_tier() > 0 and global_position.distance_to(lumi.global_position) < REACH:
