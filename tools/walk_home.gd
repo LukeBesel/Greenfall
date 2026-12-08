@@ -473,8 +473,8 @@ static func _part_hex2() -> void:
 	await tree.create_timer(1.0).timeout
 	c = _card()
 	_check(_step_id() == "hex3" and c[0] == "Clean 3 hexes" and c[3] == "2 / 3", "hex2 done: the card counts it, Clean 3 hexes 2 / 3 (%s, %s)" % [_step_id(), str(c)])
-	# [v10ui] Owner #109: the map (M) is the planet's progress view, pointed at on the first clean hex.
-	_check(_said("how much of the planet is clean"), "map: the first clean hex points at the map key (%s)" % Settings.glyph("open_globe"))
+	# [v10ui] Owner #109: the map (M) is the planet's progress view, pointed at on the second clean hex (the first already brings "Hex clean!" and WREN's next step).
+	_check(_said("how much of the planet is clean"), "map: the second clean hex points at the map key (%s)" % Settings.glyph("open_globe"))
 	var before: Dictionary = await _map_look("after a clean hex")
 	await _reload("hex2 done, the map looked at")
 	var after: Dictionary = await _map_look("after a reload")

@@ -87,9 +87,10 @@ on a 4-core cloud box; GitHub's "Build game" takes about 80 minutes, job limit 1
   themselves: Grassy 4.8 minutes after the first clean hex, Blooming 5.7, Lush 7.7, Thriving 7.9. Longest card
   waits: **Mk III 15.2 minutes (a Parts wall: 400 Parts at about 20 a minute, cubes were there after 0.5)**,
   wake base 3 6.5, the shuttle 6.1, clean 3 hexes 5.8. No stretch over 12 minutes without something new.
-- **Next on this track:** the Mk III Parts wall; the 19-42 minute stretch where the goals panel pays nothing
-  (the card moves, the side goals do not); one word for "clean" (HUD "CLEAR", map "clean", "restored");
-  what the regrowth art needs from hex levels (levels 3+ arrive by themselves within 8 minutes).
+- **Stage 2 (same day):** main 357f8d9 (the art overhaul) merged. Mk III costs 150 Parts (was 400): its wait was
+  a Parts wall. The HUD's hex line says "HEX 94% CLEAN" (was "CLEAR"; the map, the cards and all six
+  translations already said clean). The far-base wake is one toast (checked in the message log of the pacing
+  run; the "Built: Workbench" line beside it is the player's own purchase).
 
 ## 26 Nov: planting out, one goal line, travel checked (v13goals, owner item 117)
 
