@@ -46,6 +46,10 @@ static func _snap(s: Node) -> Dictionary:
 		"hub_level": (s.get("hub") as Hub).level,
 		"bench_ok": Camp.bench_ok(),
 		"garden": _garden_sig(s),
+		"garden_plants": _garden_full(s)["plants"],  # [v13goals] count, species, stages, slots
+		"garden_growth": _garden_full(s)["growth"],
+		"hex_levels": _hex_levels_sig(s),  # [v13goals] every tracked hex's level
+		"planet_count": _planet_drift(s),  # the survey's running count is what its states recount to
 		"outposts": "%s live %s" % [_outpost_state(), str(_outpost_levels(s))],  # [orbB]
 		"decor": _decor_state(),  # [orbB]
 		"yard_built": JSON.stringify(YardBuilds.state().get("built", {})),
@@ -62,7 +66,9 @@ static func _loaded_sig(s: Node) -> Dictionary:
 	var g: OrbitPlanet = (s.get("orbit") as SliceOrbit).globe
 	var cd: Dictionary = g.cells.to_dict()
 	var gs: String = _garden_sig(s)
+	var gf: Dictionary = _garden_full(s)
 	return {"cells_junk": hash(cd["junk"]), "cells_state": hash(cd["state"]), "garden": gs,
+		"garden_plants": gf["plants"], "garden_growth": gf["growth"], "hex_levels": _hex_levels_sig(s),
 		"raw": {"junk": g.cells.junk.duplicate(), "state": g.cells.state.duplicate(), "garden": gs, "frame": Engine.get_process_frames()}}
 
 
@@ -121,6 +127,150 @@ static func _outpost_levels(s: Node) -> Array:
 			out.append(o.level)
 	return out
 
+
+
+## [v13goals] Every plant of the garden as it would be saved: how many in how many hexes, the
+## stages' histogram, and a hash over each cell's species and stage per slot ("where" is the slot's
+## index in its hex; _plant_places gives the metres). `growth` is the water and progress beside it.
+static func _garden_full(s: Node) -> Dictionary:
+	var gdn: Garden = s.get("garden")
+	if gdn == null:
+		return {"plants": "-", "growth": "-"}
+	var cells: Dictionary = gdn.persist_sparse().get("cells", {})
+	var keys: Array = cells.keys()
+	keys.sort()
+	var n: int = 0
+	var stages: Array[int] = [0, 0, 0, 0, 0]
+	var by_species: Dictionary = {}
+	var sig: Array = []
+	var grow: Array = []
+	for k: Variant in keys:
+		var e: Array = cells[k]
+		var sp: PackedByteArray = Marshalls.base64_to_raw(str(e[0]))
+		var st: PackedByteArray = Marshalls.base64_to_raw(str(e[1]))
+		for i: int in sp.size():
+			if sp[i] > 0:
+				n += 1
+				stages[clampi(st[i], 0, 4)] += 1
+				by_species[int(sp[i]) - 1] = int(by_species.get(int(sp[i]) - 1, 0)) + 1
+		sig.append("%s:%s:%s" % [str(k), str(e[0]), str(e[1])])
+		grow.append("%s:%s:%s" % [str(k), str(e[2]), str(e[3]) if e.size() > 3 else ""])
+	var sk: Array = by_species.keys()
+	sk.sort()
+	var spn: Array = []
+	for k2: Variant in sk:
+		spn.append("%s x%d" % [str(gdn.species[int(k2)]["id"]), int(by_species[k2])])
+	return {"plants": "%d plants in %d hexes, stages %s, %s, sig %d" % [n, keys.size(), str(stages), ", ".join(spn), hash(sig)],
+		"growth": "water and progress sig %d" % hash(grow)}
+
+
+## [v13goals] The hex levels as saved: how many hexes at each level (data/hex_levels.json
+## auto_levels' names while clean ground greens by itself) and a hash over every tracked hex.
+static func _hex_levels_sig(s: Node) -> String:
+	var hl: HexLevels = s.get("hex_levels") as HexLevels
+	if hl == null:
+		return "-"
+	var ids: Array = hl.levels.keys()
+	ids.sort()
+	var hist: Array[int] = [0, 0, 0, 0, 0, 0]
+	var sig: Array = []
+	for id: Variant in ids:
+		var lv: int = int(hl.levels[id])
+		if lv <= 0:
+			continue  # (a tracked hex still at 0 is not saved: it reads 0 untracked too)
+		hist[clampi(lv, 0, 5)] += 1
+		sig.append("%d:%d" % [int(id), lv])
+	var names: Array = []
+	for l: int in range(1, 6):
+		names.append("%s %d" % [str(hl.level_def(l).get("name", "?")), hist[l]])
+	return "%s, sig %d" % [", ".join(names), hash(sig)]
+
+
+## [v13goals] Where each plant stands: "hex#slot species x,y,z" (mm) for every grown slot. With
+## `only` (another slice's list) the same slots are read here, whatever came up since.
+static func _plant_places(s: Node, only: Array = []) -> Array:
+	var gdn: Garden = s.get("garden")
+	var out: Array = []
+	if gdn == null:
+		return out
+	if not only.is_empty():
+		for line: Variant in only:
+			var key: PackedStringArray = str(line).split(" ")[0].split("#")
+			var h: int = int(key[0])
+			var k: int = int(key[1])
+			gdn.ensure_hex(h)
+			var ids: PackedInt32Array = gdn.hex_slots.get(h, PackedInt32Array())
+			if k >= ids.size():
+				out.append("%d#%d gone" % [h, k])
+				continue
+			var sl: int = ids[k]
+			out.append("%d#%d %s %.3f,%.3f,%.3f" % [h, k, str(gdn.species[gdn.slot_species[sl]]["id"]) if gdn.slot_species[sl] >= 0 else "empty", gdn.slot_pos[sl].x, gdn.slot_pos[sl].y, gdn.slot_pos[sl].z])
+		return out
+	var hs: Array = gdn.hex_slots.keys()
+	hs.sort()
+	for h: Variant in hs:
+		var ids: PackedInt32Array = gdn.hex_slots[h]
+		for k: int in ids.size():
+			var sl: int = ids[k]
+			if gdn.slot_species[sl] >= 0 and not gdn.bed_slots.has(sl):
+				out.append("%d#%d %s %.3f,%.3f,%.3f" % [int(h), k, str(gdn.species[gdn.slot_species[sl]]["id"]), gdn.slot_pos[sl].x, gdn.slot_pos[sl].y, gdn.slot_pos[sl].z])
+	return out
+
+
+## [v13goals] What replaced planting, set up to be saved: six clean hexes greened by AutoGrow itself
+## (sow_auto up to max_fill, no seed), their plants at every stage from sprout to full bloom, and
+## the hex levels HexLevels gives them from that (Grassy for sprouts, Blooming once grown).
+static func _auto_grow_setup(s: Node, so: SliceOrbit, check: Callable) -> void:
+	var gdn: Garden = s.get("garden")
+	var hl: HexLevels = s.get("hex_levels")
+	var f: HexField = so.globe.field
+	var max_fill: float = clampf(float(AutoGrow.cfg().get("max_fill", 0.9)), 0.0, 1.0)
+	var ids: Array = hl.levels.keys()
+	ids.sort()
+	var used: Array = []
+	var sown: int = 0
+	for id: Variant in ids:
+		var h: int = int(id)
+		if used.size() >= 6:
+			break
+		if not f.is_clean(h) or f.is_water(h) or f.hex_hub[h] != 0:
+			continue
+		gdn.ensure_hex(h)
+		if gdn.soil_count(h) < 4 or gdn.hex_life.get(h, 0.0) > 0.0:
+			continue
+		while gdn.sow_auto(h, max_fill):
+			sown += 1
+		var k: int = used.size()
+		var j: int = 0
+		for sl: int in gdn.hex_slots[h]:
+			if gdn.slot_species[sl] >= 0:
+				# hexes 0 and 1 stay sprouts (Grassy), 2 and 3 are in full bloom, 4 and 5 are mixed
+				gdn.slot_stage[sl] = 0 if k < 2 else (4 if k < 4 else j % 5)
+				gdn.slot_progress[sl] = 0.125 * float(j % 7)
+				gdn._update_inst(sl)
+				j += 1
+		gdn._recount(h)
+		hl.levels[h] = 1  # (the fauna check wrote a 4 here by hand: let HexLevels find the level itself)
+		used.append(h)
+	check.call("orbit_auto_sown_hexes", 6, used.size())
+	check.call("orbit_auto_sown_plants", true, sown >= 6 * 3)
+	hl.step(float(hl.cfg.get("sample_s", 1.0)))
+	var lv: Array = used.map(func(h: int) -> int: return hl.level_of(h))
+	check.call("orbit_auto_levels_from_plants", "[2, 2, 3, 3]", str(lv.slice(0, 4)))
+	check.call("orbit_auto_level_names", "Grassy Blooming", "%s %s" % [str(hl.level_def(2).get("name", "")), str(hl.level_def(3).get("name", ""))])
+	s.set_meta("rt_auto_hexes", used)
+
+
+## The survey's live count against a recount of its own states (what a reload does): cells whose
+## state says clean or better while the running count never heard of them.
+static func _planet_drift(s: Node) -> String:
+	var g: OrbitPlanet = (s.get("orbit") as SliceOrbit).globe
+	var pd: PlanetData = g.planet
+	var n: int = 0
+	for i: int in pd.cell_count():
+		if pd.state[i] != PlanetData.State.WATER and pd.state[i] >= PlanetData.State.CLEAN:
+			n += 1
+	return "live %d recount %d" % [pd.restored_count(), n]
 
 ## [orbC] Stops a slice's robot crew (the brain and every real robot) so state compares as saved.
 static func _freeze_crew(s: Node) -> void:
@@ -280,6 +430,55 @@ static func _fauna_check(tree: SceneTree, s: Node, so: SliceOrbit, check: Callab
 static func _first_seed_check(tree: SceneTree, s: Node, so: SliceOrbit, check: Callable) -> void:
 	for i: int in 4:
 		await tree.physics_frame
+	var p0: Patch = s.get("patch")
+	var back0: Vector3 = p0.global_position
+	if AutoGrow.on():
+		_no_planting_check(s, so, check)
+	else:
+		await _planting_check(tree, s, so, check)
+	await _shard_check(tree, s, so, check)
+	p0.place_on_sphere(back0, p0.forward())
+
+
+## [v13goals] The game now (data/plants.json player_planting false): the player only cleans. No
+## greenhouse and no seed tin stand, the seed step has nothing to point at, the scoop is the only
+## tool even with an old save's "seeds_unlocked" flag, and there is no press and no seed finds.
+static func _no_planting_check(s: Node, so: SliceOrbit, check: Callable) -> void:
+	var seedy: Array = []
+	for n: Node in s.find_children("*", "Node", true, false):
+		if n is FirstSeed or n is Composter or n is SeedFinds or n is GardenMarks:
+			seedy.append(str(s.get_path_to(n)))
+	check.call("orbit_no_greenhouse_tin_press", "[]", str(seedy))
+	check.call("orbit_no_first_seed", true, s.get("first_seed") == null)
+	var gdn: Garden = s.get("garden")
+	var unl0: Variant = GameState.flags.get("seeds_unlocked", false)
+	GameState.flags["seeds_unlocked"] = true  # (as an old save has it)
+	check.call("orbit_garden_never_unlocked", false, gdn.unlocked())
+	var p: Patch = s.get("patch")
+	p.set_tool(Patch.Tool.PLANT)
+	var t_seed: int = p.tool
+	p.set_tool(Patch.Tool.WATER)
+	check.call("orbit_scoop_is_the_only_tool", "%d %d" % [Patch.Tool.SCOOP, Patch.Tool.SCOOP], "%d %d" % [t_seed, p.tool])
+	p.set_tool(Patch.Tool.SCOOP)
+	GameState.flags["seeds_unlocked"] = unl0
+	# Nothing offers a seed: no prompt names one where Lumi stands, at the pod or at the bench.
+	var asks: Array = []
+	for at: Vector3 in [p.global_position, so.bench_position(), so.yard_point("composter")]:
+		p.place_on_sphere(at + at.normalized() * 0.3, p.forward())
+		var pr: String = str(s.interact_prompt(p)).to_lower()
+		if pr.contains("seed") or pr.contains("compost") or pr.contains("plant") or pr.contains("water"):
+			asks.append(pr)
+	check.call("orbit_no_seed_prompt", "[]", str(asks))
+	# The yard's stand-in press stays packed away even in a save that had built one.
+	var shown: Array = []
+	for n: Node in s.find_children("*", "Node3D", true, false):
+		if n is YardSite and (n as YardSite).get("_composter") is Node3D and ((n as YardSite).get("_composter") as Node3D).visible:
+			shown.append(str(s.get_path_to(n)))
+	check.call("orbit_no_press_stand_in", "[]", str(shown))
+
+
+## The planting game (player_planting true): the greenhouse, the tin's cinematic, the press, the finds.
+static func _planting_check(tree: SceneTree, s: Node, so: SliceOrbit, check: Callable) -> void:
 	var fs: FirstSeed = s.get("first_seed") as FirstSeed
 	check.call("orbit_first_seed_built", true, fs != null and fs._tin != null)
 	if fs == null:
@@ -361,8 +560,15 @@ static func _first_seed_check(tree: SceneTree, s: Node, so: SliceOrbit, check: C
 		if n2 is SeedFinds:
 			sf = n2
 	check.call("orbit_seed_finds", true, sf != null and sf.chance_for("paper") > 0.0)
-	# Memory shards: placed in the start hub's region; one surfaces when its cell is clean, on the
-	# ground; E reads it in the document view and it counts as found.
+	p.place_on_sphere(back, p.forward())
+
+
+## Memory shards: placed in the start hub's region; one surfaces when its cell is clean, on the
+## ground; E reads it in the document view and it counts as found.
+static func _shard_check(tree: SceneTree, s: Node, so: SliceOrbit, check: Callable) -> void:
+	var g: OrbitPlanet = so.globe
+	var p: Patch = s.get("patch")
+	var back: Vector3 = p.global_position
 	var sh: ShardSystem = s.get("shards") as ShardSystem
 	var region0: PackedInt32Array = g.grid.cells_around(g.start_cell(), SiteManager.REGION_RINGS)
 	var placed_ok: bool = sh != null and sh._placed.size() == sh.docs.size() and sh.docs.size() > 0
@@ -462,8 +668,9 @@ static func run(rt: Node, check: Callable) -> void:
 	s1.set_meta("rt_target", target)
 	# The garden: plant and water in the cell Lumi just cleaned (its slots are made on demand).
 	var gdn: Garden = s1.get("garden")
-	GameState.flags["seeds_unlocked"] = true
-	GameState.add_currency("seeds", BigNum.from_float(10))
+	if not AutoGrow.on():  # (the planting game: seeds in the tin. The game now has no such currency)
+		GameState.flags["seeds_unlocked"] = true
+		GameState.add_currency("seeds", BigNum.from_float(10))
 	var ctr: Vector3 = g.field.hex_center(target)
 	var fwd: Vector3 = SphereGrid.frame(ctr.normalized()).x
 	# [v4grow] Planting stays off streets, kerbs and the pad: if this cell is all paving, clean a
@@ -484,11 +691,14 @@ static func run(rt: Node, check: Callable) -> void:
 					break
 	var planted_n: int = 0
 	for k: int in 3:
+		if AutoGrow.on():  # [v13goals] nobody plants: the clean hex sprouts by itself (no seed, never thirsty)
+			planted_n += 1 if gdn.sow_auto(g.field.hex_at(ctr), 1.0) else 0
+			continue
 		var sl: int = gdn.free_slot_near(ctr - fwd * 1.0, fwd, 6.0)
 		if sl >= 0 and gdn.plant(sl):
 			gdn.water(sl, 120.0)
 			planted_n += 1
-	check.call("orbit_garden_planted", 3, planted_n)
+	check.call("orbit_garden_sown_by_itself" if AutoGrow.on() else "orbit_garden_planted", 3, planted_n)
 	var s0: int = 0  # [v8seed] the first ground slot (the greenhouse beds' slots stand on the beds)
 	while s0 < gdn.slot_pos.size() and gdn.bed_slots.has(s0):
 		s0 += 1
@@ -496,9 +706,12 @@ static func run(rt: Node, check: Callable) -> void:
 	# [v4grow] #51: the planted cell reads from Lumi's camera (mounds, a ring on the cell, real-size
 	# plants once grown).
 	var gm: GardenMarks = s1.get_node_or_null("GardenMarks") as GardenMarks
-	if gm:
-		gm._refresh()
-	check.call("orbit_garden_marks", "planted 3 rings 1", "planted %d rings %d" % [int(gm.shown["planted"]), int(gm.shown["rings"])] if gm else "none")
+	if AutoGrow.on():  # [v13goals] nothing to plant or water: no soil mounds, water drops or rings
+		check.call("orbit_no_garden_marks", true, gm == null)
+	else:
+		if gm:
+			gm._refresh()
+		check.call("orbit_garden_marks", "planted 3 rings 1", "planted %d rings %d" % [int(gm.shown["planted"]), int(gm.shown["rings"])] if gm else "none")
 	var big: bool = true
 	for sl: int in gdn.planted_slots():
 		var st0: int = gdn.slot_stage[sl]
@@ -604,12 +817,17 @@ static func run(rt: Node, check: Callable) -> void:
 	var bot_dirs: Array[Vector3] = [crew.unit_dir(nb), crew.unit_dir(fb)]
 	var rad: float = g.grid.radius_m
 	check.call("orbit_robot_near_far", "near far", ("near " if crew.is_near(nb) else "far ") + ("near" if crew.is_near(fb) else "far"))
+	if AutoGrow.on():
+		_auto_grow_setup(s1, so, check)
 	SharedRoundtrip.setup(s1, check)  # [v6flat] the shared state the flat round trip used to check
 	for i: int in 3:
 		await tree.physics_frame
+	var live: String = _planet_drift(s1)
+	check.call("orbit_planet_count_is_its_states", live.get_slice(" ", 1), live.get_slice(" ", 3))
 	var ok: bool = SaveManager.save_game()
 	check.call("orbit_saved", true, ok)
 	var a: Dictionary = _snap(s1)
+	var places_a: Array = _plant_places(s1)
 	var shared_a: Dictionary = SharedRoundtrip.snap(s1)
 	var disk: Dictionary = SaveManager.read_dict(SaveManager.slot_path())
 	check.call("orbit_flat_world_untouched", false, (disk.get("world", {}) as Dictionary).has("hub_level"))
@@ -640,7 +858,7 @@ static func run(rt: Node, check: Callable) -> void:
 	if not ld.is_empty() and (ld["cells_junk"] != b["cells_junk"] or ld["cells_state"] != b["cells_state"] or ld["garden"] != b["garden"]):
 		print("[roundtrip] NOTE cells or garden changed in the frames after the reload (what changes them:)")  # [v6qa] the flake's cause, for CI logs
 		_cells_fail_info(ld["raw"], s2.get_meta("rt_cells"), (s2.get("orbit") as SliceOrbit).globe)
-	for k2: String in ["cells_junk", "cells_state", "garden"]:
+	for k2: String in ["cells_junk", "cells_state", "garden", "garden_plants", "garden_growth", "hex_levels"]:
 		if ld.has(k2):
 			b[k2] = ld[k2]
 	if ld.has("raw"):
@@ -652,6 +870,17 @@ static func run(rt: Node, check: Callable) -> void:
 		check.call("orbit_" + k, a[k], b[k])
 	if a["cells_junk"] != b["cells_junk"] or a["cells_state"] != b["cells_state"] or a["garden"] != b["garden"]:
 		_cells_fail_info(s1_cells, s2.get_meta("rt_cells"), (s2.get("orbit") as SliceOrbit).globe)
+	# [v13goals] Every plant stands where it stood (the slots are made again from the hex's seed) and
+	# is the species it was.
+	var places_b: Array = _plant_places(s2, places_a)
+	check.call("orbit_plants_saved", true, places_a.size() >= 3)
+	check.call("orbit_plant_places", "%d plants, sig %d" % [places_a.size(), hash(places_a)], "%d plants, sig %d" % [places_b.size(), hash(places_b)])
+	if hash(places_a) != hash(places_b):
+		var moved: Array = []
+		for i: int in mini(places_a.size(), places_b.size()):
+			if places_a[i] != places_b[i]:
+				moved.append("%s -> %s" % [str(places_a[i]), str(places_b[i])])
+		print("[roundtrip] FAIL-INFO plants: %d differ: %s" % [moved.size(), "; ".join(moved.slice(0, 8))])
 	var shared_b: Dictionary = SharedRoundtrip.snap(s2)
 	for k: String in shared_a:
 		check.call("shared_" + k, shared_a[k], shared_b[k])
