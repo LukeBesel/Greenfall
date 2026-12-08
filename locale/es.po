@@ -10297,12 +10297,12 @@ msgid "Rare Part Signal"
 msgstr "Señal de pieza rara"
 
 #: data/events.json:events[rare_part_signal].toast
-msgid "Rare Part Signal %s of you! Follow the violet beam."
-msgstr "¡Pieza rara al %s de ti! Sigue el haz violeta."
+msgid "Rare Part Signal %s of you! Follow the beam."
+msgstr "¡Pieza rara al %s de ti! Sigue el haz."
 
 #: data/events.json:events[rare_part_signal].hud
-msgid "Dig up the part under the violet beam"
-msgstr "Desentierra la pieza bajo el rayo violeta"
+msgid "Dig up the part under the beam"
+msgstr "Desentierra la pieza bajo el rayo"
 
 #: data/events.json:animals[glowtail_fox].name
 msgid "Glowtail Fox"
@@ -10905,8 +10905,8 @@ msgid "Strong signal. Something old and well made."
 msgstr "Señal fuerte. Algo antiguo y bien hecho."
 
 #: data/events.json:wren
-msgid "That ping is Settler-grade. Follow the violet light."
-msgstr "Ese ping es obra de los Colonos. Sigue la luz violeta."
+msgid "That ping is Settler-grade. Follow the beam."
+msgstr "Ese ping es obra de los Colonos. Sigue el haz."
 
 #: data/events.json:wren
 msgid "A rare part, close. I can almost hear it."
@@ -15437,8 +15437,8 @@ msgid "Signal Finder"
 msgstr "Buscador de señales"
 
 #: data/upgrades.json:upgrades[signal_finder].desc
-msgid "Tunes the detector to strong pings: rare part signals show as a violet beam."
-msgstr "Sintoniza el detector con los pitidos fuertes: las señales de piezas raras se ven como un rayo violeta."
+msgid "Tunes the detector to strong pings: rare part signals show as a beam of light."
+msgstr "Sintoniza el detector con los pitidos fuertes: las señales de piezas raras se ven como un haz de luz."
 
 #: data/upgrades.json:upgrades[hover_jets].name
 msgid "Hover Jets"
@@ -16943,6 +16943,18 @@ msgstr "Ese pórtico desguazó la flota minera cuando se acabó el dinero. El ar
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Un mundo de óxido, verde. Las viejas grúas tienen flores a sus pies. Las cuentas están cerradas, {name}. Las hemos cuadrado."
+
+#~ msgid "Rare Part Signal %s of you! Follow the violet beam."
+#~ msgstr "¡Pieza rara al %s de ti! Sigue el haz violeta."
+
+#~ msgid "Dig up the part under the violet beam"
+#~ msgstr "Desentierra la pieza bajo el rayo violeta"
+
+#~ msgid "That ping is Settler-grade. Follow the violet light."
+#~ msgstr "Ese ping es obra de los Colonos. Sigue la luz violeta."
+
+#~ msgid "Tunes the detector to strong pings: rare part signals show as a violet beam."
+#~ msgstr "Sintoniza el detector con los pitidos fuertes: las señales de piezas raras se ven como un rayo violeta."
 
 #~ msgid "BLOOM CORE"
 #~ msgstr "NÚCLEO FLORAL"

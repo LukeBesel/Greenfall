@@ -293,7 +293,19 @@ const _PROGRESS: Dictionary = {
 	"clean": [Color(0.3, 0.8, 0.45), OKABE_GREEN],
 	"growing": [Color(0.35, 0.95, 0.4), OKABE_YELLOW],
 }
-const _CB_RARITY: Array[Color] = [OKABE_VERMILLION, Color(0.78, 0.78, 0.78), OKABE_GREEN, OKABE_SKY, OKABE_YELLOW]
+## [palette] Part rarity (Rusty, Worn, Restored, Vintage, Legendary) per colour-blind mode (1
+## protanopia, 2 deuteranopia, 3 tritanopia; Off: data/parts.json). The one Okabe-Ito set before
+## fell together under tritanopia (Restored / Vintage 12) and read under 4.5:1 on the HUD (vermillion,
+## green). Each set was searched for that vision: its five colours stay 16+ apart (CIEDE2000) under
+## that vision and normal vision, 10+ from the mode's meaning colours (next, no, clean, Lumi) and
+## the cream text, and 4.5:1 on the HUD halo (tests/test_colorblind.gd). The rarity's name is always
+## written beside its colour. Shown in the world (the found part's glint and name) and on the HUD's
+## detector line, which keeps its own palette (no remap on top).
+const _CB_RARITY: Dictionary = {
+	1: [Color("#e48c66"), Color("#d5c4c8"), Color("#cbffcb"), Color("#baadfb"), Color("#fde11d")],
+	2: [Color("#a79988"), Color("#d1d1d1"), Color("#d8fcc0"), Color("#96a1c2"), Color("#e1b84d")],
+	3: [Color("#a99889"), Color("#d6cfd1"), Color("#bcdfa4"), Color("#649fc1"), Color("#edb31f")],
+}
 ## Globe cell states (PlanetData.State order: JUNK, CLEAN, PLANTED, GROWING, RESTORED, WATER).
 const _CB_GLOBE: Dictionary = {
 	0: OKABE_VERMILLION, 1: OKABE_SKY, 2: OKABE_GREEN, 3: Color("#7FD6B5"), 4: OKABE_YELLOW,
@@ -321,10 +333,14 @@ static func meter_colors() -> Dictionary:
 	return {"band": Color(1.0, 0.7, 0.26, 0.18), "good": Color(1.0, 0.7, 0.26), "over": Color(0.95, 0.4, 0.35)}
 
 
-## Part rarity colour (index into data/parts.json rarities).
-static func rarity_color(idx: int) -> Color:
-	if colorblind():
-		return _CB_RARITY[clampi(idx, 0, _CB_RARITY.size() - 1)]
+## Part rarity colour (index into data/parts.json rarities) for a colour-blind mode (-1 = the
+## current setting). [palette] One set per mode (_CB_RARITY).
+static func rarity_color(idx: int, mode: int = -1) -> Color:
+	if mode < 0:
+		mode = ColorblindPalette.mode_now()
+	if _CB_RARITY.has(mode):
+		var cols: Array = _CB_RARITY[mode]
+		return cols[clampi(idx, 0, cols.size() - 1)]
 	return Color.html(str(Economy.rarity(idx).get("color", "#ffffff")))
 
 

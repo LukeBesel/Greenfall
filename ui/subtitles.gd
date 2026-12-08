@@ -4,10 +4,11 @@ extends CanvasLayer
 ## and cinematic captions all go through here.
 ## Rules (owner playtest #1: "way too fast", "multiple lines at once", "words glitching"):
 ##   - ONE line on screen at a time, bottom centre, on a soft dark pill with a shadow.
-##   - Readable text never scrambles while it is up: it fades in with a light glitch (a quick
-##     chromatic flicker and a 1-2 frame scramble that resolves within ~150 ms), then stays clean.
-##   - Story-redacted text glitches HEAVILY, but only the marked spans: wrap them in
-##     [glitch]...[/glitch] (or write [REDACTED] / ████), and the rest of the line stays clean.
+##   - [palette] Text never scrambles: a line fades in whole, in its place, and stays as written.
+##     The old reveal (a scramble and colour flicker on every line, noise over marked spans: "talk
+##     ag—" read "=+l+ ▒<—") looked glitchy and machine-made. Marked spans ([glitch]...[/glitch],
+##     [REDACTED], ████) still count for timing and chunking, but show as their words: WREN being
+##     cut off is in the words ("so we can talk ag—").
 ##   - Each line stays fully visible for duration_for(text) = 55 ms per character + 1.2 s
 ##     (at least 2.5 s; Chinese and Japanese 120 ms per character), then fades, then a short gap
 ##     before the next one. That is never faster than about 15 characters a second.
@@ -15,8 +16,11 @@ extends CanvasLayer
 ##     characters (30 CJK); [a11y] a chunk longer than one subtitle line (42, CJK 16) shows on two
 ##     balanced lines (wrap_two), the way broadcast subtitles do.
 ## [a11y] Settings: size presets (Small..Extra large, times Text size), the backing band (none,
-## soft, solid), speech on/off (the speaker's name shows on every WREN line). Reduced motion: no
-## flicker, jitter or scramble; redacted words show as a steady block.
+## soft, solid), speech on/off (the speaker's name shows on every WREN line). Reduced motion: a
+## line appears and leaves at once (no fade) and steps to a new spot at once.
+## [palette] A line appears where it belongs and never slides across the interact prompt: from the
+## letterbox bar to play (and back), or for any move bigger than GLIDE_MAX_PX, it fades out, steps
+## and fades in (SWAP_S); small moves (Lumi's feet bobbing) still glide.
 ## Lines queue; show_now() replaces whatever is up (cinematics that own their pacing).
 ## While the HUD is hidden (cinematics, letterbox) the line drops into the bottom letterbox bar and
 ## draws above the cinematic overlays; during play it sits just above the hotbar.
@@ -51,21 +55,27 @@ const MAX_QUEUE: int = 8
 ## that waited too long are dropped; speech and story are never dropped.
 const TOAST_MAX_QUEUE: int = 6
 const STALE_S: Dictionary = {0: 20.0, -1: 12.0}  # [v4calm] was {0: 25, -1: 40}
+## [palette] Art bible: cyan is Lumi's alone and green means clean ground and plants, so goals (the
+## next step) are a light amber, not cyan, and how-to hints are plain cream, not green.
 const TOAST_KINDS: Dictionary = {
 	"story": {"prio": 2, "col": Color(1.0, 0.86, 0.6)},
-	"goal": {"prio": 1, "col": Color(0.7, 0.93, 1.0)},
-	"level": {"prio": 1, "col": Color(0.72, 1.0, 0.85)},
-	"hint": {"prio": 1, "col": Color(0.78, 1.0, 0.78)},
+	"goal": {"prio": 1, "col": Color(1.0, 0.82, 0.52)},
+	"level": {"prio": 1, "col": Color(0.95, 0.94, 0.9)},  # [v4calm] cut (CUT_KINDS)
+	"hint": {"prio": 1, "col": Color(0.95, 0.94, 0.9)},
 	"achievement": {"prio": 1, "col": Color(1.0, 0.82, 0.45)},
 	"info": {"prio": 0, "col": Color(0.95, 0.94, 0.9)},
 	"low": {"prio": -1, "col": Color(0.88, 0.88, 0.85)},
 	"reward": {"prio": -1, "col": Color(0.88, 0.88, 0.85)},  # [v4calm] cut (CUT_KINDS)
-	"tip": {"prio": 1, "col": Color(0.78, 1.0, 0.78)},  # [v4calm] same as hint
+	"tip": {"prio": 1, "col": Color(0.95, 0.94, 0.9)},  # [v4calm] same as hint
 }
 
+## [palette] WREN's own speaker colour: a soft rose. Not amber, red, green or Lumi's cyan (it was
+## cyan), outside every band the colour-blind remap moves, and 4.5:1 or more on the subtitle
+## backing over a white sky (tests/test_contrast.gd, tests/test_colorblind.gd).
+const WREN_TAG := Color("#f7bfd3")
 const SPEAKERS: Dictionary = {
 	"": {"tag": "", "tag_col": Color(1, 1, 1), "col": Color(0.95, 0.94, 0.9)},
-	"wren": {"tag": "WREN", "tag_col": Color(0.5, 0.86, 1.0), "col": Color(0.93, 0.96, 1.0)},
+	"wren": {"tag": "WREN", "tag_col": WREN_TAG, "col": Color(0.93, 0.96, 1.0)},
 }
 
 ## The live instance (the game world's). Story code without a reference uses Subtitles.say().
@@ -94,14 +104,9 @@ var _beep_pitch: float = 1.0
 var _low: float = -1.0
 var _chars: String = ""
 var _mask: Array = []
-var _heavy: bool = false
-var _app_t: float = 0.0
-var _noise_t: float = 0.0
 var _col: Color = Color.WHITE
-var _dirty: bool = false
 var _clock: float = 0.0  # [onboard2] for stale toasts
 var _speech_hidden: bool = false
-var _calm_drawn: bool = false  # [a11y] reduced motion: the line is drawn once, still
 var _factor_applied: float = 1.0
 
 
@@ -214,7 +219,6 @@ static func style_text(l: Label, level: int) -> void:
 
 const GLITCH_OPEN := "[glitch]"
 const GLITCH_CLOSE := "[/glitch]"
-const NOISE: String = "#%&$@/\\|=+*<>01▒░▓"
 
 
 ## The text without glitch markup (what the reader reads; what timing counts).
@@ -423,7 +427,7 @@ func _ready() -> void:
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_pill.add_child(row)
-	_tag = UITheme.label("", 12, Color(0.5, 0.86, 1.0))
+	_tag = UITheme.label("", 12, WREN_TAG)
 	_tag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_tag.set_meta(&"a11y_text_fixed", true)  # [a11y] sized here: preset x Text size (font_sizes)
 	row.add_child(_tag)
@@ -642,11 +646,7 @@ func _next() -> void:
 	_chars = gm[0]
 	_mask = gm[1]
 	_choose_lines()
-	_heavy = _mask.has(true)
-	_calm_drawn = false
 	_bottom_y = -1.0  # [a11y] a new line fades in where it belongs (no glide across the prompt from the last spot)
-	_app_t = 0.0
-	_noise_t = 0.0
 	_hold = duration_for(_chars)
 	_phase = 1
 	_pt = 0.0
@@ -690,61 +690,6 @@ func _fits_play() -> bool:
 	return minf(view.size.y - PLAY_BOTTOM, _prompt_top() - 6.0) - h >= feet + FEET_GAP
 
 
-## Purposeful glitches. Readable words: a light flicker and scramble on appearance only (~150 ms).
-## Marked spans ([glitch], [REDACTED], █): heavy, continuous scramble.
-## [a11y] Reduced motion: none of it; redacted words show once as a steady block (calm_text).
-func _glitch(delta: float) -> void:
-	if Settings.reduced_motion:
-		if not _calm_drawn:
-			_calm_drawn = true
-			_label.text = calm_text(_chars, _mask)
-			_label.add_theme_color_override("font_color", _col)
-			offset = Vector2.ZERO
-			_dirty = false
-		return
-	_app_t += delta
-	var appear: float = 1.0 - clampf(_app_t / 0.15, 0.0, 1.0)
-	_noise_t -= delta
-	var tick: bool = _noise_t <= 0.0
-	if tick:
-		_noise_t = 0.045
-	if appear > 0.0 or (_heavy and tick) or _dirty:
-		var out: PackedStringArray = _chars.split("")
-		for i: int in out.size():
-			if out[i] == " " or out[i] == "\n":
-				continue
-			var heavy: bool = i < _mask.size() and bool(_mask[i])
-			if heavy and randf() < 0.75:
-				out[i] = NOISE[randi() % NOISE.length()]
-			elif appear > 0.0 and randf() < 0.4 * appear:
-				out[i] = NOISE[randi() % NOISE.length()]
-		_label.text = "".join(out)
-		_dirty = appear > 0.0
-	# Chromatic flicker: on appearance the line shifts a pixel or two and its colour splits
-	# toward cyan / magenta for a frame at a time.
-	var amt: float = appear
-	if amt > 0.0:
-		offset = Vector2(randf_range(-2.5, 2.5), randf_range(-1.0, 1.0)) * amt
-		var tint: Color = Color(0.55, 1.0, 1.0) if randf() < 0.5 else Color(1.0, 0.5, 0.85)
-		_label.add_theme_color_override("font_color", _col.lerp(tint, 0.5 * amt))
-		_dirty = true
-	elif offset != Vector2.ZERO or _dirty:
-		offset = Vector2.ZERO
-		_label.add_theme_color_override("font_color", _col)
-		if not _heavy:
-			_label.text = _chars
-		_dirty = false
-
-
-## [a11y] The line with its heavy-glitch characters as a steady block (reduced motion). Pure.
-static func calm_text(chars: String, mask: Array) -> String:
-	var out: PackedStringArray = chars.split("")
-	for i: int in out.size():
-		if i < mask.size() and bool(mask[i]) and out[i] != " " and out[i] != "\n":
-			out[i] = "▒"
-	return "".join(out)
-
-
 func _log_shown() -> void:
 	var t: String = str(_cur.get("text", ""))
 	shown_log.append({"text": t, "shown": _pt, "need": duration_for(t)})
@@ -769,12 +714,18 @@ const FEET_GAP: float = 14.0
 ## Lumi's feet when she cannot be measured, as a share of the screen height.
 const FEET_FALLBACK: float = 0.68
 const LUMI_EVERY_S: float = 0.1
+## [palette] Moves up to this far (px) glide; a bigger one (the prompt showing up under the line, a
+## change between the letterbox bar and play) fades the line out, steps it and fades it back in
+## over SWAP_S each way, so it never slides through the interact prompt or the hotbar.
+const GLIDE_MAX_PX: float = 24.0
+const SWAP_S: float = 0.12
 
 var _feet_y: float = -1.0
 var _lumi_t: float = 0.0
 var _bottom_y: float = -1.0
 var _shift_x: float = 0.0
 var _cover := Rect2()
+var _stepping: bool = false  # [palette] fading out to step to a far spot
 
 
 ## The pill's rect while it covers part of the bottom HUD in play (empty otherwise).
@@ -843,25 +794,46 @@ static func spot_for(view: Rect2, pill_size: Vector2, feet_y: float, prompt_top:
 	return Vector2(shift, want)
 
 
-func _place(delta: float) -> void:
+## [palette] `low_want`: 1 in the letterbox bar (cinematics), 0 in play. The line takes its new spot
+## at once while nothing shows; while it shows, small moves glide and big ones (or a change of
+## bar) fade out, step and fade back in (GLIDE_MAX_PX, SWAP_S; at once with reduced motion).
+func _place(delta: float, low_want: float = -1.0) -> void:
 	var view: Rect2 = _root.get_rect()
 	if view.size.y <= 0.0:
 		return
+	if low_want < 0.0:
+		low_want = 1.0 if _is_low() else 0.0
 	_measure_feet(view, delta)
 	var sz: Vector2 = _mc.get_combined_minimum_size()
 	_mc.size = sz
 	var spot: Vector2 = play_spot(view, sz)
-	var bottom: float = lerpf(spot.y, view.size.y - 16.0, _low)
-	var shift: float = lerpf(spot.x, 0.0, _low)
-	if _bottom_y < 0.0 or delta <= 0.0 or not _pill.visible:
-		_bottom_y = bottom
-		_shift_x = shift
-	else:  # glide, never jump
+	var bottom: float = view.size.y - 16.0 if low_want > 0.5 else spot.y
+	var shift: float = 0.0 if low_want > 0.5 else spot.x
+	var seen: bool = _pill.visible and _pill.modulate.a > 0.01
+	if _bottom_y < 0.0 or delta <= 0.0 or not seen:
+		_step_to(bottom, shift, low_want)
+		_mc.modulate.a = 1.0
+	elif _stepping or not is_equal_approx(low_want, _low) or absf(bottom - _bottom_y) > GLIDE_MAX_PX:
+		_stepping = true
+		_mc.modulate.a = 0.0 if Settings.reduced_motion else move_toward(_mc.modulate.a, 0.0, delta / SWAP_S)
+		if _mc.modulate.a <= 0.0:
+			_step_to(bottom, shift, low_want)
+	else:  # a small move: glide, never jump
 		_bottom_y = lerpf(_bottom_y, bottom, clampf(delta * 10.0, 0.0, 1.0))
 		_shift_x = lerpf(_shift_x, shift, clampf(delta * 10.0, 0.0, 1.0))
+	if not _stepping:
+		_mc.modulate.a = 1.0 if Settings.reduced_motion else move_toward(_mc.modulate.a, 1.0, delta / SWAP_S)
+	layer = 45 if _low > 0.5 else 6
 	_mc.position = Vector2(roundf(view.size.x * 0.5 - sz.x * 0.5 + _shift_x), roundf(_bottom_y - sz.y))
 	var over_hud: bool = _low < 0.5 and _pill.visible and _bottom_y > minf(view.size.y - PLAY_BOTTOM, _prompt_top() - 6.0) + 2.0
 	_cover = Rect2(_mc.position, sz) if over_hud else Rect2()
+
+
+func _step_to(bottom: float, shift: float, low: float) -> void:
+	_bottom_y = bottom
+	_shift_x = shift
+	_low = low
+	_stepping = false
 
 
 func _is_low() -> bool:
@@ -876,10 +848,8 @@ func _process(delta: float) -> void:
 		_factor_applied = Settings.text_factor()
 		_apply_settings()
 	# Placement: inside the bottom letterbox bar during cinematics, above the hotbar in play.
-	var low: float = 1.0 if _is_low() else 0.0
-	_low = low if _low < 0.0 else move_toward(_low, low, delta * 4.0)
-	layer = 45 if low > 0.5 else 6
-	_place(delta)
+	# [palette] _place switches between them (no glide from one to the other through the prompt).
+	_place(delta, 1.0 if _is_low() else 0.0)
 	# [v7look] A big moment has the screen (a base's arrival title): the bar fades out and the line
 	# waits where it is, then comes back and plays on (hush()).
 	_hush_s = maxf(_hush_s - delta, 0.0)
@@ -897,11 +867,9 @@ func _process(delta: float) -> void:
 			_beeps_left -= 1
 			_beep_t = randf_range(0.07, 0.13)
 			Audio.play("blip", _beep_pitch * randf_range(0.95, 1.05), CHIRP_DB, 0.0)
-	if _phase in [1, 2, 3]:
-		_glitch(delta)
 	match _phase:
-		1:
-			_pill.modulate.a = clampf(_pt / FADE_S, 0.0, 1.0)
+		1:  # [palette] the whole reveal: the line fades in, in place (at once with reduced motion)
+			_pill.modulate.a = 1.0 if Settings.reduced_motion else clampf(_pt / FADE_S, 0.0, 1.0)
 			if _pt >= FADE_S:
 				_phase = 2
 				_pt = 0.0
@@ -912,7 +880,7 @@ func _process(delta: float) -> void:
 				_phase = 3
 				_pt = 0.0
 		3:
-			_pill.modulate.a = 1.0 - clampf(_pt / FADE_S, 0.0, 1.0)
+			_pill.modulate.a = 0.0 if Settings.reduced_motion else 1.0 - clampf(_pt / FADE_S, 0.0, 1.0)
 			if _pt >= FADE_S:
 				_pill.modulate.a = 0.0
 				if bool(_cur.get("last", true)):

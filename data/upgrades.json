@@ -252,7 +252,7 @@
       "name": "Signal Finder",
       "tab": "patch",
       "icon": "magnet",
-      "desc": "Tunes the detector to strong pings: rare part signals show as a violet beam.",
+      "desc": "Tunes the detector to strong pings: rare part signals show as a beam of light.",
       "stat": "signal_finder",
       "mode": "add",
       "amount": 1.0,

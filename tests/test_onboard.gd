@@ -273,6 +273,26 @@ func test_waypoint_edge_point_stays_on_the_border() -> void:
 	assert_false(w.arrow.visible, "no arrow without a target")
 
 
+## [palette] The edge arrow keeps the HUD's edge margin (its whole shape, shadow included) and slides
+## along its edge off the HUD's boxes, the nearer way round, staying on the edge.
+func test_edge_arrow_keeps_the_margin_and_clears_the_hud() -> void:
+	assert_gte(Waypoint.EDGE_INSET - EdgeArrow.REACH, float(HudReadable.SAFE), "inside the 24 px margin")
+	var r := Rect2(Vector2.ONE * Waypoint.EDGE_INSET, Vector2(1280, 720) - Vector2.ONE * Waypoint.EDGE_INSET * 2.0)
+	var down: Vector2 = Waypoint.edge_point(r, Vector2(0, 1))  # straight behind: bottom centre
+	var hotbar := Rect2(546, 560, 188, 150)
+	var p: Vector2 = EdgeArrow.clear_of(down, r, [hotbar])
+	assert_eq(p.y, down.y, "stays on the bottom edge")
+	var box := Rect2(p - Vector2.ONE * EdgeArrow.REACH, Vector2.ONE * EdgeArrow.REACH * 2.0)
+	assert_false(box.intersects(hotbar), "off the hotbar: %s" % p)
+	assert_lt(absf(p.x - 640.0), 160.0, "only as far as it must go")
+	var card := Rect2(956, 24, 300, 90)
+	var right: Vector2 = Waypoint.edge_point(r, Vector2(1, -0.95))
+	var q: Vector2 = EdgeArrow.clear_of(right, r, [card, Rect2()])
+	assert_false(Rect2(q - Vector2.ONE * EdgeArrow.REACH, Vector2.ONE * EdgeArrow.REACH * 2.0).intersects(card), "off the goal card")
+	assert_true(r.grow(0.01).has_point(q), "still on screen inside the margin")
+	assert_eq(EdgeArrow.clear_of(Vector2(r.position.x, 360), r, [hotbar, card]), Vector2(r.position.x, 360), "nothing in the way: unchanged")
+
+
 # --- [onboard2] One message line ---------------------------------------------------------------
 
 func _bar() -> Subtitles:

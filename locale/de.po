@@ -10297,12 +10297,12 @@ msgid "Rare Part Signal"
 msgstr "Seltenes Teilesignal"
 
 #: data/events.json:events[rare_part_signal].toast
-msgid "Rare Part Signal %s of you! Follow the violet beam."
-msgstr "Seltenes Teil %s von dir! Folge dem violetten Strahl."
+msgid "Rare Part Signal %s of you! Follow the beam."
+msgstr "Seltenes Teil %s von dir! Folge dem Strahl."
 
 #: data/events.json:events[rare_part_signal].hud
-msgid "Dig up the part under the violet beam"
-msgstr "Grab das Teil unter dem violetten Strahl aus"
+msgid "Dig up the part under the beam"
+msgstr "Grab das Teil unter dem Strahl aus"
 
 #: data/events.json:animals[glowtail_fox].name
 msgid "Glowtail Fox"
@@ -10905,8 +10905,8 @@ msgid "Strong signal. Something old and well made."
 msgstr "Starkes Signal. Etwas Altes, gut Gebautes."
 
 #: data/events.json:wren
-msgid "That ping is Settler-grade. Follow the violet light."
-msgstr "Der Ping hat Siedler-Qualität. Folge dem violetten Licht."
+msgid "That ping is Settler-grade. Follow the beam."
+msgstr "Der Ping hat Siedler-Qualität. Folge dem Strahl."
 
 #: data/events.json:wren
 msgid "A rare part, close. I can almost hear it."
@@ -15437,8 +15437,8 @@ msgid "Signal Finder"
 msgstr "Signalfinder"
 
 #: data/upgrades.json:upgrades[signal_finder].desc
-msgid "Tunes the detector to strong pings: rare part signals show as a violet beam."
-msgstr "Stellt den Detektor auf starke Pings ein: seltene Teilesignale erscheinen als violetter Strahl."
+msgid "Tunes the detector to strong pings: rare part signals show as a beam of light."
+msgstr "Stellt den Detektor auf starke Pings ein: seltene Teilesignale erscheinen als Lichtstrahl."
 
 #: data/upgrades.json:upgrades[hover_jets].name
 msgid "Hover Jets"
@@ -16943,6 +16943,18 @@ msgstr "Dieser Portalkran verschrottete die Bergbauflotte, als das Geld ausging.
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Eine Rostwelt, grün. Die alten Kräne haben Blumen zu ihren Füßen. Die Bücher sind geschlossen, {name}. Wir haben sie ausgeglichen."
+
+#~ msgid "Rare Part Signal %s of you! Follow the violet beam."
+#~ msgstr "Seltenes Teil %s von dir! Folge dem violetten Strahl."
+
+#~ msgid "Dig up the part under the violet beam"
+#~ msgstr "Grab das Teil unter dem violetten Strahl aus"
+
+#~ msgid "That ping is Settler-grade. Follow the violet light."
+#~ msgstr "Der Ping hat Siedler-Qualität. Folge dem violetten Licht."
+
+#~ msgid "Tunes the detector to strong pings: rare part signals show as a violet beam."
+#~ msgstr "Stellt den Detektor auf starke Pings ein: seltene Teilesignale erscheinen als violetter Strahl."
 
 #~ msgid "BLOOM CORE"
 #~ msgstr "BLÜTENKERN"

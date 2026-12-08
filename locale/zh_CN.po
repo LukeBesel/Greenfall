@@ -10280,12 +10280,12 @@ msgid "Rare Part Signal"
 msgstr "稀有零件信号"
 
 #: data/events.json:events[rare_part_signal].toast
-msgid "Rare Part Signal %s of you! Follow the violet beam."
-msgstr "你%s边有稀有零件信号！跟着紫色光束走。"
+msgid "Rare Part Signal %s of you! Follow the beam."
+msgstr "你%s边有稀有零件信号！跟着光束走。"
 
 #: data/events.json:events[rare_part_signal].hud
-msgid "Dig up the part under the violet beam"
-msgstr "挖出紫色光束下的零件"
+msgid "Dig up the part under the beam"
+msgstr "挖出光束下的零件"
 
 #: data/events.json:animals[glowtail_fox].name
 msgid "Glowtail Fox"
@@ -10888,8 +10888,8 @@ msgid "Strong signal. Something old and well made."
 msgstr "强信号。是古老又做工精良的东西。"
 
 #: data/events.json:wren
-msgid "That ping is Settler-grade. Follow the violet light."
-msgstr "那个信号是定居者级的。跟着紫光走。"
+msgid "That ping is Settler-grade. Follow the beam."
+msgstr "那个信号是定居者级的。跟着光束走。"
 
 #: data/events.json:wren
 msgid "A rare part, close. I can almost hear it."
@@ -15420,8 +15420,8 @@ msgid "Signal Finder"
 msgstr "信号探测器"
 
 #: data/upgrades.json:upgrades[signal_finder].desc
-msgid "Tunes the detector to strong pings: rare part signals show as a violet beam."
-msgstr "把探测器调到强信号：稀有零件信号会显示为紫色光柱。"
+msgid "Tunes the detector to strong pings: rare part signals show as a beam of light."
+msgstr "把探测器调到强信号：稀有零件信号会显示为一道光柱。"
 
 #: data/upgrades.json:upgrades[hover_jets].name
 msgid "Hover Jets"
@@ -16926,6 +16926,18 @@ msgstr "资金耗尽时，那座龙门吊把采矿船队拆成了废铁。方舟
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了，{name}。我们把它平了。"
+
+#~ msgid "Rare Part Signal %s of you! Follow the violet beam."
+#~ msgstr "你%s边有稀有零件信号！跟着紫色光束走。"
+
+#~ msgid "Dig up the part under the violet beam"
+#~ msgstr "挖出紫色光束下的零件"
+
+#~ msgid "That ping is Settler-grade. Follow the violet light."
+#~ msgstr "那个信号是定居者级的。跟着紫光走。"
+
+#~ msgid "Tunes the detector to strong pings: rare part signals show as a violet beam."
+#~ msgstr "把探测器调到强信号：稀有零件信号会显示为紫色光柱。"
 
 #~ msgid "BLOOM CORE"
 #~ msgstr "绽放核心"

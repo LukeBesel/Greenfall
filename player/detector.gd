@@ -71,7 +71,7 @@ func _process(delta: float) -> void:
 	_sound_t = maxf(0.0, _sound_t - delta)
 	var rar: Dictionary = Economy.rarity(field.part_rarity[target])
 	var text: String = ""
-	var col := Color(1, 0.3, 0.25)
+	var col: Color = CurrencyIcon.tint("parts")  # [palette] a part's signal in the Parts steel (was red, the "no" colour)
 	if d < 4.0:
 		# [onboard] "BURIED PART" says what the signal is (it read "SIGNAL 62%", unexplained).
 		text = tr("BURIED PART  %s  ·  %.1f m") % [tr(str(rar.get("name", "?"))).to_upper(), d]

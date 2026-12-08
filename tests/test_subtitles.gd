@@ -1,5 +1,6 @@
 extends GutTest
-## [intro2] The one subtitle line: the reading-time rule, one-line chunks, purposeful glitches.
+## [intro2] The one subtitle line: the reading-time rule, one-line chunks, marked spans (timing only;
+## [palette] they show as written).
 
 
 func _rule(t: String) -> float:
@@ -121,12 +122,36 @@ func test_reading_speed() -> void:
 	assert_gte(Subtitles.duration_for("短"), Subtitles.MIN_S)
 
 
-## [a11y] Reduced motion: redacted words are a steady block, the rest of the line as written.
-func test_calm_text_is_steady() -> void:
-	var gm: Array = Subtitles.glitch_mask("ok [glitch]bad[/glitch] ok")
-	var a: String = Subtitles.calm_text(gm[0], gm[1])
-	assert_eq(a, "ok ▒▒▒ ok")
-	assert_eq(Subtitles.calm_text(gm[0], gm[1]), a, "the same every time")
+## [palette] No scramble, no flicker: from its first frame to its last, a line shows exactly its
+## words (marked spans too: "talk ag—", never noise), in its speaker's colour, and fades in whole.
+## Reduced motion: it is there at once.
+func test_lines_show_as_written_never_scrambled() -> void:
+	var rm0: bool = Settings.reduced_motion
+	for rm: bool in [false, true]:
+		Settings.reduced_motion = rm
+		var s := Subtitles.new()
+		add_child_autofree(s)
+		await get_tree().process_frame
+		s.show_now("Build a signal tower so we can [glitch]talk ag—[/glitch]", "wren")
+		var want: String = "Build a signal tower so we can talk ag—"
+		var first_a: float = -1.0
+		var frames: int = 0
+		while s.current_text() != "" and frames < 400:
+			s._process(1.0 / 60.0)
+			frames += 1
+			if s._phase in [1, 2, 3]:
+				assert_eq(s._label.text.replace("\n", " "), want, "frame %d (reduced motion %s)" % [frames, rm])
+				assert_eq(s._label.get_theme_color("font_color"), Subtitles.SPEAKERS["wren"]["col"], "steady colour")
+				assert_eq(s.offset, Vector2.ZERO, "no jitter")
+				if first_a < 0.0:
+					first_a = s.pill().modulate.a
+		assert_gt(frames, 10)
+		if rm:
+			assert_eq(first_a, 1.0, "reduced motion: there at once")
+		else:
+			assert_lt(first_a, 0.2, "it fades in")
+		assert_eq(s._tag.get_theme_color("font_color"), Subtitles.WREN_TAG, "WREN's own colour")
+	Settings.reduced_motion = rm0
 
 
 ## [a11y] Size presets grow with Subtitle size and with Text size.

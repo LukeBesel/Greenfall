@@ -208,3 +208,82 @@ func test_material_goes_on_interface_items_only() -> void:
 	ColorblindPalette.apply(get_tree())
 	assert_null(l.material, "off takes it away")
 	assert_eq(mine.material, own)
+
+
+## [palette] The guide (story/waypoint.gd: the beam, its pool of light and the trail in the world;
+## ui/edge_arrow.gd: the arrow on the screen edge) is the next step, amber. In every mode it stays
+## clearly apart from "no" (the danger colour and every red shade the HUD draws, as remapped), and
+## from Lumi's cyan and "clean", under the mode's own vision and normal vision: as the world draws
+## it (Waypoint.guide_color) and as the arrow shows it after the interface remap.
+func test_guide_is_one_of_the_checked_roles() -> void:
+	assert_eq(Waypoint.COLOR, ColorblindPalette.NEXT, "the guide is the next-step amber")
+	assert_eq(EdgeArrow.new().color, ColorblindPalette.NEXT, "and so is its edge arrow")
+	var h: float = ColorCheck.oklch(Waypoint.COLOR).z
+	assert_lt(absf(ColorCheck.hue_diff(h, ColorblindPalette.ANCHORS[&"next"].z)), 10.0, "amber, not violet")
+	var modes: Dictionary = MODES.duplicate()
+	modes[ColorblindPalette.Mode.OFF] = "normal"
+	for mode: int in modes:
+		var world: Color = Waypoint.guide_color(mode)
+		var arrow: Color = ColorblindPalette.remap(ColorblindPalette.NEXT, mode)
+		assert_lt(ColorCheck.delta_e(world, arrow), 8.0, "%s: the beam and its arrow are one colour" % modes[mode])
+		var others: Dictionary = {
+			"danger": [ColorblindPalette.role_color(&"danger", mode)] + (SHADES[&"danger"] as Array).map(func(c: Color) -> Color: return ColorblindPalette.remap(c, mode)),
+			"lumi": [ColorblindPalette.role_color(&"lumi", mode)],
+			"clean": [ColorblindPalette.role_color(&"clean", mode)],
+		}
+		for vision: String in ["normal", modes[mode]]:
+			for g: Color in [world, arrow]:
+				for role: String in others:
+					var worst: float = INF
+					for o: Color in others[role]:
+						worst = minf(worst, ColorCheck.delta_e_seen(g, o, vision))
+					gut.p("guide %s vs %s, mode %s, %s vision: %.1f" % [g.to_html(false), role, modes[mode], vision, worst])
+					assert_gte(worst, MIN_SHADES if role == "danger" else MIN_ROLES, "mode %s under %s: guide %s vs %s" % [modes[mode], vision, g.to_html(false), role])
+
+
+## [palette] WREN's speaker colour (ui/subtitles.gd) is her own: clearly apart from the four meaning
+## colours under normal vision, never moved by the remap, and still apart from them (as each mode
+## draws them) under that mode's vision. Her name is written beside it, so 8 is the floor there.
+func test_wren_has_her_own_colour() -> void:
+	var w: Color = Subtitles.WREN_TAG
+	for role: StringName in ColorblindPalette.ROLES:
+		assert_gte(ColorCheck.delta_e(w, ColorblindPalette.role_color(role, 0)), 20.0, "WREN vs %s" % role)
+	for mode: int in MODES:
+		assert_eq(ColorblindPalette.remap(w, mode), w, "the remap leaves WREN's colour alone (%s)" % MODES[mode])
+		for role: StringName in ColorblindPalette.ROLES:
+			var r: Color = ColorblindPalette.remap(ColorblindPalette.role_color(role, 0), mode)
+			var d: float = ColorCheck.delta_e_seen(w, r, MODES[mode])
+			gut.p("WREN vs %s, mode %s: %.1f" % [role, MODES[mode], d])
+			assert_gte(d, 8.0, "mode %s: WREN vs %s" % [MODES[mode], role])
+
+
+## [palette] Part rarity (UITheme.rarity_color) is not reached by the interface remap (the found
+## part's glint and name are in the world; the HUD's detector line keeps its own palette), so every
+## mode has its own five colours. Off: apart under normal vision; each mode: under its own vision
+## and normal vision. All of them read on the HUD halo and keep off the meaning colours and the
+## cream text (Worn is the plain one and may sit near the cream).
+func test_rarity_colours_stay_apart_in_every_mode() -> void:
+	var n: int = (Economy.parts.get("rarities", []) as Array).size()
+	assert_eq(n, 5, "Rusty, Worn, Restored, Vintage, Legendary")
+	var halo: Color = ColorCheck.over(HudReadable.HALO, SKY)
+	var modes: Dictionary = {ColorblindPalette.Mode.OFF: ["normal"]}
+	for mode: int in MODES:
+		modes[mode] = ["normal", MODES[mode]]
+	for mode: int in modes:
+		var off: bool = mode == ColorblindPalette.Mode.OFF
+		var cols: Array = range(n).map(func(i: int) -> Color: return UITheme.rarity_color(i, mode))
+		var others: Array = ColorblindPalette.ROLES.map(func(r: StringName) -> Color: return ColorblindPalette.role_color(r, mode))
+		for vision: String in modes[mode]:
+			var m: Array = _min_pair(cols, vision)
+			gut.p("rarity, mode %d, %s vision: closest %d / %d at %.1f" % [mode, vision, m[1], m[2], m[0]])
+			assert_gte(float(m[0]), 23.0 if off else 16.0, "mode %d under %s: rarity %d vs %d" % [mode, vision, m[1], m[2]])
+			for i: int in n:
+				for o: Color in others + ([] if i == 1 else [UITheme.CREAM]):
+					var d: float = ColorCheck.delta_e_seen(cols[i], o, vision)
+					assert_gte(d, 12.0 if off else 10.0, "mode %d under %s: rarity %d %s vs %s" % [mode, vision, i, (cols[i] as Color).to_html(false), o.to_html(false)])
+		for i: int in n:
+			assert_gte(ColorCheck.contrast(cols[i], halo), 4.5, "mode %d: rarity %d reads on the HUD" % [mode, i])
+	var plain := Label.new()
+	plain.set_meta(&"a11y_own_palette", true)
+	assert_false(ColorblindPalette.eligible(plain), "a label with its own palette is not remapped on top")
+	plain.free()

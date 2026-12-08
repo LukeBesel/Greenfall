@@ -10191,11 +10191,11 @@ msgid "Rare Part Signal"
 msgstr ""
 
 #: data/events.json:events[rare_part_signal].toast
-msgid "Rare Part Signal %s of you! Follow the violet beam."
+msgid "Rare Part Signal %s of you! Follow the beam."
 msgstr ""
 
 #: data/events.json:events[rare_part_signal].hud
-msgid "Dig up the part under the violet beam"
+msgid "Dig up the part under the beam"
 msgstr ""
 
 #: data/events.json:animals[glowtail_fox].name
@@ -10799,7 +10799,7 @@ msgid "Strong signal. Something old and well made."
 msgstr ""
 
 #: data/events.json:wren
-msgid "That ping is Settler-grade. Follow the violet light."
+msgid "That ping is Settler-grade. Follow the beam."
 msgstr ""
 
 #: data/events.json:wren
@@ -15195,7 +15195,7 @@ msgid "Signal Finder"
 msgstr ""
 
 #: data/upgrades.json:upgrades[signal_finder].desc
-msgid "Tunes the detector to strong pings: rare part signals show as a violet beam."
+msgid "Tunes the detector to strong pings: rare part signals show as a beam of light."
 msgstr ""
 
 #: data/upgrades.json:upgrades[hover_jets].name

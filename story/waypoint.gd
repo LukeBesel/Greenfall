@@ -9,17 +9,23 @@ extends Node3D
 ## a tall shaft of light up into the sky (BEAM_H, with a bright core) and the ground gets a wide
 ## glowing ring with a pulse running out from it, all oriented to the local up (OrbitUp), so it
 ## stands straight on the round planet; the trail follows the globe's ground.
+## [palette] Art bible: the guide is the one next step, so it is amber (#ffb342), never violet or
+## white, and calm: one clean beam with a soft pool of light at its foot (the ground ring and its
+## outward pulse are gone), a slow faint breath (still under reduced motion), and the trail. Seen
+## over a bright sky the beam blends normally, so it keeps its amber instead of adding up to white.
+## In a colour-blind mode the beam, pool and trail take that mode's next-step colour
+## (ColorblindPalette.role_color), as the 2D interface does through its remap; the off-screen arrow
+## is interface and follows the remap by itself. tests/test_colorblind.gd checks it against "no".
 
-const COLOR := Color(0.74, 0.48, 1.0)
+const COLOR := ColorblindPalette.NEXT  # [palette] amber, the next step (was violet 0.74, 0.48, 1.0)
 ## [art1] Owner 26 Nov ("fix frequency and stuff of those indicators"): the trail was seven solid
 ## 1.1 m arrowheads 2.2 m apart, flowing at 1.4 m/s under a 0.35 Hz flicker, with a ring pulse every
 ## 1.8 s: busy, and toy-like on the ground. Now four slim chevrons 3.2 m apart that drift at 0.8 m/s,
 ## a steadier beam, and a ring pulse every 3.3 s.
 const TRAIL_N: int = 4
 const TRAIL_FLOW_MPS: float = 0.8
-const PULSE_RATE: float = 1.2   # rad/s of the beam's and trail's breathing
+const PULSE_RATE: float = 1.2   # rad/s of the beam's and trail's breathing (a 5 s breath)
 const PULSE_DEPTH: float = 0.07
-const RING_PULSE_HZ: float = 0.3
 const TRAIL_STEP_M: float = 3.2  # [v10guide] critic 13: fewer, bigger, evenly spaced arrows (was 9 x 1.7 m)
 const TRAIL_START_M: float = 2.0
 ## [v10guide] Critic 13: no trail when the target is this close and on screen (the beam and ring say it).
@@ -33,36 +39,37 @@ const NEAR_M: float = 3.0
 ## [v1guide] The sky beam: tall enough to read from across the yard and over junk heaps.
 const BEAM_H: float = 70.0
 const BEAM_W: float = 1.6
+## [palette] Radius of the soft pool of light round the beam's foot (it was a bright ring band).
 const RING_R: float = 2.4
-## [onboard2] Off-screen target: a small arrow on the screen edge, inside this thin band (px) that
-## the HUD keeps free (no text, nothing else lives there).
-const EDGE_INSET: float = 14.0
+## [onboard2] Off-screen target: a small arrow on the screen edge.
+## [palette] It keeps the HUD's edge margin (HudReadable.SAFE): its whole shape, shadow included,
+## stays inside it (it sat 3-14 px from the edge), and it slides along the edge off the HUD's
+## corner cards and the hotbar (EdgeArrow.clear_of).
+const EDGE_INSET: float = HudReadable.SAFE + EdgeArrow.REACH
 
+## [palette] One shader for the beam, the foot pool and the trail, blended normally (additive
+## light over a pale sky or pad summed to a white streak; tests/test_qafix.gd keeps the trail so).
 const SHADER_CODE: String = """
 shader_type spatial;
-render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
-uniform vec4 tint : source_color = vec4(0.74, 0.48, 1.0, 1.0);
+render_mode unshaded, blend_mix, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
+uniform vec4 tint : source_color = vec4(1.0, 0.7, 0.26, 1.0);
 uniform float alpha = 1.0;
-uniform float energy = 1.8;
+uniform float energy = 1.0;
 uniform bool beam = false;
 uniform bool disc = false;
-uniform float pulse = 0.0;
 void fragment() {
 	float a;
 	vec3 col = tint.rgb * energy;
 	if (beam) {
 		float across = 1.0 - abs(UV.x - 0.5) * 2.0;
 		float up = 1.0 - UV.y;  // 0 at the top, 1 at the foot
-		float soft = pow(across, 2.2) * (0.25 + 0.75 * pow(up, 1.6));
-		float core = pow(across, 14.0) * (0.35 + 0.65 * up);
-		a = soft * 0.6 + core * 0.9;
-		col = mix(col, vec3(1.0, 0.92, 1.0) * energy, core * 0.6);
+		float body = pow(across, 1.8) * (0.15 + 0.85 * pow(up, 1.5));
+		float core = pow(across, 10.0) * (0.3 + 0.7 * up);
+		a = body * 0.5 + core * 0.4;
+		col = mix(col, mix(col, vec3(1.0, 0.93, 0.78), 0.45), core);  // a lighter amber core, never white
 	} else if (disc) {
 		float r = length(UV - vec2(0.5)) * 2.0;  // 0 centre, 1 edge
-		float band = exp(-pow((r - 0.78) / 0.05, 2.0));
-		float inner = smoothstep(0.78, 0.0, r) * 0.12;
-		float wave = exp(-pow((r - pulse) / 0.04, 2.0)) * (1.0 - pulse) * 0.9;
-		a = band + inner + wave * step(r, 1.0);
+		a = (1.0 - smoothstep(0.0, 1.0, r)) * 0.32 * step(r, 1.0);  // soft light where the beam meets the ground
 	} else {
 		a = COLOR.a;
 	}
@@ -80,7 +87,8 @@ var _ring: MeshInstance3D
 var _trail: MultiMeshInstance3D
 var _mat_beam: ShaderMaterial
 var _mat: ShaderMaterial
-var _mat_disc: ShaderMaterial  # [v1guide] the ground ring
+var _mat_disc: ShaderMaterial  # [v1guide] the ground ring  [palette] a soft pool of light
+var _mode: int = -1  # [palette] the colour-blind mode the materials are tinted for
 var _pos := Vector3.ZERO
 var _arrow_layer: CanvasLayer
 var arrow: EdgeArrow
@@ -100,13 +108,11 @@ func _ready() -> void:
 	_mat = ShaderMaterial.new()
 	_mat.shader = _shader
 	# [qafix] QA #36: additive chevrons washed out to a thin white line on pale ground; the trail
-	# blends normally so it stays purple everywhere (the beam and ring still glow additively).
+	# blends normally so it keeps its colour everywhere. [palette] So do the beam and its foot now.
 	if _shader_mix == null:
-		_shader_mix = Shader.new()
-		_shader_mix.code = SHADER_CODE.replace("blend_add", "blend_mix")
+		_shader_mix = _shader
 	_mat_trail = ShaderMaterial.new()
 	_mat_trail.shader = _shader_mix
-	_mat_trail.set_shader_parameter("energy", 1.0)
 	_mat_beam = ShaderMaterial.new()
 	_mat_beam.shader = _shader
 	_mat_beam.set_shader_parameter("beam", true)
@@ -119,14 +125,13 @@ func _ready() -> void:
 	_beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_beam.extra_cull_margin = BEAM_H
 	add_child(_beam)
-	# [v1guide] A wide flat ring on the ground (a disc drawn as a glowing band + an outward pulse).
+	# [v1guide] A wide flat ring on the ground. [palette] Now a soft pool of light, no band, no pulse.
 	_mat_disc = ShaderMaterial.new()
 	_mat_disc.shader = _shader
 	_mat_disc.set_shader_parameter("disc", true)
-	_mat_disc.set_shader_parameter("energy", 2.2)
 	_ring = MeshInstance3D.new()
 	var pm := PlaneMesh.new()
-	pm.size = Vector2(RING_R * 2.0 / 0.78, RING_R * 2.0 / 0.78)
+	pm.size = Vector2(RING_R * 2.0, RING_R * 2.0)
 	_ring.mesh = pm
 	_ring.material_override = _mat_disc
 	_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -146,9 +151,23 @@ func _ready() -> void:
 	_arrow_layer.layer = 1
 	add_child(_arrow_layer)
 	arrow = EdgeArrow.new()
-	arrow.color = COLOR
+	arrow.color = COLOR  # [palette] interface: the colour-blind remap turns it with the rest of the HUD
 	_arrow_layer.add_child(arrow)
 	arrow.visible = false
+	_tint(ColorblindPalette.mode_now())
+
+
+## [palette] The guide's colour in the world for a colour-blind mode (-1 = the current setting):
+## the mode's next-step colour, the same the interface's remap gives the amber.
+static func guide_color(mode: int = -1) -> Color:
+	return ColorblindPalette.role_color(&"next", mode)
+
+
+func _tint(mode: int) -> void:
+	_mode = mode
+	var c: Color = guide_color(mode)
+	for m: ShaderMaterial in [_mat_beam, _mat_disc, _mat_trail, _mat]:
+		m.set_shader_parameter("tint", c)
 
 
 ## World position to point at, or null for none.
@@ -192,11 +211,12 @@ func _process(delta: float) -> void:
 		return
 	var goal: Vector3 = _target
 	_pos = goal if _pos.distance_to(goal) > 30.0 or _pos == Vector3.ZERO else _pos.lerp(goal, clampf(delta * 6.0, 0.0, 1.0))
-	var pulse: float = 1.0 - PULSE_DEPTH + PULSE_DEPTH * sin(_t * PULSE_RATE)
+	if ColorblindPalette.mode_now() != _mode:  # [palette]
+		_tint(ColorblindPalette.mode_now())
+	var pulse: float = 1.0 if Settings.reduced_motion else 1.0 - PULSE_DEPTH + PULSE_DEPTH * sin(_t * PULSE_RATE)
 	_mat.set_shader_parameter("alpha", _alpha * pulse)
 	_mat_beam.set_shader_parameter("alpha", _alpha * pulse)
 	_mat_disc.set_shader_parameter("alpha", _alpha)
-	_mat_disc.set_shader_parameter("pulse", 0.4 if Settings.reduced_motion else fmod(_t * RING_PULSE_HZ, 1.0))
 	_mat_trail.set_shader_parameter("alpha", _alpha * pulse)  # [qafix]
 	var up: Vector3 = OrbitUp.up(_pos)  # [v1guide] local up: straight on the round planet
 	_beam.global_position = _pos
@@ -238,7 +258,23 @@ func _update_arrow(cam: Camera3D) -> void:
 	if local.z > 0.0 and absf(dir.x) < 0.001:  # straight behind: point down (turn around)
 		dir = Vector2(0, 1)
 	arrow.visible = true
-	arrow.place(edge_point(rect, dir), dir.angle(), _alpha)
+	arrow.place(EdgeArrow.clear_of(edge_point(rect, dir), rect, _hud_boxes()), dir.angle(), _alpha)
+
+
+## [palette] The HUD's boxes the edge arrow keeps off: the top-left counter, the top-right cards
+## and the hotbar (empty rects while they are hidden).
+func _hud_boxes() -> Array:
+	var hud: Variant = world.get("hud") if world else null
+	if not (hud is Node):
+		return []
+	var out: Array = []
+	for m: String in ["top_left_rect", "corner_rect"]:
+		if (hud as Node).has_method(m):
+			out.append((hud as Node).call(m))
+	var hb: Variant = (hud as Node).get("hotbar")
+	if hb is Control and (hb as Control).is_visible_in_tree():
+		out.append((hb as Control).get_global_rect())
+	return out
 
 
 ## Where a ray from the rect's centre along dir leaves the rect.

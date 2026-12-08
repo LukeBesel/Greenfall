@@ -52,3 +52,22 @@ func test_moves_left_of_a_tall_goal_stack() -> void:
 func test_rises_above_the_prompt() -> void:
 	var spot: Vector2 = Subtitles.spot_for(Rect2(0, 0, 1280, 720), Vector2(600, 44), 461.0, 530.0, Rect2())
 	assert_eq(spot.y, 524.0)
+
+
+## [palette] Between the letterbox bar and play the line never slides through the prompt and the
+## hotbar: while it shows it is only ever in one spot or the other (it fades out, steps, fades in).
+func test_steps_between_bars_without_sliding() -> void:
+	Subtitles.force_low(true)
+	subs.show_now("Pick up trash, find parts, and build a signal tower.", "wren")
+	var ys: Dictionary = {}
+	for i: int in 90:
+		if i == 40:
+			Subtitles.force_low(false)
+		subs._process(1.0 / 60.0)
+		var shown: float = subs.pill().modulate.a * subs._mc.modulate.a
+		if shown > 0.02:
+			ys[int(subs._mc.position.y)] = true
+	Subtitles.force_low(false)  # balanced even if a check above failed
+	Subtitles._forced_low = 0
+	assert_eq(ys.size(), 2, "only the letterbox spot and the play spot while it shows: %s" % str(ys.keys()))
+	assert_almost_eq(subs._mc.modulate.a, 1.0, 0.01, "back in full")

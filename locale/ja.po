@@ -10280,12 +10280,12 @@ msgid "Rare Part Signal"
 msgstr "レアパーツの信号"
 
 #: data/events.json:events[rare_part_signal].toast
-msgid "Rare Part Signal %s of you! Follow the violet beam."
-msgstr "君の%sにレアパーツの信号！紫の光を追おう。"
+msgid "Rare Part Signal %s of you! Follow the beam."
+msgstr "君の%sにレアパーツの信号！光の柱を追おう。"
 
 #: data/events.json:events[rare_part_signal].hud
-msgid "Dig up the part under the violet beam"
-msgstr "紫のビームの下のパーツを掘り出そう"
+msgid "Dig up the part under the beam"
+msgstr "光の柱の下のパーツを掘り出そう"
 
 #: data/events.json:animals[glowtail_fox].name
 msgid "Glowtail Fox"
@@ -10888,8 +10888,8 @@ msgid "Strong signal. Something old and well made."
 msgstr "強いシグナル。古くて、よくできた何か。"
 
 #: data/events.json:wren
-msgid "That ping is Settler-grade. Follow the violet light."
-msgstr "あの反応は入植者級。紫の光をたどって。"
+msgid "That ping is Settler-grade. Follow the beam."
+msgstr "あの反応は入植者級。光の柱をたどって。"
 
 #: data/events.json:wren
 msgid "A rare part, close. I can almost hear it."
@@ -15420,8 +15420,8 @@ msgid "Signal Finder"
 msgstr "シグナルファインダー"
 
 #: data/upgrades.json:upgrades[signal_finder].desc
-msgid "Tunes the detector to strong pings: rare part signals show as a violet beam."
-msgstr "探知機を強いピンに合わせる：レアパーツの信号が紫のビームで表示される。"
+msgid "Tunes the detector to strong pings: rare part signals show as a beam of light."
+msgstr "探知機を強いピンに合わせる：レアパーツの信号が光の柱で表示される。"
 
 #: data/upgrades.json:upgrades[hover_jets].name
 msgid "Hover Jets"
@@ -16926,6 +16926,18 @@ msgstr "あのガントリーは、お金が尽きたとき採掘船団をスク
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いている。帳簿は閉じたわ、{name}。私たちで収支を合わせた。"
+
+#~ msgid "Rare Part Signal %s of you! Follow the violet beam."
+#~ msgstr "君の%sにレアパーツの信号！紫の光を追おう。"
+
+#~ msgid "Dig up the part under the violet beam"
+#~ msgstr "紫のビームの下のパーツを掘り出そう"
+
+#~ msgid "That ping is Settler-grade. Follow the violet light."
+#~ msgstr "あの反応は入植者級。紫の光をたどって。"
+
+#~ msgid "Tunes the detector to strong pings: rare part signals show as a violet beam."
+#~ msgstr "探知機を強いピンに合わせる：レアパーツの信号が紫のビームで表示される。"
 
 #~ msgid "BLOOM CORE"
 #~ msgstr "ブルームコア"

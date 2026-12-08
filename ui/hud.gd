@@ -295,6 +295,7 @@ func _build_bottom() -> void:
 	_context.clip_text = true  # [vqa] one short phrase; never wider than the hotbar area
 	_context.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_context.modulate.a = 0.0
+	_context.set_meta(&"a11y_own_palette", true)  # [palette] its colours (a part's rarity) are per mode already (UITheme.rarity_color)
 	vb.add_child(_context)
 
 
