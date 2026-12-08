@@ -37,7 +37,7 @@ msgstr "[%s Ļv %d ~]"
 msgid "Needs %s Lv %d"
 msgstr "[Ñééðš %s Ļv %d ~~]"
 
-#: autoload/Economy.gd:192
+#: autoload/Economy.gd:192 ui/bench_lists.gd:327
 msgid "Needs research: %s"
 msgstr "[Ñééðš ŕéšéàŕçĥ: %s ~~~]"
 
@@ -3339,7 +3339,7 @@ msgstr "[Ŕéţûŕñ ĥômé ~]"
 msgid "The clock is running. Clean %d hexes."
 msgstr "[Ţĥé çļôçķ îš ŕûññîñĝ. Çļéàñ %d ĥéxéš. ~~~~~~~~~~]"
 
-#: systems/extras/weekly_run.gd:117 ui/photo_mode.gd:380
+#: systems/extras/weekly_run.gd:117 ui/bench_lists.gd:303 ui/photo_mode.gd:380
 msgid "Time"
 msgstr "[Ţîmé ~]"
 
@@ -3609,8 +3609,9 @@ msgstr "[Ţàķé  (%d þîçķš) ~~~]"
 msgid "Milestone"
 msgstr "[Mîļéšţôñé ~]"
 
-#: ui/bench_bots.gd:15 ui/build_panel.gd:101 ui/robot_card.gd:115
-#: ui/robot_card.gd:258 ui/upgrades_screen.gd:14 ui/yard_builds_panel.gd:17
+#: ui/bench_bots.gd:15 ui/bench_lists.gd:260 ui/build_panel.gd:101
+#: ui/robot_card.gd:115 ui/robot_card.gd:258 ui/upgrades_screen.gd:14
+#: ui/yard_builds_panel.gd:17
 msgid "Build"
 msgstr "[Bûîļð ~]"
 
@@ -3684,6 +3685,45 @@ msgstr "[Éàçĥ ŕôçķéţ ļévéļ ôþéñš ţĥé ñéxţ. ~~~~~~~~~]"
 msgid "More open as you install these."
 msgstr "[Môŕé ôþéñ àš ýôû îñšţàļļ ţĥéšé. ~~~~~~~~]"
 
+#: ui/bench_lists.gd:71 ui/bench_lists.gd:140 ui/bench_lists.gd:156
+#: ui/bench_lists.gd:178 ui/bench_lists.gd:199 ui/bench_lists.gd:216
+#: ui/list_detail.gd:793 ui/list_detail.gd:863
+msgid "Level"
+msgstr "[Ļévéļ ~]"
+
+#: ui/bench_lists.gd:71 ui/bench_lists.gd:141 ui/list_detail.gd:864
+msgid "Now"
+msgstr "[Ñôŵ ~]"
+
+#: ui/bench_lists.gd:72 ui/bench_lists.gd:143 ui/list_detail.gd:865
+msgid "Next"
+msgstr "[Ñéxţ ~]"
+
+#: ui/bench_lists.gd:72 ui/bench_lists.gd:144 ui/bench_lists.gd:156
+#: ui/bench_lists.gd:178 ui/bench_lists.gd:199 ui/bench_lists.gd:216
+#: ui/bench_lists.gd:259 ui/bench_lists.gd:303 ui/list_detail.gd:223
+#: ui/list_detail.gd:866
+msgid "Cost"
+msgstr "[Çôšţ ~]"
+
+#: ui/bench_lists.gd:74 ui/bench_lists.gd:200
+msgid "Install level %d"
+msgstr "[Îñšţàļļ ļévéļ %d ~~~]"
+
+#: ui/bench_lists.gd:77 ui/photo_mode.gd:369 ui/photo_panel.gd:243
+#: ui/photo_panel.gd:245 ui/photo_panel.gd:283 ui/settings_panel.gd:725
+msgid "Off"
+msgstr "[Ôƒƒ ~]"
+
+#: ui/bench_lists.gd:78 ui/photo_panel.gd:243 ui/photo_panel.gd:245
+#: ui/photo_panel.gd:283 ui/settings_panel.gd:725
+msgid "On"
+msgstr "[Ôñ ~]"
+
+#: ui/bench_lists.gd:141
+msgid "Bales +%d%%"
+msgstr "[Bàļéš +%d%% ~]"
+
 #: ui/bench_lists.gd:146 ui/frontier_rockets.gd:40
 msgid "Base level %d"
 msgstr "[Bàšé ļévéļ %d ~~]"
@@ -3691,6 +3731,75 @@ msgstr "[Bàšé ļévéļ %d ~~]"
 #: ui/bench_lists.gd:149
 msgid "Build base level %d"
 msgstr "[Bûîļð bàšé ļévéļ %d ~~~~]"
+
+#: ui/bench_lists.gd:157 ui/glim_bench.gd:59 ui/hub_panel.gd:63
+#: ui/upgrades_panel.gd:144
+msgid "Upgrade"
+msgstr "[Ûþĝŕàðé ~]"
+
+#: ui/bench_lists.gd:178
+msgid "Opens"
+msgstr "[Ôþéñš ~]"
+
+#: ui/bench_lists.gd:179
+msgid "Upgrade the workbench"
+msgstr "[Ûþĝŕàðé ţĥé ŵôŕķbéñçĥ ~~~~]"
+
+#: ui/bench_lists.gd:217
+msgid "Upgrade the rocket"
+msgstr "[Ûþĝŕàðé ţĥé ŕôçķéţ ~~~]"
+
+#: ui/bench_lists.gd:223
+msgid "Launch pad"
+msgstr "[Ļàûñçĥ þàð ~]"
+
+#: ui/bench_lists.gd:224
+msgid "FLY"
+msgstr "[FĻÝ ~]"
+
+#: ui/bench_lists.gd:245
+msgid "INSTALLED  %d / %d"
+msgstr "[ÎÑŠŢÀĻĻÉÐ  %d / %d ~~~]"
+
+#: ui/bench_lists.gd:270
+msgid "Bale stations"
+msgstr "[Bàļé šţàţîôñš ~~]"
+
+#: ui/bench_lists.gd:278
+msgid "Telescope"
+msgstr "[Ţéļéšçôþé ~]"
+
+#: ui/bench_lists.gd:284
+msgid "BUILT  %d"
+msgstr "[BÛÎĻŢ  %d ~]"
+
+#: ui/bench_lists.gd:303 ui/bench_lists.gd:312
+msgid "Effect"
+msgstr "[Éƒƒéçţ ~]"
+
+#: ui/bench_lists.gd:312
+msgid "Left"
+msgstr "[Ļéƒţ ~]"
+
+#: ui/bench_lists.gd:313 ui/bench_lists.gd:318
+msgid "Cancel (refund)"
+msgstr "[Çàñçéļ (ŕéƒûñð) ~~]"
+
+#: ui/bench_lists.gd:332 ui/upgrades_screen.gd:16
+msgid "Research"
+msgstr "[Ŕéšéàŕçĥ ~]"
+
+#: ui/bench_lists.gd:332
+msgid "Queue"
+msgstr "[Qûéûé ~]"
+
+#: ui/bench_lists.gd:353
+msgid "RESEARCHED  %d / %d"
+msgstr "[ŔÉŠÉÀŔÇĤÉÐ  %d / %d ~~~~]"
+
+#: ui/bench_lists.gd:355
+msgid "%s  ·  %s left"
+msgstr "[%s  ·  %s ļéƒţ ~~]"
 
 #: ui/bench_tiers.gd:93
 msgid "Build the signal tower first."
@@ -4225,11 +4334,11 @@ msgid_plural "Next unlock in %d requests:  %s"
 msgstr[0] "[Ñéxţ ûñļôçķ îñ %d ŕéqûéšţ:  %s ~~~~~~~]"
 msgstr[1] "[Ñéxţ ûñļôçķ îñ %d ŕéqûéšţš:  %s ~~~~~~~~]"
 
-#: ui/contracts_panel.gd:134
+#: ui/contracts_panel.gd:142
 msgid "A new request is on its way"
 msgstr "[À ñéŵ ŕéqûéšţ îš ôñ îţš ŵàý ~~~~~~]"
 
-#: ui/contracts_panel.gd:158
+#: ui/contracts_panel.gd:166
 msgid "Claim"
 msgstr "[Çļàîm ~]"
 
@@ -4626,10 +4735,6 @@ msgstr "[[%s] þļàçé   [%s] ŕôţàţé   [%s / %s] îţém   [%s] þîçķ
 msgid "Picked up: %s. Put it down somewhere else, or leave it in storage."
 msgstr "[Þîçķéð ûþ: %s. Þûţ îţ ðôŵñ šôméŵĥéŕé éļšé, ôŕ ļéàvé îţ îñ šţôŕàĝé. ~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/glim_bench.gd:59 ui/hub_panel.gd:63 ui/upgrades_panel.gd:144
-msgid "Upgrade"
-msgstr "[Ûþĝŕàðé ~]"
-
 #: ui/glim_panel.gd:39
 msgid "GLIM"
 msgstr "[ĜĻÎM ~]"
@@ -4770,7 +4875,7 @@ msgstr "[ôƒ ţĥé ĝŕôûñð àŕôûñð ýôûŕ bàšéš îš çļéà�
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "[ôƒ ţĥé þļàñéţ ŕéçļàîméð  ·  %s ôƒ %s ļàñð ĥéxéš ~~~~~~~~~~~~~]"
 
-#: ui/goals_panel.gd:231 ui/list_detail.gd:574 ui/objective_card.gd:358
+#: ui/goals_panel.gd:231 ui/list_detail.gd:578 ui/objective_card.gd:358
 msgid "DONE"
 msgstr "[ÐÔÑÉ ~]"
 
@@ -5029,71 +5134,55 @@ msgstr "[◢ BÛŔÎÉÐ ÞÀŔŢ %d%% ~~~]"
 msgid "Nothing here yet. Keep playing."
 msgstr "[Ñôţĥîñĝ ĥéŕé ýéţ. Ķééþ þļàýîñĝ. ~~~~~~~~]"
 
-#: ui/list_detail.gd:223 ui/list_detail.gd:856
-msgid "Cost"
-msgstr "[Çôšţ ~]"
-
-#: ui/list_detail.gd:456 ui/list_detail.gd:558 ui/upgrade_card.gd:85
+#: ui/list_detail.gd:460 ui/list_detail.gd:562 ui/upgrade_card.gd:85
 msgid "Buy"
 msgstr "[Bûý ~]"
 
-#: ui/list_detail.gd:562 ui/list_detail.gd:572 ui/list_detail.gd:815
+#: ui/list_detail.gd:566 ui/list_detail.gd:576 ui/list_detail.gd:825
 msgid "LOCKED"
 msgstr "[ĻÔÇĶÉÐ ~]"
 
-#: ui/list_detail.gd:572
+#: ui/list_detail.gd:576
 msgid "LOCKED.  To unlock: %s"
 msgstr "[ĻÔÇĶÉÐ.  Ţô ûñļôçķ: %s ~~~~~]"
 
-#: ui/list_detail.gd:576 ui/profile_picker.gd:97
+#: ui/list_detail.gd:580 ui/profile_picker.gd:97
 msgid "ACTIVE"
 msgstr "[ÀÇŢÎVÉ ~]"
 
-#: ui/list_detail.gd:595
+#: ui/list_detail.gd:599
 msgid "FREE"
 msgstr "[FŔÉÉ ~]"
 
-#: ui/list_detail.gd:783 ui/list_detail.gd:853
-msgid "Level"
-msgstr "[Ļévéļ ~]"
-
-#: ui/list_detail.gd:813
+#: ui/list_detail.gd:823
 msgid "Locked. Keep playing to unlock it."
 msgstr "[Ļôçķéð. Ķééþ þļàýîñĝ ţô ûñļôçķ îţ. ~~~~~~~~~]"
 
-#: ui/list_detail.gd:817
+#: ui/list_detail.gd:827
 msgid "REQUIRES   %s"
 msgstr "[ŔÉQÛÎŔÉŠ   %s ~~]"
 
-#: ui/list_detail.gd:827
+#: ui/list_detail.gd:837
 msgid "You can buy this now!"
 msgstr "[Ýôû çàñ bûý ţĥîš ñôŵ! ~~~~]"
 
-#: ui/list_detail.gd:854
-msgid "Now"
-msgstr "[Ñôŵ ~]"
-
-#: ui/list_detail.gd:855
-msgid "Next"
-msgstr "[Ñéxţ ~]"
-
-#: ui/list_detail.gd:916
+#: ui/list_detail.gd:926
 msgid "Need %s."
 msgstr "[Ñééð %s. ~]"
 
-#: ui/list_detail.gd:916 ui/list_detail.gd:928
+#: ui/list_detail.gd:926 ui/list_detail.gd:938
 msgid "%s more %s"
 msgstr "[%s môŕé %s ~]"
 
-#: ui/list_detail.gd:930
+#: ui/list_detail.gd:940
 msgid "Pick up trash to earn them."
 msgstr "[Þîçķ ûþ ţŕàšĥ ţô éàŕñ ţĥém. ~~~~~~]"
 
-#: ui/list_detail.gd:930
+#: ui/list_detail.gd:940
 msgid "Dig up parts and salvage junk to get them."
 msgstr "[Ðîĝ ûþ þàŕţš àñð šàļvàĝé ĵûñķ ţô ĝéţ ţĥém. ~~~~~~~~~~~~]"
 
-#: ui/list_detail.gd:933
+#: ui/list_detail.gd:943
 msgid "Need %s. %s"
 msgstr "[Ñééð %s. %s ~]"
 
@@ -5514,11 +5603,6 @@ msgstr "[Fôçûš ðîšţàñçé ~~]"
 msgid "Blur"
 msgstr "[Bļûŕ ~]"
 
-#: ui/photo_mode.gd:369 ui/photo_panel.gd:243 ui/photo_panel.gd:245
-#: ui/photo_panel.gd:283 ui/settings_panel.gd:725
-msgid "Off"
-msgstr "[Ôƒƒ ~]"
-
 #: ui/photo_mode.gd:370
 msgid "Exposure"
 msgstr "[Éxþôšûŕé ~]"
@@ -5626,11 +5710,6 @@ msgstr "[Çàþţûŕé ~]"
 #: ui/photo_panel.gd:98
 msgid "Exit"
 msgstr "[Éxîţ ~]"
-
-#: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
-#: ui/settings_panel.gd:725
-msgid "On"
-msgstr "[Ôñ ~]"
 
 #: ui/photo_panel.gd:321
 msgid "RS orbit · LT/RT distance · LB/RB zoom · D-pad roll/height · X capture · Y hide panel · View orbit/free · B exit"
@@ -6550,10 +6629,6 @@ msgstr "[ñééð %s · ~%s ~~]"
 msgid "Where it comes from:  %s"
 msgstr "[Ŵĥéŕé îţ çôméš ƒŕôm:  %s ~~~~~]"
 
-#: ui/upgrades_screen.gd:16
-msgid "Research"
-msgstr "[Ŕéšéàŕçĥ ~]"
-
 #: ui/upgrades_screen.gd:27
 msgid "BOT BAY"
 msgstr "[BÔŢ BÀÝ ~]"
@@ -6562,7 +6637,7 @@ msgstr "[BÔŢ BÀÝ ~]"
 msgid "WORKBENCH"
 msgstr "[ŴÔŔĶBÉÑÇĤ ~]"
 
-#: ui/upgrades_screen.gd:302
+#: ui/upgrades_screen.gd:312
 msgid "Not open yet. Keep playing."
 msgstr "[Ñôţ ôþéñ ýéţ. Ķééþ þļàýîñĝ. ~~~~~~]"
 

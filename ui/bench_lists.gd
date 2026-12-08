@@ -18,7 +18,7 @@ const BUILD_CAT_OF: Dictionary = {
 }
 
 
-static func _tr(s: String) -> String:
+static func _t(s: String) -> String:
 	return TranslationServer.translate(s)
 
 
@@ -60,22 +60,22 @@ static func _upgrade_item(id: String, cat: String) -> Dictionary:
 	var d: Dictionary = Economy.upgrade_defs[id]
 	var lv: int = GameState.level_of(id)
 	var mx: int = Economy.upgrade_max(id)
-	var unit: String = _tr(str(d.get("unit", "")))
+	var unit: String = _t(str(d.get("unit", "")))
 	var cost: Dictionary = {"cubes": Economy.upgrade_cost(id).to_float()}
 	var locked: bool = not Economy.is_unlocked(id)
 	var now: float = Economy.stat_with_upgrade_level(id, lv)
 	var nxt: float = Economy.stat_with_upgrade_level(id, lv + 1)
-	var it: Dictionary = {"id": id, "cat": cat, "icon": str(d.get("icon", "cube")), "icon_set": "ui", "name": _tr(str(d.get("name", id))),
-		"desc": _tr(str(d.get("desc", ""))), "lv": lv, "max": mx, "price": cost, "_cost": cost.get("cubes", 0.0),
+	var it: Dictionary = {"id": id, "cat": cat, "icon": str(d.get("icon", "cube")), "icon_set": "ui", "name": _t(str(d.get("name", id))),
+		"desc": _t(str(d.get("desc", ""))), "lv": lv, "max": mx, "price": cost, "_cost": cost.get("cubes", 0.0),
 		"state": "locked" if locked else ("done" if Economy.is_maxed(id) else _state(cost)),
-		"table": [[_tr("Level"), "%d / %d" % [lv, mx] if mx > 0 else str(lv)], [_tr("Now"), "%s%s" % [_num(now), unit]],
-			[_tr("Next"), "%s%s" % [_num(nxt), unit]], [_tr("Cost"), _price_text(cost)]],
+		"table": [[_t("Level"), "%d / %d" % [lv, mx] if mx > 0 else str(lv)], [_t("Now"), "%s%s" % [_num(now), unit]],
+			[_t("Next"), "%s%s" % [_num(nxt), unit]], [_t("Cost"), _price_text(cost)]],
 		"requires": Economy.lock_reason(id) if locked else "",
-		"action": _tr("Install level %d") % (lv + 1),
+		"action": _t("Install level %d") % (lv + 1),
 		"act": func() -> bool: return Economy.buy_upgrade(id, 1) > 0}
 	if str(d.get("stat", "")) == "auto_compactor":
-		it["table"][1][1] = _tr("Off")
-		it["table"][2][1] = _tr("On")
+		it["table"][1][1] = _t("Off")
+		it["table"][2][1] = _t("On")
 	return it
 
 
@@ -137,24 +137,24 @@ static func _base(world: Node) -> Array:
 		if not nxt.is_empty():
 			var cost: Dictionary = nxt.get("cost", {})
 			var gains: Array[String] = HubPanel.level_gains(hub, hub.level + 1)
-			var table: Array = [[_tr("Level"), "%d / %d" % [hub.level, (hub.data.get("levels", []) as Array).size()]],
-				[_tr("Now"), _tr("Bales +%d%%") % int(round(hub.sell_mult() * 100.0))]]
+			var table: Array = [[_t("Level"), "%d / %d" % [hub.level, (hub.data.get("levels", []) as Array).size()]],
+				[_t("Now"), _t("Bales +%d%%") % int(round(hub.sell_mult() * 100.0))]]
 			if not gains.is_empty():
-				table.append([_tr("Next"), gains[0]])
-			table.append([_tr("Cost"), _price_text(cost)])
+				table.append([_t("Next"), gains[0]])
+			table.append([_t("Cost"), _price_text(cost)])
 			# [v9b] The card says "Rebuild the base to level 2"; the row said only "Workshop". Both now.
-			out.append({"id": "hub_level", "cat": "base", "icon": "hex", "icon_set": "ui", "name": "%s  ·  %s" % [TranslationServer.translate("Base level %d") % (hub.level + 1), _tr(str(nxt.get("name", "")))],
-				"desc": _tr(str(nxt.get("desc", ""))), "lv": hub.level, "max": (hub.data.get("levels", []) as Array).size(),
+			out.append({"id": "hub_level", "cat": "base", "icon": "hex", "icon_set": "ui", "name": "%s  ·  %s" % [TranslationServer.translate("Base level %d") % (hub.level + 1), _t(str(nxt.get("name", "")))],
+				"desc": _t(str(nxt.get("desc", ""))), "lv": hub.level, "max": (hub.data.get("levels", []) as Array).size(),
 				"price": cost, "state": _state(cost), "table": table, "requires": "",
 				"action": TranslationServer.translate("Build base level %d") % (hub.level + 1), "act": func() -> bool: return hub.upgrade()})
 	for e: Dictionary in HubBuilds.available(world, "tiered"):
 		var id: String = str(e["id"])
 		var reason: String = str(e.get("reason", ""))
 		var short: bool = reason != "" and HubBuilds.not_enough(reason)
-		out.append({"id": "hb_" + id, "cat": "base", "icon": "star", "name": _tr(str(e.get("name", id))), "desc": _tr(str(e.get("desc", ""))),
+		out.append({"id": "hb_" + id, "cat": "base", "icon": "star", "name": _t(str(e.get("name", id))), "desc": _t(str(e.get("desc", ""))),
 			"price": e.get("cost", {}), "state": "ready" if reason == "" else ("short" if short else "locked"),
-			"table": [[_tr("Level"), str(e.get("tier", ""))], [_tr("Cost"), _price_text(e.get("cost", {}))]] if str(e.get("tier", "")) != "" else [[_tr("Cost"), _price_text(e.get("cost", {}))]],
-			"requires": "" if reason == "" or short else reason, "action": _tr("Upgrade"),
+			"table": [[_t("Level"), str(e.get("tier", ""))], [_t("Cost"), _price_text(e.get("cost", {}))]] if str(e.get("tier", "")) != "" else [[_t("Cost"), _price_text(e.get("cost", {}))]],
+			"requires": "" if reason == "" or short else reason, "action": _t("Upgrade"),
 			"act": func() -> bool: return HubBuilds.build(world, id)})
 	return out
 
@@ -171,12 +171,12 @@ static func _bench_tier(world: Node) -> Dictionary:
 	for tab: Variant in nd.get("tabs", []):
 		for td: Dictionary in UpgradesScreen.TABS:
 			if str(td["id"]) == str(tab):
-				tabs.append(_tr(str(td["name"])))
-	return {"id": "bench_tier", "cat": "base", "icon": "box", "icon_set": "ui", "name": _tr(str(nd.get("name", ""))),
-		"desc": _tr(str(nd.get("desc", ""))), "lv": t, "max": BenchTiers.max_tier(), "price": cost,
+				tabs.append(_t(str(td["name"])))
+	return {"id": "bench_tier", "cat": "base", "icon": "box", "icon_set": "ui", "name": _t(str(nd.get("name", ""))),
+		"desc": _t(str(nd.get("desc", ""))), "lv": t, "max": BenchTiers.max_tier(), "price": cost,
 		"state": "locked" if why != "" else _state(cost),
-		"table": [[_tr("Level"), "%d / %d" % [t, BenchTiers.max_tier()]], [_tr("Opens"), ", ".join(tabs)], [_tr("Cost"), _price_text(cost)]],
-		"requires": why, "action": _tr("Upgrade the workbench"),
+		"table": [[_t("Level"), "%d / %d" % [t, BenchTiers.max_tier()]], [_t("Opens"), ", ".join(tabs)], [_t("Cost"), _price_text(cost)]],
+		"requires": why, "action": _t("Upgrade the workbench"),
 		"act": func() -> bool: return BenchTiers.buy(world)}
 
 
@@ -193,11 +193,11 @@ static func _glim() -> Array:
 			continue
 		var why: String = Glim.block_reason(id)
 		var cost: Dictionary = Glim.next_cost(id)
-		rows.append({"id": "glim_" + id, "cat": "glim", "icon": "star", "name": _tr(str(t.get("name", id))), "desc": _tr(str(t.get("desc", ""))),
+		rows.append({"id": "glim_" + id, "cat": "glim", "icon": "star", "name": _t(str(t.get("name", id))), "desc": _t(str(t.get("desc", ""))),
 			"lv": lv, "max": mx, "price": cost, "_cost": float(cost.get("cubes", 0.0)),
 			"state": "locked" if why != "" else _state(cost),
-			"table": [[_tr("Level"), "%d / %d" % [lv, mx]], [_tr("Cost"), _price_text(cost)]],
-			"requires": _tr(why) if why != "" else "", "action": _tr("Install level %d") % (lv + 1),
+			"table": [[_t("Level"), "%d / %d" % [lv, mx]], [_t("Cost"), _price_text(cost)]],
+			"requires": _t(why) if why != "" else "", "action": _t("Install level %d") % (lv + 1),
 			"act": func() -> bool: return Glim.buy(id)})
 	return _trim(rows)
 
@@ -210,18 +210,18 @@ static func _rocket(world: Node) -> Array:
 	if not nd.is_empty():
 		var cost: Dictionary = nd.get("cost", {})
 		var why: String = RocketTiers.blocker()
-		out.append({"id": "rocket_tier", "cat": "rocket", "icon": "star", "name": _tr(str(nd.get("name", ""))), "desc": _tr(str(nd.get("desc", ""))),
+		out.append({"id": "rocket_tier", "cat": "rocket", "icon": "star", "name": _t(str(nd.get("name", ""))), "desc": _t(str(nd.get("desc", ""))),
 			"lv": RocketTiers.tier(), "max": RocketTiers.max_tier(), "price": cost,
 			"state": "ready" if why == "" else ("short" if not GameState.can_afford_all(cost) else "locked"),
-			"table": [[_tr("Level"), "%d / %d" % [RocketTiers.tier(), RocketTiers.max_tier()]], [_tr("Cost"), _price_text(cost)]],
-			"requires": why if why != "" and GameState.can_afford_all(cost) else "", "action": _tr("Upgrade the rocket"),
+			"table": [[_t("Level"), "%d / %d" % [RocketTiers.tier(), RocketTiers.max_tier()]], [_t("Cost"), _price_text(cost)]],
+			"requires": why if why != "" and GameState.can_afford_all(cost) else "", "action": _t("Upgrade the rocket"),
 			"act": func() -> bool:
 				var ok: bool = RocketTiers.upgrade()
 				if ok and world and world.has_method("refresh_rocket"):
 					world.refresh_rocket()
 				return ok})
-	out.append({"id": "launch_pad", "cat": "rocket", "icon": "star", "name": _tr("Launch pad"), "desc": "",
-		"state": "busy", "tag": _tr("FLY"), "table": [], "requires": "", "action": "",
+	out.append({"id": "launch_pad", "cat": "rocket", "icon": "star", "name": _t("Launch pad"), "desc": "",
+		"state": "busy", "tag": _t("FLY"), "table": [], "requires": "", "action": "",
 		"custom": func(w: Node) -> Control:
 			var rp := RocketsPanel.new()
 			rp.world = w
@@ -242,7 +242,7 @@ static func upgrades_counter() -> String:
 			continue
 		have += GameState.level_of(id)
 		total += maxi(Economy.upgrade_max(id), GameState.level_of(id))
-	return _tr("INSTALLED  %d / %d") % [have, total]
+	return _t("INSTALLED  %d / %d") % [have, total]
 
 
 # --- Build --------------------------------------------------------------------------------
@@ -254,10 +254,10 @@ static func builds(world: Node) -> Array:
 		var reason: String = str(e.get("reason", ""))
 		var short: bool = reason != "" and HubBuilds.not_enough(reason)
 		out.append({"id": id, "cat": str(BUILD_CAT_OF.get(id, "yard")), "icon": "hex", "icon_set": "ui",
-			"name": _tr(str(e.get("name", id))), "desc": _tr(str(e.get("desc", ""))), "price": e.get("cost", {}),
+			"name": _t(str(e.get("name", id))), "desc": _t(str(e.get("desc", ""))), "price": e.get("cost", {}),
 			"state": "ready" if reason == "" else ("short" if short else "locked"),
-			"table": [[_tr("Cost"), _price_text(e.get("cost", {}))]],
-			"requires": "" if reason == "" or short else reason, "action": _tr("Build"),
+			"table": [[_t("Cost"), _price_text(e.get("cost", {}))]],
+			"requires": "" if reason == "" or short else reason, "action": _t("Build"),
 			"act": func() -> bool: return HubBuilds.build(world, id)})
 	# [v1guide] Per category, at most LOCKED_SHOWN "? ?" rows (five locked yard rows hid the tower).
 	var kept: Array = []
@@ -267,7 +267,7 @@ static func builds(world: Node) -> Array:
 	# Machines that stand keep their few controls (route, move, the telescope view).
 	var st: Stations = Stations.of(world) if world else null
 	if st and (st.conveyor != null or st.baler != null or st.recycler != null):
-		out.append({"id": "stations_ctl", "cat": "machines", "icon": "auto", "icon_set": "ui", "name": _tr("Bale stations"), "desc": "",
+		out.append({"id": "stations_ctl", "cat": "machines", "icon": "auto", "icon_set": "ui", "name": _t("Bale stations"), "desc": "",
 			"state": "done", "table": [], "action": "", "custom": func(_w: Node) -> Control:
 				var sp := StationsPanel.new()
 				for g: Node in sp.find_children("*", "GridContainer", true, false):
@@ -275,13 +275,13 @@ static func builds(world: Node) -> Array:
 				return sp})
 	var t: Telescope = Telescope.of(world) if world else null
 	if t and t.built():
-		out.append({"id": "telescope_ctl", "cat": "machines", "icon": "star", "name": _tr("Telescope"), "desc": "",
+		out.append({"id": "telescope_ctl", "cat": "machines", "icon": "star", "name": _t("Telescope"), "desc": "",
 			"state": "done", "table": [], "action": "", "custom": func(_w: Node) -> Control: return TelescopePanel.new()})
 	return out
 
 
 static func builds_counter(world: Node) -> String:
-	return _tr("BUILT  %d") % HubBuilds.built_names(world).size()
+	return _t("BUILT  %d") % HubBuilds.built_names(world).size()
 
 
 # --- Research -----------------------------------------------------------------------------
@@ -300,22 +300,22 @@ static func research() -> Array:
 		var st: String = Research.status(id)
 		var cost: Dictionary = {"cubes": Research.cost(id).to_float()}
 		var fx: String = "  ·  ".join(Research.effect_lines(id))
-		var table: Array = [[_tr("Effect"), fx], [_tr("Time"), Research.time_text(Research.duration(id))], [_tr("Cost"), _price_text(cost)]]
+		var table: Array = [[_t("Effect"), fx], [_t("Time"), Research.time_text(Research.duration(id))], [_t("Cost"), _price_text(cost)]]
 		var it: Dictionary = {"id": id, "cat": str(d.get("branch", "")), "icon": str(d.get("icon", "")), "icon_set": "research",
-			"name": _tr(str(d.get("name", id))), "desc": _tr(str(d.get("desc", ""))), "price": cost, "table": table, "requires": "", "action": ""}
+			"name": _t(str(d.get("name", id))), "desc": _t(str(d.get("desc", ""))), "price": cost, "table": table, "requires": "", "action": ""}
 		match st:
 			"researched":
 				it["state"] = "done"
 			"active":
 				it["state"] = "ready"
 				it["tag"] = Research.time_text(Research.remaining())
-				it["table"] = [[_tr("Effect"), fx], [_tr("Left"), Research.time_text(Research.remaining())]]
-				it["action"] = _tr("Cancel (refund)")
+				it["table"] = [[_t("Effect"), fx], [_t("Left"), Research.time_text(Research.remaining())]]
+				it["action"] = _t("Cancel (refund)")
 				it["price"] = {}
 				it["act"] = func() -> bool: return Research.cancel(id)
 			"queued":
 				it["state"] = "ready"
-				it["action"] = _tr("Cancel (refund)")
+				it["action"] = _t("Cancel (refund)")
 				it["price"] = {}
 				it["act"] = func() -> bool: return Research.cancel(id)
 			"locked":
@@ -323,13 +323,13 @@ static func research() -> Array:
 				var names: Array[String] = []
 				for r: String in Research.requires(id):
 					if not Research.has(r):
-						names.append(_tr(str(Research.def(r).get("name", r))))
-				it["requires"] = (_tr("Needs research: %s") % ", ".join(names)) if not names.is_empty() else Research.reason(id)  # [machines] plain words, not a bare name
+						names.append(_t(str(Research.def(r).get("name", r))))
+				it["requires"] = (_t("Needs research: %s") % ", ".join(names)) if not names.is_empty() else Research.reason(id)  # [machines] plain words, not a bare name
 			_:
 				var why: String = Research.reason(id)
 				it["state"] = "ready" if Research.can_start(id) else ("short" if not GameState.can_afford("cubes", Research.cost(id)) else "locked")
 				it["requires"] = "" if it["state"] == "ready" or it["state"] == "short" else why
-				it["action"] = _tr("Research") if Research.active().is_empty() else _tr("Queue")
+				it["action"] = _t("Research") if Research.active().is_empty() else _t("Queue")
 				it["act"] = func() -> bool: return Research.start(id)
 		if st in ["active", "queued"]:
 			it["state"] = "ready"
@@ -350,7 +350,7 @@ static func research() -> Array:
 
 static func research_counter() -> String:
 	var a: Dictionary = Research.active()
-	var line: String = _tr("RESEARCHED  %d / %d") % [Research.done_list().size(), Research.ids().size()]
+	var line: String = _t("RESEARCHED  %d / %d") % [Research.done_list().size(), Research.ids().size()]
 	if not a.is_empty():
-		line = _tr("%s  ·  %s left") % [_tr(str(Research.def(Research.active_id()).get("name", ""))), Research.time_text(Research.remaining())] + "     " + line
+		line = _t("%s  ·  %s left") % [_t(str(Research.def(Research.active_id()).get("name", ""))), Research.time_text(Research.remaining())] + "     " + line
 	return line

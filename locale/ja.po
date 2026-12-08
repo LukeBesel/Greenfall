@@ -40,7 +40,7 @@ msgstr "%s Lv %d"
 msgid "Needs %s Lv %d"
 msgstr "%s Lv %dが必要"
 
-#: autoload/Economy.gd:192
+#: autoload/Economy.gd:192 ui/bench_lists.gd:327
 msgid "Needs research: %s"
 msgstr "研究が必要：%s"
 
@@ -3330,7 +3330,7 @@ msgstr "ホームに戻る"
 msgid "The clock is running. Clean %d hexes."
 msgstr "計測中。ヘックスを %d 個片づけよう。"
 
-#: systems/extras/weekly_run.gd:117 ui/photo_mode.gd:380
+#: systems/extras/weekly_run.gd:117 ui/bench_lists.gd:303 ui/photo_mode.gd:380
 msgid "Time"
 msgstr "時刻"
 
@@ -3600,8 +3600,9 @@ msgstr "受け取る（選択 %d）"
 msgid "Milestone"
 msgstr "マイルストーン"
 
-#: ui/bench_bots.gd:15 ui/build_panel.gd:101 ui/robot_card.gd:115
-#: ui/robot_card.gd:258 ui/upgrades_screen.gd:14 ui/yard_builds_panel.gd:17
+#: ui/bench_bots.gd:15 ui/bench_lists.gd:260 ui/build_panel.gd:101
+#: ui/robot_card.gd:115 ui/robot_card.gd:258 ui/upgrades_screen.gd:14
+#: ui/yard_builds_panel.gd:17
 msgid "Build"
 msgstr "建造"
 
@@ -3675,6 +3676,45 @@ msgstr "ロケットのレベルを上げると次が開きます。"
 msgid "More open as you install these."
 msgstr "これらを取り付けると、さらに開きます。"
 
+#: ui/bench_lists.gd:71 ui/bench_lists.gd:140 ui/bench_lists.gd:156
+#: ui/bench_lists.gd:178 ui/bench_lists.gd:199 ui/bench_lists.gd:216
+#: ui/list_detail.gd:793 ui/list_detail.gd:863
+msgid "Level"
+msgstr "レベル"
+
+#: ui/bench_lists.gd:71 ui/bench_lists.gd:141 ui/list_detail.gd:864
+msgid "Now"
+msgstr "現在"
+
+#: ui/bench_lists.gd:72 ui/bench_lists.gd:143 ui/list_detail.gd:865
+msgid "Next"
+msgstr "次"
+
+#: ui/bench_lists.gd:72 ui/bench_lists.gd:144 ui/bench_lists.gd:156
+#: ui/bench_lists.gd:178 ui/bench_lists.gd:199 ui/bench_lists.gd:216
+#: ui/bench_lists.gd:259 ui/bench_lists.gd:303 ui/list_detail.gd:223
+#: ui/list_detail.gd:866
+msgid "Cost"
+msgstr "コスト"
+
+#: ui/bench_lists.gd:74 ui/bench_lists.gd:200
+msgid "Install level %d"
+msgstr "レベル%dを取り付ける"
+
+#: ui/bench_lists.gd:77 ui/photo_mode.gd:369 ui/photo_panel.gd:243
+#: ui/photo_panel.gd:245 ui/photo_panel.gd:283 ui/settings_panel.gd:725
+msgid "Off"
+msgstr "オフ"
+
+#: ui/bench_lists.gd:78 ui/photo_panel.gd:243 ui/photo_panel.gd:245
+#: ui/photo_panel.gd:283 ui/settings_panel.gd:725
+msgid "On"
+msgstr "オン"
+
+#: ui/bench_lists.gd:141
+msgid "Bales +%d%%"
+msgstr "ベール +%d%%"
+
 #: ui/bench_lists.gd:146 ui/frontier_rockets.gd:40
 msgid "Base level %d"
 msgstr "基地レベル %d"
@@ -3682,6 +3722,75 @@ msgstr "基地レベル %d"
 #: ui/bench_lists.gd:149
 msgid "Build base level %d"
 msgstr "基地レベル%dを建設"
+
+#: ui/bench_lists.gd:157 ui/glim_bench.gd:59 ui/hub_panel.gd:63
+#: ui/upgrades_panel.gd:144
+msgid "Upgrade"
+msgstr "アップグレード"
+
+#: ui/bench_lists.gd:178
+msgid "Opens"
+msgstr "解放"
+
+#: ui/bench_lists.gd:179
+msgid "Upgrade the workbench"
+msgstr "作業台を強化"
+
+#: ui/bench_lists.gd:217
+msgid "Upgrade the rocket"
+msgstr "ロケットを強化"
+
+#: ui/bench_lists.gd:223
+msgid "Launch pad"
+msgstr "発射台"
+
+#: ui/bench_lists.gd:224
+msgid "FLY"
+msgstr "飛ぶ"
+
+#: ui/bench_lists.gd:245
+msgid "INSTALLED  %d / %d"
+msgstr "取り付け済み  %d / %d"
+
+#: ui/bench_lists.gd:270
+msgid "Bale stations"
+msgstr "ベールステーション"
+
+#: ui/bench_lists.gd:278
+msgid "Telescope"
+msgstr "望遠鏡"
+
+#: ui/bench_lists.gd:284
+msgid "BUILT  %d"
+msgstr "建設済み  %d"
+
+#: ui/bench_lists.gd:303 ui/bench_lists.gd:312
+msgid "Effect"
+msgstr "効果"
+
+#: ui/bench_lists.gd:312
+msgid "Left"
+msgstr "残り"
+
+#: ui/bench_lists.gd:313 ui/bench_lists.gd:318
+msgid "Cancel (refund)"
+msgstr "キャンセル（返金）"
+
+#: ui/bench_lists.gd:332 ui/upgrades_screen.gd:16
+msgid "Research"
+msgstr "研究"
+
+#: ui/bench_lists.gd:332
+msgid "Queue"
+msgstr "予約する"
+
+#: ui/bench_lists.gd:353
+msgid "RESEARCHED  %d / %d"
+msgstr "研究済み  %d / %d"
+
+#: ui/bench_lists.gd:355
+msgid "%s  ·  %s left"
+msgstr "%s  ·  残り%s"
 
 #: ui/bench_tiers.gd:93
 msgid "Build the signal tower first."
@@ -4212,11 +4321,11 @@ msgid "Next unlock in %d request:  %s"
 msgid_plural "Next unlock in %d requests:  %s"
 msgstr[0] "次の解放まで依頼%d件：  %s"
 
-#: ui/contracts_panel.gd:134
+#: ui/contracts_panel.gd:142
 msgid "A new request is on its way"
 msgstr "新しい依頼が届きます"
 
-#: ui/contracts_panel.gd:158
+#: ui/contracts_panel.gd:166
 msgid "Claim"
 msgstr "受け取る"
 
@@ -4613,10 +4722,6 @@ msgstr "[%s] 置く   [%s] 回す   [%s / %s] アイテム   [%s] 拾う   [%s] 
 msgid "Picked up: %s. Put it down somewhere else, or leave it in storage."
 msgstr "拾った：%s。別の場所に置くか、しまっておこう。"
 
-#: ui/glim_bench.gd:59 ui/hub_panel.gd:63 ui/upgrades_panel.gd:144
-msgid "Upgrade"
-msgstr "アップグレード"
-
 #: ui/glim_panel.gd:39
 msgid "GLIM"
 msgstr "GLIM"
@@ -4757,7 +4862,7 @@ msgstr "基地のまわりの地面がきれいになった"
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "の土地を取り戻した  ·  陸のヘックス %s / %s"
 
-#: ui/goals_panel.gd:231 ui/list_detail.gd:574 ui/objective_card.gd:358
+#: ui/goals_panel.gd:231 ui/list_detail.gd:578 ui/objective_card.gd:358
 msgid "DONE"
 msgstr "完了"
 
@@ -5016,71 +5121,55 @@ msgstr "◢ 埋もれたパーツ %d%%"
 msgid "Nothing here yet. Keep playing."
 msgstr "まだ何もありません。プレイを続けよう。"
 
-#: ui/list_detail.gd:223 ui/list_detail.gd:856
-msgid "Cost"
-msgstr "コスト"
-
-#: ui/list_detail.gd:456 ui/list_detail.gd:558 ui/upgrade_card.gd:85
+#: ui/list_detail.gd:460 ui/list_detail.gd:562 ui/upgrade_card.gd:85
 msgid "Buy"
 msgstr "買う"
 
-#: ui/list_detail.gd:562 ui/list_detail.gd:572 ui/list_detail.gd:815
+#: ui/list_detail.gd:566 ui/list_detail.gd:576 ui/list_detail.gd:825
 msgid "LOCKED"
 msgstr "未解放"
 
-#: ui/list_detail.gd:572
+#: ui/list_detail.gd:576
 msgid "LOCKED.  To unlock: %s"
 msgstr "ロック中。  解放するには：%s"
 
-#: ui/list_detail.gd:576 ui/profile_picker.gd:97
+#: ui/list_detail.gd:580 ui/profile_picker.gd:97
 msgid "ACTIVE"
 msgstr "進行中"
 
-#: ui/list_detail.gd:595
+#: ui/list_detail.gd:599
 msgid "FREE"
 msgstr "無料"
 
-#: ui/list_detail.gd:783 ui/list_detail.gd:853
-msgid "Level"
-msgstr "レベル"
-
-#: ui/list_detail.gd:813
+#: ui/list_detail.gd:823
 msgid "Locked. Keep playing to unlock it."
 msgstr "ロック中。プレイを続けると解放されるよ。"
 
-#: ui/list_detail.gd:817
+#: ui/list_detail.gd:827
 msgid "REQUIRES   %s"
 msgstr "必要条件   %s"
 
-#: ui/list_detail.gd:827
+#: ui/list_detail.gd:837
 msgid "You can buy this now!"
 msgstr "いま買えるよ！"
 
-#: ui/list_detail.gd:854
-msgid "Now"
-msgstr "現在"
-
-#: ui/list_detail.gd:855
-msgid "Next"
-msgstr "次"
-
-#: ui/list_detail.gd:916
+#: ui/list_detail.gd:926
 msgid "Need %s."
 msgstr "あと %s 必要。"
 
-#: ui/list_detail.gd:916 ui/list_detail.gd:928
+#: ui/list_detail.gd:926 ui/list_detail.gd:938
 msgid "%s more %s"
 msgstr "%s %s"
 
-#: ui/list_detail.gd:930
+#: ui/list_detail.gd:940
 msgid "Pick up trash to earn them."
 msgstr "ゴミを拾うと手に入るよ。"
 
-#: ui/list_detail.gd:930
+#: ui/list_detail.gd:940
 msgid "Dig up parts and salvage junk to get them."
 msgstr "パーツを掘り出したり、ガラクタを分解したりすると手に入るよ。"
 
-#: ui/list_detail.gd:933
+#: ui/list_detail.gd:943
 msgid "Need %s. %s"
 msgstr "あと %s 必要。%s"
 
@@ -5501,11 +5590,6 @@ msgstr "ピント距離"
 msgid "Blur"
 msgstr "ぼかし"
 
-#: ui/photo_mode.gd:369 ui/photo_panel.gd:243 ui/photo_panel.gd:245
-#: ui/photo_panel.gd:283 ui/settings_panel.gd:725
-msgid "Off"
-msgstr "オフ"
-
 #: ui/photo_mode.gd:370
 msgid "Exposure"
 msgstr "露出"
@@ -5613,11 +5697,6 @@ msgstr "撮影"
 #: ui/photo_panel.gd:98
 msgid "Exit"
 msgstr "終了"
-
-#: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
-#: ui/settings_panel.gd:725
-msgid "On"
-msgstr "オン"
 
 #: ui/photo_panel.gd:321
 msgid "RS orbit · LT/RT distance · LB/RB zoom · D-pad roll/height · X capture · Y hide panel · View orbit/free · B exit"
@@ -6536,10 +6615,6 @@ msgstr "あと%s · 約%s"
 msgid "Where it comes from:  %s"
 msgstr "入手方法：  %s"
 
-#: ui/upgrades_screen.gd:16
-msgid "Research"
-msgstr "研究"
-
 #: ui/upgrades_screen.gd:27
 msgid "BOT BAY"
 msgstr "ボットベイ"
@@ -6548,7 +6623,7 @@ msgstr "ボットベイ"
 msgid "WORKBENCH"
 msgstr "作業台"
 
-#: ui/upgrades_screen.gd:302
+#: ui/upgrades_screen.gd:312
 msgid "Not open yet. Keep playing."
 msgstr "まだ開いていません。プレイを続けよう。"
 

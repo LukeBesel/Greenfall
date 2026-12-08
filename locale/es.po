@@ -40,7 +40,7 @@ msgstr "%s Nv %d"
 msgid "Needs %s Lv %d"
 msgstr "Necesita %s Nv %d"
 
-#: autoload/Economy.gd:192
+#: autoload/Economy.gd:192 ui/bench_lists.gd:327
 msgid "Needs research: %s"
 msgstr "Necesita investigación: %s"
 
@@ -3342,7 +3342,7 @@ msgstr "Volver a casa"
 msgid "The clock is running. Clean %d hexes."
 msgstr "El reloj corre. Limpia %d hexágonos."
 
-#: systems/extras/weekly_run.gd:117 ui/photo_mode.gd:380
+#: systems/extras/weekly_run.gd:117 ui/bench_lists.gd:303 ui/photo_mode.gd:380
 msgid "Time"
 msgstr "Hora"
 
@@ -3612,8 +3612,9 @@ msgstr "Tomar  (%d elecciones)"
 msgid "Milestone"
 msgstr "Hito"
 
-#: ui/bench_bots.gd:15 ui/build_panel.gd:101 ui/robot_card.gd:115
-#: ui/robot_card.gd:258 ui/upgrades_screen.gd:14 ui/yard_builds_panel.gd:17
+#: ui/bench_bots.gd:15 ui/bench_lists.gd:260 ui/build_panel.gd:101
+#: ui/robot_card.gd:115 ui/robot_card.gd:258 ui/upgrades_screen.gd:14
+#: ui/yard_builds_panel.gd:17
 msgid "Build"
 msgstr "Construir"
 
@@ -3687,6 +3688,45 @@ msgstr "Cada nivel del cohete abre el siguiente."
 msgid "More open as you install these."
 msgstr "Al instalar estas se abren más."
 
+#: ui/bench_lists.gd:71 ui/bench_lists.gd:140 ui/bench_lists.gd:156
+#: ui/bench_lists.gd:178 ui/bench_lists.gd:199 ui/bench_lists.gd:216
+#: ui/list_detail.gd:793 ui/list_detail.gd:863
+msgid "Level"
+msgstr "Nivel"
+
+#: ui/bench_lists.gd:71 ui/bench_lists.gd:141 ui/list_detail.gd:864
+msgid "Now"
+msgstr "Ahora"
+
+#: ui/bench_lists.gd:72 ui/bench_lists.gd:143 ui/list_detail.gd:865
+msgid "Next"
+msgstr "Siguiente"
+
+#: ui/bench_lists.gd:72 ui/bench_lists.gd:144 ui/bench_lists.gd:156
+#: ui/bench_lists.gd:178 ui/bench_lists.gd:199 ui/bench_lists.gd:216
+#: ui/bench_lists.gd:259 ui/bench_lists.gd:303 ui/list_detail.gd:223
+#: ui/list_detail.gd:866
+msgid "Cost"
+msgstr "Coste"
+
+#: ui/bench_lists.gd:74 ui/bench_lists.gd:200
+msgid "Install level %d"
+msgstr "Instalar nivel %d"
+
+#: ui/bench_lists.gd:77 ui/photo_mode.gd:369 ui/photo_panel.gd:243
+#: ui/photo_panel.gd:245 ui/photo_panel.gd:283 ui/settings_panel.gd:725
+msgid "Off"
+msgstr "No"
+
+#: ui/bench_lists.gd:78 ui/photo_panel.gd:243 ui/photo_panel.gd:245
+#: ui/photo_panel.gd:283 ui/settings_panel.gd:725
+msgid "On"
+msgstr "Sí"
+
+#: ui/bench_lists.gd:141
+msgid "Bales +%d%%"
+msgstr "Balas +%d%%"
+
 #: ui/bench_lists.gd:146 ui/frontier_rockets.gd:40
 msgid "Base level %d"
 msgstr "Base nivel %d"
@@ -3694,6 +3734,75 @@ msgstr "Base nivel %d"
 #: ui/bench_lists.gd:149
 msgid "Build base level %d"
 msgstr "Construir base nivel %d"
+
+#: ui/bench_lists.gd:157 ui/glim_bench.gd:59 ui/hub_panel.gd:63
+#: ui/upgrades_panel.gd:144
+msgid "Upgrade"
+msgstr "Mejorar"
+
+#: ui/bench_lists.gd:178
+msgid "Opens"
+msgstr "Abre"
+
+#: ui/bench_lists.gd:179
+msgid "Upgrade the workbench"
+msgstr "Mejorar el banco de trabajo"
+
+#: ui/bench_lists.gd:217
+msgid "Upgrade the rocket"
+msgstr "Mejorar el cohete"
+
+#: ui/bench_lists.gd:223
+msgid "Launch pad"
+msgstr "Plataforma de lanzamiento"
+
+#: ui/bench_lists.gd:224
+msgid "FLY"
+msgstr "VOLAR"
+
+#: ui/bench_lists.gd:245
+msgid "INSTALLED  %d / %d"
+msgstr "INSTALADO  %d / %d"
+
+#: ui/bench_lists.gd:270
+msgid "Bale stations"
+msgstr "Estaciones de balas"
+
+#: ui/bench_lists.gd:278
+msgid "Telescope"
+msgstr "Telescopio"
+
+#: ui/bench_lists.gd:284
+msgid "BUILT  %d"
+msgstr "CONSTRUIDOS  %d"
+
+#: ui/bench_lists.gd:303 ui/bench_lists.gd:312
+msgid "Effect"
+msgstr "Efecto"
+
+#: ui/bench_lists.gd:312
+msgid "Left"
+msgstr "Falta"
+
+#: ui/bench_lists.gd:313 ui/bench_lists.gd:318
+msgid "Cancel (refund)"
+msgstr "Cancelar (reembolso)"
+
+#: ui/bench_lists.gd:332 ui/upgrades_screen.gd:16
+msgid "Research"
+msgstr "Investigación"
+
+#: ui/bench_lists.gd:332
+msgid "Queue"
+msgstr "Poner en cola"
+
+#: ui/bench_lists.gd:353
+msgid "RESEARCHED  %d / %d"
+msgstr "INVESTIGADO  %d / %d"
+
+#: ui/bench_lists.gd:355
+msgid "%s  ·  %s left"
+msgstr "%s  ·  faltan %s"
 
 #: ui/bench_tiers.gd:93
 msgid "Build the signal tower first."
@@ -4228,11 +4337,11 @@ msgid_plural "Next unlock in %d requests:  %s"
 msgstr[0] "Próximo desbloqueo en %d encargo:  %s"
 msgstr[1] "Próximo desbloqueo en %d encargos:  %s"
 
-#: ui/contracts_panel.gd:134
+#: ui/contracts_panel.gd:142
 msgid "A new request is on its way"
 msgstr "Un nuevo encargo está en camino"
 
-#: ui/contracts_panel.gd:158
+#: ui/contracts_panel.gd:166
 msgid "Claim"
 msgstr "Reclamar"
 
@@ -4629,10 +4738,6 @@ msgstr "[%s] colocar   [%s] girar   [%s / %s] objeto   [%s] recoger   [%s] listo
 msgid "Picked up: %s. Put it down somewhere else, or leave it in storage."
 msgstr "Recogido: %s. Ponlo en otro sitio o déjalo guardado."
 
-#: ui/glim_bench.gd:59 ui/hub_panel.gd:63 ui/upgrades_panel.gd:144
-msgid "Upgrade"
-msgstr "Mejorar"
-
 #: ui/glim_panel.gd:39
 msgid "GLIM"
 msgstr "GLIM"
@@ -4773,7 +4878,7 @@ msgstr "del suelo alrededor de tus bases está limpio"
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "del planeta recuperado  ·  %s de %s hexágonos de tierra"
 
-#: ui/goals_panel.gd:231 ui/list_detail.gd:574 ui/objective_card.gd:358
+#: ui/goals_panel.gd:231 ui/list_detail.gd:578 ui/objective_card.gd:358
 msgid "DONE"
 msgstr "HECHO"
 
@@ -5032,71 +5137,55 @@ msgstr "◢ PIEZA ENTERRADA %d%%"
 msgid "Nothing here yet. Keep playing."
 msgstr "Aquí aún no hay nada. Sigue jugando."
 
-#: ui/list_detail.gd:223 ui/list_detail.gd:856
-msgid "Cost"
-msgstr "Coste"
-
-#: ui/list_detail.gd:456 ui/list_detail.gd:558 ui/upgrade_card.gd:85
+#: ui/list_detail.gd:460 ui/list_detail.gd:562 ui/upgrade_card.gd:85
 msgid "Buy"
 msgstr "Comprar"
 
-#: ui/list_detail.gd:562 ui/list_detail.gd:572 ui/list_detail.gd:815
+#: ui/list_detail.gd:566 ui/list_detail.gd:576 ui/list_detail.gd:825
 msgid "LOCKED"
 msgstr "BLOQUEADO"
 
-#: ui/list_detail.gd:572
+#: ui/list_detail.gd:576
 msgid "LOCKED.  To unlock: %s"
 msgstr "BLOQUEADO.  Para desbloquear: %s"
 
-#: ui/list_detail.gd:576 ui/profile_picker.gd:97
+#: ui/list_detail.gd:580 ui/profile_picker.gd:97
 msgid "ACTIVE"
 msgstr "ACTIVO"
 
-#: ui/list_detail.gd:595
+#: ui/list_detail.gd:599
 msgid "FREE"
 msgstr "GRATIS"
 
-#: ui/list_detail.gd:783 ui/list_detail.gd:853
-msgid "Level"
-msgstr "Nivel"
-
-#: ui/list_detail.gd:813
+#: ui/list_detail.gd:823
 msgid "Locked. Keep playing to unlock it."
 msgstr "Bloqueado. Sigue jugando para desbloquearlo."
 
-#: ui/list_detail.gd:817
+#: ui/list_detail.gd:827
 msgid "REQUIRES   %s"
 msgstr "REQUIERE   %s"
 
-#: ui/list_detail.gd:827
+#: ui/list_detail.gd:837
 msgid "You can buy this now!"
 msgstr "¡Ya puedes comprarlo!"
 
-#: ui/list_detail.gd:854
-msgid "Now"
-msgstr "Ahora"
-
-#: ui/list_detail.gd:855
-msgid "Next"
-msgstr "Siguiente"
-
-#: ui/list_detail.gd:916
+#: ui/list_detail.gd:926
 msgid "Need %s."
 msgstr "Faltan %s."
 
-#: ui/list_detail.gd:916 ui/list_detail.gd:928
+#: ui/list_detail.gd:926 ui/list_detail.gd:938
 msgid "%s more %s"
 msgstr "%s %s"
 
-#: ui/list_detail.gd:930
+#: ui/list_detail.gd:940
 msgid "Pick up trash to earn them."
 msgstr "Recoge basura para ganarlos."
 
-#: ui/list_detail.gd:930
+#: ui/list_detail.gd:940
 msgid "Dig up parts and salvage junk to get them."
 msgstr "Desentierra piezas y desmonta chatarra para conseguirlas."
 
-#: ui/list_detail.gd:933
+#: ui/list_detail.gd:943
 msgid "Need %s. %s"
 msgstr "Te faltan %s. %s"
 
@@ -5517,11 +5606,6 @@ msgstr "Distancia de enfoque"
 msgid "Blur"
 msgstr "Desenfoque"
 
-#: ui/photo_mode.gd:369 ui/photo_panel.gd:243 ui/photo_panel.gd:245
-#: ui/photo_panel.gd:283 ui/settings_panel.gd:725
-msgid "Off"
-msgstr "No"
-
 #: ui/photo_mode.gd:370
 msgid "Exposure"
 msgstr "Exposición"
@@ -5629,11 +5713,6 @@ msgstr "Capturar"
 #: ui/photo_panel.gd:98
 msgid "Exit"
 msgstr "Salir"
-
-#: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
-#: ui/settings_panel.gd:725
-msgid "On"
-msgstr "Sí"
 
 #: ui/photo_panel.gd:321
 msgid "RS orbit · LT/RT distance · LB/RB zoom · D-pad roll/height · X capture · Y hide panel · View orbit/free · B exit"
@@ -6553,10 +6632,6 @@ msgstr "faltan %s · ~%s"
 msgid "Where it comes from:  %s"
 msgstr "De dónde sale:  %s"
 
-#: ui/upgrades_screen.gd:16
-msgid "Research"
-msgstr "Investigación"
-
 #: ui/upgrades_screen.gd:27
 msgid "BOT BAY"
 msgstr "BAHÍA DE ROBOTS"
@@ -6565,7 +6640,7 @@ msgstr "BAHÍA DE ROBOTS"
 msgid "WORKBENCH"
 msgstr "BANCO DE TRABAJO"
 
-#: ui/upgrades_screen.gd:302
+#: ui/upgrades_screen.gd:312
 msgid "Not open yet. Keep playing."
 msgstr "Aún no está abierto. Sigue jugando."
 
