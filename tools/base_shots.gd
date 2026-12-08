@@ -12,6 +12,7 @@ extends RefCounted
 const TIMES: Dictionary = {"day": 0.5, "morning": 0.33, "dusk": 0.735, "night": 0.0}
 ## view -> [Lumi at (site-local m), looks at (site-local m), camera distance, pitch]
 const VIEWS: Dictionary = {
+	"first": [Vector3(2.8, 0, 7.4), Vector3(-8.0, 0, 4.2), 5.5, -0.22],  # a first frame with pod, bench and bin in it
 	"wide": [Vector3(2.6, 0, 3.0), Vector3(-1.0, 0, -6.5), 8.5, -0.3],
 	"south": [Vector3(-2.0, 0, -4.5), Vector3(1.0, 0, 9.8), 7.5, -0.26],
 	"pod": [Vector3(2.4, 0, 6.2), Vector3(-0.6, 0, 9.8), 3.6, -0.14],
@@ -26,7 +27,7 @@ const VIEWS: Dictionary = {
 	"shipwide": [Vector3(-5.0, 0, 3.0), Vector3(0.0, 0, -6.5), 9.5, -0.26],
 }
 const STAGE_VIEWS: Array = [
-	["wide", "south", "pod", "bench", "bin", "west"],
+	["first", "wide", "south", "pod", "bench", "bin", "west"],
 	["bench"],
 	["wide", "bench", "west"],
 	["east", "botbay", "locker", "south"],
