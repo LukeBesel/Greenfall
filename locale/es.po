@@ -506,31 +506,31 @@ msgstr "+%s cubos"
 msgid "No loose trash now. Press [%s] for a bale, then put it on the scale."
 msgstr "Ya no se tira basura suelta. Pulsa [%s] para hacer una bala y ponla en la báscula."
 
-#: fauna/fauna.gd:1741
+#: fauna/fauna.gd:1759
 msgid "E   pet %s"
 msgstr "E   acariciar a %s"
 
-#: fauna/fauna.gd:1742
+#: fauna/fauna.gd:1760
 msgid "E   pet the cat"
 msgstr "E   acariciar al gato"
 
-#: fauna/fauna.gd:1800
+#: fauna/fauna.gd:1818
 msgid "E   scatter crumbs for the birds"
 msgstr "E   echar migas a los pájaros"
 
-#: fauna/fauna.gd:1848
+#: fauna/fauna.gd:1866
 msgid "The birds have decided you're all right. Crumb Bag added to your Collection."
 msgstr "Los pájaros han decidido que eres de fiar. Bolsa de migas añadida a tu Colección."
 
-#: fauna/fauna.gd:1904
+#: fauna/fauna.gd:1922
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "La gata ha decidido que eres suyo. Te presento a %s. Ahora vive en esta base."
 
-#: fauna/fauna.gd:2234 ui/subtitles.gd:448
+#: fauna/fauna.gd:2257 ui/subtitles.gd:448
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "Nuevo avistamiento: %s. Ya está en el Códice."
 
-#: fauna/fauna.gd:2305
+#: fauna/fauna.gd:2328
 msgid "Snap! A %s for your Collection."
 msgstr "¡Clic! Una foto (%s) para tu Colección."
 
@@ -8434,8 +8434,8 @@ msgid "Harbour Seal"
 msgstr "Foca común"
 
 #: data/codex.json:animals.seal.hint
-msgid "Where: The Frozen Port shoreline."
-msgstr "Dónde: la costa del Puerto Helado."
+msgid "Where: The Frozen Port and clean sea shores."
+msgstr "Dónde: el Puerto Helado y las costas limpias del mar."
 
 #: data/codex.json:animals.seal.desc
 msgid "Seals haul out on the quay once it's clean, lounge in heaps, and flop back to the water if you come too close."
@@ -8500,6 +8500,66 @@ msgstr "Dónde: los cielos sobre el Regreso del Cradle."
 #: data/codex.json:animals.crane.desc
 msgid "White cranes circle high over the landing city on slow wingbeats. The ark's seed vault carried their eggs; this is the first flock to fly free."
 msgstr "Grullas blancas giran muy alto sobre la ciudad de aterrizaje con aleteos lentos. La bóveda de semillas del arca llevaba sus huevos; esta es la primera bandada que vuela libre."
+
+#: data/codex.json:animals.glasswing.name data/fauna.json:species[glasswing].name
+msgid "Glasswing"
+msgstr "Ala de cristal"
+
+#: data/codex.json:animals.glasswing.hint
+msgid "Where: High over Sustained and Thriving hexes, by day."
+msgstr "Dónde: muy alto sobre hexágonos sostenidos y prósperos, de día."
+
+#: data/codex.json:animals.glasswing.desc
+msgid "Glasswings are Verdance's own, and they only come back where the land below is green again. They circle in pairs, high and slow, and hardly ever flap. With the sun behind them, their long wings shine like thin glass."
+msgstr "Las alas de cristal son nativas de Verdance, y solo regresan allí donde la tierra de abajo está verde otra vez. Dan vueltas en parejas, alto y despacio, y casi nunca aletean. A contraluz, sus largas alas brillan como cristal fino."
+
+#: data/codex.json:animals.mossback.name data/fauna.json:species[mossback].name
+msgid "Mossback"
+msgstr "Lomo de musgo"
+
+#: data/codex.json:animals.mossback.hint
+msgid "Where: Growing hexes, city or wild."
+msgstr "Dónde: hexágonos en cultivo, en la ciudad o en lo salvaje."
+
+#: data/codex.json:animals.mossback.desc
+msgid "A small, slow grazer with a shell on its back and real moss growing on top. Nobody knows where mossbacks hid all those years, but they come back as soon as the grass does. Come too close and one tucks in tight, moss and all."
+msgstr "Un herbívoro pequeño y lento, con un caparazón a la espalda y musgo de verdad creciendo encima. Nadie sabe dónde se escondieron los lomos de musgo todos estos años, pero regresan en cuanto crece la hierba. Si te acercas demasiado, se mete en su caparazón de golpe, con musgo y todo."
+
+#: data/codex.json:animals.skipper.name data/fauna.json:species[skipper].name
+msgid "Sand Skipper"
+msgstr "Corredor de arena"
+
+#: data/codex.json:animals.skipper.hint
+msgid "Where: Clean shores, by day."
+msgstr "Dónde: orillas limpias, de día."
+
+#: data/codex.json:animals.skipper.desc
+msgid "Tiny six-legged scuttlers that live where the sand meets the water. A skipper runs in quick bursts, stops dead, then runs again. Listen closely and a busy shore patters like light rain."
+msgstr "Bichitos diminutos de seis patas que viven donde la arena se junta con el agua. Un corredor de arena avanza a carreritas, se para en seco y vuelve a arrancar. Escucha con atención: una orilla llena de ellos repiquetea como una lluvia suave."
+
+#: data/codex.json:animals.driftbell.name data/fauna.json:species[driftbell].name
+msgid "Driftbell"
+msgstr "Campana errante"
+
+#: data/codex.json:animals.driftbell.hint
+msgid "Where: The sea, along the coast."
+msgstr "Dónde: el mar, a lo largo de la costa."
+
+#: data/codex.json:animals.driftbell.desc
+msgid "Pale bells that drift just under the sea's surface, going wherever the current goes. They never make a sound. Driftbells are Verdance's own, and on a calm day you can watch a whole crowd of them slide by."
+msgstr "Campanas pálidas que flotan justo bajo la superficie del mar, adonde las lleve la corriente. Nunca hacen ningún ruido. Las campanas errantes son nativas de Verdance, y en un día tranquilo puedes ver pasar a toda una multitud."
+
+#: data/codex.json:animals.longback.name data/fauna.json:species[longback].name
+msgid "Longback"
+msgstr "Lomo largo"
+
+#: data/codex.json:animals.longback.hint
+msgid "Where: Far out on the open sea."
+msgstr "Dónde: lejos, en mar abierto."
+
+#: data/codex.json:animals.longback.desc
+msgid "Far out at sea, something huge comes up for air: a long grey back, a slow, misty breath, then two broad flukes, and it's gone. Longbacks are the biggest of Verdance's own animals, and the calmest. Nobody has seen one up close."
+msgstr "Lejos, mar adentro, algo enorme sube a respirar: un largo lomo gris, un soplo lento de bruma, luego una cola ancha de dos puntas, y ya no está. Los lomos largos son los animales nativos más grandes de Verdance, y los más tranquilos. Nadie ha visto uno de cerca."
 
 #: data/codex.json:homeward.charter.name
 msgid "The Sleepers' Charter"
@@ -10448,6 +10508,46 @@ msgstr "Foto: Grulla del Cradle"
 #: data/events.json:trinkets[pic_crane].desc
 msgid "A photo from photo mode. White cranes circle high over the landing city on slow wingbeats."
 msgstr "Una foto del modo foto. Grullas blancas giran muy alto sobre la ciudad de aterrizaje con aleteos lentos."
+
+#: data/events.json:trinkets[pic_glasswing].name
+msgid "Photo: Glasswing"
+msgstr "Foto: Ala de cristal"
+
+#: data/events.json:trinkets[pic_glasswing].desc
+msgid "A photo from photo mode. Glasswings are Verdance's own, and they only come back where the land below is green again."
+msgstr "Una foto del modo foto. Las alas de cristal son nativas de Verdance, y solo regresan allí donde la tierra de abajo está verde otra vez."
+
+#: data/events.json:trinkets[pic_mossback].name
+msgid "Photo: Mossback"
+msgstr "Foto: Lomo de musgo"
+
+#: data/events.json:trinkets[pic_mossback].desc
+msgid "A photo from photo mode. A small, slow grazer with a shell on its back and real moss growing on top."
+msgstr "Una foto del modo foto. Un herbívoro pequeño y lento, con un caparazón a la espalda y musgo de verdad creciendo encima."
+
+#: data/events.json:trinkets[pic_skipper].name
+msgid "Photo: Sand Skipper"
+msgstr "Foto: Corredor de arena"
+
+#: data/events.json:trinkets[pic_skipper].desc
+msgid "A photo from photo mode. Tiny six-legged scuttlers that live where the sand meets the water."
+msgstr "Una foto del modo foto. Bichitos diminutos de seis patas que viven donde la arena se junta con el agua."
+
+#: data/events.json:trinkets[pic_driftbell].name
+msgid "Photo: Driftbell"
+msgstr "Foto: Campana errante"
+
+#: data/events.json:trinkets[pic_driftbell].desc
+msgid "A photo from photo mode. Pale bells that drift just under the sea's surface, going wherever the current goes."
+msgstr "Una foto del modo foto. Campanas pálidas que flotan justo bajo la superficie del mar, adonde las lleve la corriente."
+
+#: data/events.json:trinkets[pic_longback].name
+msgid "Photo: Longback"
+msgstr "Foto: Lomo largo"
+
+#: data/events.json:trinkets[pic_longback].desc
+msgid "A photo from photo mode. Longbacks are the biggest of Verdance's own animals, and the calmest."
+msgstr "Una foto del modo foto. Los lomos largos son los animales nativos más grandes de Verdance, y los más tranquilos."
 
 #: data/events.json:trinkets[maker_badge].name
 msgid "Settler's Badge"
@@ -16677,6 +16777,9 @@ msgstr "Ese pórtico desguazó la flota minera cuando se acabó el dinero. El ar
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Un mundo de óxido, verde. Las viejas grúas tienen flores a sus pies. Las cuentas están cerradas, {name}. Las hemos cuadrado."
+
+#~ msgid "Where: The Frozen Port shoreline."
+#~ msgstr "Dónde: la costa del Puerto Helado."
 
 #~ msgid "While you were away, your robots earned %s cubes."
 #~ msgstr "Mientras no estabas, tus robots ganaron %s cubos."
