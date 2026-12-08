@@ -1,0 +1,117 @@
+class_name BaseShots
+extends RefCounted
+## [art-bases] Dev: --base-shots=PREFIX (a rendered run): the start yard at each build stage from
+## the play camera, in one run. Stages: 0 landing (pod, broken bench, bin and scale), 1 bench fixed,
+## 2 Shack + generator + lamps, 3 Bot Bay + Locker, 4 signal tower, 5 shuttle on the pad. Each stage
+## saves its views at the times in --base-shots-times (default day; "day,dusk,night").
+##   --base-shots-stages=0,5   which stages (default all)
+##   --base-shots-start=S      wall seconds before the first frame (default 105)
+##   --base-shots-views=wide,bench  only these views
+## Frames: PREFIX_s<stage>_<view>_<time>.png. tools/base_shots.sh runs it inside the render lock.
+
+const TIMES: Dictionary = {"day": 0.5, "morning": 0.33, "dusk": 0.735, "night": 0.0}
+## view -> [Lumi at (site-local m), looks at (site-local m), camera distance, pitch, first stage it is taken at]
+const VIEWS: Dictionary = {
+	"wide": [Vector3(0.0, 0, 5.5), Vector3(0.0, 0, -6.5), 9.0, -0.3, 0],
+	"south": [Vector3(0.0, 0, -3.0), Vector3(0.0, 0, 9.8), 8.0, -0.28, 0],
+	"pod": [Vector3(1.6, 0, 5.4), Vector3(0.0, 0, 9.8), 4.2, -0.16, 0],
+	"bench": [Vector3(-3.6, 0, 6.6), Vector3(-8.0, 0, 7.5), 4.2, -0.16, 0],
+	"bin": [Vector3(-3.4, 0, 0.6), Vector3(-8.0, 0, 0.4), 4.6, -0.18, 0],
+	"east": [Vector3(3.2, 0, 4.0), Vector3(8.4, 0, 4.2), 5.2, -0.18, 3],
+	"botbay": [Vector3(4.4, 0, 7.4), Vector3(8.0, 0, 7.6), 3.6, -0.12, 3],
+	"locker": [Vector3(5.4, 0, 0.4), Vector3(8.5, 0, 0.2), 3.2, -0.12, 3],
+	"tower": [Vector3(5.6, 0, -4.4), Vector3(9.4, 0, -7.5), 5.0, -0.05, 4],
+	"ship": [Vector3(4.2, 0, -1.6), Vector3(0.0, 0, -6.5), 5.6, -0.18, 5],
+	"shipwide": [Vector3(-5.0, 0, 3.0), Vector3(0.0, 0, -6.5), 9.5, -0.26, 5],
+}
+const STAGE_VIEWS: Array = [
+	["wide", "south", "pod", "bench", "bin"],
+	["bench"],
+	["wide", "bench", "bin"],
+	["east", "botbay", "locker", "south"],
+	["tower", "wide"],
+	["ship", "shipwide", "wide", "south", "bench", "east", "tower"],
+]
+
+
+static func run_dev(so: Node) -> void:
+	var tree: SceneTree = so.get_tree()
+	var prefix: String = DevHooks.get_s("base-shots", "screenshots/bases/b")
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(prefix.get_base_dir()))
+	var times: PackedStringArray = DevHooks.get_s("base-shots-times", "day").split(",", false)
+	var stages: PackedStringArray = DevHooks.get_s("base-shots-stages", "0,1,2,3,4,5").split(",", false)
+	var only: PackedStringArray = DevHooks.get_s("base-shots-views", "").split(",", false)
+	await DevHooks.wait_wall(DevHooks.get_f("base-shots-start", 105.0))
+	var w: Node = so.get("w")
+	var os_: OrbitSites = OrbitSites.of(w)
+	var top: int = 0
+	for s: String in stages:
+		top = maxi(top, int(s))
+	for st: int in top + 1:
+		_stage(w, os_, st)
+		if not stages.has(str(st)):
+			continue
+		await DevHooks.wait_wall_for(3.0)
+		for tm: String in times:
+			_time(so, float(TIMES.get(tm, 0.5)))
+			for v: String in STAGE_VIEWS[st]:
+				if not only.is_empty() and not only.has(v):
+					continue
+				var d: Array = VIEWS[v]
+				_stand(so, os_, d[0], d[1], float(d[2]), float(d[3]))
+				await DevHooks.wait_wall_for(4.0)
+				await RenderingServer.frame_post_draw
+				DevHooks.save_viewport("%s_s%d_%s_%s.png" % [prefix, st, v, tm])
+				await tree.process_frame
+				print("[base-shots] s%d %s %s" % [st, v, tm])
+	tree.quit()
+
+
+static func _stage(w: Node, os_: OrbitSites, st: int) -> void:
+	match st:
+		1:
+			Camp.set_bench_ok(true)
+		2:
+			for id: String in ["shack", "generator", "lamps"]:
+				YardBuilds.mark_built(id)
+		3:
+			for id: String in ["bot_bay", "locker"]:
+				YardBuilds.mark_built(id)
+		4:
+			GameState.flags["signal_tower"] = 1
+			var tw: Node = w.get_node_or_null("SignalTower")
+			if tw and tw.has_method("_build"):
+				tw.call("_build")
+		5:
+			YardBuilds.mark_built("shuttle")
+			GameState.orbit["rocket_owned"] = true
+			os_._sync_rocket()
+	for id: String in YardBuilds.IDS:
+		if YardBuilds.built(id):
+			YardBuilds.events.built.emit(id)
+
+
+static func _time(so: Node, t: float) -> void:
+	var sky: Variant = so.get("w").get("sky_director")
+	var patch: Patch = so.get("w").get("patch")
+	if sky is SkyDirector:
+		(sky as SkyDirector).time_of_day = t
+		(sky as SkyDirector).spin = SkyDirector.spin_for_local_time(t, patch.global_position)
+		(sky as SkyDirector).frozen = true
+
+
+static func _stand(so: Node, os_: OrbitSites, off: Vector3, look_at: Vector3, dist: float, pitch: float) -> void:
+	var globe: OrbitPlanet = so.get("globe")
+	var patch: Patch = so.get("w").get("patch")
+	var cam: SphereCam = so.get("cam")
+	var p: SitePrefab = os_.sm.prefab(0)
+	var xf: Transform3D = p.global_transform
+	var at: Vector3 = globe.terrain.ground((xf * off).normalized())
+	var up: Vector3 = at.normalized()
+	var look: Vector3 = xf * look_at - at
+	look = (look - up * look.dot(up)).normalized()
+	patch.place_on_sphere(at, look)
+	cam.distance = dist
+	cam.pitch = pitch
+	cam.reset_frame(look)
+	cam.snap()
