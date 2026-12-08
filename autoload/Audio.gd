@@ -919,13 +919,47 @@ func _generate_all() -> void:
 	for i: int in hum.size():
 		hum[i] *= 0.09 / maxf(hpk, 0.0001)  # A-weighted about 3.5 dB under the old drone (a rush in the 1-2 kHz band reads louder than a low hum)
 	_loops["beam_hum"] = _wav(hum, true)
-	# Clink: small metallic bits flying into the compartment.
-	for f: float in [1750.0, 2050.0, 2400.0, 1600.0]:
-		var b := _buf(0.2)
-		for i: int in b.size():
-			var t: float = float(i) / RATE
-			b[i] = (sin(TAU * f * t) + 0.5 * sin(TAU * f * 2.76 * t) + 0.25 * sin(TAU * f * 5.4 * t)) * exp(-t * 28.0) * 0.32
-		_add("clink", b)
+	# Clink: the scoop, a piece of junk landing in Lumi's chest (about 34 a minute, the most
+	# frequent sound in the game). [polish] It was four takes of the same three sines (1, 2.76,
+	# 5.4) ringing for 0.25 s: one "tink" over and over. Now ten small real things dropped into a
+	# tin: a bolt, a nut, scrap tin, a bottle cap, a plastic bit, a wood chip, a glassy chip, a
+	# dull lump, hard plastic, a washer. Each is a few inharmonic modes that die in 40-150 ms
+	# (modal synthesis) under a tiny noise contact, most with a smaller bounce a few tens of ms
+	# later that weighs the modes differently, and a faint short ring of the chest. Its own rng
+	# (the old clink drew none).
+	var ckr := RandomNumberGenerator.new()
+	ckr.seed = 5120
+	# [first mode Hz, mode ratios, mode amplitudes, decay per s of the first mode, contact Hz, contact gain, bounces]
+	var kinds: Array = [
+		[2350.0, [1.0, 2.76, 5.4], [1.0, 0.45, 0.2], 50.0, 5200.0, 0.35, 1],  # steel bolt
+		[3100.0, [1.0, 2.61, 4.9], [1.0, 0.35, 0.12], 58.0, 6000.0, 0.3, 1],  # small nut
+		[1450.0, [1.0, 1.59, 2.14, 2.65], [1.0, 0.7, 0.45, 0.3], 46.0, 4200.0, 0.3, 0],  # scrap of tin
+		[1900.0, [1.0, 1.51, 2.37, 3.72], [1.0, 0.5, 0.3, 0.15], 55.0, 4800.0, 0.35, 1],  # bottle cap
+		[880.0, [1.0, 2.31, 3.93], [1.0, 0.4, 0.2], 95.0, 2600.0, 0.5, 1],  # plastic bit
+		[640.0, [1.0, 2.57, 4.12], [1.0, 0.35, 0.15], 130.0, 1900.0, 0.6, 0],  # wood chip
+		[2700.0, [1.0, 2.32, 4.25], [1.0, 0.3, 0.1], 60.0, 5600.0, 0.3, 1],  # glassy chip
+		[480.0, [1.0, 2.9], [1.0, 0.25], 165.0, 1500.0, 0.7, 0],  # dull lump (rubber, cloth)
+		[1150.0, [1.0, 2.43, 3.6], [1.0, 0.5, 0.25], 80.0, 3400.0, 0.45, 1],  # hard plastic
+		[2050.0, [1.0, 2.76, 5.4], [1.0, 0.4, 0.15], 52.0, 5000.0, 0.35, 0],  # washer
+	]
+	for c: int in kinds.size():
+		var kd: Array = kinds[c]
+		var b := _buf(0.18)
+		var f0: float = float(kd[0]) * ckr.randf_range(0.93, 1.07)
+		var ratios: Array = kd[1]
+		var amps: Array = kd[2]
+		for h: int in 1 + int(kd[6]):
+			var at: float = 0.0045 + (0.0 if h == 0 else ckr.randf_range(0.03, 0.055))
+			var g: float = 1.0 if h == 0 else ckr.randf_range(0.25, 0.4)
+			_burst(b, at, float(kd[4]) * ckr.randf_range(0.9, 1.1), 1.1, 0.0012, float(kd[5]) * g, ckr)
+			var modes: Array = []
+			for k: int in ratios.size():
+				var a: float = float(amps[k]) * g * (1.0 if h == 0 or k == 0 else ckr.randf_range(0.4, 1.4))
+				modes.append(Vector3(f0 * float(ratios[k]) * ckr.randf_range(0.995, 1.005), a, float(kd[3]) * (1.0 + 0.7 * k)))
+			_strike(b, at, modes, 0.0004)
+		_strike(b, 0.0045, [Vector3(720.0, 0.06, 55.0), Vector3(1690.0, 0.04, 70.0)], 0.001)  # the chest
+		# the dull, low ones (plastic, wood, the lump) peak a little higher so they are not lost
+		_add("clink", _fit(b, -7.0 if c in [4, 5, 7] else -8.5, 0.03))
 	# Crunch: a press bite with a short chassis ring and a grainy scrap tail.
 	for v: int in 3:
 		var b := _buf(0.45)
@@ -946,15 +980,26 @@ func _generate_all() -> void:
 			lp += (_rng.randf_range(-1.0, 1.0) - lp) * (0.55 + 0.1 * v)
 			b[i] = lp * minf(t * 40.0, 1.0) * exp(-t * 5.0) * 0.35
 		_add("steam", b)
-	# Pop: cube pops out of the hatch / sprouts.
-	for f0: float in [900.0, 1050.0, 800.0]:
+	# Pop: a cube out of the hatch, a sprout. [polish] It was a sine sweeping 900 -> 220 Hz over
+	# 0.12 s: a cartoon "bloop". Now a soft round pop: a low-mid body (300-420 Hz) that rings a few
+	# cycles with a slight drop as it opens, a faint inharmonic second mode and a puff of air. Four
+	# takes, its own rng (the old pop drew none).
+	var ppr := RandomNumberGenerator.new()
+	ppr.seed = 5124
+	for v: int in 4:
 		var b := _buf(0.12)
+		var f: float = ppr.randf_range(300.0, 420.0)
+		var m2: float = ppr.randf_range(2.2, 2.5)
+		var dk: float = ppr.randf_range(42.0, 52.0)
 		var ph: float = 0.0
 		for i: int in b.size():
 			var t: float = float(i) / RATE
-			ph += TAU * lerpf(f0, 220.0, t / 0.12) / RATE
-			b[i] = sin(ph) * exp(-t * 25.0) * 0.6
-		_add("pop", b)
+			var tt: float = maxf(0.0, t - 0.0045)  # after the 4 ms declick ramp
+			ph += TAU * f * (1.0 + 0.18 * exp(-tt * 120.0)) / RATE
+			var env: float = (0.5 - 0.5 * cos(PI * minf(tt / 0.0025, 1.0))) * exp(-tt * dk)
+			b[i] = (sin(ph) + 0.18 * sin(ph * m2) * exp(-tt * 40.0)) * env
+		_burst(b, 0.0045, ppr.randf_range(1400.0, 2200.0), 0.8, 0.006, 0.4, ppr)
+		_add("pop", _fit(b, -6.0, 0.03))
 	# Chime: hex flips clean, goals, achievements. A rising kalimba arpeggio: plucked tines with a
 	# fingertip tick, a little detune per take ([uisnd] was four sine notes an octave higher,
 	# ringing for 1.4 s).
@@ -1006,15 +1051,51 @@ func _generate_all() -> void:
 		_burst(b, 0.002, 1400.0, 0.9, 0.003, 0.5, byr)
 		_strike(b, 0.002, _mallet("marimba", f, 1.0, 20.0, byr), 0.002)
 		_add("buy", _fit(b, -10.0, 0.04))
-	# Squeak: treads starting/stopping.
-	for f: float in [1300.0, 1500.0, 1150.0]:
+	# Squeak: Lumi's treads starting or stopping. [polish] It was a 1.15-1.5 kHz sine with a 32 Hz
+	# vibrato: a beep. Now a rubber tread's creak: stick-slip, an uneven train of tiny slips (75-160
+	# a second, quicker in the middle) ringing two soft resonances of the tread and its frame, with
+	# a breath of scuff. Each slip is a 0.8 ms half-sine, so nothing steps. Four takes, its own rng
+	# (the old squeak drew none).
+	var sqr := RandomNumberGenerator.new()
+	sqr.seed = 5122
+	for v: int in 4:
 		var b := _buf(0.2)
-		var ph: float = 0.0
+		var len_s: float = sqr.randf_range(0.12, 0.17)
+		var fr1: float = 2.0 * sin(PI * sqr.randf_range(650.0, 900.0) / RATE)
+		var fr2: float = 2.0 * sin(PI * sqr.randf_range(1600.0, 2100.0) / RATE)
+		var rate0: float = sqr.randf_range(75.0, 105.0)
+		var pw: int = int(0.0008 * RATE)
+		var next: int = int(0.004 * RATE)
+		var pj: int = pw
+		var pa: float = 0.0
+		var lo1: float = 0.0
+		var bp1: float = 0.0
+		var lo2: float = 0.0
+		var bp2: float = 0.0
+		var sc1: float = 0.0
+		var sc2: float = 0.0
 		for i: int in b.size():
 			var t: float = float(i) / RATE
-			ph += TAU * (f + 400.0 * t + 60.0 * sin(TAU * 32.0 * t)) / RATE
-			b[i] = sin(ph) * sin(PI * t / 0.2) * 0.12
-		_add("squeak", b)
+			var u: float = clampf(t / len_s, 0.0, 1.0)
+			var env: float = sin(PI * u)
+			if i >= next and u < 1.0:
+				pj = 0
+				pa = env * sqr.randf_range(0.6, 1.0)
+				next = i + int(RATE / (rate0 * (1.0 + 0.5 * env)) * sqr.randf_range(0.88, 1.12))
+			var x: float = 0.0
+			if pj < pw:
+				x = sin(PI * float(pj) / pw) * pa
+				pj += 1
+			var h1: float = x - lo1 - 0.15 * bp1
+			bp1 += fr1 * h1
+			lo1 += fr1 * bp1
+			var h2: float = x - lo2 - 0.3 * bp2
+			bp2 += fr2 * h2
+			lo2 += fr2 * bp2
+			sc1 += (sqr.randf_range(-1.0, 1.0) - sc1) * 0.5
+			sc2 += (sc1 - sc2) * 0.15
+			b[i] = bp1 + 0.2 * bp2 + (sc1 - sc2) * 0.15 * env
+		_add("squeak", _fit(b, -16.0, 0.02))
 	# Buzz: compartment full / can't do that. A muted wooden double-tap, the second a little lower
 	# (a gentle "uh-uh") ([uisnd] was a 98-123 Hz square buzz, 94% of it under 200 Hz).
 	var bzr := RandomNumberGenerator.new()
@@ -1038,22 +1119,51 @@ func _generate_all() -> void:
 		_burst(b, 0.002, f * 4.0, 1.5, 0.0015, 0.2, dgr)
 		_strike(b, 0.002, _mallet("bell", f, 1.0, 8.0, dgr), 0.002)
 		_add("ding", _fit(b, -10.3, 0.1))
-	# Thud: cube lands.
-	for f: float in [140.0, 120.0, 165.0]:
+	# Thud: a cube lands, a robot tips. [polish] It was a 120-165 Hz sine falling under white noise
+	# at -2 dBFS (most of its weight under 200 Hz, which a laptop drops, so the hiss was what it
+	# played). Now padded and soft: a low-mid body (three damped modes from 240-300 Hz, a 5 ms felt
+	# onset) with dirt, a broad grain of noise round 0.7-1 kHz that falls away in about 40 ms, and a
+	# faint grit on top. The old noise draws are burnt (every sound built after it keeps its own).
+	# Four takes, its own rng.
+	for _k: int in 3 * _buf(0.16).size():
+		_rng.randf()
+	var tdr := RandomNumberGenerator.new()
+	tdr.seed = 5125
+	for v: int in 4:
 		var b := _buf(0.16)
-		for i: int in b.size():
-			var t: float = float(i) / RATE
-			b[i] = (sin(TAU * (f - 200.0 * t) * t) * 0.7 + _rng.randf_range(-0.3, 0.3)) * exp(-t * 26.0)
-		_add("thud", b)
-	# Whoosh: things flying, suction into depot.
-	for v: int in 3:
+		var f: float = tdr.randf_range(240.0, 300.0)
+		_strike(b, 0.0045, [Vector3(f, 1.0, 40.0), Vector3(f * 1.62, 0.5, 58.0), Vector3(f * 2.35, 0.3, 85.0)], 0.005)
+		_burst(b, 0.0045, tdr.randf_range(700.0, 1000.0), 0.7, 0.012, 0.9, tdr)
+		_burst(b, 0.0055, tdr.randf_range(2200.0, 3000.0), 0.9, 0.005, 0.15, tdr)
+		_add("thud", _fit(b, -7.0, 0.03))
+	# Whoosh: things flying, suction into the depot. [polish] It was white noise through a one-pole
+	# low-pass opening over the sound (its rumble and its hiss from one filter). Now noise through
+	# a band (Q about 0.9) that sweeps up from 350 Hz to 1.3-1.9 kHz and back down a little, a pass-
+	# by, with a swell and a quicker fade: soft air, no tone. The old draws are burnt (see the
+	# thud). Four takes, its own rng.
+	for _k: int in 3 * _buf(0.35).size():
+		_rng.randf()
+	var whr := RandomNumberGenerator.new()
+	whr.seed = 5123
+	for v: int in 4:
 		var b := _buf(0.35)
-		var lp: float = 0.0
+		var wlo: float = 0.0
+		var wbp: float = 0.0
+		var pk_t: float = whr.randf_range(0.16, 0.23)
+		var f_top: float = whr.randf_range(1300.0, 1900.0)
+		var wo: float = 0.0
 		for i: int in b.size():
 			var t: float = float(i) / RATE
-			lp += (_rng.randf_range(-1.0, 1.0) - lp) * (0.05 + 0.25 * t / 0.35 + 0.03 * v)
-			b[i] = lp * sin(PI * t / 0.35) * 0.6
-		_add("whoosh", b)
+			var rise: float = smoothstep(0.0, pk_t, t)
+			var fall: float = smoothstep(pk_t, 0.35, t)
+			var fc: float = lerpf(350.0, f_top, rise) * (1.0 - 0.3 * fall)
+			var fq: float = 2.0 * sin(PI * fc / RATE)
+			var hi: float = whr.randf_range(-1.0, 1.0) - wlo - 1.1 * wbp
+			wbp += fq * hi
+			wlo += fq * wbp
+			wo += (wbp * rise * rise * (1.0 - fall) - wo) * 0.35  # a gentle low-pass near 1.5 kHz: air, not hiss
+			b[i] = wo
+		_add("whoosh", _fit(b, -13.0, 0.02))
 	# Beep: Patch's voice and the rocket's countdown. Two round little notes, each with its own swell
 	# and fall (a sine with a soft second and third harmonic) ([uisnd] was a steady sine with a
 	# tanh edge: square-ish, "techy").
@@ -1155,20 +1265,43 @@ func _generate_all() -> void:
 			b[i] = (sin(TAU * f * t) * 0.46 + sin(TAU * f * 3.1 * t) * 0.3 * exp(-t * 18.0) \
 				+ _rng.randf_range(-0.4, 0.4) * exp(-t * 40.0)) * exp(-t * 11.0)
 		_add("clunk", _declick(b))
-	# Servo: small arm motor whir.
-	for v: int in 3:
+	# Servo: a robot arm's small geared motor. [polish] It was a saw-like whine (380-640 Hz, six
+	# harmonics): "techy". Now the whir of a small gearbox: noise through a resonant band (Q about
+	# 5) at three times the motor's speed, which rises and falls with the move, broad air of the
+	# housing round 1.8 kHz, and a faint motor tone (260-480 Hz) under it; no saw. Four takes, its
+	# own rng (the old servo drew none).
+	var svr := RandomNumberGenerator.new()
+	svr.seed = 5121
+	for v: int in 4:
 		var b := _buf(0.3)
 		var ph: float = 0.0
+		var slo: float = 0.0
+		var sbp: float = 0.0
+		var slo2: float = 0.0
+		var sbp2: float = 0.0
+		var top: float = svr.randf_range(0.85, 1.15)
+		var tl: float = svr.randf_range(0.22, 0.29)  # how long it runs
+		var f2: float = 2.0 * sin(PI * svr.randf_range(1600.0, 2000.0) / RATE)
+		var o1: float = 0.0
+		var o2: float = 0.0
 		for i: int in b.size():
 			var t: float = float(i) / RATE
-			ph += TAU * (380.0 + 220.0 * sin(PI * t / 0.3) + v * 40.0) / RATE
-			# A sawtooth from its first harmonics: the same whir without a raw step every cycle
-			# (40-150 a second, on every scooped piece).
-			var saw: float = 0.0
-			for k: int in range(1, 7):
-				saw += sin(ph * k) / pow(k, 1.5)
-			b[i] = saw * (2.0 / PI) * 0.06 * sin(PI * t / 0.3)
-		_add("servo", b)
+			var speed: float = sin(PI * clampf(t / tl, 0.0, 1.0))  # spins up, then down
+			var env: float = smoothstep(0.0, 0.025, t) * (1.0 - smoothstep(tl - 0.06, tl, t)) * (0.5 + 0.5 * speed)
+			var fm: float = (260.0 + 160.0 * speed) * top
+			ph += TAU * fm / RATE
+			var n: float = svr.randf_range(-1.0, 1.0)
+			var f1: float = 2.0 * sin(PI * fm * 3.0 / RATE)
+			var hi: float = n - slo - 0.18 * sbp
+			sbp += f1 * hi
+			slo += f1 * sbp
+			var hi2: float = n - slo2 - 1.2 * sbp2
+			sbp2 += f2 * hi2
+			slo2 += f2 * sbp2
+			o1 += ((sbp * 0.05 + sbp2 * 0.12 + (sin(ph) + 0.25 * sin(ph * 2.0)) * 0.05) * env - o1) * 0.5
+			o2 += (o1 - o2) * 0.5  # two gentle low-passes near 2.4 kHz: a whir, not a hiss
+			b[i] = o2
+		_add("servo", _fit(b, -28.0, 0.02))
 	# Blip: WREN's voice, a soft filtered tone per character.
 	# [uisnd] One per character (10-20 a second), and menu focus: a breathy, round little tone, a
 	# sine with a faint second harmonic that falls a little in pitch, a soft swell and a breath of
@@ -1259,6 +1392,8 @@ func _generate_work_cues() -> void:
 			var debris: float = (mid - slow) * exp(-t * 4.0) * smoothstep(0.0, 0.06, t)
 			hit[i] = tanh((body * 0.5 + crack * 1.5 + debris * 1.1) * 1.3) * 0.72
 		_add("impact", _declick(hit))
+	var bsr := RandomNumberGenerator.new()  # robot_start's own (the bin's spill keeps drawing _rng)
+	bsr.seed = 5126
 	for take: int in 3:
 		var bin := _buf(0.37)
 		var fast: float = 0.0
@@ -1273,16 +1408,35 @@ func _generate_work_cues() -> void:
 			bin[i] = (fast - slow) * spill * 0.46 + metal * exp(-hit * 24.0) * 0.27
 		_add("bin_spill", bin)
 
+		# A robot built, or greeting Lumi. [polish] It was a 212 Hz sine latch and a two-note sine
+		# chirp: a beep. Now a latch (a catch and its seat: noise ticks on a few stiff metal modes),
+		# a small motor spinning up under it (noise in a band that rises with a soft tone rising
+		# under it) and a tiny wooden "tok-tok" on top (two marimba bars a fourth apart). Its own rng.
 		var boot := _buf(0.43)
-		var root: float = 525.0 + 28.0 * take
+		var root: float = 590.0 + 40.0 * take
+		for k: int in 2:
+			var at: float = 0.0045 + k * bsr.randf_range(0.012, 0.018)
+			var g: float = 1.0 if k == 0 else 0.55
+			_burst(boot, at, 3000.0 * bsr.randf_range(0.9, 1.1), 1.2, 0.002, 0.45 * g, bsr)
+			_strike(boot, at, [Vector3(1850.0, 0.5 * g, 160.0), Vector3(2950.0, 0.32 * g, 220.0), Vector3(4400.0, 0.15 * g, 300.0)], 0.0008)
+		var mlo: float = 0.0
+		var mbp: float = 0.0
+		var mph: float = 0.0
 		for i: int in boot.size():
 			var t: float = float(i) / RATE
-			var latch: float = sin(TAU * 212.0 * t) * exp(-t * 49.0) * 0.24
-			var first: float = maxf(0.0, t - 0.06)
-			var second: float = maxf(0.0, t - 0.16)
-			var chirp: float = sin(TAU * root * first) * exp(-first * 19.0) + sin(TAU * root * 1.5 * second) * exp(-second * 17.0)
-			boot[i] = latch + chirp * 0.17
-		_add("robot_start", boot)
+			var u: float = clampf((t - 0.03) / 0.26, 0.0, 1.0)
+			var fm: float = 240.0 + 200.0 * u * u
+			mph += TAU * fm / RATE
+			var f1: float = 2.0 * sin(PI * fm * 3.0 / RATE)
+			var hi: float = bsr.randf_range(-1.0, 1.0) - mlo - 0.3 * mbp
+			mbp += f1 * hi
+			mlo += f1 * mbp
+			boot[i] += (mbp * 0.035 + sin(mph) * 0.07) * smoothstep(0.0, 0.5, u) * (1.0 - smoothstep(0.8, 1.0, u))
+		for k: int in 2:
+			var at: float = 0.27 + k * 0.075
+			_burst(boot, at, 1800.0, 0.9, 0.002, 0.15, bsr)
+			_strike(boot, at, _mallet("marimba", root * (1.0 if k == 0 else 1.335), 0.45 if k == 0 else 0.4, 20.0, bsr), 0.0015)
+		_add("robot_start", _fit(boot, -14.6, 0.04))
 
 
 ## [first] Core-loop feedback: a soft two-note upgrade confirm, a deep bale thunk, a tiny tick for
