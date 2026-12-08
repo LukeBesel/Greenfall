@@ -186,6 +186,9 @@ func build(p_world: Node3D) -> void:
 		var la := LifeAmbience.new()  # wind over junk, leaves over green (audio/life_ambience.gd)
 		w.add_child(la)
 		la.setup(w, globe, LifeCfg.planet_id)  # its bed: data/sound.json planets.<id>.ambience.life
+		var heal := HealScore.new()  # in the quiet between songs, a phrase of the tune by how clean the ground is (audio/heal_score.gd)
+		w.add_child(heal)
+		heal.setup(w)
 		BuildBudget.lap("orbit verdure")
 	var lumi_level := LumiLevel.new()
 	lumi_level.name = "LumiLevel"
