@@ -97,20 +97,7 @@ func work_cell(c: int, left: float) -> void:
 		field.settle(c)
 	if SphereCells.clean_left(left) and globe.cells.state[c] == 0:  # [v2feel]
 		globe.cells.set_state(c, 1)
-	_survey(c)
 	cell_worked.emit(c, left)
-
-
-## The survey (PlanetData: the sky's haze, the music, the Bloom read its count) hears of a cell
-## worked out of sight too. Only OrbitPlanet.write_cell told it, and that is not called for a
-## cell with no pieces made: such a hex was clean on the globe and junk in the survey.
-func _survey(c: int) -> void:
-	var pd: PlanetData = globe.planet
-	if pd == null or globe.field.is_water(c):
-		return
-	pd.set_junk(c, globe.cells.junk[c])
-	if globe.field.hex_clean[c] == 1:
-		pd.mark_clean(c)
 
 
 func junk_left(c: int) -> float:
@@ -137,7 +124,6 @@ func tick(list: Array[Dictionary], dt: float) -> void:
 				work_cell(c, 0.0)
 			else:
 				globe.field.settle(c)
-				_survey(c)
 			release(c)
 
 

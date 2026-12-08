@@ -40,8 +40,7 @@ static func _sorted_keys(d: Dictionary) -> Array:
 static func setup(s: Node, check: Callable) -> void:
 	GameState.add_currency("cubes", BigNum.from_float(20000))
 	GameState.add_currency("bolts", BigNum.from_float(60))
-	if not AutoGrow.on():  # [v13goals] the press went with the seeds: nothing fills a hopper now
-		Composter.add_hopper(12.0)  # [money] the press hopper
+	Composter.add_hopper(12.0)  # [money] the press hopper
 	GameState.flags["rocket_tier"] = 3
 	CoreCharge.store(0.31)  # Bloom Core charge + its 25% milestone
 	Bloom.done_list().append("first_meadow")  # [beat]
@@ -134,7 +133,6 @@ static func snap(s: Node) -> Dictionary:
 	parts.sort()
 	return {
 		"press_hopper": snappedf(Composter.hopper(), 0.01),
-		"no_seed_money": not GameState.currencies.has("seeds"),  # [v13goals] cubes and parts only
 		"currency_ids": JSON.stringify(_sorted_keys(GameState.currencies)),
 		"research": JSON.stringify(Research.done_list()),
 		"goals": JSON.stringify(GameState.flags.get("goals_done", [])),
@@ -195,30 +193,19 @@ static func _old_save_migration(check: Callable) -> void:
 	d["currencies"] = cur
 	d["flags"]["builder"] = {"inv": {"treads": 1}, "fragments": 2}
 	d["parts"] = [{"type": 0, "rarity": 0}, {"type": 3, "rarity": 3}]  # [ui2] robot part items -> Parts (v3)
-	# [v13goals] v7 (SaveManager.drop_planting, whatever data/plants.json player_planting says): the
-	# seeds are paid out as cubes, the press hopper (the old compost went into it) is dropped, and
-	# the planting robots come back as Scoopies.
-	d["flags"]["press_hopper"] = 4.0
-	d["flags"]["fleet_old"] = [{"type": "drip", "tier": 1, "name": "Old Drip"}, {"type": "seedling", "tier": 0, "role": "plant", "name": "Old Seedling"}, {"type": "haulbug", "tier": 2, "name": "Old Bug"}]
-	var seed_cubes: float = 15.0 * Currencies.rate("seeds", true)
 	SaveManager.write_dict(SaveManager.slot_path(), d)
 	Currencies.warn_legacy = false
 	var ok: bool = SaveManager.load_game()
 	Currencies.warn_legacy = true
 	check.call("old_save_loads", true, ok)
 	check.call("old_save_version", GameState.SAVE_VERSION, int(GameState.to_dict()["version"]))
+	# Planting is gone (owner item 117, save version 7): the 15 seeds become 25 cubes each, the
+	# compost that version 2 put in the press's hopper is dropped with the press.
 	check.call("old_save_ids", JSON.stringify(["cubes", "parts"]), JSON.stringify(_sorted_keys(GameState.currencies)))
-	check.call("old_save_seed_rate", 25.0, Currencies.rate("seeds", true))
-	check.call("old_save_cubes", 2000.0 + 75.0 * 10.0 + 3.0 * 150.0 + seed_cubes, snappedf(GameState.get_currency("cubes").to_float(), 0.01))
+	check.call("old_save_cubes", 2000.0 + 75.0 * 10.0 + 3.0 * 150.0 + 15.0 * 25.0, snappedf(GameState.get_currency("cubes").to_float(), 0.01))
 	check.call("old_save_parts", 40.0 * 5.0 + 120.0 + 60.0 + 30.0 + 11.0 * 5.0 + 2.0 * 25.0 + 10.0 + 150.0, snappedf(GameState.get_currency("parts").to_float(), 0.01))
 	check.call("old_save_no_part_items", 0, GameState.parts.size())  # [ui2]
-	Currencies.warn_legacy = false
-	check.call("old_save_no_seeds_left", "false 0.0", "%s %s" % [str(GameState.currencies.has("seeds")), str(snappedf(GameState.get_currency("seeds").to_float(), 0.01))])
-	Currencies.warn_legacy = true
-	check.call("old_save_hopper_gone", "false 0.0", "%s %s" % [str(GameState.flags.has("press_hopper")), str(snappedf(Composter.hopper(), 0.01))])
-	check.call("old_save_planting_dropped", true, GameState.flags.get("planting_dropped", false))
-	check.call("old_save_planting_robots_are_scoopies", "scoopie scoopie:clean haulbug", " ".join((GameState.flags.get("fleet_old", []) as Array).map(func(r: Dictionary) -> String:
-		return str(r["type"]) + (":" + str(r["role"]) if r.has("role") else ""))))
+	check.call("old_save_no_press_hopper", false, GameState.flags.has("press_hopper"))
 	check.call("old_save_builder_inv", 1, RobotBuilder.count("treads"))
 	check.call("old_save_pace_baler", true, Pace.baler_unlocked())  # [pace] old saves keep their bale press
 	check.call("old_save_pace_lift", Pace.SIZE_LARGE, Pace.lift_class())

@@ -650,7 +650,7 @@ msgstr "Base %d"
 msgid "Press  {open_globe}  to see how much of the planet is clean"
 msgstr "Appuie sur  {open_globe}  pour voir la part propre de la planète"
 
-#: planet/orbit/orbit_crews.gd:235
+#: planet/orbit/orbit_crews.gd:221
 msgid "Your robot cleaned a hex! It counts: %d / %d"
 msgstr "Ton robot a nettoyé un hex ! Il compte : %d / %d"
 
@@ -908,7 +908,7 @@ msgstr ""
 "PRESSE À COMPOST  Niv %d\n"
 "trémie %d%%  →  graines"
 
-#: plants/garden.gd:466
+#: plants/garden.gd:458
 msgid "A hex is fully restored. Something small is already living in it."
 msgstr "Un hexagone est entièrement restauré. Quelque chose de tout petit y vit déjà."
 
@@ -1597,7 +1597,7 @@ msgstr "HEXAGONE PROPRE !  +%s"
 msgid "Milestone: %d hexes clean!"
 msgstr "Étape : %d hexagones propres !"
 
-#: scenes/slice_orbit.gd:519 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:778
+#: scenes/slice_orbit.gd:519 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:569
 msgid "E   Fix the workbench"
 msgstr "E   Réparer l'établi"
 
@@ -3269,7 +3269,7 @@ msgstr "%s fredonne pour les semis. La retraite lui va bien."
 msgid "%s points proudly at a new bud."
 msgstr "%s montre fièrement un nouveau bourgeon."
 
-#: systems/extras/radio.gd:186 tools/orbit_roundtrip.gd:799
+#: systems/extras/radio.gd:186 tools/orbit_roundtrip.gd:590
 msgid "E   CD player: %s"
 msgstr "E   Lecteur CD : %s"
 
@@ -16389,8 +16389,53 @@ msgstr "Ce portique a mis à la casse la flotte minière quand l'argent a manqu�
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Un monde de rouille, vert. Les vieilles grues ont des fleurs à leurs pieds. Les comptes sont clos, {name}. Nous les avons équilibrés."
 
-#~ msgid "Objective complete  ·  %s"
-#~ msgstr "Objectif atteint  ·  %s"
+#~ msgid "While you were away, your robots earned %s cubes."
+#~ msgstr "Pendant ton absence, tes robots ont gagné %s cubes."
+
+#~ msgid "While you were away, research finished: %s."
+#~ msgstr "Pendant ton absence, une recherche s'est terminée : %s."
+
+#~ msgid "%d h %d min"
+#~ msgstr "%d h %d min"
+
+#~ msgid "baled about %d bales"
+#~ msgstr "a compacté environ %d balles"
+
+#~ msgid "kept the base tidy"
+#~ msgstr "a gardé la base en ordre"
+
+#~ msgid "No hauler: Lumi cashed the stacked bales. A Haul Bug keeps them moving."
+#~ msgstr "Pas de transporteur : Lumi a encaissé les balles empilées. Un Haul Bug les fait circuler."
+
+#~ msgid "Plants grew"
+#~ msgstr "Plantes poussées"
+
+#~ msgid "Flowers bloomed"
+#~ msgstr "Fleurs écloses"
+
+#~ msgid "Bloomed (seeds)"
+#~ msgstr "Écloses (graines)"
+
+#~ msgid "Scrubbers cleaned the air"
+#~ msgstr "Les purificateurs ont nettoyé l'air"
+
+#~ msgid "WELCOME BACK"
+#~ msgstr "BON RETOUR"
+
+#~ msgid "Away %s"
+#~ msgstr "Absent %s"
+
+#~ msgid "Robots work up to %d h while you're away."
+#~ msgstr "Les robots travaillent jusqu'à %d h pendant ton absence."
+
+#~ msgid "Back to work"
+#~ msgstr "Au travail"
+
+#~ msgid "Buried drip lines. The meadow drinks while you are busy."
+#~ msgstr "Des tuyaux goutte-à-goutte enterrés. Le pré boit pendant que tu es occupé."
+
+#~ msgid "Every patch you grow down there is one more bed like these. You're not lost, Lumi. You're replanting."
+#~ msgstr "Chaque coin que tu fais pousser là-bas, c'est un bac de plus comme ceux-ci. Tu n'es pas perdu, Lumi. Tu replantes."
 
 #~ msgid "Rocket piece: %s"
 #~ msgstr "Pièce de fusée : %s"
@@ -16512,50 +16557,245 @@ msgstr "Un monde de rouille, vert. Les vieilles grues ont des fleurs à leurs pi
 #~ msgid "A bigger rocket carries supplies to more stations."
 #~ msgstr "Une fusée plus grande ravitaille plus de stations."
 
-#~ msgid "While you were away, your robots earned %s cubes."
-#~ msgstr "Pendant ton absence, tes robots ont gagné %s cubes."
+#~ msgid "Plant the Settler seed"
+#~ msgstr "Plante la graine des Colons"
 
-#~ msgid "While you were away, research finished: %s."
-#~ msgstr "Pendant ton absence, une recherche s'est terminée : %s."
+#~ msgid "Get a hex to Planted"
+#~ msgstr "Amène un hexagone à Planté"
 
-#~ msgid "%d h %d min"
-#~ msgstr "%d h %d min"
+#~ msgid "Build a Seedling planter"
+#~ msgstr "Construis un planteur Seedling"
 
-#~ msgid "baled about %d bales"
-#~ msgstr "a compacté environ %d balles"
+#~ msgid "Plant 25 seeds"
+#~ msgstr "Plante 25 graines"
 
-#~ msgid "kept the base tidy"
-#~ msgstr "a gardé la base en ordre"
+#~ msgid "Build a Drip watering robot"
+#~ msgstr "Construis un robot arroseur Drip"
 
-#~ msgid "No hauler: Lumi cashed the stacked bales. A Haul Bug keeps them moving."
-#~ msgstr "Pas de transporteur : Lumi a encaissé les balles empilées. Un Haul Bug les fait circuler."
+#~ msgid "Grow 5 flowers to bloom"
+#~ msgstr "Fais fleurir 5 fleurs"
 
-#~ msgid "Plants grew"
-#~ msgstr "Plantes poussées"
+#~ msgid "Get a hex to Growing"
+#~ msgstr "Amène un hexagone à En croissance"
 
-#~ msgid "Flowers bloomed"
-#~ msgstr "Fleurs écloses"
+#~ msgid "Grow 25 flowers to bloom"
+#~ msgstr "Fais fleurir 25 fleurs"
 
-#~ msgid "Bloomed (seeds)"
-#~ msgstr "Écloses (graines)"
+#~ msgid "Plant 60 seeds"
+#~ msgstr "Plante 60 graines"
 
-#~ msgid "Scrubbers cleaned the air"
-#~ msgstr "Les purificateurs ont nettoyé l'air"
+#~ msgid "Run 2 Drip robots"
+#~ msgstr "Fais tourner 2 robots Drip"
 
-#~ msgid "WELCOME BACK"
-#~ msgstr "BON RETOUR"
+#~ msgid "Get a hex to Sustained"
+#~ msgstr "Amène un hexagone à Durable"
 
-#~ msgid "Away %s"
-#~ msgstr "Absent %s"
+#~ msgid "Run 4 Drip robots"
+#~ msgstr "Fais tourner 4 robots Drip"
 
-#~ msgid "Robots work up to %d h while you're away."
-#~ msgstr "Les robots travaillent jusqu'à %d h pendant ton absence."
+#~ msgid "Get 3 hexes to Sustained"
+#~ msgstr "Amène 3 hexagones à Durable"
 
-#~ msgid "Back to work"
-#~ msgstr "Au travail"
+#~ msgid "Get a hex to Thriving"
+#~ msgstr "Amène un hexagone à Florissant"
 
-#~ msgid "Buried drip lines. The meadow drinks while you are busy."
-#~ msgstr "Des tuyaux goutte-à-goutte enterrés. Le pré boit pendant que tu es occupé."
+#~ msgid "Get 5 hexes to Sustained"
+#~ msgstr "Amène 5 hexagones à Durable"
+
+#~ msgid "Plant 100 seeds"
+#~ msgstr "Plante 100 graines"
+
+#~ msgid "Get 3 hexes to Thriving"
+#~ msgstr "Amène 3 hexagones à Florissant"
+
+#~ msgid "Get 8 hexes to Sustained"
+#~ msgstr "Amène 8 hexagones à Durable"
+
+#~ msgid "Grow 300 flowers to bloom"
+#~ msgstr "Fais fleurir 300 fleurs"
+
+#~ msgid "Garden stipend: 2,000 cubes"
+#~ msgstr "Allocation jardin : 2 000 cubes"
+
+#~ msgid "Get 8 hexes to Thriving"
+#~ msgstr "Amène 8 hexagones à Florissant"
+
+#~ msgid "Get 10 hexes to Sustained"
+#~ msgstr "Amène 10 hexagones à Durable"
+
+#~ msgid "Get 15 hexes to Sustained"
+#~ msgstr "Amène 15 hexagones à Durable"
+
+#~ msgid "Get 15 hexes to Thriving"
+#~ msgstr "Amène 15 hexagones à Florissant"
+
+#~ msgid "Get 20 hexes to Sustained"
+#~ msgstr "Amène 20 hexagones à Durable"
+
+#~ msgid "Garden stipend: 5,000 cubes"
+#~ msgstr "Allocation jardin : 5 000 cubes"
+
+#~ msgid "Grow 500 flowers to bloom"
+#~ msgstr "Fais fleurir 500 fleurs"
+
+#~ msgid "Get 20 hexes to Thriving"
+#~ msgstr "Amène 20 hexagones à Florissant"
+
+#~ msgid "Garden stipend: 7,500 cubes"
+#~ msgstr "Allocation jardin : 7 500 cubes"
+
+#~ msgid "Garden stipend: 10,000 cubes"
+#~ msgstr "Allocation jardin : 10 000 cubes"
+
+#~ msgid "Get 25 hexes to Thriving"
+#~ msgstr "Amène 25 hexagones à Florissant"
+
+#~ msgid "Garden stipend: 20,000 cubes"
+#~ msgstr "Allocation jardin : 20 000 cubes"
+
+#~ msgid "Grow 800 flowers to bloom"
+#~ msgstr "Fais fleurir 800 fleurs"
+
+#~ msgid "Fully restore 40 hexes"
+#~ msgstr "Restaure entièrement 40 hexagones"
+
+#~ msgid "Plant a Seed Ark wave"
+#~ msgstr "Plante une vague de l'Arche à graines"
+
+#~ msgid "Plant three Seed Ark waves"
+#~ msgstr "Plante trois vagues de l'Arche à graines"
+
+#~ msgid "Plant five Seed Ark waves"
+#~ msgstr "Plante cinq vagues de l'Arche à graines"
+
+#~ msgid "The Cradle can't land on a dead world. Let's make Verdance green again."
+#~ msgstr "Le Cradle ne peut pas se poser sur un monde mort. Rendons Verdance verte à nouveau."
+
+#~ msgid "Plants make green light. It fills your Bloom Core, and it shows the Cradle the way home."
+#~ msgstr "Les plantes font de la lumière verte. Elle remplit ton Cœur floral, et elle montre au Cradle le chemin de la maison."
+
+#~ msgid "Buy Scoop Size"
+#~ msgstr "Achète Taille de pelle"
+
+#~ msgid "Workbench: grab more trash at once."
+#~ msgstr "Établi : attrape plus de déchets d'un coup."
+
+#~ msgid "A wider scoop. More trash per grab, less walking."
+#~ msgstr "Une pelle plus large. Plus de déchets à chaque fois, moins de marche."
+
+#~ msgid "Plants only grow on clean ground. Clear the outline."
+#~ msgstr "Les plantes ne poussent que sur un sol propre. Vide le contour."
+
+#~ msgid "Clean 2 hexes"
+#~ msgstr "Nettoie 2 hexagones"
+
+#~ msgid "Your robot cleans on its own. Clean one more hex."
+#~ msgstr "Ton robot nettoie tout seul. Nettoie encore un hexagone."
+
+#~ msgid "One hex clean. Now one more, Lumi."
+#~ msgstr "Un hexagone propre. Encore un, Lumi."
+
+#~ msgid "Your robot helps now. Clean ground lets the garden spread."
+#~ msgstr "Ton robot t'aide maintenant. Sur un sol propre, le jardin s'étend."
+
+#~ msgid "Your robot cleans on its own. One more hex, Lumi."
+#~ msgstr "Ton robot nettoie tout seul. Encore un hexagone, Lumi."
+
+#~ msgid "Plant the first seed"
+#~ msgstr "Plante la première graine"
+
+#~ msgid "Plants fill your Bloom Core."
+#~ msgstr "Les plantes remplissent ton Cœur floral."
+
+#~ msgid "Keep cleaning. Seeds turn up in clean ground."
+#~ msgstr "Continue de nettoyer. Les graines apparaissent dans un sol propre."
+
+#~ msgid "Lumi. I'm getting a signal. Green, faint, east of the base. An old greenhouse. Go look."
+#~ msgstr "Lumi. Je capte un signal. Vert, faible, à l'est de la base. Une vieille serre. Va voir."
+
+#~ msgid "Your robots help. Clean ground is room to plant."
+#~ msgstr "Tes robots aident. Un sol propre, c'est de la place pour planter."
+
+#~ msgid "Look at the map"
+#~ msgstr "Regarde la carte"
+
+#~ msgid "Press {open_globe}. See how much of Verdance is clean."
+#~ msgstr "Appuie sur {open_globe}. Vois quelle part de Verdance est propre."
+
+#~ msgid "Open the map, Lumi. It shows how much of Verdance is still buried."
+#~ msgstr "Ouvre la carte, Lumi. Elle montre quelle part de Verdance est encore ensevelie."
+
+#~ msgid "Workbench, Build tab. Garden Row has the seeds we need."
+#~ msgstr "Établi, onglet Construire. L'Allée des Jardins a les graines qu'il nous faut."
+
+#~ msgid "Lumi, the seed tin is almost empty. Without seeds, Verdance can't turn green."
+#~ msgstr "Lumi, la boîte de graines est presque vide. Sans graines, Verdance ne peut pas reverdir."
+
+#~ msgid "I found another old base, far away: Garden Row. It kept a big seed store."
+#~ msgstr "J'ai trouvé une autre vieille base, très loin : l'Allée des Jardins. Elle gardait une grande réserve de graines."
+
+#~ msgid "Too far to walk. Your robots keep cleaning here. Build a shuttle on the pad and fly there."
+#~ msgstr "C'est trop loin à pied. Tes robots continuent à nettoyer ici. Construis une navette sur l'aire et vas-y en volant."
+
+#~ msgid "Your bench can study now. Research unlocks new machines and seeds."
+#~ msgstr "Ton établi peut étudier maintenant. La recherche débloque de nouvelles machines et graines."
+
+#~ msgid "The Settlers' seed store: seeds to take to the next world."
+#~ msgstr "La réserve de graines des Colons : des graines à emporter vers le monde suivant."
+
+#~ msgid "An old station off the route. Wake it for Seeds."
+#~ msgstr "Une vieille station à l'écart de la route. Réveille-la pour des Graines."
+
+#~ msgid "Seedling Blueprint"
+#~ msgstr "Plan du Seedling"
+
+#~ msgid "Plans for a small planter bot. Build it at the workbench."
+#~ msgstr "Les plans d'un petit bot planteur. Construis-le à l'établi."
+
+#~ msgid "Drip Blueprint"
+#~ msgstr "Plan du Drip"
+
+#~ msgid "A watering bot with a sloshy tank. Plants will love it."
+#~ msgstr "Un bot arroseur avec un réservoir qui clapote. Les plantes vont l'adorer."
+
+#~ msgid "A helper that can clean, plant or water. Jack of all trades."
+#~ msgstr "Un assistant qui sait nettoyer, planter ou arroser. Un touche-à-tout."
+
+#~ msgid "Nettles grow anywhere. Stingy, stubborn, and good for the soil."
+#~ msgstr "Les orties poussent partout. Piquantes, têtues, et bonnes pour le sol."
+
+#~ msgid "A fresh green smell drifts over the cleared hexes."
+#~ msgstr "Une odeur fraîche et verte flotte sur les hexagones nettoyés."
+
+#~ msgid "Count the visitors. The bees are back: every plant grows much faster, blooms drop more seeds, and Seedlings learn where flowers want to be."
+#~ msgstr "Compte les visiteurs. Les abeilles sont de retour : chaque plante pousse bien plus vite, les fleurs donnent plus de graines, et les Seedlings apprennent où les fleurs veulent être."
+
+#~ msgid "Dense little hedges. Birds will need somewhere to sit. Gardens grow a little faster again."
+#~ msgstr "De petites haies denses. Les oiseaux auront besoin d'un perchoir. Les jardins poussent encore un peu plus vite."
+
+#~ msgid "Tiny pines. In a hundred years, a forest. Blooms drop more seeds."
+#~ msgstr "De tout petits pins. Dans cent ans, une forêt. Les fleurs donnent plus de graines."
+
+#~ msgid "Big Tanks"
+#~ msgstr "Grands réservoirs"
+
+#~ msgid "Drip and Multibot carry more water per trip."
+#~ msgstr "Drip et Multibot transportent plus d'eau par trajet."
+
+#~ msgid "Spray Heads"
+#~ msgstr "Têtes d'arrosage"
+
+#~ msgid "A misting nozzle. Water bots reach further and work faster."
+#~ msgstr "Une buse à brume. Les bots arroseurs portent plus loin et travaillent plus vite."
+
+#~ msgid "Pump Lines"
+#~ msgstr "Conduites de pompage"
+
+#~ msgid "Hoses from the lake to the hub. Water bots refill faster."
+#~ msgstr "Des tuyaux du lac jusqu'à la base. Les bots arroseurs se remplissent plus vite."
+
+#~ msgid "Irrigation"
+#~ msgstr "Irrigation"
 
 #~ msgid "While you were away (%s), the crew here kept at it at a steady remote pace: %s cubes."
 #~ msgstr "Pendant ton absence (%s), l'équipe d'ici a continué à un rythme tranquille, à distance : %s cubes."
@@ -16572,6 +16812,123 @@ msgstr "Un monde de rouille, vert. Les vieilles grues ont des fleurs à leurs pi
 
 #~ msgid "Buried drip lines. The meadow drinks while you sleep."
 #~ msgstr "Des goutte-à-goutte enterrés. La prairie boit pendant que tu dors."
+
+#~ msgid "Brush fences and hedges that break the wind. Sustained hexes shelter two rings around them, and sandstorms carry less."
+#~ msgstr "Des clôtures de branchages et des haies qui coupent le vent. Les hexagones durables abritent deux anneaux autour d'eux, et les tempêtes transportent moins."
+
+#~ msgid "Cold-Hardy Seeds"
+#~ msgstr "Graines résistantes au froid"
+
+#~ msgid "Seeds bred from the few things that survived the cold. Ferns, nettles, pines, periwinkle and frost moss can grow outdoors at the Frozen Port."
+#~ msgstr "Des graines issues des rares choses qui ont survécu au froid. Fougères, orties, pins, pervenche et mousse de givre peuvent pousser dehors au Port gelé."
+
+#~ msgid "Dew Condensers"
+#~ msgstr "Condenseurs de rosée"
+
+#~ msgid "Cold fins on every Water Tank pull water out of the night air. Tanks refill much faster where the ground is dry."
+#~ msgstr "Des ailettes froides sur chaque réservoir tirent l'eau de l'air nocturne. Les réservoirs se remplissent bien plus vite là où le sol est sec."
+
+#~ msgid "Seedling"
+#~ msgstr "Seedling"
+
+#~ msgid "Plants seeds in clean ground. Uses your seed stock."
+#~ msgstr "Plante des graines dans le sol propre. Utilise ton stock de graines."
+
+#~ msgid "Drip"
+#~ msgstr "Drip"
+
+#~ msgid "Waters the thirstiest plants in its zone with a spray arc. Refills at the base barrel, a Water Tank or a clean lake."
+#~ msgstr "Arrose en arc les plantes les plus assoiffées de sa zone. Se remplit au tonneau de la base, à un réservoir ou dans un lac propre."
+
+#~ msgid "Bigger Tank"
+#~ msgstr "Réservoir agrandi"
+
+#~ msgid "Wide Nozzle"
+#~ msgstr "Buse large"
+
+#~ msgid "Fast Pump"
+#~ msgstr "Pompe rapide"
+
+#~ msgid "General helper. Assign it to Clean, Plant or Water on the Allocation Board. Slower than a specialist."
+#~ msgstr "Assistant polyvalent. Affecte-le au nettoyage, à la plantation ou à l'arrosage sur le tableau d'affectation. Plus lent qu'un spécialiste."
+
+#~ msgid "The seed tin is nearly empty. Garden Row kept the seed store."
+#~ msgstr "La boîte à graines est presque vide. Garden Row gardait la réserve de graines."
+
+#~ msgid "Plants only grow on clean ground."
+#~ msgstr "Les plantes ne poussent que sur un sol propre."
+
+#~ msgid "Nothing grows by itself here any more. You need seeds."
+#~ msgstr "Plus rien ne pousse tout seul ici. Il te faut des graines."
+
+#~ msgid "Plants give green light for your Bloom Core."
+#~ msgstr "Les plantes donnent de la lumière verte à ton Cœur floral."
+
+#~ msgid "Planted ground starts to give green light."
+#~ msgstr "Le sol planté commence à donner de la lumière verte."
+
+#~ msgid "Every bloom gives green light, and a seed back."
+#~ msgstr "Chaque fleur donne de la lumière verte, et rend une graine."
+
+#~ msgid "Watered plants grow, and growing plants give more green light."
+#~ msgstr "Les plantes arrosées poussent, et les plantes qui poussent donnent plus de lumière verte."
+
+#~ msgid "A Seedling plants for you, so green spreads faster."
+#~ msgstr "Un Seedling plante pour toi, alors le vert s'étend plus vite."
+
+#~ msgid "Thirsty plants stop growing. A Drip waters them for you."
+#~ msgstr "Les plantes qui ont soif arrêtent de pousser. Un Drip les arrose pour toi."
+
+#~ msgid "One helper that can clean, plant or water."
+#~ msgstr "Un assistant qui sait nettoyer, planter ou arroser."
+
+#~ msgid "Bees carry pollen. With bees, every plant grows faster."
+#~ msgstr "Les abeilles transportent le pollen. Avec elles, toutes les plantes poussent plus vite."
+
+#~ msgid "A tank near the plants saves your Drips a long trip."
+#~ msgstr "Un réservoir près des plantes évite un long trajet à tes Drips."
+
+#~ msgid "Ground that stays watered can look after itself."
+#~ msgstr "Un sol qui reste arrosé peut se débrouiller tout seul."
+
+#~ msgid "Healthy gardens pay you back, all by themselves."
+#~ msgstr "Les jardins en bonne santé te remercient tout seuls."
+
+#~ msgid "Old robots have earned a rest in the garden."
+#~ msgstr "Les vieux robots ont bien mérité de se reposer au jardin."
+
+#~ msgid "Adds a research desk. Study what you dig up to unlock machines and seeds."
+#~ msgstr "Ajoute un bureau de recherche. Étudie ce que tu déterres pour débloquer des machines et des graines."
+
+#~ msgid "Sand to the edge of the world. There used to be a whole power grid out here. The well is dry, so the Drips will need tanks."
+#~ msgstr "Du sable jusqu'au bout du monde. Il y avait tout un réseau électrique ici. Le puits est à sec, donc les Drips auront besoin de réservoirs."
+
+#~ msgid "The Dust Flats. I remember the photos: blue panels to the horizon, humming. We can do that again. Plant windbreaks first."
+#~ msgstr "Les Plaines de poussière. Je me souviens des photos : des panneaux bleus jusqu'à l'horizon, qui bourdonnaient. On peut refaire ça. Plante d'abord des brise-vent."
+
+#~ msgid "The Frozen Port. Ships came in here every hour once. Thaw it, and the plants will need a greenhouse, or very stubborn seeds."
+#~ msgstr "Le Port gelé. Des navires arrivaient ici toutes les heures autrefois. Dégèle-le, et les plantes auront besoin d'une serre, ou de graines très têtues."
+
+#~ msgid "Lumi. This is the launch field. I watched it from orbit the night we left. Clean the pad, plant it, keep it alive. Then we call them home."
+#~ msgstr "Lumi. C'est le terrain de lancement. Je l'ai regardé depuis l'orbite la nuit de notre départ. Nettoie la plateforme, plante-la, garde-la vivante. Ensuite, on les fait revenir."
+
+#~ msgid "Wind's rising. Planted hexes hold, and Sustained ones shelter their neighbours. The rest, well."
+#~ msgstr "Le vent se lève. Les hexagones plantés tiennent, et les durables abritent leurs voisins. Le reste, eh bien."
+
+#~ msgid "There. The wind gave some of it back. Plant a windbreak and it won't next time."
+#~ msgstr "Voilà. Le vent en a rendu une partie. Plante un brise-vent et ça n'arrivera pas la prochaine fois."
+
+#~ msgid "The landing pad is clean. Now it needs to be alive. Plant it and keep it Sustained."
+#~ msgstr "La plateforme d'atterrissage est propre. Maintenant, il faut qu'elle soit vivante. Plante-la et garde-la durable."
+
+#~ msgid "Your core's low. Plant something, Lumi. Anything. Green light is green light."
+#~ msgstr "Ton cœur est faible. Plante quelque chose, Lumi. N'importe quoi. La lumière verte, c'est la lumière verte."
+
+#~ msgid "Running a little dim. A few blooms will fix that."
+#~ msgstr "Un peu faiblard. Quelques fleurs vont arranger ça."
+
+#~ msgid "Look at that. Ruined, dusty, nobody's planted anything in centuries. You know what to do."
+#~ msgstr "Regarde-moi ça. En ruine, poussiéreux, personne n'a rien planté depuis des siècles. Tu sais ce qu'il te reste à faire."
 
 #~ msgid "Dig the landmark out. Clean hexes here: %d / %d"
 #~ msgstr "Dégage le monument. Nettoie des cases ici : %d / %d"

@@ -66,6 +66,30 @@ on a 4-core cloud box; GitHub's "Build game" takes about 80 minutes, job limit 1
 - Found, not fixed: a world event running at save time is not saved (a new event starts at every load); nobody has listened to
   the sound or the film; nothing has been measured on a real Mac.
 
+## 8 Dec, track G1 (game/goals): main merged, planting's migration is save version 7 (owner item 117)
+
+- **Merge:** main a24e19f into `game/goals` (was `wt/v13goals`). Main's "no progress while the game is closed" keeps
+  save version 6 (`drop_offline`); the planting removal is version 7 (`drop_planting`). Saves of version 5 and of
+  version 6 both load: `tools/check_old_planting_save.sh` plays each, `tools/check_clock_save.sh` loads a version 6
+  save as its sixth load, `tests/test_planting_gone.gd` migrates both. The planting removal is owner item 117
+  (116 is the jump). Translations: both sides kept, 3955 strings, six languages complete.
+- **Found by the first full run of this branch's head, fixed:**
+  - `tests/test_v6pace.gd` price guards: the late prices raised x1.4 on 26 Nov (base 4/5, the sixth station, Mk III,
+    the Mk V drive) are back at main's. They only stretched the two longest waits.
+  - Save round trip: a cell the garden greened while the survey data still held it as junk was counted clean only
+    by the next load, so the planet's clean share jumped on a reload (`PlanetData.set_green`,
+    `tests/test_auto_grow.gd`). The round trip's planting checks (seed currency, press hopper, seed tin, planting
+    marks) now check that they are gone.
+- **Pacing now** (autoplay, bot minutes, `screenshots/autoplay_report_g1_pace.json`; a person is about 2x slower):
+  first robot 6.7, Haul Bug 15.7, base 2 19.1, shuttle 25.2, bases woken at 33.7 / 41.2 / 50.0 / 59.6 / 79.7,
+  leaves Verdance at 79.8 (main 72648c6: 106.4; 26 Nov with the raised prices: 103.2). Hex levels come by
+  themselves: Grassy 4.8 minutes after the first clean hex, Blooming 5.7, Lush 7.7, Thriving 7.9. Longest card
+  waits: **Mk III 15.2 minutes (a Parts wall: 400 Parts at about 20 a minute, cubes were there after 0.5)**,
+  wake base 3 6.5, the shuttle 6.1, clean 3 hexes 5.8. No stretch over 12 minutes without something new.
+- **Next on this track:** the Mk III Parts wall; the 19-42 minute stretch where the goals panel pays nothing
+  (the card moves, the side goals do not); one word for "clean" (HUD "CLEAR", map "clean", "restored");
+  what the regrowth art needs from hex levels (levels 3+ arrive by themselves within 8 minutes).
+
 ## 26 Nov: planting out, one goal line, travel checked (v13goals, owner item 117)
 
 - **The player only cleans; clean ground greens by itself** (plants/auto_grow.gd, data/plants.json
@@ -73,7 +97,7 @@ on a 4-core cloud box; GitHub's "Build game" takes about 80 minutes, job limit 1
   plants on soil (never paving), never thirsty, faster with clean neighbours (x3 with all six clean)
   and in rain (x2). Hex levels Clean, Grassy, Blooming, Lush, Thriving follow; quiet, no cubes past
   Clean; field notes for blooms 0 and restored hexes 3 (data/research.json `auto_data_rewards`).
-  Seeds are no currency (SaveManager v6 `drop_planting`: 25 cubes per seed, Seedling and Drip become
+  Seeds are no currency (SaveManager v7 `drop_planting`: 25 cubes per seed, Seedling and Drip become
   Scoopies, planting Requests wait). Seed tin, greenhouse, compost press, seed finds, the seed and
   can tools, garden marks, Seedling and Drip are gone from play; the planting code stays behind the
   switch. Research: the Plants branch is "Nature" (things grow by themselves, faster), the Water
@@ -89,8 +113,8 @@ on a 4-core cloud box; GitHub's "Build game" takes about 80 minutes, job limit 1
   106.4; this branch before rebalancing at 77.4 (the planting chores were part of the length), after
   at 103.2 (screenshots/autoplay_report_v13_auto2.json). First robot 27.8 -> 7.4 (Bot Bay 180 cubes +
   35 parts, Scoopie 150 + 30), Haul Bug 36.3 -> 23.4, shuttle 44.9 -> 34.9, base 4 / 5 / the sixth
-  station / Mk III / Mk V drive x1.4 (84K, 210K, 280K, 140K, 700K). Longest goal gaps left: 30.1-49.3
-  (the first two far bases: clean, wake) and 80.0-91.6 (saving for base 5).
+  station / Mk III / Mk V drive x1.4 (84K, 210K, 280K, 140K, 700K; **taken back on 8 Dec**, see above).
+  Longest goal gaps then: 30.1-49.3 (the first two far bases: clean, wake) and 80.0-91.6 (saving for base 5).
 - **Renders** (play camera, Low, 960x540, `--life-clean=5,1 --time-scale=20 --life-tour`):
   screenshots/v13green/regrow_1..3.png (grass coming in, then a lush lawn) and r2_3.png (a Thriving
   hex: grass, flowers, ferns, bushes). Correct and readable; the art session owns how it looks.

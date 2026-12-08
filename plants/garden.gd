@@ -443,20 +443,12 @@ func _recount(hid: int) -> void:
 	var planet: PlanetData = world.planet
 	var cell: int = hid if sparse else world.slice_cells[hid]  # [orbB] cell ids are planet ids on the globe
 	var before: int = planet.state[cell]
-	var now: int = before
 	if life >= float(cfg.get("restored_life", 0.8)):
-		now = PlanetData.State.RESTORED
+		planet.set_green(cell, PlanetData.State.RESTORED)
 	elif life >= 0.35:
-		now = PlanetData.State.GROWING
+		planet.set_green(cell, PlanetData.State.GROWING)
 	elif planted > 0:
-		now = PlanetData.State.PLANTED
-	if now != before:
-		# A hex the survey still holds as junk (cleaned where only the globe's cells heard of it: a
-		# far crew's tick, an older save) is counted clean first: a state written straight over JUNK
-		# left the running count one short of what a reload recounts from the states, and the sky,
-		# the music and the Bloom read a different planet after loading.
-		planet.mark_clean(cell)
-		planet.state[cell] = now
+		planet.set_green(cell, PlanetData.State.PLANTED)
 	if sparse and before != planet.state[cell]:  # [orbB] the globe's cells (far shell, planet %) follow
 		var so: Node = world.get("orbit")
 		if so:

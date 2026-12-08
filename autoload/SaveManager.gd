@@ -360,7 +360,7 @@ static func migrate(d: Dictionary) -> Dictionary:
 		d = drop_offline(d)  # owner item 110: nothing happens while the game is closed
 		v = 6
 	if v < 7:
-		d = drop_planting(d)  # [v13goals] owner 26 Nov: the player only cleans
+		d = drop_planting(d)  # [v13goals] owner 26 Nov (item 117): the player only cleans
 		v = 7
 	d["version"] = v
 	return d
@@ -455,7 +455,7 @@ const LEDGER_ONCE: Array[String] = ["toast_ledger_note", "wren_ledger_drop", "to
 const LEDGER_RENAMED: Dictionary = {"shards:ledger_memo": "shards:pause_memo", "homeward:ledger_system": "homeward:buried_worlds"}
 
 
-## v5 -> v6 [v13goals], owner 26 Nov: "forget about the whole planting thing and only clean up
+## v6 -> v7 [v13goals], owner 26 Nov (item 117): "forget about the whole planting thing and only clean up
 ## planet". Seeds are no currency any more: what a save held becomes cubes (data/currencies.json
 ## legacy save rate, 25 each). The compost press's hopper is dropped. Seedling and Drip robots
 ## (every robot record anywhere in the save: crews, far hubs, kits) become Scoopies of the same tier,
