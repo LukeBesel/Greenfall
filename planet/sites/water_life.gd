@@ -358,7 +358,7 @@ func _place_pads(pcs: Array, xf: Transform3D, rim: PackedVector3Array, banks: Ar
 		pc.ph = ph
 		pc.range_m = LIFE_RANGE - 6.0
 		pc.amp = 0.0
-		pc.col = Color(1, 1, 1).lerp(Color(1.0, 0.86, 0.5), tone * tone * 0.7)
+		pc.col = Color(1, 1, 1).lerp(Color(1.0, 0.9, 0.6), tone * tone * 0.5)
 		pc.xf = xf * Transform3D(Basis(Vector3.UP, yaw) * Basis.from_scale(Vector3(r, r, r)), Vector3(q.x, y, q.y))
 		pcs.append(pc)
 		if flowers > 0 and i > 0:
@@ -723,7 +723,7 @@ static func _foam_mesh() -> Mesh:
 	return st.commit()
 
 
-## A clump of reeds: nine curved blades and two cattails, about 1 m (scaled per clump). 47 triangles.
+## A clump of reeds: twelve curved blades and two cattails, about 1 m (scaled per clump). 56 triangles.
 static func _reed_mesh() -> Mesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -732,12 +732,12 @@ static func _reed_mesh() -> Mesh:
 	var foot := Color(0.14, 0.2, 0.09)
 	var midc := Color(0.27, 0.36, 0.15)
 	var tip := Color(0.47, 0.5, 0.26)
-	for i: int in 9:
-		var a: float = TAU * i / 9.0 + rng.randf() * 0.5
-		var at := Vector3(cos(a), 0, sin(a)) * rng.randf_range(0.03, 0.13)
-		var lean: Vector3 = (at.normalized() * rng.randf_range(0.12, 0.3)) + Vector3(rng.randf_range(-0.05, 0.05), 0, rng.randf_range(-0.05, 0.05))
-		var hh: float = rng.randf_range(0.7, 1.05)
-		var side: Vector3 = Vector3.UP.cross(lean).normalized() * rng.randf_range(0.016, 0.024)
+	for i: int in 12:  # broad enough to read from across the water (thin ones vanish at play resolution)
+		var a: float = TAU * i / 12.0 + rng.randf() * 0.5
+		var at := Vector3(cos(a), 0, sin(a)) * rng.randf_range(0.04, 0.2)
+		var lean: Vector3 = (at.normalized() * rng.randf_range(0.12, 0.32)) + Vector3(rng.randf_range(-0.05, 0.05), 0, rng.randf_range(-0.05, 0.05))
+		var hh: float = rng.randf_range(0.62, 1.05)
+		var side: Vector3 = Vector3.UP.cross(lean).normalized() * rng.randf_range(0.026, 0.04)
 		var m: Vector3 = at + lean * 0.3 + Vector3(0, hh * 0.55, 0)
 		var t: Vector3 = at + lean + Vector3(0, hh, 0)
 		var face: Vector3 = lean.normalized()
@@ -765,8 +765,8 @@ static func _reed_mesh() -> Mesh:
 static func _pad_mesh() -> Mesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var ctr := Color(0.14, 0.26, 0.1)
-	var rimc := Color(0.24, 0.37, 0.13)
+	var ctr := Color(0.08, 0.16, 0.07)
+	var rimc := Color(0.14, 0.23, 0.09)
 	var n: int = 13
 	var notch: float = deg_to_rad(10.0)
 	for i: int in n:
