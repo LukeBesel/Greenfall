@@ -173,7 +173,7 @@ static func _def(id: String) -> Dictionary:
 					var m: Variant = sc.get("_model")
 					return [(an as Node3D).global_position, (m as Node3D).global_position if m is Node3D else sc.global_position]}
 		"note":
-			return {"word": "", "open_by": "interact", "is_open": func() -> bool:
+			return {"word": "shard", "open_by": "interact", "is_open": func() -> bool:
 					var dv: Variant = WalkHome.w.get("doc_view")
 					return dv != null and bool((dv as Node).get("is_open")),
 				"spot": func() -> Array:
@@ -181,12 +181,44 @@ static func _def(id: String) -> Dictionary:
 					if sh == null:
 						return []
 					var vis: Dictionary = sh.get("_visible")
+					if vis.is_empty():  # one surfaces as its hex is cleaned (ShardSystem._reveal on hex_cleaned)
+						var hid: int = _next_shard(sh)
+						if hid >= 0:
+							sh._reveal(hid, true)
 					for hid: Variant in vis:
 						var n: Node3D = vis[hid] as Node3D
 						if n and is_instance_valid(n) and n.is_visible_in_tree():
-							return [n.global_position, n.global_position + WalkHome._north(n.global_position)]
+							var nn: Vector3 = WalkHome._north(n.global_position)
+							return [n.global_position - nn * 0.8, n.global_position]
 					return []}
 	return {}
+
+
+## The hidden shard nearest Lumi (-1 when all are read): each read takes one.
+static func _next_shard(sh: ShardSystem) -> int:
+	var placed: Dictionary = sh.get("_placed")
+	var best: int = -1
+	var bd: float = INF
+	for hid: Variant in placed:
+		if sh.found(int(placed[hid])):
+			continue
+		var d: float = sh.spot(int(hid)).distance_to(WalkHome.p.global_position)
+		if d < bd:
+			bd = d
+			best = int(hid)
+	return best
+
+
+static func _shards_left() -> int:
+	var sh: ShardSystem = WalkHome.w.get("shards") as ShardSystem
+	if sh == null:
+		return 0
+	var n: int = 0
+	var placed: Dictionary = sh.get("_placed")
+	for hid: Variant in placed:
+		if not sh.found(int(placed[hid])):
+			n += 1
+	return n
 
 
 static func _extras() -> ExtrasPanel:
@@ -294,6 +326,8 @@ static func _machine(id: String) -> void:
 		await _list_checks(id, ld, layers)
 	else:
 		await _nav_checks(id, layers)
+		if id == "glim":
+			await _glim_buy_checks(id)
 	# E is also "next tab" (ui_tab_next): it must not open another screen over it. A screen that
 	# closes on E (the rocket list: ui/rocket_picker.gd) must close whole and give the keys back.
 	if is_open.call():
@@ -455,7 +489,11 @@ static func _cycles(id: String, d: Dictionary) -> void:
 	var a: Dictionary = {}
 	var opened: int = 0
 	var t0: int = Time.get_ticks_msec()
-	for k: int in CYCLES:
+	var want: int = CYCLES
+	if id == "note":  # each read takes a shard (data/shards.json): as many as are left, less the three after
+		want = maxi(0, _shards_left() - 3)
+		print("%s note: note: %d shards left: %d quick reads" % [TAG, _shards_left(), want])
+	for k: int in want:
 		if not await _open(id, d, false):
 			break
 		opened += 1
@@ -471,11 +509,11 @@ static func _cycles(id: String, d: Dictionary) -> void:
 			a = _ui_count()
 	await _settle(1.2)
 	var b: Dictionary = _ui_count()
-	_check(opened == CYCLES, "%s: opened and closed %d times in a row (%d)" % [id, CYCLES, opened])
+	_check(opened == want, "%s: opened and closed %d times in a row (%d)" % [id, want, opened])
 	if a.is_empty():
 		return
 	_check(int(b["layers"]) == int(a["layers"]) and int(b["nodes"]) <= int(a["nodes"]) + CYCLES / 2,
-		"%s: %d quick opens and closes leave nothing behind: CanvasLayers %d -> %d, UI nodes %d -> %d (%.1f s)%s" % [id, CYCLES, int(a["layers"]), int(b["layers"]), int(a["nodes"]), int(b["nodes"]), (Time.get_ticks_msec() - t0) / 1000.0, _grown(a, b)])
+		"%s: %d quick opens and closes leave nothing behind: CanvasLayers %d -> %d, UI nodes %d -> %d (%.1f s)%s" % [id, want, int(a["layers"]), int(b["layers"]), int(a["nodes"]), int(b["nodes"]), (Time.get_ticks_msec() - t0) / 1000.0, _grown(a, b)])
 	# The screen still opens and shows after all that (a close's fade must not hide a fresh open).
 	if await _open(id, d, false):
 		await _settle(0.6)
@@ -489,7 +527,11 @@ static func _cycles(id: String, d: Dictionary) -> void:
 		await _until(func() -> bool: return not is_open.call(), 2.0)
 		await _settle(0.4)
 	# Open, then Esc on the very next frame and E again at once: it must come back whole.
-	WalkHome._stand(((d["spot"] as Callable).call() as Array)[0], ((d["spot"] as Callable).call() as Array)[1])
+	var sp: Array = (d["spot"] as Callable).call()
+	if sp.is_empty():
+		print("%s note: %s: nothing left to open again at once" % [TAG, id])
+		return
+	WalkHome._stand(sp[0], sp[1])
 	if await _open(id, d, false):
 		await _tap_key(KEY_ESCAPE)
 		await WalkHome._pframes(1)
@@ -557,6 +599,40 @@ static func _list_checks(id: String, ld: ListDetail, layers: Array[CanvasLayer])
 		_check(false, "%s: its list is still there after RB / LB" % id)
 		return
 	await _buy_checks(id, ld)
+	if id == "botbay":
+		await _fabricator_checks(id, ld)
+
+
+## The Bot Fabricator's row in the Bot Bay (ui/bench_bots.gd cat "fabricator"): right on the list
+## until its category shows; its detail is the Fabricator's panel (ui/fabricator_panel.gd).
+static func _fabricator_checks(id: String, ld: ListDetail) -> void:
+	var cats: Array = (ld.get("_cat_btns") as Dictionary).keys()
+	if not ("fabricator" in cats):
+		_check(false, "%s: the Fabricator's category is on the list once it is built (%s)" % [id, ", ".join(cats)])
+		return
+	var f0: Control = ld.first_button()
+	if f0:
+		f0.grab_focus()
+	await _settle(0.1)
+	for k: int in cats.size():
+		if str(ld.get("_cat")) == "fabricator":
+			break
+		await _tap_key(KEY_RIGHT)
+		await _settle(0.2)
+	_check(str(ld.get("_cat")) == "fabricator", "%s: right on the list reaches the Fabricator rows (%s)" % [id, str(ld.get("_cat"))])
+	var fp: Node = null
+	for n: Node in ld.find_children("*", "FabricatorPanel", true, false):
+		if (n as Control).is_visible_in_tree():
+			fp = n
+	_check(fp != null, "%s: the Fabricator's row shows its panel (mix, pause) in the detail (%s)" % [id, _detail_name(ld)])
+	await _tap_key(KEY_DOWN)
+	await _settle(0.2)
+	var fo: Control = WalkHome.w.get_viewport().gui_get_focus_owner()
+	_check(fo != null and ld.is_ancestor_of(fo), "%s: down on the Fabricator rows keeps the focus on the screen (%s)" % [id, str(fo.get_path()).get_file() if fo else "none"])
+	if fo != null and not ld.is_ancestor_of(fo):
+		var f1: Control = ld.first_button()
+		if f1:
+			f1.grab_focus()
 
 
 ## RB, then LB: the screen shows another tab (its text changes), then the first again.
@@ -683,6 +759,62 @@ static func _buy_checks(id: String, ld: ListDetail) -> void:
 			hmax = maxf(hmax, WalkHome.p.global_position.length())
 		_check(hmax - h0 < 0.15 and _others_open(id).is_empty(), "%s: the pad's A on the list does not make Lumi hop or open anything (rose %.2f m)" % [id, hmax - h0])
 	WalkHome._set_money(5000.0, 120.0)
+
+
+## Glim's upgrade tracks (ui/glim_panel.gd: a button per track, the first affordable one focused):
+## Enter pressed twice fast buys one tier; with no money the focused button is disabled and says why.
+static func _glim_buy_checks(id: String) -> void:
+	var gp: GlimPanel = WalkHome.w.find_child("GlimPanel", true, false) as GlimPanel
+	if gp == null:
+		return
+	var tiers := func() -> Dictionary:
+		var out: Dictionary = {}
+		for t: Variant in Glim.tracks():
+			out[str((t as Dictionary)["id"])] = Glim.tier(str((t as Dictionary)["id"]))
+		return out
+	WalkHome._set_money(60000.0, 900.0)
+	GameState.currencies["seeds"] = BigNum.from_float(900.0)
+	gp.call("_rebuild")  # the panel reads the wallet when it is built
+	await _settle(0.3)
+	var fo: Control = WalkHome.w.get_viewport().gui_get_focus_owner()
+	var t0: Dictionary = tiers.call()
+	var have0: Dictionary = _wallet()
+	if not (fo is Button) or (fo as Button).disabled:
+		_check(false, "%s: with money an upgrade button has the focus (%s)" % [id, str(fo.name) if fo else "none"])
+	else:
+		var label: String = (fo as Button).text
+		await _tap_key(KEY_ENTER, 0.03)
+		await _tap_key(KEY_ENTER, 0.03)  # a double press
+		await _settle(0.6)
+		var t1: Dictionary = tiers.call()
+		var rose: Array[String] = []
+		var steps: int = 0
+		for k: String in t1:
+			if int(t1[k]) != int(t0.get(k, 0)):
+				rose.append("%s %d -> %d" % [k, int(t0.get(k, 0)), int(t1[k])])
+				steps += int(t1[k]) - int(t0.get(k, 0))
+		var have1: Dictionary = _wallet()
+		var spent: Array[String] = []
+		for cur: String in have0:
+			if float(have0[cur]) - float(have1[cur]) > 0.5:
+				spent.append("%s %.0f" % [cur, float(have0[cur]) - float(have1[cur])])
+		_check(steps == 1, "%s: Enter pressed twice fast on '%s' buys one tier (%s; paid %s)" % [id, label, ", ".join(rose) if not rose.is_empty() else "nothing", ", ".join(spent)])
+	WalkHome._set_money(0.0, 0.0)
+	GameState.currencies["seeds"] = BigNum.from_float(0.0)
+	gp.call("_rebuild")
+	await _settle(0.3)
+	var fo2: Control = WalkHome.w.get_viewport().gui_get_focus_owner()
+	var t2: Dictionary = tiers.call()
+	await _tap_key(KEY_ENTER)
+	await _settle(0.4)
+	_check(str(tiers.call()) == str(t2), "%s: Enter with no money buys nothing" % id)
+	var b: Button = fo2 as Button
+	_check(b != null and b.disabled, "%s: with no money the focused button is disabled (%s)" % [id, b.text if b else "no button"])
+	var says: bool = b != null and (b.text.to_lower().contains("need") or b.text.to_lower().contains("more") or b.tooltip_text != "")
+	_check(says, "%s: with no money the button says why, not just the price ('%s')" % [id, b.text if b else ""])
+	WalkHome._set_money(5000.0, 120.0)
+	gp.call("_rebuild")
+	await _settle(0.2)
 
 
 static func _ready_row(ld: ListDetail) -> Dictionary:
