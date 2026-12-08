@@ -37,7 +37,7 @@ class Piece:
 	var range_m: float = 60.0
 	var amp: float = 1.0  # bob (junk) or sway (plants)
 	var thr: float = -1.0  # junk: shows while the cell's junk is over this; -1: a plant (shows when clean); -2: always
-	var p: float = 0.0  # presence now, 0..1
+	var p: float = 0.0  # presence now, 0..1 (past either end: waiting its turn to sink or grow)
 
 var grid: SphereGrid
 var terrain: SphereTerrain
@@ -146,6 +146,12 @@ func _process(delta: float) -> void:
 			var tgt: float = _target(pc, c)
 			if pc.p == tgt:
 				continue
+			# Not all at once: each piece waits a moment of its own (presence past 0..1 is a wait;
+			# the shaders clamp it), and the plants wait for the junk to go under first.
+			if pc.p == 0.0 and tgt == 1.0 and pc.thr < 0.0:
+				pc.p = -(0.35 + 0.45 * pc.ph)
+			elif pc.p == 1.0 and tgt == 0.0:
+				pc.p = 1.0 + 0.35 * pc.ph
 			var step: float = delta / (GROW_S if pc.thr < 0.0 else SINK_S)
 			pc.p = move_toward(pc.p, tgt, step)
 			_mm[pc.kind].set_instance_custom_data(pc.slot, Color(pc.p, pc.ph, pc.range_m / 100.0, pc.amp))
@@ -487,7 +493,7 @@ render_mode cull_back, diffuse_lambert;
 varying float v_p;
 void vertex() {
 	vec4 cu = INSTANCE_CUSTOM;
-	float p = cu.r;
+	float p = clamp(cu.r, 0.0, 1.0);
 	float ph = cu.g * 6.2832;
 	float t = TIME;
 	float dist = length(MODEL_MATRIX[3].xyz - INV_VIEW_MATRIX[3].xyz);
@@ -529,7 +535,7 @@ void vertex() {
 	vec3 org = MODEL_MATRIX[3].xyz;
 	float dist = length(org - INV_VIEW_MATRIX[3].xyz);
 	float far_k = 1.0 - smoothstep(cu.b * 100.0 - 12.0, cu.b * 100.0, dist);
-	float g = smoothstep(0.0, 1.0, cu.r) * far_k;
+	float g = smoothstep(0.0, 1.0, clamp(cu.r, 0.0, 1.0)) * far_k;
 	vec3 v = VERTEX;
 	if (cu.a > 0.0) {
 		// Stems rise from their foot; the tips lean with a slow breeze.
