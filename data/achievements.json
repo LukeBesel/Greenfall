@@ -408,11 +408,11 @@
   {
    "id": "shard_all",
    "name": "Every Story",
-   "desc": "Read all eight memory shards.",
+   "desc": "Read every memory shard.",
    "icon": "book",
    "cond": {
     "type": "codex",
-    "target": 8,
+    "target": 18,
     "key": "shards"
    }
   },

@@ -56,7 +56,17 @@
     "maint_log": {"desc": "The log of a cleaning robot that waited at its dock for a very long time."},
     "pause_memo": {"desc": "An office memo telling the town's cleaning robots to stop and wait."},
     "voicemail": {"desc": "A voicemail from a dad, the night before the town left."},
-    "poster": {"desc": "A faded safety poster. The smiling robot on it is waving."}
+    "poster": {"desc": "A faded safety poster. The smiling robot on it is waving."},
+    "beans_note": {"desc": "A neighbour's note about runner beans, left on a step at Landing Yard."},
+    "jam_jar_card": {"desc": "A card from the low wall by the Windpump. Ruth sowed too many."},
+    "shift_swap": {"desc": "A crane driver needed one Tuesday off. Somebody said yes."},
+    "school_notice": {"desc": "A notice for parents on the hill. Nobody took the trumpet."},
+    "wheel_booth": {"desc": "The ticket seller's sign from the Big Wheel's booth."},
+    "tea_fund": {"desc": "The afternoon shift told the time by the Tall Stack's shadow."},
+    "route_four": {"desc": "A bus timetable from stop 11, with a complaint in pencil."},
+    "lost_glove": {"desc": "A notice from the flats at Crane Court, about one glove."},
+    "tank_photo": {"desc": "Two children against the height marks on the Hill Tank."},
+    "keeper_log": {"desc": "Two foggy evenings in the lighthouse keeper's log."}
   },
   "landmarks": {
     "covered_car": {"name": "Covered Car", "hint": "Under a tarp, waiting.", "desc": "Somebody covered it carefully before they left, as if they meant to come back for it. The tarp has held for a very long time."},

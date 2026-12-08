@@ -2158,7 +2158,7 @@ msgstr "[Ñôţĥîñĝ ţô þîçķ ûþ ĥéŕé. Ŵàļķ ţô môŕé ţŕ�
 msgid "Wake base %d of %d"
 msgstr "[Ŵàķé bàšé %d ôƒ %d ~~~]"
 
-#: story/shards.gd:106
+#: story/shards.gd:170
 msgid "A memory shard lay under the trash."
 msgstr "[À mémôŕý šĥàŕð ļàý ûñðéŕ ţĥé ţŕàšĥ. ~~~~~~~~~]"
 
@@ -2310,39 +2310,43 @@ msgstr "[Šééð Àŕķ ŵàvé %d þļàñţéð àçŕôšš Véŕðàñçé.
 msgid "Verdance Bloom: %s. %s"
 msgstr "[Véŕðàñçé Bļôôm: %s. %s ~~~~~]"
 
-#: systems/codex.gd:40
+#: systems/codex.gd:41
+msgid "%s: somewhere under the trash."
+msgstr "[%s: šôméŵĥéŕé ûñðéŕ ţĥé ţŕàšĥ. ~~~~~~~]"
+
+#: systems/codex.gd:41
 msgid "Somewhere under the trash."
 msgstr "[Šôméŵĥéŕé ûñðéŕ ţĥé ţŕàšĥ. ~~~~~~]"
 
-#: systems/codex.gd:63
+#: systems/codex.gd:64
 msgid "Found on the planet it belongs to."
 msgstr "[Fôûñð ôñ ţĥé þļàñéţ îţ béļôñĝš ţô. ~~~~~~~~~]"
 
-#: systems/codex.gd:200 ui/codex_screen.gd:387
+#: systems/codex.gd:201 ui/codex_screen.gd:387
 msgid "Old Town"
 msgstr "[Ôļð Ţôŵñ ~]"
 
-#: systems/codex.gd:204 ui/codex_screen.gd:387
+#: systems/codex.gd:205 ui/codex_screen.gd:387
 msgid "Wilderness bases"
 msgstr "[Ŵîļðéŕñéšš bàšéš ~~~]"
 
-#: systems/codex.gd:204
+#: systems/codex.gd:205
 msgid " · often %s"
 msgstr " [· ôƒţéñ %s ~]"
 
-#: systems/codex.gd:207 ui/codex_screen.gd:387 data/codex.json:categories[frontiers].name
+#: systems/codex.gd:208 ui/codex_screen.gd:387 data/codex.json:categories[frontiers].name
 msgid "Frontiers"
 msgstr "[Fŕôñţîéŕš ~]"
 
-#: systems/codex.gd:207
+#: systems/codex.gd:208
 msgid " · %s"
 msgstr " [· %s]"
 
-#: systems/codex.gd:209 ui/codex_screen.gd:387
+#: systems/codex.gd:210 ui/codex_screen.gd:387
 msgid "Other worlds"
 msgstr "[Ôţĥéŕ ŵôŕļðš ~]"
 
-#: systems/codex.gd:210 ui/codex_screen.gd:387
+#: systems/codex.gd:211 ui/codex_screen.gd:387
 msgid "Any district"
 msgstr "[Àñý ðîšţŕîçţ ~]"
 
@@ -6991,8 +6995,8 @@ msgid "Every Story"
 msgstr "[Évéŕý Šţôŕý ~]"
 
 #: data/achievements.json:achievements[shard_all].desc
-msgid "Read all eight memory shards."
-msgstr "[Ŕéàð àļļ éîĝĥţ mémôŕý šĥàŕðš. ~~~~~~~]"
+msgid "Read every memory shard."
+msgstr "[Ŕéàð évéŕý mémôŕý šĥàŕð. ~~~~~]"
 
 #: data/achievements.json:achievements[research_1].name data/robot_parts.json:traits[curious].name
 msgid "Curious"
@@ -7997,6 +8001,46 @@ msgstr "[À vôîçémàîļ ƒŕôm à ðàð, ţĥé ñîĝĥţ béƒôŕé ţ
 #: data/codex.json:shards.poster.desc
 msgid "A faded safety poster. The smiling robot on it is waving."
 msgstr "[À ƒàðéð šàƒéţý þôšţéŕ. Ţĥé šmîļîñĝ ŕôbôţ ôñ îţ îš ŵàvîñĝ. ~~~~~~~~~~~~~~~~~]"
+
+#: data/codex.json:shards.beans_note.desc
+msgid "A neighbour's note about runner beans, left on a step at Landing Yard."
+msgstr "[À ñéîĝĥbôûŕ'š ñôţé àbôûţ ŕûññéŕ béàñš, ļéƒţ ôñ à šţéþ àţ Ļàñðîñĝ Ýàŕð. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/codex.json:shards.jam_jar_card.desc
+msgid "A card from the low wall by the Windpump. Ruth sowed too many."
+msgstr "[À çàŕð ƒŕôm ţĥé ļôŵ ŵàļļ bý ţĥé Ŵîñðþûmþ. Ŕûţĥ šôŵéð ţôô màñý. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/codex.json:shards.shift_swap.desc
+msgid "A crane driver needed one Tuesday off. Somebody said yes."
+msgstr "[À çŕàñé ðŕîvéŕ ñééðéð ôñé Ţûéšðàý ôƒƒ. Šômébôðý šàîð ýéš. ~~~~~~~~~~~~~~~~~]"
+
+#: data/codex.json:shards.school_notice.desc
+msgid "A notice for parents on the hill. Nobody took the trumpet."
+msgstr "[À ñôţîçé ƒôŕ þàŕéñţš ôñ ţĥé ĥîļļ. Ñôbôðý ţôôķ ţĥé ţŕûmþéţ. ~~~~~~~~~~~~~~~~~]"
+
+#: data/codex.json:shards.wheel_booth.desc
+msgid "The ticket seller's sign from the Big Wheel's booth."
+msgstr "[Ţĥé ţîçķéţ šéļļéŕ'š šîĝñ ƒŕôm ţĥé Bîĝ Ŵĥééļ'š bôôţĥ. ~~~~~~~~~~~~~~~]"
+
+#: data/codex.json:shards.tea_fund.desc
+msgid "The afternoon shift told the time by the Tall Stack's shadow."
+msgstr "[Ţĥé àƒţéŕñôôñ šĥîƒţ ţôļð ţĥé ţîmé bý ţĥé Ţàļļ Šţàçķ'š šĥàðôŵ. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/codex.json:shards.route_four.desc
+msgid "A bus timetable from stop 11, with a complaint in pencil."
+msgstr "[À bûš ţîméţàbļé ƒŕôm šţôþ 11, ŵîţĥ à çômþļàîñţ îñ þéñçîļ. ~~~~~~~~~~~~~~~~~]"
+
+#: data/codex.json:shards.lost_glove.desc
+msgid "A notice from the flats at Crane Court, about one glove."
+msgstr "[À ñôţîçé ƒŕôm ţĥé ƒļàţš àţ Çŕàñé Çôûŕţ, àbôûţ ôñé ĝļôvé. ~~~~~~~~~~~~~~~~~]"
+
+#: data/codex.json:shards.tank_photo.desc
+msgid "Two children against the height marks on the Hill Tank."
+msgstr "[Ţŵô çĥîļðŕéñ àĝàîñšţ ţĥé ĥéîĝĥţ màŕķš ôñ ţĥé Ĥîļļ Ţàñķ. ~~~~~~~~~~~~~~~~]"
+
+#: data/codex.json:shards.keeper_log.desc
+msgid "Two foggy evenings in the lighthouse keeper's log."
+msgstr "[Ţŵô ƒôĝĝý évéñîñĝš îñ ţĥé ļîĝĥţĥôûšé ķééþéŕ'š ļôĝ. ~~~~~~~~~~~~~~~]"
 
 #: data/codex.json:landmarks.covered_car.name
 msgid "Covered Car"
@@ -13686,7 +13730,8 @@ msgstr "[Mķ ÎV Àûŕôŕà Ŵàŕþ ~~~]"
 msgid "Landing gear, cargo pods and a warp core: instant hops with no recharge. Cargo pods carry 4x, every 30 s."
 msgstr "[Ļàñðîñĝ ĝéàŕ, çàŕĝô þôðš àñð à ŵàŕþ çôŕé: îñšţàñţ ĥôþš ŵîţĥ ñô ŕéçĥàŕĝé. Çàŕĝô þôðš çàŕŕý 4x, évéŕý 30 š. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: data/shards.json:shards[back_soon].kind
+#: data/shards.json:shards[back_soon].kind data/shards.json:shards[jam_jar_card].kind data/shards.json:shards[wheel_booth].kind
+#: data/shards.json:shards[route_four].kind data/shards.json:shards[lost_glove].kind
 msgid "sign"
 msgstr "[šîĝñ ~]"
 
@@ -13738,7 +13783,8 @@ msgstr ""
 "\n"
 "[Béļôŵ, šmàļļéŕ, îñ àñ àðûļţ'š ĥàñðŵŕîţîñĝ:] Éļļîé, àĝé 6. Fôŕ ţĥé ƒŕîðĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: data/shards.json:shards[gardener_list].kind
+#: data/shards.json:shards[gardener_list].kind data/shards.json:shards[beans_note].kind data/shards.json:shards[shift_swap].kind
+#: data/shards.json:shards[tea_fund].kind data/shards.json:shards[tank_photo].kind
 msgid "note"
 msgstr "[ñôţé ~]"
 
@@ -13796,7 +13842,7 @@ msgstr ""
 "\n"
 "Ţĥàñķ ýôû! Àîŕ qûàļîţý ţôðàý: ÞÔÔŔ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: data/shards.json:shards[maint_log].kind
+#: data/shards.json:shards[maint_log].kind data/shards.json:shards[keeper_log].kind
 msgid "log"
 msgstr "[ļôĝ ~]"
 
@@ -13832,7 +13878,7 @@ msgstr ""
 "Ţĥéŕé îš à ƒļôŵéŕ ĝŕôŵîñĝ ţĥŕôûĝĥ ţĥé ĝûţţéŕ àţ ŕôûţé 12, màŕķéŕ 9.\n"
 "Ñôbôðý îš çļéàñîñĝ àŕôûñð îţ. Î ĥôþé ţĥàţ'š àļļ ŕîĝĥţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: data/shards.json:shards[pause_memo].kind
+#: data/shards.json:shards[pause_memo].kind data/shards.json:shards[school_notice].kind
 msgid "memo"
 msgstr "[mémô ~]"
 
@@ -13909,6 +13955,258 @@ msgstr ""
 "ĶÉÉÞ ÝÔÛŔ ŠŢŔÉÉŢŠ ÇĻÉÀÑ. ŢĤÉ ŔÔBÔŢŠ ÇÀÑ'Ţ ÐÔ ÎŢ ÀĻÔÑÉ.\n"
 "\n"
 "(Šôméôñé ĥàš šçŕàţçĥéð ûñðéŕñéàţĥ: \"ţĥéý çàñ îƒ ýôû ļéţ ţĥém\") ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/shards.json:shards[beans_note].title
+msgid "Note left on a doorstep"
+msgstr "[Ñôţé ļéƒţ ôñ à ðôôŕšţéþ ~~~~~]"
+
+#: data/shards.json:shards[beans_note].body
+msgid ""
+"Mrs Hollis,\n"
+"\n"
+"Your runner beans have come over my fence again. I've picked the ones on my side. They're in the bag on your step.\n"
+"\n"
+"Eggs for beans next week? I'll hang them on the orange ladder on my way to early shift.\n"
+"\n"
+"Alf, no. 12"
+msgstr ""
+"[Mŕš Ĥôļļîš,\n"
+"\n"
+"Ýôûŕ ŕûññéŕ béàñš ĥàvé çômé ôvéŕ mý ƒéñçé àĝàîñ. Î'vé þîçķéð ţĥé ôñéš ôñ mý šîðé. Ţĥéý'ŕé îñ ţĥé bàĝ ôñ ýôûŕ šţéþ.\n"
+"\n"
+"Éĝĝš ƒôŕ béàñš ñéxţ ŵééķ? Î'ļļ ĥàñĝ ţĥém ôñ ţĥé ôŕàñĝé ļàððéŕ ôñ mý ŵàý ţô éàŕļý šĥîƒţ.\n"
+"\n"
+"Àļƒ, ñô. 12 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/shards.json:shards[jam_jar_card].title
+msgid "Card propped against a jam jar"
+msgstr "[Çàŕð þŕôþþéð àĝàîñšţ à ĵàm ĵàŕ ~~~~~~~]"
+
+#: data/shards.json:shards[jam_jar_card].body
+msgid ""
+"FREE TO A GOOD HOME\n"
+"\n"
+"Courgette plants, one a jar. I sowed forty. I don't know what I was thinking.\n"
+"\n"
+"Take two. We're on the Cradle list for Thursday and I can't bring them.\n"
+"\n"
+"Jars back to no. 9 please, they're my good ones.\n"
+"\n"
+"Ruth"
+msgstr ""
+"[FŔÉÉ ŢÔ À ĜÔÔÐ ĤÔMÉ\n"
+"\n"
+"Çôûŕĝéţţé þļàñţš, ôñé à ĵàŕ. Î šôŵéð ƒôŕţý. Î ðôñ'ţ ķñôŵ ŵĥàţ Î ŵàš ţĥîñķîñĝ.\n"
+"\n"
+"Ţàķé ţŵô. Ŵé'ŕé ôñ ţĥé Çŕàðļé ļîšţ ƒôŕ Ţĥûŕšðàý àñð Î çàñ'ţ bŕîñĝ ţĥém.\n"
+"\n"
+"Ĵàŕš bàçķ ţô ñô. 9 þļéàšé, ţĥéý'ŕé mý ĝôôð ôñéš.\n"
+"\n"
+"Ŕûţĥ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/shards.json:shards[shift_swap].title
+msgid "Shift swap, pinned up by the crane"
+msgstr "[Šĥîƒţ šŵàþ, þîññéð ûþ bý ţĥé çŕàñé ~~~~~~~~~]"
+
+#: data/shards.json:shards[shift_swap].body
+msgid ""
+"SHIFT SWAP\n"
+"\n"
+"Can anyone take my late on Tuesday? It's Nell's school concert and I promised her I'd be there this time.\n"
+"\n"
+"I'll do your Saturday early and chalk your plates for a week.\n"
+"\n"
+"Hollis, crane crew B\n"
+"\n"
+"[Underneath, in different pen:] Done. You owe me a bacon roll as well. Kev"
+msgstr ""
+"[ŠĤÎFŢ ŠŴÀÞ\n"
+"\n"
+"Çàñ àñýôñé ţàķé mý ļàţé ôñ Ţûéšðàý? Îţ'š Ñéļļ'š šçĥôôļ çôñçéŕţ àñð Î þŕômîšéð ĥéŕ Î'ð bé ţĥéŕé ţĥîš ţîmé.\n"
+"\n"
+"Î'ļļ ðô ýôûŕ Šàţûŕðàý éàŕļý àñð çĥàļķ ýôûŕ þļàţéš ƒôŕ à ŵééķ.\n"
+"\n"
+"Ĥôļļîš, çŕàñé çŕéŵ B\n"
+"\n"
+"[Ûñðéŕñéàţĥ, îñ ðîƒƒéŕéñţ þéñ:] Ðôñé. Ýôû ôŵé mé à bàçôñ ŕôļļ àš ŵéļļ. Ķév ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/shards.json:shards[school_notice].title
+msgid "Notice to parents, Heights School"
+msgstr "[Ñôţîçé ţô þàŕéñţš, Ĥéîĝĥţš Šçĥôôļ ~~~~~~~~~]"
+
+#: data/shards.json:shards[school_notice].body
+msgid ""
+"HEIGHTS SCHOOL\n"
+"Notice to parents\n"
+"\n"
+"From Monday the morning announcements go out over the mast, read by Year 6. Please remind your child that half the hill can hear them. No more knock-knock jokes.\n"
+"\n"
+"Lost property: two jumpers, a dinosaur lunch box, one left shoe and a trumpet. Please, somebody, take the trumpet.\n"
+"\n"
+"Mrs Achebe, Head"
+msgstr ""
+"[ĤÉÎĜĤŢŠ ŠÇĤÔÔĻ\n"
+"Ñôţîçé ţô þàŕéñţš\n"
+"\n"
+"Fŕôm Môñðàý ţĥé môŕñîñĝ àññôûñçéméñţš ĝô ôûţ ôvéŕ ţĥé màšţ, ŕéàð bý Ýéàŕ 6. Þļéàšé ŕémîñð ýôûŕ çĥîļð ţĥàţ ĥàļƒ ţĥé ĥîļļ çàñ ĥéàŕ ţĥém. Ñô môŕé ķñôçķ-ķñôçķ ĵôķéš.\n"
+"\n"
+"Ļôšţ þŕôþéŕţý: ţŵô ĵûmþéŕš, à ðîñôšàûŕ ļûñçĥ bôx, ôñé ļéƒţ šĥôé àñð à ţŕûmþéţ. Þļéàšé, šômébôðý, ţàķé ţĥé ţŕûmþéţ.\n"
+"\n"
+"Mŕš Àçĥébé, Ĥéàð ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/shards.json:shards[wheel_booth].title
+msgid "Sign in the Big Wheel's ticket booth"
+msgstr "[Šîĝñ îñ ţĥé Bîĝ Ŵĥééļ'š ţîçķéţ bôôţĥ ~~~~~~~~~~]"
+
+#: data/shards.json:shards[wheel_booth].body
+msgid ""
+"BIG WHEEL\n"
+"Closed until further notice\n"
+"\n"
+"Thank you for forty summers. It was a pleasure taking your tickets.\n"
+"\n"
+"The stool stays with the booth. Yes, Danny, I mean you.\n"
+"\n"
+"Pat"
+msgstr ""
+"[BÎĜ ŴĤÉÉĻ\n"
+"Çļôšéð ûñţîļ ƒûŕţĥéŕ ñôţîçé\n"
+"\n"
+"Ţĥàñķ ýôû ƒôŕ ƒôŕţý šûmméŕš. Îţ ŵàš à þļéàšûŕé ţàķîñĝ ýôûŕ ţîçķéţš.\n"
+"\n"
+"Ţĥé šţôôļ šţàýš ŵîţĥ ţĥé bôôţĥ. Ýéš, Ðàññý, Î méàñ ýôû.\n"
+"\n"
+"Þàţ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/shards.json:shards[tea_fund].title
+msgid "Tea fund, taped to the kettle"
+msgstr "[Ţéà ƒûñð, ţàþéð ţô ţĥé ķéţţļé ~~~~~~~]"
+
+#: data/shards.json:shards[tea_fund].body
+msgid ""
+"TEA FUND\n"
+"\n"
+"Kettle goes on when the stack's shadow reaches the gate. Not before, Graham.\n"
+"\n"
+"Milk money is 2 a week and five of you owe me. You know who you are.\n"
+"\n"
+"Biscuits are for the afternoon shift. Mornings bring your own.\n"
+"\n"
+"Sue"
+msgstr ""
+"[ŢÉÀ FÛÑÐ\n"
+"\n"
+"Ķéţţļé ĝôéš ôñ ŵĥéñ ţĥé šţàçķ'š šĥàðôŵ ŕéàçĥéš ţĥé ĝàţé. Ñôţ béƒôŕé, Ĝŕàĥàm.\n"
+"\n"
+"Mîļķ môñéý îš 2 à ŵééķ àñð ƒîvé ôƒ ýôû ôŵé mé. Ýôû ķñôŵ ŵĥô ýôû àŕé.\n"
+"\n"
+"Bîšçûîţš àŕé ƒôŕ ţĥé àƒţéŕñôôñ šĥîƒţ. Môŕñîñĝš bŕîñĝ ýôûŕ ôŵñ.\n"
+"\n"
+"Šûé ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/shards.json:shards[route_four].title
+msgid "Route 4 timetable, with pencil on it"
+msgstr "[Ŕôûţé 4 ţîméţàbļé, ŵîţĥ þéñçîļ ôñ îţ ~~~~~~~~~~]"
+
+#: data/shards.json:shards[route_four].body
+msgid ""
+"ROUTE 4\n"
+"Landing Yard, Bus Depot, Signal Heights\n"
+"\n"
+"Mon to Fri: 7.10, 7.40 (school run), 8.10, then on the hour\n"
+"Sat: 9.15 and 1.15\n"
+"Sun: no service\n"
+"\n"
+"[In pencil, along the bottom:] The 7.40 has not come at 7.40 once in six years. If Thursday's bus to the launch is late as well, I'm staying put.\n"
+"H. Pruitt, stop 11"
+msgstr ""
+"[ŔÔÛŢÉ 4\n"
+"Ļàñðîñĝ Ýàŕð, Bûš Ðéþôţ, Šîĝñàļ Ĥéîĝĥţš\n"
+"\n"
+"Môñ ţô Fŕî: 7.10, 7.40 (šçĥôôļ ŕûñ), 8.10, ţĥéñ ôñ ţĥé ĥôûŕ\n"
+"Šàţ: 9.15 àñð 1.15\n"
+"Šûñ: ñô šéŕvîçé\n"
+"\n"
+"[Îñ þéñçîļ, àļôñĝ ţĥé bôţţôm:] Ţĥé 7.40 ĥàš ñôţ çômé àţ 7.40 ôñçé îñ šîx ýéàŕš. Îƒ Ţĥûŕšðàý'š bûš ţô ţĥé ļàûñçĥ îš ļàţé àš ŵéļļ, Î'm šţàýîñĝ þûţ.\n"
+"Ĥ. Þŕûîţţ, šţôþ 11 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/shards.json:shards[lost_glove].title
+msgid "Notice by the glove hooks"
+msgstr "[Ñôţîçé bý ţĥé ĝļôvé ĥôôķš ~~~~~~]"
+
+#: data/shards.json:shards[lost_glove].body
+msgid ""
+"LOST\n"
+"\n"
+"One work glove, right hand, brown, RAVI written inside.\n"
+"\n"
+"It was on hook 4 by the door and now it isn't.\n"
+"\n"
+"I've still got the left one. It's not much use on its own.\n"
+"\n"
+"Ravi, flat 2C"
+msgstr ""
+"[ĻÔŠŢ\n"
+"\n"
+"Ôñé ŵôŕķ ĝļôvé, ŕîĝĥţ ĥàñð, bŕôŵñ, ŔÀVÎ ŵŕîţţéñ îñšîðé.\n"
+"\n"
+"Îţ ŵàš ôñ ĥôôķ 4 bý ţĥé ðôôŕ àñð ñôŵ îţ îšñ'ţ.\n"
+"\n"
+"Î'vé šţîļļ ĝôţ ţĥé ļéƒţ ôñé. Îţ'š ñôţ mûçĥ ûšé ôñ îţš ôŵñ.\n"
+"\n"
+"Ŕàvî, ƒļàţ 2Ç ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/shards.json:shards[tank_photo].title
+msgid "Photo, written on the back"
+msgstr "[Þĥôţô, ŵŕîţţéñ ôñ ţĥé bàçķ ~~~~~~]"
+
+#: data/shards.json:shards[tank_photo].body
+msgid ""
+"[A photo of two children standing against the height marks painted on the Hill Tank. On the back, in pen:]\n"
+"\n"
+"Amir and Bea, the day before the Cradle.\n"
+"\n"
+"Amir is on tiptoes again. He says it counts. It doesn't.\n"
+"\n"
+"We'll paint the next marks when we're back.\n"
+"\n"
+"Mum xx"
+msgstr ""
+"[[À þĥôţô ôƒ ţŵô çĥîļðŕéñ šţàñðîñĝ àĝàîñšţ ţĥé ĥéîĝĥţ màŕķš þàîñţéð ôñ ţĥé Ĥîļļ Ţàñķ. Ôñ ţĥé bàçķ, îñ þéñ:]\n"
+"\n"
+"Àmîŕ àñð Béà, ţĥé ðàý béƒôŕé ţĥé Çŕàðļé.\n"
+"\n"
+"Àmîŕ îš ôñ ţîþţôéš àĝàîñ. Ĥé šàýš îţ çôûñţš. Îţ ðôéšñ'ţ.\n"
+"\n"
+"Ŵé'ļļ þàîñţ ţĥé ñéxţ màŕķš ŵĥéñ ŵé'ŕé bàçķ.\n"
+"\n"
+"Mûm xx ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/shards.json:shards[keeper_log].title
+msgid "Keeper's log, Lake Light"
+msgstr "[Ķééþéŕ'š ļôĝ, Ļàķé Ļîĝĥţ ~~~~~]"
+
+#: data/shards.json:shards[keeper_log].body
+msgid ""
+"LAKE LIGHT, KEEPER'S LOG\n"
+"\n"
+"14th. Fog by four. Lit at 4.20. Second lamp at the steps for Mrs Oduya, who walks her dog down here whatever I say.\n"
+"\n"
+"15th. Fog. Lit at 4.10. Nobody came down tonight. They've all gone up to the Cradle.\n"
+"\n"
+"Lit the second lamp anyway.\n"
+"\n"
+"G. Marr"
+msgstr ""
+"[ĻÀĶÉ ĻÎĜĤŢ, ĶÉÉÞÉŔ'Š ĻÔĜ\n"
+"\n"
+"14ţĥ. Fôĝ bý ƒôûŕ. Ļîţ àţ 4.20. Šéçôñð ļàmþ àţ ţĥé šţéþš ƒôŕ Mŕš Ôðûýà, ŵĥô ŵàļķš ĥéŕ ðôĝ ðôŵñ ĥéŕé ŵĥàţévéŕ Î šàý.\n"
+"\n"
+"15ţĥ. Fôĝ. Ļîţ àţ 4.10. Ñôbôðý çàmé ðôŵñ ţôñîĝĥţ. Ţĥéý'vé àļļ ĝôñé ûþ ţô ţĥé Çŕàðļé.\n"
+"\n"
+"Ļîţ ţĥé šéçôñð ļàmþ àñýŵàý.\n"
+"\n"
+"Ĝ. Màŕŕ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/ship_style.json:paints[midnight].name data/style_parts.json:swatches[midnight].name
 msgid "Midnight"

@@ -2161,7 +2161,7 @@ msgstr "Aquí no hay nada que recoger. Camina hasta donde haya más basura."
 msgid "Wake base %d of %d"
 msgstr "Despierta la base %d de %d"
 
-#: story/shards.gd:106
+#: story/shards.gd:170
 msgid "A memory shard lay under the trash."
 msgstr "Había un fragmento de memoria bajo la basura."
 
@@ -2313,39 +2313,43 @@ msgstr "Oleada %d del Arca de Semillas plantada por Verdance. El Cradle suelta u
 msgid "Verdance Bloom: %s. %s"
 msgstr "Floración de Verdance: %s. %s"
 
-#: systems/codex.gd:40
+#: systems/codex.gd:41
+msgid "%s: somewhere under the trash."
+msgstr ""
+
+#: systems/codex.gd:41
 msgid "Somewhere under the trash."
 msgstr "En algún lugar bajo la basura."
 
-#: systems/codex.gd:63
+#: systems/codex.gd:64
 msgid "Found on the planet it belongs to."
 msgstr "Encontrado en el planeta al que pertenece."
 
-#: systems/codex.gd:200 ui/codex_screen.gd:387
+#: systems/codex.gd:201 ui/codex_screen.gd:387
 msgid "Old Town"
 msgstr "Casco Antiguo"
 
-#: systems/codex.gd:204 ui/codex_screen.gd:387
+#: systems/codex.gd:205 ui/codex_screen.gd:387
 msgid "Wilderness bases"
 msgstr "Bases salvajes"
 
-#: systems/codex.gd:204
+#: systems/codex.gd:205
 msgid " · often %s"
 msgstr " · a menudo %s"
 
-#: systems/codex.gd:207 ui/codex_screen.gd:387 data/codex.json:categories[frontiers].name
+#: systems/codex.gd:208 ui/codex_screen.gd:387 data/codex.json:categories[frontiers].name
 msgid "Frontiers"
 msgstr "Fronteras"
 
-#: systems/codex.gd:207
+#: systems/codex.gd:208
 msgid " · %s"
 msgstr " · %s"
 
-#: systems/codex.gd:209 ui/codex_screen.gd:387
+#: systems/codex.gd:210 ui/codex_screen.gd:387
 msgid "Other worlds"
 msgstr "Otros mundos"
 
-#: systems/codex.gd:210 ui/codex_screen.gd:387
+#: systems/codex.gd:211 ui/codex_screen.gd:387
 msgid "Any district"
 msgstr "Cualquier distrito"
 
@@ -6994,8 +6998,8 @@ msgid "Every Story"
 msgstr "Todas las historias"
 
 #: data/achievements.json:achievements[shard_all].desc
-msgid "Read all eight memory shards."
-msgstr "Lee los ocho fragmentos de memoria."
+msgid "Read every memory shard."
+msgstr ""
 
 #: data/achievements.json:achievements[research_1].name data/robot_parts.json:traits[curious].name
 msgid "Curious"
@@ -8000,6 +8004,46 @@ msgstr "Un mensaje de voz de un padre, la noche antes de que la ciudad se marcha
 #: data/codex.json:shards.poster.desc
 msgid "A faded safety poster. The smiling robot on it is waving."
 msgstr "Un cartel de seguridad desteñido. El robot sonriente del cartel saluda."
+
+#: data/codex.json:shards.beans_note.desc
+msgid "A neighbour's note about runner beans, left on a step at Landing Yard."
+msgstr ""
+
+#: data/codex.json:shards.jam_jar_card.desc
+msgid "A card from the low wall by the Windpump. Ruth sowed too many."
+msgstr ""
+
+#: data/codex.json:shards.shift_swap.desc
+msgid "A crane driver needed one Tuesday off. Somebody said yes."
+msgstr ""
+
+#: data/codex.json:shards.school_notice.desc
+msgid "A notice for parents on the hill. Nobody took the trumpet."
+msgstr ""
+
+#: data/codex.json:shards.wheel_booth.desc
+msgid "The ticket seller's sign from the Big Wheel's booth."
+msgstr ""
+
+#: data/codex.json:shards.tea_fund.desc
+msgid "The afternoon shift told the time by the Tall Stack's shadow."
+msgstr ""
+
+#: data/codex.json:shards.route_four.desc
+msgid "A bus timetable from stop 11, with a complaint in pencil."
+msgstr ""
+
+#: data/codex.json:shards.lost_glove.desc
+msgid "A notice from the flats at Crane Court, about one glove."
+msgstr ""
+
+#: data/codex.json:shards.tank_photo.desc
+msgid "Two children against the height marks on the Hill Tank."
+msgstr ""
+
+#: data/codex.json:shards.keeper_log.desc
+msgid "Two foggy evenings in the lighthouse keeper's log."
+msgstr ""
 
 #: data/codex.json:landmarks.covered_car.name
 msgid "Covered Car"
@@ -13689,7 +13733,8 @@ msgstr "Mk IV Aurora Warp"
 msgid "Landing gear, cargo pods and a warp core: instant hops with no recharge. Cargo pods carry 4x, every 30 s."
 msgstr "Tren de aterrizaje, cápsulas de carga y un núcleo warp: saltos instantáneos sin recarga. Las cápsulas de carga llevan 4x, cada 30 s."
 
-#: data/shards.json:shards[back_soon].kind
+#: data/shards.json:shards[back_soon].kind data/shards.json:shards[jam_jar_card].kind data/shards.json:shards[wheel_booth].kind
+#: data/shards.json:shards[route_four].kind data/shards.json:shards[lost_glove].kind
 msgid "sign"
 msgstr "cartel"
 
@@ -13741,7 +13786,8 @@ msgstr ""
 "\n"
 "[Debajo, más pequeño, con letra de adulto:] Ellie, 6 años. Para la nevera."
 
-#: data/shards.json:shards[gardener_list].kind
+#: data/shards.json:shards[gardener_list].kind data/shards.json:shards[beans_note].kind data/shards.json:shards[shift_swap].kind
+#: data/shards.json:shards[tea_fund].kind data/shards.json:shards[tank_photo].kind
 msgid "note"
 msgstr "nota"
 
@@ -13799,7 +13845,7 @@ msgstr ""
 "\n"
 "¡Gracias! Calidad del aire hoy: MALA"
 
-#: data/shards.json:shards[maint_log].kind
+#: data/shards.json:shards[maint_log].kind data/shards.json:shards[keeper_log].kind
 msgid "log"
 msgstr "registro"
 
@@ -13835,7 +13881,7 @@ msgstr ""
 "Hay una flor creciendo por la alcantarilla en la ruta 12, marca 9.\n"
 "Nadie limpia a su alrededor. Espero que no pase nada."
 
-#: data/shards.json:shards[pause_memo].kind
+#: data/shards.json:shards[pause_memo].kind data/shards.json:shards[school_notice].kind
 msgid "memo"
 msgstr "memorándum"
 
@@ -13912,6 +13958,172 @@ msgstr ""
 "MANTÉN TUS CALLES LIMPIAS. LOS ROBOTS NO PUEDEN SOLOS.\n"
 "\n"
 "(Alguien ha rayado debajo: «sí pueden, si les dejáis»)"
+
+#: data/shards.json:shards[beans_note].title
+msgid "Note left on a doorstep"
+msgstr ""
+
+#: data/shards.json:shards[beans_note].body
+msgid ""
+"Mrs Hollis,\n"
+"\n"
+"Your runner beans have come over my fence again. I've picked the ones on my side. They're in the bag on your step.\n"
+"\n"
+"Eggs for beans next week? I'll hang them on the orange ladder on my way to early shift.\n"
+"\n"
+"Alf, no. 12"
+msgstr ""
+
+#: data/shards.json:shards[jam_jar_card].title
+msgid "Card propped against a jam jar"
+msgstr ""
+
+#: data/shards.json:shards[jam_jar_card].body
+msgid ""
+"FREE TO A GOOD HOME\n"
+"\n"
+"Courgette plants, one a jar. I sowed forty. I don't know what I was thinking.\n"
+"\n"
+"Take two. We're on the Cradle list for Thursday and I can't bring them.\n"
+"\n"
+"Jars back to no. 9 please, they're my good ones.\n"
+"\n"
+"Ruth"
+msgstr ""
+
+#: data/shards.json:shards[shift_swap].title
+msgid "Shift swap, pinned up by the crane"
+msgstr ""
+
+#: data/shards.json:shards[shift_swap].body
+msgid ""
+"SHIFT SWAP\n"
+"\n"
+"Can anyone take my late on Tuesday? It's Nell's school concert and I promised her I'd be there this time.\n"
+"\n"
+"I'll do your Saturday early and chalk your plates for a week.\n"
+"\n"
+"Hollis, crane crew B\n"
+"\n"
+"[Underneath, in different pen:] Done. You owe me a bacon roll as well. Kev"
+msgstr ""
+
+#: data/shards.json:shards[school_notice].title
+msgid "Notice to parents, Heights School"
+msgstr ""
+
+#: data/shards.json:shards[school_notice].body
+msgid ""
+"HEIGHTS SCHOOL\n"
+"Notice to parents\n"
+"\n"
+"From Monday the morning announcements go out over the mast, read by Year 6. Please remind your child that half the hill can hear them. No more knock-knock jokes.\n"
+"\n"
+"Lost property: two jumpers, a dinosaur lunch box, one left shoe and a trumpet. Please, somebody, take the trumpet.\n"
+"\n"
+"Mrs Achebe, Head"
+msgstr ""
+
+#: data/shards.json:shards[wheel_booth].title
+msgid "Sign in the Big Wheel's ticket booth"
+msgstr ""
+
+#: data/shards.json:shards[wheel_booth].body
+msgid ""
+"BIG WHEEL\n"
+"Closed until further notice\n"
+"\n"
+"Thank you for forty summers. It was a pleasure taking your tickets.\n"
+"\n"
+"The stool stays with the booth. Yes, Danny, I mean you.\n"
+"\n"
+"Pat"
+msgstr ""
+
+#: data/shards.json:shards[tea_fund].title
+msgid "Tea fund, taped to the kettle"
+msgstr ""
+
+#: data/shards.json:shards[tea_fund].body
+msgid ""
+"TEA FUND\n"
+"\n"
+"Kettle goes on when the stack's shadow reaches the gate. Not before, Graham.\n"
+"\n"
+"Milk money is 2 a week and five of you owe me. You know who you are.\n"
+"\n"
+"Biscuits are for the afternoon shift. Mornings bring your own.\n"
+"\n"
+"Sue"
+msgstr ""
+
+#: data/shards.json:shards[route_four].title
+msgid "Route 4 timetable, with pencil on it"
+msgstr ""
+
+#: data/shards.json:shards[route_four].body
+msgid ""
+"ROUTE 4\n"
+"Landing Yard, Bus Depot, Signal Heights\n"
+"\n"
+"Mon to Fri: 7.10, 7.40 (school run), 8.10, then on the hour\n"
+"Sat: 9.15 and 1.15\n"
+"Sun: no service\n"
+"\n"
+"[In pencil, along the bottom:] The 7.40 has not come at 7.40 once in six years. If Thursday's bus to the launch is late as well, I'm staying put.\n"
+"H. Pruitt, stop 11"
+msgstr ""
+
+#: data/shards.json:shards[lost_glove].title
+msgid "Notice by the glove hooks"
+msgstr ""
+
+#: data/shards.json:shards[lost_glove].body
+msgid ""
+"LOST\n"
+"\n"
+"One work glove, right hand, brown, RAVI written inside.\n"
+"\n"
+"It was on hook 4 by the door and now it isn't.\n"
+"\n"
+"I've still got the left one. It's not much use on its own.\n"
+"\n"
+"Ravi, flat 2C"
+msgstr ""
+
+#: data/shards.json:shards[tank_photo].title
+msgid "Photo, written on the back"
+msgstr ""
+
+#: data/shards.json:shards[tank_photo].body
+msgid ""
+"[A photo of two children standing against the height marks painted on the Hill Tank. On the back, in pen:]\n"
+"\n"
+"Amir and Bea, the day before the Cradle.\n"
+"\n"
+"Amir is on tiptoes again. He says it counts. It doesn't.\n"
+"\n"
+"We'll paint the next marks when we're back.\n"
+"\n"
+"Mum xx"
+msgstr ""
+
+#: data/shards.json:shards[keeper_log].title
+msgid "Keeper's log, Lake Light"
+msgstr ""
+
+#: data/shards.json:shards[keeper_log].body
+msgid ""
+"LAKE LIGHT, KEEPER'S LOG\n"
+"\n"
+"14th. Fog by four. Lit at 4.20. Second lamp at the steps for Mrs Oduya, who walks her dog down here whatever I say.\n"
+"\n"
+"15th. Fog. Lit at 4.10. Nobody came down tonight. They've all gone up to the Cradle.\n"
+"\n"
+"Lit the second lamp anyway.\n"
+"\n"
+"G. Marr"
+msgstr ""
 
 #: data/ship_style.json:paints[midnight].name data/style_parts.json:swatches[midnight].name
 msgid "Midnight"
@@ -16445,6 +16657,9 @@ msgstr "Ese pórtico desguazó la flota minera cuando se acabó el dinero. El ar
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Un mundo de óxido, verde. Las viejas grúas tienen flores a sus pies. Las cuentas están cerradas, {name}. Las hemos cuadrado."
+
+#~ msgid "Read all eight memory shards."
+#~ msgstr "Lee los ocho fragmentos de memoria."
 
 #~ msgid "Fuel and power are full. Build the Homeward rocket on Verdance and fly home."
 #~ msgstr "El combustible y la energía están llenos. Construye el cohete del Regreso en Verdance y vuelve a casa."
