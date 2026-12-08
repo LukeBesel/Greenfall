@@ -722,27 +722,27 @@ msgstr "地标"
 msgid "Everything sells for x%s now."
 msgstr "现在所有东西的售价 x%s。"
 
-#: planet/sites/hub_plan.gd:331
+#: planet/sites/hub_plan.gd:342
 msgid "Signal: %d of %d bases"
 msgstr "信号：%d / %d 座基地"
 
-#: planet/sites/hub_plan.gd:353
+#: planet/sites/hub_plan.gd:364
 msgid "+%s Cubes"
 msgstr "+%s 方块"
 
-#: planet/sites/hub_plan.gd:355
+#: planet/sites/hub_plan.gd:366
 msgid "+%d Parts"
 msgstr "+%d 零件"
 
-#: planet/sites/hub_plan.gd:357
+#: planet/sites/hub_plan.gd:368
 msgid "+%d Seeds"
 msgstr "+%d 种子"
 
-#: planet/sites/hub_plan.gd:361
+#: planet/sites/hub_plan.gd:372
 msgid "New: %s"
 msgstr "新获得：%s"
 
-#: planet/sites/hub_plan.gd:365
+#: planet/sites/hub_plan.gd:376
 msgid "New Lumi design: %s"
 msgstr "新的 Lumi 外观：%s"
 
@@ -2299,11 +2299,11 @@ msgstr "已解锁 %d 个成就。在图鉴（{open_codex}）里查看。"
 msgid "Achievement: %s. %s"
 msgstr "成就：%s。%s"
 
-#: systems/achievements.gd:183
+#: systems/achievements.gd:185
 msgid "Codex: %d new entries."
 msgstr "图鉴：%d 条新条目。"
 
-#: systems/achievements.gd:186
+#: systems/achievements.gd:188
 msgid "Codex entry: %s"
 msgstr "图鉴条目：%s"
 
@@ -9931,8 +9931,8 @@ msgid "Supply Drop"
 msgstr "补给空投"
 
 #: data/events.json:events[supply_drop].toast
-msgid "Supply Drop! A crate landed %s of you. Clear the junk around it."
-msgstr "空投！一个箱子落在你的%s边。清掉它周围的垃圾。"
+msgid "A supply crate came down %s of you. Clear the junk around it."
+msgstr "补给箱落在你的%s。清掉周围的垃圾。"
 
 #: data/events.json:events[supply_drop].hud
 msgid "Clear the junk around the crate"
@@ -9943,8 +9943,8 @@ msgid "Rain Shower"
 msgstr "阵雨"
 
 #: data/events.json:events[rain_shower].toast
-msgid "Rain! The clean ground greens faster while it lasts."
-msgstr "下雨了！雨下着的时候，干净的土地变绿更快。"
+msgid "Rain. The clean ground greens faster while it lasts."
+msgstr ""
 
 #: data/events.json:events[rain_shower].hud
 msgid "Clean ground greens faster in the rain"
@@ -9967,8 +9967,8 @@ msgid "Wildlife Visit"
 msgstr "野生动物来访"
 
 #: data/events.json:events[wildlife_visit].toast
-msgid "A visitor %s of you! Sneak up, press {interact} for a photo."
-msgstr "你%s边来了个访客！悄悄靠近，按 {interact} 拍照。"
+msgid "A visitor %s of you. Come close quietly and press {interact} for a photo."
+msgstr "你的%s来了位访客。悄悄靠近，按{interact}拍照。"
 
 #: data/events.json:events[wildlife_visit].hud
 msgid "Find the visitor and press {interact} for a photo"
@@ -9979,8 +9979,8 @@ msgid "Rare Part Signal"
 msgstr "稀有零件信号"
 
 #: data/events.json:events[rare_part_signal].toast
-msgid "Rare Part Signal %s of you! Follow the violet beam."
-msgstr "你%s边有稀有零件信号！跟着紫色光束走。"
+msgid "A rare part signal %s of you. Follow the violet beam."
+msgstr "你的%s有稀有零件信号。跟着紫色光束走。"
 
 #: data/events.json:events[rare_part_signal].hud
 msgid "Dig up the part under the violet beam"
@@ -16384,6 +16384,24 @@ msgstr "资金耗尽时，那座龙门吊把采矿船队拆成了废铁。方舟
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了，{name}。我们把它平了。"
 
+#~ msgid "Rocket piece: %s"
+#~ msgstr "火箭部件：%s"
+
+#~ msgid "Salvage Surge"
+#~ msgstr "回收热潮"
+
+#~ msgid "Good salvage %s of you. The glowing hex pays 3x cubes for a while."
+#~ msgstr "你的%s有好废料。发光的六边格暂时给3倍方块。"
+
+#~ msgid "Junk from the glowing hex is worth 3x"
+#~ msgstr "发光六角格的废料价值 3 倍"
+
+#~ msgid "Rain! The clean ground greens faster while it lasts."
+#~ msgstr "下雨了！雨下着的时候，干净的土地变绿更快。"
+
+#~ msgid "Rain. Your plants stay watered while it lasts."
+#~ msgstr "下雨了。雨停之前，植物不用浇水。"
+
 #~ msgid "Objective complete  ·  %s"
 #~ msgstr "目标完成  ·  %s"
 
@@ -16417,14 +16435,8 @@ msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了
 #~ msgid "Salvage Surges"
 #~ msgstr "回收热潮"
 
-#~ msgid "Salvage Surge"
-#~ msgstr "回收热潮"
-
 #~ msgid "Salvage Surge! A glowing hex %s of you: 3x cubes."
 #~ msgstr "打捞热潮！你%s边有个发光的六角格：方块 3 倍。"
-
-#~ msgid "Junk from the glowing hex is worth 3x"
-#~ msgstr "发光六角格的废料价值 3 倍"
 
 #~ msgid "Fell out of a surge hex, still warm. Fits nothing. Worth everything."
 #~ msgstr "从热潮六角格里掉出来的，还热乎着。哪儿都装不上。却价值连城。"
@@ -16503,9 +16515,6 @@ msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了
 
 #~ msgid "Every patch you grow down there is one more bed like these. You're not lost, Lumi. You're replanting."
 #~ msgstr "你在下面种出的每一小片，都是又一块这样的苗床。你没有迷路，Lumi。你在重新播种。"
-
-#~ msgid "Rocket piece: %s"
-#~ msgstr "火箭部件：%s"
 
 #~ msgid "Each profile has its own planets and progress. Settings are shared."
 #~ msgstr "每个存档都有自己的星球和进度。设置是共用的。"

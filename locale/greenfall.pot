@@ -721,27 +721,27 @@ msgstr ""
 msgid "Everything sells for x%s now."
 msgstr ""
 
-#: planet/sites/hub_plan.gd:331
+#: planet/sites/hub_plan.gd:342
 msgid "Signal: %d of %d bases"
 msgstr ""
 
-#: planet/sites/hub_plan.gd:353
+#: planet/sites/hub_plan.gd:364
 msgid "+%s Cubes"
 msgstr ""
 
-#: planet/sites/hub_plan.gd:355
+#: planet/sites/hub_plan.gd:366
 msgid "+%d Parts"
 msgstr ""
 
-#: planet/sites/hub_plan.gd:357
+#: planet/sites/hub_plan.gd:368
 msgid "+%d Seeds"
 msgstr ""
 
-#: planet/sites/hub_plan.gd:361
+#: planet/sites/hub_plan.gd:372
 msgid "New: %s"
 msgstr ""
 
-#: planet/sites/hub_plan.gd:365
+#: planet/sites/hub_plan.gd:376
 msgid "New Lumi design: %s"
 msgstr ""
 
@@ -2291,11 +2291,11 @@ msgstr ""
 msgid "Achievement: %s. %s"
 msgstr ""
 
-#: systems/achievements.gd:183
+#: systems/achievements.gd:185
 msgid "Codex: %d new entries."
 msgstr ""
 
-#: systems/achievements.gd:186
+#: systems/achievements.gd:188
 msgid "Codex entry: %s"
 msgstr ""
 
@@ -9842,7 +9842,7 @@ msgid "Supply Drop"
 msgstr ""
 
 #: data/events.json:events[supply_drop].toast
-msgid "Supply Drop! A crate landed %s of you. Clear the junk around it."
+msgid "A supply crate came down %s of you. Clear the junk around it."
 msgstr ""
 
 #: data/events.json:events[supply_drop].hud
@@ -9854,7 +9854,7 @@ msgid "Rain Shower"
 msgstr ""
 
 #: data/events.json:events[rain_shower].toast
-msgid "Rain! The clean ground greens faster while it lasts."
+msgid "Rain. The clean ground greens faster while it lasts."
 msgstr ""
 
 #: data/events.json:events[rain_shower].hud
@@ -9878,7 +9878,7 @@ msgid "Wildlife Visit"
 msgstr ""
 
 #: data/events.json:events[wildlife_visit].toast
-msgid "A visitor %s of you! Sneak up, press {interact} for a photo."
+msgid "A visitor %s of you. Come close quietly and press {interact} for a photo."
 msgstr ""
 
 #: data/events.json:events[wildlife_visit].hud
@@ -9890,7 +9890,7 @@ msgid "Rare Part Signal"
 msgstr ""
 
 #: data/events.json:events[rare_part_signal].toast
-msgid "Rare Part Signal %s of you! Follow the violet beam."
+msgid "A rare part signal %s of you. Follow the violet beam."
 msgstr ""
 
 #: data/events.json:events[rare_part_signal].hud

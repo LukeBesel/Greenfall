@@ -719,27 +719,27 @@ msgstr "[ļàñðmàŕķ ~]"
 msgid "Everything sells for x%s now."
 msgstr "[Évéŕýţĥîñĝ šéļļš ƒôŕ x%s ñôŵ. ~~~~~~~]"
 
-#: planet/sites/hub_plan.gd:331
+#: planet/sites/hub_plan.gd:342
 msgid "Signal: %d of %d bases"
 msgstr "[Šîĝñàļ: %d ôƒ %d bàšéš ~~~~~]"
 
-#: planet/sites/hub_plan.gd:353
+#: planet/sites/hub_plan.gd:364
 msgid "+%s Cubes"
 msgstr "[+%s Çûbéš ~]"
 
-#: planet/sites/hub_plan.gd:355
+#: planet/sites/hub_plan.gd:366
 msgid "+%d Parts"
 msgstr "[+%d Þàŕţš ~]"
 
-#: planet/sites/hub_plan.gd:357
+#: planet/sites/hub_plan.gd:368
 msgid "+%d Seeds"
 msgstr "[+%d Šééðš ~]"
 
-#: planet/sites/hub_plan.gd:361
+#: planet/sites/hub_plan.gd:372
 msgid "New: %s"
 msgstr "[Ñéŵ: %s ~]"
 
-#: planet/sites/hub_plan.gd:365
+#: planet/sites/hub_plan.gd:376
 msgid "New Lumi design: %s"
 msgstr "[Ñéŵ Ļûmî ðéšîĝñ: %s ~~~~]"
 
@@ -2302,11 +2302,11 @@ msgstr "[%d àçĥîévéméñţš ûñļôçķéð. Šéé ţĥém îñ ţĥé 
 msgid "Achievement: %s. %s"
 msgstr "[Àçĥîévéméñţ: %s. %s ~~~~]"
 
-#: systems/achievements.gd:183
+#: systems/achievements.gd:185
 msgid "Codex: %d new entries."
 msgstr "[Çôðéx: %d ñéŵ éñţŕîéš. ~~~~~]"
 
-#: systems/achievements.gd:186
+#: systems/achievements.gd:188
 msgid "Codex entry: %s"
 msgstr "[Çôðéx éñţŕý: %s ~~]"
 
@@ -9945,8 +9945,8 @@ msgid "Supply Drop"
 msgstr "[Šûþþļý Ðŕôþ ~]"
 
 #: data/events.json:events[supply_drop].toast
-msgid "Supply Drop! A crate landed %s of you. Clear the junk around it."
-msgstr "[Šûþþļý Ðŕôþ! À çŕàţé ļàñðéð %s ôƒ ýôû. Çļéàŕ ţĥé ĵûñķ àŕôûñð îţ. ~~~~~~~~~~~~~~~~~~~]"
+msgid "A supply crate came down %s of you. Clear the junk around it."
+msgstr "[À šûþþļý çŕàţé çàmé ðôŵñ %s ôƒ ýôû. Çļéàŕ ţĥé ĵûñķ àŕôûñð îţ. ~~~~~~~~~~~~~~~~~~]"
 
 #: data/events.json:events[supply_drop].hud
 msgid "Clear the junk around the crate"
@@ -9957,8 +9957,8 @@ msgid "Rain Shower"
 msgstr "[Ŕàîñ Šĥôŵéŕ ~]"
 
 #: data/events.json:events[rain_shower].toast
-msgid "Rain! The clean ground greens faster while it lasts."
-msgstr "[Ŕàîñ! Ţĥé çļéàñ ĝŕôûñð ĝŕééñš ƒàšţéŕ ŵĥîļé îţ ļàšţš. ~~~~~~~~~~~~~~~]"
+msgid "Rain. The clean ground greens faster while it lasts."
+msgstr "[Ŕàîñ. Ţĥé çļéàñ ĝŕôûñð ĝŕééñš ƒàšţéŕ ŵĥîļé îţ ļàšţš. ~~~~~~~~~~~~~~~]"
 
 #: data/events.json:events[rain_shower].hud
 msgid "Clean ground greens faster in the rain"
@@ -9981,8 +9981,8 @@ msgid "Wildlife Visit"
 msgstr "[Ŵîļðļîƒé Vîšîţ ~~]"
 
 #: data/events.json:events[wildlife_visit].toast
-msgid "A visitor %s of you! Sneak up, press {interact} for a photo."
-msgstr "[À vîšîţôŕ %s ôƒ ýôû! Šñéàķ ûþ, þŕéšš {interact} ƒôŕ à þĥôţô. ~~~~~~~~~~~~~~~~~~]"
+msgid "A visitor %s of you. Come close quietly and press {interact} for a photo."
+msgstr "[À vîšîţôŕ %s ôƒ ýôû. Çômé çļôšé qûîéţļý àñð þŕéšš {interact} ƒôŕ à þĥôţô. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/events.json:events[wildlife_visit].hud
 msgid "Find the visitor and press {interact} for a photo"
@@ -9993,8 +9993,8 @@ msgid "Rare Part Signal"
 msgstr "[Ŕàŕé Þàŕţ Šîĝñàļ ~~~]"
 
 #: data/events.json:events[rare_part_signal].toast
-msgid "Rare Part Signal %s of you! Follow the violet beam."
-msgstr "[Ŕàŕé Þàŕţ Šîĝñàļ %s ôƒ ýôû! Fôļļôŵ ţĥé vîôļéţ béàm. ~~~~~~~~~~~~~~~]"
+msgid "A rare part signal %s of you. Follow the violet beam."
+msgstr "[À ŕàŕé þàŕţ šîĝñàļ %s ôƒ ýôû. Fôļļôŵ ţĥé vîôļéţ béàm. ~~~~~~~~~~~~~~~~]"
 
 #: data/events.json:events[rare_part_signal].hud
 msgid "Dig up the part under the violet beam"

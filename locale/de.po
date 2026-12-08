@@ -722,27 +722,27 @@ msgstr "Wahrzeichen"
 msgid "Everything sells for x%s now."
 msgstr "Alles verkauft sich jetzt für x%s."
 
-#: planet/sites/hub_plan.gd:331
+#: planet/sites/hub_plan.gd:342
 msgid "Signal: %d of %d bases"
 msgstr "Signal: %d von %d Basen"
 
-#: planet/sites/hub_plan.gd:353
+#: planet/sites/hub_plan.gd:364
 msgid "+%s Cubes"
 msgstr "+%s Würfel"
 
-#: planet/sites/hub_plan.gd:355
+#: planet/sites/hub_plan.gd:366
 msgid "+%d Parts"
 msgstr "+%d Teile"
 
-#: planet/sites/hub_plan.gd:357
+#: planet/sites/hub_plan.gd:368
 msgid "+%d Seeds"
 msgstr "+%d Samen"
 
-#: planet/sites/hub_plan.gd:361
+#: planet/sites/hub_plan.gd:372
 msgid "New: %s"
 msgstr "Neu: %s"
 
-#: planet/sites/hub_plan.gd:365
+#: planet/sites/hub_plan.gd:376
 msgid "New Lumi design: %s"
 msgstr "Neues Lumi-Design: %s"
 
@@ -2305,11 +2305,11 @@ msgstr "%d Erfolge freigeschaltet. Sieh sie dir im Kodex an ({open_codex})."
 msgid "Achievement: %s. %s"
 msgstr "Erfolg: %s. %s"
 
-#: systems/achievements.gd:183
+#: systems/achievements.gd:185
 msgid "Codex: %d new entries."
 msgstr "Kodex: %d neue Einträge."
 
-#: systems/achievements.gd:186
+#: systems/achievements.gd:188
 msgid "Codex entry: %s"
 msgstr "Kodex-Eintrag: %s"
 
@@ -9948,8 +9948,8 @@ msgid "Supply Drop"
 msgstr "Versorgungsabwurf"
 
 #: data/events.json:events[supply_drop].toast
-msgid "Supply Drop! A crate landed %s of you. Clear the junk around it."
-msgstr "Nachschub! Eine Kiste ist %s von dir gelandet. Räum den Müll drumherum weg."
+msgid "A supply crate came down %s of you. Clear the junk around it."
+msgstr "Eine Versorgungskiste ist %s von dir gelandet. Räum den Schrott drumherum weg."
 
 #: data/events.json:events[supply_drop].hud
 msgid "Clear the junk around the crate"
@@ -9960,8 +9960,8 @@ msgid "Rain Shower"
 msgstr "Regenschauer"
 
 #: data/events.json:events[rain_shower].toast
-msgid "Rain! The clean ground greens faster while it lasts."
-msgstr "Regen! Solange er dauert, wird sauberer Boden schneller grün."
+msgid "Rain. The clean ground greens faster while it lasts."
+msgstr ""
 
 #: data/events.json:events[rain_shower].hud
 msgid "Clean ground greens faster in the rain"
@@ -9984,8 +9984,8 @@ msgid "Wildlife Visit"
 msgstr "Tierbesuch"
 
 #: data/events.json:events[wildlife_visit].toast
-msgid "A visitor %s of you! Sneak up, press {interact} for a photo."
-msgstr "Ein Besucher %s von dir! Schleich dich an, drück {interact} für ein Foto."
+msgid "A visitor %s of you. Come close quietly and press {interact} for a photo."
+msgstr "Ein Besucher %s von dir. Schleich dich an und drück {interact} für ein Foto."
 
 #: data/events.json:events[wildlife_visit].hud
 msgid "Find the visitor and press {interact} for a photo"
@@ -9996,8 +9996,8 @@ msgid "Rare Part Signal"
 msgstr "Seltenes Teilesignal"
 
 #: data/events.json:events[rare_part_signal].toast
-msgid "Rare Part Signal %s of you! Follow the violet beam."
-msgstr "Seltenes Teil %s von dir! Folge dem violetten Strahl."
+msgid "A rare part signal %s of you. Follow the violet beam."
+msgstr "Ein Signal für ein seltenes Teil %s von dir. Folge dem violetten Strahl."
 
 #: data/events.json:events[rare_part_signal].hud
 msgid "Dig up the part under the violet beam"
@@ -16401,6 +16401,24 @@ msgstr "Dieser Portalkran verschrottete die Bergbauflotte, als das Geld ausging.
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Eine Rostwelt, grün. Die alten Kräne haben Blumen zu ihren Füßen. Die Bücher sind geschlossen, {name}. Wir haben sie ausgeglichen."
 
+#~ msgid "Rocket piece: %s"
+#~ msgstr "Raketenteil: %s"
+
+#~ msgid "Salvage Surge"
+#~ msgstr "Bergungsschub"
+
+#~ msgid "Good salvage %s of you. The glowing hex pays 3x cubes for a while."
+#~ msgstr "Gute Bergung %s von dir. Das leuchtende Hexfeld bringt eine Weile 3x Würfel."
+
+#~ msgid "Junk from the glowing hex is worth 3x"
+#~ msgstr "Schrott vom leuchtenden Hexfeld ist das 3-Fache wert"
+
+#~ msgid "Rain! The clean ground greens faster while it lasts."
+#~ msgstr "Regen! Solange er dauert, wird sauberer Boden schneller grün."
+
+#~ msgid "Rain. Your plants stay watered while it lasts."
+#~ msgstr "Regen. Deine Pflanzen bleiben gegossen, solange er fällt."
+
 #~ msgid "Objective complete  ·  %s"
 #~ msgstr "Ziel erreicht  ·  %s"
 
@@ -16434,14 +16452,8 @@ msgstr "Eine Rostwelt, grün. Die alten Kräne haben Blumen zu ihren Füßen. Di
 #~ msgid "Salvage Surges"
 #~ msgstr "Bergungsschübe"
 
-#~ msgid "Salvage Surge"
-#~ msgstr "Bergungsschub"
-
 #~ msgid "Salvage Surge! A glowing hex %s of you: 3x cubes."
 #~ msgstr "Bergungsschub! Ein leuchtendes Hexfeld %s von dir: 3x Würfel."
-
-#~ msgid "Junk from the glowing hex is worth 3x"
-#~ msgstr "Schrott vom leuchtenden Hexfeld ist das 3-Fache wert"
 
 #~ msgid "Fell out of a surge hex, still warm. Fits nothing. Worth everything."
 #~ msgstr "Aus einem Schub-Hexfeld gefallen, noch warm. Passt nirgends. Ist alles wert."
@@ -16520,9 +16532,6 @@ msgstr "Eine Rostwelt, grün. Die alten Kräne haben Blumen zu ihren Füßen. Di
 
 #~ msgid "Every patch you grow down there is one more bed like these. You're not lost, Lumi. You're replanting."
 #~ msgstr "Jedes Fleckchen, das du da unten wachsen lässt, ist ein Beet mehr wie diese. Du bist nicht verloren, Lumi. Du pflanzt neu."
-
-#~ msgid "Rocket piece: %s"
-#~ msgstr "Raketenteil: %s"
 
 #~ msgid "Each profile has its own planets and progress. Settings are shared."
 #~ msgstr "Jedes Profil hat eigene Planeten und eigenen Fortschritt. Einstellungen gelten für alle."

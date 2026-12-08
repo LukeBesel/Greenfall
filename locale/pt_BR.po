@@ -722,27 +722,27 @@ msgstr "marco"
 msgid "Everything sells for x%s now."
 msgstr "Agora tudo vende por x%s."
 
-#: planet/sites/hub_plan.gd:331
+#: planet/sites/hub_plan.gd:342
 msgid "Signal: %d of %d bases"
 msgstr "Sinal: %d de %d bases"
 
-#: planet/sites/hub_plan.gd:353
+#: planet/sites/hub_plan.gd:364
 msgid "+%s Cubes"
 msgstr "+%s Cubos"
 
-#: planet/sites/hub_plan.gd:355
+#: planet/sites/hub_plan.gd:366
 msgid "+%d Parts"
 msgstr "+%d Peças"
 
-#: planet/sites/hub_plan.gd:357
+#: planet/sites/hub_plan.gd:368
 msgid "+%d Seeds"
 msgstr "+%d Sementes"
 
-#: planet/sites/hub_plan.gd:361
+#: planet/sites/hub_plan.gd:372
 msgid "New: %s"
 msgstr "Novo: %s"
 
-#: planet/sites/hub_plan.gd:365
+#: planet/sites/hub_plan.gd:376
 msgid "New Lumi design: %s"
 msgstr "Novo visual do Lumi: %s"
 
@@ -2305,11 +2305,11 @@ msgstr "%d conquistas desbloqueadas. Veja no Códice ({open_codex})."
 msgid "Achievement: %s. %s"
 msgstr "Conquista: %s. %s"
 
-#: systems/achievements.gd:183
+#: systems/achievements.gd:185
 msgid "Codex: %d new entries."
 msgstr "Códice: %d novas entradas."
 
-#: systems/achievements.gd:186
+#: systems/achievements.gd:188
 msgid "Codex entry: %s"
 msgstr "Entrada do Códice: %s"
 
@@ -9948,8 +9948,8 @@ msgid "Supply Drop"
 msgstr "Entrega de suprimentos"
 
 #: data/events.json:events[supply_drop].toast
-msgid "Supply Drop! A crate landed %s of you. Clear the junk around it."
-msgstr "Suprimentos! Uma caixa caiu a %s de você. Limpe o lixo em volta."
+msgid "A supply crate came down %s of you. Clear the junk around it."
+msgstr "Uma caixa de suprimentos caiu ao %s de você. Limpe a sucata em volta."
 
 #: data/events.json:events[supply_drop].hud
 msgid "Clear the junk around the crate"
@@ -9960,8 +9960,8 @@ msgid "Rain Shower"
 msgstr "Pancada de chuva"
 
 #: data/events.json:events[rain_shower].toast
-msgid "Rain! The clean ground greens faster while it lasts."
-msgstr "Chuva! O chão limpo fica verde mais rápido enquanto ela dura."
+msgid "Rain. The clean ground greens faster while it lasts."
+msgstr ""
 
 #: data/events.json:events[rain_shower].hud
 msgid "Clean ground greens faster in the rain"
@@ -9984,8 +9984,8 @@ msgid "Wildlife Visit"
 msgstr "Visita de animal"
 
 #: data/events.json:events[wildlife_visit].toast
-msgid "A visitor %s of you! Sneak up, press {interact} for a photo."
-msgstr "Um visitante a %s de você! Chegue de mansinho e aperte {interact} para uma foto."
+msgid "A visitor %s of you. Come close quietly and press {interact} for a photo."
+msgstr "Um visitante ao %s de você. Chegue perto em silêncio e aperte {interact} para uma foto."
 
 #: data/events.json:events[wildlife_visit].hud
 msgid "Find the visitor and press {interact} for a photo"
@@ -9996,8 +9996,8 @@ msgid "Rare Part Signal"
 msgstr "Sinal de peça rara"
 
 #: data/events.json:events[rare_part_signal].toast
-msgid "Rare Part Signal %s of you! Follow the violet beam."
-msgstr "Peça rara a %s de você! Siga o feixe violeta."
+msgid "A rare part signal %s of you. Follow the violet beam."
+msgstr "Sinal de peça rara ao %s de você. Siga o feixe violeta."
 
 #: data/events.json:events[rare_part_signal].hud
 msgid "Dig up the part under the violet beam"
@@ -16401,6 +16401,24 @@ msgstr "Aquele pórtico sucateou a frota de mineração quando o dinheiro acabou
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Um mundo de ferrugem, verde. Os velhos guindastes têm flores aos pés. As contas estão fechadas, {name}. Nós as equilibramos."
 
+#~ msgid "Rocket piece: %s"
+#~ msgstr "Peça do foguete: %s"
+
+#~ msgid "Salvage Surge"
+#~ msgstr "Surto de sucata"
+
+#~ msgid "Good salvage %s of you. The glowing hex pays 3x cubes for a while."
+#~ msgstr "Boa sucata ao %s de você. O hexágono brilhante rende 3x cubos por um tempo."
+
+#~ msgid "Junk from the glowing hex is worth 3x"
+#~ msgstr "A sucata do hexágono brilhante vale 3x"
+
+#~ msgid "Rain! The clean ground greens faster while it lasts."
+#~ msgstr "Chuva! O chão limpo fica verde mais rápido enquanto ela dura."
+
+#~ msgid "Rain. Your plants stay watered while it lasts."
+#~ msgstr "Chuva. Suas plantas ficam regadas enquanto durar."
+
 #~ msgid "Objective complete  ·  %s"
 #~ msgstr "Objetivo concluído  ·  %s"
 
@@ -16434,14 +16452,8 @@ msgstr "Um mundo de ferrugem, verde. Os velhos guindastes têm flores aos pés. 
 #~ msgid "Salvage Surges"
 #~ msgstr "Surtos de sucata"
 
-#~ msgid "Salvage Surge"
-#~ msgstr "Surto de sucata"
-
 #~ msgid "Salvage Surge! A glowing hex %s of you: 3x cubes."
 #~ msgstr "Onda de sucata! Um hexágono brilhante a %s de você: cubos x3."
-
-#~ msgid "Junk from the glowing hex is worth 3x"
-#~ msgstr "A sucata do hexágono brilhante vale 3x"
 
 #~ msgid "Fell out of a surge hex, still warm. Fits nothing. Worth everything."
 #~ msgstr "Caiu de um hexágono em surto, ainda morno. Não serve em nada. Vale tudo."
@@ -16520,9 +16532,6 @@ msgstr "Um mundo de ferrugem, verde. Os velhos guindastes têm flores aos pés. 
 
 #~ msgid "Every patch you grow down there is one more bed like these. You're not lost, Lumi. You're replanting."
 #~ msgstr "Cada cantinho que você faz crescer aí embaixo é mais um canteiro como estes. Você não está perdido, Lumi. Você está replantando."
-
-#~ msgid "Rocket piece: %s"
-#~ msgstr "Peça do foguete: %s"
 
 #~ msgid "Each profile has its own planets and progress. Settings are shared."
 #~ msgstr "Cada perfil tem seus próprios planetas e progresso. As configurações são compartilhadas."

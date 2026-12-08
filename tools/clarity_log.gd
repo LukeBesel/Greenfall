@@ -21,6 +21,17 @@ var _toasts: int = 0
 var _cut: int = 0  # [v4calm]
 var _wren_n: int = 0  # [v4calm]
 var _wren_hooked: bool = false
+## [calm] Bursts: the game second of every message that reached the screen (toasts and WREN lines).
+const BURST_WINDOW_S: float = 30.0
+const BURST_AT: int = 4
+var _msg_t: Array[float] = []
+var _busiest: int = 0
+var _bursts: int = 0
+var _in_burst: bool = false
+## [calm] What pops without words: camera shakes and bale sales (each sale flies cubes to the counter).
+var _shakes: int = 0
+var _shake_by: Dictionary = {}  # strength (2 decimals) -> count
+var _sales: int = 0
 var _fleet_t: float = 0.0
 var _last_fleet: String = "-"
 var _last_beam: String = "-"  # [v7play] the purple beam's target, as a place name
@@ -55,7 +66,13 @@ func _ready() -> void:
 		_bus_toasts.append(tr(text))
 		if _bus_toasts.size() > 12:
 			_bus_toasts.pop_front()
-		_say("toast(%s): %s" % [kind, text]))
+		_say("toast(%s): %s" % [kind, text])
+		_message())
+	EventBus.shake_requested.connect(func(s: float) -> void:
+		_shakes += 1
+		var k: String = "%.2f" % s
+		_shake_by[k] = int(_shake_by.get(k, 0)) + 1)
+	EventBus.cube_cashed.connect(func(_v: BigNum, _p: Vector3) -> void: _sales += 1)
 	get_tree().root.tree_exiting.connect(_summary)
 	get_tree().create_timer(3.0).timeout.connect(_bin_check)
 	if DevHooks.has("clarity-bench"):  # dev: open the workbench after S s (workbench shots)
@@ -72,6 +89,23 @@ func _bin_check() -> void:
 	if d is Depot and so is SliceOrbit:
 		var a: Vector3 = (so as SliceOrbit).yard_point("bin")
 		_say("bin body %.2f m from its bay anchor" % OrbitUp.ground_dist((d as Depot).bin_world(), a))
+
+
+## [calm] Counts a message that reached the screen; BURST_AT or more inside BURST_WINDOW_S is a burst
+## (the bar shows them one after another for that long: nothing calm about it). One line per burst.
+func _message() -> void:
+	var now: float = _minutes() * 60.0
+	_msg_t.append(now)
+	while not _msg_t.is_empty() and now - _msg_t[0] > BURST_WINDOW_S:
+		_msg_t.remove_at(0)
+	_busiest = maxi(_busiest, _msg_t.size())
+	if _msg_t.size() >= BURST_AT:
+		if not _in_burst:
+			_in_burst = true
+			_bursts += 1
+			_say("BURST: %d messages inside %d s" % [_msg_t.size(), int(BURST_WINDOW_S)])
+	else:
+		_in_burst = false
 
 
 func _minutes() -> float:
@@ -91,7 +125,8 @@ func _process(delta: float) -> void:
 			_wren_hooked = true
 			(wr as Wren).line_out.connect(func(text: String, _st: int) -> void:  # [v4calm] what reaches the screen
 				_wren_n += 1
-				_say("WREN: " + text))
+				_say("WREN: " + text)
+				_message())
 	if not _nudge_hooked and world.get("objectives") is Objectives:
 		_nudge_hooked = true
 		(world.get("objectives") as Objectives).nudged.connect(func() -> void:
@@ -263,4 +298,12 @@ static func beam_text(w: Node) -> String:
 
 
 func _summary() -> void:
-	_say("summary: %d card changes, %d toasts (%d cut), %d WREN lines, longest empty card %.0f s, %d nudges, %d stuck stretches" % [_cards, _toasts, _cut, _wren_n, _worst_empty, _nudge_n, _stuck_n])
+	var mins: float = maxf(_minutes(), 0.1)
+	_say("pops: %d camera shakes (%.1f a minute), %d sales with flying cubes (%.1f a minute)" % [_shakes, _shakes / mins, _sales, _sales / mins])
+	var ks: Array = _shake_by.keys()
+	ks.sort()
+	var by: PackedStringArray = []
+	for k: Variant in ks:
+		by.append("%s x%d" % [str(k), int(_shake_by[k])])
+	_say("shakes by strength: " + ", ".join(by))
+	_say("summary: %d card changes, %d toasts (%d cut), %d WREN lines, longest empty card %.0f s, %d nudges, %d stuck stretches, %d bursts, busiest %d s had %d messages" % [_cards, _toasts, _cut, _wren_n, _worst_empty, _nudge_n, _stuck_n, _bursts, int(BURST_WINDOW_S), _busiest])

@@ -722,27 +722,27 @@ msgstr "ランドマーク"
 msgid "Everything sells for x%s now."
 msgstr "すべての売値が x%s になった。"
 
-#: planet/sites/hub_plan.gd:331
+#: planet/sites/hub_plan.gd:342
 msgid "Signal: %d of %d bases"
 msgstr "電波：基地 %d / %d"
 
-#: planet/sites/hub_plan.gd:353
+#: planet/sites/hub_plan.gd:364
 msgid "+%s Cubes"
 msgstr "+%s キューブ"
 
-#: planet/sites/hub_plan.gd:355
+#: planet/sites/hub_plan.gd:366
 msgid "+%d Parts"
 msgstr "+%d パーツ"
 
-#: planet/sites/hub_plan.gd:357
+#: planet/sites/hub_plan.gd:368
 msgid "+%d Seeds"
 msgstr "+%d 種"
 
-#: planet/sites/hub_plan.gd:361
+#: planet/sites/hub_plan.gd:372
 msgid "New: %s"
 msgstr "新しい：%s"
 
-#: planet/sites/hub_plan.gd:365
+#: planet/sites/hub_plan.gd:376
 msgid "New Lumi design: %s"
 msgstr "Lumi の新デザイン：%s"
 
@@ -2299,11 +2299,11 @@ msgstr "実績を %d 個解除。図鑑（{open_codex}）で見られます。"
 msgid "Achievement: %s. %s"
 msgstr "実績：%s。%s"
 
-#: systems/achievements.gd:183
+#: systems/achievements.gd:185
 msgid "Codex: %d new entries."
 msgstr "図鑑：新しい項目 %d 件。"
 
-#: systems/achievements.gd:186
+#: systems/achievements.gd:188
 msgid "Codex entry: %s"
 msgstr "図鑑の項目：%s"
 
@@ -9931,8 +9931,8 @@ msgid "Supply Drop"
 msgstr "補給物資の投下"
 
 #: data/events.json:events[supply_drop].toast
-msgid "Supply Drop! A crate landed %s of you. Clear the junk around it."
-msgstr "補給投下！君の%sに箱が落ちた。周りのゴミを片付けよう。"
+msgid "A supply crate came down %s of you. Clear the junk around it."
+msgstr "君の%sに補給箱が降りてきた。まわりのガラクタを片づけよう。"
 
 #: data/events.json:events[supply_drop].hud
 msgid "Clear the junk around the crate"
@@ -9943,8 +9943,8 @@ msgid "Rain Shower"
 msgstr "にわか雨"
 
 #: data/events.json:events[rain_shower].toast
-msgid "Rain! The clean ground greens faster while it lasts."
-msgstr "雨だ！ 降っているあいだ、きれいな地面が早く緑になる。"
+msgid "Rain. The clean ground greens faster while it lasts."
+msgstr ""
 
 #: data/events.json:events[rain_shower].hud
 msgid "Clean ground greens faster in the rain"
@@ -9967,8 +9967,8 @@ msgid "Wildlife Visit"
 msgstr "生き物がやってきた"
 
 #: data/events.json:events[wildlife_visit].toast
-msgid "A visitor %s of you! Sneak up, press {interact} for a photo."
-msgstr "君の%sに訪問者！そっと近づいて {interact} で写真を撮ろう。"
+msgid "A visitor %s of you. Come close quietly and press {interact} for a photo."
+msgstr "君の%sにお客さんがいる。そっと近づいて{interact}で写真を撮ろう。"
 
 #: data/events.json:events[wildlife_visit].hud
 msgid "Find the visitor and press {interact} for a photo"
@@ -9979,8 +9979,8 @@ msgid "Rare Part Signal"
 msgstr "レアパーツの信号"
 
 #: data/events.json:events[rare_part_signal].toast
-msgid "Rare Part Signal %s of you! Follow the violet beam."
-msgstr "君の%sにレアパーツの信号！紫の光を追おう。"
+msgid "A rare part signal %s of you. Follow the violet beam."
+msgstr "君の%sにレアパーツの信号。むらさきの光を追おう。"
 
 #: data/events.json:events[rare_part_signal].hud
 msgid "Dig up the part under the violet beam"
@@ -16384,6 +16384,24 @@ msgstr "あのガントリーは、お金が尽きたとき採掘船団をスク
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いている。帳簿は閉じたわ、{name}。私たちで収支を合わせた。"
 
+#~ msgid "Rocket piece: %s"
+#~ msgstr "ロケットの部品：%s"
+
+#~ msgid "Salvage Surge"
+#~ msgstr "サルベージラッシュ"
+
+#~ msgid "Good salvage %s of you. The glowing hex pays 3x cubes for a while."
+#~ msgstr "君の%sにいい回収場所がある。光るヘックスはしばらくキューブ3倍。"
+
+#~ msgid "Junk from the glowing hex is worth 3x"
+#~ msgstr "光るヘックスのガラクタは3倍の価値"
+
+#~ msgid "Rain! The clean ground greens faster while it lasts."
+#~ msgstr "雨だ！ 降っているあいだ、きれいな地面が早く緑になる。"
+
+#~ msgid "Rain. Your plants stay watered while it lasts."
+#~ msgstr "雨だ。降っている間、植物は水やりいらず。"
+
 #~ msgid "Objective complete  ·  %s"
 #~ msgstr "目標達成  ·  %s"
 
@@ -16417,14 +16435,8 @@ msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いて
 #~ msgid "Salvage Surges"
 #~ msgstr "サルベージラッシュ"
 
-#~ msgid "Salvage Surge"
-#~ msgstr "サルベージラッシュ"
-
 #~ msgid "Salvage Surge! A glowing hex %s of you: 3x cubes."
 #~ msgstr "サルベージ・サージ！君の%sに光るヘックス：キューブ3倍。"
-
-#~ msgid "Junk from the glowing hex is worth 3x"
-#~ msgstr "光るヘックスのガラクタは3倍の価値"
 
 #~ msgid "Fell out of a surge hex, still warm. Fits nothing. Worth everything."
 #~ msgstr "ラッシュのヘックスから落ちてきた。まだ温かい。何にも合わない。でも何より価値がある。"
@@ -16503,9 +16515,6 @@ msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いて
 
 #~ msgid "Every patch you grow down there is one more bed like these. You're not lost, Lumi. You're replanting."
 #~ msgstr "下で育てる一区画一区画が、こういう苗床がまたひとつ増えるってこと。君は迷子じゃないよ、Lumi。植えなおしてるんだ。"
-
-#~ msgid "Rocket piece: %s"
-#~ msgstr "ロケットの部品：%s"
 
 #~ msgid "Each profile has its own planets and progress. Settings are shared."
 #~ msgstr "プロフィールごとに惑星と進行状況が別々。設定は共通。"
