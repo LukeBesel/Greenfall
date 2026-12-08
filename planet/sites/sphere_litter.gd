@@ -58,6 +58,30 @@ const SHEET_LIFT: float = 0.035  # metres: the drawn ground can stand a few cm o
 var _art: bool = false
 var _litter_mat: ShaderMaterial
 
+# [junk3] Litter leaves in motion instead of blinking out. Bookkeeping (alive, counts, thresholds)
+# changes at once as before; only the drawing lags a moment:
+# - a piece the scoop takes shrinks over SCOOP_S and is drawn a little toward the scoop's mouth;
+# - a piece a far robot's work thins out shrinks where it lies (THIN_S);
+# - a cell that comes clean drains: what is left shrinks and settles into the ground in a wave
+#   that runs out from where the last sweep was (or the cell's middle), WAVE_MPS metres a second.
+# Reduced motion, a cell leaving the near ring and a hidden carpet go at once.
+const SCOOP_S: float = 0.22
+const SCOOP_PULL: float = 0.45  # share of the way to the scoop's mouth a piece travels
+const THIN_S: float = 0.4
+const DRAIN_S: float = 0.45  # one piece's shrink in the wave
+const WAVE_MPS: float = 13.0
+const DRAIN_SINK: float = 0.06  # metres a draining piece settles
+const LAST_SWEEP_S: float = 3.0  # a sweep this recent near a cell sets where its wave starts
+## Running fades: {mm, slots, xfs (start), to (end origins, cell frame), delay (sorted), dur, t,
+## lo, hi, node (freed when done, or null)}.
+var _fades: Array[Dictionary] = []
+var _sweep_pos: Vector3 = Vector3.INF
+var _sweep_at: float = -1e9
+## `--litter-frames=PREFIX [--litter-frames-n=N]` (rendered, with --fixed-fps): saves N frames from
+## the first drain on (PREFIX_01.png ...). Clean Lumi's cell with --life-clean=1 --life-clean-at=S.
+var _cap_left: int = 0
+var _cap_k: int = 0
+
 
 ## Hooks onto a globe (OrbitPlanet: grid, terrain, cells, field, streamer).
 func setup_globe(g: Node) -> void:
@@ -94,7 +118,14 @@ func _on_near(added: PackedInt32Array, removed: PackedInt32Array) -> void:
 
 ## [v1world] Cells are laid on a WorkerThreadPool thread (placement, heights, colours, MultiMesh
 ## buffers), a few at a time; the main thread only makes the MultiMeshes from the buffers.
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if _cap_left > 0:
+		_cap_left -= 1
+		_cap_k += 1
+		var img: Image = get_viewport().get_texture().get_image()
+		img.save_png("%s_%02d.png" % [DevHooks.get_s("litter-frames", "screenshots/litter"), _cap_k])
+	if not _fades.is_empty():
+		_step_fades(delta)
 	if not _ready_meshes:
 		return
 	if _task >= 0:
@@ -213,10 +244,14 @@ func _exit_tree() -> void:
 		_task = -1
 
 
-func _drop(c: int) -> void:
+func _drop(c: int, drain: bool = false) -> void:
 	if _cell.has(c):
-		(_cell[c]["node"] as Node).queue_free()
+		var cd: Dictionary = _cell[c]
 		_cell.erase(c)
+		if drain and _animate() and int(cd["n"]) > 0 and (cd["node"] as Node3D).is_visible_in_tree():
+			_drain(cd)
+		else:
+			(cd["node"] as Node).queue_free()
 
 
 ## One cell's carpet: its frame and, per mesh, a MultiMesh buffer and the pieces' world points
@@ -510,7 +545,10 @@ func sweep(pos: Vector3, radius: float) -> int:
 		return 0
 	var n: int = 0
 	var r2: float = radius * radius
+	_sweep_pos = pos
+	_sweep_at = _now()
 	var c0: int = grid.cell_at(pos)
+	var batch: Dictionary = {}
 	for c: int in grid.cells_around(c0, 1):
 		if not _cell.has(c):
 			continue
@@ -530,19 +568,158 @@ func sweep(pos: Vector3, radius: float) -> int:
 					continue
 				for i: int in bins[key]:
 					if alive[i] == 1 and wpos[i].distance_squared_to(pos) <= r2:
-						_hide(cd, i)
+						_hide(cd, i, SCOOP_S, (cd["inv"] as Transform3D) * pos, batch)
 						alive[i] = 0
 						n += 1
 	return n
 
 
-func _hide(cd: Dictionary, i: int) -> void:
+## Takes piece i off the cell's books at once; draws it shrinking over dur seconds (0: gone now),
+## drawn toward mouth (cell frame) when one is given.
+## Pieces hidden in one call share one fade per MultiMesh through batch (MultiMesh -> fade).
+func _hide(cd: Dictionary, i: int, dur: float = 0.0, mouth: Vector3 = Vector3.INF, batch: Dictionary = {}) -> void:
 	var alive: PackedByteArray = cd["alive"]
 	alive[i] = 0
 	cd["alive"] = alive
 	cd["n"] = int(cd["n"]) - 1
 	var mm: MultiMesh = (cd["mms"] as Array)[(cd["mm"] as PackedInt32Array)[i]]
-	mm.set_instance_transform((cd["slot"] as PackedInt32Array)[i], _hidden())
+	var slot: int = (cd["slot"] as PackedInt32Array)[i]
+	if dur <= 0.0 or not _animate() or not (cd["node"] as Node3D).is_visible_in_tree():
+		_set_xf(mm, slot, _hidden())
+		return
+	var xf: Transform3D = _get_xf(mm, slot)
+	var to: Vector3 = xf.origin
+	if mouth != Vector3.INF:
+		to = xf.origin.lerp(mouth, SCOOP_PULL)
+	var f: Dictionary = batch.get(mm, {})
+	if f.is_empty():
+		f = {"mm": mm, "slots": PackedInt32Array(), "xfs": [], "to": PackedVector3Array(),
+			"delay": PackedFloat32Array(), "dur": dur, "t": 0.0, "lo": 0, "hi": 0, "node": null}
+		batch[mm] = f
+		_fades.append(f)
+	_fade_add(f, slot, xf, to, 0.0)
+
+
+## [junk3] A cell came clean: its last pieces shrink and settle in a wave from where the last
+## sweep was (or its middle), then the node goes.
+func _drain(cd: Dictionary) -> void:
+	var node: Node3D = cd["node"]
+	var inv: Transform3D = cd["inv"]
+	var origin := Vector3.ZERO
+	if _now() - _sweep_at < LAST_SWEEP_S and _sweep_pos != Vector3.INF:
+		var lp: Vector3 = inv * _sweep_pos
+		if Vector2(lp.x, lp.z).length() < CELL_R + 4.0:
+			origin = Vector3(lp.x, 0.0, lp.z)
+	var alive: PackedByteArray = cd["alive"]
+	var mmi: PackedInt32Array = cd["mm"]
+	var slots: PackedInt32Array = cd["slot"]
+	var mms: Array = cd["mms"]
+	var per: Array = []  # per mesh: [[delay, slot], ...]
+	per.resize(mms.size())
+	for m: int in mms.size():
+		per[m] = []
+	var rng := RandomNumberGenerator.new()
+	rng.seed = node.get_instance_id()
+	for i: int in alive.size():
+		if alive[i] != 1:
+			continue
+		var m: int = mmi[i]
+		var xf: Transform3D = _get_xf((mms[m] as MultiMesh), slots[i])
+		var d: float = Vector2(xf.origin.x - origin.x, xf.origin.z - origin.z).length()
+		(per[m] as Array).append([d / WAVE_MPS + rng.randf_range(0.0, 0.12), slots[i]])
+	var longest: float = 0.0
+	for m: int in mms.size():
+		var list: Array = per[m]
+		if list.is_empty():
+			continue
+		list.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
+		var mm: MultiMesh = mms[m]
+		var f := {"mm": mm, "slots": PackedInt32Array(), "xfs": [], "to": PackedVector3Array(),
+			"delay": PackedFloat32Array(), "dur": DRAIN_S, "t": 0.0, "lo": 0, "hi": 0, "node": null}
+		for e: Array in list:
+			var xf: Transform3D = _get_xf(mm, e[1])
+			_fade_add(f, e[1], xf, xf.origin - xf.basis.y.normalized() * DRAIN_SINK, e[0])
+		longest = maxf(longest, float(list[-1][0]))
+		_fades.append(f)
+	if DevHooks.has("litter-frames") and _cap_left == 0:  # dev: the drain as a frame sequence
+		_cap_left = int(DevHooks.get_f("litter-frames-n", 24.0))
+	# one more entry that only frees the node once the last piece is down
+	_fades.append({"mm": null, "slots": PackedInt32Array(), "xfs": [], "to": PackedVector3Array(),
+		"delay": PackedFloat32Array(), "dur": longest + DRAIN_S, "t": 0.0, "lo": 0, "hi": 0, "node": node})
+
+
+## Packed arrays are values: append to a copy and put it back.
+static func _fade_add(f: Dictionary, slot: int, xf: Transform3D, to: Vector3, delay: float) -> void:
+	var sl: PackedInt32Array = f["slots"]
+	sl.append(slot)
+	f["slots"] = sl
+	(f["xfs"] as Array).append(xf)
+	var tp: PackedVector3Array = f["to"]
+	tp.append(to)
+	f["to"] = tp
+	var dl: PackedFloat32Array = f["delay"]
+	dl.append(delay)
+	f["delay"] = dl
+
+
+func _step_fades(delta: float) -> void:
+	var k: int = 0
+	while k < _fades.size():
+		var f: Dictionary = _fades[k]
+		var t: float = float(f["t"]) + delta
+		f["t"] = t
+		var mm: MultiMesh = f["mm"]
+		var dur: float = f["dur"]
+		var done: bool
+		if mm == null:
+			done = t >= dur
+		else:
+			var slots: PackedInt32Array = f["slots"]
+			var delay: PackedFloat32Array = f["delay"]
+			var xfs: Array = f["xfs"]
+			var to: PackedVector3Array = f["to"]
+			var hi: int = f["hi"]
+			while hi < slots.size() and delay[hi] <= t:
+				hi += 1
+			var lo: int = f["lo"]
+			for j: int in range(lo, hi):
+				var u: float = clampf((t - delay[j]) / dur, 0.0, 1.0)
+				if u >= 1.0:
+					_set_xf(mm, slots[j], _hidden())
+					if j == lo:
+						lo += 1
+					continue
+				var e: float = u * u * (3.0 - 2.0 * u)
+				var xf: Transform3D = xfs[j]
+				_set_xf(mm, slots[j], Transform3D(xf.basis.scaled(Vector3.ONE * (1.0 - e)),
+					xf.origin.lerp(to[j], e)))
+			f["lo"] = lo
+			f["hi"] = hi
+			done = lo >= slots.size()
+		if done:
+			var node: Node = f["node"]
+			if node != null and is_instance_valid(node):
+				node.queue_free()
+			_fades.remove_at(k)
+		else:
+			k += 1
+
+
+## The drawn transform of a piece (a seam: the headless renderer does not keep MultiMesh buffers).
+func _get_xf(mm: MultiMesh, slot: int) -> Transform3D:
+	return mm.get_instance_transform(slot)
+
+
+func _set_xf(mm: MultiMesh, slot: int, xf: Transform3D) -> void:
+	mm.set_instance_transform(slot, xf)
+
+
+func _animate() -> bool:
+	return not Settings.reduced_motion and is_inside_tree()
+
+
+func _now() -> float:
+	return Time.get_ticks_msec() / 1000.0
 
 
 ## Thins a cell's litter as it gets cleaner; a clean cell (or a hub cell) has none.
@@ -550,15 +727,16 @@ func refresh_hex(hid: int) -> void:
 	if not _cell.has(hid):
 		return
 	if not cells.is_dirty(hid) or sfield.hex_clean[hid] == 1:
-		_drop(hid)
+		_drop(hid, true)
 		return
 	var lim: float = sfield.removed_fraction(hid) * 0.9
 	var cd: Dictionary = _cell[hid]
 	var thr: PackedFloat32Array = cd["thr"]
 	var alive: PackedByteArray = cd["alive"]
+	var batch: Dictionary = {}
 	for i: int in thr.size():
 		if alive[i] == 1 and thr[i] < lim:
-			_hide(cd, i)
+			_hide(cd, i, THIN_S, Vector3.INF, batch)
 			alive = cd["alive"]
 
 
