@@ -186,7 +186,7 @@ func _cash(cube: JunkCube) -> void:
 		var tw := create_tween()
 		tw.tween_property(_ram, "position:y", 1.35, 0.08)
 		tw.tween_property(_ram, "position:y", 1.95, 0.3).set_trans(Tween.TRANS_SINE)
-	EventBus.shake_requested.emit(0.05)
+	Calm.shake_at(self, 0.05)
 	cube.queue_free()
 
 

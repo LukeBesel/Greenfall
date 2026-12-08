@@ -714,27 +714,27 @@ msgstr "地标"
 msgid "Everything sells for x%s now."
 msgstr "现在所有东西的售价 x%s。"
 
-#: planet/sites/hub_plan.gd:317
+#: planet/sites/hub_plan.gd:328
 msgid "Rocket piece: %s"
 msgstr "火箭部件：%s"
 
-#: planet/sites/hub_plan.gd:339
+#: planet/sites/hub_plan.gd:350
 msgid "+%s Cubes"
 msgstr "+%s 方块"
 
-#: planet/sites/hub_plan.gd:341
+#: planet/sites/hub_plan.gd:352
 msgid "+%d Parts"
 msgstr "+%d 零件"
 
-#: planet/sites/hub_plan.gd:343
+#: planet/sites/hub_plan.gd:354
 msgid "+%d Seeds"
 msgstr "+%d 种子"
 
-#: planet/sites/hub_plan.gd:347
+#: planet/sites/hub_plan.gd:358
 msgid "New: %s"
 msgstr "新获得：%s"
 
-#: planet/sites/hub_plan.gd:351
+#: planet/sites/hub_plan.gd:362
 msgid "New Lumi design: %s"
 msgstr "新的 Lumi 外观：%s"
 
@@ -782,56 +782,56 @@ msgstr "唤醒（%s）需要 %s。"
 msgid "%s is awake. %s keeps cleaning when you fly on."
 msgstr "%s 醒来了。你飞走以后，%s 会继续清理。"
 
-#: planet/sites/hub_purpose.gd:382
+#: planet/sites/hub_purpose.gd:383
 msgid "%s grows: level %d."
 msgstr "%s 成长了：等级 %d。"
 
-#: planet/sites/hub_purpose.gd:413
+#: planet/sites/hub_purpose.gd:414
 msgid "Cleans by itself: %d hexes a minute"
 msgstr "自动清理：每分钟 %d 格"
 
-#: planet/sites/hub_purpose.gd:417
+#: planet/sites/hub_purpose.gd:418
 msgid "%d robot working"
 msgid_plural "%d robots working"
 msgstr[0] "%d 台机器人在工作"
 
-#: planet/sites/hub_purpose.gd:439
+#: planet/sites/hub_purpose.gd:440
 msgid "Home: %d%% clean"
 msgstr "家：已清理 %d%%"
 
-#: planet/sites/hub_purpose.gd:441
+#: planet/sites/hub_purpose.gd:442
 msgid "Restored: %d%% clean"
 msgstr "已修复：已清理 %d%%"
 
-#: planet/sites/hub_purpose.gd:443
+#: planet/sites/hub_purpose.gd:444
 msgid "New"
 msgstr "新建"
 
-#: planet/sites/hub_purpose.gd:446
+#: planet/sites/hub_purpose.gd:447
 msgid "Ready to wake"
 msgstr "可以唤醒"
 
-#: planet/sites/hub_purpose.gd:447
+#: planet/sites/hub_purpose.gd:448
 msgid "Asleep: %d / %d"
 msgstr "沉睡中：%d / %d"
 
-#: planet/sites/hub_purpose.gd:458 ui/globe_view.gd:667
+#: planet/sites/hub_purpose.gd:459 ui/globe_view.gd:667
 msgid "%s   %d%% CLEAN"
 msgstr "%s   已清理 %d%%"
 
-#: planet/sites/hub_purpose.gd:460
+#: planet/sites/hub_purpose.gd:461
 msgid "%s   BASES %d/%d"
 msgstr "%s   基地 %d/%d"
 
-#: planet/sites/hub_purpose.gd:537
+#: planet/sites/hub_purpose.gd:538
 msgid "Restored. Next: take the rocket to %s."
 msgstr "已修复。下一步：乘火箭前往 %s。"
 
-#: planet/sites/hub_purpose.gd:541
+#: planet/sites/hub_purpose.gd:542
 msgid "All %d bases stand. Build the drive at the rocket."
 msgstr "%d 个基地都立起来了。到火箭那里造推进器吧。"
 
-#: planet/sites/hub_purpose.gd:774
+#: planet/sites/hub_purpose.gd:775
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
@@ -9949,8 +9949,8 @@ msgid "Supply Drop"
 msgstr "补给空投"
 
 #: data/events.json:events[supply_drop].toast
-msgid "Supply Drop! A crate landed %s of you. Clear the junk around it."
-msgstr "空投！一个箱子落在你的%s边。清掉它周围的垃圾。"
+msgid "A supply crate came down %s of you. Clear the junk around it."
+msgstr "补给箱落在你的%s。清掉周围的垃圾。"
 
 #: data/events.json:events[supply_drop].hud
 msgid "Clear the junk around the crate"
@@ -9961,8 +9961,8 @@ msgid "Salvage Surge"
 msgstr "回收热潮"
 
 #: data/events.json:events[salvage_surge].toast
-msgid "Salvage Surge! A glowing hex %s of you: 3x cubes."
-msgstr "打捞热潮！你%s边有个发光的六角格：方块 3 倍。"
+msgid "Good salvage %s of you. The glowing hex pays 3x cubes for a while."
+msgstr "你的%s有好废料。发光的六边格暂时给3倍方块。"
 
 #: data/events.json:events[salvage_surge].hud
 msgid "Junk from the glowing hex is worth 3x"
@@ -9973,8 +9973,8 @@ msgid "Rain Shower"
 msgstr "阵雨"
 
 #: data/events.json:events[rain_shower].toast
-msgid "Rain! Your plants stay watered while it lasts."
-msgstr "下雨了！雨停之前植物都不会缺水。"
+msgid "Rain. Your plants stay watered while it lasts."
+msgstr "下雨了。雨停之前，植物不用浇水。"
 
 #: data/events.json:events[rain_shower].hud
 msgid "Plants stay watered while it rains"
@@ -9997,8 +9997,8 @@ msgid "Wildlife Visit"
 msgstr "野生动物来访"
 
 #: data/events.json:events[wildlife_visit].toast
-msgid "A visitor %s of you! Sneak up, press {interact} for a photo."
-msgstr "你%s边来了个访客！悄悄靠近，按 {interact} 拍照。"
+msgid "A visitor %s of you. Come close quietly and press {interact} for a photo."
+msgstr "你的%s来了位访客。悄悄靠近，按{interact}拍照。"
 
 #: data/events.json:events[wildlife_visit].hud
 msgid "Find the visitor and press {interact} for a photo"
@@ -10009,8 +10009,8 @@ msgid "Rare Part Signal"
 msgstr "稀有零件信号"
 
 #: data/events.json:events[rare_part_signal].toast
-msgid "Rare Part Signal %s of you! Follow the violet beam."
-msgstr "你%s边有稀有零件信号！跟着紫色光束走。"
+msgid "A rare part signal %s of you. Follow the violet beam."
+msgstr "你的%s有稀有零件信号。跟着紫色光束走。"
 
 #: data/events.json:events[rare_part_signal].hud
 msgid "Dig up the part under the violet beam"

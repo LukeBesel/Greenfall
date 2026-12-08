@@ -634,7 +634,7 @@ func _supply_landed() -> void:
 	var pos: Vector3 = active["pos"]
 	Vfx.burst("dust", pos + OrbitUp.up(pos) * 0.2, Color(0.7, 0.66, 0.6, 0.7), 1.6)
 	Audio.play("thud", 0.8, -2.0)
-	EventBus.shake_requested.emit(0.08)
+	Calm.shake_at(self, 0.08, pos)
 	var chute: Node3D = active.get("chute")
 	if is_instance_valid(chute):
 		var tw := chute.create_tween()

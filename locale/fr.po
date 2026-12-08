@@ -714,27 +714,27 @@ msgstr "monument"
 msgid "Everything sells for x%s now."
 msgstr "Tout se vend x%s maintenant."
 
-#: planet/sites/hub_plan.gd:317
+#: planet/sites/hub_plan.gd:328
 msgid "Rocket piece: %s"
 msgstr "Pièce de fusée : %s"
 
-#: planet/sites/hub_plan.gd:339
+#: planet/sites/hub_plan.gd:350
 msgid "+%s Cubes"
 msgstr "+%s Cubes"
 
-#: planet/sites/hub_plan.gd:341
+#: planet/sites/hub_plan.gd:352
 msgid "+%d Parts"
 msgstr "+%d Pièces"
 
-#: planet/sites/hub_plan.gd:343
+#: planet/sites/hub_plan.gd:354
 msgid "+%d Seeds"
 msgstr "+%d Graines"
 
-#: planet/sites/hub_plan.gd:347
+#: planet/sites/hub_plan.gd:358
 msgid "New: %s"
 msgstr "Nouveau : %s"
 
-#: planet/sites/hub_plan.gd:351
+#: planet/sites/hub_plan.gd:362
 msgid "New Lumi design: %s"
 msgstr "Nouveau design de Lumi : %s"
 
@@ -782,57 +782,57 @@ msgstr "Pour réveiller (%s), il faut %s."
 msgid "%s is awake. %s keeps cleaning when you fly on."
 msgstr "%s est réveillé. %s continue de nettoyer quand tu repars."
 
-#: planet/sites/hub_purpose.gd:382
+#: planet/sites/hub_purpose.gd:383
 msgid "%s grows: level %d."
 msgstr "%s grandit : niveau %d."
 
-#: planet/sites/hub_purpose.gd:413
+#: planet/sites/hub_purpose.gd:414
 msgid "Cleans by itself: %d hexes a minute"
 msgstr "Se nettoie toute seule : %d hexagones par minute"
 
-#: planet/sites/hub_purpose.gd:417
+#: planet/sites/hub_purpose.gd:418
 msgid "%d robot working"
 msgid_plural "%d robots working"
 msgstr[0] "%d robot au travail"
 msgstr[1] "%d robots au travail"
 
-#: planet/sites/hub_purpose.gd:439
+#: planet/sites/hub_purpose.gd:440
 msgid "Home: %d%% clean"
 msgstr "Maison : %d%% propre"
 
-#: planet/sites/hub_purpose.gd:441
+#: planet/sites/hub_purpose.gd:442
 msgid "Restored: %d%% clean"
 msgstr "Restauré : %d%% propre"
 
-#: planet/sites/hub_purpose.gd:443
+#: planet/sites/hub_purpose.gd:444
 msgid "New"
 msgstr "Nouveau"
 
-#: planet/sites/hub_purpose.gd:446
+#: planet/sites/hub_purpose.gd:447
 msgid "Ready to wake"
 msgstr "Prêt à être réveillé"
 
-#: planet/sites/hub_purpose.gd:447
+#: planet/sites/hub_purpose.gd:448
 msgid "Asleep: %d / %d"
 msgstr "Endormi : %d / %d"
 
-#: planet/sites/hub_purpose.gd:458 ui/globe_view.gd:667
+#: planet/sites/hub_purpose.gd:459 ui/globe_view.gd:667
 msgid "%s   %d%% CLEAN"
 msgstr "%s   %d%% PROPRE"
 
-#: planet/sites/hub_purpose.gd:460
+#: planet/sites/hub_purpose.gd:461
 msgid "%s   BASES %d/%d"
 msgstr "%s   BASES %d/%d"
 
-#: planet/sites/hub_purpose.gd:537
+#: planet/sites/hub_purpose.gd:538
 msgid "Restored. Next: take the rocket to %s."
 msgstr "Restauré. Ensuite : prends la fusée pour %s."
 
-#: planet/sites/hub_purpose.gd:541
+#: planet/sites/hub_purpose.gd:542
 msgid "All %d bases stand. Build the drive at the rocket."
 msgstr "Les %d bases sont debout. Construis le propulseur à la fusée."
 
-#: planet/sites/hub_purpose.gd:774
+#: planet/sites/hub_purpose.gd:775
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
@@ -9966,8 +9966,8 @@ msgid "Supply Drop"
 msgstr "Largage de ravitaillement"
 
 #: data/events.json:events[supply_drop].toast
-msgid "Supply Drop! A crate landed %s of you. Clear the junk around it."
-msgstr "Largage ! Une caisse a atterri %s de toi. Dégage les déchets autour."
+msgid "A supply crate came down %s of you. Clear the junk around it."
+msgstr "Une caisse de ravitaillement est tombée au %s de toi. Dégage la ferraille autour."
 
 #: data/events.json:events[supply_drop].hud
 msgid "Clear the junk around the crate"
@@ -9978,8 +9978,8 @@ msgid "Salvage Surge"
 msgstr "Rush de récup"
 
 #: data/events.json:events[salvage_surge].toast
-msgid "Salvage Surge! A glowing hex %s of you: 3x cubes."
-msgstr "Vague de récup ! Un hexagone lumineux %s de toi : cubes x3."
+msgid "Good salvage %s of you. The glowing hex pays 3x cubes for a while."
+msgstr "Bonne récupération au %s de toi. L'hexagone qui brille rapporte 3x cubes pendant un moment."
 
 #: data/events.json:events[salvage_surge].hud
 msgid "Junk from the glowing hex is worth 3x"
@@ -9990,8 +9990,8 @@ msgid "Rain Shower"
 msgstr "Averse"
 
 #: data/events.json:events[rain_shower].toast
-msgid "Rain! Your plants stay watered while it lasts."
-msgstr "Pluie ! Tes plantes restent arrosées tant qu'elle dure."
+msgid "Rain. Your plants stay watered while it lasts."
+msgstr "De la pluie. Tes plantes restent arrosées tant qu'elle dure."
 
 #: data/events.json:events[rain_shower].hud
 msgid "Plants stay watered while it rains"
@@ -10014,8 +10014,8 @@ msgid "Wildlife Visit"
 msgstr "Visite animale"
 
 #: data/events.json:events[wildlife_visit].toast
-msgid "A visitor %s of you! Sneak up, press {interact} for a photo."
-msgstr "Un visiteur %s de toi ! Approche doucement, appuie sur {interact} pour une photo."
+msgid "A visitor %s of you. Come close quietly and press {interact} for a photo."
+msgstr "Un visiteur au %s de toi. Approche sans bruit et appuie sur {interact} pour une photo."
 
 #: data/events.json:events[wildlife_visit].hud
 msgid "Find the visitor and press {interact} for a photo"
@@ -10026,8 +10026,8 @@ msgid "Rare Part Signal"
 msgstr "Signal de pièce rare"
 
 #: data/events.json:events[rare_part_signal].toast
-msgid "Rare Part Signal %s of you! Follow the violet beam."
-msgstr "Pièce rare %s de toi ! Suis le rayon violet."
+msgid "A rare part signal %s of you. Follow the violet beam."
+msgstr "Signal d'une pièce rare au %s de toi. Suis le rayon violet."
 
 #: data/events.json:events[rare_part_signal].hud
 msgid "Dig up the part under the violet beam"

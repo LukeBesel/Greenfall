@@ -28,6 +28,10 @@ var _msg_t: Array[float] = []
 var _busiest: int = 0
 var _bursts: int = 0
 var _in_burst: bool = false
+## [calm] What pops without words: camera shakes and bale sales (each sale flies cubes to the counter).
+var _shakes: int = 0
+var _shake_by: Dictionary = {}  # strength (2 decimals) -> count
+var _sales: int = 0
 var _fleet_t: float = 0.0
 var _last_fleet: String = "-"
 var _last_beam: String = "-"  # [v7play] the purple beam's target, as a place name
@@ -51,6 +55,11 @@ func _ready() -> void:
 		_toasts += 1
 		_say("toast(%s): %s" % [kind, text])
 		_message())
+	EventBus.shake_requested.connect(func(s: float) -> void:
+		_shakes += 1
+		var k: String = "%.2f" % s
+		_shake_by[k] = int(_shake_by.get(k, 0)) + 1)
+	EventBus.cube_cashed.connect(func(_v: BigNum, _p: Vector3) -> void: _sales += 1)
 	get_tree().root.tree_exiting.connect(_summary)
 	get_tree().create_timer(3.0).timeout.connect(_bin_check)
 	if DevHooks.has("clarity-bench"):  # dev: open the workbench after S s (workbench shots)
@@ -216,4 +225,12 @@ static func beam_text(w: Node) -> String:
 
 
 func _summary() -> void:
+	var mins: float = maxf(_minutes(), 0.1)
+	_say("pops: %d camera shakes (%.1f a minute), %d sales with flying cubes (%.1f a minute)" % [_shakes, _shakes / mins, _sales, _sales / mins])
+	var ks: Array = _shake_by.keys()
+	ks.sort()
+	var by: PackedStringArray = []
+	for k: Variant in ks:
+		by.append("%s x%d" % [str(k), int(_shake_by[k])])
+	_say("shakes by strength: " + ", ".join(by))
 	_say("summary: %d card changes, %d toasts (%d cut), %d WREN lines, longest empty card %.0f s, %d bursts, busiest %d s had %d messages" % [_cards, _toasts, _cut, _wren_n, _worst_empty, _bursts, int(BURST_WINDOW_S), _busiest])
