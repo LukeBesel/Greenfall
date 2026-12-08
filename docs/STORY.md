@@ -17,15 +17,66 @@ again.
 
 ## How it plays across planets
 
-- **Verdance** first. Lumi walks from the crash base to Garden Row on the coast, builds the first
-  rocket there and hops between the old bases. When Verdance is about a quarter clean, its robots
-  can keep it going, and the next world opens.
 - **Leaving is not abandoning.** Every world keeps its robots working while Lumi is away, and the
   ground keeps greening. Coming back always shows it ("Garden Row: 31% clean, up 6% while you were
   away").
 - **Each world builds with its own money**, the block its old recycler presses from its own trash.
   Blocks are too heavy to fly between worlds, so every world pays its own way. Parts are the same
   everywhere.
+- A world opens the next one at about a quarter clean.
+
+## Verdance: the rocket that was too small (Lucas, 8 Dec)
+
+Lumi grew up in the Cradle's garden dome, where the ship's slow spin gives a gentle, light
+gravity. Everything he knows about weight he learned up there. That is the mistake the first half
+of Verdance is built on, and nobody has to explain it in a speech: the player feels it when the
+rocket fails.
+
+| Chapter | Place | What happens | What WREN gives it |
+|---|---|---|---|
+| 1. The crash yard | Bellford, near bank (Landing Yard) | Lumi wakes beside an old cleaning base in a river city the size of a real town. Bin, chest, Baler, signal tower, Glim. | Silent until the tower; then "Lumi. There you are." |
+| 2. The first crew | Bellford, near bank | Bot Bay and the first robots. Street by street through the near bank: houses, a school, the diner, the Parts inside them. | The near bank stops being a ruin and becomes a neighbourhood. |
+| 3. The bridge | The Wend lift bridge | A trash jam has locked the lift bridge for three hundred years. Clear it, repair the lift, lower it. Robots can cross. | "Nobody has crossed this bridge in three hundred years. Go on. I am watching." |
+| 4. The far bank | Bellford, far bank | Wake the far bank's base, build its crew, clean it. Enough Parts for a rocket. | Lumi builds the rocket he thinks will take him home. |
+| 5. Too heavy to leave | The launch, then Garden Row | He launches for the Cradle. The engines strain, the climb stalls, the rocket tips over and comes down on the coast at Garden Row. He is fine. The rocket is not. | The maths (lines below). It turns a failure into a shopping list. |
+| 6. The hunt | Gantry Works, the Fairground, Stack Works, Signal Heights | One rocket piece in each town: a frame, thrusters, fuel cells, guidance. Each town wakes a base and leaves a crew behind. | One line per piece (below). |
+| 7. A quarter of Verdance | All six places | The crews hold the towns; the green spreads between them. | The reason lines for 17%, 21% and 25% (below). |
+| 8. Off the ground | Bellford's pad | The four pieces fitted to the Mk V. This time it climbs, and keeps climbing. | "There. That is the sky, Lumi. You did the sums." |
+
+Six places before a quarter clean: Bellford (both banks), Garden Row, and four towns. The names
+Bellford and the Wend are proposals for the river city the map threads are building; the town
+names are the bases the game already has. Which town holds which piece follows what each place
+made: the crane yard rolled hull plates, the fair's Rocket Ride ran on real surplus thrusters, the
+Stack Works filled fuel cells, and Signal Heights kept the guidance unit with the star chart.
+
+### Lines for the Verdance arc
+
+The failed launch, in the air (very short, the climb stalling):
+- "Lumi, you are slowing down."
+- "Too heavy. Hold on."
+
+After the crash at Garden Row, said once, in this order:
+1. "Lumi. Are you in one piece? Good. The rocket is not."
+2. "I did the sums. Verdance pulls three times harder than the dome ever did. You learned weight up here, and so did I."
+3. "To get off the ground the rocket needs four things: thrusters, a frame that holds, fuel cells and guidance. The old towns kept all four."
+
+One line per rocket piece found:
+- Frame (Gantry Works): "Hull plates from the crane yard. This frame will not fold."
+- Thrusters (the Fairground): "The Rocket Ride's thrusters. Real ones. The fair bought them as surplus and painted them red."
+- Fuel cells (Stack Works): "Fuel cells, still sealed. They filled these for the last launch and kept four back."
+- Guidance (Signal Heights): "The mast's guidance unit. It still knows where the stars are."
+- All four fitted: "Thrusters, frame, fuel, guidance. I checked the sums again. They hold."
+
+Reason lines for the planet marks (under 80 characters):
+- 17%: "The more ground is clean, the more the crews can keep clean without you."
+- 21%: "Green is spreading between the towns. The Cradle can see it from up here."
+- 25%: "A quarter clean, and Verdance can look after itself. Then we fly on."
+
+The bridge:
+- Card: "Clear the bridge" / "The far bank has its own base, still asleep. This is the only way over."
+- Lowered: "Nobody has crossed this bridge in three hundred years. Go on. I am watching."
+
+## The five worlds
 
 | # | World | What it is | Money | Why go there | The question it leaves |
 |---|---|---|---|---|---|
