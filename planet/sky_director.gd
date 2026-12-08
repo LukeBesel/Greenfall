@@ -432,7 +432,10 @@ func _apply_sphere() -> void:
 	sun.light_energy = 2.7 * sun_up * float(_suns["a"].get("energy", 1.0)) * (1.0 - 0.55 * storm)
 	# [v5look] Dusty air warms the noon sun (flat Verdance's golden light); it whitens as the air clears.
 	var noon_col: Color = Color(1.0, 0.95, 0.87).lerp(Color(1.0, 0.92, 0.79), haze)
-	sun.light_color = Color(1.0, 0.66, 0.4).lerp(noon_col, smoothstep(0.08, 0.5, e1))
+	# [sky] Three steps down the sky: a deep orange as it touches the horizon, gold through the
+	# golden hour, the noon white above about 25 degrees.
+	var gold_col := Color(1.0, 0.76, 0.5)
+	sun.light_color = Color(1.0, 0.54, 0.3).lerp(gold_col, smoothstep(0.0, 0.16, e1)).lerp(noon_col, smoothstep(0.16, 0.45, e1))
 	sun.visible = sun.light_energy > 0.01
 	companion.global_basis = _toward_dir(s2)
 	# [art1] The companion casts no shadow, so all of its light lands inside the primary's shadows:
@@ -455,6 +458,7 @@ func _apply_sphere() -> void:
 	sky_shader.set_shader_parameter("space", 1.0 if space else 0.0)
 	sky_shader.set_shader_parameter("haze", haze)
 	sky_shader.set_shader_parameter("clarity", clarity)
+	sky_shader.set_shader_parameter("morning", 1.0 if time_of_day < 0.5 else 0.0)  # [sky] dawn's cooler palette
 	sky_shader.set_shader_parameter("clouds", clouds)
 	sky_shader.set_shader_parameter("cloud_t", _cloud_t)
 	sky_shader.set_shader_parameter("storm", clampf(maxf(storm, film_dust), 0.0, 1.0))
@@ -466,17 +470,23 @@ func _apply_sphere() -> void:
 	# [art1] The fill is the sky's radiance map: blue from above, the ground's warm bounce from
 	# below (orbit_sky.gdshader paints it), a little flat colour under it. It was 40-70% flat colour.
 	var low_sun: float = day * (1.0 - smoothstep(0.1, 0.45, maxf(e1, 0.0)))  # dawn and dusk
+	# [sky] Blue hour: the suns are down but the sky still glows (orbit_sky.gdshader keeps it lit
+	# to about 14 degrees down); the light is a soft, clear blue for a while before the night.
+	var blue_hr: float = smoothstep(-0.24, -0.02, e1) * (1.0 - sun_up)
 	# [light] The fill has to carry the shade by itself when the suns are low: by day the unshadowed
 	# companion stands high and lights the shadows (a third of the key), at dawn and dusk it grazes
 	# the ground and the shade fell to navy (the pad at dusk: 26 of 255). The low sky is bright
 	# then, and the eye is open: the fill doubles and warms, so shade reads as cool against the
 	# orange key instead of as a hole. At night the same: the fill, not the moon, makes it readable.
-	env.ambient_light_energy = (lerpf(1.08, 1.2, day) + 1.25 * low_sun) * (1.0 + 0.45 * lift) * (1.0 - 0.4 * nd)
+	env.ambient_light_energy = (lerpf(1.08, 1.2, day) + 1.25 * low_sun + 0.7 * blue_hr) * (1.0 + 0.45 * lift) * (1.0 - 0.4 * nd)
 	# [v5look] By day the fill is part sky, part warm bounce off the dusty ground (the blue sky
 	# alone gave cold, hard shadows next to flat Verdance); at night the blue fill as before.
 	env.ambient_light_sky_contribution = lerpf(0.55, 0.85, day) - 0.3 * low_sun
-	var amb_day: Color = Color(0.8, 0.86, 0.96).lerp(Color(0.97, 0.9, 0.78), haze).lerp(Color(1.0, 0.76, 0.6), low_sun * 0.8)
-	var amb := Color(0.42, 0.48, 0.62).lerp(amb_day, day)  # [light] night fill: cool grey-blue, not pure blue
+	# [sky] With a low sun the fill is the clear sky opposite it: cool, so shade reads blue-violet
+	# against the orange key (it was warmed to match the key, and the frame went one flat orange).
+	var amb_day: Color = Color(0.8, 0.86, 0.96).lerp(Color(0.97, 0.9, 0.78), haze).lerp(Color(0.84, 0.8, 0.94), low_sun * 0.75)
+	var amb := Color(0.4, 0.47, 0.66).lerp(amb_day, day)  # [light] night fill: cool grey-blue, not pure blue
+	amb = amb.lerp(Color(0.5, 0.56, 0.84), blue_hr * 0.7)
 	if night_tint.a > 0.0:
 		amb = amb.lerp(Color(night_tint.r, night_tint.g, night_tint.b), night_tint.a * night * 0.5)
 	env.ambient_light_color = amb
@@ -520,18 +530,20 @@ func _apply_sphere() -> void:
 		env.ssr_fade_in = 0.3
 		env.ssr_fade_out = 2.0
 		env.ssr_depth_tolerance = 0.3
-	env.fog_density = lerpf(0.0005, 0.0014, haze) * fog_scale  # [v5look] a real haze in Act 1
+	env.fog_density = lerpf(0.0005, 0.0014, haze) * fog_scale * lerpf(1.0, 0.7, clarity)  # [v5look] a real haze in Act 1; [sky] clean air sees farther
 	env.fog_sky_affect = 0.0
 	env.adjustment_enabled = true
 	# [light] Night keeps less colour than day (the eye does): it was a saturated blue wash (0.6).
 	# Low sun: less added contrast, the long shadows already carry it.
-	env.adjustment_saturation = lerpf(0.92, 1.2, day) - 0.08 * low_sun
-	env.adjustment_contrast = lerpf(0.96, 1.12, day) - 0.07 * low_sun + 0.08 * film
+	# [sky] Clean air: colours a little richer by day (the dust greys them).
+	env.adjustment_saturation = lerpf(0.86, 1.2, day) - 0.08 * low_sun + 0.04 * clarity * day
+	env.adjustment_contrast = lerpf(0.97, 1.12, day) - 0.07 * low_sun + 0.08 * film
 	# [v5look] Warm golden haze (flat Verdance's fog), orange toward dawn and dusk. The sky shader
 	# paints its horizon band in this same colour, so far land fades into the sky, not against it.
 	var fog_day: Color = Color(0.62, 0.75, 0.94).lerp(Color(0.9, 0.81, 0.68), haze * 0.85)
 	fog_day = fog_day.lerp(Color(0.96, 0.62, 0.42), low_sun * 0.55)
 	var fog_night: Color = Color(0.12, 0.16, 0.27) * (1.0 + 0.6 * lift)  # [art1] far land lifts into the night horizon
+	fog_night = fog_night.lerp(Color(0.3, 0.32, 0.5), blue_hr * 0.6)  # [sky] the blue hour's horizon
 	if night_tint.a > 0.0:
 		fog_night = fog_night.lerp(Color(night_tint.r, night_tint.g, night_tint.b) * 0.4, night_tint.a)
 	env.fog_light_color = fog_night.lerp(fog_day, day)

@@ -25,6 +25,7 @@ uniform float haze = 1.0;         // 1 dusty (Act 1) .. 0 clear
 // early (the dust over the start town); clarity keeps going all game: a deeper blue, whiter clouds,
 // more stars. SkyDirector.clarity_of(cleaned share).
 uniform float clarity = 0.0;
+uniform float morning = 0.0;      // [sky] 1 before noon: dawn takes a fresher, pinker palette than dusk
 uniform float clouds = 0.35;      // cloud cover 0..1
 uniform float cloud_t = 0.0;      // seconds (wind drift)
 uniform float storm = 0.0;        // dust storm 0..1
@@ -81,35 +82,89 @@ vec3 star_dir(vec3 d) {
 #include "res://planet/orbit/sky_night.gdshaderinc"
 #include "res://planet/orbit/sky_clouds.gdshaderinc"
 
+// [sky] The sky of a low sun, for a sun elevation s (sine) from about 0.3 down to -0.25 (the end
+// of twilight). Toward the sun the warm colours climb high: a red-orange rim, gold, peach, a
+// dusty rose, then the deepening blue. Away from the sun, once it is down: the planet's shadow,
+// a dark blue band on the horizon that rises as the sun sinks, under a pink belt.
+vec3 low_sky(float h, float side, float s) {
+	float rise = 1.0 - smoothstep(-0.04, 0.08, s);  // 0 golden hour .. 1 sun down
+	float reach = mix(0.08, mix(0.32, 0.22, rise), side * side);  // how high the warm colours climb
+	float t = h / reach;
+	vec3 warm = mix(vec3(1.0, 0.34, 0.1), vec3(1.0, 0.56, 0.24), smoothstep(0.0, 0.22, t));
+	warm = mix(warm, vec3(1.0, 0.72, 0.5), smoothstep(0.18, 0.55, t));
+	warm = mix(warm, vec3(0.74, 0.6, 0.7), smoothstep(0.5, 1.0, t));
+	// Dawn: less red, more rose and pale gold, a cooler lilac above (dusk's air is warmer and dustier).
+	vec3 dawn = mix(vec3(1.0, 0.48, 0.3), vec3(1.0, 0.7, 0.44), smoothstep(0.0, 0.25, t));
+	dawn = mix(dawn, vec3(0.97, 0.78, 0.72), smoothstep(0.2, 0.55, t));
+	dawn = mix(dawn, vec3(0.68, 0.66, 0.82), smoothstep(0.5, 1.0, t));
+	warm = mix(warm, dawn, morning * 0.8);
+	// A clean planet: the reds stay red and the blue stays blue (dust muddies both toward brown).
+	warm = mix(warm, warm * vec3(0.92, 0.86, 0.8) + vec3(0.04), haze * 0.5);
+	vec3 zen_low = mix(vec3(0.17, 0.25, 0.5), vec3(0.12, 0.21, 0.5), clarity);
+	vec3 c = mix(warm, zen_low, smoothstep(0.75, 2.2, t));
+	// Away from the sun.
+	float shadow_h = clamp(-s * 0.55, 0.0, 0.09);
+	// (The belt shows once the sun is down and fades as the shadow climbs past it.)
+	float belt_on = 1.0 - smoothstep(-0.02, 0.14, s);
+	vec3 belt = mix(vec3(0.84, 0.65, 0.7), vec3(0.34, 0.34, 0.54), smoothstep(0.06, 0.18, -s));
+	vec3 anti_c = mix(vec3(0.5, 0.6, 0.8), belt, belt_on);  // pale before sunset, pink after, violet late
+	anti_c = mix(anti_c, zen_low, smoothstep(shadow_h + 0.05, shadow_h + 0.3, h));
+	anti_c = mix(vec3(0.19, 0.25, 0.43), anti_c, smoothstep(shadow_h - 0.012, shadow_h + 0.02, h) * belt_on + (1.0 - belt_on));
+	return mix(anti_c, c, smoothstep(0.08, 0.75, side));
+}
+
+
+// [sky] A sun's disc: limb-darkened, sharp-edged (a few pixels of soft edge), radius r radians;
+// a is the angle off its centre.
+float sun_disc(float a, float r) {
+	float x = clamp(a / r, 0.0, 1.0);
+	float mu = sqrt(1.0 - x * x);
+	return (1.0 - smoothstep(0.9, 1.06, a / r)) * (1.0 - 0.55 * (1.0 - mu));
+}
+
+
 void sky() {
 	vec3 d = normalize(EYEDIR);
 	float e = dot(d, up_dir);  // elevation of the view ray
 	float h = clamp(e, 0.0, 1.0);
 	// Vivid even in Act 1 (owner): the dust only warms the low sky, the zenith stays blue.
-	vec3 zen = mix(zenith_clear, zenith_day, haze * 0.4);
+	// [sky] Clarity (the whole planet cleaned) deepens it further, all game long.
+	vec3 zen = mix(zenith_clear, vec3(0.09, 0.27, 0.7), clarity);
+	zen = mix(vec3(dot(zen, vec3(0.3, 0.5, 0.2))), zen, 0.8);  // deep, not electric (the grade adds saturation on top)
+	zen = mix(zen, zenith_day, haze * 0.4);
 	zen = mix(zen, vec3(dot(zen, vec3(0.3, 0.5, 0.2))) + vec3(0.0, 0.02, 0.08), haze * 0.3);  // [light] dusty air: a greyer blue overhead
 	// [v5look] The dust is a warm golden haze over the lower sky (flat Verdance's look); it
-	// thins out as the planet is cleaned.
-	vec3 hor = mix(horizon_clear, horizon_day, haze * 0.7);
+	// thins out as the planet is cleaned. [sky] Clean air: a pale, nearly white blue on the horizon.
+	vec3 hor = mix(mix(horizon_clear, vec3(0.66, 0.79, 0.95), clarity * 0.85), horizon_day, haze * 0.7);
 	// [art1] The dome goes blue quickly above the dust (it was beige to 40 degrees up); the dust
 	// is a band low on the horizon, where it also is the brightest part of the sky.
-	vec3 day_col = mix(hor, zen, 1.0 - exp(-h * mix(6.5, 3.0, haze)));  // [light] the tan haze stands higher in dusty air (4.2)
+	vec3 day_col = mix(hor, zen, 1.0 - exp(-h * mix(mix(6.5, 4.2, clarity), 3.0, haze)));  // [light] the tan haze stands higher in dusty air (4.2)
 	day_col = mix(day_col, horizon_day, haze * 0.4 * (1.0 - smoothstep(0.0, 0.2, h)));
 	float lift = 1.0 + 0.7 * night_lift - 0.5 * night_dark;
 	vec3 night_col = mix(horizon_night, zenith_night, pow(h, 0.7)) * lift;
-	// [light] The sky and the sun agree: with the sun low the dome is no longer the noon blue. The
-	// zenith goes deeper and greyer, and the whole low sky (not only the side of the sun) takes a
-	// warm band, widest toward the sun.
 	float s1e = dot(sun1_dir, up_dir);
-	float low1 = (1.0 - smoothstep(0.0, 0.35, abs(s1e))) * smoothstep(-0.2, 0.0, s1e);
-	day_col = mix(day_col, day_col * vec3(0.62, 0.66, 0.78) + vec3(0.05, 0.04, 0.04), low1 * 0.75 * smoothstep(0.05, 0.6, h));
-	day_col = mix(day_col, mix(dusk, vec3(1.0, 0.86, 0.7), 0.55), low1 * 0.5 * exp(-h * 7.0));
-	vec3 col = mix(night_col, day_col, day);
-	// The horizon takes the depth fog's colour, so distant land melts into the sky.
-	col = mix(col, fog_col, (0.55 + 0.35 * haze) * (1.0 - smoothstep(0.0, 0.1, h)) * (1.0 - space));
-	// Low sun: warm glow toward it along the horizon.
-	float toward1 = pow(max(dot(d, normalize(sun1_dir - up_dir * s1e + up_dir * 0.001)), 0.0), 3.0);
-	col += dusk * low1 * toward1 * (1.0 - h) * 0.8;
+	float s2e = dot(sun2_dir, up_dir);
+	float low1 = (1.0 - smoothstep(0.0, 0.35, abs(s1e))) * smoothstep(-0.2, 0.0, s1e);  // (the clouds read it)
+	// [sky] Where the view looks round the horizon: 1 toward the sun, 0 away from it.
+	vec3 dh = d - up_dir * e;
+	vec3 sh = sun1_dir - up_dir * s1e;
+	float side = dot(dh, sh) / max(length(dh) * length(sh), 1e-4) * 0.5 + 0.5;
+	// [sky] Golden hour, sunset and twilight. The low sky takes over as the sun nears the horizon
+	// (by s = 0.3, about 17 degrees up); after sunset the dome dims slowly, the side of the sun
+	// keeping its glow longest, until the night is there at about 14 degrees down.
+	float g = 1.0 - smoothstep(0.0, 0.4, s1e);
+	g *= sqrt(g);
+	vec3 lit = mix(day_col, low_sky(h, side, s1e), g);
+	float tw = smoothstep(-0.25, 0.01, max(s1e, s2e - 0.04));
+	float keep = mix(tw * tw * tw, tw, side * side * mix(0.55, 1.0, 1.0 - h));
+	lit *= mix(0.3, 1.0, smoothstep(-0.2, 0.02, s1e));
+	vec3 col = mix(night_col, lit, max(keep, day * (1.0 - g * 0.5)));
+	// The horizon takes the depth fog's colour, so distant land melts into the sky. [sky] A
+	// narrower band in clean air, and not over the glow of a low sun.
+	float fogband = 1.0 - smoothstep(0.0, mix(0.1, 0.05, clarity), h);
+	// (Away from a sun that is down the planet's shadow lies on the horizon: no lighter band under it.)
+	float shade_side = g * (1.0 - side) * (1.0 - smoothstep(-0.02, 0.06, s1e));
+	col = mix(col, fog_col, (0.55 + 0.35 * haze) * fogband * (1.0 - space) * (1.0 - 0.75 * g * side * side) * (1.0 - 0.7 * shade_side));
 	// Moonlit night: a faint cool glow around the moon.
 	float cm = dot(d, moon_dir);
 	float vism = smoothstep(-0.03, 0.03, dot(moon_dir, up_dir));
@@ -122,24 +177,34 @@ void sky() {
 	float c1 = dot(d, sun1_dir);
 	float c2 = dot(d, sun2_dir);
 	float vis1 = smoothstep(-0.02, 0.02, s1e);
-	float vis2 = smoothstep(-0.02, 0.02, dot(sun2_dir, up_dir));
+	float vis2 = smoothstep(-0.02, 0.02, s2e);
 	float clear_sky = 1.0 - storm * 0.8;
 	// [v5look] The discs stay out of the radiance map: the ambient light is the sky's, the suns
 	// are real lights already (with the discs in, sunlit pale ground was lit twice and blew out).
 	float disc_on = AT_CUBEMAP_PASS ? 0.0 : 1.0;
-	col += sun1_color * (smoothstep(0.9994, 0.9997, c1) * 14.0 * disc_on + pow(max(c1, 0.0), 220.0) * 1.2 * disc_on + pow(max(c1, 0.0), 12.0) * 0.12) * vis1 * clear_sky;
-	float r2 = 0.0006 * sun2_size * sun2_size;  // 1 - cos(radius), radius ~ sun2_size of the primary
-	col += sun2_color * (smoothstep(1.0 - r2 * 1.2, 1.0 - r2 * 0.8, c2) * 9.0 * sun2_strength + pow(max(c2, 0.0), 300.0) * 0.8 * sun2_strength) * vis2 * clear_sky * disc_on;
+	// [sky] The suns: a crisp limb-darkened disc (1 degree; it was a 4-degree blob under a wide
+	// glare), a tight bloom, then the aureole, the bright scatter round a sun that is wide in
+	// dusty air and tight in clean air. Low suns redden and dim through the long air path.
+	float a1 = 2.0 * asin(clamp(length(d - sun1_dir) * 0.5, 0.0, 1.0));
+	float a2 = 2.0 * asin(clamp(length(d - sun2_dir) * 0.5, 0.0, 1.0));
+	float r1 = 0.02;
+	float r2s = r1 * sun2_size;
+	float path1 = smoothstep(-0.02, 0.3, s1e);
+	vec3 ext1 = mix(vec3(1.0, 0.42, 0.16), vec3(1.0), path1 * (1.0 - 0.25 * haze));
+	// (The display clips a little above the bright low sky: a strong aureole turns into one flat
+	// white blob round the sun, so it stays faint and the disc does the work.)
+	float aw = mix(0.05, 0.14, haze) * mix(1.0, 0.6, clarity);
+	float aur1 = exp(-a1 / aw) * mix(0.07, 0.22, haze) * mix(1.0, 0.6, clarity) + pow(max(c1, 0.0), 5.0) * 0.04 * (0.4 + haze);
+	float bloom1 = exp(-max(a1 - r1, 0.0) / (r1 * 0.4)) * 0.6;
+	col += sun1_color * ext1 * ((sun_disc(a1, r1) * mix(5.0, 16.0, path1) + bloom1) * disc_on + aur1 * mix(1.0, 0.6, float(AT_CUBEMAP_PASS))) * vis1 * clear_sky;
+	float path2 = smoothstep(-0.02, 0.3, s2e);
+	vec3 ext2 = mix(vec3(1.0, 0.5, 0.25), vec3(1.0), path2);
+	float aur2 = exp(-a2 / (aw * 0.6)) * mix(0.04, 0.12, haze) * mix(1.0, 0.6, clarity);
+	float bloom2 = exp(-max(a2 - r2s, 0.0) / (r2s * 0.35)) * 0.35;
+	col += sun2_color * ext2 * ((sun_disc(a2, r2s) * mix(4.0, 10.0, path2) + bloom2) * sun2_strength * disc_on + aur2 * sun2_strength) * vis2 * clear_sky;
 	// The moon: a pale disc with soft maria, bright at night, a ghost by day.
 	float md = smoothstep(0.99972, 0.99978, cm);
-	if (md > 0.0) {
-		float maria = fbm(star_dir(d) * 60.0);  // [light] soft seas (900: a dotted ball)
-		// [light] By day a pale ghost, lighter than the sky behind it (it was mixed toward dark seas:
-		// a blotched grey ball in the afternoon sky).
-		vec3 moon_n = moon_color * mix(0.5, 1.6, smoothstep(0.3, 0.7, maria)) * 1.6;
-		vec3 moon_d = col + moon_color * mix(0.05, 0.12, smoothstep(0.3, 0.7, maria));
-		col = mix(col, mix(moon_n, moon_d, day), md * vism * clear_sky);
-	}
+	col = moon_disc(col, d, cm, md, vism, clear_sky);  // [sky] planet/orbit/sky_night.gdshaderinc
 	col = night_stars(col, d, e, clear_sky, AT_CUBEMAP_PASS);
 	col = cloud_deck(col, d, e, c1, cm, vism, vis1, low1, lift);
 	// Below the horizon: the planet curves away; show haze, never black.
@@ -159,7 +224,7 @@ void sky() {
 	if (space > 0.5) {
 		vec3 cell = floor(star_dir(d) * 260.0);
 		col = vec3(0.004, 0.006, 0.014) + vec3(0.85, 0.9, 1.0) * step(0.9975, hash3(cell)) * (0.5 + hash3(cell + 7.0))
-			+ sun1_color * smoothstep(0.9994, 0.9997, c1) * 14.0 + sun2_color * smoothstep(1.0 - r2 * 1.2, 1.0 - r2 * 0.8, c2) * 9.0 * sun2_strength
+			+ sun1_color * sun_disc(a1, r1) * 16.0 + sun2_color * sun_disc(a2, r2s) * 10.0 * sun2_strength
 			+ moon_color * md * 1.2;
 	}
 	COLOR = col;
