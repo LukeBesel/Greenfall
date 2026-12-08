@@ -9,6 +9,27 @@ robots help; cleaned land turns green. The round planet is the only game. Kid-si
 Read first: `CLAUDE.md` (commands and every check), the top of `docs/ROADMAP.md` (hand-off of 26 Nov), `docs/OWNER_FEEDBACK.md`
 (the owner's words; items 89-116 are the current spec), `docs/QA_VERDANCE.md`.
 
+## The owner's direction, 8 Dec (overrides anything older; every track follows it)
+"Focus on perfecting vibe and feel / looks. This needs to look really good and have no bugs. It should guide you easily through the
+game and solely just focus on this one planet. Moon sweeper vibes but dont make it feel like ai. Like a professional sci-fi game to
+clean up this planet."
+
+What that means for the work:
+- **One planet.** Verdance is the whole game for this release. No work on other planets, the system map beyond what leaving
+  Verdance needs, Cradle modes or post-game. Where the game points at other planets, it should end well on Verdance instead.
+- **Looks and feel come first**, then bugs, then guidance. New features only when they serve those three.
+- **Moon Sweepers mood:** a calm, satisfying clean-up job on a lonely world. Slow sweeps that leave a clean trail, chunky readable
+  machines doing honest work, quiet atmosphere, the pleasure of a tidy patch growing. Not loud, not busy, not jokey.
+- **Professional sci-fi, not "made by AI".** The usual tells to remove: everything glowing cyan; a different style on every object;
+  random greebles with no function; noise textures that mean nothing; purple-pink gradients; over-saturated colour; too many things
+  moving and popping at once; walls of text and toasts; names and lines that sound generated. What a studio does instead: ONE
+  restrained palette and material language used everywhere (see docs/ART_DIRECTION.md once track A0 has written it); forms that
+  follow function (you can see how a machine opens, lifts, rolls, is serviced); light with a clear key and soft fill; empty space
+  left empty; few, deliberate accent colours with a meaning (one colour = interact, one = danger, one = Lumi); motion with weight
+  and a reason; short plain text, said once.
+- **No bugs:** a fault found in play is fixed at its cause with a check that fails before the fix. Nothing is "known flaky".
+- **Easy guidance:** at every moment a new player knows the one next thing to do and where; one card, one beam, no bursts.
+
 ## Rules for every track
 - Work only on your own branch (named in your prompt). Push only to it. Never push to `claude/kind-wright-rhxixd`, never force-push,
   never touch another track's branch. Open no pull request unless your prompt says so (if your session's own rules make you open a
@@ -50,6 +71,13 @@ futuristic; real far-future hardware and places in real light; big changes welco
 Blender 4.0 (`blender -b --python x.py`); for bakes `pip install --break-system-packages bpy` (Blender 5.3 as a module; the 4.0
 build bakes black). Look tools: `tools/art_shots.sh`, `tools/frame_stats.py`, `tools/art_board.py`, `--life-tour` flags.
 
+- **A0 art-direction** (`art/direction`): the art director and looks critic. Owns `docs/ART_DIRECTION.md`, `docs/art/review/**`,
+  `tools/art_shots.sh`, `tools/art_board.py`, `tools/frame_stats.py`. List: write the style bible first (palette with values, the
+  material set, light rules per time of day, shape language for machines and buildings, the accent colours and their meaning, UI
+  and effects rules, a "do not" list with pictures from the current game), short enough to follow; then tour the whole game from
+  the play camera (yard, town, lake, far bases, flight, screens, film) on every art and screens branch as they push, and send each
+  track, through the main session, a numbered list of what breaks the bible or looks cheap or generated, worst first, with frames.
+  You judge and direct; you change only your own files.
 - **A1 art-lumi** (`art/lumi`): Lumi and the worker robots. Owns `player/patch_model.gd`, `player/lumi_style_rig.gd`,
   `art/models/aurora/**`, `tools/hero/**`, `scenes/hero_preview.*`, robot visuals (`robots/**` visual code only, `art/models/robots/**`),
   `docs/HANDOVER_AURORA.md`. List: staged render of everything unrendered (portrait, play camera, the six designs, Locker choices,
