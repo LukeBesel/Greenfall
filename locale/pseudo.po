@@ -1650,7 +1650,7 @@ msgstr "[Ŕôbôţš bûîļţ ~]"
 msgid "Time played"
 msgstr "[Ţîmé þļàýéð ~]"
 
-#: steam/demo_end_screen.gd:78 ui/main_menu.gd:410
+#: steam/demo_end_screen.gd:78 ui/main_menu.gd:465
 msgid "Wishlist on Steam"
 msgstr "[Ŵîšĥļîšţ ôñ Šţéàm ~~~]"
 
@@ -1666,7 +1666,7 @@ msgstr "[Ţîţļé šçŕééñ ~]"
 msgid "Keep playing: the first district stays open, at base level %d."
 msgstr "[Ķééþ þļàýîñĝ: ţĥé ƒîŕšţ ðîšţŕîçţ šţàýš ôþéñ, àţ bàšé ļévéļ %d. ~~~~~~~~~~~~~~~~~~~]"
 
-#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:889 ui/main_menu.gd:649
+#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:889 ui/main_menu.gd:929
 msgid "%dh %02dm"
 msgstr "[%dĥ %02dm ~]"
 
@@ -3423,7 +3423,7 @@ msgstr "[Ĝļîm îš šţîļļ šçàññîñĝ. Ţŕý àĝàîñ îñ à mô
 msgid "Watch the opening again"
 msgstr "[Ŵàţçĥ ţĥé ôþéñîñĝ àĝàîñ ~~~~~]"
 
-#: tools/title_walk.gd:70 ui/main_menu.gd:381 ui/profile_picker.gd:110
+#: tools/title_walk.gd:70 ui/main_menu.gd:436 ui/profile_picker.gd:110
 msgid "Continue"
 msgstr "[Çôñţîñûé ~]"
 
@@ -3446,7 +3446,7 @@ msgstr "[Ðéļéţé ~]"
 msgid "Cancel"
 msgstr "[Çàñçéļ ~]"
 
-#: tools/title_walk.gd:80 ui/main_menu.gd:393 ui/profile_picker.gd:112
+#: tools/title_walk.gd:80 ui/main_menu.gd:448 ui/profile_picker.gd:112
 msgid "Play"
 msgstr "[Þļàý ~]"
 
@@ -3454,12 +3454,11 @@ msgstr "[Þļàý ~]"
 msgid "Erase and start"
 msgstr "[Éŕàšé àñð šţàŕţ ~~]"
 
-#: tools/title_walk.gd:153 ui/main_menu.gd:411 ui/main_menu.gd:775
-#: ui/pause_menu.gd:87
+#: tools/title_walk.gd:153 ui/main_menu.gd:468 ui/pause_menu.gd:87
 msgid "Settings"
 msgstr "[Šéţţîñĝš ~]"
 
-#: tools/title_walk.gd:153 tools/walk_opening.gd:866 ui/main_menu.gd:413
+#: tools/title_walk.gd:153 tools/walk_opening.gd:866 ui/main_menu.gd:472
 #: ui/pause_menu.gd:91
 msgid "Quit"
 msgstr "[Qûîţ ~]"
@@ -4270,7 +4269,7 @@ msgstr "[MÀÐÉ ŴÎŢĤ ĻÔVÉ ÀÑÐ ĴÛÑĶ ~~~~~]"
 msgid "Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall."
 msgstr "[Çôðé, þŕôçéðûŕàļ méšĥéš, šýñţĥéšîžéð mûšîç àñð šôûñð, àñð ŵŕîţîñĝ àŕé ôŕîĝîñàļ ţô Ĝŕééñƒàļļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/credits_roll.gd:148 ui/main_menu.gd:830
+#: ui/credits_roll.gd:148 ui/main_menu.gd:1124
 msgid "Music by Lucas"
 msgstr "[Mûšîç bý Ļûçàš ~~]"
 
@@ -5230,101 +5229,101 @@ msgstr "[Ûñšàvéð çĥàñĝéš ~~]"
 msgid "Part of this look is still locked."
 msgstr "[Þàŕţ ôƒ ţĥîš ļôôķ îš šţîļļ ļôçķéð. ~~~~~~~~~]"
 
-#: ui/main_menu.gd:334
+#: ui/main_menu.gd:379
 msgid "One small robot. One very big cleanup."
 msgstr "[Ôñé šmàļļ ŕôbôţ. Ôñé véŕý bîĝ çļéàñûþ. ~~~~~~~~~~]"
 
-#: ui/main_menu.gd:338
+#: ui/main_menu.gd:384
 msgid "DEMO  ·  the first district"
 msgstr "[ÐÉMÔ  ·  ţĥé ƒîŕšţ ðîšţŕîçţ ~~~~~~]"
 
-#: ui/main_menu.gd:402
+#: ui/main_menu.gd:454
 msgid "New profile"
 msgstr "[Ñéŵ þŕôƒîļé ~]"
 
-#: ui/main_menu.gd:405
+#: ui/main_menu.gd:458
 msgid "Profiles"
 msgstr "[Þŕôƒîļéš ~]"
 
-#: ui/main_menu.gd:405
+#: ui/main_menu.gd:458
 msgid "Rename, start over, delete"
 msgstr "[Ŕéñàmé, šţàŕţ ôvéŕ, ðéļéţé ~~~~~~]"
 
-#: ui/main_menu.gd:420
+#: ui/main_menu.gd:486
+msgid "{ui_accept}  select     {ui_cancel}  back"
+msgstr "[{ui_accept}  šéļéçţ     {ui_cancel}  bàçķ ~~~~~~~~~~~]"
+
+#: ui/main_menu.gd:491
 msgid "Made with Godot"
 msgstr "[Màðé ŵîţĥ Ĝôðôţ ~~]"
 
-#: ui/main_menu.gd:649
+#: ui/main_menu.gd:929
 msgid "%dm"
 msgstr "[%dm ~]"
 
 #. Continue button subtitle: the planet, play time, cube count (e.g. "Verdance · 1h 05m · 3.4K cubes").
-#: ui/main_menu.gd:656 ui/profile_picker.gd:136
+#: ui/main_menu.gd:936 ui/profile_picker.gd:136
 msgid "%s cubes"
 msgstr "[%s çûbéš ~]"
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Jan"
 msgstr "[Ĵàñ ~]"
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Feb"
 msgstr "[Féb ~]"
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Mar"
 msgstr "[Màŕ ~]"
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Apr"
 msgstr "[Àþŕ ~]"
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "May"
 msgstr "[Màý ~]"
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Jun"
 msgstr "[Ĵûñ ~]"
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Jul"
 msgstr "[Ĵûļ ~]"
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Aug"
 msgstr "[Àûĝ ~]"
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Sep"
 msgstr "[Šéþ ~]"
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Oct"
 msgstr "[Ôçţ ~]"
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Nov"
 msgstr "[Ñôv ~]"
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Dec"
 msgstr "[Ðéç ~]"
 
-#: ui/main_menu.gd:775
-msgid "Credits"
-msgstr "[Çŕéðîţš ~]"
-
-#: ui/main_menu.gd:801
+#: ui/main_menu.gd:1095
 msgid "CREDITS"
 msgstr "[ÇŔÉÐÎŢŠ ~]"
 
-#: ui/main_menu.gd:816 ui/profile_picker.gd:49 ui/settings_panel.gd:123
+#: ui/main_menu.gd:1110 ui/profile_picker.gd:49 ui/settings_panel.gd:123
 #: ui/settings_panel.gd:148 ui/world_picker.gd:53
 msgid "Back"
 msgstr "[Bàçķ ~]"
 
-#: ui/main_menu.gd:829
+#: ui/main_menu.gd:1123
 msgid ""
 "[b][color=#%s]GREENFALL[/color][/b]\n"
 "Code, procedural meshes, synthesized audio and writing are original to Greenfall.\n"
@@ -5334,11 +5333,11 @@ msgstr ""
 "Çôðé, þŕôçéðûŕàļ méšĥéš, šýñţĥéšîžéð àûðîô àñð ŵŕîţîñĝ àŕé ôŕîĝîñàļ ţô Ĝŕééñƒàļļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]\n"
 "\n"
 
-#: ui/main_menu.gd:833
+#: ui/main_menu.gd:1127
 msgid "Third-party assets: CC0, Poly Haven (polyhaven.com)."
 msgstr "[Ţĥîŕð-þàŕţý àššéţš: ÇÇ0, Þôļý Ĥàvéñ (þôļýĥàvéñ.çôm). ~~~~~~~~~~~~~~~]"
 
-#: ui/main_menu.gd:851
+#: ui/main_menu.gd:1145
 msgid "%s [color=#%s]by %s[/color]"
 msgstr "[%s [color=#%s]bý %s[/color] ~~~~~~]"
 

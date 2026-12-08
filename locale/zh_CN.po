@@ -1647,7 +1647,7 @@ msgstr "已建造机器人"
 msgid "Time played"
 msgstr "游戏时长"
 
-#: steam/demo_end_screen.gd:78 ui/main_menu.gd:410
+#: steam/demo_end_screen.gd:78 ui/main_menu.gd:465
 msgid "Wishlist on Steam"
 msgstr "在 Steam 上加入愿望单"
 
@@ -1663,7 +1663,7 @@ msgstr "标题画面"
 msgid "Keep playing: the first district stays open, at base level %d."
 msgstr "继续游戏：第一个街区仍然开放，基地等级 %d。"
 
-#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:889 ui/main_menu.gd:649
+#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:889 ui/main_menu.gd:929
 msgid "%dh %02dm"
 msgstr "%d时%02d分"
 
@@ -3414,7 +3414,7 @@ msgstr "Glim 还在扫描。稍后再试。"
 msgid "Watch the opening again"
 msgstr "再看一遍开头"
 
-#: tools/title_walk.gd:70 ui/main_menu.gd:381 ui/profile_picker.gd:110
+#: tools/title_walk.gd:70 ui/main_menu.gd:436 ui/profile_picker.gd:110
 msgid "Continue"
 msgstr "继续"
 
@@ -3437,7 +3437,7 @@ msgstr "删除"
 msgid "Cancel"
 msgstr "取消"
 
-#: tools/title_walk.gd:80 ui/main_menu.gd:393 ui/profile_picker.gd:112
+#: tools/title_walk.gd:80 ui/main_menu.gd:448 ui/profile_picker.gd:112
 msgid "Play"
 msgstr "开始游戏"
 
@@ -3445,12 +3445,11 @@ msgstr "开始游戏"
 msgid "Erase and start"
 msgstr "删除并开始"
 
-#: tools/title_walk.gd:153 ui/main_menu.gd:411 ui/main_menu.gd:775
-#: ui/pause_menu.gd:87
+#: tools/title_walk.gd:153 ui/main_menu.gd:468 ui/pause_menu.gd:87
 msgid "Settings"
 msgstr "设置"
 
-#: tools/title_walk.gd:153 tools/walk_opening.gd:866 ui/main_menu.gd:413
+#: tools/title_walk.gd:153 tools/walk_opening.gd:866 ui/main_menu.gd:472
 #: ui/pause_menu.gd:91
 msgid "Quit"
 msgstr "退出"
@@ -4257,7 +4256,7 @@ msgstr "用爱与废料制作"
 msgid "Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall."
 msgstr "代码、程序化网格、合成音乐和音效以及文字均为 Greenfall 原创。"
 
-#: ui/credits_roll.gd:148 ui/main_menu.gd:830
+#: ui/credits_roll.gd:148 ui/main_menu.gd:1124
 msgid "Music by Lucas"
 msgstr "音乐：Lucas"
 
@@ -5217,101 +5216,101 @@ msgstr "有未保存的修改"
 msgid "Part of this look is still locked."
 msgstr "此外观的部分内容尚未解锁。"
 
-#: ui/main_menu.gd:334
+#: ui/main_menu.gd:379
 msgid "One small robot. One very big cleanup."
 msgstr "一个小机器人。一场超大的清扫。"
 
-#: ui/main_menu.gd:338
+#: ui/main_menu.gd:384
 msgid "DEMO  ·  the first district"
 msgstr "试玩版  ·  第一个街区"
 
-#: ui/main_menu.gd:402
+#: ui/main_menu.gd:454
 msgid "New profile"
 msgstr "新档案"
 
-#: ui/main_menu.gd:405
+#: ui/main_menu.gd:458
 msgid "Profiles"
 msgstr "存档"
 
-#: ui/main_menu.gd:405
+#: ui/main_menu.gd:458
 msgid "Rename, start over, delete"
 msgstr "改名、重新开始、删除"
 
-#: ui/main_menu.gd:420
+#: ui/main_menu.gd:486
+msgid "{ui_accept}  select     {ui_cancel}  back"
+msgstr "{ui_accept}  选择     {ui_cancel}  返回"
+
+#: ui/main_menu.gd:491
 msgid "Made with Godot"
 msgstr "使用 Godot 制作"
 
-#: ui/main_menu.gd:649
+#: ui/main_menu.gd:929
 msgid "%dm"
 msgstr "%d分钟"
 
 #. Continue button subtitle: the planet, play time, cube count (e.g. "Verdance · 1h 05m · 3.4K cubes").
-#: ui/main_menu.gd:656 ui/profile_picker.gd:136
+#: ui/main_menu.gd:936 ui/profile_picker.gd:136
 msgid "%s cubes"
 msgstr "%s 方块"
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Jan"
 msgstr "1月"
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Feb"
 msgstr "2月"
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Mar"
 msgstr "3月"
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Apr"
 msgstr "4月"
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "May"
 msgstr "5月"
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Jun"
 msgstr "6月"
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Jul"
 msgstr "7月"
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Aug"
 msgstr "8月"
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Sep"
 msgstr "9月"
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Oct"
 msgstr "10月"
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Nov"
 msgstr "11月"
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Dec"
 msgstr "12月"
 
-#: ui/main_menu.gd:775
-msgid "Credits"
-msgstr "制作人员"
-
-#: ui/main_menu.gd:801
+#: ui/main_menu.gd:1095
 msgid "CREDITS"
 msgstr "制作人员"
 
-#: ui/main_menu.gd:816 ui/profile_picker.gd:49 ui/settings_panel.gd:123
+#: ui/main_menu.gd:1110 ui/profile_picker.gd:49 ui/settings_panel.gd:123
 #: ui/settings_panel.gd:148 ui/world_picker.gd:53
 msgid "Back"
 msgstr "返回"
 
-#: ui/main_menu.gd:829
+#: ui/main_menu.gd:1123
 msgid ""
 "[b][color=#%s]GREENFALL[/color][/b]\n"
 "Code, procedural meshes, synthesized audio and writing are original to Greenfall.\n"
@@ -5321,11 +5320,11 @@ msgstr ""
 "代码、程序化网格、合成音频和文字均为 Greenfall 原创。\n"
 "\n"
 
-#: ui/main_menu.gd:833
+#: ui/main_menu.gd:1127
 msgid "Third-party assets: CC0, Poly Haven (polyhaven.com)."
 msgstr "第三方资源：CC0，Poly Haven（polyhaven.com）。"
 
-#: ui/main_menu.gd:851
+#: ui/main_menu.gd:1145
 msgid "%s [color=#%s]by %s[/color]"
 msgstr "%s [color=#%s]作者：%s[/color]"
 
@@ -16660,6 +16659,9 @@ msgstr "资金耗尽时，那座龙门吊把采矿船队拆成了废铁。方舟
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了，{name}。我们把它平了。"
+
+#~ msgid "Credits"
+#~ msgstr "制作人员"
 
 #~ msgid "While you were away, your robots earned %s cubes."
 #~ msgstr "你不在的时候，机器人赚了 %s 个方块。"
