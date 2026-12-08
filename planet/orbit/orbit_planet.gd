@@ -60,12 +60,15 @@ func build(p_seed: int, p_spec: Dictionary = GlobeSpec.DEFAULT, n_hubs: int = -1
 		planet = PlanetData.new(seed_value, lv, GlobeSpec.HEX_M) if lv >= 0 else PlanetData.new(seed_value, 0, GlobeSpec.HEX_M, GeoSphere.from_grid(grid))
 		terrain = SphereTerrain.new(grid, seed_value)
 		planet.generate()
-		if not planet_state.is_empty():
-			planet.apply_dict(planet_state)
 		# The survey's elevation lifts the macro terrain: lakes sit low, hills read from Command view.
 		var sorted_e: PackedFloat32Array = planet.elevation.duplicate()
 		sorted_e.sort()
-		terrain.set_cell_elevation(planet.elevation, 14.0, sorted_e[int(sorted_e.size() * 0.25)])
+		var sea: float = sorted_e[int(sorted_e.size() * 0.25)]
+		if shore_v >= 1 and JourneyGround.applies(str(spec.get("id", "verdance"))) and not planet.hubs.is_empty():  # [journey] no lake in the start town (new games)
+			stats["home_dried"] = JourneyGround.dry_home(planet, planet.hubs[0], sea, shore_v)
+		if not planet_state.is_empty():
+			planet.apply_dict(planet_state)
+		terrain.set_cell_elevation(planet.elevation, 14.0, sea)
 	if BuildBudget.active():
 		await BuildBudget.join(BuildBudget.add_task(survey, "globe survey"))
 	else:
@@ -171,6 +174,9 @@ func _place_hubs(n: int, fresh: bool, saved := PackedInt32Array()) -> void:
 				best_d = d
 				best = h
 		picks.append(best)
+	if saved.is_empty() and shore_v >= 1 and JourneyGround.applies(str(spec.get("id", "verdance"))):
+		_second_on_shore(picks)
+	_hubs_name_picks(picks)
 	var blocked := func(c: int) -> bool: return cells.state[c] == WATER
 	for i: int in picks.size():
 		var r: float = START_SITE_M if i == 0 else (VERDANCE_HUB_SITE_M if PlanetCfg.uses_towns(str(spec.get("id", "verdance"))) else HUB_SITE_M)  # [v7planet] towns kit
@@ -184,6 +190,44 @@ func _place_hubs(n: int, fresh: bool, saved := PackedInt32Array()) -> void:
 		hubs.append(picks[i])
 		if fresh:
 			_clear_site(s, picks[i], i)
+
+
+## [journey] The second base (the plan's order-2 hub) moves to a big water body's shore at
+## walking distance from home (JourneyGround.second_pick); the other picks stay.
+func _second_on_shore(picks: Array[int]) -> void:
+	var order: int = int((JourneyGround.cfg().get("second", {}) as Dictionary).get("order", 2))
+	var pid: String = str(spec.get("id", "verdance"))
+	for e: Dictionary in HubPlan.entries(pid):
+		var i: int = int(e.get("site", -1))
+		if int(e.get("order", 0)) != order or i <= 0 or i >= picks.size():
+			continue
+		var c: int = JourneyGround.second_pick(planet, picks, i)
+		if c >= 0:
+			stats["second_moved_m"] = int(grid.centers[c].angle_to(grid.centers[picks[i]]) * grid.radius_m)
+			picks[i] = c
+		return
+
+
+## [journey] Every pad stands on a cell of the survey's hub list (the rocket's list and the map
+## match sites to it: a pad off the list was missing from the rocket's list). A pick that is not on
+## it (the second base moved to the shore) takes the place of the nearest hub nobody picked, the same
+## on a new game and on every load of it.
+func _hubs_name_picks(picks: Array[int]) -> void:
+	var n: int = planet.base_hub_count if planet.base_hub_count > 0 else planet.hubs.size()
+	for c: int in picks:
+		if planet.hubs.has(c):
+			continue
+		var best: int = -1
+		var best_a: float = INF
+		for k: int in n:
+			if picks.has(planet.hubs[k]):
+				continue
+			var a: float = grid.centers[planet.hubs[k]].angle_to(grid.centers[c])
+			if a < best_a:
+				best_a = a
+				best = k
+		if best >= 0:
+			planet.hubs[best] = c
 
 
 func _clear_site(s: Dictionary, hub_cell: int, i: int) -> void:
@@ -225,6 +269,9 @@ func _far_pad(s: Dictionary, i: int) -> YardKeepOut:
 const OLD_FAR_CLEAR_M: float = 60.0
 const PADS_V: int = 2  # saved as orbit.pads: 2 = the far pads keep their junk
 var refill_old_pads: bool = false
+## [journey] Which journey ground this globe has (JourneyGround.VERSION for a new game, the save's
+## orbit.shore on a load: 0 = the survey as it was before).
+var shore_v: int = 0
 
 
 func refill_far_pads() -> int:

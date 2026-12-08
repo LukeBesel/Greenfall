@@ -57,6 +57,7 @@ func _ready() -> void:
 		GameState.flags["objectives_v2"] = true
 	_drop_zone_step()  # [v8bot]
 	_late_rocket_steps()  # [v10pace]
+	_journey_steps()  # [journey]
 	_uncount_grant()  # [v9b]
 	if DevHooks.has("objective"):  # dev: jump to objective N (shots)
 		step = clampi(int(DevHooks.get_f("objective", 0.0)), 0, chain.size())
@@ -137,6 +138,28 @@ func _late_rocket_steps() -> void:
 	if not ids.has("shuttle"):
 		return  # another planet's own chain
 	step = remap_step(step, ORDER_V3, ids)
+	GameState.flags["objective_step"] = step
+
+
+## [journey] Owner, 8 Dec: Lumi walks to the second base and builds the first rocket there, so
+## "shuttle" moved from before hub_fly_2 (then a flight) to after hub_wake_2. A save from before
+## keeps its place by step id (remap_step): the old order is this chain with "shuttle" back in front
+## of hub_fly_2. A rocket it already built stays built, and its step completes itself when it comes.
+func _journey_steps() -> void:
+	if GameState.flags.has("objectives_journey"):
+		return
+	GameState.flags["objectives_journey"] = true
+	if not GameState.flags.has("objective_step"):
+		return
+	var now: Array[String] = []
+	for d: Variant in chain:
+		now.append(str((d as Dictionary).get("id", "")))
+	if not now.has("shuttle") or not now.has("hub_fly_2"):
+		return  # another planet's own chain
+	var before: Array[String] = now.duplicate()
+	before.erase("shuttle")
+	before.insert(before.find("hub_fly_2"), "shuttle")
+	step = remap_step(step, before, now)
 	GameState.flags["objective_step"] = step
 
 
@@ -409,6 +432,12 @@ func progress() -> Array:
 	var def: Dictionary = current()
 	if def.is_empty():
 		return [-1.0, ""]
+	if walking(def):  # [journey] the way to the next base, counted down
+		var left: float = walk_left_m(def)
+		if left >= 0.0:
+			var whole: float = maxf(float(GameState.flags.get("walk_from_m", left)), left)
+			GameState.flags["walk_from_m"] = whole
+			return [clampf(1.0 - left / maxf(whole, 1.0), 0.0, 1.0), dist_text(left)]
 	if def.get("hex", false):
 		var f: float = hex_fraction()
 		return [f, "%d%%" % int(floor(f * 100.0))] if target_hex >= 0 else [0.0, ""]
@@ -484,6 +513,7 @@ func _process(delta: float) -> void:
 	if sf != "" and _hold <= 0.0 and not GameState.flags.get(sf, false):
 		GameState.flags[sf] = true
 	situation = situation_hint(REFRESH_S)  # [v3clear]
+	_walk_beats(def)  # [journey]
 	waypoint.set_target(waypoint_target())
 	if def.is_empty() or _hold > 0.0:
 		_set_hex(-1)
@@ -761,6 +791,9 @@ func step_target(def: Dictionary) -> Dictionary:
 				out["to"] = ""
 			"shuttle":  # [v10pace] to the bench once it can be paid; else earn
 				out = {"to": "bench" if GameState.can_afford_all(YardBuilds.def("shuttle").get("cost", {})) else "hex", "row": ["build", "shuttle"]}
+				var pad_at: Variant = far_pad_point(def)  # [journey] built on a far base's pad: its marked spot
+				if pad_at is Vector3:
+					out = {"to": "place", "pos": pad_at, "row": []} if GameState.can_afford_all(YardBuilds.def("shuttle").get("cost", {})) else {"to": "hex", "row": []}
 			"haul":  # [v4bots] waits for the Haul Bug plans (Research.check_story): clean meanwhile
 				out = {"to": "bench", "row": ["bots", "build_haulbug"]} if Research.robot_unlocked("haulbug") else {"to": "hex", "row": []}
 			"research1":  # [v3clear]
@@ -1241,6 +1274,8 @@ func _step_price() -> Dictionary:
 ## go and earn); wake -> the landmark of the far station Lumi is at, else the rocket. Null when the
 ## step is not one of these or there is nothing to point at.
 func _arc_beam(def: Dictionary, key: String) -> Variant:
+	if walking(def):  # [journey] on foot: the beam stands on that base's pad
+		return walk_point(def)
 	var sid: String = str(def.get("id", ""))
 	var kind: String = ""
 	if key == "hubs_woken" or sid.begins_with("hub_wake_"):
@@ -1331,6 +1366,14 @@ func situation_hint(dt: float = 0.0) -> String:
 	# not home's under the tall smoke.
 	var fy: FarYard = FarYard.of(world)
 	var far_base: bool = fy != null and fy.site() > 0
+	var walk_to: String = walk_name(current())  # [journey] on the way: the next base has a bin and a scale
+	if full and walk_to != "":
+		situation_to = ""
+		return full_line if press else tr("Your chest is full. %s has a bin too.") % walk_to
+	if not p.carried.is_empty() and walk_to != "":
+		situation_kind = "bale"
+		situation_to = ""
+		return tr("Carry your bale on to %s. It has a scale.") % walk_to
 	if full:
 		situation_to = "" if press else "bin"  # pressing a bale is done where Lumi stands: the step's target holds
 		if far and not press:
@@ -1373,3 +1416,88 @@ func situation_hint(dt: float = 0.0) -> String:
 	else:
 		_empty_t = 0.0
 	return ""
+
+
+# --- [journey] The walk to the next base --------------------------------------------------------
+
+## The site of the hub a step names by its plan order (walk_to, far_pad), -1 without one.
+func plan_site(order: int) -> int:
+	var pid: String = PlanetCfg.current_or("verdance")
+	for e: Dictionary in HubPlan.entries(pid):
+		if int(e.get("order", 0)) == order:
+			return int(e.get("site", -1))
+	return -1
+
+
+## Where the walk of step `def` ends (the base's rocket pad), else null.
+func walk_point(def: Dictionary) -> Variant:
+	var os_: OrbitSites = OrbitSites.of(world) if world else null
+	var i: int = plan_site(int(def.get("walk_to", -1)))
+	if os_ == null or os_.sm == null or i <= 0 or i >= os_.sm.sites.size():
+		return null
+	return os_.sm.pad_xf(i).origin
+
+
+## Metres along the ground from Lumi to the end of the walk (-1: no walk, or nothing to measure).
+func walk_left_m(def: Dictionary) -> float:
+	var at: Variant = walk_point(def)
+	var p: Patch = _patch()
+	if not (at is Vector3) or p == null:
+		return -1.0
+	return OrbitUp.ground_dist(p.global_position, at as Vector3)
+
+
+## Whether step `def` is a walk now: it has walk_to, is not done, and no rocket stands (a save from
+## before the walk built its rocket at home: that one flies, as it did).
+func walking(def: Dictionary) -> bool:
+	if not def.has("walk_to") or value_of(def) >= target_of(def):
+		return false
+	var os_: OrbitSites = OrbitSites.of(world) if world else null
+	return os_ == null or not os_.rocket_unlocked()
+
+
+## The name of the base the current step walks to ("" when the step is not a walk, or it is done).
+func walk_name(def: Dictionary) -> String:
+	if not walking(def):
+		return ""
+	var i: int = plan_site(int(def.get("walk_to", -1)))
+	return HubPlan.hub_name(PlanetCfg.current_or("verdance"), i) if i > 0 else ""
+
+
+## The marked rocket spot on the far pad a build step names (far_pad), else null.
+func far_pad_point(def: Dictionary) -> Variant:
+	if not def.has("far_pad"):
+		return null
+	var fy: FarYard = FarYard.of(world) if world else null
+	var i: int = plan_site(int(def.get("far_pad", -1)))
+	if i <= 0:
+		return null
+	if fy:
+		var e: Variant = fy.spot_point(i, FarYard.ROCKET)
+		if e is Vector3:
+			return e
+	var os_: OrbitSites = OrbitSites.of(world) if world else null
+	return os_.sm.pad_xf(i).origin if os_ and os_.sm and i < os_.sm.sites.size() else null
+
+
+## [journey] WREN twice on the long walk, once each: halfway, and when the sea comes into view
+## (data/wren_lines.json walk_half, walk_sea). Nothing else talks over the walk.
+func _walk_beats(def: Dictionary) -> void:
+	if not walking(def):
+		return
+	var left: float = walk_left_m(def)
+	var whole: float = float(GameState.flags.get("walk_from_m", -1.0))
+	var w: Wren = _wren()
+	if left < 0.0 or whole <= 0.0 or w == null or not w.awake():
+		return
+	if left < whole * 0.5 and Once.take("walk_half_%d" % int(def.get("walk_to", 0))):
+		w.say("walk_half", 1.0, true)
+	elif left < float(JourneyGround.cfg().get("sea_seen_m", 420.0)) and Once.take("walk_sea_%d" % int(def.get("walk_to", 0))):
+		w.say("walk_sea", 1.0, true)
+
+
+## "1.4 km" / "350 m": a distance as the card shows it.
+static func dist_text(m: float) -> String:
+	if m >= 1000.0:
+		return TranslationServer.translate("%.1f km") % (m / 1000.0)
+	return TranslationServer.translate("%d m") % int(roundf(m / 10.0) * 10.0)
