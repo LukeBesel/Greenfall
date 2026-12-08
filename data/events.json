@@ -137,14 +137,14 @@
     {"id": "capsule_moon_rock", "name": "Moon Rock", "source": "capsule", "desc": "Not from the moon. From a parking lot. Still beautiful."}
   ],
   "wren": {
-    "event_supply_drop": [["Crate inbound. From... me? I don't remember sending that. Open it."], ["Supply drop! I found an old Cradle pod still in orbit and nudged it down."], ["Another care package. I've been saving them for good days. This is one."]],
-    "event_salvage_surge": [["That hex is glowing. Readings say... valuable. Hurry."], ["Surge! The old buried cables light up when the junk shifts. Grab it while it's bright."], ["Look at that glow. Three times the value, two minutes. Go go go."]],
-    "event_rain_shower": [["Is that... water? From the sky?"], ["Rain. I'd forgotten the sound. Your plants hadn't."], ["Rain on clean ground. It smells like a memory."]],
-    "event_robot_hiccup": [["One of your helpers is stuck. Hic."], ["{robot} has the hiccups. Try a firm pat on the chassis."], ["{robot} needs you. Gently, they're sensitive."]],
-    "event_wildlife_visit": [["Something alive is moving out there. Not a robot."], ["A visitor! Go slowly. Take a picture, it lasts longer."], ["The thriving hexes are calling things home. Look."]],
-    "event_rare_part_signal": [["Strong signal. Something old and well made."], ["That ping is Settler-grade. Follow the violet light."], ["A rare part, close. I can almost hear it."]],
-    "event_won": [["Well done. That's going in my log."], ["Nicely handled."], ["You make this look easy."]],
-    "streak_max": [["You're on a roll!"], ["Max streak. The scoop is singing."], ["Look at you go."]],
-    "contract_done": [["Contract complete. Collect at the workbench."], ["Another contract done. Tokens are waiting."], ["Contract fulfilled. The board's lit up green."]]
+    "event_supply_drop": [["A crate, coming down. I do not remember sending it."], ["I found an old Cradle pod still in orbit. I nudged it down to you."], ["Another crate. I have been saving them for good days. This is one."]],
+    "event_salvage_surge": [["That hex is glowing. Something good is buried there."], ["The old cables under that hex light up when the trash shifts. It will not last long."], ["Look at that glow. The old cables are still alive down there."]],
+    "event_rain_shower": [["Water. From the sky."], ["Rain. I had forgotten the sound of it on a roof."], ["Rain on clean ground. The grass will be up by morning."]],
+    "event_robot_hiccup": [["One of your robots is stuck."], ["{robot} has the hiccups. A firm pat usually does it."], ["{robot} needs you. Gently. It is an old design."]],
+    "event_wildlife_visit": [["Something alive, out there."], ["A visitor. Go slowly, and it may stay for a picture."], ["The green is bringing them back. Look, by the hedge."]],
+    "event_rare_part_signal": [["Strong signal. Something old and well made."], ["That ping is Settler work. They built things to last."], ["A rare part, close. I can almost hear it."]],
+    "event_won": [["That is going in my log."], ["Nicely handled."], ["Done. I watched the whole thing."]],
+    "streak_max": [["That is a lot of trash."], ["The scoop has not stopped for a while."], ["I have stopped counting the pieces."]],
+    "contract_done": [["Request done."], ["Another request done. Someone will be pleased."], ["Another one done. The board is green again."]]
   }
 }

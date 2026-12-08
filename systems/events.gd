@@ -989,7 +989,7 @@ func _photo() -> void:
 	rw.erase("trinket_chance")
 	var got: String = _pay(rw, an.global_position, "wildlife_visit")
 	_animal_leave(an)
-	_finish(true, (tr("Snap! The %s is in your Collection. %s") if first else tr("Snap! Another lovely shot of the %s. %s")) % [str(active.get("animal_name", "visitor")), got])
+	_finish(true, (tr("Got it. The %s is in your Collection. %s") if first else tr("Another good photo of the %s. %s")) % [str(active.get("animal_name", "visitor")), got])
 
 
 # --- Rare part signal --------------------------------------------------------------------------

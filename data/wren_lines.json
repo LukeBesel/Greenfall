@@ -9,13 +9,13 @@
     ["Clear now. As if you were still up here in the dome."]
   ],
   "robot_built": [
-    ["One of the old cleaners, working again. I had stopped hoping to see that.", "A robot at work down there. The first in three hundred years."],
+    ["A robot at work again. I had stopped hoping to see that.", "A robot at work down there. The first in three hundred years."],
     ["{robot} is working. The first new robot on Verdance in three hundred years.", "A new robot. The old ones sounded just like that."],
-    ["{robot} is at work. The Settlers would know that sound.", "You are building a crew, Lumi. You won't be alone down there much longer."]
+    ["{robot} is at work. The Settlers would know that sound.", "You are building a crew, Lumi. You will not be alone down there for long."]
   ],
   "globe": [
     ["That is Verdance. All of it."],
-    ["The whole planet. Blue is water. The rest is waiting for you.", "I have looked at this map every day for three hundred years. Today a part of it changed."],
+    ["The whole planet. I knew every coast of it once.", "I have looked at this map every day for three hundred years. Today a part of it changed."],
     ["Every lit hex on that map is one you cleaned."]
   ],
   "first_robot_hint": [
@@ -24,7 +24,7 @@
     []
   ],
   "night": [
-    ["Night on your side. I'm still here."],
+    ["Night on your side. I am still here."],
     ["Night down there. Less haze than before. I can see your lamp.", "The sky is clearer tonight. I can see your town from here."],
     ["Clean ground under the stars. I waited a long time to see that."]
   ],
@@ -35,8 +35,8 @@
   ],
   "egg_jukebox": [
     ["Music. I know that song."],
-    ["The jukebox. It plays when someone works nearby. The diner cook put it on every night at closing."],
-    ["Music on the ground again. Keep working, {name}. It plays as long as you do."]
+    ["The diner jukebox. The cook played this one every night at closing."],
+    ["Music on the ground again, {name}. The cook would have turned it up."]
   ],
   "egg_mural": [
     ["Those robots on the wall. I knew them."],
@@ -51,7 +51,7 @@
   "egg_time_capsule": [
     ["A letter for later. It is later now."],
     ["Class 4B. They thought the robots would be done by now. We are late. We are coming."],
-    ["They wanted gardens on every roof. Let's give them that."]
+    ["They wanted gardens on every roof. Two of the roofs have moss on them already."]
   ],
   "egg_arcade": [
     ["An old game machine. It still turns on."],
@@ -81,7 +81,7 @@
   "museum_complete": [
     ["All of it, kept."],
     ["Every plinth is full. Whoever comes next will know who lived here, and what they loved."],
-    ["You didn't only clean this world, {name}. You remembered it."]
+    ["The Settlers left in a hurry, {name}. Their things are in order now."]
   ],
   "egg_tv": [
     ["The last broadcast. 'We will be back.'"],
@@ -89,7 +89,7 @@
     ["'We will be back.' They meant it. I still have the passenger list."]
   ],
   "egg_snail": [
-    ["Small. Slow. Alive."],
+    ["A snail. Alive."],
     ["A snail. A living snail, {name}. The first animal I have seen down there in a very long time."],
     ["Gus does not know about the Cradle, or any of it. He is doing well."]
   ],
@@ -139,14 +139,14 @@
     ["Three hundred years, and it still has its ribbon."]
   ],
   "egg_night_shift": [
-    ["A signal. From above?"],
+    ["A signal. From above."],
     ["A crew on the moon, still sweeping. I did not know anyone else was still working."],
     ["They said 'nice work'. To us. We are not alone, {name}."]
   ],
   "egg_builders_notes": [
     ["Notes. From the builders."],
     ["'Do not fix the rust.' I agree with the builders."],
-    ["Whoever built all this cared about it. You can tell."]
+    ["Whoever built all this meant it to last. It nearly did."]
   ],
   "egg_scarecrow": [
     ["A guard in the field."],
@@ -161,7 +161,7 @@
   "egg_parking": [
     ["A parking fine. Very overdue."],
     ["Somebody fined that car for parking. The fine has grown for three hundred years."],
-    ["That car is not going anywhere. It would make a good planter."]
+    ["That car is not going anywhere. There is grass coming up through the floor."]
   ],
   "egg_cairn": [
     ["Stones, stacked. A path."],
@@ -171,7 +171,7 @@
   "egg_campfire": [
     ["Warm. That reads as warm."],
     ["A campfire. I can see it from up here. One small warm point."],
-    ["Sit by the fire a while, {name}. You have earned it."]
+    ["Sit by the fire a while, {name}. The trash will still be there in the morning."]
   ],
   "egg_back_in_five": [
     ["'Back in five.'"],
@@ -179,123 +179,123 @@
     ["They did not come back in five minutes. We came back in the end. That counts."]
   ],
   "ark_wave": [
-    ["...seed ark... wave... complete..."],
-    ["Seed Ark wave done. The Cradle is already loading the next one. More seeds, more green. More light for your core.", "Another wave planted across the planet. The Cradle hums a little louder each time."],
-    ["Wave after wave. We're not finishing a job any more, {name}. We're tending a garden."]
+    ["...more green..."],
+    ["More green across the planet. I did not ask it to grow. It grew anyway.", "Another stretch of green on the map. The Cradle hums a little louder each time."],
+    ["Grass where the trash was, {name}. I keep checking the map to be sure."]
   ],
   "biome_arrival": [
-    ["New ground. I don't know this place."],
-    ["This is the wild. No streets, no buildings. Only the land, and what was left on it.", "Open country. No streets, no walls. The same work."],
-    ["Every part of Verdance has its own colours under the trash. Let's see what these are."]
+    ["New ground. I do not know this place."],
+    ["This is the wild. No streets, no buildings. Only the land, and what was left on it.", "Open country. The trash got out here too."],
+    ["Every part of Verdance has its own colours under the trash. I would like to see these."]
   ],
   "outpost_repaired": [
     ["A light came on, far out. That was you."],
     ["An outpost scale is working again. Your Haul Bugs have a shorter way now.", "An outpost is lit again. I watched those lights go out, one by one."],
-    ["Every outpost you repair brings the far ground closer."]
+    ["Another light on the far ground. I can count them from here."]
   ],
   "outpost_upgraded": [
-    ["The outpost is stronger now."],
-    ["The outpost is upgraded. Bales weigh in for more there."],
+    ["The outpost is bigger now."],
+    ["The outpost pays more for bales now."],
     ["That outpost is growing into a small base. Good."]
   ],
   "frontier_dust_flats": [
-    ["...hot... so much sand... Lumi?"],
-    ["The Dust Flats. That glitter on the horizon is a solar farm, or what is left of it. Mind the wind, Lumi. It moves things.", "Sand to the edge of the world. There used to be a whole power grid out here. The well is dry, so the Drips will need tanks."],
-    ["The Dust Flats. I remember the photos: blue panels to the horizon, humming. We can do that again. Plant windbreaks first."]
+    ["...so much sand..."],
+    ["The Dust Flats. That glitter on the horizon is a solar farm, or what is left of it. Mind the wind, Lumi. It moves things.", "Sand to the edge of the world. There used to be a whole power grid out here."],
+    ["The Dust Flats. I remember the photos: blue panels to the horizon, humming. Somebody kept them clean once."]
   ],
   "frontier_frozen_port": [
-    ["...cold... ice on the lens..."],
-    ["The Frozen Port. Everything is locked in ice, junk included. Your beam can melt it, slowly. Heaters do it properly.", "A harbour frozen in mid-shift. The cranes still have containers hanging off them. Bring heaters, Lumi."],
-    ["The Frozen Port. Ships came in here every hour once. Thaw it, and the plants will need a greenhouse, or very stubborn seeds."]
+    ["...ice on the lens..."],
+    ["The Frozen Port. Everything is locked in ice, the trash too. Your beam can melt it, slowly. Heaters do it properly.", "A harbour frozen in mid-shift. The cranes still have containers hanging off them. Bring heaters, Lumi."],
+    ["The Frozen Port. Ships came in here every hour once. Somebody rang a bell for each one."]
   ],
   "frontier_sunken_city": [
-    ["...water... everywhere... rooftops?"],
-    ["The Sunken City. That's the old downtown under there. Skimmers first: clean the water and the old pumps can run again.", "A whole city under the waterline. Rooftops like stepping stones. Clear the drains, and the streets will come back up."],
-    ["The Sunken City. I had friends in those towers. Their names are in my archive. Let's bring the streets back up for them."]
+    ["...rooftops..."],
+    ["The Sunken City. That is the old downtown under there. Clean the water and the old pumps can run again.", "A whole city under the waterline. Rooftops like stepping stones. Clear the drains, and the streets will come back up."],
+    ["The Sunken City. I had friends in those towers. Their names are in my archive. I would like them to have their streets back."]
   ],
   "frontier_cradle_returns": [
-    ["...Cradle... signal... strong..."],
-    ["This is where the Cradle left from. The launch city. The ground crews kept the towers shining. Only the landing field is buried.", "Cradle Returns. If we clean and green that pad, the ark can land. I mean really land. Here."],
-    ["Lumi. This is the launch field. I watched it from orbit the night we left. Clean the pad, plant it, keep it alive. Then we call them home."]
+    ["...the Cradle..."],
+    ["This is where the Cradle left from. The ground crews kept the towers shining. Only the landing field is buried.", "If that pad is clean and green again, the Cradle can land. Really land. Here."],
+    ["Lumi. This is the launch field. I watched it from orbit the night we left. Clean the pad and let it grow over. Then we call them home."]
   ],
   "sandstorm_warn": [
-    ["...wind... coming..."],
-    ["Sandstorm on the horizon. Anything clean and bare out there is going to get buried again.", "Wind's rising. Planted hexes hold, and Sustained ones shelter their neighbours. The rest, well."],
-    ["Storm front from the flats. Get the robots home or keep sweeping, your choice. The hedges will hold."]
+    ["...wind..."],
+    ["Sandstorm on the horizon. Anything clean and bare out there is going to get buried again.", "The wind is rising. Green ground holds. Bare ground may not."],
+    ["Storm front from the flats. The hedges will hold. I would keep the robots close."]
   ],
   "sandstorm_over": [
-    ["...quiet... again..."],
-    ["Storm's past. It dropped junk on {n} hexes. The sheltered ones came through clean.", "There. The wind gave some of it back. Plant a windbreak and it won't next time."],
-    ["Storm over. Every Sustained hex out there is a wall now. Good walls."]
+    ["...quiet again..."],
+    ["The storm has passed. It dropped trash on {n} hexes. The sheltered ones came through clean.", "There. The wind gave some of it back. The green hexes held."],
+    ["Storm over. The green hexes stood like walls."]
   ],
   "thaw_first": [
-    ["...melting... good..."],
-    ["There, the ice let go. The junk underneath is just junk again. Scoop away.", "First hex thawed. A heater keeps warming the hexes around it, too."],
+    ["...melting..."],
+    ["There. The ice let go. The trash under it is only trash again.", "First hex thawed. A heater keeps warming the hexes around it, too."],
     ["Thawed. The ground underneath has been waiting three hundred years for that."]
   ],
   "greenhouse_built": [
-    ["...glass... warm..."],
-    ["A greenhouse. Inside it, anything grows. Even here.", "Glass, a frame and a little heat. That's all a garden needs, apparently."],
+    ["...warm glass..."],
+    ["A greenhouse. Inside it, anything grows. Even here.", "Glass and a little heat. Apparently that is all a garden needs."],
     ["A greenhouse on the Frozen Port. The Cradle had nine of them. I used to visit the tomatoes."]
   ],
   "drain_stage": [
-    ["...pumps... running..."],
-    ["The pumps are running! The water's going down. Look, a street.", "Water level dropped. There's a whole ring of streets out there now, and a lot of stranded junk on them."],
+    ["...pumps running..."],
+    ["The pumps are running. The water is going down. Look, a street.", "The water dropped. There is a whole ring of streets out there now, and a lot of trash on them."],
     ["The pumps remember how. Another ring of the city is back above water. I can see the old tram lines."]
   ],
   "cradle_pad": [
-    ["...pad... lights..."],
-    ["The landing pad is clean. Now it needs to be alive. Plant it and keep it Sustained.", "Pad's clear. The ark won't land on bare concrete, though. It wants green under it."],
-    ["The pad lights are on. The Cradle can see them from orbit. It's watching, Lumi."]
+    ["...pad lights..."],
+    ["The landing pad is clean. Give it time and it will green over.", "The pad is clear. The Cradle will not land on bare concrete. It wants green under it."],
+    ["The pad lights are on, Lumi. I can see them from orbit."]
   ],
   "cradle_complete": [
-    ["...Cradle... coming... home..."],
-    ["Lumi. The beacon is lit. The Cradle has answered. It's coming home.", "Pad green, district thriving, beacon lit. Ark Cradle, you are clear to land. I have waited a long time to say that."],
-    ["Lumi. The Cradle is coming home. Because of you. Small, blue, stubborn you."]
+    ["...coming home..."],
+    ["Lumi. The pad is lit. The Cradle is coming home.", "Cradle, you are clear to land. I have waited a long time to say that."],
+    ["Lumi. We are coming home. I will wake the crew myself."]
   ],
   "core_25": [
-    ["...relay locking... Lumi? Lumi, I can hear you. Properly."],
-    ["Quarter charge. The relay finally stopped crackling. Hello, properly this time."],
+    ["...Lumi? I can hear you..."],
+    ["A quarter charged. The line has stopped crackling. Hello, properly this time."],
     ["A quarter full. I can hear you humming again."]
   ],
   "core_50": [
-    ["...brighter... you're brighter..."],
-    ["Half charged. You're glowing, Lumi. Properly glowing."],
-    ["Half full. The ark's sensors flagged you as a new star. I didn't correct them."]
+    ["...you are brighter..."],
+    ["Half charged. You are glowing, Lumi."],
+    ["Half full. The Cradle's sensors logged you as a new star. I did not correct them."]
   ],
   "core_75": [
-    ["...look up... tonight... look up..."],
-    ["Look up tonight. The steady light, west to east. That's us. We're coming."],
-    ["The Cradle is close enough to see now. Every night, a little closer."]
+    ["...look up tonight..."],
+    ["Look up tonight. The steady light, moving west to east. That is us."],
+    ["The Cradle is close enough to see now. A bit closer every night."]
   ],
   "low_core": [
-    ["...you're dim... find green... any green..."],
-    ["Your core's low. Plant something, Lumi. Anything. Green light is green light."],
-    ["Running a little dim. A few blooms will fix that."]
+    ["...find green..."],
+    ["Your core is low, Lumi. Stay near the green for a while."],
+    ["You are running dim. Sit in the green a while."]
   ],
-  "egg_sand_piano": [["...music... out here?..."], ["A piano. In the desert. I have so many questions and none of them will be answered."], ["It's out of tune in a way that sounds deliberate now. Like the dunes learned a song."]],
-  "egg_snow_bot": [["...someone dressed it... for the cold..."], ["They built snowmen around the old loaders for luck. I think it worked, a bit. It's still standing."], ["Every winter, a new scarf. Someone kept that up for a very long time."]],
-  "egg_bottle_message": [["...a letter... from before the water..."], ["Somebody stayed to remember where the streets were. We should plant where the bakery was."], ["Red lever goes down, not up. Noted. Thank you, R."]],
-  "egg_welcome_home": [["...welcome... home..."], ["They kept repainting it. Three hundred years of 'welcome home' for a ship that hadn't come yet."], ["We came, though. Tell them we came."]],
-  "egg_crossword": [["...a puzzle... one left..."], ["Five letters, what grows back if you let it. You got it on the first try."], ["The last clue was the easy one. I think they left it for you."]],
-  "egg_hopscotch": [["...hop... hop..."], ["One, two, three... I'm counting the hover bowl as a foot. Don't tell anyone."], ["Square seven still has the pebble on it. Somebody was winning."]],
-  "egg_balloon": [["...up... it went up..."], ["It's heading for the Cradle. I'll tell the bridge to watch for a red balloon."], ["Three hundred years holding its breath. It earned the trip."]],
-  "egg_mailbox": [["...a letter... for you..."], ["'Please don't scoop the cat.' Excellent advice. Still valid."], ["The blue door, the flower box, the tomato that counts as a flower. Let's find it."]],
-  "egg_bonsai": [["...small... old... patient..."], ["Three hundred years old and thirty centimetres tall. It took its time. Good for it."], ["It looks like it's been expecting you. Trees are like that."]],
-  "egg_listening_dish": [["...a signal... faint..."], ["That tone. That's the Cradle's beacon. Somebody out here kept listening the whole time."], ["'They said they'd call.' We did. Late, but we did."]],
-  "egg_older_pod": [["...another pod... older..."], ["SK-0. A seed-keeper before you. I didn't know there were any. The Cradle never told me."], ["'Start by the water.' Good advice, from someone who knew."]],
-  "egg_heirloom_tin": [["...soil... from home..."], ["A bit of the first garden, already spilled on new ground. That's how it starts."], ["Verdance soil on another world. The Settlers would have liked that."]],
-  "cradle_mode": [["...the vault... other worlds..."], ["The Cradle's seed vault has a lot more in it than one planet's worth. There are other worlds out here, Lumi. Ruined ones. Waiting."], ["Heirlooms, a whole map of worlds. Verdance stays green; we just take what we learned somewhere new."]],
-  "new_world": [["...new ground... new junk..."], ["New world, new sky. Same job. You're better at it than you were the first time."], ["Look at that. Ruined, dusty, nobody's planted anything in centuries. You know what to do."]],
-  "garden_place": [["That looks good there."], ["A place to sit. The Settlers would like that."], ["A bench, a lamp, a fountain. It looks like a place people would come back to."]],
-  "home_arrive": [["...new sky... two suns..."], ["New planet, same two suns. The miners have been here too. You can smell the rust."], ["Another world left for dead. It doesn't know about you yet. It's about to."]],
-  "home_half": [["...signal... old one..."], ["Picked up something old on the band. An old message. Want to read it?"], ["Half-way here. Every time this place gets greener, its ghosts start talking. I've got another one for you."]],
-  "home_restored": [["...green... all of it..."], ["That's the whole planet breathing again. The Cradle will have seen that from orbit."], ["Another world alive. I logged it for the Cradle: 'Planet restored. Robot insufferably pleased with itself.' Accurate?"]],
-  "home_system_done": [["...five... five..."], ["Five worlds. All of them green. Lumi, I think the charter's met. Let's go home."], ["Every world around both suns, alive. Back to Verdance. Build the big one. It's time."]],
-  "home_rocket": [["...big... very big..."], ["That is the biggest rocket I've ever seen, and I've seen the inside of a cargo pod at re-entry."], ["The Homeward rocket. Made from all five worlds. Plant the last seed, Lumi, and then we fly."]],
-  "home_last_seed": [["...last one..."], ["Last seed. Yellow fence and everything. Class 4B would approve."], ["There. The last seed, in the ground where the Cradle left from. Now it's our turn to leave, and come back properly."]],
+  "egg_sand_piano": [["...music, out here..."], ["A piano, in the desert. Nobody will ever tell me how."], ["It is out of tune in a way that sounds on purpose now. The sand has been playing it."]],
+  "egg_snow_bot": [["...it has a scarf..."], ["They built snowmen around the old loaders for luck. This one is still standing."], ["Every winter, a new scarf. Someone kept that up for a very long time."]],
+  "egg_bottle_message": [["...a letter in a bottle..."], ["Somebody stayed to remember where the streets were. The bakery was on the corner."], ["Red lever goes down, not up. Noted. Thank you, R."]],
+  "egg_welcome_home": [["...welcome home..."], ["They kept repainting it. Three hundred years of 'welcome home' for a ship that had not come yet."], ["We came, though. Tell them we came."]],
+  "egg_crossword": [["...one clue left..."], ["Five letters: what grows back if you let it. You got it on the first try."], ["The last clue was the easy one. I think they left it for you."]],
+  "egg_hopscotch": [["...hopscotch..."], ["One, two, three. I am counting the hover bowl as a foot. Do not tell anyone."], ["Square seven still has the pebble on it. Somebody was winning."]],
+  "egg_balloon": [["...a red balloon..."], ["It is heading my way. I will watch for a red balloon."], ["Three hundred years holding its breath. It earned the trip."]],
+  "egg_mailbox": [["...a letter..."], ["'Please don't scoop the cat.' Good advice. Still true."], ["The blue door, the flower box, the tomato that counts as a flower. I would like to see that house."]],
+  "egg_bonsai": [["...a small tree..."], ["Three hundred years old and thirty centimetres tall. It took its time. Good for it."], ["It looks as if it expected you. Trees are like that."]],
+  "egg_listening_dish": [["...a faint signal..."], ["That tone is the Cradle's call sign. Somebody out here kept listening the whole time."], ["'They said they'd call.' We did. Late, but we did."]],
+  "egg_older_pod": [["...an older pod..."], ["SK-0. A seed-keeper before you. I did not know there was one. Nobody told me."], ["'Start by the water.' Good advice, from someone who knew."]],
+  "egg_heirloom_tin": [["...soil from home..."], ["A bit of the first garden, spilled on new ground. That is how it starts."], ["Verdance soil on another world. The Settlers would have liked that."]],
+  "cradle_mode": [["...other worlds..."], ["There are other worlds out here, Lumi. The miners dug them out too, and left."], ["Verdance will keep greening while you are gone. The robots will see to it."]],
+  "new_world": [["...new ground..."], ["A new sky. The same job. You are better at it than you were the first time."], ["Dust and trash, and nobody here for centuries. You know where to start."]],
+  "garden_place": [["That looks good there."], ["A place to sit. The Settlers would like that."], ["A lamp by the path. It looks like a place people would come back to."]],
+  "home_arrive": [["...two suns..."], ["New planet, same two suns. The miners have been here too. You can smell the rust."], ["Another world left for dead. The miners did not even switch the lights off."]],
+  "home_half": [["...an old message..."], ["I picked up an old message on the band. It is yours if you want it."], ["Half of it clean. The greener it gets, the more the old voices come through. Here is another."]],
+  "home_restored": [["...all of it green..."], ["The whole planet is green again. I watched it happen from orbit."], ["Another world green. I wrote it in the log, and then I read it twice."]],
+  "home_system_done": [["...all five..."], ["Five worlds, all of them green. Lumi, I think we can go home."], ["Every world around both suns, green. Back to Verdance, Lumi. It is time to build the big one."]],
+  "home_rocket": [["...very big..."], ["That is the biggest rocket I have ever seen. I have seen a great many rockets."], ["The Homeward rocket. Built from all five worlds. When you are ready, Lumi, we fly."]],
+  "home_last_seed": [["...last one..."], ["Last seed. Yellow fence and everything. Class 4B would approve."], ["There. The last seed, in the ground where the Cradle left from. Now we leave, and come back properly."]],
   "world_ice_moon_arrival": [
-    ["An ice moon. The miners kept their cold storage out here. Cold keeps things, {name}. Even old secrets.", "Everything froze where they dropped it. Even the junk looks like it's waiting for a refund."]
+    ["An ice moon. The miners kept their cold storage out here. Cold keeps things, {name}. Their trash, mostly.", "Everything froze where they dropped it. There is a coffee cup down there, still half full."]
   ],
   "world_ice_moon_memory_1": [
     ["Old ice-haul lists, still in the silo's memory. The miners melted this moon's lakes for coolant and shipped the water off-world. The trash, they left right here."]
@@ -304,64 +304,64 @@
     ["Halfway. The lakes under the ice are filling again. Nobody planned for things coming back."]
   ],
   "world_ice_moon_memory_2": [
-    ["That silo was a seed vault before the miners made it a depot. Someone kept seeds hidden in the bottom tier anyway. I'd have liked to meet them."]
+    ["That silo was a seed vault before the miners made it a depot. Someone kept seeds hidden in the bottom tier anyway. I would have liked to meet them."]
   ],
   "world_ice_moon_restored": [
     ["Green under a ringed sky. The miners wrote this moon off as a loss. They were wrong about that too."]
   ],
   "world_desert_world_arrival": [
-    ["A desert world. It wasn't always one. The miners pumped its water dry and sold it by the litre.", "Sun, sand and one very small robot. I like our odds. Mostly."]
+    ["A desert world. It was not always one. The miners pumped its water dry and sold it by the litre.", "Two suns and a great deal of sand. Keep to the shade where you can."]
   ],
   "world_desert_world_memory_1": [
-    ["Old survey file, partial: 'Remaining yield negligible. Recommend abandonment in place.' In place. That's their phrase for leaving the mess."]
+    ["Old mining file, partial: 'Remaining yield negligible. Recommend abandonment in place.' In place. That is their phrase for leaving the mess."]
   ],
   "world_desert_world_halfway": [
-    ["Halfway green, on a planet they filed as 'negligible'. I'm keeping a list of their mistakes. It's getting long."]
+    ["Halfway green, on a planet they filed as 'negligible'. I am keeping a list of their mistakes. It is getting long."]
   ],
   "world_desert_world_memory_2": [
-    ["That solar tower powered the pumps. When the water ran out they stopped paying for the mirrors, and they fell over one by one. You're standing them back up."]
+    ["That solar tower powered the pumps. When the water ran out they stopped paying for the mirrors, and they fell over one by one."]
   ],
   "world_desert_world_restored": [
-    ["Shade, water, flowers in the sand. 'Negligible', they said. I'm framing that word."]
+    ["Shade and water, and flowers in the sand. 'Negligible', they said. I am keeping that word."]
   ],
   "world_ocean_world_arrival": [
-    ["An ocean world. The miners dredged its sea floor for metals and dumped the tailings along every coast. Mind the edges.", "Salt in the air, salt on the junk. Don't lick anything, {name}."]
+    ["An ocean world. The miners dredged its sea floor for metals and dumped the tailings along every coast. Mind the edges.", "Salt on everything, {name}. Even the trash has a crust."]
   ],
   "world_ocean_world_memory_1": [
     ["I found the dumping schedule. Every tide for forty years. They called it 'coastal storage'. The sea called it something else."]
   ],
   "world_ocean_world_halfway": [
-    ["Halfway. The water's clearing. The fish are cautiously reconsidering."]
+    ["Halfway. The water is clearing. I saw a fish by the old pier this morning."]
   ],
   "world_ocean_world_memory_2": [
-    ["Those surge gates kept the dredging yards dry. When they left, nobody closed them, and the sea took the yards back. Fair."]
+    ["Those flood gates kept the dredging yards dry. When the miners left, nobody closed them, and the sea took the yards back. That seems fair."]
   ],
   "world_ocean_world_restored": [
     ["Green to the waterline, clear water past it. 'Coastal storage' is just coast again."]
   ],
   "world_fungal_world_arrival": [
-    ["A marsh world. The old chemical works drained into these valleys for a century. Everything grows here, mostly the wrong things first.", "Mist on everything. If you get lost, follow the squelching. That'll be you."]
+    ["A marsh world. The old chemical works drained into these valleys for a century. Everything grows here, mostly the wrong things first.", "Mist on everything. I can only see your lamp from here. That will do."]
   ],
   "world_fungal_world_memory_1": [
-    ["Old report: 'Runoff within acceptable limits.' Acceptable to whom, I'd like to ask. The frogs weren't consulted."]
+    ["Old report: 'Runoff within acceptable limits.' Acceptable to whom. Nobody asked the frogs."]
   ],
   "world_fungal_world_halfway": [
-    ["Halfway. The mist smells less like a laboratory every morning. Progress has a smell. It's mud."]
+    ["Halfway. The mist smells less like a laboratory every morning. More like mud. Good mud."]
   ],
   "world_fungal_world_memory_2": [
-    ["That cooling tower ran the chemical works. The fungi moved in after the miners moved out. They've been cleaning up longer than we have. Respect."]
+    ["That cooling tower ran the chemical works. The fungi moved in after the miners moved out. They have been cleaning up longer than we have."]
   ],
   "world_fungal_world_restored": [
-    ["Clear air over the marsh. Reeds, frogs, real flowers. The runoff is just rain now."]
+    ["Clear air over the marsh, and frogs in the reeds. The runoff is just rain now."]
   ],
   "world_rust_world_arrival": [
-    ["A rust world. This is where the miners broke up their old ships. Pole to pole, and nothing switched off properly.", "The air tastes like old pennies. I don't have a tongue. I can still tell."]
+    ["A rust world. This is where the miners broke up their old ships. Pole to pole, and nothing switched off properly.", "The air tastes like old pennies. I do not have a tongue. I can still tell."]
   ],
   "world_rust_world_memory_1": [
     ["The miners' books: the tonnage stripped from every planet in the system, filed here. They kept perfect books on how they ruined everything."]
   ],
   "world_rust_world_halfway": [
-    ["Halfway. Less rust in the wind. I don't have lungs, but I have standards."]
+    ["Halfway. Less rust in the wind. The cranes have stopped creaking at night."]
   ],
   "world_rust_world_memory_2": [
     ["That gantry scrapped the mining fleet when the money ran out. The ark was on the list. Someone took it off. I think about that a lot."]

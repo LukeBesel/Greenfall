@@ -566,7 +566,7 @@ func _salvage_find(r: Robot, sc: Dictionary) -> void:
 	GameState.inc_stat("builder_salvage_finds")
 	if LockerCabinet.owned() and rng.randi() % maxi(int(sc.get("clover_one_in", 40)), 1) == 0:  # [v10pace] a look only drops once it can be worn
 		add_part("lucky_clover")
-		EventBus.toast.emit(tr("%s spotted something green and lucky: a Lucky Clover!") % r.robot_name, "story")
+		EventBus.toast.emit(tr("%s found a Lucky Clover in the grass.") % r.robot_name, "story")
 	elif rng.randi() % maxi(int(sc.get("fragment_one_in", 10)), 1) == 0:
 		add_fragments(1)
 		EventBus.toast.emit(tr("%s found a Settler Fragment in the trash: +%d parts.") % [r.robot_name, int(FRAGMENT_PARTS)], "story")  # [money]

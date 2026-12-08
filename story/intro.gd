@@ -404,10 +404,10 @@ static func lines() -> Dictionary:
 		"wait": [TranslationServer.translate("Nothing can grow in all that trash. So the people sleep up here, and we wait."), "wren"],
 		"keep": [TranslationServer.translate("Three hundred years. And you have kept the last plants alive."), "wren"],
 		"glass": [TranslationServer.translate("Lumi. Come away from the glass."), "wren"],
-		"breach": [TranslationServer.translate("The glass is breaking! Take the tray. Get to the pod!"), "wren"],
-		"send": [TranslationServer.translate("I can't keep you safe here. I have to let you go."), "wren"],
-		"engines": [TranslationServer.translate("My engines are gone. I can't come after you."), "wren"],
-		"find": [TranslationServer.translate("Lumi— I will find you— I will find—"), "wren", "tail"],
+		"breach": [TranslationServer.translate("The glass is breaking. Take the tray and get to the pod."), "wren"],
+		"send": [TranslationServer.translate("I cannot keep you safe up here. I have to let you go."), "wren"],
+		"engines": [TranslationServer.translate("My engines are gone. I cannot follow you."), "wren"],
+		"find": [TranslationServer.translate("Lumi. I will find you. I will find"), "wren", "tail"],
 	}
 	# [intro3] At the crash WREN gets ONE last message through before the relay dies: onboarding's
 	# brief (data/objectives.json "brief"), its last words breaking up in a [glitch] span. She is

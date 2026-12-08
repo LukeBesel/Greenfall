@@ -266,7 +266,7 @@ func _on_clean(hid: int, _pos: Vector3, _bonus: BigNum) -> void:
 		Audio.play("whoosh", 0.4, -10.0)
 	var wren: Variant = world.get("wren") if world else null
 	if wren is Wren and Once.take("wren_lake_clear"):  # [v4calm] item 45: once per save, not per lake hex
-		(wren as Wren).line_started.emit(tr("The water... I can see the bottom. Lumi, there's something moving down there."), 1)
+		(wren as Wren).line_started.emit(tr("Clear to the bottom. Lumi, something is moving down there."), 1)
 	if not _fish.any(func(f: Dictionary) -> bool: return int(f["cell"]) == hid):
 		_stock_fish(hid)
 

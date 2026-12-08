@@ -21,14 +21,14 @@ const WORK_LINE: Dictionary = {"clean": "Cleaning this hex.", "plant": "Planting
 	"skim": "Taking trash off the lake."}
 const IDLE_LINE: Dictionary = {
 	"zone clean": "No dirty ground left around this base.",
-	"zone done": "My zone is done. Paint more ground for me.",
+	"zone done": "Zone done. Paint more ground for it to clean.",
 	"no bales": "No bales to carry right now.",
 	"nothing to plant": "No clean ground to plant.",
 	"out of seeds": "Out of seeds.",
-	"nothing to water": "Nothing to water yet. Plant something first.",
-	"no water": "No water nearby to fill my tank.",
+	"nothing to water": "Nothing to water yet.",
+	"no water": "No water nearby to fill its tank.",
 	"no lake junk": "No trash on the lakes here.",
-	"no path": "I can't find a way there. Trying another spot.",
+	"no path": "No way through. Trying another spot.",
 }
 # l10n:end
 ## Idle reasons the player can do something about (the badge shows "!" instead of "z").
@@ -88,7 +88,7 @@ static func line(crew: SphereCrew, u: Dictionary) -> String:
 		"go":
 			if role == "clean" and bool(crew.short_haul.get(int(u["hub"]), false)):
 				return pile_line(crew, int(u["hub"]))
-			return TranslationServer.translate("On my way to work.")
+			return TranslationServer.translate("Heading to work.")
 		"work":
 			if role == "clean" and bool(crew.short_haul.get(int(u["hub"]), false)):
 				return pile_line(crew, int(u["hub"]))
@@ -100,7 +100,7 @@ static func line(crew: SphereCrew, u: Dictionary) -> String:
 		"to_baler":
 			return TranslationServer.translate("Tipping trash into the baler.")
 		"to_refill", "refill":
-			return TranslationServer.translate("Filling my water tank.")
+			return TranslationServer.translate("Filling its water tank.")
 	var why: String = str(u["idle"])
 	if IDLE_LINE.has(why):
 		return TranslationServer.translate(str(IDLE_LINE[why]))

@@ -784,7 +784,7 @@ func _effect(e: Dictionary) -> void:
 		"duck":
 			Audio.play("quack", 1.0, -2.0)
 			_squash(anim)
-			Vfx.float_text(top, tr("QUACK!"), Color(1.0, 0.9, 0.3), 1.3, 1.2)
+			Vfx.float_text(top, tr("QUACK"), Color(1.0, 0.9, 0.3), 1.3, 1.2)
 			EventBus.toast.emit(_duck_hint(), "hint")
 		"jukebox":
 			_play_jukebox()
@@ -802,7 +802,7 @@ func _effect(e: Dictionary) -> void:
 		"arcade":
 			Audio.play("arcade", 1.0, -4.0)
 			_flash(n.get_node_or_null("Screen"), Color(0.4, 1.0, 0.7), 3.0)
-			Vfx.float_text(top + OrbitUp.up(top) * 0.6, tr("NEW CHALLENGER!"), Color(0.5, 1.0, 0.7), 1.2, 1.0)
+			Vfx.float_text(top + OrbitUp.up(top) * 0.6, tr("NEW CHALLENGER"), Color(0.5, 1.0, 0.7), 1.2, 1.0)
 			get_tree().create_timer(2.2, false).timeout.connect(func() -> void:
 				Audio.play("arcade", 0.6, -6.0)
 				Vfx.float_text(top + OrbitUp.up(top) * 0.6, tr("GAME OVER  ·  SCORE 12"), Color(1.0, 0.6, 0.4), 1.1, 1.0))

@@ -11,9 +11,9 @@
     {"id": "tidewell_skipper", "name": "Skipping Stones", "desc": "A bouncy marimba shuffle.", "hint": "A base on Tidewell at level 5", "cond": {"type": "planet_level", "key": "tidewell", "target": 5}},
     {"id": "rime_hoarfrost", "name": "Hoarfrost", "desc": "Glass bells that slowly gather warmth.", "hint": "Land on Rime", "cond": {"type": "planet_seen", "key": "rime", "target": 1}},
     {"id": "rime_aurora", "name": "Aurora", "desc": "Piano doubled by glass under the northern lights.", "hint": "A base on Rime at level 5", "cond": {"type": "planet_level", "key": "rime", "target": 5}},
-    {"id": "anvil_foundry", "name": "Foundry Heart", "desc": "A dark, groovy forge that learns to hope.", "hint": "Land on Anvil", "cond": {"type": "planet_seen", "key": "anvil", "target": 1}},
+    {"id": "anvil_foundry", "name": "Foundry Heart", "desc": "A dark, groovy forge that slowly brightens.", "hint": "Land on Anvil", "cond": {"type": "planet_seen", "key": "anvil", "target": 1}},
     {"id": "anvil_ash", "name": "Ash Choir", "desc": "An eerie choir over brass and embers.", "hint": "A base on Anvil at level 3", "cond": {"type": "planet_level", "key": "anvil", "target": 3}},
     {"id": "anvil_engine", "name": "Red Engine", "desc": "Sub bass and metal hits, the furnaces running clean.", "hint": "A base on Anvil at level 5", "cond": {"type": "planet_level", "key": "anvil", "target": 5}},
-    {"id": "homecoming", "name": "Homecoming", "desc": "The ark's theme, for the journey home.", "hint": "Bring the Cradle home", "cond": {"type": "flag", "key": "cradle_returned", "target": 1}}
+    {"id": "homecoming", "name": "Homecoming", "desc": "The Cradle's theme, for the flight home.", "hint": "Bring the Cradle home", "cond": {"type": "flag", "key": "cradle_returned", "target": 1}}
   ]
 }

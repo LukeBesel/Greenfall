@@ -9,7 +9,7 @@
     "next": "{planet} is next. {reason}",
     "gives_text": "Gives fuel {fuel} and power {power}",
     "gave_text": "Gave fuel {fuel} and power {power}",
-    "full": "Fuel and power are full. Build the Homeward rocket on Verdance and fly home."
+    "full": "Five worlds, and every one of them green. Build the Homeward rocket, Lumi. I will open the doors."
   },
   "planets": {
     "verdance": {
@@ -18,17 +18,17 @@
       "reason": "The Settlers' home, where Lumi's pod fell.",
       "answers": "Why is Lumi alone on a dead world? A meteor storm broke the Cradle open and his pod fell.",
       "question": "The star chart shows four more buried worlds. Who buried them all?",
-      "arrive": ["Home again. Look, Lumi: your robots kept cleaning while we were away."],
+      "arrive": ["Home. The air down there smells of rain now. I checked twice."],
       "leave": ["The star map shows four more worlds. Every one is buried in trash. Why?"]
     },
     "ochre": {
       "gives": {"fuel": 1, "power": 3},
       "from": "Power from the old sun mirrors and wind pumps at the pits (two suns, steady wind). Fuel from a parked haul truck's tank.",
-      "reason": "Its sun and wind can fill up our power.",
+      "reason": "Two suns and steady wind. It has the power we need.",
       "answers": "Miners dug Ochre first. When the digging stopped paying, they left everything where it fell.",
       "question": "A radio on Tidewell is still calling for help. Is anyone there?",
-      "arrive": ["Ochre. Hot sand and two big suns. The miners dug their very first pit here."],
-      "leave": ["Hear that? A radio on Tidewell, still calling for help after all this time."]
+      "arrive": ["Ochre. Two suns and no shade. The miners dug their first pit here."],
+      "leave": ["Hear that? A radio on Tidewell. It is still calling."]
     },
     "tidewell": {
       "gives": {"fuel": 3, "power": 1},
@@ -36,8 +36,8 @@
       "reason": "Its sea water can be made into fuel. And someone is calling.",
       "answers": "The people left long ago, but they planted mangroves and asked someone to look after them. They are still alive.",
       "question": "The dredger logs say the miners sold the heat of Rime. How do you sell heat?",
-      "arrive": ["Tidewell. Islands and rain, and the harbour radio is still on."],
-      "leave": ["The dredger logs say the miners sold Rime's heat. How do you sell heat?"]
+      "arrive": ["Tidewell. Rain, islands, and the harbour radio is still on."],
+      "leave": ["The dredger logs say the miners sold Rime's heat. I would like to know how."]
     },
     "rime": {
       "gives": {"fuel": 3, "power": 1},
@@ -45,8 +45,8 @@
       "reason": "Its ice is frozen fuel, and there is lots of it.",
       "answers": "The miners drilled out the moon's warm heart and sold it. So the lakes froze.",
       "question": "Every mine memo is signed by a head office. Where is it?",
-      "arrive": ["Rime. So cold, Lumi. The miners took this moon's warm heart."],
-      "leave": ["Every mine memo comes from one head office. It is on Anvil."]
+      "arrive": ["Rime. Ice to the horizon. The lakes were warm once."],
+      "leave": ["Every memo here is signed by one office. It is on Anvil."]
     },
     "anvil": {
       "gives": {"fuel": 1, "power": 3},
@@ -55,7 +55,7 @@
       "answers": "The head office is on Anvil. Nobody works there now: only one old counting robot, still counting.",
       "question": "Will the Settlers wake up, and will they like their green home?",
       "arrive": ["Anvil. Rust from top to bottom, and the office lights are still on."],
-      "leave": ["The old reactor is running again. It is giving us its power."]
+      "leave": ["Every world is awake now. None of them is finished. The Cradle will come when they are green."]
     }
   },
   "cradle": {

@@ -343,10 +343,10 @@ func _announce_unlock() -> void:
 	GameState.flags["requests_unlocked"] = true
 	st_events_baseline()
 	step(state(), 0.0, live_value, new_offer)
-	EventBus.toast.emit(tr("New at the workbench: the Requests board. Small jobs, real rewards."), "story")
+	EventBus.toast.emit(tr("New at the workbench: the Requests board. Small jobs, each with a reward."), "story")
 	Audio.play("chime", 1.1, -6.0)
 	if world.get("wren") != null:
-		(world.wren as Wren).speak(tr("The relay's strong enough now to hear the Cradle's old work orders. They're on the Requests board at the workbench."), 1)
+		(world.wren as Wren).speak(tr("The signal tower can reach the Cradle's old work orders now. Three hundred years old, and not one crossed off."), 1)
 
 
 ## [onboard] World events handled before the board opened don't count toward its reward track.
