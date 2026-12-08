@@ -62,7 +62,7 @@ func _process(_delta: float) -> void:
 ## The ram stroke lands (called from Patch at the crunch). [fx] Weight, not rubber: one low thunk,
 ## the body is driven down into its own spring and comes back (PatchModel.squash) and a little
 ## dust lifts. No camera shake: 89 of them in 30 minutes of play was twitch, not weight (game/calm's count).
-## Was: a little dust off the ground under him. (It was an elastic squash-and-stretch of the model.)
+## (It was an elastic squash-and-stretch of the model.)
 static func bale_press(p: Patch) -> void:
 	Audio.play("thunk", 1.0, -4.0)
 	if Settings.reduced_motion or p.model == null:
