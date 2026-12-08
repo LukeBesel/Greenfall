@@ -384,7 +384,13 @@ static func _open(id: String, d: Dictionary, first: bool) -> bool:
 		await WalkHome._tap(str(d["open_by"]))
 	var ok: bool = await _until(is_open, 4.0)
 	if first or not ok:
-		_check(ok, "%s: %s opens it" % [id, {"interact": "E", "glim_scan": "holding F", "open_radio": "N"}.get(str(d["open_by"]), "its key")])
+		var why: String = ""
+		if not ok:  # what the world saw: the prompt where Lumi stands, its input, a pause or modal left on
+			var pin: Variant = WalkHome.p.input
+			why = " (prompt '%s', %.1f m from the spot, input %s, paused %s, others %s)" % [str(WalkHome.so.interact_prompt(WalkHome.p)),
+				WalkHome.p.global_position.distance_to(spot[0]), str((pin as PlayerInput).enabled) if pin is PlayerInput else "?",
+				str(WalkHome.tree.paused), ", ".join(_others_open(id))]
+		_check(ok, "%s: %s opens it%s" % [id, {"interact": "E", "glim_scan": "holding F", "open_radio": "N"}.get(str(d["open_by"]), "its key"), why])
 	if ok:
 		await _settle(0.4)  # the open motion
 	return ok
