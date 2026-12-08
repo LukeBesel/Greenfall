@@ -25,7 +25,7 @@ msgstr "[Évéŕý %s îñ ţĥé ƒļééţ. ~~~~~]"
 msgid "Base (Mk I, before tier and part rarity)"
 msgstr "[Bàšé (Mķ Î, béƒôŕé ţîéŕ àñð þàŕţ ŕàŕîţý) ~~~~~~~~~~~]"
 
-#: autoload/Economy.gd:128 ui/bench_lists.gd:11 ui/upgrades_panel.gd:39
+#: autoload/Economy.gd:128 ui/bench_lists.gd:11 ui/upgrades_panel.gd:43
 msgid "Base"
 msgstr "[Bàšé ~]"
 
@@ -93,7 +93,8 @@ msgstr "[Ţôôļ: þļàñţ ~]"
 msgid "Tool: water"
 msgstr "[Ţôôļ: ŵàţéŕ ~]"
 
-#: autoload/Settings.gd:19 ui/bench_bots.gd:15 ui/upgrades_screen.gd:13
+#: autoload/Settings.gd:19 ui/bench_bots.gd:15 ui/upgrades_panel.gd:35
+#: ui/upgrades_screen.gd:13
 msgid "Upgrades"
 msgstr "[Ûþĝŕàðéš ~]"
 
@@ -411,16 +412,15 @@ msgid "Rocket upgraded: %s."
 msgstr "[Ŕôçķéţ ûþĝŕàðéð: %s. ~~~~]"
 
 #: automation/stations.gd:122 automation/telescope.gd:106 robots/fabricator/bot_fabricator.gd:92
-#: systems/camp/yard_builds.gd:88 ui/stations_panel.gd:100
+#: systems/camp/yard_builds.gd:88
 msgid "Built."
 msgstr "[Bûîļţ. ~]"
 
-#: automation/stations.gd:126 ui/stations_panel.gd:101
+#: automation/stations.gd:126
 msgid "Requires research: %s."
 msgstr "[Ŕéqûîŕéš ŕéšéàŕçĥ: %s. ~~~~~]"
 
 #: automation/stations.gd:129 automation/trash_bin.gd:85 systems/camp/yard_builds.gd:93
-#: ui/stations_panel.gd:101
 msgid "Requires base level %d."
 msgstr "[Ŕéqûîŕéš bàšé ļévéļ %d. ~~~~~]"
 
@@ -463,7 +463,7 @@ msgstr "[Ŕéqûîŕéš ĥûb ļévéļ %d ôŕ ŕéšéàŕçĥ: %s. ~~~~~~~~~
 #: automation/telescope.gd:112 automation/trash_bin.gd:87 robots/fabricator/bot_fabricator.gd:96
 #: systems/camp/camp.gd:443 systems/camp/hub_builds.gd:73 systems/camp/hub_builds.gd:147
 #: systems/camp/hub_builds.gd:157 systems/camp/hub_builds.gd:185 systems/camp/yard_builds.gd:98
-#: ui/telescope_panel.gd:42
+#: ui/telescope_panel.gd:65
 msgid "Not enough materials."
 msgstr "[Ñôţ éñôûĝĥ màţéŕîàļš. ~~~~]"
 
@@ -471,7 +471,7 @@ msgstr "[Ñôţ éñôûĝĥ màţéŕîàļš. ~~~~]"
 msgid "Telescope built. Walk up to it and press {interact} to look across the system."
 msgstr "[Ţéļéšçôþé bûîļţ. Ŵàļķ ûþ ţô îţ àñð þŕéšš {interact} ţô ļôôķ àçŕôšš ţĥé šýšţém. ~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: automation/telescope.gd:268 ui/telescope_panel.gd:11
+#: automation/telescope.gd:268
 msgid "OBSERVATORY"
 msgstr "[ÔBŠÉŔVÀŢÔŔÝ ~]"
 
@@ -821,7 +821,7 @@ msgstr "[%s   %d%% ÇĻÉÀÑ ~~]"
 msgid "%s   BASES %d/%d"
 msgstr "[%s   BÀŠÉŠ %d/%d ~~~]"
 
-#: planet/sites/hub_purpose.gd:537
+#: planet/sites/hub_purpose.gd:537 tools/machine_shots.gd:579
 msgid "Restored. Next: take the rocket to %s."
 msgstr "[Ŕéšţôŕéð. Ñéxţ: ţàķé ţĥé ŕôçķéţ ţô %s. ~~~~~~~~~~]"
 
@@ -829,7 +829,7 @@ msgstr "[Ŕéšţôŕéð. Ñéxţ: ţàķé ţĥé ŕôçķéţ ţô %s. ~~~~~~
 msgid "All %d bases stand. Build the drive at the rocket."
 msgstr "[Àļļ %d bàšéš šţàñð. Bûîļð ţĥé ðŕîvé àţ ţĥé ŕôçķéţ. ~~~~~~~~~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:774
+#: planet/sites/hub_purpose.gd:775
 msgid "%s  ·  the %s"
 msgstr "[%s  ·  ţĥé %s ~~]"
 
@@ -2483,7 +2483,7 @@ msgid "Needs %d Seed of the Week paint chips (%d so far)"
 msgstr "[Ñééðš %d Šééð ôƒ ţĥé Ŵééķ þàîñţ çĥîþš (%d šô ƒàŕ) ~~~~~~~~~~~~~~]"
 
 #: systems/decor.gd:124 systems/research.gd:205 systems/robot_builder.gd:348
-#: systems/robot_builder.gd:404 ui/stations_panel.gd:104 ui/telescope_panel.gd:45
+#: systems/robot_builder.gd:404
 msgid "Needs %s"
 msgstr "[Ñééðš %s ~]"
 
@@ -2835,7 +2835,7 @@ msgstr "[Àçĥîévéméñţ: %s ~~]"
 msgid "Buy for %s"
 msgstr "[Bûý ƒôŕ %s ~]"
 
-#: systems/museum.gd:119 systems/camp/hub_builds.gd:74 ui/glim_bench.gd:43
+#: systems/museum.gd:119 systems/camp/hub_builds.gd:74 ui/glim_bench.gd:49
 msgid "Not enough cubes, parts or seeds"
 msgstr "[Ñôţ éñôûĝĥ çûbéš, þàŕţš ôŕ šééðš ~~~~~~~~]"
 
@@ -3367,11 +3367,11 @@ msgstr "[Ķééþ éxþļôŕîñĝ ~~]"
 msgid "Find Glim first"
 msgstr "[Fîñð Ĝļîm ƒîŕšţ ~~]"
 
-#: systems/glim/glim.gd:14 ui/glim_bench.gd:59 ui/glim_panel.gd:174
+#: systems/glim/glim.gd:14 ui/glim_bench.gd:67 ui/glim_panel.gd:174
 msgid "Maxed"
 msgstr "[Màxéð ~]"
 
-#: systems/glim/glim.gd:14 ui/glim_bench.gd:39 ui/glim_panel.gd:182
+#: systems/glim/glim.gd:14 ui/glim_bench.gd:45 ui/glim_panel.gd:182
 msgid "Needs %s %d"
 msgstr "[Ñééðš %s %d ~]"
 
@@ -3379,7 +3379,7 @@ msgstr "[Ñééðš %s %d ~]"
 msgid "Buy %d Glim upgrades"
 msgstr "[Bûý %d Ĝļîm ûþĝŕàðéš ~~~~]"
 
-#: systems/glim/glim.gd:14 ui/bench_lists.gd:11 ui/glim_bench.gd:13
+#: systems/glim/glim.gd:14 ui/bench_lists.gd:11 ui/glim_bench.gd:15
 msgid "Glim"
 msgstr "[Ĝļîm ~]"
 
@@ -3609,8 +3609,9 @@ msgstr "[Ţàķé  (%d þîçķš) ~~~]"
 msgid "Milestone"
 msgstr "[Mîļéšţôñé ~]"
 
-#: ui/bench_bots.gd:15 ui/build_panel.gd:101 ui/robot_card.gd:115
-#: ui/robot_card.gd:258 ui/upgrades_screen.gd:14 ui/yard_builds_panel.gd:17
+#: ui/bench_bots.gd:15 ui/build_panel.gd:26 ui/build_panel.gd:108
+#: ui/robot_card.gd:115 ui/robot_card.gd:258 ui/telescope_panel.gd:70
+#: ui/upgrades_screen.gd:14 ui/yard_builds_panel.gd:17
 msgid "Build"
 msgstr "[Bûîļð ~]"
 
@@ -3647,16 +3648,17 @@ msgid "need %s"
 msgstr "[ñééð %s ~]"
 
 #: ui/bench_lists.gd:11 ui/photo_mode.gd:385 ui/photo_mode.gd:412
-#: ui/upgrades_panel.gd:32
+#: ui/upgrades_panel.gd:36
 msgid "Lumi"
 msgstr "[Ļûmî ~]"
 
-#: ui/bench_lists.gd:11 ui/bench_lists.gd:12 ui/upgrades_panel.gd:48
+#: ui/bench_lists.gd:11 ui/bench_lists.gd:12 ui/build_panel.gd:40
+#: ui/upgrades_panel.gd:52
 msgid "Machines"
 msgstr "[Màçĥîñéš ~]"
 
 #: ui/bench_lists.gd:11 ui/globe_view.gd:265 ui/locker_panel.gd:273
-#: ui/upgrades_panel.gd:49
+#: ui/upgrades_panel.gd:53
 msgid "Rocket"
 msgstr "[Ŕôçķéţ ~]"
 
@@ -3699,10 +3701,14 @@ msgid "%s installed. New workbench tab: %s"
 msgstr "[%s îñšţàļļéð. Ñéŵ ŵôŕķbéñçĥ ţàb: %s ~~~~~~~~~]"
 
 #: ui/build_panel.gd:26
+msgid "Things you build once. Each one stands at this base for good."
+msgstr "[Ţĥîñĝš ýôû bûîļð ôñçé. Éàçĥ ôñé šţàñðš àţ ţĥîš bàšé ƒôŕ ĝôôð. ~~~~~~~~~~~~~~~~~~]"
+
+#: ui/build_panel.gd:30
 msgid "Nothing new to build right now. New buildings unlock as you play."
 msgstr "[Ñôţĥîñĝ ñéŵ ţô bûîļð ŕîĝĥţ ñôŵ. Ñéŵ bûîļðîñĝš ûñļôçķ àš ýôû þļàý. ~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/build_panel.gd:106 ui/yard_builds_panel.gd:59
+#: ui/build_panel.gd:113 ui/yard_builds_panel.gd:61
 msgid "Built:  %s"
 msgstr "[Bûîļţ:  %s ~]"
 
@@ -4610,7 +4616,15 @@ msgstr "[[%s] þļàçé   [%s] ŕôţàţé   [%s / %s] îţém   [%s] þîçķ
 msgid "Picked up: %s. Put it down somewhere else, or leave it in storage."
 msgstr "[Þîçķéð ûþ: %s. Þûţ îţ ðôŵñ šôméŵĥéŕé éļšé, ôŕ ļéàvé îţ îñ šţôŕàĝé. ~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/glim_bench.gd:59 ui/hub_panel.gd:63 ui/upgrades_panel.gd:144
+#: ui/glim_bench.gd:16
+msgid "Glim's tools. He uses them by himself once he has them."
+msgstr "[Ĝļîm'š ţôôļš. Ĥé ûšéš ţĥém bý ĥîmšéļƒ ôñçé ĥé ĥàš ţĥém. ~~~~~~~~~~~~~~~~]"
+
+#: ui/glim_bench.gd:65
+msgid "Level %d"
+msgstr "[Ļévéļ %d ~]"
+
+#: ui/glim_bench.gd:67 ui/hub_panel.gd:66 ui/upgrades_panel.gd:148
 msgid "Upgrade"
 msgstr "[Ûþĝŕàðé ~]"
 
@@ -4782,83 +4796,83 @@ msgstr "[+%d XÞ ~]"
 msgid "CORE %d%%"
 msgstr "[ÇÔŔÉ %d%% ~]"
 
-#: ui/hub_panel.gd:55
+#: ui/hub_panel.gd:58
 msgid "What you get"
 msgstr "[Ŵĥàţ ýôû ĝéţ ~]"
 
-#: ui/hub_panel.gd:93 ui/hub_panel.gd:229
+#: ui/hub_panel.gd:98 ui/hub_panel.gd:240
 msgid "Build Air Scrubber"
 msgstr "[Bûîļð Àîŕ Šçŕûbbéŕ ~~~]"
 
-#: ui/hub_panel.gd:152
+#: ui/hub_panel.gd:158
 msgid " (have %s)"
 msgstr " [(ĥàvé %s) ~]"
 
-#: ui/hub_panel.gd:165
+#: ui/hub_panel.gd:171
 msgid "Bales sell for +%d%% (now +%d%%)"
 msgstr "[Bàļéš šéļļ ƒôŕ +%d%% (ñôŵ +%d%%) ~~~~~~~~]"
 
-#: ui/hub_panel.gd:168
+#: ui/hub_panel.gd:174
 msgid "+%d robot spots in every crew"
 msgstr "[+%d ŕôbôţ šþôţš îñ évéŕý çŕéŵ ~~~~~~~]"
 
-#: ui/hub_panel.gd:171
+#: ui/hub_panel.gd:177
 msgid "Air Scrubbers: clear the dusty sky"
 msgstr "[Àîŕ Šçŕûbbéŕš: çļéàŕ ţĥé ðûšţý šķý ~~~~~~~~~]"
 
-#: ui/hub_panel.gd:176
+#: ui/hub_panel.gd:182
 msgid "Unlocks the %s"
 msgstr "[Ûñļôçķš ţĥé %s ~~]"
 
-#: ui/hub_panel.gd:178
+#: ui/hub_panel.gd:184
 msgid "Opens the Locker: style Lumi and your robots"
 msgstr "[Ôþéñš ţĥé Ļôçķéŕ: šţýļé Ļûmî àñð ýôûŕ ŕôbôţš ~~~~~~~~~~~~]"
 
-#: ui/hub_panel.gd:180
+#: ui/hub_panel.gd:186
 msgid "A launch pad: rockets to the next district"
 msgstr "[À ļàûñçĥ þàð: ŕôçķéţš ţô ţĥé ñéxţ ðîšţŕîçţ ~~~~~~~~~~~~]"
 
-#: ui/hub_panel.gd:191
+#: ui/hub_panel.gd:197
 msgid "Now: level %d, %s. Bales sell for +%d%%."
 msgstr "[Ñôŵ: ļévéļ %d, %s. Bàļéš šéļļ ƒôŕ +%d%%. ~~~~~~~~~~~]"
 
-#: ui/hub_panel.gd:193
+#: ui/hub_panel.gd:199
 msgid "Base level %d  ·  fully built"
 msgstr "[Bàšé ļévéļ %d  ·  ƒûļļý bûîļţ ~~~~~~~]"
 
-#: ui/hub_panel.gd:196
+#: ui/hub_panel.gd:202
 msgid "Every base level is built."
 msgstr "[Évéŕý bàšé ļévéļ îš bûîļţ. ~~~~~~]"
 
-#: ui/hub_panel.gd:198
+#: ui/hub_panel.gd:204
 msgid "Fully built"
 msgstr "[Fûļļý bûîļţ ~]"
 
-#: ui/hub_panel.gd:201
-msgid "Next: base level %d"
-msgstr "[Ñéxţ: bàšé ļévéļ %d ~~~~]"
+#: ui/hub_panel.gd:207
+msgid "Base level %d → %d"
+msgstr "[Bàšé ļévéļ %d → %d ~~~]"
 
-#: ui/hub_panel.gd:208
+#: ui/hub_panel.gd:215
 msgid "Upgrade to level %d"
 msgstr "[Ûþĝŕàðé ţô ļévéļ %d ~~~~]"
 
-#: ui/hub_panel.gd:208
+#: ui/hub_panel.gd:215
 msgid "Not enough yet"
 msgstr "[Ñôţ éñôûĝĥ ýéţ ~~]"
 
-#: ui/hub_panel.gd:212
+#: ui/hub_panel.gd:219
 msgid "Continue in the full game"
 msgstr "[Çôñţîñûé îñ ţĥé ƒûļļ ĝàmé ~~~~~~]"
 
-#: ui/hub_panel.gd:223
+#: ui/hub_panel.gd:229
 msgid "Opens at base level %d."
 msgstr "[Ôþéñš àţ bàšé ļévéļ %d. ~~~~~]"
 
-#: ui/hub_panel.gd:225
+#: ui/hub_panel.gd:231
 msgid "All built."
 msgstr "[Àļļ bûîļţ. ~]"
 
-#: ui/hub_panel.gd:228
+#: ui/hub_panel.gd:234
 msgid ""
 "%s   %d / %d\n"
 "%s"
@@ -4866,7 +4880,7 @@ msgstr ""
 "[%s   %d / %d\n"
 "%s]"
 
-#: ui/hub_panel.gd:229
+#: ui/hub_panel.gd:240
 msgid "All built"
 msgstr "[Àļļ bûîļţ ~]"
 
@@ -5053,11 +5067,11 @@ msgstr "[ŔÉQÛÎŔÉŠ   %s ~~]"
 msgid "You can buy this now!"
 msgstr "[Ýôû çàñ bûý ţĥîš ñôŵ! ~~~~]"
 
-#: ui/list_detail.gd:733
+#: ui/list_detail.gd:733 ui/stations_panel.gd:88
 msgid "Now"
 msgstr "[Ñôŵ ~]"
 
-#: ui/list_detail.gd:734
+#: ui/list_detail.gd:734 ui/stations_panel.gd:89
 msgid "Next"
 msgstr "[Ñéxţ ~]"
 
@@ -5796,7 +5810,7 @@ msgstr "[ţôþ ţîéŕ ~]"
 msgid "next: x%s work speed"
 msgstr "[ñéxţ: x%s ŵôŕķ šþééð ~~~~]"
 
-#: ui/robot_card.gd:271 ui/rockets_panel.gd:129 ui/yard_builds_panel.gd:126
+#: ui/robot_card.gd:271 ui/rockets_panel.gd:129 ui/yard_builds_panel.gd:129
 msgid "Upgrade to %s"
 msgstr "[Ûþĝŕàðé ţô %s ~~]"
 
@@ -6216,27 +6230,39 @@ msgstr "[Šûbţîţļé bàçķĝŕôûñð ~~~~]"
 msgid "A solid backdrop behind subtitle text."
 msgstr "[À šôļîð bàçķðŕôþ béĥîñð šûbţîţļé ţéxţ. ~~~~~~~~~~]"
 
-#: ui/stations_panel.gd:15
-msgid "BALE AUTOMATION  &  RECYCLING"
-msgstr "[BÀĻÉ ÀÛŢÔMÀŢÎÔÑ  &  ŔÉÇÝÇĻÎÑĜ ~~~~~~~]"
+#: ui/stations_panel.gd:80
+msgid "Recycler route"
+msgstr "[Ŕéçýçļéŕ ŕôûţé ~~]"
 
-#: ui/stations_panel.gd:32
+#: ui/stations_panel.gd:91
+msgid "Change"
+msgstr "[Çĥàñĝé ~]"
+
+#: ui/stations_panel.gd:106
+msgid "Move the Auto-baler"
+msgstr "[Môvé ţĥé Àûţô-bàļéŕ ~~~~]"
+
+#: ui/stations_panel.gd:107
+msgid "It goes to where the most junk is left, so your cleaners walk less."
+msgstr "[Îţ ĝôéš ţô ŵĥéŕé ţĥé môšţ ĵûñķ îš ļéƒţ, šô ýôûŕ çļéàñéŕš ŵàļķ ļéšš. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: ui/stations_panel.gd:176
+msgid "Built"
+msgstr "[Bûîļţ ~]"
+
+#: ui/stations_panel.gd:187 ui/telescope_panel.gd:69 ui/yard_builds_panel.gd:135
+msgid "Free"
+msgstr "[Fŕéé ~]"
+
+#: ui/stations_panel.gd:190
+msgid "Busy pressing a bale"
+msgstr "[Bûšý þŕéššîñĝ à bàļé ~~~~]"
+
+#: ui/stations_panel.gd:193
 msgid "Move to frontier"
 msgstr "[Môvé ţô ƒŕôñţîéŕ ~~~]"
 
-#: ui/stations_panel.gd:106 ui/telescope_panel.gd:47
-msgid "%s built"
-msgstr "[%s bûîļţ ~]"
-
-#: ui/stations_panel.gd:106 ui/telescope_panel.gd:47 ui/yard_builds_panel.gd:126
-msgid "Build %s"
-msgstr "[Bûîļð %s ~]"
-
-#: ui/stations_panel.gd:111
-msgid "Auto-route: %s"
-msgstr "[Àûţô-ŕôûţé: %s ~~]"
-
-#: ui/stations_panel.gd:112
+#: ui/stations_panel.gd:195
 msgid "Bales recycled %d   ·   Junk destroyed %s kg   ·   Parts %s"
 msgstr "[Bàļéš ŕéçýçļéð %d   ·   Ĵûñķ ðéšţŕôýéð %s ķĝ   ·   Þàŕţš %s ~~~~~~~~~~~~~~~~~~]"
 
@@ -6292,7 +6318,7 @@ msgstr "[Ñôţ ðîšçôvéŕéð ýéţ ~~~]"
 msgid "Rocket not ready"
 msgstr "[Ŕôçķéţ ñôţ ŕéàðý ~~~]"
 
-#: ui/telescope_panel.gd:41
+#: ui/telescope_panel.gd:58
 msgid "Built. Walk up to it and press {interact}."
 msgstr "[Bûîļţ. Ŵàļķ ûþ ţô îţ àñð þŕéšš {interact}. ~~~~~~~~~~~~]"
 
@@ -6534,6 +6560,10 @@ msgstr "[ñééð %s · ~%s ~~]"
 msgid "Where it comes from:  %s"
 msgstr "[Ŵĥéŕé îţ çôméš ƒŕôm:  %s ~~~~~]"
 
+#: ui/upgrades_panel.gd:35
+msgid "Make Lumi, the base and its machines better."
+msgstr "[Màķé Ļûmî, ţĥé bàšé àñð îţš màçĥîñéš béţţéŕ. ~~~~~~~~~~~~]"
+
 #: ui/upgrades_screen.gd:16
 msgid "Research"
 msgstr "[Ŕéšéàŕçĥ ~]"
@@ -6586,9 +6616,9 @@ msgstr "[%d ĥéxéš ~]"
 msgid "Nothing new to build yet. More opens as the base grows."
 msgstr "[Ñôţĥîñĝ ñéŵ ţô bûîļð ýéţ. Môŕé ôþéñš àš ţĥé bàšé ĝŕôŵš. ~~~~~~~~~~~~~~~~]"
 
-#: ui/yard_builds_panel.gd:128
-msgid "Free"
-msgstr "[Fŕéé ~]"
+#: ui/yard_builds_panel.gd:129
+msgid "Build %s"
+msgstr "[Bûîļð %s ~]"
 
 #: data/achievements.json:achievements[first_scoop].name
 msgid "First Scoop"

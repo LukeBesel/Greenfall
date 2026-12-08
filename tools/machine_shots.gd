@@ -18,11 +18,12 @@ extends Node
 ## Machine screens, in order (each also has its NAME_row2 shot when it is a list).
 const SCREENS: Array[String] = [
 	"workbench_upgrades", "workbench_rocket", "workbench_build", "workbench_research", "workbench_requests",
+	"workbench_stations", "workbench_telescope",
 	"botbay", "botbay_fleet", "fabricator", "locker", "locker_lumi", "glim", "rockets", "telescope",
 	"tunes", "scratched_cd", "extras_radio", "extras_album", "extras_nursery", "document",
 ]
 ## Not machines; only when named in --machine-shots-list.
-const EXTRA: Array[String] = ["codex", "system", "survey", "ark"]
+const EXTRA: Array[String] = ["codex", "system", "survey", "ark", "panel_build", "panel_upgrades", "panel_hub", "hub_card"]
 const TAG: String = "[machine-shots]"
 
 var so: Node  # SliceOrbit
@@ -210,6 +211,8 @@ func _open(n: String) -> Dictionary:
 		"workbench_build": return await _bench("build", "")
 		"workbench_research": return await _bench("research", "")
 		"workbench_requests": return await _bench("contracts", "")
+		"workbench_stations": return await _bench_machine("stations_ctl")
+		"workbench_telescope": return await _bench_machine("telescope_ctl")
 		"botbay": return await _bay("")
 		"botbay_fleet": return await _bay("fleet")
 		"fabricator": return await _fabricator()
@@ -225,6 +228,8 @@ func _open(n: String) -> Dictionary:
 		"extras_nursery": return _extras("nursery")
 		"document": return _document()
 		"codex": return _codex()
+		"panel_build", "panel_upgrades", "panel_hub": return await _panel(n)
+		"hub_card": return await _hub_card()
 		"system": return _system()
 		"survey": return _survey()
 		"ark": return _ark()
@@ -261,6 +266,41 @@ func _bench(tab: String, cat: String) -> Dictionary:
 		if str(lst.get("_cat")) != cat:
 			return {"skip": "category %s has no rows" % cat, "close": close}
 	return {"close": close, "list": lst}
+
+
+## [machines2] The workbench Build tab's Machines row `row_id` (the bale stations' or the
+## telescope's controls, ui/stations_panel.gd / ui/telescope_panel.gd): the machines are stood up
+## for the shot (as the --stations dev hook does, no reveal camera), then the row is selected.
+func _bench_machine(row_id: String) -> Dictionary:
+	if row_id == "stations_ctl":
+		var st: Stations = Stations.of(w)
+		if st == null:
+			return {"skip": "no Stations in this world"}
+		var sd: Dictionary = st.state()
+		if st.conveyor == null:
+			sd["conveyor"] = true
+			st._spawn_conveyor()
+		if st.recycler == null:
+			sd["recycler"] = true
+			st._spawn_recycler()
+		if st.baler == null:
+			st._spawn_baler(st.frontier_pos(), false)
+			sd["baler"] = st.baler.to_dict()
+		st.route_n = 2
+	else:
+		var t: Telescope = Telescope.of(w)
+		if t == null:
+			return {"skip": "no Telescope in this world"}
+		t.state()["built"] = true
+	var r: Dictionary = await _bench("build", "machines")
+	if r.has("skip"):
+		return r
+	var lst: ListDetail = r.get("list") as ListDetail
+	r.erase("list")  # one row: no second shot
+	if lst == null or not lst.select_id(row_id):
+		return {"skip": "no %s row in the Build tab's Machines" % row_id, "close": r["close"]}
+	await _frames(3)
+	return r
 
 
 ## The Bot Bay's own screen (built for the shot), on list category `cat`.
@@ -471,3 +511,77 @@ func _ark() -> Dictionary:
 	return {"close": func() -> void:
 		br.close_bridge()
 		_modal_closed()}
+
+
+## [machines2] The workbench's older tab bodies that no machine opens in play any more (BuildPanel,
+## UpgradesPanel with its Base level card and Glim rows, the full HubPanel), on a MachineKit plate
+## at the workbench's size, so their look can still be checked (EXTRA: only when named).
+func _panel(n: String) -> Dictionary:
+	var hub: Hub = w.get("hub") as Hub
+	var layer := CanvasLayer.new()
+	layer.layer = 40
+	w.add_child(layer)
+	var root := Control.new()
+	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.theme = UITheme.get_theme()
+	layer.add_child(root)
+	root.add_child(MachineKit.backdrop())
+	var pc: PanelContainer = MachineKit.panel(18)
+	pc.set_anchors_preset(Control.PRESET_CENTER)
+	pc.custom_minimum_size = Vector2(1120, 640)
+	pc.position = Vector2(-560, -320)
+	root.add_child(pc)
+	var sc := ScrollContainer.new()
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	pc.add_child(sc)
+	var body: Control
+	match n:
+		"panel_build":
+			var bp := BuildPanel.new()
+			bp.world = w
+			body = bp
+		"panel_upgrades":
+			var up := UpgradesPanel.new()
+			up.world = w
+			up.hub = hub
+			body = up
+		_:
+			if hub == null:
+				layer.queue_free()
+				return {"skip": "no hub in this world"}
+			var hp := HubPanel.new()
+			hp.hub = hub
+			var v := VBoxContainer.new()
+			v.add_theme_constant_override("separation", 12)
+			v.add_child(MachineKit.header("Base", "Raise the base a level; build what stands beside it.", "workbench"))
+			v.add_child(hp)
+			body = v
+	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sc.add_child(body)
+	await _frames(4)
+	return {"close": func() -> void:
+		layer.queue_free()
+		await _frames(2)}
+
+
+## [machines2] The outpost step card (planet/sites/hub_purpose.gd, top centre while Lumi is at a
+## base that still has a step): shown with its own refresh, on the start base.
+func _hub_card() -> Dictionary:
+	var hp: Node = null
+	for c: Node in w.find_children("*", "", true, false):
+		if c.get("_card") is PanelContainer and c.has_method("show_title"):
+			hp = c
+			break
+	if hp == null:
+		return {"skip": "no hub card (HubPurpose) in this world"}
+	var card: PanelContainer = hp.get("_card")
+	(hp.get("_card_title") as Label).text = "START TOWN"
+	(hp.get("_card_body") as Label).text = tr("Restored. Next: take the rocket to %s.") % "Brightwater"
+	card.visible = true
+	var layer: CanvasLayer = card.get_parent().get_parent() as CanvasLayer
+	if layer:
+		layer.visible = true
+	await _frames(3)
+	return {"close": func() -> void:
+		card.visible = false
+		await _frames(1)}

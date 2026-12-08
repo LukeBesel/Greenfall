@@ -3,6 +3,9 @@ extends HBoxContainer
 ## Workbench "Hub" tab. [ui2] Left: one big card for the next hub level (what it is, what it
 ## gives you, the cost in Parts and cubes, a big Upgrade button, the level spots). Right: the
 ## smaller things built at the hub (Air Scrubbers, bale stations, the Telescope).
+## [machines2] MachineKit detail (docs/MACHINE_SCREENS.md): "Base level 2 → 3" over the next
+## level's name, one sentence, what you get, the cost and the one amber Upgrade button, which says
+## what is missing when it can't be pressed; the side column's buttons are quiet and say why too.
 
 ## Height of the scrolling side column (fits the workbench at 1280x800 and 110% UI scale).
 const SIDE_H: float = 460.0
@@ -32,7 +35,7 @@ func _ready() -> void:
 	add_theme_constant_override("separation", 16)
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	# --- The next level: one clear card ---------------------------------------------------
-	var hc: Array = BenchKit.card(Color(BenchKit.HOLO, 0.4), 400)
+	var hc: Array = BenchKit.card(MachineKit.SEAM, 400)  # [machines2] painted steel, no lit edge
 	_hero = hc[0]
 	_hero.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_hero.size_flags_stretch_ratio = 1.1
@@ -43,16 +46,16 @@ func _ready() -> void:
 	var lr := HBoxContainer.new()
 	lr.add_theme_constant_override("separation", 12)
 	hv.add_child(lr)
-	_lv_lbl = BenchKit.caps("", BenchKit.HOLO)
+	_lv_lbl = BenchKit.caps("")
 	_lv_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	lr.add_child(_lv_lbl)
-	_lv_pips = BenchKit.Pips.new(5, true, BenchKit.HOLO)
+	_lv_pips = BenchKit.Pips.new(5, true, MachineKit.AMBER)
 	lr.add_child(_lv_pips)
 	_name = MachineKit.heading("", 32)  # [machines]
 	hv.add_child(_name)
 	_desc = BenchKit.body("", UITheme.MUTED)
 	hv.add_child(_desc)
-	hv.add_child(BenchKit.caps(tr("What you get")))
+	hv.add_child(MachineKit.eyebrow(tr("What you get")))
 	_gains = VBoxContainer.new()
 	_gains.add_theme_constant_override("separation", 6)
 	hv.add_child(_gains)
@@ -62,10 +65,12 @@ func _ready() -> void:
 	hv.add_child(_cost)
 	_btn = BenchKit.big_button(tr("Upgrade"))
 	_btn.custom_minimum_size.y = 64
+	MachineKit.primary(_btn)  # [machines2]
 	_btn.add_theme_font_size_override("font_size", 23)
 	_btn.pressed.connect(_on_upgrade)
 	hv.add_child(_btn)
-	_now = BenchKit.body("", UITheme.MUTED, BenchKit.SMALL_SIZE)
+	_now = MachineKit.text("", 14, MachineKit.MUTED)
+	_now.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hv.add_child(_now)
 	if hero_only:  # [ui3] the Upgrades tab shows just the level card; buildings live in the Build tab
 		refresh()
@@ -91,6 +96,7 @@ func _ready() -> void:
 	sr.add_theme_constant_override("separation", 12)
 	sv.add_child(sr)
 	_scrub_btn = BenchKit.soft_button(tr("Build Air Scrubber"))
+	MachineKit.quiet(_scrub_btn)  # [machines2] one amber button per screen: the level card's
 	_scrub_btn.pressed.connect(func() -> void:
 		if hub.build_scrubber():
 			Audio.play("buy", 1.0, -2.0)
@@ -198,20 +204,20 @@ func refresh() -> void:
 		_btn.text = tr("Fully built")
 		_btn.disabled = true
 	else:
-		_lv_lbl.text = tr("Next: base level %d") % (hub.level + 1)
+		_lv_lbl.text = tr("Base level %d → %d") % [hub.level, hub.level + 1]  # [machines2] Now → Next
 		_name.text = tr(str(nxt["name"]))
 		_desc.text = tr(str(nxt.get("desc", "")))
 		_set_gains(level_gains(hub, hub.level + 1))
 		var c: Dictionary = nxt.get("cost", {})
 		_cost.set_cost(c)
 		var ok: bool = Hub.can_pay(c)
-		_btn.text = tr("Upgrade to level %d") % (hub.level + 1) if ok else tr("Not enough yet")
+		var need: String = ListDetail.need_text(c)  # [machines2] the button says why it can't be pressed
+		_btn.text = tr("Upgrade to level %d") % (hub.level + 1) if ok else (need if need != "" else tr("Not enough yet"))
 		_btn.disabled = not ok
 		if not Demo.can_raise_base(hub.level):  # [steam] demo cap: the button opens the end-of-demo screen
 			_desc.text = Demo.base_cap_text()
 			_btn.text = tr("Continue in the full game")
 			_btn.disabled = false
-		BenchKit.set_accent(_hero, Color(BenchKit.OK, 0.8) if not _btn.disabled else Color(BenchKit.HOLO, 0.3))
 	if hero_only:
 		return
 	# Air Scrubbers.
@@ -226,11 +232,13 @@ func refresh() -> void:
 	else:
 		line2 = tr(str(sd.get("desc", "")))
 	_scrub.text = tr("%s   %d / %d\n%s") % [tr(str(sd.get("name", ""))), hub.scrubbers, int(sd.get("max", 6)), line2]
-	_scrub_btn.text = tr("All built") if maxed else tr("Build Air Scrubber")
-	_scrub_btn.disabled = locked or maxed or not Hub.can_pay(sd.get("cost", {}), hub.scrubber_cost_mult())
 	var sdc: Dictionary = (sd.get("cost", {}) as Dictionary).duplicate()
 	for k: String in sdc:
 		sdc[k] = float(sdc[k]) * hub.scrubber_cost_mult()
+	var poor: bool = not Hub.can_pay(sd.get("cost", {}), hub.scrubber_cost_mult())
+	var why: String = ListDetail.need_text(sdc) if poor and not locked and not maxed else ""  # [machines2] say why
+	_scrub_btn.text = tr("All built") if maxed else (why if why != "" else tr("Build Air Scrubber"))
+	_scrub_btn.disabled = locked or maxed or poor
 	_scrub_cost.set_cost({} if locked or maxed else sdc, " ")
 	if _stations:  # [stations]
 		_stations.refresh()
@@ -255,5 +263,5 @@ func _set_gains(lines: Array[String]) -> void:
 		row.add_theme_constant_override("separation", 10)
 		var dot: Label = MachineKit.heading("+", 20, MachineKit.OLIVE)
 		row.add_child(dot)
-		row.add_child(BenchKit.body(l, UITheme.CREAM))
+		row.add_child(MachineKit.text(l, 15, MachineKit.CREAM))
 		_gains.add_child(row)

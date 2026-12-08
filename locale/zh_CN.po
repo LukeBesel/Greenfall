@@ -28,7 +28,7 @@ msgstr "机队中的每台%s。"
 msgid "Base (Mk I, before tier and part rarity)"
 msgstr "基础（Mk I，未计等级和零件稀有度）"
 
-#: autoload/Economy.gd:128 ui/bench_lists.gd:11 ui/upgrades_panel.gd:39
+#: autoload/Economy.gd:128 ui/bench_lists.gd:11 ui/upgrades_panel.gd:43
 msgid "Base"
 msgstr "基础"
 
@@ -96,7 +96,8 @@ msgstr "工具：种植"
 msgid "Tool: water"
 msgstr "工具：浇水"
 
-#: autoload/Settings.gd:19 ui/bench_bots.gd:15 ui/upgrades_screen.gd:13
+#: autoload/Settings.gd:19 ui/bench_bots.gd:15 ui/upgrades_panel.gd:35
+#: ui/upgrades_screen.gd:13
 msgid "Upgrades"
 msgstr "升级"
 
@@ -414,16 +415,15 @@ msgid "Rocket upgraded: %s."
 msgstr "火箭已升级：%s。"
 
 #: automation/stations.gd:122 automation/telescope.gd:106 robots/fabricator/bot_fabricator.gd:92
-#: systems/camp/yard_builds.gd:88 ui/stations_panel.gd:100
+#: systems/camp/yard_builds.gd:88
 msgid "Built."
 msgstr "已建造。"
 
-#: automation/stations.gd:126 ui/stations_panel.gd:101
+#: automation/stations.gd:126
 msgid "Requires research: %s."
 msgstr "需要研究：%s。"
 
 #: automation/stations.gd:129 automation/trash_bin.gd:85 systems/camp/yard_builds.gd:93
-#: ui/stations_panel.gd:101
 msgid "Requires base level %d."
 msgstr "需要基地等级 %d。"
 
@@ -466,7 +466,7 @@ msgstr "需要基地等级 %d 或研究：%s。"
 #: automation/telescope.gd:112 automation/trash_bin.gd:87 robots/fabricator/bot_fabricator.gd:96
 #: systems/camp/camp.gd:443 systems/camp/hub_builds.gd:73 systems/camp/hub_builds.gd:147
 #: systems/camp/hub_builds.gd:157 systems/camp/hub_builds.gd:185 systems/camp/yard_builds.gd:98
-#: ui/telescope_panel.gd:42
+#: ui/telescope_panel.gd:65
 msgid "Not enough materials."
 msgstr "材料不足。"
 
@@ -474,7 +474,7 @@ msgstr "材料不足。"
 msgid "Telescope built. Walk up to it and press {interact} to look across the system."
 msgstr "望远镜已建成。走过去按 {interact}，眺望整个星系。"
 
-#: automation/telescope.gd:268 ui/telescope_panel.gd:11
+#: automation/telescope.gd:268
 msgid "OBSERVATORY"
 msgstr "天文台"
 
@@ -823,7 +823,7 @@ msgstr "%s   已清理 %d%%"
 msgid "%s   BASES %d/%d"
 msgstr "%s   基地 %d/%d"
 
-#: planet/sites/hub_purpose.gd:537
+#: planet/sites/hub_purpose.gd:537 tools/machine_shots.gd:579
 msgid "Restored. Next: take the rocket to %s."
 msgstr "已修复。下一步：乘火箭前往 %s。"
 
@@ -831,7 +831,7 @@ msgstr "已修复。下一步：乘火箭前往 %s。"
 msgid "All %d bases stand. Build the drive at the rocket."
 msgstr "%d 个基地都立起来了。到火箭那里造推进器吧。"
 
-#: planet/sites/hub_purpose.gd:774
+#: planet/sites/hub_purpose.gd:775
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
@@ -2480,7 +2480,7 @@ msgid "Needs %d Seed of the Week paint chips (%d so far)"
 msgstr "需要 %d 枚“每周种子”色片（目前 %d 枚）"
 
 #: systems/decor.gd:124 systems/research.gd:205 systems/robot_builder.gd:348
-#: systems/robot_builder.gd:404 ui/stations_panel.gd:104 ui/telescope_panel.gd:45
+#: systems/robot_builder.gd:404
 msgid "Needs %s"
 msgstr "需要 %s"
 
@@ -2826,7 +2826,7 @@ msgstr "成就：%s"
 msgid "Buy for %s"
 msgstr "花费%s购买"
 
-#: systems/museum.gd:119 systems/camp/hub_builds.gd:74 ui/glim_bench.gd:43
+#: systems/museum.gd:119 systems/camp/hub_builds.gd:74 ui/glim_bench.gd:49
 msgid "Not enough cubes, parts or seeds"
 msgstr "方块、零件或种子不足"
 
@@ -3358,11 +3358,11 @@ msgstr "继续探索"
 msgid "Find Glim first"
 msgstr "先找到 Glim"
 
-#: systems/glim/glim.gd:14 ui/glim_bench.gd:59 ui/glim_panel.gd:174
+#: systems/glim/glim.gd:14 ui/glim_bench.gd:67 ui/glim_panel.gd:174
 msgid "Maxed"
 msgstr "已满级"
 
-#: systems/glim/glim.gd:14 ui/glim_bench.gd:39 ui/glim_panel.gd:182
+#: systems/glim/glim.gd:14 ui/glim_bench.gd:45 ui/glim_panel.gd:182
 msgid "Needs %s %d"
 msgstr "需要 %s %d"
 
@@ -3370,7 +3370,7 @@ msgstr "需要 %s %d"
 msgid "Buy %d Glim upgrades"
 msgstr "购买 %d 项 Glim 升级"
 
-#: systems/glim/glim.gd:14 ui/bench_lists.gd:11 ui/glim_bench.gd:13
+#: systems/glim/glim.gd:14 ui/bench_lists.gd:11 ui/glim_bench.gd:15
 msgid "Glim"
 msgstr "Glim"
 
@@ -3600,8 +3600,9 @@ msgstr "领取（%d 次选择）"
 msgid "Milestone"
 msgstr "里程碑"
 
-#: ui/bench_bots.gd:15 ui/build_panel.gd:101 ui/robot_card.gd:115
-#: ui/robot_card.gd:258 ui/upgrades_screen.gd:14 ui/yard_builds_panel.gd:17
+#: ui/bench_bots.gd:15 ui/build_panel.gd:26 ui/build_panel.gd:108
+#: ui/robot_card.gd:115 ui/robot_card.gd:258 ui/telescope_panel.gd:70
+#: ui/upgrades_screen.gd:14 ui/yard_builds_panel.gd:17
 msgid "Build"
 msgstr "建造"
 
@@ -3638,16 +3639,17 @@ msgid "need %s"
 msgstr "还差%s"
 
 #: ui/bench_lists.gd:11 ui/photo_mode.gd:385 ui/photo_mode.gd:412
-#: ui/upgrades_panel.gd:32
+#: ui/upgrades_panel.gd:36
 msgid "Lumi"
 msgstr "Lumi"
 
-#: ui/bench_lists.gd:11 ui/bench_lists.gd:12 ui/upgrades_panel.gd:48
+#: ui/bench_lists.gd:11 ui/bench_lists.gd:12 ui/build_panel.gd:40
+#: ui/upgrades_panel.gd:52
 msgid "Machines"
 msgstr "机器"
 
 #: ui/bench_lists.gd:11 ui/globe_view.gd:265 ui/locker_panel.gd:273
-#: ui/upgrades_panel.gd:49
+#: ui/upgrades_panel.gd:53
 msgid "Rocket"
 msgstr "火箭"
 
@@ -3689,10 +3691,14 @@ msgid "%s installed. New workbench tab: %s"
 msgstr "%s 已安装。工作台新页签：%s"
 
 #: ui/build_panel.gd:26
+msgid "Things you build once. Each one stands at this base for good."
+msgstr "只需建造一次的东西。建好后会一直留在这个基地。"
+
+#: ui/build_panel.gd:30
 msgid "Nothing new to build right now. New buildings unlock as you play."
 msgstr "目前没有新的可建造项目。新建筑会在游戏中解锁。"
 
-#: ui/build_panel.gd:106 ui/yard_builds_panel.gd:59
+#: ui/build_panel.gd:113 ui/yard_builds_panel.gd:61
 msgid "Built:  %s"
 msgstr "已建成：  %s"
 
@@ -4597,7 +4603,15 @@ msgstr "[%s] 放置   [%s] 旋转   [%s / %s] 物品   [%s] 拿起   [%s] 完成
 msgid "Picked up: %s. Put it down somewhere else, or leave it in storage."
 msgstr "已拿起：%s。把它放到别处，或者先收进仓库。"
 
-#: ui/glim_bench.gd:59 ui/hub_panel.gd:63 ui/upgrades_panel.gd:144
+#: ui/glim_bench.gd:16
+msgid "Glim's tools. He uses them by himself once he has them."
+msgstr "Glim的工具。有了之后，他会自己使用。"
+
+#: ui/glim_bench.gd:65
+msgid "Level %d"
+msgstr "等级 %d"
+
+#: ui/glim_bench.gd:67 ui/hub_panel.gd:66 ui/upgrades_panel.gd:148
 msgid "Upgrade"
 msgstr "升级"
 
@@ -4769,83 +4783,83 @@ msgstr "+%d 经验"
 msgid "CORE %d%%"
 msgstr "核心 %d%%"
 
-#: ui/hub_panel.gd:55
+#: ui/hub_panel.gd:58
 msgid "What you get"
 msgstr "你将获得"
 
-#: ui/hub_panel.gd:93 ui/hub_panel.gd:229
+#: ui/hub_panel.gd:98 ui/hub_panel.gd:240
 msgid "Build Air Scrubber"
 msgstr "建造空气净化器"
 
-#: ui/hub_panel.gd:152
+#: ui/hub_panel.gd:158
 msgid " (have %s)"
 msgstr " （现有 %s）"
 
-#: ui/hub_panel.gd:165
+#: ui/hub_panel.gd:171
 msgid "Bales sell for +%d%% (now +%d%%)"
 msgstr "草捆售价+%d%%（当前+%d%%）"
 
-#: ui/hub_panel.gd:168
+#: ui/hub_panel.gd:174
 msgid "+%d robot spots in every crew"
 msgstr "每个小队+%d个机器人位"
 
-#: ui/hub_panel.gd:171
+#: ui/hub_panel.gd:177
 msgid "Air Scrubbers: clear the dusty sky"
 msgstr "空气净化器：清除漫天尘埃"
 
-#: ui/hub_panel.gd:176
+#: ui/hub_panel.gd:182
 msgid "Unlocks the %s"
 msgstr "解锁%s"
 
-#: ui/hub_panel.gd:178
+#: ui/hub_panel.gd:184
 msgid "Opens the Locker: style Lumi and your robots"
 msgstr "开启储物柜：装扮Lumi和你的机器人"
 
-#: ui/hub_panel.gd:180
+#: ui/hub_panel.gd:186
 msgid "A launch pad: rockets to the next district"
 msgstr "发射台：乘火箭前往下一个街区"
 
-#: ui/hub_panel.gd:191
+#: ui/hub_panel.gd:197
 msgid "Now: level %d, %s. Bales sell for +%d%%."
 msgstr "当前：%d级，%s。草捆售价+%d%%。"
 
-#: ui/hub_panel.gd:193
+#: ui/hub_panel.gd:199
 msgid "Base level %d  ·  fully built"
 msgstr "基地%d级  ·  已建满"
 
-#: ui/hub_panel.gd:196
+#: ui/hub_panel.gd:202
 msgid "Every base level is built."
 msgstr "基地所有等级均已建成。"
 
-#: ui/hub_panel.gd:198
+#: ui/hub_panel.gd:204
 msgid "Fully built"
 msgstr "已建满"
 
-#: ui/hub_panel.gd:201
-msgid "Next: base level %d"
-msgstr "下一步：基地%d级"
+#: ui/hub_panel.gd:207
+msgid "Base level %d → %d"
+msgstr "基地等级 %d → %d"
 
-#: ui/hub_panel.gd:208
+#: ui/hub_panel.gd:215
 msgid "Upgrade to level %d"
 msgstr "升到%d级"
 
-#: ui/hub_panel.gd:208
+#: ui/hub_panel.gd:215
 msgid "Not enough yet"
 msgstr "还不够"
 
-#: ui/hub_panel.gd:212
+#: ui/hub_panel.gd:219
 msgid "Continue in the full game"
 msgstr "在完整版中继续"
 
-#: ui/hub_panel.gd:223
+#: ui/hub_panel.gd:229
 msgid "Opens at base level %d."
 msgstr "基地%d级时开放。"
 
-#: ui/hub_panel.gd:225
+#: ui/hub_panel.gd:231
 msgid "All built."
 msgstr "已全部建成。"
 
-#: ui/hub_panel.gd:228
+#: ui/hub_panel.gd:234
 msgid ""
 "%s   %d / %d\n"
 "%s"
@@ -4853,7 +4867,7 @@ msgstr ""
 "%s   %d / %d\n"
 "%s"
 
-#: ui/hub_panel.gd:229
+#: ui/hub_panel.gd:240
 msgid "All built"
 msgstr "已全部建成"
 
@@ -5040,11 +5054,11 @@ msgstr "需要   %s"
 msgid "You can buy this now!"
 msgstr "现在可以买了！"
 
-#: ui/list_detail.gd:733
+#: ui/list_detail.gd:733 ui/stations_panel.gd:88
 msgid "Now"
 msgstr "当前"
 
-#: ui/list_detail.gd:734
+#: ui/list_detail.gd:734 ui/stations_panel.gd:89
 msgid "Next"
 msgstr "下一级"
 
@@ -5782,7 +5796,7 @@ msgstr "最高等级"
 msgid "next: x%s work speed"
 msgstr "下一级：工作速度x%s"
 
-#: ui/robot_card.gd:271 ui/rockets_panel.gd:129 ui/yard_builds_panel.gd:126
+#: ui/robot_card.gd:271 ui/rockets_panel.gd:129 ui/yard_builds_panel.gd:129
 msgid "Upgrade to %s"
 msgstr "升级到 %s"
 
@@ -6202,27 +6216,39 @@ msgstr "字幕背景"
 msgid "A solid backdrop behind subtitle text."
 msgstr "在字幕文字后加一层实色背景。"
 
-#: ui/stations_panel.gd:15
-msgid "BALE AUTOMATION  &  RECYCLING"
-msgstr "捆包自动化  &  回收"
+#: ui/stations_panel.gd:80
+msgid "Recycler route"
+msgstr "回收炉路线"
 
-#: ui/stations_panel.gd:32
+#: ui/stations_panel.gd:91
+msgid "Change"
+msgstr "更改"
+
+#: ui/stations_panel.gd:106
+msgid "Move the Auto-baler"
+msgstr "移动自动打包机"
+
+#: ui/stations_panel.gd:107
+msgid "It goes to where the most junk is left, so your cleaners walk less."
+msgstr "它会去垃圾剩得最多的地方，清扫机器人就能少走路。"
+
+#: ui/stations_panel.gd:176
+msgid "Built"
+msgstr "已建造"
+
+#: ui/stations_panel.gd:187 ui/telescope_panel.gd:69 ui/yard_builds_panel.gd:135
+msgid "Free"
+msgstr "免费"
+
+#: ui/stations_panel.gd:190
+msgid "Busy pressing a bale"
+msgstr "正在压制草捆"
+
+#: ui/stations_panel.gd:193
 msgid "Move to frontier"
 msgstr "移到边境"
 
-#: ui/stations_panel.gd:106 ui/telescope_panel.gd:47
-msgid "%s built"
-msgstr "已建 %s"
-
-#: ui/stations_panel.gd:106 ui/telescope_panel.gd:47 ui/yard_builds_panel.gd:126
-msgid "Build %s"
-msgstr "建造%s"
-
-#: ui/stations_panel.gd:111
-msgid "Auto-route: %s"
-msgstr "自动路线：%s"
-
-#: ui/stations_panel.gd:112
+#: ui/stations_panel.gd:195
 msgid "Bales recycled %d   ·   Junk destroyed %s kg   ·   Parts %s"
 msgstr "已回收草捆 %d   ·   已销毁垃圾 %s kg   ·   零件 %s"
 
@@ -6278,7 +6304,7 @@ msgstr "尚未发现"
 msgid "Rocket not ready"
 msgstr "火箭尚未就绪"
 
-#: ui/telescope_panel.gd:41
+#: ui/telescope_panel.gd:58
 msgid "Built. Walk up to it and press {interact}."
 msgstr "已建成。走过去按 {interact}。"
 
@@ -6520,6 +6546,10 @@ msgstr "还差%s · 约%s"
 msgid "Where it comes from:  %s"
 msgstr "来源：  %s"
 
+#: ui/upgrades_panel.gd:35
+msgid "Make Lumi, the base and its machines better."
+msgstr "让Lumi、基地和它的机器变得更好。"
+
 #: ui/upgrades_screen.gd:16
 msgid "Research"
 msgstr "研究"
@@ -6572,9 +6602,9 @@ msgstr "%d 个六角格"
 msgid "Nothing new to build yet. More opens as the base grows."
 msgstr "暂时没有新的可建项目。基地发展后会解锁更多。"
 
-#: ui/yard_builds_panel.gd:128
-msgid "Free"
-msgstr "免费"
+#: ui/yard_builds_panel.gd:129
+msgid "Build %s"
+msgstr "建造%s"
 
 #: data/achievements.json:achievements[first_scoop].name
 msgid "First Scoop"
@@ -16676,6 +16706,18 @@ msgstr "资金耗尽时，那座龙门吊把采矿船队拆成了废铁。方舟
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了，{name}。我们把它平了。"
+
+#~ msgid "Next: base level %d"
+#~ msgstr "下一步：基地%d级"
+
+#~ msgid "BALE AUTOMATION  &  RECYCLING"
+#~ msgstr "捆包自动化  &  回收"
+
+#~ msgid "%s built"
+#~ msgstr "已建 %s"
+
+#~ msgid "Auto-route: %s"
+#~ msgstr "自动路线：%s"
 
 #~ msgid "ALLOCATION BOARD   ·   MULTIBOTS"
 #~ msgstr "分配面板   ·   MULTIBOT"
