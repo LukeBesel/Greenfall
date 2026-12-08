@@ -1607,7 +1607,7 @@ msgstr "升级需要工作台。回基地去吧。"
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "工作台修好了！在它旁边按 %s 购买升级。"
 
-#: scenes/story_preview.gd:156 ui/loading_screen.gd:170
+#: scenes/story_preview.gd:156 ui/loading_screen.gd:208
 msgid "Setting the scene"
 msgstr "正在布置场景"
 
@@ -5044,13 +5044,37 @@ msgstr "挖出零件、拆解废料就能得到。"
 msgid "Need %s. %s"
 msgstr "还差 %s。%s"
 
-#: ui/loading_screen.gd:169
+#: ui/loading_screen.gd:207
 msgid "Loading"
 msgstr "加载中"
 
-#: ui/loading_screen.gd:171
+#: ui/loading_screen.gd:209
 msgid "Warming up"
 msgstr "预热中"
+
+#: ui/loading_screen.gd:407
+msgid "Seeds only grow on clean ground. Clean a hex first, then plant."
+msgstr "种子只在干净的土地上生长。先清理一个六边形，再去种植。"
+
+#: ui/loading_screen.gd:408
+msgid "Too heavy to lift? Upgrade Lift at the workbench."
+msgstr "太重搬不动？去工作台升级举升力。"
+
+#: ui/loading_screen.gd:409
+msgid "Robots from the Bot Bay keep cleaning while you explore."
+msgstr "你去探索时，机器人舱的机器人会继续清理。"
+
+#: ui/loading_screen.gd:410
+msgid "A repaired outpost pays more for your bales."
+msgstr "修好的前哨站收购捆包时出价更高。"
+
+#: ui/loading_screen.gd:411
+msgid "Blooming plants drop more seeds."
+msgstr "开花的植物会掉落更多种子。"
+
+#: ui/loading_screen.gd:412
+msgid "The game saves by itself, so you can stop whenever you like."
+msgstr "游戏会自动保存，随时都可以停下。"
 
 #: ui/locker_editors.gd:11 data/currencies.json:currencies[parts].name data/hub.json:materials.metal.name
 #: data/hub.json:materials.plastic.name data/hub.json:materials.glass.name

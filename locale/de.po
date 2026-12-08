@@ -1613,7 +1613,7 @@ msgstr "Upgrades brauchen eine Werkbank. Zurück zur Basis."
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Werkbank repariert! Drück dort %s, um Upgrades zu kaufen."
 
-#: scenes/story_preview.gd:156 ui/loading_screen.gd:170
+#: scenes/story_preview.gd:156 ui/loading_screen.gd:208
 msgid "Setting the scene"
 msgstr "Die Bühne wird bereitet"
 
@@ -5060,13 +5060,37 @@ msgstr "Grab Teile aus und zerleg Schrott, um sie zu bekommen."
 msgid "Need %s. %s"
 msgstr "Dir fehlen noch %s. %s"
 
-#: ui/loading_screen.gd:169
+#: ui/loading_screen.gd:207
 msgid "Loading"
 msgstr "Lädt"
 
-#: ui/loading_screen.gd:171
+#: ui/loading_screen.gd:209
 msgid "Warming up"
 msgstr "Wärmt auf"
+
+#: ui/loading_screen.gd:407
+msgid "Seeds only grow on clean ground. Clean a hex first, then plant."
+msgstr "Samen wachsen nur auf sauberem Boden. Mach erst ein Feld sauber, dann pflanze."
+
+#: ui/loading_screen.gd:408
+msgid "Too heavy to lift? Upgrade Lift at the workbench."
+msgstr "Zu schwer zum Heben? Verbessere die Hebekraft an der Werkbank."
+
+#: ui/loading_screen.gd:409
+msgid "Robots from the Bot Bay keep cleaning while you explore."
+msgstr "Roboter aus der Bot-Bucht putzen weiter, während du die Gegend erkundest."
+
+#: ui/loading_screen.gd:410
+msgid "A repaired outpost pays more for your bales."
+msgstr "Ein reparierter Außenposten zahlt mehr für deine Ballen."
+
+#: ui/loading_screen.gd:411
+msgid "Blooming plants drop more seeds."
+msgstr "Blühende Pflanzen geben neue Samen."
+
+#: ui/loading_screen.gd:412
+msgid "The game saves by itself, so you can stop whenever you like."
+msgstr "Das Spiel speichert von selbst. Du kannst jederzeit aufhören."
 
 #: ui/locker_editors.gd:11 data/currencies.json:currencies[parts].name data/hub.json:materials.metal.name
 #: data/hub.json:materials.plastic.name data/hub.json:materials.glass.name

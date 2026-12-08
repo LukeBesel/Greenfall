@@ -1610,7 +1610,7 @@ msgstr "[Ûþĝŕàðéš ñééð à ŵôŕķbéñçĥ. Ĥéàð bàçķ ţô �
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "[Ŵôŕķbéñçĥ ƒîxéð! Þŕéšš %s àţ îţ ţô bûý ûþĝŕàðéš. ~~~~~~~~~~~~~~]"
 
-#: scenes/story_preview.gd:156 ui/loading_screen.gd:170
+#: scenes/story_preview.gd:156 ui/loading_screen.gd:208
 msgid "Setting the scene"
 msgstr "[Šéţţîñĝ ţĥé šçéñé ~~~]"
 
@@ -5057,13 +5057,37 @@ msgstr "[Ðîĝ ûþ þàŕţš àñð šàļvàĝé ĵûñķ ţô ĝéţ ţĥé
 msgid "Need %s. %s"
 msgstr "[Ñééð %s. %s ~]"
 
-#: ui/loading_screen.gd:169
+#: ui/loading_screen.gd:207
 msgid "Loading"
 msgstr "[Ļôàðîñĝ ~]"
 
-#: ui/loading_screen.gd:171
+#: ui/loading_screen.gd:209
 msgid "Warming up"
 msgstr "[Ŵàŕmîñĝ ûþ ~]"
+
+#: ui/loading_screen.gd:407
+msgid "Seeds only grow on clean ground. Clean a hex first, then plant."
+msgstr "[Šééðš ôñļý ĝŕôŵ ôñ çļéàñ ĝŕôûñð. Çļéàñ à ĥéx ƒîŕšţ, ţĥéñ þļàñţ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: ui/loading_screen.gd:408
+msgid "Too heavy to lift? Upgrade Lift at the workbench."
+msgstr "[Ţôô ĥéàvý ţô ļîƒţ? Ûþĝŕàðé Ļîƒţ àţ ţĥé ŵôŕķbéñçĥ. ~~~~~~~~~~~~~~]"
+
+#: ui/loading_screen.gd:409
+msgid "Robots from the Bot Bay keep cleaning while you explore."
+msgstr "[Ŕôbôţš ƒŕôm ţĥé Bôţ Bàý ķééþ çļéàñîñĝ ŵĥîļé ýôû éxþļôŕé. ~~~~~~~~~~~~~~~~~]"
+
+#: ui/loading_screen.gd:410
+msgid "A repaired outpost pays more for your bales."
+msgstr "[À ŕéþàîŕéð ôûţþôšţ þàýš môŕé ƒôŕ ýôûŕ bàļéš. ~~~~~~~~~~~~]"
+
+#: ui/loading_screen.gd:411
+msgid "Blooming plants drop more seeds."
+msgstr "[Bļôômîñĝ þļàñţš ðŕôþ môŕé šééðš. ~~~~~~~~]"
+
+#: ui/loading_screen.gd:412
+msgid "The game saves by itself, so you can stop whenever you like."
+msgstr "[Ţĥé ĝàmé šàvéš bý îţšéļƒ, šô ýôû çàñ šţôþ ŵĥéñévéŕ ýôû ļîķé. ~~~~~~~~~~~~~~~~~~]"
 
 #: ui/locker_editors.gd:11 data/currencies.json:currencies[parts].name data/hub.json:materials.metal.name
 #: data/hub.json:materials.plastic.name data/hub.json:materials.glass.name
