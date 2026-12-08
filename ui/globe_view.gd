@@ -565,6 +565,7 @@ func _set_handheld(on: bool) -> void:
 		_anchor.visible = true
 		_beam.visible = true
 		_prev_cam = get_viewport().get_camera_3d()
+		_pick_hand_side()  # [v15qa] a side with a clear view, chosen anew at every opening
 		_world_cam.global_transform = _prev_cam.global_transform if _prev_cam else Transform3D.IDENTITY
 		_world_cam.current = true
 		_dim.visible = false
@@ -1065,7 +1066,7 @@ func find_lumi() -> void:
 ## What the walk and tests read: where the globe is turned to, and what it is doing.
 func view_state() -> Dictionary:
 	return {"yaw": _yaw, "pitch": _pitch, "zoom": _zoom, "zoom_to": _zoom_to, "home_yaw": _home_yaw, "home_pitch": _home_pitch,
-		"drag": _drag, "spin": _spin, "homing": _homing, "hint": _first_hint != null and _first_hint.visible and _first_hint.modulate.a > 0.5}
+		"drag": _drag, "spin": _spin, "homing": _homing, "turn": _hand_turn_deg, "hint": _first_hint != null and _first_hint.visible and _first_hint.modulate.a > 0.5}
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -1083,14 +1084,148 @@ func _unhandled_input(event: InputEvent) -> void:
 	# (Controller spin / zoom: polled in _process.)
 
 
+## [v15qa] QA V5: opened by a yard machine or in the Shack, the hologram stood inside the machine
+## and the camera inside a wall (the walls filled the view). On opening, the globe and the camera
+## are turned round Lumi (he turns with them) to the first side where nothing solid stands between
+## his head and the globe, between the globe and the camera, or on the camera; where no side is
+## free (a narrow room) the freest one is taken and the camera comes in to stand before the wall.
+const HAND_TURNS: Array[float] = [0.0, 30.0, -30.0, 60.0, -60.0, 90.0, -90.0, 120.0, -120.0, 150.0, -150.0, 180.0]
+const HAND_R: float = 0.38  # the hologram's radius, m
+const HAND_CAM_MIN: float = 0.75  # the camera never comes closer to the globe's middle than this
+var _hand_fwd := Vector3.ZERO  # the side the globe floats on (ZERO: in front of Lumi's model)
+var _hand_turn_deg: float = 0.0  # what the last opening turned by (walks and logs)
+
+
+## Where the hologram and its camera stand for a globe floating on the `fwd` side of Lumi.
+func _hand_spots(fwd: Vector3, up: Vector3, zoom: float) -> Dictionary:
+	var center: Vector3 = holder.global_position + up * 1.7 + fwd * 0.85 + fwd.cross(up).normalized() * 0.05
+	var right: Vector3 = fwd.cross(up).normalized()
+	var dist: float = remap(zoom, ZOOM_MIN, ZOOM_MAX, 1.1, 3.0)
+	return {"center": center, "right": right, "dist": dist, "cam": center - fwd * dist + right * dist * 0.5 + up * dist * 0.22}
+
+
+## Everything solid (ground, buildings, machines, props) in the way of the map's view when the
+## globe's middle is at `center` and the camera at `cam`: one line per thing. Empty: a clear view.
+func view_blockers(center: Vector3, cam: Vector3) -> PackedStringArray:
+	var out := PackedStringArray()
+	if holder == null or not holder.is_inside_tree():
+		return out
+	var space: PhysicsDirectSpaceState3D = holder.get_world_3d().direct_space_state
+	if space == null:
+		return out
+	var up: Vector3 = (holder.call("up") as Vector3) if holder.has_method("up") else Vector3.UP
+	var mask: int = PhysLayers.WORLD | PhysLayers.PROP
+	var ball := SphereShape3D.new()
+	for pair: Array in [["the globe stands in", center, HAND_R + 0.04], ["the camera stands in", cam, 0.14]]:
+		ball.radius = float(pair[2])
+		var q := PhysicsShapeQueryParameters3D.new()
+		q.shape = ball
+		q.transform = Transform3D(Basis(), pair[1])
+		q.collision_mask = mask
+		for hit: Dictionary in space.intersect_shape(q, 4):
+			out.append("%s %s" % [pair[0], _solid_name(hit.get("collider"))])
+	var to_cam: Vector3 = (cam - center).normalized()
+	var ax: Vector3 = up.cross(to_cam).normalized()
+	var ay: Vector3 = to_cam.cross(ax).normalized()
+	var rays: Array = [["Lumi's head and the globe", holder.global_position + up * 1.25, center],
+		["the camera and the globe", cam, center]]
+	for k: int in 4:  # the globe's rim as the camera sees it
+		var rim: Vector3 = center + (ax if k < 2 else ay) * HAND_R * (1.0 if k % 2 == 0 else -1.0)
+		rays.append(["the camera and the globe's rim", cam, rim])
+	rays.append(["the camera and Lumi", cam, holder.global_position + up * 0.9])
+	for ray: Array in rays:
+		for flip: int in 2:  # both ways: a ray that starts inside a solid does not hit it
+			var a: Vector3 = ray[1] if flip == 0 else ray[2]
+			var b: Vector3 = ray[2] if flip == 0 else ray[1]
+			var rq := PhysicsRayQueryParameters3D.create(a, b, mask)
+			var hit: Dictionary = space.intersect_ray(rq)
+			if not hit.is_empty():
+				var line: String = "between %s: %s" % [ray[0], _solid_name(hit.get("collider"))]
+				if not (line in out):
+					out.append(line)
+	return out
+
+
+static func _solid_name(c: Variant) -> String:
+	if not (c is Node):
+		return "?"
+	var n: Node = c
+	var names: Array[String] = [str(n.name)]
+	for k: int in 2:
+		n = n.get_parent()
+		if n == null:
+			break
+		names.push_front(str(n.name))
+	return "/".join(names)
+
+
+## What stands in the open map's view right now (the walk's check): [] is a clear view.
+func view_blocked_now() -> PackedStringArray:
+	if not _handheld or _anchor == null or _world_cam == null:
+		return PackedStringArray()
+	return view_blockers(_anchor.global_position, _world_cam.global_position)
+
+
+## Picks the side of Lumi the globe floats on (see HAND_TURNS) and turns Lumi to it.
+func _pick_hand_side() -> void:
+	_hand_fwd = Vector3.ZERO
+	_hand_turn_deg = 0.0
+	if holder == null or DevHooks.get_s("map-fault", "") == "old":
+		return
+	var model: PatchModel = holder.get("model")
+	var up: Vector3 = (holder.call("up") as Vector3) if holder.has_method("up") else Vector3.UP
+	var fwd0: Vector3 = -(model.global_basis.z if model else holder.global_basis.z)
+	fwd0 = (fwd0 - up * fwd0.dot(up)).normalized()
+	var best: float = 0.0
+	var best_n: int = 1 << 30
+	for deg: float in HAND_TURNS:
+		var fwd: Vector3 = fwd0.rotated(up, deg_to_rad(deg))
+		var sp: Dictionary = _hand_spots(fwd, up, ZOOM_HOME)
+		var n: int = view_blockers(sp["center"], sp["cam"]).size()
+		if n > 0:  # with the camera brought in before the wall: is that view free?
+			var cam2: Vector3 = _cam_before_wall(sp["center"], sp["cam"])
+			var n2: int = view_blockers(sp["center"], cam2).size()
+			n = n2 * 10 + 1 if n2 > 0 else 1
+		if n < best_n:
+			best_n = n
+			best = deg
+		if n == 0:
+			break
+	if best == 0.0:
+		return
+	_hand_turn_deg = best
+	_hand_fwd = fwd0.rotated(up, deg_to_rad(best))
+	if holder.has_method("place_on_sphere") and holder.get("sphere") != null:
+		holder.call("place_on_sphere", holder.global_position, _hand_fwd)  # Lumi faces his map
+
+
+## The camera's spot pulled in along its line from the globe so that it stands before the first
+## solid thing on that line (never closer than HAND_CAM_MIN).
+func _cam_before_wall(center: Vector3, cam: Vector3) -> Vector3:
+	var space: PhysicsDirectSpaceState3D = holder.get_world_3d().direct_space_state if holder and holder.is_inside_tree() else null
+	if space == null:
+		return cam
+	var dir: Vector3 = cam - center
+	var len_: float = dir.length()
+	dir /= maxf(len_, 0.001)
+	var rq := PhysicsRayQueryParameters3D.create(center + dir * (HAND_R + 0.05), cam + dir * 0.3, PhysLayers.WORLD | PhysLayers.PROP)
+	var hit: Dictionary = space.intersect_ray(rq)
+	if hit.is_empty():
+		return cam
+	var free: float = (hit["position"] as Vector3).distance_to(center) - 0.3
+	return center + dir * clampf(free, HAND_CAM_MIN, len_)
+
+
 func _place_handheld(delta: float) -> void:
 	var model: PatchModel = holder.get("model")
 	# [orbE] Local up: on a round planet "up" is the radial direction under Lumi.
 	var up: Vector3 = (holder.call("up") as Vector3) if holder.has_method("up") else Vector3.UP
 	var hand: Vector3 = model.hand_point() if model else holder.global_position + up * 1.0
-	var r: float = 0.38
+	var r: float = HAND_R
 	var side: Vector3 = (model.global_basis.x if model else holder.global_basis.x).normalized()
 	var fwd0: Vector3 = -(model.global_basis.z if model else holder.global_basis.z)
+	if _hand_fwd != Vector3.ZERO:  # [v15qa] the side picked on opening
+		fwd0 = _hand_fwd
 	fwd0 -= up * fwd0.dot(up)
 	fwd0 = fwd0.normalized()
 	# [v2map] Glitch pass: the globe floats in front of Lumi at eye height and the camera looks over
@@ -1104,6 +1239,8 @@ func _place_handheld(delta: float) -> void:
 	var right: Vector3 = fwd0.cross(up).normalized()
 	var dist: float = remap(_zoom, ZOOM_MIN, ZOOM_MAX, 1.1, 3.0)
 	var want: Vector3 = center - fwd0 * dist + right * dist * 0.5 + up * dist * 0.22
+	if DevHooks.get_s("map-fault", "") != "old":
+		want = _cam_before_wall(center, want)  # [v15qa] zoomed out in a narrow place: it stops before the wall
 	# [v10ui] The globe's "front" is the side the camera sees (it was the side facing Lumi, a good
 	# 28 degrees off), so the map opens with Lumi's glyph in the middle and a drag turns it squarely.
 	var to_cam: Vector3 = (want - center).normalized()

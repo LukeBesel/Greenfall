@@ -13,7 +13,9 @@ extends RefCounted
 ##   5. the Find Lumi button, its key and a double-click all turn back to the opening view;
 ##   6. the move keys turn it too (keyboard only); standing at the map, Lumi does not doze off;
 ##   7. the map key closes it: the game's camera, the HUD and walking are back; opening it again
-##      looks at Lumi again, without the first-time hint.
+##      looks at Lumi again, without the first-time hint;
+##   8. [v15qa] with the yard built, opened by every machine of the start yard, inside the
+##      lean-to and by a far base's machines: nothing solid stands in the map's view.
 ## --walk-map[=S] (after S s, default 8): prints [walk-map] lines, exit 1 on a failure.
 ## --walk-map-shots=/abs/dir (rendered) saves a frame at each stage. In tools/check_exit.sh.
 
@@ -257,7 +259,145 @@ static func run_dev(p_so: SliceOrbit) -> void:
 	await _shot("reopened")
 	await _tap("open_globe")
 	await _until(func() -> bool: return not gv.is_open, 4.0)
+	if not DevHooks.has("walk-map-no-spots"):
+		await _spots_step()
 	_done()
+
+
+# --- 8. The map opened by the yard's machines [v15qa] -------------------------------------------
+
+## QA V5: opened by a yard machine or in the Shack the hologram stood inside the machine and the
+## camera in a wall. With the whole yard built, Lumi stands 0.75 m in front of every tall solid
+## thing within 16 m of the start pad (the machines, the pod, the bin, the tower, posts), facing
+## it, and inside the lean-to facing its back wall; then at a far base the same. At each spot the
+## map is opened with its key and nothing solid may stand in the globe, on the camera, or between
+## Lumi's head, the globe and the camera (GlobeView.view_blocked_now, real colliders).
+## `--map-fault=old` (no turn, no camera stop): the step fails.
+static func _spots_step() -> void:
+	if not gv._handheld and gv.holder == null:
+		print("[walk-map] note: no hand-held map here, the yard spots are not checked")
+		return
+	for id: String in YardBuilds.IDS:
+		if not YardBuilds.built(id):
+			YardBuilds.mark_built(id)
+			YardBuilds.events.built.emit(id)
+	await tree.create_timer(2.0).timeout
+	var sm: SiteManager = so.globe.site_manager
+	var total: int = 0
+	total += await _spots_at(sm.prefab(0), 0, 10)
+	_check(total >= 12, "the map was opened 12 or more times by the start yard's machines (%d)" % total)
+	if DevHooks.has("walk-map-no-far"):
+		return
+	var ok: bool = await so.sites.hop_to(1)
+	await tree.create_timer(2.0).timeout
+	var far: SitePrefab = sm.prefab(1)
+	_check(ok and far != null and far.is_built, "(flown to the next base for the same check)")
+	if ok and far != null:
+		var n: int = await _spots_at(far, 1, 4)
+		_check(n >= 4, "and 4 or more times by the far base's machines (%d)" % n)
+
+
+## Tall solid things of the site within `reach_m` of its pad: [{name, at (world), look (world)}].
+static func _tall_solids(pf: SitePrefab, hub: int, reach_m: float) -> Array:
+	var pad: Vector3 = so.globe.site_manager.pad_xf(hub).origin
+	var up: Vector3 = pad.normalized()
+	var out: Array = []
+	for n: Node in so.w.find_children("*", "CollisionShape3D", true, false):  # (the machines are the world's, not the site's)
+		var cs: CollisionShape3D = n
+		var body: CollisionObject3D = cs.get_parent() as CollisionObject3D
+		if body == null or cs.disabled or cs.shape == null or body == pf.body or not cs.is_visible_in_tree():
+			continue
+		if body.collision_layer & (PhysLayers.WORLD | PhysLayers.PROP) == 0 or not (body is StaticBody3D):
+			continue
+		var dm: ArrayMesh = cs.shape.get_debug_mesh()
+		if dm == null:
+			continue
+		var ab: AABB = cs.global_transform * dm.get_aabb()
+		var c: Vector3 = ab.get_center()
+		var flat: Vector3 = c - pad
+		flat -= up * flat.dot(up)
+		var tall: float = (ab.size * 0.5).length() * 2.0 if absf(up.dot(Vector3.UP)) < 0.7 else ab.size.y  # (a rough height on a tilted site)
+		var h_top: float = (c - pad).dot(up) + tall * 0.5
+		if flat.length() > reach_m or h_top < 1.3 or ab.size.length() > 14.0:
+			continue
+		var to_pad: Vector3 = (-flat).normalized() if flat.length() > 0.5 else SphereGrid.frame(up).z
+		# Its face on the pad's side, 1 m over the ground: where a ray from the pad's side meets it.
+		var foot: Vector3 = so.globe.terrain.ground(c.normalized())
+		var lvl: Vector3 = foot + foot.normalized() * 1.0
+		var hit: Dictionary = so.w.get_world_3d().direct_space_state.intersect_ray(
+			PhysicsRayQueryParameters3D.create(lvl + to_pad * 6.0, lvl, PhysLayers.WORLD | PhysLayers.PROP))
+		if hit.is_empty():
+			continue  # (nothing solid at Lumi's height: a sign on a post, a roof)
+		var face: Vector3 = hit["position"]
+		var hb: Node = hit["collider"]
+		var names: Array[String] = [str(hb.name)]
+		var par: Node = hb.get_parent()
+		if par and par != pf and par != so.w:
+			names.push_front(str(par.name))
+		out.append({"name": "/".join(names), "at": face + to_pad * 0.6, "look": face, "h": h_top})
+	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["h"]) > float(b["h"]))
+	var kept: Array = []
+	for e: Dictionary in out:
+		var dup: bool = false
+		for o: Dictionary in kept:
+			if (o["at"] as Vector3).distance_to(e["at"]) < 1.6:
+				dup = true
+		if not dup:
+			kept.append(e)
+	return kept
+
+
+static func _spots_at(pf: SitePrefab, hub: int, cap: int) -> int:
+	if pf == null:
+		_check(false, "hub %d's site is built" % hub)
+		return 0
+	var p: Patch = so.w.get("patch") as Patch
+	var spots: Array = _tall_solids(pf, hub, 16.0).slice(0, cap)
+	if hub == 0:
+		for n: Node in so.w.find_children("Shack", "Node3D", true, false):
+			var shack: Node3D = n
+			if shack.is_visible_in_tree():
+				spots.push_front({"name": "inside the lean-to", "at": shack.global_transform * Vector3(0.5, 0, 0.1), "look": shack.global_transform * Vector3(0.5, 1.0, -1.15)})
+	var done: int = 0
+	var both: Array = []
+	for e: Dictionary in spots:  # each spot twice: facing the solid (the globe in it), back to it (the camera in it)
+		both.append(e)
+		var e2: Dictionary = e.duplicate()
+		e2["back"] = true
+		both.append(e2)
+	for e: Dictionary in both:
+		var gp: Vector3 = so.globe.terrain.ground((e["at"] as Vector3).normalized())
+		var up: Vector3 = gp.normalized()
+		var fwd: Vector3 = (e["look"] as Vector3) - gp
+		fwd = (fwd - up * fwd.dot(up)).normalized() * (-1.0 if e.has("back") else 1.0)
+		e["name"] = "%s, %s" % [e["name"], "his back to it" if e.has("back") else "facing it"]
+		p.place_on_sphere(gp, fwd)
+		for k: int in 20:
+			await tree.physics_frame
+		so.cam.reset_frame(p.forward())
+		so.cam.snap()
+		await tree.create_timer(0.4).timeout
+		var loc: Vector3 = pf.global_transform.affine_inverse() * p.global_position
+		if DevHooks.has("walk-map-debug"):
+			var mf: Vector3 = -p.model.global_basis.z
+			print("[walk-map] debug %s: Lumi %.2f m from its spot, %.2f m from the solid's middle, facing it %.2f (model %.2f)" % [e["name"], p.global_position.distance_to(gp), p.global_position.distance_to(e["look"]), p.forward().dot(fwd), mf.normalized().dot(fwd)])
+		await _tap("open_globe")
+		await _until(func() -> bool: return gv.is_open, 4.0)
+		if not gv.is_open:
+			_check(false, "the map opens by %s" % e["name"])
+			continue
+		await _settle()
+		await tree.physics_frame
+		var blocked: PackedStringArray = gv.view_blocked_now()
+		_check(blocked.is_empty(), "map opened by %s (site %.1f, %.1f; turned %d deg): nothing solid in its view%s" % [
+			e["name"], loc.x, loc.z, int(float(gv.view_state()["turn"])), "" if blocked.is_empty() else " -> " + "; ".join(blocked)])
+		_check(_cam_clear(), "and the camera is clear of the globe and of Lumi's head there (%.2f m from the globe)" % _cam_dist())
+		done += 1
+		await _shot("spot%d_%s" % [hub, str(e["name"]).replace("/", "_").replace(" ", "_").replace(",", "").replace("@", "")])
+		await _tap("open_globe")
+		await _until(func() -> bool: return not gv.is_open, 4.0)
+		await _pframes(3)
+	return done
 
 
 static func _done() -> void:
