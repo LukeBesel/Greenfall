@@ -12,7 +12,7 @@ extends RefCounted
 
 ## Goal condition types the round game reads (story/goals.gd value_of). "zone" (Command zones,
 ## removed), "bases_l5", "frontier_base" and "frontier_growing" (flat frontier districts) are gone.
-const TYPES: Array[String] = ["stat", "earned", "upgrade", "robot", "tier", "hub_level", "hex_level", "flag", "districts", "research"]
+const TYPES: Array[String] = ["stat", "earned", "upgrade", "robot", "tier", "hub_level", "hex_level", "flag", "districts", "research", "planet_pct"]
 
 ## Stat / flag key -> where the round game writes it. "core": a system every Verdance game has
 ## (the story chain or a hook proves it moves); "node:<Class>": a node of that class must be in the
@@ -125,6 +125,9 @@ static func goal_problem(d: Dictionary, w: Node, closed: Dictionary) -> String:
 				return "base levels stop at 5"
 			if str(d.get("hub", "")) == "second" and w != null and _hub_count(w) < 2:
 				return "one hub only"
+		"planet_pct":  # [missions] a share of the HUD's planet %: above 0, never past all of it
+			if tgt <= 0.0 or tgt > 1.0:
+				return "planet %% target %.2f outside 0..1 (a share, not a percent)" % tgt
 		"hex_level":
 			if int(d.get("key", 1)) > HexLevels.MAX_LEVEL:
 				return "hex level %s over the max %d" % [key, HexLevels.MAX_LEVEL]

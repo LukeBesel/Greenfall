@@ -343,6 +343,8 @@ func value_of(def: Dictionary) -> float:
 			return float(BenchTiers.tier())
 		"build":  # [v10pace] a build that stands (data/builds.json id): the shuttle
 			return 1.0 if HubBuilds.is_built(world, key) else 0.0
+		"planet_pct":  # [missions] the HUD's planet %, 0..1
+			return Goals.planet_pct(world)
 	return 0.0
 
 
@@ -440,6 +442,8 @@ func progress() -> Array:
 			return [have_c / need_c, "%s / %s" % [Currencies.have_text(have_c), Settings.fmt(BigNum.from_float(need_c))]]
 	if str(def.get("type", "")) == "core":
 		return [v / maxf(tgt, 0.0001), "%d%%" % int(floor(v * 100.0))]
+	if str(def.get("type", "")) == "planet_pct":  # [missions] "17% / 21%": the HUD's own number toward the mark
+		return [v / maxf(tgt, 0.0001), "%d%% / %d%%" % [int(floor(v * 100.0)), int(round(tgt * 100.0))]]
 	if v < tgt and str(def.get("key", "")) in ORDINAL_KEYS and not _step_price().is_empty():
 		# [v7play] One action left (wake this station, build this drive): its target is a station or tier
 		# number, so "Wake station 6 of 6 [4 / 5]" and "Build the Mk V drive [0 / 5]" read wrong. Price covered: full bar, no count.
@@ -803,7 +807,7 @@ func step_target(def: Dictionary) -> Dictionary:
 			out["to"] = "depot" if p and not p.carried.is_empty() else "hex"
 		"hex_level":  # [v9d] growing needs CLEAN ground: the beam on a clean hex still below the level (the dirty-hex outline said "clean")
 			out = _grow_target(int(def.get("key", 2)))
-		"zone", "frontier_growing":
+		"zone", "frontier_growing", "planet_pct":  # [missions] the planet %: out to the nearest dirty hex
 			out["to"] = "hex"
 		"flag":
 			if key == "seeds_unlocked" and world.get("first_seed") != null:

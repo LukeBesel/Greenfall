@@ -62,6 +62,9 @@ static func steps_for(p: String) -> Array:
 ## The story objectives with the planet's hub steps in place of the shared ones.
 static func objectives(chain: Array, p: String = "") -> Array:
 	var pl: String = p if p != "" else planet()
+	var mine: Dictionary = own_chain(pl)
+	if mine.get("objectives") is Array:  # [planet-tidewell] the planet's own card chain
+		return expand_own(mine["objectives"], pl)
 	if not generated(pl):
 		return chain
 	var out: Array = []
@@ -83,6 +86,9 @@ static func objectives(chain: Array, p: String = "") -> Array:
 ## The goal chain without the shared hub steps (the planet's own are on the objective chain).
 static func goals(chain: Array, p: String = "") -> Array:
 	var pl: String = p if p != "" else planet()
+	var own: Dictionary = own_chain(pl)
+	if own.get("goals") is Array:  # [planet-tidewell] the planet's own goals after its story steps
+		return (own["goals"] as Array).duplicate(true)
 	if not generated(pl):
 		return chain
 	return chain.filter(func(d: Variant) -> bool: return not (d is Dictionary and is_hub_step(d)))
@@ -102,3 +108,57 @@ static func _fly_why(p: String, e: Dictionary, k: int) -> String:
 		return str(e["reason"])
 	var r: String = _by_planet(p, "hub_fly_%d" % k)
 	return r if r != "" else str(e.get("desc", ""))
+
+
+# --- [planet-tidewell] A planet's own card chain ------------------------------------------------
+## A planet whose data/planets.json block names "chain": "res://data/chains/<id>.json" gets its own
+## card instead of Verdance's (whose first steps teach the bin, the scoop and the bench again).
+## The file holds "objectives" (the story steps, same shape as data/objectives.json) and optionally
+## "goals" (the goal card after them, same shape as data/goals.json; left out = the shared goals
+## minus the shared hub steps). In "objectives" an entry {"hub": k} stands for hub k's generated
+## steps (a rocket upgrade when the rocket cannot keep k hubs, hub_fly_k, hub_wake_k); {"hubs":
+## "rest"} for every main-path hub not placed yet. Without a "chain" key nothing changes.
+static func own_chain(p: String) -> Dictionary:
+	var path: String = str(PlanetCfg.value(p, "chain", "")) if PlanetCfg.has(p) else ""
+	if path == "" or not FileAccess.file_exists(path):
+		return {}
+	var d: Variant = Economy.read_json(path)
+	return d if d is Dictionary else {}
+
+
+## The own chain's objectives with the {"hub": k} / {"hubs": "rest"} markers filled in.
+static func expand_own(list: Array, p: String) -> Array:
+	var by_hub: Dictionary = {}  # k -> [steps]
+	var order: Array[int] = []
+	var cur: int = 0
+	for d: Dictionary in steps_for(p):
+		var id: String = str(d.get("id", ""))
+		if id.begins_with("hub_fly_"):
+			cur = int(id.trim_prefix("hub_fly_"))
+		var k: int = cur if not id.begins_with("rocket_tier_") else cur + 1
+		if not by_hub.has(k):
+			by_hub[k] = []
+			order.append(k)
+		(by_hub[k] as Array).append(d)
+	var out: Array = []
+	var used: Dictionary = {}
+	for d: Variant in list:
+		if not d is Dictionary:
+			continue
+		var e: Dictionary = d
+		if e.has("hub"):
+			var k: int = int(e["hub"])
+			if by_hub.has(k) and not used.has(k):
+				out.append_array(by_hub[k])
+				used[k] = true
+			continue
+		if e.has("hubs"):
+			for k2: int in order:
+				if not used.has(k2):
+					out.append_array(by_hub[k2])
+					used[k2] = true
+			continue
+		var c: Dictionary = e.duplicate(true)
+		c["_planet"] = p
+		out.append(c)
+	return out

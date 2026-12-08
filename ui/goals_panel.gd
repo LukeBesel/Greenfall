@@ -279,9 +279,10 @@ func _celebrate(r: Dictionary) -> void:
 
 static func reward_text(reward: Dictionary, t: float) -> String:
 	var parts: Array[String] = []
-	for k: String in ["cubes", "seeds"]:
+	var fmt: Dictionary = {"cubes": "+%s cubes", "parts": "+%s Parts", "seeds": "+%s seeds"}  # [missions] Parts were paid but never shown
+	for k: String in ["cubes", "parts", "seeds"]:
 		if float(reward.get(k, 0.0)) > 0.0:
-			parts.append(Currencies.local_amount(round(float(reward[k]) * t), "", true) if k == "cubes" else TranslationServer.translate("+%s seeds") % _n(round(float(reward[k]) * t)))  # [planets-money] "+12 glass"
+			parts.append(Currencies.local_amount(round(float(reward[k]) * t), "", true) if k == "cubes" else TranslationServer.translate(str(fmt[k])) % _n(round(float(reward[k]) * t)))  # [planets-money] "+12 glass"
 	return "  ".join(parts)
 
 

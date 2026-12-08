@@ -239,6 +239,7 @@
     "globe": {"radius": 1.3, "frequency": 166, "hub_count": 12},
     "name": "Tidewell",
     "_doc_hubs": "[planet-tidewell] Tidewell's bases (branch game/planet-tidewell): an ocean world of island towns, rigs and moorings. Each hub names its own prefab from sites (planet/planets/tidewell/sites.gd); hubs[].variant dresses one prefab differently per base. Main path 6: Saltpan Landing (home), North Quay, Ledger Rig, the Ore Barge, Coral Reach, Bell Moorings; six optional places after. Money here is Salt (data/currencies.json local).",
+    "chain": "res://data/chains/tidewell.json",
     "hub_defaults": {"main_path": 6, "clean_hexes": 5, "build": []},
     "hubs": [
       {"site": 0, "order": 1, "id": "saltpan_landing", "home": true, "name": "Saltpan Landing", "prefab": "hub_stilts", "variant": "home", "town": "harbour", "landmark": {"kind": "lighthouse", "name": "Pan Light"}, "desc": "Home on Tidewell. Salt pans, a stilt yard and the rocket's pad."},
