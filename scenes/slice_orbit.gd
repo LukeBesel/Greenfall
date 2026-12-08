@@ -1270,10 +1270,7 @@ func persist_save() -> void:
 	var pd: Dictionary = patch.to_dict()
 	pd.erase("pos")
 	pd.erase("yaw")
-	var keep: Dictionary = {}  # [v5play] the rocket's keys live in the old dict (OrbitSites sets them on a hop)
-	for k: String in ROCKET_KEYS:
-		if GameState.orbit.has(k):
-			keep[k] = GameState.orbit[k]
+	var keep: Dictionary = kept_keys(GameState.orbit)  # [v5play] the rocket's keys live in the old dict (OrbitSites sets them on a hop)
 	GameState.orbit = {
 		"schema": SCHEMA,
 		"planet_id": str(g.spec.get("id", "verdance")),
@@ -1303,7 +1300,19 @@ func persist_save() -> void:
 ## [v5play] Kept across saves: where the rocket stands, that Lumi owns it, the hubs he has flown to.
 ## (save_world rebuilt GameState.orbit without them: after a hop, a save and a reload, Lumi stood
 ## at the far hub and the rocket was back on the start pad, or gone below base level 5.)
-const ROCKET_KEYS: Array[String] = ["rocket_site", "rocket_owned", "hubs_flown", "hub_plan"]  # [v6hubs] + each hub's purpose state (planet/sites/hub_plan.gd)
+## [playtest] + "bot_bays" (BotBay.mark_built for a far base): dropped by every autosave, a far
+## base's Bot Bay was unbuilt again a minute after it was paid for, the card asked for it again
+## and each new payment went the same way.
+const ROCKET_KEYS: Array[String] = ["rocket_site", "rocket_owned", "hubs_flown", "hub_plan", "bot_bays"]  # [v6hubs] + each hub's purpose state (planet/sites/hub_plan.gd)
+
+
+## What save_world carries over from the old GameState.orbit (the keys it does not rebuild).
+static func kept_keys(od: Dictionary) -> Dictionary:
+	var keep: Dictionary = {}
+	for k: String in ROCKET_KEYS:
+		if od.has(k):
+			keep[k] = od[k]
+	return keep
 
 
 func restore_world() -> void:
