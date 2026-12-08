@@ -99,6 +99,10 @@ run hex_audit_hubs -- --fresh --orbit --no-intro --hex-audit --hex-audit-hubs --
 # [v9d] Every goal and achievement left on Verdance can complete (tools/goal_audit.gd on the globe),
 # and one goal of each kind a player does by hand moves when played with real input (tools/walk_goals.gd).
 run walk_goals -- --fresh --orbit --no-intro --walk-goals --save-dir=check_exit_goals_$$
+# Owner (8 Dec): the purple mission beam shows only when the card names a place, leads to it on
+# reachable ground (or the rocket), moves on with the step and comes back after a reload: every story
+# step, the goal chain, the far bases' chains and the ending (tools/beam_audit.gd, about 9 min).
+run beam_audit -- --fresh --orbit --no-intro --beam-audit --save-dir=check_exit_beam_$$
 # [v9b] The home steps after the first robot (hex2 .. base3, the garden, the Requests board) played
 # with real keys and mouse clicks on the workbench (tools/walk_home.gd).
 run walk_home -- --fresh --orbit --no-intro --walk-home --save-dir=check_exit_home_$$
