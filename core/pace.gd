@@ -87,9 +87,15 @@ static func hex_clearable(field: HexField, h: int, max_size: int = -1) -> bool:
 	if lc >= SIZE_LARGE or h < 0 or h >= field.hex_pieces.size():
 		return true
 	var heavy: float = 0.0
+	# [stutter] The field's arrays read once, not per piece by name (piece_size() looks the array up
+	# by name each call): the objective card checks ~100 hexes of ~70 pieces at a time (8-10 ms).
+	var alive: PackedByteArray = field.piece_alive
+	var sizes: PackedByteArray = field.piece_size
+	var vols: PackedFloat32Array = field.piece_vol
+	var ns: int = sizes.size()
 	for pid: int in field.hex_pieces[h]:
-		if field.piece_alive[pid] == 1 and piece_size(field, pid) > lc:
-			heavy += field.piece_vol[pid]
+		if alive[pid] == 1 and (int(sizes[pid]) if pid < ns else piece_size(field, pid)) > lc:
+			heavy += vols[pid]
 	return heavy <= (1.0 - field.clean_threshold) * field.hex_total[h] + 0.001
 
 

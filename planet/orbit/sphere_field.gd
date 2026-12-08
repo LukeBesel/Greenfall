@@ -233,12 +233,17 @@ var _mz_done := PackedInt32Array()
 
 
 ## Lays cell's pieces for at most budget_us this call. True once the cell is made.
+## [stutter] Another cell half laid (the near ring's fill and the objective card each lay their own
+## cell): this call's budget goes to that one and this cell waits its turn (false). It used to finish
+## the other cell in one go, so the two callers kept finishing each other's cells: a 15-25 ms frame
+## four times a second while Lumi walked past unlaid ground. Same pieces, a few frames later.
 func materialize_step(cell: int, budget_us: int) -> bool:
 	if _mz_cell != cell:
 		if materialized[cell] == 1:
 			return true
 		if _mz_cell >= 0:
-			_mz_run(0)
+			_mz_run(budget_us)
+			return false
 		if not _mz_begin(cell):
 			return true
 	_mz_run(budget_us)
