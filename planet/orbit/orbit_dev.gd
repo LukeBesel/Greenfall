@@ -78,6 +78,7 @@ var _ring_t: float = 5.0
 func _exit_tree() -> void:
 	if Hitch.on:
 		print("[hitch] run: " + Hitch.summary())
+		print("[hitch] marks, " + Hitch.totals_line())
 
 
 func _process(delta: float) -> void:

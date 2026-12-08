@@ -19,6 +19,8 @@ static var _t0: int = 0
 static var _frames: int = 0
 static var _long: int = 0
 static var _max_us: int = 0
+static var _cpu_sum: int = 0
+static var _totals: Dictionary = {}  # label -> us over the whole run (every mark, short ones too)
 static var _sum_t: int = 0
 static var total_long: int = 0
 static var total_frames: int = 0
@@ -42,6 +44,7 @@ static func mark(label: String, t0: int) -> void:
 	if not on:
 		return
 	var d: int = Time.get_ticks_usec() - t0
+	_totals[label] = int(_totals.get(label, 0)) + d
 	if d >= 1000:
 		_marks[label] = int(_marks.get(label, 0)) + d
 
@@ -58,6 +61,7 @@ static func frame(where: String) -> void:
 		_frames += 1
 		total_frames += 1
 		_max_us = maxi(_max_us, c)
+		_cpu_sum += c
 		if c > limit_us:
 			_long += 1
 			total_long += 1
@@ -76,14 +80,26 @@ static func frame(where: String) -> void:
 	_last_us = now
 	_last_cpu = cpu
 	if now - _sum_t > 20000000:
-		print("[hitch] %.0fs: %d frames, %d over %d ms, longest %.0f ms (cpu); nodes %d, objects %d, orphans %d, mem %.0f MB" % [(now - _t0) / 1e6, _frames, _long, limit_us / 1000, _max_us / 1000.0,
+		print("[hitch] %.0fs: %d frames, %d over %d ms, longest %.0f ms, mean %.1f ms (cpu); nodes %d, objects %d, orphans %d, mem %.0f MB" % [(now - _t0) / 1e6, _frames, _long, limit_us / 1000, _max_us / 1000.0, _cpu_sum / 1000.0 / maxf(1.0, float(_frames)),
 			Performance.get_monitor(Performance.OBJECT_NODE_COUNT), Performance.get_monitor(Performance.OBJECT_COUNT),
 			Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT), Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0])
 		_sum_t = now
 		_frames = 0
+		_cpu_sum = 0
 		_long = 0
 		_max_us = 0
 
 
 static func summary() -> String:
 	return "%d frames, %d over %d ms, worst %.0f ms (%s)" % [total_frames, total_long, limit_us / 1000, worst_us / 1000.0, worst_what]
+
+
+## Each marked step's mean cost per frame over the run, largest first (steady costs that never make
+## a long frame on their own).
+static func totals_line() -> String:
+	var keys: Array = _totals.keys()
+	keys.sort_custom(func(a: String, b: String) -> bool: return int(_totals[a]) > int(_totals[b]))
+	var parts: Array = []
+	for k: String in keys.slice(0, 12):
+		parts.append("%s %.2f" % [k, int(_totals[k]) / 1000.0 / maxf(1.0, float(total_frames))])
+	return "ms a frame: " + ", ".join(parts)
