@@ -28,7 +28,7 @@
     "dandelion": {"name": "Dandelion", "hint": "Make a wish.", "desc": "Golden today, a puff of wishes tomorrow. Each seed rides the wind to a new patch of clean ground. It plants itself, if you let it."},
     "fern": {"name": "Fern", "hint": "Shade-lover.", "desc": "Fronds that unroll like slow fireworks. Ferns are very old. They have come back from worse than this."},
     "shrub": {"name": "Shrub", "hint": "Something bigger.", "desc": "A low woody bush. Birds will notice it before you do. Shrubs are how a meadow starts thinking about becoming a wood."},
-    "nettle": {"name": "Nettle", "hint": "Needs Hardy Nettles research.", "desc": "Stingy, stubborn and wonderful. Nettles pull nutrients up from deep down, and caterpillars adore them."},
+    "nettle": {"name": "Nettle", "hint": "Needs Hardy Nettles research.", "desc": "Stinging and stubborn. Nettles pull goodness up from deep in the ground, and caterpillars love them."},
     "mint": {"name": "Wild Mint", "hint": "Needs Wild Mint research.", "desc": "Crush a leaf and the whole hex smells fresh. Mint spreads quickly. Nobody minds."},
     "hedge": {"name": "Hedgerow", "hint": "Needs Hedgerows research.", "desc": "A dense green wall, full of small rustlings. Hedgehogs travel along it, and wrens nest inside."},
     "pine": {"name": "Pine Sapling", "hint": "Needs Evergreen Saplings research.", "desc": "Knee-high today. In a hundred years, a forest that smells of resin and rain. It is growing for whoever comes after."},
