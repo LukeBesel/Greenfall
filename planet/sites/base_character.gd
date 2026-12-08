@@ -110,12 +110,14 @@ static func block_centre(key: Vector2i) -> Vector2:
 	return Vector2(key.x, key.y) * CityLayout.PITCH
 
 
-## Turns a block into open ground (no buildings) of the given CityLayout.Block type. Only in plan().
+## Turns a block into open ground (no buildings) of the given CityLayout.Block type, marked as the
+## base's own (no lot wrecks). A type CityLayout does not name (the works use 7) gets no lot dressing. Only in plan().
 func clear_block(key: Vector2i, t: int = CityLayout.Block.VACANT) -> void:
 	var b: Variant = blocks().get(key)
 	if b is Dictionary and int((b as Dictionary)["type"]) != CityLayout.Block.HUB:
 		(b as Dictionary)["type"] = t
 		(b as Dictionary)["buildings"] = []
+		(b as Dictionary)["character"] = true  # street furniture dumps no wrecks on it (planet/street_furniture.gd)
 
 
 ## True when the site point is on a lake or sea cell.
