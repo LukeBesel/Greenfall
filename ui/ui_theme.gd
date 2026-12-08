@@ -78,6 +78,20 @@ static func get_theme() -> Theme:
 	return t
 
 
+## [frame-cpu] Sets a colour override only when it differs. Every add_theme_*_override re-themes
+## the control (a Label shapes its text again, its box re-sorts), so one made every frame with the
+## same colour cost a text shaping a frame. Same look.
+static func set_color(c: Control, col: Color, name: StringName = &"font_color") -> void:
+	if not c.has_theme_color_override(name) or c.get_theme_color(name) != col:
+		c.add_theme_color_override(name, col)
+
+
+## [frame-cpu] The same for a constant override (margins, separations).
+static func set_constant(c: Control, value: int, name: StringName) -> void:
+	if not c.has_theme_constant_override(name) or c.get_theme_constant(name) != value:
+		c.add_theme_constant_override(name, value)
+
+
 static func label(text: String, size: int = 20, color: Color = CREAM) -> Label:
 	var l := Label.new()
 	l.text = text

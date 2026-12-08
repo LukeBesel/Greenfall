@@ -338,8 +338,12 @@ func _process(delta: float) -> void:
 	if world and world.field:
 		var f: HexField = world.field
 		var pct: float = float(f.cleaned_count) / maxf(f.junk_hex_count, 1)
-		_field_frac = pct
-		_field_label.text = "%s   %d%%" % [str(world.district_name).to_upper(), int(floor(pct * 100.0))]
+		# [frame-cpu] The lines are worked out first and each label is set once a frame: setting a
+		# Label's text (or showing it) to a value it doesn't hold re-shapes it and re-sorts the card,
+		# and these were set two or three ways every frame on the globe.
+		var field_frac: float = pct
+		var field_text: String = "%s   %d%%" % [str(world.district_name).to_upper(), int(floor(pct * 100.0))]
+		var planet_shown: bool = _planet_label.visible
 		# [orbE] The planet % walks every hub-region cell on a globe (Anvil: ~3.5 ms a frame): a few
 		# times a second is plenty for a percentage.
 		_planet_t -= get_process_delta_time()
@@ -353,19 +357,24 @@ func _process(delta: float) -> void:
 			elif world.has_method("planet_fraction"):
 				_planet_frac = world.planet_fraction()
 		var frac: float = _planet_frac
-		_planet_label.text = "%s   %s%%" % [str(Economy.planet.get("name", "Verdance")).to_upper(), _fmt_small_pct(frac * 100.0)]
+		var planet_text: String = "%s   %s%%" % [str(Economy.planet.get("name", "Verdance")).to_upper(), _fmt_small_pct(frac * 100.0)]
 		if world.get("orbit") is SliceOrbit:  # [orbB] the globe has no district: one planet line (hub regions), its bar
-			_field_label.text = _planet_label.text
-			_field_frac = frac
-			_planet_label.visible = false
+			field_text = planet_text
+			field_frac = frac
+			planet_shown = false
 			var hp: HubPurpose = (world.get("orbit") as SliceOrbit).sites.purpose if (world.get("orbit") as SliceOrbit).sites else null
 			var hl: Dictionary = hp.hud_lines() if hp and hp.is_processing() else {}
 			if not hl.is_empty():  # [v6hubs] this base's clean %, and the bases restored (the way onward) instead of a planet % that drops at each new base
-				_field_label.text = str(hl["field"])
-				_field_frac = float(hl["frac"])
-				_planet_label.text = str(hl["planet"])
-				_planet_label.visible = true
-		_field_bar.queue_redraw()
+				field_text = str(hl["field"])
+				field_frac = float(hl["frac"])
+				planet_text = str(hl["planet"])
+				planet_shown = true
+		_field_label.text = field_text
+		_planet_label.text = planet_text
+		_planet_label.visible = planet_shown
+		if field_frac != _field_frac:  # [frame-cpu] the bar redraws when its share moves (and on a resize, by itself)
+			_field_frac = field_frac
+			_field_bar.queue_redraw()
 		_relay_label.text = tr("WREN SIGNAL   %d%%") % SignalTower.signal_pct()
 		_relay_label.visible = SignalTower.tier() > 0  # [v3clear] hide what isn't relevant yet: no 0% before the tower
 		var sig: String = _field_label.text + _planet_label.text + _relay_label.text
@@ -453,7 +462,7 @@ func _update_context(delta: float, minimal: bool) -> void:
 		_context_idle = 0.0
 	_context_idle += delta
 	_context.text = text
-	_context.add_theme_color_override("font_color", _signal_color if strong and patch.carried.is_empty() else CONTEXT_COLOR)
+	UITheme.set_color(_context, _signal_color if strong and patch.carried.is_empty() else CONTEXT_COLOR)  # [frame-cpu] only on a change
 	# [onboard] Always on (playtest 2: "always show the % of the hex I'm standing in"); it only
 	# brightens for a few seconds after a change.
 	var want: float = (1.0 if (_context_idle < CONTEXT_HOLD_S or strong or not patch.carried.is_empty()) else 0.8) if text != "" else 0.0
@@ -484,7 +493,7 @@ func _update_context(delta: float, minimal: bool) -> void:
 	if bar.size.y > 0.0 and _prompt.text.strip_edges() != "" and bar.grow(4.0).intersects(base):
 		want_lift = (base.end.y - bar.position.y + 10.0) / sc
 	_prompt_lift = want_lift if want_lift > _prompt_lift else move_toward(_prompt_lift, want_lift, delta * 400.0)
-	_prompt_mc.add_theme_constant_override("margin_bottom", 168 + int(round(_prompt_lift)))
+	UITheme.set_constant(_prompt_mc, 168 + int(round(_prompt_lift)), &"margin_bottom")  # [frame-cpu] only on a change
 	_prompt.self_modulate.a = 1.0
 
 

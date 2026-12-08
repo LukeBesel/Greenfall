@@ -206,16 +206,16 @@ func _update_banner() -> void:
 		var tw := create_tween()
 		tw.tween_property(_banner, "modulate:a", 1.0, 0.35)
 		Audio.play("blip", 1.5, -10.0)
-	_b_icon.add_theme_color_override("font_color", col)
+	UITheme.set_color(_b_icon, col)  # [frame-cpu] every frame: these only re-theme on a change
 	_b_icon.modulate.a = 0.65 + 0.35 * sin(_t * 4.0)
-	_b_title.add_theme_color_override("font_color", col)
+	UITheme.set_color(_b_title, col)
 	_b_title.text = tr(str(a.get("name", ""))).to_upper()
 	_b_hint.text = tr(str(a.get("hint", "")))
 	_b_prog.text = str(a.get("progress", ""))
 	var left: float = maxf(float(a.get("left", 0.0)), 0.0)
 	@warning_ignore("integer_division")
 	_b_time.text = "%d:%02d" % [int(left) / 60, int(left) % 60]
-	_b_time.add_theme_color_override("font_color", UITheme.CREAM if left > 20.0 else Color(1.0, 0.55, 0.35))
+	UITheme.set_color(_b_time, UITheme.CREAM if left > 20.0 else Color(1.0, 0.55, 0.35))
 
 
 func _update_streak(delta: float) -> void:
@@ -228,14 +228,14 @@ func _update_streak(delta: float) -> void:
 	_streak.scale = Vector2.ONE * (1.0 + 0.08 * _pulse)
 	_streak.pivot_offset = Vector2(0, _streak.size.y)
 	_s_tier.text = "x%d" % tier
-	_s_tier.add_theme_color_override("font_color", UITheme.CREAM.lerp(col, 0.5 + 0.5 * _pulse) if tier > 0 else UITheme.MUTED)
+	UITheme.set_color(_s_tier, UITheme.CREAM.lerp(col, 0.5 + 0.5 * _pulse) if tier > 0 else UITheme.MUTED)  # [frame-cpu] every frame: only on a change
 	for i: int in _s_pips.size():
 		_s_pips[i].color = Color(col, 0.95) if i < tier else Color(1, 1, 1, 0.12)
 	_s_bar.value = s.fill()
 	_s_bar.modulate = col
 	var draining: bool = s.since_scoop > s.grace_s
 	_s_bonus.text = ("+%d%%" % int(round(s.bonus() * 100.0))) if tier > 0 else ""
-	_s_bonus.add_theme_color_override("font_color", UITheme.MUTED if draining else UITheme.GREEN)
+	UITheme.set_color(_s_bonus, UITheme.MUTED if draining else UITheme.GREEN)
 
 
 ## Diamond over the event, or an arrow at the screen edge pointing to it.

@@ -221,13 +221,13 @@ func _set_texts(def: Dictionary) -> void:
 		set_title(substep)
 		_pic.set_kind(substep_pic if substep_pic != "" else picture_of(def))
 		_why.text = raw
-		_why.add_theme_color_override("font_color", HINT)
+		UITheme.set_color(_why, HINT)  # [frame-cpu] every frame: only on a change
 		_why.visible = raw != ""
 		_hint.visible = false
 		_hint_row.visible = false
 		_chips.visible = false
 		return
-	_why.add_theme_color_override("font_color", WHY)
+	UITheme.set_color(_why, WHY)  # [frame-cpu] every frame: only on a change
 	var t: Array[String] = Objectives.texts(def)
 	var big: bool = expanded()
 	set_title(title_of(def, big))
@@ -473,5 +473,5 @@ class CostChip extends HBoxContainer:
 		need = n
 		var have: float = Currencies.shown(currency)  # [v10ui] the HUD's number, floored the same way
 		_l.text = "%s / %s" % [Currencies.have_text(minf(have, need)), Settings.fmt(BigNum.from_float(need))]
-		_l.add_theme_color_override("font_color", UITheme.GREEN if have >= need else HINT)
+		UITheme.set_color(_l, UITheme.GREEN if have >= need else HINT)  # [frame-cpu] every frame: only on a change
 		_line.queue_redraw()

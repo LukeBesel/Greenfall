@@ -127,7 +127,7 @@ func _process(delta: float) -> void:
 		Currencies.hud_shows(_shown)
 	_bump = maxf(0.0, _bump - delta * 2.5)
 	_since_cash += delta
-	_count.add_theme_color_override("font_color", UITheme.CREAM.lerp(UITheme.GOLD, _bump))
+	UITheme.set_color(_count, UITheme.CREAM.lerp(UITheme.GOLD, _bump))  # [frame-cpu] every frame: only on a change
 	_icon.queue_redraw()
 	var rate: float = GameState.income_rate()
 	_rate.text = ("+%s/s" % Settings.fmt(BigNum.from_float(rate))) if rate > 0.0 else ""
