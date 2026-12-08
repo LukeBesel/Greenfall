@@ -289,9 +289,6 @@ func _build_vault() -> void:
 	var soil := StandardMaterial3D.new()
 	soil.albedo_color = Color(0.16, 0.11, 0.075)
 	soil.roughness = 1.0
-	var orange := StandardMaterial3D.new()
-	orange.albedo_color = CradleShip.TANGERINE
-	orange.roughness = 0.4
 	# Floor: a deck of plates, a lit ring round the middle, a walkway to the pod bay and the glass.
 	var deck := StandardMaterial3D.new()
 	deck.albedo_color = Color(0.3, 0.32, 0.35)
