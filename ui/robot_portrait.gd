@@ -13,6 +13,8 @@ extends PanelContainer
 const FOV: float = 30.0
 const YAW_DEG: float = 215.0  # faces the viewer's right (towards the text beside it)
 const PITCH_DEG: float = 17.0
+## The idle runs slower than out in the world: a calm picture on a still screen, not a show.
+const IDLE_PACE: float = 0.6
 const BG := Color(0.058, 0.053, 0.047)
 const POOL := Color(0.235, 0.205, 0.168)  # the lit floor behind and under the robot
 const SIL := Color(0.035, 0.031, 0.027)  # a locked robot
@@ -347,4 +349,4 @@ func _frame() -> void:
 func _process(delta: float) -> void:
 	if _bot == null or not is_visible_in_tree():
 		return
-	_bot.animate(0.0, false, delta)
+	_bot.animate(0.0, false, delta * IDLE_PACE)
