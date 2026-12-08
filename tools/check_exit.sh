@@ -84,7 +84,7 @@ run walk_opening -- --fresh --orbit --intro --walk-opening --save-dir=check_exit
 # [v14qa] the lean-to built: W into its side and back walls never takes Lumi through (before it is built no wall stops him);
 # bales left 150-600 m from Lumi stay where they lie (they fell into the planet and dropped onto Lumi).
 run walk_opening_spots -- --fresh --orbit --no-intro --detector-on --walk-opening --walk-opening-spot="-7.4,-6.7;-7.0,-3.0;-10.5,7.7@pt:6.0:7.6;-7.4,-6.7@shackwall+farbale" --walk-opening-spot-goals=shore,digbale --save-dir=check_exit_spots_$$
-# [v9c] The travel steps (rocket, stations 2 and 6, the drive, the end card) played with real
+# [v9c] The travel steps (rocket, stations 2 and 6, then the ending: home, the finale, the end card) played with real
 # input (tools/walk_travel.gd), and a save in the middle of station 2's chain loaded back.
 run walk_travel -- --fresh --orbit --no-intro --walk-travel --quit-after=4000 --save-dir=check_exit_travel_$$
 # [v10base] Owner playtest 3 #103/#100: fly to station 2 and back with a Continue at each end; the

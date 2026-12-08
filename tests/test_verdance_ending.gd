@@ -159,6 +159,12 @@ func test_open_planets_keep_the_exit_beat() -> void:
 	assert_true(" ".join(_toasts).contains("Ochre"), "and names the next planet")
 
 
+func test_restored_planet_says_nothing_about_a_system() -> void:
+	var d: HomewardDirector = _director()
+	d._restored_beat(0)
+	assert_eq(_toasts, [] as Array[String], "no 'System: 20%' toast: the end card said it")
+
+
 func test_end_card_shows_once_after_the_finale() -> void:
 	var d: HomewardDirector = _director()
 	_six_awake()
@@ -200,8 +206,8 @@ func test_finale_milestone_comes_with_the_ending_not_before() -> void:
 	assert_true(Bloom.is_done("verdance_bloom"), "the finale marks it")
 	assert_gt(GameState.get_currency("cubes").to_float(), cubes, "and pays it")
 	assert_almost_eq(CoreCharge.stored(), 1.0, 0.0001, "the Bloom Core is full")
-	assert_true(100 in CoreCharge.beats_done())
-	assert_false(100 in CoreCharge.store(1.0), "its 100% beat (a toast) does not fire after the ending")
+	assert_eq(CoreCharge.store(1.0), [] as Array[int], "no Bloom Core beat (the memory, the ark as a far star) plays after the ark has come")
+	assert_eq(CoreCharge.glow_for_flags(), CoreCharge.GLOW_BRIGHT, "Lumi's glow is the bright one")
 	assert_false(Bloom.ark_unlocked(), "no Seed Ark loop on one planet")
 	assert_false("Seed Ark" in Bloom.globe_line(), "the hologram does not count Seed Ark waves")
 	_open_planets()

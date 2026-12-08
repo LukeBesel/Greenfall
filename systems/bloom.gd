@@ -118,7 +118,8 @@ static func _pay(reward: Dictionary, mult: float) -> String:
 
 
 ## [end] The finale has played where the game ends (story/bloom_finale.gd): the finale milestone is
-## done and paid, quietly (the end card follows; no toast), and the Bloom Core is full.
+## done and paid, quietly (the end card follows; no toast), and the Bloom Core is full. Every core
+## beat counts as played: none of them (the memory, the ark as a far star) may come after the ark.
 static func end_bloom() -> void:
 	for ms: Dictionary in milestones():
 		var id: String = str(ms["id"])
@@ -126,8 +127,9 @@ static func end_bloom() -> void:
 			done_list().append(id)
 			GameState.flags["bloom_" + id] = true
 			_pay(ms.get("reward", {}), 1.0)
-	if not (100 in CoreCharge.beats_done()):
-		CoreCharge.beats_done().append(100)
+	for b: int in CoreCharge.BEATS:
+		if not (b in CoreCharge.beats_done()):
+			CoreCharge.beats_done().append(b)
 	GameState.flags["core_charge"] = 1.0
 
 

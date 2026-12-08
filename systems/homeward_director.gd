@@ -302,6 +302,9 @@ static func at_home(w: Node) -> bool:
 func _calm() -> bool:
 	if tbc == null or tbc.is_open or _busy or not _queue.is_empty() or not _quiet() or BloomFinale.wrapping_up:
 		return false
+	var wr: Wren = world.get("wren") as Wren
+	if wr != null and wr.queued() > 0:
+		return false
 	var subs: Subtitles = Subtitles.current
 	return not (subs and is_instance_valid(subs) and subs.is_busy())
 
@@ -415,6 +418,9 @@ func _arrival_beat(k: int) -> void:
 
 func _restored_beat(k: int) -> void:
 	var d: Dictionary = Homeward.planet_def(k)
+	if Homeward.ends_here():  # [end] the finale and the end card said it; no "System: 20%" toast
+		print("[home] planet %d %s restored" % [k, str(d["id"])])
+		return
 	Audio.play("fanfare", 0.9, -4.0)
 	if world.get("patch") != null:
 		Vfx.burst("big_sparkle", (world.patch as Node3D).global_position + Vector3(0, 1.5, 0), Color(0.7, 1.0, 0.6))

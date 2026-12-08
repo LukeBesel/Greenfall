@@ -76,6 +76,11 @@ func speak(text: String, stage: int = 1, force: bool = false, keep: Callable = C
 		_queue.append(l)
 
 
+## Lines still waiting for their turn (a story moment waits until she has said them).
+func queued() -> int:
+	return _queue.size()
+
+
 ## [onboard] The signal gate between line_started and the subtitles.
 func _gate(text: String, st: int) -> void:
 	var intro: Variant = world.get("intro") if world else null
