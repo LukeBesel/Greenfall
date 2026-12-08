@@ -157,7 +157,7 @@ func test_upgrade_step_is_short() -> void:
 	for s: Dictionary in Tutorial.STEPS:
 		if s["id"] == "upgrade":
 			t = str(s["text"])
-	assert_eq(t, "Buy an upgrade at the bench")
+	assert_eq(t, "Buy an upgrade at the workbench")
 	var card := ObjectiveCard.new()
 	add_child_autofree(card)
 	card.visible = true

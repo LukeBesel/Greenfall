@@ -5,22 +5,22 @@
     "by_id": {
       "home_land_1": "You can fly on now. The rest of Verdance can wait.",
       "rocket": "Other old bases are waiting to be woken up.",
-      "hub_fly_2": "Garden Row is the next base. Waking it makes the signal stronger.",
+      "hub_fly_2": "Garden Row grew the Settlers' food. Some may still be growing.",
       "hub_fly_3": "Gantry Works is still asleep. Wake it and the signal reaches further.",
       "hub_fly_4": "Signal Heights has the tallest mast on Verdance.",
-      "hub_fly_5": "The Fairground is base five. The Cradle is starting to hear us.",
+      "hub_fly_5": "The Fairground is next. The Cradle is starting to hear us.",
       "hub_fly_6": "Stack Works is the last base. Then the Cradle can find us.",
-      "hub_wake_3": "Wake the Gantry Crane. The signal grows with every base.",
-      "hub_wake_4": "Wake the Signal Mast. It sends the signal high above Verdance.",
-      "hub_wake_5": "Wake the Big Wheel. One more base after this.",
-      "hub_wake_6": "Wake the Tall Stack. With six bases awake, the Cradle finds us.",
+      "hub_wake_3": "With the Gantry Crane awake, the signal grows again.",
+      "hub_wake_4": "The Signal Mast can send the signal high above Verdance.",
+      "hub_wake_5": "The Big Wheel still has power. One more base after this.",
+      "hub_wake_6": "With six bases awake, the Cradle can find its way down.",
       "base2_3": "A strong second base keeps its side of Verdance clean.",
       "base2_4": "A strong second base keeps its side of Verdance clean."
     },
     "by_prefix": {
       "hub_fly_": "Other old bases are waiting to be woken up.",
       "hub_wake_": "A woken base keeps cleaning, and makes the signal stronger.",
-      "rocket_tier_": "A bigger rocket can fly to more bases."
+      "rocket_tier_": "A bigger rocket can carry supplies to more bases."
     },
     "by_kind": {
       "stat:junk_scooped": "Every piece you pick up is one less on Verdance.",
@@ -36,14 +36,14 @@
       "stat:shards_found": "The Settlers left these behind. They tell what happened here.",
       "stat:parts_found": "Old machine parts. Robots are built from them.",
       "earned:": "Big machines are built from a great many cubes.",
-      "stat:research_done": "The bench studies what you find and learns to build it.",
+      "stat:research_done": "The workbench studies what you find and learns to build it.",
       "stat:cats_petted": "The animals are coming back. Say hello.",
       "hub_level:": "A bigger base makes more power for robots and machines.",
       "robot:scoopie": "A planet is too big for one small robot.",
       "zone:": "Robots clean where you point.",
       "robot:haulbug": "Robot bales pile up. A Haul Bug carries them to the scale.",
       "stat:robot_bales": "Your robots turn trash into cubes while you do other things.",
-      "stat:robots_built": "More robots, more clean ground. They carry on when you fly on.",
+      "stat:robots_built": "More robots, more clean ground, even while you are away.",
       "hex_level:2": "Green ground gives green light for your Bloom Core.",
       "stat:bales_recycled": "The Recycler turns bales into parts for robots.",
       "hex_level:3": "The more ground round it is clean, the faster it greens.",
@@ -51,7 +51,7 @@
       "stat:radio_plays": "A little music makes the base feel like home.",
       "stat:builder_parts_fitted": "Your robots work hard. Let them look their best.",
       "stat:builder_full_custom": "Your robots work hard. Let them look their best.",
-      "robot:multibot": "One helper that cleans or carries, wherever the crew is short.",
+      "robot:multibot": "One robot that cleans or carries, wherever the crew is short.",
       "tier:any": "A Mk II robot does the same job faster.",
       "research:pollinator_survey": "Bees carry pollen. With bees, clean ground greens faster.",
       "hex_level:4": "Green ground that is left alone looks after itself.",
@@ -66,7 +66,7 @@
       "stat:planets_restored": "Five worlds are buried in trash. The Cradle waits for all of them."
     },
     "by_type": {
-      "research": "The bench learns to build something new.",
+      "research": "The workbench learns to build something new.",
       "robot": "Robots keep working while you do other things.",
       "upgrade": "Better tools mean more trash in every trip.",
       "frontier_base": "A bigger base makes more power for robots and machines.",
@@ -76,8 +76,8 @@
   },
   "exit": {
     "drive_built": [
-      "The rocket can leave now. Verdance isn't finished, and that's all right.",
-      "Some of its trash needs tools the Settlers left on other worlds. We'll bring them back."
+      "The rocket can leave now. Verdance is not finished, and that is all right.",
+      "Some of its trash needs tools the Settlers left on other worlds. We will bring them back."
     ]
   }
 }
