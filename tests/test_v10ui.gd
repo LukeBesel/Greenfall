@@ -313,8 +313,12 @@ func test_progress_card_fits_every_language_and_screen() -> void:
 		await get_tree().process_frame
 		var rd: Dictionary = g.read_progress()
 		assert_eq(int(rd["shown_rows"]), 6, "%s: six rows, the locked ones too" % loc)
-		assert_true(str(rd["big"]).contains(str(int(rd["pct"]))), "%s: the big number is the whole %%: %s" % [loc, rd["big"]])
+		# [v15qa] the card leads with the base Lumi is at; the planet's whole % stands under it, small
+		assert_true(str(rd["big"]).contains(str(int(rd["here_pct"]))), "%s: the big number is this base's whole %%: %s" % [loc, rd["big"]])
 		assert_false(str(rd["big"]).contains("."), "%s: no decimals: %s" % [loc, rd["big"]])
+		assert_true(str(rd["planet"]).contains(str(int(rd["pct"]))), "%s: the planet's whole %% is on the card: %s" % [loc, rd["planet"]])
+		assert_false(str(rd["planet"]).contains("."), "%s: no decimals there either: %s" % [loc, rd["planet"]])
+		assert_ne(str(rd["title"]), "", "%s: the card names the base" % loc)
 		assert_false(g._resurvey.visible, "%s: no paid re-survey" % loc)
 		var card: Control = g._left_card
 		var sz: Vector2 = card.get_combined_minimum_size()

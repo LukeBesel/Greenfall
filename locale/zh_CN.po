@@ -498,7 +498,7 @@ msgstr "这里装不下了。按 [%s] 压一个捆包。"
 msgid "No Baler yet. Bring your chest to the bin."
 msgstr "还没有打包机。把胸舱带到垃圾桶去。"
 
-#: core/pace.gd:323 systems/events.gd:513 ui/goals_panel.gd:284
+#: core/pace.gd:323 systems/events.gd:610 ui/goals_panel.gd:284
 msgid "+%s cubes"
 msgstr "+%s 方块"
 
@@ -815,7 +815,7 @@ msgstr "可以唤醒"
 msgid "Asleep: %d / %d"
 msgstr "沉睡中：%d / %d"
 
-#: planet/sites/hub_purpose.gd:458 ui/globe_view.gd:667
+#: planet/sites/hub_purpose.gd:458 ui/globe_view.gd:706
 msgid "%s   %d%% CLEAN"
 msgstr "%s   已清理 %d%%"
 
@@ -1157,7 +1157,7 @@ msgstr "零件不足"
 
 #: robots/fleet.gd:153 robots/fleet.gd:229 robots/water_net.gd:149
 #: systems/research.gd:213 systems/robot_builder.gd:350 systems/robot_builder.gd:402
-#: ui/globe_view.gd:604
+#: ui/globe_view.gd:628
 msgid "Not enough cubes"
 msgstr "方块不足"
 
@@ -1667,7 +1667,7 @@ msgstr "继续游戏：第一个街区仍然开放，基地等级 %d。"
 msgid "%dh %02dm"
 msgstr "%d时%02d分"
 
-#: steam/demo_end_screen.gd:124 systems/remote_progress.gd:312 ui/globe_view.gd:758
+#: steam/demo_end_screen.gd:124 systems/remote_progress.gd:312 ui/globe_view.gd:813
 #: ui/upgrade_card.gd:260
 msgid "%d min"
 msgstr "%d 分钟"
@@ -2529,128 +2529,128 @@ msgid "CRADLE · SUPPLY"
 msgstr "CRADLE号 · 补给"
 
 #. compass directions fill "%s of you" ("north of you").
-#: systems/events.gd:295
+#: systems/events.gd:304
 msgid "north"
 msgstr "北方"
 
 #. compass directions fill "%s of you" ("north of you").
-#: systems/events.gd:295
+#: systems/events.gd:304
 msgid "north-east"
 msgstr "东北方"
 
-#: systems/events.gd:296
+#: systems/events.gd:305
 msgid "east"
 msgstr "东方"
 
-#: systems/events.gd:296
+#: systems/events.gd:305
 msgid "south-east"
 msgstr "东南方"
 
-#: systems/events.gd:297
+#: systems/events.gd:306
 msgid "south"
 msgstr "南方"
 
-#: systems/events.gd:297
+#: systems/events.gd:306
 msgid "south-west"
 msgstr "西南方"
 
-#: systems/events.gd:298
+#: systems/events.gd:307
 msgid "west"
 msgstr "西方"
 
-#: systems/events.gd:298
+#: systems/events.gd:307
 msgid "north-west"
 msgstr "西北方"
 
-#: systems/events.gd:473
+#: systems/events.gd:570
 msgid "STREAK x%d  +%d%%"
 msgstr "连击 x%d  +%d%%"
 
-#: systems/events.gd:521 systems/lumi_level.gd:218
+#: systems/events.gd:618 systems/lumi_level.gd:218
 msgid "+%d seeds"
 msgstr "+%d 种子"
 
-#: systems/events.gd:659
+#: systems/events.gd:768
 msgid "%d pieces of junk left around the crate"
 msgstr "箱子周围还剩 %d 块废料"
 
-#: systems/events.gd:684
+#: systems/events.gd:793
 msgid "Supply crate opened: %s"
 msgstr "补给箱已打开：%s"
 
-#: systems/events.gd:686
+#: systems/events.gd:795
 msgid "The supply crate's beacon timed out and a drone hauled it back up. Another will come."
 msgstr "补给箱的信标超时了，无人机把它拉回了天上。还会再来的。"
 
-#: systems/events.gd:735
+#: systems/events.gd:850
 msgid "%d pieces grabbed at 3x"
 msgstr "以 3 倍价值抓到 %d 块"
 
-#: systems/events.gd:740
+#: systems/events.gd:855
 msgid "The surge faded. You grabbed %d pieces at triple value; they pay out when you bale."
 msgstr "热潮退去了。你以三倍价值抓到了 %d 块；打包时就会兑现。"
 
-#: systems/events.gd:740
+#: systems/events.gd:855
 msgid "The surge faded. Next time!"
 msgstr "热潮退去了。下次加油！"
 
-#: systems/events.gd:789
+#: systems/events.gd:904
 msgid "Every plant is drinking"
 msgstr "所有植物都在喝水"
 
-#: systems/events.gd:799
+#: systems/events.gd:914
 msgid "The rain moves on. The ground soaked it up: %s"
 msgstr "雨移走了。大地把雨水都吸收了：%s"
 
-#: systems/events.gd:820
+#: systems/events.gd:942
 msgid "E   fix %s's hiccup"
 msgstr "E   治好 %s 的嗝"
 
-#: systems/events.gd:847
+#: systems/events.gd:969
 msgid "%s is %d m away"
 msgstr "%s 在 %d 米外"
 
-#: systems/events.gd:849
+#: systems/events.gd:971
 msgid "%s shook off its hiccups on its own. It looks embarrassed."
 msgstr "%s 自己止住了嗝。看起来有点不好意思。"
 
-#: systems/events.gd:863
+#: systems/events.gd:985
 msgid "%s is fixed and back to work. %s"
 msgstr "%s 修好了，回去干活了。%s"
 
-#: systems/events.gd:917
+#: systems/events.gd:1048
 msgid "Wildlife Visit: %s"
 msgstr "野生动物来访：%s"
 
-#: systems/events.gd:918
+#: systems/events.gd:1049
 msgid "E   take a photo of the %s"
 msgstr "E   给%s拍张照"
 
-#: systems/events.gd:959
+#: systems/events.gd:1090
 msgid "%s, %d m away"
 msgstr "%s，%d 米外"
 
-#: systems/events.gd:962
+#: systems/events.gd:1093
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "%s走开了。它会在某个绿色的地方再出现。"
 
-#: systems/events.gd:992
+#: systems/events.gd:1123
 msgid "Snap! The %s is in your Collection. %s"
 msgstr "咔嚓！%s已加入你的收藏。%s"
 
-#: systems/events.gd:992
+#: systems/events.gd:1123
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "咔嚓！又一张漂亮的%s照片。%s"
 
-#: systems/events.gd:1043
+#: systems/events.gd:1178
 msgid "Signal %d%%"
 msgstr "信号 %d%%"
 
-#: systems/events.gd:1047
+#: systems/events.gd:1182
 msgid "That was the signal: a stash with a rare part inside. %s"
 msgstr "原来是这个信号：一个藏着稀有零件的储藏点。%s"
 
-#: systems/events.gd:1049
+#: systems/events.gd:1184
 msgid "The signal faded. The part is still down there; the detector will find it."
 msgstr "信号消失了。零件还在下面；探测器会找到它的。"
 
@@ -3459,7 +3459,7 @@ msgstr "退出"
 msgid "Close"
 msgstr "关闭"
 
-#: tools/walk_map.gd:69 ui/hud.gd:429
+#: tools/walk_map.gd:75 ui/hud.gd:429
 msgid "%s  BASE"
 msgstr "%s  基地"
 
@@ -3563,7 +3563,7 @@ msgstr "播种新世界"
 msgid "The Cradle has to come home first."
 msgstr "Cradle号得先回家。"
 
-#: ui/ark_bridge.gd:248 ui/frontier_rockets.gd:42 ui/globe_view.gd:496
+#: ui/ark_bridge.gd:248 ui/frontier_rockets.gd:42 ui/globe_view.gd:495
 #: ui/rockets_panel.gd:88 ui/system_map.gd:745
 msgid "Launch"
 msgstr "发射"
@@ -4589,7 +4589,7 @@ msgstr "灯笼机器人"
 msgid "Change Glim's looks at the Locker in the yard."
 msgstr "到院子里的储物柜更换Glim的外观。"
 
-#: ui/glim_panel.gd:77
+#: ui/glim_panel.gd:77 ui/globe_view.gd:1116
 msgid "%s  close"
 msgstr "%s  关闭"
 
@@ -4665,57 +4665,69 @@ msgstr "{@look}  转动星球     {zoom_out}{zoom_in}  缩放"
 msgid "[k]Drag to spin   ·   Wheel to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_globe}  close"
 msgstr "[k]拖动旋转   ·   滚轮缩放   ·   [/k][p]{@look}  旋转     {zoom_out}{zoom_in}  缩放     {@dpad}  发射列表     [/p]{open_globe}  关闭"
 
-#: ui/globe_view.gd:297 ui/globe_view.gd:432
+#: ui/globe_view.gd:297 ui/globe_view.gd:1119
 msgid "Find Lumi"
 msgstr "找到 Lumi"
 
-#: ui/globe_view.gd:432
-msgid "[k]Drag to spin   ·   Wheel to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
-msgstr "[k]拖动旋转   ·   滚轮缩放   ·   [/k][p]{@look}  旋转     {zoom_out}{zoom_in}  缩放     [/p]{open_globe}  关闭"
-
-#: ui/globe_view.gd:493
+#: ui/globe_view.gd:492
 msgid "%d sectors away"
 msgstr "相隔 %d 个扇区"
 
-#: ui/globe_view.gd:638
+#: ui/globe_view.gd:662
 msgid "%s HEXES CLEAN"
 msgstr "%s 个六角格已清理"
 
-#: ui/globe_view.gd:640
+#: ui/globe_view.gd:664
 msgid "Surveyed %s ago%s"
 msgstr "%s前勘测%s"
 
-#: ui/globe_view.gd:640
+#: ui/globe_view.gd:664
 msgid "   ·   OUTDATED"
 msgstr "   ·   已过时"
 
-#: ui/globe_view.gd:641
+#: ui/globe_view.gd:665
 msgid "Re-survey      %s cubes"
 msgstr "重新勘测      %s 方块"
 
-#: ui/globe_view.gd:652
+#: ui/globe_view.gd:685 ui/globe_view.gd:693
 msgid "%d%% clean"
 msgstr "%d%% 干净"
 
-#: ui/globe_view.gd:655
-msgid "%s of %s hexes around the bases"
-msgstr "基地周围 %s / %s 个六角格"
+#: ui/globe_view.gd:686
+msgid "%s of %s hexes"
+msgstr "%s / %s 个六角格"
 
-#: ui/globe_view.gd:658
-msgid "How much is clean"
-msgstr "已经干净了多少"
+#: ui/globe_view.gd:690
+msgid "This base"
+msgstr "这个基地"
 
-#: ui/globe_view.gd:660
+#: ui/globe_view.gd:691
+msgid "%s: %d%% clean"
+msgstr "%s：%d%% 干净"
+
+#: ui/globe_view.gd:691 ui/globe_view.gd:699
 msgid "%d of %d bases clean"
 msgstr "%d / %d 座基地已干净"
 
-#: ui/globe_view.gd:740
+#: ui/globe_view.gd:694
+msgid "%s of %s hexes around the bases"
+msgstr "基地周围 %s / %s 个六角格"
+
+#: ui/globe_view.gd:698
+msgid "How much is clean"
+msgstr "已经干净了多少"
+
+#: ui/globe_view.gd:795
 msgid "of the ground around your bases is clean"
 msgstr "基地周围的土地已清理干净"
 
-#: ui/globe_view.gd:742
+#: ui/globe_view.gd:797
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "的星球已收复  ·  %s / %s 个陆地六角格"
+
+#: ui/globe_view.gd:1118
+msgid "[k]Drag to spin   ·   Wheel to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
+msgstr "[k]拖动旋转   ·   滚轮缩放   ·   [/k][p]{@look}  旋转     {zoom_out}{zoom_in}  缩放     [/p]{open_globe}  关闭"
 
 #: ui/goals_panel.gd:231 ui/list_detail.gd:509 ui/objective_card.gd:358
 msgid "DONE"

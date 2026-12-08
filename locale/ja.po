@@ -498,7 +498,7 @@ msgstr "もう入らない。[%s] を押してベールを作ろう。"
 msgid "No Baler yet. Bring your chest to the bin."
 msgstr "ベーラーがまだない。胸のゴミをゴミ箱へ運ぼう。"
 
-#: core/pace.gd:323 systems/events.gd:513 ui/goals_panel.gd:284
+#: core/pace.gd:323 systems/events.gd:610 ui/goals_panel.gd:284
 msgid "+%s cubes"
 msgstr "+%s キューブ"
 
@@ -815,7 +815,7 @@ msgstr "起こせる"
 msgid "Asleep: %d / %d"
 msgstr "眠っている：%d / %d"
 
-#: planet/sites/hub_purpose.gd:458 ui/globe_view.gd:667
+#: planet/sites/hub_purpose.gd:458 ui/globe_view.gd:706
 msgid "%s   %d%% CLEAN"
 msgstr "%s   %d%% きれい"
 
@@ -1157,7 +1157,7 @@ msgstr "パーツが足りません"
 
 #: robots/fleet.gd:153 robots/fleet.gd:229 robots/water_net.gd:149
 #: systems/research.gd:213 systems/robot_builder.gd:350 systems/robot_builder.gd:402
-#: ui/globe_view.gd:604
+#: ui/globe_view.gd:628
 msgid "Not enough cubes"
 msgstr "キューブが足りない"
 
@@ -1667,7 +1667,7 @@ msgstr "プレイを続ける：最初の地区は基地レベル %d のまま�
 msgid "%dh %02dm"
 msgstr "%d時間%02d分"
 
-#: steam/demo_end_screen.gd:124 systems/remote_progress.gd:312 ui/globe_view.gd:758
+#: steam/demo_end_screen.gd:124 systems/remote_progress.gd:312 ui/globe_view.gd:813
 #: ui/upgrade_card.gd:260
 msgid "%d min"
 msgstr "%d 分"
@@ -2529,128 +2529,128 @@ msgid "CRADLE · SUPPLY"
 msgstr "CRADLE号 · 補給"
 
 #. compass directions fill "%s of you" ("north of you").
-#: systems/events.gd:295
+#: systems/events.gd:304
 msgid "north"
 msgstr "北"
 
 #. compass directions fill "%s of you" ("north of you").
-#: systems/events.gd:295
+#: systems/events.gd:304
 msgid "north-east"
 msgstr "北東"
 
-#: systems/events.gd:296
+#: systems/events.gd:305
 msgid "east"
 msgstr "東"
 
-#: systems/events.gd:296
+#: systems/events.gd:305
 msgid "south-east"
 msgstr "南東"
 
-#: systems/events.gd:297
+#: systems/events.gd:306
 msgid "south"
 msgstr "南"
 
-#: systems/events.gd:297
+#: systems/events.gd:306
 msgid "south-west"
 msgstr "南西"
 
-#: systems/events.gd:298
+#: systems/events.gd:307
 msgid "west"
 msgstr "西"
 
-#: systems/events.gd:298
+#: systems/events.gd:307
 msgid "north-west"
 msgstr "北西"
 
-#: systems/events.gd:473
+#: systems/events.gd:570
 msgid "STREAK x%d  +%d%%"
 msgstr "コンボ x%d  +%d%%"
 
-#: systems/events.gd:521 systems/lumi_level.gd:218
+#: systems/events.gd:618 systems/lumi_level.gd:218
 msgid "+%d seeds"
 msgstr "+%d 種"
 
-#: systems/events.gd:659
+#: systems/events.gd:768
 msgid "%d pieces of junk left around the crate"
 msgstr "箱のまわりにガラクタが残り %d 個"
 
-#: systems/events.gd:684
+#: systems/events.gd:793
 msgid "Supply crate opened: %s"
 msgstr "補給箱を開けた：%s"
 
-#: systems/events.gd:686
+#: systems/events.gd:795
 msgid "The supply crate's beacon timed out and a drone hauled it back up. Another will come."
 msgstr "補給箱のビーコンが時間切れになり、ドローンが引き上げていった。また来るよ。"
 
-#: systems/events.gd:735
+#: systems/events.gd:850
 msgid "%d pieces grabbed at 3x"
 msgstr "3倍で %d 個ゲット"
 
-#: systems/events.gd:740
+#: systems/events.gd:855
 msgid "The surge faded. You grabbed %d pieces at triple value; they pay out when you bale."
 msgstr "ラッシュが終わった。3倍の価値で %d 個ゲット。ベールにすると支払われる。"
 
-#: systems/events.gd:740
+#: systems/events.gd:855
 msgid "The surge faded. Next time!"
 msgstr "ラッシュが終わった。また次回！"
 
-#: systems/events.gd:789
+#: systems/events.gd:904
 msgid "Every plant is drinking"
 msgstr "すべての植物が水を飲んでいる"
 
-#: systems/events.gd:799
+#: systems/events.gd:914
 msgid "The rain moves on. The ground soaked it up: %s"
 msgstr "雨が去っていく。大地が吸い込んだ：%s"
 
-#: systems/events.gd:820
+#: systems/events.gd:942
 msgid "E   fix %s's hiccup"
 msgstr "E   %s のしゃっくりを治す"
 
-#: systems/events.gd:847
+#: systems/events.gd:969
 msgid "%s is %d m away"
 msgstr "%s まで %d m"
 
-#: systems/events.gd:849
+#: systems/events.gd:971
 msgid "%s shook off its hiccups on its own. It looks embarrassed."
 msgstr "%s はひとりでしゃっくりが止まった。ちょっと恥ずかしそう。"
 
-#: systems/events.gd:863
+#: systems/events.gd:985
 msgid "%s is fixed and back to work. %s"
 msgstr "%s は修理されて仕事に戻った。%s"
 
-#: systems/events.gd:917
+#: systems/events.gd:1048
 msgid "Wildlife Visit: %s"
 msgstr "生き物がやってきた：%s"
 
-#: systems/events.gd:918
+#: systems/events.gd:1049
 msgid "E   take a photo of the %s"
 msgstr "E   %s の写真を撮る"
 
-#: systems/events.gd:959
+#: systems/events.gd:1090
 msgid "%s, %d m away"
 msgstr "%s、%d m 先"
 
-#: systems/events.gd:962
+#: systems/events.gd:1093
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "%s はどこかへ行ってしまった。どこか緑のある場所にまた現れるよ。"
 
-#: systems/events.gd:992
+#: systems/events.gd:1123
 msgid "Snap! The %s is in your Collection. %s"
 msgstr "パシャ！%s がコレクションに入った。%s"
 
-#: systems/events.gd:992
+#: systems/events.gd:1123
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "パシャ！%s のすてきな写真をもう一枚。%s"
 
-#: systems/events.gd:1043
+#: systems/events.gd:1178
 msgid "Signal %d%%"
 msgstr "シグナル %d%%"
 
-#: systems/events.gd:1047
+#: systems/events.gd:1182
 msgid "That was the signal: a stash with a rare part inside. %s"
 msgstr "あれがシグナルの正体：レアパーツが入った隠し場所。%s"
 
-#: systems/events.gd:1049
+#: systems/events.gd:1184
 msgid "The signal faded. The part is still down there; the detector will find it."
 msgstr "シグナルが消えた。パーツはまだ下にある。探知機が見つけてくれる。"
 
@@ -3459,7 +3459,7 @@ msgstr "終了"
 msgid "Close"
 msgstr "閉じる"
 
-#: tools/walk_map.gd:69 ui/hud.gd:429
+#: tools/walk_map.gd:75 ui/hud.gd:429
 msgid "%s  BASE"
 msgstr "%s  基地"
 
@@ -3563,7 +3563,7 @@ msgstr "新しい世界に種をまく"
 msgid "The Cradle has to come home first."
 msgstr "まずは Cradle号が帰ってこないと。"
 
-#: ui/ark_bridge.gd:248 ui/frontier_rockets.gd:42 ui/globe_view.gd:496
+#: ui/ark_bridge.gd:248 ui/frontier_rockets.gd:42 ui/globe_view.gd:495
 #: ui/rockets_panel.gd:88 ui/system_map.gd:745
 msgid "Launch"
 msgstr "発射"
@@ -4589,7 +4589,7 @@ msgstr "ランタンボット"
 msgid "Change Glim's looks at the Locker in the yard."
 msgstr "Glimの見た目は庭のロッカーで変えよう。"
 
-#: ui/glim_panel.gd:77
+#: ui/glim_panel.gd:77 ui/globe_view.gd:1116
 msgid "%s  close"
 msgstr "%s  閉じる"
 
@@ -4665,57 +4665,69 @@ msgstr "{@look}  星を回す     {zoom_out}{zoom_in}  ズーム"
 msgid "[k]Drag to spin   ·   Wheel to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_globe}  close"
 msgstr "[k]ドラッグで回転   ·   ホイールでズーム   ·   [/k][p]{@look}  回転     {zoom_out}{zoom_in}  ズーム     {@dpad}  発射リスト     [/p]{open_globe}  閉じる"
 
-#: ui/globe_view.gd:297 ui/globe_view.gd:432
+#: ui/globe_view.gd:297 ui/globe_view.gd:1119
 msgid "Find Lumi"
 msgstr "Lumi をさがす"
 
-#: ui/globe_view.gd:432
-msgid "[k]Drag to spin   ·   Wheel to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
-msgstr "[k]ドラッグで回転   ·   ホイールでズーム   ·   [/k][p]{@look}  回転     {zoom_out}{zoom_in}  ズーム     [/p]{open_globe}  閉じる"
-
-#: ui/globe_view.gd:493
+#: ui/globe_view.gd:492
 msgid "%d sectors away"
 msgstr "%d セクター先"
 
-#: ui/globe_view.gd:638
+#: ui/globe_view.gd:662
 msgid "%s HEXES CLEAN"
 msgstr "きれいなヘックス %s"
 
-#: ui/globe_view.gd:640
+#: ui/globe_view.gd:664
 msgid "Surveyed %s ago%s"
 msgstr "%s前に調査%s"
 
-#: ui/globe_view.gd:640
+#: ui/globe_view.gd:664
 msgid "   ·   OUTDATED"
 msgstr "   ·   古い情報"
 
-#: ui/globe_view.gd:641
+#: ui/globe_view.gd:665
 msgid "Re-survey      %s cubes"
 msgstr "再調査      %s キューブ"
 
-#: ui/globe_view.gd:652
+#: ui/globe_view.gd:685 ui/globe_view.gd:693
 msgid "%d%% clean"
 msgstr "%d%% きれい"
 
-#: ui/globe_view.gd:655
-msgid "%s of %s hexes around the bases"
-msgstr "基地のまわり %s / %s ヘックス"
+#: ui/globe_view.gd:686
+msgid "%s of %s hexes"
+msgstr "%s / %s ヘックス"
 
-#: ui/globe_view.gd:658
-msgid "How much is clean"
-msgstr "どれだけきれいになった？"
+#: ui/globe_view.gd:690
+msgid "This base"
+msgstr "この基地"
 
-#: ui/globe_view.gd:660
+#: ui/globe_view.gd:691
+msgid "%s: %d%% clean"
+msgstr "%s：%d%% きれい"
+
+#: ui/globe_view.gd:691 ui/globe_view.gd:699
 msgid "%d of %d bases clean"
 msgstr "%d / %d 基地がきれい"
 
-#: ui/globe_view.gd:740
+#: ui/globe_view.gd:694
+msgid "%s of %s hexes around the bases"
+msgstr "基地のまわり %s / %s ヘックス"
+
+#: ui/globe_view.gd:698
+msgid "How much is clean"
+msgstr "どれだけきれいになった？"
+
+#: ui/globe_view.gd:795
 msgid "of the ground around your bases is clean"
 msgstr "基地のまわりの地面がきれいになった"
 
-#: ui/globe_view.gd:742
+#: ui/globe_view.gd:797
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "の土地を取り戻した  ·  陸のヘックス %s / %s"
+
+#: ui/globe_view.gd:1118
+msgid "[k]Drag to spin   ·   Wheel to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
+msgstr "[k]ドラッグで回転   ·   ホイールでズーム   ·   [/k][p]{@look}  回転     {zoom_out}{zoom_in}  ズーム     [/p]{open_globe}  閉じる"
 
 #: ui/goals_panel.gd:231 ui/list_detail.gd:509 ui/objective_card.gd:358
 msgid "DONE"
