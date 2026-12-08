@@ -50,7 +50,7 @@ func test_goal_reason_lookup_order() -> void:
 	assert_true(Objectives.goal_reason({"id": "hub_fly_4", "type": "flag"}).contains("tallest mast"))
 	assert_true(Objectives.goal_reason({"id": "hub_wake_2", "type": "flag"}).contains("signal stronger"))  # [v7play] the prefix line; 3-6 have their own
 	assert_true(Objectives.goal_reason({"id": "hub_wake_3", "type": "flag"}).contains("Gantry Crane"))
-	assert_true(Objectives.goal_reason({"id": "hub_wake_6", "type": "flag"}).contains("Cradle can find us"))
+	assert_true(Objectives.goal_reason({"id": "hub_wake_6", "type": "flag"}).contains("six bases awake"))
 	assert_true(Objectives.goal_reason({"id": "rocket_tier_2", "type": "stat"}).contains("more bases"))
 	assert_true(Objectives.goal_reason({"id": "hub_fly_9", "type": "flag"}).contains("bases"))
 
