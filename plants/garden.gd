@@ -489,6 +489,12 @@ func _variant_of(s: int) -> int:
 
 
 func _update_inst(s: int) -> void:
+	# [regions] With auto-grow on, the globe's plants are CellVerdure's kit (one style, each region's
+	# own community, grown from these slots' counts): the sown clumps stood among it as lime discs,
+	# a second style. The slots still sow, grow and count; only their clumps are not drawn. Raised
+	# beds (a greenhouse prop, where the kit does not grow) keep theirs.
+	if sparse and AutoGrow.on() and not bed_slots.has(s):
+		return
 	var ck: Vector2i = _chunk_of(s)
 	var vi: int = _variant_of(s)  # [green] one clump per slot, not the file's whole row of variants
 	var key: String = "%d,%d|%d|%d" % [ck.x, ck.y, slot_species[s], vi]
