@@ -490,7 +490,7 @@ What changed:
   model's surfaces (`AssetLib.snapshot`), because a worker thread reading a mesh back from the
   rendering server waits for the main thread's next flush (about one read a frame): without the
   copies the same task took 14 s longer in a rendered run than the old main-thread path. Refresh after changing what the build
-  uses: `godot --headless --path . -- --fresh --orbit --record-preload --quit-after=30`. A stale
+  uses: `tools/record_preload.sh` (one list per quality preset since the Dec 8 pass below). A stale
   list is safe: a missing model just loads where it is used.
 - **The near ring's junk** fills in slices (`OrbitPlanet.refresh_junk_async`): cells materialize
   one per check, its near and far meshes are made on a worker, pieces seat 40 at a time, and the
