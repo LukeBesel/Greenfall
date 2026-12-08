@@ -20,7 +20,7 @@
   "Jingles": 0.0
  },
  "bus_of": {
-  "click": "UI",
+  "click": "UI", "focus": "UI",
   "tick": "UI",
   "buy": "Jingles",
   "fanfare": "Jingles",

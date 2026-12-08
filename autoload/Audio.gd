@@ -1043,6 +1043,10 @@ func _generate_all() -> void:
 	_generate_rocket()
 	_generate_feel()  # [first]
 	_generate_work_cues()
+	# Focus: moving over a button on the title, the profiles and the world list. The same takes
+	# as the blip under a name of its own, so data/sound.json bus_of can put it on the Interface
+	# bus: as "blip" it followed the Sound effects slider.
+	_sounds["focus"] = _sounds["blip"]
 
 
 func _generate_work_cues() -> void:
