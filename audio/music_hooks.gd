@@ -7,6 +7,7 @@ extends Node
 const STICKY_MOODS: Array[String] = ["homecoming"]
 const BASE_ENTER: float = 9.0
 const BASE_LEAVE: float = 13.0
+const HEX_STING_M: float = 30.0  # a hex coming clean farther than this from the camera plays no stinger
 
 var world: Node
 var _near_base: bool = false
@@ -23,12 +24,7 @@ func _ready() -> void:
 	EventBus.upgrade_bought.connect(_on_upgrade_bought)
 	EventBus.robot_built.connect(_on_robot_built)
 	EventBus.hex_restored.connect(_on_hex_restored)
-	EventBus.hex_cleaned.connect(func(_h: int, _p: Vector3, _b: BigNum) -> void:
-		Audio.music_activity(0.07)
-		var now: float = Time.get_ticks_msec() * 0.001
-		if now - _last_hex_sting > 6.0:
-			_last_hex_sting = now
-			Audio.music_sting("hex_clean"))
+	EventBus.hex_cleaned.connect(_on_hex_cleaned)
 	# [v6sound] A base restored: a song marked "base_restored" in data/songs.json, if there is one.
 	EventBus.cradle_district_complete.connect(_on_district_complete)
 	Audio.set_music_mood("explore")
@@ -50,6 +46,20 @@ func _on_robot_built(_n: String) -> void:
 	Audio.music_activity(0.15)
 	Audio.music_sting("robot_built")  # the reward (Reward sounds slider; silent under a song)
 	Audio.play("robot_start", 1.0, -7.0)  # the robot itself: a latch and a two-note boot chirp
+
+
+## A hex came clean. The stinger is for the ones Lumi sees: her own, and a robot's close by.
+## Every hex a crew cleaned anywhere on the planet played it (a recorded game, minutes 30-73: a
+## stinger every 23 s on average, with Lumi nowhere near most of them). The chime and the sparkles
+## of a far hex were already softer with distance (scenes/slice_orbit.gd on_hex_clean).
+func _on_hex_cleaned(_h: int, at: Vector3, _b: BigNum) -> void:
+	Audio.music_activity(0.07)
+	if Audio.listener_distance(at) > HEX_STING_M:
+		return
+	var now: float = Time.get_ticks_msec() * 0.001
+	if now - _last_hex_sting > 6.0:
+		_last_hex_sting = now
+		Audio.music_sting("hex_clean")
 
 
 func _on_hex_restored(_h: int) -> void:

@@ -327,6 +327,21 @@ func test_homecoming_mood_ends_with_the_ending() -> void:
 	assert_eq(Audio.get_music_mood(), "explore", "play goes on with the planet's own music")
 
 
+## A crew's hexes far from Lumi played the hex-clean stinger too: one every 23 s late in a game.
+func test_a_hex_cleaned_far_away_plays_no_stinger() -> void:
+	var cam := Camera3D.new()
+	add_child_autofree(cam)
+	cam.make_current()
+	var hooks := MusicHooks.new()
+	autofree(hooks)
+	Audio._sting_last.clear()
+	hooks._on_hex_cleaned(7, cam.global_position + Vector3(MusicHooks.HEX_STING_M + 20.0, 0, 0), BigNum.from_float(1.0))
+	assert_false(Audio._sting_last.has("hex_clean"), "a robot's hex out of sight: no stinger")
+	hooks._on_hex_cleaned(8, cam.global_position + Vector3(6.0, 0, 0), BigNum.from_float(1.0))
+	assert_true(Audio._sting_last.has("hex_clean"), "Lumi's own hex: the stinger")
+	Audio._sting_last.clear()
+
+
 func test_hover_spray_loop_and_duck() -> void:
 	Audio.loop("hover_spray", 0.6)
 	assert_true(Audio._loop_players.has("hover_spray"))
