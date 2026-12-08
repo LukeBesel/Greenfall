@@ -73,7 +73,7 @@ Only while the next planet is closed (`Homeward.ends_here()`); `--open-planets` 
   from a far base, else the home signal tower) -> `BloomFinale` at base 1 (six lines, not `CradleAnswers`) -> credits -> the end
   card "Verdance is home again" (`closed.card`, ui/to_be_continued.gd draws the Cradle over green hills) -> free play. No exit
   beat, no system map, no Mk V drive, no Cradle Mode / Ark Bridge / Seed Ark. Tools from closed planets cap nothing; research
-  that needs them is not listed. Checks: tests/test_verdance_ending.gd, `--walk-travel --walk-travel-ending`, `--walk-travel-end`.
+  that needs them is not listed. Checks: tests/test_one_planet_ending.gd, `--walk-travel --walk-travel-ending`, `--walk-travel-end`.
 - **Nothing points away:** systems/one_planet.gd and `closed.hide_codex / hide_research / hide_egg_where`: Codex pages, relics,
   CDs, artists and projects of closed planets are not listed or counted. The base chain gives signal (planets.json,
   story_reasons.json, the shuttle step). Check: tests/test_one_planet.gd.
