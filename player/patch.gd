@@ -37,6 +37,8 @@ var _was_in_band: bool = false
 var _prev_vel := Vector3.ZERO
 var _moving: bool = false
 var _idle_time: float = 0.0
+## [idle] Settle, attention, fidgets, drowse and waking while he stands still (player/lumi_idle.gd).
+var idle_life := LumiIdle.new()
 ## [v9intro] A cinematic is acting with Lumi (story/intro.gd): no idle fidgets, no dozing off, and
 ## the model's eyes and gaze are left to the film (they were overridden every frame).
 var cine_hold: bool = false
@@ -1211,15 +1213,13 @@ func _update_hints(delta: float) -> void:
 		prompt = ""  # auto-compactor the prompt said "Repair outpost" while E did nothing (travel walk).
 	model.look_toward(look)
 	_update_aim()
-	# Idle: after a while Patch shakes off rust flakes; much later he dozes off.
+	# Idle: he settles, looks about, now and then fidgets; much later he dozes off (player/lumi_idle.gd).
 	if model.holding:  # [v10ui] the map in his hands: the player is turning it, not away (a snore's "z" floated over the globe)
 		_idle_time = 0.0
+	_idle_time = idle_life.tick_patch(self, delta, _idle_time)  # [idle] the clock stops while he is busy
 	model.sleeping = _idle_time > 45.0
-	if _idle_time > 8.0 and fmod(_idle_time, 9.0) < delta:
-		model.shudder(0.25)
-		Vfx.burst("bits", global_position + up() * 1.0, Color(0.75, 0.4, 0.2), 0.6)
-		if _idle_time < 20.0:  # [v4calm] item 50: one soft beep per idle stretch, not every 9 s
-			Audio.play("beep", 0.9, -20.0)
+	if idle_life.started != "" and idle_life.fidget_count == 1 and _idle_time < 20.0:  # [v4calm] item 50: one soft beep per idle stretch
+		Audio.play("beep", 0.9, -20.0)
 	if model.sleeping and fmod(_idle_time, 3.0) < delta:
 		Vfx.float_text(global_position + up() * 1.8 + global_basis.x * 0.3, "z", Color(0.9, 0.9, 1.0), 0.7, 0.8)  # [v4calm] silent snore
 	# Hex under the scoop for the HUD readout.
