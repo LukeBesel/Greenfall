@@ -30,6 +30,12 @@ What that means for the work:
 - **No bugs:** a fault found in play is fixed at its cause with a check that fails before the fix. Nothing is "known flaky".
 - **Easy guidance:** at every moment a new player knows the one next thing to do and where; one card, one beam, no bursts.
 
+## Words (track G10's glossary: one name per thing in everything the player reads)
+trash (never junk) · base (never station or hub) · rocket (never shuttle) · signal tower (never relay) · workbench (never bench) ·
+robot (never bot or helper, except the name Bot Bay) · map (never globe or survey) · "pick up" as the verb, "scoop" only as the
+tool's name · upgrades: Bale Pressure, Auto Bale, Scoop Reach. WREN is a tired, kind ship's mind: short, plain, never repeats the
+card. Code names and file names stay as they are; only player text changes.
+
 ## Rules for every track
 - Work only on your own branch (named in your prompt). Push only to it. Never push to `claude/kind-wright-rhxixd`, never force-push,
   never touch another track's branch. Open no pull request unless your prompt says so (if your session's own rules make you open a
@@ -111,6 +117,9 @@ build bakes black). Look tools: `tools/art_shots.sh`, `tools/frame_stats.py`, `t
 - **A8 art-junk** (`art/junk`, from `wt/art-main`; run by a project thread, "redesign trash"): junk and litter looks, taken over
   from A2. Owns `planet/junk_looks.gd`, `data/junk_looks.json`, `art/models/junk/**`, junk/litter shaders, the looks part of
   `planet/orbit/sphere_junk_view.gd` and `planet/sites/sphere_litter.gd`, `tools/junk_lookdev.*`. A2 keeps buildings, streets, ground.
+- **A9 art-launch** (`art/launch`, from `wt/art-main`; run by a project thread, "rockets and launches"): take-off and landing as a
+  sequence. Owns `planet/sites/hub_hop.gd` camera and timing, `automation/rocket_plume.gd`, `art/shaders/rocket_plume.gdshader`,
+  launch dust and sounds' cues. A3 keeps the ship models; G2 keeps travel logic.
 - **G1 goals** (`game/goals`, from `wt/v13goals`): planting removed, cleaned land greens by itself, short goal chain. Owns `story/**`
   (not the film: `story/intro.gd`, `story/space_stage.gd`; not guidance: `story/waypoint.gd`, `story/tutorial*.gd`, see G12), `plants/**` logic, `data/objectives.json`, goals/achievements/requests/
   research data, `autoload/SaveManager.gd`, `autoload/GameState.gd`, `tools/goal_audit.gd`, `tools/walk_goals.gd`, `tools/walk_home.gd`.
@@ -199,6 +208,7 @@ build bakes black). Look tools: `tools/art_shots.sh`, `tools/frame_stats.py`, `t
 | G11 robots | game/robots | session_01RfzdfGmaHT1r9gJRVte9eq |
 | A7 art-landmarks | art/landmarks | session_01RfzdfCxHbzeveTxzj6iFQw (project thread) |
 | A8 art-junk | art/junk | session_01RfzdfE8Nbf3Wt6Cm7Rnz7N (project thread) |
+| A9 art-launch | art/launch | session_01RfzdfGfzvjPLAkVAwd5ez3 (project thread) |
 | G12 guidance | game/guide | session_01RfzdfFeWMp7xjsvowacY5d (project thread) |
 | Q1 broad bug hunt | qa/bugs | session_01RfzdfEaNHJLxxtcM55kvpB (project thread) |
 
