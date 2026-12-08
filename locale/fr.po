@@ -1621,7 +1621,7 @@ msgstr "Les améliorations demandent un établi. Retourne à la base."
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Établi réparé ! Appuie sur %s devant lui pour acheter des améliorations."
 
-#: scenes/story_preview.gd:156 ui/loading_screen.gd:170
+#: scenes/story_preview.gd:156 ui/loading_screen.gd:208
 msgid "Setting the scene"
 msgstr "Mise en place"
 
@@ -5119,13 +5119,37 @@ msgstr "Déterre des pièces et démonte de la ferraille pour en avoir."
 msgid "Need %s. %s"
 msgstr "Il te manque encore %s. %s"
 
-#: ui/loading_screen.gd:169
+#: ui/loading_screen.gd:207
 msgid "Loading"
 msgstr "Chargement"
 
-#: ui/loading_screen.gd:171
+#: ui/loading_screen.gd:209
 msgid "Warming up"
 msgstr "Préchauffage"
+
+#: ui/loading_screen.gd:407
+msgid "Seeds only grow on clean ground. Clean a hex first, then plant."
+msgstr "Les graines ne poussent que sur un sol propre. Nettoie d'abord un hexagone, puis plante."
+
+#: ui/loading_screen.gd:408
+msgid "Too heavy to lift? Upgrade Lift at the workbench."
+msgstr "Trop lourd à soulever ? Améliore la Force de levage à l'établi."
+
+#: ui/loading_screen.gd:409
+msgid "Robots from the Bot Bay keep cleaning while you explore."
+msgstr "Les robots de la Baie à robots continuent de nettoyer pendant que tu explores."
+
+#: ui/loading_screen.gd:410
+msgid "A repaired outpost pays more for your bales."
+msgstr "Un avant-poste réparé paie plus cher tes balles."
+
+#: ui/loading_screen.gd:411
+msgid "Blooming plants drop more seeds."
+msgstr "Les plantes en fleur donnent de nouvelles graines."
+
+#: ui/loading_screen.gd:412
+msgid "The game saves by itself, so you can stop whenever you like."
+msgstr "Le jeu sauvegarde tout seul : tu peux t'arrêter quand tu veux."
 
 #: ui/locker_editors.gd:11 data/currencies.json:currencies[parts].name data/hub.json:materials.metal.name
 #: data/hub.json:materials.plastic.name data/hub.json:materials.glass.name

@@ -1616,7 +1616,7 @@ msgstr ""
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr ""
 
-#: scenes/story_preview.gd:156 ui/loading_screen.gd:170
+#: scenes/story_preview.gd:156 ui/loading_screen.gd:208
 msgid "Setting the scene"
 msgstr ""
 
@@ -5097,12 +5097,36 @@ msgstr ""
 msgid "Need %s. %s"
 msgstr ""
 
-#: ui/loading_screen.gd:169
+#: ui/loading_screen.gd:207
 msgid "Loading"
 msgstr ""
 
-#: ui/loading_screen.gd:171
+#: ui/loading_screen.gd:209
 msgid "Warming up"
+msgstr ""
+
+#: ui/loading_screen.gd:407
+msgid "Seeds only grow on clean ground. Clean a hex first, then plant."
+msgstr ""
+
+#: ui/loading_screen.gd:408
+msgid "Too heavy to lift? Upgrade Lift at the workbench."
+msgstr ""
+
+#: ui/loading_screen.gd:409
+msgid "Robots from the Bot Bay keep cleaning while you explore."
+msgstr ""
+
+#: ui/loading_screen.gd:410
+msgid "A repaired outpost pays more for your bales."
+msgstr ""
+
+#: ui/loading_screen.gd:411
+msgid "Blooming plants drop more seeds."
+msgstr ""
+
+#: ui/loading_screen.gd:412
+msgid "The game saves by itself, so you can stop whenever you like."
 msgstr ""
 
 #: ui/locker_editors.gd:11 data/currencies.json:currencies[parts].name data/hub.json:materials.metal.name

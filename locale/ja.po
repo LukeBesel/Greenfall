@@ -1615,7 +1615,7 @@ msgstr "アップグレードには作業台が必要。基地に戻ろう。"
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "作業台が直った！そばで %s を押してアップグレードを買おう。"
 
-#: scenes/story_preview.gd:156 ui/loading_screen.gd:170
+#: scenes/story_preview.gd:156 ui/loading_screen.gd:208
 msgid "Setting the scene"
 msgstr "舞台を準備中"
 
@@ -5103,13 +5103,37 @@ msgstr "パーツを掘り出したり、ガラクタを分解したりすると
 msgid "Need %s. %s"
 msgstr "あと %s 必要。%s"
 
-#: ui/loading_screen.gd:169
+#: ui/loading_screen.gd:207
 msgid "Loading"
 msgstr "読み込み中"
 
-#: ui/loading_screen.gd:171
+#: ui/loading_screen.gd:209
 msgid "Warming up"
 msgstr "ウォームアップ中"
+
+#: ui/loading_screen.gd:407
+msgid "Seeds only grow on clean ground. Clean a hex first, then plant."
+msgstr "種はきれいな地面でしか育たない。まずヘックスをきれいにしてから植えよう。"
+
+#: ui/loading_screen.gd:408
+msgid "Too heavy to lift? Upgrade Lift at the workbench."
+msgstr "重くて持ち上がらない？作業台でリフト力をアップグレードしよう。"
+
+#: ui/loading_screen.gd:409
+msgid "Robots from the Bot Bay keep cleaning while you explore."
+msgstr "ボットベイのロボットは、探検中もそうじを続けてくれる。"
+
+#: ui/loading_screen.gd:410
+msgid "A repaired outpost pays more for your bales."
+msgstr "修理した前哨基地では、ベールが高く売れる。"
+
+#: ui/loading_screen.gd:411
+msgid "Blooming plants drop more seeds."
+msgstr "咲いた植物は新しい種を落とす。"
+
+#: ui/loading_screen.gd:412
+msgid "The game saves by itself, so you can stop whenever you like."
+msgstr "ゲームは自動でセーブされるから、いつやめても大丈夫。"
 
 #: ui/locker_editors.gd:11 data/currencies.json:currencies[parts].name data/hub.json:materials.metal.name
 #: data/hub.json:materials.plastic.name data/hub.json:materials.glass.name
