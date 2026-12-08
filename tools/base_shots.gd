@@ -10,27 +10,28 @@ extends RefCounted
 ## Frames: PREFIX_s<stage>_<view>_<time>.png. tools/base_shots.sh runs it inside the render lock.
 
 const TIMES: Dictionary = {"day": 0.5, "morning": 0.33, "dusk": 0.735, "night": 0.0}
-## view -> [Lumi at (site-local m), looks at (site-local m), camera distance, pitch, first stage it is taken at]
+## view -> [Lumi at (site-local m), looks at (site-local m), camera distance, pitch]
 const VIEWS: Dictionary = {
-	"wide": [Vector3(0.0, 0, 5.5), Vector3(0.0, 0, -6.5), 9.0, -0.3, 0],
-	"south": [Vector3(0.0, 0, -3.0), Vector3(0.0, 0, 9.8), 8.0, -0.28, 0],
-	"pod": [Vector3(1.6, 0, 5.4), Vector3(0.0, 0, 9.8), 4.2, -0.16, 0],
-	"bench": [Vector3(-3.6, 0, 6.6), Vector3(-8.0, 0, 7.5), 4.2, -0.16, 0],
-	"bin": [Vector3(-3.4, 0, 0.6), Vector3(-8.0, 0, 0.4), 4.6, -0.18, 0],
-	"east": [Vector3(3.2, 0, 4.0), Vector3(8.4, 0, 4.2), 5.2, -0.18, 3],
-	"botbay": [Vector3(4.4, 0, 7.4), Vector3(8.0, 0, 7.6), 3.6, -0.12, 3],
-	"locker": [Vector3(5.4, 0, 0.4), Vector3(8.5, 0, 0.2), 3.2, -0.12, 3],
-	"tower": [Vector3(5.6, 0, -4.4), Vector3(9.4, 0, -7.5), 5.0, -0.05, 4],
-	"ship": [Vector3(4.2, 0, -1.6), Vector3(0.0, 0, -6.5), 5.6, -0.18, 5],
-	"shipwide": [Vector3(-5.0, 0, 3.0), Vector3(0.0, 0, -6.5), 9.5, -0.26, 5],
+	"wide": [Vector3(2.6, 0, 3.0), Vector3(-1.0, 0, -6.5), 8.5, -0.3],
+	"south": [Vector3(-2.0, 0, -4.5), Vector3(1.0, 0, 9.8), 7.5, -0.26],
+	"pod": [Vector3(2.4, 0, 6.2), Vector3(-0.6, 0, 9.8), 3.6, -0.14],
+	"bench": [Vector3(-4.6, 0, 6.0), Vector3(-8.0, 0, 7.6), 3.0, -0.12],
+	"bin": [Vector3(-4.6, 0, 1.6), Vector3(-8.0, 0, 0.2), 3.4, -0.14],
+	"west": [Vector3(-1.5, 0, 4.0), Vector3(-8.0, 0, 4.4), 6.5, -0.2],
+	"east": [Vector3(2.4, 0, 4.0), Vector3(8.4, 0, 4.2), 5.6, -0.18],
+	"botbay": [Vector3(4.6, 0, 6.4), Vector3(8.0, 0, 7.6), 3.2, -0.1],
+	"locker": [Vector3(5.6, 0, 1.4), Vector3(8.5, 0, 0.2), 2.8, -0.1],
+	"tower": [Vector3(5.4, 0, -4.0), Vector3(9.4, 0, -7.5), 5.0, -0.02],
+	"ship": [Vector3(4.4, 0, -2.4), Vector3(0.0, 0, -6.5), 5.0, -0.16],
+	"shipwide": [Vector3(-5.0, 0, 3.0), Vector3(0.0, 0, -6.5), 9.5, -0.26],
 }
 const STAGE_VIEWS: Array = [
-	["wide", "south", "pod", "bench", "bin"],
+	["wide", "south", "pod", "bench", "bin", "west"],
 	["bench"],
-	["wide", "bench", "bin"],
+	["wide", "bench", "west"],
 	["east", "botbay", "locker", "south"],
 	["tower", "wide"],
-	["ship", "shipwide", "wide", "south", "bench", "east", "tower"],
+	["ship", "shipwide", "wide", "south", "west", "east", "tower"],
 ]
 
 
@@ -42,6 +43,9 @@ static func run_dev(so: Node) -> void:
 	var stages: PackedStringArray = DevHooks.get_s("base-shots-stages", "0,1,2,3,4,5").split(",", false)
 	var only: PackedStringArray = DevHooks.get_s("base-shots-views", "").split(",", false)
 	await DevHooks.wait_wall(DevHooks.get_f("base-shots-start", 105.0))
+	while Loader.active:  # a cold shader cache: the loading screen can still be up
+		await tree.process_frame
+	await DevHooks.wait_wall_for(6.0)
 	var w: Node = so.get("w")
 	var os_: OrbitSites = OrbitSites.of(w)
 	var top: int = 0
