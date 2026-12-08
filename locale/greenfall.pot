@@ -1656,7 +1656,7 @@ msgstr ""
 msgid "Time played"
 msgstr ""
 
-#: steam/demo_end_screen.gd:78 ui/main_menu.gd:410
+#: steam/demo_end_screen.gd:78 ui/main_menu.gd:465
 msgid "Wishlist on Steam"
 msgstr ""
 
@@ -1672,7 +1672,7 @@ msgstr ""
 msgid "Keep playing: the first district stays open, at base level %d."
 msgstr ""
 
-#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:889 ui/main_menu.gd:649
+#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:889 ui/main_menu.gd:929
 #: ui/pause_menu.gd:359
 msgid "%dh %02dm"
 msgstr ""
@@ -3421,7 +3421,7 @@ msgstr ""
 msgid "Watch the opening again"
 msgstr ""
 
-#: tools/title_walk.gd:70 ui/main_menu.gd:381 ui/profile_picker.gd:110
+#: tools/title_walk.gd:70 ui/main_menu.gd:436 ui/profile_picker.gd:110
 msgid "Continue"
 msgstr ""
 
@@ -3444,7 +3444,7 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: tools/title_walk.gd:80 ui/main_menu.gd:393 ui/profile_picker.gd:112
+#: tools/title_walk.gd:80 ui/main_menu.gd:448 ui/profile_picker.gd:112
 msgid "Play"
 msgstr ""
 
@@ -3452,12 +3452,12 @@ msgstr ""
 msgid "Erase and start"
 msgstr ""
 
-#: tools/title_walk.gd:153 ui/main_menu.gd:411 ui/main_menu.gd:775
-#: ui/pause_menu.gd:127 ui/settings_panel.gd:87 ui/settings_panel.gd:276
+#: tools/title_walk.gd:153 ui/main_menu.gd:468 ui/pause_menu.gd:127
+#: ui/settings_panel.gd:87 ui/settings_panel.gd:276
 msgid "Settings"
 msgstr ""
 
-#: tools/title_walk.gd:153 tools/walk_opening.gd:866 ui/main_menu.gd:413
+#: tools/title_walk.gd:153 tools/walk_opening.gd:866 ui/main_menu.gd:472
 #: ui/pause_menu.gd:147
 msgid "Quit"
 msgstr ""
@@ -4261,7 +4261,7 @@ msgstr ""
 msgid "Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall."
 msgstr ""
 
-#: ui/credits_roll.gd:148 ui/main_menu.gd:830
+#: ui/credits_roll.gd:148 ui/main_menu.gd:1124
 msgid "Music by Lucas"
 msgstr ""
 
@@ -5212,112 +5212,112 @@ msgstr ""
 msgid "Part of this look is still locked."
 msgstr ""
 
-#: ui/main_menu.gd:334
+#: ui/main_menu.gd:379
 msgid "One small robot. One very big cleanup."
 msgstr ""
 
-#: ui/main_menu.gd:338
+#: ui/main_menu.gd:384
 msgid "DEMO  ·  the first district"
 msgstr ""
 
-#: ui/main_menu.gd:402
+#: ui/main_menu.gd:454
 msgid "New profile"
 msgstr ""
 
-#: ui/main_menu.gd:405
+#: ui/main_menu.gd:458
 msgid "Profiles"
 msgstr ""
 
-#: ui/main_menu.gd:405
+#: ui/main_menu.gd:458
 msgid "Rename, start over, delete"
 msgstr ""
 
-#: ui/main_menu.gd:420
+#: ui/main_menu.gd:486
+msgid "{ui_accept}  select     {ui_cancel}  back"
+msgstr ""
+
+#: ui/main_menu.gd:491
 msgid "Made with Godot"
 msgstr ""
 
-#: ui/main_menu.gd:649 ui/pause_menu.gd:359
+#: ui/main_menu.gd:929 ui/pause_menu.gd:359
 msgid "%dm"
 msgstr ""
 
 #. Continue button subtitle: the planet, play time, cube count (e.g. "Verdance · 1h 05m · 3.4K cubes").
-#: ui/main_menu.gd:656 ui/profile_picker.gd:136
+#: ui/main_menu.gd:936 ui/profile_picker.gd:136
 msgid "%s cubes"
 msgstr ""
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Jan"
 msgstr ""
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Feb"
 msgstr ""
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Mar"
 msgstr ""
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Apr"
 msgstr ""
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "May"
 msgstr ""
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Jun"
 msgstr ""
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Jul"
 msgstr ""
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Aug"
 msgstr ""
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Sep"
 msgstr ""
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Oct"
 msgstr ""
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Nov"
 msgstr ""
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Dec"
 msgstr ""
 
-#: ui/main_menu.gd:775
-msgid "Credits"
-msgstr ""
-
-#: ui/main_menu.gd:801
+#: ui/main_menu.gd:1095
 msgid "CREDITS"
 msgstr ""
 
-#: ui/main_menu.gd:816 ui/profile_picker.gd:49 ui/settings_panel.gd:164
+#: ui/main_menu.gd:1110 ui/profile_picker.gd:49 ui/settings_panel.gd:164
 #: ui/settings_panel.gd:275 ui/world_picker.gd:53
 msgid "Back"
 msgstr ""
 
-#: ui/main_menu.gd:829
+#: ui/main_menu.gd:1123
 msgid ""
 "[b][color=#%s]GREENFALL[/color][/b]\n"
 "Code, procedural meshes, synthesized audio and writing are original to Greenfall.\n"
 "\n"
 msgstr ""
 
-#: ui/main_menu.gd:833
+#: ui/main_menu.gd:1127
 msgid "Third-party assets: CC0, Poly Haven (polyhaven.com)."
 msgstr ""
 
-#: ui/main_menu.gd:851
+#: ui/main_menu.gd:1145
 msgid "%s [color=#%s]by %s[/color]"
 msgstr ""
 

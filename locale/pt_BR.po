@@ -1661,7 +1661,7 @@ msgstr "Robôs construídos"
 msgid "Time played"
 msgstr "Tempo de jogo"
 
-#: steam/demo_end_screen.gd:78 ui/main_menu.gd:410
+#: steam/demo_end_screen.gd:78 ui/main_menu.gd:465
 msgid "Wishlist on Steam"
 msgstr "Adicionar à lista de desejos na Steam"
 
@@ -1677,7 +1677,7 @@ msgstr "Tela de título"
 msgid "Keep playing: the first district stays open, at base level %d."
 msgstr "Continuar jogando: o primeiro distrito continua aberto, com a base no nível %d."
 
-#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:889 ui/main_menu.gd:649
+#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:889 ui/main_menu.gd:929
 #: ui/pause_menu.gd:359
 msgid "%dh %02dm"
 msgstr "%dh %02dm"
@@ -3435,7 +3435,7 @@ msgstr "Glim ainda está escaneando. Tente de novo em instantes."
 msgid "Watch the opening again"
 msgstr "Ver o começo de novo"
 
-#: tools/title_walk.gd:70 ui/main_menu.gd:381 ui/profile_picker.gd:110
+#: tools/title_walk.gd:70 ui/main_menu.gd:436 ui/profile_picker.gd:110
 msgid "Continue"
 msgstr "Continuar"
 
@@ -3458,7 +3458,7 @@ msgstr "Excluir"
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: tools/title_walk.gd:80 ui/main_menu.gd:393 ui/profile_picker.gd:112
+#: tools/title_walk.gd:80 ui/main_menu.gd:448 ui/profile_picker.gd:112
 msgid "Play"
 msgstr "Jogar"
 
@@ -3466,12 +3466,12 @@ msgstr "Jogar"
 msgid "Erase and start"
 msgstr "Apagar e começar"
 
-#: tools/title_walk.gd:153 ui/main_menu.gd:411 ui/main_menu.gd:775
-#: ui/pause_menu.gd:127 ui/settings_panel.gd:87 ui/settings_panel.gd:276
+#: tools/title_walk.gd:153 ui/main_menu.gd:468 ui/pause_menu.gd:127
+#: ui/settings_panel.gd:87 ui/settings_panel.gd:276
 msgid "Settings"
 msgstr "Configurações"
 
-#: tools/title_walk.gd:153 tools/walk_opening.gd:866 ui/main_menu.gd:413
+#: tools/title_walk.gd:153 tools/walk_opening.gd:866 ui/main_menu.gd:472
 #: ui/pause_menu.gd:147
 msgid "Quit"
 msgstr "Sair"
@@ -4278,7 +4278,7 @@ msgstr "FEITO COM AMOR E SUCATA"
 msgid "Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall."
 msgstr "Código, malhas procedurais, música e sons sintetizados e os textos são originais de Greenfall."
 
-#: ui/credits_roll.gd:148 ui/main_menu.gd:830
+#: ui/credits_roll.gd:148 ui/main_menu.gd:1124
 msgid "Music by Lucas"
 msgstr "Música de Lucas"
 
@@ -5234,101 +5234,101 @@ msgstr "Alterações não salvas"
 msgid "Part of this look is still locked."
 msgstr "Parte deste visual ainda está bloqueada."
 
-#: ui/main_menu.gd:334
+#: ui/main_menu.gd:379
 msgid "One small robot. One very big cleanup."
 msgstr "Um robozinho. Uma faxina enorme."
 
-#: ui/main_menu.gd:338
+#: ui/main_menu.gd:384
 msgid "DEMO  ·  the first district"
 msgstr "DEMO  ·  o primeiro distrito"
 
-#: ui/main_menu.gd:402
+#: ui/main_menu.gd:454
 msgid "New profile"
 msgstr "Novo perfil"
 
-#: ui/main_menu.gd:405
+#: ui/main_menu.gd:458
 msgid "Profiles"
 msgstr "Perfis"
 
-#: ui/main_menu.gd:405
+#: ui/main_menu.gd:458
 msgid "Rename, start over, delete"
 msgstr "Renomear, recomeçar, apagar"
 
-#: ui/main_menu.gd:420
+#: ui/main_menu.gd:486
+msgid "{ui_accept}  select     {ui_cancel}  back"
+msgstr "{ui_accept}  escolher     {ui_cancel}  voltar"
+
+#: ui/main_menu.gd:491
 msgid "Made with Godot"
 msgstr "Feito com Godot"
 
-#: ui/main_menu.gd:649 ui/pause_menu.gd:359
+#: ui/main_menu.gd:929 ui/pause_menu.gd:359
 msgid "%dm"
 msgstr "%d min"
 
 #. Continue button subtitle: the planet, play time, cube count (e.g. "Verdance · 1h 05m · 3.4K cubes").
-#: ui/main_menu.gd:656 ui/profile_picker.gd:136
+#: ui/main_menu.gd:936 ui/profile_picker.gd:136
 msgid "%s cubes"
 msgstr "%s cubos"
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Jan"
 msgstr "jan."
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Feb"
 msgstr "fev."
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Mar"
 msgstr "mar."
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Apr"
 msgstr "abr."
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "May"
 msgstr "mai."
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Jun"
 msgstr "jun."
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Jul"
 msgstr "jul."
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Aug"
 msgstr "ago."
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Sep"
 msgstr "set."
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Oct"
 msgstr "out."
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Nov"
 msgstr "nov."
 
-#: ui/main_menu.gd:660
+#: ui/main_menu.gd:940
 msgid "Dec"
 msgstr "dez."
 
-#: ui/main_menu.gd:775
-msgid "Credits"
-msgstr "Créditos"
-
-#: ui/main_menu.gd:801
+#: ui/main_menu.gd:1095
 msgid "CREDITS"
 msgstr "CRÉDITOS"
 
-#: ui/main_menu.gd:816 ui/profile_picker.gd:49 ui/settings_panel.gd:164
+#: ui/main_menu.gd:1110 ui/profile_picker.gd:49 ui/settings_panel.gd:164
 #: ui/settings_panel.gd:275 ui/world_picker.gd:53
 msgid "Back"
 msgstr "Voltar"
 
-#: ui/main_menu.gd:829
+#: ui/main_menu.gd:1123
 msgid ""
 "[b][color=#%s]GREENFALL[/color][/b]\n"
 "Code, procedural meshes, synthesized audio and writing are original to Greenfall.\n"
@@ -5338,11 +5338,11 @@ msgstr ""
 "Código, malhas procedurais, áudio sintetizado e textos são originais de Greenfall.\n"
 "\n"
 
-#: ui/main_menu.gd:833
+#: ui/main_menu.gd:1127
 msgid "Third-party assets: CC0, Poly Haven (polyhaven.com)."
 msgstr "Recursos de terceiros: CC0, Poly Haven (polyhaven.com)."
 
-#: ui/main_menu.gd:851
+#: ui/main_menu.gd:1145
 msgid "%s [color=#%s]by %s[/color]"
 msgstr "%s [color=#%s]por %s[/color]"
 
@@ -16746,6 +16746,9 @@ msgstr "Aquele pórtico sucateou a frota de mineração quando o dinheiro acabou
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Um mundo de ferrugem, verde. Os velhos guindastes têm flores aos pés. As contas estão fechadas, {name}. Nós as equilibramos."
+
+#~ msgid "Credits"
+#~ msgstr "Créditos"
 
 #~ msgid "Garden Mode  [%s]"
 #~ msgstr "Modo jardim  [%s]"
