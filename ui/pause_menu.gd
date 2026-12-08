@@ -40,6 +40,8 @@ var _fade_tw: Tween
 ## [menus] Ticks (ms) of the last save this session, -1 before the first; see _saved_text().
 var _saved_ms: int = -1
 var _status_t: float = 0.0
+## [menus] The focus moved by code or by the mouse: no focus sound (as the title's list).
+var _quiet_focus: bool = false
 
 
 func _ready() -> void:
@@ -167,7 +169,7 @@ func _ready() -> void:
 	_settings.closed.connect(func() -> void:
 		_menu.visible = true
 		_fit()  # [onboard] [ui4] the key strip, and the entries' room beside it
-		_settings_btn.grab_focus())
+		_focus_quiet(_settings_btn))
 	_root.add_child(_settings)
 	_root.visible = false
 	EventBus.game_saved.connect(_on_saved)
@@ -255,11 +257,14 @@ func _button(parent: Control, text: String, cb: Callable, glyph: String = "") ->
 	b.add_theme_color_override("font_pressed_color", Color(1.0, 0.98, 0.94))
 	b.add_theme_color_override("font_hover_pressed_color", Color(1.0, 0.98, 0.94))
 	b.pressed.connect(func() -> void:
-		Audio.play("click", 1.0, -6.0)
+		UISfx.play(&"confirm")  # [menus] the interface's own quiet sounds (audio/ui_sfx.gd)
 		cb.call())
 	b.mouse_entered.connect(func() -> void:
 		if is_open and b.is_visible_in_tree() and not b.has_focus():
-			b.grab_focus())
+			_focus_quiet(b))
+	b.focus_entered.connect(func() -> void:  # [menus] a move with the arrows, the d-pad or the stick
+		if is_open and not _quiet_focus and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+			UISfx.play(&"focus"))
 	if glyph != "":
 		var g := PromptGlyph.new(glyph, 13)
 		g.tint = UITheme.MUTED
@@ -267,6 +272,15 @@ func _button(parent: Control, text: String, cb: Callable, glyph: String = "") ->
 		b.add_child(g)
 	parent.add_child(b)
 	return b
+
+
+## [menus] Moves the focus with no focus sound (the menu opening, back from Settings, the mouse).
+func _focus_quiet(b: Control) -> void:
+	if b == null or not is_instance_valid(b) or not b.is_inside_tree():
+		return
+	_quiet_focus = true
+	b.grab_focus()
+	_quiet_focus = false
 
 
 ## Puts `c` at the right end of its button, centred vertically (it grows leftwards to its size).
@@ -344,7 +358,8 @@ func open_menu() -> void:
 	_link_focus()
 	_refresh_status()
 	_fit()
-	_first.call_deferred("grab_focus")
+	UISfx.play(&"open")  # [menus]
+	_focus_quiet.call_deferred(_first)
 
 
 ## [menus] "Profile 1  ·  2h 05m  ·  Saved 1 min ago". The save's age counts from the last save
@@ -423,6 +438,8 @@ func _fit() -> void:
 
 
 func close_menu() -> void:
+	if is_open:
+		UISfx.play(&"close")  # [menus] (one sound with the Resume / Back that closed it)
 	is_open = false
 	if _settings.is_open:
 		_settings.close_panel()
@@ -467,6 +484,7 @@ func _set_mouse(catch: bool) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if is_open and not _settings.is_open and (event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel")):
+		UISfx.play(&"back")  # [menus]
 		close_menu()
 		get_viewport().set_input_as_handled()
 

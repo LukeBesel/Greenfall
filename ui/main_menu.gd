@@ -791,7 +791,7 @@ func _menu_button(text: String, cb: Callable, sub: Variant = "", primary: bool =
 		b.set_meta("sub_label", l)
 		b.set_meta("sub_variants", subs)
 	b.pressed.connect(func() -> void:
-		Audio.play("click", 1.0, -4.0)
+		UISfx.play(&"confirm")  # [menus] the interface's own quiet sounds (audio/ui_sfx.gd)
 		cb.call())
 	b.mouse_entered.connect(func() -> void:  # hover is focus: one highlighted item, mouse or pad
 		if not _leaving and b.is_visible_in_tree() and not b.has_focus() and _main.process_mode != Node.PROCESS_MODE_DISABLED:
@@ -806,8 +806,8 @@ func _menu_button(text: String, cb: Callable, sub: Variant = "", primary: bool =
 func _on_item_focus(b: Button, on: bool) -> void:
 	if b.has_meta("sub_label"):
 		(b.get_meta("sub_label") as Label).add_theme_color_override("font_color", SUB_INK_ON if on else SUB_INK)
-	if on and not _quiet_focus:
-		Audio.play("blip", 1.6, -18.0, 0.0)  # the d-pad / arrows moved it
+	if on and not _quiet_focus and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		UISfx.play(&"focus")  # the d-pad / arrows moved it ([menus] a click's focus: its confirm only)
 
 
 ## Moves the focus without the blip (start, back from a sub-screen, mouse hover).
@@ -1009,8 +1009,11 @@ func _go(fade: bool) -> void:
 	SaveManager.enabled = not (DevHooks.has("fresh") or DevHooks.has("nosave"))
 	if fade and _fade:
 		_fade.mouse_filter = Control.MOUSE_FILTER_STOP
-		var tw: Tween = create_tween().set_trans(Tween.TRANS_SINE)
-		tw.tween_property(_fade, "color:a", 1.0, 0.45)
+		# [menus] A short dip into the loader's own backdrop: the title goes straight into the
+		# loading screen, with no black frame between them.
+		_fade.color = Color(LoadingScreen.BG, _fade.color.a)
+		var tw: Tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		tw.tween_property(_fade, "color:a", 1.0, 0.25)
 		tw.tween_callback(func() -> void: Loader.goto(GAME_SCENE))  # [intro2] loading screen
 	else:
 		Loader.goto(GAME_SCENE)
@@ -1072,11 +1075,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("ui_cancel"):
 		if _credits.visible:
+			UISfx.play(&"back")  # [menus]
 			_on_sub_closed(1)
 			get_viewport().set_input_as_handled()
 		elif _list_open() and _quit_btn != null and not _quit_btn.has_focus():
 			# [menus] Back on the title's own list goes to Quit (it never quits by itself).
-			_quit_btn.grab_focus()
+			UISfx.play(&"back")
+			_focus_quiet(_quit_btn)
 			get_viewport().set_input_as_handled()
 
 
@@ -1110,7 +1115,9 @@ func _build_credits() -> void:
 	back.text = tr("Back")
 	back.custom_minimum_size = Vector2(150, 44)
 	back.size_flags_horizontal = Control.SIZE_SHRINK_END
-	back.pressed.connect(_on_sub_closed.bind(1))
+	back.pressed.connect(func() -> void:
+		UISfx.play(&"back")  # [menus]
+		_on_sub_closed(1))
 	UITheme.juice(back, 1.02)
 	vb.add_child(back)
 	_credits.set_meta("back", back)

@@ -237,7 +237,7 @@ func _launch_step(dt: float) -> void:
 		var n: int = _cd - int(floor(t - _t0))
 		_once("cd%d" % n, _t0 + (_cd - n), func() -> void:
 			Audio.play("beep", 1.0 + 0.12 * (_cd - n), -2.0)
-			Input.start_joy_vibration(0, 0.1, 0.0, 0.1))
+			Settings.rumble(0.1, 0.0, 0.1))  # [menus] the Vibration settings
 		if t >= _siren_next:
 			_siren_next = t + 1.6
 			Audio.play("siren", 1.0, -6.0, 0.0)
@@ -275,7 +275,7 @@ func _launch_step(dt: float) -> void:
 		Audio.play("thud", 0.5, 0.0)
 		Audio.play("whoosh", 0.5, -2.0)
 		_roar_next = _ig
-		Input.start_joy_vibration(0, 0.5, 0.8, 2.0)
+		Settings.rumble(0.5, 0.8, 2.0)  # [menus] the Vibration settings
 		EventBus.shake_requested.emit(0.45))
 	var tau: float = t - _lo
 	# Lift fans: full from ignition, easing off as the main engines take over after the hover.
@@ -320,7 +320,7 @@ func _launch_step(dt: float) -> void:
 		Audio.play("whoosh", 0.6, -2.0)
 		Audio.play("crunch", 0.5, -6.0)
 		_shake = maxf(_shake, 0.45)
-		Input.start_joy_vibration(0, 0.4, 0.9, 1.5))
+		Settings.rumble(0.4, 0.9, 1.5))  # [menus] the Vibration settings
 	_once("billow_off", _lo + 3.0, func() -> void:
 		if pad:
 			pad.billow(false)
@@ -412,7 +412,7 @@ func _travel() -> void:
 	if _mode == "":
 		return
 	_mode = ""
-	Input.stop_joy_vibration(0)
+	Settings.stop_rumble()  # [menus]
 	print("[rocket] travel to hub %d" % _to_hub)
 	if HomewardDirector.travel(world, _to_hub):  # [home]
 		return
@@ -675,7 +675,7 @@ func _end_cinematic() -> void:
 		_bars.clear()
 		_fade = null
 		_hint = null
-	Input.stop_joy_vibration(0)
+	Settings.stop_rumble()  # [menus]
 
 
 func _process(delta: float) -> void:

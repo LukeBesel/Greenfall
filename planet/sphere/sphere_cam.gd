@@ -116,7 +116,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var m: InputEventMouseMotion = event
 		var inv: float = -1.0 if _setting("invert_y", false) else 1.0
-		_look_pending += Vector2(m.relative.x, m.relative.y * inv) * float(_setting("mouse_sensitivity", 0.003))
+		var invx: float = -1.0 if _setting("invert_x", false) else 1.0  # [menus] Invert look X
+		_look_pending += Vector2(m.relative.x * invx, m.relative.y * inv) * float(_setting("mouse_sensitivity", 0.003))
 		_manual_t = manual_hold
 	elif InputMap.has_action("lens_view") and event.is_action_pressed("lens_view") and view == "follow":  # [orbE]
 		lens_view = not lens_view
@@ -184,7 +185,8 @@ func update_camera(delta: float) -> void:
 			_manual_t = manual_hold
 		var ss: float = float(_setting("stick_sensitivity", 1.0))
 		var inv: float = -1.0 if _setting("invert_y", false) else 1.0
-		add_yaw(-look.x * 2.6 * delta * ss)
+		var invx: float = -1.0 if _setting("invert_x", false) else 1.0  # [menus] Invert look X
+		add_yaw(-look.x * invx * 2.6 * delta * ss)
 		pitch -= look.y * 1.8 * delta * ss * inv
 	if _look_pending != Vector2.ZERO:
 		var take: Vector2 = _look_pending * clampf(delta * 18.0, 0.0, 1.0) if _setting("mouse_smoothing", false) else _look_pending
