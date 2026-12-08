@@ -9,7 +9,7 @@ extends VBoxContainer
 
 const W: float = 280.0
 const ROW_W: float = W  ## titles must fit (tests/test_qa_fixes_c.gd)
-const CYAN := Color(0.55, 0.9, 1.0)
+const CYAN := Color(1.0, 0.702, 0.259)  # [g7] amber; cyan is Lumi's
 const DIM_AFTER_S: float = 6.0
 
 var hud: Node

@@ -55,7 +55,7 @@ func _ready() -> void:
 	var hv := VBoxContainer.new()
 	hv.add_theme_constant_override("separation", 0)
 	head.add_child(hv)
-	hv.add_child(UITheme.label(tr("CAPTURE  ·  LM-1 LENS"), 11, Color(0.4, 0.75, 1.0)))
+	hv.add_child(UITheme.label(tr("CAPTURE  ·  LM-1 LENS"), 11, UITheme.MUTED))
 	var title := UITheme.label(tr("PHOTO MODE"), 22, Color.WHITE)
 	hv.add_child(title)
 	_scroll = ScrollContainer.new()

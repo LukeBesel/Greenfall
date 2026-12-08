@@ -97,7 +97,7 @@ func _rebuild(gain: int = 0) -> void:
 	var tb := VBoxContainer.new()
 	tb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(tb)
-	tb.add_child(UITheme.label(tr("THE CRADLE  ·  SEED VAULT DECK"), 11, Color(0.4, 0.75, 1.0)))
+	tb.add_child(UITheme.label(tr("THE CRADLE  ·  SEED VAULT DECK"), 11, UITheme.MUTED))
 	tb.add_child(UITheme.label(tr("ARK BRIDGE"), 30, Color.WHITE))
 	var intro := UITheme.label(tr("The vault holds seeds for every world in the system. Take what Lumi learned somewhere new; nothing here is ever undone."), 13, UITheme.MUTED)
 	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -181,7 +181,7 @@ func _world_row(i: int) -> Control:
 	hb.add_child(vb)
 	var title: String = "%s   %s" % [tr("WORLD %d") % (i + 1), str(w.get("name", "?")).to_upper()]
 	vb.add_child(UITheme.label(title, 17, Color.WHITE))
-	var wd := UITheme.label(WorldGen.describe(w), 12, Color(0.4, 0.75, 1.0))
+	var wd := UITheme.label(WorldGen.describe(w), 12, UITheme.MUTED)
 	wd.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(wd)
 	var st: Dictionary = w.get("stats", {})
@@ -231,7 +231,7 @@ func _new_world_row() -> Control:
 	if not CradleMode.unlocked():
 		vb.add_child(UITheme.label(tr("The Cradle has to come home first."), 12, UITheme.MUTED))
 		return pc
-	var dl := UITheme.label("%s  ·  %s" % [str(w["name"]), WorldGen.describe(w)], 12, Color(0.4, 0.75, 1.0))
+	var dl := UITheme.label("%s  ·  %s" % [str(w["name"]), WorldGen.describe(w)], 12, UITheme.MUTED)
 	dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(dl)
 	var mods: Array[String] = []

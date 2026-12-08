@@ -26,7 +26,7 @@ static func _col(body: Control, width: float, title: String) -> VBoxContainer:
 	vb.add_theme_constant_override("separation", 6)
 	sc.add_child(vb)
 	if title != "":
-		vb.add_child(UITheme.label(title, 12, Color(0.4, 0.75, 1.0)))
+		vb.add_child(UITheme.label(title, 12, UITheme.MUTED))
 	return vb
 
 
@@ -90,7 +90,7 @@ static func build(_panel: Node, body: Control, on_btn: Callable, rebuild: Callab
 		if cur:
 			focus = b
 	if not Tunes.held().is_empty():
-		left.add_child(UITheme.label(_t("CD CASE  ·  SCRATCHED, ONE PLAY EACH  ·  %d / %d") % [Tunes.held().size(), Tunes.case_size()], 12, Color(0.4, 0.75, 1.0)))
+		left.add_child(UITheme.label(_t("CD CASE  ·  SCRATCHED, ONE PLAY EACH  ·  %d / %d") % [Tunes.held().size(), Tunes.case_size()], 12, UITheme.MUTED))
 		for id: String in Tunes.held():
 			var sb: Button = _row(left, "%s\n%s" % [_t("Play once: %s") % _t(Tunes.title(id)), _t("by %s") % _t(Tunes.artist_name(id))], "", Color.WHITE, func() -> void:
 				if Tunes.play_scratched(id):

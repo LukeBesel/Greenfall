@@ -97,7 +97,7 @@ func _card(n: int) -> Control:
 	var title := UITheme.label(str(s["name"]).to_upper() + ("   " + tr("ACTIVE") if active else ""), 18, Color.WHITE)
 	vb.add_child(title)
 	var line := summary_text(s)
-	var l1 := UITheme.label(line[0], 13, Color(0.4, 0.75, 1.0) if not s["empty"] else UITheme.MUTED)
+	var l1 := UITheme.label(line[0], 13, UITheme.MUTED if not s["empty"] else UITheme.MUTED)
 	l1.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(l1)
 	if line[1] != "":

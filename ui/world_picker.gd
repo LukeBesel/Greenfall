@@ -90,7 +90,7 @@ func _row(i: int) -> Button:
 	var tl := UITheme.label(title, 17, Color.WHITE)
 	tl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_child(tl)
-	var wd := UITheme.label(WorldGen.describe(w), 12, Color(0.4, 0.75, 1.0))
+	var wd := UITheme.label(WorldGen.describe(w), 12, UITheme.MUTED)
 	wd.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_child(wd)
 	var sl := UITheme.label(status_line(w, i), 12, UITheme.MUTED)

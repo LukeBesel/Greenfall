@@ -8,7 +8,7 @@ const PLUM_LIGHT := Color(0.1, 0.105, 0.11, 0.78)    # raised / hovered panel
 const RUST := Color(1.0, 1.0, 1.0, 0.12)             # hairline border
 const CREAM := Color(0.9, 0.9, 0.87)                 # primary text
 const TEAL := Color(0.16, 0.17, 0.18, 0.9)           # button
-const GOLD := Color(1.0, 0.7, 0.26)                  # accent (amber)
+const GOLD := Color(1.0, 0.702, 0.259)               # accent: amber #ffb342 (docs/ART_DIRECTION.md)
 const GREEN := Color(0.62, 0.86, 0.66)               # positive numbers
 const MUTED := Color(0.58, 0.6, 0.6)                 # secondary text
 
@@ -33,7 +33,7 @@ static func box(bg: Color, border: Color = Color(0, 0, 0, 0), border_w: int = 0,
 	s.bg_color = bg
 	s.border_color = border
 	s.set_border_width_all(border_w)
-	s.set_corner_radius_all(radius)
+	s.set_corner_radius_all(mini(radius, Inst.radius()))  # [g7] one corner for every box: no round "toy" buttons or pills (docs/ART_DIRECTION.md 7)
 	s.set_content_margin_all(pad)
 	s.anti_aliasing = true
 	return s
@@ -52,16 +52,17 @@ static func get_theme() -> Theme:
 	t.set_constant("shadow_offset_x", "Label", 0)
 	t.set_constant("shadow_offset_y", "Label", 1)
 	t.set_constant("outline_size", "Label", 0)
-	t.set_stylebox("panel", "PanelContainer", box(PLUM, RUST, 1, 3, 12))
-	t.set_stylebox("panel", "Panel", box(PLUM, RUST, 1, 3, 12))
-	t.set_stylebox("normal", "Button", box(TEAL, RUST, 1, 2, 8))
-	t.set_stylebox("hover", "Button", box(PLUM_LIGHT, GOLD, 1, 2, 8))
-	t.set_stylebox("pressed", "Button", box(Color(0.2, 0.15, 0.07, 0.9), GOLD, 1, 2, 8))
-	t.set_stylebox("focus", "Button", box(Color(0, 0, 0, 0), GOLD, 1, 2, 8))
-	t.set_stylebox("disabled", "Button", box(Color(0.08, 0.085, 0.09, 0.6), Color(1, 1, 1, 0.05), 1, 2, 8))
+	# [g7] Panels and plain buttons of every screen come from the one look (ui/inst.gd).
+	t.set_stylebox("panel", "PanelContainer", Inst.panel(12))
+	t.set_stylebox("panel", "Panel", Inst.panel(12))
+	var probe := Button.new()
+	Inst.secondary(probe)
+	for st: String in ["normal", "hover", "pressed", "focus", "disabled"]:
+		t.set_stylebox(st, "Button", probe.get_theme_stylebox(st))
+	probe.free()
 	t.set_color("font_color", "Button", CREAM)
 	t.set_color("font_disabled_color", "Button", Color(0.45, 0.46, 0.46))
-	t.set_color("font_hover_color", "Button", GOLD)
+	t.set_color("font_hover_color", "Button", CREAM)
 	t.set_constant("outline_size", "Button", 0)
 	t.set_font_size("font_size", "Button", 16)
 	t.set_stylebox("background", "ProgressBar", box(Color(1, 1, 1, 0.08), Color(0, 0, 0, 0), 0, 1, 0))
@@ -132,7 +133,7 @@ static func card(title: String, width: float = 300.0, subtitle: String = "") -> 
 	body.add_theme_constant_override("separation", 6)
 	mc.add_child(body)
 	if subtitle != "":
-		body.add_child(label(subtitle.to_upper(), 11, Color(0.4, 0.75, 1.0)))
+		body.add_child(label(subtitle.to_upper(), 11, MUTED))
 	var t := label(title.to_upper(), 21, Color.WHITE)
 	t.add_theme_constant_override("outline_size", 0)
 	body.add_child(t)

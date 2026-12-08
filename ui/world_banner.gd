@@ -34,7 +34,7 @@ func _build(w: Dictionary) -> void:
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 6)
 	pc.add_child(vb)
-	var sub := UITheme.label(tr("SEED MISSION  ·  WORLD %d") % (int(w.get("index", 0)) + 1), 12, Color(0.4, 0.75, 1.0))
+	var sub := UITheme.label(tr("SEED MISSION  ·  WORLD %d") % (int(w.get("index", 0)) + 1), 12, UITheme.MUTED)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(sub)
 	var t := UITheme.label(str(w.get("name", "")).to_upper(), 40, Color.WHITE)
