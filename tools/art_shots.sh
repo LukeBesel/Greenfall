@@ -22,7 +22,7 @@ for s in $SETS; do
     play)
       DELAY=${PLAY_DELAY:-330} TIMEOUT=1500 tools/shot.sh art_tmp --orbit --no-intro --life-tour="$OUT/play" --life-tour-start=${YARD_START:-105} \
         --life-clean="4,ramp,170,-170" --life-grown \
-        --life-tour-stops="0,0,0,0.5,8;0,0,180,0.735,8;0,0,90,0.0,8;40,-30,60,0.45,9;-45,35,200,0.45,9;60,60,300,0.735,9;-70,-20,120,0.0,9;0,-260,0,0.45,10;0,-260,180,0.735,9;170,-170,0,0.45,10;170,-170,180,0.0,9;170,-170,90,0.5,9,14,-0.5" > /dev/null
+        --life-tour-stops="0,0,0,0.5,8;0,0,180,0.735,8;0,0,90,0.0,8;40,-30,60,0.45,9;-45,35,200,0.45,9;60,60,300,0.735,9;40,-30,240,0.0,9;60,60,120,0.45,10;-45,35,20,0.735,9;170,-170,0,0.45,10;170,-170,180,0.0,9;170,-170,90,0.5,9,14,-0.5" > /dev/null
       i=0; for n in yard_noon yard_dusk yard_night street_a_day street_b_day street_c_dusk street_d_night field_day field_dusk green_day green_night green_wide; do
         [ -f "$OUT/play_$i.png" ] && mv "$OUT/play_$i.png" "$OUT/play_$n.png"; i=$((i+1)); done ;;
     lake_dusk) DELAY=110 tools/shot.sh art_tmp --orbit --no-intro --no-hud --lake-view --orbit-time=0.735 > /dev/null; mv screenshots/art_tmp.png "$OUT/lake_dusk.png" ;;
