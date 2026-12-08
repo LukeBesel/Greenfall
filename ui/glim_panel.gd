@@ -21,65 +21,63 @@ func _ready() -> void:
 	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.theme = UITheme.get_theme()
 	add_child(_root)
-	var dim := ColorRect.new()
-	dim.color = Color(0.02, 0.03, 0.04, 0.45)
-	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_root.add_child(dim)
+	_root.add_child(MachineKit.backdrop())
 	var cc := CenterContainer.new()
 	cc.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.add_child(cc)
-	var pc := PanelContainer.new()
-	pc.custom_minimum_size = Vector2(860, 0)
-	pc.add_theme_stylebox_override("panel", UITheme.box(Color(0.05, 0.06, 0.07, 0.9), Color(0.45, 0.9, 1.0, 0.22), 1, 12, 20))
+	# [machines] Painted steel, lantern brass in the header; one column of upgrades, the looks
+	# live at the Locker (docs/MACHINE_SCREENS.md).
+	var pc: PanelContainer = MachineKit.panel(18)
+	pc.custom_minimum_size = Vector2(PANEL_W, 0)
 	cc.add_child(pc)
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 14)
+	vb.add_theme_constant_override("separation", 12)
 	pc.add_child(vb)
 	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 12)
 	vb.add_child(head)
-	var title: Label = UITheme.label(tr("GLIM"), 26, Color(0.62, 0.95, 1.0))
+	var title: HBoxContainer = MachineKit.header(tr("GLIM"), tr("lantern bot").capitalize(), "glim")
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(title)
-	var sub: Label = UITheme.label("  " + tr("lantern bot"), 14, UITheme.MUTED)
-	sub.size_flags_vertical = Control.SIZE_SHRINK_END
-	sub.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(sub)
-	_money = UITheme.label("", 16, UITheme.CREAM)
+	_money = MachineKit.text("", 15, MachineKit.CREAM, MachineKit.head_font())
+	_money.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(_money)
-	var body := HBoxContainer.new()
-	body.add_theme_constant_override("separation", 18)
+	var body := VBoxContainer.new()
+	body.add_theme_constant_override("separation", 10)
 	vb.add_child(body)
 	_tracks = VBoxContainer.new()
-	_tracks.add_theme_constant_override("separation", 8)
-	_tracks.custom_minimum_size = Vector2(470, 0)
+	_tracks.add_theme_constant_override("separation", 4)
+	_tracks.custom_minimum_size = Vector2(PANEL_W - 36.0, 0)
 	# [v6screens] The upgrade list scrolls on a short screen (UI scale 1.25 / 1.5) instead of
 	# running off the bottom (tools/ui_audit.gd).
 	_track_scroll = ScrollContainer.new()
 	_track_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_track_scroll.follow_focus = true
+	ExtrasCdList.style_scroll(_track_scroll)
 	_track_scroll.add_child(_tracks)
 	body.add_child(_track_scroll)
 	_panel_box = pc
 	_root.resized.connect(_fit)
-	var sep := ColorRect.new()
-	sep.color = Color(1, 1, 1, 0.07)
-	sep.custom_minimum_size = Vector2(1, 0)
-	body.add_child(sep)
 	_looks = GlimLooksEditor.new()
 	_looks.director = director
 	_looks.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_looks.visible = false  # [ui7] all cosmetics live at the Locker (yard build); it hosts GlimLooksEditor
 	body.add_child(_looks)
-	var to_locker: Label = UITheme.label(tr("Change Glim's looks at the Locker in the yard."), 15, UITheme.MUTED)
+	var foot := HBoxContainer.new()
+	foot.add_theme_constant_override("separation", 12)
+	vb.add_child(foot)
+	var to_locker: Label = MachineKit.text(tr("Change Glim's looks at the Locker in the yard."), 14, MachineKit.MUTED)
 	to_locker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	to_locker.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	body.add_child(to_locker)
-	var hint: Label = UITheme.label("", 13, UITheme.MUTED)
+	foot.add_child(to_locker)
+	var hint: Label = MachineKit.text("", 13, MachineKit.MUTED, MachineKit.head_font())
 	Settings.bind_text(hint, func() -> String: return tr("%s  close") % Settings.glyph("pause"))
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	vb.add_child(hint)
+	foot.add_child(hint)
 	_root.visible = false
 
 
+const PANEL_W: float = 660.0
 var _track_scroll: ScrollContainer
 var _panel_box: PanelContainer
 
@@ -88,9 +86,10 @@ func _fit() -> void:  # [v6screens]
 	var vs: Vector2 = _root.size
 	if vs.y <= 0.0:
 		return
-	_panel_box.custom_minimum_size.x = minf(860.0, vs.x - 24.0)
+	_panel_box.custom_minimum_size.x = minf(PANEL_W, vs.x - 24.0)
+	_tracks.custom_minimum_size.x = _panel_box.custom_minimum_size.x - 36.0
 	var want: float = _tracks.get_combined_minimum_size().y
-	_track_scroll.custom_minimum_size = Vector2(_tracks.custom_minimum_size.x, minf(want, maxf(160.0, vs.y - 190.0)))
+	_track_scroll.custom_minimum_size = Vector2(_tracks.custom_minimum_size.x, minf(want, maxf(160.0, vs.y - 200.0)))
 
 
 func open_panel() -> void:
@@ -128,7 +127,7 @@ func _rebuild() -> void:
 	for cur: String in Currencies.IDS:
 		bits.append(Currencies.have_amount_text(cur))  # [v10ui] a balance rounds down (it rounded up here)
 	_money.text = "   ".join(bits)
-	_tracks.add_child(UITheme.label(tr("UPGRADES"), 15, UITheme.MUTED))
+	_tracks.add_child(MachineKit.eyebrow(tr("UPGRADES")))
 	for t: Variant in Glim.tracks():
 		_tracks.add_child(_track_row(t as Dictionary))
 	_looks.rebuild()
@@ -144,34 +143,37 @@ func _rebuild() -> void:
 func _track_row(t: Dictionary) -> Control:
 	var id: String = str(t["id"])
 	var pc := PanelContainer.new()
-	pc.add_theme_stylebox_override("panel", UITheme.box(Color(1, 1, 1, 0.035), Color(1, 1, 1, 0.06), 1, 8, 10))
+	pc.add_theme_stylebox_override("panel", MachineKit.fill(MachineKit.STEEL_DOWN, 3, 10, MachineKit.SEAM))
 	var hb := HBoxContainer.new()
-	hb.add_theme_constant_override("separation", 12)
+	hb.add_theme_constant_override("separation", 14)
 	pc.add_child(hb)
 	var info := VBoxContainer.new()
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	info.add_theme_constant_override("separation", 2)
 	hb.add_child(info)
 	var top := HBoxContainer.new()
+	top.add_theme_constant_override("separation", 10)
 	info.add_child(top)
-	top.add_child(UITheme.label(tr(str(t.get("name", id))), 18, Color.WHITE))
-	var pips := Label.new()
+	top.add_child(MachineKit.heading(tr(str(t.get("name", id))), 19))
 	var tier: int = Glim.tier(id)
 	var mx: int = Glim.max_tier(id)
-	pips.text = "   " + "●".repeat(tier) + "○".repeat(maxi(0, mx - tier))
-	pips.add_theme_color_override("font_color", Color(0.45, 0.9, 1.0))
-	pips.add_theme_font_size_override("font_size", 14)
+	var pips := Pips.new()
+	pips.have = tier
+	pips.of = mx
 	top.add_child(pips)
-	var desc: Label = UITheme.label(tr(str(t.get("desc", ""))), 13, UITheme.MUTED)
+	var desc: Label = MachineKit.text(tr(str(t.get("desc", ""))), 14, MachineKit.MUTED)
 	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	desc.custom_minimum_size = Vector2(280, 0)
 	info.add_child(desc)
 	var b := Button.new()
-	b.custom_minimum_size = Vector2(150, 44)
+	b.custom_minimum_size = Vector2(170, 42)
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	MachineKit.quiet(b)
 	var why: String = Glim.block_reason(id)
 	if why == "Maxed":
 		b.text = tr("Maxed")
 		b.disabled = true
+		b.add_theme_color_override("font_disabled_color", MachineKit.OLIVE)
 	elif why != "":
 		var req: Dictionary = t.get("requires", {})
 		var need: String = ""
@@ -186,7 +188,8 @@ func _track_row(t: Dictionary) -> Control:
 		b.text = Currencies.cost_text(cost)
 		var ok: bool = GameState.can_afford_all(cost)
 		b.disabled = not ok
-		b.modulate = Color.WHITE if ok else Color(1, 1, 1, 0.55)
+		if not ok:
+			b.add_theme_color_override("font_disabled_color", MachineKit.RED)
 		b.pressed.connect(func() -> void:
 			if Glim.buy(id):
 				Audio.play("upgrade", 1.1, -4.0)
@@ -195,8 +198,28 @@ func _track_row(t: Dictionary) -> Control:
 				_rebuild())
 		if ok and _first == null:
 			_first = b
+			MachineKit.primary(b)  # the one amber button: the first upgrade you can buy
+			b.add_theme_font_size_override("font_size", 16)
 	hb.add_child(b)
 	return pc
+
+
+## Level pips: small painted squares, filled up to the level (no glow, no rings).
+class Pips extends Control:
+	var have: int = 0
+	var of: int = 3
+
+	func _init() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		size_flags_vertical = Control.SIZE_SHRINK_CENTER
+
+	func _ready() -> void:
+		custom_minimum_size = Vector2(maxi(of, 1) * 11.0, 8.0)
+
+	func _draw() -> void:
+		for i: int in of:
+			var r := Rect2(Vector2(i * 11.0, 0.0), Vector2(8.0, 8.0))
+			draw_rect(r, MachineKit.CREAM if i < have else Color(MachineKit.CREAM, 0.16))
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -223,7 +246,7 @@ class GlimLooksEditor extends VBoxContainer:
 		for c: Node in get_children():
 			remove_child(c)
 			c.queue_free()
-		add_child(UITheme.label(TranslationServer.translate("LOOKS"), 15, UITheme.MUTED))
+		add_child(MachineKit.eyebrow(TranslationServer.translate("LOOKS")))
 		for slot: String in Glim.SLOTS:
 			add_child(UITheme.label(TranslationServer.translate(str(SLOT_NAMES[slot])), 14, UITheme.CREAM))
 			var row := HFlowContainer.new()
@@ -256,10 +279,10 @@ class GlimLooksEditor extends VBoxContainer:
 			b.tooltip_text = hint_text
 			b.disabled = true
 		var col: Color = Color.html(str(l.get("color", "#2a3036"))) if open and l.has("color") else Color(0.16, 0.18, 0.2)
-		var border: Color = Color(0.5, 0.95, 1.0) if worn else Color(1, 1, 1, 0.12)
+		var border: Color = MachineKit.CREAM if worn else MachineKit.SEAM
 		b.add_theme_stylebox_override("normal", UITheme.box(col.darkened(0.25) if open else col, border, 2 if worn else 1, 6, 10))
-		b.add_theme_stylebox_override("hover", UITheme.box(col.darkened(0.1) if open else col.lightened(0.1), Color(0.6, 0.95, 1.0), 1, 6, 10))
-		b.add_theme_stylebox_override("focus", UITheme.box(Color(0, 0, 0, 0), Color(0.6, 0.95, 1.0), 2, 6, 10))
+		b.add_theme_stylebox_override("hover", UITheme.box(col.darkened(0.1) if open else col.lightened(0.1), Color(MachineKit.CREAM, 0.5), 1, 4, 10))
+		b.add_theme_stylebox_override("focus", UITheme.box(Color(0, 0, 0, 0), MachineKit.CREAM, 2, 4, 10))
 		b.add_theme_color_override("font_color", Color.WHITE if open else UITheme.MUTED)
 		b.pressed.connect(func() -> void:
 			if not Glim.look_unlocked(slot, id) and not Glim.buy_look(slot, id):

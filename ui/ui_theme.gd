@@ -147,64 +147,45 @@ static func hazard_strip(height: int = 7) -> TextureRect:
 
 ## A titled card. Returns [PanelContainer, VBoxContainer body].
 static func card(title: String, width: float = 300.0, subtitle: String = "") -> Array:
-	var pc := PanelContainer.new()
-	var sb := box(CARD_BG, Color(1, 1, 1, 0.08), 1, 8, 0)
-	pc.add_theme_stylebox_override("panel", sb)
+	# [machines] Painted steel (MachineKit, docs/MACHINE_SCREENS.md): no hazard stripe, no blue
+	# eyebrow, no white shouting title.
+	var pc: PanelContainer = MachineKit.panel(14)
 	pc.custom_minimum_size = Vector2(width, 0)
-	var outer := VBoxContainer.new()
-	outer.add_theme_constant_override("separation", 0)
-	pc.add_child(outer)
-	var strip := hazard_strip()
-	outer.add_child(strip)
-	var mc := MarginContainer.new()
-	for side: String in ["margin_left", "margin_right"]:
-		mc.add_theme_constant_override(side, 14)
-	mc.add_theme_constant_override("margin_top", 8)
-	mc.add_theme_constant_override("margin_bottom", 12)
-	outer.add_child(mc)
 	var body := VBoxContainer.new()
 	body.add_theme_constant_override("separation", 6)
-	mc.add_child(body)
+	pc.add_child(body)
 	if subtitle != "":
-		body.add_child(label(subtitle.to_upper(), 11, Color(0.4, 0.75, 1.0)))
-	var t := label(title.to_upper(), 21, Color.WHITE)
-	t.add_theme_constant_override("outline_size", 0)
-	body.add_child(t)
+		body.add_child(MachineKit.eyebrow(subtitle))
+	body.add_child(MachineKit.heading(title, 20))
 	return [pc, body]
 
 
-## Row: coloured icon dot, name, right-aligned value.
+## Row: small paint chip, name, right-aligned value.
 static func stat_row(col: Color, name: String, value: String = "") -> HBoxContainer:
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 10)
 	var dot := Panel.new()
-	dot.custom_minimum_size = Vector2(12, 12)
+	dot.custom_minimum_size = Vector2(4, 14)
 	dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	dot.add_theme_stylebox_override("panel", box(col, Color(0, 0, 0, 0), 0, 6, 0))
+	dot.add_theme_stylebox_override("panel", MachineKit.fill(col, 1, 0))
 	hb.add_child(dot)
-	var n := label(name, 14, CREAM)
+	var n := MachineKit.text(name, 15, MachineKit.CREAM)
 	n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hb.add_child(n)
-	var v := label(value, 14, Color.WHITE)
+	var v := MachineKit.text(value, 15, MachineKit.CREAM, MachineKit.head_font())
 	v.name = "Value"
 	hb.add_child(v)
 	return hb
 
 
+## The main button (name kept): MachineKit amber with dark ink.
 static func orange_button(b: Button) -> void:
-	b.add_theme_stylebox_override("normal", box(ORANGE, Color(0, 0, 0, 0), 0, 5, 8))
-	b.add_theme_stylebox_override("hover", box(ORANGE.lightened(0.15), Color(0, 0, 0, 0), 0, 5, 8))
-	b.add_theme_stylebox_override("pressed", box(ORANGE.darkened(0.15), Color(0, 0, 0, 0), 0, 5, 8))
-	b.add_theme_stylebox_override("disabled", box(Color(0.3, 0.3, 0.32, 0.8), Color(0, 0, 0, 0), 0, 5, 8))
-	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-	b.add_theme_color_override("font_color", Color.WHITE)
-	b.add_theme_color_override("font_hover_color", Color.WHITE)
-	b.add_theme_color_override("font_pressed_color", Color.WHITE)
+	MachineKit.primary(b)
 
 
-## Dark row box used for list entries (waypoints, destinations, crews).
+## Row box used for list entries (waypoints, destinations, crews): an inset steel field.
 static func row_box() -> StyleBoxFlat:
-	return box(Color(0.05, 0.055, 0.065, 0.9), Color(1, 1, 1, 0.06), 1, 5, 8)
+	return MachineKit.fill(MachineKit.STEEL_DOWN, 3, 8, MachineKit.SEAM)
 
 
 ## Subtle hover/focus feedback: the control grows a touch and brightens. Works inside containers

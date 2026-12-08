@@ -25,32 +25,35 @@ func _ready() -> void:
 	_root.theme = UITheme.get_theme()
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_root)
-	var pc := PanelContainer.new()
-	pc.add_theme_stylebox_override("panel", UITheme.box(Color(0.05, 0.055, 0.065, 0.92), Color(1, 1, 1, 0.1), 1, 12, 14))
+	# [machines] Painted steel, the radio's walnut in the header (docs/MACHINE_SCREENS.md).
+	var pc: PanelContainer = MachineKit.panel(14)
 	pc.anchor_left = 1.0
 	pc.anchor_right = 1.0
 	pc.anchor_top = 1.0
 	pc.anchor_bottom = 1.0
-	pc.offset_left = -340
+	pc.offset_left = -364
 	pc.offset_right = -24
-	pc.offset_top = -430
+	pc.offset_top = -470
 	pc.offset_bottom = -96
 	_root.add_child(pc)
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 8)
+	vb.add_theme_constant_override("separation", 10)
 	pc.add_child(vb)
-	_title = UITheme.label(tr("RADIO"), 13, ExtrasCdList.CD_COLOR)
-	vb.add_child(_title)
+	var head: HBoxContainer = MachineKit.header(tr("RADIO"), tr("Pick what plays while you work."), "radio")
+	vb.add_child(head)
+	_title = head.find_children("*", "Label", true, false)[0] as Label
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	sc.follow_focus = true
+	sc.add_theme_stylebox_override("panel", MachineKit.fill(MachineKit.STEEL_DOWN, 3, 4))
+	ExtrasCdList.style_scroll(sc)
 	vb.add_child(sc)
 	_list = VBoxContainer.new()
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_list.add_theme_constant_override("separation", 4)
+	_list.add_theme_constant_override("separation", 2)
 	sc.add_child(_list)
-	_hint = UITheme.label("", 11, UITheme.MUTED)
+	_hint = MachineKit.text("", 13, MachineKit.MUTED, MachineKit.head_font())
 	vb.add_child(_hint)
 	_root.visible = false
 
@@ -73,7 +76,7 @@ func open() -> void:
 	if is_open or not Tunes.radio_open():
 		return
 	is_open = true
-	_title.text = tr("GLIM'S RADIO") if Tunes.glim_built() else tr("RADIO")
+	_title.text = (tr("GLIM'S RADIO") if Tunes.glim_built() else tr("RADIO")).to_upper()
 	_hint.text = tr("%s / Esc  close") % Settings.glyph(ACTION)
 	_fill()
 	_root.visible = true
@@ -131,9 +134,18 @@ func _add(text: String, on: bool, id: String) -> Button:
 	b.text = ("▶  " if on else "") + text
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.clip_text = true
-	b.custom_minimum_size = Vector2(0, 34)
-	b.add_theme_font_size_override("font_size", 13)
-	b.add_theme_color_override("font_color", UITheme.GOLD if on else UITheme.CREAM)
+	b.custom_minimum_size = Vector2(0, 36)
+	# [machines] Plain rows; the one playing now is the cream label with dark ink.
+	var st: Array[StyleBoxFlat] = MachineKit.row_styles()
+	b.add_theme_stylebox_override("normal", st[2] if on else st[0])
+	b.add_theme_stylebox_override("hover", st[2] if on else st[1])
+	b.add_theme_stylebox_override("pressed", st[2])
+	b.add_theme_stylebox_override("focus", MachineKit.fill(Color(0, 0, 0, 0), 3, 8, Color(MachineKit.CREAM, 0.7)))
+	b.add_theme_font_override("font", MachineKit.head_font() if on else MachineKit.body_font())
+	b.add_theme_font_size_override("font_size", 16)
+	var fc: Color = MachineKit.INK if on else MachineKit.CREAM
+	for k: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+		b.add_theme_color_override(k, fc)
 	b.pressed.connect(func() -> void:
 		Audio.play("click", 1.0, -6.0)
 		Radio.play(id)
