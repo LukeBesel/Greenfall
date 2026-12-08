@@ -45,6 +45,8 @@
  },
  "_doc_sound_db_v10": "[v10snd] Measured in play (autoplay, --sound-log, loudest 400 ms of each sound + the dB it is played at): the scoop's clink sits at -34 dB; before this pass buy was at -18..-22, fanfare -23, chime -25 (up to -20), coin -27, ding -29, the score's stingers peaked at -11 dBFS, and the baler's crunch, pop, hydraulic, clunk and groan sat at -22..-24. Now the reward sounds land at about -30 (-32 with the Reward sounds slider at its start level), a little over the scoop; the machine sounds come 3-4 dB down. sting_db: the score's stingers (upgrade, level up, robot built, hex clean).",
  "sting_db": -6.0,
+ "_doc_sting_gap_s": "The shortest real time between two of the same stinger (upgrade, hex_clean, level_up, robot_built, first_sprout, motif; _default for the rest). Seven upgrades bought in a row played seven stingers on top of each other.",
+ "sting_gap_s": {"_default": 1.5, "upgrade": 0.8},
  "sound_db": {
   "scoop:blip": -80.0,
   "scoop:pop": 0.0,

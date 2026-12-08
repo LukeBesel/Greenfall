@@ -76,7 +76,7 @@ except ImportError:  # the CI runner has no numpy: --repeat (in tools/check_exit
 LIMITS = {
     "bed": {"peak": 0.99, "dc": 0.01, "sub80": 0.25, "clicks_s": 2.0, "seam": 0.05, "flutter": 0.3, "rotor": 0.12},
     "note": {"peak": 0.99, "dc": 0.02, "sub80": 0.6, "clicks_s": 4.0, "seam": 0.08, "flutter": 1.5},
-    "shot": {"peak": 0.99, "dc": 0.03, "sub80": 0.7, "clicks_s": 40.0, "seam": 1.0, "flutter": 1.0},
+    "shot": {"peak": 0.99, "dc": 0.03, "sub80": 0.3, "clicks_s": 40.0, "seam": 1.0, "flutter": 1.0},
     "animal": {"peak": 0.99, "dc": 0.02, "sub80": 0.15, "clicks_s": 10.0, "seam": 1.0, "flutter": 0.45, "b80_200": 0.45, "rotor": 0.12},
     "mix": {"peak": 0.995, "dc": 0.01, "sub80": 0.30, "clicks_s": 2.0, "seam": 1.0, "flutter": 0.5, "rotor": 0.12},
 }
@@ -87,8 +87,11 @@ LIMITS = {
 ROTOR_OK = {"fauna_frog", "mix_music"}
 # Instruments that are meant to be deep (a kick, a sub bass): only clipping / DC / clicks apply.
 # The Master bus high-pass (data/sound.json master_highpass_hz) trims what is under it.
-DEEP = {"music_kick", "music_sub", "music_bass", "music_bass_short", "music_conga_lo",
-        "sfx_crunch", "sfx_thunk", "sfx_clunk", "sfx_hydraulic", "sfx_groan", "sfx_thud", "sfx_boom", "sfx_rumble"}
+# The machine sounds (crunch, thunk, clunk, hydraulic, groan, thud) were on this list until a
+# 30-minute recording of the real mix failed the sub-80 rule in a third of its 10 s stretches:
+# the bin's clunk alone was a 56-68 Hz thump at -17 dBFS. They now carry their weight at 100-200 Hz
+# and are checked like every other one-shot.
+DEEP = {"music_kick", "music_sub", "music_bass", "music_bass_short", "music_conga_lo"}
 
 
 def read_wav(path):
