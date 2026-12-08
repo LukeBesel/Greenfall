@@ -535,9 +535,12 @@ func any_modal_open() -> bool:
 
 ## A screen is up, counting the ones any_modal_open() leaves out for the story's sake (the map,
 ## the system map, the rocket's list) and any screen that pauses the game (photo mode, the radio):
-## no key opens a second screen over it.
+## no key opens a second screen over it. Also while the opening film plays.
 func any_screen_open() -> bool:
 	if any_modal_open() or w.get_tree().paused:
+		return true
+	var film: Variant = w.get("intro")
+	if film is Intro and (film as Intro).busy():  # the opening film: Esc skips it, nothing opens over it
 		return true
 	if layers and ((layers.survey and layers.survey.is_open) or (layers.system_map and layers.system_map.is_open)):
 		return true

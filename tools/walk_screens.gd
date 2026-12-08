@@ -24,6 +24,9 @@ static func run_dev(so: SliceOrbit) -> void:
 	_w = so.w
 	_tree = _w.get_tree()
 	_table = DevHooks.has("walk-screens-table")
+	if DevHooks.has("walk-screens-film"):
+		await _film()
+		return
 	WalkHome._bind(so)
 	if not await WalkHome._wait_world():
 		print("%s FAIL: the world did not come up" % TAG)
@@ -48,6 +51,59 @@ static func run_dev(so: SliceOrbit) -> void:
 			await _combo(base, key, false)
 		for key: String in ["pause", "open_globe", "open_upgrades", "drop", "open_codex"]:
 			await _combo(base, key, true)
+	print("%s %s" % [TAG, "PASS" if _fails.is_empty() else "FAIL (%d): %s" % [_fails.size(), "; ".join(_fails)]])
+	_tree.quit(0 if _fails.is_empty() else 1)
+
+
+## --walk-screens-film (a new game with the opening film, `-- --fresh --orbit --intro --walk-screens
+## --walk-screens-film`): while the film plays, no screen key opens a screen over it or gives
+## Lumi the keys; Esc skips it, and then play is as usual.
+static func _film() -> void:
+	var it: Intro = null
+	for k: int in 2400:
+		it = _w.get("intro") as Intro if is_instance_valid(_w) else null
+		if it != null and it.running and _w.get("patch") != null and _so.layers != null and _so.layers.survey != null:
+			break
+		await _secs(0.25)
+	_check(it != null and it.running, "the opening film plays")
+	if it == null or not it.running:
+		_tree.quit(1)
+		return
+	_p = _w.get("patch") as Patch
+	await _secs(3.0)
+	for pad: bool in [false, true]:
+		for key: String in ["open_globe", "open_codex", "open_upgrades", "open_command", "photo_mode", "open_radio", "garden_mode", "toggle_goals", "interact"]:
+			if not it.running:
+				_check(false, "the film still plays before %s" % key)
+				break
+			var t0: bool = _tree.paused
+			if pad:
+				await _pad_tap(key)
+			else:
+				await _tap(key)
+			await _secs(0.4)
+			var st: String = _state()
+			var bad: bool = not _open().is_empty() or _input_on() or _so.cam.view == "command" or _tree.paused != t0
+			if bad or _table:
+				print("%s   film, %s%s: %s running=%s" % [TAG, key, " (pad)" if pad else "", st, str(it.running)])
+			_check(not bad and it.running, "film, %s%s: nothing opens over the film and Lumi has no keys (%s)" % [key, " (pad)" if pad else "", st])
+			if bad:  # shut it by hand, so the next key is judged alone
+				for n: Node in _open_nodes():
+					for m: String in ["close_screen", "close_view", "close_menu", "close_panel", "close"]:
+						if n.has_method(m):
+							n.call(m)
+							break
+				await _secs(0.5)
+				_tree.paused = t0
+				_so.set_input(false)
+				if _so.cam.view == "command":
+					_so.cam.view = "follow"
+	await _tap("pause")  # Esc skips
+	for k: int in 240:
+		if not it.busy() and _input_on():
+			break
+		await _secs(0.5)
+	_check(not it.running and _open().is_empty() and not _tree.paused and _input_on(), "Esc skips the film: no pause menu, Lumi takes the keys (%s)" % _state())
 	print("%s %s" % [TAG, "PASS" if _fails.is_empty() else "FAIL (%d): %s" % [_fails.size(), "; ".join(_fails)]])
 	_tree.quit(0 if _fails.is_empty() else 1)
 
