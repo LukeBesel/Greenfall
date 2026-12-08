@@ -70,9 +70,9 @@ func _init(px: Vector2i = Vector2i(640, 640)) -> void:
 	disc.radial_segments = 64
 	floor_mi.mesh = disc
 	var fm := StandardMaterial3D.new()
-	fm.albedo_color = Color(0.072, 0.067, 0.061)  # [machines] wet-concrete dark, warm
+	fm.albedo_color = Color(0.048, 0.045, 0.041)  # [machines] wet-concrete dark, warm
 	fm.roughness = 0.6
-	fm.metallic_specular = 0.4
+	fm.metallic_specular = 0.25
 	floor_mi.material_override = fm
 	floor_mi.position.y = -0.01
 	_vp.add_child(floor_mi)

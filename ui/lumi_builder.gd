@@ -156,13 +156,15 @@ func _build() -> void:
 	var las: Button = _foot_btn(tr("Test laser"), "X", func() -> void: _preview.demo_beam())
 	MachineKit.quiet(las)
 	tools.add_child(las)
-	var hint: Label = MachineKit.text(tr("Drag to turn  ·  Wheel to zoom"), 13, MachineKit.FAINT)
-	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	hint.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	# How to turn him: a faint line along the bottom of the preview.
+	var hint: Label = MachineKit.text(tr("Drag to turn  ·  Wheel to zoom"), 13, Color(MachineKit.MUTED, 0.75))
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hint.clip_text = true
-	tools.add_child(hint)
+	_preview.add_child(hint)
+	_preview.resized.connect(func() -> void:
+		hint.position = Vector2(0, _preview.size.y - 26)
+		hint.size = Vector2(_preview.size.x, 20))
 
 	# Right: the choices for the chosen slot, then what it gives, then the one button.
 	var rv := VBoxContainer.new()

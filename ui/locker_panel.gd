@@ -120,6 +120,7 @@ static func open_overlay(w: Node) -> CanvasLayer:
 	cl.set_meta("shut", shut)
 	var catcher := _OverlayInput.new()
 	catcher.on_close = shut
+	catcher.panel = lp
 	cl.add_child(catcher)
 	(w if w and w.is_inside_tree() else tree.root).add_child(cl)
 	tree.paused = true
@@ -135,6 +136,7 @@ static func open_overlay(w: Node) -> CanvasLayer:
 
 class _OverlayInput extends Node:
 	var on_close: Callable
+	var panel: LockerPanel
 
 	func _ready() -> void:
 		process_mode = Node.PROCESS_MODE_ALWAYS
@@ -142,6 +144,9 @@ class _OverlayInput extends Node:
 	func _unhandled_input(event: InputEvent) -> void:
 		if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause"):
 			on_close.call()
+			get_viewport().set_input_as_handled()
+		elif panel and is_instance_valid(panel) and (event.is_action_pressed("ui_tab_next") or event.is_action_pressed("ui_tab_prev")):
+			panel.step_editing(1 if event.is_action_pressed("ui_tab_next") else -1)  # [machines] LB / RB: who you dress
 			get_viewport().set_input_as_handled()
 
 
@@ -303,6 +308,19 @@ func _find_robot(rname: String) -> Robot:
 	return null
 
 
+## [machines] LB / RB: the next (or previous) tab of who you are dressing.
+func step_editing(d: int) -> void:
+	if _who_btns.is_empty():
+		return
+	var i: int = 0
+	for k: int in _who_btns.size():
+		if str(_who_btns[k].get_meta("who")) == _who:
+			i = k
+	var b: Button = _who_btns[posmod(i + d, _who_btns.size())]
+	set_editing(str(b.get_meta("who")))
+	b.grab_focus()
+
+
 ## Switches the editor to Lumi ("lumi") or a robot (its name).
 func set_editing(who: String) -> void:
 	if who == _who and _editor != null:
@@ -310,6 +328,12 @@ func set_editing(who: String) -> void:
 	_who = who
 	Audio.play("click", 1.1, -8.0)
 	_style_list()
+	# [machines] Focus on another tab would look like a second chosen tab: it follows the choice.
+	var fo: Control = get_viewport().gui_get_focus_owner() if is_inside_tree() else null
+	if fo is Button and fo in _who_btns:
+		for b: Button in _who_btns:
+			if str(b.get_meta("who")) == who:
+				b.grab_focus()
 	_show_editor()
 	editing_changed.emit(who)
 
