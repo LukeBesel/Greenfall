@@ -104,25 +104,45 @@ func _run(w: FakeWorld, watch: Array[int], max_s: float) -> Dictionary:
 	return out
 
 
+## Per level, the median over runs of the game seconds (-1 = not reached).
+func _median(runs: Array) -> Dictionary:
+	var out: Dictionary = {}
+	for lv: int in [2, 3, 4, 5]:
+		var v: Array[float] = []
+		for r: Dictionary in runs:
+			v.append(float(r[lv]) if float(r[lv]) >= 0.0 else INF)
+		v.sort()
+		var m: float = v[v.size() / 2]
+		out[lv] = m if m < INF else -1.0
+	return out
+
+
 func test_a_hex_in_a_cleaned_area_greens_step_by_step_and_a_lone_one_slower() -> void:
-	seed(20261208)
-	var w := _make()
-	var land: Array[int] = _land(w)
-	assert_gt(land.size(), 8, "enough land with soil")
-	var area: int = land[0]
-	var lone: int = land[1]
-	var f: NbField = w.field as NbField
-	var around := PackedInt32Array(land.slice(2, 8))
-	f.nb[area] = around  # six clean neighbours
-	for h: int in around:
-		_clean(w, h)
-	_clean(w, area)
-	_clean(w, lone)
-	w.hex_levels.step(1.0)
-	var r: Dictionary = _run(w, [area, lone], 3600.0)
-	var a: Dictionary = r[area]
-	var l: Dictionary = r[lone]
-	gut.p("[greenpace] test area %s  lone %s (soil %d / %d)" % [str(a), str(l), w.garden.soil_count(area), w.garden.soil_count(lone)])
+	# sowing is a dice roll per tick: one hex's times swing by a minute from run to run (and with
+	# anything else that draws from the global generator), so the pace is the median of five worlds
+	var runs_a: Array = []
+	var runs_l: Array = []
+	for sd: int in [20261208, 7, 1234, 99, 4242]:
+		seed(sd)
+		var w := _make()
+		var land: Array[int] = _land(w)
+		assert_gt(land.size(), 8, "enough land with soil")
+		var area: int = land[0]
+		var lone: int = land[1]
+		var f: NbField = w.field as NbField
+		var around := PackedInt32Array(land.slice(2, 8))
+		f.nb[area] = around  # six clean neighbours
+		for h: int in around:
+			_clean(w, h)
+		_clean(w, area)
+		_clean(w, lone)
+		w.hex_levels.step(1.0)
+		var r: Dictionary = _run(w, [area, lone], 3600.0)
+		runs_a.append(r[area])
+		runs_l.append(r[lone])
+	var a: Dictionary = _median(runs_a)
+	var l: Dictionary = _median(runs_l)
+	gut.p("[greenpace] test area %s  lone %s (medians of %d)" % [str(a), str(l), runs_a.size()])
 	assert_between(float(a[2]), 30.0, 150.0, "Grassy within a minute or two")
 	assert_between(float(a[3]), 150.0, 390.0, "Blooming in a few minutes")
 	assert_between(float(a[4]), 330.0, 660.0, "Lush some minutes later")
