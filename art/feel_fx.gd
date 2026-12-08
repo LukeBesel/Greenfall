@@ -60,11 +60,11 @@ func _process(_delta: float) -> void:
 # --- Bale press ----------------------------------------------------------------------------
 
 ## The ram stroke lands (called from Patch at the crunch). [fx] Weight, not rubber: one low thunk,
-## the body is driven down into its own spring and comes back (PatchModel.squash), a small shake
-## and a little dust off the ground under him. (It was an elastic squash-and-stretch of the model.)
+## the body is driven down into its own spring and comes back (PatchModel.squash) and a little
+## dust lifts. No camera shake: 89 of them in 30 minutes of play was twitch, not weight (game/calm's count).
+## Was: a little dust off the ground under him. (It was an elastic squash-and-stretch of the model.)
 static func bale_press(p: Patch) -> void:
 	Audio.play("thunk", 1.0, -4.0)
-	EventBus.shake_requested.emit(0.09)
 	if Settings.reduced_motion or p.model == null:
 		return
 	p.model.squash(0.45)
@@ -87,7 +87,6 @@ static func hex_done(center: Vector3, radius: float, bonus: BigNum) -> void:
 static func bale_sold(at: Vector3, up: Vector3, value: BigNum, perfect: bool) -> void:
 	Vfx.float_text(at + up * 0.3, "+" + Settings.fmt(value), FxPalette.PAY if not perfect else FxPalette.MARK, 0.55, 0.8)
 	Vfx.burst("dust", at - up * 0.3, FxPalette.dust(0.45), 0.6)
-	EventBus.shake_requested.emit(0.04)
 
 
 ## The fresh bale leaves the hatch squashed and springs to shape.

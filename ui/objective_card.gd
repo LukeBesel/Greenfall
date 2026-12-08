@@ -15,7 +15,9 @@ extends PanelContainer
 
 const W: float = 300.0
 const PIC: float = 56.0
-const ACCENT := Color(0.55, 0.9, 1.0)
+## [guide] Amber is "your next step" (docs/ART_DIRECTION.md section 4: the goal card's mark; cyan is
+## Lumi's only): the picture, the pips and the bar were cyan, and so was the card's border.
+const ACCENT := Color("#ffb342")
 const WHY := Color(0.78, 0.8, 0.79)
 const HINT := Color(1.0, 0.82, 0.45)  # [v3clear] a situation hint (amber)
 const WHY_S: float = 8.0
@@ -60,7 +62,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	custom_minimum_size = Vector2(W, 0)
 	size_flags_horizontal = Control.SIZE_SHRINK_END
-	var sb := UITheme.box(Color(0.025, 0.035, 0.045, 0.72), Color(0.55, 0.9, 1.0, 0.24), 1, 12, 0)
+	var sb := UITheme.box(Color(0.025, 0.035, 0.045, 0.72), UITheme.RUST, 1, 12, 0)  # [guide] a hairline border, no colour
 	sb.content_margin_left = 12
 	sb.content_margin_right = 12
 	sb.content_margin_top = 10

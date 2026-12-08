@@ -10,7 +10,17 @@ extends Node3D
 ## glowing ring with a pulse running out from it, all oriented to the local up (OrbitUp), so it
 ## stands straight on the round planet; the trail follows the globe's ground.
 
-const COLOR := Color(0.74, 0.48, 1.0)
+## [fx] docs/ART_DIRECTION.md section 4 and 8: the ONE guide is amber (your next step), thin and
+## soft, and fades as Lumi comes near; rings are painted light. It was violet arrows under a white
+## additive shaft 70 m tall with a white-hot core (near invisible on a bright sky by day, a hard
+## cone across the town at night) and a glowing ring with a pulse running out of it. Now the beam,
+## ring and arrows are one amber, drawn over the scene (blend_mix) so they read by day and night:
+## a slim shaft with no core that thins out upward and fades within BEAM_FADE_FAR_M of Lumi, and a
+## thin flat ring with a faint slow pulse.
+const COLOR := FxPalette.MARK
+const BEAM_FADE_NEAR_M: float = 8.0
+const BEAM_FADE_FAR_M: float = 30.0
+const BEAM_NEAR_ALPHA: float = 0.15
 ## [art1] Owner 26 Nov ("fix frequency and stuff of those indicators"): the trail was seven solid
 ## 1.1 m arrowheads 2.2 m apart, flowing at 1.4 m/s under a 0.35 Hz flicker, with a ring pulse every
 ## 1.8 s: busy, and toy-like on the ground. Now four slim chevrons 3.2 m apart that drift at 0.8 m/s,
@@ -31,8 +41,8 @@ const TRAIL_CLIMB_M: float = 1.6
 const TRAIL_PITCH_DEG: float = 35.0
 const NEAR_M: float = 3.0
 ## [v1guide] The sky beam: tall enough to read from across the yard and over junk heaps.
-const BEAM_H: float = 70.0
-const BEAM_W: float = 1.6
+const BEAM_H: float = 28.0  # [fx] over the roofs' eaves, not into the sky (70)
+const BEAM_W: float = 0.9   # [fx] the soft falloff takes most of it (1.6 with a hard core)
 const RING_R: float = 2.4
 ## [onboard2] Off-screen target: a small arrow on the screen edge, inside this thin band (px) that
 ## the HUD keeps free (no text, nothing else lives there).
@@ -41,7 +51,7 @@ const EDGE_INSET: float = 14.0
 const SHADER_CODE: String = """
 shader_type spatial;
 render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
-uniform vec4 tint : source_color = vec4(0.74, 0.48, 1.0, 1.0);
+uniform vec4 tint : source_color = vec4(1.0, 0.7, 0.26, 1.0);
 uniform float alpha = 1.0;
 uniform float energy = 1.8;
 uniform bool beam = false;
@@ -53,16 +63,12 @@ void fragment() {
 	if (beam) {
 		float across = 1.0 - abs(UV.x - 0.5) * 2.0;
 		float up = 1.0 - UV.y;  // 0 at the top, 1 at the foot
-		float soft = pow(across, 2.2) * (0.25 + 0.75 * pow(up, 1.6));
-		float core = pow(across, 14.0) * (0.35 + 0.65 * up);
-		a = soft * 0.6 + core * 0.9;
-		col = mix(col, vec3(1.0, 0.92, 1.0) * energy, core * 0.6);
+		a = pow(across, 3.0) * pow(up, 1.3) * 0.62;
 	} else if (disc) {
 		float r = length(UV - vec2(0.5)) * 2.0;  // 0 centre, 1 edge
-		float band = exp(-pow((r - 0.78) / 0.05, 2.0));
-		float inner = smoothstep(0.78, 0.0, r) * 0.12;
-		float wave = exp(-pow((r - pulse) / 0.04, 2.0)) * (1.0 - pulse) * 0.9;
-		a = band + inner + wave * step(r, 1.0);
+		float band = exp(-pow((r - 0.78) / 0.028, 2.0)) * 0.8;
+		float wave = exp(-pow((r - pulse) / 0.03, 2.0)) * (1.0 - pulse) * 0.3;
+		a = band + wave * step(r, 0.78);
 	} else {
 		a = COLOR.a;
 	}
@@ -90,6 +96,102 @@ static var _shader_mix: Shader  # [qafix]
 var _mat_trail: ShaderMaterial  # [qafix]
 var _trail_alpha: float = 1.0  # [v10guide] fades out when the target is close and on screen
 
+## [guide] One guide at a time (docs/ART_DIRECTION.md section 4: "a second beam is a fault"). Every
+## Waypoint in the tree is listed here; the card's own (the child of Objectives) is the lead, any
+## other (a far base's landmark beam) waits while the lead has a place to show.
+static var _all: Array[Waypoint] = []
+## [guide] The place the beam draws at. It follows `_target` only after the new place has been asked
+## for MOVE_HOLD_S without a break (the step's target flips for a moment as a bale is pressed, sold
+## or a chest fills: the beam jumped bin, hex, bin inside two seconds), and it moves by fading out
+## where it stands and in at the new place: it slid across the yard as a streak when the two were
+## under 30 m apart and popped at full strength when they were not.
+const MOVE_HOLD_S: float = 0.6
+const MOVE_SAME_M: float = 1.5
+var _shown: Variant = null
+var _ask: Variant = null
+var _ask_t: float = 0.0
+var _lead_cache: int = -1  # 1 the card's beam, 0 another
+
+
+func _enter_tree() -> void:
+	if not _all.has(self):
+		_all.append(self)
+
+
+func _exit_tree() -> void:
+	_all.erase(self)
+
+
+## [guide] The card's beam (Objectives owns it); any other Waypoint yields to it.
+func is_lead() -> bool:
+	if _lead_cache < 0:
+		_lead_cache = 1 if get_parent() is Objectives else 0
+	return _lead_cache == 1
+
+
+## [guide] True while this beam has a place it wants to draw at (shown or about to be).
+func wants() -> bool:
+	return _target is Vector3
+
+
+## [guide] True while another Waypoint goes first: the lead's whenever it has a place; among the
+## others, the one that came into the tree first.
+func yields() -> bool:
+	for w: Waypoint in _all:
+		if w == self or not is_instance_valid(w) or not w.is_inside_tree() or not w.wants():
+			continue
+		if w.is_lead() and not is_lead():
+			return true
+		if w.is_lead() == is_lead() and _all.find(w) < _all.find(self):
+			return true
+	return false
+
+
+## [guide] How strongly the beam draws now, 0..1 (tools/clarity_log.gd counts the guides on screen).
+func shown_alpha() -> float:
+	return _alpha if visible else 0.0
+
+
+## [guide] Where the beam draws now, or null.
+func shown_pos() -> Variant:
+	return _shown if shown_alpha() > 0.0 else null
+
+
+## [guide] Every Waypoint drawing now (alpha over `over`).
+static func showing(over: float = 0.2) -> Array[Waypoint]:
+	var out: Array[Waypoint] = []
+	for w: Waypoint in _all:
+		if is_instance_valid(w) and w.is_inside_tree() and w.shown_alpha() > over:
+			out.append(w)
+	return out
+
+
+## [guide] Steps the shown place toward the asked one: at once when nothing shows, else after
+## MOVE_HOLD_S of the same ask. Returns true while the beam should draw at `_shown`.
+func _settle(delta: float) -> bool:
+	var want: Variant = _target
+	if _same_place(want, _ask):
+		_ask_t += delta
+	else:
+		_ask = want
+		_ask_t = 0.0
+	if _same_place(want, _shown):
+		if want is Vector3:
+			_shown = want  # small moves (the open-ground spot re-checked) follow at once
+		return _shown is Vector3
+	if _shown == null or _alpha <= 0.0:
+		if _ask_t >= (MOVE_HOLD_S if _shown is Vector3 else 0.0):
+			_shown = want
+			_pos = Vector3.ZERO
+		return _shown is Vector3 and _same_place(want, _shown)
+	return _ask_t < MOVE_HOLD_S  # keep drawing at the old place until the new one has held; then fade out
+
+
+static func _same_place(a: Variant, b: Variant) -> bool:
+	if a is Vector3 and b is Vector3:
+		return (a as Vector3).distance_to(b) < MOVE_SAME_M
+	return a == null and b == null
+
 
 func _ready() -> void:
 	top_level = true
@@ -108,7 +210,8 @@ func _ready() -> void:
 	_mat_trail.shader = _shader_mix
 	_mat_trail.set_shader_parameter("energy", 1.0)
 	_mat_beam = ShaderMaterial.new()
-	_mat_beam.shader = _shader
+	_mat_beam.shader = _shader_mix  # [fx] drawn over the scene: an additive shaft vanished on a bright sky
+	_mat_beam.set_shader_parameter("energy", 1.0)
 	_mat_beam.set_shader_parameter("beam", true)
 	_beam = MeshInstance3D.new()
 	var q := QuadMesh.new()
@@ -121,9 +224,9 @@ func _ready() -> void:
 	add_child(_beam)
 	# [v1guide] A wide flat ring on the ground (a disc drawn as a glowing band + an outward pulse).
 	_mat_disc = ShaderMaterial.new()
-	_mat_disc.shader = _shader
+	_mat_disc.shader = _shader_mix  # [fx] a painted ring, not a glow
 	_mat_disc.set_shader_parameter("disc", true)
-	_mat_disc.set_shader_parameter("energy", 2.2)
+	_mat_disc.set_shader_parameter("energy", 1.0)
 	_ring = MeshInstance3D.new()
 	var pm := PlaneMesh.new()
 	pm.size = Vector2(RING_R * 2.0 / 0.78, RING_R * 2.0 / 0.78)
@@ -179,22 +282,24 @@ func _process(delta: float) -> void:
 	var p: Patch = world.get("patch") as Patch if world else null
 	var hud_on: bool = world != null and (world.get("hud") == null or (world.hud as CanvasLayer).visible)
 	var modal: bool = world != null and world.has_method("any_modal_open") and bool(world.call("any_modal_open"))
-	var has: bool = _target is Vector3 and p != null and hud_on and not modal
+	var has: bool = _settle(delta) and p != null and hud_on and not modal and not yields()
 	var orb: Variant = world.get("orbit") if world else null  # [v7look] seen from Command height the
 	if orb is SliceOrbit and (orb as SliceOrbit).cam != null and (orb as SliceOrbit).cam.view == "command":
 		has = false  # beam lies flat as a long white streak across the map
 	if has:
-		has = OrbitUp.ground_dist(p.global_position, _target as Vector3) > NEAR_M  # [v1guide] along the ground (globe too)
+		has = OrbitUp.ground_dist(p.global_position, _shown as Vector3) > NEAR_M  # [v1guide] along the ground (globe too)
 	_alpha = move_toward(_alpha, 1.0 if has else 0.0, delta * (2.0 if has else 3.0))
 	visible = _alpha > 0.0
-	if not visible or not (_target is Vector3) or p == null:
+	if not visible or not (_shown is Vector3) or p == null:
 		arrow.visible = false
 		return
-	var goal: Vector3 = _target
-	_pos = goal if _pos.distance_to(goal) > 30.0 or _pos == Vector3.ZERO else _pos.lerp(goal, clampf(delta * 6.0, 0.0, 1.0))
+	var goal: Vector3 = _shown
+	# [guide] within MOVE_SAME_M the beam follows its spot; a new place is reached by a fade (_settle), never a slide
+	_pos = goal if _pos == Vector3.ZERO or _pos.distance_to(goal) > MOVE_SAME_M * 2.0 else _pos.lerp(goal, clampf(delta * 6.0, 0.0, 1.0))
 	var pulse: float = 1.0 - PULSE_DEPTH + PULSE_DEPTH * sin(_t * PULSE_RATE)
 	_mat.set_shader_parameter("alpha", _alpha * pulse)
-	_mat_beam.set_shader_parameter("alpha", _alpha * pulse)
+	var lumi_m: float = OrbitUp.ground_dist(p.global_position, _pos)
+	_mat_beam.set_shader_parameter("alpha", _alpha * pulse * lerpf(BEAM_NEAR_ALPHA, 1.0, smoothstep(BEAM_FADE_NEAR_M, BEAM_FADE_FAR_M, lumi_m)))
 	_mat_disc.set_shader_parameter("alpha", _alpha)
 	_mat_disc.set_shader_parameter("pulse", 0.4 if Settings.reduced_motion else fmod(_t * RING_PULSE_HZ, 1.0))
 	_mat_trail.set_shader_parameter("alpha", _alpha * pulse)  # [qafix]
