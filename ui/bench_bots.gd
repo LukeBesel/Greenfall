@@ -272,9 +272,9 @@ class TierPlate extends VBoxContainer:
 		portrait.show_robot(type_id, tier, false, RobotDesign.parts(type_id) if design.has("parts") else {}, str(design.get("glow", "")))
 
 	## Too short a screen even for the least picture: the now -> next line says it, no scrolling.
+	## The plate hides whole (no empty gap left in the detail); the portrait's stage goes with it.
 	func _squeeze() -> void:
-		if portrait != null and is_instance_valid(portrait):
-			portrait.visible = false
+		visible = false
 
 
 ## Spots as small painted slots: a filled cream plate with two closed happy eyes for a robot

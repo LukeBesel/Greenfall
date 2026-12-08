@@ -178,3 +178,27 @@ func test_short_screen_takes_height_off_the_picture() -> void:
 	assert_eq(p.custom_minimum_size.y, RobotPortrait.MIN_H)
 	assert_true(p.squeezed)
 	assert_signal_emitted(p, "squeeze")
+
+
+func test_tier_plate_gives_up_the_picture_when_too_short() -> void:
+	var sc := ScrollContainer.new()
+	add_child_autofree(sc)
+	sc.size = Vector2(400, 200)
+	var v := VBoxContainer.new()
+	sc.add_child(v)
+	var gap := Control.new()
+	gap.custom_minimum_size = Vector2(0, 260)
+	v.add_child(gap)
+	var tp := BenchBots.TierPlate.new()
+	tp.type_id = "scoopie"
+	tp.tier = 1
+	v.add_child(tp)
+	await wait_process_frames(12)
+	assert_false(tp.visible, "no room even at the least: the plate hides")
+	assert_eq(_viewports(sc), 0, "and its viewport goes")
+	var p: RobotPortrait = RobotPortrait.take()  # the next plate gets it back
+	p.set_px(Vector2(120, 100))
+	assert_true(p.visible)
+	assert_false(p.squeezed)
+	if not p.is_inside_tree():
+		p.free()
