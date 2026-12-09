@@ -176,11 +176,31 @@ static func audit(p: SitePrefab, terrain: SphereTerrain, only: Node = null) -> D
 		floor_h[idx] = fh
 		q.transform = Transform3D(SphereGrid.frame(up), g + up * (fh + BOX_Y))
 		var ok: bool = true
-		for hit: Dictionary in space.intersect_shape(q, 16):
+		var hits: Array[Dictionary] = space.intersect_shape(q, 16)
+		for hit: Dictionary in hits:
 			var co: Object = hit.get("collider")
 			if co is Node and own.is_ancestor_of(co as Node):
 				ok = false
 				break
+		if _dbg != null:
+			_dbg["cells"] = int(_dbg.get("cells", 0)) + 1
+			_dbg["blocked"] = int(_dbg.get("blocked", 0)) + (0 if ok else 1)
+			_dbg["full16"] = int(_dbg.get("full16", 0)) + (1 if hits.size() >= 16 else 0)
+			_dbg["floor"] = int(_dbg.get("floor", 0)) + (1 if fh > 0.0 else 0)
+			_dbg["g_sum"] = float(_dbg.get("g_sum", 0.0)) + g.length()
+			if not ok:
+				var c3: Node = hits[0].get("collider") as Node
+				for hh: Dictionary in hits:
+					if hh.get("collider") is Node and own.is_ancestor_of(hh.get("collider") as Node):
+						c3 = hh.get("collider")
+						break
+				var rel: String = "/".join(str(own.get_path_to(c3)).split("/").slice(0, 4))
+				_dbg["own:" + rel] = int(_dbg.get("own:" + rel, 0)) + 1
+			for hit: Dictionary in hits:
+				var c2: Object = hit.get("collider")
+				if not (c2 is Node and own.is_ancestor_of(c2 as Node)):
+					var nm2: String = str((c2 as Node).get_path()).right(60) if c2 is Node else "(no node)"
+					_dbg["other:" + nm2] = int(_dbg.get("other:" + nm2, 0)) + 1
 		state[idx] = 1 if ok else 2
 		return ok
 	var start_l: Vector3 = p.anchor_local("rocket_pad") * Vector3(4.5, 0, 3.0)
@@ -350,6 +370,7 @@ static func nearest_free(p: SitePrefab, terrain: SphereTerrain, local: Vector3, 
 ## after `us` microseconds of work instead (SiteManager sets ~4 ms), so a new hub's reach audit
 ## is spread over a short "constructing" moment instead of a 0.5-0.7 s hitch. Unset (tools,
 ## tests) it runs straight through, as before.
+static var _dbg: Variant = null  # --settle-log: what the flood's queries met (a Dictionary while on)
 static var _tree: SceneTree
 static var _play_us: int = 0
 static var _since: int = 0

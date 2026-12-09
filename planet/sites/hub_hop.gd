@@ -375,9 +375,85 @@ func park(xf: Transform3D, tier: int = 1) -> ShipModel:
 	return s
 
 
+# --- The parked rocket is solid [v15qa] ----------------------------------------------------------
+## QA V15: the parked rocket was meshes only, so Lumi walked into its engines and through its
+## hull on every pad. Parked, it carries one static body (PROP) made of the triangles of its
+## solid parts; it goes when the rocket is hidden or takes off. Triangles further than
+## SOLID_REACH_M from the ship's middle are left out: Lumi steps out 5.4 m from the pad's middle
+## after a flight, and the biggest ship's wing tips reach past that.
+const SOLID_NAME: String = "ShipSolid"
+const SOLID_REACH_M: float = 4.6
+static var _solid_shapes: Dictionary = {}  # tier -> ConcavePolygonShape3D (built once a tier)
+
+
+static func solid_shape(s: ShipModel) -> ConcavePolygonShape3D:
+	if _solid_shapes.has(s.tier):
+		return _solid_shapes[s.tier]
+	var faces := PackedVector3Array()
+	var inv: Transform3D = s.global_transform.affine_inverse() if s.is_inside_tree() else Transform3D.IDENTITY
+	for n: Node in s.find_children("*", "MeshInstance3D", true, false):
+		var mi: MeshInstance3D = n
+		if mi.mesh == null or mi.get_aabb().get_longest_axis_size() < 0.6:
+			continue  # (lamps, marks, bolts)
+		var mat: Material = mi.get_active_material(0)
+		if mat is BaseMaterial3D and ((mat as BaseMaterial3D).transparency == BaseMaterial3D.TRANSPARENCY_ALPHA or (mat as BaseMaterial3D).blend_mode != BaseMaterial3D.BLEND_MODE_MIX):
+			continue  # (glows, plumes, banners' light)
+		var xf: Transform3D = inv * mi.global_transform if s.is_inside_tree() else _xf_to(s, mi)
+		var f: PackedVector3Array = mi.mesh.get_faces()
+		for i: int in range(0, f.size() - 2, 3):
+			var a: Vector3 = xf * f[i]
+			var b: Vector3 = xf * f[i + 1]
+			var c: Vector3 = xf * f[i + 2]
+			if maxf(a.x * a.x + a.z * a.z, maxf(b.x * b.x + b.z * b.z, c.x * c.x + c.z * c.z)) > SOLID_REACH_M * SOLID_REACH_M:
+				continue
+			faces.append(a)
+			faces.append(b)
+			faces.append(c)
+	var shape := ConcavePolygonShape3D.new()
+	shape.set_faces(faces)
+	_solid_shapes[s.tier] = shape
+	return shape
+
+
+static func _xf_to(root: Node3D, n: Node3D) -> Transform3D:
+	var xf: Transform3D = n.transform
+	var p: Node = n.get_parent()
+	while p != null and p != root and p is Node3D:
+		xf = (p as Node3D).transform * xf
+		p = p.get_parent()
+	return xf
+
+
+## Turns the ship's body on or off. Returns true when this call turned it on.
+static func set_solid(s: ShipModel, on: bool) -> bool:
+	if s == null or not is_instance_valid(s):
+		return false
+	var body: StaticBody3D = s.get_node_or_null(SOLID_NAME) as StaticBody3D
+	if not on:
+		if body:
+			(body.get_child(0) as CollisionShape3D).disabled = true
+		return false
+	if body == null:
+		body = StaticBody3D.new()
+		body.name = SOLID_NAME
+		body.collision_layer = PhysLayers.PROP
+		body.collision_mask = 0
+		var cs := CollisionShape3D.new()
+		cs.shape = solid_shape(s)
+		cs.disabled = true
+		body.add_child(cs)
+		s.add_child(body)
+	var cs2: CollisionShape3D = body.get_child(0)
+	if not cs2.disabled:
+		return false
+	cs2.disabled = false
+	return true
+
+
 ## [v2map] The ship for a flight: the parked one if there is one, else a new one.
 func _take_parked() -> ShipModel:
 	var s: ShipModel = parked()
+	set_solid(s, false)  # [v15qa] in the air it is not a wall
 	if s == null:
 		s = ShipModel.new()
 		add_child(s)
