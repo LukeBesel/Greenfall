@@ -219,7 +219,12 @@ func _surface(f: HexField, x: float, z: float) -> float:
 		# terrain, and the line drawn on the terrain was hidden under them ("Clean the glowing hex"
 		# and nothing to see at the first base: G12's frames, 9 Dec). Static things only, up to CLIMB_M.
 		if is_inside_tree() and get_world_3d() != null:
-			var q := PhysicsRayQueryParameters3D.create(g + d * CLIMB_M, g - d * 0.05)
+			# from above Lumi's own feet too: the yard's pad can stand higher over the terrain than CLIMB_M
+			var lumi: Node3D = world.get("patch") as Node3D if world else null
+			var top: float = maxf(g.length() + CLIMB_M, (lumi.global_position.length() + 1.0) if lumi else 0.0)
+			var q := PhysicsRayQueryParameters3D.create(d * top, g - d * 0.05)
+			if lumi is CollisionObject3D:
+				q.exclude = [(lumi as CollisionObject3D).get_rid()]
 			q.collide_with_areas = false
 			var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(q)
 			if not hit.is_empty() and hit["collider"] is StaticBody3D:

@@ -43,7 +43,7 @@ const TRAIL_PITCH_DEG: float = 35.0
 const NEAR_M: float = 3.0
 ## [v1guide] The sky beam: tall enough to read from across the yard and over junk heaps.
 const BEAM_H: float = 28.0  # [fx] over the roofs' eaves, not into the sky (70)
-const BEAM_W: float = 0.9   # [fx] the soft falloff takes most of it (1.6 with a hard core)
+const BEAM_W: float = 1.3   # [fx] the soft falloff takes most of it (1.6 with a hard core)
 const RING_R: float = 2.4
 ## [onboard2] Off-screen target: a small arrow on the screen edge, inside this thin band (px) that
 ## the HUD keeps free (no text, nothing else lives there).
@@ -65,7 +65,7 @@ void fragment() {
 		float across = 1.0 - abs(UV.x - 0.5) * 2.0;
 		float up = 1.0 - UV.y;  // 0 at the top, 1 at the foot
 		// a soft shaft with a denser middle, strongest at the foot: it must read on a bright sky
-		a = (pow(across, 2.0) * 0.5 + pow(across, 7.0) * 0.5) * (0.25 + 0.75 * pow(up, 0.9)) * 0.9;
+		a = (pow(across, 2.0) * 0.5 + pow(across, 7.0) * 0.5) * (0.55 + 0.45 * pow(up, 0.9)) * 0.95;
 	} else if (disc) {
 		float r = length(UV - vec2(0.5)) * 2.0;  // 0 centre, 1 edge
 		float band = exp(-pow((r - 0.78) / 0.028, 2.0)) * 0.8;
