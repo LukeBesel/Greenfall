@@ -6,6 +6,11 @@ One sheet per resolution and interface scale, every screen of the round game and
 set on 8 Dec before the fixes and the new look. `style_a.jpg` / `style_b.jpg` are the two looks
 proposed on 8 Dec; B was chosen for screens, A's glass chips for the in-play HUD.
 
+`batch5_*.jpg` (9 Dec): the screens this track still owns (workbench, Locker, Codex, Glim, documents, photo
+panel, system map card) plus the HUD, pause, settings and end card as the other tracks made them, on the
+integrator's batch 5 with the art overhaul. The six sheets above are from 8 Dec, before that merge: their HUD,
+title, pause and settings pictures show this track's earlier versions, which were dropped.
+
 Rendered here with software GL at the Low preset: they show layout, text and colour, not what a
 Mac GPU draws.
 
