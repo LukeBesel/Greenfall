@@ -260,6 +260,12 @@ job_walk_stations() {
 	run walk_stations -- --fresh --orbit --no-intro --hop-skip --walk-stations --time-scale=4 --quit-after=6000 --save-dir=check_exit_stations_$$
 }
 
+job_walk_treasures() {
+	# [treasures] Lucas (Dec 8): collectibles to find and keep, and CDs found at the bases that unlock
+	# songs to play at will: a treasure and a hidden CD found with real keys, two reloads (tools/walk_treasures.gd).
+	run walk_treasures -- --fresh --orbit --no-intro --walk-treasures --save-dir=check_exit_treasures_$$
+}
+
 job_quit15() {
 	run quit15 -- --fresh --quit-after=15
 }

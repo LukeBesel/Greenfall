@@ -197,6 +197,9 @@ func test_intact_cds_only_on_their_home_planet() -> void:
 				break
 			assert_eq(Tunes.home(id), planet, "%s turned up on %s" % [id, planet])
 			CdFinds.take(id)
+		for id: String in Tunes.cds_left(planet):  # [treasures] the rest lie hidden at this world's bases (one each)
+			assert_gt(Treasures.cd_site(planet, id), -1, "%s left in %s's rubble" % [id, planet])
+			Tunes.grant(id, true)
 		assert_true(Tunes.cds_left(planet).is_empty(), "all of %s's CDs found there" % planet)
 	assert_eq(Tunes.found().size(), Tunes.songs().size(), "every song unlocked for good")
 

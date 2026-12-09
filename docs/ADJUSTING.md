@@ -528,3 +528,41 @@ look the same on Forward+ and Compatibility. The planet seen from space is
 `art/shaders/space_planet.gdshader` (its trash mottle, haze and sea) with its air in
 `art/shaders/space_atmosphere.gdshader`. On the planet the film darkens the picture a little and
 dusts the sky (`SkyDirector.film_dust`), easing back to the game's own look over the hand-off.
+
+## Treasures and hidden CDs (treasures)
+
+Each world has one person's things to find, next to the silly curiosities (`data/eggs.json`). They live in
+`data/treasures.json` under `planets.<id>`:
+- `owner`
+- `set` (the letter that opens once the set is whole: `title`, `body`, `done`)
+- `cd_sites`
+- `treasures[]`
+
+Each treasure has these fields:
+- `id`
+- `site`: the base it lies at.
+- `kind`: the model, built in `story/treasure_props.gd`.
+- `reveal`: `clean` hides it under the trash until its hex is cleaned; `open` lies in the open.
+- `max_m` (optional): how far from the pad it may lie.
+- `name`, `note` (written on paper on the shelf) and `hint` (shown while it is missing).
+
+Notes follow the story voice in docs/STORY.md: one real person, plain words. Top-level knobs:
+- `glint_m`: how near Lumi must be for the amber glint.
+- `use_m`: the E range.
+- `min_spawn_m`: the distance kept from the pad.
+
+A spot is chosen on the first visit to a base and saved in `flags.treasure_spots`, so it never moves. On worlds
+whose bases have no name in the data, the spot also keeps the town name Lumi saw there, for the shelf.
+
+`cd_sites` lists bases that each hide one CD. They take the world's CD songs that have a file, in song order, skipping the
+first CD by the pad. Every further song stays a rubble drop (`planet/cd_finds.gd` skips only the hidden ones). A new MP3
+therefore lands at a base while a site is free, and in the rubble after that.
+
+The shelf is `ui/treasure_shelf.gd`, the first tab of Pause > Keepsakes, shown from the first find. Look at it without the
+globe (rendered, about 20 s):
+```
+res://tools/treasure_preview.tscn -- --out=/abs/prefix --found=2 [--planets=rime] [--select=mitten]
+```
+In the game, `--treasure-at=ID --treasure-use=S` puts Lumi by a find and presses E at S s. ID is like `tin_rocket` or
+`cd:clean_sweep`. Add `--orbit-hop=SITE` or `--orbit-planet=ochre` for finds elsewhere. Checks: `tests/test_treasures.gd`
+and the real-input walk `--walk-treasures` (in tools/check_exit.sh).

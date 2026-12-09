@@ -557,9 +557,10 @@ static func shuffle_pool() -> Array[String]:
 	return available() if bool(cfg().get("shuffle_all", false)) else found()
 
 
-## The radio is open: the first CD is found (and there is a song to pick).
+## The radio is open: the first CD is found, or any CD ([treasures] one hidden at a base, found
+## before the first: its line names the radio key), and there is a song to pick.
 static func radio_open() -> bool:
-	return DevHooks.has("glim-music") or (first_cd_found() and not found().is_empty())
+	return DevHooks.has("glim-music") or ((first_cd_found() or not (st()["found"] as Array).is_empty()) and not found().is_empty())
 
 
 ## Lumi picks up the first CD: the song joins the collection and plays at once (once, then the

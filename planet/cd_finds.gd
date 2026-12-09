@@ -76,6 +76,8 @@ static func candidates(planet: String, hub: int) -> Array[String]:
 	var out: Array[String] = []
 	var pend: Dictionary = pending()
 	for id: String in Tunes.cds_left(planet):
+		if Treasures.cd_hidden(planet, id):  # [treasures] it lies hidden at a base: found there, not in the rubble
+			continue
 		var p: Variant = pend.get(id)
 		if p is Dictionary and int((p as Dictionary).get("hub", -1)) == hub and str((p as Dictionary).get("planet", "")) == planet:
 			continue
