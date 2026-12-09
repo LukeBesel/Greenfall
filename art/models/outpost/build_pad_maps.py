@@ -342,9 +342,15 @@ c = Canvas()  # yellow: the three touchdown feet, arrows into the bin bay
 for k in range(3):
 	a = -math.pi / 2 + k * 2 * math.pi / 3
 	c.ring(cx0 + math.cos(a) * 1.75, cz0 + math.sin(a) * 1.75, 0.34, 0.08)
-for az in (0.3, 2.0):
-	c.poly([(-4.5, az - 0.32), (-5.25, az), (-4.5, az + 0.32), (-4.5, az + 0.12), (-3.6, az + 0.12), (-3.6, az - 0.12), (-4.5, az - 0.12)])
 yellow = c.get() * deck
+
+# [art-bases] The two arrows into the bin bay are old floor paint, not a guide: two thirds the size
+# they were (they were larger than the guide's own markers beside them), the dull hazard yellow of
+# the kerb, and worn about half away (their own layer: the touchdown rings keep their paint).
+c = Canvas()
+for az in (0.3, 2.0):
+	c.poly([(-4.75, az - 0.21), (-5.25, az), (-4.75, az + 0.21), (-4.75, az + 0.08), (-4.15, az + 0.08), (-4.15, az - 0.08), (-4.75, az - 0.08)])
+arrows = c.get() * deck
 
 c = Canvas()  # hazard bands: the bin bay on three sides, and the quay's edge all the way round
 BAY = (-9.9, -3.5, -5.7, 4.2)
@@ -367,6 +373,7 @@ if GENERIC:
 	c.rect(-PAD["ramp_half"], -e1 - 0.02, PAD["ramp_half"], -e0 + 0.02, 0)
 	white *= 0.0
 	yellow *= 0.0
+	arrows *= 0.0
 hazard = c.get() * deck
 stripe = (np.mod((X + Z) * 2.2, 1.0) < 0.5).astype(np.float32)
 
@@ -376,6 +383,7 @@ mark_keep = (1.0 - sm(0.36, 0.58, mark_wear * 0.8 + (vnoise(160, 160, 515) - 0.5
 mark_keep *= 0.7 + 0.3 * n_speck  # paint sits on the high grains only
 white *= mark_keep
 yellow *= mark_keep
+arrows *= mark_keep * sm(0.3, 0.62, n_mid * 0.6 + n_fine * 0.4 + 0.12)
 hazard *= mark_keep * (0.75 + 0.25 * n_mid)
 
 # ---------------------------------------------------------------- scorch, oil, rust, dirt and moss
@@ -433,6 +441,7 @@ alb = lay(alb, col(0.27, 0.265, 0.25) * (0.9 + 0.2 * n_fine[..., None]), patch *
 alb = lay(alb, alb * 0.8 + 0.2 * col(0.45, 0.44, 0.41), bleach * deck)
 alb = lay(alb, col(0.66, 0.65, 0.6) * (0.85 + 0.3 * n_fine[..., None]), white * 0.92)
 alb = lay(alb, col(0.74, 0.52, 0.09) * (0.85 + 0.3 * n_fine[..., None]), yellow * 0.92)
+alb = lay(alb, col(0.56, 0.45, 0.14) * (0.85 + 0.3 * n_fine[..., None]), arrows * 0.8)
 haz_col = np.where(stripe[..., None] > 0.5, col(0.74, 0.52, 0.09), col(0.11, 0.11, 0.115))
 alb = lay(alb, haz_col * (0.85 + 0.3 * n_fine[..., None]), hazard * 0.92)
 
@@ -491,7 +500,7 @@ alb = np.maximum(alb, 0.07)  # nothing on the quay is pure black: night frames c
 # ---------------------------------------------------------------- height -> normal, occlusion, roughness, metal
 h = np.zeros((N, N), np.float32)
 h += (n_speck - 0.5) * 0.0016 + (n_fine - 0.5) * 0.003
-h += (white + yellow + hazard) * 0.0005
+h += (white + yellow + arrows + hazard) * 0.0005
 h += patch * 0.002
 h -= seam * 0.004
 h -= crack * 0.01 + crack_soft * 0.003
@@ -531,7 +540,7 @@ def lay1(base, v, mask):
 
 rough = 0.8 + 0.12 * (n_fine - 0.5) + 0.1 * (n_speck - 0.5) - 0.12 * sm(0.3, 0.8, traffic)
 metal = np.zeros((N, N), np.float32)
-rough = lay1(rough, 0.7, np.clip(white + yellow + hazard, 0, 1))
+rough = lay1(rough, 0.7, np.clip(white + yellow + arrows + hazard, 0, 1))
 rough = lay1(rough, 0.55 + 0.25 * rust_n[..., 0], np.clip(plate + tray, 0, 1))
 metal = lay1(metal, 0.75 * (1.0 - rust_n[..., 0]), np.clip(plate + tray * (1.0 - slot), 0, 1))
 rough = lay1(rough, 0.5, ramp)

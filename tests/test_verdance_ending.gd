@@ -51,3 +51,18 @@ func test_seen_reads_the_save_flag() -> void:
 		GameState.flags.erase(VerdanceEnding.FLAG)
 	else:
 		GameState.flags[VerdanceEnding.FLAG] = had
+
+
+func test_it_holds_other_story_beats_off_and_never_starts_over_one() -> void:
+	var w := Node.new()
+	add_child_autofree(w)
+	BloomFinale.playing = true
+	assert_true(VerdanceEnding.other_story_busy(w), "busy while the ark finale's flag is up")
+	assert_null(VerdanceEnding.play(w), "it does not start over another story scene")
+	BloomFinale.playing = false
+	assert_false(VerdanceEnding.other_story_busy(w))
+	var cc := Node.new()
+	cc.name = "CoreCharge"
+	cc.set_script(load("res://tests/support/busy_stub.gd"))
+	w.add_child(cc)
+	assert_true(VerdanceEnding.other_story_busy(w), "busy while a memory scene plays")

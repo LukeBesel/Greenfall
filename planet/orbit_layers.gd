@@ -193,9 +193,12 @@ static func hub_named(pid: String, site: int, has_rocket: bool) -> bool:
 	return HubPlan.is_home(pid, site) or HubPlan.woken(site) or HubPlan.seen(site) or has_rocket
 
 
-## [v10ui] The first clean hex: one line that points at the map (once per save).
+## [v10ui] One line that points at the map (once per save). At the second clean hex, not the
+## first: the first one already brings "Hex clean!" and WREN's next step in the same second.
 func _map_hint(_hex: int, _pos: Vector3, _bonus: BigNum) -> void:
 	if bool(GameState.flags.get("map_hint", false)) or bool(GameState.flags.get("map_seen", false)):
+		return
+	if int(GameState.stats.get("hexes_cleaned", 0)) < 2:
 		return
 	GameState.flags["map_hint"] = true
 	EventBus.toast.emit(Tutorial.glyphs(tr("Press  {open_globe}  to see how much of the planet is clean")), "info")

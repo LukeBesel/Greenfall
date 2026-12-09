@@ -210,6 +210,10 @@ plain words a child can read. Rules for every string, in English and in every tr
   The drafts still hold the second word in older strings (de Schrott, Hex/Feld, Signalturm; fr
   ferraille, ballot, tour de signal; zh 六边形, 储物舱, 磅秤; ja ガラクタ, マス): bring a string over
   when it is touched.
+- **Japanese address.** WREN calls Lumi きみ in the lines rewritten since 8 Dec; older lines and the
+  ending film's use あなた (about half of each in ja.po). A reviewer should settle one.
+- **Merging two branches' translations.** On a `locale/*.po` conflict run `python3 tools/l10n_union.py`
+  (our side, plus every translation only their side has), then the extractor.
 - **Rewording English.** Put `old ==> new` lines in a table and run `python3 tools/reword.py TABLE`
   (whole string literals only, in *.gd, *.tscn and data/*.json), then `tools/extract_strings.py`
   and fill the six languages as in "Filling a content drop". The old translations stay at the end

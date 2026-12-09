@@ -220,10 +220,17 @@ static func _bumpers() -> void:
 	var t0: int = int(_p.tool)
 	await _pad_button(JOY_BUTTON_RIGHT_SHOULDER, 0.1)
 	await _secs(0.3)
-	_check(int(_p.tool) != t0 and is_equal_approx(cam.distance, d0), "RB tapped: the next tool (%d -> %d), the camera stays (%.2f)" % [t0, int(_p.tool), cam.distance])
+	if AutoGrow.on():  # planting is gone (owner item 117): the scoop is the only tool, so the bumpers are the camera's zoom keys
+		_check(int(_p.tool) == t0 and cam.distance < d0 - 0.05, "RB tapped: the scoop is the only tool and stays (%d -> %d), the camera comes one step closer (%.2f -> %.2f)" % [t0, int(_p.tool), d0, cam.distance])
+	else:
+		_check(int(_p.tool) != t0 and is_equal_approx(cam.distance, d0), "RB tapped: the next tool (%d -> %d), the camera stays (%.2f)" % [t0, int(_p.tool), cam.distance])
 	await _pad_button(JOY_BUTTON_LEFT_SHOULDER, 0.1)
 	await _secs(0.3)
 	_check(int(_p.tool) == t0, "LB tapped: back to the first tool")
+	if AutoGrow.on():
+		_check(absf(cam.distance - d0) < 0.2, "LB tapped: the camera steps back out (%.2f, was %.2f)" % [cam.distance, d0])
+		cam.distance = d0
+		await _secs(0.2)
 	await _pad_button(JOY_BUTTON_RIGHT_SHOULDER, 1.2)
 	await _secs(0.3)
 	_check(cam.distance < d0 - 0.3 and int(_p.tool) == t0, "RB held: the camera comes closer, the tool stays (%.2f -> %.2f, tool %d)" % [d0, cam.distance, int(_p.tool)])
