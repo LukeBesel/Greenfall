@@ -2129,8 +2129,8 @@ msgid "Carry your bale to the scale by the bin."
 msgstr "ベールをゴミ箱のそばのはかりへ運ぼう。"
 
 #: story/objectives.gd:1755 ui/list_detail.gd:832
-msgid "Dig them up, or find them in trash."
-msgstr "掘り出すか、ゴミの中から見つけよう。"
+msgid "Dig up parts, or find them in trash."
+msgstr "パーツを掘り出すか、ゴミの中から見つけよう。"
 
 #: story/objectives.gd:1764
 msgid "The rocket waits on the pad. Home is first on its list."
@@ -16889,6 +16889,9 @@ msgstr "あのガントリーは、お金が尽きたとき採掘船団をスク
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いている。帳簿は閉じたわ、{name}。私たちで収支を合わせた。"
+
+#~ msgid "Dig them up, or find them in trash."
+#~ msgstr "掘り出すか、ゴミの中から見つけよう。"
 
 #~ msgid "Every %s in the fleet."
 #~ msgstr "フリートの全%s。"

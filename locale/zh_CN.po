@@ -2129,8 +2129,8 @@ msgid "Carry your bale to the scale by the bin."
 msgstr "把捆包搬到垃圾桶旁边的秤上。"
 
 #: story/objectives.gd:1755 ui/list_detail.gd:832
-msgid "Dig them up, or find them in trash."
-msgstr "挖出来，或者在垃圾里找到。"
+msgid "Dig up parts, or find them in trash."
+msgstr "挖出零件，或者在垃圾里找。"
 
 #: story/objectives.gd:1764
 msgid "The rocket waits on the pad. Home is first on its list."
@@ -16889,6 +16889,9 @@ msgstr "资金耗尽时，那座龙门吊把采矿船队拆成了废铁。方舟
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了，{name}。我们把它平了。"
+
+#~ msgid "Dig them up, or find them in trash."
+#~ msgstr "挖出来，或者在垃圾里找到。"
 
 #~ msgid "Every %s in the fleet."
 #~ msgstr "机队中的每台%s。"

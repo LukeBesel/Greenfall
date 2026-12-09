@@ -2132,8 +2132,8 @@ msgid "Carry your bale to the scale by the bin."
 msgstr "[Çàŕŕý ýôûŕ bàļé ţô ţĥé šçàļé bý ţĥé bîñ. ~~~~~~~~~~~]"
 
 #: story/objectives.gd:1755 ui/list_detail.gd:832
-msgid "Dig them up, or find them in trash."
-msgstr "[Ðîĝ ţĥém ûþ, ôŕ ƒîñð ţĥém îñ ţŕàšĥ. ~~~~~~~~~]"
+msgid "Dig up parts, or find them in trash."
+msgstr "[Ðîĝ ûþ þàŕţš, ôŕ ƒîñð ţĥém îñ ţŕàšĥ. ~~~~~~~~~~]"
 
 #: story/objectives.gd:1764
 msgid "The rocket waits on the pad. Home is first on its list."

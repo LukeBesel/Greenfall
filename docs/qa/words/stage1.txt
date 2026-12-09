@@ -14,7 +14,7 @@ Somewhere under the junk. ==> Somewhere under the trash.
 %s spotted a Settler Fragment glinting in the junk: +%d parts. ==> %s found a Settler Fragment in the trash: +%d parts.
 Find the little lantern bot in the junk ==> Find the small lantern robot in the trash
 Junk removed ==> Trash removed
-Dig up parts and salvage junk to get them. ==> Dig them up, or find them in trash.
+Dig up parts and salvage junk to get them. ==> Dig up parts, or find them in trash.
 Buried under the junk. Clean the ground and see what surfaces. ==> Buried under the trash. Clean the ground to find it.
 Supply Drop! A crate landed %s of you. Clear the junk around it. ==> A supply crate landed %s of you. Clear the trash around it.
 Clear the junk around the crate ==> Clear the trash around the crate

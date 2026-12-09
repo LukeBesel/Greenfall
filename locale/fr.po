@@ -2135,8 +2135,8 @@ msgid "Carry your bale to the scale by the bin."
 msgstr "Porte ton ballot à la balance, près de la poubelle."
 
 #: story/objectives.gd:1755 ui/list_detail.gd:832
-msgid "Dig them up, or find them in trash."
-msgstr "Déterre-les, ou trouve-les dans les déchets."
+msgid "Dig up parts, or find them in trash."
+msgstr "Déterre des pièces, ou trouves-en dans les déchets."
 
 #: story/objectives.gd:1764
 msgid "The rocket waits on the pad. Home is first on its list."
@@ -16906,6 +16906,9 @@ msgstr "Ce portique a mis à la casse la flotte minière quand l'argent a manqu�
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Un monde de rouille, vert. Les vieilles grues ont des fleurs à leurs pieds. Les comptes sont clos, {name}. Nous les avons équilibrés."
+
+#~ msgid "Dig them up, or find them in trash."
+#~ msgstr "Déterre-les, ou trouve-les dans les déchets."
 
 #~ msgid "Every %s in the fleet."
 #~ msgstr "Chaque %s de la flotte."

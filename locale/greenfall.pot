@@ -2121,7 +2121,7 @@ msgid "Carry your bale to the scale by the bin."
 msgstr ""
 
 #: story/objectives.gd:1755 ui/list_detail.gd:832
-msgid "Dig them up, or find them in trash."
+msgid "Dig up parts, or find them in trash."
 msgstr ""
 
 #: story/objectives.gd:1764

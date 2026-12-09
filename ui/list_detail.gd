@@ -829,7 +829,7 @@ static func short_text(price: Dictionary) -> String:
 		if need > have + 0.001:
 			miss.append(TranslationServer.translate("%s more %s") % [Currencies.missing_text(cid, need), Currencies.display_name(cid).to_lower()])
 			if how == "":
-				how = TranslationServer.translate("Pick up trash to earn them.") if cid == "cubes" else TranslationServer.translate("Dig them up, or find them in trash.")
+				how = TranslationServer.translate("Pick up trash to earn them.") if cid == "cubes" else TranslationServer.translate("Dig up parts, or find them in trash.")
 	if miss.is_empty():
 		return ""
 	return TranslationServer.translate("Need %s. %s") % [", ".join(miss), how]  # [v5text] no English "and"
