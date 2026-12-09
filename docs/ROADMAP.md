@@ -52,8 +52,11 @@ Track A4 (light, sky, water, regrowth; branch `art/light`): state, numbers and o
   path. The lane is 1.4 m wide in a field of 0.7 pieces per m2, the ground itself does not change (the effects track's trail
   mask is not on main), and the starter chest (12) is full after 5.7 m of lane. Options sent to the main session (wider swath
   at the same volume per second; a bigger chest at equal income); nothing in pace data was changed.
-- **Open:** the first-frame proposal from the bases track (start spot, heading, first camera: the film's `end_spot` /
-  `end_face` in data/intro_shots.json decide it today).
+- **First frame, judged, kept as it is:** rendered today's first frame (the film's hand-off: `end_spot` / `end_face` in
+  data/intro_shots.json) beside the bases track's proposal ((2.8, 7.4) heading west, 5.5 m back, pitch -0.22): board
+  `docs/qa/g9_first_frame.jpg`. Today's already has pod, workbench and bin in view, with the workbench and its beam dead ahead of
+  Lumi and near; the proposal shows the whole pod but puts the workbench small and half behind it, off his line. The first
+  frame's job is the one next step, so it stays. (Rendered on main, not on the bases branch's yard.)
 
 ### Track G9 feel (branch `game/feel`), stage 1, 8 Dec
 Measured, then tuned; table and knobs in docs/ADJUSTING.md "How he starts, stops and turns, and what the camera does".
