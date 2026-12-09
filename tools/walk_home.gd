@@ -423,7 +423,9 @@ static func _goto(id: String) -> bool:
 	ob.changed.emit(idx)
 	await tree.create_timer(0.8).timeout
 	for k: int in 240:  # the card draws (and fades in) on its own refresh: wait for it, not a time
-		if _card()[0] != "" and (ob.target_hex >= 0 or not bool(ob.current().get("hex", false))):
+		# ...and not while it still holds the step before with its "DONE" flash (a finished step's
+		# card stays up for a moment: read then, the walk saw the old step's title).
+		if _card()[0] != "" and _card()[3] != "DONE" and (ob.target_hex >= 0 or not bool(ob.current().get("hex", false))):
 			break
 		await tree.create_timer(0.25).timeout
 	return true
@@ -911,10 +913,14 @@ static func _part_base2() -> void:
 	var hub: Hub = w.get("hub") as Hub
 	if not await _goto("base2"):
 		return
-	_set_money(1500.0, 100.0)
+	# 50 Parts short of base 2's price, whatever the price is (data/hub.json: 80 since the Haul Bug's step stands right before it).
+	var b2: Dictionary = (w.get("hub") as Hub).level_def(2).get("cost", {})
+	_set_money(float(b2.get("cubes", 1500.0)), float(b2.get("parts", 80.0)) - 50.0)
 	await tree.create_timer(0.6).timeout
 	var c: Array[String] = _card()
-	_check(c[0] == "Base to level 2" and "50" in c[2], "base2: the card says how many Parts are missing (%s)" % str(c))
+	# The card's chips read have / need. (The check asked for "50" and passed on the "150" of "100 / 150".)
+	var chip: String = "parts %d / %d" % [int(float(b2.get("parts", 80.0)) - 50.0), int(float(b2.get("parts", 80.0)))]
+	_check(c[0] == "Base to level 2" and chip in c[2], "base2: the card says the Parts in hand and the Parts needed, '%s' (%s)" % [chip, str(c)])
 	await _shot("base2_start")
 	await _reload("base2 short of Parts", func() -> Dictionary: return {"level": (w.get("hub") as Hub).level, "parts": GameState.get_currency("parts").to_float()})
 	hub = w.get("hub") as Hub
