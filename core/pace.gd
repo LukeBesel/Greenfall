@@ -86,11 +86,24 @@ static func hex_clearable(field: HexField, h: int, max_size: int = -1) -> bool:
 	var lc: int = lift_class() if max_size < 0 else max_size
 	if lc >= SIZE_LARGE or h < 0 or h >= field.hex_pieces.size():
 		return true
+	# [perf] The objective card asks this for up to 127 hexes four times a second: the arrays sit in
+	# locals (piece_size's own lookup per piece was most of the cost) and the walk stops as soon as
+	# the hex is over the limit. Same answer as summing every piece.
+	var limit: float = (1.0 - field.clean_threshold) * field.hex_total[h] + 0.001
+	var alive: PackedByteArray = field.piece_alive
+	var vol: PackedFloat32Array = field.piece_vol
+	var ps: PackedByteArray = field.piece_size
+	var nps: int = ps.size()
 	var heavy: float = 0.0
 	for pid: int in field.hex_pieces[h]:
-		if field.piece_alive[pid] == 1 and piece_size(field, pid) > lc:
-			heavy += field.piece_vol[pid]
-	return heavy <= (1.0 - field.clean_threshold) * field.hex_total[h] + 0.001
+		if alive[pid] != 1:
+			continue
+		var sz: int = ps[pid] if pid < nps else piece_size(field, pid)
+		if sz > lc:
+			heavy += vol[pid]
+			if heavy > limit:
+				return false
+	return heavy <= limit
 
 
 static func can_lift(field: Object, pid: int, max_size: int = -1) -> bool:

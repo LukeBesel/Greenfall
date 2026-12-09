@@ -222,6 +222,7 @@ func build(p_world: Node3D) -> void:
 	await BuildBudget.check("orbit story")  # [orbE]
 	if loaded and not migrate:
 		restore_world()
+		await _build_far_hub()
 	elif migrate:
 		(w.get("patch") as Patch).restore_cargo(OrbitMigrate.lumi_cargo())
 	globe.stats["site_patch_hud_ms"] = Time.get_ticks_msec() - tq
@@ -531,6 +532,20 @@ func any_modal_open() -> bool:
 		if b is BotBay and (b as BotBay).is_open():
 			return true
 	return false
+
+
+## A screen is up, counting the ones any_modal_open() leaves out for the story's sake (the map,
+## the system map, the rocket's list) and any screen that pauses the game (photo mode, the radio):
+## no key opens a second screen over it. Also while the opening film plays.
+func any_screen_open() -> bool:
+	if any_modal_open() or w.get_tree().paused:
+		return true
+	var film: Variant = w.get("intro")
+	if film is Intro and (film as Intro).busy():  # the opening film: Esc skips it, nothing opens over it
+		return true
+	if layers and ((layers.survey and layers.survey.is_open) or (layers.system_map and layers.system_map.is_open)):
+		return true
+	return sites != null and sites.picker != null and sites.picker.is_open
 
 
 # --- Story, music, goals (no flat geometry) ---------------------------------------------
@@ -1171,7 +1186,7 @@ func open_codex(tab: String = "") -> void:
 func set_input(on: bool) -> void:
 	var patch: Patch = w.get("patch")
 	if patch and patch.input is PlayerInput:
-		(patch.input as PlayerInput).enabled = on
+		(patch.input as PlayerInput).enabled = on and cam.view != "command"  # Command view: the move keys pan the view (SphereCommand)
 	cam.input_enabled = on
 
 
@@ -1181,9 +1196,20 @@ func on_modal_closed() -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
+## A screen that leaves the game running is up: the map (M), the system map, the rocket's list.
+## They are not in any_modal_open() (story beats and the card keep going behind them), but the
+## world's hotkeys must not act underneath: the Codex or the workbench opened on top of the map,
+## the Command view switched behind it, and closing one screen gave the controls back while the
+## other was still open (tests/test_overlay_keys.gd).
+func overlay_open() -> bool:
+	if layers and ((layers.survey and layers.survey.is_open) or (layers.system_map and layers.system_map.is_open)):
+		return true
+	return sites != null and sites.picker != null and sites.picker.is_open
+
+
 func unhandled_input(event: InputEvent) -> void:
 	var pm: PauseMenu = w.get("pause_menu")
-	if any_modal_open():
+	if any_screen_open() or overlay_open():
 		return
 	if event.is_action_pressed("open_codex") and w.get("codex"):
 		open_codex()
@@ -1299,6 +1325,29 @@ func restore_world() -> void:
 		get_tree().create_timer(2.5).timeout.connect(func() -> void: EventBus.toast.emit(RemoteProgress.arrival_text(remote), "story"))
 	if ClockCheck.wanted():
 		ClockCheck.after_restore(self)
+
+
+## A save made at a far base: its town (pad, rocket, bin, bench) is built behind the loading screen.
+## Only the start yard was; the far town streamed in after it (SiteManager._stream, a few ms a
+## frame), so Continue there showed bare ground and no rocket for 7 s or more.
+func _build_far_hub() -> void:
+	var sm: SiteManager = sites.sm if sites else null
+	var patch: Node3D = w.get("patch") as Node3D
+	if sm == null or patch == null:
+		return
+	var best: int = -1
+	var best_d: float = SiteManager.BUILD_R
+	for i: int in sm.sites.size():
+		var d: float = (sm.sites[i]["transform"] as Transform3D).origin.distance_to(patch.global_position)
+		if d < best_d:
+			best_d = d
+			best = i
+	if best <= 0:
+		return
+	var p: SitePrefab = sm.build_hub(best)
+	if not p.is_built:
+		await p.rebuilt
+	await BuildBudget.check("orbit far hub")
 
 
 static func _v_arr(v: Vector3) -> Array:

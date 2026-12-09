@@ -313,6 +313,12 @@ func carry_cap() -> int:
 
 func _physics_process(delta: float) -> void:
 	input.update(delta)
+	# The input source may take Lumi out of play inside this tick (the autoplay bot boards the
+	# rocket: HubHop disables him, which takes his body out of the physics space at once). The
+	# rest of the tick then moved a body with no space: 'Parameter "space" is null' in
+	# body_test_motion at every launch of a soak.
+	if not can_process():
+		return
 	_buzz_cooldown = maxf(0.0, _buzz_cooldown - delta)
 	_combo_timer -= delta
 	if _combo_timer <= 0.0:

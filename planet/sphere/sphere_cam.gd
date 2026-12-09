@@ -130,6 +130,18 @@ func _unhandled_input(event: InputEvent) -> void:
 			command_height = minf(max_command, command_height * 1.18)
 		else:
 			distance = minf(max_distance, distance * 1.13)
+	elif event is InputEventPanGesture:  # two fingers on a MacBook trackpad send no wheel (as the map, ui/globe_view.gd)
+		zoom_by(exp(clampf((event as InputEventPanGesture).delta.y, -4.0, 4.0) * 0.08))
+	elif event is InputEventMagnifyGesture:  # pinch
+		zoom_by(1.0 / clampf((event as InputEventMagnifyGesture).factor, 0.5, 2.0))
+
+
+## Camera distance (Command view: height) times f, inside the limits.
+func zoom_by(f: float) -> void:
+	if view == "command":
+		command_height = clampf(command_height * f, min_command, max_command)
+	else:
+		distance = clampf(distance * f, min_distance, max_distance)
 
 
 ## [orbC] Pan the Command view: v = stick/keys (x right, y down = toward the screen's bottom),

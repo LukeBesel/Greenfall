@@ -235,6 +235,26 @@ job_sound_repeat() {
 	rm -f screenshots/check_exit_sound.txt
 }
 
+job_walk_travel_midflight() {
+	# The pause key in the air (the flight waits), Quit and Continue mid-flight and during the landing:
+	# Lumi on the ground by the rocket, nothing lost.
+	run walk_travel_midflight -- --fresh --orbit --no-intro --walk-travel --walk-travel-midflight --quit-after=1100 --save-dir=check_exit_travelm_$$
+}
+
+job_walk_screens() {
+	# Screens stacked with real keys and a controller (tools/walk_screens.gd): one screen at a time,
+	# no key reaches Lumi or the camera under a screen, closing gives play back.
+	run walk_screens -- --fresh --orbit --no-intro --glim-music --walk-screens --save-dir=check_exit_screens_$$
+}
+
+job_walk_screens_film() {
+	run walk_screens_film -- --fresh --orbit --intro --walk-screens --walk-screens-film --save-dir=check_exit_screens_film_$$
+}
+
+job_walk_input() {
+	run walk_input -- --fresh --orbit --no-intro --glim --orbit-sled=1 --walk-input --save-dir=check_exit_input_$$
+}
+
 job_quit15() {
 	run quit15 -- --fresh --quit-after=15
 }

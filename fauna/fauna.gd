@@ -772,7 +772,8 @@ func _spawn(key: String, e: Dictionary) -> bool:
 			var ints: Node = world.get("interactables")
 			if ints:
 				var aa: Animal = a
-				ints.call("register", a.anchor, 1.9, func() -> String: return _pet_prompt(aa), func() -> void: pet(aa), func() -> bool: return _pet_enabled(aa))
+				var entry: Dictionary = ints.call("register", a.anchor, 1.9, func() -> String: return _pet_prompt(aa), func() -> void: pet(aa), func() -> bool: return _pet_enabled(aa))
+				entry["low"] = true  # a machine, the rocket or the bin in reach keeps E (story/interactables.gd)
 		_:
 			a.state = St.IDLE
 			a.t = _rng.randf_range(1.0, 4.0)

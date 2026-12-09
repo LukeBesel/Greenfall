@@ -571,6 +571,11 @@ func _input(event: InputEvent) -> void:
 			k.physical_keycode = src.physical_keycode if src.physical_keycode != KEY_NONE else src.keycode
 			got = k
 		elif event is InputEventMouseButton and event.is_pressed():
+			if _is_wheel(event as InputEventMouseButton) and not _capture_action.begins_with("zoom_"):
+				return  # scrolling the list while a slot waits: the wheel took E (or W) away, Reset alone gave it back
+			if (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT and not _on_capture_slot():
+				_end_capture()  # a click on another slot or button does what it says: it bound the click (E gone, Scoop's button shared)
+				return
 			var mb := InputEventMouseButton.new()
 			mb.button_index = (event as InputEventMouseButton).button_index
 			got = mb
@@ -584,6 +589,17 @@ func _input(event: InputEvent) -> void:
 	_capture_action = ""
 	apply_binding(action, got)
 	btn.grab_focus()
+
+
+## The mouse is over the slot that waits for a key (a left click there binds the left button).
+func _on_capture_slot() -> bool:
+	var btn: Button = _bind_buttons[_capture_action][1 if _capture_pad else 0]
+	var h: Control = get_viewport().gui_get_hovered_control()
+	return h != null and (h == btn or btn.is_ancestor_of(h))
+
+
+static func _is_wheel(mb: InputEventMouseButton) -> bool:
+	return mb.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN, MOUSE_BUTTON_WHEEL_LEFT, MOUSE_BUTTON_WHEEL_RIGHT]
 
 
 ## Binds `ev` to `action` (primary binding of its kind), saves, and refreshes the rows; any

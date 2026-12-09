@@ -192,7 +192,7 @@ func _map_hint(_hex: int, _pos: Vector3, _bonus: BigNum) -> void:
 
 
 func open_survey() -> void:
-	if survey.is_open or system_map.is_open or so.any_modal_open():
+	if survey.is_open or system_map.is_open or so.any_screen_open():
 		return
 	if so.sites and so.sites.picker and so.sites.picker.is_open:  # [v2map] the rocket's list is up
 		return

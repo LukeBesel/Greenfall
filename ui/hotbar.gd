@@ -165,6 +165,16 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 
 
+## A bumper held zooms (RB closer, LB farther, as their zoom_in / zoom_out taps). The hotbar takes
+## the bumper press for the tool, so the camera never saw it: once a second tool was found, a
+## controller had no zoom at all.
+func _hold_zoom(delta: float) -> void:
+	var c: Camera3D = get_viewport().get_camera_3d()
+	var sc: SphereCam = c.get_parent() as SphereCam if c else null
+	if sc and sc.input_enabled and _can_take_input():
+		sc.zoom_by(exp(-1.0 * delta * float(_bumper)))
+
+
 # --- Events ----------------------------------------------------------------------------------
 
 func _on_xp(amount: int, _source: String) -> void:
@@ -208,6 +218,8 @@ func _process(delta: float) -> void:
 	_hopper_shake = maxf(0.0, _hopper_shake - delta)
 	if _bumper != 0:
 		_bumper_t += delta
+		if _bumper_t >= HOLD_ZOOM_S:
+			_hold_zoom(delta)
 	# Duck-typed Bloom Core (story/core_charge.gd exposes `shown`), so no hard dependency.
 	var cc: Variant = world.get("core_charge") if world else null
 	if cc is Object and (cc as Object).get("shown") != null:

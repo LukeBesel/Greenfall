@@ -479,6 +479,12 @@ func _process(delta: float) -> void:
 	if _t > 0.0:
 		return
 	_t = REFRESH_S
+	var ht: int = Hitch.t()
+	_refresh()
+	Hitch.mark("objective refresh", ht)
+
+
+func _refresh() -> void:
 	var def: Dictionary = current()
 	var sf: String = str(def.get("sets_flag", ""))  # [v10pace] a step that opens something as it starts (the Shuttle build)
 	if sf != "" and _hold <= 0.0 and not GameState.flags.get(sf, false):
@@ -607,11 +613,12 @@ func _pick_hex() -> int:
 							lay_d = dd
 							lay = hid
 						continue
+					if dd >= bd:  # [perf] only a nearer hex can win: test it (Pace.hex_clearable walks its pieces) only then
+						continue
 					if not _hex_ok(hid):
 						continue
-					if dd < bd:
-						bd = dd
-						h = hid
+					bd = dd
+					h = hid
 				_none_near = h < 0 and lay < 0  # every hex round here is laid and none can be finished now
 				if h < 0 and lay >= 0 and f.has_method("materialize_step"):
 					f.call("materialize_step", lay, 2500)  # lay it a little each refresh: then it can be judged
