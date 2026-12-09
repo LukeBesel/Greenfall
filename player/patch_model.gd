@@ -686,7 +686,7 @@ func _update_accessories(delta: float) -> void:
 			var mu: Vector3 = global_basis.y.normalized()  # [v6feel] his own up (world +Y only on a flat world)
 			# [a1] Standing over the raised claw, facing back at his eyes and a little outward: the play
 			# camera behind him and the Locker's camera in front both see its face, never its edge.
-			var p: Vector3 = claw_point() + fwd * 0.1 + side * 0.04 + mu * (0.27 + sin(_t * 1.4) * 0.008)
+			var p: Vector3 = claw_point() + fwd * 0.06 + side * 0.26 + mu * (0.3 + sin(_t * 1.4) * 0.008)  # out past his shoulder: seen from behind too
 			var face_dir: Vector3 = (fwd + side * 0.22).normalized()
 			_holo.global_transform = Transform3D(Basis.looking_at(-face_dir, mu).scaled(Vector3(e, e, 1.0)), p)
 			_holo_mat.set_shader_parameter("amt", e)
