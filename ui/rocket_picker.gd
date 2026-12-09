@@ -33,9 +33,9 @@ var _root: Control
 var _list: VBoxContainer
 var _first: Button
 
-const INK := Color(0.47, 0.86, 0.78)  # seed-keeper teal
+const INK := Color(0.9, 0.9, 0.87)  # [g7] cream: the cards share the one look (ui/inst.gd); it was teal
 const CREAM := Color(0.98, 0.93, 0.8)
-const GOLD := Color(1.0, 0.82, 0.42)
+const GOLD := Color(1.0, 0.702, 0.259)  # the one amber
 
 
 func _ready() -> void:
@@ -51,7 +51,7 @@ func _ready() -> void:
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.add_child(dim)
 	var pc := PanelContainer.new()
-	pc.add_theme_stylebox_override("panel", UITheme.box(Color(0.05, 0.11, 0.1, 0.92), Color(INK, 0.55), 1, 10, 18))
+	pc.add_theme_stylebox_override("panel", Inst.panel(18))
 	pc.custom_minimum_size = Vector2(440, 0)
 	pc.set_anchors_preset(Control.PRESET_CENTER)
 	pc.grow_horizontal = Control.GROW_DIRECTION_BOTH
@@ -136,7 +136,7 @@ func _rebuild() -> void:
 		_list.add_child(UITheme.label(tr("No other bases found yet."), 13, UITheme.MUTED))
 	for e: Dictionary in entries:
 		var row := PanelContainer.new()
-		row.add_theme_stylebox_override("panel", UITheme.box(Color(INK, 0.07), Color(INK, 0.22), 1, 8, 8))
+		row.add_theme_stylebox_override("panel", Inst.box(Color(1, 1, 1, 0.04), Inst.LINE, 1, 8))
 		var hb := HBoxContainer.new()
 		hb.add_theme_constant_override("separation", 10)
 		row.add_child(hb)
@@ -207,14 +207,7 @@ func _button(text: String) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.custom_minimum_size = Vector2(96, 36)
-	b.add_theme_stylebox_override("normal", UITheme.box(Color(INK, 0.18), Color(INK, 0.6), 1, 8, 8))
-	b.add_theme_stylebox_override("hover", UITheme.box(Color(INK, 0.32), Color(CREAM, 0.8), 1, 8, 8))
-	b.add_theme_stylebox_override("focus", UITheme.box(Color(INK, 0.32), CREAM, 2, 8, 8))
-	b.add_theme_stylebox_override("pressed", UITheme.box(Color(INK, 0.45), CREAM, 1, 8, 8))
-	b.add_theme_stylebox_override("disabled", UITheme.box(Color(INK, 0.05), Color(INK, 0.15), 1, 8, 8))
-	b.add_theme_color_override("font_color", CREAM)
-	b.add_theme_color_override("font_hover_color", Color.WHITE)
-	b.add_theme_color_override("font_disabled_color", Color(INK, 0.4))
+	Inst.primary(b)  # [g7] Fly is this card's action: amber (it was a teal box); looks only
 	return b
 
 

@@ -270,7 +270,7 @@ func _ready() -> void:
 	# [v2map] Top centre: big readout and the controls on one soft plate (at the bottom the
 	# subtitles covered them, and bare text over the daylit world was hard to read).
 	var top := PanelContainer.new()
-	top.add_theme_stylebox_override("panel", UITheme.box(Color(0.04, 0.1, 0.09, 0.92), Color(HOLO, 0.25), 1, 12, 10))  # [v10ui] solid enough that world text behind (a town sign) never reads through
+	top.add_theme_stylebox_override("panel", Inst.panel(10))  # [v10ui] solid enough that world text behind (a town sign) never reads through
 	top.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	top.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	top.offset_top = 18
@@ -340,14 +340,15 @@ func _fit_top() -> void:
 	_top_plate.grow_vertical = Control.GROW_DIRECTION_END
 
 
-const HOLO := Color(0.47, 0.86, 0.78)  # [v2map] seed-keeper teal (was a cold cyan)
+const HOLO := Color(0.9, 0.9, 0.87)  # [g7] the cards' ink: cream, the one look (ui/inst.gd); colours and frames only
+const GLOBE_TINT := Color(0.47, 0.86, 0.78)  # the hologram globe keeps its own tint
 const CREAM := Color(0.98, 0.93, 0.8)
 
 
 ## [v2map] A warm, rounded plate: dark teal glass, a hairline, a sprout glyph by a cream title.
 func _holo_card(title: String, width: float, subtitle: String) -> Array:
 	var pc := PanelContainer.new()
-	var sb := UITheme.box(Color(0.04, 0.1, 0.09, 0.78), Color(HOLO, 0.3), 1, 12, 16)
+	var sb := Inst.panel(16)
 	pc.add_theme_stylebox_override("panel", sb)
 	pc.custom_minimum_size = Vector2(width, 0)
 	var body := VBoxContainer.new()
@@ -375,11 +376,7 @@ func _holo_card(title: String, width: float, subtitle: String) -> Array:
 
 
 func _holo_button(b: Button) -> void:
-	b.add_theme_stylebox_override("normal", UITheme.box(Color(HOLO, 0.16), Color(HOLO, 0.5), 1, 10, 8))
-	b.add_theme_stylebox_override("hover", UITheme.box(Color(HOLO, 0.3), Color(CREAM, 0.8), 1, 10, 8))
-	b.add_theme_stylebox_override("pressed", UITheme.box(Color(HOLO, 0.45), CREAM, 1, 10, 8))
-	b.add_theme_stylebox_override("disabled", UITheme.box(Color(HOLO, 0.04), Color(HOLO, 0.15), 1, 10, 8))
-	b.add_theme_stylebox_override("focus", UITheme.box(Color(HOLO, 0.3), CREAM, 2, 10, 8))
+	Inst.secondary(b)
 	b.add_theme_color_override("font_color", CREAM)
 	b.add_theme_color_override("font_hover_color", Color.WHITE)
 	b.add_theme_color_override("font_disabled_color", Color(HOLO, 0.35))
@@ -841,7 +838,7 @@ func _lat_long_mesh() -> ArrayMesh:
 	var mat := StandardMaterial3D.new()
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-	mat.albedo_color = Color(HOLO.r, HOLO.g, HOLO.b, 1.0) * 0.3
+	mat.albedo_color = Color(GLOBE_TINT.r, GLOBE_TINT.g, GLOBE_TINT.b, 1.0) * 0.3
 	mat.disable_fog = true  # [v2map] glitch pass: the world fog greyed the hologram in hand-held mode
 	mat.render_priority = 1  # after the globe (same centre: sorting flipped lines over / under it)
 	m.surface_set_material(0, mat)
