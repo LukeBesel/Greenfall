@@ -8,7 +8,7 @@ func test_lines_are_in_order_and_never_overlap() -> void:
 	for l: Array in VerdanceEnding.LINES:
 		assert_gte(float(l[0]), prev_end, "a line starts after the one before it has gone: %s" % str(l[1]))
 		prev_end = float(l[0]) + float(l[2])
-	assert_lt(prev_end, VerdanceEnding.TITLE_AT + 1.0, "the last line is said before the title is up")
+	assert_lte(prev_end, VerdanceEnding.TITLE_AT, "the last line is over before the title comes")
 
 
 func test_lines_are_short_and_end_on_verdance() -> void:
@@ -26,8 +26,9 @@ func test_shots_run_in_order_and_cover_the_film() -> void:
 		assert_gt(float(VerdanceEnding.SHOTS[i][1]), float(VerdanceEnding.SHOTS[i - 1][1]) + 3.0, "no shot shorter than three seconds")
 	assert_eq(VerdanceEnding.shot_at(0.0), 0)
 	assert_eq(VerdanceEnding.shot_at(VerdanceEnding.TOTAL), VerdanceEnding.SHOTS.size() - 1)
-	assert_lt(VerdanceEnding.FADE_AT + 1.8, VerdanceEnding.TITLE_AT + 1.4, "the title stands on black")
-	assert_lt(VerdanceEnding.TITLE_AT + 3.0, VerdanceEnding.TOTAL, "the title is up long enough to read")
+	# The title's place changed on the integrator's word (9 Dec): on a plate over the last shot, not on black.
+	assert_gt(VerdanceEnding.FADE_AT, VerdanceEnding.TITLE_AT + 1.2 + 3.0, "the title is fully up for three seconds before the picture fades")
+	assert_lte(VerdanceEnding.FADE_AT + 1.8, VerdanceEnding.TOTAL, "the fade is over when the film ends")
 
 
 func test_the_ark_comes_down_once_and_comes_to_rest() -> void:
@@ -66,3 +67,26 @@ func test_it_holds_other_story_beats_off_and_never_starts_over_one() -> void:
 	cc.set_script(load("res://tests/support/busy_stub.gd"))
 	w.add_child(cc)
 	assert_true(VerdanceEnding.other_story_busy(w), "busy while a memory scene plays")
+
+
+func test_toasts_wait_while_a_film_holds_the_bar() -> void:
+	var subs := Subtitles.new()
+	add_child_autofree(subs)
+	await get_tree().process_frame
+	Subtitles.film_holds_toasts = true
+	subs.queue_toast("Achievement: a test line", "story")
+	assert_false(subs.current_text().contains("test line"), "not on the bar during the film")
+	assert_eq(subs._held_toasts.size(), 1, "kept, not dropped")
+	Subtitles.film_hold(false)
+	subs._flush_held_toasts()
+	assert_eq(subs._held_toasts.size(), 0, "handed to the bar when the film is over")
+	# A toast already waiting behind a spoken line when the film starts is lifted off too.
+	var was: Subtitles = Subtitles.current
+	Subtitles.current = subs
+	subs.queue_line("A spoken line that holds the bar.", "wren")
+	subs.queue_toast("Verdance Bloom: First Meadow. Earned just before the film.", "story")
+	Subtitles.film_hold(true)
+	assert_eq(subs._held_toasts.size(), 1, "the waiting toast is held")
+	assert_false(subs._queue.any(func(q: Dictionary) -> bool: return str(q.get("speaker", "")).begins_with("toast:")), "and is off the queue")
+	Subtitles.film_hold(false)
+	Subtitles.current = was

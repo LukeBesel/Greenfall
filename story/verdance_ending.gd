@@ -7,7 +7,7 @@ extends Node3D
 ##   2. light   a long lens on the sky: one light among the stars is moving;
 ##   3. descent wide, from the side: the ark comes down over the town, Lumi small in front of it;
 ##   4. face    close on Lumi, the ark's light on him;
-##   5. home    high and wide: the ark at rest over the town; fade to black; the title.
+##   5. home    high and wide: the ark at rest over the town; the title on a plate; fade to black.
 ## Then the credits roll once and the game carries on (the ark stays over the town, also on later
 ## loads: on_world_ready). Esc / B skips to the end. Nothing here names another planet.
 ##
@@ -30,7 +30,7 @@ const PARK := Vector3(-10.0, 44.0, -90.0)
 const FAR := Vector3(-520.0, 190.0, -900.0)
 ## The film is lit by the hour before sunset wherever the planet's clock stands (0.5 = noon,
 ## 0.75 = sunset); the clock goes back to where it was under the fade to black.
-const FILM_HOUR: float = 0.71
+const FILM_HOUR: float = 0.728  # was 0.71: on a clean planet (no haze) that still read as midday
 const ARK_SCALE: float = 1.6
 ## The ark flies toward its own -Z. It comes in nose toward the town and swings broadside to Lumi
 ## as it stops (yaw round the local up, in the film's frame).
@@ -63,10 +63,11 @@ const SHOTS: Array[Array] = [
 	["face", 24.0, Vector3(-0.35, 0.95, -2.3), Vector3(-0.25, 0.98, -1.9), Vector3(0, 0.98, 0), Vector3(0, 1.0, 0), 34.0, 31.0],
 	["home", 31.0, Vector3(5.0, 4.5, 13.0), Vector3(6.0, 6.0, 16.0), "mid", "mid", 58.0, 56.0],
 ]
-## The picture fades to black, and the title stands on the black (as it stood on the stars when
-## the film opened the game).
-const FADE_AT: float = 38.6
-const TITLE_AT: float = 40.0
+## The title comes up on a plate over the last shot (the real town, the ark at rest) once WREN has
+## said her last line, and goes out with the picture. (It stood on black after the fade; the
+## integrator and the art director asked for it over the frame, on the screens' plate: ui/inst.gd.)
+const TITLE_AT: float = 37.4
+const FADE_AT: float = 41.8
 const TOTAL: float = 45.0
 
 var world: Node
@@ -80,7 +81,7 @@ var _park := Vector3.ZERO
 var _layer: CanvasLayer
 var _bars: Array[ColorRect] = []
 var _fade: ColorRect
-var _title: Label
+var _title: Control
 var _line_i: int = 0
 var _restored: bool = false
 var _skipped: bool = false
@@ -161,6 +162,7 @@ func _ready() -> void:
 	# ark finale plays: the ending is that finale now, so it holds them off the same way. Found by a
 	# rendered run: a memory scene started over the film and gave the screen back in the middle of it.
 	BloomFinale.playing = true
+	Subtitles.film_hold(true)  # toasts waiting or earned in these seconds are shown after the film
 	process_mode = Node.PROCESS_MODE_PAUSABLE
 	print("[ending] Verdance: the Cradle comes home")
 	var patch: Node3D = world.get("patch") as Node3D
@@ -246,13 +248,28 @@ func _build_screen() -> void:
 	_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_layer.add_child(_fade)
-	_title = UITheme.label("GREENFALL", 44, Color(0.96, 0.95, 0.9))
-	_title.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_title.modulate.a = 0.0
-	_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_layer.add_child(_title)
+	# The title plate, lower left, above the bottom bar: graphite, one orange band, stencil caps.
+	var plate := PanelContainer.new()
+	plate.add_theme_stylebox_override("panel", Inst.panel(14))
+	plate.anchor_top = 1.0
+	plate.anchor_bottom = 1.0
+	plate.offset_left = 56.0
+	plate.offset_top = -70.0 - 48.0 - 64.0
+	plate.offset_bottom = -70.0 - 48.0
+	plate.grow_horizontal = Control.GROW_DIRECTION_END
+	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 14)
+	plate.add_child(row)
+	var band := ColorRect.new()
+	band.color = Inst.ORANGE
+	band.custom_minimum_size = Vector2(10, 36)
+	row.add_child(band)
+	row.add_child(Inst.text("GREENFALL", 36, Inst.CREAM, Inst.stencil()))
+	plate.modulate.a = 0.0
+	_title = plate
+	_layer.add_child(plate)
+	_layer.move_child(_fade, -1)  # the fade to black takes the plate with it
 
 
 ## Second `t` of the film: where the ark is (0 far .. 1 at rest).
@@ -320,7 +337,7 @@ func _frame(t: float) -> void:
 	if model:
 		model.look_toward(_ark.global_position if t > 2.6 else null)
 		model.set_happy(lerpf(0.5, 1.0, smoothstep(20.0, 27.0, t)))
-	_title.modulate.a = smoothstep(TITLE_AT, TITLE_AT + 1.4, t) * (1.0 - smoothstep(TOTAL - 1.4, TOTAL - 0.2, t))
+	_title.modulate.a = smoothstep(TITLE_AT, TITLE_AT + 1.2, t)
 	_fade.color.a = smoothstep(FADE_AT, FADE_AT + 1.8, t)
 
 
@@ -381,6 +398,7 @@ func _restore() -> void:
 	_restored = true
 	playing = false
 	BloomFinale.playing = false
+	Subtitles.film_hold(false)
 	_ark.global_transform = Transform3D(_fb * Basis(Vector3.UP, YAW_REST) * Basis().scaled(Vector3.ONE * ARK_SCALE), _park)
 	_ark.thrust = 0.25
 	for r: ColorRect in _bars:
