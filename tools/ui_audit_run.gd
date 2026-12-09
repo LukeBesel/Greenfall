@@ -11,6 +11,7 @@ extends Node
 ##   --ui-audit-locales=en,de,pseudo       (default LOCALES: the six languages, English, pseudo)
 ##   --ui-audit-screens=pause,settings     (default: all; names in SCREENS / TITLE_SCREENS)
 ##   --ui-audit-verbose                    every issue in every configuration, not one per place
+##   --ui-audit-shots=/abs/dir             rendered run: a PNG of every screen at every size and scale
 ##   --ui-audit-stay                       no quit; the long line stays up (for a `--shot` render)
 ## Prints `[ui-audit]` lines and `[ui-audit] done: N issues` and quits (exit 1 on issues). An issue
 ## seen in several configurations is printed once with how many and the first few.
@@ -110,6 +111,21 @@ func _each_size(name_: String, check: Callable) -> void:
 			Settings.apply_ui_scale()
 			await _frames(3)
 			await check.call("%s %s %dx%d@%.2f" % [name_, TranslationServer.get_locale(), sz.x, sz.y, sc])
+			await _shot(name_, sz, sc)
+
+
+## --ui-audit-shots=/abs/dir (rendered run): a picture of every screen at every size and scale,
+## DIR/<WxH>@<scale>/<screen>.png, for the contact sheets (tools/screens_sheet.py).
+func _shot(name_: String, sz: Vector2i, sc: float) -> void:
+	var dir: String = DevHooks.get_s("ui-audit-shots", "")
+	if dir == "" or DisplayServer.get_name() == "headless":
+		return
+	await _frames(2)
+	await RenderingServer.frame_post_draw
+	var sub: String = "%s/%dx%d@%.2f" % [dir, sz.x, sz.y, sc]
+	DirAccess.make_dir_recursive_absolute(sub)
+	var img: Image = get_viewport().get_texture().get_image()
+	img.save_png("%s/%s.png" % [sub, name_.replace("/", "_")])
 
 
 func _run() -> void:

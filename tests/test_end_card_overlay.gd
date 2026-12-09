@@ -48,19 +48,26 @@ func _input_on() -> bool:
 	return ((_world.get("patch") as Patch).input as PlayerInput).enabled
 
 
-## The state a player is in once the drive is built with the six bases awake: every beat before the
-## card said, the card not seen yet.
+## The state in which the end card is still owed: the six bases awake and called home, and a save
+## that saw the old finale but not the ending film (story/verdance_ending.gd). After the film no
+## card comes (it ends on its own title and credits); the card is what such an older save gets, and
+## the fallback. Every beat before it said, the card not seen yet.
 func _ready_for_card() -> void:
 	var tbc: ToBeContinued = HomewardDirector.of(_world).tbc
 	if tbc.is_open:
 		tbc.close_card()
 	GameState.flags.erase(ToBeContinued.seen_flag())
-	Homeward.state()["drive"] = maxi(Homeward.drive(), 5)
-	Homeward.mark_beat(StoryArc.exit_beat(0))
-	Homeward.mark_beat("verdance_drive")
+	GameState.flags.erase(VerdanceEnding.FLAG)
+	for k: int in range(1, 7):
+		GameState.districts[k] = {"hub_level": 2}
+	GameState.flags["ending_called"] = true
+	GameState.flags["bloom_finale_seen"] = true
 	var subs: Subtitles = Subtitles.current
 	if subs and is_instance_valid(subs):
 		subs.clear()
+	var wr: Wren = _world.get("wren") as Wren
+	if wr != null and wr.has_method("clear_queue"):
+		wr.call("clear_queue")
 
 
 func _close_all() -> void:
@@ -83,6 +90,7 @@ func test_the_card_shows_in_play() -> void:
 	_ready_for_card()
 	var hd: HomewardDirector = HomewardDirector.of(_world)
 	assert_true(Homeward.next_closed(), "the next planet is closed in this release")
+	assert_true(Homeward.ending_open(), "the ending is owed: six bases awake, the card not closed yet")
 	assert_true(hd.maybe_show_tbc(), "with nothing else on screen the card comes")
 	assert_true(hd.tbc.is_open and get_tree().paused, "the card is up and holds the game")
 	hd.tbc.close_card()

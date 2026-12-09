@@ -49,9 +49,9 @@ const vec3 SEA_DEEP = vec3(0.004, 0.038, 0.082);
 const vec3 SEA_SHALLOW = vec3(0.025, 0.155, 0.18);
 const vec3 AQUA = vec3(0.06, 0.23, 0.2);  // clean shallows over a light bed: turquoise
 const vec3 SAND_BED = vec3(0.3, 0.28, 0.19);  // the bed itself, right at the edge
-const vec3 MURKY_DEEP = vec3(0.042, 0.047, 0.033);  // [light] grey-green, not khaki
-const vec3 MURKY_SHALLOW = vec3(0.088, 0.086, 0.06);
-const vec3 SCUM = vec3(0.17, 0.16, 0.1);  // yellowed, dried-looking film
+const vec3 MURKY_DEEP = vec3(0.031, 0.039, 0.036);  // [light] the art direction's ruling (docs/ART_DIRECTION.md "Rulings log"): dirty water is a cold grey-green (#4a5350 lit at noon), never brown-olive
+const vec3 MURKY_SHALLOW = vec3(0.05, 0.062, 0.058);
+const vec3 SCUM = vec3(0.1, 0.097, 0.073);  // [light] a thin matt grey film (#7a7868), by the shore only
 const float SHORE_B_M = 32.0;  // COLOR.b = metres to land / this (SphereWater.SHORE_B_M)
 
 varying vec3 wpos;
@@ -194,8 +194,9 @@ void fragment() {
 		if (fine > 0.0) {
 			sn += (vnoise(wpos * 1.9 - vec3(0.0, TIME * 0.04, 0.0)) - 0.5) * 0.25 * fine;
 		}
-		scum = smoothstep(0.55, 0.8, sn) * (1.0 - c);
-		col = mix(col, SCUM, scum * 0.55);
+		// [light] at most 35% opaque; about 15% of dirty water, 5% of half-clean, none when clean; near the bank
+		scum = smoothstep(0.66, 0.84, sn) * (1.0 - c) * (1.0 - c) * (1.0 - smoothstep(0.25, 0.8, deep));
+		col = mix(col, SCUM, scum * 0.35);
 		if (lap_far > 0.0) {
 			oil = smoothstep(0.35, 0.7, vnoise(wpos * 0.21 + vec3(-TIME * 0.012, TIME * 0.01, 0.0))) * (1.0 - scum) * (1.0 - c) * lap_far;
 		}
@@ -223,8 +224,10 @@ void fragment() {
 	if (oil > 0.001) {
 		float gz = 1.0 - clamp(dot(up, vw), 0.0, 1.0);
 		float hue = vnoise(wpos * 0.32 + vec3(TIME * 0.02, 0.0, 0.0)) * 1.3 + gz * 0.7;
-		vec3 film = 0.5 + 0.5 * cos(6.2832 * (hue + vec3(0.0, 0.33, 0.67)));
-		sky *= mix(vec3(1.0), film * 1.3 + 0.35, oil * smoothstep(0.4, 0.92, gz) * 0.3);
+		// [light] A dull two-tone sheen (straw to steel blue), not the full rainbow: at dusk its violet
+		// and green bands were the strongest colour on the lake (the art direction: no violet in the world).
+		vec3 film = mix(vec3(1.06, 0.99, 0.84), vec3(0.82, 0.93, 1.05), 0.5 + 0.5 * cos(6.2832 * hue));
+		sky *= mix(vec3(1.0), film, oil * smoothstep(0.4, 0.92, gz) * 0.5);
 	}
 	// [water] Murky water mirrors a dull sky (a film on it, no crisp surface), the ocean a wide one;
 	// scum is matte. A crest's face and the swash take a little more sky.

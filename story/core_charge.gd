@@ -221,6 +221,13 @@ func _quiet() -> bool:
 		return false
 	if bool(world.get("launching")):
 		return false
+	# Not during a rocket flight between bases: a beat's film took the camera with Lumi in the air,
+	# and he landed with his controls still held (all-bases walk, Stack Works -> Crane Court).
+	var os_: OrbitSites = OrbitSites.of(world)
+	if os_ != null and os_.hop != null and os_.hop.flying:
+		return false
+	if os_ != null and os_.purpose != null and os_.purpose.title_node() != null:
+		return false  # nor over a base's arrival title: the film hid the HUD and the name was never seen
 	var intro: Variant = world.get("intro")
 	if intro is Intro and (intro as Intro).busy():
 		return false

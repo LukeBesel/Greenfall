@@ -358,7 +358,13 @@ func _process(delta: float) -> void:
 	var p: Patch = world.get("patch") as Patch if world else null
 	var hud_on: bool = world != null and (world.get("hud") == null or (world.hud as CanvasLayer).visible)
 	var modal: bool = world != null and world.has_method("any_modal_open") and bool(world.call("any_modal_open"))
-	var has: bool = _settle(delta) and p != null and hud_on and not modal and not yields()
+	# The guide is off (a flight, the rocket's list, a finale, the end card, the credits): the beam
+	# asks this itself, because the credits pause the game and the Objectives that would clear its
+	# target stand still, while this beam runs on (PROCESS_MODE_ALWAYS): it drew through the credits
+	# after the ending film (beam audit, 'ending credits: beams 1').
+	var ob: Variant = world.get("objectives") if world != null else null
+	var off: bool = ob is Objectives and (ob as Objectives).guide_off()
+	var has: bool = _settle(delta) and p != null and hud_on and not modal and not yields() and not off
 	var orb: Variant = world.get("orbit") if world else null  # [v7look] seen from Command height the
 	if orb is SliceOrbit and (orb as SliceOrbit).cam != null and (orb as SliceOrbit).cam.view == "command":
 		has = false  # beam lies flat as a long white streak across the map

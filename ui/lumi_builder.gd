@@ -158,7 +158,7 @@ func _build() -> void:
 
 	var right := PanelContainer.new()
 	right.custom_minimum_size = Vector2(EDIT_W, 0)
-	right.add_theme_stylebox_override("panel", UITheme.box(Color(0.05, 0.055, 0.065, 0.95), Color(1, 1, 1, 0.07), 1, 10, 14))
+	right.add_theme_stylebox_override("panel", Inst.panel(14))
 	body.add_child(right)
 	var rv := VBoxContainer.new()
 	rv.add_theme_constant_override("separation", 10)

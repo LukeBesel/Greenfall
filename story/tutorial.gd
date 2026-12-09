@@ -7,7 +7,7 @@ extends Node
 
 # l10n:begin
 const STEPS: Array[Dictionary] = [
-	{"id": "repair", "text": "Fix the Settlers' old workbench: press  {interact}"},
+	{"id": "repair", "text": "Fix the workbench  {interact}"},  # [guide] a title and the key: it wrapped to three lines on the card
 	{"id": "scoop", "text": "Pick up trash: hold  {scoop}", "goal": 8},
 	{"id": "dump", "text": "Empty your chest into the trash bin"},
 	{"id": "upgrade", "text": "Buy a workbench upgrade"},  # [v10ui] short: the bench's own prompt shows the key
