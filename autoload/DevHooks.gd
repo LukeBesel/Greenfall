@@ -154,7 +154,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	var k: InputEventKey = event as InputEventKey
 	if k and k.pressed and not k.echo and k.keycode == KEY_F9:
 		get_viewport().set_input_as_handled()
-		PerfBench.toggle(get_tree())
+		PerfBench.toggle(get_tree(), false, k.shift_pressed)  # Shift+F9: the late-game case
 
 
 var _bench_t: float = -1.0  # [perf] --bench: when the game was first seen ready
@@ -177,6 +177,7 @@ func _process(delta: float) -> void:
 					ev.keycode = KEY_F9
 					ev.physical_keycode = KEY_F9
 					ev.pressed = down
+					ev.shift_pressed = has("bench-late")
 					Input.parse_input_event(ev)
 			else:
 				PerfBench.toggle(get_tree(), has("bench"))

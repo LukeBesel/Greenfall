@@ -161,7 +161,7 @@ static func api_name(achievement_id: String) -> String:
 
 
 func _on_achievement(id: String) -> void:
-	if not active:
+	if not active or PerfBench.active:  # [perf] the speed test's route unlocks nothing (its state is thrown away)
 		return
 	api.call("setAchievement", api_name(id))
 	_store_soon()
@@ -196,6 +196,8 @@ func stat_values() -> Dictionary:
 
 
 func push_stats() -> void:
+	if PerfBench.active:  # [perf] not the speed test's numbers
+		return
 	if not active:
 		return
 	var vals: Dictionary = stat_values()

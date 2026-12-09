@@ -356,7 +356,7 @@ job_guide() {
 job_bench() {
 	# [perf] The speed test (F9): a real key starts it, the route is played, the card and the report
 	# appear, and the save and Lumi's place afterwards are those of a plain load (tools/check_bench.sh).
-	if tools/check_bench.sh >screenshots/check_exit_bench.log 2>&1; then
+	if tools/check_bench.sh >screenshots/check_exit_bench.log 2>&1 && tools/check_bench.sh --late >>screenshots/check_exit_bench.log 2>&1; then
 		echo "[check_exit] PASS bench (the speed test runs and leaves the game as it was)"
 	else
 		echo "[check_exit] FAIL bench: see screenshots/check_exit_bench.log"
