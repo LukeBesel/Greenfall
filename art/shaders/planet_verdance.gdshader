@@ -56,9 +56,10 @@ void fragment() {
 	// --- oceans: murky grey-teal, clearing to deep blue with turquoise shelves
 	float ocean_r = smoothstep(0.05, 0.85, restoration);
 	float depth = clamp(-h * 3.5, 0.0, 1.0);
-	vec3 sea_ruin = mix(vec3(0.075, 0.085, 0.07), vec3(0.025, 0.035, 0.04), depth);
-	sea_ruin = mix(sea_ruin, vec3(0.12, 0.1, 0.07), smoothstep(0.62, 0.8, pl_fbm(p * 6.0 + wv * 3.0, 4)) * 0.5);
-	vec3 sea_ok = mix(vec3(0.03, 0.2, 0.28), vec3(0.006, 0.035, 0.12), sqrt(depth));
+	// [light] The art direction's ruling: dirty sea a cold grey-green (#4a5350), never olive or brown; clean a blue-grey teal (#2f5f6c).
+	vec3 sea_ruin = mix(vec3(0.069, 0.087, 0.08), vec3(0.025, 0.036, 0.04), depth);
+	sea_ruin = mix(sea_ruin, vec3(0.1, 0.1, 0.085), smoothstep(0.62, 0.8, pl_fbm(p * 6.0 + wv * 3.0, 4)) * 0.35);  // a grey film, not brown slicks
+	vec3 sea_ok = mix(vec3(0.03, 0.14, 0.19), vec3(0.008, 0.04, 0.1), sqrt(depth));
 	vec3 sea = mix(sea_ruin, sea_ok, ocean_r);
 
 	// relief in the colour too: valleys a touch darker, ridge crests catching dust/light
