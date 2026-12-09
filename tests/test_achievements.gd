@@ -112,7 +112,19 @@ func test_live_node_toasts_and_tracks_restored() -> void:
 func test_codex_entries_and_scan() -> void:
 	var entries: Array[Dictionary] = Codex.entries()
 	assert_eq(Codex.total("junk"), Economy.junk_ids.size())
-	assert_eq(Codex.total("robots"), Economy.robot_order.size())
+	# [one planet] The Codex lists every robot of the worlds that are open: the robots built on closed
+	# planets (closed.hide_codex in data/homeward.json) have their entry but are left out of the list.
+	var robots_shown: int = 0
+	var robots_all: int = 0
+	for id: Variant in Economy.robot_order:
+		if not OnePlanet.codex_hidden("robots:" + str(id)):
+			robots_shown += 1
+	for e: Dictionary in entries:
+		if str(e["cat"]) == "robots":
+			robots_all += 1
+	assert_eq(robots_all, Economy.robot_order.size(), "every robot has a Codex entry")
+	assert_eq(Codex.total("robots"), robots_shown, "the list shows the robots of the open worlds")
+	assert_gt(robots_shown, 0)
 	assert_gte(entries.size(), 40)
 	for e: Dictionary in entries:
 		assert_true(str(e["desc"]) != "", "%s has a description" % e["key"])

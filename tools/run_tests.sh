@@ -8,6 +8,9 @@
 # steps one after another, as before.
 cd "$(dirname "$0")/.."
 mkdir -p screenshots
+# Twice: after a merge that brings new models, one pass can leave a model on its old import (a part
+# missing from Lumi's .glb gave a SCRIPT ERROR at every game start until the second pass).
+godot --headless --import --path . >/dev/null 2>&1 || true
 godot --headless --import --path . >/dev/null 2>&1 || true
 gut() {
 	godot --headless --path . -s addons/gut/gut_cmdln.gd -gdir=res://tests -ginclude_subdirs -gexit -glog=1 "$@"

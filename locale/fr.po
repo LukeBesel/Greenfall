@@ -2083,8 +2083,8 @@ msgid "Reward: %s"
 msgstr "Récompense : %s"
 
 #: story/objectives.gd:528
-msgid "Clean hexes round this base. Then wake its %s."
-msgstr "Nettoie les hexagones autour de cette base. Puis réveille son %s."
+msgid "Clean the hexes round this base."
+msgstr "Nettoie les hexagones autour de cette base."
 
 #: story/objectives.gd:663
 msgid "Goal complete  ·  %s"
@@ -4949,7 +4949,7 @@ msgstr "du sol autour de tes bases est propre"
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "de la planète reconquis  ·  %s sur %s hexagones de terre"
 
-#: ui/goals_panel.gd:231 ui/list_detail.gd:511 ui/objective_card.gd:375
+#: ui/goals_panel.gd:231 ui/list_detail.gd:511 ui/objective_card.gd:385
 msgid "DONE"
 msgstr "FAIT"
 
@@ -16906,6 +16906,9 @@ msgstr "Ce portique a mis à la casse la flotte minière quand l'argent a manqu�
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Un monde de rouille, vert. Les vieilles grues ont des fleurs à leurs pieds. Les comptes sont clos, {name}. Nous les avons équilibrés."
+
+#~ msgid "Clean hexes round this base. Then wake its %s."
+#~ msgstr "Nettoie les hexagones autour de cette base. Puis réveille son %s."
 
 #~ msgid "Dig them up, or find them in trash."
 #~ msgstr "Déterre-les, ou trouve-les dans les déchets."

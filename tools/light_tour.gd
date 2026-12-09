@@ -112,6 +112,7 @@ static func run(so: SliceOrbit) -> void:
 				await DevHooks.wait_wall_for(2.0)
 				while cv and not cv._todo.is_empty() and Time.get_ticks_msec() < until:  # the plants are written a few cells a frame
 					await tree.process_frame
+				await DevHooks.wait_wall_for(wait * 2.0)  # a Bloom Core memory may start now: it is skipped below
 			var first: bool = true
 			for t: Array in times:
 				var lt: float = float(t[1]) if float(t[1]) >= 0.0 else local_time_for(str(t[0]), patch.global_position)
@@ -130,9 +131,15 @@ static func run(so: SliceOrbit) -> void:
 				while _skip_films(tree.root):  # a Bloom Core memory starts when enough land thrives
 					await DevHooks.wait_wall_for(wait)
 					_hud(w, act == "map" or act == "bench")
+				_hud(w, act == "map" or act == "bench")  # a film's end shows the HUD again
 				for k: int in 3:
 					await tree.process_frame
 				DevHooks.save_viewport("%s/%s_%s.png" % [dir, shot, t[0]])
+				if lv > 0:  # the plants' cost at this level (the perf budget: 12 surfaces, 250k triangles)
+					var cv2: CellVerdure = w.get_node_or_null("CellVerdure") as CellVerdure
+					print("[light-tour] %s plants: %s, frame draw calls %d, primitives %d" % [shot, str(cv2.stats) if cv2 else "-",
+						RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
+						RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)])
 				print("[light-tour] %s %s: day %.2f exposure %.2f ambient %.2f sun %.2f moon %.2f" % [shot, t[0],
 					sky.daylight if sky else -1.0, sky.env.tonemap_exposure if sky else -1.0, sky.env.ambient_light_energy if sky else -1.0,
 					sky.sun.light_energy if sky else -1.0, sky.moon.light_energy if sky else -1.0])
@@ -150,7 +157,7 @@ static func run(so: SliceOrbit) -> void:
 static func _set_level(so: SliceOrbit, list: PackedInt32Array, lv: int) -> void:
 	var hl: HexLevels = so.w.get("hex_levels") as HexLevels
 	for c: int in list:
-		if so.globe.cells.state[c] != 1:
+		if so.globe.cells.state[c] < 1 or so.globe.cells.state[c] > 4:  # clean land in any green stage
 			continue
 		if hl and hl.levels.has(c):
 			hl.levels[c] = lv
