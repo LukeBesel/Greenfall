@@ -24,6 +24,7 @@ func _ready() -> void:
 	EventBus.upgrade_bought.connect(_on_upgrade_bought)
 	EventBus.robot_built.connect(_on_robot_built)
 	EventBus.hex_restored.connect(_on_hex_restored)
+	YardArt.events.bench_lit.connect(_on_bench_lit)  # a workbench comes alive: the home one, or a far base's
 	EventBus.hex_cleaned.connect(_on_hex_cleaned)
 	# [v6sound] A base restored: a song marked "base_restored" in data/songs.json, if there is one.
 	EventBus.cradle_district_complete.connect(_on_district_complete)
@@ -46,6 +47,14 @@ func _on_robot_built(_n: String) -> void:
 	Audio.music_activity(0.15)
 	Audio.music_sting("robot_built")  # the reward (Reward sounds slider; silent under a song)
 	Audio.play("robot_start", 1.0, -7.0)  # the robot itself: a latch and a two-note boot chirp
+
+
+## A workbench has just been fixed or built with its animation: its lamp is about to stutter on
+## (systems/camp/yard_art.gd, t = 0 of that beat). The bench's own sound is made to that timing
+## (autoload/Audio.gd "Bench on") and takes the turn at once, so a chime or the checklist's ding
+## asked in the same moment does not sound on it. Home and far bases alike.
+func _on_bench_lit(_bench: Node3D) -> void:
+	Audio.play_turn_now("bench_on", 1.0, -3.0)
 
 
 ## A hex came clean. The stinger is for the ones Lumi sees: her own, and a robot's close by.

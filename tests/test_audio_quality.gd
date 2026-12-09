@@ -241,7 +241,14 @@ func test_the_big_moments_have_a_sound_of_their_own() -> void:
 	assert_gt(rank.find("bench_on"), rank.find("chime"))
 	assert_true(FileAccess.get_file_as_string("res://audio/music_director.gd").contains("\"wake\":"), "the wake has its own stinger")
 	assert_true(FileAccess.get_file_as_string("res://planet/sites/hub_purpose.gd").contains("music_sting(\"wake\")"))
-	assert_true(FileAccess.get_file_as_string("res://systems/camp/camp.gd").contains("play_turn_now(\"bench_on\""))
+	assert_false(FileAccess.get_file_as_string("res://systems/camp/camp.gd").contains("Audio.play(\"chime\""), "the bench fix no longer plays the general chime")
+	# The sound hangs on the lamp's own signal, so a far base's bench has it too.
+	var hooks := MusicHooks.new()
+	autofree(hooks)
+	_turns_reset()
+	hooks._on_bench_lit(null)
+	assert_eq(Audio._turn_event, "bench_on", "a bench coming alive takes the turn with its own sound")
+	assert_true(FileAccess.get_file_as_string("res://audio/music_hooks.gd").contains("YardArt.events.bench_lit.connect(_on_bench_lit)"))
 	# The bench takes the turn at once: the checklist's ding, asked in the same instant before or
 	# after it, does not sound.
 	_turns_reset()
