@@ -16,6 +16,22 @@ Rules and the track list with file ownership: `docs/HELPERS.md`. The integrator 
 its `studio/HANDOFF.md`) is merged onto main as `wt/art-main` (conflicts: the hop's `_sq` spring vs the art body spring, now `_bob`
 in player/patch_model.gd; junk meshes on the main thread when headless; the offline dev hook dropped) and is on the main line since 8 Dec.
 
+State on 9 Dec, 03:00 UTC (integrator session; the 8 Dec block below is older):
+- **Two sessions merge now.** The owner's "Build a playable test version" session put 18 tracks on the main line on 9 Dec
+  (`ed7c4f8a`: perf, qa/bugs, no-surge, junk, environment, rain-sound, robot-life, landmarks, light, stations, first-play, sky, hud,
+  water, lumi-motion, robot-faces, treasures, sound-polish; it reports 1,605 unit tests and 32 play checks green). The older
+  integrator session cannot message it, so it only fast-forwards the main line, and only while no "Build game" run is in progress.
+- **`wt/batch4`** (on `ed7c4f8a`): game/travel, game/goals (planting removed: clean ground greens by itself), game/calm, art/launch,
+  art/fx hand-off 1 (CleanTrail, quiet hex-done and sale). Merge notes: machine sounds stay positional (sound polish) with calm's
+  `Calm.shake_at`; `FeelFx.hex_done` plays main's `hex_done` sound; the wake is one toast; `check_exit.sh` gains
+  `job_walk_travel_all`, `job_old_planting` (in place of the seed walk, with planting gone), `job_fx_walk`.
+- **`wt/batch5`** (on batch 4): game/planet-guide `365a9e46` (one card, one beam, the one-planet ending flow, `job_beam_audit`),
+  game/film, art/bases, art/fauna, game/sound. The wake line and the base beam follow planet-guide (`wake_line`, `_card_empty`).
+- **Asked to merge the new base and hand off again** (their conflicts are their look or logic): art/town (ground shader vs water,
+  light, fx), game/words, game/screens (vs game/hud, game/menus), game/qa, game/playtest, game/robots, game/guide (last merge).
+- **Still open with the owner:** the list in the 8 Dec block, plus: the guide's colour (planet-guide keeps "the purple beam" in the
+  owner's words; the art bible says amber), and which session pushes the main line.
+
 State on 8 Dec, 02:30 UTC:
 - **On the main line:** the art overhaul (light, Lumi v2, buildings, bases round 1, rocket, workers, regrowth, trash looks). Full
   `tools/run_tests.sh` green on it (GUT 1326, 28 check_exit steps); after that only the outpost pad's LOD import line and two
