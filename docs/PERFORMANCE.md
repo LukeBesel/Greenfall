@@ -988,8 +988,8 @@ a one-line summary on the clipboard. F9 or Esc stops the route early or closes t
   counted far stand-ins that only show beyond a distance (`visibility_range_begin`). So Lumi read
   100 (earlier 124) surfaces and 196k triangles: his rig plus his far stand-in. Now: 76 surfaces,
   38 shadow casters, 97,878 triangles at the play camera (the Lumi track's own count). Budgets
-  above that quote "124 surfaces / 196k" for Lumi are that double count; the robots' numbers were
-  taken within 34 m, where their far mesh was not counted twice (it was: +2 surfaces a robot).
+  above that quote "124 surfaces / 196k" for Lumi are that double count, and the crew's numbers
+  (taken inside 34 m) included each robot's far mesh as well: to be measured again.
 - **Lumi's far stand-in** (`planet/lumi_lod.gd`, beyond 30 m: Command view, where he is under a
   pixel; rendered and looked at) merged his full meshes: 97,878 triangles. It is now built from
   each mesh's coarsest imported level of detail: 7,416 triangles, same 24 surfaces, no shadows.
