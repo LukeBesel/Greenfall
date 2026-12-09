@@ -49,6 +49,7 @@ var _d_name: Label
 var _d_desc: Label
 var _d_icon_box: CenterContainer
 var _d_icon_key: String = ""
+var _d_pic: TextureRect  # [g7] the picture of the selected thing
 var _d_table: GridContainer
 var _d_line: HBoxContainer  # [v9d] now -> next
 var _d_line_sig: String = ""
@@ -674,6 +675,23 @@ func _show_detail(it: Dictionary) -> void:
 			_d_icon_box.remove_child(c)
 			c.queue_free()
 		_d_icon_box.add_child(_icon("lock" if locked else str(it.get("icon", "cube")), "hud" if locked else str(it.get("icon_set", "hud")), 64.0, LOCK_GREY if locked else BenchKit.HOLO))
+	# [g7] The picture of the thing itself (ui/item_picture.gd), above its name; the small drawn
+	# icon stays for rows that have none.
+	var pic: Texture2D = ItemPicture.for_row(it) if modules else null
+	if _d_pic == null and pic != null:
+		_d_pic = TextureRect.new()
+		_d_pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_d_pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		_d_pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_detail.add_child(_d_pic)
+		_detail.move_child(_d_pic, 0)
+	if _d_pic != null:
+		_d_pic.visible = pic != null
+		_d_pic.texture = pic
+		_d_pic.modulate = Color(0.55, 0.55, 0.55) if locked else Color.WHITE
+		# As tall as the pane allows: a third of it, never under 90 px.
+		_d_pic.custom_minimum_size = Vector2(0, clampf(size.y * 0.34, 90.0, 220.0))
+	_d_icon_box.visible = pic == null
 	# A custom detail body (e.g. the launch pad) replaces the table.
 	var cf: Variant = it.get("custom")
 	var cid: String = str(it["id"]) if cf is Callable else ""
