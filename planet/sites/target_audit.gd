@@ -15,6 +15,24 @@ extends RefCounted
 const CD_EVERY: int = 3
 
 
+## [v15qa] A site is ready to be measured when its own after-build work is done: SiteManager's
+## footprint probe (cells under its buildings go clean: that changes which hexes count) and its
+## anchor fix, which runs spread over frames with SiteReach's shared budget. Measured before that,
+## the numbers moved with the machine's load: hub 1's walkable area read 15500 / 14665 / 11411 /
+## 10399 m2 on one tree, and the targets 1423 or 1426 (art guard, 8 Dec). Waits for
+## `SiteManager.probed[i]`, then three physics frames; prints how long it waited.
+static func site_settled(sm: SiteManager, i: int, tree: SceneTree) -> void:
+	var t0: int = Time.get_ticks_msec()
+	while not sm.probed.has(i) and Time.get_ticks_msec() - t0 < 180000:
+		await tree.process_frame
+	for k: int in 3:
+		await tree.physics_frame
+	if not sm.probed.has(i):
+		print("[settle] FAIL hub %d: its footprint probe did not finish in 180 s; the numbers below are not to be trusted" % i)
+	elif DevHooks.has("settle-log"):
+		print("[settle] hub %d ready after %d ms" % [i, Time.get_ticks_msec() - t0])
+
+
 static func run_dev(so: SliceOrbit) -> void:
 	var tree: SceneTree = so.w.get_tree()
 	await tree.create_timer(DevHooks.get_f("target-reach", 3.0)).timeout
@@ -32,6 +50,7 @@ static func run_dev(so: SliceOrbit) -> void:
 		var p: SitePrefab = sm.build_hub(i, true)
 		if not p.is_built:
 			await p.rebuilt
+		await site_settled(sm, i, tree)  # [v15qa]
 		# Lumi on the hub's pad: the cells round it materialize (parts, wrecks), colliders load.
 		var pad: Transform3D = sm.pad_xf(i)
 		patch.global_position = so.globe.terrain.ground(pad.origin.normalized()) + pad.origin.normalized() * 0.3

@@ -636,8 +636,7 @@ func _reach_audit() -> void:
 		var p: SitePrefab = sm.build_hub(i, true)
 		if not p.is_built:
 			await p.rebuilt
-		for k: int in 3:
-			await get_tree().physics_frame
+		await TargetAudit.site_settled(sm, i, get_tree())  # [v15qa] measured too early, hub 1 gave hub 0's area
 		await SiteReach.fix_anchors(p, so.globe.terrain)  # as SiteManager does after a build (idempotent) [orbE] a coroutine now
 		var t0: int = Time.get_ticks_msec()
 		var r: Dictionary = await SiteReach.audit(p, so.globe.terrain)  # [orbE] a coroutine now
