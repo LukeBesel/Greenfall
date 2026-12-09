@@ -18,7 +18,7 @@ extends Node3D
 ## ring and arrows are one amber, drawn over the scene (blend_mix) so they read by day and night:
 ## a slim shaft with no core that thins out upward and fades within BEAM_FADE_FAR_M of Lumi, and a
 ## thin flat ring with a faint slow pulse.
-const COLOR := FxPalette.GUIDE  # one constant for beam, ring and arrows (art/fx_palette.gd)
+const COLOR := FxPalette.MARK
 const BEAM_FADE_NEAR_M: float = 8.0
 const BEAM_FADE_FAR_M: float = 30.0
 const BEAM_NEAR_ALPHA: float = 0.15
@@ -64,8 +64,7 @@ void fragment() {
 	if (beam) {
 		float across = 1.0 - abs(UV.x - 0.5) * 2.0;
 		float up = 1.0 - UV.y;  // 0 at the top, 1 at the foot
-		// a soft shaft with a denser middle, strongest at the foot: it must read on a bright sky
-		a = (pow(across, 2.0) * 0.5 + pow(across, 7.0) * 0.5) * (0.25 + 0.75 * pow(up, 0.9)) * 0.9;
+		a = pow(across, 3.0) * pow(up, 1.3) * 0.62;
 	} else if (disc) {
 		float r = length(UV - vec2(0.5)) * 2.0;  // 0 centre, 1 edge
 		float band = exp(-pow((r - 0.78) / 0.028, 2.0)) * 0.8;
@@ -311,8 +310,6 @@ func _ready() -> void:
 	_trail.material_override = _mat_trail  # [qafix]
 	_trail.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(_trail)
-	for m: ShaderMaterial in [_mat, _mat_trail, _mat_beam, _mat_disc]:
-		m.set_shader_parameter("tint", COLOR)  # [fx] one colour for the whole guide
 	visible = false
 	_arrow_layer = CanvasLayer.new()
 	_arrow_layer.layer = 1
