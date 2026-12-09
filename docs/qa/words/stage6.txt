@@ -3,11 +3,11 @@
 I run the Cradle, our big ship. I never stopped listening for you. ==> It's WREN, up on the Cradle. I never stopped listening for you.
 Clean the ground, and Verdance turns green by itself. That green fills your Bloom Core, and it shows the Cradle the way home. ==> Clean the ground and it turns green by itself. Green fills your Bloom Core, and it shows the Cradle the way home.
 Fix the old workbench. Pick up trash, find parts, and build a signal tower so we can [glitch]talk ag—[/glitch] ==> Find the old workbench, Lumi. Build a signal tower, so we can [glitch]talk ag—[/glitch]
-The bin turns trash into cubes. The bench builds with them. ==> The bin turns trash into cubes. The workbench builds with them.
+The bin turns trash into cubes. The bench builds with them. ==> The bin turns trash into cubes. You build with cubes.
 A bigger chest means fewer trips. The bench can fit one. ==> The workbench can fit a bigger chest, Lumi.
 Save up for the Baler. A tight bale wastes nothing, so it makes far more cubes. ==> Loose trash wastes half its worth, Lumi. A bale wastes nothing.
 Lumi... something's still holding on to your pod. Small. Lantern-shaped. Patch him up at the bench. ==> Something is still holding on to your pod, Lumi. Small, with a lamp. Repair him at the workbench.
-Clean ground turns green by itself. Clear the outline. ==> Pick up all the trash inside the outline. Clean ground turns green.
+Clean ground turns green by itself. Clear the outline. ==> Pick up the trash in the outline. Clean ground turns green.
 First, one clean hex. Clear the outlined one. Green starts on clean ground. ==> Start with one hex, Lumi. Green begins on clean ground.
 The Bot Bay hums! Walk up to it and build a helper. ==> The Bot Bay has power. Go and build your first robot.
 A Haul Bug carries bales for you. Build one at the Bot Bay. ==> Your robots' bales are piling up. A Haul Bug will carry them to the scale.

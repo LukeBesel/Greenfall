@@ -17,7 +17,7 @@
     {
       "id": "dump3",
       "text": "Fill the trash bin 3 times", "short": "Fill the bin",
-      "desc": "The bin turns trash into cubes. The workbench builds with them.",
+      "desc": "The bin turns trash into cubes. You build with cubes.",
       "type": "stat",
       "key": "junk_dumps",
       "target": 3,
@@ -80,7 +80,7 @@
     {
       "id": "hex",
       "text": "Clean the glowing hex",
-      "desc": "Pick up all the trash inside the outline. Clean ground turns green.",
+      "desc": "Pick up the trash in the outline. Clean ground turns green.",
       "type": "stat",
       "key": "hexes_cleaned",
       "target": 1,

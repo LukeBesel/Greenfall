@@ -2246,7 +2246,7 @@ msgstr "胸のゴミをゴミ箱に空ける"
 
 #: story/tutorial.gd:13 data/goals.json:goals[upgrade_1].text
 msgid "Buy an upgrade at the workbench"
-msgstr ""
+msgstr "作業台でアップグレードを買う"
 
 #: story/tutorial.gd:19
 msgid "Lumi is back on the job"
@@ -7062,7 +7062,7 @@ msgstr "はじめのひとすくい"
 
 #: data/achievements.json:achievements[first_scoop].desc
 msgid "Pick up your first piece of trash."
-msgstr ""
+msgstr "はじめてゴミを拾う。"
 
 #: data/achievements.json:achievements[hex_1].name
 msgid "Clean Slate"
@@ -7134,7 +7134,7 @@ msgstr "ピュアな気持ち"
 
 #: data/achievements.json:achievements[pure_10].desc
 msgid "Press 10 pure bales (one kind of trash only)."
-msgstr ""
+msgstr "ピュアベールを10個圧縮する（ゴミ1種類だけ）。"
 
 #: data/achievements.json:achievements[perfect_1].name
 msgid "Just Right"
@@ -7170,7 +7170,7 @@ msgstr "合計1,000キューブ稼ぐ。"
 
 #: data/achievements.json:achievements[earn_100k].name
 msgid "Trash Tycoon"
-msgstr ""
+msgstr "ゴミ王"
 
 #: data/achievements.json:achievements[earn_100k].desc
 msgid "Earn 100,000 cubes in total."
@@ -7238,7 +7238,7 @@ msgstr "1トンの楽しみ"
 
 #: data/achievements.json:achievements[kg_total].desc
 msgid "Clear 1,000 kg of trash."
-msgstr ""
+msgstr "ゴミを1,000 kg 片づける。"
 
 #: data/achievements.json:achievements[kg_10t].name
 msgid "Ten Tonnes Lighter"
@@ -7246,7 +7246,7 @@ msgstr "10トン軽く"
 
 #: data/achievements.json:achievements[kg_10t].desc
 msgid "Clear 10,000 kg of trash."
-msgstr ""
+msgstr "ゴミを10,000 kg 片づける。"
 
 #: data/achievements.json:achievements[upgrade_1].name
 msgid "Tinkerer"
@@ -10526,11 +10526,11 @@ msgstr "パーフェクトベールを %d 個圧縮"
 
 #: data/events.json:contracts.templates[pure_bales].text
 msgid "Press %d Pure bales (one kind of trash)"
-msgstr ""
+msgstr "ピュアベールを %d 個圧縮（ゴミ1種類）"
 
 #: data/events.json:contracts.templates[scoop].text
 msgid "Pick up %d pieces of trash"
-msgstr ""
+msgstr "ゴミを %d 個拾う"
 
 #: data/events.json:contracts.templates[dig_parts].text
 msgid "Dig up %d buried parts"
@@ -11210,7 +11210,7 @@ msgstr "アップグレードを買う"
 
 #: data/goals.json:goals[baler_1].text
 msgid "Buy the Baler"
-msgstr ""
+msgstr "ベーラーを買う"
 
 #: data/goals.json:goals[bale_1].text
 msgid "Make your first bale"
@@ -12232,11 +12232,11 @@ msgstr "Anvil を復興する。"
 
 #: data/objectives.json:wren_brief.lines
 msgid "It's WREN, up on the Cradle. I never stopped listening for you."
-msgstr ""
+msgstr "WREN だよ。上の Cradle号にいるの。ずっときみの声を探していたよ。"
 
 #: data/objectives.json:wren_brief.lines
 msgid "Clean the ground and it turns green by itself. Green fills your Bloom Core, and it shows the Cradle the way home."
-msgstr ""
+msgstr "地面をきれいにすれば、ひとりでに緑になる。緑はきみのブルームコアを満たして、Cradle号に帰り道を教えるの。"
 
 #: data/objectives.json:brief.lines
 msgid "Lumi... it's WREN. Can you hear me? I can hardly reach you down there."
@@ -12244,7 +12244,7 @@ msgstr "Lumi……WREN よ。聞こえる？そこまでほとんど届かない
 
 #: data/objectives.json:brief.lines
 msgid "Find the old workbench, Lumi. Build a signal tower, so we can [glitch]talk ag—[/glitch]"
-msgstr ""
+msgstr "古い作業台を見つけて、Lumi。信号塔を建てて。そうすればまた[glitch]話せ——[/glitch]"
 
 #: data/objectives.json:objectives[dump3].text
 msgid "Fill the trash bin 3 times"
@@ -12255,8 +12255,8 @@ msgid "Fill the bin"
 msgstr "ゴミ箱を満たす"
 
 #: data/objectives.json:objectives[dump3].desc
-msgid "The bin turns trash into cubes. The workbench builds with them."
-msgstr ""
+msgid "The bin turns trash into cubes. You build with cubes."
+msgstr "ゴミ箱はゴミをキューブに変える。キューブで物を作る。"
 
 #: data/objectives.json:objectives[dump3].lines
 msgid "Start small, Lumi. Every load in the bin earns cubes."
@@ -12272,7 +12272,7 @@ msgstr "作業台：胸のサイズ。ゴミ箱への往復が減る。"
 
 #: data/objectives.json:objectives[compartment].lines
 msgid "The workbench can fit a bigger chest, Lumi."
-msgstr ""
+msgstr "作業台で、胸をもっと大きくできるよ、Lumi。"
 
 #: data/objectives.json:objectives[baler].text
 msgid "Save up for the Baler"
@@ -12284,7 +12284,7 @@ msgstr "ぎゅっと固めたベールはむだが出ないから、キューブ
 
 #: data/objectives.json:objectives[baler].lines
 msgid "Loose trash wastes half its worth, Lumi. A bale wastes nothing."
-msgstr ""
+msgstr "バラのゴミは、ねうちの半分がむだになるの、Lumi。ベールなら何もむだにならない。"
 
 #: data/objectives.json:objectives[power].text
 msgid "Sell 3 bales"
@@ -12316,19 +12316,19 @@ msgstr "建造タブ。暗いところを照らして、見落としたゴミを
 
 #: data/objectives.json:objectives[glim].lines
 msgid "Something is still holding on to your pod, Lumi. Small, with a lamp. Repair him at the workbench."
-msgstr ""
+msgstr "まだ何かがきみのポッドにつかまってるよ、Lumi。小さくて、明かりを持ってる。作業台で直してあげて。"
 
 #: data/objectives.json:objectives[hex].text
 msgid "Clean the glowing hex"
 msgstr "光っているヘックスを片づける"
 
 #: data/objectives.json:objectives[hex].desc
-msgid "Pick up all the trash inside the outline. Clean ground turns green."
-msgstr ""
+msgid "Pick up the trash in the outline. Clean ground turns green."
+msgstr "わくの中のゴミをひろおう。きれいな地面は緑になる。"
 
 #: data/objectives.json:objectives[hex].lines
 msgid "Start with one hex, Lumi. Green begins on clean ground."
-msgstr ""
+msgstr "まずはヘックスをひとつ、Lumi。緑はきれいな地面から始まるの。"
 
 #: data/objectives.json:objectives[bench2].text
 msgid "Build the Bot Bay"
@@ -12352,7 +12352,7 @@ msgstr "ボットベイで {interact} を押す。ロボットが代わりに片
 
 #: data/objectives.json:objectives[robot].lines
 msgid "The Bot Bay has power. Go and build your first robot."
-msgstr ""
+msgstr "ボットベイに電気が来たよ。行って、はじめてのロボットを作ろう。"
 
 #: data/objectives.json:objectives[hex3].desc
 msgid "Your robot cleans on its own. Clean ground turns green."
@@ -12384,7 +12384,7 @@ msgstr "掃除を続けよう。WREN が Haul Bug の設計図を探している
 
 #: data/objectives.json:objectives[haul].lines
 msgid "Your robots' bales are piling up. A Haul Bug will carry them to the scale."
-msgstr ""
+msgstr "ロボットたちのベールがたまってきたね。Haul Bug がはかりまで運んでくれるよ。"
 
 #: data/objectives.json:objectives[hex10].desc
 msgid "Your robots help. The more is clean, the faster it greens."
@@ -12392,7 +12392,7 @@ msgstr "ロボットが手伝ってくれる。きれいな場所が多いほど
 
 #: data/objectives.json:objectives[hex10].lines
 msgid "Ten hexes next. Let the robots do their share."
-msgstr ""
+msgstr "次はヘックスを10個。ロボットたちにも手伝ってもらおう。"
 
 #: data/objectives.json:objectives[base2].text
 msgid "Rebuild the base to level 2"
@@ -12404,11 +12404,11 @@ msgstr "作業台のアップグレードタブ。基地が大きいほど、多
 
 #: data/objectives.json:objectives[base2].lines
 msgid "The base is too small for more robots. Rebuild it, Lumi."
-msgstr ""
+msgstr "この基地は小さくて、もうロボットをふやせない。建て直そう、Lumi。"
 
 #: data/objectives.json:objectives[shuttle].text
 msgid "Build the rocket"
-msgstr ""
+msgstr "ロケットを建てる"
 
 #: data/objectives.json:objectives[shuttle].desc
 msgid "Workbench, Build tab. It flies you to Garden Row."
@@ -12424,7 +12424,7 @@ msgstr "Verdanceには古い基地が6つあるの。ひとつ目覚めさせる
 
 #: data/objectives.json:objectives[shuttle].lines
 msgid "The next one is Garden Row. Too far to walk. Build a rocket on the pad and fly there."
-msgstr ""
+msgstr "次はガーデン通り。歩いて行くには遠すぎる。発着場にロケットを作って、飛んで行こう。"
 
 #: data/objectives.json:objectives[hub_wake_2].text
 msgid "Wake base 2 of 6"
@@ -12444,7 +12444,7 @@ msgstr "作業台。電波が強くなると、WREN がもっと遠くまで探�
 
 #: data/objectives.json:objectives[tower2].lines
 msgid "My signal stops at the edge of town. Boost the tower and I can look further."
-msgstr ""
+msgstr "わたしの電波は町のはしまでしか届かない。塔を強化すれば、もっと遠くまで見えるよ。"
 
 #: data/objectives.json:objectives[research1].desc
 msgid "Workbench, Research tab. Research unlocks new robots."
@@ -12456,7 +12456,7 @@ msgstr "まず研究デスクを付けよう：作業台、アップグレード
 
 #: data/objectives.json:objectives[research1].lines
 msgid "The workbench can study what you dig up. That is how it learns new machines."
-msgstr ""
+msgstr "作業台は、きみが掘り出したものを調べられる。そうやって新しい機械を覚えるの。"
 
 #: data/objectives.json:objectives[hex20].desc
 msgid "More clean ground means more room to grow."
@@ -12464,7 +12464,7 @@ msgstr "きれいな地面が増えると、育つ場所も増える。"
 
 #: data/objectives.json:objectives[hex20].lines
 msgid "Twenty hexes next. The haze over your town is thinner already."
-msgstr ""
+msgstr "次はヘックスを20個。きみの町の上のもやは、もう薄くなってきたよ。"
 
 #: data/objectives.json:objectives[rocket_tier_2].text
 msgid "Upgrade the rocket to Mk II"
@@ -13037,11 +13037,11 @@ msgstr "ビームを扇形に広げる。ひと振りでもっと集まる。"
 
 #: data/research.json:nodes[bigger_hopper].name
 msgid "Bigger Chest"
-msgstr ""
+msgstr "胸の拡張"
 
 #: data/research.json:nodes[bigger_hopper].desc
 msgid "Fold-out side panels for the chest."
-msgstr ""
+msgstr "胸の折りたたみサイドパネル。"
 
 #: data/research.json:nodes[auto_sort].name
 msgid "Auto-Sort"
@@ -13065,7 +13065,7 @@ msgstr "トラクタービーム"
 
 #: data/research.json:nodes[tractor_beam].desc
 msgid "Trash lifts, floats and glides into the chest."
-msgstr ""
+msgstr "ゴミが浮かび上がり、ただよって、胸にすべりこむ。"
 
 #: data/research.json:nodes[salvage_logic].name
 msgid "Salvage Logic"
@@ -13073,7 +13073,7 @@ msgstr "サルベージ論理"
 
 #: data/research.json:nodes[salvage_logic].desc
 msgid "Lumi rewrites the base's old assembly logic. The base can build a robot again: the Scoopie."
-msgstr ""
+msgstr "Lumi が基地の古い組立ロジックを書き換える。基地はまたロボットを作れるようになる：Scoopie。"
 
 #: data/research.json:nodes[seedling_blueprint].name
 msgid "Sorting Arms"
@@ -13081,7 +13081,7 @@ msgstr "仕分けアーム"
 
 #: data/research.json:nodes[seedling_blueprint].desc
 msgid "A second gripper on every Scoopie. It picks up trash faster."
-msgstr ""
+msgstr "どの Scoopie にも2本目のつかみ手。ゴミを早く拾える。"
 
 #: data/research.json:nodes[drip_blueprint].name
 msgid "Haul Harness"
@@ -13105,7 +13105,7 @@ msgstr "Multibot の設計図"
 
 #: data/research.json:nodes[multibot_blueprint].desc
 msgid "A robot that cleans or carries bales, wherever the crew is short."
-msgstr ""
+msgstr "ロボットが足りないところで、そうじもベール運びもするロボット。"
 
 #: data/research.json:nodes[swarm_sync].name
 msgid "Swarm Sync"
@@ -13113,7 +13113,7 @@ msgstr "スウォーム同期"
 
 #: data/research.json:nodes[swarm_sync].desc
 msgid "All your robots keep one beat. Every one moves faster."
-msgstr ""
+msgstr "ロボットみんなが同じリズムで動く。どのロボットも速くなる。"
 
 #: data/research.json:nodes[soil_survey].name
 msgid "Soil Survey"
@@ -13181,7 +13181,7 @@ msgstr "湖のあみ"
 
 #: data/research.json:nodes[spray_heads].desc
 msgid "A wider net. Skimmers take floating trash faster."
-msgstr ""
+msgstr "広いあみ。Skimmer が浮いたゴミを早く取れる。"
 
 #: data/research.json:nodes[silt_filters].name
 msgid "Silt Filters"
@@ -13229,7 +13229,7 @@ msgstr "オートベーラー"
 
 #: data/research.json:nodes[auto_baler].desc
 msgid "A machine at the base that presses loose trash into bales by itself."
-msgstr ""
+msgstr "バラのゴミを自動でベールにする、基地の機械。"
 
 #: data/research.json:nodes[haul_routes].name
 msgid "Haul Routes"
@@ -13245,7 +13245,7 @@ msgstr "リサイクラー"
 
 #: data/research.json:nodes[recycler].desc
 msgid "Grinds bales into parts. That trash is gone for good."
-msgstr ""
+msgstr "ベールをくだいてパーツにする。そのゴミは完全に消える。"
 
 #: data/research.json:nodes[rocket_cargo].name
 msgid "Rocket Cargo"
@@ -13253,7 +13253,7 @@ msgstr "ロケット貨物"
 
 #: data/research.json:nodes[rocket_cargo].desc
 msgid "Cargo pods for the rocket. Bases can trade with each other."
-msgstr ""
+msgstr "ロケット用の貨物ポッド。基地どうしで交易できる。"
 
 #: data/research.json:nodes[observatory].name
 msgid "Observatory Optics"
@@ -14699,7 +14699,7 @@ msgstr "燃料もパワーも満タン。Verdance に戻って、帰郷ロケッ
 
 #: data/story_reasons.json:goal_reasons
 msgid "Every clean hex turns green."
-msgstr ""
+msgstr "きれいになったヘックスは、みんな緑になる。"
 
 #: data/story_reasons.json:goal_reasons
 msgid "You can fly on now. The rest of Verdance can wait."
@@ -14807,7 +14807,7 @@ msgstr "大きな機械は、とてもたくさんのキューブで作る。"
 
 #: data/story_reasons.json:goal_reasons
 msgid "The workbench studies what you find and learns to build it."
-msgstr ""
+msgstr "作業台は見つけたものを調べて、作り方を覚える。"
 
 #: data/story_reasons.json:goal_reasons
 msgid "The animals are coming back. Say hello."
@@ -14863,7 +14863,7 @@ msgstr "ロボットたちはがんばっている。かっこよくしてあげ
 
 #: data/story_reasons.json:goal_reasons
 msgid "One robot that cleans or carries, wherever the crew is short."
-msgstr ""
+msgstr "ロボットが足りないところで、そうじも運びもするロボット。"
 
 #: data/story_reasons.json:goal_reasons
 msgid "A Mk II robot does the same job faster."
@@ -14911,7 +14911,7 @@ msgstr "五つの星がゴミに埋もれている。Cradle号はそのすべて
 
 #: data/story_reasons.json:goal_reasons
 msgid "The workbench learns to build something new."
-msgstr ""
+msgstr "作業台が新しいものの作り方を覚える。"
 
 #: data/story_reasons.json:goal_reasons
 msgid "Robots keep working while you do other things."
@@ -16899,6 +16899,12 @@ msgstr "あのガントリーは、お金が尽きたとき採掘船団をスク
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いている。帳簿は閉じたわ、{name}。私たちで収支を合わせた。"
+
+#~ msgid "The bin turns trash into cubes. The workbench builds with them."
+#~ msgstr "ゴミ箱はゴミをキューブに変える。作業台はそれでものを作る。"
+
+#~ msgid "Pick up all the trash inside the outline. Clean ground turns green."
+#~ msgstr "枠の中のゴミをぜんぶ拾おう。きれいな地面は緑になる。"
 
 #~ msgid "Buy an upgrade at the bench"
 #~ msgstr "作業台でアップグレードを買う"

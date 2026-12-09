@@ -12094,7 +12094,7 @@ msgid "Fill the bin"
 msgstr ""
 
 #: data/objectives.json:objectives[dump3].desc
-msgid "The bin turns trash into cubes. The workbench builds with them."
+msgid "The bin turns trash into cubes. You build with cubes."
 msgstr ""
 
 #: data/objectives.json:objectives[dump3].lines
@@ -12162,7 +12162,7 @@ msgid "Clean the glowing hex"
 msgstr ""
 
 #: data/objectives.json:objectives[hex].desc
-msgid "Pick up all the trash inside the outline. Clean ground turns green."
+msgid "Pick up the trash in the outline. Clean ground turns green."
 msgstr ""
 
 #: data/objectives.json:objectives[hex].lines

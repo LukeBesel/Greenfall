@@ -12269,8 +12269,8 @@ msgid "Fill the bin"
 msgstr "[Fîļļ ţĥé bîñ ~]"
 
 #: data/objectives.json:objectives[dump3].desc
-msgid "The bin turns trash into cubes. The workbench builds with them."
-msgstr "[Ţĥé bîñ ţûŕñš ţŕàšĥ îñţô çûbéš. Ţĥé ŵôŕķbéñçĥ bûîļðš ŵîţĥ ţĥém. ~~~~~~~~~~~~~~~~~~~]"
+msgid "The bin turns trash into cubes. You build with cubes."
+msgstr "[Ţĥé bîñ ţûŕñš ţŕàšĥ îñţô çûbéš. Ýôû bûîļð ŵîţĥ çûbéš. ~~~~~~~~~~~~~~~~]"
 
 #: data/objectives.json:objectives[dump3].lines
 msgid "Start small, Lumi. Every load in the bin earns cubes."
@@ -12337,8 +12337,8 @@ msgid "Clean the glowing hex"
 msgstr "[Çļéàñ ţĥé ĝļôŵîñĝ ĥéx ~~~~]"
 
 #: data/objectives.json:objectives[hex].desc
-msgid "Pick up all the trash inside the outline. Clean ground turns green."
-msgstr "[Þîçķ ûþ àļļ ţĥé ţŕàšĥ îñšîðé ţĥé ôûţļîñé. Çļéàñ ĝŕôûñð ţûŕñš ĝŕééñ. ~~~~~~~~~~~~~~~~~~~~]"
+msgid "Pick up the trash in the outline. Clean ground turns green."
+msgstr "[Þîçķ ûþ ţĥé ţŕàšĥ îñ ţĥé ôûţļîñé. Çļéàñ ĝŕôûñð ţûŕñš ĝŕééñ. ~~~~~~~~~~~~~~~~~~]"
 
 #: data/objectives.json:objectives[hex].lines
 msgid "Start with one hex, Lumi. Green begins on clean ground."
