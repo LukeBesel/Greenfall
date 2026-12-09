@@ -51,6 +51,18 @@ Boards for review, play camera and close, noon and night, one run of `tools/faun
   reads at all except by movement (calm, but the player will not know a cat is there). No deer, heron or rat
   spawned in these runs.
 
+## On integration batch 5 (9 Dec)
+`docs/art/fauna/batch5_close.jpg` and `batch5_play.jpg`: cat (free, sit, sleep, walk), fox, deer, heron, rat, rabbit at
+noon and dusk. Deer, heron and rat do not come to a 7-hex clean patch by themselves: the tour now asks the spawner
+for one (`FaunaTour._conjure`), which then leaves, so the heron is caught taking off at ground level (not a judgement
+of the heron). Seen: the roe deer and fox read as animals close and at play distance; the cat sleeps curled.
+- The art guard's "animations gone" on deer, stag and fox is meant: the vendor clips (Attack, Death, Gallop_Jump,
+  Idle_2, Idle_Headlow, HitReact, Jump_toIdle) went with the vendor models; nothing under fauna/, data/ or
+  game/wildlife names them. The game plays Idle, Walk, Gallop, Eating (and Sit for the fox).
+- The cat's Mouth, Nose and Whisker materials are gone on purpose: nose and mouth are painted in the skin's vertex
+  colours, whisker cards are dropped (invisible at 15 px, hair-thin noise close). `FaunaRig._material` no longer
+  names them; `tests/test_fauna_rig.gd` fails on a surface whose material FaunaRig does not paint.
+
 ## Open after stage 1 (seen in the last tour, not fixed yet)
 1. Fish: still read as dark torpedoes as long as the duck, drawn at the surface. Wants a smaller fish, under the
    surface, seen as a shadow and a flank, never from the side out of the water.
