@@ -2,10 +2,12 @@ extends Node3D
 ## [art3] Junk look-dev (rendered): every junk look, a few dressed scans and the 16 litter kinds on dark
 ## ground, at the globe's radius so the shaders' planet-up holds.
 ##   xvfb-run ... godot --path . --rendering-driver opengl3 res://tools/junk_lookdev.tscn -- --out=PNG [--debug]
+##   --kit=junk_kit_b: only the looks of that kit, closer, one row per piece, sizes printed ([lookdev] lines)
 # Look-dev: the litter kinds and every junk look on a dark ground, R metres from the planet centre
 # (so the shaders' "up" works). Saves OUT png.
 const R := 6000.0
 var out: String = "screenshots/art/junk/lookdev.png"
+var kit: String = ""
 var frames: int = 0
 var root3: Node3D
 
@@ -13,6 +15,8 @@ func _ready() -> void:
 	for a: String in OS.get_cmdline_user_args():
 		if a.begins_with("--out="):
 			out = a.substr(6)
+		if a.begins_with("--kit="):
+			kit = a.substr(6)
 	root3 = self
 	var o := Vector3(0, R, 0)
 	var env := WorldEnvironment.new()
@@ -50,6 +54,9 @@ func _ready() -> void:
 	var looks: PackedStringArray = JunkLooks.all_looks()
 	var models: Array[String] = ["trashbag", "can_rusted", "bleach_bottle", "Television_01", "cardboard_box_01", "plastic_jerrycan"]
 	var k: int = 0
+	if kit != "":
+		_kit_sheet(o, cam, looks)
+		return
 	for look: String in looks:
 		var mi := MeshInstance3D.new()
 		mi.mesh = JunkLooks.look_mesh(look, 0)
@@ -109,6 +116,39 @@ func _ready() -> void:
 		b2.position = o + Vector3(0, 0, -3.2)
 		add_child(b2)
 	lit.free()
+
+## One row per kit piece: every look that shows it, at its fitted size, Lumi-high post for scale.
+func _kit_sheet(o: Vector3, cam: Camera3D, looks: PackedStringArray) -> void:
+	var rows: Dictionary = {}
+	for look: String in looks:
+		var piece: String = str(JunkLooks.spec(look).get("mesh", ""))
+		if JunkLooks.kit_of(piece) != kit:
+			continue
+		if not rows.has(piece):
+			rows[piece] = []
+		(rows[piece] as Array).append(look)
+	var r: int = 0
+	for piece: String in rows:
+		var c: int = 0
+		for look: String in rows[piece]:
+			var mi := MeshInstance3D.new()
+			mi.mesh = JunkLooks.look_mesh(look, 0)
+			var box: AABB = JunkLooks.look_aabb(look, "")
+			mi.position = o + Vector3((r % 2) * 3.4 + c * 0.75, -box.position.y, (r / 2) * 0.95)
+			mi.rotation.y = 0.5
+			add_child(mi)
+			print("[lookdev] %s as %s: %.2f x %.2f x %.2f m" % [look, piece, box.size.x, box.size.y, box.size.z])
+			c += 1
+		r += 1
+	var post := MeshInstance3D.new()
+	var pb := BoxMesh.new()
+	pb.size = Vector3(0.05, 0.6, 0.05)  # Lumi is about this high
+	post.mesh = pb
+	post.position = o + Vector3(-0.4, 0.3, 0.0)
+	add_child(post)
+	cam.fov = 30
+	cam.look_at_from_position(o + Vector3(3.0, 5.2, 7.6), o + Vector3(3.0, 0.0, 1.3), Vector3.UP)
+
 
 func _process(_d: float) -> void:
 	frames += 1

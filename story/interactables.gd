@@ -28,6 +28,7 @@ func count() -> int:
 func nearest(pos: Vector3) -> Dictionary:
 	var best: Dictionary = {}
 	var best_d: float = INF
+	var best_low: bool = true
 	for i: int in range(_items.size() - 1, -1, -1):
 		var e: Dictionary = _items[i]
 		var nv: Variant = e["node"]
@@ -45,9 +46,15 @@ func nearest(pos: Vector3) -> Dictionary:
 			var dv: Vector3 = n.global_position - pos
 			var u: Vector3 = pos.normalized()
 			d = (dv - u * dv.dot(u)).length()
-		if d < float(e["r"]) and d < best_d:
+		if d >= float(e["r"]):
+			continue
+		# An entry marked "low" (an animal to pet) never takes E from a thing of the job in reach:
+		# a cat sitting by the rocket had the prompt and the key, and the rocket's list did not open.
+		var low: bool = bool(e.get("low", false))
+		if best.is_empty() or (best_low and not low) or (low == best_low and d < best_d):
 			best_d = d
 			best = e
+			best_low = low
 	return best
 
 

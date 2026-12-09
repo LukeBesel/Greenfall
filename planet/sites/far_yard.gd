@@ -24,6 +24,10 @@ const SPOTS: Dictionary = {
 	"bot_bay": [Vector3(8.0, 0, 7.6), -PI * 0.5, Vector2(3.2, 2.6), "bot_bay", 2.6],
 }
 const ORDER: Array[String] = ["bench", "locker", "bot_bay"]
+## Spots whose sign post stands on the front corner away from the rocket. The Locker's stood 0.5 m
+## from the line between the play camera and Lumi at the rocket's E spot (as after landing), its
+## panel over him (tools/walk_bases.gd sightlines).
+const SIGN_FAR_CORNER: Array[String] = ["locker"]
 const DEPOT_AT := Vector3(-8.0, 0, 2.0)
 const BIN_AT := Vector3(-8.0, 0, -1.3)
 const SIDE_YAW: float = PI * 0.5
@@ -77,6 +81,7 @@ static func mark_built(site: int, id: String) -> void:
 	(st["yard"] as Dictionary)[id] = true
 	if id == "bot_bay":
 		BotBay.mark_built(str(site))
+		Research.grant("salvage_logic")  # as the home Bot Bay: the first robot can be built here
 	elif id == "locker":
 		GameState.flags["locker_owned"] = true
 
@@ -202,7 +207,10 @@ func _make(i: int) -> void:
 		holder.transform = Transform3D(Basis(Vector3.UP, float(sp[1])), sp[0])
 		root.add_child(holder)
 		var size: Vector2 = sp[2]
-		BuildSpot.mark(holder, id, size, func() -> bool: return FarYard.is_built(i, id), Callable(), str(sp[3]))
+		var spot: BuildSpot = BuildSpot.mark(holder, id, size, func() -> bool: return FarYard.is_built(i, id), Callable(), str(sp[3]))
+		var post: Node3D = spot.get_node_or_null("Sign") as Node3D
+		if post and id in SIGN_FAR_CORNER:  # the other front corner, out of the camera's line at the rocket
+			post.position.x = -post.position.x
 		var e := Node3D.new()
 		e.name = "E"
 		e.position = Vector3(0, 0, size.y * 0.5 + 0.9)
@@ -213,6 +221,7 @@ func _make(i: int) -> void:
 			func() -> void: _use(i, id),
 			func() -> bool: return is_instance_valid(e) and e.is_inside_tree() and not sites.hop.flying and (id == "locker" or not FarYard.is_built(i, id)))
 		_stand(i, id, holder)
+	_block(i)
 	print("[faryard] base %d (%s): bin ready; built %s" % [i, HubPlan.hub_name(planet, i), str(ORDER.filter(func(id: String) -> bool: return FarYard.is_built(i, id)))])
 	if DevHooks.has("faryard-look"):
 		_dev_look.call_deferred(i)
@@ -235,6 +244,16 @@ func _make(i: int) -> void:
 			var d: Vector3 = (lm["pos"] as Vector3).normalized()
 			print("[faryard] base %d landmark at site-local (%.1f, %.1f, %.1f); why '%s', escapes %s, open spot %.1f m off" % [i, lp.x, lp.y, lp.z,
 				tr_.why(d) if tr_ else "?", str(tr_.escapes(d)) if tr_ else "?", tr_.open_spot(lm["pos"]).distance_to(lm["pos"]) if tr_ else -1.0])
+
+
+## The yard's machines that stand (bin, scale, what is built) are obstacles for this base's
+## robots: they route and unload round them like round the town's walls.
+func _block(i: int) -> void:
+	var crew: SphereCrew = so.crews.crew if so.get("crews") != null and so.crews else null
+	var root: Node3D = _roots.get(i) as Node3D
+	if crew == null or root == null or crew.surface == null:
+		return
+	crew.set_obstacles("faryard%d" % i, SphereObstacles.circles(root, crew.surface))
 
 
 ## The machine on its spot (hidden until built; the Bot Bay shows itself).
@@ -312,6 +331,7 @@ func build(i: int, id: String, free: bool = false) -> bool:
 	Audio.play("hydraulic", 1.0, -6.0)
 	Audio.play("chime", 1.0, -4.0)
 	GameState.inc_stat("far_builds")
+	_block(i)
 	EventBus.toast.emit(tr("Built: %s. It is this base's own.") % FarYard.title(id), "info")
 	print("[faryard] base %d: built %s" % [i, id])
 	built.emit(i, id)

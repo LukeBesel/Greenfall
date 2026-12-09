@@ -134,6 +134,7 @@ func bind(o: Objectives) -> void:
 	objectives = o
 	o.changed.connect(func(_i: int) -> void: refresh(true))
 	o.completed.connect(_on_completed)
+	o.nudged.connect(unfold_why)  # [clarity]
 	refresh(false)
 
 
@@ -165,6 +166,18 @@ func refresh(animate: bool) -> void:
 	if animate:
 		modulate.a = 0.0
 	create_tween().set_ignore_time_scale(true).tween_property(self, "modulate:a", 1.0, 0.45)
+
+
+## [clarity] The calm nudge: the why line comes back for another WHY_S (it folded away for good).
+func unfold_why() -> void:
+	_step_t = 0.0
+
+
+## [clarity] A step that starts while a menu is open (the Baler is bought AT the bench) used up its
+## why line's WHY_S behind the menu: the player came back to a bare title. The clock waits.
+func _menu_open() -> bool:
+	var w: Node = objectives.world if objectives else null
+	return w != null and w.has_method("any_modal_open") and bool(w.call("any_modal_open"))
 
 
 ## The goals key unfolds the card (the why and the full title).
@@ -232,6 +245,8 @@ func _set_texts(def: Dictionary) -> void:
 	var big: bool = expanded()
 	set_title(title_of(def, big))
 	_pic.set_kind(picture_of(def))
+	if t[1] != _why.text and _why.text != "" and _step_t >= WHY_S:
+		_step_t = 0.0  # [clarity] the why changed under a folded card (a far base's next step, plans that arrived): show it
 	_why.text = t[1]
 	_why.visible = _why.text != "" and (big or _step_t < WHY_S)
 	# The price of the step, when it is short: chips (the sentence it used to say is dropped).
@@ -379,7 +394,8 @@ func _process(delta: float) -> void:
 	var def: Dictionary = objectives.current()
 	if def.is_empty():
 		return
-	_step_t += delta
+	if not _menu_open():
+		_step_t += delta
 	var raw: String = objectives.situation
 	if objectives.situation_price:  # [v9d] a price is shown as cost chips, never as a sentence
 		raw = ""

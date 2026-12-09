@@ -277,7 +277,7 @@ static func research_cats() -> Array:
 
 static func research() -> Array:
 	var out: Array = []
-	for id: String in Research.ids():
+	for id: String in Research.shown_ids():  # [end] without the nodes a closed planet's tech locks for good
 		var d: Dictionary = Research.def(id)
 		var st: String = Research.status(id)
 		var cost: Dictionary = {"cubes": Research.cost(id).to_float()}
@@ -332,7 +332,7 @@ static func research() -> Array:
 
 static func research_counter() -> String:
 	var a: Dictionary = Research.active()
-	var line: String = _tr("RESEARCHED  %d / %d") % [Research.done_list().size(), Research.ids().size()]
+	var line: String = _tr("RESEARCHED  %d / %d") % [Research.done_list().size() if not OnePlanet.on() else Research.shown_done(), Research.shown_ids().size()]
 	if not a.is_empty():
 		line = _tr("%s  ·  %s left") % [_tr(str(Research.def(Research.active_id()).get("name", ""))), Research.time_text(Research.remaining())] + "     " + line
 	return line

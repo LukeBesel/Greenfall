@@ -18,6 +18,30 @@ func test_every_look_names_a_junk_model_and_a_kit_piece() -> void:
 		assert_lte(total, 1.0, "shares of %s leave room for the model itself or fill it" % model)
 
 
+## [junk2] Two kits: every piece of each is used by a look, comes with both LODs and its kit's
+## three maps, and the colony kit has its own tone (its hull white blows out at the old kit's).
+func test_both_kits_are_whole_and_used() -> void:
+	var used: Dictionary = {}
+	for look: String in JunkLooks.all_looks():
+		used[str(JunkLooks.spec(look).get("mesh", ""))] = true
+	JunkLooks.kit_mesh("", 0)
+	var per_kit: Dictionary = {}
+	for piece: String in JunkLooks._kit_of:
+		var kit: String = JunkLooks.kit_of(piece)
+		per_kit[kit] = int(per_kit.get(kit, 0)) + 1
+		assert_true(used.has(piece), "kit piece %s (%s) is shown by a look" % [piece, kit])
+		assert_not_null(JunkLooks.kit_mesh(piece, 1), piece + " has a far mesh")
+	for kit: String in JunkLooks.KITS:
+		assert_gt(int(per_kit.get(kit, 0)), 5, kit + " holds its pieces")
+		for t: String in ["albedo", "orm", "normal"]:
+			assert_true(ResourceLoader.exists("%s%s_%s.png" % [JunkLooks.KIT_DIR, kit, t]), "%s %s map" % [kit, t])
+	assert_eq(JunkLooks.kit_of("power_cell"), "junk_kit_b")
+	assert_eq(JunkLooks.kit_of("crt_monitor"), "junk_kit")
+	assert_true((JunkLooks.data().get("tone", {}) as Dictionary).has("kit_b"), "the colony kit has a tone")
+	var m: ShaderMaterial = JunkLooks.look_mesh("oil_tin#0", 0).surface_get_material(0)
+	assert_eq((m.get_shader_parameter("albedo_tex") as Texture2D).resource_path, "res://art/models/junk/junk_kit_b_albedo.png", "a colony look wears the colony atlas")
+
+
 func test_a_look_sits_on_its_hosts_base_and_centre() -> void:
 	for look: String in JunkLooks.all_looks():
 		var host: AABB = AssetLib.model_aabb(JunkLooks.host(look))

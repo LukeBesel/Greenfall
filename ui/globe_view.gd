@@ -230,7 +230,7 @@ func _ready() -> void:
 	_rows.add_theme_constant_override("separation", 4)
 	b1.add_child(_rows)
 	for k: Array in [["junk", _legend_col(PlanetData.State.JUNK), tr("Not cleaned yet")], ["clean", _legend_col(PlanetData.State.CLEAN), tr("Cleaned")],
-			["planted", _legend_col(PlanetData.State.PLANTED), tr("Planted")], ["growing", _legend_col(PlanetData.State.GROWING), tr("Growing")],
+			["planted", _legend_col(PlanetData.State.PLANTED), tr("Greening") if AutoGrow.on() else tr("Planted")], ["growing", _legend_col(PlanetData.State.GROWING), tr("Growing")],  # [v13goals] it greens by itself
 			["restored", _legend_col(PlanetData.State.RESTORED), tr("Restored")], ["cities", CREAM, tr("Cities")],
 			["hubs", MapGlyphs.LEAF, tr("Hubs")]]:
 		var r: HBoxContainer = UITheme.stat_row(k[1], k[2])
@@ -526,6 +526,7 @@ func close_view() -> void:
 	is_open = false
 	_root.visible = false
 	_set_handheld(false)
+	Audio.play("whoosh", 1.1, -12.0)  # the hologram folds away (opening had a sound, closing had none)
 	EventBus.ui_modal_changed.emit(false)
 	closed.emit()
 

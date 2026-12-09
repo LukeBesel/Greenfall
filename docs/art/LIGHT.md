@@ -1,0 +1,41 @@
+# Light, sky, water and regrowth (track A4): state, 8 Dec 2026
+
+Everything here was rendered on software GL (Compatibility, Low, 960x540) and looked at. Nothing is evidence about
+the Mac (Metal, Forward+, High, 60 fps). Boards: `light_board.jpg`, `regrowth_board.jpg` (before = `wt/art-main`).
+
+## How to look
+- `tools/light_tour.sh OUT` renders seven play views (yard, town edge, lake, cleaned land, Lumi close, map open,
+  workbench open) at dawn, noon, dusk and night from one load, and prints `tools/frame_stats.py` for them (15 min).
+  The four hours are found from the sun at that place (dawn and dusk: the primary 6 degrees up).
+- A far base: `tools/light_tour.sh OUT --orbit-hop=1 --hop-skip --light-tour-views=here`.
+- The five regrowth levels: `LIFE=6,1,162,-162 tools/light_tour.sh OUT --light-tour-views=stages,land_low --light-tour-times=noon,dusk`.
+
+## What changed
+- Fill light: by day the unshadowed companion sun fills the shadows; with the suns low it grazes the ground and
+  shade fell to navy (the pad at dusk: 25 of 255). The sky fill now doubles and warms at dawn and dusk, and is a
+  cool grey-blue (not pure blue) at night. Night keeps less colour and contrast than day.
+- Sky: with the sun low the dome is deeper and greyer over a warm band all round; dusty air is greyer overhead with
+  the tan haze standing higher; clouds have broken edges; the day moon is a pale ghost (it was a dotted grey ball).
+- Water: far water mirrors the warm low band; dirty day water is grey-green, mirrors more sky and has a shore line.
+- Regrowth: what stands on a cell follows its hex level (`CellVerdure.stage_of`): 1 bare soil, moss, thin young
+  grass; 2 a short lawn in drifts; 3 a few small flowers, longer grass, first bushes; 4 tall grass, ferns, saplings,
+  young trees; 5 grown trees. Greens are the art direction's olive ramp; petals do not glow under the moon.
+
+## Numbers (frame_stats; before -> after)
+| View | mean | crushed % | saturation | ground band |
+|---|---|---|---|---|
+| Yard, dusk | 63 -> 76 | 0.73 -> 0.10 | 0.53 -> 0.27 | 25 -> 41 |
+| Yard, night | 49 -> 57 | 1.38 -> 0.00 | 0.60 -> 0.41 | 42 -> 48 |
+| Town edge, night | 47 -> 57 | 5.49 -> 0.00 | 0.48 -> 0.30 | 56 -> 63 |
+| Town edge, noon | 96 -> 94 | 1.20 -> 0.99 | 0.34 -> 0.35 | 124 -> 121 |
+| Lumi close, dusk | 74 -> 85 | 1.17 -> 0.13 | 0.56 -> 0.30 | 36 -> 48 |
+| Lake, night | 56 -> 64 | 0.71 -> 0.00 | 0.61 -> 0.45 | 56 -> 62 |
+
+## Open
+- Cleaned land at dusk sits under the art direction's ground number (27-39, wanted 40+) where a building shades the field.
+- Town edge and Lumi close at noon: 0.7-1.0% crushed (dark window glass and tyres), over the 0.5% bar.
+- Noon ground band on the pad is 121 (wanted 55-100): the slab material is pale (track A2/A3), exposure is already down.
+- Night has no warm pools: lamps and lit windows belong to the town and bases tracks.
+- `--look-fx` (light shafts, reflections) needs Forward+: still never seen. Its numbers follow the Mac code review's arithmetic only.
+- Wind and light through leaves are in the flora shader but could not be judged in stills here; needs a clip or the Mac.
+- Trees can still stand between the camera and Lumi.

@@ -66,34 +66,30 @@ func _reload(w: FakeWorld, old: WorldEvents) -> WorldEvents:
 	return _events(w)
 
 
-func test_a_surge_running_at_save_time_is_back_after_the_load() -> void:
+func test_a_shower_running_at_save_time_is_back_after_the_load() -> void:
 	var w: FakeWorld = _world()
 	var ev: WorldEvents = _events(w)
 	ev._process(0.1)  # first tick of play: nothing saved, nothing starts
 	assert_true(ev.active.is_empty())
-	assert_true(ev.start("salvage_surge", true), "a surge starts")
-	var hex: int = int(ev.active["hex"])
-	ev.active["took"] = 7
+	assert_true(ev.start("rain_shower", true), "a shower starts")
+	var dur: float = float(ev.active["dur"])
 	for i: int in 300:
 		ev._process(0.1)  # 30 s of the event
 	var left: float = float(ev.active["left"])
-	assert_almost_eq(left, 90.0, 0.5)
+	assert_almost_eq(left, dur - 30.0, 0.5)
 	var started: float = float(GameState.stats.get("ev_events_started", 0))
 	_toasts = []
 	var ev2: WorldEvents = _reload(w, ev)
 	assert_true(ev2.active.is_empty(), "nothing runs before play starts")
 	ev2._process(0.1)
-	assert_eq(str(ev2.active.get("id", "")), "salvage_surge", "the same event runs again")
-	assert_eq(int(ev2.active["hex"]), hex, "on the same hex")
-	assert_eq(int(ev2.active["took"]), 7, "with the pieces already grabbed")
+	assert_eq(str(ev2.active.get("id", "")), "rain_shower", "the same event runs again")
 	assert_almost_eq(float(ev2.active["left"]), left, 0.3, "with the time it had left")
 	assert_eq(_toasts.size(), 0, "no new toast: %s" % str(_toasts))
 	assert_eq(float(GameState.stats.get("ev_events_started", 0)), started, "not counted as a new event")
-	assert_true(ev2.marker_pos() is Vector3, "the marker is back")
 	# It runs out as it would have, and the next event waits the usual gap.
-	for i: int in 950:
+	for i: int in int(left * 10.0) + 50:
 		ev2._process(0.1)
-	assert_true(ev2.active.is_empty(), "the surge ends when its time is up")
+	assert_true(ev2.active.is_empty(), "the shower ends when its time is up")
 	assert_false(WorldEvents.persist_state().has("active"), "an ended event is not in the save")
 	assert_gte(float(WorldEvents.persist_state()["next_in"]), 200.0, "the next event waits the usual gap")
 
@@ -102,7 +98,7 @@ func test_a_load_never_starts_a_new_event_at_once() -> void:
 	var w: FakeWorld = _world()
 	var ev: WorldEvents = _events(w)
 	ev._process(0.1)
-	for id: String in ["salvage_surge", "rare_part_signal"]:
+	for id: String in ["rain_shower", "rare_part_signal"]:
 		for k: int in 6:
 			assert_true(ev.start(id, true), "%s starts" % id)
 			ev._process(0.1)
@@ -139,13 +135,16 @@ func test_a_signal_keeps_its_part_and_place() -> void:
 
 func test_an_event_that_cannot_come_back_is_dropped_quietly() -> void:
 	var w: FakeWorld = _world()
+	if w.field.part_pos.is_empty():
+		pass_test("no buried parts in the test field")
+		return
 	var ev: WorldEvents = _events(w)
 	ev._process(0.1)
-	assert_true(ev.start("salvage_surge", true))
-	var hex: int = int(ev.active["hex"])
+	assert_true(ev.start("rare_part_signal", true))
+	var part: int = int(ev.active["part"])
 	ev._process(0.1)
 	var ev2: WorldEvents = _reload(w, ev)
-	w.field.hex_clean[hex] = 1  # e.g. the robots finished the hex in the save's last moments
+	w.field.part_found[part] = 1  # e.g. a robot dug it up in the save's last moment
 	_toasts = []
 	for i: int in 20:
 		ev2._process(0.1)
@@ -157,7 +156,7 @@ func test_an_event_that_cannot_come_back_is_dropped_quietly() -> void:
 
 func test_an_old_save_made_during_an_event_waits_the_usual_gap() -> void:
 	# A save from before [v15qa]: the countdown had run out, the running event was not written.
-	GameState.flags["events"] = {"next_in": -0.02, "recent": ["salvage_surge"], "done": {}}
+	GameState.flags["events"] = {"next_in": -0.02, "recent": ["rain_shower"], "done": {}}
 	var w: FakeWorld = _world()
 	var ev: WorldEvents = _events(w)
 	_toasts = []
