@@ -24,3 +24,4 @@ godot-dl/
 .l10n_work/
 /.claude/worktrees/
 /screenshots/check_exit_times.tsv
+/screenshots/.check_exit.lock

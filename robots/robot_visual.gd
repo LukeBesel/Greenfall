@@ -113,6 +113,15 @@ func build(p_type: String, p_look: String) -> void:
 		_build_worker(base_type)
 	if type_id != base_type and _kind == null:
 		_job_kit(type_id)
+		# [a1] A job kit (seed drum, water tank, tool rack) is small parts on the body: only its big
+		# pieces (25 cm and up) cast a shadow.
+		for n: Node in _body.find_children("*", "MeshInstance3D", true, false):
+			var km: MeshInstance3D = n
+			if _near.has(km) or km.mesh == null or km.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
+				continue
+			var ks: Vector3 = km.get_aabb().size * km.global_basis.get_scale() if km.is_inside_tree() else km.get_aabb().size * km.scale
+			if maxf(ks.x, maxf(ks.y, ks.z)) < 0.25:
+				km.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_build_beam()
 
 
@@ -456,6 +465,19 @@ const WORKER_PAINT := {
 		"modern": [Color(0.4, 0.41, 0.46), Color(0.6, 0.51, 0.72)], "hover": [Color(0.42, 0.43, 0.48), Color(0.63, 0.54, 0.75)],
 		"worked": Color(0.52, 0.41, 0.68), "eye": Color(0.8, 0.7, 1.0), "ring": Color(0.95, 0.75, 0.55)},
 }
+## [a1] A second paint scheme for the owner to compare, OFF by default: the Settler livery of
+## docs/ART_DIRECTION.md (the machines the Settlers left share Lumi's warm white shell and wear;
+## each kind keeps its role colour as ONE band and on its working tool). The owner's look above
+## stands unless he picks this one: nothing in the game turns it on. `--worker-livery` (dev flag)
+## builds it for a render. Faces, eyes and lights are the same in both.
+const SETTLER_LIVERY: bool = false
+const SETTLER_SHELL := {"salvage": Color(0.74, 0.7, 0.6), "restored": Color(0.83, 0.8, 0.73), "modern": Color(0.85, 0.82, 0.765), "hover": Color(0.85, 0.82, 0.765)}
+
+
+static func settler_livery() -> bool:
+	return SETTLER_LIVERY or DevHooks.has("worker-livery")
+
+
 ## Pivots and mounting points printed by build_workers.py (robot space, metres).
 const SC := {"head": Vector3(0, 0.7, -0.2), "eyes": Vector3(0, 0.839, -0.312), "antenna": Vector3(0.1, 0.925, -0.165), "boom": Vector3(0, 0.53, 0),
 	"bucket": Vector3(0, 0.2, -0.535), "ram_foot": Vector3(0.312, 0.25, 0.12), "ram_ear": Vector3(0.312, 0.4, -0.25), "wheel_r": 0.15,
@@ -651,10 +673,18 @@ func _build_worker(base_type: String) -> void:
 	# The role colour paints the shell ("paint") and the second colour the panels ("accent"); the
 	# booms, clamps, fork and bucket are worked parts in a deeper, more worn role colour.
 	var role: Color = cols[0]
+	var second: Color = cols[1]
+	var worked_c: Color = paint.get("worked", role.darkened(0.06))
+	if settler_livery():
+		# shell and head in Settler white, the kind's own colour on the band plates and the tool
+		var band: Color = paint.get("worked", cols[0])
+		role = SETTLER_SHELL[look]
+		second = band
+		worked_c = band.darkened(0.06)
 	_mats = {
 		"paint": _hero(role, 3.0, lk, 0.0, 0.36),
-		"accent": _hero(cols[1], 11.0, lk, 0.0, 0.38, -0.02),
-		"bucket": _hero((paint["worked"] as Color).darkened(0.08) if paint.has("worked") else role.darkened(0.12), 17.0, lk, 0.1, 0.4, -0.08),
+		"accent": _hero(second, 11.0, lk, 0.0, 0.38, -0.02),
+		"bucket": _hero(worked_c.darkened(0.06), 17.0, lk, 0.1, 0.4, -0.08),
 		"trim": _hero(Color(0.16, 0.17, 0.19), 7.0, lk, 0.35, 0.42, 0.05),
 		"dark": _hero(Color(0.1, 0.105, 0.115), 5.0, lk, 0.85, 0.3, 0.1),
 		"steel": Mats.metal("steel"),
@@ -663,7 +693,7 @@ func _build_worker(base_type: String) -> void:
 		"lamp": _lamp_mat,
 		"glow": _glow(glow, 2.6),
 	}
-	var worked: ShaderMaterial = _hero(paint.get("worked", role.darkened(0.06)), 13.0, lk, 0.0, 0.4, -0.04)
+	var worked: ShaderMaterial = _hero(worked_c, 13.0, lk, 0.0, 0.4, -0.04)
 	(_mats["bucket"] as ShaderMaterial).set_shader_parameter("edge_wear", 1.0)
 	# The mechanics chip to dark steel, not to the shell's warm primer, and rust less.
 	for key: String in ["trim", "dark"]:
@@ -676,23 +706,27 @@ func _build_worker(base_type: String) -> void:
 	_base = _node(self, Vector3.ZERO)
 	move_child(_base, 0)
 	if not hover:
-		_wpart(_base, pre + "base")
+		# [a1] Shadow budget (perf track: 6 casters a robot; a crew of 26 had 714): the axle frame and
+		# the wheels stand inside the body's own shadow, so they cast none. Body, head shell and the
+		# working tool keep theirs.
+		_wpart(_base, pre + "base", Vector3.ZERO, false)
 		for p: Vector3 in a["wheels"]:
 			var w := _node(_base, p)
 			w.set_meta("r", float(a["wheel_r"]))
-			_wpart(w, pre + "tyre")
+			_wpart(w, pre + "tyre", Vector3.ZERO, false)
 			if lit:
 				_wpart(w, pre + "hub_glow", Vector3.ZERO, false)
 			_wheels.append(w)
 	else:
 		for p: Vector3 in a["pods"]:
 			var pod := _node(_body, p)
-			_wpart(pod, pre + "pod")
+			_wpart(pod, pre + "pod", Vector3.ZERO, false)
 			_wpart(pod, pre + "pod_glow", Vector3.ZERO, false)
 			_pods.append(pod)
 	# [r3] Two-tone: the body's trim panels in the second (pale) colour over the role colour.
 	var dark_trim: Material = _mats["trim"]
-	_mats["trim"] = _hero((cols[1] as Color).darkened(0.04), 19.0, lk, 0.0, 0.4, -0.02)
+	# (Settler livery: the panels stay shell white, so the band plates are the one colour.)
+	_mats["trim"] = _hero((role if settler_livery() else second).darkened(0.04), 19.0, lk, 0.0, 0.4, -0.02)
 	_wpart(_body, pre + "body")
 	_mats["trim"] = dark_trim
 	_wpart(_body, pre + "lamps", Vector3.ZERO, false)
@@ -726,6 +760,7 @@ func _build_worker(base_type: String) -> void:
 	neck.material_override = _mats["dark"]
 	neck.visibility_range_end = FAR_M
 	neck.visibility_range_end_margin = 3.0
+	neck.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_head.add_child(neck)
 	_near.append(neck)
 	var head_at := Vector3(0, 0.175, -0.01) if sc else Vector3(0, 0.2, -0.02)
@@ -782,6 +817,15 @@ func _build_worker(base_type: String) -> void:
 			fm.visibility_range_end = FAR_M
 			fm.visibility_range_end_margin = 3.0
 			_near.append(fm)
+	# [a1] Of the face only the big shell casts a shadow (visor, eyes, ear discs and rings lie on it).
+	var shell_fm: MeshInstance3D = null
+	for fn: Node in face.find_children("*", "MeshInstance3D", true, false):
+		var fmi: MeshInstance3D = fn
+		if shell_fm == null or fmi.get_aabb().get_volume() > shell_fm.get_aabb().get_volume():
+			shell_fm = fmi
+	for fn: Node in face.find_children("*", "MeshInstance3D", true, false):
+		if fn != shell_fm:
+			(fn as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var top: Vector3 = head_at + Vector3(0, hw * 0.8 * 0.5, 0)
 	if sc:
 		# The old whip antenna with its amber beacon, up on the new crown.
