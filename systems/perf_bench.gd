@@ -326,6 +326,10 @@ func _restore(snap: Dictionary) -> void:
 	await _tree.process_frame
 	await Loader.wait_done()
 	cover.queue_free()
+	# The same point after every load, however busy the machine: two seconds of GAME time (the
+	# world's first refreshes, the yard's and the HUD's, run on game timers; a count of frames was
+	# before them on a loaded box and after them on a quiet one), and a few frames on top.
+	await _tree.create_timer(2.0, false).timeout
 	for k: int in 8:
 		await _tree.process_frame
 
