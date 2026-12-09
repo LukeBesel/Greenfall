@@ -443,21 +443,10 @@ func _build() -> void:
 	hover_light.shadow_enabled = false
 	hover_light.light_cull_mask = 0xFFFFF & ~(1 << 18)  # [fauna2] not on animals (FaunaRig.LAYER): no cyan cats
 	_float.add_child(hover_light)
-	# His own soft key light (only lights his meshes) so he reads against the busy world.
-	var key := OmniLight3D.new()
-	key.light_color = Color(1.0, 0.93, 0.84)
-	key.light_energy = 0.3  # [a1] was 0.8: it flattened him to white in every light and lit him at night
-	key.omni_range = 2.2
-	key.omni_attenuation = 1.2
-	key.light_cull_mask = HERO_LAYER
-	key.shadow_enabled = false
-	key.light_specular = 0.4
-	key.position = Vector3(0.4, 1.5, 0.9)  # above/behind: the side the game camera usually sees
-	_float.add_child(key)
-	var fill := key.duplicate() as OmniLight3D
-	fill.light_energy = 0.15
-	fill.position = Vector3(-0.5, 1.1, -1.0)  # soft front fill for the face and chest
-	_float.add_child(fill)
+	# [a1] He carries ONE light, the hover lamp above (perf track's light budget: on Low and on the
+	# Compatibility fallback a mesh is lit by at most 8 omnis, and the yard has its own). The two
+	# helper lights that lit only his own meshes are gone: the paint's rim and the scene's light
+	# carry him (they were already down to 0.3 and 0.15).
 	var icon: String = str(v.get("icon", "recycle"))
 	_icon = null
 	_icon_mesh = null
@@ -1116,6 +1105,7 @@ func set_beacon(amount: float) -> void:
 	if _beacon_mat:
 		_beacon_mat.emission_energy_multiplier = 0.15 + amount * 6.0
 		_beacon_light.light_energy = amount * 1.6
+		_beacon_light.visible = amount > 0.02  # [a1] a light only while the detector signals
 
 
 func beacon_world() -> Vector3:

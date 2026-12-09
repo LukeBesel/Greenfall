@@ -619,6 +619,22 @@ static func worker_cost(base_type: String, p_look: String) -> Dictionary:
 	return {"near": near, "far": far, "near_draws": draws, "far_draws": 2}
 
 
+static var _shade_tx: GradientTexture2D
+static func _shade_tex() -> GradientTexture2D:
+	if _shade_tx == null:
+		var g := Gradient.new()
+		g.offsets = PackedFloat32Array([0.0, 0.45, 0.8, 1.0])
+		g.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.18), Color(1, 1, 1, 0)])
+		_shade_tx = GradientTexture2D.new()
+		_shade_tx.gradient = g
+		_shade_tx.fill = GradientTexture2D.FILL_RADIAL
+		_shade_tx.fill_from = Vector2(0.5, 0.5)
+		_shade_tx.fill_to = Vector2(1.0, 0.5)
+		_shade_tx.width = 64
+		_shade_tx.height = 64
+	return _shade_tx
+
+
 ## [a1] A wheel is one surface: rubber, and the hub in the panel colour (worker_wheel.gdshader).
 func _wheel_mat(hub: Color, grime: float) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
@@ -921,6 +937,23 @@ func _build_worker(base_type: String) -> void:
 	# Just under the ring, above the litter and slabs the robot stands among.
 	_ground.position = Vector3(0, 0.09, 0.05)
 	add_child(_ground)
+	# [a1] Contact: a soft dark patch under the chassis, on the same found floor as the glow, so a
+	# parked robot does not float at night or in shade (one draw; it rides under the glow plane).
+	var shade := MeshInstance3D.new()
+	var sq := PlaneMesh.new()
+	sq.size = Vector2(1.5, 2.1) if base_type == "haulbug" else Vector2(1.4, 1.6)
+	shade.mesh = sq
+	var sm := StandardMaterial3D.new()
+	sm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	sm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	sm.albedo_texture = _shade_tex()
+	sm.albedo_color = Color(0.03, 0.035, 0.05, 0.42)
+	sm.render_priority = -2
+	shade.material_override = sm
+	shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	shade.position = Vector3(0, -0.012, -0.05)
+	shade.name = "contact"
+	_ground.add_child(shade)
 	_glance_t = randf_range(0.5, 3.0)
 	_tint_ground()
 
