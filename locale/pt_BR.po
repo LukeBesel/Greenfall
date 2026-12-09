@@ -740,8 +740,8 @@ msgid "New Lumi design: %s"
 msgstr "Novo visual do Lumi: %s"
 
 #: planet/sites/hub_purpose.gd:181
-msgid "%s: %d%% clean, up %d%% while you were away."
-msgstr "%s: %d%% limpo, +%d%% enquanto você estava fora."
+msgid "%s: %d%% clean, up %d%% since your last visit."
+msgstr "%s: %d%% limpo, +%d%% desde sua última visita."
 
 #: planet/sites/hub_purpose.gd:270
 msgid "Clean hexes here to wake the %s: %d / %d"
@@ -825,15 +825,15 @@ msgstr "%s   %d%% LIMPO"
 msgid "%s   BASES %d/%d"
 msgstr "%s   BASES %d/%d"
 
-#: planet/sites/hub_purpose.gd:559
+#: planet/sites/hub_purpose.gd:562
 msgid "Restored. Next: take the rocket to %s."
 msgstr "Restaurado. A seguir: pegue o foguete para %s."
 
-#: planet/sites/hub_purpose.gd:563
+#: planet/sites/hub_purpose.gd:566
 msgid "All %d bases stand. Build the drive at the rocket."
 msgstr "As %d bases estão de pé. Construa o propulsor no foguete."
 
-#: planet/sites/hub_purpose.gd:821
+#: planet/sites/hub_purpose.gd:824
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
@@ -1699,55 +1699,55 @@ msgstr "Obrigada, {name}. Estamos em casa."
 msgid "The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the hologram ({open_globe})."
 msgstr "A Cradle está em casa. A Arca de Sementes está aberta: cada flor em Verdance conta para a próxima onda. O progresso aparece no holograma ({open_globe})."
 
-#: story/core_charge.gd:246
+#: story/core_charge.gd:253
 msgid "Bloom Core 100%. Lumi's core is full of green light."
 msgstr "Núcleo Floral 100%. O núcleo de Lumi está cheio de luz verde."
 
-#: story/core_charge.gd:273
+#: story/core_charge.gd:280
 msgid "Bloom Core  25%"
 msgstr "Núcleo Floral  25%"
 
-#: story/core_charge.gd:274
+#: story/core_charge.gd:281
 msgid "There. The relay just locked on. Lumi, I can hear you properly now. Clear as the old days."
 msgstr "Pronto. O relé acabou de travar. Lumi, agora eu te ouço direito. Claro como nos velhos tempos."
 
-#: story/core_charge.gd:294
+#: story/core_charge.gd:301
 msgid "A memory  ·  the garden deck of the Cradle"
 msgstr "Uma lembrança  ·  o deck jardim da Cradle"
 
-#: story/core_charge.gd:305
+#: story/core_charge.gd:312
 msgid "Remember the garden deck? You watered every bed twice, just to be sure."
 msgstr "Lembra do deck jardim? Você regava cada canteiro duas vezes, só para garantir."
 
-#: story/core_charge.gd:308
+#: story/core_charge.gd:315
 msgid "Every patch you clean down there turns into a bed like these. You're not lost, Lumi. You're bringing it back."
 msgstr "Cada pedaço que você limpa lá embaixo vira um canteiro como estes. Você não está perdido, Lumi. Está trazendo tudo de volta."
 
-#: story/core_charge.gd:312
+#: story/core_charge.gd:319
 msgid "Bloom Core 25%: WREN's signal is clear now."
 msgstr "Núcleo Floral 25%: o sinal da WREN está claro agora."
 
-#: story/core_charge.gd:330
+#: story/core_charge.gd:337
 msgid "Bloom Core 50%: Lumi's glow is back, brighter than it has been in years."
 msgstr "Núcleo Floral 50%: o brilho de Lumi voltou, mais forte do que em anos."
 
-#: story/core_charge.gd:332
+#: story/core_charge.gd:339
 msgid "Half charged. You're glowing, Lumi. Properly glowing. I'd forgotten you could be this bright."
 msgstr "Meia carga. Você está brilhando, Lumi. Brilhando de verdade. Eu tinha esquecido como você podia ser brilhante."
 
-#: story/core_charge.gd:366
+#: story/core_charge.gd:373
 msgid "That night..."
 msgstr "Naquela noite..."
 
-#: story/core_charge.gd:390
+#: story/core_charge.gd:397
 msgid "Lumi, look up. That light. West to east, steady, not twinkling."
 msgstr "Lumi, olha para cima. Aquela luz. De oeste para leste, firme, sem piscar."
 
-#: story/core_charge.gd:395
+#: story/core_charge.gd:402
 msgid "That's the Cradle. When your core lit up, the ark heard it. She turned around. We're coming back for you."
 msgstr "É a Cradle. Quando seu núcleo acendeu, a arca ouviu. Ela deu meia-volta. Estamos voltando para te buscar."
 
-#: story/core_charge.gd:405
+#: story/core_charge.gd:412
 msgid "Bloom Core 75%: the Cradle is on its way home. Look for it crossing the night sky."
 msgstr "Núcleo Floral 75%: a Cradle está voltando para casa. Procure por ela cruzando o céu à noite."
 
@@ -2122,7 +2122,7 @@ msgstr "Seu baú está cheio. Siga o feixe até a lixeira desta base."
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "Seu peito está cheio. Volte para casa: a lixeira fica embaixo da fumaça alta."
 
-#: story/objectives.gd:1742 tools/walk_travel.gd:391
+#: story/objectives.gd:1742 tools/walk_travel.gd:404
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "Leve seu fardo até a balança ao lado da lixeira desta base."
 
@@ -2741,35 +2741,35 @@ msgstr "Construa no Retorno da Cradle, em Verdance"
 msgid "Rocket drive built: %s."
 msgstr "Propulsor construído: %s."
 
-#: systems/homeward_director.gd:405
+#: systems/homeward_director.gd:410
 msgid "Intercepted: %s"
 msgstr "Interceptado: %s"
 
-#: systems/homeward_director.gd:420
+#: systems/homeward_director.gd:425
 msgid "%s: %s"
 msgstr "%s: %s"
 
-#: systems/homeward_director.gd:433
+#: systems/homeward_director.gd:438
 msgid "%s is restored. System: %d%%."
 msgstr "%s está restaurado. Sistema: %d%%."
 
-#: systems/homeward_director.gd:436
+#: systems/homeward_director.gd:441
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "Artefato: %s. Escolha de relíquia +1 (Ponte da Arca)."
 
-#: systems/homeward_director.gd:444
+#: systems/homeward_director.gd:449
 msgid "Every planet in the system is alive. The Settlers will wake to five green worlds."
 msgstr "Todos os planetas do sistema estão vivos. Os Colonos vão acordar diante de cinco mundos verdes."
 
-#: systems/homeward_director.gd:620
+#: systems/homeward_director.gd:625
 msgid "E   launch home"
 msgstr "E   decolar para casa"
 
-#: systems/homeward_director.gd:620
+#: systems/homeward_director.gd:625
 msgid "E   plant the last seed"
 msgstr "E   plantar a última semente"
 
-#: systems/homeward_director.gd:631
+#: systems/homeward_director.gd:636
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "A última semente está na terra. Está tudo pronto. Aperte {interact} aqui de novo para decolar para casa."
 
@@ -16902,6 +16902,9 @@ msgstr "Aquele pórtico sucateou a frota de mineração quando o dinheiro acabou
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Um mundo de ferrugem, verde. Os velhos guindastes têm flores aos pés. As contas estão fechadas, {name}. Nós as equilibramos."
+
+#~ msgid "%s: %d%% clean, up %d%% while you were away."
+#~ msgstr "%s: %d%% limpo, +%d%% enquanto você estava fora."
 
 #~ msgid "Clean hexes round this base. Then wake its %s."
 #~ msgstr "Limpe hexágonos em volta desta base. Depois acorde o %s dela."

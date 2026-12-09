@@ -178,7 +178,7 @@ func _enter(i: int, by_rocket: bool) -> void:
 		var gain: int = int(round((clean - was) * 100.0))
 		var line: String = crew_line(i)
 		if gain >= 1:
-			EventBus.toast.emit(tr("%s: %d%% clean, up %d%% while you were away.") % [HubPlan.hub_name(planet, i), int(clean * 100.0), gain], "info")
+			EventBus.toast.emit(tr("%s: %d%% clean, up %d%% since your last visit.") % [HubPlan.hub_name(planet, i), int(clean * 100.0), gain], "info")
 		elif line != "":
 			EventBus.toast.emit("%s: %s" % [HubPlan.hub_name(planet, i), line], "info")
 	st["last_clean"] = clean
