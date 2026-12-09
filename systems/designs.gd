@@ -134,7 +134,7 @@ static func progress_text(id: String) -> String:
 		return ""
 	var unit: String = str(best_c.get("unit", ""))
 	if unit == "Mk":
-		return TranslationServer.translate("Best fleet: %s") % Economy.tier_name(int(cond_value(best_c)))
+		return TranslationServer.translate("Most robots: %s") % Economy.tier_name(int(cond_value(best_c)))
 	return "%d / %d %s" % [int(cond_value(best_c)), int(best_c.get("target", 1)), TranslationServer.translate(unit)]
 
 

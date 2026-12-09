@@ -493,7 +493,7 @@ static func _story_step(id: String) -> void:
 			var tgt: float = float(ob.current().get("target", 1))
 			GameState.stats["hexes_cleaned"] = minf(float(GameState.stats.get("hexes_cleaned", 0.0)), tgt - 1.0)  # far bases cleaned past it
 			await _judge(id, id, {"trash": true})
-			if id == "hex":  # "Too heavy. Upgrade Lift at the bench.": the bench only when the Lift can be paid
+			if id == "hex":  # "Too heavy. Buy Lift Strength at the workbench.": the bench only when the Lift can be paid
 				_broke()
 				Pace.heavy_at = Time.get_ticks_msec()
 				await _judge(id + " too heavy, no cubes", id, {"trash": true})

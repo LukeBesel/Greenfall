@@ -647,7 +647,7 @@ func _update_supply() -> void:
 	for pid: int in zone:
 		alive += world.field.piece_alive[pid]
 	var need: int = maxi(1, int(ceil(int(active["n0"]) * 0.08)))
-	active["progress"] = tr("%d pieces of junk left around the crate") % maxi(alive - need, 0)
+	active["progress"] = tr("%d pieces of trash left around the crate") % maxi(alive - need, 0)
 	if bool(active["landed"]) and alive <= need:
 		var pos: Vector3 = active["pos"]
 		if is_instance_valid(crate):
