@@ -993,7 +993,9 @@ a one-line summary on the clipboard. F9 or Esc stops the route early or closes t
 - **Lumi's far stand-in** (`planet/lumi_lod.gd`, beyond 30 m: Command view, where he is under a
   pixel; rendered and looked at) merged his full meshes: 97,878 triangles. It is now built from
   each mesh's coarsest imported level of detail: 7,416 triangles, same 24 surfaces, no shadows.
-  Still open: it is rebuilt every 4 s while the camera is far (30 ms on this box each time).
+  It was also re-merged every 4 s while the camera was far (30 ms on this box each time, in the
+  view where the player watches robots work): now it is built once and again only when his look
+  changes (which meshes show, their materials; `tests/test_lumi_lod.gd`).
 - **Boxes restarting during renders.** Looked for a leak across back-to-back renders on this box:
   no Xvfb or game process left behind, /tmp 322 MB and flat, disk 26%, no swap in use; a rendered
   run peaks at 3-5 GB of 16. This box restarted twice too, once in a render and once in a full
