@@ -36,6 +36,14 @@ and key strip draw one badge style and follow the controller.
 - After the checklist (b5pad/03): three pointers at once: a purple arrow at the left screen edge, a white arrow on the
   ground pointing right, yellow arrows painted on the pad. (known: guide / fx) A rainbow fringe along the sea horizon;
   black blotches on a pink building (ivy cards, A2). The rate "+0.43/s" still stands by the cube count (C14).
+- Workbench (b5pad/07): solid panels now, every line readable; a locked row says why ("Needs Baler Lv 1"); "Need 70
+  more cubes." under the price. C3 of the old list is answered for the workbench.
+- At the workbench in play (b5pad/06): the prompt "A Open the workbench" has the red line "BURIED PART · SIGNAL 71%"
+  directly under it: no longer on top of each other, but an alarm-red line under the one thing he should do. A wide
+  white arc (the ground ring) crosses the bottom of the screen and reads as glare. A purple arrow sits at the left
+  screen edge while the card says "Save up for the Baler" (it points at nothing he was told about). From this side the
+  workbench shows the camera a blank pale back panel. (guidance G12, fx A5, bases A3)
+- The pause menu's "Photo mode" did nothing at all (fixed here, see the controller section): found by the pad walk.
 - Command view opened by accident with no robot (b5pad/02): it now says "No robots here yet. Build one at the
   workbench." and how to leave; B leaves it too.
 
