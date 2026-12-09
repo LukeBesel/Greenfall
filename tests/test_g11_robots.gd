@@ -237,3 +237,67 @@ func test_scoopie_mows_its_hex_lane_by_lane() -> void:
 	assert_lt(t, bare * 1.25, "no slower than before (%.0f s for a hex, %.0f s at the bare rate)" % [t, bare])
 	crew.tick(dt)
 	assert_almost_eq(b.speed, full_speed, 0.001, "off the lane it drives at its own speed again")
+
+
+# --- A bale on land the scale is not joined to ------------------------------------------------------
+
+func test_a_bale_on_another_shore_is_left_without_a_search() -> void:
+	var w: Dictionary = _crew_world()
+	var crew: SphereCrew = w["crew"]
+	var cells: SphereCells = w["cells"]
+	# A patch of land (seven hexes) with two rings of lake round it, 8 hexes from the base.
+	var ring8: PackedInt32Array = _g5.cells_around(100, 8)
+	var mid: int = ring8[ring8.size() - 1]
+	var patch: Dictionary = {}
+	for c: int in _g5.cells_around(mid, 1):
+		patch[c] = true
+	for c: int in _g5.cells_around(mid, 3):
+		if not patch.has(c):
+			cells.state[c] = 5
+	assert_false(crew.haul_land(100).has(mid), "the patch is not joined to the base's land")
+	assert_true(crew.haul_land(100).has(_g5.cells_around(100, 2)[9]), "the ground round the base is")
+	assert_true(crew.route(100, mid, "haul").is_empty(), "and no route leads there")
+	var far: Dictionary = _bale(crew, mid)
+	var u: Dictionary = crew.spawn("haulbug", 0, 100)
+	assert_false(crew._find_haul(u, 100), "nothing to fetch")
+	assert_eq(str(u["idle"]), "no bales", "it is not 'no path': the bale was never tried")
+	assert_eq(str(far["claimed"]), "")
+	assert_false(crew._skip.has(mid), "no failed search was made")
+	var near: Dictionary = _bale(crew, _g5.cells_around(100, 1)[1])
+	assert_true(crew._find_haul(u, 100))
+	assert_eq(int(u["bale"]), int(near["id"]), "a bale on its own land is fetched as ever")
+
+
+# --- Pockets: a route out of walled-in ground costs no failed search ----------------------------------
+
+func test_pockets_say_when_no_strict_route_exists() -> void:
+	var w: Dictionary = _crew_world()
+	var crew: SphereCrew = w["crew"]
+	var ring6: PackedInt32Array = _g5.cells_around(100, 6)
+	var mid: int = ring6[ring6.size() - 1]
+	var wall: Array[int] = []
+	for c: int in _g5.cells_around(mid, 2):
+		if not _g5.cells_around(mid, 1).has(c):
+			crew.blocked[c] = true  # a ring of buildings round seven open hexes
+			wall.append(c)
+	var inside: int = _g5.cells_around(mid, 1)[3]
+	assert_false(crew._strict_way(100, mid), "walled in: no strict route from the base")
+	assert_true(crew._strict_way(mid, inside), "inside the ring there is one")
+	assert_true(crew._strict_way(100, _g5.cells_around(100, 4)[40]), "and across open ground")
+	assert_true(crew._strict_way(100, wall[0]) or crew._strict_way(mid, wall[0]), "a blocked hex is reached from the open ground beside it")
+	# The answer is the search's own: wherever a strict search finds a route, the pockets said so.
+	var pass_fn: Callable = func(c: int) -> bool: return crew.cells.state[c] != 5 and not crew.blocked.has(c)
+	var tried: int = 0
+	for to: int in [mid, inside, wall[0], wall[5], _g5.cells_around(100, 3)[20], _g5.cells_around(100, 8)[150]]:
+		for from: int in [100, mid, wall[2]]:
+			if from == to:
+				continue
+			tried += 1
+			var found: bool = not SpherePath.astar_grid(_g5, from, to, pass_fn, 6000).is_empty()
+			assert_eq(crew._strict_way(from, to), found, "hex %d to %d: pockets and search agree" % [from, to])
+	assert_gt(tried, 12)
+	assert_false(crew.route(100, mid, "haul").is_empty(), "the route itself still comes (through the wall, as before)")
+	crew.blocked.erase(wall[0])
+	crew.blocked.erase(wall[1])  # a gap in the ring (two hexes: the count changes)
+	var open_now: bool = not SpherePath.astar_grid(_g5, 100, mid, pass_fn, 6000).is_empty()
+	assert_eq(crew._strict_way(100, mid), open_now, "the pockets follow the buildings")
