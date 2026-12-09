@@ -45,7 +45,13 @@ static func built(id: String) -> bool:
 		return true
 	if bool(def(id).get("global", false)):  # [camp3] one build for the whole game (the camera bot)
 		return bool(_global().get(id, false))
-	return bool((state()["built"] as Dictionary).get(id, false))
+	# Asking must not write: state() makes the "camp" record, and a question that leaves a new key in
+	# the save shows up as a difference between a played game and a plain load (the speed test's check).
+	var camp: Variant = GameState.world.get("camp")
+	if not (camp is Dictionary):
+		return false
+	var b: Variant = (camp as Dictionary).get("built")
+	return b is Dictionary and bool((b as Dictionary).get(id, false))
 
 
 static func mark_built(id: String) -> void:

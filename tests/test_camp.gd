@@ -59,6 +59,17 @@ func test_trash_bin_levels() -> void:
 	assert_eq(int(GameState.world["trash_bin"]["level"]), TrashBin.max_level(), "saved with the district")
 
 
+## Asking whether something is built must leave the save alone (the speed test compares the save
+## of a played game with a plain load: a "camp" record made by a question shows up as a difference).
+func test_asking_whether_something_is_built_writes_nothing() -> void:
+	GameState.world.erase("camp")
+	assert_false(YardBuilds.built("radio"))
+	assert_false(GameState.world.has("camp"), "the question made no camp record")
+	YardBuilds.mark_built("radio")
+	assert_true(YardBuilds.built("radio"))
+	GameState.world.erase("camp")
+
+
 func test_yard_builds_need_level_flag_and_cubes() -> void:
 	GameState.add_currency("cubes", BigNum.from_float(1.0e6))
 	assert_false(YardBuilds.built("radio"), "no radio on a fresh base")
