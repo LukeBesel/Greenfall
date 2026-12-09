@@ -62,6 +62,7 @@ const MACHINE_FAR_M: float = 60.0
 var _loop_tune: Dictionary = {}  # loop name -> pitch factor picked when it last started
 var _turn_wait: Dictionary = {}  # the musical event waiting for its turn ({} when none)
 var _turn_free_s: float = -100.0  # real second from which the next one may play
+var _turn_event: String = ""  # the event that has the turn now (or had it last)
 var _sting_last: Dictionary = {}  # sting name -> real second it last played
 var _tunes_hush: bool = false  # [tunes] a song (or the quiet between songs) owns the music
 ## [v6sound] Game seconds (follows the time scale): the per-sound gap gate and the sound log.
@@ -252,6 +253,10 @@ func play(sound: String, pitch: float = 1.0, volume_db: float = 0.0, jitter: flo
 	if list.is_empty():
 		return
 	var key: String = sound if tag == "" else tag + ":" + sound
+	if film_quiet_now() and film_holds(sound):
+		if sound_log:
+			sound_log.call("dropped", key)
+		return
 	var trim: float = SoundCfg.sound_db(sound, tag)
 	if trim <= SoundCfg.OFF_DB:  # [v6sound] muted in data/sound.json
 		if sound_log:
@@ -626,6 +631,10 @@ func get_music_intensity() -> float:
 func music_sting(sting_name: String) -> void:
 	if is_music_hushed() or (_tunes_hush and Tunes.now_playing() != ""):
 		return
+	if film_quiet_now() and not (SoundCfg._d("film_quiet").get("stings_ok", []) as Array).has(sting_name):
+		if sound_log:
+			sound_log.call("dropped", "sting:" + sting_name)
+		return
 	var what: Dictionary = {"sting": sting_name}
 	if sound_log:
 		what["from"] = sound_log.call("_caller")
@@ -656,6 +665,21 @@ func play_turn_at(sound: String, at: Vector3, pitch: float = 1.0, volume_db: flo
 	play_turn(sound, pitch, volume_db - 20.0 * log(maxf(d, near_m) / near_m) / log(10.0), event)
 
 
+## The ending film is on screen (story/verdance_ending.gd). The world keeps running behind it on
+## purpose (the robots work on), so a milestone's fanfare, a goal's chime, a hotbar slot's sparkle
+## or the beep of a CD turning up would sound over WREN's last lines. While it plays, the reward
+## sounds are not played (data/sound.json film_quiet: every sound on its `buses`, plus `sounds`),
+## nor any stinger but the film's own (`stings_ok`). Their toasts wait too (Subtitles.film_hold)
+## and are shown after the film. WREN's blips, the world's ambience and work sounds stay.
+func film_quiet_now() -> bool:
+	return VerdanceEnding.playing
+
+
+func film_holds(sound: String) -> bool:
+	var q: Dictionary = SoundCfg._d("film_quiet")
+	return (q.get("buses", []) as Array).has(SoundCfg.bus_of(sound)) or (q.get("sounds", []) as Array).has(sound)
+
+
 ## One musical event at a time. Stingers and turn-taking rewards ask here; what is asked is kept
 ## for a moment and played from _process (_turn_due):
 ##  - the same name again within its own gap (sting_gap_s) is dropped: seven upgrades bought in a
@@ -672,6 +696,10 @@ func _turn_ask(event: String, now_s: float, what: Dictionary) -> bool:
 	if now_s - float(_sting_last.get(event, -100.0)) < SoundCfg.sting_gap(event):
 		return false
 	var rank: Array = SoundCfg._d("sting_turns").get("rank", [])
+	# While an event has its turn, only a bigger moment waits for the turn's end. A smaller or equal
+	# one is dropped: a step's ding or a hex-clean stinger four seconds late belongs to nothing.
+	if now_s < _turn_free_s and rank.find(event) <= rank.find(_turn_event):
+		return false
 	if not _turn_wait.is_empty():
 		if rank.find(event) <= rank.find(str(_turn_wait["event"])):
 			return false
@@ -679,8 +707,27 @@ func _turn_ask(event: String, now_s: float, what: Dictionary) -> bool:
 	else:
 		what["asked_s"] = now_s
 	what["event"] = event
+	what["t0"] = now_s
 	_turn_wait = what
 	return true
+
+
+## A moment with a sound of its own that must land on its picture (the workbench coming alive
+## with its lamp): plays at once and takes the turn, so nothing smaller sounds on top of it or
+## straight after it. What was waiting is dropped unless it is a bigger moment.
+func play_turn_now(sound: String, pitch: float = 1.0, volume_db: float = 0.0) -> void:
+	var now_s: float = Time.get_ticks_msec() * 0.001
+	if now_s - float(_sting_last.get(sound, -100.0)) < SoundCfg.sting_gap(sound):
+		return  # asked twice for one moment (two hooks on the same beat): once is enough
+	var rank: Array = SoundCfg._d("sting_turns").get("rank", [])
+	if not _turn_wait.is_empty() and rank.find(str(_turn_wait["event"])) <= rank.find(sound):
+		if sound_log:
+			sound_log.call("dropped", str(_turn_wait.get("sound", "sting:" + str(_turn_wait.get("sting", "")))))
+		_turn_wait = {}
+	_sting_last[sound] = now_s
+	_turn_event = sound
+	_turn_free_s = now_s + float(SoundCfg._d("sting_turns").get("gap_s", 0.0))
+	play(sound, pitch, volume_db)
 
 
 ## The event to play now ({} when none): the waiting one, once the collect moment is over and the
@@ -690,6 +737,8 @@ func _turn_due(now_s: float) -> Dictionary:
 		return {}
 	var out: Dictionary = _turn_wait
 	_turn_wait = {}
+	out["waited_s"] = now_s - float(out.get("t0", now_s))
+	_turn_event = str(out["event"])
 	_sting_last[str(out["event"])] = now_s
 	_turn_free_s = now_s + float(SoundCfg._d("sting_turns").get("gap_s", 0.0))
 	return out
@@ -701,6 +750,8 @@ func _turn_play(now_s: float) -> void:
 		return
 	if sound_log:
 		sound_log.set("from_override", str(ev.get("from", "")))  # the asking line, not this one
+		# How long it waited for its turn (0.12 s is the collect moment alone).
+		print("[turn] %.1f s  %s waited %.2f s (%s)" % [game_t, str(ev["event"]), float(ev.get("waited_s", 0.0)), str(ev.get("from", ""))])
 	if ev.has("sting"):
 		if _music and not is_music_hushed():
 			_music.call("sting", str(ev["sting"]))
@@ -1432,6 +1483,32 @@ func _generate_work_cues() -> void:
 	# under 80 Hz in that stretch of the recorded film) that went over full scale on the bus, so a
 	# laptop played a limiter working and little else. This one is made for the job at pitch 1: a
 	# body that falls from about 190 to 95 Hz, a crack of noise on top, a tail of debris.
+	# Bench on: the workbench coming alive, one beat with its lamp (art: dark for 0.5 s after the
+	# bench snaps upright, a 0.65 s stutter, steady light from 1.15 s). A latch as it snaps to; a
+	# low hum that catches with the lamp's stutter and rises; two warm notes, a fourth apart like
+	# the first step of the Greenfall tune, as the light holds. It was the general chime.
+	for take: int in 3:
+		var on := _buf(2.6)
+		var hph: float = 0.0
+		var lpn: float = 0.0
+		for i: int in on.size():
+			var t: float = float(i) / RATE
+			var latch: float = (sin(TAU * (182.0 + 9.0 * take) * t) * 0.5 + sin(TAU * (455.0 + 21.0 * take) * t) * 0.3) * exp(-t * 34.0)
+			lpn = lerpf(lpn, _rng.randf_range(-1.0, 1.0), 0.3)
+			latch += lpn * exp(-t * 60.0) * 0.35
+			# The lamp's stutter, softened: on 0.50-0.56, dim 0.68-0.73, on 1.03-1.07, dim to steady 1.15.
+			var lit: float = maxf(maxf(smoothstep(0.5, 0.52, t) * (1.0 - smoothstep(0.56, 0.62, t)), 0.5 * smoothstep(0.68, 0.7, t) * (1.0 - smoothstep(0.73, 0.8, t))),
+				maxf(smoothstep(1.03, 1.05, t) * (1.0 - smoothstep(1.07, 1.12, t)), smoothstep(1.11, 1.2, t) * (1.0 - smoothstep(1.2, 2.2, t)) * 0.8))
+			hph += TAU * lerpf(112.0, 147.0, smoothstep(0.5, 1.15, t)) / RATE
+			var hum: float = (sin(hph) + 0.45 * sin(hph * 2.0) + 0.2 * sin(hph * 3.0)) * lit * 0.11
+			var notes: float = 0.0
+			for k: int in 2:
+				var tn: float = t - (1.15 + 0.2 * k)
+				if tn > 0.0:
+					var f: float = (440.0 if k == 0 else 587.33) * (1.0 + 0.003 * take)
+					notes += (sin(TAU * f * tn) + 0.3 * sin(TAU * f * 2.0 * tn) + 0.1 * sin(TAU * f * 3.0 * tn)) * exp(-tn * 3.6) * minf(tn / 0.008, 1.0) * (0.15 if k == 0 else 0.17)
+			on[i] = latch * 0.6 + hum + notes
+		_add("bench_on", _declick(on))
 	# Hex done: a clean small sound for a finished hex. Two soft notes a fifth apart, the second
 	# a breath after the first, gone in under a second. (It was the chime: a bright four-note
 	# arpeggio ringing for 1.4 s, the same sound as achievements, goals and streaks.) [uisnd] Two

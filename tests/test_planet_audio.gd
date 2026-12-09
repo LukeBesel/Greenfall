@@ -327,6 +327,32 @@ func test_homecoming_mood_ends_with_the_ending() -> void:
 	assert_eq(Audio.get_music_mood(), "explore", "play goes on with the planet's own music")
 
 
+## The release's ending film (story/verdance_ending.gd) asked for the plain cinematic mood: the
+## Greenfall tune written for the ending never played at the ending.
+func test_the_ending_film_plays_the_endings_music() -> void:
+	var world: MoodWorld = _mood_world()
+	world.patch.position = Vector3(200, 0, 0)
+	var hooks := MusicHooks.new()
+	autofree(hooks)
+	hooks.world = world
+	Audio.set_music_mood("explore")
+	hooks.set_cinematic(true)
+	VerdanceEnding.playing = true
+	hooks._process(1.1)
+	assert_eq(Audio.get_music_mood(), "homecoming", "the ending film: the ending's music")
+	hooks._process(1.1)
+	assert_eq(Audio.get_music_mood(), "homecoming", "for as long as the film owns the screen")
+	VerdanceEnding.playing = false
+	hooks.set_cinematic(false)
+	hooks._process(1.1)
+	assert_eq(Audio.get_music_mood(), "explore", "then the planet's own music")
+	hooks.set_cinematic(true)
+	hooks._process(1.1)
+	assert_eq(Audio.get_music_mood(), "cinematic", "any other cutscene keeps the cinematic mood")
+	hooks.set_cinematic(false)
+	Audio.set_music_mood("explore")
+
+
 ## A crew's hexes far from Lumi played the hex-clean stinger too: one every 23 s late in a game.
 func test_a_hex_cleaned_far_away_plays_no_stinger() -> void:
 	var cam := Camera3D.new()

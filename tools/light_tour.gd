@@ -7,6 +7,7 @@ extends RefCounted
 ##   --light-tour-times=dawn,noon,dusk,night   (or name:local_time, e.g. late:0.8). The four names are
 ##       found from the sun at that place (a far base at another latitude has its dusk at another
 ##       local time): dawn and dusk = the primary 6 degrees up, noon = highest, night = lowest.
+##   --light-tour-clean-sky   the sky of a fully cleaned planet (haze gone, full clarity)
 ##   --light-tour-start=S   wall seconds before the first view (default 105: the globe has to build)
 ##   --light-tour-wait=S    wall seconds at each new time (default 5; a new place waits three times that)
 ##   "stages": the open land at hex level 1, 2, 3, 4, 5 in turn (stage<L>_<time>.png;
@@ -50,6 +51,13 @@ static func run(so: SliceOrbit) -> void:
 	var sky: SkyDirector = w.get("sky_director") as SkyDirector
 	if sky:
 		sky.weather_frozen = true
+		if DevHooks.has("light-tour-clean-sky"):  # the sky of a cleaned planet (no haze, full clarity)
+			sky.clean_fn = func() -> float: return 1.0
+			sky.local_clean_fn = func() -> float: return 1.0
+			sky._clean = 1.0
+			sky._clarity_seen = true
+			sky.clarity = SkyDirector.clarity_of(1.0)
+			sky.haze = 0.0
 	for name: String in DevHooks.get_s("light-tour-views", "yard,street,lake,land,lumi,map,bench").split(",", false):
 		if not VIEWS.has(name):
 			print("[light-tour] unknown view %s" % name)

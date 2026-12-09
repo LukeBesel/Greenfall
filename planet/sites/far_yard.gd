@@ -334,8 +334,11 @@ func build(i: int, id: String, free: bool = false) -> bool:
 		create_tween().tween_property(m, "scale", Vector3.ONE, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	if m:
 		Vfx.burst("sparkle", m.global_position + m.global_basis.y * 1.0, Color(1.0, 0.8, 0.4), 0.6)
-	Audio.play("hydraulic", 1.0, -6.0)
-	Audio.play_turn("chime", 1.0, -4.0)  # [sound] takes its turn with the stingers
+	if id == "bench":  # [sound] a base's workbench comes alive with its lamp (t = 0 is this call): its own sound, as at home
+		Audio.play_turn_now("bench_on", 1.0, -3.0)
+	else:
+		Audio.play("hydraulic", 1.0, -6.0)
+		Audio.play_turn("chime", 1.0, -4.0)  # [sound] takes its turn with the stingers
 	GameState.inc_stat("far_builds")
 	_block(i)
 	EventBus.toast.emit(tr("Built: %s. It belongs to this base.") % FarYard.title(id), "info")
