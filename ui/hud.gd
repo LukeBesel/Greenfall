@@ -564,6 +564,12 @@ func _update_context(delta: float, minimal: bool) -> void:
 	if Subtitles.current and is_instance_valid(Subtitles.current) and Subtitles.current.current_text() != "":
 		want = 0.0  # [orbB] owner rule (onboard2): one message line on screen at a time
 	_context.modulate.a = move_toward(_context.modulate.a, want, delta * (4.0 if want > 0.0 else 1.2))
+	# [g7] The message bar and this line share the spot under Lumi: the line fades over 0.8 s but
+	# the bar is up in 0.15 s, so WREN's words lay across "LANDING YARD  BASE". It goes at once
+	# while the bar is drawn (and between a line's chunks, when current_text() is briefly empty).
+	var bar_up: Subtitles = Subtitles.current if Subtitles.current and is_instance_valid(Subtitles.current) else null
+	if bar_up and bar_up.pill() and bar_up.pill().is_visible_in_tree() and bar_up.pill().modulate.a > 0.02 and not bar_up.hushed():
+		_context.modulate.a = 0.0
 	# [v6screens] With little room under Lumi (big interface scale) the subtitle line sits over the
 	# hotbar and the prompt: they dim under it instead of showing through the text.
 	var cov: Rect2 = Subtitles.current.cover_rect() if Subtitles.current and is_instance_valid(Subtitles.current) else Rect2()
