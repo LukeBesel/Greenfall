@@ -430,6 +430,7 @@ func _round_eye(parent: Node3D, pos: Vector3, r: float, col: Color, bezel: Mater
 const WORKERS_PATH := "res://art/models/robots/workers.glb"
 const HERO_PAINT := preload("res://art/shaders/hero_paint.gdshader")
 const WORKER_FAR := preload("res://art/shaders/worker_far.gdshader")
+const WORKER_WHEEL := preload("res://art/shaders/worker_wheel.gdshader")
 ## Beyond this many metres from the camera a worker is one mesh (a few hundred triangles, one
 ## draw) and its part animation rests.
 const FAR_M: float = 34.0
@@ -618,6 +619,15 @@ static func worker_cost(base_type: String, p_look: String) -> Dictionary:
 	return {"near": near, "far": far, "near_draws": draws, "far_draws": 2}
 
 
+## [a1] A wheel is one surface: rubber, and the hub in the panel colour (worker_wheel.gdshader).
+func _wheel_mat(hub: Color, grime: float) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = WORKER_WHEEL
+	m.set_shader_parameter("hub", hub)
+	m.set_shader_parameter("grime", grime)
+	return m
+
+
 func _hero(c: Color, seed_: float, lk: Dictionary, metal: float = 0.0, rough: float = 0.4, cover_add: float = 0.0) -> ShaderMaterial:
 	var m: ShaderMaterial = Mats.worn_paint(c, clampf(float(lk["cover"]) + cover_add, 0.0, 1.0), float(lk["rust"]), _seed + seed_, float(lk["grime"]))
 	m.shader = HERO_PAINT
@@ -688,7 +698,7 @@ func _build_worker(base_type: String) -> void:
 		"trim": _hero(Color(0.16, 0.17, 0.19), 7.0, lk, 0.35, 0.42, 0.05),
 		"dark": _hero(Color(0.1, 0.105, 0.115), 5.0, lk, 0.85, 0.3, 0.1),
 		"steel": Mats.metal("steel"),
-		"tyre": Mats.rubber(),
+		"tyre": _wheel_mat(second, float(lk["grime"])),
 		"glass": _visor_mat,
 		"lamp": _lamp_mat,
 		"glow": _glow(glow, 2.6),

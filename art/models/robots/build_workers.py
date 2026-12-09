@@ -651,6 +651,17 @@ for o in objs:
 		remap(o, FOLD[k_])
 	if k_ in LEAN:
 		decimate(o, LEAN[k_])
+	if k_ == "tyre":
+		# One surface per wheel: the hub's faces are marked in the vertex colours (G = 1) and the
+		# wheel shader (art/shaders/worker_wheel.gdshader) paints them the hub colour.
+		names_ = [m_.name for m_ in o.data.materials]
+		hub_ = [0.0] * len(o.data.vertices)
+		for poly in o.data.polygons:
+			if names_[poly.material_index] == "accent":
+				for vi in poly.vertices:
+					hub_[vi] = 1.0
+		o["hub"] = hub_
+		remap(o, {"accent": "tyre"})
 
 for pre in ("sc", "hb"):
 	group = [o for o in objs if o.name.startswith(pre + "_") and not o.name.endswith("_far") and not o.get("lamp")
@@ -667,6 +678,11 @@ for pre in ("sc", "hb"):
 				d.color = (a[i], o["cls"][i], 0.0, 1.0)
 			continue
 		a = ray_ao(o, tree if o in group else bvh_of([o]))
+		if o.name[3:] == "tyre":
+			attr = o.data.color_attributes.new("Col", 'FLOAT_COLOR', 'POINT')
+			for i, d in enumerate(attr.data):
+				d.color = (a[i], o["hub"][i], 0.0, 1.0)
+			continue
 		cur = curvature(o)
 		attr = o.data.color_attributes.new("Col", 'FLOAT_COLOR', 'POINT')
 		for i, d in enumerate(attr.data):
