@@ -241,5 +241,5 @@ func complete(i: int) -> void:
 	GameState.inc_stat("goals_completed")
 	if not quiet:
 		Audio.play("coin", 1.15, -6.0)
-		Audio.play("chime", 1.3, -10.0)
+		Audio.play_turn("chime", 1.3, -10.0)  # [sound] takes its turn with the stingers
 	completed.emit(i)
