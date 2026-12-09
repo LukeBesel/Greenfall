@@ -481,6 +481,8 @@ func _move(delta: float) -> void:
 	if shore and _water_at(global_position):  # [v4bots] momentum (a boost) carried him past the probe
 		var back: Vector3 = from - global_position
 		global_position += back - up() * back.dot(up()) if sphere_motor else back  # [v11jump] along the ground only: a hop at the shore still rises and falls
+		if _water_at(global_position):  # a hair off the waterline after the ground-only step back: exactly where he stood
+			global_position = from
 		if sphere_motor:
 			sphere_motor.hv = Vector3.ZERO
 		velocity = up() * velocity.dot(up())
