@@ -12,7 +12,7 @@ const LUMI := Color("#3fd6e6")
 const MARK := Color("#ffb342")
 ## The mission guide (beam, ring, arrows: story/waypoint.gd). The art direction says amber (MARK);
 ## the owner has been asked. Until he answers it stays violet: flip this one line to MARK.
-const GUIDE := Color(0.74, 0.48, 1.0)
+const GUIDE := Color(0.74, 0.48, 1.0)  # amber would be: MARK = Color("#ffb342")
 const DANGER := Color("#e2472f")
 const CLEAN := Color("#5c7a3a")
 const DUST := Color(0.62, 0.56, 0.5)

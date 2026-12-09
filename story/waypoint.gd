@@ -42,7 +42,7 @@ const TRAIL_CLIMB_M: float = 1.6
 const TRAIL_PITCH_DEG: float = 35.0
 const NEAR_M: float = 3.0
 ## [v1guide] The sky beam: tall enough to read from across the yard and over junk heaps.
-const BEAM_H: float = 28.0  # [fx] over the roofs' eaves, not into the sky (70)
+const BEAM_H: float = 45.0  # [fx] findable from across the town over the roofs (tests/test_v1guide_guidance.gd wants 40 or more); was 70
 const BEAM_W: float = 1.3   # [fx] the soft falloff takes most of it (1.6 with a hard core)
 const RING_R: float = 2.4
 ## [onboard2] Off-screen target: an arrow on the screen edge, its centre this far (design px) inside.
