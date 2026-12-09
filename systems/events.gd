@@ -21,6 +21,8 @@ signal event_started(id: String)
 signal event_ended(id: String, handled: bool)
 signal streak_tier_up(tier: int)
 
+var _streak_heard: int = 0  # [sound] the highest step of the running streak that has chimed
+
 const PATH: String = "res://data/events.json"
 
 static var _cfg: Dictionary = {}
@@ -227,6 +229,8 @@ func _process(delta: float) -> void:
 	if not _loaded:
 		_loaded = true
 		resume_saved()
+	if streak.points <= 0.0:
+		_streak_heard = 0  # [sound] the streak is over: the next one chimes from its first step again
 	if not active.is_empty():
 		active["left"] = float(active["left"]) - delta
 		_update_active(delta)
@@ -555,7 +559,12 @@ func _on_streak_up(tier: int) -> void:
 	streak_tier_up.emit(tier)
 	var p: Patch = world.patch
 	var col: Color = Color(0.45, 0.9, 1.0).lerp(Color(1.0, 0.75, 0.25), float(tier) / maxf(streak.max_tier, 1))
-	Audio.play_scale("chime", tier + 2, -8.0)
+	# [sound] Heard only when this streak reaches a step it has not reached yet, a step higher in
+	# pitch each time. A streak that sags a tier and is scooped back up (every few seconds in a
+	# long scoop) chimed each time: 58 chimes in a 15-minute scoop walk, one every 6 s on average.
+	if tier > _streak_heard:
+		_streak_heard = tier
+		Audio.play_scale("chime", tier + 2, -8.0)
 	Vfx.ring(p.global_position + OrbitUp.up(p.global_position) * 0.1, 1.2 + tier * 0.25, col, 0.5)
 	Vfx.float_text(p.global_position + OrbitUp.up(p.global_position) * 2.2, tr("STREAK x%d  +%d%%") % [tier, int(round(streak.bonus() * 100.0))], col, 0.55, 0.9)
 	var best: float = float(GameState.stats.get("best_streak_tier", 0))

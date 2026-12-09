@@ -60,6 +60,8 @@ var _hush: float = 0.0  # 0..1, smoothed
 const MACHINE_NEAR_M: float = 12.0
 const MACHINE_FAR_M: float = 60.0
 var _loop_tune: Dictionary = {}  # loop name -> pitch factor picked when it last started
+var _turn_wait: Dictionary = {}  # the musical event waiting for its turn ({} when none)
+var _turn_free_s: float = -100.0  # real second from which the next one may play
 var _sting_last: Dictionary = {}  # sting name -> real second it last played
 var _tunes_hush: bool = false  # [tunes] a song (or the quiet between songs) owns the music
 ## [v6sound] Game seconds (follows the time scale): the per-sound gap gate and the sound log.
@@ -624,28 +626,95 @@ func get_music_intensity() -> float:
 func music_sting(sting_name: String) -> void:
 	if is_music_hushed() or (_tunes_hush and Tunes.now_playing() != ""):
 		return
-	# One stinger of a kind at a time (data/sound.json sting_gap_s, real seconds): seven
-	# upgrades bought in a row played seven stingers on top of each other, 17 dB over one.
-	if not _sting_ok(sting_name, Time.get_ticks_msec() * 0.001):
+	var what: Dictionary = {"sting": sting_name}
+	if sound_log:
+		what["from"] = sound_log.call("_caller")
+	if not _turn_ask(sting_name, Time.get_ticks_msec() * 0.001, what):
 		if sound_log:
 			sound_log.call("dropped", "sting:" + sting_name)
-		return
-	if _music:
-		_music.call("sting", sting_name)
+
+
+## A reward one-shot (a fanfare, a chime) that takes its turn with the score's stingers
+## (data/sound.json sting_turns, where its name has a rank): a milestone's fanfare or a goal's
+## chime never lands on a stinger, nor a stinger on it.
+## `event`: the name it takes its turn under (its rank), when that is not the sound's own name.
+func play_turn(sound: String, pitch: float = 1.0, volume_db: float = 0.0, event: String = "") -> void:
+	var what: Dictionary = {"sound": sound, "pitch": pitch, "db": volume_db}
+	if sound_log:
+		what["from"] = sound_log.call("_caller")  # the line that asked: it plays later, from _process
+	if not _turn_ask(event if event != "" else sound, Time.get_ticks_msec() * 0.001, what):
 		if sound_log:
-			sound_log.call("played", "sting:" + sting_name, "Jingles", 0.0, 2.0)
+			sound_log.call("dropped", sound)
 
 
-## True (and notes the time) when stinger `sting_name` may play at real second `now_s`.
-func _sting_ok(sting_name: String, now_s: float) -> bool:
-	if now_s - float(_sting_last.get(sting_name, -100.0)) < SoundCfg.sting_gap(sting_name):
+## play_turn for a place in the world: softer with distance like play_at (full within near_m of
+## the camera, nothing past far_m), measured when it is asked.
+func play_turn_at(sound: String, at: Vector3, pitch: float = 1.0, volume_db: float = 0.0, near_m: float = 14.0, far_m: float = 0.0, event: String = "") -> void:
+	var d: float = listener_distance(at)
+	if far_m > 0.0 and d > far_m:
+		return
+	play_turn(sound, pitch, volume_db - 20.0 * log(maxf(d, near_m) / near_m) / log(10.0), event)
+
+
+## One musical event at a time. Stingers and turn-taking rewards ask here; what is asked is kept
+## for a moment and played from _process (_turn_due):
+##  - the same name again within its own gap (sting_gap_s) is dropped: seven upgrades bought in a
+##    row played seven stingers on top of each other;
+##  - asks made in the same moment (TURN_COLLECT_S) become one: the one ranked highest in
+##    sting_turns.rank (a hex-clean stinger and the first hex's fanfare come from one event);
+##  - after an event has played, the next waits until gap_s has passed. An ask in that time is kept
+##    only if it ranks higher than what is already waiting, and plays when the turn ends: a base's
+##    wake is heard a moment late, never on top of the arrival motif and never lost to a chime.
+## Measured on the travel walk: a wake just after landing had the motif, a hex-clean stinger, a
+## fanfare and the wake's stinger inside eight seconds.
+const TURN_COLLECT_S: float = 0.12
+func _turn_ask(event: String, now_s: float, what: Dictionary) -> bool:
+	if now_s - float(_sting_last.get(event, -100.0)) < SoundCfg.sting_gap(event):
 		return false
-	_sting_last[sting_name] = now_s
+	var rank: Array = SoundCfg._d("sting_turns").get("rank", [])
+	if not _turn_wait.is_empty():
+		if rank.find(event) <= rank.find(str(_turn_wait["event"])):
+			return false
+		what["asked_s"] = float(_turn_wait["asked_s"])  # the collect window does not start over
+	else:
+		what["asked_s"] = now_s
+	what["event"] = event
+	_turn_wait = what
 	return true
+
+
+## The event to play now ({} when none): the waiting one, once the collect moment is over and the
+## last event's turn has ended.
+func _turn_due(now_s: float) -> Dictionary:
+	if _turn_wait.is_empty() or now_s < float(_turn_wait["asked_s"]) + TURN_COLLECT_S or now_s < _turn_free_s:
+		return {}
+	var out: Dictionary = _turn_wait
+	_turn_wait = {}
+	_sting_last[str(out["event"])] = now_s
+	_turn_free_s = now_s + float(SoundCfg._d("sting_turns").get("gap_s", 0.0))
+	return out
+
+
+func _turn_play(now_s: float) -> void:
+	var ev: Dictionary = _turn_due(now_s)
+	if ev.is_empty():
+		return
+	if sound_log:
+		sound_log.set("from_override", str(ev.get("from", "")))  # the asking line, not this one
+	if ev.has("sting"):
+		if _music and not is_music_hushed():
+			_music.call("sting", str(ev["sting"]))
+			if sound_log:
+				sound_log.call("played", "sting:" + str(ev["sting"]), "Jingles", 0.0, 2.0)
+	else:
+		play(str(ev["sound"]), float(ev["pitch"]), float(ev["db"]))
+	if sound_log:
+		sound_log.set("from_override", "")
 
 
 func _process(delta: float) -> void:
 	_sync_world_pause()  # [v8pause]
+	_turn_play(Time.get_ticks_msec() * 0.001)
 	game_t += delta
 	if not _music:
 		return

@@ -137,7 +137,7 @@ func focus_first() -> void:
 
 func _glass() -> PanelContainer:
 	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", UITheme.box(Color(0.05, 0.055, 0.065, 0.85), Color(1, 1, 1, 0.08), 1, 12, 12))
+	p.add_theme_stylebox_override("panel", Inst.panel(12))
 	return p
 
 

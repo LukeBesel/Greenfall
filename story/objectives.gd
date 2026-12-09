@@ -525,7 +525,7 @@ func _far_step(def: Dictionary) -> Dictionary:
 	var need: int = int(st.get("need", 0)) if str(st.get("do", "")) in ["clean", "outposts"] else 0
 	var txt: String = hp.step_text(hp.site, st)
 	if str(st.get("do", "")) == "clean":  # the count is the card's own: one plain line
-		txt = tr("Clean hexes round this base. Then wake its %s.") % HubPlan.landmark_name(hp.planet, hp.site)
+		txt = tr("Clean the hexes round this base.")  # [guide] one sentence, two lines on the card; the wake line comes with the wake step
 	return {"text": txt, "have": int(st.get("have", 0)), "need": need}
 
 
@@ -632,7 +632,7 @@ func complete() -> void:
 	# tower's own lines). The folded cubes are paid; the counter shows them.
 	if Time.get_ticks_msec() >= quiet_until_ms:  # a moment with its own sound (a base waking) keeps to that one
 		chimes += 1
-		Audio.play("chime", 1.2, -8.0)
+		Audio.play_turn("chime", 1.2, -8.0)  # [sound] takes its turn with the stingers
 	completed.emit(i)
 	if not done() and is_inside_tree():
 		get_tree().create_timer(NEXT_DELAY_S).timeout.connect(func() -> void:

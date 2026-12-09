@@ -51,12 +51,14 @@ void fragment() {
 	// [qafix] QA #9: without screen-space reflections (Low, Medium, High, the Compatibility and
 	// Mobile renderers) a near-black puddle read as a hole in the ground. Damp-ground colours plus a
 	// cheap sky sheen at grazing angles keep it reading as water on every preset.
-	vec3 wet = vec3(0.16, 0.14, 0.12);
-	vec3 deep = vec3(0.085, 0.09, 0.1);
+	// [a2] shallow water on dark stone: near the ground's own tone from above (a darker disc read as a
+	// hole), the sky only at a grazing angle and not as a blue-white slab; the oil's rainbow is a trace.
+	vec3 wet = vec3(0.1, 0.092, 0.084);
+	vec3 deep = vec3(0.075, 0.073, 0.072);
 	float fres = pow(1.0 - ndv, 3.0);
-	vec3 sheen = vec3(0.32, 0.36, 0.42) * fres * water * 0.7;
-	ALBEDO = mix(mix(wet, deep, water), rainbow * 0.12 + deep, oil_mask * 0.6) + sheen;
-	ROUGHNESS = mix(0.45, 0.02, water);
+	vec3 sheen = vec3(0.3, 0.32, 0.35) * fres * water * 0.3;
+	ALBEDO = mix(mix(wet, deep, water), rainbow * 0.04 + deep, oil_mask * 0.4) + sheen;
+	ROUGHNESS = mix(0.5, 0.1, water);
 	METALLIC = 0.0;
 	SPECULAR = 0.6;
 	

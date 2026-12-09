@@ -49,6 +49,9 @@ var prop_radius: float = INF
 var _bld_body: StaticBody3D  # [v3city] one body for every proxy building's box
 ## [v3city] func(x, z) -> bool: site-local point on a lake cell (globe towns): no props there.
 var water_fn: Callable
+## [a2] func(x, z) -> int: the globe cell under a site point. Set: pavements are TownRoad meshes
+## (site-metre UVs, owner cell per vertex) so they show the clean-up like the streets.
+var cell_fn: Callable
 
 
 func _wet(x: float, z: float) -> bool:
@@ -77,7 +80,7 @@ func build(p_layout: CityLayout, p_ground_material: Material) -> void:
 		await BuildBudget.check("city:fire escape")
 		AssetLib.lite(_fire_escape_mesh("modular_fire_escape_platform_middle"), 800)
 		fe = null
-	_curb_mat = AssetLib.pbr_material("concrete_pavement", 1.2, Color(0.82, 0.8, 0.78), true)
+	_curb_mat = AssetLib.pbr_material("concrete_pavement", 1.2, Color(0.82, 0.8, 0.78) if not cell_fn.is_valid() else Color(0.4, 0.39, 0.375), true)  # [a2] darker kerb stones beside the damp streets
 	var bi: int = 0
 	for key: Vector2i in layout.blocks:
 		bi += 1
@@ -256,12 +259,15 @@ func _build_sidewalks(r: Rect2, detailed: bool = true) -> void:
 	if water_fn.is_valid():  # [v3city] a lakeside block: its sidewalk and kerb stop at the shore
 		slabs = _dry_pieces(slabs)
 	for s: Rect2 in slabs:
-		var pm := PlaneMesh.new()
-		pm.size = s.size
-		pm.subdivide_width = int(s.size.x / 2.0)
-		pm.subdivide_depth = int(s.size.y / 2.0)
-		pm.material = ground_material
-		_static.merge(pm, Transform3D(Basis.IDENTITY, Vector3(s.get_center().x, h, s.get_center().y)), null, false)  # [deck]
+		if cell_fn.is_valid():  # [a2]
+			_static.merge(_walk_mesh(s, h), Transform3D.IDENTITY, ground_material, false, Vector3(s.get_center().x, h, s.get_center().y))
+		else:
+			var pm := PlaneMesh.new()
+			pm.size = s.size
+			pm.subdivide_width = int(s.size.x / 2.0)
+			pm.subdivide_depth = int(s.size.y / 2.0)
+			pm.material = ground_material
+			_static.merge(pm, Transform3D(Basis.IDENTITY, Vector3(s.get_center().x, h, s.get_center().y)), null, false)  # [deck]
 		var body := StaticBody3D.new()
 		var cs := CollisionShape3D.new()
 		var shape := ConvexPolygonShape3D.new()
@@ -305,6 +311,26 @@ func _build_sidewalks(r: Rect2, detailed: bool = true) -> void:
 		curb_parts.append(ProcMesh.part(ProcMesh.box(Vector3(len_, h + 0.02, 0.22) if horiz else Vector3(0.22, h + 0.02, len_)),
 			ProcMesh.xf(Vector3(mid.x, h * 0.5 - 0.005, mid.y))))
 	_static.merge(ProcMesh.merge(curb_parts), Transform3D.IDENTITY, _curb_mat, true, Vector3(r.get_center().x, 0, r.get_center().y))  # [deck]
+
+
+## [a2] A pavement slab as a grid of quads about 2.6 m a side, each corner with its owner cell.
+func _walk_mesh(s: Rect2, h: float) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var nx: int = maxi(1, int(round(s.size.x / 2.6)))
+	var nz: int = maxi(1, int(round(s.size.y / 2.6)))
+	for j: int in nz:
+		for i: int in nx:
+			var pts: Array[Vector3] = []
+			var cell: Array = []
+			for q: Vector2i in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1)]:
+				var x: float = s.position.x + s.size.x * float(i + q.x) / nx
+				var z: float = s.position.y + s.size.y * float(j + q.y) / nz
+				pts.append(Vector3(x, h, z))
+				cell.append(int(cell_fn.call(x, z)))
+			TownRoad.quad(st, pts[0], pts[1], pts[2], pts[3], [0.0, 0.0, 0.0, 0.0], [1.0, 1.0, 1.0, 1.0], cell)
+	st.generate_tangents()
+	return st.commit()
 
 
 ## [v3city] Slabs cut into pieces of at most 3 m, keeping only the dry ones.
@@ -415,9 +441,9 @@ func _build_building(block: Vector2i, bd: Dictionary) -> void:
 	_detail.kit_roof(_body, _det, r, face, mass_h, floors, kit == FAC, int(bd["seed"]), ruin_from < floors)
 	# [art3] Ivy over most kit fronts (two cut-out cards; the growth is in the shader). Drawn from the
 	# building's seed, not _rng: the dressing after this lands where it did.
-	# OFF unless --ivy-cards: in the combined render the cards drew as black blotches on the fronts
-	# (lead, 26 Nov). To fix: the card's winding/normals and its shading at low sun, then make it default.
-	if DevHooks.has("ivy-cards") and (int(bd["seed"]) >> 5) % 100 < 60 and mass_h > 4.0:
+	# [a2] On by default (`--no-ivy-cards`). They "drew black": the leaves' colour was too dark for the
+	# game's light and had no sheen (art/shaders/building_ivy.gdshader); the cards themselves were right.
+	if not DevHooks.has("no-ivy-cards") and (int(bd["seed"]) >> 5) % 100 < 60 and mass_h > 4.0:
 		_static.merge(BuildingDetail.ivy_card(Vector3(origin.x, 0.0, origin.y), bx, bz, float(bays) * BAY, mass_h, int(bd["seed"]) >> 7),
 			Transform3D.IDENTITY, BuildingDetail.ivy_material(), false, Vector3(r.get_center().x, 0.0, r.get_center().y))
 	# Fire escape on some apartment facades.

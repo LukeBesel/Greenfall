@@ -469,7 +469,7 @@ func _apply_sphere_inner() -> void:
 	companion.visible = companion.light_energy > 0.01
 	# The moon: soft cool light on the night side, a little brighter until nights are learned.
 	moon.global_basis = _toward_dir(m)
-	moon.light_energy = (0.5 + 0.3 * lift) * moon_up * night * (1.0 - 0.45 * nd)  # [art1] the night's key (0.38)
+	moon.light_energy = (0.95 + 0.3 * lift) * moon_up * night * (1.0 - 0.45 * nd)  # [art1] the night's key (0.38)
 	moon.visible = moon.light_energy > 0.01
 	var e: Vector3 = eye_fn.call() if eye_fn.is_valid() else p
 	var space: bool = bool(space_fn.call()) if space_fn.is_valid() else false
@@ -503,7 +503,7 @@ func _apply_sphere_inner() -> void:
 	# the ground and the shade fell to navy (the pad at dusk: 26 of 255). The low sky is bright
 	# then, and the eye is open: the fill doubles and warms, so shade reads as cool against the
 	# orange key instead of as a hole. At night the same: the fill, not the moon, makes it readable.
-	env.ambient_light_energy = (lerpf(1.08, 1.2, day) + 1.6 * low_sun + 0.7 * blue_hr) * (1.0 + 0.45 * lift) * (1.0 - 0.4 * nd)
+	env.ambient_light_energy = (lerpf(0.88, 1.2, day) + 1.6 * low_sun + 0.7 * blue_hr) * (1.0 + 0.45 * lift) * (1.0 - 0.4 * nd)
 	# [v5look] By day the fill is part sky, part warm bounce off the dusty ground (the blue sky
 	# alone gave cold, hard shadows next to flat Verdance); at night the blue fill as before.
 	env.ambient_light_sky_contribution = lerpf(0.55, 0.85, day) - 0.4 * low_sun

@@ -1102,6 +1102,7 @@ func _promote(u: Dictionary) -> void:
 		b.add_child(lf)
 		lf.setup(self, u)
 	u["bot"] = b
+	u.erase("spd0")
 	_near_n += 1
 	SphereBales.dress_cargo(b, (u["carry"] as Array).size())
 	u["stall_best"] = INF
@@ -1153,6 +1154,9 @@ func _think(u: Dictionary, dt: float) -> void:
 	var b: SphereBot = u["bot"]
 	if b:
 		b.working = u["mode"] == "work"
+		if u.has("spd0") and u["mode"] != "work":  # [g11] off the lane: its own speed again
+			b.speed = float(u["spd0"])
+			u.erase("spd0")
 		var bd: BotBadge = b.get_node_or_null("Badge") as BotBadge
 		if bd != null:  # [v6crew]
 			bd.set_state(CrewTalk.state(self, u))
@@ -1368,7 +1372,8 @@ func _work_pieces(u: Dictionary, c: int, dt: float) -> void:
 	var b: SphereBot = u["bot"]
 	var pid: int = int(u.get("pid", -1))
 	if pid < 0 or field.piece_alive[pid] == 0 or field.piece_hex[pid] != c:
-		pid = _nearest_piece(c, b.global_position)
+		var sw: Dictionary = _sweep_of(u, c, b.global_position)
+		pid = _next_piece(c, sw)
 		u["pid"] = pid
 		u["piece_t"] = 0.0
 		if pid < 0:
@@ -1376,8 +1381,8 @@ func _work_pieces(u: Dictionary, c: int, dt: float) -> void:
 			_cell_done(u)
 			_finish_job(u)
 			return
-		b.stop_m = REACH_M * 0.6
-		u["reach_at"] = _approach(field.piece_pos[pid], b.global_position)
+		b.stop_m = SWEEP_STOP_M
+		u["reach_at"] = _lane_stand(c, sw, field.piece_pos[pid], b.global_position)
 		b.go_to_point(u["reach_at"])
 	var per_unit: float = units_per(c) / maxf(field.hex_total[c], 0.001)
 	var units: float = field.piece_vol[pid] * per_unit
@@ -1385,6 +1390,12 @@ func _work_pieces(u: Dictionary, c: int, dt: float) -> void:
 	u["piece_t"] = float(u.get("piece_t", 0.0)) + dt
 	var at: Vector3 = u.get("reach_at", field.piece_pos[pid])
 	var near: bool = b.global_position.distance_to(at) <= REACH_M + 0.4
+	# [g11] One steady crawl along the lane: as fast as gets it to the next piece when the scoop is
+	# ready for it (it used to dash to each piece at full speed and stand there waiting).
+	if not u.has("spd0"):
+		u["spd0"] = b.speed
+	var ready_s: float = maxf(units - float(u["acc"]), 0.0) / maxf(CrewRate.unit_rate(str(u["type"]), int(u["tier"])), 0.001)
+	b.speed = clampf(b.global_position.distance_to(at) / maxf(ready_s, 0.2), SWEEP_MIN_SPEED, float(u["spd0"]))
 	if not near and float(u["piece_t"]) < PIECE_GIVEUP_S:
 		if not b.has_goal():
 			b.go_to_point(at)
@@ -1477,6 +1488,83 @@ func _inside_building(d: Vector3, margin: float = 0.35) -> bool:
 	return false
 
 
+## [g11] A Scoopie mows its hex in straight lanes (LANE_M apart, there and back), so the clean
+## ground grows behind it as one strip after another. It used to take whichever piece was nearest:
+## a zig-zag of short dashes (13 steering reversals a robot-minute, 8000 degrees of turning per
+## 100 m, --bot-motion) that left the hex speckled until the very end.
+const LANE_M: float = 2.0
+const SWEEP_STOP_M: float = 0.35
+const SWEEP_MIN_SPEED: float = 0.45
+## A lane's stand point keeps this far off a building's circle (the body is 0.35 m).
+const LANE_WALL_M: float = 0.5
+
+
+## The lanes of hex `c` for robot `u`: laid along the hex's east axis, starting on the side and at
+## the end the robot stands nearest to when it begins ({c, sx, sy}).
+func _sweep_of(u: Dictionary, c: int, from: Vector3) -> Dictionary:
+	var sw: Dictionary = u.get("sweep", {})
+	if int(sw.get("c", -1)) == c:
+		return sw
+	var xy: Vector2 = _hex_xy(c, from)
+	sw = {"c": c, "sx": -1.0 if xy.x > 0.0 else 1.0, "sy": -1.0 if xy.y > 0.0 else 1.0}
+	u["sweep"] = sw
+	return sw
+
+
+## A world point in hex `c`'s own metres (x east, y south of its centre).
+func _hex_xy(c: int, p: Vector3) -> Vector2:
+	var o: Vector3 = grid.centers[c]
+	var fr: Basis = SphereGrid.frame(o)
+	var rel: Vector3 = surface.up_at(p) - o
+	return Vector2(rel.dot(fr.x), rel.dot(fr.z)) * surface.radius
+
+
+static func lane_of(y: float) -> int:
+	return int(floor((y + 40.0) / LANE_M))
+
+
+## Where a piece comes in the sweep (lower first): lane by lane, each lane the other way.
+static func sweep_key(xy: Vector2, sw: Dictionary) -> float:
+	var lane: int = lane_of(xy.y * float(sw["sy"]))
+	var x: float = xy.x * float(sw["sx"])
+	return float(lane) * 1000.0 + (x if lane % 2 == 0 else -x)
+
+
+func _next_piece(c: int, sw: Dictionary) -> int:
+	var best: int = -1
+	var bk: float = INF
+	for pid: int in field.pieces_in(c):
+		if field.piece_alive[pid] == 0:
+			continue
+		var k: float = sweep_key(_hex_xy(c, field.piece_pos[pid]), sw)
+		if k < bk:
+			bk = k
+			best = pid
+	return best
+
+
+## Where the robot stands for a piece: on its lane's middle line, level with the piece (the arm
+## reaches the half lane to either side), so it drives the lane straight.
+func _lane_stand(c: int, sw: Dictionary, p: Vector3, from: Vector3 = Vector3.ZERO) -> Vector3:
+	var xy: Vector2 = _hex_xy(c, p)
+	var sy: float = float(sw["sy"])
+	var y: float = ((float(lane_of(xy.y * sy)) + 0.5) * LANE_M - 40.0) * sy
+	var o: Vector3 = grid.centers[c]
+	var fr: Basis = SphereGrid.frame(o)
+	var at: Vector3 = (o + (fr.x * xy.x + fr.z * y) / surface.radius).normalized()
+	if swarm == null or from == Vector3.ZERO or not _inside_building(at, LANE_WALL_M):
+		return surface.ground(at)
+	# A wall stands on the lane there: the last clear spot on the lane line on the robot's side (it
+	# stays on its line and the arm reaches in), not a spot slid sideways toward the robot.
+	var fx: float = _hex_xy(c, from).x
+	var step: float = 0.5 * signf(fx - xy.x) if absf(fx - xy.x) > 0.01 else 0.5
+	for k: int in range(1, 17):
+		var q: Vector3 = (o + (fr.x * (xy.x + step * k) + fr.z * y) / surface.radius).normalized()
+		if not _inside_building(q, LANE_WALL_M):
+			return surface.ground(q)
+	return _approach(surface.ground(at), from)
+
+
 func _nearest_piece(c: int, from: Vector3) -> int:
 	var best: int = -1
 	var bd: float = INF
@@ -1529,6 +1617,24 @@ func _check_stall(u: Dictionary, dt: float) -> void:
 	u["stall_t"] = float(u["stall_t"]) + dt
 	if float(u["stall_t"]) < STALL_S:
 		return
+	if DevHooks.has("crew-debug"):  # [g11] what a stalled robot was after, and what stood in its way
+		var sb: SphereBot = u["bot"]
+		var wall_m: float = INF
+		for ob: Array in (swarm.obstacles_near(sb.dir, 6.0) if swarm != null else []):
+			wall_m = minf(wall_m, sb.dir.angle_to(ob[0]) * surface.radius - float(ob[1]))
+		var bot_m: float = INF
+		for o: Dictionary in units:
+			if not is_same(o, u) and o["bot"] != null:
+				bot_m = minf(bot_m, (o["bot"] as SphereBot).dir.angle_to(sb.dir) * surface.radius)
+		var fin: Vector3 = sb.path[sb.path.size() - 1] if not sb.path.is_empty() else sb.goal
+		var fin_wall: float = INF
+		for ob2: Array in (swarm.obstacles_near(fin, 6.0) if swarm != null and fin != Vector3.ZERO else []):
+			fin_wall = minf(fin_wall, fin.angle_to(ob2[0]) * surface.radius - float(ob2[1]))
+		print("[crew] stall: %s %s %s cell %d, %.1f m to the next point (%d more), end %.1f m off, nearest wall %.1f m, nearest robot %.1f m, end to wall %.1f m, drop %s, job %d bale %d" % [
+			u["name"], u["role"], u["mode"], unit_cell(u), sb.distance_to_goal(), sb.path.size(), sb.dir.angle_to(fin) * surface.radius if fin != Vector3.ZERO else -1.0,
+			wall_m, bot_m, fin_wall, str(u.get("drop", "")), int(u["job"]), int(u["bale"])])
+		print("[crew] stall2: speed %.2f moving %.2f turn %.2f stop_m %.2f aim angle %.2f working %s avoid %s" % [sb.speed, sb.moving_speed, sb.turn_rate, sb.stop_m,
+			sb.heading.signed_angle_to(SphereMath.heading_to(sb.dir, sb.goal, sb.heading), sb.dir) if sb.has_goal() else 0.0, sb.working, sb.avoid_static])
 	u["log"]["stall_s"] = float(u["log"]["stall_s"]) + float(u["stall_t"])
 	u["log"]["unstuck"] = float(u["log"]["unstuck"]) + 1.0
 	u["unstuck_at"] = _t  # [v7play] is_stuck: only a recent escape counts

@@ -70,3 +70,46 @@ that state; in play the step starts with the eight pieces just scooped in the ch
 - Not looked at: the guide at the far bases in rendered frames (the log's `cards` and `two` checks will speak there), a controller,
   the High preset, a real Mac.
 See the table: 6 (CD ray), 7 (beam look and colours), 8-10 (goal logic), 11 (far-base card and marks), 12 (bursts), 13 (title width).
+
+## 9 Dec: on the new art (branch merged with the integrator's batch 5)
+Frames: `docs/qa/guide/steps_day_newart.jpg` (day, the checklist's first and last card, steps 0, 2, 6, 8; software GL).
+- Step 1 shows one guide: beam, ring, trail. The first CD's ray no longer stands beside the workbench.
+- **Open, for A5 (the hex outline's look): at "Clean the glowing hex" nothing glows by day.** The outlined hex is a faint blue
+  tint along the pad's edge; the card says "Clear the outline" and a player cannot see one from 12 m (`step_06_hex`, also steps
+  0 to 5 and 7, which all lean on the outline). Before the art overhaul the outline was a bright cyan curtain
+  (`steps_day_before.jpg`): too loud, but visible. It needs a line that reads in daylight, in amber.
+- Open, for A5: the beam is still a thin pale line by day and violet in the file (not recoloured here: the owner's call).
+- Open, for G7: WREN's line still shows scrambled glyphs at its end in these frames ("so we can 1\>= &0$"); G7 reports it removed
+  on its branch.
+- The beam now leaves an old place inside 0.75 s (0.3 s hold, 0.2 s fade-out) to meet `tools/beam_audit.gd` (0.9 s); the nudge
+  (`Objectives.nudged`) brings the resting trail back.
+- Suite on the merge (38512e7 / 74d27a2): see the hand-off; failures left are the batch's own (codex text naming other planets,
+  the end card, the bloom finale, `walk_input` RB, `beam_audit` hub_fly_N short of the price); `walk_travel_all` not yet attributed.
+- Night frames on the new art: `docs/qa/guide/steps_night_newart.jpg`. The beam, ring and trail read well at night; the outlined
+  hex at "Clean the glowing hex" cannot be seen at night either (a faint blue patch).
+- A 59-game-minute strict clarity run on the merged branch (`screenshots/guide/clarity60_merged.log`): 0 faults at home (0 to
+  30 min); no second card at the far bases any more; 51 `FAULT(two)`, every one "beam, landmark mark" at a far base (G2,
+  `planet/sites/hub_purpose.gd` `_mark`). No `empty`, `nothing`, `stuck`, `mismatch` or `reach` fault. 1 nudge. 8 bursts of 4
+  messages in 30 s, at 3.7, 6.7, 23.0, 26.8, 33.4, 41.3, 42.4 and 49.6 min (calm).
+- Far-base and travel-step frames on the new art: `docs/qa/guide/far_base_newart.jpg` (base 2 on arrival, twice; "Fly to the
+  next base" at home with 0 and with 5K cubes; states forced with `--orbit-hop=9 --hop-skip --objective=16` / `--objective=15`).
+  - **Arrival at Garden Row: the card says "Wake base 2 of 6" and two price chips, and nothing in the picture says what to do
+    first** (no beam, no visible outline, no line on the card after its why has folded; Lumi stands at the rocket with its
+    prompt). For G1/G2: the card's line for the base's first step ("Clean hexes round this base") should stay up while that
+    step runs, and the first hex needs a visible outline (A5).
+  - "Fly to the next base" at home: the rocket is behind the camera; all that points is the edge arrow, about 8 px, violet, on
+    the screen's left edge (and the trail, which starts behind Lumi here). The pad's own painted amber arrows on the ground
+    sit beside it and are far larger: once the guide turns amber they will read as the guide (A3/A5).
+  - The clarity log now prints `drawn: beam + trail` while the trail's arrows draw.
+- Controller only, the opening to the first robot (`--walk-opening --walk-opening-pad --walk-opening-no-reload`, headless, on
+  ab77153): 161 checks pass, 4 fail, all in the prompts' key names (G4: `ui/key_hints.gd`, the prompt's glyph), none in the
+  guide: the key strip shows "M map", "V lens", "G goals" on a pad, and at the first step the workbench prompt reads
+  "E   Fix the workbench" where the pad's A is meant. The card, the beam and the steps themselves are the same as on keys.
+- Fixed, 9 Dec (`docs/qa/guide/edge_arrow_far_card.jpg`, before and after): the edge arrow is about 30 px on a 960x540 screen
+  (it was 8), the guide's colour with a dark rim and a notch, one slow swell when it appears and then still
+  (`ui/edge_arrow.gd`, `Waypoint.EDGE_INSET`); at a far base that is not awake the card keeps the base's step line under the
+  title ("Clean hexes round this base. Then wake its Windpump.") after other steps' reasons fold away
+  (`ObjectiveCard.why_stays`). Tests in `tests/test_guide.gd`.
+- Step 1's card (A0's review 4): "Fix the Settlers' old workbench: press E" wrapped to three lines. Now the title "Fix the
+  workbench" and the key as an amber chip under it (`docs/qa/guide/step1_card_after.jpg`); the chip takes whatever glyph the
+  active device has (`ObjectiveCard.key_of`, `split_key`; `story/tutorial.gd` text "Fix the workbench  {interact}", six languages).

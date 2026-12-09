@@ -132,8 +132,9 @@ void fragment() {
 	vec3 sea_clean = mix(vec3(0.015, 0.19, 0.48), vec3(0.03, 0.26, 0.55), smoothstep(0.3, 0.7, n));  // rich blue: bright and a little green, or the warm haze greys it to lilac
 	sea_clean = mix(sea_clean, vec3(0.04, 0.42, 0.5), smoothstep(0.15, 0.75, shallow));   // teal shallows
 	sea_clean = mix(sea_clean, vec3(0.16, 0.6, 0.56), smoothstep(0.7, 1.0, shallow));     // light turquoise rim
-	vec3 sea_dirty = mix(vec3(0.12, 0.13, 0.09), vec3(0.17, 0.16, 0.1), smoothstep(0.3, 0.7, n));
-	sea_dirty = mix(sea_dirty, vec3(0.30, 0.28, 0.18), smoothstep(0.3, 1.0, shallow));  // murky silt
+	// [light] The art direction's ruling: dirty water is a cold grey-green (#4a5350), never khaki or olive (it was 0.12,0.13,0.09 to 0.17,0.16,0.1 with yellow silt).
+	vec3 sea_dirty = mix(vec3(0.075, 0.09, 0.085), vec3(0.092, 0.107, 0.1), smoothstep(0.3, 0.7, n));
+	sea_dirty = mix(sea_dirty, vec3(0.135, 0.155, 0.145), smoothstep(0.3, 1.0, shallow));  // paler grey-green shallows
 	// Oily slicks: broken winding ribbons (one noise contour, patchy) and a few blots, darker,
 	// drifting with the swell.
 	float sl = vnoise(wpos * 0.011 + vec3(sw * 1.6) + drift * 0.004);

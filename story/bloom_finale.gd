@@ -138,7 +138,7 @@ func play() -> void:
 	if world.patch.input is PlayerInput:
 		(world.patch.input as PlayerInput).enabled = false
 	_set_bars(90.0)
-	Audio.play("fanfare", 0.7, -8.0)
+	Audio.play_turn("fanfare", 0.7, -8.0)  # [sound] takes its turn with the stingers
 	var patch: Node3D = world.patch
 	var c: Vector3 = patch.global_position
 	_fb = frame_at(world, c)  # [orbD]
