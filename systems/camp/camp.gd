@@ -236,7 +236,7 @@ func repair_bench() -> void:
 			Audio.play("tick" if k % 2 == 0 else "clink", randf_range(0.9, 1.3), -8.0))
 		tw.tween_interval(dur * 0.5 / steps)
 	tw.tween_callback(func() -> void:
-		Audio.play("hydraulic", 1.0, -6.0)
+		Audio.play_turn_now("bench_on", 1.0, -3.0)  # [sound] the bench's own sound, one beat with its lamp (latch 0 s, hum 0.5-1.15 s, two notes at 1.15 s)
 		_apply_bench(true, true))
 	tw.tween_interval(dur * 0.5)
 	tw.tween_callback(func() -> void:
@@ -248,7 +248,6 @@ func repair_bench() -> void:
 		if p_in is PlayerInput:
 			(p_in as PlayerInput).enabled = true
 		GameState.inc_stat("bench_repaired")
-		Audio.play("chime", 1.0, -4.0)
 		EventBus.toast.emit(tr("Workbench fixed! Press %s at it to buy upgrades.") % Settings.glyph("interact"), "info"))  # [v3clear] the key glyph
 
 

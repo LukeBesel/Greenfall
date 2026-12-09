@@ -12,7 +12,10 @@ extends Node3D
 ## progress_cubes) so they stay a spike, never a flood. Also owns the cleaning streak (Streak)
 ## and the per-bale streak bonus, applied by Patch when a bale is pressed. The Salvage Surge (a
 ## glowing hex, 3x bales on a 2 min clock) was removed at the owner's word (8 Dec 2026).
-## Persistent bits live in GameState.flags["events"]: {next_in, recent, done{id: n}}.
+## Persistent bits live in GameState.flags["events"]: {next_in, recent, done{id: n}, active}.
+## [v15qa] `active` is the running event (id, time left, where): a save made during an event loads
+## back into the same event with the time it had left. Before, the event was dropped and its
+## countdown stayed at 0, so a new random event (toast, WREN line) started at every load.
 
 signal event_started(id: String)
 signal event_ended(id: String, handled: bool)
@@ -36,6 +39,8 @@ var _sync_t: float = 0.0
 var _tick_t: float = 0.0
 var _bale_vol: float = 0.0
 var _dev_event_t: float = -1.0
+var _resume: Dictionary = {}  # [v15qa] the saved event being put back ({} outside resume_saved)
+var _loaded: bool = false  # [v15qa] the save's event was looked at (once, on the first tick of play)
 
 
 static func cfg() -> Dictionary:
@@ -221,11 +226,15 @@ func _process(delta: float) -> void:
 	if _paused():
 		return
 	streak.tick(delta)
+	if not _loaded:
+		_loaded = true
+		resume_saved()
 	if streak.points <= 0.0:
 		_streak_heard = 0  # [sound] the streak is over: the next one chimes from its first step again
 	if not active.is_empty():
 		active["left"] = float(active["left"]) - delta
 		_update_active(delta)
+		_keep_saved()
 		return
 	if float(GameState.stats.get("hexes_cleaned", 0)) < float(sched().get("min_hexes", 2)) and not DevHooks.has("event-every"):
 		return
@@ -339,6 +348,7 @@ func start(id: String, force: bool = false) -> bool:
 	if world.get("wren") != null:
 		world.wren.say("event_" + id, 1.0, true, {"robot": str(active.get("robot_name", "")), "animal": str(active.get("animal_name", ""))})
 	GameState.inc_stat("ev_events_started")
+	persist_state()["active"] = _saved_event()
 	print("[events] started %s" % id)
 	event_started.emit(id)
 	return true
@@ -351,6 +361,7 @@ func _finish(handled: bool, text: String = "") -> void:
 	_clear_props()
 	active = {}
 	var st: Dictionary = persist_state()
+	st.erase("active")
 	st["next_in"] = next_delay(rng.randf(), sched())
 	var recent: Array = st.get("recent", [])
 	recent.append(id)
@@ -366,6 +377,91 @@ func _finish(handled: bool, text: String = "") -> void:
 		EventBus.toast.emit(text, "reward")  # [v4calm] item 49: no payout summaries
 	print("[events] ended %s handled=%s  %s" % [id, str(handled), text])
 	event_ended.emit(id, handled)
+
+
+# --- The running event in the save [v15qa] ------------------------------------------------------
+
+const SAVED_KEYS: Array[String] = ["hex", "took", "part", "n0", "landed", "robot_name", "animal_id"]
+
+
+## What a save keeps of the running event: plain numbers and strings (the save is JSON).
+func _saved_event() -> Dictionary:
+	var out: Dictionary = {"id": str(active["id"]), "left": float(active["left"])}
+	for k: String in SAVED_KEYS:
+		if active.has(k):
+			out[k] = active[k]
+	for k: String in ["pos", "goal"]:
+		if active.get(k) is Vector3:
+			var p: Vector3 = active[k]
+			out[k] = [p.x, p.y, p.z]
+	return out
+
+
+## Every frame of a running event: the time left and the counts in the save follow the event.
+func _keep_saved() -> void:
+	if active.is_empty():
+		return
+	var st: Dictionary = persist_state()
+	var rec: Variant = st.get("active")
+	if not (rec is Dictionary) or str((rec as Dictionary).get("id", "")) != str(active["id"]):
+		st["active"] = _saved_event()
+		return
+	rec["left"] = float(active["left"])
+	for k: String in ["took", "landed"]:
+		if active.has(k):
+			rec[k] = active[k]
+
+
+static func _saved_v3(rec: Dictionary, key: String, fallback: Vector3) -> Vector3:
+	var a: Variant = rec.get(key)
+	if a is Array and (a as Array).size() == 3:
+		return Vector3(float(a[0]), float(a[1]), float(a[2]))
+	return fallback
+
+
+## Called once when play starts after a load. Puts the save's running event back (same event, same
+## place, the time it had left; no toast, no WREN line, not counted as a new event). An event that
+## cannot be put back (its robot is gone, its hex is clean, under 2 s left) is dropped quietly and
+## the next one comes after the usual gap. A save from before [v15qa] made during an event has a
+## countdown at 0 and no event: it waits the usual gap too. Returns true if an event runs again.
+func resume_saved() -> bool:
+	var st: Dictionary = persist_state()
+	var rec: Variant = st.get("active")
+	st.erase("active")
+	if not active.is_empty() or world == null:
+		return false
+	if not (rec is Dictionary):
+		if float(st.get("next_in", 0.0)) <= 0.0 and not DevHooks.has("event-every"):
+			st["next_in"] = next_delay(rng.randf(), sched())
+			print("[events] old save: an event was running; the next one comes in %d s" % int(st["next_in"]))
+		return false
+	var saved: Dictionary = rec
+	var id: String = str(saved.get("id", ""))
+	var d: Dictionary = def(id)
+	var left: float = float(saved.get("left", 0.0))
+	var ok: bool = false
+	if not d.is_empty() and left >= 2.0:
+		active = {"id": id, "name": tr(str(d.get("name", id))), "color": Color.html(str(d.get("color", "#ffffff"))),
+			"left": left, "dur": float(d.get("duration_s", 120)), "hint": Tutorial.glyphs(tr(str(d.get("hud", "")))),
+			"progress": "", "pos": null}
+		_resume = saved
+		match id:
+			"supply_drop": ok = _start_supply(d, false)
+			"rain_shower": ok = _start_rain(d, false)
+			"robot_hiccup": ok = _start_hiccup(d, false)
+			"wildlife_visit": ok = _start_wildlife(d, false)
+			"rare_part_signal": ok = _start_signal(d, false)
+		_resume = {}
+	if not ok:
+		_clear_props()
+		active = {}
+		st["next_in"] = next_delay(rng.randf(), sched())
+		print("[events] saved %s not resumed (left %.0f s); the next one comes in %d s" % [id, left, int(st["next_in"])])
+		return false
+	st["active"] = _saved_event()
+	print("[events] resumed %s with %.0f s left" % [id, left])
+	event_started.emit(id)
+	return true
 
 
 ## Ends the running event without a reward (dev / tests / district change).
@@ -590,13 +686,18 @@ func _junk_spot(radius: float, min_n: int, min_d: float, max_d: float, force: bo
 
 func _start_supply(d: Dictionary, force: bool) -> bool:
 	var r: float = float(d.get("zone_radius", 4.0))
-	var spot: Dictionary = _junk_spot(r, 10, 10.0, 45.0, force)
+	var spot: Dictionary = {}
+	if _resume.is_empty():
+		spot = _junk_spot(r, 10, 10.0, 45.0, force)
+	elif _resume.get("pos") is Array:  # [v15qa] the saved crate: the junk round the same spot
+		var at: Vector3 = _saved_v3(_resume, "pos", Vector3.ZERO)
+		spot = {"pos": at, "zone": world.field.pieces_within(at, r)}
 	if spot.is_empty():
 		return false
 	var pos: Vector3 = spot["pos"]
 	active["pos"] = pos
 	active["zone"] = spot["zone"]
-	active["n0"] = (spot["zone"] as PackedInt32Array).size()
+	active["n0"] = int(_resume.get("n0", (spot["zone"] as PackedInt32Array).size()))
 	active["landed"] = false
 	var col: Color = active["color"]
 	var root := Node3D.new()
@@ -617,6 +718,13 @@ func _start_supply(d: Dictionary, force: bool) -> bool:
 	crate.add_child(chute)
 	# --event-land (screenshots): start just above the junk and drift down slowly.
 	var low: bool = DevHooks.has("event-land")
+	if bool(_resume.get("landed", false)):  # [v15qa] it had landed: it stands on the junk, the chute is gone
+		crate.position = Vector3(0, 0.12, 0)
+		chute.visible = false
+		active["crate"] = crate
+		active["chute"] = chute
+		active["landed"] = true
+		return true
 	crate.position = Vector3(0, 1.3 if low else 30.0, 0)
 	crate.rotation.y = rng.randf() * TAU
 	active["crate"] = crate
@@ -763,6 +871,13 @@ func _start_hiccup(_d: Dictionary, _force: bool) -> bool:
 	var bots: Array[Robot] = fleet.robots()
 	bots.sort_custom(func(a: Robot, b: Robot) -> bool: return a.global_position.distance_to(pp) < b.global_position.distance_to(pp))
 	var r: Robot = bots[rng.randi() % mini(3, bots.size())]
+	if not _resume.is_empty():  # [v15qa] the saved hiccup: the same robot, if it is still here
+		r = null
+		for b: Robot in bots:
+			if b.robot_name == str(_resume.get("robot_name", "")):
+				r = b
+		if r == null:
+			return false
 	r.set_physics_process(false)
 	active["robot"] = r
 	active["robot_name"] = r.robot_name
@@ -831,6 +946,10 @@ func _start_wildlife(d: Dictionary, force: bool) -> bool:
 			if l >= need and (best < 0 or l > best_l or (l == best_l and world.field.hex_center(int(h)).distance_to(pp) < world.field.hex_center(best).distance_to(pp))):
 				best = int(h)
 				best_l = l
+	if not _resume.is_empty():  # [v15qa] the saved visit: the same hex
+		best = int(_resume.get("hex", -1))
+		if best < 0 or best >= world.field.hex_hub.size():
+			return false
 	if best < 0 and force:
 		var f: HexField = world.field
 		var near: float = INF
@@ -851,8 +970,13 @@ func _start_wildlife(d: Dictionary, force: bool) -> bool:
 			break
 	if pick.is_empty():
 		pick = animals[rng.randi() % animals.size()]
+	for a: Dictionary in animals:  # [v15qa] the saved visit: the same animal
+		if str(a["id"]) == str(_resume.get("animal_id", "")):
+			pick = a
 	var c: Vector3 = world.field.hex_center(best)
 	var at: Vector3 = _gp(c + Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)) * world.field.hex_size * 0.35)
+	if _resume.get("pos") is Array:  # [v15qa] where it stood
+		at = _gp(_saved_v3(_resume, "pos", at))
 	var an: Node3D = EventProps.animal(str(pick.get("body", "fox")), Color.html(str(pick["color"])), Color.html(str(pick["glow"])))
 	add_child(an)
 	_keep(an)
@@ -961,10 +1085,14 @@ func _start_signal(_d: Dictionary, force: bool) -> bool:
 		if (dd >= 8.0 or force) and score < best_d:
 			best_d = score
 			best = i
+	if not _resume.is_empty():  # [v15qa] the saved signal: the same part, if it still lies buried
+		best = int(_resume.get("part", -1))
+		if best < 0 or best >= f.part_pos.size() or f.part_found[best] == 1:
+			return false
 	if best < 0:
 		return false
 	var fuzzy: Vector3 = f.part_pos[best] + Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)).normalized() * rng.randf_range(0.8, 2.6)
-	var pos: Vector3 = _gp(fuzzy)
+	var pos: Vector3 = _gp(_saved_v3(_resume, "pos", fuzzy))
 	active["part"] = best
 	active["pos"] = pos
 	var col: Color = active["color"]
