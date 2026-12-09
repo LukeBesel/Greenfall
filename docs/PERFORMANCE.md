@@ -926,7 +926,7 @@ it. It is never drawn on top of the town, so there is nothing to batch for play.
 That is the same work as `hex_audit_hubs` (9 minutes for nine hubs): for each piece
 `TargetReach.reach` floods outward over 1 m steps, about 460 ground tests a piece and 200 pieces a
 hex, each test sampling the terrain height five times in script (measured over 6 hexes: 555k
-tests; slope test 90% of the time, cell lookup 6%, building test 5%). No result-identical shortcut
+tests; slope test 89% of the time, cell lookup 6%, building test 5%). No result-identical shortcut
 was found: the flood's grid is laid in each piece's own frame, so nothing is shared between
 pieces. A cut needs its owner's say (a reach cache per 1 m ground cell changes verdicts at cell
 edges) or a height function in native code.
