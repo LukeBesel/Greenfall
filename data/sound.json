@@ -25,6 +25,7 @@
   "cd_case": "UI",
   "shelf_set": "UI",
   "click": "UI",
+  "focus": "UI",
   "tick": "UI",
   "buy": "Jingles",
   "fanfare": "Jingles",

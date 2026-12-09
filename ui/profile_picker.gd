@@ -149,7 +149,7 @@ func _btn(row: HBoxContainer, text: String, cb: Callable, primary: bool = false)
 	b.pressed.connect(func() -> void:
 		Audio.play("click", 1.0, -4.0)
 		cb.call())
-	b.focus_entered.connect(func() -> void: Audio.play("blip", 1.6, -18.0, 0.0))
+	b.focus_entered.connect(func() -> void: Audio.play("focus", 1.6, -18.0, 0.0))
 	UITheme.juice(b, 1.03)
 	row.add_child(b)
 	return b
