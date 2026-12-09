@@ -593,8 +593,8 @@ static func _recolor(model: Node, s: Dictionary) -> void:
 	var mats: Variant = model.get("_mats")
 	if mats is Dictionary:
 		var m: Dictionary = mats
-		_paint_col(m.get("paint"), col(s, "paint"))  # [hero v2] the sampled shell colour as it is
-		_paint_col(m.get("trim"), col(s, "trim").darkened(0.45))
+		_paint_col(m.get("paint"), PatchModel.shell_color(col(s, "paint")))  # [a1] capped at S 0.45 on the planet (PatchModel.shell_color)
+		_paint_col(m.get("trim"), PatchModel.shell_color(col(s, "trim")).darkened(0.45))
 		_paint_col(m.get("accent"), col(s, "accent"))
 		if m.has("side"):
 			_paint_col(m.get("side"), col(s, "side").darkened(0.45))
