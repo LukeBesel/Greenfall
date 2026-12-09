@@ -52,6 +52,7 @@ func _setup() -> void:
 	_build_litter()
 	_build_hinterland()  # [v3city]
 	_build_water()
+	Bellford.attach(so)  # [bellford] the Wend's banks and bridge (a globe with the river only)
 	if DevHooks.has("base-tour"):  # dev: every base side by side (tools/base_tour.gd)
 		BaseTour.run.call_deferred(self)
 	if DevHooks.has("soak"):  # dev QA soak (planet/sites/soak_watch.gd)
@@ -76,6 +77,8 @@ func _setup() -> void:
 		WalkOpening.run_dev(so)
 	if DevHooks.has("walk-travel"):  # [v9c] dev: the travel steps played with real input (tools/walk_travel.gd)
 		WalkTravel.run_dev(so)
+	if DevHooks.has("walk-bellford"):  # [bellford] dev: the Wend Bridge broken, repaired and crossed with real input (tools/walk_bellford.gd)
+		WalkBellford.run_dev(so)
 	if DevHooks.has("walk-journey"):  # [journey] dev: the walk to the second base and its rocket, real input (tools/walk_journey.gd)
 		WalkJourney.run_dev(so)
 	if DevHooks.has("base-shots"):  # [art-bases] dev: the start yard at each build stage (tools/base_shots.gd)

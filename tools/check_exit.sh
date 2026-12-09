@@ -98,6 +98,7 @@ run walk_goals -- --fresh --orbit --no-intro --walk-goals --save-dir=check_exit_
 run walk_home -- --fresh --orbit --no-intro --walk-home --save-dir=check_exit_home_$$
 # [journey] the walk to Garden Row with real keys, its wake, the first rocket built on its pad, the flight home
 run walk_journey -- --fresh --orbit --no-intro --walk-journey --quit-after=1500 --save-dir=check_exit_journey_$$
+run walk_bellford -- --fresh --orbit --no-intro --walk-bellford --quit-after=600 --save-dir=check_exit_bellford_$$
 # [v10ui] Owner (Nov 20): "I should be able to manipulate globe with mouse": the M map turned by a
 # real mouse drag, zoomed by wheel / trackpad, Find Lumi, and play back after closing (tools/walk_map.gd).
 run walk_map -- --fresh --orbit --no-intro --walk-map --save-dir=check_exit_map_$$

@@ -352,7 +352,7 @@ func _water_at(p: Vector3) -> bool:
 	if world == null or world.field == null:
 		return false
 	var h: int = world.field.hex_at_exact(p)  # [v9a] one sharp shoreline (hex_at speckles by an edge)
-	return h >= 0 and world.field.is_water(h)
+	return h >= 0 and world.field.is_water(h) and not Bellford.deck_at(p)  # [bellford] the repaired Wend Bridge is land
 
 
 ## [v4bots] The move with the lake taken out: straight on if the ground ahead is land, else the

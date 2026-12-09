@@ -66,6 +66,11 @@ func build(p_seed: int, p_spec: Dictionary = GlobeSpec.DEFAULT, n_hubs: int = -1
 		var sea: float = sorted_e[int(sorted_e.size() * 0.25)]
 		if shore_v >= 1 and JourneyGround.applies(str(spec.get("id", "verdance"))) and not planet.hubs.is_empty():  # [journey] no lake in the start town (new games)
 			stats["home_dried"] = JourneyGround.dry_home(planet, planet.hubs[0], sea, shore_v)
+		BellfordRiver.live = {}
+		if bellford_v >= 1 and BellfordRiver.applies(str(spec.get("id", "verdance"))) and not planet.hubs.is_empty():  # [bellford] the Wend through the start city (new games)
+			bellford = BellfordRiver.carve(planet, planet.hubs[0], sea, Array(planet.hubs.slice(1)))
+			stats["river_cells"] = int(bellford.get("cells", 0))
+			BellfordRiver.live = bellford
 		if not planet_state.is_empty():
 			planet.apply_dict(planet_state)
 		terrain.set_cell_elevation(planet.elevation, 14.0, sea)
@@ -272,6 +277,10 @@ var refill_old_pads: bool = false
 ## [journey] Which journey ground this globe has (JourneyGround.VERSION for a new game, the save's
 ## orbit.shore on a load: 0 = the survey as it was before).
 var shore_v: int = 0
+## [bellford] Which Bellford ground this globe has (BellfordRiver.VERSION for a new game, the save's
+## orbit.bellford on a load: 0 = no river). bellford: the river's geometry (BellfordRiver.carve).
+var bellford_v: int = 0
+var bellford: Dictionary = {}
 
 
 func refill_far_pads() -> int:

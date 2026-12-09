@@ -479,6 +479,8 @@ func _decide_alone(c: int) -> Array:
 	var hm: float = _hub_m(dir)
 	if hm < HUB_CLEAR_M:
 		return out
+	if not BellfordRiver.live.is_empty() and BellfordRiver.in_east_town(BellfordRiver.live, BellfordRiver.to_site(BellfordRiver.live, dir)):
+		return out  # [bellford] the east bank's town is the outskirts' (TownOutskirts._east_town)
 	if _is_track(c):  # [v5look] the road itself: no building, no prop
 		_track_links(c, out)
 		return out
