@@ -85,7 +85,7 @@ func _ready() -> void:
 	env.ambient_light_energy = 0.5
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	env.tonemap_mode = Environment.TONE_MAPPER_AGX
-	env.tonemap_exposure = 1.15
+	env.tonemap_exposure = 1.0  # [g8film] was 1.15: the ark's deck clipped to flat white
 	env.glow_enabled = true
 	env.glow_intensity = 0.9
 	env.glow_bloom = 0.08
@@ -138,9 +138,11 @@ func show_set(id: String) -> void:
 	match id:
 		"space":
 			env.background_energy_multiplier = 1.0
-			env.ambient_light_energy = 0.35
-			env.adjustment_saturation = 1.1
-			sun.light_energy = 2.2
+			# [g8film] One hard key and a deep shadow side, the planet's warm bounce from below as the
+			# only fill (the hull was lit evenly white and clipped in the close shot of the dome).
+			env.ambient_light_energy = 0.1
+			env.adjustment_saturation = 1.05
+			sun.light_energy = 1.55
 			sun.light_color = Color(1.0, 0.95, 0.88)
 		"vault":
 			env.background_energy_multiplier = 1.0  # [v11film] the stars and the planet through the glass
@@ -419,6 +421,7 @@ func _build_vault() -> void:
 	var gv: GlimBot = vault_pod.get_node_or_null(GlimDirector.STUCK_NAME) as GlimBot
 	if gv:  # [v4calm] in the ark he's awake, perched on Lumi's pod; dark only after the fall
 		gv.broken = false
+		_matte(gv)
 	(vault_pod.get_node("Scorch") as Node3D).visible = false
 	vault_pod.position = Vector3(0, 0, 3.95)
 	root.add_child(vault_pod)
@@ -623,6 +626,27 @@ static func torn_leaf_mesh(len: float) -> ArrayMesh:
 		prev = row
 	st.generate_normals()
 	return st.commit()
+
+
+## [g8film] Painted, not polished: every plain material under `n` gets a satin finish (Glim read as
+## glossy toy plastic beside the pod in the film's close shot).
+static func _matte(n: Node) -> void:
+	for c: Node in n.find_children("*", "MeshInstance3D", true, false):
+		var mi := c as MeshInstance3D
+		if mi.material_override is BaseMaterial3D:
+			var m: BaseMaterial3D = (mi.material_override as BaseMaterial3D).duplicate()
+			if not m.emission_enabled:
+				m.roughness = maxf(m.roughness, 0.62)
+				m.metallic_specular = minf(m.metallic_specular, 0.35)
+			mi.material_override = m
+		elif mi.mesh:
+			for si: int in mi.mesh.get_surface_count():
+				var sm: Material = mi.get_active_material(si)
+				if sm is BaseMaterial3D and not (sm as BaseMaterial3D).emission_enabled:
+					var d: BaseMaterial3D = (sm as BaseMaterial3D).duplicate()
+					d.roughness = maxf(d.roughness, 0.62)
+					d.metallic_specular = minf(d.metallic_specular, 0.35)
+					mi.set_surface_override_material(si, d)
 
 
 ## [g8film] The vault's painted metal (art/shaders/vault_panel.gdshader): grime climbs from

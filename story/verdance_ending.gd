@@ -182,6 +182,8 @@ func _ready() -> void:
 			_hidden.append([n, (n as Node3D).visible, n.process_mode])
 			n.process_mode = Node.PROCESS_MODE_DISABLED
 			(n as Node3D).visible = false
+			if n is Waypoint:  # (G2) a beam stopped at full strength came back over the credits for a second
+				n.set("_alpha", 0.0)
 			var edge: Variant = n.get("arrow")  # the guide's arrow on the screen edge
 			if edge is CanvasItem:
 				(edge as CanvasItem).visible = false
