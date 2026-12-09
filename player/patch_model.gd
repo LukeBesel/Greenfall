@@ -432,10 +432,14 @@ func _build() -> void:
 	_part(_float, "thruster")
 	var hover_light := OmniLight3D.new()
 	hover_light.light_color = glow
-	hover_light.light_energy = 0.55  # [a1] a wide soft pool (was 0.7 over 0.9 m: a hard dot at his feet)
-	hover_light.omni_range = 2.4
-	hover_light.omni_attenuation = 1.6
-	hover_light.position = Vector3(0, 0.06, 0)
+	# [a1] The one light he carries for the ground (art direction 5 "Night": the start town is dark
+	# until the player mends it, so his hover light is the moving light of the first minutes): a
+	# soft pool of 2-3 m under and a little ahead of him. One unshadowed omni; by day it is lost
+	# in the sun. (It was 0.7 over 0.9 m: a hard dot at his feet.)
+	hover_light.light_energy = 0.9
+	hover_light.omni_range = 3.4
+	hover_light.omni_attenuation = 1.3
+	hover_light.position = Vector3(0, 0.12, -0.3)
 	hover_light.shadow_enabled = false
 	hover_light.light_cull_mask = 0xFFFFF & ~(1 << 18)  # [fauna2] not on animals (FaunaRig.LAYER): no cyan cats
 	_float.add_child(hover_light)

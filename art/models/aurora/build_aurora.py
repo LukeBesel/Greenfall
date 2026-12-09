@@ -563,7 +563,7 @@ head_parts.append(shell_patch("back_plate", 0.168, VENT_Y + 0.052, HC + 0.262, 0
 # [a1] The service-orange band (docs/ART_DIRECTION.md: one orange band per Settler machine): the
 # belt panel under the vent, round the back of the helmet. It is what the play camera sees most,
 # and with the dark vent above and the dark neck recess below it gives the back a read at 60 px.
-head_parts.append(shell_patch("back_band", 0.29, HC - 0.094, HC - 0.012, 0.008, "accent", corner=9.0, rings=5, seg=72))
+head_parts.append(shell_patch("back_band", 0.29, HC - 0.081, HC - 0.026, 0.008, "accent", corner=9.0, rings=5, seg=72))  # a third narrower (art review 3)
 _p, _n = shell_hit((0, 0.5 * (VENT_Y + 0.052 + HC + 0.262), 2.0), (0, 0, -1))
 print("back plate centre (head space)", tuple(_p + _n * 0.0145 - Vector((0, 0.56, 0))), "normal", tuple(_n))
 for sx in (-1, 1):

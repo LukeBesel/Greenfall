@@ -276,3 +276,13 @@ not touched here. The perf track's near budget per worker is 12 meshes, 16 surfa
   per colour, and the face's pieces merged where they never move apart: ask before the first, do the other two next.
 - Lumi's own numbers: at the play camera 76 surfaces, 38 casters, 98k triangles. `--scene-stats` prints Patch as 100 / 196k
   because it also counts `LumiFar` (planet/lumi_lod.gd), the far proxy that only draws beyond 30 m.
+
+## Track A1, stage 3 continued (9 Dec)
+- **Wheels are one draw** (`art/shaders/worker_wheel.gdshader`; the hub's faces are marked in the wheel's vertex colours by
+  build_workers.py): 4 to 6 surfaces fewer per wheeled worker. Worst case over the 20 builds now: 41 meshes, 45 surfaces,
+  9 shadow casters, 10.5k triangles (scoopie restored: 25 / 29 / 4 / 8.5k). The hover looks' pods are the next surfaces to fold.
+- **Settler livery** for the owner to compare: `RobotVisual.SETTLER_LIVERY` (false) / `--worker-livery`. Board
+  `docs/art/workers_livery_choice.jpg`. The owner's look is what the game builds.
+- **Lumi at night** (art direction 5): the hover light is 0.9 over 3.4 m, a little ahead of him (one unshadowed omni);
+  the orange band is a third narrower. Board `docs/art/lumi_a1_night.jpg` (pad and street, before / after). The pool is
+  soft; on the wet pad from the play camera it is still modest.
