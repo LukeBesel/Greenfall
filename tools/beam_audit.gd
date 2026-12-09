@@ -573,13 +573,20 @@ static func _after_step(id: String) -> void:
 	_rich()
 
 
-## "Fly to the next base": at home with the price -> the rocket; short -> earn (no rocket beam).
+## "Fly to the next base": at home -> the rocket, whatever the purse (the flight is free); only while
+## the rocket's next tier is owed first -> earn (no rocket beam).
 static func _fly_step(id: String) -> void:
 	if hp.site != 0:
 		await _fly(0)
 	_at_home_spot()
 	_broke()
-	await _judge(id + " short of the price", id, {"trash": true})
+	await _wait(SETTLE_S)
+	if ob.step_price().is_empty():
+		# The flight is free (the play-tester read the wake's price on this card as the flight's):
+		# with an empty purse the beam stands on the rocket all the same. The wake step carries its price.
+		await _judge(id + " with an empty purse (the flight is free)", id, {"at": _rocket(), "what": "rocket", "r": 2.0})
+	else:  # the rocket cannot keep another base yet: its next tier is the price, out to earn it
+		await _judge(id + " short of the price", id, {"trash": true})
 	_rich()
 	await _judge(id + " with the price", id, {"at": _rocket(), "what": "rocket", "r": 2.0})
 	var to: int = HubPlan.next_site(hp.planet)

@@ -1300,6 +1300,7 @@ static func _fly_by_click(so: SliceOrbit, to_site: int, first: bool) -> void:
 			break
 		await tree.create_timer(0.5).timeout
 	await _wait(tree, 1.0)
+	await _wait_beat(tree)  # a Bloom Core film waits for the landing and may start with it: a player watches it
 	_check(not os_.hop.flying and p.visible and (p.input as PlayerInput).enabled and p.process_mode != Node.PROCESS_MODE_DISABLED,
 		"landed at %s: Lumi back in control (flying %s, shown %s, input %s, mode %d)" % [nm, os_.hop.flying, p.visible, (p.input as PlayerInput).enabled, p.process_mode])
 	var stock1: Array = [GameState.get_currency("cubes").to_float(), GameState.get_currency("parts").to_float(), 0.0]
@@ -1463,12 +1464,17 @@ static func _clean_real(so: SliceOrbit, site: int, need: int, max_s: float) -> i
 		# the key. A player sees him idle, lets go and presses again; so does the walk.
 		var pin: PlayerInput = p.input as PlayerInput
 		if pin != null and pin.enabled and Input.is_action_pressed("scoop") and not pin.scoop_held():
+			for k: int in 4:  # the game reads the key on its physics ticks: a press it has not seen yet is not a blocked one
+				await tree.physics_frame
+		if pin != null and pin.enabled and Input.is_action_pressed("scoop") and not pin.scoop_held():
 			repress += 1
 			print("%s   the held scoop key does not scoop (pressed while a film had the keys): let go and pressed again (%d)" % [TAG, repress])
 			_send("scoop", false)
-			await _frames(tree, 6)
+			for k: int in 4:
+				await tree.physics_frame
 			_send("scoop", true)
-			await _frames(tree, 6)
+			for k: int in 4:
+				await tree.physics_frame
 			_check(pin.scoop_held() or not pin.enabled, "letting go and pressing again gives the scoop back")
 			continue
 		var h: int = ob.target_hex
