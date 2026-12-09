@@ -237,6 +237,22 @@ art direction's palette. Next: junk heaps and clusters, kit plastics, forecourts
 - **Open:** a real picture of the thing you buy (workbench, Bot Bay, Locker); the end card and the system map card in the new
   look; the rocket list and the map cards are other tracks' files (still teal); the Bot Bay's own screen, the goals list and
   the title's Profiles pages are not on the contact sheets yet. Nothing here was seen on a real Mac GPU.
+### Track G4 playtest (branch `game/playtest`, 8 Dec), stage 1
+- **Play-tester's list:** `docs/PLAYTEST_CRITIC.md` (boards `docs/qa/g4_critic_board.jpg`, `docs/qa/g4_pad_board.jpg`): a
+  105-bot-minute soak with the clarity log from New Game to the Mk V drive (0 script errors, no stuck spot; the story ends at
+  102.6 bot minutes), the rendered home walk and the pad walks' frames, looked at. No blocker. Worst: 8.9 bot minutes of one
+  bale loop before the first robot; the release ends in a toast; the map says "0% CLEAN" at the step that should reward ten
+  hexes; workbench / Bot Bay text over the busy world; three texts on one spot at the workbench; "While you were away".
+- **Controller:** three walks with joypad events only, all in tools/check_exit.sh, each failing on any key or mouse event and
+  on a key or mouse name in any text on screen: `--walk-pad` (film to the first robot, Quit and Continue twice),
+  `--walk-pad --walk-pad-screens` (Locker, a rocket flight), `--menu --walk-pad-title` (title and profiles).
+  Fixed: "Mouse sensitivity" on a pad (one "Look speed" row), key tags in the pause list and key list, the D-pad cap, A on the
+  rocket's Fly (the travel track's four lines), the Locker's preview hint.
+- **Save fault found by the full run and fixed:** a Bot Bay bought at a far base was forgotten at the next save
+  (`GameState.orbit.bot_bays` was not among the keys `persist_save` keeps); it made `walk_travel` fail whenever an autosave fell
+  right after the build. `tests/test_g4_save.gd`.
+- **Open (next stage):** the film and the travel frames looked at; photo mode, the radio, the Glim panel and the far bases on
+  a controller; Rename on a pad; D-pad down opens the Command view by accident; nothing was tried on a real controller.
 
 ## Hand-off, 26 Nov 2026 (the owner's usage ran out; all helpers stopped)
 

@@ -146,6 +146,8 @@ func _build() -> void:
 	frame.add_child(_preview)
 	_preview.show_style(edit)
 	var hint := UITheme.label(tr("Drag to turn  ·  Wheel to zoom"), 13, Color(1, 1, 1, 0.35))
+	Settings.bind_text(hint, func() -> String:  # [g4pad] the preview takes the right stick and the triggers too: say so on a pad
+		return tr("Right stick to turn  ·  Triggers to zoom") if Settings.last_input_pad else tr("Drag to turn  ·  Wheel to zoom"))
 	hint.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE

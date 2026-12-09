@@ -70,6 +70,8 @@ func _setup() -> void:
 		(load("res://tools/rewatch_check.gd") as GDScript).call("run_at", so)
 	if DevHooks.has("walk-opening"):  # [v9a] dev: New Game to the first robot with real input (tools/walk_opening.gd)
 		WalkOpening.run_dev(so)
+	if DevHooks.has("walk-pad"):  # [g4pad] dev: the opening on a controller alone (tools/walk_pad.gd)
+		(load("res://tools/walk_pad.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("walk-travel"):  # [v9c] dev: the travel steps played with real input (tools/walk_travel.gd)
 		WalkTravel.run_dev(so)
 	if DevHooks.has("base-shots"):  # [art-bases] dev: the start yard at each build stage (tools/base_shots.gd)
