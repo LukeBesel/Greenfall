@@ -7,7 +7,9 @@ Start here in a new session: `docs/PROGRESS.md` (what exists, known issues, next
 
 - **Done:** `tools/run_tests.sh` 76 min -> 20 min with every check kept (steps side by side, GUT beside them; docs/PERFORMANCE.md "Test time"). What the art overhaul costs against main, with the five most expensive additions and a budget each (docs/PERFORMANCE.md "What the art overhaul costs", board `docs/qa/art_cost_views.jpg`).
 - **Found, not fixed (not this track's files):** E by the rocket can pet a cat that walked up (`walk_travel` failed 1 run in 3 on main for it).
-- **Next:** `hex_audit_hubs` (9 min of computing), vendor model textures that are not VRAM-compressed (decoded at every load, texture memory 1.37 GB at the start), load time and memory in rendered runs, a Low preset that stays playable, export size.
+- **Stage 2 (9 Dec):** model textures VRAM-compressed with mipmaps (texture memory at the start views 1366 -> 381 MB, model loads 3.8 -> 0.27 s); the headless load frame 5 s -> 0.18 s (it was headless only); the art guard's "lumi" view was counted under the loading screen (2139 draw calls; 1046 really); a 26-robot crew and grown regrowth measured. docs/PERFORMANCE.md, last three sections.
+- **Found, not this track's:** `walk_opening_spots` "on the lake's edge every key direction moves Lumi or is all lake (1 dead of 64)" failed 1 run in 3 on the merged line.
+- **Next:** the macOS export ships both texture formats (+700 MB before zip: owner's call on an arm64-only preset); `hex_audit_hubs` (9 min of computing in TargetReach's flood); green-town batching (`cine` group, 292 single meshes); a Low preset that stays playable; the Mac's own numbers.
 
 ## 8 Dec 2026: full speed again (owner), helper sessions on their own machines
 
@@ -15,6 +17,22 @@ Rules and the track list with file ownership: `docs/HELPERS.md`. The integrator 
 `claude/kind-wright-rhxixd` after a full `tools/run_tests.sh`. The art overhaul branch (`claude/practical-meitner-eipd0h`, state in
 its `studio/HANDOFF.md`) is merged onto main as `wt/art-main` (conflicts: the hop's `_sq` spring vs the art body spring, now `_bob`
 in player/patch_model.gd; junk meshes on the main thread when headless; the offline dev hook dropped) and is on the main line since 8 Dec.
+
+State on 9 Dec, 03:00 UTC (integrator session; the 8 Dec block below is older):
+- **Two sessions merge now.** The owner's "Build a playable test version" session put 18 tracks on the main line on 9 Dec
+  (`ed7c4f8a`: perf, qa/bugs, no-surge, junk, environment, rain-sound, robot-life, landmarks, light, stations, first-play, sky, hud,
+  water, lumi-motion, robot-faces, treasures, sound-polish; it reports 1,605 unit tests and 32 play checks green). The older
+  integrator session cannot message it, so it only fast-forwards the main line, and only while no "Build game" run is in progress.
+- **`wt/batch4`** (on `ed7c4f8a`): game/travel, game/goals (planting removed: clean ground greens by itself), game/calm, art/launch,
+  art/fx hand-off 1 (CleanTrail, quiet hex-done and sale). Merge notes: machine sounds stay positional (sound polish) with calm's
+  `Calm.shake_at`; `FeelFx.hex_done` plays main's `hex_done` sound; the wake is one toast; `check_exit.sh` gains
+  `job_walk_travel_all`, `job_old_planting` (in place of the seed walk, with planting gone), `job_fx_walk`.
+- **`wt/batch5`** (on batch 4): game/planet-guide `365a9e46` (one card, one beam, the one-planet ending flow, `job_beam_audit`),
+  game/film, art/bases, art/fauna, game/sound. The wake line and the base beam follow planet-guide (`wake_line`, `_card_empty`).
+- **Asked to merge the new base and hand off again** (their conflicts are their look or logic): art/town (ground shader vs water,
+  light, fx), game/words, game/screens (vs game/hud, game/menus), game/qa, game/playtest, game/robots, game/guide (last merge).
+- **Still open with the owner:** the list in the 8 Dec block, plus: the guide's colour (planet-guide keeps "the purple beam" in the
+  owner's words; the art bible says amber), and which session pushes the main line.
 
 State on 8 Dec, 02:30 UTC:
 - **On the main line:** the art overhaul (light, Lumi v2, buildings, bases round 1, rocket, workers, regrowth, trash looks). Full
@@ -93,6 +111,113 @@ Nobody can listen in the cloud box: every line here is a measurement (docs/ADJUS
 - Open: focus blips on the title follow the Sound effects slider, not Interface (ui/main_menu.gd, G7); the launch has no recorded
   song; the owner's ears on a Mac are the only real test of all of this.
 
+### Guidance clarity (branch `game/guide-clarity`, 8 Dec)
+One card, one beam, no bursts (tests/test_guide_clarity.gd; before/after by `--autoplay --clarity-log`):
+- The tower moment is one paced sequence (WREN's first line, her two-line brief, the next step's line). Her missed lines are not
+  replayed; her next line waits until the bar has shown the one before; too much speech never drops the line that is next.
+- A finished story step is said by the card alone (green, DONE, chime): no "Objective complete" toast; folded goals are paid silently.
+  (The msgid "Objective complete  ·  %s" is now unused; the next `tools/extract_strings.py` drops it.)
+- Goals that already hold never come up on the card one by one: they are paid without a toast or a sound (`Objectives._fold_front`).
+- The Baler's how-to is the next card's why line (no toast on top); a card's why line waits while a menu is open.
+- "Your chest is full" floats once. A far base wakes with one line and one sound; its landmark beam and its station card yield to
+  the objective card's beam and card.
+- Cleaning steps with nothing to lift within 14 m: the beam leads to the nearest hex with trash Lumi can take. Goals with no place
+  (cat, deer, perfect bale, air, curiosities, Garden Mode) have no beam and no outlined hex.
+- The calm nudge: 50 s of play without progress or work unfolds the card's why line and swells the beam once (at most every 2 min).
+- The card says how to get parts when only parts are short; WREN no longer says "build a Haul Bug" before its plans arrive.
+- The clarity log lists step/goal toasts, nudges and `STUCK` stretches (no card, or no beam + no hint + no trash in reach for 60 s).
+Open: three messages still land together at the first clean hex and at the Bot Bay (toasts of planet/orbit_layers.gd,
+systems/camp/machine_reveal.gd, robots/fleet.gd); WREN's `lines` on the steps before the tower can never play (she is silent).
+
+### Track G8 film (branch `game/film`), stage 1, 8 Dec
+- Opening film re-rendered on the art-overhaul tree and judged shot by shot (boards: `docs/art/g8_film_before_after.jpg`,
+  `docs/art/g8_film_sheet.jpg`). Fixed: the dome breaks as glass (shards, a polygonal hole, no frost); the seed vault (drawer wall,
+  deck floor, leaf-shaped leaves, an amber emergency lamp, not a red wash); the breach and seal cameras; the ark's lamps and engines
+  warm and the garden under its dome matching the vault (docs/ART_DIRECTION.md).
+- New: the ending of this release, `story/verdance_ending.gd` (the Cradle comes home; `docs/art/g8_ending_sheet.jpg`). The travel
+  code still opens the "to be continued" card: G2 calls `VerdanceEnding.play(world)` there.
+- Open: the sky shot over the town is still hazy (distance fog and the far skyline: A4 / A2); the vault and the ark are still
+  flat-shaded next to the town; the scrambled tail on two WREN lines breaks ART_DIRECTION section 7 but is held by tests in three
+  tracks; the ending has been seen only on a fresh, dirty world.
+
+### Track A3 art-bases (branch `art/bases`), stage 1, 8 Dec
+Done: the yard machines wear the art direction's Settler livery (shell white, graphite, one service orange; old-town teal on
+the workbench, lean-to and lamps only; no cyan or green lamps; small picture signs), lamps and machine lights give warm pools at
+night and follow the sun (`YardArt.night_light`), the Bot Bay is lit inside with a parts rack and an orange shutter band, the
+build reveal is fixed on the globe (it drew a white bar across the screen), bases round 2 is merged (far bases stand on the
+quay deck; its lamp shafts and planters dropped), the pad model has LODs, the rocket's default paint is the same livery.
+Look tools: `tools/base_shots.sh OUT` (the start yard at each build stage, day/dusk/night, one run), `tools/yard_lineup.tscn`
+shots `botbay,botbay_in,lockerq`. Boards: `docs/art/bases/stage1_yard.jpg`, `stage1_far.jpg`.
+Open: the cyan slab by the pad is the objective hex (`story/objective_hex.gd`, not a base asset); rocket Mk II-VII and Locker
+paints unrendered; the rocket's gear, dirt and lift-fan disc; the signal tower's tip lamp is cyan (`story/signal_tower.gd`);
+far pads have no landing ring; the Locker is still a plain cabinet. Nothing seen on a real GPU.
+
+### Track G10 words (branch `game/words`)
+
+Stage 1 (8 Dec): the first hour's text read in play order and rewritten outside goal data: one name per thing (trash, base, rocket,
+signal tower, workbench, robot, map; Baler upgrades Bale Pressure / Auto Bale; Scoop Reach), WREN's live lines in one voice, upgrade,
+robot, yard-build, bin and Glim text cut to plain short lines; six languages refilled for the 124 changed strings. Before/after:
+`docs/qa/words_first_hour.md`; the applied table `docs/qa/words/stage1.txt`; the tool `tools/reword.py`; voice and glossary rules in
+`docs/LOCALIZATION.md` ("Words: voice and glossary"). Goal-data rewrites (objectives, reasons, achievements) were sent to G1.
+Stage 2: WREN's curiosity, outpost and museum lines, one per signal stage, in her one voice; the eight pools `Wren.MUTED` never
+lets speak deleted; curiosity toasts without the winking last sentence (`docs/qa/words/stage2.txt`). Stage 3: the last second
+names outside goal data (fleet, hub, survey, hopper, junk in the Codex, designs, settings, fabricator). Stage 4 (asked by G7): one
+verb for paying (buy an upgrade, build what stands), Bot Bay labels ("N ROBOTS · ROOM FOR N AT THIS BASE", You have, Working here,
+Model), and `tools/extract_strings.py` now reads `_tr()`: about 30 workbench, Bot Bay and Locker labels had never been translated.
+Next: far-base and frontier lines once G1's branch is merged (same lines), the Codex and song text, robot status words (two sets,
+with G11), "Bale stations" (a third meaning of station), Lv / level / Mk, and older translations that still use the second word.
+### Track G12 guidance (branch `game/guide`, 8 Dec)
+Findings, frames and what is left: `docs/qa/GUIDANCE.md`. Done: only one beam draws and it fades between places
+(`story/waypoint.gd`), the trail runs only for a new place or when Lumi stands still, the checklist's amber marker stays off
+places the beam marks, the goal card's mark is amber; the clarity log writes `FAULT(kind)` lines for the guide and
+`--clarity-strict` exits 1 (`tools/check_guide.sh`, in `tools/check_exit.sh`; `tests/test_guide.gd`). Open, for other tracks: the
+first CD's gold ray beside the bench at step 1, the beam's look by day and the violet / cyan marks, the bale line and beam on
+every bale, "Build a Haul Bug" before its plans exist, two cards and extra beams at a far base, eight message bursts in an hour.
+## Track G11 robots, 8 Dec (branch `game/robots`)
+
+Stage 1. Soak command: `godot --headless --path . -- --fresh --orbit --autoplay --soak --bale-watch --crew-debug --time-scale=8
+--save-dir=NAME --quit-after=1500` (about 100 bot minutes in 25 wall minutes on a quiet box; read the `[bales]`, `[soak] WARN`,
+`[crew] no path` and `[crew] stall` lines). Run one heavy job at a time: a soak plus two renders restarted the box.
+
+| | main (4a01519), 104 bot min | fixed (be146c3), 100 bot min |
+|---|---|---|
+| `[bales] WARN` | 21 from minute 85: up to 12 bales in the air (8.2 m) over the conveyor's hopper | 1 (one loose bale of Lumi's by the Shack, one sample) |
+| most bales on the home pad | 12 | 1 |
+| Haul Bugs "stuck" (`[soak] WARN robot`) | 73 lines from minute 83, in the end all five home Haul Bugs | 0 |
+| `[crew] no path` | from minute 74, for good | 0 |
+| bales waiting at base 1 at the end | 59-62 (5 Haul Bugs) | 5 (3 Haul Bugs) |
+
+The bugs track (qa/bugs) found and fixed three of these faults in the same hours; at the merge of `wt/batch5` (9 Dec) its
+versions were kept where the two overlapped and this track's dropped (the fixed-code column above was measured with this
+track's versions; a soak on the merged code is still to run):
+- A fast Haul Bug circling its bale: the turning circle must fit the gap left (planet/sphere/sphere_bot.gd).
+- Bales in a column over the conveyor's hopper: four side by side on the pad, the rest sold (`conveyor_drop_spots`).
+- A stalled Haul Bug re-taking its bale; bales on islands and wide lakes (`_no_land_way`, `SHORE_RINGS`).
+
+This track's own (tests/test_g11_robots.gd, 5 tests, which also play the fast robot, the stalled bale and a bale on an island
+by the shore against the kept fixes):
+- **Scoopies zig-zagged** to whichever piece was nearest (13 steering reversals a robot-minute, 8000 degrees of turning per 100 m,
+  `--bot-motion`). They mow the hex in 2 m lanes at one steady crawl (`_sweep_of`, `_next_piece`, `_lane_stand`), same hexes a
+  minute. Board: `docs/qa/g11_lanes_3robots.png` (software GL, Low: no evidence about a Mac).
+- **A shimmy past every post and robot**: the avoidance push was measured along the heading; now along the way to the goal.
+- `--robots=scoopie:3,haulbug:2 --bot-motion --time-scale=4 --quit-after=90` on batch5 before / after: 9.0 / 1.5 reversals a
+  robot-minute (the probe's bar is 4.0: FAIL / PASS), 3 / 3 hexes, 272 / 260 junk units, 16 / 19 bales hauled.
+- `--crew-debug` prints a `[crew] stall` line (how far from its goal, nearest wall and robot, speed, turn).
+
+Open (G11):
+- With 20 robots at the yard Haul Bugs still weave when they meet another robot in the open (8.4 reversals a minute before the
+  merge): `--bot-motion --motion-debug`. A Haul Bug hands its bales to the belt as loose bales on the pad; one at a time off its
+  back would read better (dropped at the merge, see the first commit of this branch).
+- Robot speed: Drive Motors x Mk tier takes a Haul Bug to 19 m/s and far beyond at the top; that is not a calm crew to watch.
+  A cap on the speed shown, with the rest of the upgrade as carry or rate, needs the goals track (prices, pacing).
+- Far bases: 240 robot bales lay at far bases at minute 100 of the soak (Scoopies there, no Haul Bug of their own).
+- A Haul Bug still drives up to two hexes onto a lake for a bale lying there (as on main since 26 Nov).
+- From the play camera a robot is small against the trash; what it is doing reads from its motion and badge only close by.
+  Renders of the lanes: `docs/qa/g11_*.png` when present; software GL, Low: no evidence about a Mac.
+- Bot Bay screen: building is one clear step (rendered: pick a robot, price, one button, "Need N more parts"). Upgrading is not:
+  it sits behind separate TIERS and FLEET tabs, and five robots show only LOCKED. Next: a robot's upgrades on its own row.
+- `planet/sites/hub_purpose.gd:181` still says "while you were away" (travel track's file).
+
 ## Hand-off, 26 Nov 2026 (the owner's usage ran out; all helpers stopped)
 
 Main line `claude/kind-wright-rhxixd` (PR #1) at a15039c, CI green, published as the rolling `latest` release on 26 Nov
@@ -138,6 +263,89 @@ on a 4-core cloud box; GitHub's "Build game" takes about 80 minutes, job limit 1
   event is still not restored; tests/test_events_save.gd). Open: a full disk could not be simulated; values of the wrong type
   deep inside `flags` / `world` / `orbit` are not checked; the weekly record (mode off) is not reread on a profile switch.
 
+## 8 Dec, one planet: the game ends on Verdance (game/planet-guide, PR 36, on top of game/goals)
+
+Only while the next planet is closed (`Homeward.ends_here()`); `--open-planets` keeps the old campaign.
+- **Ending:** six bases awake -> WREN's one line (`closed.home_line`) -> the card "Go home" (`closed.home_step`, beam: the rocket
+  from a far base, else the home signal tower) -> `BloomFinale` at base 1 (six lines, not `CradleAnswers`) -> credits -> the end
+  card "Verdance is home again" (`closed.card`, ui/to_be_continued.gd draws the Cradle over green hills) -> free play. No exit
+  beat, no system map, no Mk V drive, no Cradle Mode / Ark Bridge / Seed Ark. Tools from closed planets cap nothing; research
+  that needs them is not listed. Checks: tests/test_one_planet_ending.gd, `--walk-travel --walk-travel-ending`, `--walk-travel-end`.
+- **Nothing points away:** systems/one_planet.gd and `closed.hide_codex / hide_research / hide_egg_where`: Codex pages, relics,
+  CDs, artists and projects of closed planets are not listed or counted. The base chain gives signal (planets.json,
+  story_reasons.json, the shuttle step). Check: tests/test_one_planet.gd.
+- **Calm guidance** (story/objectives.gd, goals.gd, wren.gd, ui/subtitles.gd): the tower's lines in order, no toast for a finished
+  story step, goals that already hold fold in silently, one "chest is full" float, the objective card owns the beam at a far
+  base, the beam leads to trash when none is in reach, a nudge after 50 s without progress. Check: tests/test_guide_clarity.gd.
+- Rendered and looked at (software GL): the finale (the ark over the town; its light is a flat cyan cone, for the film track; no
+  subtitle showed in the forced fresh-game render, where WREN is not awake yet) and the end card.
+- Open: two Ochre songs still play in the background shuffle; card titles say "shuttle" once and "rocket" after; frontier-only
+  plants, animals and curiosities can never unlock on the globe; Garden Mode's pause button shows at base level 5; the long
+  `--walk-travel` and a full autoplay to the ending are unrun.
+
+## 8 Dec, track G1 (game/goals): main merged, planting's migration is save version 7 (owner item 117)
+
+- **Merge:** main a24e19f into `game/goals` (was `wt/v13goals`). Main's "no progress while the game is closed" keeps
+  save version 6 (`drop_offline`); the planting removal is version 7 (`drop_planting`). Saves of version 5 and of
+  version 6 both load: `tools/check_old_planting_save.sh` plays each, `tools/check_clock_save.sh` loads a version 6
+  save as its sixth load, `tests/test_planting_gone.gd` migrates both. The planting removal is owner item 117
+  (116 is the jump). Translations: both sides kept, 3955 strings, six languages complete.
+- **Found by the first full run of this branch's head, fixed:**
+  - `tests/test_v6pace.gd` price guards: the late prices raised x1.4 on 26 Nov (base 4/5, the sixth station, Mk III,
+    the Mk V drive) are back at main's. They only stretched the two longest waits.
+  - Save round trip: a cell the garden greened while the survey data still held it as junk was counted clean only
+    by the next load, so the planet's clean share jumped on a reload (`PlanetData.set_green`,
+    `tests/test_auto_grow.gd`). The round trip's planting checks (seed currency, press hopper, seed tin, planting
+    marks) now check that they are gone.
+- **Pacing now** (autoplay, bot minutes, `screenshots/autoplay_report_g1_pace.json`; a person is about 2x slower):
+  first robot 6.7, Haul Bug 15.7, base 2 19.1, shuttle 25.2, bases woken at 33.7 / 41.2 / 50.0 / 59.6 / 79.7,
+  leaves Verdance at 79.8 (main 72648c6: 106.4; 26 Nov with the raised prices: 103.2). Hex levels come by
+  themselves: Grassy 4.8 minutes after the first clean hex, Blooming 5.7, Lush 7.7, Thriving 7.9. Longest card
+  waits: **Mk III 15.2 minutes (a Parts wall: 400 Parts at about 20 a minute, cubes were there after 0.5)**,
+  wake base 3 6.5, the shuttle 6.1, clean 3 hexes 5.8. No stretch over 12 minutes without something new.
+- **Next on this track:** the Mk III Parts wall; the 19-42 minute stretch where the goals panel pays nothing
+  (the card moves, the side goals do not); one word for "clean" (HUD "CLEAR", map "clean", "restored");
+  what the regrowth art needs from hex levels (levels 3+ arrive by themselves within 8 minutes).
+
+## 26 Nov: planting out, one goal line, travel checked (v13goals, owner item 117)
+
+- **The player only cleans; clean ground greens by itself** (plants/auto_grow.gd, data/plants.json
+  `player_planting` false + `auto_grow`, data/hex_levels.json `auto_levels`). The garden sows its own
+  plants on soil (never paving), never thirsty, faster with clean neighbours (x3 with all six clean)
+  and in rain (x2). Hex levels Clean, Grassy, Blooming, Lush, Thriving follow; quiet, no cubes past
+  Clean; field notes for blooms 0 and restored hexes 3 (data/research.json `auto_data_rewards`).
+  Seeds are no currency (SaveManager v7 `drop_planting`: 25 cubes per seed, Seedling and Drip become
+  Scoopies, planting Requests wait). Seed tin, greenhouse, compost press, seed finds, the seed and
+  can tools, garden marks, Seedling and Drip are gone from play; the planting code stays behind the
+  switch. Research: the Plants branch is "Nature" (things grow by themselves, faster), the Water
+  branch serves the lakes and the Skimmer; Seedling/Drip blueprints became Sorting Arms / Haul Harness.
+- **Goal line:** "Buy Scoop Size", "Clean 2 hexes", "Plant the first seed" and "Look at the map" are
+  cut; the planting goals (seed, plant, bloom, hex levels, stipend, Seedling, Drip, restore) are out
+  of data/goals.json (before/after chain: docs/OWNER_FEEDBACK.md item 117). A save keeps its place
+  by step id (Objectives.ORDER_V4, flag objectives_v5). WREN's tower brief is two lines.
+- Checks: tests/test_planting_gone.gd, tests/test_auto_grow.gd, tools/check_old_planting_save.sh (in
+  check_exit, replaces seed_walk), walk_home part "green" (replaces "garden" and "map"), GoalAudit
+  SOURCES mark plants_planted and seeds_unlocked closed.
+- **Pacing** (autoplay, bot minutes; a person is about 2x slower): main 72648c6 left Verdance at
+  106.4; this branch before rebalancing at 77.4 (the planting chores were part of the length), after
+  at 103.2 (screenshots/autoplay_report_v13_auto2.json). First robot 27.8 -> 7.4 (Bot Bay 180 cubes +
+  35 parts, Scoopie 150 + 30), Haul Bug 36.3 -> 23.4, shuttle 44.9 -> 34.9, base 4 / 5 / the sixth
+  station / Mk III / Mk V drive x1.4 (84K, 210K, 280K, 140K, 700K; **taken back on 8 Dec**, see above).
+  Longest goal gaps then: 30.1-49.3 (the first two far bases: clean, wake) and 80.0-91.6 (saving for base 5).
+- **Renders** (play camera, Low, 960x540, `--life-clean=5,1 --time-scale=20 --life-tour`):
+  screenshots/v13green/regrow_1..3.png (grass coming in, then a lush lawn) and r2_3.png (a Thriving
+  hex: grass, flowers, ferns, bushes). Correct and readable; the art session owns how it looks.
+- **Travel and bases (read, walked with walk_travel):** the rocket picker lists HOME first and the
+  NEXT STOP with why to go, the far base's card says the step (clean N hexes, repair an outpost, wake
+  the landmark with its price), the wake says the base keeps cleaning, and the rocket brings you home
+  from any pad. Fixed here: Garden Row's reason (the broken seed vault, not an empty seed tin); at a far base the
+  wake step's card says the base's current step with its own count ("Clean hexes round this base. Then
+  wake its Windpump." N / M); a wake is one toast with its gifts on a row, one sound, and WREN no
+  longer reads out the station steps' reasons the card shows. Left for main / the base helpers: "Dig the
+  landmark out" (item 101, v10base); "Upgrade it at the workbench" for the rocket's base limit was not
+  played; the two far-base stretches above are the longest quiet parts of the line.
+- **Not done:** the Homecoming's "Plant the last seed" (one E press at the very end) is kept as the
+  story's last beat; frontier/other-planet greenhouse and Water Tank mechanics were only re-worded.
 ## 20 Nov, v10ui: map mouse control (owner item 114), title without New Game (item 115)
 
 - **Map (M):** the globe is turned by dragging (the ground follows the cursor, a short coast, pole limits), zoomed by wheel / two-finger scroll / pinch, and "Find Lumi" (button, V, double-click) goes back to the opening view. The cause was the map's root Control swallowing the mouse. Proof: `--walk-map` (in tools/check_exit.sh), rendered frames looked at.

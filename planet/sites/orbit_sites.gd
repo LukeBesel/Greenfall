@@ -64,8 +64,6 @@ func _setup() -> void:
 		SpotProbe.run_dev.call_deferred(so)
 	if ClockCheck.wanted():  # dev: a save loads as it was saved whatever the clock says; who works where (tools/clock_check.gd)
 		ClockCheck.run_dev(so)
-	if DevHooks.has("seed-walk"):  # [v8seed] dev: the first seed played with real input (tools/seed_walk.gd)
-		SeedWalk.run_dev(so)
 	if DevHooks.has("rewatch-check"):  # [v11film] dev: watching the opening film again changes nothing (tools/rewatch_check.gd)
 		(load("res://tools/rewatch_check.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("rewatch-at"):  # [v11film] dev: start a rewatch S seconds in (to render it)
@@ -74,6 +72,8 @@ func _setup() -> void:
 		WalkOpening.run_dev(so)
 	if DevHooks.has("walk-travel"):  # [v9c] dev: the travel steps played with real input (tools/walk_travel.gd)
 		WalkTravel.run_dev(so)
+	if DevHooks.has("base-shots"):  # [art-bases] dev: the start yard at each build stage (tools/base_shots.gd)
+		BaseShots.run_dev(so)
 	if DevHooks.has("shuttle-shots"):  # [art5] dev: frames of the shuttle and its hops (tools/shuttle_shots.gd)
 		ShuttleShots.run_dev(so)
 	if DevHooks.has("walk-goals"):  # [v9d] dev: every goal can complete, one of each kind played with real input (tools/walk_goals.gd)
@@ -94,8 +94,14 @@ func _setup() -> void:
 		WalkRadio.run_dev(so)
 	if DevHooks.has("walk-treasures"):  # [treasures] dev: a treasure and a hidden CD found and kept, real input (tools/walk_treasures.gd)
 		WalkTreasures.run_dev(so)
+	if DevHooks.has("beam-audit"):  # dev: the purple mission beam at every step of the game (tools/beam_audit.gd)
+		BeamAudit.run_dev(so)
 	if DevHooks.has("walk-home"):  # [v9b] dev: the home steps after the first robot, real input (tools/walk_home.gd)
 		WalkHome.run_dev(so)
+	if DevHooks.has("fx-burst"):  # [fx] dev: rendered frame bursts of the core loop (tools/fx_burst.gd)
+		FxBurst.run_dev(so)
+	if DevHooks.has("fx-walk"):  # [fx] dev: the clean trail and the hex's wipe with real keys (tools/fx_burst.gd)
+		FxBurst.run_walk(so)
 	if DevHooks.has("art-guard"):  # [artguard] dev: what new art can break (tools/art_guard.gd, tools/art_guard.sh)
 		(load("res://tools/art_guard.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("art-guard-views"):  # [artguard] rendered: four fixed views, draw calls and memory
@@ -597,6 +603,8 @@ func _dev_hop() -> void:
 		var d: float = patch.global_position.distance_to(sm.pad_xf(int(h)).origin)
 		print("[hop] to hub %s: %s in %d ms, %.1f m from its pad, site built %s" % [h, "ok" if ok else "FAIL", Time.get_ticks_msec() - t0, d, sm.prefab(int(h)) != null])
 		await get_tree().create_timer(1.0 + (DevHooks.get_f("hub-dev-chain", 3.0) + 2.0 if DevHooks.has("hub-dev-chain") else 0.0)).timeout  # [v6hubs] room for the dev chain
+		if DevHooks.has("hop-shots"):  # [v14travel] the arrival frames and the rocket's list first (wall clock: renders crawl)
+			await DevHooks.wait_wall_for(45.0)
 
 
 ## Dev: --site-reach. Narrow-gap audit (planet/sites/site_reach.gd) of every hub site on this

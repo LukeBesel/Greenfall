@@ -96,7 +96,7 @@ def rgba(c, a=0.0):
 
 
 BIRDS = {
-	"pigeon": {"s": 1.0, "body": (0.6, 0.62, 0.68), "breast": (0.68, 0.6, 0.68), "head": (0.47, 0.49, 0.56), "neck": (0.34, 0.55, 0.47),
+	"pigeon": {"s": 1.0, "body": (0.6, 0.62, 0.68), "breast": (0.64, 0.62, 0.66), "head": (0.47, 0.49, 0.56), "neck": (0.42, 0.52, 0.48),
 		"wing": (0.66, 0.68, 0.73), "bar": (0.15, 0.15, 0.18), "tip": (0.22, 0.22, 0.26), "beak": (0.2, 0.18, 0.18), "leg": (0.85, 0.36, 0.36),
 		"eye": (0.95, 0.45, 0.08), "tail": 0.1, "tailc": (0.55, 0.57, 0.63), "band": (0.18, 0.18, 0.2), "legh": 0.035, "neckl": 0.03, "span": 0.64,
 		"tilt": -8, "bars": 2, "cere": True, "gloss_neck": True},
@@ -104,10 +104,10 @@ BIRDS = {
 		"wing": (0.58, 0.4, 0.24), "bar": (0.95, 0.93, 0.88), "tip": (0.32, 0.23, 0.16), "beak": (0.22, 0.18, 0.16), "leg": (0.62, 0.5, 0.4),
 		"eye": (0.03, 0.025, 0.02), "tail": 0.085, "tailc": (0.42, 0.3, 0.2), "legh": 0.03, "neckl": 0.0, "span": 0.42, "tilt": -22, "bars": 1,
 		"streaks": (0.2, 0.14, 0.1), "cap": (0.52, 0.52, 0.55), "cheek": (0.92, 0.9, 0.86), "bib": (0.1, 0.09, 0.09), "nape": (0.6, 0.36, 0.2)},
-	"songbird": {"s": 0.56, "body": (0.5, 0.44, 0.34), "breast": (0.95, 0.47, 0.18), "head": (0.5, 0.44, 0.34), "neck": (0.95, 0.47, 0.18),
+	"songbird": {"s": 0.56, "body": (0.5, 0.44, 0.34), "breast": (0.72, 0.56, 0.45), "head": (0.5, 0.44, 0.34), "neck": (0.72, 0.56, 0.45),
 		"wing": (0.46, 0.4, 0.31), "bar": (0.46, 0.4, 0.31), "tip": (0.3, 0.26, 0.2), "beak": (0.15, 0.12, 0.1), "leg": (0.5, 0.4, 0.33),
 		"eye": (0.03, 0.025, 0.02), "tail": 0.09, "tailc": (0.4, 0.35, 0.28), "legh": 0.035, "neckl": 0.0, "span": 0.42, "tilt": -25, "bars": 0,
-		"face": (0.95, 0.47, 0.18), "belly": (0.96, 0.95, 0.91)},
+		"face": (0.72, 0.56, 0.45), "belly": (0.84, 0.82, 0.76)},
 	"gull": {"s": 1.45, "body": (0.97, 0.97, 0.97), "breast": (0.99, 0.99, 0.99), "head": (0.99, 0.99, 0.99), "neck": (0.98, 0.98, 0.98),
 		"wing": (0.66, 0.7, 0.77), "bar": (0.1, 0.1, 0.12), "tip": (0.08, 0.08, 0.1), "beak": (0.96, 0.82, 0.22), "leg": (0.95, 0.7, 0.6),
 		"eye": (0.92, 0.86, 0.45), "tail": 0.08, "tailc": (0.98, 0.98, 0.98), "legh": 0.045, "neckl": 0.02, "span": 1.0, "tilt": -6, "bars": 0,
@@ -322,8 +322,8 @@ def bird_parts(id, p, flying):
 
 # ----------------------------------------------------------------------------------- duck
 def duck_parts(flying):
-	grey, chest, head, bill = (0.74, 0.74, 0.72), (0.46, 0.26, 0.17), (0.06, 0.34, 0.2), (0.92, 0.8, 0.25)
-	black, backc, spec, white = (0.07, 0.07, 0.08), (0.48, 0.42, 0.34), (0.18, 0.28, 0.8), (0.95, 0.95, 0.93)
+	grey, chest, head, bill = (0.74, 0.74, 0.72), (0.52, 0.38, 0.31), (0.06, 0.34, 0.2), (0.92, 0.8, 0.25)
+	black, backc, spec, white = (0.07, 0.07, 0.08), (0.48, 0.42, 0.34), (0.4, 0.45, 0.6), (0.95, 0.95, 0.93)
 	by = 0.0 if flying else 0.065
 	parts = []
 	bc = V(0, by, 0)
@@ -390,20 +390,19 @@ def duck_parts(flying):
 	if flying:
 		for x in (-1, 1):
 			parts.append(Part("BODY%d" % (x + 5), bc, [fb.capsule(bc + V(0.025 * x, -0.02, 0.12), bc + V(0.03 * x, -0.02, 0.2), 0.008, 0.006, segs=6),
-				fb.ellipsoid(bc + V(0.03 * x, -0.02, 0.22), V(0.022, 0.004, 0.025))], lambda co, n: rgba((0.95, 0.55, 0.15))))
+				fb.ellipsoid(bc + V(0.03 * x, -0.02, 0.22), V(0.022, 0.004, 0.025))], lambda co, n: rgba((0.8, 0.52, 0.27))))
 	return parts
 
 
 # ----------------------------------------------------------------------------------- rabbit, seal, fish
 def glossy_eye(name, piv, ec, r, fwd_x):
 	"""A dark glossy eye with a catchlight (part `name`, rigid with `piv`)."""
-	gl = ec + V(0.35 * r * fwd_x, 0.45 * r, -0.55 * r)
-	sol = [fb.ellipsoid(ec, V(r, r * 1.05, r * 0.8), segs=14, rings=9), fb.ellipsoid(gl, V(r * 0.26, r * 0.26, r * 0.18), segs=6, rings=4)]
-	return Part(name, piv, sol, lambda co, n: (1, 1, 1, 0) if (co - gl).length < r * 0.3 else (0.03, 0.02, 0.015, 0), gloss=True)
+	sol = [fb.ellipsoid(ec, V(r * 0.8, r * 0.85, r * 0.65), segs=14, rings=9)]
+	return Part(name, piv, sol, lambda co, n: (0.03, 0.02, 0.015, 0), gloss=True)
 
 
 def rabbit_parts():
-	fur, belly, pink = (0.72, 0.58, 0.45), (0.95, 0.92, 0.87), (0.9, 0.66, 0.64)
+	fur, belly, pink = (0.7, 0.66, 0.6), (0.86, 0.83, 0.77), (0.68, 0.54, 0.5)
 	parts = []
 
 	def furc(co, n):
@@ -414,7 +413,7 @@ def rabbit_parts():
 	body = [fb.ellipsoid(V(0, 0.12, 0.045), V(0.088, 0.096, 0.108)), fb.ellipsoid(V(0, 0.13, -0.045), V(0.066, 0.078, 0.075))]
 	rot_bm(body[0], (-18, 0, 0), V(0, 0.12, 0.045))
 	parts.append(Part("BODY", V(0, 0, 0), body, furc, voxel=0.004, smooth=8))
-	parts.append(Part("TAIL", V(0, 0.13, 0.14), [fb.ellipsoid(V(0, 0.14, 0.155), V(0.032, 0.03, 0.026))], lambda co, n: (0.97, 0.96, 0.94, 0), voxel=0.003, smooth=3))
+	parts.append(Part("TAIL", V(0, 0.13, 0.14), [fb.ellipsoid(V(0, 0.14, 0.155), V(0.032, 0.03, 0.026))], lambda co, n: (0.82, 0.8, 0.75, 0) if n.y < 0.2 else (0.4, 0.35, 0.3, 0), voxel=0.003, smooth=3))
 	for x in (-1, 1):
 		hind = [fb.ellipsoid(V(0.064 * x, 0.085, 0.07), V(0.034, 0.062, 0.072)), fb.ellipsoid(V(0.06 * x, 0.016, 0.03), V(0.022, 0.015, 0.066))]
 		rot_bm(hind[0], (-22, 0, 0), V(0.064 * x, 0.085, 0.07))
@@ -435,8 +434,9 @@ def rabbit_parts():
 	ears = []
 	for x in (-1, 1):
 		ec = c + V(0.022 * x, 0.105, 0.028)
-		e = fb.ellipsoid(ec, V(0.02, 0.072, 0.01))
-		rot_bm(e, (-14, 0, -9 * x), ec)
+		ec = c + V(0.02 * x, 0.075, 0.045)
+		e = fb.ellipsoid(ec, V(0.017, 0.058, 0.009))
+		rot_bm(e, (-48, 0, -9 * x), ec)
 		ears.append(e)
 
 	def earc(co, n):
@@ -510,9 +510,9 @@ def fish_parts():
 	def fishc(co, n):
 		if n.y > 0.25:
 			return (1, 1, 1, 1.0)  # back: coat tint
-		if n.y < -0.4:
-			return (0.97, 0.96, 0.92, 0)
-		return (0.86, 0.88, 0.86, 0.15)
+		if n.y < -0.5:
+			return (0.8, 0.79, 0.72, 0)
+		return (0.66, 0.68, 0.6, 0.35)
 	body = [fb.ellipsoid(V(0, 0, 0), V(0.036, 0.052, 0.14)), fb.ellipsoid(V(0, -0.006, -0.135), V(0.016, 0.012, 0.012))]
 	parts = [Part("FLEX", V(0, 0, -0.06), body, fishc, voxel=0.004, smooth=6)]
 	fins = []

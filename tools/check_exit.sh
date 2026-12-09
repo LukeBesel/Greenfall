@@ -91,10 +91,16 @@ job_hex_audit() {
 	run hex_audit -- --fresh --orbit --no-intro --hex-audit --hex-audit-quit
 }
 
-job_seed_walk() {
-	# [v8seed] "Plant the first seed" played with real key and mouse events (tools/seed_walk.gd): the
-	# bot's own path hid that a player could not plant (owner, 2026-11-13).
-	run seed_walk -- --fresh --orbit --no-intro --seed-walk --save-dir=check_exit_seed_$$
+job_old_planting() {
+	# [v13goals] Planting is gone (owner, 26 Nov: the player only cleans): a save from the planting game
+	# (seeds, a planted and watered garden, Seedling and Drip robots, the seed step) loads and plays on.
+	if tools/check_old_planting_save.sh >screenshots/check_exit_old_planting.log 2>&1; then
+		echo "[check_exit] PASS old_planting (a save from the planting game loads and plays on)"
+	else
+		echo "[check_exit] FAIL old_planting: see screenshots/check_exit_old_planting.log"
+		tail -n 20 screenshots/check_exit_old_planting.log
+		fail=1
+	fi
 }
 
 job_intro() {
@@ -151,6 +157,26 @@ job_walk_travel_back() {
 job_walk_travel_save() {
 	run walk_travel_save -- --fresh --orbit --no-intro --walk-travel --walk-travel-save --quit-after=2000 --save-dir=check_exit_travelr_$$
 	run walk_travel_resume -- --orbit --no-intro --walk-travel --walk-travel-resume --quit-after=1500 --save-dir=check_exit_travelr_$$
+}
+
+job_walk_travel_all() {
+	# [v14travel] Every base on Verdance: home -> 2 -> 3 (base to base) -> 2 -> home, Mk II, home -> 4 with a
+	# quit and Continue in the flight, 4 -> 5 by the controller, 5 -> home, Mk III, home -> 6 -> an extra base
+	# -> home; each chain to the wake by E, a quit and Continue at every base (tools/walk_bases.gd).
+	run walk_travel_all -- --fresh --orbit --no-intro --walk-travel --walk-travel-all --quit-after=3000 --save-dir=check_exit_travela_$$
+}
+
+job_fx_walk() {
+	# [fx] The feel of the job (track A5): the ground is swept where Lumi took a piece and not where
+	# junk still lies, and a finished hex wipes its last dirt (tools/fx_burst.gd run_walk, real keys).
+	run fx_walk -- --fresh --orbit --no-intro --fx-walk --save-dir=check_exit_fx_$$
+}
+
+job_beam_audit() {
+	# Owner (8 Dec): the purple mission beam shows only when the card names a place, leads to it on
+	# reachable ground (or the rocket), moves on with the step and comes back after a reload: every story
+	# step, the goal chain, the far bases' chains and the ending (tools/beam_audit.gd, about 9 min).
+	run beam_audit -- --fresh --orbit --no-intro --beam-audit --save-dir=check_exit_beam_$$
 }
 
 job_hex_audit_hubs() {
@@ -284,6 +310,19 @@ job_shore() {
 	run shore --fixed-fps 60 -- --fresh --orbit --no-intro --feel=shore --feel-step=6 --feel-headings=8 --feel-push-s=0.4 --feel-quit
 }
 
+job_guide() {
+	# [guide] Owner (8 Dec): "It should guide you easily through the game". A new game played for a quarter
+	# of an hour and its save loaded, with the clarity log's guide checks on: always a card and something
+	# to act on, never two guides drawn at once, the beam where the card sends Lumi, up at once after a load.
+	if tools/check_guide.sh >screenshots/check_exit_guide.log 2>&1; then
+		echo "[check_exit] PASS guide (one card, one beam, something to do, right after a load)"
+	else
+		echo "[check_exit] FAIL guide: see screenshots/check_exit_guide.log"
+		grep -m12 "FAULT(\|\[guide\] FAIL" screenshots/check_exit_guide.log
+		fail=1
+	fi
+}
+
 job_quit15() {
 	run quit15 -- --fresh --quit-after=15
 }
@@ -291,7 +330,7 @@ job_quit15() {
 # A new step: add `job_NAME() { run NAME -- ...; }` above; nothing else. Every job_ function runs.
 # FIRST lists the long ones (times of 8 Dec, docs/PERFORMANCE.md "Test time"): they start first, so
 # no long walk is left waiting at the end behind short steps. The rest follow in the file's order.
-FIRST="walk_travel walk_opening walk_home hex_audit_hubs walk_opening_spots clock_save walk_travel_save old_ledger sound_repeat walk_travel_back"
+FIRST="walk_travel walk_opening planet_music hex_audit_hubs walk_home walk_screens walk_opening_spots walk_travel_save clock_save old_ledger sound_repeat walk_travel_back"
 ORDER=""
 for n in $FIRST; do
 	declare -F "job_$n" >/dev/null || { echo "[check_exit] FAIL: FIRST names $n, but there is no job_$n (tools/check_exit.sh)"; exit 1; }

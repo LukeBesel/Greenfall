@@ -79,3 +79,13 @@ func test_stages_follow_the_green() -> void:
 	assert_eq(CellVerdure.tree_age(T[5], CellVerdure.cover(T[5], 0.35)), 2, "grown trees on thriving land")
 	for l: int in range(1, 6):
 		assert_almost_eq(CellVerdure.stage_of(T[l]), float(l), 0.001, "a level's green is that stage")
+
+
+## [light] The perf track's budget (docs/PERFORMANCE.md): at most 12 surfaces for the regrowth kit.
+func test_the_kit_drawn_stays_inside_the_surface_budget() -> void:
+	var surfaces: int = 2 + 2 + 1 + 1 + CellVerdure.WOODS.size() * 2  # grasses, weed and fern, flower, bush, a near and a far crown per species
+	assert_lte(surfaces, 12, "regrowth draws at most 12 surfaces")
+	for sp: int in CellVerdure.TREE_MIX:
+		assert_true(sp in CellVerdure.WOODS, "every species an area can pick has its meshes made")
+	assert_not_null(FloraKit.mesh(CellVerdure.FLOWER))
+	assert_not_null(FloraKit.mesh(CellVerdure.BUSH))

@@ -1,11 +1,11 @@
 class_name ToBeContinued
 extends CanvasLayer
-## [v7play] The end of this release's road on a planet (owner decision, docs/RELEASE_CHECK.md): once
-## the drive is built and the next planet is still closed, after WREN's "to be continued" lines, a
-## short full-screen card: the rocket on its pad under the two suns, the home meters ("Home: fuel
-## 2/10, power 2/10"), "To be continued" and a line that Lumi can stay and keep restoring the planet.
-## Any press closes it. Once per save (flags.tbc_seen_<planet id>). All text is data:
-## data/homeward.json closed.card {title, line, hint}; the meter line is data/story_arc.json's.
+## [end] The end card of the planet the game ends on (owner, 8 Dec: one planet). After the finale
+## (story/bloom_finale.gd: the Cradle comes home) a short full-screen card: the pad under the two
+## suns, a title ("Verdance is home again") and one line that Lumi can stay and keep cleaning.
+## Any press closes it; then free play. Once per save (flags.end_seen_<planet id>; the older
+## "to be continued" card's flag, tbc_seen_<id>, is not read: such a save gets the ending once).
+## All text is data: data/homeward.json closed.card {title, line, hint}.
 ## Shown by HomewardDirector (systems/homeward_director.gd, maybe_show_tbc); dev: --open=tbc.
 
 signal closed
@@ -14,7 +14,6 @@ signal opened  # [v9c]
 var is_open: bool = false
 var _root: Control
 var _title: Label
-var _meter: Label
 var _line: Label
 var _hint: PromptLabel
 var _t: float = 0.0
@@ -46,10 +45,6 @@ func _ready() -> void:
 	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(_title)
-	_meter = UITheme.label("", 20, Color(0.8, 0.95, 1.0))
-	_meter.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_meter.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	vb.add_child(_meter)
 	var spacer := Control.new()
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -68,15 +63,14 @@ func _ready() -> void:
 static func texts() -> Dictionary:
 	var c: Dictionary = Homeward.closed_cfg().get("card", {})
 	return {
-		"title": TranslationServer.translate(str(c.get("title", "To be continued"))),
-		"meter": StoryArc.format_meter(StoryArc.meter()),
+		"title": TranslationServer.translate(str(c.get("title", ""))),
 		"line": TranslationServer.translate(str(c.get("line", ""))),
 		"hint": str(c.get("hint", "{interact}  continue")),
 	}
 
 
 static func seen_flag() -> String:
-	return "tbc_seen_%s" % str(Homeward.planet_def(Homeward.current_planet()).get("id", ""))
+	return "end_seen_%s" % str(Homeward.planet_def(Homeward.current_planet()).get("id", ""))
 
 
 func open_card() -> void:
@@ -84,7 +78,6 @@ func open_card() -> void:
 		return
 	var t: Dictionary = texts()
 	_title.text = str(t["title"]).to_upper()
-	_meter.text = str(t["meter"])
 	_line.text = str(t["line"])
 	_hint.set_template(TranslationServer.translate(str(t["hint"])))
 	is_open = true
@@ -98,7 +91,7 @@ func open_card() -> void:
 	EventBus.ui_modal_changed.emit(true)
 	Audio.music_sting("first_sprout")
 	opened.emit()
-	print("[home] to be continued card")
+	print("[home] end card")
 
 
 func close_card() -> void:
@@ -157,31 +150,52 @@ class _Art extends Control:
 		hills.append(Vector2(0, s.y))
 		draw_colored_polygon(hills, g)
 		draw_rect(Rect2(0, s.y * 0.8, s.x, s.y * 0.2), Color(0.13, 0.26, 0.16))
-		# The pad: a dark slab with hazard stripes on its rim.
-		var cx: float = s.x * 0.5
-		var pw: float = s.y * 0.5
-		var py: float = s.y * 0.78
-		draw_rect(Rect2(cx - pw * 0.5, py, pw, s.y * 0.04), Color(0.22, 0.23, 0.25))
-		var n: int = 12
-		for i: int in n:
-			if i % 2 == 0:
-				draw_rect(Rect2(cx - pw * 0.5 + pw * i / n, py, pw / n, s.y * 0.012), Color(0.98, 0.78, 0.2))
-		# The rocket: a chunky cream body, red nose and fins, a round window glowing warm.
-		var rw: float = s.y * 0.09
-		var rh: float = s.y * 0.3
-		var base_y: float = py
-		var body := Rect2(cx - rw * 0.5, base_y - rh, rw, rh)
-		for k: int in 12:  # a soft warm glow round the rocket
-			draw_circle(Vector2(cx, base_y - rh * 0.5), rw * (0.6 + (11 - k) * 0.12), Color(1.0, 0.85, 0.6, 0.012))
-		var red := Color(0.86, 0.26, 0.2)
-		draw_colored_polygon(PackedVector2Array([Vector2(cx - rw * 0.5, base_y - rh * 0.25), Vector2(cx - rw * 1.0, base_y), Vector2(cx - rw * 0.5, base_y)]), red)
-		draw_colored_polygon(PackedVector2Array([Vector2(cx + rw * 0.5, base_y - rh * 0.25), Vector2(cx + rw * 1.0, base_y), Vector2(cx + rw * 0.5, base_y)]), red)
-		draw_rect(body, Color(0.95, 0.92, 0.84))
-		draw_rect(Rect2(body.position.x, base_y - rh * 0.38, rw, rh * 0.06), red)
-		draw_colored_polygon(PackedVector2Array([Vector2(cx - rw * 0.5, base_y - rh), Vector2(cx, base_y - rh - rw * 1.1), Vector2(cx + rw * 0.5, base_y - rh)]), red)
-		var win := Vector2(cx, base_y - rh * 0.68)
-		draw_circle(win, rw * 0.26, Color(0.3, 0.32, 0.36))
-		draw_circle(win, rw * 0.19, Color(1.0, 0.8, 0.45))
+		if Homeward.ends_here():
+			_draw_cradle(s)
+		else:
+			# The pad: a dark slab with hazard stripes on its rim.
+			var cx: float = s.x * 0.5
+			var pw: float = s.y * 0.5
+			var py: float = s.y * 0.78
+			draw_rect(Rect2(cx - pw * 0.5, py, pw, s.y * 0.04), Color(0.22, 0.23, 0.25))
+			var n: int = 12
+			for i: int in n:
+				if i % 2 == 0:
+					draw_rect(Rect2(cx - pw * 0.5 + pw * i / n, py, pw / n, s.y * 0.012), Color(0.98, 0.78, 0.2))
+			# The rocket: a chunky cream body, red nose and fins, a round window glowing warm.
+			var rw: float = s.y * 0.09
+			var rh: float = s.y * 0.3
+			var base_y: float = py
+			var body := Rect2(cx - rw * 0.5, base_y - rh, rw, rh)
+			for k: int in 12:  # a soft warm glow round the rocket
+				draw_circle(Vector2(cx, base_y - rh * 0.5), rw * (0.6 + (11 - k) * 0.12), Color(1.0, 0.85, 0.6, 0.012))
+			var red := Color(0.86, 0.26, 0.2)
+			draw_colored_polygon(PackedVector2Array([Vector2(cx - rw * 0.5, base_y - rh * 0.25), Vector2(cx - rw * 1.0, base_y), Vector2(cx - rw * 0.5, base_y)]), red)
+			draw_colored_polygon(PackedVector2Array([Vector2(cx + rw * 0.5, base_y - rh * 0.25), Vector2(cx + rw * 1.0, base_y), Vector2(cx + rw * 0.5, base_y)]), red)
+			draw_rect(body, Color(0.95, 0.92, 0.84))
+			draw_rect(Rect2(body.position.x, base_y - rh * 0.38, rw, rh * 0.06), red)
+			draw_colored_polygon(PackedVector2Array([Vector2(cx - rw * 0.5, base_y - rh), Vector2(cx, base_y - rh - rw * 1.1), Vector2(cx + rw * 0.5, base_y - rh)]), red)
+			var win := Vector2(cx, base_y - rh * 0.68)
+			draw_circle(win, rw * 0.26, Color(0.3, 0.32, 0.36))
+			draw_circle(win, rw * 0.19, Color(1.0, 0.8, 0.45))
 		# A dark band behind the text at the top and the bottom, so it reads on every size.
 		draw_rect(Rect2(0, 0, s.x, s.y * 0.2), Color(0, 0, 0, 0.25))
 		draw_rect(Rect2(0, s.y * 0.84, s.x, s.y * 0.16), Color(0, 0, 0, 0.35))
+
+	## The ending's picture: the Cradle at rest low over the green hills (nobody is leaving, so no
+	## rocket). A cream hull seen side on, its ring edge on, a thin warm light down to the ground.
+	func _draw_cradle(s: Vector2) -> void:
+		var c := Vector2(s.x * 0.5, s.y * 0.4)
+		var w: float = s.y * 0.2
+		var hull := Color(0.93, 0.9, 0.82)
+		var shade := Color(0.62, 0.6, 0.58)
+		draw_colored_polygon(PackedVector2Array([c + Vector2(-w * 0.07, w * 0.3), c + Vector2(w * 0.07, w * 0.3),
+			Vector2(c.x + w * 0.5, s.y * 0.8), Vector2(c.x - w * 0.5, s.y * 0.8)]), Color(1.0, 0.9, 0.65, 0.1))
+		draw_rect(Rect2(c.x - w * 0.16, c.y - w * 0.42, w * 0.32, w * 0.74), hull)
+		draw_colored_polygon(PackedVector2Array([c + Vector2(-w * 0.16, -w * 0.42), c + Vector2(-w * 0.09, -w * 0.56),
+			c + Vector2(w * 0.09, -w * 0.56), c + Vector2(w * 0.16, -w * 0.42)]), shade)
+		draw_rect(Rect2(c.x - w * 0.16, c.y + w * 0.2, w * 0.32, w * 0.04), shade)
+		draw_rect(Rect2(c.x - w * 0.62, c.y - w * 0.05, w * 1.24, w * 0.07), hull)
+		draw_rect(Rect2(c.x - w * 0.62, c.y + w * 0.02, w * 1.24, w * 0.02), shade)
+		for k: int in 5:
+			draw_circle(c + Vector2((k - 2) * w * 0.24, -w * 0.015), w * 0.012, Color(1.0, 0.8, 0.45))

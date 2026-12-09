@@ -894,6 +894,11 @@ static func run_views(so: SliceOrbit) -> void:
 	while p == null or not p.is_built:
 		await tree.process_frame
 		p = so.globe.site_manager.prefab(0)
+	# [perf] The loading screen must be gone first: on a cold box its shader warm-up frame alone took
+	# 17-33 s, the 20 s below ran out inside it, and the first view ("lumi") was counted with the
+	# loader's own 3D vignette and warm-up meshes on top (2139 draw calls for a view that has 1044).
+	while Loader.busy():
+		await tree.process_frame
 	await DevHooks.wait_wall_for(DevHooks.get_f("art-guard-settle", 20.0))
 	var frame := Transform3D(p.global_basis.orthonormalized(), p.global_position)
 	var hud: Variant = so.w.get("hud")

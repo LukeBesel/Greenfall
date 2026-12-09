@@ -135,7 +135,11 @@ func test_old_save_drops_the_away_keys_and_keeps_its_timers() -> void:
 		assert_false(text.contains(key), "%s is dropped" % key)
 	assert_eq(int(m["stats"]["hexes_cleaned"]), 12)
 	assert_almost_eq(float(m["stats"]["remote_cubes"]), 40.0, 0.001, "what other planets' crews earned in play stays counted")
-	assert_almost_eq(BigNum.from_serialized(m["currencies"]["cubes"]).to_float(), 250.0, 0.001, "nothing is paid or taken")
+	var away_only: Dictionary = SaveManager.drop_offline(_old_save())
+	assert_almost_eq(BigNum.from_serialized(away_only["currencies"]["cubes"]).to_float(), 250.0, 0.001, "dropping the away keys pays or takes nothing")
+	# The whole migration also runs version 7 (planting removed, item 117): the save's 3 seeds become 25 cubes each.
+	assert_almost_eq(BigNum.from_serialized(m["currencies"]["cubes"]).to_float(), 250.0 + 3.0 * 25.0, 0.001, "only the seeds are turned into cubes")
+	assert_false((m["currencies"] as Dictionary).has("seeds"))
 	assert_eq(int(m["orbit"]["hub_worlds"]["0"]["hub_level"]), 2, "the base itself is untouched")
 	assert_true((m["orbit"]["hub_worlds"]["0"] as Dictionary).has("garden"))
 	# The timers keep what they had left when the game was saved, now on the play clock (900 s).

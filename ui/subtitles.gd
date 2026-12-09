@@ -480,12 +480,26 @@ func queue_line(text: String, speaker: String = "") -> void:
 	var speech: int = 0
 	for q: Dictionary in _queue:
 		speech += 1 if int(q["prio"]) >= 3 else 0
-	while speech > MAX_QUEUE:  # an old backlog of speech: the oldest speech goes
+	# [clarity] Too much speech waiting: a whole later line goes (never a part of one, and never the
+	# line that is next: it dropped the oldest, so the first line of a moment could vanish).
+	while speech > MAX_QUEUE:
+		var from: int = -1
+		var seen_first: bool = false
 		for k: int in _queue.size():
-			if int(_queue[k]["prio"]) >= 3:
-				_queue.remove_at(k)
-				break
+			if int(_queue[k]["prio"]) < 3:
+				continue
+			if bool(_queue[k].get("first", true)):
+				if seen_first:
+					from = k
+					break
+				seen_first = true
+		if from < 0:
+			break
+		_queue.remove_at(from)
 		speech -= 1
+		while from < _queue.size() and int(_queue[from]["prio"]) >= 3 and not bool(_queue[from].get("first", true)):
+			_queue.remove_at(from)
+			speech -= 1
 	if _phase == 0:
 		_next()
 

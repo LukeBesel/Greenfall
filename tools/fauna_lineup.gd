@@ -93,11 +93,14 @@ func _process(_delta: float) -> void:
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.use_custom_data = true
+	mm.use_colors = true  # see Fauna._batch: without instance colours COLOR reads black on the Compatibility renderer
 	mm.mesh = mesh
 	mm.instance_count = 1
 	var flying: bool = id.ends_with("_fly")
 	var y0: float = 0.6 if flying else 0.0
 	mm.set_instance_transform(0, Transform3D(Basis.IDENTITY, Vector3(0, y0, 0)))
+	if mm.use_colors:
+		mm.set_instance_color(0, Color.WHITE)
 	mm.set_instance_custom_data(0, Fauna.pack_custom(DevHooks.get_f("phase", 1.2 if flying else 0.0), 0.9 if flying else 0.0, 0.0, 0.0, int(DevHooks.get_f("coat", 0.0)), 0.2))
 	_cur = MultiMeshInstance3D.new()
 	_cur.multimesh = mm
