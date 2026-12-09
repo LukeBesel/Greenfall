@@ -483,21 +483,19 @@ static func summary(r: Dictionary) -> String:
 
 
 func _show_card(r: Dictionary, line: String) -> void:
+	# The game's one panel look (ui/inst.gd): a graphite plate, a header, cream text, quiet notes.
 	_card = PanelContainer.new()
 	_card.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	_card.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_card.grow_vertical = Control.GROW_DIRECTION_BOTH
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.06, 0.08, 0.1, 0.94)
-	sb.set_corner_radius_all(10)
-	sb.set_content_margin_all(22)
-	_card.add_theme_stylebox_override("panel", sb)
+	_card.add_theme_stylebox_override("panel", Inst.panel(20))
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 6)
+	vb.add_theme_constant_override("separation", 8)
 	_card.add_child(vb)
+	vb.add_child(Inst.header("Speed test"))
 	var l: Dictionary = r.get("load", {})
 	var rows: Array = [
-		["Speed test", "stopped early" if bool(r.get("stopped_early", false)) else "%.0f seconds" % float(r["seconds"])],
+		["Route", "stopped early" if bool(r.get("stopped_early", false)) else "%.0f seconds" % float(r["seconds"])],
 		["Frames a second", "%.0f average,  %.0f in the slowest 1%%" % [float(r["fps"]), float(r["low1_fps"])]],
 		["Longest frame", "%.0f ms" % float(r["longest_ms"])],
 		["Draw calls", "%d average,  %d at most" % [int(r["draw_calls_avg"]), int(r["draw_calls_max"])]],
@@ -513,37 +511,23 @@ func _show_card(r: Dictionary, line: String) -> void:
 	grid.add_theme_constant_override("v_separation", 5)
 	vb.add_child(grid)
 	for row: Array in rows:
-		for i: int in 2:
-			var lab := Label.new()
-			lab.text = str(row[i])
-			lab.add_theme_font_size_override("font_size", 19)
-			if i == 0:
-				lab.add_theme_color_override("font_color", Color(0.72, 0.8, 0.86))
-			grid.add_child(lab)
-	var steps := Label.new()
+		grid.add_child(Inst.text(str(row[0]), 18, Inst.MUTED))
+		grid.add_child(Inst.text(str(row[1]), 18, Inst.CREAM, Inst.strong()))
 	var parts: PackedStringArray = []
 	for id: String in (r["steps"] as Dictionary):
 		parts.append("%s %.0f" % [id.replace("_", " "), float(r["steps"][id]["fps"])])
-	steps.text = "By part (frames a second):  " + ",  ".join(parts)
-	steps.add_theme_font_size_override("font_size", 15)
-	steps.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	steps.custom_minimum_size.x = 640.0
-	vb.add_child(steps)
-	var notes: PackedStringArray = []
+	var notes: PackedStringArray = ["By part (frames a second):  " + ",  ".join(parts)]
 	if bool(r.get("software_or_headless", false)):
 		notes.append("No real graphics card here: these numbers mean nothing.")
 	if not bool(r.get("state_unchanged", true)):
 		notes.append("The game could not be put back exactly. Please report this.")
-	notes.append("Your game is as it was before the test.  A summary is on the clipboard: paste it to us.")
-	notes.append("Saved to %s" % ProjectSettings.globalize_path(REPORT_PATH))
+	notes.append("Your game is as it was before the test.")
+	notes.append("A summary is on the clipboard: paste it to us.  Also saved as %s." % REPORT_PATH.get_file())
 	notes.append("F9 or Esc closes this.")
 	for n: String in notes:
-		var nl := Label.new()
-		nl.text = n
-		nl.add_theme_font_size_override("font_size", 15)
+		var nl: Label = Inst.text(n, 15, Inst.MUTED)
 		nl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		nl.custom_minimum_size.x = 640.0
-		nl.add_theme_color_override("font_color", Color(0.72, 0.8, 0.86))
 		vb.add_child(nl)
 	add_child(_card)
 	_card_open = true
