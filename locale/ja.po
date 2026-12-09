@@ -2077,8 +2077,8 @@ msgid "Reward: %s"
 msgstr "報酬：%s"
 
 #: story/objectives.gd:528
-msgid "Clean hexes round this base. Then wake its %s."
-msgstr "この基地のまわりのヘックスを きれいにしよう。それから%sを起こそう。"
+msgid "Clean the hexes round this base."
+msgstr "この基地のまわりのヘックスを きれいにしよう。"
 
 #: story/objectives.gd:663
 msgid "Goal complete  ·  %s"
@@ -4937,7 +4937,7 @@ msgstr "基地のまわりの地面がきれいになった"
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "の土地を取り戻した  ·  陸のヘックス %s / %s"
 
-#: ui/goals_panel.gd:231 ui/list_detail.gd:511 ui/objective_card.gd:375
+#: ui/goals_panel.gd:231 ui/list_detail.gd:511 ui/objective_card.gd:385
 msgid "DONE"
 msgstr "完了"
 
@@ -16893,6 +16893,9 @@ msgstr "あのガントリーは、お金が尽きたとき採掘船団をスク
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いている。帳簿は閉じたわ、{name}。私たちで収支を合わせた。"
+
+#~ msgid "Clean hexes round this base. Then wake its %s."
+#~ msgstr "この基地のまわりのヘックスを きれいにしよう。それから%sを起こそう。"
 
 #~ msgid "Dig them up, or find them in trash."
 #~ msgstr "掘り出すか、ゴミの中から見つけよう。"

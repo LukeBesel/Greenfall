@@ -12,16 +12,20 @@ global uniform mat4 site_inv;
 uniform float variant = 0.0;
 uniform vec2 size = vec2(10.0, 8.0);
 uniform float seed = 0.0;
+// [a2] 0 = the painted picture; toward 1 a ghost sign: bleached to near grey, peeled back to the wall
+// or paper, the picture only a trace (docs/ART_DIRECTION.md 9.1: saturation under 0.3).
+uniform float ghost = 0.0;
 uniform sampler2D wall_tex : source_color, filter_linear_mipmap, repeat_enable;
 uniform vec3 wall_tint : source_color = vec3(0.8, 0.77, 0.72);
 
-const vec3 TEAL = vec3(0.0, 0.6, 0.58);
-const vec3 CORAL = vec3(0.98, 0.38, 0.3);
-const vec3 MUSTARD = vec3(0.97, 0.72, 0.1);
-const vec3 COBALT = vec3(0.1, 0.25, 0.78);
-const vec3 PINK = vec3(0.96, 0.42, 0.66);
-const vec3 LEAF = vec3(0.2, 0.68, 0.28);
-const vec3 CREAM = vec3(0.97, 0.92, 0.8);
+// [a2] Old paint on the art direction's palette (docs/ART_DIRECTION.md 2, 9.1): were poster-bright.
+const vec3 TEAL = vec3(0.16, 0.27, 0.23);
+const vec3 CORAL = vec3(0.3, 0.1, 0.05);
+const vec3 MUSTARD = vec3(0.45, 0.31, 0.06);
+const vec3 COBALT = vec3(0.07, 0.11, 0.2);
+const vec3 PINK = vec3(0.32, 0.16, 0.15);
+const vec3 LEAF = vec3(0.11, 0.2, 0.05);
+const vec3 CREAM = vec3(0.5, 0.42, 0.28);
 const vec3 INK = vec3(0.05, 0.045, 0.06);
 
 float hash(vec2 p) {
@@ -149,11 +153,15 @@ void fragment() {
 	float fade = fbm(p * 0.35 + seed);
 	col = mix(col, mix(col, CREAM, 0.5), smoothstep(0.35, 0.75, fade) * 0.45);
 	col = mix(col, vec3(dot(col, vec3(0.3, 0.55, 0.15))), 0.12);
-	float peel = smoothstep(0.66, 0.7, fbm(p * 0.9 + 11.0 + seed) + noise(p * 9.0) * 0.08);
+	float gl = dot(col, vec3(0.3, 0.55, 0.15));
+	col = mix(col, mix(vec3(gl), col, 0.3) * 0.75 + vec3(0.14, 0.13, 0.11), ghost);
+	col = mix(col, vec3(0.34, 0.32, 0.28) * (0.8 + 0.4 * fade), ghost * ghost * 0.75);
+	float peel = smoothstep(0.66 - 0.2 * ghost, 0.7 - 0.2 * ghost, fbm(p * 0.9 + 11.0 + seed) + noise(p * 9.0) * 0.08);
 	float coverage = (1.0 - peel) * paper;
 	// Paint thins out toward the ground and the top edge (out of reach of the ladder).
 	coverage *= smoothstep(0.05, 0.35, p.y) * smoothstep(H, H - 0.4 - noise(p * 3.0) * 0.6, p.y);
 	vec3 wall = texture(wall_tex, v_world.xy * 0.35 + v_world.zy * 0.35).rgb * wall_tint;
+	wall = mix(wall, vec3(dot(wall, vec3(0.3, 0.55, 0.15))) * vec3(1.0, 0.96, 0.9), ghost);  // [a2] a ghost sign's ground is bare plaster or board, not the green paint of the wall texture
 	vec3 o = mix(wall, col, coverage);
 	float streak = noise(vec2(p.x * 7.0, p.y * 0.25 + seed)) * noise(vec2(p.x * 2.0, p.y * 0.1));
 	o *= 1.0 - streak * 0.35;

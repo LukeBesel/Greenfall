@@ -732,7 +732,7 @@ static func ground_patch(size: Vector2, state: String = "repaired", seed_: int =
 	var gi := MultiMeshInstance3D.new()
 	gi.name = "Grit"
 	gi.multimesh = data.grit
-	gi.material_override = KitMat.concrete(state, Color(0.62, 0.58, 0.52))
+	gi.material_override = KitMat.concrete(state, Color(0.4, 0.37, 0.345))  # [a2] dark damp slabs beside the streets (was 0.62: pale lots in a dark town)
 	gi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	root.add_child(gi)
 	var ti := MultiMeshInstance3D.new()

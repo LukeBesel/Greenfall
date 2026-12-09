@@ -2069,7 +2069,7 @@ msgid "Reward: %s"
 msgstr ""
 
 #: story/objectives.gd:528
-msgid "Clean hexes round this base. Then wake its %s."
+msgid "Clean the hexes round this base."
 msgstr ""
 
 #: story/objectives.gd:663
@@ -4936,7 +4936,7 @@ msgstr ""
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr ""
 
-#: ui/goals_panel.gd:231 ui/list_detail.gd:511 ui/objective_card.gd:375
+#: ui/goals_panel.gd:231 ui/list_detail.gd:511 ui/objective_card.gd:385
 msgid "DONE"
 msgstr ""
 

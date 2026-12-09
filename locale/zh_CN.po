@@ -2077,8 +2077,8 @@ msgid "Reward: %s"
 msgstr "奖励：%s"
 
 #: story/objectives.gd:528
-msgid "Clean hexes round this base. Then wake its %s."
-msgstr "清理这个基地周围的地块。然后唤醒它的%s。"
+msgid "Clean the hexes round this base."
+msgstr "清理这个基地周围的地块。"
 
 #: story/objectives.gd:663
 msgid "Goal complete  ·  %s"
@@ -4937,7 +4937,7 @@ msgstr "基地周围的土地已清理干净"
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "的星球已收复  ·  %s / %s 个陆地六角格"
 
-#: ui/goals_panel.gd:231 ui/list_detail.gd:511 ui/objective_card.gd:375
+#: ui/goals_panel.gd:231 ui/list_detail.gd:511 ui/objective_card.gd:385
 msgid "DONE"
 msgstr "完成"
 
@@ -16893,6 +16893,9 @@ msgstr "资金耗尽时，那座龙门吊把采矿船队拆成了废铁。方舟
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了，{name}。我们把它平了。"
+
+#~ msgid "Clean hexes round this base. Then wake its %s."
+#~ msgstr "清理这个基地周围的地块。然后唤醒它的%s。"
 
 #~ msgid "Dig them up, or find them in trash."
 #~ msgstr "挖出来，或者在垃圾里找到。"

@@ -6,7 +6,7 @@ shader_type spatial;
 //   UV    metres along the facade, metres above its foot
 //   UV2   metres below the facade's top, layer (0 against the wall, 1 the outer, sparser one)
 //   COLOR.r  seed (0..1 per building)
-render_mode diffuse_burley, specular_disabled;
+render_mode diffuse_burley;
 
 uniform float alive = 0.45;  // 0 dry brown .. 1 all in leaf
 
@@ -58,16 +58,17 @@ void fragment() {
 	// Shop windows and doors stay clear: growth keeps to columns on the ground floor.
 	iv *= mix(smoothstep(0.55, 0.7, vnoise(vec2(p.x * 0.35, 31.0))), 1.0, smoothstep(2.6, 3.6, h_base));
 	vec2 lf = leaves(p * (7.0 + layer * 1.5) + layer * 11.0);
-	float cut = smoothstep(0.25, 0.5, iv) + (0.38 - lf.x) * 0.6;
+	float cut = smoothstep(0.2, 0.6, iv) + (0.38 - lf.x) * 1.3;  // [a2] ragged, leaf by leaf, at its edge
 	if (cut < 0.5) {
 		discard;
 	}
-	vec3 green = mix(vec3(0.06, 0.11, 0.035), vec3(0.2, 0.29, 0.085), lf.y);
-	vec3 dry = mix(vec3(0.2, 0.16, 0.07), vec3(0.4, 0.32, 0.13), lf.y);
+	vec3 green = mix(vec3(0.075, 0.115, 0.05), vec3(0.17, 0.225, 0.085), lf.y);  // [a2] olive, shade to mid of the art direction's living green (never lime)
+	vec3 dry = mix(vec3(0.12, 0.095, 0.05), vec3(0.23, 0.18, 0.085), lf.y);  // [a2] dead leaves are brown, not yellow lights in the green
 	float dead = smoothstep(0.45, 0.8, vnoise(p * 0.25 + 40.0)) * (1.0 - alive) + step(0.93, lf.y) * 0.6;
 	vec3 c = mix(green, dry, clamp(dead, 0.0, 1.0));
-	c *= mix(1.0, 0.68, smoothstep(0.15, 0.5, lf.x));  // each leaf darker toward its edge
+	c *= mix(1.0, 0.75, smoothstep(0.15, 0.5, lf.x));  // each leaf darker toward its edge
 	c *= 0.8 + 0.3 * layer;                             // the inner layer sits in the outer one's shade
 	ALBEDO = c;
-	ROUGHNESS = 0.8;
+	ROUGHNESS = 0.62;
+	SPECULAR = 0.35;
 }
