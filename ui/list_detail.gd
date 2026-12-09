@@ -690,7 +690,7 @@ func _show_detail(it: Dictionary) -> void:
 		_d_pic.texture = pic
 		_d_pic.modulate = Color(0.55, 0.55, 0.55) if locked else Color.WHITE
 		# As tall as the pane allows: a third of it, never under 90 px.
-		_d_pic.custom_minimum_size = Vector2(0, clampf(size.y * 0.34, 90.0, 220.0))
+		_d_pic.custom_minimum_size = Vector2(0, clampf(size.y * 0.42, 110.0, 260.0))
 	_d_icon_box.visible = pic == null
 	# A custom detail body (e.g. the launch pad) replaces the table.
 	var cf: Variant = it.get("custom")
