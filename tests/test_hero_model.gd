@@ -314,3 +314,56 @@ func test_held_holo_shows_on_lumi() -> void:
 		m.set_scooping(true)
 		m._process(0.025)
 	assert_false(m._holo.visible, "it folds away while he scoops")
+
+
+## [a1] The perf track's budget for Lumi (docs/PERFORMANCE.md "What the art overhaul costs"): each
+## surface of each part is a draw call, and again in every shadow pass if the part casts a shadow.
+## 85 surfaces, 64 shadow casters, no shadow from a part under 8 cm, 150k triangles.
+func test_draw_budget() -> void:
+	var m: PatchModel = _model()
+	var surfaces: int = 0
+	var casters: int = 0
+	var tris: int = 0
+	var rows: Dictionary = {}
+	var small: Array = []
+	for n: Node in m.find_children("*", "MeshInstance3D", true, false):
+		var mi: MeshInstance3D = n
+		if mi.mesh == null:
+			continue
+		var sc: int = mi.mesh.get_surface_count()
+		var cast: bool = mi.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		surfaces += sc
+		casters += sc if cast else 0
+		for i: int in sc:
+			var a: Array = mi.mesh.surface_get_arrays(i)
+			var idx: Variant = a[Mesh.ARRAY_INDEX]
+			tris += ((idx as PackedInt32Array).size() if idx != null else (a[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()) / 3
+		var key: String = str(mi.mesh.resource_name if mi.mesh.resource_name != "" else mi.name)
+		var r: Array = rows.get(key, [0, 0, 0])
+		rows[key] = [int(r[0]) + 1, int(r[1]) + sc, int(r[2]) + (sc if cast else 0)]
+		var size: Vector3 = mi.get_aabb().size * mi.global_basis.get_scale()
+		if cast and maxf(size.x, maxf(size.y, size.z)) < 0.08:
+			small.append(str(mi.name))
+	for k: String in rows:
+		gut.p("[budget] %-22s x%d  %d surfaces, %d casting" % [k, rows[k][0], rows[k][1], rows[k][2]])
+	gut.p("[budget] Lumi: %d surfaces, %d shadow casters, %d triangles" % [surfaces, casters, tris])
+	assert_lte(surfaces, 85, "surfaces (draw calls)")
+	assert_lte(casters, 64, "shadow casters")
+	assert_lte(tris, 150000, "triangles")
+	assert_eq(small, [], "parts under 8 cm cast no shadow")
+
+
+## [a1] Folding sliver materials together for the draw budget must not swallow the ones that carry
+## the look: the ears keep their lit ring and lens, the fin its blade, paddle and lit edge, the
+## fingers their armour (a merge that reset every face to one slot once made all three plain dark).
+func test_merged_parts_keep_their_materials() -> void:
+	_model()
+	var want: Dictionary = {"ears": ["trim", "glow_soft", "screen"], "antenna": ["trim", "fin", "paddle", "paddle_edge"],
+		"finger": ["dark", "claw"], "finger_tip": ["dark", "claw"]}
+	for part: String in want:
+		var mesh: Mesh = PatchModel._parts[part]["mesh"]
+		var have: Array = []
+		for i: int in mesh.get_surface_count():
+			have.append(mesh.surface_get_material(i).resource_name)
+		for k: String in want[part]:
+			assert_has(have, k, "%s keeps its %s surface" % [part, k])

@@ -110,7 +110,7 @@ func set_level(new_level: int, animate: bool, done: Callable = Callable()) -> vo
 		_make_scale()
 		_fit_fixed()  # [world2] once every part has landed
 		busy = false
-		Audio.play("fanfare", 1.0, -4.0)
+		Audio.play_turn("fanfare", 1.0, -4.0)  # [sound] takes its turn with the stingers
 		Vfx.burst("confetti", to_global(Vector3(0, 3.0, 0)), Color.WHITE)
 		Vfx.ring(pad_world(), 4.5, Color(0.55, 1.0, 0.6, 0.9), 0.9)
 		Calm.shake_at(self, 0.12)

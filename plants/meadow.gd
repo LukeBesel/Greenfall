@@ -212,11 +212,16 @@ func _emit(buckets: Dictionary, mesh: Mesh, mat: ShaderMaterial, kind: int) -> v
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		mm.use_custom_data = true
+		# [light] White instance colours, never changed: on the Compatibility renderer a MultiMesh with
+		# custom data and no colours gives the shader COLOR = 0, and meadow.gdshader reads COLOR.r (the
+		# flower heads' red mark) to give the heads their palette colour: they drew as leaf green.
+		mm.use_colors = true
 		mm.mesh = mesh
 		mm.instance_count = xfs.size()
 		for i: int in xfs.size():
 			mm.set_instance_transform(i, xfs[i])
 			mm.set_instance_custom_data(i, cds[i])
+			mm.set_instance_color(i, Color.WHITE)
 		var mmi := MultiMeshInstance3D.new()
 		mmi.name = "Meadow%d_%d_%d" % [kind, ck.x, ck.y]
 		mmi.multimesh = mm

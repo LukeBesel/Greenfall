@@ -14,11 +14,11 @@ aurora_turnaround.png, aurora_portrait.png, world_target.jpg (notes in studio/BA
 | Lumi | hero v2 + concept match (outline overlap 0.82 mean, was 0.74) | suite, 2 turnarounds | head commit's last tweaks unrendered (list in docs/HANDOVER_AURORA.md); portrait, play camera, other designs, film, title not rendered; shell too clean, arms thin, back views wide |
 | Bases round 1 | quay pad, bench, bin, lamps | suite, walks, board | night crush 2% on the built yard |
 | Bases round 2 | NOT merged: studio/pending/bases_round2.patch | its own test, one headless run | never rendered; new shader never compiled. `git am studio/pending/bases_round2.patch`, render, then keep or drop |
-| Buildings | window depth, staining, roofs, pilings | suite, city-walk, frames | ivy cards drew black: OFF unless --ivy-cards; inner kit fronts still clean; streets, far shore untouched |
+| Buildings | window depth, staining, roofs, pilings; 8 Dec (A2): streets and pavements (town_road), ivy on by default, mipmaps on kit textures, faded murals and bunting | suite, city-walk, frames; docs/art/TOWN_LOOK.md | ivy mass shape, mural design, skyline, far shore, forecourts |
 | Shuttle | new model, gear, dust, scorch | suite, walks, travel walk, board | Mk II-VII, Locker paints, film/system map ship not rendered; plume still the cyan cone |
 | Workers | Scoopie, Haul Bug rebuilt, spring motion, far mesh | suite, walks, board | ground glow not showing in the globe; far mesh, other tiers and kits unseen |
 | Regrowth | flora kit, wind, staged growth | suite, walks (before the last change) | last colour change unrendered; trees need hex level 3+, which planting used to give: design call |
-| Junk | kit pieces as looks, aged colour, contact dirt | own test, yard-probe, walks | new litter carpet OFF unless --litter-art (did not show in game); no board; kit plastics too bright |
+| Junk | kit pieces as looks, aged colour, contact dirt; 8 Dec (A2): litter art default, in drifts | own test, yard-probe, walks; boards docs/art/town_stage1_*.jpg | heaps and clusters; kit plastics too bright |
 
 Changed names and positions for other code: see each helper's commit messages and reports summarised
 in docs/HANDOVER_AURORA.md (Lumi), and: ShipModel points and paths (art/models/shuttle), RobotVisual

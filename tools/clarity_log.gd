@@ -307,8 +307,8 @@ func fault_count() -> int:
 ## TutorialMarker. (The outlined hex is the ground the card's step is about, not a pointer.)
 static func guides(tree: SceneTree, w: Node = null) -> PackedStringArray:
 	var out: PackedStringArray = []
-	for _w: Waypoint in Waypoint.showing():
-		out.append("beam")
+	for wp: Waypoint in Waypoint.showing():
+		out.append("beam + trail" if wp.trail_shown() else "beam")
 	for n: Node in tree.get_nodes_in_group("guide_3d"):
 		if n is TutorialMarker and (n as TutorialMarker).shown_alpha() > 0.2:
 			out.append("marker")
