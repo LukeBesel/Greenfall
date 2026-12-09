@@ -981,3 +981,29 @@ a one-line summary on the clipboard. F9 or Esc stops the route early or closes t
   judged and the card says they mean nothing. `tests/test_perf_bench.gd`: the arithmetic.
 - **What to ask the owner for:** press F9 once at High and once at Low at the home base, and paste
   the two lines. The warm-up frame in the line is the load number this box cannot give.
+
+## Census fix, Lumi's far stand-in, restarts during renders (9 Dec 2026, [perf])
+
+- **`--scene-stats` counts what is drawn.** It left out instances past their visibility range but
+  counted far stand-ins that only show beyond a distance (`visibility_range_begin`). So Lumi read
+  100 (earlier 124) surfaces and 196k triangles: his rig plus his far stand-in. Now: 76 surfaces,
+  38 shadow casters, 97,878 triangles at the play camera (the Lumi track's own count). Budgets
+  above that quote "124 surfaces / 196k" for Lumi are that double count, and the crew's numbers
+  (taken inside 34 m) included each robot's far mesh as well: to be measured again.
+- **Lumi's far stand-in** (`planet/lumi_lod.gd`, beyond 30 m: Command view, where he is under a
+  pixel; rendered and looked at) merged his full meshes: 97,878 triangles. It is now built from
+  each mesh's coarsest imported level of detail: 7,416 triangles, same 24 surfaces, no shadows.
+  Still open: it is rebuilt every 4 s while the camera is far (30 ms on this box each time).
+- **Boxes restarting during renders.** Looked for a leak across back-to-back renders on this box:
+  no Xvfb or game process left behind, /tmp 322 MB and flat, disk 26%, no swap in use; a rendered
+  run peaks at 3-5 GB of 16. This box restarted twice too, once in a render and once in a full
+  test run, both with every core at 100% for minutes. Suspect, not proven: the box's own agent
+  starved of CPU. `tools/shot.sh`, `tools/art_guard.sh`, `tools/check_exit.sh` and
+  `tools/run_tests.sh` now run at low priority (`renice 10`), and the two render tools give Mesa
+  one thread fewer than there are cores (`LP_NUM_THREADS`). Other render tools should do the same
+  (`tools/light_tour.sh`, `tools/turnaround.sh`, `tools/art_shots.sh`: two lines each).
+- **Street lamp lights** (asked by the town track): at most 12 unshadowed omnis lit near the
+  camera, 7-9 m range, distance fade from 40 m; every lamp's ground glow as one MultiMesh of
+  additive quads. The Compatibility renderer lights a mesh with at most 8 omnis and does not draw
+  Decal nodes, so one light per lamp would pop on the town's large merged meshes. Engine limits,
+  not a measurement.

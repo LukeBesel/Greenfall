@@ -25,6 +25,11 @@ static func census(root: Node, shadow_splits: int = 1) -> Dictionary:
 			if cam.global_position.distance_to(ctr) > g.visibility_range_end + g.visibility_range_end_margin:
 				total["range_culled"] = int(total.get("range_culled", 0)) + 1
 				continue
+		if cam and g.visibility_range_begin > 0.0:  # [perf] a far stand-in (Lumi's, a robot's) is not drawn up close
+			var ctr2: Vector3 = g.global_transform * g.get_aabb().get_center()
+			if cam.global_position.distance_to(ctr2) < g.visibility_range_begin - g.visibility_range_begin_margin:
+				total["range_culled"] = int(total.get("range_culled", 0)) + 1
+				continue
 		var top: Node = g
 		while top.get_parent() and top.get_parent() != root:
 			top = top.get_parent()
