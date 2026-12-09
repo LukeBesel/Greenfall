@@ -642,7 +642,7 @@ msgstr "ENSEMBLE, FLEURISSONS"
 msgid "LIGHT  WATER  LIFE"
 msgstr "LUMIÈRE  EAU  VIE"
 
-#: planet/orbit_layers.gd:185 planet/sites/orbit_sites.gd:282 robots/sphere/command_overlay.gd:195
+#: planet/orbit_layers.gd:185 planet/sites/orbit_sites.gd:288 robots/sphere/command_overlay.gd:195
 #: story/treasures.gd:216
 msgid "Base %d"
 msgstr "Base %d"
@@ -813,27 +813,31 @@ msgstr "Nouveau"
 msgid "Ready to wake"
 msgstr "Prêt à être réveillé"
 
-#: planet/sites/hub_purpose.gd:459
+#: planet/sites/hub_purpose.gd:460
+msgid "Asleep: %d of %d hexes clean"
+msgstr "Endormie : %d sur %d hexagones propres"
+
+#: planet/sites/hub_purpose.gd:461
 msgid "Asleep: %d / %d"
 msgstr "Endormi : %d / %d"
 
-#: planet/sites/hub_purpose.gd:470 ui/globe_view.gd:669
+#: planet/sites/hub_purpose.gd:472 ui/globe_view.gd:669
 msgid "%s   %d%% CLEAN"
 msgstr "%s   %d%% PROPRE"
 
-#: planet/sites/hub_purpose.gd:472
+#: planet/sites/hub_purpose.gd:474
 msgid "%s   BASES %d/%d"
 msgstr "%s   BASES %d/%d"
 
-#: planet/sites/hub_purpose.gd:562
+#: planet/sites/hub_purpose.gd:564
 msgid "This base is awake. Next: fly to %s."
 msgstr "Cette base est réveillée. Ensuite : vole vers %s."
 
-#: planet/sites/hub_purpose.gd:566
+#: planet/sites/hub_purpose.gd:568
 msgid "All %d bases stand. Build the drive at the rocket."
 msgstr "Les %d bases sont debout. Construis le propulseur à la fusée."
 
-#: planet/sites/hub_purpose.gd:824
+#: planet/sites/hub_purpose.gd:826
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
@@ -841,27 +845,31 @@ msgstr "%s  ·  %s"
 msgid "The rocket is in flight."
 msgstr "La fusée est en vol."
 
-#: planet/sites/orbit_sites.gd:183
+#: planet/sites/orbit_sites.gd:188
 msgid "Bases awake: %d of %d"
 msgstr "Bases réveillées : %d sur %d"
 
-#: planet/sites/orbit_sites.gd:221
+#: planet/sites/orbit_sites.gd:188
+msgid "Flying costs nothing."
+msgstr "Voler ne coûte rien."
+
+#: planet/sites/orbit_sites.gd:226
 msgid "E   Rocket: choose where to fly"
 msgstr "E   Fusée : choisir où voler"
 
-#: planet/sites/orbit_sites.gd:261
+#: planet/sites/orbit_sites.gd:267
 msgid "HOME"
 msgstr "MAISON"
 
-#: planet/sites/orbit_sites.gd:261
+#: planet/sites/orbit_sites.gd:267
 msgid "NEXT STOP"
 msgstr "PROCHAIN ARRÊT"
 
-#: planet/sites/orbit_sites.gd:263
+#: planet/sites/orbit_sites.gd:269
 msgid "Upgrade the rocket first"
 msgstr "Améliore d'abord la fusée"
 
-#: planet/sites/orbit_sites.gd:281
+#: planet/sites/orbit_sites.gd:287
 msgid "%s site"
 msgstr "Site : %s"
 
@@ -13837,16 +13845,16 @@ msgid "Mk II Glide"
 msgstr "Mk II Glide"
 
 #: data/rockets.json:tiers[1].desc
-msgid "Wing extensions steady the climb: shorter countdown, faster flight, cells refill twice as fast. Cargo pods carry 50% more."
-msgstr "Des extensions d'ailes stabilisent la montée : compte à rebours plus court, vol plus rapide, cellules rechargées deux fois plus vite. Les capsules cargo portent 50% de plus."
+msgid "Longer wings and a stronger hull. The rocket can carry supplies to 5 bases."
+msgstr "Des ailes plus longues et une coque plus solide. La fusée peut ravitailler 5 bases."
 
 #: data/rockets.json:tiers[2].name
 msgid "Mk III Halo"
 msgstr "Mk III Halo"
 
 #: data/rockets.json:tiers[2].desc
-msgid "Bigger engines and a new canopy. Cells refill in a minute; cargo pods carry 2.5x, more often."
-msgstr "Moteurs plus gros et nouvelle verrière. Les cellules se rechargent en une minute ; les capsules cargo portent 2,5x, plus souvent."
+msgid "Bigger engines and a new canopy. The rocket can carry supplies to every base."
+msgstr "De plus gros moteurs et une nouvelle verrière. La fusée peut ravitailler toutes les bases."
 
 #: data/rockets.json:tiers[3].name
 msgid "Mk IV Aurora Warp"
@@ -16922,6 +16930,12 @@ msgstr "Ce portique a mis à la casse la flotte minière quand l'argent a manqu�
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Un monde de rouille, vert. Les vieilles grues ont des fleurs à leurs pieds. Les comptes sont clos, {name}. Nous les avons équilibrés."
+
+#~ msgid "Wing extensions steady the climb: shorter countdown, faster flight, cells refill twice as fast. Cargo pods carry 50% more."
+#~ msgstr "Des extensions d'ailes stabilisent la montée : compte à rebours plus court, vol plus rapide, cellules rechargées deux fois plus vite. Les capsules cargo portent 50% de plus."
+
+#~ msgid "Bigger engines and a new canopy. Cells refill in a minute; cargo pods carry 2.5x, more often."
+#~ msgstr "Moteurs plus gros et nouvelle verrière. Les cellules se rechargent en une minute ; les capsules cargo portent 2,5x, plus souvent."
 
 #~ msgid "Bases restored: %d of %d"
 #~ msgstr "Bases restaurées : %d sur %d"

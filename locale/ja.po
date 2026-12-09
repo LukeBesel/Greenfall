@@ -642,7 +642,7 @@ msgstr "いっしょに咲こう"
 msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  いのち"
 
-#: planet/orbit_layers.gd:185 planet/sites/orbit_sites.gd:282 robots/sphere/command_overlay.gd:195
+#: planet/orbit_layers.gd:185 planet/sites/orbit_sites.gd:288 robots/sphere/command_overlay.gd:195
 #: story/treasures.gd:216
 msgid "Base %d"
 msgstr "基地 %d"
@@ -812,27 +812,31 @@ msgstr "新規"
 msgid "Ready to wake"
 msgstr "起こせる"
 
-#: planet/sites/hub_purpose.gd:459
+#: planet/sites/hub_purpose.gd:460
+msgid "Asleep: %d of %d hexes clean"
+msgstr "眠っている：%d / %d ヘックスがきれい"
+
+#: planet/sites/hub_purpose.gd:461
 msgid "Asleep: %d / %d"
 msgstr "眠っている：%d / %d"
 
-#: planet/sites/hub_purpose.gd:470 ui/globe_view.gd:669
+#: planet/sites/hub_purpose.gd:472 ui/globe_view.gd:669
 msgid "%s   %d%% CLEAN"
 msgstr "%s   %d%% きれい"
 
-#: planet/sites/hub_purpose.gd:472
+#: planet/sites/hub_purpose.gd:474
 msgid "%s   BASES %d/%d"
 msgstr "%s   基地 %d/%d"
 
-#: planet/sites/hub_purpose.gd:562
+#: planet/sites/hub_purpose.gd:564
 msgid "This base is awake. Next: fly to %s."
 msgstr "この基地は目を覚ました。次は %s へ飛ぼう。"
 
-#: planet/sites/hub_purpose.gd:566
+#: planet/sites/hub_purpose.gd:568
 msgid "All %d bases stand. Build the drive at the rocket."
 msgstr "%d つの基地がそろった。ロケットでドライブを建造しよう。"
 
-#: planet/sites/hub_purpose.gd:824
+#: planet/sites/hub_purpose.gd:826
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
@@ -840,27 +844,31 @@ msgstr "%s  ·  %s"
 msgid "The rocket is in flight."
 msgstr "ロケットは飛行中。"
 
-#: planet/sites/orbit_sites.gd:183
+#: planet/sites/orbit_sites.gd:188
 msgid "Bases awake: %d of %d"
 msgstr "目を覚ました基地：%d / %d"
 
-#: planet/sites/orbit_sites.gd:221
+#: planet/sites/orbit_sites.gd:188
+msgid "Flying costs nothing."
+msgstr "飛ぶのにお金はかからない。"
+
+#: planet/sites/orbit_sites.gd:226
 msgid "E   Rocket: choose where to fly"
 msgstr "E   ロケット：行き先を選ぶ"
 
-#: planet/sites/orbit_sites.gd:261
+#: planet/sites/orbit_sites.gd:267
 msgid "HOME"
 msgstr "ホーム"
 
-#: planet/sites/orbit_sites.gd:261
+#: planet/sites/orbit_sites.gd:267
 msgid "NEXT STOP"
 msgstr "次の目的地"
 
-#: planet/sites/orbit_sites.gd:263
+#: planet/sites/orbit_sites.gd:269
 msgid "Upgrade the rocket first"
 msgstr "先にロケットを強化"
 
-#: planet/sites/orbit_sites.gd:281
+#: planet/sites/orbit_sites.gd:287
 msgid "%s site"
 msgstr "%sの地点"
 
@@ -13820,16 +13828,16 @@ msgid "Mk II Glide"
 msgstr "Mk II Glide"
 
 #: data/rockets.json:tiers[1].desc
-msgid "Wing extensions steady the climb: shorter countdown, faster flight, cells refill twice as fast. Cargo pods carry 50% more."
-msgstr "翼の延長で上昇が安定：カウントダウン短縮、飛行速度アップ、セルの充電が2倍速。貨物ポッドの積載量 50% アップ。"
+msgid "Longer wings and a stronger hull. The rocket can carry supplies to 5 bases."
+msgstr "つばさが長く、機体がじょうぶになる。ロケットは5つの基地に物資を運べる。"
 
 #: data/rockets.json:tiers[2].name
 msgid "Mk III Halo"
 msgstr "Mk III Halo"
 
 #: data/rockets.json:tiers[2].desc
-msgid "Bigger engines and a new canopy. Cells refill in a minute; cargo pods carry 2.5x, more often."
-msgstr "大きなエンジンと新しいキャノピー。セルは1分で充電、貨物ポッドは 2.5 倍をより頻繁に運ぶ。"
+msgid "Bigger engines and a new canopy. The rocket can carry supplies to every base."
+msgstr "エンジンが大きくなり、キャノピーも新しくなる。ロケットはどの基地にも物資を運べる。"
 
 #: data/rockets.json:tiers[3].name
 msgid "Mk IV Aurora Warp"
@@ -16905,6 +16913,12 @@ msgstr "あのガントリーは、お金が尽きたとき採掘船団をスク
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いている。帳簿は閉じたわ、{name}。私たちで収支を合わせた。"
+
+#~ msgid "Wing extensions steady the climb: shorter countdown, faster flight, cells refill twice as fast. Cargo pods carry 50% more."
+#~ msgstr "翼の延長で上昇が安定：カウントダウン短縮、飛行速度アップ、セルの充電が2倍速。貨物ポッドの積載量 50% アップ。"
+
+#~ msgid "Bigger engines and a new canopy. Cells refill in a minute; cargo pods carry 2.5x, more often."
+#~ msgstr "大きなエンジンと新しいキャノピー。セルは1分で充電、貨物ポッドは 2.5 倍をより頻繁に運ぶ。"
 
 #~ msgid "Bases restored: %d of %d"
 #~ msgstr "復旧した基地：%d / %d"

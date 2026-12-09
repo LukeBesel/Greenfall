@@ -180,7 +180,12 @@ func _wire_survey() -> void:
 	purpose = HubPurpose.attach(self)  # [v6hubs] every hub's purpose: arrival, local steps, the wake
 	FarYard.attach(self)  # [v10base] every far base's bin, and the build spots for its bench, locker and Bot Bay
 	keepers = BaseKeepers.attach(self)  # [v6pace] woken bases clean their own region while Lumi is away
-	picker.planet_line_fn = func() -> String: return tr("Bases awake: %d of %d") % [HubPlan.restored_main(sm.planet_id), HubPlan.main_total(sm.planet_id)] if HubPlan.has_plan(sm.planet_id) else ""
+	# What the player needs before the click: how far along, and that a flight costs nothing (the
+	# list showed no price and said so nowhere; waking a base is what costs, and its card says it).
+	picker.planet_line_fn = func() -> String:
+		if not HubPlan.has_plan(sm.planet_id):
+			return ""
+		return "%s  ·  %s" % [tr("Bases awake: %d of %d") % [HubPlan.restored_main(sm.planet_id), HubPlan.main_total(sm.planet_id)], tr("Flying costs nothing.")]
 	_sync_rocket()
 	if DevHooks.has("orbit-rocket-open"):  # dev: open the rocket's list after T s; prints its rows
 		get_tree().create_timer(DevHooks.get_f("orbit-rocket-open", 3.0)).timeout.connect(func() -> void:
@@ -257,7 +262,8 @@ func destinations() -> Array:
 			e["town"] = purpose.town_name(i) if purpose else HubPlan.town_name(sm.planet_id, i)
 			e["offer"] = tr(str(he.get("desc", "")))
 			e["state"] = purpose.status_text(i) if purpose else ""
-			e["robots"] = purpose.crew_line(i) if purpose else ""
+			# A sleeping base has no robots to speak of ("No robots here yet" under "Asleep" was noise).
+			e["robots"] = purpose.crew_line(i) if purpose and (bool(e["home"]) or HubPlan.woken(i)) else ""
 			e["tag"] = tr("HOME") if bool(e["home"]) else (tr("NEXT STOP") if bool(e["next"]) else "")
 			if not bool(e["home"]) and not HubPlan.woken(i) and not HubPlan.seen(i) and HubPlan.at_limit(sm.planet_id):
 				e["locked"] = tr("Upgrade the rocket first")  # the rocket's tier (RocketTiers.hub_limit)

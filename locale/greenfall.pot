@@ -641,7 +641,7 @@ msgstr ""
 msgid "LIGHT  WATER  LIFE"
 msgstr ""
 
-#: planet/orbit_layers.gd:185 planet/sites/orbit_sites.gd:282 robots/sphere/command_overlay.gd:195
+#: planet/orbit_layers.gd:185 planet/sites/orbit_sites.gd:288 robots/sphere/command_overlay.gd:195
 #: story/treasures.gd:216
 msgid "Base %d"
 msgstr ""
@@ -812,27 +812,31 @@ msgstr ""
 msgid "Ready to wake"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:459
+#: planet/sites/hub_purpose.gd:460
+msgid "Asleep: %d of %d hexes clean"
+msgstr ""
+
+#: planet/sites/hub_purpose.gd:461
 msgid "Asleep: %d / %d"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:470 ui/globe_view.gd:669
+#: planet/sites/hub_purpose.gd:472 ui/globe_view.gd:669
 msgid "%s   %d%% CLEAN"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:472
+#: planet/sites/hub_purpose.gd:474
 msgid "%s   BASES %d/%d"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:562
+#: planet/sites/hub_purpose.gd:564
 msgid "This base is awake. Next: fly to %s."
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:566
+#: planet/sites/hub_purpose.gd:568
 msgid "All %d bases stand. Build the drive at the rocket."
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:824
+#: planet/sites/hub_purpose.gd:826
 msgid "%s  ·  the %s"
 msgstr ""
 
@@ -840,27 +844,31 @@ msgstr ""
 msgid "The rocket is in flight."
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:183
+#: planet/sites/orbit_sites.gd:188
 msgid "Bases awake: %d of %d"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:221
+#: planet/sites/orbit_sites.gd:188
+msgid "Flying costs nothing."
+msgstr ""
+
+#: planet/sites/orbit_sites.gd:226
 msgid "E   Rocket: choose where to fly"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:261
+#: planet/sites/orbit_sites.gd:267
 msgid "HOME"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:261
+#: planet/sites/orbit_sites.gd:267
 msgid "NEXT STOP"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:263
+#: planet/sites/orbit_sites.gd:269
 msgid "Upgrade the rocket first"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:281
+#: planet/sites/orbit_sites.gd:287
 msgid "%s site"
 msgstr ""
 
@@ -13659,7 +13667,7 @@ msgid "Mk II Glide"
 msgstr ""
 
 #: data/rockets.json:tiers[1].desc
-msgid "Wing extensions steady the climb: shorter countdown, faster flight, cells refill twice as fast. Cargo pods carry 50% more."
+msgid "Longer wings and a stronger hull. The rocket can carry supplies to 5 bases."
 msgstr ""
 
 #: data/rockets.json:tiers[2].name
@@ -13667,7 +13675,7 @@ msgid "Mk III Halo"
 msgstr ""
 
 #: data/rockets.json:tiers[2].desc
-msgid "Bigger engines and a new canopy. Cells refill in a minute; cargo pods carry 2.5x, more often."
+msgid "Bigger engines and a new canopy. The rocket can carry supplies to every base."
 msgstr ""
 
 #: data/rockets.json:tiers[3].name
