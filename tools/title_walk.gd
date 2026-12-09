@@ -63,6 +63,26 @@ func _run() -> void:
 	_check(_fits(m), "all the buttons are on the screen")
 	await _shot("three_profiles")
 
+	# 3b. [g7] The same at the largest interface scale on a 720p screen: the list was taller than
+	# the screen (SETTINGS cut, QUIT off the bottom). The extra profile buttons step back; what
+	# stays is on the screen and reachable.
+	var root_w: Window = get_tree().root
+	var size0: Vector2i = root_w.size
+	var scale0: float = Settings.ui_scale
+	root_w.size = Vector2i(1280, 720)
+	Settings.ui_scale = 1.5
+	Settings.apply_ui_scale()
+	await _frames(6)
+	var big: Array = _names(m)
+	_check(_fits(m), "at interface scale 1.5 on 1280x720 every button shown is on the screen (%s)" % str(big))
+	_check("Continue" in big and "Profiles" in big and "Settings" in big and "Quit" in big, "CONTINUE, PROFILES, SETTINGS and QUIT stay at scale 1.5 (%s)" % str(big))
+	await _shot("three_profiles_scale_150")
+	Settings.ui_scale = scale0
+	Settings.apply_ui_scale()
+	root_w.size = size0
+	await _frames(6)
+	_check(_names(m).slice(0, 4) == ["Continue", "Profile2", "Profile3", "Profiles"], "back at the normal scale the profile buttons are back (%s)" % str(_names(m)))
+
 	# 4. The Profiles page.
 	await _click(m.get("_profiles_btn") as Button)
 	var pk: ProfilePicker = m.get("_picker")
@@ -168,7 +188,7 @@ func _focused(m: Node) -> Control:
 func _fits(m: Node) -> bool:
 	var screen: Rect2 = (m.get("_ui") as Control).get_global_rect()
 	for c: Node in (m.get("_menu_box") as Node).get_children():
-		if c is Button and not screen.encloses((c as Button).get_global_rect()):
+		if c is Button and (c as Button).visible and not screen.encloses((c as Button).get_global_rect()):
 			return false
 	return true
 
