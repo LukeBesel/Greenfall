@@ -615,7 +615,7 @@ static func _spot_test() -> void:
 						if bool(_p.call("_water_at", _p.global_position)):
 							wet += 1
 							print("%s spot %s shore: IN THE LAKE at %s after %s then %s" % [TAG, sp, _yard(_p.global_position).split(" =")[0], str(into), str(along)])
-						if went < minf(0.15, 0.3 * _p.stat("move_speed") * cl * 0.8) and cl > 0.05 and not bumped:  # (a slide at 85 degrees is slow, not dead)
+						if went < minf(0.15, 0.3 * _p.stat("move_speed") * cl * 0.8) and cl > 0.1 and not bumped:  # (a slide at 85 degrees, clamp 0.09, is slow, not dead: with the smooth follow camera of game/lumi-motion the last-resort 85 degree way flips sides as the view settles and the 0.8 s moved 0.03-0.10 m, about every second run; 70 degrees and less must still move)
 							dead += 1
 							print("%s spot %s shore: DEAD after pressing %s into the shore, %s held 0.8 s moved %.3f m though the shore rule lets him go (clamp %.2f) at %s" % [TAG, sp, str(into), str(along), went, cl, _yard(_p.global_position).split(" =")[0]])
 							_freeze_report("the shore", _p.global_position + wish * 3.0)

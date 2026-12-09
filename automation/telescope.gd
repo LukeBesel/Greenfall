@@ -107,7 +107,7 @@ func block_reason() -> String:
 	var rid: String = str(data.get("requires_research", "observatory"))
 	var lv: int = int(data.get("requires_level", 4))
 	if hub_level() < lv and not (Research.exists(rid) and Research.has(rid)):
-		return tr("Requires hub level %d or research: %s.") % [lv, tr(str(Research.def(rid).get("name", rid))) if Research.exists(rid) else rid]
+		return tr("Requires base level %d or research: %s.") % [lv, tr(str(Research.def(rid).get("name", rid))) if Research.exists(rid) else rid]
 	if not Hub.can_pay(cost()):
 		return tr("Not enough materials.")
 	return ""

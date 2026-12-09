@@ -60,7 +60,21 @@ static func begin(p_tree: SceneTree) -> BuildBudget:
 
 
 static func end() -> void:
+	if lap_on and not _by_label.is_empty():  # [perf] --load-report: which yields the build's frames went to
+		var rows: Array = []
+		for k: String in _by_label:
+			rows.append([_by_label[k][1], _by_label[k][0], k])
+		rows.sort_custom(func(a: Array, b: Array) -> bool: return a[0] > b[0])
+		var parts: PackedStringArray = []
+		for r: Array in rows.slice(0, 8):
+			parts.append("%s %d frames %d ms" % [r[2], r[1], int(r[0] / 1000.0)])
+		print("[budget] frames handed back, by yield (label: frames, time in those frames): " + "; ".join(parts))
+		_by_label.clear()
 	current = null
+
+
+## [perf] yield label (its text up to the first space, so "load x.glb" is one row) -> [frames, usec spent in the frames handed back].
+static var _by_label: Dictionary = {}
 
 
 static func active() -> bool:
@@ -88,6 +102,12 @@ static func pause(at: String = "") -> void:
 		_since_cpu = cpu_us()
 		_lap_cpu = _since_cpu
 	var f: int = b._since - t0
+	if lap_on:
+		var key: String = at.get_slice(" ", 0)
+		var row: Array = _by_label.get(key, [0, 0])
+		row[0] += 1
+		row[1] += f
+		_by_label[key] = row
 	if f > 500000 and DevHooks.has("load-report"):
 		print("[budget] a %.0f ms frame after %s" % [f / 1000.0, at])
 	b._frame_us = f if b._frame_us == 0 else int(lerpf(b._frame_us, f, 0.3))

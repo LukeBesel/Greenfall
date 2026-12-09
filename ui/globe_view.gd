@@ -194,7 +194,7 @@ func _ready() -> void:
 	left.add_theme_constant_override("separation", 12)
 	left.position = Vector2(28, 28)
 	_root.add_child(left)
-	var c1: Array = _holo_card(tr("Survey"), 300, tr("Verdance  ·  seed-keeper's survey"))
+	var c1: Array = _holo_card(tr("Map"), 300, tr("Verdance"))
 	left.add_child(c1[0])
 	var b1: VBoxContainer = c1[1]
 	_card_title = b1.get_child(0).get_child(1).get_child(0) as Label
@@ -232,7 +232,7 @@ func _ready() -> void:
 	for k: Array in [["junk", _legend_col(PlanetData.State.JUNK), tr("Not cleaned yet")], ["clean", _legend_col(PlanetData.State.CLEAN), tr("Cleaned")],
 			["planted", _legend_col(PlanetData.State.PLANTED), tr("Greening") if AutoGrow.on() else tr("Planted")], ["growing", _legend_col(PlanetData.State.GROWING), tr("Growing")],  # [v13goals] it greens by itself
 			["restored", _legend_col(PlanetData.State.RESTORED), tr("Restored")], ["cities", CREAM, tr("Cities")],
-			["hubs", MapGlyphs.LEAF, tr("Hubs")]]:
+			["hubs", MapGlyphs.LEAF, tr("Bases")]]:
 		var r: HBoxContainer = UITheme.stat_row(k[1], k[2])
 		r.name = k[0]
 		_rows.add_child(r)
@@ -661,8 +661,8 @@ func _refresh_text() -> void:
 		((_rows.get_node(k) as HBoxContainer).get_node("Value") as Label).text = _num(int(vals[k]))
 	_big.text = tr("%s HEXES CLEAN") % _num(cleaned)
 	var age: float = float(GameState.stats.get("time_played", 0.0)) - _snapshot_time
-	_age.text = tr("Surveyed %s ago%s") % [_fmt_age(age), tr("   ·   OUTDATED") if age > 600.0 else ""]
-	_resurvey.text = tr("Re-survey      %s cubes") % Settings.fmt(survey_cost())
+	_age.text = tr("Map made %s ago%s") % [_fmt_age(age), tr("   ·   OUTDATED") if age > 600.0 else ""]
+	_resurvey.text = tr("New map      %s cubes") % Settings.fmt(survey_cost())
 	if _system_btn:  # [home]
 		_system_btn.visible = open_system.is_valid() and Homeward.system_open()  # [pace2] partial progress opens the system
 	_ark.text = Bloom.globe_line()

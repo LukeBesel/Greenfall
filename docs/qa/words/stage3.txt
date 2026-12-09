@@ -1,0 +1,34 @@
+# Track G10 (words), stage 3: the last second names outside goal data.
+Every %s in the fleet. ==> Every %s you have.
+Requires hub level %d or research: %s. ==> Requires base level %d or research: %s.
+Fleet %d / %d ==> Robots %d / %d
+Requests reward: %s. Paint your fleet with it in the Locker. ==> Requests reward: %s. Paint your robots with it in the Locker.
+Best fleet: %s ==> Most robots: %s
+Wake %d old stations on %s to level %d (%d so far) ==> Wake %d old bases on %s to level %d (%d so far)
+compartment size ==> chest size
+Best hub level ==> Best base level
+Mix: how many of each it builds in turn. New robots go to the hub that needs them most. ==> Mix: how many of each it builds in turn. New robots go to the base that needs them most.
+Surveyed %s ago%s ==> Map made %s ago%s
+Re-survey      %s cubes ==> New map      %s cubes
+Okabe-Ito colours for hex progress, the hopper meter and part rarity. ==> Okabe-Ito colours for hex progress, the chest meter and part rarity.
+Bales recycled %d   ·   Junk destroyed %s kg   ·   Parts %s ==> Bales recycled %d   ·   Trash recycled %s kg   ·   Parts %s
+A tall steel locker by the bench. Open it to change Lumi's look, Glim's and your robots'. ==> A tall steel locker by the workbench. Open it to change Lumi's look, Glim's and your robots'.
+Cardboard boxes, bags and old gloves. Paper is the one kind of junk that is already trying to become soil. Lumi helps it along. ==> Cardboard boxes, bags and old gloves. Paper is the one kind of trash that is already turning into soil.
+The one place junk was supposed to go. Lumi salutes it every time he passes. ==> The one place trash was supposed to go.
+Medic cross, tool box, and a case of spares for any bot in need. ==> Medic cross, tool box, and a case of spares for any robot in need.
+Repair 3 outposts or upgrade a robot fleet to Mk III ==> Repair 3 outposts or upgrade one kind of robot to Mk III
+A farm robot in a straw hat and an old coat, arms out, guarding a field of junk. No crows have come in three hundred years. It counts that as a win. ==> A farm robot in a straw hat and an old coat, arms out, guarding a field of trash. No crows have come in three hundred years.
+The scarecrow bot creaks its arms down, then up again. Field secure. It has been a very long shift. ==> The scarecrow robot creaks its arms down, then up again. It has been a very long shift.
+A cyan glow ring under every robot in the fleet. ==> A cyan glow ring under every robot.
+A hologram fish that swims round your hopper. ==> A hologram fish that swims round your chest.
+hub level ==> base level
+Upgrade a hub to level 2 ==> Upgrade a base to level 2
+Upgrade a hub to level 3 ==> Upgrade a base to level 3
+Different dirt, different junk. Same job. I love a change of scenery. ==> Open country. No streets, no walls. The same work.
+Every corner of Verdance has its own colours under the junk. Let's find out what this one's are. ==> Every part of Verdance has its own colours under the trash. Let's see what these are.
+This is the wild. No streets, no buildings. Just the land and whatever we left on it. ==> This is the wild. No streets, no buildings. Only the land, and what was left on it.
+...new ground... unfamiliar... ==> New ground. I don't know this place.
+Wilderness: %s. New ground, new junk, new colours under it. ==> Wilderness: %s.
+A bench, a lamp, a fountain. It's starting to look like somewhere people would want to come back to. ==> A bench, a lamp, a fountain. It looks like a place people would come back to.
+...pretty... ==> That looks good there.
+MADE WITH LOVE AND JUNK ==> MADE FROM TRASH, WITH CARE

@@ -315,6 +315,19 @@ job_city_walk() {
 	run city_walk -- --fresh --orbit --no-intro --city-walk --save-dir=check_exit_city_$$
 }
 
+job_guide() {
+	# [guide] Owner (8 Dec): "It should guide you easily through the game". A new game played for a quarter
+	# of an hour and its save loaded, with the clarity log's guide checks on: always a card and something
+	# to act on, never two guides drawn at once, the beam where the card sends Lumi, up at once after a load.
+	if tools/check_guide.sh >screenshots/check_exit_guide.log 2>&1; then
+		echo "[check_exit] PASS guide (one card, one beam, something to do, right after a load)"
+	else
+		echo "[check_exit] FAIL guide: see screenshots/check_exit_guide.log"
+		grep -m12 "FAULT(\|\[guide\] FAIL" screenshots/check_exit_guide.log
+		fail=1
+	fi
+}
+
 job_quit15() {
 	run quit15 -- --fresh --quit-after=15
 }
@@ -322,7 +335,7 @@ job_quit15() {
 # A new step: add `job_NAME() { run NAME -- ...; }` above; nothing else. Every job_ function runs.
 # FIRST lists the long ones (times of 8 Dec, docs/PERFORMANCE.md "Test time"): they start first, so
 # no long walk is left waiting at the end behind short steps. The rest follow in the file's order.
-FIRST="walk_travel walk_opening walk_home hex_audit_hubs walk_opening_spots clock_save walk_travel_save old_ledger sound_repeat walk_travel_back"
+FIRST="walk_travel walk_opening planet_music hex_audit_hubs walk_home walk_screens walk_opening_spots walk_travel_save clock_save old_ledger sound_repeat walk_travel_back"
 ORDER=""
 for n in $FIRST; do
 	declare -F "job_$n" >/dev/null || { echo "[check_exit] FAIL: FIRST names $n, but there is no job_$n (tools/check_exit.sh)"; exit 1; }
