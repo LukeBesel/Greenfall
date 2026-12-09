@@ -2213,8 +2213,8 @@ msgid "New CD: %s. Press %s to play it any time."
 msgstr "新CD：%s。按 %s 随时播放。"
 
 #: story/tutorial.gd:10
-msgid "Fix the Settlers' old workbench: press  {interact}"
-msgstr "修理定居者的旧工作台：按  {interact}"
+msgid "Fix the workbench  {interact}"
+msgstr "修理工作台  {interact}"
 
 #: story/tutorial.gd:11
 msgid "Pick up trash: hold  {scoop}"
@@ -16885,6 +16885,9 @@ msgstr "资金耗尽时，那座龙门吊把采矿船队拆成了废铁。方舟
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了，{name}。我们把它平了。"
+
+#~ msgid "Fix the Settlers' old workbench: press  {interact}"
+#~ msgstr "修理定居者的旧工作台：按  {interact}"
 
 #~ msgid "Clean hexes round this base. Then wake its %s."
 #~ msgstr "清理这个基地周围的地块。然后唤醒它的%s。"
