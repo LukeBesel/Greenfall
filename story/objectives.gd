@@ -1281,7 +1281,7 @@ func guide_off() -> bool:
 func situation_target() -> Array:
 	if situation == "" or situation_to == "":
 		return []
-	# [beam] "Too heavy. Upgrade Lift at the bench.": the bench only when the next Lift can be paid;
+	# [beam] "Too heavy. Buy Lift Strength at the workbench.": the bench only when the next Lift can be paid;
 	# else the step's own target holds (it sent a player with no cubes to a bench that says no).
 	if situation_to == "bench" and not GameState.can_afford("cubes", Economy.upgrade_cost("lift_strength")):
 		return []
@@ -1752,7 +1752,7 @@ func situation_hint(dt: float = 0.0) -> String:
 			# [clarity] Cubes covered, parts missing: the chips say how many, nothing said HOW to get
 			# parts (a full autoplay stood 45 min on "Build a Haul Bug  parts 24 / 40"). The card says it.
 			situation_kind = "part"
-			return tr("Dig up parts and salvage junk to get them.")
+			return tr("Dig up parts, or find them in trash.")
 		situation_price = true
 		situation_kind = ""
 		return ListDetail.short_text(price)
