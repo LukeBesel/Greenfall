@@ -443,7 +443,9 @@ func _build_building(block: Vector2i, bd: Dictionary) -> void:
 	# building's seed, not _rng: the dressing after this lands where it did.
 	# [a2] On by default (`--no-ivy-cards`). They "drew black": the leaves' colour was too dark for the
 	# game's light and had no sheen (art/shaders/building_ivy.gdshader); the cards themselves were right.
-	if not DevHooks.has("no-ivy-cards") and (int(bd["seed"]) >> 5) % 100 < 60 and mass_h > 4.0:
+	# Only on the brick (factory kit) fronts: on the pale plaster of the apartment kit the dark leaves read
+	# as black blotches at play distance, in the first minute of the game (play-test frame b5pad/03).
+	if not DevHooks.has("no-ivy-cards") and kit == FAC and (int(bd["seed"]) >> 5) % 100 < 60 and mass_h > 4.0:
 		_static.merge(BuildingDetail.ivy_card(Vector3(origin.x, 0.0, origin.y), bx, bz, float(bays) * BAY, mass_h, int(bd["seed"]) >> 7),
 			Transform3D.IDENTITY, BuildingDetail.ivy_material(), false, Vector3(r.get_center().x, 0.0, r.get_center().y))
 	# Fire escape on some apartment facades.

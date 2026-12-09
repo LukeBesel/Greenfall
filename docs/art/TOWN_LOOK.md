@@ -42,12 +42,13 @@ noon light (A4).
 - **Working lamps light the ground.** Owner rule (planet/street_power.gd): lamps start dead and come on with progress, so the
   start town stays dark at night. A lamp that is on now throws a warm pool: one additive quad a lamp, a hex's lamps in one
   MultiMesh (`art/shaders/lamp_pool.gdshader`, fades out by day), and the 8 working lamps nearest the camera get a real
-  unshadowed light, eased as it moves (none on Low; `--lamp-omnis` to see them there). The perf track's budget, not measured
-  on a Mac. Not yet rendered: the moment a dead street comes on (the lamps in my "before" were already on: a cleaned block
-  lights its own lamps).
+  unshadowed light, eased as it moves (12 on High, 2 on Low, fading out from 40 m). The perf track's budget, not measured
+  on a Mac. Board, top row: the same street at night, uncleaned with its lamps dead, then cleaned to level 4 with
+  its lamps on (17 of 42 lights); bottom row: the yard by day (bare billboard frame, no ivy on plaster).
 - The billboard's board is gone: frame, rails and catwalk with a few planks; posts and colliders as they were.
 - Awnings are sun-bleached canvas. The bus stop's sign is a small enamel plate (was a blue-rimmed white disc of rust blots).
-- Open: ivy on pale sunlit walls at dusk; the lake hut's blot rust; brick scale; the pink facade's shutters; skyline; the lamp
+- Ivy stands only on the brick fronts now: on the pale plaster fronts it read as black blotches at play distance.
+- Open: ivy as real leaf shapes with leaf light; the lake hut's blot rust; brick scale; the pink facade's shutters; skyline; the lamp
   at 6,18; the Crane Court sign; litter past 40 m (the junk track's).
 
 ## Tools

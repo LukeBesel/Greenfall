@@ -100,7 +100,9 @@ func add_bulbs(list: Array) -> void:
 
 const POOL_R: float = 9.0   # metres across (the art-light track's night: a lamp reaches 8-10 m)
 const POOL_Y: float = 0.07  # over the pavement and the road
-const OMNIS: int = 8        # real lights for the nearest working lamps (the perf track's budget: 8-12; none on Low)
+## Real lights for the nearest working lamps, by quality (Low .. Ultra): the perf track's budget for
+## street lamps (all tracks together 16 on High, 4 on Low; engine limits, not yet measured on a Mac).
+const OMNIS_Q: Array[int] = [2, 6, 12, 12]
 const OMNI_ENERGY: float = 2.4
 var _pool_mats: Array[ShaderMaterial] = []
 var _omnis: Array[OmniLight3D] = []
@@ -141,8 +143,7 @@ func _process(delta: float) -> void:
 	var night: float = _night()
 	for m: ShaderMaterial in _pool_mats:
 		m.set_shader_parameter("night", night)
-	if Settings.quality <= 0 and not DevHooks.has("lamp-omnis"):
-		return
+	var omnis: int = OMNIS_Q[clampi(Settings.quality, 0, 3)]
 	_omni_t -= delta
 	var cam: Camera3D = get_viewport().get_camera_3d() if is_inside_tree() else null
 	if _omni_t <= 0.0 and cam != null:
@@ -156,12 +157,15 @@ func _process(delta: float) -> void:
 					if d < 60.0 * 60.0:
 						near.append([d, o])
 		near.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
-		while _omnis.size() < mini(OMNIS, near.size()):
+		while _omnis.size() < mini(omnis, near.size()):
 			var l := OmniLight3D.new()
 			l.light_color = Color("ffc98a")
 			l.omni_range = 9.0
 			l.omni_attenuation = 1.5
 			l.shadow_enabled = false
+			l.distance_fade_enabled = true
+			l.distance_fade_begin = 40.0
+			l.distance_fade_length = 10.0
 			l.light_energy = 0.0
 			l.set_meta("want", 0.0)
 			add_child(l)
@@ -170,12 +174,12 @@ func _process(delta: float) -> void:
 		# a light that already stands at one of the nearest lamps stays; the others move
 		for l: OmniLight3D in _omnis:
 			l.set_meta("want", 0.0)
-			for k: int in mini(OMNIS, near.size()):
+			for k: int in mini(omnis, near.size()):
 				if not taken.has(k) and l.position.distance_squared_to((near[k][1] as Vector3) - Vector3(0, 0.25, 0)) < 0.01:
 					taken[k] = true
 					l.set_meta("want", 1.0)
 					break
-		for k: int in mini(OMNIS, near.size()):
+		for k: int in mini(omnis, near.size()):
 			if taken.has(k):
 				continue
 			for l: OmniLight3D in _omnis:
