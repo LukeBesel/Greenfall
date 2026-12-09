@@ -1,6 +1,6 @@
 extends Node3D
 ## [a2] A small look rig for the town track's materials (no globe: renders in seconds).
-## godot --path . --rendering-driver opengl3 res://tools/town/look_preview.tscn -- --out=PNG [--what=litter,ivy,road] [--sun=35] [--cam=x,y,z]
+## godot --path . --rendering-driver opengl3 res://tools/town/look_preview.tscn -- --out=PNG [--what=ivy,road] [--sun=35] [--cam=x,y,z]
 ## Lays a ground plane with each named sample on it and saves one frame.
 
 func _arg(name: String, def: String) -> String:
@@ -37,7 +37,7 @@ func _ready() -> void:
 	add_child(cam)
 	cam.look_at(Vector3(0, 0.6, 0))
 	cam.current = true
-	var what: PackedStringArray = _arg("what", "litter,ivy,road").split(",")
+	var what: PackedStringArray = _arg("what", "ivy,road").split(",")
 	var ground := MeshInstance3D.new()
 	var pm := PlaneMesh.new()
 	pm.size = Vector2(40, 40)
@@ -53,25 +53,6 @@ func _ready() -> void:
 		mi.material_override = TownRoad.material(null, 512)
 		mi.position = Vector3(0, 0.03, -4)
 		add_child(mi)
-	if "litter" in what:
-		var rng := RandomNumberGenerator.new()
-		rng.seed = 7
-		var mm := MultiMesh.new()
-		mm.transform_format = MultiMesh.TRANSFORM_3D
-		mm.use_colors = true
-		mm.mesh = SphereLitter.sheet_mesh()
-		mm.instance_count = 220
-		for i: int in mm.instance_count:
-			var kind: int = rng.randi() % 16
-			var kd: Array = SphereLitter.KINDS[kind]
-			var b := Basis(Vector3.UP, rng.randf() * TAU) * Basis.from_scale(Vector3(float(kd[0]), 0.3, float(kd[1])))
-			mm.set_instance_transform(i, Transform3D(b, Vector3(rng.randf_range(-4, 4), 0.05 + 0.0002 * i, rng.randf_range(-3, 3))))
-			var v: float = rng.randf_range(0.62, 1.0)
-			mm.set_instance_color(i, Color(v, v, v, (float(kind) + 0.5) / 16.0))
-		var mmi := MultiMeshInstance3D.new()
-		mmi.multimesh = mm
-		mmi.material_override = SphereLitter.litter_material_for(60.0)
-		add_child(mmi)
 	if "ivy" in what:
 		var wall := MeshInstance3D.new()
 		var bm := BoxMesh.new()
