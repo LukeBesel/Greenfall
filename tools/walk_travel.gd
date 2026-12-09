@@ -207,6 +207,10 @@ static func _finish_station(so: SliceOrbit, site: int, redirty: bool) -> void:
 	var hp: HubPurpose = os_.purpose
 	var p: Patch = w.get("patch") as Patch
 	var step_id: String = str(ob.current().get("id", ""))
+	# The one beam is the card's (owner's rule: one beam, only for the card's step). At a base off the
+	# card's road (the card is on another step) the base shows its own card and the landmark's mark,
+	# and draws no beam of its own.
+	var on_road: bool = str(ob.current().get("key", "")) == "hubs_woken"
 	var st: Dictionary = hp.current_step(site)
 	if str(st.get("do", "")) == "clean":
 		_clean_cells(os_, site, int(st.get("need", 0)) - int(st.get("have", 0)))
@@ -261,7 +265,9 @@ static func _finish_station(so: SliceOrbit, site: int, redirty: bool) -> void:
 		return
 	var tgt: Dictionary = ob.step_target(ob.current())
 	# [beam] On the landmark once the wake can be paid; short of it, out to earn (E there only says no).
-	if GameState.can_afford_all(ob.step_price()):
+	if not on_road:
+		_check(_off_road_guide(so, lm["pos"]), "off the card's road (card '%s'): the base's card names the step ('%s'), the landmark is marked, no beam stands on it" % [step_id, hp.card_text])
+	elif GameState.can_afford_all(ob.step_price()):
 		_check(tgt.get("pos", null) is Vector3 and (tgt["pos"] as Vector3).distance_to(lm["pos"]) < 1.0, "the beam stands on the landmark")
 	else:
 		_check(str(tgt.get("to", "")) == "hex", "short of the wake's price (%s) the beam goes out to earn (%s)" % [str(ob.step_price()), str(tgt)])
@@ -292,7 +298,10 @@ static func _finish_station(so: SliceOrbit, site: int, redirty: bool) -> void:
 	EventBus.currency_changed.disconnect(hold_w)
 	_set_money(float(cost.get("cubes", 0)) + 50.0, float(cost.get("parts", 0)) + 2.0)
 	tgt = ob.step_target(ob.current())  # [beam] with the price: the beam on the landmark
-	_check(tgt.get("pos", null) is Vector3 and (tgt["pos"] as Vector3).distance_to(lm["pos"]) < 1.0, "with the price the beam stands on the landmark (card price %s, wake %s)" % [str(ob.step_price()), str(cost)])
+	if on_road:
+		_check(tgt.get("pos", null) is Vector3 and (tgt["pos"] as Vector3).distance_to(lm["pos"]) < 1.0, "with the price the beam stands on the landmark (card price %s, wake %s)" % [str(ob.step_price()), str(cost)])
+	else:
+		_check(_off_road_guide(so, lm["pos"]), "off the card's road, with the price: still the base's card ('%s') and the landmark's mark, no beam on it" % hp.card_text)
 	var hs0: int = HubPlan.restored_main(hp.planet)
 	_toasts.clear()
 	await _wait_input(tree, p)
@@ -302,7 +311,10 @@ static func _finish_station(so: SliceOrbit, site: int, redirty: bool) -> void:
 		"E with the price wakes it: bases %d, a line (%s)" % [HubPlan.restored_main(hp.planet), _quote("awake")])
 	await _wait(tree, 5.0)
 	var nid: String = str(ob.current().get("id", ""))
-	_check(nid != step_id, "the card moves on: '%s' -> '%s'" % [step_id, nid])
+	if on_road:
+		_check(nid != step_id, "the card moves on: '%s' -> '%s'" % [step_id, nid])
+	else:
+		_check(nid == step_id, "off the card's road the wake leaves the card on its own step ('%s' -> '%s')" % [step_id, nid])
 	var wt: Variant = ob.waypoint_target()
 	_check(not (wt is Vector3 and (wt as Vector3).distance_to(lm["pos"]) < 1.0), "nothing points at the woken landmark")
 	_check(hp.bench_point() is Vector3, "this base's workbench stands on its spot")
@@ -443,7 +455,10 @@ static func _build_spot(so: SliceOrbit, site: int, id: String, chain: bool = tru
 		_check(hp.card_text.contains("marked spot"), "the base's card: '%s'" % hp.card_text)
 		await _wait(tree, 1.6)
 		var wt: Variant = ob.waypoint_target()
-		_check(wt is Vector3 and (wt as Vector3).distance_to(at) < 1.5, "the beam stands on the build spot")
+		if str(ob.current().get("key", "")) == "hubs_woken":
+			_check(wt is Vector3 and (wt as Vector3).distance_to(at) < 1.5, "the beam stands on the build spot")
+		else:  # off the card's road: the one beam stays the card's; the spot's outline and sign and the base's card say it
+			_check(_off_road_guide(so, at), "off the card's road (card '%s'): the base's card names the build ('%s'), no beam stands on the spot" % [str(ob.current().get("id", "")), hp.card_text])
 	var a3: Vector3 = at
 	var look: Vector3 = mark.global_position
 	_stand(so, p, a3, mark.global_position)
@@ -1857,6 +1872,16 @@ static func _send(action: String, down: bool) -> void:
 
 
 ## [v13goals] Waits (up to 90 s) while a story moment holds Lumi's input.
+## At a base off the card's road: the base's own card is up with its step, and no beam (the card's
+## or the base's own) stands on `at`: the one beam belongs to the card's step, which is elsewhere.
+static func _off_road_guide(so: SliceOrbit, at: Vector3) -> bool:
+	var hp: HubPurpose = so.sites.purpose
+	var ob: Objectives = so.w.get("objectives") as Objectives
+	var wt: Variant = ob.waypoint_target()
+	var own: Variant = hp._way._target if hp._way else null
+	return hp.card_text != "" and hp._card.visible and not (wt is Vector3 and (wt as Vector3).distance_to(at) < 1.5) and not (own is Vector3)
+
+
 static func _wait_input(tree: SceneTree, p: Patch) -> void:
 	for k: int in 900:
 		if p == null or not (p.input is PlayerInput) or (p.input as PlayerInput).enabled:
