@@ -1458,7 +1458,9 @@ func _work_pieces(u: Dictionary, c: int, dt: float) -> void:
 	if not u.has("spd0"):
 		u["spd0"] = b.speed
 	var ready_s: float = maxf(units - float(u["acc"]), 0.0) / maxf(CrewRate.unit_rate(str(u["type"]), int(u["tier"])), 0.001)
-	b.speed = clampf(b.global_position.distance_to(at) / maxf(ready_s, 0.2), SWEEP_MIN_SPEED, float(u["spd0"]))
+	# On the lane the pace is the scoop's (an upgraded scoop takes pieces faster), not the calm top
+	# speed of the drive between hexes: capped there too, a Mk IV crew cleaned 18 hexes for 23.
+	b.speed = clampf(b.global_position.distance_to(at) / maxf(ready_s, 0.2), SWEEP_MIN_SPEED, maxf(float(u["spd0"]), SphereRobotKinds.stat_speed(str(u["type"]), int(u["tier"]))))
 	if not near and float(u["piece_t"]) < PIECE_GIVEUP_S:
 		if not b.has_goal():
 			b.go_to_point(at)
@@ -1851,7 +1853,7 @@ func _haul_score(u: Dictionary, here: int, bale: Dictionary, aboard: int, taken:
 
 func _find_haul(u: Dictionary, here: int) -> bool:
 	var carry: Array = u["carry"]
-	var cap: int = maxi(1, int(Economy.robot_stat(str(u["type"]), "carry", int(u["tier"]))))
+	var cap: int = maxi(1, int(Economy.robot_stat(str(u["type"]), "carry", int(u["tier"])) * SphereRobotKinds.load_mult(str(u["type"]), int(u["tier"]))))  # [g11] speed past the calm top is load
 	var best: int = -1
 	var best_d: float = INF
 	if carry.size() < cap:

@@ -343,3 +343,41 @@ func test_lumis_bale_at_a_base_with_no_haul_bug_stays_his() -> void:
 	lumi.global_position = surface.ground(by_home)
 	_put_loose_bale(w, by_home)
 	assert_eq(crew.bale_view.adopt_loose(30.0), 1, "by base 1 its Haul Bug takes Lumi's bale")
+
+
+# --- A calm top speed; the rest of the speed is load ------------------------------------------------------
+
+func test_speed_past_the_calm_top_becomes_load() -> void:
+	var ups: Dictionary = GameState.upgrades.duplicate()
+	var w: Dictionary = _crew_world()
+	var crew: SphereCrew = w["crew"]
+	for t: String in ["scoopie", "haulbug", "skimmer", "multibot"]:
+		assert_almost_eq(SphereRobotKinds.speed(t, 0), Economy.robot_stat(t, "speed", 0), 0.001, "a new %s drives at its own speed" % t)
+		assert_almost_eq(SphereRobotKinds.load_mult(t, 0), 1.0, 0.001)
+		for tier: int in Economy.robot_tiers.size():
+			assert_lte(SphereRobotKinds.speed(t, tier), SphereRobotKinds.top_speed(t) + 0.001, "%s Mk %d stays under its top speed" % [t, tier + 1])
+	var top_tier: int = Economy.robot_tiers.size() - 1
+	var raw: float = SphereRobotKinds.stat_speed("haulbug", top_tier)
+	assert_gt(raw, SphereRobotKinds.top_speed("haulbug"), "the top tier's speed stat is past the calm top (%.1f m/s)" % raw)
+	# What the upgrade is worth is kept: speed x load is the stat's speed x the stat's load.
+	var carry0: float = Economy.robot_stat("haulbug", "carry", top_tier)
+	assert_almost_eq(SphereRobotKinds.speed("haulbug", top_tier) * SphereRobotKinds.load_mult("haulbug", top_tier), raw, 0.01)
+	# In play: a top-tier Haul Bug takes more bales a trip than its carry stat, at the calm speed.
+	for k: int in 24:
+		_bale(crew, _g5.cells_around(100, 2)[7 + (k % 10)])
+	var u: Dictionary = crew.spawn("haulbug", top_tier, 100)
+	var b: SphereBot = u["bot"]
+	assert_almost_eq(b.speed, SphereRobotKinds.top_speed("haulbug"), 0.001, "it drives at the calm top speed")
+	var most: int = 0
+	var fastest: float = 0.0
+	for i: int in 3600:
+		b.set_process(false)
+		b.step(1.0 / 30.0)
+		crew.tick(1.0 / 30.0)
+		most = maxi(most, (u["carry"] as Array).size())
+		fastest = maxf(fastest, b.moving_speed)
+	assert_gt(most, int(carry0), "and carries more than its %d forks hold (%d at once)" % [int(carry0), most])
+	assert_lte(most, int(carry0 * SphereRobotKinds.load_mult("haulbug", top_tier)), "up to its load")
+	assert_lte(fastest, SphereRobotKinds.top_speed("haulbug") + 0.01, "never faster on screen (%.1f m/s)" % fastest)
+	assert_eq(crew.bales.size(), 0, "all 24 bales fetched in two minutes")
+	GameState.upgrades = ups

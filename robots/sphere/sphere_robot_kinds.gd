@@ -33,10 +33,32 @@ static func role_of(type_id: String) -> String:
 	return "clean" if r == "any" else r
 
 
-## Ground speed in m/s: the flat game's speed stat for the type and tier.
-static func speed(type_id: String, tier: int) -> float:
+## [g11] The fastest each type drives on screen. Lumi walks 4.6 m/s; with Mk tiers and Drive Motors
+## the speed stat of a Haul Bug goes from 3.6 to 14 (Mk IV) and on to 40 m/s, a Scoopie's from 1.6
+## to 18: a crew racing about, not a calm one. Past its top a robot drives no faster; a Haul Bug
+## carries that much more instead (load_mult), so what an upgrade is worth stays the same.
+const CALM_TOP: Dictionary = {"haulbug": 6.0}
+const CALM_TOP_OTHER: float = 3.4
+
+
+static func top_speed(type_id: String) -> float:
+	return float(CALM_TOP.get(type_id, CALM_TOP_OTHER))
+
+
+## The speed stat as upgraded (data/robots.json, tiers and research included).
+static func stat_speed(type_id: String, tier: int) -> float:
 	var v: float = Economy.robot_stat(type_id, "speed", tier)
 	return v if v > 0.0 else 1.6
+
+
+## Ground speed in m/s: the type's speed stat for the tier, up to its calm top speed.
+static func speed(type_id: String, tier: int) -> float:
+	return minf(stat_speed(type_id, tier), top_speed(type_id))
+
+
+## How much more a Haul Bug carries for the speed it has past its top speed (1 below it).
+static func load_mult(type_id: String, tier: int) -> float:
+	return maxf(1.0, stat_speed(type_id, tier) / top_speed(type_id))
 
 
 ## Sets a SphereBot up to move like `type_id`.

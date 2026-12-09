@@ -15,6 +15,7 @@ const FAR_M: float = 140.0  # hysteresis: a cube goes back to a record past this
 const MAX_CUBES: int = 60
 const ADOPT_REST_S: float = 3.0  # [v4bots] a loose bale lies still this long before haulers take it
 const ADOPT_DEPOT_M: float = 6.0
+const CARGO_SHOWN: int = 8
 ## [v14qa] A bale left lying by the Depot but not on its scale: nobody sold it (the scale takes only
 ## what is on it) and the haulers left it to Lumi for ever, so bales put down by the bin piled up on
 ## the home pad (17 by the bin at 91 bot minutes, travel helper's soak). After this long still it is
@@ -132,7 +133,8 @@ static func dress_cargo(bot: SphereBot, n: int) -> void:
 		bot.add_child(holder)
 		var rv: RobotVisual = bot.visual as RobotVisual
 		holder.position = (rv.hopper_point if rv else Vector3(0, 0.6, 0)) + Vector3(0, 0.12, 0)
-	if holder.get_child_count() == n:
+	n = mini(n, CARGO_SHOWN)  # [g11] a big load (SphereRobotKinds.load_mult) shows as a full back, not a tower
+	if holder.get_child_count() == n * 2:  # a bale and its strap each
 		return
 	for ch: Node in holder.get_children():
 		ch.queue_free()
