@@ -171,6 +171,11 @@ Open questions the helpers left for the integrator (also in their hand-off docs)
    `migrate()` / `migrate2()` write flags. `YardBuilds.built()` is fixed.
 6. One travel walk on an older head failed once at a far base's Locker spot ("E did nothing,
    nothing said"); never reproduced.
+7. **`walk_opening_spots` farbale, intermittent on the main line**: CI on `cb97b4c3` (docs only,
+   same game as `607940f9`): `[walk-opening] FAIL farbale: with Lumi near it the bale is a loose
+   bale again, on the ground` (spot `-7.4,-6.7@shackwall+farbale`, `tools/walk_opening.gd`). The
+   same code passed on `4b6e2ca6` and `607940f9`. Root cause not looked for; reproduce with
+   repeated runs of `job_walk_opening_spots` from `tools/check_exit.sh`, under load.
 
 ## The first-time-player list (G4, `docs/PLAYTEST_CRITIC.md` on game/playtest)
 
