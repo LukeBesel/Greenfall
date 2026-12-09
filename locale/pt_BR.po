@@ -2071,12 +2071,12 @@ msgid "Still no green down there, Lumi."
 msgstr "Ainda nada de verde lá embaixo, Lumi."
 
 #: story/intro.gd:404
-msgid "Nothing can grow in all that trash. So the people sleep up here, and we wait."
-msgstr "Nada cresce no meio de tanto lixo. Por isso as pessoas dormem aqui em cima, e nós esperamos."
+msgid "Nothing grows in the trash. The people sleep, and we wait."
+msgstr "Nada cresce no lixo. As pessoas dormem, e nós esperamos."
 
 #: story/intro.gd:405
-msgid "Three hundred years. And you have kept the last plants alive."
-msgstr "Trezentos anos. E você manteve vivas as últimas plantas."
+msgid "Three hundred years. You kept the last plants alive."
+msgstr "Trezentos anos. Você manteve vivas as últimas plantas."
 
 #: story/intro.gd:406
 msgid "Lumi. Come away from the glass."
@@ -2332,7 +2332,7 @@ msgstr "Bem-vindo ao lar, Lumi."
 
 #: story/verdance_ending.gd:52
 msgid "The Cradle is home. You can keep cleaning Verdance for as long as you like."
-msgstr "A Cradle está em casa. Continue limpando Verdance pelo tempo que quiser."
+msgstr "A Cradle está em casa. Você pode continuar limpando Verdance pelo tempo que quiser."
 
 #: systems/achievements.gd:171
 msgid "%d achievements unlocked. See them in the Codex ({open_codex})."
@@ -16968,6 +16968,15 @@ msgstr "Um mundo de ferrugem, verde. Os velhos guindastes têm flores aos pés. 
 #~ msgid "%s: %d%% clean, up %d%% while you were away."
 #~ msgstr "%s: %d%% limpo, +%d%% enquanto você estava fora."
 
+#~ msgid "Nothing can grow in all that trash. So the people sleep up here, and we wait."
+#~ msgstr "Nada cresce no meio de tanto lixo. Por isso as pessoas dormem aqui em cima, e nós esperamos."
+
+#~ msgid "Three hundred years. And you have kept the last plants alive."
+#~ msgstr "Trezentos anos. E você manteve vivas as últimas plantas."
+
+#~ msgid "The Cradle is home. Verdance is yours to keep cleaning for as long as you like."
+#~ msgstr "A Cradle está em casa. Continue limpando Verdance pelo tempo que quiser."
+
 #~ msgid "Clean hexes round this base. Then wake its %s."
 #~ msgstr "Limpe hexágonos em volta desta base. Depois acorde o %s dela."
 
@@ -17024,9 +17033,6 @@ msgstr "Um mundo de ferrugem, verde. Os velhos guindastes têm flores aos pés. 
 
 #~ msgid "An old base off the route. Wake it for Parts."
 #~ msgstr "Uma velha base fora da rota. Acorde-a e ganhe Peças."
-
-#~ msgid "The Cradle is home. Verdance is yours to keep cleaning for as long as you like."
-#~ msgstr "A Cradle está em casa. Continue limpando Verdance pelo tempo que quiser."
 
 #~ msgid "Fix the Settlers' old workbench: press  {interact}"
 #~ msgstr "Conserte a velha bancada dos Colonos: aperte  {interact}"

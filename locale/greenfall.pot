@@ -2057,11 +2057,11 @@ msgid "Still no green down there, Lumi."
 msgstr ""
 
 #: story/intro.gd:404
-msgid "Nothing can grow in all that trash. So the people sleep up here, and we wait."
+msgid "Nothing grows in the trash. The people sleep, and we wait."
 msgstr ""
 
 #: story/intro.gd:405
-msgid "Three hundred years. And you have kept the last plants alive."
+msgid "Three hundred years. You kept the last plants alive."
 msgstr ""
 
 #: story/intro.gd:406

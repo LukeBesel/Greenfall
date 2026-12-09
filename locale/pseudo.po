@@ -2068,12 +2068,12 @@ msgid "Still no green down there, Lumi."
 msgstr "[Šţîļļ ñô ĝŕééñ ðôŵñ ţĥéŕé, Ļûmî. ~~~~~~~~]"
 
 #: story/intro.gd:404
-msgid "Nothing can grow in all that trash. So the people sleep up here, and we wait."
-msgstr "[Ñôţĥîñĝ çàñ ĝŕôŵ îñ àļļ ţĥàţ ţŕàšĥ. Šô ţĥé þéôþļé šļééþ ûþ ĥéŕé, àñð ŵé ŵàîţ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Nothing grows in the trash. The people sleep, and we wait."
+msgstr "[Ñôţĥîñĝ ĝŕôŵš îñ ţĥé ţŕàšĥ. Ţĥé þéôþļé šļééþ, àñð ŵé ŵàîţ. ~~~~~~~~~~~~~~~~~]"
 
 #: story/intro.gd:405
-msgid "Three hundred years. And you have kept the last plants alive."
-msgstr "[Ţĥŕéé ĥûñðŕéð ýéàŕš. Àñð ýôû ĥàvé ķéþţ ţĥé ļàšţ þļàñţš àļîvé. ~~~~~~~~~~~~~~~~~~]"
+msgid "Three hundred years. You kept the last plants alive."
+msgstr "[Ţĥŕéé ĥûñðŕéð ýéàŕš. Ýôû ķéþţ ţĥé ļàšţ þļàñţš àļîvé. ~~~~~~~~~~~~~~~]"
 
 #: story/intro.gd:406
 msgid "Lumi. Come away from the glass."

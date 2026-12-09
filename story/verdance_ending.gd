@@ -97,13 +97,24 @@ static func seen() -> bool:
 
 ## Plays the ending in `w` (the round world's scene). Returns the node, or null if one is playing.
 static func play(w: Node) -> VerdanceEnding:
-	if playing or w == null:
+	if playing or w == null or other_story_busy(w):
 		return null
 	var e := VerdanceEnding.new()
 	e.name = "VerdanceEnding"
 	e.world = w
 	w.add_child(e)
 	return e
+
+
+## True while another story scene owns the screen (the ending never starts over one).
+static func other_story_busy(w: Node) -> bool:
+	if BloomFinale.playing or CradleAnswers.playing or Homecoming.playing:
+		return true
+	var cc: Node = w.get_node_or_null("CoreCharge")
+	if cc != null and bool(cc.get("_busy")):
+		return true
+	var film: Variant = w.get("intro")
+	return film is Intro and (film as Intro).running
 
 
 ## Call once when the world is up: the ark stands over the town again in a save that has seen the
@@ -124,6 +135,8 @@ static func _dev_start(w: Node, after_s: float) -> void:
 	if not is_instance_valid(w):
 		return
 	await w.get_tree().create_timer(after_s).timeout
+	while is_instance_valid(w) and other_story_busy(w):  # e.g. a memory scene a dev flag set off
+		await w.get_tree().create_timer(1.0).timeout
 	if is_instance_valid(w):
 		play(w)
 
@@ -144,6 +157,10 @@ static func park_ark(w: Node, c: Vector3) -> CradleShip:
 
 func _ready() -> void:
 	playing = true
+	# Every other story beat (memories, the Cradle's answers, WREN's queue) already waits while the
+	# ark finale plays: the ending is that finale now, so it holds them off the same way. Found by a
+	# rendered run: a memory scene started over the film and gave the screen back in the middle of it.
+	BloomFinale.playing = true
 	process_mode = Node.PROCESS_MODE_PAUSABLE
 	print("[ending] Verdance: the Cradle comes home")
 	var patch: Node3D = world.get("patch") as Node3D
@@ -363,6 +380,7 @@ func _restore() -> void:
 		return
 	_restored = true
 	playing = false
+	BloomFinale.playing = false
 	_ark.global_transform = Transform3D(_fb * Basis(Vector3.UP, YAW_REST) * Basis().scaled(Vector3.ONE * ARK_SCALE), _park)
 	_ark.thrust = 0.25
 	for r: ColorRect in _bars:

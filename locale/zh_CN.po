@@ -2065,12 +2065,12 @@ msgid "Still no green down there, Lumi."
 msgstr "下面还是没有一点绿色，Lumi。"
 
 #: story/intro.gd:404
-msgid "Nothing can grow in all that trash. So the people sleep up here, and we wait."
-msgstr "那么多垃圾里，什么都长不出来。所以大家在这上面睡着，我们等着。"
+msgid "Nothing grows in the trash. The people sleep, and we wait."
+msgstr "垃圾里什么也长不出来。人们沉睡着，我们等待着。"
 
 #: story/intro.gd:405
-msgid "Three hundred years. And you have kept the last plants alive."
-msgstr "三百年了。是你让最后这些植物一直活着。"
+msgid "Three hundred years. You kept the last plants alive."
+msgstr "三百年了。是你让最后这些植物活了下来。"
 
 #: story/intro.gd:406
 msgid "Lumi. Come away from the glass."
@@ -2326,7 +2326,7 @@ msgstr "欢迎回家，Lumi。"
 
 #: story/verdance_ending.gd:52
 msgid "The Cradle is home. You can keep cleaning Verdance for as long as you like."
-msgstr "Cradle号到家了。Verdance 交给你了，想清理多久都可以。"
+msgstr "Cradle号到家了。你可以继续清理 Verdance，想清理多久都可以。"
 
 #: systems/achievements.gd:171
 msgid "%d achievements unlocked. See them in the Codex ({open_codex})."
@@ -16951,6 +16951,15 @@ msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了
 #~ msgid "%s: %d%% clean, up %d%% while you were away."
 #~ msgstr "%s：已清理 %d%%，你离开期间增加了 %d%%。"
 
+#~ msgid "Nothing can grow in all that trash. So the people sleep up here, and we wait."
+#~ msgstr "那么多垃圾里，什么都长不出来。所以大家在这上面睡着，我们等着。"
+
+#~ msgid "Three hundred years. And you have kept the last plants alive."
+#~ msgstr "三百年了。是你让最后这些植物一直活着。"
+
+#~ msgid "The Cradle is home. Verdance is yours to keep cleaning for as long as you like."
+#~ msgstr "Cradle号到家了。Verdance 交给你了，想清理多久都可以。"
+
 #~ msgid "Clean hexes round this base. Then wake its %s."
 #~ msgstr "清理这个基地周围的地块。然后唤醒它的%s。"
 
@@ -17007,9 +17016,6 @@ msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了
 
 #~ msgid "An old base off the route. Wake it for Parts."
 #~ msgstr "航线之外的一座老基地。唤醒它可以得到零件。"
-
-#~ msgid "The Cradle is home. Verdance is yours to keep cleaning for as long as you like."
-#~ msgstr "Cradle号到家了。Verdance 交给你了，想清理多久都可以。"
 
 #~ msgid "Fix the Settlers' old workbench: press  {interact}"
 #~ msgstr "修理定居者的旧工作台：按  {interact}"
