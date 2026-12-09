@@ -13034,6 +13034,10 @@ msgstr "[Ĥàûļ Bûĝ Þļàñš ~~]"
 msgid "WREN is looking for Haul Bug plans. Keep your Scoopie busy."
 msgstr "[ŴŔÉÑ îš ļôôķîñĝ ƒôŕ Ĥàûļ Bûĝ þļàñš. Ķééþ ýôûŕ Šçôôþîé bûšý. ~~~~~~~~~~~~~~~~~~]"
 
+#: data/research.json:story_unlocks[haul_rig].line
+msgid "Bales are piling up, Lumi. I found plans for a Haul Bug."
+msgstr "[Bàļéš àŕé þîļîñĝ ûþ, Ļûmî. Î ƒôûñð þļàñš ƒôŕ à Ĥàûļ Bûĝ. ~~~~~~~~~~~~~~~~~]"
+
 #: data/research.json:story_unlocks[skimmer_rig].name
 msgid "Skimmer Plans"
 msgstr "[Šķîmméŕ Þļàñš ~~]"
@@ -13041,6 +13045,10 @@ msgstr "[Šķîmméŕ Þļàñš ~~]"
 #: data/research.json:story_unlocks[skimmer_rig].hint
 msgid "Comes later: WREN will send Skimmer plans once the land is greening."
 msgstr "[Çôméš ļàţéŕ: ŴŔÉÑ ŵîļļ šéñð Šķîmméŕ þļàñš ôñçé ţĥé ļàñð îš ĝŕééñîñĝ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/research.json:story_unlocks[skimmer_rig].line
+msgid "Trash floats on the lakes too, Lumi. I found plans for a Skimmer. It nets what floats."
+msgstr "[Ţŕàšĥ ƒļôàţš ôñ ţĥé ļàķéš ţôô, Ļûmî. Î ƒôûñð þļàñš ƒôŕ à Šķîmméŕ. Îţ ñéţš ŵĥàţ ƒļôàţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/research.json:branches[robotics].name
 msgid "Robotics"

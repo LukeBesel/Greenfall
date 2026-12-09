@@ -13020,6 +13020,10 @@ msgstr "Haul Bug 图纸"
 msgid "WREN is looking for Haul Bug plans. Keep your Scoopie busy."
 msgstr "WREN 正在找 Haul Bug 的图纸。让你的 Scoopie 多干活吧。"
 
+#: data/research.json:story_unlocks[haul_rig].line
+msgid "Bales are piling up, Lumi. I found plans for a Haul Bug."
+msgstr ""
+
 #: data/research.json:story_unlocks[skimmer_rig].name
 msgid "Skimmer Plans"
 msgstr "Skimmer 图纸"
@@ -13027,6 +13031,10 @@ msgstr "Skimmer 图纸"
 #: data/research.json:story_unlocks[skimmer_rig].hint
 msgid "Comes later: WREN will send Skimmer plans once the land is greening."
 msgstr "以后才有：等大地开始变绿，WREN 会发来 Skimmer 的图纸。"
+
+#: data/research.json:story_unlocks[skimmer_rig].line
+msgid "Trash floats on the lakes too, Lumi. I found plans for a Skimmer. It nets what floats."
+msgstr ""
 
 #: data/research.json:branches[robotics].name
 msgid "Robotics"

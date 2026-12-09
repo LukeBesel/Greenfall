@@ -13037,6 +13037,10 @@ msgstr "Planos del Haul Bug"
 msgid "WREN is looking for Haul Bug plans. Keep your Scoopie busy."
 msgstr "WREN está buscando los planos del Haul Bug. Mantén ocupado a tu Scoopie."
 
+#: data/research.json:story_unlocks[haul_rig].line
+msgid "Bales are piling up, Lumi. I found plans for a Haul Bug."
+msgstr ""
+
 #: data/research.json:story_unlocks[skimmer_rig].name
 msgid "Skimmer Plans"
 msgstr "Planos del Skimmer"
@@ -13044,6 +13048,10 @@ msgstr "Planos del Skimmer"
 #: data/research.json:story_unlocks[skimmer_rig].hint
 msgid "Comes later: WREN will send Skimmer plans once the land is greening."
 msgstr "Llega más tarde: WREN enviará los planos del Skimmer cuando la tierra reverdezca."
+
+#: data/research.json:story_unlocks[skimmer_rig].line
+msgid "Trash floats on the lakes too, Lumi. I found plans for a Skimmer. It nets what floats."
+msgstr ""
 
 #: data/research.json:branches[robotics].name
 msgid "Robotics"
