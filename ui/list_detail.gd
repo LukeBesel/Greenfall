@@ -352,6 +352,10 @@ func _rebuild_rows(rows: Array) -> void:
 		b.custom_minimum_size = Vector2(0, ROW_H)
 		b.focus_mode = Control.FOCUS_ALL
 		b.focus_entered.connect(func() -> void: _select(id))
+		b.resized.connect(func() -> void:  # [g7] a locked row's reason is fitted to the row's width
+			var row_it: Dictionary = _find(id)
+			if not row_it.is_empty() and str(row_it.get("state", "")) == "locked" and b.has_meta("parts"):
+				_style_row(b, row_it))
 		b.gui_input.connect(func(ev: InputEvent) -> void:
 			# Left / right on the list flips the category (the shoulders still change tabs).
 			if ev.is_action_pressed("ui_left") or ev.is_action_pressed("ui_right"):
@@ -384,7 +388,6 @@ func _rebuild_rows(rows: Array) -> void:
 		nm.add_theme_constant_override("outline_size", 0)
 		nm.add_theme_constant_override("shadow_outline_size", 0)
 		nm.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
-		nm.add_theme_font_override("font", Inst.strong())
 		nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		nm.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		nm.clip_text = true
@@ -506,7 +509,7 @@ func _style_row(b: Button, it: Dictionary) -> void:
 		pips.set_counts(int(it.get("lv", 0)), mx)
 		pips.queue_redraw()
 	# Price tag: orange when you can pay, dim red when short, grey LOCKED / DONE.
-	var tsig: String = "%s|%s|%s" % [st, JSON.stringify(it.get("price", {})), str(on)]
+	var tsig: String = "%s|%s|%s|%s|%d" % [st, JSON.stringify(it.get("price", {})), str(on), str(it.get("requires", "")) if locked else "", int(b.size.x / 16.0) if locked else 0]  # a locked row's reason depends on the row's width
 	if str(tag.get_meta("sig", "")) != tsig:
 		tag.set_meta("sig", tsig)
 		for c: Node in tl.get_children():
@@ -522,10 +525,18 @@ func _style_row(b: Button, it: Dictionary) -> void:
 				var why: String = str(it.get("requires", ""))
 				if why != "":
 					var wl: Label = _tag_label(why, fg)
-					wl.clip_text = true
-					wl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-					wl.custom_minimum_size.x = minf(wl.get_theme_font("font").get_string_size(why, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x + 4.0, 230.0)
-					tl.add_child(wl)
+					# The reason shows whole or not at all (never cut, never squeezing the name): on a
+					# narrow list or in a long language the lock alone stays, and the detail pane has
+					# the sentence.
+					var f: Font = wl.get_theme_font("font")
+					var want: float = f.get_string_size(why, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x + 6.0
+					var name_w: float = nm.get_theme_font("font").get_string_size(str(it.get("name", "")), HORIZONTAL_ALIGNMENT_LEFT, -1, NAME_PX).x
+					var room: float = (b.size.x if b.size.x > 1.0 else _list.size.x) - name_w - 165.0
+					if want <= room:
+						wl.custom_minimum_size.x = want
+						tl.add_child(wl)
+					else:
+						wl.free()
 			"done":
 				tl.add_child(_tag_label(tr("DONE"), fg))
 			"busy":
