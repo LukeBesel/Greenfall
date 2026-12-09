@@ -680,8 +680,8 @@ msgid "Building it needs %s."
 msgstr "建てるには %s が必要です。"
 
 #: planet/sites/far_yard.gd:335
-msgid "Built: %s. It is this base's own."
-msgstr "完成：%s。この基地のものです。"
+msgid "Built: %s. It belongs to this base."
+msgstr ""
 
 #: planet/sites/hub_hop.gd:93
 msgid "{interact}  skip"
@@ -801,8 +801,8 @@ msgid "Home: %d%% clean"
 msgstr "ホーム：%d%% きれい"
 
 #: planet/sites/hub_purpose.gd:453
-msgid "Restored: %d%% clean"
-msgstr "復旧済み：%d%% きれい"
+msgid "Awake: %d%% clean"
+msgstr ""
 
 #: planet/sites/hub_purpose.gd:455
 msgid "New"
@@ -825,8 +825,8 @@ msgid "%s   BASES %d/%d"
 msgstr "%s   基地 %d/%d"
 
 #: planet/sites/hub_purpose.gd:562
-msgid "Restored. Next: take the rocket to %s."
-msgstr "復旧完了。次はロケットで %s へ。"
+msgid "This base is awake. Next: fly to %s."
+msgstr ""
 
 #: planet/sites/hub_purpose.gd:566
 msgid "All %d bases stand. Build the drive at the rocket."
@@ -841,12 +841,12 @@ msgid "The rocket is in flight."
 msgstr "ロケットは飛行中。"
 
 #: planet/sites/orbit_sites.gd:181
-msgid "Bases restored: %d of %d"
-msgstr "復旧した基地：%d / %d"
+msgid "Bases awake: %d of %d"
+msgstr ""
 
 #: planet/sites/orbit_sites.gd:219
-msgid "E   Rocket: choose a destination"
-msgstr "E   ロケット：行き先を選ぶ"
+msgid "E   Rocket: choose where to fly"
+msgstr ""
 
 #: planet/sites/orbit_sites.gd:259
 msgid "HOME"
@@ -12659,7 +12659,7 @@ msgstr "バス車庫"
 msgid "Last Bus"
 msgstr "最終バス"
 
-#: data/planets.json:verdance.hubs[bus_depot].desc
+#: data/planets.json:verdance.hubs[bus_depot].desc data/planets.json:verdance.hubs[tank_hill].desc
 msgid "An old base off the route. Wake it for parts."
 msgstr "ルートから外れた古い基地。起こすとパーツがもらえる。"
 
@@ -12682,10 +12682,6 @@ msgstr "タンクの丘"
 #: data/planets.json:verdance.hubs[tank_hill].landmark.name
 msgid "Hill Tank"
 msgstr "丘のタンク"
-
-#: data/planets.json:verdance.hubs[tank_hill].desc
-msgid "An old base off the route. Wake it for Parts."
-msgstr "ルートから外れた古い基地。起こすとパーツがもらえる。"
 
 #: data/planets.json:verdance.hubs[lake_light].name
 msgid "Lake Light"
@@ -16895,6 +16891,24 @@ msgstr "あのガントリーは、お金が尽きたとき採掘船団をスク
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いている。帳簿は閉じたわ、{name}。私たちで収支を合わせた。"
+
+#~ msgid "Built: %s. It is this base's own."
+#~ msgstr "完成：%s。この基地のものです。"
+
+#~ msgid "Restored: %d%% clean"
+#~ msgstr "復旧済み：%d%% きれい"
+
+#~ msgid "Restored. Next: take the rocket to %s."
+#~ msgstr "復旧完了。次はロケットで %s へ。"
+
+#~ msgid "Bases restored: %d of %d"
+#~ msgstr "復旧した基地：%d / %d"
+
+#~ msgid "E   Rocket: choose a destination"
+#~ msgstr "E   ロケット：行き先を選ぶ"
+
+#~ msgid "An old base off the route. Wake it for Parts."
+#~ msgstr "ルートから外れた古い基地。起こすとパーツがもらえる。"
 
 #~ msgid "The Cradle is home. Verdance is yours to keep cleaning for as long as you like."
 #~ msgstr "Cradle号が帰還した。好きなだけ Verdance の掃除を続けよう。"

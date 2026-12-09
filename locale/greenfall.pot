@@ -679,7 +679,7 @@ msgid "Building it needs %s."
 msgstr ""
 
 #: planet/sites/far_yard.gd:335
-msgid "Built: %s. It is this base's own."
+msgid "Built: %s. It belongs to this base."
 msgstr ""
 
 #: planet/sites/hub_hop.gd:93
@@ -801,7 +801,7 @@ msgid "Home: %d%% clean"
 msgstr ""
 
 #: planet/sites/hub_purpose.gd:453
-msgid "Restored: %d%% clean"
+msgid "Awake: %d%% clean"
 msgstr ""
 
 #: planet/sites/hub_purpose.gd:455
@@ -825,7 +825,7 @@ msgid "%s   BASES %d/%d"
 msgstr ""
 
 #: planet/sites/hub_purpose.gd:562
-msgid "Restored. Next: take the rocket to %s."
+msgid "This base is awake. Next: fly to %s."
 msgstr ""
 
 #: planet/sites/hub_purpose.gd:566
@@ -841,11 +841,11 @@ msgid "The rocket is in flight."
 msgstr ""
 
 #: planet/sites/orbit_sites.gd:181
-msgid "Bases restored: %d of %d"
+msgid "Bases awake: %d of %d"
 msgstr ""
 
 #: planet/sites/orbit_sites.gd:219
-msgid "E   Rocket: choose a destination"
+msgid "E   Rocket: choose where to fly"
 msgstr ""
 
 #: planet/sites/orbit_sites.gd:259
@@ -12498,7 +12498,7 @@ msgstr ""
 msgid "Last Bus"
 msgstr ""
 
-#: data/planets.json:verdance.hubs[bus_depot].desc
+#: data/planets.json:verdance.hubs[bus_depot].desc data/planets.json:verdance.hubs[tank_hill].desc
 msgid "An old base off the route. Wake it for parts."
 msgstr ""
 
@@ -12520,10 +12520,6 @@ msgstr ""
 
 #: data/planets.json:verdance.hubs[tank_hill].landmark.name
 msgid "Hill Tank"
-msgstr ""
-
-#: data/planets.json:verdance.hubs[tank_hill].desc
-msgid "An old base off the route. Wake it for Parts."
 msgstr ""
 
 #: data/planets.json:verdance.hubs[lake_light].name

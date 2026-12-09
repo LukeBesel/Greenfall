@@ -680,8 +680,8 @@ msgid "Building it needs %s."
 msgstr "Para construir, faltam %s."
 
 #: planet/sites/far_yard.gd:335
-msgid "Built: %s. It is this base's own."
-msgstr "Construído: %s. É desta base."
+msgid "Built: %s. It belongs to this base."
+msgstr ""
 
 #: planet/sites/hub_hop.gd:93
 msgid "{interact}  skip"
@@ -802,8 +802,8 @@ msgid "Home: %d%% clean"
 msgstr "Casa: %d%% limpo"
 
 #: planet/sites/hub_purpose.gd:453
-msgid "Restored: %d%% clean"
-msgstr "Restaurado: %d%% limpo"
+msgid "Awake: %d%% clean"
+msgstr ""
 
 #: planet/sites/hub_purpose.gd:455
 msgid "New"
@@ -826,8 +826,8 @@ msgid "%s   BASES %d/%d"
 msgstr "%s   BASES %d/%d"
 
 #: planet/sites/hub_purpose.gd:562
-msgid "Restored. Next: take the rocket to %s."
-msgstr "Restaurado. A seguir: pegue o foguete para %s."
+msgid "This base is awake. Next: fly to %s."
+msgstr ""
 
 #: planet/sites/hub_purpose.gd:566
 msgid "All %d bases stand. Build the drive at the rocket."
@@ -842,12 +842,12 @@ msgid "The rocket is in flight."
 msgstr "O foguete está voando."
 
 #: planet/sites/orbit_sites.gd:181
-msgid "Bases restored: %d of %d"
-msgstr "Bases restauradas: %d de %d"
+msgid "Bases awake: %d of %d"
+msgstr ""
 
 #: planet/sites/orbit_sites.gd:219
-msgid "E   Rocket: choose a destination"
-msgstr "E   Foguete: escolha um destino"
+msgid "E   Rocket: choose where to fly"
+msgstr ""
 
 #: planet/sites/orbit_sites.gd:259
 msgid "HOME"
@@ -12676,7 +12676,7 @@ msgstr "Garagem de ônibus"
 msgid "Last Bus"
 msgstr "Último ônibus"
 
-#: data/planets.json:verdance.hubs[bus_depot].desc
+#: data/planets.json:verdance.hubs[bus_depot].desc data/planets.json:verdance.hubs[tank_hill].desc
 msgid "An old base off the route. Wake it for parts."
 msgstr "Uma base antiga fora da rota. Acorde-a para ganhar peças."
 
@@ -12699,10 +12699,6 @@ msgstr "Morro do Tanque"
 #: data/planets.json:verdance.hubs[tank_hill].landmark.name
 msgid "Hill Tank"
 msgstr "Tanque do morro"
-
-#: data/planets.json:verdance.hubs[tank_hill].desc
-msgid "An old base off the route. Wake it for Parts."
-msgstr "Uma velha base fora da rota. Acorde-a e ganhe Peças."
 
 #: data/planets.json:verdance.hubs[lake_light].name
 msgid "Lake Light"
@@ -16912,6 +16908,24 @@ msgstr "Aquele pórtico sucateou a frota de mineração quando o dinheiro acabou
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Um mundo de ferrugem, verde. Os velhos guindastes têm flores aos pés. As contas estão fechadas, {name}. Nós as equilibramos."
+
+#~ msgid "Built: %s. It is this base's own."
+#~ msgstr "Construído: %s. É desta base."
+
+#~ msgid "Restored: %d%% clean"
+#~ msgstr "Restaurado: %d%% limpo"
+
+#~ msgid "Restored. Next: take the rocket to %s."
+#~ msgstr "Restaurado. A seguir: pegue o foguete para %s."
+
+#~ msgid "Bases restored: %d of %d"
+#~ msgstr "Bases restauradas: %d de %d"
+
+#~ msgid "E   Rocket: choose a destination"
+#~ msgstr "E   Foguete: escolha um destino"
+
+#~ msgid "An old base off the route. Wake it for Parts."
+#~ msgstr "Uma velha base fora da rota. Acorde-a e ganhe Peças."
 
 #~ msgid "The Cradle is home. Verdance is yours to keep cleaning for as long as you like."
 #~ msgstr "A Cradle está em casa. Continue limpando Verdance pelo tempo que quiser."

@@ -677,8 +677,8 @@ msgid "Building it needs %s."
 msgstr "[Bûîļðîñĝ îţ ñééðš %s. ~~~~]"
 
 #: planet/sites/far_yard.gd:335
-msgid "Built: %s. It is this base's own."
-msgstr "[Bûîļţ: %s. Îţ îš ţĥîš bàšé'š ôŵñ. ~~~~~~~~~]"
+msgid "Built: %s. It belongs to this base."
+msgstr "[Bûîļţ: %s. Îţ béļôñĝš ţô ţĥîš bàšé. ~~~~~~~~~]"
 
 #: planet/sites/hub_hop.gd:93
 msgid "{interact}  skip"
@@ -799,8 +799,8 @@ msgid "Home: %d%% clean"
 msgstr "[Ĥômé: %d%% çļéàñ ~~~]"
 
 #: planet/sites/hub_purpose.gd:453
-msgid "Restored: %d%% clean"
-msgstr "[Ŕéšţôŕéð: %d%% çļéàñ ~~~~]"
+msgid "Awake: %d%% clean"
+msgstr "[Àŵàķé: %d%% çļéàñ ~~~]"
 
 #: planet/sites/hub_purpose.gd:455
 msgid "New"
@@ -823,8 +823,8 @@ msgid "%s   BASES %d/%d"
 msgstr "[%s   BÀŠÉŠ %d/%d ~~~]"
 
 #: planet/sites/hub_purpose.gd:562
-msgid "Restored. Next: take the rocket to %s."
-msgstr "[Ŕéšţôŕéð. Ñéxţ: ţàķé ţĥé ŕôçķéţ ţô %s. ~~~~~~~~~~]"
+msgid "This base is awake. Next: fly to %s."
+msgstr "[Ţĥîš bàšé îš àŵàķé. Ñéxţ: ƒļý ţô %s. ~~~~~~~~~~]"
 
 #: planet/sites/hub_purpose.gd:566
 msgid "All %d bases stand. Build the drive at the rocket."
@@ -839,12 +839,12 @@ msgid "The rocket is in flight."
 msgstr "[Ţĥé ŕôçķéţ îš îñ ƒļîĝĥţ. ~~~~~]"
 
 #: planet/sites/orbit_sites.gd:181
-msgid "Bases restored: %d of %d"
-msgstr "[Bàšéš ŕéšţôŕéð: %d ôƒ %d ~~~~~]"
+msgid "Bases awake: %d of %d"
+msgstr "[Bàšéš àŵàķé: %d ôƒ %d ~~~~]"
 
 #: planet/sites/orbit_sites.gd:219
-msgid "E   Rocket: choose a destination"
-msgstr "E   [Ŕôçķéţ: çĥôôšé à ðéšţîñàţîôñ ~~~~~~~]"
+msgid "E   Rocket: choose where to fly"
+msgstr "E   [Ŕôçķéţ: çĥôôšé ŵĥéŕé ţô ƒļý ~~~~~~]"
 
 #: planet/sites/orbit_sites.gd:259
 msgid "HOME"
@@ -12673,7 +12673,7 @@ msgstr "[Bûš Ðéþôţ ~]"
 msgid "Last Bus"
 msgstr "[Ļàšţ Bûš ~]"
 
-#: data/planets.json:verdance.hubs[bus_depot].desc
+#: data/planets.json:verdance.hubs[bus_depot].desc data/planets.json:verdance.hubs[tank_hill].desc
 msgid "An old base off the route. Wake it for parts."
 msgstr "[Àñ ôļð bàšé ôƒƒ ţĥé ŕôûţé. Ŵàķé îţ ƒôŕ þàŕţš. ~~~~~~~~~~~~~]"
 
@@ -12696,10 +12696,6 @@ msgstr "[Ţàñķ Ĥîļļ ~]"
 #: data/planets.json:verdance.hubs[tank_hill].landmark.name
 msgid "Hill Tank"
 msgstr "[Ĥîļļ Ţàñķ ~]"
-
-#: data/planets.json:verdance.hubs[tank_hill].desc
-msgid "An old base off the route. Wake it for Parts."
-msgstr "[Àñ ôļð bàšé ôƒƒ ţĥé ŕôûţé. Ŵàķé îţ ƒôŕ Þàŕţš. ~~~~~~~~~~~~~]"
 
 #: data/planets.json:verdance.hubs[lake_light].name
 msgid "Lake Light"

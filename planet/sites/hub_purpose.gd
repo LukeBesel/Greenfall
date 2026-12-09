@@ -450,7 +450,7 @@ func status_text(i: int) -> String:
 	if HubPlan.is_home(planet, i):
 		return tr("Home: %d%% clean") % int(sm.region_clean(i) * 100.0)
 	if HubPlan.woken(i):
-		return tr("Restored: %d%% clean") % int(sm.region_clean(i) * 100.0)
+		return tr("Awake: %d%% clean") % int(sm.region_clean(i) * 100.0)
 	if not HubPlan.seen(i):
 		return tr("New")
 	var d: Dictionary = current_step(i)
@@ -559,7 +559,7 @@ func _refresh() -> void:
 				# "take the rocket to X" sent the player to a Fly button that is off
 				body = limit_text()
 			elif nx >= 0 and HubPlan.is_main(planet, nx):
-				body = tr("Restored. Next: take the rocket to %s.") % HubPlan.hub_name(planet, nx)
+				body = tr("This base is awake. Next: fly to %s.") % HubPlan.hub_name(planet, nx)
 			elif HubPlan.is_main(planet, site) and HubPlan.restored_main(planet) >= HubPlan.main_total(planet):
 				# [v9c] The drive is built from this rocket's list (E, Other planets); "fly home" sent
 				# the player away from the rocket the card's beam stands on.

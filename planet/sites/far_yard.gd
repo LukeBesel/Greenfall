@@ -332,7 +332,7 @@ func build(i: int, id: String, free: bool = false) -> bool:
 	Audio.play_turn("chime", 1.0, -4.0)  # [sound] takes its turn with the stingers
 	GameState.inc_stat("far_builds")
 	_block(i)
-	EventBus.toast.emit(tr("Built: %s. It is this base's own.") % FarYard.title(id), "info")
+	EventBus.toast.emit(tr("Built: %s. It belongs to this base.") % FarYard.title(id), "info")
 	print("[faryard] base %d: built %s" % [i, id])
 	built.emit(i, id)
 	return true
