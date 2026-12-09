@@ -147,16 +147,14 @@ lets speak deleted; curiosity toasts without the winking last sentence (`docs/qa
 names outside goal data (fleet, hub, survey, hopper, junk in the Codex, designs, settings, fabricator). Stage 4 (asked by G7): one
 verb for paying (buy an upgrade, build what stands), Bot Bay labels ("N ROBOTS · ROOM FOR N AT THIS BASE", You have, Working here,
 Model), and `tools/extract_strings.py` now reads `_tr()`: about 30 workbench, Bot Bay and Locker labels had never been translated.
-Next: far-base and frontier lines once G1's branch is merged (same lines), the Codex and song text, robot status words (two sets,
-with G11), "Bale stations" (a third meaning of station), Lv / level / Mk, and older translations that still use the second word.
-### Track G12 guidance (branch `game/guide`, 8 Dec)
-Findings, frames and what is left: `docs/qa/GUIDANCE.md`. Done: only one beam draws and it fades between places
-(`story/waypoint.gd`), the trail runs only for a new place or when Lumi stands still, the checklist's amber marker stays off
-places the beam marks, the goal card's mark is amber; the clarity log writes `FAULT(kind)` lines for the guide and
-`--clarity-strict` exits 1 (`tools/check_guide.sh`, in `tools/check_exit.sh`; `tests/test_guide.gd`). Open, for other tracks: the
-first CD's gold ray beside the bench at step 1, the beam's look by day and the violet / cyan marks, the bale line and beam on
-every bale, "Build a Haul Bug" before its plans exist, two cards and extra beams at a far base, eight message bursts in an hour.
-## Track G11 robots, 8 Dec (branch `game/robots`)
+Stages 5 to 7 (9 Dec, on wt/batch5): second names in text that came with the other tracks; goal data (objectives, goals,
+reasons, research, request templates, achievements) in the glossary and WREN's voice, wording only (`docs/qa/words/stage6.txt`);
+the fabricator's status lines translated; the toast after the ending film. Kept as they were because tests hold them on the
+owner's word: WREN's crash message, "Verdance" in her briefing, card reasons under 60 characters. `tools/l10n_union.py` resolves
+a `.po` merge conflict keeping both sides.
+Next: far-base and frontier WREN lines, the Codex and song text, robot status words (two sets, with G11), "Bale stations",
+Lv / level / Mk, the one-planet texts once G1/G2 say what replaces them, Japanese きみ / あなた (for a reviewer), and older
+translations that still use the second word.
 
 Stage 1. Soak command: `godot --headless --path . -- --fresh --orbit --autoplay --soak --bale-watch --crew-debug --time-scale=8
 --save-dir=NAME --quit-after=1500` (about 100 bot minutes in 25 wall minutes on a quiet box; read the `[bales]`, `[soak] WARN`,
@@ -236,9 +234,34 @@ art direction's palette. Next: junk heaps and clusters, kit plastics, forecourts
   "need N" said once. Hotbar: the level bar shows when XP comes in; the chest bar has a chest mark.
 - **One planet:** while the next planet is closed the pause menu has no Garden Mode / Ark Bridge / Solar system and the Codex
   lists no closed-planet exhibits.
+- **Stage 2 (9 Dec, on batch 5):** HUD, title, pause, settings and profiles went back to their own tracks (hud, menus); this
+  track keeps the workbench / Bot Bay list, Locker, Codex, Glim, documents, photo panel, the rocket list and map cards (now in
+  the look), the system screen and the end card. A picture of the thing you buy: `tools/item_pictures.gd` renders the real models
+  once into `ui/pictures/`, `ui/item_picture.gd` maps a row to its picture. The message bar hides under screens that pause the
+  game. System screen in one-planet mode: Verdance large, what is left to do. End card (old saves only): a still of the ending
+  film's home shot with the title on a plate. Board: `docs/qa/screens/stage2_board.jpg`.
+- **Open:** the still on the end card is from a fresh game (the town in it is not green); the title with three profiles at
+  scale 1.5 pushes QUIT off the screen (menus track); goals list and Profiles pages are not on the sheets; item pictures for
+  Lumi's single upgrades all show Lumi. Nothing here was seen on a real Mac GPU.
 - **Open:** a real picture of the thing you buy (workbench, Bot Bay, Locker); the end card and the system map card in the new
   look; the rocket list and the map cards are other tracks' files (still teal); the Bot Bay's own screen, the goals list and
   the title's Profiles pages are not on the contact sheets yet. Nothing here was seen on a real Mac GPU.
+### Track G4 playtest (branch `game/playtest`, 8 Dec), stage 1
+- **Play-tester's list:** `docs/PLAYTEST_CRITIC.md` (boards `docs/qa/g4_critic_board.jpg`, `docs/qa/g4_pad_board.jpg`): a
+  105-bot-minute soak with the clarity log from New Game to the Mk V drive (0 script errors, no stuck spot; the story ends at
+  102.6 bot minutes), the rendered home walk and the pad walks' frames, looked at. No blocker. Worst: 8.9 bot minutes of one
+  bale loop before the first robot; the release ends in a toast; the map says "0% CLEAN" at the step that should reward ten
+  hexes; workbench / Bot Bay text over the busy world; three texts on one spot at the workbench; "While you were away".
+- **Controller:** three walks with joypad events only, all in tools/check_exit.sh, each failing on any key or mouse event and
+  on a key or mouse name in any text on screen: `--walk-pad` (film to the first robot, Quit and Continue twice),
+  `--walk-pad --walk-pad-screens` (Locker, a rocket flight), `--menu --walk-pad-title` (title and profiles).
+  Fixed: "Mouse sensitivity" on a pad (one "Look speed" row), key tags in the pause list and key list, the D-pad cap, A on the
+  rocket's Fly (the travel track's four lines), the Locker's preview hint.
+- **Save fault found by the full run and fixed:** a Bot Bay bought at a far base was forgotten at the next save
+  (`GameState.orbit.bot_bays` was not among the keys `persist_save` keeps); it made `walk_travel` fail whenever an autosave fell
+  right after the build. `tests/test_g4_save.gd`.
+- **Open (next stage):** the film and the travel frames looked at; photo mode, the radio, the Glim panel and the far bases on
+  a controller; Rename on a pad; D-pad down opens the Command view by accident; nothing was tried on a real controller.
 
 ## Hand-off, 26 Nov 2026 (the owner's usage ran out; all helpers stopped)
 

@@ -308,6 +308,26 @@ job_planet_music() {
 	fi
 }
 
+job_walk_pad() {
+	# [g4pad] The whole opening on a controller alone (tools/walk_pad.gd): the film's A / B, the key
+	# strip's buttons, stick and bumpers, the bench and Bot Bay by D-pad and A, Start and Settings, the
+	# map, Quit and Continue from the title twice. Any key or mouse event fails it, and so does a key
+	# name on screen ("Mouse sensitivity", "[P]").
+	run walk_pad -- --fresh --orbit --intro --walk-pad --save-dir=check_exit_pad_$$
+}
+
+job_walk_pad_screens() {
+	# [g4pad] The Locker (D-pad over its choices, A, B) and the rocket (A at the rocket, A on Fly, the
+	# flight, the new base) on a controller alone.
+	run walk_pad_screens -- --fresh --orbit --no-intro --rocket --locker --walk-pad --walk-pad-screens --save-dir=check_exit_pads_$$
+}
+
+job_walk_pad_title() {
+	# [g4pad] The title on a controller alone: PLAY, the profile buttons, Settings, the Profiles page
+	# with Delete behind its question and the Rename box a pad can leave.
+	run walk_pad_title -- --menu --walk-pad-title --save-dir=check_exit_padt_$$
+}
+
 job_guide() {
 	# [guide] Owner (8 Dec): "It should guide you easily through the game". A new game played for a quarter
 	# of an hour and its save loaded, with the clarity log's guide checks on: always a card and something
