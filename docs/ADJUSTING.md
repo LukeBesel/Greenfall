@@ -295,6 +295,11 @@ looking at rendered bursts. The target is the owner's "calm, weighty, precise cl
 | Boost | 18.4 m/s (x4), stops over 7.6 m | the same speed, stops over 8.5 m | `boost_mult`, `boost_ramp` |
 | Scoop walk | 55% of the walk | the same | `scoop_walk` |
 
+With the scoop running (9 Dec): `scoop_walk` (0.55) is his pace with nothing in reach, `scoop_work` (0.3) while takes are
+coming (till 0.2 s after the last), `scoop_crawl` (0.07) while trash lies within a metre of the scoop's mouth. They exist so a
+walk with the scoop held does not outrun the scoop; raise `scoop_crawl` and he starts walking over pieces again
+(`--feel=sweep --feel-baler --feel-sweep-walk --feel-left` lists what is left). Income per second is not changed by them.
+
 `ease_rate` 0 gives the old plain ramps back. Raise `ease_rate` for a crisper stop, lower it for more glide (under about 7 he
 starts to feel like he is on ice: the stop passes 0.8 m).
 

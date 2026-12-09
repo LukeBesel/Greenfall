@@ -40,6 +40,21 @@ State on 8 Dec, 02:30 UTC:
 
 Track A4 (light, sky, water, regrowth; branch `art/light`): state, numbers and open items in `docs/art/LIGHT.md`.
 
+### Track G9 feel, stage 2, 9 Dec (on main ed7c4f8a; full suite green on d3656980: GUT 1608, 33 exit jobs)
+- **The lake, proved:** `--feel=shore` (tools/feel_probe.gd): every shore point of the start town x 12 headings (1596 pushes),
+  102 boost run-ups, 33 wanders along the edge: 0 ticks in the water, 0 dead pushes. A reduced sweep is exit job `shore`.
+- **A scoop walk leaves a clean lane:** Lumi works at `move.scoop_work` while takes are coming and creeps (`move.scoop_crawl`)
+  while trash lies within a metre of the scoop's mouth. Same takes a second, bite, chest and values. Of a 30 m lane a walk with
+  the scoop held left 20 of 32 pieces behind (64% of the volume), now 1 of 33 (5%) (`--feel=sweep --feel-baler --feel-sweep-walk
+  --feel-left`).
+- **Aim:** standing with the scoop on, he turns with what the player turns the view by hand (mouse, trackpad, right stick).
+- **Looked at, not there yet:** rendered the pass and looked back along it: the lane is clear of pieces but does not read as a
+  path. The lane is 1.4 m wide in a field of 0.7 pieces per m2, the ground itself does not change (the effects track's trail
+  mask is not on main), and the starter chest (12) is full after 5.7 m of lane. Options sent to the main session (wider swath
+  at the same volume per second; a bigger chest at equal income); nothing in pace data was changed.
+- **Open:** the first-frame proposal from the bases track (start spot, heading, first camera: the film's `end_spot` /
+  `end_face` in data/intro_shots.json decide it today).
+
 ### Track G9 feel (branch `game/feel`), stage 1, 8 Dec
 Measured, then tuned; table and knobs in docs/ADJUSTING.md "How he starts, stops and turns, and what the camera does".
 - Done: a little mass in Lumi's start, stop and turn (`data/patch.json` `move`); the camera no longer pops (9 -> 0 in the start
