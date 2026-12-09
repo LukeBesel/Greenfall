@@ -152,12 +152,15 @@ void fragment() {
 	// Where the wear gathers: convex edges, joints, the top (up-facing) and broad patches.
 	float up = smoothstep(0.35, 0.95, onrm.y);
 	float patch_ = smoothstep(0.42, 0.7, big);
-	float dens = clamp(edge * edge_wear * 1.5 + joint * 0.7 + up * 0.2 + patch_ * 0.3, 0.0, 1.0);
+	// [a1] Low down on each part (the hem of the helmet, the skirt of the torso) takes the knocks and
+	// the splash from the ground: more chips and more dirt there, fewer on the open upper panels.
+	float low = 1.0 - smoothstep(0.02, 0.3, opos.y);
+	float dens = clamp(edge * edge_wear * 1.6 + joint * 0.7 + up * 0.1 + patch_ * 0.14 + low * 0.3, 0.0, 1.0);
 	// Ragged dark chips (concept: 1-2.5 cm, warm dark brown, clustered in patches with clean
 	// stretches between), small specks, a few big flakes on edges, and diagonal smear scuffs.
 	vec3 wp = opos + (vec3(n3(opos * 60.0), n3(opos * 60.0 + 7.0), n3(opos * 60.0 + 13.0)) - 0.5) * 0.009;
 	float cluster = smoothstep(0.42, 0.66, fbm3(opos * 3.2 + seed * 0.7 + 50.0));
-	float dc = clamp(dens * 0.75 + cluster * 0.65, 0.0, 1.0);
+	float dc = clamp(dens * 0.85 + cluster * 0.38, 0.0, 1.0);
 	float r1 = 0.1 + 0.26 * dc;
 	vec2 c1 = cell(wp * 48.0 + seed);
 	float on1 = step(c1.y, 0.0015 + 0.2 * dc * dc);
@@ -224,7 +227,7 @@ void fragment() {
 	// [a1] Dirt that gathers: on down-facing skin, and washed down the face below a seam or recess.
 	float under = smoothstep(0.05, -0.75, onrm.y);
 	float wash = smoothstep(0.25, 0.75, cav + (1.0 - ao) * 0.6) * smoothstep(0.3, 0.75, n3(vec3(opos.x * 26.0, opos.y * 2.2, opos.z * 26.0) + seed + 5.0));
-	g = max(g, (under * 0.5 + wash * 0.45 + smoothstep(0.08, 0.5, cav_soft) * mix(0.35, 0.8, big)) * stain);
+	g = max(g, (under * 0.5 + wash * 0.45 + smoothstep(0.08, 0.5, cav_soft) * mix(0.35, 0.8, big) + low * mix(0.15, 0.5, big)) * stain);
 	g *= grime;
 	alb = mix(alb, alb * vec3(0.5, 0.4, 0.3), g);
 	rough = mix(rough, 0.85, g * 0.8);
