@@ -528,6 +528,11 @@ func _cam_walk() -> void:
 		pts.append(Vector2(float(c[0]), float(c[1])))
 	var cam: SphereCam = so.cam
 	_put(pts[0].x, pts[0].y, pts[1])
+	if DevHooks.has("feel-baler"):  # [g9] a scoop pass that goes on: the chest is pressed when full
+		GameState.upgrades["baler"] = 1
+	if DevHooks.has("feel-old-scoop"):  # [g9] the pace before the work / crawl speeds, for a before picture
+		lumi.scoop_work = lumi.scoop_walk
+		lumi.scoop_crawl = lumi.scoop_walk
 	await get_tree().physics_frame
 	for k: int in range(1, pts.size()):
 		var goal: Vector3 = _pos_at(pts[k].x, pts[k].y)
@@ -539,7 +544,7 @@ func _cam_walk() -> void:
 		var last_arm: float = float(cam.get("_arm"))
 		var last_pos: Vector3 = cam.camera.global_position
 		var cam_jump: float = 0.0
-		while lumi.global_position.distance_to(goal) > 1.2 and t < 40.0:
+		while lumi.global_position.distance_to(goal) > 1.2 and t < DevHooks.get_f("feel-leg-s", 40.0):
 			await get_tree().process_frame
 			var dt: float = get_process_delta_time()
 			t += dt
@@ -547,6 +552,8 @@ func _cam_walk() -> void:
 			inp.stick = (to - lumi.up() * to.dot(lumi.up())).normalized()
 			inp.boost = DevHooks.has("feel-boost")
 			inp.scoop = DevHooks.has("feel-scoop")  # [g9] a pass with the scoop held: the path it leaves
+			if inp.scoop and Pace.baler_unlocked() and not lumi.compartment.can_accept(lumi.capacity()) and float(lumi.get("_cubing")) <= 0.0:
+				inp.cube = true
 			# A player keeps the camera roughly behind the walk.
 			var head: Vector3 = SphereMath.tangent_dir(inp.stick, cam.frame.y, -cam.frame.z)
 			cam.add_yaw(clampf((-cam.frame.z).signed_angle_to(head, cam.frame.y), -1.0, 1.0) * minf(1.0, 2.5 * dt))
@@ -1563,6 +1570,8 @@ func _sweep() -> void:
 			if field.piece_alive[pid] == 1:
 				behind_n += 1
 				behind_v += field.piece_vol[pid]
+				if DevHooks.has("feel-left"):
+					print("[sweep] left behind: %.1f m along, %+.2f m aside, %.2f of %.2f left, size class %d" % [z, (field.piece_pos[pid] - o).dot(right), field.piece_vol[pid], float(lane[pid]), field.piece_size[pid]])
 		if field.piece_alive[pid] == 1:
 			left_n += 1
 			left_v += field.piece_vol[pid]

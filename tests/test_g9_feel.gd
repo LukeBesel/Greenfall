@@ -470,6 +470,7 @@ func test_zoom_out_is_not_held_back() -> void:
 class View:
 	extends Node3D
 	var frame := Basis()
+	var look_yaw: float = 0.0
 
 
 func _real_lumi() -> Array:
@@ -507,3 +508,46 @@ func test_scoop_slows_him_more_while_it_works() -> void:
 	for k: int in int(Engine.physics_ticks_per_second * 1.0):
 		await get_tree().physics_frame
 	assert_almost_eq(lumi.sphere_motor.hv.length(), walk * lumi.scoop_walk, 0.05, "and picks his pace up again a moment after the last take")
+
+
+func _heading(lumi: Patch) -> float:
+	return rad_to_deg(Vector3.FORWARD.signed_angle_to(lumi.forward(), Vector3.UP))
+
+
+# Standing with the scoop running, turning the view by hand turns him with it; steadily, not in a snap.
+func test_scoop_turns_with_the_view_while_standing() -> void:
+	var rig: Array = await _real_lumi()
+	var lumi: Patch = rig[0]
+	var inp: FeelProbe.FeelInput = rig[1]
+	var view: View = rig[2]
+	inp.scoop = true
+	view.look_yaw = deg_to_rad(60.0)  # one quick sweep of the mouse to the left
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	assert_lt(absf(_heading(lumi)), 30.0, "not all at once (%.0f degrees after two ticks)" % _heading(lumi))
+	for k: int in int(Engine.physics_ticks_per_second * 0.5):
+		await get_tree().physics_frame
+	assert_almost_eq(_heading(lumi), 60.0, 1.5, "he has turned the 60 degrees the view turned")
+	assert_lt(lumi.global_position.distance_to(Vector3.UP * (R + lumi.sphere_motor.ride_height)), 0.05, "and has not left his spot")
+
+
+# Not without the scoop, and not while he walks: then his feet decide where he faces.
+func test_view_does_not_turn_him_otherwise() -> void:
+	var rig: Array = await _real_lumi()
+	var lumi: Patch = rig[0]
+	var inp: FeelProbe.FeelInput = rig[1]
+	var view: View = rig[2]
+	view.look_yaw = deg_to_rad(60.0)
+	for k: int in 30:
+		await get_tree().physics_frame
+	assert_almost_eq(_heading(lumi), 0.0, 0.5, "scoop off: he keeps facing where he did")
+	inp.scoop = true
+	inp.stick = Vector3(0, 0, -1)  # walking forward (camera frame)
+	for k: int in 30:
+		view.look_yaw = deg_to_rad(2.0)
+		await get_tree().physics_frame
+	assert_almost_eq(_heading(lumi), 0.0, 2.0, "walking with the scoop: he faces the way he walks")
+	inp.stick = Vector3.ZERO
+	for k: int in int(Engine.physics_ticks_per_second * 0.6):
+		await get_tree().physics_frame
+	assert_almost_eq(_heading(lumi), 0.0, 2.0, "and what the view turned while he walked is not made up afterwards")

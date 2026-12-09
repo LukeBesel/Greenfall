@@ -66,6 +66,11 @@ var scoop_walk: float = 0.55
 ## [g9] ... and the share he keeps while the scoop is taking trash in (till a moment after the last take).
 var scoop_work: float = 0.55
 var _scoop_busy: float = 0.0
+## [g9] ... and the share while trash lies within SCOOP_NEAR_M of the scoop's mouth (looked at ten times a second).
+var scoop_crawl: float = 0.55
+const SCOOP_NEAR_M: float = 1.0
+var _scoop_near: bool = false
+var _scoop_look: float = 0.0
 var _hop_fx: Dictionary = {}  # [v11jump] data/patch.json "jump" (puff, dust and sound levels)
 var water: float = 0.0
 var _plant_t: float = 0.0
@@ -149,6 +154,7 @@ func apply_move_cfg(mv: Dictionary) -> void:
 	m.boost_ramp = float(mv.get("boost_ramp", m.boost_ramp))
 	scoop_walk = float(mv.get("scoop_walk", scoop_walk))
 	scoop_work = float(mv.get("scoop_work", scoop_walk))
+	scoop_crawl = float(mv.get("scoop_crawl", scoop_work))
 
 
 ## [v11jump] The hop's numbers (data/patch.json "jump") on the motor: height_m and rise_s give the
@@ -448,6 +454,18 @@ func _move(delta: float) -> void:
 	var scoop_k: float = 1.0
 	if input.scoop_held() and wish.length() > 0.1:
 		scoop_k = scoop_work if _scoop_busy > 0.0 else scoop_walk
+		# Trash right under the scoop's mouth (he is about to pass it): he creeps till it is in. In a
+		# thick patch the scoop_work pace alone still outran the scoop (12 of 33 pieces of a lane left).
+		_scoop_look -= delta
+		if _scoop_look <= 0.0:
+			_scoop_look = 0.1
+			_scoop_near = tool == Tool.SCOOP and world != null and world.get("field") != null and compartment.can_accept(capacity()) \
+				and Pace.find_scoop_target(world.field, scoop_origin(), forward(), SCOOP_NEAR_M, stat("scoop_width"), Pace.lift_class()) >= 0
+		if _scoop_near:
+			scoop_k = minf(scoop_k, scoop_crawl)
+	else:
+		_scoop_near = false
+		_scoop_look = 0.0
 	var speed: float = stat("move_speed") * scoop_k
 	# Wading: Patch can't swim yet. Shallow lake water slows him and splashes.
 	var here: int = world.field.hex_at_exact(global_position) if world and world.field else -1  # [v9a] as _water_at
@@ -475,6 +493,7 @@ func _move(delta: float) -> void:
 		jump = jump and sphere_motor.can_jump and not _use_takes_press()
 		sphere_motor.jump_hold = input.has_method("jump_held") and bool(input.call("jump_held"))
 		sphere_motor.step(self, wish, delta, boost, jump)
+		_aim_scoop(delta, wish)
 		_pocket_watch(delta, wish.length() > 0.3 or sphere_motor.jump_hold)
 	else:
 		var target: Vector3 = wish * speed
@@ -532,6 +551,32 @@ func _move(delta: float) -> void:
 			_distance_accum = 0.0
 	else:
 		_idle_time += delta
+
+
+## [g9] Standing with the scoop running, Lumi turns with the view: the player sweeps the beam over
+## the trash with the mouse, the trackpad or the right stick instead of shuffling his feet to aim.
+## Only what the player turns by hand counts (the view's own lazy follow does not), only while he
+## stands, and never faster than AIM_MAX rad/s (what is over waits, up to a half turn).
+const AIM_MAX: float = 5.0
+var _aim_left: float = 0.0
+
+
+func _aim_scoop(delta: float, wish: Vector3) -> void:
+	if sphere_cam == null or not "look_yaw" in sphere_cam:
+		return
+	var turned: float = float(sphere_cam.get("look_yaw"))
+	sphere_cam.set("look_yaw", 0.0)
+	var aiming: bool = tool == Tool.SCOOP and input.scoop_held() and wish.length() < 0.05 and _cubing <= 0.0 \
+		and sphere_motor.grounded and sphere_motor.hv.length() < 0.5 and not cine_hold and input.get("world_space") != true
+	if not aiming:
+		_aim_left = 0.0
+		return
+	_aim_left = clampf(_aim_left + turned, -PI, PI)
+	var step: float = clampf(_aim_left, -AIM_MAX * delta, AIM_MAX * delta)
+	if absf(step) < 1e-5:
+		return
+	_aim_left -= step
+	sphere_motor.face(self, forward().rotated(up(), step))
 
 
 ## The part of v along the ground (drops the local-up component).

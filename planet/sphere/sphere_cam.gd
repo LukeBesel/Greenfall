@@ -65,6 +65,9 @@ var _focus := Vector3.ZERO
 var _arm: float = 6.2
 var _mode_t: float = 0.0  # 0 follow .. 1 command
 var _look_pending := Vector2.ZERO
+## [g9] How far the player has turned the view by hand (mouse, trackpad, stick; radians, left is
+## positive) since Lumi last took it: standing with the scoop running he turns with it (player/patch.gd).
+var look_yaw: float = 0.0
 var _manual_t: float = 0.0
 var _last_up := Vector3.ZERO
 var _boost_fx: float = 0.0
@@ -414,12 +417,14 @@ func _update_camera(delta: float) -> void:
 		if _look_v.length_squared() < 1e-6:
 			_look_v = Vector2.ZERO
 		add_yaw(-_look_v.x * 2.6 * delta * ss)
+		look_yaw += -_look_v.x * 2.6 * delta * ss
 		pitch -= _look_v.y * 1.8 * delta * ss * inv
 	else:
 		_look_v = Vector2.ZERO
 	if _look_pending != Vector2.ZERO:
 		var take: Vector2 = _look_pending * clampf(delta * 18.0, 0.0, 1.0) if _setting("mouse_smoothing", false) else _look_pending
 		add_yaw(-take.x)
+		look_yaw += -take.x
 		pitch -= take.y
 		_look_pending -= take
 		if _look_pending.length_squared() < 1e-8:
