@@ -449,7 +449,10 @@ func _recount(hid: int) -> void:
 		planet.set_green(cell, PlanetData.State.GROWING)
 	elif planted > 0:
 		planet.set_green(cell, PlanetData.State.PLANTED)
-	if sparse and before != planet.state[cell]:  # [orbB] the globe's cells (far shell, planet %) follow
+	# [orbB] The globe's cells (far shell, planet %) follow. Not while clean ground greens by itself
+	# (owner item 117): there every clean cell gets plants, and its cell stays "clean" so the ground
+	# greens in stages by its hex level (plants/cell_verdure.gd) instead of jumping to the planted look.
+	if sparse and before != planet.state[cell] and not AutoGrow.on():
 		var so: Node = world.get("orbit")
 		if so:
 			(so.get("globe") as OrbitPlanet).cells.set_state(cell, planet.state[cell])

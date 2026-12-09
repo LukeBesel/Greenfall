@@ -107,9 +107,12 @@ static func cover(green: float, m: float) -> float:
 	return green * 1.5 - 0.05 - m
 
 
-## The green a cell grows to (0 for junk, water and hub ground).
+## The green a cell grows to (0 for junk, water and hub ground). Clean ground is state 1; the
+## states 2..4 (planted, growing, restored: an old planting save, a keeper's restored cells) are
+## clean ground with plants on it and green the same way. (They counted as 0: every cell lost its
+## green, its grass and its trees the moment its first plant came up.)
 static func target_of(state: int, level: int, flags: int) -> float:
-	if state != 1 or (flags & SphereCells.F_HUB) != 0:
+	if state < 1 or state > 4 or (flags & SphereCells.F_HUB) != 0:
 		return 0.0
 	return TARGET[clampi(maxi(level, 1), 1, 5)]
 
@@ -153,13 +156,14 @@ func _on_cleaned(hid: int, center: Vector3, _bonus: BigNum) -> void:
 func seed_all() -> int:
 	var st: PackedByteArray = cells.state
 	var n: int = 0
-	var i: int = st.find(1)
-	while i >= 0:
-		var g: int = int(target_of(1, cells.level[i], cells.flags[i]) * _dev_k * 255.0 + 0.5)
-		if g != cells.green[i]:
-			cells.set_green(i, g)
-			n += 1
-		i = st.find(1, i + 1)
+	for clean_state: int in [1, 2, 3, 4]:
+		var i: int = st.find(clean_state)
+		while i >= 0:
+			var g: int = int(target_of(clean_state, cells.level[i], cells.flags[i]) * _dev_k * 255.0 + 0.5)
+			if g != cells.green[i]:
+				cells.set_green(i, g)
+				n += 1
+			i = st.find(clean_state, i + 1)
 	return n
 
 
