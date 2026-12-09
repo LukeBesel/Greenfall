@@ -108,8 +108,8 @@ func build_in() -> void:
 	var tw2 := create_tween()
 	tw2.tween_interval(1.25)
 	tw2.tween_callback(func() -> void:
-		Audio.play("clunk", 0.9, -4.0)
-		Audio.play("servo", 0.7, -8.0)
+		Audio.play_machine("clunk", self, 0.9, -4.0)
+		Audio.play_machine("servo", self, 0.7, -8.0)
 		Vfx.burst("dust", hopper_pos() + Vector3(0, 0.2, 0), Color(0.7, 0.65, 0.6, 0.6), 1.5))
 
 
@@ -272,7 +272,7 @@ func _deliver(line: Line, c: JunkCube) -> bool:
 	var dir: Vector3 = line.dir_at(line.total)
 	if stations:
 		stations.release_cube(c, c.global_position + _gd(dir) * 0.15, _gd(dir * speed() + Vector3(0, -0.3, 0)))  # [orbD]
-	Audio.play("thud", 1.1, -12.0)
+	Audio.play_machine("thud", self, 1.1, -12.0)
 	return true
 
 
@@ -308,31 +308,6 @@ func _try_feed() -> void:
 	_turn_and_push(cube, line)
 
 
-## [g11] A Haul Bug's bale, straight off its back onto the turntable (SphereCrew._unload).
-## can_take: the turntable is free and the scale's belt has room at its start.
-func can_take() -> bool:
-	if _pending != null or _feed_t > 0.0 or not lines.has("depot"):
-		return false
-	return (lines["depot"] as Line).entry_free(float(stations.def("conveyor").get("gap", 0.75)) if stations else 0.75)
-
-
-## False (and nothing done) when the belt it would ride is backed up.
-func take_bale(cube: JunkCube) -> bool:
-	if _pending != null or _feed_t > 0.0:
-		return false
-	var dest: String = "depot"
-	if lines.has("recycler") and stations:
-		dest = stations.next_route()
-	var line: Line = lines.get(dest, lines["depot"])
-	if not line.entry_free(float(stations.def("conveyor").get("gap", 0.75)) if stations else 0.75):
-		if dest == "recycler":
-			stations.route_count -= 1
-		_feed_t = 0.3
-		return false
-	_turn_and_push(cube, line)
-	return true
-
-
 func _turn_and_push(cube: JunkCube, line: Line) -> void:
 	_pending = cube
 	cube.claimed = true
@@ -352,10 +327,10 @@ func _turn_and_push(cube: JunkCube, line: Line) -> void:
 		if is_instance_valid(cube):
 			var top: Vector3 = (start + center) * 0.5 + Vector3(0, 0.25, 0)
 			cube.global_position = _g(start.lerp(top, t).lerp(top.lerp(center, t), t))
-		, 0.0, 1.0, clampf(start.distance_to(center) * 0.11, 0.25, 0.8))  # [g11] a bale handed over from a Haul Bug's slot comes a few metres
+		, 0.0, 1.0, 0.25)
 	tw.tween_callback(func() -> void:
-		Audio.play("clunk", 1.1, -9.0)
-		Audio.play("servo", 0.9, -12.0))
+		Audio.play_machine("clunk", self, 1.1, -9.0)
+		Audio.play_machine("servo", self, 0.9, -12.0))
 	var yaw0: float = _turntable.rotation.y
 	var target: float = yaw0 + wrapf(yaw - yaw0, -PI, PI)
 	tw.tween_method(func(a: float) -> void:

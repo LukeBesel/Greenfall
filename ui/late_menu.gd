@@ -12,6 +12,7 @@ static func add_buttons(menu: Node, vb: Control, make: Callable) -> Array[Button
 		if d:
 			d.open_garden())
 	garden.name = "LateGarden"
+	Settings.bind_text(garden, func() -> String: return PromptGlyph.shortcut(TranslationServer.translate("Garden Mode  [%s]"), "garden_mode"))  # [prompts]
 	var ark: Button = make.call(vb, TranslationServer.translate("Ark Bridge"), func() -> void:
 		menu.call("close_menu")
 		var d: LateDirector = LateDirector.of(menu.get_parent())
@@ -33,7 +34,7 @@ static func refresh(menu: Node) -> void:
 	if g == null or a == null:
 		return
 	g.visible = Decor.unlocked()
-	a.visible = (CradleMode.unlocked() or Homeward.answered()) and not WeeklyChallenge.active  # [home] Heirloom picks; [extras] none in the challenge
+	a.visible = (CradleMode.unlocked() or Homeward.answered()) and not WeeklyChallenge.active and not Homeward.ends_here()  # [home] Heirloom picks; [extras] none in the challenge
 	var hs: Button = menu.find_child("HomeSystem", true, false) as Button
 	if hs:
 		hs.visible = Homeward.system_open() and Homeward.current_planet() >= 0  # [pace2]

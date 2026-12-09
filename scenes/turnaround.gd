@@ -6,6 +6,7 @@ extends Node3D
 
 var _model: Node3D
 var _cam: Camera3D
+var _keep: Array[int] = []
 var _views: Array = []
 var _i: int = -1
 var _t: float = 0.0
@@ -66,6 +67,19 @@ func _ready() -> void:
 	var script_path: String = DevHooks.get_s("model", "res://player/patch_model.gd")
 	var scr: GDScript = load(script_path)
 	_model = scr.new()
+	# --design=ID shows one of Lumi's designs (its preset look); --style=slot:value,... changes Locker
+	# slots on top (colours as hex without #), e.g. --design=sprout --style=side:ff3d8a,head:halo.
+	if DevHooks.has("design") and _model is PatchModel:
+		var id: String = DevHooks.get_s("design", "aurora")
+		(_model as PatchModel).preview_variant = id
+		var sets: String = DevHooks.get_s("style", "")
+		if sets != "":
+			var st: Dictionary = LumiStyle.preset(id)
+			for kv: String in sets.split(","):
+				var kvp: PackedStringArray = kv.split(":")
+				if kvp.size() == 2:
+					LumiStyle.set_value(st, kvp[0], ("#" + kvp[1]) if kvp[0] in LumiStyle.COLOR_SLOTS else kvp[1])
+			_model.set_meta("lumi_style", st)
 	add_child(_model)
 	if DevHooks.has("happy") and _model.has_method("set_happy"):  # [v10ui] the face at a mood (title 0.9)
 		_model.call("set_happy", DevHooks.get_f("happy", 0.5))
@@ -84,6 +98,9 @@ func _ready() -> void:
 	]
 	if DevHooks.has("face-only"):  # [v10ui] just the close-up
 		_views = [_views[5]]
+	if DevHooks.has("views"):  # [a1] --views=1,3: only these views (files keep their view numbers)
+		for k: String in DevHooks.get_s("views", "").split(",", false):
+			_keep.append(int(k))
 
 
 func _process(delta: float) -> void:
@@ -96,6 +113,9 @@ func _process(delta: float) -> void:
 		_t = 0.0
 	if _i >= _views.size():
 		get_tree().quit()
+		return
+	if not _keep.is_empty() and not _keep.has(_i):
+		_i += 1
 		return
 	_set_view(_i)
 	if _t > 1.2:

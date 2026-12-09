@@ -53,6 +53,20 @@ static func next_closed() -> bool:
 	return k >= 0 and k + 1 < planets().size() and not planet_open(k + 1)
 
 
+## [end] The game ends on this planet: the next one is closed, so the way onward never opens here.
+## Instead of the exit beat, the system map and the drive, the six stations call the Cradle home
+## (systems/homeward_director.gd "The ending"). With --open-planets the campaign runs as before.
+static func ends_here() -> bool:
+	return next_closed()
+
+
+## [end] The ending is on offer: the planet's leave gate is open (on Verdance: six stations awake)
+## and the end card has not been closed yet. From here the card says "Go home", the finale plays at
+## the home base and the end card follows; after it, free play.
+static func ending_open() -> bool:
+	return ends_here() and StoryArc.leave_open(current_planet()) and not GameState.flags.get(ToBeContinued.seen_flag(), false)
+
+
 ## [v7play] data/homeward.json "closed": the map line, WREN's lines and the goals hidden meanwhile.
 static func closed_cfg() -> Dictionary:
 	return cfg().get("closed", {})
@@ -156,6 +170,8 @@ static func answered() -> bool:
 ## [pace2] The system (map, drives, other planets) opens with partial progress: the Cradle's
 ## answer, a built Mk V, or Verdance far enough along for the Mk V gate (data: drive requires_*).
 static func system_open() -> bool:
+	if ends_here():  # [end] one planet: no system map, no "Other planets"
+		return false
 	if answered() or drive() >= 5:
 		return true
 	var d5: Dictionary = drive_def(5)
@@ -286,11 +302,18 @@ static func tech_hint(id: String) -> String:
 	return TranslationServer.translate("Needs %s: found on %s") % [tech_name(id), pname]
 
 
+## [end] A tech whose source planet is closed in this release can't be found: it caps nothing, and
+## the research that needs it is left out of the tree (Research.hidden).
+static func tech_closed(id: String) -> bool:
+	var k: int = planet_index(str(tech_def(id).get("planet", "")))
+	return k >= 0 and not planet_open(k)
+
+
 ## Highest restoration planet k can reach with the tech found so far (1.0 = no cap).
 static func cap_for(k: int) -> float:
 	var cap: float = 1.0
 	for pair: Variant in planet_def(k).get("needs_tech", []):
-		if pair is Array and (pair as Array).size() >= 2 and not has_tech(str(pair[0])):
+		if pair is Array and (pair as Array).size() >= 2 and not has_tech(str(pair[0])) and not tech_closed(str(pair[0])):
 			cap = minf(cap, float(pair[1]))
 	return cap
 
@@ -300,7 +323,7 @@ static func blocking_tech(k: int) -> String:
 	var best: String = ""
 	var cap: float = 2.0
 	for pair: Variant in planet_def(k).get("needs_tech", []):
-		if pair is Array and (pair as Array).size() >= 2 and not has_tech(str(pair[0])) and float(pair[1]) < cap:
+		if pair is Array and (pair as Array).size() >= 2 and not has_tech(str(pair[0])) and not tech_closed(str(pair[0])) and float(pair[1]) < cap:
 			cap = float(pair[1])
 			best = str(pair[0])
 	return best
@@ -554,6 +577,8 @@ static func spot(k: int) -> bool:
 # --- Drive upgrades ---------------------------------------------------------------------------
 
 static func next_drive() -> Dictionary:
+	if ends_here():  # [end] no drive is sold where the game ends: there is nowhere to fly to
+		return {}
 	var t: int = drive()
 	for d: Dictionary in drive_defs():
 		if int(d["tier"]) > t:
@@ -601,6 +626,8 @@ static func buy_drive(at_home_site: bool = false) -> bool:
 	if drive_blocker(at_home_site) != "":
 		return false
 	var nd: Dictionary = next_drive()
+	if nd.is_empty():
+		return false
 	for k: String in nd.get("cost", {}):
 		GameState.spend(_cur(k), BigNum.from_float(float(nd["cost"][k])))
 	state()["drive"] = int(nd["tier"])
@@ -708,13 +735,25 @@ static func at_home_site(world: Node) -> bool:
 	return Frontiers.world_kind(world) == str(cfg().get("homeward_frontier", "cradle_returns"))
 
 
+## [qa] This release ends on Verdance (the next planet closed, data/homeward.json "closed"): the
+## Cradle's answer and the Seed Ark it opens talk of the other planets and the Mk V drive, so the
+## Verdance Bloom milestone that plays them waits (systems/bloom.gd; tests/test_bloom_closed_release.gd).
+static func finale_closed() -> bool:
+	return current_planet() == 0 and next_closed() and not answered() and not done()
+
+
 ## Bloom.play_finale hook: before the home launch the Cradle Returns finale becomes "The Cradle
 ## Answers" (story/cradle_answers.gd). True when the original finale must not play.
 static func redirect_finale(world: Node, force: bool) -> bool:
 	if done() or (force and DevHooks.has("bloom-finale")):
 		return false
+	if ends_here():  # [end] the game ends here: the Cradle comes home (story/bloom_finale.gd)
+		return false
 	if current_planet() < 0:
 		return false  # beyond the system: every world keeps its own finale
+	if finale_closed():  # [qa] this release ends on Verdance: no film about the other planets
+		print("[home] the Cradle's answer waits: the next planet is closed in this release")
+		return true
 	if not answered() and current_planet() == 0:
 		var c := CradleAnswers.new()
 		c.world = world

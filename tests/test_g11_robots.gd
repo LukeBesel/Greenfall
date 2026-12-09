@@ -1,6 +1,7 @@
 extends GutTest
 ## [g11] The crew, track G11 (docs/HELPERS.md): faults of the 100-minute soak of 8 Dec and how a
-## Scoopie works its hex.
+## Scoopie works its hex. (The conveyor column and the far-island bales are fixed and tested by the
+## bugs track: tests/test_qa_bugs*.gd; these stay as checks of what the player sees.)
 ## - an upgraded Haul Bug (19 m/s) circled its bale for good;
 ## - a stalled Haul Bug took the same bale again at once;
 ## - a Haul Bug at the conveyor put all its bales in a column over the hopper (up to 8 m in the air);
@@ -145,83 +146,6 @@ func test_a_stalled_haul_bug_takes_another_bale() -> void:
 	assert_eq(int(u["bale"]), int(near["id"]), "later it tries again")
 
 
-# --- The conveyor: one bale at a time, never loose --------------------------------------------------
-
-func test_haul_bug_unloads_onto_the_belt_one_by_one() -> void:
-	var w: Dictionary = _crew_world()
-	var crew: SphereCrew = w["crew"]
-	var surface: SphereSurface = w["surface"]
-	var world: FakeWorld = w["w"]
-	var up: Vector3 = _g5.centers[100]
-	var st := Stations.new()
-	world.add_child(st)
-	st.global_transform = Transform3D(SphereMath.basis_from_up_fwd(up, SphereMath.any_perpendicular(up)), surface.ground(up))
-	st._spawn_conveyor()
-	var hp: Vector3 = st.conveyor._g(st.conveyor.hopper_pos())
-	var u: Dictionary = crew.spawn("haulbug", 0, 100)
-	var b: SphereBot = u["bot"]
-	# Beyond the hopper, seen from the scale: the hopper is the nearer drop.
-	b.dir = surface.up_at(hp + (hp - surface.ground(up)).normalized() * 9.0)
-	b._apply_transform(0.0)
-	u["carry"] = [10.0, 10.0, 10.0, 10.0]
-	crew.set_process(true)
-	var rode: Dictionary = {}
-	var worst_loose: int = 0
-	var top: float = 0.0
-	var most_at_once: int = 0
-	var saw_unload: bool = false
-	var t0: int = Time.get_ticks_msec()
-	while Time.get_ticks_msec() - t0 < 20000 and (not (u["carry"] as Array).is_empty() or str(u["mode"]) == "unload" or st.conveyor._pending != null):
-		await get_tree().physics_frame
-		saw_unload = saw_unload or str(u["mode"]) == "unload"
-		var loose: int = 0
-		var live: int = 0
-		for n: Node in get_tree().get_nodes_in_group("junk_cube"):
-			var c: JunkCube = n as JunkCube
-			if c == null or c.is_queued_for_deletion():
-				continue
-			live += 1
-			if c.claimed or c.carried or c.get_parent() == st.conveyor:
-				rode[c.get_instance_id()] = true
-			if not c.claimed and not c.carried and c.global_position.distance_to(hp) < 3.0:
-				loose += 1
-			top = maxf(top, (c.global_position - hp).dot(up))
-		worst_loose = maxi(worst_loose, loose)
-		most_at_once = maxi(most_at_once, live - rode.size())
-	crew.set_process(false)
-	assert_true(saw_unload, "it stood by the hopper and unloaded")
-	assert_true((u["carry"] as Array).is_empty(), "all four bales off its back (mode %s, %d left)" % [u["mode"], (u["carry"] as Array).size()])
-	assert_eq(rode.size(), 4, "each one rode the belt")
-	assert_eq(worst_loose, 0, "none lay loose by the hopper")
-	assert_eq(most_at_once, 0, "none was put down before the belt took it")
-	assert_lt(top, 2.2, "none hung in the air (top %.1f m over the hopper)" % top)
-	assert_eq(crew.bales.size(), 0, "and none came back as a lying bale")
-
-
-func test_far_from_lumi_the_bales_are_sold_not_put_on_the_belt() -> void:
-	var w: Dictionary = _crew_world()
-	var crew: SphereCrew = w["crew"]
-	var surface: SphereSurface = w["surface"]
-	var world: FakeWorld = w["w"]
-	var up: Vector3 = _g5.centers[100]
-	var st := Stations.new()
-	world.add_child(st)
-	st.global_transform = Transform3D(SphereMath.basis_from_up_fwd(up, SphereMath.any_perpendicular(up)), surface.ground(up))
-	st._spawn_conveyor()
-	var hp: Vector3 = st.conveyor._g(st.conveyor.hopper_pos())
-	var u: Dictionary = crew.spawn("haulbug", 0, 100)
-	var b: SphereBot = u["bot"]
-	b.dir = surface.up_at(hp + (hp - surface.ground(up)).normalized() * 9.0)
-	b._apply_transform(0.0)
-	u["carry"] = [10.0, 10.0, 10.0]
-	# Lumi 100 m off: no ground collider at the yard, nobody watching.
-	(w["lumi"] as Node3D).global_position = surface.ground(SphereMath.advance(up, SphereMath.any_perpendicular(up), 100.0 / surface.radius)[0])
-	_run(crew, 30.0)
-	assert_true((u["carry"] as Array).is_empty())
-	assert_almost_eq(crew.cashed, 30.0 * Hub.trade_mult(), 0.01, "sold as at the scale")
-	assert_eq(get_tree().get_nodes_in_group("junk_cube").size(), 0, "no bale put into the world")
-
-
 # --- Bales across the water ------------------------------------------------------------------------
 
 ## An island: `mid` stays land, `rings` rings of lake round it.
@@ -238,49 +162,12 @@ func test_a_bale_on_an_island_by_the_shore_is_fetched_and_the_haul_bug_comes_bac
 	var ring5: PackedInt32Array = _g5.cells_around(100, 5)
 	var mid: int = ring5[ring5.size() - 1]
 	_island(cells, mid, 1)
-	assert_false(crew.haul_land(100).has(mid), "the island is not the hub's land")
-	assert_gt(crew.haul_cell(mid, 100), -1, "its shore is a hex away")
 	_bale(crew, mid)
 	var u: Dictionary = crew.spawn("haulbug", 0, 100)
 	_run(crew, 240.0)
 	assert_eq(crew.bales.size(), 0, "fetched")
 	assert_gt(crew.cashed, 0.0, "and sold (the Haul Bug came back off the island; it is %s)" % crew.status_text(u))
 	assert_ne(str(u["idle"]), "no path")
-
-
-func test_a_bale_far_across_the_water_is_nobodys_and_no_robot_bale_lands_there() -> void:
-	var w: Dictionary = _crew_world()
-	var crew: SphereCrew = w["crew"]
-	var cells: SphereCells = w["cells"]
-	var world: FakeWorld = w["w"]
-	var surface: SphereSurface = w["surface"]
-	var ring7: PackedInt32Array = _g5.cells_around(100, 7)
-	var mid: int = ring7[ring7.size() - 1]
-	_island(cells, mid, 3)
-	assert_eq(crew.haul_cell(mid, 100), -1, "three hexes of lake: no Haul Bug drives there")
-	# Lumi's bale pressed there (Hover Jets) stays his.
-	(w["lumi"] as Node3D).global_position = surface.ground(_g5.centers[mid])
-	var c := JunkCube.create(BigNum.from_float(40.0), SphereBales.bale_info(10.0))
-	world._cubes_root.add_child(c)
-	c.freeze = true
-	c.global_position = surface.ground(_g5.centers[mid]) + _g5.centers[mid] * 0.3
-	var u: Dictionary = crew.spawn("haulbug", 0, 100)
-	assert_eq(crew.bale_view.adopt_loose(30.0), 0, "not adopted")
-	assert_eq(crew.bales.size(), 0)
-	# A record from an older save lying there is skipped, not driven at.
-	var b: Dictionary = _bale(crew, mid)
-	assert_false(crew._find_haul(u, 100), "nothing to fetch")
-	assert_eq(str(u["idle"]), "no bales")
-	assert_eq(str(b["claimed"]), "")
-	# A robot's own bale is put where the Haul Bugs can get it.
-	var at: Vector3 = crew.haul_spot(_g5.centers[mid], 100)
-	assert_true(crew.haul_land(100).has(_g5.cell_at(at)), "a robot's bale goes onto the hub's land")
-	assert_eq(crew.haul_spot(_g5.centers[100], 100), _g5.centers[100], "on the hub's land it stays where it was made")
-	# Loading such a save moves the bale to the nearest shore the Haul Bugs can drive to.
-	var saved: Dictionary = crew.to_dict()
-	crew.from_dict(saved)
-	assert_eq(crew.bales.size(), 1)
-	assert_true(crew.haul_land(100).has(int(crew.bales[0]["cell"])), "an old save's bale across the water is on reachable land after loading")
 
 
 # --- A Scoopie mows its hex in lanes ---------------------------------------------------------------

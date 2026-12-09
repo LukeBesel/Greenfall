@@ -246,6 +246,10 @@ func any_modal_open() -> bool:
 	return orbit.any_modal_open()
 
 
+func any_screen_open() -> bool:
+	return orbit.any_screen_open()
+
+
 func _on_modal_closed() -> void:
 	orbit.on_modal_closed()
 

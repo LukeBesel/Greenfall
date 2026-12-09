@@ -10,12 +10,12 @@
   "texture_px": 2048
  },
  "city_walk": {
-  "free_m2": 70674,
-  "junk": 0,
+  "free_m2": 60579,
+  "junk": 9180,
   "junk_unreachable": 0,
   "pass": true,
   "pockets": 0,
-  "reached_m2": 70674,
+  "reached_m2": 60578,
   "ways_out": "every side"
  },
  "margins": {
@@ -34,86 +34,86 @@
   "walk_m2_pct": 4.0
  },
  "perf": {
-  "frames": 8438,
-  "hitch_total_ms": 212.0,
-  "hitch_worst_ms": 43.0,
-  "hitches": 6,
-  "longest_frame_ms": 128,
-  "ready_ms": 11236
+  "frames": 5343,
+  "hitch_total_ms": 0,
+  "hitch_worst_ms": 0.0,
+  "hitches": 0,
+  "longest_frame_ms": 6484,
+  "ready_ms": 33419
  },
  "render": {
   "dusk_lumi": {
-   "draw_calls": 732,
-   "objects": 793,
-   "prims": 2570144,
-   "tex_mem": 1366206749,
-   "vmem": 1681596163
+   "draw_calls": 810,
+   "objects": 911,
+   "prims": 2254914,
+   "tex_mem": 1393120373,
+   "vmem": 1722822615
   },
   "dusk_town": {
-   "draw_calls": 654,
-   "objects": 710,
-   "prims": 2411378,
-   "tex_mem": 1366206749,
-   "vmem": 1681594371
+   "draw_calls": 691,
+   "objects": 785,
+   "prims": 2151738,
+   "tex_mem": 1393120373,
+   "vmem": 1722812711
   },
   "dusk_yard": {
-   "draw_calls": 793,
-   "objects": 857,
-   "prims": 2869400,
-   "tex_mem": 1366206749,
-   "vmem": 1681594371
+   "draw_calls": 873,
+   "objects": 977,
+   "prims": 2546984,
+   "tex_mem": 1393120373,
+   "vmem": 1722822167
   },
   "lumi": {
-   "draw_calls": 957,
-   "objects": 1014,
-   "prims": 3062200,
-   "tex_mem": 1366206749,
-   "vmem": 1681351619
+   "draw_calls": 1101,
+   "objects": 1217,
+   "prims": 2801564,
+   "tex_mem": 1393120373,
+   "vmem": 1722631895
   },
   "night_lumi": {
-   "draw_calls": 713,
-   "objects": 777,
-   "prims": 2529574,
-   "tex_mem": 1366206749,
-   "vmem": 1681609539
+   "draw_calls": 789,
+   "objects": 891,
+   "prims": 2214338,
+   "tex_mem": 1393120373,
+   "vmem": 1722812903
   },
   "night_town": {
-   "draw_calls": 654,
-   "objects": 712,
-   "prims": 2413074,
-   "tex_mem": 1366206749,
-   "vmem": 1681608835
+   "draw_calls": 690,
+   "objects": 785,
+   "prims": 2153428,
+   "tex_mem": 1393120373,
+   "vmem": 1722812583
   },
   "night_yard": {
-   "draw_calls": 791,
-   "objects": 859,
-   "prims": 2869402,
-   "tex_mem": 1366206749,
-   "vmem": 1681608835
+   "draw_calls": 873,
+   "objects": 977,
+   "prims": 2548672,
+   "tex_mem": 1393120373,
+   "vmem": 1722812583
   },
   "street": {
-   "draw_calls": 970,
-   "objects": 1042,
-   "prims": 3530971,
-   "tex_mem": 1366206749,
-   "vmem": 1681472323
+   "draw_calls": 1049,
+   "objects": 1182,
+   "prims": 3169533,
+   "tex_mem": 1393120373,
+   "vmem": 1722776535
   },
   "town": {
-   "draw_calls": 643,
-   "objects": 692,
-   "prims": 2405276,
-   "tex_mem": 1366206749,
-   "vmem": 1681448131
+   "draw_calls": 699,
+   "objects": 809,
+   "prims": 2242978,
+   "tex_mem": 1393120373,
+   "vmem": 1722724823
   },
   "yard": {
-   "draw_calls": 1038,
-   "objects": 1098,
-   "prims": 3376652,
-   "tex_mem": 1366206749,
-   "vmem": 1681363907
+   "draw_calls": 1186,
+   "objects": 1308,
+   "prims": 3114698,
+   "tex_mem": 1393120373,
+   "vmem": 1722655575
   }
  },
- "sha": "72648c6",
+ "sha": "e2c32ce3",
  "site_reach": {
   "hubs": {
    "0": {
@@ -124,55 +124,55 @@
    },
    "1": {
     "anchors": 3,
-    "m2": 15500,
+    "m2": 14665,
     "of": 3,
     "site": "ruin_block"
    },
    "2": {
     "anchors": 3,
-    "m2": 11939,
+    "m2": 11973,
     "of": 3,
     "site": "ruin_block"
    },
    "3": {
     "anchors": 3,
-    "m2": 10761,
+    "m2": 10786,
     "of": 3,
     "site": "ruin_block"
    },
    "4": {
     "anchors": 3,
-    "m2": 11112,
+    "m2": 11141,
     "of": 3,
     "site": "ruin_block"
    },
    "5": {
     "anchors": 3,
-    "m2": 10363,
+    "m2": 10401,
     "of": 3,
     "site": "ruin_block"
    },
    "6": {
     "anchors": 3,
-    "m2": 11400,
+    "m2": 11416,
     "of": 3,
     "site": "ruin_block"
    },
    "7": {
     "anchors": 3,
-    "m2": 11068,
+    "m2": 11100,
     "of": 3,
     "site": "ruin_block"
    },
    "8": {
     "anchors": 3,
-    "m2": 11055,
+    "m2": 11089,
     "of": 3,
     "site": "ruin_block"
    },
    "9": {
     "anchors": 3,
-    "m2": 13293,
+    "m2": 13332,
     "of": 3,
     "site": "ruin_block"
    }
@@ -180,7 +180,7 @@
   "pass": true
  },
  "static": {
-  "art_bytes": 450647094,
+  "art_bytes": 477345424,
   "art_dirs": {
    "art/asset_lib.gd": 13111,
    "art/asset_lib.gd.uid": 19,
@@ -196,13 +196,13 @@
    "art/kit/kit_lineup.tscn": 170,
    "art/kit/kit_lineup_items.gd": 4809,
    "art/kit/kit_lineup_items.gd.uid": 19,
-   "art/kit/kit_materials.gd": 16114,
+   "art/kit/kit_materials.gd": 16218,
    "art/kit/kit_materials.gd.uid": 19,
    "art/kit/kit_mesh.gd": 39905,
    "art/kit/kit_mesh.gd.uid": 20,
    "art/kit/kit_props.gd": 23005,
    "art/kit/kit_props.gd.uid": 19,
-   "art/kit/kit_surface.gdshader": 8244,
+   "art/kit/kit_surface.gdshader": 8423,
    "art/kit/kit_surface.gdshader.uid": 19,
    "art/kit/kit_trim.gdshader": 579,
    "art/kit/kit_trim.gdshader.uid": 20,
@@ -210,10 +210,15 @@
    "art/materials.gd.uid": 20,
    "art/mesh_batch.gd": 7393,
    "art/mesh_batch.gd.uid": 19,
-   "art/models/aurora": 5407229,
+   "art/models/aurora": 13067776,
    "art/models/cradle": 1990589,
    "art/models/fauna": 15634443,
+   "art/models/flora": 1479460,
+   "art/models/junk": 12180924,
+   "art/models/outpost": 10545518,
+   "art/models/robots": 2543967,
    "art/models/ship": 3174692,
+   "art/models/shuttle": 1903941,
    "art/procmesh.gd": 5622,
    "art/procmesh.gd.uid": 19,
    "art/shaders/ark_dome.gdshader": 2975,
@@ -222,12 +227,14 @@
    "art/shaders/ark_hull.gdshader.uid": 20,
    "art/shaders/belt.gdshader": 2296,
    "art/shaders/belt.gdshader.uid": 20,
-   "art/shaders/bot_face.gdshader": 4441,
+   "art/shaders/bot_face.gdshader": 8474,
    "art/shaders/bot_face.gdshader.uid": 20,
-   "art/shaders/building_city.gdshader": 11567,
+   "art/shaders/building_city.gdshader": 27155,
    "art/shaders/building_city.gdshader.uid": 20,
    "art/shaders/building_far.gdshader": 2384,
    "art/shaders/building_far.gdshader.uid": 20,
+   "art/shaders/building_ivy.gdshader": 2930,
+   "art/shaders/building_ivy.gdshader.uid": 19,
    "art/shaders/cine_fire.gdshader": 2035,
    "art/shaders/cine_fire.gdshader.uid": 20,
    "art/shaders/cine_glow.gdshader": 888,
@@ -253,7 +260,7 @@
    "art/shaders/ground.gdshader.uid": 19,
    "art/shaders/ground_pbr.gdshader": 15192,
    "art/shaders/ground_pbr.gdshader.uid": 20,
-   "art/shaders/hero_paint.gdshader": 7235,
+   "art/shaders/hero_paint.gdshader": 12327,
    "art/shaders/hero_paint.gdshader.uid": 20,
    "art/shaders/holo_panel.gdshader": 1826,
    "art/shaders/holo_panel.gdshader.uid": 20,
@@ -264,10 +271,16 @@
    "art/shaders/junk.gdshader.uid": 20,
    "art/shaders/junk_coat.gdshader": 1770,
    "art/shaders/junk_coat.gdshader.uid": 19,
+   "art/shaders/junk_far.gdshader": 1756,
+   "art/shaders/junk_far.gdshader.uid": 20,
+   "art/shaders/junk_piece.gdshader": 3942,
+   "art/shaders/junk_piece.gdshader.uid": 20,
    "art/shaders/lens_overlay.gdshader": 747,
    "art/shaders/lens_overlay.gdshader.uid": 19,
    "art/shaders/light_seam.gdshader": 3295,
    "art/shaders/light_seam.gdshader.uid": 19,
+   "art/shaders/litter_carpet.gdshader": 2064,
+   "art/shaders/litter_carpet.gdshader.uid": 20,
    "art/shaders/lumi_eyes.gdshader": 4230,
    "art/shaders/lumi_eyes.gdshader.uid": 20,
    "art/shaders/lumi_icon.gdshader": 1000,
@@ -314,6 +327,16 @@
    "art/shaders/rocket_plume.gdshader.uid": 20,
    "art/shaders/ship_paint.gdshader": 3091,
    "art/shaders/ship_paint.gdshader.uid": 20,
+   "art/shaders/shuttle_decal.gdshader": 1266,
+   "art/shaders/shuttle_decal.gdshader.uid": 19,
+   "art/shaders/shuttle_hull.gdshader": 4603,
+   "art/shaders/shuttle_hull.gdshader.uid": 20,
+   "art/shaders/shuttle_metal.gdshader": 2373,
+   "art/shaders/shuttle_metal.gdshader.uid": 19,
+   "art/shaders/shuttle_scorch.gdshader": 1964,
+   "art/shaders/shuttle_scorch.gdshader.uid": 20,
+   "art/shaders/shuttle_tile.gdshader": 1719,
+   "art/shaders/shuttle_tile.gdshader.uid": 20,
    "art/shaders/sky_body.gdshader": 3988,
    "art/shaders/sky_body.gdshader.uid": 19,
    "art/shaders/smoke_plume.gdshader": 2541,
@@ -338,48 +361,59 @@
    "art/shaders/vapour_puff.gdshader.uid": 19,
    "art/shaders/water_light.gdshaderinc": 1756,
    "art/shaders/water_light.gdshaderinc.uid": 20,
+   "art/shaders/worker_far.gdshader": 964,
+   "art/shaders/worker_far.gdshader.uid": 19,
    "art/shaders/world_weather.gdshader": 2806,
    "art/shaders/world_weather.gdshader.uid": 20,
    "art/shaders/worn_metal.gdshader": 5147,
    "art/shaders/worn_metal.gdshader.uid": 20,
    "art/shaders/yard_slab.gdshader": 6523,
    "art/shaders/yard_slab.gdshader.uid": 19,
+   "art/shuttle_fx.gd": 11105,
+   "art/shuttle_fx.gd.uid": 19,
    "art/vendor/polyhaven": 414123417,
-   "art/vendor/quaternius": 9677011,
-   "art/vfx.gd": 16733,
+   "art/vfx.gd": 17820,
    "art/vfx.gd.uid": 20
   },
   "models": {
    "art/models/aurora/aurora.glb": {
     "animations": [],
     "blender_default_materials": [],
-    "bytes": 3284008,
+    "bytes": 3621440,
     "generate_lods": true,
     "images": [],
     "import_committed": true,
     "material_names": [
      "accent",
+     "cable",
+     "claw",
      "dark",
      "face",
+     "fin",
      "glow",
+     "glow_soft",
      "lamp_accent",
+     "latch",
+     "paddle",
+     "paddle_edge",
      "paint",
+     "plate",
      "screen",
      "steel",
      "thruster",
      "thruster_core",
      "trim"
     ],
-    "materials": 11,
+    "materials": 19,
     "max_image": 0,
-    "meshes": 14,
+    "meshes": 16,
     "msft_lod": false,
-    "node_names_hash": "a7f04417d0f0",
-    "nodes": 14,
-    "primitives": 46,
+    "node_names_hash": "0a0839b425c0",
+    "nodes": 16,
+    "primitives": 64,
     "prims_without_material": 0,
     "skins": 0,
-    "tris": 87590,
+    "tris": 72373,
     "vertex_colors": true
    },
    "art/models/aurora/designs.glb": {
@@ -885,6 +919,102 @@
     "tris": 22008,
     "vertex_colors": true
    },
+   "art/models/flora/flora.glb": {
+    "animations": [],
+    "blender_default_materials": [],
+    "bytes": 425060,
+    "generate_lods": true,
+    "images": [],
+    "import_committed": true,
+    "material_names": [],
+    "materials": 0,
+    "max_image": 0,
+    "meshes": 34,
+    "msft_lod": false,
+    "node_names_hash": "8b53b4e67a12",
+    "nodes": 34,
+    "primitives": 34,
+    "prims_without_material": 34,
+    "skins": 0,
+    "tris": 5638,
+    "vertex_colors": true
+   },
+   "art/models/junk/junk_kit.glb": {
+    "animations": [],
+    "blender_default_materials": [],
+    "bytes": 115384,
+    "generate_lods": true,
+    "images": [],
+    "import_committed": true,
+    "material_names": [],
+    "materials": 0,
+    "max_image": 0,
+    "meshes": 22,
+    "msft_lod": false,
+    "node_names_hash": "e73af0c3240b",
+    "nodes": 22,
+    "primitives": 22,
+    "prims_without_material": 22,
+    "skins": 0,
+    "tris": 1852,
+    "vertex_colors": false
+   },
+   "art/models/outpost/outpost_pad.glb": {
+    "animations": [],
+    "blender_default_materials": [],
+    "bytes": 179808,
+    "generate_lods": true,
+    "images": [],
+    "import_committed": true,
+    "material_names": [
+     "pad_deck",
+     "pad_lights"
+    ],
+    "materials": 2,
+    "max_image": 0,
+    "meshes": 1,
+    "msft_lod": false,
+    "node_names_hash": "158d7fe1cfb7",
+    "nodes": 1,
+    "primitives": 2,
+    "prims_without_material": 0,
+    "skins": 0,
+    "tris": 2538,
+    "vertex_colors": false
+   },
+   "art/models/robots/workers.glb": {
+    "animations": [],
+    "blender_default_materials": [],
+    "bytes": 2503876,
+    "generate_lods": true,
+    "images": [],
+    "import_committed": true,
+    "material_names": [
+     "accent",
+     "bucket",
+     "dark",
+     "eye",
+     "far",
+     "glass",
+     "glow",
+     "lamp",
+     "paint",
+     "steel",
+     "trim",
+     "tyre"
+    ],
+    "materials": 12,
+    "max_image": 0,
+    "meshes": 44,
+    "msft_lod": false,
+    "node_names_hash": "4e51cf2821ad",
+    "nodes": 44,
+    "primitives": 69,
+    "prims_without_material": 0,
+    "skins": 0,
+    "tris": 24663,
+    "vertex_colors": true
+   },
    "art/models/ship/ark.glb": {
     "animations": [],
     "blender_default_materials": [],
@@ -949,6 +1079,44 @@
     "prims_without_material": 0,
     "skins": 0,
     "tris": 34042,
+    "vertex_colors": true
+   },
+   "art/models/shuttle/shuttle.glb": {
+    "animations": [],
+    "blender_default_materials": [],
+    "bytes": 1785720,
+    "generate_lods": true,
+    "images": [],
+    "import_committed": true,
+    "material_names": [
+     "accent",
+     "dark",
+     "decal",
+     "glass",
+     "glow",
+     "lamp",
+     "land",
+     "leaf",
+     "paint",
+     "panel",
+     "patch",
+     "steel",
+     "thruster",
+     "tile",
+     "trim",
+     "vault",
+     "vault_glass"
+    ],
+    "materials": 17,
+    "max_image": 0,
+    "meshes": 38,
+    "msft_lod": false,
+    "node_names_hash": "3f85a0614680",
+    "nodes": 38,
+    "primitives": 135,
+    "prims_without_material": 0,
+    "skins": 0,
+    "tris": 38538,
     "vertex_colors": true
    },
    "art/vendor/polyhaven/models/Barrel_01/Barrel_01_1k.gltf": {
@@ -4874,7 +5042,7 @@
     "vertex_colors": false
    }
   },
-  "texture_vram_est": 2894943573,
+  "texture_vram_est": 2939333290,
   "textures": {
    "art/kit/decals/arrow.png": {
     "bytes": 2785,
@@ -5114,6 +5282,150 @@
     "size": [
      256,
      256
+    ]
+   },
+   "art/models/aurora/aurora_masks.png": {
+    "bytes": 7292375,
+    "import": true,
+    "import_committed": true,
+    "is_normal": false,
+    "mode": "2",
+    "normal_map": "0",
+    "size": [
+     2048,
+     2048
+    ]
+   },
+   "art/models/flora/flora_atlas.png": {
+    "bytes": 1007760,
+    "import": true,
+    "import_committed": true,
+    "is_normal": false,
+    "mode": "2",
+    "normal_map": "0",
+    "size": [
+     1024,
+     1024
+    ]
+   },
+   "art/models/junk/junk_kit_albedo.png": {
+    "bytes": 3799902,
+    "import": true,
+    "import_committed": true,
+    "is_normal": false,
+    "mode": "2",
+    "normal_map": "0",
+    "size": [
+     2048,
+     2048
+    ]
+   },
+   "art/models/junk/junk_kit_normal.png": {
+    "bytes": 3699073,
+    "import": true,
+    "import_committed": true,
+    "is_normal": true,
+    "mode": "2",
+    "normal_map": "1",
+    "size": [
+     2048,
+     2048
+    ]
+   },
+   "art/models/junk/junk_kit_orm.png": {
+    "bytes": 3373845,
+    "import": true,
+    "import_committed": true,
+    "is_normal": false,
+    "mode": "2",
+    "normal_map": "0",
+    "size": [
+     2048,
+     2048
+    ]
+   },
+   "art/models/junk/litter_atlas.png": {
+    "bytes": 661997,
+    "import": true,
+    "import_committed": true,
+    "is_normal": false,
+    "mode": "2",
+    "normal_map": "0",
+    "size": [
+     1024,
+     1024
+    ]
+   },
+   "art/models/junk/litter_normal.png": {
+    "bytes": 447326,
+    "import": true,
+    "import_committed": true,
+    "is_normal": true,
+    "mode": "2",
+    "normal_map": "1",
+    "size": [
+     1024,
+     1024
+    ]
+   },
+   "art/models/outpost/pad_albedo.png": {
+    "bytes": 3809606,
+    "import": true,
+    "import_committed": true,
+    "is_normal": false,
+    "mode": "2",
+    "normal_map": "0",
+    "size": [
+     2048,
+     2048
+    ]
+   },
+   "art/models/outpost/pad_detail.png": {
+    "bytes": 909542,
+    "import": true,
+    "import_committed": true,
+    "is_normal": false,
+    "mode": "2",
+    "normal_map": "0",
+    "size": [
+     512,
+     512
+    ]
+   },
+   "art/models/outpost/pad_normal.png": {
+    "bytes": 3584090,
+    "import": true,
+    "import_committed": true,
+    "is_normal": true,
+    "mode": "2",
+    "normal_map": "1",
+    "size": [
+     2048,
+     2048
+    ]
+   },
+   "art/models/outpost/pad_orm.png": {
+    "bytes": 2019994,
+    "import": true,
+    "import_committed": true,
+    "is_normal": false,
+    "mode": "2",
+    "normal_map": "0",
+    "size": [
+     2048,
+     2048
+    ]
+   },
+   "art/models/shuttle/shuttle_decals.png": {
+    "bytes": 47982,
+    "import": true,
+    "import_committed": true,
+    "is_normal": false,
+    "mode": "2",
+    "normal_map": "0",
+    "size": [
+     1024,
+     512
     ]
    },
    "art/vendor/polyhaven/models/Barrel_01/textures/Barrel_01_explosive_arm_1k.jpg": {
@@ -11050,22 +11362,22 @@
   "hubs": {
    "0": {
     "site": "start_yard",
-    "targets": 330,
+    "targets": 331,
     "unreachable": 0
    },
    "1": {
     "site": "ruin_block",
-    "targets": 657,
+    "targets": 690,
     "unreachable": 0
    },
    "2": {
     "site": "ruin_block",
-    "targets": 381,
+    "targets": 405,
     "unreachable": 0
    }
   },
   "pass": true,
-  "targets": 1368,
+  "targets": 1426,
   "unreachable": 0
  },
  "world": {
@@ -11076,11 +11388,11 @@
      "hash": "64eba8792e3c"
     },
     "yard": {
-     "count": 41,
-     "hash": "6f1c35bee6ca"
+     "count": 40,
+     "hash": "1b06ee571e65"
     }
    },
-   "geometry": 736,
+   "geometry": 737,
    "leaks": [
     {
      "at": [
@@ -11098,7 +11410,7 @@
     {
      "at": [
       -8.0,
-      6.0
+      7.0
      ],
      "cells": 3,
      "key": "SitePrefab/Workbench/#",
@@ -11111,14 +11423,14 @@
     {
      "at": [
       -9.0,
-      7.0
+      7.5
      ],
-     "cells": 4,
+     "cells": 5,
      "key": "SitePrefab/#/Upper",
      "size": [
       2.0,
       0.0,
-      2.0
+      3.0
      ]
     },
     {
@@ -11280,7 +11592,7 @@
    ],
    "merged": 38,
    "props": 39,
-   "vis_cells": 10198,
+   "vis_cells": 10269,
    "walls": [
     {
      "at": [
@@ -11828,133 +12140,133 @@
     "white": 0
    },
    "lumi/aurora": {
-    "meshes": 25,
-    "tris": 96222,
+    "meshes": 28,
+    "tris": 95965,
     "white": 0
    },
    "lumi/bolt": {
-    "meshes": 28,
-    "tris": 106404,
+    "meshes": 31,
+    "tris": 106147,
     "white": 0
    },
    "lumi/nova": {
-    "meshes": 25,
-    "tris": 101470,
+    "meshes": 28,
+    "tris": 101381,
     "white": 0
    },
    "lumi/patch": {
-    "meshes": 27,
-    "tris": 104042,
+    "meshes": 29,
+    "tris": 103689,
     "white": 0
    },
    "lumi/pixel": {
-    "meshes": 28,
-    "tris": 103114,
+    "meshes": 32,
+    "tris": 103025,
     "white": 0
    },
    "lumi/sprout": {
-    "meshes": 26,
-    "tris": 101906,
+    "meshes": 28,
+    "tris": 101721,
     "white": 0
    },
    "robot/drip/hover": {
-    "meshes": 32,
-    "tris": 7268,
+    "meshes": 29,
+    "tris": 13687,
     "white": 0
    },
    "robot/drip/modern": {
-    "meshes": 52,
-    "tris": 6008,
+    "meshes": 38,
+    "tris": 15107,
     "white": 0
    },
    "robot/drip/restored": {
-    "meshes": 62,
-    "tris": 5480,
+    "meshes": 35,
+    "tris": 14227,
     "white": 0
    },
    "robot/drip/salvage": {
-    "meshes": 74,
-    "tris": 3826,
+    "meshes": 34,
+    "tris": 14353,
     "white": 0
    },
    "robot/haulbug/hover": {
-    "meshes": 30,
-    "tris": 5074,
+    "meshes": 28,
+    "tris": 13198,
     "white": 0
    },
    "robot/haulbug/modern": {
-    "meshes": 39,
-    "tris": 4812,
+    "meshes": 29,
+    "tris": 15406,
     "white": 0
    },
    "robot/haulbug/restored": {
-    "meshes": 44,
-    "tris": 3576,
+    "meshes": 22,
+    "tris": 14330,
     "white": 0
    },
    "robot/haulbug/salvage": {
-    "meshes": 50,
-    "tris": 2322,
+    "meshes": 23,
+    "tris": 14480,
     "white": 0
    },
    "robot/multibot/hover": {
-    "meshes": 33,
-    "tris": 6484,
+    "meshes": 30,
+    "tris": 12903,
     "white": 0
    },
    "robot/multibot/modern": {
-    "meshes": 45,
-    "tris": 5548,
+    "meshes": 31,
+    "tris": 14647,
     "white": 0
    },
    "robot/multibot/restored": {
-    "meshes": 53,
-    "tris": 5064,
+    "meshes": 26,
+    "tris": 13811,
     "white": 0
    },
    "robot/multibot/salvage": {
-    "meshes": 67,
-    "tris": 3514,
+    "meshes": 27,
+    "tris": 14041,
     "white": 0
    },
    "robot/scoopie/hover": {
-    "meshes": 29,
-    "tris": 5980,
+    "meshes": 26,
+    "tris": 12399,
     "white": 0
    },
    "robot/scoopie/modern": {
-    "meshes": 41,
-    "tris": 5044,
+    "meshes": 27,
+    "tris": 14143,
     "white": 0
    },
    "robot/scoopie/restored": {
-    "meshes": 49,
-    "tris": 4560,
+    "meshes": 22,
+    "tris": 13307,
     "white": 0
    },
    "robot/scoopie/salvage": {
-    "meshes": 63,
-    "tris": 3010,
+    "meshes": 23,
+    "tris": 13537,
     "white": 0
    },
    "robot/seedling/hover": {
-    "meshes": 32,
-    "tris": 6220,
+    "meshes": 29,
+    "tris": 12639,
     "white": 0
    },
    "robot/seedling/modern": {
-    "meshes": 44,
-    "tris": 5284,
+    "meshes": 30,
+    "tris": 14383,
     "white": 0
    },
    "robot/seedling/restored": {
-    "meshes": 52,
-    "tris": 4800,
+    "meshes": 25,
+    "tris": 13547,
     "white": 0
    },
    "robot/seedling/salvage": {
-    "meshes": 66,
-    "tris": 3250,
+    "meshes": 26,
+    "tris": 13777,
     "white": 0
    },
    "robot/skimmer/hover": {
@@ -11978,18 +12290,18 @@
     "white": 0
    },
    "ship/1": {
-    "meshes": 24,
-    "tris": 14876,
+    "meshes": 14,
+    "tris": 19130,
     "white": 0
    },
    "ship/4": {
-    "meshes": 42,
-    "tris": 19404,
+    "meshes": 24,
+    "tris": 19394,
     "white": 0
    },
    "ship/7": {
-    "meshes": 64,
-    "tris": 31970,
+    "meshes": 51,
+    "tris": 33676,
     "white": 0
    }
   },
@@ -11999,8 +12311,8 @@
     "hash": "64eba8792e3c"
    },
    "yard": {
-    "count": 41,
-    "hash": "6f1c35bee6ca"
+    "count": 40,
+    "hash": "1b06ee571e65"
    }
   },
   "fails": [],
@@ -12027,7 +12339,6 @@
   },
   "locker": {
    "dead": [
-    "colour side",
     "held holo"
    ],
    "tried": 33
@@ -12035,30 +12346,30 @@
   "look": {
    "env": {
     "adjustment_brightness": 1.0,
-    "adjustment_contrast": 1.1,
+    "adjustment_contrast": 1.14,
     "adjustment_enabled": true,
     "adjustment_saturation": 1.24,
     "ambient_light_color": "f7e5c7ff",
-    "ambient_light_energy": 1.1,
-    "ambient_light_sky_contribution": 0.6,
+    "ambient_light_energy": 1.0,
+    "ambient_light_sky_contribution": 0.85,
     "ambient_light_source": 3,
     "background_energy_multiplier": 1.0,
     "background_mode": 2,
-    "fog_density": 0.0017,
+    "fog_density": 0.0014,
     "fog_enabled": true,
     "fog_height": 0.0,
     "fog_height_density": 0.0,
-    "fog_light_color": "e9d7beff",
+    "fog_light_color": "dbccb7ff",
     "fog_light_energy": 1.0,
     "fog_mode": 0,
     "fog_sky_affect": 0.0,
     "glow_bloom": 0.015,
-    "glow_enabled": false,
+    "glow_enabled": true,
     "glow_intensity": 0.5,
     "reflected_light_source": 0,
     "sdfgi_enabled": false,
-    "ssao_enabled": false,
-    "tonemap_exposure": 1.25,
+    "ssao_enabled": true,
+    "tonemap_exposure": 0.98,
     "tonemap_mode": 4,
     "tonemap_white": 1.0,
     "volumetric_fog_density": 0.05,
@@ -12066,30 +12377,31 @@
    },
    "sky": {
     "_shader": "res://planet/orbit/orbit_sky.gdshader",
-    "cloud_t": 1.6374,
+    "cloud_t": 1.5913,
     "clouds": 0.35,
     "day": 1.0,
     "dusk": null,
     "dust": null,
     "eye_pos": "(1305.487, 295.8749, -1265.58)",
-    "fog_col": "e9d7beff",
-    "haze": 0.993,
+    "fog_col": "dbccb7ff",
+    "ground_bounce": null,
+    "haze": 0.9994,
     "haze_day": null,
     "horizon_clear": null,
     "horizon_day": null,
     "horizon_night": null,
     "moon_color": null,
-    "moon_dir": "(-0.979089, -0.099833, -0.177249)",
+    "moon_dir": "(-0.979079, -0.099833, -0.177304)",
     "night_dark": 0.0,
     "night_lift": 1.0,
     "planet_r": 1840.4906,
     "space": 0.0,
-    "star_phi": 1.2117,
+    "star_phi": 1.2116,
     "storm": 0.0,
     "sun1_color": "fff2d9ff",
-    "sun1_dir": "(0.907111, 0.247404, 0.340502)",
+    "sun1_dir": "(0.907091, 0.247404, 0.340553)",
     "sun2_color": "ff9e61ff",
-    "sun2_dir": "(0.962541, 0.247404, 0.110938)",
+    "sun2_dir": "(0.962534, 0.247404, 0.110992)",
     "sun2_size": 0.55,
     "sun2_strength": 0.65,
     "up_dir": "(0.708674, 0.160614, -0.687011)",
@@ -12098,8 +12410,8 @@
     "zenith_night": null
    },
    "sun": {
-    "color": "ffe8c6ff",
-    "energy": 2.2,
+    "color": "ffe8c5ff",
+    "energy": 2.7,
     "indirect": 1.0,
     "shadow": true,
     "visible": true
@@ -12113,18 +12425,20 @@
    },
    "water": {
     "_shader": "res://planet/sites/sphere_water.gdshader",
-    "ripple_far": 60.0,
+    "moon_dir": "(-0.97906, -0.099833, -0.177413)",
+    "moon_vis": 0.0,
+    "ripple_far": 250.0,
     "sky_day": 1.0,
-    "sky_hor": "(0.571262, 0.675895, 0.810923)",
-    "sky_zen": "(0.151789, 0.395895, 0.868211)",
+    "sky_hor": "(0.571941, 0.675992, 0.810073)",
+    "sky_zen": "(0.151983, 0.395992, 0.868017)",
     "sun_col": "(1.0, 0.95, 0.85)",
-    "sun_dir": "(0.90706, 0.247404, 0.340637)",
+    "sun_dir": "(0.907054, 0.247404, 0.340653)",
     "sun_vis": 1.0
    }
   },
   "rig": {
    "anims_missing": [],
-   "members": 55,
+   "members": 60,
    "missing": [],
    "nodes_missing": []
   },

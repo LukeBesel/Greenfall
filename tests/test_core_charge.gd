@@ -11,6 +11,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	DevHooks.args.erase("open-planets")
 	GameState.flags = _flags
 
 
@@ -66,6 +67,9 @@ func test_store_never_drops_and_records_beats_once() -> void:
 	var keep_p: bool = CradleMode.persist
 	CradleMode.persist = false
 	CradleMode.profile = CradleMode.default_profile()
+	# [end] The cap is the five-planet campaign's (the Deep Drill is found on Ochre). With Ochre
+	# closed nothing caps the core: tests/test_one_planet_ending.gd.
+	DevHooks.args["open-planets"] = true
 	assert_eq(CoreCharge.store(0.8), [50] as Array[int], "75% waits for the Deep Drill")
 	assert_almost_eq(CoreCharge.stored(), Homeward.cap_for(0), 0.0001)
 	for t: Dictionary in Homeward.tech_defs():
@@ -81,3 +85,24 @@ func test_glow_brightens_after_half_charge() -> void:
 	assert_eq(CoreCharge.glow_for_flags(), CoreCharge.GLOW_DIM)
 	CoreCharge.store(0.5)
 	assert_eq(CoreCharge.glow_for_flags(), CoreCharge.GLOW_BRIGHT)
+
+
+## [qa] A beat reached but not played through (a quit in the middle of the 25% memory film, or the
+## beat crossed while a screen was up and the game closed) was lost for good: store() marked it
+## reached at once and the queue lived only in memory. It is owed until it has played.
+func test_a_beat_cut_short_is_owed_on_the_next_load() -> void:
+	assert_eq(CoreCharge.owed(), [] as Array[int], "a new game owes nothing")
+	var got: Array[int] = CoreCharge.store(0.3)
+	assert_eq(got, [25] as Array[int], "25% reached")
+	assert_eq(CoreCharge.owed(), [25] as Array[int], "owed until it plays (a quit now keeps it)")
+	CoreCharge.mark_played(25)
+	assert_eq(CoreCharge.owed(), [] as Array[int], "played through: not owed")
+	# JSON brings the lists back as floats.
+	GameState.flags = JSON.parse_string(JSON.stringify(GameState.flags))
+	assert_eq(CoreCharge.owed(), [] as Array[int], "still not owed after a save and load")
+
+
+func test_an_old_save_replays_no_beat() -> void:
+	GameState.flags["core_charge"] = 0.6
+	GameState.flags["core_beats"] = [25.0, 50.0]
+	assert_eq(CoreCharge.owed(), [] as Array[int], "a save from before counts every reached beat as played")

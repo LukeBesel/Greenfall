@@ -46,6 +46,7 @@ static func build(p_world: Node, p_prefab: SitePrefab, bench: Node3D) -> YardSit
 
 
 var _slots: Dictionary = {}  # anchor name -> Node3D
+var _night_t: float = 0.0
 var _shack: Node3D
 var _bench: Node3D
 
@@ -95,9 +96,9 @@ func _build(bench: Node3D) -> void:
 	(bits["bulb"] as Node3D).position = Vector3(0, 2.15, -0.4)
 	var lamp := SpotLight3D.new()
 	lamp.light_color = Color(1.0, 0.85, 0.65)
-	lamp.light_energy = 2.0
-	lamp.spot_range = 3.5
-	lamp.spot_angle = 50.0
+	lamp.spot_range = 5.0
+	lamp.spot_angle = 58.0
+	YardArt.night_light(lamp, 9.0)  # [art-bases] the bench's work light: a pool you can see at night
 	lamp.position = Vector3(0, 2.2, -0.4)
 	lamp.rotation_degrees = Vector3(-90, 0, 0)
 	shack.add_child(lamp)
@@ -144,8 +145,9 @@ func _build(bench: Node3D) -> void:
 		holder.add_child(sl)
 		var light := SpotLight3D.new()
 		light.light_color = Color(1.0, 0.82, 0.6)
-		light.spot_range = 12.0
-		light.spot_angle = 55.0
+		light.spot_range = 11.0
+		light.spot_angle = 62.0
+		YardArt.night_light(light, YardArt.LAMP_ENERGY)
 		light.shadow_enabled = i == 0
 		light.rotation_degrees = Vector3(-90, 0, 0)
 		holder.add_child(light)
@@ -154,8 +156,7 @@ func _build(bench: Node3D) -> void:
 			bits["street_light"] = light
 		else:
 			YardArt.street_lamp().into(sl, 0.15)
-			light.position.y = YardArt.LAMP_HEAD_Y - 0.12
-			light.light_energy = 2.6
+			light.position.y = YardArt.LAMP_HEAD_Y - 0.3
 			_extra_lamps.append(holder)
 	await BuildBudget.check("yard site")  # [v5load]
 	var gen_holder: Node3D = _slot("generator")
@@ -244,6 +245,12 @@ func _build(bench: Node3D) -> void:
 
 
 func _process(delta: float) -> void:
+	_night_t -= delta
+	if _night_t <= 0.0:  # [art-bases] lamps and machine lights follow the sun (YardArt.drive_night_lights)
+		_night_t = 0.25
+		var sky: Variant = world.get("sky_director") if world else null
+		if sky is SkyDirector and (sky as SkyDirector).sun:
+			YardArt.drive_night_lights(get_tree(), (sky as SkyDirector).sun.global_basis.z)
 	_poll -= delta
 	if _poll <= 0.0:
 		_poll = 1.0
@@ -258,11 +265,12 @@ func _apply() -> void:
 		var roofed: bool = fr != null and fr.visible
 		_roof_sign.visible = roofed
 		_bench_sign.visible = not roofed
+	OutpostPad.set_powered(get_tree() if is_inside_tree() else null, YardBuilds.built("generator"))  # [art4] deck-edge lights
 	var lamps: bool = YardBuilds.built("lamps")
 	for h: Node3D in _extra_lamps:
 		_show(h, lamps)
 		YardArt.set_powered(h, lamps)
-	_show(_composter, YardBuilds.built("composter"))
+	_show(_composter, YardBuilds.built("composter") and not AutoGrow.on())  # [v13goals] an old save's press stays packed away: no seeds to make
 	var radio: bool = YardBuilds.built("radio")
 	_show(_radio, radio)
 	YardArt.set_powered(_radio, radio)
@@ -326,17 +334,14 @@ static func bin_bay(dep: Vector3, bin: Vector3) -> Node3D:
 	bay.position = Vector3(dep.x, 0.07, (dep.z + bin.z) * 0.5)  # on the pad's slab
 	var sz := Vector2(4.6, absf(dep.z - bin.z) + 4.4)  # x across, z along
 	var k := YardArt.Kit.new()
-	for side: int in 4:  # a dark band inside the paint, so the bay reads against the pale pad
-		var ax: bool = side < 2
-		var sg: float = -1.0 if side % 2 == 0 else 1.0
-		k.box(Vector3(sz.x, 0.01, 0.5) if ax else Vector3(0.5, 0.01, sz.y), Vector3(0, 0.005, sg * (sz.y * 0.5 - 0.25)) if ax else Vector3(sg * (sz.x * 0.5 - 0.25), 0.005, 0), Color(0.24, 0.25, 0.26))
-	for side: int in 4:  # the painted border
-		var along_x: bool = side < 2
-		var sgn: float = -1.0 if side % 2 == 0 else 1.0
-		var len_: float = sz.x if along_x else sz.y
-		var p := Vector3(0, 0.035, sgn * (sz.y * 0.5 - 0.09)) if along_x else Vector3(sgn * (sz.x * 0.5 - 0.09), 0.035, 0)
-		k.hazard(Vector3(len_, 0.012, 0.16) if along_x else Vector3(0.16, 0.012, len_), p)
-	k.decal("chevrons", Vector2(1.2, 0.36), Vector3(sz.x * 0.5 - 0.5, 0.045, 0), Vector3(-90, 90, 0))
+	# [art4] The bay's hazard bands and arrows are painted on the quay itself now (worn, in the pad's
+	# own maps: art/models/outpost/build_pad_maps.py BAY); here only its steel corner studs remain.
+	for sx: float in [-1.0, 1.0]:
+		for gz: float in [-1.0, 1.0]:
+			if sx < 0.0:
+				continue  # the west side is the quay's kerb
+			k.box(Vector3(0.16, 0.022, 0.16), Vector3(sx * (sz.x * 0.5 - 0.11), 0.016, gz * (sz.y * 0.5 - 0.11)), YardArt.GUNMETAL, Vector3.ZERO, 0.006)
+			k.box(Vector3(0.07, 0.012, 0.07), Vector3(sx * (sz.x * 0.5 - 0.11), 0.03, gz * (sz.y * 0.5 - 0.11)), YardArt.YELLOW, Vector3.ZERO, 0.004)
 	bay.add_child(k.mi(0.2, "BayPaint"))
 	var post := Node3D.new()
 	post.name = "BayLamp"
@@ -348,13 +353,14 @@ static func bin_bay(dep: Vector3, bin: Vector3) -> Node3D:
 	var sign_y: float = float(MachineArt.sign_def("trash_bin").get("post_height", 2.7))
 	for side: float in [0.0, 180.0]:
 		MachineArt.put_sign(lamp_kit, "trash_bin", Basis(Vector3.UP, deg_to_rad(45.0 + side)) * Vector3(0, 0, 0.14) + Vector3(0, sign_y, 0), Vector3(0, 45.0 + side, 0))
-	post.add_child(lamp_kit.mi(0.15, "Post"))
+	var post_mi: MeshInstance3D = lamp_kit.mi(0.15, "Post")
+	post.add_child(post_mi)
 	var light := SpotLight3D.new()
 	light.name = "BayLight"
 	light.light_color = Color(1.0, 0.86, 0.62)
-	light.light_energy = 3.0
 	light.spot_range = 8.0
-	light.spot_angle = 50.0
+	light.spot_angle = 56.0
+	YardArt.night_light(light, 14.0)  # [art-bases] the bin bay's lamp: the brightest pool of the yard
 	light.position = Vector3(0, YardArt.LAMP_HEAD_Y - 0.12, 0)
 	light.rotation_degrees = Vector3(-72, -135, 0)
 	post.add_child(light)

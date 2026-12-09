@@ -64,7 +64,7 @@ static func state(crew: SphereCrew, u: Dictionary) -> int:
 			return HELLO
 		"work", "refill":
 			return HELP if str(u["role"]) == "clean" and bool(crew.short_haul.get(int(u["hub"]), false)) else WORK
-		"to_depot", "to_baler", "unload":
+		"to_depot", "to_baler":
 			return CARRY
 		"go", "to_bale", "to_refill":
 			return MOVE
@@ -95,7 +95,7 @@ static func line(crew: SphereCrew, u: Dictionary) -> String:
 			return TranslationServer.translate(str(WORK_LINE.get(role, WORK_LINE["clean"])))
 		"to_bale":
 			return TranslationServer.translate("Fetching a bale.")
-		"to_depot", "unload":
+		"to_depot":
 			return TranslationServer.translate("Carrying bales home.")
 		"to_baler":
 			return TranslationServer.translate("Tipping junk into the baler.")
@@ -147,13 +147,14 @@ static func hub_summary(crew: SphereCrew, hub: int) -> Dictionary:
 		"bales_waiting": crew.bales_waiting(hub), "needs_hauler": n > 0 and needs_hauler(crew, hub), "text": text, "log": crew.hub_log.get(hub, {})}
 
 
-## What a hub's crew did while Lumi was away, as one line ("" if nothing worth saying).
+## What a base's crew did while Lumi was at another base, as one line ("" if nothing worth saying).
+## No "while you were away": those were the words of the removed offline card (owner item 110).
 static func away_text(cells: int, cubes: float) -> String:
 	if cells <= 0 and cubes < 1.0:
 		return ""
 	var cu: String = BigNum.from_float(cubes).format()
 	if cubes < 1.0:
-		return TranslationServer.translate_plural("While you were away, your robots here cleaned %d hex.", "While you were away, your robots here cleaned %d hexes.", cells) % cells
+		return TranslationServer.translate_plural("Your robots here cleaned %d hex.", "Your robots here cleaned %d hexes.", cells) % cells
 	if cells <= 0:
-		return TranslationServer.translate("While you were away, your robots here earned %s cubes.") % cu
-	return TranslationServer.translate_plural("While you were away, your robots here cleaned %d hex and earned %s cubes.", "While you were away, your robots here cleaned %d hexes and earned %s cubes.", cells) % [cells, cu]
+		return TranslationServer.translate("Your robots here earned %s cubes.") % cu
+	return TranslationServer.translate_plural("Your robots here cleaned %d hex and earned %s cubes.", "Your robots here cleaned %d hexes and earned %s cubes.", cells) % [cells, cu]

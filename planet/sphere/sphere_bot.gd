@@ -97,22 +97,14 @@ func distance_to_goal() -> float:
 	return d
 
 
-## [g11] The fastest a robot may drive toward a point `d_m` away that lies `err` rad off its nose and
-## still get there: the circle it can turn (speed / turn_rate) must pass through the point. With
-## Drive Motors and Mk tiers a Haul Bug drives 19 m/s and turned a 4 m circle round its bale for
-## good (every home Haul Bug "stuck" from 96 bot minutes, soak of 8 Dec).
-func turn_limit(d_m: float, err: float) -> float:
-	if err < 0.05:
-		return INF
-	return maxf(turn_rate * d_m / (2.0 * sin(minf(err, PI * 0.5))) * 0.8, 0.4)
-
-
 func has_goal() -> bool:
 	return goal != Vector3.ZERO
 
 
 func _process(delta: float) -> void:
+	var ht: int = Hitch.t()
 	step(delta)
+	Hitch.mark("robot bodies", ht)
 
 
 func step(delta: float) -> void:
@@ -139,9 +131,11 @@ func step(delta: float) -> void:
 			if not path.is_empty() and d_m < 6.0:
 				aim = SphereMath.slerp_safe(goal, path[0], clampf(1.0 - d_m / 6.0, 0.0, 1.0) * 0.5)
 			desired = SphereSteer.seek(dir, aim, heading)
-			# [g11] The braking stretch grows with the speed (2 m was 0.1 s for an upgraded Haul Bug).
-			spd = speed * (SphereSteer.arrive(d_m, stop_m, maxf(2.0, speed * 0.6)) if path.is_empty() else 1.0)
-			spd = minf(spd, turn_limit(d_m if path.is_empty() else maxf(d_m, 1.5), absf(heading.signed_angle_to(SphereMath.tangent_dir(desired, dir, heading), dir))))
+			spd = speed * (SphereSteer.arrive(d_m, stop_m, 2.0) if path.is_empty() else 1.0)
+			if path.is_empty():
+				# The turning circle (speed / turn_rate) must fit in the gap left, or a fast robot (a
+				# Haul Bug with its speed upgrades) circles a goal beside it and never gets there.
+				spd = minf(spd, maxf(turn_rate * d_m * 0.5, 0.3))
 	if swarm:
 		var near: Array = swarm.neighbors(self, 8.0)
 		var sep: Vector3 = SphereSteer.separation(dir, near, body_radius * 2.6, surface.radius)

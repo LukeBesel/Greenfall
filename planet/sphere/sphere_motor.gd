@@ -23,6 +23,14 @@ var decel: float = 22.0
 var turn_rate: float = 9.0
 var gravity: float = 20.0
 var speed: float = 4.6
+## [g9] A little mass. ease_rate (1/s): near the speed he is asked for, the push fades with what is
+## left of the gap (gap x ease_rate, never under ease_floor m/s2), so he eases onto his top speed
+## and settles to a stop instead of hitting both like a switch; far from it accel / decel rule as
+## before. 0 = plain ramps (robots, the walker demo). turn_max (rad/s): the fastest his body turns
+## to face the way he goes (0 = no cap: an about-face snapped 99 degrees round in 0.1 s).
+var ease_rate: float = 0.0
+var ease_floor: float = 1.5
+var turn_max: float = 0.0
 ## Boosted top speed = speed * boost_mult; boost_ramp = seconds to reach it from walking.
 var boost_mult: float = 4.0
 ## [orbD] Vehicle multiplier on the walking top speed (the hover-sled sets it; Patch keeps
@@ -188,6 +196,8 @@ func step(body: CharacterBody3D, wish: Vector3, delta: float, boost: bool = fals
 		rate = maxf(accel * 0.6, (top - speed) / maxf(boost_ramp, 0.01))
 	if not grounded:
 		rate *= air_control
+	if ease_rate > 0.0:  # [g9]
+		rate = minf(rate, maxf((target - hv).length() * ease_rate, ease_floor))
 	hv = hv.move_toward(target, rate * delta)
 	# --- Vertical ---------------------------------------------------------------------------
 	var ride: float = ride_height + boost_lift * ease_b
@@ -306,7 +316,11 @@ func step(body: CharacterBody3D, wish: Vector3, delta: float, boost: bool = fals
 		var hd1: Vector3 = SphereMath.tangent_dir(SphereMath.transport_vec(hd, u, u1), u1, f)
 		if f.dot(hd1) < -0.98:
 			f = (f + SphereMath.any_perpendicular(u1) * 0.05).normalized()
-		fwd = SphereMath.tangent_dir(SphereMath.slerp_safe(f, hd1, SphereMath.damp(turn_rate, delta)), u1, f)
+		var k_turn: float = SphereMath.damp(turn_rate, delta)
+		var ang: float = f.angle_to(hd1)
+		if turn_max > 0.0 and ang * k_turn > turn_max * delta:  # [g9] a body with weight does not whip round
+			k_turn = turn_max * delta / ang
+		fwd = SphereMath.tangent_dir(SphereMath.slerp_safe(f, hd1, k_turn), u1, f)
 	else:
 		fwd = SphereMath.tangent_dir(SphereMath.transport_vec(fwd, u, u1), u1, fwd)
 	hv = SphereMath.tangent(SphereMath.transport_vec(hv, u, u1), u1)

@@ -7,8 +7,17 @@ extends Node
 ## other node sees it, and re-sends the right action as an InputEventAction. Keyboard M and the
 ## other toggle_goals bindings (G, touchpad, paddle 1) are untouched.
 ## It keeps itself the root's last child, so its _input runs first (input goes last child first).
+## [prompts] It also keeps the hold's progress for the prompts (progress(): the goals glyph fills
+## up in amber while View is held), takes other holds' progress (report(), e.g. a "hold to open"
+## elsewhere), and, when the controller in use is unplugged and no other is left, turns the
+## prompts back to keyboard and mouse at once.
 
 signal sent(action: String)
+
+## action -> [progress 0..1, msec it was last reported]: holds in progress, for the prompts.
+static var _holds: Dictionary = {}
+## A hold that stops reporting for this long is over (reports come every frame).
+const LAPSE_MS: int = 120
 
 const HOLD_S: float = 0.5
 const SHORT_ACTION: String = "open_globe"
@@ -18,6 +27,20 @@ var _held: bool = false
 var _t: float = 0.0
 var _fired_long: bool = false
 var _release_next: String = ""
+
+
+## How far a hold of this action has got (0 when it is not being held).
+static func progress(action: String) -> float:
+	var e: Array = _holds.get(action, [])
+	if e.is_empty() or Time.get_ticks_msec() - int(e[1]) > LAPSE_MS:
+		return 0.0
+	return float(e[0])
+
+
+## A hold elsewhere reports its progress every frame it runs (0..1); it lapses by itself when the
+## reports stop.
+static func report(action: String, p: float) -> void:
+	_holds[action] = [clampf(p, 0.0, 1.0), Time.get_ticks_msec()]
 
 
 static func install(tree: SceneTree) -> void:
@@ -32,6 +55,19 @@ static func install(tree: SceneTree) -> void:
 ## True for a pad button event that is bound to the map action.
 static func is_hold_button(event: InputEvent) -> bool:
 	return event is InputEventJoypadButton and InputMap.has_action(SHORT_ACTION) and event.is_action(SHORT_ACTION, true)
+
+
+func _ready() -> void:
+	Input.joy_connection_changed.connect(_on_joy_connection)
+
+
+## [prompts] The pad in use went away and no other is connected: back to keyboard prompts.
+func _on_joy_connection(device: int, connected: bool) -> void:
+	if connected or not Settings.last_input_pad or device != Settings.last_pad_device:
+		return
+	if Input.get_connected_joypads().is_empty():
+		Settings.last_input_pad = false
+		Settings.input_device_changed.emit(false)
 
 
 func _input(event: InputEvent) -> void:
@@ -60,6 +96,10 @@ func _process(delta: float) -> void:
 		if _t >= HOLD_S:
 			_fired_long = true
 			send(LONG_ACTION)
+		# A tap stays a tap: the fill only shows once the press is clearly a hold.
+		report(LONG_ACTION, 1.0 if _fired_long else clampf((_t - 0.12) / (HOLD_S - 0.12), 0.0, 1.0))
+	elif _held:
+		report(LONG_ACTION, 1.0)
 
 
 ## Press now, release next frame (like a real button tap).

@@ -12,7 +12,7 @@ shader_type spatial;
 render_mode diffuse_burley, specular_schlick_ggx;
 
 uniform vec4 paint_color : source_color = vec4(0.9, 0.86, 0.76, 1.0);
-uniform vec4 paint_color2 : source_color = vec4(0.06, 0.06, 0.07, 1.0);
+uniform vec4 paint_color2 : source_color = vec4(0.1, 0.1, 0.11, 1.0);
 uniform float paint_amount : hint_range(0.0, 1.0) = 1.0;    // 0 = bare base material
 uniform int pattern = 0;                                      // 1 = hazard stripes
 uniform bool paint_from_vertex = false;                       // paint colour from CUSTOM0 (KitMesh.Builder), a > 0.5 = hazard
@@ -26,7 +26,7 @@ uniform float grime_height = 0.9;
 uniform float dust : hint_range(0.0, 1.0) = 0.2;
 uniform float streaks : hint_range(0.0, 1.0) = 0.2;           // rain/rust streaks on walls
 uniform float paint_roughness = 0.5;
-uniform float paint_saturation = 0.25;
+uniform float paint_saturation = 0.08;  // [art4] was 0.25: candy colours read as toys
 uniform float paint_metallic = 0.0;
 uniform float clearcoat_amt = 0.0;
 uniform float base_metallic = 0.9;                            // metal plates; 0 for concrete
@@ -116,7 +116,7 @@ void fragment() {
 	pc = mix(pc, vec3(dot(pc, vec3(0.3, 0.55, 0.15))) * 1.08 + vec3(0.04, 0.03, 0.02), fade * 0.55);
 	// brighter primer halo just inside the chips (worn edges read as light lines, like painted toys)
 	float halo = smoothstep(1.0 - edge_wear - 0.18, 1.0 - edge_wear, edge * (0.2 + chip_noise * 0.95)) * (1.0 - edge_chip);
-	pc = mix(pc, pc * 1.15 + vec3(0.02), halo * 0.3 * paint_amount);
+	pc = mix(pc, pc * 1.12 + vec3(0.015), halo * 0.14 * paint_amount);  // [art4] thinner: the bright halo read as a painted toy
 	// AGX (the game's tonemapper) desaturates: push paint saturation back up a little
 	float lum = dot(pc, vec3(0.2126, 0.7152, 0.0722));
 	pc = clamp(mix(vec3(lum), pc, 1.0 + paint_saturation), 0.0, 1.0);
@@ -126,7 +126,7 @@ void fragment() {
 	float base_r = mix(b_arm.g, r_arm.g, r_mask);
 	float base_m = mix(base_metallic * (0.6 + 0.4 * b_arm.b), 0.15, r_mask);
 	vec3 alb = mix(base, pc, paint);
-	float rough = mix(base_r, paint_roughness + fine * 0.12, paint);
+	float rough = mix(base_r, paint_roughness + fine * 0.12 + (big - 0.5) * 0.22, paint);  // [art4] smudges: roughness is never one number
 	float metal = mix(clamp(base_m, 0.0, 1.0), paint_metallic, paint);
 	float nstr = mix(base_normal_strength, paint_normal_strength, paint);
 	// rust streaks running down from edges on walls
@@ -143,7 +143,8 @@ void fragment() {
 	// baked AO (vertex) + texture AO
 	float ao = mix(1.0, vcol.g, ao_strength);
 	ao *= mix(1.0, b_arm.r, 1.0 - paint * 0.7);
-	alb *= mix(0.55, 1.0, ao);
+	alb *= mix(0.68, 1.0, ao);  // [art4b] was 0.55
+	alb = max(alb, vec3(0.045));  // [art4b] grime x streaks x occlusion stacked to pure black: night frames crushed
 
 	tx = vec3(tx.xy * nstr + n.zy, abs(tx.z) * n.x);
 	ty = vec3(ty.xy * nstr + n.xz, abs(ty.z) * n.y);

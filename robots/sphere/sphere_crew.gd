@@ -337,62 +337,53 @@ func _hopper_contents(units: float) -> Dictionary:
 ## Where a hauler unloads: the nearest working scale (the Depot or an outpost's, as the flat
 ## Outposts.nearest_depot), and for a near hauler the conveyor's hopper when Stations.haul_drop
 ## says it is closer. Returns a unit direction; sets u["drop"].
-## [g11] How near the hopper a Haul Bug must stand to unload onto the belt (its own slot is on a
-## ring round the hopper), and how near Lumi must be for bales to be put on the belt at all:
-## further off nobody sees it and the ground there has no collider, so they are sold as at the scale.
-const HOPPER_REACH_M: float = 9.0
-const UNLOAD_WATCH_M: float = 60.0
-## A belt that takes nothing for this long (backed up): the rest is sold as at the scale.
-const UNLOAD_GIVEUP_S: float = 12.0
+## [v14qa] The conveyor's hopper (world) when a Haul Bug stands within reach of it, else ZERO (the
+## bales are then sold as at the Depot: never dropped loose on the pad).
+const HOPPER_REACH_M: float = 5.0
 
 
-## The conveyor a Haul Bug can unload onto from where it stands, or null.
-func _conveyor_for(u: Dictionary) -> Conveyor:
-	var bot: SphereBot = u["bot"]
-	if bot == null or not add_cube_fn.is_valid():
-		return null
-	var st: Stations = Stations.of(bot)
+static func conveyor_drop_point(bot: Variant) -> Vector3:
+	if not (bot is Node3D) or not is_instance_valid(bot):
+		return Vector3.ZERO
+	var st: Stations = Stations.of(bot as Node3D)
 	if st == null or st.conveyor == null or not is_instance_valid(st.conveyor):
-		return null
+		return Vector3.ZERO
 	var hp: Vector3 = st.conveyor._g(st.conveyor.hopper_pos())
-	if bot.global_position.distance_to(hp) > HOPPER_REACH_M:
-		return null
-	if focus == null or not is_instance_valid(focus) or focus.global_position.distance_to(hp) > UNLOAD_WATCH_M:
-		return null
-	return st.conveyor
+	return hp if (bot as Node3D).global_position.distance_to(hp) < HOPPER_REACH_M else Vector3.ZERO
 
 
-## [g11] A Haul Bug by the hopper hands the belt its bales one at a time, each as the turntable
-## comes free, straight off its back: a bale is never loose on the pad. (They were all spawned at
-## once in a column over the hopper, 0.7 m apart: with Lumi over 70 m away they hung there asleep,
-## up to 12 bales and 8.2 m high, the crew adopted them as lying bales and hauled them again. Soak of
-## 8 Dec: 21 "[bales] WARN ... in the air" from bot minute 85.)
-func _unload(u: Dictionary, dt: float) -> void:
-	var carry: Array = u["carry"]
-	var cv: Conveyor = _conveyor_for(u)
-	u["work_t"] = float(u["work_t"]) + dt
-	if not carry.is_empty() and cv != null and float(u["work_t"]) < UNLOAD_GIVEUP_S:
-		if cv.can_take():
-			var bot: SphereBot = u["bot"]
-			var cube := JunkCube.create(BigNum.from_float(float(carry.back())), SphereBales.bale_info(10.0))
-			add_cube_fn.call(cube)
-			cube.global_position = bot.global_position + surface.up_at(bot.global_position) * 0.9
-			if cv.take_bale(cube):
-				carry.pop_back()
-				u["work_t"] = 0.0
-				SphereBales.dress_cargo(bot, carry.size())
-			else:
-				cube.queue_free()
-		return
-	var v: float = 0.0
-	for x: float in carry:
-		v += x
-	cash(v, int(u["hub"]))
-	carry.clear()
-	u["drop"] = ""
-	SphereBales.dress_cargo(u["bot"], 0)
-	u["mode"] = "idle"
-	u["rescan"] = 0.0
+## The hopper pad holds four bales lying side by side (it is 1.8 m square, a bale 0.6 m).
+const HOPPER_SLOTS: Array[Vector2] = [Vector2(-0.42, -0.42), Vector2(0.42, -0.42), Vector2(-0.42, 0.42), Vector2(0.42, 0.42)]
+const HOPPER_SLOT_CLEAR_M: float = 0.5
+
+
+## The free spots (world) on the conveyor's hopper pad for a Haul Bug in reach of it: at most
+## `n`, none where a bale lies already. A load used to be stacked in one column, 0.7 m apart: 7
+## bales stood 4.7 m high (9 after the carry upgrades: 7.5 m, `[bales] WARN 9 bales in the air` in
+## a soak), fell off the pad, lay round it, became the crew's again and were fetched and stacked
+## again while 43 bales waited at base 1.
+static func conveyor_drop_spots(bot: Variant, n: int) -> Array[Vector3]:
+	var out: Array[Vector3] = []
+	if n <= 0 or conveyor_drop_point(bot) == Vector3.ZERO:
+		return out
+	var cv: Conveyor = Stations.of(bot as Node3D).conveyor
+	var lying: Array[Vector3] = []
+	for c: Node in cv.get_tree().get_nodes_in_group("junk_cube"):
+		var jc: JunkCube = c as JunkCube
+		if jc != null and not jc.carried and not jc.claimed and not jc.is_queued_for_deletion() and cv.pad_contains(jc.global_position):
+			lying.append(cv._l(jc.global_position))
+	for s: Vector2 in HOPPER_SLOTS:
+		if out.size() >= n:
+			break
+		var lp: Vector3 = cv.hopper_pos() + Vector3(s.x, 0.5, s.y)
+		var free: bool = true
+		for q: Vector3 in lying:
+			if Vector2(q.x - lp.x, q.z - lp.z).length() < HOPPER_SLOT_CLEAR_M:
+				free = false
+				break
+		if free:
+			out.append(cv._g(lp))
+	return out
 
 
 func _haul_target(u: Dictionary) -> Vector3:
@@ -408,7 +399,7 @@ func _haul_target(u: Dictionary) -> Vector3:
 		var to: Vector3 = Stations.haul_drop(u["bot"], surface.ground(d))
 		if to.distance_to(surface.ground(d)) > 0.5:
 			u["drop"] = "conveyor"
-			return _drop_spot_at(u, surface.up_at(to))  # [g11] its own slot by the hopper, not all on one point
+			return surface.up_at(to)
 	return _drop_spot_at(u, d)
 
 
@@ -758,14 +749,19 @@ func route(from: int, to: int, role: String = "clean") -> PackedInt32Array:
 	if _loose_to.size() > 400:
 		_loose_to.clear()
 	if float(_loose_to.get(key, -1.0)) < _t:
+		var rt: int = Hitch.t()
 		var strict: PackedInt32Array = SpherePath.astar_grid(grid, from, to, pass_fn, 6000)
+		Hitch.mark("crew route", rt)
 		if not strict.is_empty():
 			return strict
 		_loose_to[key] = _t + LOOSE_S
 	var loose_fn: Callable = func(c: int) -> bool: return cells.state[c] != 5
 	if role == "skim":
 		loose_fn = func(_c: int) -> bool: return true
-	return SpherePath.astar_grid(grid, from, to, loose_fn, 6000)
+	var lt: int = Hitch.t()
+	var loose: PackedInt32Array = SpherePath.astar_grid(grid, from, to, loose_fn, 6000)
+	Hitch.mark("crew route (loose)", lt)
+	return loose
 
 
 ## [v5play] Targets the strict route failed for: routed loosely until then (no second failing search).
@@ -1004,8 +1000,10 @@ func _answer_call(u: Dictionary, z: Dictionary) -> void:
 # --- Loop -------------------------------------------------------------------------------------
 
 func _process(delta: float) -> void:
+	var ht: int = Hitch.t()
 	tick(delta)
 	_maybe_report()
+	Hitch.mark("crew", ht)
 
 
 ## One crew step: near robots think every frame (their SphereBots move themselves), far robots
@@ -1099,6 +1097,10 @@ func _promote(u: Dictionary) -> void:
 		bd.name = "Badge"
 		b.add_child(bd)
 		bd.setup(str(u["role"]), BotBadge.top_of(b.visual) + 0.22, int(u["tier"]))
+		var lf := BotLife.new()  # how it carries itself: looks at Lumi, nods, rests (visual only)
+		lf.name = "Life"
+		b.add_child(lf)
+		lf.setup(self, u)
 	u["bot"] = b
 	u.erase("spd0")
 	_near_n += 1
@@ -1194,8 +1196,6 @@ func _think(u: Dictionary, dt: float) -> void:
 			_work(u, dt)
 		"hello":  # [v6crew]
 			_hello(u, dt)
-		"unload":  # [g11]
-			_unload(u, dt)
 		"refill":
 			u["work_t"] = float(u["work_t"]) + dt
 			var tank: float = _tank(u)
@@ -1241,10 +1241,6 @@ func _find_job(u: Dictionary) -> bool:
 
 func _route_to(u: Dictionary, c: int, mode: String) -> bool:
 	var here: int = unit_cell(u)
-	if str(u["role"]) != "skim":  # [g11] off its hub's land (it drove out to a bale by the shore): back from the nearest shore
-		var hl: int = haul_cell(here, int(u["hub"]), 4)
-		if hl >= 0:
-			here = hl
 	var p: PackedInt32Array = route(here, c, str(u["role"]))
 	if p.is_empty():
 		if DevHooks.has("crew-debug"):  # [v5play]
@@ -1254,9 +1250,8 @@ func _route_to(u: Dictionary, c: int, mode: String) -> bool:
 			var nb_ok2: int = 0
 			for o2: int in grid.neighbors(c):
 				nb_ok2 += 1 if cells.state[o2] != 5 and not blocked.has(o2) else 0
-			print("[crew] no path: %s %s %s from cell %d (state %d blocked %s, %d open nbrs) to cell %d (state %d blocked %s, %d open nbrs) %.0f m; on the hub's land: from %s, to %s (%d hexes)" % [u["name"], u["role"], mode,
-				here, cells.state[here], blocked.has(here), nb_ok, c, cells.state[c], blocked.has(c), nb_ok2, grid.distance_m(here, c),
-				haul_land(int(u["hub"])).has(here), haul_land(int(u["hub"])).has(c), haul_land(int(u["hub"])).size()])
+			print("[crew] no path: %s %s %s from cell %d (state %d blocked %s, %d open nbrs) to cell %d (state %d blocked %s, %d open nbrs) %.0f m" % [u["name"], u["role"], mode,
+				here, cells.state[here], blocked.has(here), nb_ok, c, cells.state[c], blocked.has(c), nb_ok2, grid.distance_m(here, c)])
 		_skip[c] = _t + SKIP_S
 		if mode == "go":
 			release(c)
@@ -1286,15 +1281,25 @@ func _arrive(u: Dictionary) -> void:
 			u["mode"] = "idle"
 			u["rescan"] = 0.0
 		"to_depot":
-			var v: float = 0.0
-			for x: float in u["carry"]:
-				v += x
 			u["log"]["hauled"] = float(u["log"]["hauled"]) + (u["carry"] as Array).size()
-			if str(u.get("drop", "")) == "conveyor" and _conveyor_for(u) != null:
-				u["mode"] = "unload"  # [g11] bale by bale onto the belt (_unload)
-				u["work_t"] = 0.0
-				return
-			cash(v, int(u["hub"]))
+			var spots: Array[Vector3] = []
+			if str(u.get("drop", "")) == "conveyor" and add_cube_fn.is_valid():
+				spots = conveyor_drop_spots(u["bot"], (u["carry"] as Array).size())
+			# Real bales onto the conveyor's hopper; the belt carries them to the Depot.
+			# [v14qa] ON the hopper's pad (the belt takes only what lies there): they were dropped
+			# where the Haul Bug stopped, a step short of it, beside the Depot, where nothing picks
+			# a loose bale up (38 on the home pad by 91 bot minutes, travel helper's soak).
+			# Side by side, as many as the pad has room for; the rest of the load is sold as at
+			# the Depot (see conveyor_drop_spots).
+			for k: int in spots.size():
+				var x: float = (u["carry"] as Array)[k]
+				var cube := JunkCube.create(BigNum.from_float(x), SphereBales.bale_info(10.0))
+				add_cube_fn.call(cube)
+				cube.global_position = spots[k]
+			var rest: float = 0.0
+			for k: int in range(spots.size(), (u["carry"] as Array).size()):
+				rest += float((u["carry"] as Array)[k])
+			cash(rest, int(u["hub"]))
 			(u["carry"] as Array).clear()
 			u["drop"] = ""
 			SphereBales.dress_cargo(u["bot"], 0)
@@ -1459,6 +1464,23 @@ func _free_spot(d: Vector3) -> Vector3:
 	return d
 
 
+## Whether a Haul Bug can drive up to a bale lying at `d`: the spot itself, or a spot within its
+## reach of the bale (ARRIVE_M), is clear of the buildings. A bale Lumi put down in a nook between
+## buildings was taken for the crew's, and a Haul Bug stood 10 m from it, stalled, again and again
+## ("[soak] WARN robot Piston-50 (haulbug) stuck ... mode to_bale").
+const HAUL_STAND_M: float = 2.0
+
+
+func hauler_can_reach(d: Vector3) -> bool:
+	if swarm == null or not _inside_building(d, HAUL_CLEAR_M):
+		return true
+	for k: int in 8:
+		var side: Vector3 = SphereMath.any_perpendicular(d).rotated(d, float(k) / 8.0 * TAU)
+		if not _inside_building(SphereMath.advance(d, side, HAUL_STAND_M / surface.radius)[0], HAUL_CLEAR_M):
+			return true
+	return false
+
+
 func _inside_building(d: Vector3, margin: float = 0.35) -> bool:
 	for ob: Array in swarm.obstacles_near(d, margin + 0.05):
 		if d.angle_to(ob[0]) * surface.radius < float(ob[1]) + margin:
@@ -1618,9 +1640,13 @@ func _check_stall(u: Dictionary, dt: float) -> void:
 	u["unstuck_at"] = _t  # [v7play] is_stuck: only a recent escape counts
 	if int(u["job"]) >= 0:
 		_skip[int(u["job"])] = _t + SKIP_S
-	var sbi: int = _bale_index(int(u["bale"]))
-	if sbi >= 0:  # [g11] a bale it could not get to: another one next (it took the same bale again at once)
-		bales[sbi]["skip"] = _t + SKIP_S
+	# A Haul Bug that cannot get to its bale leaves that hex's bales for a while, as after a
+	# failed route (_find_haul): it had no job cell to skip, took the same bale again at once
+	# and stood by it for good ("[soak] WARN robot Rivet-42 (haulbug) stuck at cell 100362 mode
+	# to_bale", every minute for 10 minutes, while other bales waited).
+	var bi: int = _bale_index(int(u["bale"]))
+	if bi >= 0 and str(u["mode"]) == "to_bale":
+		_skip[int(bales[bi]["cell"])] = _t + SKIP_S
 	_drop_job(u)
 	u["stall_t"] = 0.0
 
@@ -1647,7 +1673,6 @@ func _drop_bale(u: Dictionary) -> void:
 		at = surface.up_at(_approach(surface.ground(at), surface.ground(d), HAUL_CLEAR_M))
 	if cells.state[grid.cell_at(at)] == 5:  # a Skimmer's bale goes on the nearest shore
 		at = _shore_of(grid.cell_at(at))
-	at = haul_spot(at, int(u["hub"]))  # [g11] a shore the Haul Bugs can drive to (not an island's)
 	bales.append({"id": _bale_seq, "cell": grid.cell_at(at), "dir": at, "value": value, "units": units_in, "claimed": "",
 		"info": SphereBales.bale_info(units_in)})
 	u["log"]["bales"] = float(u["log"]["bales"]) + 1.0
@@ -1661,77 +1686,40 @@ func _drop_bale(u: Dictionary) -> void:
 ## 88 min, main and v10base): bales Lumi pressed over a lake (Hover Jets) lay on lake cells, and a
 ## Haul Bug that drove up to one stood on a lake cell itself; a land route can neither end nor
 ## start there. The last stretch to the bale is the bale's own spot (_append_goal), as before.
+## An island counts as lake here too (_no_land_way): at 77 bot minutes of a soak both home Haul
+## Bugs went for a bale on a land hex with lake on every side, found no path ("[crew] no path ...
+## to cell 25185 (state 1 blocked false, 0 open nbrs)"), and tried it again every few seconds for
+## the rest of the run while 46 bales waited at base 1.
 func land_cell(c: int) -> int:
-	if c < 0 or cells.state[c] != 5:
+	if c < 0 or not _no_land_way(c):
 		return c
-	for k: int in grid.cells_around(c, 4):
-		if cells.state[k] != 5 and not blocked.has(k):
+	for k: int in grid.cells_around(c, SHORE_RINGS):
+		if not blocked.has(k) and not _no_land_way(k):
 			return k
 	return c
 
 
-## [g11] The land a hub's Haul Bugs can drive to: every cell joined to its scale over land (the
-## graph of the loose route), within HAUL_LAND_M. A bale anywhere else can never be fetched: lakes
-## cut islands and far shores off, and Lumi flies over them (Hover Jets) and presses bales there.
-## Soak of 8 Dec: "no path" again from bot minute 80, to a bale on a hex ringed by lake.
-const HAUL_LAND_M: float = 700.0
-## A bale this many hexes off that land (on the lake by the shore) is still fetched from the shore.
-const HAUL_SHORE_RINGS: int = 2
-var _land: Dictionary = {}  # hub -> {cell: true}
+## How far (hexes) a shore is looked for from a lake hex. It was 4: a Skimmer in the middle of a
+## wider lake pressed its bale onto the water, where no route ends ("[crew] no path: ... to cell
+## 100200 (state 5 blocked false, 0 open nbrs)", four such bales at 100 bot minutes, tried by both
+## home Haul Bugs every half minute).
+const SHORE_RINGS: int = 12
 
 
-func haul_land(hub: int) -> Dictionary:
-	if _land.has(hub):
-		return _land[hub]
-	var start: int = land_cell(depot_of(hub))
-	var seen: Dictionary = {start: true}
-	var q: PackedInt32Array = PackedInt32Array([start])
-	var lim: float = HAUL_LAND_M / surface.radius
-	var o: Vector3 = grid.centers[hub]
-	var i: int = 0
-	while i < q.size():
-		var c: int = q[i]
-		i += 1
-		for k: int in grid.nbr_count[c]:
-			var nb: int = grid.nbr[c * SphereGrid.MAX_N + k]
-			if seen.has(nb) or cells.state[nb] == 5 or o.angle_to(grid.centers[nb]) > lim:
-				continue
-			seen[nb] = true
-			q.append(nb)
-	_land[hub] = seen
-	return seen
+## A lake cell, or a land cell with lake on every side: no land route starts or ends there.
+func _no_land_way(c: int) -> bool:
+	if cells.state[c] == 5:
+		return true
+	for o: int in grid.neighbors(c):
+		if cells.state[o] != 5:
+			return false
+	return true
 
 
-## The cell a Haul Bug of `hub` drives to for a bale on cell `c`: c itself on its land, the nearest
-## shore for a bale just off it, -1 for one it cannot fetch.
-func haul_cell(c: int, hub: int, p_rings: int = HAUL_SHORE_RINGS) -> int:
-	var land: Dictionary = haul_land(hub)
-	if land.has(c):
-		return c
-	var best: int = -1
-	var bd: float = INF
-	for k: int in grid.cells_around(c, p_rings):
-		if land.has(k):
-			var d: float = grid.centers[c].angle_to(grid.centers[k]) + (0.5 if blocked.has(k) else 0.0)
-			if d < bd:
-				bd = d
-				best = k
-	return best
-
-
-## Where a bale made at `at` (unit direction) may lie so the hub's Haul Bugs can fetch it: there,
-## or the middle of the nearest hex they can drive to.
-func haul_spot(at: Vector3, hub: int) -> Vector3:
-	var c: int = grid.cell_at(at)
-	if haul_land(hub).has(c):
-		return at
-	var k: int = haul_cell(c, hub, 8)
-	return grid.centers[k] if k >= 0 else at
-
-
+## Where a Skimmer's bale goes: the nearest shore a Haul Bug can drive to (not an island).
 func _shore_of(c: int) -> Vector3:
-	for k: int in grid.cells_around(c, 4):
-		if cells.state[k] != 5 and not blocked.has(k):
+	for k: int in grid.cells_around(c, SHORE_RINGS):
+		if not blocked.has(k) and not _no_land_way(k):
 			return grid.centers[k]
 	return grid.centers[c]
 
@@ -1783,10 +1771,8 @@ func _find_haul(u: Dictionary, here: int) -> bool:
 				continue
 			if hubs.size() > 1 and grid.distance_m(int(bales[i]["cell"]), int(u["hub"])) > reach:
 				continue  # [v6crew] another hub's bale: its own haulers take it
-			if float(_skip.get(int(bales[i]["cell"]), -1.0)) >= _t or float(bales[i].get("skip", -1.0)) >= _t:
+			if float(_skip.get(int(bales[i]["cell"]), -1.0)) >= _t:
 				continue  # [v5play] no way there just now: the next bale, not the same one for ever
-			if haul_cell(int(bales[i]["cell"]), int(u["hub"])) < 0:
-				continue  # [g11] across the water: not this hub's to fetch
 			var d: float = _haul_score(u, here, bales[i], carry.size(), taken)
 			if d < best_d:
 				best_d = d
@@ -1794,7 +1780,7 @@ func _find_haul(u: Dictionary, here: int) -> bool:
 	if best >= 0:
 		bales[best]["claimed"] = u["name"]
 		u["bale"] = int(bales[best]["id"])
-		if _route_to(u, haul_cell(int(bales[best]["cell"]), int(u["hub"])), "to_bale"):
+		if _route_to(u, int(bales[best]["cell"]), "to_bale"):
 			_append_goal(u, bales[best].get("dir", Vector3.ZERO))  # right up to the bale
 			return true
 		bales[best]["claimed"] = ""
@@ -1845,8 +1831,6 @@ func status_text(u: Dictionary) -> String:
 			return "hauling %d bales" % (u["carry"] as Array).size()
 		"to_baler":
 			return "tipping into the baler"
-		"unload":
-			return "unloading %d bales onto the belt" % (u["carry"] as Array).size()
 		"to_refill", "refill":
 			return "refilling"
 	return "idle: %s" % (str(u["idle"]) if str(u["idle"]) != "" else "waiting")
@@ -1943,7 +1927,8 @@ func from_dict(d: Dictionary) -> void:
 	for r: Dictionary in d.get("robots", []):
 		var dv: Array = r.get("dir", [0, 1, 0])
 		var dir := Vector3(float(dv[0]), float(dv[1]), float(dv[2])).normalized()
-		var u: Dictionary = spawn(str(r["type"]), int(r.get("tier", 0)), grid.cell_at(dir), int(r.get("hub", hub_cell)), str(r.get("name", "")))
+		var rtype: String = str(r["type"]) if Economy.robots.has(str(r["type"])) else "scoopie"  # [v13goals] a retired type (Seedling, Drip) cleans
+		var u: Dictionary = spawn(rtype, int(r.get("tier", 0)), grid.cell_at(dir), int(r.get("hub", hub_cell)), str(r.get("name", "")))
 		var hv: Array = r.get("heading", [0, 0, 0])
 		var rec: Dictionary = u["rec"]
 		rec["dir"] = dir
@@ -1962,14 +1947,6 @@ func from_dict(d: Dictionary) -> void:
 		bales.append({"id": _bale_seq, "cell": int(b["cell"]), "dir": bd, "value": float(b["value"]), "units": float(b.get("units", 0.0)), "claimed": ""})
 		if b.has("raw"):
 			bales[-1]["raw"] = float(b["raw"])
-	_land.clear()
-	for b2: Dictionary in bales:  # [g11] a save with bales no Haul Bug can drive to: onto the nearest shore they can
-		var bh: int = nearest_hub(b2["dir"])
-		if haul_cell(int(b2["cell"]), bh) < 0:
-			var k: int = haul_cell(int(b2["cell"]), bh, 8)
-			if k >= 0:
-				b2["cell"] = k
-				b2["dir"] = grid.centers[k]
 	cashed = float(d.get("cashed", 0.0))
 	hub_log.clear()  # [v6crew]
 	var hld: Dictionary = d.get("hub_log", {})

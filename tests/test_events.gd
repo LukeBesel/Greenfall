@@ -64,7 +64,7 @@ func test_pick_event_is_weighted() -> void:
 func test_eligibility_from_context() -> void:
 	var early: Dictionary = WorldEvents.eligible_ids({"junk_hexes": 30, "planted": 0, "robots": 0, "max_hex_level": 1, "parts_left": 3, "flags": {"has_baler": true, "has_signal_finder": true}})
 	assert_false(early["supply_drop"], "[pace] no crates out of the sky")
-	assert_true(early["salvage_surge"])
+	assert_false(early.has("salvage_surge"), "the 3x surge is gone (owner, 8 Dec 2026)")
 	assert_true(early["rare_part_signal"])
 	assert_false(early["rain_shower"], "rain needs plants")
 	assert_false(early["robot_hiccup"], "hiccup needs a robot")
@@ -72,7 +72,6 @@ func test_eligibility_from_context() -> void:
 	assert_false(early.has("ledger_audit"), "the audit event is gone")
 	var fresh: Dictionary = WorldEvents.eligible_ids({"junk_hexes": 30, "parts_left": 3, "flags": {}})  # [pace]
 	assert_false(fresh["rare_part_signal"], "the violet beam needs the Signal Finder")
-	assert_false(fresh["salvage_surge"], "bale bonuses need the Baler")
 	var late: Dictionary = WorldEvents.eligible_ids({"junk_hexes": 0, "planted": 40, "robots": 6, "max_hex_level": 5, "parts_left": 0})
 	assert_false(late["supply_drop"])
 	assert_false(late["rare_part_signal"])
@@ -91,11 +90,11 @@ func test_director_state_persists_in_flags() -> void:
 	var st: Dictionary = WorldEvents.persist_state()
 	assert_almost_eq(float(st["next_in"]), float(WorldEvents.sched()["first_after_s"]), 0.01)
 	st["next_in"] = 77.0
-	st["recent"] = ["salvage_surge"]
+	st["recent"] = ["rain_shower"]
 	var d: Dictionary = JSON.parse_string(JSON.stringify(GameState.to_dict()))
 	GameState.from_dict(d)
 	assert_almost_eq(float(WorldEvents.persist_state()["next_in"]), 77.0, 0.01)
-	assert_eq(WorldEvents.persist_state()["recent"], ["salvage_surge"])
+	assert_eq(WorldEvents.persist_state()["recent"], ["rain_shower"])
 
 
 # --- Streak --------------------------------------------------------------------------------------
@@ -160,10 +159,10 @@ func test_offer_uses_tier_numbers() -> void:
 
 func test_contract_requirements_filter_templates() -> void:
 	var ids: Array = Contracts.available_templates({}, []).map(func(t: Dictionary) -> String: return str(t["id"]))
-	assert_false("plant" in ids, "planting contracts wait for seeds")
+	assert_false("plant" in ids, "no planting requests (v13goals)")
 	assert_true("scoop" in ids)
 	var ids2: Array = Contracts.available_templates({"seeds_unlocked": true, "first_sprout": true}, ["scoop"]).map(func(t: Dictionary) -> String: return str(t["id"]))
-	assert_true("plant" in ids2 and "sustain" in ids2)
+	assert_false("plant" in ids2 or "sustain" in ids2 or "bloom" in ids2, "not even with an old save's seed flags")
 	assert_false("scoop" in ids2, "no duplicates on the board")
 
 

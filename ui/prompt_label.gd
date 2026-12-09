@@ -10,6 +10,9 @@ var template: String = ""
 var font_px: int = 13
 var color: Color = UITheme.MUTED
 var align_center: bool = false
+## [prompts] The parts on screen now (rebuilt only when they change: a rebind, a device switch).
+var _parts: Array = []
+var _fade: Tween
 
 
 func _init(p_template: String = "", p_px: int = 13, p_color: Color = UITheme.MUTED) -> void:
@@ -23,16 +26,42 @@ func _init(p_template: String = "", p_px: int = 13, p_color: Color = UITheme.MUT
 func _ready() -> void:
 	if align_center:
 		alignment = BoxContainer.ALIGNMENT_CENTER
-	Settings.input_device_changed.connect(func(_p: bool) -> void: _rebuild())
+	Settings.input_device_changed.connect(_on_device)
+	Settings.changed.connect(_rebuild)  # [prompts] a rebind or another pad family shows at once
 	_rebuild()
 
 
+func _on_device(_pad: bool) -> void:
+	_rebuild()
+
+
+## [prompts] A hint that appears or goes away fades (0.15 s) instead of popping; one that changes
+## while shown swaps in place.
 func set_template(t: String) -> void:
 	if t == template and get_child_count() > 0:
 		return
+	var was_empty: bool = template.strip_edges() == ""
+	var now_empty: bool = t.strip_edges() == ""
+	if not is_inside_tree():
+		template = t
+		return
+	if _fade and _fade.is_valid():
+		_fade.kill()
+	if now_empty and not was_empty:
+		_fade = create_tween()
+		_fade.tween_property(self, "modulate:a", 0.0, 0.15)
+		_fade.tween_callback(func() -> void:
+			template = t
+			_rebuild())
+		return
 	template = t
-	if is_inside_tree():
-		_rebuild()
+	_rebuild()
+	if was_empty and not now_empty:
+		modulate.a = 0.0
+		_fade = create_tween()
+		_fade.tween_property(self, "modulate:a", 1.0, 0.15)
+	else:
+		modulate.a = 1.0
 
 
 ## Parses the template for one device into [["text", s] | ["glyph", action]] parts (pure).
@@ -80,10 +109,14 @@ static func parse(t: String, pad: bool) -> Array:
 
 
 func _rebuild() -> void:
+	var parts: Array = parse(template, Settings.last_input_pad)
+	if parts == _parts and get_child_count() > 0:
+		return  # same words and keys: the badges redraw themselves (PromptGlyph listens too)
+	_parts = parts
 	for ch: Node in get_children():
 		remove_child(ch)
 		ch.queue_free()
-	for p: Array in parse(template, Settings.last_input_pad):
+	for p: Array in parts:
 		if p[0] == "text":
 			var l := UITheme.label(str(p[1]), font_px, color)
 			l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
