@@ -62,7 +62,7 @@ void fragment() {
 	if (cut < 0.5) {
 		discard;
 	}
-	vec3 green = mix(vec3(0.05, 0.09, 0.03), vec3(0.125, 0.19, 0.055), lf.y);  // [a2] olive, shade to mid of the art direction's living green (never lime)
+	vec3 green = mix(vec3(0.075, 0.115, 0.05), vec3(0.17, 0.225, 0.085), lf.y);  // [a2] olive, shade to mid of the art direction's living green (never lime)
 	vec3 dry = mix(vec3(0.12, 0.095, 0.05), vec3(0.23, 0.18, 0.085), lf.y);  // [a2] dead leaves are brown, not yellow lights in the green
 	float dead = smoothstep(0.45, 0.8, vnoise(p * 0.25 + 40.0)) * (1.0 - alive) + step(0.93, lf.y) * 0.6;
 	vec3 c = mix(green, dry, clamp(dead, 0.0, 1.0));

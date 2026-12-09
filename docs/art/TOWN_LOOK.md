@@ -23,6 +23,18 @@ Seen, not this track's: the yard pad's speckled slabs with thick black joints (A
 along the lake edge and the holo fence (A4 / ART_DIRECTION 4), violet guide arrows (G-tracks), the flat
 noon light (A4).
 
+## Stage 2 (9 Dec, after the art director's review 2; board `docs/art/town_stage2.jpg`)
+- **One ground ramp (X1)**, in `planet/sphere/sphere_ground.gdshader`: dirty = dusty matt grime (lighter), swept = dark damp
+  earth (darker, a soft sheen), then moss, then grass. `clean`, `dirt` and the wetness block are this track's; the `verd`
+  block is the light track's. Streets and pavements (TownRoad) read the effects track's trail map the same way
+  (`CleanTrail.register`), so a sweep leaves a dark path on them too. Not yet seen: a real scoop pass rendered.
+- **Murals (X2)**: the flower murals and the billboard poster are gone. One ghost sign a town (bleached, peeled, saturation
+  under 0.3) and an empty board on the billboard frame (its posts and colliders stay where they were).
+- Dressing puddles are shallow water near the ground's tone (were dark discs / blue-white slabs); lot slabs are dark.
+- Open: ivy still reads near black on sunlit pale walls at dusk and too bright close up at noon (needs leaf light, not just
+  albedo); a cleaned lot in building shade at dusk is dark (ground band 24 before the last lift); the shore lot's sand is the
+  water track's beach; brick scale; skyline; the lamp near the camera at 6,18; the Crane Court sign in the launch cone.
+
 ## Tools
 - `tools/town/look_preview.tscn`: a 10 s rig for these materials without the globe:
   `xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 960x540 res://tools/town/look_preview.tscn -- --out=/abs/x.png [--what=litter,ivy,road] [--globe=1]`.

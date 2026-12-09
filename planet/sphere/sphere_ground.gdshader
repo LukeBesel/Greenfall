@@ -150,7 +150,7 @@ void fragment() {
 	// grime, lighter; SWEPT = dark damp earth (this `clean`), darker than the dirt it was under, so
 	// the reward reads at a glance; then moss in the cracks, then grass (verd, below).
 	dirt = mix(dirt, vec3(0.2, 0.18, 0.155) * tint_dirt, 0.3 * (1.0 - far_k));
-	vec3 clean = mix(tri(tex_clean, p, w), tri(tex_dirt, p * 0.7, w), 0.45) * vec3(0.27, 0.25, 0.235) * tint_clean;
+	vec3 clean = mix(tri(tex_clean, p, w), tri(tex_dirt, p * 0.7, w), 0.45) * vec3(0.33, 0.305, 0.285) * tint_clean;
 	vec3 grass = tri(tex_grass, p * 0.8, w) * vec3(0.85, 1.0, 0.8) * tint_grass;
 	// [light] A planted / growing / restored cell that the regrowth drives (verd) takes its cover
 	// from there: this old full cover drew it as flat dry turf over the drifts and the soil.
