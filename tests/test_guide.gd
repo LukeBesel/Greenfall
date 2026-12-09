@@ -121,9 +121,12 @@ func test_the_clarity_log_counts_every_guide_drawn() -> void:
 	assert_eq(ClarityLog.guides(get_tree()).size(), 0)
 	a.visible = true
 	a._alpha = 1.0
+	a._trail_alpha = 0.0
 	assert_eq(Array(ClarityLog.guides(get_tree())), ["beam"])
 	m._alpha = 1.0
 	assert_eq(Array(ClarityLog.guides(get_tree())), ["beam", "marker"], "two at once: the log's FAULT(two)")
+	a._trail_alpha = 1.0
+	assert_eq(Array(ClarityLog.guides(get_tree())), ["beam + trail", "marker"], "the trail is part of the beam, not a second guide")
 
 
 func test_the_trail_runs_for_a_new_place_then_rests() -> void:

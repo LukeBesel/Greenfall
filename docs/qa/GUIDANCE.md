@@ -91,3 +91,13 @@ Frames: `docs/qa/guide/steps_day_newart.jpg` (day, the checklist's first and las
   30 min); no second card at the far bases any more; 51 `FAULT(two)`, every one "beam, landmark mark" at a far base (G2,
   `planet/sites/hub_purpose.gd` `_mark`). No `empty`, `nothing`, `stuck`, `mismatch` or `reach` fault. 1 nudge. 8 bursts of 4
   messages in 30 s, at 3.7, 6.7, 23.0, 26.8, 33.4, 41.3, 42.4 and 49.6 min (calm).
+- Far-base and travel-step frames on the new art: `docs/qa/guide/far_base_newart.jpg` (base 2 on arrival, twice; "Fly to the
+  next base" at home with 0 and with 5K cubes; states forced with `--orbit-hop=9 --hop-skip --objective=16` / `--objective=15`).
+  - **Arrival at Garden Row: the card says "Wake base 2 of 6" and two price chips, and nothing in the picture says what to do
+    first** (no beam, no visible outline, no line on the card after its why has folded; Lumi stands at the rocket with its
+    prompt). For G1/G2: the card's line for the base's first step ("Clean hexes round this base") should stay up while that
+    step runs, and the first hex needs a visible outline (A5).
+  - "Fly to the next base" at home: the rocket is behind the camera; all that points is the edge arrow, about 8 px, violet, on
+    the screen's left edge (and the trail, which starts behind Lumi here). The pad's own painted amber arrows on the ground
+    sit beside it and are far larger: once the guide turns amber they will read as the guide (A3/A5).
+  - The clarity log now prints `drawn: beam + trail` while the trail's arrows draw.

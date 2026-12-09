@@ -189,6 +189,11 @@ func shown_alpha() -> float:
 	return _alpha if visible else 0.0
 
 
+## [guide] True while the trail's arrows draw (the clarity log prints "beam + trail").
+func trail_shown() -> bool:
+	return shown_alpha() > 0.0 and _trail_alpha > 0.2
+
+
 ## [guide] Where the beam draws now, or null.
 func shown_pos() -> Variant:
 	return _shown if shown_alpha() > 0.0 else null
