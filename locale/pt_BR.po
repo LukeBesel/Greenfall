@@ -647,7 +647,7 @@ msgstr "LUZ  ÁGUA  VIDA"
 msgid "Base %d"
 msgstr "Base %d"
 
-#: planet/orbit_layers.gd:201
+#: planet/orbit_layers.gd:204
 msgid "Press  {open_globe}  to see how much of the planet is clean"
 msgstr "Aperte  {open_globe}  para ver quanto do planeta está limpo"
 
@@ -909,7 +909,7 @@ msgstr ""
 "PRENSA DE COMPOSTO  Nv %d\n"
 "funil %d%%  →  sementes"
 
-#: plants/garden.gd:458
+#: plants/garden.gd:461
 msgid "A hex is fully restored. Something small is already living in it."
 msgstr "Um hexágono está totalmente restaurado. Algo pequenininho já vive nele."
 
@@ -929,11 +929,11 @@ msgstr "      SUSTENTADO  %d%%"
 msgid "      THIRSTY"
 msgstr "      COM SEDE"
 
-#: plants/hex_levels.gd:301
+#: plants/hex_levels.gd:304
 msgid "HEX LV %d  %s"
 msgstr "HEX NV %d  %s"
 
-#: plants/hex_levels.gd:306
+#: plants/hex_levels.gd:309
 msgid "Hex Lv %d  %s.   %s"
 msgstr "Hex Nv %d  %s.   %s"
 
@@ -2114,7 +2114,7 @@ msgstr "Objetivo concluído  ·  %s"
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "Enfardadeira instalada. Encha seu peito e aperte [%s] para fazer um fardo."
 
-#: story/objectives.gd:1431 story/objectives.gd:1706 tools/walk_opening.gd:1031
+#: story/objectives.gd:1431 story/objectives.gd:1708 tools/walk_opening.gd:1031
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "Seu peito está cheio. Aperte [%s] para fazer um fardo."
 
@@ -2126,47 +2126,47 @@ msgstr "Há uma peça de robô enterrada por perto. Siga a leitura PEÇA ENTERRA
 msgid "A robot part is buried nearby. Walk toward it. When it beeps, dig."
 msgstr "Há uma peça de robô enterrada por perto. Ande até ela. Quando apitar, cave."
 
-#: story/objectives.gd:1707
+#: story/objectives.gd:1709
 msgid "Your chest is full. Bring it to the bin."
 msgstr "Seu peito está cheio. Leve até a lixeira."
 
-#: story/objectives.gd:1725 story/objectives.gd:1749
+#: story/objectives.gd:1727 story/objectives.gd:1760
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr "Pesado demais. Compre Força de levantamento na bancada."
 
-#: story/objectives.gd:1736
+#: story/objectives.gd:1738
 msgid "Your chest is full. Follow the beam to this base's bin."
 msgstr "Seu baú está cheio. Siga o feixe até a lixeira desta base."
 
-#: story/objectives.gd:1736
+#: story/objectives.gd:1738
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "Seu peito está cheio. Volte para casa: a lixeira fica embaixo da fumaça alta."
 
-#: story/objectives.gd:1742 tools/walk_travel.gd:404
+#: story/objectives.gd:1744 tools/walk_travel.gd:404
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "Leve seu fardo até a balança ao lado da lixeira desta base."
 
-#: story/objectives.gd:1743
+#: story/objectives.gd:1747
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "Leve seu fardo para casa: a balança fica embaixo da fumaça alta."
 
-#: story/objectives.gd:1743 ui/settings_panel.gd:854
+#: story/objectives.gd:1753 ui/settings_panel.gd:854
 msgid "Carry your bale to the scale by the bin."
 msgstr "Leve seu fardo até a balança, ao lado da lixeira."
 
-#: story/objectives.gd:1755 ui/list_detail.gd:850
+#: story/objectives.gd:1766 ui/list_detail.gd:850
 msgid "Dig up parts, or find them in trash."
 msgstr "Desenterre peças ou ache-as no lixo."
 
-#: story/objectives.gd:1764
+#: story/objectives.gd:1775
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "O foguete espera na plataforma. Casa é o primeiro da lista."
 
-#: story/objectives.gd:1765
+#: story/objectives.gd:1776
 msgid "Head home: follow the beam to the tall smoke."
 msgstr "Volte para casa: siga o feixe até a fumaça alta."
 
-#: story/objectives.gd:1776
+#: story/objectives.gd:1787
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "Nada para pegar aqui. Ande até onde tem mais lixo."
 
@@ -5104,7 +5104,7 @@ msgid "WREN SIGNAL   %d%%"
 msgstr "SINAL DA WREN   %d%%"
 
 #: ui/hud.gd:523
-msgid "HEX  %d%% CLEAR"
+msgid "HEX  %d%% CLEAN"
 msgstr "HEX  %d%% LIMPO"
 
 #: ui/hud.gd:543
@@ -5112,7 +5112,7 @@ msgid "CARRYING %d/%d"
 msgstr "CARREGANDO %d/%d"
 
 #: ui/hud.gd:616
-msgid "HEX  CLEAR"
+msgid "HEX  CLEAN"
 msgstr "HEX  LIMPO"
 
 #: ui/hud.gd:620
@@ -12391,6 +12391,14 @@ msgstr "Baia de robôs. Dois robôs limpam duas vezes mais rápido."
 msgid "One robot can't clean a whole planet. Build another at the Bot Bay."
 msgstr "Um robô não consegue limpar um planeta inteiro. Construa outro na baia de robôs."
 
+#: data/objectives.json:objectives[hex10].desc
+msgid "Your robots help. The more is clean, the faster it greens."
+msgstr "Seus robôs ajudam. Quanto mais limpo, mais rápido fica verde."
+
+#: data/objectives.json:objectives[hex10].lines
+msgid "On to ten clean hexes. Your robots are learning from you, Lumi."
+msgstr "Rumo a dez hexágonos limpos. Seus robôs estão aprendendo com você, Lumi."
+
 #: data/objectives.json:objectives[haul].desc
 msgid "Bot Bay. It sells your robots' bales for you."
 msgstr "Baia de robôs. Ele vende os fardos dos seus robôs para você."
@@ -12402,14 +12410,6 @@ msgstr "Continue limpando. A WREN está procurando os planos do Haul Bug."
 #: data/objectives.json:objectives[haul].lines
 msgid "Your robots' bales are piling up. A Haul Bug will carry them to the scale."
 msgstr "Os fardos dos seus robôs estão se acumulando. Um Haul Bug vai levá-los até a balança."
-
-#: data/objectives.json:objectives[hex10].desc
-msgid "Your robots help. The more is clean, the faster it greens."
-msgstr "Seus robôs ajudam. Quanto mais limpo, mais rápido fica verde."
-
-#: data/objectives.json:objectives[hex10].lines
-msgid "Ten hexes next. Let the robots do their share."
-msgstr "Agora, dez hexágonos. Deixe os robôs fazerem a parte deles."
 
 #: data/objectives.json:objectives[base2].text
 msgid "Rebuild the base to level 2"
@@ -16917,14 +16917,98 @@ msgstr "Aquele pórtico sucateou a frota de mineração quando o dinheiro acabou
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Um mundo de ferrugem, verde. Os velhos guindastes têm flores aos pés. As contas estão fechadas, {name}. Nós as equilibramos."
 
-#~ msgid "Fix the Settlers' old workbench: press  {interact}"
-#~ msgstr "Conserte a velha bancada dos Colonos: aperte  {interact}"
+#~ msgid "Snap! A %s for your Collection."
+#~ msgstr "Clique! Uma foto (%s) para a sua Coleção."
+
+#~ msgid "A scratched CD turned up in the rubble."
+#~ msgstr "Um CD arranhado apareceu no entulho."
+
+#~ msgid "Something shiny turned up in the cleared rubble. An old CD!"
+#~ msgstr "Algo brilha no entulho limpo. Um CD antigo!"
+
+#~ msgid "Lumi rattles back up into the yard. That was odd."
+#~ msgstr "Lumi volta chacoalhando para o pátio. Que estranho."
+
+#~ msgid "Your chest is empty. Scoop some trash first."
+#~ msgstr "Seu baú está vazio. Recolha um pouco de lixo primeiro."
+
+#~ msgid "Salvaged: %s"
+#~ msgstr "Resgatado: %s"
+
+#~ msgid "Recovered: %s"
+#~ msgstr "Recuperado: %s"
+
+#~ msgid "%s %s assembled. It looks around, then gets to work.%s"
+#~ msgstr "%s %s montado. Ele olha em volta e começa a trabalhar.%s"
+
+#~ msgid "%s fleet upgraded to %s."
+#~ msgstr "Frota de %s melhorada para %s."
+
+#~ msgid "%s %s assembled. It looks around, then gets to work."
+#~ msgstr "%s %s montado. Ele olha em volta e começa a trabalhar."
+
+#~ msgid "There. The relay just locked on. Lumi, I can hear you properly now. Clear as the old days."
+#~ msgstr "Pronto. O relé acabou de travar. Lumi, agora eu te ouço direito. Claro como nos velhos tempos."
+
+#~ msgid "Clean hexes round this base. Then wake its %s."
+#~ msgstr "Limpe hexágonos em volta desta base. Depois acorde o %s dela."
+
+#~ msgid "Baler in! Fill your chest, then press [%s] for a bale."
+#~ msgstr "Enfardadeira instalada! Encha o baú e aperte [%s] para um fardo."
+
+#~ msgid "Your detector's found a robot part buried nearby. Follow the BURIED PART reading; it beeps once you're right on top of it."
+#~ msgstr "Seu detector achou uma peça de robô enterrada aqui perto. Siga a leitura PEÇA ENTERRADA; ele apita quando você está bem em cima."
+
+#~ msgid "A part is buried nearby! Walk toward it until it beeps, then dig it up."
+#~ msgstr "Tem uma peça enterrada aqui perto! Ande até ela até apitar e desenterre."
+
+#~ msgid "Too heavy. Upgrade Lift at the bench."
+#~ msgstr "Pesado demais. Melhore a Força de levantamento na bancada."
+
+#~ msgid "Dig up parts and salvage junk to get them."
+#~ msgstr "Desenterre peças e desmonte sucata para conseguir mais."
+
+#~ msgid "Wilderness: %s. New ground, new junk, new colours under it."
+#~ msgstr "Natureza selvagem: %s. Chão novo, sucata nova, cores novas por baixo."
+
+#~ msgid "%d pieces of junk left around the crate"
+#~ msgstr "Restam %d pedaços de sucata em volta da caixa"
+
+#~ msgid "New CDs turn up in the rubble as you clean."
+#~ msgstr "Novos CDs aparecem no entulho enquanto você limpa."
+
+#~ msgid "New CDs turn up in the rubble as you clean. Each planet hides its own."
+#~ msgstr "Novos CDs aparecem no entulho enquanto você limpa. Cada planeta esconde os seus."
+
+#~ msgid "Surveyed %s ago%s"
+#~ msgstr "Mapeado há %s%s"
+
+#~ msgid "Re-survey      %s cubes"
+#~ msgstr "Mapear de novo      %s cubos"
+
+#~ msgid "HEX  %d%% CLEAR"
+#~ msgstr "HEX  %d%% LIMPO"
+
+#~ msgid "HEX  CLEAR"
+#~ msgstr "HEX  LIMPO"
 
 #~ msgid "LOCKED"
 #~ msgstr "BLOQUEADO"
 
-#~ msgid "Clean hexes round this base. Then wake its %s."
-#~ msgstr "Limpe hexágonos em volta desta base. Depois acorde o %s dela."
+#~ msgid "You can buy this now!"
+#~ msgstr "Você já pode comprar isto!"
+
+#~ msgid "Bring every cube to the bench by the pod."
+#~ msgstr "Leve cada cubo até a bancada perto da cápsula."
+
+#~ msgid "Clear the junk around the crate"
+#~ msgstr "Limpe a sucata em volta da caixa"
+
+#~ msgid "Ten hexes next. Let the robots do their share."
+#~ msgstr "Agora, dez hexágonos. Deixe os robôs fazerem a parte deles."
+
+#~ msgid "Fix the Settlers' old workbench: press  {interact}"
+#~ msgstr "Conserte a velha bancada dos Colonos: aperte  {interact}"
 
 #~ msgid "Buy an upgrade at the workbench"
 #~ msgstr "Compre uma melhoria na bancada"
@@ -16998,9 +17082,6 @@ msgstr "Um mundo de ferrugem, verde. Os velhos guindastes têm flores aos pés. 
 #~ msgid "A Haul Bug carries bales for you. Build one at the Bot Bay."
 #~ msgstr "Um Haul Bug carrega os fardos para você. Construa um na baia de robôs."
 
-#~ msgid "On to ten clean hexes. Your robots are learning from you, Lumi."
-#~ msgstr "Rumo a dez hexágonos limpos. Seus robôs estão aprendendo com você, Lumi."
-
 #~ msgid "A bigger base makes more power, and power runs robots. Rebuild it at the workbench."
 #~ msgstr "Uma base maior gera mais energia, e é a energia que move os robôs. Reconstrua a base na bancada."
 
@@ -17064,9 +17145,6 @@ msgstr "Um mundo de ferrugem, verde. Os velhos guindastes têm flores aos pés. 
 #~ msgid "The bench learns to build something new."
 #~ msgstr "A bancada aprende a construir algo novo."
 
-#~ msgid "There. The relay just locked on. Lumi, I can hear you properly now. Clear as the old days."
-#~ msgstr "Pronto. O relé acabou de travar. Lumi, agora eu te ouço direito. Claro como nos velhos tempos."
-
 #~ msgid "The relay's strong enough now to hear the Cradle's old work orders. They're on the Requests board at the workbench."
 #~ msgstr "O relé já capta as velhas ordens de serviço do Cradle. Elas estão no quadro de pedidos, na bancada."
 
@@ -17079,12 +17157,6 @@ msgstr "Um mundo de ferrugem, verde. Os velhos guindastes têm flores aos pés. 
 #~ msgid "Find one of their CDs in the rubble on %s."
 #~ msgstr "Encontre um dos CDs deles no entulho de %s."
 
-#~ msgid "New CDs turn up in the rubble as you clean."
-#~ msgstr "Novos CDs aparecem no entulho enquanto você limpa."
-
-#~ msgid "New CDs turn up in the rubble as you clean. Each planet hides its own."
-#~ msgstr "Novos CDs aparecem no entulho enquanto você limpa. Cada planeta esconde os seus."
-
 #~ msgid ""
 #~ "LM-1  OPTICAL   %s\n"
 #~ "IRIS  f/%.1f      HOPPER  %d%%\n"
@@ -17093,9 +17165,6 @@ msgstr "Um mundo de ferrugem, verde. Os velhos guindastes têm flores aos pés. 
 #~ "LM-1  ÓPTICA   %s\n"
 #~ "ÍRIS  f/%.1f      CAÇAMBA  %d%%\n"
 #~ "%s"
-
-#~ msgid "Bring every cube to the bench by the pod."
-#~ msgstr "Leve cada cubo até a bancada perto da cápsula."
 
 #~ msgid "A helper that cleans or carries bales. Not the fastest at anything, but always where it is needed."
 #~ msgstr "Um ajudante que limpa ou carrega fardos. Não é o mais rápido em nada, mas está sempre onde é preciso."
@@ -17148,15 +17217,6 @@ msgstr "Um mundo de ferrugem, verde. Os velhos guindastes têm flores aos pés. 
 #~ msgid "Requires hub level %d or research: %s."
 #~ msgstr "Requer base nível %d ou a pesquisa: %s."
 
-#~ msgid "Snap! A %s for your Collection."
-#~ msgstr "Clique! Uma foto (%s) para a sua Coleção."
-
-#~ msgid "A scratched CD turned up in the rubble."
-#~ msgstr "Um CD arranhado apareceu no entulho."
-
-#~ msgid "Something shiny turned up in the cleared rubble. An old CD!"
-#~ msgstr "Algo brilha no entulho limpo. Um CD antigo!"
-
 #~ msgid "Past the survey line the junk runs too deep to start on. One district at a time: clean this one, then the rockets take us to the next."
 #~ msgstr "Depois da linha de mapeamento, a sucata é funda demais para começar. Um distrito de cada vez: limpe este e os foguetes nos levam ao próximo."
 
@@ -17166,26 +17226,8 @@ msgstr "Um mundo de ferrugem, verde. Os velhos guindastes têm flores aos pés. 
 #~ msgid "Rocket piece: %s"
 #~ msgstr "Peça do foguete: %s"
 
-#~ msgid "Lumi rattles back up into the yard. That was odd."
-#~ msgstr "Lumi volta chacoalhando para o pátio. Que estranho."
-
-#~ msgid "Your chest is empty. Scoop some trash first."
-#~ msgstr "Seu baú está vazio. Recolha um pouco de lixo primeiro."
-
-#~ msgid "Salvaged: %s"
-#~ msgstr "Resgatado: %s"
-
 #~ msgid "SURGE  %s"
 #~ msgstr "IMPULSO  %s"
-
-#~ msgid "Recovered: %s"
-#~ msgstr "Recuperado: %s"
-
-#~ msgid "%s %s assembled. It looks around, then gets to work.%s"
-#~ msgstr "%s %s montado. Ele olha em volta e começa a trabalhar.%s"
-
-#~ msgid "%s fleet upgraded to %s."
-#~ msgstr "Frota de %s melhorada para %s."
 
 #~ msgid "Fleet %d / %d"
 #~ msgstr "Frota %d / %d"
@@ -17205,9 +17247,6 @@ msgstr "Um mundo de ferrugem, verde. Os velhos guindastes têm flores aos pés. 
 #~ msgid "Tipping junk into the baler."
 #~ msgstr "Despejando lixo na enfardadeira."
 
-#~ msgid "%s %s assembled. It looks around, then gets to work."
-#~ msgstr "%s %s montado. Ele olha em volta e começa a trabalhar."
-
 #~ msgid "HEX CLEAN!  +%s"
 #~ msgstr "HEXÁGONO LIMPO!  +%s"
 
@@ -17219,21 +17258,6 @@ msgstr "Um mundo de ferrugem, verde. Os velhos guindastes têm flores aos pés. 
 
 #~ msgid "Every curiosity on the list, found. Lumi's collection compartment is very full of memories."
 #~ msgstr "Todas as curiosidades da lista, encontradas. O compartimento de coleção de Lumi está lotado de lembranças."
-
-#~ msgid "Baler in! Fill your chest, then press [%s] for a bale."
-#~ msgstr "Enfardadeira instalada! Encha o baú e aperte [%s] para um fardo."
-
-#~ msgid "Your detector's found a robot part buried nearby. Follow the BURIED PART reading; it beeps once you're right on top of it."
-#~ msgstr "Seu detector achou uma peça de robô enterrada aqui perto. Siga a leitura PEÇA ENTERRADA; ele apita quando você está bem em cima."
-
-#~ msgid "A part is buried nearby! Walk toward it until it beeps, then dig it up."
-#~ msgstr "Tem uma peça enterrada aqui perto! Ande até ela até apitar e desenterre."
-
-#~ msgid "Too heavy. Upgrade Lift at the bench."
-#~ msgstr "Pesado demais. Melhore a Força de levantamento na bancada."
-
-#~ msgid "Dig up parts and salvage junk to get them."
-#~ msgstr "Desenterre peças e desmonte sucata para conseguir mais."
 
 #~ msgid "Something surfaced in the cleared ground. A memory shard."
 #~ msgstr "Algo apareceu no chão limpo. Um fragmento de memória."
@@ -17250,9 +17274,6 @@ msgstr "Um mundo de ferrugem, verde. Os velhos guindastes têm flores aos pés. 
 #~ msgid "Bring your chest to the trash bin"
 #~ msgstr "Leve seu peito até a lixeira"
 
-#~ msgid "Wilderness: %s. New ground, new junk, new colours under it."
-#~ msgstr "Natureza selvagem: %s. Chão novo, sucata nova, cores novas por baixo."
-
 #~ msgid "Somewhere under the junk."
 #~ msgstr "Em algum lugar debaixo da sucata."
 
@@ -17261,9 +17282,6 @@ msgstr "Um mundo de ferrugem, verde. Os velhos guindastes têm flores aos pés. 
 
 #~ msgid "Best fleet: %s"
 #~ msgstr "Melhor frota: %s"
-
-#~ msgid "%d pieces of junk left around the crate"
-#~ msgstr "Restam %d pedaços de sucata em volta da caixa"
 
 #~ msgid "%d pieces grabbed at 3x"
 #~ msgstr "%d pedaços pegos a 3x"
@@ -17346,17 +17364,8 @@ msgstr "Um mundo de ferrugem, verde. Os velhos guindastes têm flores aos pés. 
 #~ msgid "Hubs"
 #~ msgstr "Bases"
 
-#~ msgid "Surveyed %s ago%s"
-#~ msgstr "Mapeado há %s%s"
-
-#~ msgid "Re-survey      %s cubes"
-#~ msgstr "Mapear de novo      %s cubos"
-
 #~ msgid "A launch pad: rockets to the next district"
 #~ msgstr "Uma plataforma de lançamento: foguetes para o próximo distrito"
-
-#~ msgid "You can buy this now!"
-#~ msgstr "Você já pode comprar isto!"
 
 #~ msgid "Style Lumi and every robot: colours, eyes, head pieces, toppers, fleet paint. New pieces unlock as you play."
 #~ msgstr "Personalize Lumi e cada robô: cores, olhos, peças de cabeça, enfeites, pintura da frota. Novas peças são desbloqueadas jogando."
@@ -17480,9 +17489,6 @@ msgstr "Um mundo de ferrugem, verde. Os velhos guindastes têm flores aos pés. 
 
 #~ msgid "A supply crate came down %s of you. Clear the junk around it."
 #~ msgstr "Uma caixa de suprimentos caiu ao %s de você. Limpe a sucata em volta."
-
-#~ msgid "Clear the junk around the crate"
-#~ msgstr "Limpe a sucata em volta da caixa"
 
 #~ msgid "Salvage Surge"
 #~ msgstr "Surto de sucata"

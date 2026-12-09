@@ -190,7 +190,7 @@ func test_bot_bay_screen_is_robots_only() -> void:
 
 func test_base_one_comes_before_the_first_flight() -> void:
 	var ids: Array[String] = _ids()
-	var order: Array[String] = ["bench2", "robot", "hex3", "robot2", "haul", "hex10", "base2", "shuttle", "hub_fly_2"]  # [v13goals] no seed or map step  # base 2 before the shuttle: something new while saving up (critic 12)
+	var order: Array[String] = ["bench2", "robot", "hex3", "robot2", "hex10", "haul", "base2", "shuttle", "hub_fly_2"]  # [v13goals] no seed or map step  # base 2 before the shuttle: something new while saving up (critic 12)
 	for i: int in range(1, order.size()):
 		assert_gt(ids.find(order[i]), ids.find(order[i - 1]), "%s comes after %s" % [order[i], order[i - 1]])
 		assert_gt(ids.find(order[i - 1]), -1, order[i - 1])
@@ -235,8 +235,8 @@ func test_old_saves_keep_their_place_in_the_new_order() -> void:
 	for id: String in ["dump3", "baler", "bench2", "robot", "hex3"]:
 		assert_eq(now[Objectives.remap_step(before.find(id), before, now)], id)
 	# The rocket stood but the first flight was not made: back to what base 1 still owes.
-	assert_eq(now[Objectives.remap_step(before.find("hub_fly_2"), before, now)], "haul")
-	assert_eq(now[Objectives.remap_step(before.find("hex10"), before, now)], "haul")
+	assert_eq(now[Objectives.remap_step(before.find("hub_fly_2"), before, now)], "hex10")  # the first step base 1 still owes; with ten hexes clean it passes straight on to the Haul Bug
+	assert_eq(now[Objectives.remap_step(before.find("hex10"), before, now)], "hex10")
 	# Past the Haul Bug in the old order: nothing is put back in front.
 	assert_eq(now[Objectives.remap_step(before.find("tower2"), before, now)], "tower2")
 	assert_eq(now[Objectives.remap_step(before.find("hub_wake_4"), before, now)], "hub_wake_4")
