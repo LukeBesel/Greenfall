@@ -329,7 +329,7 @@ func build(i: int, id: String, free: bool = false) -> bool:
 	if m:
 		Vfx.burst("sparkle", m.global_position + m.global_basis.y * 1.0, Color(1.0, 0.8, 0.4), 0.6)
 	Audio.play("hydraulic", 1.0, -6.0)
-	Audio.play("chime", 1.0, -4.0)
+	Audio.play_turn("chime", 1.0, -4.0)  # [sound] takes its turn with the stingers
 	GameState.inc_stat("far_builds")
 	_block(i)
 	EventBus.toast.emit(tr("Built: %s. It is this base's own.") % FarYard.title(id), "info")

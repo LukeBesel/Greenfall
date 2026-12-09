@@ -638,6 +638,17 @@ func music_sting(sting_name: String) -> void:
 			sound_log.call("played", "sting:" + sting_name, "Jingles", 0.0, 2.0)
 
 
+## A reward one-shot (a fanfare, a chime) that takes its turn with the score's stingers: it plays
+## only when the turn rule lets it (data/sound.json sting_turns, where its name has a rank), so a
+## milestone's fanfare or a goal's chime never lands on a stinger, nor a stinger on it.
+func play_turn(sound: String, pitch: float = 1.0, volume_db: float = 0.0) -> void:
+	if not _sting_ok(sound, Time.get_ticks_msec() * 0.001):
+		if sound_log:
+			sound_log.call("dropped", sound)
+		return
+	play(sound, pitch, volume_db)
+
+
 ## True (and notes the time) when stinger `sting_name` may play at real second `now_s`.
 ## Stingers also take turns (data/sound.json sting_turns): after any stinger, another kind waits
 ## `gap_s`, unless it ranks higher (later in `rank`), which may play at once. A base waking, with

@@ -177,6 +177,23 @@ func test_stingers_take_turns_and_the_bigger_moment_wins() -> void:
 	Audio._sting_any_s = -100.0
 
 
+## The milestone fanfare and the goal and far-base chimes landed in the same seconds as a stinger.
+func test_fanfares_and_chimes_take_their_turn_with_the_stingers() -> void:
+	Audio._sting_last.clear()
+	Audio._sting_any_s = -100.0
+	var rank: Array = SoundCfg._d("sting_turns").get("rank", [])
+	assert_true(rank.has("chime") and rank.has("fanfare"), "both have a rank")
+	assert_true(Audio._sting_ok("motif", 300.0))
+	assert_false(Audio._sting_ok("fanfare", 301.0), "no fanfare on the arrival motif")
+	assert_false(Audio._sting_ok("chime", 302.0), "no chime either")
+	assert_true(Audio._sting_ok("chime", 304.5), "a chime after the turn")
+	assert_false(Audio._sting_ok("hex_clean", 305.0), "and no hex-clean stinger on the chime")
+	for f: String in ["res://scenes/slice_orbit.gd", "res://story/goals.gd", "res://planet/sites/far_yard.gd"]:
+		assert_true(FileAccess.get_file_as_string(f).contains("Audio.play_turn("), "%s plays its reward sound in turn" % f)
+	Audio._sting_last.clear()
+	Audio._sting_any_s = -100.0
+
+
 ## The envelope's strongest 15-45 Hz component, relative to its mean (a steady chop's depth).
 static func _chop_depth(b: PackedFloat32Array) -> float:
 	var hop: int = int(RATE / 400.0)
