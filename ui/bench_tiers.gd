@@ -124,5 +124,5 @@ static func buy(w: Node = null) -> bool:
 		for td: Dictionary in UpgradesScreen.TABS:
 			if str(td["id"]) == str(tab):
 				names.append(TranslationServer.translate(str(td["name"])))
-	EventBus.toast.emit(TranslationServer.translate("%s installed. New workbench tab: %s") % [TranslationServer.translate(str(def(t).get("name", ""))), ", ".join(names)], "goal")
+	EventBus.toast.emit(TranslationServer.translate("%s built. New workbench tab: %s") % [TranslationServer.translate(str(def(t).get("name", ""))), ", ".join(names)], "goal")
 	return true

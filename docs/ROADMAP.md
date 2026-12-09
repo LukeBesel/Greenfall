@@ -7,7 +7,9 @@ Start here in a new session: `docs/PROGRESS.md` (what exists, known issues, next
 
 - **Done:** `tools/run_tests.sh` 76 min -> 20 min with every check kept (steps side by side, GUT beside them; docs/PERFORMANCE.md "Test time"). What the art overhaul costs against main, with the five most expensive additions and a budget each (docs/PERFORMANCE.md "What the art overhaul costs", board `docs/qa/art_cost_views.jpg`).
 - **Found, not fixed (not this track's files):** E by the rocket can pet a cat that walked up (`walk_travel` failed 1 run in 3 on main for it).
-- **Next:** `hex_audit_hubs` (9 min of computing), vendor model textures that are not VRAM-compressed (decoded at every load, texture memory 1.37 GB at the start), load time and memory in rendered runs, a Low preset that stays playable, export size.
+- **Stage 2 (9 Dec):** model textures VRAM-compressed with mipmaps (texture memory at the start views 1366 -> 381 MB, model loads 3.8 -> 0.27 s); the headless load frame 5 s -> 0.18 s (it was headless only); the art guard's "lumi" view was counted under the loading screen (2139 draw calls; 1046 really); a 26-robot crew and grown regrowth measured. docs/PERFORMANCE.md, last three sections.
+- **Found, not this track's:** `walk_opening_spots` "on the lake's edge every key direction moves Lumi or is all lake (1 dead of 64)" failed 1 run in 3 on the merged line.
+- **Next:** the macOS export ships both texture formats (+700 MB before zip: owner's call on an arm64-only preset); `hex_audit_hubs` (9 min of computing in TargetReach's flood); green-town batching (`cine` group, 292 single meshes); a Low preset that stays playable; the Mac's own numbers.
 
 ## 8 Dec 2026: full speed again (owner), helper sessions on their own machines
 
@@ -132,6 +134,20 @@ Open: the cyan slab by the pad is the objective hex (`story/objective_hex.gd`, n
 paints unrendered; the rocket's gear, dirt and lift-fan disc; the signal tower's tip lamp is cyan (`story/signal_tower.gd`);
 far pads have no landing ring; the Locker is still a plain cabinet. Nothing seen on a real GPU.
 
+### Track G10 words (branch `game/words`)
+
+Stage 1 (8 Dec): the first hour's text read in play order and rewritten outside goal data: one name per thing (trash, base, rocket,
+signal tower, workbench, robot, map; Baler upgrades Bale Pressure / Auto Bale; Scoop Reach), WREN's live lines in one voice, upgrade,
+robot, yard-build, bin and Glim text cut to plain short lines; six languages refilled for the 124 changed strings. Before/after:
+`docs/qa/words_first_hour.md`; the applied table `docs/qa/words/stage1.txt`; the tool `tools/reword.py`; voice and glossary rules in
+`docs/LOCALIZATION.md` ("Words: voice and glossary"). Goal-data rewrites (objectives, reasons, achievements) were sent to G1.
+Stage 2: WREN's curiosity, outpost and museum lines, one per signal stage, in her one voice; the eight pools `Wren.MUTED` never
+lets speak deleted; curiosity toasts without the winking last sentence (`docs/qa/words/stage2.txt`). Stage 3: the last second
+names outside goal data (fleet, hub, survey, hopper, junk in the Codex, designs, settings, fabricator). Stage 4 (asked by G7): one
+verb for paying (buy an upgrade, build what stands), Bot Bay labels ("N ROBOTS · ROOM FOR N AT THIS BASE", You have, Working here,
+Model), and `tools/extract_strings.py` now reads `_tr()`: about 30 workbench, Bot Bay and Locker labels had never been translated.
+Next: far-base and frontier lines once G1's branch is merged (same lines), the Codex and song text, robot status words (two sets,
+with G11), "Bale stations" (a third meaning of station), Lv / level / Mk, and older translations that still use the second word.
 ### Track G12 guidance (branch `game/guide`, 8 Dec)
 Findings, frames and what is left: `docs/qa/GUIDANCE.md`. Done: only one beam draws and it fades between places
 (`story/waypoint.gd`), the trail runs only for a new place or when Lumi stands still, the checklist's amber marker stays off
