@@ -19,7 +19,7 @@
       "hud": "Walk to the stuck robot and press {interact}",
       "reward": {"income_s": 50, "parts": [40, 90], "trinket_chance": 0.3}},
     {"id": "wildlife_visit", "name": "Wildlife Visit", "weight": 2, "duration_s": 180, "color": "#9dff8a",
-      "requires": {"hex_level": 4},
+      "requires": {"hex_level": 4, "flag": "photo_taught"},
       "toast": "A visitor %s of you. Come close quietly and press {interact} for a photo.",
       "hud": "Find the visitor and press {interact} for a photo",
       "reward": {"income_s": 60, "trinket_chance": 1.0}},

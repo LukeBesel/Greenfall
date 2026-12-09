@@ -526,7 +526,7 @@ msgstr "鸟儿们觉得你还不错。面包屑袋已加入你的收藏。"
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "这只猫认定你是她的了。来认识一下%s吧。她现在住在这个基地。"
 
-#: fauna/fauna.gd:2260 ui/subtitles.gd:581
+#: fauna/fauna.gd:2260 ui/subtitles.gd:641
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "新发现：%s。已收入图鉴。"
 
@@ -2332,7 +2332,7 @@ msgstr "Cradle号到家了。你可以继续清理 Verdance，想清理多久都
 msgid "%d achievements unlocked. See them in the Codex ({open_codex})."
 msgstr "已解锁 %d 个成就。在图鉴（{open_codex}）里查看。"
 
-#: systems/achievements.gd:178 ui/notify_stack.gd:40 ui/subtitles.gd:579
+#: systems/achievements.gd:178 ui/notify_stack.gd:40 ui/subtitles.gd:639
 msgid "Achievement: %s. %s"
 msgstr "成就：%s。%s"
 
@@ -4961,7 +4961,7 @@ msgstr "基地周围的土地已清理干净"
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "的星球已收复  ·  %s / %s 个陆地六角格"
 
-#: ui/goals_panel.gd:232 ui/list_detail.gd:547 ui/objective_card.gd:428
+#: ui/goals_panel.gd:232 ui/list_detail.gd:547 ui/objective_card.gd:458
 msgid "DONE"
 msgstr "完成"
 
@@ -5709,6 +5709,10 @@ msgstr "第三方资源：CC0，Poly Haven（polyhaven.com）。"
 #: ui/main_menu.gd:860
 msgid "%s [color=#%s]by %s[/color]"
 msgstr "%s [color=#%s]作者：%s[/color]"
+
+#: ui/objective_card.gd:489
+msgid "Parts are buried in the trash. Dig where it beeps."
+msgstr "零件埋在垃圾里。在发出哔哔声的地方挖。"
 
 #: ui/pad_glyphs.gd:12
 msgid "Automatic"

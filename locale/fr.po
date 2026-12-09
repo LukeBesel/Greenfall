@@ -526,7 +526,7 @@ msgstr "Les oiseaux ont décidé que tu étais quelqu'un de bien. Sac de miettes
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "La chatte a décidé que tu étais à elle. Voici %s. Elle vit à cette base maintenant."
 
-#: fauna/fauna.gd:2260 ui/subtitles.gd:581
+#: fauna/fauna.gd:2260 ui/subtitles.gd:641
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "Nouvelle observation : %s. Elle est maintenant dans le Codex."
 
@@ -2338,7 +2338,7 @@ msgstr "Le Cradle est rentré. Tu peux continuer de nettoyer Verdance aussi long
 msgid "%d achievements unlocked. See them in the Codex ({open_codex})."
 msgstr "%d succès débloqués. Retrouve-les dans le Codex ({open_codex})."
 
-#: systems/achievements.gd:178 ui/notify_stack.gd:40 ui/subtitles.gd:579
+#: systems/achievements.gd:178 ui/notify_stack.gd:40 ui/subtitles.gd:639
 msgid "Achievement: %s. %s"
 msgstr "Succès : %s. %s"
 
@@ -4977,7 +4977,7 @@ msgstr "du sol autour de tes bases est propre"
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "de la planète reconquis  ·  %s sur %s hexagones de terre"
 
-#: ui/goals_panel.gd:232 ui/list_detail.gd:547 ui/objective_card.gd:428
+#: ui/goals_panel.gd:232 ui/list_detail.gd:547 ui/objective_card.gd:458
 msgid "DONE"
 msgstr "FAIT"
 
@@ -5725,6 +5725,10 @@ msgstr "Ressources tierces : CC0, Poly Haven (polyhaven.com)."
 #: ui/main_menu.gd:860
 msgid "%s [color=#%s]by %s[/color]"
 msgstr "%s [color=#%s]par %s[/color]"
+
+#: ui/objective_card.gd:489
+msgid "Parts are buried in the trash. Dig where it beeps."
+msgstr "Les pièces sont enfouies dans les déchets. Creuse là où ça bipe."
 
 #: ui/pad_glyphs.gd:12
 msgid "Automatic"

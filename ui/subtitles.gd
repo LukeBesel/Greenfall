@@ -50,7 +50,7 @@ const MAX_QUEUE: int = 8
 ## numbers is replaced by the newer one ("+12 cubes" then "+15 cubes" shows once); low-value lines
 ## that waited too long are dropped; speech and story are never dropped.
 const TOAST_MAX_QUEUE: int = 6
-const STALE_S: Dictionary = {0: 20.0, -1: 12.0}  # [v4calm] was {0: 25, -1: 40}
+const STALE_S: Dictionary = {1: 45.0, 0: 20.0, -1: 12.0}  # [v4calm] was {0: 25, -1: 40}; [guide] a hint or "goal done" line held back 45 s by the pace is stale too
 const TOAST_KINDS: Dictionary = {
 	"story": {"prio": 2, "col": Color(1.0, 0.86, 0.6)},
 	"goal": {"prio": 1, "col": Color(0.7, 0.93, 1.0)},
@@ -119,8 +119,68 @@ static var cut_count: int = 0
 
 
 ## [v4calm] True when a toast is cut (never shown). Same kind mapping as queue_toast.
+## [guide] Also a how-to hint before the first robot is built: until then the card is the one
+## teacher (a play-tester got "A robot part is buried nearby..." under the card "Buy an upgrade"
+## in the first minute, and two keys taught inside 20 s at minute 7).
 static func cut(text: String, kind: String) -> bool:
-	return toast_kind(text, kind) in CUT_KINDS
+	var k: String = toast_kind(text, kind)
+	return k in CUT_KINDS or (k in HINT_KINDS and hints_wait())
+
+
+## [guide] Hints (kinds "hint" and "tip") and the pace of the bar in play.
+const HINT_KINDS: Array[String] = ["hint", "tip"]
+## One new message starts at a time, and no more than PACE_MAX of them inside PACE_WINDOW_S (the
+## clarity log calls four in thirty seconds a burst); one new hint per HINT_GAP_S. A message is a
+## toast or one whole spoken line (its later parts ride along). Film and intro lines are not paced.
+const PACE_WINDOW_S: float = 32.0  # the log counts 30 s of play time; the bar's clock rests while a title hushes it
+const PACE_MAX: int = 3
+const HINT_GAP_S: float = 20.0
+const PACED_SPEAKERS: Array[String] = ["wren"]
+var starts_total: int = 0      # messages that started on the bar (the clarity log's burst count reads it)
+var _starts: Array[float] = []  # the bar's clock at each start inside the window
+var _last_hint: float = -1000.0
+
+
+## [guide] True until the first robot is built.
+static func hints_wait() -> bool:
+	return int(GameState.stats.get("robots_built", 0)) <= 0
+
+
+## [guide] True when queue item `q` begins a message (not a later part of one).
+static func is_start(q: Dictionary) -> bool:
+	if str(q.get("speaker", "")).begins_with("toast:"):
+		return not later_part(str(q.get("key", "")))
+	return bool(q.get("first", true))
+
+
+## [guide] A toast's later parts carry the key "<merge key>#<n>" (queue_toast); merge keys themselves
+## hold "#" where numbers stood, so only a trailing "#<digits>" marks a later part.
+static func later_part(key: String) -> bool:
+	var at: int = key.rfind("#")
+	return at >= 0 and at < key.length() - 1 and key.substr(at + 1).is_valid_int()
+
+
+## [guide] True when `q` is held to the pace (a toast or WREN in play; never the film's lines).
+static func is_paced(q: Dictionary) -> bool:
+	var spk: String = str(q.get("speaker", ""))
+	return spk.begins_with("toast:") or spk in PACED_SPEAKERS
+
+
+## [guide] Seconds the bar must still wait before `q` may start (0 = now): the window holds PACE_MAX
+## starts already, or `q` is a hint and the last hint started under HINT_GAP_S ago.
+static func pace_wait(q: Dictionary, starts: Array[float], last_hint: float, now: float) -> float:
+	if not is_paced(q) or not is_start(q):
+		return 0.0
+	var wait: float = 0.0
+	var inside: Array[float] = []
+	for t: float in starts:
+		if now - t < PACE_WINDOW_S:
+			inside.append(t)
+	if inside.size() >= PACE_MAX:
+		wait = inside[inside.size() - PACE_MAX] + PACE_WINDOW_S - now
+	if str(q.get("speaker", "")).substr(6) in HINT_KINDS:
+		wait = maxf(wait, last_hint + HINT_GAP_S - now)
+	return maxf(wait, 0.0)
 
 
 ## [v4calm] Seconds of empty bar after a line before the next one: a short beat between spoken
@@ -528,7 +588,7 @@ func queue_line(text: String, speaker: String = "") -> void:
 		while from < _queue.size() and int(_queue[from]["prio"]) >= 3 and not bool(_queue[from].get("first", true)):
 			_queue.remove_at(from)
 			speech -= 1
-	if _phase == 0:
+	if _phase == 0 or _phase == 5:
 		_next()
 
 
@@ -569,7 +629,7 @@ func queue_toast(text: String, kind: String = "info") -> void:
 			break
 		_queue.remove_at(worst)
 		n -= 1
-	if _phase == 0:
+	if _phase == 0 or _phase == 5:
 		_next()
 
 
@@ -667,11 +727,25 @@ func _next() -> void:
 		_cur = {}
 		_pill.visible = false
 		return
-	_cur = _queue.pop_front()
-	var spk: String = str(_cur["speaker"])
-	if int(_cur.get("prio", 3)) < 2 and STALE_S.has(int(_cur["prio"])) and _clock - float(_cur.get("t", _clock)) > float(STALE_S[int(_cur["prio"])]):
+	var head: Dictionary = _queue[0]
+	if int(head.get("prio", 3)) < 2 and STALE_S.has(int(head["prio"])) and _clock - float(head.get("t", _clock)) > float(STALE_S[int(head["prio"])]):
+		_queue.pop_front()
 		_next()  # waited too long; it no longer matters
 		return
+	if not _is_low() and pace_wait(head, _starts, _last_hint, _clock) > 0.0:  # [guide] one new thing at a time
+		_phase = 5
+		_cur = {}
+		_pill.visible = false
+		return
+	_cur = _queue.pop_front()
+	var spk: String = str(_cur["speaker"])
+	if is_start(_cur) and is_paced(_cur):
+		starts_total += 1
+		_starts.append(_clock)
+		while not _starts.is_empty() and _clock - _starts[0] > PACE_WINDOW_S:
+			_starts.pop_front()
+		if spk.substr(6) in HINT_KINDS:
+			_last_hint = _clock
 	var sp: Dictionary = SPEAKERS.get(spk, SPEAKERS[""])
 	if spk.begins_with("toast:"):
 		sp = {"tag": "", "tag_col": Color.WHITE, "col": (TOAST_KINDS.get(spk.substr(6), TOAST_KINDS["info"]) as Dictionary)["col"]}
@@ -907,6 +981,10 @@ func _process(delta: float) -> void:
 	if _hush_s > 0.0:
 		return
 	_clock += delta
+	if _phase == 5:  # [guide] holding the next message back for the pace
+		if _queue.is_empty() or _is_low() or pace_wait(_queue[0], _starts, _last_hint, _clock) <= 0.0:
+			_next()
+		return
 	if _phase == 0:
 		offset = Vector2.ZERO
 		return
