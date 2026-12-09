@@ -32,7 +32,7 @@ msgstr "Base (Mk I, antes de nível e raridade das peças)"
 msgid "Base"
 msgstr "Base"
 
-#: autoload/Economy.gd:136 autoload/Economy.gd:138 ui/upgrade_card.gd:191
+#: autoload/Economy.gd:136 autoload/Economy.gd:138 ui/upgrade_card.gd:195
 msgid "%s Lv %d"
 msgstr "%s Nv %d"
 
@@ -200,67 +200,67 @@ msgstr "Touchpad"
 msgid "Paddle 1"
 msgstr "Paddle 1"
 
-#: autoload/Settings.gd:597
+#: autoload/Settings.gd:688
 msgid "LMB"
 msgstr "Botão esq."
 
-#: autoload/Settings.gd:598
+#: autoload/Settings.gd:689
 msgid "RMB"
 msgstr "Botão dir."
 
-#: autoload/Settings.gd:599
+#: autoload/Settings.gd:690
 msgid "MMB"
 msgstr "Botão do meio"
 
-#: autoload/Settings.gd:600
+#: autoload/Settings.gd:691
 msgid "Wheel up"
 msgstr "Roda p/ cima"
 
-#: autoload/Settings.gd:601
+#: autoload/Settings.gd:692
 msgid "Wheel down"
 msgstr "Roda p/ baixo"
 
-#: autoload/Settings.gd:602
+#: autoload/Settings.gd:693
 msgid "Mouse %d"
 msgstr "Mouse %d"
 
-#: autoload/Settings.gd:604
+#: autoload/Settings.gd:695 ui/pad_glyphs.gd:104
 msgid "Button %d"
 msgstr "Botão %d"
 
-#: autoload/Settings.gd:609
+#: autoload/Settings.gd:700
 msgid "LS left"
 msgstr "AE esquerda"
 
-#: autoload/Settings.gd:609
+#: autoload/Settings.gd:700
 msgid "LS right"
 msgstr "AE direita"
 
-#: autoload/Settings.gd:610
+#: autoload/Settings.gd:701
 msgid "LS up"
 msgstr "AE cima"
 
-#: autoload/Settings.gd:610
+#: autoload/Settings.gd:701
 msgid "LS down"
 msgstr "AE baixo"
 
-#: autoload/Settings.gd:611
+#: autoload/Settings.gd:702
 msgid "RS left"
 msgstr "AD esquerda"
 
-#: autoload/Settings.gd:611
+#: autoload/Settings.gd:702
 msgid "RS right"
 msgstr "AD direita"
 
-#: autoload/Settings.gd:612
+#: autoload/Settings.gd:703
 msgid "RS up"
 msgstr "AD cima"
 
-#: autoload/Settings.gd:612
+#: autoload/Settings.gd:703
 msgid "RS down"
 msgstr "AD baixo"
 
-#: autoload/Settings.gd:623
+#: autoload/Settings.gd:716
 msgid "hold %s"
 msgstr "segure %s"
 
@@ -345,7 +345,7 @@ msgstr "POSTO ONLINE"
 msgid "Outpost %d upgraded: %s. %s"
 msgstr "Posto avançado %d melhorado: %s. %s"
 
-#: automation/outposts.gd:465
+#: automation/outposts.gd:465 ui/world_prompt.gd:136
 msgid "E   Ruined outpost · clear its hex first (%d%% / %d%%)"
 msgstr "E   Posto em ruínas · limpe o hexágono primeiro (%d%% / %d%%)"
 
@@ -353,7 +353,7 @@ msgstr "E   Posto em ruínas · limpe o hexágono primeiro (%d%% / %d%%)"
 msgid "E   Repair outpost · %s%s"
 msgstr "E   Consertar posto · %s%s"
 
-#: automation/outposts.gd:466 automation/outposts.gd:469
+#: automation/outposts.gd:466 automation/outposts.gd:469 ui/world_prompt.gd:104
 msgid "  (need more)"
 msgstr "  (precisa de mais)"
 
@@ -397,7 +397,7 @@ msgstr "DECOLAGEM"
 msgid "Space / Esc  skip"
 msgstr "Espaço / Esc  pular"
 
-#: automation/rocket_tiers.gd:57 ui/robot_card.gd:252
+#: automation/rocket_tiers.gd:57 ui/robot_card.gd:260
 msgid "Top tier"
 msgstr "Nível máximo"
 
@@ -526,7 +526,7 @@ msgstr "Os pássaros decidiram que você é gente boa. Saco de migalhas adiciona
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "A gata decidiu que você é dela. Conheça %s. Agora ela mora nesta base."
 
-#: fauna/fauna.gd:2234 ui/subtitles.gd:448
+#: fauna/fauna.gd:2234 ui/subtitles.gd:539
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "Novo avistamento: %s. Já está no Códice."
 
@@ -1124,15 +1124,15 @@ msgstr "Bem acordado"
 msgid "Closed"
 msgstr "Fechados"
 
-#: player/photo_poser.gd:27
+#: player/photo_poser.gd:27 ui/key_names.gd:16
 msgid "Look left"
 msgstr "Olhar à esquerda"
 
-#: player/photo_poser.gd:27
+#: player/photo_poser.gd:27 ui/key_names.gd:16
 msgid "Look right"
 msgstr "Olhar à direita"
 
-#: player/photo_poser.gd:27
+#: player/photo_poser.gd:27 ui/key_names.gd:16
 msgid "Look up"
 msgstr "Olhar para cima"
 
@@ -1316,7 +1316,7 @@ msgstr "Perto demais de outro tanque"
 msgid "Water Tank placed. Waterers nearby will refill here."
 msgstr "Tanque de água colocado. Regadores próximos vão reabastecer aqui."
 
-#: robots/water_net.gd:308 ui/hotbar.gd:28
+#: robots/water_net.gd:308 ui/hotbar.gd:39
 msgid "WATER"
 msgstr "ÁGUA"
 
@@ -1670,7 +1670,7 @@ msgid "%dh %02dm"
 msgstr "%dh %02dm"
 
 #: steam/demo_end_screen.gd:124 systems/remote_progress.gd:312 ui/globe_view.gd:758
-#: ui/upgrade_card.gd:260
+#: ui/upgrade_card.gd:279
 msgid "%d min"
 msgstr "%d min"
 
@@ -2193,11 +2193,11 @@ msgstr "Pausado"
 msgid "%s  resume   ·   %s  skip"
 msgstr "%s  continuar   ·   %s  pular"
 
-#: story/story_pause.gd:36
+#: story/story_pause.gd:36 ui/key_names.gd:79
 msgid "Space"
 msgstr "Espaço"
 
-#: story/story_pause.gd:36
+#: story/story_pause.gd:36 ui/key_names.gd:78
 msgid "Esc"
 msgstr "Esc"
 
@@ -2281,7 +2281,7 @@ msgstr "VOLTAREMOS"
 msgid "%d achievements unlocked. See them in the Codex ({open_codex})."
 msgstr "%d conquistas desbloqueadas. Veja no Códice ({open_codex})."
 
-#: systems/achievements.gd:178 ui/notify_stack.gd:38 ui/subtitles.gd:446
+#: systems/achievements.gd:178 ui/notify_stack.gd:40 ui/subtitles.gd:537
 msgid "Achievement: %s. %s"
 msgstr "Conquista: %s. %s"
 
@@ -2871,7 +2871,7 @@ msgid "Low"
 msgstr "Baixo"
 
 #: systems/quality_detect.gd:139 ui/settings_panel.gd:261 ui/settings_panel.gd:365
-#: ui/settings_panel.gd:635
+#: ui/settings_panel.gd:638
 msgid "Medium"
 msgstr "Médio"
 
@@ -3402,6 +3402,16 @@ msgstr "Só sobraram peças grandes"
 msgid "Glim is still scanning. Try again in a moment."
 msgstr "Glim ainda está escaneando. Tente de novo em instantes."
 
+#: tools/focus_shot.gd:65 tools/title_walk.gd:153 tools/walk_opening.gd:866
+#: ui/main_menu.gd:413 ui/pause_menu.gd:93
+msgid "Quit"
+msgstr "Sair"
+
+#: tools/focus_shot.gd:131 ui/glim_bench.gd:59 ui/hub_panel.gd:64
+#: ui/upgrades_panel.gd:144
+msgid "Upgrade"
+msgstr "Melhorar"
+
 #: tools/rewatch_check.gd:216 ui/codex_screen.gd:93 ui/pause_menu.gd:61
 msgid "Watch the opening again"
 msgstr "Ver o começo de novo"
@@ -3438,20 +3448,15 @@ msgid "Erase and start"
 msgstr "Apagar e começar"
 
 #: tools/title_walk.gd:153 ui/main_menu.gd:411 ui/main_menu.gd:775
-#: ui/pause_menu.gd:87
+#: ui/pause_menu.gd:89
 msgid "Settings"
 msgstr "Configurações"
-
-#: tools/title_walk.gd:153 tools/walk_opening.gd:866 ui/main_menu.gd:413
-#: ui/pause_menu.gd:91
-msgid "Quit"
-msgstr "Sair"
 
 #: tools/ui_audit_run.gd:357 ui/locker_panel.gd:84 ui/telescope_view.gd:379
 msgid "Close"
 msgstr "Fechar"
 
-#: tools/walk_map.gd:69 ui/hud.gd:429
+#: tools/walk_map.gd:69 ui/hud.gd:510
 msgid "%s  BASE"
 msgstr "BASE %s"
 
@@ -3467,7 +3472,7 @@ msgstr "Mutirão de limpeza"
 msgid "Balanced"
 msgstr "Equilibrado"
 
-#: ui/allocation_board.gd:39
+#: ui/allocation_board.gd:39 ui/key_names.gd:15
 msgid "Garden Mode"
 msgstr "Modo jardim"
 
@@ -3580,7 +3585,7 @@ msgstr "Kit inicial: só Lumi. As relíquias acrescentam mais."
 msgid "Starting kit: %s"
 msgstr "Kit inicial: %s"
 
-#: ui/ark_bridge.gd:303 ui/settings_panel.gd:616
+#: ui/ark_bridge.gd:303 ui/settings_panel.gd:612
 msgid "Full"
 msgstr "Completo"
 
@@ -3592,8 +3597,8 @@ msgstr "Pegar  (%d escolhas)"
 msgid "Milestone"
 msgstr "Marco"
 
-#: ui/bench_bots.gd:15 ui/build_panel.gd:101 ui/robot_card.gd:110
-#: ui/robot_card.gd:245 ui/upgrades_screen.gd:14 ui/yard_builds_panel.gd:17
+#: ui/bench_bots.gd:15 ui/build_panel.gd:101 ui/robot_card.gd:114
+#: ui/robot_card.gd:249 ui/upgrades_screen.gd:14 ui/yard_builds_panel.gd:17
 msgid "Build"
 msgstr "Construir"
 
@@ -3609,12 +3614,12 @@ msgstr "Frota"
 msgid "Fabricator"
 msgstr "Fabricador"
 
-#: ui/bench_kit.gd:163 ui/upgrade_card.gd:223
+#: ui/bench_kit.gd:163 ui/upgrade_card.gd:237
 msgid "need %s"
 msgstr "faltam %s"
 
 #: ui/bench_lists.gd:11 ui/photo_mode.gd:385 ui/photo_mode.gd:412
-#: ui/upgrades_panel.gd:32
+#: ui/settings_panel.gd:863 ui/upgrades_panel.gd:32
 msgid "Lumi"
 msgstr "Lumi"
 
@@ -3727,7 +3732,8 @@ msgstr "Alcance do jato"
 msgid "Refill"
 msgstr "Reabastecer"
 
-#: ui/builder_panel.gd:21 ui/globe_view.gd:223 data/hex_levels.json:levels[1].name
+#: ui/builder_panel.gd:21 ui/globe_view.gd:223 ui/settings_panel.gd:863
+#: data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr "Limpar"
 
@@ -4156,6 +4162,23 @@ msgstr "%.2f km"
 msgid "%dm %02ds"
 msgstr "%dm %02ds"
 
+#: ui/colorblind_palette.gd:24 ui/photo_mode.gd:369 ui/photo_panel.gd:243
+#: ui/photo_panel.gd:245 ui/photo_panel.gd:283 ui/settings_panel.gd:738
+msgid "Off"
+msgstr "Desligado"
+
+#: ui/colorblind_palette.gd:24
+msgid "Protanopia (red-weak)"
+msgstr "Protanopia (vermelho)"
+
+#: ui/colorblind_palette.gd:24
+msgid "Deuteranopia (green-weak)"
+msgstr "Deuteranopia (verde)"
+
+#: ui/colorblind_palette.gd:24
+msgid "Tritanopia (blue-weak)"
+msgstr "Tritanopia (azul)"
+
 #: ui/contracts_panel.gd:75
 msgid "%d done"
 msgid_plural "%d done"
@@ -4183,14 +4206,6 @@ msgstr "Um novo pedido está a caminho"
 #: ui/contracts_panel.gd:143
 msgid "Claim"
 msgstr "Resgatar"
-
-#: ui/core_meter.gd:22
-msgid "BLOOM CORE"
-msgstr "NÚCLEO FLORAL"
-
-#: ui/core_meter.gd:42
-msgid "BLOOM CORE   %d%%"
-msgstr "NÚCLEO FLORAL   %d%%"
 
 #: ui/cosmetics_panel.gd:35
 msgid "DESIGNS"
@@ -4289,15 +4304,15 @@ msgstr "{interact}  [k]/ Esc  [/k]fechar"
 msgid "M E M O R Y   S H A R D   ·   %s"
 msgstr "F R A G M E N T O   D E   M E M Ó R I A   ·   %s"
 
-#: ui/event_hud.gd:127
+#: ui/event_hud.gd:185
 msgid "STREAK"
 msgstr "SEQUÊNCIA"
 
-#: ui/event_hud.gd:192
+#: ui/event_hud.gd:263
 msgid "REQUEST READY  ·  claim it at the workbench"
 msgstr "PEDIDO PRONTO  ·  receba na bancada"
 
-#: ui/event_hud.gd:192
+#: ui/event_hud.gd:263
 msgid "%d REQUESTS READY  ·  claim them at the workbench"
 msgstr "%d PEDIDOS PRONTOS  ·  receba na bancada"
 
@@ -4569,10 +4584,6 @@ msgstr "[%s] colocar   [%s] girar   [%s / %s] item   [%s] pegar   [%s] pronto"
 msgid "Picked up: %s. Put it down somewhere else, or leave it in storage."
 msgstr "Pegou: %s. Coloque em outro lugar ou deixe guardado."
 
-#: ui/glim_bench.gd:59 ui/hub_panel.gd:64 ui/upgrades_panel.gd:144
-msgid "Upgrade"
-msgstr "Melhorar"
-
 #: ui/glim_panel.gd:40
 msgid "GLIM"
 msgstr "GLIM"
@@ -4641,7 +4652,7 @@ msgstr "Cidades"
 msgid "Hubs"
 msgstr "Bases"
 
-#: ui/globe_view.gd:250 ui/late_menu.gd:21
+#: ui/globe_view.gd:250 ui/late_menu.gd:22
 msgid "Solar system"
 msgstr "Sistema solar"
 
@@ -4713,7 +4724,7 @@ msgstr "do chão em volta das suas bases está limpo"
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "do planeta recuperado  ·  %s de %s hexágonos de terra"
 
-#: ui/goals_panel.gd:231 ui/list_detail.gd:509 ui/objective_card.gd:358
+#: ui/goals_panel.gd:231 ui/list_detail.gd:510 ui/objective_card.gd:358
 msgid "DONE"
 msgstr "FEITO"
 
@@ -4725,19 +4736,23 @@ msgstr "Objetivo concluído  ·  %s%s"
 msgid "+%s seeds"
 msgstr "+%s sementes"
 
-#: ui/hotbar.gd:26
+#: ui/hotbar.gd:37
 msgid "SCOOP"
 msgstr "PÁ"
 
-#: ui/hotbar.gd:27
+#: ui/hotbar.gd:38
 msgid "PLANT"
 msgstr "PLANTAR"
 
-#: ui/hotbar.gd:281
+#: ui/hotbar.gd:281 ui/list_detail.gd:762
+msgid "Level"
+msgstr "Nível"
+
+#: ui/hotbar.gd:291
 msgid "+%d XP"
 msgstr "+%d XP"
 
-#: ui/hotbar.gd:291
+#: ui/hotbar.gd:301
 msgid "CORE %d%%"
 msgstr "NÚCLEO %d%%"
 
@@ -4829,120 +4844,264 @@ msgstr ""
 msgid "All built"
 msgstr "Todos construídos"
 
-#: ui/hud.gd:88
+#: ui/hud.gd:105
 msgid "Lumi reached level %d%s"
 msgstr "Lumi chegou ao nível %d%s"
 
-#: ui/hud.gd:185
+#: ui/hud.gd:207
 msgid "OLD TOWN   0%"
 msgstr "CIDADE VELHA   0%"
 
-#: ui/hud.gd:369
+#: ui/hud.gd:446
 msgid "WREN SIGNAL   %d%%"
 msgstr "SINAL DA WREN   %d%%"
 
-#: ui/hud.gd:425
+#: ui/hud.gd:506
 msgid "HEX  %d%% CLEAR"
 msgstr "HEX  %d%% LIMPO"
 
-#: ui/hud.gd:445
+#: ui/hud.gd:526
 msgid "CARRYING %d/%d"
 msgstr "CARREGANDO %d/%d"
 
-#: ui/hud.gd:500
+#: ui/hud.gd:599
 msgid "HEX  CLEAR"
 msgstr "HEX  LIMPO"
 
-#: ui/hud.gd:504
+#: ui/hud.gd:603
 msgid "HEX  %s"
 msgstr "HEX  %s"
 
-#: ui/hud.gd:507
+#: ui/hud.gd:606
 msgid "  SUSTAIN %d%%"
 msgstr "  SUSTENTADO %d%%"
 
-#: ui/hud.gd:509
+#: ui/hud.gd:608
 msgid "  THIRSTY"
 msgstr "  COM SEDE"
 
 #. %s is the interact key or pad button glyph (E / A).
-#: ui/hud.gd:539
+#: ui/hud.gd:638
 msgid "%s   pick up bale"
 msgstr "%s   pegar fardo"
 
-#: ui/hud.gd:540
+#: ui/hud.gd:639
 msgid "%s   dig up part"
 msgstr "%s   desenterrar peça"
 
-#: ui/hud.gd:541
+#: ui/hud.gd:640
 msgid "%s   read memory shard"
 msgstr "%s   ler fragmento de memória"
 
-#: ui/hud.gd:542
+#: ui/hud.gd:641
 msgid "%s   pick up the seed tin"
 msgstr "%s   pegar a lata de sementes"
 
-#: ui/hud.gd:543
+#: ui/hud.gd:642
 msgid "%s   set bale down"
 msgstr "%s   largar fardo"
 
-#: ui/hud.gd:544
+#: ui/hud.gd:643
 msgid "%s   workbench"
 msgstr "%s   bancada"
 
-#: ui/key_hints.gd:22
+#: ui/key_hints.gd:25
 msgid "press bale"
 msgstr "prensar fardo"
 
-#: ui/key_hints.gd:32
+#: ui/key_hints.gd:35
 msgid "map"
 msgstr "mapa"
 
-#: ui/key_hints.gd:32
+#: ui/key_hints.gd:35
 msgid "command"
 msgstr "ordens"
 
-#: ui/key_hints.gd:32
+#: ui/key_hints.gd:35
 msgid "lens"
 msgstr "lente"
 
-#: ui/key_hints.gd:32
+#: ui/key_hints.gd:35
 msgid "goals"
 msgstr "objetivos"
 
-#: ui/key_hints.gd:32
+#: ui/key_hints.gd:35
 msgid "scoop"
 msgstr "pegar"
 
-#: ui/key_hints.gd:32
+#: ui/key_hints.gd:35
 msgid "use"
 msgstr "usar"
 
-#: ui/key_hints.gd:32
+#: ui/key_hints.gd:35
 msgid "drop"
 msgstr "soltar"
 
-#: ui/key_hints.gd:33
+#: ui/key_hints.gd:36
 msgid "workbench"
 msgstr "bancada"
 
-#: ui/key_hints.gd:33
+#: ui/key_hints.gd:36
 msgid "photo"
 msgstr "foto"
 
-#: ui/key_hints.gd:33
+#: ui/key_hints.gd:36
 msgid "jump"
 msgstr "pular"
 
-#: ui/key_hints.gd:135 ui/key_hints.gd:155
+#: ui/key_hints.gd:141
 msgid "tools"
 msgstr "ferramentas"
 
-#: ui/late_menu.gd:9
+#: ui/key_names.gd:14
+msgid "Confirm"
+msgstr "Confirmar"
+
+#: ui/key_names.gd:14 ui/main_menu.gd:816 ui/profile_picker.gd:49
+#: ui/settings_panel.gd:123 ui/settings_panel.gd:148 ui/world_picker.gd:53
+msgid "Back"
+msgstr "Voltar"
+
+#: ui/key_names.gd:14
+msgid "Next tab"
+msgstr "Próxima aba"
+
+#: ui/key_names.gd:14
+msgid "Previous tab"
+msgstr "Aba anterior"
+
+#: ui/key_names.gd:15
+msgid "Buy as many as you can"
+msgstr "Comprar o máximo possível"
+
+#: ui/key_names.gd:15
+msgid "Radio"
+msgstr "Rádio"
+
+#: ui/key_names.gd:16
+msgid "Look down"
+msgstr "Olhar para baixo"
+
+#: ui/key_names.gd:48 ui/key_names.gd:51
+msgctxt "key"
+msgid "Num %s"
+msgstr "Num %s"
+
+#: ui/key_names.gd:71
+msgctxt "key"
+msgid "Return"
+msgstr "Return"
+
+#: ui/key_names.gd:72
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: ui/key_names.gd:73
+msgctxt "key"
+msgid "Fwd Del"
+msgstr "Del"
+
+#: ui/key_names.gd:74
+msgctxt "key"
+msgid "Option"
+msgstr "Option"
+
+#: ui/key_names.gd:75
+msgctxt "key"
+msgid "Cmd"
+msgstr "Cmd"
+
+#: ui/key_names.gd:76
+msgctxt "key"
+msgid "Control"
+msgstr "Control"
+
+#: ui/key_names.gd:80
+msgctxt "key"
+msgid "Shift"
+msgstr "Shift"
+
+#: ui/key_names.gd:81
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"
+
+#: ui/key_names.gd:84
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: ui/key_names.gd:85
+msgctxt "key"
+msgid "Num Enter"
+msgstr "Num Enter"
+
+#: ui/key_names.gd:86
+msgctxt "key"
+msgid "Backspace"
+msgstr "Backspace"
+
+#: ui/key_names.gd:87
+msgctxt "key"
+msgid "Del"
+msgstr "Del"
+
+#: ui/key_names.gd:88
+msgctxt "key"
+msgid "Ins"
+msgstr "Ins"
+
+#: ui/key_names.gd:89
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: ui/key_names.gd:90
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: ui/key_names.gd:91
+msgctxt "key"
+msgid "PgUp"
+msgstr "PgUp"
+
+#: ui/key_names.gd:92
+msgctxt "key"
+msgid "PgDn"
+msgstr "PgDn"
+
+#: ui/key_names.gd:93
+msgctxt "key"
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: ui/key_names.gd:95
+msgctxt "key"
+msgid "Up"
+msgstr "Seta para cima"
+
+#: ui/key_names.gd:96
+msgctxt "key"
+msgid "Down"
+msgstr "Seta para baixo"
+
+#: ui/key_names.gd:97
+msgctxt "key"
+msgid "Left"
+msgstr "Seta para a esquerda"
+
+#: ui/key_names.gd:98
+msgctxt "key"
+msgid "Right"
+msgstr "Seta para a direita"
+
+#: ui/late_menu.gd:9 ui/late_menu.gd:15
 msgid "Garden Mode  [%s]"
 msgstr "Modo jardim  [%s]"
 
-#: ui/late_menu.gd:15
+#: ui/late_menu.gd:16
 msgid "Ark Bridge"
 msgstr "Ponte da Arca"
 
@@ -4972,71 +5131,71 @@ msgstr "◢ PEÇA ENTERRADA %d%%"
 msgid "Nothing here yet. Keep playing."
 msgstr "Nada aqui ainda. Continue jogando."
 
-#: ui/list_detail.gd:386 ui/upgrade_card.gd:85
+#: ui/list_detail.gd:386 ui/list_detail.gd:752 ui/upgrade_card.gd:87
 msgid "Buy"
 msgstr "Comprar"
 
-#: ui/list_detail.gd:505
+#: ui/list_detail.gd:506
 msgid "LOCKED"
 msgstr "BLOQUEADO"
 
-#: ui/list_detail.gd:513 ui/profile_picker.gd:97
+#: ui/list_detail.gd:514 ui/profile_picker.gd:97
 msgid "ACTIVE"
 msgstr "ATIVO"
 
-#: ui/list_detail.gd:534
+#: ui/list_detail.gd:535
 msgid "FREE"
 msgstr "GRÁTIS"
 
-#: ui/list_detail.gd:696
+#: ui/list_detail.gd:701
 msgid "LOCKED.  To unlock: %s"
 msgstr "BLOQUEADO.  Para desbloquear: %s"
 
-#: ui/list_detail.gd:696
+#: ui/list_detail.gd:701 ui/list_detail.gd:733
 msgid "Locked. Keep playing to unlock it."
 msgstr "Bloqueado. Continue jogando para desbloquear."
 
-#: ui/list_detail.gd:699
+#: ui/list_detail.gd:704
 msgid "REQUIRES   %s"
 msgstr "REQUER   %s"
 
-#: ui/list_detail.gd:702
+#: ui/list_detail.gd:707
 msgid "You can buy this now!"
 msgstr "Você já pode comprar isto!"
 
-#: ui/list_detail.gd:721
-msgid "Level"
-msgstr "Nível"
+#: ui/list_detail.gd:733
+msgid "To unlock: %s"
+msgstr "Para desbloquear: %s"
 
-#: ui/list_detail.gd:722
+#: ui/list_detail.gd:763
 msgid "Now"
 msgstr "Agora"
 
-#: ui/list_detail.gd:723
+#: ui/list_detail.gd:764
 msgid "Next"
 msgstr "Próximo"
 
-#: ui/list_detail.gd:724
+#: ui/list_detail.gd:765
 msgid "Cost"
 msgstr "Custo"
 
-#: ui/list_detail.gd:775
+#: ui/list_detail.gd:816
 msgid "Need %s."
 msgstr "Faltam %s."
 
-#: ui/list_detail.gd:775 ui/list_detail.gd:787
+#: ui/list_detail.gd:816 ui/list_detail.gd:828
 msgid "%s more %s"
 msgstr "%s %s"
 
-#: ui/list_detail.gd:789
+#: ui/list_detail.gd:830
 msgid "Pick up trash to earn them."
 msgstr "Pegue lixo para ganhar mais."
 
-#: ui/list_detail.gd:789
+#: ui/list_detail.gd:830
 msgid "Dig up parts and salvage junk to get them."
 msgstr "Desenterre peças e desmonte sucata para conseguir mais."
 
-#: ui/list_detail.gd:792
+#: ui/list_detail.gd:833
 msgid "Need %s. %s"
 msgstr "Faltam %s. %s"
 
@@ -5302,11 +5461,6 @@ msgstr "Créditos"
 msgid "CREDITS"
 msgstr "CRÉDITOS"
 
-#: ui/main_menu.gd:816 ui/profile_picker.gd:49 ui/settings_panel.gd:123
-#: ui/settings_panel.gd:148 ui/world_picker.gd:53
-msgid "Back"
-msgstr "Voltar"
-
 #: ui/main_menu.gd:829
 msgid ""
 "[b][color=#%s]GREENFALL[/color][/b]\n"
@@ -5325,6 +5479,30 @@ msgstr "Recursos de terceiros: CC0, Poly Haven (polyhaven.com)."
 msgid "%s [color=#%s]by %s[/color]"
 msgstr "%s [color=#%s]por %s[/color]"
 
+#: ui/pad_glyphs.gd:12
+msgid "Automatic"
+msgstr "Automático"
+
+#: ui/pad_glyphs.gd:12
+msgid "Xbox"
+msgstr "Xbox"
+
+#: ui/pad_glyphs.gd:12
+msgid "PlayStation"
+msgstr "PlayStation"
+
+#: ui/pad_glyphs.gd:12
+msgid "Steam Deck"
+msgstr "Steam Deck"
+
+#: ui/pad_glyphs.gd:12
+msgid "Nintendo Switch"
+msgstr "Nintendo Switch"
+
+#: ui/pad_glyphs.gd:12
+msgid "Generic"
+msgstr "Genérico"
+
 #: ui/pause_menu.gd:44
 msgid "PAUSED"
 msgstr "PAUSADO"
@@ -5333,17 +5511,21 @@ msgstr "PAUSADO"
 msgid "Codex  [%s]"
 msgstr "Códice  [%s]"
 
-#: ui/pause_menu.gd:68
+#: ui/pause_menu.gd:68 ui/pause_menu.gd:72
 msgid "Photo mode  [%s]"
 msgstr "Modo foto  [%s]"
 
-#: ui/pause_menu.gd:73
+#: ui/pause_menu.gd:74 ui/pause_menu.gd:81
 msgid "Radio  [%s]"
 msgstr "Rádio  [%s]"
 
-#: ui/pause_menu.gd:82 data/achievements.json:achievements[home_relics].name
+#: ui/pause_menu.gd:84 data/achievements.json:achievements[home_relics].name
 msgid "Keepsakes"
 msgstr "Lembranças"
+
+#: ui/pause_menu.gd:94
+msgid "Saves the game and goes back to the title screen."
+msgstr "Salva o jogo e volta para a tela de título."
 
 #: ui/photo_filters.gd:11
 msgid "Natural"
@@ -5457,11 +5639,6 @@ msgstr "Distância de foco"
 msgid "Blur"
 msgstr "Desfoque"
 
-#: ui/photo_mode.gd:369 ui/photo_panel.gd:243 ui/photo_panel.gd:245
-#: ui/photo_panel.gd:283 ui/settings_panel.gd:725
-msgid "Off"
-msgstr "Desligado"
-
 #: ui/photo_mode.gd:370
 msgid "Exposure"
 msgstr "Exposição"
@@ -5571,7 +5748,7 @@ msgid "Exit"
 msgstr "Sair"
 
 #: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
-#: ui/settings_panel.gd:725
+#: ui/settings_panel.gd:738
 msgid "On"
 msgstr "Ligado"
 
@@ -5647,6 +5824,11 @@ msgstr "RENOMEAR PERFIL"
 msgid "Save"
 msgstr "Salvar"
 
+#: ui/prompt_glyph.gd:85
+msgctxt "key"
+msgid "Arrows"
+msgstr "Setas"
+
 #: ui/research_node_card.gd:175 ui/research_panel.gd:198
 msgid "Researched"
 msgstr "Pesquisado"
@@ -5715,65 +5897,89 @@ msgstr "%s cancelada. Cubos devolvidos."
 msgid "Crew"
 msgstr "Equipe"
 
-#: ui/robot_card.gd:90
+#: ui/robot_card.gd:84
+msgid "Crew spots: how many robots of this kind can work at this base."
+msgstr "Vagas da equipe: quantos robôs deste tipo podem trabalhar nesta base."
+
+#: ui/robot_card.gd:92
 msgid "Tier"
 msgstr "Nível"
 
-#: ui/robot_card.gd:130
+#: ui/robot_card.gd:98
+msgid "Tier: a higher tier makes every robot of this kind work faster."
+msgstr "Nível: um nível mais alto faz cada robô deste tipo trabalhar mais rápido."
+
+#: ui/robot_card.gd:134
 msgid "Fleet upgrades"
 msgstr "Melhorias da frota"
 
-#: ui/robot_card.gd:145
+#: ui/robot_card.gd:149
 msgid "Open Research"
 msgstr "Abrir Pesquisa"
 
-#: ui/robot_card.gd:188
+#: ui/robot_card.gd:192
 msgid "Lv %d  ·  %s%s (max)"
 msgstr "Nv %d  ·  %s%s (máx.)"
 
-#: ui/robot_card.gd:189 ui/upgrade_card.gd:87 ui/upgrade_card.gd:216
+#: ui/robot_card.gd:193 ui/upgrade_card.gd:89 ui/upgrade_card.gd:220
 msgid "Max"
 msgstr "Máx."
 
-#: ui/robot_card.gd:195
+#: ui/robot_card.gd:199
 msgid "+  %s cubes"
 msgstr "+  %s cubos"
 
-#: ui/robot_card.gd:197
+#: ui/robot_card.gd:201
 msgid "Need %s more cubes"
 msgstr "Faltam %s cubos"
 
-#: ui/robot_card.gd:223
+#: ui/robot_card.gd:227
 msgid "Unlock with research: %s"
 msgstr "Desbloqueie pesquisando: %s"
 
-#: ui/robot_card.gd:233
+#: ui/robot_card.gd:237
 msgid "%d built  ·  full: more spots with hub levels"
 msgstr "%d construídos  ·  cheio: mais vagas com níveis da base"
 
-#: ui/robot_card.gd:233
+#: ui/robot_card.gd:237
 msgid "%d built  ·  %d free"
 msgstr "%d construídos  ·  %d livres"
 
-#: ui/robot_card.gd:237
+#: ui/robot_card.gd:241
 msgid "Water Tanks %d / %d  ·  place them from the Command view"
 msgstr "Tanques de água %d / %d  ·  coloque pela visão de comando"
 
-#: ui/robot_card.gd:245
+#: ui/robot_card.gd:249
 msgid "Build first"
 msgstr "Construir o primeiro"
 
-#: ui/robot_card.gd:251
+#: ui/robot_card.gd:253
+msgid "Build one more"
+msgstr "Construir mais um"
+
+#: ui/robot_card.gd:259
 msgid "top tier"
 msgstr "nível máximo"
 
-#: ui/robot_card.gd:257
+#: ui/robot_card.gd:262
+msgid "Already at the top tier."
+msgstr "Já está no nível máximo."
+
+#: ui/robot_card.gd:266
 msgid "next: x%s work speed"
 msgstr "próximo: x%s velocidade de trabalho"
 
-#: ui/robot_card.gd:258 ui/rockets_panel.gd:126 ui/yard_builds_panel.gd:126
+#: ui/robot_card.gd:267 ui/rockets_panel.gd:126 ui/yard_builds_panel.gd:126
 msgid "Upgrade to %s"
 msgstr "Melhorar para %s"
+
+#: ui/robot_card.gd:272
+msgid "Every robot of this kind works faster."
+msgstr "Cada robô deste tipo trabalha mais rápido."
+
+#: ui/robot_card.gd:274
+msgid "Build one first."
+msgstr "Construa um primeiro."
 
 #: ui/rocket_picker.gd:63 ui/rockets_panel.gd:108
 msgid "ROCKET"
@@ -5979,7 +6185,7 @@ msgstr "Vento e animais"
 msgid "Volume"
 msgstr "Volume"
 
-#: ui/settings_panel.gd:351 ui/settings_panel.gd:613 ui/settings_panel.gd:621
+#: ui/settings_panel.gd:351 ui/settings_panel.gd:609
 msgid "Interface"
 msgstr "Interface"
 
@@ -6115,81 +6321,130 @@ msgstr "aperte uma tecla…"
 msgid "Conflict: %s is used by both %s and %s."
 msgstr "Conflito: %s é usado por %s e por %s."
 
-#: ui/settings_panel.gd:608
-msgid "Comfort"
-msgstr "Conforto"
-
-#: ui/settings_panel.gd:609
-msgid "Camera shake"
-msgstr "Tremor da câmera"
-
-#: ui/settings_panel.gd:611
-msgid "Reduced motion"
-msgstr "Movimento reduzido"
-
 #: ui/settings_panel.gd:612
-msgid "Calmer camera and fewer bouncy effects."
-msgstr "Câmera mais calma e menos efeitos saltitantes."
-
-#: ui/settings_panel.gd:616
 msgid "HUD"
 msgstr "HUD"
 
-#: ui/settings_panel.gd:616
+#: ui/settings_panel.gd:612
 msgid "Minimal"
 msgstr "Mínimo"
 
-#: ui/settings_panel.gd:616
+#: ui/settings_panel.gd:612
 msgid "Hidden"
 msgstr "Oculto"
 
-#: ui/settings_panel.gd:617
+#: ui/settings_panel.gd:613
 msgid "Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."
 msgstr "Mínimo esmaece os extras depois de alguns segundos. Oculto mantém só avisos e mensagens."
 
-#: ui/settings_panel.gd:627
+#: ui/settings_panel.gd:620
+msgid "Text"
+msgstr "Texto"
+
+#: ui/settings_panel.gd:625
+msgid "Text size"
+msgstr "Tamanho do texto"
+
+#: ui/settings_panel.gd:626
+msgid "Larger text everywhere: menus, HUD, cards and subtitles."
+msgstr "Texto maior em tudo: menus, HUD, cartões e legendas."
+
+#: ui/settings_panel.gd:632
 msgid "Interface scale"
 msgstr "Escala da interface"
 
-#: ui/settings_panel.gd:629
+#: ui/settings_panel.gd:634
 msgid "Size of menus, HUD and subtitles."
 msgstr "Tamanho de menus, HUD e legendas."
 
-#: ui/settings_panel.gd:630
-msgid "Colour-blind palette"
-msgstr "Paleta para daltonismo"
-
-#: ui/settings_panel.gd:631
-msgid "Okabe-Ito colours for hex progress, the hopper meter and part rarity."
-msgstr "Cores Okabe-Ito para progresso dos hexágonos, medidor da caçamba e raridade das peças."
-
-#: ui/settings_panel.gd:632 ui/settings_panel.gd:633
+#: ui/settings_panel.gd:635 ui/settings_panel.gd:636
 msgid "Subtitles"
 msgstr "Legendas"
 
-#: ui/settings_panel.gd:634
-msgid "WREN's lines."
-msgstr "As falas da WREN."
+#: ui/settings_panel.gd:637
+msgid "WREN's lines and story captions, with the speaker's name."
+msgstr "As falas de WREN e os textos da história, com o nome de quem fala."
 
-#: ui/settings_panel.gd:635
+#: ui/settings_panel.gd:638
 msgid "Subtitle size"
 msgstr "Tamanho das legendas"
 
-#: ui/settings_panel.gd:635
+#: ui/settings_panel.gd:638
 msgid "Small"
 msgstr "Pequeno"
 
-#: ui/settings_panel.gd:635
+#: ui/settings_panel.gd:638
 msgid "Large"
 msgstr "Grande"
 
-#: ui/settings_panel.gd:637
-msgid "Subtitle background"
+#: ui/settings_panel.gd:638
+msgid "Extra large"
+msgstr "Muito grande"
+
+#: ui/settings_panel.gd:640
+msgid "Subtitle backing"
 msgstr "Fundo das legendas"
 
-#: ui/settings_panel.gd:638
-msgid "A solid backdrop behind subtitle text."
-msgstr "Um fundo sólido atrás do texto das legendas."
+#: ui/settings_panel.gd:640 data/style_parts.json:options.head[none].name data/style_parts.json:options.shoulders[none].name
+#: data/style_parts.json:options.held[none].name data/style_parts.json:options.companion[none].name
+msgid "None"
+msgstr "Nenhum"
+
+#: ui/settings_panel.gd:640
+msgid "Soft"
+msgstr "Suave"
+
+#: ui/settings_panel.gd:640
+msgid "Solid"
+msgstr "Opaco"
+
+#: ui/settings_panel.gd:641
+msgid "The dark band behind subtitle text."
+msgstr "A faixa escura atrás do texto das legendas."
+
+#: ui/settings_panel.gd:643
+msgid "Colour"
+msgstr "Cor"
+
+#: ui/settings_panel.gd:644
+msgid "Colour-blind mode"
+msgstr "Modo daltônico"
+
+#: ui/settings_panel.gd:645
+msgid "Changes the interface's red, green and amber to colours your eyes can tell apart."
+msgstr "Troca o vermelho, o verde e o âmbar da interface por cores que você consegue distinguir."
+
+#: ui/settings_panel.gd:647
+msgid "Motion"
+msgstr "Movimento"
+
+#: ui/settings_panel.gd:648
+msgid "Reduced motion"
+msgstr "Movimento reduzido"
+
+#: ui/settings_panel.gd:649
+msgid "No screen flashes, shaking or flicker; a steadier camera."
+msgstr "Sem clarões, tremores ou piscadas; uma câmera mais estável."
+
+#: ui/settings_panel.gd:650
+msgid "Camera shake"
+msgstr "Tremor da câmera"
+
+#: ui/settings_panel.gd:834
+msgid "WREN"
+msgstr "WREN"
+
+#: ui/settings_panel.gd:838
+msgid "Bring every cube to the bench by the pod."
+msgstr "Leve cada cubo até a bancada perto da cápsula."
+
+#: ui/settings_panel.gd:863
+msgid "Next step"
+msgstr "Próximo passo"
+
+#: ui/settings_panel.gd:863
+msgid "Can't / danger"
+msgstr "Não dá / perigo"
 
 #: ui/stations_panel.gd:15
 msgid "BALE AUTOMATION  &  RECYCLING"
@@ -6465,39 +6720,55 @@ msgstr "Nv 0"
 msgid "BEST VALUE"
 msgstr "MELHOR VALOR"
 
-#: ui/upgrade_card.gd:180
+#: ui/upgrade_card.gd:62
+msgid "The most gain for the cubes it costs."
+msgstr "O maior ganho pelos cubos que custa."
+
+#: ui/upgrade_card.gd:184
 msgid "Lv %d%s"
 msgstr "Nv %d%s"
 
-#: ui/upgrade_card.gd:185
+#: ui/upgrade_card.gd:189
 msgid "Build the %s first (Build tab)"
 msgstr "Construa primeiro: %s (aba Construir)"
 
-#: ui/upgrade_card.gd:192
+#: ui/upgrade_card.gd:196
 msgid "Requires %s"
 msgstr "Requer %s"
 
-#: ui/upgrade_card.gd:196
+#: ui/upgrade_card.gd:200
 msgid "%s%s  (max)"
 msgstr "%s%s  (máx.)"
 
-#: ui/upgrade_card.gd:199
+#: ui/upgrade_card.gd:203
 msgid "Off  →  On"
 msgstr "Desligado  →  Ligado"
 
-#: ui/upgrade_card.gd:206
+#: ui/upgrade_card.gd:210
 msgid "MAX"
 msgstr "MÁX."
 
-#: ui/upgrade_card.gd:216
+#: ui/upgrade_card.gd:220
 msgid "Max (%d)"
 msgstr "Máx. (%d)"
 
-#: ui/upgrade_card.gd:223
+#: ui/upgrade_card.gd:226
+msgid "Already at the top level."
+msgstr "Já está no nível mais alto."
+
+#: ui/upgrade_card.gd:229
+msgid "Buy one level"
+msgstr "Comprar um nível"
+
+#: ui/upgrade_card.gd:230
+msgid "Buy every level your cubes can pay for."
+msgstr "Compra todos os níveis que seus cubos podem pagar."
+
+#: ui/upgrade_card.gd:237
 msgid "need %s · ~%s"
 msgstr "faltam %s · ~%s"
 
-#: ui/upgrade_card.gd:228
+#: ui/upgrade_card.gd:242
 msgid "Where it comes from:  %s"
 msgstr "De onde vem:  %s"
 
@@ -14761,11 +15032,6 @@ msgstr "achados"
 msgid "Find 8 Collection trinkets"
 msgstr "Encontre 8 bugigangas da Coleção"
 
-#: data/style_parts.json:options.head[none].name data/style_parts.json:options.shoulders[none].name data/style_parts.json:options.held[none].name
-#: data/style_parts.json:options.companion[none].name
-msgid "None"
-msgstr "Nenhum"
-
 #: data/style_parts.json:options.head[fin].name
 msgid "Fin"
 msgstr "Barbatana"
@@ -16675,6 +16941,33 @@ msgstr "Um mundo de ferrugem, verde. Os velhos guindastes têm flores aos pés. 
 
 #~ msgid "Look at that glow. Three times the value, two minutes. Go go go."
 #~ msgstr "Olha esse brilho. Valor triplo, dois minutos. Vai, vai, vai."
+
+#~ msgid "BLOOM CORE"
+#~ msgstr "NÚCLEO FLORAL"
+
+#~ msgid "BLOOM CORE   %d%%"
+#~ msgstr "NÚCLEO FLORAL   %d%%"
+
+#~ msgid "Comfort"
+#~ msgstr "Conforto"
+
+#~ msgid "Calmer camera and fewer bouncy effects."
+#~ msgstr "Câmera mais calma e menos efeitos saltitantes."
+
+#~ msgid "Colour-blind palette"
+#~ msgstr "Paleta para daltonismo"
+
+#~ msgid "Okabe-Ito colours for hex progress, the hopper meter and part rarity."
+#~ msgstr "Cores Okabe-Ito para progresso dos hexágonos, medidor da caçamba e raridade das peças."
+
+#~ msgid "WREN's lines."
+#~ msgstr "As falas da WREN."
+
+#~ msgid "Subtitle background"
+#~ msgstr "Fundo das legendas"
+
+#~ msgid "A solid backdrop behind subtitle text."
+#~ msgstr "Um fundo sólido atrás do texto das legendas."
 
 #~ msgid "While you were away, your robots earned %s cubes."
 #~ msgstr "Enquanto você esteve fora, seus robôs ganharam %s cubos."
@@ -19040,9 +19333,6 @@ msgstr "Um mundo de ferrugem, verde. Os velhos guindastes têm flores aos pés. 
 
 #~ msgid "WREN went silent. The tower lets her reach you."
 #~ msgstr "A WREN ficou em silêncio. A torre deixa ela falar com você."
-
-#~ msgid "Radio"
-#~ msgstr "Rádio"
 
 #~ msgid "SONGS  ·  %d / %d"
 #~ msgstr "MÚSICAS  ·  %d / %d"

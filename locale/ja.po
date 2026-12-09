@@ -32,7 +32,7 @@ msgstr "基本（Mk I、ティアとパーツのレア度を除く）"
 msgid "Base"
 msgstr "基本"
 
-#: autoload/Economy.gd:136 autoload/Economy.gd:138 ui/upgrade_card.gd:191
+#: autoload/Economy.gd:136 autoload/Economy.gd:138 ui/upgrade_card.gd:195
 msgid "%s Lv %d"
 msgstr "%s Lv %d"
 
@@ -200,67 +200,67 @@ msgstr "タッチパッド"
 msgid "Paddle 1"
 msgstr "パドル 1"
 
-#: autoload/Settings.gd:597
+#: autoload/Settings.gd:688
 msgid "LMB"
 msgstr "左クリック"
 
-#: autoload/Settings.gd:598
+#: autoload/Settings.gd:689
 msgid "RMB"
 msgstr "右クリック"
 
-#: autoload/Settings.gd:599
+#: autoload/Settings.gd:690
 msgid "MMB"
 msgstr "中クリック"
 
-#: autoload/Settings.gd:600
+#: autoload/Settings.gd:691
 msgid "Wheel up"
 msgstr "ホイール上"
 
-#: autoload/Settings.gd:601
+#: autoload/Settings.gd:692
 msgid "Wheel down"
 msgstr "ホイール下"
 
-#: autoload/Settings.gd:602
+#: autoload/Settings.gd:693
 msgid "Mouse %d"
 msgstr "マウス %d"
 
-#: autoload/Settings.gd:604
+#: autoload/Settings.gd:695 ui/pad_glyphs.gd:104
 msgid "Button %d"
 msgstr "ボタン %d"
 
-#: autoload/Settings.gd:609
+#: autoload/Settings.gd:700
 msgid "LS left"
 msgstr "Lスティック左"
 
-#: autoload/Settings.gd:609
+#: autoload/Settings.gd:700
 msgid "LS right"
 msgstr "Lスティック右"
 
-#: autoload/Settings.gd:610
+#: autoload/Settings.gd:701
 msgid "LS up"
 msgstr "Lスティック上"
 
-#: autoload/Settings.gd:610
+#: autoload/Settings.gd:701
 msgid "LS down"
 msgstr "Lスティック下"
 
-#: autoload/Settings.gd:611
+#: autoload/Settings.gd:702
 msgid "RS left"
 msgstr "Rスティック左"
 
-#: autoload/Settings.gd:611
+#: autoload/Settings.gd:702
 msgid "RS right"
 msgstr "Rスティック右"
 
-#: autoload/Settings.gd:612
+#: autoload/Settings.gd:703
 msgid "RS up"
 msgstr "Rスティック上"
 
-#: autoload/Settings.gd:612
+#: autoload/Settings.gd:703
 msgid "RS down"
 msgstr "Rスティック下"
 
-#: autoload/Settings.gd:623
+#: autoload/Settings.gd:716
 msgid "hold %s"
 msgstr "%s 長押し"
 
@@ -345,7 +345,7 @@ msgstr "前哨基地 稼働"
 msgid "Outpost %d upgraded: %s. %s"
 msgstr "前哨基地 %d をアップグレード：%s。%s"
 
-#: automation/outposts.gd:465
+#: automation/outposts.gd:465 ui/world_prompt.gd:136
 msgid "E   Ruined outpost · clear its hex first (%d%% / %d%%)"
 msgstr "E   廃墟の前哨基地 · 先にヘックスを片づけよう（%d%% / %d%%）"
 
@@ -353,7 +353,7 @@ msgstr "E   廃墟の前哨基地 · 先にヘックスを片づけよう（%d%%
 msgid "E   Repair outpost · %s%s"
 msgstr "E   前哨基地を修理 · %s%s"
 
-#: automation/outposts.gd:466 automation/outposts.gd:469
+#: automation/outposts.gd:466 automation/outposts.gd:469 ui/world_prompt.gd:104
 msgid "  (need more)"
 msgstr "  （まだ足りない）"
 
@@ -397,7 +397,7 @@ msgstr "リフトオフ"
 msgid "Space / Esc  skip"
 msgstr "Space / Esc  スキップ"
 
-#: automation/rocket_tiers.gd:57 ui/robot_card.gd:252
+#: automation/rocket_tiers.gd:57 ui/robot_card.gd:260
 msgid "Top tier"
 msgstr "最高ティア"
 
@@ -526,7 +526,7 @@ msgstr "鳥たちはきみを気に入ったみたい。パンくず袋をコレ
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "このネコはきみを自分のものだと決めたらしい。%s だよ。これからはこの基地で暮らすって。"
 
-#: fauna/fauna.gd:2234 ui/subtitles.gd:448
+#: fauna/fauna.gd:2234 ui/subtitles.gd:539
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "新しく発見：%s。図鑑に追加されたよ。"
 
@@ -1123,15 +1123,15 @@ msgstr "ぱっちり目覚め"
 msgid "Closed"
 msgstr "とじる"
 
-#: player/photo_poser.gd:27
+#: player/photo_poser.gd:27 ui/key_names.gd:16
 msgid "Look left"
 msgstr "左を見る"
 
-#: player/photo_poser.gd:27
+#: player/photo_poser.gd:27 ui/key_names.gd:16
 msgid "Look right"
 msgstr "右を見る"
 
-#: player/photo_poser.gd:27
+#: player/photo_poser.gd:27 ui/key_names.gd:16
 msgid "Look up"
 msgstr "上を見る"
 
@@ -1314,7 +1314,7 @@ msgstr "ほかのタンクに近すぎる"
 msgid "Water Tank placed. Waterers nearby will refill here."
 msgstr "給水タンクを設置。近くの水やりロボはここで補給する。"
 
-#: robots/water_net.gd:308 ui/hotbar.gd:28
+#: robots/water_net.gd:308 ui/hotbar.gd:39
 msgid "WATER"
 msgstr "水"
 
@@ -1664,7 +1664,7 @@ msgid "%dh %02dm"
 msgstr "%d時間%02d分"
 
 #: steam/demo_end_screen.gd:124 systems/remote_progress.gd:312 ui/globe_view.gd:758
-#: ui/upgrade_card.gd:260
+#: ui/upgrade_card.gd:279
 msgid "%d min"
 msgstr "%d 分"
 
@@ -2187,11 +2187,11 @@ msgstr "一時停止"
 msgid "%s  resume   ·   %s  skip"
 msgstr "%s  再開   ·   %s  スキップ"
 
-#: story/story_pause.gd:36
+#: story/story_pause.gd:36 ui/key_names.gd:79
 msgid "Space"
 msgstr "スペース"
 
-#: story/story_pause.gd:36
+#: story/story_pause.gd:36 ui/key_names.gd:78
 msgid "Esc"
 msgstr "Esc"
 
@@ -2275,7 +2275,7 @@ msgstr "また帰ってくる"
 msgid "%d achievements unlocked. See them in the Codex ({open_codex})."
 msgstr "実績を %d 個解除。図鑑（{open_codex}）で見られます。"
 
-#: systems/achievements.gd:178 ui/notify_stack.gd:38 ui/subtitles.gd:446
+#: systems/achievements.gd:178 ui/notify_stack.gd:40 ui/subtitles.gd:537
 msgid "Achievement: %s. %s"
 msgstr "実績：%s。%s"
 
@@ -2859,7 +2859,7 @@ msgid "Low"
 msgstr "低"
 
 #: systems/quality_detect.gd:139 ui/settings_panel.gd:261 ui/settings_panel.gd:365
-#: ui/settings_panel.gd:635
+#: ui/settings_panel.gd:638
 msgid "Medium"
 msgstr "中"
 
@@ -3390,6 +3390,16 @@ msgstr "大きいものだけ残っている"
 msgid "Glim is still scanning. Try again in a moment."
 msgstr "Glim はまだスキャン中。少し待ってからもう一度。"
 
+#: tools/focus_shot.gd:65 tools/title_walk.gd:153 tools/walk_opening.gd:866
+#: ui/main_menu.gd:413 ui/pause_menu.gd:93
+msgid "Quit"
+msgstr "終了"
+
+#: tools/focus_shot.gd:131 ui/glim_bench.gd:59 ui/hub_panel.gd:64
+#: ui/upgrades_panel.gd:144
+msgid "Upgrade"
+msgstr "アップグレード"
+
 #: tools/rewatch_check.gd:216 ui/codex_screen.gd:93 ui/pause_menu.gd:61
 msgid "Watch the opening again"
 msgstr "オープニングをもう一度見る"
@@ -3426,20 +3436,15 @@ msgid "Erase and start"
 msgstr "消去して始める"
 
 #: tools/title_walk.gd:153 ui/main_menu.gd:411 ui/main_menu.gd:775
-#: ui/pause_menu.gd:87
+#: ui/pause_menu.gd:89
 msgid "Settings"
 msgstr "設定"
-
-#: tools/title_walk.gd:153 tools/walk_opening.gd:866 ui/main_menu.gd:413
-#: ui/pause_menu.gd:91
-msgid "Quit"
-msgstr "終了"
 
 #: tools/ui_audit_run.gd:357 ui/locker_panel.gd:84 ui/telescope_view.gd:379
 msgid "Close"
 msgstr "閉じる"
 
-#: tools/walk_map.gd:69 ui/hud.gd:429
+#: tools/walk_map.gd:69 ui/hud.gd:510
 msgid "%s  BASE"
 msgstr "%s  基地"
 
@@ -3455,7 +3460,7 @@ msgstr "清掃重視"
 msgid "Balanced"
 msgstr "バランス"
 
-#: ui/allocation_board.gd:39
+#: ui/allocation_board.gd:39 ui/key_names.gd:15
 msgid "Garden Mode"
 msgstr "ガーデンモード"
 
@@ -3568,7 +3573,7 @@ msgstr "スタート装備：Lumi だけ。家宝で増やせる。"
 msgid "Starting kit: %s"
 msgstr "スタート装備：%s"
 
-#: ui/ark_bridge.gd:303 ui/settings_panel.gd:616
+#: ui/ark_bridge.gd:303 ui/settings_panel.gd:612
 msgid "Full"
 msgstr "フル"
 
@@ -3580,8 +3585,8 @@ msgstr "受け取る（選択 %d）"
 msgid "Milestone"
 msgstr "マイルストーン"
 
-#: ui/bench_bots.gd:15 ui/build_panel.gd:101 ui/robot_card.gd:110
-#: ui/robot_card.gd:245 ui/upgrades_screen.gd:14 ui/yard_builds_panel.gd:17
+#: ui/bench_bots.gd:15 ui/build_panel.gd:101 ui/robot_card.gd:114
+#: ui/robot_card.gd:249 ui/upgrades_screen.gd:14 ui/yard_builds_panel.gd:17
 msgid "Build"
 msgstr "建造"
 
@@ -3597,12 +3602,12 @@ msgstr "艦隊"
 msgid "Fabricator"
 msgstr "ファブリケーター"
 
-#: ui/bench_kit.gd:163 ui/upgrade_card.gd:223
+#: ui/bench_kit.gd:163 ui/upgrade_card.gd:237
 msgid "need %s"
 msgstr "あと%s"
 
 #: ui/bench_lists.gd:11 ui/photo_mode.gd:385 ui/photo_mode.gd:412
-#: ui/upgrades_panel.gd:32
+#: ui/settings_panel.gd:863 ui/upgrades_panel.gd:32
 msgid "Lumi"
 msgstr "Lumi"
 
@@ -3714,7 +3719,8 @@ msgstr "散水範囲"
 msgid "Refill"
 msgstr "補給"
 
-#: ui/builder_panel.gd:21 ui/globe_view.gd:223 data/hex_levels.json:levels[1].name
+#: ui/builder_panel.gd:21 ui/globe_view.gd:223 ui/settings_panel.gd:863
+#: data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr "清掃"
 
@@ -4142,6 +4148,23 @@ msgstr "%.2f km"
 msgid "%dm %02ds"
 msgstr "%d分%02d秒"
 
+#: ui/colorblind_palette.gd:24 ui/photo_mode.gd:369 ui/photo_panel.gd:243
+#: ui/photo_panel.gd:245 ui/photo_panel.gd:283 ui/settings_panel.gd:738
+msgid "Off"
+msgstr "オフ"
+
+#: ui/colorblind_palette.gd:24
+msgid "Protanopia (red-weak)"
+msgstr "P型色覚（赤）"
+
+#: ui/colorblind_palette.gd:24
+msgid "Deuteranopia (green-weak)"
+msgstr "D型色覚（緑）"
+
+#: ui/colorblind_palette.gd:24
+msgid "Tritanopia (blue-weak)"
+msgstr "T型色覚（青）"
+
 #: ui/contracts_panel.gd:75
 msgid "%d done"
 msgid_plural "%d done"
@@ -4167,14 +4190,6 @@ msgstr "新しい依頼が届きます"
 #: ui/contracts_panel.gd:143
 msgid "Claim"
 msgstr "受け取る"
-
-#: ui/core_meter.gd:22
-msgid "BLOOM CORE"
-msgstr "ブルームコア"
-
-#: ui/core_meter.gd:42
-msgid "BLOOM CORE   %d%%"
-msgstr "ブルームコア   %d%%"
 
 #: ui/cosmetics_panel.gd:35
 msgid "DESIGNS"
@@ -4273,15 +4288,15 @@ msgstr "{interact}  [k]/ Esc  [/k]閉じる"
 msgid "M E M O R Y   S H A R D   ·   %s"
 msgstr "メ モ リ ー の 破 片   ·   %s"
 
-#: ui/event_hud.gd:127
+#: ui/event_hud.gd:185
 msgid "STREAK"
 msgstr "コンボ"
 
-#: ui/event_hud.gd:192
+#: ui/event_hud.gd:263
 msgid "REQUEST READY  ·  claim it at the workbench"
 msgstr "依頼完了  ·  作業台で受け取ろう"
 
-#: ui/event_hud.gd:192
+#: ui/event_hud.gd:263
 msgid "%d REQUESTS READY  ·  claim them at the workbench"
 msgstr "依頼 %d 件完了  ·  作業台で受け取ろう"
 
@@ -4553,10 +4568,6 @@ msgstr "[%s] 置く   [%s] 回す   [%s / %s] アイテム   [%s] 拾う   [%s] 
 msgid "Picked up: %s. Put it down somewhere else, or leave it in storage."
 msgstr "拾った：%s。別の場所に置くか、しまっておこう。"
 
-#: ui/glim_bench.gd:59 ui/hub_panel.gd:64 ui/upgrades_panel.gd:144
-msgid "Upgrade"
-msgstr "アップグレード"
-
 #: ui/glim_panel.gd:40
 msgid "GLIM"
 msgstr "GLIM"
@@ -4625,7 +4636,7 @@ msgstr "都市"
 msgid "Hubs"
 msgstr "基地"
 
-#: ui/globe_view.gd:250 ui/late_menu.gd:21
+#: ui/globe_view.gd:250 ui/late_menu.gd:22
 msgid "Solar system"
 msgstr "太陽系"
 
@@ -4697,7 +4708,7 @@ msgstr "基地のまわりの地面がきれいになった"
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "の土地を取り戻した  ·  陸のヘックス %s / %s"
 
-#: ui/goals_panel.gd:231 ui/list_detail.gd:509 ui/objective_card.gd:358
+#: ui/goals_panel.gd:231 ui/list_detail.gd:510 ui/objective_card.gd:358
 msgid "DONE"
 msgstr "完了"
 
@@ -4709,19 +4720,23 @@ msgstr "目標達成  ·  %s%s"
 msgid "+%s seeds"
 msgstr "+%s 種"
 
-#: ui/hotbar.gd:26
+#: ui/hotbar.gd:37
 msgid "SCOOP"
 msgstr "すくう"
 
-#: ui/hotbar.gd:27
+#: ui/hotbar.gd:38
 msgid "PLANT"
 msgstr "植える"
 
-#: ui/hotbar.gd:281
+#: ui/hotbar.gd:281 ui/list_detail.gd:762
+msgid "Level"
+msgstr "レベル"
+
+#: ui/hotbar.gd:291
 msgid "+%d XP"
 msgstr "+%d XP"
 
-#: ui/hotbar.gd:291
+#: ui/hotbar.gd:301
 msgid "CORE %d%%"
 msgstr "コア %d%%"
 
@@ -4813,120 +4828,264 @@ msgstr ""
 msgid "All built"
 msgstr "すべて建設済み"
 
-#: ui/hud.gd:88
+#: ui/hud.gd:105
 msgid "Lumi reached level %d%s"
 msgstr "Lumi がレベル %d になった%s"
 
-#: ui/hud.gd:185
+#: ui/hud.gd:207
 msgid "OLD TOWN   0%"
 msgstr "旧市街   0%"
 
-#: ui/hud.gd:369
+#: ui/hud.gd:446
 msgid "WREN SIGNAL   %d%%"
 msgstr "WREN 信号   %d%%"
 
-#: ui/hud.gd:425
+#: ui/hud.gd:506
 msgid "HEX  %d%% CLEAR"
 msgstr "ヘックス  %d%% きれい"
 
-#: ui/hud.gd:445
+#: ui/hud.gd:526
 msgid "CARRYING %d/%d"
 msgstr "運搬中 %d/%d"
 
-#: ui/hud.gd:500
+#: ui/hud.gd:599
 msgid "HEX  CLEAR"
 msgstr "ヘックス  きれい"
 
-#: ui/hud.gd:504
+#: ui/hud.gd:603
 msgid "HEX  %s"
 msgstr "ヘックス  %s"
 
-#: ui/hud.gd:507
+#: ui/hud.gd:606
 msgid "  SUSTAIN %d%%"
 msgstr "  維持 %d%%"
 
-#: ui/hud.gd:509
+#: ui/hud.gd:608
 msgid "  THIRSTY"
 msgstr "  水不足"
 
 #. %s is the interact key or pad button glyph (E / A).
-#: ui/hud.gd:539
+#: ui/hud.gd:638
 msgid "%s   pick up bale"
 msgstr "%s   ベールを持つ"
 
-#: ui/hud.gd:540
+#: ui/hud.gd:639
 msgid "%s   dig up part"
 msgstr "%s   パーツを掘り出す"
 
-#: ui/hud.gd:541
+#: ui/hud.gd:640
 msgid "%s   read memory shard"
 msgstr "%s   メモリーの破片を読む"
 
-#: ui/hud.gd:542
+#: ui/hud.gd:641
 msgid "%s   pick up the seed tin"
 msgstr "%s   種の缶を拾う"
 
-#: ui/hud.gd:543
+#: ui/hud.gd:642
 msgid "%s   set bale down"
 msgstr "%s   ベールを置く"
 
-#: ui/hud.gd:544
+#: ui/hud.gd:643
 msgid "%s   workbench"
 msgstr "%s   作業台"
 
-#: ui/key_hints.gd:22
+#: ui/key_hints.gd:25
 msgid "press bale"
 msgstr "ベールを圧縮"
 
-#: ui/key_hints.gd:32
+#: ui/key_hints.gd:35
 msgid "map"
 msgstr "マップ"
 
-#: ui/key_hints.gd:32
+#: ui/key_hints.gd:35
 msgid "command"
 msgstr "指示"
 
-#: ui/key_hints.gd:32
+#: ui/key_hints.gd:35
 msgid "lens"
 msgstr "レンズ"
 
-#: ui/key_hints.gd:32
+#: ui/key_hints.gd:35
 msgid "goals"
 msgstr "目標"
 
-#: ui/key_hints.gd:32
+#: ui/key_hints.gd:35
 msgid "scoop"
 msgstr "拾う"
 
-#: ui/key_hints.gd:32
+#: ui/key_hints.gd:35
 msgid "use"
 msgstr "使う"
 
-#: ui/key_hints.gd:32
+#: ui/key_hints.gd:35
 msgid "drop"
 msgstr "置く"
 
-#: ui/key_hints.gd:33
+#: ui/key_hints.gd:36
 msgid "workbench"
 msgstr "作業台"
 
-#: ui/key_hints.gd:33
+#: ui/key_hints.gd:36
 msgid "photo"
 msgstr "フォト"
 
-#: ui/key_hints.gd:33
+#: ui/key_hints.gd:36
 msgid "jump"
 msgstr "ジャンプ"
 
-#: ui/key_hints.gd:135 ui/key_hints.gd:155
+#: ui/key_hints.gd:141
 msgid "tools"
 msgstr "ツール"
 
-#: ui/late_menu.gd:9
+#: ui/key_names.gd:14
+msgid "Confirm"
+msgstr "決定"
+
+#: ui/key_names.gd:14 ui/main_menu.gd:816 ui/profile_picker.gd:49
+#: ui/settings_panel.gd:123 ui/settings_panel.gd:148 ui/world_picker.gd:53
+msgid "Back"
+msgstr "戻る"
+
+#: ui/key_names.gd:14
+msgid "Next tab"
+msgstr "次のタブ"
+
+#: ui/key_names.gd:14
+msgid "Previous tab"
+msgstr "前のタブ"
+
+#: ui/key_names.gd:15
+msgid "Buy as many as you can"
+msgstr "買えるだけ買う"
+
+#: ui/key_names.gd:15
+msgid "Radio"
+msgstr "ラジオ"
+
+#: ui/key_names.gd:16
+msgid "Look down"
+msgstr "下を見る"
+
+#: ui/key_names.gd:48 ui/key_names.gd:51
+msgctxt "key"
+msgid "Num %s"
+msgstr "テンキー %s"
+
+#: ui/key_names.gd:71
+msgctxt "key"
+msgid "Return"
+msgstr "Return"
+
+#: ui/key_names.gd:72
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: ui/key_names.gd:73
+msgctxt "key"
+msgid "Fwd Del"
+msgstr "Del"
+
+#: ui/key_names.gd:74
+msgctxt "key"
+msgid "Option"
+msgstr "Option"
+
+#: ui/key_names.gd:75
+msgctxt "key"
+msgid "Cmd"
+msgstr "Cmd"
+
+#: ui/key_names.gd:76
+msgctxt "key"
+msgid "Control"
+msgstr "Control"
+
+#: ui/key_names.gd:80
+msgctxt "key"
+msgid "Shift"
+msgstr "Shift"
+
+#: ui/key_names.gd:81
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"
+
+#: ui/key_names.gd:84
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: ui/key_names.gd:85
+msgctxt "key"
+msgid "Num Enter"
+msgstr "テンキー Enter"
+
+#: ui/key_names.gd:86
+msgctxt "key"
+msgid "Backspace"
+msgstr "BackSpace"
+
+#: ui/key_names.gd:87
+msgctxt "key"
+msgid "Del"
+msgstr "Del"
+
+#: ui/key_names.gd:88
+msgctxt "key"
+msgid "Ins"
+msgstr "Ins"
+
+#: ui/key_names.gd:89
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: ui/key_names.gd:90
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: ui/key_names.gd:91
+msgctxt "key"
+msgid "PgUp"
+msgstr "PgUp"
+
+#: ui/key_names.gd:92
+msgctxt "key"
+msgid "PgDn"
+msgstr "PgDn"
+
+#: ui/key_names.gd:93
+msgctxt "key"
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: ui/key_names.gd:95
+msgctxt "key"
+msgid "Up"
+msgstr "上矢印"
+
+#: ui/key_names.gd:96
+msgctxt "key"
+msgid "Down"
+msgstr "下矢印"
+
+#: ui/key_names.gd:97
+msgctxt "key"
+msgid "Left"
+msgstr "左矢印"
+
+#: ui/key_names.gd:98
+msgctxt "key"
+msgid "Right"
+msgstr "右矢印"
+
+#: ui/late_menu.gd:9 ui/late_menu.gd:15
 msgid "Garden Mode  [%s]"
 msgstr "ガーデンモード  [%s]"
 
-#: ui/late_menu.gd:15
+#: ui/late_menu.gd:16
 msgid "Ark Bridge"
 msgstr "アークブリッジ"
 
@@ -4956,71 +5115,71 @@ msgstr "◢ 埋もれたパーツ %d%%"
 msgid "Nothing here yet. Keep playing."
 msgstr "まだ何もありません。プレイを続けよう。"
 
-#: ui/list_detail.gd:386 ui/upgrade_card.gd:85
+#: ui/list_detail.gd:386 ui/list_detail.gd:752 ui/upgrade_card.gd:87
 msgid "Buy"
 msgstr "買う"
 
-#: ui/list_detail.gd:505
+#: ui/list_detail.gd:506
 msgid "LOCKED"
 msgstr "未解放"
 
-#: ui/list_detail.gd:513 ui/profile_picker.gd:97
+#: ui/list_detail.gd:514 ui/profile_picker.gd:97
 msgid "ACTIVE"
 msgstr "進行中"
 
-#: ui/list_detail.gd:534
+#: ui/list_detail.gd:535
 msgid "FREE"
 msgstr "無料"
 
-#: ui/list_detail.gd:696
+#: ui/list_detail.gd:701
 msgid "LOCKED.  To unlock: %s"
 msgstr "ロック中。  解放するには：%s"
 
-#: ui/list_detail.gd:696
+#: ui/list_detail.gd:701 ui/list_detail.gd:733
 msgid "Locked. Keep playing to unlock it."
 msgstr "ロック中。プレイを続けると解放されるよ。"
 
-#: ui/list_detail.gd:699
+#: ui/list_detail.gd:704
 msgid "REQUIRES   %s"
 msgstr "必要条件   %s"
 
-#: ui/list_detail.gd:702
+#: ui/list_detail.gd:707
 msgid "You can buy this now!"
 msgstr "いま買えるよ！"
 
-#: ui/list_detail.gd:721
-msgid "Level"
-msgstr "レベル"
+#: ui/list_detail.gd:733
+msgid "To unlock: %s"
+msgstr "解放するには：%s"
 
-#: ui/list_detail.gd:722
+#: ui/list_detail.gd:763
 msgid "Now"
 msgstr "現在"
 
-#: ui/list_detail.gd:723
+#: ui/list_detail.gd:764
 msgid "Next"
 msgstr "次"
 
-#: ui/list_detail.gd:724
+#: ui/list_detail.gd:765
 msgid "Cost"
 msgstr "コスト"
 
-#: ui/list_detail.gd:775
+#: ui/list_detail.gd:816
 msgid "Need %s."
 msgstr "あと %s 必要。"
 
-#: ui/list_detail.gd:775 ui/list_detail.gd:787
+#: ui/list_detail.gd:816 ui/list_detail.gd:828
 msgid "%s more %s"
 msgstr "%s %s"
 
-#: ui/list_detail.gd:789
+#: ui/list_detail.gd:830
 msgid "Pick up trash to earn them."
 msgstr "ゴミを拾うと手に入るよ。"
 
-#: ui/list_detail.gd:789
+#: ui/list_detail.gd:830
 msgid "Dig up parts and salvage junk to get them."
 msgstr "パーツを掘り出したり、ガラクタを分解したりすると手に入るよ。"
 
-#: ui/list_detail.gd:792
+#: ui/list_detail.gd:833
 msgid "Need %s. %s"
 msgstr "あと %s 必要。%s"
 
@@ -5286,11 +5445,6 @@ msgstr "クレジット"
 msgid "CREDITS"
 msgstr "クレジット"
 
-#: ui/main_menu.gd:816 ui/profile_picker.gd:49 ui/settings_panel.gd:123
-#: ui/settings_panel.gd:148 ui/world_picker.gd:53
-msgid "Back"
-msgstr "戻る"
-
 #: ui/main_menu.gd:829
 msgid ""
 "[b][color=#%s]GREENFALL[/color][/b]\n"
@@ -5309,6 +5463,30 @@ msgstr "サードパーティ素材：CC0、Poly Haven（polyhaven.com）。"
 msgid "%s [color=#%s]by %s[/color]"
 msgstr "%s [color=#%s]作者：%s[/color]"
 
+#: ui/pad_glyphs.gd:12
+msgid "Automatic"
+msgstr "自動"
+
+#: ui/pad_glyphs.gd:12
+msgid "Xbox"
+msgstr "Xbox"
+
+#: ui/pad_glyphs.gd:12
+msgid "PlayStation"
+msgstr "PlayStation"
+
+#: ui/pad_glyphs.gd:12
+msgid "Steam Deck"
+msgstr "Steam Deck"
+
+#: ui/pad_glyphs.gd:12
+msgid "Nintendo Switch"
+msgstr "Nintendo Switch"
+
+#: ui/pad_glyphs.gd:12
+msgid "Generic"
+msgstr "汎用"
+
 #: ui/pause_menu.gd:44
 msgid "PAUSED"
 msgstr "ポーズ中"
@@ -5317,17 +5495,21 @@ msgstr "ポーズ中"
 msgid "Codex  [%s]"
 msgstr "図鑑  [%s]"
 
-#: ui/pause_menu.gd:68
+#: ui/pause_menu.gd:68 ui/pause_menu.gd:72
 msgid "Photo mode  [%s]"
 msgstr "フォトモード  [%s]"
 
-#: ui/pause_menu.gd:73
+#: ui/pause_menu.gd:74 ui/pause_menu.gd:81
 msgid "Radio  [%s]"
 msgstr "ラジオ  [%s]"
 
-#: ui/pause_menu.gd:82 data/achievements.json:achievements[home_relics].name
+#: ui/pause_menu.gd:84 data/achievements.json:achievements[home_relics].name
 msgid "Keepsakes"
 msgstr "思い出の品"
+
+#: ui/pause_menu.gd:94
+msgid "Saves the game and goes back to the title screen."
+msgstr "ゲームをセーブしてタイトル画面に戻ります。"
 
 #: ui/photo_filters.gd:11
 msgid "Natural"
@@ -5441,11 +5623,6 @@ msgstr "ピント距離"
 msgid "Blur"
 msgstr "ぼかし"
 
-#: ui/photo_mode.gd:369 ui/photo_panel.gd:243 ui/photo_panel.gd:245
-#: ui/photo_panel.gd:283 ui/settings_panel.gd:725
-msgid "Off"
-msgstr "オフ"
-
 #: ui/photo_mode.gd:370
 msgid "Exposure"
 msgstr "露出"
@@ -5555,7 +5732,7 @@ msgid "Exit"
 msgstr "終了"
 
 #: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
-#: ui/settings_panel.gd:725
+#: ui/settings_panel.gd:738
 msgid "On"
 msgstr "オン"
 
@@ -5630,6 +5807,11 @@ msgstr "プロフィール名を変更"
 msgid "Save"
 msgstr "保存"
 
+#: ui/prompt_glyph.gd:85
+msgctxt "key"
+msgid "Arrows"
+msgstr "矢印キー"
+
 #: ui/research_node_card.gd:175 ui/research_panel.gd:198
 msgid "Researched"
 msgstr "研究済み"
@@ -5698,65 +5880,89 @@ msgstr "%s を中止。キューブを返却。"
 msgid "Crew"
 msgstr "クルー"
 
-#: ui/robot_card.gd:90
+#: ui/robot_card.gd:84
+msgid "Crew spots: how many robots of this kind can work at this base."
+msgstr "クルー枠：この拠点で働けるこの種類のロボットの数。"
+
+#: ui/robot_card.gd:92
 msgid "Tier"
 msgstr "ティア"
 
-#: ui/robot_card.gd:130
+#: ui/robot_card.gd:98
+msgid "Tier: a higher tier makes every robot of this kind work faster."
+msgstr "ティア：ティアが上がると、この種類のロボット全員が速く働きます。"
+
+#: ui/robot_card.gd:134
 msgid "Fleet upgrades"
 msgstr "艦隊アップグレード"
 
-#: ui/robot_card.gd:145
+#: ui/robot_card.gd:149
 msgid "Open Research"
 msgstr "研究を開く"
 
-#: ui/robot_card.gd:188
+#: ui/robot_card.gd:192
 msgid "Lv %d  ·  %s%s (max)"
 msgstr "Lv %d  ·  %s%s（最大）"
 
-#: ui/robot_card.gd:189 ui/upgrade_card.gd:87 ui/upgrade_card.gd:216
+#: ui/robot_card.gd:193 ui/upgrade_card.gd:89 ui/upgrade_card.gd:220
 msgid "Max"
 msgstr "最大"
 
-#: ui/robot_card.gd:195
+#: ui/robot_card.gd:199
 msgid "+  %s cubes"
 msgstr "+  %s キューブ"
 
-#: ui/robot_card.gd:197
+#: ui/robot_card.gd:201
 msgid "Need %s more cubes"
 msgstr "キューブがあと%s必要"
 
-#: ui/robot_card.gd:223
+#: ui/robot_card.gd:227
 msgid "Unlock with research: %s"
 msgstr "研究で解放：%s"
 
-#: ui/robot_card.gd:233
+#: ui/robot_card.gd:237
 msgid "%d built  ·  full: more spots with hub levels"
 msgstr "%d台  ·  満員：ハブレベルで枠が増えます"
 
-#: ui/robot_card.gd:233
+#: ui/robot_card.gd:237
 msgid "%d built  ·  %d free"
 msgstr "%d台  ·  空き%d"
 
-#: ui/robot_card.gd:237
+#: ui/robot_card.gd:241
 msgid "Water Tanks %d / %d  ·  place them from the Command view"
 msgstr "給水タンク %d / %d  ·  コマンドビューで設置"
 
-#: ui/robot_card.gd:245
+#: ui/robot_card.gd:249
 msgid "Build first"
 msgstr "最初の1台を作る"
 
-#: ui/robot_card.gd:251
+#: ui/robot_card.gd:253
+msgid "Build one more"
+msgstr "もう1台作る"
+
+#: ui/robot_card.gd:259
 msgid "top tier"
 msgstr "最高ティア"
 
-#: ui/robot_card.gd:257
+#: ui/robot_card.gd:262
+msgid "Already at the top tier."
+msgstr "もう最高ティアです。"
+
+#: ui/robot_card.gd:266
 msgid "next: x%s work speed"
 msgstr "次：作業速度x%s"
 
-#: ui/robot_card.gd:258 ui/rockets_panel.gd:126 ui/yard_builds_panel.gd:126
+#: ui/robot_card.gd:267 ui/rockets_panel.gd:126 ui/yard_builds_panel.gd:126
 msgid "Upgrade to %s"
 msgstr "%s にアップグレード"
+
+#: ui/robot_card.gd:272
+msgid "Every robot of this kind works faster."
+msgstr "この種類のロボット全員が速く働きます。"
+
+#: ui/robot_card.gd:274
+msgid "Build one first."
+msgstr "まず1台作ろう。"
 
 #: ui/rocket_picker.gd:63 ui/rockets_panel.gd:108
 msgid "ROCKET"
@@ -5962,7 +6168,7 @@ msgstr "風と動物"
 msgid "Volume"
 msgstr "音量"
 
-#: ui/settings_panel.gd:351 ui/settings_panel.gd:613 ui/settings_panel.gd:621
+#: ui/settings_panel.gd:351 ui/settings_panel.gd:609
 msgid "Interface"
 msgstr "インターフェース"
 
@@ -6098,81 +6304,130 @@ msgstr "キーを押してください…"
 msgid "Conflict: %s is used by both %s and %s."
 msgstr "重複：%s が %s と %s の両方に使われています。"
 
-#: ui/settings_panel.gd:608
-msgid "Comfort"
-msgstr "快適さ"
-
-#: ui/settings_panel.gd:609
-msgid "Camera shake"
-msgstr "カメラの揺れ"
-
-#: ui/settings_panel.gd:611
-msgid "Reduced motion"
-msgstr "動きを減らす"
-
 #: ui/settings_panel.gd:612
-msgid "Calmer camera and fewer bouncy effects."
-msgstr "カメラを落ち着かせ、弾むエフェクトを減らします。"
-
-#: ui/settings_panel.gd:616
 msgid "HUD"
 msgstr "HUD"
 
-#: ui/settings_panel.gd:616
+#: ui/settings_panel.gd:612
 msgid "Minimal"
 msgstr "最小"
 
-#: ui/settings_panel.gd:616
+#: ui/settings_panel.gd:612
 msgid "Hidden"
 msgstr "非表示"
 
-#: ui/settings_panel.gd:617
+#: ui/settings_panel.gd:613
 msgid "Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."
 msgstr "最小は数秒後に補助表示を消します。非表示はプロンプトとメッセージだけを残します。"
 
-#: ui/settings_panel.gd:627
+#: ui/settings_panel.gd:620
+msgid "Text"
+msgstr "文字"
+
+#: ui/settings_panel.gd:625
+msgid "Text size"
+msgstr "文字サイズ"
+
+#: ui/settings_panel.gd:626
+msgid "Larger text everywhere: menus, HUD, cards and subtitles."
+msgstr "すべての文字を大きく：メニュー、HUD、カード、字幕。"
+
+#: ui/settings_panel.gd:632
 msgid "Interface scale"
 msgstr "UI の大きさ"
 
-#: ui/settings_panel.gd:629
+#: ui/settings_panel.gd:634
 msgid "Size of menus, HUD and subtitles."
 msgstr "メニュー、HUD、字幕の大きさ。"
 
-#: ui/settings_panel.gd:630
-msgid "Colour-blind palette"
-msgstr "色覚サポート配色"
-
-#: ui/settings_panel.gd:631
-msgid "Okabe-Ito colours for hex progress, the hopper meter and part rarity."
-msgstr "ヘックスの進行、ホッパーメーター、パーツのレア度に Okabe-Ito 配色を使います。"
-
-#: ui/settings_panel.gd:632 ui/settings_panel.gd:633
+#: ui/settings_panel.gd:635 ui/settings_panel.gd:636
 msgid "Subtitles"
 msgstr "字幕"
 
-#: ui/settings_panel.gd:634
-msgid "WREN's lines."
-msgstr "WREN のセリフ。"
+#: ui/settings_panel.gd:637
+msgid "WREN's lines and story captions, with the speaker's name."
+msgstr "WRENのセリフとストーリーの字幕。話し手の名前つき。"
 
-#: ui/settings_panel.gd:635
+#: ui/settings_panel.gd:638
 msgid "Subtitle size"
 msgstr "字幕の大きさ"
 
-#: ui/settings_panel.gd:635
+#: ui/settings_panel.gd:638
 msgid "Small"
 msgstr "小"
 
-#: ui/settings_panel.gd:635
+#: ui/settings_panel.gd:638
 msgid "Large"
 msgstr "大"
 
-#: ui/settings_panel.gd:637
-msgid "Subtitle background"
+#: ui/settings_panel.gd:638
+msgid "Extra large"
+msgstr "特大"
+
+#: ui/settings_panel.gd:640
+msgid "Subtitle backing"
 msgstr "字幕の背景"
 
-#: ui/settings_panel.gd:638
-msgid "A solid backdrop behind subtitle text."
-msgstr "字幕テキストの後ろに不透明な背景を表示します。"
+#: ui/settings_panel.gd:640 data/style_parts.json:options.head[none].name data/style_parts.json:options.shoulders[none].name
+#: data/style_parts.json:options.held[none].name data/style_parts.json:options.companion[none].name
+msgid "None"
+msgstr "なし"
+
+#: ui/settings_panel.gd:640
+msgid "Soft"
+msgstr "うすめ"
+
+#: ui/settings_panel.gd:640
+msgid "Solid"
+msgstr "不透明"
+
+#: ui/settings_panel.gd:641
+msgid "The dark band behind subtitle text."
+msgstr "字幕の文字の後ろの暗い帯。"
+
+#: ui/settings_panel.gd:643
+msgid "Colour"
+msgstr "色"
+
+#: ui/settings_panel.gd:644
+msgid "Colour-blind mode"
+msgstr "色覚モード"
+
+#: ui/settings_panel.gd:645
+msgid "Changes the interface's red, green and amber to colours your eyes can tell apart."
+msgstr "画面の赤・緑・琥珀色を、見分けやすい色に変えます。"
+
+#: ui/settings_panel.gd:647
+msgid "Motion"
+msgstr "動き"
+
+#: ui/settings_panel.gd:648
+msgid "Reduced motion"
+msgstr "動きを減らす"
+
+#: ui/settings_panel.gd:649
+msgid "No screen flashes, shaking or flicker; a steadier camera."
+msgstr "画面のフラッシュ・揺れ・ちらつきなし。カメラも穏やかに。"
+
+#: ui/settings_panel.gd:650
+msgid "Camera shake"
+msgstr "カメラの揺れ"
+
+#: ui/settings_panel.gd:834
+msgid "WREN"
+msgstr "WREN"
+
+#: ui/settings_panel.gd:838
+msgid "Bring every cube to the bench by the pod."
+msgstr "キューブはすべてポッドのそばの作業台へ。"
+
+#: ui/settings_panel.gd:863
+msgid "Next step"
+msgstr "次の手順"
+
+#: ui/settings_panel.gd:863
+msgid "Can't / danger"
+msgstr "不可／危険"
 
 #: ui/stations_panel.gd:15
 msgid "BALE AUTOMATION  &  RECYCLING"
@@ -6448,39 +6703,55 @@ msgstr "Lv 0"
 msgid "BEST VALUE"
 msgstr "お得"
 
-#: ui/upgrade_card.gd:180
+#: ui/upgrade_card.gd:62
+msgid "The most gain for the cubes it costs."
+msgstr "使うキューブに対していちばん効果が大きい。"
+
+#: ui/upgrade_card.gd:184
 msgid "Lv %d%s"
 msgstr "Lv %d%s"
 
-#: ui/upgrade_card.gd:185
+#: ui/upgrade_card.gd:189
 msgid "Build the %s first (Build tab)"
 msgstr "先に%sを建てよう（建設タブ）"
 
-#: ui/upgrade_card.gd:192
+#: ui/upgrade_card.gd:196
 msgid "Requires %s"
 msgstr "%s が必要"
 
-#: ui/upgrade_card.gd:196
+#: ui/upgrade_card.gd:200
 msgid "%s%s  (max)"
 msgstr "%s%s（最大）"
 
-#: ui/upgrade_card.gd:199
+#: ui/upgrade_card.gd:203
 msgid "Off  →  On"
 msgstr "オフ  →  オン"
 
-#: ui/upgrade_card.gd:206
+#: ui/upgrade_card.gd:210
 msgid "MAX"
 msgstr "最大"
 
-#: ui/upgrade_card.gd:216
+#: ui/upgrade_card.gd:220
 msgid "Max (%d)"
 msgstr "最大（%d）"
 
-#: ui/upgrade_card.gd:223
+#: ui/upgrade_card.gd:226
+msgid "Already at the top level."
+msgstr "もう最高レベルです。"
+
+#: ui/upgrade_card.gd:229
+msgid "Buy one level"
+msgstr "1レベル買う"
+
+#: ui/upgrade_card.gd:230
+msgid "Buy every level your cubes can pay for."
+msgstr "キューブで買えるだけレベルを買います。"
+
+#: ui/upgrade_card.gd:237
 msgid "need %s · ~%s"
 msgstr "あと%s · 約%s"
 
-#: ui/upgrade_card.gd:228
+#: ui/upgrade_card.gd:242
 msgid "Where it comes from:  %s"
 msgstr "入手方法：  %s"
 
@@ -14744,11 +15015,6 @@ msgstr "個の発見"
 msgid "Find 8 Collection trinkets"
 msgstr "コレクションの小物を8個見つける"
 
-#: data/style_parts.json:options.head[none].name data/style_parts.json:options.shoulders[none].name data/style_parts.json:options.held[none].name
-#: data/style_parts.json:options.companion[none].name
-msgid "None"
-msgstr "なし"
-
 #: data/style_parts.json:options.head[fin].name
 msgid "Fin"
 msgstr "フィン"
@@ -16658,6 +16924,33 @@ msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いて
 
 #~ msgid "Look at that glow. Three times the value, two minutes. Go go go."
 #~ msgstr "あの光を見て。価値3倍、2分間。行って行って行って。"
+
+#~ msgid "BLOOM CORE"
+#~ msgstr "ブルームコア"
+
+#~ msgid "BLOOM CORE   %d%%"
+#~ msgstr "ブルームコア   %d%%"
+
+#~ msgid "Comfort"
+#~ msgstr "快適さ"
+
+#~ msgid "Calmer camera and fewer bouncy effects."
+#~ msgstr "カメラを落ち着かせ、弾むエフェクトを減らします。"
+
+#~ msgid "Colour-blind palette"
+#~ msgstr "色覚サポート配色"
+
+#~ msgid "Okabe-Ito colours for hex progress, the hopper meter and part rarity."
+#~ msgstr "ヘックスの進行、ホッパーメーター、パーツのレア度に Okabe-Ito 配色を使います。"
+
+#~ msgid "WREN's lines."
+#~ msgstr "WREN のセリフ。"
+
+#~ msgid "Subtitle background"
+#~ msgstr "字幕の背景"
+
+#~ msgid "A solid backdrop behind subtitle text."
+#~ msgstr "字幕テキストの後ろに不透明な背景を表示します。"
 
 #~ msgid "While you were away, your robots earned %s cubes."
 #~ msgstr "るすの間に、ロボットがキューブを%s個かせいだ。"
@@ -19021,9 +19314,6 @@ msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いて
 
 #~ msgid "WREN went silent. The tower lets her reach you."
 #~ msgstr "WRENは沈黙した。塔があれば彼女の声が届く。"
-
-#~ msgid "Radio"
-#~ msgstr "ラジオ"
 
 #~ msgid "SONGS  ·  %d / %d"
 #~ msgstr "曲  ·  %d / %d"

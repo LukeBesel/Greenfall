@@ -69,6 +69,7 @@ func _ready() -> void:
 		close_menu()
 		photo_requested.emit())
 	photo_btn.name = "PhotoBtn"  # [camp3] hidden until Blink, the camera bot, is built
+	Settings.bind_text(photo_btn, func() -> String: return PromptGlyph.shortcut(tr("Photo mode  [%s]"), "photo_mode"))  # [prompts] no "[P]" on a pad
 	buttons.append(photo_btn)
 	var radio_btn: Button = _button(vb, tr("Radio  [%s]") % Settings.glyph(TunesPicker.ACTION), func() -> void:  # [v10snd]
 		close_menu()
@@ -77,6 +78,7 @@ func _ready() -> void:
 		if pk:
 			pk.call_deferred("open"))
 	radio_btn.name = "RadioBtn"  # hidden until the first CD is found
+	Settings.bind_text(radio_btn, func() -> String: return PromptGlyph.shortcut(tr("Radio  [%s]"), TunesPicker.ACTION))  # [prompts]
 	buttons.append(radio_btn)
 	buttons.append_array(LateMenu.add_buttons(self, vb, _button))  # [late] Garden Mode, Ark Bridge
 	var keeps: Button = _button(vb, tr("Keepsakes"), func() -> void:  # [extras] radio, album, nursery, Seed of the Week
@@ -88,7 +90,9 @@ func _ready() -> void:
 	buttons.append(_settings_btn)
 	# [ui2] No Save button: the game autosaves every minute and on quit. Quit saves and goes to
 	# the title screen (Quit to desktop lives on the title screen).
-	buttons.append(_button(vb, tr("Quit"), _quit_to_title))
+	var quit_btn: Button = _button(vb, tr("Quit"), _quit_to_title)
+	quit_btn.tooltip_text = tr("Saves the game and goes back to the title screen.")  # [focus] no Save button: say it saves
+	buttons.append(quit_btn)
 	_buttons = buttons
 	_link_focus()
 	# [onboard] The controls at a glance, under the menu (in game: hold Tab away from the workbench).

@@ -40,7 +40,9 @@ const JOY_NAMES: Dictionary = {
 	JOY_BUTTON_TOUCHPAD: "Touchpad", JOY_BUTTON_PADDLE1: "Paddle 1",  # [orbD]
 }
 # l10n:end
-enum SubtitleSize { SMALL, MEDIUM, LARGE }
+enum SubtitleSize { SMALL, MEDIUM, LARGE, EXTRA_LARGE }
+## [a11y] The band behind subtitle text: none (a heavy outline only), soft (default), solid.
+enum SubtitleBacking { NONE, SOFT, SOLID }
 
 ## Where settings are written (tests point this at a scratch file).
 var settings_path: String = SETTINGS_PATH
@@ -58,12 +60,35 @@ var fov: float = 62.0
 var mouse_smoothing: bool = false
 ## Interface scale (root window content_scale_factor), 0.8..1.5.
 var ui_scale: float = 1.0
+## [a11y] Text size: every text (menus, HUD, cards, subtitles) on top of the interface scale
+## (ReadableUI). The combined size is capped (text_factor()) so layouts hold at any interface scale.
+var text_scale: float = 1.0
+const TEXT_SCALES: Array[float] = [1.0, 1.1, 1.2, 1.3]
+## Text size x interface scale never goes past this (the layout audit's largest interface scale).
+const TEXT_TOTAL_MAX: float = 1.5
 var subtitles_enabled: bool = true
 var subtitle_size: int = SubtitleSize.MEDIUM
-## Solid backdrop behind subtitle lines for readability.
-var subtitle_background: bool = false
-## Okabe-Ito based palette for progress, meter and rarity colours (see UITheme helpers).
-var colorblind: bool = false
+## [a11y] SubtitleBacking. Soft by default: a dark band that keeps 4.5:1 on a white sky.
+var subtitle_backing: int = SubtitleBacking.SOFT
+## Legacy on/off view of subtitle_backing (old settings files): on = solid.
+var subtitle_background: bool:
+	get:
+		return subtitle_backing == SubtitleBacking.SOLID
+	set(v):
+		subtitle_backing = SubtitleBacking.SOLID if v else SubtitleBacking.SOFT
+## [a11y] Colour-blind mode (ColorblindPalette.Mode: off, protanopia, deuteranopia, tritanopia):
+## remaps the interface's red, green and amber (ui/colorblind_palette.gd).
+var colorblind_mode: int = 0
+## Legacy on/off view of colorblind_mode (old settings files, `--colorblind`, UITheme helpers): on
+## keeps a mode already picked, else deuteranopia (the commonest); off is off.
+var colorblind: bool:
+	get:
+		return colorblind_mode != 0
+	set(v):
+		if not v:
+			colorblind_mode = 0
+		elif colorblind_mode == 0:
+			colorblind_mode = ColorblindPalette.Mode.DEUTERANOPIA
 ## True when the most recent input came from a controller (prompt glyphs follow it).
 var last_input_pad: bool = false
 var reduced_motion: bool = false
@@ -143,35 +168,66 @@ func _ready() -> void:
 	for a: String in OS.get_cmdline_user_args():  # [l10n] dev hook: --locale=pseudo|de|es|en
 		if a.begins_with("--locale="):
 			locale_override = a.substr(9)
+		_a11y_arg(a)
 	apply_language()
 	apply_display()
 	apply_ui_scale()
 	add_child(QualityProbe.new())  # [deck] first-play frame-time probe (steps a detected preset down)
-	ReadableUI.install(get_tree())  # [deck] font-size floor for every Label/Button
+	ReadableUI.install(get_tree())  # [deck] font-size floor for every Label/Button; [a11y] Text size, colour-blind
+	apply_accessibility()
+	changed.connect(apply_accessibility)  # [a11y] every settings change previews at once
+
+
+## [a11y] Dev hooks for this run only (never saved): --text-size=1.3, --colorblind=protan|deutan|
+## tritan (a bare --colorblind is deuteranopia, set by DevHooks), --reduced-motion,
+## --subtitle-size=0..3, --subtitle-backing=0..2.
+func _a11y_arg(a: String) -> void:
+	var kv: PackedStringArray = a.trim_prefix("--").split("=", true, 1)
+	var v: String = kv[1] if kv.size() > 1 else ""
+	match kv[0]:
+		"text-size":
+			text_scale = clampf(float(v), 1.0, TEXT_SCALES[-1])
+		"colorblind":
+			colorblind_mode = maxi(0, ["", "protan", "deutan", "tritan"].find(v.left(6))) if v != "" else ColorblindPalette.Mode.DEUTERANOPIA
+		"reduced-motion":
+			reduced_motion = true
+		"subtitle-size":
+			subtitle_size = clampi(int(v), 0, SubtitleSize.EXTRA_LARGE)
+		"subtitle-backing":
+			subtitle_backing = clampi(int(v), 0, SubtitleBacking.SOLID)
+		_:
+			return
+	no_write = true
+
+
+## [a11y] The multiplier every text gets on top of the interface scale: Text size, held so that
+## text size x interface scale stays within TEXT_TOTAL_MAX (never below 1).
+func text_factor() -> float:
+	return clampf(text_scale, 1.0, maxf(1.0, TEXT_TOTAL_MAX / maxf(ui_scale, 0.01)))
+
+
+## [a11y] Applies Text size and the colour-blind mode to everything on screen (cheap when unchanged).
+func apply_accessibility() -> void:
+	if not is_inside_tree():
+		return
+	ReadableUI.set_scale(text_factor(), get_tree())
+	ColorblindPalette.apply(get_tree())
+
+
+## [prompts] Which device the prompts follow: last real input wins, noise never flips it
+## (player/input_device.gd: sticks count once per push from rest, mouse motion needs real travel).
+var _device := InputDevice.new()
 
 
 func _input(event: InputEvent) -> void:
-	var pad: bool
-	if event is InputEventJoypadButton:
-		pad = true
-	elif event is InputEventJoypadMotion:
-		if absf((event as InputEventJoypadMotion).axis_value) < 0.5:
-			return
-		pad = true
-	elif event is InputEventKey or event is InputEventMouseButton:
-		pad = false
-	elif event is InputEventMouseMotion:
-		if (event as InputEventMouseMotion).relative.length() < 4.0:
-			return
-		pad = false
-	else:
-		return
-	if pad:
-		last_pad_device = event.device  # [deck]
-	if pad != last_input_pad:
-		last_input_pad = pad
-		input_device_changed.emit(pad)
-
+	var now: int = _device.feed(event, Time.get_ticks_msec() * 0.001, last_input_pad)
+	if _device.pad_device >= 0 and _device.pad_device != last_pad_device:
+		last_pad_device = _device.pad_device  # [deck]
+		if last_input_pad and now == InputDevice.NO_CHANGE:
+			input_device_changed.emit(true)  # another pad family: glyphs redraw
+	if now != InputDevice.NO_CHANGE:
+		last_input_pad = now == InputDevice.PAD
+		input_device_changed.emit(last_input_pad)
 
 func _key(code: Key) -> InputEventKey:
 	var e := InputEventKey.new()
@@ -240,6 +296,7 @@ func _register_default_actions() -> void:
 		InputMap.action_erase_events(action)
 		for ev: InputEvent in _defaults[action]:
 			InputMap.action_add_event(action, ev)
+		InputMap.action_set_deadzone(action, _deadzone_for(action))
 	# [deck] Godot 4.7's built-in ui_accept / ui_cancel have no controller buttons: without these
 	# a pad can move focus but not press anything or back out (Steam Deck: A confirms, B backs).
 	for pair: Array in [["ui_accept", JOY_BUTTON_A], ["ui_cancel", JOY_BUTTON_B]]:
@@ -249,6 +306,22 @@ func _register_default_actions() -> void:
 				has_btn = true
 		if not has_btn:
 			InputMap.action_add_event(pair[0], _joy(pair[1]))
+
+
+## [input] Dead zones (Input.get_vector averages an axis pair's, radially). A stick rests a few
+## hundredths off centre, a worn one up to about 0.15: 0.2 keeps the camera and the menus' stick
+## still and leaves more of the travel than the old 0.25. A trigger (RT scoops, LT scans) counts
+## from 0.3, so a finger resting on it does nothing. Lumi's own walk shapes the raw stick itself
+## (SphereInput, data/patch.json "input").
+const STICK_DEADZONE: float = 0.2
+const TRIGGER_DEADZONE: float = 0.3
+
+
+func _deadzone_for(action: String) -> float:
+	for ev: InputEvent in InputMap.action_get_events(action):
+		if ev is InputEventJoypadMotion and (ev as InputEventJoypadMotion).axis in [JOY_AXIS_TRIGGER_LEFT, JOY_AXIS_TRIGGER_RIGHT]:
+			return TRIGGER_DEADZONE
+	return STICK_DEADZONE
 
 
 ## [v7look] A dev or test run that overrides settings on the command line (--ui-scale, --locale,
@@ -268,10 +341,13 @@ func save_settings() -> void:
 	cfg.set_value("camera", "fov", fov)
 	cfg.set_value("camera", "mouse_smoothing", mouse_smoothing)
 	cfg.set_value("ui", "scale", ui_scale)
-	cfg.set_value("ui", "colorblind", colorblind)
+	cfg.set_value("ui", "colorblind", colorblind)  # older builds read this one
+	cfg.set_value("ui", "colorblind_mode", colorblind_mode)  # [a11y]
+	cfg.set_value("ui", "text_scale", text_scale)  # [a11y]
 	cfg.set_value("subtitles", "enabled", subtitles_enabled)
 	cfg.set_value("subtitles", "size", subtitle_size)
-	cfg.set_value("subtitles", "background", subtitle_background)
+	cfg.set_value("subtitles", "background", subtitle_background)  # older builds read this one
+	cfg.set_value("subtitles", "backing", subtitle_backing)  # [a11y]
 	for action: String in _overrides:
 		var evs: Array = []
 		for ev: InputEvent in _overrides[action]:
@@ -317,10 +393,19 @@ func load_settings() -> void:
 	fov = clampf(_num(cfg, "camera", "fov", fov), 50.0, 90.0)
 	mouse_smoothing = _flag(cfg, "camera", "mouse_smoothing", mouse_smoothing)
 	ui_scale = clampf(_num(cfg, "ui", "scale", ui_scale), 0.8, 1.5)
-	colorblind = _flag(cfg, "ui", "colorblind", colorblind)
+	# [a11y] The mode when saved, else the old on/off option (on = deuteranopia).
+	if cfg.has_section_key("ui", "colorblind_mode"):
+		colorblind_mode = clampi(int(_num(cfg, "ui", "colorblind_mode", 0)), 0, ColorblindPalette.Mode.TRITANOPIA)
+	else:
+		colorblind_mode = 0
+		colorblind = _flag(cfg, "ui", "colorblind", false)
+	text_scale = clampf(_num(cfg, "ui", "text_scale", 1.0), 1.0, TEXT_SCALES[-1])
 	subtitles_enabled = _flag(cfg, "subtitles", "enabled", subtitles_enabled)
-	subtitle_size = clampi(int(_num(cfg, "subtitles", "size", subtitle_size)), 0, 2)
-	subtitle_background = _flag(cfg, "subtitles", "background", subtitle_background)
+	subtitle_size = clampi(int(_num(cfg, "subtitles", "size", subtitle_size)), 0, SubtitleSize.EXTRA_LARGE)
+	if cfg.has_section_key("subtitles", "backing"):
+		subtitle_backing = clampi(int(_num(cfg, "subtitles", "backing", SubtitleBacking.SOFT)), 0, SubtitleBacking.SOLID)
+	else:
+		subtitle_background = _flag(cfg, "subtitles", "background", false)
 	if cfg.has_section("bindings"):
 		for action: String in cfg.get_section_keys("bindings"):
 			if not _defaults.has(action):
@@ -418,6 +503,7 @@ func apply_ui_scale() -> void:
 	ui_scale = clampf(ui_scale, 0.8, 1.5)
 	if is_inside_tree():
 		get_tree().root.content_scale_factor = ui_scale
+		ReadableUI.set_scale(text_factor(), get_tree())  # [a11y] Text size is held against the interface scale
 
 
 # --- Bindings -------------------------------------------------------------------------
@@ -426,11 +512,16 @@ static func is_pad_event(ev: InputEvent) -> bool:
 	return ev is InputEventJoypadButton or ev is InputEventJoypadMotion
 
 
+## [prompts] Player-facing name of an action. Never the raw id: actions outside REBINDABLE have
+## names in KeyNames.ACTION_NAMES, and anything else reads as words ("open_radio" -> "Open radio").
 func display_name(action: String) -> String:
 	for e: Array in REBINDABLE:
 		if e[0] == action:
 			return tr(e[1])
-	return action
+	if KeyNames.ACTION_NAMES.has(action):
+		return tr(str(KeyNames.ACTION_NAMES[action]))
+	var words: String = action.trim_prefix("ui_").replace("_", " ").strip_edges()
+	return words.capitalize() if words != "" else "—"
 
 
 ## Primary keyboard/mouse (pad = false) or controller (pad = true) binding, or null.
@@ -606,7 +697,7 @@ static func event_from_dict(d: Dictionary) -> InputEvent:
 ## Short human name for a binding ("E", "LMB", "A", "D-pad up", "RT").
 static func event_label(ev: InputEvent) -> String:
 	if ev is InputEventKey:
-		return OS.get_keycode_string(_key_code(ev as InputEventKey))
+		return KeyNames.label(ev as InputEventKey)  # [prompts] the layout's own key, short and Mac-aware
 	if ev is InputEventMouseButton:
 		match (ev as InputEventMouseButton).button_index:
 			MOUSE_BUTTON_LEFT: return TranslationServer.translate("LMB")
@@ -631,6 +722,8 @@ static func event_label(ev: InputEvent) -> String:
 
 
 ## Glyph text for an action on the device last used (e.g. "E" or "A"), for HUD prompts.
+## [prompts] An action with no binding at all reads "—" (never "?" or an id); one bound only on
+## the other device shows that binding. Drawn prompts use PromptGlyph (ui/prompt_glyph.gd).
 func glyph(action: String) -> String:
 	if action == PadHold.LONG_ACTION and last_input_pad:  # [orbD] on a pad the goals are "hold View"
 		var mb: InputEvent = binding(PadHold.SHORT_ACTION, true)
@@ -640,8 +733,9 @@ func glyph(action: String) -> String:
 	if ev == null:
 		ev = binding(action, not last_input_pad)
 	if ev and is_pad_event(ev):
-		return PadGlyphs.event_name(ev)  # [deck] Xbox / PlayStation / Deck names
-	return event_label(ev) if ev else "?"
+		return PadGlyphs.event_name(ev)  # [deck] Xbox / PlayStation / Deck / Switch names
+	var t: String = event_label(ev) if ev else ""
+	return t if t != "" else "—"
 
 
 ## [deck] Keeps a Label's or Button's text in step with the device in use: `make` returns the

@@ -45,6 +45,7 @@ func _ready() -> void:
 	Settings.input_device_changed.connect(func(_p: bool) -> void:  # [deck] prompts follow the device
 		if not done():
 			EventBus.tutorial_changed.emit(current_text()))
+	Settings.changed.connect(func() -> void: if not done(): EventBus.tutorial_changed.emit(current_text()))  # [prompts] a rebind shows at once
 
 
 ## Deferred from _ready (--chest-full) as a method: the engine drops it if this node is freed first (tests/test_deferred_calls.gd).

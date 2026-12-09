@@ -19,7 +19,7 @@ func _build(w: Dictionary) -> void:
 	var root := Control.new()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.theme = UITheme.get_theme()
+	root.theme = HudReadable.theme()  # [hudpro] the HUD's font, halo and type scale
 	add_child(root)
 	var pc := PanelContainer.new()
 	pc.add_theme_stylebox_override("panel", UITheme.box(Color(0.04, 0.05, 0.06, 0.78), Color(1, 1, 1, 0.1), 1, 8, 22))
@@ -34,14 +34,14 @@ func _build(w: Dictionary) -> void:
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 6)
 	pc.add_child(vb)
-	var sub := UITheme.label(tr("SEED MISSION  ·  WORLD %d") % (int(w.get("index", 0)) + 1), 12, Color(0.4, 0.75, 1.0))
+	var sub := UITheme.label(tr("SEED MISSION  ·  WORLD %d") % (int(w.get("index", 0)) + 1), HudReadable.PX_CAPTION, UITheme.MUTED)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(sub)
 	var t := UITheme.label(str(w.get("name", "")).to_upper(), 40, Color.WHITE)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(t)
 	var ty: Dictionary = WorldGen.world_type(str(w.get("type", "")))
-	var tl := UITheme.label("%s  ·  %s" % [tr(str(ty.get("name", ""))), tr(str(ty.get("desc", "")))], 14, UITheme.CREAM)
+	var tl := UITheme.label("%s  ·  %s" % [tr(str(ty.get("name", ""))), tr(str(ty.get("desc", "")))], HudReadable.PX_BODY, UITheme.CREAM)
 	tl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	tl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(tl)
@@ -51,12 +51,12 @@ func _build(w: Dictionary) -> void:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 10)
 		vb.add_child(row)
-		row.add_child(UITheme.label(tr(str(m.get("name", id))).to_upper(), 13, UITheme.GOLD))
-		var d := UITheme.label(tr(str(m.get("desc", ""))), 13, UITheme.MUTED)
+		row.add_child(UITheme.label(tr(str(m.get("name", id))).to_upper(), HudReadable.PX_CAPTION, UITheme.GOLD))
+		var d := UITheme.label(tr(str(m.get("desc", ""))), HudReadable.PX_BODY, UITheme.MUTED)
 		d.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		row.add_child(d)
-	var kit := UITheme.label(ArkBridge._kit_text(CradleMode.start_kit(CradleMode.profile.get("heirlooms", {}))), 13, UITheme.GREEN)
+	var kit := UITheme.label(ArkBridge._kit_text(CradleMode.start_kit(CradleMode.profile.get("heirlooms", {}))), HudReadable.PX_BODY, UITheme.CREAM)  # [hudpro] green is for clean ground and plants
 	kit.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(kit)
 	root.modulate.a = 1.0 if DevHooks.has("banner-hold") else 0.0  # shots: already up
