@@ -37,7 +37,7 @@ if late and not re.search(r"\[bench\] late game: (\d+) hexes grown, 26 robots", 
     bad.append("the late game was not set up")
 if not m or int(m.group(1)) < 20 or (int(m.group(2)) < 1 and not late) or m.group(3) != "true":
     bad.append("the route was not played (%s)" % (m.group(0) if m else "no route line"))
-m = re.search(r"\[bench\] Greenfall speed test: (\d+) fps avg, (\d+) fps 1% low, longest frame (\d+) ms", t)
+m = re.search(r"\[bench\] Greenfall speed test(?: \(late game\))?: (\d+) fps avg, (\d+) fps 1% low, longest frame (\d+) ms", t)
 if not m or int(m.group(1)) <= 0 or int(m.group(2)) <= 0:
     bad.append("no frame rate in the summary")
 m = re.search(r"\[bench\] card shown: (\d+) labels, pause menu hint: (.+)", t)

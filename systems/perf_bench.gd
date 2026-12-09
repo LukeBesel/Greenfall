@@ -620,6 +620,8 @@ func _show_card(r: Dictionary, line: String) -> void:
 		notes.append("The game could not be put back exactly. Please report this.")
 	notes.append("Your game is as it was before the test.")
 	notes.append("A summary is on the clipboard: paste it to us.  Also saved as %s." % REPORT_PATH.get_file())
+	if not _late:
+		notes.append("Shift+F9: the same test as the late game (the town grown, 26 robots at work).")
 	notes.append("F9 or Esc closes this.")
 	for n: String in notes:
 		var nl: Label = Inst.text(n, 15, Inst.MUTED)

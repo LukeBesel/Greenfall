@@ -1020,3 +1020,34 @@ off one by one). Hub frame, new game, headless census: 185 -> 92 meshes, 201 -> 
 141 -> 120 shadow casters, 543 -> 474 estimated draws, triangles the same. The gain is capped by
 the ruin's many one-off materials (a worn-paint material per piece): sharing them is the art
 side's next step. Rendered by an outpost and looked at; `--target-reach` (hub 0) still passes.
+
+## The speed test's late-game case, and what its check found (9 Dec 2026, [perf])
+
+**Shift+F9** (or `--bench-late`) runs the same route in the heavy case: first, in memory only,
+the 73 land hexes within six rings of the pad are cleaned and grown to level 5 and a crew of 26
+(8 Scoopies, 6 Haul Bugs, 4 Drips, 4 Seedlings, 4 Multibots) is put to work; the route starts
+once the game's own moments that so much cleaning sets off have given Lumi's controls back (21 s
+headless). The card and the summary say "late game". Software GL here: 974 draw calls on average
+and 1327 at most, against 878 / 996 for the plain test at the same base. Ask the owner for four
+lines now: F9 and Shift+F9, each at High and at Low.
+
+`tools/check_bench.sh --late` (second half of job `bench`) compares the save, the profile and the
+world itself (dirty cells near home, hexes with a level, robots, junk pieces) with a plain load.
+It found three ways the first version did not put the game back, all fixed:
+- the profile (`CradleMode.profile`: the system's "restored" percentage, relics, worlds) is not in
+  the save, and the late set-up raised it and wrote it to disk. It is now taken and put back like
+  the save, and not written while the test runs;
+- the achievements' once-a-second look runs even while the game is paused: it found the old
+  world's plants and wrote them into the state that had just been put back. The old world is now
+  freed (behind a black cover) before the state goes back;
+- Steam: an unlock or a stats push during the route would have been for good
+  (`steam/steam_service.gd` skips both while the test runs).
+
+**The grown hub** was asked for as "394k triangles, 261 surfaces". At the batch head, with the
+ruins batched and the batch's own changes, the grown start area's `HubFrame` is 139 nodes, 210
+surfaces, 163 shadow casters, 164k triangles (583 estimated draws). What is left, largest first:
+the three ruins' merged meshes (75 surfaces: one worn-paint material a piece; 87k triangles, most of
+it the vendor junk models standing in them), four cats (44 meshes, 44 shadow casters, 45k
+triangles: eyes, nose and ear linings each cast a shadow), two foxes (15k), the easter eggs (about
+45 single meshes). Shared ruin materials (bases track) and no shadows from the animals' small
+parts (fauna track) are the next cuts; neither is this track's file.
