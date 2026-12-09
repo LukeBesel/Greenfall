@@ -57,8 +57,41 @@ static func register(m: ShaderMaterial) -> void:
 		extra_mats.append(m)
 
 
+## The trail of the Lumi in play (null before the world is up): CleanTrail.sweep() draws into it.
+static var live: CleanTrail
+var _dust_t: float = 0.0
+
+
 func _ready() -> void:
 	EventBus.hex_cleaned.connect(_on_hex_cleaned)
+	live = self
+
+
+func _exit_tree() -> void:
+	if live == self:
+		live = null
+
+
+## [fx] The continuous sweep (track G9 calls it each physics tick while the scoop is taking): the
+## strip between two scoop centres, `half_width_m` to each side, is swept at once, so the path
+## behind Lumi is one strip as wide as the scoop, not a row of blobs round pieces. `took`: pieces
+## went in this tick (a low puff of dust at the leading edge, at most every DUST_GAP_S).
+## Not saved: after a load the map is the dead pieces' discs again.
+const DUST_GAP_S: float = 0.35
+
+static func sweep(from: Vector3, to: Vector3, half_width_m: float = 1.1, took: bool = false) -> void:
+	var t: CleanTrail = live
+	if t == null or t._dir == Vector3.ZERO or to.dot(t._dir) <= 0.0:
+		return
+	var a := Vector2(from.dot(t._ax), from.dot(t._az))
+	var b := Vector2(to.dot(t._ax), to.dot(t._az))
+	var n: int = maxi(1, int(ceil(a.distance_to(b) / maxf(half_width_m * 0.5, 0.15))))
+	for k: int in n + 1:
+		stamp(t._data, a.lerp(b, float(k) / float(n)), half_width_m)
+	t._dirty = true
+	if took and t._dust_t <= 0.0:
+		t._dust_t = DUST_GAP_S
+		Vfx.burst("dust", to + to.normalized() * 0.06, FxPalette.dust(0.35), 0.3)
 
 
 func _bind() -> bool:
@@ -89,6 +122,7 @@ func _process(delta: float) -> void:
 		_draw_next()
 	elif _dir != Vector3.ZERO:
 		_look()
+	_dust_t = maxf(0.0, _dust_t - delta)
 	if _dirty:
 		_dirty = false
 		_tex.update(Image.create_from_data(TEX, TEX, false, Image.FORMAT_R8, _data))
