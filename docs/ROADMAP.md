@@ -269,7 +269,8 @@ art direction's palette. Next: junk heaps and clusters, kit plastics, forecourts
 - **Hub 4 pocket:** kerb wrecks keep clear of sidewalk props; `--target-reach` PASS on 10 hubs; `target_reach` and `city_walk` in tools/check_exit.sh.
 - `tools/check_old_ledger_save.sh` no longer writes into a tracked file.
 - **Stage 2 (same day):** the play-tester's map notes done (one hint line, bigger globe with the world dimmed, no overlapping base names, WREN's line waits, the card leads with this base; boards docs/qa/v15qa_map_look.jpg, v15qa_map_lean_to.jpg); the parked rocket is solid (`tests/test_ship_solid.gd`, V15); `--walk-map` fails on any hidden-but-solid collider near a pad (the Locker's wall; the stations branch's fix of it is the one kept). From game/first-play: base names kept back on the globe, the chest's whole number.
-- **Open (docs/QA_VERDANCE.md V12):** three of the art guard's walk-through props are not settled (the pod's door edge, the bench's upper shelf, one street prop); the guard's lamp-post "invisible walls" are MultiMesh posts it cannot see.
+- **9 Dec:** audits made steady (target count 1426 on 3 hubs, 5746 on 10; site-reach hub 1 10015 m2: they measured too early, the world never differed; QA V18); the opening walk's digbale step empties Lumi's hands first (V19); new dev checks `--cam-wall` (play camera never in or behind a wall, V20), `--bale-spots` (a bale by every station is picked up: the workbench is not, V21, with the feel track), `--mesh-at` (drawn vs solid at a spot, V23); outpost ruins batched: colliders and repair as before (V22).
+- **Open:** V21 the workbench takes E from a bale in reach; V23 Lumi passes through the pod's open hatch door and the broken bench's slumped pegboard (small, in the opening's path: not changed); `--bale-spots` and `--cam-wall` are not in check_exit.
 
 ## Hand-off, 26 Nov 2026 (the owner's usage ran out; all helpers stopped)
 

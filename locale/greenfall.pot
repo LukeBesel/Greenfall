@@ -641,7 +641,7 @@ msgstr ""
 msgid "LIGHT  WATER  LIFE"
 msgstr ""
 
-#: planet/orbit_layers.gd:185 planet/sites/orbit_sites.gd:282 robots/sphere/command_overlay.gd:195
+#: planet/orbit_layers.gd:185 planet/sites/orbit_sites.gd:288 robots/sphere/command_overlay.gd:195
 #: story/treasures.gd:216
 msgid "Base %d"
 msgstr ""
@@ -836,31 +836,31 @@ msgstr ""
 msgid "%s  ·  the %s"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:158
+#: planet/sites/orbit_sites.gd:164
 msgid "The rocket is in flight."
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:183
+#: planet/sites/orbit_sites.gd:189
 msgid "Bases awake: %d of %d"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:221
+#: planet/sites/orbit_sites.gd:227
 msgid "E   Rocket: choose where to fly"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:261
+#: planet/sites/orbit_sites.gd:267
 msgid "HOME"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:261
+#: planet/sites/orbit_sites.gd:267
 msgid "NEXT STOP"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:263
+#: planet/sites/orbit_sites.gd:269
 msgid "Upgrade the rocket first"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:281
+#: planet/sites/orbit_sites.gd:287
 msgid "%s site"
 msgstr ""
 
