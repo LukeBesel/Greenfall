@@ -52,7 +52,10 @@ the Mac (Metal, Forward+, High, 60 fps). Boards: `light_board.jpg`, `regrowth_bo
   brown-olive: the MURKY body colours in the lake and far-water shaders are that hue; scum is a thin matt grey film (#7a7868) at
   35% at most, near the bank, about 15% of dirty water and none on clean. The noon zenith rendered at 82,131,190 on this base and
   is 90,131,182 now (asked: about 88,128,186). `water_ruling_board.jpg` (lake at noon and dusk, `--lake-view` at noon).
-- Not done from the rulings: cleaned soil at dusk to 30 without more fill (wet earth mirroring the sky, the key reaching the ground).
+- Cleaned soil at dusk (ruling: 30 or more on soil and plants, without more fill): settled, no change. `field_dusk_dawn.jpg`:
+  the level-4 field at the fixed spot (162,-162) is 28.6 on the ground band at dusk because the brick block to its west shades
+  the whole view, and 32.8 at dawn from the same camera, where the low key reaches the ground. A building's shadow at dusk is
+  meant to be darker than open ground (integrator, 9 Dec). The town track's wet-earth roughness (0.3) will lift the shade a little.
 - Not done: `sphere_water.gd`'s dead F_NEAR scan; the black-MultiMesh check for meadow.gd and the ivy cards; the film's sky shot.
 
 ## Open
