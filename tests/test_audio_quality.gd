@@ -207,8 +207,26 @@ func test_one_musical_event_per_turn_and_the_bigger_moment_is_kept() -> void:
 func test_fanfares_and_chimes_take_their_turn_with_the_stingers() -> void:
 	var rank: Array = SoundCfg._d("sting_turns").get("rank", [])
 	assert_true(rank.has("chime") and rank.has("fanfare"), "both have a rank")
-	for f: String in ["res://scenes/slice_orbit.gd", "res://story/goals.gd", "res://planet/sites/far_yard.gd", "res://automation/outpost.gd", "res://story/bloom_finale.gd"]:
-		assert_true(FileAccess.get_file_as_string(f).contains("Audio.play_turn("), "%s plays its reward sound in turn" % f)
+	for f: String in ["res://scenes/slice_orbit.gd", "res://story/goals.gd", "res://planet/sites/far_yard.gd", "res://automation/outpost.gd", "res://story/bloom_finale.gd", "res://plants/hex_levels.gd", "res://story/objectives.gd"]:
+		assert_true(FileAccess.get_file_as_string(f).contains("Audio.play_turn"), "%s plays its reward sound in turn" % f)
+
+
+## A sound that waited for its turn plays later, from Audio's own _process: the sound log must
+## still name the line that asked for it, or a hunt for a repeating sound finds no code.
+func test_the_sound_log_keeps_the_asking_line_of_a_turn_taking_sound() -> void:
+	var log: Node = (load("res://audio/sound_log.gd") as GDScript).new()
+	autofree(log)
+	log.from_override = "goals.gd:244"
+	assert_eq(log._caller(), "goals.gd:244", "the line Audio noted when the sound was asked for")
+	log.from_override = ""
+	assert_ne(log._caller(), "goals.gd:244")
+
+
+## The streak chime sounded on every renewal of a step (58 in a 15-minute scoop walk).
+func test_the_streak_chime_is_for_a_new_step_only() -> void:
+	var code: String = FileAccess.get_file_as_string("res://systems/events.gd")
+	assert_true(code.contains("if tier > _streak_heard:"), "a step the running streak already reached does not chime again")
+	assert_true(code.contains("_streak_heard = 0"), "a new streak chimes from its first step")
 
 
 ## The envelope's strongest 15-45 Hz component, relative to its mean (a steady chop's depth).
