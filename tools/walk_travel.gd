@@ -971,7 +971,12 @@ static func _after_end(so: SliceOrbit) -> void:
 		"the Cradle is still parked over the home base (%s)" % ("%.0f m from the tower, %.0f m up" % [ark.global_position.distance_to(spot), ark.global_position.length() - (spot as Vector3).length()] if ark and spot is Vector3 else "no ark"))
 	var gid: String = str(ob.current().get("id", ""))
 	_check(gid != "" and gid != "ending_home" and gid != "home_drive_5", "the card goes on ('%s')" % gid)
-	_check((p.input as PlayerInput).enabled, "Lumi can move")
+	await _wait_beat(tree)  # a Bloom Core film may play after the load (seen once on a busy machine): a player watches it
+	var holders: PackedStringArray = []
+	for n: Node in w.get_children():
+		if n is Cine or n is CreditsRoll or n is VerdanceEnding or n is BloomFinale:
+			holders.append(n.get_class() if n.get_script() == null else str((n.get_script() as Script).resource_path.get_file()))
+	_check((p.input as PlayerInput).enabled, "Lumi can move (modal %s, paused %s, on screen: %s)" % [so.any_modal_open(), tree.paused, ", ".join(holders) if not holders.is_empty() else "nothing"])
 
 
 ## The ending alone: a fresh game, the far stations of the main path woken free, the card on the

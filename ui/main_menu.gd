@@ -39,6 +39,8 @@ func _ready() -> void:
 		return
 	if DevHooks.has("title-walk"):  # [v10ui] the title's profile buttons clicked with a real mouse (tools/title_walk.gd)
 		TitleWalk.attach(get_tree())
+	if DevHooks.has("walk-pad-title"):  # [g4pad] the title played with a controller alone (tools/walk_pad_title.gd)
+		(load("res://tools/walk_pad_title.gd") as GDScript).call("attach", get_tree())
 	if DevHooks.has("ui-audit"):  # [v6screens] layout audit of the title screen (tools/ui_audit_run.gd)
 		UIAuditRun.attach_title(get_tree())
 	# Nothing to save on the title screen: keep the autosave timer and focus-loss saves from

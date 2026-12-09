@@ -3,6 +3,9 @@
 # Sets: yard (noon, dusk, night and a morning wide from the start pad, one load), lake_night, lake_day.
 # Low preset, 960x540, opengl3, no HUD; each run takes the render lock (tools/shot.sh).
 set -e
+# [perf] Low priority and one core left free: boxes restarted mid-render with every core busy (tools/shot.sh).
+renice -n 10 -p $$ >/dev/null 2>&1 || true
+export LP_NUM_THREADS="${LP_NUM_THREADS:-$(( $(nproc 2>/dev/null || echo 2) > 2 ? $(nproc) - 1 : 1 ))}"
 cd "$(dirname "$0")/.."
 OUT="${1:?outdir}"; shift || true
 SETS="${*:-yard lake_night lake_day}"

@@ -114,3 +114,29 @@ func test_value_types() -> void:
 	GameState.add_currency("cubes", BigNum.from_float(1500))
 	assert_gte(g.value_of(by_id["earn_1k"]), 1500.0)
 	assert_almost_eq(g.progress(by_id["earn_1k"]), 1.0, 0.001)
+
+
+## One thing at a time: the first clean hex already brings "Hex clean!" and WREN's next step, so
+## the line that points at the map waits for the second clean hex.
+func test_map_hint_waits_for_the_second_clean_hex() -> void:
+	var was_flags: Dictionary = GameState.flags.duplicate(true)
+	var was_stats: Dictionary = GameState.stats.duplicate(true)
+	GameState.flags.erase("map_hint")
+	GameState.flags.erase("map_seen")
+	var said: Array[String] = []
+	var on_toast := func(text: String, _kind: String = "") -> void: said.append(text)
+	EventBus.toast.connect(on_toast)
+	var ol := OrbitLayers.new()
+	GameState.stats["hexes_cleaned"] = 1
+	ol._map_hint(0, Vector3.ZERO, BigNum.zero())
+	assert_eq(said.size(), 0, "nothing at the first clean hex")
+	assert_false(bool(GameState.flags.get("map_hint", false)))
+	GameState.stats["hexes_cleaned"] = 2
+	ol._map_hint(0, Vector3.ZERO, BigNum.zero())
+	assert_eq(said.size(), 1, "one line at the second")
+	ol._map_hint(0, Vector3.ZERO, BigNum.zero())
+	assert_eq(said.size(), 1, "and only once")
+	EventBus.toast.disconnect(on_toast)
+	ol.free()
+	GameState.flags = was_flags
+	GameState.stats = was_stats
