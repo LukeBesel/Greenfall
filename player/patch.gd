@@ -783,6 +783,7 @@ var _trail_from := Vector3.ZERO
 var _trail_look: float = 0.0
 var _trail_clear: bool = false
 var trail_m: float = 0.0  # (for checks) metres of strip laid
+var trail_on: bool = true  # (for checks) false = no strip, to time it against
 
 
 func _trail_step(delta: float) -> void:
@@ -803,7 +804,7 @@ func _trail_step(delta: float) -> void:
 	var step: float = at.distance_to(_trail_from)
 	if step < 0.03:
 		return
-	if step < 10.0:  # (further: he was put somewhere else)
+	if step < 10.0 and trail_on:  # (further: he was put somewhere else)
 		CleanTrail.sweep(_trail_from, at, stat("scoop_width") * 0.5, _scoop_busy > 0.0)
 		trail_m += step
 	_trail_from = at

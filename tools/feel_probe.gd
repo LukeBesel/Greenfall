@@ -1451,6 +1451,7 @@ func _sweep() -> void:
 	var m: SphereMotor = lumi.sphere_motor
 	if DevHooks.has("feel-baler"):
 		GameState.upgrades["baler"] = 1
+	lumi.trail_on = not DevHooks.has("feel-no-strip")  # [g9] time the swept strip against none (--hitch)
 	if DevHooks.has("feel-walk"):
 		var c: PackedStringArray = DevHooks.get_s("feel-walk", "0,6").split(";")[0].split(",")
 		_put(float(c[0]), float(c[1]), Vector2(float(c[0]), float(c[1]) - 5.0))
