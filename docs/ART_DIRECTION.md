@@ -77,8 +77,11 @@ One warm key, a cool fill from the sky, and warm bounce from the ground. Never a
   Shadows are long enough to model the junk. Haze takes the far town to the horizon colour by 400 m.
 - **Dusk** (the game's best hour: the target picture): sun under 12 degrees, behind the scene where the camera allows; key
   `#ffb070`, shade `#4a5a78`; puddles mirror the sky; lamps and windows come on and are warm (`#ffc98a`).
-- **Night**: a moon key `#9fb4d8` strong enough that the ground reads (ground band 35 or more), plus pools of warm light at
-  every lamp, bench and base. Lumi's cyan is the brightest small thing in the frame. Black water and black ground are faults.
+- **Night**: a moon key `#9fb4d8` strong enough that the ground reads (hard ground 35 or more), Lumi's own cyan and the pod. Owner rule
+  ([world3], planet/street_power.gd): nothing in a town works when Lumi lands. Street lamps, neon and string lights start dead and come on when
+  their hex reaches level 4 or the hub level 3. So warm light at night comes ONLY from what the player has fixed or built: the mended workbench's
+  lamp, a built machine, a powered lamp throwing a real pool. The picture to aim for is a dark moonlit town with one warm fixed thing in it, then
+  more as the player works. Black water and black ground are still faults; an unlit lamp is not.
 - A light that is on has a fixture you can see. Emissive strips are thin and few: at most three lit things per machine.
 - The camera is never pointed at 40% pure black or pure white (`play_field_dusk` is: 44% crushed).
 
@@ -153,3 +156,5 @@ Nothing here has been seen on a real GPU (Metal, Forward+, High): colours and va
 - 9 Dec: the guide's colour is NOT settled. The owner calls it "the purple beam"; the integrator has asked the owner (violet or amber). Until the
   answer, the guide stays violet, one constant, and section 4's amber row applies to the interface only. Its shape rules stand whatever the
   colour: one guide at a time, thin, soft, fading 25 m up and as Lumi comes near; no white beam, no flat arrows stuck to the screen edge.
+- 9 Dec (integrator, an owner rule): the start town is unlit by lamps at night by design; warm light is earned (section 5, Night). Review 4's
+  item 3 is judged on that basis: the fault is that the fixed workbench and the built machines throw no warm pool, not that the lamps are dark.
