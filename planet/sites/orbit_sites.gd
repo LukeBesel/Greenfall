@@ -650,14 +650,25 @@ func _reach_audit() -> void:
 	await get_tree().create_timer(1.0).timeout
 	sm.set_process(false)
 	var bad: int = 0
-	for i: int in sm.sites.size():
+	var n_hubs: int = sm.sites.size() if not DevHooks.has("site-reach-hubs") else mini(sm.sites.size(), int(DevHooks.get_f("site-reach-hubs", 2.0)))
+	for i: int in n_hubs:
+		var had: bool = sm.prefab(i) != null
 		var p: SitePrefab = sm.build_hub(i, true)
+		var was_built: bool = p.is_built
 		if not p.is_built:
 			await p.rebuilt
 		await TargetAudit.site_settled(sm, i, get_tree())  # [v15qa] measured too early, hub 1 gave hub 0's area
+		if DevHooks.has("settle-log"):
+			var pl: Vector3 = p.anchor_local("rocket_pad") * Vector3(4.5, 0, 3.0)
+			print("[settle]   hub %d existed %s, built at once %s, start cell (%.2f, %.2f), site at %s, budget active %s" % [i, str(had), str(was_built), pl.x, pl.z, str(p.global_position.snapped(Vector3.ONE * 0.01)), str(BuildBudget.active())])
 		await SiteReach.fix_anchors(p, so.globe.terrain)  # as SiteManager does after a build (idempotent) [orbE] a coroutine now
 		var t0: int = Time.get_ticks_msec()
+		if DevHooks.has("settle-log"):
+			SiteReach._dbg = {}
 		var r: Dictionary = await SiteReach.audit(p, so.globe.terrain)  # [orbE] a coroutine now
+		if SiteReach._dbg != null:
+			print("[settle]   hub %d flood: %s" % [i, str(SiteReach._dbg)])
+			SiteReach._dbg = null
 		if r.is_empty():
 			continue  # [orbE] the site went away while the audit waited
 		var cut: Array = r["cut"]

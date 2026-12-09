@@ -23,14 +23,39 @@ const CD_EVERY: int = 3
 ## `SiteManager.probed[i]`, then three physics frames; prints how long it waited.
 static func site_settled(sm: SiteManager, i: int, tree: SceneTree) -> void:
 	var t0: int = Time.get_ticks_msec()
-	while not sm.probed.has(i) and Time.get_ticks_msec() - t0 < 180000:
+	while (not sm.probed.has(i) or BuildBudget.active()) and Time.get_ticks_msec() - t0 < 180000:
 		await tree.process_frame
-	for k: int in 3:
+	for k: int in 6:
 		await tree.physics_frame
 	if not sm.probed.has(i):
 		print("[settle] FAIL hub %d: its footprint probe did not finish in 180 s; the numbers below are not to be trusted" % i)
 	elif DevHooks.has("settle-log"):
 		print("[settle] hub %d ready after %d ms" % [i, Time.get_ticks_msec() - t0])
+		census(sm, i)
+
+
+## --settle-log: what is solid round hub i's pad right now, by owner: enabled collision shapes
+## within 130 m, counted per top node under the world (two runs that differ here differ in what
+## they measure).
+static func census(sm: SiteManager, i: int) -> void:
+	var pad: Vector3 = sm.pad_xf(i).origin
+	var root: Node = sm.get_tree().current_scene
+	var by: Dictionary = {}
+	for n: Node in root.find_children("*", "CollisionShape3D", true, false):
+		var cs: CollisionShape3D = n
+		if cs.disabled or cs.shape == null or not cs.is_inside_tree() or cs.global_position.distance_to(pad) > 130.0:
+			continue
+		var top: Node = cs
+		var path: Array[String] = []
+		while top.get_parent() != null and top.get_parent() != root:
+			top = top.get_parent()
+			path.push_front(str(top.name))
+		var key: String = "/".join(path.slice(0, 4))
+		by[key] = int(by.get(key, 0)) + 1
+	var keys: Array = by.keys()
+	keys.sort()
+	for k: String in keys:
+		print("[settle]   hub %d  %5d  %s" % [i, int(by[k]), k])
 
 
 static func run_dev(so: SliceOrbit) -> void:
