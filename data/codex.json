@@ -46,7 +46,11 @@
     "seedling": {"hint": "Research the Seedling Blueprint.", "desc": "A planter bot with a seed hopper on its back. It pats every seed into the soil, twice, just to be sure."},
     "drip": {"hint": "Research the Drip Blueprint.", "desc": "A watering bot with a sloshy tank. It makes a little happy gurgle when a plant drinks."},
     "multibot": {"hint": "Research the Multibot Blueprint.", "desc": "A helper that can clean, plant or water. Not the fastest at anything, but always where it is needed."},
-    "skimmer": {"hint": "Build a Skimmer.", "desc": "A little raft robot with a net and a rubber duck for luck. It drifts across the lakes fishing out bottles, and leaves neat bales on the shore."}
+    "skimmer": {"hint": "Build a Skimmer.", "desc": "A little raft robot with a net and a rubber duck for luck. It drifts across the lakes fishing out bottles, and leaves neat bales on the shore."},
+    "frost_plow": {"hint": "Build one at the workbench on Rime.", "desc": "A low, wide plow on two rubber tracks. Its warm blade glows orange and thaws trash out of the ice. It is slow, but it never gives up."},
+    "sand_sifter": {"hint": "Build one at the workbench on Ochre.", "desc": "A sifter on four soft, fat tyres. Its drum turns and turns, the sand falls through, and the trash stays behind."},
+    "dredger": {"hint": "Build one at the workbench on Tidewell.", "desc": "A flat float with a little crane. Its grab drops into the sea, closes on the trash and comes back up dripping."},
+    "scrap_cutter": {"hint": "Build one at the workbench on Anvil.", "desc": "A heavy robot on tracks with a round saw on its arm. It cuts big scrap into pieces small enough to bale, and the sparks fly."}
   },
   "shards": {
     "back_soon": {"desc": "A hand-lettered sign from a bakery. Marta promised to be back soon."},
