@@ -1,7 +1,7 @@
 {
   "_doc": "Codex entries. Each category's keys match ids in junk.json / plants.json / robots.json / shards.json / junk.json landmarks. Entries unlock when found: junk = first scooped, plants = first planted, robots = first built, shards = read, landmarks = Lumi rolls near one. kg_per_unit converts compartment units of junk to kilograms for the Stats tab.",
   "categories": [
-    {"id": "junk", "name": "Junk", "icon": "junk"},
+    {"id": "junk", "name": "Trash", "icon": "junk"},
     {"id": "plants", "name": "Plants", "icon": "flower"},
     {"id": "robots", "name": "Robots", "icon": "bot"},
     {"id": "shards", "name": "Memory Shards", "icon": "book"},
@@ -17,7 +17,7 @@
     "glass": {"kg_per_unit": 1.8, "hint": "It glints in the dust.", "desc": "Jugs and wine bottles, a few still corked. Sorted by colour, glass melts down beautifully. Lumi likes how the light comes through it."},
     "rubber": {"kg_per_unit": 1.5, "hint": "Squeaky. Bouncy. Sad.", "desc": "Tyres, boots and one very patient rubber duck. Rubber holds water, and water holds mosquitoes. Clearing it makes room for frogs."},
     "electronics": {"kg_per_unit": 1.2, "hint": "It might still remember something.", "desc": "Laptops, radios and televisions with nothing left to say. Inside are tiny useful parts. Lumi keeps the good ones for new friends."},
-    "paper": {"kg_per_unit": 0.4, "hint": "Soft, and slowly going back to soil.", "desc": "Cardboard boxes, bags and old gloves. Paper is the one kind of junk that is already trying to become soil. Lumi helps it along."}
+    "paper": {"kg_per_unit": 0.4, "hint": "Soft, and slowly going back to soil.", "desc": "Cardboard boxes, bags and old gloves. Paper is the one kind of trash that is already turning into soil."}
   },
   "plants": {
     "grass": {"name": "Meadow Grass", "hint": "Grows by itself on clean ground.", "desc": "The first thing to come back, always. Its roots knit the loose dust together so other plants have something to hold on to."},
@@ -66,7 +66,7 @@
     "exterior_aircon_unit": {"name": "Air Conditioner", "hint": "It used to hum.", "desc": "An old outdoor unit with a rusted fan. Small birds have started nesting behind the grille."},
     "electric_stove": {"name": "Abandoned Stove", "hint": "A kitchen, without the kitchen.", "desc": "Someone carried it this far and then set it down. Its oven door still opens with a cheerful squeak."},
     "Barrel_01": {"name": "Old Barrel", "hint": "Dented and rusty.", "desc": "Empty now, thankfully. Turned on its side it makes a decent shelter for a fox."},
-    "metal_trash_can": {"name": "Trash Can", "hint": "The irony is not lost on Lumi.", "desc": "The one place junk was supposed to go. Lumi salutes it every time he passes."},
+    "metal_trash_can": {"name": "Trash Can", "hint": "The irony is not lost on Lumi.", "desc": "The one place trash was supposed to go."},
     "propane_tank": {"name": "Propane Tank", "hint": "Handle with care.", "desc": "Long since empty and safe. Someone painted a flower on the side, a long time ago."},
     "plastic_monobloc_chair_01": {"name": "Plastic Chair", "hint": "Somebody sat here.", "desc": "The most common chair in the world. It faces the horizon, as if someone liked to watch the sunset from here."},
     "dead_tree_trunk": {"name": "Old Tree Trunk", "hint": "It used to be tall.", "desc": "A tree that did not make it. But there are tiny green shoots at its base, and beetles inside, and it is not as dead as it looks."},
@@ -98,7 +98,7 @@
     "cat": {"name": "Stray Cat", "hint": "Where: On clean city streets.", "desc": "Old Town's cats never left. They know every warm engine block and sunny step, and they decided long ago that robots are furniture. Stop for a while and one may come over. Pet the same cat often enough and she'll move in at your base."},
     "pigeon": {"name": "Pigeon", "hint": "Where: Clean pavement in the city.", "desc": "Pigeons will live anywhere people once dropped crumbs. They peck between the cracks, bob their heads as they walk and burst into the air all at once if you fly through them."},
     "sparrow": {"name": "Sparrow", "hint": "Where: Clean ground, city or wild.", "desc": "Small, brown and bossy. Sparrows were the first birds to come back to swept streets, chirping from kerb to kerb."},
-    "rat": {"name": "Rat", "hint": "Where: Wherever the junk is still piled up.", "desc": "Rats live in the gaps between the piles. They are not villains, just tenants: clean a hex and they pack up and move to the next heap."},
+    "rat": {"name": "Rat", "hint": "Where: Wherever trash is still piled up.", "desc": "Rats live in the gaps between the piles. They are not villains, just tenants: clean a hex and they pack up and move to the next heap."},
     "rabbit": {"name": "Rabbit", "hint": "Where: Growing hexes.", "desc": "Rabbits arrive as soon as there is something green to nibble. They hop, freeze, nibble, and zig-zag away if Lumi rushes them."},
     "deer": {"name": "Roe Deer", "hint": "Where: The edges of Lush ground.", "desc": "Shy grazers that keep to the edge of the green, where they can see what's coming. Approach slowly; rush them and they bound away in long, graceful leaps."},
     "fox": {"name": "Red Fox", "hint": "Where: Lush and Thriving hexes.", "desc": "A fox trots along the hedges, nose down, tail out. It watches Lumi with polite interest and keeps its distance."},

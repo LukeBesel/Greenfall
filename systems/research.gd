@@ -452,7 +452,7 @@ static func _num(v: float) -> String:
 
 # l10n:begin
 const STAT_NAMES: Dictionary = {
-	"scoop_reach": "scoop reach", "scoop_width": "scoop width", "capacity": "compartment size",
+	"scoop_reach": "scoop reach", "scoop_width": "scoop width", "capacity": "chest size",
 	"cube_value_mult": "bale value", "magnet_radius": "magnet radius", "scoop_rate": "scoop speed",
 	"data_gain": "field-note cubes", "research_speed": "research speed", "lake_clarity": "lake clarity",
 	"speed": "speed", "work_rate": "work rate", "tank": "tank", "range": "range",

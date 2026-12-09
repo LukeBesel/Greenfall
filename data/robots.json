@@ -6,7 +6,7 @@
       "requires_research": "salvage_logic",
       "name": "Scoopie",
       "role": "clean",
-      "desc": "Small cleaner. Picks junk in its hex and leaves bales behind.",
+      "desc": "A small cleaner. It picks up the trash in a hex and leaves bales.",
       "recipe": [
         "chassis",
         "locomotion",
@@ -69,7 +69,7 @@
       "requires_research": "haul_rig",
       "name": "Haul Bug",
       "role": "haul",
-      "desc": "Fork cart. Carries loose bales to the scale.",
+      "desc": "A fork cart. It carries bales to the scale.",
       "recipe": [
         "chassis",
         "locomotion",
@@ -109,7 +109,7 @@
       "requires_research": "skimmer_rig",
       "name": "Skimmer",
       "role": "skim",
-      "desc": "Hover pontoon bot with a net arm. Skims floating junk off the lake and leaves bales on the shore for haulers.",
+      "desc": "A floating robot with a net. It takes trash off the lakes and leaves bales on the shore.",
       "recipe": [
         "chassis",
         "locomotion",

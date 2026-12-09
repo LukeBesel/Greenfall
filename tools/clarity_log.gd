@@ -6,6 +6,19 @@ extends Node
 ## longer than STUCK_S with an empty card, or a card that shows nothing to act on.
 ##   godot --headless --path . -- --fresh --autoplay --orbit --time-scale=8 --clarity-log
 ## Lines start with "[clarity]"; the summary line at exit starts with "[clarity] summary".
+## [guide] It also watches the guide itself, every frame, and writes a "[clarity] ... FAULT(kind)"
+## line for each of these (game seconds):
+##   empty      no card for STUCK_S
+##   nothing    a card, and nothing in the world to act on for NOTHING_S (no beam, no outlined hex,
+##              no checklist step, no prompt, no line on the card that says what to do)
+##   two        two guides drawn at once for TWO_S (two beams, a beam and the amber marker, a beam
+##              and a far base's landmark light)
+##   cards      two cards saying what to do at once (the goal card and a far base's own card)
+##   mismatch   the beam is not where the card's step sends Lumi for MISMATCH_S (missing, extra, elsewhere)
+##   reach      the beam stands where Lumi cannot walk
+##   late       after a load: the card and its guide took more than LOAD_S to show
+## --clarity-strict: the run exits 1 when any fault was written (tools/check_guide.sh).
+## --clarity-load-quit: a run that loaded a save ends 3 game seconds after the "late" verdict.
 
 const POLL_S: float = 0.5
 const STUCK_S: float = 60.0
@@ -35,6 +48,37 @@ var _sales: int = 0
 var _fleet_t: float = 0.0
 var _last_fleet: String = "-"
 var _last_beam: String = "-"  # [v7play] the purple beam's target, as a place name
+## [guide] The guide's own faults.
+const NOTHING_S: float = 60.0
+const TWO_S: float = 1.5
+const MISMATCH_S: float = 4.0
+const MISMATCH_M: float = 10.0  # the beam stands on open ground by its place (TargetReach.beacon_point)
+const LOAD_S: float = 3.0
+const REACH_EVERY_S: float = 5.0
+var _faults: Dictionary = {}  # kind -> count
+var _last_guides: String = "-"
+var _two_t: float = 0.0
+var _cards_t: float = 0.0
+var _cards_said: bool = false
+var _two_said: bool = false
+var _mis_t: float = 0.0
+var _mis_said: bool = false
+var _mis_why: String = ""
+var _nothing_t: float = 0.0
+var _nothing_said: bool = false
+var _worst_nothing: float = 0.0
+var _reach_t: float = 0.0
+var _reach_bad: Array[Vector3] = []
+var _moves: int = 0          # how often the drawn beam went to another place
+var _move_t: Array[float] = []
+var _busiest_moves: int = 0
+var _last_shown: Variant = null
+var _loaded: bool = false    # this run started from a save
+var _load_t: float = 0.0
+var _load_done: bool = false
+var _load_quit_t: float = 0.0
+var _quit_at: float = -1.0
+var _summed: bool = false
 # [clarity] Stuck stretches (STUCK_S of game time): no card at all, or nothing that says where to
 # go (no beam, no hint on the card, no prompt, no trash Lumi can lift in reach).
 var _lost_since: float = -1.0
@@ -74,6 +118,9 @@ func _ready() -> void:
 		_shake_by[k] = int(_shake_by.get(k, 0)) + 1)
 	EventBus.cube_cashed.connect(func(_v: BigNum, _p: Vector3) -> void: _sales += 1)
 	get_tree().root.tree_exiting.connect(_summary)
+	_loaded = float(GameState.stats.get("time_played", 0.0)) > 5.0
+	if DevHooks.has("quit-after"):  # the summary and the exit code come just before the run's own quit
+		_quit_at = DevHooks.get_f("quit-after", 5.0) - 0.4
 	get_tree().create_timer(3.0).timeout.connect(_bin_check)
 	if DevHooks.has("clarity-bench"):  # dev: open the workbench after S s (workbench shots)
 		get_tree().create_timer(DevHooks.get_f("clarity-bench", 20.0), true, false, true).timeout.connect(func() -> void:
@@ -127,6 +174,18 @@ func _process(delta: float) -> void:
 				_wren_n += 1
 				_say("WREN: " + text)
 				_message())
+	_watch_guide(delta)
+	if _load_done and DevHooks.has("clarity-load-quit") and not _summed:
+		_load_quit_t += delta
+		if _load_quit_t >= 3.0:
+			_summary()
+			get_tree().quit(1 if DevHooks.has("clarity-strict") and fault_count() > 0 else 0)
+			return
+	if _quit_at > 0.0 and float(DevHooks.get("_elapsed")) >= _quit_at and not _summed:
+		_summary()
+		if DevHooks.has("clarity-strict") and fault_count() > 0:
+			get_tree().quit(1)
+			return
 	if not _nudge_hooked and world.get("objectives") is Objectives:
 		_nudge_hooked = true
 		(world.get("objectives") as Objectives).nudged.connect(func() -> void:
@@ -151,6 +210,7 @@ func _process(delta: float) -> void:
 			_empty_flagged = true
 			_stuck_n += 1
 			_say("STUCK: no card for %.0f s" % (now - _empty_since))
+			_fault("empty", "no card for %d s" % int(STUCK_S))
 	else:
 		_empty_since = -1.0
 		_empty_flagged = false
@@ -228,6 +288,167 @@ func _lost_check(now: float, card: String, beam: String, prompt: String) -> void
 		_lost_flagged = true
 		_stuck_n += 1
 		_say("STUCK: no beam, no hint and no trash in reach for %.0f s  (card: %s)" % [now - _lost_since, card])
+		_fault("stuck", "no beam, no hint and no trash in reach for %d s (card: %s)" % [int(STUCK_S), card])
+
+
+func _fault(kind: String, text: String) -> void:
+	_faults[kind] = int(_faults.get(kind, 0)) + 1
+	_say("FAULT(%s): %s" % [kind, text])
+
+
+func fault_count() -> int:
+	var n: int = 0
+	for k: Variant in _faults:
+		n += int(_faults[k])
+	return n
+
+
+## [guide] The guides drawn in the world now, by name: "beam" per Waypoint, "marker" per amber
+## TutorialMarker. (The outlined hex is the ground the card's step is about, not a pointer.)
+static func guides(tree: SceneTree, w: Node = null) -> PackedStringArray:
+	var out: PackedStringArray = []
+	for _w: Waypoint in Waypoint.showing():
+		out.append("beam")
+	for n: Node in tree.get_nodes_in_group("guide_3d"):
+		if n is TutorialMarker and (n as TutorialMarker).shown_alpha() > 0.2:
+			out.append("marker")
+	# a far base's gold light over its woken landmark is a beam to the eye (planet/sites/hub_purpose.gd)
+	var os_: OrbitSites = OrbitSites.of(w) if w else null
+	for nm: String in ["_beacon", "_mark"]:  # woken: a gold light; not yet: a mark over the landmark
+		var lb: Variant = os_.purpose.get(nm) if os_ and os_.purpose else null
+		if lb is Node3D and (lb as Node3D).is_visible_in_tree():
+			out.append("landmark light" if nm == "_beacon" else "landmark mark")
+	return out
+
+
+## [guide] The cards on screen that tell the player what to do: the goal card (or the checklist), and
+## a far base's own card (planet/sites/hub_purpose.gd) when it shows too.
+static func cards(w: Node) -> PackedStringArray:
+	var out: PackedStringArray = []
+	if card_text(w, false) != "":
+		out.append("goal card")
+	var os_: OrbitSites = OrbitSites.of(w) if w else null
+	var hc: Variant = os_.purpose.get("_card") if os_ and os_.purpose else null
+	if hc is Control and (hc as Control).is_visible_in_tree():
+		out.append("base card (%s)" % os_.purpose.card_text)
+	return out
+
+
+## [guide] True while the guide cannot be judged: no HUD (a film, a title card), a screen open, the
+## Command view (the beam is hidden there on purpose).
+func _guide_off() -> bool:
+	var hud: Variant = world.get("hud")
+	if hud is CanvasLayer and not (hud as CanvasLayer).visible:
+		return true
+	if world.has_method("any_modal_open") and bool(world.call("any_modal_open")):
+		return true
+	var orb: Variant = world.get("orbit")
+	return orb is SliceOrbit and (orb as SliceOrbit).cam != null and (orb as SliceOrbit).cam.view == "command"
+
+
+## [guide] Every frame: how many guides draw, whether the beam is where the card's step sends
+## Lumi, whether anything at all says what to do, and whether the beam's spot can be walked to.
+func _watch_guide(delta: float) -> void:
+	var ob: Objectives = world.get("objectives") as Objectives
+	var p: Patch = world.get("patch") as Patch
+	if ob == null or p == null or ob.waypoint == null:
+		return
+	var off: bool = _guide_off()
+	# two guides at once
+	var gs: PackedStringArray = guides(get_tree(), world)
+	var gtxt: String = ", ".join(gs) if not gs.is_empty() else "none"
+	if gtxt != _last_guides:  # what is drawn (the "beam:" line is what the step asks for)
+		_last_guides = gtxt
+		_say("drawn: " + gtxt)
+	_two_t = _two_t + delta if gs.size() > 1 else 0.0
+	if gs.size() <= 1:
+		_two_said = false
+	elif _two_t >= TWO_S and not _two_said:
+		_two_said = true
+		_fault("two", "%d guides at once for %.1f s: %s (card: %s)" % [gs.size(), TWO_S, ", ".join(gs), card_text(world, false)])
+	# two cards at once
+	var cs: PackedStringArray = PackedStringArray() if off else cards(world)
+	_cards_t = _cards_t + delta if cs.size() > 1 else 0.0
+	if cs.size() <= 1:
+		_cards_said = false
+	elif _cards_t >= TWO_S and not _cards_said:
+		_cards_said = true
+		_fault("cards", "%d cards at once: %s; %s" % [cs.size(), card_text(world, false), cs[1]])
+	# the drawn beam against the card's step
+	var want: Variant = ob.waypoint_target()
+	var shown: Variant = ob.waypoint.shown_pos()
+	var why: String = ""
+	if not off:
+		if want is Vector3 and shown == null:
+			if OrbitUp.ground_dist(p.global_position, want as Vector3) > Waypoint.NEAR_M + MISMATCH_M:
+				why = "the card's step has a place (%s) and no beam is drawn" % beam_text(world)
+		elif want == null and shown is Vector3:
+			why = "a beam is drawn and the card's step has no place"
+		elif want is Vector3 and shown is Vector3 and (want as Vector3).distance_to(shown) > MISMATCH_M:
+			why = "the beam is drawn %.0f m from the card's place (%s)" % [(want as Vector3).distance_to(shown), beam_text(world)]
+	if why == "":
+		_mis_t = 0.0
+		_mis_said = false
+	else:
+		_mis_t += delta
+		_mis_why = why
+		if _mis_t >= MISMATCH_S and not _mis_said:
+			_mis_said = true
+			_fault("mismatch", "%s for %.0f s (card: %s) [beam: %s]" % [_mis_why, MISMATCH_S, card_text(world, false), ob.waypoint.state_text()])
+	# how often the drawn beam goes somewhere else
+	if shown is Vector3 and (not (_last_shown is Vector3) or (shown as Vector3).distance_to(_last_shown) > MISMATCH_M):
+		if _last_shown is Vector3:
+			_moves += 1
+			var now: float = _minutes() * 60.0
+			_move_t.append(now)
+			while not _move_t.is_empty() and now - _move_t[0] > 60.0:
+				_move_t.remove_at(0)
+			_busiest_moves = maxi(_busiest_moves, _move_t.size())
+		_last_shown = shown
+	# anything to act on
+	var card: String = card_text(world, false)
+	var tut: Tutorial = world.get("tutorial") as Tutorial
+	var acts: bool = card == "" or off or want is Vector3 or ob.target_hex >= 0 or (tut != null and not tut.done()) \
+		or ob.situation != "" or _last_prompt != "" or _names_key(ob)
+	if acts:
+		_nothing_t = 0.0
+		_nothing_said = false
+	else:
+		_nothing_t += delta
+		_worst_nothing = maxf(_worst_nothing, _nothing_t)
+		if _nothing_t >= NOTHING_S and not _nothing_said:
+			_nothing_said = true
+			_fault("nothing", "a card and nothing to act on for %d s (card: %s)" % [int(NOTHING_S), card])
+	# the beam's spot can be walked to
+	_reach_t -= delta
+	if _reach_t <= 0.0 and shown is Vector3:
+		_reach_t = REACH_EVERY_S
+		var f: HexField = world.get("field") as HexField
+		var known: bool = false
+		for b: Vector3 in _reach_bad:
+			known = known or b.distance_to(shown) < 2.0
+		if f is SphereField and not known:
+			var verdict: String = TargetReach.for_field(f).reach(shown)
+			if verdict != "":
+				_reach_bad.append(shown)
+				_fault("reach", "the beam stands where Lumi cannot walk: %s (%s; card: %s)" % [verdict, beam_text(world), card])
+	# after a load: the card and its guide at once
+	if _loaded and not _load_done and not off:
+		_load_t += delta
+		var up: bool = card != "" and (want == null or shown is Vector3 or OrbitUp.ground_dist(p.global_position, want as Vector3) <= Waypoint.NEAR_M + MISMATCH_M)
+		if up:
+			_load_done = true
+			_say("after the load: card and guide up after %.1f s" % _load_t)
+		elif _load_t > LOAD_S:
+			_load_done = true
+			_fault("late", "after the load: %s after %.0f s" % ["no card" if card == "" else "the card shows and its beam does not", LOAD_S])
+
+
+## [guide] A step done with a key where Lumi stands (its card names the key): nothing to walk to.
+static func _names_key(ob: Objectives) -> bool:
+	var d: Dictionary = ob.current()
+	var txt: String = str(d.get("text", "")) + str(d.get("desc", ""))
+	return "[" in txt or "{" in txt
 
 
 ## The card as the player reads it: "TITLE | why | progress", "" when no card shows.
@@ -267,6 +488,8 @@ static func beam_text(w: Node) -> String:
 		return "none"
 	var pos: Vector3 = t
 	var named: Array = []
+	# [guide] a cleaning step's beam stands on a dirty hex: one near the bench read "beam: bench"
+	var hex_step: bool = (ob as Objectives).situation_target().is_empty() and str((ob as Objectives).step_target((ob as Objectives).current()).get("to", "")) == "hex"
 	var bp: Variant = Objectives.bin_point(w)
 	if bp is Vector3:
 		named.append(["bin", bp])
@@ -281,7 +504,7 @@ static func beam_text(w: Node) -> String:
 		if fb is Vector3:
 			named.append(["field bench", fb])
 	for n: Array in named:
-		if (n[1] as Vector3).distance_to(pos) < 6.0:
+		if not hex_step and (n[1] as Vector3).distance_to(pos) < 6.0:
 			return str(n[0])
 	if os_ and os_.sm:
 		var best: int = -1
@@ -293,11 +516,21 @@ static func beam_text(w: Node) -> String:
 				best = i
 		if best >= 0:
 			var lp: Vector3 = os_.sm.pad_xf(best).affine_inverse() * pos
-			return "site %d (%.0f, %.0f)" % [best, lp.x, lp.z]
+			return "%ssite %d (%.0f, %.0f)" % ["hex, " if hex_step else "", best, lp.x, lp.z]
 	return "(%.0f, %.0f, %.0f)" % [pos.x, pos.y, pos.z]
 
 
 func _summary() -> void:
+	if _summed:
+		return
+	_summed = true
+	var fk: Array = _faults.keys()
+	fk.sort()
+	var fl: PackedStringArray = []
+	for k2: Variant in fk:
+		fl.append("%s x%d" % [str(k2), int(_faults[k2])])
+	_say("guide: %d faults (%s), the beam went to another place %d times (%.1f a minute, busiest minute %d), longest with nothing to act on %.0f s" % [
+		fault_count(), ", ".join(fl) if not fl.is_empty() else "none", _moves, _moves / maxf(_minutes(), 0.1), _busiest_moves, _worst_nothing])
 	var mins: float = maxf(_minutes(), 0.1)
 	_say("pops: %d camera shakes (%.1f a minute), %d sales with flying cubes (%.1f a minute)" % [_shakes, _shakes / mins, _sales, _sales / mins])
 	var ks: Array = _shake_by.keys()
