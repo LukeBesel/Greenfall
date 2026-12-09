@@ -301,3 +301,45 @@ func test_pockets_say_when_no_strict_route_exists() -> void:
 	crew.blocked.erase(wall[1])  # a gap in the ring (two hexes: the count changes)
 	var open_now: bool = not SpherePath.astar_grid(_g5, 100, mid, pass_fn, 6000).is_empty()
 	assert_eq(crew._strict_way(100, mid), open_now, "the pockets follow the buildings")
+
+
+# --- Lumi's bales become the crew's only where a Haul Bug will come for them ---------------------------
+
+func _put_loose_bale(w: Dictionary, at: Vector3) -> JunkCube:
+	var surface: SphereSurface = w["surface"]
+	var c := JunkCube.create(BigNum.from_float(40.0), SphereBales.bale_info(10.0))
+	(w["w"] as FakeWorld)._cubes_root.add_child(c)
+	c.freeze = true
+	c.global_position = surface.ground(at) + at * 0.3
+	return c
+
+
+func test_lumis_bale_at_a_base_with_no_haul_bug_stays_his() -> void:
+	var w: Dictionary = _crew_world()
+	var crew: SphereCrew = w["crew"]
+	var surface: SphereSurface = w["surface"]
+	# A second base about 1.2 km off (far outside base 1's reach).
+	var far_hub: int = -1
+	for c: int in _g5.cell_count():
+		var m: float = _g5.distance_m(c, 100)
+		if m > 1100.0 and m < 1300.0:
+			far_hub = c
+			break
+	assert_gt(far_hub, -1)
+	crew.hubs = [100, far_hub] as Array[int]
+	crew.spawn("haulbug", 0, 100, 100)  # base 1 has a Haul Bug
+	crew.spawn("scoopie", 0, far_hub, far_hub)  # the far base only a Scoopie
+	var lumi: Node3D = w["lumi"]
+	var by_far: Vector3 = SphereMath.advance(_g5.centers[far_hub], SphereMath.any_perpendicular(_g5.centers[far_hub]), 12.0 / surface.radius)[0]
+	lumi.global_position = surface.ground(by_far)
+	var c_far: JunkCube = _put_loose_bale(w, by_far)
+	assert_eq(crew.bale_view.adopt_loose(30.0), 0, "at the far base no Haul Bug will come: the bale stays Lumi's")
+	assert_eq(crew.bales.size(), 0)
+	assert_eq(c_far.get_parent(), (w["w"] as FakeWorld)._cubes_root)
+	crew.spawn("haulbug", 0, far_hub, far_hub)  # the far base gets its own Haul Bug
+	assert_eq(crew.bale_view.adopt_loose(30.0), 1, "now it is the crew's")
+	# At home it is as before.
+	var by_home: Vector3 = SphereMath.advance(_g5.centers[100], SphereMath.any_perpendicular(_g5.centers[100]), 12.0 / surface.radius)[0]
+	lumi.global_position = surface.ground(by_home)
+	_put_loose_bale(w, by_home)
+	assert_eq(crew.bale_view.adopt_loose(30.0), 1, "by base 1 its Haul Bug takes Lumi's bale")
