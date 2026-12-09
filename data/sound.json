@@ -20,12 +20,16 @@
   "Jingles": 0.0
  },
  "bus_of": {
+  "find": "Jingles",
+  "find_rare": "Jingles",
+  "cd_case": "UI",
+  "shelf_set": "UI",
   "click": "UI",
   "tick": "UI",
   "buy": "Jingles",
   "fanfare": "Jingles",
   "chime": "Jingles",
-  "ding": "Jingles",
+  "ding": "Jingles", "hex_done": "Jingles",
   "coin": "Jingles",
   "sparkle": "Jingles",
   "confirm": "UI",
@@ -45,41 +49,61 @@
  },
  "_doc_sound_db_v10": "[v10snd] Measured in play (autoplay, --sound-log, loudest 400 ms of each sound + the dB it is played at): the scoop's clink sits at -34 dB; before this pass buy was at -18..-22, fanfare -23, chime -25 (up to -20), coin -27, ding -29, the score's stingers peaked at -11 dBFS, and the baler's crunch, pop, hydraulic, clunk and groan sat at -22..-24. Now the reward sounds land at about -30 (-32 with the Reward sounds slider at its start level), a little over the scoop; the machine sounds come 3-4 dB down. sting_db: the score's stingers (upgrade, level up, robot built, hex clean).",
  "sting_db": -6.0,
+ "_doc_ding": "The ding played about six times a minute for the whole game from two calls half a second apart: the chest entering its perfect band (player/patch.gd, tag band once that call passes it) and a perfect bale. One meaning, one sound: band:ding is muted in sound_db, so only the bale itself rewards. The ding is 3 dB lower, softer still when it comes again within 30 s (variety.soften), and never at the same pitch twice (variety.pitch_spread).",
+ "_doc_crew": "The globe's robots at work (audio/crew_sounds.gd): a robot with a body near Lumi is heard when it takes a piece (scoop), sets down a bale (press), a Haul Bug loads one (load) or tips at the bin (tip), or it greets Lumi (hello). wait_s: after an action is heard, the next one of that kind waits a random time from [shortest, longest] game seconds, for the whole crew together, so a busy crew is a sparse irregular patter and not a metronome. servo_chance: share of scoop ticks that also get the arm's whir. near_m: full level within this of the camera. far_m: silent past this. Each robot kind has its own sounds and pitch range for these actions (crew_sounds.gd VOICES; the timbres in audio/crew_synth.gd: crew_pick a Scoopie's plastic hopper, crew_net a Skimmer's net, crew_bed and crew_tip a Haul Bug's steel bed, crew_roll a Haul Bug driving by); a kind changes what an action sounds like, never how often. roll: a Haul Bug moving faster than roll_speed m/s within roll_m of the camera is heard once as it passes (full level within roll_near_m, silent past roll_far_m), at most once per wait_s.roll for the whole crew.",
+ "crew": {"wait_s": {"scoop": [4.0, 11.0], "press": [3.0, 8.0], "load": [3.0, 8.0], "tip": [3.0, 8.0], "hello": [25.0, 60.0], "roll": [30.0, 60.0]}, "servo_chance": 0.35, "near_m": 9.0, "far_m": 42.0, "roll_m": 9.0, "roll_speed": 1.0, "roll_near_m": 4.0, "roll_far_m": 12.0},
+ "_doc_sting_gap_s": "The shortest real time between two of the same stinger (upgrade, hex_clean, level_up, robot_built, first_sprout, motif; _default for the rest). Seven upgrades bought in a row played seven stingers on top of each other.",
+ "sting_gap_s": {"_default": 1.5, "upgrade": 0.8},
  "sound_db": {
+  "find": -6.0,
+  "find_rare": -6.0,
   "scoop:blip": -80.0,
   "scoop:pop": 0.0,
+  "click": -3.0,
   "buy": -11.0,
   "fanfare": -7.0,
   "chime": -8.0,
   "coin": -5.0,
-  "ding": -1.0,
+  "ding": -4.0,
+  "band:ding": -80.0,
   "crunch": -4.0,
   "pop": -4.0,
-  "hydraulic": -4.0,
+  "hydraulic": -6.0,
   "clunk": -3.0,
-  "groan": -3.0,
+  "groan": -6.0,
+  "roar": -4.0,
   "dig": -3.0,
-  "thunk": -2.0
+  "thunk": -4.0
  },
  "min_gap_s": {
   "_default": 0.04,
+  "click": 0.06,
   "scoop:clink": 0.07,
-  "scoop:servo": 0.5,
-  "scoop:sparkle": 0.7,
-  "scoop:whoosh": 0.7,
-  "scoop:pop": 0.35,
+  "scoop:servo": 1.6,
+  "scoop:sparkle": 4.0,
+  "scoop:whoosh": 1.5,
+  "scoop:pop": 0.9,
   "mew": 6.0,
-  "lumi:squeak": 2.5,
+  "lumi:squeak": 5.0,
   "lumi:hop": 0.3,
   "lumi:land": 0.3,
   "sweep:whoosh": 1.5,
   "lights:clunk": 1.2,
-  "robot:clink": 1.5,
-  "robot:servo": 2.0
+  "robot:clink": 2.0,
+  "robot:servo": 2.5,
+  "robot:crunch": 2.0,
+  "robot:clunk": 2.0,
+  "robot:thud": 2.0,
+  "robot:robot_start": 8.0,
+  "robot:crew_pick": 2.0,
+  "robot:crew_net": 2.0,
+  "robot:crew_bed": 2.0,
+  "robot:crew_tip": 2.0,
+  "robot:crew_roll": 15.0
  },
  "_doc_variety": "[v9s] Repetition (owner 2026-11-13: \"super annoying to hear the same bird chirp so many times over and over ... lively but just peaceful\"). Every sound with more than one take never plays the same take twice running. Keys are \"sound\" or \"tag:sound\" (the tag wins), else \"_default\". max_voices: at most this many of the sound sounding at once (a new play is dropped). soften: [window s, dB, max dB]: a play within window s of the last one of the same key is dB softer per play in the run, at most max dB, so fast repeats are a patter, not a hammer; a pause longer than the window resets it. pitch_spread: the least random pitch spread (+- share, 0.05 = 5%). ladder_roots: semitones a new scoop combo's rising ladder starts on (one picked per combo, never the same twice running). Check: tools/check_audio.py --repeat (docs/ADJUSTING.md, Listen by numbers).",
  "variety": {
-  "max_voices": {"chime": 2, "sparkle": 3, "fanfare": 1, "ding": 2},
+  "max_voices": {"find_rare": 1, "find": 2, "hex_done": 2, "chime": 2, "sparkle": 3, "fanfare": 1, "ding": 2, "click": 1, "coin": 2, "bin_spill": 1, "robot_start": 1, "roar": 3},
   "soften": {
    "scoop:clink": [0.9, 1.0, 5.0],
    "scoop:pop": [1.2, 1.5, 6.0],
@@ -90,25 +114,30 @@
    "lumi:squeak": [12.0, 2.0, 6.0],
    "sweep:whoosh": [8.0, 1.5, 4.5],
    "thunk": [30.0, 1.0, 3.0],
+   "hydraulic": [30.0, 1.0, 3.0],
+   "groan": [30.0, 1.0, 3.0],
+   "clunk": [30.0, 1.0, 3.0],
+   "whoosh": [30.0, 1.0, 3.0],
    "crunch": [30.0, 1.0, 3.0],
    "coin": [30.0, 1.0, 3.0],
    "chime": [20.0, 2.0, 6.0],
    "sparkle": [10.0, 1.5, 4.5],
-   "ding": [8.0, 1.5, 4.5]
+   "ding": [30.0, 1.5, 6.0]
   },
-  "pitch_spread": {"coin": 0.03, "thunk": 0.05, "crunch": 0.06, "hydraulic": 0.04, "groan": 0.05, "clunk": 0.05, "pop": 0.05},
+  "pitch_spread": {"beam_hum": 0.06, "ding": 0.05, "coin": 0.03, "thunk": 0.05, "crunch": 0.06, "hydraulic": 0.04, "groan": 0.05, "clunk": 0.05, "pop": 0.05},
   "ladder_roots": [0, 2, -3, -5]
  },
  "_doc_wildlife": "[v9s] The wildlife's calls (fauna/fauna.gd), every planet. gap_s: [shortest, longest] seconds between two calls of a category: call (every bird call in the game shares one clock, also the life bed's birds; twice as long at night), flutter (a flock's wings), frog (all frogs share one clock, mostly near the short end with now and then a long hush; frog_night_mult at night). species_gap_s: one kind of call never twice within about this many seconds. calls_per_min: at most this many bird calls in any minute. While Lumi stands still the bird gap grows from 1x at still_after_s to still_mult at still_full_s. phrase: sound -> [chance, shortest s, longest s]: after a call the same bird calls once more that much later (another take), then silence.",
+ "_doc_polish": "Mix pass (13-minute autoplay recorded per bus): a chest press played nine sounds in 1.7 s every 18 s (two dings, hydraulic, groan, crunch, thunk, two clunks, pop) and a sale three more, the loudest repeating thing in the game. The chest's band ding now passes its tag, so band:ding mutes it as intended; hydraulic and groan sit 2-3 dB lower, thunk 2 dB; and hydraulic, groan, clunk and whoosh soften by 1 dB per repeat within 30 s (at most 3), like thunk and crunch: the first press is full, the twentieth is a background. Scooping played five layers per piece (clink 35, pop 18, servo 18, whoosh 13 and sparkle 13 a minute in a 10-minute autoplay); now the clink carries it and the others come at most every 0.9 s (pop), 1.5 s (whoosh), 1.6 s (servo) and 4 s (sparkle); Lumi's tread squeak at most every 5 s. [polish] Owner, 2026-12-08: 'bird chirping was constant and annoying, same for other things ... professional sound, just enough but not too much'. Birds: one call in 80-120 s (was 50-120; the test keeps the world from going silent for over 2 minutes by day), one species at most every 200-260 s (was 100-130), so the same bird is not heard twice in a few minutes, fewer answering phrases, flocks' wings 35-90 s, frogs 60-150 s; the life bed's birdsong and creaks at most once in 3-4 minutes, its wind and leaves beds 2 dB lower; a robot's greeting chirp once in 25-60 s for the crew (was 2-4 s). Measured, not heard.",
  "wildlife": {
-  "gap_s": {"call": [50.0, 120.0], "flutter": [14.0, 35.0], "frog": [35.0, 100.0]},
+  "gap_s": {"call": [80.0, 120.0], "flutter": [35.0, 90.0], "frog": [60.0, 150.0]},
   "frog_night_mult": 0.85,
-  "species_gap_s": {"song": 110.0, "chirp": 100.0, "coo": 130.0, "gull": 130.0, "quack": 100.0, "heron": 130.0},
+  "species_gap_s": {"song": 240.0, "chirp": 200.0, "coo": 260.0, "gull": 220.0, "quack": 200.0, "heron": 260.0},
   "calls_per_min": 2,
   "still_after_s": 45.0,
   "still_full_s": 240.0,
-  "still_mult": 2.5,
-  "phrase": {"chirp": [0.25, 0.6, 1.8], "coo": [0.12, 1.2, 2.5], "song": [0.1, 1.8, 3.5]}
+  "still_mult": 3.0,
+  "phrase": {"chirp": [0.15, 0.6, 1.8], "coo": [0.08, 1.2, 2.5], "song": [0.06, 1.8, 3.5]}
  },
  "duck": {
   "music_db": -7.0,
@@ -134,14 +163,14 @@
      "fade_s": 6.0,
      "mix": {"dirty_from": 0.25, "dirty_full": 0.85, "green_from": 0.12, "green_full": 0.6, "dirty_hushes_green": 0.6},
      "when": {"dirty": 0.6, "green": 0.3, "night": 0.3},
-     "min_gap_floor_s": 120.0,
+     "min_gap_floor_s": 180.0,
      "loops": {
-      "wind_dust": [-34.0, "dirty"],
-      "leaves": [-32.0, "green"]
+      "wind_dust": [-36.0, "dirty"],
+      "leaves": [-34.0, "green"]
      },
      "events": [
-      ["amb_creak", 150.0, 320.0, -31.0, 0.75, 1.05, "dirty", 150.0],
-      ["song", 160.0, 340.0, -28.0, 0.95, 1.1, "green_day", 160.0]
+      ["amb_creak", 200.0, 420.0, -32.0, 0.75, 1.05, "dirty", 200.0],
+      ["song", 240.0, 480.0, -30.0, 0.95, 1.1, "green_day", 240.0]
      ]
     }
    }
@@ -149,14 +178,14 @@
   "ochre": {
    "theme": "ochre",
    "ambience": {
-    "level_db": 0.0,
+    "level_db": -3.0,
     "loops": {
      "wind_warm": [1.0, 0.55],
      "heat_buzz": [0.3, 0.12],
      "cicadas": [0.0, 0.5]
     },
     "events": [
-     ["whoosh", 8.0, 18.0, -15.0, 0.35, 0.5, 1.0, 0.4],
+     ["whoosh", 35.0, 85.0, -18.0, 0.35, 0.5, 1.0, 0.4],
      ["song", 5.0, 12.0, -19.0, 0.9, 1.1, 0.0, 1.0],
      ["chirp", 4.0, 9.0, -21.0, 0.9, 1.15, 0.0, 0.8]
     ]
@@ -165,7 +194,7 @@
   "tidewell": {
    "theme": "tidewell",
    "ambience": {
-    "level_db": 0.0,
+    "level_db": -3.0,
     "loops": {
      "waves": [1.0, 0.85],
      "wind_sea": [0.45, 0.25],
@@ -174,7 +203,7 @@
     },
     "events": [
      ["gull", 5.0, 12.0, -13.0, 0.9, 1.1, 1.0, 1.0],
-     ["amb_buoy", 9.0, 20.0, -17.0, 0.95, 1.05, 1.0, 0.6],
+     ["amb_buoy", 40.0, 100.0, -20.0, 0.95, 1.05, 1.0, 0.6],
      ["song", 6.0, 13.0, -20.0, 0.9, 1.1, 0.0, 0.9],
      ["frog", 20.0, 45.0, -20.0, 0.9, 1.1, 0.0, 0.6]
     ]
@@ -183,14 +212,14 @@
   "rime": {
    "theme": "rime",
    "ambience": {
-    "level_db": 0.0,
+    "level_db": -3.0,
     "loops": {
      "wind_eerie": [1.0, 0.5],
      "water": [0.0, 0.65]
     },
     "events": [
-     ["amb_creak", 4.0, 11.0, -13.0, 0.8, 1.2, 1.0, 0.35],
-     ["amb_geyser", 14.0, 30.0, -12.0, 0.9, 1.1, 1.0, 0.6],
+     ["amb_creak", 45.0, 110.0, -17.0, 0.8, 1.2, 1.0, 0.35],
+     ["amb_geyser", 55.0, 125.0, -17.0, 0.9, 1.1, 1.0, 0.6],
      ["song", 6.0, 14.0, -21.0, 1.0, 1.2, 0.0, 0.7],
      ["chirp", 5.0, 11.0, -22.0, 1.0, 1.2, 0.0, 0.6]
     ]
@@ -199,16 +228,16 @@
   "anvil": {
    "theme": "anvil",
    "ambience": {
-    "level_db": 0.0,
+    "level_db": -3.0,
     "loops": {
      "wind_dust": [1.0, 0.5],
      "water": [0.0, 0.55],
      "crickets": [0.0, 0.45]
     },
     "events": [
-     ["groan", 7.0, 16.0, -13.0, 0.45, 0.65, 1.0, 0.2],
-     ["clunk", 10.0, 22.0, -21.0, 0.5, 0.7, 1.0, 0.2],
-     ["amb_devil", 15.0, 35.0, -11.0, 0.9, 1.1, 1.0, 0.3],
+     ["groan", 48.0, 110.0, -17.0, 0.45, 0.65, 1.0, 0.2],
+     ["clunk", 55.0, 130.0, -23.0, 0.5, 0.7, 1.0, 0.2],
+     ["amb_devil", 60.0, 135.0, -16.0, 0.9, 1.1, 1.0, 0.3],
      ["song", 5.0, 12.0, -19.0, 0.9, 1.1, 0.0, 1.0],
      ["chirp", 4.0, 9.0, -21.0, 0.9, 1.15, 0.0, 0.8]
     ]

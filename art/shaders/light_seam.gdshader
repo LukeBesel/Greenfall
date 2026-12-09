@@ -15,6 +15,7 @@ uniform float t_now = 0.0;       // the layer's clock (seconds), matches `born`
 uniform float reveal_s = 1.1;    // how long a new piece takes to draw in
 uniform float energy = 1.0;
 uniform float pulse = 1.0;
+uniform float shimmer = 1.0;     // 0 = steady light (no flicker)
 
 varying float v_along;
 varying float v_seed;
@@ -64,9 +65,9 @@ void fragment() {
 			c = mix(c, vec3(1.0), p * 0.55);
 			e *= 1.0 + p * 1.6;
 		}
-		e *= 0.92 + 0.08 * sin(TIME * 1.3 + v_seed * 11.0);
+		e *= mix(1.0, 0.92 + 0.08 * sin(TIME * 1.3 + v_seed * 11.0), shimmer);
 	} else if (v_kind < 2.5 || v_kind > 3.5) {
-		e *= 0.85 + 0.15 * sin(TIME * 2.1 + v_seed * 23.0);
+		e *= mix(1.0, 0.85 + 0.15 * sin(TIME * 2.1 + v_seed * 23.0), shimmer);
 	} else {
 		float b = fract(TIME * 0.55 + v_seed);
 		e *= 0.35 + 1.4 * smoothstep(0.0, 0.05, b) * smoothstep(0.35, 0.1, b);

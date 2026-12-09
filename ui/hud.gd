@@ -13,6 +13,8 @@ extends CanvasLayer
 ##                 while Tab is held away from the workbench [onboard]
 ## Settings.hud_mode: FULL (no auto-fade), MINIMAL (default: extras fade after a few seconds without
 ## change), HIDDEN (only prompts and notifications).
+## [hudpro] Every corner keeps HudReadable.SAFE from the screen edge and, on screens wider than
+## 16:9, sits inside a centred 16:9 frame (_safe); sizes come from HudReadable's type scale.
 ## Public API kept for callers: show_toast(text, kind), visible, patch, world. New: notify(),
 ## set_core_charge(f) (Bloom Core ring by the level bar), hotbar, goals.
 
@@ -40,8 +42,14 @@ var _planet_label: Label
 var _relay_label: Label  # [onboard] the Signal Tower's relay signal: how well WREN can reach Lumi
 var _prompt: Label
 var _prompt_lift: float = 0.0  # [v9d] px the prompt rises to clear the subtitle bar
-## [v9d] dev / audit: shown as the interact prompt while non-empty.
-var prompt_override: String = ""
+var _home_fade: bool = false  # [hudpro] the lifted prompt is fading out to step home past the line
+## [v9d] dev / audit: shown as the interact prompt while non-empty. [hudpro] Shown at once (not
+## on the HUD's next frame), so a subtitle line started in the same frame already sees it.
+var prompt_override: String = "":
+	set(v):
+		prompt_override = v
+		if _prompt and patch:
+			_prompt.text = _prompt_text(v if v != "" else patch.prompt)
 var _context: Label
 var _notify: NotifyStack
 var _hints: KeyHints  # [onboard] was a 12 px muted label
@@ -62,6 +70,11 @@ var _hold_corner_s: float = 0.0
 var _hold_all: bool = false  # [v7look] hold_corner(s, true): the bottom band steps aside too  # [v7look] seconds the top-right cards stay faded out (hold_corner)
 var _bottom: Control
 var _scrims: Control
+var _safe: Control  # [hudpro] the corners' frame: the full screen, or a centred 16:9 part of an ultrawide one
+var _field_value: Label  # [hudpro] the base card's rows as name / value columns
+var _planet_value: Label
+var _relay_value: Label
+var _field_shown: float = 0.0  # the bar eases to _field_frac
 
 
 func _ready() -> void:
@@ -71,12 +84,16 @@ func _ready() -> void:
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.theme = HudReadable.theme()  # [onboard] heavier halo + font so HUD text reads over busy scenes
 	add_child(_root)
+	_safe = Control.new()
+	_safe.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_safe.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(_safe)
 	_build_scrims()
 	lumi = (world.get("lumi_level") as LumiLevel) if world else null
 	_build_top_left()
 	var coins := CoinFlight.new()  # [first] sale cubes fly into the counter
 	coins.cluster = _currency
-	_root.add_child(coins)
+	_root.add_child(coins)  # full screen (it draws in viewport coordinates), not inside _safe
 	_build_top_right()
 	_build_bottom()
 	_build_notify()
@@ -90,7 +107,7 @@ func _ready() -> void:
 	_apply_mode()
 
 
-func _margin(preset: Control.LayoutPreset, m: int = 22) -> MarginContainer:
+func _margin(preset: Control.LayoutPreset, m: int = HudReadable.SAFE) -> MarginContainer:
 	var mc := MarginContainer.new()
 	mc.set_anchors_and_offsets_preset(preset)
 	mc.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -104,7 +121,7 @@ func _margin(preset: Control.LayoutPreset, m: int = 22) -> MarginContainer:
 		mc.grow_vertical = Control.GROW_DIRECTION_BOTH
 	for side: String in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:
 		mc.add_theme_constant_override(side, m)
-	_root.add_child(mc)
+	_safe.add_child(mc)
 	return mc
 
 
@@ -114,7 +131,7 @@ func _build_scrims() -> void:
 	_scrims = Control.new()
 	_scrims.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_scrims.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_root.add_child(_scrims)
+	_safe.add_child(_scrims)
 	var spec: Array = [
 		# [anchor, size, gradient centre (UV), gradient edge (UV)]
 		[Control.PRESET_TOP_LEFT, Vector2(460, 220), Vector2(0, 0), Vector2(1, 0)],
@@ -182,21 +199,28 @@ func _build_top_right() -> void:
 	_district.add_theme_constant_override("separation", 5)
 	_district.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_district_card.add_child(_district)
-	_field_label = UITheme.label(tr("OLD TOWN   0%"), 15, UITheme.CREAM)
-	_district.add_child(_field_label)
+	# [hudpro] Name / value columns ("LANDING YARD ..... 0% CLEAN"), the base line in body size and
+	# the lines under it as quiet captions: this card is the second thing in the corner, not a rival
+	# to the objective card above it.
+	var r1: Array = _kv_row(HudReadable.PX_BODY, UITheme.CREAM, UITheme.CREAM)
+	_field_label = r1[1]
+	_field_label.text = tr("OLD TOWN   0%")
+	_field_value = r1[2]
 	_field_bar = Control.new()
-	_field_bar.custom_minimum_size = Vector2(0, 6)
+	_field_bar.custom_minimum_size = Vector2(0, 3)
 	_field_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_field_bar.draw.connect(func() -> void:
 		var w: float = _field_bar.size.x
-		_field_bar.draw_rect(Rect2(0, 0, w, 6), Color(1, 1, 1, 0.16))
-		if _field_frac > 0.0:
-			_field_bar.draw_rect(Rect2(0, 0, maxf(w * _field_frac, 6.0), 6), UITheme.GREEN))
+		_field_bar.draw_rect(Rect2(0, 0, w, 3), Color(1, 1, 1, 0.14))
+		if _field_shown > 0.002:
+			_field_bar.draw_rect(Rect2(0, 0, maxf(w * _field_shown, 3.0), 3), UITheme.GREEN))
 	_district.add_child(_field_bar)
-	_planet_label = UITheme.label("", 13, Color(UITheme.CREAM, 0.82))
-	_district.add_child(_planet_label)
-	_relay_label = UITheme.label("", 13, Color(0.6, 0.85, 1.0))
-	_district.add_child(_relay_label)
+	var r2: Array = _kv_row(HudReadable.PX_CAPTION, UITheme.MUTED, Color(UITheme.CREAM, 0.85))
+	_planet_label = r2[1]
+	_planet_value = r2[2]
+	var r3: Array = _kv_row(HudReadable.PX_CAPTION, UITheme.MUTED, Color(UITheme.CREAM, 0.85))
+	_relay_label = r3[1]
+	_relay_value = r3[2]
 	goals = GoalsPanel.new()
 	goals.hud = self
 	vb.add_child(goals)
@@ -206,11 +230,42 @@ func _build_top_right() -> void:
 	vb.add_child(_district_card)
 
 
+## [hudpro] One row of the base card: [HBox, name label, value label (right-aligned)].
+func _kv_row(px: int, name_col: Color, value_col: Color) -> Array:
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 12)
+	hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var l := UITheme.label("", px, name_col)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hb.add_child(l)
+	var v := UITheme.label("", px, value_col)
+	v.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	hb.add_child(v)
+	_district.add_child(hb)
+	return [hb, l, v]
+
+
+## [hudpro] "LANDING YARD   0% CLEAN" -> name "LANDING YARD", value "0% CLEAN" (the lines use three
+## spaces between the two in every language); a line without them is all name.
+static func split_line(text: String) -> PackedStringArray:
+	var k: int = text.find("   ")
+	if k <= 0:
+		return PackedStringArray([text, ""])
+	return PackedStringArray([text.left(k), text.substr(k).strip_edges()])
+
+
+func _set_row(name_l: Label, value_l: Label, text: String) -> void:
+	var p: PackedStringArray = split_line(text)
+	name_l.text = p[0]
+	value_l.text = p[1]
+	(name_l.get_parent() as Control).visible = name_l.visible
+
+
 func _build_bottom() -> void:
 	_bottom = Control.new()
 	_bottom.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_bottom.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_root.add_child(_bottom)
+	_safe.add_child(_bottom)
 	hotbar = Hotbar.new()
 	hotbar.patch = patch
 	hotbar.world = world
@@ -219,8 +274,8 @@ func _build_bottom() -> void:
 	var sz := Vector2(Hotbar.LEVEL_W + 260.0, 150.0)
 	hotbar.offset_left = -sz.x * 0.5
 	hotbar.offset_right = sz.x * 0.5
-	hotbar.offset_top = -sz.y - 8.0
-	hotbar.offset_bottom = -8.0
+	hotbar.offset_top = -sz.y - Hotbar.BOTTOM_PAD
+	hotbar.offset_bottom = -Hotbar.BOTTOM_PAD  # [hudpro] its lowest line (the hopper) keeps the safe margin
 	_bottom.add_child(hotbar)
 	# Prompt and contextual readout, just above the level bar.
 	var mc: MarginContainer = _margin(Control.PRESET_CENTER_BOTTOM, 0)
@@ -231,10 +286,10 @@ func _build_bottom() -> void:
 	vb.add_theme_constant_override("separation", 2)
 	vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	mc.add_child(vb)
-	_prompt = UITheme.label("", 16, UITheme.CREAM)
+	_prompt = WorldPrompt.make(HudReadable.PX_TITLE, UITheme.CREAM)  # [prompts] key badge + words, fades (ui/world_prompt.gd)
 	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(_prompt)
-	_context = UITheme.label("", 14, CONTEXT_COLOR)  # [onboard] 13 px muted was hard to read
+	_context = UITheme.label("", HudReadable.PX_BODY, CONTEXT_COLOR)  # [onboard] 13 px muted was hard to read
 	_context.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_context.custom_minimum_size = Vector2(360, 0)
 	_context.clip_text = true  # [vqa] one short phrase; never wider than the hotbar area
@@ -270,7 +325,7 @@ func hold_corner(s: float, all: bool = false) -> void:
 ## [v7look] Top of the key-hint pill while it is lifted over the hotbar (narrow screens) and showing,
 ## else INF: the subtitle bar keeps above it (Subtitles._prompt_top).
 func hints_top() -> float:
-	if _hints_mc == null or _hints_mc.get_theme_constant("margin_bottom") <= 22 or _hints == null:
+	if _hints_mc == null or _hints_mc.get_theme_constant("margin_bottom") <= HudReadable.SAFE or _hints == null:
 		return INF
 	if not _hints.is_visible_in_tree() or _hints.modulate.a < 0.05 or _hints.size.y < 1.0:
 		return INF
@@ -286,6 +341,14 @@ func corner_rect() -> Rect2:
 		if c and c.is_visible_in_tree() and c.modulate.a > 0.1:
 			r = c.get_global_rect() if r.size == Vector2.ZERO else r.merge(c.get_global_rect())
 	return r
+
+
+## [hudpro] The top-left counter's rect (the cube line and any Parts / Seeds chips under it), for
+## the event banner (ui/event_hud.gd) to keep clear of.
+func top_left_rect() -> Rect2:
+	if _currency == null or not _currency.is_visible_in_tree():
+		return Rect2()
+	return _currency.get_global_rect()
 
 
 ## [onboard] Tab away from the workbench: the full key list for a few seconds (scenes/slice.gd).
@@ -330,7 +393,17 @@ func set_core_charge(f: float) -> void:
 
 # --- Frame ---------------------------------------------------------------------------------
 
+## [hudpro] Wider than 16:9 (2560x1080): the corners move in to a centred 16:9 frame.
+func _fit_safe() -> void:
+	var vs: Vector2 = _root.size
+	var inset: float = floorf(maxf(0.0, (vs.x - vs.y * HudReadable.MAX_ASPECT) * 0.5))
+	if _safe.offset_left != inset:
+		_safe.offset_left = inset
+		_safe.offset_right = -inset
+
+
 func _process(delta: float) -> void:
+	_fit_safe()
 	var minimal: bool = Settings.hud_mode == Settings.HudMode.MINIMAL
 	var cc: Variant = world.get("core_charge") if world else null  # [story2] Bloom Core ring by the level bar
 	if cc is CoreCharge:
@@ -339,12 +412,15 @@ func _process(delta: float) -> void:
 		var f: HexField = world.field
 		var pct: float = float(f.cleaned_count) / maxf(f.junk_hex_count, 1)
 		_field_frac = pct
-		_field_label.text = "%s   %d%%" % [str(world.district_name).to_upper(), int(floor(pct * 100.0))]
+		# [hudpro] The lines are put together first and set once (name / value columns), so the
+		# labels only re-shape when a number really changes.
+		var field_txt: String = "%s   %d%%" % [str(world.district_name).to_upper(), int(floor(pct * 100.0))]
 		# [orbE] The planet % walks every hub-region cell on a globe (Anvil: ~3.5 ms a frame): a few
 		# times a second is plenty for a percentage.
 		_planet_t -= get_process_delta_time()
 		if _planet_t <= 0.0:
 			_planet_t = 0.25
+			var ht: int = Hitch.t()
 			var pl: PlanetData = world.planet if world.get("planet") != null else null
 			_planet_frac = pl.restored_fraction() if pl else 0.0
 			var orb: Variant = world.get("orbit")  # [orbD] globe: planet % over the hub regions
@@ -352,23 +428,32 @@ func _process(delta: float) -> void:
 				_planet_frac = (orb as SliceOrbit).sites.planet_fraction()
 			elif world.has_method("planet_fraction"):
 				_planet_frac = world.planet_fraction()
+			Hitch.mark("hud planet %", ht)
 		var frac: float = _planet_frac
-		_planet_label.text = "%s   %s%%" % [str(Economy.planet.get("name", "Verdance")).to_upper(), _fmt_small_pct(frac * 100.0)]
+		var planet_txt: String = "%s   %s%%" % [str(Economy.planet.get("name", "Verdance")).to_upper(), _fmt_small_pct(frac * 100.0)]
+		var planet_vis: bool = true
 		if world.get("orbit") is SliceOrbit:  # [orbB] the globe has no district: one planet line (hub regions), its bar
-			_field_label.text = _planet_label.text
+			field_txt = planet_txt
 			_field_frac = frac
-			_planet_label.visible = false
+			planet_vis = false
 			var hp: HubPurpose = (world.get("orbit") as SliceOrbit).sites.purpose if (world.get("orbit") as SliceOrbit).sites else null
+			var hlt: int = Hitch.t()
 			var hl: Dictionary = hp.hud_lines() if hp and hp.is_processing() else {}
+			Hitch.mark("hud base lines", hlt)
 			if not hl.is_empty():  # [v6hubs] this base's clean %, and the bases restored (the way onward) instead of a planet % that drops at each new base
-				_field_label.text = str(hl["field"])
+				field_txt = str(hl["field"])
 				_field_frac = float(hl["frac"])
-				_planet_label.text = str(hl["planet"])
-				_planet_label.visible = true
+				planet_txt = str(hl["planet"])
+				planet_vis = true
+		_field_shown = _field_frac if absf(_field_shown - _field_frac) < 0.001 else lerpf(_field_shown, _field_frac, clampf(delta * 6.0, 0.0, 1.0))  # [hudpro] eases, no snap
 		_field_bar.queue_redraw()
-		_relay_label.text = tr("WREN SIGNAL   %d%%") % SignalTower.signal_pct()
+		var relay_txt: String = tr("WREN SIGNAL   %d%%") % SignalTower.signal_pct()
+		_planet_label.visible = planet_vis
 		_relay_label.visible = SignalTower.tier() > 0  # [v3clear] hide what isn't relevant yet: no 0% before the tower
-		var sig: String = _field_label.text + _planet_label.text + _relay_label.text
+		_set_row(_field_label, _field_value, field_txt)  # [hudpro] name / value columns
+		_set_row(_planet_label, _planet_value, planet_txt)
+		_set_row(_relay_label, _relay_value, relay_txt)
+		var sig: String = field_txt + planet_txt + relay_txt
 		if sig != _district_sig:
 			_district_sig = sig
 			_district_idle = 0.0
@@ -384,12 +469,12 @@ func _process(delta: float) -> void:
 	# readouts (STREAK, the hex count): it wraps to two rows beside them; only if even that is too
 	# wide does it sit just above the hotbar band.
 	if _hints_mc and _hints and hotbar:
-		var vw: float = _root.size.x
-		var hb_right: float = vw * 0.5 + Hotbar.LEVEL_W * 0.5 + 100.0  # the STREAK / hex readouts end about here
-		var room: float = vw - 22.0 - hb_right - 8.0  # beside the hotbar's right readouts
+		var vw: float = _safe.size.x
+		var hb_right: float = vw * 0.5 + Hotbar.BAND_HALF_W  # the STREAK / hex readouts end about here
+		var room: float = vw - HudReadable.SAFE - hb_right - 8.0  # beside the hotbar's right readouts
 		_hints.cap_w = maxf(room, 90.0)  # one row: smaller, then key caps only, to fit (KeyHints.compact)
-		var lifted: bool = vw - 22.0 - _hints.size.x < hb_right  # still too wide (a very narrow screen): over the band
-		var mb: int = 22 + (150 if lifted else 0)  # just over the hotbar band
+		var lifted: bool = vw - HudReadable.SAFE - _hints.size.x < hb_right  # still too wide (a very narrow screen): over the band
+		var mb: int = HudReadable.SAFE + (150 if lifted else 0)  # just over the hotbar band
 		if _hints_mc.get_theme_constant("margin_bottom") != mb:
 			_hints_mc.add_theme_constant_override("margin_bottom", mb)
 	var orb: Variant = world.get("orbit") if world else null  # and the Command view, with its own card and hints
@@ -483,9 +568,27 @@ func _update_context(delta: float, minimal: bool) -> void:
 		bar = sub.pill().get_global_rect()  # the bar as drawn (the cover rect can lag its slide)
 	if bar.size.y > 0.0 and _prompt.text.strip_edges() != "" and bar.grow(4.0).intersects(base):
 		want_lift = (base.end.y - bar.position.y + 10.0) / sc
-	_prompt_lift = want_lift if want_lift > _prompt_lift else move_toward(_prompt_lift, want_lift, delta * 400.0)
+	if want_lift > _prompt_lift:
+		_prompt_lift = want_lift
+		_home_fade = false
+	elif want_lift < _prompt_lift - 0.5 and not _home_fade:
+		# [hudpro] On its way back down, a prompt whose path home crosses the line (a line that rose
+		# past it to sit above it) fades out, steps home and fades in: it slid down through the line.
+		var up: Rect2 = base
+		up.position.y -= _prompt_lift * sc
+		var path := Rect2(up.position, Vector2(up.size.x, base.end.y - up.position.y))
+		if bar.size.y > 0.0 and bar.intersects(path) and not bar.grow(4.0).intersects(base):
+			_home_fade = true
+		else:
+			_prompt_lift = move_toward(_prompt_lift, want_lift, delta * 400.0)
+	if _home_fade:
+		_prompt.self_modulate.a = move_toward(_prompt.self_modulate.a, 0.0, delta * 8.0)
+		if _prompt.self_modulate.a <= 0.01:
+			_prompt_lift = want_lift
+			_home_fade = false
 	_prompt_mc.add_theme_constant_override("margin_bottom", 168 + int(round(_prompt_lift)))
-	_prompt.self_modulate.a = 1.0
+	if not _home_fade:
+		_prompt.self_modulate.a = move_toward(_prompt.self_modulate.a, 1.0, delta * 8.0)
 
 
 ## [v9d] How far (canvas px) the interact prompt is lifted over the subtitle bar right now.

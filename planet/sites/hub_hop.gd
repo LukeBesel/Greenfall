@@ -46,6 +46,12 @@ static func _marks() -> Array:
 		out.append(float(m))
 	return out
 var _skip_hint: CanvasLayer
+## SaveManager writes no save while a hop of this group is flying (autoload/SaveManager.gd in_flight).
+const FLIGHT_GROUP: StringName = &"hub_hop"
+
+
+func _enter_tree() -> void:
+	add_to_group(FLIGHT_GROUP)
 
 
 func _show_skip_hint(on: bool) -> void:
@@ -358,6 +364,9 @@ func _leg(dir_a: Vector3, axis: Vector3, a0: float, a1: float, outbound: bool, t
 	var leg_t: float = leg_s()
 	var skip_t: float = cfg("skip_after_s", SKIP_AFTER_S)
 	while t < leg_t:
+		if not can_process():  # the pause menu: the flight waits under it (it flew on and landed unseen)
+			await get_tree().process_frame
+			continue
 		t += get_process_delta_time()
 		if t > skip_t and _skip_hint != null and (Input.is_action_just_pressed("interact") or Input.is_action_just_pressed("jump") or Input.is_action_just_pressed("ui_accept") or DevHooks.has("hop-skip")):
 			_skipped = true  # [v6hubs] the veil covers the rest

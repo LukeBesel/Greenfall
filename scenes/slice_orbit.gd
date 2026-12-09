@@ -193,6 +193,9 @@ func build(p_world: Node3D) -> void:
 	w.add_child(lumi_level)
 	w.set("lumi_level", lumi_level)
 	BuildBudget.lap("orbit lumilevel")
+	var rain_bed := RainBed.new()  # the sound of a shower; silent without a Rainfall node (audio/rain_bed.gd)
+	w.add_child(rain_bed)
+	rain_bed.setup(w)
 	if not (DevHooks.has("orbit-nohud") or DevHooks.has("no-hud")):
 		var hud := HUD.new()
 		hud.patch = w.get("patch")
@@ -222,6 +225,7 @@ func build(p_world: Node3D) -> void:
 	await BuildBudget.check("orbit story")  # [orbE]
 	if loaded and not migrate:
 		restore_world()
+		await _build_far_hub()
 	elif migrate:
 		(w.get("patch") as Patch).restore_cargo(OrbitMigrate.lumi_cargo())
 	globe.stats["site_patch_hud_ms"] = Time.get_ticks_msec() - tq
@@ -283,6 +287,7 @@ func build(p_world: Node3D) -> void:
 	if DevHooks.has("hex-audit"):  # [v8hex] start-area hexes that can't be cleared with the starter tools
 		HexAudit.attach(self)
 	LifeDev.attach(self)  # [v6life] --life-clean / --life-report
+	LightTour.attach(self)  # [light] --light-tour (tools/light_tour.gd)
 	if DevHooks.has("feel"):  # [v6feel] scripted feel checks (tools/feel_probe.gd)
 		FeelProbe.attach(self)
 
@@ -393,6 +398,7 @@ func piece_bitten(pid: int) -> void:
 	var hid: int = globe.field.piece_hex[pid]
 	var became_clean: bool = globe.field.check_clean(hid)  # [v8hex] a bite can carry a hex over 95%
 	globe.write_cell(hid)
+	globe.junk_view.piece_bitten(pid)  # [junk2] the piece on the ground gets smaller
 	globe.junk_view.refresh_hex(hid, became_clean)
 	if became_clean:
 		on_hex_clean(hid)
@@ -418,7 +424,7 @@ func on_hex_clean(hid: int, quiet: bool = false) -> void:
 	var u: Vector3 = center.normalized()
 	var patch: Patch = w.get("patch")
 	if not quiet:  # [orbC]
-		Audio.play_at("chime", center, 1.0, -3.0, 0.02, "", 16.0)  # [v9s] a robot's hex far off chimes softly, not at full level
+		Audio.play_at("hex_done", center, 1.0, -3.0, 0.03, "", 16.0, 90.0)  # [sound] a clean small sound (was the chime arpeggio); softer far off, none past 90 m
 		Vfx.burst("big_sparkle", center + u * 0.3, Color(1.0, 0.92, 0.55))
 		Vfx.ring(center, field.hex_size * 1.1, Color(1.0, 0.9, 0.5, 0.9), 0.8)
 		Vfx.float_text(center + u * 1.4, tr("HEX CLEAN!  +%s") % Settings.fmt(bonus), Color(1.0, 0.92, 0.45), 1.5, 2.0)
@@ -531,6 +537,20 @@ func any_modal_open() -> bool:
 		if b is BotBay and (b as BotBay).is_open():
 			return true
 	return false
+
+
+## A screen is up, counting the ones any_modal_open() leaves out for the story's sake (the map,
+## the system map, the rocket's list) and any screen that pauses the game (photo mode, the radio):
+## no key opens a second screen over it. Also while the opening film plays.
+func any_screen_open() -> bool:
+	if any_modal_open() or w.get_tree().paused:
+		return true
+	var film: Variant = w.get("intro")
+	if film is Intro and (film as Intro).busy():  # the opening film: Esc skips it, nothing opens over it
+		return true
+	if layers and ((layers.survey and layers.survey.is_open) or (layers.system_map and layers.system_map.is_open)):
+		return true
+	return sites != null and sites.picker != null and sites.picker.is_open
 
 
 # --- Story, music, goals (no flat geometry) ---------------------------------------------
@@ -783,6 +803,15 @@ func _build_hub_frame() -> void:
 		eg.frame_cells = f.region()
 		eg.setup()
 		return eg)
+	hub_frame.host("Treasures", func(f: HubFrame, hub: int) -> Node:  # [treasures] this base's hidden keepsake
+		var tr_ := Treasures.new()
+		tr_.name = "Treasures"
+		tr_.world = w
+		tr_.hub_index = hub
+		f.add_child(tr_)
+		tr_.frame_cells = f.region()
+		tr_.setup()
+		return tr_)
 	await BuildBudget.idle()  # [v5load] the eggs plan and spawn across frames
 	var op0: Node = hub_frame.node("Outposts")
 	while BuildBudget.current != null and is_instance_valid(op0) and op0.get("building") == true:  # [v6qa] the outposts too
@@ -1172,7 +1201,7 @@ func open_codex(tab: String = "") -> void:
 func set_input(on: bool) -> void:
 	var patch: Patch = w.get("patch")
 	if patch and patch.input is PlayerInput:
-		(patch.input as PlayerInput).enabled = on
+		(patch.input as PlayerInput).enabled = on and cam.view != "command"  # Command view: the move keys pan the view (SphereCommand)
 	cam.input_enabled = on
 
 
@@ -1182,9 +1211,20 @@ func on_modal_closed() -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
+## A screen that leaves the game running is up: the map (M), the system map, the rocket's list.
+## They are not in any_modal_open() (story beats and the card keep going behind them), but the
+## world's hotkeys must not act underneath: the Codex or the workbench opened on top of the map,
+## the Command view switched behind it, and closing one screen gave the controls back while the
+## other was still open (tests/test_overlay_keys.gd).
+func overlay_open() -> bool:
+	if layers and ((layers.survey and layers.survey.is_open) or (layers.system_map and layers.system_map.is_open)):
+		return true
+	return sites != null and sites.picker != null and sites.picker.is_open
+
+
 func unhandled_input(event: InputEvent) -> void:
 	var pm: PauseMenu = w.get("pause_menu")
-	if any_modal_open():
+	if any_screen_open() or overlay_open():
 		return
 	if event.is_action_pressed("open_codex") and w.get("codex"):
 		open_codex()
@@ -1228,10 +1268,7 @@ func persist_save() -> void:
 	var pd: Dictionary = patch.to_dict()
 	pd.erase("pos")
 	pd.erase("yaw")
-	var keep: Dictionary = {}  # [v5play] the rocket's keys live in the old dict (OrbitSites sets them on a hop)
-	for k: String in ROCKET_KEYS:
-		if GameState.orbit.has(k):
-			keep[k] = GameState.orbit[k]
+	var keep: Dictionary = kept_keys(GameState.orbit)  # [v5play] the rocket's keys live in the old dict (OrbitSites sets them on a hop)
 	GameState.orbit = {
 		"schema": SCHEMA,
 		"planet_id": str(g.spec.get("id", "verdance")),
@@ -1260,7 +1297,19 @@ func persist_save() -> void:
 ## [v5play] Kept across saves: where the rocket stands, that Lumi owns it, the hubs he has flown to.
 ## (save_world rebuilt GameState.orbit without them: after a hop, a save and a reload, Lumi stood
 ## at the far hub and the rocket was back on the start pad, or gone below base level 5.)
-const ROCKET_KEYS: Array[String] = ["rocket_site", "rocket_owned", "hubs_flown", "hub_plan"]  # [v6hubs] + each hub's purpose state (planet/sites/hub_plan.gd)
+## [playtest] + "bot_bays" (BotBay.mark_built for a far base): dropped by every autosave, a far
+## base's Bot Bay was unbuilt again a minute after it was paid for, the card asked for it again
+## and each new payment went the same way.
+const ROCKET_KEYS: Array[String] = ["rocket_site", "rocket_owned", "hubs_flown", "hub_plan", "bot_bays"]  # [v6hubs] + each hub's purpose state (planet/sites/hub_plan.gd)
+
+
+## What save_world carries over from the old GameState.orbit (the keys it does not rebuild).
+static func kept_keys(od: Dictionary) -> Dictionary:
+	var keep: Dictionary = {}
+	for k: String in ROCKET_KEYS:
+		if od.has(k):
+			keep[k] = od[k]
+	return keep
 
 
 func restore_world() -> void:
@@ -1300,6 +1349,29 @@ func restore_world() -> void:
 		get_tree().create_timer(2.5).timeout.connect(func() -> void: EventBus.toast.emit(RemoteProgress.arrival_text(remote), "story"))
 	if ClockCheck.wanted():
 		ClockCheck.after_restore(self)
+
+
+## A save made at a far base: its town (pad, rocket, bin, bench) is built behind the loading screen.
+## Only the start yard was; the far town streamed in after it (SiteManager._stream, a few ms a
+## frame), so Continue there showed bare ground and no rocket for 7 s or more.
+func _build_far_hub() -> void:
+	var sm: SiteManager = sites.sm if sites else null
+	var patch: Node3D = w.get("patch") as Node3D
+	if sm == null or patch == null:
+		return
+	var best: int = -1
+	var best_d: float = SiteManager.BUILD_R
+	for i: int in sm.sites.size():
+		var d: float = (sm.sites[i]["transform"] as Transform3D).origin.distance_to(patch.global_position)
+		if d < best_d:
+			best_d = d
+			best = i
+	if best <= 0:
+		return
+	var p: SitePrefab = sm.build_hub(best)
+	if not p.is_built:
+		await p.rebuilt
+	await BuildBudget.check("orbit far hub")
 
 
 static func _v_arr(v: Vector3) -> Array:

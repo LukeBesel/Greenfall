@@ -384,7 +384,7 @@ static func grant(id: String, quiet: bool = false) -> bool:
 	print("[tunes] CD found: %s" % id)
 	if not quiet:
 		EventBus.toast.emit(toast_text(id), "info" if Once.take("toast_first_cd") else "reward")  # [v4calm] the first CD only
-		Audio.play("sparkle", 1.1, -6.0)
+		Audio.play("find_rare", 1.0, -6.0)  # [finds] a CD found in the rubble (CdFinds.take); the first CD is quiet here
 	return true
 
 
@@ -557,9 +557,10 @@ static func shuffle_pool() -> Array[String]:
 	return available() if bool(cfg().get("shuffle_all", false)) else found()
 
 
-## The radio is open: the first CD is found (and there is a song to pick).
+## The radio is open: the first CD is found, or any CD ([treasures] one hidden at a base, found
+## before the first: its line names the radio key), and there is a song to pick.
 static func radio_open() -> bool:
-	return DevHooks.has("glim-music") or (first_cd_found() and not found().is_empty())
+	return DevHooks.has("glim-music") or ((first_cd_found() or not (st()["found"] as Array).is_empty()) and not found().is_empty())
 
 
 ## Lumi picks up the first CD: the song joins the collection and plays at once (once, then the
@@ -575,7 +576,6 @@ static func find_first_cd() -> bool:
 	var d: Node = director()
 	if d:
 		d.call("play_now", id)
-	Audio.play("sparkle", 1.1, -8.0)
 	return true
 
 

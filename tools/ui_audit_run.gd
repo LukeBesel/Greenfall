@@ -473,12 +473,12 @@ func _command_pass() -> void:
 	var cam: SphereCam = so.get("cam")
 	var w: Node = so.get("w")
 	var hud: Node = w.get("hud")
-	# [v8bot] Owner: a Salvage Surge banner sat right on the Command view's hint. Raise an event so
+	# [v8bot] Owner: an event banner sat right on the Command view's hint. Raise an event so
 	# its banner is up (it must step aside), and paint a zone so the card's "Robots here" row shows
 	# (with --robots=scoopie:3 the crew has robots to count).
 	var ev: WorldEvents = w.get("events") as WorldEvents
 	if ev != null and ev.active.is_empty():
-		if not ev.start("salvage_surge", true):
+		if not ev.start("rare_part_signal", true):
 			ev.start_random()
 	var crew_: SphereCrew = SphereCrew.active
 	if crew_ != null and crew_.hub_cell >= 0:

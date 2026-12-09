@@ -34,14 +34,16 @@ func _ready() -> void:
 	custom_minimum_size = Vector2(WIDTH, 0)
 
 
+## [hudpro] The art rules' colours: amber only for a hint (what to do next), cyan only for Lumi's
+## own level, quiet cream for everything else (achievements and goals were amber / cyan, hints green).
 static func accent(kind: String, text: String) -> Color:
 	if text.begins_with("Achievement") or text.begins_with(TranslationServer.translate("Achievement: %s. %s").get_slice("%", 0)):  # [l10n]
-		return UITheme.GOLD
+		return Color(UITheme.CREAM, 0.75)
 	match kind:
-		"story": return UITheme.GOLD
-		"hint": return UITheme.GREEN
-		"goal": return Color(0.55, 0.9, 1.0)
-		"level": return Color(0.5, 0.95, 0.75)
+		"story": return Color(UITheme.CREAM, 0.75)
+		"hint": return UITheme.GOLD
+		"goal": return Color(UITheme.CREAM, 0.75)
+		"level": return Hotbar.XP_COL
 	return Color(UITheme.CREAM, 0.5)
 
 
@@ -52,7 +54,7 @@ const ICON_WORDS: Array = [["cube", "cube"], ["Cube", "cube"], ["bale", "bale"],
 	["robot", "bot"], ["Robot", "bot"], ["hiccup", "bot"], ["Rocket", "rocket"], ["rocket", "rocket"], ["awake", "flag"],
 	["station", "flag"], ["Outpost", "house"], ["base", "house"], ["Hub", "house"], ["research", "flask"],
 	["Research", "flask"], ["visitor", "heart"], ["cat", "heart"], ["Glim", "lantern"], ["workbench", "gear"],
-	["build", "gear"], ["Achievement", "trophy"], ["Surge", "star"], ["hex", "hex"], ["sells", "cube"], ["CD", "star"]]
+	["build", "gear"], ["Achievement", "trophy"], ["hex", "hex"], ["sells", "cube"], ["CD", "star"]]
 
 
 static func icon_for(src: String, kind: String) -> String:
@@ -131,7 +133,7 @@ func _show(text: String, kind: String, src: String, count: int) -> void:
 	var pic := StepIcons.Picture.new(icon_for(src, kind), 24.0, accent(kind, text).lightened(0.2))
 	pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(pic)
-	var l := UITheme.label(text if count <= 1 else "%s   x%d" % [text, count], 14, UITheme.CREAM)
+	var l := UITheme.label(text if count <= 1 else "%s   x%d" % [text, count], HudReadable.PX_BODY, UITheme.CREAM)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.custom_minimum_size = Vector2(WIDTH - 45.0, 0)
 	l.max_lines_visible = 2  # [vqa]

@@ -433,6 +433,7 @@ func open_view() -> void:
 	# [v10ui] Until the player has turned the globe once: one plain line that says how.
 	_first_hint.visible = not bool(GameState.flags.get("map_turned", false))
 	_first_hint.modulate.a = 1.0
+	_sync_hint()
 	_focus_first.call_deferred()  # [deck] pad players need a focused control for the D-pad
 
 
@@ -528,6 +529,7 @@ func close_view() -> void:
 	is_open = false
 	_root.visible = false
 	_set_handheld(false)
+	Audio.play("whoosh", 1.1, -12.0)  # the hologram folds away (opening had a sound, closing had none)
 	EventBus.ui_modal_changed.emit(false)
 	closed.emit()
 
@@ -1045,7 +1047,26 @@ func _turned() -> void:
 
 func _hide_first_hint() -> void:
 	_first_hint.visible = false
+	_sync_hint()
 	_fit_top()
+
+
+## The small key line under the title. While the first-time line is up it already says how to turn
+## and zoom, so the small line keeps only what that one does not say (close, Find Lumi): the same
+## thing is never written twice on the card.
+func _sync_hint() -> void:
+	if travel_in_map or _hint == null:
+		return
+	var full: String = tr("[k]Drag to spin   ·   Wheel to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close")
+	var at: int = full.find("{open_globe}")
+	if _first_hint != null and _first_hint.visible and at > 0:
+		full = full.substr(at)
+	_hint.set_template(full + "     {lens_view}  " + tr("Find Lumi"))
+
+
+## What the small key line says now (the map walk reads it).
+func hint_text() -> String:
+	return _hint.template if _hint != null else ""
 
 
 ## [v10ui] Back to the view the map opened with: Lumi in the middle, the opening zoom.

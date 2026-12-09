@@ -261,6 +261,8 @@ func _update_trail(lumi: Patch, to: Vector3) -> void:
 	d -= up0 * d.dot(up0)  # [v1guide] along the ground (the flat game: the x/z plane)
 	var dist: float = d.length()
 	var dir: Vector3 = d / maxf(dist, 0.001)
+	if dist < 0.001:  # Lumi on the beam's spot (or straight under it): no way along the ground to point
+		dir = up0.cross(Vector3.RIGHT if absf(up0.x) < 0.9 else Vector3.FORWARD).normalized()  # any way along the ground (the arrows are hidden)
 	var flow: float = 0.0 if Settings.reduced_motion else fmod(_t * TRAIL_FLOW_MPS, TRAIL_STEP_M)
 	var f: HexField = world.get("field") as HexField
 	var sf: SphereField = f as SphereField
@@ -284,7 +286,8 @@ func _update_trail(lumi: Patch, to: Vector3) -> void:
 				var hit: Dictionary = space.intersect_ray(q)
 				if not hit.is_empty() and not (hit["collider"] is RigidBody3D or hit["collider"] is CharacterBody3D):
 					g = (hit["position"] as Vector3) + n * 0.06
-			var fw: Vector3 = (dir - n * dir.dot(n)).normalized()
+			var fw: Vector3 = dir - n * dir.dot(n)
+			fw = fw.normalized() if fw.length_squared() > 1e-8 else SphereGrid.frame(n).z  # dir straight up / down here
 			# [v10guide] critic 13: pitched up toward the camera behind Lumi, so the arrow reads from the
 			# play camera's low angle instead of lying flat as a thin sliver
 			xf = Transform3D(Basis.looking_at(fw, n) * Basis(Vector3.RIGHT, deg_to_rad(TRAIL_PITCH_DEG)), g + n * 0.12)

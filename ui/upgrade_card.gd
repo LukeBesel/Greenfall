@@ -58,6 +58,8 @@ func _ready() -> void:
 	_tag.add_theme_constant_override("outline_size", 0)
 	_tag.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	_tag.visible = false
+	_tag.mouse_filter = Control.MOUSE_FILTER_STOP  # [focus] hover it to read what it means
+	_tag.tooltip_text = tr("The most gain for the cubes it costs.")
 	top.add_child(_tag)
 	_desc = UITheme.label(tr(str(def.get("desc", ""))), 15, UITheme.MUTED)
 	_desc.autowrap_mode = TextServer.AUTOWRAP_WORD
@@ -143,6 +145,8 @@ func _on_buy(n: int) -> void:
 	if got <= 0:
 		Audio.play("buzz", 1.3, -8.0)
 		Refuse.say(Economy.lock_reason(upgrade_id) if not Economy.is_unlocked(upgrade_id) else ListDetail.short_text({"cubes": Economy.upgrade_cost(upgrade_id).to_float()}))  # [v9d] say why
+		if Settings.reduced_motion:  # [a11y] no jiggle (the buzz and the line say it)
+			return
 		var tw := create_tween()
 		tw.tween_property(self, "position:x", position.x + 8, 0.04)
 		tw.tween_property(self, "position:x", position.x - 8, 0.06)
@@ -151,7 +155,7 @@ func _on_buy(n: int) -> void:
 	Audio.play("buy", 1.0, -2.0)
 	Audio.play("coin", 1.0 + minf(got, 10) * 0.03, -6.0)
 	Audio.play("confirm", 1.0 + minf(got - 1, 6) * 0.025, -6.0)  # [first] two-note confirm
-	_flash.color.a = 0.55
+	_flash.color.a = 0.0 if Settings.reduced_motion else 0.55  # [a11y] no flash or pop
 	var tw2 := create_tween().set_parallel(true)
 	tw2.tween_property(_flash, "color:a", 0.0, 0.35)
 	_shine.position = Vector2(-80, -60)
@@ -159,7 +163,7 @@ func _on_buy(n: int) -> void:
 	tw2.tween_property(_shine, "position:x", size.x + 80, 0.4).set_trans(Tween.TRANS_QUAD)
 	tw2.tween_property(_shine, "color:a", 0.0, 0.4)
 	pivot_offset = size * 0.5
-	scale = Vector2(1.06, 1.06)
+	scale = Vector2.ONE if Settings.reduced_motion else Vector2(1.06, 1.06)
 	tw2.tween_property(self, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 	_particles.position = size * 0.5
 	_particles.restart()
@@ -214,6 +218,16 @@ func refresh() -> void:
 	_btn10.text = "x%d" % mini(10, maxi(can10, 2)) if can10 >= 2 else "x10"
 	_btnmax.disabled = not unlocked or maxed or can10 < 1
 	_btnmax.text = tr("Max (%d)") % can10 if can10 > 1 else tr("Max")
+	# [focus] What each button does, or why it can't (a dim button always says why).
+	var why: String = ""
+	if not unlocked:
+		why = Economy.lock_reason(upgrade_id)
+	elif maxed:
+		why = tr("Already at the top level.")
+	elif not _affordable:
+		why = ListDetail.need_text({"cubes": cost.to_float()})
+	_tip(_btn1, why if _btn1.disabled else TipPanel.text(tr("Buy one level"), _change.text, Currencies.cost_text({"cubes": cost.to_float()})))
+	_tip(_btnmax, why if _btnmax.disabled else tr("Buy every level your cubes can pay for."))
 	if _affordable or maxed or not unlocked or ratio >= 1.0:  # [ui4] locked: the lock line says why; never a negative "need"
 		_eta.text = ""
 	else:
@@ -230,6 +244,11 @@ func refresh() -> void:
 	add_theme_stylebox_override("panel", BenchKit.holo(Color(BenchKit.OK, 0.7) if _affordable else Color(BenchKit.HOLO, 0.2), BenchKit.CARD_BG, 0.9 if _affordable else 0.2, 10, 12))
 	modulate = Color(1, 1, 1, 0.55) if not unlocked else (Color.WHITE if _affordable or maxed else Color(0.82, 0.84, 0.86))
 	_bar.modulate = BenchKit.OK if _affordable else BenchKit.HOLO
+
+
+static func _tip(b: Control, t: String) -> void:
+	if b.tooltip_text != t:
+		b.tooltip_text = t
 
 
 ## Relative stat gain per cube spent (for the Best Value tag).

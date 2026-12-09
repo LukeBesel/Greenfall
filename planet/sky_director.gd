@@ -264,6 +264,7 @@ static func _col(a: Variant, fallback: Color) -> Color:
 ##   its cover changes every few minutes; storm and Long Nights work as in the flat sky.
 ## Writing time_of_day (photo mode, --time) moves the planet so that the player's spot gets it.
 
+const MOON_KEY := Color(0.62, 0.71, 0.85)
 const SPHERE_DECL: float = 0.25   # the suns' declination (rad)
 const SPHERE_DAY_S: float = 2160.0  # one turn of the planet at speed 1: 36 min (data/solar_system.json globe_day)
 
@@ -277,6 +278,8 @@ var player_fn: Callable  # () -> Vector3: the player's world position (local tim
 var eye_fn: Callable     # () -> Vector3: the camera position (sky zenith, cloud deck)
 var space_fn: Callable   # () -> bool: seen from orbit (black space)
 var clean_fn: Callable   # () -> float: 0..1 cleaned share of the planet (haze lifts)
+var local_clean_fn: Callable  # () -> float: 0..1 cleaned share of the land round the player (planet/local_air.gd)
+var rain: float = 0.0  # 0..1 a shower over the player (planet/rainfall.gd): a dimmer sun, softer far land
 var fog_scale: float = 1.0  # set by the view: Command height wants thinner fog
 var clouds: float = 0.35  # cloud cover 0..1
 var daylight: float = 1.0  # 0 night .. 1 day under the player
@@ -288,6 +291,17 @@ var _weather_t: float = 120.0
 var _tod_out: float = -1.0
 var _clean: float = 0.0
 var _clean_t: float = 0.0
+## [sky] How far the whole planet has come back (0..1, clarity_of the cleaned share). The haze lifts
+## within the first tenth of the planet; clarity carries the sky on from there to the end: a deeper
+## blue, whiter clouds, crisper suns, more stars and the galaxy at night, clearer far land.
+var clarity: float = 0.0
+var _clarity_seen: bool = false
+## [sky] The planet's own sky (data/globe_skies/<planet id>.json): shader colours and features,
+## light tints and weather. Verdance is the default (an empty file); other planets override keys.
+var planet_sky: Dictionary = {}
+## [sky] A weather dust storm (planet weather storm_chance), added to `storm` (frontier / film).
+var weather_storm: float = 0.0
+var _storm_target: float = 0.0
 
 
 ## Sphere mode setup. Set player_fn / eye_fn (and optionally space_fn, clean_fn) first. The clock
@@ -301,13 +315,14 @@ func setup_sphere(p_env: Environment, p_sun: DirectionalLight3D, p_sky: ShaderMa
 	sky_shader.set_shader_parameter("planet_r", radius_m)
 	moon = DirectionalLight3D.new()
 	moon.name = "Moon"
-	moon.light_color = Color(0.66, 0.76, 1.0)
+	moon.light_color = MOON_KEY  # [light] the art direction's moon key (#9fb4d8)
 	moon.light_energy = 0.0
 	moon.shadow_enabled = true
 	moon.directional_shadow_max_distance = 50.0
 	moon.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
 	add_child(moon)
 	_suns = BinarySun.suns_for(current_planet_id())
+	_load_planet_sky(current_planet_id())
 	# The same BinarySun as the flat sky (planet id, the companion's unshadowed warm fill), so
 	# everything that reads sky_director.binary works on the globe. Its disc quad stays hidden:
 	# the world-space sky shader draws the disc where the companion really is on the curve, and
@@ -378,23 +393,46 @@ func _process_sphere(delta: float) -> void:
 	if _clean_t <= 0.0:
 		_clean_t = 4.0
 		_clean = float(clean_fn.call()) if clean_fn.is_valid() else 0.0
+		if not _clarity_seen:  # a loaded save starts with its own sky, not a fade from dusty
+			_clarity_seen = true
+			clarity = clarity_of(_clean)
 	var clean: float = _clean
-	var target: float = 1.0 - clampf(clean * 8.0 + float(GameState.stats.get("air_filtered", 0.0)) * 0.0005 + clear_bonus, 0.0, 0.85)
+	clarity = move_toward(clarity, clarity_of(clean), delta * 0.01)
+	# The air clears where the land round the player is clean, and everywhere as the planet is.
+	var local: float = float(local_clean_fn.call()) if local_clean_fn.is_valid() else 0.0
+	var target: float = LocalAir.haze_target(clean, float(GameState.stats.get("air_filtered", 0.0)), clear_bonus, local)
 	haze = lerpf(haze, target, clampf(delta * 0.2, 0.0, 1.0))
 	_cloud_t += delta
 	if not weather_frozen:
 		_weather_t -= delta
 		if _weather_t <= 0.0:  # a new spell of weather every few minutes
 			_weather_t = randf_range(150.0, 360.0)
-			_cloud_target = clampf(randf_range(0.1, 0.75) + (haze - 0.5) * 0.1, 0.05, 0.85)
+			var wx: Dictionary = planet_sky.get("weather", {})
+			var c_lo: float = float(wx.get("cloud_min", 0.1))
+			var c_hi: float = float(wx.get("cloud_max", 0.75))
+			# [sky] A healed planet's weather: its own cleaner spread (fewer storms, kinder skies).
+			c_lo = lerpf(c_lo, float(wx.get("cloud_min_clean", c_lo)), clarity)
+			c_hi = lerpf(c_hi, float(wx.get("cloud_max_clean", c_hi)), clarity)
+			_cloud_target = clampf(randf_range(c_lo, c_hi) + (haze - 0.5) * 0.1, 0.05, 0.9)
+			# [sky] Dust storms (Ochre): a spell may blow in while the land is dirty; never on a clean planet.
+			var sc: float = float(wx.get("storm_chance", 0.0)) * (1.0 - clarity)
+			_storm_target = float(wx.get("storm_amount", 0.6)) if randf() < sc else 0.0
 		clouds = move_toward(clouds, _cloud_target, delta * 0.004)
 		GameState.flags["orbit_clouds"] = clouds
+		weather_storm = move_toward(weather_storm, _storm_target, delta * 0.006)
 	_apply_sphere()
 
 
 func _apply_sphere() -> void:
 	if env == null or sky_shader == null:
 		return
+	var storm_keep: float = storm
+	storm = maxf(storm, weather_storm)
+	_apply_sphere_inner()
+	storm = storm_keep
+
+
+func _apply_sphere_inner() -> void:
 	var p: Vector3 = _player_pos()
 	var u: Vector3 = p.normalized()
 	time_of_day = local_time_at(spin, p)
@@ -419,7 +457,10 @@ func _apply_sphere() -> void:
 	sun.light_energy = 2.7 * sun_up * float(_suns["a"].get("energy", 1.0)) * (1.0 - 0.55 * storm)
 	# [v5look] Dusty air warms the noon sun (flat Verdance's golden light); it whitens as the air clears.
 	var noon_col: Color = Color(1.0, 0.95, 0.87).lerp(Color(1.0, 0.92, 0.79), haze)
-	sun.light_color = Color(1.0, 0.66, 0.4).lerp(noon_col, smoothstep(0.08, 0.5, e1))
+	# [sky] Three steps down the sky: a deep orange as it touches the horizon, gold through the
+	# golden hour, the noon white above about 25 degrees.
+	var gold_col := Color(1.0, 0.72, 0.45)  # [sky] Lucas's target: a rich amber golden hour
+	sun.light_color = Color(1.0, 0.52, 0.28).lerp(gold_col, smoothstep(0.0, 0.14, e1)).lerp(noon_col, smoothstep(0.2, 0.55, e1))
 	sun.visible = sun.light_energy > 0.01
 	companion.global_basis = _toward_dir(s2)
 	# [art1] The companion casts no shadow, so all of its light lands inside the primary's shadows:
@@ -441,26 +482,40 @@ func _apply_sphere() -> void:
 	sky_shader.set_shader_parameter("star_phi", spin)
 	sky_shader.set_shader_parameter("space", 1.0 if space else 0.0)
 	sky_shader.set_shader_parameter("haze", haze)
+	sky_shader.set_shader_parameter("clarity", clarity)
+	sky_shader.set_shader_parameter("morning", 1.0 if time_of_day < 0.5 else 0.0)  # [sky] dawn's cooler palette
 	sky_shader.set_shader_parameter("clouds", clouds)
 	sky_shader.set_shader_parameter("cloud_t", _cloud_t)
 	sky_shader.set_shader_parameter("storm", clampf(maxf(storm, film_dust), 0.0, 1.0))
+	sky_shader.set_shader_parameter("rain", clampf(rain, 0.0, 1.0))
 	sky_shader.set_shader_parameter("night_lift", night_lift())
 	sky_shader.set_shader_parameter("night_dark", clampf(night_dark, 0.0, 1.0))
 	# Ambient and exposure: the night side keeps a readable blue fill (owner: nights not too dark).
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
 	# [art1] The fill is the sky's radiance map: blue from above, the ground's warm bounce from
 	# below (orbit_sky.gdshader paints it), a little flat colour under it. It was 40-70% flat colour.
-	env.ambient_light_energy = lerpf(0.9, 1.0, day) * (1.0 + 0.45 * lift) * (1.0 - 0.4 * nd)
+	var low_sun: float = day * (1.0 - smoothstep(0.1, 0.45, maxf(e1, 0.0)))  # dawn and dusk
+	# [sky] Blue hour: the suns are down but the sky still glows (orbit_sky.gdshader keeps it lit
+	# to about 14 degrees down); the light is a soft, clear blue for a while before the night.
+	var blue_hr: float = smoothstep(-0.24, -0.02, e1) * (1.0 - sun_up)
+	# [light] The fill has to carry the shade by itself when the suns are low: by day the unshadowed
+	# companion stands high and lights the shadows (a third of the key), at dawn and dusk it grazes
+	# the ground and the shade fell to navy (the pad at dusk: 26 of 255). The low sky is bright
+	# then, and the eye is open: the fill doubles and warms, so shade reads as cool against the
+	# orange key instead of as a hole. At night the same: the fill, not the moon, makes it readable.
+	env.ambient_light_energy = (lerpf(1.08, 1.2, day) + 1.25 * low_sun + 0.7 * blue_hr) * (1.0 + 0.45 * lift) * (1.0 - 0.4 * nd)
 	# [v5look] By day the fill is part sky, part warm bounce off the dusty ground (the blue sky
 	# alone gave cold, hard shadows next to flat Verdance); at night the blue fill as before.
-	env.ambient_light_sky_contribution = lerpf(0.55, 0.85, day)
-	var low_sun: float = day * (1.0 - smoothstep(0.1, 0.45, maxf(e1, 0.0)))  # dawn and dusk
-	var amb_day: Color = Color(0.8, 0.86, 0.96).lerp(Color(0.97, 0.9, 0.78), haze).lerp(Color(1.0, 0.72, 0.56), low_sun * 0.5)
-	var amb := Color(0.36, 0.44, 0.62).lerp(amb_day, day)
+	env.ambient_light_sky_contribution = lerpf(0.55, 0.85, day) - 0.3 * low_sun
+	# [sky] With a low sun the fill is the clear sky opposite it: cool, so shade reads blue-violet
+	# against the orange key (it was warmed to match the key, and the frame went one flat orange).
+	var amb_day: Color = Color(0.8, 0.86, 0.96).lerp(Color(0.97, 0.9, 0.78), haze).lerp(Color(0.9, 0.8, 0.86), low_sun * 0.75)  # [sky] cool-rose shade under the amber key
+	var amb := Color(0.4, 0.47, 0.66).lerp(amb_day, day)  # [light] night fill: cool grey-blue, not pure blue
+	amb = amb.lerp(Color(0.5, 0.56, 0.84), blue_hr * 0.7)
 	if night_tint.a > 0.0:
 		amb = amb.lerp(Color(night_tint.r, night_tint.g, night_tint.b), night_tint.a * night * 0.5)
 	env.ambient_light_color = amb
-	env.tonemap_exposure = lerpf(1.55, 0.98, day) * (1.0 + 0.15 * lift) * (1.0 - 0.2 * nd)  # [art1] day 1.25: pale ground clipped to white
+	env.tonemap_exposure = lerpf(1.55, 0.92, day) * (1.0 + 0.15 * lift) * (1.0 - 0.2 * nd)  # [art1] day 1.25: pale ground clipped to white
 	env.tonemap_exposure *= 1.0 + 0.22 * day * (1.0 - smoothstep(0.1, 0.45, maxf(e1, 0.0)))  # the eye opens up as the sun gets low
 	# [v11film] The opening film's grade (with its dusty sky): a little darker and harder, so the
 	# white landing pad and the pale town hold their shape. It eases off with film_dust.
@@ -480,30 +535,40 @@ func _apply_sphere() -> void:
 	# sun's scatter strongest when it is low, and screen-space reflections for the wet ground.
 	if DevHooks.has("look-fx") and RenderingServer.get_current_rendering_method() == "forward_plus" and not space:
 		env.volumetric_fog_enabled = true
-		env.volumetric_fog_density = lerpf(0.0012, 0.004, haze) * fog_scale * DevHooks.get_f("look-fx", 1.0)
+		# [light] From the code review on the Mac branch (docs/art/mac/LOOKFX.md there; arithmetic, not
+		# frames: this path has still never been seen). The fog ran 260 m but the sun's shadow reaches
+		# 80-120 m, so past that it was a flat veil with no shafts: it now ends at 140 m. At haze 1 the
+		# old density left 35% of the far town at 260 m on top of the depth fog; 0.003 over 140 m leaves
+		# 66%. At night the moon's scatter and the injected ambient lifted the blacks to a blue-grey
+		# veil under an exposure of 1.5 and more: both fade with the daylight.
+		env.volumetric_fog_density = lerpf(0.0012, 0.003, haze) * fog_scale * DevHooks.get_f("look-fx", 1.0) * lerpf(0.5, 1.0, day)
 		env.volumetric_fog_albedo = Color(0.9, 0.9, 0.95).lerp(Color(1.0, 0.9, 0.78), haze)
-		env.volumetric_fog_anisotropy = 0.75
-		env.volumetric_fog_length = 260.0
+		env.volumetric_fog_anisotropy = 0.6
+		env.volumetric_fog_length = 140.0
 		env.volumetric_fog_sky_affect = 0.0
-		env.volumetric_fog_ambient_inject = 0.15
-		sun.light_volumetric_fog_energy = lerpf(0.6, 2.2, low_sun)
+		env.volumetric_fog_ambient_inject = lerpf(0.05, 0.15, day)
+		sun.light_volumetric_fog_energy = lerpf(0.6, 1.5, low_sun)
 		companion.light_volumetric_fog_energy = 0.0
-		moon.light_volumetric_fog_energy = 0.4
+		moon.light_volumetric_fog_energy = 0.15
 		env.ssr_enabled = true
 		env.ssr_max_steps = 48
-		env.ssr_fade_in = 0.15
+		env.ssr_fade_in = 0.3
 		env.ssr_fade_out = 2.0
 		env.ssr_depth_tolerance = 0.3
-	env.fog_density = lerpf(0.0005, 0.0014, haze) * fog_scale  # [v5look] a real haze in Act 1
+	env.fog_density = lerpf(0.0005, 0.0014, haze) * fog_scale * lerpf(1.0, 0.7, clarity)  # [v5look] a real haze in Act 1; [sky] clean air sees farther
 	env.fog_sky_affect = 0.0
 	env.adjustment_enabled = true
-	env.adjustment_saturation = lerpf(1.12, 1.24, day)
-	env.adjustment_contrast = lerpf(1.06, 1.14, day) + 0.08 * film
+	# [light] Night keeps less colour than day (the eye does): it was a saturated blue wash (0.6).
+	# Low sun: less added contrast, the long shadows already carry it.
+	# [sky] Clean air: colours a little richer by day (the dust greys them).
+	env.adjustment_saturation = lerpf(0.86, 1.2, day) - 0.08 * low_sun + 0.04 * clarity * day
+	env.adjustment_contrast = lerpf(0.97, 1.12, day) - 0.07 * low_sun + 0.08 * film
 	# [v5look] Warm golden haze (flat Verdance's fog), orange toward dawn and dusk. The sky shader
 	# paints its horizon band in this same colour, so far land fades into the sky, not against it.
 	var fog_day: Color = Color(0.62, 0.75, 0.94).lerp(Color(0.9, 0.81, 0.68), haze * 0.85)
 	fog_day = fog_day.lerp(Color(0.96, 0.62, 0.42), low_sun * 0.55)
 	var fog_night: Color = Color(0.12, 0.16, 0.27) * (1.0 + 0.6 * lift)  # [art1] far land lifts into the night horizon
+	fog_night = fog_night.lerp(Color(0.3, 0.32, 0.5), blue_hr * 0.6)  # [sky] the blue hour's horizon
 	if night_tint.a > 0.0:
 		fog_night = fog_night.lerp(Color(night_tint.r, night_tint.g, night_tint.b) * 0.4, night_tint.a)
 	env.fog_light_color = fog_night.lerp(fog_day, day)
@@ -512,7 +577,78 @@ func _apply_sphere() -> void:
 		var st: float = clampf(storm, 0.0, 1.0)
 		env.fog_light_color = env.fog_light_color.lerp(Color(0.78, 0.6, 0.4) * lerpf(0.35, 1.0, day), st * 0.85)
 		env.fog_density = lerpf(env.fog_density, 0.012, st)
+	if rain > 0.0:  # under a shower: the sun behind the deck, grey distance
+		sun.light_energy *= 1.0 - 0.35 * rain
+		companion.light_energy *= 1.0 - 0.35 * rain
+		env.fog_density *= 1.0 + 1.6 * rain
+		env.fog_light_color = env.fog_light_color.lerp(Color(0.62, 0.66, 0.72) * lerpf(0.3, 1.0, day), 0.5 * rain)
+	_apply_planet_light(day, night, clarity)
 	sky_shader.set_shader_parameter("fog_col", env.fog_light_color)  # [v5look]
+
+
+## [sky] Loads data/globe_skies/<id>.json: "shader" sets the sky shader's uniforms (colours as
+## [r, g, b]; a key ending in "_clean" is the value on a healed planet, blended by clarity in
+## _apply_planet_light), "light" tints the director's lights and fog, "weather" the spells.
+func _load_planet_sky(id: String) -> void:
+	planet_sky = load_planet_sky(id)
+	for k: String in planet_sky.get("shader", {}):
+		if not k.ends_with("_clean"):
+			sky_shader.set_shader_parameter(k, _uniform_value(planet_sky["shader"][k]))
+
+
+static func load_planet_sky(id: String) -> Dictionary:
+	var path: String = "res://data/globe_skies/%s.json" % id
+	if not FileAccess.file_exists(path):
+		return {}
+	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	return d if d is Dictionary else {}
+
+
+static func _uniform_value(v: Variant) -> Variant:
+	if v is Array and (v as Array).size() == 3:
+		return Vector3(float(v[0]), float(v[1]), float(v[2]))
+	return v
+
+
+## [sky] Per-planet light: "_clean" shader keys ease toward their healed value with clarity;
+## "light" multiplies the key, fill and fog colours (day and night) and scales fog and exposure.
+func _apply_planet_light(day: float, night: float, k: float) -> void:
+	if planet_sky.is_empty():
+		return
+	var sh: Dictionary = planet_sky.get("shader", {})
+	for key: String in sh:
+		if key.ends_with("_clean"):
+			var base: String = key.trim_suffix("_clean")
+			var a: Variant = _uniform_value(sh.get(base, sh[key]))
+			var b: Variant = _uniform_value(sh[key])
+			if a is Vector3:
+				sky_shader.set_shader_parameter(base, (a as Vector3).lerp(b, k))
+			else:
+				sky_shader.set_shader_parameter(base, lerpf(float(a), float(b), k))
+	var lt: Dictionary = planet_sky.get("light", {})
+	if lt.is_empty():
+		return
+	var sun_t: Color = _col(lt.get("sun", []), Color.WHITE).lerp(_col(lt.get("sun_clean", lt.get("sun", [])), Color.WHITE), k)
+	sun.light_color *= sun_t
+	sun.light_energy *= float(lt.get("sun_energy", 1.0))
+	companion.light_energy *= float(lt.get("companion_energy", 1.0))
+	var amb_d: Color = _col(lt.get("ambient_day", []), Color.WHITE).lerp(_col(lt.get("ambient_day_clean", lt.get("ambient_day", [])), Color.WHITE), k)
+	var amb_n: Color = _col(lt.get("ambient_night", []), Color.WHITE)
+	env.ambient_light_color *= amb_n.lerp(amb_d, day)
+	var fog_d: Color = _col(lt.get("fog_day", []), Color.WHITE).lerp(_col(lt.get("fog_day_clean", lt.get("fog_day", [])), Color.WHITE), k)
+	var fog_n: Color = _col(lt.get("fog_night", []), Color.WHITE)
+	env.fog_light_color *= fog_n.lerp(fog_d, day)
+	env.fog_density *= lerpf(float(lt.get("fog_mult", 1.0)), float(lt.get("fog_mult_clean", lt.get("fog_mult", 1.0))), k)
+	env.tonemap_exposure *= lerpf(float(lt.get("exposure_night", 1.0)), float(lt.get("exposure_day", 1.0)), day)
+	moon.light_energy *= float(lt.get("moon_energy", 1.0))
+	moon.light_color = MOON_KEY * _col(lt.get("moon", []), Color.WHITE)  # (set once in setup: never *=)
+	env.adjustment_saturation *= float(lt.get("saturation", 1.0))
+
+
+## [sky] The planet's cleaned share (0..1) as sky clarity: quick at first, so the first hexes are
+## seen in the sky, and full at 60% (the planet is green well before the last hex).
+static func clarity_of(clean_share: float) -> float:
+	return pow(clampf(clean_share / 0.6, 0.0, 1.0), 0.7)
 
 
 static func _toward_dir(d: Vector3) -> Basis:
