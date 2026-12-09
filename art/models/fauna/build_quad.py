@@ -56,7 +56,7 @@ def asis(c):
 	"""Baked coats. Tuned by eye in the game's own light (tools/fauna_lineup.tscn): plain sRGB
 	values came out washed, 2.2 came out near black under the AgX tonemap."""
 	l = 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]
-	return tuple((k + (l - k) * 0.5) ** 1.35 for k in c)
+	return tuple((k + (l - k) * 0.62) ** 1.35 for k in c)
 
 
 def mixc(a, b, t):

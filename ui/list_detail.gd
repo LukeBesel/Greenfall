@@ -519,6 +519,7 @@ func _style_row(b: Button, it: Dictionary) -> void:
 		for c: Node in tl.get_children():
 			tl.remove_child(c)
 			c.queue_free()
+		var sub_text: String = ""
 		var tg: Dictionary = Inst.tag(st, on)
 		var bg: Color = tg["bg"]
 		var fg: Color = tg["fg"]
@@ -541,6 +542,7 @@ func _style_row(b: Button, it: Dictionary) -> void:
 						tl.add_child(wl)
 					else:
 						wl.free()
+						sub_text = why  # too long for the tag: a small line under the name instead
 			"done":
 				tl.add_child(_tag_label(tr("DONE"), fg))
 			"busy":
@@ -563,6 +565,7 @@ func _style_row(b: Button, it: Dictionary) -> void:
 				if shown == 0 and not price.has("_"):
 					tl.add_child(_tag_label(tr("FREE"), fg))
 		tag.add_theme_stylebox_override("panel", Inst.box(bg, Color(0, 0, 0, 0), 0, 4))
+		_set_sub(b, sub_text)
 	# [g7] Row: the selected one carries the amber bar (and is a light plate in the hardware
 	# variant); the goal's row carries the bar too. Affordable rows are bright, the rest muted.
 	var rs: Dictionary = Inst.row(on, goal)
@@ -574,6 +577,35 @@ func _style_row(b: Button, it: Dictionary) -> void:
 	var tip: String = tag_tip(it)  # [focus] the price square is the mouse's buy button: say what it does
 	if tag.tooltip_text != tip:
 		tag.tooltip_text = tip
+
+
+## [g7] A locked row's reason when it is a sentence ("Comes when two bases are awake."): a small
+## line under the name, shown only if it fits the row whole (else the detail pane has it).
+func _set_sub(b: Button, text: String) -> void:
+	var sub: Label = b.get_meta("sub") as Label if b.has_meta("sub") else null
+	var hb: Control = b.get_child(0) as Control
+	var room: float = (b.size.x if b.size.x > 1.0 else _list.size.x) - 44.0 - 70.0
+	var fits: bool = text != "" and ThemeDB.fallback_font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x * 1.08 <= room
+	if not fits:
+		if sub:
+			sub.visible = false
+		if hb:
+			hb.offset_bottom = 0
+		return
+	if sub == null:
+		sub = Inst.text("", 12, Inst.DIM)
+		sub.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		sub.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+		sub.offset_left = 44
+		sub.offset_top = -19
+		sub.offset_bottom = -3
+		sub.set_meta("ui_audit_overlap_ok", true)
+		b.add_child(sub)
+		b.set_meta("sub", sub)
+	sub.text = text
+	sub.visible = true
+	if hb:
+		hb.offset_bottom = -13  # the name sits in the upper part of the row
 
 
 func _tag_label(t: String, col: Color) -> Label:

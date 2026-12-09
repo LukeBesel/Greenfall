@@ -193,6 +193,8 @@ func adopt_loose(dt: float) -> int:
 		var d: Vector3 = crew.surface.up_at(c.global_position)
 		if fd.angle_to(d) * crew.surface.radius > NEAR_M or not keep_for_haulers(c, depot, float(_rest[key])):
 			continue
+		if not _a_hauler_can_fetch(d):
+			continue  # [g11] no Haul Bug of this base will ever come for it: it stays Lumi's
 		adopt(c)
 		seen.erase(key)
 		n += 1
@@ -231,6 +233,27 @@ func adopt(c: JunkCube) -> int:
 	_cubes[id] = c
 	_rest.erase(c.get_instance_id())
 	return id
+
+
+## [g11] True when some Haul Bug would fetch a bale lying at `d`: one of a base in whose reach it
+## lies (SphereCrew._find_haul's rule), on land joined to that base's scale. A Haul Bug anywhere
+## used to be enough: with two at home, every bale Lumi put down at a far base became the crew's
+## and lay there for good (108 at two far bases by bot minute 38 of a soak, 240 by minute 100),
+## and so did a bale pressed on a far shore of a lake.
+func _a_hauler_can_fetch(d: Vector3) -> bool:
+	var cell: int = crew.grid.cell_at(d)
+	var reach: float = crew.region_m() + 60.0
+	var tried: Dictionary = {}
+	for u: Dictionary in crew.units:
+		if str(u.get("role", "")) != "haul" or tried.has(int(u["hub"])):
+			continue
+		var hub: int = int(u["hub"])
+		tried[hub] = true
+		if crew.hubs.size() > 1 and crew.grid.distance_m(cell, hub) > reach:
+			continue
+		if crew.haul_land(hub).has(crew.land_cell(cell)):
+			return true
+	return false
 
 
 func _has_hauler() -> bool:

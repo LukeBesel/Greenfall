@@ -110,6 +110,22 @@ static func report(so: Node) -> String:
 	var cv: Variant = w.get_node_or_null("CellVerdure")
 	if cv is CellVerdure:
 		out.append("verdure %s" % str((cv as CellVerdure).stats))
+		# What stands on the green by kind (bushes and trees need a cell well inside the green,
+		# which a hex gets from its level: levels rise by themselves since planting was removed).
+		var used: Dictionary = {}
+		for k: Variant in (cv as CellVerdure).get("_kinds"):
+			var kd: Dictionary = k
+			var n: int = int(kd.get("top", 0)) - (kd.get("free", []) as Array).size()
+			if n > 0:
+				var group: String = str(kd.get("name", "")).get_slice("_", 0)
+				used[group] = int(used.get(group, 0)) + n
+		out.append("plants %s" % str(used))
+	var hl: Variant = w.get("hex_levels")
+	if hl is HexLevels:
+		var lv: Array[int] = []
+		for l: int in range(1, 6):
+			lv.append((hl as HexLevels).count_at_least(l))
+		out.append("hexes at level 1+..5+ %s, game %.0f s" % [str(lv), float(GameState.stats.get("time_played", 0.0))])
 	var fl: Variant = w.get_node_or_null("Flutter")
 	if fl is Flutter:
 		out.append("flutter %d" % (fl as Flutter).shown)
@@ -142,6 +158,8 @@ static func tour(so: Node) -> void:
 	var tree: SceneTree = so.get_tree()
 	var prefix: String = DevHooks.get_s("life-tour", "screenshots/life")
 	await DevHooks.wait_wall(DevHooks.get_f("life-tour-start", 6.0))  # [v7look] wall clock: game time crawls on software renders
+	if DevHooks.has("town-sweep"):  # [a2] a swept strip for the frames (tools/town/sweep_dev.gd)
+		TownSweepDev.run(so)
 	var k: int = 0
 	for stop: String in DevHooks.get_s("life-tour-stops", "0,0,0,0.5,4").split(";", false):
 		var a: PackedStringArray = stop.split(",")

@@ -29,6 +29,11 @@ func test_rigs_have_their_actions_and_no_shells() -> void:
 		for a: String in want[id]:
 			assert_true(r.anim.has_animation(a), "%s has action %s" % [id, a])
 		assert_true(r.shells.is_empty(), "%s has no fur shells" % id)
+		for mi: MeshInstance3D in r.meshes:  # every surface has one of the materials FaunaRig knows by name
+			for si: int in mi.mesh.get_surface_count():
+				var mat: Material = mi.mesh.surface_get_material(si)
+				var nm: String = mat.resource_name if mat else ""
+				assert_true(nm in ["Fur", "FurBaked", "Skin", "Eye", "Gloss"], "%s surface material '%s' is one FaunaRig paints" % [id, nm])
 		assert_true(r.skel.find_bone("head") >= 0, "%s has a head bone to look with" % id)
 
 

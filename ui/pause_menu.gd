@@ -53,7 +53,7 @@ func _ready() -> void:
 	var codex_btn: Button = _button(vb, tr("Codex"), func() -> void:
 		close_menu()
 		codex_requested.emit())
-	Settings.bind_text(codex_btn, func() -> String: return tr("Codex  [%s]") % Settings.glyph("open_codex"))  # [deck]
+	Settings.bind_text(codex_btn, func() -> String: return _tagged(tr("Codex  [%s]"), "open_codex"))  # [deck]
 	buttons.append(codex_btn)
 	# [v11film] Owner: "add rewatch option to cut scene for a little bit after it happens". Shown
 	# for the first half hour of play while Lumi is near the pod (Intro.rewatch_offered); after
@@ -68,6 +68,7 @@ func _ready() -> void:
 	var photo_btn: Button = _button(vb, tr("Photo mode  [%s]") % Settings.glyph("photo_mode"), func() -> void:  # [photo]
 		close_menu()
 		photo_requested.emit())
+	Settings.bind_text(photo_btn, func() -> String: return _tagged(tr("Photo mode  [%s]"), "photo_mode"))  # [g4pad]
 	photo_btn.name = "PhotoBtn"  # [camp3] hidden until Blink, the camera bot, is built
 	Settings.bind_text(photo_btn, func() -> String: return PromptGlyph.shortcut(tr("Photo mode  [%s]"), "photo_mode"))  # [prompts] no "[P]" on a pad
 	buttons.append(photo_btn)
@@ -77,6 +78,7 @@ func _ready() -> void:
 		var pk: Node = w.find_child("TunesPicker", true, false) if w else null
 		if pk:
 			pk.call_deferred("open"))
+	Settings.bind_text(radio_btn, func() -> String: return _tagged(tr("Radio  [%s]"), TunesPicker.ACTION))  # [g4pad]
 	radio_btn.name = "RadioBtn"  # hidden until the first CD is found
 	Settings.bind_text(radio_btn, func() -> String: return PromptGlyph.shortcut(tr("Radio  [%s]"), TunesPicker.ACTION))  # [prompts]
 	buttons.append(radio_btn)
@@ -106,6 +108,18 @@ func _ready() -> void:
 	keys_mc.add_child(KeyHints.new(KeyHints.Mode.PAUSE))
 	_center_keys = keys_mc
 	_root.add_child(keys_mc)
+	# [perf] The speed test's key (systems/perf_bench.gd): one quiet line in the corner.
+	var bench := Label.new()
+	bench.name = "SpeedTestHint"
+	bench.text = tr("F9: speed test")
+	bench.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	bench.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	bench.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	bench.position -= Vector2(16, 6)
+	bench.add_theme_font_size_override("font_size", 13)
+	bench.modulate = Color(1, 1, 1, 0.55)
+	bench.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(bench)
 	_settings = SettingsPanel.new()
 	_settings.dim_background = false
 	_settings.closed.connect(func() -> void:
@@ -114,6 +128,15 @@ func _ready() -> void:
 		_settings_btn.grab_focus())
 	_root.add_child(_settings)
 	_root.visible = false
+
+
+## [g4pad] "Photo mode  [P]": the key in brackets is a keyboard shortcut. On a controller the
+## menu itself is the way in, so the name stands alone (it showed "[P]", "[N]" and "[Share]" to a
+## pad player: keys he does not have).
+static func _tagged(text: String, action: String) -> String:
+	if Settings.last_input_pad:
+		return text.substr(0, text.find("[")).strip_edges() if "[" in text else text
+	return text % Settings.glyph(action)
 
 
 ## Up and down move between the buttons that are shown (some come and go: Photo mode, Keepsakes,

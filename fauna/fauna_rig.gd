@@ -178,16 +178,6 @@ static func _material(nm: String) -> Material:
 			var e := ShaderMaterial.new()
 			e.shader = preload("res://art/shaders/fauna_eye.gdshader")
 			m = e
-		"Whisker":
-			var w := StandardMaterial3D.new()
-			w.albedo_color = Color(0.97, 0.96, 0.93)
-			w.roughness = 0.4
-			m = w
-		"Mouth":
-			var mo := StandardMaterial3D.new()
-			mo.albedo_color = Color(0.22, 0.11, 0.1)
-			mo.roughness = 0.5
-			m = mo
 		"Skin":
 			var k := StandardMaterial3D.new()
 			k.vertex_color_use_as_albedo = true
@@ -198,7 +188,9 @@ static func _material(nm: String) -> Material:
 			m = k
 		_:
 			var n := StandardMaterial3D.new()
-			n.albedo_color = Color(0.83, 0.5, 0.5) if nm == "Nose" else Color(0.5, 0.5, 0.5)
+			# [a6] The rebuilt animals paint nose and mouth into the skin's vertex colours and have
+			# no whisker cards (Fur / FurBaked, Skin, Eye, Gloss are all the materials there are).
+			n.albedo_color = Color(0.5, 0.5, 0.5)
 			n.roughness = 0.35
 			m = n
 	_mats[nm] = m
