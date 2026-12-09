@@ -1803,6 +1803,11 @@ msgid "Upgrades need a workbench. Head back to the base."
 msgstr "[Ûþĝŕàðéš ñééð à ŵôŕķbéñçĥ. Ĥéàð bàçķ ţô ţĥé bàšé. ~~~~~~~~~~~~~~]"
 
 #: scenes/slice_orbit.gd:1154 systems/camp/camp.gd:252
+#: scenes/slice_orbit.gd:1058
+msgid "Upgrades need a workbench. Head back to the base."
+msgstr "[Ûþĝŕàðéš ñééð à ŵôŕķbéñçĥ. Ĥéàð bàçķ ţô ţĥé bàšé. ~~~~~~~~~~~~~~]"
+
+#: scenes/slice_orbit.gd:1158 systems/camp/camp.gd:252
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "[Ŵôŕķbéñçĥ ƒîxéð! Þŕéšš %s àţ îţ ţô bûý ûþĝŕàðéš. ~~~~~~~~~~~~~~]"
 
@@ -2525,6 +2530,34 @@ msgstr "[ÇŔÀÐĻÉ ~]"
 #: story/tv_broadcast.gd:374
 msgid "WE'LL BE BACK"
 msgstr "[ŴÉ'ĻĻ BÉ BÀÇĶ ~~]"
+
+#: story/verdance_ending.gd:45
+msgid "Lumi. Put the scoop down a moment. Look up."
+msgstr "[Ļûmî. Þûţ ţĥé šçôôþ ðôŵñ à môméñţ. Ļôôķ ûþ. ~~~~~~~~~~~~]"
+
+#: story/verdance_ending.gd:46
+msgid "That is me, Lumi. The engines took a long time to mend."
+msgstr "[Ţĥàţ îš mé, Ļûmî. Ţĥé éñĝîñéš ţôôķ à ļôñĝ ţîmé ţô méñð. ~~~~~~~~~~~~~~~~]"
+
+#: story/verdance_ending.gd:47
+msgid "There is green down there now. Enough to come home to."
+msgstr "[Ţĥéŕé îš ĝŕééñ ðôŵñ ţĥéŕé ñôŵ. Éñôûĝĥ ţô çômé ĥômé ţô. ~~~~~~~~~~~~~~~~]"
+
+#: story/verdance_ending.gd:48
+msgid "For three hundred years nothing grew. Then you fell."
+msgstr "[Fôŕ ţĥŕéé ĥûñðŕéð ýéàŕš ñôţĥîñĝ ĝŕéŵ. Ţĥéñ ýôû ƒéļļ. ~~~~~~~~~~~~~~~]"
+
+#: story/verdance_ending.gd:49
+msgid "The Settlers are waking. They will see what you did."
+msgstr "[Ţĥé Šéţţļéŕš àŕé ŵàķîñĝ. Ţĥéý ŵîļļ šéé ŵĥàţ ýôû ðîð. ~~~~~~~~~~~~~~~]"
+
+#: story/verdance_ending.gd:50
+msgid "Welcome home, Lumi."
+msgstr "[Ŵéļçômé ĥômé, Ļûmî. ~~~~]"
+
+#: story/verdance_ending.gd:52
+msgid "The Cradle is home. Verdance is yours to keep cleaning for as long as you like."
+msgstr "[Ţĥé Çŕàðļé îš ĥômé. Véŕðàñçé îš ýôûŕš ţô ķééþ çļéàñîñĝ ƒôŕ àš ļôñĝ àš ýôû ļîķé. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: systems/achievements.gd:171
 msgid "%d achievements unlocked. See them in the Codex ({open_codex})."

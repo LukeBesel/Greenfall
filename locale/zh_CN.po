@@ -1800,6 +1800,11 @@ msgid "Upgrades need a workbench. Head back to the base."
 msgstr "升级需要工作台。回基地去吧。"
 
 #: scenes/slice_orbit.gd:1154 systems/camp/camp.gd:252
+#: scenes/slice_orbit.gd:1058
+msgid "Upgrades need a workbench. Head back to the base."
+msgstr "升级需要工作台。回基地去吧。"
+
+#: scenes/slice_orbit.gd:1158 systems/camp/camp.gd:252
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "工作台修好了！在它旁边按 %s 购买升级。"
 
@@ -2522,6 +2527,34 @@ msgstr "Cradle号"
 #: story/tv_broadcast.gd:374
 msgid "WE'LL BE BACK"
 msgstr "我们会回来的"
+
+#: story/verdance_ending.gd:45
+msgid "Lumi. Put the scoop down a moment. Look up."
+msgstr "Lumi，先把铲子放下。抬头看。"
+
+#: story/verdance_ending.gd:46
+msgid "That is me, Lumi. The engines took a long time to mend."
+msgstr "那是我，Lumi。修好引擎花了很久。"
+
+#: story/verdance_ending.gd:47
+msgid "There is green down there now. Enough to come home to."
+msgstr "下面现在有绿色了。足够让我们回家了。"
+
+#: story/verdance_ending.gd:48
+msgid "For three hundred years nothing grew. Then you fell."
+msgstr "三百年里，什么都没有生长。然后你掉了下去。"
+
+#: story/verdance_ending.gd:49
+msgid "The Settlers are waking. They will see what you did."
+msgstr "定居者们正在醒来。他们会看到你做的一切。"
+
+#: story/verdance_ending.gd:50
+msgid "Welcome home, Lumi."
+msgstr "欢迎回家，Lumi。"
+
+#: story/verdance_ending.gd:52
+msgid "The Cradle is home. Verdance is yours to keep cleaning for as long as you like."
+msgstr "Cradle号到家了。Verdance 交给你了，想清理多久都可以。"
 
 #: systems/achievements.gd:171
 msgid "%d achievements unlocked. See them in the Codex ({open_codex})."
@@ -17565,6 +17598,14 @@ msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了
 #~ msgstr[0] "你不在的时候，这里的机器人清理了 %d 个六角格，赚了 %s 个方块。"
 #~ msgid "HEX CLEAN!  +%s"
 #~ msgstr "六角格清理完毕！  +%s"
+#~ msgid "That light is me. The engines took a long time to mend."
+#~ msgstr "那道光就是我。修好引擎花了很久。"
+
+#~ msgid "Three hundred years I saw nothing grow. Then you fell with one tray of seedlings."
+#~ msgstr "三百年，我没见过一点东西生长。然后你带着一盘幼苗掉了下去。"
+
+#~ msgid "The Settlers are waking. The first thing they will see is what you did."
+#~ msgstr "定居者们正在醒来。他们第一眼看到的，就是你做的这一切。"
 
 #~ msgid "While you were away, your robots earned %s cubes."
 #~ msgstr "你不在的时候，机器人赚了 %s 个方块。"

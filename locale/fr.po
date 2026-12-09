@@ -1806,6 +1806,11 @@ msgid "Upgrades need a workbench. Head back to the base."
 msgstr "Les améliorations demandent un établi. Retourne à la base."
 
 #: scenes/slice_orbit.gd:1154 systems/camp/camp.gd:252
+#: scenes/slice_orbit.gd:1058
+msgid "Upgrades need a workbench. Head back to the base."
+msgstr "Les améliorations demandent un établi. Retourne à la base."
+
+#: scenes/slice_orbit.gd:1158 systems/camp/camp.gd:252
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Établi réparé ! Appuie sur %s devant lui pour acheter des améliorations."
 
@@ -2528,6 +2533,34 @@ msgstr "CRADLE"
 #: story/tv_broadcast.gd:374
 msgid "WE'LL BE BACK"
 msgstr "NOUS REVIENDRONS"
+
+#: story/verdance_ending.gd:45
+msgid "Lumi. Put the scoop down a moment. Look up."
+msgstr "Lumi. Pose la pelle un instant. Regarde en haut."
+
+#: story/verdance_ending.gd:46
+msgid "That is me, Lumi. The engines took a long time to mend."
+msgstr "C'est moi, Lumi. Réparer les moteurs a pris longtemps."
+
+#: story/verdance_ending.gd:47
+msgid "There is green down there now. Enough to come home to."
+msgstr "Il y a du vert en bas, maintenant. Assez pour rentrer à la maison."
+
+#: story/verdance_ending.gd:48
+msgid "For three hundred years nothing grew. Then you fell."
+msgstr "Pendant trois cents ans, rien n'a poussé. Puis tu es tombé."
+
+#: story/verdance_ending.gd:49
+msgid "The Settlers are waking. They will see what you did."
+msgstr "Les Colons se réveillent. Ils verront ce que tu as fait."
+
+#: story/verdance_ending.gd:50
+msgid "Welcome home, Lumi."
+msgstr "Bienvenue à la maison, Lumi."
+
+#: story/verdance_ending.gd:52
+msgid "The Cradle is home. Verdance is yours to keep cleaning for as long as you like."
+msgstr "Le Cradle est rentré. Continue de nettoyer Verdance aussi longtemps que tu veux."
 
 #: systems/achievements.gd:171
 msgid "%d achievements unlocked. See them in the Codex ({open_codex})."
@@ -17584,6 +17617,14 @@ msgstr "Un monde de rouille, vert. Les vieilles grues ont des fleurs à leurs pi
 #~ msgstr[1] "Pendant ton absence, tes robots ici ont nettoyé %d hexagones et gagné %s cubes."
 #~ msgid "HEX CLEAN!  +%s"
 #~ msgstr "HEXAGONE PROPRE !  +%s"
+#~ msgid "That light is me. The engines took a long time to mend."
+#~ msgstr "Cette lumière, c'est moi. Réparer les moteurs a pris longtemps."
+
+#~ msgid "Three hundred years I saw nothing grow. Then you fell with one tray of seedlings."
+#~ msgstr "Trois cents ans sans rien voir pousser. Puis tu es tombé, avec un seul plateau de jeunes pousses."
+
+#~ msgid "The Settlers are waking. The first thing they will see is what you did."
+#~ msgstr "Les Colons se réveillent. La première chose qu'ils verront, c'est ce que tu as fait."
 
 #~ msgid "While you were away, your robots earned %s cubes."
 #~ msgstr "Pendant ton absence, tes robots ont gagné %s cubes."
