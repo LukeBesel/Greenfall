@@ -1061,8 +1061,13 @@ static func _part_haul() -> void:
 	await tree.create_timer(0.5).timeout
 	c = _card()
 	_check(c[1].contains("Bot Bay"), "haul: then the card says Bot Bay (%s)" % str(c))
-	_check(_beam_on_bay(), "haul: the beam stands on the Bot Bay (%s)" % str(ob.waypoint_target()))
+	# [pacing] Short of the price, the beam points at junk to earn with; with it, at the Bot Bay.
+	_set_money(0.0, 0.0)
+	await tree.create_timer(1.2).timeout
+	_check(not _beam_on_bay(), "haul: short of the price, the beam is not on the Bot Bay (%s)" % str(ob.waypoint_target()))
 	_set_money(400.0, 40.0)
+	await tree.create_timer(1.2).timeout
+	_check(_beam_on_bay(), "haul: with the price, the beam stands on the Bot Bay (%s)" % str(ob.waypoint_target()))
 	ld = await _open_bay()
 	if ld == null:
 		return
@@ -1187,128 +1192,44 @@ static func _part_map() -> void:
 
 
 static func _part_shuttle() -> void:
+	# [journey] Owner, 8 Dec: after base 2, Lumi WALKS to Garden Row and builds the first rocket on its
+	# pad (tools/walk_journey.gd plays the walk, the wake and the build there). Home's side of it:
+	# nothing to build or fly here, the card points the way.
 	var os_: OrbitSites = OrbitSites.of(w)
-	# The state before: no rocket was ever built or flown, WREN has not asked for one.
-	# [v10pace] Base 2 comes right before the shuttle: step back to the map step so the shuttle
-	# step has not started yet (it is what sets shuttle_plans).
 	GameState.flags.erase("map_seen")
 	await _goto("map")
 	GameState.flags.erase("shuttle_plans")
 	await tree.create_timer(1.0).timeout
-	_check(not Hub.rocket_built() and not os_.rocket_unlocked() and not os_.rocket_spot.visible, "shuttle: no rocket stands on the pad before it is built")
-	_check(not HubBuilds.listed(w, "shuttle"), "shuttle: the Build tab does not list it before WREN asks")
+	_check(not Hub.rocket_built() and not os_.rocket_unlocked() and not os_.rocket_spot.visible, "shuttle: no rocket stands on the pad")
+	_check(not HubBuilds.listed(w, "shuttle"), "shuttle: the Build tab does not list it")
 	var spot: Node3D = w.get_node_or_null("BuildSpot_shuttle") as Node3D
-	_check(spot != null and not spot.visible, "shuttle: its spot is not marked yet")
-	_check(not ob.chain.slice(0, ob.chain.map(func(d: Dictionary) -> String: return str(d["id"])).find("shuttle")).any(func(d: Dictionary) -> bool: return str(d.get("key", "")) in ["hubs_seen", "hubs_woken"]),
-		"shuttle: no 'Fly to' or 'Wake' step stands before 'Build the shuttle'")
+	_check(spot == null or not spot.visible, "shuttle: no spot is marked on the home pad")
+	var ids: Array = ob.chain.map(func(d: Dictionary) -> String: return str(d["id"]))
+	_check(not ob.chain.slice(0, ids.find("shuttle")).any(func(d: Dictionary) -> bool: return str(d.get("key", "")) == "hubs_woken" and ids.find(str(d["id"])) < ids.find("hub_fly_2")),
+		"shuttle: no 'Wake' step stands before the walk to Garden Row")
 	GameState.flags["map_seen"] = true
-	var cost: Dictionary = YardBuilds.def("shuttle").get("cost", {})
-	_set_money(200.0, 10.0)
-	var stats0: Dictionary = GameState.stats.duplicate()  # [v10snd] what paid, if the count is off
-	_toasts.clear()
-	# [v9a] Every cube payment in these seconds, with the script line that made it (CI: the card
-	# read 1.42K two seconds after the walk set 200).
-	var pays: Array[String] = []
-	var last: Array[float] = [200.0]
-	var paid: Array[float] = [0.0]  # what the game paid since the 200 were set
-	var on_pay: Callable = func(id: String, v: BigNum) -> void:
-		if id != "cubes":
-			return
-		var dv: float = v.to_float() - last[0]
-		paid[0] += dv
-		if absf(dv) < 0.5:
-			last[0] = v.to_float()
-			return
-		var from: Array[String] = []
-		for f: Dictionary in get_stack():
-			var src: String = str(f.get("source", "")).get_file()
-			if src in ["GameState.gd", "walk_home.gd"] and from.is_empty():
-				continue
-			from.append("%s:%d" % [src, int(f.get("line", 0))])
-			if from.size() >= 4:
-				break
-		pays.append("%+.2f at frame %d from %s" % [v.to_float() - last[0], Engine.get_physics_frames(), " < ".join(from)])
-		last[0] = v.to_float()
-	EventBus.currency_changed.connect(on_pay)
-	if not await _goto("shuttle"):
+	if not await _goto("hub_fly_2"):
 		return
 	await tree.create_timer(1.0).timeout
 	var c: Array[String] = _card()
-	_check(c[0] == "Build the shuttle" and c[1].contains("Garden Row"), "shuttle: the card says Build the shuttle and why (%s)" % str(c))
-	_check(bool(GameState.flags.get("shuttle_plans", false)) and HubBuilds.listed(w, "shuttle"), "shuttle: the step lists the Shuttle in the Build tab")
-	_check(spot != null and is_instance_valid(spot) and spot.visible and spot.global_position.distance_to(os_.sm.pad_xf(0).origin) < 1.0, "shuttle: its spot on the launch pad is marked")
-	_check(ob.step_price() == cost, "shuttle: the card shows its price (%s)" % str(ob.step_price()))
+	_check(c[0] == "Walk to Garden Row" and c[1].contains("Garden Row"), "shuttle: the card says Walk to Garden Row and why (%s)" % str(c))
+	var pad9: Vector3 = os_.sm.pad_xf(ob.plan_site(2)).origin
+	var wt: Variant = ob.waypoint_target()
+	_check(wt is Vector3 and (wt as Vector3).distance_to(pad9) < 1.0, "shuttle: the beam stands on Garden Row's pad, not on the home pad")
+	_check(ob.step_price().is_empty(), "shuttle: the walk has no price (%s)" % str(ob.step_price()))
 	var pr: Array = ob.progress()
-	# [v9a] The 200 the walk set plus what the game paid since, as the card writes it. CI read
-	# "1.42K / 2K" here (1,421.75 cubes): the game pays while the card is read (a start-area hex a
-	# robot finishes pays 221.75 at once with its field notes, 25 more for its first level; a Lumi
-	# level pays 30 s of income up to 0.4% of all cubes earned). The old check wanted 200-400 and
-	# read "1.42K" as 1.42.
-	var price_c: float = float(cost.get("cubes", 0.0))
-	var want: String = "%s / %s" % [Currencies.have_text(200.0 + paid[0]), Settings.fmt(BigNum.from_float(price_c))]
-	_check(str(pr[1]) == want and 200.0 + paid[0] < price_c, "shuttle: the card counts the cubes saved toward it (%s; 200 set, %+.2f paid by the game since)" % [str(pr), paid[0]])
-	if true:  # [v9a] always: what pays in these seconds, on a passing run too
-		var diff: Dictionary = {}
-		for k: Variant in GameState.stats:
-			if (GameState.stats[k] is float or GameState.stats[k] is int) and float(GameState.stats[k]) != float(stats0.get(k, 0.0)):
-				diff[k] = float(GameState.stats[k]) - float(stats0.get(k, 0.0))
-		print("[walk-home] note: shuttle: cubes now %.0f; stats that moved since the 200 were set: %s; toasts: %s; payments: %s" % [GameState.get_currency("cubes").to_float(), str(diff), str(_toasts), str(pays)])
-	EventBus.currency_changed.disconnect(on_pay)
-	await _shot("shuttle_start")
-	await _reload("shuttle, saving up", func() -> Dictionary: return {"plans": GameState.flags.get("shuttle_plans", false), "built": Hub.rocket_built()})
-	os_ = OrbitSites.of(w)
-	var ld: ListDetail = await _open_bench()
-	if ld == null:
-		return
-	_check(_tab() == "build" and str(ld.get("_sel")) == "shuttle", "shuttle: the bench opens on the Shuttle in the Build tab (%s / %s)" % [_tab(), str(ld.get("_sel"))])
-	await _click(_price_tag(ld, "shuttle"))
-	_check(not Hub.rocket_built(), "shuttle: a click while short builds nothing")
-	_set_money(float(cost.get("cubes", 0.0)), float(cost.get("parts", 0.0)))
-	var stats_b: Dictionary = GameState.stats.duplicate()
-	await tree.create_timer(0.4).timeout
-	await _shot("shuttle_bench")
-	for k: int in 3:
-		await _click(_price_tag(ld, "shuttle"))
-		if Hub.rocket_built():
-			break
-		await tree.create_timer(0.5).timeout
-	_check(Hub.rocket_built(), "shuttle: clicking its price tag builds it")
-	# [v9a] The game took the price, and what is left is what it paid since (robots, field notes, a
-	# hex: a run read 1,322 left right after the click, earned in that second).
-	var left_c: float = GameState.get_currency("cubes").to_float()
-	_check(absf(-_since_set_sum[0] - float(cost.get("cubes", 0.0))) < 1.0 and absf(left_c - _since_set_sum[1]) < 1.0,
-		"shuttle: the price is paid (%.2f taken, %.2f left, %.2f earned since; every change since the walk set the price: %s)" % [-_since_set_sum[0], left_c, _since_set_sum[1], str(_since_set)])
-	await tree.create_timer(1.5).timeout
-	_check(not _up().is_open, "shuttle: the workbench closes by itself so the build is seen")
-	_check(ShuttleBuild.building, "shuttle: it is being put together on the pad")
-	var pad: Vector3 = os_.sm.pad_xf(0).origin
-	_stand(so.globe.terrain.ground((pad + _north(pad) * -5.0).normalized()), pad)
-	await _frames(4)
-	_check(not ("ocket" in str(w.call("interact_prompt", p))), "shuttle: no way to fly while it is still being built (%s)" % str(w.call("interact_prompt", p)))
-	await _shot("shuttle_building")
-	for k: int in 80:
-		if not ShuttleBuild.building:
-			break
-		await tree.create_timer(0.25).timeout
-	_check(not ShuttleBuild.building and os_.rocket_spot.visible and os_.hop.parked() != null and os_.hop.parked().visible, "shuttle: it stands finished on the pad")
-	_check(w.get_node_or_null("BuildSpot_shuttle") == null, "shuttle: the spot's marks are gone")
-	_check(_said("Shuttle"), "shuttle: a line says it is built (%s)" % str(_toasts))
-	await tree.create_timer(0.6).timeout
-	_check("ocket" in str(w.call("interact_prompt", p)), "shuttle: now E at the rocket answers (%s)" % str(w.call("interact_prompt", p)))
-	await _shot("shuttle_built")
-	var moved: bool = await _wait_step_not("shuttle", 4.0)
-	_check(moved and _step_id() == "hub_fly_2", "shuttle done: only now the card says to fly (%s)" % _step_id())
-	# [v9a] CI and two of three runs here: 1.3K-2.7K cubes in the seconds after the build, none of it
-	# one payment of 300 or more. Each change since the walk set the price, with its payer.
-	var moved_b: Dictionary = {}
-	for k: Variant in GameState.stats:
-		if (GameState.stats[k] is float or GameState.stats[k] is int) and float(GameState.stats[k]) != float(stats_b.get(k, 0.0)):
-			moved_b[k] = float(GameState.stats[k]) - float(stats_b.get(k, 0.0))
-	print("[walk-home] note: shuttle built: cubes %.2f; every change since the price was set: %s; stats moved: %s" % [GameState.get_currency("cubes").to_float(), str(_since_set), str(moved_b)])
-	await _reload("shuttle just built", func() -> Dictionary: return {"built": Hub.rocket_built()})
+	_check(str(pr[1]).ends_with("km"), "shuttle: the card counts the way (%s)" % str(pr))
+	GameState.flags["shuttle_plans"] = true  # even once the rocket is asked for, home does not build it
+	await tree.create_timer(1.0).timeout
+	spot = w.get_node_or_null("BuildSpot_shuttle") as Node3D
+	_check(not HubBuilds.listed(w, "shuttle") and (spot == null or not spot.visible), "shuttle: home never offers the rocket (it is built at Garden Row)")
+	GameState.flags.erase("shuttle_plans")
+	await _shot("walk_start")
+	await _reload("walk to Garden Row", func() -> Dictionary: return {"step": _step_id(), "built": Hub.rocket_built()})
 	os_ = OrbitSites.of(w)
 	await tree.create_timer(1.0).timeout
-	_check(os_.rocket_spot.visible, "shuttle: it still stands after a reload")
+	wt = ob.waypoint_target()
+	_check(_step_id() == "hub_fly_2" and wt is Vector3 and (wt as Vector3).distance_to(os_.sm.pad_xf(ob.plan_site(2)).origin) < 1.0, "shuttle: after a reload the card and the beam still point to Garden Row (%s)" % _step_id())
 
 
 # --- tower2 ----------------------------------------------------------------------------------------

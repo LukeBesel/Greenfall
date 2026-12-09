@@ -464,8 +464,8 @@ msgid "Requires hub level %d or research: %s."
 msgstr "需要基地等级 %d 或研究：%s。"
 
 #: automation/telescope.gd:112 automation/trash_bin.gd:87 robots/fabricator/bot_fabricator.gd:96
-#: systems/camp/camp.gd:443 systems/camp/hub_builds.gd:73 systems/camp/hub_builds.gd:147
-#: systems/camp/hub_builds.gd:157 systems/camp/hub_builds.gd:185 systems/camp/yard_builds.gd:98
+#: systems/camp/camp.gd:443 systems/camp/hub_builds.gd:73 systems/camp/hub_builds.gd:149
+#: systems/camp/hub_builds.gd:159 systems/camp/hub_builds.gd:187 systems/camp/yard_builds.gd:98
 #: ui/telescope_panel.gd:41
 msgid "Not enough materials."
 msgstr "材料不足。"
@@ -642,7 +642,7 @@ msgstr "一起绽放"
 msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  生命"
 
-#: planet/orbit_layers.gd:182 planet/sites/orbit_sites.gd:266 robots/sphere/command_overlay.gd:195
+#: planet/orbit_layers.gd:182 planet/sites/orbit_sites.gd:268 robots/sphere/command_overlay.gd:195
 msgid "Base %d"
 msgstr "基地 %d"
 
@@ -654,31 +654,39 @@ msgstr "按  {open_globe}  看看星球有多少已经干净"
 msgid "Your robot cleaned a hex! It counts: %d / %d"
 msgstr "你的机器人清理了一个六边形！也算数：%d / %d"
 
-#: planet/sites/far_yard.gd:93 data/workbench.json:tiers[0].name
+#: planet/sites/far_yard.gd:100 data/workbench.json:tiers[0].name
 msgid "Workbench"
 msgstr "工作台"
 
-#: planet/sites/far_yard.gd:95 data/camp.json:builds.locker.name
+#: planet/sites/far_yard.gd:102 data/camp.json:builds.locker.name
 msgid "Locker"
 msgstr "储物柜"
 
-#: planet/sites/far_yard.gd:97 data/camp.json:builds.bot_bay.name data/workbench.json:tiers[1].name
+#: planet/sites/far_yard.gd:104 data/camp.json:builds.bot_bay.name data/workbench.json:tiers[1].name
 msgid "Bot Bay"
 msgstr "机器人舱"
 
-#: planet/sites/far_yard.gd:279 systems/camp/locker_cabinet.gd:45 tools/ui_audit_run.gd:223
+#: planet/sites/far_yard.gd:276
+msgid "E   Build the rocket here  (%s)"
+msgstr "E   在这里建造火箭（%s）"
+
+#: planet/sites/far_yard.gd:289
+msgid "The rocket needs %s."
+msgstr "火箭需要 %s。"
+
+#: planet/sites/far_yard.gd:340 systems/camp/locker_cabinet.gd:45 tools/ui_audit_run.gd:223
 msgid "E   open locker"
 msgstr "E   打开储物柜"
 
-#: planet/sites/far_yard.gd:281
+#: planet/sites/far_yard.gd:342
 msgid "E   Build here: %s  (%s)"
 msgstr "E   在这里建造：%s  (%s)"
 
-#: planet/sites/far_yard.gd:302
+#: planet/sites/far_yard.gd:363
 msgid "Building it needs %s."
 msgstr "建造它需要 %s。"
 
-#: planet/sites/far_yard.gd:315
+#: planet/sites/far_yard.gd:376
 msgid "Built: %s. It is this base's own."
 msgstr "建好了：%s。它属于这座基地。"
 
@@ -835,31 +843,31 @@ msgstr "%d 个基地都立起来了。到火箭那里造推进器吧。"
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
-#: planet/sites/orbit_sites.gd:142
+#: planet/sites/orbit_sites.gd:144
 msgid "The rocket is in flight."
 msgstr "火箭正在飞行。"
 
-#: planet/sites/orbit_sites.gd:167
+#: planet/sites/orbit_sites.gd:169
 msgid "Bases restored: %d of %d"
 msgstr "已修复基地：%d / %d"
 
-#: planet/sites/orbit_sites.gd:205
+#: planet/sites/orbit_sites.gd:207
 msgid "E   Rocket: choose a destination"
 msgstr "E   火箭：选择目的地"
 
-#: planet/sites/orbit_sites.gd:245
+#: planet/sites/orbit_sites.gd:247
 msgid "HOME"
 msgstr "家"
 
-#: planet/sites/orbit_sites.gd:245
+#: planet/sites/orbit_sites.gd:247
 msgid "NEXT STOP"
 msgstr "下一站"
 
-#: planet/sites/orbit_sites.gd:247
+#: planet/sites/orbit_sites.gd:249
 msgid "Upgrade the rocket first"
 msgstr "先升级火箭"
 
-#: planet/sites/orbit_sites.gd:265
+#: planet/sites/orbit_sites.gd:267
 msgid "%s site"
 msgstr "%s地点"
 
@@ -1583,19 +1591,19 @@ msgstr "走到发射台上的火箭旁，按 [%s] 选择要飞去的地方。"
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "能量电池充能中：%s。火箭升级能让它们充得更快。"
 
-#: scenes/slice_orbit.gd:424
+#: scenes/slice_orbit.gd:425
 msgid "HEX CLEAN!  +%s"
 msgstr "六角格清理完毕！  +%s"
 
-#: scenes/slice_orbit.gd:440
+#: scenes/slice_orbit.gd:441
 msgid "Milestone: %d hexes clean!"
 msgstr "里程碑：%d 个六角格已清理！"
 
-#: scenes/slice_orbit.gd:518 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:565
+#: scenes/slice_orbit.gd:519 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:565
 msgid "E   Fix the workbench"
 msgstr "E   修理工作台"
 
-#: scenes/slice_orbit.gd:518 systems/camp/camp.gd:205
+#: scenes/slice_orbit.gd:519 systems/camp/camp.gd:205
 msgid "E   Open the workbench"
 msgstr "E   打开工作台"
 
@@ -2087,73 +2095,89 @@ msgstr "我的引擎坏了。我没法去追你。"
 msgid "Lumi— I will find you— I will find—"
 msgstr "Lumi—我会找到你—我会找—"
 
-#: story/objectives.gd:282
+#: story/objectives.gd:305
 msgid "Reward: %s"
 msgstr "奖励：%s"
 
-#: story/objectives.gd:521
+#: story/objectives.gd:551
 msgid "Objective complete  ·  %s"
 msgstr "目标完成  ·  %s"
 
-#: story/objectives.gd:548
+#: story/objectives.gd:578
 msgid "Goal complete  ·  %s"
 msgstr "目标完成  ·  %s"
 
-#: story/objectives.gd:1050
+#: story/objectives.gd:1083
 msgid "Baler in! Fill your chest, then press [%s] for a bale."
 msgstr "打包机装好了！装满箱子，然后按 [%s] 打包。"
 
-#: story/objectives.gd:1072 story/objectives.gd:1308 tools/walk_opening.gd:1040
+#: story/objectives.gd:1105 story/objectives.gd:1343 tools/walk_opening.gd:1040
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "你的胸舱满了。按 [%s] 压一个捆包。"
 
-#: story/objectives.gd:1088
+#: story/objectives.gd:1121
 msgid "Your detector's found a robot part buried nearby. Follow the BURIED PART reading; it beeps once you're right on top of it."
 msgstr "你的探测器发现附近埋着一个机器人零件。跟着“埋藏零件”的读数走；走到正上方时它会哔哔响。"
 
-#: story/objectives.gd:1090
+#: story/objectives.gd:1123
 msgid "A part is buried nearby! Walk toward it until it beeps, then dig it up."
 msgstr "附近埋着一个零件！朝它走，听到哔哔声就把它挖出来。"
 
-#: story/objectives.gd:1309
+#: story/objectives.gd:1344
 msgid "Your chest is full. Bring it to the bin."
 msgstr "你的胸舱满了。带到垃圾桶去。"
 
-#: story/objectives.gd:1326 story/objectives.gd:1350
+#: story/objectives.gd:1361 story/objectives.gd:1393
 msgid "Too heavy. Upgrade Lift at the bench."
 msgstr "太重了。去工作台升级举升力。"
 
-#: story/objectives.gd:1337
+#: story/objectives.gd:1372
+msgid "Your chest is full. %s has a bin too."
+msgstr "你的储物舱满了。%s 也有垃圾箱。"
+
+#: story/objectives.gd:1376
+msgid "Carry your bale on to %s. It has a scale."
+msgstr "把草捆带到 %s。那里有秤。"
+
+#: story/objectives.gd:1380
 msgid "Your chest is full. Follow the beam to this base's bin."
 msgstr "你的储物舱满了。跟着光束去这个基地的垃圾桶。"
 
-#: story/objectives.gd:1337
+#: story/objectives.gd:1380
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "你的胸舱满了。回家吧：垃圾桶就在高高的烟柱下面。"
 
-#: story/objectives.gd:1343 tools/walk_travel.gd:360
+#: story/objectives.gd:1386 tools/walk_travel.gd:360
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "把垃圾块搬到这个基地垃圾桶旁的秤上。"
 
-#: story/objectives.gd:1344
+#: story/objectives.gd:1387
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "把捆包搬回家：秤就在高高的烟柱下面。"
 
-#: story/objectives.gd:1344
+#: story/objectives.gd:1387
 msgid "Carry your bale to the scale by the bin."
 msgstr "把捆包搬到垃圾桶旁边的秤上。"
 
-#: story/objectives.gd:1360
+#: story/objectives.gd:1403
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "火箭停在发射台上。目的地列表的第一项就是家。"
 
-#: story/objectives.gd:1361
+#: story/objectives.gd:1404
 msgid "Head home: follow the beam to the tall smoke."
 msgstr "回家吧：跟着光柱走到高高的烟柱那里。"
 
-#: story/objectives.gd:1372
+#: story/objectives.gd:1415
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "这里没有东西可捡。走到垃圾更多的地方去。"
+
+#: story/objectives.gd:1493 ui/rocket_picker.gd:153
+msgid "%.1f km"
+msgstr "%.1f 公里"
+
+#: story/objectives.gd:1494
+msgid "%d m"
+msgstr "%d 米"
 
 #: story/planet_steps.gd:57
 msgid "Wake base %d of %d"
@@ -3145,27 +3169,27 @@ msgstr "E   %s（%d 级）：升级为 %s，需要 %s"
 msgid "Trash bin upgraded: %s. Bales sell for %d%% here."
 msgstr "垃圾桶已升级：%s。捆包在这里按 %d%% 出售。"
 
-#: systems/camp/hub_builds.gd:140
+#: systems/camp/hub_builds.gd:142
 msgid "Trash bin, level %d of %d"
 msgstr "垃圾桶，%d / %d级"
 
-#: systems/camp/hub_builds.gd:145
+#: systems/camp/hub_builds.gd:147
 msgid "WREN can only reach you through the relay. Each tier makes her clearer."
 msgstr "WREN 只能通过中继联系你。每升一级她的声音更清晰。"
 
-#: systems/camp/hub_builds.gd:149
+#: systems/camp/hub_builds.gd:151
 msgid "Tier %d of %d"
 msgstr "等级 %d / %d"
 
-#: systems/camp/hub_builds.gd:158
+#: systems/camp/hub_builds.gd:160
 msgid "%d of %d built"
 msgstr "已建 %d / %d"
 
-#: systems/camp/hub_builds.gd:174
+#: systems/camp/hub_builds.gd:176
 msgid "Museum"
 msgstr "博物馆"
 
-#: systems/camp/hub_builds.gd:175
+#: systems/camp/hub_builds.gd:177
 msgid "A hall with a plinth for everything Lumi found, for whoever comes next."
 msgstr "一座大厅，为卢米找到的每件东西都设了展台，留给后来的人。"
 
@@ -6007,10 +6031,6 @@ msgstr "{ui_cancel}  关闭"
 #: ui/rocket_picker.gd:136
 msgid "No other hubs found yet."
 msgstr "还没有发现其他基地。"
-
-#: ui/rocket_picker.gd:153
-msgid "%.1f km"
-msgstr "%.1f 公里"
 
 #: ui/rocket_picker.gd:170
 msgid "Fly"
@@ -11223,8 +11243,8 @@ msgstr "将基地升到 4 级"
 msgid "Base to level 4"
 msgstr "基地升到 4 级"
 
-#: data/goals.json:goals[hub_fly_5].text data/goals.json:goals[hub_fly_6].text data/objectives.json:objectives[hub_fly_2].text
-#: data/objectives.json:objectives[hub_fly_3].text data/objectives.json:objectives[hub_fly_4].text
+#: data/goals.json:goals[hub_fly_5].text data/goals.json:goals[hub_fly_6].text data/objectives.json:objectives[hub_fly_3].text
+#: data/objectives.json:objectives[hub_fly_4].text
 msgid "Fly to the next base"
 msgstr "飞往下一座基地"
 
@@ -12477,29 +12497,41 @@ msgstr "工作台，升级页签。基地越大，能供电的机器人就越多
 msgid "A bigger base makes more power, and power runs robots. Rebuild it at the workbench."
 msgstr "基地越大，电就越多，机器人靠电干活。去工作台把它重建起来吧。"
 
-#: data/objectives.json:objectives[shuttle].text
-msgid "Build the shuttle"
-msgstr "建造穿梭机"
+#: data/objectives.json:objectives[hub_fly_2].text data/objectives.json:objectives[hub_fly_2].short
+msgid "Walk to Garden Row"
+msgstr "步行前往花园街"
 
-#: data/objectives.json:objectives[shuttle].desc
-msgid "Workbench, Build tab. Garden Row has the seeds we need."
-msgstr "工作台，建造页签。花园街有我们需要的种子。"
-
-#: data/objectives.json:objectives[shuttle].lines
+#: data/objectives.json:objectives[hub_fly_2].lines
 msgid "Lumi, the seed tin is almost empty. Without seeds, Verdance can't turn green."
 msgstr "Lumi，种子罐快空了。没有种子，Verdance 就绿不起来。"
 
-#: data/objectives.json:objectives[shuttle].lines
-msgid "I found another old base, far away: Garden Row. It kept a big seed store."
-msgstr "我在很远的地方找到了另一座旧基地：花园街。那里存着一大批种子。"
+#: data/objectives.json:objectives[hub_fly_2].lines
+msgid "There's an old base on the coast, Garden Row. It kept a big seed store."
+msgstr "海岸边有一座旧基地，叫花园街。那里存着很多种子。"
 
-#: data/objectives.json:objectives[shuttle].lines
-msgid "Too far to walk. Your robots keep cleaning here. Build a shuttle on the pad and fly there."
-msgstr "走路太远了。你的机器人会留在这里继续清理。在发射台上造一架穿梭机，飞过去吧。"
+#: data/objectives.json:objectives[hub_fly_2].lines
+msgid "It's a long walk. Your robots will keep this base clean while you're gone."
+msgstr "路很远。你不在的时候，机器人会继续打扫这里。"
 
 #: data/objectives.json:objectives[hub_wake_2].text
 msgid "Wake base 2 of 6"
 msgstr "唤醒第 2 座基地(共 6 座)"
+
+#: data/objectives.json:objectives[shuttle].text
+msgid "Build the rocket"
+msgstr "建造火箭"
+
+#: data/objectives.json:objectives[shuttle].desc
+msgid "On Garden Row's launch pad. Then you can fly between bases."
+msgstr "在花园街的发射台上。之后就能在基地之间飞行了。"
+
+#: data/objectives.json:objectives[shuttle].lines
+msgid "Garden Row still has its launch pad. Build a rocket on it, Lumi."
+msgstr "花园街的发射台还在。在上面造一枚火箭吧，Lumi。"
+
+#: data/objectives.json:objectives[shuttle].lines
+msgid "With a rocket, every old base is a short flight away. Home too."
+msgstr "有了火箭，每座旧基地都只是一小段飞行。家也一样。"
 
 #: data/objectives.json:objectives[hub_wake_3].text
 msgid "Wake base 3 of 6"
@@ -16724,6 +16756,30 @@ msgstr "又一波种遍了星球。Cradle号每次都哼得更响一点。"
 msgid "Wave after wave. We're not finishing a job any more, {name}. We're tending a garden."
 msgstr "一波接一波。我们已经不是在完成一项工作了，{name}。我们是在照料一座花园。"
 
+#: data/wren_lines.json:walk_half
+msgid "...halfway... keep going..."
+msgstr "……一半了……继续……"
+
+#: data/wren_lines.json:walk_half
+msgid "Halfway, Lumi. The base is still working behind you."
+msgstr "走了一半了，Lumi。身后的基地还在工作。"
+
+#: data/wren_lines.json:walk_half
+msgid "Halfway. Your robots are still working back home."
+msgstr "走了一半了。你的机器人还在家里工作。"
+
+#: data/wren_lines.json:walk_sea
+msgid "...water ahead... the sea..."
+msgstr "……前面有水……是大海……"
+
+#: data/wren_lines.json:walk_sea
+msgid "That's the sea. Garden Row is on the shore."
+msgstr "那是大海。花园街就在海边。"
+
+#: data/wren_lines.json:walk_sea
+msgid "That's the sea, Lumi. Garden Row is right on the shore."
+msgstr "那是大海，Lumi。花园街就在岸边。"
+
 #: data/wren_lines.json:biome_arrival
 msgid "...new ground... unfamiliar..."
 msgstr "……新的土地……陌生……"
@@ -17447,6 +17503,18 @@ msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了
 
 #~ msgid "Not found yet: CDs turn up in the rubble on %s."
 #~ msgstr "尚未找到：这张CD藏在%s的瓦砾里。"
+
+#~ msgid "Build the shuttle"
+#~ msgstr "建造穿梭机"
+
+#~ msgid "Workbench, Build tab. Garden Row has the seeds we need."
+#~ msgstr "工作台，建造页签。花园街有我们需要的种子。"
+
+#~ msgid "I found another old base, far away: Garden Row. It kept a big seed store."
+#~ msgstr "我在很远的地方找到了另一座旧基地：花园街。那里存着一大批种子。"
+
+#~ msgid "Too far to walk. Your robots keep cleaning here. Build a shuttle on the pad and fly there."
+#~ msgstr "走路太远了。你的机器人会留在这里继续清理。在发射台上造一架穿梭机，飞过去吧。"
 
 #~ msgid "While you were away, your robots earned %s cubes."
 #~ msgstr "你不在的时候，机器人赚了 %s 个方块。"

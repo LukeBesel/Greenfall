@@ -1,0 +1,15 @@
+{
+  "_doc": "Each base's own character (planet/sites/base_character.gd). bases: hub id (data/planets.json verdance.hubs) -> builder (planet/sites/character/<builder>.gd, a BaseLook) and idea (what the base must read as, from the play camera and from the rocket). Target mood: /mnt/project-files/style/vibe_old_town.png (owner, 8 Dec): warm, lived-in, overgrown brick, wet ground, believable things with a use; calm, no glow clutter, no cyan.",
+  "bases": {
+    "landing_yard": {"builder": "landing_yard", "idea": "Home. An old brick town square round the landing yard: market awnings, planters, bunting, a clock post, ivy on the walls. No lake in the town (the water is a walk away)."},
+    "garden_row": {"builder": "garden_row", "idea": "The Settlers' gardens on the sea shore: allotment plots in rows, glasshouses, potting sheds, water butts, hedges and fruit trees (dead while broken, green when restored), a seed store, a boardwalk to the beach. The Windpump stands over the plots."},
+    "gantry_works": {"builder": "gantry_works", "idea": "A hull-plate works: a big rail-mounted gantry crane over a plate yard, stacked hull plates, a rail siding with flat wagons, a long fabrication shed with roof lights."},
+    "signal_heights": {"builder": "signal_heights", "idea": "Tall downtown with the sky full of antennas: rooftop dishes and masts, a cable run to the Signal Mast, an observatory-like star chart building with a dome."},
+    "fairground": {"builder": "fairground", "idea": "An old fair on the harbour: the Big Wheel, a carousel, stalls with striped awnings, bunting, a pier with lamp posts, ticket booth. Faded paint while broken, bright when restored."},
+    "stack_works": {"builder": "stack_works", "idea": "The fuel works: smokestacks, a pipe rack between tank farms, a cracking tower, catwalks; sooty while broken, clean steam (no smoke) when restored."},
+    "bus_depot": {"builder": "bus_depot", "idea": "A bus depot: a long sawtooth-roof garage with bays, rows of parked buses, a fuel island, a timetable board and shelters on the forecourt."},
+    "crane_court": {"builder": "crane_court", "idea": "A half-built quarter: tower cranes over unfinished concrete frames, scaffolding, site huts, stacked materials; finished glass when restored."},
+    "tank_hill": {"builder": "tank_hill", "idea": "Water towers and a reservoir: round tanks on legs, a covered reservoir with a pump house, pipes down the slope, terraced cottages."},
+    "lake_light": {"builder": "lake_light", "idea": "A quiet lakeside village: the Lighthouse, a jetty with moored boats, boathouses, a slipway, nets and buoys, cottages along a shore path."}
+  }
+}

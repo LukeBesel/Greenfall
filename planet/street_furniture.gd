@@ -476,6 +476,8 @@ func _lot_wrecks() -> void:
 		await BuildBudget.check("town:lot wrecks block")  # [v6qa]
 		var b: Dictionary = layout.blocks[key]
 		var r: Rect2 = b["rect"]
+		if bool(b.get("character", false)):
+			continue  # [bases] a lot a base opened for its own yard (BaseCharacter): no dumped wrecks
 		match int(b["type"]):
 			CityLayout.Block.PARKING:
 				# Two rows nose to nose along x, an aisle down the middle the other way.

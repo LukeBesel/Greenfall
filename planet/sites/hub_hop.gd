@@ -21,6 +21,11 @@ const CRUISE_ALT: float = 45.0
 const LEG_M: float = 260.0
 const LEG_S: float = 2.8
 const FADE_S: float = 0.6
+## The engines' run-up on the pad before the ship leaves it (s), and how the view sits for it.
+const SPOOL_S: float = 0.8
+const LAUNCH_PITCH: float = -0.13
+const LAUNCH_DIST: float = 9.5
+const CLIMB_DIST: float = 19.0
 const VEIL := Color(0.66, 0.8, 0.95)
 
 var ship: ShipModel
@@ -82,6 +87,10 @@ static func leg_s() -> float:
 	return cfg("leg_s", LEG_S)
 
 
+static func spool_s() -> float:
+	return cfg("spool_s", SPOOL_S)
+
+
 static func fade_s() -> float:
 	return cfg("fade_s", FADE_S)
 
@@ -92,7 +101,7 @@ static func cruise_alt() -> float:
 
 ## Seconds a hop is on screen (the build behind the veil comes on top).
 static func duration(_dist_m: float = 0.0) -> float:
-	return leg_s() * 2.0 + fade_s() * 2.0
+	return spool_s() + leg_s() * 2.0 + fade_s() * 2.0
 
 
 ## Altitude along a leg 0..1: out leg climbs to the cruise height, in leg descends from it.
@@ -125,12 +134,11 @@ func hop_with(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTerra
 	add_child(_focus)
 	var old_dist: float = cam.distance
 	var old_max: float = cam.max_distance
+	_focus.global_position = a.origin + dir_a * 2.0
 	cam.target = _focus
 	cam.max_distance = 40.0
-	cam.distance = 16.0
 	lumi.visible = false
 	lumi.process_mode = Node.PROCESS_MODE_DISABLED
-	Audio.play("whoosh", 0.7, -4.0)
 	# [v6hubs] No toast: the arrival shows the town's name. E / jump skips a leg (hint on screen).
 	_skipped = false
 	_show_skip_hint(true)
@@ -141,9 +149,11 @@ func hop_with(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTerra
 	var old_pitch: float = cam.pitch
 	var out_fwd: Vector3 = axis.cross(dir_a).normalized()
 	cam.reset_frame(out_fwd)
-	# Out leg: lift off and head toward the target.
+	# Out leg: the engines run up, then lift off and head toward the target.
 	_pad_basis = a.basis.orthonormalized()
-	await _leg(dir_a, axis, 0.0, leg_ang, true, terrain, lumi, a.origin)
+	await _spool(a, cam)
+	if not _skipped:
+		await _leg(dir_a, axis, 0.0, leg_ang, true, terrain, lumi, a.origin, cam)
 	await _fade(1.0)
 	# Behind the veil: carry Lumi to the far leg, settle the ground there, build the site.
 	var start_in: float = ang - leg_ang
@@ -174,7 +184,7 @@ func hop_with(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTerra
 		await _fade(0.0, false)
 		# In leg: approach low and land on the pad.
 		_pad_basis = b0.basis.orthonormalized()
-		await _leg(dir_a, axis, start_in, ang, false, terrain, lumi, b0.origin)
+		await _leg(dir_a, axis, start_in, ang, false, terrain, lumi, b0.origin, cam)
 		if _skipped:
 			await _fade(1.0)
 	_show_skip_hint(false)
@@ -219,9 +229,11 @@ func depart_with(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTe
 	var dir_a: Vector3 = a.origin.normalized()
 	var axis: Vector3 = SphereGrid.frame(dir_a).x
 	_board(a, lumi, cam)
-	Audio.play("whoosh", 0.6, -2.0)
 	_pad_basis = a.basis.orthonormalized()
-	await _leg(dir_a, axis, 0.0, cfg("leg_m", LEG_M) / terrain.R, true, terrain, lumi, a.origin)
+	await _spool(a, cam)
+	if not _skipped:
+		await _leg(dir_a, axis, 0.0, cfg("leg_m", LEG_M) / terrain.R, true, terrain, lumi, a.origin, cam)
+	_skipped = false
 	await _fade(1.0)
 	flying = false
 	return true
@@ -242,7 +254,7 @@ func arrive_with(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTe
 	_veil_now(1.0)
 	await _fade(0.0, true)
 	_pad_basis = b0.basis.orthonormalized()
-	await _leg(dir_a, axis, 0.0, -a0, false, terrain, lumi, b0.origin)
+	await _leg(dir_a, axis, 0.0, -a0, false, terrain, lumi, b0.origin, cam)
 	_step_off(sm, lumi, cam, terrain, to_i)
 	flying = false
 	hopped.emit(to_i)
@@ -256,6 +268,7 @@ func _board(at: Transform3D, lumi: Patch, cam: SphereCam) -> void:
 	_focus.name = "HopFocus"
 	add_child(_focus)
 	_saved_cam = [cam.distance, cam.max_distance]
+	_focus.global_position = at.origin + at.origin.normalized() * 2.0
 	cam.target = _focus
 	cam.max_distance = 40.0
 	cam.distance = 16.0
@@ -358,10 +371,19 @@ var nose_dot_min: float = 1.0
 
 ## One visible leg along the great circle from angle a0 to a1 (radians around `axis` from dir_a).
 ## The out leg ends in the air; the in leg ends on `land_at`.
-func _leg(dir_a: Vector3, axis: Vector3, a0: float, a1: float, outbound: bool, terrain: SphereTerrain, lumi: Node3D, land_at: Vector3) -> void:
+func _leg(dir_a: Vector3, axis: Vector3, a0: float, a1: float, outbound: bool, terrain: SphereTerrain, lumi: Node3D, land_at: Vector3, cam: SphereCam = null) -> void:
 	var t: float = 0.0
 	var prev: Vector3 = ship.global_position
 	var leg_t: float = leg_s()
+	var dist0: float = cam.distance if cam else 0.0
+	_lift0 = ship.lift if outbound else 0.0
+	_cues.clear()
+	if outbound:  # the ship leaves the pad: one burn for the whole leg, never retriggered
+		Audio.play("thud", 0.6, -7.0, 0.0, "hop")
+		Audio.play("roar", 1.0, -6.0, 0.03, "hop")
+		_feel(cam, 0.3, 0.25, 0.6, 0.9)
+	else:
+		Audio.play("roar", 0.85, -11.0, 0.03, "hop")
 	var skip_t: float = cfg("skip_after_s", SKIP_AFTER_S)
 	while t < leg_t:
 		if not can_process():  # the pause menu: the flight waits under it (it flew on and landed unseen)
@@ -392,6 +414,10 @@ func _leg(dir_a: Vector3, axis: Vector3, a0: float, a1: float, outbound: bool, t
 			nose_dot_min = minf(nose_dot_min, ship.global_basis.z.normalized().dot(fwd.normalized()))
 		ship.set_lift(smoothstep(0.0, 0.25, k) if outbound else 1.0 - smoothstep(0.7, 1.0, k))
 		_fly_look(pos, land_at, k, outbound)  # [art5] look only: gear, main engines, the ground effects
+		_cue("mains", outbound and k >= 0.24, "whoosh", 0.6, -8.0)
+		_cue("gear", k >= (0.12 if outbound else 0.44), "servo", 0.9, -13.0)
+		if cam and outbound:  # the view opens out as the ship climbs away from it
+			cam.distance = lerpf(dist0, maxf(dist0, CLIMB_DIST), smoothstep(0.05, 0.9, k))
 		_focus.global_position = pos + d * 2.0
 		lumi.global_position = pos
 		prev = pos
@@ -415,12 +441,10 @@ func _fly_look(pos: Vector3, pad: Vector3, k: float, outbound: bool) -> void:
 	ship.plume.power = smoothstep(0.22, 0.5, k) if outbound else 1.0 - smoothstep(0.3, 0.62, k)
 	# The lift engines carry the ship whenever it is slow: full from the first moment of a launch
 	# and until the feet are down on a landing, eased back while the main engines push it along.
-	ship.set_lift(smoothstep(0.0, 0.035, k) * (1.0 - 0.6 * smoothstep(0.35, 0.7, k)) if outbound else 0.4 + 0.6 * smoothstep(0.35, 0.62, k))
+	ship.set_lift(lerpf(_lift0, 1.0, smoothstep(0.0, 0.035, k)) * (1.0 - 0.6 * smoothstep(0.35, 0.7, k)) if outbound else 0.4 + 0.6 * smoothstep(0.35, 0.62, k))
 	ship.set_legs(1.0 - smoothstep(0.1, 0.32, k) if outbound else smoothstep(0.42, 0.7, k))
 	ship.set_airborne(alt > 0.04)
-	if fx == null:
-		fx = ShuttleFx.new()
-		add_child(fx)
+	_need_fx()
 	if not _marked and outbound:  # lift-off: a puff and a scorch where it stood
 		_marked = true
 		fx.tint(ShipStyle.glow_color())
@@ -428,9 +452,69 @@ func _fly_look(pos: Vector3, pad: Vector3, k: float, outbound: bool) -> void:
 	fx.fly(pos, pos - up * alt, up, alt + off * 0.25, ship.lift)
 
 
+func _need_fx() -> void:
+	if fx == null:
+		fx = ShuttleFx.new()
+		add_child(fx)
+
+
+## The moment before lift-off. The lift engines run up while the ship still stands on its gear:
+## the fans spin, the gear unloads, dust starts to move across the pad, and the view comes in
+## low and close so the ship has sky to climb into. Skipped like a leg (E / jump).
+func _spool(pad: Transform3D, cam: SphereCam) -> void:
+	var s: float = spool_s()
+	if s <= 0.0 or ship == null:
+		return
+	var up: Vector3 = pad.origin.normalized()
+	var skip_t: float = cfg("skip_after_s", SKIP_AFTER_S)
+	var pitch0: float = cam.pitch
+	var dist0: float = cam.distance
+	_need_fx()
+	fx.tint(ShipStyle.glow_color())
+	Audio.play("charge", 2.2 / (s + 0.3), -11.0, 0.0, "hop")  # the fans' whine, timed to peak at lift-off
+	var t: float = 0.0
+	while t < s:
+		t += get_process_delta_time()
+		if t > skip_t and _skip_hint != null and (Input.is_action_just_pressed("interact") or Input.is_action_just_pressed("jump") or Input.is_action_just_pressed("ui_accept") or DevHooks.has("hop-skip")):
+			_skipped = true
+			return
+		var k: float = clampf(t / s, 0.0, 1.0)
+		var e: float = k * k * (3.0 - 2.0 * k)
+		ship.set_lift(0.55 * k * k)
+		fx.fly(pad.origin, pad.origin, up, 0.0, ship.lift)
+		cam.pitch = lerpf(pitch0, maxf(pitch0, LAUNCH_PITCH), e)
+		cam.distance = lerpf(dist0, LAUNCH_DIST, e)
+		_focus.global_position = pad.origin + up * 2.0
+		await get_tree().process_frame
+	if shot_prefix != "":  # dev: the run-up's last frame (tools/shuttle_shots.gd)
+		await RenderingServer.frame_post_draw
+		DevHooks.save_viewport("%s_spool.png" % shot_prefix)
+
+
+## A sound that belongs to a moment of a leg: played the first frame `when` holds.
+func _cue(key: String, when: bool, sound: String, pitch: float, db: float) -> void:
+	if when and not _cues.has(key):
+		_cues[key] = true
+		Audio.play(sound, pitch, db, 0.03, "hop")
+
+
+## What the hands and the view feel: a little camera shake and a short rumble in the pad. Both
+## follow the Shake setting and are off with Reduced motion (as Lumi's own rumble, player/patch.gd).
+func _feel(cam: SphereCam, trauma: float, weak: float, strong: float, secs: float) -> void:
+	if cam:
+		cam.add_trauma(trauma)
+	var k: float = Settings.shake_intensity
+	if Settings.reduced_motion or k <= 0.0:
+		return
+	Input.start_joy_vibration(Settings.last_pad_device, clampf(weak * k, 0.0, 1.0), clampf(strong * k, 0.0, 1.0), secs)
+
+
 ## [art5] The ship is down on the pad at `xf`: the gear takes the weight, the engines stop, the pad is scorched.
 func _touch_down(xf: Transform3D) -> void:
 	_marked = false
+	Audio.play("hydraulic", 0.8, -11.0, 0.03, "hop")  # the gear taking the weight
+	Audio.play("steam", 0.7, -15.0, 0.03, "hop")      # hot engines venting as they stop
+	_feel(null, 0.0, 0.45, 0.25, 0.2)
 	ship.plume.power = 0.0
 	ship.set_legs(1.0)
 	ship.set_airborne(false, 0.9)
@@ -442,6 +526,8 @@ func _touch_down(xf: Transform3D) -> void:
 ## [art5] The ground effects of a flight (built on the first one, reused after).
 var fx: ShuttleFx
 var _marked: bool = false
+var _lift0: float = 0.0     # the lift engines' level as an out leg starts (the run-up's)
+var _cues: Dictionary = {}  # the leg's sounds already played
 
 
 ## Sky-blue veil over the screen (a = 0 clear, 1 covered).

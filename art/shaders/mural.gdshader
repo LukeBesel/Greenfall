@@ -15,13 +15,14 @@ uniform float seed = 0.0;
 uniform sampler2D wall_tex : source_color, filter_linear_mipmap, repeat_enable;
 uniform vec3 wall_tint : source_color = vec3(0.8, 0.77, 0.72);
 
-const vec3 TEAL = vec3(0.0, 0.6, 0.58);
-const vec3 CORAL = vec3(0.98, 0.38, 0.3);
-const vec3 MUSTARD = vec3(0.97, 0.72, 0.1);
-const vec3 COBALT = vec3(0.1, 0.25, 0.78);
-const vec3 PINK = vec3(0.96, 0.42, 0.66);
-const vec3 LEAF = vec3(0.2, 0.68, 0.28);
-const vec3 CREAM = vec3(0.97, 0.92, 0.8);
+// [a2] Old paint on the art direction's palette (docs/ART_DIRECTION.md 2, 9.1): were poster-bright.
+const vec3 TEAL = vec3(0.16, 0.27, 0.23);
+const vec3 CORAL = vec3(0.3, 0.1, 0.05);
+const vec3 MUSTARD = vec3(0.45, 0.31, 0.06);
+const vec3 COBALT = vec3(0.07, 0.11, 0.2);
+const vec3 PINK = vec3(0.32, 0.16, 0.15);
+const vec3 LEAF = vec3(0.11, 0.2, 0.05);
+const vec3 CREAM = vec3(0.5, 0.42, 0.28);
 const vec3 INK = vec3(0.05, 0.045, 0.06);
 
 float hash(vec2 p) {

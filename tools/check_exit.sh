@@ -277,6 +277,11 @@ job_planet_music() {
 	fi
 }
 
+job_walk_journey() {
+	# [journey] the walk to Garden Row with real keys, its wake, the first rocket built on its pad, the flight home
+	run walk_journey -- --fresh --orbit --no-intro --walk-journey --quit-after=1500 --save-dir=check_exit_journey_$$
+}
+
 job_quit15() {
 	run quit15 -- --fresh --quit-after=15
 }

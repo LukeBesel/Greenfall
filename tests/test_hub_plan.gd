@@ -197,6 +197,6 @@ func test_hop_timings_come_from_data() -> void:
 	var h: Dictionary = HubPlan.defaults("verdance").get("hop", {})
 	assert_false(h.is_empty(), "verdance has hub_defaults.hop")
 	assert_almost_eq(HubHop.leg_s(), float(h["leg_s"]), 0.001)
-	assert_almost_eq(HubHop.duration(), float(h["leg_s"]) * 2.0 + float(h["fade_s"]) * 2.0, 0.001)
+	assert_almost_eq(HubHop.duration(), float(h["spool_s"]) + float(h["leg_s"]) * 2.0 + float(h["fade_s"]) * 2.0, 0.001)
 	assert_lt(HubHop.duration(), 10.0)
 	assert_almost_eq(HubHop.leg_alt(1.0, true), float(h["cruise_alt_m"]), 0.01)
