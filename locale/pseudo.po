@@ -2216,8 +2216,8 @@ msgid "New CD: %s. Press %s to play it any time."
 msgstr "[Ñéŵ ÇÐ: %s. Þŕéšš %s ţô þļàý îţ àñý ţîmé. ~~~~~~~~~~~]"
 
 #: story/tutorial.gd:10
-msgid "Fix the Settlers' old workbench: press  {interact}"
-msgstr "[Fîx ţĥé Šéţţļéŕš' ôļð ŵôŕķbéñçĥ: þŕéšš  {interact} ~~~~~~~~~~~~~~~]"
+msgid "Fix the workbench  {interact}"
+msgstr "[Fîx ţĥé ŵôŕķbéñçĥ  {interact} ~~~~~~~]"
 
 #: story/tutorial.gd:11
 msgid "Pick up trash: hold  {scoop}"

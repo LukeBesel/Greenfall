@@ -2219,8 +2219,8 @@ msgid "New CD: %s. Press %s to play it any time."
 msgstr "Novo CD: %s. Aperte %s para ouvir quando quiser."
 
 #: story/tutorial.gd:10
-msgid "Fix the Settlers' old workbench: press  {interact}"
-msgstr "Conserte a velha bancada dos Colonos: aperte  {interact}"
+msgid "Fix the workbench  {interact}"
+msgstr "Conserte a bancada  {interact}"
 
 #: story/tutorial.gd:11
 msgid "Pick up trash: hold  {scoop}"
@@ -16902,6 +16902,9 @@ msgstr "Aquele pórtico sucateou a frota de mineração quando o dinheiro acabou
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Um mundo de ferrugem, verde. Os velhos guindastes têm flores aos pés. As contas estão fechadas, {name}. Nós as equilibramos."
+
+#~ msgid "Fix the Settlers' old workbench: press  {interact}"
+#~ msgstr "Conserte a velha bancada dos Colonos: aperte  {interact}"
 
 #~ msgid "Clean hexes round this base. Then wake its %s."
 #~ msgstr "Limpe hexágonos em volta desta base. Depois acorde o %s dela."
