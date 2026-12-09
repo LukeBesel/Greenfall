@@ -48,6 +48,7 @@ static func build(p_world: Node, p_prefab: SitePrefab, bench: Node3D) -> YardSit
 var _slots: Dictionary = {}  # anchor name -> Node3D
 var _night_t: float = 0.0
 var _bay: Node3D
+var _bay_fix_t: float = 0.0  # > 0 while the bay's lamp stutters on with the bench's lantern
 var _shack: Node3D
 var _bench: Node3D
 
@@ -84,6 +85,7 @@ func _build(bench: Node3D) -> void:
 	_shack = shack
 	_bench = bench
 	prefab.anchors_moved.connect(_on_anchors_moved)
+	YardArt.events.bench_lit.connect(_on_bench_lit)
 	shack.transform = (bench.transform if bench else prefab.anchor_local("bench")) * Transform3D(Basis(), Vector3(0, 0, 0.65))
 	for k: String in ["frame", "roof", "back", "side", "bulb"]:
 		var m := MeshInstance3D.new()
@@ -246,7 +248,21 @@ func _build(bench: Node3D) -> void:
 		get_tree().create_timer(2.0).timeout.connect(func() -> void: print(report()))
 
 
+## [art-bases] The workbench was just fixed: the bin bay's lamp comes on in the same beat as the bench's
+## lantern (the base comes alive: the reward for step 1).
+func _on_bench_lit(bench: Node3D) -> void:
+	if bench != _bench or _bay == null:
+		return
+	var post: Node = _bay.get_node_or_null("BayLamp")
+	if post == null or bool(post.get_meta("bay_on", false)):
+		return
+	post.set_meta("bay_on", true)
+	_bay_fix_t = YardArt.FIX_DARK_S + 1.0
+	YardArt.flicker_on(self, post, YardArt.FIX_DARK_S)
+
+
 func _process(delta: float) -> void:
+	_bay_fix_t = maxf(0.0, _bay_fix_t - delta)
 	_night_t -= delta
 	if _night_t <= 0.0:  # [art-bases] lamps and machine lights follow the sun (YardArt.drive_night_lights)
 		_night_t = 0.25
@@ -268,7 +284,8 @@ func _apply() -> void:
 		_roof_sign.visible = roofed
 		_bench_sign.visible = not roofed
 	OutpostPad.set_powered(get_tree() if is_inside_tree() else null, YardBuilds.built("generator"))  # [art4] deck-edge lights
-	YardSite.bay_power(_bay, YardBuilds.built("generator"))  # [art-bases] the bin bay's lamp runs off the generator too
+	if _bay_fix_t <= 0.0:  # [art-bases] the bin bay's lamp is lit from the moment the workbench is fixed
+		YardSite.bay_power(_bay, Camp.bench_ok())
 	var lamps: bool = YardBuilds.built("lamps")
 	for h: Node3D in _extra_lamps:
 		_show(h, lamps)
@@ -379,7 +396,7 @@ static func bin_bay(dep: Vector3, bin: Vector3) -> Node3D:
 	light.rotation_degrees = Vector3(-72, -135, 0)
 	post.add_child(light)
 	# [art-bases] Owner's rule: nothing works when you land. The bay's lamp is dark until this base has
-	# power (YardSite.bay_power: the start yard's generator, a far base's woken workbench).
+	# power (YardSite.bay_power: once the base's workbench is fixed or woken).
 	YardArt.set_powered(post, false)
 	YardArt.solid(post, Vector3(0.3, 2.0, 0.3), Vector3(0, 1.0, 0), "PostBody")
 	return bay

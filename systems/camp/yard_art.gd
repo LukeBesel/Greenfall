@@ -371,6 +371,19 @@ class Kit:
 ## ground at 46-56): a pool must read as WARM against cool, not as brighter white. Their numbers for
 ## a machine's lamp: colour #ffc98a, an omni of 1.2-1.8 at 4-6 m, attenuation 1.2. A lantern 3.5 m
 ## up a post needs about three times that to put the same light on the ground.
+## The beat of a base coming alive when its workbench is fixed (the sound track times its cue to it):
+## from the bench snapping upright, FIX_DARK_S of dark, then PowerFx.STUTTER (0.65 s: on 0.06, off
+## 0.12, dim 0.05, off 0.30, on 0.04, dim 0.08), steady light from 1.15 s.
+const FIX_DARK_S: float = 0.5
+static var events: YardLight = YardLight.new()
+
+
+class YardLight:
+	extends RefCounted
+	@warning_ignore("unused_signal")
+	signal bench_lit(bench: Node3D)
+
+
 const NIGHT_GROUP: StringName = &"yard_night_light"
 const POOL := Color(1.0, 0.79, 0.54)
 const LAMP_ENERGY: float = 5.0
@@ -946,7 +959,8 @@ static func bench_state(bench: Node3D, ok: bool, animate: bool) -> void:
 	set_wear(body, 0.15 if ok else 0.72)  # [art-bases] old-town furniture Lumi mended: "repaired" (used), not a new machine
 	set_powered(body, ok)
 	if ok and animate and body.is_inside_tree():  # the fix: the lantern stutters on (YardArt.flicker_on)
-		flicker_on(body, body.get_node_or_null("Lantern"), 0.5)
+		flicker_on(body, body.get_node_or_null("Lantern"), FIX_DARK_S)
+		events.bench_lit.emit(bench)  # the base comes alive on the same beat (YardSite: the bin bay's lamp)
 	if scraps:
 		scraps.visible = not ok
 	for pair: Array in [[upper, up_xf], [drawer, dr_xf]]:
