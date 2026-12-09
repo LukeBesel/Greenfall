@@ -177,7 +177,7 @@ class Pips extends Control:
 	var pip: float = 14.0
 	## [g7] One compact level readout for any ladder length: the level's number and a short bar.
 	var meter: bool = false
-	const METER_W: float = 32.0
+	const METER_W: float = 22.0
 
 	func _init(p_total: int = 3, p_bars: bool = false, p_col: Color = UITheme.GOLD) -> void:
 		bars = p_bars
