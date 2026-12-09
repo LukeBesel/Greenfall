@@ -110,3 +110,6 @@ Frames: `docs/qa/guide/steps_day_newart.jpg` (day, the checklist's first and las
   (`ui/edge_arrow.gd`, `Waypoint.EDGE_INSET`); at a far base that is not awake the card keeps the base's step line under the
   title ("Clean hexes round this base. Then wake its Windpump.") after other steps' reasons fold away
   (`ObjectiveCard.why_stays`). Tests in `tests/test_guide.gd`.
+- Step 1's card (A0's review 4): "Fix the Settlers' old workbench: press E" wrapped to three lines. Now the title "Fix the
+  workbench" and the key as an amber chip under it (`docs/qa/guide/step1_card_after.jpg`); the chip takes whatever glyph the
+  active device has (`ObjectiveCard.key_of`, `split_key`; `story/tutorial.gd` text "Fix the workbench  {interact}", six languages).

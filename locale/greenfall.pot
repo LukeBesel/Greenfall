@@ -2205,7 +2205,7 @@ msgid "New CD: %s. Press %s to play it any time."
 msgstr ""
 
 #: story/tutorial.gd:10
-msgid "Fix the Settlers' old workbench: press  {interact}"
+msgid "Fix the workbench  {interact}"
 msgstr ""
 
 #: story/tutorial.gd:11
