@@ -1,0 +1,143 @@
+{
+  "_doc": "[sky] Ochre's sky on the globe (SkyDirector._load_planet_sky). shader: sky uniforms (a key_clean value is the healed planet's, eased by clarity). light: tints for the sun, fill, fog and moon. weather: cloud_min/max(_clean), storm_chance, storm_amount. Ochre is the hot inner desert: dirty, a bleached pale sky over a tall ochre dust haze, hot white-gold light, dusty violet-brown nights and dust storms; healed, a deep clear teal-blue desert sky over a sand-pink horizon, fiery sunsets and the densest night sky of the five (dry air). planet/orbit/sky_ochre.gdshaderinc adds the dust band, heat shimmer, blown veils and the healed grade.",
+  "shader": {
+    "ochre_on": 1.0,
+    "zenith_day": [
+      0.44,
+      0.57,
+      0.75
+    ],
+    "zenith_clear": [
+      0.2,
+      0.42,
+      0.72
+    ],
+    "horizon_day": [
+      0.95,
+      0.7,
+      0.44
+    ],
+    "horizon_clear": [
+      0.62,
+      0.7,
+      0.82
+    ],
+    "haze_day": [
+      0.78,
+      0.56,
+      0.36
+    ],
+    "dust": [
+      0.86,
+      0.58,
+      0.34
+    ],
+    "zenith_night": [
+      0.036,
+      0.03,
+      0.062
+    ],
+    "zenith_night_clean": [
+      0.012,
+      0.016,
+      0.045
+    ],
+    "horizon_night": [
+      0.15,
+      0.1,
+      0.11
+    ],
+    "horizon_night_clean": [
+      0.09,
+      0.075,
+      0.14
+    ],
+    "ground_bounce": [
+      0.62,
+      0.42,
+      0.26
+    ],
+    "moon_color": [
+      0.95,
+      0.9,
+      0.86
+    ],
+    "ochre_teal": [
+      0.03,
+      0.33,
+      0.5
+    ],
+    "ochre_mid": [
+      0.2,
+      0.54,
+      0.68
+    ]
+  },
+  "light": {
+    "sun": [
+      1.0,
+      0.95,
+      0.84
+    ],
+    "sun_clean": [
+      1.0,
+      0.98,
+      0.93
+    ],
+    "ambient_day": [
+      1.06,
+      0.92,
+      0.78
+    ],
+    "ambient_day_clean": [
+      1.02,
+      0.96,
+      0.92
+    ],
+    "ambient_night": [
+      1.02,
+      0.86,
+      0.94
+    ],
+    "fog_day": [
+      1.02,
+      0.8,
+      0.6
+    ],
+    "fog_day_clean": [
+      1.08,
+      0.95,
+      0.88
+    ],
+    "fog_night": [
+      1.25,
+      0.85,
+      0.9
+    ],
+    "fog_mult": 1.25,
+    "fog_mult_clean": 0.6,
+    "exposure_day": 0.92,
+    "moon": [
+      1.05,
+      0.95,
+      0.88
+    ],
+    "sun_energy": 0.8
+  },
+  "weather": {
+    "cloud_min": 0.04,
+    "cloud_max": 0.35,
+    "cloud_min_clean": 0.05,
+    "cloud_max_clean": 0.45,
+    "storm_chance": 0.25,
+    "storm_amount": 0.5
+  },
+  "preview_ground": [
+    "sand_01",
+    [
+      0.74,
+      0.52,
+      0.36
+    ]
+  ]
+}

@@ -4,14 +4,14 @@ extends Node3D
 ## menus, cinematics or rocket flights) one small event starts somewhere near Patch, announced by
 ## a toast, a WREN line, the EventHUD banner + marker and a pin in Command view:
 ##   supply_drop       a crate parachutes onto junk; clear the junk around it to open it
-##   salvage_surge     a hex glows: Patch's bales get 3x value for junk scooped there (2 min)
 ##   rain_shower       rain keeps every plant watered (2 min), puddles shimmer
 ##   robot_hiccup      a helper robot freezes; walk over and press E to fix it
 ##   wildlife_visit    a rare animal visits a Sustained/Thriving hex; press E for a photo
 ##   rare_part_signal  a violet beam marks a buried part; dig it up for a bonus rare part
 ## Nothing is ever lost: an event that times out just ends. Rewards scale with progress (see
 ## progress_cubes) so they stay a spike, never a flood. Also owns the cleaning streak (Streak)
-## and the per-bale bonus (streak tier + surge share), applied by Patch when a bale is pressed.
+## and the per-bale streak bonus, applied by Patch when a bale is pressed. The Salvage Surge (a
+## glowing hex, 3x bales on a 2 min clock) was removed at the owner's word (8 Dec 2026).
 ## Persistent bits live in GameState.flags["events"]: {next_in, recent, done{id: n}}.
 
 signal event_started(id: String)
@@ -33,7 +33,6 @@ var _anim_t: float = 0.0
 var _sync_t: float = 0.0
 var _tick_t: float = 0.0
 var _bale_vol: float = 0.0
-var _bale_surge: float = 0.0
 var _dev_event_t: float = -1.0
 
 
@@ -103,7 +102,7 @@ static func eligible_ids(ctx: Dictionary) -> Dictionary:
 			ok = false
 		if str(req.get("flag", "")) != "" and not bool((ctx.get("flags", GameState.flags) as Dictionary).get(str(req["flag"]), false)):
 			ok = false  # [pace] needs an unlock (has_baler, has_signal_finder, ...: Pace.sync_flags)
-		if id in ["supply_drop", "salvage_surge"] and int(ctx.get("junk_hexes", 0)) <= 0:
+		if id == "supply_drop" and int(ctx.get("junk_hexes", 0)) <= 0:
 			ok = false
 		if id == "rare_part_signal" and int(ctx.get("parts_left", 0)) <= 0:
 			ok = false
@@ -235,7 +234,7 @@ func _process(delta: float) -> void:
 			st["next_in"] = float(sched().get("retry_s", 40))
 
 
-## [v8seed] True on a story step listed in schedule.quiet_steps (data/events.json): a Salvage Surge
+## [v8seed] True on a story step listed in schedule.quiet_steps (data/events.json): an event
 ## banner over "plant the first seed" is noise while the player learns a new tool.
 func _quiet_step() -> bool:
 	var ob: Objectives = world.get("objectives") as Objectives if world else null
@@ -313,7 +312,6 @@ func start(id: String, force: bool = false) -> bool:
 	var arg: String = ""
 	match id:
 		"supply_drop": ok = _start_supply(d, force)
-		"salvage_surge": ok = _start_surge(d, force)
 		"rain_shower": ok = _start_rain(d, force)
 		"robot_hiccup": ok = _start_hiccup(d, force)
 		"wildlife_visit": ok = _start_wildlife(d, force)
@@ -322,6 +320,10 @@ func start(id: String, force: bool = false) -> bool:
 		_clear_props()
 		active = {}
 		return false
+	# The running event itself is not saved (its props and timers live in the scene). Its start
+	# sets the wait for the next one, or a save made now would load with the countdown still at
+	# zero and start a new event the moment the game opens. _finish sets it again from the end.
+	persist_state()["next_in"] = next_delay(rng.randf(), sched())
 	if active.get("pos") is Vector3:
 		arg = compass_label((active["pos"] as Vector3) - world.patch.global_position)
 	if id == "robot_hiccup":
@@ -415,7 +417,6 @@ func _update_active(delta: float) -> void:
 	_tick_t += delta
 	match str(active["id"]):
 		"supply_drop": _update_supply()
-		"salvage_surge": _update_surge(delta)
 		"rain_shower": _update_rain(delta)
 		"robot_hiccup": _update_hiccup(delta)
 		"wildlife_visit": _update_wildlife(delta)
@@ -425,36 +426,23 @@ func _update_active(delta: float) -> void:
 # --- Patch hooks -------------------------------------------------------------------------------
 
 ## Patch is pulling in a piece (called before the field forgets it).
-func on_patch_take(pid: int, vol: float) -> void:
+func on_patch_take(_pid: int, vol: float) -> void:
 	_bale_vol += vol
 	var up: int = streak.add_scoop()
 	if up > 0:
 		_on_streak_up(up)
-	if active.is_empty():
-		return
-	match str(active["id"]):
-		"salvage_surge":
-			if world.field.piece_hex[pid] == int(active["hex"]):
-				_bale_surge += vol
-				active["took"] = int(active.get("took", 0)) + 1
-				if int(active["took"]) % 6 == 1:
-					Vfx.float_text(world.field.piece_pos[pid] + OrbitUp.up(world.field.piece_pos[pid]) * 1.0, "x3", Color(1.0, 0.82, 0.3), 0.5, 0.9)
 
 
-## Bale bonus: best streak tier while filling + the share of surge junk. Returns the new info.
+## Bale bonus: best streak tier while filling. Returns the new info.
 func apply_bale_bonus(info: Dictionary) -> Dictionary:
 	var sb: float = streak.take_bale_peak()
-	var surge_frac: float = clampf(_bale_surge / maxf(_bale_vol, 0.0001), 0.0, 1.0)
 	_bale_vol = 0.0
-	_bale_surge = 0.0
-	var m: float = float(def("salvage_surge").get("mult", 3.0))
-	var mult: float = (1.0 + sb) * (1.0 + (m - 1.0) * surge_frac)
+	var mult: float = 1.0 + sb
 	if mult <= 1.0001:
 		return info
 	var out: Dictionary = info.duplicate()
 	out["value"] = (info["value"] as BigNum).mul_f(mult)
 	out["streak_bonus"] = sb
-	out["surge_frac"] = surge_frac
 	return out
 
 
@@ -684,60 +672,6 @@ func _update_supply() -> void:
 		_finish(true, tr("Supply crate opened: %s") % got)
 	elif float(active["left"]) <= 0.0:
 		_finish(false, tr("The supply crate's beacon timed out and a drone hauled it back up. Another will come."))
-
-
-# --- Salvage surge -----------------------------------------------------------------------------
-
-func _start_surge(_d: Dictionary, force: bool) -> bool:
-	var hexes: Array[int] = _junk_hexes(30, 0.0, 40.0)
-	if hexes.is_empty() and force:
-		hexes = _junk_hexes(1, 0.0, 9999.0)
-	if hexes.is_empty():
-		return false
-	var h: int = hexes[rng.randi() % mini(3, hexes.size())]
-	var c: Vector3 = _gp(world.field.hex_center(h))
-	active["hex"] = h
-	active["pos"] = c
-	active["took"] = 0
-	var col: Color = active["color"]
-	var glow: Node3D = EventProps.hex_glow(world.field.hex_size, col, 1.8)
-	add_child(glow)
-	_keep(glow)
-	glow.global_position = c
-	_upright(glow)  # [orbB]
-	active["glow"] = glow
-	var beacon: Node3D = EventProps.beacon(col, 18.0, 0.5)
-	add_child(beacon)
-	_keep(beacon)
-	beacon.global_position = c
-	_upright(beacon)  # [orbB]
-	Vfx.ring(c + OrbitUp.up(c) * 0.2, world.field.hex_size, col, 1.2)
-	return true
-
-
-func _update_surge(_delta: float) -> void:
-	var h: int = int(active["hex"])
-	var glow: Node3D = active.get("glow")
-	if is_instance_valid(glow):
-		var mi: MeshInstance3D = glow.get_node("Glow")
-		var a: float = 0.75 + 0.25 * sin(_anim_t * 4.0)
-		if float(active["left"]) < 15.0:
-			a *= 0.5 + 0.5 * absf(sin(_anim_t * 9.0))  # flickers as it runs out
-		(mi.material_override as StandardMaterial3D).albedo_color.a = a
-	# Junk in the surge glints now and then.
-	if _tick_t > 0.35:
-		_tick_t = 0.0
-		var pids: PackedInt32Array = world.field.hex_pieces[h]
-		for k: int in (3 if not pids.is_empty() else 0):  # [v3qa] a globe cell out of the near ring has no pieces
-			var pid: int = pids[rng.randi() % pids.size()]
-			if world.field.piece_alive[pid] == 1:
-				Vfx.burst("sparkle", world.field.piece_pos[pid] + OrbitUp.up(world.field.piece_pos[pid]) * 0.2, Color(1.0, 0.85, 0.35), 0.25)
-	active["progress"] = tr("%d pieces grabbed at 3x") % int(active.get("took", 0))
-	if float(active["left"]) <= 0.0 or world.field.is_clean(h):
-		var took: int = int(active.get("took", 0))
-		if took >= 20:
-			_pay({"trinket_chance": float(def("salvage_surge").get("reward", {}).get("trinket_chance", 0.15))}, world.patch.global_position, "salvage_surge")
-		_finish(took > 0, (tr("The surge faded. You grabbed %d pieces at triple value; they pay out when you bale.") % took) if took > 0 else tr("The surge faded. Next time!"))
 
 
 # --- Rain shower -------------------------------------------------------------------------------

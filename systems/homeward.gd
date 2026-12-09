@@ -708,6 +708,13 @@ static func at_home_site(world: Node) -> bool:
 	return Frontiers.world_kind(world) == str(cfg().get("homeward_frontier", "cradle_returns"))
 
 
+## [qa] This release ends on Verdance (the next planet closed, data/homeward.json "closed"): the
+## Cradle's answer and the Seed Ark it opens talk of the other planets and the Mk V drive, so the
+## Verdance Bloom milestone that plays them waits (systems/bloom.gd; tests/test_bloom_closed_release.gd).
+static func finale_closed() -> bool:
+	return current_planet() == 0 and next_closed() and not answered() and not done()
+
+
 ## Bloom.play_finale hook: before the home launch the Cradle Returns finale becomes "The Cradle
 ## Answers" (story/cradle_answers.gd). True when the original finale must not play.
 static func redirect_finale(world: Node, force: bool) -> bool:
@@ -715,6 +722,9 @@ static func redirect_finale(world: Node, force: bool) -> bool:
 		return false
 	if current_planet() < 0:
 		return false  # beyond the system: every world keeps its own finale
+	if finale_closed():  # [qa] this release ends on Verdance: no film about the other planets
+		print("[home] the Cradle's answer waits: the next planet is closed in this release")
+		return true
 	if not answered() and current_planet() == 0:
 		var c := CradleAnswers.new()
 		c.world = world

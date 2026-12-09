@@ -11,6 +11,18 @@ const Tracks := preload("res://audio/music_tracks.gd")
 
 static var _samples: Dictionary = {}
 
+class RestorationWorld:
+	extends Node
+	var planet: Node
+	var field: Node
+	var fleet: Node
+
+
+class MoodWorld:
+	extends Node3D
+	var patch: Node3D
+	var depot: Node3D
+
 
 func _all_samples() -> Dictionary:
 	if _samples.is_empty():
@@ -228,6 +240,106 @@ func test_ambience_beds() -> void:
 	for id: String in ["ochre", "rime", "anvil"]:
 		Audio.set_planet_theme(id)
 		assert_gt(amb.active_loops().size(), 0, "%s bed" % id)
+
+
+func test_music_hooks_leave_campaign_restoration_to_its_owner() -> void:
+	var profile: Dictionary = CradleMode.profile
+	CradleMode.profile = CradleMode.default_profile()
+	var world := RestorationWorld.new()
+	add_child_autofree(world)
+	var campaign := HomewardDirector.new()
+	campaign.name = "HomewardDirector"
+	world.add_child(campaign)
+	campaign.set_process(false)
+	var hooks := MusicHooks.new()
+	autofree(hooks)
+	hooks.world = world
+	Audio.set_restoration(0.35)
+	hooks._update_intensity()
+	assert_almost_eq(Audio.get_restoration(), 0.35, 0.001, "the local ground estimate leaves the campaign amount alone")
+	campaign.free()
+	hooks._update_intensity()
+	assert_eq(Audio.get_restoration(), 0.0, "a world without a campaign still updates its own score")
+	CradleMode.profile = profile
+
+
+func _mood_world() -> MoodWorld:
+	var world := MoodWorld.new()
+	add_child_autofree(world)
+	world.patch = Node3D.new()
+	world.add_child(world.patch)
+	world.depot = Node3D.new()
+	world.add_child(world.depot)
+	return world
+
+
+## Every base has its own bin (a Depot in the "depot" group, planet/sites/far_yard.gd). The calm
+## base music used to follow base 1's bin only.
+func test_a_far_base_gets_the_base_mood() -> void:
+	var world: MoodWorld = _mood_world()
+	var far_bin := Node3D.new()
+	far_bin.add_to_group("depot")
+	world.add_child(far_bin)
+	far_bin.position = Vector3(900, 0, 0)
+	var hooks := MusicHooks.new()
+	autofree(hooks)
+	hooks.world = world
+	Audio.set_music_mood("explore")
+	world.patch.position = Vector3(450, 0, 0)
+	hooks._process(1.1)
+	assert_eq(Audio.get_music_mood(), "explore", "between two bases")
+	world.patch.position = Vector3(897, 0, 0)
+	hooks._process(1.1)
+	assert_eq(Audio.get_music_mood(), "base", "at a far base's bin")
+	world.patch.position = Vector3(897.0 + MusicHooks.BASE_LEAVE + 4.0, 0, 0)
+	hooks._process(1.1)
+	assert_eq(Audio.get_music_mood(), "explore", "walked away from it")
+	world.patch.position = Vector3(2, 0, 0)
+	hooks._process(1.1)
+	assert_eq(Audio.get_music_mood(), "base", "the home yard as before")
+	Audio.set_music_mood("explore")
+
+
+## The ending sets "homecoming" and nobody ended it: after the credits the game goes on, and it
+## kept the ending's tune (no night or base music, no songs) until the next load.
+func test_homecoming_mood_ends_with_the_ending() -> void:
+	var world: MoodWorld = _mood_world()
+	world.patch.position = Vector3(200, 0, 0)
+	var hooks := MusicHooks.new()
+	autofree(hooks)
+	hooks.world = world
+	var film := Homecoming.new()
+	film.set_process(false)
+	world.add_child(film)
+	Audio.set_music_mood("homecoming")
+	hooks._process(1.1)
+	assert_eq(Audio.get_music_mood(), "homecoming", "the flight to the Cradle keeps its music")
+	var finale := BloomFinale.new()
+	finale.set_process(false)
+	world.add_child(finale)
+	world.remove_child(film)
+	film.free()
+	hooks._process(1.1)
+	assert_eq(Audio.get_music_mood(), "homecoming", "so do the ark finale and the credits")
+	world.remove_child(finale)
+	finale.free()
+	hooks._process(1.1)
+	assert_eq(Audio.get_music_mood(), "explore", "play goes on with the planet's own music")
+
+
+## A crew's hexes far from Lumi played the hex-clean stinger too: one every 23 s late in a game.
+func test_a_hex_cleaned_far_away_plays_no_stinger() -> void:
+	var cam := Camera3D.new()
+	add_child_autofree(cam)
+	cam.make_current()
+	var hooks := MusicHooks.new()
+	autofree(hooks)
+	Audio._sting_last.clear()
+	hooks._on_hex_cleaned(7, cam.global_position + Vector3(MusicHooks.HEX_STING_M + 20.0, 0, 0), BigNum.from_float(1.0))
+	assert_false(Audio._sting_last.has("hex_clean"), "a robot's hex out of sight: no stinger")
+	hooks._on_hex_cleaned(8, cam.global_position + Vector3(6.0, 0, 0), BigNum.from_float(1.0))
+	assert_true(Audio._sting_last.has("hex_clean"), "Lumi's own hex: the stinger")
+	Audio._sting_last.clear()
 
 
 func test_hover_spray_loop_and_duck() -> void:

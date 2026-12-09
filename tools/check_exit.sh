@@ -235,6 +235,48 @@ job_sound_repeat() {
 	rm -f screenshots/check_exit_sound.txt
 }
 
+job_walk_travel_midflight() {
+	# The pause key in the air (the flight waits), Quit and Continue mid-flight and during the landing:
+	# Lumi on the ground by the rocket, nothing lost.
+	run walk_travel_midflight -- --fresh --orbit --no-intro --walk-travel --walk-travel-midflight --quit-after=1100 --save-dir=check_exit_travelm_$$
+}
+
+job_walk_screens() {
+	# Screens stacked with real keys and a controller (tools/walk_screens.gd): one screen at a time,
+	# no key reaches Lumi or the camera under a screen, closing gives play back.
+	run walk_screens -- --fresh --orbit --no-intro --glim-music --walk-screens --save-dir=check_exit_screens_$$
+}
+
+job_walk_screens_film() {
+	run walk_screens_film -- --fresh --orbit --intro --walk-screens --walk-screens-film --save-dir=check_exit_screens_film_$$
+}
+
+job_walk_input() {
+	run walk_input -- --fresh --orbit --no-intro --glim --orbit-sled=1 --walk-input --save-dir=check_exit_input_$$
+}
+
+job_walk_stations() {
+	# Every station's own setup: Workbench, Locker and Bot Bay built at far bases, robots built there with base 1's crew full, at work there.
+	run walk_stations -- --fresh --orbit --no-intro --hop-skip --walk-stations --time-scale=4 --quit-after=6000 --save-dir=check_exit_stations_$$
+}
+
+job_walk_treasures() {
+	# [treasures] Lucas (Dec 8): collectibles to find and keep, and CDs found at the bases that unlock
+	# songs to play at will: a treasure and a hidden CD found with real keys, two reloads (tools/walk_treasures.gd).
+	run walk_treasures -- --fresh --orbit --no-intro --walk-treasures --save-dir=check_exit_treasures_$$
+}
+
+job_planet_music() {
+	# Planet music on the real globe: Verdance, the globe as Ochre, and the ending's mood handed back after the credits.
+	if tools/check_planet_music.sh >screenshots/check_exit_planet_music.log 2>&1; then
+		echo "[check_exit] PASS planet_music"
+	else
+		echo "[check_exit] FAIL planet_music: see screenshots/check_exit_planet_music.log"
+		grep FAIL screenshots/check_exit_planet_music.log | head -8
+		fail=1
+	fi
+}
+
 job_quit15() {
 	run quit15 -- --fresh --quit-after=15
 }

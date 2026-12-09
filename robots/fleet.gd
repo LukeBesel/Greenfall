@@ -115,7 +115,7 @@ func crew_size(role_id: String) -> int:
 static func types_for_role(role_id: String) -> Array[String]:
 	var out: Array[String] = []
 	for id: String in Economy.robot_order:
-		if str(Economy.robots[id].get("role", "")) == role_id:
+		if str(Economy.robots[id].get("role", "")) == role_id and PlanetRobots.allowed_here(id):
 			out.append(id)
 	return out
 
@@ -141,6 +141,8 @@ func build_block_reason(type_id: String) -> String:
 	var wk: String = WeeklyChallenge.robot_block(type_id)  # [extras] Seed of the Week twist
 	if wk != "":
 		return wk
+	if not PlanetRobots.allowed_here(type_id, count(type_id)):  # [planets] another planet's own robot
+		return tr("Built on %s") % tr(str(WorldLook.planets().get(PlanetRobots.planet_of(type_id), {}).get("name", PlanetRobots.planet_of(type_id).capitalize())))
 	if not Research.robot_unlocked(type_id):
 		if Research.is_story(Research.robot_requirement(type_id)):  # [v4bots] arrives later by itself
 			return Research.robot_lock_text(type_id)

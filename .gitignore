@@ -12,9 +12,12 @@ __pycache__/
 /screenshots/**/*.wav
 /screenshots/**/*.ogg
 /screenshots/**/*.mp3
+/screenshots/art_guard/
+/screenshots/check_exit_sound.txt
 /screenshots/autoplay_milestones_*.json
 godot-dl/
 /screenshots/sound_log_summary.json
 /screenshots/sound_log*.txt
 /screenshots/autoplay_report_*.json
+/.claude/worktrees/
 /screenshots/check_exit_times.tsv

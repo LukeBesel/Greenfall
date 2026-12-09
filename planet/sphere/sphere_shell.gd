@@ -9,6 +9,10 @@ extends RefCounted
 ## Texture A: R = junk left, G = cleaned, B = green (planted .45 / growing .75 / restored 1),
 ##            A = water. Shares of the hex (they sum to 1).
 ## Texture B: R = dominant land biome * 17, G = city share, B = hub-site share, A = visited share.
+## Texture C: R = how polluted its water is (mean junk left on its water cells; 0 when it has none).
+## [water] Mesh: UV2.x = the hex's own cell; at a corner UV.y / UV2.y name the two other big hexes that
+## meet there (the centre repeats its own), so the shader blends water share and water dirt smoothly
+## across hexes: coastlines and the clean/polluted shift no longer step at the big-hex rims.
 
 const TEX_W: int = 512
 const GREEN_W: Array[float] = [0.0, 0.0, 0.45, 0.75, 1.0, 0.0]
@@ -27,10 +31,12 @@ var relief: float = 3.5
 
 var tex_a: ImageTexture
 var tex_b: ImageTexture
+var tex_c: ImageTexture  # [water]
 var stats: Dictionary = {}
 
 var _img_a: Image
 var _img_b: Image
+var _img_c: Image  # [water]
 var _owner := PackedInt32Array()   # fine cell -> coarse cell
 var _start := PackedInt32Array()   # CSR: fine cells of coarse c = _members[_start[c] .. _start[c + 1])
 var _members := PackedInt32Array()
@@ -65,6 +71,7 @@ func prepare() -> void:
 	var h: int = (n + TEX_W - 1) / TEX_W
 	_img_a = Image.create(TEX_W, h, false, Image.FORMAT_RGBA8)
 	_img_b = Image.create(TEX_W, h, false, Image.FORMAT_RGBA8)
+	_img_c = Image.create(TEX_W, h, false, Image.FORMAT_RGBA8)
 	_water.resize(n)
 	for c: int in n:
 		_aggregate(c)
@@ -74,6 +81,7 @@ func prepare() -> void:
 func finish() -> void:
 	tex_a = ImageTexture.create_from_image(_img_a)
 	tex_b = ImageTexture.create_from_image(_img_b)
+	tex_c = ImageTexture.create_from_image(_img_c)
 	cells.cell_changed.connect(_on_cell_changed)
 	cells.green_changed.connect(_on_cell_changed)  # [v6life]
 
@@ -155,6 +163,7 @@ func _aggregate(c: int) -> void:
 	var city_s: float = 0.0
 	var site_s: float = 0.0
 	var seen_s: float = 0.0
+	var wdirt_s: float = 0.0  # [water] junk left on its water cells
 	var st: PackedByteArray = cells.state
 	var jk: PackedFloat32Array = cells.junk
 	var bm: PackedByteArray = cells.biome
@@ -167,6 +176,7 @@ func _aggregate(c: int) -> void:
 		var s_i: int = st[i]
 		if s_i == 5:
 			water_s += 1.0
+			wdirt_s += jk[i]
 			continue
 		var bi: int = bm[i]
 		_votes[bi] += 1
@@ -198,6 +208,7 @@ func _aggregate(c: int) -> void:
 	_img_a.set_pixel(x, y, Color(junk_s / cnt, clean_s / cnt, green_s / cnt, water_s / cnt))
 	_img_b.set_pixel(x, y, Color8(best_b * 17, int(city_s / cnt * 255.0 + 0.5), int(site_s / cnt * 255.0 + 0.5),
 		int(seen_s / cnt * 255.0 + 0.5)))
+	_img_c.set_pixel(x, y, Color(wdirt_s / water_s if water_s > 0.0 else 0.0, 0.0, 0.0, 1.0))
 
 
 func _on_cell_changed(i: int) -> void:
@@ -216,6 +227,7 @@ func update(delta: float, every: float = 0.5) -> int:
 	_dirty.clear()
 	tex_a.update(_img_a)
 	tex_b.update(_img_b)
+	tex_c.update(_img_c)
 	return k
 
 
@@ -280,17 +292,23 @@ func build_arrays() -> Array:
 	for c: int in nc:
 		var k: int = coarse.nbr_count[c]
 		var base: int = v.size()
-		var cid := Vector2(float(c), 0.0)
 		v.append(coarse.centers[c] * (R + hc[c] - drop))
 		nr.append(nrm_c[c].normalized())
-		uv.append(Vector2(1.0, 0.0))
-		uv2.append(cid)
+		uv.append(Vector2(1.0, float(c)))
+		uv2.append(Vector2(float(c), float(c)))
 		for j: int in k:
 			var t: int = coarse.cell_tri[c * SphereGrid.MAX_N + j]
 			v.append(coarse.tri_center[t] * (R + ht[t] - drop))
 			nr.append(nrm_t[t].normalized())
-			uv.append(Vector2(0.0, 0.0))
-			uv2.append(cid)
+			# [water] The two other big hexes at this corner (see the header); no per-corner arrays,
+			# this runs ~60k times at load.
+			var t0c: int = coarse.tris[t * 3]
+			var t1c: int = coarse.tris[t * 3 + 1]
+			var t2c: int = coarse.tris[t * 3 + 2]
+			var o1: int = t1c if t0c == c else t0c
+			var o2: int = t1c if t2c == c else t2c
+			uv.append(Vector2(0.0, float(o1)))
+			uv2.append(Vector2(float(c), float(o2)))
 		for j: int in k:
 			# Corners run CCW from outside; Godot's front faces are clockwise.
 			idx.append(base)
@@ -313,6 +331,7 @@ func make_material(ground: ShaderMaterial) -> ShaderMaterial:
 	m.shader = preload("res://planet/sphere/sphere_shell.gdshader")
 	m.set_shader_parameter("shell_a", tex_a)
 	m.set_shader_parameter("shell_b", tex_b)
+	m.set_shader_parameter("shell_c", tex_c)  # [water]
 	m.set_shader_parameter("shell_w", TEX_W)
 	if ground:
 		m.set_shader_parameter("tex_noise", ground.get_shader_parameter("tex_rubble"))

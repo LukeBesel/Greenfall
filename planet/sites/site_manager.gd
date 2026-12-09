@@ -46,6 +46,8 @@ var nearest: int = -1
 ## Whose position streams the sites (Lumi); else globe.lumi, else the camera.
 var focus_node: Node3D
 var _region_of: Dictionary = {}   # cell -> hub (first hub wins)
+var _reg_cells: PackedInt32Array = PackedInt32Array()  # [perf] _region_of's keys, packed (planet_fraction)
+var _reg_hub: PackedInt32Array = PackedInt32Array()    # their hubs
 var _grow_acc: float = 0.0
 var _poll: float = 0.0
 var _building: bool = false
@@ -406,15 +408,21 @@ func region_counts(i: int) -> Vector2i:
 	if cells == null or i >= regions.size():
 		return Vector2i.ZERO
 	var reg: PackedInt32Array = regions[i]
+	var st: PackedByteArray = cells.state  # [perf] locals, is_dirty inlined (see planet_fraction)
+	var fl: PackedByteArray = cells.flags
+	var jk: PackedFloat32Array = cells.junk
+	var hub_bit: int = SphereCells.F_HUB
+	var left: float = SphereCells.CLEAN_LEFT
 	var n: int = 0
 	var ok: int = 0
 	for c: int in reg:
-		if cells.state[c] == 5:  # water
+		var s0: int = st[c]
+		if s0 == 5:  # water
 			continue
-		if cells.flags[c] & SphereCells.F_HUB:
+		if fl[c] & hub_bit:
 			continue  # [v3city] hub ground (the yard, under the town's buildings): not a junk hex
 		n += 1
-		if not cells.is_dirty(c):
+		if not (s0 == 0 and jk[c] > left):  # not SphereCells.is_dirty
 			ok += 1
 	return Vector2i(ok, n)
 
@@ -493,21 +501,45 @@ func planet_fraction() -> float:
 	if cells == null:
 		return 0.0
 	var all_regions: bool = str(Hub.far_cfg().get("pct_over", "built_regions")) == "all_regions"
+	if _reg_cells.size() != _region_of.size():
+		_pack_regions()
+	# [perf] Runs a few times a second for the HUD over every hub-region cell (~20k on Verdance): plain
+	# packed arrays in locals, the dirty test inlined (SphereCells.is_dirty). It walked the Dictionary
+	# with a property lookup per array read: 4-8 ms a call headless, a long frame 4 times a second.
+	var st: PackedByteArray = cells.state
+	var fl: PackedByteArray = cells.flags
+	var jk: PackedFloat32Array = cells.junk
+	var bl: PackedByteArray = built
+	var hub_bit: int = SphereCells.F_HUB
+	var left: float = SphereCells.CLEAN_LEFT
 	var n: int = 0
 	var ok: int = 0
-	for c: Variant in _region_of:
-		var i: int = _region_of[c]
-		if built[i] == 0 and not all_regions:
+	for k: int in _reg_cells.size():
+		if not all_regions and bl[_reg_hub[k]] == 0:
 			continue
-		var ci: int = c
-		if cells.state[ci] == 5:
+		var ci: int = _reg_cells[k]
+		var s0: int = st[ci]
+		if s0 == 5:
 			continue
-		if cells.flags[ci] & SphereCells.F_HUB:
+		if fl[ci] & hub_bit:
 			continue  # [v3city] hub ground: not a junk hex, never counted
 		n += 1
-		if not cells.is_dirty(ci):
+		if not (s0 == 0 and jk[ci] > left):  # not SphereCells.is_dirty
 			ok += 1
 	return float(ok) / maxf(1.0, float(n))
+
+
+## _region_of as two packed arrays (cell, its hub), in the same order.
+func _pack_regions() -> void:
+	_reg_cells = PackedInt32Array()
+	_reg_hub = PackedInt32Array()
+	_reg_cells.resize(_region_of.size())
+	_reg_hub.resize(_region_of.size())
+	var k: int = 0
+	for c: Variant in _region_of:
+		_reg_cells[k] = int(c)
+		_reg_hub[k] = int(_region_of[c])
+		k += 1
 
 
 ## Grows each built hub's greening radius by how well its region thrives, and restores the

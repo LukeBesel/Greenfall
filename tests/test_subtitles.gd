@@ -90,3 +90,61 @@ func test_intro_ends_with_the_brief() -> void:
 	var gm: Array = Subtitles.glitch_mask(cs[cs.size() - 1])
 	assert_false(str(gm[0]).contains("[glitch]"), "markup never reaches the screen")
 	assert_true((gm[1] as Array).has(true), "the tail is marked heavy")
+
+
+## [a11y] Long chunks show on two balanced lines; short ones stay on one; nothing is lost.
+func test_wrap_two_balanced_lines() -> void:
+	assert_eq(Subtitles.wrap_two("Short line."), "Short line.")
+	var t: String = "Your core runs on green light, the glow living things give off."
+	var w: String = Subtitles.wrap_two(t)
+	var lines: PackedStringArray = w.split("\n")
+	assert_eq(lines.size(), 2)
+	assert_eq(lines[0], "Your core runs on green light,", "breaks after the comma near the middle")
+	assert_eq(w.replace("\n", " "), t)
+	for i: int in 50:
+		var s: String = " ".join(PackedStringArray(range(i % 7 + 9).map(func(k: int) -> String: return "word%d" % (k * (i + 1)))))
+		for c: String in Subtitles.chunks(s):
+			for line: String in Subtitles.wrap_two(c).split("\n"):
+				assert_lte(line.length(), Subtitles.LINE_CHARS + 8, "near one subtitle line: " + line)
+	var cjk: String = "这是一个很长的中文句子，用来测试字幕是否会被分成两行显示。"
+	var cw: String = Subtitles.wrap_two(cjk)
+	assert_eq(cw.split("\n").size(), 2)
+	assert_eq(cw.replace("\n", ""), cjk, "a CJK break inserts, never drops a character")
+
+
+## [a11y] Reading time never faster than about 15 characters a second; CJK gets longer per character.
+func test_reading_speed() -> void:
+	for n: int in range(1, Subtitles.MAX_CHARS + 1):
+		var t: String = "x".repeat(n)
+		assert_lte(n / Subtitles.duration_for(t), 15.0, "%d chars" % n)
+	assert_gt(Subtitles.duration_for("这是一个很长的中文句子用来测试字幕时间"), Subtitles.duration_for("x".repeat(19)))
+	assert_gte(Subtitles.duration_for("短"), Subtitles.MIN_S)
+
+
+## [a11y] Reduced motion: redacted words are a steady block, the rest of the line as written.
+func test_calm_text_is_steady() -> void:
+	var gm: Array = Subtitles.glitch_mask("ok [glitch]bad[/glitch] ok")
+	var a: String = Subtitles.calm_text(gm[0], gm[1])
+	assert_eq(a, "ok ▒▒▒ ok")
+	assert_eq(Subtitles.calm_text(gm[0], gm[1]), a, "the same every time")
+
+
+## [a11y] Size presets grow with Subtitle size and with Text size.
+func test_size_presets() -> void:
+	var s0: int = Settings.subtitle_size
+	var t0: float = Settings.text_scale
+	var u0: float = Settings.ui_scale
+	Settings.ui_scale = 1.0
+	Settings.text_scale = 1.0
+	var last: int = 0
+	for i: int in Subtitles.SIZE_PRESETS.size():
+		Settings.subtitle_size = i
+		var sz: Array[int] = Subtitles.font_sizes()
+		assert_gt(sz[1], last)
+		assert_gte(sz[0], Settings.MIN_FONT_PX)
+		last = sz[1]
+	Settings.text_scale = 1.3
+	assert_eq(Subtitles.font_sizes()[1], roundi(Subtitles.SIZE_PRESETS[-1][1] * 1.3))
+	Settings.subtitle_size = s0
+	Settings.text_scale = t0
+	Settings.ui_scale = u0
