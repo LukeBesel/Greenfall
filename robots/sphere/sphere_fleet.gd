@@ -26,14 +26,25 @@ func robot_total() -> int:
 	return crew.robots().size() if crew else 0
 
 
+## The crew of one job at the base Lumi is at. Every base has its own crew spots: a Bot Bay at a
+## far base is never "full" because of the robots at home.
 func crew_size(role_id: String) -> int:
 	var n: int = 0
 	if crew == null:
 		return 0
+	var here: int = here_hub()
 	for u: Dictionary in crew.robots():
-		if str(u["role"]) == role_id:
+		if str(u["role"]) == role_id and (here < 0 or int(u["hub"]) == here):
 			n += 1
 	return n
+
+
+## The hub (its cell) Lumi is at: where a robot built now would belong. -1 without Lumi.
+func here_hub() -> int:
+	var f: Node3D = crew.focus if crew else null
+	if f == null or not is_instance_valid(f) or not f.is_inside_tree():
+		return -1
+	return crew.nearest_hub(crew.surface.up_at(f.global_position))
 
 
 ## Builds a robot at the bench into the crew (same checks and prices as the flat Fleet). The flat
@@ -54,7 +65,7 @@ func build(type_id: String, at: Vector3) -> Robot:
 		(world.get("upgrades") as Node).call_deferred("close_screen")  # [v6crew] the first one: watch it roll out
 	GameState.inc_stat("robots_built")
 	EventBus.robot_built.emit(rname)
-	EventBus.toast.emit(tr("%s %s assembled. It looks around, then gets to work.") % [tr(str(Economy.robots[type_id]["name"])), rname], "story" if Once.take("toast_first_robot") else "reward")  # [v4calm] only the first
+	EventBus.toast.emit(tr("%s %s is built. It starts cleaning.") % [tr(str(Economy.robots[type_id]["name"])), rname], "story" if Once.take("toast_first_robot") else "reward")  # [v4calm] only the first
 	var stand_in := Robot.new()
 	stand_in.type_id = type_id
 	stand_in.robot_name = rname

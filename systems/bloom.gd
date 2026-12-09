@@ -93,12 +93,15 @@ static func progress(ms: Dictionary, m: Dictionary) -> float:
 
 
 ## Marks every newly met milestone done and pays it. Returns the new ids (in data order).
-static func check(m: Dictionary) -> Array[String]:
+## held_finale: [qa] a milestone that plays the finale waits (Homeward.finale_closed).
+static func check(m: Dictionary, held_finale: bool = false) -> Array[String]:
 	var out: Array[String] = []
 	for ms: Dictionary in milestones():
 		var id: String = str(ms["id"])
-		if is_done(id) or not milestone_met(ms, m):
+		if is_done(id) or not milestone_met(ms, m) or (held_finale and bool(ms.get("finale", false))):
 			continue
+		if bool(ms.get("finale", false)) and Homeward.ends_here():
+			continue  # [end] where the game ends this one IS the ending: end_bloom marks it after the finale
 		done_list().append(id)
 		GameState.flags["bloom_" + id] = true
 		_pay(ms.get("reward", {}), 1.0)
@@ -115,9 +118,27 @@ static func _pay(reward: Dictionary, mult: float) -> String:
 	return "  ".join(bits)
 
 
+## [end] The finale has played where the game ends (story/bloom_finale.gd): the finale milestone is
+## done and paid, quietly (the end card follows; no toast), and the Bloom Core is full. Every core
+## beat counts as played: none of them (the memory, the ark as a far star) may come after the ark.
+static func end_bloom() -> void:
+	for ms: Dictionary in milestones():
+		var id: String = str(ms["id"])
+		if bool(ms.get("finale", false)) and not is_done(id):
+			done_list().append(id)
+			GameState.flags["bloom_" + id] = true
+			_pay(ms.get("reward", {}), 1.0)
+	for b: int in CoreCharge.BEATS:
+		if not (b in CoreCharge.beats_done()):
+			CoreCharge.beats_done().append(b)
+	GameState.flags["core_charge"] = 1.0
+
+
 # --- Seed Ark (endless, cozy) ---------------------------------------------------------
 
 static func ark_unlocked() -> bool:
+	if Homeward.ends_here():  # [end] the Seed Ark counts planted blooms for other worlds: not in a one-planet game
+		return false
 	return is_done(str(cfg().get("seed_ark", {}).get("unlock", "verdance_bloom")))
 
 
@@ -160,8 +181,9 @@ static func ark_step() -> int:
 static func globe_line() -> String:
 	if not ark_unlocked():
 		var next: Dictionary = {}
+		var held: bool = Homeward.finale_closed()  # [qa] the held finale milestone is no "next" (check)
 		for ms: Dictionary in milestones():
-			if not is_done(str(ms["id"])):
+			if not is_done(str(ms["id"])) and not (held and bool(ms.get("finale", false))):
 				next = ms
 				break
 		if done_list().is_empty() or next.is_empty():
@@ -181,7 +203,8 @@ func _ready() -> void:
 	_visit_biome.call_deferred()
 	# [beat] The Verdance Bloom is done but the finale never finished (quit mid-cinematic, or an
 	# older save): play it again at the next quiet moment.
-	if is_done("verdance_bloom") and not GameState.flags.get("bloom_finale_seen", false):
+	# [end] Where the game ends the director offers the finale again itself, with Lumi at home.
+	if is_done("verdance_bloom") and not GameState.flags.get("bloom_finale_seen", false) and not Homeward.ends_here():
 		_finale_pending = true
 	if DevHooks.has("credits"):  # [beat] --credits[=S]: roll the end credits S seconds in
 		get_tree().create_timer(DevHooks.get_f("credits", 3.0)).timeout.connect(func() -> void: CreditsRoll.play(world))
@@ -205,7 +228,7 @@ func _visit_biome() -> void:
 	seen.append(b)
 	GameState.flags["biomes_visited"] = seen
 	var nm: String = tr(str(Economy.biome_set(b).get("name", b.capitalize())))
-	EventBus.toast.emit(tr("Wilderness: %s. New ground, new junk, new colours under it.") % nm, "story")
+	EventBus.toast.emit(tr("Wilderness: %s.") % nm, "story")
 	if world.get("wren") != null:
 		get_tree().create_timer(4.0, false).timeout.connect(func() -> void: world.wren.say("biome_arrival", 1.0, true))
 
@@ -246,7 +269,7 @@ func _process(delta: float) -> void:
 	_t = 0.0
 	if _finale_pending:
 		play_finale()
-	var got: Array[String] = check(measure_now())
+	var got: Array[String] = check(measure_now(), Homeward.finale_closed())
 	for id: String in got:
 		_celebrate(id)
 	var waves: int = ark_step()
@@ -271,7 +294,7 @@ func _celebrate(id: String) -> void:
 		Vfx.burst("big_sparkle", bp + OrbitUp.up(bp) * 1.5, Color(0.8, 1.0, 0.6))  # [orbB] local up
 	if world and world.get("wren") != null:
 		world.wren.say("bloom_milestone", 1.0, true)
-	if bool(ms.get("finale", false)):
+	if bool(ms.get("finale", false)) and not Homeward.ends_here():
 		play_finale()
 
 
@@ -283,7 +306,8 @@ static func _reward_text(r: Dictionary) -> String:
 
 
 func _on_cradle_complete(_hub: int) -> void:
-	play_finale()
+	if not Homeward.ends_here():  # [end] the ending has its own trigger (systems/homeward_director.gd)
+		play_finale()
 
 
 ## The Cradle answers (once). Waits for a quiet moment if a menu or another scene is busy.
@@ -295,7 +319,7 @@ func play_finale(force: bool = false) -> void:
 		_finale_pending = false
 		return
 	if world == null or (world.has_method("any_modal_open") and world.any_modal_open()) or bool(world.get("launching")) or _busy_story():
-		_finale_pending = true
+		_finale_pending = not Homeward.ends_here()  # [end] there the director asks again once Lumi is home and it is quiet
 		return
 	_finale_pending = false
 	if Homeward.redirect_finale(world, force):  # [home] before the home launch: "The Cradle Answers"

@@ -82,8 +82,7 @@ static func run_dev(so: SliceOrbit) -> void:
 	await _key_strip()
 	await _checklist()
 	await _dump3()
-	await _compartment()
-	await _scoop_size()
+	await _compartment()  # [v13goals] "Buy Scoop Size" is no step of its own any more
 	await _baler()
 	await _power()
 	await _tower()
@@ -267,24 +266,6 @@ static func _compartment() -> void:
 	await _done("compartment")
 
 
-static func _scoop_size() -> void:
-	if not await _on_step("scoop_size"):
-		return
-	await _earn(Economy.upgrade_cost("multi_lock").to_float(), false)
-	await _reload("scoop_size, price in hand")
-	await _open_bench()
-	var ld: ListDetail = _ld()
-	_check(ld != null and _sel(ld) == "multi_lock", "scoop_size: the bench opens on Scoop Size")
-	if _pad:
-		await _click_tag("multi_lock")
-	else:
-		await _click(ld.get("_d_btn") as Control)  # this time the big button in the detail panel
-	_check(GameState.level_of("multi_lock") >= 1, "scoop_size: the detail panel's Install button buys it" if not _pad else "scoop_size: A on its row buys it")
-	await _close_bench()
-	await _reload("scoop_size, just bought")
-	await _done("scoop_size")
-
-
 static func _baler() -> void:
 	if not await _on_step("baler"):
 		return
@@ -296,9 +277,19 @@ static func _baler() -> void:
 	_toasts.clear()
 	await _click_tag("baler")
 	_check(Pace.baler_unlocked(), "baler: bought by a click")
-	_check(_said("bale"), "baler: a line says how to make a bale (%s)" % str(_toasts))
+	# [clarity] One instruction, said once: the next card's why line says how to press a bale (the
+	# toast said it a second time in the same seconds). It must still be on the card when the
+	# bench closes, however long the player stayed in the menu.
+	_check(not _said("bale"), "baler: no toast repeats the card (%s)" % str(_toasts))
+	await _secs(ObjectiveCard.WHY_S + 2.0)  # a player who lingers at the bench
 	await _close_bench()
 	await _done("baler")
+	var hud: Node = _w.get("hud")
+	var gp: Node = hud.get("goals") as Node if hud else null
+	var oc: ObjectiveCard = gp.get("objective") as ObjectiveCard if gp else null
+	var why: Label = oc.get("_why") as Label if oc else null
+	_check(why != null and why.is_visible_in_tree() and why.text.contains("[%s]" % Settings.glyph("cube")),
+		"baler: the card says how to make a bale ('%s', shown %s)" % [why.text if why else "-", str(why.is_visible_in_tree()) if why else "-"])
 
 
 static func _power() -> void:
@@ -461,7 +452,7 @@ static func _robot() -> void:
 	_check(os_ != null and not os_.rocket_spot.visible and not os_.rocket_unlocked(), "robot: no rocket stands on the pad yet")
 	await _reload("robot, just built")
 	await _done("robot")
-	_check(str(_ob.current().get("id", "")) == "hex2", "robot: the next step comes (%s)" % str(_ob.current().get("id", "")))
+	_check(str(_ob.current().get("id", "")) == "hex3", "robot: the next step comes (%s)" % str(_ob.current().get("id", "")))
 
 
 # --- Save, quit and Continue ------------------------------------------------------------------
@@ -624,7 +615,7 @@ static func _spot_test() -> void:
 						if bool(_p.call("_water_at", _p.global_position)):
 							wet += 1
 							print("%s spot %s shore: IN THE LAKE at %s after %s then %s" % [TAG, sp, _yard(_p.global_position).split(" =")[0], str(into), str(along)])
-						if went < minf(0.15, 0.3 * _p.stat("move_speed") * cl * 0.8) and cl > 0.05 and not bumped:  # (a slide at 85 degrees is slow, not dead)
+						if went < minf(0.15, 0.3 * _p.stat("move_speed") * cl * 0.8) and cl > 0.1 and not bumped:  # (a slide at 85 degrees, clamp 0.09, is slow, not dead: with the smooth follow camera of game/lumi-motion the last-resort 85 degree way flips sides as the view settles and the 0.8 s moved 0.03-0.10 m, about every second run; 70 degrees and less must still move)
 							dead += 1
 							print("%s spot %s shore: DEAD after pressing %s into the shore, %s held 0.8 s moved %.3f m though the shore rule lets him go (clamp %.2f) at %s" % [TAG, sp, str(into), str(along), went, cl, _yard(_p.global_position).split(" =")[0]])
 							_freeze_report("the shore", _p.global_position + wish * 3.0)

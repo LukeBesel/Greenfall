@@ -84,7 +84,7 @@ static func rocket_lock_text(level: int) -> String:
 		return ""
 	if level < rocket_level():
 		return TranslationServer.translate("Locked. Upgrade your base to level %d to build the launch pad.") % rocket_level()
-	return TranslationServer.translate("No shuttle yet. Build it at the workbench when WREN finds a place to fly to.")
+	return TranslationServer.translate("No rocket yet. You can build one when WREN finds a place to fly to.")
 
 
 ## The level a restored far hub stands at, and what restoring one costs when `n` far hubs are
@@ -198,7 +198,7 @@ func build_scrubber() -> bool:
 	_build_scrubber(scrubbers, true)
 	scrubbers += 1
 	GameState.world["hub_scrubbers"] = scrubbers
-	EventBus.toast.emit(tr("Air Scrubber online. The fans spin up with a long, dusty sigh."), "story")
+	EventBus.toast.emit(tr("Air Scrubber built. The sky clears faster now."), "story")
 	return true
 
 
@@ -235,7 +235,7 @@ func _piece(mesh: Mesh, mat: Material, xf: Transform3D, animate: bool, delay: fl
 		tw.tween_property(mi, "transform", final, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 		tw.tween_callback(func() -> void:
 			Vfx.burst("sparkle", to_global(final.origin) + Vector3(0, 0.3, 0), Color(1.0, 0.8, 0.4), 0.5)
-			Audio.play("clunk", randf_range(0.9, 1.2), -10.0))
+			Audio.play_machine("clunk", self, randf_range(0.9, 1.2), -10.0))
 	_parts.append(mi)
 	return mi
 

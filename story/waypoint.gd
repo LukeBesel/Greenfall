@@ -146,7 +146,10 @@ func _trail_wanted(lumi_at: Vector3, delta: float) -> bool:
 ## been asked for during MOVE_HOLD_S (the beam jumped bin, hex, bin inside two seconds), and it moves
 ## by fading out where it stands and in at the new place: it slid across the yard as a streak when
 ## the two were under 30 m apart and popped at full strength when they were not.
-const MOVE_HOLD_S: float = 0.6
+## 0.3 s hold + 0.2 s fade-out: with the card's 0.25 s refresh the beam has left an old place within
+## 0.75 s (tools/beam_audit.gd judges 0.9 s after a change; 0.6 + 0.33 s was too slow for it).
+const MOVE_HOLD_S: float = 0.3
+const FADE_OUT_PER_S: float = 5.0
 const MOVE_SAME_M: float = 1.5
 var _shown: Variant = null
 var _lost_t: float = 0.0  # how long the shown place has not been asked for
@@ -334,6 +337,17 @@ func set_target(p: Variant) -> void:
 	_target = TargetReach.beacon_point(world, p)
 
 
+## [clarity] The calm nudge (story/objectives.gd): the ring swells once, slowly, and settles.
+const PULSE_S: float = 1.6
+var _pulse_t: float = 0.0
+var pulses: int = 0
+
+
+func pulse() -> void:
+	_pulse_t = PULSE_S
+	pulses += 1
+
+
 const RECHECK_S: float = 2.0
 var _raw: Variant = null
 var _recheck: float = 0.0
@@ -351,7 +365,7 @@ func _process(delta: float) -> void:
 		has = false  # beam lies flat as a long white streak across the map
 	if has:
 		has = OrbitUp.ground_dist(p.global_position, _shown as Vector3) > NEAR_M  # [v1guide] along the ground (globe too)
-	_alpha = move_toward(_alpha, 1.0 if has else 0.0, delta * (2.0 if has else 3.0))
+	_alpha = move_toward(_alpha, 1.0 if has else 0.0, delta * (2.0 if has else FADE_OUT_PER_S))
 	visible = _alpha > 0.0
 	if not visible or not (_shown is Vector3) or p == null:
 		arrow.visible = false
@@ -360,6 +374,10 @@ func _process(delta: float) -> void:
 	# [guide] within MOVE_SAME_M the beam follows its spot; a new place is reached by a fade (_settle), never a slide
 	_pos = goal if _pos == Vector3.ZERO or _pos.distance_to(goal) > MOVE_SAME_M * 2.0 else _pos.lerp(goal, clampf(delta * 6.0, 0.0, 1.0))
 	var pulse: float = 1.0 - PULSE_DEPTH + PULSE_DEPTH * sin(_t * PULSE_RATE)
+	_pulse_t = maxf(0.0, _pulse_t - delta)
+	var swell: float = 0.0 if Settings.reduced_motion else sin(PI * (1.0 - _pulse_t / PULSE_S)) * float(_pulse_t > 0.0)
+	_ring.scale = Vector3.ONE * (1.0 + 0.5 * swell)
+	pulse = lerpf(pulse, 1.0, swell)
 	_mat.set_shader_parameter("alpha", _alpha * pulse)
 	var lumi_m: float = OrbitUp.ground_dist(p.global_position, _pos)
 	_mat_beam.set_shader_parameter("alpha", _alpha * pulse * lerpf(BEAM_NEAR_ALPHA, 1.0, smoothstep(BEAM_FADE_NEAR_M, BEAM_FADE_FAR_M, lumi_m)))
@@ -459,7 +477,8 @@ func _update_trail(lumi: Patch, to: Vector3) -> void:
 				var hit: Dictionary = space.intersect_ray(q)
 				if not hit.is_empty() and not (hit["collider"] is RigidBody3D or hit["collider"] is CharacterBody3D):
 					g = (hit["position"] as Vector3) + n * 0.06
-			var fw: Vector3 = (dir - n * dir.dot(n)).normalized()
+			var fw: Vector3 = dir - n * dir.dot(n)
+			fw = fw.normalized() if fw.length_squared() > 1e-8 else SphereGrid.frame(n).z  # dir straight up / down here
 			# [v10guide] critic 13: pitched up toward the camera behind Lumi, so the arrow reads from the
 			# play camera's low angle instead of lying flat as a thin sliver
 			xf = Transform3D(Basis.looking_at(fw, n) * Basis(Vector3.RIGHT, deg_to_rad(TRAIL_PITCH_DEG)), g + n * 0.12)

@@ -86,11 +86,24 @@ static func hex_clearable(field: HexField, h: int, max_size: int = -1) -> bool:
 	var lc: int = lift_class() if max_size < 0 else max_size
 	if lc >= SIZE_LARGE or h < 0 or h >= field.hex_pieces.size():
 		return true
+	# [perf] The objective card asks this for up to 127 hexes four times a second: the arrays sit in
+	# locals (piece_size's own lookup per piece was most of the cost) and the walk stops as soon as
+	# the hex is over the limit. Same answer as summing every piece.
+	var limit: float = (1.0 - field.clean_threshold) * field.hex_total[h] + 0.001
+	var alive: PackedByteArray = field.piece_alive
+	var vol: PackedFloat32Array = field.piece_vol
+	var ps: PackedByteArray = field.piece_size
+	var nps: int = ps.size()
 	var heavy: float = 0.0
 	for pid: int in field.hex_pieces[h]:
-		if field.piece_alive[pid] == 1 and piece_size(field, pid) > lc:
-			heavy += field.piece_vol[pid]
-	return heavy <= (1.0 - field.clean_threshold) * field.hex_total[h] + 0.001
+		if alive[pid] != 1:
+			continue
+		var sz: int = ps[pid] if pid < nps else piece_size(field, pid)
+		if sz > lc:
+			heavy += vol[pid]
+			if heavy > limit:
+				return false
+	return heavy <= limit
 
 
 static func can_lift(field: Object, pid: int, max_size: int = -1) -> bool:
@@ -313,9 +326,9 @@ static func dump_compartment(patch: Node3D, at: Vector3, into: Object = null) ->
 	# [v1guide] Owner 2026-11-08 #19: the toss needs a glint and a sound you always hear, and the
 	# cubes should visibly tick into the counter (not just vanish).
 	var up: Vector3 = OrbitUp.up(at)
-	Audio.play("thunk", 1.0, -3.0)
-	Audio.play("crunch", 1.2, -7.0)
-	Audio.play("coin", 1.15, -2.0, 0.0)
+	Audio.play("bin_spill", 1.0, -7.0)
+	if paid > 0.0:
+		Audio.play("coin", 1.15, -5.0, 0.0)
 	# [fx] One clean moment: the load lands (dust), the sound, the pay as a pale number and the coins
 	# ticking into the counter. (It also threw 22 gold sparkles and a gold ring.)
 	Vfx.burst("dust", at, FxPalette.dust(0.5), 0.8)

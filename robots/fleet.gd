@@ -115,13 +115,15 @@ func crew_size(role_id: String) -> int:
 static func types_for_role(role_id: String) -> Array[String]:
 	var out: Array[String] = []
 	for id: String in Economy.robot_order:
-		if str(Economy.robots[id].get("role", "")) == role_id:
+		if str(Economy.robots[id].get("role", "")) == role_id and PlanetRobots.allowed_here(id):
 			out.append(id)
 	return out
 
 
 ## Multibot jobs, in the order a new one fills them.
 const MULTI_JOBS: Array[String] = ["clean", "plant", "water"]
+## [v13goals] A Multibot's jobs while clean ground greens by itself.
+const AUTO_JOBS: Array[String] = ["clean", "haul"]
 
 
 ## First crew a new robot of this type can join without breaking the cap ("" = all full).
@@ -129,7 +131,7 @@ const MULTI_JOBS: Array[String] = ["clean", "plant", "water"]
 func join_crew(type_id: String) -> String:
 	var jobs: Array[String] = [crew_of_type(type_id)]
 	if str(Economy.robots.get(type_id, {}).get("role", "")) == "any":
-		jobs = MULTI_JOBS
+		jobs = AUTO_JOBS if AutoGrow.on() else MULTI_JOBS  # [v13goals] nothing to plant or water
 	for j: String in jobs:
 		if crew_size(j) < crew_cap():
 			return j
@@ -141,6 +143,8 @@ func build_block_reason(type_id: String) -> String:
 	var wk: String = WeeklyChallenge.robot_block(type_id)  # [extras] Seed of the Week twist
 	if wk != "":
 		return wk
+	if not PlanetRobots.allowed_here(type_id, count(type_id)):  # [planets] another planet's own robot
+		return tr("Built on %s") % tr(str(WorldLook.planets().get(PlanetRobots.planet_of(type_id), {}).get("name", PlanetRobots.planet_of(type_id).capitalize())))
 	if not Research.robot_unlocked(type_id):
 		if Research.is_story(Research.robot_requirement(type_id)):  # [v4bots] arrives later by itself
 			return Research.robot_lock_text(type_id)
@@ -188,7 +192,7 @@ func build(type_id: String, at: Vector3) -> Robot:
 	GameState.inc_stat("robots_built")
 	EventBus.robot_built.emit(r.robot_name)
 	var quirk: String = tr(str(RobotBuilder.trait_def(RobotBuilder.trait_of(r)).get("name", ""))).to_lower()  # [drones] personality
-	EventBus.toast.emit(tr("%s %s assembled. It looks around, then gets to work.%s") % [tr(str(Economy.robots[type_id]["name"])), r.robot_name, (tr(" Seems %s.") % quirk) if quirk != "" else ""], "story" if Once.take("toast_first_robot") else "reward")  # [v4calm] only the first
+	EventBus.toast.emit(tr("%s %s is built. It starts cleaning.%s") % [tr(str(Economy.robots[type_id]["name"])), r.robot_name, (tr(" Seems %s.") % quirk) if quirk != "" else ""], "story" if Once.take("toast_first_robot") else "reward")  # [v4calm] only the first
 	return r
 
 
@@ -245,7 +249,7 @@ func upgrade_tier(type_id: String) -> bool:
 			r.rebuild_visual()
 			Vfx.burst("big_sparkle", r.global_position + Vector3(0, 0.6, 0), Color(0.5, 0.9, 1.0) if t >= 2 else Color(1.0, 0.8, 0.4))
 	Audio.play("fanfare", 1.0, -6.0)
-	EventBus.toast.emit(tr("%s fleet upgraded to %s.") % [tr(str(Economy.robots[type_id]["name"])), Economy.tier_name(t)], "story")
+	EventBus.toast.emit(tr("Every %s is now %s.") % [tr(str(Economy.robots[type_id]["name"])), Economy.tier_name(t)], "story")
 	return true
 
 

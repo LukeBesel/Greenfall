@@ -76,7 +76,7 @@ static func bale_press(p: Patch) -> void:
 ## pale number. (It was a chime, 48 gold sparkles, a gold ring and "HEX CLEAN!" in big gold caps.)
 static func hex_done(center: Vector3, radius: float, bonus: BigNum) -> void:
 	var u: Vector3 = OrbitUp.up(center)
-	Audio.play_at("chime", center, 1.0, -7.0, 0.02, "", 16.0)
+	Audio.play_at("hex_done", center, 1.0, -3.0, 0.03, "", 16.0, 90.0)  # [sound] a clean small sound (was the chime arpeggio); softer far off, none past 90 m
 	Vfx.sweep(center, radius, CleanTrail.WIPE_M_S, FxPalette.dust(0.3), false)
 	if bonus != null and bonus.to_float() > 0.0:
 		Vfx.float_text(center + u * 1.2, "+" + Settings.fmt(bonus), FxPalette.PAY, 0.7, 1.0)

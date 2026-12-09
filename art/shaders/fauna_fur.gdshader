@@ -51,7 +51,7 @@ void fragment() {
 	if (baked) {
 		vec3 bc = vc.rgb;
 		float grain0 = vnoise(lp * vec3(density * 0.35, density, density * 0.35));
-		vec3 alb0 = bc * (0.9 + 0.2 * grain0);
+		vec3 alb0 = bc * (0.97 + 0.06 * grain0);
 		if (shell > 0.0) {
 			float graze0 = 1.0 - clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0);
 			if (hash13(floor(lp * density)) < shell * 0.95 + 0.05 + graze0 * graze0 * shell * 0.8) {
@@ -67,15 +67,15 @@ void fragment() {
 		BACKLIGHT = alb0 * 0.1;
 	} else {
 	float t = mix(1.1, 0.3, white_amt);
-	float white = smoothstep(t - 0.12, t + 0.12, vc.r);
-	float stripe = smoothstep(0.25, 0.75, vc.g) * stripe_amt;
+	float white = smoothstep(t - 0.2, t + 0.2, vc.r);
+	float stripe = smoothstep(0.1, 0.9, vc.g) * stripe_amt;
 	float patch = smoothstep(0.62, 0.7, vc.b) * patch_amt;
 	vec3 c = mix(coat_base, coat_stripe, stripe);
 	c = mix(c, coat_patch, patch);
 	c = mix(c, coat_white, white);
 	// Strand grain: fine streaks in the coat.
 	float grain = vnoise(lp * vec3(density * 0.35, density, density * 0.35));
-	c *= 0.9 + 0.2 * grain;
+	c *= 0.97 + 0.06 * grain;
 	if (shell > 0.0) {
 		float strand = hash13(floor(lp * density));
 		float graze = 1.0 - clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0);

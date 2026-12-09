@@ -155,7 +155,7 @@ func _clear_ruin() -> void:
 		k += 1
 	for p: Vector3 in [Vector3.ZERO, KIOSK, Vector3(0, 0, -2), SIGN, DRUM]:
 		Vfx.burst("dust", to_global(p + Vector3(0, 0.5, 0)), Color(0.62, 0.56, 0.48, 0.7), 1.6)
-	Audio.play("clunk", 0.6, -4.0)
+	Audio.play_machine("clunk", self, 0.6, -4.0)
 	get_tree().create_timer(0.04 * k + 0.5).timeout.connect(old.queue_free)
 
 
@@ -169,7 +169,7 @@ func _welding(duration: float) -> void:
 			p += Vector3(randf_range(-0.6, 0.6), randf_range(-0.4, 0.4), randf_range(-0.3, 0.3))
 			Vfx.burst("sparkle", to_global(p), Color(1.0, 0.75, 0.35), 0.35)
 			if i % 3 == 0:
-				Audio.play("servo", randf_range(1.6, 2.0), -16.0))
+				Audio.play_machine("servo", self, randf_range(1.6, 2.0), -16.0))
 
 
 func _scaffold(center: Vector3, size: Vector3, duration: float) -> void:
@@ -703,5 +703,5 @@ func _drop_in(from_lv: int) -> void:
 		tw.tween_callback(func() -> void:
 			Vfx.burst("sparkle", to_global(final.origin + Vector3(0, 0.3, 0)), Color(1.0, 0.8, 0.4), 0.5)  # [v3qa] local up (globe)
 			Vfx.burst("dust", to_global(final.origin), Color(0.65, 0.6, 0.52, 0.5), 0.5)
-			Audio.play("clunk", randf_range(0.9, 1.2), -10.0))
+			Audio.play_machine("clunk", self, randf_range(0.9, 1.2), -10.0))
 		d += 0.2

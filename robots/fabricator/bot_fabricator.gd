@@ -136,7 +136,7 @@ static func pay_robot(type_id: String) -> bool:
 static func types() -> Array[String]:
 	var out: Array[String] = []
 	for id: String in Economy.robot_order:
-		if Research.robot_unlocked(id) or DevHooks.has("fabricator"):
+		if (Research.robot_unlocked(id) and PlanetRobots.allowed_here(id)) or DevHooks.has("fabricator"):
 			out.append(id)
 	return out
 
@@ -407,7 +407,7 @@ func _tick_line(delta: float) -> void:
 func status_line() -> String:
 	var st: Dictionary = state(planet_id)
 	var cur: String = str(st.get("cur", ""))
-	var head: String = TranslationServer.translate("Fleet %d / %d") % [fleet_size(), cap]
+	var head: String = TranslationServer.translate("Robots %d / %d") % [fleet_size(), cap]
 	if cur != "" and not paused():
 		return head + "  ·  " + TranslationServer.translate("Building a %s, %d%%") % [TranslationServer.translate(str(Economy.robots.get(cur, {}).get("name", cur))), int(float(st["t"]) * 100.0)]
 	return head + ("  ·  " + TranslationServer.translate(status) if status != "" else "")

@@ -6,6 +6,7 @@ extends Node3D
 
 var _model: Node3D
 var _cam: Camera3D
+var _keep: Array[int] = []
 var _views: Array = []
 var _i: int = -1
 var _t: float = 0.0
@@ -97,6 +98,9 @@ func _ready() -> void:
 	]
 	if DevHooks.has("face-only"):  # [v10ui] just the close-up
 		_views = [_views[5]]
+	if DevHooks.has("views"):  # [a1] --views=1,3: only these views (files keep their view numbers)
+		for k: String in DevHooks.get_s("views", "").split(",", false):
+			_keep.append(int(k))
 
 
 func _process(delta: float) -> void:
@@ -109,6 +113,9 @@ func _process(delta: float) -> void:
 		_t = 0.0
 	if _i >= _views.size():
 		get_tree().quit()
+		return
+	if not _keep.is_empty() and not _keep.has(_i):
+		_i += 1
 		return
 	_set_view(_i)
 	if _t > 1.2:

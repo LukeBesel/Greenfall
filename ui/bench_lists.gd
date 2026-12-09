@@ -53,7 +53,7 @@ static func _upgrade_item(id: String, cat: String) -> Dictionary:
 		"table": [[_tr("Level"), "%d / %d" % [lv, mx] if mx > 0 else str(lv)], [_tr("Now"), "%s%s" % [_num(now), unit]],
 			[_tr("Next"), "%s%s" % [_num(nxt), unit]], [_tr("Cost"), _price_text(cost)]],
 		"requires": Economy.lock_reason(id) if locked else "",
-		"action": _tr("Install level %d") % (lv + 1),
+		"action": _tr("Buy level %d") % (lv + 1),
 		"act": func() -> bool: return Economy.buy_upgrade(id, 1) > 0}
 	if str(d.get("stat", "")) == "auto_compactor":
 		it["table"][1][1] = _tr("Off")
@@ -179,7 +179,7 @@ static func _glim() -> Array:
 			"lv": lv, "max": mx, "price": cost, "_cost": float(cost.get("cubes", 0.0)),
 			"state": "locked" if why != "" else _state(cost),
 			"table": [[_tr("Level"), "%d / %d" % [lv, mx]], [_tr("Cost"), _price_text(cost)]],
-			"requires": _tr(why) if why != "" else "", "action": _tr("Install level %d") % (lv + 1),
+			"requires": _tr(why) if why != "" else "", "action": _tr("Buy level %d") % (lv + 1),
 			"act": func() -> bool: return Glim.buy(id)})
 	return _trim(rows)
 
@@ -224,7 +224,7 @@ static func upgrades_counter() -> String:
 			continue
 		have += GameState.level_of(id)
 		total += maxi(Economy.upgrade_max(id), GameState.level_of(id))
-	return _tr("INSTALLED  %d / %d") % [have, total]
+	return _tr("BOUGHT  %d / %d") % [have, total]
 
 
 # --- Build --------------------------------------------------------------------------------
@@ -277,7 +277,7 @@ static func research_cats() -> Array:
 
 static func research() -> Array:
 	var out: Array = []
-	for id: String in Research.ids():
+	for id: String in Research.shown_ids():  # [end] without the nodes a closed planet's tech locks for good
 		var d: Dictionary = Research.def(id)
 		var st: String = Research.status(id)
 		var cost: Dictionary = {"cubes": Research.cost(id).to_float()}
@@ -332,7 +332,7 @@ static func research() -> Array:
 
 static func research_counter() -> String:
 	var a: Dictionary = Research.active()
-	var line: String = _tr("RESEARCHED  %d / %d") % [Research.done_list().size(), Research.ids().size()]
+	var line: String = _tr("RESEARCHED  %d / %d") % [Research.done_list().size() if not OnePlanet.on() else Research.shown_done(), Research.shown_ids().size()]
 	if not a.is_empty():
 		line = _tr("%s  ·  %s left") % [_tr(str(Research.def(Research.active_id()).get("name", ""))), Research.time_text(Research.remaining())] + "     " + line
 	return line

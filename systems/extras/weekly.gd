@@ -156,8 +156,8 @@ static func rec() -> Dictionary:
 	if not _loaded:
 		_loaded = true
 		record = {}
-		if CradleMode.persist and FileAccess.file_exists(file_path()):
-			record = SaveManager.read_dict(file_path())
+		if CradleMode.persist:
+			record = SaveManager.read_save(file_path())
 	if not (record.get("weeks") is Dictionary):
 		record["weeks"] = {}
 	if not (record.get("chips") is Array):

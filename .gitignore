@@ -19,4 +19,8 @@ godot-dl/
 /screenshots/sound_log_summary.json
 /screenshots/sound_log*.txt
 /screenshots/autoplay_report_*.json
+
+# Translation drafts (docs/LOCALIZATION.md "Filling a content drop"): merged into locale/*.po, never committed
+.l10n_work/
 /.claude/worktrees/
+/screenshots/check_exit_times.tsv

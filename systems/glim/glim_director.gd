@@ -245,11 +245,11 @@ func play_repair() -> void:
 	bot.global_basis = rot
 	bot.scanning = 1.0
 	var w: Variant = world.get("wren")
-	var line: String = tr("Glim! He held on to your pod the whole way down, just to stay with you. Welcome back, little light.")
+	var line: String = tr("That's Glim. He held on to your pod the whole way down.")
 	if w is Wren and (w as Wren).awake():
 		(w as Wren).speak(line, (w as Wren).stage())
 	else:
-		EventBus.toast.emit(tr("Glim blinks awake. He held on to the pod the whole way down, just to stay with Lumi."), "story")
+		EventBus.toast.emit(tr("Glim is awake. He held on to the pod the whole way down."), "story")
 	# He floats up and over to Lumi's shoulder, then follows as usual.
 	var glide := bot.create_tween()
 	var from: Vector3 = at
@@ -265,7 +265,7 @@ func play_repair() -> void:
 	GameState.inc_stat("glim_found")
 	var key: String = Settings.glyph("glim_scan")
 	get_tree().create_timer(6.0).timeout.connect(func() -> void:
-		EventBus.toast.emit(tr("Tap %s: Glim scans your hex for junk you missed. Hold %s for his upgrades.") % [key, key], "hint"))
+		EventBus.toast.emit(tr("Tap %s: Glim shows the trash you missed. Hold %s: his upgrades.") % [key, key], "hint"))
 	print("[glim] repaired at %.1f min played" % (float(GameState.stats.get("time_played", 0.0)) / 60.0))
 
 
@@ -285,11 +285,11 @@ func find_now(reason: String = "junk") -> void:
 		return
 	var key: String = Settings.glyph("glim_scan")
 	if reason == "dusk":
-		EventBus.toast.emit(tr("A little lantern bot flickers awake in the junk beside you: Glim! He'll light the way at night."), "story")
+		EventBus.toast.emit(tr("A small lantern robot wakes in the trash beside you. This is Glim. He lights the way at night."), "story")
 	else:
-		EventBus.toast.emit(tr("Something in the junk blinks back at you: Glim, a little lantern bot! He'll light the way at night."), "story")
+		EventBus.toast.emit(tr("Something in the trash blinks at you. This is Glim, a small lantern robot. He lights the way at night."), "story")
 	get_tree().create_timer(4.0).timeout.connect(func() -> void:
-		EventBus.toast.emit(tr("Tap %s: Glim scans your hex for junk you missed. Hold %s for his upgrades.") % [key, key], "tip"))
+		EventBus.toast.emit(tr("Tap %s: Glim shows the trash you missed. Hold %s: his upgrades.") % [key, key], "tip"))
 	GameState.inc_stat("glim_found")
 	print("[glim] found (%s) at %.1f min played" % [reason, float(GameState.stats.get("time_played", 0.0)) / 60.0])
 
@@ -344,7 +344,7 @@ func do_scan(manual: bool = true) -> int:
 	if manual:
 		GameState.inc_stat("glim_scans")
 		if n == 0:
-			Vfx.float_text(bot.global_position + OrbitUp.up(bot.global_position) * 0.45, tr("All clear here!"), Color(0.6, 0.95, 1.0), 0.8, 0.8)
+			Vfx.float_text(bot.global_position + OrbitUp.up(bot.global_position) * 0.45, tr("Nothing left here."), Color(0.6, 0.95, 1.0), 0.8, 0.8)
 		elif scan.last_big > 0 and scan.last_big == n:
 			Vfx.float_text(bot.global_position + OrbitUp.up(bot.global_position) * 0.45, tr("Only big pieces left"), Color(1.0, 0.7, 0.35), 0.8, 0.8)
 	return n
@@ -389,10 +389,12 @@ func _process(delta: float) -> void:
 
 func _input_poll(delta: float) -> void:
 	if world.get("bot") != null or _blocked():
-		_hold = -1.0
+		# A press that is still down when the panel (or a menu) shuts is spent: the F that closed
+		# the panel scanned on its release, and F still held after Esc opened the panel again.
+		_hold = -2.0 if Input.is_action_pressed("glim_scan") else -1.0
 		return
 	if Input.is_action_pressed("glim_scan"):
-		if _hold < 0.0:
+		if _hold == -1.0:
 			_hold = 0.0
 		elif _hold >= 0.0:
 			_hold += delta

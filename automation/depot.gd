@@ -154,7 +154,7 @@ func _swallow(cube: JunkCube) -> void:
 	# [fx] The bale goes in with its weight: a low lift over the lip (slow off the pad), then it
 	# drops into the chute and is gone below. (It flew a 2.2 m arc, spinning, and shrank to nothing.)
 	var top: Vector3 = (start + end) * 0.5 + global_basis.y.normalized() * 0.7
-	Audio.play("whoosh", 0.9, -14.0)
+	Audio.play_machine("whoosh", self, 0.9, -14.0)
 	var q0: Quaternion = cube.global_basis.get_rotation_quaternion()
 	var q1: Quaternion = global_basis.get_rotation_quaternion()
 	var tw := create_tween()
@@ -180,10 +180,10 @@ func _cash(cube: JunkCube) -> void:
 	if bare:
 		GameState.inc_stat("outpost_bales")  # [outposts]
 	EventBus.cube_cashed.emit(v, mouth_world())
-	Audio.play_scale("coin", mini(_combo - 1, 8), -4.0)
+	Audio.play_machine("coin", self, Audio.scale_pitch(mini(_combo - 1, 8)), -4.0, 0.0)
 	var du: Vector3 = global_basis.y.normalized()  # [v6feel] the pad's up (world +Y only on the flat world)
 	FeelFx.bale_sold(mouth_world(), du, v, bool(cube.info.get("perfect", false)))  # [fx] the pay, the dust (art/feel_fx.gd)
-	Audio.play("clunk", 0.8, -4.0)
+	Audio.play_machine("clunk", self, 0.8, -4.0)
 	_needle_t = 1.0
 	if _ram:  # [camp] the compactor presses each bale
 		var tw := create_tween()
@@ -204,7 +204,7 @@ func _on_bin_changed(l: int) -> void:
 	_build_body(l)
 	Vfx.burst("dust", mouth_world(), Color(0.7, 0.65, 0.6, 0.6), 1.4)
 	Vfx.burst("sparkle", mouth_world() + Vector3(0, 0.4, 0), Color(1.0, 0.85, 0.5), 0.8)
-	Audio.play("clunk", 0.7, -2.0)
+	Audio.play_machine("clunk", self, 0.7, -2.0)
 	_chute.scale = Vector3(1, 0.05, 1)
 	create_tween().tween_property(_chute, "scale", Vector3.ONE, 0.7).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 

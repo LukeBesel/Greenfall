@@ -56,9 +56,9 @@ func test_a_short_flip_does_not_move_the_beam() -> void:
 	w._settle(0.016)
 	w._alpha = 1.0
 	w.set_target(Vector3(-30, 0, 0))  # a bale pressed: the step's place flips for a moment
-	assert_true(w._settle(0.2), "still drawing at the old place")
+	assert_true(w._settle(Waypoint.MOVE_HOLD_S * 0.5), "still drawing at the old place")
 	w.set_target(Vector3(10, 0, 0))   # ... and flips back
-	assert_true(w._settle(0.2))
+	assert_true(w._settle(Waypoint.MOVE_HOLD_S * 0.5))
 	assert_eq(w._shown, Vector3(10, 0, 0), "the beam never left")
 
 
@@ -96,8 +96,8 @@ func test_the_beam_fades_when_the_step_has_no_place_any_more() -> void:
 	w._settle(0.016)
 	w._alpha = 1.0
 	w.set_target(null)
-	assert_true(w._settle(0.3), "held for a moment")
-	assert_false(w._settle(0.4), "then it fades")
+	assert_true(w._settle(Waypoint.MOVE_HOLD_S * 0.5), "held for a moment")
+	assert_false(w._settle(Waypoint.MOVE_HOLD_S), "then it fades")
 	w._alpha = 0.0
 	assert_false(w._settle(0.1))
 	assert_null(w._shown)
@@ -206,3 +206,8 @@ func test_no_trail_is_drawn_onto_the_spot_lumi_stands_on() -> void:
 	lumi.global_position = Vector3(5, 0, 5)
 	w._update_trail(lumi, Vector3(5, 0, 5))
 	pass_test("the call returns before any direction is made (the headless renderer keeps no instance colours to read back)")
+
+
+func test_the_beam_has_left_an_old_place_inside_the_audits_settle_time() -> void:
+	# tools/beam_audit.gd judges 0.9 s after a change; the card refreshes every 0.25 s
+	assert_lt(Objectives.REFRESH_S + Waypoint.MOVE_HOLD_S + 1.0 / Waypoint.FADE_OUT_PER_S, 0.8)

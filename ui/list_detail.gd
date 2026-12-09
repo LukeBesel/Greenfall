@@ -11,6 +11,7 @@ extends VBoxContainer
 ##   name, desc, lv, max (pips; max 0 = none), price ({cubes/parts/seeds}),
 ##   state: "ready" | "short" | "locked" | "done" | "busy",
 ##   table: [[label, value], ...], requires: "" or text, action: button text, act: Callable() -> bool,
+##   purchase_sound: optional false when the successful action supplies its own sound,
 ##   custom: optional Callable(world) -> Control shown in the detail panel instead of the table.
 ## `categories`: [[id, name], ...] in tab order. `counter`: Callable() -> String for the corner.
 
@@ -383,7 +384,7 @@ func _rebuild_rows(rows: Array) -> void:
 		tag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		tag.mouse_filter = Control.MOUSE_FILTER_STOP  # [v1guide] the price square is the buy button
 		tag.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		tag.tooltip_text = tr("Buy")
+		tag.tooltip_text = tr("Buy")  # [focus] the full tip (action, name, price or what is missing) is set in _style_row
 		tag.gui_input.connect(func(ev: InputEvent) -> void:
 			var mb: InputEventMouseButton = ev as InputEventMouseButton
 			if mb and mb.button_index == MOUSE_BUTTON_LEFT and not mb.pressed:
@@ -399,7 +400,8 @@ func _rebuild_rows(rows: Array) -> void:
 		b.set_meta("icon_key", "")
 		_list.add_child(b)
 		_rows[id] = b
-	# Explicit up / down links (A on a row acts; the detail button is a mouse target).
+	# Explicit up / down links (A on a row acts; the detail button is a mouse target). No wrap: up
+	# on the first row goes on to the screen's Close button and tabs above the list.
 	var bl: Array = _list.get_children()
 	for i: int in bl.size():
 		var b: Button = bl[i]
@@ -545,7 +547,11 @@ func _style_row(b: Button, it: Dictionary) -> void:
 	b.add_theme_stylebox_override("normal", sel_sb if on else idle)
 	b.add_theme_stylebox_override("hover", sel_sb if on else UITheme.box(Color(1, 1, 1, 0.08), Color(0, 0, 0, 0), 0, 5, 6))
 	b.add_theme_stylebox_override("pressed", sel_sb)
-	b.add_theme_stylebox_override("focus", UITheme.box(Color(0, 0, 0, 0), Color.WHITE, 1, 5, 6))
+	b.add_theme_stylebox_override("focus", FocusRing.empty_box())  # [focus] the FocusRing marks the focused row
+	b.set_meta("own_focus_ring", true)
+	var tip: String = tag_tip(it)  # [focus] the price square is the mouse's buy button: say what it does
+	if tag.tooltip_text != tip:
+		tag.tooltip_text = tip
 
 
 func _tag_label(t: String, col: Color) -> Label:
@@ -591,8 +597,9 @@ func _do(id: String) -> void:
 		Refuse.say(why if why != "" else (ListDetail.short_text(it.get("price", {})) if it.get("price") is Dictionary else ""))
 		return
 	if bool((act as Callable).call()):
-		Audio.play("buy", 1.0, -3.0)
-		Audio.play("confirm", 1.05, -7.0)
+		if bool(it.get("purchase_sound", true)):
+			Audio.play("buy", 1.0, -3.0)
+			Audio.play("confirm", 1.05, -7.0)
 		acted.emit(id)
 	else:
 		Audio.play("buzz", 1.2, -8.0)
@@ -699,16 +706,52 @@ func _show_detail(it: Dictionary) -> void:
 		_d_req.text = tr("REQUIRES   %s") % req
 		_d_req.add_theme_color_override("font_color", Color(1.0, 0.6, 0.45) if st == "short" else UITheme.MUTED)
 	else:
-		_d_req.text = tr("You can buy this now!") if st == "ready" else (need_text(it.get("price", {})) if st == "short" else "")  # [v3clear] [v9d] the one blocking need
+		_d_req.text = tr("You can buy this now.") if st == "ready" else (need_text(it.get("price", {})) if st == "short" else "")  # [v3clear] [v9d] the one blocking need
 		_d_req.add_theme_color_override("font_color", BenchKit.OK if st == "ready" else Color(1.0, 0.6, 0.45))
 	_d_req.visible = _d_req.text != ""
 	var action: String = str(it.get("action", ""))
 	_d_btn.visible = action != "" and not locked
 	_d_btn.text = action
 	_d_btn.disabled = st != "ready"
+	var why: String = "" if st == "ready" else block_reason(it)  # [focus] a dim button says why
+	if _d_btn.tooltip_text != why:
+		_d_btn.tooltip_text = why
 	_d_cost.visible = _d_btn.visible and st in ["ready", "short"]
 	if _d_cost.visible:
 		_d_cost.set_cost(it.get("price", {}), " ")
+
+
+## [focus] Why a row's action can't be done now: its own reason, else what the price still needs.
+static func block_reason(it: Dictionary) -> String:
+	var st: String = str(it.get("state", "ready"))
+	var why: String = str(it.get("reason", ""))
+	if why != "":
+		return why
+	match st:
+		"short":
+			return need_text(it.get("price", {})) if it.get("price") is Dictionary else ""
+		"locked":
+			var req: String = str(it.get("requires", ""))
+			return (TranslationServer.translate("To unlock: %s") % req) if req != "" else TranslationServer.translate("Locked. Keep playing to unlock it.")
+	return ""
+
+
+## [focus] The price square's tooltip: the action, then the name (or what is missing), then the price.
+static func tag_tip(it: Dictionary) -> String:
+	var st: String = str(it.get("state", "ready"))
+	if not (st in ["ready", "short", "locked"]):
+		return ""
+	var nm: String = str(it.get("name", ""))
+	if st == "locked":
+		return TipPanel.text(nm, block_reason(it))
+	var act: String = str(it.get("action", ""))
+	var price: Dictionary = it.get("price", {}) if it.get("price") is Dictionary else {}
+	var cost: String = Currencies.cost_text(price)
+	if st == "short":
+		return TipPanel.text(act if act != "" else nm, block_reason(it), cost)
+	if cost == "" and act == "":
+		return ""  # an owned / worn row: nothing to buy
+	return TipPanel.text(act if act != "" else TranslationServer.translate("Buy"), nm, cost)
 
 
 ## [v9d] Table rows, sorted for a quick read: [level text, now, next, the other rows]. "Level" goes
@@ -786,7 +829,7 @@ static func short_text(price: Dictionary) -> String:
 		if need > have + 0.001:
 			miss.append(TranslationServer.translate("%s more %s") % [Currencies.missing_text(cid, need), Currencies.display_name(cid).to_lower()])
 			if how == "":
-				how = TranslationServer.translate("Pick up trash to earn them.") if cid == "cubes" else TranslationServer.translate("Dig up parts and salvage junk to get them.")
+				how = TranslationServer.translate("Pick up trash to earn them.") if cid == "cubes" else TranslationServer.translate("Dig up parts, or find them in trash.")
 	if miss.is_empty():
 		return ""
 	return TranslationServer.translate("Need %s. %s") % [", ".join(miss), how]  # [v5text] no English "and"

@@ -83,7 +83,7 @@ func feed(cube: JunkCube) -> void:
 		, 0.0, 1.0, 0.45).set_trans(Tween.TRANS_SINE)
 	tw.tween_callback(func() -> void:
 		cube.remove_meta("arriving")
-		Audio.play("thud", 0.8, -6.0))
+		Audio.play_machine("thud", self, 0.8, -6.0))
 
 
 ## Pays out for one bale and frees it. Returns what it gave: {parts, cubes, kg}.
@@ -126,8 +126,8 @@ func build_in() -> void:
 	var tw := create_tween()
 	tw.tween_property(self, "position", final, 0.7).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	tw.tween_callback(func() -> void:
-		Audio.play("thud", 0.6, 0.0)
-		Audio.play("clunk", 0.7, -2.0)
+		Audio.play_machine("thud", self, 0.6, 0.0)
+		Audio.play_machine("clunk", self, 0.7, -2.0)
 		Calm.shake_at(self, 0.25)
 		Vfx.burst("dust", global_position + Vector3(0, 0.3, 0), Color(0.7, 0.65, 0.6, 0.7), 2.5)
 		Vfx.burst("steam", to_global(Vector3(-1.55, 3.5, -0.3)), Color(0.9, 0.9, 0.9, 0.6), 1.0))
@@ -181,8 +181,8 @@ func _start(c: JunkCube) -> void:
 	_t = 0.0
 	var d: Dictionary = stations.def("recycler") if stations else {}
 	_dur = float(d.get("process_time", 3.2))
-	Audio.play("servo", 0.6, -6.0)
-	Audio.play("hydraulic", 0.8, -8.0)
+	Audio.play_machine("servo", self, 0.6, -6.0)
+	Audio.play_machine("hydraulic", self, 0.8, -8.0)
 
 
 func _work(delta: float) -> void:
@@ -204,7 +204,7 @@ func _work(delta: float) -> void:
 		var col: Color = cols[0] if cols.size() > 0 else Color(0.55, 0.52, 0.5)
 		Vfx.burst("sparkle", base + Vector3(randf_range(-0.3, 0.3), 0.15, randf_range(-0.2, 0.2)), Color(1.0, 0.62, 0.22), 0.5)
 		Vfx.burst("bits", base + Vector3(0, 0.2, 0), col, 0.4)
-		Audio.play("crunch", randf_range(0.7, 0.95), -9.0)
+		Audio.play_machine("crunch", self, randf_range(0.7, 0.95), -9.0)
 		Calm.shake_at(self, 0.015)
 	if k >= 1.0:
 		_finish()
@@ -214,8 +214,8 @@ func _finish() -> void:
 	var c: JunkCube = _cur
 	_cur = null
 	var got: Dictionary = recycle(c)
-	Audio.play("steam", 0.9, -4.0)
-	Audio.play("clunk", 0.7, -6.0)
+	Audio.play_machine("steam", self, 0.9, -4.0)
+	Audio.play_machine("clunk", self, 0.7, -6.0)
 	var window: Vector3 = to_global(Vector3(-2.15, 0.62, -0.3))
 	Vfx.burst("steam", to_global(Vector3(-1.55, 3.55, -0.3)), Color(0.95, 0.95, 0.97, 0.6), 1.0)
 	Vfx.burst("sparkle", window, Color(1.0, 0.55, 0.15), 1.0)

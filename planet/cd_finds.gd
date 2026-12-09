@@ -25,9 +25,8 @@ const FIRST_KEY: String = "first:"
 const FIRST_PICK_R: float = 2.4
 const FIRST_MIN_M: float = 5.0
 const FIRST_RINGS: int = 5
-const FIRST_DISC_R: float = 0.6  # the first CD shows as a big disc on edge, turning over the junk: seen from the pad
-const FIRST_DISC_UP: float = 1.0  # over the hovering spot: its middle is about Lumi's head height
-const FIRST_RAY_H: float = 9.0
+const FIRST_DISC_UP: float = 0.4  # where its glint and sparkles sit over the spot
+const FIRST_RAY_H: float = 3.2  # a short pale shaft (was a 9 m gold beam: see _first_guide_free)
 const OFFSET := Vector3(-0.9, 0.04, 1.1)
 
 var world: Node
@@ -37,6 +36,8 @@ var _t: float = 0.0
 var _spin: float = 0.0
 var _first_t: float = 0.0
 var _first_done: bool = false
+var _looked: bool = false
+var _first_show: float = 0.0  # 0..1: the first CD's shaft (0 during the opening checklist)
 
 
 func _ready() -> void:
@@ -76,6 +77,8 @@ static func candidates(planet: String, hub: int) -> Array[String]:
 	var out: Array[String] = []
 	var pend: Dictionary = pending()
 	for id: String in Tunes.cds_left(planet):
+		if Treasures.cd_hidden(planet, id):  # [treasures] it lies hidden at a base: found there, not in the rubble
+			continue
 		var p: Variant = pend.get(id)
 		if p is Dictionary and int((p as Dictionary).get("hub", -1)) == hub and str((p as Dictionary).get("planet", "")) == planet:
 			continue
@@ -192,6 +195,7 @@ func _place_first() -> void:
 	if hid < 0 or world.field.is_clean(hid):  # nowhere dirty to lie, or its hex came clean: given, never lost
 		pending().erase(key)
 		if Tunes.find_first_cd():
+			Audio.play("find_rare", 1.0, -6.0)  # [finds]
 			_show_card(Tunes.first_cd_text(song))
 		return
 	pending()[key] = {"hub": 0, "hex": hid, "planet": SolarSystem.current_id(), "first": true}
@@ -244,6 +248,7 @@ func _take_first(id: String) -> void:
 			Vfx.burst("sparkle", n.global_position, Color(0.8, 0.95, 1.0), 1.0)
 			n.queue_free()
 		if Tunes.find_first_cd():
+			Audio.play("find_rare", 1.0, -6.0)  # [finds] the motif's first notes (find_first_cd plays no sound of its own)
 			_show_card(Tunes.first_cd_text(song))
 	if patch == null or not is_inside_tree():
 		land.call()
@@ -339,19 +344,26 @@ func _show(id: String, hid: int, fresh: bool) -> void:
 	node.add_to_group("film_hide")  # [v11film] not in the opening film (Intro hides the group)
 	add_child(node)
 	var pos: Vector3 = spot(hid, scratched)
-	if id.begins_with(FIRST_KEY):  # [v10snd] hovering over the junk so it is seen
-		pos += (pos.normalized() if world.field is SphereField else Vector3.UP) * 0.55
+	if id.begins_with(FIRST_KEY):  # on top of the junk of its hex, not under it
+		pos += (pos.normalized() if world.field is SphereField else Vector3.UP) * 0.3
 	node.global_position = pos
 	node.rotation.y = rng.randf() * TAU
 	if world.field is SphereField:  # [v4world] upright on the round ground
 		var up: Vector3 = pos.normalized()
 		node.global_transform = Transform3D(Basis(up, node.rotation.y) * SphereGrid.frame(up), pos)
+		var dep: Node3D = world.get("depot") as Node3D
+		if id.begins_with(FIRST_KEY) and dep != null:  # its face tips toward the yard
+			var to: Vector3 = dep.global_position - pos
+			to -= up * to.dot(up)
+			if to.length() > 0.5:
+				to = to.normalized()
+				node.global_transform = Transform3D(Basis(up.cross(to), up, to), pos)
 	_discs[id] = node
 	print("[tunes] CD in the rubble: %s at hex %d%s" % [id, hid, "" if fresh else " (still there)"])
 	if fresh:
 		Vfx.burst("sparkle", pos + Vector3(0, 0.3, 0), Color(0.75, 0.9, 1.0), 0.6)
 		Audio.play("detector", 1.25, -18.0)  # [v4calm] softer
-		EventBus.toast.emit(tr("A scratched CD turned up in the rubble.") if scratched else tr("Something shiny turned up in the cleared rubble. An old CD!"), "hint" if Once.take("toast_cd_rubble") else "reward")  # [v4calm] the first only
+		EventBus.toast.emit(tr("A scratched CD lay under the trash.") if scratched else tr("An old CD lay under the trash."), "hint" if Once.take("toast_cd_rubble") else "reward")  # [v4calm] the first only
 
 
 func _process(delta: float) -> void:
@@ -365,10 +377,17 @@ func _process(delta: float) -> void:
 		var n: Node3D = _discs[id]
 		n.visible = not film
 		var glint: OmniLight3D = n.get_node_or_null("Glint") as OmniLight3D
+		var quiet: bool = false
 		if id.begins_with(FIRST_KEY):
 			_face_first(n)
+			quiet = not _first_guide_free()
+			_first_show = move_toward(_first_show, 0.0 if quiet else 1.0, delta / 1.5)
+			var ray: MeshInstance3D = n.get_node_or_null("Face/Ray") as MeshInstance3D
+			if ray:
+				ray.visible = _first_show > 0.001
+				(ray.material_override as ShaderMaterial).set_shader_parameter("show", _first_show)
 		if glint:
-			glint.light_energy = 0.5 + 0.35 * maxf(0.0, sin(_spin * 2.4 + float(id.length())))
+			glint.light_energy = (0.5 + 0.35 * maxf(0.0, sin(_spin * 2.4 + float(id.length())))) * (0.35 if quiet else 1.0)
 	_t += delta
 	if _t < 0.12 or world == null:
 		return
@@ -381,6 +400,9 @@ func _process(delta: float) -> void:
 		if world.get("depot") is Node3D and not (ld != null and ld.has_method("busy") and bool(ld.call("busy"))):
 			_first_done = true
 			_place_first()
+	if not _looked and DevHooks.has("cd-look") and first_spot() != Vector3.INF:
+		_looked = true
+		_dev_look(DevHooks.get_f("cd-look", 9.0))
 	var d: Node = Tunes.director()
 	if d and d.get("listener") == null:
 		d.set("listener", patch)
@@ -389,9 +411,9 @@ func _process(delta: float) -> void:
 		var first: bool = id.begins_with(FIRST_KEY)
 		if first:  # a sparkle now and then
 			_first_t += 0.12
-			if _first_t > 2.5:
+			if _first_t > 2.5 and _first_guide_free():
 				_first_t = 0.0
-				Vfx.burst("sparkle", n.to_global(Vector3(0, FIRST_DISC_UP, 0)), Color(1.0, 0.9, 0.55), 0.7)
+				Vfx.burst("sparkle", n.to_global(Vector3(0, FIRST_DISC_UP, 0)), Color(0.86, 0.93, 1.0), 0.5)
 		if n.global_position.distance_to(patch.global_position) < (FIRST_PICK_R if first else PICK_R):
 			_discs.erase(id)
 			Vfx.burst("sparkle", n.global_position + Vector3(0, 0.4, 0), Color(0.8, 0.95, 1.0), 0.8)
@@ -424,31 +446,24 @@ func _take_scratched(song_id: String) -> void:
 static func build_first_cd() -> Node3D:
 	var root := Node3D.new()
 	root.name = "CD"
-	var face := Node3D.new()  # turned to the camera every frame (_face_first): never seen edge-on
+	# The find itself: a real CD in its cracked case, propped on the trash with its face tipped
+	# toward the yard (local +Z; _show turns that to the bin), so it catches the light. Settler
+	# hardware colours: a cream label, a graphite tray, one small orange mark. (It was a 1.2 m
+	# bullseye of blue, pink and orange rings hovering at head height and turning to the camera.)
+	var prop: Node3D = build_cd(false, true)
+	prop.name = "Prop"
+	prop.rotation_degrees = Vector3(52, 0, 0)
+	prop.position = Vector3(0, 0.16, 0)
+	var own: Node = prop.get_node_or_null("Glint")
+	if own:
+		prop.remove_child(own)
+		own.free()
+	root.add_child(prop)
+	var face := Node3D.new()  # turned to the camera every frame (_face_first): the shaft only
 	face.name = "Face"
 	root.add_child(face)
-	var disc := Node3D.new()
-	disc.name = "Disc"
-	disc.position = Vector3(0, FIRST_DISC_UP, 0)
-	disc.rotation_degrees = Vector3(90, 0, 0)  # flat side to the camera
-	face.add_child(disc)
-	var r: float = FIRST_DISC_R
-	var rings: Array = [  # radius, thickness, colour: each inner one a little thicker, so it lies in front
-		[1.1, 0.020, Color(0.07, 0.09, 0.2)],
-		[1.0, 0.026, Color(0.9, 0.96, 1.0)],
-		[0.84, 0.032, Color(0.45, 0.85, 1.0)],
-		[0.7, 0.038, Color(1.0, 0.6, 0.85)],
-		[0.58, 0.044, Color(0.92, 0.97, 1.0)],
-		[0.42, 0.050, Color(1.0, 0.6, 0.15)],
-		[0.13, 0.056, Color(0.07, 0.09, 0.2)],
-	]
-	for row: Array in rings:
-		var m := StandardMaterial3D.new()
-		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		m.albedo_color = row[2]
-		disc.add_child(EggProps.mesh(ProcMesh.cyl(r * float(row[0]), r * float(row[0]), float(row[1]), 40), m))
-	var q := QuadMesh.new()  # the ray: a strip of gold light behind the CD, strongest at the foot
-	q.size = Vector2(1.3, FIRST_RAY_H)
+	var q := QuadMesh.new()  # the shaft: a short strip of pale light over the CD, strongest at the foot
+	q.size = Vector2(0.9, FIRST_RAY_H)
 	q.center_offset = Vector3(0, FIRST_RAY_H * 0.5, -0.1)
 	var mi := MeshInstance3D.new()
 	mi.name = "Ray"
@@ -458,14 +473,45 @@ static func build_first_cd() -> Node3D:
 	sm.shader = _ray_shader()
 	mi.material_override = sm
 	face.add_child(mi)
-	var glint := OmniLight3D.new()
+	var glint := OmniLight3D.new()  # the light it catches: cool, small, breathing (_process)
 	glint.name = "Glint"
-	glint.light_color = Color(1.0, 0.9, 0.6)
+	glint.light_color = Color(0.86, 0.93, 1.0)
 	glint.light_energy = 0.6
-	glint.omni_range = 3.0
-	glint.position = Vector3(0, FIRST_DISC_UP, 0)
+	glint.omni_range = 2.2
+	glint.position = Vector3(0, FIRST_DISC_UP, 0.15)
 	root.add_child(glint)
 	return root
+
+
+## Dev: --cd-look[=M] (a rendered orbit run): once the first CD is out, stands Lumi M metres from
+## it on the bin's side, facing it, for frames of how it reads from the yard.
+func _dev_look(m: float) -> void:
+	var so: Object = world.get("orbit") as Object
+	var p: Patch = world.get("patch") as Patch
+	var dep: Node3D = world.get("depot") as Node3D
+	if so == null or p == null or dep == null:
+		return
+	var at: Vector3 = first_spot()
+	var up: Vector3 = at.normalized()
+	var away: Vector3 = dep.global_position - at
+	away = (away - up * away.dot(up)).normalized()
+	var stand: Vector3 = so.globe.terrain.ground((at + away * m).normalized())
+	var fwd: Vector3 = at - stand
+	fwd = (fwd - up * fwd.dot(up)).normalized()
+	p.place_on_sphere(stand, fwd)
+	if so.get("cam") != null and so.cam.has_method("reset_frame"):
+		so.cam.call("reset_frame", fwd)
+	print("[tunes] --cd-look: Lumi %.1f m from the first CD" % stand.distance_to(at))
+
+
+## One guide at a time. During the opening checklist ("Fix the workbench", scoop, the bin...) the
+## amber beam is the only thing that says "go here": the first CD stands a few metres from the
+## workbench, and its 9 m gold ray was brighter than the beam by day and read as the next step.
+## Until the checklist is done the CD is a disc with a low glint: no shaft, no sparkles. After it
+## the shaft comes up, short and pale.
+func _first_guide_free() -> bool:
+	var tut: Variant = world.get("tutorial") if world else null
+	return not (tut is Tutorial) or (tut as Tutorial).done()
 
 
 ## Turns the first CD's face to the camera (about the ground's up) and bobs the disc.
@@ -480,11 +526,7 @@ func _face_first(n: Node3D) -> void:
 	if to.length() > 0.05:
 		to = to.normalized()
 		face.global_basis = Basis(up.cross(to), up, to).scaled(n.scale)
-	var disc: Node3D = face.get_node_or_null("Disc") as Node3D
-	if disc:
-		disc.visible = cam.global_position.distance_to(disc.global_position) > 2.6  # not a wall of CD when the camera passes through it
-		disc.position.y = FIRST_DISC_UP + 0.1 * sin(_spin * 2.0)
-		disc.rotation.z = 0.25 * sin(_spin * 1.3)  # a slow wobble
+
 
 
 static var _ray: Shader
@@ -492,12 +534,16 @@ static func _ray_shader() -> Shader:
 	if _ray == null:
 		_ray = Shader.new()
 		_ray.code = """shader_type spatial;
-render_mode unshaded, blend_mix, cull_disabled, depth_draw_never, shadows_disabled;
+render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled;
+uniform float show = 0.0;  // 0 while the opening checklist runs, then fades in
 void fragment() {
 	float side = 1.0 - abs(UV.x - 0.5) * 2.0;
 	float up = UV.y;  // 1 at the foot
-	ALBEDO = vec3(1.0, 0.8, 0.25);
-	ALPHA = 0.7 * smoothstep(0.0, 0.7, side) * up * smoothstep(2.0, 6.0, length(VERTEX));  // fades out near the camera: never a yellow screen
+	// Pale, cool light, as off a disc: amber is the guide beam's colour (the one next step) and
+	// nothing else in the world wears it.
+	ALBEDO = vec3(0.8, 0.93, 1.0);
+	float core = smoothstep(0.0, 0.7, side) * 0.55 + smoothstep(0.55, 1.0, side) * 0.45;  // a brighter middle
+	ALPHA = 0.62 * show * core * up * smoothstep(2.0, 6.0, length(VERTEX));  // fades out near the camera: never a white screen
 }
 """
 	return _ray
@@ -505,7 +551,7 @@ void fragment() {
 
 ## A CD in a cracked jewel case, lying half out of it in the dirt. Scratched: a duller, greyer
 ## disc with a pale, worn label.
-static func build_cd(scratched: bool = false) -> Node3D:
+static func build_cd(scratched: bool = false, first: bool = false) -> Node3D:
 	var root := Node3D.new()
 	root.name = "CD"
 	var case_mat := StandardMaterial3D.new()
@@ -513,11 +559,11 @@ static func build_cd(scratched: bool = false) -> Node3D:
 	case_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	case_mat.roughness = 0.15
 	case_mat.metallic_specular = 0.8
-	var tray := DecorProps.paint(Color(0.08, 0.08, 0.09), 0.6)
+	var tray := DecorProps.paint(Color(0.08, 0.08, 0.09) if not first else Color("2b2d30"), 0.6 if not first else 0.45)
 	var disc := DecorProps.paint(Color(0.86, 0.88, 0.92) if not scratched else Color(0.6, 0.6, 0.62), 0.12 if not scratched else 0.55, 0.95 if not scratched else 0.5)
-	var label := DecorProps.paint(Color(0.95, 0.62, 0.22) if not scratched else Color(0.62, 0.58, 0.52), 0.5 if not scratched else 0.85)
+	var label := DecorProps.paint((Color(0.95, 0.62, 0.22) if not first else Color("d9d2c4")) if not scratched else Color(0.62, 0.58, 0.52), 0.5 if not scratched else 0.85)
 	var hub := DecorProps.paint(Color(0.92, 0.94, 0.97, 0.6), 0.2)
-	var s: float = 1.9  # a real CD is tiny next to Lumi; a little larger so it reads
+	var s: float = 1.9 if not first else 2.7  # a real CD is tiny next to Lumi; a little larger so it reads (the first one from the yard)
 	var case_ := Node3D.new()
 	case_.rotation_degrees = Vector3(0, 0, 4)
 	root.add_child(case_)
@@ -533,6 +579,8 @@ static func build_cd(scratched: bool = false) -> Node3D:
 	d.add_child(EggProps.mesh(ProcMesh.cyl(0.06 * s, 0.06 * s, 0.0024 * s, 32), disc))
 	d.add_child(EggProps.mesh(ProcMesh.cyl(0.052 * s, 0.052 * s, 0.0026 * s, 28), label, Vector3(0, 0.0003 * s, 0), Vector3.ZERO, Vector3(1, 1, 1)))
 	d.add_child(EggProps.mesh(ProcMesh.cyl(0.019 * s, 0.019 * s, 0.003 * s, 16), hub))
+	if first:  # the one colour on it: a small service-orange mark on the cream label
+		d.add_child(EggProps.mesh(ProcMesh.box(Vector3(0.03, 0.0008, 0.008) * s), DecorProps.paint(Color("d9772b"), 0.5), Vector3(0, 0.0018 * s, 0.035 * s)))
 	var glint := OmniLight3D.new()
 	glint.name = "Glint"
 	glint.light_color = Color(0.8, 0.92, 1.0)

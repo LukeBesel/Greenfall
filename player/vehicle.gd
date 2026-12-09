@@ -126,12 +126,17 @@ func _set_lit(on: bool) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if lumi == null or not event.is_action_pressed("interact"):
 		return
+	if lumi.input is PlayerInput and not (lumi.input as PlayerInput).enabled:
+		return  # a screen has the keys (the map leaves the game running): E there threw Lumi off the sled
 	if mounted:
 		dismount()
-		get_viewport().set_input_as_handled()
 	elif owned_tier() > 0 and global_position.distance_to(lumi.global_position) < REACH:
 		mount()
-		get_viewport().set_input_as_handled()
+	else:
+		return
+	get_viewport().set_input_as_handled()
+	if lumi.input is PlayerInput:  # Lumi reads E (and A, the hop) from the device: the same press picked up a bale
+		(lumi.input as PlayerInput).swallow()
 
 
 ## Prompt for the HUD when Lumi is near the parked sled ("" otherwise).

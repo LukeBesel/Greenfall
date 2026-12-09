@@ -82,10 +82,60 @@ func neighbor_bots(me: SphereBot, radius_m: float) -> Array[SphereBot]:
 	return out
 
 
+## [perf] Late game every near robot asks this each frame over a few hundred building circles (the
+## crew's list for the sites near Lumi): ~30 linear scans a frame. Past OBS_LINEAR obstacles the
+## list is bucketed (rebuilt when the crew hands over a new list, every 2 s) and only the
+## buckets within reach are tested, with the same test, in list order: the same answer.
+const OBS_LINEAR: int = 48
+const OBS_BUCKET_M: float = 24.0
+var _obs_src: Array = []
+var _obs_n: int = -1
+var _obs_buckets: Dictionary = {}  # Vector3i -> PackedInt32Array of indices into obstacles
+var _obs_rmax: float = 0.0
+
+
 func obstacles_near(d: Vector3, radius_m: float) -> Array:
 	var out: Array = []
 	var lim: float = radius_m / surface.radius
-	for o: Array in obstacles:
+	if obstacles.size() <= OBS_LINEAR or d.length_squared() < 1e-12:
+		for o: Array in obstacles:
+			if d.angle_to(o[0]) < lim + float(o[1]) / surface.radius:
+				out.append(o)
+		return out
+	if not is_same(_obs_src, obstacles) or _obs_n != obstacles.size():
+		_index_obstacles()
+	# A match is closer than radius_m + its own radius along the ground, so within that straight
+	# line too: each axis of the bucket key differs by at most reach / bucket + 1.
+	var s: float = surface.radius / OBS_BUCKET_M
+	var dn: Vector3 = d.normalized()  # the key is the direction's (the test itself takes d as given)
+	var k: Vector3i = Vector3i(floori(dn.x * s), floori(dn.y * s), floori(dn.z * s))
+	var n: int = floori((radius_m + _obs_rmax) / OBS_BUCKET_M) + 1
+	var idx := PackedInt32Array()
+	for dx: int in range(-n, n + 1):
+		for dy: int in range(-n, n + 1):
+			for dz: int in range(-n, n + 1):
+				var arr: Variant = _obs_buckets.get(k + Vector3i(dx, dy, dz))
+				if arr != null:
+					idx.append_array(arr)
+	idx.sort()
+	for i: int in idx:
+		var o: Array = obstacles[i]
 		if d.angle_to(o[0]) < lim + float(o[1]) / surface.radius:
 			out.append(o)
 	return out
+
+
+func _index_obstacles() -> void:
+	_obs_src = obstacles
+	_obs_n = obstacles.size()
+	_obs_buckets = {}
+	_obs_rmax = 0.0
+	var s: float = surface.radius / OBS_BUCKET_M
+	for i: int in obstacles.size():
+		var o: Array = obstacles[i]
+		var od: Vector3 = (o[0] as Vector3).normalized()
+		_obs_rmax = maxf(_obs_rmax, float(o[1]))
+		var k: Vector3i = Vector3i(floori(od.x * s), floori(od.y * s), floori(od.z * s))
+		var pa: PackedInt32Array = _obs_buckets.get(k, PackedInt32Array())
+		pa.append(i)
+		_obs_buckets[k] = pa
