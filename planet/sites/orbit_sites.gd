@@ -178,7 +178,7 @@ func _wire_survey() -> void:
 	purpose = HubPurpose.attach(self)  # [v6hubs] every hub's purpose: arrival, local steps, the wake
 	FarYard.attach(self)  # [v10base] every far base's bin, and the build spots for its bench, locker and Bot Bay
 	keepers = BaseKeepers.attach(self)  # [v6pace] woken bases clean their own region while Lumi is away
-	picker.planet_line_fn = func() -> String: return tr("Bases restored: %d of %d") % [HubPlan.restored_main(sm.planet_id), HubPlan.main_total(sm.planet_id)] if HubPlan.has_plan(sm.planet_id) else ""
+	picker.planet_line_fn = func() -> String: return tr("Bases awake: %d of %d") % [HubPlan.restored_main(sm.planet_id), HubPlan.main_total(sm.planet_id)] if HubPlan.has_plan(sm.planet_id) else ""
 	_sync_rocket()
 	if DevHooks.has("orbit-rocket-open"):  # dev: open the rocket's list after T s; prints its rows
 		get_tree().create_timer(DevHooks.get_f("orbit-rocket-open", 3.0)).timeout.connect(func() -> void:
@@ -216,7 +216,7 @@ func rocket_site() -> int:
 
 
 func rocket_prompt() -> String:
-	return tr("E   Rocket: choose a destination")
+	return tr("E   Rocket: choose where to fly")
 
 
 func open_rocket() -> void:

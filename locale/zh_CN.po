@@ -680,7 +680,7 @@ msgid "Building it needs %s."
 msgstr "建造它需要 %s。"
 
 #: planet/sites/far_yard.gd:341
-msgid "Built: %s. It is this base's own."
+msgid "Built: %s. It belongs to this base."
 msgstr "建好了：%s。它属于这座基地。"
 
 #: planet/sites/hub_hop.gd:93
@@ -801,8 +801,8 @@ msgid "Home: %d%% clean"
 msgstr "家：已清理 %d%%"
 
 #: planet/sites/hub_purpose.gd:453
-msgid "Restored: %d%% clean"
-msgstr "已修复：已清理 %d%%"
+msgid "Awake: %d%% clean"
+msgstr "已醒来：已清理 %d%%"
 
 #: planet/sites/hub_purpose.gd:455
 msgid "New"
@@ -825,8 +825,8 @@ msgid "%s   BASES %d/%d"
 msgstr "%s   基地 %d/%d"
 
 #: planet/sites/hub_purpose.gd:562
-msgid "Restored. Next: take the rocket to %s."
-msgstr "已修复。下一步：乘火箭前往 %s。"
+msgid "This base is awake. Next: fly to %s."
+msgstr "这座基地醒来了。下一步：飞往 %s。"
 
 #: planet/sites/hub_purpose.gd:566
 msgid "All %d bases stand. Build the drive at the rocket."
@@ -841,12 +841,12 @@ msgid "The rocket is in flight."
 msgstr "火箭正在飞行。"
 
 #: planet/sites/orbit_sites.gd:181
-msgid "Bases restored: %d of %d"
-msgstr "已修复基地：%d / %d"
+msgid "Bases awake: %d of %d"
+msgstr "已醒来的基地：%d / %d"
 
 #: planet/sites/orbit_sites.gd:219
-msgid "E   Rocket: choose a destination"
-msgstr "E   火箭：选择目的地"
+msgid "E   Rocket: choose where to fly"
+msgstr "E   火箭：选择飞往哪里"
 
 #: planet/sites/orbit_sites.gd:259
 msgid "HOME"
@@ -2325,7 +2325,7 @@ msgid "Welcome home, Lumi."
 msgstr "欢迎回家，Lumi。"
 
 #: story/verdance_ending.gd:52
-msgid "The Cradle is home. Verdance is yours to keep cleaning for as long as you like."
+msgid "The Cradle is home. You can keep cleaning Verdance for as long as you like."
 msgstr "Cradle号到家了。Verdance 交给你了，想清理多久都可以。"
 
 #: systems/achievements.gd:171
@@ -12379,8 +12379,8 @@ msgid "Your robots help. The more is clean, the faster it greens."
 msgstr "你的机器人会帮忙。越干净，变绿越快。"
 
 #: data/objectives.json:objectives[hex10].lines
-msgid "On to ten clean hexes. Your robots are learning from you, Lumi."
-msgstr "向十个干净的六角格出发。你的机器人在向你学习呢，Lumi。"
+msgid "Ten hexes next. Let the robots do their share."
+msgstr "接下来是十个六角格。让机器人也出一份力。"
 
 #: data/objectives.json:objectives[haul].desc
 msgid "Bot Bay. It sells your robots' bales for you."
@@ -12663,7 +12663,7 @@ msgstr "公交车场"
 msgid "Last Bus"
 msgstr "末班车"
 
-#: data/planets.json:verdance.hubs[bus_depot].desc
+#: data/planets.json:verdance.hubs[bus_depot].desc data/planets.json:verdance.hubs[tank_hill].desc
 msgid "An old base off the route. Wake it for parts."
 msgstr "航线之外的一座旧基地。唤醒它可以得到零件。"
 
@@ -12686,10 +12686,6 @@ msgstr "水罐山"
 #: data/planets.json:verdance.hubs[tank_hill].landmark.name
 msgid "Hill Tank"
 msgstr "山顶水罐"
-
-#: data/planets.json:verdance.hubs[tank_hill].desc
-msgid "An old base off the route. Wake it for Parts."
-msgstr "航线之外的一座老基地。唤醒它可以得到零件。"
 
 #: data/planets.json:verdance.hubs[lake_light].name
 msgid "Lake Light"
@@ -16972,29 +16968,41 @@ msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了
 #~ msgid "Re-survey      %s cubes"
 #~ msgstr "重新勘测      %s 方块"
 
+#~ msgid "On to ten clean hexes. Your robots are learning from you, Lumi."
+#~ msgstr "向十个干净的六角格出发。你的机器人在向你学习呢，Lumi。"
+
 #~ msgid "HEX  %d%% CLEAR"
 #~ msgstr "六角格  已清理 %d%%"
 
 #~ msgid "HEX  CLEAR"
 #~ msgstr "六角格  已清理"
 
-#~ msgid "LOCKED"
-#~ msgstr "未解锁"
+#~ msgid "Built: %s. It is this base's own."
+#~ msgstr "建好了：%s。它属于这座基地。"
 
-#~ msgid "You can buy this now!"
-#~ msgstr "现在可以买了！"
+#~ msgid "Restored: %d%% clean"
+#~ msgstr "已修复：已清理 %d%%"
 
-#~ msgid "Bring every cube to the bench by the pod."
-#~ msgstr "把每个方块都送到逃生舱旁的工作台。"
+#~ msgid "Restored. Next: take the rocket to %s."
+#~ msgstr "已修复。下一步：乘火箭前往 %s。"
 
-#~ msgid "Clear the junk around the crate"
-#~ msgstr "清理箱子周围的废料"
+#~ msgid "Bases restored: %d of %d"
+#~ msgstr "已修复基地：%d / %d"
 
-#~ msgid "Ten hexes next. Let the robots do their share."
-#~ msgstr "接下来是十个六角格。让机器人也出一份力。"
+#~ msgid "E   Rocket: choose a destination"
+#~ msgstr "E   火箭：选择目的地"
+
+#~ msgid "An old base off the route. Wake it for Parts."
+#~ msgstr "航线之外的一座老基地。唤醒它可以得到零件。"
+
+#~ msgid "The Cradle is home. Verdance is yours to keep cleaning for as long as you like."
+#~ msgstr "Cradle号到家了。Verdance 交给你了，想清理多久都可以。"
 
 #~ msgid "Fix the Settlers' old workbench: press  {interact}"
 #~ msgstr "修理定居者的旧工作台：按  {interact}"
+
+#~ msgid "LOCKED"
+#~ msgstr "未解锁"
 
 #~ msgid "Buy an upgrade at the workbench"
 #~ msgstr "在工作台购买一项升级"
@@ -17151,6 +17159,9 @@ msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了
 #~ "LM-1  光学   %s\n"
 #~ "光圈  f/%.1f      料斗  %d%%\n"
 #~ "%s"
+
+#~ msgid "Bring every cube to the bench by the pod."
+#~ msgstr "把每个方块都送到逃生舱旁的工作台。"
 
 #~ msgid "A helper that cleans or carries bales. Not the fastest at anything, but always where it is needed."
 #~ msgstr "一个会清理或搬运垃圾块的帮手。哪样都不算最快，但总在需要它的地方。"
@@ -17353,6 +17364,9 @@ msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了
 #~ msgid "A launch pad: rockets to the next district"
 #~ msgstr "发射台：乘火箭前往下一个街区"
 
+#~ msgid "You can buy this now!"
+#~ msgstr "现在可以买了！"
+
 #~ msgid "Style Lumi and every robot: colours, eyes, head pieces, toppers, fleet paint. New pieces unlock as you play."
 #~ msgstr "装扮Lumi和每台机器人：颜色、眼睛、头饰、顶饰、车队涂装。新部件会在游戏中逐步解锁。"
 
@@ -17475,6 +17489,9 @@ msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了
 
 #~ msgid "A supply crate came down %s of you. Clear the junk around it."
 #~ msgstr "补给箱落在你的%s。清掉周围的垃圾。"
+
+#~ msgid "Clear the junk around the crate"
+#~ msgstr "清理箱子周围的废料"
 
 #~ msgid "Salvage Surge"
 #~ msgstr "回收热潮"

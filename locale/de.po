@@ -680,7 +680,7 @@ msgid "Building it needs %s."
 msgstr "Zum Bauen brauchst du %s."
 
 #: planet/sites/far_yard.gd:341
-msgid "Built: %s. It is this base's own."
+msgid "Built: %s. It belongs to this base."
 msgstr "Gebaut: %s. Gehört zu dieser Basis."
 
 #: planet/sites/hub_hop.gd:93
@@ -802,8 +802,8 @@ msgid "Home: %d%% clean"
 msgstr "Zuhause: %d%% sauber"
 
 #: planet/sites/hub_purpose.gd:453
-msgid "Restored: %d%% clean"
-msgstr "Wiederhergestellt: %d%% sauber"
+msgid "Awake: %d%% clean"
+msgstr "Wach: %d%% sauber"
 
 #: planet/sites/hub_purpose.gd:455
 msgid "New"
@@ -826,8 +826,8 @@ msgid "%s   BASES %d/%d"
 msgstr "%s   BASEN %d/%d"
 
 #: planet/sites/hub_purpose.gd:562
-msgid "Restored. Next: take the rocket to %s."
-msgstr "Wiederhergestellt. Weiter: mit der Rakete nach %s."
+msgid "This base is awake. Next: fly to %s."
+msgstr "Diese Basis ist wach. Weiter: flieg nach %s."
 
 #: planet/sites/hub_purpose.gd:566
 msgid "All %d bases stand. Build the drive at the rocket."
@@ -842,12 +842,12 @@ msgid "The rocket is in flight."
 msgstr "Die Rakete ist unterwegs."
 
 #: planet/sites/orbit_sites.gd:181
-msgid "Bases restored: %d of %d"
-msgstr "Basen wiederhergestellt: %d von %d"
+msgid "Bases awake: %d of %d"
+msgstr "Wache Basen: %d von %d"
 
 #: planet/sites/orbit_sites.gd:219
-msgid "E   Rocket: choose a destination"
-msgstr "E   Rakete: Ziel wählen"
+msgid "E   Rocket: choose where to fly"
+msgstr "E   Rakete: Flugziel wählen"
 
 #: planet/sites/orbit_sites.gd:259
 msgid "HOME"
@@ -2331,7 +2331,7 @@ msgid "Welcome home, Lumi."
 msgstr "Willkommen zu Hause, Lumi."
 
 #: story/verdance_ending.gd:52
-msgid "The Cradle is home. Verdance is yours to keep cleaning for as long as you like."
+msgid "The Cradle is home. You can keep cleaning Verdance for as long as you like."
 msgstr "Die Cradle ist zu Hause. Räum Verdance weiter auf, so lange du magst."
 
 #: systems/achievements.gd:171
@@ -12396,8 +12396,8 @@ msgid "Your robots help. The more is clean, the faster it greens."
 msgstr "Deine Roboter helfen. Je mehr sauber ist, desto schneller wird es grün."
 
 #: data/objectives.json:objectives[hex10].lines
-msgid "On to ten clean hexes. Your robots are learning from you, Lumi."
-msgstr "Auf zu zehn sauberen Hexfeldern. Deine Roboter lernen von dir, Lumi."
+msgid "Ten hexes next. Let the robots do their share."
+msgstr "Als Nächstes zehn Hexfelder. Lass die Roboter ihren Teil tun."
 
 #: data/objectives.json:objectives[haul].desc
 msgid "Bot Bay. It sells your robots' bales for you."
@@ -12680,7 +12680,7 @@ msgstr "Busdepot"
 msgid "Last Bus"
 msgstr "Letzter Bus"
 
-#: data/planets.json:verdance.hubs[bus_depot].desc
+#: data/planets.json:verdance.hubs[bus_depot].desc data/planets.json:verdance.hubs[tank_hill].desc
 msgid "An old base off the route. Wake it for parts."
 msgstr "Eine alte Basis abseits der Route. Weck sie für Teile."
 
@@ -12703,10 +12703,6 @@ msgstr "Tankhügel"
 #: data/planets.json:verdance.hubs[tank_hill].landmark.name
 msgid "Hill Tank"
 msgstr "Hügeltank"
-
-#: data/planets.json:verdance.hubs[tank_hill].desc
-msgid "An old base off the route. Wake it for Parts."
-msgstr "Eine alte Basis abseits der Route. Weck sie für Teile."
 
 #: data/planets.json:verdance.hubs[lake_light].name
 msgid "Lake Light"
@@ -16989,29 +16985,41 @@ msgstr "Eine Rostwelt, grün. Die alten Kräne haben Blumen zu ihren Füßen. Di
 #~ msgid "Re-survey      %s cubes"
 #~ msgstr "Neu vermessen      %s Würfel"
 
+#~ msgid "On to ten clean hexes. Your robots are learning from you, Lumi."
+#~ msgstr "Auf zu zehn sauberen Hexfeldern. Deine Roboter lernen von dir, Lumi."
+
 #~ msgid "HEX  %d%% CLEAR"
 #~ msgstr "HEX  %d%% SAUBER"
 
 #~ msgid "HEX  CLEAR"
 #~ msgstr "HEX  SAUBER"
 
-#~ msgid "LOCKED"
-#~ msgstr "GESPERRT"
+#~ msgid "Built: %s. It is this base's own."
+#~ msgstr "Gebaut: %s. Gehört zu dieser Basis."
 
-#~ msgid "You can buy this now!"
-#~ msgstr "Das kannst du jetzt kaufen!"
+#~ msgid "Restored: %d%% clean"
+#~ msgstr "Wiederhergestellt: %d%% sauber"
 
-#~ msgid "Bring every cube to the bench by the pod."
-#~ msgstr "Bring jeden Würfel zur Werkbank bei der Kapsel."
+#~ msgid "Restored. Next: take the rocket to %s."
+#~ msgstr "Wiederhergestellt. Weiter: mit der Rakete nach %s."
 
-#~ msgid "Clear the junk around the crate"
-#~ msgstr "Räum den Schrott um die Kiste weg"
+#~ msgid "Bases restored: %d of %d"
+#~ msgstr "Basen wiederhergestellt: %d von %d"
 
-#~ msgid "Ten hexes next. Let the robots do their share."
-#~ msgstr "Als Nächstes zehn Hexfelder. Lass die Roboter ihren Teil tun."
+#~ msgid "E   Rocket: choose a destination"
+#~ msgstr "E   Rakete: Ziel wählen"
+
+#~ msgid "An old base off the route. Wake it for Parts."
+#~ msgstr "Eine alte Basis abseits der Route. Weck sie für Teile."
+
+#~ msgid "The Cradle is home. Verdance is yours to keep cleaning for as long as you like."
+#~ msgstr "Die Cradle ist zu Hause. Räum Verdance weiter auf, so lange du magst."
 
 #~ msgid "Fix the Settlers' old workbench: press  {interact}"
 #~ msgstr "Alte Werkbank der Siedler reparieren: drück  {interact}"
+
+#~ msgid "LOCKED"
+#~ msgstr "GESPERRT"
 
 #~ msgid "Buy an upgrade at the workbench"
 #~ msgstr "Kauf ein Upgrade an der Werkbank"
@@ -17168,6 +17176,9 @@ msgstr "Eine Rostwelt, grün. Die alten Kräne haben Blumen zu ihren Füßen. Di
 #~ "LM-1  OPTIK   %s\n"
 #~ "IRIS  f/%.1f      TRICHTER  %d%%\n"
 #~ "%s"
+
+#~ msgid "Bring every cube to the bench by the pod."
+#~ msgstr "Bring jeden Würfel zur Werkbank bei der Kapsel."
 
 #~ msgid "A helper that cleans or carries bales. Not the fastest at anything, but always where it is needed."
 #~ msgstr "Ein Helfer, der sauber macht oder Ballen trägt. Nirgends der Schnellste, aber immer da, wo er gebraucht wird."
@@ -17370,6 +17381,9 @@ msgstr "Eine Rostwelt, grün. Die alten Kräne haben Blumen zu ihren Füßen. Di
 #~ msgid "A launch pad: rockets to the next district"
 #~ msgstr "Eine Startrampe: Raketen ins nächste Viertel"
 
+#~ msgid "You can buy this now!"
+#~ msgstr "Das kannst du jetzt kaufen!"
+
 #~ msgid "Style Lumi and every robot: colours, eyes, head pieces, toppers, fleet paint. New pieces unlock as you play."
 #~ msgstr "Gestalte Lumi und jeden Roboter: Farben, Augen, Kopfteile, Aufsätze, Flottenlack. Neue Teile schaltest du beim Spielen frei."
 
@@ -17492,6 +17506,9 @@ msgstr "Eine Rostwelt, grün. Die alten Kräne haben Blumen zu ihren Füßen. Di
 
 #~ msgid "A supply crate came down %s of you. Clear the junk around it."
 #~ msgstr "Eine Versorgungskiste ist %s von dir gelandet. Räum den Schrott drumherum weg."
+
+#~ msgid "Clear the junk around the crate"
+#~ msgstr "Räum den Schrott um die Kiste weg"
 
 #~ msgid "Salvage Surge"
 #~ msgstr "Bergungsschub"
