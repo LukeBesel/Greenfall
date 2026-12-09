@@ -116,6 +116,39 @@ const CUT_KINDS: Array[String] = ["reward", "achievement", "level", "low"]
 const TOAST_GAP_S: float = 2.0
 ## [v4calm] Messages cut so far (dev: the clarity log's summary).
 static var cut_count: int = 0
+## [g8film] While a story film that plays in the live world owns the bar (story/verdance_ending.gd),
+## toasts are kept and shown when it is over: an achievement line sat in the film's subtitle place.
+static var film_holds_toasts: bool = false
+var _held_toasts: Array = []
+
+
+## A film takes the bar (true) or gives it back (false). Taking it also lifts off the toasts that are
+## already waiting or showing: they came up in the film's subtitle place as soon as the bar was free.
+static func film_hold(on: bool) -> void:
+	film_holds_toasts = on
+	var bar: Subtitles = current
+	if not on or bar == null or not is_instance_valid(bar):
+		return
+	var keep: Array[Dictionary] = []
+	for q: Dictionary in bar._queue:
+		if str(q.get("speaker", "")).begins_with("toast:"):
+			bar._held_toasts.append([str(q["text"]), str(q["speaker"]).trim_prefix("toast:")])
+		else:
+			keep.append(q)
+	bar._queue = keep
+	if str(bar._cur.get("speaker", "")).begins_with("toast:") and bar._phase in [1, 2, 3]:
+		bar._held_toasts.push_front([str(bar._cur["text"]), str(bar._cur["speaker"]).trim_prefix("toast:")])
+		bar.show_now("")
+
+
+## Shows the toasts a film held back (called every frame; nothing to do while one plays).
+func _flush_held_toasts() -> void:
+	if film_holds_toasts or _held_toasts.is_empty():
+		return
+	var held: Array = _held_toasts.duplicate()
+	_held_toasts.clear()
+	for h: Array in held:
+		queue_toast(str(h[0]), str(h[1]))
 
 
 ## [v4calm] True when a toast is cut (never shown). Same kind mapping as queue_toast.
@@ -506,6 +539,9 @@ func queue_line(text: String, speaker: String = "") -> void:
 
 ## [onboard2] A toast on the message line (see TOAST_KINDS).
 func queue_toast(text: String, kind: String = "info") -> void:
+	if film_holds_toasts:  # [g8film] the ending film has the bar: the toast waits for its end
+		_held_toasts.append([text, kind])
+		return
 	text = tr(text) if text != "" else text
 	if text.strip_edges() == "":
 		return
@@ -864,6 +900,7 @@ func _is_low() -> bool:
 
 
 func _process(delta: float) -> void:
+	_flush_held_toasts()
 	if not is_equal_approx(Settings.text_factor(), _factor_applied):  # [a11y] interface scale changed under Text size
 		_factor_applied = Settings.text_factor()
 		_apply_settings()
