@@ -152,10 +152,29 @@ func test_one_stinger_of_a_kind_at_a_time() -> void:
 	Audio._sting_last.clear()
 	assert_true(Audio._sting_ok("upgrade", 100.0))
 	assert_false(Audio._sting_ok("upgrade", 100.1), "the same stinger a moment later is dropped")
-	assert_true(Audio._sting_ok("hex_clean", 100.1), "another stinger may play")
-	assert_true(Audio._sting_ok("upgrade", 100.0 + SoundCfg.sting_gap("upgrade") + 0.01), "and the same one again after its gap")
+	assert_true(Audio._sting_ok("level_up", 100.1), "a bigger moment's stinger may still play at once (stingers take turns by rank)")
+	assert_true(Audio._sting_ok("upgrade", 100.1 + float(SoundCfg._d("sting_turns").get("gap_s", 0.0)) + 0.01), "and the same one again after its gap and the other's turn")
 	assert_gte(SoundCfg.sting_gap("upgrade"), 0.5)
 	Audio._sting_last.clear()
+	Audio._sting_any_s = -100.0
+
+
+## A base wakes just after Lumi lands: the arrival motif, a hex-clean stinger and the wake's own
+## stinger came inside eight seconds, with hex level-ups before and after.
+func test_stingers_take_turns_and_the_bigger_moment_wins() -> void:
+	Audio._sting_last.clear()
+	Audio._sting_any_s = -100.0
+	assert_true(Audio._sting_ok("motif", 200.0), "the arrival motif")
+	assert_false(Audio._sting_ok("hex_clean", 201.3), "a hex-clean stinger does not land on it")
+	assert_false(Audio._sting_ok("level_up", 203.0), "nor a level-up inside the motif's turn")
+	assert_true(Audio._sting_ok("level_up", 204.5), "the wake's stinger after the turn")
+	assert_false(Audio._sting_ok("level_up", 207.0), "hex levels raised by the wake do not repeat it")
+	assert_false(Audio._sting_ok("hex_clean", 207.5))
+	assert_true(Audio._sting_ok("hex_clean", 209.0), "and play goes on")
+	assert_true(Audio._sting_ok("level_up", 210.0) == false, "level_up keeps its own 8 s gap")
+	assert_true(Audio._sting_ok("motif", 210.5), "a bigger moment may play at once")
+	Audio._sting_last.clear()
+	Audio._sting_any_s = -100.0
 
 
 ## The envelope's strongest 15-45 Hz component, relative to its mean (a steady chop's depth).

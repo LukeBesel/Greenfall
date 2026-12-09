@@ -60,6 +60,8 @@ var _hush: float = 0.0  # 0..1, smoothed
 const MACHINE_NEAR_M: float = 12.0
 const MACHINE_FAR_M: float = 60.0
 var _loop_tune: Dictionary = {}  # loop name -> pitch factor picked when it last started
+var _sting_any: String = ""  # the last stinger that played, of any kind
+var _sting_any_s: float = -100.0
 var _sting_last: Dictionary = {}  # sting name -> real second it last played
 var _tunes_hush: bool = false  # [tunes] a song (or the quiet between songs) owns the music
 ## [v6sound] Game seconds (follows the time scale): the per-sound gap gate and the sound log.
@@ -637,10 +639,20 @@ func music_sting(sting_name: String) -> void:
 
 
 ## True (and notes the time) when stinger `sting_name` may play at real second `now_s`.
+## Stingers also take turns (data/sound.json sting_turns): after any stinger, another kind waits
+## `gap_s`, unless it ranks higher (later in `rank`), which may play at once. A base waking, with
+## Lumi just landed, played the arrival motif, a hex-clean stinger and the wake's own stinger
+## inside eight seconds, with hex level-ups before and after it.
 func _sting_ok(sting_name: String, now_s: float) -> bool:
 	if now_s - float(_sting_last.get(sting_name, -100.0)) < SoundCfg.sting_gap(sting_name):
 		return false
+	var turns: Dictionary = SoundCfg._d("sting_turns")
+	var rank: Array = turns.get("rank", [])
+	if now_s - _sting_any_s < float(turns.get("gap_s", 0.0)) and rank.find(sting_name) <= rank.find(_sting_any):
+		return false
 	_sting_last[sting_name] = now_s
+	_sting_any = sting_name
+	_sting_any_s = now_s
 	return true
 
 
