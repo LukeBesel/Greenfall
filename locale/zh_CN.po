@@ -414,7 +414,7 @@ msgid "Rocket upgraded: %s."
 msgstr "火箭已升级：%s。"
 
 #: automation/stations.gd:122 automation/telescope.gd:106 robots/fabricator/bot_fabricator.gd:92
-#: systems/camp/yard_builds.gd:88 ui/stations_panel.gd:97
+#: systems/camp/yard_builds.gd:94 ui/stations_panel.gd:97
 msgid "Built."
 msgstr "已建造。"
 
@@ -422,7 +422,7 @@ msgstr "已建造。"
 msgid "Requires research: %s."
 msgstr "需要研究：%s。"
 
-#: automation/stations.gd:129 automation/trash_bin.gd:85 systems/camp/yard_builds.gd:93
+#: automation/stations.gd:129 automation/trash_bin.gd:85 systems/camp/yard_builds.gd:99
 #: ui/stations_panel.gd:98
 msgid "Requires base level %d."
 msgstr "需要基地等级 %d。"
@@ -464,8 +464,8 @@ msgid "Requires base level %d or research: %s."
 msgstr "需要基地等级 %d 或研究：%s。"
 
 #: automation/telescope.gd:112 automation/trash_bin.gd:87 robots/fabricator/bot_fabricator.gd:96
-#: systems/camp/camp.gd:443 systems/camp/hub_builds.gd:73 systems/camp/hub_builds.gd:150
-#: systems/camp/hub_builds.gd:160 systems/camp/hub_builds.gd:188 systems/camp/yard_builds.gd:98
+#: systems/camp/camp.gd:441 systems/camp/hub_builds.gd:73 systems/camp/hub_builds.gd:150
+#: systems/camp/hub_builds.gd:160 systems/camp/hub_builds.gd:188 systems/camp/yard_builds.gd:104
 #: ui/telescope_panel.gd:41
 msgid "Not enough materials."
 msgstr "材料不足。"
@@ -679,7 +679,7 @@ msgstr "E   在这里建造：%s  (%s)"
 msgid "Building it needs %s."
 msgstr "建造它需要 %s。"
 
-#: planet/sites/far_yard.gd:341
+#: planet/sites/far_yard.gd:344
 msgid "Built: %s. It belongs to this base."
 msgstr "建好了：%s。它属于这座基地。"
 
@@ -1319,7 +1319,7 @@ msgstr "水箱已放置。附近的浇水机器人会来这里补水。"
 msgid "WATER"
 msgstr "水"
 
-#: robots/fabricator/bot_fabricator.gd:94 systems/camp/yard_builds.gd:96
+#: robots/fabricator/bot_fabricator.gd:94 systems/camp/yard_builds.gd:102
 msgid "Not yet."
 msgstr "还不行。"
 
@@ -1616,7 +1616,7 @@ msgstr "E   打开工作台"
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "升级需要工作台。回基地去吧。"
 
-#: scenes/slice_orbit.gd:1190 systems/camp/camp.gd:252
+#: scenes/slice_orbit.gd:1190 systems/camp/camp.gd:250
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "工作台修好了！在它旁边按 %s 购买升级。"
 
@@ -2907,7 +2907,7 @@ msgstr "E   向地精巡逻队敬礼"
 msgid "Every plinth is full. The Museum is complete: everything Lumi found, kept for whoever comes next."
 msgstr "所有展台都已摆满。博物馆完成了：Lumi 找到的一切，为后来的人保存。"
 
-#: systems/perf_bench.gd:379 ui/pause_menu.gd:114
+#: systems/perf_bench.gd:471 ui/pause_menu.gd:114
 msgid "F9: speed test"
 msgstr "F9：速度测试"
 
@@ -3194,15 +3194,15 @@ msgstr "造好Glim后，它就是你的收音机。"
 msgid "E   open the Bot Bay"
 msgstr "E   打开机器人舱"
 
-#: systems/camp/camp.gd:427
+#: systems/camp/camp.gd:425
 msgid "E   %s (Lv %d): fully upgraded"
 msgstr "E   %s（%d 级）：已满级"
 
-#: systems/camp/camp.gd:433
+#: systems/camp/camp.gd:431
 msgid "E   %s (Lv %d): upgrade to %s for %s"
 msgstr "E   %s（%d 级）：升级为 %s，需要 %s"
 
-#: systems/camp/camp.gd:439
+#: systems/camp/camp.gd:437
 msgid "Trash bin upgraded: %s. Bales sell for %d%% here."
 msgstr "垃圾桶已升级：%s。捆包在这里按 %d%% 出售。"
 
@@ -3234,11 +3234,11 @@ msgstr "一座大厅，为卢米找到的每件东西都设了展台，留给后
 msgid "%s built."
 msgstr "%s 建好了。"
 
-#: systems/camp/yard_builds.gd:90
+#: systems/camp/yard_builds.gd:96
 msgid "Repair the workbench first."
 msgstr "先修好工作台。"
 
-#: systems/camp/yard_builds.gd:96
+#: systems/camp/yard_builds.gd:102
 msgid "Grow your first seed first."
 msgstr "先让你的第一颗种子长出来。"
 
