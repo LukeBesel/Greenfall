@@ -42,6 +42,9 @@ the Mac (Metal, Forward+, High, 60 fps). Boards: `light_board.jpg`, `regrowth_bo
 - Perf budget (docs/PERFORMANCE.md): the kit draws 12 surfaces (was 34) and 3 shadow casters (was 19, near trees only).
   Measured in the rendered stages run on open land, Low, Lumi in the middle of 127 grown hexes: 5.9k triangles at level 1,
   15.7k at 2, 62.6k at 3, 87.4k at 4, 90.7k at 5 (budget 250k). Not measured at Medium to Ultra or on the Mac.
+- On the town track's dark swept earth (art/town merged in a side worktree, not on this branch yet) the sward read yellow-lime:
+  its colours and dry tips are quieter. Frames of the five levels on that ground: `regrowth_on_town_ground.jpg`. The cleaned
+  field at dusk is 25-27 on the ground band there (the earth is dark): under the art direction's 40.
 - Not done: `sphere_water.gd`'s dead F_NEAR scan; the black-MultiMesh check for meadow.gd and the ivy cards; the film's sky shot.
 
 ## Open
