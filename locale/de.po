@@ -2251,8 +2251,8 @@ msgid "Empty your chest into the trash bin"
 msgstr "Leere deine Brust in die Mülltonne"
 
 #: story/tutorial.gd:13 data/goals.json:goals[upgrade_1].text
-msgid "Buy an upgrade at the workbench"
-msgstr "Kauf ein Upgrade an der Werkbank"
+msgid "Buy a workbench upgrade"
+msgstr "Kauf ein Werkbank-Upgrade"
 
 #: story/tutorial.gd:19
 msgid "Lumi is back on the job"
@@ -12252,16 +12252,16 @@ msgid "It's WREN, up on the Cradle. I never stopped listening for you."
 msgstr "Hier ist WREN, oben auf der Cradle. Ich habe nie aufgehört, nach dir zu lauschen."
 
 #: data/objectives.json:wren_brief.lines
-msgid "Clean the ground and it turns green by itself. Green fills your Bloom Core, and it shows the Cradle the way home."
-msgstr "Mach den Boden sauber, und er wird von selbst grün. Grün füllt deinen Blütenkern, und es zeigt der Cradle den Weg nach Hause."
+msgid "Clean the ground and Verdance turns green by itself. Green fills your Bloom Core, and it shows the Cradle the way home."
+msgstr "Mach den Boden sauber, und Verdance wird von selbst grün. Das Grün füllt deinen Blütenkern und zeigt der Cradle den Weg nach Hause."
 
 #: data/objectives.json:brief.lines
 msgid "Lumi... it's WREN. Can you hear me? I can hardly reach you down there."
 msgstr "Lumi... hier ist WREN. Hörst du mich? Ich erreiche dich da unten kaum."
 
 #: data/objectives.json:brief.lines
-msgid "Find the old workbench, Lumi. Build a signal tower, so we can [glitch]talk ag—[/glitch]"
-msgstr "Finde die alte Werkbank, Lumi. Bau einen Funkturm, damit wir [glitch]wieder re—[/glitch]"
+msgid "Fix the old workbench. Pick up trash, find parts, and build a signal tower so we can [glitch]talk ag—[/glitch]"
+msgstr "Reparier die alte Werkbank. Sammle Müll, finde Teile und bau einen Signalturm, damit wir [glitch]wieder re—[/glitch]"
 
 #: data/objectives.json:objectives[dump3].text
 msgid "Fill the trash bin 3 times"
@@ -16917,6 +16917,15 @@ msgstr "Dieser Portalkran verschrottete die Bergbauflotte, als das Geld ausging.
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Eine Rostwelt, grün. Die alten Kräne haben Blumen zu ihren Füßen. Die Bücher sind geschlossen, {name}. Wir haben sie ausgeglichen."
 
+#~ msgid "Buy an upgrade at the workbench"
+#~ msgstr "Kauf ein Upgrade an der Werkbank"
+
+#~ msgid "Clean the ground and it turns green by itself. Green fills your Bloom Core, and it shows the Cradle the way home."
+#~ msgstr "Mach den Boden sauber, und er wird von selbst grün. Grün füllt deinen Blütenkern, und es zeigt der Cradle den Weg nach Hause."
+
+#~ msgid "Find the old workbench, Lumi. Build a signal tower, so we can [glitch]talk ag—[/glitch]"
+#~ msgstr "Finde die alte Werkbank, Lumi. Bau einen Funkturm, damit wir [glitch]wieder re—[/glitch]"
+
 #~ msgid "The bin turns trash into cubes. The workbench builds with them."
 #~ msgstr "Die Tonne macht aus Müll Würfel. Die Werkbank baut damit."
 
@@ -16955,9 +16964,6 @@ msgstr "Eine Rostwelt, grün. Die alten Kräne haben Blumen zu ihren Füßen. Di
 
 #~ msgid "Clean the ground, and Verdance turns green by itself. That green fills your Bloom Core, and it shows the Cradle the way home."
 #~ msgstr "Mach den Boden sauber, und Verdance wird von selbst grün. Dieses Grün füllt deinen Blütenkern, und es zeigt der Cradle den Weg nach Hause."
-
-#~ msgid "Fix the old workbench. Pick up trash, find parts, and build a signal tower so we can [glitch]talk ag—[/glitch]"
-#~ msgstr "Reparier die alte Werkbank. Sammle Müll, finde Teile und bau einen Signalturm, damit wir [glitch]wieder re—[/glitch]"
 
 #~ msgid "The bin turns trash into cubes. The bench builds with them."
 #~ msgstr "Die Tonne macht aus Müll Würfel. Die Werkbank baut damit."

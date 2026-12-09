@@ -10,7 +10,7 @@ const STEPS: Array[Dictionary] = [
 	{"id": "repair", "text": "Fix the Settlers' old workbench: press  {interact}"},
 	{"id": "scoop", "text": "Pick up trash: hold  {scoop}", "goal": 8},
 	{"id": "dump", "text": "Empty your chest into the trash bin"},
-	{"id": "upgrade", "text": "Buy an upgrade at the workbench"},  # [v10ui] short: the bench's own prompt shows the key
+	{"id": "upgrade", "text": "Buy a workbench upgrade"},  # [v10ui] short: the bench's own prompt shows the key
 ]
 # [onboard2] QA P2: every early step uses what Lumi has at the start (the broken bench, his scoop,
 # the trash bin). Bales come later, with the Baler (story objectives, data/objectives.json).

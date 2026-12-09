@@ -2245,8 +2245,8 @@ msgid "Empty your chest into the trash bin"
 msgstr "把胸舱里的垃圾倒进垃圾桶"
 
 #: story/tutorial.gd:13 data/goals.json:goals[upgrade_1].text
-msgid "Buy an upgrade at the workbench"
-msgstr "在工作台购买一项升级"
+msgid "Buy a workbench upgrade"
+msgstr "在工作台买一个升级"
 
 #: story/tutorial.gd:19
 msgid "Lumi is back on the job"
@@ -12235,16 +12235,16 @@ msgid "It's WREN, up on the Cradle. I never stopped listening for you."
 msgstr "我是 WREN，在上面的 Cradle号上。我一直在听你的消息，从没停过。"
 
 #: data/objectives.json:wren_brief.lines
-msgid "Clean the ground and it turns green by itself. Green fills your Bloom Core, and it shows the Cradle the way home."
-msgstr "把地面清理干净，它就会自己变绿。绿意会充满你的绽放核心，也会给 Cradle号指出回家的路。"
+msgid "Clean the ground and Verdance turns green by itself. Green fills your Bloom Core, and it shows the Cradle the way home."
+msgstr "把地面清干净，Verdance 自己就会变绿。绿色会充满你的绽放核心，也给 Cradle号 指明回家的路。"
 
 #: data/objectives.json:brief.lines
 msgid "Lumi... it's WREN. Can you hear me? I can hardly reach you down there."
 msgstr "Lumi……我是 WREN。听得见吗？我快够不到下面的你了。"
 
 #: data/objectives.json:brief.lines
-msgid "Find the old workbench, Lumi. Build a signal tower, so we can [glitch]talk ag—[/glitch]"
-msgstr "找到那张旧工作台，Lumi。建一座信号塔，这样我们就能[glitch]再说上——[/glitch]"
+msgid "Fix the old workbench. Pick up trash, find parts, and build a signal tower so we can [glitch]talk ag—[/glitch]"
+msgstr "把旧工作台修好。捡垃圾，找零件，建一座信号塔，这样我们就能[glitch]再说上——[/glitch]"
 
 #: data/objectives.json:objectives[dump3].text
 msgid "Fill the trash bin 3 times"
@@ -16900,6 +16900,15 @@ msgstr "资金耗尽时，那座龙门吊把采矿船队拆成了废铁。方舟
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了，{name}。我们把它平了。"
 
+#~ msgid "Buy an upgrade at the workbench"
+#~ msgstr "在工作台购买一项升级"
+
+#~ msgid "Clean the ground and it turns green by itself. Green fills your Bloom Core, and it shows the Cradle the way home."
+#~ msgstr "把地面清理干净，它就会自己变绿。绿意会充满你的绽放核心，也会给 Cradle号指出回家的路。"
+
+#~ msgid "Find the old workbench, Lumi. Build a signal tower, so we can [glitch]talk ag—[/glitch]"
+#~ msgstr "找到那张旧工作台，Lumi。建一座信号塔，这样我们就能[glitch]再说上——[/glitch]"
+
 #~ msgid "The bin turns trash into cubes. The workbench builds with them."
 #~ msgstr "垃圾桶把垃圾变成方块。工作台用方块来建造。"
 
@@ -16938,9 +16947,6 @@ msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了
 
 #~ msgid "Clean the ground, and Verdance turns green by itself. That green fills your Bloom Core, and it shows the Cradle the way home."
 #~ msgstr "把地面清理干净，Verdance就会自己变绿。这份绿意会充满你的绽放核心，也会给摇篮号指出回家的路。"
-
-#~ msgid "Fix the old workbench. Pick up trash, find parts, and build a signal tower so we can [glitch]talk ag—[/glitch]"
-#~ msgstr "把旧工作台修好。捡垃圾，找零件，建一座信号塔，这样我们就能[glitch]再说上——[/glitch]"
 
 #~ msgid "The bin turns trash into cubes. The bench builds with them."
 #~ msgstr "垃圾桶把垃圾变成方块。工作台用方块来建造。"

@@ -2248,8 +2248,8 @@ msgid "Empty your chest into the trash bin"
 msgstr "[Émþţý ýôûŕ çĥéšţ îñţô ţĥé ţŕàšĥ bîñ ~~~~~~~~~]"
 
 #: story/tutorial.gd:13 data/goals.json:goals[upgrade_1].text
-msgid "Buy an upgrade at the workbench"
-msgstr "[Bûý àñ ûþĝŕàðé àţ ţĥé ŵôŕķbéñçĥ ~~~~~~~~]"
+msgid "Buy a workbench upgrade"
+msgstr "[Bûý à ŵôŕķbéñçĥ ûþĝŕàðé ~~~~~]"
 
 #: story/tutorial.gd:19
 msgid "Lumi is back on the job"
@@ -12249,16 +12249,16 @@ msgid "It's WREN, up on the Cradle. I never stopped listening for you."
 msgstr "[Îţ'š ŴŔÉÑ, ûþ ôñ ţĥé Çŕàðļé. Î ñévéŕ šţôþþéð ļîšţéñîñĝ ƒôŕ ýôû. ~~~~~~~~~~~~~~~~~~~]"
 
 #: data/objectives.json:wren_brief.lines
-msgid "Clean the ground and it turns green by itself. Green fills your Bloom Core, and it shows the Cradle the way home."
-msgstr "[Çļéàñ ţĥé ĝŕôûñð àñð îţ ţûŕñš ĝŕééñ bý îţšéļƒ. Ĝŕééñ ƒîļļš ýôûŕ Bļôôm Çôŕé, àñð îţ šĥôŵš ţĥé Çŕàðļé ţĥé ŵàý ĥômé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Clean the ground and Verdance turns green by itself. Green fills your Bloom Core, and it shows the Cradle the way home."
+msgstr "[Çļéàñ ţĥé ĝŕôûñð àñð Véŕðàñçé ţûŕñš ĝŕééñ bý îţšéļƒ. Ĝŕééñ ƒîļļš ýôûŕ Bļôôm Çôŕé, àñð îţ šĥôŵš ţĥé Çŕàðļé ţĥé ŵàý ĥômé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/objectives.json:brief.lines
 msgid "Lumi... it's WREN. Can you hear me? I can hardly reach you down there."
 msgstr "[Ļûmî... îţ'š ŴŔÉÑ. Çàñ ýôû ĥéàŕ mé? Î çàñ ĥàŕðļý ŕéàçĥ ýôû ðôŵñ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/objectives.json:brief.lines
-msgid "Find the old workbench, Lumi. Build a signal tower, so we can [glitch]talk ag—[/glitch]"
-msgstr "[Fîñð ţĥé ôļð ŵôŕķbéñçĥ, Ļûmî. Bûîļð à šîĝñàļ ţôŵéŕ, šô ŵé çàñ [glitch]ţàļķ àĝ—[/glitch] ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Fix the old workbench. Pick up trash, find parts, and build a signal tower so we can [glitch]talk ag—[/glitch]"
+msgstr "[Fîx ţĥé ôļð ŵôŕķbéñçĥ. Þîçķ ûþ ţŕàšĥ, ƒîñð þàŕţš, àñð bûîļð à šîĝñàļ ţôŵéŕ šô ŵé çàñ [glitch]ţàļķ àĝ—[/glitch] ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/objectives.json:objectives[dump3].text
 msgid "Fill the trash bin 3 times"
