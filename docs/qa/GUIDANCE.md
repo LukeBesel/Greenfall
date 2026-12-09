@@ -87,3 +87,7 @@ Frames: `docs/qa/guide/steps_day_newart.jpg` (day, the checklist's first and las
   the end card, the bloom finale, `walk_input` RB, `beam_audit` hub_fly_N short of the price); `walk_travel_all` not yet attributed.
 - Night frames on the new art: `docs/qa/guide/steps_night_newart.jpg`. The beam, ring and trail read well at night; the outlined
   hex at "Clean the glowing hex" cannot be seen at night either (a faint blue patch).
+- A 59-game-minute strict clarity run on the merged branch (`screenshots/guide/clarity60_merged.log`): 0 faults at home (0 to
+  30 min); no second card at the far bases any more; 51 `FAULT(two)`, every one "beam, landmark mark" at a far base (G2,
+  `planet/sites/hub_purpose.gd` `_mark`). No `empty`, `nothing`, `stuck`, `mismatch` or `reach` fault. 1 nudge. 8 bursts of 4
+  messages in 30 s, at 3.7, 6.7, 23.0, 26.8, 33.4, 41.3, 42.4 and 49.6 min (calm).
