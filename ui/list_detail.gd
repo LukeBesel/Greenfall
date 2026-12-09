@@ -706,7 +706,7 @@ func _show_detail(it: Dictionary) -> void:
 		_d_req.text = tr("REQUIRES   %s") % req
 		_d_req.add_theme_color_override("font_color", Color(1.0, 0.6, 0.45) if st == "short" else UITheme.MUTED)
 	else:
-		_d_req.text = tr("You can buy this now!") if st == "ready" else (need_text(it.get("price", {})) if st == "short" else "")  # [v3clear] [v9d] the one blocking need
+		_d_req.text = tr("You can buy this now.") if st == "ready" else (need_text(it.get("price", {})) if st == "short" else "")  # [v3clear] [v9d] the one blocking need
 		_d_req.add_theme_color_override("font_color", BenchKit.OK if st == "ready" else Color(1.0, 0.6, 0.45))
 	_d_req.visible = _d_req.text != ""
 	var action: String = str(it.get("action", ""))
@@ -829,7 +829,7 @@ static func short_text(price: Dictionary) -> String:
 		if need > have + 0.001:
 			miss.append(TranslationServer.translate("%s more %s") % [Currencies.missing_text(cid, need), Currencies.display_name(cid).to_lower()])
 			if how == "":
-				how = TranslationServer.translate("Pick up trash to earn them.") if cid == "cubes" else TranslationServer.translate("Dig up parts and salvage junk to get them.")
+				how = TranslationServer.translate("Pick up trash to earn them.") if cid == "cubes" else TranslationServer.translate("Dig up parts, or find them in trash.")
 	if miss.is_empty():
 		return ""
 	return TranslationServer.translate("Need %s. %s") % [", ".join(miss), how]  # [v5text] no English "and"

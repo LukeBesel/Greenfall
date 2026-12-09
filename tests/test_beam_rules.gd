@@ -84,7 +84,7 @@ func test_earn_first_only_judges_the_step_on_the_card() -> void:
 func test_too_heavy_points_at_the_bench_only_when_lift_can_be_paid() -> void:
 	var was_c: BigNum = GameState.get_currency("cubes")
 	var o: Objectives = _objectives(_world(), [])
-	o.situation = "Too heavy. Upgrade Lift at the bench."
+	o.situation = "Too heavy. Buy Lift Strength at the workbench."
 	o.situation_to = "bench"
 	GameState.currencies["cubes"] = BigNum.from_float(0.0)
 	assert_eq(o.situation_target(), [], "no cubes: the step's own target holds")

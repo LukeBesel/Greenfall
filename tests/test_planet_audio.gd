@@ -342,6 +342,42 @@ func test_a_hex_cleaned_far_away_plays_no_stinger() -> void:
 	Audio._sting_last.clear()
 
 
+class FieldWorld:
+	extends Node
+	var field: FakeField
+
+
+class FakeField:
+	extends RefCounted
+	var at: Vector3
+
+	func hex_center(_h: int) -> Vector3:
+		return at
+
+
+## Hexes level up by themselves all over the cleaned land; each asked for the level-up stinger.
+func test_a_hex_levelling_up_far_away_plays_no_stinger() -> void:
+	var cam := Camera3D.new()
+	add_child_autofree(cam)
+	cam.make_current()
+	var world := FieldWorld.new()
+	add_child_autofree(world)
+	world.field = FakeField.new()
+	var hooks := MusicHooks.new()
+	autofree(hooks)
+	hooks.world = world
+	Audio._sting_last.clear()
+	Audio._sting_any_s = -100.0
+	world.field.at = cam.global_position + Vector3(MusicHooks.HEX_STING_M + 50.0, 0, 0)
+	hooks._on_hex_restored(3)
+	assert_false(Audio._sting_last.has("level_up"), "out of sight: no stinger")
+	world.field.at = cam.global_position + Vector3(5.0, 0, 0)
+	hooks._on_hex_restored(4)
+	assert_true(Audio._sting_last.has("level_up"), "beside Lumi: the stinger")
+	Audio._sting_last.clear()
+	Audio._sting_any_s = -100.0
+
+
 func test_hover_spray_loop_and_duck() -> void:
 	Audio.loop("hover_spray", 0.6)
 	assert_true(Audio._loop_players.has("hover_spray"))

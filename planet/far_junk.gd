@@ -195,4 +195,4 @@ func _process(delta: float) -> void:
 		_told = true
 		if not bool(GameState.flags.get("far_junk_told", false)):
 			GameState.flags["far_junk_told"] = true
-			EventBus.toast.emit(tr("Past the survey line the junk runs too deep to start on. One district at a time: clean this one, then the rockets take us to the next."), "story")
+			EventBus.toast.emit(tr("The trash is too deep out here. Clean around your base first."), "story")

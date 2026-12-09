@@ -153,9 +153,12 @@ func step(delta: float) -> void:
 		# the centres line up. Robots are passed all on the held side; of the props only the one
 		# that was nearest ahead (a corridor between two still steers round each on its own side).
 		_dodge_t -= delta
+		# The side is judged along the way to the goal (steady), not the heading (it swings).
+		# [g11] The push itself too: measured along the heading it fell away as soon as the robot had
+		# turned off the obstacle, the robot turned back at it, and so on (a shimmy past every lamp
+		# post and every robot it met: one steering reversal a frame, --bot-motion --motion-debug).
+		var way: Vector3 = SphereMath.tangent_dir(desired, dir, heading) if spd > 0.0 else heading
 		if _dodge_t <= 0.0:
-			# The side is judged along the way to the goal (steady), not the heading (it swings).
-			var way: Vector3 = SphereMath.tangent_dir(desired, dir, heading) if spd > 0.0 else heading
 			_dodge_s = SphereSteer.nearest_ahead(dir, way, bots, 4.0, body_radius, surface.radius)[1]
 			var wa: Array = SphereSteer.nearest_ahead(dir, way, obs, 4.0, body_radius, surface.radius)
 			_wall_o = obs[int(wa[0])][0] if int(wa[0]) >= 0 else Vector3.ZERO
@@ -171,11 +174,11 @@ func step(delta: float) -> void:
 					held.append(o)
 				else:
 					free_obs.append(o)
-		var av: Vector3 = SphereSteer.avoid(dir, heading, free_obs, 4.0, body_radius, surface.radius)
+		var av: Vector3 = SphereSteer.avoid(dir, way, free_obs, 4.0, body_radius, surface.radius)
 		if not held.is_empty():
-			av += SphereSteer.avoid(dir, heading, held, 4.0, body_radius, surface.radius, _wall_s)
+			av += SphereSteer.avoid(dir, way, held, 4.0, body_radius, surface.radius, _wall_s)
 		if not bots.is_empty():
-			av += SphereSteer.avoid(dir, heading, bots, 4.0, body_radius, surface.radius, _dodge_s)
+			av += SphereSteer.avoid(dir, way, bots, 4.0, body_radius, surface.radius, _dodge_s)
 		if spd > 0.0:
 			desired = (desired + sep * 1.6 + av).normalized() if (desired + sep * 1.6 + av).length() > 0.01 else desired
 		elif sep.length() > 0.05:  # parked bots shuffle apart

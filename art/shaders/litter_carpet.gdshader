@@ -12,7 +12,7 @@ uniform float fade_from = 24.0;
 uniform float fade_to = 60.0;
 uniform float thin = 0.72;  // share of the pieces gone at the far end
 uniform float grow = 0.9;   // how much the rest grow there
-uniform vec3 far_mean : source_color = vec3(0.19, 0.165, 0.13);
+uniform vec3 far_mean : source_color = vec3(0.13, 0.115, 0.095);
 uniform float far_amt = 0.5;
 uniform float normal_depth = 0.9;
 
@@ -42,6 +42,8 @@ void fragment() {
 		discard;
 	}
 	vec3 c = a.rgb * v_tint;
+	// [a2] soiled toward its torn edge (the atlas alpha falls off there): the piece sits in the dirt
+	c *= mix(0.55, 1.0, smoothstep(0.5, 0.95, a.a));
 	ALBEDO = mix(c, far_mean, v_far * far_amt);
 	float l = dot(c, vec3(0.299, 0.587, 0.114));
 	ROUGHNESS = mix(0.5, 0.92, smoothstep(0.02, 0.25, l));  // dark = damp or film: a little sheen
