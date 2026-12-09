@@ -45,6 +45,9 @@ the Mac (Metal, Forward+, High, 60 fps). Boards: `light_board.jpg`, `regrowth_bo
 - On the town track's dark swept earth (art/town merged in a side worktree, not on this branch yet) the sward read yellow-lime:
   its colours and dry tips are quieter. Frames of the five levels on that ground: `regrowth_on_town_ground.jpg`. The cleaned
   field at dusk is 25-27 on the ground band there (the earth is dark): under the art direction's 40.
+- Night was readable but flat (fill 1.57 against a moon of 0.8): the moon key is 1.25 and the fill 1.28 on the early nights, so
+  the pad shows cast shadows and its edge. `night_moon_board.jpg`: yard 54 -> 63 mean, ground 46 -> 56, p5 19 -> 26, no crushed pixels.
+  Warm pools at lamps and lit windows are the town and bases tracks' (one lamp pool shows at the bench).
 - Not done: `sphere_water.gd`'s dead F_NEAR scan; the black-MultiMesh check for meadow.gd and the ivy cards; the film's sky shot.
 
 ## Open
