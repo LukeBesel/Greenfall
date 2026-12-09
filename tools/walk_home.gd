@@ -423,7 +423,9 @@ static func _goto(id: String) -> bool:
 	ob.changed.emit(idx)
 	await tree.create_timer(0.8).timeout
 	for k: int in 240:  # the card draws (and fades in) on its own refresh: wait for it, not a time
-		if _card()[0] != "" and (ob.target_hex >= 0 or not bool(ob.current().get("hex", false))):
+		# ...and not while it still holds the step before with its "DONE" flash (a finished step's
+		# card stays up for a moment: read then, the walk saw the old step's title).
+		if _card()[0] != "" and _card()[3] != "DONE" and (ob.target_hex >= 0 or not bool(ob.current().get("hex", false))):
 			break
 		await tree.create_timer(0.25).timeout
 	return true
