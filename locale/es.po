@@ -44,7 +44,7 @@ msgstr "Necesita %s Nv %d"
 msgid "Needs research: %s"
 msgstr "Necesita investigación: %s"
 
-#: autoload/Economy.gd:195 systems/research.gd:211
+#: autoload/Economy.gd:195 systems/research.gd:248
 msgid "Needs base level %d"
 msgstr "Requiere base de nivel %d"
 
@@ -405,7 +405,7 @@ msgstr "Nivel máximo"
 msgid "Needs the Rocket Cargo research"
 msgstr "Requiere la investigación Carga de cohete"
 
-#: automation/rocket_tiers.gd:62 systems/homeward.gd:596
+#: automation/rocket_tiers.gd:62 systems/homeward.gd:621
 msgid "Not enough cubes or parts"
 msgstr "No hay suficientes cubos o piezas"
 
@@ -503,7 +503,7 @@ msgstr "Aún no hay empacadora. Lleva tu pecho al cubo."
 msgid "+%s cubes"
 msgstr "+%s cubos"
 
-#: core/pace.gd:341 tools/walk_opening.gd:305
+#: core/pace.gd:341 tools/walk_opening.gd:315
 msgid "No loose trash now. Press [%s] for a bale, then put it on the scale."
 msgstr "Ya no se tira basura suelta. Pulsa [%s] para hacer una bala y ponla en la báscula."
 
@@ -528,6 +528,7 @@ msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "La gata ha decidido que eres suyo. Te presento a %s. Ahora vive en esta base."
 
 #: fauna/fauna.gd:2234 ui/subtitles.gd:539
+#: fauna/fauna.gd:2234 ui/subtitles.gd:462
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "Nuevo avistamiento: %s. Ya está en el Códice."
 
@@ -738,50 +739,71 @@ msgid "New: %s"
 msgstr "Nuevo: %s"
 
 #: planet/sites/hub_plan.gd:362
+#: planet/sites/hub_plan.gd:319
+msgid "Signal: %d of %d bases"
+msgstr "Señal: %d de %d bases"
+
+#: planet/sites/hub_plan.gd:341
+msgid "+%s Cubes"
+msgstr "+%s Cubos"
+
+#: planet/sites/hub_plan.gd:343
+msgid "+%d Parts"
+msgstr "+%d Piezas"
+
+#: planet/sites/hub_plan.gd:345
+msgid "+%d Seeds"
+msgstr "+%d Semillas"
+
+#: planet/sites/hub_plan.gd:349
+msgid "New: %s"
+msgstr "Nuevo: %s"
+
+#: planet/sites/hub_plan.gd:353
 msgid "New Lumi design: %s"
 msgstr "Nuevo diseño de Lumi: %s"
 
-#: planet/sites/hub_purpose.gd:177
+#: planet/sites/hub_purpose.gd:179
 msgid "%s: %d%% clean, up %d%% while you were away."
 msgstr "%s: %d%% limpio, +%d%% mientras no estabas."
 
-#: planet/sites/hub_purpose.gd:266
+#: planet/sites/hub_purpose.gd:268
 msgid "Clean hexes here to wake the %s: %d / %d"
 msgstr "Limpia hexágonos aquí para despertar: %s. %d / %d"
 
-#: planet/sites/hub_purpose.gd:268
+#: planet/sites/hub_purpose.gd:270
 msgid "Repair an outpost here: %d / %d"
 msgstr "Repara un puesto aquí: %d / %d"
 
-#: planet/sites/hub_purpose.gd:270
+#: planet/sites/hub_purpose.gd:272
 msgid "Build on the marked spot: %s (%s)"
 msgstr "Construye en el lugar marcado: %s (%s)"
 
-#: planet/sites/hub_purpose.gd:273
+#: planet/sites/hub_purpose.gd:275
 msgid "Upgrade the rocket, then wake the %s"
 msgstr "Mejora el cohete y luego despierta: %s"
 
-#: planet/sites/hub_purpose.gd:274
+#: planet/sites/hub_purpose.gd:276
 msgid "Wake the %s (%s)"
 msgstr "Despierta: %s (%s)"
 
-#: planet/sites/hub_purpose.gd:308 tools/ui_audit_run.gd:626
+#: planet/sites/hub_purpose.gd:310 tools/ui_audit_run.gd:626
 msgid "E   Wake the %s  (%s)"
 msgstr "E   Despertar: %s  (%s)"
 
-#: planet/sites/hub_purpose.gd:309
+#: planet/sites/hub_purpose.gd:311
 msgid "%s: asleep. %s"
 msgstr "%s: dormido. %s"
 
-#: planet/sites/hub_purpose.gd:314
+#: planet/sites/hub_purpose.gd:316
 msgid "The rocket can carry supplies to %d bases. Upgrade it at the workbench."
 msgstr "El cohete puede llevar suministros a %d bases. Mejóralo en el banco de trabajo."
 
-#: planet/sites/hub_purpose.gd:330
+#: planet/sites/hub_purpose.gd:332
 msgid "Waking the %s needs %s."
 msgstr "Para despertar (%s) hacen falta %s."
 
-#: planet/sites/hub_purpose.gd:356
+#: planet/sites/hub_purpose.gd:359
 msgid "%s is awake. %s keeps cleaning when you fly on."
 msgstr "%s ha despertado. %s seguirá limpiando cuando te vayas."
 
@@ -794,6 +816,15 @@ msgid "Cleans by itself: %d hexes a minute"
 msgstr "Se limpia sola: %d hexágonos por minuto"
 
 #: planet/sites/hub_purpose.gd:418
+#: planet/sites/hub_purpose.gd:393
+msgid "%s grows: level %d."
+msgstr "%s crece: nivel %d."
+
+#: planet/sites/hub_purpose.gd:424
+msgid "Cleans by itself: %d hexes a minute"
+msgstr "Se limpia sola: %d hexágonos por minuto"
+
+#: planet/sites/hub_purpose.gd:428
 msgid "%d robot working"
 msgid_plural "%d robots working"
 msgstr[0] "%d robot trabajando"
@@ -845,6 +876,43 @@ msgid "All %d bases stand. Build the drive at the rocket."
 msgstr "Las %d bases están en pie. Construye el propulsor en el cohete."
 
 #: planet/sites/hub_purpose.gd:775
+#: planet/sites/hub_purpose.gd:450
+msgid "Home: %d%% clean"
+msgstr "Casa: %d%% limpio"
+
+#: planet/sites/hub_purpose.gd:452
+msgid "Restored: %d%% clean"
+msgstr "Restaurado: %d%% limpio"
+
+#: planet/sites/hub_purpose.gd:454
+msgid "New"
+msgstr "Nuevo"
+
+#: planet/sites/hub_purpose.gd:457
+msgid "Ready to wake"
+msgstr "Listo para despertar"
+
+#: planet/sites/hub_purpose.gd:458
+msgid "Asleep: %d / %d"
+msgstr "Dormido: %d / %d"
+
+#: planet/sites/hub_purpose.gd:469 ui/globe_view.gd:667
+msgid "%s   %d%% CLEAN"
+msgstr "%s   %d%% LIMPIO"
+
+#: planet/sites/hub_purpose.gd:471
+msgid "%s   BASES %d/%d"
+msgstr "%s   BASES %d/%d"
+
+#: planet/sites/hub_purpose.gd:551
+msgid "Restored. Next: take the rocket to %s."
+msgstr "Restaurado. Siguiente: toma el cohete a %s."
+
+#: planet/sites/hub_purpose.gd:555
+msgid "All %d bases stand. Build the drive at the rocket."
+msgstr "Las %d bases están en pie. Construye el propulsor en el cohete."
+
+#: planet/sites/hub_purpose.gd:811
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
@@ -1263,6 +1331,7 @@ msgstr "No hay suficientes piezas"
 #: robots/fleet.gd:155 robots/fleet.gd:231 robots/water_net.gd:149
 #: systems/research.gd:213 systems/robot_builder.gd:350 systems/robot_builder.gd:402
 #: systems/research.gd:215 systems/robot_builder.gd:350 systems/robot_builder.gd:402
+#: systems/research.gd:252 systems/robot_builder.gd:350 systems/robot_builder.gd:402
 #: ui/globe_view.gd:604
 msgid "Not enough cubes"
 msgstr "No hay cubos suficientes"
@@ -1329,7 +1398,7 @@ msgstr "recargando en: %s (%d%%)"
 msgid "base barrel"
 msgstr "barril de la base"
 
-#: robots/robot.gd:263 systems/research.gd:421
+#: robots/robot.gd:263 systems/research.gd:458
 msgid "tank"
 msgstr "tanque"
 
@@ -1702,7 +1771,7 @@ msgstr "¡HEXÁGONO LIMPIO!  +%s"
 msgid "Milestone: %d hexes clean!"
 msgstr "Hito: ¡%d hexágonos limpios!"
 
-#: scenes/slice_orbit.gd:519 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:565
+#: scenes/slice_orbit.gd:519 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:569
 msgid "E   Fix the workbench"
 msgstr "E   Arreglar el banco de trabajo"
 
@@ -1764,7 +1833,7 @@ msgstr "Tu base ha crecido hasta donde llega la demo."
 msgid "In the full game Lumi builds the base up to level 5, plants whole districts until they thrive, grows them into a bright future city, and flies rockets to dozens of bases across the planet. Your demo progress carries over."
 msgstr "En el juego completo, Lumi sube la base hasta el nivel 5, planta distritos enteros hasta que prosperan, los convierte en una brillante ciudad del futuro y vuela en cohete a decenas de bases por todo el planeta. Tu progreso de la demo se conserva."
 
-#: steam/demo_end_screen.gd:60 ui/codex_screen.gd:796
+#: steam/demo_end_screen.gd:60 ui/codex_screen.gd:799
 msgid "Hexes cleaned"
 msgstr "Hexágonos limpiados"
 
@@ -1772,11 +1841,11 @@ msgstr "Hexágonos limpiados"
 msgid "Bales made"
 msgstr "Pacas hechas"
 
-#: steam/demo_end_screen.gd:62 ui/codex_screen.gd:811
+#: steam/demo_end_screen.gd:62 ui/codex_screen.gd:814
 msgid "Robots built"
 msgstr "Robots construidos"
 
-#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:819
+#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:822
 msgid "Time played"
 msgstr "Tiempo jugado"
 
@@ -1796,7 +1865,7 @@ msgstr "Pantalla de título"
 msgid "Keep playing: the first district stays open, at base level %d."
 msgstr "Seguir jugando: el primer distrito sigue abierto, con la base a nivel %d."
 
-#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:889 ui/main_menu.gd:649
+#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:892 ui/main_menu.gd:649
 msgid "%dh %02dm"
 msgstr "%dh %02dm"
 
@@ -1805,91 +1874,83 @@ msgstr "%dh %02dm"
 msgid "%d min"
 msgstr "%d min"
 
-#: story/bloom_finale.gd:15
-msgid "Lumi. Stop for a second. Look up."
-msgstr "Lumi. Para un segundo. Mira arriba."
-
-#: story/bloom_finale.gd:16
-msgid "Your core just hit full. Every bloom on Verdance is shining green, and the Cradle can see all of it."
-msgstr "Tu núcleo acaba de llenarse. Cada flor de Verdance brilla en verde, y el Cradle lo ve todo."
-
-#: story/bloom_finale.gd:17
-msgid "CRADLE:  GREEN DETECTED.  SEED-KEEPER LM-1 LOCATED.  BEGINNING DESCENT."
-msgstr "CRADLE:  VERDE DETECTADO.  GUARDASEMILLAS LM-1 LOCALIZADO.  INICIANDO DESCENSO."
-
 #: story/bloom_finale.gd:18
-msgid "Three hundred years we waited up there for proof the soil remembered how. You were the proof."
-msgstr "Trescientos años esperamos ahí arriba una prueba de que el suelo recordaba cómo. Tú fuiste la prueba."
+msgid "Lumi. Look up."
+msgstr "Lumi. Mira hacia arriba."
 
 #: story/bloom_finale.gd:19
-msgid "CRADLE:  WELCOME HOME, SMALL ROBOT.  ...WELCOME HOME, VERDANCE."
-msgstr "CRADLE:  BIENVENIDO A CASA, PEQUEÑO ROBOT.  ...BIENVENIDA A CASA, VERDANCE."
+msgid "CRADLE:  SIX BASES HEARD.  GREEN FOUND ON VERDANCE.  COMING DOWN."
+msgstr "CRADLE:  SEIS ESTACIONES OÍDAS.  VERDE ENCONTRADO EN VERDANCE.  BAJANDO."
 
 #: story/bloom_finale.gd:20
-msgid "It called you small. From the Cradle, that's a compliment. I checked."
-msgstr "Te ha llamado pequeño. Viniendo del Cradle, es un cumplido. Lo he comprobado."
+msgid "It waited a long time for green to come back. You cleaned the ground, and it did."
+msgstr "Esperó mucho tiempo a que volviera el verde. Tú limpiaste el suelo, y volvió."
 
 #: story/bloom_finale.gd:21
-msgid "The seed bays are open. From now on every bloom, anywhere on Verdance, fills the next Seed Ark wave."
-msgstr "Las bahías de semillas están abiertas. A partir de ahora, cada flor, en cualquier lugar de Verdance, llena la próxima oleada del Arca de Semillas."
+msgid "CRADLE:  WELCOME HOME, VERDANCE."
+msgstr "CRADLE:  BIENVENIDO A CASA, VERDANCE."
 
 #: story/bloom_finale.gd:22
-msgid "Nothing is waiting to end, {name}. Nobody is keeping score. We're home. We just keep planting."
-msgstr "Nada está esperando a terminar, {name}. Nadie lleva la cuenta. Estamos en casa. Solo seguimos plantando."
+msgid "The Settlers can come home now."
+msgstr "Los Colonos ya pueden volver a casa."
 
-#: story/bloom_finale.gd:227
+#: story/bloom_finale.gd:23
+msgid "Thank you, {name}. We are home."
+msgstr "Gracias, {name}. Estamos en casa."
+
+#: story/bloom_finale.gd:237
 msgid "The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the hologram ({open_globe})."
 msgstr "El Cradle está en casa. El Arca de Semillas está abierta: cada flor de Verdance cuenta para la próxima oleada. El progreso se ve en el holograma ({open_globe})."
 
-#: story/core_charge.gd:215
+#: story/core_charge.gd:219
 msgid "Bloom Core 100%. Lumi's core is full of green light."
 msgstr "Núcleo Floral 100%. El núcleo de Lumi está lleno de luz verde."
 
-#: story/core_charge.gd:241
+#: story/core_charge.gd:245
 msgid "Bloom Core  25%"
 msgstr "Núcleo Floral  25%"
 
-#: story/core_charge.gd:242
+#: story/core_charge.gd:246
 msgid "There. The relay just locked on. Lumi, I can hear you properly now. Clear as the old days."
 msgstr "Ahí. El relé acaba de engancharse. Lumi, ahora te oigo bien. Claro como en los viejos tiempos."
 
-#: story/core_charge.gd:262
+#: story/core_charge.gd:266
 msgid "A memory  ·  the garden deck of the Cradle"
 msgstr "Un recuerdo  ·  la cubierta jardín del Cradle"
 
-#: story/core_charge.gd:273
+#: story/core_charge.gd:277
 msgid "Remember the garden deck? You watered every bed twice, just to be sure."
 msgstr "¿Recuerdas la cubierta jardín? Regabas cada bancal dos veces, solo para asegurarte."
 
-#: story/core_charge.gd:276
+#: story/core_charge.gd:280
 msgid "Every patch you clean down there turns into a bed like these. You're not lost, Lumi. You're bringing it back."
 msgstr "Cada parcela que limpias allí abajo se vuelve un bancal como estos. No estás perdido, Lumi. Lo estás trayendo de vuelta."
 
-#: story/core_charge.gd:280
+#: story/core_charge.gd:284
 msgid "Bloom Core 25%: WREN's signal is clear now."
 msgstr "Núcleo Floral 25%: la señal de WREN ya es clara."
 
-#: story/core_charge.gd:298
+#: story/core_charge.gd:302
 msgid "Bloom Core 50%: Lumi's glow is back, brighter than it has been in years."
 msgstr "Núcleo Floral 50%: el brillo de Lumi ha vuelto, más intenso que en años."
 
-#: story/core_charge.gd:300
+#: story/core_charge.gd:304
 msgid "Half charged. You're glowing, Lumi. Properly glowing. I'd forgotten you could be this bright."
 msgstr "Media carga. Estás brillando, Lumi. Brillando de verdad. Había olvidado lo luminoso que podías ser."
 
-#: story/core_charge.gd:334
+#: story/core_charge.gd:338
 msgid "That night..."
 msgstr "Aquella noche..."
 
-#: story/core_charge.gd:358
+#: story/core_charge.gd:362
 msgid "Lumi, look up. That light. West to east, steady, not twinkling."
 msgstr "Lumi, mira arriba. Esa luz. De oeste a este, fija, sin titilar."
 
-#: story/core_charge.gd:363
+#: story/core_charge.gd:367
 msgid "That's the Cradle. When your core lit up, the ark heard it. She turned around. We're coming back for you."
 msgstr "Es el Cradle. Cuando tu núcleo se encendió, el arca lo oyó. Dio la vuelta. Volvemos a por ti."
 
-#: story/core_charge.gd:373
+#: story/core_charge.gd:377
 msgid "Bloom Core 75%: the Cradle is on its way home. Look for it crossing the night sky."
 msgstr "Núcleo Floral 75%: el Cradle vuelve a casa. Búscalo cruzando el cielo de noche."
 
@@ -2220,36 +2281,33 @@ msgstr "Mis motores no funcionan. No puedo ir a por ti."
 msgid "Lumi— I will find you— I will find—"
 msgstr "Lumi— te encontraré— te encon—"
 
-#: story/objectives.gd:311
+#: story/objectives.gd:335
 msgid "Reward: %s"
 msgstr "Recompensa: %s"
 
-#: story/objectives.gd:501
+#: story/objectives.gd:525
 msgid "Clean hexes round this base. Then wake its %s."
 msgstr "Limpia hexágonos alrededor de esta base. Luego despierta su %s."
 
-#: story/objectives.gd:576
-msgid "Objective complete  ·  %s"
-msgstr "Objetivo cumplido  ·  %s"
-
-#: story/objectives.gd:603
+#: story/objectives.gd:654
 msgid "Goal complete  ·  %s"
 msgstr "Objetivo cumplido  ·  %s"
 
-#: story/objectives.gd:1107
+#: story/objectives.gd:1323
 msgid "Baler in! Fill your chest, then press [%s] for a bale."
 msgstr "¡Empacadora lista! Llena tu cofre y pulsa [%s] para una bala."
 
 #: story/objectives.gd:1072 story/objectives.gd:1310 tools/walk_opening.gd:1040
 #: story/objectives.gd:1129 story/objectives.gd:1365 tools/walk_opening.gd:1021
+#: story/objectives.gd:1360 story/objectives.gd:1627 tools/walk_opening.gd:1031
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "Tu pecho está lleno. Pulsa [%s] para hacer un fardo."
 
-#: story/objectives.gd:1145
+#: story/objectives.gd:1393
 msgid "Your detector's found a robot part buried nearby. Follow the BURIED PART reading; it beeps once you're right on top of it."
 msgstr "Tu detector ha encontrado una pieza de robot enterrada cerca. Sigue la lectura PIEZA ENTERRADA; pita cuando estás justo encima."
 
-#: story/objectives.gd:1147
+#: story/objectives.gd:1395
 msgid "A part is buried nearby! Walk toward it until it beeps, then dig it up."
 msgstr "¡Hay una pieza enterrada cerca! Camina hacia ella hasta que pite y desentiérrala."
 
@@ -2291,42 +2349,47 @@ msgstr "Vuelve a casa: sigue el rayo hasta el humo alto."
 
 #: story/objectives.gd:1374
 #: story/objectives.gd:1366
+#: story/objectives.gd:1628
 msgid "Your chest is full. Bring it to the bin."
 msgstr "Tu pecho está lleno. Llévalo al cubo."
 
-#: story/objectives.gd:1383 story/objectives.gd:1407
+#: story/objectives.gd:1646 story/objectives.gd:1670
 msgid "Too heavy. Upgrade Lift at the bench."
 msgstr "Pesa demasiado. Mejora la Fuerza de elevación en el banco."
 
-#: story/objectives.gd:1394
+#: story/objectives.gd:1657
 msgid "Your chest is full. Follow the beam to this base's bin."
 msgstr "Tu cofre está lleno. Sigue el haz hasta el contenedor de esta base."
 
-#: story/objectives.gd:1394
+#: story/objectives.gd:1657
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "Tu pecho está lleno. Vuelve a casa: el cubo está bajo el humo alto."
 
-#: story/objectives.gd:1400 tools/walk_travel.gd:360
+#: story/objectives.gd:1663 tools/walk_travel.gd:373
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "Lleva tu bala a la báscula junto al contenedor de esta base."
 
-#: story/objectives.gd:1401
+#: story/objectives.gd:1664
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "Lleva tu fardo a casa: la báscula está bajo el humo alto."
 
-#: story/objectives.gd:1401
+#: story/objectives.gd:1664
 msgid "Carry your bale to the scale by the bin."
 msgstr "Lleva tu fardo a la báscula, junto al cubo."
 
-#: story/objectives.gd:1417
+#: story/objectives.gd:1676 ui/list_detail.gd:789
+msgid "Dig up parts and salvage junk to get them."
+msgstr "Desentierra piezas y desmonta chatarra para conseguirlas."
+
+#: story/objectives.gd:1685
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "El cohete espera en la plataforma. Casa es lo primero de su lista."
 
-#: story/objectives.gd:1418
+#: story/objectives.gd:1686
 msgid "Head home: follow the beam to the tall smoke."
 msgstr "Vuelve a casa: sigue el rayo hasta el humo alto."
 
-#: story/objectives.gd:1429
+#: story/objectives.gd:1697
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "Aquí no hay nada que recoger. Camina hasta donde haya más basura."
 
@@ -2471,6 +2534,7 @@ msgid "%d achievements unlocked. See them in the Codex ({open_codex})."
 msgstr "%d logros desbloqueados. Míralos en el Códice ({open_codex})."
 
 #: systems/achievements.gd:178 ui/notify_stack.gd:40 ui/subtitles.gd:537
+#: systems/achievements.gd:178 ui/notify_stack.gd:38 ui/subtitles.gd:460
 msgid "Achievement: %s. %s"
 msgstr "Logro: %s. %s"
 
@@ -2482,59 +2546,59 @@ msgstr "Códice: %d entradas nuevas."
 msgid "Codex entry: %s"
 msgstr "Entrada del Códice: %s"
 
-#: systems/bloom.gd:169
+#: systems/bloom.gd:189
 msgid "Verdance Bloom %d / %d  ·  next: %s"
 msgstr "Floración de Verdance %d / %d  ·  siguiente: %s"
 
-#: systems/bloom.gd:171
+#: systems/bloom.gd:191
 msgid "Seed Ark wave %d  ·  %d / %d blooms planet-wide"
 msgstr "Oleada del Arca %d  ·  %d / %d flores en el planeta"
 
-#: systems/bloom.gd:208
+#: systems/bloom.gd:229
 msgid "Wilderness: %s. New ground, new junk, new colours under it."
 msgstr "Tierras salvajes: %s. Suelo nuevo, chatarra nueva, colores nuevos debajo."
 
-#: systems/bloom.gd:255
+#: systems/bloom.gd:276
 msgid "Seed Ark wave %d planted across Verdance. The Cradle drops a gift. Next wave: %d blooms."
 msgstr "Oleada %d del Arca de Semillas plantada por Verdance. El Cradle suelta un regalo. Próxima oleada: %d flores."
 
-#: systems/bloom.gd:266
+#: systems/bloom.gd:287
 msgid "Verdance Bloom: %s. %s"
 msgstr "Floración de Verdance: %s. %s"
 
-#: systems/codex.gd:40
+#: systems/codex.gd:57
 msgid "Somewhere under the junk."
 msgstr "En algún lugar bajo la chatarra."
 
-#: systems/codex.gd:63
+#: systems/codex.gd:80
 msgid "Found on the planet it belongs to."
 msgstr "Encontrado en el planeta al que pertenece."
 
-#: systems/codex.gd:200 ui/codex_screen.gd:387
+#: systems/codex.gd:218 ui/codex_screen.gd:387
 msgid "Old Town"
 msgstr "Casco Antiguo"
 
-#: systems/codex.gd:204 ui/codex_screen.gd:387
+#: systems/codex.gd:222 ui/codex_screen.gd:387
 msgid "Wilderness bases"
 msgstr "Bases salvajes"
 
-#: systems/codex.gd:204
+#: systems/codex.gd:222
 msgid " · often %s"
 msgstr " · a menudo %s"
 
-#: systems/codex.gd:207 ui/codex_screen.gd:387 data/codex.json:categories[frontiers].name
+#: systems/codex.gd:225 ui/codex_screen.gd:387 data/codex.json:categories[frontiers].name
 msgid "Frontiers"
 msgstr "Fronteras"
 
-#: systems/codex.gd:207
+#: systems/codex.gd:225
 msgid " · %s"
 msgstr " · %s"
 
-#: systems/codex.gd:209 ui/codex_screen.gd:387
+#: systems/codex.gd:227 ui/codex_screen.gd:387
 msgid "Other worlds"
 msgstr "Otros mundos"
 
-#: systems/codex.gd:210 ui/codex_screen.gd:387
+#: systems/codex.gd:228 ui/codex_screen.gd:387
 msgid "Any district"
 msgstr "Cualquier distrito"
 
@@ -2666,7 +2730,7 @@ msgstr "Necesita %d hallazgos de la Colección (%d por ahora)"
 msgid "Needs %d Seed of the Week paint chips (%d so far)"
 msgstr "Necesita %d fichas de pintura de la Semilla de la semana (%d por ahora)"
 
-#: systems/decor.gd:124 systems/research.gd:207 systems/robot_builder.gd:348
+#: systems/decor.gd:124 systems/research.gd:244 systems/robot_builder.gd:348
 #: systems/robot_builder.gd:404 ui/stations_panel.gd:101 ui/telescope_panel.gd:44
 msgid "Needs %s"
 msgstr "Requiere %s"
@@ -2922,95 +2986,95 @@ msgstr "Esa era la señal: un escondite con una pieza rara dentro. %s"
 msgid "The signal faded. The part is still down there; the detector will find it."
 msgstr "La señal se apagó. La pieza sigue ahí abajo; el detector la encontrará."
 
-#: systems/homeward.gd:187
+#: systems/homeward.gd:203
 msgid "Wake %d old stations on %s to level %d (%d so far)"
 msgstr "Despierta %d estaciones antiguas en %s hasta el nivel %d (%d por ahora)"
 
-#: systems/homeward.gd:189
+#: systems/homeward.gd:205
 msgid "Restore %s to %d%% (%d%%) or get a base to level %d"
 msgstr "Restaura %s al %d%% (%d%%) o sube una base al nivel %d"
 
-#: systems/homeward.gd:190
+#: systems/homeward.gd:206
 msgid "Restore %s to %d%% (%d%%)"
 msgstr "Restaura %s al %d%% (%d%%)"
 
-#: systems/homeward.gd:197
+#: systems/homeward.gd:213
 msgid "Restore another planet to %d%% (best %d%%)"
 msgstr "Restaura otro planeta al %d%% (récord %d%%)"
 
-#: systems/homeward.gd:286
+#: systems/homeward.gd:302
 msgid "Needs %s: found on %s"
 msgstr "Necesita %s: se encuentra en %s"
 
-#: systems/homeward.gd:431
+#: systems/homeward.gd:454
 msgid "New tech: %s. %s"
 msgstr "Nueva tecnología: %s. %s"
 
-#: systems/homeward.gd:484
+#: systems/homeward.gd:507
 msgid "Needs the %s drive"
 msgstr "Necesita el motor %s"
 
-#: systems/homeward.gd:486
+#: systems/homeward.gd:509
 msgid "No chart yet: restore %s to %d%%"
 msgstr "Aún no hay carta: restaura %s al %d%%"
 
-#: systems/homeward.gd:580
+#: systems/homeward.gd:605
 msgid "The Homeward rocket is built"
 msgstr "El cohete del Regreso está construido"
 
-#: systems/homeward.gd:583 systems/museum.gd:117
+#: systems/homeward.gd:608 systems/museum.gd:122
 msgid "The Cradle has to answer first (Cradle Returns)"
 msgstr "El Cradle tiene que responder primero (Regreso del Cradle)"
 
-#: systems/homeward.gd:588
+#: systems/homeward.gd:613
 msgid "Needs full fuel and power. %s"
 msgstr "Necesita combustible y energía llenos. %s"
 
-#: systems/homeward.gd:590
+#: systems/homeward.gd:615
 msgid "Needs %d planet relics (%d)"
 msgstr "Necesita %d reliquias planetarias (%d)"
 
-#: systems/homeward.gd:592
+#: systems/homeward.gd:617
 msgid "Restore every planet first (%d%%)"
 msgstr "Restaura primero todos los planetas (%d%%)"
 
-#: systems/homeward.gd:594
+#: systems/homeward.gd:619
 msgid "Build it at Verdance's Cradle Returns"
 msgstr "Constrúyelo en el Regreso del Cradle de Verdance"
 
-#: systems/homeward.gd:610
+#: systems/homeward.gd:637
 msgid "Rocket drive built: %s."
 msgstr "Motor construido: %s."
 
-#: systems/homeward_director.gd:337
+#: systems/homeward_director.gd:399
 msgid "Intercepted: %s"
 msgstr "Interceptado: %s"
 
-#: systems/homeward_director.gd:352
+#: systems/homeward_director.gd:414
 msgid "%s: %s"
 msgstr "%s: %s"
 
-#: systems/homeward_director.gd:362
+#: systems/homeward_director.gd:427
 msgid "%s is restored. System: %d%%."
 msgstr "%s está restaurado. Sistema: %d%%."
 
-#: systems/homeward_director.gd:365
+#: systems/homeward_director.gd:430
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "Reliquia: %s. Elección de herencia +1 (Puente del Arca)."
 
-#: systems/homeward_director.gd:373
+#: systems/homeward_director.gd:438
 msgid "Every planet in the system is alive. The Settlers will wake to five green worlds."
 msgstr "Todos los planetas del sistema están vivos. Los Colonos despertarán ante cinco mundos verdes."
 
-#: systems/homeward_director.gd:569
+#: systems/homeward_director.gd:614
 msgid "E   launch home"
 msgstr "E   despegar hacia casa"
 
-#: systems/homeward_director.gd:569
+#: systems/homeward_director.gd:614
 msgid "E   plant the last seed"
 msgstr "E   plantar la última semilla"
 
-#: systems/homeward_director.gd:580
+#: systems/homeward_director.gd:625
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "La última semilla está en la tierra. Todo está listo. Pulsa {interact} otra vez aquí para despegar hacia casa."
 
@@ -3080,7 +3144,7 @@ msgstr "+{amount} de {stat} de {robot}"
 msgid "The Ark Bridge opens once the Cradle has come home."
 msgstr "El Puente del Arca se abre cuando el Cradle haya vuelto a casa."
 
-#: systems/late_director.gd:153
+#: systems/late_director.gd:154
 msgid "Cradle Mode: the ark's seed vault holds seeds for other worlds. Pause > Ark Bridge to see them and the Heirlooms your restoration has unlocked, or seed a new world. Garden Mode ({garden_mode}) is open too."
 msgstr "Modo Cuna: el banco de semillas del arca guarda semillas para otros mundos. Pausa > Puente del Arca para verlos junto con las reliquias que tu restauración ha desbloqueado, o siembra un mundo nuevo. El modo Jardín ({garden_mode}) también está abierto."
 
@@ -3100,43 +3164,43 @@ msgstr "Logro: %s"
 msgid "Buy for %s"
 msgstr "Comprar por %s"
 
-#: systems/museum.gd:119 systems/camp/hub_builds.gd:74 ui/glim_bench.gd:43
+#: systems/museum.gd:124 systems/camp/hub_builds.gd:74 ui/glim_bench.gd:43
 msgid "Not enough cubes, parts or seeds"
 msgstr "No hay suficientes cubos, piezas o semillas"
 
-#: systems/museum.gd:186
+#: systems/museum.gd:191
 msgid "FUTURE MUSEUM"
 msgstr "FUTURO MUSEO"
 
-#: systems/museum.gd:187
+#: systems/museum.gd:192
 msgid "for whoever comes next"
 msgstr "para quien venga después"
 
-#: systems/museum.gd:199
+#: systems/museum.gd:204
 msgid "E   build the Museum   %s"
 msgstr "E   construir el Museo   %s"
 
-#: systems/museum.gd:199
+#: systems/museum.gd:204
 msgid "Museum   %s   (%s)"
 msgstr "Museo   %s   (%s)"
 
-#: systems/museum.gd:226
+#: systems/museum.gd:231
 msgid "The Museum is built. Everything Lumi found has a place now, for whoever comes next."
 msgstr "El Museo está construido. Todo lo que Lumi encontró tiene ahora su sitio, para quien venga después."
 
-#: systems/museum.gd:251
+#: systems/museum.gd:256
 msgid "THE MUSEUM OF COMING BACK"
 msgstr "EL MUSEO DEL REGRESO"
 
-#: systems/museum.gd:252
+#: systems/museum.gd:257
 msgid "everything Lumi found, kept for whoever comes next"
 msgstr "todo lo que Lumi encontró, guardado para quien venga después"
 
-#: systems/museum.gd:283
+#: systems/museum.gd:288
 msgid "E   salute the Gnome Patrol"
 msgstr "E   saludar a la Patrulla de gnomos"
 
-#: systems/museum.gd:443
+#: systems/museum.gd:448
 msgid "Every plinth is full. The Museum is complete: everything Lumi found, kept for whoever comes next."
 msgstr "Todos los pedestales están llenos. El Museo está completo: todo lo que Lumi encontró, guardado para quien venga después."
 
@@ -3189,115 +3253,119 @@ msgstr "Ya hay un paquete de ayuda en camino."
 msgid "Needs %s cubes."
 msgstr "Necesita %s cubos."
 
-#: systems/research.gd:189
+#: systems/research.gd:224
 msgid "Unknown research"
 msgstr "Investigación desconocida"
 
-#: systems/research.gd:197
+#: systems/research.gd:228
+msgid "Comes later"
+msgstr "Llega más adelante"
+
+#: systems/research.gd:234
 msgid "Already researched"
 msgstr "Ya investigado"
 
-#: systems/research.gd:199
+#: systems/research.gd:236
 msgid "Researching now"
 msgstr "Investigando ahora"
 
-#: systems/research.gd:201
+#: systems/research.gd:238
 msgid "Already queued"
 msgstr "Ya en cola"
 
-#: systems/research.gd:213
+#: systems/research.gd:250
 msgid "Queue is full"
 msgstr "La cola está llena"
 
-#: systems/research.gd:361 ui/codex_screen.gd:893
+#: systems/research.gd:398 ui/codex_screen.gd:896
 msgid "%ds"
 msgstr "%d s"
 
-#: systems/research.gd:408 systems/research.gd:469
+#: systems/research.gd:445 systems/research.gd:506
 msgid "Research: %s"
 msgstr "Investigación: %s"
 
-#: systems/research.gd:418
+#: systems/research.gd:455
 msgid "scoop reach"
 msgstr "alcance de pala"
 
-#: systems/research.gd:418
+#: systems/research.gd:455
 msgid "scoop width"
 msgstr "anchura de pala"
 
-#: systems/research.gd:418
+#: systems/research.gd:455
 msgid "compartment size"
 msgstr "tamaño del compartimento"
 
-#: systems/research.gd:419
+#: systems/research.gd:456
 msgid "bale value"
 msgstr "valor de pacas"
 
-#: systems/research.gd:419
+#: systems/research.gd:456
 msgid "magnet radius"
 msgstr "radio del imán"
 
-#: systems/research.gd:419
+#: systems/research.gd:456
 msgid "scoop speed"
 msgstr "velocidad de pala"
 
-#: systems/research.gd:420
+#: systems/research.gd:457
 msgid "field-note cubes"
 msgstr "cubos de notas de campo"
 
-#: systems/research.gd:420
+#: systems/research.gd:457
 msgid "research speed"
 msgstr "velocidad de investigación"
 
-#: systems/research.gd:420
+#: systems/research.gd:457
 msgid "lake clarity"
 msgstr "claridad del lago"
 
-#: systems/research.gd:421
+#: systems/research.gd:458
 msgid "speed"
 msgstr "velocidad"
 
-#: systems/research.gd:421
+#: systems/research.gd:458
 msgid "work rate"
 msgstr "ritmo de trabajo"
 
-#: systems/research.gd:421
+#: systems/research.gd:458
 msgid "range"
 msgstr "alcance"
 
-#: systems/research.gd:422
+#: systems/research.gd:459
 msgid "bale quality"
 msgstr "calidad de pacas"
 
-#: systems/research.gd:422
+#: systems/research.gd:459
 msgid "carry"
 msgstr "carga"
 
-#: systems/research.gd:423
+#: systems/research.gd:460
 msgid "plant growth"
 msgstr "crecimiento de plantas"
 
-#: systems/research.gd:423
+#: systems/research.gd:460
 msgid "seeds per bloom"
 msgstr "semillas por flor"
 
-#: systems/research.gd:444
+#: systems/research.gd:481
 msgid "Unlocks the %s robot"
 msgstr "Desbloquea el robot %s"
 
-#: systems/research.gd:446
+#: systems/research.gd:483
 msgid "Unlocks %s seeds"
 msgstr "Desbloquea semillas: %s"
 
-#: systems/research.gd:448
+#: systems/research.gd:485
 msgid "Unlocks: %s"
 msgstr "Desbloquea: %s"
 
-#: systems/research.gd:659
+#: systems/research.gd:696
 msgid "New robot plans: %s. %s"
 msgstr "Nuevos planos de robot: %s. %s"
 
-#: systems/research.gd:664
+#: systems/research.gd:701
 msgid "Research complete: %s."
 msgstr "Investigación completada: %s."
 
@@ -3387,19 +3455,31 @@ msgstr "Violeta"
 msgid "Moonlight"
 msgstr "Luz de luna"
 
-#: systems/tunes.gd:392
+#: systems/tunes.gd:393
+msgid "New CD: %s by %s"
+msgstr "Nuevo CD: %s de %s"
+
+#: systems/tunes.gd:394
 msgid "New CD: %s by %s, from %s"
 msgstr "Nuevo CD: %s de %s, de %s"
 
-#: systems/tunes.gd:585
+#: systems/tunes.gd:405 ui/extras_cd_list.gd:95
+msgid "by %s"
+msgstr "de %s"
+
+#: systems/tunes.gd:406
+msgid "by %s, from %s"
+msgstr "de %s, de %s"
+
+#: systems/tunes.gd:637
 msgid "You found a CD: %s! Press %s to play it any time."
 msgstr "¡Encontraste un CD: %s! Pulsa %s para escucharlo cuando quieras."
 
-#: systems/tunes.gd:587
+#: systems/tunes.gd:639
 msgid "Glim is your radio."
 msgstr "Glim es tu radio."
 
-#: systems/tunes.gd:588
+#: systems/tunes.gd:640
 msgid "Glim will be your radio when you build it."
 msgstr "Glim será tu radio cuando lo construyas."
 
@@ -3515,7 +3595,7 @@ msgstr "%s les tararea a los brotes. La jubilación le sienta bien."
 msgid "%s points proudly at a new bud."
 msgstr "%s señala orgulloso un capullo nuevo."
 
-#: systems/extras/radio.gd:186 tools/orbit_roundtrip.gd:586
+#: systems/extras/radio.gd:186 tools/orbit_roundtrip.gd:590
 msgid "E   CD player: %s"
 msgstr "E   Reproductor de CD: %s"
 
@@ -3712,12 +3792,12 @@ msgid "Rename"
 msgstr "Renombrar"
 
 #: tools/title_walk.gd:70 tools/title_walk.gd:72 tools/title_walk.gd:77
-#: tools/title_walk.gd:78 ui/profile_picker.gd:117 ui/profile_picker.gd:236
+#: tools/title_walk.gd:78 ui/profile_picker.gd:117 ui/profile_picker.gd:239
 msgid "Delete"
 msgstr "Borrar"
 
 #: tools/title_walk.gd:75 tools/title_walk.gd:84 ui/lumi_builder.gd:191
-#: ui/profile_picker.gd:255 ui/profile_picker.gd:272
+#: ui/profile_picker.gd:258 ui/profile_picker.gd:275
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -3725,7 +3805,7 @@ msgstr "Cancelar"
 msgid "Play"
 msgstr "Jugar"
 
-#: tools/title_walk.gd:87 ui/profile_picker.gd:216
+#: tools/title_walk.gd:87 ui/profile_picker.gd:219
 msgid "Erase and start"
 msgstr "Borrar y empezar"
 
@@ -3734,7 +3814,7 @@ msgstr "Borrar y empezar"
 msgid "Settings"
 msgstr "Ajustes"
 
-#: tools/title_walk.gd:153 tools/walk_opening.gd:847 ui/main_menu.gd:413
+#: tools/title_walk.gd:153 tools/walk_opening.gd:857 ui/main_menu.gd:413
 #: ui/pause_menu.gd:91
 msgid "Quit"
 msgstr "Salir"
@@ -4159,23 +4239,23 @@ msgstr "ARTISTAS"
 msgid "%d / %d known"
 msgstr "%d / %d conocidos"
 
-#: ui/codex_artists.gd:63
+#: ui/codex_artists.gd:64
 msgid "From %s"
 msgstr "De %s"
 
-#: ui/codex_artists.gd:64
+#: ui/codex_artists.gd:65
 msgid "Not met yet"
 msgstr "Aún no descubierto"
 
-#: ui/codex_artists.gd:65
+#: ui/codex_artists.gd:66
 msgid "Find one of their CDs in the rubble on %s."
 msgstr "Encuentra uno de sus CD entre los escombros de %s."
 
-#: ui/codex_artists.gd:72
+#: ui/codex_artists.gd:73
 msgid "Your CDs (%d / %d): %s"
 msgstr "Tus CD (%d / %d): %s"
 
-#: ui/codex_screen.gd:15 ui/codex_screen.gd:825
+#: ui/codex_screen.gd:15 ui/codex_screen.gd:828
 msgid "Achievements"
 msgstr "Logros"
 
@@ -4225,6 +4305,8 @@ msgstr "%d / %d entradas"
 
 #: ui/codex_screen.gd:347 ui/codex_screen.gd:467 ui/codex_screen.gd:633
 #: ui/codex_screen.gd:648 ui/treasure_shelf.gd:90
+#: ui/codex_screen.gd:347 ui/codex_screen.gd:467 ui/codex_screen.gd:635
+#: ui/codex_screen.gd:651
 msgid "Not found yet"
 msgstr "Aún no encontrado"
 
@@ -4274,183 +4356,187 @@ msgstr "%d / %d completos"
 msgid "TRINKETS AND CURIOS"
 msgstr "BAGATELAS Y CURIOSIDADES"
 
-#: ui/codex_screen.gd:632
+#: ui/codex_screen.gd:634
 msgid "EVERY PLANET"
 msgstr "TODOS LOS PLANETAS"
 
-#: ui/codex_screen.gd:635
+#: ui/codex_screen.gd:637
 msgid "In Lumi's collection. It has a plinth in the Museum."
 msgstr "En la colección de Lumi. Tiene su pedestal en el Museo."
 
 #: ui/codex_screen.gd:637
+msgid "In Lumi's collection."
+msgstr "En la colección de Lumi."
+
+#: ui/codex_screen.gd:639
 msgid "Hint: %s"
 msgstr "Pista: %s"
 
-#: ui/codex_screen.gd:639
+#: ui/codex_screen.gd:642
 msgid "The Museum: built"
 msgstr "El Museo: construido"
 
-#: ui/codex_screen.gd:639
+#: ui/codex_screen.gd:642
 msgid "The Museum is built at Cradle Returns, near the end of the journey."
 msgstr "El Museo se construye en Cradle Returns, cerca del final del viaje."
 
-#: ui/codex_screen.gd:651
+#: ui/codex_screen.gd:654
 msgid "In your collection"
 msgstr "En tu colección"
 
-#: ui/codex_screen.gd:656
+#: ui/codex_screen.gd:659
 msgid "Hint: a shy visitor comes to Sustained and Thriving hexes. Bring a camera."
 msgstr "Pista: un visitante tímido acude a los hexágonos sostenidos y prósperos. Lleva una cámara."
 
-#: ui/codex_screen.gd:657
+#: ui/codex_screen.gd:660
 msgid "Hint: animals come back as the ground heals. Photograph them in photo mode ({photo_mode})."
 msgstr "Pista: los animales vuelven cuando el suelo sana. Fotografíalos en el modo foto ({photo_mode})."
 
-#: ui/codex_screen.gd:658
+#: ui/codex_screen.gd:661
 msgid "Hint: finish %d requests (Requests tab at the workbench)."
 msgstr "Pista: completa %d encargos (pestaña Encargos en el banco de trabajo)."
 
-#: ui/codex_screen.gd:659
+#: ui/codex_screen.gd:662
 msgid "Hint: Curio Capsules, on the Requests reward track at the workbench."
 msgstr "Pista: Cápsulas de curiosidades, en la pista de recompensas de los encargos del banco de trabajo."
 
-#: ui/codex_screen.gd:660
+#: ui/codex_screen.gd:663
 msgid "Hint: keep scooping without stopping until the streak meter is full."
 msgstr "Pista: sigue recogiendo sin parar hasta llenar el medidor de racha."
 
-#: ui/codex_screen.gd:661
+#: ui/codex_screen.gd:664
 msgid "Hint: turns up during %s."
 msgstr "Pista: aparece durante: %s."
 
-#: ui/codex_screen.gd:742
+#: ui/codex_screen.gd:745
 msgid "Unlocked  ·  %s"
 msgstr "Desbloqueado  ·  %s"
 
-#: ui/codex_screen.gd:793
+#: ui/codex_screen.gd:796
 msgid "Total"
 msgstr "Total"
 
-#: ui/codex_screen.gd:794
+#: ui/codex_screen.gd:797
 msgid "Junk removed"
 msgstr "Chatarra retirada"
 
-#: ui/codex_screen.gd:794
+#: ui/codex_screen.gd:797
 msgid "by type"
 msgstr "por tipo"
 
-#: ui/codex_screen.gd:795 data/research.json:branches[cleaning].name
+#: ui/codex_screen.gd:798 data/research.json:branches[cleaning].name
 msgid "Cleaning"
 msgstr "Limpieza"
 
-#: ui/codex_screen.gd:797
+#: ui/codex_screen.gd:800
 msgid "Hexes restored"
 msgstr "Hexágonos restaurados"
 
-#: ui/codex_screen.gd:798
+#: ui/codex_screen.gd:801
 msgid "Bales pressed"
 msgstr "Pacas prensadas"
 
-#: ui/codex_screen.gd:799
+#: ui/codex_screen.gd:802
 msgid "Pure bales"
 msgstr "Pacas puras"
 
-#: ui/codex_screen.gd:800
+#: ui/codex_screen.gd:803
 msgid "Perfect bales"
 msgstr "Pacas perfectas"
 
-#: ui/codex_screen.gd:801
+#: ui/codex_screen.gd:804
 msgid "Lumpy bales"
 msgstr "Pacas grumosas"
 
-#: ui/codex_screen.gd:802
+#: ui/codex_screen.gd:805
 msgid "Bales cashed in"
 msgstr "Pacas cobradas"
 
-#: ui/codex_screen.gd:803
+#: ui/codex_screen.gd:806
 msgid "Cubes earned"
 msgstr "Cubos ganados"
 
-#: ui/codex_screen.gd:805 ui/globe_view.gd:233 data/hex_levels.json:levels[3].name
+#: ui/codex_screen.gd:808 ui/globe_view.gd:233 data/hex_levels.json:levels[3].name
 msgid "Growing"
 msgstr "Cultivo"
 
-#: ui/codex_screen.gd:806
+#: ui/codex_screen.gd:809
 msgid "Plants grown"
 msgstr "Plantas crecidas"
 
-#: ui/codex_screen.gd:806
+#: ui/codex_screen.gd:809
 msgid "Seeds planted"
 msgstr "Semillas plantadas"
 
-#: ui/codex_screen.gd:807
+#: ui/codex_screen.gd:810
 msgid "Plants bloomed"
 msgstr "Plantas florecidas"
 
-#: ui/codex_screen.gd:808
+#: ui/codex_screen.gd:811
 msgid "Air filtered"
 msgstr "Aire filtrado"
 
-#: ui/codex_screen.gd:810 data/codex.json:categories[robots].name
+#: ui/codex_screen.gd:813 data/codex.json:categories[robots].name
 msgid "Robots"
 msgstr "Robots"
 
-#: ui/codex_screen.gd:812
+#: ui/codex_screen.gd:815
 msgid "Bales by robots"
 msgstr "Pacas de robots"
 
-#: ui/codex_screen.gd:813
+#: ui/codex_screen.gd:816
 msgid "Parts dug up"
 msgstr "Piezas desenterradas"
 
-#: ui/codex_screen.gd:815
+#: ui/codex_screen.gd:818
 msgid "Exploring"
 msgstr "Exploración"
 
-#: ui/codex_screen.gd:816
+#: ui/codex_screen.gd:819
 msgid "Distance rolled"
 msgstr "Distancia recorrida"
 
-#: ui/codex_screen.gd:817
+#: ui/codex_screen.gd:820
 msgid "Memory shards read"
 msgstr "Fragmentos de memoria leídos"
 
-#: ui/codex_screen.gd:818
+#: ui/codex_screen.gd:821
 msgid "Codex entries"
 msgstr "Entradas del Códice"
 
-#: ui/codex_screen.gd:821
+#: ui/codex_screen.gd:824
 msgid "Progress"
 msgstr "Progreso"
 
-#: ui/codex_screen.gd:822
+#: ui/codex_screen.gd:825
 msgid "Upgrades bought"
 msgstr "Mejoras compradas"
 
-#: ui/codex_screen.gd:823
+#: ui/codex_screen.gd:826
 msgid "Field notes logged"
 msgstr "Notas de campo registradas"
 
-#: ui/codex_screen.gd:824
+#: ui/codex_screen.gd:827
 msgid "Research done"
 msgstr "Investigaciones hechas"
 
-#: ui/codex_screen.gd:826
+#: ui/codex_screen.gd:829
 msgid "Best hub level"
 msgstr "Mejor nivel de base"
 
-#: ui/codex_screen.gd:877
+#: ui/codex_screen.gd:880
 msgid "%s kg"
 msgstr "%s kg"
 
-#: ui/codex_screen.gd:878
+#: ui/codex_screen.gd:881
 msgid "%.1f kg"
 msgstr "%.1f kg"
 
-#: ui/codex_screen.gd:882
+#: ui/codex_screen.gd:885
 msgid "%.2f km"
 msgstr "%.2f km"
 
-#: ui/codex_screen.gd:892
+#: ui/codex_screen.gd:895
 msgid "%dm %02ds"
 msgstr "%dm %02ds"
 
@@ -4613,6 +4699,19 @@ msgid "Hidden under the trash in %s"
 msgstr "Escondido bajo la basura en %s"
 
 #: ui/extras_cd_list.gd:39
+#: ui/extras_cd_list.gd:65 ui/extras_cd_list.gd:107
+msgid "Shuffle"
+msgstr "Aleatorio"
+
+#: ui/extras_cd_list.gd:65
+msgid "All your CDs, at random"
+msgstr "Todos tus CD, al azar"
+
+#: ui/extras_cd_list.gd:68
+msgid "CD player: shuffle"
+msgstr "Reproductor de CD: aleatorio"
+
+#: ui/extras_cd_list.gd:80
 msgid "Found on %s"
 msgstr "Se encuentra en %s"
 
@@ -4657,6 +4756,7 @@ msgid "by %s"
 msgstr "de %s"
 
 #: ui/extras_cd_list.gd:106
+#: ui/extras_cd_list.gd:97
 msgid "Last play: %s by %s"
 msgstr "Última escucha: %s de %s"
 
@@ -4689,6 +4789,11 @@ msgid "The music comes from the CD player, so it's softer far away from it."
 msgstr "La música sale del reproductor de CD, así que lejos suena más bajo."
 
 #: ui/extras_cd_list.gd:137
+#: ui/extras_cd_list.gd:128
+msgid "New CDs turn up in the rubble as you clean."
+msgstr "Al limpiar aparecen nuevos CD entre los escombros."
+
+#: ui/extras_cd_list.gd:128
 msgid "New CDs turn up in the rubble as you clean. Each planet hides its own."
 msgstr "Al limpiar aparecen nuevos CD entre los escombros. Cada planeta esconde los suyos."
 
@@ -5029,6 +5134,7 @@ msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "del planeta recuperado  ·  %s de %s hexágonos de tierra"
 
 #: ui/goals_panel.gd:231 ui/list_detail.gd:510 ui/objective_card.gd:358
+#: ui/goals_panel.gd:231 ui/list_detail.gd:509 ui/objective_card.gd:373
 msgid "DONE"
 msgstr "HECHO"
 
@@ -5036,7 +5142,7 @@ msgstr "HECHO"
 msgid "Goal complete  ·  %s%s"
 msgstr "Objetivo cumplido  ·  %s%s"
 
-#: ui/goals_panel.gd:284
+#: ui/goals_panel.gd:288
 msgid "+%s seeds"
 msgstr "+%s semillas"
 
@@ -5505,6 +5611,7 @@ msgid "Dig up parts and salvage junk to get them."
 msgstr "Desentierra piezas y desmonta chatarra para conseguirlas."
 
 #: ui/list_detail.gd:833
+#: ui/list_detail.gd:792
 msgid "Need %s. %s"
 msgstr "Te faltan %s. %s"
 
@@ -5710,7 +5817,7 @@ msgid "%dm"
 msgstr "%d min"
 
 #. Continue button subtitle: the planet, play time, cube count (e.g. "Verdance · 1h 05m · 3.4K cubes").
-#: ui/main_menu.gd:656 ui/profile_picker.gd:136
+#: ui/main_menu.gd:656 ui/profile_picker.gd:139
 msgid "%s cubes"
 msgstr "%s cubos"
 
@@ -6082,8 +6189,8 @@ msgid "SAVE PROFILES"
 msgstr "PERFILES DE GUARDADO"
 
 #: ui/profile_picker.gd:39
-msgid "Each profile has its own planets and progress. Settings are shared."
-msgstr "Cada perfil tiene sus propios planetas y progreso. Los ajustes son compartidos."
+msgid "Each profile has its own progress. Settings are shared."
+msgstr "Cada perfil tiene su propio progreso. Los ajustes son compartidos."
 
 #: ui/profile_picker.gd:125
 msgid "Empty slot"
@@ -6100,36 +6207,41 @@ msgid_plural "%d planets"
 msgstr[0] "%d planeta"
 msgstr[1] "%d planetas"
 
+#. Save profile summary: play time and the planet's name.
+#: ui/profile_picker.gd:132
+msgid "%s  ·  on %s"
+msgstr "%s  ·  en %s"
+
 #. Save profile summary: how far the Bloom (restoration milestones) has come.
-#: ui/profile_picker.gd:134
+#: ui/profile_picker.gd:137
 msgid "Bloom %d%%"
 msgstr "Floración %d%%"
 
-#: ui/profile_picker.gd:137
+#: ui/profile_picker.gd:140
 msgid "%s seeds"
 msgstr "%s semillas"
 
-#: ui/profile_picker.gd:214
+#: ui/profile_picker.gd:217
 msgid "START OVER IN %s?"
 msgstr "¿EMPEZAR DE NUEVO EN %s?"
 
-#: ui/profile_picker.gd:215
-msgid "Every world, Heirloom and Starseed in this profile will be erased. The other profiles stay as they are."
-msgstr "Se borrarán todos los mundos, Herencias y Semillas estelares de este perfil. Los demás perfiles se quedan como están."
+#: ui/profile_picker.gd:218
+msgid "Everything in this profile will be erased. The other profiles stay as they are."
+msgstr "Se borrará todo lo que hay en este perfil. Los demás perfiles se quedan como están."
 
-#: ui/profile_picker.gd:234
+#: ui/profile_picker.gd:237
 msgid "DELETE %s?"
 msgstr "¿BORRAR %s?"
 
-#: ui/profile_picker.gd:235
-msgid "This profile's worlds and progress will be erased. This can't be undone."
-msgstr "Se borrarán los mundos y el progreso de este perfil. No se puede deshacer."
+#: ui/profile_picker.gd:238
+msgid "This profile's progress will be erased. This can't be undone."
+msgstr "Se borrará el progreso de este perfil. No se puede deshacer."
 
-#: ui/profile_picker.gd:241
+#: ui/profile_picker.gd:244
 msgid "RENAME PROFILE"
 msgstr "RENOMBRAR PERFIL"
 
-#: ui/profile_picker.gd:255
+#: ui/profile_picker.gd:258
 msgid "Save"
 msgstr "Guardar"
 
@@ -7670,16 +7782,16 @@ msgid "Verdance Bloom"
 msgstr "Floración de Verdance"
 
 #: data/achievements.json:achievements[bloom_verdance].desc
-msgid "Bring the Cradle home: three districts in bloom, or 1% of the planet reclaimed."
-msgstr "Trae a casa el Cradle: tres distritos en flor, o el 1% del planeta recuperado."
+msgid "Fill the Bloom Core and bring the Cradle home."
+msgstr "Llena el Núcleo Floral y trae el Cradle a casa."
 
 #: data/achievements.json:achievements[bloom_evergreen].name data/bloom.json:milestones[evergreen].name
 msgid "Evergreen"
 msgstr "Siempre verde"
 
 #: data/achievements.json:achievements[bloom_evergreen].desc
-msgid "Twelve districts in bloom, or 3% of the planet reclaimed."
-msgstr "Doce distritos en flor, o el 3% del planeta recuperado."
+msgid "Reach Evergreen, the last Bloom milestone."
+msgstr "Alcanza Siempre verde, el último hito de la Floración."
 
 #: data/achievements.json:achievements[ark_1].name
 msgid "Seed Ark"
@@ -11845,7 +11957,7 @@ msgid "Verdance"
 msgstr "Verdance"
 
 #: data/homeward.json:planets[verdance].leave.toast
-msgid "Six stations awake, Lumi. Their robots can look after Verdance now."
+msgid "Six bases awake, Lumi. Their robots can look after Verdance now."
 msgstr "Seis estaciones despiertas, Lumi. Sus robots ya pueden cuidar de Verdance."
 
 #: data/homeward.json:planets[ochre].name data/planets.json:ochre.name data/telescope.json:planets_default[ochre].name
@@ -11869,25 +11981,25 @@ msgstr "Anvil"
 msgid "Coming in a future update"
 msgstr "Llegará en una próxima actualización"
 
-#: data/homeward.json:closed.drive_lines
-msgid "The drive is ready, Lumi. But we can't reach Ochre yet. Its sky is still full of dust."
-msgstr "El motor está listo, Lumi. Pero aún no podemos llegar a Ochre. Su cielo sigue lleno de polvo."
+#: data/homeward.json:closed.home_line
+msgid "Six bases awake. The Cradle can hear us now. Come home, Lumi."
+msgstr "Seis estaciones despiertas. El Cradle ya puede oírnos. Vuelve a casa, Lumi."
 
-#: data/homeward.json:closed.drive_lines
-msgid "So we stay a while. Every town we clean makes Verdance greener for the Settlers."
-msgstr "Así que nos quedamos un tiempo. Cada pueblo que limpiamos hace Verdance más verde para los Colonos."
+#: data/homeward.json:closed.home_step.text
+msgid "Go home"
+msgstr "Vuelve a casa"
 
-#: data/homeward.json:closed.toast
-msgid "To be continued: the trip to Ochre comes in a future update. Keep restoring Verdance!"
-msgstr "Continuará: el viaje a Ochre llegará en una próxima actualización. ¡Sigue restaurando Verdance!"
+#: data/homeward.json:closed.home_step.desc
+msgid "The Cradle is coming."
+msgstr "El Cradle ya viene."
 
 #: data/homeward.json:closed.card.title
-msgid "To be continued"
-msgstr "Continuará"
+msgid "Verdance is home again"
+msgstr "Verdance vuelve a ser un hogar"
 
 #: data/homeward.json:closed.card.line
-msgid "Your robots keep cleaning while you wait. Stay as long as you like and keep making Verdance green."
-msgstr "Tus robots siguen limpiando mientras esperas. Quédate todo lo que quieras y sigue haciendo Verdance más verde."
+msgid "Stay as long as you like. Your robots keep cleaning, and there is always more to clean."
+msgstr "Quédate todo lo que quieras. Tus robots siguen limpiando, y siempre queda más por limpiar."
 
 #: data/homeward.json:closed.card.hint
 msgid "{interact}  continue"
@@ -12342,8 +12454,8 @@ msgid "The Golden Cube"
 msgstr "El Cubo Dorado"
 
 #: data/museum.json:exhibits[curiosities].hint
-msgid "Every curiosity on every planet (Codex > Curiosities has the hints)."
-msgstr "Todas las curiosidades de todos los planetas (las pistas están en Códice > Curiosidades)."
+msgid "Find every curiosity. Codex > Curiosities has the hints."
+msgstr "Encuentra todas las curiosidades. Las pistas están en Códice > Curiosidades."
 
 #: data/museum.json:exhibits[shards].hint
 msgid "Letters, notes and drawings surface as the ground is cleaned."
@@ -12554,20 +12666,20 @@ msgid "Build the shuttle"
 msgstr "Construye la lanzadera"
 
 #: data/objectives.json:objectives[shuttle].desc
-msgid "Workbench, Build tab. Garden Row kept seeds for the Cradle."
-msgstr "Banco de trabajo, pestaña Construir. Garden Row guardó semillas para la Cradle."
+msgid "Workbench, Build tab. It flies you to Garden Row."
+msgstr "Banco de trabajo, pestaña Construir. Te lleva volando a Calle de los Jardines."
 
 #: data/objectives.json:objectives[shuttle].lines
-msgid "Lumi, the storm broke the Cradle's seed vault. Most of the Settlers' seeds are gone."
-msgstr "Lumi, la tormenta rompió la bóveda de semillas de la Cradle. Casi todas las semillas de los Colonos se perdieron."
+msgid "Lumi, the Cradle still can't find the way down. Our signal is too weak."
+msgstr "Lumi, el Cradle todavía no encuentra el camino para bajar. Nuestra señal es demasiado débil."
 
 #: data/objectives.json:objectives[shuttle].lines
-msgid "Far from here, an old base called Garden Row kept a seed store. Too far to walk."
-msgstr "Lejos de aquí, una base antigua llamada Garden Row guardó un almacén de semillas. Demasiado lejos para ir andando."
+msgid "Verdance has six old bases. Each one you wake makes the signal stronger."
+msgstr "En Verdance hay seis bases antiguas. Cada una que despiertas hace más fuerte la señal."
 
 #: data/objectives.json:objectives[shuttle].lines
-msgid "Your robots keep cleaning here. Build a shuttle on the pad and fly there."
-msgstr "Tus robots siguen limpiando aquí. Construye un transbordador en la plataforma y vuela allí."
+msgid "The next one is Garden Row. Too far to walk. Build a shuttle on the pad and fly there."
+msgstr "La siguiente es la Calle de los Jardines. Demasiado lejos para ir andando. Construye una lanzadera en la plataforma y vuela allí."
 
 #: data/objectives.json:objectives[hub_wake_2].text
 msgid "Wake base 2 of 6"
@@ -12727,16 +12839,12 @@ msgid "Windpump"
 msgstr "Bomba de viento"
 
 #: data/planets.json:verdance.hubs[garden_row].desc
-msgid "The Settlers' seed store: seeds for the Cradle's broken vault."
-msgstr "El almacén de semillas de los Colonos: semillas para la bóveda rota de la Cradle."
-
-#: data/planets.json:verdance.hubs[garden_row].piece.name
-msgid "Seed Stock"
-msgstr "Reserva de semillas"
+msgid "Old gardens round a windpump. Wake it to make the signal stronger."
+msgstr "Viejos jardines alrededor de una bomba de viento. Despiértala para reforzar la señal."
 
 #: data/planets.json:verdance.hubs[garden_row].hint
-msgid "The old gardens. The Windpump still holds a sealed seed store."
-msgstr "Los viejos jardines. La bomba de viento aún guarda una reserva de semillas sellada."
+msgid "The old gardens. The Windpump still turns."
+msgstr "Los viejos jardines. La Bomba de viento sigue girando."
 
 #: data/planets.json:verdance.hubs[gantry_works].name
 msgid "Gantry Works"
@@ -12747,16 +12855,12 @@ msgid "Gantry Crane"
 msgstr "Grúa pórtico"
 
 #: data/planets.json:verdance.hubs[gantry_works].desc
-msgid "Hull plates, so the rocket can stand the cold of space."
-msgstr "Placas de casco, para que el cohete aguante el frío del espacio."
-
-#: data/planets.json:verdance.hubs[gantry_works].piece.name
-msgid "Hull Plates"
-msgstr "Placas de casco"
+msgid "The old shipyard. Its crane still stands."
+msgstr "El viejo astillero. Su grúa sigue en pie."
 
 #: data/planets.json:verdance.hubs[gantry_works].hint
-msgid "The shipyard. The Gantry Crane can lift the hull plates the rocket needs."
-msgstr "El astillero. La grúa pórtico puede levantar las placas de casco que necesita el cohete."
+msgid "The shipyard. The Gantry Crane still stands."
+msgstr "El astillero. La Grúa pórtico sigue en pie."
 
 #: data/planets.json:verdance.hubs[signal_heights].name
 msgid "Signal Heights"
@@ -12767,16 +12871,12 @@ msgid "Signal Mast"
 msgstr "Mástil de señal"
 
 #: data/planets.json:verdance.hubs[signal_heights].desc
-msgid "The Settlers' star chart: it shows where the rocket can fly."
-msgstr "La carta estelar de los Colonos: muestra adónde puede volar el cohete."
-
-#: data/planets.json:verdance.hubs[signal_heights].piece.name
-msgid "Star Chart"
-msgstr "Carta estelar"
+msgid "The city centre, under the tallest mast on Verdance."
+msgstr "El centro de la ciudad, bajo el mástil más alto de Verdance."
 
 #: data/planets.json:verdance.hubs[signal_heights].hint
-msgid "The city centre. The Signal Mast kept the star chart of every route out."
-msgstr "El centro. El mástil de señal guardó la carta estelar con todas las rutas de salida."
+msgid "The city centre. The Signal Mast is the tallest on Verdance."
+msgstr "El centro de la ciudad. El Mástil de señal es el más alto de Verdance."
 
 #: data/planets.json:verdance.hubs[fairground].name
 msgid "Fairground"
@@ -12787,12 +12887,8 @@ msgid "Big Wheel"
 msgstr "Noria"
 
 #: data/planets.json:verdance.hubs[fairground].desc
-msgid "A power cell that lasts a long flight. A new look for Lumi."
-msgstr "Una célula de energía que aguanta un vuelo largo. Un nuevo aspecto para Lumi."
-
-#: data/planets.json:verdance.hubs[fairground].piece.name
-msgid "Power Cell"
-msgstr "Célula de energía"
+msgid "The old fairground. A new look for Lumi."
+msgstr "La vieja feria. Un nuevo aspecto para Lumi."
 
 #: data/planets.json:verdance.hubs[fairground].hint
 msgid "The fairground. The Big Wheel's motor ran on a power cell that never ran down."
@@ -12807,16 +12903,12 @@ msgid "Tall Stack"
 msgstr "Chimenea alta"
 
 #: data/planets.json:verdance.hubs[stack_works].desc
-msgid "Fuel for the rocket: the last piece."
-msgstr "Combustible para el cohete: la última pieza."
-
-#: data/planets.json:verdance.hubs[stack_works].piece.name
-msgid "Rocket Fuel"
-msgstr "Combustible de cohete"
+msgid "The last base on the route. Then the Cradle can find us."
+msgstr "La última base de la ruta. Después el Cradle podrá encontrarnos."
 
 #: data/planets.json:verdance.hubs[stack_works].hint
-msgid "The fuel works. The tanks under the Tall Stack are still full."
-msgstr "La fábrica de combustible. Los tanques bajo la chimenea alta siguen llenos."
+msgid "The old works. The Tall Stack shows from far away."
+msgstr "La vieja fábrica. La Chimenea alta se ve desde lejos."
 
 #: data/planets.json:verdance.hubs[bus_depot].name
 msgid "Bus Depot"
@@ -12827,8 +12919,8 @@ msgid "Last Bus"
 msgstr "Último autobús"
 
 #: data/planets.json:verdance.hubs[bus_depot].desc data/planets.json:verdance.hubs[tank_hill].desc
-msgid "An old station off the route. Wake it for Parts."
-msgstr "Una vieja estación fuera de la ruta. Despiértala y gana Piezas."
+msgid "An old base off the route. Wake it for Parts."
+msgstr "Una vieja base fuera de la ruta. Despiértala y gana Piezas."
 
 #: data/planets.json:verdance.hubs[crane_court].name
 msgid "Crane Court"
@@ -12839,8 +12931,8 @@ msgid "Tower Crane"
 msgstr "Grúa torre"
 
 #: data/planets.json:verdance.hubs[crane_court].desc data/planets.json:verdance.hubs[lake_light].desc
-msgid "An old station off the route. Wake it for Cubes."
-msgstr "Una vieja estación fuera de la ruta. Despiértala y gana Cubos."
+msgid "An old base off the route. Wake it for Cubes."
+msgstr "Una vieja base fuera de la ruta. Despiértala y gana Cubos."
 
 #: data/planets.json:verdance.hubs[tank_hill].name
 msgid "Tank Hill"
@@ -14349,8 +14441,8 @@ msgid "Desert dance band"
 msgstr "Banda de baile del desierto"
 
 #: data/songs.json:artists[two_suns].bio
-msgid "Ochre's hardest-working band: with two suns there is no shade and no siesta, so they just kept playing. The sunglasses are part of the uniform."
-msgstr "La banda más trabajadora de Ochre: con dos soles no hay sombra ni siesta, así que siguieron tocando. Las gafas de sol son parte del uniforme."
+msgid "The hardest-working band under two suns: no shade and no siesta, so they just kept playing. The sunglasses are part of the uniform."
+msgstr "La banda más trabajadora bajo dos soles: sin sombra ni siesta, así que siguieron tocando. Las gafas de sol son parte del uniforme."
 
 #: data/songs.json:artists[mirage_bros].name
 msgid "The Mirage Brothers"
@@ -14873,56 +14965,56 @@ msgid "You can fly on now. The rest of Verdance can wait."
 msgstr "Ya puedes seguir volando. El resto de Verdance puede esperar."
 
 #: data/story_reasons.json:goal_reasons
-msgid "Other old stations are waiting to be woken up."
-msgstr "Otras viejas estaciones esperan a que las despierten."
+msgid "Other old bases are waiting to be woken up."
+msgstr "Otras bases antiguas esperan a que las despierten."
 
 #: data/story_reasons.json:goal_reasons
-msgid "The Cradle lost most of its seeds in the storm. Garden Row kept a seed store."
-msgstr "La Cradle perdió casi todas sus semillas en la tormenta. Garden Row guardó un almacén."
+msgid "Garden Row is the next base. Waking it makes the signal stronger."
+msgstr "La Calle de los Jardines es la siguiente base. Al despertarla, la señal se hace más fuerte."
 
 #: data/story_reasons.json:goal_reasons
-msgid "The rocket's skin is too thin for space. Gantry Works made hulls."
-msgstr "El casco del cohete es demasiado fino para el espacio. Gantry Works fabricaba cascos."
+msgid "Gantry Works is still asleep. Wake it and the signal reaches further."
+msgstr "El Astillero del Pórtico sigue dormido. Despiértalo y la señal llegará más lejos."
 
 #: data/story_reasons.json:goal_reasons
-msgid "Nobody knows where to fly. Signal Heights kept the star chart."
-msgstr "Nadie sabe adónde volar. Signal Heights guardaba la carta estelar."
+msgid "Signal Heights has the tallest mast on Verdance."
+msgstr "En los Altos de la Señal está el mástil más alto de Verdance."
 
 #: data/story_reasons.json:goal_reasons
-msgid "A long flight needs lasting power. The Fairground has a cell."
-msgstr "Un vuelo largo necesita energía que dure. El Fairground tiene una célula."
+msgid "The Fairground is base five. The Cradle is starting to hear us."
+msgstr "La Feria es la base cinco. El Cradle empieza a oírnos."
 
 #: data/story_reasons.json:goal_reasons
-msgid "The rocket's tanks are empty. Stack Works still has fuel."
-msgstr "Los depósitos del cohete están vacíos. Stack Works todavía tiene combustible."
+msgid "Stack Works is the last base. Then the Cradle can find us."
+msgstr "La Fábrica de la Chimenea es la última base. Después el Cradle podrá encontrarnos."
 
 #: data/story_reasons.json:goal_reasons
-msgid "Wake the Gantry Crane: its hull plates shield the rocket."
-msgstr "Despierta la grúa pórtico: sus placas protegen el cohete."
+msgid "Wake the Gantry Crane. The signal grows with every base."
+msgstr "Despierta la Grúa pórtico. La señal crece con cada base."
 
 #: data/story_reasons.json:goal_reasons
-msgid "Wake the Signal Mast: it holds the star chart."
-msgstr "Despierta el mástil de señales: guarda la carta estelar."
+msgid "Wake the Signal Mast. It sends the signal high above Verdance."
+msgstr "Despierta el Mástil de señal. Envía la señal muy por encima de Verdance."
 
 #: data/story_reasons.json:goal_reasons
-msgid "Wake the Big Wheel: its power cell lasts the long flight."
-msgstr "Despierta la noria: su celda dura todo el vuelo largo."
+msgid "Wake the Big Wheel. One more base after this."
+msgstr "Despierta la Noria. Después solo queda una base."
 
 #: data/story_reasons.json:goal_reasons
-msgid "Wake the Tall Stack. Its tanks still hold fuel for the rocket."
-msgstr "Despierta la Chimenea alta. Sus tanques aún tienen combustible para el cohete."
+msgid "Wake the Tall Stack. With six bases awake, the Cradle finds us."
+msgstr "Despierta la Chimenea alta. Con seis bases despiertas, el Cradle nos encuentra."
 
 #: data/story_reasons.json:goal_reasons
 msgid "A strong second base keeps its side of Verdance clean."
 msgstr "Una segunda base fuerte mantiene limpio su lado de Verdance."
 
 #: data/story_reasons.json:goal_reasons
-msgid "A woken station keeps cleaning, and gives its rocket piece."
-msgstr "Una estación despierta sigue limpiando y entrega su pieza del cohete."
+msgid "A woken base keeps cleaning, and makes the signal stronger."
+msgstr "Una base despierta sigue limpiando y hace más fuerte la señal."
 
 #: data/story_reasons.json:goal_reasons
-msgid "A bigger rocket carries supplies to more stations."
-msgstr "Un cohete más grande lleva suministros a más estaciones."
+msgid "A bigger rocket can fly to more bases."
+msgstr "Un cohete más grande puede volar a más bases."
 
 #: data/story_reasons.json:goal_reasons
 msgid "Every piece you pick up is one less on Verdance."
@@ -17541,125 +17633,125 @@ msgstr "Un mundo de óxido, verde. Las viejas grúas tienen flores a sus pies. L
 #~ msgid "Every patch you grow down there is one more bed like these. You're not lost, Lumi. You're replanting."
 #~ msgstr "Cada parcela que haces crecer ahí abajo es un bancal más como estos. No estás perdido, Lumi. Estás replantando."
 
-#~ msgid "The First Seed"
-#~ msgstr "La primera semilla"
+#~ msgid "Rocket piece: %s"
+#~ msgstr "Pieza del cohete: %s"
 
-#~ msgid "Find the first seed."
-#~ msgstr "Encuentra la primera semilla."
+#~ msgid "Each profile has its own planets and progress. Settings are shared."
+#~ msgstr "Cada perfil tiene sus propios planetas y progreso. Los ajustes son compartidos."
 
-#~ msgid "Plant a seed."
-#~ msgstr "Planta una semilla."
+#~ msgid "Every world, Heirloom and Starseed in this profile will be erased. The other profiles stay as they are."
+#~ msgstr "Se borrarán todos los mundos, Herencias y Semillas estelares de este perfil. Los demás perfiles se quedan como están."
 
-#~ msgid "Gardener"
-#~ msgstr "Jardinero"
+#~ msgid "This profile's worlds and progress will be erased. This can't be undone."
+#~ msgstr "Se borrarán los mundos y el progreso de este perfil. No se puede deshacer."
 
-#~ msgid "Plant 100 seeds."
-#~ msgstr "Planta 100 semillas."
+#~ msgid "Bring the Cradle home: three districts in bloom, or 1% of the planet reclaimed."
+#~ msgstr "Trae a casa el Cradle: tres distritos en flor, o el 1% del planeta recuperado."
 
-#~ msgid "Plant your first seeds."
-#~ msgstr "Planta tus primeras semillas."
+#~ msgid "Twelve districts in bloom, or 3% of the planet reclaimed."
+#~ msgstr "Doce distritos en flor, o el 3% del planeta recuperado."
 
-#~ msgid "Keep planting."
-#~ msgstr "Sigue plantando."
+#~ msgid "Every curiosity on every planet (Codex > Curiosities has the hints)."
+#~ msgstr "Todas las curiosidades de todos los planetas (las pistas están en Códice > Curiosidades)."
 
-#~ msgid "Golden today, a puff of wishes tomorrow. Each seed rides the wind to a new patch of clean ground. It plants itself, if you let it."
-#~ msgstr "Dorado hoy, un soplo de deseos mañana. Cada semilla viaja con el viento hasta un nuevo trozo de suelo limpio. Se planta solo, si le dejas."
+#~ msgid "Workbench, Build tab. Garden Row kept seeds for the Cradle."
+#~ msgstr "Banco de trabajo, pestaña Construir. Garden Row guardó semillas para la Cradle."
 
-#~ msgid "Knee-high today. In a hundred years, a forest that smells of resin and rain. Lumi plants it carefully, for whoever comes after."
-#~ msgstr "Hoy, a la altura de la rodilla. En cien años, un bosque que huele a resina y lluvia. Lumi lo planta con cuidado, para quien venga después."
+#~ msgid "Lumi, the storm broke the Cradle's seed vault. Most of the Settlers' seeds are gone."
+#~ msgstr "Lumi, la tormenta rompió la bóveda de semillas de la Cradle. Casi todas las semillas de los Colonos se perdieron."
 
-#~ msgid "Plant in the Dust Flats."
-#~ msgstr "Plántala en las Llanuras de Polvo."
+#~ msgid "Far from here, an old base called Garden Row kept a seed store. Too far to walk."
+#~ msgstr "Lejos de aquí, una base antigua llamada Garden Row guardó un almacén de semillas. Demasiado lejos para ir andando."
 
-#~ msgid "A cold-hardy seed for the Frozen Port."
-#~ msgstr "Una semilla resistente al frío para el Puerto Helado."
+#~ msgid "Your robots keep cleaning here. Build a shuttle on the pad and fly there."
+#~ msgstr "Tus robots siguen limpiando aquí. Construye un transbordador en la plataforma y vuela allí."
 
-#~ msgid "Plant on the drained streets of the Sunken City."
-#~ msgstr "Plántalo en las calles drenadas de la Ciudad Sumergida."
+#~ msgid "The Settlers' seed store: seeds for the Cradle's broken vault."
+#~ msgstr "El almacén de semillas de los Colonos: semillas para la bóveda rota de la Cradle."
 
-#~ msgid "Plant in the Sunken City."
-#~ msgstr "Plántala en la Ciudad Sumergida."
+#~ msgid "Seed Stock"
+#~ msgstr "Reserva de semillas"
 
-#~ msgid "Research the Seedling Blueprint."
-#~ msgstr "Investiga el plano del Seedling."
+#~ msgid "The old gardens. The Windpump still holds a sealed seed store."
+#~ msgstr "Los viejos jardines. La bomba de viento aún guarda una reserva de semillas sellada."
 
-#~ msgid "A planter bot with a seed hopper on its back. It pats every seed into the soil, twice, just to be sure."
-#~ msgstr "Un bot plantador con una tolva de semillas a la espalda. Aprieta cada semilla en la tierra dos veces, por si acaso."
+#~ msgid "Hull plates, so the rocket can stand the cold of space."
+#~ msgstr "Placas de casco, para que el cohete aguante el frío del espacio."
 
-#~ msgid "Research the Drip Blueprint."
-#~ msgstr "Investiga el plano del Drip."
+#~ msgid "Hull Plates"
+#~ msgstr "Placas de casco"
 
-#~ msgid "A watering bot with a sloshy tank. It makes a little happy gurgle when a plant drinks."
-#~ msgstr "Un bot regador con un tanque que chapotea. Hace un gorgoteo feliz cuando una planta bebe."
+#~ msgid "The shipyard. The Gantry Crane can lift the hull plates the rocket needs."
+#~ msgstr "El astillero. La grúa pórtico puede levantar las placas de casco que necesita el cohete."
 
-#~ msgid "A helper that can clean, plant or water. Not the fastest at anything, but always where it is needed."
-#~ msgstr "Un ayudante que puede limpiar, plantar o regar. No es el más rápido en nada, pero siempre está donde hace falta."
+#~ msgid "The Settlers' star chart: it shows where the rocket can fly."
+#~ msgstr "La carta estelar de los Colonos: muestra adónde puede volar el cohete."
 
-#~ msgid "Old salt flats where a solar farm once powered half a continent. Sandstorms roll in every few minutes and bury cleaned ground again; Sustained hexes shelter their neighbours. The well is dry: Drips need Water Tanks."
-#~ msgstr "Antiguas salinas donde una granja solar alimentaba medio continente. Cada pocos minutos llegan tormentas de arena que vuelven a enterrar el suelo limpio; los hexágonos sostenidos protegen a sus vecinos. El pozo está seco: los Drips necesitan tanques de agua."
+#~ msgid "Star Chart"
+#~ msgstr "Carta estelar"
 
-#~ msgid "The wind picks up junk from the open flats and drops it on clean ground. Planted hexes are never touched, and Sustained hexes break the wind for every hex next to them."
-#~ msgstr "El viento recoge chatarra de las llanuras abiertas y la deja caer en suelo limpio. Los hexágonos plantados nunca se tocan, y los sostenidos frenan el viento para cada hexágono vecino."
+#~ msgid "The city centre. The Signal Mast kept the star chart of every route out."
+#~ msgstr "El centro. El mástil de señal guardó la carta estelar con todas las rutas de salida."
 
-#~ msgid "A ring of hexes in front of the base where the Cradle will set down. It has to be clean and Sustained before the ark will trust it."
-#~ msgstr "Un anillo de hexágonos frente a la base donde se posará el Cradle. Tiene que estar limpio y sostenido antes de que el arca se fíe de él."
+#~ msgid "A power cell that lasts a long flight. A new look for Lumi."
+#~ msgstr "Una célula de energía que aguanta un vuelo largo. Un nuevo aspecto para Lumi."
 
-#~ msgid "Where: The edges of Sustained ground."
-#~ msgstr "Dónde: en los bordes del suelo sostenido."
+#~ msgid "Power Cell"
+#~ msgstr "Célula de energía"
 
-#~ msgid "Where: Sustained and Thriving hexes."
-#~ msgstr "Dónde: hexágonos sostenidos y prósperos."
+#~ msgid "Fuel for the rocket: the last piece."
+#~ msgstr "Combustible para el cohete: la última pieza."
 
-#~ msgid "Where: Flowers on Sustained hexes."
-#~ msgstr "Dónde: flores en hexágonos sostenidos."
+#~ msgid "Rocket Fuel"
+#~ msgstr "Combustible de cohete"
 
-#~ msgid "Bees came back with the blooms. Every flower bed that stays watered gets its own little hum."
-#~ msgstr "Las abejas volvieron con las flores. Cada parterre que se mantiene regado tiene su propio zumbido."
+#~ msgid "The fuel works. The tanks under the Tall Stack are still full."
+#~ msgstr "La fábrica de combustible. Los tanques bajo la chimenea alta siguen llenos."
 
-#~ msgid "Where: Lake shores once they're planted."
-#~ msgstr "Dónde: orillas de lago, una vez plantadas."
+#~ msgid "An old station off the route. Wake it for Parts."
+#~ msgstr "Una vieja estación fuera de la ruta. Despiértala y gana Piezas."
 
-#~ msgid "Where: Planted ground in the Dust Flats."
-#~ msgstr "Dónde: suelo plantado en las Llanuras de Polvo."
+#~ msgid "An old station off the route. Wake it for Cubes."
+#~ msgstr "Una vieja estación fuera de la ruta. Despiértala y gana Cubos."
 
-#~ msgid "Where: Planted ground at the Frozen Port."
-#~ msgstr "Dónde: suelo plantado en el Puerto Helado."
+#~ msgid "Ochre's hardest-working band: with two suns there is no shade and no siesta, so they just kept playing. The sunglasses are part of the uniform."
+#~ msgstr "La banda más trabajadora de Ochre: con dos soles no hay sombra ni siesta, así que siguieron tocando. Las gafas de sol son parte del uniforme."
 
-#~ msgid "8% more seeds per bloom per level; each new world starts with 40 seeds per level in the pod (ready for when Lumi finds that world's seed tin)."
-#~ msgstr "Un 8 % más de semillas por flor y por nivel; cada mundo nuevo empieza con 40 semillas por nivel en la cápsula (listas para cuando Lumi encuentre la lata de semillas de ese mundo)."
+#~ msgid "Other old stations are waiting to be woken up."
+#~ msgstr "Otras viejas estaciones esperan a que las despierten."
 
-#~ msgid "Seeds"
-#~ msgstr "Semillas"
+#~ msgid "The Cradle lost most of its seeds in the storm. Garden Row kept a seed store."
+#~ msgstr "La Cradle perdió casi todas sus semillas en la tormenta. Garden Row guardó un almacén."
 
-#~ msgid "SEEDS"
-#~ msgstr "SEMILLAS"
+#~ msgid "The rocket's skin is too thin for space. Gantry Works made hulls."
+#~ msgstr "El casco del cohete es demasiado fino para el espacio. Gantry Works fabricaba cascos."
 
-#~ msgid "For planting. The compost press turns paper, card and spent blooms into seeds."
-#~ msgstr "Para plantar. La prensa de compost convierte papel, cartón y flores marchitas en semillas."
+#~ msgid "Nobody knows where to fly. Signal Heights kept the star chart."
+#~ msgstr "Nadie sabe adónde volar. Signal Heights guardaba la carta estelar."
 
-#~ msgid "Rain! Your plants stay watered while it lasts."
-#~ msgstr "¡Lluvia! Tus plantas quedan regadas mientras dure."
+#~ msgid "A long flight needs lasting power. The Fairground has a cell."
+#~ msgstr "Un vuelo largo necesita energía que dure. El Fairground tiene una célula."
 
-#~ msgid "Plants stay watered while it rains"
-#~ msgstr "Las plantas siguen regadas mientras llueve"
+#~ msgid "The rocket's tanks are empty. Stack Works still has fuel."
+#~ msgstr "Los depósitos del cohete están vacíos. Stack Works todavía tiene combustible."
 
-#~ msgid "Plant %d sprouts"
-#~ msgstr "Planta %d brotes"
+#~ msgid "Wake the Gantry Crane: its hull plates shield the rocket."
+#~ msgstr "Despierta la grúa pórtico: sus placas protegen el cohete."
 
-#~ msgid "Grow %d plants to bloom"
-#~ msgstr "Haz florecer %d plantas"
+#~ msgid "Wake the Signal Mast: it holds the star chart."
+#~ msgstr "Despierta el mástil de señales: guarda la carta estelar."
 
-#~ msgid "Get %d more hexes to Sustained"
-#~ msgstr "Lleva %d hexágonos más a Sostenido"
+#~ msgid "Wake the Big Wheel: its power cell lasts the long flight."
+#~ msgstr "Despierta la noria: su celda dura todo el vuelo largo."
 
-#~ msgid "Get one more hex to Sustained"
-#~ msgstr "Lleva un hexágono más a Sostenido"
+#~ msgid "Wake the Tall Stack. Its tanks still hold fuel for the rocket."
+#~ msgstr "Despierta la Chimenea alta. Sus tanques aún tienen combustible para el cohete."
 
-#~ msgid "Needs no water. Mocks the Drips."
-#~ msgstr "No necesita agua. Se burla de los Drips."
+#~ msgid "A woken station keeps cleaning, and gives its rocket piece."
+#~ msgstr "Una estación despierta sigue limpiando y entrega su pieza del cohete."
 
-#~ msgid "Find the seed tin"
-#~ msgstr "Encuentra la lata de semillas"
+#~ msgid "A bigger rocket carries supplies to more stations."
+#~ msgstr "Un cohete más grande lleva suministros a más estaciones."
 
 #~ msgid "Plant the Settler seed"
 #~ msgstr "Planta la semilla de los Colonos"

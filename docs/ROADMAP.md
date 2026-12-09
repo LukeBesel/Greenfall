@@ -75,6 +75,24 @@ Nobody can listen in the cloud box: every line here is a measurement (docs/ADJUS
 - Open: focus blips on the title follow the Sound effects slider, not Interface (ui/main_menu.gd, G7); the launch has no recorded
   song; the owner's ears on a Mac are the only real test of all of this.
 
+### Guidance clarity (branch `game/guide-clarity`, 8 Dec)
+One card, one beam, no bursts (tests/test_guide_clarity.gd; before/after by `--autoplay --clarity-log`):
+- The tower moment is one paced sequence (WREN's first line, her two-line brief, the next step's line). Her missed lines are not
+  replayed; her next line waits until the bar has shown the one before; too much speech never drops the line that is next.
+- A finished story step is said by the card alone (green, DONE, chime): no "Objective complete" toast; folded goals are paid silently.
+  (The msgid "Objective complete  ·  %s" is now unused; the next `tools/extract_strings.py` drops it.)
+- Goals that already hold never come up on the card one by one: they are paid without a toast or a sound (`Objectives._fold_front`).
+- The Baler's how-to is the next card's why line (no toast on top); a card's why line waits while a menu is open.
+- "Your chest is full" floats once. A far base wakes with one line and one sound; its landmark beam and its station card yield to
+  the objective card's beam and card.
+- Cleaning steps with nothing to lift within 14 m: the beam leads to the nearest hex with trash Lumi can take. Goals with no place
+  (cat, deer, perfect bale, air, curiosities, Garden Mode) have no beam and no outlined hex.
+- The calm nudge: 50 s of play without progress or work unfolds the card's why line and swells the beam once (at most every 2 min).
+- The card says how to get parts when only parts are short; WREN no longer says "build a Haul Bug" before its plans arrive.
+- The clarity log lists step/goal toasts, nudges and `STUCK` stretches (no card, or no beam + no hint + no trash in reach for 60 s).
+Open: three messages still land together at the first clean hex and at the Bot Bay (toasts of planet/orbit_layers.gd,
+systems/camp/machine_reveal.gd, robots/fleet.gd); WREN's `lines` on the steps before the tower can never play (she is silent).
+
 ## Hand-off, 26 Nov 2026 (the owner's usage ran out; all helpers stopped)
 
 Main line `claude/kind-wright-rhxixd` (PR #1) at a15039c, CI green, published as the rolling `latest` release on 26 Nov
@@ -119,6 +137,26 @@ on a 4-core cloud box; GitHub's "Build game" takes about 80 minutes, job limit 1
   a save made during a world event started a new event on every load (the event's start now sets the next wait; the running
   event is still not restored; tests/test_events_save.gd). Open: a full disk could not be simulated; values of the wrong type
   deep inside `flags` / `world` / `orbit` are not checked; the weekly record (mode off) is not reread on a profile switch.
+
+## 8 Dec, one planet: the game ends on Verdance (game/planet-guide, PR 36, on top of game/goals)
+
+Only while the next planet is closed (`Homeward.ends_here()`); `--open-planets` keeps the old campaign.
+- **Ending:** six bases awake -> WREN's one line (`closed.home_line`) -> the card "Go home" (`closed.home_step`, beam: the rocket
+  from a far base, else the home signal tower) -> `BloomFinale` at base 1 (six lines, not `CradleAnswers`) -> credits -> the end
+  card "Verdance is home again" (`closed.card`, ui/to_be_continued.gd draws the Cradle over green hills) -> free play. No exit
+  beat, no system map, no Mk V drive, no Cradle Mode / Ark Bridge / Seed Ark. Tools from closed planets cap nothing; research
+  that needs them is not listed. Checks: tests/test_one_planet_ending.gd, `--walk-travel --walk-travel-ending`, `--walk-travel-end`.
+- **Nothing points away:** systems/one_planet.gd and `closed.hide_codex / hide_research / hide_egg_where`: Codex pages, relics,
+  CDs, artists and projects of closed planets are not listed or counted. The base chain gives signal (planets.json,
+  story_reasons.json, the shuttle step). Check: tests/test_one_planet.gd.
+- **Calm guidance** (story/objectives.gd, goals.gd, wren.gd, ui/subtitles.gd): the tower's lines in order, no toast for a finished
+  story step, goals that already hold fold in silently, one "chest is full" float, the objective card owns the beam at a far
+  base, the beam leads to trash when none is in reach, a nudge after 50 s without progress. Check: tests/test_guide_clarity.gd.
+- Rendered and looked at (software GL): the finale (the ark over the town; its light is a flat cyan cone, for the film track; no
+  subtitle showed in the forced fresh-game render, where WREN is not awake yet) and the end card.
+- Open: two Ochre songs still play in the background shuffle; card titles say "shuttle" once and "rocket" after; frontier-only
+  plants, animals and curiosities can never unlock on the globe; Garden Mode's pause button shows at base level 5; the long
+  `--walk-travel` and a full autoplay to the ending are unrun.
 
 ## 8 Dec, track G1 (game/goals): main merged, planting's migration is save version 7 (owner item 117)
 

@@ -197,7 +197,7 @@ static func cap_of(key: String, w: Node) -> float:
 		"hubs_seen", "hubs_woken":
 			return float(_hub_count(w) - 1) if w != null else INF
 		"drive_tier":
-			return 5.0 if Homeward.next_closed() else 7.0
+			return 0.0 if Homeward.ends_here() else 7.0  # [end] no drive is sold where the game ends
 		"rocket_tier":
 			return float((Economy.read_json("res://data/rockets.json").get("tiers", []) as Array).size())
 	return INF

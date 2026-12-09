@@ -11,7 +11,7 @@
     {"id": "duck", "name": "Duck on Duty", "planet": "verdance", "kind": "egg", "ref": "duck", "shape": "duck", "prop": "duck"},
     {"id": "wren", "name": "WREN's Constellation", "planet": "verdance", "kind": "egg", "ref": "stars", "shape": "star", "prop": "telescope"},
     {"id": "gold_cube", "name": "The Golden Cube", "planet": "verdance", "kind": "egg", "ref": "gold_cube", "shape": "cube", "prop": "pedestal"},
-    {"id": "curiosities", "name": "Cabinet of Curiosities", "planet": "all", "kind": "eggs", "shape": "star", "hint": "Every curiosity on every planet (Codex > Curiosities has the hints)."},
+    {"id": "curiosities", "name": "Cabinet of Curiosities", "planet": "all", "kind": "eggs", "shape": "star", "hint": "Find every curiosity. Codex > Curiosities has the hints."},
     {"id": "shards", "name": "Memory Shards", "planet": "verdance", "kind": "shards", "shape": "shard", "hint": "Letters, notes and drawings surface as the ground is cleaned."},
     {"id": "trinkets", "name": "Trinkets and Curios", "planet": "all", "kind": "trinkets", "shape": "box", "hint": "World events, requests, streaks and Curio Capsules."},
     {"id": "ochre_glass", "name": "Ochre Sun-Glass", "planet": "ochre", "kind": "relic", "ref": "ochre_glass", "shape": "gem", "color": "#f0a040", "hint": "Restore Ochre."},

@@ -92,6 +92,8 @@ func _setup() -> void:
 		WalkRadio.run_dev(so)
 	if DevHooks.has("walk-treasures"):  # [treasures] dev: a treasure and a hidden CD found and kept, real input (tools/walk_treasures.gd)
 		WalkTreasures.run_dev(so)
+	if DevHooks.has("beam-audit"):  # dev: the purple mission beam at every step of the game (tools/beam_audit.gd)
+		BeamAudit.run_dev(so)
 	if DevHooks.has("walk-home"):  # [v9b] dev: the home steps after the first robot, real input (tools/walk_home.gd)
 		WalkHome.run_dev(so)
 	if DevHooks.has("fx-burst"):  # [fx] dev: rendered frame bursts of the core loop (tools/fx_burst.gd)

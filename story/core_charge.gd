@@ -165,7 +165,11 @@ func _ready() -> void:
 
 ## Deferred from _ready as a method: the engine drops it if this node is freed first (tests/test_deferred_calls.gd).
 func _park_ark() -> void:
-	BloomFinale.park_ark(world, Vector3(0, 0, 3))
+	var at := Vector3(0, 0, 3)
+	var cp: Variant = GameState.flags.get("cradle_park")  # [end] where the finale left it (over the home base)
+	if cp is Array and (cp as Array).size() == 3:
+		at = Vector3(float(cp[0]), float(cp[1]), float(cp[2]))
+	BloomFinale.park_ark(world, at)
 
 
 ## Deferred from _ready as a method: the engine drops it if this node is freed first (tests/test_deferred_calls.gd).

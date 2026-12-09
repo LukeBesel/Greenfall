@@ -5,7 +5,7 @@
   "chart_at": 0.5, "discover_at": 0.25,
   "planets": [
     {"id": "verdance", "name": "Verdance", "type": "verdance", "seed": 4471, "mods": [], "nav": 0, "needs_tech": [["deep_drill", 0.68], ["tide_pump", 0.8], ["heat_core", 0.9], ["cryo_beacon", 0.97]],
-      "leave": {"hubs": 6, "hub_level": 2, "chart": "leave", "pct_opens": false, "toast": "Six stations awake, Lumi. Their robots can look after Verdance now."},
+      "leave": {"hubs": 6, "hub_level": 2, "chart": "leave", "pct_opens": false, "toast": "Six bases awake, Lumi. Their robots can look after Verdance now."},
       "twist": "Home. The Settlers' world, buried under old trash. Your robots keep cleaning it while you are away.",
       "color": [0.24, 0.52, 0.3], "orbit": 1.0},
     {"id": "ochre", "open": false, "name": "Ochre", "type": "desert_world", "seed": 51207, "mods": ["tailwinds", "rich_salvage"], "nav": 5, "needs_tech": [["tide_pump", 0.75], ["heat_core", 0.9]],
@@ -30,17 +30,18 @@
       "color": [0.55, 0.34, 0.22], "orbit": 3.7}
   ],
   "closed": {
-    "_doc": "[v7play] Release gate. A planet with \"open\": false (above) is not built for this release: the system map shows it with map_line, no launch goes there, the goals in hide_goals leave the chain and the Codex hides the achievements in hide_achievements and the workbench the builds in hide_builds (the Telescope: it watches crews on other worlds; one already built stays) while the next planet is closed, and when the Mk V drive is built WREN says drive_lines and the toast shows instead of the usual drive lines; when she is done the card (ui/to_be_continued.gd) shows once per save: card.title, the home meter (data/story_arc.json), card.line, card.hint. To open a planet, set its \"open\" to true (or delete the key). Dev: --open-planets opens them all.",
+    "_doc": "[v7play] Release gate. A planet with \"open\": false (above) is not built for this release: the system map shows it with map_line, no launch goes there, the goals in hide_goals leave the chain and the Codex hides the achievements in hide_achievements and the workbench the builds in hide_builds (the Telescope: it watches crews on other worlds; one already built stays) while the next planet is closed. [end] While the next planet is closed the game ends on this one (Homeward.ends_here; systems/homeward_director.gd \"The ending\"): no exit beat, no system map, no drive, no tech cap from a closed planet. When the leave gate opens (Verdance: six stations awake) WREN says home_line once and the card shows home_step (text, desc) with the beam on the home base; with Lumi there the finale plays (story/bloom_finale.gd) and then the end card (ui/to_be_continued.gd) shows once per save: card.title, card.line, card.hint. After it: free play. To open a planet, set its \"open\" to true (or delete the key). Dev: --open-planets opens them all (the old campaign).",
     "map_line": "Coming in a future update",
-    "drive_lines": [
-      "The drive is ready, Lumi. But we can't reach Ochre yet. Its sky is still full of dust.",
-      "So we stay a while. Every town we clean makes Verdance greener for the Settlers."
-    ],
-    "toast": "To be continued: the trip to Ochre comes in a future update. Keep restoring Verdance!",
-    "hide_goals": ["home_land_1", "home_restore_2", "home_drive_6", "home_restore_4", "home_restore_5", "home_drive_7", "home_last_seed", "home_launch", "late_bridge", "late_heirloom_1", "late_heirloom_10", "late_world_1", "late_world_2"],
-    "card": {"title": "To be continued", "line": "Your robots keep cleaning while you wait. Stay as long as you like and keep making Verdance green.", "hint": "{interact}  continue"},
+    "home_line": "Six bases awake. The Cradle can hear us now. Come home, Lumi.",
+    "home_step": {"text": "Go home", "desc": "The Cradle is coming."},
+    "hide_goals": ["home_drive_5", "rocket", "late_garden_1", "late_garden_10", "late_garden_kinds", "late_charm_20", "home_land_1", "home_restore_2", "home_drive_6", "home_restore_4", "home_restore_5", "home_drive_7", "home_last_seed", "home_launch", "late_bridge", "late_heirloom_1", "late_heirloom_10", "late_world_1", "late_world_2"],
+    "card": {"title": "Verdance is home again", "line": "Stay as long as you like. Your robots keep cleaning, and there is always more to clean.", "hint": "{interact}  continue"},
     "hide_builds": ["telescope"],
-    "hide_achievements": ["home_answered", "home_landed", "home_planets_2", "home_planets_4", "home_planets_5", "home_relics", "home_drive_6", "home_homecoming", "late_bridge", "late_world_1", "late_world_3", "late_heirloom_1", "late_heirloom_20", "late_starseeds_100", "late_older_pod", "ark_1", "ark_10", "late_eggs_40", "bloom_verdance"]
+    "hide_achievements": ["home_answered", "home_landed", "home_planets_2", "home_planets_4", "home_planets_5", "home_relics", "home_drive_6", "home_homecoming", "late_bridge", "late_world_1", "late_world_3", "late_heirloom_1", "late_heirloom_20", "late_starseeds_100", "late_older_pod", "ark_1", "ark_10", "late_eggs_40", "museum_complete", "extras_radio_6", "extras_radio_all", "bloom_verdance"],
+    "_doc_one_planet": "[one planet] What else a Verdance player is not shown while the next planet is closed (systems/one_planet.gd). hide_codex: Codex categories or single entry keys (cat:id) left out of the list and the counts: the Homeward pages and planet documents, the Telescope's sightings, and the frontier pages (every frontier needs a tool from a closed planet). hide_research: research that only serves a closed planet (the Telescope's lenses). hide_egg_where: curiosities by their 'where' (data/eggs.json). Museum exhibits, CDs and artists are hidden by their own planet key. In hide_achievements above: museum_complete (the Museum stands at Cradle Returns) and the base radio pair (its songs unlock on the other planets).",
+    "hide_codex": ["homeward", "sightings", "frontiers"],
+    "hide_research": ["observatory"],
+    "hide_egg_where": ["new_world"]
   },
   "tech": [
     {"id": "deep_drill", "name": "Deep Drill", "planet": "ochre", "at": 0.25, "desc": "Ochre's miners bored through bedrock. On Verdance it breaks open the buried landfill of the Dust Flats."},

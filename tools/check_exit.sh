@@ -172,6 +172,13 @@ job_fx_walk() {
 	run fx_walk -- --fresh --orbit --no-intro --fx-walk --save-dir=check_exit_fx_$$
 }
 
+job_beam_audit() {
+	# Owner (8 Dec): the purple mission beam shows only when the card names a place, leads to it on
+	# reachable ground (or the rocket), moves on with the step and comes back after a reload: every story
+	# step, the goal chain, the far bases' chains and the ending (tools/beam_audit.gd, about 9 min).
+	run beam_audit -- --fresh --orbit --no-intro --beam-audit --save-dir=check_exit_beam_$$
+}
+
 job_hex_audit_hubs() {
 	# [v9c] Every far station has its count of hexes finishable with the starting Lift (0)
 	# within 100 m of its pad (exit 1 lists the short ones).

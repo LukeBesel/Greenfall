@@ -42,8 +42,11 @@ func test_gate_holds_story_lines_until_the_tower() -> void:  # [onboard]
 	assert_eq(got, ["Her last message."], "her last message gets through")
 	GameState.flags["signal_tower"] = 1
 	wren.on_signal_raised(1)
-	assert_eq(GameState.flags["wren_backlog"], [], "the backlog is delivered")
-	assert_true(wren._queue.any(func(q: Dictionary) -> bool: return q["text"] == "A story beat."))
+	# [clarity] Owner, 8 Dec ("no bursts"): the tower moment is her first line, the briefing and the
+	# next step's line. What she couldn't send before is dropped, not replayed on top of it.
+	assert_eq(GameState.flags["wren_backlog"], [], "the backlog is cleared")
+	assert_false(wren._queue.any(func(q: Dictionary) -> bool: return q["text"] == "A story beat."), "and not replayed")
+	assert_eq(wren._queue.size(), 1, "her first line after the tower stands alone")
 
 
 func test_chatter_is_rare_and_spaced() -> void:  # [onboard]
