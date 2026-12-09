@@ -1,4 +1,4 @@
-# Hand-off: paused 9 Dec 2026, about 06:30 UTC
+# Hand-off: paused 9 Dec 2026, about 06:30 UTC (all helpers stopped by 06:35)
 
 The owner paused all work because usage was about to run out ("Save all that we can so I can
 continue later with other models. Pause these at the closest safe stop point."). This file is
@@ -14,6 +14,22 @@ first, then `CLAUDE.md`, `docs/ROADMAP.md` and `docs/HELPERS.md`.
 | One branch per helper track | `art/*`, `game/*` | Each has its own `docs/handoff/<track>.md` written at the pause, with its sha, what is half done and its next steps. Some heads are ahead of the batch (list below). |
 
 The owner updates the Mac build with `~/update-greenfall.sh` after "Build game" publishes `latest`.
+
+## Consolidating (for the next model or a Claude project)
+
+- The Fable usage limit was reached at the pause (helper sessions report "resets Dec 15, 7pm
+  UTC"). The 20 helper sessions are idle, not deleted; their chats hold the detail behind each
+  hand-off doc. None of them has a scheduled task or a PR watch left (G9's draft PR 96 and G13's
+  missing PR are the exceptions noted above). The integrator session keeps watching PR 1.
+- Everything that matters is on GitHub: this file on `claude/kind-wright-rhxixd` and
+  `wt/batch5`, one hand-off doc per track branch, `docs/ROADMAP.md`, `docs/HELPERS.md`,
+  `docs/qa/GUIDANCE.md` (game/guide), `docs/PLAYTEST_CRITIC.md` (game/playtest).
+- Nothing lives only in a container except scratch logs and G9's measuring hook (lost, minor).
+- Suggested order when work resumes: (1) full run + art guard on `wt/batch5`, fast-forward main;
+  (2) merge the tracks that are clean and small first (A4, G3, G11, G12, G10, G1, G13, G7, G8,
+  G2, G6, G4), each with a touched-test run; (3) the art tracks after looking at their boards
+  (A1, A2, A3, A6); (4) art/fx + game/feel together once the owner answers violet or amber;
+  (5) a full run, then main again.
 
 ## The batch (`wt/batch5`)
 
@@ -81,33 +97,47 @@ Art is not merged unseen: open the board or frame the track committed under `doc
 `docs/qa/` and look at it first. Nothing rendered in the cloud container (software GL, Low,
 960x540) is evidence about a real Mac GPU.
 
-## Helper tracks at the pause
+## Helper tracks at the pause (final, 9 Dec ~06:40 UTC)
 
-Heads move as each track saves; `git log -1 origin/<branch>` and its `docs/handoff/<track>.md`
-are the truth. "In batch" = its head at the pause was already merged.
+Every helper session was told to stop, commit its tree on its own branch, push, write
+`docs/handoff/<track>.md` and cancel its scheduled tasks and PR watches. The sha below is what
+each one reported (and what origin showed). Nothing in this table is on the main line; only
+what is marked "in batch" is on `wt/batch5`. Read the track's hand-off doc before merging it.
 
-| Track | Branch | In batch at the pause | Waiting on that branch |
-|---|---|---|---|
-| A0 art direction | `art/direction` | no (docs only) | review round 4 was due at 08:00 UTC |
-| A1 Lumi and workers | `art/lumi` | yes (`946857e7`) | one light for Lumi, contact disc under robots |
-| A2 town | `art/town` | no | ivy only on brick (black blotches on plaster in minute one), powered lamp pools |
-| A3 bases | `art/bases` | no | far bases wake in warm light, field bench (stage 3) |
-| A4 light, sky, water | `art/light` | all but one frame commit | nothing open |
-| A5 effects | `art/fx` | NO, held | see "Held" below |
-| A6 animals | `art/fauna` | no | cat / rabbit / frog / pigeon redone after my notes |
-| G1 goals | `game/goals` | no | rewards, walk_home purse comparison, save fault below |
-| G2 travel | `game/travel` | no | far-base arrival frames |
-| G3 qa | `game/qa` | all but one commit | pod hatch and pegboard colliders (not decided) |
-| G4 playtest | `game/playtest` | no | Photo mode button fix, save_storm, more pad walks |
-| G5 perf | `game/perf` | yes (`7df93604`) | bench under load, outpost repair render |
-| G6 sound | `game/sound` | no | ding / squeak / full-chest buzz |
-| G7 screens | `game/screens` | no | stage 3: clipped detail pane, title at scale 1.5 |
-| G8 film | `game/film` | no | toasts held during the ending, title over the last frame |
-| G9 feel | `game/feel` | NO | E priority at stations, clean trail hook (needs art/fx) |
-| G10 words | `game/words` | no | stage 9: rocket not shuttle, plain words |
-| G11 robots | `game/robots` | no | calm top speed, belt hand-off, soak result |
-| G12 guide | `game/guide` | no | teach queue (one new thing per 20 s) |
-| G13 lake edge | `game/lake` | NO (no branch on origin when I looked) | the dead push at the lake edge |
+| Track | Session | Branch @ paused sha | Hand-off doc | In batch | Tested on the paused head |
+|---|---|---|---|---|---|
+| A0 art direction | session_01RfzdfFaaTm2QGUtd6mhdNE | `art/direction` @ `f36ca22d` | `docs/handoff/art-direction.md` | no (docs only) | n/a. Review 5 rendered but NOT looked at: `docs/art/review/r5/batch5_9f99ed26_UNREVIEWED_board.jpg` |
+| A1 Lumi and workers | session_01RfzdfDcahv9C7hC2MN9q44 | `art/lumi` @ `60416e19` | `docs/handoff/art-lumi.md` | `946857e7` yes | WIP on top (one light for Lumi, contact patch under workers): hero/worker tests pass, renders not looked at, no full run. `946857e7`: 1741/1741 |
+| A2 town | session_01RfzdfDG9PZ2kx8RP6jGkDE | `art/town` @ `e244d9cc` | `docs/handoff/art-town.md` | no | `ce2647a7` (ivy on brick only, lamp light counts) rendered, no full run. Last full: `a5ecffb` |
+| A3 bases | session_01RfzdfFFjtP5vdAC3X8q8gF | `art/bases` @ `40d43431` | `docs/handoff/art-bases.md` | no | `5f634407` + `7ac69939` (field bench, wake beat, light budget): unit tests + renders only |
+| A4 light, sky, water | session_01RfzdfDCMh7eZ4ARvZ1TSj7 | `art/light` @ `295bc7d7` | `docs/handoff/A4-art-light.md` | all but the hand-off | clean, nothing open |
+| A5 effects | session_01RfzdfFfFzmwiRfnAkbgxMo | `art/fx` @ `21dbae45` | `docs/handoff/art-fx.md` | NO, held (below) | `b6b02a0`: GUT 1736/1736, check_exit 39/40 (walk_travel "carries a bale to sell (0)"; passes on wt/batch5; cause not found) |
+| A6 animals | session_01RfzdfE5JJbjyePckRAByh9 | `art/fauna` @ `ba7ac044` | `docs/handoff/art-fauna.md` | no | fauna tests 27/27 on `fe2de257`; no full run on the last 4 commits |
+| G1 goals | session_01RfzdfFeDFLDERi8Xdd2d2H | `game/goals` @ `5448cbf6` (code `0791aa6`) | `docs/handoff/G1-goals.md` | no | base 2 = 80 Parts and the last walk_home / walk_input fixes run alone only; full run on `fdd1968` |
+| G2 travel | session_01RfzdfDC7ZBXq6LqX5uxhZ2 | `game/travel` @ `f3cb0be8` | none: the session hit the usage limit before writing it | no | one commit past the batch (rocket list says flying costs nothing; sleeping bases read "Asleep: 0 of 4 hexes clean"; rocket upgrade text says what it does; six languages; walk checks added). Unit tests run; the travel walk and the render it started were cut by the pause |
+| G3 qa | session_01RfzdfGywBXrA2Agyad9kai | `game/qa` @ `7815c5a4` | `docs/handoff/qa.md` | all but one commit | clean |
+| G4 playtest | session_01RfzdfCxSn7HJK1wGbdFZYt | `game/playtest` @ `13d14ed5` | `docs/handoff/G4-playtest.md` | no | full run cut by the pause: GUT 1722/1725 done, 6 exit jobs passed (incl. walk_travel). Has the Photo mode button fix |
+| G5 perf | session_01RfzdfF4eeZDPeZe9niLwHz | `game/perf` @ `96856785` | `docs/handoff/G5-perf.md` | `7df93604` yes | WIP: `tools/check_bench.sh` fails 2 of 4 under six busy loops on clock tolerance (no state difference); outpost repair not rendered |
+| G6 sound | session_01RfzdfDe7yuc26g5pPVeS59 | `game/sound` @ `1d7f7c7a` | `docs/handoff/G6-sound.md` | no | `55ea3987`'s full-chest buzz still repeats (4.8/min in a partial walk); no full run |
+| G7 screens | session_01RfzdfCPqUdJgu52UbxNVXH | `game/screens` @ `bc180b6c` | `docs/handoff/G7-screens.md` | no | compiles; full run on `739b1a18` cut at 11 exit jobs, none failed |
+| G8 film | session_01RfzdfFHq9DEtBiqya2EUZR | `game/film` @ `2d2e3f17` (code `7d5d850f`) | `docs/handoff/g8-film.md` | no | stage 3 full run cut by the pause, 27 exit jobs passed, none failed |
+| G9 feel | session_01RfzdfEqMCQdqFoiYpKFVNX | `game/feel` @ `0512dd9f` | none: the session hit the usage limit before writing it; its notes are in `docs/ROADMAP.md` / `docs/ADJUSTING.md` on the branch and boards `docs/qa/g9_*.jpg` | NO | 22 commits past the batch: the swept path (`CleanTrail.sweep`, the scoop marks cleared ground as one strip), shore sweep, the scoop's slower work pace, guide hex outline on the pad. It MERGED `origin/art/fx` (held, amber beam) at `cb18ad06`, so it can only go in with or after art/fx. A full run on it was going (one travel-walk check had failed) and an A/B of the scoop pace was cut by the pause; an uncommitted measuring hook (`--scoop-pace-off`) was left in its container and is lost. Draft PR 96 still open; its question to the integrator: whether the swept path reads at night |
+| G10 words | session_01RfzdfDhPBcrPQK9y25Ycr6 | `game/words` @ `8b21d7b7` | `docs/handoff/words.md` | no | stage 9 (rocket not shuttle, plain words) untested; stages 1-8 on `d5573f29`: 1735/0, 40/40. Six languages 4061/4061 |
+| G11 robots | session_01RfzdfGmaHT1r9gJRVte9eq | `game/robots` @ `011e0eb1` | `docs/handoff/g11-robots.md` | no | crew tests green; soak to bot minute 84: 0 stuck, 0 no path, 6 bales lying at the end; no full run |
+| G12 guide | session_01RfzdfFkk9KVH1n1EiikqBE | `game/guide` @ `431c63c8` (code `cefce633`) | `docs/handoff/G12-guidance.md` | no | test_guide 28/28 and 6 walks pass; no full run. Changed two tests on purpose by my ruling (test_onboard: fourth message now waits; test_events: no visitor without `photo_taught`): a reviewer should confirm |
+| G13 lake edge | session_01RfzdfFVU8d53W2tJKMyqtf | `game/lake` @ `32507a79` (code `4b94f90`) | `docs/handoff/lake.md` | NO | fix in `player/patch.gd` (shore_settle / shore_way), `tests/test_shore_hold.gd` 7 pass; not run: 10 runs alone, full run, merge of main. No PR |
+
+Every session above and this integrator session ran on the same model; none had sub-agents
+running at the pause. The integrator session is session_01RfzdfCucsHSY2tLsWjATmX.
+
+Open questions the helpers left for the integrator (also in their hand-off docs):
+- G12: Glim's "Tap F" hint is now cut (before the first robot), so F is taught nowhere; it
+  belongs on the "Repair Glim" card line (G1/G10). German "Leere deine Brust in die Mülltonne"
+  means a person's chest (G10). `rare_part_signal`'s toast says "Follow the violet beam": a
+  second beam behind the Signal Finder (G3). The visitor event needs `photo_taught`, nothing sets it.
+- G11: one-bale unload on `conveyor_drop_spots`, workbench and station E spots into bale-watch,
+  G7's three Bot Bay questions.
+- G4: merge wt/batch5 into game/playtest, then test_g4pad, the three pad walks, save_storm.
 
 ## Held, and why
 
@@ -117,9 +147,10 @@ are the truth. "In batch" = its head at the pause was already merged.
   `tests/test_v1guide_guidance.gd` `test_beam_is_a_tall_sky_beam` stands. game/feel's clean
   trail and game/guide's hex outline wait on this merge.
 - **game/lake (G13)**: `player/patch.gd` `shore_clamp_at`: Lumi can go dead when pushed along a
-  lake edge (seen at (-9.1, -9.3) and (-13.1, -15.8), clamp 0.09). G13 had a fix and was
-  running proof runs. With it, `tools/walk_opening.gd` `_spot_test` line 618 goes back to
-  `cl > 0.05` (it reads `cl > 0.1` now).
+  lake edge (seen at (-9.1, -9.3) and (-13.1, -15.8), clamp 0.09). The fix is on `game/lake`
+  `4b94f90` (before: 1 of 10 runs failed on `607940f9`, 96 put-backs in 96 ticks; after: 5 of 5
+  green under load), not yet merged or fully run. With it, `tools/walk_opening.gd` `_spot_test`
+  line 618 goes back to `cl > 0.05` (it reads `cl > 0.1` now).
 
 ## Known faults, not fixed
 
