@@ -68,3 +68,32 @@ Anything on a real Mac, by ear, or at a person's pace. Renders here are software
 ## Rulings in force
 Owner, 8 Dec: looks and feel first, no bugs, one planet (Verdance ends the game: six bases awake, "Go home", the
 ending film), easy guidance (one card, one beam, no bursts). Never loosen a test to get green. Push only `game/goals`.
+
+## Requests from the integrator that arrived unread before the pause (none started)
+Newest base to merge first: `wt/batch5` (2f925992 or later; it already contains this branch up to 9dad478, with
+A4's side of plants/cell_verdure.gd). In the integrator's order of urgency:
+1. `tools/walk_home.gd` `_reload`: "shuttle just built: saved and loaded (kill)" failed on GitHub (count 35 / 600 ->
+   300 / 600). `cubes_loaded` is read only after `_wait_world()`, so cubes the crew sells while the world builds
+   count as made up by the load. Read the purse at the moment the save is applied and account later cubes through
+   `_on_cubes` (loaded == file; compared == loaded + payments seen). Also answer: do robots work and sell while the
+   loading screen still covers the world (`w.building` true)? If so, that is a game question (hold the crew?).
+2. Possible save fault (from the perf track): `systems/achievements.gd` runs with PROCESS_MODE_ALWAYS and its scan
+   wrote the OLD world's plants into a state being restored. Check quit-to-title + Continue, profile switch, New
+   Game from a running game, the film's rewatch: can one profile's finds / Codex / achievements land in another's
+   save? Prove either way with a test (two profiles, different finds, switch, compare); fix at the cause.
+3. Reward size: at 24.9 min "+4.6K cubes" paid the 2K rocket at once (achievement "A District in Bloom"?). No
+   reward bigger than about a third of the price the current step is saving for; check all achievements.
+4. Haul Bug waiting bar: the play-tester still saw it on batch 5 before this branch's order was in. Show clarity
+   log lines that it is gone; if not, make the plans arrive because of the ten hexes, not time
+   (`data/research.json` story_unlocks `haul_rig` `when`).
+5. One message for one build ("Workbench Mk III: Research Desk built..." beside "Built: Workbench...").
+6. Steps that arrive already done ("Clean 20 hexes 20/20"): skip silently (agree with the guidance track).
+7. Names: ROCKET everywhere (no "shuttle" in player text), "workbench" never "bench". The words track (game/words)
+   edits goal wording itself (table in its docs/qa/words/stage6.txt): text is theirs, data is this track's.
+8. "Bloom Core", "District", "Thriving" are never taught: teach each in one plain line at first use or drop the word
+   (integrator's lean: Bloom Core and District go, "thriving" becomes "green"; one number the player follows: clean %).
+9. Bloom Core beats fire while the player flies or scoops: hold a beat until Lumi stands idle on the ground.
+10. Controller: with one tool, decide what RB / the tool-cycle keys do and check the hotbar, key hints and rebind
+    list for seed / water leftovers (this branch's walk now treats the bumpers as zoom keys: confirm that rule).
+Known red on the base at that time, not this track's: walk_opening_spots, walk_travel, walk_travel_all, beam_audit,
+test_bloom_closed_release, test_end_card_overlay.
