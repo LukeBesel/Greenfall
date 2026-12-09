@@ -253,6 +253,10 @@ func play(sound: String, pitch: float = 1.0, volume_db: float = 0.0, jitter: flo
 	if list.is_empty():
 		return
 	var key: String = sound if tag == "" else tag + ":" + sound
+	if film_quiet_now() and film_holds(sound):
+		if sound_log:
+			sound_log.call("dropped", key)
+		return
 	var trim: float = SoundCfg.sound_db(sound, tag)
 	if trim <= SoundCfg.OFF_DB:  # [v6sound] muted in data/sound.json
 		if sound_log:
@@ -627,6 +631,10 @@ func get_music_intensity() -> float:
 func music_sting(sting_name: String) -> void:
 	if is_music_hushed() or (_tunes_hush and Tunes.now_playing() != ""):
 		return
+	if film_quiet_now() and not (SoundCfg._d("film_quiet").get("stings_ok", []) as Array).has(sting_name):
+		if sound_log:
+			sound_log.call("dropped", "sting:" + sting_name)
+		return
 	var what: Dictionary = {"sting": sting_name}
 	if sound_log:
 		what["from"] = sound_log.call("_caller")
@@ -655,6 +663,21 @@ func play_turn_at(sound: String, at: Vector3, pitch: float = 1.0, volume_db: flo
 	if far_m > 0.0 and d > far_m:
 		return
 	play_turn(sound, pitch, volume_db - 20.0 * log(maxf(d, near_m) / near_m) / log(10.0), event)
+
+
+## The ending film is on screen (story/verdance_ending.gd). The world keeps running behind it on
+## purpose (the robots work on), so a milestone's fanfare, a goal's chime, a hotbar slot's sparkle
+## or the beep of a CD turning up would sound over WREN's last lines. While it plays, the reward
+## sounds are not played (data/sound.json film_quiet: every sound on its `buses`, plus `sounds`),
+## nor any stinger but the film's own (`stings_ok`). Their toasts wait too (Subtitles.film_hold)
+## and are shown after the film. WREN's blips, the world's ambience and work sounds stay.
+func film_quiet_now() -> bool:
+	return VerdanceEnding.playing
+
+
+func film_holds(sound: String) -> bool:
+	var q: Dictionary = SoundCfg._d("film_quiet")
+	return (q.get("buses", []) as Array).has(SoundCfg.bus_of(sound)) or (q.get("sounds", []) as Array).has(sound)
 
 
 ## One musical event at a time. Stingers and turn-taking rewards ask here; what is asked is kept

@@ -269,6 +269,30 @@ func test_the_big_moments_have_a_sound_of_their_own() -> void:
 	assert_gt(notes, 0.1, "the two notes come as the light holds")
 
 
+## The world keeps running behind the ending film: a milestone fanfare, a CD-found beep and hotbar
+## chimes sounded over WREN's last lines (the film track's find from the ending walk's log).
+func test_reward_sounds_keep_quiet_while_the_ending_film_plays() -> void:
+	VerdanceEnding.playing = true
+	_turns_reset()
+	var fan: int = Audio._voices_of(Audio.streams_of("fanfare"))
+	Audio.game_t += 20.0
+	Audio.play("fanfare", 1.0, -40.0)
+	Audio.play("detector", 1.0, -40.0)
+	assert_eq(Audio._voices_of(Audio.streams_of("fanfare")), fan, "no fanfare over the film")
+	assert_eq(Audio._voices_of(Audio.streams_of("detector")), 0, "no CD beep over the film")
+	Audio.music_sting("hex_clean")
+	assert_true(Audio._turn_wait.is_empty(), "no stinger from the world")
+	Audio.music_sting("first_sprout")
+	assert_eq(str(Audio._turn_wait.get("event", "")), "first_sprout", "the film's own stinger plays")
+	assert_false(Audio.film_holds("blip"), "WREN's blips stay")
+	assert_false(Audio.film_holds("clink"), "the world's work sounds stay")
+	VerdanceEnding.playing = false
+	_turns_reset()
+	Audio.game_t += 20.0
+	Audio.play("fanfare", 1.0, -40.0)
+	assert_gt(Audio._voices_of(Audio.streams_of("fanfare")), fan, "after the film the fanfare is back")
+
+
 ## The envelope's strongest 15-45 Hz component, relative to its mean (a steady chop's depth).
 static func _chop_depth(b: PackedFloat32Array) -> float:
 	var hop: int = int(RATE / 400.0)
