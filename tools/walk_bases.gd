@@ -423,7 +423,23 @@ static func _reload(so: SliceOrbit, site: int, what: String) -> SliceOrbit:
 		"Continue %s: the base is as it was (woken %s, level %d, workbench %s)" % [what, HubPlan.woken(site), os_.sm.levels[site] if site < os_.sm.levels.size() else -1, FarYard.is_built(site, "bench") if site > 0 else true])
 	WalkTravel._check(GameState.get_currency("cubes").to_float() >= cubes - 1.0 and absf(GameState.get_currency("parts").to_float() - parts) < 1.0,
 		"Continue %s: the purse came back (cubes %.0f -> %.0f, Parts %.0f -> %.0f)" % [what, cubes, GameState.get_currency("cubes").to_float(), parts, GameState.get_currency("parts").to_float()])
-	WalkTravel._check((p.input as PlayerInput).enabled and p.visible, "Continue %s: Lumi can move" % what)
+	# A Bloom Core beat may play after the load (the six awake charge the core; on a busy machine it
+	# was still running here): a player watches it, then moves. Say what holds Lumi if he can't.
+	var tree: SceneTree = so2.get_tree()
+	await WalkTravel._wait_beat(tree)
+	# On a loaded CI machine Lumi was still held here twice while every other step passed: give the
+	# load up to 10 s to hand him back (a player waits that out), say how long, and fail after it.
+	var t_free: int = Time.get_ticks_msec()
+	while not ((p.input as PlayerInput).enabled and p.visible) and Time.get_ticks_msec() - t_free < 10000:
+		await tree.create_timer(0.25).timeout
+	if Time.get_ticks_msec() - t_free > 300:
+		print("%s   Continue %s: Lumi was handed back %.1f s after the base stood" % [TAG, what, (Time.get_ticks_msec() - t_free) / 1000.0])
+	var cc: Variant = tree.current_scene.get("core_charge") if tree.current_scene else null
+	var holders: PackedStringArray = []
+	for n: Node in so2.w.get_children():
+		if n is Cine or n is CreditsRoll or n is VerdanceEnding or n is BloomFinale:
+			holders.append(str((n.get_script() as Script).resource_path.get_file()) if n.get_script() else n.get_class())
+	WalkTravel._check((p.input as PlayerInput).enabled and p.visible, "Continue %s: Lumi can move (shown %s, modal %s, paused %s, core beat %s, on screen: %s)" % [what, p.visible, so2.any_modal_open(), tree.paused, cc is CoreCharge and bool((cc as CoreCharge).get("_busy")), ", ".join(holders) if not holders.is_empty() else "nothing"])
 	return so2
 
 

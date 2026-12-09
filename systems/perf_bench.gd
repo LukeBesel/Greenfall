@@ -302,7 +302,7 @@ func _take() -> Dictionary:
 
 
 ## Puts a taken state back and rebuilds the world from it (the loading screen).
-func _restore(snap: Dictionary) -> void:
+func _restore(snap: Dictionary, prof: Dictionary = {}) -> void:
 	# The world that goes must be gone before the old state is back: parts of it run even while the
 	# game is paused (the achievements' once-a-second look found the late game's plants and wrote
 	# them into the state that had just been put back). So: a black cover, the world freed, the
@@ -319,6 +319,10 @@ func _restore(snap: Dictionary) -> void:
 	_tree.paused = false
 	_tree.unload_current_scene()
 	await _tree.process_frame
+	# The profile too, only now: in the frame above the late game's world still ran and could
+	# store its planet share there (system_pct 0 -> 6 in the next world's stats, seen on CI).
+	if not prof.is_empty():
+		CradleMode.profile = prof.duplicate(true)
 	GameState.from_dict(snap)
 	Pace.sync_flags()
 	GameState.reload_in_memory = true
@@ -433,7 +437,7 @@ func _run() -> void:
 	if DevHooks.has("bench-fault"):  # the check's own check: keep what the route did (must FAIL)
 		snap = _take()
 	CradleMode.profile = profile.duplicate(true)
-	await _restore(snap)
+	await _restore(snap, profile)
 	CradleMode.profile = profile.duplicate(true)
 	CradleMode.persist = profile_writes
 	var after: Dictionary = PerfBench.fingerprint(_tree)
