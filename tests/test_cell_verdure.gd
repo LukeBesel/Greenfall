@@ -25,6 +25,11 @@ func test_targets_rise_with_level_and_skip_junk_water_and_hub_ground() -> void:
 		assert_gt(t, last, "level %d is greener" % lv)
 		last = t
 	assert_eq(CellVerdure.target_of(1, 0, 0), CellVerdure.target_of(1, 1, 0), "an untracked clean cell counts as Clean")
+	# [light] The garden moves a clean cell on to planted, growing and restored as its plants grow
+	# (by itself now that planting is removed): the cell must keep its green and its plants.
+	for state: int in [2, 3, 4]:
+		for lv: int in range(1, 6):
+			assert_eq(CellVerdure.target_of(state, lv, 0), CellVerdure.target_of(1, lv, 0), "state %d at level %d greens as a clean cell does" % [state, lv])
 	assert_eq(last, 1.0)
 
 

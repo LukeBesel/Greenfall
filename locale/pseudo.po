@@ -2100,8 +2100,8 @@ msgid "Reward: %s"
 msgstr "[Ŕéŵàŕð: %s ~]"
 
 #: story/objectives.gd:528
-msgid "Clean hexes round this base. Then wake its %s."
-msgstr "[Çļéàñ ĥéxéš ŕôûñð ţĥîš bàšé. Ţĥéñ ŵàķé îţš %s. ~~~~~~~~~~~~~]"
+msgid "Clean the hexes round this base."
+msgstr "[Çļéàñ ţĥé ĥéxéš ŕôûñð ţĥîš bàšé. ~~~~~~~~]"
 
 #: story/objectives.gd:663
 msgid "Goal complete  ·  %s"
@@ -4968,7 +4968,7 @@ msgstr "[ôƒ ţĥé ĝŕôûñð àŕôûñð ýôûŕ bàšéš îš çļéà�
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "[ôƒ ţĥé þļàñéţ ŕéçļàîméð  ·  %s ôƒ %s ļàñð ĥéxéš ~~~~~~~~~~~~~]"
 
-#: ui/goals_panel.gd:231 ui/list_detail.gd:511 ui/objective_card.gd:373
+#: ui/goals_panel.gd:231 ui/list_detail.gd:511 ui/objective_card.gd:385
 msgid "DONE"
 msgstr "[ÐÔÑÉ ~]"
 
