@@ -150,3 +150,6 @@ Nothing here has been seen on a real GPU (Metal, Forward+, High): colours and va
 - 9 Dec: polluted water is cold grey-green with scum only as a thin surface film; it clears to a blue-grey teal as the land round it is
   cleaned. Values in section 2. Brown-olive body colours are out.
 - 9 Dec: the noon sky's zenith is inside the saturation limit (section 2).
+- 9 Dec: the guide's colour is NOT settled. The owner calls it "the purple beam"; the integrator has asked the owner (violet or amber). Until the
+  answer, the guide stays violet, one constant, and section 4's amber row applies to the interface only. Its shape rules stand whatever the
+  colour: one guide at a time, thin, soft, fading 25 m up and as Lumi comes near; no white beam, no flat arrows stuck to the screen edge.
