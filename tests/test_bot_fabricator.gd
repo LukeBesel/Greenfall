@@ -96,7 +96,7 @@ func test_builds_robots_pays_and_stops_at_the_cap() -> void:
 		f.tick(bs * 0.5)
 		f.tick(bs * 0.5 + 0.01)
 	assert_eq(crew.robots().size(), 6, "stops at the fleet cap")
-	assert_eq(f.status, "Fleet full.")
+	assert_eq(f.status, "No room for more robots.")
 	var per: float = float(BotFabricator.robot_cost("scoopie")["cubes"])
 	assert_lt(GameState.get_currency("cubes").to_float(), c0 - per * 3.0, "paid cubes for its robots")
 	var hubs: Dictionary = {}

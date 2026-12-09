@@ -15,6 +15,7 @@ var cam_fn: Callable  # () -> Vector3 camera position
 var proxy: MeshInstance3D
 var stats: Dictionary = {"surfaces_in": 0, "surfaces_out": 0}
 var _t: float = 0.0
+var builds: int = 0  # how often the stand-in was merged (tests/test_lumi_lod.gd)
 var _rig: Array[MeshInstance3D] = []
 
 
@@ -28,6 +29,8 @@ func setup(p_model: Node3D, p_cam_fn: Callable) -> void:
 func rebuild() -> void:
 	if model == null or not is_instance_valid(model):
 		return
+	var t0: int = Time.get_ticks_usec()
+	builds += 1
 	if proxy and is_instance_valid(proxy):
 		proxy.get_parent().remove_child(proxy)
 		proxy.free()
@@ -49,7 +52,7 @@ func rebuild() -> void:
 				g = {"st": SurfaceTool.new(), "mat": mat}
 				groups[key] = g
 				order.append(key)
-			(g["st"] as SurfaceTool).append_from(mi.mesh, s, xf)
+			(g["st"] as SurfaceTool).append_from(_coarse(mi.mesh, s), 0, xf)
 			n_in += 1
 		mi.visibility_range_end = SWITCH_M
 		mi.visibility_range_end_margin = MARGIN_M
@@ -69,7 +72,44 @@ func rebuild() -> void:
 	proxy.visibility_range_begin = SWITCH_M
 	proxy.visibility_range_begin_margin = MARGIN_M
 	model.add_child(proxy)
-	stats = {"surfaces_in": n_in, "surfaces_out": am.get_surface_count()}
+	_built_look = _look()
+	var tris: int = 0
+	for i: int in am.get_surface_count():
+		@warning_ignore("integer_division")
+		tris += am.surface_get_array_index_len(i) / 3 if am.surface_get_array_index_len(i) > 0 else am.surface_get_array_len(i) / 3
+	stats = {"surfaces_in": n_in, "surfaces_out": am.get_surface_count(), "tris": tris, "build_ms": (Time.get_ticks_usec() - t0) / 1000.0}
+
+
+## [perf] One surface of a rig mesh as a mesh of its own, on the coarsest level of detail its
+## import made (the far view is 30 m and more away: Lumi is a few dozen pixels). The proxy merged
+## the full meshes before: all 98k triangles of him, rebuilt every few seconds in Command view.
+## Kept per mesh and surface: the rig's meshes do not change, only where they are.
+static var _coarse_cache: Dictionary = {}
+
+
+static func _coarse(mesh: Mesh, s: int) -> Mesh:
+	var key: String = "%d:%d" % [mesh.get_rid().get_id(), s]
+	if _coarse_cache.has(key):
+		return _coarse_cache[key]
+	var arrays: Array = mesh.surface_get_arrays(s)
+	var lods: Array = RenderingServer.mesh_get_surface(mesh.get_rid(), s).get("lods", [])
+	if not lods.is_empty() and arrays[Mesh.ARRAY_VERTEX] != null:
+		var data: PackedByteArray = (lods[lods.size() - 1] as Dictionary).get("index_data", PackedByteArray())
+		var wide: bool = (arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size() > 65535
+		@warning_ignore("integer_division")
+		var n: int = data.size() / (4 if wide else 2)
+		if n >= 3:
+			var idx := PackedInt32Array()
+			idx.resize(n)
+			for i: int in n:
+				idx[i] = data.decode_u32(i * 4) if wide else data.decode_u16(i * 2)
+			arrays[Mesh.ARRAY_INDEX] = idx
+	arrays[Mesh.ARRAY_BONES] = null
+	arrays[Mesh.ARRAY_WEIGHTS] = null
+	var out := ArrayMesh.new()
+	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	_coarse_cache[key] = out
+	return out
 
 
 func _process(delta: float) -> void:
@@ -80,8 +120,28 @@ func _process(delta: float) -> void:
 		return
 	_t = 0.0
 	var far: bool = (cam_fn.call() as Vector3).distance_to(model.global_position) > SWITCH_M - MARGIN_M
-	if far:
+	if far and _look() != _built_look:
 		rebuild()  # the far view shows the rig as it is now (cosmetics, held items)
+
+
+## [perf] What the stand-in is made of: which rig meshes show, their meshes and materials. Not
+## their pose: beyond 30 m a moved arm is nothing, and re-merging on a clock was a 30 ms frame
+## every 4 s in Command view. It is built once and again only when this changes (a Locker
+## choice, something picked up or put down).
+var _built_look: int = 0
+
+
+func _look() -> int:
+	var h: int = 17
+	for n: Node in model.find_children("*", "MeshInstance3D", true, false):
+		var mi: MeshInstance3D = n
+		if mi == proxy or mi.mesh == null or not mi.is_visible_in_tree() or mi.skin != null:
+			continue
+		h = hash([h, mi.get_instance_id(), mi.mesh.get_rid().get_id()])
+		for s: int in mi.mesh.get_surface_count():
+			var mat: Material = mi.get_active_material(s)
+			h = hash([h, mat.get_instance_id() if mat else 0])
+	return h
 
 
 func _relative(n: Node3D) -> Transform3D:

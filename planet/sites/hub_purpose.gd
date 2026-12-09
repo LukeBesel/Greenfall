@@ -178,7 +178,7 @@ func _enter(i: int, by_rocket: bool) -> void:
 		var gain: int = int(round((clean - was) * 100.0))
 		var line: String = crew_line(i)
 		if gain >= 1:
-			EventBus.toast.emit(tr("%s: %d%% clean, up %d%% while you were away.") % [HubPlan.hub_name(planet, i), int(clean * 100.0), gain], "info")
+			EventBus.toast.emit(tr("%s: %d%% clean, up %d%% since your last visit.") % [HubPlan.hub_name(planet, i), int(clean * 100.0), gain], "info")
 		elif line != "":
 			EventBus.toast.emit("%s: %s" % [HubPlan.hub_name(planet, i), line], "info")
 	st["last_clean"] = clean
@@ -450,7 +450,7 @@ func status_text(i: int) -> String:
 	if HubPlan.is_home(planet, i):
 		return tr("Home: %d%% clean") % int(sm.region_clean(i) * 100.0)
 	if HubPlan.woken(i):
-		return tr("Restored: %d%% clean") % int(sm.region_clean(i) * 100.0)
+		return tr("Awake: %d%% clean") % int(sm.region_clean(i) * 100.0)
 	if not HubPlan.seen(i):
 		return tr("New")
 	var d: Dictionary = current_step(i)
@@ -539,8 +539,11 @@ func _refresh() -> void:
 	# landmark while the card named another goal with no place ("Pet a stray cat"): now only while
 	# the card has no step at all, and never while the card's own guide is off (a flight, a list).
 	_way.set_target(lm["pos"] if ready_now and _card_empty() else null)
-	_show_beacon(far and not lm.is_empty() and HubPlan.woken(site), lm)
-	_show_mark(far and not lm.is_empty() and not HubPlan.woken(site), lm)
+	# One guide at a time (the guidance run counted "beam, landmark mark" 51 times at the far bases):
+	# the landmark's mark and the woken landmark's glow step back while any beam draws.
+	var beam_up: bool = not Waypoint.showing(0.05).is_empty()
+	_show_beacon(far and not lm.is_empty() and HubPlan.woken(site) and not beam_up, lm)
+	_show_mark(far and not lm.is_empty() and not HubPlan.woken(site) and not beam_up, lm)
 	# The card.
 	var title: String = ""
 	var body: String = ""
@@ -556,7 +559,7 @@ func _refresh() -> void:
 				# "take the rocket to X" sent the player to a Fly button that is off
 				body = limit_text()
 			elif nx >= 0 and HubPlan.is_main(planet, nx):
-				body = tr("Restored. Next: take the rocket to %s.") % HubPlan.hub_name(planet, nx)
+				body = tr("This base is awake. Next: fly to %s.") % HubPlan.hub_name(planet, nx)
 			elif HubPlan.is_main(planet, site) and HubPlan.restored_main(planet) >= HubPlan.main_total(planet):
 				# [v9c] The drive is built from this rocket's list (E, Other planets); "fly home" sent
 				# the player away from the rocket the card's beam stands on.

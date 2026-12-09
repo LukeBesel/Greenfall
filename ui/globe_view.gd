@@ -15,7 +15,7 @@ const COLORS: Dictionary = {
 	PlanetData.State.PLANTED: Color(0.68, 0.86, 0.45),
 	PlanetData.State.GROWING: Color(0.5, 0.84, 0.38),
 	PlanetData.State.RESTORED: Color(0.36, 0.8, 0.32),
-	PlanetData.State.WATER: Color(0.1, 0.3, 0.36),
+	PlanetData.State.WATER: Color(0.17, 0.27, 0.29),  # [light] the art direction's water: a cold grey-green toward blue-grey teal (it was a saturated teal); as dark as before so the glyphs read
 }
 
 var planet: PlanetData

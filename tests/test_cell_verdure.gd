@@ -30,6 +30,8 @@ func test_targets_rise_with_level_and_skip_junk_water_and_hub_ground() -> void:
 	for state: int in [2, 3, 4]:
 		for lv: int in range(1, 6):
 			assert_eq(CellVerdure.target_of(state, lv, 0), CellVerdure.target_of(1, lv, 0), "state %d at level %d greens as a clean cell does" % [state, lv])
+	for st: int in [2, 3, 4]:
+		assert_eq(CellVerdure.target_of(st, 3, 0), CellVerdure.target_of(1, 3, 0), "clean ground with plants on it (state %d) greens like clean ground" % st)
 	assert_eq(last, 1.0)
 
 

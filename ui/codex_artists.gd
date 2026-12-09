@@ -63,7 +63,7 @@ static func build(body: Control) -> Control:
 		var home_shown: bool = not OnePlanet.planet_closed(Tunes.artist_home(aid))  # [one planet]
 		genre.text = (("%s  ·  %s" % [_t(str(a.get("genre", ""))), _t("From %s") % Tunes.planet_name(Tunes.artist_home(aid))]) if home_shown else _t(str(a.get("genre", "")))).to_upper() if got else ""
 		nm.text = _t(str(a.get("name", ""))) if got else _t("Not met yet")
-		bio.text = _t(str(a.get("bio", ""))) if got else (_t("Find one of their CDs in the rubble on %s.") % Tunes.planet_name(Tunes.artist_home(aid)))
+		bio.text = _t(str(a.get("bio", ""))) if got else (_t("Find one of their CDs under the trash on %s.") % Tunes.planet_name(Tunes.artist_home(aid)))
 		var have: PackedStringArray = []
 		var total: int = 0
 		for id: String in Tunes.listed_songs_by(aid):

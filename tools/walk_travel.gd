@@ -40,6 +40,7 @@ const S2: Dictionary = {"cubes": 1531.0, "parts": 191.0, "upgrades": {"baler": 1
 const S6: Dictionary = {"cubes": 413910.0, "parts": 101.0, "upgrades": {"auto_compactor": 1, "baler": 1, "compartment_size": 12, "lift_strength": 2, "multi_lock": 4, "scoop_speed": 11, "scoop_width": 10, "laser_reach": 7, "magnet_arm": 3, "tread_speed": 12, "hover_jets": 1, "detector_range": 6}}
 
 static var _toasts: Array[String] = []
+static var purse_at_quit: Array = []  # [cubes, parts] at the last click on Quit (the walks compare a load with it)
 static var _wren: Array[String] = []  # every line WREN started since the walk began (the ending checks one said before it looks)
 static var _fails: Array[String] = []
 const TAG: String = "[walk-travel]"
@@ -207,6 +208,10 @@ static func _finish_station(so: SliceOrbit, site: int, redirty: bool) -> void:
 	var hp: HubPurpose = os_.purpose
 	var p: Patch = w.get("patch") as Patch
 	var step_id: String = str(ob.current().get("id", ""))
+	# The one beam is the card's (owner's rule: one beam, only for the card's step). At a base off the
+	# card's road (the card is on another step) the base shows its own card and the landmark's mark,
+	# and draws no beam of its own.
+	var on_road: bool = str(ob.current().get("key", "")) == "hubs_woken"
 	var st: Dictionary = hp.current_step(site)
 	if str(st.get("do", "")) == "clean":
 		_clean_cells(os_, site, int(st.get("need", 0)) - int(st.get("have", 0)))
@@ -261,7 +266,9 @@ static func _finish_station(so: SliceOrbit, site: int, redirty: bool) -> void:
 		return
 	var tgt: Dictionary = ob.step_target(ob.current())
 	# [beam] On the landmark once the wake can be paid; short of it, out to earn (E there only says no).
-	if GameState.can_afford_all(ob.step_price()):
+	if not on_road:
+		_check(_off_road_guide(so, lm["pos"]), "off the card's road (card '%s'): the base's card names the step ('%s'), the landmark is marked, no beam stands on it" % [step_id, hp.card_text])
+	elif GameState.can_afford_all(ob.step_price()):
 		_check(tgt.get("pos", null) is Vector3 and (tgt["pos"] as Vector3).distance_to(lm["pos"]) < 1.0, "the beam stands on the landmark")
 	else:
 		_check(str(tgt.get("to", "")) == "hex", "short of the wake's price (%s) the beam goes out to earn (%s)" % [str(ob.step_price()), str(tgt)])
@@ -292,7 +299,10 @@ static func _finish_station(so: SliceOrbit, site: int, redirty: bool) -> void:
 	EventBus.currency_changed.disconnect(hold_w)
 	_set_money(float(cost.get("cubes", 0)) + 50.0, float(cost.get("parts", 0)) + 2.0)
 	tgt = ob.step_target(ob.current())  # [beam] with the price: the beam on the landmark
-	_check(tgt.get("pos", null) is Vector3 and (tgt["pos"] as Vector3).distance_to(lm["pos"]) < 1.0, "with the price the beam stands on the landmark (card price %s, wake %s)" % [str(ob.step_price()), str(cost)])
+	if on_road:
+		_check(tgt.get("pos", null) is Vector3 and (tgt["pos"] as Vector3).distance_to(lm["pos"]) < 1.0, "with the price the beam stands on the landmark (card price %s, wake %s)" % [str(ob.step_price()), str(cost)])
+	else:
+		_check(_off_road_guide(so, lm["pos"]), "off the card's road, with the price: still the base's card ('%s') and the landmark's mark, no beam on it" % hp.card_text)
 	var hs0: int = HubPlan.restored_main(hp.planet)
 	_toasts.clear()
 	await _wait_input(tree, p)
@@ -302,7 +312,10 @@ static func _finish_station(so: SliceOrbit, site: int, redirty: bool) -> void:
 		"E with the price wakes it: bases %d, a line (%s)" % [HubPlan.restored_main(hp.planet), _quote("awake")])
 	await _wait(tree, 5.0)
 	var nid: String = str(ob.current().get("id", ""))
-	_check(nid != step_id, "the card moves on: '%s' -> '%s'" % [step_id, nid])
+	if on_road:
+		_check(nid != step_id, "the card moves on: '%s' -> '%s'" % [step_id, nid])
+	else:
+		_check(nid == step_id, "off the card's road the wake leaves the card on its own step ('%s' -> '%s')" % [step_id, nid])
 	var wt: Variant = ob.waypoint_target()
 	_check(not (wt is Vector3 and (wt as Vector3).distance_to(lm["pos"]) < 1.0), "nothing points at the woken landmark")
 	_check(hp.bench_point() is Vector3, "this base's workbench stands on its spot")
@@ -443,7 +456,10 @@ static func _build_spot(so: SliceOrbit, site: int, id: String, chain: bool = tru
 		_check(hp.card_text.contains("marked spot"), "the base's card: '%s'" % hp.card_text)
 		await _wait(tree, 1.6)
 		var wt: Variant = ob.waypoint_target()
-		_check(wt is Vector3 and (wt as Vector3).distance_to(at) < 1.5, "the beam stands on the build spot")
+		if str(ob.current().get("key", "")) == "hubs_woken":
+			_check(wt is Vector3 and (wt as Vector3).distance_to(at) < 1.5, "the beam stands on the build spot")
+		else:  # off the card's road: the one beam stays the card's; the spot's outline and sign and the base's card say it
+			_check(_off_road_guide(so, at), "off the card's road (card '%s'): the base's card names the build ('%s'), no beam stands on the spot" % [str(ob.current().get("id", "")), hp.card_text])
 	var a3: Vector3 = at
 	var look: Vector3 = mark.global_position
 	_stand(so, p, a3, mark.global_position)
@@ -686,6 +702,7 @@ static func _reload(so: SliceOrbit, tag: String, in_air: bool = false) -> SliceO
 	_check(pm != null and pm.is_open and quit != null, "%s: the pause key opens the pause menu with Quit" % tag)
 	if quit == null:
 		return null
+	purse_at_quit = [GameState.get_currency("cubes").to_float(), GameState.get_currency("parts").to_float()]  # what the save must hold (the game is paused under the menu)
 	await _click(tree, quit)
 	var menu: Node = null
 	for k: int in 240:
@@ -954,7 +971,12 @@ static func _after_end(so: SliceOrbit) -> void:
 		"the Cradle is still parked over the home base (%s)" % ("%.0f m from the tower, %.0f m up" % [ark.global_position.distance_to(spot), ark.global_position.length() - (spot as Vector3).length()] if ark and spot is Vector3 else "no ark"))
 	var gid: String = str(ob.current().get("id", ""))
 	_check(gid != "" and gid != "ending_home" and gid != "home_drive_5", "the card goes on ('%s')" % gid)
-	_check((p.input as PlayerInput).enabled, "Lumi can move")
+	await _wait_beat(tree)  # a Bloom Core film may play after the load (seen once on a busy machine): a player watches it
+	var holders: PackedStringArray = []
+	for n: Node in w.get_children():
+		if n is Cine or n is CreditsRoll or n is VerdanceEnding or n is BloomFinale:
+			holders.append(n.get_class() if n.get_script() == null else str((n.get_script() as Script).resource_path.get_file()))
+	_check((p.input as PlayerInput).enabled, "Lumi can move (modal %s, paused %s, on screen: %s)" % [so.any_modal_open(), tree.paused, ", ".join(holders) if not holders.is_empty() else "nothing"])
 
 
 ## The ending alone: a fresh game, the far stations of the main path woken free, the card on the
@@ -1038,38 +1060,45 @@ static func _ending(so: SliceOrbit) -> void:
 		"at home the beam stands on the signal tower")
 	if not (spot is Vector3):
 		return
-	# Far from the tower nothing starts; beside it the finale does.
+	# Far from the tower nothing starts; beside it the ending film does (story/verdance_ending.gd:
+	# the Cradle comes home). One film, its own title and credits, no end card after it.
 	var up: Vector3 = (spot as Vector3).normalized()
 	var side: Vector3 = up.cross(Vector3.UP if absf(up.y) < 0.9 else Vector3.RIGHT).normalized()
 	said.clear()
-	if not BloomFinale.playing:
+	if not VerdanceEnding.playing:
 		_stand(so, p, (spot as Vector3) + side * (HomewardDirector.HOME_R + 16.0), spot)
 		await _wait(tree, HomewardDirector.CHECK_S * 2.0 + 1.0)
-		_check(not BloomFinale.playing and not bool(GameState.flags.get("bloom_finale_seen", false)), "away from the tower (%.0f m) the finale waits" % OrbitUp.ground_dist(p.global_position, spot))
+		_check(not VerdanceEnding.playing and not VerdanceEnding.seen() and not BloomFinale.playing, "away from the tower (%.0f m) the ending waits" % OrbitUp.ground_dist(p.global_position, spot))
 		_stand(so, p, (spot as Vector3) + side * 6.0, spot)
 	for k: int in 60:
-		if BloomFinale.playing:
+		if VerdanceEnding.playing:
 			break
 		await _wait(tree, 0.5)
-	_check(BloomFinale.playing, "beside the tower the finale starts")
+	_check(VerdanceEnding.playing and not _old_finale_in(w), "beside the tower the ending film starts (and only that one)")
 	_check(not (p.input as PlayerInput).enabled, "Lumi stands still for it")
-	await _shot(tree, "4_finale")
-	Engine.time_scale = 1.0 if Engine.get_write_movie_path() != "" else 4.0  # a recording plays the finale at its own pace
-	for k: int in 400:
-		if not BloomFinale.playing:
+	var hud0: Variant = w.get("hud")
+	_check(hud0 is CanvasLayer and not (hud0 as CanvasLayer).visible, "the HUD is out of the picture")
+	await _shot(tree, "4_ending")
+	Engine.time_scale = 1.0 if Engine.get_write_movie_path() != "" else 4.0  # a recording plays the film at its own pace
+	var roll: CreditsRoll = null
+	var shown: Dictionary = {}  # every line the subtitle bar showed while the film ran (it speaks there, not through WREN's queue)
+	for k: int in 2400:
+		if VerdanceEnding.seen():
 			break
-		await tree.create_timer(0.5).timeout
+		if Subtitles.current and is_instance_valid(Subtitles.current) and Subtitles.current.current_text() != "":
+			shown[Subtitles.current.current_text()] = true
+		await tree.create_timer(0.1, true, false, true).timeout
 	Engine.time_scale = 1.0
-	_check(not BloomFinale.playing and bool(GameState.flags.get("bloom_finale_seen", false)), "the finale plays through")
+	_check(VerdanceEnding.seen(), "the ending film plays through")
 	var fin: int = 0
-	for l: Array in BloomFinale.LINES:
-		if str(l[0]).format({"name": str(GameState.flags.get("patch_name", "Lumi"))}) in said:
-			fin += 1
-	_check(fin == BloomFinale.LINES.size(), "its %d lines were said (%d heard)" % [BloomFinale.LINES.size(), fin])
-	_check(Bloom.is_done("verdance_bloom") and CoreCharge.stored() >= 0.9999 and CoreCharge.beats_done().size() == CoreCharge.BEATS.size(), "the Bloom Core is full, its beats behind it")
+	for l: Array in VerdanceEnding.LINES:
+		for t: String in shown:
+			if TranslationServer.translate(str(l[1])) in t or t in TranslationServer.translate(str(l[1])):
+				fin += 1
+				break
+	_check(fin == VerdanceEnding.LINES.size(), "its %d lines were said (%d heard)" % [VerdanceEnding.LINES.size(), fin])
 	_check(w.get_node_or_null("CradleParked") != null, "the Cradle is parked over the base")
 	# The credits roll once; a key skips them.
-	var roll: CreditsRoll = null
 	for k: int in 40:
 		for n: Node in w.get_children():
 			if n is CreditsRoll:
@@ -1077,8 +1106,8 @@ static func _ending(so: SliceOrbit) -> void:
 		if roll:
 			break
 		await _wait(tree, 0.25)
-	_check(roll != null and tree.paused, "the credits roll")
-	_check(hd != null and not hd.tbc.is_open, "the end card waits for the credits")
+	_check(roll != null, "the credits roll")
+	_check(hd != null and not hd.tbc.is_open, "no end card over the credits")
 	if roll:
 		await _wait(tree, 1.0)
 		await _tap(tree, "ui_accept")
@@ -1087,24 +1116,20 @@ static func _ending(so: SliceOrbit) -> void:
 				break
 			await _wait(tree, 0.25)
 		_check(not is_instance_valid(roll) and not tree.paused, "a key skips them, the game runs on")
-	# The end card, once; E closes it; the game goes on.
-	var tbc: ToBeContinued = hd.tbc if hd else null
-	for k: int in 120:
-		if tbc and tbc.is_open:
+	for k: int in 40:
+		if not VerdanceEnding.playing:
 			break
-		await tree.create_timer(0.5).timeout
-	_check(tbc != null and tbc.is_open, "the end card comes")
-	var shown: String = "%s | %s" % [str(ToBeContinued.texts()["title"]), str(ToBeContinued.texts()["line"])]
-	_check(str(c["card"]["title"]) in shown and not ("continued" in shown.to_lower()) and not ("fuel" in shown), "it says: %s" % shown)
-	await _shot(tree, "5_end_card")
+		await _wait(tree, 0.25)
+	_check(not VerdanceEnding.playing, "the film gives the game back")
+	# No end card after the film; the ending is behind us, once.
+	var tbc: ToBeContinued = hd.tbc if hd else null
+	await _wait(tree, HomewardDirector.CHECK_S * 3.0 + 2.0)
 	print("%s   input %s, modal %s, paused %s" % [TAG, (p.input as PlayerInput).enabled, so.any_modal_open(), tree.paused])
-	await _wait(tree, 1.6)
-	await _tap(tree, "interact")
-	await _frames(tree, 4)
-	_check(tbc != null and not tbc.is_open and not tree.paused, "E closes the card, the game runs on")
-	_check(not os_.picker.is_open, "the key that closed the card did not also open something")
-	await _wait(tree, HomewardDirector.CHECK_S * 2.0 + 2.0)
-	_check(tbc != null and not tbc.is_open and not BloomFinale.playing and not Homeward.ending_open(), "the ending does not come twice")
+	_check(tbc != null and not tbc.is_open and not tree.paused, "no end card comes after the film")
+	_check(not VerdanceEnding.playing and not BloomFinale.playing and not Homeward.ending_open() and bool(GameState.flags.get("bloom_finale_seen", false)),
+		"the ending does not come twice (and the old finale will not play after it)")
+	var hud1: Variant = w.get("hud")
+	_check(hud1 is CanvasLayer and (hud1 as CanvasLayer).visible, "the HUD is back")
 	var nxt: String = ob.texts(ob.current())[0] if not ob.current().is_empty() else ""
 	_check(nxt != "" and str(ob.current().get("id", "")) != "ending_home" and (p.input as PlayerInput).enabled, "a next goal on the card ('%s'), Lumi can move" % nxt)
 	var after: String = " | ".join(_toasts)
@@ -1280,6 +1305,7 @@ static func _fly_by_click(so: SliceOrbit, to_site: int, first: bool) -> void:
 			break
 		await tree.create_timer(0.5).timeout
 	await _wait(tree, 1.0)
+	await _wait_beat(tree)  # a Bloom Core film waits for the landing and may start with it: a player watches it
 	_check(not os_.hop.flying and p.visible and (p.input as PlayerInput).enabled and p.process_mode != Node.PROCESS_MODE_DISABLED,
 		"landed at %s: Lumi back in control (flying %s, shown %s, input %s, mode %d)" % [nm, os_.hop.flying, p.visible, (p.input as PlayerInput).enabled, p.process_mode])
 	var stock1: Array = [GameState.get_currency("cubes").to_float(), GameState.get_currency("parts").to_float(), 0.0]
@@ -1415,6 +1441,7 @@ static func _clean_real(so: SliceOrbit, site: int, need: int, max_s: float) -> i
 	var hex_t: Dictionary = {}  # hex -> [tries, best removed]
 	var n0: float = float(GameState.stats.get("junk_scooped", 0))
 	var bales: int = 0
+	var repress: int = 0
 	var started: int = Time.get_ticks_msec()
 	Engine.time_scale = 3.0
 	_send("scoop", true)
@@ -1436,6 +1463,25 @@ static func _clean_real(so: SliceOrbit, site: int, need: int, max_s: float) -> i
 		if p.input is PlayerInput and not (p.input as PlayerInput).enabled:
 			await _frames(tree, 6)  # [v13goals] a story moment holds Lumi (the Bloom Core's 25% memory): no tries counted
 			continue
+		# The scoop key is down and Lumi does not scoop: the key went down while a film or a screen
+		# had the keys (SphereInput blocks such a press until it is let go, so the click that closes a
+		# screen scoops nothing). Here the 25% Bloom Core film began in the very tick the walk pressed
+		# the key. A player sees him idle, lets go and presses again; so does the walk.
+		var pin: PlayerInput = p.input as PlayerInput
+		if pin != null and pin.enabled and Input.is_action_pressed("scoop") and not pin.scoop_held():
+			for k: int in 4:  # the game reads the key on its physics ticks: a press it has not seen yet is not a blocked one
+				await tree.physics_frame
+		if pin != null and pin.enabled and Input.is_action_pressed("scoop") and not pin.scoop_held():
+			repress += 1
+			print("%s   the held scoop key does not scoop (pressed while a film had the keys): let go and pressed again (%d)" % [TAG, repress])
+			_send("scoop", false)
+			for k: int in 4:
+				await tree.physics_frame
+			_send("scoop", true)
+			for k: int in 4:
+				await tree.physics_frame
+			_check(pin.scoop_held() or not pin.enabled, "letting go and pressing again gives the scoop back")
+			continue
 		var h: int = ob.target_hex
 		if h < 0:
 			await _frames(tree, 6)
@@ -1454,6 +1500,13 @@ static func _clean_real(so: SliceOrbit, site: int, need: int, max_s: float) -> i
 					alive += 1
 					big += 1 if Pace.piece_size(f, q) > Pace.lift_class() else 0
 			_check(false, "hex %d stopped at %.0f%% (%d pieces left, %d over the lift)" % [h, rf * 100.0, alive, big])
+			var pi: PlayerInput = p.input as PlayerInput
+			var cc: Variant = w.get("core_charge")
+			var md: Node = p.get("model") as Node
+			print("%s   stopped: input %s, scoop held %s (key down %s, hold-to-scoop %s), chest %.2f + %.2f flying of %.2f, pressing %.2f, carrying %d, tool %s, time scale %.1f, Lumi mode %d shown %s, modal %s, paused %s, beat busy %s, model under %s" % [TAG,
+				pi.enabled if pi else false, pi.scoop_held() if pi else false, Input.is_action_pressed("scoop"), Settings.hold_to_scoop, p.compartment.fill, p.compartment.pending, p.capacity(),
+				float(p.get("_cubing")), p.carried.size(), str(p.get("tool")), Engine.time_scale, p.process_mode, p.visible, so.any_modal_open(), tree.paused,
+				str(cc.get("_busy")) if cc is CoreCharge else "-", str(md.get_parent().name) if md and md.get_parent() else "-"])
 		var pid: int = -1
 		var best: float = INF
 		for q: int in f.hex_pieces[h]:
@@ -1859,6 +1912,25 @@ static func _send(action: String, down: bool) -> void:
 
 
 ## [v13goals] Waits (up to 90 s) while a story moment holds Lumi's input.
+## At a base off the card's road: the base's own card is up with its step, and no beam (the card's
+## or the base's own) stands on `at`: the one beam belongs to the card's step, which is elsewhere.
+static func _off_road_guide(so: SliceOrbit, at: Vector3) -> bool:
+	var hp: HubPurpose = so.sites.purpose
+	var ob: Objectives = so.w.get("objectives") as Objectives
+	var wt: Variant = ob.waypoint_target()
+	var own: Variant = hp._way._target if hp._way else null
+	return hp.card_text != "" and hp._card.visible and not (wt is Vector3 and (wt as Vector3).distance_to(at) < 1.5) and not (own is Vector3)
+
+
+## The old finale's film is in the world (its node, not BloomFinale.playing: the ending film raises
+## that flag too while it plays, so everything that waits for the ark finale waits for it).
+static func _old_finale_in(w: Node) -> bool:
+	for n: Node in w.get_children():
+		if n is BloomFinale:
+			return true
+	return false
+
+
 static func _wait_input(tree: SceneTree, p: Patch) -> void:
 	for k: int in 900:
 		if p == null or not (p.input is PlayerInput) or (p.input as PlayerInput).enabled:
@@ -1867,7 +1939,27 @@ static func _wait_input(tree: SceneTree, p: Patch) -> void:
 	await _frames(tree, 4)
 
 
+## A Bloom Core beat's film (story/core_charge.gd: the 25% memory runs about 20 s) holds Lumi and
+## takes the next key as "skip": a press sent into it did nothing in the world (E at a build spot
+## built nothing, the bale key pressed no bale). A player watches it; so does the walk, before any
+## key meant for the world.
+static func _wait_beat(tree: SceneTree) -> void:
+	var cs: Node = tree.current_scene
+	var cc: Variant = cs.get("core_charge") if cs else null
+	if not (cc is CoreCharge) or not bool((cc as CoreCharge).get("_busy")):
+		return
+	var t0: int = Time.get_ticks_msec()
+	for k: int in 1200:
+		if not is_instance_valid(cc) or not bool((cc as CoreCharge).get("_busy")):
+			break
+		await tree.create_timer(0.1, true, false, true).timeout
+	print("%s   a Bloom Core beat was playing: waited %.1f s for it" % [TAG, (Time.get_ticks_msec() - t0) / 1000.0])
+	await _frames(tree, 6)
+
+
 static func _tap(tree: SceneTree, action: String) -> void:
+	if not action.begins_with("ui_"):
+		await _wait_beat(tree)
 	await tree.physics_frame
 	_send(action, true)
 	await tree.create_timer(0.1, true, false, true).timeout

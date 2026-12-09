@@ -101,7 +101,7 @@ func test_it_greens_by_itself() -> void:
 	g.free()
 	var hl: Dictionary = Economy.read_json("res://data/hex_levels.json")
 	var names: Array = (hl.get("auto_levels", []) as Array).map(func(l: Dictionary) -> String: return str(l["name"]))
-	assert_eq(names, ["Junk", "Clean", "Grassy", "Blooming", "Lush", "Thriving"])
+	assert_eq(names, ["Trash", "Clean", "Grassy", "Blooming", "Lush", "Thriving"])
 	for l: Dictionary in hl.get("auto_levels", []):
 		if int(l["level"]) >= 2:
 			assert_true((l.get("reward", {}) as Dictionary).is_empty(), "level %d pays nothing: it comes by itself" % int(l["level"]))

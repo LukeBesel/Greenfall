@@ -402,53 +402,55 @@ def glossy_eye(name, piv, ec, r, fwd_x):
 
 
 def rabbit_parts():
-	fur, belly, pink = (0.7, 0.66, 0.6), (0.86, 0.83, 0.77), (0.68, 0.54, 0.5)
+	fur, belly, pink = (0.68, 0.64, 0.57), (0.84, 0.81, 0.75), (0.62, 0.52, 0.48)
 	parts = []
 
+	# A wild rabbit crouched to feed: a long low loaf, the head carried forward and low, big
+	# haunches, short forelegs mostly under the chest. Darker along the back, pale under.
 	def furc(co, n):
-		v = 1.0 + 0.06 * noise.noise(co * 80.0)
-		if n.y < -0.3 or (co.z < -0.05 and co.y < 0.13):
+		v = 0.8 + 0.2 * (1.0 - max(0.0, min(1.0, (n.y + 0.1) / 0.8)))
+		if n.y < -0.45:
 			return (belly[0], belly[1], belly[2], 0.2)
 		return (fur[0] * v, fur[1] * v, fur[2] * v, 1.0)
-	body = [fb.ellipsoid(V(0, 0.12, 0.045), V(0.088, 0.096, 0.108)), fb.ellipsoid(V(0, 0.13, -0.045), V(0.066, 0.078, 0.075))]
-	rot_bm(body[0], (-18, 0, 0), V(0, 0.12, 0.045))
+	body = [fb.ellipsoid(V(0, 0.088, 0.045), V(0.07, 0.076, 0.13)), fb.ellipsoid(V(0, 0.084, -0.07), V(0.054, 0.06, 0.072))]
+	rot_bm(body[0], (-8, 0, 0), V(0, 0.088, 0.045))
 	parts.append(Part("BODY", V(0, 0, 0), body, furc, voxel=0.004, smooth=8))
-	parts.append(Part("TAIL", V(0, 0.13, 0.14), [fb.ellipsoid(V(0, 0.14, 0.155), V(0.032, 0.03, 0.026))], lambda co, n: (0.82, 0.8, 0.75, 0) if n.y < 0.2 else (0.4, 0.35, 0.3, 0), voxel=0.003, smooth=3))
+	parts.append(Part("TAIL", V(0, 0.095, 0.155), [fb.ellipsoid(V(0, 0.1, 0.17), V(0.026, 0.026, 0.022))], lambda co, n: (0.82, 0.8, 0.75, 0) if n.y < 0.2 else (0.4, 0.35, 0.3, 0), voxel=0.003, smooth=3))
 	for x in (-1, 1):
-		hind = [fb.ellipsoid(V(0.064 * x, 0.085, 0.07), V(0.034, 0.062, 0.072)), fb.ellipsoid(V(0.06 * x, 0.016, 0.03), V(0.022, 0.015, 0.066))]
-		rot_bm(hind[0], (-22, 0, 0), V(0.064 * x, 0.085, 0.07))
-		parts.append(Part("HIND%d" % (x + 2), V(0.06 * x, 0.1, 0.07), hind, furc, voxel=0.0035, smooth=5))
-		front = [fb.capsule(V(0.032 * x, 0.1, -0.075), V(0.03 * x, 0.022, -0.088), 0.015, 0.011), fb.ellipsoid(V(0.03 * x, 0.012, -0.098), V(0.013, 0.01, 0.018))]
-		parts.append(Part("FRONT%d" % (x + 2), V(0.032 * x, 0.11, -0.07), front, lambda co, n: (belly[0], belly[1], belly[2], 0.3), voxel=0.003, smooth=4))
-	c = V(0, 0.2, -0.105)
-	hp = V(0, 0.16, -0.07)
-	head = [fb.ellipsoid(c, V(0.05, 0.049, 0.058))] + [fb.ellipsoid(c + V(0.022 * x, -0.02, -0.03), V(0.03, 0.027, 0.03)) for x in (-1, 1)] + [fb.ellipsoid(c + V(0, -0.022, -0.052), V(0.022, 0.017, 0.016))]
+		hind = [fb.ellipsoid(V(0.056 * x, 0.07, 0.085), V(0.034, 0.06, 0.078)), fb.ellipsoid(V(0.056 * x, 0.014, 0.045), V(0.02, 0.013, 0.062))]
+		rot_bm(hind[0], (-14, 0, 0), V(0.056 * x, 0.07, 0.085))
+		parts.append(Part("HIND%d" % (x + 2), V(0.056 * x, 0.085, 0.085), hind, furc, voxel=0.0035, smooth=5))
+		front = [fb.capsule(V(0.03 * x, 0.07, -0.095), V(0.03 * x, 0.02, -0.105), 0.014, 0.011), fb.ellipsoid(V(0.03 * x, 0.011, -0.115), V(0.012, 0.01, 0.018))]
+		parts.append(Part("FRONT%d" % (x + 2), V(0.03 * x, 0.075, -0.09), front, lambda co, n: (fur[0] * 0.95, fur[1] * 0.95, fur[2] * 0.95, 1.0), voxel=0.003, smooth=4))
+	c = V(0, 0.138, -0.15)
+	hp = V(0, 0.11, -0.11)
+	head = [fb.ellipsoid(c, V(0.039, 0.04, 0.052))] + [fb.ellipsoid(c + V(0.015 * x, -0.014, -0.028), V(0.022, 0.021, 0.026)) for x in (-1, 1)] + [fb.ellipsoid(c + V(0, -0.016, -0.046), V(0.016, 0.014, 0.014))]
 
 	def headc(co, n):
 		r = co - c
-		if r.z < -0.045 and r.y < -0.008:
-			return (belly[0], belly[1], belly[2], 0.2)
-		v = 1.0 + 0.06 * noise.noise(co * 80.0)
+		if r.y < -0.024:
+			return (belly[0], belly[1], belly[2], 0.2)  # under the chin only: no white muzzle puffs
+		v = 0.82 if n.y > 0.3 else 0.95
 		return (fur[0] * v, fur[1] * v, fur[2] * v, 1.0)
 	parts.append(Part("HEAD", hp, head, headc, voxel=0.003, smooth=6))
 	ears = []
 	for x in (-1, 1):
 		ec = c + V(0.022 * x, 0.105, 0.028)
-		ec = c + V(0.02 * x, 0.075, 0.045)
-		e = fb.ellipsoid(ec, V(0.017, 0.058, 0.009))
-		rot_bm(e, (-48, 0, -9 * x), ec)
+		ec = c + V(0.016 * x, 0.058, 0.04)
+		e = fb.ellipsoid(ec, V(0.014, 0.05, 0.008))
+		rot_bm(e, (-38, 0, -7 * x), ec)
 		ears.append(e)
 
 	def earc(co, n):
 		if n.z < -0.4:
 			return (pink[0], pink[1], pink[2], 0)
-		if co.y > c.y + 0.16:
+		if co.y > c.y + 0.095:
 			return (fur[0] * 0.6, fur[1] * 0.6, fur[2] * 0.6, 1.0)
 		return (fur[0], fur[1], fur[2], 1.0)
 	parts.append(Part("HEAD2__", hp, ears, earc, sub=1))
-	parts.append(Part("HEAD3__", hp, [fb.ellipsoid(c + V(0, -0.006, -0.064), V(0.008, 0.006, 0.004))], lambda co, n: (pink[0], pink[1], pink[2], 0), gloss=True))
+	parts.append(Part("HEAD3__", hp, [fb.ellipsoid(c + V(0, -0.004, -0.057), V(0.006, 0.005, 0.004))], lambda co, n: (0.42, 0.34, 0.31, 0)))
 	for x in (-1, 1):
-		parts.append(glossy_eye("HEAD%d__" % (5 + x), hp, c + V(0.036 * x, 0.012, -0.026), 0.0135, x))
+		parts.append(glossy_eye("HEAD%d__" % (5 + x), hp, c + V(0.03 * x, 0.01, -0.02), 0.0105, x))
 	return parts
 
 

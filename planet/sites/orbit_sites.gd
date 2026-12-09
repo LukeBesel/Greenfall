@@ -70,6 +70,8 @@ func _setup() -> void:
 		(load("res://tools/rewatch_check.gd") as GDScript).call("run_at", so)
 	if DevHooks.has("walk-opening"):  # [v9a] dev: New Game to the first robot with real input (tools/walk_opening.gd)
 		WalkOpening.run_dev(so)
+	if DevHooks.has("walk-pad"):  # [g4pad] dev: the opening on a controller alone (tools/walk_pad.gd)
+		(load("res://tools/walk_pad.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("walk-travel"):  # [v9c] dev: the travel steps played with real input (tools/walk_travel.gd)
 		WalkTravel.run_dev(so)
 	if DevHooks.has("base-shots"):  # [art-bases] dev: the start yard at each build stage (tools/base_shots.gd)
@@ -178,7 +180,7 @@ func _wire_survey() -> void:
 	purpose = HubPurpose.attach(self)  # [v6hubs] every hub's purpose: arrival, local steps, the wake
 	FarYard.attach(self)  # [v10base] every far base's bin, and the build spots for its bench, locker and Bot Bay
 	keepers = BaseKeepers.attach(self)  # [v6pace] woken bases clean their own region while Lumi is away
-	picker.planet_line_fn = func() -> String: return tr("Bases restored: %d of %d") % [HubPlan.restored_main(sm.planet_id), HubPlan.main_total(sm.planet_id)] if HubPlan.has_plan(sm.planet_id) else ""
+	picker.planet_line_fn = func() -> String: return tr("Bases awake: %d of %d") % [HubPlan.restored_main(sm.planet_id), HubPlan.main_total(sm.planet_id)] if HubPlan.has_plan(sm.planet_id) else ""
 	_sync_rocket()
 	if DevHooks.has("orbit-rocket-open"):  # dev: open the rocket's list after T s; prints its rows
 		get_tree().create_timer(DevHooks.get_f("orbit-rocket-open", 3.0)).timeout.connect(func() -> void:
@@ -216,7 +218,7 @@ func rocket_site() -> int:
 
 
 func rocket_prompt() -> String:
-	return tr("E   Rocket: choose a destination")
+	return tr("E   Rocket: choose where to fly")
 
 
 func open_rocket() -> void:
@@ -611,6 +613,11 @@ func hop_to(i: int) -> bool:
 		return false
 	var from_i: int = sm.nearest if sm.nearest >= 0 else 0
 	var to_i: int = clampi(i, 0, sm.sites.size() - 1)
+	# No save is written while the ship flies (SaveManager.in_flight), so a quit in flight loads the
+	# last save. This one, with Lumi on the ground by the rocket he is boarding, makes that save hold
+	# everything up to the lift-off: nothing done at this base in the last minute is lost.
+	if not hop.flying and not bool(so.w.get("launching")):
+		SaveManager.save_game(true, true)
 	var ok: bool = await hop.hop_with(sm, so.w.get("patch"), so.cam, so.globe.terrain, from_i, to_i)
 	print("[hop] hub %d -> %d: %s" % [from_i, to_i, "ok" if ok else "refused"])
 	return ok

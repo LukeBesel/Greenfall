@@ -142,7 +142,10 @@ func _sample_all() -> void:
 	_pay_stipend(float(cfg.get("sample_s", 1.0)))
 	for id: int in levels:
 		var m: Vector3i = _measure(id)
-		if m.x > 0:
+		# Clean ground that greens by itself is never thirsty, so the sustain window only counts
+		# the time a hex has been Blooming: Lush comes sustain_window_s after Blooming, as its
+		# own stage (it used to arrive in the same second: the window had filled while Grassy).
+		if m.x > 0 and (not AutoGrow.on() or int(levels[id]) >= 3):
 			_push(id, int(round(100.0 * float(m.y) / float(m.x))))
 		elif _ring_n.has(id):
 			_clear_ring(id)
