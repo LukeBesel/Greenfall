@@ -1620,7 +1620,7 @@ msgstr "升级需要工作台。回基地去吧。"
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "工作台修好了！在它旁边按 %s 购买升级。"
 
-#: scenes/story_preview.gd:156 ui/loading_screen.gd:170
+#: scenes/story_preview.gd:156 ui/loading_screen.gd:177
 msgid "Setting the scene"
 msgstr "正在布置场景"
 
@@ -2906,6 +2906,10 @@ msgstr "E   向地精巡逻队敬礼"
 #: systems/museum.gd:448
 msgid "Every plinth is full. The Museum is complete: everything Lumi found, kept for whoever comes next."
 msgstr "所有展台都已摆满。博物馆完成了：Lumi 找到的一切，为后来的人保存。"
+
+#: systems/perf_bench.gd:379 ui/pause_menu.gd:112
+msgid "F9: speed test"
+msgstr "F9：速度测试"
 
 #: systems/profile_slots.gd:48 ui/world_picker.gd:138
 msgid "Profile %d"
@@ -5402,11 +5406,11 @@ msgstr "捡垃圾就能赚到。"
 msgid "Need %s. %s"
 msgstr "还差 %s。%s"
 
-#: ui/loading_screen.gd:169
+#: ui/loading_screen.gd:176
 msgid "Loading"
 msgstr "加载中"
 
-#: ui/loading_screen.gd:171
+#: ui/loading_screen.gd:178
 msgid "Warming up"
 msgstr "预热中"
 
