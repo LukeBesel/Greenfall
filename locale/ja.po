@@ -2325,7 +2325,7 @@ msgid "Welcome home, Lumi."
 msgstr "おかえり、Lumi。"
 
 #: story/verdance_ending.gd:52
-msgid "The Cradle is home. Verdance is yours to keep cleaning for as long as you like."
+msgid "The Cradle is home. You can keep cleaning Verdance for as long as you like."
 msgstr "Cradle号が帰還した。好きなだけ Verdance の掃除を続けよう。"
 
 #: systems/achievements.gd:171
@@ -16895,6 +16895,9 @@ msgstr "あのガントリーは、お金が尽きたとき採掘船団をスク
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いている。帳簿は閉じたわ、{name}。私たちで収支を合わせた。"
+
+#~ msgid "The Cradle is home. Verdance is yours to keep cleaning for as long as you like."
+#~ msgstr "Cradle号が帰還した。好きなだけ Verdance の掃除を続けよう。"
 
 #~ msgid "Fix the Settlers' old workbench: press  {interact}"
 #~ msgstr "入植者の古い作業台を直す：  {interact}  を押す"

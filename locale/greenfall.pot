@@ -2317,7 +2317,7 @@ msgid "Welcome home, Lumi."
 msgstr ""
 
 #: story/verdance_ending.gd:52
-msgid "The Cradle is home. Verdance is yours to keep cleaning for as long as you like."
+msgid "The Cradle is home. You can keep cleaning Verdance for as long as you like."
 msgstr ""
 
 #: systems/achievements.gd:171

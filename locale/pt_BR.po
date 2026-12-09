@@ -2331,7 +2331,7 @@ msgid "Welcome home, Lumi."
 msgstr "Bem-vindo ao lar, Lumi."
 
 #: story/verdance_ending.gd:52
-msgid "The Cradle is home. Verdance is yours to keep cleaning for as long as you like."
+msgid "The Cradle is home. You can keep cleaning Verdance for as long as you like."
 msgstr "A Cradle está em casa. Continue limpando Verdance pelo tempo que quiser."
 
 #: systems/achievements.gd:171
@@ -16912,6 +16912,9 @@ msgstr "Aquele pórtico sucateou a frota de mineração quando o dinheiro acabou
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Um mundo de ferrugem, verde. Os velhos guindastes têm flores aos pés. As contas estão fechadas, {name}. Nós as equilibramos."
+
+#~ msgid "The Cradle is home. Verdance is yours to keep cleaning for as long as you like."
+#~ msgstr "A Cradle está em casa. Continue limpando Verdance pelo tempo que quiser."
 
 #~ msgid "Fix the Settlers' old workbench: press  {interact}"
 #~ msgstr "Conserte a velha bancada dos Colonos: aperte  {interact}"

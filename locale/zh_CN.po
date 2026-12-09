@@ -2325,7 +2325,7 @@ msgid "Welcome home, Lumi."
 msgstr "欢迎回家，Lumi。"
 
 #: story/verdance_ending.gd:52
-msgid "The Cradle is home. Verdance is yours to keep cleaning for as long as you like."
+msgid "The Cradle is home. You can keep cleaning Verdance for as long as you like."
 msgstr "Cradle号到家了。Verdance 交给你了，想清理多久都可以。"
 
 #: systems/achievements.gd:171
@@ -16895,6 +16895,9 @@ msgstr "资金耗尽时，那座龙门吊把采矿船队拆成了废铁。方舟
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了，{name}。我们把它平了。"
+
+#~ msgid "The Cradle is home. Verdance is yours to keep cleaning for as long as you like."
+#~ msgstr "Cradle号到家了。Verdance 交给你了，想清理多久都可以。"
 
 #~ msgid "Fix the Settlers' old workbench: press  {interact}"
 #~ msgstr "修理定居者的旧工作台：按  {interact}"
