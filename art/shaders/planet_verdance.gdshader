@@ -59,7 +59,7 @@ void fragment() {
 	// [light] The art direction's ruling: dirty sea a cold grey-green (#4a5350), never olive or brown; clean a blue-grey teal (#2f5f6c).
 	vec3 sea_ruin = mix(vec3(0.069, 0.087, 0.08), vec3(0.025, 0.036, 0.04), depth);
 	sea_ruin = mix(sea_ruin, vec3(0.1, 0.1, 0.085), smoothstep(0.62, 0.8, pl_fbm(p * 6.0 + wv * 3.0, 4)) * 0.35);  // a grey film, not brown slicks
-	vec3 sea_ok = mix(vec3(0.03, 0.14, 0.19), vec3(0.008, 0.04, 0.1), sqrt(depth));
+	vec3 sea_ok = mix(vec3(0.045, 0.19, 0.25), vec3(0.016, 0.075, 0.14), sqrt(depth));  // [light] blue-grey teal; 0.008,0.04,0.1 in the deep read black next to space
 	vec3 sea = mix(sea_ruin, sea_ok, ocean_r);
 
 	// relief in the colour too: valleys a touch darker, ridge crests catching dust/light
