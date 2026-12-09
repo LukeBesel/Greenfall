@@ -32,7 +32,11 @@ func _egg_data() -> Array:
 
 func test_curiosities_list_every_egg_with_hint_and_found_state() -> void:
 	var list: Array[Dictionary] = Codex.curiosities()
-	assert_eq(list.size(), Codex.egg_defs().size())
+	# [one planet] The ones that lie on other worlds are not listed while those planets are closed
+	# (tests/test_one_planet.gd has the open case).
+	var away: int = Codex.egg_defs().filter(func(e: Dictionary) -> bool: return str(e.get("where", "")) == "new_world").size()
+	assert_true(Homeward.next_closed())
+	assert_eq(list.size(), Codex.egg_defs().size() - away)
 	assert_gte(list.size(), 27, "at least 10 new eggs on top of the first 17")
 	for c: Dictionary in list:
 		assert_ne(str(c["hint"]), "", str(c["id"]) + " has a hint for the Codex")

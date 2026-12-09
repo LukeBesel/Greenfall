@@ -7,9 +7,9 @@ extends Node
 
 # l10n:begin
 const STEPS: Array[Dictionary] = [
-	{"id": "repair", "text": "Fix the Settlers' old bench: press  {interact}"},
+	{"id": "repair", "text": "Fix the Settlers' old workbench: press  {interact}"},
 	{"id": "scoop", "text": "Pick up trash: hold  {scoop}", "goal": 8},
-	{"id": "dump", "text": "Bring your chest to the trash bin"},
+	{"id": "dump", "text": "Empty your chest into the trash bin"},
 	{"id": "upgrade", "text": "Buy an upgrade at the bench"},  # [v10ui] short: the bench's own prompt shows the key
 ]
 # [onboard2] QA P2: every early step uses what Lumi has at the start (the broken bench, his scoop,
@@ -30,6 +30,7 @@ var _target_t: float = 0.0
 
 func _ready() -> void:
 	step = int(GameState.flags.get("tutorial_step", 0))
+	_count = maxi(0, int(GameState.flags.get("tutorial_count", 0)))  # [clarity] the "3 / 8" survives a reload (a save from before: 0)
 	if DevHooks.has("objective"):  # [v1guide] dev: jumping to an objective skips the checklist
 		step = STEPS.size()
 		GameState.flags["tutorial_step"] = step
@@ -135,7 +136,10 @@ func _process(delta: float) -> void:
 		var t: Dictionary = target()
 		var ob: Objectives = world.get("objectives") as Objectives
 		# [v2guide] the purple beacon points at places once the card shows; #37: never at pieces
-		if t.is_empty() or (ob and ob.revealed) or str(t.get("kind", "")) == "piece":
+		# [guide] One guide at a time: a place (the bench, the bin) already has the card's beam, ring
+		# and trail on it (Objectives.waypoint_target while the checklist runs); the amber chevron and
+		# its own ring stood on top of them (rendered: five marks on the bench at the first step).
+		if t.is_empty() or (ob and ob.revealed) or str(t.get("kind", "")) == "piece" or marker_yields(t, ob):
 			marker.clear()
 		else:
 			marker.set_target(t["pos"], str(t["kind"]))
@@ -168,6 +172,11 @@ func target() -> Dictionary:
 	return {}
 
 
+## [guide] True when the card's beam stands on this step's place, so the amber marker stays off.
+static func marker_yields(t: Dictionary, ob: Objectives) -> bool:
+	return ob != null and ob.waypoint != null and str(t.get("kind", "")) in ["bench", "pad"]
+
+
 func _camp_repairing() -> bool:
 	var c: Variant = world.get_node_or_null("Camp") if world else null
 	return c is Camp and (c as Camp).repairing
@@ -194,6 +203,7 @@ func _progress(id: String) -> void:
 	var s: Dictionary = STEPS[step]
 	if s.has("goal"):
 		_count += 1
+		GameState.flags["tutorial_count"] = _count
 		if _count < int(s["goal"]):
 			return
 	_advance()
@@ -202,6 +212,7 @@ func _progress(id: String) -> void:
 func _advance() -> void:
 	step += 1
 	_count = 0
+	GameState.flags["tutorial_count"] = 0
 	_target_t = 0.0
 	GameState.flags["tutorial_step"] = step
 	if DevHooks.has("autoplay"):  # pacing log

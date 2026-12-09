@@ -1,285 +1,319 @@
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
-[DevHooks] args: { "orbit": "1", "no-intro": "1", "autoplay": "1", "time-scale": "8", "clarity-log": "1", "quit-after": "90", "save-dir": "old_arc_6111" }
+[DevHooks] args: { "orbit": "1", "no-intro": "1", "autoplay": "1", "time-scale": "8", "clarity-log": "1", "quit-after": "90", "save-dir": "old_arc_5979" }
 [loader] loading res://scenes/slice.tscn
 [town] hub 0 start town: 22 blocks (types { 1: 17, 3: 1, 2: 3, 0: 1 }), 57 buildings up to 26 floors, 15 blocks left to the lake
-[town] hub 0 outskirts (start): { "tiles": 23, "buildings": 148, "skipped_wet": 469, "skipped_slope": 0, "lots": 51, "tallest": 29, "footprints": 148, "pilings": 328 }
+[town] hub 0 outskirts (start): { "tiles": 23, "buildings": 148, "skipped_wet": 469, "skipped_slope": 0, "lots": 51, "tallest": 29, "footprints": 148 }
 [sites] verdance hub 0 (start_yard): 0 junk cells under its buildings cleared
 [tunes] context play
 [tunes] 90 songs listed, 7 with a file, 83 waiting for one (skipped)
 [hubframe] hub 0
-[clarity]   4.8 min  bin body 0.00 m from its bay anchor
+[clarity]   3.4 min  bin body 0.00 m from its bay anchor
 [outposts] hub 0: 3 outposts hex152004@(-20,185) hex100362@(18,-181) hex152679@(176,-49) levels []
-[treasures] verdance hub 0: ["tin_rocket hex 25164 under trash"]
 [eggs] hub 0: 12 eggs, 19 props placed
-[first_seed] greenhouse at site-local (30.6, -5.0)
-[orbit] verdance f=128 near ring: pieces=8812 parts=19 landmarks=0 mounds=0
-[orbit] slice on the globe: R=1840m hexes=163842 around=11.6km hubs=10 (nearest hub mean 1706m, min 1594m) loaded=true built=8162ms planet=297ms grid=22ms settle=1568ms junk_fill=1453ms
-[warmup] 613 materials across 2 viewports
-[clarity]   4.8 min  card: Build the signal tower | Workbench, Build tab. Then WREN can talk to you.
-[clarity]   4.8 min  scoopie: Locked · research Salvage Logic (bench tier 1)
-[clarity]   4.8 min  beam: bench
-[loader] ready in 9092 ms, longest frame 251 ms (ending in stage build) (res://scenes/slice.tscn)
-[card] 4.8 min  tower  "Build the signal tower"  price { "cubes": 50.0 }  cubes=2905 earned=245  planet 0.0% hubs 1 hexes 0 plants 0 base 1 income 0/min robots 0
-[clarity]   4.8 min  cut(reward): Relay signal 25%. WREN can reach you.
-[Autoplay]    4.8 min  signal_tower {"tier":1}
-[Autoplay] first_upgrade_s at 290.2s
-[Autoplay] lift_2_s at 290.2s
-[Campaign] lift_2_s at 4.8 min
-[clarity]   4.8 min  toast(story): Base upgraded: Workshop.
-[clarity]   4.8 min  WREN: ...Lumi? ...It's WREN. Your tower's carrying me. Barely. Keep it standing.
-[onboard] objective tower done at 4.8 min
-[Autoplay]    4.8 min  goal {"id":"lift_1","n":7}
-[clarity]   4.8 min  cut(story): Achievement: Home Improvements. Upgrade the hub.
-[card] 4.8 min  glim  "Repair Glim"  price { "cubes": 80.0, "parts": 25.0 }  cubes=885 earned=275  planet 0.0% hubs 1 hexes 0 plants 0 base 2 income 180/min robots 0
-[Autoplay] base_2_s at 290.2s
-[Campaign] base_2_s at 4.8 min
-[Autoplay]    4.8 min  base {"level":2}
+[orbit] verdance f=128 near ring: pieces=8537 parts=18 landmarks=0 mounds=0
+[orbit] slice on the globe: R=1840m hexes=163842 around=11.6km hubs=10 (nearest hub mean 1706m, min 1594m) loaded=true built=23422ms planet=373ms grid=53ms settle=1457ms junk_fill=4410ms
+[warmup] 467 materials across 2 viewports
+[clarity]   3.4 min  card: Build the signal tower | Workbench, Build tab. Then WREN can talk to you.
+[clarity]   3.4 min  scoopie: Locked · research Salvage Logic (bench tier 1)
+[clarity]   3.4 min  beam: bench
+[card] 3.4 min  tower  "Build the signal tower"  price { "cubes": 50.0 }  cubes=2909 earned=194  planet 0.0% hubs 1 hexes 0 plants 0 base 1 income 0/min robots 0
+[clarity]   3.4 min  cut(reward): Relay signal 25%. WREN can reach you.
+[Autoplay]    3.4 min  signal_tower {"tier":1}
+[Autoplay] first_upgrade_s at 206.1s
+[Autoplay] lift_2_s at 206.1s
+[Campaign] lift_2_s at 3.4 min
+[clarity]   3.4 min  toast(story): Base upgraded: Workshop.
+[loader] ready in 24689 ms, longest frame 6692 ms (ending in stage build) (res://scenes/slice.tscn)
+[clarity]   3.4 min  WREN: ...there you are. The signal's thin, but it's ours. Hello again, Lumi.
+[onboard] objective tower done at 3.4 min
+[Autoplay]    3.4 min  goal {"id":"lift_1","n":7}
+[clarity]   3.4 min  cut(story): Achievement: Home Improvements. Upgrade the hub.
+[card] 3.4 min  glim  "Repair Glim"  price { "cubes": 80.0, "parts": 25.0 }  cubes=889 earned=224  planet 0.0% hubs 1 hexes 0 plants 0 base 2 income 180/min robots 0
+[Autoplay] base_2_s at 206.1s
+[Campaign] base_2_s at 3.4 min
+[Autoplay]    3.4 min  base {"level":2}
+[glim] repair bought at 3.4 min played
+[Autoplay]    3.4 min  build {"id":"glim"}
+[Autoplay] glim_repair_s at 206.1s
+[Campaign] glim_repair_s at 3.4 min
+[onboard] objective glim done at 3.4 min
+[card] 3.4 min  hex  "Clean the glowing hex"  cubes=468 earned=224  planet 0.0% hubs 1 hexes 0 plants 0 base 2 income 180/min robots 0
 [tunes] CD in the rubble: first:sunbaked at hex 99759 (still there)
-[Autoplay] first_cube_s at 291.8s
-[glim] repair bought at 4.9 min played
-[Autoplay]    4.9 min  build {"id":"glim"}
-[Autoplay] glim_repair_s at 293.5s
-[Campaign] glim_repair_s at 4.9 min
-[clarity]   4.9 min  WREN: I run the Cradle, our big ship. I never stopped listening for you.
-[onboard] objective glim done at 4.9 min
-[clarity]   4.9 min  card: Repair Glim | Build tab. He lights the dark and finds missed trash. | > Carry your bale to the scale by the bin. | [DONE]
-[clarity]   4.9 min  beam: bin
-[clarity]   4.9 min  prompt: E   set bale down
-[card] 4.9 min  hex  "Clean the glowing hex"  cubes=519 earned=275  planet 0.0% hubs 1 hexes 0 plants 0 base 2 income 180/min robots 0
-[Autoplay]    4.9 min  glim_light {"tier":1}
-[Autoplay]    4.9 min  glim_scan {"tier":1}
-[Autoplay] first_cashin_s at 296.1s
-[glim] repaired at 5.0 min played
+[Autoplay] first_cube_s at 206.7s
+[glim] repaired at 3.4 min played
+[Autoplay]    3.5 min  glim_light {"tier":1}
+[Autoplay]    3.5 min  glim_scan {"tier":1}
+[clarity]   3.5 min  card: Clean the glowing hex | Clean ground turns green by itself. Clear the outline. | > Carry your bale to the scale by the bin. | [58%]
+[clarity]   3.5 min  beam: bin
+[clarity]   3.5 min  prompt: E   set bale down
+[clarity]   3.6 min  toast(hint): Tap F: Glim scans your hex for junk you missed. Hold F for his upgrades.
+[clarity]   3.6 min  WREN: I run the Cradle, our big ship. I never stopped listening for you.
+[tunes] CD found: sunbaked
+[tunes] first CD found: sunbaked
+[tunes] now playing sunbaked (play)
+[Autoplay] first_cashin_s at 215.8s
+[clarity]   3.6 min  card: Clean the glowing hex | Clean ground turns green by itself. Clear the outline. | [58%]
+[clarity]   3.6 min  beam: none
+[clarity]   3.7 min  WREN: Clean the ground, and Verdance turns green by itself. That green fills your Bloom Core, and it shows the Cradle the way home.
+[clarity]   3.7 min  card: Clean the glowing hex | > Your chest is full. Press [RMB] to make a bale. | [64%]
+[clarity]   3.8 min  card: Clean the glowing hex | > Carry your bale to the scale by the bin. | [64%]
+[clarity]   3.8 min  beam: bin
+[clarity]   3.8 min  prompt: E   set bale down
+[clarity]   3.8 min  card: Clean the glowing hex | [64%]
+[clarity]   3.8 min  beam: none
+[clarity]   3.9 min  WREN: Glim! He held on to your pod the whole way down, just to stay with you. Welcome back, little light.
+[clarity]   4.0 min  card: Clean the glowing hex | > Carry your bale to the scale by the bin. | [69%]
+[clarity]   4.0 min  beam: bin
+[clarity]   4.0 min  prompt: E   set bale down
+[orbit-perf] process_ms avg=205.05 max=2511.57 physics_ms avg=80.67 junk=9164 (near 1942 far 6823) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":6618,"apply_us_sum":13973,"build_us_max":160943,"build_us_sum":1843883,"built":21,"chunk_tris":79546,"collide":2,"horizon_m":441.98728468498,"jobs":1,"lod0":7,"lod1":12,"lod2":0,"near":63,"pending":1,"shell_ms":256,"shell_tris":61440,"view_alt":3.05391073646092}
+[clarity]   4.0 min  card: Clean the glowing hex | [69%]
+[clarity]   4.0 min  beam: none
+[clarity]   4.1 min  WREN: First, one clean hex. Clear the outlined one. Green starts on clean ground.
+[clarity]   4.1 min  beam: site 0 (4, 22)
+[clarity]   4.2 min  card: Clean the glowing hex | > Carry your bale to the scale by the bin. | [73%]
+[clarity]   4.3 min  card: Clean the glowing hex | [74%]
+[clarity]   4.3 min  beam: none
+[clarity]   4.3 min  card: Clean the glowing hex | > Carry your bale to the scale by the bin. | [78%]
+[clarity]   4.3 min  beam: bin
+[clarity]   4.3 min  prompt: E   set bale down
+WARNING: [money] legacy currency 'seeds' is now 'cubes' (x0.0); update the caller
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _warn (res://core/currencies.gd:98)
+         [1] resolve (res://core/currencies.gd:89)
+         [2] get_currency (res://autoload/GameState.gd:95)
+         [3] _snapshot (res://tools/autoplay.gd:2261)
+         [4] update (res://tools/autoplay.gd:321)
+         [5] _physics_process (res://player/patch.gd:315)
+[Autoplay]   4.4 min cubes=365 rate=1.41/s partscur=48 seeds=0 parts=0 hexes=0 lv=[0, 0, 0, 0, 0] robots={  } hub=2 task=deliver goals=7 research= pos=(1299.2, 290.2, -1269.0) esc=0
+[clarity]   4.5 min  card: Clean the glowing hex | [78%]
+[clarity]   4.5 min  beam: none
+[clarity]   4.5 min  beam: site 0 (4, 22)
+[clarity]   4.6 min  card: Clean the glowing hex | > Carry your bale to the scale by the bin. | [83%]
+[clarity]   4.6 min  beam: bin
+[clarity]   4.6 min  prompt: E   set bale down
+[Autoplay]    4.7 min  glim_light {"tier":2}
+[clarity]   4.7 min  beam: none
+[orbit-perf] process_ms avg=39.63 max=53.33 physics_ms avg=51.69 junk=8407 (near 1911 far 6828) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":6618,"apply_us_sum":15285,"build_us_max":182564,"build_us_sum":2332924,"built":24,"chunk_tris":79546,"collide":2,"horizon_m":441.975643574831,"jobs":1,"lod0":7,"lod1":12,"lod2":0,"near":66,"pending":1,"shell_ms":256,"shell_tris":61440,"view_alt":3.05264266144218}
+[clarity]   4.7 min  card: Clean the glowing hex | [87%]
+[clarity]   4.7 min  beam: site 0 (4, 22)
+[clarity]   4.8 min  card: Clean the glowing hex | > Carry your bale to the scale by the bin. | [88%]
+[clarity]   4.8 min  beam: bin
+[clarity]   4.8 min  prompt: E   set bale down
+[clarity]   4.9 min  beam: none
+[clarity]   5.0 min  card: Clean the glowing hex | [88%]
+[lumi] level 3 at 5.0 min (+40 cubes)
 [clarity]   5.0 min  beam: site 0 (4, 22)
-[clarity]   5.0 min  WREN: The Cradle can't land on a dead world. Let's make Verdance green again.
-[clarity]   5.0 min  card: Clean the glowing hex | Plants only grow on clean ground. Clear the outline. | [91%]
-[clarity]   5.0 min  prompt: E   set bale down
-[clarity]   5.1 min  toast(hint): Tap F: Glim scans your hex for junk you missed. Hold F for his upgrades.
-[clarity]   5.1 min  card: Clean the glowing hex | Plants only grow on clean ground. Clear the outline. | > Carry your bale to the scale by the bin. | [91%]
+[clarity]   5.1 min  card: Clean the glowing hex | > Carry your bale to the scale by the bin. | [94%]
 [clarity]   5.1 min  beam: bin
-[clarity]   5.1 min  WREN: Plants make green light. It fills your Bloom Core, and it shows the Cradle the way home.
-[clarity]   5.2 min  card: Clean the glowing hex | [93%]
-[clarity]   5.2 min  beam: site 0 (4, 22)
-[clarity]   5.2 min  cut(story): Achievement: Long Way Round. Roll 1 km.
-[lumi] level 3 at 5.2 min (+42 cubes)
+[clarity]   5.1 min  prompt: E   set bale down
+[clarity]   5.2 min  beam: none
+[clarity]   5.2 min  prompt: E   Open the workbench
 [clarity]   5.2 min  toast(story): Hex clean! Green can grow here now.
-[Autoplay] first_hex_s at 312.7s
+[Autoplay] first_hex_s at 313.1s
+[Campaign] first_hex_s at 5.2 min
 [Autoplay]    5.2 min  hex_clean {"hex":99760,"n":1}
 [clarity]   5.2 min  toast(info): Press  M  to see how much of the planet is clean
-[clarity]   5.2 min  cut(reward): Hex Lv 1  Clean.   +25 cubes
-[Autoplay] first_hexlv_1_s at 313.0s
-[Autoplay]    5.2 min  hex_level {"hex":99760,"level":1}
 [clarity]   5.2 min  cut(story): Achievement: Clean Slate. Clean your first hex.
 [onboard] objective hex done at 5.2 min
 [Autoplay]    5.2 min  goal {"id":"hex_1","n":8}
 [Autoplay]    5.2 min  goal {"id":"upgrades_5","n":9}
-[card] 5.2 min  bench2  "Build the Bot Bay"  price { "cubes": 300.0, "parts": 45.0 }  cubes=776 earned=682  planet 0.0% hubs 1 hexes 1 plants 0 base 2 income 1144/min robots 0
+[Autoplay]    5.2 min  goal {"id":"cash_10","n":10}
+[card] 5.2 min  bench2  "Build the Bot Bay"  price { "cubes": 180.0, "parts": 35.0 }  cubes=600 earned=766  planet 0.0% hubs 1 hexes 1 plants 0 base 2 income 611/min robots 0
+[clarity]   5.2 min  cut(reward): Hex Lv 1  Clean.   +25 cubes
+[Autoplay] first_hexlv_1_s at 314.1s
+[Campaign] first_hexlv_1_s at 5.2 min
+[Autoplay]    5.2 min  hex_level {"hex":99760,"level":1}
+[clarity]   5.2 min  card: Clean the glowing hex | [DONE]
+[clarity]   5.2 min  beam: bench
+[clarity]   5.3 min  WREN: Build a Bot Bay, Lumi. You shouldn't do this alone.
 [clarity]   5.3 min  beam: bin
 [clarity]   5.3 min  prompt: E   set bale down
-[clarity]   5.3 min  WREN: Glim! He held on to your pod the whole way down, just to stay with you. Welcome back, little light.
-[clarity]   5.4 min  card: Build the Bot Bay | Workbench, Build tab. One small robot can't do it all. | > cubes 300 / 300  parts 30 / 45 | [300 / 300]
-[clarity]   5.4 min  beam: site 0 (17, 13)
-[orbit-perf] process_ms avg=47.65 max=109.23 physics_ms avg=90.83 junk=9011 (near 2212 far 6463) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":6493,"apply_us_sum":24737,"build_us_max":143041,"build_us_sum":1452406,"built":22,"chunk_tris":79546,"collide":2,"horizon_m":442.439460439438,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":68,"pending":0,"shell_ms":204,"shell_tris":61440,"view_alt":3.10322279165075}
-[clarity]   5.5 min  WREN: Build a Bot Bay, Lumi. You shouldn't do this alone.
-[clarity]   5.5 min  card: Build the Bot Bay | Workbench, Build tab. One small robot can't do it all. | > cubes 300 / 300  parts 33 / 45 | [300 / 300]
-[clarity]   5.5 min  card: Build the Bot Bay | > Carry your bale to the scale by the bin.  cubes 300 / 300  parts 33 / 45 | [300 / 300]
+[clarity]   5.4 min  toast(info): Bot Bay built.
+[Autoplay]    5.4 min  bench_tier {"tier":2}
+[Autoplay]   5.4 min cubes=444 rate=9.28/s partscur=54 seeds=0 parts=0 hexes=1 lv=[1, 0, 0, 0, 0] robots={  } hub=2 task=deliver goals=10 research= pos=(1306.3, 294.3, -1260.7) esc=0
+[onboard] objective bench2 done at 5.4 min
+[orbit-perf] process_ms avg=39.58 max=46.22 physics_ms avg=60.33 junk=8879 (near 1853 far 6360) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":6618,"apply_us_sum":16745,"build_us_max":182564,"build_us_sum":2813145,"built":27,"chunk_tris":79546,"collide":2,"horizon_m":442.120750000747,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":63,"pending":1,"shell_ms":256,"shell_tris":61440,"view_alt":3.06845440543111}
+[card] 5.4 min  robot  "Build your first robot"  price { "cubes": 150.0, "parts": 30.0 }  cubes=445 earned=791  planet 0.0% hubs 1 hexes 1 plants 0 base 2 income 548/min robots 0
+[Autoplay] first_robot_s at 322.2s
+[Campaign] first_robot_s at 5.4 min
+[Autoplay] first_scoopie_s at 322.2s
+[Campaign] first_scoopie_s at 5.4 min
+[Autoplay]    5.4 min  robot {"fleet":1,"name":"Cog-62","type":"scoopie"}
+[clarity]   5.4 min  toast(story): Scoopie Cog-62 assembled. It looks around, then gets to work.
+[clarity]   5.4 min  cut(story): Achievement: Not Alone. Build your first robot.
+[onboard] objective robot done at 5.4 min
+[card] 5.4 min  hex3  "Clean 3 hexes"  cubes=302 earned=798  planet 0.0% hubs 1 hexes 1 plants 0 base 2 income 546/min robots 1
+[clarity]   5.4 min  WREN: ...you made a friend. It's very small.
+[clarity]   5.5 min  card: Clean 3 hexes | Your robot cleans on its own. Clean ground turns green. | [1 / 3]
+[clarity]   5.5 min  beam: bench
+[clarity]   5.5 min  WREN: Look at your clean hex, Lumi. Grass, coming back all by itself. The old seeds were only sleeping.
+[clarity]   5.5 min  cut(story): Achievement: Long Way Round. Roll 1 km.
+[clarity]   5.5 min  card: Clean 3 hexes | Your robot cleans on its own. Clean ground turns green. | > Carry your bale to the scale by the bin. | [1 / 3]
 [clarity]   5.5 min  beam: bin
 [clarity]   5.5 min  prompt: E   set bale down
-[clarity]   5.6 min  card: Build the Bot Bay | > cubes 300 / 300  parts 33 / 45 | [300 / 300]
-[clarity]   5.6 min  beam: none
-[clarity]   5.7 min  card: Build the Bot Bay | > cubes 300 / 300  parts 35 / 45 | [300 / 300]
+[clarity]   5.6 min  card: Clean 3 hexes | Your robot cleans on its own. Clean ground turns green. | [1 / 3]
+[clarity]   5.6 min  beam: bench
+[clarity]   5.6 min  prompt: E   Open the workbench
+[clarity]   5.7 min  card: Clean 3 hexes | [1 / 3]
+[clarity]   5.7 min  card: Clean 3 hexes | > Carry your bale to the scale by the bin. | [1 / 3]
+[clarity]   5.7 min  beam: bin
 [clarity]   5.7 min  prompt: E   set bale down
-[clarity]   5.7 min  card: Build the Bot Bay | > Carry your bale to the scale by the bin.  cubes 300 / 300  parts 35 / 45 | [300 / 300]
-[clarity]   5.7 min  beam: site 0 (17, 13)
-[Autoplay]   5.8 min cubes=554 rate=8.69/s partscur=35 seeds=0 parts=0 hexes=1 lv=[1, 0, 0, 0, 0] robots={  } hub=2 task=clean goals=9 research= pos=(1305.5, 300.0, -1260.2) esc=0
-[clarity]   5.8 min  card: Build the Bot Bay | > cubes 300 / 300  parts 35 / 45 | [300 / 300]
-[clarity]   5.8 min  beam: none
-[clarity]   5.9 min  card: Build the Bot Bay | > Carry your bale to the scale by the bin.  cubes 300 / 300  parts 38 / 45 | [300 / 300]
-[clarity]   5.9 min  beam: bin
+[clarity]   5.8 min  card: Clean 3 hexes | [1 / 3]
+[clarity]   5.8 min  beam: bench
 [clarity]   5.9 min  prompt: E   set bale down
-[clarity]   6.0 min  card: Build the Bot Bay | > cubes 300 / 300  parts 38 / 45 | [300 / 300]
-[clarity]   6.0 min  beam: none
-[orbit-perf] process_ms avg=32.69 max=42.39 physics_ms avg=108.90 junk=9521 (near 2367 far 6774) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":6493,"apply_us_sum":30649,"build_us_max":143041,"build_us_sum":1688305,"built":24,"chunk_tris":79546,"collide":2,"horizon_m":442.293971009892,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":62,"pending":0,"shell_ms":204,"shell_tris":61440,"view_alt":3.08734447536722}
-[clarity]   6.1 min  card: Build the Bot Bay | > cubes 300 / 300  parts 40 / 45 | [300 / 300]
-[clarity]   6.2 min  card: Build the Bot Bay | > Carry your bale to the scale by the bin.  cubes 300 / 300  parts 40 / 45 | [300 / 300]
+[clarity]   5.9 min  card: Clean 3 hexes | > Carry your bale to the scale by the bin. | [1 / 3]
+[clarity]   5.9 min  prompt: E   Open the workbench
+[clarity]   6.0 min  card: Clean 3 hexes | [1 / 3]
+[orbit-perf] process_ms avg=41.34 max=57.40 physics_ms avg=59.28 junk=7753 (near 1295 far 5576) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":6618,"apply_us_sum":18492,"build_us_max":190325,"build_us_sum":3383925,"built":31,"chunk_tris":79546,"collide":2,"horizon_m":441.786521048528,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":67,"pending":0,"shell_ms":256,"shell_tris":61440,"view_alt":3.03205157595426}
+[clarity]   6.0 min  cut(reward): Recovered: Rusty Manipulator Arm  +5 parts
+[clarity]   6.2 min  card: Clean 3 hexes | > Carry your bale to the scale by the bin. | [1 / 3]
 [clarity]   6.2 min  beam: bin
 [clarity]   6.2 min  prompt: E   set bale down
-[clarity]   6.2 min  card: Build the Bot Bay | > cubes 300 / 300  parts 40 / 45 | [300 / 300]
-[clarity]   6.2 min  beam: none
-[clarity]   6.3 min  card: Build the Bot Bay | > cubes 300 / 300  parts 42 / 45 | [300 / 300]
-[clarity]   6.4 min  card: Build the Bot Bay | > Carry your bale to the scale by the bin.  cubes 300 / 300  parts 42 / 45 | [300 / 300]
+[Autoplay]    6.2 min  robot {"fleet":2,"name":"Grommet-01","type":"scoopie"}
+[clarity]   6.2 min  cut(reward): Scoopie Grommet-01 assembled. It looks around, then gets to work.
+[clarity]   6.2 min  beam: bench
+[clarity]   6.2 min  prompt: E   Open the workbench
+[clarity]   6.3 min  card: Clean 3 hexes | [1 / 3]
+[clarity]   6.3 min  beam: none
+[Autoplay]   6.4 min cubes=160 rate=1.16/s partscur=4 seeds=0 parts=0 hexes=1 lv=[1, 0, 0, 0, 0] robots={  } hub=2 task=deliver goals=10 research= pos=(1311.6, 284.1, -1257.7) esc=0
+[clarity]   6.4 min  card: Clean 3 hexes | > Your chest is full. Press [RMB] to make a bale. | [1 / 3]
 [clarity]   6.4 min  beam: bin
 [clarity]   6.4 min  prompt: E   set bale down
-[clarity]   6.5 min  card: Build the Bot Bay | > cubes 300 / 300  parts 42 / 45 | [300 / 300]
+[clarity]   6.4 min  card: Clean 3 hexes | > Carry your bale to the scale by the bin. | [1 / 3]
+[clarity]   6.5 min  card: Clean 3 hexes | [1 / 3]
 [clarity]   6.5 min  beam: none
-[clarity]   6.5 min  card: Build the Bot Bay | > cubes 300 / 300  parts 44 / 45 | [300 / 300]
-[clarity]   6.5 min  beam: site 0 (17, 13)
-[clarity]   6.6 min  card: Build the Bot Bay | > Carry your bale to the scale by the bin.  cubes 300 / 300  parts 44 / 45 | [300 / 300]
-[clarity]   6.6 min  beam: bin
-[clarity]   6.6 min  prompt: E   set bale down
-[clarity]   6.7 min  card: Build the Bot Bay | > cubes 300 / 300  parts 44 / 45 | [300 / 300]
-[clarity]   6.7 min  beam: site 0 (17, 13)
-[clarity]   6.7 min  card: Build the Bot Bay | [300 / 300]
-[clarity]   6.7 min  beam: bench
-[Autoplay]   6.8 min cubes=614 rate=1.26/s partscur=46 seeds=0 parts=0 hexes=1 lv=[1, 0, 0, 0, 0] robots={  } hub=2 task=clean goals=9 research= pos=(1292.7, 290.4, -1275.6) esc=0
-[orbit-perf] process_ms avg=34.98 max=48.39 physics_ms avg=75.06 junk=9636 (near 2129 far 7122) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":6493,"apply_us_sum":36539,"build_us_max":143041,"build_us_sum":2005198,"built":27,"chunk_tris":79546,"collide":2,"horizon_m":442.357536849176,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":63,"pending":0,"shell_ms":204,"shell_tris":61440,"view_alt":3.0942804807587}
-[clarity]   6.8 min  card: Build the Bot Bay | > Carry your bale to the scale by the bin. | [300 / 300]
-[clarity]   6.8 min  beam: bin
-[clarity]   6.8 min  prompt: E   set bale down
-[clarity]   6.9 min  toast(info): Bot Bay built.
-[Autoplay]    6.9 min  bench_tier {"tier":2}
-[onboard] objective bench2 done at 6.9 min
-[Autoplay]    6.9 min  goal {"id":"cash_10","n":10}
-[card] 6.9 min  robot  "Build your first robot"  price { "cubes": 220.0, "parts": 40.0 }  cubes=394 earned=863  planet 0.0% hubs 1 hexes 1 plants 0 base 2 income 151/min robots 0
-[Autoplay] first_robot_s at 413.3s
-[Campaign] first_robot_s at 6.9 min
-[Autoplay] first_scoopie_s at 413.3s
-[Campaign] first_scoopie_s at 6.9 min
-[Autoplay]    6.9 min  robot {"fleet":1,"name":"Pip-06","type":"scoopie"}
-[clarity]   6.9 min  toast(story): Scoopie Pip-06 assembled. It looks around, then gets to work.
-[clarity]   6.9 min  cut(story): Achievement: Not Alone. Build your first robot.
-[clarity]   6.9 min  WREN: ...you made a friend. It's very small.
-[onboard] objective robot done at 6.9 min
-[card] 6.9 min  hex2  "Clean 2 hexes"  cubes=188 earned=876  planet 0.0% hubs 1 hexes 1 plants 0 base 2 income 160/min robots 1
-[clarity]   6.9 min  beam: site 0 (17, 13)
-[clarity]   6.9 min  prompt: E   open the Bot Bay
-[clarity]   7.0 min  WREN: One hex clean. Now one more, Lumi.
-[clarity]   7.1 min  card: Clean 2 hexes | Your robot cleans on its own. Clean one more hex. | > Carry your bale to the scale by the bin. | [1 / 2]
-[clarity]   7.1 min  beam: bin
+[clarity]   6.7 min  card: Clean 3 hexes | > Carry your bale to the scale by the bin. | [1 / 3]
+[clarity]   6.7 min  beam: bin
+[clarity]   6.7 min  prompt: E   set bale down
+[orbit-perf] process_ms avg=41.28 max=59.15 physics_ms avg=54.93 junk=8168 (near 1533 far 6676) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":6618,"apply_us_sum":18908,"build_us_max":190325,"build_us_sum":3557122,"built":32,"chunk_tris":79546,"collide":2,"horizon_m":441.87391011961,"jobs":2,"lod0":7,"lod1":12,"lod2":0,"near":69,"pending":2,"shell_ms":256,"shell_tris":61440,"view_alt":3.0415638495831}
+[clarity]   6.7 min  card: Clean 3 hexes | [1 / 3]
+[clarity]   6.7 min  beam: none
+[clarity]   6.9 min  card: Clean 3 hexes | > Carry your bale to the scale by the bin. | [1 / 3]
+[clarity]   6.9 min  beam: bin
+[clarity]   6.9 min  prompt: E   set bale down
+[clarity]   6.9 min  card: Clean 3 hexes | [1 / 3]
+[clarity]   6.9 min  beam: none
+[clarity]   7.0 min  card: Clean 3 hexes | > Carry your bale to the scale by the bin. | [1 / 3]
+[clarity]   7.0 min  beam: bin
+[clarity]   7.1 min  card: Clean 3 hexes | [1 / 3]
+[clarity]   7.1 min  beam: site 0 (-9, 31)
+[clarity]   7.1 min  card: Clean 3 hexes | > Your chest is full. Press [RMB] to make a bale. | [1 / 3]
+[clarity]   7.1 min  beam: none
 [clarity]   7.1 min  prompt: E   set bale down
-[clarity]   7.2 min  card: Clean 2 hexes | [1 / 2]
-[clarity]   7.2 min  beam: site 0 (17, 13)
-[clarity]   7.2 min  cut(story): Achievement: Bounce Back. Clear 150 kg of rubber.
-[clarity]   7.4 min  card: Clean 2 hexes | > Carry your bale to the scale by the bin. | [1 / 2]
-[clarity]   7.4 min  beam: bin
-[clarity]   7.4 min  prompt: E   set bale down
-[clarity]   7.4 min  beam: site 0 (17, 13)
-[orbit-perf] process_ms avg=32.04 max=51.93 physics_ms avg=92.38 junk=9560 (near 1749 far 7832) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":6493,"apply_us_sum":37130,"build_us_max":143041,"build_us_sum":2097085,"built":28,"chunk_tris":79546,"collide":1,"horizon_m":441.872840628211,"jobs":3,"lod0":7,"lod1":12,"lod2":0,"near":72,"pending":3,"shell_ms":204,"shell_tris":61440,"view_alt":3.04144741103005}
-[clarity]   7.5 min  card: Clean 2 hexes | [1 / 2]
-[clarity]   7.5 min  beam: none
-[clarity]   7.6 min  card: Clean 2 hexes | > Carry your bale to the scale by the bin. | [1 / 2]
-[clarity]   7.6 min  beam: bin
+[clarity]   7.2 min  card: Clean 3 hexes | > Carry your bale to the scale by the bin. | [1 / 3]
+[clarity]   7.2 min  beam: bin
+[clarity]   7.3 min  card: Clean 3 hexes | [1 / 3]
+[clarity]   7.3 min  beam: none
+[clarity]   7.3 min  beam: site 0 (-9, 31)
+[Autoplay]   7.4 min cubes=234 rate=1.38/s partscur=10 seeds=0 parts=0 hexes=1 lv=[1, 0, 0, 0, 0] robots={  } hub=2 task=dig goals=10 research= pos=(1317.6, 265.8, -1255.9) esc=0
+[orbit-perf] process_ms avg=42.69 max=50.75 physics_ms avg=62.05 junk=7092 (near 1882 far 4563) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":6618,"apply_us_sum":25709,"build_us_max":205143,"build_us_sum":3943101,"built":34,"chunk_tris":79546,"collide":2,"horizon_m":442.29200645938,"jobs":1,"lod0":7,"lod1":12,"lod2":0,"near":66,"pending":1,"shell_ms":256,"shell_tris":61440,"view_alt":3.08713014735531}
+[clarity]   7.4 min  cut(reward): Recovered: Rusty Special Module  +5 parts
+[clarity]   7.5 min  card: Clean 3 hexes | > Carry your bale to the scale by the bin. | [1 / 3]
+[clarity]   7.5 min  beam: bin
+[clarity]   7.5 min  prompt: E   set bale down
+[clarity]   7.6 min  scoopie: Not enough parts (bench tier 2)
 [clarity]   7.6 min  prompt: E   set bale down
-[clarity]   7.7 min  card: Clean 2 hexes | [1 / 2]
-[clarity]   7.7 min  beam: none
-[Autoplay]   7.8 min cubes=242 rate=2.82/s partscur=8 seeds=0 parts=0 hexes=1 lv=[1, 0, 0, 0, 0] robots={  } hub=2 task=pickup goals=10 research= pos=(1289.2, 300.4, -1276.8) esc=0
-[clarity]   7.8 min  card: Clean 2 hexes | > Carry your bale to the scale by the bin. | [1 / 2]
-[clarity]   7.8 min  beam: bin
-[clarity]   7.8 min  prompt: E   set bale down
-[clarity]   7.9 min  card: Clean 2 hexes | [1 / 2]
-[clarity]   7.9 min  beam: site 0 (17, 13)
-[Autoplay]    8.0 min  hex_clean {"hex":109,"n":2}
-[clarity]   8.0 min  cut(reward): Hex Lv 1  Clean.   +25 cubes
-[Autoplay]    8.0 min  hex_level {"hex":109,"level":1}
-[clarity]   8.0 min  cut(story): Achievement: Pocket Change. Earn 1,000 cubes in total.
-[clarity]   8.0 min  prompt: Pip-06 the Scoopie: Cleaning this hex.
-[onboard] objective hex2 done at 8.0 min
-[card] 8.0 min  hex3  "Clean 3 hexes"  cubes=492 earned=1180  planet 0.0% hubs 1 hexes 2 plants 0 base 2 income 358/min robots 1
-[clarity]   8.0 min  WREN: Your robot cleans on its own. One more hex, Lumi.
+[clarity]   7.7 min  card: Clean 3 hexes | [1 / 3]
+[clarity]   7.7 min  beam: site 0 (-9, 31)
+[clarity]   7.8 min  beam: none
+[clarity]   7.9 min  card: Clean 3 hexes | > Carry your bale to the scale by the bin. | [1 / 3]
+[clarity]   7.9 min  beam: bin
+[clarity]   7.9 min  prompt: E   set bale down
+[clarity]   8.0 min  card: Clean 3 hexes | [1 / 3]
+[clarity]   8.0 min  beam: site 0 (-9, 31)
+[orbit-perf] process_ms avg=43.73 max=52.44 physics_ms avg=52.98 junk=8499 (near 1625 far 6700) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":8229,"apply_us_sum":40744,"build_us_max":205143,"build_us_sum":4383991,"built":37,"chunk_tris":79546,"collide":2,"horizon_m":442.379002647959,"jobs":1,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":1,"shell_ms":256,"shell_tris":61440,"view_alt":3.09662321689325}
+[clarity]   8.1 min  card: Clean 3 hexes | > Carry your bale to the scale by the bin. | [1 / 3]
 [clarity]   8.1 min  beam: bin
 [clarity]   8.1 min  prompt: E   set bale down
-[orbit-perf] process_ms avg=34.13 max=53.39 physics_ms avg=93.78 junk=10805 (near 2606 far 8399) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":6493,"apply_us_sum":38037,"build_us_max":143041,"build_us_sum":2298172,"built":30,"chunk_tris":79546,"collide":1,"horizon_m":442.41479868294,"jobs":2,"lod0":7,"lod1":12,"lod2":0,"near":71,"pending":2,"shell_ms":204,"shell_tris":61440,"view_alt":3.10053047682868}
-[clarity]   8.1 min  card: Clean 3 hexes | Your robot helps now. Clean ground lets the garden spread. | > Carry your bale to the scale by the bin. | [2 / 3]
-[clarity]   8.2 min  beam: site 0 (31, 22)
-[clarity]   8.3 min  card: Clean 3 hexes | [2 / 3]
-[clarity]   8.3 min  prompt: E   open the Bot Bay
+[clarity]   8.2 min  cut(story): Achievement: Pocket Change. Earn 1,000 cubes in total.
+[clarity]   8.2 min  beam: none
+[clarity]   8.3 min  card: Clean 3 hexes | [1 / 3]
+[clarity]   8.3 min  beam: bench
+[Autoplay]    8.3 min  hex_clean {"hex":109,"n":2}
+[clarity]   8.3 min  toast(info): Your robot cleaned a hex! It counts: 2 / 3
+[Autoplay]    8.3 min  hex_level {"hex":109,"level":1}
+[Autoplay]   8.4 min cubes=555 rate=6.11/s partscur=22 seeds=0 parts=0 hexes=2 lv=[2, 0, 0, 0, 0] robots={  } hub=2 task=pickup goals=10 research= pos=(1316.5, 276.5, -1254.4) esc=0
+[Autoplay] first_hexlv_2_s at 503.0s
+[Campaign] first_hexlv_2_s at 8.4 min
+[Autoplay]    8.4 min  hex_level {"hex":109,"level":2}
+[clarity]   8.4 min  cut(reward): Codex entry: Celandine
+[clarity]   8.4 min  toast(story): Salvage Surge! A glowing hex north-west of you: 3x cubes.
+[events] started salvage_surge
 [clarity]   8.4 min  card: Clean 3 hexes | > Carry your bale to the scale by the bin. | [2 / 3]
 [clarity]   8.4 min  beam: bin
 [clarity]   8.4 min  prompt: E   set bale down
-[clarity]   8.5 min  beam: site 0 (31, 22)
-[clarity]   8.6 min  card: Clean 3 hexes | [2 / 3]
-[clarity]   8.6 min  beam: none
-[clarity]   8.6 min  cut(reward): Salvaged: Worn Battery Cell  +12 parts
-[clarity]   8.7 min  beam: site 0 (31, 22)
-[clarity]   8.7 min  cut(reward): Recovered: Worn Hopper Liner  +12 parts
-[clarity]   8.8 min  beam: none
-[Autoplay]   8.8 min cubes=521 rate=5.23/s partscur=37 seeds=0 parts=0 hexes=2 lv=[2, 0, 0, 0, 0] robots={  } hub=2 task=clean goals=10 research= pos=(1285.7, 284.1, -1284.3) esc=0
-[orbit-perf] process_ms avg=37.00 max=53.39 physics_ms avg=84.92 junk=10581 (near 2318 far 7537) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":6493,"apply_us_sum":45659,"build_us_max":191781,"build_us_sum":2833955,"built":34,"chunk_tris":79546,"collide":1,"horizon_m":442.838042554646,"jobs":2,"lod0":7,"lod1":12,"lod2":0,"near":62,"pending":2,"shell_ms":204,"shell_tris":61440,"view_alt":3.14678105952089}
-[clarity]   8.8 min  card: Clean 3 hexes | > Carry your bale to the scale by the bin. | [2 / 3]
-[clarity]   8.8 min  beam: bin
-[clarity]   8.8 min  prompt: E   set bale down
-[Autoplay]    8.9 min  glim_light {"tier":2}
-[clarity]   9.0 min  card: Clean 3 hexes | [2 / 3]
-[clarity]   9.0 min  scoopie: Not enough parts (bench tier 2)
-[clarity]   9.0 min  beam: site 0 (31, 22)
-[clarity]   9.0 min  prompt: E   open the Bot Bay
-[clarity]   9.1 min  beam: none
+[clarity]   8.5 min  card: Clean 3 hexes | [2 / 3]
+[clarity]   8.5 min  beam: bench
+[clarity]   8.5 min  prompt: E   Open the workbench
+[clarity]   8.5 min  prompt: E   open the Bot Bay
+[clarity]   8.6 min  card: Clean 3 hexes | > Carry your bale to the scale by the bin. | [2 / 3]
+[clarity]   8.6 min  beam: bin
+[clarity]   8.6 min  prompt: E   set bale down
+[orbit-perf] process_ms avg=47.33 max=56.34 physics_ms avg=56.67 junk=8403 (near 1220 far 6535) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":8229,"apply_us_sum":47201,"build_us_max":205143,"build_us_sum":4509931,"built":38,"chunk_tris":79546,"collide":2,"horizon_m":441.848186154123,"jobs":2,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":2,"shell_ms":256,"shell_tris":61440,"view_alt":3.03876337868724}
+[clarity]   8.8 min  card: Clean 3 hexes | [2 / 3]
+[clarity]   8.8 min  beam: bench
+[Autoplay]    8.8 min  hex_clean {"hex":99759,"n":3}
+[onboard] objective hex3 done at 8.8 min
+[Autoplay]    8.8 min  goal {"id":"hex_3","n":11}
+[Autoplay]    8.8 min  goal {"id":"earn_1k","n":12}
+[Autoplay]    8.8 min  goal {"id":"scoopie_1","n":13}
+[clarity]   8.8 min  cut(reward): Hex Lv 1  Clean.   +25 cubes
+[Autoplay]    8.8 min  hex_level {"hex":99759,"level":1}
+[card] 8.8 min  robot2  "Build a second robot"  cubes=1151 earned=1934  planet 0.0% hubs 1 hexes 3 plants 0 base 2 income 1089/min robots 2
+[onboard] objective robot2 done at 8.8 min
+[card] 8.9 min  haul  "Build a Haul Bug"  cubes=1151 earned=1934  planet 0.0% hubs 1 hexes 3 plants 0 base 2 income 1050/min robots 2
+[clarity]   8.9 min  beam: bin
+[clarity]   8.9 min  prompt: E   set bale down
+[Autoplay]    8.9 min  glim_scan {"tier":2}
+[clarity]   9.0 min  card: Build a Haul Bug | Keep cleaning. WREN is looking for Haul Bug plans. | > Carry your bale to the scale by the bin. | [51%]
+[clarity]   9.0 min  card: Build a Haul Bug | Keep cleaning. WREN is looking for Haul Bug plans. | [52%]
+[clarity]   9.0 min  beam: site 0 (-9, 31)
+[clarity]   9.1 min  card: Build a Haul Bug | [53%]
 [clarity]   9.1 min  prompt: E   set bale down
-[clarity]   9.2 min  card: Clean 3 hexes | > Carry your bale to the scale by the bin. | [2 / 3]
+[clarity]   9.2 min  card: Build a Haul Bug | > Carry your bale to the scale by the bin. | [54%]
 [clarity]   9.2 min  beam: bin
-[clarity]   9.2 min  card: Clean 3 hexes | [2 / 3]
-[clarity]   9.2 min  beam: site 0 (17, 31)
-[clarity]   9.2 min  prompt: E   open the Bot Bay
-[orbit-perf] process_ms avg=42.74 max=67.68 physics_ms avg=99.60 junk=9283 (near 2141 far 7106) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":12078,"apply_us_sum":68612,"build_us_max":191781,"build_us_sum":3273398,"built":38,"chunk_tris":79546,"collide":1,"horizon_m":442.114378838488,"jobs":2,"lod0":7,"lod1":12,"lod2":0,"near":71,"pending":2,"shell_ms":204,"shell_tris":61440,"view_alt":3.06775992509415}
-[Autoplay]   9.8 min cubes=304 rate=0.80/s partscur=29 seeds=0 parts=0 hexes=2 lv=[2, 0, 0, 0, 0] robots={  } hub=2 task=clean goals=10 research= pos=(1297.8, 293.6, -1269.6) esc=1
-[clarity]   9.8 min  beam: none
-[clarity]   9.8 min  prompt: E   scatter crumbs for the birds
-[clarity]   9.9 min  card: Clean 3 hexes | > Carry your bale to the scale by the bin. | [2 / 3]
-[clarity]   9.9 min  beam: bin
-[clarity]   9.9 min  prompt: E   set bale down
-[clarity]  10.0 min  card: Clean 3 hexes | [2 / 3]
-[clarity]  10.0 min  beam: site 0 (17, 31)
+[clarity]   9.2 min  cut(reward): Codex entry: Fern
+[clarity]   9.3 min  beam: site 0 (-9, 31)
+[clarity]   9.3 min  prompt: E   Open the workbench
+[clarity]   9.3 min  card: Build a Haul Bug | [56%]
+[clarity]   9.3 min  beam: none
+[Autoplay]   9.4 min cubes=621 rate=14.45/s partscur=18 seeds=0 parts=0 hexes=3 lv=[3, 1, 0, 0, 0] robots={  } hub=2 task=clean goals=13 research= pos=(1315.5, 274.5, -1256.0) esc=0
+[orbit-perf] process_ms avg=54.35 max=85.48 physics_ms avg=67.69 junk=7549 (near 1462 far 5298) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":8229,"apply_us_sum":55008,"build_us_max":205143,"build_us_sum":5082577,"built":42,"chunk_tris":79546,"collide":2,"horizon_m":442.278808145459,"jobs":1,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":1,"shell_ms":256,"shell_tris":61440,"view_alt":3.08569029482624}
+[clarity]   9.4 min  card: Build a Haul Bug | > Carry your bale to the scale by the bin. | [57%]
+[clarity]   9.4 min  beam: bin
+[clarity]   9.4 min  prompt: E   set bale down
+[Autoplay] first_hexlv_3_s at 571.9s
+[Campaign] first_hexlv_3_s at 9.5 min
+[Autoplay]    9.5 min  hex_level {"hex":109,"level":3}
+[clarity]   9.5 min  card: Build a Haul Bug | [59%]
+[clarity]   9.5 min  beam: site 0 (-9, 31)
+[Autoplay]    9.6 min  hex_level {"hex":99760,"level":2}
+[lumi] level 4 at 9.6 min (+64 cubes)
+[Autoplay]    9.6 min  hex_level {"hex":99759,"level":2}
+[clarity]   9.6 min  cut(reward): Codex entry: Gazania
+[clarity]   9.7 min  card: Build a Haul Bug | > Your chest is full. Press [RMB] to make a bale. | [61%]
+[clarity]   9.7 min  beam: bin
+[clarity]   9.7 min  prompt: E   set bale down
+[clarity]   9.7 min  cut(reward): Codex entry: Tufted Grass
+[clarity]   9.7 min  card: Build a Haul Bug | > Carry your bale to the scale by the bin. | [62%]
+[clarity]   9.8 min  card: Build a Haul Bug | [63%]
+[clarity]   9.8 min  beam: site 0 (-9, 31)
+[clarity]   9.9 min  card: Build a Haul Bug | > Carry your bale to the scale by the bin. | [64%]
+[clarity]   9.9 min  prompt: E   Open the workbench
+[clarity]  10.0 min  card: Build a Haul Bug | [65%]
+[clarity]  10.0 min  cut(story): Achievement: Glass Act. Clear 200 kg of glass.
+[clarity]  10.0 min  cut(story): Achievement: Bounce Back. Clear 150 kg of rubber.
+[orbit-perf] process_ms avg=46.57 max=55.86 physics_ms avg=64.90 junk=6307 (near 1391 far 4919) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":8229,"apply_us_sum":63291,"build_us_max":205143,"build_us_sum":5820762,"built":47,"chunk_tris":79546,"collide":2,"horizon_m":442.480911019398,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":66,"pending":0,"shell_ms":256,"shell_tris":61440,"view_alt":3.10774867047303}
+[clarity]  10.1 min  card: Build a Haul Bug | > Carry your bale to the scale by the bin. | [67%]
+[clarity]  10.1 min  beam: bin
 [clarity]  10.1 min  prompt: E   set bale down
-[orbit-perf] process_ms avg=40.09 max=49.93 physics_ms avg=84.04 junk=10300 (near 2021 far 8002) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":12078,"apply_us_sum":79931,"build_us_max":191781,"build_us_sum":3724366,"built":42,"chunk_tris":79546,"collide":1,"horizon_m":442.671813990543,"jobs":2,"lod0":7,"lod1":12,"lod2":0,"near":68,"pending":2,"shell_ms":204,"shell_tris":61440,"view_alt":3.12860474571153}
-[clarity]  10.2 min  card: Clean 3 hexes | > Carry your bale to the scale by the bin. | [2 / 3]
-[clarity]  10.2 min  beam: bin
-[clarity]  10.2 min  card: Clean 3 hexes | [2 / 3]
-[clarity]  10.2 min  beam: site 0 (17, 31)
-[clarity]  10.3 min  prompt: E   open the Bot Bay
-[Autoplay]  10.8 min cubes=341 rate=0.72/s partscur=31 seeds=0 parts=0 hexes=2 lv=[2, 0, 0, 0, 0] robots={  } hub=2 task=clean goals=10 research= pos=(1297.7, 294.8, -1269.4) esc=5
-[orbit-perf] process_ms avg=43.20 max=65.72 physics_ms avg=100.81 junk=9157 (near 1842 far 7328) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":12078,"apply_us_sum":88771,"build_us_max":191781,"build_us_sum":4080232,"built":45,"chunk_tris":79546,"collide":2,"horizon_m":442.110902341475,"jobs":1,"lod0":7,"lod1":12,"lod2":0,"near":72,"pending":1,"shell_ms":204,"shell_tris":61440,"view_alt":3.0673809831892}
-[Autoplay]   10.8 min  hex_clean {"hex":151939,"n":3}
-[clarity]  10.8 min  toast(info): Your robot cleaned a hex! It counts: 3 / 3
-[onboard] objective hex3 done at 10.8 min
-[Autoplay]   10.8 min  goal {"id":"hex_3","n":11}
-[Autoplay]   10.8 min  goal {"id":"earn_1k","n":12}
-[Autoplay]   10.8 min  goal {"id":"scoopie_1","n":13}
-[card] 10.8 min  seed  "Plant the first seed"  cubes=963 earned=1911  planet 0.0% hubs 1 hexes 3 plants 0 base 2 income 718/min robots 1
-[clarity]  10.8 min  cut(reward): Hex Lv 1  Clean.   +25 cubes
-[Autoplay]   10.8 min  hex_level {"hex":151939,"level":1}
-[Autoplay]   10.8 min  glim_scan {"tier":2}
-[clarity]  10.9 min  WREN: Lumi. I'm getting a signal. Green, faint, east of the base. An old greenhouse. Go look.
-[clarity]  10.9 min  beam: bench
-[clarity]  10.9 min  card: Plant the first seed | Plants fill your Bloom Core.
-[clarity]  10.9 min  beam: site 0 (31, 0)
-[clarity]  11.0 min  WREN: Wait. Hold it up to the light.
-[clarity]  11.0 min  beam: site 0 (31, 1)
-[clarity]  11.0 min  WREN: A seed tin! The Settlers left it here, long ago.
-[clarity]  11.1 min  card: Plant the first seed
-[clarity]  11.1 min  WREN: Nothing grows here on its own any more. Somebody has to plant it.
-[clarity]  11.2 min  WREN: That somebody is you, Lumi. Small. Stubborn. Perfect.
-[clarity]  11.3 min  WREN: Find clean ground. Plant the seed. Then water it.
-[clarity]  11.4 min  cut(story): Achievement: The First Seed. Find the first seed.
-[Autoplay] seed_tin_s at 683.0s
-[Campaign] seed_tin_s at 11.4 min
-[clarity]  11.4 min  card: Press 2 for the seed. Then hold LMB on a greenhouse bed
-[clarity]  11.4 min  beam: site 0 (31, 0)
-[orbit-perf] process_ms avg=40.54 max=65.72 physics_ms avg=98.87 junk=10394 (near 1752 far 7939) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":12078,"apply_us_sum":89170,"build_us_max":191781,"build_us_sum":4249384,"built":46,"chunk_tris":79546,"collide":1,"horizon_m":435.03036519188,"jobs":3,"lod0":7,"lod1":12,"lod2":0,"near":68,"pending":2,"shell_ms":204,"shell_tris":61440,"view_alt":2.30904254186066}
-[onboard] objective seed done at 11.6 min
-[clarity]  11.6 min  cut(story): Achievement: Green Thumb. Plant a seed.
-[clarity]  11.6 min  cut(reward): Codex entry: Tufted Grass
-[card] 11.6 min  robot2  "Build a second robot"  price { "cubes": 297.0, "parts": 48.0 }  cubes=528 earned=1946  planet 0.0% hubs 1 hexes 3 plants 1 base 2 income 821/min robots 1
-[clarity]  11.6 min  beam: site 0 (6, 14)
-[clarity]  11.7 min  WREN: One robot can't clean a whole planet. Build another at the Bot Bay.
-[clarity]  11.7 min  cut(story): Achievement: Glass Act. Clear 200 kg of glass.
-[Autoplay]  11.8 min cubes=528 rate=11.75/s partscur=22 seeds=0 parts=0 hexes=3 lv=[3, 0, 0, 0, 0] robots={  } hub=2 task=deliver goals=13 research= pos=(1286.0, 294.3, -1281.7) esc=6
-[clarity]  11.8 min  card: Press 2 for the seed. Then hold LMB on a greenhouse bed | Carry your bale to the scale by the bin.
-[clarity]  11.8 min  beam: bin
-[clarity]  11.8 min  prompt: E   set bale down
-[clarity]  11.9 min  card: Press 2 for the seed. Then hold LMB on a greenhouse bed
-[clarity]  11.9 min  beam: site 0 (6, 14)
-[clarity]  11.9 min  prompt: E   open the Bot Bay
-[orbit-perf] process_ms avg=37.52 max=52.51 physics_ms avg=90.63 junk=8906 (near 2089 far 6576) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":12078,"apply_us_sum":109013,"build_us_max":191781,"build_us_sum":4816273,"built":51,"chunk_tris":79546,"collide":1,"horizon_m":441.612727422322,"jobs":1,"lod0":7,"lod1":12,"lod2":0,"near":62,"pending":1,"shell_ms":204,"shell_tris":61440,"view_alt":3.01314635839822}
-[clarity]  12.3 min  prompt: E   Open the workbench
-[clarity]  12.5 min  card: Press 2 for the seed. Then hold LMB on a greenhouse bed | Carry your bale to the scale by the bin.
-[clarity]  12.5 min  beam: bin
-[clarity]  12.5 min  prompt: E   set bale down
 [DevHooks] quitting after 90.0s
 [tunes] context none
-[Autoplay] report: {"base_2_s":290.2,"campaign_min":[["first_upgrade_s",0.7],["baler_s",3.9],["first_cube_s",4.0],["first_cashin_s",4.1],["lift_1_s",4.6],["lift_2_s",4.8],["base_2_s",4.8],["glim_repair_s",4.9],["first_hex_s",5.7],["first_hexlv_1_s",5.7],["first_robot_s",6.9],["first_scoopie_s",6.9],["seed_tin_s",11.4]],"cubes":563.385753721788,"cubes_fell":0,"cubes_made":21.0,"dead_gaps_min":[],"district":"Verdance","earned_total":1981.72325372179,"fell_through":0,"first_cashin_s":296.1,"first_cube_s":291.8,"first_hex_s":312.7,"first_hexlv_1_s":313.0,"first_robot_s":413.3,"first_scoopie_s":413.3,"first_upgrade_s":290.2,"game_time_min":12.5,"game_time_s":750.6,"glim_repair_s":293.5,"goal_gaps_min":[[6.9,10.8,3.9]],"goals_done":13,"goals_total":122,"hexes_cleaned":3,"hub_level":2,"ignored_pieces":19,"junk_hexes":163810,"lift_2_s":290.2,"next_goals":["earn_3k","hex_5","seeds"],"pace_affordable_at_2nd_bale":9,"pace_cubes_at_2nd_bale":387.196333748742,"pace_upgrades_at_2nd_bale":12,"parts_bought":0,"parts_found":4.0,"perfect_cubes":18.0,"remote_shops":0,"research_done":["salvage_logic"],"research_idle_max_s":465.0,"research_idle_s":465.0,"research_starved_s":465.0,"robots":{},"seed_tin_s":683.0,"stuck_escapes":8,"stuck_robots":{},"upgrades":{"baler":1,"bot_scoopie_speed":1,"compartment_size":3,"lift_strength":2,"multi_lock":1,"scoop_speed":2,"scoop_width":2,"tread_speed":2}}
-[clarity]  12.5 min  summary: 51 card changes, 7 toasts (16 cut), 16 WREN lines, longest empty card 0 s
-WARNING: 16 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+[Autoplay] report: {"base_2_s":206.1,"campaign_min":[["first_upgrade_s",0.7],["baler_s",2.3],["first_cube_s",2.5],["first_cashin_s",2.6],["lift_1_s",3.1],["lift_2_s",3.4],["base_2_s",3.4],["glim_repair_s",3.4],["first_hex_s",5.2],["first_hexlv_1_s",5.2],["first_robot_s",5.4],["first_scoopie_s",5.4],["first_hexlv_2_s",8.4],["first_hexlv_3_s",9.5]],"cubes":685.678778656179,"cubes_fell":0,"cubes_made":30.0,"dead_gaps_min":[],"district":"Verdance","earned_total":2226.51627865618,"fell_through":0,"first_cashin_s":215.8,"first_cube_s":206.7,"first_hex_s":313.1,"first_hexlv_1_s":314.1,"first_hexlv_2_s":503.0,"first_hexlv_3_s":571.9,"first_robot_s":322.2,"first_scoopie_s":322.2,"first_upgrade_s":206.1,"game_time_min":10.1,"game_time_s":607.2,"glim_repair_s":206.1,"goal_gaps_min":[[5.2,8.8,3.6]],"goals_done":13,"goals_total":81,"hexes_cleaned":3,"hub_level":2,"ignored_pieces":1,"junk_hexes":163810,"lift_2_s":206.1,"next_goals":["earn_3k","hex_5","hex_7"],"pace_affordable_at_2nd_bale":9,"pace_cubes_at_2nd_bale":342.78787052871,"pace_upgrades_at_2nd_bale":12,"parts_bought":0,"parts_found":5.0,"perfect_cubes":27.0,"remote_shops":0,"research_done":["salvage_logic"],"research_idle_max_s":405.0,"research_idle_s":405.0,"research_starved_s":405.0,"robots":{},"stuck_escapes":0,"stuck_robots":{},"upgrades":{"baler":1,"bot_scoopie_scoop_rate":1,"bot_scoopie_speed":1,"compartment_size":3,"lift_strength":2,"multi_lock":1,"scoop_speed":2,"scoop_width":2,"tread_speed":2}}
+[clarity]  10.1 min  summary: 63 card changes, 8 toasts (17 cut), 8 WREN lines, longest empty card 0 s, 0 nudges, 0 stuck stretches
+WARNING: 15 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 5 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)

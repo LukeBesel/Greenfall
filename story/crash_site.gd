@@ -257,8 +257,8 @@ func _build_plume() -> void:
 	cyl.height = PLUME_H
 	cyl.bottom_radius = 1.0
 	cyl.top_radius = 22.0
-	cyl.radial_segments = 18
-	cyl.rings = 16
+	cyl.radial_segments = 32  # [launch] enough wall for the shader's billows to bulge it into a lumpy outline
+	cyl.rings = 96
 	cyl.cap_top = false
 	cyl.cap_bottom = false
 	var mat := ShaderMaterial.new()

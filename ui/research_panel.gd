@@ -93,7 +93,7 @@ func _ready() -> void:
 	_graph.panel = self
 	add_child(_graph)
 	EventBus.research_completed.connect(_on_completed)
-	_set_focus(Research.ids()[0] if _first_available() == "" else _first_available())
+	_set_focus(Research.shown_ids()[0] if _first_available() == "" else _first_available())
 	refresh()
 	_focus_when_ready.call_deferred()
 
@@ -118,7 +118,7 @@ func _find_scroll() -> ScrollContainer:
 func _first_available() -> String:
 	if Research.active_id() != "":
 		return Research.active_id()
-	for id: String in Research.ids():
+	for id: String in Research.shown_ids():
 		if Research.status(id) == "available":
 			return id
 	return ""
@@ -126,7 +126,7 @@ func _first_available() -> String:
 
 func focus_first() -> void:
 	var id: String = _first_available()
-	var c: ResearchNodeCard = _graph.cards.get(id if id != "" else Research.ids()[0])
+	var c: ResearchNodeCard = _graph.cards.get(id if id != "" else Research.shown_ids()[0])
 	if c and is_inside_tree():
 		c.grab_focus()
 		# Keep the header (data, active research) in view when the focused card is near the top.
@@ -269,7 +269,7 @@ class Graph extends Control:
 		var br: Array = Research.branches()
 		for i: int in br.size():
 			_branch_idx[str(br[i]["id"])] = i
-		for id: String in Research.ids():
+		for id: String in Research.shown_ids():
 			var d: Dictionary = Research.def(id)
 			_tiers = maxi(_tiers, int(d.get("tier", 0)) + 1)
 			var bi: int = int(_branch_idx.get(str(d.get("branch", "")), 0))

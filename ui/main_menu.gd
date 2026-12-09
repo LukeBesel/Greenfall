@@ -627,7 +627,7 @@ func _menu_button(text: String, cb: Callable, sub: Variant = "") -> Button:
 	b.pressed.connect(func() -> void:
 		Audio.play("click", 1.0, -4.0)
 		cb.call())
-	b.focus_entered.connect(func() -> void: Audio.play("blip", 1.6, -18.0, 0.0))
+	b.focus_entered.connect(func() -> void: Audio.play("focus", 1.6, -18.0, 0.0))
 	UITheme.juice(b, 1.03)
 	_menu_box.add_child(b)
 	return b
