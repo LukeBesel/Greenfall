@@ -89,9 +89,13 @@ func _map_cells() -> void:
 	if _load_map(path, nf, nc):
 		return
 	_map_cells_walk(nf, nc)
-	var f := FileAccess.open(path, FileAccess.WRITE)
+	var tmp: String = "%s.%d.tmp" % [path, OS.get_process_id()]  # [perf] whole file or none: checks run side by side and all read this cache (tools/check_exit.sh)
+	var f := FileAccess.open(tmp, FileAccess.WRITE)
 	if f:
 		f.store_var([nf, nc, _owner, _start, _members])
+		f.close()
+		if DirAccess.rename_absolute(tmp, path) != OK:
+			DirAccess.remove_absolute(tmp)
 
 
 func _load_map(path: String, nf: int, nc: int) -> bool:

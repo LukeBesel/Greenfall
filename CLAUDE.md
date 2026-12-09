@@ -18,7 +18,7 @@
 - The user asked that multi-agent workflows be used sparingly (≤6 agents, ask before more).
 
 ## Verification tools
-- Tests: `tools/run_tests.sh` (GUT, headless).
+- Tests: `tools/run_tests.sh` (GUT, headless, beside the `tools/check_exit.sh` steps, which run 4 at a time: about 20 minutes on 4 cores; `RUN_TESTS_SERIAL=1` for one after another). One step: `tools/check_exit.sh --only=walk_map` (`--list` names them). A new step is one function there: `job_NAME() { run NAME -- ...; }`. Never edit either script while it runs (bash reads it as it goes). docs/PERFORMANCE.md "Test time".
 - Screenshot: `DELAY=110 tools/shot.sh NAME --orbit --no-intro` (the globe takes a while to build: Low preset, 960x540; log in screenshots/NAME.log). The flat world's `--cam`, `--spawn-pos` and `--spawn-yaw` are gone; on the globe use `--orbit-spawn=x,z` and `--orbit-cam=D,P`.
 - Robot turnarounds: `tools/turnaround.sh res://player/patch_model.gd screenshots/turn_x`.
 - Autoplay pacing: `godot --headless --path . -- --fresh --autoplay --time-scale=4 --quit-after=200` (report in screenshots/autoplay_report.json).

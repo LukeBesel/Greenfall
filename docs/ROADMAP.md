@@ -2,6 +2,13 @@
 
 Start here in a new session: `docs/PROGRESS.md` (what exists, known issues, next steps), `docs/PLAN.md` (milestones + owner feature requests), `docs/DECISIONS.md` (choices and assumptions), `docs/BUILD_PROMPT.md` (the owner's full brief).
 
+
+## Track G5 perf, stage 1 (8 Dec, branch `game/perf`)
+
+- **Done:** `tools/run_tests.sh` 76 min -> 20 min with every check kept (steps side by side, GUT beside them; docs/PERFORMANCE.md "Test time"). What the art overhaul costs against main, with the five most expensive additions and a budget each (docs/PERFORMANCE.md "What the art overhaul costs", board `docs/qa/art_cost_views.jpg`).
+- **Found, not fixed (not this track's files):** E by the rocket can pet a cat that walked up (`walk_travel` failed 1 run in 3 on main for it).
+- **Next:** `hex_audit_hubs` (9 min of computing), vendor model textures that are not VRAM-compressed (decoded at every load, texture memory 1.37 GB at the start), load time and memory in rendered runs, a Low preset that stays playable, export size.
+
 ## 8 Dec 2026: full speed again (owner), helper sessions on their own machines
 
 Rules and the track list with file ownership: `docs/HELPERS.md`. The integrator session merges each track into
