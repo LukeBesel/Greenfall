@@ -70,3 +70,18 @@ that state; in play the step starts with the eight pieces just scooped in the ch
 - Not looked at: the guide at the far bases in rendered frames (the log's `cards` and `two` checks will speak there), a controller,
   the High preset, a real Mac.
 See the table: 6 (CD ray), 7 (beam look and colours), 8-10 (goal logic), 11 (far-base card and marks), 12 (bursts), 13 (title width).
+
+## 9 Dec: on the new art (branch merged with the integrator's batch 5)
+Frames: `docs/qa/guide/steps_day_newart.jpg` (day, the checklist's first and last card, steps 0, 2, 6, 8; software GL).
+- Step 1 shows one guide: beam, ring, trail. The first CD's ray no longer stands beside the workbench.
+- **Open, for A5 (the hex outline's look): at "Clean the glowing hex" nothing glows by day.** The outlined hex is a faint blue
+  tint along the pad's edge; the card says "Clear the outline" and a player cannot see one from 12 m (`step_06_hex`, also steps
+  0 to 5 and 7, which all lean on the outline). Before the art overhaul the outline was a bright cyan curtain
+  (`steps_day_before.jpg`): too loud, but visible. It needs a line that reads in daylight, in amber.
+- Open, for A5: the beam is still a thin pale line by day and violet in the file (not recoloured here: the owner's call).
+- Open, for G7: WREN's line still shows scrambled glyphs at its end in these frames ("so we can 1\>= &0$"); G7 reports it removed
+  on its branch.
+- The beam now leaves an old place inside 0.75 s (0.3 s hold, 0.2 s fade-out) to meet `tools/beam_audit.gd` (0.9 s); the nudge
+  (`Objectives.nudged`) brings the resting trail back.
+- Suite on the merge (38512e7 / 74d27a2): see the hand-off; failures left are the batch's own (codex text naming other planets,
+  the end card, the bloom finale, `walk_input` RB, `beam_audit` hub_fly_N short of the price); `walk_travel_all` not yet attributed.
