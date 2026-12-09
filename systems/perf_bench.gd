@@ -12,11 +12,15 @@ extends CanvasLayer
 ##
 ## Nothing it does is kept. Before the route the whole game state is taken as a save in memory;
 ## after it that save is put back and the world is rebuilt from it (the loading screen), so cubes,
-## junk, Lumi's place, the time of day and play time are what they were. While it runs
-## SaveManager.save_game() saves nothing (`active`). tools/check_bench.sh compares the two.
+## junk, Lumi's place, the time of day and play time are what they were. The profile (what is kept
+## across worlds) is taken and put back the same way. While it runs SaveManager.save_game() saves
+## nothing (`active`), the profile is not written and Steam gets no unlock. tools/check_bench.sh compares the two.
 ##
 ## Vsync and the frame cap are off for the route (and put back), or every fast machine reads 60.
 ## Headless and software GL run it too; their numbers mean nothing and say so on the card.
+## Shift+F9 (or --bench-late) is the same route in the heavy case: before it starts the start area
+## is cleaned and grown to its top level and a full crew is put to work (LATE_CREW), in memory
+## only; afterwards the game is put back like after the plain test.
 ##   --bench            run it once the game is up, print the report, quit (exit 1 if no frame was timed)
 ##   --bench-scale=F    route length x F (the check uses 0.25)
 ##   --bench-key        start it with a real F9 key event; --bench-control: one plain load first, then
@@ -41,9 +45,14 @@ const ROUTE: Array = [
 	["map", 8.0, Vector2(0.0, 7.0), Vector2(0.0, -1.0)],
 ]
 const HELD: Array[String] = ["move_forward", "boost", "scoop"]
+## The late-game case: rings of hexes round the pad grown to level 5, and this crew at work.
+const LATE_RINGS: int = 6
+const LATE_CREW: Array = [["scoopie", 8], ["haulbug", 6], ["drip", 4], ["seedling", 4], ["multibot", 4]]
 
 var _tree: SceneTree
 var _quit: bool = false
+var _late: bool = false
+var _late_note: String = ""
 var _scale: float = 1.0
 var _stop: bool = false
 var _sampling: bool = false
@@ -76,7 +85,7 @@ static func blocked(tree: SceneTree) -> String:
 
 
 ## F9 (or --bench): starts the test, stops a running one, closes the card.
-static func toggle(tree: SceneTree, quit_after: bool = false) -> void:
+static func toggle(tree: SceneTree, quit_after: bool = false, late: bool = false) -> void:
 	if _inst != null and is_instance_valid(_inst):
 		if _inst._card_open:
 			_inst._close()
@@ -89,6 +98,7 @@ static func toggle(tree: SceneTree, quit_after: bool = false) -> void:
 	b.process_mode = Node.PROCESS_MODE_ALWAYS
 	b._tree = tree
 	b._quit = quit_after or DevHooks.has("bench")
+	b._late = late or DevHooks.has("bench-late")
 	b._scale = clampf(DevHooks.get_f("bench-scale", 1.0), 0.05, 4.0)
 	_inst = b
 	tree.root.add_child(b)
@@ -207,7 +217,23 @@ static func fingerprint(tree: SceneTree) -> Dictionary:
 			(d as Dictionary).erase(path[path.size() - 1])
 	var w: Node = tree.current_scene
 	var patch: Node3D = w.get("patch") if w else null
-	return {"save": JSON.stringify(save, "", true), "lumi": str(patch.global_position.snappedf(0.05)) if patch else "none", "clock": clock}
+	# The world itself, not only what a save says of it: dirty cells, grown hexes, robots, junk.
+	var so: SliceOrbit = w.get("orbit") as SliceOrbit if w else null
+	var world: String = "none"
+	if so and so.globe:
+		var dirty: int = 0
+		for c: int in so.globe.grid.cells_around(so.globe.start_cell(), 8):
+			dirty += 1 if so.globe.cells.is_dirty(c) else 0
+		var hl: HexLevels = w.get("hex_levels") as HexLevels
+		var alive: int = 0
+		for a: int in so.globe.field.piece_alive:
+			alive += a
+		world = "dirty cells near home %d, hexes with a level %d, robots %d, junk pieces %d" % [dirty, hl.levels.size() if hl else -1,
+			so.crews.crew.units.size() if so.crews and so.crews.crew else -1, alive]
+	var prof: Dictionary = CradleMode.to_dict().duplicate(true)
+	prof.erase("saved_unix")
+	world += " | profile " + JSON.stringify(prof, "", true)
+	return {"save": JSON.stringify(save, "", true), "lumi": str(patch.global_position.snappedf(0.05)) if patch else "none", "clock": clock, "world": world}
 
 
 static func _walk_diff(at: String, x: Variant, y: Variant) -> void:
@@ -227,6 +253,40 @@ static func _walk_diff(at: String, x: Variant, y: Variant) -> void:
 const CLOCKS: Array = [["stats", "time_played"], ["orbit", "day_t"], ["flags", "orbit_spin"], ["flags", "time_of_day"]]
 
 
+## The heavy case, in memory only (the state was taken before): the start area clean and fully
+## grown, a full crew working round the pad.
+func _prepare_late(so: SliceOrbit) -> void:
+	var g: OrbitPlanet = so.globe
+	for n: Node in so.w.get_children():
+		if n is CellVerdure:
+			(n as CellVerdure).instant = true  # the green is there at once, not growing in during the route
+	var grown: int = LifeDev.clean_cells(so, g.grid.cells_around(g.start_cell(), LATE_RINGS), 5)
+	var crew: SphereCrew = so.crews.crew if so.crews else null
+	var around: PackedInt32Array = g.grid.cells_around(g.start_cell(), 2)
+	var k: int = 0
+	if crew:
+		for spec: Array in LATE_CREW:
+			for i: int in int(spec[1]):
+				crew.spawn(str(spec[0]), 0, around[(k + 1) % around.size()], g.start_cell(), "Bench-%d" % k)
+				k += 1
+	# So much cleaned at once sets off the game's own moments (a base levelling up, a story beat),
+	# and they hold Lumi's controls. The route waits for them to end: it measures play, not a beat.
+	var t0: int = Time.get_ticks_msec()
+	var free_since: int = -1
+	while Time.get_ticks_msec() - t0 < 90000 and not _stop:
+		await _tree.process_frame
+		var inp: Variant = (so.w.get("patch") as Node).get("input")
+		var free: bool = inp != null and bool(inp.get("enabled")) and not so.any_screen_open() and not _tree.root.disable_3d
+		if not free:
+			free_since = -1
+		elif free_since < 0:
+			free_since = Time.get_ticks_msec()
+		elif Time.get_ticks_msec() - free_since >= 3000:
+			break
+	_late_note = "%d hexes grown, %d robots" % [grown, k]
+	print("[bench] late game: %s; Lumi's controls free after %.1f s" % [_late_note, (Time.get_ticks_msec() - t0) / 1000.0])
+
+
 ## Pieces of junk taken so far (the game's own count).
 func _junk_taken() -> float:
 	var n: float = 0.0
@@ -243,13 +303,29 @@ func _take() -> Dictionary:
 
 ## Puts a taken state back and rebuilds the world from it (the loading screen).
 func _restore(snap: Dictionary) -> void:
+	# The world that goes must be gone before the old state is back: parts of it run even while the
+	# game is paused (the achievements' once-a-second look found the late game's plants and wrote
+	# them into the state that had just been put back). So: a black cover, the world freed, the
+	# state back, then the loading screen builds the new world.
+	var cur: Node = _tree.current_scene
+	var path: String = cur.scene_file_path if cur and cur.scene_file_path != "" else "res://scenes/slice.tscn"
+	var cover := ColorRect.new()
+	cover.color = Color.BLACK
+	cover.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	cover.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(cover)
+	move_child(cover, 0)
+	await _tree.process_frame
 	_tree.paused = false
+	_tree.unload_current_scene()
+	await _tree.process_frame
 	GameState.from_dict(snap)
 	Pace.sync_flags()
 	GameState.reload_in_memory = true
-	Loader.reload()
+	Loader.goto(path)
 	await _tree.process_frame
 	await Loader.wait_done()
+	cover.queue_free()
 	for k: int in 8:
 		await _tree.process_frame
 
@@ -257,8 +333,11 @@ func _restore(snap: Dictionary) -> void:
 func _run() -> void:
 	var so: SliceOrbit = _orbit()
 	var load_info: Dictionary = Loader.last_load.duplicate()
-	# 1. The state, as a save in memory; from here on nothing is written to disk.
+	# 1. The state, as a save in memory; from here on nothing is written to disk: not the save
+	# (SaveManager), not the profile (the system's progress, worlds, relics: CradleMode), not Steam.
 	active = true
+	var profile_writes: bool = CradleMode.persist
+	CradleMode.persist = false
 	var control: bool = DevHooks.has("bench-control")
 	if control:
 		# The check (tools/check_bench.sh): what the test hands back must be what loading the same
@@ -269,6 +348,10 @@ func _run() -> void:
 		so = _orbit()  # the world was rebuilt
 	var before: Dictionary = PerfBench.fingerprint(_tree)
 	var snap: Dictionary = _take()
+	var profile: Dictionary = CradleMode.profile.duplicate(true)
+	if _late:
+		_banner.text = "Speed test: setting up the late game"
+		await _prepare_late(so)
 	var vsync: int = DisplayServer.window_get_vsync_mode()
 	var max_fps: int = Engine.max_fps
 	var headless: bool = DisplayServer.get_name() == "headless"
@@ -326,7 +409,10 @@ func _run() -> void:
 				_action("open_globe", false)
 				await _wall(secs * 0.25)
 		if _orbit() == so:
-			moved += (so.w.get("patch") as Node3D).global_position.distance_to(from)
+			var d: float = (so.w.get("patch") as Node3D).global_position.distance_to(from)
+			moved += d
+			if DevHooks.has("bench-diff"):
+				print("[bench]   %s: moved %.1f m, input on %s, screen open %s" % [str(st[0]), d, str((so.w.get("patch") as Node).get("input").get("enabled")), str(so.any_screen_open())])
 	_step = ""
 	_sampling = false
 	print("[bench] route played: Lumi moved %.0f m, %d pieces of junk scooped, map opened %s" % [moved, int(_junk_taken() - junk0), str(map_seen)])
@@ -346,12 +432,17 @@ func _run() -> void:
 		await _tree.process_frame
 	if DevHooks.has("bench-fault"):  # the check's own check: keep what the route did (must FAIL)
 		snap = _take()
+	CradleMode.profile = profile.duplicate(true)
 	await _restore(snap)
+	CradleMode.profile = profile.duplicate(true)
+	CradleMode.persist = profile_writes
 	var after: Dictionary = PerfBench.fingerprint(_tree)
 	active = false
 	var same: bool = true
 	if control:
-		same = before["save"] == after["save"] and before["lumi"] == after["lumi"] and absf(float(before["clock"]) - float(after["clock"])) < 2.0
+		print("[bench] world before: %s" % before["world"])
+		print("[bench] world after:  %s" % after["world"])
+		same = before["save"] == after["save"] and before["lumi"] == after["lumi"] and before["world"] == after["world"] and absf(float(before["clock"]) - float(after["clock"])) < 2.0
 		if not same:
 			print("[bench] FAIL the state differs after the test: %s" % PerfBench._first_diff(before, after))
 		else:
@@ -359,6 +450,7 @@ func _run() -> void:
 	# 4. The numbers.
 	var rep: Dictionary = _report(ran_s, vmem, tmem, load_info, vsync, headless)
 	rep["stopped_early"] = _stop
+	rep["scene"] = ("late game: " + _late_note) if _late else "as played"
 	if control:
 		rep["state_unchanged"] = same
 	last_report = rep
@@ -383,6 +475,8 @@ func _run() -> void:
 static func _first_diff(a: Dictionary, b: Dictionary) -> String:
 	if a["lumi"] != b["lumi"]:
 		return "Lumi %s -> %s" % [a["lumi"], b["lumi"]]
+	if a.get("world") != b.get("world"):
+		return "the world: %s -> %s" % [a.get("world"), b.get("world")]
 	if DevHooks.has("bench-diff"):
 		PerfBench._walk_diff("", JSON.parse_string(a["save"]), JSON.parse_string(b["save"]))
 	var x: String = a["save"]
@@ -473,7 +567,8 @@ func _report(ran_s: float, vmem: int, tmem: int, load_info: Dictionary, vsync: i
 ## One line to paste.
 static func summary(r: Dictionary) -> String:
 	var l: Dictionary = r.get("load", {})
-	return "Greenfall speed test: %.0f fps avg, %.0f fps 1%% low, longest frame %.0f ms | %s, %s, scale %.2f, %s | %s (%s) | draw calls %d avg / %d max, video memory %d MB | load %.1f s (build %.1f s, warm-up frame %.1f s)%s" % [
+	return "Greenfall speed test%s: %.0f fps avg, %.0f fps 1%% low, longest frame %.0f ms | %s, %s, scale %.2f, %s | %s (%s) | draw calls %d avg / %d max, video memory %d MB | load %.1f s (build %.1f s, warm-up frame %.1f s)%s" % [
+		" (late game)" if str(r.get("scene", "")).begins_with("late") else "",
 		float(r.get("fps", 0.0)), float(r.get("low1_fps", 0.0)), float(r.get("longest_ms", 0.0)),
 		str(r.get("quality", "?")), str(r.get("window", "?")), float(r.get("render_scale", 1.0)), str(r.get("renderer", "?")),
 		str(r.get("gpu", "?")), str(r.get("os", "?")),
@@ -492,7 +587,7 @@ func _show_card(r: Dictionary, line: String) -> void:
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 8)
 	_card.add_child(vb)
-	vb.add_child(Inst.header("Speed test"))
+	vb.add_child(Inst.header("Speed test: late game" if _late else "Speed test"))
 	var l: Dictionary = r.get("load", {})
 	var rows: Array = [
 		["Route", "stopped early" if bool(r.get("stopped_early", false)) else "%.0f seconds" % float(r["seconds"])],
@@ -517,6 +612,8 @@ func _show_card(r: Dictionary, line: String) -> void:
 	for id: String in (r["steps"] as Dictionary):
 		parts.append("%s %.0f" % [id.replace("_", " "), float(r["steps"][id]["fps"])])
 	var notes: PackedStringArray = ["By part (frames a second):  " + ",  ".join(parts)]
+	if _late:
+		notes.append("Late game: %s (set up for the test only)." % _late_note)
 	if bool(r.get("software_or_headless", false)):
 		notes.append("No real graphics card here: these numbers mean nothing.")
 	if not bool(r.get("state_unchanged", true)):
