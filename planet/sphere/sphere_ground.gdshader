@@ -118,7 +118,8 @@ void fragment() {
 		// Our own greens over the grass texture's light and dark (the texture itself is a dry yellow).
 		float gl = dot(grass, vec3(0.3, 0.5, 0.2));
 		float lush = smoothstep(0.02, 0.3, k) * smoothstep(0.3, 0.9, verd);
-		gcol = mix(vec3(0.3, 0.4, 0.13), vec3(0.11, 0.27, 0.07), lush) * (0.35 + 1.6 * gl) * (0.8 + 0.5 * n) * tint_grass;
+		// [light] The closed sward is a mid green (0.11, 0.27, 0.07 read as a dark olive floor under lime tufts).
+		gcol = mix(vec3(0.27, 0.33, 0.12), vec3(0.15, 0.25, 0.07), lush) * (0.35 + 1.6 * gl) * (0.8 + 0.5 * n) * tint_grass;
 		// [v7look] Break the lawn up (it rendered as one flat lime carpet, which the owner has rejected
 		// before): darker clumps and sunlit dry tips at two scales, a little warmer where it is thin.
 		float clump = vnoise3(wpos * 1.9) * 0.6 + vnoise3(wpos * 5.3) * 0.4;
@@ -128,10 +129,11 @@ void fragment() {
 		clean = mix(clean, clean * vec3(0.78, 0.86, 0.7), smoothstep(-0.25, 0.0, k) * (1.0 - gcov) * 0.7);
 		// [art7] The first comers, ahead of the grass edge: moss along wandering cracks and in the damp
 		// hollows (where the mask is low, the same spots the grass reaches first). Near only.
-		float crack = 1.0 - smoothstep(0.012, 0.06, abs(vnoise3(wpos * 0.8 + 7.3) - 0.5));
+		// [light] The cracks are thin and broken (they drew as a net of dark worms across clean ground).
+		float crack = (1.0 - smoothstep(0.004, 0.022, abs(vnoise3(wpos * 0.8 + 7.3) - 0.5))) * smoothstep(0.35, 0.7, vnoise3(wpos * 0.31 + 2.0));
 		float damp = (1.0 - smoothstep(0.25, 0.5, m)) * smoothstep(0.45, 0.75, clump);
 		float pion = smoothstep(-0.6, -0.12, k) * smoothstep(0.0, 0.06, verd) * (1.0 - gcov) * near_k;
-		clean = mix(clean, vec3(0.11, 0.17, 0.06) * (0.6 + 0.9 * fine) * tint_grass, max(crack, damp) * pion * 0.85);
+		clean = mix(clean, vec3(0.17, 0.25, 0.08) * (0.6 + 0.9 * fine) * tint_grass, max(crack, damp * 0.75) * pion * 0.85);  // [light] moss green (it read as oil stains)
 		// [art7] Under the grass clumps the sward is deep and shaded, not lime: the plants of the flora
 		// kit carry the light greens. Far off, where no plants are drawn, the land that would carry
 		// bushes and trees darkens in crown-sized blots, so a restored district reads wooded from afar.

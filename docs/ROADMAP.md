@@ -35,6 +35,8 @@ State on 8 Dec, 02:30 UTC:
 - **Open with the owner:** amber (not violet) as the guide colour; the Cradle landing in the ending; screens style B; far-base
   bench / Bot Bay / robot steps required or optional (PR 25).
 
+Track A4 (light, sky, water, regrowth; branch `art/light`): state, numbers and open items in `docs/art/LIGHT.md`.
+
 ## Hand-off, 26 Nov 2026 (the owner's usage ran out; all helpers stopped)
 
 Main line `claude/kind-wright-rhxixd` (PR #1) at a15039c, CI green, published as the rolling `latest` release on 26 Nov

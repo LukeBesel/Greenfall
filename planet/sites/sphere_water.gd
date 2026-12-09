@@ -214,6 +214,13 @@ static func sky_params(sm: ShaderMaterial, cam: Camera3D) -> Dictionary:
 	var lift: float = 1.0 + 0.7 * float(gv.call("night_lift", 1.0)) - 0.5 * float(gv.call("night_dark", 0.0))
 	var zen: Color = (zn * lift).lerp(zc.lerp(zd, haze * 0.4), day)
 	var hor: Color = (hn * lift).lerp(hc.lerp(hd, haze * 0.4), day)
+	# [light] The low sun's sky, as orbit_sky.gdshader paints it: a deeper, greyer dome over a warm
+	# band. The far water mirrors that band (it stayed navy under a peach horizon).
+	var s1e: float = (gv.call("sun1_dir", Vector3.UP) as Vector3).normalized().dot(cam.global_position.normalized() if cam else Vector3.UP)
+	var low1: float = (1.0 - smoothstep(0.0, 0.35, absf(s1e))) * smoothstep(-0.2, 0.0, s1e) * day
+	zen = zen.lerp(Color(zen.r * 0.62 + 0.05, zen.g * 0.66 + 0.04, zen.b * 0.78 + 0.04), low1 * 0.75)
+	hor = hor.lerp(_c(gv.call("dusk", Color(1.0, 0.52, 0.26))).lerp(Color(1.0, 0.86, 0.7), 0.55), low1 * 0.6)
+	out["sky_low"] = low1
 	out["sky_zen"] = Vector3(zen.r, zen.g, zen.b)
 	out["sky_hor"] = Vector3(hor.r, hor.g, hor.b)
 	out["sky_day"] = day
@@ -325,6 +332,40 @@ func _process(_delta: float) -> void:
 				_new_jump(fish)
 
 
+## The shore of the lake nearest the start: [where Lumi stands `back` m from the water's edge, the
+## direction out over the water, the lake cell, its angle from the start]; [] if there is no lake.
+static func shore_spot(g: OrbitPlanet, back: float = 4.0) -> Array:
+	var from: Vector3 = g.grid.centers[g.start_cell()].normalized()
+	var best: int = -1
+	var best_land: int = -1
+	var bd: float = INF
+	for c: int in g.grid.cells_within(from, 900.0):
+		if g.cells.state[c] != 5 or g.cells.has_flag(c, SphereCells.F_SITE) or g.grid.centers[c].angle_to(from) * g.terrain.R < 60.0:
+			continue  # not the wet cells under the pad
+		var wet_n: int = 0
+		for o: int in g.grid.neighbors(c):
+			wet_n += 1 if g.cells.state[o] == 5 else 0
+		if wet_n < 4:
+			continue  # the edge of open water, not a puddle cell
+		for o2: int in g.grid.neighbors(c):
+			if g.cells.state[o2] == 5 or g.cells.has_flag(o2, SphereCells.F_SITE):
+				continue
+			var d: float = g.grid.centers[o2].angle_to(from)
+			if d < bd:
+				bd = d
+				best = c
+				best_land = o2
+	if best < 0:
+		return []
+	var wc: Vector3 = g.grid.centers[best]
+	var lc: Vector3 = g.grid.centers[best_land]
+	var up: Vector3 = lc.normalized()
+	var to_w: Vector3 = (wc - lc)
+	to_w = (to_w - up * to_w.dot(up)).normalized()
+	var at: Vector3 = g.terrain.ground((lc * g.terrain.R - to_w * back).normalized())
+	return [at, to_w, best, bd]
+
+
 ## [v4world] Dev: --lake-view[=back_m] puts Lumi on the shore of the lake nearest the start, back_m
 ## (default 4) from the water's edge, facing out over it (water look renders: owner playtest 3 #53;
 ## add --lake-view-high[=40] for a camera that many metres up, --lake-clean for cleaned lakes).
@@ -347,35 +388,15 @@ static func dev_view(so: SliceOrbit) -> void:
 			if g.cells.state[c0] == 5:
 				g.cells.set_junk(c0, 0.0)
 		g.cells.flush()
-	var best: int = -1
-	var best_land: int = -1
-	var bd: float = INF
-	for c: int in g.grid.cells_within(from, 900.0):
-		if g.cells.state[c] != 5 or g.cells.has_flag(c, SphereCells.F_SITE) or g.grid.centers[c].angle_to(from) * g.terrain.R < 60.0:
-			continue  # not the wet cells under the pad
-		var wet_n: int = 0
-		for o: int in g.grid.neighbors(c):
-			wet_n += 1 if g.cells.state[o] == 5 else 0
-		if wet_n < 4:
-			continue  # the edge of open water, not a puddle cell
-		for o2: int in g.grid.neighbors(c):
-			if g.cells.state[o2] == 5 or g.cells.has_flag(o2, SphereCells.F_SITE):
-				continue
-			var d: float = g.grid.centers[o2].angle_to(from)
-			if d < bd:
-				bd = d
-				best = c
-				best_land = o2
-	if best < 0:
+	var spot: Array = shore_spot(g, DevHooks.get_f("lake-view", 4.0))
+	if spot.is_empty():
 		print("[lake-view] no lake near the start")
 		return
-	var wc: Vector3 = g.grid.centers[best]
-	var lc: Vector3 = g.grid.centers[best_land]
-	var up: Vector3 = lc.normalized()
-	var to_w: Vector3 = (wc - lc)
-	to_w = (to_w - up * to_w.dot(up)).normalized()
-	var back: float = DevHooks.get_f("lake-view", 4.0)
-	var at: Vector3 = g.terrain.ground((lc * g.terrain.R - to_w * back).normalized())
+	var at: Vector3 = spot[0]
+	var to_w: Vector3 = spot[1]
+	var up: Vector3 = at.normalized()
+	var best: int = spot[2]
+	var bd: float = spot[3]
 	patch.place_on_sphere(at, to_w)
 	so.cam.reset_frame(to_w)
 	so.cam.snap()

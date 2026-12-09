@@ -303,7 +303,7 @@ func setup_sphere(p_env: Environment, p_sun: DirectionalLight3D, p_sky: ShaderMa
 	sky_shader.set_shader_parameter("planet_r", radius_m)
 	moon = DirectionalLight3D.new()
 	moon.name = "Moon"
-	moon.light_color = Color(0.66, 0.76, 1.0)
+	moon.light_color = Color(0.62, 0.71, 0.85)  # [light] the art direction's moon key (#9fb4d8)
 	moon.light_energy = 0.0
 	moon.shadow_enabled = true
 	moon.directional_shadow_max_distance = 50.0
@@ -455,17 +455,22 @@ func _apply_sphere() -> void:
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
 	# [art1] The fill is the sky's radiance map: blue from above, the ground's warm bounce from
 	# below (orbit_sky.gdshader paints it), a little flat colour under it. It was 40-70% flat colour.
-	env.ambient_light_energy = lerpf(0.9, 1.0, day) * (1.0 + 0.45 * lift) * (1.0 - 0.4 * nd)
+	var low_sun: float = day * (1.0 - smoothstep(0.1, 0.45, maxf(e1, 0.0)))  # dawn and dusk
+	# [light] The fill has to carry the shade by itself when the suns are low: by day the unshadowed
+	# companion stands high and lights the shadows (a third of the key), at dawn and dusk it grazes
+	# the ground and the shade fell to navy (the pad at dusk: 26 of 255). The low sky is bright
+	# then, and the eye is open: the fill doubles and warms, so shade reads as cool against the
+	# orange key instead of as a hole. At night the same: the fill, not the moon, makes it readable.
+	env.ambient_light_energy = (lerpf(1.08, 1.2, day) + 1.25 * low_sun) * (1.0 + 0.45 * lift) * (1.0 - 0.4 * nd)
 	# [v5look] By day the fill is part sky, part warm bounce off the dusty ground (the blue sky
 	# alone gave cold, hard shadows next to flat Verdance); at night the blue fill as before.
-	env.ambient_light_sky_contribution = lerpf(0.55, 0.85, day)
-	var low_sun: float = day * (1.0 - smoothstep(0.1, 0.45, maxf(e1, 0.0)))  # dawn and dusk
-	var amb_day: Color = Color(0.8, 0.86, 0.96).lerp(Color(0.97, 0.9, 0.78), haze).lerp(Color(1.0, 0.72, 0.56), low_sun * 0.5)
-	var amb := Color(0.36, 0.44, 0.62).lerp(amb_day, day)
+	env.ambient_light_sky_contribution = lerpf(0.55, 0.85, day) - 0.3 * low_sun
+	var amb_day: Color = Color(0.8, 0.86, 0.96).lerp(Color(0.97, 0.9, 0.78), haze).lerp(Color(1.0, 0.76, 0.6), low_sun * 0.8)
+	var amb := Color(0.42, 0.48, 0.62).lerp(amb_day, day)  # [light] night fill: cool grey-blue, not pure blue
 	if night_tint.a > 0.0:
 		amb = amb.lerp(Color(night_tint.r, night_tint.g, night_tint.b), night_tint.a * night * 0.5)
 	env.ambient_light_color = amb
-	env.tonemap_exposure = lerpf(1.55, 0.98, day) * (1.0 + 0.15 * lift) * (1.0 - 0.2 * nd)  # [art1] day 1.25: pale ground clipped to white
+	env.tonemap_exposure = lerpf(1.55, 0.92, day) * (1.0 + 0.15 * lift) * (1.0 - 0.2 * nd)  # [art1] day 1.25: pale ground clipped to white
 	env.tonemap_exposure *= 1.0 + 0.22 * day * (1.0 - smoothstep(0.1, 0.45, maxf(e1, 0.0)))  # the eye opens up as the sun gets low
 	# [v11film] The opening film's grade (with its dusty sky): a little darker and harder, so the
 	# white landing pad and the pale town hold their shape. It eases off with film_dust.
@@ -485,25 +490,33 @@ func _apply_sphere() -> void:
 	# sun's scatter strongest when it is low, and screen-space reflections for the wet ground.
 	if DevHooks.has("look-fx") and RenderingServer.get_current_rendering_method() == "forward_plus" and not space:
 		env.volumetric_fog_enabled = true
-		env.volumetric_fog_density = lerpf(0.0012, 0.004, haze) * fog_scale * DevHooks.get_f("look-fx", 1.0)
+		# [light] From the code review on the Mac branch (docs/art/mac/LOOKFX.md there; arithmetic, not
+		# frames: this path has still never been seen). The fog ran 260 m but the sun's shadow reaches
+		# 80-120 m, so past that it was a flat veil with no shafts: it now ends at 140 m. At haze 1 the
+		# old density left 35% of the far town at 260 m on top of the depth fog; 0.003 over 140 m leaves
+		# 66%. At night the moon's scatter and the injected ambient lifted the blacks to a blue-grey
+		# veil under an exposure of 1.5 and more: both fade with the daylight.
+		env.volumetric_fog_density = lerpf(0.0012, 0.003, haze) * fog_scale * DevHooks.get_f("look-fx", 1.0) * lerpf(0.5, 1.0, day)
 		env.volumetric_fog_albedo = Color(0.9, 0.9, 0.95).lerp(Color(1.0, 0.9, 0.78), haze)
-		env.volumetric_fog_anisotropy = 0.75
-		env.volumetric_fog_length = 260.0
+		env.volumetric_fog_anisotropy = 0.6
+		env.volumetric_fog_length = 140.0
 		env.volumetric_fog_sky_affect = 0.0
-		env.volumetric_fog_ambient_inject = 0.15
-		sun.light_volumetric_fog_energy = lerpf(0.6, 2.2, low_sun)
+		env.volumetric_fog_ambient_inject = lerpf(0.05, 0.15, day)
+		sun.light_volumetric_fog_energy = lerpf(0.6, 1.5, low_sun)
 		companion.light_volumetric_fog_energy = 0.0
-		moon.light_volumetric_fog_energy = 0.4
+		moon.light_volumetric_fog_energy = 0.15
 		env.ssr_enabled = true
 		env.ssr_max_steps = 48
-		env.ssr_fade_in = 0.15
+		env.ssr_fade_in = 0.3
 		env.ssr_fade_out = 2.0
 		env.ssr_depth_tolerance = 0.3
 	env.fog_density = lerpf(0.0005, 0.0014, haze) * fog_scale  # [v5look] a real haze in Act 1
 	env.fog_sky_affect = 0.0
 	env.adjustment_enabled = true
-	env.adjustment_saturation = lerpf(1.12, 1.24, day)
-	env.adjustment_contrast = lerpf(1.06, 1.14, day) + 0.08 * film
+	# [light] Night keeps less colour than day (the eye does): it was a saturated blue wash (0.6).
+	# Low sun: less added contrast, the long shadows already carry it.
+	env.adjustment_saturation = lerpf(0.92, 1.2, day) - 0.08 * low_sun
+	env.adjustment_contrast = lerpf(0.96, 1.12, day) - 0.07 * low_sun + 0.08 * film
 	# [v5look] Warm golden haze (flat Verdance's fog), orange toward dawn and dusk. The sky shader
 	# paints its horizon band in this same colour, so far land fades into the sky, not against it.
 	var fog_day: Color = Color(0.62, 0.75, 0.94).lerp(Color(0.9, 0.81, 0.68), haze * 0.85)
