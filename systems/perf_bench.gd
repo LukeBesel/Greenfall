@@ -17,8 +17,12 @@ extends CanvasLayer
 ##
 ## Vsync and the frame cap are off for the route (and put back), or every fast machine reads 60.
 ## Headless and software GL run it too; their numbers mean nothing and say so on the card.
-##   --bench            run it once the game is up, print the report, quit (exit 1 if the state changed)
+##   --bench            run it once the game is up, print the report, quit (exit 1 if no frame was timed)
 ##   --bench-scale=F    route length x F (the check uses 0.25)
+##   --bench-key        start it with a real F9 key event; --bench-control: one plain load first, then
+##                      compare the state after the test with it (exit 1 on a difference); --bench-diff lists
+##                      the keys; --bench-fault keeps what the route did (the check must fail);
+##                      --bench-shot=PNG (rendered) saves the card
 
 ## True from the moment the state is taken until it is back: nothing may be saved meanwhile.
 static var active: bool = false
@@ -84,7 +88,7 @@ static func toggle(tree: SceneTree, quit_after: bool = false) -> void:
 	b.layer = 118
 	b.process_mode = Node.PROCESS_MODE_ALWAYS
 	b._tree = tree
-	b._quit = quit_after
+	b._quit = quit_after or DevHooks.has("bench")
 	b._scale = clampf(DevHooks.get_f("bench-scale", 1.0), 0.05, 4.0)
 	_inst = b
 	tree.root.add_child(b)
@@ -367,11 +371,13 @@ func _run() -> void:
 		DisplayServer.clipboard_set(line)
 	print("[bench] %s" % line)
 	print("[bench] saved to %s" % ProjectSettings.globalize_path(REPORT_PATH))
-	if _quit:
-		_tree.quit(0 if same and rep["frames"] > 0 else 1)
-		return
 	_banner.text = ""
 	_show_card(rep, line)
+	if _quit:
+		for k: int in 3:
+			await _tree.process_frame
+		print("[bench] card shown: %d labels, pause menu hint: %s" % [_card.find_children("*", "Label", true, false).size(), tr("F9: speed test")])
+		_tree.quit(0 if same and rep["frames"] > 0 else 1)
 
 
 static func _first_diff(a: Dictionary, b: Dictionary) -> String:

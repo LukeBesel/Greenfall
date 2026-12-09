@@ -1606,7 +1606,7 @@ msgstr "Les améliorations demandent un établi. Retourne à la base."
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Établi réparé ! Appuie sur %s devant lui pour acheter des améliorations."
 
-#: scenes/story_preview.gd:156 ui/loading_screen.gd:170
+#: scenes/story_preview.gd:156 ui/loading_screen.gd:177
 msgid "Setting the scene"
 msgstr "Mise en place"
 
@@ -2898,6 +2898,10 @@ msgstr "E   saluer la Patrouille de nains"
 #: systems/museum.gd:448
 msgid "Every plinth is full. The Museum is complete: everything Lumi found, kept for whoever comes next."
 msgstr "Chaque socle est occupé. Le Musée est complet : tout ce que Lumi a trouvé, gardé pour ceux qui viendront après."
+
+#: systems/perf_bench.gd:379 ui/pause_menu.gd:112
+msgid "F9: speed test"
+msgstr "F9 : test de vitesse"
 
 #: systems/profile_slots.gd:48 ui/world_picker.gd:138
 msgid "Profile %d"
@@ -5400,11 +5404,11 @@ msgstr "Ramasse des déchets pour en gagner."
 msgid "Need %s. %s"
 msgstr "Il te manque encore %s. %s"
 
-#: ui/loading_screen.gd:169
+#: ui/loading_screen.gd:176
 msgid "Loading"
 msgstr "Chargement"
 
-#: ui/loading_screen.gd:171
+#: ui/loading_screen.gd:178
 msgid "Warming up"
 msgstr "Préchauffage"
 

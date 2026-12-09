@@ -1606,7 +1606,7 @@ msgstr "Las mejoras necesitan un banco de trabajo. Vuelve a la base."
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "¡Banco de trabajo arreglado! Pulsa %s en él para comprar mejoras."
 
-#: scenes/story_preview.gd:156 ui/loading_screen.gd:170
+#: scenes/story_preview.gd:156 ui/loading_screen.gd:177
 msgid "Setting the scene"
 msgstr "Preparando la escena"
 
@@ -2898,6 +2898,10 @@ msgstr "E   saludar a la Patrulla de gnomos"
 #: systems/museum.gd:448
 msgid "Every plinth is full. The Museum is complete: everything Lumi found, kept for whoever comes next."
 msgstr "Todos los pedestales están llenos. El Museo está completo: todo lo que Lumi encontró, guardado para quien venga después."
+
+#: systems/perf_bench.gd:379 ui/pause_menu.gd:112
+msgid "F9: speed test"
+msgstr "F9: prueba de velocidad"
 
 #: systems/profile_slots.gd:48 ui/world_picker.gd:138
 msgid "Profile %d"
@@ -5400,11 +5404,11 @@ msgstr "Recoge basura para ganarlos."
 msgid "Need %s. %s"
 msgstr "Te faltan %s. %s"
 
-#: ui/loading_screen.gd:169
+#: ui/loading_screen.gd:176
 msgid "Loading"
 msgstr "Cargando"
 
-#: ui/loading_screen.gd:171
+#: ui/loading_screen.gd:178
 msgid "Warming up"
 msgstr "Calentando motores"
 

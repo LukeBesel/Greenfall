@@ -171,7 +171,15 @@ func _process(delta: float) -> void:
 			_bench_t = _elapsed
 		elif _elapsed - _bench_t >= 2.0:
 			_bench_t = -3.0
-			PerfBench.toggle(get_tree(), has("bench"))
+			if has("bench-key"):  # the real key, as a player presses it (the check)
+				for down: bool in [true, false]:
+					var ev := InputEventKey.new()
+					ev.keycode = KEY_F9
+					ev.physical_keycode = KEY_F9
+					ev.pressed = down
+					Input.parse_input_event(ev)
+			else:
+				PerfBench.toggle(get_tree(), has("bench"))
 	if has("shot"):
 		var count: int = int(get_f("shots", 1.0))
 		var delay: float = get_f("shot-delay", 2.0)

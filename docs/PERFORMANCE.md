@@ -949,3 +949,35 @@ rendered and looked at; the CPU side cannot be judged on this box):
 2. Lumi's far mesh sooner on Low (16 surfaces instead of 124);
 3. street furniture and road plates on their lighter LOD from 40 m (481k triangles, no shadows);
 4. the `apply` budget and ring radii are already trimmed (`planet/orbit_quality.gd`).
+
+## The speed test: F9 (9 Dec 2026, [perf])
+
+The Mac's numbers are the gap in everything above, so the game can now take them itself.
+**F9 in play** (the pause menu shows "F9: speed test" in its corner) runs a fixed route at the
+home base at the current quality, about 70 seconds, then shows a card (`docs/qa/bench_card.jpg`):
+frames a second (average, the slowest 1%), the longest frame, draw calls, video and texture
+memory, preset, window size, render scale, renderer, graphics card, this session's load time with
+its build part and its longest shader warm-up frame, and frames a second per part of the route.
+It writes `user://perf_report.json` (on a Mac: `~/Library/Application Support/Greenfall/`) and puts
+a one-line summary on the clipboard. F9 or Esc stops the route early or closes the card.
+
+- **Route** (`systems/perf_bench.gd` `ROUTE`, played with the game's own input actions): stand 8 s,
+  walk a circle in the yard 14 s, boost down the main street 14 s, look over the lake 8 s, scoop
+  10 s, open and close the map 8 s. Vsync and the frame cap are off for the route and put back.
+- **Nothing is kept.** The whole game state is taken as a save in memory first; afterwards it is
+  put back and the world rebuilt from it behind the loading screen. While the test holds the
+  state `SaveManager.save_game()` saves nothing. The player gets the game a Continue at that
+  moment would give (so what a save does not hold, such as a running world event, is not kept).
+- **It needs** the game loaded, no screen open, no flight, and Lumi within 300 m of the home pad;
+  otherwise one line says why.
+- `--bench` runs it once the game is up, prints the summary and quits (for a CI job on a Mac, if
+  there is one). `--bench-scale=F` shortens the route, `--bench-shot=PNG` (rendered) saves the card.
+- **Check:** `tools/check_bench.sh` (job `bench` in `tools/check_exit.sh`): a new game goes
+  through one plain load, a real F9 key event starts the test, and the save and Lumi's place
+  afterwards must be those of the plain load (three clocks apart: play time, time of day, the
+  planet's spin, within 2 s); the route must have moved Lumi, scooped junk and opened the map; the
+  card, the hint and the report must be there. `tools/check_bench.sh --fault` keeps what the route
+  did and fails ("Lumi (..) -> (..)"). Headless and software GL run it; their numbers are not
+  judged and the card says they mean nothing. `tests/test_perf_bench.gd`: the arithmetic.
+- **What to ask the owner for:** press F9 once at High and once at Low at the home base, and paste
+  the two lines. The warm-up frame in the line is the load number this box cannot give.
