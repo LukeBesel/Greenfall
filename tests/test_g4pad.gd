@@ -52,3 +52,17 @@ func test_settings_first_page_names_no_mouse_on_a_pad() -> void:
 	for l: Node in page.find_children("*", "Label", true, false):
 		assert_false("Mouse" in (l as Label).text or "mouse" in (l as Label).text, "Basics row '%s' names the mouse" % (l as Label).text)
 	assert_almost_eq((sp.get("_look_slider") as HSlider).value, snappedf(SettingsPanel._look_speed(), 0.1), 0.001)
+
+
+func test_rebinding_onto_the_radio_or_garden_key_is_a_conflict() -> void:
+	var n := InputEventKey.new()
+	n.physical_keycode = KEY_N
+	assert_eq(Settings.find_conflict("jump", n), "open_radio", "N is the radio's key")
+	var h := InputEventKey.new()
+	h.physical_keycode = KEY_H
+	assert_eq(Settings.find_conflict("jump", h), "garden_mode", "H is Garden Mode's key")
+	var j := InputEventKey.new()
+	j.physical_keycode = KEY_J
+	assert_eq(Settings.find_conflict("jump", j), "", "a free key is no conflict")
+	assert_true(Settings.conflicts().is_empty(), "the shipped bindings have no conflict (%s)" % str(Settings.conflicts()))
+	assert_ne(Settings.display_name("open_radio"), "open_radio", "the conflict is named in words")

@@ -602,10 +602,18 @@ func is_rebound(action: String) -> bool:
 	return _overrides.has(action)
 
 
-## Another rebindable action that already uses an equivalent event, or "".
+## [g4] Play actions with a key of their own that is not in the rebind list (the radio's N, Garden
+## Mode's H): a key given to another action must not silently double with them (found by qa/bugs:
+## "Jump" rebound to N also opened the radio, with no conflict shown).
+const FIXED_KEYS: Array[String] = ["open_radio", "garden_mode"]
+
+## Another play action (rebindable, or one of FIXED_KEYS) that already uses an equivalent event, or "".
 func find_conflict(action: String, ev: InputEvent) -> String:
+	var others: Array[String] = []
 	for e: Array in REBINDABLE:
-		var other: String = e[0]
+		others.append(str(e[0]))
+	others.append_array(FIXED_KEYS)
+	for other: String in others:
 		if other == action or not InputMap.has_action(other):
 			continue
 		if SHARED_OK.has([action, other]) or SHARED_OK.has([other, action]):
