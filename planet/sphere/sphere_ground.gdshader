@@ -152,7 +152,9 @@ void fragment() {
 	dirt = mix(dirt, vec3(0.2, 0.18, 0.155) * tint_dirt, 0.3 * (1.0 - far_k));
 	vec3 clean = mix(tri(tex_clean, p, w), tri(tex_dirt, p * 0.7, w), 0.45) * vec3(0.27, 0.25, 0.235) * tint_clean;
 	vec3 grass = tri(tex_grass, p * 0.8, w) * vec3(0.85, 1.0, 0.8) * tint_grass;
-	float green = smoothstep(1.5, 2.5, state + (n - 0.45));
+	// [light] A planted / growing / restored cell that the regrowth drives (verd) takes its cover
+	// from there: this old full cover drew it as flat dry turf over the drifts and the soil.
+	float green = smoothstep(1.5, 2.5, state + (n - 0.45)) * (1.0 - step(0.004, verd));
 	// [v6life] Clean ground greens over time (plants/cell_verdure.gd): grass creeps in from patches
 	// (a soft low-frequency mask, finer breakup near), thin and yellow-green at its edge, with moss
 	// darkening the soil just ahead of it. The tufts and flowers are CellVerdure's.
@@ -164,16 +166,21 @@ void fragment() {
 		float m = verd_mask(wpos);
 		float k = verd * 1.5 - 0.05 - m;
 		gcov = mix(smoothstep(0.2, 0.75, verd * 1.5 - 0.05), smoothstep(-0.03, 0.09, k), near_k);
+		// [light] Drifts (CellVerdure.drift / drift_bar, the same noise): near Lumi the sward is thin
+		// between the clumps and the soil shows, less so as the land gets richer.
+		float drift = vnoise3(wpos * 0.4) * 0.6 + vnoise3(wpos * 1.3) * 0.4;
+		float dbar = mix(0.58, 0.34, smoothstep(0.34, 1.0, verd));
+		gcov *= mix(1.0, 0.25 + 0.75 * smoothstep(dbar - 0.14, dbar + 0.05, drift), near_k * (1.0 - 0.5 * smoothstep(0.86, 1.0, verd)));
 		// Our own greens over the grass texture's light and dark (the texture itself is a dry yellow).
 		float gl = dot(grass, vec3(0.3, 0.5, 0.2));
 		float lush = smoothstep(0.02, 0.3, k) * smoothstep(0.3, 0.9, verd);
 		// [light] The closed sward is a mid green (0.11, 0.27, 0.07 read as a dark olive floor under lime tufts).
-		gcol = mix(vec3(0.27, 0.33, 0.12), vec3(0.15, 0.25, 0.07), lush) * (0.35 + 1.6 * gl) * (0.8 + 0.5 * n) * tint_grass;
+		gcol = mix(vec3(0.3, 0.36, 0.14), vec3(0.2, 0.31, 0.1), lush) * (0.35 + 1.6 * gl) * (0.8 + 0.5 * n) * tint_grass;
 		// [v7look] Break the lawn up (it rendered as one flat lime carpet, which the owner has rejected
 		// before): darker clumps and sunlit dry tips at two scales, a little warmer where it is thin.
 		float clump = vnoise3(wpos * 1.9) * 0.6 + vnoise3(wpos * 5.3) * 0.4;
 		float fine = vnoise3(wpos * 13.0);
-		gcol *= mix(0.55, 1.15, clump) * mix(0.85, 1.08, fine) * 0.9;
+		gcol *= mix(0.7, 1.15, clump) * mix(0.85, 1.08, fine);  // [light] the sward in shade fell under the dusk ground number
 		gcol = mix(gcol, gcol * vec3(1.3, 1.12, 0.62), smoothstep(0.55, 0.85, clump) * (1.0 - lush * 0.3));
 		clean = mix(clean, clean * vec3(0.78, 0.86, 0.7), smoothstep(-0.25, 0.0, k) * (1.0 - gcov) * 0.7);
 		// [art7] The first comers, ahead of the grass edge: moss along wandering cracks and in the damp
