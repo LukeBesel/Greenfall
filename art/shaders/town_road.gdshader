@@ -20,10 +20,19 @@ uniform float wetness = 0.8;
 uniform vec3 film : source_color = vec3(0.15, 0.135, 0.118);  // the dust and grime over an uncleaned stretch
 uniform vec3 pos_seed = vec3(0.0);  // per town: the same street pattern does not repeat from town to town
 
+// [fx] The clean trail (art/clean_trail.gd; CleanTrail.register): 1 where junk was taken near Lumi.
+uniform sampler2D trail_tex : filter_linear, repeat_disable, hint_default_black;
+uniform vec3 trail_ax = vec3(1.0, 0.0, 0.0);
+uniform vec3 trail_az = vec3(0.0, 0.0, 1.0);
+uniform vec3 trail_dir = vec3(0.0, 1.0, 0.0);
+uniform float trail_size = 0.0;
+
 varying float v_junk;
+varying vec3 v_wpos;
 
 void vertex() {
 	int idx = int(UV2.x + 0.5);
+	v_wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	v_junk = 0.0;
 	if (UV2.x > -0.5) {
 		vec4 st = texelFetch(state_tex, ivec2(idx % state_w, idx / state_w), 0);
@@ -101,8 +110,17 @@ void fragment() {
 	float fn = vnoise(p * 0.5 + 50.0) * 0.5 + vnoise(p * 2.3) * 0.3 + tl * 0.6;
 	// patchy: dried mud lies in sheets with the surface showing between them, thicker in the gutters
 	float sheet = smoothstep(0.38, 0.62, vnoise(p * 0.21 + 90.0) * 0.6 + vnoise(p * 0.9 + 13.0) * 0.4 + gut * 0.25);
-	float dirty = smoothstep(0.08, 0.5, v_junk) * mix(0.35, 1.0, sheet) * smoothstep(0.3, 0.95, fn + v_junk * 0.3);
-	float stain = smoothstep(0.55, 0.75, vnoise(p * 0.37 + 70.0)) * smoothstep(0.05, 0.3, v_junk);
+	float lies = smoothstep(0.08, 0.5, v_junk);
+	if (trail_size > 0.0) {
+		// near Lumi the film lies where junk still lies: a sweep leaves a dark clean path
+		vec2 tuv = vec2(dot(v_wpos, trail_ax), dot(v_wpos, trail_az)) / trail_size + 0.5;
+		vec2 te = min(tuv, 1.0 - tuv);
+		float cover = smoothstep(0.0, 0.1, min(te.x, te.y)) * step(0.0, dot(v_wpos, trail_dir));
+		float swept = smoothstep(0.35, 0.6, texture(trail_tex, tuv).r + (fn - 0.7) * 0.3);
+		lies = mix(lies, step(0.004, v_junk) * (1.0 - swept), cover);
+	}
+	float dirty = lies * mix(0.35, 1.0, sheet) * smoothstep(0.3, 0.95, fn + v_junk * 0.3);
+	float stain = smoothstep(0.55, 0.75, vnoise(p * 0.37 + 70.0)) * lies;
 	dry = 1.0 - dirty * 0.85;
 	float damp = smoothstep(0.3, 0.75, pn) * wetness;
 	float puddle = smoothstep(0.72, 0.79, pn) * wetness * dry;

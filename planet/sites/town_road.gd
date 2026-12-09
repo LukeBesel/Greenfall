@@ -26,6 +26,7 @@ static func material(cells: SphereCells, state_w: int, paving: bool = false, see
 		var img := Image.create(1, 1, false, Image.FORMAT_RGBA8)
 		img.fill(Color(0, 36.0 / 255.0, 0, 0))  # one clean cell
 		m.set_shader_parameter("state_tex", ImageTexture.create_from_image(img))
+	CleanTrail.register(m)  # [fx] the sweep's trail shows on streets and pavements too
 	return m
 
 

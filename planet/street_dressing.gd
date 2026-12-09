@@ -861,12 +861,13 @@ func _crate(xf: Transform3D, col: Color) -> void:
 
 # --- Murals and billboard --------------------------------------------------------------
 
-func _mural_material(variant: float, size: Vector2, seed_: float) -> ShaderMaterial:
+func _mural_material(variant: float, size: Vector2, seed_: float, ghost: float = 0.0) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = preload("res://art/shaders/mural.gdshader")
 	m.set_shader_parameter("variant", variant)
 	m.set_shader_parameter("size", size)
 	m.set_shader_parameter("seed", seed_)
+	m.set_shader_parameter("ghost", ghost)
 	m.set_shader_parameter("wall_tex", AssetLib.tex("painted_concrete", "diff"))
 	return m
 
@@ -904,7 +905,9 @@ func _build_murals() -> void:
 				continue
 			cands.append({"n": nrm, "a": a, "b": b, "h": h, "score": mid.length() * (1.6 - score)})
 	cands.sort_custom(func(x: Dictionary, y: Dictionary) -> bool: return float(x["score"]) < float(y["score"]))
-	for i: int in mini(2, cands.size()):
+	# [a2] One ghost sign per town (art direction, review 2 X2: the flower murals go; "at most one
+	# faded, peeling ghost sign per town at saturation under 0.3"). Were two bright murals.
+	for i: int in mini(1, cands.size()):
 		var c: Dictionary = cands[i]
 		var a3: Vector2 = c["a"] + c["n"] * 0.03
 		var b3: Vector2 = c["b"] + c["n"] * 0.03
@@ -916,7 +919,7 @@ func _build_murals() -> void:
 		mi.mesh = qm
 		var n3 := Vector3(c["n"].x, 0, c["n"].y)
 		mi.transform = Transform3D(Basis(Vector3.UP.cross(n3), Vector3.UP, n3), _xz((a3 + b3) * 0.5, h2 * 0.5 + 0.02))
-		mi.material_override = _mural_material(0.0, Vector2(w, h2), float(i) * 2.3 + float(layout.seed_value % 7))
+		mi.material_override = _mural_material(0.0, Vector2(w, h2), float(i) * 2.3 + float(layout.seed_value % 7), 0.85)
 		mi.visibility_range_end = 220.0
 		mi.visibility_range_end_margin = VIS_MARGIN  # [v8bld] a mural popped on and off its wall as the camera swung round
 		_cur.add_child(mi)
@@ -967,7 +970,7 @@ func _build_billboard() -> void:
 	qm.size = Vector2(w, h)
 	mi.mesh = qm
 	mi.position = c + Vector3(0, 0, 0.0)
-	mi.material_override = _mural_material(1.0, Vector2(w, h), 5.1 + float(layout.seed_value % 5))
+	mi.material_override = _mural_material(1.0, Vector2(w, h), 5.1 + float(layout.seed_value % 5), 1.0)  # [a2] an empty board: old paper, no poster
 	mi.visibility_range_end = 260.0
 	mi.visibility_range_end_margin = VIS_MARGIN  # [v8bld]
 	_cur.add_child(mi)
@@ -978,14 +981,7 @@ func _build_billboard() -> void:
 	# start base; elsewhere the slogan is on its own paper strip along the bottom, inside the board.
 	if start_base:
 		return
-	var slogan: String = BILLBOARD_SLOGANS[(hub_index * 7 + _style.randi()) % BILLBOARD_SLOGANS.size()]
-	var strip_w: float = w * 0.72
-	var strip_h: float = 1.05
-	var sc := Vector3(x, y0 + strip_h * 0.5 + 0.35, z + 0.03)
-	_deco.box(Transform3D(Basis(), sc), Vector3(strip_w, strip_h, 0.04), Color(0.9, 0.86, 0.74, PAINT))
-	var l: Label3D = _label(slogan, Transform3D(Basis(), sc + Vector3(0, 0, 0.03)), 96, minf(0.0085, (strip_w - 0.8) / (slogan.length() * 96 * 0.62)), Color(0.16, 0.13, 0.12, 0.95))
-	l.visibility_range_end = 260.0
-	l.visibility_range_end_margin = VIS_MARGIN  # [v8bld]
+	_style.randi()  # [a2] the slogan strip is gone with the poster (X2); its draw stays so the town's other dressing lands where it did
 
 
 # --- Lines across streets: string lights, bunting, laundry ------------------------------

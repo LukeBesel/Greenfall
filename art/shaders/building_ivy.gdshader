@@ -62,7 +62,7 @@ void fragment() {
 	if (cut < 0.5) {
 		discard;
 	}
-	vec3 green = mix(vec3(0.1, 0.17, 0.055), vec3(0.3, 0.4, 0.13), lf.y);  // [a2] lighter: at 0.06 the cards read as black blotches in the game's light
+	vec3 green = mix(vec3(0.06, 0.11, 0.035), vec3(0.16, 0.235, 0.065), lf.y);  // [a2] olive, shade to mid of the art direction's living green (never lime)
 	vec3 dry = mix(vec3(0.2, 0.16, 0.07), vec3(0.4, 0.32, 0.13), lf.y);
 	float dead = smoothstep(0.45, 0.8, vnoise(p * 0.25 + 40.0)) * (1.0 - alive) + step(0.93, lf.y) * 0.6;
 	vec3 c = mix(green, dry, clamp(dead, 0.0, 1.0));
