@@ -69,7 +69,7 @@ func _ready() -> void:
 		for side: String in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:
 			mc.add_theme_constant_override(side, m))
 	_panel = PanelContainer.new()
-	_panel.add_theme_stylebox_override("panel", UITheme.box(Color(0.06, 0.065, 0.075, 0.94), Color(1, 1, 1, 0.1), 1, 14, 20))
+	_panel.add_theme_stylebox_override("panel", Inst.panel(20))
 	mc.add_child(_panel)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 12)
@@ -77,8 +77,8 @@ func _ready() -> void:
 	var header := HBoxContainer.new()
 	header.add_theme_constant_override("separation", 12)
 	vb.add_child(header)
-	header.add_child(ResearchIcons.IconView.new("book", 40, UITheme.GOLD))
-	header.add_child(UITheme.label(tr("CODEX"), 32, UITheme.GOLD))
+	header.add_child(ResearchIcons.IconView.new("book", 32, Inst.CREAM))
+	header.add_child(Inst.text(tr("CODEX"), 24, Inst.CREAM, Inst.stencil()))  # [g7] a name, not an action: cream
 	_summary = UITheme.label("", 14, UITheme.MUTED)
 	_summary.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_summary.size_flags_horizontal = Control.SIZE_EXPAND_FILL  # [vqa] wraps in long languages
@@ -104,6 +104,7 @@ func _ready() -> void:
 			else:  # [v11film] the film is shot round the pod: its ground has to be loaded
 				Subtitles.say(tr("Go back to your pod to watch it.")))
 	header.add_child(story)
+	_story_btn = story
 	var close := Button.new()
 	Settings.bind_text(close, func() -> String: return tr("Close  [%s]") % Settings.glyph("open_codex" if not Settings.last_input_pad else "ui_cancel"))  # [deck]
 	close.custom_minimum_size = Vector2(140, 44)
@@ -128,6 +129,43 @@ func _ready() -> void:
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	vb.add_child(_body)
 	_root.visible = false
+	_panel.resized.connect(_fit_header)
+	_fit_header.call_deferred()
+
+
+var _story_btn: Button
+
+
+## [g7] At the largest interface scale the six equal tabs were 86 px each and "Achievements" broke
+## inside the word ("Achieveme / nts"); the film button stood three lines tall. Each tab now gets
+## the width its own word needs, at the largest type size at which the row fits (wrapping stays
+## only as the last resort), and the film button gets its one line whenever the header has room.
+func _fit_header() -> void:
+	if _panel == null or _tab_buttons.is_empty():
+		return
+	var room: float = _panel.size.x - 40.0 - 60.0  # the panel's padding, the Q/E glyphs
+	var gaps: float = 8.0 * _tab_buttons.size()
+	var first: Button = _tab_buttons.values()[0]
+	var font: Font = first.get_theme_font("font")
+	var done: bool = false
+	for fs: int in [16, 15, 14, 13, 12]:
+		var total: float = gaps
+		for b: Button in _tab_buttons.values():
+			total += font.get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 22.0
+		if total > room and fs > 12:
+			continue
+		done = total <= room
+		for b: Button in _tab_buttons.values():
+			b.add_theme_font_size_override("font_size", fs)
+			b.autowrap_mode = TextServer.AUTOWRAP_OFF if done else TextServer.AUTOWRAP_WORD_SMART
+			b.custom_minimum_size.x = font.get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 22.0 if done else 72.0
+		break
+	if _story_btn:
+		var fs2: int = _story_btn.get_theme_font_size("font_size")
+		var want: float = font.get_string_size(_story_btn.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs2).x + 26.0
+		var fits: bool = want <= _panel.size.x - 40.0 - 640.0  # the icon, CODEX, the count on one line, Close
+		_story_btn.autowrap_mode = TextServer.AUTOWRAP_OFF if fits else TextServer.AUTOWRAP_WORD_SMART
+		_story_btn.custom_minimum_size.x = want if fits else 120.0
 
 
 func open_screen(tab: String = "") -> void:
@@ -572,14 +610,25 @@ func _build_collection() -> Control:
 # [eggs2] Lumi's collection: every collectible in the game (data/museum.json) with counts and a
 # silhouette while missing; the same list fills the Museum's plinths.
 func _build_museum_list(list: VBoxContainer) -> Control:
-	var xs: Array = Museum.exhibits()
+	# [g7] One planet for this release: an exhibit that can only be found on a planet that is not
+	# open is not listed (it was a "? ? ?" row nobody could ever fill), and the count is of what
+	# is listed.
+	var xs: Array = []
+	var filled: int = 0
+	for x0: Dictionary in Museum.exhibits():
+		var k: int = Homeward.planet_index(str(x0.get("planet", "")))
+		if k >= 0 and not Homeward.planet_open(k):
+			continue
+		xs.append(x0)
+		if Museum.is_full(x0):
+			filled += 1
 	if xs.is_empty():
 		return null
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 8)
 	list.add_child(head)
 	head.add_child(UITheme.label(tr("LUMI'S COLLECTION"), 15, COLLECT_COLOR))
-	head.add_child(UITheme.label(tr("%d / %d complete") % [Museum.filled(), xs.size()], 13, UITheme.MUTED))
+	head.add_child(UITheme.label(tr("%d / %d complete") % [filled, xs.size()], 13, UITheme.MUTED))
 	var flow := HFlowContainer.new()
 	flow.add_theme_constant_override("h_separation", 8)
 	flow.add_theme_constant_override("v_separation", 8)
@@ -794,7 +843,7 @@ func _build_stats() -> Control:
 	for t: String in Economy.junk_ids:
 		junk_rows.append([Color.html(str(Economy.junk_types[t].get("cube_color", "#888888"))).lightened(0.25), tr(str(Economy.junk_types[t].get("name", t))), _kg(Codex.junk_kg(t))])
 	junk_rows.append([UITheme.GOLD, tr("Total"), _kg(Codex.junk_kg("*"))])
-	var first: Control = _stat_card(grid, tr("Junk removed"), tr("by type"), junk_rows)
+	var first: Control = _stat_card(grid, tr("Trash removed"), tr("by type"), junk_rows)
 	_stat_card(grid, tr("Cleaning"), "", [
 		[UITheme.GOLD, tr("Hexes cleaned"), _int(st.get("hexes_cleaned", 0))],
 		[UITheme.GREEN, tr("Hexes restored"), _int(st.get("hexes_restored", 0))],
@@ -826,7 +875,7 @@ func _build_stats() -> Control:
 		[Color(0.45, 0.8, 1.0), tr("Field notes logged"), _int(st.get("data_earned", 0))],
 		[Color(0.45, 0.8, 1.0), tr("Research done"), "%d / %d" % [Research.finished_count() if not OnePlanet.on() else Research.shown_done(), Research.shown_ids().size()]],
 		[UITheme.GOLD, tr("Achievements"), "%d / %d" % [Achievements.shown_unlocked_count(), Achievements.shown_defs().size()]],
-		[UITheme.CREAM, tr("Best hub level"), str(Achievements.best_hub_level())],
+		[UITheme.CREAM, tr("Best base level"), str(Achievements.best_hub_level())],
 	])
 	return first
 
@@ -853,7 +902,7 @@ func _stat_card(parent: Control, title: String, subtitle: String, rows: Array) -
 	vb.add_child(line)
 	for r: Array in rows:
 		vb.add_child(UITheme.stat_row(r[0], str(r[1]), str(r[2])))
-	pc.focus_entered.connect(func() -> void: pc.add_theme_stylebox_override("panel", UITheme.box(Color(0.04, 0.045, 0.055, 0.85), UITheme.GOLD, 1, 12, 14)))
+	pc.focus_entered.connect(func() -> void: pc.add_theme_stylebox_override("panel", Inst.panel(14)))
 	pc.focus_exited.connect(func() -> void: pc.add_theme_stylebox_override("panel", _glass(12, 14)))
 	return pc
 

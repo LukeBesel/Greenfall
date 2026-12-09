@@ -69,7 +69,7 @@ func load_data() -> void:
 			d["tab"] = "bots"
 			d["robot"] = r["id"]
 			d["name"] = "%s: %s" % [tr(str(r["name"])), tr(str(u["name"]))]
-			d["desc"] = tr("Every %s in the fleet.") % tr(str(r["name"]))
+			d["desc"] = tr("Every %s you have.") % tr(str(r["name"]))
 			d["stat"] = "%s.%s" % [r["id"], u["stat"]]
 			d["icon"] = "speed"
 			upgrade_defs[uid] = d

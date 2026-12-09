@@ -243,6 +243,14 @@ static func _slot(v: Dictionary, slot: String) -> String:
 	return p if _parts.is_empty() or _parts.has(p) else str(SLOT_DEFAULTS[slot])
 
 
+## [a1] Shell colours on the planet stay under saturation 0.45 (docs/ART_DIRECTION.md 2; review 2,
+## A1.4: Pixel's red and Sprout's green were the most saturated things in a frame). The Locker's
+## swatch is the paint's name; what is on him is that paint after years outside. Lights are not muted.
+const SHELL_SAT_MAX: float = 0.45
+static func shell_color(c: Color) -> Color:
+	return Color.from_hsv(c.h, minf(c.s, SHELL_SAT_MAX), c.v, c.a) if c.s > SHELL_SAT_MAX else c
+
+
 static func _col(v: Dictionary, key: String) -> Color:
 	return v.get(key, COLOR_DEFAULTS[key])
 
@@ -277,6 +285,9 @@ static func _lamp(c: Color, energy: float) -> StandardMaterial3D:
 	return m
 
 
+## [a1] Parts that cast no shadow (draw budget: 64 shadow casters): everything under 8 cm, lights,
+## and flat or inner pieces whose shadow falls inside the body's own (the hatch, the visor glass).
+const NO_SHADOW: Array[String] = ["finger", "finger_tip", "icon_recycle", "acc_icon_leaf", "acc_icon_cross", "hatch", "thruster", "visor"]
 ## Instance a baked part (mesh vertices are relative to its pivot) with per-surface materials.
 ## `remap` swaps material keys for this instance (the ears' housings use the Locker's "side").
 func _part(parent: Node3D, part: String, pos: Vector3 = Vector3.ZERO, remap: Dictionary = {}) -> MeshInstance3D:
@@ -285,6 +296,8 @@ func _part(parent: Node3D, part: String, pos: Vector3 = Vector3.ZERO, remap: Dic
 	mi.mesh = _parts[part]["mesh"]
 	mi.position = pos
 	mi.layers = 1 | HERO_LAYER
+	if part in NO_SHADOW:
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	for i: int in mi.mesh.get_surface_count():
 		var src: Material = mi.mesh.surface_get_material(i)
 		var key: String = src.resource_name if src else ""
@@ -340,8 +353,8 @@ func _build() -> void:
 	_mats = {
 		# [a1] Satin, not glazed: a thin worn lacquer (0.3) over paint with a soft highlight (the
 		# concept's shell has broad dull highlights; the old 0.75 coat read as porcelain).
-		"paint": _paint((v["paint"] as Color), 3.0, cover, float(v.get("metal", 0.0)), 0.42 - float(v.get("metal", 0.0)) * 0.15, 0.3),
-		"trim": _paint((v["trim"] as Color).darkened(0.45), 7.0, cover, 0.35, 0.4),
+		"paint": _paint(shell_color(v["paint"] as Color), 3.0, cover, float(v.get("metal", 0.0)), 0.42 - float(v.get("metal", 0.0)) * 0.15, 0.3),
+		"trim": _paint(shell_color(v["trim"] as Color).darkened(0.45), 7.0, cover, 0.35, 0.4),
 		"accent": _paint(accent_c, 11.0, cover - 0.04),
 		# [hero v2] Dark joint metal (sampled #1D2024): metallic with sharp highlights.
 		"dark": _paint(_col(v, "dark"), 5.0, 0.8, 0.85, 0.26),
@@ -354,7 +367,7 @@ func _build() -> void:
 		# [hero] Rebuild: side-module ring lenses and the hatch frame (thinner, dimmer than the eyes),
 		# the raised chest plate, the fin and the claws.
 		"glow_soft": _lamp(glow, GLOW_SOFT_E),
-		"plate": _paint((v["paint"] as Color).lightened(0.05), 17.0, cover, 0.2, 0.38, 0.25),
+		"plate": _paint(shell_color(v["paint"] as Color).lightened(0.05), 17.0, cover, 0.2, 0.38, 0.25),
 		"fin": _paint(_col(v, "fin"), 19.0, 0.97, 0.9, 0.28),  # concept: dark teal-grey stalk
 		"claw": _paint(_col(v, "claw"), 23.0, 0.85, 0.3, 0.34),  # [hero v2] light worn-grey finger armour (concept)
 		"paddle": _paint(v.get("paddle", accent_c), 29.0, 0.97, 0.1, 0.3, 0.6),
@@ -370,6 +383,10 @@ func _build() -> void:
 		"thruster": _ring_mat,
 		"thruster_core": _lamp(glow.lightened(0.1), 1.35),  # the lit lower disc is the brightest thing on him (concept)
 	}
+	# [a1] The orange band and vents are painted steel that gets knocked: chipped along every edge
+	# (review 2, A1.1: "a flat untextured strip").
+	(_mats["accent"] as ShaderMaterial).set_shader_parameter("edge_wear", 1.0)
+	(_mats["accent"] as ShaderMaterial).set_shader_parameter("paint_coverage", cover - 0.1)
 	# [hero] The chest plate stays readable: lighter edge wear than the shell.
 	(_mats["plate"] as ShaderMaterial).set_shader_parameter("edge_wear", 0.25)
 	# [hero v2] The concept's paddle is clean, saturated amber: a few chips, no grime wash.
@@ -459,6 +476,7 @@ func _build() -> void:
 	_icon_color = icon_l.modulate
 	_fill_bar = _mi(_float, ProcMesh.box(Vector3(0.14, 0.006, 0.004)), Mats.lamp(glow, 2.5), Vector3(0, 0.365, -0.2165))
 	_fill_bar.scale.x = 0.01
+	_fill_bar.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	# Back hatch where bales come out (hinged at its top edge).
 	_hatch = Node3D.new()
 	_hatch.position = _pivot("hatch")
@@ -575,7 +593,7 @@ func _build_accessories(v: Dictionary) -> void:
 			"holo":
 				_holo = MeshInstance3D.new()
 				var q := QuadMesh.new()
-				q.size = Vector2(0.42, 0.3)
+				q.size = Vector2(0.56, 0.4)  # [a1] was 0.42 x 0.3: a postage stamp beside him in the Locker's view
 				_holo.mesh = q
 				_holo_mat = ShaderMaterial.new()
 				_holo_mat.shader = preload("res://art/shaders/holo_panel.gdshader")
@@ -666,8 +684,10 @@ func _update_accessories(delta: float) -> void:
 			var fwd: Vector3 = -b.z
 			var side: Vector3 = b.x
 			var mu: Vector3 = global_basis.y.normalized()  # [v6feel] his own up (world +Y only on a flat world)
-			var p: Vector3 = claw_point() + fwd * 0.14 + side * 0.12 + mu * (0.16 + sin(_t * 1.4) * 0.008)
-			var face_dir: Vector3 = (fwd * 0.55 + side * 0.85).normalized()
+			# [a1] Standing over the raised claw, facing back at his eyes and a little outward: the play
+			# camera behind him and the Locker's camera in front both see its face, never its edge.
+			var p: Vector3 = claw_point() + fwd * 0.06 + side * 0.26 + mu * (0.3 + sin(_t * 1.4) * 0.008)  # out past his shoulder: seen from behind too
+			var face_dir: Vector3 = (fwd + side * 0.22).normalized()
 			_holo.global_transform = Transform3D(Basis.looking_at(-face_dir, mu).scaled(Vector3(e, e, 1.0)), p)
 			_holo_mat.set_shader_parameter("amt", e)
 			_holo_mat.set_shader_parameter("t_now", _t)

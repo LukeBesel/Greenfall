@@ -78,6 +78,7 @@ func show_doc(doc: Dictionary) -> void:
 	is_open = true
 	_fit()  # [v6screens]
 	_root.visible = true
+	_hidden_hud = HoloFrame.hide_hud(get_tree(), layer)  # [g7] the goal card was cut by the paper's edge
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	Audio.play("whoosh", 1.4, -12.0)
@@ -86,8 +87,12 @@ func show_doc(doc: Dictionary) -> void:
 func close_doc() -> void:
 	is_open = false
 	_root.visible = false
+	HoloFrame.show_hud(_hidden_hud)
 	get_tree().paused = false
 	closed.emit()
+
+
+var _hidden_hud: Array[CanvasLayer] = []
 
 
 func _unhandled_input(event: InputEvent) -> void:

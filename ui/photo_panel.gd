@@ -30,7 +30,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	theme = UITheme.get_theme()
 	_panel = PanelContainer.new()
-	_panel.add_theme_stylebox_override("panel", UITheme.box(Color(0.045, 0.05, 0.055, 0.82), Color(1, 1, 1, 0.1), 1, 6, 0))
+	_panel.add_theme_stylebox_override("panel", Inst.panel(0))
 	_panel.anchor_left = 1.0
 	_panel.anchor_right = 1.0
 	_panel.anchor_top = 0.0
@@ -55,7 +55,7 @@ func _ready() -> void:
 	var hv := VBoxContainer.new()
 	hv.add_theme_constant_override("separation", 0)
 	head.add_child(hv)
-	hv.add_child(UITheme.label(tr("CAPTURE  ·  LM-1 LENS"), 11, Color(0.4, 0.75, 1.0)))
+	hv.add_child(UITheme.label(tr("CAPTURE  ·  LM-1 LENS"), 11, UITheme.MUTED))
 	var title := UITheme.label(tr("PHOTO MODE"), 22, Color.WHITE)
 	hv.add_child(title)
 	_scroll = ScrollContainer.new()
@@ -104,7 +104,7 @@ func _ready() -> void:
 	fv.add_child(_hint)
 	# Collapsed tab (shown instead of the panel).
 	_tab = PanelContainer.new()
-	_tab.add_theme_stylebox_override("panel", UITheme.box(Color(0.045, 0.05, 0.055, 0.75), Color(1, 1, 1, 0.1), 1, 5, 8))
+	_tab.add_theme_stylebox_override("panel", Inst.panel(8))
 	_tab.anchor_left = 1.0
 	_tab.anchor_right = 1.0
 	_tab.offset_left = -190.0
