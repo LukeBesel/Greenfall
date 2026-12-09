@@ -887,4 +887,4 @@ one, Lumi's `.glb` was still the old import and every start printed a SCRIPT ERR
 
 Test time on the merged line (9 Dec): 32 jobs now (other tracks added seven). Full run 1784 s with
 two new long jobs (`planet_music` 561 s, `walk_screens` 441 s) starting last; they are in `FIRST`
-now. Sum of job time 6030 s: about 25 minutes on four cores. A long new step belongs in `FIRST`.
+now. Sum of job time 5534 s plus GUT: about 25 minutes on four cores (not yet run in the new order). A long new step belongs in `FIRST`.
