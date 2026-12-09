@@ -193,6 +193,9 @@ func build(p_world: Node3D) -> void:
 	w.add_child(lumi_level)
 	w.set("lumi_level", lumi_level)
 	BuildBudget.lap("orbit lumilevel")
+	var rain_bed := RainBed.new()  # the sound of a shower; silent without a Rainfall node (audio/rain_bed.gd)
+	w.add_child(rain_bed)
+	rain_bed.setup(w)
 	if not (DevHooks.has("orbit-nohud") or DevHooks.has("no-hud")):
 		var hud := HUD.new()
 		hud.patch = w.get("patch")
