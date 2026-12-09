@@ -323,7 +323,7 @@ job_quit15() {
 # A new step: add `job_NAME() { run NAME -- ...; }` above; nothing else. Every job_ function runs.
 # FIRST lists the long ones (times of 8 Dec, docs/PERFORMANCE.md "Test time"): they start first, so
 # no long walk is left waiting at the end behind short steps. The rest follow in the file's order.
-FIRST="walk_travel walk_opening walk_home hex_audit_hubs walk_opening_spots clock_save walk_travel_save old_ledger sound_repeat walk_travel_back"
+FIRST="walk_travel walk_opening planet_music hex_audit_hubs walk_home walk_screens walk_opening_spots walk_travel_save clock_save old_ledger sound_repeat walk_travel_back"
 ORDER=""
 for n in $FIRST; do
 	declare -F "job_$n" >/dev/null || { echo "[check_exit] FAIL: FIRST names $n, but there is no job_$n (tools/check_exit.sh)"; exit 1; }

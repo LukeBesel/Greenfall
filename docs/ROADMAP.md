@@ -7,7 +7,9 @@ Start here in a new session: `docs/PROGRESS.md` (what exists, known issues, next
 
 - **Done:** `tools/run_tests.sh` 76 min -> 20 min with every check kept (steps side by side, GUT beside them; docs/PERFORMANCE.md "Test time"). What the art overhaul costs against main, with the five most expensive additions and a budget each (docs/PERFORMANCE.md "What the art overhaul costs", board `docs/qa/art_cost_views.jpg`).
 - **Found, not fixed (not this track's files):** E by the rocket can pet a cat that walked up (`walk_travel` failed 1 run in 3 on main for it).
-- **Next:** `hex_audit_hubs` (9 min of computing), vendor model textures that are not VRAM-compressed (decoded at every load, texture memory 1.37 GB at the start), load time and memory in rendered runs, a Low preset that stays playable, export size.
+- **Stage 2 (9 Dec):** model textures VRAM-compressed with mipmaps (texture memory at the start views 1366 -> 381 MB, model loads 3.8 -> 0.27 s); the headless load frame 5 s -> 0.18 s (it was headless only); the art guard's "lumi" view was counted under the loading screen (2139 draw calls; 1046 really); a 26-robot crew and grown regrowth measured. docs/PERFORMANCE.md, last three sections.
+- **Found, not this track's:** `walk_opening_spots` "on the lake's edge every key direction moves Lumi or is all lake (1 dead of 64)" failed 1 run in 3 on the merged line.
+- **Next:** the macOS export ships both texture formats (+700 MB before zip: owner's call on an arm64-only preset); `hex_audit_hubs` (9 min of computing in TargetReach's flood); green-town batching (`cine` group, 292 single meshes); a Low preset that stays playable; the Mac's own numbers.
 
 ## 8 Dec 2026: full speed again (owner), helper sessions on their own machines
 

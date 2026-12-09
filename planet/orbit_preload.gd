@@ -76,22 +76,32 @@ static func warm() -> void:
 		elif sid.begins_with("part:"):
 			sid = sid.substr(5).get_slice("::", 0)
 		await snapshot(sid)
-	var work := func() -> void:
-		for e: Variant in todo:
-			var id: String = str(e)
-			if id.begins_with("tex:"):
-				continue  # textures: start() asked for them; held above
-			if id.begins_with("lite:"):
-				var spec: String = id.substr(5)
-				if AssetLib.has_model(spec.get_slice("@", 0)):
-					AssetLib.model_mesh_lite(spec.get_slice("@", 0), int(spec.get_slice("@", 1)))
-			elif id.begins_with("part:"):
-				if AssetLib.has_model(id.substr(5).get_slice("::", 0)):
-					AssetLib.model_part(id.substr(5).get_slice("::", 0), id.substr(5).get_slice("::", 1))
-			elif AssetLib.has_model(id):
-				AssetLib.model_mesh(id)
+	var one := func(e: Variant) -> void:
+		var id: String = str(e)
+		if id.begins_with("tex:"):
+			return  # textures: start() asked for them; held above
+		if id.begins_with("lite:"):
+			var spec: String = id.substr(5)
+			if AssetLib.has_model(spec.get_slice("@", 0)):
+				AssetLib.model_mesh_lite(spec.get_slice("@", 0), int(spec.get_slice("@", 1)))
+		elif id.begins_with("part:"):
+			if AssetLib.has_model(id.substr(5).get_slice("::", 0)):
+				AssetLib.model_part(id.substr(5).get_slice("::", 0), id.substr(5).get_slice("::", 1))
+		elif AssetLib.has_model(id):
+			AssetLib.model_mesh(id)
 	AssetLib.tracing = false  # fetched: not blocking loads
-	await BuildBudget.run_mesh_task(work, "preload meshes")  # [v12load] on this thread when headless
+	if BuildBudget.threads_ok():
+		var work := func() -> void:
+			for e: Variant in todo:
+				one.call(e)
+		await BuildBudget.run_mesh_task(work, "preload meshes")
+	else:
+		# [perf] Headless: no worker may make meshes (v12load), and no loader thread read the files, so
+		# all of it is here on the main thread: 3-5 s. One model at a time with a yield between, or the
+		# whole list was a single frame and --load-report's "longest frame" said 5 s by construction.
+		for e: Variant in todo:
+			one.call(e)
+			await BuildBudget.check("preload mesh")
 	AssetLib.tracing = was
 
 
