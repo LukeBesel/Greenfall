@@ -126,3 +126,25 @@ func test_meadow_meshes_build() -> void:
 	for m: ArrayMesh in [Meadow._tuft_mesh(), Meadow._flower_mesh(), Meadow._sprout_mesh()]:
 		assert_eq(m.get_surface_count(), 1)
 		assert_almost_eq(m.get_aabb().end.y, 1.0, 0.25, "unit height (the shader scales it)")
+
+
+## [light] On the Compatibility renderer a MultiMesh with custom data and no instance colours hands
+## the shader COLOR = 0. meadow.gdshader reads COLOR.r for the flower heads: every meadow MultiMesh
+## that carries custom data must carry (white) colours too.
+func test_meadow_multimeshes_with_custom_data_carry_white_colours() -> void:
+	var m: Meadow = Meadow.new()
+	add_child_autofree(m)
+	var buckets: Dictionary = {Vector2i(0, 0): [[Transform3D.IDENTITY, Transform3D.IDENTITY.translated(Vector3(1, 0, 0))], [Color(0.1, 0.2, 0.3, 0.4), Color(0.5, 0.6, 0.7, 0.8)]]}
+	var mat := ShaderMaterial.new()
+	mat.shader = load("res://art/shaders/meadow.gdshader") as Shader
+	mat.set_shader_parameter("fade_end", 70.0)
+	m._emit(buckets, Meadow._flower_mesh(), mat, 1)
+	var seen: int = 0
+	for c: Node in m.get_children():
+		if not (c is MultiMeshInstance3D):
+			continue
+		var mm: MultiMesh = (c as MultiMeshInstance3D).multimesh
+		if mm.use_custom_data:
+			seen += 1
+			assert_true(mm.use_colors, c.name + ": instance colours on")  # (the headless renderer does not hand the colour itself back)
+	assert_eq(seen, 1, "the emitted meadow MultiMesh was found")

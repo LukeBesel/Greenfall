@@ -35,9 +35,9 @@ const NEAR_M: float = 3.0
 const BEAM_H: float = 70.0
 const BEAM_W: float = 1.6
 const RING_R: float = 2.4
-## [onboard2] Off-screen target: a small arrow on the screen edge, inside this thin band (px) that
-## the HUD keeps free (no text, nothing else lives there).
-const EDGE_INSET: float = 14.0
+## [onboard2] Off-screen target: an arrow on the screen edge, its centre this far (design px) inside.
+## [guide] 14 px held an 18 px arrow; the arrow is 40 px long now (ui/edge_arrow.gd) and must stay whole on screen.
+const EDGE_INSET: float = 30.0
 
 const SHADER_CODE: String = """
 shader_type spatial;
@@ -189,6 +189,11 @@ func shown_alpha() -> float:
 	return _alpha if visible else 0.0
 
 
+## [guide] True while the trail's arrows draw (the clarity log prints "beam + trail").
+func trail_shown() -> bool:
+	return shown_alpha() > 0.0 and _trail_alpha > 0.2
+
+
 ## [guide] Where the beam draws now, or null.
 func shown_pos() -> Variant:
 	return _shown if shown_alpha() > 0.0 else null
@@ -338,6 +343,7 @@ var pulses: int = 0
 
 func pulse() -> void:
 	_pulse_t = PULSE_S
+	_trail_t = TRAIL_SHOW_S  # [guide] the nudge is for a player who has not moved on: the resting trail shows the way again
 	pulses += 1
 
 
