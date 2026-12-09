@@ -418,6 +418,65 @@ static func _shore_free(pos: Vector3, dir: Vector3, probe_m: float, is_water: Ca
 	return true
 
 
+## [lake] Dev: one line per physics tick of a held key on land (the wish, the turn the shore rule
+## gave it, his speed, the step), and counts of what a held key must never meet at the water:
+## put_backs (he stepped in and was put back), flips (the slide changed sides from one tick to the
+## next), still (ticks with a free way and no step). tools/walk_opening.gd reads both.
+static var shore_trace_on: bool = false
+static var shore_trace: PackedStringArray = []
+static var shore_stats: Dictionary = {}
+
+static func shore_trace_start(on: bool) -> void:
+	shore_trace_on = on
+	shore_trace.clear()
+	shore_stats = {"ticks": 0, "put_backs": 0, "flips": 0, "no_way": 0, "still": 0, "side": 0, "path": 0.0}
+
+
+func _shore_trace_line(raw: Vector3, wish: Vector3, from: Vector3, put_back: bool) -> void:
+	var u: Vector3 = up()
+	var f: Basis = sphere_cam.get("frame") if sphere_cam and "frame" in sphere_cam else global_basis
+	var east: Vector3 = (Vector3.UP.cross(u)).normalized()
+	var north: Vector3 = u.cross(east)
+	var hv: Vector3 = sphere_motor.hv if sphere_motor else velocity
+	var step: Vector3 = global_position - from
+	step -= u * step.dot(u)
+	var turn: float = rad_to_deg(raw.signed_angle_to(wish, u)) if wish.length() > 0.001 else 0.0
+	var side: int = 0 if absf(turn) < 1.0 else (1 if turn > 0.0 else -1)
+	shore_stats["ticks"] += 1
+	shore_stats["path"] += step.length()
+	if put_back:
+		shore_stats["put_backs"] += 1
+	if wish.length() <= 0.001:
+		shore_stats["no_way"] += 1
+	elif step.length() < 1e-5:
+		shore_stats["still"] += 1
+	if side != 0 and int(shore_stats["side"]) == -side:
+		shore_stats["flips"] += 1
+	if side != 0 or wish.length() <= 0.001:
+		shore_stats["side"] = side
+	shore_trace.append("f%d t%d key %6.1f deg -> %s, x%.2f | hv %.2f m/s at %6.1f deg | step %.4f m at %6.1f deg | cam %6.1f deg%s" % [
+		Engine.get_process_frames(), Engine.get_physics_frames(),
+		rad_to_deg(atan2(raw.dot(north), raw.dot(east))),
+		"turn %+5.1f" % turn if wish.length() > 0.001 else "NO WAY   ",
+		wish.length() / maxf(raw.length(), 0.001), hv.length(), rad_to_deg(atan2(hv.dot(north), hv.dot(east))),
+		step.length(), rad_to_deg(atan2(step.dot(north), step.dot(east))),
+		rad_to_deg(atan2((-f.z).dot(north), (-f.z).dot(east))),
+		" | PUT BACK out of the water, speed zeroed" if put_back else ""])
+	if shore_trace.size() > 400:
+		shore_trace = shore_trace.slice(200)
+
+
+## [lake] After the move: `to` is in the water (the body goes where its speed `hv` takes it, not
+## where the key points). Returns [where he stands, his ground speed]. `way` is this tick's
+## shore_clamp_at answer (ZERO = no way).
+static func shore_settle(from: Vector3, to: Vector3, _hv: Vector3, u: Vector3, _way: Vector3, is_water: Callable) -> Array:
+	var rise: Vector3 = u * (to - from).dot(u)  # [v11jump] along the ground only: a hop at the shore still rises and falls
+	var pos: Vector3 = from + rise
+	if bool(is_water.call(pos)):  # a hair off the waterline after the ground-only step back: exactly where he stood
+		pos = from
+	return [pos, Vector3.ZERO]
+
+
 ## Once per save: why he stopped, and the fix.
 func _shore_hint() -> void:
 	if GameState.flags.get("shore_hint", false) or stat("hover_water") >= 1.0:
@@ -450,6 +509,8 @@ func _move(delta: float) -> void:
 	# it); already in the water (a load, a knock) he can still wade out.
 	var shore: bool = here >= 0 and not hover and not world.field.is_water(here)
 	var from: Vector3 = global_position
+	var raw: Vector3 = wish
+	var put_back: bool = false
 	if shore and wish.length() > 0.01:
 		wish = shore_clamp(wish, 0.9 + stat("move_speed") * delta * 4.0)
 	# A heavy stack slows him a touch, never much.
@@ -479,14 +540,16 @@ func _move(delta: float) -> void:
 			rotation.y = lerp_angle(rotation.y, target_yaw, clampf(TURN_RATE * delta, 0.0, 1.0))
 		move_and_slide()
 	if shore and _water_at(global_position):  # [v4bots] momentum (a boost) carried him past the probe
-		var back: Vector3 = from - global_position
-		global_position += back - up() * back.dot(up()) if sphere_motor else back  # [v11jump] along the ground only: a hop at the shore still rises and falls
-		if _water_at(global_position):  # a hair off the waterline after the ground-only step back: exactly where he stood
-			global_position = from
+		var hv0: Vector3 = sphere_motor.hv if sphere_motor else velocity
+		var r: Array = shore_settle(from, global_position, hv0, up(), wish, _water_at)
+		global_position = r[0]
 		if sphere_motor:
-			sphere_motor.hv = Vector3.ZERO
-		velocity = up() * velocity.dot(up())
+			sphere_motor.hv = r[1]
+		velocity = up() * velocity.dot(up()) + (r[1] as Vector3)
 		_shore_hint()
+		put_back = true
+	if shore_trace_on and shore and raw.length() > 0.01:
+		_shore_trace_line(raw, wish, from, put_back)
 	# Nudge cubes we bump into.
 	var bumps: Array[KinematicCollision3D] = []
 	if sphere_motor and sphere_motor.flat_slide:

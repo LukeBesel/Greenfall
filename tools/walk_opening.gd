@@ -611,6 +611,7 @@ static func _spot_test() -> void:
 						_release_all()
 						await _frames(2)
 						var p0: Vector3 = _p.global_position
+						Patch.shore_trace_start(true)
 						for a: String in along:
 							_hold_action(a, true)
 						await _secs(0.8)
@@ -628,6 +629,15 @@ static func _spot_test() -> void:
 							dead += 1
 							print("%s spot %s shore: DEAD after pressing %s into the shore, %s held 0.8 s moved %.3f m though the shore rule lets him go (clamp %.2f) at %s" % [TAG, sp, str(into), str(along), went, cl, _yard(_p.global_position).split(" =")[0]])
 							_freeze_report("the shore", _p.global_position + wish * 3.0)
+							for ln: String in Patch.shore_trace:
+								print("%s   tick %s" % [TAG, ln])
+						var st: Dictionary = Patch.shore_stats
+						if DevHooks.has("walk-opening-shore-log") and cl > 0.05 and not bumped and (went < 0.6 or int(st["put_backs"]) + int(st["flips"]) + int(st["still"]) > 0):
+							print("%s spot %s shore: note after %s, %s held 0.8 s moved %.3f m (clamp %.2f) at %s: %s" % [TAG, sp, str(into), str(along), went, cl, _yard(_p.global_position).split(" =")[0], str(st)])
+							if DevHooks.has("walk-opening-shore-ticks"):
+								for ln: String in Patch.shore_trace:
+									print("%s   tick %s" % [TAG, ln])
+						Patch.shore_trace_start(false)
 						_release_all()
 						await _frames(2)
 					_stand(at, _w.call("bench_pos"))
