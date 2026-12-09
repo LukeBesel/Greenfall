@@ -1038,38 +1038,40 @@ static func _ending(so: SliceOrbit) -> void:
 		"at home the beam stands on the signal tower")
 	if not (spot is Vector3):
 		return
-	# Far from the tower nothing starts; beside it the finale does.
+	# Far from the tower nothing starts; beside it the ending film does (story/verdance_ending.gd:
+	# the Cradle comes home). One film, its own title and credits, no end card after it.
 	var up: Vector3 = (spot as Vector3).normalized()
 	var side: Vector3 = up.cross(Vector3.UP if absf(up.y) < 0.9 else Vector3.RIGHT).normalized()
 	said.clear()
-	if not BloomFinale.playing:
+	if not VerdanceEnding.playing:
 		_stand(so, p, (spot as Vector3) + side * (HomewardDirector.HOME_R + 16.0), spot)
 		await _wait(tree, HomewardDirector.CHECK_S * 2.0 + 1.0)
-		_check(not BloomFinale.playing and not bool(GameState.flags.get("bloom_finale_seen", false)), "away from the tower (%.0f m) the finale waits" % OrbitUp.ground_dist(p.global_position, spot))
+		_check(not VerdanceEnding.playing and not VerdanceEnding.seen() and not BloomFinale.playing, "away from the tower (%.0f m) the ending waits" % OrbitUp.ground_dist(p.global_position, spot))
 		_stand(so, p, (spot as Vector3) + side * 6.0, spot)
 	for k: int in 60:
-		if BloomFinale.playing:
+		if VerdanceEnding.playing:
 			break
 		await _wait(tree, 0.5)
-	_check(BloomFinale.playing, "beside the tower the finale starts")
+	_check(VerdanceEnding.playing and not BloomFinale.playing, "beside the tower the ending film starts (and only that one)")
 	_check(not (p.input as PlayerInput).enabled, "Lumi stands still for it")
-	await _shot(tree, "4_finale")
-	Engine.time_scale = 1.0 if Engine.get_write_movie_path() != "" else 4.0  # a recording plays the finale at its own pace
+	var hud0: Variant = w.get("hud")
+	_check(hud0 is CanvasLayer and not (hud0 as CanvasLayer).visible, "the HUD is out of the picture")
+	await _shot(tree, "4_ending")
+	Engine.time_scale = 1.0 if Engine.get_write_movie_path() != "" else 4.0  # a recording plays the film at its own pace
+	var roll: CreditsRoll = null
 	for k: int in 400:
-		if not BloomFinale.playing:
+		if VerdanceEnding.seen():
 			break
 		await tree.create_timer(0.5).timeout
 	Engine.time_scale = 1.0
-	_check(not BloomFinale.playing and bool(GameState.flags.get("bloom_finale_seen", false)), "the finale plays through")
+	_check(VerdanceEnding.seen(), "the ending film plays through")
 	var fin: int = 0
-	for l: Array in BloomFinale.LINES:
-		if str(l[0]).format({"name": str(GameState.flags.get("patch_name", "Lumi"))}) in said:
+	for l: Array in VerdanceEnding.LINES:
+		if str(l[1]).format({"name": str(GameState.flags.get("patch_name", "Lumi"))}) in said or _said(str(l[1])):
 			fin += 1
-	_check(fin == BloomFinale.LINES.size(), "its %d lines were said (%d heard)" % [BloomFinale.LINES.size(), fin])
-	_check(Bloom.is_done("verdance_bloom") and CoreCharge.stored() >= 0.9999 and CoreCharge.beats_done().size() == CoreCharge.BEATS.size(), "the Bloom Core is full, its beats behind it")
+	_check(fin == VerdanceEnding.LINES.size(), "its %d lines were said (%d heard)" % [VerdanceEnding.LINES.size(), fin])
 	_check(w.get_node_or_null("CradleParked") != null, "the Cradle is parked over the base")
 	# The credits roll once; a key skips them.
-	var roll: CreditsRoll = null
 	for k: int in 40:
 		for n: Node in w.get_children():
 			if n is CreditsRoll:
@@ -1077,8 +1079,8 @@ static func _ending(so: SliceOrbit) -> void:
 		if roll:
 			break
 		await _wait(tree, 0.25)
-	_check(roll != null and tree.paused, "the credits roll")
-	_check(hd != null and not hd.tbc.is_open, "the end card waits for the credits")
+	_check(roll != null, "the credits roll")
+	_check(hd != null and not hd.tbc.is_open, "no end card over the credits")
 	if roll:
 		await _wait(tree, 1.0)
 		await _tap(tree, "ui_accept")
@@ -1087,24 +1089,20 @@ static func _ending(so: SliceOrbit) -> void:
 				break
 			await _wait(tree, 0.25)
 		_check(not is_instance_valid(roll) and not tree.paused, "a key skips them, the game runs on")
-	# The end card, once; E closes it; the game goes on.
-	var tbc: ToBeContinued = hd.tbc if hd else null
-	for k: int in 120:
-		if tbc and tbc.is_open:
+	for k: int in 40:
+		if not VerdanceEnding.playing:
 			break
-		await tree.create_timer(0.5).timeout
-	_check(tbc != null and tbc.is_open, "the end card comes")
-	var shown: String = "%s | %s" % [str(ToBeContinued.texts()["title"]), str(ToBeContinued.texts()["line"])]
-	_check(str(c["card"]["title"]) in shown and not ("continued" in shown.to_lower()) and not ("fuel" in shown), "it says: %s" % shown)
-	await _shot(tree, "5_end_card")
+		await _wait(tree, 0.25)
+	_check(not VerdanceEnding.playing, "the film gives the game back")
+	# No end card after the film; the ending is behind us, once.
+	var tbc: ToBeContinued = hd.tbc if hd else null
+	await _wait(tree, HomewardDirector.CHECK_S * 3.0 + 2.0)
 	print("%s   input %s, modal %s, paused %s" % [TAG, (p.input as PlayerInput).enabled, so.any_modal_open(), tree.paused])
-	await _wait(tree, 1.6)
-	await _tap(tree, "interact")
-	await _frames(tree, 4)
-	_check(tbc != null and not tbc.is_open and not tree.paused, "E closes the card, the game runs on")
-	_check(not os_.picker.is_open, "the key that closed the card did not also open something")
-	await _wait(tree, HomewardDirector.CHECK_S * 2.0 + 2.0)
-	_check(tbc != null and not tbc.is_open and not BloomFinale.playing and not Homeward.ending_open(), "the ending does not come twice")
+	_check(tbc != null and not tbc.is_open and not tree.paused, "no end card comes after the film")
+	_check(not VerdanceEnding.playing and not BloomFinale.playing and not Homeward.ending_open() and bool(GameState.flags.get("bloom_finale_seen", false)),
+		"the ending does not come twice (and the old finale will not play after it)")
+	var hud1: Variant = w.get("hud")
+	_check(hud1 is CanvasLayer and (hud1 as CanvasLayer).visible, "the HUD is back")
 	var nxt: String = ob.texts(ob.current())[0] if not ob.current().is_empty() else ""
 	_check(nxt != "" and str(ob.current().get("id", "")) != "ending_home" and (p.input as PlayerInput).enabled, "a next goal on the card ('%s'), Lumi can move" % nxt)
 	var after: String = " | ".join(_toasts)
