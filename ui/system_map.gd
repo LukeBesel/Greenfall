@@ -142,6 +142,10 @@ func open_map(from_planet: bool = false, p_travel: bool = false) -> void:
 		_cam.global_transform = Transform3D(Basis(), _ov_xf.origin * 1.35).looking_at(Vector3.ZERO, Vector3.UP)
 		_cam.frustum_offset = _ov_off
 		_frame(_ov_xf, _ov_off, 1.4)
+	# [g7] One planet in this release: the screen was nine tenths black space round a small
+	# Verdance. It opens on the planet itself, large, and stays there (B closes).
+	if OnePlanet.on() and not _locked:
+		_zoom_to(selected)
 	if not _locked:
 		get_tree().paused = true
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -721,7 +725,11 @@ func _info_panel() -> PanelContainer:
 		var pct_t: String = (tr("Bloom Core %d%%") if k == 0 else "%d%%") % int(floor(p * 100.0 + 0.0001))
 		row.add_child(UITheme.label(pct_t, 13, Color.WHITE))
 		b.add_child(row)
-	_arc_rows(b, k, here)  # [v7arc]
+	var one: bool = OnePlanet.on()  # [g7] nothing about the trip home or other planets on the card
+	if one:
+		_left_to_do(b)
+	else:
+		_arc_rows(b, k, here)  # [v7arc]
 	var act := Button.new()
 	act.custom_minimum_size = Vector2(0, 38)
 	_button(act)
@@ -759,6 +767,8 @@ func _info_panel() -> PanelContainer:
 	line.color = Color(HOLO, 0.25)
 	line.custom_minimum_size = Vector2(0, 1)
 	b.add_child(line)
+	if one:
+		return pc
 	_home_meter(b)  # [v7arc]
 	var foot: String = tr("System %d%% restored  ·  relics %d/%d") % [int(floor(Homeward.system_pct() * 100.0 + 0.0001)), Homeward.relics().size(), Homeward.planets().size() - 1]
 	if Homeward.picks() > 0:
@@ -766,6 +776,22 @@ func _info_panel() -> PanelContainer:
 	b.add_child(_wrap(foot, 11, UITheme.MUTED))
 	b.add_child(_wrap(tr("Left/Right planet  ·  A zoom  ·  B back"), 10, Color(HOLO, 0.55)))
 	return pc
+
+
+## [g7] What is left to do on this planet, from what the map (M) already counts: how much is
+## clean and how many bases are done. No new numbers, no new words.
+func _left_to_do(b: VBoxContainer) -> void:
+	var so: Variant = world.get("orbit") if world else null
+	var layers: Variant = (so as Object).get("layers") if so is Object else null
+	var gv: GlobeView = (layers as Object).get("survey") as GlobeView if layers is Object else null
+	if gv == null or not gv.areas_fn.is_valid():
+		return
+	var pr: Dictionary = GlobeView.progress_of(gv.areas_fn.call())
+	b.add_child(UITheme.label(tr("%d%% clean") % int(pr["pct"]), 22, Color.WHITE))
+	var bar := _bar(float(pr["frac"]), UITheme.GREEN)
+	b.add_child(bar)
+	b.add_child(_wrap(tr("%d of %d bases clean") % [int(pr["done"]), int(pr["total"])], 13, HOLO))
+	b.add_child(_wrap(tr("%s of %s hexes around the bases") % [GlobeView._num(int(pr["ok"])), GlobeView._num(int(pr["n"]))], 12, UITheme.MUTED))
 
 
 ## [v7arc] The selected planet's part in the trip home (data/story_arc.json): what it gives toward
@@ -983,7 +1009,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			return
 	if event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
-		if _zoom_planet >= 0:
+		if _zoom_planet >= 0 and not OnePlanet.on():
 			_unzoom()
 		else:
 			close_map()
