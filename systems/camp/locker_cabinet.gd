@@ -80,6 +80,7 @@ func open() -> void:
 	if _overlay != null and is_instance_valid(_overlay):
 		return
 	_overlay = LockerPanel.open_overlay(world)
+	Audio.play("click", 1.0, -6.0)  # like the Workbench and the Bot Bay (the Locker opened in silence)
 	_overlay.tree_exited.connect(func() -> void: _overlay = null)
 
 

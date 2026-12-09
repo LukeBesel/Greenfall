@@ -55,6 +55,26 @@ Measured, then tuned; table and knobs in docs/ADJUSTING.md "How he starts, stops
   top of the view); a pad walk for the camera with a real controller is G4's.
 - Not evidence about: a real Mac, Metal, 60 fps, a real trackpad or controller in the hand. Nobody has felt any of this.
 
+### Track G6 sound, stage 1 (branch `game/sound`, 8 Dec)
+Nobody can listen in the cloud box: every line here is a measurement (docs/ADJUSTING.md "The 2026-12-08 pass").
+- `origin/codex/greenfall-audio-2026-11-26`: both commits taken (radio repeat without two copies of a song, selecting the playing
+  CD keeps its place, Songs follow the Music slider, duck and jukebox hush, bin spill sound, cleaner roar, crunch and coin, far
+  planets' beds rarer and 3 dB down, planet-bed birds on the wildlife clock, the bed fades when the world exits, the campaign owns
+  the restoration). Left out: the new per-piece scoop sweep (owner items 50, 86: fewer beeps and repeats; the beep stays muted).
+  Changed: a built robot keeps the score's stinger next to the new boot chirp.
+- First 30 minutes recorded per bus (autoplay, time-scale 1): nothing clips (master peak -3.7 dBFS); repeat rules pass. Found and
+  fixed: machine sounds mostly under 80 Hz (the bin's clunk a 56-68 Hz thump), raw spikes in servo, dig, buzz and beep, a 22-33 Hz
+  flutter in the sparkle, stingers stacking seven deep.
+- The globe's robots made no sound at work: `audio/crew_sounds.gd` (scoop, press, load, tip, greet).
+- Music on the globe: every base gets the base mood (was base 1 only); the ending's mood ends after the credits (it never ended);
+  `tools/check_planet_music.sh` in check_exit. Closing the map and opening the Locker have a sound.
+- Stage 2: the opening film's hits no longer reach full scale and read on small speakers (new sound `impact`; 4 lines in
+  story/intro.gd); the beam hum varies its pitch per start; the hex-clean stinger only for hexes within 30 m of the camera.
+- Open: the film's whooshes at 0.3-0.5 pitch are sub-bass (story/intro.gd, G8); globe flights are one whoosh and one thud
+  (planet/sites/hub_hop.gd, A9: `roar` and `impact` are there to use).
+- Open: focus blips on the title follow the Sound effects slider, not Interface (ui/main_menu.gd, G7); the launch has no recorded
+  song; the owner's ears on a Mac are the only real test of all of this.
+
 ## Hand-off, 26 Nov 2026 (the owner's usage ran out; all helpers stopped)
 
 Main line `claude/kind-wright-rhxixd` (PR #1) at a15039c, CI green, published as the rolling `latest` release on 26 Nov

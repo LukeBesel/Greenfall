@@ -152,7 +152,7 @@ func _swallow(cube: JunkCube) -> void:
 	var start: Vector3 = cube.global_position
 	var end: Vector3 = mouth_world()
 	var top: Vector3 = (start + end) * 0.5 + global_basis.y.normalized() * 2.2
-	Audio.play("whoosh", 1.2, -8.0)
+	Audio.play_machine("whoosh", self, 1.2, -8.0)
 	var tw := create_tween()
 	tw.tween_method(func(t: float) -> void:
 		var a: Vector3 = start.lerp(top, t)
@@ -175,12 +175,12 @@ func _cash(cube: JunkCube) -> void:
 	if bare:
 		GameState.inc_stat("outpost_bales")  # [outposts]
 	EventBus.cube_cashed.emit(v, mouth_world())
-	Audio.play_scale("coin", mini(_combo - 1, 8), -4.0)
+	Audio.play_machine("coin", self, Audio.scale_pitch(mini(_combo - 1, 8)), -4.0, 0.0)
 	var col: Color = Color(1.0, 0.75, 0.35) if cube.info.get("perfect", false) else Color(0.9, 0.92, 0.88)
 	var du: Vector3 = global_basis.y.normalized()  # [v6feel] the pad's up (world +Y only on the flat world)
 	Vfx.float_text(mouth_world() + du * 0.3, "+" + Settings.fmt(v), col, 0.5, 0.8)
 	Vfx.burst("dust", mouth_world() - du * 0.3, Color(0.6, 0.55, 0.5, 0.5), 0.8)
-	Audio.play("clunk", 0.8, -4.0)
+	Audio.play_machine("clunk", self, 0.8, -4.0)
 	_needle_t = 1.0
 	if _ram:  # [camp] the compactor presses each bale
 		var tw := create_tween()
@@ -202,7 +202,7 @@ func _on_bin_changed(l: int) -> void:
 	_build_body(l)
 	Vfx.burst("dust", mouth_world(), Color(0.7, 0.65, 0.6, 0.6), 1.4)
 	Vfx.burst("sparkle", mouth_world() + Vector3(0, 0.4, 0), Color(1.0, 0.85, 0.5), 0.8)
-	Audio.play("clunk", 0.7, -2.0)
+	Audio.play_machine("clunk", self, 0.7, -2.0)
 	_chute.scale = Vector3(1, 0.05, 1)
 	create_tween().tween_property(_chute, "scale", Vector3.ONE, 0.7).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 

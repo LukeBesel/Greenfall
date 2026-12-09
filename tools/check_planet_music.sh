@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+# Planet music on the real globe (audio/music_hooks.gd --music-watch prints a [music] line
+# whenever the planet, its score, the mood, the restoration or the ambience bed changes):
+#   1. Verdance: its own score, no planet bed (its ambience is the wildlife and the life bed).
+#   2. The globe as Ochre (--orbit-planet=ochre): Ochre's score and Ochre's bed with its loops.
+#   3. The ending (--homecoming): the homecoming mood for the whole film, the finale and the
+#      credits, then the planet's own music again (it used to stay on the ending's tune).
+#   tools/check_planet_music.sh      about 4 minutes headless
+# Logs: screenshots/check_planet_music_*.log. Exit 1 on a failure, a script error or a crash.
+# Nobody can listen here: this checks what the game asks the score to play, not how it sounds.
+cd "$(dirname "$0")/.."
+mkdir -p screenshots
+fail=0
+
+play() {  # name, then the run's arguments
+	local name="$1"; shift
+	log="screenshots/check_planet_music_${name}.log"
+	timeout -k 30 "${CHECK_EXIT_TIMEOUT:-1800}" ${GODOT_WRAPPER:-godot} --headless --path . -- --fresh --orbit --no-intro --music-watch --save-dir=check_pm_${name}_$$ "$@" >"$log" 2>&1
+	local code=$?
+	if [ "$code" -ne 0 ] || grep -aq "SCRIPT ERROR" "$log"; then
+		echo "[planet-music] FAIL $name: exit $code or a script error (see $log)"
+		grep -a -m5 -A2 "SCRIPT ERROR" "$log"
+		fail=1
+	fi
+}
+
+want() {  # what it shows, pattern
+	if grep -aqE "$2" "$log"; then
+		echo "[planet-music] PASS $1"
+	else
+		echo "[planet-music] FAIL $1 (no line matches: $2)"
+		grep -a "^\[music\]" "$log" | tail -n 6
+		fail=1
+	fi
+}
+
+never() {  # what it shows, pattern
+	if grep -aqE "$2" "$log"; then
+		echo "[planet-music] FAIL $1"
+		grep -aE -m3 "$2" "$log"
+		fail=1
+	else
+		echo "[planet-music] PASS $1"
+	fi
+}
+
+play verdance --quit-after=60
+want "Verdance plays Verdance's score" "^\[music\].*planet=verdance theme=verdance mood=(base|explore|night)"
+never "Verdance has no planet bed of its own" "^\[music\].*planet=verdance.* loops=[a-z]"
+
+play ochre --orbit-planet=ochre --quit-after=60
+want "the globe as Ochre plays Ochre's score" "^\[music\].*planet=ochre theme=ochre"
+want "and Ochre's bed: warm wind and heat buzz" "^\[music\].*bed=ochre loops=.*heat_buzz.*wind_warm"
+never "nothing of Verdance's score on Ochre" "^\[music\].*planet=ochre theme=verdance"
+
+play ending --homecoming=3 --time-scale=4 --quit-after=420
+want "the ending plays the homecoming mood" "^\[music\].*mood=homecoming"
+want "the credits end" "^\[finale\] credits done"
+if awk '/^\[finale\] credits done/{done=1} done && /^\[music\]/{last=$0} END{exit !(done && last ~ /mood=(base|explore|night)/)}' "$log"; then
+	echo "[planet-music] PASS after the credits the planet's own music is back"
+else
+	echo "[planet-music] FAIL after the credits the mood is still the ending's"
+	grep -a "^\[music\]" "$log" | tail -n 4
+	fail=1
+fi
+
+if [ "$fail" -ne 0 ]; then
+	echo "[planet-music] FAIL"
+	exit 1
+fi
+echo "[planet-music] PASS"

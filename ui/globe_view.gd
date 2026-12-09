@@ -529,6 +529,7 @@ func close_view() -> void:
 	is_open = false
 	_root.visible = false
 	_set_handheld(false)
+	Audio.play("whoosh", 1.1, -12.0)  # the hologram folds away (opening had a sound, closing had none)
 	EventBus.ui_modal_changed.emit(false)
 	closed.emit()
 

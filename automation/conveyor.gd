@@ -108,8 +108,8 @@ func build_in() -> void:
 	var tw2 := create_tween()
 	tw2.tween_interval(1.25)
 	tw2.tween_callback(func() -> void:
-		Audio.play("clunk", 0.9, -4.0)
-		Audio.play("servo", 0.7, -8.0)
+		Audio.play_machine("clunk", self, 0.9, -4.0)
+		Audio.play_machine("servo", self, 0.7, -8.0)
 		Vfx.burst("dust", hopper_pos() + Vector3(0, 0.2, 0), Color(0.7, 0.65, 0.6, 0.6), 1.5))
 
 
@@ -272,7 +272,7 @@ func _deliver(line: Line, c: JunkCube) -> bool:
 	var dir: Vector3 = line.dir_at(line.total)
 	if stations:
 		stations.release_cube(c, c.global_position + _gd(dir) * 0.15, _gd(dir * speed() + Vector3(0, -0.3, 0)))  # [orbD]
-	Audio.play("thud", 1.1, -12.0)
+	Audio.play_machine("thud", self, 1.1, -12.0)
 	return true
 
 
@@ -329,8 +329,8 @@ func _turn_and_push(cube: JunkCube, line: Line) -> void:
 			cube.global_position = _g(start.lerp(top, t).lerp(top.lerp(center, t), t))
 		, 0.0, 1.0, 0.25)
 	tw.tween_callback(func() -> void:
-		Audio.play("clunk", 1.1, -9.0)
-		Audio.play("servo", 0.9, -12.0))
+		Audio.play_machine("clunk", self, 1.1, -9.0)
+		Audio.play_machine("servo", self, 0.9, -12.0))
 	var yaw0: float = _turntable.rotation.y
 	var target: float = yaw0 + wrapf(yaw - yaw0, -PI, PI)
 	tw.tween_method(func(a: float) -> void:

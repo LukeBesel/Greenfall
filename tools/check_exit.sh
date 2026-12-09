@@ -266,6 +266,17 @@ job_walk_treasures() {
 	run walk_treasures -- --fresh --orbit --no-intro --walk-treasures --save-dir=check_exit_treasures_$$
 }
 
+job_planet_music() {
+	# Planet music on the real globe: Verdance, the globe as Ochre, and the ending's mood handed back after the credits.
+	if tools/check_planet_music.sh >screenshots/check_exit_planet_music.log 2>&1; then
+		echo "[check_exit] PASS planet_music"
+	else
+		echo "[check_exit] FAIL planet_music: see screenshots/check_exit_planet_music.log"
+		grep FAIL screenshots/check_exit_planet_music.log | head -8
+		fail=1
+	fi
+}
+
 job_quit15() {
 	run quit15 -- --fresh --quit-after=15
 }

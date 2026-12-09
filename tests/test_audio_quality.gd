@@ -104,6 +104,60 @@ func test_score_air_bed_is_not_rumble() -> void:
 	assert_lt(_sub80(air["pcm"]), 0.3, "the score's air bed is not mostly sub-bass")
 
 
+func test_work_cues_have_headroom_and_little_sub_bass() -> void:
+	for sound: String in ["bin_spill", "robot_start", "crunch", "roar", "impact"]:
+		var takes: Array = Audio.streams_of(sound)
+		assert_gte(takes.size(), 3, "%s varies between plays" % sound)
+		for stream: AudioStreamWAV in takes:
+			var pcm: PackedFloat32Array = _pcm_of(stream)
+			assert_lt(_peak_dc(pcm).x, 0.75, "%s leaves headroom for other sources" % sound)
+			assert_lt(_sub80(pcm), 0.25, "%s still reads on small speakers" % sound)
+
+
+## A 30-minute recording of the real mix failed the sub-80 Hz rule in a third of its 10 s
+## stretches: the bin's clunk (99% under 80 Hz, played at 0.6-0.8 of its pitch) was a 56-68 Hz
+## thump at -17 dBFS that a laptop cannot play, and the bale's thunk, the press's hydraulic and
+## groan and the detector's dig were mostly under 80 Hz too. Every one-shot now carries its
+## weight where small speakers can play it.
+func test_no_action_sound_is_mostly_under_80_hz() -> void:
+	var worst: String = ""
+	var worst_share: float = 0.0
+	var n: int = 0
+	for sound: String in Audio._sounds:
+		for stream: Variant in Audio.streams_of(sound):
+			if not (stream is AudioStreamWAV):
+				continue
+			var share: float = _sub80(_pcm_of(stream))
+			n += 1
+			if share > worst_share:
+				worst_share = share
+				worst = sound
+			if share >= 0.3:
+				fail_test("%s: %.0f%% of it is under 80 Hz" % [sound, share * 100.0])
+	assert_gt(n, 100, "the built-in sounds were measured (%d takes)" % n)
+	assert_lt(worst_share, 0.3, "the deepest sound (%s) still reads on small speakers" % worst)
+
+
+## Raw single-sample steps are crackle. The arm's servo was a hard sawtooth (40-150 steps a
+## second, on every scooped piece), the detector's dig set a new level on every sample, the beep
+## jumped where its note changed.
+func test_work_sounds_have_no_raw_spikes() -> void:
+	for sound: String in ["servo", "dig", "beep", "clunk", "thunk", "hydraulic", "crunch", "bin_spill", "robot_start"]:
+		for stream: AudioStreamWAV in Audio.streams_of(sound):
+			assert_lt(_spikes_per_s(_pcm_of(stream)), 10.0, "%s has no crackle" % sound)
+
+
+## Seven upgrades bought in a row played seven stingers on top of each other.
+func test_one_stinger_of_a_kind_at_a_time() -> void:
+	Audio._sting_last.clear()
+	assert_true(Audio._sting_ok("upgrade", 100.0))
+	assert_false(Audio._sting_ok("upgrade", 100.1), "the same stinger a moment later is dropped")
+	assert_true(Audio._sting_ok("hex_clean", 100.1), "another stinger may play")
+	assert_true(Audio._sting_ok("upgrade", 100.0 + SoundCfg.sting_gap("upgrade") + 0.01), "and the same one again after its gap")
+	assert_gte(SoundCfg.sting_gap("upgrade"), 0.5)
+	Audio._sting_last.clear()
+
+
 ## The envelope's strongest 15-45 Hz component, relative to its mean (a steady chop's depth).
 static func _chop_depth(b: PackedFloat32Array) -> float:
 	var hop: int = int(RATE / 400.0)

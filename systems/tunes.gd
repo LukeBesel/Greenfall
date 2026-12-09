@@ -384,7 +384,7 @@ static func grant(id: String, quiet: bool = false) -> bool:
 	print("[tunes] CD found: %s" % id)
 	if not quiet:
 		EventBus.toast.emit(toast_text(id), "info" if Once.take("toast_first_cd") else "reward")  # [v4calm] the first CD only
-		Audio.play("sparkle", 1.1, -6.0)
+		Audio.play("find_rare", 1.0, -6.0)  # [finds] a CD found in the rubble (CdFinds.take); the first CD is quiet here
 	return true
 
 
@@ -576,7 +576,6 @@ static func find_first_cd() -> bool:
 	var d: Node = director()
 	if d:
 		d.call("play_now", id)
-	Audio.play("sparkle", 1.1, -8.0)
 	return true
 
 

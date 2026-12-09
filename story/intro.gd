@@ -1402,7 +1402,7 @@ func _cue_engine_hit() -> void:
 	st.shake = 0.0
 	_ark_state(1)
 	_trauma = 0.9
-	_snd("thud", 0.42, 1.0)
+	_snd("impact", 1.0, -2.0, "thud")  # [sound] made for the film's hits: reads on small speakers, stays under full scale
 	_snd("crunch", 0.55, -3.0)
 	_snd("groan", 0.6, -4.0)
 	_snd("siren", 1.0, -10.0)
@@ -1461,7 +1461,7 @@ func _cue_dome_hit() -> void:
 	st.shake = 0.0
 	_ark_state(1)
 	_trauma = 1.0
-	_snd("thud", 0.4, 2.0)
+	_snd("impact", 0.95, -1.0, "thud")
 	_snd("crunch", 0.5, -2.0)
 	_snd("roar", 1.3, -8.0)  # the air going out
 
@@ -1915,8 +1915,8 @@ func _land(with_fx: bool) -> void:
 	if DevHooks.has("intro"):
 		print("[intro] crash at %.2fs: pod swap and effects in %.1f ms" % [_t, (Time.get_ticks_usec() - t0) / 1000.0])
 	_tunes_land()  # [tunes]
-	_snd("thud", 0.5, 4.0)
-	_snd("crunch", 0.6, 0.0)
+	_snd("impact", 1.0, -1.0, "thud")
+	_snd("crunch", 0.6, -3.0)  # [sound] with the impact, the whoosh and the last roar the bus reached full scale
 	_trauma = 1.15
 
 
