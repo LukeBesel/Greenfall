@@ -21,8 +21,10 @@ const NEAR_R: float = 52.0           # facades farther than this from the hub ge
 const FLOOR_H: float = 3.0
 const BAY: float = 3.0
 
-const AWNING: Array[Color] = [Color(0.04, 0.48, 0.47), Color(0.88, 0.36, 0.28), Color(0.86, 0.6, 0.12),
-	Color(0.14, 0.28, 0.66), Color(0.68, 0.12, 0.13), Color(0.13, 0.43, 0.28)]
+# [a2] Faded cloth and enamel, on the art direction's palette (docs/ART_DIRECTION.md 2 and 9.1): were
+# six saturated colours, the loudest things in every town view.
+const AWNING: Array[Color] = [Color(0.27, 0.4, 0.36), Color(0.5, 0.25, 0.18), Color(0.58, 0.46, 0.2),
+	Color(0.2, 0.26, 0.38), Color(0.42, 0.15, 0.13), Color(0.26, 0.34, 0.2)]
 ## Vertex-colour alpha selects the material class in deco.gdshader.
 const FABRIC: float = 1.0
 const STEEL: float = 0.5
@@ -34,10 +36,10 @@ const PLASTIC: Array[Color] = [Color(0.86, 0.12, 0.1), Color(0.1, 0.35, 0.85), C
 const BULB_COLORS: Array[Color] = [Color(1.0, 0.2, 0.18), Color(0.2, 1.0, 0.35), Color(0.25, 0.45, 1.0),
 	Color(1.0, 0.85, 0.2), Color(1.0, 0.3, 0.8), Color(0.2, 0.9, 1.0)]
 const WARM := Color(1.0, 0.72, 0.36)
-const PENNANT: Array[Color] = [Color(0.95, 0.2, 0.2), Color(0.98, 0.78, 0.1), Color(0.1, 0.6, 0.85),
-	Color(0.2, 0.7, 0.35), Color(0.95, 0.5, 0.7), Color(0.98, 0.98, 0.95), Color(0.2, 0.3, 0.85), Color(1.0, 0.5, 0.1)]
-const LAUNDRY: Array[Color] = [Color(0.95, 0.95, 0.92), Color(0.55, 0.75, 0.95), Color(0.9, 0.25, 0.25),
-	Color(0.98, 0.8, 0.25), Color(0.3, 0.35, 0.6), Color(0.95, 0.6, 0.7), Color(0.4, 0.7, 0.45), Color(0.98, 0.98, 0.98)]
+const PENNANT: Array[Color] = [Color(0.52, 0.24, 0.2), Color(0.62, 0.5, 0.24), Color(0.3, 0.38, 0.46),
+	Color(0.72, 0.67, 0.56), Color(0.52, 0.24, 0.2), Color(0.72, 0.67, 0.56), Color(0.3, 0.38, 0.46), Color(0.62, 0.5, 0.24)]
+const LAUNDRY: Array[Color] = [Color(0.74, 0.72, 0.66), Color(0.42, 0.5, 0.58), Color(0.52, 0.24, 0.2),
+	Color(0.62, 0.52, 0.3), Color(0.25, 0.28, 0.38), Color(0.6, 0.46, 0.44), Color(0.36, 0.44, 0.32), Color(0.7, 0.69, 0.66)]
 const SHOP_NAMES: Array[String] = ["HARDWARE", "BAKERY", "TAILOR", "PHARMACY", "BOOKS", "BICYCLES",
 	"RADIO & TV", "GROCER", "FISH MARKET", "LOCKSMITH", "SHOE REPAIR", "PAWN"]
 const NEON: Array = [["NOODLES", Color(1.0, 0.45, 0.2)], ["OPEN", Color(1.0, 0.15, 0.25)], ["LAUNDRY", Color(0.2, 0.85, 1.0)],
@@ -859,12 +861,13 @@ func _crate(xf: Transform3D, col: Color) -> void:
 
 # --- Murals and billboard --------------------------------------------------------------
 
-func _mural_material(variant: float, size: Vector2, seed_: float) -> ShaderMaterial:
+func _mural_material(variant: float, size: Vector2, seed_: float, ghost: float = 0.0) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = preload("res://art/shaders/mural.gdshader")
 	m.set_shader_parameter("variant", variant)
 	m.set_shader_parameter("size", size)
 	m.set_shader_parameter("seed", seed_)
+	m.set_shader_parameter("ghost", ghost)
 	m.set_shader_parameter("wall_tex", AssetLib.tex("painted_concrete", "diff"))
 	return m
 
@@ -902,7 +905,9 @@ func _build_murals() -> void:
 				continue
 			cands.append({"n": nrm, "a": a, "b": b, "h": h, "score": mid.length() * (1.6 - score)})
 	cands.sort_custom(func(x: Dictionary, y: Dictionary) -> bool: return float(x["score"]) < float(y["score"]))
-	for i: int in mini(2, cands.size()):
+	# [a2] One ghost sign per town (art direction, review 2 X2: the flower murals go; "at most one
+	# faded, peeling ghost sign per town at saturation under 0.3"). Were two bright murals.
+	for i: int in mini(1, cands.size()):
 		var c: Dictionary = cands[i]
 		var a3: Vector2 = c["a"] + c["n"] * 0.03
 		var b3: Vector2 = c["b"] + c["n"] * 0.03
@@ -914,7 +919,7 @@ func _build_murals() -> void:
 		mi.mesh = qm
 		var n3 := Vector3(c["n"].x, 0, c["n"].y)
 		mi.transform = Transform3D(Basis(Vector3.UP.cross(n3), Vector3.UP, n3), _xz((a3 + b3) * 0.5, h2 * 0.5 + 0.02))
-		mi.material_override = _mural_material(0.0, Vector2(w, h2), float(i) * 2.3 + float(layout.seed_value % 7))
+		mi.material_override = _mural_material(0.0, Vector2(w, h2), float(i) * 2.3 + float(layout.seed_value % 7), 0.85)
 		mi.visibility_range_end = 220.0
 		mi.visibility_range_end_margin = VIS_MARGIN  # [v8bld] a mural popped on and off its wall as the camera swung round
 		_cur.add_child(mi)
@@ -965,7 +970,7 @@ func _build_billboard() -> void:
 	qm.size = Vector2(w, h)
 	mi.mesh = qm
 	mi.position = c + Vector3(0, 0, 0.0)
-	mi.material_override = _mural_material(1.0, Vector2(w, h), 5.1 + float(layout.seed_value % 5))
+	mi.material_override = _mural_material(1.0, Vector2(w, h), 5.1 + float(layout.seed_value % 5), 1.0)  # [a2] an empty board: old paper, no poster
 	mi.visibility_range_end = 260.0
 	mi.visibility_range_end_margin = VIS_MARGIN  # [v8bld]
 	_cur.add_child(mi)
@@ -976,14 +981,7 @@ func _build_billboard() -> void:
 	# start base; elsewhere the slogan is on its own paper strip along the bottom, inside the board.
 	if start_base:
 		return
-	var slogan: String = BILLBOARD_SLOGANS[(hub_index * 7 + _style.randi()) % BILLBOARD_SLOGANS.size()]
-	var strip_w: float = w * 0.72
-	var strip_h: float = 1.05
-	var sc := Vector3(x, y0 + strip_h * 0.5 + 0.35, z + 0.03)
-	_deco.box(Transform3D(Basis(), sc), Vector3(strip_w, strip_h, 0.04), Color(0.9, 0.86, 0.74, PAINT))
-	var l: Label3D = _label(slogan, Transform3D(Basis(), sc + Vector3(0, 0, 0.03)), 96, minf(0.0085, (strip_w - 0.8) / (slogan.length() * 96 * 0.62)), Color(0.16, 0.13, 0.12, 0.95))
-	l.visibility_range_end = 260.0
-	l.visibility_range_end_margin = VIS_MARGIN  # [v8bld]
+	_style.randi()  # [a2] the slogan strip is gone with the poster (X2); its draw stays so the town's other dressing lands where it did
 
 
 # --- Lines across streets: string lights, bunting, laundry ------------------------------

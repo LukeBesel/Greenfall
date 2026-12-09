@@ -199,6 +199,12 @@ Open (G11):
 - Bot Bay screen: building is one clear step (rendered: pick a robot, price, one button, "Need N more parts"). Upgrading is not:
   it sits behind separate TIERS and FLEET tabs, and five robots show only LOCKED. Next: a robot's upgrades on its own row.
 - `planet/sites/hub_purpose.gd:181` still says "while you were away" (travel track's file).
+### Track A2 art-town (branch `art/town`), stage 1, 8 Dec
+What looked cheap and where each point stands: `docs/art/TOWN_LOOK.md`; boards `docs/art/town_stage1_streets.jpg`,
+`docs/art/town_stage1_clean.jpg`. Done: streets and pavements as one dark damp surface that shows the clean-up
+(`planet/sites/town_road.gd`, `art/shaders/town_road.gdshader`), darker ground and shallow puddles, the litter art on by default
+in drifts, mipmaps on the town kit and junk textures (the facade sparkle), ivy cards on, murals / bunting / awnings faded to the
+art direction's palette. Next: junk heaps and clusters, kit plastics, forecourts, mural design, ivy shape, skyline, far shore.
 
 ## Hand-off, 26 Nov 2026 (the owner's usage ran out; all helpers stopped)
 
