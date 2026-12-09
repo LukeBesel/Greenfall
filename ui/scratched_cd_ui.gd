@@ -143,7 +143,7 @@ static func ask_text(id: String) -> String:
 
 
 static func hint_text(id: String) -> String:
-	return TranslationServer.translate("Find the intact CD on %s to keep it.") % Tunes.planet_name(Tunes.home(id))
+	return TranslationServer.translate("Find the intact CD on %s to keep it.") % Tunes.planet_name(Tunes.where_found(id))
 
 
 ## The pickup choice. The game waits while it is open.

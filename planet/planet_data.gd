@@ -296,6 +296,18 @@ func set_junk(i: int, remaining: float) -> void:
 	junk[i] = clampf(remaining, 0.0, 1.0)
 
 
+## A clean cell's green stage (PLANTED, GROWING, RESTORED), set by the garden. A cell this survey
+## data still held as junk (cleaned by a path that never came through mark_clean) is counted now,
+## as recount() counts it after a load: the planet's clean share is the same before and after a save.
+func set_green(i: int, st: int) -> void:
+	if state[i] == State.WATER or st < State.PLANTED or st > State.RESTORED:
+		return
+	if state[i] == State.JUNK:
+		junk[i] = 0.0
+		_done += 1
+	state[i] = st
+
+
 func mark_clean(i: int) -> void:
 	if state[i] == State.JUNK:
 		state[i] = State.CLEAN

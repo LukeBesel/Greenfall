@@ -271,7 +271,7 @@ func _launch_step(dt: float) -> void:
 		elif _dust:
 			_dust.emitting = true
 		_shake = 0.6
-		_flash(Color(0.8, 0.95, 1.0), 0.25)
+		_flash(Color(1.0, 0.95, 0.86), 0.18)
 		Audio.play("thud", 0.5, 0.0)
 		Audio.play("whoosh", 0.5, -2.0)
 		_roar_next = _ig
@@ -331,7 +331,7 @@ func _launch_step(dt: float) -> void:
 		_once("warp", _lo + 2.8, func() -> void:
 			Audio.play("charge", 2.0, 0.0, 0.0)
 			Audio.play("sparkle", 0.6, 0.0)
-			_flash(Color(0.75, 0.95, 1.0), 0.9))
+			_flash(Color(1.0, 0.96, 0.9), 0.9))
 	_launch_camera(t, dt)
 	if t >= _end:
 		_start_flight()
@@ -835,7 +835,7 @@ func _build_fx() -> void:
 	dm.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 	dm.fixed_size = true
 	dm.albedo_texture = soft
-	dm.albedo_color = Color(0.8, 0.97, 1.0, 0.0)
+	dm.albedo_color = Color(1.0, 0.93, 0.8, 0.0)
 	_dot.material_override = dm
 	_dot.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_dot.position = Vector3(0, 1.0, -3.6)

@@ -5,13 +5,13 @@ extends CanvasLayer
 ## Pad: LB / RB switch tabs, the d-pad moves focus, A presses, left / right moves the album's
 ## before/after slider, B (or Esc) closes.
 
-const TABS: Array[String] = ["radio", "album", "nursery", "weekly"]
-const TAB_NAMES: Dictionary = {"radio": "CD Player", "album": "Album", "nursery": "Nursery", "weekly": "Seed of the Week"}  # l10n
+const TABS: Array[String] = ["treasures", "radio", "album", "nursery", "weekly"]
+const TAB_NAMES: Dictionary = {"treasures": "Treasures", "radio": "CD Player", "album": "Album", "nursery": "Nursery", "weekly": "Seed of the Week"}  # l10n
 const VIEW_SIZE := Vector2(560, 315)
 
 var world: Node
 var is_open: bool = false
-var tab: String = "radio"
+var tab: String = "treasures"
 var _root: Control
 var _tab_btns: Dictionary = {}
 var _body: HBoxContainer
@@ -30,6 +30,8 @@ var _confirm: String = ""
 ## when data/weekly.json "enabled" is true (it does not work on the round world yet).
 static func tab_open(t: String) -> bool:
 	match t:
+		"treasures":  # [treasures] from the first find (the one in the open at Landing Yard says where it is kept)
+			return not Treasures.found_ids().is_empty()
 		"radio":
 			return YardBuilds.built("radio")
 		"album":
@@ -153,6 +155,7 @@ func _rebuild() -> void:
 	_slider = null
 	_first = null
 	match tab:
+		"treasures": TreasureShelf.build(self, _body, func(b: Control) -> void: _first = b, _rebuild)
 		"radio": _build_radio()
 		"album": _build_album()
 		"nursery": _build_nursery()

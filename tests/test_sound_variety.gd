@@ -75,6 +75,19 @@ func test_one_species_never_calls_twice_within_its_gap() -> void:
 	assert_true(Fauna.bird_call_ok(0.0, "song"), "another species may call")
 
 
+func test_planet_ambience_birds_share_the_wildlife_clock() -> void:
+	var ambience: Node = Audio._ambience
+	FaunaSounds.ensure()
+	assert_true(Fauna.bird_call_ok(0.0, "song"))
+	var next: int = ambience._next_shot
+	ambience._fire("gull", -20.0, 1.0)
+	assert_eq(ambience._next_shot, next, "a planet-bed gull waits after a wildlife call")
+	Fauna._call_next_s = -1.0
+	ambience._fire("gull", -20.0, 1.0)
+	assert_ne(ambience._next_shot, next, "the gull plays when the clock is clear")
+	assert_false(Fauna.bird_call_ok(0.0, "chirp"), "the gull also reserves the shared gap")
+
+
 func test_bird_calls_capped_per_minute() -> void:
 	var cap: int = int(Fauna.wild_cfg().get("calls_per_min", 3))
 	var n: int = 0
@@ -95,3 +108,19 @@ func test_frogs_share_a_clock_and_timers_have_jitter() -> void:
 	assert_gte(Fauna.sound_gap("frog", 0.0, 0.0), 6.0, "frogs croak in turns, not all at once")
 	assert_gt(Fauna.sound_gap("frog", 0.0, 1.0), Fauna.sound_gap("frog", 0.0, 0.0), "a random gap, not a metronome")
 	assert_gt(Fauna.sound_gap("call", 0.0, 1.0), Fauna.sound_gap("call", 0.0, 0.0))
+
+
+## Late in a game the scoop beam's hum starts about ten times a minute. One take at one pitch is
+## the very same drone every time (tools/check_audio.py --repeat failed it on minutes 30-73).
+func test_the_beam_hum_starts_at_a_slightly_different_pitch_each_time() -> void:
+	assert_gte(SoundCfg.pitch_spread("beam_hum"), 0.06, "the least spread the repeat rule asks of a busy sound")
+	var seen: Dictionary = {}
+	for i: int in 12:
+		Audio.loop("beam_hum", 0.5)
+		var p: AudioStreamPlayer = Audio._loop_players["beam_hum"]
+		assert_between(p.pitch_scale, 0.93, 1.07, "a small change, the same hum")
+		seen[snappedf(p.pitch_scale, 0.001)] = true
+		Audio.loop("beam_hum", 0.5)
+		assert_true(seen.has(snappedf(p.pitch_scale, 0.001)), "steady while it plays")
+		Audio.loop("beam_hum", 0.0)
+	assert_gt(seen.size(), 6, "not the same pitch every time (%d different of 12)" % seen.size())

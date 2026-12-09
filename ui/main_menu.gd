@@ -47,7 +47,7 @@ func _ready() -> void:
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if SaveManager.has_save() and not DevHooks.has("menu-nosave"):  # [v7look] dev: the title as on a first launch
-		_save = SaveManager.read_dict(SaveManager.slot_path())
+		_save = SaveManager.read_save(SaveManager.slot_path())
 	if DevHooks.has("menu-long-save"):  # [v8ui] the longest Continue line (ui audit, title shots)
 		_save = long_save()
 	Tunes.setup_title(_save)  # [tunes] a random song (the synth score if there are no files)
@@ -411,7 +411,6 @@ func _build_ui() -> void:
 	buttons.append(_menu_button(tr("Settings"), _open_settings))
 	# [v1menu] No Credits button (owner, 2026-11-08); the panel stays for --menu=credits.
 	buttons.append(_menu_button(tr("Quit"), func() -> void: get_tree().quit()))
-	_all_buttons = buttons
 	_chain_focus(buttons)
 	var spacer2 := Control.new()
 	spacer2.custom_minimum_size = Vector2(0, 26)
@@ -521,46 +520,8 @@ func _fit_title() -> void:
 		if c is Button:
 			var tall: bool = bool((c as Button).get_meta("tall", false))
 			(c as Button).custom_minimum_size.y = (76.0 if tall else 56.0) if not compact else (62.0 if tall else 44.0)
-	_fit_rows(h, tiny)
 	_fit_subs()
 	_fit_song()
-
-
-## [g7] With three played profiles at the largest interface scale on a 720p screen the list was
-## taller than the screen even at the small sizes: SETTINGS and QUIT fell off the bottom, out of
-## reach of the mouse. The other profiles and NEW PROFILE are all on the Profiles page too, so
-## they step back (last first) until the list fits; CONTINUE, PROFILES, SETTINGS and QUIT stay.
-var _all_buttons: Array[Button] = []
-
-
-func _fit_rows(h: float, tiny: bool) -> void:
-	var extra: Array[Button] = []
-	for n: int in _profile_btns:
-		var b: Button = _profile_btns[n]
-		if is_instance_valid(b) and b != _continue and b != _play:
-			extra.append(b)
-	if _new_profile != null:
-		extra.append(_new_profile)
-	for b: Button in extra:
-		b.visible = true
-	var head: float = (22.0 if tiny else 36.0) + (72.0 if tiny else 90.0) + 3.0 + 12.0 + 6.0 + 16.0
-	var changed: bool = false
-	while not extra.is_empty() and head + _menu_box.get_combined_minimum_size().y > h:
-		var b: Button = extra.pop_back()
-		if b.has_focus() and _first_btn:
-			_first_btn.grab_focus()
-		b.visible = false
-		changed = true
-	var shown: Array[Button] = []
-	for b: Button in _all_buttons:
-		if is_instance_valid(b) and b.visible:
-			shown.append(b)
-	if changed or shown.size() != _all_buttons.size() or _rows_shown != shown.size():
-		_rows_shown = shown.size()
-		_chain_focus(shown)
-
-
-var _rows_shown: int = -1
 
 
 ## [v8ui] Owner item 76: the Continue line ("Verdance · 51m · 1.75K cubes · 8 Nov 19:30") ran out of
@@ -666,7 +627,7 @@ func _menu_button(text: String, cb: Callable, sub: Variant = "") -> Button:
 	b.pressed.connect(func() -> void:
 		Audio.play("click", 1.0, -4.0)
 		cb.call())
-	b.focus_entered.connect(func() -> void: Audio.play("blip", 1.6, -18.0, 0.0))
+	b.focus_entered.connect(func() -> void: Audio.play("focus", 1.6, -18.0, 0.0))
 	UITheme.juice(b, 1.03)
 	_menu_box.add_child(b)
 	return b
@@ -765,14 +726,21 @@ func _go(fade: bool) -> void:
 	if _leaving:
 		return
 	_leaving = true
-	SaveManager.enabled = not (DevHooks.has("fresh") or DevHooks.has("nosave"))
 	if fade and _fade:
 		_fade.mouse_filter = Control.MOUSE_FILTER_STOP
 		var tw: Tween = create_tween().set_trans(Tween.TRANS_SINE)
 		tw.tween_property(_fade, "color:a", 1.0, 0.45)
-		tw.tween_callback(func() -> void: Loader.goto(GAME_SCENE))  # [intro2] loading screen
+		tw.tween_callback(_load_game)  # [intro2] loading screen
 	else:
-		Loader.goto(GAME_SCENE)
+		_load_game()
+
+
+## Saving goes back on only as the loading screen takes over (SaveManager refuses to save behind
+## it): during the fade the save is not loaded yet, and a focus loss then (a click on another
+## window) wrote the title's blank state over the player's slot.
+func _load_game() -> void:
+	SaveManager.enabled = not (DevHooks.has("fresh") or DevHooks.has("nosave"))
+	Loader.goto(GAME_SCENE)
 
 
 ## [worlds2] Save profiles: pick a profile (and then a world), start over in one, rename or delete.
@@ -832,7 +800,7 @@ func _build_credits() -> void:
 	_ui.add_child(_credits)
 	var pc := PanelContainer.new()
 	pc.custom_minimum_size = Vector2(720, 0)
-	pc.add_theme_stylebox_override("panel", Inst.panel(22))
+	pc.add_theme_stylebox_override("panel", UITheme.box(Color(0.06, 0.065, 0.07, 0.88), UITheme.RUST, 1, 6, 22))
 	_credits.add_child(pc)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 12)

@@ -40,6 +40,7 @@ static func box(bg: Color, border: Color = Color(0, 0, 0, 0), border_w: int = 0,
 
 
 static func get_theme() -> Theme:
+	UIFeel.ensure()  # [focus] one focus ring, tooltip and menu stick feel for every screen
 	if _theme:
 		return _theme
 	var t := Theme.new()
@@ -52,23 +53,31 @@ static func get_theme() -> Theme:
 	t.set_constant("shadow_offset_x", "Label", 0)
 	t.set_constant("shadow_offset_y", "Label", 1)
 	t.set_constant("outline_size", "Label", 0)
-	# [g7] Panels and plain buttons of every screen come from the one look (ui/inst.gd).
+	# [g7] Panels of every screen come from the one look (ui/inst.gd); button states and the
+	# focus ring are the HUD track's ([focus] below).
 	t.set_stylebox("panel", "PanelContainer", Inst.panel(12))
 	t.set_stylebox("panel", "Panel", Inst.panel(12))
-	var probe := Button.new()
-	Inst.secondary(probe)
-	for st: String in ["normal", "hover", "pressed", "focus", "disabled"]:
-		t.set_stylebox(st, "Button", probe.get_theme_stylebox(st))
-	probe.free()
+	# [focus] One set of button states: a quiet brighten on hover, amber when pressed, clearly dim
+	# when disabled. The focus is drawn by the FocusRing (ui/focus_ring.gd) once a control has it.
+	t.set_stylebox("normal", "Button", box(TEAL, RUST, 1, 2, 8))
+	t.set_stylebox("hover", "Button", box(BTN_HOVER, Color(1, 1, 1, 0.26), 1, 2, 8))
+	t.set_stylebox("pressed", "Button", box(BTN_PRESSED, Color(GOLD, 0.65), 1, 2, 8))
+	t.set_stylebox("hover_pressed", "Button", box(BTN_PRESSED, Color(GOLD, 0.8), 1, 2, 8))
+	t.set_stylebox("disabled", "Button", box(BTN_DISABLED, Color(1, 1, 1, 0.05), 1, 2, 8))
 	t.set_color("font_color", "Button", CREAM)
-	t.set_color("font_disabled_color", "Button", Color(0.45, 0.46, 0.46))
-	t.set_color("font_hover_color", "Button", CREAM)
+	t.set_color("font_focus_color", "Button", CREAM)
+	t.set_color("font_disabled_color", "Button", FONT_DISABLED)
+	t.set_color("font_hover_color", "Button", Color.WHITE)
+	t.set_color("font_pressed_color", "Button", GOLD)
+	t.set_color("font_hover_pressed_color", "Button", GOLD)
 	t.set_constant("outline_size", "Button", 0)
 	t.set_font_size("font_size", "Button", 16)
+	for ty: String in FOCUS_TYPES:
+		t.set_stylebox("focus", ty, focus_box())
 	t.set_stylebox("background", "ProgressBar", box(Color(1, 1, 1, 0.08), Color(0, 0, 0, 0), 0, 1, 0))
 	t.set_stylebox("fill", "ProgressBar", box(GOLD, Color(0, 0, 0, 0), 0, 1, 0))
 	t.set_color("font_color", "ProgressBar", CREAM)
-	t.set_stylebox("panel", "TooltipPanel", box(PLUM_LIGHT, RUST, 1, 2, 8))
+	_silence_tooltips(t)  # [focus] TipPanel (ui/tooltip_panel.gd) draws every tooltip
 	t.set_stylebox("slider", "HSlider", box(Color(1, 1, 1, 0.1), Color(0, 0, 0, 0), 0, 1, 2))
 	t.set_stylebox("grabber_area", "HSlider", box(GOLD, Color(0, 0, 0, 0), 0, 1, 2))
 	t.set_stylebox("grabber_area_highlight", "HSlider", box(GOLD.lightened(0.2), Color(0, 0, 0, 0), 0, 1, 2))
@@ -77,6 +86,60 @@ static func get_theme() -> Theme:
 	t.set_stylebox("panel", "ScrollContainer", StyleBoxEmpty.new())
 	_theme = t
 	return t
+
+
+## [focus] Button states shared by the theme (and by screens that style their own buttons).
+const BTN_HOVER := Color(0.21, 0.22, 0.23, 0.92)
+const BTN_PRESSED := Color(0.1, 0.095, 0.08, 0.95)
+const BTN_DISABLED := Color(0.08, 0.085, 0.09, 0.45)
+const FONT_DISABLED := Color(0.45, 0.46, 0.46, 0.8)
+## Control types that get the theme's focus box (the FocusRing takes over once one has the focus).
+const FOCUS_TYPES: Array[String] = ["Button", "CheckBox", "CheckButton", "OptionButton", "MenuButton", "LinkButton",
+	"HSlider", "VSlider", "LineEdit", "TextEdit", "SpinBox", "ItemList", "Tree", "TabBar", "TabContainer",
+	"ScrollContainer", "ColorPickerButton"]
+
+
+## [focus] The focus look (what the FocusRing draws, as a box for anything it isn't drawing): an
+## amber hairline just outside the control with a 2 px underline. No glow, no fill.
+static func focus_box() -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.draw_center = false
+	sb.border_color = Color(GOLD, 0.6)
+	sb.set_border_width_all(1)
+	sb.border_width_bottom = 2
+	sb.set_corner_radius_all(4)
+	sb.set_expand_margin_all(3)
+	sb.anti_aliasing = true
+	return sb
+
+
+## [focus] Godot's own tooltip popup, drawn as nothing (TipPanel shows the tip instead).
+static func _silence_tooltips(t: Theme) -> void:
+	t.set_stylebox("panel", "TooltipPanel", StyleBoxEmpty.new())
+	for c: String in ["font_color", "font_shadow_color", "font_outline_color"]:
+		t.set_color(c, "TooltipLabel", Color(0, 0, 0, 0))
+	t.set_constant("outline_size", "TooltipLabel", 0)
+	t.set_constant("shadow_outline_size", "TooltipLabel", 0)
+
+
+## [focus] A theme with only the silent tooltip, for the root window (UIFeel).
+static func silent_tooltip_theme() -> Theme:
+	var t := Theme.new()
+	_silence_tooltips(t)
+	return t
+
+
+## [focus] The tooltip's panel: dark glass, a neutral hairline, a little lift off the screen.
+static func tip_box() -> StyleBoxFlat:
+	var sb: StyleBoxFlat = box(Color(0.035, 0.04, 0.045, 0.95), Color(1, 1, 1, 0.16), 1, 3, 0)
+	sb.content_margin_left = 10
+	sb.content_margin_right = 10
+	sb.content_margin_top = 7
+	sb.content_margin_bottom = 8
+	sb.shadow_color = Color(0, 0, 0, 0.35)
+	sb.shadow_size = 6
+	sb.shadow_offset = Vector2(0, 2)
+	return sb
 
 
 static func label(text: String, size: int = 20, color: Color = CREAM) -> Label:
@@ -165,32 +228,49 @@ static func row_box() -> StyleBoxFlat:
 	return box(Color(0.05, 0.055, 0.065, 0.9), Color(1, 1, 1, 0.06), 1, 5, 8)
 
 
-## Subtle hover/focus feedback: the control grows a touch and brightens. Works inside containers
-## (only scale and modulate are animated, which containers leave alone).
-static func juice(c: Control, grow: float = 1.035) -> void:
+## Subtle hover/focus feedback: the control brightens a little (and grows a hair, at most 1 %, not
+## with Reduced motion), and dips for a moment when pressed. Works inside containers (only scale
+## and modulate are animated, which containers leave alone). A disabled button stays as it is.
+## [focus] Calmer than before (owner: nothing gimmicky): the grow is capped, the brighten is 8 %.
+static func juice(c: Control, grow: float = 1.01) -> void:
+	var g: float = 1.0 + clampf(grow - 1.0, 0.0, 0.01)
 	c.resized.connect(func() -> void: c.pivot_offset = c.size * 0.5)
-	var to: Callable = func(s: float, bright: float) -> void:
+	var to: Callable = func(s: float, bright: float, dur: float) -> void:
 		if not c.is_inside_tree():
 			return
+		if Settings.reduced_motion:
+			s = 1.0
 		var tw: Tween = c.create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		tw.tween_property(c, "scale", Vector2(s, s), 0.14)
-		tw.tween_property(c, "modulate", Color(bright, bright, bright, 1.0), 0.14)
-	var on: Callable = func() -> void: to.call(grow, 1.12)
+		tw.tween_property(c, "scale", Vector2(s, s), dur)
+		tw.tween_property(c, "modulate", Color(bright, bright, bright, 1.0), dur)
+	var off_: Callable = func() -> bool: return c is BaseButton and (c as BaseButton).disabled
+	var on: Callable = func() -> void:
+		if not off_.call():
+			to.call(g, 1.08, 0.12)
 	var off: Callable = func() -> void:
-		if c is BaseButton and (c as BaseButton).is_hovered():
+		if c is BaseButton and (c as BaseButton).is_hovered() and not off_.call():
 			return
-		to.call(1.0, 1.0)
+		to.call(1.0, 1.0, 0.12)
 	c.mouse_entered.connect(on)
 	c.focus_entered.connect(on)
 	c.mouse_exited.connect(func() -> void:
 		if not c.has_focus():
-			to.call(1.0, 1.0))
+			to.call(1.0, 1.0, 0.12))
 	c.focus_exited.connect(off)
+	if c is BaseButton:
+		(c as BaseButton).button_down.connect(func() -> void:
+			if not off_.call():
+				to.call(1.0, 0.9, 0.05))
+		(c as BaseButton).button_up.connect(func() -> void:
+			var lit: bool = (c.has_focus() or (c as BaseButton).is_hovered()) and not off_.call()
+			to.call(g if lit else 1.0, 1.08 if lit else 1.0, 0.1))
 
 
 # --- Colour-blind friendly palette (Settings.colorblind) ------------------------------------
 # Okabe-Ito: distinguishable under protanopia, deuteranopia and tritanopia. Every helper returns
-# the normal art colour when the option is off.
+# the normal art colour when the option is off. [a11y] For what is not 2D interface (the survey
+# globe and its legend, part rarity in the world); the interface itself is remapped per mode by
+# ColorblindPalette.
 
 const OKABE_ORANGE := Color("#E69F00")
 const OKABE_SKY := Color("#56B4E9")
@@ -229,9 +309,8 @@ static func globe_state_color(state: int, normal: Color) -> Color:
 
 
 ## Hopper meter colours: band (Perfect zone tint), good (fill inside the band), over (overfilled).
+## [a11y] One set for every mode: the HUD's colour-blind remap (ColorblindPalette) turns this red.
 static func meter_colors() -> Dictionary:
-	if colorblind():
-		return {"band": Color(OKABE_SKY, 0.22), "good": OKABE_SKY, "over": OKABE_VERMILLION}
 	return {"band": Color(1.0, 0.7, 0.26, 0.18), "good": Color(1.0, 0.7, 0.26), "over": Color(0.95, 0.4, 0.35)}
 
 
@@ -242,9 +321,6 @@ static func rarity_color(idx: int) -> Color:
 	return Color.html(str(Economy.rarity(idx).get("color", "#ffffff")))
 
 
-## Subtitle font sizes for Settings.subtitle_size: [speaker/header, body].
+## Subtitle font sizes for Settings.subtitle_size: [speaker/header, body] ([a11y] Subtitles.font_sizes).
 static func subtitle_sizes() -> Array[int]:
-	match Settings.subtitle_size:
-		Settings.SubtitleSize.SMALL: return [11, 16]
-		Settings.SubtitleSize.LARGE: return [15, 25]
-	return [12, 19]
+	return Subtitles.font_sizes()

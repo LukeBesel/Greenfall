@@ -708,7 +708,8 @@ func _gen_mesh(lv: int) -> void:
 # --- Cache ------------------------------------------------------------------------------
 
 func save_cache(path: String) -> void:
-	var f := FileAccess.open(path, FileAccess.WRITE)
+	var tmp: String = "%s.%d.tmp" % [path, OS.get_process_id()]  # [perf] whole file or none: checks run side by side and all read this cache (tools/check_exit.sh)
+	var f := FileAccess.open(tmp, FileAccess.WRITE)
 	if f == null:
 		return
 	f.store_32(CACHE_VERSION)
@@ -717,6 +718,9 @@ func save_cache(path: String) -> void:
 		f.store_var(a)
 	f.store_32(_bucket_m)
 	f.store_32(chunk_level)
+	f.close()
+	if DirAccess.rename_absolute(tmp, path) != OK:
+		DirAccess.remove_absolute(tmp)
 
 
 func load_cache(path: String, lv: int) -> bool:
@@ -749,7 +753,8 @@ const FREQ_CACHE_VERSION: int = 1
 
 
 func save_cache_freq(path: String) -> void:
-	var f := FileAccess.open(path, FileAccess.WRITE)
+	var tmp: String = "%s.%d.tmp" % [path, OS.get_process_id()]  # [perf] whole file or none: checks run side by side and all read this cache (tools/check_exit.sh)
+	var f := FileAccess.open(tmp, FileAccess.WRITE)
 	if f == null:
 		return
 	f.store_32(FREQ_CACHE_VERSION)
@@ -759,6 +764,9 @@ func save_cache_freq(path: String) -> void:
 		f.store_var(a)
 	f.store_32(_bucket_m)
 	f.store_32(chunk_level)
+	f.close()
+	if DirAccess.rename_absolute(tmp, path) != OK:
+		DirAccess.remove_absolute(tmp)
 
 
 func load_cache_freq(path: String, fq: int) -> bool:

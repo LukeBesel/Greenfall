@@ -31,7 +31,7 @@ static func build(body: Control) -> Control:
 	list.add_child(head)
 	head.add_child(ResearchIcons.IconView.new("star", 26, COLOR))
 	head.add_child(UITheme.label(_t("ARTISTS"), 15, COLOR))
-	head.add_child(UITheme.label(_t("%d / %d known") % [known.size(), Tunes.artists().size()], 13, UITheme.MUTED))
+	head.add_child(UITheme.label(_t("%d / %d known") % [known.size(), Tunes.listed_artists().size()], 13, UITheme.MUTED))
 	var det := PanelContainer.new()
 	det.add_theme_stylebox_override("panel", Inst.panel(20))
 	det.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -60,18 +60,19 @@ static func build(body: Control) -> Control:
 	var show := func(aid: String) -> void:
 		var a: Dictionary = Tunes.artist(aid)
 		var got: bool = aid in known
-		genre.text = ("%s  ·  %s" % [_t(str(a.get("genre", ""))), _t("From %s") % Tunes.planet_name(Tunes.artist_home(aid))]).to_upper() if got else ""
+		var home_shown: bool = not OnePlanet.planet_closed(Tunes.artist_home(aid))  # [one planet]
+		genre.text = (("%s  ·  %s" % [_t(str(a.get("genre", ""))), _t("From %s") % Tunes.planet_name(Tunes.artist_home(aid))]) if home_shown else _t(str(a.get("genre", "")))).to_upper() if got else ""
 		nm.text = _t(str(a.get("name", ""))) if got else _t("Not met yet")
 		bio.text = _t(str(a.get("bio", ""))) if got else (_t("Find one of their CDs in the rubble on %s.") % Tunes.planet_name(Tunes.artist_home(aid)))
 		var have: PackedStringArray = []
 		var total: int = 0
-		for id: String in Tunes.songs_by(aid):
+		for id: String in Tunes.listed_songs_by(aid):
 			total += 1
 			if Tunes.is_found(id):
 				have.append(_t(Tunes.title(id)))
 		tracks.text = (_t("Your CDs (%d / %d): %s") % [have.size(), total, ", ".join(have)]) if got else ""
 	var first: Control = null
-	for a: Dictionary in Tunes.artists():
+	for a: Dictionary in Tunes.listed_artists():
 		var aid: String = str(a["id"])
 		var got: bool = aid in known
 		var b := Button.new()
@@ -89,5 +90,5 @@ static func build(body: Control) -> Control:
 		list.add_child(b)
 		if first == null:
 			first = b
-	show.call(known[0] if not known.is_empty() else (str(Tunes.artists()[0]["id"]) if not Tunes.artists().is_empty() else ""))
+	show.call(known[0] if not known.is_empty() else (str(Tunes.listed_artists()[0]["id"]) if not Tunes.listed_artists().is_empty() else ""))
 	return first

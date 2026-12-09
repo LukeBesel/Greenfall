@@ -277,11 +277,15 @@ func _celebrate(r: Dictionary) -> void:
 		_assign(r, _next_free(), true))
 
 
+## [clarity] Parts too: "Style a robot in the Locker" pays 60 parts and showed "+300 cubes" only.
 static func reward_text(reward: Dictionary, t: float) -> String:
 	var parts: Array[String] = []
-	for k: String in ["cubes", "seeds"]:
-		if float(reward.get(k, 0.0)) > 0.0:
-			parts.append((TranslationServer.translate("+%s cubes") if k == "cubes" else TranslationServer.translate("+%s seeds")) % _n(round(float(reward[k]) * t)))
+	if float(reward.get("cubes", 0.0)) > 0.0:
+		parts.append(TranslationServer.translate("+%s cubes") % _n(round(float(reward["cubes"]) * t)))
+	if float(reward.get("parts", 0.0)) > 0.0:
+		parts.append(L10nFmt.amount("parts", round(float(reward["parts"]) * t), true))
+	if float(reward.get("seeds", 0.0)) > 0.0:  # no goal pays seeds any more; kept so the string and its translations stay
+		parts.append(TranslationServer.translate("+%s seeds") % _n(round(float(reward["seeds"]) * t)))
 	return "  ".join(parts)
 
 

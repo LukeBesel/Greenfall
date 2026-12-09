@@ -36,12 +36,12 @@ func _ready() -> void:
 	_menu = center
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size = Vector2(380, 0)
-	panel.add_theme_stylebox_override("panel", Inst.panel(22))  # [ui2] holo
+	panel.add_theme_stylebox_override("panel", BenchKit.holo(Color(BenchKit.HOLO, 0.5), Color(0.02, 0.035, 0.045, 0.88), 1.0, 12, 22))  # [ui2] holo
 	center.add_child(panel)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 10)
 	panel.add_child(vb)
-	var title := Inst.text(tr("PAUSED"), 22, Inst.CREAM, Inst.stencil())  # [ui2]
+	var title := UITheme.label(tr("PAUSED"), 28, BenchKit.HOLO)  # [ui2]
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(title)
 	var gap := Control.new()
@@ -69,6 +69,7 @@ func _ready() -> void:
 		close_menu()
 		photo_requested.emit())
 	photo_btn.name = "PhotoBtn"  # [camp3] hidden until Blink, the camera bot, is built
+	Settings.bind_text(photo_btn, func() -> String: return PromptGlyph.shortcut(tr("Photo mode  [%s]"), "photo_mode"))  # [prompts] no "[P]" on a pad
 	buttons.append(photo_btn)
 	var radio_btn: Button = _button(vb, tr("Radio  [%s]") % Settings.glyph(TunesPicker.ACTION), func() -> void:  # [v10snd]
 		close_menu()
@@ -77,6 +78,7 @@ func _ready() -> void:
 		if pk:
 			pk.call_deferred("open"))
 	radio_btn.name = "RadioBtn"  # hidden until the first CD is found
+	Settings.bind_text(radio_btn, func() -> String: return PromptGlyph.shortcut(tr("Radio  [%s]"), TunesPicker.ACTION))  # [prompts]
 	buttons.append(radio_btn)
 	buttons.append_array(LateMenu.add_buttons(self, vb, _button))  # [late] Garden Mode, Ark Bridge
 	var keeps: Button = _button(vb, tr("Keepsakes"), func() -> void:  # [extras] radio, album, nursery, Seed of the Week
@@ -88,7 +90,9 @@ func _ready() -> void:
 	buttons.append(_settings_btn)
 	# [ui2] No Save button: the game autosaves every minute and on quit. Quit saves and goes to
 	# the title screen (Quit to desktop lives on the title screen).
-	buttons.append(_button(vb, tr("Quit"), _quit_to_title))
+	var quit_btn: Button = _button(vb, tr("Quit"), _quit_to_title)
+	quit_btn.tooltip_text = tr("Saves the game and goes back to the title screen.")  # [focus] no Save button: say it saves
+	buttons.append(quit_btn)
 	_buttons = buttons
 	_link_focus()
 	# [onboard] The controls at a glance, under the menu (in game: hold Tab away from the workbench).
@@ -110,9 +114,6 @@ func _ready() -> void:
 		_settings_btn.grab_focus())
 	_root.add_child(_settings)
 	_root.visible = false
-	# [g7] A window resized (or the interface scale changed) while paused left the key strip
-	# across the Quit button and off both edges.
-	get_viewport().size_changed.connect(_fit_keys)
 
 
 ## Up and down move between the buttons that are shown (some come and go: Photo mode, Keepsakes,
@@ -151,7 +152,6 @@ func _open_settings() -> void:
 func _quit_to_title() -> void:
 	SaveManager.save_game()
 	is_open = false
-	HoloFrame.show_hud(_hidden_hud)
 	get_tree().paused = false
 	EventBus.ui_modal_changed.emit(false)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -165,8 +165,6 @@ func open_menu() -> void:
 	is_open = true
 	_root.visible = true
 	_menu.visible = true
-	HoloFrame.show_hud(_hidden_hud)
-	_hidden_hud = HoloFrame.hide_hud(get_tree(), layer)  # [g7] a toast frozen on the message bar showed round the menu's edges
 	_root.modulate.a = 0.0
 	create_tween().tween_property(_root, "modulate:a", 1.0, 0.15)
 	get_tree().paused = true
@@ -193,15 +191,11 @@ func open_menu() -> void:
 ## [ui4] The key strip only shows where it can't overlap the menu (short screens / big UI scale).
 func _fit_keys() -> void:
 	if _center_keys:
-		_center_keys.visible = get_viewport().get_visible_rect().size.y >= 680.0 and _menu.visible  # not under Settings
-
-
-var _hidden_hud: Array[CanvasLayer] = []
+		_center_keys.visible = get_viewport().get_visible_rect().size.y >= 680.0
 
 
 func close_menu() -> void:
 	is_open = false
-	HoloFrame.show_hud(_hidden_hud)
 	if _settings.is_open:
 		_settings.close_panel()
 	_root.visible = false

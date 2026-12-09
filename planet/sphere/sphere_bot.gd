@@ -102,7 +102,9 @@ func has_goal() -> bool:
 
 
 func _process(delta: float) -> void:
+	var ht: int = Hitch.t()
 	step(delta)
+	Hitch.mark("robot bodies", ht)
 
 
 func step(delta: float) -> void:
@@ -130,6 +132,10 @@ func step(delta: float) -> void:
 				aim = SphereMath.slerp_safe(goal, path[0], clampf(1.0 - d_m / 6.0, 0.0, 1.0) * 0.5)
 			desired = SphereSteer.seek(dir, aim, heading)
 			spd = speed * (SphereSteer.arrive(d_m, stop_m, 2.0) if path.is_empty() else 1.0)
+			if path.is_empty():
+				# The turning circle (speed / turn_rate) must fit in the gap left, or a fast robot (a
+				# Haul Bug with its speed upgrades) circles a goal beside it and never gets there.
+				spd = minf(spd, maxf(turn_rate * d_m * 0.5, 0.3))
 	if swarm:
 		var near: Array = swarm.neighbors(self, 8.0)
 		var sep: Vector3 = SphereSteer.separation(dir, near, body_radius * 2.6, surface.radius)

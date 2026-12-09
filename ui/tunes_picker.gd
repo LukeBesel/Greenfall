@@ -59,7 +59,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(ACTION) and not event.is_echo():
 		if is_open:
 			close()
-		elif Tunes.radio_open() and not (world and world.has_method("any_modal_open") and world.any_modal_open()):
+		elif Tunes.radio_open() and not get_tree().paused and not (world and world.has_method("any_modal_open") and world.any_modal_open()) \
+				and not (world and world.has_method("any_screen_open") and world.any_screen_open()):  # not over the map or a paused screen
 			open()
 		else:
 			return

@@ -4,13 +4,19 @@ extends CanvasLayer
 ## and cinematic captions all go through here.
 ## Rules (owner playtest #1: "way too fast", "multiple lines at once", "words glitching"):
 ##   - ONE line on screen at a time, bottom centre, on a soft dark pill with a shadow.
-##   - Text never scrambles: every line is whole words from its first frame ([g7], see _glitch).
+##   - Readable text never scrambles while it is up: it fades in with a light glitch (a quick
+##     chromatic flicker and a 1-2 frame scramble that resolves within ~150 ms), then stays clean.
 ##   - Story-redacted text glitches HEAVILY, but only the marked spans: wrap them in
 ##     [glitch]...[/glitch] (or write [REDACTED] / ████), and the rest of the line stays clean.
 ##   - Each line stays fully visible for duration_for(text) = 55 ms per character + 1.2 s
-##     (at least 2.5 s), then fades, then a short gap before the next one.
-##   - Long lines are split at sentence (then clause) boundaries into chunks that fit one line;
-##     every chunk follows the same timing rule.
+##     (at least 2.5 s; Chinese and Japanese 120 ms per character), then fades, then a short gap
+##     before the next one. That is never faster than about 15 characters a second.
+##   - Long lines are split at sentence (then clause) boundaries into chunks of at most 80
+##     characters (30 CJK); [a11y] a chunk longer than one subtitle line (42, CJK 16) shows on two
+##     balanced lines (wrap_two), the way broadcast subtitles do.
+## [a11y] Settings: size presets (Small..Extra large, times Text size), the backing band (none,
+## soft, solid), speech on/off (the speaker's name shows on every WREN line). Reduced motion: no
+## flicker, jitter or scramble; redacted words show as a steady block.
 ## Lines queue; show_now() replaces whatever is up (cinematics that own their pacing).
 ## While the HUD is hidden (cinematics, letterbox) the line drops into the bottom letterbox bar and
 ## draws above the cinematic overlays; during play it sits just above the hotbar.
@@ -24,6 +30,17 @@ const FADE_S: float = 0.3
 const GAP_S: float = 0.45
 const MAX_CHARS: int = 80
 const MAX_CHARS_CJK: int = 30
+## [a11y] Reading time per character in Chinese and Japanese (each carries more than a Latin one).
+const MS_PER_CHAR_CJK: float = 0.12
+## [a11y] Longest subtitle line before the chunk wraps onto two (BBC / Xbox guidance: about 40).
+const LINE_CHARS: int = 42
+const LINE_CHARS_CJK: int = 16
+## [a11y] Font sizes per Settings.SubtitleSize: [speaker name, text] in px at interface scale 1
+## (the canvas is 1280x720, so Medium's 19 px is 28 px on a 1080p screen), before Text size.
+const SIZE_PRESETS: Array = [[12, 16], [12, 19], [15, 25], [18, 31]]
+## [a11y] Backing band opacity per Settings.SubtitleBacking. Soft keeps CREAM text at 4.5:1 or more
+## even over a white sky (tests/test_contrast.gd); none leans on a heavier outline instead.
+const BACKING_ALPHA: Array[float] = [0.0, 0.68, 0.92]
 const MAX_QUEUE: int = 8
 ## [onboard2] Owner: "I can't read two lines at once." This bar is THE message line: speech
 ## (WREN, intro) and every toast (rewards, sightings, goals, unlocks, hints, achievements,
@@ -48,7 +65,7 @@ const TOAST_KINDS: Dictionary = {
 
 const SPEAKERS: Dictionary = {
 	"": {"tag": "", "tag_col": Color(1, 1, 1), "col": Color(0.95, 0.94, 0.9)},
-	"wren": {"tag": "WREN", "tag_col": Color(1.0, 0.702, 0.259), "col": Color(0.9, 0.9, 0.87)}  # [g7] WREN is amber (docs/ART_DIRECTION.md),
+	"wren": {"tag": "WREN", "tag_col": Color(0.5, 0.86, 1.0), "col": Color(0.93, 0.96, 1.0)},
 }
 
 ## The live instance (the game world's). Story code without a reference uses Subtitles.say().
@@ -84,6 +101,8 @@ var _col: Color = Color.WHITE
 var _dirty: bool = false
 var _clock: float = 0.0  # [onboard2] for stale toasts
 var _speech_hidden: bool = false
+var _calm_drawn: bool = false  # [a11y] reduced motion: the line is drawn once, still
+var _factor_applied: float = 1.0
 
 
 # --- Timing rule (pure, tested) ---------------------------------------------------------
@@ -125,7 +144,72 @@ static func beeps_for(speaker: String, first_chunk: bool) -> int:
 
 ## Seconds a line (or chunk) stays fully visible.
 static func duration_for(text: String) -> float:
-	return maxf(MIN_S, plain(text).length() * MS_PER_CHAR + BASE_S)
+	var p: String = plain(text)
+	return maxf(MIN_S, p.length() * (MS_PER_CHAR_CJK if _is_cjk(p) else MS_PER_CHAR) + BASE_S)
+
+
+## [a11y] A chunk longer than one subtitle line on two balanced lines: the break goes at the space
+## nearest the middle, a little earlier or later to land after a comma or full stop. CJK text breaks
+## near the middle, after its punctuation where there is some. Pure (tested); "\n" marks the break.
+static func wrap_two(text: String) -> String:
+	if text.contains("\n"):
+		return text
+	var cjk: bool = _is_cjk(text)
+	var n: int = text.length()
+	if n <= (LINE_CHARS_CJK if cjk else LINE_CHARS):
+		return text
+	@warning_ignore("integer_division")
+	var mid: int = n / 2
+	var best: int = -1
+	var best_score: float = INF
+	for i: int in range(1, n - 1):
+		var at_space: bool = text[i] == " "
+		if not cjk and not at_space:
+			continue
+		var score: float = absf(i - mid)
+		var prev: String = text[i - 1]
+		if prev in [",", ".", ";", ":", "!", "?", "—", "、", "，", "。", "！", "？"]:
+			score -= 6.0 if not cjk else 3.0
+		if score < best_score:
+			best_score = score
+			best = i
+	if best <= 0:
+		return text
+	if cjk and text[best] != " ":
+		return text.substr(0, best) + "\n" + text.substr(best)
+	return text.substr(0, best) + "\n" + text.substr(best + 1)
+
+
+## [a11y] [speaker name, text] font sizes for the current Subtitle size and Text size.
+static func font_sizes() -> Array[int]:
+	var p: Array = SIZE_PRESETS[clampi(Settings.subtitle_size, 0, SIZE_PRESETS.size() - 1)]
+	var f: float = Settings.text_factor()
+	return [ReadableUI.size_for(int(p[0]), Settings.MIN_FONT_PX, f), ReadableUI.size_for(int(p[1]), Settings.MIN_FONT_PX, f)]
+
+
+## [a11y] The backing band for a Settings.SubtitleBacking level (also the Settings preview's).
+static func backing_style(level: int) -> StyleBoxFlat:
+	var a: float = BACKING_ALPHA[clampi(level, 0, BACKING_ALPHA.size() - 1)]
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.02, 0.025, 0.035, a)
+	sb.set_corner_radius_all(18)
+	sb.content_margin_left = 22
+	sb.content_margin_right = 22
+	sb.content_margin_top = 7
+	sb.content_margin_bottom = 8
+	sb.shadow_color = Color(0, 0, 0, 0.35 * a / 0.68 if a > 0.0 else 0.0)
+	sb.shadow_size = 10 if a > 0.0 else 0
+	sb.shadow_offset = Vector2(0, 2)
+	return sb
+
+
+## [a11y] Text halo for a backing level: with no band the outline does the work.
+static func style_text(l: Label, level: int) -> void:
+	var none: bool = level <= 0
+	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9 if none else 0.6))
+	l.add_theme_constant_override("shadow_offset_x", 0)
+	l.add_theme_constant_override("shadow_offset_y", 1)
+	l.add_theme_constant_override("shadow_outline_size", 9 if none else 4)
 
 
 const GLITCH_OPEN := "[glitch]"
@@ -339,16 +423,14 @@ func _ready() -> void:
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_pill.add_child(row)
-	_tag = UITheme.label("", 12, Color(1.0, 0.702, 0.259))
+	_tag = UITheme.label("", 12, Color(0.5, 0.86, 1.0))
 	_tag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_tag.set_meta(&"a11y_text_fixed", true)  # [a11y] sized here: preset x Text size (font_sizes)
 	row.add_child(_tag)
 	_label = UITheme.label("", 19, Color(0.95, 0.94, 0.9))
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.6))
-	_label.add_theme_constant_override("shadow_offset_x", 0)
-	_label.add_theme_constant_override("shadow_offset_y", 1)
-	_label.add_theme_constant_override("shadow_outline_size", 4)
+	_label.set_meta(&"a11y_text_fixed", true)
 	row.add_child(_label)
 	_pill.modulate.a = 0.0
 	_pill.visible = false
@@ -356,22 +438,33 @@ func _ready() -> void:
 	Settings.changed.connect(_apply_settings)
 
 
-## Subtitle settings: on/off, size, a more opaque backing.
+## Subtitle settings: on/off, size (x Text size), the backing band.
 func _apply_settings() -> void:
 	visible = true  # [onboard2] toasts share this bar; the subtitle setting hides speech lines only
-	var sz: Array[int] = UITheme.subtitle_sizes()
+	_factor_applied = Settings.text_factor()
+	var sz: Array[int] = font_sizes()
 	_tag.add_theme_font_size_override("font_size", sz[0])
 	_label.add_theme_font_size_override("font_size", sz[1])
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Inst.chip_fill(0.95 if Settings.subtitle_background else 0.8)  # [g7] a HUD chip (ui/inst.gd)
-	sb.set_corner_radius_all(2)
-	sb.border_color = Inst.LINE
-	sb.set_border_width_all(1)
-	sb.content_margin_left = 22
-	sb.content_margin_right = 22
-	sb.content_margin_top = 7
-	sb.content_margin_bottom = 8
-	_pill.add_theme_stylebox_override("panel", sb)
+	_pill.add_theme_stylebox_override("panel", backing_style(Settings.subtitle_backing))
+	style_text(_label, Settings.subtitle_backing)
+	style_text(_tag, Settings.subtitle_backing)
+	_fit_width()
+
+
+## [a11y] A line still too wide for the screen (huge text at a big interface scale) wraps inside
+## 86% of the screen width instead of running off it.
+func _fit_width() -> void:
+	if _label == null or _root == null:
+		return
+	var view_w: float = _root.get_rect().size.x
+	if view_w <= 0.0:
+		return
+	var room: float = view_w * 0.86 - 44.0 - (_tag.get_combined_minimum_size().x + 12.0 if _tag.visible else 0.0)
+	_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_label.custom_minimum_size.x = 0.0
+	if _label.get_minimum_size().x > room and room > 80.0:
+		_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_label.custom_minimum_size.x = room
 
 
 ## Queue a line. Long lines become several one-line chunks shown back to back.
@@ -387,12 +480,26 @@ func queue_line(text: String, speaker: String = "") -> void:
 	var speech: int = 0
 	for q: Dictionary in _queue:
 		speech += 1 if int(q["prio"]) >= 3 else 0
-	while speech > MAX_QUEUE:  # an old backlog of speech: the oldest speech goes
+	# [clarity] Too much speech waiting: a whole later line goes (never a part of one, and never the
+	# line that is next: it dropped the oldest, so the first line of a moment could vanish).
+	while speech > MAX_QUEUE:
+		var from: int = -1
+		var seen_first: bool = false
 		for k: int in _queue.size():
-			if int(_queue[k]["prio"]) >= 3:
-				_queue.remove_at(k)
-				break
+			if int(_queue[k]["prio"]) < 3:
+				continue
+			if bool(_queue[k].get("first", true)):
+				if seen_first:
+					from = k
+					break
+				seen_first = true
+		if from < 0:
+			break
+		_queue.remove_at(from)
 		speech -= 1
+		while from < _queue.size() and int(_queue[from]["prio"]) >= 3 and not bool(_queue[from].get("first", true)):
+			_queue.remove_at(from)
+			speech -= 1
 	if _phase == 0:
 		_next()
 
@@ -548,8 +655,10 @@ func _next() -> void:
 	var gm: Array = glitch_mask(str(_cur["text"]))
 	_chars = gm[0]
 	_mask = gm[1]
+	_choose_lines()
 	_heavy = _mask.has(true)
-	_label.text = _chars
+	_calm_drawn = false
+	_bottom_y = -1.0  # [a11y] a new line fades in where it belongs (no glide across the prompt from the last spot)
 	_app_t = 0.0
 	_noise_t = 0.0
 	_hold = duration_for(_chars)
@@ -567,18 +676,65 @@ func _next() -> void:
 		_beep_pitch = 1.2
 
 
-## [g7] The line is always whole words (docs/ART_DIRECTION.md 7 and 9: scrambled glyphs such as
-## "so we can 1$/k a0%" and the cyan / magenta flicker read as a font bug, not as a weak signal).
-## It was: every line scrambled for 150 ms as it appeared, and spans marked [glitch] / [REDACTED]
-## scrambled for as long as they were up. A line that breaks off says so in its words (it ends
-## with a dash); the markup is still parsed (glitch_mask) and never reaches the screen.
+## [a11y] Two balanced lines past LINE_CHARS; one line instead when the taller pill would not fit
+## between Lumi's feet and the HUD in play (never covering her or the prompt wins over line length).
+func _choose_lines() -> void:
+	var wrapped: String = wrap_two(_chars)
+	_label.text = wrapped
+	_fit_width()
+	if wrapped != _chars and not _is_low() and not _fits_play():
+		_label.text = _chars
+		_fit_width()
+		if _label.autowrap_mode == TextServer.AUTOWRAP_OFF and _fits_play():
+			return  # one line it is (_chars and _mask stay as they are)
+		_label.text = wrapped
+		_fit_width()
+	if wrapped.length() > _chars.length():  # CJK: a break was inserted, not swapped for a space
+		_mask.insert(wrapped.find("\n"), false)
+	_chars = wrapped
+
+
+## [a11y] Whether the pill as it is now fits above the HUD without reaching Lumi's feet.
+func _fits_play() -> bool:
+	var view: Rect2 = _root.get_rect()
+	if view.size.y <= 0.0:
+		return true
+	var h: float = _mc.get_combined_minimum_size().y
+	var feet: float = _feet_y if _feet_y >= 0.0 else view.size.y * FEET_FALLBACK
+	return minf(view.size.y - PLAY_BOTTOM, _prompt_top() - 6.0) - h >= feet + FEET_GAP
+
+
+## Purposeful glitches. Readable words: a light flicker and scramble on appearance only (~150 ms).
+## Marked spans ([glitch], [REDACTED], █): heavy, continuous scramble.
+## [a11y] Reduced motion: none of it; redacted words show once as a steady block (calm_text).
 func _glitch(_delta: float) -> void:
+	if Settings.reduced_motion:
+		if not _calm_drawn:
+			_calm_drawn = true
+			_label.text = calm_text(_chars, _mask)
+			_label.add_theme_color_override("font_color", _col)
+			offset = Vector2.ZERO
+			_dirty = false
+		return
+	# [g7] The line is always whole words (docs/ART_DIRECTION.md 7 and 9): scrambled glyphs such as
+	# "Rocket piece: Se%d Stock" and "so we can 1$/k a0%", and the cyan / magenta flicker, read as
+	# a font bug. It was a 150 ms scramble on every line (toasts share this bar) and a constant
+	# one on [glitch] spans. The markup is still parsed and never reaches the screen.
 	if _label.text != _chars:
 		_label.text = _chars
 	if offset != Vector2.ZERO or _dirty:
 		offset = Vector2.ZERO
 		_label.add_theme_color_override("font_color", _col)
 		_dirty = false
+
+
+## [a11y] The line with its heavy-glitch characters as a steady block (reduced motion). Pure.
+static func calm_text(chars: String, mask: Array) -> String:
+	var out: PackedStringArray = chars.split("")
+	for i: int in out.size():
+		if i < mask.size() and bool(mask[i]) and out[i] != " " and out[i] != "\n":
+			out[i] = "▒"
+	return "".join(out)
 
 
 func _log_shown() -> void:
@@ -708,6 +864,9 @@ func _is_low() -> bool:
 
 
 func _process(delta: float) -> void:
+	if not is_equal_approx(Settings.text_factor(), _factor_applied):  # [a11y] interface scale changed under Text size
+		_factor_applied = Settings.text_factor()
+		_apply_settings()
 	# Placement: inside the bottom letterbox bar during cinematics, above the hotbar in play.
 	var low: float = 1.0 if _is_low() else 0.0
 	_low = low if _low < 0.0 else move_toward(_low, low, delta * 4.0)

@@ -3,13 +3,16 @@ extends Node3D
 ## [orbE] The Future Layer on a round planet: per cell from SphereCells.level (4 bits; the flat
 ## HexLevels scale 0..5, higher values clamp to Thriving), drawn on the streamer's full-detail
 ## chunks near the camera. Each loaded LOD-0 chunk gets one small MultiMesh per channel built from
-## the same per-hex plan as the flat layer (FutureLayer.plan_hex_at in the cell's tangent frame),
-## so the look matches: thin light seams, centre orbs, seed-lanterns, holo way-signs on white
-## posts, hover platforms and floating halo rings on Thriving cells. A cell whose level changes
-## rebuilds only its chunk (new pieces draw in). No save data: everything derives from the cells.
-## District-wide pieces (skyline, aurora, traffic) wait for the hub sites (phase D).
+## the per-hex plan (FutureLayer.plan_hex_at in the cell's tangent frame).
+## Restored land is green and quiet: most cells get nothing. A few get a real object: a low
+## concrete planter with soil (Planted), a slim survey marker post (Growing) whose lamp lens is
+## fitted at Sustained, a low ground lamp (Thriving). The lenses are dull amber by day and a small
+## warm light at night (DAY_ENERGY). Nothing floats, pulses or flickers; a lens swells in once.
+## A cell whose level changes rebuilds only its chunk. No save data: everything derives from the cells.
 
-const CHANNELS: Array[String] = ["line", "orb", "sign", "post", "planter", "platform"]
+const CHANNELS: Array[String] = ["orb", "post", "planter"]
+## The lamp lenses' brightness by day, as a share of their night brightness.
+const DAY_ENERGY: float = 0.4
 
 var grid: SphereGrid
 var terrain: SphereTerrain
@@ -48,25 +51,19 @@ func setup(p_grid: SphereGrid, p_terrain: SphereTerrain, p_cells: SphereCells, p
 func _make_resources() -> void:
 	var light := ShaderMaterial.new()
 	light.shader = preload("res://art/shaders/light_seam.gdshader")
-	var holo := ShaderMaterial.new()
-	holo.shader = preload("res://art/shaders/holo_sign.gdshader")
-	var white := StandardMaterial3D.new()
-	white.albedo_color = Color(0.94, 0.96, 0.98)
-	white.roughness = 0.22
-	white.metallic = 0.05
-	white.rim_enabled = true
-	white.rim = 0.25
-	white.cull_mode = BaseMaterial3D.CULL_DISABLED
-	_mats = {"light": light, "holo": holo, "white": white}
-	var quad := QuadMesh.new()
-	quad.size = Vector2(1, 1)
-	_meshes = {"line": BoxMesh.new(), "orb": ProcMesh.sphere(0.5, 12, 6), "sign": quad,
-		"post": ProcMesh.cyl(0.5, 0.5, 1.0, 8), "planter": FutureLayer.hex_ring_mesh(0.5, 0.38, 0.2),
-		"platform": FutureLayer.hex_prism_mesh(1.0, 1.0, 0.18)}
+	light.set_shader_parameter("pulse", 0.0)
+	light.set_shader_parameter("shimmer", 0.0)
+	light.set_shader_parameter("energy", DAY_ENERGY)
+	var solid := StandardMaterial3D.new()  # matte painted metal / concrete; the instance colour is the paint
+	solid.vertex_color_use_as_albedo = true
+	solid.roughness = 0.85
+	_mats = {"light": light, "solid": solid}
+	_meshes = {"orb": ProcMesh.sphere(0.5, 12, 6), "post": ProcMesh.cyl(0.5, 0.5, 1.0, 8),
+		"planter": FutureLayer.hex_ring_mesh(0.5, 0.38, 0.2)}
 
 
 func _mat_for(ch: String) -> Material:
-	return _mats[str(FutureLayer.CHANNELS[ch][1])]
+	return _mats["light" if ch == "orb" else "solid"]
 
 
 ## The level the layer shows for a cell (SphereCells.level is 0..15; the look tops out at 5).
@@ -90,26 +87,7 @@ static func plan_cell(cell: int, lv: int, r: float) -> Dictionary:
 	if lv <= 0:
 		return p
 	FutureLayer.plan_hex_at(p, null, cell, lv, cell_slots(cell, r), Vector3.ZERO, r)
-	if lv >= 5:
-		_plan_thriving_cell(p, cell, r)
 	return p
-
-
-## Thriving: a hover platform with a lit rim, or a floating halo ring (the flat layer's pieces).
-static func _plan_thriving_cell(p: Dictionary, cell: int, r: float) -> void:
-	if FutureLayer._h(cell, 40) < 0.24:
-		var pc := Vector3(0, 3.8 + 1.6 * FutureLayer._h(cell, 41), 0)
-		FutureLayer._add(p, "platform", Transform3D(Basis.from_scale(Vector3(1.25, 1.0, 1.25)), pc), Color.WHITE, 0.0, 1.0, FutureLayer._key(12, cell))
-		for e: int in 6:
-			FutureLayer._add(p, "line", FutureLayer.seg_xf(FutureLayer.corner(pc, 1.3, e) + Vector3(0, 0.02, 0), FutureLayer.corner(pc, 1.3, e + 1) + Vector3(0, 0.02, 0), 0.05, 0.05),
-				FutureLayer.CYAN, FutureLayer.K_PULSE, 3.0, FutureLayer._key(13, cell, e))
-		FutureLayer._add(p, "orb", FutureLayer._orb_xf(pc - Vector3(0, 0.16, 0), 1.6, 0.06), FutureLayer.CYAN, FutureLayer.K_STEADY, 2.0, FutureLayer._key(14, cell))
-	elif FutureLayer._h(cell, 51) < 0.5:
-		var hc := Vector3((FutureLayer._h(cell, 53) - 0.5) * r * 0.8, 2.6 + 1.2 * FutureLayer._h(cell, 52), (FutureLayer._h(cell, 54) - 0.5) * r * 0.8)
-		var hseed: float = FutureLayer._h(cell, 55) * 10.0
-		var hcol: Color = FutureLayer.MAGENTA if FutureLayer._h(cell, 56) < 0.4 else FutureLayer.CYAN
-		for e: int in 6:
-			FutureLayer._add(p, "line", FutureLayer.seg_xf(FutureLayer.corner(hc, 0.75, e), FutureLayer.corner(hc, 0.75, e + 1), 0.05, 0.05), hcol, 6.0, 2.2, FutureLayer._key(21, cell, e), hseed)
 
 
 ## A cell's ground as a plane in its tangent frame: [frame, centre point, slope x, slope z].
@@ -164,8 +142,10 @@ func _drop(c: int) -> void:
 
 func _process(delta: float) -> void:
 	_clock += delta
-	(_mats["light"] as ShaderMaterial).set_shader_parameter("t_now", _clock)
-	(_mats["holo"] as ShaderMaterial).set_shader_parameter("t_now", _clock)
+	var light: ShaderMaterial = _mats["light"]
+	light.set_shader_parameter("t_now", _clock)
+	var night: float = 1.0 - clampf(float(sky.get("daylight")), 0.0, 1.0) if sky else 0.0
+	light.set_shader_parameter("energy", lerpf(DAY_ENERGY, 1.0, night))
 	_poll += delta
 	if _poll >= 1.0:
 		_poll = 0.0
@@ -183,9 +163,8 @@ func _process(delta: float) -> void:
 		elif _step_job(_job, BUDGET_US):
 			_job = {}
 		stats["build_us_max"] = maxi(int(stats["build_us_max"]), Time.get_ticks_usec() - t0)
-	if sky:  # a built-up neighbourhood clears its own air and tints the night (as on the flat sky)
+	if sky:  # a restored neighbourhood clears its own air; the night keeps its own colour
 		sky.set("clear_bonus", smoothstep(0.2, 1.0, _score) * 0.7)
-		sky.set("night_tint", Color(0.55, 0.62, 0.9, smoothstep(0.3, 1.0, _score) * 0.15))
 
 
 ## Drop chunks the streamer no longer holds at full detail or that are out of range.

@@ -1182,8 +1182,8 @@ func _vault_base(broken: bool) -> void:
 	if not broken:
 		st.vault_clear_fx()
 	if broken:  # the alarm's red is in the air of the room, not only in its sweeping lamp
-		st.env.ambient_light_color = Color(0.55, 0.22, 0.18)
-		st.env.ambient_light_energy = 0.55
+		st.env.ambient_light_color = Color(0.36, 0.3, 0.3)  # [g8film] was a strong red: see SpaceStage's alarm lamp
+		st.env.ambient_light_energy = 0.4
 	st.motes_on = false
 	st.lumi.visible = true
 	st.lumi.sleeping = false
@@ -1402,7 +1402,7 @@ func _cue_engine_hit() -> void:
 	st.shake = 0.0
 	_ark_state(1)
 	_trauma = 0.9
-	_snd("thud", 0.42, 1.0)
+	_snd("impact", 1.0, -2.0, "thud")  # [sound] made for the film's hits: reads on small speakers, stays under full scale
 	_snd("crunch", 0.55, -3.0)
 	_snd("groan", 0.6, -4.0)
 	_snd("siren", 1.0, -10.0)
@@ -1437,6 +1437,10 @@ func _run_hit(lt: float, _u: float, delta: float) -> void:
 		# The hole opens fast, then the garden's air pours out of it: white breath, torn leaves.
 		st.ark.breach = clampf((lt - hit_at) / 0.22, 0.0, 1.0)
 		_vent_dome(lt, delta, 1.0)
+		# More glass lets go of the frame as the air pushes out, for half a second.
+		if float(_acc.get("shards_left", 0.0)) > 0.0 and _tick("shards", 0.05, delta):
+			_acc["shards_left"] = float(_acc["shards_left"]) - 0.05
+			st.glass_burst(st.ark.breach_world(), (st.ark.breach_world() - st.ark.dome_world()).normalized(), 5, 7.0, 0.45, 1.1)
 	_ark_wounds(lt, delta, 0.0, _p("fx_size", 1.0))
 
 
@@ -1456,12 +1460,17 @@ func _cue_dome_hit() -> void:
 	var st: SpaceStage = _stage
 	_acc["hit"] = _lt
 	var hole: Vector3 = st.ark.breach_world()
-	st.blast(hole, 1.25)
-	st.debris(hole, 22, 7.0, 0.55, (hole - st.ark.dome_world()).normalized())
+	# [g8film] The rock goes through the glass: a short hard flash at the point it hits, and the
+	# panes round it burst outward as shards (it was a white fireball the size of the dome and
+	# chunks of white hull).
+	var out: Vector3 = (hole - st.ark.dome_world()).normalized()
+	st.blast(hole, 0.42, Color(1.0, 0.8, 0.55), false)
+	st.glass_burst(hole, out, 70, 11.0, 0.55)
+	_acc["shards_left"] = 0.5
 	st.shake = 0.0
 	_ark_state(1)
 	_trauma = 1.0
-	_snd("thud", 0.4, 2.0)
+	_snd("impact", 0.95, -1.0, "thud")
 	_snd("crunch", 0.5, -2.0)
 	_snd("roar", 1.3, -8.0)  # the air going out
 
@@ -1915,8 +1924,8 @@ func _land(with_fx: bool) -> void:
 	if DevHooks.has("intro"):
 		print("[intro] crash at %.2fs: pod swap and effects in %.1f ms" % [_t, (Time.get_ticks_usec() - t0) / 1000.0])
 	_tunes_land()  # [tunes]
-	_snd("thud", 0.5, 4.0)
-	_snd("crunch", 0.6, 0.0)
+	_snd("impact", 1.0, -1.0, "thud")
+	_snd("crunch", 0.6, -3.0)  # [sound] with the impact, the whoosh and the last roar the bus reached full scale
 	_trauma = 1.15
 
 

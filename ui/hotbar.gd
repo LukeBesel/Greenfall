@@ -2,8 +2,9 @@ class_name Hotbar
 extends Control
 ## Bottom-centre hotbar (Minecraft-style, Greenfall look) with the Lumi Level bar above it and the
 ## hopper gauge folded in underneath:
-##   level   level number centred over a thin XP bar; a tiny Bloom Core ring at its left end
-##           (set_core_charge); "+XP" ticks; a restrained flash + chime on level-up
+##   level   "LEVEL 7" centred over a thin XP bar; a tiny Bloom Core ring at its left end
+##           (set_core_charge); "+XP" ticks; on level-up the bar fills, the readout brightens and
+##           eases back, the reward line fades in above it, and a chime
 ##   slots   one rounded glass slot per tool (Scoop / Plant / Water): icon, key (1-3 or a D-pad
 ##           glyph on a pad), counter (seeds, water); the selected slot is raised with a thin glow;
 ##           locked tools are dim with a small lock
@@ -11,16 +12,26 @@ extends Control
 ## Input: number keys (Patch's tool_* actions), mouse wheel (Ctrl+wheel still zooms) and the pad
 ## bumpers cycle tools once more than one is unlocked; holding a bumper zooms the camera.
 ## Everything is drawn in _draw with hairlines, so it stays crisp at any UI scale.
+## [hudpro] The level bar, the slot row's frame and the hopper share one width and one centre line;
+## Lumi's own things (the selected tool, her level) are cyan; nothing breathes, bobs or shakes.
 
 const SLOT: float = 52.0
 const GAP: float = 10.0
-const RAISE: float = 5.0
-const LEVEL_W: float = 300.0
-const HOPPER_W: float = 260.0
+const RAISE: float = 4.0
+## [hudpro] The level bar and the hopper are one width (they were 300 and 260 around a 176 px row).
+const LEVEL_W: float = 236.0
+const HOPPER_W: float = LEVEL_W
+## [hudpro] Space under the hopper line inside the control, and the control's lift off the screen's
+## bottom: together the lowest ink keeps HudReadable.SAFE (it sat 18 px from the edge).
+const BOTTOM_PAD: float = 18.0
+## [hudpro] Half the width of the band with its side readouts (STREAK, the hopper's numbers), from
+## the centre: the key-hint pill keeps right of it (ui/hud.gd).
+const BAND_HALF_W: float = 250.0
 const HOLD_ZOOM_S: float = 0.3
-const CYAN := Color(1.0, 0.702, 0.259)  # [g7] the selected tool: amber (the name stays for its uses)
-const XP_COL := Color(0.9, 0.9, 0.87)  # [g7] cream: green means clean ground only
-const CORE_COL := Color(0.9, 0.9, 0.87)
+const CYAN := Color(0.55, 0.9, 1.0)
+const XP_COL := Color(0.55, 0.88, 1.0)  # [hudpro] Lumi's level reads as hers: cyan (was a mint green)
+const CORE_COL := Color(0.45, 1.0, 0.6)
+const LVL_S: float = 3.6  # the level-up moment
 # l10n:begin
 const TOOLS: Array[Dictionary] = [
 	{"id": "scoop", "name": "SCOOP", "action": "tool_scoop", "icon": "scoop"},
@@ -48,7 +59,7 @@ var _lvl_num: int = 0
 var _core: float = -1.0
 var _core_t: float = 0.0
 var _hopper: float = 0.0
-var _hopper_shake: float = 0.0
+var _hopper_flash: float = 0.0  # [hudpro] a brief brighten when a full chest takes more (was a shake)
 var _tool_name_t: float = 0.0
 var _bumper: int = 0  # -1 LB held, 1 RB held, 0 none
 var _bumper_t: float = 0.0
@@ -58,15 +69,12 @@ var _dev_done: bool = false
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_font = UITheme.font()
-	# [g7] Slots in the one panel look (ui/inst.gd): square-cornered, no glow; the tool in hand
-	# has the amber edge (a light plate in the hardware variant).
-	_sb_slot = Inst.chip(0, 0.8)
-	_sb_sel = Inst.chip(0, 0.8)
-	_sb_sel.border_color = CYAN
-	_sb_sel.set_border_width_all(2)
-	_sb_locked = Inst.chip(0, 0.3)
-	_sb_locked.border_color = Color(1, 1, 1, 0.07)
+	_font = HudReadable.font()  # [hudpro] the HUD labels' weight (the thin menu font vanished at 12 px)
+	_sb_slot = UITheme.box(Color(0.03, 0.04, 0.05, 0.5), Color(0.9, 0.9, 0.85, 0.22), 1, 11, 0)
+	_sb_sel = UITheme.box(Color(0.05, 0.09, 0.11, 0.62), Color(CYAN, 0.9), 1, 11, 0)
+	_sb_sel.shadow_color = Color(CYAN, 0.18)
+	_sb_sel.shadow_size = 6
+	_sb_locked = UITheme.box(Color(0.03, 0.04, 0.05, 0.28), Color(1, 1, 1, 0.08), 1, 11, 0)
 	custom_minimum_size = Vector2(LEVEL_W + 120.0, 150.0)
 	if lumi:
 		lumi.leveled.connect(_on_leveled)
@@ -89,8 +97,8 @@ func set_core_charge(f: float) -> void:
 
 func set_hopper(fill: float, cap: float) -> void:
 	var r: float = fill / maxf(cap, 0.01)
-	if r >= 1.0 and _hopper >= 1.0:
-		_hopper_shake = 0.25
+	if r >= 1.0 and _hopper >= 1.0 and r > _hopper + 0.0001:
+		_hopper_flash = 0.4
 	_hopper = r
 
 
@@ -168,6 +176,16 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 
 
+## A bumper held zooms (RB closer, LB farther, as their zoom_in / zoom_out taps). The hotbar takes
+## the bumper press for the tool, so the camera never saw it: once a second tool was found, a
+## controller had no zoom at all.
+func _hold_zoom(delta: float) -> void:
+	var c: Camera3D = get_viewport().get_camera_3d()
+	var sc: SphereCam = c.get_parent() as SphereCam if c else null
+	if sc and sc.input_enabled and _can_take_input():
+		sc.zoom_by(exp(-1.0 * delta * float(_bumper)))
+
+
 # --- Events ----------------------------------------------------------------------------------
 
 func _on_xp(amount: int, _source: String) -> void:
@@ -178,7 +196,7 @@ func _on_xp(amount: int, _source: String) -> void:
 func _on_leveled(lv: int, reward_text: String) -> void:
 	_lvl_num = lv
 	_lvl_text = reward_text
-	_lvl_t = 3.6
+	_lvl_t = LVL_S
 	_shown_level = lv
 	_shown_xp = 0.0
 	Audio.play("chime", 1.32, -7.0, 0.0)
@@ -204,16 +222,15 @@ func _process(delta: float) -> void:
 		_shown_level = int(st.get("level", 1))
 		_shown_xp = lerpf(_shown_xp, LumiLevel.progress(), clampf(delta * 6.0, 0.0, 1.0))
 	_xp_tick_t = maxf(0.0, _xp_tick_t - delta)
-	if _xp_tick_t > 0.0:
-		_lvl_show = LEVEL_SHOW_S
-	_lvl_show = maxf(0.0, _lvl_show - delta)
 	if _xp_tick_t <= 0.0:
 		_xp_tick = 0
 	_core_t = maxf(0.0, _core_t - delta)
 	_tool_name_t = maxf(0.0, _tool_name_t - delta)
-	_hopper_shake = maxf(0.0, _hopper_shake - delta)
+	_hopper_flash = maxf(0.0, _hopper_flash - delta)
 	if _bumper != 0:
 		_bumper_t += delta
+		if _bumper_t >= HOLD_ZOOM_S:
+			_hold_zoom(delta)
 	# Duck-typed Bloom Core (story/core_charge.gd exposes `shown`), so no hard dependency.
 	var cc: Variant = world.get("core_charge") if world else null
 	if cc is Object and (cc as Object).get("shown") != null:
@@ -237,63 +254,58 @@ func _apply_dev() -> void:
 # --- Drawing ---------------------------------------------------------------------------------
 
 func _row_w() -> float:
-	return TOOLS.size() * SLOT + (TOOLS.size() - 1) * GAP
+	return _shown() * SLOT + (_shown() - 1) * GAP
+
+
+## [v13goals] Slots drawn: only the scoop while nobody plants by hand (no locked seed or can slots).
+func _shown() -> int:
+	return 1 if AutoGrow.on() else TOOLS.size()
 
 
 func _text(pos: Vector2, s: String, sz: int, col: Color, align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_CENTER, outline: bool = true) -> void:
 	var w: float = _font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, sz).x
 	var x: float = pos.x - (w * 0.5 if align == HORIZONTAL_ALIGNMENT_CENTER else (w if align == HORIZONTAL_ALIGNMENT_RIGHT else 0.0))
-	if outline:
-		draw_string_outline(_font, Vector2(x, pos.y), s, HORIZONTAL_ALIGNMENT_LEFT, -1, sz, 4, Color(0, 0, 0, 0.45 * col.a))
+	if outline:  # [hudpro] the labels' halo (HudReadable), a pixel low
+		draw_string_outline(_font, Vector2(x, pos.y + 1.0), s, HORIZONTAL_ALIGNMENT_LEFT, -1, sz, HudReadable.HALO_PX, Color(HudReadable.HALO, HudReadable.HALO.a * col.a))
 	draw_string(_font, Vector2(x, pos.y), s, HORIZONTAL_ALIGNMENT_LEFT, -1, sz, col)
 
 
 func _draw() -> void:
 	var cx: float = size.x * 0.5
 	var bottom: float = size.y
-	var hop_y: float = bottom - 10.0
-	var slot_y: float = hop_y - 10.0 - SLOT
-	var lvl_y: float = slot_y - RAISE - 24.0
+	var hop_y: float = bottom - 12.0
+	var slot_y: float = hop_y - 12.0 - SLOT
+	var lvl_y: float = slot_y - RAISE - 18.0
 	_draw_level(cx, lvl_y)
 	_draw_slots(cx, slot_y)
 	_draw_hopper(cx, hop_y)
 
 
-## [g7] Seconds the level bar stays up after XP comes in. In play it was a bare "1" over a thin
-## line that nothing explained; it now shows only when it has news (XP earned, a level-up), always
-## with its "LV" label, and all the time in the Full HUD mode.
-const LEVEL_SHOW_S: float = 4.0
-var _lvl_show: float = 0.0
-
-
 func _draw_level(cx: float, y: float) -> void:
-	if Settings.hud_mode != Settings.HudMode.FULL and _lvl_show <= 0.0 and _lvl_t <= 0.0 and _core_t <= 0.0:
-		return
 	var x0: float = cx - LEVEL_W * 0.5
-	var flash: float = clampf((_lvl_t - 2.6) / 1.0, 0.0, 1.0)  # first second of a level-up
-	var glow: float = clampf(_lvl_t / 0.8, 0.0, 1.0) if _lvl_t > 0.0 else 0.0
-	# Track, fill and a soft head.
-	draw_rect(Rect2(x0 - 1.0, y - 1.0, LEVEL_W + 2.0, 5.0), Color(0, 0, 0, 0.35))
-	draw_rect(Rect2(x0, y, LEVEL_W, 3.0), Color(1, 1, 1, 0.16))
-	var f: float = 1.0 if flash > 0.0 else _shown_xp
-	var col: Color = XP_COL.lerp(Color.WHITE, flash * 0.7)
+	var since: float = LVL_S - _lvl_t if _lvl_t > 0.0 else 99.0  # seconds into a level-up
+	var flash: float = 1.0 - clampf(since / 1.2, 0.0, 1.0)  # [hudpro] bright at once, eases back over 1.2 s
+	# Track and fill: one hairline bar, no ticks or head dot.
+	draw_rect(Rect2(x0 - 1.0, y - 1.0, LEVEL_W + 2.0, 5.0), Color(0, 0, 0, 0.3))
+	draw_rect(Rect2(x0, y, LEVEL_W, 3.0), Color(1, 1, 1, 0.14))
+	var f: float = 1.0 if since < 1.0 else _shown_xp
+	var col: Color = XP_COL.lerp(Color.WHITE, flash * 0.6)
 	if f > 0.0:
 		draw_rect(Rect2(x0, y, LEVEL_W * f, 3.0), col)
-		draw_rect(Rect2(x0, y - 1.0, LEVEL_W * f, 5.0), Color(col, 0.18 + 0.3 * glow))
-		draw_circle(Vector2(x0 + LEVEL_W * f, y + 1.5), 2.2, Color(col, 0.9))
-	# Quarter ticks.
-	for k: int in range(1, 4):
-		draw_line(Vector2(x0 + LEVEL_W * k * 0.25, y - 1.0), Vector2(x0 + LEVEL_W * k * 0.25, y + 4.0), Color(0, 0, 0, 0.35), 1.0)
-	# Level number (pops on level-up).
-	var pop: float = 1.0 + 0.35 * flash
-	var num_sz: int = int(round(18.0 * pop))
-	_text(Vector2(cx, y - 6.0), str(_shown_level), num_sz, XP_COL.lerp(Color.WHITE, 0.25 + 0.5 * flash))
-	if true:
-		_text(Vector2(cx - 18.0, y - 7.0), "LV", 12, Color(UITheme.MUTED, 0.9), HORIZONTAL_ALIGNMENT_RIGHT)
+		if flash > 0.0:
+			draw_rect(Rect2(x0, y - 1.0, LEVEL_W * f, 5.0), Color(col, 0.25 * flash))
+	# "LEVEL 7": a caption and the number, centred over the bar (the number alone read as a stray digit).
+	var cap: String = tr("Level").to_upper()
+	var num: String = str(_shown_level)
+	var wc: float = _font.get_string_size(cap, HORIZONTAL_ALIGNMENT_LEFT, -1, HudReadable.PX_CAPTION).x
+	var wn: float = _font.get_string_size(num, HORIZONTAL_ALIGNMENT_LEFT, -1, HudReadable.PX_TITLE).x
+	var lx: float = cx - (wc + 6.0 + wn) * 0.5
+	_text(Vector2(lx, y - 8.0), cap, HudReadable.PX_CAPTION, Color(UITheme.MUTED, 0.95).lerp(Color.WHITE, flash * 0.5), HORIZONTAL_ALIGNMENT_LEFT)
+	_text(Vector2(lx + wc + 6.0, y - 8.0), num, HudReadable.PX_TITLE, UITheme.CREAM.lerp(XP_COL, 0.35).lerp(Color.WHITE, flash * 0.7), HORIZONTAL_ALIGNMENT_LEFT)
 	# XP tick at the right end.
 	if _xp_tick > 0 and _lvl_t <= 0.0:
 		var a: float = clampf(_xp_tick_t / 0.5, 0.0, 1.0)
-		_text(Vector2(x0 + LEVEL_W + 8.0, y + 5.0), tr("+%d XP") % _xp_tick, 12, Color(XP_COL, 0.85 * a), HORIZONTAL_ALIGNMENT_LEFT)
+		_text(Vector2(x0 + LEVEL_W + 10.0, y + 4.5), tr("+%d XP") % _xp_tick, HudReadable.PX_CAPTION, Color(XP_COL, 0.85 * a), HORIZONTAL_ALIGNMENT_LEFT)
 	# Bloom Core ring at the left end.
 	if _core >= 0.0:
 		var c := Vector2(x0 - 14.0, y + 1.5)
@@ -303,18 +315,13 @@ func _draw_level(cx: float, y: float) -> void:
 		draw_circle(c, 1.6, Color(CORE_COL, 0.4 + 0.5 * _core))
 		var show_pct: float = 1.0 if Settings.hud_mode == Settings.HudMode.FULL else clampf(_core_t / 0.6, 0.0, 1.0)
 		if show_pct > 0.01:
-			_text(Vector2(c.x - 10.0, y + 5.5), tr("CORE %d%%") % int(floor(_core * 100.0 + 0.001)), 12, Color(CORE_COL, 0.85 * show_pct), HORIZONTAL_ALIGNMENT_RIGHT)
-	# Level-up banner: "LEVEL 7" and the reward line, rising slightly and fading.
-	if _lvl_t > 0.0:
-		var a2: float = clampf(_lvl_t / 0.6, 0.0, 1.0) * clampf((3.6 - _lvl_t) / 0.25, 0.0, 1.0)
-		var rise: float = (1.0 - clampf((3.6 - _lvl_t) / 0.4, 0.0, 1.0)) * 6.0
-		_text(Vector2(cx, y - 30.0 + rise), "L E V E L   %d" % _lvl_num, 18, Color(Color.WHITE.lerp(XP_COL, 0.35), a2))
-		if _lvl_text != "":
-			_text(Vector2(cx, y - 52.0 + rise), _lvl_text, 13, Color(UITheme.GOLD, 0.95 * a2))
-		# Thin light sweeping out along the bar.
-		var sweep: float = clampf((3.6 - _lvl_t) / 0.7, 0.0, 1.0)
-		var hw: float = LEVEL_W * 0.5 * sweep
-		draw_line(Vector2(cx - hw, y + 1.5), Vector2(cx + hw, y + 1.5), Color(1, 1, 1, 0.8 * (1.0 - sweep)), 2.0)
+			_text(Vector2(c.x - 11.0, y + 4.5), tr("CORE %d%%") % int(floor(_core * 100.0 + 0.001)), HudReadable.PX_CAPTION, Color(CORE_COL, 0.85 * show_pct), HORIZONTAL_ALIGNMENT_RIGHT)
+	# Level-up: the reward fades in on the readout's line, just right of the number (a 4 px slide),
+	# holds and fades; "LEVEL 8" itself never moves. No extra line up into the subtitle's room.
+	if _lvl_t > 0.0 and _lvl_text != "":
+		var a2: float = clampf(_lvl_t / 0.6, 0.0, 1.0) * clampf(since / 0.3, 0.0, 1.0)
+		var slide: float = (1.0 - clampf(since / 0.4, 0.0, 1.0)) * 4.0
+		_text(Vector2(lx + wc + 6.0 + wn + 12.0 - slide, y - 8.0), "·  " + _lvl_text, HudReadable.PX_CAPTION, Color(UITheme.CREAM, 0.95 * a2), HORIZONTAL_ALIGNMENT_LEFT)
 
 
 func _draw_slots(cx: float, y: float) -> void:
@@ -322,7 +329,7 @@ func _draw_slots(cx: float, y: float) -> void:
 	var x0: float = cx - rw * 0.5
 	var pad: bool = Settings.last_input_pad
 	var multi: bool = unlocked_count() >= 2
-	for i: int in TOOLS.size():
+	for i: int in _shown():
 		var tdef: Dictionary = TOOLS[i]
 		var on: bool = unlocked(i)
 		var s: float = _sel_anim[i]
@@ -332,8 +339,9 @@ func _draw_slots(cx: float, y: float) -> void:
 		else:
 			draw_style_box(_sb_slot, r)
 			if s > 0.01:
-				_sb_sel.border_color = Color(CYAN, s)
-				_sb_sel.bg_color = Inst.chip_fill(0.8 * s)
+				_sb_sel.border_color = Color(CYAN, 0.9 * s)
+				_sb_sel.shadow_color = Color(CYAN, 0.18 * s)  # [hudpro] steady (it breathed)
+				_sb_sel.bg_color = Color(0.05, 0.09, 0.11, 0.62 * s)
 				draw_style_box(_sb_sel, r)
 		var c: Vector2 = r.get_center() + Vector2(0, -1)
 		var icol: Color = UITheme.CREAM.lerp(Color.WHITE, s) if on else Color(UITheme.MUTED, 0.45)
@@ -342,8 +350,7 @@ func _draw_slots(cx: float, y: float) -> void:
 			var fh: float = (SLOT - 4.0) * clampf(_hopper / 1.15, 0.0, 1.0)
 			if fh > 0.5:
 				var hc: Color = _hopper_color()
-				draw_rect(Rect2(r.position.x + 2.0, r.end.y - 2.0 - fh, SLOT - 4.0, fh), Color(hc, 0.1))
-				draw_line(Vector2(r.position.x + 6.0, r.end.y - 2.0 - fh), Vector2(r.end.x - 6.0, r.end.y - 2.0 - fh), Color(hc, 0.55), 1.0)
+				draw_rect(Rect2(r.position.x + 2.0, r.end.y - 2.0 - fh, SLOT - 4.0, fh), Color(hc, 0.13))  # [hudpro] a tint only: its top line crossed the key number
 		HudIcons.draw(self, str(tdef["icon"]), c, 15.0, icol, 1.6)
 		if not on:
 			HudIcons.draw(self, "lock", r.position + Vector2(SLOT - 11.0, 12.0), 8.0, Color(UITheme.MUTED, 0.6), 1.2)
@@ -353,7 +360,7 @@ func _draw_slots(cx: float, y: float) -> void:
 		if pad:
 			_draw_pad_glyph(r.position + Vector2(10.0, 10.0), str(tdef["action"]), kc)
 		else:
-			_text(r.position + Vector2(7.0, 15.0), Settings.glyph(str(tdef["action"])), 12, kc, HORIZONTAL_ALIGNMENT_LEFT, false)
+			_text(r.position + Vector2(7.0, 15.0), Settings.glyph(str(tdef["action"])), HudReadable.PX_CAPTION, kc, HORIZONTAL_ALIGNMENT_LEFT, false)
 		# Counter.
 		var cnt: String = ""
 		var ccol: Color = UITheme.CREAM
@@ -366,15 +373,15 @@ func _draw_slots(cx: float, y: float) -> void:
 			ccol = UITheme.CREAM if wf > 0.15 else Color(1.0, 0.55, 0.4)
 			# Thin water gauge along the slot's bottom edge.
 			draw_line(Vector2(r.position.x + 8.0, r.end.y - 4.0), Vector2(r.end.x - 8.0, r.end.y - 4.0), Color(1, 1, 1, 0.12), 2.0)
-			draw_line(Vector2(r.position.x + 8.0, r.end.y - 4.0), Vector2(r.position.x + 8.0 + (SLOT - 16.0) * wf, r.end.y - 4.0), Color(UITheme.CREAM, 0.9), 2.0)
+			draw_line(Vector2(r.position.x + 8.0, r.end.y - 4.0), Vector2(r.position.x + 8.0 + (SLOT - 16.0) * wf, r.end.y - 4.0), Color(0.55, 0.8, 1.0, 0.9), 2.0)
 		if cnt != "":
-			_text(Vector2(r.end.x - 6.0, r.end.y - (9.0 if i == 2 else 6.0)), cnt, 12, ccol, HORIZONTAL_ALIGNMENT_RIGHT)
+			_text(Vector2(r.end.x - 6.0, r.end.y - (9.0 if i == 2 else 6.0)), cnt, HudReadable.PX_CAPTION, ccol, HORIZONTAL_ALIGNMENT_RIGHT)
 	# Selected tool name, briefly after a switch (always in Full).
 	if patch and (_tool_name_t > 0.0 or Settings.hud_mode == Settings.HudMode.FULL) and multi:
 		var a: float = 1.0 if Settings.hud_mode == Settings.HudMode.FULL else clampf(_tool_name_t / 0.5, 0.0, 1.0)
 		var sr := Rect2(x0 + patch.tool * (SLOT + GAP), y - RAISE, SLOT, SLOT)
 		if _lvl_t <= 0.0:
-			_text(Vector2(sr.get_center().x, y - RAISE - 7.0), tr(str(TOOLS[patch.tool]["name"])), 12, Color(CYAN, 0.9 * a))
+			_text(Vector2(sr.get_center().x, y - RAISE - 7.0), tr(str(TOOLS[patch.tool]["name"])), HudReadable.PX_CAPTION, Color(CYAN, 0.9 * a))
 	# Bumper glyphs on a pad.
 	if pad and multi:
 		_pill(Vector2(x0 - 22.0, y + SLOT * 0.5), "LB")
@@ -417,27 +424,26 @@ func _hopper_color() -> Color:
 	return UITheme.CREAM
 
 
+## The chest's fill beside its bar, in whole units like every other number on the HUD (it read
+## "13.0 / 12"): the fill rounded down, so the number never says full before the bar does.
+static func chest_text(fill: float, capacity: float) -> String:
+	return "%d / %d" % [int(floor(fill + 0.0001)), int(round(capacity))]
+
+
 func _draw_hopper(cx: float, y: float) -> void:
-	var off := Vector2(sin(Time.get_ticks_msec() * 0.08) * 3.0 * _hopper_shake / 0.25, 0)
 	var x0: float = cx - HOPPER_W * 0.5
 	var scale_max: float = 1.15
 	var band: Array = Economy.cube_rules.get("perfect_band", [0.9, 1.0])
 	var pal: Dictionary = UITheme.meter_colors()
-	var o := Vector2(x0, y) + off
-	draw_rect(Rect2(o - Vector2(1, 1), Vector2(HOPPER_W + 2.0, 4.0)), Color(0, 0, 0, 0.35))
-	draw_rect(Rect2(o, Vector2(HOPPER_W, 2.0)), Color(1, 1, 1, 0.16))
+	var o := Vector2(x0, y)
+	draw_rect(Rect2(o - Vector2(1, 1), Vector2(HOPPER_W + 2.0, 4.0)), Color(0, 0, 0, 0.3))
+	draw_rect(Rect2(o, Vector2(HOPPER_W, 2.0)), Color(1, 1, 1, 0.14))
 	var b0: float = float(band[0]) / scale_max * HOPPER_W
 	var b1: float = float(band[1]) / scale_max * HOPPER_W
 	draw_rect(Rect2(o + Vector2(b0, -2.0), Vector2(b1 - b0, 6.0)), pal["band"])
 	var w: float = clampf(_hopper / scale_max, 0.0, 1.0) * HOPPER_W
 	if w > 0.0:
-		draw_rect(Rect2(o, Vector2(w, 2.0)), _hopper_color())
+		draw_rect(Rect2(o, Vector2(w, 2.0)), _hopper_color().lerp(Color.WHITE, 0.5 * clampf(_hopper_flash / 0.4, 0.0, 1.0)))
 	draw_line(o + Vector2(b1, -4.0), o + Vector2(b1, 6.0), Color(1, 1, 1, 0.6), 1.0)
-	# [g7] A small chest in front of the bar: the bar is how full Lumi's chest is.
-	var bc := o + Vector2(-16.0, 1.0)
-	var box := Rect2(bc - Vector2(6.0, 4.5), Vector2(12.0, 9.0))
-	draw_rect(box, Color(0, 0, 0, 0.35))
-	draw_rect(box, Color(UITheme.CREAM, 0.9), false, 1.2)
-	draw_line(Vector2(box.position.x, bc.y - 1.5), Vector2(box.end.x, bc.y - 1.5), Color(UITheme.CREAM, 0.9), 1.2)
 	if patch and (patch.compartment.fill > 0.0 or Settings.hud_mode == Settings.HudMode.FULL):
-		_text(o + Vector2(HOPPER_W + 8.0, 5.0), "%.1f / %.0f" % [patch.compartment.fill, patch.capacity()], 12, Color(UITheme.MUTED, 0.95), HORIZONTAL_ALIGNMENT_LEFT)
+		_text(o + Vector2(HOPPER_W + 10.0, 4.0), chest_text(patch.compartment.fill, patch.capacity()), HudReadable.PX_CAPTION, Color(UITheme.MUTED, 0.95), HORIZONTAL_ALIGNMENT_LEFT)

@@ -24,11 +24,26 @@ const LINES: Array[Array] = [
 
 var world: Node
 
+var _mine: bool = false  # this node set `playing`
+
+
+func mark_playing() -> void:
+	playing = true
+	_mine = true
+
+
+## `playing` is static and outlives the scene: a quit to the title mid-play left it set, and after
+## Continue nothing that waits on it ran again (tests/test_story_flags_reset.gd).
+func _exit_tree() -> void:
+	if _mine:
+		_mine = false
+		playing = false
+
 
 func play() -> void:
 	if playing:
 		return
-	playing = true
+	mark_playing()
 	print("[home] the Cradle answers")
 	var c := Cine.new()
 	c.world = world

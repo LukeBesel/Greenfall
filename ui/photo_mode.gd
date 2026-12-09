@@ -125,6 +125,8 @@ func block_reason(from_menu: bool = false) -> String:
 	if not from_menu:
 		if world.has_method("any_modal_open") and bool(world.call("any_modal_open")):
 			return "modal"
+		if get_tree().paused or (world.has_method("any_screen_open") and bool(world.call("any_screen_open"))):
+			return "modal"  # the map, the radio: one screen at a time
 		var cam: Variant = world.get("cam")
 		if cam is Object and not bool((cam as Object).get("input_enabled")):
 			return tr("Photo mode isn't available during a cinematic.")
