@@ -120,6 +120,9 @@ void fragment() {
 	float tl2 = dot(tri(tex_rubble, wpos * 0.23 + 3.7, w), vec3(0.333));
 	vec3 trash = mix(vec3(0.07, 0.07, 0.08), vec3(0.4, 0.31, 0.22), smoothstep(0.3, 0.46, tl));
 	trash = mix(trash, vec3(0.6, 0.56, 0.48), smoothstep(0.55, 0.66, tl2) * 0.7);  // [first-hour] was paler and wider: the far land read as bare sand from the air
+	// [first-hour] Owner's reference: dark, grimy, wet street ground, not bright orange dry dirt. The
+	// trashed ground sits darker and greyer (its warmth stays in the low sun and the rust).
+	dirt = mix(dirt, vec3(dot(dirt, vec3(0.3, 0.5, 0.2))) * vec3(0.92, 0.95, 1.0), 0.38) * 0.8;
 	dirt = mix(dirt, trash, far_k * 0.7) * tint_dirt;
 	vec3 clean = tri(tex_clean, p, w) * vec3(0.95, 0.93, 0.9) * tint_clean;
 	vec3 grass = tri(tex_grass, p * 0.8, w) * vec3(0.85, 1.0, 0.8) * tint_grass;
@@ -267,7 +270,9 @@ void fragment() {
 		float fres = 0.05 + 0.95 * pow(1.0 - ndv, 4.0);  // [first-hour] as sphere_water.gdshader
 		vec3 rv = reflect(-vw, nw);
 		float el = clamp(dot(rv, up) + sl * 2.0, 0.0, 1.0);
-		vec3 sky = mix(sky_hor, sky_zen, mix(0.3, 0.05, sky_low) + mix(0.7, 0.95, sky_low) * smoothstep(0.0, 0.45, el));
+		vec3 sky = mix(sky_hor, sky_zen, mix(0.3, 0.05, sky_low) + mix(0.7, 0.95, sky_low) * smoothstep(0.0, mix(0.45, 0.85, sky_low), el));  // [first-hour] low sun: the warm band reaches higher in the mirror
+		fres = min(1.0, fres + 0.16 * sky_low);
+		sky = mix(sky, vec3(dot(sky, vec3(0.3, 0.5, 0.2))) * vec3(0.9, 0.96, 1.0), 0.35 * (1.0 - c) * (1.0 - sky_low));  // dirty water: a greyed sky, as the near surface
 		vec3 rvh = rv - up * dot(rv, up);  // [first-hour] the low sun's glow in the water (as sphere_water.gdshader)
 		vec3 sdh = sun_dir - up * dot(sun_dir, up);
 		float toward = pow(max(dot(normalize(rvh + vec3(1e-5)), normalize(sdh + vec3(1e-5))), 0.0), 3.0) * sky_low * sun_vis;
@@ -291,10 +296,22 @@ void fragment() {
 	// [art3] Damp patches and standing puddles on level ground (world-space noise, so they stay put
 	// and cross cell borders): damp ground is darker and a little glossy, a puddle is a dark mirror.
 	// Grass drinks them; the far shell only gets the darkening.
-	float level = smoothstep(0.985, 0.998, dot(wnrm, normalize(wpos)));
+	float level = smoothstep(0.965, 0.992, dot(wnrm, normalize(wpos)));  // [first-hour] was 0.985..0.998: hardly any ground counted as level
 	float soak = wetness * (1.0 - green * 0.8) * (1.0 - water);
 	float damp = smoothstep(0.3, 0.56, pn) * soak;
-	float puddle = smoothstep(0.6, 0.64, pn) * soak * level * (1.0 - far_shell);
+	float puddle = smoothstep(0.575, 0.62, pn) * soak * level * (1.0 - far_shell);  // [first-hour] a few more (was 0.6..0.64)
+	// [first-hour] A puddle mirrors our own sky (as the water does: the renderer's probe showed a grey
+	// smear on opengl3), warm toward a low sun; damp ground takes a faint sheen of it.
+	if (damp > 0.01 && far_shell < 0.5) {
+		float pf = 0.16 + 0.84 * pow(1.0 - clamp(dot(up, vw), 0.0, 1.0), 3.0);  // more than physics from the high play camera: a puddle must read as a mirror
+		vec3 prv = reflect(-vw, up);
+		vec3 psky = mix(sky_hor, sky_zen, (0.15 + 0.85 * smoothstep(0.0, 0.5, clamp(dot(prv, up), 0.0, 1.0))) * mix(1.0, 0.45, sky_low));  // low sun: more of the warm band, less of the blue dome
+		vec3 prh = prv - up * dot(prv, up);
+		vec3 psd = sun_dir - up * dot(sun_dir, up);
+		float ptw = pow(max(dot(normalize(prh + vec3(1e-5)), normalize(psd + vec3(1e-5))), 0.0), 3.0) * sky_low * sun_vis;
+		psky = mix(psky, sun_col * vec3(1.0, 0.84, 0.66), ptw * 0.55);
+		sheen += psky * pf * (puddle * 0.85 + damp * (1.0 - puddle) * 0.1) * mix(1.4, 1.0, sky_day);
+	}
 	col *= mix(1.0, 0.66, wetness * (1.0 - green * 0.6) * (1.0 - water) * 0.6);  // the whole ground sits darker
 	col *= mix(1.0, 0.7, damp);
 	col = mix(col, col * 0.4 + vec3(0.004, 0.006, 0.008), puddle);

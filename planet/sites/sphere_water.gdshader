@@ -144,7 +144,7 @@ void fragment() {
 	float ndv = clamp(dot(nw, vw), 0.0, 1.0);
 	// [first-hour] A little more mirror from the high play camera (it was 2% and the fifth power: the
 	// water showed only its body colour unless seen almost flat).
-	float fres = 0.05 + 0.95 * pow(1.0 - ndv, 4.0);
+	float fres = min(1.0, 0.05 + 0.16 * sky_low + 0.95 * pow(1.0 - ndv, 4.0));
 
 	// [water] Waves lapping in. dist: metres to land, bent by a slow noise so the crests wander
 	// instead of copying the hex shoreline. ph grows outward and with time, so a crest (fixed ph)
@@ -219,7 +219,7 @@ void fragment() {
 	// horizon colour at grazing angles, dimmed by night; murky water mirrors less.
 	vec3 rv = reflect(-vw, nw);
 	float el = clamp(dot(rv, up), 0.0, 1.0);
-	vec3 sky = mix(sky_hor, sky_zen, mix(0.3, 0.05, sky_low) + mix(0.7, 0.95, sky_low) * smoothstep(0.0, 0.45, el));  // blue-leaning by day: the dusty horizon alone read as concrete
+	vec3 sky = mix(sky_hor, sky_zen, mix(0.3, 0.05, sky_low) + mix(0.7, 0.95, sky_low) * smoothstep(0.0, mix(0.45, 0.85, sky_low), el));  // [first-hour] low sun: the warm band reaches higher in the mirror (the shaded water was near black); blue-leaning by day: the dusty horizon alone read as concrete
 	// [water] A film on stagnant water: the sky it mirrors is greyed and yellowed, not blue.
 	vec3 dull = vec3(dot(sky, vec3(0.3, 0.5, 0.2))) * vec3(0.9, 0.96, 1.0);
 	sky = mix(mix(mix(sky, sky_zen, 0.35 * (1.0 - sky_low)), dull, 0.4), sky, c);

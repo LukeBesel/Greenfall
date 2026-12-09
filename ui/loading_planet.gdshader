@@ -15,8 +15,8 @@ uniform vec2 res = vec2(1280.0, 720.0);
 
 const vec3 SKY_TOP = vec3(0.011, 0.019, 0.044);
 const vec3 SKY_MID = vec3(0.034, 0.030, 0.040);
-const vec3 GREEN_A = vec3(0.17, 0.31, 0.11);
-const vec3 GREEN_B = vec3(0.27, 0.42, 0.155);
+const vec3 GREEN_A = vec3(0.085, 0.2, 0.075);  // [first-hour] woods (it was two flat olive-limes)
+const vec3 GREEN_B = vec3(0.25, 0.37, 0.13);  // meadow
 const vec3 AIRGLOW = vec3(0.30, 0.62, 0.42);
 
 // The planet's own colours (ui/loading_screen.gd sets them per destination: Verdance, Ochre,
@@ -123,8 +123,13 @@ void fragment() {
 		// see lies on the chart's equator (no pole in view: no fan of streaks), and features
 		// foreshorten toward the limb as they should. A slow drift moves the land under the camera.
 		vec2 sp = vec2(atan(n.x, -n.y) + t * 0.0022, asin(n.z)) * 9.0;
-		float m = fbm4(sp * 2.4);
-		float m2 = fbm3(sp * 7.0 + 4.0);
+		// [first-hour] The coasts and patches were smooth blobs this close up (four octaves, hugely
+		// magnified at the bottom of the screen). The chart is bent by a slow noise and a fine layer
+		// frays every edge: bays, spits, ragged woods.
+		vec2 wp = sp + (vec2(vnoise(sp * 1.1 + 3.0), vnoise(sp * 1.1 + 41.0)) - 0.5) * 0.55;
+		float fine = fbm3(wp * 21.0 + 9.0);
+		float m = fbm4(wp * 2.4) + (fine - 0.5) * 0.045;
+		float m2 = fbm3(wp * 7.0 + 4.0) * 0.82 + fine * 0.18;
 		float sea = smoothstep(sea_level, sea_level - 0.025, m) * step(0.01, sea_level);
 		vec3 land = mix(land_a, land_b, smoothstep(0.35, 0.75, m2));
 		land = mix(land, land_dark, smoothstep(0.55, 0.8, vnoise(sp * 4.0 + 11.0) * 0.55 + m2 * 0.45) * 0.6);
@@ -137,7 +142,9 @@ void fragment() {
 		float g_front = g;
 		float lo = 0.38 - 0.07 * progress;
 		g *= smoothstep(lo, lo + 0.24, m2 * 0.6 + m * 0.6);  // patches, not paint
-		land = mix(land, mix(GREEN_A, GREEN_B, m2), g * 0.95);
+		land *= 0.8 + 0.4 * fine;  // relief
+		vec3 grn = mix(GREEN_A, GREEN_B, smoothstep(0.3, 0.7, m2 + (fine - 0.5) * 0.5)) * (0.85 + 0.3 * fine);
+		land = mix(land, grn, g * 0.95);
 		// Seas: a narrow band of light shallows along the coast, then deep water offshore.
 		float depth = smoothstep(sea_level - 0.012, sea_level - 0.09, m);
 		vec3 water = mix(sea_shallow, sea_deep, depth);
@@ -164,8 +171,8 @@ void fragment() {
 		float shimmer = 0.55 + 0.45 * vnoise(sp * vec2(6.0, 22.0) + vec2(0.0, t * 0.15));
 		float cloud_free = 1.0 - cl * 0.8;
 		float fres = pow(1.0 - n.z, 5.0);
-		vec3 sky_seen = mix(sky_low * 2.0 + vec3(0.02, 0.04, 0.07), mix(vec3(0.34, 0.40, 0.46), haze * 0.75, 0.45), sun_side);
-		c = mix(c, sky_seen, sea * cloud_free * clamp(fres * 1.6, 0.0, 0.85) * (0.35 + 0.65 * lit));
+		vec3 sky_seen = mix(sky_low * 2.0 + vec3(0.02, 0.05, 0.09), mix(vec3(0.2, 0.31, 0.42), haze * 0.75, 0.5), sun_side);  // [first-hour] bluer: the seas read as grey slabs
+		c = mix(c, sky_seen, sea * cloud_free * clamp(fres * 1.6, 0.0, 0.6) * (0.35 + 0.65 * lit));
 		float path = clamp((pow(spec, 30.0) * 0.55 + pow(spec, 90.0) * 0.6 * shimmer) * shimmer * sun_side, 0.0, 0.75);
 		c = mix(c, mix(haze, sun_col, 0.6) * 0.95, sea * cloud_free * path);
 		// Atmosphere seen through the edge: a warm haze that thickens toward the limb (a little
