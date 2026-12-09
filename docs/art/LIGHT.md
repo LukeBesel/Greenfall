@@ -31,6 +31,19 @@ the Mac (Metal, Forward+, High, 60 fps). Boards: `light_board.jpg`, `regrowth_bo
 | Lumi close, dusk | 74 -> 85 | 1.17 -> 0.13 | 0.56 -> 0.30 | 36 -> 48 |
 | Lake, night | 56 -> 64 | 0.71 -> 0.00 | 0.61 -> 0.45 | 56 -> 62 |
 
+## 9 Dec: after the art director's second review
+- Regrowth stands in drifts with soil between (`CellVerdure.drift`, the same noise thins the sward in the ground shader), as
+  compact olive tufts (the kit's soft tussock); woods are birch, oak and pine only; flowers and bush blossom are faded.
+- The ground haze thins to 30% as the camera rises from 18 to 90 m (the sea and the town from the air were a tan blur).
+- Dusk fill up again (1.6 at the lowest sun) and a lighter sward: the cleaned field at dusk is 33-46 on the ground band (was 21-34).
+- On the goals track's base (planting removed) the garden marks every clean hex planted within minutes; regrowth counted
+  only plain clean cells, so green and plants vanished and the hex drew as dry yellow turf. Clean land in any green stage
+  (states 1-4) now keeps its regrowth (`CellVerdure.target_of`, tests/test_cell_verdure.gd fails without it).
+- Perf budget (docs/PERFORMANCE.md): the kit draws 12 surfaces (was 34) and 3 shadow casters (was 19, near trees only).
+  Measured in the rendered stages run on open land, Low, Lumi in the middle of 127 grown hexes: 5.9k triangles at level 1,
+  15.7k at 2, 62.6k at 3, 87.4k at 4, 90.7k at 5 (budget 250k). Not measured at Medium to Ultra or on the Mac.
+- Not done: `sphere_water.gd`'s dead F_NEAR scan; the black-MultiMesh check for meadow.gd and the ivy cards; the film's sky shot.
+
 ## Open
 - Cleaned land at dusk sits under the art direction's ground number (27-39, wanted 40+) where a building shades the field.
 - Town edge and Lumi close at noon: 0.7-1.0% crushed (dark window glass and tyres), over the 0.5% bar.
