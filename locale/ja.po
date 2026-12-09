@@ -2092,7 +2092,7 @@ msgstr "目標達成  ·  %s"
 msgid "Baler in! Fill your chest, then press [%s] for a bale."
 msgstr "ベーラー設置！チェストを満たして [%s] でベールを作ろう。"
 
-#: story/objectives.gd:1431 story/objectives.gd:1706 tools/walk_opening.gd:1031
+#: story/objectives.gd:1431 story/objectives.gd:1708 tools/walk_opening.gd:1031
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "胸がいっぱい。[%s] を押してベールを作ろう。"
 
@@ -2104,47 +2104,47 @@ msgstr "探知機が近くに埋まったロボットのパーツを見つけた
 msgid "A part is buried nearby! Walk toward it until it beeps, then dig it up."
 msgstr "近くにパーツが埋まっている！ピッと鳴るまで近づいて、掘り出そう。"
 
-#: story/objectives.gd:1707
+#: story/objectives.gd:1709
 msgid "Your chest is full. Bring it to the bin."
 msgstr "胸がいっぱい。ゴミ箱へ運ぼう。"
 
-#: story/objectives.gd:1725 story/objectives.gd:1749
+#: story/objectives.gd:1727 story/objectives.gd:1760
 msgid "Too heavy. Upgrade Lift at the bench."
 msgstr "重すぎる。作業台でリフト力をアップグレードしよう。"
 
-#: story/objectives.gd:1736
+#: story/objectives.gd:1738
 msgid "Your chest is full. Follow the beam to this base's bin."
 msgstr "むねのタンクがいっぱい。ビームをたどって、この基地のゴミ箱へ。"
 
-#: story/objectives.gd:1736
+#: story/objectives.gd:1738
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "胸がいっぱい。おうちへ帰ろう。ゴミ箱は高い煙の下だよ。"
 
-#: story/objectives.gd:1742 tools/walk_travel.gd:391
+#: story/objectives.gd:1744 tools/walk_travel.gd:391
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "ゴミのかたまりを、この基地のゴミ箱の横のはかりへ運ぼう。"
 
-#: story/objectives.gd:1743
+#: story/objectives.gd:1747
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "ベールをおうちへ運ぼう。はかりは高い煙の下だよ。"
 
-#: story/objectives.gd:1743
+#: story/objectives.gd:1753
 msgid "Carry your bale to the scale by the bin."
 msgstr "ベールをゴミ箱のそばのはかりへ運ぼう。"
 
-#: story/objectives.gd:1755 ui/list_detail.gd:832
+#: story/objectives.gd:1766 ui/list_detail.gd:832
 msgid "Dig up parts and salvage junk to get them."
 msgstr "パーツを掘り出したり、ガラクタを分解したりすると手に入るよ。"
 
-#: story/objectives.gd:1764
+#: story/objectives.gd:1775
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "ロケットは発着場で待っている。リストの一番上がホームだ。"
 
-#: story/objectives.gd:1765
+#: story/objectives.gd:1776
 msgid "Head home: follow the beam to the tall smoke."
 msgstr "おうちへ帰ろう。光の柱を追って高い煙のところへ。"
 
-#: story/objectives.gd:1776
+#: story/objectives.gd:1787
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "ここには拾うものがない。もっとゴミのあるところへ歩こう。"
 
@@ -12260,6 +12260,14 @@ msgstr "ボットベイ。ロボット2体なら2倍速く片づく。"
 msgid "One robot can't clean a whole planet. Build another at the Bot Bay."
 msgstr "ロボット1体では星まるごとは片づけられない。ボットベイでもう1体作ろう。"
 
+#: data/objectives.json:objectives[hex10].desc
+msgid "Your robots help. The more is clean, the faster it greens."
+msgstr "ロボットが手伝ってくれる。きれいな場所が多いほど 早く緑になる。"
+
+#: data/objectives.json:objectives[hex10].lines
+msgid "On to ten clean hexes. Your robots are learning from you, Lumi."
+msgstr "次はきれいなヘックスを10個。ロボットたちはあなたを見て覚えているよ、Lumi。"
+
 #: data/objectives.json:objectives[haul].desc
 msgid "Bot Bay. It sells your robots' bales for you."
 msgstr "ボットベイ。ロボットのベールを代わりに売ってくれる。"
@@ -12271,14 +12279,6 @@ msgstr "掃除を続けよう。WREN が Haul Bug の設計図を探している
 #: data/objectives.json:objectives[haul].lines
 msgid "A Haul Bug carries bales for you. Build one at the Bot Bay."
 msgstr "Haul Bug がベールを運んでくれる。ボットベイで1体作ろう。"
-
-#: data/objectives.json:objectives[hex10].desc
-msgid "Your robots help. The more is clean, the faster it greens."
-msgstr "ロボットが手伝ってくれる。きれいな場所が多いほど 早く緑になる。"
-
-#: data/objectives.json:objectives[hex10].lines
-msgid "On to ten clean hexes. Your robots are learning from you, Lumi."
-msgstr "次はきれいなヘックスを10個。ロボットたちはあなたを見て覚えているよ、Lumi。"
 
 #: data/objectives.json:objectives[base2].text
 msgid "Rebuild the base to level 2"
