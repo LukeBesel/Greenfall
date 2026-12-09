@@ -868,6 +868,8 @@ func _count_state(sid: String, st: int) -> int:
 
 
 func _leave(a: Animal) -> void:
+	if a.hold:
+		return  # dev: a posed animal stays for its frame (tools/fauna_tour.sh)
 	a.state = St.LEAVE
 	a.t = 0.0
 	if a.anchor:
