@@ -338,6 +338,7 @@ var pulses: int = 0
 
 func pulse() -> void:
 	_pulse_t = PULSE_S
+	_trail_t = TRAIL_SHOW_S  # [guide] the nudge is for a player who has not moved on: the resting trail shows the way again
 	pulses += 1
 
 

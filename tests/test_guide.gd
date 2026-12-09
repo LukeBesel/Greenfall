@@ -211,3 +211,10 @@ func test_no_trail_is_drawn_onto_the_spot_lumi_stands_on() -> void:
 func test_the_beam_has_left_an_old_place_inside_the_audits_settle_time() -> void:
 	# tools/beam_audit.gd judges 0.9 s after a change; the card refreshes every 0.25 s
 	assert_lt(Objectives.REFRESH_S + Waypoint.MOVE_HOLD_S + 1.0 / Waypoint.FADE_OUT_PER_S, 0.8)
+
+
+func test_the_nudge_brings_the_resting_trail_back() -> void:
+	var w: Waypoint = _way(true)
+	w._trail_t = 0.0
+	w.pulse()
+	assert_almost_eq(w._trail_t, Waypoint.TRAIL_SHOW_S, 0.001)
