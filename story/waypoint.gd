@@ -140,7 +140,10 @@ func _trail_wanted(lumi_at: Vector3, delta: float) -> bool:
 ## been asked for during MOVE_HOLD_S (the beam jumped bin, hex, bin inside two seconds), and it moves
 ## by fading out where it stands and in at the new place: it slid across the yard as a streak when
 ## the two were under 30 m apart and popped at full strength when they were not.
-const MOVE_HOLD_S: float = 0.6
+## 0.3 s hold + 0.2 s fade-out: with the card's 0.25 s refresh the beam has left an old place within
+## 0.75 s (tools/beam_audit.gd judges 0.9 s after a change; 0.6 + 0.33 s was too slow for it).
+const MOVE_HOLD_S: float = 0.3
+const FADE_OUT_PER_S: float = 5.0
 const MOVE_SAME_M: float = 1.5
 var _shown: Variant = null
 var _lost_t: float = 0.0  # how long the shown place has not been asked for
@@ -355,7 +358,7 @@ func _process(delta: float) -> void:
 		has = false  # beam lies flat as a long white streak across the map
 	if has:
 		has = OrbitUp.ground_dist(p.global_position, _shown as Vector3) > NEAR_M  # [v1guide] along the ground (globe too)
-	_alpha = move_toward(_alpha, 1.0 if has else 0.0, delta * (2.0 if has else 3.0))
+	_alpha = move_toward(_alpha, 1.0 if has else 0.0, delta * (2.0 if has else FADE_OUT_PER_S))
 	visible = _alpha > 0.0
 	if not visible or not (_shown is Vector3) or p == null:
 		arrow.visible = false
