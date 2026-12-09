@@ -439,7 +439,6 @@ func _report(ran_s: float, vmem: int, tmem: int, load_info: Dictionary, vsync: i
 	return {
 		"version": 1,
 		"game": str(ProjectSettings.get_setting("application/config/version", "")),
-		"when_unix": int(Time.get_unix_time_from_system()),
 		"seconds": snappedf(ran_s, 0.1),
 		"frames": all.size(),
 		"fps": snappedf(r_all[0], 0.1),

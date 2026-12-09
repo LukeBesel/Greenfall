@@ -355,6 +355,13 @@ if [ -n "$ONLY" ]; then
 	ORDER="$sel"
 fi
 
+# One run at a time in a checkout: a second one would wipe the first one's results (it did: every
+# job of a finishing run read "did not finish").
+exec 9>screenshots/.check_exit.lock
+if ! flock -n 9; then
+	echo "[check_exit] FAIL: another tools/check_exit.sh is running in this checkout; wait for it"
+	exit 1
+fi
 TIMES=screenshots/check_exit_times.tsv
 : >"$TIMES"
 rm -f screenshots/check_exit_job_*.log screenshots/check_exit_job_*.code
