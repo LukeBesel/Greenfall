@@ -868,7 +868,8 @@ static func _part_ending() -> void:
 	var old_finale: bool = false
 	for k: int in 1600:
 		var st: String = "film" if VerdanceEnding.playing else ""
-		old_finale = old_finale or BloomFinale.playing
+		for n0: Node in w.get_children():  # its node (the ending film raises BloomFinale.playing too while it plays)
+			old_finale = old_finale or n0 is BloomFinale
 		for n: Node in w.get_children():
 			if n is CreditsRoll:
 				st = "credits"

@@ -1069,7 +1069,7 @@ static func _ending(so: SliceOrbit) -> void:
 		if VerdanceEnding.playing:
 			break
 		await _wait(tree, 0.5)
-	_check(VerdanceEnding.playing and not BloomFinale.playing, "beside the tower the ending film starts (and only that one)")
+	_check(VerdanceEnding.playing and not _old_finale_in(w), "beside the tower the ending film starts (and only that one)")
 	_check(not (p.input as PlayerInput).enabled, "Lumi stands still for it")
 	var hud0: Variant = w.get("hud")
 	_check(hud0 is CanvasLayer and not (hud0 as CanvasLayer).visible, "the HUD is out of the picture")
@@ -1915,6 +1915,15 @@ static func _off_road_guide(so: SliceOrbit, at: Vector3) -> bool:
 	var wt: Variant = ob.waypoint_target()
 	var own: Variant = hp._way._target if hp._way else null
 	return hp.card_text != "" and hp._card.visible and not (wt is Vector3 and (wt as Vector3).distance_to(at) < 1.5) and not (own is Vector3)
+
+
+## The old finale's film is in the world (its node, not BloomFinale.playing: the ending film raises
+## that flag too while it plays, so everything that waits for the ark finale waits for it).
+static func _old_finale_in(w: Node) -> bool:
+	for n: Node in w.get_children():
+		if n is BloomFinale:
+			return true
+	return false
 
 
 static func _wait_input(tree: SceneTree, p: Patch) -> void:
