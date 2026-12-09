@@ -465,6 +465,19 @@ const WORKER_PAINT := {
 		"modern": [Color(0.4, 0.41, 0.46), Color(0.6, 0.51, 0.72)], "hover": [Color(0.42, 0.43, 0.48), Color(0.63, 0.54, 0.75)],
 		"worked": Color(0.52, 0.41, 0.68), "eye": Color(0.8, 0.7, 1.0), "ring": Color(0.95, 0.75, 0.55)},
 }
+## [a1] A second paint scheme for the owner to compare, OFF by default: the Settler livery of
+## docs/ART_DIRECTION.md (the machines the Settlers left share Lumi's warm white shell and wear;
+## each kind keeps its role colour as ONE band and on its working tool). The owner's look above
+## stands unless he picks this one: nothing in the game turns it on. `--worker-livery` (dev flag)
+## builds it for a render. Faces, eyes and lights are the same in both.
+const SETTLER_LIVERY: bool = false
+const SETTLER_SHELL := {"salvage": Color(0.74, 0.7, 0.6), "restored": Color(0.83, 0.8, 0.73), "modern": Color(0.85, 0.82, 0.765), "hover": Color(0.85, 0.82, 0.765)}
+
+
+static func settler_livery() -> bool:
+	return SETTLER_LIVERY or DevHooks.has("worker-livery")
+
+
 ## Pivots and mounting points printed by build_workers.py (robot space, metres).
 const SC := {"head": Vector3(0, 0.7, -0.2), "eyes": Vector3(0, 0.839, -0.312), "antenna": Vector3(0.1, 0.925, -0.165), "boom": Vector3(0, 0.53, 0),
 	"bucket": Vector3(0, 0.2, -0.535), "ram_foot": Vector3(0.312, 0.25, 0.12), "ram_ear": Vector3(0.312, 0.4, -0.25), "wheel_r": 0.15,
@@ -660,10 +673,18 @@ func _build_worker(base_type: String) -> void:
 	# The role colour paints the shell ("paint") and the second colour the panels ("accent"); the
 	# booms, clamps, fork and bucket are worked parts in a deeper, more worn role colour.
 	var role: Color = cols[0]
+	var second: Color = cols[1]
+	var worked_c: Color = paint.get("worked", role.darkened(0.06))
+	if settler_livery():
+		# shell and head in Settler white, the kind's own colour on the band plates and the tool
+		var band: Color = paint.get("worked", cols[0])
+		role = SETTLER_SHELL[look]
+		second = band
+		worked_c = band.darkened(0.06)
 	_mats = {
 		"paint": _hero(role, 3.0, lk, 0.0, 0.36),
-		"accent": _hero(cols[1], 11.0, lk, 0.0, 0.38, -0.02),
-		"bucket": _hero((paint["worked"] as Color).darkened(0.08) if paint.has("worked") else role.darkened(0.12), 17.0, lk, 0.1, 0.4, -0.08),
+		"accent": _hero(second, 11.0, lk, 0.0, 0.38, -0.02),
+		"bucket": _hero(worked_c.darkened(0.06), 17.0, lk, 0.1, 0.4, -0.08),
 		"trim": _hero(Color(0.16, 0.17, 0.19), 7.0, lk, 0.35, 0.42, 0.05),
 		"dark": _hero(Color(0.1, 0.105, 0.115), 5.0, lk, 0.85, 0.3, 0.1),
 		"steel": Mats.metal("steel"),
@@ -672,7 +693,7 @@ func _build_worker(base_type: String) -> void:
 		"lamp": _lamp_mat,
 		"glow": _glow(glow, 2.6),
 	}
-	var worked: ShaderMaterial = _hero(paint.get("worked", role.darkened(0.06)), 13.0, lk, 0.0, 0.4, -0.04)
+	var worked: ShaderMaterial = _hero(worked_c, 13.0, lk, 0.0, 0.4, -0.04)
 	(_mats["bucket"] as ShaderMaterial).set_shader_parameter("edge_wear", 1.0)
 	# The mechanics chip to dark steel, not to the shell's warm primer, and rust less.
 	for key: String in ["trim", "dark"]:
@@ -704,7 +725,8 @@ func _build_worker(base_type: String) -> void:
 			_pods.append(pod)
 	# [r3] Two-tone: the body's trim panels in the second (pale) colour over the role colour.
 	var dark_trim: Material = _mats["trim"]
-	_mats["trim"] = _hero((cols[1] as Color).darkened(0.04), 19.0, lk, 0.0, 0.4, -0.02)
+	# (Settler livery: the panels stay shell white, so the band plates are the one colour.)
+	_mats["trim"] = _hero((role if settler_livery() else second).darkened(0.04), 19.0, lk, 0.0, 0.4, -0.02)
 	_wpart(_body, pre + "body")
 	_mats["trim"] = dark_trim
 	_wpart(_body, pre + "lamps", Vector3.ZERO, false)
