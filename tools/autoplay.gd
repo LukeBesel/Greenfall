@@ -1263,13 +1263,15 @@ func _arc(p: Patch) -> bool:
 			HomewardDirector.on_drive_built(world)
 			_mark("drive_%d_s" % Homeward.drive())
 			print("[arc] %.1f min  built the Mk V drive  %s" % [_now() / 60.0, _planet_line()])
-	if Homeward.drive() >= 5 and Homeward.current_planet() == 0 and Homeward.next_closed() and not DevHooks.has("past-exit"):
-		# [v7play] The next planet is closed in this release (data/homeward.json "open"): the drive
-		# and WREN's "to be continued" beat are the end of the road. Give the beat time, then stop.
-		if _now() - float(_report.get("drive_5_s", _now())) > 120.0:
-			print("[arc] %.1f min  next planet closed: to be continued  %s" % [_now() / 60.0, _planet_line()])
+	if Homeward.ends_here() and GameState.flags.get(ToBeContinued.seen_flag(), false) and not DevHooks.has("past-exit"):
+		# [end] The game ends on this planet (data/homeward.json "open"): the finale has played and the
+		# end card is closed. That is the end of the pacing run; free play follows.
+		if not _report.has("ending_s"):
+			_mark("ending_s")
+		if _now() - float(_report.get("ending_s", _now())) > 60.0:
+			print("[arc] %.1f min  the ending played: Verdance is home  %s" % [_now() / 60.0, _planet_line()])
 			_stopping = true
-			_stop_run("drive-built (next planet closed)")
+			_stop_run("ending played (one planet)")
 			return true
 	if str(d.get("key", "")) == "planets_landed" and Homeward.drive() >= 5 and SystemMap.launch_blocker(world, 1) != "" and not DevHooks.has("past-exit"):
 		# [v6pace] The drive is the planet's leave point. If the launch itself stays blocked (the next

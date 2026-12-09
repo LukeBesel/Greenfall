@@ -411,8 +411,8 @@ Set it to `true` to bring all of it back. To look at it while it is off, run wit
 
 ## Which planets are open in this release (v7play)
 
-`data/homeward.json`: each planet's `"open"` is the switch (missing = open). Today only Verdance is open: Ochre, Tidewell, Rime and Anvil have `"open": false` because their round worlds are not built yet. A closed planet still shows on the solar-system map, with `closed.map_line` ("Coming in a future update") instead of a Launch button; the goals in `closed.hide_goals` (fly to another planet, restore more planets, the Mk VI/VII and the ending) leave the goal chain, and `closed.hide_achievements` leave the Codex, while the next planet is closed. `closed.hide_builds` (the Telescope) leaves the workbench too. When the Mk V drive is built, WREN says `closed.drive_lines` and `closed.toast` shows ("To be continued...") instead of the usual drive lines, then the full-screen card shows once per save (`closed.card`: `title`, `line`, `hint`, with the home meter from data/story_arc.json; ui/to_be_continued.gd, `--open=tbc` to look at it); the player stays on Verdance and the goal chain carries on there.
-To open a planet when it is built, set its `"open": true` (or delete the key). To look at a closed one while working on it, run with `--open-planets`. Test: `tests/test_v7play.gd`. New text in `closed` needs its six translations (docs/LOCALIZATION.md).
+`data/homeward.json`: each planet's `"open"` is the switch (missing = open). Today only Verdance is open: Ochre, Tidewell, Rime and Anvil have `"open": false` because their round worlds are not built yet. A closed planet still shows on the solar-system map, with `closed.map_line` ("Coming in a future update") instead of a Launch button; the goals in `closed.hide_goals` (fly to another planet, restore more planets, the Mk VI/VII and the ending) leave the goal chain, and `closed.hide_achievements` leave the Codex, while the next planet is closed. `closed.hide_builds` (the Telescope) leaves the workbench too. While the next planet is closed the game ends on this one (owner, 8 Dec: one planet; `Homeward.ends_here`): the planet's leave gate (Verdance: six stations awake) opens no system map, sells no drive and plays no exit beat. WREN says `closed.home_line` once, the card shows `closed.home_step` ("Go home") with the beam on the home base's signal tower (the rocket, from a far base), and with Lumi within `HomewardDirector.HOME_R` metres of it the finale plays (`story/bloom_finale.gd`, its `LINES`), then the credits, then the end card once per save (`closed.card`: title, line, hint; `ui/to_be_continued.gd`). After it: free play. Tech from a closed planet caps nothing and the research that needs it is left out of the tree. Play it: `--fresh --orbit --no-intro --walk-travel --walk-travel-ending`.
+To open a planet when it is built, set its `"open": true` (or delete the key). To look at a closed one while working on it, run with `--open-planets`. Tests: `tests/test_v7play.gd`, `tests/test_one_planet_ending.gd`. New text in `closed` needs its six translations (docs/LOCALIZATION.md).
 
 ## Yard machines and landmarks (v6yard)
 
@@ -556,6 +556,20 @@ Watching it again: the pause menu shows "Watch the opening again" for the first
 of the pod (120 m: the film is shot round the pod); the Codex has the same button for good. While
 it plays the game is stopped (the tree is paused), a stand-in plays Lumi and the film uses a pod of
 its own, so the save and the world cannot change (`tools/check_rewatch.sh`).
+
+The ending of this release (`story/verdance_ending.gd`, class `VerdanceEnding`): the Cradle comes
+home to Verdance. It answers the opening's last line ("I will find you"): five shots in the live
+world (behind Lumi; a long lens on one moving light in the sky; the ark coming down over the town;
+close on Lumi; high and wide with the title), WREN's six lines, then the credits, and the game
+carries on with the ark at rest over the town. Everything is in tables at the top of the file:
+`LINES` (second, text, seconds), `SHOTS` (start second, camera from/to and look from/to as offsets
+from Lumi with -z toward the ark, lens), `PARK` / `FAR` (where the ark rests and comes from),
+`DESCENT` (when it starts down and when it is at rest). The travel code starts it with
+`VerdanceEnding.play(world)`; `VerdanceEnding.playing` is true while it owns the screen. See it:
+`... godot --path . --rendering-driver opengl3 --resolution 960x540 --fixed-fps 10 -- --fresh --orbit --no-intro --verdance-ending=4 --quality=1 --intro-frames=screenshots/g8/end/x --intro-every=5`
+(headless without `--intro-frames`: `[ending]` lines). Rules held by `tests/test_verdance_ending.gd`:
+lines never overlap, none names another planet or a later update, the ark is at rest before
+"Welcome home, Lumi."
 
 See it (nobody can watch it in real time in the cloud box, so it is rendered as frames):
 

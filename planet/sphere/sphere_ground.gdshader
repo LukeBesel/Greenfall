@@ -53,6 +53,18 @@ const float WS[4] = float[](0.05, 0.05, 0.045, 0.04);
 // (sphere_chunk_job) and meets the lake surface (SphereWater.BELOW_LAND under the land) about here.
 const float WL = 0.68;
 
+// [fx] The clean trail (art/clean_trail.gd): a map round Lumi, 1 where junk was taken; and the
+// wipe of a hex that just counted as clean. trail_size 0 = no map (the look before).
+uniform sampler2D trail_tex : filter_linear, repeat_disable, hint_default_black;
+uniform vec3 trail_ax = vec3(1.0, 0.0, 0.0);
+uniform vec3 trail_az = vec3(0.0, 0.0, 1.0);
+uniform vec3 trail_dir = vec3(0.0, 1.0, 0.0);
+uniform float trail_size = 0.0;
+uniform float reveal_cell = -1.0;
+uniform vec3 reveal_from = vec3(0.0);
+uniform float reveal_r = 0.0;
+uniform float reveal_edge = 1.6;
+varying float rev;
 varying vec4 st;
 varying vec3 wpos;
 varying vec3 wnrm;
@@ -65,6 +77,7 @@ void vertex() {
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	wnrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	wet = UV2.y;
+	rev = abs(float(idx) - reveal_cell) < 0.5 ? 1.0 : 0.0;
 	// [v6life] Split R per vertex (junk on junk and water cells, green on clean ones), so the two
 	// never blend into each other across a cell border.
 	float s_id = floor(st.g * 255.0 / 36.0 + 0.5);
@@ -111,6 +124,18 @@ void fragment() {
 	float biome = floor(st.b * 255.0 / 17.0 + 0.5);
 	float n = dot(tri(tex_rubble, wpos * mix(0.031, 0.002, far_shell), w), vec3(0.33));
 	float dirty = smoothstep(0.38, 0.62, junk + (n - 0.45) * 0.7);
+	if (trail_size > 0.0) {
+		// [fx] Near Lumi the dirt lies where junk still lies: swept ground is clean at once, and a
+		// finished hex gives up its last dirt in a wipe outward from him.
+		vec2 tuv = vec2(dot(wpos, trail_ax), dot(wpos, trail_az)) / trail_size + 0.5;
+		vec2 te = min(tuv, 1.0 - tuv);
+		float cover = smoothstep(0.0, 0.1, min(te.x, te.y)) * step(0.0, dot(wpos, trail_dir));
+		float swept = smoothstep(0.35, 0.6, texture(trail_tex, tuv).r + (n - 0.45) * 0.4);
+		float lying = step(0.004, junk) * step(state, 0.5) * (1.0 - swept);
+		dirty = mix(dirty, lying, cover);
+		float hold = rev * smoothstep(reveal_r - reveal_edge, reveal_r, distance(wpos, reveal_from)) * (1.0 - swept);
+		dirty = max(dirty, hold * cover);
+	}
 	vec3 dirt = mix(tri(tex_dirt, p, w), tri(tex_rubble, p * 1.3, w), 0.55) * vec3(0.6, 0.53, 0.46);  // [v1world] grimier (was 0.78, 0.7, 0.62): trashed ground reads dark, as on the flat field
 	float grain = dot(dirt, vec3(0.333));  // [water] pebble detail for the beach (before the far trash mottling)
 	// [v1world] Past the litter carpet's reach the junk ground still reads as trash: bags, rust and

@@ -174,7 +174,7 @@ static func concrete(state: String = "repaired", tint: Color = Color(0.64, 0.62,
 
 
 ## Yellow/black hazard stripes (painted metal, worn like paint).
-static func hazard(state: String = "repaired", a: Color = Color(0.98, 0.74, 0.12), b: Color = Color(0.07, 0.07, 0.08)) -> ShaderMaterial:
+static func hazard(state: String = "repaired", a: Color = Color(0.98, 0.74, 0.12), b: Color = Color(0.11, 0.11, 0.12)) -> ShaderMaterial:
 	var key: String = "hazard:%s:%s:%s" % [state, a.to_html(false), b.to_html(false)]
 	if _cache.has(key):
 		return _cache[key]
@@ -192,7 +192,7 @@ static func rubber() -> StandardMaterial3D:
 		return _cache["rubber"]
 	var m := StandardMaterial3D.new()
 	m.resource_name = "rubber"
-	m.albedo_color = Color(0.07, 0.07, 0.075)
+	m.albedo_color = Color(0.1, 0.1, 0.105)  # [art4b] was 0.07: black rubber crushed at night
 	m.roughness = 0.82
 	m.vertex_color_use_as_albedo = false
 	_cache["rubber"] = m

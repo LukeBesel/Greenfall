@@ -17,7 +17,9 @@ extends Node
 signal woke(site: int)
 
 const POLL_S: float = 0.5
-const BEACON_H: float = 110.0
+## A woken landmark's gold glow: a short soft cone on the landmark itself. (It was a 110 m column:
+## a second beam beside the card's, and over every woken base for good.)
+const BEACON_H: float = 7.0
 const LANDMARK_REACH_M: float = 11.0  # how near the landmark's foot E wakes it
 const GOLD := Color(1.0, 0.82, 0.42)
 const TEAL := Color(0.47, 0.86, 0.78)
@@ -162,6 +164,8 @@ func _enter(i: int, by_rocket: bool) -> void:
 	var clean: float = sm.region_clean(i)
 	if by_rocket or first:
 		show_title(i, first)
+		if first and not HubPlan.is_home(planet, i):  # [clarity] the arrival's sting is its one sound: no chime from "Fly to the next base" finishing under it
+			Objectives.quiet_until_ms = Time.get_ticks_msec() + 3000
 	# [v9c] An arrival says one thing: the title (name, town, landmark, why we came), then the
 	# station's card with its marker. The hub's `hint` toast repeated the title's reason, and "Home.
 	# The workbench is by the pod." / "The rocket waits on the pad..." landed in the same seconds
@@ -348,18 +352,26 @@ func wake(i: int, free: bool = false) -> bool:
 	var tl: String = HubPlan.trade_line()  # the per-hub multiplier (v6pace's Hub.trade_mult, off SiteManager.built)
 	if tl != "":
 		lines.append(tl)
-	Audio.play("thud", 0.8, -4.0)
-	Audio.music_sting("level_up")
+	Audio.music_sting("level_up")  # [v13goals] one sound for the moment (the thud went)
+	Objectives.quiet_until_ms = Time.get_ticks_msec() + 3000  # [clarity] ...so the finished "Wake base N" step plays no chime on top of it
 	HubPlan.opt_static("res://systems/tunes.gd", "play_moment", ["base_restored"])  # v6sound: a song for the moment, once one is marked
 	EventBus.shake_requested.emit(0.25)
-	EventBus.toast.emit(tr("%s is awake. %s keeps cleaning when you fly on.") % [HubPlan.landmark_name(planet, i), HubPlan.hub_name(planet, i)], "story")
-	for ln: String in lines:  # [v9d] one short line each (the toast queue shows them in turn)
-		EventBus.toast.emit(ln, "story")
+	# [v13goals] [calm] The wake was six toasts at once. One toast: the line, then what it gave on one row under it.
+	var head: String = tr("%s is awake. %s keeps cleaning when you fly on.") % [HubPlan.landmark_name(planet, i), HubPlan.hub_name(planet, i)]
+	# [clarity] The wake is one moment: one line. It says the base is awake and, under it, the one
+	# thing Lumi came for (the rocket piece). The row of everything else it gave (cubes, boosts, the
+	# trade line) ran over three more lines on the bar; the counters and the card show those.
+	EventBus.toast.emit(wake_line(head, lines), "story")
 	print("[hubs] woke site %d (%s): level %d, bases %d/%d, gave %s" % [i, str(HubPlan.entry(planet, i).get("id", "")), sm.levels[i], HubPlan.restored_main(planet), HubPlan.main_total(planet), str(lines)])
 	woke.emit(i)
 	_lm_site = -1
 	_refresh()
 	return true
+
+
+## [clarity] The wake's one toast: the line, and the first thing the base gave under it.
+static func wake_line(head: String, gave: Array[String]) -> String:
+	return head + ("\n" + gave[0] if not gave.is_empty() else "")
 
 
 ## A woken hub's level follows its region's clean share (2 at the wake, then level_at).
@@ -520,7 +532,13 @@ func _refresh() -> void:
 	if not lm.is_empty():
 		_spot.global_position = lm["pos"]
 	var ready_now: bool = far and not lm.is_empty() and can_wake(site)
-	_way.set_target(lm["pos"] if ready_now else null)
+	# [clarity] ONE beam in the world: the card's (Objectives.waypoint). This one stood on the
+	# landmark next to it whenever the base could be woken. It only shows while the card's beam
+	# has nowhere to point.
+	# [beam] Owner, 8 Dec: the purple beam points only when there is a mission. It stood on the
+	# landmark while the card named another goal with no place ("Pet a stray cat"): now only while
+	# the card has no step at all, and never while the card's own guide is off (a flight, a list).
+	_way.set_target(lm["pos"] if ready_now and _card_empty() else null)
 	_show_beacon(far and not lm.is_empty() and HubPlan.woken(site), lm)
 	_show_mark(far and not lm.is_empty() and not HubPlan.woken(site), lm)
 	# The card.
@@ -533,17 +551,44 @@ func _refresh() -> void:
 			body = step_text(site, d)
 		else:
 			var nx: int = HubPlan.next_site(planet)
-			if nx >= 0 and HubPlan.is_main(planet, nx):
+			if nx >= 0 and HubPlan.is_main(planet, nx) and HubPlan.at_limit(planet) and not HubPlan.seen(nx):
+				# [v14travel] the next base is locked in the rocket's list until the rocket's next tier:
+				# "take the rocket to X" sent the player to a Fly button that is off
+				body = limit_text()
+			elif nx >= 0 and HubPlan.is_main(planet, nx):
 				body = tr("Restored. Next: take the rocket to %s.") % HubPlan.hub_name(planet, nx)
 			elif HubPlan.is_main(planet, site) and HubPlan.restored_main(planet) >= HubPlan.main_total(planet):
 				# [v9c] The drive is built from this rocket's list (E, Other planets); "fly home" sent
 				# the player away from the rocket the card's beam stands on.
 				body = tr("All %d bases stand. Build the drive at the rocket.") % HubPlan.main_total(planet) if Homeward.drive() < 5 else status_text(site)
 	card_text = (title + ": " + body) if body != "" else ""
-	_card.visible = body != "" and not bool(so.w.get("launching")) and not (_title != null and is_instance_valid(_title))  # the name first, then the step
+	# [clarity] ONE card: while the objective card is on this base's own step ("Wake base N": it shows
+	# this same line and count, Objectives._far_step) or on the flight this line names, the station's
+	# card stays away. It shows when the objective card is about something else.
+	_card.visible = body != "" and not bool(so.w.get("launching")) and not (_title != null and is_instance_valid(_title)) and not _card_says_it()  # the name first, then the step
 	if _card.visible:
 		_card_title.text = title.to_upper()
 		_card_body.text = body
+
+
+func _objectives() -> Objectives:
+	return so.w.get("objectives") as Objectives if so and so.w else null
+
+
+## [beam] True when the objective card shows no step (it owns the one beam whenever it does).
+func _card_empty() -> bool:
+	var ob: Objectives = _objectives()
+	return ob != null and ob.current().is_empty() and not ob.guide_off()
+
+
+## [clarity] True when the objective card is on a station step (fly to / wake a base): it already
+## says what this card would.
+func _card_says_it() -> bool:
+	var ob: Objectives = _objectives()
+	if ob == null:
+		return false
+	var def: Dictionary = ob.current()
+	return str(def.get("key", "")) in ["hubs_woken", "hubs_seen"]
 
 
 func _show_beacon(on: bool, lm: Dictionary) -> void:
@@ -592,9 +637,11 @@ func _show_beacon(on: bool, lm: Dictionary) -> void:
 
 ## [v10base] Owner playtest 3 #101 ("Dig landmark out but there is no landmark"): the landmark
 ## stands 50 m off in the ruined town, broken and dark, and nothing marked it until the hexes were
-## done. While it sleeps a big teal pin bobs over its top on a tall thin light, so it can be seen
-## from the pad over the roofs from the moment Lumi lands. (The gold beacon is the woken one.)
-const MARK_H: float = 70.0
+## done. While it sleeps a big teal pin bobs over its top on a short glow, so it can be seen
+## from the pad over the roofs from the moment Lumi lands. (The gold glow is the woken one.)
+## Neither is a beam: the one beam is the card's (story/waypoint.gd).
+## A short teal glow under the pin. (It was a 70 m column: a second beam beside the card's.)
+const MARK_H: float = 5.0
 var _mark: Node3D
 var _mark_site: int = -1
 
@@ -779,6 +826,8 @@ func show_title(i: int, first: bool = false) -> void:
 	sub.add_theme_color_override("font_outline_color", Color(0.03, 0.06, 0.05, 0.85))
 	vb.add_child(sub)
 	title_reason = tr(HubPlan.reason(planet, i)) if HubPlan.reason(planet, i) != "" else ""
+	if HubPlan.woken(i) and not HubPlan.is_home(planet, i):  # [v14travel] back at a woken base: how it is doing, not the old errand (its piece is long given)
+		title_reason = status_text(i)
 	if title_reason != "":
 		var why: Label = UITheme.label(title_reason, 15, CREAM)
 		why.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -787,6 +836,15 @@ func show_title(i: int, first: bool = false) -> void:
 		why.add_theme_color_override("font_outline_color", Color(0.03, 0.06, 0.05, 0.85))
 		why.modulate.a = 0.92
 		vb.add_child(why)
+	# A soft dark plate behind the lines: over a bright wall or the day sky the small lines could
+	# not be read (rendered at Signal Heights by day, 8 Dec).
+	var plate := StyleBoxFlat.new()
+	plate.bg_color = Color(0.03, 0.06, 0.05, 0.46)
+	plate.set_corner_radius_all(12)
+	plate.shadow_color = Color(0.03, 0.06, 0.05, 0.3)
+	plate.shadow_size = 18
+	vb.draw.connect(func() -> void: vb.draw_style_box(plate, Rect2(Vector2(-20, -8), vb.size + Vector2(40, 18))))
+	vb.resized.connect(vb.queue_redraw)
 	_layer.get_child(0).add_child(vb)
 	_title = vb
 	fit_title()
@@ -812,13 +870,14 @@ func show_title(i: int, first: bool = false) -> void:
 		for wait: float in [1.6, 9.0]:
 			get_tree().create_timer(wait, true, false, true).timeout.connect(func() -> void:
 				await RenderingServer.frame_post_draw
-				DevHooks.save_viewport("%s_land_%d.png" % [DevHooks.get_s("hop-shots", "screenshots/hop"), int(wait)])
+				DevHooks.save_viewport("%s_land%d_%d.png" % [DevHooks.get_s("hop-shots", "screenshots/hop"), i, int(wait)])  # [v14travel] per base: --orbit-hop=a,b,c takes every arrival in one load
 				if wait > 5.0:  # then the rocket's list, and its picture
 					sites.open_rocket()
 					await DevHooks.wait_wall_for(6.0)  # [v7look] wall clock: the list was still fading in at 1 s
 					await RenderingServer.frame_post_draw
-					DevHooks.save_viewport("%s_picker.png" % DevHooks.get_s("hop-shots", "screenshots/hop"))
-					print("[hubs] dev: shots done"))
+					DevHooks.save_viewport("%s_picker%d.png" % [DevHooks.get_s("hop-shots", "screenshots/hop"), i])
+					sites.picker.close()
+					print("[hubs] dev: shots done at site %d" % i))
 
 
 ## [v7look] Where the arrival title's top edge sits (a share of the screen height), and the widest

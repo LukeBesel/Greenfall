@@ -102,7 +102,12 @@ func test_start_songs_and_cd_unlocks_are_saved() -> void:
 	assert_eq(Tunes.found().size(), 3)
 	assert_true(Tunes.grant("sunbaked", true))
 	assert_false(Tunes.grant("sunbaked", true), "once")
-	assert_eq(Tunes.toast_text("sunbaked"), "New CD: Sunbaked by Two Suns Tango Orchestra, from Ochre")
+	# [one planet] Ochre is closed in this release: the band is credited by name alone.
+	assert_eq(Tunes.toast_text("sunbaked"), "New CD: Sunbaked by Two Suns Tango Orchestra")
+	DevHooks.args["open-planets"] = true
+	var open_toast: String = Tunes.toast_text("sunbaked")
+	DevHooks.args.erase("open-planets")
+	assert_eq(open_toast, "New CD: Sunbaked by Two Suns Tango Orchestra, from Ochre")
 	var saved: String = JSON.stringify(GameState.flags)
 	GameState.flags = JSON.parse_string(saved)
 	assert_true(Tunes.is_found("sunbaked"), "survives a save")

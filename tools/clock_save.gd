@@ -2,7 +2,7 @@ extends SceneTree
 ## Owner item 110: moves the time stamp of the saves in user://saves_NAME, as if the game had been
 ## closed for hours or days, or the computer's clock had been set back. Used by
 ## tools/check_clock_save.sh between a --clock-check=save and a --clock-check=load run.
-##   godot --headless --path . -s tools/clock_save.gd -- --save-dir=NAME --shift=S [--old]
+##   godot --headless --path . -s tools/clock_save.gd -- --save-dir=NAME --shift=S [--old | --v6]
 ##     --shift=S   the save's stamp becomes "S seconds ago" (S < 0: a stamp in the future, which is
 ##                 what a clock set back looks like). The first call keeps a copy of each save
 ##                 (*.clocksrc); every call starts again from that copy.
@@ -10,11 +10,15 @@ extends SceneTree
 ##                 are written back (stats.welcome_backs, offline_best_s; offline_units and
 ##                 junk_left on every base), and the research and rocket timers are put back on
 ##                 the system clock with the same time left.
+##     --v6        marks the save as version 6 (after item 110, before planting was removed in
+##                 version 7): it goes through the planting migration on load and must come out
+##                 the same world.
 
 func _init() -> void:
 	var dir: String = ""
 	var shift: float = 0.0
 	var old: bool = false
+	var v6: bool = false
 	for a: String in OS.get_cmdline_user_args():
 		if a.begins_with("--save-dir="):
 			dir = "user://saves_" + a.get_slice("=", 1).validate_filename()
@@ -22,6 +26,8 @@ func _init() -> void:
 			shift = float(a.get_slice("=", 1))
 		elif a == "--old":
 			old = true
+		elif a == "--v6":
+			v6 = true
 	var files: Array[String] = []
 	_find(dir, files)
 	_find(dir + "_round", files)  # the globe's saves
@@ -53,6 +59,8 @@ func _init() -> void:
 				fl["rocket_ready_unix"] = was + (float(fl["rocket_ready_at"]) - played)
 				fl.erase("rocket_ready_at")
 			d["version"] = 5
+		if v6 and world_save:
+			d["version"] = 6
 		# Every stamp in the file moves together, as it would if the clock itself were moved.
 		var move: float = (now - shift) - was
 		d["saved_unix"] = was + move
@@ -65,7 +73,7 @@ func _init() -> void:
 				fl2["rocket_ready_unix"] = float(fl2["rocket_ready_unix"]) + move
 		_write(path, d)
 		touched += 1
-		print("[clock] %s: stamped %.1f h %s%s" % [path.get_file(), absf(shift) / 3600.0, "ago" if shift >= 0.0 else "in the FUTURE (clock set back)", ", as an old save (version 5, away keys written)" if old and world_save else ""])
+		print("[clock] %s: stamped %.1f h %s%s" % [path.get_file(), absf(shift) / 3600.0, "ago" if shift >= 0.0 else "in the FUTURE (clock set back)", ", as an old save (version 5, away keys written)" if old and world_save else (", as a version 6 save" if v6 and world_save else "")])
 	if touched == 0:
 		print("[clock] FAIL no save under %s" % dir)
 	quit(1 if touched == 0 else 0)

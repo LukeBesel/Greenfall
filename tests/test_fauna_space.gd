@@ -251,3 +251,36 @@ func test_feeding_brings_the_flock() -> void:
 	assert_eq(birds[3].state, Fauna.St.FLY, "the one on the lamp post flies down")
 	assert_false(birds[3].perch)
 	assert_false(fa._scared(birds[0], 5.0), "not shy while eating")
+
+
+## [a6] A frog hopped through a lamp post: both ends of its path and the middle were free, the
+## line was not. A walking animal stops in front of a thin prop.
+func test_walker_stops_in_front_of_a_post() -> void:
+	var w := FakeWorld.new()
+	w.field = HexField.new(1, 10.0, 3)
+	add_child_autofree(w)
+	var fa := Fauna.new()
+	fa.world = w
+	w.add_child(fa)
+	fa.set_process(false)
+	fa.space.add_disc(Vector2(1.0, 0.0), 0.15)
+	var frog := Fauna.Animal.new()
+	frog.sp = "frog"
+	frog.kind = "frog"
+	frog.hex = 0
+	frog.pos = Vector3(0, 0, 0)
+	frog.target = Vector3(2.5, 0, 0)
+	fa.animals.append(frog)
+	var r: float = FaunaSpace.radius_of("frog", "frog") * 0.6
+	for k: int in 200:
+		if fa._step(frog, 1.0, 0.05):
+			break
+		assert_false(fa.space.blocked(frog.pos, r), "never inside the post (x %.2f)" % frog.pos.x)
+	assert_lt(frog.pos.x, 1.0, "it stopped in front of the post")
+	# Already inside something (a prop was put down on it): it may walk out.
+	frog.pos = Vector3(1.0, 0, 0)
+	frog.target = Vector3(2.5, 0, 0)
+	for k: int in 200:
+		if fa._step(frog, 1.0, 0.05):
+			break
+	assert_gt(frog.pos.x, 2.0, "an animal inside a prop walks out")

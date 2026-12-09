@@ -168,6 +168,17 @@ func set_target(p: Variant) -> void:
 	_target = TargetReach.beacon_point(world, p)
 
 
+## [clarity] The calm nudge (story/objectives.gd): the ring swells once, slowly, and settles.
+const PULSE_S: float = 1.6
+var _pulse_t: float = 0.0
+var pulses: int = 0
+
+
+func pulse() -> void:
+	_pulse_t = PULSE_S
+	pulses += 1
+
+
 const RECHECK_S: float = 2.0
 var _raw: Variant = null
 var _recheck: float = 0.0
@@ -193,6 +204,10 @@ func _process(delta: float) -> void:
 	var goal: Vector3 = _target
 	_pos = goal if _pos.distance_to(goal) > 30.0 or _pos == Vector3.ZERO else _pos.lerp(goal, clampf(delta * 6.0, 0.0, 1.0))
 	var pulse: float = 1.0 - PULSE_DEPTH + PULSE_DEPTH * sin(_t * PULSE_RATE)
+	_pulse_t = maxf(0.0, _pulse_t - delta)
+	var swell: float = 0.0 if Settings.reduced_motion else sin(PI * (1.0 - _pulse_t / PULSE_S)) * float(_pulse_t > 0.0)
+	_ring.scale = Vector3.ONE * (1.0 + 0.5 * swell)
+	pulse = lerpf(pulse, 1.0, swell)
 	_mat.set_shader_parameter("alpha", _alpha * pulse)
 	_mat_beam.set_shader_parameter("alpha", _alpha * pulse)
 	_mat_disc.set_shader_parameter("alpha", _alpha)

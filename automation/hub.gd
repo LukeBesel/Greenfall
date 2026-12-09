@@ -353,7 +353,7 @@ func _build_level(l: int, animate: bool) -> void:
 		tw.tween_callback(func() -> void:
 			Audio.play("fanfare", 1.0, -4.0)
 			Vfx.burst("confetti", global_position + Vector3(0, 3.0, 0), Color.WHITE)
-			EventBus.shake_requested.emit(0.12))
+			Calm.shake_at(self, 0.12))
 
 
 func _build_scrubber(i: int, animate: bool) -> void:
