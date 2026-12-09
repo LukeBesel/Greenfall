@@ -888,3 +888,64 @@ one, Lumi's `.glb` was still the old import and every start printed a SCRIPT ERR
 Test time on the merged line (9 Dec): 32 jobs now (other tracks added seven). Full run 1784 s with
 two new long jobs (`planet_music` 561 s, `walk_screens` 441 s) starting last; they are in `FIRST`
 now. Sum of job time 5534 s plus GUT: about 25 minutes on four cores (not yet run in the new order). A long new step belongs in `FIRST`.
+
+## Batch 5, "cine", the 46 s frame, where Low stands (9 Dec 2026, [perf], on wt/batch5 6131a38)
+
+All software GL (Low, 960x540) or headless; no Mac number.
+
+**Batch 5 at the guard's views** (main ed7c4f8 + perf before; wt/batch5 after):
+
+| View | Draw calls | Objects | Primitives |
+|---|---|---|---|
+| lumi | 1044 -> 1039 | 1171 -> 1167 | 2.46M -> 2.47M |
+| yard | 1128 -> 1111 | 1256 -> 1242 | 2.75M -> 2.76M |
+| town | 715 -> 705 | 834 -> 827 | 2.15M -> 2.16M |
+| street | 991 -> 976 | 1132 -> 1119 | 2.81M -> 2.81M |
+| dusk / night: lumi, yard, town | 726, 808, 707 / 723, 807, 708 -> 726, 798, 701 / 723, 799, 698 | | 1.92-2.25M, same |
+
+Texture memory 427 MB before and after. Slice built 7.1-7.5 s -> 8.0 s; longest build slice 216 ->
+264 ms. Boost walk, headless: 0 frames over 30 ms in 75 s (mean 3.7-4.6 ms). So the batch costs
+nothing that shows at these views. Its three effects:
+- **Clean trail** (`art/clean_trail.gd`): no geometry; one 256 px single-channel map (64 KB) the
+  ground shader reads, redrawn within 1.2 ms a frame. Sweeping under autoplay: mean 4.7 ms a
+  frame; of 67 frames over 30 ms in 120 s, 63 are the autoplay bot's own planning (`autoplay
+  manage`: the test tool, not the game), none is the trail's.
+- **Regrowth**, start area fully grown: 34 MultiMeshes, 1461 instances, 33k triangles, 87 estimated
+  draws (unchanged). The green town's `HubFrame` went from 302 surfaces / 547k triangles to 261 /
+  394k in the batch.
+- **Beam**: not in a standing census; not measured apart.
+
+**"cine"** in the census is not town life. It is the story stage (`story/space_stage.gd`, opened
+by `story/cine.gd` `open_stage`: the film track's): a SubViewport with its own world holding a
+second Lumi and 262 single meshes. `--life-clean=6,5 --life-grown` finishes the area, a story beat
+opens the stage, and the main view's 3D is off while it shows (`disable_3d`); `close_stage` frees
+it. It is never drawn on top of the town, so there is nothing to batch for play.
+
+**The 46 s frame in `walk_travel` at Stack Works is the walk's own check**, not the game:
+`tools/walk_travel.gd` calls `HexAudit.far_hub` in one frame ("N finishable hexes within 100 m").
+That is the same work as `hex_audit_hubs` (9 minutes for nine hubs): for each piece
+`TargetReach.reach` floods outward over 1 m steps, about 460 ground tests a piece and 200 pieces a
+hex, each test sampling the terrain height five times in script (measured over 6 hexes: 555k
+tests; slope test 90% of the time, cell lookup 6%, building test 5%). No result-identical shortcut
+was found: the flood's grid is laid in each piece's own frame, so nothing is shared between
+pieces. A cut needs its owner's say (a reach cache per 1 m ground cell changes verdicts at cell
+edges) or a height function in native code.
+
+**Where Low stands.** Low differs from High in effects, shadow distance and triangles, not in
+draw calls (headless census at the start, estimated):
+
+| | Low | High |
+|---|---|---|
+| Estimated draws / surfaces / shadow-casting surfaces | 3159 / 1256 / 647 | 3308 / 1330 / 648 |
+| Triangles at LOD 0 | 2.96M | 4.75M |
+| Ground litter | 164 draws, 303k | 310 draws, 1.18M |
+| Largest groups on Low (triangles) | street furniture 368k, town props 217k, Lumi 196k, hub frame 170k, wrecks 121k, road plates 113k | same |
+
+So on a weak GPU Low saves fill and effects but draws the same 1000-odd calls a frame as High.
+Proposal for a Low that stays playable (not built: each step changes the look and has to be
+rendered and looked at; the CPU side cannot be judged on this box):
+1. no shadows from props under about 0.5 m on Low (647 casters: Lumi 96, hub frame 141, town props
+   78, crash site 44; buildings and Lumi's body keep theirs);
+2. Lumi's far mesh sooner on Low (16 surfaces instead of 124);
+3. street furniture and road plates on their lighter LOD from 40 m (481k triangles, no shadows);
+4. the `apply` budget and ring radii are already trimmed (`planet/orbit_quality.gd`).
