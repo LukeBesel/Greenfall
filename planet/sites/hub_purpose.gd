@@ -353,10 +353,10 @@ func wake(i: int, free: bool = false) -> bool:
 	Audio.music_sting("level_up")  # [v13goals] one sound for the moment (the thud went)
 	HubPlan.opt_static("res://systems/tunes.gd", "play_moment", ["base_restored"])  # v6sound: a song for the moment, once one is marked
 	EventBus.shake_requested.emit(0.25)
-	# [v13goals] Far-bases helper: the wake was six toasts at once. One toast: the line, then what it
-	# gave on one row under it.
+	# [v13goals] [calm] The wake was six toasts at once. One toast: the line, then what it gave on one row under it.
 	var head: String = tr("%s is awake. %s keeps cleaning when you fly on.") % [HubPlan.landmark_name(planet, i), HubPlan.hub_name(planet, i)]
-	EventBus.toast.emit(head + ("\n" + "  ·  ".join(lines) if not lines.is_empty() else ""), "story")
+	var gains: String = HubPlan.gain_line(lines)
+	EventBus.toast.emit(head + ("\n" + gains if gains != "" else ""), "story")
 	print("[hubs] woke site %d (%s): level %d, bases %d/%d, gave %s" % [i, str(HubPlan.entry(planet, i).get("id", "")), sm.levels[i], HubPlan.restored_main(planet), HubPlan.main_total(planet), str(lines)])
 	woke.emit(i)
 	_lm_site = -1

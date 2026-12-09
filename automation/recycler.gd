@@ -128,7 +128,7 @@ func build_in() -> void:
 	tw.tween_callback(func() -> void:
 		Audio.play_machine("thud", self, 0.6, 0.0)
 		Audio.play_machine("clunk", self, 0.7, -2.0)
-		EventBus.shake_requested.emit(0.25)
+		Calm.shake_at(self, 0.25)
 		Vfx.burst("dust", global_position + Vector3(0, 0.3, 0), Color(0.7, 0.65, 0.6, 0.7), 2.5)
 		Vfx.burst("steam", to_global(Vector3(-1.55, 3.5, -0.3)), Color(0.9, 0.9, 0.9, 0.6), 1.0))
 
@@ -205,7 +205,7 @@ func _work(delta: float) -> void:
 		Vfx.burst("sparkle", base + Vector3(randf_range(-0.3, 0.3), 0.15, randf_range(-0.2, 0.2)), Color(1.0, 0.62, 0.22), 0.5)
 		Vfx.burst("bits", base + Vector3(0, 0.2, 0), col, 0.4)
 		Audio.play_machine("crunch", self, randf_range(0.7, 0.95), -9.0)
-		EventBus.shake_requested.emit(0.015)
+		Calm.shake_at(self, 0.015)
 	if k >= 1.0:
 		_finish()
 
