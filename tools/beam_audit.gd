@@ -851,8 +851,8 @@ static func _part_ending() -> void:
 			_stand((sp as Vector3) + sd * (HomewardDirector.HOME_R + 16.0), sp)
 	await _fly(0, off)
 	off.call()
-	if BloomFinale.playing:
-		print("%s   the finale started on landing: the home beam is not judged" % TAG)
+	if BloomFinale.playing or VerdanceEnding.playing:
+		print("%s   the ending film started on landing: the home beam is not judged" % TAG)
 	else:
 		await _judge("ending_home at home", "ending_home", {"at": _tower(), "what": "signal tower", "r": 2.0})
 	var spot: Variant = HomewardDirector.ending_spot(w)
@@ -863,8 +863,12 @@ static func _part_ending() -> void:
 	var side: Vector3 = up.cross(Vector3.UP if absf(up.y) < 0.9 else Vector3.RIGHT).normalized()
 	_stand((spot as Vector3) + side * 6.0, spot)
 	var saw: Dictionary = {}
-	for k: int in 1600:  # the finale, the credits, the end card: no beam through any of it
-		var st: String = "finale" if BloomFinale.playing else ""
+	# The ending is the one film (story/verdance_ending.gd), then its credits; no end card follows it
+	# (HomewardDirector.ending_tick). No beam through any of it, and none of the old finale.
+	var old_finale: bool = false
+	for k: int in 1600:
+		var st: String = "film" if VerdanceEnding.playing else ""
+		old_finale = old_finale or BloomFinale.playing
 		for n: Node in w.get_children():
 			if n is CreditsRoll:
 				st = "credits"
@@ -883,13 +887,16 @@ static func _part_ending() -> void:
 			saw["_card_t"] = k
 		if st == "end card" and k - int(saw.get("_card_t", k)) > 8:
 			hd.tbc.close_card()
-		if st == "" and saw.has("end card"):
-			break
-		Engine.time_scale = 4.0 if BloomFinale.playing else 1.0
+		if st == "" and saw.has("film") and VerdanceEnding.seen():
+			saw["_after"] = int(saw.get("_after", 0)) + 1
+			if int(saw["_after"]) > 40:  # ten seconds after the film and its credits: a card would have come
+				break
+		Engine.time_scale = 4.0 if VerdanceEnding.playing else 1.0
 		await _wait(0.25)
 	Engine.time_scale = 1.0
-	for st: String in ["finale", "credits", "end card"]:
+	for st: String in ["film", "credits"]:
 		_check(saw.has(st) and int(saw[st]) == 0, "ending " + st, "no beam during the %s (%s)" % [st, ("beams %d" % int(saw[st])) if saw.has(st) else "never seen"])
+	_check(not saw.has("end card") and not old_finale and VerdanceEnding.seen(), "ending one film", "the film played, no end card after it, the old finale did not play (card %s, old finale %s, film seen %s)" % [saw.has("end card"), old_finale, VerdanceEnding.seen()])
 	await _wait(2.0)
 	var nxt: String = _card_id()
 	var raw: Variant = ob.waypoint_target()

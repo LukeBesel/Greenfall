@@ -226,6 +226,8 @@ func _quiet() -> bool:
 	var os_: OrbitSites = OrbitSites.of(world)
 	if os_ != null and os_.hop != null and os_.hop.flying:
 		return false
+	if os_ != null and os_.purpose != null and os_.purpose.title_node() != null:
+		return false  # nor over a base's arrival title: the film hid the HUD and the name was never seen
 	var intro: Variant = world.get("intro")
 	if intro is Intro and (intro as Intro).busy():
 		return false
