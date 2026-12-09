@@ -2053,11 +2053,11 @@ msgid "Still no green down there, Lumi."
 msgstr ""
 
 #: story/intro.gd:404
-msgid "Nothing can grow in all that trash. So the people sleep up here, and we wait."
+msgid "Nothing grows in the trash. The people sleep, and we wait."
 msgstr ""
 
 #: story/intro.gd:405
-msgid "Three hundred years. And you have kept the last plants alive."
+msgid "Three hundred years. You kept the last plants alive."
 msgstr ""
 
 #: story/intro.gd:406
@@ -2309,7 +2309,7 @@ msgid "Welcome home, Lumi."
 msgstr ""
 
 #: story/verdance_ending.gd:52
-msgid "The Cradle is home. Verdance is yours to keep cleaning for as long as you like."
+msgid "The Cradle is home. You can keep cleaning Verdance for as long as you like."
 msgstr ""
 
 #: systems/achievements.gd:171

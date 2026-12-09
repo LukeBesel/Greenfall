@@ -401,8 +401,8 @@ func _drop_cover() -> void:
 static func lines() -> Dictionary:
 	var out: Dictionary = {
 		"first": [TranslationServer.translate("Still no green down there, Lumi."), "wren"],
-		"wait": [TranslationServer.translate("Nothing can grow in all that trash. So the people sleep up here, and we wait."), "wren"],
-		"keep": [TranslationServer.translate("Three hundred years. And you have kept the last plants alive."), "wren"],
+		"wait": [TranslationServer.translate("Nothing grows in the trash. The people sleep, and we wait."), "wren"],
+		"keep": [TranslationServer.translate("Three hundred years. You kept the last plants alive."), "wren"],
 		"glass": [TranslationServer.translate("Lumi. Come away from the glass."), "wren"],
 		"breach": [TranslationServer.translate("The glass is breaking! Take the tray. Get to the pod!"), "wren"],
 		"send": [TranslationServer.translate("I can't keep you safe here. I have to let you go."), "wren"],

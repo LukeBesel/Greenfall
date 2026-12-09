@@ -2061,12 +2061,12 @@ msgid "Still no green down there, Lumi."
 msgstr "下にはまだ緑がないね、Lumi。"
 
 #: story/intro.gd:404
-msgid "Nothing can grow in all that trash. So the people sleep up here, and we wait."
-msgstr "あんなにゴミがあっては何も育たない。だからみんなはここで眠って、私たちは待っているの。"
+msgid "Nothing grows in the trash. The people sleep, and we wait."
+msgstr "ゴミの中では何も育たない。人々は眠り、わたしたちは待つ。"
 
 #: story/intro.gd:405
-msgid "Three hundred years. And you have kept the last plants alive."
-msgstr "三百年。そのあいだ、あなたが最後の植物を生かしてきた。"
+msgid "Three hundred years. You kept the last plants alive."
+msgstr "三百年。あなたが最後の植物を生かしてきた。"
 
 #: story/intro.gd:406
 msgid "Lumi. Come away from the glass."
@@ -2317,8 +2317,8 @@ msgid "Welcome home, Lumi."
 msgstr "おかえり、Lumi。"
 
 #: story/verdance_ending.gd:52
-msgid "The Cradle is home. Verdance is yours to keep cleaning for as long as you like."
-msgstr "Cradle号が帰還した。好きなだけ Verdance の掃除を続けよう。"
+msgid "The Cradle is home. You can keep cleaning Verdance for as long as you like."
+msgstr "Cradle号が帰還した。好きなだけ Verdance の掃除を続けられる。"
 
 #: systems/achievements.gd:171
 msgid "%d achievements unlocked. See them in the Codex ({open_codex})."
@@ -17405,6 +17405,15 @@ msgstr "あのガントリーは、お金が尽きたとき採掘船団をスク
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いている。帳簿は閉じたわ、{name}。私たちで収支を合わせた。"
+
+#~ msgid "Nothing can grow in all that trash. So the people sleep up here, and we wait."
+#~ msgstr "あんなにゴミがあっては何も育たない。だからみんなはここで眠って、私たちは待っているの。"
+
+#~ msgid "Three hundred years. And you have kept the last plants alive."
+#~ msgstr "三百年。そのあいだ、あなたが最後の植物を生かしてきた。"
+
+#~ msgid "The Cradle is home. Verdance is yours to keep cleaning for as long as you like."
+#~ msgstr "Cradle号が帰還した。好きなだけ Verdance の掃除を続けよう。"
 
 #~ msgid "SURGE  %s"
 #~ msgstr "サージ  %s"
