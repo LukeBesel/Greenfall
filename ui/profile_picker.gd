@@ -30,7 +30,7 @@ func _ready() -> void:
 	add_child(center)
 	var pc := PanelContainer.new()
 	pc.custom_minimum_size = Vector2(700, 0)
-	pc.add_theme_stylebox_override("panel", Inst.panel(22))
+	pc.add_theme_stylebox_override("panel", UITheme.box(Color(0.06, 0.065, 0.07, 0.95), UITheme.GOLD, 1, 6, 22))
 	center.add_child(pc)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 10)
@@ -82,7 +82,7 @@ func _card(n: int) -> Control:
 	var s: Dictionary = ProfileSlots.summary(n)
 	var active: bool = n == SaveManager.profile_slot
 	var pc := PanelContainer.new()
-	pc.add_theme_stylebox_override("panel", Inst.panel(12))
+	pc.add_theme_stylebox_override("panel", UITheme.box(Color(0.05, 0.055, 0.06, 0.85), UITheme.GOLD if active else Color(1, 1, 1, 0.08), 1, 4, 12))
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 14)
 	pc.add_child(hb)
@@ -97,7 +97,7 @@ func _card(n: int) -> Control:
 	var title := UITheme.label(str(s["name"]).to_upper() + ("   " + tr("ACTIVE") if active else ""), 18, Color.WHITE)
 	vb.add_child(title)
 	var line := summary_text(s)
-	var l1 := UITheme.label(line[0], 13, UITheme.MUTED if not s["empty"] else UITheme.MUTED)
+	var l1 := UITheme.label(line[0], 13, Color(0.4, 0.75, 1.0) if not s["empty"] else UITheme.MUTED)
 	l1.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(l1)
 	if line[1] != "":
@@ -288,7 +288,7 @@ func _dialog_box(title: String) -> VBoxContainer:
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_dialog.add_child(center)
 	var pc := PanelContainer.new()
-	pc.add_theme_stylebox_override("panel", Inst.panel(22))
+	pc.add_theme_stylebox_override("panel", UITheme.box(Color(0.06, 0.065, 0.07, 0.97), UITheme.GOLD, 1, 6, 22))
 	center.add_child(pc)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 14)

@@ -24,7 +24,7 @@ func _ready() -> void:
 	add_child(center)
 	var pc := PanelContainer.new()
 	pc.custom_minimum_size = Vector2(620, 0)
-	pc.add_theme_stylebox_override("panel", Inst.panel(22))
+	pc.add_theme_stylebox_override("panel", UITheme.box(Color(0.06, 0.065, 0.07, 0.95), UITheme.GOLD, 1, 6, 22))
 	center.add_child(pc)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 10)
@@ -90,7 +90,7 @@ func _row(i: int) -> Button:
 	var tl := UITheme.label(title, 17, Color.WHITE)
 	tl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_child(tl)
-	var wd := UITheme.label(WorldGen.describe(w), 12, UITheme.MUTED)
+	var wd := UITheme.label(WorldGen.describe(w), 12, Color(0.4, 0.75, 1.0))
 	wd.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_child(wd)
 	var sl := UITheme.label(status_line(w, i), 12, UITheme.MUTED)
