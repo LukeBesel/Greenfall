@@ -96,6 +96,8 @@ func _setup() -> void:
 		WalkRadio.run_dev(so)
 	if DevHooks.has("walk-treasures"):  # [treasures] dev: a treasure and a hidden CD found and kept, real input (tools/walk_treasures.gd)
 		WalkTreasures.run_dev(so)
+	if DevHooks.has("bale-spots"):  # [v15qa] dev: a bale at every station's E spot can be picked up (tools/bale_spots.gd)
+		BaleSpots.run_dev(so)
 	if DevHooks.has("cam-wall"):  # [v15qa] dev: the play camera never in or behind a wall where Lumi can stand (tools/cam_wall.gd)
 		CamWall.run_dev(so)
 	if DevHooks.has("beam-audit"):  # dev: the purple mission beam at every step of the game (tools/beam_audit.gd)
