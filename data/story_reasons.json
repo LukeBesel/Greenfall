@@ -1,7 +1,7 @@
 {
   "_doc": "[v6story] Story text that has no other home (docs/STORY_VERDANCE.md). goal_reasons: the one-line in-world reason shown on the objective card above a goal's reward (story/objectives.gd goal_reason): by goal id, else by id prefix (by_prefix), else by kind (\"type:key\" of the goals.json entry), else by type, else `default`. Goals can be added, moved or re-priced in data/goals.json without touching this file. exit: WREN's lines when the Orbital drive is built (drive_built), spoken once (systems/homeward_director.gd). [v7arc] The lines when the way onward opens are each planet's story block in data/story_arc.json. Data stays English; tr() at display.",
   "goal_reasons": {
-    "default": "One more step toward a green world.",
+    "default": "Every clean hex turns green.",
     "by_id": {
       "home_land_1": "You can fly on now. The rest of Verdance can wait.",
       "rocket": "Other old bases are waiting to be woken up.",
@@ -36,7 +36,7 @@
       "stat:shards_found": "The Settlers left these behind. They tell what happened here.",
       "stat:parts_found": "Old machine parts. Robots are built from them.",
       "earned:": "Big machines are built from a great many cubes.",
-      "stat:research_done": "The bench studies what you find and learns to build it.",
+      "stat:research_done": "The workbench studies what you find and learns to build it.",
       "stat:cats_petted": "The animals are coming back. Say hello.",
       "hub_level:": "A bigger base makes more power for robots and machines.",
       "robot:scoopie": "A planet is too big for one small robot.",
@@ -51,7 +51,7 @@
       "stat:radio_plays": "A little music makes the base feel like home.",
       "stat:builder_parts_fitted": "Your robots work hard. Let them look their best.",
       "stat:builder_full_custom": "Your robots work hard. Let them look their best.",
-      "robot:multibot": "One helper that cleans or carries, wherever the crew is short.",
+      "robot:multibot": "One robot that cleans or carries, wherever the crew is short.",
       "tier:any": "A Mk II robot does the same job faster.",
       "research:pollinator_survey": "Bees carry pollen. With bees, clean ground greens faster.",
       "hex_level:4": "Green ground that is left alone looks after itself.",
@@ -66,7 +66,7 @@
       "stat:planets_restored": "Five worlds are buried in trash. The Cradle waits for all of them."
     },
     "by_type": {
-      "research": "The bench learns to build something new.",
+      "research": "The workbench learns to build something new.",
       "robot": "Robots keep working while you do other things.",
       "upgrade": "Better tools mean more trash in every trip.",
       "frontier_base": "A bigger base makes more power for robots and machines.",
