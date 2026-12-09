@@ -1320,6 +1320,26 @@ msgstr ""
 msgid "Not yet."
 msgstr ""
 
+#: robots/fabricator/bot_fabricator.gd:370
+msgid "Paused."
+msgstr ""
+
+#: robots/fabricator/bot_fabricator.gd:375
+msgid "No room for more robots."
+msgstr ""
+
+#: robots/fabricator/bot_fabricator.gd:383
+msgid "Set a mix to start."
+msgstr ""
+
+#: robots/fabricator/bot_fabricator.gd:386
+msgid "Waiting for cubes and parts."
+msgstr ""
+
+#: robots/fabricator/bot_fabricator.gd:394
+msgid "Building."
+msgstr ""
+
 #: robots/fabricator/bot_fabricator.gd:410
 msgid "Robots %d / %d"
 msgstr ""
@@ -2217,7 +2237,7 @@ msgid "Empty your chest into the trash bin"
 msgstr ""
 
 #: story/tutorial.gd:13 data/goals.json:goals[upgrade_1].text
-msgid "Buy an upgrade at the bench"
+msgid "Buy an upgrade at the workbench"
 msgstr ""
 
 #: story/tutorial.gd:19
@@ -7014,7 +7034,7 @@ msgid "First Scoop"
 msgstr ""
 
 #: data/achievements.json:achievements[first_scoop].desc
-msgid "Scoop your first piece of junk."
+msgid "Pick up your first piece of trash."
 msgstr ""
 
 #: data/achievements.json:achievements[hex_1].name
@@ -7086,7 +7106,7 @@ msgid "Pure Intentions"
 msgstr ""
 
 #: data/achievements.json:achievements[pure_10].desc
-msgid "Press 10 pure bales (one kind of junk only)."
+msgid "Press 10 pure bales (one kind of trash only)."
 msgstr ""
 
 #: data/achievements.json:achievements[perfect_1].name
@@ -7122,7 +7142,7 @@ msgid "Earn 1,000 cubes in total."
 msgstr ""
 
 #: data/achievements.json:achievements[earn_100k].name
-msgid "Junk Tycoon"
+msgid "Trash Tycoon"
 msgstr ""
 
 #: data/achievements.json:achievements[earn_100k].desc
@@ -7190,7 +7210,7 @@ msgid "A Tonne of Fun"
 msgstr ""
 
 #: data/achievements.json:achievements[kg_total].desc
-msgid "Clear 1,000 kg of junk."
+msgid "Clear 1,000 kg of trash."
 msgstr ""
 
 #: data/achievements.json:achievements[kg_10t].name
@@ -7198,7 +7218,7 @@ msgid "Ten Tonnes Lighter"
 msgstr ""
 
 #: data/achievements.json:achievements[kg_10t].desc
-msgid "Clear 10,000 kg of junk."
+msgid "Clear 10,000 kg of trash."
 msgstr ""
 
 #: data/achievements.json:achievements[upgrade_1].name
@@ -10416,11 +10436,11 @@ msgid "Press %d Perfect bales"
 msgstr ""
 
 #: data/events.json:contracts.templates[pure_bales].text
-msgid "Press %d Pure bales (one junk type)"
+msgid "Press %d Pure bales (one kind of trash)"
 msgstr ""
 
 #: data/events.json:contracts.templates[scoop].text
-msgid "Scoop %d pieces of junk"
+msgid "Pick up %d pieces of trash"
 msgstr ""
 
 #: data/events.json:contracts.templates[dig_parts].text
@@ -11100,7 +11120,7 @@ msgid "Buy an upgrade"
 msgstr ""
 
 #: data/goals.json:goals[baler_1].text
-msgid "Install the Baler"
+msgid "Buy the Baler"
 msgstr ""
 
 #: data/goals.json:goals[bale_1].text
@@ -12050,11 +12070,11 @@ msgid "Restore Anvil."
 msgstr ""
 
 #: data/objectives.json:wren_brief.lines
-msgid "I run the Cradle, our big ship. I never stopped listening for you."
+msgid "It's WREN, up on the Cradle. I never stopped listening for you."
 msgstr ""
 
 #: data/objectives.json:wren_brief.lines
-msgid "Clean the ground, and Verdance turns green by itself. That green fills your Bloom Core, and it shows the Cradle the way home."
+msgid "Clean the ground and it turns green by itself. Green fills your Bloom Core, and it shows the Cradle the way home."
 msgstr ""
 
 #: data/objectives.json:brief.lines
@@ -12062,7 +12082,7 @@ msgid "Lumi... it's WREN. Can you hear me? I can hardly reach you down there."
 msgstr ""
 
 #: data/objectives.json:brief.lines
-msgid "Fix the old workbench. Pick up trash, find parts, and build a signal tower so we can [glitch]talk ag—[/glitch]"
+msgid "Find the old workbench, Lumi. Build a signal tower, so we can [glitch]talk ag—[/glitch]"
 msgstr ""
 
 #: data/objectives.json:objectives[dump3].text
@@ -12074,7 +12094,7 @@ msgid "Fill the bin"
 msgstr ""
 
 #: data/objectives.json:objectives[dump3].desc
-msgid "The bin turns trash into cubes. The bench builds with them."
+msgid "The bin turns trash into cubes. The workbench builds with them."
 msgstr ""
 
 #: data/objectives.json:objectives[dump3].lines
@@ -12090,7 +12110,7 @@ msgid "Workbench: Chest Size. Fewer trips to the bin."
 msgstr ""
 
 #: data/objectives.json:objectives[compartment].lines
-msgid "A bigger chest means fewer trips. The bench can fit one."
+msgid "The workbench can fit a bigger chest, Lumi."
 msgstr ""
 
 #: data/objectives.json:objectives[baler].text
@@ -12102,7 +12122,7 @@ msgid "A tight bale wastes nothing, so it makes more cubes."
 msgstr ""
 
 #: data/objectives.json:objectives[baler].lines
-msgid "Save up for the Baler. A tight bale wastes nothing, so it makes far more cubes."
+msgid "Loose trash wastes half its worth, Lumi. A bale wastes nothing."
 msgstr ""
 
 #: data/objectives.json:objectives[power].text
@@ -12134,7 +12154,7 @@ msgid "Build tab. He lights the dark and finds missed trash."
 msgstr ""
 
 #: data/objectives.json:objectives[glim].lines
-msgid "Lumi... something's still holding on to your pod. Small. Lantern-shaped. Patch him up at the bench."
+msgid "Something is still holding on to your pod, Lumi. Small, with a lamp. Repair him at the workbench."
 msgstr ""
 
 #: data/objectives.json:objectives[hex].text
@@ -12142,11 +12162,11 @@ msgid "Clean the glowing hex"
 msgstr ""
 
 #: data/objectives.json:objectives[hex].desc
-msgid "Clean ground turns green by itself. Clear the outline."
+msgid "Pick up all the trash inside the outline. Clean ground turns green."
 msgstr ""
 
 #: data/objectives.json:objectives[hex].lines
-msgid "First, one clean hex. Clear the outlined one. Green starts on clean ground."
+msgid "Start with one hex, Lumi. Green begins on clean ground."
 msgstr ""
 
 #: data/objectives.json:objectives[bench2].text
@@ -12170,7 +12190,7 @@ msgid "Press {interact} at the Bot Bay. Robots clean for you."
 msgstr ""
 
 #: data/objectives.json:objectives[robot].lines
-msgid "The Bot Bay hums! Walk up to it and build a helper."
+msgid "The Bot Bay has power. Go and build your first robot."
 msgstr ""
 
 #: data/objectives.json:objectives[hex3].desc
@@ -12202,7 +12222,7 @@ msgid "Keep cleaning. WREN is looking for Haul Bug plans."
 msgstr ""
 
 #: data/objectives.json:objectives[haul].lines
-msgid "A Haul Bug carries bales for you. Build one at the Bot Bay."
+msgid "Your robots' bales are piling up. A Haul Bug will carry them to the scale."
 msgstr ""
 
 #: data/objectives.json:objectives[hex10].desc
@@ -12210,7 +12230,7 @@ msgid "Your robots help. The more is clean, the faster it greens."
 msgstr ""
 
 #: data/objectives.json:objectives[hex10].lines
-msgid "On to ten clean hexes. Your robots are learning from you, Lumi."
+msgid "Ten hexes next. Let the robots do their share."
 msgstr ""
 
 #: data/objectives.json:objectives[base2].text
@@ -12222,11 +12242,11 @@ msgid "Workbench, Upgrades tab. A bigger base powers more robots."
 msgstr ""
 
 #: data/objectives.json:objectives[base2].lines
-msgid "A bigger base makes more power, and power runs robots. Rebuild it at the workbench."
+msgid "The base is too small for more robots. Rebuild it, Lumi."
 msgstr ""
 
 #: data/objectives.json:objectives[shuttle].text
-msgid "Build the shuttle"
+msgid "Build the rocket"
 msgstr ""
 
 #: data/objectives.json:objectives[shuttle].desc
@@ -12242,7 +12262,7 @@ msgid "Verdance has six old bases. Each one you wake makes the signal stronger."
 msgstr ""
 
 #: data/objectives.json:objectives[shuttle].lines
-msgid "The next one is Garden Row. Too far to walk. Build a shuttle on the pad and fly there."
+msgid "The next one is Garden Row. Too far to walk. Build a rocket on the pad and fly there."
 msgstr ""
 
 #: data/objectives.json:objectives[hub_wake_2].text
@@ -12262,7 +12282,7 @@ msgid "Workbench. A stronger signal lets WREN look further."
 msgstr ""
 
 #: data/objectives.json:objectives[tower2].lines
-msgid "Boost the tower. With a stronger signal I can look further for you."
+msgid "My signal stops at the edge of town. Boost the tower and I can look further."
 msgstr ""
 
 #: data/objectives.json:objectives[research1].desc
@@ -12274,7 +12294,7 @@ msgid "First add the Research Desk: workbench, Upgrades tab."
 msgstr ""
 
 #: data/objectives.json:objectives[research1].lines
-msgid "Your bench can study now. Research unlocks new machines."
+msgid "The workbench can study what you dig up. That is how it learns new machines."
 msgstr ""
 
 #: data/objectives.json:objectives[hex20].desc
@@ -12282,7 +12302,7 @@ msgid "More clean ground means more room to grow."
 msgstr ""
 
 #: data/objectives.json:objectives[hex20].lines
-msgid "Twenty hexes next. The air already smells different."
+msgid "Twenty hexes next. The haze over your town is thinner already."
 msgstr ""
 
 #: data/objectives.json:objectives[rocket_tier_2].text
@@ -12855,11 +12875,11 @@ msgid "Spread the beam into a fan. Each sweep catches more."
 msgstr ""
 
 #: data/research.json:nodes[bigger_hopper].name
-msgid "Bigger Hopper"
+msgid "Bigger Chest"
 msgstr ""
 
 #: data/research.json:nodes[bigger_hopper].desc
-msgid "Fold-out side panels for the chest compartment."
+msgid "Fold-out side panels for the chest."
 msgstr ""
 
 #: data/research.json:nodes[auto_sort].name
@@ -12883,7 +12903,7 @@ msgid "Tractor Beam"
 msgstr ""
 
 #: data/research.json:nodes[tractor_beam].desc
-msgid "Junk lifts, floats and glides into the hopper. It is very satisfying."
+msgid "Trash lifts, floats and glides into the chest."
 msgstr ""
 
 #: data/research.json:nodes[salvage_logic].name
@@ -12891,7 +12911,7 @@ msgid "Salvage Logic"
 msgstr ""
 
 #: data/research.json:nodes[salvage_logic].desc
-msgid "Lumi rewrites the base's old assembly logic. The base can build a helper again: the Scoopie."
+msgid "Lumi rewrites the base's old assembly logic. The base can build a robot again: the Scoopie."
 msgstr ""
 
 #: data/research.json:nodes[seedling_blueprint].name
@@ -12899,7 +12919,7 @@ msgid "Sorting Arms"
 msgstr ""
 
 #: data/research.json:nodes[seedling_blueprint].desc
-msgid "A second gripper on every Scoopie. It picks junk up faster."
+msgid "A second gripper on every Scoopie. It picks up trash faster."
 msgstr ""
 
 #: data/research.json:nodes[drip_blueprint].name
@@ -12923,7 +12943,7 @@ msgid "Multibot Blueprint"
 msgstr ""
 
 #: data/research.json:nodes[multibot_blueprint].desc
-msgid "A helper that cleans or carries bales, wherever the crew is short. Jack of all trades."
+msgid "A robot that cleans or carries bales, wherever the crew is short."
 msgstr ""
 
 #: data/research.json:nodes[swarm_sync].name
@@ -12931,7 +12951,7 @@ msgid "Swarm Sync"
 msgstr ""
 
 #: data/research.json:nodes[swarm_sync].desc
-msgid "The whole fleet shares one little heartbeat. Everyone moves faster."
+msgid "All your robots keep one beat. Every one moves faster."
 msgstr ""
 
 #: data/research.json:nodes[soil_survey].name
@@ -12999,7 +13019,7 @@ msgid "Lake Nets"
 msgstr ""
 
 #: data/research.json:nodes[spray_heads].desc
-msgid "A wider net. Skimmers scoop floating junk faster."
+msgid "A wider net. Skimmers take floating trash faster."
 msgstr ""
 
 #: data/research.json:nodes[silt_filters].name
@@ -13047,7 +13067,7 @@ msgid "Auto-Baler"
 msgstr ""
 
 #: data/research.json:nodes[auto_baler].desc
-msgid "A hub station that presses loose junk into bales by itself."
+msgid "A machine at the base that presses loose trash into bales by itself."
 msgstr ""
 
 #: data/research.json:nodes[haul_routes].name
@@ -13063,7 +13083,7 @@ msgid "Recycler"
 msgstr ""
 
 #: data/research.json:nodes[recycler].desc
-msgid "Grind bales back into clean stock. Junk gone for good."
+msgid "Grinds bales into parts. That trash is gone for good."
 msgstr ""
 
 #: data/research.json:nodes[rocket_cargo].name
@@ -13071,7 +13091,7 @@ msgid "Rocket Cargo"
 msgstr ""
 
 #: data/research.json:nodes[rocket_cargo].desc
-msgid "Cargo pods for the rocket. Hubs can trade with each other."
+msgid "Cargo pods for the rocket. Bases can trade with each other."
 msgstr ""
 
 #: data/research.json:nodes[observatory].name
@@ -14453,7 +14473,7 @@ msgid "Fuel and power are full. Back to Verdance: build the Homeward rocket and 
 msgstr ""
 
 #: data/story_reasons.json:goal_reasons
-msgid "One more step toward a green world."
+msgid "Every clean hex turns green."
 msgstr ""
 
 #: data/story_reasons.json:goal_reasons
@@ -14561,7 +14581,7 @@ msgid "Big machines are built from a great many cubes."
 msgstr ""
 
 #: data/story_reasons.json:goal_reasons
-msgid "The bench studies what you find and learns to build it."
+msgid "The workbench studies what you find and learns to build it."
 msgstr ""
 
 #: data/story_reasons.json:goal_reasons
@@ -14617,7 +14637,7 @@ msgid "Your robots work hard. Let them look their best."
 msgstr ""
 
 #: data/story_reasons.json:goal_reasons
-msgid "One helper that cleans or carries, wherever the crew is short."
+msgid "One robot that cleans or carries, wherever the crew is short."
 msgstr ""
 
 #: data/story_reasons.json:goal_reasons
@@ -14665,7 +14685,7 @@ msgid "Five worlds are buried in trash. The Cradle waits for all of them."
 msgstr ""
 
 #: data/story_reasons.json:goal_reasons
-msgid "The bench learns to build something new."
+msgid "The workbench learns to build something new."
 msgstr ""
 
 #: data/story_reasons.json:goal_reasons
