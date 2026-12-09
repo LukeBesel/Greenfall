@@ -229,6 +229,12 @@ Only while the next planet is closed (`Homeward.ends_here()`); `--open-planets` 
   - **Mk III costs cubes only** (100K; was 400 Parts, then 150). Base 5 opens crew slots, the new robots take the
     Parts, and the card's Parts never added up: 15 and 23 bot minutes in two runs with cubes to spare.
   - **Ten hexes come before the Haul Bug** in the chain, so its card never opens as a bar waiting for plans.
+    Base 2 then follows the Haul Bug's purchase directly, and its 150 Parts took 10 bot minutes: base 2 costs
+    80 Parts now (3 minutes after the Haul Bug in the next run).
+  - **Pacing after these** (autoplay, bot minutes, one full run and one 67-minute run): first robot 6.9-7.4,
+    Haul Bug 14.9-16.0, base 2 19.1, the rocket 24.4-29.5, bases woken 31-34 / 41.5 / 49.9 / 62.4 / 70.8, Mk III
+    0.7 minutes after base 5 wakes, the "Go home" card at 70.9. No card stands longer than 7.6 minutes
+    (wake base 5); Bloom Core beats at 22.6 / 50.1 / 61.0.
   - **The bale line** ("Carry your bale to the scale by the bin" and its beam) is said for the first three bales
     sold at home, then never (it came back on every bale for the whole game; 3 times in the last run).
   - The map hint comes at the second clean hex; the HUD's hex line says "HEX 94% CLEAN".
