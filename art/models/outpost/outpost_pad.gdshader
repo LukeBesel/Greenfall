@@ -45,5 +45,5 @@ void fragment() {
 	NORMAL_MAP = n;
 	NORMAL_MAP_DEPTH = 1.0;
 	AO = orm.r;
-	AO_LIGHT_AFFECT = 0.45;
+	AO_LIGHT_AFFECT = 0.25;
 }
