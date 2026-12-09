@@ -9,6 +9,7 @@ Start here in a new session: `docs/PROGRESS.md` (what exists, known issues, next
 - **Found, not fixed (not this track's files):** E by the rocket can pet a cat that walked up (`walk_travel` failed 1 run in 3 on main for it).
 - **Stage 2 (9 Dec):** model textures VRAM-compressed with mipmaps (texture memory at the start views 1366 -> 381 MB, model loads 3.8 -> 0.27 s); the headless load frame 5 s -> 0.18 s (it was headless only); the art guard's "lumi" view was counted under the loading screen (2139 draw calls; 1046 really); a 26-robot crew and grown regrowth measured. docs/PERFORMANCE.md, last three sections.
 - **Found, not this track's:** `walk_opening_spots` "on the lake's edge every key direction moves Lumi or is all lake (1 dead of 64)" failed 1 run in 3 on the merged line.
+- **Stage 4 (9 Dec):** the speed test: F9 in play runs a fixed route at home and shows a card with the machine's numbers; the game is put back as it was (`systems/perf_bench.gd`, `tools/check_bench.sh`). The owner presses F9 at High and at Low and pastes the two lines: those are the Mac numbers every perf decision waits for (Low preset, texture formats).
 - **Next:** the macOS export ships both texture formats (+700 MB before zip: owner's call on an arm64-only preset); `hex_audit_hubs` (9 min of computing in TargetReach's flood); green-town batching (`cine` group, 292 single meshes); a Low preset that stays playable; the Mac's own numbers.
 
 ## 8 Dec 2026: full speed again (owner), helper sessions on their own machines
@@ -146,16 +147,14 @@ lets speak deleted; curiosity toasts without the winking last sentence (`docs/qa
 names outside goal data (fleet, hub, survey, hopper, junk in the Codex, designs, settings, fabricator). Stage 4 (asked by G7): one
 verb for paying (buy an upgrade, build what stands), Bot Bay labels ("N ROBOTS · ROOM FOR N AT THIS BASE", You have, Working here,
 Model), and `tools/extract_strings.py` now reads `_tr()`: about 30 workbench, Bot Bay and Locker labels had never been translated.
-Next: far-base and frontier lines once G1's branch is merged (same lines), the Codex and song text, robot status words (two sets,
-with G11), "Bale stations" (a third meaning of station), Lv / level / Mk, and older translations that still use the second word.
-### Track G12 guidance (branch `game/guide`, 8 Dec)
-Findings, frames and what is left: `docs/qa/GUIDANCE.md`. Done: only one beam draws and it fades between places
-(`story/waypoint.gd`), the trail runs only for a new place or when Lumi stands still, the checklist's amber marker stays off
-places the beam marks, the goal card's mark is amber; the clarity log writes `FAULT(kind)` lines for the guide and
-`--clarity-strict` exits 1 (`tools/check_guide.sh`, in `tools/check_exit.sh`; `tests/test_guide.gd`). Open, for other tracks: the
-first CD's gold ray beside the bench at step 1, the beam's look by day and the violet / cyan marks, the bale line and beam on
-every bale, "Build a Haul Bug" before its plans exist, two cards and extra beams at a far base, eight message bursts in an hour.
-## Track G11 robots, 8 Dec (branch `game/robots`)
+Stages 5 to 7 (9 Dec, on wt/batch5): second names in text that came with the other tracks; goal data (objectives, goals,
+reasons, research, request templates, achievements) in the glossary and WREN's voice, wording only (`docs/qa/words/stage6.txt`);
+the fabricator's status lines translated; the toast after the ending film. Kept as they were because tests hold them on the
+owner's word: WREN's crash message, "Verdance" in her briefing, card reasons under 60 characters. `tools/l10n_union.py` resolves
+a `.po` merge conflict keeping both sides.
+Next: far-base and frontier WREN lines, the Codex and song text, robot status words (two sets, with G11), "Bale stations",
+Lv / level / Mk, the one-planet texts once G1/G2 say what replaces them, Japanese きみ / あなた (for a reviewer), and older
+translations that still use the second word.
 
 Stage 1. Soak command: `godot --headless --path . -- --fresh --orbit --autoplay --soak --bale-watch --crew-debug --time-scale=8
 --save-dir=NAME --quit-after=1500` (about 100 bot minutes in 25 wall minutes on a quiet box; read the `[bales]`, `[soak] WARN`,
@@ -185,6 +184,20 @@ by the shore against the kept fixes):
 - `--robots=scoopie:3,haulbug:2 --bot-motion --time-scale=4 --quit-after=90` on batch5 before / after: 9.0 / 1.5 reversals a
   robot-minute (the probe's bar is 4.0: FAIL / PASS), 3 / 3 hexes, 272 / 260 junk units, 16 / 19 bales hauled.
 - `--crew-debug` prints a `[crew] stall` line (how far from its goal, nearest wall and robot, speed, turn).
+
+Stage 2, 9 Dec (on `wt/batch5` 218bd23):
+- **Failed route searches** (the bugs track's open item): on a 104-minute save, 150 s of play, 38 frames of 30-156 ms came from
+  route searches and 20 `[crew] no path` lines from five bales on land the scale is not joined to. `SphereCrew.haul_land(hub)`
+  (flooded once) keeps such bales from being picked; `_strict_way` (a pocket number per open hex) skips the strict search between
+  two pockets of the town's blocked cells. After: 4 such frames (the one-off floods), 0 `no path`.
+- **Lumi's bales at far bases**: one Haul Bug anywhere made every loose bale near Lumi the crew's; at a base with no Haul Bug
+  they lay for good. `SphereBales._a_hauler_can_fetch`: only in the reach of a base that has a Haul Bug, on its land.
+- Soak on the merged code (before the far-bale fix), 82 bot minutes, 162 samples: 0 robots stuck, 0 `no path`, 0 bales in the
+  air, at most 4 on the pad; 5 `[bales] WARN`: twice 3-4 loose bales on the conveyor's hopper pad (it stands 0.7 m from the
+  nursery's E spot; the hand-over as loose bales on the pad is the bugs track's design), three single bales of Lumi's by the
+  Shack and the workbench. 250 bales lay at five far bases at the end (not yet re-measured with the far-bale fix).
+- Tried and not kept: robots driving the same way easing off behind each other (Haul Bugs 5.7 -> 5.9 reversals a minute with 20
+  robots: no gain beyond run-to-run noise).
 
 Open (G11):
 - With 20 robots at the yard Haul Bugs still weave when they meet another robot in the open (8.4 reversals a minute before the
@@ -221,9 +234,42 @@ art direction's palette. Next: junk heaps and clusters, kit plastics, forecourts
   "need N" said once. Hotbar: the level bar shows when XP comes in; the chest bar has a chest mark.
 - **One planet:** while the next planet is closed the pause menu has no Garden Mode / Ark Bridge / Solar system and the Codex
   lists no closed-planet exhibits.
+- **Stage 2 (9 Dec, on batch 5):** HUD, title, pause, settings and profiles went back to their own tracks (hud, menus); this
+  track keeps the workbench / Bot Bay list, Locker, Codex, Glim, documents, photo panel, the rocket list and map cards (now in
+  the look), the system screen and the end card. A picture of the thing you buy: `tools/item_pictures.gd` renders the real models
+  once into `ui/pictures/`, `ui/item_picture.gd` maps a row to its picture. The message bar hides under screens that pause the
+  game. System screen in one-planet mode: Verdance large, what is left to do. End card (old saves only): a still of the ending
+  film's home shot with the title on a plate. Board: `docs/qa/screens/stage2_board.jpg`.
+- **Open:** the still on the end card is from a fresh game (the town in it is not green); the title with three profiles at
+  scale 1.5 pushes QUIT off the screen (menus track); goals list and Profiles pages are not on the sheets; item pictures for
+  Lumi's single upgrades all show Lumi. Nothing here was seen on a real Mac GPU.
 - **Open:** a real picture of the thing you buy (workbench, Bot Bay, Locker); the end card and the system map card in the new
   look; the rocket list and the map cards are other tracks' files (still teal); the Bot Bay's own screen, the goals list and
   the title's Profiles pages are not on the contact sheets yet. Nothing here was seen on a real Mac GPU.
+### Track G4 playtest (branch `game/playtest`, 8 Dec), stage 1
+- **Play-tester's list:** `docs/PLAYTEST_CRITIC.md` (boards `docs/qa/g4_critic_board.jpg`, `docs/qa/g4_pad_board.jpg`): a
+  105-bot-minute soak with the clarity log from New Game to the Mk V drive (0 script errors, no stuck spot; the story ends at
+  102.6 bot minutes), the rendered home walk and the pad walks' frames, looked at. No blocker. Worst: 8.9 bot minutes of one
+  bale loop before the first robot; the release ends in a toast; the map says "0% CLEAN" at the step that should reward ten
+  hexes; workbench / Bot Bay text over the busy world; three texts on one spot at the workbench; "While you were away".
+- **Controller:** three walks with joypad events only, all in tools/check_exit.sh, each failing on any key or mouse event and
+  on a key or mouse name in any text on screen: `--walk-pad` (film to the first robot, Quit and Continue twice),
+  `--walk-pad --walk-pad-screens` (Locker, a rocket flight), `--menu --walk-pad-title` (title and profiles).
+  Fixed: "Mouse sensitivity" on a pad (one "Look speed" row), key tags in the pause list and key list, the D-pad cap, A on the
+  rocket's Fly (the travel track's four lines), the Locker's preview hint.
+- **Save fault found by the full run and fixed:** a Bot Bay bought at a far base was forgotten at the next save
+  (`GameState.orbit.bot_bays` was not among the keys `persist_save` keeps); it made `walk_travel` fail whenever an autosave fell
+  right after the build. `tests/test_g4_save.gd`.
+- **Open (next stage):** the film and the travel frames looked at; photo mode, the radio, the Glim panel and the far bases on
+  a controller; Rename on a pad; D-pad down opens the Command view by accident; nothing was tried on a real controller.
+## Track G3 (qa), 8 Dec: stage 1
+
+- **World events and saves:** the event running at save time is saved and comes back at load (systems/events.gd, `tests/test_event_save.gd`).
+- **Map (M) by a machine:** opens on a side of Lumi with nothing solid, collider or drawn mesh, in its view; the camera stops before a wall (ui/globe_view.gd). `--walk-map` step 8: 26 openings by the built start yard's machines, in the lean-to and at base 2; rendered frames looked at.
+- **Hub 4 pocket:** kerb wrecks keep clear of sidewalk props; `--target-reach` PASS on 10 hubs; `target_reach` and `city_walk` in tools/check_exit.sh.
+- `tools/check_old_ledger_save.sh` no longer writes into a tracked file.
+- **Stage 2 (same day):** the play-tester's map notes done (one hint line, bigger globe with the world dimmed, no overlapping base names, WREN's line waits, the card leads with this base; boards docs/qa/v15qa_map_look.jpg, v15qa_map_lean_to.jpg); the parked rocket is solid (`tests/test_ship_solid.gd`, V15); `--walk-map` fails on any hidden-but-solid collider near a pad (the Locker's wall; the stations branch's fix of it is the one kept). From game/first-play: base names kept back on the globe, the chest's whole number.
+- **Open (docs/QA_VERDANCE.md V12):** three of the art guard's walk-through props are not settled (the pod's door edge, the bench's upper shelf, one street prop); the guard's lamp-post "invisible walls" are MultiMesh posts it cannot see.
 
 ## Hand-off, 26 Nov 2026 (the owner's usage ran out; all helpers stopped)
 
@@ -310,9 +356,24 @@ Only while the next planet is closed (`Homeward.ends_here()`); `--open-planets` 
   themselves: Grassy 4.8 minutes after the first clean hex, Blooming 5.7, Lush 7.7, Thriving 7.9. Longest card
   waits: **Mk III 15.2 minutes (a Parts wall: 400 Parts at about 20 a minute, cubes were there after 0.5)**,
   wake base 3 6.5, the shuttle 6.1, clean 3 hexes 5.8. No stretch over 12 minutes without something new.
-- **Next on this track:** the Mk III Parts wall; the 19-42 minute stretch where the goals panel pays nothing
-  (the card moves, the side goals do not); one word for "clean" (HUD "CLEAR", map "clean", "restored");
-  what the regrowth art needs from hex levels (levels 3+ arrive by themselves within 8 minutes).
+- **Stage 2 (9 Dec, on wt/batch5 218bd23):**
+  - **Regrowth was switched off by the planting removal, fixed:** every clean cell gets plants within minutes, the
+    garden then marked the globe cell planted (state 2..4) and the ground green counted only state 1, so a cell's
+    grass, bushes and trees vanished as its first plant came up. Rendered before (`screenshots/g1/trees_1.png`:
+    90 hexes at Lush, bare ochre ground) and after (`fixed_2.png`: grass, flowers, bushes, trees). The garden
+    leaves the cell "clean" while AutoGrow is on; states 2..4 green like clean ground (same rule as art/light's).
+  - **Lush is its own stage**, three minutes after Blooming (they arrived in the same second). Measured on
+    cleaned open land, game seconds after cleaning: Grassy 90-170, Blooming 190-290, Lush about 500, Thriving
+    550-900. `--life-report` prints hex levels, game time and what stands on the green by kind.
+  - **Mk III costs cubes only** (100K; was 400 Parts, then 150). Base 5 opens crew slots, the new robots take the
+    Parts, and the card's Parts never added up: 15 and 23 bot minutes in two runs with cubes to spare.
+  - **Ten hexes come before the Haul Bug** in the chain, so its card never opens as a bar waiting for plans.
+  - **The bale line** ("Carry your bale to the scale by the bin" and its beam) is said for the first three bales
+    sold at home, then never (it came back on every bale for the whole game; 3 times in the last run).
+  - The map hint comes at the second clean hex; the HUD's hex line says "HEX 94% CLEAN".
+  - Checked on the merged tree: the Bloom Core is no longer capped at 68% while the other planets are closed
+    (the 75% beat played at 62 bot minutes); the far-base wake is one toast.
+  - Not applied: the words track's rewrites of goal text (left for it to apply after this branch is merged).
 
 ## 26 Nov: planting out, one goal line, travel checked (v13goals, owner item 117)
 

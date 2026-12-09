@@ -66,7 +66,7 @@ static func run_dev(p_so: SliceOrbit) -> void:
 		await tree.create_timer(0.25).timeout
 	await tree.create_timer(1.0).timeout
 	var only: String = DevHooks.get_s("walk-home-only", "")  # dev: --walk-home-only=hex2,base2 (iterating)
-	for part: String in ["hex2", "hex3", "green", "robot2", "haul", "hex10", "base2", "shuttle", "tower2", "research1", "hex20", "base3", "order", "heavy", "probe"]:  # [v10pace] the order of the card
+	for part: String in ["hex2", "hex3", "green", "robot2", "hex10", "haul", "base2", "shuttle", "tower2", "research1", "hex20", "base3", "order", "heavy", "probe"]:  # [v10pace] the order of the card
 		if (only == "" and part != "probe") or part in only.split(","):
 			await Callable(WalkHome, "_part_" + part).call()
 	print("[walk-home] %d reloads" % _reloads)
@@ -473,8 +473,8 @@ static func _part_hex2() -> void:
 	await tree.create_timer(1.0).timeout
 	c = _card()
 	_check(_step_id() == "hex3" and c[0] == "Clean 3 hexes" and c[3] == "2 / 3", "hex2 done: the card counts it, Clean 3 hexes 2 / 3 (%s, %s)" % [_step_id(), str(c)])
-	# [v10ui] Owner #109: the map (M) is the planet's progress view, pointed at on the first clean hex.
-	_check(_said("how much of the planet is clean"), "map: the first clean hex points at the map key (%s)" % Settings.glyph("open_globe"))
+	# [v10ui] Owner #109: the map (M) is the planet's progress view, pointed at on the second clean hex (the first already brings "Hex clean!" and WREN's next step).
+	_check(_said("how much of the planet is clean"), "map: the second clean hex points at the map key (%s)" % Settings.glyph("open_globe"))
 	var before: Dictionary = await _map_look("after a clean hex")
 	await _reload("hex2 done, the map looked at")
 	var after: Dictionary = await _map_look("after a reload")
@@ -980,6 +980,9 @@ static func _part_haul() -> void:
 	_check(c[1].contains("Bot Bay"), "haul: then the card says Bot Bay (%s)" % str(c))
 	# [beam] Short of its price (the card's chips say 0 / 400): the beam goes out to earn, not to a
 	# Bot Bay that can only say no; with the price, on the Bot Bay.
+	# (Ten hexes come before this step now, so the walk arrives rich: it is made short of the price.)
+	_set_money(0.0, 0.0)
+	await tree.create_timer(0.6).timeout
 	_check(not _beam_on_bay() and str(ob.step_target(ob.current()).get("to", "")) == "hex",
 		"haul: short of the price, the beam goes out to earn (%s)" % str(ob.waypoint_target()))
 	_set_money(400.0, 40.0)

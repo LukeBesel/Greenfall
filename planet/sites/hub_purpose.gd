@@ -178,7 +178,7 @@ func _enter(i: int, by_rocket: bool) -> void:
 		var gain: int = int(round((clean - was) * 100.0))
 		var line: String = crew_line(i)
 		if gain >= 1:
-			EventBus.toast.emit(tr("%s: %d%% clean, up %d%% while you were away.") % [HubPlan.hub_name(planet, i), int(clean * 100.0), gain], "info")
+			EventBus.toast.emit(tr("%s: %d%% clean, up %d%% since your last visit.") % [HubPlan.hub_name(planet, i), int(clean * 100.0), gain], "info")
 		elif line != "":
 			EventBus.toast.emit("%s: %s" % [HubPlan.hub_name(planet, i), line], "info")
 	st["last_clean"] = clean
@@ -352,7 +352,7 @@ func wake(i: int, free: bool = false) -> bool:
 	var tl: String = HubPlan.trade_line()  # the per-hub multiplier (v6pace's Hub.trade_mult, off SiteManager.built)
 	if tl != "":
 		lines.append(tl)
-	Audio.music_sting("level_up")  # [v13goals] one sound for the moment (the thud went)
+	Audio.music_sting("wake")  # [v13goals] one sound for the moment (the thud went); [sound] a stinger of its own
 	Objectives.quiet_until_ms = Time.get_ticks_msec() + 3000  # [clarity] ...so the finished "Wake base N" step plays no chime on top of it
 	HubPlan.opt_static("res://systems/tunes.gd", "play_moment", ["base_restored"])  # v6sound: a song for the moment, once one is marked
 	EventBus.shake_requested.emit(0.25)
@@ -450,7 +450,7 @@ func status_text(i: int) -> String:
 	if HubPlan.is_home(planet, i):
 		return tr("Home: %d%% clean") % int(sm.region_clean(i) * 100.0)
 	if HubPlan.woken(i):
-		return tr("Restored: %d%% clean") % int(sm.region_clean(i) * 100.0)
+		return tr("Awake: %d%% clean") % int(sm.region_clean(i) * 100.0)
 	if not HubPlan.seen(i):
 		return tr("New")
 	var d: Dictionary = current_step(i)
@@ -559,7 +559,7 @@ func _refresh() -> void:
 				# "take the rocket to X" sent the player to a Fly button that is off
 				body = limit_text()
 			elif nx >= 0 and HubPlan.is_main(planet, nx):
-				body = tr("Restored. Next: take the rocket to %s.") % HubPlan.hub_name(planet, nx)
+				body = tr("This base is awake. Next: fly to %s.") % HubPlan.hub_name(planet, nx)
 			elif HubPlan.is_main(planet, site) and HubPlan.restored_main(planet) >= HubPlan.main_total(planet):
 				# [v9c] The drive is built from this rocket's list (E, Other planets); "fly home" sent
 				# the player away from the rocket the card's beam stands on.

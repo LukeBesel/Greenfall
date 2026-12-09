@@ -51,9 +51,15 @@ static func run(fa: Fauna) -> void:
 			var a: Fauna.Animal = _nearest(fa, sid)
 			var tag: String = "%s_%s_%d" % [sid, pose if pose != "" else "free", ti]
 			if a == null:
+				a = _conjure(fa, sid)
+				if a:
+					print("[tour] %s: none had come; one put down for the frame" % tag)
+			if a == null:
 				print("[tour] %s: none here (%s)" % [tag, str(fa.census())])
 				continue
 			a.hold = true
+			if pose != "walk" and a.kind in ["bird", "heron"] and a.state in [Fauna.St.FLY, Fauna.St.LEAVE] and a.alt <= 0.05:
+				a.state = Fauna.St.IDLE  # frozen on the first frame of a take-off: show it standing
 			match pose:
 				"sit": a.state = Fauna.St.SIT
 				"groom": a.state = Fauna.St.GROOM
@@ -127,6 +133,20 @@ static func _nearest(fa: Fauna, sid: String) -> Fauna.Animal:
 		if a.sp == sid and a.state != Fauna.St.LEAVE and (best == null or a.pos.distance_to(fa._lumi_pos) < best.pos.distance_to(fa._lumi_pos)):
 			best = a
 	return best
+
+
+## None of that species came by itself (deer want the edge of a wide clean area, herons a shore):
+## the spawner is asked for one on a hex near Lumi, by its own rules for where it may stand.
+static func _conjure(fa: Fauna, sid: String) -> Fauna.Animal:
+	for ring: int in 7:
+		for k: int in 8:
+			var p: Vector3 = fa._lumi_pos + Vector3(cos(TAU * k / 8.0), 0, sin(TAU * k / 8.0)) * (6.0 + 8.0 * ring)
+			var h: int = fa._hex_at(p)
+			if h >= 0 and fa._spawn("tour_%s_%d_%d" % [sid, ring, k], {"sp": sid, "hex": h}):
+				var a: Fauna.Animal = fa.animals[-1]
+				a.hold = true  # the planner would send it away at once (it did not come by the rules)
+				return a
+	return null
 
 
 ## What the animal stands in, if anything: the prop grid and the physics world.

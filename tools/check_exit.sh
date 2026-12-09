@@ -15,6 +15,11 @@ SELF="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")"
 cd "$(dirname "$0")/.."
 mkdir -p screenshots
 fail=0
+# [perf] Low priority, and (renders) one core left free: helper boxes were restarted in the middle of
+# long renders and full test runs with every core at 100% for many minutes. Nothing leaks between
+# runs (checked: no Xvfb left, /tmp and disk flat), so the suspect is the box's own agent starved of
+# CPU. Not proven; this costs nothing. LP_NUM_THREADS is Mesa llvmpipe's thread count.
+renice -n 10 -p $$ >/dev/null 2>&1 || true
 QUICK=""; ONLY="${CHECK_EXIT_ONLY:+,$CHECK_EXIT_ONLY,}"; LIST=""
 for a in "$@"; do
 	case "$a" in
@@ -303,6 +308,38 @@ job_planet_music() {
 	fi
 }
 
+job_target_reach() {
+	# [v15qa] The hop's audit (planet/sites/jump_reach.gd): every collectible and objective target of
+	# all ten Verdance hubs stands on ground Lumi can reach and leave (hub 4 had a strip of sidewalk
+	# shut in by a kerb wreck, a bin and a pillar: a hop got in, nothing got out).
+	run target_reach -- --fresh --orbit --no-intro --target-reach --save-dir=check_exit_reach_$$
+}
+
+job_city_walk() {
+	# [v15qa] The start town's walk area, dead-end pockets, ways out and trash in reach.
+	run city_walk -- --fresh --orbit --no-intro --city-walk --save-dir=check_exit_city_$$
+}
+
+job_walk_pad() {
+	# [g4pad] The whole opening on a controller alone (tools/walk_pad.gd): the film's A / B, the key
+	# strip's buttons, stick and bumpers, the bench and Bot Bay by D-pad and A, Start and Settings, the
+	# map, Quit and Continue from the title twice. Any key or mouse event fails it, and so does a key
+	# name on screen ("Mouse sensitivity", "[P]").
+	run walk_pad -- --fresh --orbit --intro --walk-pad --save-dir=check_exit_pad_$$
+}
+
+job_walk_pad_screens() {
+	# [g4pad] The Locker (D-pad over its choices, A, B) and the rocket (A at the rocket, A on Fly, the
+	# flight, the new base) on a controller alone.
+	run walk_pad_screens -- --fresh --orbit --no-intro --rocket --locker --walk-pad --walk-pad-screens --save-dir=check_exit_pads_$$
+}
+
+job_walk_pad_title() {
+	# [g4pad] The title on a controller alone: PLAY, the profile buttons, Settings, the Profiles page
+	# with Delete behind its question and the Rename box a pad can leave.
+	run walk_pad_title -- --menu --walk-pad-title --save-dir=check_exit_padt_$$
+}
+
 job_guide() {
 	# [guide] Owner (8 Dec): "It should guide you easily through the game". A new game played for a quarter
 	# of an hour and its save loaded, with the clarity log's guide checks on: always a card and something
@@ -312,6 +349,18 @@ job_guide() {
 	else
 		echo "[check_exit] FAIL guide: see screenshots/check_exit_guide.log"
 		grep -m12 "FAULT(\|\[guide\] FAIL" screenshots/check_exit_guide.log
+		fail=1
+	fi
+}
+
+job_bench() {
+	# [perf] The speed test (F9): a real key starts it, the route is played, the card and the report
+	# appear, and the save and Lumi's place afterwards are those of a plain load (tools/check_bench.sh).
+	if tools/check_bench.sh >screenshots/check_exit_bench.log 2>&1; then
+		echo "[check_exit] PASS bench (the speed test runs and leaves the game as it was)"
+	else
+		echo "[check_exit] FAIL bench: see screenshots/check_exit_bench.log"
+		grep "FAIL" screenshots/check_exit_bench.log | head -8
 		fail=1
 	fi
 }
@@ -343,6 +392,13 @@ if [ -n "$ONLY" ]; then
 	ORDER="$sel"
 fi
 
+# One run at a time in a checkout: a second one would wipe the first one's results (it did: every
+# job of a finishing run read "did not finish").
+exec 9>screenshots/.check_exit.lock
+if ! flock -n 9; then
+	echo "[check_exit] FAIL: another tools/check_exit.sh is running in this checkout; wait for it"
+	exit 1
+fi
 TIMES=screenshots/check_exit_times.tsv
 : >"$TIMES"
 rm -f screenshots/check_exit_job_*.log screenshots/check_exit_job_*.code

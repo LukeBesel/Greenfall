@@ -217,7 +217,7 @@ func _advance() -> void:
 	GameState.flags["tutorial_step"] = step
 	if DevHooks.has("autoplay"):  # pacing log
 		print("[onboard] checklist step %d done at %.1f min" % [step, float(GameState.stats.get("time_played", 0.0)) / 60.0])
-	Audio.play("ding", 1.2, -12.0)
+	Audio.play_turn("ding", 1.2, -12.0, "chime")  # [sound] takes its turn: never on a moment that has its own sound (the bench)
 	_announce()
 
 

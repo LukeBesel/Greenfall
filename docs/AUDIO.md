@@ -157,6 +157,17 @@ doubling; then a choir pad, a soft heartbeat kick and shaker; finally the melody
   RMS. Each bed applies its own level and restoration weights before the Wind and animals slider.
 - WREN ducking: music -7 dB, ambience -4.5 dB, 0.25 s attack, 0.9 s release.
 
+## One musical event at a time
+The score's stingers (`Audio.music_sting`) and the reward one-shots played with `Audio.play_turn`
+/ `play_turn_at` (fanfares, goal and build chimes, a hex's level-up, the checklist's ding) take
+turns: one per 4 s (`data/sound.json` `sting_turns`). Asks of the same instant become the one
+ranked highest; during a turn a bigger moment waits for its end, a smaller one is dropped.
+`Audio.play_turn_now` plays at once and takes the turn (the workbench coming alive, timed to its
+lamp). With `--sound-log` each played event prints a `[turn]` line: how long it waited and the
+line that asked for it. The three big moments have their own sounds: `bench_on` (latch at 0 s, a
+hum that catches with the lamp's stutter from 0.5 s, two notes a fourth apart at 1.15 s), a
+robot's `robot_start` with the `robot_built` stinger, and the `wake` stinger for a base.
+
 ## Mood and planet on the globe
 `MusicHooks` (a child of the world) sets the mood once a second: `base` within 9 m of any base's
 bin (the home yard's or a far base's), `night` by the local time under Lumi, `cinematic` around

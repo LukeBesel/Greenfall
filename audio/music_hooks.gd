@@ -24,6 +24,7 @@ func _ready() -> void:
 	EventBus.upgrade_bought.connect(_on_upgrade_bought)
 	EventBus.robot_built.connect(_on_robot_built)
 	EventBus.hex_restored.connect(_on_hex_restored)
+	YardArt.events.bench_lit.connect(_on_bench_lit)  # a workbench comes alive: the home one, or a far base's
 	EventBus.hex_cleaned.connect(_on_hex_cleaned)
 	# [v6sound] A base restored: a song marked "base_restored" in data/songs.json, if there is one.
 	EventBus.cradle_district_complete.connect(_on_district_complete)
@@ -46,6 +47,14 @@ func _on_robot_built(_n: String) -> void:
 	Audio.music_activity(0.15)
 	Audio.music_sting("robot_built")  # the reward (Reward sounds slider; silent under a song)
 	Audio.play("robot_start", 1.0, -7.0)  # the robot itself: a latch and a two-note boot chirp
+
+
+## A workbench has just been fixed or built with its animation: its lamp is about to stutter on
+## (systems/camp/yard_art.gd, t = 0 of that beat). The bench's own sound is made to that timing
+## (autoload/Audio.gd "Bench on") and takes the turn at once, so a chime or the checklist's ding
+## asked in the same moment does not sound on it. Home and far bases alike.
+func _on_bench_lit(_bench: Node3D) -> void:
+	Audio.play_turn_now("bench_on", 1.0, -3.0)
 
 
 ## A hex came clean. The stinger is for the ones Lumi sees: her own, and a robot's close by.
@@ -138,7 +147,12 @@ func _process(delta: float) -> void:
 	elif not _near_base and d < BASE_ENTER:
 		_near_base = true
 	var mood: String = "explore"
-	if _cinematic:
+	if VerdanceEnding.playing:
+		# The ending film (story/verdance_ending.gd) asks for the cinematic mood like any cutscene. It
+		# is the ending: it gets the ending's music, the Greenfall tune in full (docs/AUDIO.md
+		# "Homecoming"), which was written for this moment and was left on the old ending's path.
+		mood = "homecoming"
+	elif _cinematic:
 		mood = "cinematic"
 	elif _near_base:
 		mood = "base"
@@ -155,6 +169,7 @@ func _process(delta: float) -> void:
 	_update_intensity()
 	if _watch:
 		_watch_line()
+		_watch_quit(cur)
 
 
 ## Metres from `p` to the nearest base's bin: the home yard's, or a far base's (each has its own
@@ -178,7 +193,26 @@ func _story_on() -> bool:
 	for c: Node in world.get_children():
 		if (c is Homecoming or c is BloomFinale) and not c.is_queued_for_deletion():
 			return true
-	return false
+	return VerdanceEnding.playing
+
+
+## Dev: --music-watch-quit=first|ending ends the run on what was seen, not on a clock (a loaded
+## machine builds the globe slower than any fixed --quit-after: tools/check_planet_music.sh once
+## quit before the first [music] line was printed). first: a few seconds after the first [music]
+## line. ending: a few seconds after the ending's mood has come and gone again.
+var _quit_armed: bool = false
+var _saw_ending: bool = false
+func _watch_quit(mood_before: String) -> void:
+	if _quit_armed or not DevHooks.has("music-watch-quit"):
+		return
+	var want: String = DevHooks.get_s("music-watch-quit", "first")
+	if mood_before == "homecoming":
+		_saw_ending = true
+	var done: bool = _watch_last != "" if want != "ending" else (_saw_ending and Audio.get_music_mood() != "homecoming")
+	if done:
+		_quit_armed = true
+		print("[music-watch] seen (%s), quitting" % want)
+		get_tree().create_timer(3.0, true, false, true).timeout.connect(func() -> void: get_tree().quit())
 
 
 ## Dev: --music-watch prints a [music] line whenever the planet, its score, the mood, the

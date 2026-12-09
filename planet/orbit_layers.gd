@@ -133,7 +133,7 @@ func _build() -> void:
 		add_child(lumi_lod)
 		lumi_lod.setup(model, sky.eye_fn)
 		if DevHooks.has("load-report"):
-			print("[orbit-load] lumi lod: %d rig surfaces -> %d far, no shadow" % [lumi_lod.stats["surfaces_in"], lumi_lod.stats["surfaces_out"]])
+			print("[orbit-load] lumi lod: %d rig surfaces -> %d far, no shadow, %d triangles, built in %.1f ms" % [lumi_lod.stats["surfaces_in"], lumi_lod.stats["surfaces_out"], int(lumi_lod.stats.get("tris", 0)), float(lumi_lod.stats.get("build_ms", 0.0))])
 	place_intro.call_deferred()  # [orbE] if the slice made an Intro (orbB ports the pod onto the "pod" anchor)
 	if DevHooks.has("orbit-tour"):
 		var tour := OrbitSkyTour.new()
@@ -193,9 +193,12 @@ static func hub_named(pid: String, site: int, has_rocket: bool) -> bool:
 	return HubPlan.is_home(pid, site) or HubPlan.woken(site) or HubPlan.seen(site) or has_rocket
 
 
-## [v10ui] The first clean hex: one line that points at the map (once per save).
+## [v10ui] One line that points at the map (once per save). At the second clean hex, not the
+## first: the first one already brings "Hex clean!" and WREN's next step in the same second.
 func _map_hint(_hex: int, _pos: Vector3, _bonus: BigNum) -> void:
 	if bool(GameState.flags.get("map_hint", false)) or bool(GameState.flags.get("map_seen", false)):
+		return
+	if int(GameState.stats.get("hexes_cleaned", 0)) < 2:
 		return
 	GameState.flags["map_hint"] = true
 	EventBus.toast.emit(Tutorial.glyphs(tr("Press  {open_globe}  to see how much of the planet is clean")), "info")
