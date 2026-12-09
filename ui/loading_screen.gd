@@ -68,6 +68,13 @@ var _tip: int = 0
 var _vignette: LoadingVignette
 ## Longest gap between two loader frames during this load (ms), and when the last frame ran.
 var max_stall_ms: float = 0.0
+## [perf] The last finished load in numbers, for the speed test's card (systems/perf_bench.gd):
+## ready_ms (cover up to play), build_ms (the scene's build), warmup_ms and warmup_longest_ms (the
+## shader warm-up stage and its longest frame), longest_ms and longest_stage.
+var last_load: Dictionary = {}
+var _build_t0: int = 0
+var _warm_t0: int = 0
+var _warm_max_ms: float = 0.0
 var _stall_stage: int = 0
 var _last_frame_us: int = 0
 var _build_frames: int = -1
@@ -204,6 +211,8 @@ func _process(delta: float) -> void:
 			if (now_us - _last_frame_us) / 1000.0 > max_stall_ms:
 				max_stall_ms = (now_us - _last_frame_us) / 1000.0
 				_stall_stage = _stage
+			if _stage == 3:
+				_warm_max_ms = maxf(_warm_max_ms, (now_us - _last_frame_us) / 1000.0)
 		_last_frame_us = now_us
 		if BuildBudget.lap_on:  # [v5load] --load-report: the main thread's own CPU time per frame (a busy box inflates wall time)
 			var cpu: int = BuildBudget.cpu_us()
@@ -246,6 +255,7 @@ func _process(delta: float) -> void:
 			var tree := get_tree()
 			tree.paused = false
 			BuildBudget.begin(tree)  # [leftovers] the new scene may build across frames
+			_build_t0 = Time.get_ticks_msec()
 			_build_frames = -1
 			_build_still = 0
 			if ps:
@@ -258,6 +268,8 @@ func _process(delta: float) -> void:
 			elif _scene_changed and get_tree().current_scene != null:
 				BuildBudget.end()
 				_stage = 3
+				_warm_t0 = Time.get_ticks_msec()
+				_warm_max_ms = 0.0
 				target = maxf(target, 0.86)
 				_status.text = _status_text(2)
 				_warm = ShaderWarmup.new()
@@ -272,6 +284,9 @@ func _process(delta: float) -> void:
 				if shown >= 0.985 or _headless():
 					_stage = 4
 					_fading_out = true
+					var stages: Array = ["idle", "load", "pre-build", "warm-up", "fade", "switch", "build"]
+					last_load = {"ready_ms": Time.get_ticks_msec() - _shown_ms, "build_ms": _warm_t0 - _build_t0, "warmup_ms": Time.get_ticks_msec() - _warm_t0,
+						"warmup_longest_ms": int(_warm_max_ms), "longest_ms": int(max_stall_ms), "longest_stage": stages[_stall_stage]}
 					if _warm:
 						_warm.queue_free()
 						_warm = null

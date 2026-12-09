@@ -70,6 +70,7 @@ extends Node
 ##   --demo-end[=S]     [steam] show the end-of-demo screen after S seconds
 ##   [late] --post-finale (Verdance won), --world=N, --heirlooms=id:lv+.., --starseeds=N, --open=ark|garden,
 ##          --decor-sample, --new-world[=S], --no-banner; full list in systems/late_director.gd
+##   [perf] --bench[=1] [--bench-scale=F]  the speed test (F9) once the game is up, then quit; --bench-shot=PNG shows its card and saves it
 ##   [kit] --kit-lineup  art kit lineup (docs/ART_KIT.md); with --out=PREFIX it renders every piece and quits
 
 var args: Dictionary = {}
@@ -147,10 +148,30 @@ func get_s(flag: String, default: String) -> String:
 	return str(args.get(flag, default))
 
 
+## [perf] F9 in play: the speed test (systems/perf_bench.gd). A plain key, not an action: it is a
+## diagnostic the owner runs when asked, and must not take a slot in the controls list.
+func _unhandled_key_input(event: InputEvent) -> void:
+	var k: InputEventKey = event as InputEventKey
+	if k and k.pressed and not k.echo and k.keycode == KEY_F9:
+		get_viewport().set_input_as_handled()
+		PerfBench.toggle(get_tree())
+
+
+var _bench_t: float = -1.0  # [perf] --bench: when the game was first seen ready
+
+
 func _process(delta: float) -> void:
 	# Wall-clock time (frame delta is clamped by the engine on very slow frames).
 	_elapsed = (Time.get_ticks_msec() - _start_ms) / 1000.0
 	_frames += 1
+	if (has("bench") or has("bench-shot")) and _bench_t > -2.0:  # [perf] once, 2 s after the game is up
+		if PerfBench.blocked(get_tree()) != "":
+			_bench_t = -1.0
+		elif _bench_t < 0.0:
+			_bench_t = _elapsed
+		elif _elapsed - _bench_t >= 2.0:
+			_bench_t = -3.0
+			PerfBench.toggle(get_tree(), has("bench"))
 	if has("shot"):
 		var count: int = int(get_f("shots", 1.0))
 		var delay: float = get_f("shot-delay", 2.0)

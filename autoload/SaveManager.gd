@@ -284,6 +284,8 @@ func save_game(gather: bool = true, background: bool = false) -> bool:
 		return false
 	if loading():
 		return false
+	if PerfBench.active:  # [perf] the speed test plays a route and puts the game back: nothing of it is saved
+		return false
 	finish_write()
 	var h: int = Hitch.t()
 	if gather:
