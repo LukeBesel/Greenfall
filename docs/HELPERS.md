@@ -226,6 +226,9 @@ no / danger; green = clean, plants only; violet and white beams retired, one gui
 graphite, one orange band; ground dark damp asphalt #55453d; greens olive / moss, never lime.
 
 Pushes to the main line cancel the build that is running, so the integrator pushes in batches.
+Since 9 Dec a second session of the owner's ("Build a playable test version", session_01RfzdfEUN8vFwvLHYvVxgA6, a project
+thread: it cannot be messaged from here) also merges tracks into the main line. Always `git fetch` before branching; hand-offs name
+the main-line sha they were tested on. Batches under test are pushed as `wt/batchN` so tracks can merge the coming base.
 
 Integration order when hand-offs arrive: G2 travel, G3 qa, G1 goals, then `wt/art-main` (the art base, once its own suite and the
 art guard pass), then art and other tracks as they come; each merge batch gets one full run on the integrator's machine before the

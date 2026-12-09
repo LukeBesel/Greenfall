@@ -165,7 +165,8 @@ func build(p_world: Node3D) -> void:
 	w.set("garden", garden)
 	garden.setup()
 	BuildBudget.lap("orbit garden")
-	GardenMarks.attach(w)  # [v4grow] #51: soil mounds, sprouts, thirsty drops, cell rings, the can's ring
+	if not AutoGrow.on():  # [v13goals] nothing to plant or water: no soil mounds, drops or rings
+		GardenMarks.attach(w)  # [v4grow] #51: soil mounds, sprouts, thirsty drops, cell rings, the can's ring
 	var hl := HexLevels.new()  # sparse: only cleaned cells are tracked; levels also go to SphereCells
 	hl.name = "HexLevels"
 	hl.world = w
@@ -424,10 +425,7 @@ func on_hex_clean(hid: int, quiet: bool = false) -> void:
 	var u: Vector3 = center.normalized()
 	var patch: Patch = w.get("patch")
 	if not quiet:  # [orbC]
-		Audio.play_at("hex_done", center, 1.0, -3.0, 0.03, "", 16.0, 90.0)  # [sound] a clean small sound (was the chime arpeggio); softer far off, none past 90 m
-		Vfx.burst("big_sparkle", center + u * 0.3, Color(1.0, 0.92, 0.55))
-		Vfx.ring(center, field.hex_size * 1.1, Color(1.0, 0.9, 0.5, 0.9), 0.8)
-		Vfx.float_text(center + u * 1.4, tr("HEX CLEAN!  +%s") % Settings.fmt(bonus), Color(1.0, 0.92, 0.45), 1.5, 2.0)
+		FeelFx.hex_done(center, field.hex_size * 1.1, bonus)  # [fx] one quiet event: a wipe, a chime, the pay (art/feel_fx.gd)
 	EventBus.hex_cleaned.emit(hid, center, bonus)
 	EventBus.field_progress_changed.emit(field.cleaned_count, field.junk_hex_count)
 	if patch and not quiet:  # [orbC]
@@ -646,6 +644,7 @@ func _build_yard_systems() -> void:
 	cc.name = "CoreCharge"
 	cc.world = w
 	w.add_child(cc)
+	VerdanceEnding.on_world_ready(w)  # [g8film] the ark over the town in a save that has seen the ending; dev --verdance-ending
 	BuildBudget.lap("yard:cc")
 	await BuildBudget.check("yard:cc")  # [v5load]
 	w.set("core_charge", cc)
@@ -715,6 +714,9 @@ func _attach_first_seed() -> void:
 	await get_tree().physics_frame
 	if not is_instance_valid(w) or not w.is_inside_tree():
 		return
+	if AutoGrow.on():  # [v13goals] no seed tin, no greenhouse: clean ground greens by itself
+		StartJunkTidy.attach(self).start(null)
+		return
 	var fs := FirstSeed.new()
 	fs.name = "FirstSeed"
 	fs.world = w
@@ -746,6 +748,8 @@ func _attach_shards() -> void:
 
 
 func _attach_seed_economy() -> void:
+	if AutoGrow.on():  # [v13goals] no seeds: no finds in the junk, no compost press
+		return
 	var finds := SeedFinds.new()
 	finds.name = "SeedFinds"
 	finds.world = w
@@ -1285,12 +1289,23 @@ func persist_save() -> void:
 		"hexes_paid": GameState.orbit.get("hexes_paid", {}),
 		"hex_levels": (w.get("hex_levels") as HexLevels).persist(),
 		"day_t": day.elapsed(),
-		"lumi": {"at": g.to_dirh(patch.global_position), "fwd": _v_arr(patch.forward()), "cargo": pd},
+		"lumi": {"at": g.to_dirh(_lumi_save_pos(patch)), "fwd": _v_arr(patch.forward()), "cargo": pd},
 		"cubes": cubes,
 		"robots": crews.save_crew(),  # [orbC]
 		"site_state": sites.save_state() if sites else {},  # [orbD] built hubs, levels, growth (main: renamed from "sites", which orbB uses for site geometry)
 	}
 	GameState.orbit.merge(keep)
+
+
+## [v14travel] Where a save puts Lumi. In a rocket flight he rides the ship (hidden, 45 m up, and
+## behind the veil already over the far town) while the rocket's pad is still the one he left, so a
+## quit in flight loaded him in the air between two bases, a long walk from any pad. A save in flight
+## puts him back by the rocket on the pad he flew from, where it waits after the load.
+func _lumi_save_pos(patch: Patch) -> Vector3:
+	if sites and sites.sm and sites.hop and (sites.hop.flying or bool(w.get("launching"))):
+		var at: Vector3 = sites.sm.pad_xf(sites.rocket_site()) * Vector3(4.5, 0, 3.0)
+		return globe.terrain.ground(at.normalized())
+	return patch.global_position
 
 
 ## [v5play] Kept across saves: where the rocket stands, that Lumi owns it, the hubs he has flown to.

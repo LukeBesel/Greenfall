@@ -83,7 +83,7 @@ func drop_at(pos: Vector3) -> void:
 		Audio.play_machine("thud", self, 0.55, 0.0)
 		Audio.play_machine("clunk", self, 0.6, -3.0)
 		Audio.play_machine("hydraulic", self, 0.7, -8.0)
-		EventBus.shake_requested.emit(0.3)
+		Calm.shake_at(self, 0.3)
 		Vfx.burst("dust", global_position + Vector3(0, 0.2, 0), Color(0.72, 0.66, 0.58, 0.8), 3.0)
 		Vfx.ring(global_position + Vector3(0, 0.05, 0), 2.6, Color(1.0, 0.85, 0.5, 0.8), 0.7))
 	tw.tween_property(self, "scale", Vector3(1.04, 0.94, 1.04), 0.08)
@@ -222,7 +222,7 @@ func _press(delta: float) -> void:
 		Audio.play_machine("steam", self, 1.1, -8.0)
 		Vfx.burst("steam", to_global(Vector3(0.75, 2.75, -0.2)), Color(0.95, 0.95, 0.97, 0.6), 0.6)
 		Vfx.burst("dust", to_global(Vector3(0, FLOOR_Y + 0.2, 0.5)), Color(0.65, 0.6, 0.55, 0.6), 0.8)
-		EventBus.shake_requested.emit(0.06)
+		Calm.shake_at(self, 0.06)
 		_make_bale()
 	if k >= 0.62 and k - delta / _dur < 0.62:
 		Audio.play_machine("hydraulic", self, 1.25, -7.0)

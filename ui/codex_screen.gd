@@ -276,7 +276,7 @@ func _build_codex() -> Control:
 		flow.add_theme_constant_override("h_separation", 8)
 		flow.add_theme_constant_override("v_separation", 8)
 		list.add_child(flow)
-		for e: Dictionary in Codex.entries():
+		for e: Dictionary in Codex.shown():
 			if e["cat"] != cid:
 				continue
 			var b := _entry_button(e, col)
@@ -302,8 +302,8 @@ func _build_codex() -> Control:
 	_d_desc.autowrap_mode = TextServer.AUTOWRAP_WORD
 	_d_desc.custom_minimum_size = Vector2(280, 0)
 	dv.add_child(_d_desc)
-	if not Codex.entries().is_empty():
-		_show_entry(Codex.entries()[0])
+	if not Codex.shown().is_empty():
+		_show_entry(Codex.shown()[0])
 	return first
 
 
@@ -629,14 +629,17 @@ func _show_exhibit(x: Dictionary) -> void:  # [eggs2]
 	_c_icon.text = "◆" if p.x >= p.y else ("◇" if got else "?")
 	_c_icon.add_theme_color_override("font_color", COLLECT_COLOR if got else Color(UITheme.MUTED, 0.6))
 	var planet: String = str(x.get("planet", ""))
+	if planet == "all" and OnePlanet.on():  # [one planet] the only planet there is
+		planet = str(Homeward.planet_def(maxi(Homeward.current_planet(), 0)).get("id", "verdance"))
 	_c_where.text = (tr("EVERY PLANET") if planet == "all" else tr(planet.capitalize()).to_upper()) + ("   ·   %d / %d" % [p.x, p.y] if p.y > 1 else "")
 	_c_name.text = tr(str(x["name"])) if got else tr("Not found yet")
 	if p.x >= p.y:
-		_c_text.text = tr("In Lumi's collection. It has a plinth in the Museum.")
+		_c_text.text = tr("In Lumi's collection. It has a plinth in the Museum.") if Museum.built() or not OnePlanet.on() else tr("In Lumi's collection.")
 	else:
 		_c_text.text = tr("Hint: %s") % tr(Museum.hint(x)) if Museum.hint(x) != "" else ""
 	_c_text.add_theme_color_override("font_color", UITheme.CREAM if got else UITheme.MUTED)
-	_c_reward.text = tr("The Museum: built") if Museum.built() else tr("The Museum is built at Cradle Returns, near the end of the journey.")
+	# [one planet] The Museum stands at Cradle Returns, which this release does not reach: no promise of it.
+	_c_reward.text = tr("The Museum: built") if Museum.built() else ("" if OnePlanet.on() else tr("The Museum is built at Cradle Returns, near the end of the journey."))
 
 
 func _show_trinket(t: Dictionary) -> void:
@@ -791,7 +794,7 @@ func _build_stats() -> Control:
 	for t: String in Economy.junk_ids:
 		junk_rows.append([Color.html(str(Economy.junk_types[t].get("cube_color", "#888888"))).lightened(0.25), tr(str(Economy.junk_types[t].get("name", t))), _kg(Codex.junk_kg(t))])
 	junk_rows.append([UITheme.GOLD, tr("Total"), _kg(Codex.junk_kg("*"))])
-	var first: Control = _stat_card(grid, tr("Junk removed"), tr("by type"), junk_rows)
+	var first: Control = _stat_card(grid, tr("Trash removed"), tr("by type"), junk_rows)
 	_stat_card(grid, tr("Cleaning"), "", [
 		[UITheme.GOLD, tr("Hexes cleaned"), _int(st.get("hexes_cleaned", 0))],
 		[UITheme.GREEN, tr("Hexes restored"), _int(st.get("hexes_restored", 0))],
@@ -803,7 +806,7 @@ func _build_stats() -> Control:
 		[UITheme.GOLD, tr("Cubes earned"), Settings.fmt(BigNum.from_serialized(st.get("cubes_earned_total", [0.0, 0])))],
 	])
 	_stat_card(grid, tr("Growing"), "", [
-		[UITheme.GREEN, tr("Seeds planted"), _int(st.get("plants_planted", 0))],
+		[UITheme.GREEN, tr("Plants grown") if AutoGrow.on() else tr("Seeds planted"), _int(st.get("plants_sprouted" if AutoGrow.on() else "plants_planted", 0))],  # [v13goals]
 		[Color(1.0, 0.85, 0.4), tr("Plants bloomed"), _int(st.get("plants_bloomed", 0))],
 		[Color(0.6, 0.8, 1.0), tr("Air filtered"), _int(st.get("air_filtered", 0))],
 	])
@@ -821,9 +824,9 @@ func _build_stats() -> Control:
 	_stat_card(grid, tr("Progress"), "", [
 		[UITheme.GOLD, tr("Upgrades bought"), _int(st.get("upgrades_bought", 0))],
 		[Color(0.45, 0.8, 1.0), tr("Field notes logged"), _int(st.get("data_earned", 0))],
-		[Color(0.45, 0.8, 1.0), tr("Research done"), "%d / %d" % [Research.finished_count(), Research.ids().size()]],
+		[Color(0.45, 0.8, 1.0), tr("Research done"), "%d / %d" % [Research.finished_count() if not OnePlanet.on() else Research.shown_done(), Research.shown_ids().size()]],
 		[UITheme.GOLD, tr("Achievements"), "%d / %d" % [Achievements.shown_unlocked_count(), Achievements.shown_defs().size()]],
-		[UITheme.CREAM, tr("Best hub level"), str(Achievements.best_hub_level())],
+		[UITheme.CREAM, tr("Best base level"), str(Achievements.best_hub_level())],
 	])
 	return first
 

@@ -32,7 +32,7 @@ static func _col(body: Control, width: float, title: String) -> VBoxContainer:
 
 ## [treasures] Where a missing CD is: hidden at a base (story/treasures.gd), else its planet's rubble.
 static func _where(id: String) -> String:
-	var pid: String = Tunes.found_on(id)
+	var pid: String = Tunes.where_found(id)  # [one planet] the first CD lies where the opening puts it
 	var site: int = Treasures.cd_site(pid, id)
 	if site >= 0:
 		return _t("Hidden under the trash in %s") % TreasureShelf.base_label(pid, site, "cd:" + id)
@@ -67,7 +67,7 @@ static func _row(parent: Control, text: String, icon: String, icon_col: Color, c
 
 ## `on_btn` gets every row (the panel focuses the first); `rebuild` redraws the tab.
 static func build(_panel: Node, body: Control, on_btn: Callable, rebuild: Callable) -> void:
-	var avail: Array[String] = Tunes.available()
+	var avail: Array[String] = Tunes.listed()  # [one planet] without the CDs of closed planets
 	var mode: String = Radio.playing()
 	var now: String = Tunes.now_playing()
 	var left: VBoxContainer = _col(body, 440, _t("CDS  ·  %d / %d") % [Tunes.found_count(), avail.size()])
@@ -84,7 +84,7 @@ static func build(_panel: Node, body: Control, on_btn: Callable, rebuild: Callab
 		var cur: bool = id == mode
 		var txt: String
 		if ok:
-			txt = "%s%s\n%s" % ["▶  " if cur else "", _t(Tunes.title(id)), _t("by %s, from %s") % [_t(Tunes.artist_name(id)), Tunes.planet_name(Tunes.home(id))]]
+			txt = "%s%s\n%s" % ["▶  " if cur else "", _t(Tunes.title(id)), Tunes.credit(id)]
 		else:
 			txt = "? ? ?\n%s" % _where(id)
 		var b: Button = _row(left, txt, "" if ok else "lock", Color(UITheme.MUTED, 0.7), func() -> void:
@@ -117,7 +117,7 @@ static func build(_panel: Node, body: Control, on_btn: Callable, rebuild: Callab
 		if id != "":
 			right.add_child(UITheme.label(_t(Tunes.title(id)), 26, Color.WHITE))
 			var a: Dictionary = Tunes.artist(str(Tunes.song(id).get("artist", "")))
-			right.add_child(UITheme.label(_t("by %s, from %s") % [_t(str(a.get("name", ""))), Tunes.planet_name(Tunes.home(id))], 16, UITheme.GOLD))
+			right.add_child(UITheme.label(Tunes.credit(id), 16, UITheme.GOLD))
 			if str(Tunes.song(id).get("desc", "")) != "":
 				right.add_child(_wrap(_t(str(Tunes.song(id).get("desc", ""))), 15, UITheme.MUTED))
 			right.add_child(_wrap("%s  ·  %s" % [_t(str(a.get("genre", ""))), _t(str(a.get("bio", "")))], 13, UITheme.MUTED))
@@ -134,4 +134,4 @@ static func build(_panel: Node, body: Control, on_btn: Callable, rebuild: Callab
 		right.add_child(_wrap(_t("Press %s anywhere for the radio.") % Settings.glyph(TunesPicker.ACTION), 13, UITheme.GREEN))  # [v10snd]
 	else:
 		right.add_child(_wrap(_t("The music comes from the CD player, so it's softer far away from it."), 13, UITheme.MUTED))
-	right.add_child(_wrap(_t("New CDs turn up in the rubble as you clean. Each planet hides its own."), 13, UITheme.GREEN))
+	right.add_child(_wrap(_t("New CDs turn up in the rubble as you clean.") if OnePlanet.on() else _t("New CDs turn up in the rubble as you clean. Each planet hides its own."), 13, UITheme.GREEN))

@@ -120,7 +120,9 @@ Rules for every translation:
 ## Reviewing a machine draft
 
 The six full translations were drafted by an AI translator in one pass, with this brief: cozy,
-warm, playful; Lumi is a small, brave seed-keeper robot; WREN is a dry, kind AI companion. Lumi, LM-1, WREN, Cradle,
+warm, playful; Lumi is a small, brave seed-keeper robot; WREN is a dry, kind AI companion. The
+brief changed on 8 Dec 2026 (track G10, "Words: voice and glossary" below): calm and plain, no
+jokes; strings rewritten since then follow the new brief, older ones are being brought over. Lumi, LM-1, WREN, Cradle,
 Verdance, Greenfall and the robot model names (Scoopie, Haul Bug, Seedling, Drip, Skimmer,
 Multibot) were kept in Latin script.
 
@@ -176,6 +178,42 @@ New content arrives in English and shows in English until translated; `tests/tes
 Shared display formats live in `systems/l10n_fmt.gd` (`L10nFmt`): use `reward()` / `amount()` for
 "+N <currency>", `part_name()` / `part_label()` for rarity + part, `stat_effect()` for research
 lines, instead of joining English words in code.
+
+## Words: voice and glossary (track G10, 8 Dec 2026)
+
+The owner's direction: a professional sci-fi game that does not sound generated; few messages;
+plain words a child can read. Rules for every string, in English and in every translation:
+
+- Short and concrete. Say the one fact. No filler, no jokes, no exclamation mark unless something
+  really happened. Never say what the screen already shows, and never say a thing twice (a WREN
+  line must not repeat its card).
+- **WREN** is the ark's mind: three hundred years awake, tired, kind. Short whole sentences to
+  Lumi (informal address). She says what she sees from up there and what it means to her. She is
+  not a mascot: no jokes about herself, no stammering dots (the subtitle's glitch shows the weak
+  signal).
+- **One name per thing**, and one word for it in each language:
+
+| English | Never | de | fr | es / pt_BR | zh_CN | ja |
+|---|---|---|---|---|---|---|
+| trash | junk, rubbish, scrap | Müll | déchets | basura / lixo | 垃圾 | ゴミ |
+| base | station, hub | Basis | base | base | 基地 | 基地 |
+| rocket | shuttle | Rakete | fusée | cohete / foguete | 火箭 | ロケット |
+| signal tower | relay | Funkturm | tour radio | (as the .po has it) | 信号塔 | 信号塔 |
+| workbench | bench | Werkbank | établi | (as the .po has it) | 工作台 | 作業台 |
+| robot, crew | bot, helper, fleet | Roboter | robot | robot / robô | 机器人 | ロボット |
+| map | globe, survey | Karte | carte | mapa | 地图 | マップ |
+| chest (Lumi's) | compartment, hopper | Brustfach | coffre | (as the .po has it) | 胸舱 | 胸 |
+| bale | cube (old mechanic) | Ballen | balle | (as the .po has it) | 捆包 | ベール |
+| hex | tile, field | Hexfeld | hexagone | (as the .po has it) | 六角格 | ヘックス |
+| pick up (verb) | scoop, grab, salvage | | | | | |
+
+  The drafts still hold the second word in older strings (de Schrott, Hex/Feld, Signalturm; fr
+  ferraille, ballot, tour de signal; zh 六边形, 储物舱, 磅秤; ja ガラクタ, マス): bring a string over
+  when it is touched.
+- **Rewording English.** Put `old ==> new` lines in a table and run `python3 tools/reword.py TABLE`
+  (whole string literals only, in *.gd, *.tscn and data/*.json), then `tools/extract_strings.py`
+  and fill the six languages as in "Filling a content drop". The old translations stay at the end
+  of each `.po` as `#~` entries, for reference. Tables applied so far: `docs/qa/words/`.
 
 ## Pseudo-locale (testing)
 

@@ -1,14 +1,14 @@
 shader_type spatial;
-// Rocket energy plume: a lathed cone (UV.y = 0 at the nozzle, 1 at the tail). Unshaded.
+// Rocket plume: a lathed cone (UV.y = 0 at the nozzle, 1 at the tail). Unshaded.
 // Alpha-blended (not additive) so it still reads against a bright hazy sky; HDR colour makes the
-// core glow. Hot white core -> cyan -> violet edge -> transparent, scrolling noise turbulence, shock diamonds
+// core glow. Hot white core -> straw -> ember edge -> transparent, scrolling noise turbulence, shock diamonds
 // near the nozzle, soft silhouette from the view angle. `power` 0..1 scales brightness and length.
 render_mode blend_mix, unshaded, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
 
 uniform float power : hint_range(0.0, 1.5) = 1.0;
 uniform vec4 core_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
-uniform vec4 mid_color : source_color = vec4(0.35, 0.9, 1.0, 1.0);
-uniform vec4 edge_color : source_color = vec4(0.45, 0.35, 1.0, 1.0);
+uniform vec4 mid_color : source_color = vec4(1.0, 0.8, 0.5, 1.0);
+uniform vec4 edge_color : source_color = vec4(0.8, 0.32, 0.12, 1.0);
 uniform float brightness = 3.0;
 uniform float diamonds = 0.0;      // 0 = no shock diamonds (outer shell), 1 = full (core)
 uniform float scroll = 7.0;

@@ -18,7 +18,7 @@ const PILE_PER_HAULER: int = 14
 
 # l10n:begin
 const WORK_LINE: Dictionary = {"clean": "Cleaning this hex.", "plant": "Planting here.", "water": "Watering the plants.",
-	"skim": "Skimming junk off the lake."}
+	"skim": "Taking trash off the lake."}
 const IDLE_LINE: Dictionary = {
 	"zone clean": "No dirty ground left around this base.",
 	"zone done": "My zone is done. Paint more ground for me.",
@@ -27,7 +27,7 @@ const IDLE_LINE: Dictionary = {
 	"out of seeds": "Out of seeds.",
 	"nothing to water": "Nothing to water yet. Plant something first.",
 	"no water": "No water nearby to fill my tank.",
-	"no lake junk": "No junk on the lakes here.",
+	"no lake junk": "No trash on the lakes here.",
 	"no path": "I can't find a way there. Trying another spot.",
 }
 # l10n:end
@@ -84,7 +84,7 @@ static func line(crew: SphereCrew, u: Dictionary) -> String:
 	var role: String = str(u["role"])
 	match str(u["mode"]):
 		"hello":
-			return TranslationServer.translate("Hello! Looking around.")
+			return TranslationServer.translate("Just built. Looking around.")
 		"go":
 			if role == "clean" and bool(crew.short_haul.get(int(u["hub"]), false)):
 				return pile_line(crew, int(u["hub"]))
@@ -98,7 +98,7 @@ static func line(crew: SphereCrew, u: Dictionary) -> String:
 		"to_depot":
 			return TranslationServer.translate("Carrying bales home.")
 		"to_baler":
-			return TranslationServer.translate("Tipping junk into the baler.")
+			return TranslationServer.translate("Tipping trash into the baler.")
 		"to_refill", "refill":
 			return TranslationServer.translate("Filling my water tank.")
 	var why: String = str(u["idle"])
@@ -147,13 +147,14 @@ static func hub_summary(crew: SphereCrew, hub: int) -> Dictionary:
 		"bales_waiting": crew.bales_waiting(hub), "needs_hauler": n > 0 and needs_hauler(crew, hub), "text": text, "log": crew.hub_log.get(hub, {})}
 
 
-## What a hub's crew did while Lumi was away, as one line ("" if nothing worth saying).
+## What a base's crew did while Lumi was at another base, as one line ("" if nothing worth saying).
+## No "while you were away": those were the words of the removed offline card (owner item 110).
 static func away_text(cells: int, cubes: float) -> String:
 	if cells <= 0 and cubes < 1.0:
 		return ""
 	var cu: String = BigNum.from_float(cubes).format()
 	if cubes < 1.0:
-		return TranslationServer.translate_plural("While you were away, your robots here cleaned %d hex.", "While you were away, your robots here cleaned %d hexes.", cells) % cells
+		return TranslationServer.translate_plural("Your robots here cleaned %d hex.", "Your robots here cleaned %d hexes.", cells) % cells
 	if cells <= 0:
-		return TranslationServer.translate("While you were away, your robots here earned %s cubes.") % cu
-	return TranslationServer.translate_plural("While you were away, your robots here cleaned %d hex and earned %s cubes.", "While you were away, your robots here cleaned %d hexes and earned %s cubes.", cells) % [cells, cu]
+		return TranslationServer.translate("Your robots here earned %s cubes.") % cu
+	return TranslationServer.translate_plural("Your robots here cleaned %d hex and earned %s cubes.", "Your robots here cleaned %d hexes and earned %s cubes.", cells) % [cells, cu]
