@@ -73,7 +73,7 @@ func _ready() -> void:
 	_root.add_child(cc)
 	var pc := PanelContainer.new()
 	pc.custom_minimum_size = Vector2(980, 560)
-	pc.add_theme_stylebox_override("panel", UITheme.box(Color(0.06, 0.065, 0.07, 0.92), Color(1, 1, 1, 0.1), 1, 10, 20))
+	pc.add_theme_stylebox_override("panel", Inst.panel(20))
 	cc.add_child(pc)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 12)
@@ -182,7 +182,7 @@ func _col(width: float, title: String = "") -> VBoxContainer:
 	vb.add_theme_constant_override("separation", 6)
 	sc.add_child(vb)
 	if title != "":
-		vb.add_child(UITheme.label(title, 12, Color(0.4, 0.75, 1.0)))
+		vb.add_child(UITheme.label(title, 12, UITheme.MUTED))
 	return vb
 
 
@@ -249,7 +249,7 @@ func _build_album() -> void:
 		if h == _album_hub and _album_photo < 0:
 			b.add_theme_color_override("font_color", UITheme.GOLD)
 			_first = b
-	left.add_child(UITheme.label(tr("PHOTOS  ·  %d") % photos.size(), 12, Color(0.4, 0.75, 1.0)))
+	left.add_child(UITheme.label(tr("PHOTOS  ·  %d") % photos.size(), 12, UITheme.MUTED))
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 6)
@@ -274,7 +274,7 @@ func _build_album() -> void:
 	var right: VBoxContainer = _col(0)
 	if _album_photo >= 0 and _album_photo < photos.size():
 		var p2: Dictionary = photos[_album_photo]
-		right.add_child(UITheme.label(tr("PHOTO MODE"), 12, Color(0.4, 0.75, 1.0)))
+		right.add_child(UITheme.label(tr("PHOTO MODE"), 12, UITheme.MUTED))
 		var tr_ := TextureRect.new()
 		tr_.custom_minimum_size = VIEW_SIZE
 		tr_.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -289,7 +289,7 @@ func _build_album() -> void:
 	var e2: Dictionary = PhotoAlbum.entry(_album_hub)
 	if _album_kind == "" or not PhotoAlbum.has_shot(_album_hub, _album_kind):
 		_album_kind = PhotoAlbum.latest_after(_album_hub)
-	right.add_child(UITheme.label(tr(str(e2.get("name", ""))).to_upper(), 12, Color(0.4, 0.75, 1.0)))
+	right.add_child(UITheme.label(tr(str(e2.get("name", ""))).to_upper(), 12, UITheme.MUTED))
 	_view = BeforeAfterView.new()
 	_view.custom_minimum_size = VIEW_SIZE
 	_view.before = _tex(str(e2.get("before", "")))

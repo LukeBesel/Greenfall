@@ -42,9 +42,9 @@ const vec3 CLEAR_DEEP = vec3(0.008, 0.052, 0.06);
 const vec3 CLEAR_SHALLOW = vec3(0.035, 0.165, 0.135);
 const vec3 SEA_DEEP = vec3(0.004, 0.038, 0.082);
 const vec3 SEA_SHALLOW = vec3(0.025, 0.155, 0.18);
-const vec3 MURKY_DEEP = vec3(0.042, 0.047, 0.033);
-const vec3 MURKY_SHALLOW = vec3(0.088, 0.086, 0.06);
-const vec3 SCUM = vec3(0.17, 0.16, 0.1);
+const vec3 MURKY_DEEP = vec3(0.031, 0.039, 0.036);  // [light] the art direction's ruling (docs/ART_DIRECTION.md "Rulings log"): dirty water is a cold grey-green (#4a5350 lit at noon), never brown-olive
+const vec3 MURKY_SHALLOW = vec3(0.05, 0.062, 0.058);
+const vec3 SCUM = vec3(0.1, 0.097, 0.073);
 const vec3 WD[4] = vec3[](vec3(0.71, 0.12, 0.69), vec3(-0.35, 0.62, 0.70), vec3(0.88, -0.45, 0.15), vec3(-0.6, -0.5, 0.62));
 const float WK[4] = float[](0.698132, 1.102313, 1.847996, 2.991993);
 const float WSP[4] = float[](3.746661, 2.981677, 2.302834, 1.809809);
@@ -290,13 +290,13 @@ void fragment() {
 		g -= up * dot(g, up);
 		vec3 nw = normalize(up - g);
 		float sl = sqrt(lost * 0.5);  // rms slope filtered away
-		float scum_w = smoothstep(0.5, 0.72, wpat) * calm * mix(0.35, 1.0, far_m);
+		float scum_w = smoothstep(0.62, 0.8, wpat) * calm * mix(0.35, 1.0, far_m);  // [light] about 15% of dirty water at most
 		// Depth: the ground only knows the first cell off a coast (wet saturates there), while the near
 		// lake deepens over ~22 m, so open water stops a little short of the lake's deepest colour and
 		// the shallows take all of that cell: the colour step where the near ring ends stays small.
 		float deep = smoothstep(WL, 1.0, wet) * 0.8;
 		vec3 wcol = mix(mix(MURKY_SHALLOW, mix(CLEAR_SHALLOW, SEA_SHALLOW, sea), c), mix(MURKY_DEEP, mix(CLEAR_DEEP, SEA_DEEP, sea), c), deep);
-		wcol = mix(wcol, SCUM, scum_w * 0.45);
+		wcol = mix(wcol, SCUM, scum_w * 0.35);
 		float foam = (1.0 - smoothstep(WL, WL + 0.13, wet)) * smoothstep(WL - 0.05, WL, wet) * (0.5 + 0.5 * far_m);
 		vec3 foam_c = mix(vec3(0.5, 0.5, 0.44), vec3(0.78, 0.85, 0.84), c);
 		float ndv = clamp(dot(nw, vw) + sl * 1.5, 0.0, 1.0);

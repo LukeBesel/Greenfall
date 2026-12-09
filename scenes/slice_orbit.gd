@@ -433,12 +433,12 @@ func on_hex_clean(hid: int, quiet: bool = false) -> void:
 	var n: int = cleaned_by_lumi()
 	if n == 1 and first and not quiet:  # [orbC]
 		EventBus.hitstop_requested.emit(0.45, 0.25)
-		Audio.play("fanfare", 1.0, -4.0)
+		Audio.play_turn("fanfare", 1.0, -4.0)  # [sound] takes its turn with the stingers
 	if n in HEX_MILESTONES and not GameState.flags.get("hexm_%d" % n, false):
 		GameState.flags["hexm_%d" % n] = true
 		EventBus.milestone_reached.emit("hexes_%d" % n)
 		if n > 1:
-			Audio.play("fanfare", 1.0, -5.0)
+			Audio.play_turn("fanfare", 1.0, -5.0)  # [sound] takes its turn with the stingers
 			if patch:
 				Vfx.burst("confetti", patch.global_position + patch.up() * 1.5, Color.WHITE)
 			EventBus.toast.emit(tr("Milestone: %d hexes clean!") % n, "reward")  # [v4calm] cut (the fanfare says it)

@@ -48,6 +48,18 @@ the Mac (Metal, Forward+, High, 60 fps). Boards: `light_board.jpg`, `regrowth_bo
 - Night was readable but flat (fill 1.57 against a moon of 0.8): the moon key is 1.25 and the fill 1.28 on the early nights, so
   the pad shows cast shadows and its edge. `night_moon_board.jpg`: yard 54 -> 63 mean, ground 46 -> 56, p5 19 -> 26, no crushed pixels.
   Warm pools at lamps and lit windows are the town and bases tracks' (one lamp pool shows at the bench).
+- The art direction's rulings (docs/ART_DIRECTION.md "Rulings log"): dirty water is a cold grey-green (#4a5350 lit at noon), never
+  brown-olive: the MURKY body colours in the lake and far-water shaders are that hue; scum is a thin matt grey film (#7a7868) at
+  35% at most, near the bank, about 15% of dirty water and none on clean. The noon zenith rendered at 82,131,190 on this base and
+  is 90,131,182 now (asked: about 88,128,186). `water_ruling_board.jpg` (lake at noon and dusk, `--lake-view` at noon).
+- Cleaned soil at dusk (ruling: 30 or more on soil and plants, without more fill): settled, no change. `field_dusk_dawn.jpg`:
+  the level-4 field at the fixed spot (162,-162) is 28.6 on the ground band at dusk because the brick block to its west shades
+  the whole view, and 32.8 at dawn from the same camera, where the low key reaches the ground. A building's shadow at dusk is
+  meant to be darker than open ground (integrator, 9 Dec). The town track's wet-earth roughness (0.3) will lift the shade a little.
+- The far shell's dirty sea (planet/sphere/sphere_shell.gdshader) takes the same ruling: cold grey-green, paler in the shallows,
+  no yellow silt. `film_sea_board.jpg`: the film's sky shot before and after; the yellow blotches are gone, the sea is still
+  warm there because the film's dust grade lies over the whole frame. The map (M) and the planet seen from orbit take their
+  water colour from ui/ files (UITheme / GlobeView colours, ui/planet_globe.gd), not from these shaders.
 - Not done: `sphere_water.gd`'s dead F_NEAR scan; the black-MultiMesh check for meadow.gd and the ivy cards; the film's sky shot.
 
 ## Open

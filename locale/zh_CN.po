@@ -667,7 +667,7 @@ msgstr "储物柜"
 msgid "Bot Bay"
 msgstr "机器人舱"
 
-#: planet/sites/far_yard.gd:298 systems/camp/locker_cabinet.gd:45 tools/ui_audit_run.gd:223
+#: planet/sites/far_yard.gd:298 systems/camp/locker_cabinet.gd:45 tools/ui_audit_run.gd:239
 msgid "E   open locker"
 msgstr "E   打开储物柜"
 
@@ -763,7 +763,7 @@ msgstr "先升级火箭，再唤醒：%s"
 msgid "Wake the %s (%s)"
 msgstr "唤醒：%s（%s）"
 
-#: planet/sites/hub_purpose.gd:312 tools/ui_audit_run.gd:626
+#: planet/sites/hub_purpose.gd:312 tools/ui_audit_run.gd:642
 msgid "E   Wake the %s  (%s)"
 msgstr "E   唤醒：%s  （%s）"
 
@@ -1624,7 +1624,7 @@ msgstr "你的基地已经成长到试玩版的极限。"
 msgid "In the full game Lumi builds the base up to level 5, plants whole districts until they thrive, grows them into a bright future city, and flies rockets to dozens of bases across the planet. Your demo progress carries over."
 msgstr "在完整版中，Lumi 会把基地建到 5 级，种满整片街区直到繁茂，让它们成长为明亮的未来城市，还会乘火箭飞往星球上的数十座基地。你的试玩进度会被保留。"
 
-#: steam/demo_end_screen.gd:60 ui/codex_screen.gd:799
+#: steam/demo_end_screen.gd:60 ui/codex_screen.gd:848
 msgid "Hexes cleaned"
 msgstr "已清理六角格"
 
@@ -1632,11 +1632,11 @@ msgstr "已清理六角格"
 msgid "Bales made"
 msgstr "已制作捆包"
 
-#: steam/demo_end_screen.gd:62 ui/codex_screen.gd:814
+#: steam/demo_end_screen.gd:62 ui/codex_screen.gd:863
 msgid "Robots built"
 msgstr "已建造机器人"
 
-#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:822
+#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:871
 msgid "Time played"
 msgstr "游戏时长"
 
@@ -1656,7 +1656,7 @@ msgstr "标题画面"
 msgid "Keep playing: the first district stays open, at base level %d."
 msgstr "继续游戏：第一个街区仍然开放，基地等级 %d。"
 
-#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:892 ui/main_menu.gd:649
+#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:941 ui/main_menu.gd:649
 msgid "%dh %02dm"
 msgstr "%d时%02d分"
 
@@ -2128,7 +2128,7 @@ msgstr "把捆包搬回家：秤就在高高的烟柱下面。"
 msgid "Carry your bale to the scale by the bin."
 msgstr "把捆包搬到垃圾桶旁边的秤上。"
 
-#: story/objectives.gd:1755 ui/list_detail.gd:832
+#: story/objectives.gd:1755 ui/list_detail.gd:850
 msgid "Dig up parts, or find them in trash."
 msgstr "挖出零件，或者在垃圾里找。"
 
@@ -2213,8 +2213,8 @@ msgid "New CD: %s. Press %s to play it any time."
 msgstr "新CD：%s。按 %s 随时播放。"
 
 #: story/tutorial.gd:10
-msgid "Fix the Settlers' old workbench: press  {interact}"
-msgstr "修理定居者的旧工作台：按  {interact}"
+msgid "Fix the workbench  {interact}"
+msgstr "修理工作台  {interact}"
 
 #: story/tutorial.gd:11
 msgid "Pick up trash: hold  {scoop}"
@@ -2352,11 +2352,11 @@ msgstr "在垃圾下面的某个地方。"
 msgid "Found on the planet it belongs to."
 msgstr "在它所属的星球上找到。"
 
-#: systems/codex.gd:218 ui/codex_screen.gd:387
+#: systems/codex.gd:218 ui/codex_screen.gd:425
 msgid "Old Town"
 msgstr "老城区"
 
-#: systems/codex.gd:222 ui/codex_screen.gd:387
+#: systems/codex.gd:222 ui/codex_screen.gd:425
 msgid "Wilderness bases"
 msgstr "荒野基地"
 
@@ -2364,7 +2364,7 @@ msgstr "荒野基地"
 msgid " · often %s"
 msgstr " · 常见于%s"
 
-#: systems/codex.gd:225 ui/codex_screen.gd:387 data/codex.json:categories[frontiers].name
+#: systems/codex.gd:225 ui/codex_screen.gd:425 data/codex.json:categories[frontiers].name
 msgid "Frontiers"
 msgstr "边境"
 
@@ -2372,11 +2372,11 @@ msgstr "边境"
 msgid " · %s"
 msgstr " · %s"
 
-#: systems/codex.gd:227 ui/codex_screen.gd:387
+#: systems/codex.gd:227 ui/codex_screen.gd:425
 msgid "Other worlds"
 msgstr "其他世界"
 
-#: systems/codex.gd:228 ui/codex_screen.gd:387
+#: systems/codex.gd:228 ui/codex_screen.gd:425
 msgid "Any district"
 msgstr "任意街区"
 
@@ -2964,7 +2964,7 @@ msgstr "已在队列中"
 msgid "Queue is full"
 msgstr "队列已满"
 
-#: systems/research.gd:398 ui/codex_screen.gd:896
+#: systems/research.gd:398 ui/codex_screen.gd:945
 msgid "%ds"
 msgstr "%d秒"
 
@@ -3501,11 +3501,11 @@ msgstr "删除并开始"
 msgid "Settings"
 msgstr "设置"
 
-#: tools/ui_audit_run.gd:357 ui/locker_panel.gd:84 ui/telescope_view.gd:379
+#: tools/ui_audit_run.gd:373 ui/locker_panel.gd:86 ui/telescope_view.gd:379
 msgid "Close"
 msgstr "关闭"
 
-#: tools/walk_map.gd:69 ui/hud.gd:514
+#: tools/walk_map.gd:69 ui/hud.gd:527
 msgid "%s  BASE"
 msgstr "%s  基地"
 
@@ -3661,8 +3661,8 @@ msgstr "建造"
 msgid "Models"
 msgstr "型号"
 
-#: ui/bench_bots.gd:15 ui/bench_bots.gd:78 ui/codex_screen.gd:813
-#: ui/locker_panel.gd:248 ui/upgrades_screen.gd:15 data/codex.json:categories[robots].name
+#: ui/bench_bots.gd:15 ui/bench_bots.gd:78 ui/codex_screen.gd:862
+#: ui/locker_panel.gd:250 ui/upgrades_screen.gd:15 data/codex.json:categories[robots].name
 msgid "Robots"
 msgstr "机器人"
 
@@ -3685,7 +3685,7 @@ msgstr "型号"
 #: ui/bench_bots.gd:57 ui/bench_bots.gd:78 ui/bench_lists.gd:54
 #: ui/bench_lists.gd:126 ui/bench_lists.gd:138 ui/bench_lists.gd:160
 #: ui/bench_lists.gd:181 ui/bench_lists.gd:198 ui/bench_lists.gd:241
-#: ui/bench_lists.gd:285 ui/list_detail.gd:767
+#: ui/bench_lists.gd:285 ui/list_detail.gd:785
 msgid "Cost"
 msgstr "费用"
 
@@ -3726,7 +3726,7 @@ msgstr "机器人制造机"
 msgid "PAUSED"
 msgstr "已暂停"
 
-#: ui/bench_bots.gd:104 ui/list_detail.gd:515 ui/profile_picker.gd:97
+#: ui/bench_bots.gd:104 ui/list_detail.gd:543 ui/profile_picker.gd:97
 msgid "ACTIVE"
 msgstr "进行中"
 
@@ -3734,7 +3734,7 @@ msgstr "进行中"
 msgid "%d ROBOTS   ·   ROOM FOR %d AT THIS BASE"
 msgstr "%d 台机器人   ·   本基地可容纳 %d 台"
 
-#: ui/bench_kit.gd:163 ui/upgrade_card.gd:237
+#: ui/bench_kit.gd:162 ui/upgrade_card.gd:237
 msgid "need %s"
 msgstr "还差%s"
 
@@ -3747,7 +3747,7 @@ msgstr "Lumi"
 msgid "Machines"
 msgstr "机器"
 
-#: ui/bench_lists.gd:11 ui/globe_view.gd:265 ui/locker_panel.gd:250
+#: ui/bench_lists.gd:11 ui/globe_view.gd:265 ui/locker_panel.gd:252
 #: ui/upgrades_panel.gd:49 data/camp.json:builds.shuttle.name
 msgid "Rocket"
 msgstr "火箭"
@@ -3762,15 +3762,15 @@ msgstr "院子"
 
 #: ui/bench_lists.gd:53 ui/bench_lists.gd:122 ui/bench_lists.gd:138
 #: ui/bench_lists.gd:160 ui/bench_lists.gd:181 ui/bench_lists.gd:198
-#: ui/hotbar.gd:298 ui/list_detail.gd:764
+#: ui/hotbar.gd:298 ui/list_detail.gd:782
 msgid "Level"
 msgstr "等级"
 
-#: ui/bench_lists.gd:53 ui/bench_lists.gd:123 ui/list_detail.gd:765
+#: ui/bench_lists.gd:53 ui/bench_lists.gd:123 ui/list_detail.gd:783
 msgid "Now"
 msgstr "当前"
 
-#: ui/bench_lists.gd:54 ui/bench_lists.gd:125 ui/list_detail.gd:766
+#: ui/bench_lists.gd:54 ui/bench_lists.gd:125 ui/list_detail.gd:784
 msgid "Next"
 msgstr "下一级"
 
@@ -4102,7 +4102,7 @@ msgstr "在%s的瓦砾中找到他们的一张CD。"
 msgid "Your CDs (%d / %d): %s"
 msgstr "你的CD（%d / %d）：%s"
 
-#: ui/codex_screen.gd:15 ui/codex_screen.gd:828
+#: ui/codex_screen.gd:15 ui/codex_screen.gd:877
 msgid "Achievements"
 msgstr "成就"
 
@@ -4130,32 +4130,32 @@ msgstr "图鉴"
 msgid "Go back to your pod to watch it."
 msgstr "回到你的逃生舱旁边才能看。"
 
-#: ui/codex_screen.gd:108 ui/upgrades_screen.gd:185
+#: ui/codex_screen.gd:109 ui/upgrades_screen.gd:185
 msgid "Close  [%s]"
 msgstr "关闭  [%s]"
 
-#: ui/codex_screen.gd:212
+#: ui/codex_screen.gd:250
 msgid "%d / %d curiosities"
 msgstr "奇物 %d / %d"
 
-#: ui/codex_screen.gd:214
+#: ui/codex_screen.gd:252
 msgid "%d / %d collectibles"
 msgstr "收藏品 %d / %d"
 
-#: ui/codex_screen.gd:216
+#: ui/codex_screen.gd:254
 msgid "%d / %d achievements"
 msgstr "成就 %d / %d"
 
-#: ui/codex_screen.gd:218
+#: ui/codex_screen.gd:256
 msgid "%d / %d entries"
 msgstr "条目 %d / %d"
 
-#: ui/codex_screen.gd:347 ui/codex_screen.gd:467 ui/codex_screen.gd:635
-#: ui/codex_screen.gd:651 ui/treasure_shelf.gd:90
+#: ui/codex_screen.gd:385 ui/codex_screen.gd:505 ui/codex_screen.gd:684
+#: ui/codex_screen.gd:700 ui/treasure_shelf.gd:90
 msgid "Not found yet"
 msgstr "尚未发现"
 
-#: ui/codex_screen.gd:351
+#: ui/codex_screen.gd:389
 msgid ""
 "\n"
 "\n"
@@ -4165,219 +4165,219 @@ msgstr ""
 "\n"
 "已清理：%s"
 
-#: ui/codex_screen.gd:376
+#: ui/codex_screen.gd:414
 msgid "CURIOSITIES"
 msgstr "奇物"
 
-#: ui/codex_screen.gd:377 ui/codex_screen.gd:498
+#: ui/codex_screen.gd:415 ui/codex_screen.gd:536
 msgid "%d / %d found"
 msgstr "已找到 %d / %d"
 
-#: ui/codex_screen.gd:471
+#: ui/codex_screen.gd:509
 msgid "Found  ·  %s"
 msgstr "已找到  ·  %s"
 
-#: ui/codex_screen.gd:474
+#: ui/codex_screen.gd:512
 msgid "Parts found: %d / %d"
 msgstr "已找到零件：%d / %d"
 
-#: ui/codex_screen.gd:475
+#: ui/codex_screen.gd:513
 msgid "Reward: a small surprise"
 msgstr "奖励：一个小惊喜"
 
-#: ui/codex_screen.gd:497
+#: ui/codex_screen.gd:535
 msgid "COLLECTION"
 msgstr "收藏"
 
-#: ui/codex_screen.gd:581
+#: ui/codex_screen.gd:630
 msgid "LUMI'S COLLECTION"
 msgstr "Lumi 的收藏"
 
-#: ui/codex_screen.gd:582
+#: ui/codex_screen.gd:631
 msgid "%d / %d complete"
 msgstr "%d / %d 已完成"
 
-#: ui/codex_screen.gd:620
+#: ui/codex_screen.gd:669
 msgid "TRINKETS AND CURIOS"
 msgstr "小玩意与珍奇"
 
-#: ui/codex_screen.gd:634
+#: ui/codex_screen.gd:683
 msgid "EVERY PLANET"
 msgstr "所有星球"
 
-#: ui/codex_screen.gd:637
+#: ui/codex_screen.gd:686
 msgid "In Lumi's collection. It has a plinth in the Museum."
 msgstr "在Lumi 的收藏里。它在博物馆有自己的展台。"
 
-#: ui/codex_screen.gd:637
+#: ui/codex_screen.gd:686
 msgid "In Lumi's collection."
 msgstr "在Lumi 的收藏里。"
 
-#: ui/codex_screen.gd:639
+#: ui/codex_screen.gd:688
 msgid "Hint: %s"
 msgstr "提示：%s"
 
-#: ui/codex_screen.gd:642
+#: ui/codex_screen.gd:691
 msgid "The Museum: built"
 msgstr "博物馆：已建成"
 
-#: ui/codex_screen.gd:642
+#: ui/codex_screen.gd:691
 msgid "The Museum is built at Cradle Returns, near the end of the journey."
 msgstr "博物馆建在Cradle Returns，接近旅程的终点。"
 
-#: ui/codex_screen.gd:654
+#: ui/codex_screen.gd:703
 msgid "In your collection"
 msgstr "已收藏"
 
-#: ui/codex_screen.gd:659
+#: ui/codex_screen.gd:708
 msgid "Hint: a shy visitor comes to Sustained and Thriving hexes. Bring a camera."
 msgstr "提示：一位害羞的访客会来到稳定和繁茂的六角格。带上相机。"
 
-#: ui/codex_screen.gd:660
+#: ui/codex_screen.gd:709
 msgid "Hint: animals come back as the ground heals. Photograph them in photo mode ({photo_mode})."
 msgstr "提示：大地恢复后，动物就会回来。用拍照模式（{photo_mode}）给它们拍照吧。"
 
-#: ui/codex_screen.gd:661
+#: ui/codex_screen.gd:710
 msgid "Hint: finish %d requests (Requests tab at the workbench)."
 msgstr "提示：完成 %d 个委托（工作台的委托标签页）。"
 
-#: ui/codex_screen.gd:662
+#: ui/codex_screen.gd:711
 msgid "Hint: Curio Capsules, on the Requests reward track at the workbench."
 msgstr "提示：奇物胶囊在工作台委托的奖励轨道上。"
 
-#: ui/codex_screen.gd:663
+#: ui/codex_screen.gd:712
 msgid "Hint: keep scooping without stopping until the streak meter is full."
 msgstr "提示：不停地铲，直到连击条满。"
 
-#: ui/codex_screen.gd:664
+#: ui/codex_screen.gd:713
 msgid "Hint: turns up during %s."
 msgstr "提示：在%s期间出现。"
 
-#: ui/codex_screen.gd:745
+#: ui/codex_screen.gd:794
 msgid "Unlocked  ·  %s"
 msgstr "已解锁  ·  %s"
 
-#: ui/codex_screen.gd:796
+#: ui/codex_screen.gd:845
 msgid "Total"
 msgstr "总计"
 
-#: ui/codex_screen.gd:797
+#: ui/codex_screen.gd:846
 msgid "Trash removed"
 msgstr "清除的垃圾"
 
-#: ui/codex_screen.gd:797
+#: ui/codex_screen.gd:846
 msgid "by type"
 msgstr "按种类"
 
-#: ui/codex_screen.gd:798 data/research.json:branches[cleaning].name
+#: ui/codex_screen.gd:847 data/research.json:branches[cleaning].name
 msgid "Cleaning"
 msgstr "清理"
 
-#: ui/codex_screen.gd:800
+#: ui/codex_screen.gd:849
 msgid "Hexes restored"
 msgstr "恢复的六角格"
 
-#: ui/codex_screen.gd:801
+#: ui/codex_screen.gd:850
 msgid "Bales pressed"
 msgstr "压制的捆包"
 
-#: ui/codex_screen.gd:802
+#: ui/codex_screen.gd:851
 msgid "Pure bales"
 msgstr "纯净捆包"
 
-#: ui/codex_screen.gd:803
+#: ui/codex_screen.gd:852
 msgid "Perfect bales"
 msgstr "完美捆包"
 
-#: ui/codex_screen.gd:804
+#: ui/codex_screen.gd:853
 msgid "Lumpy bales"
 msgstr "不平整捆包"
 
-#: ui/codex_screen.gd:805
+#: ui/codex_screen.gd:854
 msgid "Bales cashed in"
 msgstr "兑现的捆包"
 
-#: ui/codex_screen.gd:806
+#: ui/codex_screen.gd:855
 msgid "Cubes earned"
 msgstr "赚到的方块"
 
-#: ui/codex_screen.gd:808 ui/globe_view.gd:233 data/hex_levels.json:levels[3].name
+#: ui/codex_screen.gd:857 ui/globe_view.gd:233 data/hex_levels.json:levels[3].name
 msgid "Growing"
 msgstr "种植"
 
-#: ui/codex_screen.gd:809
+#: ui/codex_screen.gd:858
 msgid "Plants grown"
 msgstr "长出的植物"
 
-#: ui/codex_screen.gd:809
+#: ui/codex_screen.gd:858
 msgid "Seeds planted"
 msgstr "播下的种子"
 
-#: ui/codex_screen.gd:810
+#: ui/codex_screen.gd:859
 msgid "Plants bloomed"
 msgstr "开花的植物"
 
-#: ui/codex_screen.gd:811
+#: ui/codex_screen.gd:860
 msgid "Air filtered"
 msgstr "过滤的空气"
 
-#: ui/codex_screen.gd:815
+#: ui/codex_screen.gd:864
 msgid "Bales by robots"
 msgstr "机器人打的捆包"
 
-#: ui/codex_screen.gd:816
+#: ui/codex_screen.gd:865
 msgid "Parts dug up"
 msgstr "挖出的零件"
 
-#: ui/codex_screen.gd:818
+#: ui/codex_screen.gd:867
 msgid "Exploring"
 msgstr "探索"
 
-#: ui/codex_screen.gd:819
+#: ui/codex_screen.gd:868
 msgid "Distance rolled"
 msgstr "行驶距离"
 
-#: ui/codex_screen.gd:820
+#: ui/codex_screen.gd:869
 msgid "Memory shards read"
 msgstr "读过的记忆碎片"
 
-#: ui/codex_screen.gd:821
+#: ui/codex_screen.gd:870
 msgid "Codex entries"
 msgstr "图鉴条目"
 
-#: ui/codex_screen.gd:824
+#: ui/codex_screen.gd:873
 msgid "Progress"
 msgstr "进度"
 
-#: ui/codex_screen.gd:825
+#: ui/codex_screen.gd:874
 msgid "Upgrades bought"
 msgstr "购买的升级"
 
-#: ui/codex_screen.gd:826
+#: ui/codex_screen.gd:875
 msgid "Field notes logged"
 msgstr "已记录的野外笔记"
 
-#: ui/codex_screen.gd:827
+#: ui/codex_screen.gd:876
 msgid "Research done"
 msgstr "完成的研究"
 
-#: ui/codex_screen.gd:829
+#: ui/codex_screen.gd:878
 msgid "Best base level"
 msgstr "最高基地等级"
 
-#: ui/codex_screen.gd:880
+#: ui/codex_screen.gd:929
 msgid "%s kg"
 msgstr "%s 千克"
 
-#: ui/codex_screen.gd:881
+#: ui/codex_screen.gd:930
 msgid "%.1f kg"
 msgstr "%.1f 千克"
 
-#: ui/codex_screen.gd:885
+#: ui/codex_screen.gd:934
 msgid "%.2f km"
 msgstr "%.2f 公里"
 
-#: ui/codex_screen.gd:895
+#: ui/codex_screen.gd:944
 msgid "%dm %02ds"
 msgstr "%d分%02d秒"
 
@@ -4520,11 +4520,11 @@ msgstr "记 忆 碎 片   ·   %s"
 msgid "STREAK"
 msgstr "连击"
 
-#: ui/event_hud.gd:263
+#: ui/event_hud.gd:266
 msgid "REQUEST READY  ·  claim it at the workbench"
 msgstr "委托已就绪  ·  到工作台领取"
 
-#: ui/event_hud.gd:263
+#: ui/event_hud.gd:266
 msgid "%d REQUESTS READY  ·  claim them at the workbench"
 msgstr "%d 个委托已就绪  ·  到工作台领取"
 
@@ -4937,7 +4937,7 @@ msgstr "基地周围的土地已清理干净"
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "的星球已收复  ·  %s / %s 个陆地六角格"
 
-#: ui/goals_panel.gd:231 ui/list_detail.gd:511 ui/objective_card.gd:385
+#: ui/goals_panel.gd:231 ui/list_detail.gd:541 ui/objective_card.gd:385
 msgid "DONE"
 msgstr "完成"
 
@@ -5057,60 +5057,60 @@ msgstr "已全部建成"
 msgid "Lumi reached level %d%s"
 msgstr "Lumi 达到了 %d 级%s"
 
-#: ui/hud.gd:207
+#: ui/hud.gd:215
 msgid "OLD TOWN   0%"
 msgstr "老城区   0%"
 
-#: ui/hud.gd:450
+#: ui/hud.gd:463
 msgid "WREN SIGNAL   %d%%"
 msgstr "WREN 信号   %d%%"
 
-#: ui/hud.gd:510
+#: ui/hud.gd:523
 msgid "HEX  %d%% CLEAR"
 msgstr "六角格  已清理 %d%%"
 
-#: ui/hud.gd:530
+#: ui/hud.gd:543
 msgid "CARRYING %d/%d"
 msgstr "携带 %d/%d"
 
-#: ui/hud.gd:603
+#: ui/hud.gd:616
 msgid "HEX  CLEAR"
 msgstr "六角格  已清理"
 
-#: ui/hud.gd:607
+#: ui/hud.gd:620
 msgid "HEX  %s"
 msgstr "六角格  %s"
 
-#: ui/hud.gd:610
+#: ui/hud.gd:623
 msgid "  SUSTAIN %d%%"
 msgstr "  稳定 %d%%"
 
-#: ui/hud.gd:612
+#: ui/hud.gd:625
 msgid "  THIRSTY"
 msgstr "  缺水"
 
 #. %s is the interact key or pad button glyph (E / A).
-#: ui/hud.gd:642
+#: ui/hud.gd:655
 msgid "%s   pick up bale"
 msgstr "%s   拿起捆包"
 
-#: ui/hud.gd:643
+#: ui/hud.gd:656
 msgid "%s   dig up part"
 msgstr "%s   挖出零件"
 
-#: ui/hud.gd:644
+#: ui/hud.gd:657
 msgid "%s   read memory shard"
 msgstr "%s   阅读记忆碎片"
 
-#: ui/hud.gd:645
+#: ui/hud.gd:658
 msgid "%s   pick up the seed tin"
 msgstr "%s   拿起种子罐"
 
-#: ui/hud.gd:646
+#: ui/hud.gd:659
 msgid "%s   set bale down"
 msgstr "%s   放下捆包"
 
-#: ui/hud.gd:647
+#: ui/hud.gd:660
 msgid "%s   workbench"
 msgstr "%s   工作台"
 
@@ -5340,51 +5340,47 @@ msgstr "◢ 埋藏零件 %d%%"
 msgid "Nothing here yet. Keep playing."
 msgstr "这里还什么都没有。继续游戏吧。"
 
-#: ui/list_detail.gd:387 ui/list_detail.gd:754 ui/upgrade_card.gd:87
+#: ui/list_detail.gd:405 ui/list_detail.gd:772 ui/upgrade_card.gd:87
 msgid "Buy"
 msgstr "购买"
 
-#: ui/list_detail.gd:507
-msgid "LOCKED"
-msgstr "未解锁"
-
-#: ui/list_detail.gd:536
+#: ui/list_detail.gd:560
 msgid "FREE"
 msgstr "免费"
 
-#: ui/list_detail.gd:703
+#: ui/list_detail.gd:721
 msgid "LOCKED.  To unlock: %s"
 msgstr "未解锁。  解锁方法：%s"
 
-#: ui/list_detail.gd:703 ui/list_detail.gd:735
+#: ui/list_detail.gd:721 ui/list_detail.gd:753
 msgid "Locked. Keep playing to unlock it."
 msgstr "未解锁。继续玩就能解锁。"
 
-#: ui/list_detail.gd:706
+#: ui/list_detail.gd:724
 msgid "REQUIRES   %s"
 msgstr "需要   %s"
 
-#: ui/list_detail.gd:709
+#: ui/list_detail.gd:727
 msgid "You can buy this now."
 msgstr "现在可以买了。"
 
-#: ui/list_detail.gd:735
+#: ui/list_detail.gd:753
 msgid "To unlock: %s"
 msgstr "解锁方法：%s"
 
-#: ui/list_detail.gd:818
+#: ui/list_detail.gd:836
 msgid "Need %s."
 msgstr "还需要 %s。"
 
-#: ui/list_detail.gd:818 ui/list_detail.gd:830
+#: ui/list_detail.gd:836 ui/list_detail.gd:848
 msgid "%s more %s"
 msgstr "%s %s"
 
-#: ui/list_detail.gd:832
+#: ui/list_detail.gd:850
 msgid "Pick up trash to earn them."
 msgstr "捡垃圾就能赚到。"
 
-#: ui/list_detail.gd:835
+#: ui/list_detail.gd:853
 msgid "Need %s. %s"
 msgstr "还差 %s。%s"
 
@@ -5451,15 +5447,15 @@ msgstr "飞船外观：等级外形不变"
 msgid "LOCKER"
 msgstr "储物柜"
 
-#: ui/locker_panel.gd:205
+#: ui/locker_panel.gd:207
 msgid "The Locker"
 msgstr "储物柜"
 
-#: ui/locker_panel.gd:206
+#: ui/locker_panel.gd:208
 msgid "Build the Locker in the Build tab, then open it in the yard."
 msgstr "在建造页签建好储物柜，然后在院子里打开它。"
 
-#: ui/locker_panel.gd:207
+#: ui/locker_panel.gd:209
 msgid "Style Lumi and every robot: colours, eyes, head pieces, toppers, robot paint. New pieces unlock as you play."
 msgstr "装扮 Lumi 和每台机器人：颜色、眼睛、头饰、顶饰、机器人涂装。新部件会在游戏中逐步解锁。"
 
@@ -16894,8 +16890,14 @@ msgstr "资金耗尽时，那座龙门吊把采矿船队拆成了废铁。方舟
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了，{name}。我们把它平了。"
 
+#~ msgid "Fix the Settlers' old workbench: press  {interact}"
+#~ msgstr "修理定居者的旧工作台：按  {interact}"
+
 #~ msgid "Clean hexes round this base. Then wake its %s."
 #~ msgstr "清理这个基地周围的地块。然后唤醒它的%s。"
+
+#~ msgid "LOCKED"
+#~ msgstr "未解锁"
 
 #~ msgid "Dig them up, or find them in trash."
 #~ msgstr "挖出来，或者在垃圾里找到。"
