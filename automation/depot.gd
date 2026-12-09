@@ -151,16 +151,21 @@ func _swallow(cube: JunkCube) -> void:
 	cube.set_carried(true)
 	var start: Vector3 = cube.global_position
 	var end: Vector3 = mouth_world()
-	var top: Vector3 = (start + end) * 0.5 + global_basis.y.normalized() * 2.2
-	Audio.play_machine("whoosh", self, 1.2, -8.0)
+	# [fx] The bale goes in with its weight: a low lift over the lip (slow off the pad), then it
+	# drops into the chute and is gone below. (It flew a 2.2 m arc, spinning, and shrank to nothing.)
+	var top: Vector3 = (start + end) * 0.5 + global_basis.y.normalized() * 0.7
+	Audio.play_machine("whoosh", self, 0.9, -14.0)
+	var q0: Quaternion = cube.global_basis.get_rotation_quaternion()
+	var q1: Quaternion = global_basis.get_rotation_quaternion()
 	var tw := create_tween()
 	tw.tween_method(func(t: float) -> void:
-		var a: Vector3 = start.lerp(top, t)
-		var b: Vector3 = top.lerp(end, t)
-		cube.global_position = a.lerp(b, t)
-		cube.rotation += Vector3(0.15, 0.2, 0.1)
-		, 0.0, 1.0, 0.32).set_trans(Tween.TRANS_SINE)
-	tw.tween_property(cube, "scale", Vector3.ONE * 0.2, 0.08)
+		var e: float = t * t * (3.0 - 2.0 * t)
+		var a: Vector3 = start.lerp(top, e)
+		var b: Vector3 = top.lerp(end, e)
+		cube.global_position = a.lerp(b, e)
+		cube.global_basis = Basis(q0.slerp(q1, e))
+		, 0.0, 1.0, 0.42)
+	tw.tween_property(cube, "global_position", end - global_basis.y.normalized() * 0.5, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	tw.tween_callback(_cash.bind(cube))
 
 
@@ -176,17 +181,14 @@ func _cash(cube: JunkCube) -> void:
 		GameState.inc_stat("outpost_bales")  # [outposts]
 	EventBus.cube_cashed.emit(v, mouth_world())
 	Audio.play_machine("coin", self, Audio.scale_pitch(mini(_combo - 1, 8)), -4.0, 0.0)
-	var col: Color = Color(1.0, 0.75, 0.35) if cube.info.get("perfect", false) else Color(0.9, 0.92, 0.88)
 	var du: Vector3 = global_basis.y.normalized()  # [v6feel] the pad's up (world +Y only on the flat world)
-	Vfx.float_text(mouth_world() + du * 0.3, "+" + Settings.fmt(v), col, 0.5, 0.8)
-	Vfx.burst("dust", mouth_world() - du * 0.3, Color(0.6, 0.55, 0.5, 0.5), 0.8)
+	FeelFx.bale_sold(mouth_world(), du, v, bool(cube.info.get("perfect", false)))  # [fx] the pay, the dust (art/feel_fx.gd)
 	Audio.play_machine("clunk", self, 0.8, -4.0)
 	_needle_t = 1.0
 	if _ram:  # [camp] the compactor presses each bale
 		var tw := create_tween()
 		tw.tween_property(_ram, "position:y", 1.35, 0.08)
 		tw.tween_property(_ram, "position:y", 1.95, 0.3).set_trans(Tween.TRANS_SINE)
-	Calm.shake_at(self, 0.05)
 	cube.queue_free()
 
 

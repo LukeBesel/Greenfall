@@ -12,11 +12,11 @@ msgstr ""
 "Language: de\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: art/feel_fx.gd:147
+#: art/feel_fx.gd:165
 msgid "NEW CREWMATE  ·  %s"
 msgstr "NEUES CREWMITGLIED  ·  %s"
 
-#: art/vfx.gd:487
+#: art/vfx.gd:499
 msgid "Needs Lift %d"
 msgstr "Braucht Hebekraft %d"
 
@@ -645,6 +645,7 @@ msgstr "LICHT  WASSER  LEBEN"
 
 #: planet/orbit_layers.gd:182 planet/sites/orbit_sites.gd:266 robots/sphere/command_overlay.gd:195
 #: planet/orbit_layers.gd:182 planet/sites/orbit_sites.gd:262 robots/sphere/command_overlay.gd:195
+#: planet/orbit_layers.gd:182 planet/sites/orbit_sites.gd:270 robots/sphere/command_overlay.gd:195
 msgid "Base %d"
 msgstr "Basis %d"
 
@@ -897,6 +898,31 @@ msgid "Upgrade the rocket first"
 msgstr "Erst die Rakete aufrüsten"
 
 #: planet/sites/orbit_sites.gd:261
+#: planet/sites/orbit_sites.gd:146
+msgid "The rocket is in flight."
+msgstr "Die Rakete ist unterwegs."
+
+#: planet/sites/orbit_sites.gd:171
+msgid "Bases restored: %d of %d"
+msgstr "Basen wiederhergestellt: %d von %d"
+
+#: planet/sites/orbit_sites.gd:209
+msgid "E   Rocket: choose a destination"
+msgstr "E   Rakete: Ziel wählen"
+
+#: planet/sites/orbit_sites.gd:249
+msgid "HOME"
+msgstr "ZUHAUSE"
+
+#: planet/sites/orbit_sites.gd:249
+msgid "NEXT STOP"
+msgstr "NÄCHSTER HALT"
+
+#: planet/sites/orbit_sites.gd:251
+msgid "Upgrade the rocket first"
+msgstr "Erst die Rakete aufrüsten"
+
+#: planet/sites/orbit_sites.gd:269
 msgid "%s site"
 msgstr "Ort: %s"
 
@@ -1070,6 +1096,35 @@ msgid "Salvaged: %s"
 msgstr "Geborgen: %s"
 
 #: player/patch.gd:913
+#: player/patch.gd:773
+msgid "Your chest is empty. Scoop some trash first."
+msgstr "Deine Truhe ist leer. Sammle zuerst etwas Müll."
+
+#: player/patch.gd:813
+msgid "PERFECT BALE  %s"
+msgstr "PERFEKTER BALLEN  %s"
+
+#: player/patch.gd:819
+msgid "OVERSTUFFED  %s"
+msgstr "ÜBERSTOPFT  %s"
+
+#: player/patch.gd:823
+msgid "PURE  %s"
+msgstr "REIN  %s"
+
+#: player/patch.gd:825
+msgid "SURGE  %s"
+msgstr "SCHUB  %s"
+
+#: player/patch.gd:828
+msgid "  (streak +%d%%)"
+msgstr "  (Serie +%d%%)"
+
+#: player/patch.gd:879
+msgid "Salvaged: %s"
+msgstr "Geborgen: %s"
+
+#: player/patch.gd:910
 msgid "Recovered: %s"
 msgstr "Gefunden: %s"
 
@@ -1665,6 +1720,23 @@ msgid "Upgrades need a workbench. Head back to the base."
 msgstr "Upgrades brauchen eine Werkbank. Zurück zur Basis."
 
 #: scenes/slice_orbit.gd:1163 systems/camp/camp.gd:252
+#: scenes/slice_orbit.gd:437
+msgid "Milestone: %d hexes clean!"
+msgstr "Meilenstein: %d Hexfelder sauber!"
+
+#: scenes/slice_orbit.gd:515 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:565
+msgid "E   Fix the workbench"
+msgstr "E   Werkbank reparieren"
+
+#: scenes/slice_orbit.gd:515 systems/camp/camp.gd:205
+msgid "E   Open the workbench"
+msgstr "E   Werkbank öffnen"
+
+#: scenes/slice_orbit.gd:1054
+msgid "Upgrades need a workbench. Head back to the base."
+msgstr "Upgrades brauchen eine Werkbank. Zurück zur Basis."
+
+#: scenes/slice_orbit.gd:1154 systems/camp/camp.gd:252
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Werkbank repariert! Drück dort %s, um Upgrades zu kaufen."
 
@@ -17418,6 +17490,8 @@ msgstr "Eine Rostwelt, grün. Die alten Kräne haben Blumen zu ihren Füßen. Di
 #~ msgid "While you were away, your robots here cleaned %d hex and earned %s cubes."
 #~ msgstr[0] "Während du weg warst, haben deine Roboter hier %d Hexfeld geräumt und %s Würfel verdient."
 #~ msgstr[1] "Während du weg warst, haben deine Roboter hier %d Hexfelder geräumt und %s Würfel verdient."
+#~ msgid "HEX CLEAN!  +%s"
+#~ msgstr "HEXFELD SAUBER!  +%s"
 
 #~ msgid "While you were away, your robots earned %s cubes."
 #~ msgstr "Während du weg warst, haben deine Roboter %s Würfel verdient."

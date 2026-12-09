@@ -12,11 +12,11 @@ msgstr ""
 "Language: ja\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: art/feel_fx.gd:147
+#: art/feel_fx.gd:165
 msgid "NEW CREWMATE  ·  %s"
 msgstr "新しい仲間  ·  %s"
 
-#: art/vfx.gd:487
+#: art/vfx.gd:499
 msgid "Needs Lift %d"
 msgstr "リフト力 %d が必要"
 
@@ -645,6 +645,7 @@ msgstr "光  水  いのち"
 
 #: planet/orbit_layers.gd:182 planet/sites/orbit_sites.gd:266 robots/sphere/command_overlay.gd:195
 #: planet/orbit_layers.gd:182 planet/sites/orbit_sites.gd:262 robots/sphere/command_overlay.gd:195
+#: planet/orbit_layers.gd:182 planet/sites/orbit_sites.gd:270 robots/sphere/command_overlay.gd:195
 msgid "Base %d"
 msgstr "基地 %d"
 
@@ -896,6 +897,31 @@ msgid "Upgrade the rocket first"
 msgstr "先にロケットを強化"
 
 #: planet/sites/orbit_sites.gd:261
+#: planet/sites/orbit_sites.gd:146
+msgid "The rocket is in flight."
+msgstr "ロケットは飛行中。"
+
+#: planet/sites/orbit_sites.gd:171
+msgid "Bases restored: %d of %d"
+msgstr "復旧した基地：%d / %d"
+
+#: planet/sites/orbit_sites.gd:209
+msgid "E   Rocket: choose a destination"
+msgstr "E   ロケット：行き先を選ぶ"
+
+#: planet/sites/orbit_sites.gd:249
+msgid "HOME"
+msgstr "ホーム"
+
+#: planet/sites/orbit_sites.gd:249
+msgid "NEXT STOP"
+msgstr "次の目的地"
+
+#: planet/sites/orbit_sites.gd:251
+msgid "Upgrade the rocket first"
+msgstr "先にロケットを強化"
+
+#: planet/sites/orbit_sites.gd:269
 msgid "%s site"
 msgstr "%sの地点"
 
@@ -1069,6 +1095,35 @@ msgid "Salvaged: %s"
 msgstr "回収：%s"
 
 #: player/patch.gd:913
+#: player/patch.gd:773
+msgid "Your chest is empty. Scoop some trash first."
+msgstr "チェストが空っぽ。まずゴミを集めよう。"
+
+#: player/patch.gd:813
+msgid "PERFECT BALE  %s"
+msgstr "パーフェクトベール  %s"
+
+#: player/patch.gd:819
+msgid "OVERSTUFFED  %s"
+msgstr "詰め込みすぎ  %s"
+
+#: player/patch.gd:823
+msgid "PURE  %s"
+msgstr "ピュア  %s"
+
+#: player/patch.gd:825
+msgid "SURGE  %s"
+msgstr "サージ  %s"
+
+#: player/patch.gd:828
+msgid "  (streak +%d%%)"
+msgstr "  （連続 +%d%%）"
+
+#: player/patch.gd:879
+msgid "Salvaged: %s"
+msgstr "回収：%s"
+
+#: player/patch.gd:910
 msgid "Recovered: %s"
 msgstr "発見：%s"
 
@@ -1659,6 +1714,23 @@ msgid "Upgrades need a workbench. Head back to the base."
 msgstr "アップグレードには作業台が必要。基地に戻ろう。"
 
 #: scenes/slice_orbit.gd:1163 systems/camp/camp.gd:252
+#: scenes/slice_orbit.gd:437
+msgid "Milestone: %d hexes clean!"
+msgstr "マイルストーン：きれいなヘックス %d 個！"
+
+#: scenes/slice_orbit.gd:515 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:565
+msgid "E   Fix the workbench"
+msgstr "E   作業台を直す"
+
+#: scenes/slice_orbit.gd:515 systems/camp/camp.gd:205
+msgid "E   Open the workbench"
+msgstr "E   作業台を開く"
+
+#: scenes/slice_orbit.gd:1054
+msgid "Upgrades need a workbench. Head back to the base."
+msgstr "アップグレードには作業台が必要。基地に戻ろう。"
+
+#: scenes/slice_orbit.gd:1154 systems/camp/camp.gd:252
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "作業台が直った！そばで %s を押してアップグレードを買おう。"
 
@@ -17399,6 +17471,8 @@ msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いて
 
 #~ msgid "While you were away, your robots here cleaned %d hex and earned %s cubes."
 #~ msgstr[0] "るすの間に、ここのロボットが%dヘックスを片づけ、キューブを%s個かせいだ。"
+#~ msgid "HEX CLEAN!  +%s"
+#~ msgstr "ヘックス クリーン！  +%s"
 
 #~ msgid "While you were away, your robots earned %s cubes."
 #~ msgstr "るすの間に、ロボットがキューブを%s個かせいだ。"

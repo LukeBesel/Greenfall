@@ -9,11 +9,11 @@ msgstr ""
 "Language: pseudo\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: art/feel_fx.gd:147
+#: art/feel_fx.gd:165
 msgid "NEW CREWMATE  ·  %s"
 msgstr "[ÑÉŴ ÇŔÉŴMÀŢÉ  ·  %s ~~~~]"
 
-#: art/vfx.gd:487
+#: art/vfx.gd:499
 msgid "Needs Lift %d"
 msgstr "[Ñééðš Ļîƒţ %d ~~]"
 
@@ -642,6 +642,7 @@ msgstr "[ĻÎĜĤŢ  ŴÀŢÉŔ  ĻÎFÉ ~~~]"
 
 #: planet/orbit_layers.gd:182 planet/sites/orbit_sites.gd:266 robots/sphere/command_overlay.gd:195
 #: planet/orbit_layers.gd:182 planet/sites/orbit_sites.gd:262 robots/sphere/command_overlay.gd:195
+#: planet/orbit_layers.gd:182 planet/sites/orbit_sites.gd:270 robots/sphere/command_overlay.gd:195
 msgid "Base %d"
 msgstr "[Bàšé %d ~]"
 
@@ -894,6 +895,31 @@ msgid "Upgrade the rocket first"
 msgstr "[Ûþĝŕàðé ţĥé ŕôçķéţ ƒîŕšţ ~~~~~]"
 
 #: planet/sites/orbit_sites.gd:261
+#: planet/sites/orbit_sites.gd:146
+msgid "The rocket is in flight."
+msgstr "[Ţĥé ŕôçķéţ îš îñ ƒļîĝĥţ. ~~~~~]"
+
+#: planet/sites/orbit_sites.gd:171
+msgid "Bases restored: %d of %d"
+msgstr "[Bàšéš ŕéšţôŕéð: %d ôƒ %d ~~~~~]"
+
+#: planet/sites/orbit_sites.gd:209
+msgid "E   Rocket: choose a destination"
+msgstr "E   [Ŕôçķéţ: çĥôôšé à ðéšţîñàţîôñ ~~~~~~~]"
+
+#: planet/sites/orbit_sites.gd:249
+msgid "HOME"
+msgstr "[ĤÔMÉ ~]"
+
+#: planet/sites/orbit_sites.gd:249
+msgid "NEXT STOP"
+msgstr "[ÑÉXŢ ŠŢÔÞ ~]"
+
+#: planet/sites/orbit_sites.gd:251
+msgid "Upgrade the rocket first"
+msgstr "[Ûþĝŕàðé ţĥé ŕôçķéţ ƒîŕšţ ~~~~~]"
+
+#: planet/sites/orbit_sites.gd:269
 msgid "%s site"
 msgstr "[%s šîţé ~]"
 
@@ -1067,6 +1093,35 @@ msgid "Salvaged: %s"
 msgstr "[Šàļvàĝéð: %s ~]"
 
 #: player/patch.gd:913
+#: player/patch.gd:773
+msgid "Your chest is empty. Scoop some trash first."
+msgstr "[Ýôûŕ çĥéšţ îš émþţý. Šçôôþ šômé ţŕàšĥ ƒîŕšţ. ~~~~~~~~~~~~]"
+
+#: player/patch.gd:813
+msgid "PERFECT BALE  %s"
+msgstr "[ÞÉŔFÉÇŢ BÀĻÉ  %s ~~~]"
+
+#: player/patch.gd:819
+msgid "OVERSTUFFED  %s"
+msgstr "[ÔVÉŔŠŢÛFFÉÐ  %s ~~]"
+
+#: player/patch.gd:823
+msgid "PURE  %s"
+msgstr "[ÞÛŔÉ  %s ~]"
+
+#: player/patch.gd:825
+msgid "SURGE  %s"
+msgstr "[ŠÛŔĜÉ  %s ~]"
+
+#: player/patch.gd:828
+msgid "  (streak +%d%%)"
+msgstr "  [(šţŕéàķ +%d%%) ~~~]"
+
+#: player/patch.gd:879
+msgid "Salvaged: %s"
+msgstr "[Šàļvàĝéð: %s ~]"
+
+#: player/patch.gd:910
 msgid "Recovered: %s"
 msgstr "[Ŕéçôvéŕéð: %s ~~]"
 
@@ -1662,6 +1717,23 @@ msgid "Upgrades need a workbench. Head back to the base."
 msgstr "[Ûþĝŕàðéš ñééð à ŵôŕķbéñçĥ. Ĥéàð bàçķ ţô ţĥé bàšé. ~~~~~~~~~~~~~~]"
 
 #: scenes/slice_orbit.gd:1163 systems/camp/camp.gd:252
+#: scenes/slice_orbit.gd:437
+msgid "Milestone: %d hexes clean!"
+msgstr "[Mîļéšţôñé: %d ĥéxéš çļéàñ! ~~~~~~]"
+
+#: scenes/slice_orbit.gd:515 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:565
+msgid "E   Fix the workbench"
+msgstr "E   [Fîx ţĥé ŵôŕķbéñçĥ ~~~]"
+
+#: scenes/slice_orbit.gd:515 systems/camp/camp.gd:205
+msgid "E   Open the workbench"
+msgstr "E   [Ôþéñ ţĥé ŵôŕķbéñçĥ ~~~]"
+
+#: scenes/slice_orbit.gd:1054
+msgid "Upgrades need a workbench. Head back to the base."
+msgstr "[Ûþĝŕàðéš ñééð à ŵôŕķbéñçĥ. Ĥéàð bàçķ ţô ţĥé bàšé. ~~~~~~~~~~~~~~]"
+
+#: scenes/slice_orbit.gd:1154 systems/camp/camp.gd:252
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "[Ŵôŕķbéñçĥ ƒîxéð! Þŕéšš %s àţ îţ ţô bûý ûþĝŕàðéš. ~~~~~~~~~~~~~~]"
 

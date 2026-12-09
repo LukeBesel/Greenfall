@@ -166,6 +166,12 @@ job_walk_travel_all() {
 	run walk_travel_all -- --fresh --orbit --no-intro --walk-travel --walk-travel-all --quit-after=3000 --save-dir=check_exit_travela_$$
 }
 
+job_fx_walk() {
+	# [fx] The feel of the job (track A5): the ground is swept where Lumi took a piece and not where
+	# junk still lies, and a finished hex wipes its last dirt (tools/fx_burst.gd run_walk, real keys).
+	run fx_walk -- --fresh --orbit --no-intro --fx-walk --save-dir=check_exit_fx_$$
+}
+
 job_hex_audit_hubs() {
 	# [v9c] Every far station has its count of hexes finishable with the starting Lift (0)
 	# within 100 m of its pad (exit 1 lists the short ones).

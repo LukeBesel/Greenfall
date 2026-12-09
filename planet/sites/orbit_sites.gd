@@ -94,6 +94,10 @@ func _setup() -> void:
 		WalkTreasures.run_dev(so)
 	if DevHooks.has("walk-home"):  # [v9b] dev: the home steps after the first robot, real input (tools/walk_home.gd)
 		WalkHome.run_dev(so)
+	if DevHooks.has("fx-burst"):  # [fx] dev: rendered frame bursts of the core loop (tools/fx_burst.gd)
+		FxBurst.run_dev(so)
+	if DevHooks.has("fx-walk"):  # [fx] dev: the clean trail and the hex's wipe with real keys (tools/fx_burst.gd)
+		FxBurst.run_walk(so)
 	if DevHooks.has("art-guard"):  # [artguard] dev: what new art can break (tools/art_guard.gd, tools/art_guard.sh)
 		(load("res://tools/art_guard.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("art-guard-views"):  # [artguard] rendered: four fixed views, draw calls and memory

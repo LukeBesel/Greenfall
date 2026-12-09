@@ -12,11 +12,11 @@ msgstr ""
 "Language: zh_CN\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: art/feel_fx.gd:147
+#: art/feel_fx.gd:165
 msgid "NEW CREWMATE  ·  %s"
 msgstr "新船员  ·  %s"
 
-#: art/vfx.gd:487
+#: art/vfx.gd:499
 msgid "Needs Lift %d"
 msgstr "需要举升力 %d"
 
@@ -645,6 +645,7 @@ msgstr "光  水  生命"
 
 #: planet/orbit_layers.gd:182 planet/sites/orbit_sites.gd:266 robots/sphere/command_overlay.gd:195
 #: planet/orbit_layers.gd:182 planet/sites/orbit_sites.gd:262 robots/sphere/command_overlay.gd:195
+#: planet/orbit_layers.gd:182 planet/sites/orbit_sites.gd:270 robots/sphere/command_overlay.gd:195
 msgid "Base %d"
 msgstr "基地 %d"
 
@@ -896,6 +897,31 @@ msgid "Upgrade the rocket first"
 msgstr "先升级火箭"
 
 #: planet/sites/orbit_sites.gd:261
+#: planet/sites/orbit_sites.gd:146
+msgid "The rocket is in flight."
+msgstr "火箭正在飞行。"
+
+#: planet/sites/orbit_sites.gd:171
+msgid "Bases restored: %d of %d"
+msgstr "已修复基地：%d / %d"
+
+#: planet/sites/orbit_sites.gd:209
+msgid "E   Rocket: choose a destination"
+msgstr "E   火箭：选择目的地"
+
+#: planet/sites/orbit_sites.gd:249
+msgid "HOME"
+msgstr "家"
+
+#: planet/sites/orbit_sites.gd:249
+msgid "NEXT STOP"
+msgstr "下一站"
+
+#: planet/sites/orbit_sites.gd:251
+msgid "Upgrade the rocket first"
+msgstr "先升级火箭"
+
+#: planet/sites/orbit_sites.gd:269
 msgid "%s site"
 msgstr "%s地点"
 
@@ -1069,6 +1095,35 @@ msgid "Salvaged: %s"
 msgstr "回收：%s"
 
 #: player/patch.gd:913
+#: player/patch.gd:773
+msgid "Your chest is empty. Scoop some trash first."
+msgstr "你的箱子是空的。先去捡些垃圾。"
+
+#: player/patch.gd:813
+msgid "PERFECT BALE  %s"
+msgstr "完美捆包  %s"
+
+#: player/patch.gd:819
+msgid "OVERSTUFFED  %s"
+msgstr "塞爆了  %s"
+
+#: player/patch.gd:823
+msgid "PURE  %s"
+msgstr "纯净  %s"
+
+#: player/patch.gd:825
+msgid "SURGE  %s"
+msgstr "冲劲  %s"
+
+#: player/patch.gd:828
+msgid "  (streak +%d%%)"
+msgstr "  （连击 +%d%%）"
+
+#: player/patch.gd:879
+msgid "Salvaged: %s"
+msgstr "回收：%s"
+
+#: player/patch.gd:910
 msgid "Recovered: %s"
 msgstr "找回：%s"
 
@@ -1659,6 +1714,23 @@ msgid "Upgrades need a workbench. Head back to the base."
 msgstr "升级需要工作台。回基地去吧。"
 
 #: scenes/slice_orbit.gd:1163 systems/camp/camp.gd:252
+#: scenes/slice_orbit.gd:437
+msgid "Milestone: %d hexes clean!"
+msgstr "里程碑：%d 个六角格已清理！"
+
+#: scenes/slice_orbit.gd:515 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:565
+msgid "E   Fix the workbench"
+msgstr "E   修理工作台"
+
+#: scenes/slice_orbit.gd:515 systems/camp/camp.gd:205
+msgid "E   Open the workbench"
+msgstr "E   打开工作台"
+
+#: scenes/slice_orbit.gd:1054
+msgid "Upgrades need a workbench. Head back to the base."
+msgstr "升级需要工作台。回基地去吧。"
+
+#: scenes/slice_orbit.gd:1154 systems/camp/camp.gd:252
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "工作台修好了！在它旁边按 %s 购买升级。"
 
@@ -17399,6 +17471,8 @@ msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了
 
 #~ msgid "While you were away, your robots here cleaned %d hex and earned %s cubes."
 #~ msgstr[0] "你不在的时候，这里的机器人清理了 %d 个六角格，赚了 %s 个方块。"
+#~ msgid "HEX CLEAN!  +%s"
+#~ msgstr "六角格清理完毕！  +%s"
 
 #~ msgid "While you were away, your robots earned %s cubes."
 #~ msgstr "你不在的时候，机器人赚了 %s 个方块。"
