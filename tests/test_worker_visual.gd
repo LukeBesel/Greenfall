@@ -85,7 +85,7 @@ func test_scoop_throws_over_the_head_and_comes_back() -> void:
 ## surfaces and 714 shadow casters at the play camera): 12 meshes, 16 surfaces, 6 shadow casters,
 ## 8k triangles, counted on what draws inside FAR_M (the far mesh and the ground glow apart).
 const NEAR_BUDGET := {"meshes": 12, "surfaces": 16, "casters": 6, "tris": 8000}
-const NEAR_CEILING := {"meshes": 41, "surfaces": 52, "casters": 9, "tris": 15100}
+const NEAR_CEILING := {"meshes": 41, "surfaces": 49, "casters": 9, "tris": 10500}
 func test_near_draw_budget() -> void:
 	for t: String in ["scoopie", "haulbug", "seedling", "drip", "multibot"]:
 		for l: String in ["salvage", "restored", "modern", "hover"]:
