@@ -127,8 +127,11 @@ func _ready() -> void:
 		er.add_theme_constant_override("separation", 10)
 		_detail.add_child(er)
 		er.add_child(_d_eyebrow)
+		# [g7] The counter ("2 ROBOTS · ROOM FOR 3 AT THIS BASE") has its own line under the
+		# eyebrow, left-aligned: beside it, the longer wording ran into "BUILD" and the pane's edge.
 		_counter.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		er.add_child(_counter)
+		_counter.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		_detail.add_child(_counter)
 	else:
 		_detail.add_child(_d_eyebrow)
 	var nr := HBoxContainer.new()
