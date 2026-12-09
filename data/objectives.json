@@ -133,6 +133,17 @@
       ]
     },
     {
+      "id": "hex10",
+      "text": "Clean 10 hexes",
+      "desc": "Your robots help. The more is clean, the faster it greens.",
+      "type": "stat",
+      "key": "hexes_cleaned",
+      "target": 10,
+      "lines": [
+        "On to ten clean hexes. Your robots are learning from you, Lumi."
+      ]
+    },
+    {
       "id": "haul",
       "text": "Build a Haul Bug",
       "desc": "Bot Bay. It sells your robots' bales for you.",
@@ -143,17 +154,6 @@
       "target": 1,
       "lines": [
         "A Haul Bug carries bales for you. Build one at the Bot Bay."
-      ]
-    },
-    {
-      "id": "hex10",
-      "text": "Clean 10 hexes",
-      "desc": "Your robots help. The more is clean, the faster it greens.",
-      "type": "stat",
-      "key": "hexes_cleaned",
-      "target": 10,
-      "lines": [
-        "On to ten clean hexes. Your robots are learning from you, Lumi."
       ]
     },
     {
