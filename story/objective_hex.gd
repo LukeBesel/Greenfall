@@ -19,9 +19,10 @@ const STEP_M: float = 0.25  ## contour grid spacing
 const WIDTH_M: float = 0.42  ## the ribbon (the bright core in the shader is ~1/4 of it) [v9d] was 0.22: hard to see from 12 m
 ## [v9d] A low glowing curtain stands on the border of the objective's hex (not the dimmer focus
 ## outline), so the target reads from across the street, over the junk (step frames, 13 Nov).
-const CURTAIN_M: float = 0.55  # [fx] a low haze (1.5: a wall of light)
+const CURTAIN_M: float = 0.35  # [fx] a low band, ankle high (1.5: a wall of light)
 const WASH_M: float = 0.0  ## the inner wash band
 const LIFT_M: float = 0.045
+const PAD_LIFT_M: float = 0.22
 const CLIMB_M: float = 1.6  ## [fx] the line stands on a pad or kerb up to this high over the terrain
 const MIN_LOOP_M: float = 2.0  ## drop warp islands smaller than this
 const HEIGHT_REFRESH_S: float = 0.6
@@ -46,7 +47,8 @@ void fragment() {
 		col = mix(col, vec3(1.0), (1.0 - smoothstep(0.0, 0.14, d)) * hot);
 	} else if (COLOR.a > 0.25) {
 		float runner2 = pow(0.5 + 0.5 * sin(UV.x * 0.55 - TIME * 1.6), 8.0) * run;
-		a = pow(1.0 - UV.y, 2.0) * (0.16 + 0.25 * runner2);
+		// [fx] a low band standing on the line: a flat ribbon is a hairline from the play camera's low angle
+		a = pow(1.0 - UV.y, 1.5) * (0.6 + 0.25 * runner2);
 	} else {
 		a = pow(1.0 - UV.y, 2.2) * 0.1;
 	}
@@ -228,7 +230,7 @@ func _surface(f: HexField, x: float, z: float) -> float:
 			q.collide_with_areas = false
 			var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(q)
 			if not hit.is_empty() and hit["collider"] is StaticBody3D:
-				g = hit["position"]
+				g = (hit["position"] as Vector3) + d * PAD_LIFT_M  # a pad's drawn top stands over its collider
 		return (global_transform.affine_inverse() * g).y
 	var lay: CityLayout = f.layout
 	var y: float = lay.height_at(x, z) if lay else 0.0

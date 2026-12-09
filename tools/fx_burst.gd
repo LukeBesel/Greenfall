@@ -322,7 +322,37 @@ static func _hexline() -> void:
 		var keep: int = _every
 		_every = 1
 		await _grab("hexline%02d" % int(d), 1)
+		var ol: ObjectiveHex = WalkHome.ob.outline
+		var mi: MeshInstance3D = ol.get("_mi")
+		var cam: Camera3D = WalkHome.tree.root.get_camera_3d()
+		var on: int = 0
+		var all: int = 0
+		var vp: Rect2 = WalkHome.tree.root.get_visible_rect()
+		if mi and mi.mesh and cam:
+			for v: Vector3 in mi.mesh.get_faces():
+				all += 1
+				var wp: Vector3 = mi.global_transform * v
+				if not cam.is_position_behind(wp) and vp.has_point(cam.unproject_position(wp)):
+					on += 1
+		print("%s hexline %d m: outline hex %d visible %s alpha %.2f, %d of %d vertices on screen, mat alpha %s tint %s, Lumi %.1f m from the hex centre" % [TAG, int(d), ol.hex, str(ol.is_visible_in_tree()), float(ol.get("_alpha")), on, all,
+			str((ol.get("_mat") as ShaderMaterial).get_shader_parameter("alpha")), str((ol.get("_mat") as ShaderMaterial).get_shader_parameter("tint")), WalkHome.p.global_position.distance_to(c)])
 		_every = keep
+	if DevHooks.has("fx-burst-xray"):  # the same view with the line drawn through everything: where is it?
+		var m: ShaderMaterial = WalkHome.ob.outline.get("_mat")
+		var sh := Shader.new()
+		sh.code = m.shader.code.replace("depth_draw_never", "depth_draw_never, depth_test_disabled")
+		m.shader = sh
+		_every = 3
+		await _grab("hexlinex", 1)
+		var lp: Patch = WalkHome.p
+		var mi2: MeshInstance3D = WalkHome.ob.outline.get("_mi")
+		var lo: float = INF
+		var hi: float = -INF
+		for v: Vector3 in mi2.mesh.get_faces():
+			var r: float = (mi2.global_transform * v).length()
+			lo = minf(lo, r)
+			hi = maxf(hi, r)
+		print("%s xray: the line's height above Lumi's origin %.2f..%.2f m" % [TAG, lo - lp.global_position.length(), hi - lp.global_position.length()])
 	print("%s hexline: hex %d at %.0f%%" % [TAG, h, f.removed_fraction(h) * 100.0])
 
 
