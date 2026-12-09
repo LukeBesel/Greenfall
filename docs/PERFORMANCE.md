@@ -827,3 +827,64 @@ Export size: Windows and Linux ship S3TC only (about the same as before). The ma
 is Apple Silicon (ETC2/ASTC); an arm64-only macOS preset with `texture_format/s3tc_bptc=false`
 would take that back and drops Intel Macs: a decision for the owner, not taken here.
 Not verified: the Mac itself (Metal reads ETC2 natively on Apple Silicon; no frame here says so).
+
+## Load frames, the guard's "lumi" view, a full crew (9 Dec 2026, [perf], main line 357f8d9+ with the art in)
+
+**The 5 s load frame was headless only.** Headless runs may not make meshes on worker threads
+(`BuildBudget.threads_ok`), so the preload's worker task (61 model files, their merged and "lite"
+meshes) and the junk view's mesh warm-up ran on the main thread as one piece each: 4.8-5.2 s and
+0.8-2.5 s frames in `--load-report`, by construction. Both now do one model at a time with a yield
+when there is no thread (`planet/orbit_preload.gd` `warm`, `planet/orbit/sphere_junk_view.gd`).
+`--load-report` also prints which yields the build's frames went to (`[budget] frames handed back,
+by yield`).
+
+| Load, new game | Before | After |
+|---|---|---|
+| Headless: `[loader] ready`, longest frame | 16-17 s, 4.8-5.2 s | 8.0 s, 181 ms (longest build slice 152 ms) |
+| Rendered, software GL, warm caches: slice built / longest build slice | 11.3-11.5 s / 220 ms | 7.1-7.5 s / 216-222 ms |
+| Rendered: `[loader] ready` / its longest frame | 27-83 s / 4-33 s | 21.3-21.7 s / 3.3-3.5 s; cold caches 80 s / 36 s |
+
+(The headless and build gains are mostly the model textures above; the frame is the slicing.)
+What the rendered numbers say about a real GPU: the build's own longest main-thread slice is about
+0.2 s; every longer frame is the shader warm-up stage, which on software GL compiles and draws 480
+materials on the CPU. How long that frame is on Metal is the one load number only the Mac can give.
+The first run after a reboot built in 48 s here (cold disk and driver caches): not a game cost.
+
+**For the art guard's perf check** (proposal, `tools/art_guard.py` is main's): compare the
+headless `longest build slice` (now a real number: 152 ms) and, in the render pass, `built=` and
+`longest build slice` from a `--load-report` on the views run. Do not compare `[loader] ready` or
+`longest frame` from a rendered run: they are the software warm-up frame, 3 to 36 s by cache state.
+
+**The guard's "lumi" view: 2139 draw calls was the loading screen.** `run_views` waited 20 s of
+wall time after the build; on a cold box the loader's warm-up frame alone lasts longer, so the
+first view was counted with the loader's 3D vignette and warm-up meshes still drawn. It now waits
+for `Loader.busy()` to end first. Cold caches (warm-up frame 36 s): lumi 1046 draw calls, 1171
+objects; warm: 1044. Main before the art: 959. The baseline in `docs/art_baseline.json` still
+holds 2139 for that view: it needs re-recording (through the main session).
+
+**A full crew** (`--robots=scoopie:8,haulbug:6,drip:4,seedling:4,multibot:4`, 26 robots at base 1):
+
+| | No robots | 26 robots | Before the art, 26 robots |
+|---|---|---|---|
+| Draw calls / primitives at the play camera (rendered, software GL, Low) | 960 / 2.42M | 1445 / 2.48M | not rendered |
+| Crew census, all within 30 m (headless): meshes / surfaces / shadow casters / triangles | | 780 / 1090 / 714 / 346k | 1658 / 1718 / 1628 / 83k |
+| Main-thread CPU per frame, headless, this box | 3.8 ms | 8.3 ms | |
+
+The new robots are 13k triangles each instead of 3k but half the meshes and less than half the
+shadow casters, and each has a far mesh from 34 m (`robots/robot_visual.gd` `FAR_M`, 2 draws), so
+a crew spread over the yard costs about 19 draw calls a robot at the play camera. Left to cut:
+within 34 m a robot is 30 meshes and 27 shadow casters (suggested budget for the art track: 12 meshes, 6 shadow casters).
+The script side is 0.17 ms a robot a frame here; 26 robots are over half the frame's CPU.
+
+**Regrowth, start area fully grown** (`--life-clean=6,5 --life-grown`, headless census): the flora
+(`CellVerdure`) is 34 MultiMeshes, 1461 instances, 33k triangles, 87 estimated draws: small. The
+same view's town life is larger: `HubFrame` 302 surfaces and 547k triangles (201 and 169k on a new
+game), and a `cine` group of 292 single meshes with 345 shadow casters (about 1070 draws): the
+next thing to batch in a green town. Not rendered yet.
+
+A merge that brings new models needs two import passes (`tools/run_tests.sh` now runs two): after
+one, Lumi's `.glb` was still the old import and every start printed a SCRIPT ERROR.
+
+Test time on the merged line (9 Dec): 32 jobs now (other tracks added seven). Full run 1784 s with
+two new long jobs (`planet_music` 561 s, `walk_screens` 441 s) starting last; they are in `FIRST`
+now. Sum of job time 6030 s: about 25 minutes on four cores. A long new step belongs in `FIRST`.
