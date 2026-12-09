@@ -1585,6 +1585,7 @@ func _sweep() -> void:
 	print("[sweep] time: %.1f s working a piece, %.1f s with nothing in reach (%.1f s of it not moving), %.1f s with a full chest or pressing a bale" % [t_work, t_none, t_block, t_full])
 	if not zs.is_empty():
 		print("[sweep] pieces were taken %.2f to %.2f m ahead (middle %.2f m); between takes %.2f s at the middle, %.2f s at the longest" % [zs[0], zs[-1], zs[zs.size() / 2], gaps[gaps.size() / 2] if not gaps.is_empty() else 0.0, gaps[-1] if not gaps.is_empty() else 0.0])
+	print("[sweep] swept path: %.1f m of strip laid over the %.1f m he went (the trail map is %s)" % [float(lumi.get("trail_m")), gone, "live" if CleanTrail.live != null else "not there"])
 	print("[sweep] the lane behind him: %d of the %d pieces he passed are still there (%.1f of junk); the whole lane: %d of %d left, %.1f of %.1f" % [behind_n, passed, behind_v, left_n, lane.size(), left_v, vol0])
 	if DevHooks.has("feel-quit"):
 		get_tree().quit(0)
@@ -2003,6 +2004,47 @@ func _shore() -> void:
 			elif cl > 0.05 and not bumped and (went < 0.01 or (cl >= 0.3 and went < minf(0.15, 0.3 * walk * cl * push_s))):
 				dead += 1
 				lines.append("[shore] DEAD at (%.0f, %.0f) pushed %d degrees: moved %.3f m in %.1f s though the shore rule lets him go (%.2f)" % [q[0], q[1], roundi(rad_to_deg(h * TAU / n_head)), went, push_s, cl])
+	# [g9] Into the shore, then along it (how the opening walk found its dead pushes, 9 Dec: the plain
+	# pushes above start from rest on open ground and missed them): 1.2 s straight at the water, let
+	# go, then each heading for 0.8 s from wherever that left him, judged as tools/walk_opening.gd does.
+	var along_n: int = 0
+	if not DevHooks.has("feel-no-along"):
+		for q: Array in pts:
+			var tw0: Vector2 = q[2]
+			for h: int in 8:
+				var here2: Vector3 = at.call(float(q[0]), float(q[1]))
+				lumi.place_on_sphere(here2, at.call(float(q[0]) + tw0.x, float(q[1]) + tw0.y) - here2)
+				m.hv = Vector3.ZERO
+				await get_tree().physics_frame
+				inp.stick = SphereMath.tangent(at.call(float(q[0]) + tw0.x * 6.0, float(q[1]) + tw0.y * 6.0) - lumi.global_position, lumi.up()).normalized()
+				var ti: float = 0.0
+				while ti < 1.2:
+					ti += await _tick()
+				inp.stick = Vector3.ZERO
+				await get_tree().physics_frame
+				await get_tree().physics_frame
+				var pa0: Vector3 = lumi.global_position
+				var lp0: Vector3 = xf.affine_inverse() * pa0
+				var d3 := Vector2(cos(h * TAU / 8.0), sin(h * TAU / 8.0))
+				var w3: Vector3 = SphereMath.tangent(at.call(lp0.x + d3.x * 6.0, lp0.z + d3.y * 6.0) - pa0, lumi.up()).normalized()
+				inp.stick = w3
+				var ta: float = 0.0
+				var bumped3: bool = false
+				var wet3: bool = false
+				while ta < 0.8:
+					ta += await _tick()
+					bumped3 = bumped3 or not m.hits.is_empty()
+					wet3 = wet3 or lumi._water_at(lumi.global_position)
+				inp.stick = Vector3.ZERO
+				along_n += 1
+				var went3: float = SphereMath.tangent(lumi.global_position - pa0, lumi.up()).length()
+				var cl3: float = Patch.shore_clamp_at(lumi.global_position, lumi.up(), w3, 1.2, is_water).length()
+				if wet3:
+					wet += 1
+					lines.append("[shore] IN THE LAKE along the edge from (%.1f, %.1f) pushed %d degrees" % [lp0.x, lp0.z, h * 45])
+				elif went3 < minf(0.15, 0.3 * walk * cl3 * 0.8) and cl3 > 0.05 and not bumped3:
+					dead += 1
+					lines.append("[shore] DEAD along the edge at (%.1f, %.1f) (pressed into the shore from (%.0f, %.0f)), pushed %d degrees for 0.8 s: moved %.3f m though the shore rule lets him go (clamp %.2f)" % [lp0.x, lp0.z, q[0], q[1], h * 45, went3, cl3])
 	# A run at the water on the boost, from 7 m inland where the way is clear.
 	var runs: int = 0
 	for q: Array in pts:
@@ -2063,6 +2105,7 @@ func _shore() -> void:
 	for k: int in mini(lines.size(), 30):
 		print(lines[k])
 	var ok: bool = wet == 0 and dead == 0 and pts.size() > 0
+	print("[shore] hub %d: %d pushes along the edge after pressing into it" % [hi, along_n])
 	print("[shore] hub %d: %d pushes, %d boost runs, %d wanders: %d times in the lake, %d dead pushes: %s" % [hi, pushes, runs, wanders, wet, dead, "PASS" if ok else "FAIL"])
 	if DevHooks.has("feel-quit"):
 		get_tree().quit(0 if ok else 1)

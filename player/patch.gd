@@ -716,8 +716,10 @@ func _handle_scoop(delta: float) -> void:
 	var holding: bool = input.scoop_held()
 	if not holding:
 		_scoop_timer = 0.0
+		_trail_from = Vector3.ZERO
 		return
 	model.set_scooping(true)
+	_trail_step(delta)
 	_sweep_timer -= delta
 	if _sweep_timer <= 0.0 and world.get("litter") != null:
 		_sweep_timer = 0.08
@@ -769,6 +771,42 @@ func _handle_scoop(delta: float) -> void:
 	if took > 0:
 		_scoop_timer = 1.0 / maxf(stat("scoop_rate"), 0.5)
 		_scoop_busy = _scoop_timer + 0.2  # [g9] he works the trash in reach before he moves on
+
+
+## [g9] The swept path: while the scoop is held and he moves, the ground under its mouth is marked
+## swept (art/clean_trail.gd draws it), one unbroken strip as wide as the scoop. Only ground the
+## scoop has really cleared: not with a full chest (he walks over the trash then), and not while
+## any piece, liftable or not, still lies within SCOOP_NEAR_M of the mouth (looked at ten times a
+## second; with move.scoop_crawl he waits there for what he can lift, so the strip seldom breaks).
+const TRAIL_AHEAD_M: float = 0.3
+var _trail_from := Vector3.ZERO
+var _trail_look: float = 0.0
+var _trail_clear: bool = false
+var trail_m: float = 0.0  # (for checks) metres of strip laid
+
+
+func _trail_step(delta: float) -> void:
+	var field: Variant = world.get("field") if world else null
+	if sphere_motor == null or not sphere_motor.grounded or not (field is SphereField) or not compartment.can_accept(capacity()):
+		_trail_from = Vector3.ZERO
+		return
+	_trail_look -= delta
+	if _trail_look <= 0.0:
+		_trail_look = 0.1
+		_trail_clear = (field as SphereField).find_scoop_target_sized(scoop_origin(), forward(), SCOOP_NEAR_M, stat("scoop_width"), 99) < 0
+	if not _trail_clear:
+		return  # the strip waits where it is; once the mouth is clear it is laid up to him in one piece
+	var at: Vector3 = scoop_origin() + forward() * TRAIL_AHEAD_M
+	if _trail_from == Vector3.ZERO:
+		_trail_from = at
+		return
+	var step: float = at.distance_to(_trail_from)
+	if step < 0.03:
+		return
+	if step < 10.0:  # (further: he was put somewhere else)
+		CleanTrail.sweep(_trail_from, at, stat("scoop_width") * 0.5, _scoop_busy > 0.0)
+		trail_m += step
+	_trail_from = at
 
 
 func _take_piece(pid: int) -> void:
