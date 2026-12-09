@@ -21,7 +21,7 @@ run_reload() {
 
 run_reload write --fresh || exit 1
 run_reload read || exit 1
-if ! grep -aqE '^\[reload\] PASS([[:space:]:]|$)' "$log"; then
+if ! grep -aqE '^\[reload\] read .* PASS[[:space:]]*$' "$log"; then  # the line is "[reload] read lumi=... PASS" (planet/orbit/orbit_dev.gd)
 	echo "[orbit_reload] FAIL read (missing PASS marker)"
 	tail -n 15 "$log"
 	exit 1
