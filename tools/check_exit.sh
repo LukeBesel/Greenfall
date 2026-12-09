@@ -15,6 +15,11 @@ SELF="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")"
 cd "$(dirname "$0")/.."
 mkdir -p screenshots
 fail=0
+# [perf] Low priority, and (renders) one core left free: helper boxes were restarted in the middle of
+# long renders and full test runs with every core at 100% for many minutes. Nothing leaks between
+# runs (checked: no Xvfb left, /tmp and disk flat), so the suspect is the box's own agent starved of
+# CPU. Not proven; this costs nothing. LP_NUM_THREADS is Mesa llvmpipe's thread count.
+renice -n 10 -p $$ >/dev/null 2>&1 || true
 QUICK=""; ONLY="${CHECK_EXIT_ONLY:+,$CHECK_EXIT_ONLY,}"; LIST=""
 for a in "$@"; do
 	case "$a" in

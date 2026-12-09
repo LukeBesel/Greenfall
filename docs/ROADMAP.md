@@ -185,6 +185,20 @@ by the shore against the kept fixes):
   robot-minute (the probe's bar is 4.0: FAIL / PASS), 3 / 3 hexes, 272 / 260 junk units, 16 / 19 bales hauled.
 - `--crew-debug` prints a `[crew] stall` line (how far from its goal, nearest wall and robot, speed, turn).
 
+Stage 2, 9 Dec (on `wt/batch5` 218bd23):
+- **Failed route searches** (the bugs track's open item): on a 104-minute save, 150 s of play, 38 frames of 30-156 ms came from
+  route searches and 20 `[crew] no path` lines from five bales on land the scale is not joined to. `SphereCrew.haul_land(hub)`
+  (flooded once) keeps such bales from being picked; `_strict_way` (a pocket number per open hex) skips the strict search between
+  two pockets of the town's blocked cells. After: 4 such frames (the one-off floods), 0 `no path`.
+- **Lumi's bales at far bases**: one Haul Bug anywhere made every loose bale near Lumi the crew's; at a base with no Haul Bug
+  they lay for good. `SphereBales._a_hauler_can_fetch`: only in the reach of a base that has a Haul Bug, on its land.
+- Soak on the merged code (before the far-bale fix), 82 bot minutes, 162 samples: 0 robots stuck, 0 `no path`, 0 bales in the
+  air, at most 4 on the pad; 5 `[bales] WARN`: twice 3-4 loose bales on the conveyor's hopper pad (it stands 0.7 m from the
+  nursery's E spot; the hand-over as loose bales on the pad is the bugs track's design), three single bales of Lumi's by the
+  Shack and the workbench. 250 bales lay at five far bases at the end (not yet re-measured with the far-bale fix).
+- Tried and not kept: robots driving the same way easing off behind each other (Haul Bugs 5.7 -> 5.9 reversals a minute with 20
+  robots: no gain beyond run-to-run noise).
+
 Open (G11):
 - With 20 robots at the yard Haul Bugs still weave when they meet another robot in the open (8.4 reversals a minute before the
   merge): `--bot-motion --motion-debug`. A Haul Bug hands its bales to the belt as loose bales on the pad; one at a time off its
@@ -309,9 +323,24 @@ Only while the next planet is closed (`Homeward.ends_here()`); `--open-planets` 
   themselves: Grassy 4.8 minutes after the first clean hex, Blooming 5.7, Lush 7.7, Thriving 7.9. Longest card
   waits: **Mk III 15.2 minutes (a Parts wall: 400 Parts at about 20 a minute, cubes were there after 0.5)**,
   wake base 3 6.5, the shuttle 6.1, clean 3 hexes 5.8. No stretch over 12 minutes without something new.
-- **Next on this track:** the Mk III Parts wall; the 19-42 minute stretch where the goals panel pays nothing
-  (the card moves, the side goals do not); one word for "clean" (HUD "CLEAR", map "clean", "restored");
-  what the regrowth art needs from hex levels (levels 3+ arrive by themselves within 8 minutes).
+- **Stage 2 (9 Dec, on wt/batch5 218bd23):**
+  - **Regrowth was switched off by the planting removal, fixed:** every clean cell gets plants within minutes, the
+    garden then marked the globe cell planted (state 2..4) and the ground green counted only state 1, so a cell's
+    grass, bushes and trees vanished as its first plant came up. Rendered before (`screenshots/g1/trees_1.png`:
+    90 hexes at Lush, bare ochre ground) and after (`fixed_2.png`: grass, flowers, bushes, trees). The garden
+    leaves the cell "clean" while AutoGrow is on; states 2..4 green like clean ground (same rule as art/light's).
+  - **Lush is its own stage**, three minutes after Blooming (they arrived in the same second). Measured on
+    cleaned open land, game seconds after cleaning: Grassy 90-170, Blooming 190-290, Lush about 500, Thriving
+    550-900. `--life-report` prints hex levels, game time and what stands on the green by kind.
+  - **Mk III costs cubes only** (100K; was 400 Parts, then 150). Base 5 opens crew slots, the new robots take the
+    Parts, and the card's Parts never added up: 15 and 23 bot minutes in two runs with cubes to spare.
+  - **Ten hexes come before the Haul Bug** in the chain, so its card never opens as a bar waiting for plans.
+  - **The bale line** ("Carry your bale to the scale by the bin" and its beam) is said for the first three bales
+    sold at home, then never (it came back on every bale for the whole game; 3 times in the last run).
+  - The map hint comes at the second clean hex; the HUD's hex line says "HEX 94% CLEAN".
+  - Checked on the merged tree: the Bloom Core is no longer capped at 68% while the other planets are closed
+    (the 75% beat played at 62 bot minutes); the far-base wake is one toast.
+  - Not applied: the words track's rewrites of goal text (left for it to apply after this branch is merged).
 
 ## 26 Nov: planting out, one goal line, travel checked (v13goals, owner item 117)
 

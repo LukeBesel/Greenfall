@@ -647,7 +647,7 @@ msgstr "LICHT  WASSER  LEBEN"
 msgid "Base %d"
 msgstr "Basis %d"
 
-#: planet/orbit_layers.gd:201
+#: planet/orbit_layers.gd:204
 msgid "Press  {open_globe}  to see how much of the planet is clean"
 msgstr "Drück  {open_globe}  und sieh, wie viel vom Planeten sauber ist"
 
@@ -909,7 +909,7 @@ msgstr ""
 "KOMPOSTPRESSE  Stufe %d\n"
 "Trichter %d%%  →  Samen"
 
-#: plants/garden.gd:458
+#: plants/garden.gd:461
 msgid "A hex is fully restored. Something small is already living in it."
 msgstr "Ein Hexfeld ist vollständig wiederhergestellt. Schon lebt etwas Kleines darin."
 
@@ -929,11 +929,11 @@ msgstr "      STABIL  %d%%"
 msgid "      THIRSTY"
 msgstr "      DURSTIG"
 
-#: plants/hex_levels.gd:301
+#: plants/hex_levels.gd:304
 msgid "HEX LV %d  %s"
 msgstr "HEX ST %d  %s"
 
-#: plants/hex_levels.gd:306
+#: plants/hex_levels.gd:309
 msgid "Hex Lv %d  %s.   %s"
 msgstr "Hex Stufe %d  %s.   %s"
 
@@ -2114,7 +2114,7 @@ msgstr "Ziel erreicht  ·  %s"
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "Ballenpresse eingebaut. Füll dein Brustfach, dann drück [%s] für einen Ballen."
 
-#: story/objectives.gd:1431 story/objectives.gd:1706 tools/walk_opening.gd:1031
+#: story/objectives.gd:1431 story/objectives.gd:1708 tools/walk_opening.gd:1031
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "Dein Brustfach ist voll. Drück [%s] für einen Ballen."
 
@@ -2126,47 +2126,47 @@ msgstr "In der Nähe ist ein Roboterteil vergraben. Folge der Anzeige VERGRABENE
 msgid "A robot part is buried nearby. Walk toward it. When it beeps, dig."
 msgstr "In der Nähe ist ein Roboterteil vergraben. Geh darauf zu. Wenn es piept, grab."
 
-#: story/objectives.gd:1707
+#: story/objectives.gd:1709
 msgid "Your chest is full. Bring it to the bin."
 msgstr "Dein Brustfach ist voll. Bring es zur Tonne."
 
-#: story/objectives.gd:1725 story/objectives.gd:1749
+#: story/objectives.gd:1727 story/objectives.gd:1760
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr "Zu schwer. Kauf Hebekraft an der Werkbank."
 
-#: story/objectives.gd:1736
+#: story/objectives.gd:1738
 msgid "Your chest is full. Follow the beam to this base's bin."
 msgstr "Dein Fach ist voll. Folge dem Strahl zur Tonne dieser Basis."
 
-#: story/objectives.gd:1736
+#: story/objectives.gd:1738
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "Dein Brustfach ist voll. Ab nach Hause: Die Tonne steht unter der hohen Rauchsäule."
 
-#: story/objectives.gd:1742 tools/walk_travel.gd:404
+#: story/objectives.gd:1744 tools/walk_travel.gd:404
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "Trag deinen Ballen zur Waage an der Tonne dieser Basis."
 
-#: story/objectives.gd:1743
+#: story/objectives.gd:1747
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "Trag deinen Ballen nach Hause: Die Waage steht unter der hohen Rauchsäule."
 
-#: story/objectives.gd:1743 ui/settings_panel.gd:854
+#: story/objectives.gd:1753 ui/settings_panel.gd:854
 msgid "Carry your bale to the scale by the bin."
 msgstr "Trag deinen Ballen zur Waage neben der Tonne."
 
-#: story/objectives.gd:1755 ui/list_detail.gd:850
+#: story/objectives.gd:1766 ui/list_detail.gd:850
 msgid "Dig up parts, or find them in trash."
 msgstr "Grab Teile aus oder finde sie im Müll."
 
-#: story/objectives.gd:1764
+#: story/objectives.gd:1775
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "Die Rakete wartet auf dem Startplatz. Zuhause steht ganz oben auf ihrer Liste."
 
-#: story/objectives.gd:1765
+#: story/objectives.gd:1776
 msgid "Head home: follow the beam to the tall smoke."
 msgstr "Ab nach Hause: Folge dem Lichtstrahl zur hohen Rauchsäule."
 
-#: story/objectives.gd:1776
+#: story/objectives.gd:1787
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "Hier gibt es nichts aufzuheben. Lauf dorthin, wo mehr Müll liegt."
 
@@ -5104,7 +5104,7 @@ msgid "WREN SIGNAL   %d%%"
 msgstr "WREN-SIGNAL   %d%%"
 
 #: ui/hud.gd:523
-msgid "HEX  %d%% CLEAR"
+msgid "HEX  %d%% CLEAN"
 msgstr "HEX  %d%% SAUBER"
 
 #: ui/hud.gd:543
@@ -5112,7 +5112,7 @@ msgid "CARRYING %d/%d"
 msgstr "TRÄGT %d/%d"
 
 #: ui/hud.gd:616
-msgid "HEX  CLEAR"
+msgid "HEX  CLEAN"
 msgstr "HEX  SAUBER"
 
 #: ui/hud.gd:620
@@ -12391,6 +12391,14 @@ msgstr "Bot-Bucht. Zwei Roboter räumen doppelt so schnell."
 msgid "One robot can't clean a whole planet. Build another at the Bot Bay."
 msgstr "Ein Roboter kann keinen ganzen Planeten aufräumen. Bau noch einen in der Bot-Bucht."
 
+#: data/objectives.json:objectives[hex10].desc
+msgid "Your robots help. The more is clean, the faster it greens."
+msgstr "Deine Roboter helfen. Je mehr sauber ist, desto schneller wird es grün."
+
+#: data/objectives.json:objectives[hex10].lines
+msgid "Ten hexes next. Let the robots do their share."
+msgstr "Als Nächstes zehn Hexfelder. Lass die Roboter ihren Teil tun."
+
 #: data/objectives.json:objectives[haul].desc
 msgid "Bot Bay. It sells your robots' bales for you."
 msgstr "Bot-Bucht. Er verkauft die Ballen deiner Roboter für dich."
@@ -12402,14 +12410,6 @@ msgstr "Räum weiter auf. WREN sucht nach Plänen für den Haul Bug."
 #: data/objectives.json:objectives[haul].lines
 msgid "Your robots' bales are piling up. A Haul Bug will carry them to the scale."
 msgstr "Die Ballen deiner Roboter stapeln sich. Ein Haul Bug trägt sie zur Waage."
-
-#: data/objectives.json:objectives[hex10].desc
-msgid "Your robots help. The more is clean, the faster it greens."
-msgstr "Deine Roboter helfen. Je mehr sauber ist, desto schneller wird es grün."
-
-#: data/objectives.json:objectives[hex10].lines
-msgid "Ten hexes next. Let the robots do their share."
-msgstr "Als Nächstes zehn Hexfelder. Lass die Roboter ihren Teil tun."
 
 #: data/objectives.json:objectives[base2].text
 msgid "Rebuild the base to level 2"
@@ -16913,6 +16913,15 @@ msgstr "Dieser Portalkran verschrottete die Bergbauflotte, als das Geld ausging.
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Eine Rostwelt, grün. Die alten Kräne haben Blumen zu ihren Füßen. Die Bücher sind geschlossen, {name}. Wir haben sie ausgeglichen."
 
+#~ msgid "On to ten clean hexes. Your robots are learning from you, Lumi."
+#~ msgstr "Auf zu zehn sauberen Hexfeldern. Deine Roboter lernen von dir, Lumi."
+
+#~ msgid "HEX  %d%% CLEAR"
+#~ msgstr "HEX  %d%% SAUBER"
+
+#~ msgid "HEX  CLEAR"
+#~ msgstr "HEX  SAUBER"
+
 #~ msgid "Built: %s. It is this base's own."
 #~ msgstr "Gebaut: %s. Gehört zu dieser Basis."
 
@@ -17014,9 +17023,6 @@ msgstr "Eine Rostwelt, grün. Die alten Kräne haben Blumen zu ihren Füßen. Di
 
 #~ msgid "A Haul Bug carries bales for you. Build one at the Bot Bay."
 #~ msgstr "Ein Haul Bug trägt Ballen für dich. Bau einen in der Bot-Bucht."
-
-#~ msgid "On to ten clean hexes. Your robots are learning from you, Lumi."
-#~ msgstr "Auf zu zehn sauberen Hexfeldern. Deine Roboter lernen von dir, Lumi."
 
 #~ msgid "A bigger base makes more power, and power runs robots. Rebuild it at the workbench."
 #~ msgstr "Eine größere Basis macht mehr Strom, und Strom treibt Roboter an. Bau sie an der Werkbank wieder auf."
