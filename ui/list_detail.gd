@@ -713,7 +713,7 @@ func _show_detail(it: Dictionary) -> void:
 		_d_req.text = tr("REQUIRES   %s") % req
 		_d_req.add_theme_color_override("font_color", Inst.MUTED if st == "short" else UITheme.MUTED)
 	else:
-		_d_req.text = tr("You can buy this now!") if st == "ready" else (need_text(it.get("price", {})) if st == "short" else "")  # [v3clear] [v9d] the one blocking need
+		_d_req.text = tr("You can buy this now.") if st == "ready" else (need_text(it.get("price", {})) if st == "short" else "")  # [v3clear] [v9d] the one blocking need
 		_d_req.add_theme_color_override("font_color", BenchKit.OK if st == "ready" else Inst.MUTED)
 	_d_req.visible = _d_req.text != ""
 	var action: String = str(it.get("action", ""))
