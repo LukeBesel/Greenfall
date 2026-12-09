@@ -22,6 +22,7 @@ const WIDTH_M: float = 0.42  ## the ribbon (the bright core in the shader is ~1/
 const CURTAIN_M: float = 0.55  # [fx] a low haze (1.5: a wall of light)
 const WASH_M: float = 0.0  ## the inner wash band
 const LIFT_M: float = 0.045
+const CLIMB_M: float = 1.6  ## [fx] the line stands on a pad or kerb up to this high over the terrain
 const MIN_LOOP_M: float = 2.0  ## drop warp islands smaller than this
 const HEIGHT_REFRESH_S: float = 0.6
 
@@ -214,6 +215,15 @@ func _surface(f: HexField, x: float, z: float) -> float:
 		var d: Vector3 = (ctr + (fr.x * x + fr.z * z) / sf.grid.radius_m).normalized()
 		var g: Vector3 = sf.terrain.ground(d)
 		g += d * sf.ground_height(hex, g)
+		# [fx] The line lies on what Lumi walks on: the yard's pad, a quay, a kerb stand over the
+		# terrain, and the line drawn on the terrain was hidden under them ("Clean the glowing hex"
+		# and nothing to see at the first base: G12's frames, 9 Dec). Static things only, up to CLIMB_M.
+		if is_inside_tree() and get_world_3d() != null:
+			var q := PhysicsRayQueryParameters3D.create(g + d * CLIMB_M, g - d * 0.05)
+			q.collide_with_areas = false
+			var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(q)
+			if not hit.is_empty() and hit["collider"] is StaticBody3D:
+				g = hit["position"]
 		return (global_transform.affine_inverse() * g).y
 	var lay: CityLayout = f.layout
 	var y: float = lay.height_at(x, z) if lay else 0.0

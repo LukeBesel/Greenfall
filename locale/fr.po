@@ -12,7 +12,7 @@ msgstr ""
 "Language: fr\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: art/feel_fx.gd:165
+#: art/feel_fx.gd:164
 msgid "NEW CREWMATE  ·  %s"
 msgstr "NOUVEL ÉQUIPIER  ·  %s"
 
@@ -498,7 +498,7 @@ msgstr "Plus rien ne rentre. Appuie sur [%s] pour faire un ballot."
 msgid "No Baler yet. Bring your chest to the bin."
 msgstr "Pas encore de presse à balles. Apporte ton coffre à la poubelle."
 
-#: core/pace.gd:336 systems/events.gd:504 ui/goals_panel.gd:284
+#: core/pace.gd:336 systems/events.gd:502 ui/goals_panel.gd:284
 msgid "+%s cubes"
 msgstr "+%s cubes"
 
@@ -2597,87 +2597,83 @@ msgstr "à l'ouest"
 msgid "north-west"
 msgstr "au nord-ouest"
 
-#: systems/events.gd:464
-msgid "STREAK x%d  +%d%%"
-msgstr "SÉRIE x%d  +%d%%"
-
-#: systems/events.gd:512 systems/lumi_level.gd:218
+#: systems/events.gd:510 systems/lumi_level.gd:218
 msgid "+%d seeds"
 msgstr "+%d graines"
 
-#: systems/events.gd:650
+#: systems/events.gd:648
 msgid "%d pieces of trash left around the crate"
 msgstr "Encore %d morceaux de déchets autour de la caisse"
 
-#: systems/events.gd:675
+#: systems/events.gd:673
 msgid "Supply crate opened: %s"
 msgstr "Caisse de ravitaillement ouverte : %s"
 
-#: systems/events.gd:677
+#: systems/events.gd:675
 msgid "The supply crate's beacon timed out and a drone hauled it back up. Another will come."
 msgstr "La balise de la caisse a expiré et un drone l'a remontée. Une autre viendra."
 
-#: systems/events.gd:724
+#: systems/events.gd:722
 msgid "The green comes up faster in the rain"
 msgstr "Le vert pousse plus vite sous la pluie"
 
-#: systems/events.gd:734
+#: systems/events.gd:732
 msgid "Every plant is drinking"
 msgstr "Toutes les plantes boivent"
 
-#: systems/events.gd:744
+#: systems/events.gd:742
 msgid "The rain moves on. The ground soaked it up: %s"
 msgstr "La pluie s'éloigne. Le sol l'a absorbée : %s"
 
-#: systems/events.gd:765
+#: systems/events.gd:763
 msgid "E   fix %s's hiccup"
 msgstr "E   soigner le hoquet de %s"
 
-#: systems/events.gd:792
+#: systems/events.gd:790
 msgid "%s is %d m away"
 msgstr "%s est à %d m"
 
-#: systems/events.gd:794
+#: systems/events.gd:792
 msgid "%s shook off its hiccups on its own. It looks embarrassed."
 msgstr "%s s'est débarrassé de son hoquet tout seul. Il a l'air gêné."
 
-#: systems/events.gd:808
+#: systems/events.gd:806
 msgid "%s is fixed and back to work. %s"
 msgstr "%s est réparé et se remet au travail. %s"
 
-#: systems/events.gd:862
+#: systems/events.gd:860
 msgid "Wildlife Visit: %s"
 msgstr "Visite animale : %s"
 
-#: systems/events.gd:863
+#: systems/events.gd:861
 msgid "E   take a photo of the %s"
 msgstr "E   photographier : %s"
 
-#: systems/events.gd:904
+#: systems/events.gd:902
 msgid "%s, %d m away"
 msgstr "%s, à %d m"
 
-#: systems/events.gd:907
+#: systems/events.gd:905
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "L'animal (%s) s'est éloigné. Il reviendra quelque part dans le vert."
 
-#: systems/events.gd:937
+#: systems/events.gd:935
 msgid "Snap! The %s is in your Collection. %s"
 msgstr "Clic ! %s rejoint ta collection. %s"
 
-#: systems/events.gd:937
+#: systems/events.gd:935
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "Clic ! Encore une jolie photo : %s. %s"
 
-#: systems/events.gd:988
+#: systems/events.gd:986
 msgid "Signal %d%%"
 msgstr "Signal %d%%"
 
-#: systems/events.gd:992
+#: systems/events.gd:990
 msgid "That was the signal: a stash with a rare part inside. %s"
 msgstr "C'était donc ça, le signal : une cachette avec une pièce rare. %s"
 
-#: systems/events.gd:994
+#: systems/events.gd:992
 msgid "The signal faded. The part is still down there; the detector will find it."
 msgstr "Le signal s'est éteint. La pièce est toujours là-dessous ; le détecteur la trouvera."
 
@@ -16906,6 +16902,9 @@ msgstr "Ce portique a mis à la casse la flotte minière quand l'argent a manqu�
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Un monde de rouille, vert. Les vieilles grues ont des fleurs à leurs pieds. Les comptes sont clos, {name}. Nous les avons équilibrés."
+
+#~ msgid "STREAK x%d  +%d%%"
+#~ msgstr "SÉRIE x%d  +%d%%"
 
 #~ msgid "Dig them up, or find them in trash."
 #~ msgstr "Déterre-les, ou trouve-les dans les déchets."

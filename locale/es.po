@@ -12,7 +12,7 @@ msgstr ""
 "Language: es\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: art/feel_fx.gd:165
+#: art/feel_fx.gd:164
 msgid "NEW CREWMATE  ·  %s"
 msgstr "NUEVO TRIPULANTE  ·  %s"
 
@@ -498,7 +498,7 @@ msgstr "Aquí ya no cabe nada. Pulsa [%s] para hacer un fardo."
 msgid "No Baler yet. Bring your chest to the bin."
 msgstr "Aún no hay empacadora. Lleva tu pecho al cubo."
 
-#: core/pace.gd:336 systems/events.gd:504 ui/goals_panel.gd:284
+#: core/pace.gd:336 systems/events.gd:502 ui/goals_panel.gd:284
 msgid "+%s cubes"
 msgstr "+%s cubos"
 
@@ -2597,87 +2597,83 @@ msgstr "al oeste"
 msgid "north-west"
 msgstr "al noroeste"
 
-#: systems/events.gd:464
-msgid "STREAK x%d  +%d%%"
-msgstr "RACHA x%d  +%d%%"
-
-#: systems/events.gd:512 systems/lumi_level.gd:218
+#: systems/events.gd:510 systems/lumi_level.gd:218
 msgid "+%d seeds"
 msgstr "+%d semillas"
 
-#: systems/events.gd:650
+#: systems/events.gd:648
 msgid "%d pieces of trash left around the crate"
 msgstr "Quedan %d trozos de basura alrededor de la caja"
 
-#: systems/events.gd:675
+#: systems/events.gd:673
 msgid "Supply crate opened: %s"
 msgstr "Caja de suministros abierta: %s"
 
-#: systems/events.gd:677
+#: systems/events.gd:675
 msgid "The supply crate's beacon timed out and a drone hauled it back up. Another will come."
 msgstr "La baliza de la caja se agotó y un dron se la llevó de vuelta arriba. Vendrá otra."
 
-#: systems/events.gd:724
+#: systems/events.gd:722
 msgid "The green comes up faster in the rain"
 msgstr "El verde brota más rápido con la lluvia"
 
-#: systems/events.gd:734
+#: systems/events.gd:732
 msgid "Every plant is drinking"
 msgstr "Todas las plantas están bebiendo"
 
-#: systems/events.gd:744
+#: systems/events.gd:742
 msgid "The rain moves on. The ground soaked it up: %s"
 msgstr "La lluvia se aleja. El suelo la ha absorbido: %s"
 
-#: systems/events.gd:765
+#: systems/events.gd:763
 msgid "E   fix %s's hiccup"
 msgstr "E   curar el hipo de %s"
 
-#: systems/events.gd:792
+#: systems/events.gd:790
 msgid "%s is %d m away"
 msgstr "%s está a %d m"
 
-#: systems/events.gd:794
+#: systems/events.gd:792
 msgid "%s shook off its hiccups on its own. It looks embarrassed."
 msgstr "A %s se le pasó el hipo solo. Parece avergonzado."
 
-#: systems/events.gd:808
+#: systems/events.gd:806
 msgid "%s is fixed and back to work. %s"
 msgstr "%s está reparado y vuelve al trabajo. %s"
 
-#: systems/events.gd:862
+#: systems/events.gd:860
 msgid "Wildlife Visit: %s"
 msgstr "Visita de fauna: %s"
 
-#: systems/events.gd:863
+#: systems/events.gd:861
 msgid "E   take a photo of the %s"
 msgstr "E   hacer una foto: %s"
 
-#: systems/events.gd:904
+#: systems/events.gd:902
 msgid "%s, %d m away"
 msgstr "%s, a %d m"
 
-#: systems/events.gd:907
+#: systems/events.gd:905
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "%s se ha marchado. Volverá a algún sitio verde."
 
-#: systems/events.gd:937
+#: systems/events.gd:935
 msgid "Snap! The %s is in your Collection. %s"
 msgstr "¡Clic! %s ya está en tu colección. %s"
 
-#: systems/events.gd:937
+#: systems/events.gd:935
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "¡Clic! Otra foto preciosa: %s. %s"
 
-#: systems/events.gd:988
+#: systems/events.gd:986
 msgid "Signal %d%%"
 msgstr "Señal %d%%"
 
-#: systems/events.gd:992
+#: systems/events.gd:990
 msgid "That was the signal: a stash with a rare part inside. %s"
 msgstr "Esa era la señal: un escondite con una pieza rara dentro. %s"
 
-#: systems/events.gd:994
+#: systems/events.gd:992
 msgid "The signal faded. The part is still down there; the detector will find it."
 msgstr "La señal se apagó. La pieza sigue ahí abajo; el detector la encontrará."
 
@@ -16906,6 +16902,9 @@ msgstr "Ese pórtico desguazó la flota minera cuando se acabó el dinero. El ar
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Un mundo de óxido, verde. Las viejas grúas tienen flores a sus pies. Las cuentas están cerradas, {name}. Las hemos cuadrado."
+
+#~ msgid "STREAK x%d  +%d%%"
+#~ msgstr "RACHA x%d  +%d%%"
 
 #~ msgid "Dig them up, or find them in trash."
 #~ msgstr "Desentiérralas o encuéntralas en la basura."

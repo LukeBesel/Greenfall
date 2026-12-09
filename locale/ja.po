@@ -12,7 +12,7 @@ msgstr ""
 "Language: ja\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: art/feel_fx.gd:165
+#: art/feel_fx.gd:164
 msgid "NEW CREWMATE  ·  %s"
 msgstr "新しい仲間  ·  %s"
 
@@ -498,7 +498,7 @@ msgstr "もう入らない。[%s] を押してベールを作ろう。"
 msgid "No Baler yet. Bring your chest to the bin."
 msgstr "ベーラーがまだない。胸のゴミをゴミ箱へ運ぼう。"
 
-#: core/pace.gd:336 systems/events.gd:504 ui/goals_panel.gd:284
+#: core/pace.gd:336 systems/events.gd:502 ui/goals_panel.gd:284
 msgid "+%s cubes"
 msgstr "+%s キューブ"
 
@@ -2591,87 +2591,83 @@ msgstr "西"
 msgid "north-west"
 msgstr "北西"
 
-#: systems/events.gd:464
-msgid "STREAK x%d  +%d%%"
-msgstr "コンボ x%d  +%d%%"
-
-#: systems/events.gd:512 systems/lumi_level.gd:218
+#: systems/events.gd:510 systems/lumi_level.gd:218
 msgid "+%d seeds"
 msgstr "+%d 種"
 
-#: systems/events.gd:650
+#: systems/events.gd:648
 msgid "%d pieces of trash left around the crate"
 msgstr "箱の周りにゴミが残り %d 個"
 
-#: systems/events.gd:675
+#: systems/events.gd:673
 msgid "Supply crate opened: %s"
 msgstr "補給箱を開けた：%s"
 
-#: systems/events.gd:677
+#: systems/events.gd:675
 msgid "The supply crate's beacon timed out and a drone hauled it back up. Another will come."
 msgstr "補給箱のビーコンが時間切れになり、ドローンが引き上げていった。また来るよ。"
 
-#: systems/events.gd:724
+#: systems/events.gd:722
 msgid "The green comes up faster in the rain"
 msgstr "雨の中では緑が早く育つ"
 
-#: systems/events.gd:734
+#: systems/events.gd:732
 msgid "Every plant is drinking"
 msgstr "すべての植物が水を飲んでいる"
 
-#: systems/events.gd:744
+#: systems/events.gd:742
 msgid "The rain moves on. The ground soaked it up: %s"
 msgstr "雨が去っていく。大地が吸い込んだ：%s"
 
-#: systems/events.gd:765
+#: systems/events.gd:763
 msgid "E   fix %s's hiccup"
 msgstr "E   %s のしゃっくりを治す"
 
-#: systems/events.gd:792
+#: systems/events.gd:790
 msgid "%s is %d m away"
 msgstr "%s まで %d m"
 
-#: systems/events.gd:794
+#: systems/events.gd:792
 msgid "%s shook off its hiccups on its own. It looks embarrassed."
 msgstr "%s はひとりでしゃっくりが止まった。ちょっと恥ずかしそう。"
 
-#: systems/events.gd:808
+#: systems/events.gd:806
 msgid "%s is fixed and back to work. %s"
 msgstr "%s は修理されて仕事に戻った。%s"
 
-#: systems/events.gd:862
+#: systems/events.gd:860
 msgid "Wildlife Visit: %s"
 msgstr "生き物がやってきた：%s"
 
-#: systems/events.gd:863
+#: systems/events.gd:861
 msgid "E   take a photo of the %s"
 msgstr "E   %s の写真を撮る"
 
-#: systems/events.gd:904
+#: systems/events.gd:902
 msgid "%s, %d m away"
 msgstr "%s、%d m 先"
 
-#: systems/events.gd:907
+#: systems/events.gd:905
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "%s はどこかへ行ってしまった。どこか緑のある場所にまた現れるよ。"
 
-#: systems/events.gd:937
+#: systems/events.gd:935
 msgid "Snap! The %s is in your Collection. %s"
 msgstr "パシャ！%s がコレクションに入った。%s"
 
-#: systems/events.gd:937
+#: systems/events.gd:935
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "パシャ！%s のすてきな写真をもう一枚。%s"
 
-#: systems/events.gd:988
+#: systems/events.gd:986
 msgid "Signal %d%%"
 msgstr "シグナル %d%%"
 
-#: systems/events.gd:992
+#: systems/events.gd:990
 msgid "That was the signal: a stash with a rare part inside. %s"
 msgstr "あれがシグナルの正体：レアパーツが入った隠し場所。%s"
 
-#: systems/events.gd:994
+#: systems/events.gd:992
 msgid "The signal faded. The part is still down there; the detector will find it."
 msgstr "シグナルが消えた。パーツはまだ下にある。探知機が見つけてくれる。"
 
@@ -16889,6 +16885,9 @@ msgstr "あのガントリーは、お金が尽きたとき採掘船団をスク
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いている。帳簿は閉じたわ、{name}。私たちで収支を合わせた。"
+
+#~ msgid "STREAK x%d  +%d%%"
+#~ msgstr "コンボ x%d  +%d%%"
 
 #~ msgid "Dig them up, or find them in trash."
 #~ msgstr "掘り出すか、ゴミの中から見つけよう。"

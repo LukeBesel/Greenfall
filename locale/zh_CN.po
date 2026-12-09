@@ -12,7 +12,7 @@ msgstr ""
 "Language: zh_CN\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: art/feel_fx.gd:165
+#: art/feel_fx.gd:164
 msgid "NEW CREWMATE  ·  %s"
 msgstr "新船员  ·  %s"
 
@@ -498,7 +498,7 @@ msgstr "这里装不下了。按 [%s] 压一个捆包。"
 msgid "No Baler yet. Bring your chest to the bin."
 msgstr "还没有打包机。把胸舱带到垃圾桶去。"
 
-#: core/pace.gd:336 systems/events.gd:504 ui/goals_panel.gd:284
+#: core/pace.gd:336 systems/events.gd:502 ui/goals_panel.gd:284
 msgid "+%s cubes"
 msgstr "+%s 方块"
 
@@ -2591,87 +2591,83 @@ msgstr "西方"
 msgid "north-west"
 msgstr "西北方"
 
-#: systems/events.gd:464
-msgid "STREAK x%d  +%d%%"
-msgstr "连击 x%d  +%d%%"
-
-#: systems/events.gd:512 systems/lumi_level.gd:218
+#: systems/events.gd:510 systems/lumi_level.gd:218
 msgid "+%d seeds"
 msgstr "+%d 种子"
 
-#: systems/events.gd:650
+#: systems/events.gd:648
 msgid "%d pieces of trash left around the crate"
 msgstr "箱子周围还剩 %d 块垃圾"
 
-#: systems/events.gd:675
+#: systems/events.gd:673
 msgid "Supply crate opened: %s"
 msgstr "补给箱已打开：%s"
 
-#: systems/events.gd:677
+#: systems/events.gd:675
 msgid "The supply crate's beacon timed out and a drone hauled it back up. Another will come."
 msgstr "补给箱的信标超时了，无人机把它拉回了天上。还会再来的。"
 
-#: systems/events.gd:724
+#: systems/events.gd:722
 msgid "The green comes up faster in the rain"
 msgstr "下雨时绿意长得更快"
 
-#: systems/events.gd:734
+#: systems/events.gd:732
 msgid "Every plant is drinking"
 msgstr "所有植物都在喝水"
 
-#: systems/events.gd:744
+#: systems/events.gd:742
 msgid "The rain moves on. The ground soaked it up: %s"
 msgstr "雨移走了。大地把雨水都吸收了：%s"
 
-#: systems/events.gd:765
+#: systems/events.gd:763
 msgid "E   fix %s's hiccup"
 msgstr "E   治好 %s 的嗝"
 
-#: systems/events.gd:792
+#: systems/events.gd:790
 msgid "%s is %d m away"
 msgstr "%s 在 %d 米外"
 
-#: systems/events.gd:794
+#: systems/events.gd:792
 msgid "%s shook off its hiccups on its own. It looks embarrassed."
 msgstr "%s 自己止住了嗝。看起来有点不好意思。"
 
-#: systems/events.gd:808
+#: systems/events.gd:806
 msgid "%s is fixed and back to work. %s"
 msgstr "%s 修好了，回去干活了。%s"
 
-#: systems/events.gd:862
+#: systems/events.gd:860
 msgid "Wildlife Visit: %s"
 msgstr "野生动物来访：%s"
 
-#: systems/events.gd:863
+#: systems/events.gd:861
 msgid "E   take a photo of the %s"
 msgstr "E   给%s拍张照"
 
-#: systems/events.gd:904
+#: systems/events.gd:902
 msgid "%s, %d m away"
 msgstr "%s，%d 米外"
 
-#: systems/events.gd:907
+#: systems/events.gd:905
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "%s走开了。它会在某个绿色的地方再出现。"
 
-#: systems/events.gd:937
+#: systems/events.gd:935
 msgid "Snap! The %s is in your Collection. %s"
 msgstr "咔嚓！%s已加入你的收藏。%s"
 
-#: systems/events.gd:937
+#: systems/events.gd:935
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "咔嚓！又一张漂亮的%s照片。%s"
 
-#: systems/events.gd:988
+#: systems/events.gd:986
 msgid "Signal %d%%"
 msgstr "信号 %d%%"
 
-#: systems/events.gd:992
+#: systems/events.gd:990
 msgid "That was the signal: a stash with a rare part inside. %s"
 msgstr "原来是这个信号：一个藏着稀有零件的储藏点。%s"
 
-#: systems/events.gd:994
+#: systems/events.gd:992
 msgid "The signal faded. The part is still down there; the detector will find it."
 msgstr "信号消失了。零件还在下面；探测器会找到它的。"
 
@@ -16889,6 +16885,9 @@ msgstr "资金耗尽时，那座龙门吊把采矿船队拆成了废铁。方舟
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了，{name}。我们把它平了。"
+
+#~ msgid "STREAK x%d  +%d%%"
+#~ msgstr "连击 x%d  +%d%%"
 
 #~ msgid "Dig them up, or find them in trash."
 #~ msgstr "挖出来，或者在垃圾里找到。"

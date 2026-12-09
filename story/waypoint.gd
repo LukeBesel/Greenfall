@@ -11,7 +11,17 @@ extends Node3D
 ## glowing ring with a pulse running out from it, all oriented to the local up (OrbitUp), so it
 ## stands straight on the round planet; the trail follows the globe's ground.
 
-const COLOR := Color(0.74, 0.48, 1.0)
+## [fx] docs/ART_DIRECTION.md section 4 and 8: the ONE guide is amber (your next step), thin and
+## soft, and fades as Lumi comes near; rings are painted light. It was violet arrows under a white
+## additive shaft 70 m tall with a white-hot core (near invisible on a bright sky by day, a hard
+## cone across the town at night) and a glowing ring with a pulse running out of it. Now the beam,
+## ring and arrows are one amber, drawn over the scene (blend_mix) so they read by day and night:
+## a slim shaft with no core that thins out upward and fades within BEAM_FADE_FAR_M of Lumi, and a
+## thin flat ring with a faint slow pulse.
+const COLOR := FxPalette.GUIDE  # one constant for beam, ring and arrows (art/fx_palette.gd)
+const BEAM_FADE_NEAR_M: float = 8.0
+const BEAM_FADE_FAR_M: float = 30.0
+const BEAM_NEAR_ALPHA: float = 0.15
 ## [art1] Owner 26 Nov ("fix frequency and stuff of those indicators"): the trail was seven solid
 ## 1.1 m arrowheads 2.2 m apart, flowing at 1.4 m/s under a 0.35 Hz flicker, with a ring pulse every
 ## 1.8 s: busy, and toy-like on the ground. Now four slim chevrons 3.2 m apart that drift at 0.8 m/s,
@@ -32,8 +42,8 @@ const TRAIL_CLIMB_M: float = 1.6
 const TRAIL_PITCH_DEG: float = 35.0
 const NEAR_M: float = 3.0
 ## [v1guide] The sky beam: tall enough to read from across the yard and over junk heaps.
-const BEAM_H: float = 70.0
-const BEAM_W: float = 1.6
+const BEAM_H: float = 28.0  # [fx] over the roofs' eaves, not into the sky (70)
+const BEAM_W: float = 0.9   # [fx] the soft falloff takes most of it (1.6 with a hard core)
 const RING_R: float = 2.4
 ## [onboard2] Off-screen target: a small arrow on the screen edge, inside this thin band (px) that
 ## the HUD keeps free (no text, nothing else lives there).
@@ -42,7 +52,7 @@ const EDGE_INSET: float = 14.0
 const SHADER_CODE: String = """
 shader_type spatial;
 render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
-uniform vec4 tint : source_color = vec4(0.74, 0.48, 1.0, 1.0);
+uniform vec4 tint : source_color = vec4(1.0, 0.7, 0.26, 1.0);
 uniform float alpha = 1.0;
 uniform float energy = 1.8;
 uniform bool beam = false;
@@ -54,16 +64,13 @@ void fragment() {
 	if (beam) {
 		float across = 1.0 - abs(UV.x - 0.5) * 2.0;
 		float up = 1.0 - UV.y;  // 0 at the top, 1 at the foot
-		float soft = pow(across, 2.2) * (0.25 + 0.75 * pow(up, 1.6));
-		float core = pow(across, 14.0) * (0.35 + 0.65 * up);
-		a = soft * 0.6 + core * 0.9;
-		col = mix(col, vec3(1.0, 0.92, 1.0) * energy, core * 0.6);
+		// a soft shaft with a denser middle, strongest at the foot: it must read on a bright sky
+		a = (pow(across, 2.0) * 0.5 + pow(across, 7.0) * 0.5) * (0.25 + 0.75 * pow(up, 0.9)) * 0.9;
 	} else if (disc) {
 		float r = length(UV - vec2(0.5)) * 2.0;  // 0 centre, 1 edge
-		float band = exp(-pow((r - 0.78) / 0.05, 2.0));
-		float inner = smoothstep(0.78, 0.0, r) * 0.12;
-		float wave = exp(-pow((r - pulse) / 0.04, 2.0)) * (1.0 - pulse) * 0.9;
-		a = band + inner + wave * step(r, 1.0);
+		float band = exp(-pow((r - 0.78) / 0.028, 2.0)) * 0.8;
+		float wave = exp(-pow((r - pulse) / 0.03, 2.0)) * (1.0 - pulse) * 0.3;
+		a = band + wave * step(r, 0.78);
 	} else {
 		a = COLOR.a;
 	}
@@ -270,7 +277,8 @@ func _ready() -> void:
 	_mat_trail.shader = _shader_mix
 	_mat_trail.set_shader_parameter("energy", 1.0)
 	_mat_beam = ShaderMaterial.new()
-	_mat_beam.shader = _shader
+	_mat_beam.shader = _shader_mix  # [fx] drawn over the scene: an additive shaft vanished on a bright sky
+	_mat_beam.set_shader_parameter("energy", 1.0)
 	_mat_beam.set_shader_parameter("beam", true)
 	_beam = MeshInstance3D.new()
 	var q := QuadMesh.new()
@@ -283,9 +291,9 @@ func _ready() -> void:
 	add_child(_beam)
 	# [v1guide] A wide flat ring on the ground (a disc drawn as a glowing band + an outward pulse).
 	_mat_disc = ShaderMaterial.new()
-	_mat_disc.shader = _shader
+	_mat_disc.shader = _shader_mix  # [fx] a painted ring, not a glow
 	_mat_disc.set_shader_parameter("disc", true)
-	_mat_disc.set_shader_parameter("energy", 2.2)
+	_mat_disc.set_shader_parameter("energy", 1.0)
 	_ring = MeshInstance3D.new()
 	var pm := PlaneMesh.new()
 	pm.size = Vector2(RING_R * 2.0 / 0.78, RING_R * 2.0 / 0.78)
@@ -303,6 +311,8 @@ func _ready() -> void:
 	_trail.material_override = _mat_trail  # [qafix]
 	_trail.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(_trail)
+	for m: ShaderMaterial in [_mat, _mat_trail, _mat_beam, _mat_disc]:
+		m.set_shader_parameter("tint", COLOR)  # [fx] one colour for the whole guide
 	visible = false
 	_arrow_layer = CanvasLayer.new()
 	_arrow_layer.layer = 1
@@ -372,7 +382,8 @@ func _process(delta: float) -> void:
 	_ring.scale = Vector3.ONE * (1.0 + 0.5 * swell)
 	pulse = lerpf(pulse, 1.0, swell)
 	_mat.set_shader_parameter("alpha", _alpha * pulse)
-	_mat_beam.set_shader_parameter("alpha", _alpha * pulse)
+	var lumi_m: float = OrbitUp.ground_dist(p.global_position, _pos)
+	_mat_beam.set_shader_parameter("alpha", _alpha * pulse * lerpf(BEAM_NEAR_ALPHA, 1.0, smoothstep(BEAM_FADE_NEAR_M, BEAM_FADE_FAR_M, lumi_m)))
 	_mat_disc.set_shader_parameter("alpha", _alpha)
 	_mat_disc.set_shader_parameter("pulse", 0.4 if Settings.reduced_motion else fmod(_t * RING_PULSE_HZ, 1.0))
 	_mat_trail.set_shader_parameter("alpha", _alpha * pulse)  # [qafix]
