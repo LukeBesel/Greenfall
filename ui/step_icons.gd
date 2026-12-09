@@ -98,9 +98,9 @@ static func draw(ci: CanvasItem, kind: String, c: Vector2, r: float, col: Color,
 ## A picture as a Control: a soft tile with the line drawing in it.
 class Picture extends Control:
 	var kind: String = "star"
-	var col: Color = Color(1.0, 0.702, 0.259)
+	var col: Color = Color(0.55, 0.9, 1.0)
 
-	func _init(p_kind: String = "star", px: float = 56.0, p_col: Color = Color(1.0, 0.702, 0.259)) -> void:
+	func _init(p_kind: String = "star", px: float = 56.0, p_col: Color = Color(0.55, 0.9, 1.0)) -> void:
 		kind = p_kind
 		col = p_col
 		custom_minimum_size = Vector2(px, px)

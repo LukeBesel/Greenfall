@@ -91,5 +91,5 @@ func _finish(at: Vector3) -> void:
 	set_process(false)
 	if at != Vector3.ZERO:
 		Audio.play("chime", 1.0, -6.0)
-		MachineReveal.reveal(world, tr(str(YardBuilds.def("shuttle").get("name", "Rocket"))), at)
+		MachineReveal.reveal(world, tr(str(YardBuilds.def("shuttle").get("name", "Shuttle"))), at)
 	queue_free()

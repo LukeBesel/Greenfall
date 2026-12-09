@@ -90,7 +90,7 @@ func _small_texts() -> Array:
 		for k: String in ["why", "hint"]:
 			if d.has(k):
 				out.append(["objective %s %s" % [d["id"], k], str(d[k])])
-	out.append(["hint", "Too heavy. Buy Lift Strength at the workbench."])
+	out.append(["hint", "Too heavy. Upgrade Lift at the bench."])
 	return out
 
 

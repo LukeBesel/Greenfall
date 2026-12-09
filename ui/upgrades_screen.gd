@@ -12,7 +12,7 @@ signal closed
 const TABS: Array[Dictionary] = [
 	{"id": "patch", "name": "Upgrades"},  # [ui3] [ui6] everything with levels or tiers: Lumi, Base, Machines, Glim, Rocket
 	{"id": "build", "name": "Build"},  # [ui3] [ui6] one-time buildings (HubBuilds): Yard, Machines, Story
-	{"id": "bots", "name": "Robots"},
+	{"id": "bots", "name": "Bots"},
 	{"id": "research", "name": "Research"},
 	{"id": "contracts", "name": "Requests"},  # [money] contracts + world events (onboard gate)
 ]  # [ui6] the Locker is a yard build now (systems/camp/locker_cabinet.gd), not a tab

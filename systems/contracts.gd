@@ -471,7 +471,7 @@ func _grant_step(t: Dictionary) -> void:
 			var id: String = str(t.get("id", ""))
 			if not (id in owned()):
 				owned().append(id)
-			EventBus.toast.emit(tr("Requests reward: %s. Paint your robots with it in the Locker.") % track_name(t), "story")  # [ui2]
+			EventBus.toast.emit(tr("Requests reward: %s. Paint your fleet with it in the Locker.") % track_name(t), "story")  # [ui2]
 		"builder":
 			RobotBuilder.add_part(str(t.get("id", "")))
 			EventBus.toast.emit(tr("Requests reward: %s. Fit it in the Locker.") % track_name(t), "story")  # [ui2]

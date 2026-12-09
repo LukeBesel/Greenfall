@@ -103,7 +103,7 @@ func _reveal(hid: int, fresh: bool) -> void:
 	_visible[hid] = node
 	if fresh:
 		Vfx.burst("sparkle", pos + OrbitUp.up(pos) * 0.4, Color(0.5, 0.85, 1.0))
-		EventBus.toast.emit(tr("A memory shard lay under the trash."), "story")
+		EventBus.toast.emit(tr("Something surfaced in the cleared ground. A memory shard."), "story")
 
 
 ## [onboard] Where the next unread shard is, for the purple waypoint: a surfaced one (read it), else

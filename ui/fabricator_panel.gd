@@ -17,7 +17,7 @@ func _ready() -> void:
 	add_child(BenchKit.caps(tr("Bot Fabricator")))
 	_status = BenchKit.body("", UITheme.CREAM)
 	add_child(_status)
-	add_child(BenchKit.body(tr("Mix: how many of each it builds in turn. New robots go to the base that needs them most."), UITheme.MUTED, BenchKit.SMALL_SIZE))
+	add_child(BenchKit.body(tr("Mix: how many of each it builds in turn. New robots go to the hub that needs them most."), UITheme.MUTED, BenchKit.SMALL_SIZE))
 	_rows = VBoxContainer.new()
 	_rows.add_theme_constant_override("separation", 6)
 	add_child(_rows)

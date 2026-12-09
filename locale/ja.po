@@ -21,8 +21,8 @@ msgid "Needs Lift %d"
 msgstr "リフト力 %d が必要"
 
 #: autoload/Economy.gd:72
-msgid "Every %s you have."
-msgstr "持っているすべての%s。"
+msgid "Every %s in the fleet."
+msgstr "フリートの全%s。"
 
 #: autoload/Economy.gd:128
 msgid "Base (Mk I, before tier and part rarity)"
@@ -68,9 +68,9 @@ msgstr "左へ移動"
 msgid "Move right"
 msgstr "右へ移動"
 
-#: autoload/Settings.gd:17 data/goals.json:goals[scoop_15].short
-msgid "Pick up trash"
-msgstr "ゴミを拾う"
+#: autoload/Settings.gd:17
+msgid "Scoop junk"
+msgstr "ガラクタをすくう"
 
 #: autoload/Settings.gd:17
 msgid "Make a bale"
@@ -104,9 +104,9 @@ msgstr "アップグレード"
 msgid "Command view"
 msgstr "指揮ビュー"
 
-#: autoload/Settings.gd:19 ui/globe_view.gd:197
-msgid "Map"
-msgstr "マップ"
+#: autoload/Settings.gd:19
+msgid "Globe map"
+msgstr "地球儀マップ"
 
 #: autoload/Settings.gd:20
 msgid "Lens view"
@@ -265,24 +265,24 @@ msgid "hold %s"
 msgstr "%s 長押し"
 
 #: autoload/Story.gd:27
-msgid "Hex clean. Green can grow here now."
-msgstr "ヘックスがきれいになった。ここに緑が育つよ。"
+msgid "Hex clean! Green can grow here now."
+msgstr "ヘックスがきれいになった！ここに緑が育つよ。"
 
 #: automation/hub.gd:86
 msgid "Locked. Upgrade your base to level %d to build the launch pad."
 msgstr "ロック中。発射台を建てるには基地をレベル%dに上げよう。"
 
 #: automation/hub.gd:87
-msgid "No rocket yet. You can build one when WREN finds a place to fly to."
-msgstr "ロケットはまだない。WREN が行き先を見つけたら、作れるよ。"
+msgid "No shuttle yet. Build it at the workbench when WREN finds a place to fly to."
+msgstr "シャトルはまだない。WREN が行き先を見つけたら、作業台で建てよう。"
 
 #: automation/hub.gd:170
 msgid "Base upgraded: %s."
 msgstr "基地をアップグレード：%s。"
 
 #: automation/hub.gd:201
-msgid "Air Scrubber built. The sky clears faster now."
-msgstr "空気清浄機ができた。空が早くきれいになる。"
+msgid "Air Scrubber online. The fans spin up with a long, dusty sigh."
+msgstr "空気清浄機が稼働。ファンが長い、ほこりっぽいため息とともに回りだした。"
 
 #: automation/outpost.gd:504
 msgid "SCALE"
@@ -313,8 +313,8 @@ msgid "Already repaired."
 msgstr "修理済みです。"
 
 #: automation/outposts.gd:375
-msgid "Clear the trash around it first (%d%% of %d%%)."
-msgstr "まず周りのゴミを片づけよう（%d%% / %d%%）。"
+msgid "Clear the junk around it first (%d%% of %d%%)."
+msgstr "まず周りのガラクタを片づけよう（%d%% / %d%%）。"
 
 #: automation/outposts.gd:377 automation/outposts.gd:392 automation/stations.gd:131
 #: systems/camp/hub_builds.gd:73 ui/refuse.gd:12
@@ -460,7 +460,7 @@ msgid "Every %dth bale to the recycler"
 msgstr "ベール%d個に1個をリサイクラーへ"
 
 #: automation/telescope.gd:110
-msgid "Requires base level %d or research: %s."
+msgid "Requires hub level %d or research: %s."
 msgstr "基地レベル %d または研究「%s」が必要。"
 
 #: automation/telescope.gd:112 automation/trash_bin.gd:87 robots/fabricator/bot_fabricator.gd:96
@@ -531,24 +531,24 @@ msgid "New sighting: %s. It's in the Codex now."
 msgstr "新しく発見：%s。図鑑に追加されたよ。"
 
 #: fauna/fauna.gd:2329
-msgid "Photo taken: %s. It's in your Collection."
-msgstr "写真を撮った：%s。コレクションに入ったよ。"
+msgid "Snap! A %s for your Collection."
+msgstr "パシャ！%s の写真をコレクションに追加。"
 
 #: planet/cd_finds.gd:366
-msgid "A scratched CD lay under the trash."
-msgstr "ゴミの下に、傷のついたCDがあった。"
+msgid "A scratched CD turned up in the rubble."
+msgstr "がれきの中から傷だらけのCDが出てきた。"
 
 #: planet/cd_finds.gd:366
-msgid "An old CD lay under the trash."
-msgstr "ゴミの下に、古いCDがあった。"
+msgid "Something shiny turned up in the cleared rubble. An old CD!"
+msgstr "片付けたがれきの中で何かが光った。古いCDだ！"
 
 #: planet/cd_finds.gd:439
 msgid "Your CD case is full."
 msgstr "CDケースがいっぱいだ。"
 
 #: planet/far_junk.gd:198
-msgid "The trash is too deep out here. Clean around your base first."
-msgstr "このあたりはゴミが深すぎる。まず基地の周りをきれいにしよう。"
+msgid "Past the survey line the junk runs too deep to start on. One district at a time: clean this one, then the rockets take us to the next."
+msgstr "測量線の向こうはガラクタが深すぎて手がつけられない。地区は1つずつ：ここを片づけたら、ロケットで次へ行こう。"
 
 #: planet/frontiers.gd:112
 msgid "%s Research %s"
@@ -652,8 +652,8 @@ msgid "Press  {open_globe}  to see how much of the planet is clean"
 msgstr "{open_globe}  を押すと、星がどれだけきれいか見られるよ"
 
 #: planet/orbit/orbit_crews.gd:221
-msgid "Your robot cleaned a hex: %d / %d"
-msgstr "ロボットがヘックスを1つきれいにした：%d / %d"
+msgid "Your robot cleaned a hex! It counts: %d / %d"
+msgstr "ロボットがヘックスを1つきれいにしたよ！これも数に入る：%d / %d"
 
 #: planet/sites/far_yard.gd:98 data/workbench.json:tiers[0].name
 msgid "Workbench"
@@ -953,8 +953,8 @@ msgid "BURIED PART  ·  SIGNAL %d%%"
 msgstr "埋もれたパーツ  ·  シグナル %d%%"
 
 #: player/patch.gd:358
-msgid "Lumi is back in the yard."
-msgstr "Lumi は庭に戻った。"
+msgid "Lumi rattles back up into the yard. That was odd."
+msgstr "Lumi はガタガタと庭に戻ってきた。いまのは何だったんだろう。"
 
 #: player/patch.gd:426
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
@@ -997,8 +997,8 @@ msgid "Seeds need soil, not road or the pad."
 msgstr "種は土に植えよう。道路や台の上はだめ。"
 
 #: player/patch.gd:808
-msgid "Your chest is empty. Pick up some trash first."
-msgstr "胸が空っぽ。まずゴミを拾おう。"
+msgid "Your chest is empty. Scoop some trash first."
+msgstr "チェストが空っぽ。まずゴミを集めよう。"
 
 #: player/patch.gd:848
 msgid "PERFECT BALE  %s"
@@ -1016,9 +1016,13 @@ msgstr "ピュア  %s"
 msgid "  (streak +%d%%)"
 msgstr "  （連続 +%d%%）"
 
-#: player/patch.gd:911 player/patch.gd:942
-msgid "Found: %s"
-msgstr "見つけた：%s"
+#: player/patch.gd:911
+msgid "Salvaged: %s"
+msgstr "回収：%s"
+
+#: player/patch.gd:942
+msgid "Recovered: %s"
+msgstr "発見：%s"
 
 #: player/patch_model.gd:21 data/designs.json:designs[aurora].name data/radio.json:songs[rime_aurora].name
 msgid "Aurora"
@@ -1148,27 +1152,27 @@ msgstr "ロック中 · 研究 %s"
 msgid "Crew full (%d/%d): upgrade the base"
 msgstr "クルーが満員（%d/%d）：基地をアップグレードしよう"
 
-#: robots/fleet.gd:155 robots/fleet.gd:231 ui/bench_bots.gd:55
+#: robots/fleet.gd:155 robots/fleet.gd:231
 msgid "Not enough parts"
 msgstr "パーツが足りません"
 
 #: robots/fleet.gd:157 robots/fleet.gd:233 robots/water_net.gd:149
 #: systems/research.gd:252 systems/robot_builder.gd:350 systems/robot_builder.gd:402
-#: ui/bench_bots.gd:55 ui/globe_view.gd:606
+#: ui/globe_view.gd:606
 msgid "Not enough cubes"
 msgstr "キューブが足りない"
 
 #: robots/fleet.gd:195
-msgid "%s %s is built. It starts cleaning.%s"
-msgstr "%s %s ができた。そうじを始める。%s"
+msgid "%s %s assembled. It looks around, then gets to work.%s"
+msgstr "%s %s 組み立て完了。きょろきょろしてから、仕事に取りかかった。%s"
 
 #: robots/fleet.gd:195
 msgid " Seems %s."
 msgstr " %sみたい。"
 
 #: robots/fleet.gd:252
-msgid "Every %s is now %s."
-msgstr "%s はみんな %s になった。"
+msgid "%s fleet upgraded to %s."
+msgstr "%s フリートを %s にアップグレード。"
 
 #: robots/robot.gd:247
 msgid "parked at base"
@@ -1324,8 +1328,8 @@ msgid "Not yet."
 msgstr "まだだめ。"
 
 #: robots/fabricator/bot_fabricator.gd:410
-msgid "Robots %d / %d"
-msgstr "ロボット %d / %d"
+msgid "Fleet %d / %d"
+msgstr "フリート %d / %d"
 
 #: robots/fabricator/bot_fabricator.gd:412
 msgid "Building a %s, %d%%"
@@ -1384,7 +1388,7 @@ msgid "%d robot"
 msgid_plural "%d robots"
 msgstr[0] "ロボット%d台"
 
-#: robots/sphere/command_overlay.gd:127 ui/bench_bots.gd:127
+#: robots/sphere/command_overlay.gd:127
 msgid "About %d hexes an hour"
 msgstr "1時間に約%dヘックス"
 
@@ -1429,8 +1433,8 @@ msgid "OTHER BASES"
 msgstr "ほかの基地"
 
 #: robots/sphere/command_overlay.gd:207
-msgid "Your robots will work here first."
-msgstr "ロボットはまずここで働くよ。"
+msgid "Good! Your robots will work here first."
+msgstr "いいね！ロボットはまずここで働くよ。"
 
 #: robots/sphere/command_overlay.gd:208
 msgid "Hold A: paint   Hold X: erase   %s: back"
@@ -1461,8 +1465,8 @@ msgid "Watering the plants."
 msgstr "植物に水をやっている。"
 
 #: robots/sphere/crew_talk.gd:21
-msgid "Taking trash off the lake."
-msgstr "湖のゴミを取っている。"
+msgid "Skimming junk off the lake."
+msgstr "湖のゴミをすくっている。"
 
 #: robots/sphere/crew_talk.gd:23
 msgid "No dirty ground left around this base."
@@ -1493,7 +1497,7 @@ msgid "No water nearby to fill my tank."
 msgstr "タンクに入れる水が近くにない。"
 
 #: robots/sphere/crew_talk.gd:30
-msgid "No trash on the lakes here."
+msgid "No junk on the lakes here."
 msgstr "このあたりの湖にゴミはない。"
 
 #: robots/sphere/crew_talk.gd:31
@@ -1505,8 +1509,8 @@ msgid "Bales are piling up. One more Haul Bug would help."
 msgstr "ベールがたまっている。Haul Bug がもう1台いると助かる。"
 
 #: robots/sphere/crew_talk.gd:87
-msgid "Just built. Looking around."
-msgstr "できたばかり。まわりを見ている。"
+msgid "Hello! Looking around."
+msgstr "こんにちは！まわりを見ているよ。"
 
 #: robots/sphere/crew_talk.gd:91
 msgid "On my way to work."
@@ -1521,7 +1525,7 @@ msgid "Carrying bales home."
 msgstr "ベールを持ち帰っている。"
 
 #: robots/sphere/crew_talk.gd:101
-msgid "Tipping trash into the baler."
+msgid "Tipping junk into the baler."
 msgstr "ゴミをベーラーに入れている。"
 
 #: robots/sphere/crew_talk.gd:103
@@ -1569,8 +1573,8 @@ msgid_plural "Your robots here cleaned %d hexes and earned %s cubes."
 msgstr[0] "ここのロボットが%dヘックスを片づけ、キューブを%s個かせいだ。"
 
 #: robots/sphere/sphere_fleet.gd:68
-msgid "%s %s is built. It starts cleaning."
-msgstr "%s %s ができた。そうじを始める。"
+msgid "%s %s assembled. It looks around, then gets to work."
+msgstr "%s %s 組み立て完了。きょろきょろしてから、仕事に取りかかった。"
 
 #: scenes/slice.gd:133 ui/rockets_panel.gd:60
 msgid "Walk to the rocket on the launch pad and press [%s] to choose where to fly."
@@ -1872,8 +1876,8 @@ msgstr ""
 "戻ります"
 
 #: story/eggs.gd:445
-msgid "Something metal lay under the trash."
-msgstr "ゴミの下に、何か金属のものがあった。"
+msgid "Something metal surfaced in the cleared ground."
+msgstr "片づいた地面から何か金属のものが出てきた。"
 
 #: story/eggs.gd:660 story/eggs.gd:722
 msgid "Gnome %d / %d"
@@ -1944,16 +1948,16 @@ msgid "The duck squeaks a secret: \"%s\" unlocks the %s design."
 msgstr "アヒルがキュッと秘密をささやく：「%s」で %s デザインが解放される。"
 
 #: story/eggs.gd:945
-msgid "The duck has taught you everything it knows."
-msgstr "アヒルは知っていることをぜんぶ教えてくれた。"
+msgid "The duck has taught you everything it knows. Quack."
+msgstr "アヒルは知っていることを全部教えてくれた。グワッ。"
 
 #: story/eggs.gd:1176
 msgid "Curiosity found: %s  (%d / %d)   %s"
 msgstr "珍品発見：%s（%d / %d）   %s"
 
 #: story/eggs.gd:1187
-msgid "Every curiosity on the list is found."
-msgstr "リストの珍品をぜんぶ見つけた。"
+msgid "Every curiosity on the list, found. Lumi's collection compartment is very full of memories."
+msgstr "リストの珍品をぜんぶ見つけた。Lumi のコレクション室は思い出でいっぱい。"
 
 #: story/first_seed.gd:16
 msgid "Wait. Hold it up to the light."
@@ -2085,28 +2089,28 @@ msgid "Goal complete  ·  %s"
 msgstr "目標達成  ·  %s"
 
 #: story/objectives.gd:1394
-msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
-msgstr "ベーラーを取り付けた。胸をいっぱいにして、[%s] を押してベールを作ろう。"
+msgid "Baler in! Fill your chest, then press [%s] for a bale."
+msgstr "ベーラー設置！チェストを満たして [%s] でベールを作ろう。"
 
 #: story/objectives.gd:1431 story/objectives.gd:1706 tools/walk_opening.gd:1031
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "胸がいっぱい。[%s] を押してベールを作ろう。"
 
 #: story/objectives.gd:1464
-msgid "A robot part is buried nearby. Follow the BURIED PART reading. It beeps when you stand on it."
-msgstr "近くにロボットのパーツが埋まっている。「埋もれたパーツ」の表示を追おう。真上に立つとピッと鳴るよ。"
+msgid "Your detector's found a robot part buried nearby. Follow the BURIED PART reading; it beeps once you're right on top of it."
+msgstr "探知機が近くに埋まったロボットのパーツを見つけたよ。「埋もれたパーツ」の表示を追って。真上に来るとピッと鳴るよ。"
 
 #: story/objectives.gd:1466
-msgid "A robot part is buried nearby. Walk toward it. When it beeps, dig."
-msgstr "近くにロボットのパーツが埋まっている。そっちへ歩こう。ピッと鳴ったら掘ろう。"
+msgid "A part is buried nearby! Walk toward it until it beeps, then dig it up."
+msgstr "近くにパーツが埋まっている！ピッと鳴るまで近づいて、掘り出そう。"
 
 #: story/objectives.gd:1707
 msgid "Your chest is full. Bring it to the bin."
 msgstr "胸がいっぱい。ゴミ箱へ運ぼう。"
 
 #: story/objectives.gd:1725 story/objectives.gd:1749
-msgid "Too heavy. Buy Lift Strength at the workbench."
-msgstr "重すぎる。作業台でリフト力を買おう。"
+msgid "Too heavy. Upgrade Lift at the bench."
+msgstr "重すぎる。作業台でリフト力をアップグレードしよう。"
 
 #: story/objectives.gd:1736
 msgid "Your chest is full. Follow the beam to this base's bin."
@@ -2128,7 +2132,7 @@ msgstr "ベールをおうちへ運ぼう。はかりは高い煙の下だよ。
 msgid "Carry your bale to the scale by the bin."
 msgstr "ベールをゴミ箱のそばのはかりへ運ぼう。"
 
-#: story/objectives.gd:1755
+#: story/objectives.gd:1755 ui/list_detail.gd:839
 msgid "Dig up parts and salvage junk to get them."
 msgstr "パーツを掘り出したり、ガラクタを分解したりすると手に入るよ。"
 
@@ -2149,8 +2153,8 @@ msgid "Wake base %d of %d"
 msgstr "基地%d/%dを目覚めさせよう"
 
 #: story/shards.gd:106
-msgid "A memory shard lay under the trash."
-msgstr "ゴミの下に、メモリーの破片があった。"
+msgid "Something surfaced in the cleared ground. A memory shard."
+msgstr "片づいた地面から何かが出てきた。メモリーの破片だ。"
 
 #: story/signal_tower.gd:110
 msgid "%s   rebuild the signal tower  ·  %s"
@@ -2165,12 +2169,12 @@ msgid "The tower needs %s."
 msgstr "塔には %s が必要。"
 
 #: story/signal_tower.gd:135
-msgid "Signal %d%%. WREN can reach you."
-msgstr "信号 %d%%。WREN の声が届く。"
+msgid "Relay signal %d%%. WREN can reach you."
+msgstr "中継信号 %d%%。WRENの声が届く。"
 
 #: story/signal_tower.gd:135
-msgid "Signal %d%%. WREN is clearer now."
-msgstr "信号 %d%%。WREN の声がはっきりしてきた。"
+msgid "Relay signal %d%%. WREN comes through clearer."
+msgstr "中継信号 %d%%。WRENの声がはっきりしてきた。"
 
 #: story/story_pause.gd:30
 msgid "Paused"
@@ -2213,7 +2217,7 @@ msgid "New CD: %s. Press %s to play it any time."
 msgstr "新しいCD：%s。%s でいつでも聞けるよ。"
 
 #: story/tutorial.gd:10
-msgid "Fix the Settlers' old workbench: press  {interact}"
+msgid "Fix the Settlers' old bench: press  {interact}"
 msgstr "入植者の古い作業台を直す：  {interact}  を押す"
 
 #: story/tutorial.gd:11
@@ -2221,8 +2225,8 @@ msgid "Pick up trash: hold  {scoop}"
 msgstr "ゴミを拾う：  {scoop}  を長押し"
 
 #: story/tutorial.gd:12
-msgid "Empty your chest into the trash bin"
-msgstr "胸のゴミをゴミ箱に空ける"
+msgid "Bring your chest to the trash bin"
+msgstr "胸のゴミをゴミ箱へ運ぶ"
 
 #: story/tutorial.gd:13 data/goals.json:goals[upgrade_1].text
 msgid "Buy an upgrade at the bench"
@@ -2333,8 +2337,8 @@ msgid "Seed Ark wave %d  ·  %d / %d blooms planet-wide"
 msgstr "シードアーク 第%d波  ·  星全体で %d / %d の花"
 
 #: systems/bloom.gd:231
-msgid "Wilderness: %s."
-msgstr "荒野：%s。"
+msgid "Wilderness: %s. New ground, new junk, new colours under it."
+msgstr "荒野：%s。新しい土地、新しいガラクタ、その下に新しい色。"
 
 #: systems/bloom.gd:278
 msgid "Seed Ark wave %d planted across Verdance. The Cradle drops a gift. Next wave: %d blooms."
@@ -2345,8 +2349,8 @@ msgid "Verdance Bloom: %s. %s"
 msgstr "Verdance ブルーム：%s。%s"
 
 #: systems/codex.gd:57
-msgid "Somewhere under the trash."
-msgstr "ゴミの下のどこか。"
+msgid "Somewhere under the junk."
+msgstr "ガラクタの下のどこか。"
 
 #: systems/codex.gd:80
 msgid "Found on the planet it belongs to."
@@ -2461,8 +2465,8 @@ msgid "Request done: %s."
 msgstr "依頼完了：%s。"
 
 #: systems/contracts.gd:474
-msgid "Requests reward: %s. Paint your robots with it in the Locker."
-msgstr "依頼の報酬：%s。ロッカーでロボットに塗ろう。"
+msgid "Requests reward: %s. Paint your fleet with it in the Locker."
+msgstr "依頼の報酬：%s。ロッカーで艦隊を塗装できます。"
 
 #: systems/contracts.gd:477
 msgid "Requests reward: %s. Fit it in the Locker."
@@ -2542,8 +2546,8 @@ msgid "Default"
 msgstr "デフォルト"
 
 #: systems/designs.gd:137
-msgid "Most robots: %s"
-msgstr "ロボット最多：%s"
+msgid "Best fleet: %s"
+msgstr "最高のフリート：%s"
 
 #: systems/designs.gd:156
 msgid "New look unlocked: %s. Try it on at the Locker."
@@ -2676,8 +2680,8 @@ msgid "The signal faded. The part is still down there; the detector will find it
 msgstr "シグナルが消えた。パーツはまだ下にある。探知機が見つけてくれる。"
 
 #: systems/homeward.gd:203
-msgid "Wake %d old bases on %s to level %d (%d so far)"
-msgstr "古い基地を%dか所(%s)、レベル%dまで目覚めさせよう(現在%dか所)"
+msgid "Wake %d old stations on %s to level %d (%d so far)"
+msgstr "古いステーションを%dか所(%s)、レベル%dまで目覚めさせよう(現在%dか所)"
 
 #: systems/homeward.gd:205
 msgid "Restore %s to %d%% (%d%%) or get a base to level %d"
@@ -2977,8 +2981,8 @@ msgid "scoop width"
 msgstr "スコップの幅"
 
 #: systems/research.gd:455
-msgid "chest size"
-msgstr "胸の容量"
+msgid "compartment size"
+msgstr "コンテナ容量"
 
 #: systems/research.gd:456
 msgid "bale value"
@@ -3105,8 +3109,8 @@ msgid "%s spotted something green and lucky: a Lucky Clover!"
 msgstr "%s が緑で縁起のいいものを見つけた：幸運のクローバー！"
 
 #: systems/robot_builder.gd:572
-msgid "%s found a Settler Fragment in the trash: +%d parts."
-msgstr "%s がゴミの中で入植者の欠片を見つけた：+%d パーツ。"
+msgid "%s spotted a Settler Fragment glinting in the junk: +%d parts."
+msgstr "%s がガラクタの中で光る入植者の欠片を見つけた：+%d パーツ。"
 
 #: systems/robot_builder.gd:579
 msgid "%s spotted a %s: %s."
@@ -3155,8 +3159,8 @@ msgid "by %s, from %s"
 msgstr "%s（%s出身）"
 
 #: systems/tunes.gd:637
-msgid "You found a CD: %s. Press %s to play it any time."
-msgstr "CDを見つけた：%s。%s でいつでも聞けるよ。"
+msgid "You found a CD: %s! Press %s to play it any time."
+msgstr "CDを見つけた：%s！%s でいつでも聞けるよ。"
 
 #: systems/tunes.gd:639
 msgid "Glim is your radio."
@@ -3187,8 +3191,8 @@ msgid "Trash bin, level %d of %d"
 msgstr "ゴミ箱 レベル%d / %d"
 
 #: systems/camp/hub_builds.gd:148
-msgid "WREN reaches you through the signal tower. Each level makes her clearer."
-msgstr "WREN の声は信号塔を通して届く。レベルが上がるほど、はっきり聞こえる。"
+msgid "WREN can only reach you through the relay. Each tier makes her clearer."
+msgstr "WRENは中継塔を通してしか話せない。段階が上がるほど声がはっきりする。"
 
 #: systems/camp/hub_builds.gd:152
 msgid "Tier %d of %d"
@@ -3367,7 +3371,7 @@ msgstr "ホームに戻る"
 msgid "The clock is running. Clean %d hexes."
 msgstr "計測中。ヘックスを %d 個片づけよう。"
 
-#: systems/extras/weekly_run.gd:117 ui/bench_lists.gd:285 ui/photo_mode.gd:382
+#: systems/extras/weekly_run.gd:117 ui/photo_mode.gd:382
 msgid "Time"
 msgstr "時刻"
 
@@ -3412,32 +3416,32 @@ msgid "Glim"
 msgstr "Glim"
 
 #: systems/glim/glim.gd:14
-msgid "Find the small lantern robot in the trash"
-msgstr "ゴミの中の小さなランタンのロボットを見つける"
+msgid "Find the little lantern bot in the junk"
+msgstr "ガラクタの中の小さなランタンボットを見つける"
 
 #: systems/glim/glim_director.gd:248
-msgid "That's Glim. He held on to your pod the whole way down."
-msgstr "あれは Glim。落ちるあいだ、ずっときみのポッドにつかまっていたの。"
+msgid "Glim! He held on to your pod the whole way down, just to stay with you. Welcome back, little light."
+msgstr "Glim！きみと一緒にいたくて、落ちるあいだずっとポッドにつかまっていたんだ。おかえり、小さな光。"
 
 #: systems/glim/glim_director.gd:252
-msgid "Glim is awake. He held on to the pod the whole way down."
-msgstr "Glim が目を覚ました。落ちるあいだ、ずっとポッドにつかまっていたんだ。"
+msgid "Glim blinks awake. He held on to the pod the whole way down, just to stay with Lumi."
+msgstr "Glim がぱちぱち目を覚ました。Lumi と一緒にいたくて、落ちるあいだずっとポッドにつかまっていたんだ。"
 
 #: systems/glim/glim_director.gd:268 systems/glim/glim_director.gd:292
-msgid "Tap %s: Glim shows the trash you missed. Hold %s: his upgrades."
-msgstr "%s をタップ：Glim が取り残したゴミを見せる。%s を長押し：Glim のアップグレード。"
+msgid "Tap %s: Glim scans your hex for junk you missed. Hold %s for his upgrades."
+msgstr "%s をタップ：Glim がヘックスをスキャンして取り残したガラクタを探す。%s 長押しでアップグレード。"
 
 #: systems/glim/glim_director.gd:288
-msgid "A small lantern robot wakes in the trash beside you. This is Glim. He lights the way at night."
-msgstr "すぐそばのゴミの中で、小さなランタンのロボットが目を覚ました。Glim だよ。夜は道を照らしてくれる。"
+msgid "A little lantern bot flickers awake in the junk beside you: Glim! He'll light the way at night."
+msgstr "すぐそばのガラクタの中で、小さなランタンボットがまたたいて目を覚ました：Glim！夜は道を照らしてくれる。"
 
 #: systems/glim/glim_director.gd:290
-msgid "Something in the trash blinks at you. This is Glim, a small lantern robot. He lights the way at night."
-msgstr "ゴミの中で何かがこっちを見てまばたきした。小さなランタンのロボット、Glim だよ。夜は道を照らしてくれる。"
+msgid "Something in the junk blinks back at you: Glim, a little lantern bot! He'll light the way at night."
+msgstr "ガラクタの中から何かがまばたきを返してきた：小さなランタンボットの Glim！夜は道を照らしてくれる。"
 
 #: systems/glim/glim_director.gd:347
-msgid "Nothing left here."
-msgstr "ここにはもう何もない。"
+msgid "All clear here!"
+msgstr "ここはすっかりきれい！"
 
 #: systems/glim/glim_director.gd:349
 msgid "Only big pieces left"
@@ -3452,8 +3456,8 @@ msgstr "Glim はまだスキャン中。少し待ってからもう一度。"
 msgid "Quit"
 msgstr "終了"
 
-#: tools/focus_shot.gd:131 ui/bench_lists.gd:139 ui/glim_bench.gd:59
-#: ui/hub_panel.gd:64 ui/upgrades_panel.gd:144
+#: tools/focus_shot.gd:131 ui/glim_bench.gd:59 ui/hub_panel.gd:64
+#: ui/upgrades_panel.gd:144
 msgid "Upgrade"
 msgstr "アップグレード"
 
@@ -3647,88 +3651,22 @@ msgstr "受け取る（選択 %d）"
 msgid "Milestone"
 msgstr "マイルストーン"
 
-#: ui/bench_bots.gd:15 ui/bench_lists.gd:242 ui/build_panel.gd:101
-#: ui/robot_card.gd:114 ui/robot_card.gd:249 ui/upgrades_screen.gd:14
-#: ui/yard_builds_panel.gd:17
+#: ui/bench_bots.gd:15 ui/build_panel.gd:101 ui/robot_card.gd:114
+#: ui/robot_card.gd:249 ui/upgrades_screen.gd:14 ui/yard_builds_panel.gd:17
 msgid "Build"
 msgstr "建造"
 
 #: ui/bench_bots.gd:15
-msgid "Models"
-msgstr "モデル"
+msgid "Tiers"
+msgstr "ティア"
 
-#: ui/bench_bots.gd:15 ui/bench_bots.gd:78 ui/codex_screen.gd:862
-#: ui/locker_panel.gd:250 ui/upgrades_screen.gd:15 data/codex.json:categories[robots].name
-msgid "Robots"
-msgstr "ロボット"
+#: ui/bench_bots.gd:15
+msgid "Fleet"
+msgstr "艦隊"
 
 #: ui/bench_bots.gd:15
 msgid "Fabricator"
 msgstr "ファブリケーター"
-
-#: ui/bench_bots.gd:56
-msgid "You have"
-msgstr "所持数"
-
-#: ui/bench_bots.gd:56 ui/robot_card.gd:78
-msgid "Working here"
-msgstr "ここで作業中"
-
-#: ui/bench_bots.gd:57 ui/bench_bots.gd:76 ui/robot_card.gd:92
-msgid "Model"
-msgstr "モデル"
-
-#: ui/bench_bots.gd:57 ui/bench_bots.gd:78 ui/bench_lists.gd:54
-#: ui/bench_lists.gd:126 ui/bench_lists.gd:138 ui/bench_lists.gd:160
-#: ui/bench_lists.gd:181 ui/bench_lists.gd:198 ui/bench_lists.gd:241
-#: ui/bench_lists.gd:285 ui/list_detail.gd:774
-msgid "Cost"
-msgstr "コスト"
-
-#: ui/bench_bots.gd:59
-msgid "Tanks"
-msgstr "タンク"
-
-#: ui/bench_bots.gd:65
-msgid "Build a %s"
-msgstr "%sを建造"
-
-#: ui/bench_bots.gd:65
-msgid "Build your first %s"
-msgstr "最初の%sを建造"
-
-#: ui/bench_bots.gd:74
-msgid "Every %s gets the new look and works faster."
-msgstr "すべての%sが新しい見た目になり、仕事が速くなる。"
-
-#: ui/bench_bots.gd:77
-msgid "Work speed"
-msgstr "作業速度"
-
-#: ui/bench_bots.gd:79 ui/robot_card.gd:267 ui/rockets_panel.gd:126
-#: ui/yard_builds_panel.gd:126
-msgid "Upgrade to %s"
-msgstr "%s にアップグレード"
-
-#: ui/bench_bots.gd:83
-msgid "Multibot jobs"
-msgstr "Multibotの仕事"
-
-#: ui/bench_bots.gd:103 ui/fabricator_panel.gd:17
-msgid "Bot Fabricator"
-msgstr "ボットファブリケーター"
-
-#: ui/bench_bots.gd:104 ui/pause_menu.gd:44
-msgid "PAUSED"
-msgstr "ポーズ中"
-
-#: ui/bench_bots.gd:104 ui/list_detail.gd:532 ui/profile_picker.gd:97
-msgid "ACTIVE"
-msgstr "進行中"
-
-#: ui/bench_bots.gd:121
-msgid "%d ROBOTS   ·   ROOM FOR %d AT THIS BASE"
-msgstr "ロボット %d台   ·   この基地は %d台まで"
 
 #: ui/bench_kit.gd:162 ui/upgrade_card.gd:237
 msgid "need %s"
@@ -3744,7 +3682,7 @@ msgid "Machines"
 msgstr "機械"
 
 #: ui/bench_lists.gd:11 ui/globe_view.gd:265 ui/locker_panel.gd:252
-#: ui/upgrades_panel.gd:49 data/camp.json:builds.shuttle.name
+#: ui/upgrades_panel.gd:49
 msgid "Rocket"
 msgstr "ロケット"
 
@@ -3756,39 +3694,6 @@ msgstr "ストーリー"
 msgid "Yard"
 msgstr "庭"
 
-#: ui/bench_lists.gd:53 ui/bench_lists.gd:122 ui/bench_lists.gd:138
-#: ui/bench_lists.gd:160 ui/bench_lists.gd:181 ui/bench_lists.gd:198
-#: ui/hotbar.gd:298 ui/list_detail.gd:771
-msgid "Level"
-msgstr "レベル"
-
-#: ui/bench_lists.gd:53 ui/bench_lists.gd:123 ui/list_detail.gd:772
-msgid "Now"
-msgstr "現在"
-
-#: ui/bench_lists.gd:54 ui/bench_lists.gd:125 ui/list_detail.gd:773
-msgid "Next"
-msgstr "次"
-
-#: ui/bench_lists.gd:56 ui/bench_lists.gd:182
-msgid "Buy level %d"
-msgstr "レベル%dを買う"
-
-#: ui/bench_lists.gd:59 ui/colorblind_palette.gd:24 ui/photo_mode.gd:371
-#: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
-#: ui/settings_panel.gd:754
-msgid "Off"
-msgstr "オフ"
-
-#: ui/bench_lists.gd:60 ui/photo_panel.gd:243 ui/photo_panel.gd:245
-#: ui/photo_panel.gd:283 ui/settings_panel.gd:754
-msgid "On"
-msgstr "オン"
-
-#: ui/bench_lists.gd:123
-msgid "Bales +%d%%"
-msgstr "ベール +%d%%"
-
 #: ui/bench_lists.gd:128 ui/frontier_rockets.gd:40
 msgid "Base level %d"
 msgstr "基地レベル %d"
@@ -3796,70 +3701,6 @@ msgstr "基地レベル %d"
 #: ui/bench_lists.gd:131
 msgid "Build base level %d"
 msgstr "基地レベル%dを建設"
-
-#: ui/bench_lists.gd:160
-msgid "Opens"
-msgstr "解放"
-
-#: ui/bench_lists.gd:161
-msgid "Upgrade the workbench"
-msgstr "作業台をアップグレード"
-
-#: ui/bench_lists.gd:199
-msgid "Upgrade the rocket"
-msgstr "ロケットをアップグレード"
-
-#: ui/bench_lists.gd:205
-msgid "Launch pad"
-msgstr "発射台"
-
-#: ui/bench_lists.gd:206
-msgid "FLY"
-msgstr "飛ぶ"
-
-#: ui/bench_lists.gd:227
-msgid "BOUGHT  %d / %d"
-msgstr "購入済み  %d / %d"
-
-#: ui/bench_lists.gd:252
-msgid "Bale stations"
-msgstr "ベールステーション"
-
-#: ui/bench_lists.gd:260
-msgid "Telescope"
-msgstr "望遠鏡"
-
-#: ui/bench_lists.gd:266
-msgid "BUILT  %d"
-msgstr "建造済み  %d"
-
-#: ui/bench_lists.gd:285 ui/bench_lists.gd:294
-msgid "Effect"
-msgstr "効果"
-
-#: ui/bench_lists.gd:294
-msgid "Left"
-msgstr "残り"
-
-#: ui/bench_lists.gd:295 ui/bench_lists.gd:300
-msgid "Cancel (refund)"
-msgstr "キャンセル（返却）"
-
-#: ui/bench_lists.gd:314 ui/upgrades_screen.gd:16
-msgid "Research"
-msgstr "研究"
-
-#: ui/bench_lists.gd:314
-msgid "Queue"
-msgstr "予約する"
-
-#: ui/bench_lists.gd:335
-msgid "RESEARCHED  %d / %d"
-msgstr "研究済み  %d / %d"
-
-#: ui/bench_lists.gd:337
-msgid "%s  ·  %s left"
-msgstr "%s  ·  残り %s"
 
 #: ui/bench_tiers.gd:93
 msgid "Build the signal tower first."
@@ -3879,12 +3720,12 @@ msgid "Not yet. Keep playing."
 msgstr "まだだよ。プレイを続けよう。"
 
 #: ui/bench_tiers.gd:127
-msgid "%s built. New workbench tab: %s"
-msgstr "%sを建造。作業台の新しいタブ：%s"
+msgid "%s installed. New workbench tab: %s"
+msgstr "%s を取り付けた。作業台の新しいタブ：%s"
 
-#: ui/build_panel.gd:26 ui/yard_builds_panel.gd:21
-msgid "Nothing new to build yet. More opens as the base grows."
-msgstr "まだ新しく建てられるものはない。拠点が育つと増えていく。"
+#: ui/build_panel.gd:26
+msgid "Nothing new to build right now. New buildings unlock as you play."
+msgstr "今は新しく建てるものはありません。遊ぶうちに新しい建物が解放されます。"
 
 #: ui/build_panel.gd:106 ui/yard_builds_panel.gd:59
 msgid "Built:  %s"
@@ -3993,7 +3834,7 @@ msgstr "合うパーツ"
 msgid "ROBOT BUILDER"
 msgstr "ロボットビルダー"
 
-#: ui/builder_panel.gd:326 ui/locker_editors.gd:154
+#: ui/builder_panel.gd:326
 msgid "Stock"
 msgstr "標準"
 
@@ -4258,8 +4099,8 @@ msgid "Total"
 msgstr "合計"
 
 #: ui/codex_screen.gd:846
-msgid "Trash removed"
-msgstr "取り除いたゴミ"
+msgid "Junk removed"
+msgstr "取り除いたガラクタ"
 
 #: ui/codex_screen.gd:846
 msgid "by type"
@@ -4317,6 +4158,10 @@ msgstr "咲いた植物"
 msgid "Air filtered"
 msgstr "ろ過した空気"
 
+#: ui/codex_screen.gd:862 data/codex.json:categories[robots].name
+msgid "Robots"
+msgstr "ロボット"
+
 #: ui/codex_screen.gd:864
 msgid "Bales by robots"
 msgstr "ロボットのベール"
@@ -4358,7 +4203,7 @@ msgid "Research done"
 msgstr "完了した研究"
 
 #: ui/codex_screen.gd:878
-msgid "Best base level"
+msgid "Best hub level"
 msgstr "最高基地レベル"
 
 #: ui/codex_screen.gd:929
@@ -4376,6 +4221,11 @@ msgstr "%.2f km"
 #: ui/codex_screen.gd:944
 msgid "%dm %02ds"
 msgstr "%d分%02d秒"
+
+#: ui/colorblind_palette.gd:24 ui/photo_mode.gd:371 ui/photo_panel.gd:243
+#: ui/photo_panel.gd:245 ui/photo_panel.gd:283 ui/settings_panel.gd:754
+msgid "Off"
+msgstr "オフ"
 
 #: ui/colorblind_palette.gd:24
 msgid "Protanopia (red-weak)"
@@ -4469,8 +4319,8 @@ msgid "The Cradle is home."
 msgstr "Cradle号は帰ってきた。"
 
 #: ui/credits_roll.gd:146
-msgid "MADE FROM TRASH, WITH CARE"
-msgstr "ゴミから、ていねいに作りました"
+msgid "MADE WITH LOVE AND JUNK"
+msgstr "愛とガラクタでできています"
 
 #: ui/credits_roll.gd:147
 msgid "Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall."
@@ -4752,8 +4602,12 @@ msgstr "まだチップがない。"
 msgid "No picture yet"
 msgstr "まだ写真がない"
 
+#: ui/fabricator_panel.gd:17
+msgid "Bot Fabricator"
+msgstr "ボットファブリケーター"
+
 #: ui/fabricator_panel.gd:20
-msgid "Mix: how many of each it builds in turn. New robots go to the base that needs them most."
+msgid "Mix: how many of each it builds in turn. New robots go to the hub that needs them most."
 msgstr "ミックス：それぞれを何台ずつ順番に作るか。新しいロボットは、いちばん必要な基地へ行く。"
 
 #: ui/fabricator_panel.gd:77 ui/pause_menu.gd:51
@@ -4797,8 +4651,8 @@ msgid "GLIM"
 msgstr "GLIM"
 
 #: ui/glim_panel.gd:42
-msgid "lantern robot"
-msgstr "ランタンのロボット"
+msgid "lantern bot"
+msgstr "ランタンボット"
 
 #: ui/glim_panel.gd:72
 msgid "Change Glim's looks at the Locker in the yard."
@@ -4820,12 +4674,15 @@ msgstr "見た目"
 msgid "???  %s"
 msgstr "???  %s"
 
-#: ui/globe_view.gd:197 data/homeward.json:planets[verdance].name data/planets.json:verdance.name
-#: data/telescope.json:planets_default[verdance].name
-msgid "Verdance"
-msgstr "Verdance"
+#: ui/globe_view.gd:197
+msgid "Survey"
+msgstr "調査"
 
-#: ui/globe_view.gd:223 data/codex.json:categories[junk].name data/hex_levels.json:levels[0].name
+#: ui/globe_view.gd:197
+msgid "Verdance  ·  seed-keeper's survey"
+msgstr "Verdance  ·  種の守り手の調査"
+
+#: ui/globe_view.gd:223
 msgid "Trash"
 msgstr "ゴミ"
 
@@ -4858,7 +4715,7 @@ msgid "Cities"
 msgstr "都市"
 
 #: ui/globe_view.gd:235
-msgid "Bases"
+msgid "Hubs"
 msgstr "基地"
 
 #: ui/globe_view.gd:250 ui/late_menu.gd:22
@@ -4898,16 +4755,16 @@ msgid "%s HEXES CLEAN"
 msgstr "きれいなヘックス %s"
 
 #: ui/globe_view.gd:642
-msgid "Map made %s ago%s"
-msgstr "%s前にマップ作成%s"
+msgid "Surveyed %s ago%s"
+msgstr "%s前に調査%s"
 
 #: ui/globe_view.gd:642
 msgid "   ·   OUTDATED"
 msgstr "   ·   古い情報"
 
 #: ui/globe_view.gd:643
-msgid "New map      %s cubes"
-msgstr "新しいマップ      %s キューブ"
+msgid "Re-survey      %s cubes"
+msgstr "再調査      %s キューブ"
 
 #: ui/globe_view.gd:654
 msgid "%d%% clean"
@@ -4953,6 +4810,10 @@ msgstr "すくう"
 msgid "PLANT"
 msgstr "植える"
 
+#: ui/hotbar.gd:298 ui/list_detail.gd:771
+msgid "Level"
+msgstr "レベル"
+
 #: ui/hotbar.gd:308
 msgid "+%d XP"
 msgstr "+%d XP"
@@ -4994,8 +4855,8 @@ msgid "Opens the Locker: style Lumi and your robots"
 msgstr "ロッカーが開く：Lumiとロボットを着せ替え"
 
 #: ui/hub_panel.gd:181
-msgid "A launch pad for the rocket"
-msgstr "ロケットの発射台"
+msgid "A launch pad: rockets to the next district"
+msgstr "発射台：次の地区へロケットで"
 
 #: ui/hub_panel.gd:192
 msgid "Now: level %d, %s. Bales sell for +%d%%."
@@ -5340,6 +5201,10 @@ msgstr "まだ何もありません。プレイを続けよう。"
 msgid "Buy"
 msgstr "買う"
 
+#: ui/list_detail.gd:532 ui/profile_picker.gd:97
+msgid "ACTIVE"
+msgstr "進行中"
+
 #: ui/list_detail.gd:549
 msgid "FREE"
 msgstr "無料"
@@ -5357,12 +5222,24 @@ msgid "REQUIRES   %s"
 msgstr "必要条件   %s"
 
 #: ui/list_detail.gd:716
-msgid "You can buy this now."
-msgstr "いま買えるよ。"
+msgid "You can buy this now!"
+msgstr "いま買えるよ！"
 
 #: ui/list_detail.gd:742
 msgid "To unlock: %s"
 msgstr "解放するには：%s"
+
+#: ui/list_detail.gd:772
+msgid "Now"
+msgstr "現在"
+
+#: ui/list_detail.gd:773
+msgid "Next"
+msgstr "次"
+
+#: ui/list_detail.gd:774
+msgid "Cost"
+msgstr "コスト"
 
 #: ui/list_detail.gd:825
 msgid "Need %s."
@@ -5375,10 +5252,6 @@ msgstr "%s %s"
 #: ui/list_detail.gd:839
 msgid "Pick up trash to earn them."
 msgstr "ゴミを拾うと手に入るよ。"
-
-#: ui/list_detail.gd:839
-msgid "Dig them up, or find them in trash."
-msgstr "掘り出すか、ゴミの中から見つけよう。"
 
 #: ui/list_detail.gd:842
 msgid "Need %s. %s"
@@ -5413,32 +5286,6 @@ msgstr "トリム"
 msgid "Every %s wears this"
 msgstr "すべての%sがこれを着る"
 
-#: ui/locker_editors.gd:125 ui/locker_editors.gd:147 ui/locker_editors.gd:160
-#: ui/locker_editors.gd:196
-msgid "WORN"
-msgstr "着用中"
-
-#: ui/locker_editors.gd:126
-msgid "Take it off"
-msgstr "外す"
-
-#: ui/locker_editors.gd:130 ui/locker_editors.gd:196
-msgid "OWNED"
-msgstr "所持済み"
-
-#: ui/locker_editors.gd:131 ui/locker_editors.gd:148 ui/locker_editors.gd:161
-#: ui/locker_editors.gd:197
-msgid "Wear it"
-msgstr "着る"
-
-#: ui/locker_editors.gd:135 ui/locker_editors.gd:197
-msgid "Unlock and wear"
-msgstr "解放して着る"
-
-#: ui/locker_editors.gd:140 data/style_parts.json:options.pattern[plain].name
-msgid "Plain"
-msgstr "無地"
-
 #: ui/locker_editors.gd:222
 msgid "Ship looks: the tiers keep their shape"
 msgstr "船の見た目：ティアの形はそのまま"
@@ -5456,8 +5303,12 @@ msgid "Build the Locker in the Build tab, then open it in the yard."
 msgstr "建設タブでロッカーを建て、庭で開こう。"
 
 #: ui/locker_panel.gd:209
-msgid "Style Lumi and every robot: colours, eyes, head pieces, toppers, robot paint. New pieces unlock as you play."
-msgstr "Lumi とすべてのロボットを着せ替え：色、目、頭パーツ、飾り、ロボットの塗装。新しいパーツは遊ぶうちに増えるよ。"
+msgid "Style Lumi and every robot: colours, eyes, head pieces, toppers, fleet paint. New pieces unlock as you play."
+msgstr "Lumiとすべてのロボットを着せ替え：色、目、頭パーツ、飾り、艦隊の塗装。新しいパーツは遊ぶうちに解放されます。"
+
+#: ui/locker_panel.gd:250 ui/upgrades_screen.gd:15
+msgid "Bots"
+msgstr "ボット"
 
 #: ui/lumi_builder.gd:111
 msgid "CHARACTER BUILDER"
@@ -5710,6 +5561,10 @@ msgstr "Nintendo Switch"
 msgid "Generic"
 msgstr "汎用"
 
+#: ui/pause_menu.gd:44
+msgid "PAUSED"
+msgstr "ポーズ中"
+
 #: ui/pause_menu.gd:56
 msgid "Codex  [%s]"
 msgstr "図鑑  [%s]"
@@ -5950,6 +5805,11 @@ msgstr "撮影"
 msgid "Exit"
 msgstr "終了"
 
+#: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
+#: ui/settings_panel.gd:754
+msgid "On"
+msgstr "オン"
+
 #: ui/photo_panel.gd:321
 msgid "RS orbit · LT/RT distance · LB/RB zoom · D-pad roll/height · X capture · Y hide panel · View orbit/free · B exit"
 msgstr "Rスティック 回転 · LT/RT 距離 · LB/RB ズーム · 十字キー ロール/高さ · X 撮影 · Y パネルを隠す · ビュー 回転/フリー · B 終了"
@@ -6095,17 +5955,25 @@ msgstr "押して予約"
 msgid "%s cancelled. Cubes refunded."
 msgstr "%s を中止。キューブを返却。"
 
+#: ui/robot_card.gd:78
+msgid "Crew"
+msgstr "クルー"
+
 #: ui/robot_card.gd:84
 msgid "Crew spots: how many robots of this kind can work at this base."
 msgstr "クルー枠：この拠点で働けるこの種類のロボットの数。"
+
+#: ui/robot_card.gd:92
+msgid "Tier"
+msgstr "ティア"
 
 #: ui/robot_card.gd:98
 msgid "Tier: a higher tier makes every robot of this kind work faster."
 msgstr "ティア：ティアが上がると、この種類のロボット全員が速く働きます。"
 
 #: ui/robot_card.gd:134
-msgid "Robot upgrades"
-msgstr "ロボットのアップグレード"
+msgid "Fleet upgrades"
+msgstr "艦隊アップグレード"
 
 #: ui/robot_card.gd:149
 msgid "Open Research"
@@ -6132,8 +6000,8 @@ msgid "Unlock with research: %s"
 msgstr "研究で解放：%s"
 
 #: ui/robot_card.gd:237
-msgid "%d built  ·  full: a higher base level gives more spots"
-msgstr "%d台  ·  満員：基地レベルを上げると枠が増える"
+msgid "%d built  ·  full: more spots with hub levels"
+msgstr "%d台  ·  満員：ハブレベルで枠が増えます"
 
 #: ui/robot_card.gd:237
 msgid "%d built  ·  %d free"
@@ -6163,6 +6031,10 @@ msgstr "もう最高ティアです。"
 msgid "next: x%s work speed"
 msgstr "次：作業速度x%s"
 
+#: ui/robot_card.gd:267 ui/rockets_panel.gd:126 ui/yard_builds_panel.gd:126
+msgid "Upgrade to %s"
+msgstr "%s にアップグレード"
+
 #: ui/robot_card.gd:272
 msgid "Every robot of this kind works faster."
 msgstr "この種類のロボット全員が速く働きます。"
@@ -6184,7 +6056,7 @@ msgid "{ui_cancel}  close"
 msgstr "{ui_cancel}  閉じる"
 
 #: ui/rocket_picker.gd:136
-msgid "No other bases found yet."
+msgid "No other hubs found yet."
 msgstr "ほかの基地はまだ見つかっていない。"
 
 #: ui/rocket_picker.gd:153
@@ -6657,8 +6529,8 @@ msgid "Auto-route: %s"
 msgstr "自動ルート：%s"
 
 #: ui/stations_panel.gd:109
-msgid "Bales recycled %d   ·   Trash recycled %s kg   ·   Parts %s"
-msgstr "リサイクルしたベール %d   ·   リサイクルしたゴミ %s kg   ·   パーツ %s"
+msgid "Bales recycled %d   ·   Junk destroyed %s kg   ·   Parts %s"
+msgstr "リサイクルしたベール %d   ·   破壊したガラクタ %s kg   ·   パーツ %s"
 
 #: ui/system_map.gd:690
 msgid "%s  ·  %.2f AU"
@@ -6994,6 +6866,10 @@ msgstr "あと%s · 約%s"
 msgid "Where it comes from:  %s"
 msgstr "入手方法：  %s"
 
+#: ui/upgrades_screen.gd:16
+msgid "Research"
+msgstr "研究"
+
 #: ui/upgrades_screen.gd:27
 msgid "BOT BAY"
 msgstr "ボットベイ"
@@ -7037,6 +6913,10 @@ msgstr "ふるさと"
 #: ui/world_picker.gd:117
 msgid "%d hexes"
 msgstr "%d ヘックス"
+
+#: ui/yard_builds_panel.gd:21
+msgid "Nothing new to build yet. More opens as the base grows."
+msgstr "まだ新しく建てられるものはない。拠点が育つと増えていく。"
 
 #: ui/yard_builds_panel.gd:128
 msgid "Free"
@@ -7899,16 +7779,16 @@ msgid "Lean-to"
 msgstr "差しかけ小屋"
 
 #: data/camp.json:builds.shack.desc
-msgid "Pipe and sheet iron over the workbench, with a work lamp."
-msgstr "作業台の上にパイプと鉄板の屋根。作業灯つき。"
+msgid "Salvaged pipe and corrugated iron over the workbench, with a work lamp. Shelter for the crew."
+msgstr "作業台の上に拾った配管と波板、作業灯つき。クルーの雨よけ。"
 
 #: data/camp.json:builds.generator.name
 msgid "Generator"
 msgstr "発電機"
 
 #: data/camp.json:builds.generator.desc
-msgid "A patched generator by the lean-to. Power for the yard."
-msgstr "小屋のそばの、直した発電機。庭に電気を送る。"
+msgid "A patched portable generator by the lean-to. It hums; the yard feels lived in."
+msgstr "差し掛け小屋のそばの、継ぎはぎの携帯発電機。うなる音で庭に生活感が出る。"
 
 #: data/camp.json:builds.lamps.name
 msgid "Yard Lamps"
@@ -7927,11 +7807,11 @@ msgid "Presses plant scraps into compost and seeds. Worth building once somethin
 msgstr "植物くずを堆肥と種にプレスする。何かが育ったら建てる価値あり。"
 
 #: data/camp.json:builds.radio.desc
-msgid "An old CD player on a crate by the fence. It plays the discs you find."
-msgstr "柵のそばの箱にのった古いCDプレーヤー。見つけたCDを聞ける。"
+msgid "A chunky old CD player on a crate by the fence. Plays the discs you find."
+msgstr "柵のそばの木箱に載った古くてごつい CD プレーヤー。見つけたディスクを再生します。"
 
 #: data/camp.json:builds.locker.desc
-msgid "A tall steel locker by the workbench. Open it to change Lumi's look, Glim's and your robots'."
+msgid "A tall steel locker by the bench. Open it to change Lumi's look, Glim's and your robots'."
 msgstr "作業台のそばの背の高い鋼鉄ロッカー。開けるとLumi、Glim、ロボットの見た目を変えられる。"
 
 #: data/camp.json:builds.nursery.name
@@ -7943,28 +7823,36 @@ msgid "A walled lawn with flower beds where retired robots tend the garden and l
 msgstr "花壇のある塀に囲まれた芝生。引退したロボットたちが庭の世話をして、チームを手伝ってくれる。"
 
 #: data/camp.json:builds.bot_bay.desc
-msgid "A robot workshop in the yard. Walk up to it to build robots."
-msgstr "庭にあるロボット工房。近づくとロボットを作れる。"
+msgid "A robot workshop of its own in the yard. Walk up to it to build robots."
+msgstr "庭にある専用のロボット工房。近づくとロボットを作れる。"
+
+#: data/camp.json:builds.shuttle.name
+msgid "Shuttle"
+msgstr "シャトル"
 
 #: data/camp.json:builds.shuttle.desc
-msgid "A small one-seat rocket, built on the pad. It flies Lumi to the other old bases."
-msgstr "発射台で作る、1人乗りの小さなロケット。Lumi をほかの古い基地へ運ぶ。"
+msgid "A small one-seat shuttle, built on the pad. It flies Lumi to the other old bases."
+msgstr "発着場で組み立てる、1人乗りの小さなシャトル。Lumiをほかの古い基地へ運ぶ。"
 
 #: data/camp.json:builds.glim.name data/objectives.json:objectives[glim].text
 msgid "Repair Glim"
 msgstr "Glim を直す"
 
 #: data/camp.json:builds.glim.desc
-msgid "The small lantern robot that held on to your pod. Repaired, he follows you and lights the way."
-msgstr "きみのポッドにつかまっていた、小さなランタンのロボット。直すと、ついてきて道を照らしてくれる。"
+msgid "The little lantern bot who held on to your pod all the way down. Patch him up and he'll follow you and light the way."
+msgstr "落ちるあいだずっときみのポッドにつかまっていた、小さなランタンのボット。直してあげると、ついてきて道を照らしてくれる。"
 
 #: data/camp.json:builds.camera_bot.name
 msgid "Blink"
 msgstr "Blink"
 
 #: data/camp.json:builds.camera_bot.desc
-msgid "A small floating camera robot. Once built, he follows Lumi and opens photo mode."
-msgstr "浮かぶ小さなカメラのロボット。作ると Lumi についてきて、フォトモードが使えるようになる。"
+msgid "A little floating camera bot with a big lens for a face. Builds once; then he follows Lumi from base to base and photo mode opens."
+msgstr "大きなレンズの顔をした、浮かぶ小さなカメラボット。一度建てると拠点から拠点へルミについて来て、フォトモードが開く。"
+
+#: data/codex.json:categories[junk].name data/hex_levels.json:auto_levels[0].name data/hex_levels.json:levels[0].name
+msgid "Junk"
+msgstr "ガラクタ"
 
 #: data/codex.json:categories[plants].name
 msgid "Plants"
@@ -8035,8 +7923,8 @@ msgid "Soft, and slowly going back to soil."
 msgstr "やわらかくて、ゆっくり土に還っていく。"
 
 #: data/codex.json:junk.paper.desc
-msgid "Cardboard boxes, bags and old gloves. Paper is the one kind of trash that is already turning into soil."
-msgstr "段ボール箱、袋、古い手袋。紙は、もう土になりはじめている唯一のゴミ。"
+msgid "Cardboard boxes, bags and old gloves. Paper is the one kind of junk that is already trying to become soil. Lumi helps it along."
+msgstr "段ボール箱、袋、古い手袋。紙は、もう自分から土になろうとしている唯一のガラクタ。Lumi はそれをちょっと手伝う。"
 
 #: data/codex.json:plants.grass.name
 msgid "Meadow Grass"
@@ -8411,8 +8299,8 @@ msgid "The irony is not lost on Lumi."
 msgstr "この皮肉は Lumi にもちゃんと伝わっている。"
 
 #: data/codex.json:landmarks.metal_trash_can.desc
-msgid "The one place trash was supposed to go."
-msgstr "ゴミが行くはずだった唯一の場所。"
+msgid "The one place junk was supposed to go. Lumi salutes it every time he passes."
+msgstr "ガラクタが行くはずだった唯一の場所。Lumi は通るたびに敬礼する。"
 
 #: data/codex.json:landmarks.propane_tank.name
 msgid "Propane Tank"
@@ -8739,8 +8627,8 @@ msgid "Rat"
 msgstr "ネズミ"
 
 #: data/codex.json:animals.rat.hint
-msgid "Where: Wherever trash is still piled up."
-msgstr "場所：ゴミがまだ積もっているところ。"
+msgid "Where: Wherever the junk is still piled up."
+msgstr "場所：ガラクタがまだ積まれているところ。"
 
 #: data/codex.json:animals.rat.desc
 msgid "Rats live in the gaps between the piles. They are not villains, just tenants: clean a hex and they pack up and move to the next heap."
@@ -9399,16 +9287,16 @@ msgid "Utility / Support"
 msgstr "ユーティリティ / サポート"
 
 #: data/designs.json:designs[patch].desc
-msgid "Medic cross, tool box, and a case of spares for any robot in need."
-msgstr "救護の十字マークに工具箱、困っているロボットのための予備パーツケース。"
+msgid "Medic cross, tool box, and a case of spares for any bot in need."
+msgstr "救護の十字マークに工具箱、困っているボットのための予備パーツケース。"
 
 #: data/designs.json:designs[patch].buff.text
 msgid "+6% robot work speed"
 msgstr "ロボットの作業速度 +6%"
 
 #: data/designs.json:designs[patch].unlock.text
-msgid "Repair 3 outposts or upgrade one kind of robot to Mk III"
-msgstr "前哨基地を3つ直すか、ロボット1種類を Mk III に強化する"
+msgid "Repair 3 outposts or upgrade a robot fleet to Mk III"
+msgstr "前哨基地を3つ直すか、ロボット隊を Mk III に強化する"
 
 #: data/designs.json:designs[patch].unlock.any[0].unit
 msgid "outposts"
@@ -11099,23 +10987,23 @@ msgid "Lantern"
 msgstr "ランタン"
 
 #: data/glim.json:tracks[light].desc
-msgid "A brighter, wider light at night."
-msgstr "夜の明かりが、もっと明るく広くなる。"
+msgid "A brighter, wider lantern for night shifts."
+msgstr "夜勤用の、もっと明るく広いランタン。"
 
 #: data/glim.json:tracks[scan].name
 msgid "Hex Scanner"
 msgstr "ヘックススキャナー"
 
 #: data/glim.json:tracks[scan].desc
-msgid "Shows the trash left in your hex. Upgrades reach the hexes around you and recharge faster."
-msgstr "いまいるヘックスに残ったゴミを見せる。アップグレードで周りのヘックスまで届き、チャージも速くなる。"
+msgid "Pings the junk left in your hex. Upgrades reach the hexes around you and recharge faster."
+msgstr "ヘックスに残ったガラクタを探知する。アップグレードで周りのヘックスまで届き、チャージも速くなる。"
 
 #: data/glim.json:tracks[auto].name
 msgid "Auto-Scan"
 msgstr "オートスキャン"
 
 #: data/glim.json:tracks[auto].desc
-msgid "Glim scans by himself every few seconds."
+msgid "Glim pings on his own every few seconds."
 msgstr "Glim が数秒ごとに自分でスキャンする。"
 
 #: data/glim.json:tracks[magnet].name
@@ -11123,8 +11011,8 @@ msgid "Tidy Tug"
 msgstr "おかたづけトラクター"
 
 #: data/glim.json:tracks[magnet].desc
-msgid "Small pieces slide toward Lumi."
-msgstr "小さなゴミが Lumi のほうへすべってくる。"
+msgid "A gentle tractor tug: tiny pieces scoot toward Lumi."
+msgstr "やさしいトラクタービーム：小さなかけらが Lumi のほうへすべってくる。"
 
 #: data/glim.json:tracks[music].name
 msgid "Music"
@@ -11181,6 +11069,10 @@ msgstr "天使の輪"
 #: data/goals.json:goals[scoop_15].text
 msgid "Pick up 15 pieces of trash"
 msgstr "ゴミを15個拾う"
+
+#: data/goals.json:goals[scoop_15].short
+msgid "Pick up trash"
+msgstr "ゴミを拾う"
 
 #: data/goals.json:goals[dump_1].text
 msgid "Empty your chest in the bin"
@@ -11631,11 +11523,7 @@ msgstr "2つ目の新しい世界に種をまく"
 msgid "Find 30 curiosities"
 msgstr "珍品を30個見つける"
 
-#: data/hex_levels.json:auto_levels[0].name
-msgid "Junk"
-msgstr "ガラクタ"
-
-#: data/hex_levels.json:auto_levels[0].hint
+#: data/hex_levels.json:auto_levels[0].hint data/hex_levels.json:levels[0].hint
 msgid "Clear every piece of junk"
 msgstr "ガラクタをひとつ残らず片づける"
 
@@ -11671,10 +11559,6 @@ msgstr "満開になると 動物がやってくる"
 msgid "Wildlife has moved in"
 msgstr "生き物が住みついた"
 
-#: data/hex_levels.json:levels[0].hint
-msgid "Pick up every piece of trash"
-msgstr "ゴミをひとつ残らず拾う"
-
 #: data/hex_levels.json:levels[1].hint
 msgid "Plant seeds here (tool 2)"
 msgstr "ここに種を植える（ツール2）"
@@ -11694,6 +11578,10 @@ msgstr "維持"
 #: data/hex_levels.json:levels[4].hint
 msgid "Bring every plant to bloom"
 msgstr "すべての植物を咲かせる"
+
+#: data/homeward.json:planets[verdance].name data/planets.json:verdance.name data/telescope.json:planets_default[verdance].name
+msgid "Verdance"
+msgstr "Verdance"
 
 #: data/homeward.json:planets[verdance].leave.toast
 msgid "Six bases awake, Lumi. Their robots can look after Verdance now."
@@ -12081,8 +11969,8 @@ msgstr ""
 "— T. Hale、経理部"
 
 #: data/hub.json:levels[0].desc
-msgid "An old Settler cleanup base: a pipe frame, a tin roof, a workbench."
-msgstr "入植者の古いそうじ基地。パイプの骨組み、トタン屋根、作業台。"
+msgid "An old Settler cleanup station: pipe frame, tin roof, a bench."
+msgstr "入植者の古いおそうじステーション。パイプの骨組み、トタン屋根、作業台。"
 
 #: data/hub.json:levels[1].name
 msgid "Workshop"
@@ -12093,8 +11981,8 @@ msgid "Walls, a roll-up door, floodlights. Bales sell for more at a proper scale
 msgstr "壁、巻き上げシャッター、投光器。ちゃんとしたはかりではベールが高く売れる。"
 
 #: data/hub.json:levels[2].name
-msgid "Depot"
-msgstr "デポ"
+msgid "Depot Station"
+msgstr "デポステーション"
 
 #: data/hub.json:levels[2].desc
 msgid "A second building, a radio mast and a sorting table."
@@ -13642,8 +13530,8 @@ msgid "Scoopie"
 msgstr "Scoopie"
 
 #: data/robots.json:types[scoopie].desc
-msgid "A small cleaner. It picks up the trash in a hex and leaves bales."
-msgstr "小さなそうじロボット。ヘックスのゴミを拾い、ベールを残していく。"
+msgid "Small cleaner. Picks junk in its hex and leaves bales behind."
+msgstr "小さな清掃ロボ。自分のヘックスのガラクタを拾い、ベールを残していく。"
 
 #: data/robots.json:types[scoopie].upgrades[0].name data/robots.json:types[haulbug].upgrades[0].name data/robots.json:types[multibot].upgrades[0].name
 #: data/robots.json:types[sand_sifter].upgrades[0].name
@@ -13680,8 +13568,8 @@ msgid "Haul Bug"
 msgstr "Haul Bug"
 
 #: data/robots.json:types[haulbug].desc
-msgid "A fork cart. It carries bales to the scale."
-msgstr "フォークカート。ベールをはかりへ運ぶ。"
+msgid "Fork cart. Carries loose bales to the scale."
+msgstr "フォークカート。ばらばらのベールをはかりへ運ぶ。"
 
 #: data/robots.json:types[haulbug].upgrades[1].name
 msgid "Longer Forks"
@@ -13692,8 +13580,8 @@ msgid "Skimmer"
 msgstr "Skimmer"
 
 #: data/robots.json:types[skimmer].desc
-msgid "A floating robot with a net. It takes trash off the lakes and leaves bales on the shore."
-msgstr "網を持った、浮かぶロボット。湖のゴミを取り、岸にベールを残していく。"
+msgid "Hover pontoon bot with a net arm. Skims floating junk off the lake and leaves bales on the shore for haulers."
+msgstr "網アームを持つホバーポンツーンロボ。湖に浮かぶガラクタをすくい、運搬係のために岸へベールを置いていく。"
 
 #: data/robots.json:types[skimmer].upgrades[0].name
 msgid "Hover Fans"
@@ -14975,6 +14863,10 @@ msgstr "回収レーザー"
 msgid "Bonus"
 msgstr "補正"
 
+#: data/style_parts.json:options.pattern[plain].name
+msgid "Plain"
+msgstr "無地"
+
 #: data/style_parts.json:options.pattern[stripes].name
 msgid "Hazard stripes"
 msgstr "警告ストライプ"
@@ -15016,12 +14908,12 @@ msgid "Fin"
 msgstr "フィン"
 
 #: data/style_parts.json:options.head[antenna].unlock.cond.unit data/style_parts.json:swatches[mint].unlock.cond.unit
-msgid "base level"
-msgstr "基地レベル"
+msgid "hub level"
+msgstr "拠点レベル"
 
 #: data/style_parts.json:options.head[antenna].unlock.text
-msgid "Upgrade a base to level 2"
-msgstr "基地をレベル2に強化"
+msgid "Upgrade a hub to level 2"
+msgstr "拠点をレベル2に強化"
 
 #: data/style_parts.json:options.head[sprout].name
 msgid "Sprout leaf"
@@ -15104,8 +14996,8 @@ msgid "Sky"
 msgstr "スカイ"
 
 #: data/style_parts.json:swatches[mint].unlock.text
-msgid "Upgrade a base to level 3"
-msgstr "基地をレベル3に強化"
+msgid "Upgrade a hub to level 3"
+msgstr "拠点をレベル3に強化"
 
 #: data/style_parts.json:swatches[hazard].name
 msgid "Hazard yellow"
@@ -15220,8 +15112,8 @@ msgid "Weigh Skip"
 msgstr "計量スキップ"
 
 #: data/trash_bin.json:levels[2].desc
-msgid "A ribbed skip on a better scale. Bales make more cubes."
-msgstr "もっと良いはかりにのった、リブ付きのコンテナ。ベールからできるキューブが増える。"
+msgid "A ribbed skip on a calibrated scale with a warning beacon. Honest weights, better pay."
+msgstr "校正済みのはかりに載った、警告灯つきのリブ付きスキップ。正直な重さで、支払いもアップ。"
 
 #: data/trash_bin.json:levels[3].name
 msgid "Compactor"
@@ -15236,8 +15128,8 @@ msgid "Shredder"
 msgstr "シュレッダー"
 
 #: data/trash_bin.json:levels[4].desc
-msgid "A shredder with twin rotors. It makes the most cubes from every bale."
-msgstr "ローターが2つのシュレッダー。ベールからできるキューブがいちばん多い。"
+msgid "A clean white shredder with twin rotors and a scanner seam. It shreds every bale and pays the best rate."
+msgstr "ツインローターとスキャナーの線が入った白いシュレッダー。すべての梱をシュレッドし、最高値で買い取る。"
 
 #: data/treasures.json:planets.verdance.set.title
 msgid "To whoever finds my things"
@@ -15578,16 +15470,16 @@ msgid "Baler"
 msgstr "ベーラー"
 
 #: data/upgrades.json:upgrades[baler].desc
-msgid "A press inside your chest. A tight bale wastes nothing, so it makes far more cubes than loose trash."
-msgstr "胸の中のプレス。ぎゅっと固めたベールはむだが出ないから、ばらのゴミよりずっと多くのキューブになる。"
+msgid "Fit the bale press in your chest. A tight bale recycles with nothing wasted: far more cubes than loose trash."
+msgstr "胸にベールプレスを取りつける。ぎゅっと固めたベールはむだなくリサイクルできて、ばらのゴミよりずっと多くのキューブになる。"
 
 #: data/upgrades.json:upgrades[lift_strength].name
 msgid "Lift Strength"
 msgstr "リフト力"
 
 #: data/upgrades.json:upgrades[lift_strength].desc
-msgid "Lift heavier trash. Level 1: cans and crates. Level 2: tyres, TVs and fridges."
-msgstr "もっと重いゴミを持ち上げる。Lv 1：缶と箱。Lv 2：タイヤ、テレビ、冷蔵庫。"
+msgid "Stronger lift beams. Level 1: medium junk (jerrycans, crates). Level 2: large junk (tyres, TVs, fridges)."
+msgstr "より強いリフトビーム。Lv 1：中くらいのガラクタ（ポリタンク、木箱）。Lv 2：大きなガラクタ（タイヤ、テレビ、冷蔵庫）。"
 
 #: data/upgrades.json:upgrades[compartment_size].name
 msgid "Chest Size"
@@ -15602,8 +15494,8 @@ msgid "Scoop Width"
 msgstr "スコップの幅"
 
 #: data/upgrades.json:upgrades[scoop_width].desc
-msgid "A wider sweep."
-msgstr "もっと広くすくえる。"
+msgid "Longer arms, wider sweeps."
+msgstr "長い腕、広いひと振り。"
 
 #: data/upgrades.json:upgrades[scoop_width].unit data/upgrades.json:upgrades[magnet_arm].unit data/upgrades.json:upgrades[detector_range].unit
 #: data/upgrades.json:upgrades[laser_reach].unit
@@ -15615,64 +15507,64 @@ msgid "Tread Speed"
 msgstr "キャタピラの速さ"
 
 #: data/upgrades.json:upgrades[tread_speed].desc
-msgid "Lumi rolls faster."
-msgstr "Lumi が速く走る。"
+msgid "Oiled treads. Still squeaky."
+msgstr "油をさしたキャタピラ。それでもキーキー鳴る。"
 
 #: data/upgrades.json:upgrades[carry_stack].name
 msgid "Carry Stack"
 msgstr "積み上げ運搬"
 
 #: data/upgrades.json:upgrades[carry_stack].desc
-msgid "Carry one more bale."
-msgstr "ベールをもう1個運べる。"
+msgid "Balance one more bale on your back."
+msgstr "背中にベールをもう1個のせてバランスをとる。"
 
 #: data/upgrades.json:upgrades[compactor_pressure].name
-msgid "Bale Pressure"
-msgstr "ベールの圧力"
+msgid "Compactor Pressure"
+msgstr "圧縮機の圧力"
 
 #: data/upgrades.json:upgrades[compactor_pressure].desc
-msgid "Press harder. A denser bale makes more cubes."
-msgstr "もっと強く押し固める。密度の高いベールほどキューブが増える。"
+msgid "Squish harder. Denser bales are worth more."
+msgstr "もっと強くぎゅっと。密度の高いベールほど価値がある。"
 
 #: data/upgrades.json:upgrades[scoop_speed].name
 msgid "Scoop Speed"
 msgstr "スコップの速さ"
 
 #: data/upgrades.json:upgrades[scoop_speed].desc
-msgid "Pick up trash faster."
-msgstr "ゴミを速く拾う。"
+msgid "Faster arms. Clinkier clinks."
+msgstr "速い腕。カチャカチャがもっとカチャカチャ。"
 
 #: data/upgrades.json:upgrades[auto_compactor].name
-msgid "Auto Bale"
-msgstr "オートベール"
+msgid "Auto Compactor"
+msgstr "オートコンパクター"
 
 #: data/upgrades.json:upgrades[auto_compactor].desc
-msgid "Presses a bale by itself when the chest is full. A perfect bale pressed by hand still makes more cubes."
-msgstr "胸がいっぱいになると自動でベールを作る。自分で作ったパーフェクトベールのほうが、キューブは多くなる。"
+msgid "Presses a bale by itself when full. Perfect bales you press yourself still pay more."
+msgstr "いっぱいになると自動でベールにする。自分で作ったパーフェクトベールのほうが高く売れる。"
 
 #: data/upgrades.json:upgrades[magnet_arm].name
 msgid "Magnet Arm"
 msgstr "マグネットアーム"
 
 #: data/upgrades.json:upgrades[magnet_arm].desc
-msgid "While you pick up trash, a few loose pieces nearby drift to you. Never heavy ones."
-msgstr "ゴミを拾っている間、近くのばらのゴミがいくつか寄ってくる。重いものは来ない。"
+msgid "A few loose pieces nearby drift toward you while scooping. Never heavy ones, never from inside a heap."
+msgstr "すくっている間、近くのばらのかけらがいくつか寄ってくる。重いものや山の中のものは来ない。"
 
 #: data/upgrades.json:upgrades[detector_range].name
 msgid "Detector Coil"
 msgstr "探知コイル"
 
 #: data/upgrades.json:upgrades[detector_range].desc
-msgid "Finds buried parts from further away."
-msgstr "埋もれたパーツをもっと遠くから見つける。"
+msgid "A bigger search coil. Picks up buried parts from further away."
+msgstr "大きな探索コイル。埋まったパーツをもっと遠くから見つける。"
 
 #: data/upgrades.json:upgrades[belt_speed].name
 msgid "Belt Drive"
 msgstr "ベルト駆動"
 
 #: data/upgrades.json:upgrades[belt_speed].desc
-msgid "A stronger motor on the conveyor. Bales ride faster."
-msgstr "コンベアのモーターを強くする。ベールが速く運ばれる。"
+msgid "A bigger motor on the conveyor feeder. Bales ride faster."
+msgstr "コンベアフィーダーのモーターを強化。ベールが速く運ばれる。"
 
 #: data/upgrades.json:upgrades[baler_speed].name
 msgid "Baler Hydraulics"
@@ -15687,40 +15579,40 @@ msgid "Recycler Yield"
 msgstr "リサイクラー収率"
 
 #: data/upgrades.json:upgrades[recycler_yield].desc
-msgid "More parts from every bale."
-msgstr "ベール1つからできるパーツが増える。"
+msgid "Sharper shredder teeth and a hotter smelter. More parts per bale."
+msgstr "よく切れるシュレッダーの刃と、より熱い溶鉱炉。ベール1つあたりのパーツが増える。"
 
 #: data/upgrades.json:upgrades[laser_reach].name
-msgid "Scoop Reach"
-msgstr "すくえる距離"
+msgid "Laser Reach"
+msgstr "レーザーの射程"
 
 #: data/upgrades.json:upgrades[laser_reach].desc
-msgid "Pick up trash from further away."
-msgstr "もっと遠くのゴミを拾う。"
+msgid "Longer focusing lenses: grab junk from further away."
+msgstr "長い集束レンズ：もっと遠くのガラクタをつかむ。"
 
 #: data/upgrades.json:upgrades[multi_lock].name
 msgid "Scoop Size"
 msgstr "スコップサイズ"
 
 #: data/upgrades.json:upgrades[multi_lock].desc
-msgid "Pick up one more piece at a time."
-msgstr "一度に拾えるゴミが1つ増える。"
+msgid "Lock onto one more piece per scoop pulse."
+msgstr "すくいパルスごとにロックできるかけらが1つ増える。"
 
 #: data/upgrades.json:upgrades[signal_finder].name
 msgid "Signal Finder"
 msgstr "シグナルファインダー"
 
 #: data/upgrades.json:upgrades[signal_finder].desc
-msgid "Rare buried parts show a violet beam."
-msgstr "埋もれたレアパーツに紫の光が立つ。"
+msgid "Tunes the detector to strong pings: rare part signals show as a violet beam."
+msgstr "探知機を強いピンに合わせる：レアパーツの信号が紫のビームで表示される。"
 
 #: data/upgrades.json:upgrades[hover_jets].name
 msgid "Hover Jets"
 msgstr "ホバージェット"
 
 #: data/upgrades.json:upgrades[hover_jets].desc
-msgid "Jets under the treads. Lumi floats across lakes."
-msgstr "キャタピラの下のジェット。Lumi が湖の上を浮いて進める。"
+msgid "Little jets under the treads. Lumi floats over lakes instead of stopping at the shore."
+msgstr "キャタピラの下の小さなジェット。Lumi は岸で止まらず、湖の上を浮いて進める。"
 
 #: data/weekly.json:twists[scoopies_only].name
 msgid "Scoopies Only"
@@ -17218,140 +17110,14 @@ msgstr "あのガントリーは、お金が尽きたとき採掘船団をスク
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いている。帳簿は閉じたわ、{name}。私たちで収支を合わせた。"
 
-#~ msgid "Every %s in the fleet."
-#~ msgstr "フリートの全%s。"
-
-#~ msgid "Scoop junk"
-#~ msgstr "ガラクタをすくう"
-
-#~ msgid "Globe map"
-#~ msgstr "地球儀マップ"
-
-#~ msgid "Hex clean! Green can grow here now."
-#~ msgstr "ヘックスがきれいになった！ここに緑が育つよ。"
-
-#~ msgid "No shuttle yet. Build it at the workbench when WREN finds a place to fly to."
-#~ msgstr "シャトルはまだない。WREN が行き先を見つけたら、作業台で建てよう。"
-
-#~ msgid "Air Scrubber online. The fans spin up with a long, dusty sigh."
-#~ msgstr "空気清浄機が稼働。ファンが長い、ほこりっぽいため息とともに回りだした。"
-
-#~ msgid "Clear the junk around it first (%d%% of %d%%)."
-#~ msgstr "まず周りのガラクタを片づけよう（%d%% / %d%%）。"
-
-#~ msgid "Requires hub level %d or research: %s."
-#~ msgstr "基地レベル %d または研究「%s」が必要。"
-
-#~ msgid "Snap! A %s for your Collection."
-#~ msgstr "パシャ！%s の写真をコレクションに追加。"
-
-#~ msgid "A scratched CD turned up in the rubble."
-#~ msgstr "がれきの中から傷だらけのCDが出てきた。"
-
-#~ msgid "Something shiny turned up in the cleared rubble. An old CD!"
-#~ msgstr "片付けたがれきの中で何かが光った。古いCDだ！"
-
-#~ msgid "Past the survey line the junk runs too deep to start on. One district at a time: clean this one, then the rockets take us to the next."
-#~ msgstr "測量線の向こうはガラクタが深すぎて手がつけられない。地区は1つずつ：ここを片づけたら、ロケットで次へ行こう。"
-
-#~ msgid "Your robot cleaned a hex! It counts: %d / %d"
-#~ msgstr "ロボットがヘックスを1つきれいにしたよ！これも数に入る：%d / %d"
-
 #~ msgid "Rocket piece: %s"
 #~ msgstr "ロケットの部品：%s"
-
-#~ msgid "Lumi rattles back up into the yard. That was odd."
-#~ msgstr "Lumi はガタガタと庭に戻ってきた。いまのは何だったんだろう。"
-
-#~ msgid "Your chest is empty. Scoop some trash first."
-#~ msgstr "チェストが空っぽ。まずゴミを集めよう。"
-
-#~ msgid "Salvaged: %s"
-#~ msgstr "回収：%s"
 
 #~ msgid "SURGE  %s"
 #~ msgstr "サージ  %s"
 
-#~ msgid "Recovered: %s"
-#~ msgstr "発見：%s"
-
-#~ msgid "%s %s assembled. It looks around, then gets to work.%s"
-#~ msgstr "%s %s 組み立て完了。きょろきょろしてから、仕事に取りかかった。%s"
-
-#~ msgid "%s fleet upgraded to %s."
-#~ msgstr "%s フリートを %s にアップグレード。"
-
-#~ msgid "Fleet %d / %d"
-#~ msgstr "フリート %d / %d"
-
-#~ msgid "Good! Your robots will work here first."
-#~ msgstr "いいね！ロボットはまずここで働くよ。"
-
-#~ msgid "Skimming junk off the lake."
-#~ msgstr "湖のゴミをすくっている。"
-
-#~ msgid "No junk on the lakes here."
-#~ msgstr "このあたりの湖にゴミはない。"
-
-#~ msgid "Hello! Looking around."
-#~ msgstr "こんにちは！まわりを見ているよ。"
-
-#~ msgid "Tipping junk into the baler."
-#~ msgstr "ゴミをベーラーに入れている。"
-
-#~ msgid "%s %s assembled. It looks around, then gets to work."
-#~ msgstr "%s %s 組み立て完了。きょろきょろしてから、仕事に取りかかった。"
-
 #~ msgid "HEX CLEAN!  +%s"
 #~ msgstr "ヘックス クリーン！  +%s"
-
-#~ msgid "Something metal surfaced in the cleared ground."
-#~ msgstr "片づいた地面から何か金属のものが出てきた。"
-
-#~ msgid "The duck has taught you everything it knows. Quack."
-#~ msgstr "アヒルは知っていることを全部教えてくれた。グワッ。"
-
-#~ msgid "Every curiosity on the list, found. Lumi's collection compartment is very full of memories."
-#~ msgstr "リストの珍品をぜんぶ見つけた。Lumi のコレクション室は思い出でいっぱい。"
-
-#~ msgid "Baler in! Fill your chest, then press [%s] for a bale."
-#~ msgstr "ベーラー設置！チェストを満たして [%s] でベールを作ろう。"
-
-#~ msgid "Your detector's found a robot part buried nearby. Follow the BURIED PART reading; it beeps once you're right on top of it."
-#~ msgstr "探知機が近くに埋まったロボットのパーツを見つけたよ。「埋もれたパーツ」の表示を追って。真上に来るとピッと鳴るよ。"
-
-#~ msgid "A part is buried nearby! Walk toward it until it beeps, then dig it up."
-#~ msgstr "近くにパーツが埋まっている！ピッと鳴るまで近づいて、掘り出そう。"
-
-#~ msgid "Too heavy. Upgrade Lift at the bench."
-#~ msgstr "重すぎる。作業台でリフト力をアップグレードしよう。"
-
-#~ msgid "Something surfaced in the cleared ground. A memory shard."
-#~ msgstr "片づいた地面から何かが出てきた。メモリーの破片だ。"
-
-#~ msgid "Relay signal %d%%. WREN can reach you."
-#~ msgstr "中継信号 %d%%。WRENの声が届く。"
-
-#~ msgid "Relay signal %d%%. WREN comes through clearer."
-#~ msgstr "中継信号 %d%%。WRENの声がはっきりしてきた。"
-
-#~ msgid "Fix the Settlers' old bench: press  {interact}"
-#~ msgstr "入植者の古い作業台を直す：  {interact}  を押す"
-
-#~ msgid "Bring your chest to the trash bin"
-#~ msgstr "胸のゴミをゴミ箱へ運ぶ"
-
-#~ msgid "Wilderness: %s. New ground, new junk, new colours under it."
-#~ msgstr "荒野：%s。新しい土地、新しいガラクタ、その下に新しい色。"
-
-#~ msgid "Somewhere under the junk."
-#~ msgstr "ガラクタの下のどこか。"
-
-#~ msgid "Requests reward: %s. Paint your fleet with it in the Locker."
-#~ msgstr "依頼の報酬：%s。ロッカーで艦隊を塗装できます。"
-
-#~ msgid "Best fleet: %s"
-#~ msgstr "最高のフリート：%s"
 
 #~ msgid "%d pieces grabbed at 3x"
 #~ msgstr "3倍で %d 個ゲット"
@@ -17362,158 +17128,8 @@ msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いて
 #~ msgid "The surge faded. Next time!"
 #~ msgstr "ラッシュが終わった。また次回！"
 
-#~ msgid "Wake %d old stations on %s to level %d (%d so far)"
-#~ msgstr "古いステーションを%dか所(%s)、レベル%dまで目覚めさせよう(現在%dか所)"
-
-#~ msgid "compartment size"
-#~ msgstr "コンテナ容量"
-
-#~ msgid "%s spotted a Settler Fragment glinting in the junk: +%d parts."
-#~ msgstr "%s がガラクタの中で光る入植者の欠片を見つけた：+%d パーツ。"
-
-#~ msgid "You found a CD: %s! Press %s to play it any time."
-#~ msgstr "CDを見つけた：%s！%s でいつでも聞けるよ。"
-
-#~ msgid "WREN can only reach you through the relay. Each tier makes her clearer."
-#~ msgstr "WRENは中継塔を通してしか話せない。段階が上がるほど声がはっきりする。"
-
-#~ msgid "Find the little lantern bot in the junk"
-#~ msgstr "ガラクタの中の小さなランタンボットを見つける"
-
-#~ msgid "Glim! He held on to your pod the whole way down, just to stay with you. Welcome back, little light."
-#~ msgstr "Glim！きみと一緒にいたくて、落ちるあいだずっとポッドにつかまっていたんだ。おかえり、小さな光。"
-
-#~ msgid "Glim blinks awake. He held on to the pod the whole way down, just to stay with Lumi."
-#~ msgstr "Glim がぱちぱち目を覚ました。Lumi と一緒にいたくて、落ちるあいだずっとポッドにつかまっていたんだ。"
-
-#~ msgid "Tap %s: Glim scans your hex for junk you missed. Hold %s for his upgrades."
-#~ msgstr "%s をタップ：Glim がヘックスをスキャンして取り残したガラクタを探す。%s 長押しでアップグレード。"
-
-#~ msgid "A little lantern bot flickers awake in the junk beside you: Glim! He'll light the way at night."
-#~ msgstr "すぐそばのガラクタの中で、小さなランタンボットがまたたいて目を覚ました：Glim！夜は道を照らしてくれる。"
-
-#~ msgid "Something in the junk blinks back at you: Glim, a little lantern bot! He'll light the way at night."
-#~ msgstr "ガラクタの中から何かがまばたきを返してきた：小さなランタンボットの Glim！夜は道を照らしてくれる。"
-
-#~ msgid "All clear here!"
-#~ msgstr "ここはすっかりきれい！"
-
-#~ msgid "Tiers"
-#~ msgstr "ティア"
-
-#~ msgid "Fleet"
-#~ msgstr "艦隊"
-
-#~ msgid "%s installed. New workbench tab: %s"
-#~ msgstr "%s を取り付けた。作業台の新しいタブ：%s"
-
-#~ msgid "Nothing new to build right now. New buildings unlock as you play."
-#~ msgstr "今は新しく建てるものはありません。遊ぶうちに新しい建物が解放されます。"
-
-#~ msgid "Junk removed"
-#~ msgstr "取り除いたガラクタ"
-
-#~ msgid "Best hub level"
-#~ msgstr "最高基地レベル"
-
-#~ msgid "MADE WITH LOVE AND JUNK"
-#~ msgstr "愛とガラクタでできています"
-
-#~ msgid "Mix: how many of each it builds in turn. New robots go to the hub that needs them most."
-#~ msgstr "ミックス：それぞれを何台ずつ順番に作るか。新しいロボットは、いちばん必要な基地へ行く。"
-
-#~ msgid "lantern bot"
-#~ msgstr "ランタンボット"
-
-#~ msgid "Survey"
-#~ msgstr "調査"
-
-#~ msgid "Verdance  ·  seed-keeper's survey"
-#~ msgstr "Verdance  ·  種の守り手の調査"
-
-#~ msgid "Hubs"
-#~ msgstr "基地"
-
-#~ msgid "Surveyed %s ago%s"
-#~ msgstr "%s前に調査%s"
-
-#~ msgid "Re-survey      %s cubes"
-#~ msgstr "再調査      %s キューブ"
-
-#~ msgid "A launch pad: rockets to the next district"
-#~ msgstr "発射台：次の地区へロケットで"
-
 #~ msgid "LOCKED"
 #~ msgstr "未解放"
-
-#~ msgid "You can buy this now!"
-#~ msgstr "いま買えるよ！"
-
-#~ msgid "Style Lumi and every robot: colours, eyes, head pieces, toppers, fleet paint. New pieces unlock as you play."
-#~ msgstr "Lumiとすべてのロボットを着せ替え：色、目、頭パーツ、飾り、艦隊の塗装。新しいパーツは遊ぶうちに解放されます。"
-
-#~ msgid "Bots"
-#~ msgstr "ボット"
-
-#~ msgid "Crew"
-#~ msgstr "クルー"
-
-#~ msgid "Tier"
-#~ msgstr "ティア"
-
-#~ msgid "Fleet upgrades"
-#~ msgstr "艦隊アップグレード"
-
-#~ msgid "%d built  ·  full: more spots with hub levels"
-#~ msgstr "%d台  ·  満員：ハブレベルで枠が増えます"
-
-#~ msgid "No other hubs found yet."
-#~ msgstr "ほかの基地はまだ見つかっていない。"
-
-#~ msgid "Bales recycled %d   ·   Junk destroyed %s kg   ·   Parts %s"
-#~ msgstr "リサイクルしたベール %d   ·   破壊したガラクタ %s kg   ·   パーツ %s"
-
-#~ msgid "Salvaged pipe and corrugated iron over the workbench, with a work lamp. Shelter for the crew."
-#~ msgstr "作業台の上に拾った配管と波板、作業灯つき。クルーの雨よけ。"
-
-#~ msgid "A patched portable generator by the lean-to. It hums; the yard feels lived in."
-#~ msgstr "差し掛け小屋のそばの、継ぎはぎの携帯発電機。うなる音で庭に生活感が出る。"
-
-#~ msgid "A chunky old CD player on a crate by the fence. Plays the discs you find."
-#~ msgstr "柵のそばの木箱に載った古くてごつい CD プレーヤー。見つけたディスクを再生します。"
-
-#~ msgid "A tall steel locker by the bench. Open it to change Lumi's look, Glim's and your robots'."
-#~ msgstr "作業台のそばの背の高い鋼鉄ロッカー。開けるとLumi、Glim、ロボットの見た目を変えられる。"
-
-#~ msgid "A robot workshop of its own in the yard. Walk up to it to build robots."
-#~ msgstr "庭にある専用のロボット工房。近づくとロボットを作れる。"
-
-#~ msgid "Shuttle"
-#~ msgstr "シャトル"
-
-#~ msgid "A small one-seat shuttle, built on the pad. It flies Lumi to the other old bases."
-#~ msgstr "発着場で組み立てる、1人乗りの小さなシャトル。Lumiをほかの古い基地へ運ぶ。"
-
-#~ msgid "The little lantern bot who held on to your pod all the way down. Patch him up and he'll follow you and light the way."
-#~ msgstr "落ちるあいだずっときみのポッドにつかまっていた、小さなランタンのボット。直してあげると、ついてきて道を照らしてくれる。"
-
-#~ msgid "A little floating camera bot with a big lens for a face. Builds once; then he follows Lumi from base to base and photo mode opens."
-#~ msgstr "大きなレンズの顔をした、浮かぶ小さなカメラボット。一度建てると拠点から拠点へルミについて来て、フォトモードが開く。"
-
-#~ msgid "Cardboard boxes, bags and old gloves. Paper is the one kind of junk that is already trying to become soil. Lumi helps it along."
-#~ msgstr "段ボール箱、袋、古い手袋。紙は、もう自分から土になろうとしている唯一のガラクタ。Lumi はそれをちょっと手伝う。"
-
-#~ msgid "The one place junk was supposed to go. Lumi salutes it every time he passes."
-#~ msgstr "ガラクタが行くはずだった唯一の場所。Lumi は通るたびに敬礼する。"
-
-#~ msgid "Where: Wherever the junk is still piled up."
-#~ msgstr "場所：ガラクタがまだ積まれているところ。"
-
-#~ msgid "Medic cross, tool box, and a case of spares for any bot in need."
-#~ msgstr "救護の十字マークに工具箱、困っているボットのための予備パーツケース。"
-
-#~ msgid "Repair 3 outposts or upgrade a robot fleet to Mk III"
-#~ msgstr "前哨基地を3つ直すか、ロボット隊を Mk III に強化する"
 
 #~ msgid "Salvage Surge"
 #~ msgstr "サルベージラッシュ"
@@ -17526,105 +17142,6 @@ msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いて
 
 #~ msgid "Rain. Your plants stay watered while it lasts."
 #~ msgstr "雨だ。降っている間、植物は水やりいらず。"
-
-#~ msgid "A brighter, wider lantern for night shifts."
-#~ msgstr "夜勤用の、もっと明るく広いランタン。"
-
-#~ msgid "Pings the junk left in your hex. Upgrades reach the hexes around you and recharge faster."
-#~ msgstr "ヘックスに残ったガラクタを探知する。アップグレードで周りのヘックスまで届き、チャージも速くなる。"
-
-#~ msgid "Glim pings on his own every few seconds."
-#~ msgstr "Glim が数秒ごとに自分でスキャンする。"
-
-#~ msgid "A gentle tractor tug: tiny pieces scoot toward Lumi."
-#~ msgstr "やさしいトラクタービーム：小さなかけらが Lumi のほうへすべってくる。"
-
-#~ msgid "An old Settler cleanup station: pipe frame, tin roof, a bench."
-#~ msgstr "入植者の古いおそうじステーション。パイプの骨組み、トタン屋根、作業台。"
-
-#~ msgid "Depot Station"
-#~ msgstr "デポステーション"
-
-#~ msgid "Small cleaner. Picks junk in its hex and leaves bales behind."
-#~ msgstr "小さな清掃ロボ。自分のヘックスのガラクタを拾い、ベールを残していく。"
-
-#~ msgid "Fork cart. Carries loose bales to the scale."
-#~ msgstr "フォークカート。ばらばらのベールをはかりへ運ぶ。"
-
-#~ msgid "Hover pontoon bot with a net arm. Skims floating junk off the lake and leaves bales on the shore for haulers."
-#~ msgstr "網アームを持つホバーポンツーンロボ。湖に浮かぶガラクタをすくい、運搬係のために岸へベールを置いていく。"
-
-#~ msgid "hub level"
-#~ msgstr "拠点レベル"
-
-#~ msgid "Upgrade a hub to level 2"
-#~ msgstr "拠点をレベル2に強化"
-
-#~ msgid "Upgrade a hub to level 3"
-#~ msgstr "拠点をレベル3に強化"
-
-#~ msgid "A ribbed skip on a calibrated scale with a warning beacon. Honest weights, better pay."
-#~ msgstr "校正済みのはかりに載った、警告灯つきのリブ付きスキップ。正直な重さで、支払いもアップ。"
-
-#~ msgid "A clean white shredder with twin rotors and a scanner seam. It shreds every bale and pays the best rate."
-#~ msgstr "ツインローターとスキャナーの線が入った白いシュレッダー。すべての梱をシュレッドし、最高値で買い取る。"
-
-#~ msgid "Fit the bale press in your chest. A tight bale recycles with nothing wasted: far more cubes than loose trash."
-#~ msgstr "胸にベールプレスを取りつける。ぎゅっと固めたベールはむだなくリサイクルできて、ばらのゴミよりずっと多くのキューブになる。"
-
-#~ msgid "Stronger lift beams. Level 1: medium junk (jerrycans, crates). Level 2: large junk (tyres, TVs, fridges)."
-#~ msgstr "より強いリフトビーム。Lv 1：中くらいのガラクタ（ポリタンク、木箱）。Lv 2：大きなガラクタ（タイヤ、テレビ、冷蔵庫）。"
-
-#~ msgid "Longer arms, wider sweeps."
-#~ msgstr "長い腕、広いひと振り。"
-
-#~ msgid "Oiled treads. Still squeaky."
-#~ msgstr "油をさしたキャタピラ。それでもキーキー鳴る。"
-
-#~ msgid "Balance one more bale on your back."
-#~ msgstr "背中にベールをもう1個のせてバランスをとる。"
-
-#~ msgid "Compactor Pressure"
-#~ msgstr "圧縮機の圧力"
-
-#~ msgid "Squish harder. Denser bales are worth more."
-#~ msgstr "もっと強くぎゅっと。密度の高いベールほど価値がある。"
-
-#~ msgid "Faster arms. Clinkier clinks."
-#~ msgstr "速い腕。カチャカチャがもっとカチャカチャ。"
-
-#~ msgid "Auto Compactor"
-#~ msgstr "オートコンパクター"
-
-#~ msgid "Presses a bale by itself when full. Perfect bales you press yourself still pay more."
-#~ msgstr "いっぱいになると自動でベールにする。自分で作ったパーフェクトベールのほうが高く売れる。"
-
-#~ msgid "A few loose pieces nearby drift toward you while scooping. Never heavy ones, never from inside a heap."
-#~ msgstr "すくっている間、近くのばらのかけらがいくつか寄ってくる。重いものや山の中のものは来ない。"
-
-#~ msgid "A bigger search coil. Picks up buried parts from further away."
-#~ msgstr "大きな探索コイル。埋まったパーツをもっと遠くから見つける。"
-
-#~ msgid "A bigger motor on the conveyor feeder. Bales ride faster."
-#~ msgstr "コンベアフィーダーのモーターを強化。ベールが速く運ばれる。"
-
-#~ msgid "Sharper shredder teeth and a hotter smelter. More parts per bale."
-#~ msgstr "よく切れるシュレッダーの刃と、より熱い溶鉱炉。ベール1つあたりのパーツが増える。"
-
-#~ msgid "Laser Reach"
-#~ msgstr "レーザーの射程"
-
-#~ msgid "Longer focusing lenses: grab junk from further away."
-#~ msgstr "長い集束レンズ：もっと遠くのガラクタをつかむ。"
-
-#~ msgid "Lock onto one more piece per scoop pulse."
-#~ msgstr "すくいパルスごとにロックできるかけらが1つ増える。"
-
-#~ msgid "Tunes the detector to strong pings: rare part signals show as a violet beam."
-#~ msgstr "探知機を強いピンに合わせる：レアパーツの信号が紫のビームで表示される。"
-
-#~ msgid "Little jets under the treads. Lumi floats over lakes instead of stopping at the shore."
-#~ msgstr "キャタピラの下の小さなジェット。Lumi は岸で止まらず、湖の上を浮いて進める。"
 
 #~ msgid "Salvage Surges"
 #~ msgstr "サルベージラッシュ"
@@ -20295,6 +19812,9 @@ msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いて
 #~ msgid "Verdance  ·  hand-held projection"
 #~ msgstr "Verdance  ·  携帯投影"
 
+#~ msgid "Bases"
+#~ msgstr "基地"
+
 #~ msgid "A whole hex is clean! The ground remembers its colors."
 #~ msgstr "ヘックスがまるごときれいに！大地が自分の色を思い出した。"
 
@@ -20321,6 +19841,9 @@ msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いて
 
 #~ msgid "Hold  {scoop}  to scoop junk"
 #~ msgstr "{scoop}  長押しでガラクタをすくう"
+
+#~ msgid "Empty your chest into the trash bin"
+#~ msgstr "胸のゴミをゴミ箱に空ける"
 
 #~ msgid "{interact}  at the workbench to upgrade"
 #~ msgstr "作業台で  {interact}  を押してアップグレード"
@@ -21407,648 +20930,3 @@ msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いて
 
 #~ msgid "Start a new game"
 #~ msgstr "新しいゲームをはじめる"
-
-#~ msgid "Lumi. Stop for a second. Look up."
-#~ msgstr "Lumi。ちょっと止まって。上を見て。"
-
-#~ msgid "Your core just hit full. Every bloom on Verdance is shining green, and the Cradle can see all of it."
-#~ msgstr "君のコアがいま満タンになった。Verdance じゅうの花が緑に輝いていて、Cradle号にはその全部が見えている。"
-
-#~ msgid "CRADLE:  GREEN DETECTED.  SEED-KEEPER LM-1 LOCATED.  BEGINNING DESCENT."
-#~ msgstr "CRADLE号：緑を検知。シードキーパー LM-1 の位置を特定。降下を開始する。"
-
-#~ msgid "Three hundred years we waited up there for proof the soil remembered how. You were the proof."
-#~ msgstr "三百年、上で待っていた。大地がやり方を覚えているという証拠を。君がその証拠だった。"
-
-#~ msgid "CRADLE:  WELCOME HOME, SMALL ROBOT.  ...WELCOME HOME, VERDANCE."
-#~ msgstr "CRADLE号：おかえり、小さなロボット。……おかえり、VERDANCE。"
-
-#~ msgid "It called you small. From the Cradle, that's a compliment. I checked."
-#~ msgstr "君を「小さい」って言ってたね。Cradle号が言うなら、それはほめ言葉だよ。確認した。"
-
-#~ msgid "The seed bays are open. From now on every bloom, anywhere on Verdance, fills the next Seed Ark wave."
-#~ msgstr "種子ベイが開いた。これからは Verdance のどこで咲いた花も、次のシードアークの波を満たしていく。"
-
-#~ msgid "Nothing is waiting to end, {name}. Nobody is keeping score. We're home. We just keep planting."
-#~ msgstr "終わりを待っているものは何もないよ、{name}。誰も点数をつけてない。私たちは帰ってきた。あとは植え続けるだけ。"
-
-#~ msgid "Objective complete  ·  %s"
-#~ msgstr "目標達成  ·  %s"
-
-#~ msgid "%d pieces of trash left around the crate"
-#~ msgstr "箱の周りにゴミが残り %d 個"
-
-#~ msgid "%d pieces picked up at 3x"
-#~ msgstr "3倍で %d 個拾った"
-
-#~ msgid "The surge faded. You picked up %d pieces at 3x. They pay when you make a bale."
-#~ msgstr "ラッシュが終わった。3倍で %d 個拾った。ベールを作ると数に入るよ。"
-
-#~ msgid "The surge faded."
-#~ msgstr "ラッシュが終わった。"
-
-#~ msgid "Okabe-Ito colours for hex progress, the chest meter and part rarity."
-#~ msgstr "ヘックスの進行、胸のメーター、パーツのレア度に Okabe-Ito 配色を使います。"
-
-#~ msgid "The First Seed"
-#~ msgstr "はじめての種"
-
-#~ msgid "Find the first seed."
-#~ msgstr "最初の種を見つける。"
-
-#~ msgid "Plant a seed."
-#~ msgstr "種を植える。"
-
-#~ msgid "Gardener"
-#~ msgstr "庭師"
-
-#~ msgid "Plant 100 seeds."
-#~ msgstr "種を100個植える。"
-
-#~ msgid "Plant your first seeds."
-#~ msgstr "はじめての種を植えよう。"
-
-#~ msgid "Keep planting."
-#~ msgstr "植え続けよう。"
-
-#~ msgid "Golden today, a puff of wishes tomorrow. Each seed rides the wind to a new patch of clean ground. It plants itself, if you let it."
-#~ msgstr "今日は金色、明日は願いのわた毛。種はひとつずつ風に乗って、新しいきれいな地面へ。そのままにしておけば、自分で根づく。"
-
-#~ msgid "Knee-high today. In a hundred years, a forest that smells of resin and rain. Lumi plants it carefully, for whoever comes after."
-#~ msgstr "今日はひざの高さ。百年後には、松やにと雨の香りがする森になる。Lumi はあとから来る誰かのために、丁寧に植える。"
-
-#~ msgid "Plant in the Dust Flats."
-#~ msgstr "ダストフラットに植えよう。"
-
-#~ msgid "A cold-hardy seed for the Frozen Port."
-#~ msgstr "フローズンポート向けの耐寒性の種。"
-
-#~ msgid "Plant on the drained streets of the Sunken City."
-#~ msgstr "水没都市の干上がった通りに植えよう。"
-
-#~ msgid "Plant in the Sunken City."
-#~ msgstr "水没都市に植えよう。"
-
-#~ msgid "Research the Seedling Blueprint."
-#~ msgstr "Seedling の設計図を研究しよう。"
-
-#~ msgid "A planter bot with a seed hopper on its back. It pats every seed into the soil, twice, just to be sure."
-#~ msgstr "背中に種のホッパーを背負った植え付けロボ。念のため、どの種も2回ずつ土をぽんぽんする。"
-
-#~ msgid "Research the Drip Blueprint."
-#~ msgstr "Drip の設計図を研究しよう。"
-
-#~ msgid "A watering bot with a sloshy tank. It makes a little happy gurgle when a plant drinks."
-#~ msgstr "ちゃぷちゃぷ揺れるタンクを持った水やりロボ。植物が水を飲むと、うれしそうにゴボッと鳴る。"
-
-#~ msgid "A helper that can clean, plant or water. Not the fastest at anything, but always where it is needed."
-#~ msgstr "清掃も植え付けも水やりもできる助っ人。どれも一番速くはないけれど、いつも必要な場所にいる。"
-
-#~ msgid "Old salt flats where a solar farm once powered half a continent. Sandstorms roll in every few minutes and bury cleaned ground again; Sustained hexes shelter their neighbours. The well is dry: Drips need Water Tanks."
-#~ msgstr "かつてソーラーファームが大陸の半分に電気を送っていた古い塩の平原。数分おきに砂嵐が来て、片づけた地面をまた埋めてしまう。維持されたヘックスは隣を守る。井戸は枯れている：Drip には給水タンクが必要。"
-
-#~ msgid "The wind picks up junk from the open flats and drops it on clean ground. Planted hexes are never touched, and Sustained hexes break the wind for every hex next to them."
-#~ msgstr "風はひらけた平原からガラクタを拾い、きれいな地面に落とす。植えたヘックスには決して触れず、維持されたヘックスは隣のすべてのヘックスの風よけになる。"
-
-#~ msgid "A ring of hexes in front of the base where the Cradle will set down. It has to be clean and Sustained before the ark will trust it."
-#~ msgstr "Cradle号が降り立つ、基地の前のヘックスの環。アークが信頼するには、きれいで維持されている必要がある。"
-
-#~ msgid "Where: The edges of Sustained ground."
-#~ msgstr "場所：維持された地面のふち。"
-
-#~ msgid "Where: Sustained and Thriving hexes."
-#~ msgstr "場所：維持・繁栄のヘックス。"
-
-#~ msgid "Where: Flowers on Sustained hexes."
-#~ msgstr "場所：維持されたヘックスの花。"
-
-#~ msgid "Bees came back with the blooms. Every flower bed that stays watered gets its own little hum."
-#~ msgstr "ミツバチは花といっしょに戻ってきた。水やりを欠かさない花壇には、それぞれ小さな羽音がある。"
-
-#~ msgid "Where: Lake shores once they're planted."
-#~ msgstr "場所：植物を植えたあとの湖岸。"
-
-#~ msgid "Where: Planted ground in the Dust Flats."
-#~ msgstr "場所：ダストフラットの植物を植えた地面。"
-
-#~ msgid "Where: Planted ground at the Frozen Port."
-#~ msgstr "場所：フローズンポートの植物を植えた地面。"
-
-#~ msgid "8% more seeds per bloom per level; each new world starts with 40 seeds per level in the pod (ready for when Lumi finds that world's seed tin)."
-#~ msgstr "レベルごとに花1つあたりの種が8%増える。新しい世界ではレベルごとに40個の種がポッドに入った状態で始まる（Lumi がその世界の種の缶を見つけたら使える）。"
-
-#~ msgid "Clean building blocks. The bin makes them from trash and bales. Everything is built from cubes. Bigger machines need many more."
-#~ msgstr "きれいな積み木ブロック。ゴミ箱がゴミやベールから作る。なんでもキューブで作る。大きな機械ほどたくさん必要。"
-
-#~ msgid "Old machine parts. Found in trash, dug out of the ground, or made by the recycler. Robots and bigger builds need them."
-#~ msgstr "古い機械のパーツ。ゴミの中で見つかる。地面から掘り出せる。リサイクラーでも作れる。ロボットや大きな建物に必要。"
-
-#~ msgid "Seeds"
-#~ msgstr "種"
-
-#~ msgid "SEEDS"
-#~ msgstr "種"
-
-#~ msgid "For planting. The compost press turns paper, card and spent blooms into seeds."
-#~ msgstr "植えるためのもの。コンポストプレスが紙、段ボール、咲き終わった花を種に変える。"
-
-#~ msgid "Buried under the trash. Clean the ground to find it."
-#~ msgstr "ゴミの下に埋まっている。地面をきれいにして見つけよう。"
-
-#~ msgid "Lumi finds a coin in his chest. SWEEP-O-TRON starts up: 'NEW CHALLENGER'."
-#~ msgstr "Lumi は胸の中でコインを見つけた。スイープ・オ・トロンが動きだす：「新たな挑戦者」"
-
-#~ msgid "The machine gives up its last can of FIZZ. SOLD OUT lights up."
-#~ msgstr "自販機が最後の FIZZ を一本出した。「売り切れ」のランプがつく。"
-
-#~ msgid "Inside: one bag of popcorn, three hundred years old and never popped."
-#~ msgstr "中にはポップコーンが一袋。三百年たっても、はじけていない。"
-
-#~ msgid "CAUTION: WET FLOOR. The floor has been dry for three hundred years."
-#~ msgstr "注意：床がぬれています。床は三百年、かわいたままだ。"
-
-#~ msgid "The old camera has been following Lumi. Lumi waves. Its red light blinks twice."
-#~ msgstr "古いカメラはずっと Lumi を追っていた。Lumi が手をふる。赤いランプが二回光った。"
-
-#~ msgid "The tyre tower wobbles, and holds. The duck on top does not move."
-#~ msgstr "タイヤの塔がぐらりとゆれて、もちこたえた。てっぺんのアヒルは動かない。"
-
-#~ msgid "'TODAY: A LIGHT DRIZZLE OF CONFETTI. TOMORROW: SMOOTH JAZZ.'"
-#~ msgstr "「今日：紙吹雪の小雨。明日：スムーズジャズ。」"
-
-#~ msgid "Lumi pins a ribbon on the potato: 1ST PLACE. It was the only entry."
-#~ msgstr "Lumi はジャガイモにリボンをつけた：1位。出品はこれひとつだった。"
-
-#~ msgid "A farm robot in a straw hat and an old coat, arms out, guarding a field of trash. No crows have come in three hundred years."
-#~ msgstr "麦わら帽子に古いコートを着て、腕を広げてゴミの畑を守る農場ロボット。三百年間、カラスは一羽も来なかった。"
-
-#~ msgid "The scarecrow robot creaks its arms down, then up again. It has been a very long shift."
-#~ msgstr "かかしロボットがギシギシと腕を下ろし、また上げる。とても長い勤務だった。"
-
-#~ msgid "PARKING NOTICE: overstay of 109,500 days. Lumi tucks the ticket back under the wiper."
-#~ msgstr "駐車通知：109,500日の超過。Lumi は切符をワイパーの下に戻した。"
-
-#~ msgid "A small, safe, warm glow. Lumi sits for a moment."
-#~ msgstr "小さくて、安全で、あたたかい光。Lumi は少しのあいだ座る。"
-
-#~ msgid "Lumi hops the hopscotch. The hover bowl counts as one foot."
-#~ msgstr "Lumi はけんけんぱをとぶ。ホバーボウルは片足に数える。"
-
-#~ msgid "A tiny, ancient tree, still green."
-#~ msgstr "小さな、とても古い木。まだ緑だ。"
-
-#~ msgid "Lumi's tin of Verdance soil. A little bit of home, already spilled on new ground."
-#~ msgstr "Lumi の缶に入った Verdance の土。ふるさとが少しだけ、もう新しい地面にこぼれている。"
-
-#~ msgid "A supply crate landed %s of you. Clear the trash around it."
-#~ msgstr "きみの%sに補給箱が落ちた。周りのゴミを片づけよう。"
-
-#~ msgid "Clear the trash around the crate"
-#~ msgstr "箱の周りのゴミを片づけよう"
-
-#~ msgid "Salvage Surge. A glowing hex %s of you: 3x cubes."
-#~ msgstr "サルベージラッシュ。きみの%sに光るヘックス：キューブ3倍。"
-
-#~ msgid "Trash from the glowing hex is worth 3x"
-#~ msgstr "光るヘックスのゴミは3倍の価値"
-
-#~ msgid "Rain! Your plants stay watered while it lasts."
-#~ msgstr "雨だ！降っている間、植物は水を切らさない。"
-
-#~ msgid "Plants stay watered while it rains"
-#~ msgstr "雨のあいだ植物は水やり不要"
-
-#~ msgid "A visitor %s of you! Sneak up, press {interact} for a photo."
-#~ msgstr "君の%sに訪問者！そっと近づいて {interact} で写真を撮ろう。"
-
-#~ msgid "Rare Part Signal %s of you! Follow the violet beam."
-#~ msgstr "君の%sにレアパーツの信号！紫の光を追おう。"
-
-#~ msgid "Plant %d sprouts"
-#~ msgstr "新芽を %d 本植える"
-
-#~ msgid "Grow %d plants to bloom"
-#~ msgstr "植物を %d 株咲かせる"
-
-#~ msgid "Get %d more hexes to Sustained"
-#~ msgstr "ヘックスをあと %d 個維持状態にする"
-
-#~ msgid "Get one more hex to Sustained"
-#~ msgstr "ヘックスをあと1つ維持状態にする"
-
-#~ msgid "A cyan glow ring under every robot."
-#~ msgstr "すべてのロボットの下にシアンの光の輪。"
-
-#~ msgid "Needs no water. Mocks the Drips."
-#~ msgstr "水いらず。Drip をからかう。"
-
-#~ msgid "A hologram fish that swims round your chest."
-#~ msgstr "胸のまわりを泳ぐホログラムの魚。"
-
-#~ msgid "Find the seed tin"
-#~ msgstr "種の缶を見つける"
-
-#~ msgid "Six stations awake, Lumi. Their robots can look after Verdance now."
-#~ msgstr "6つのステーションが目覚めたよ、Lumi。あとはロボットたちがVerdanceを見てくれる。"
-
-#~ msgid "The drive is ready, Lumi. But we can't reach Ochre yet. Its sky is still full of dust."
-#~ msgstr "ドライブの準備ができたよ、Lumi。でもまだ Ochre には行けない。空がまだほこりだらけなの。"
-
-#~ msgid "So we stay a while. Every town we clean makes Verdance greener for the Settlers."
-#~ msgstr "だから、もう少しここにいよう。町をきれいにするたびに、Verdance は入植者たちのために緑になっていくよ。"
-
-#~ msgid "To be continued: the trip to Ochre comes in a future update. Keep restoring Verdance!"
-#~ msgstr "つづく：Ochre への旅は今後のアップデートで。Verdance の再生を続けよう！"
-
-#~ msgid "To be continued"
-#~ msgstr "つづく"
-
-#~ msgid "Your robots keep cleaning while you wait. Stay as long as you like and keep making Verdance green."
-#~ msgstr "待っているあいだも、ロボットたちは掃除を続けるよ。好きなだけここにいて、Verdance をもっと緑にしよう。"
-
-#~ msgid "An old base off the route. Wake it for parts."
-#~ msgstr "ルートから外れた古い基地。起こすとパーツがもらえる。"
-
-#~ msgid "An old base off the route. Wake it for cubes."
-#~ msgstr "ルートから外れた古い基地。起こすとキューブがもらえる。"
-
-#~ msgid "The repaired workbench: upgrades for Lumi and things to build."
-#~ msgstr "直した作業台：Lumi のアップグレードと、作れるもの。"
-
-#~ msgid "Lumi. There you are."
-#~ msgstr "Lumi。そこにいたのね。"
-
-#~ msgid "Lumi. I hear you. Thin, but I hear you."
-#~ msgstr "Lumi。聞こえるよ。かすかだけど、聞こえる。"
-
-#~ msgid "Better. I lose fewer of your words now."
-#~ msgstr "よくなった。きみの言葉を、前ほど聞きのがさない。"
-
-#~ msgid "Much better. I can hear the wind where you are."
-#~ msgstr "ずっとよくなった。きみのいる場所の風の音が聞こえる。"
-
-#~ msgid "Clear now. As if you were still up here in the dome."
-#~ msgstr "はっきり聞こえる。きみがまだ、この上のドームにいるみたい。"
-
-#~ msgid "One of the old cleaners, working again. I had stopped hoping to see that."
-#~ msgstr "昔のそうじロボットが、また働いている。もう見られないと思っていた。"
-
-#~ msgid "A robot at work down there. The first in three hundred years."
-#~ msgstr "下でロボットが働いている。三百年ぶりに。"
-
-#~ msgid "{robot} is working. The first new robot on Verdance in three hundred years."
-#~ msgstr "{robot} が働いている。Verdance で三百年ぶりの、新しいロボット。"
-
-#~ msgid "A new robot. The old ones sounded just like that."
-#~ msgstr "新しいロボット。昔のロボットたちも、ちょうどこんな音だった。"
-
-#~ msgid "{robot} is at work. The Settlers would know that sound."
-#~ msgstr "{robot} が働いている。入植者たちなら、この音がわかるはず。"
-
-#~ msgid "You are building a crew, Lumi. You won't be alone down there much longer."
-#~ msgstr "仲間が増えていくね、Lumi。そこでひとりなのも、もう長くない。"
-
-#~ msgid "That is Verdance. All of it."
-#~ msgstr "あれが Verdance。そのすべて。"
-
-#~ msgid "The whole planet. Blue is water. The rest is waiting for you."
-#~ msgstr "星のぜんぶ。青いのは水。残りはきみを待っている。"
-
-#~ msgid "I have looked at this map every day for three hundred years. Today a part of it changed."
-#~ msgstr "三百年、毎日このマップを見てきた。今日、その一部が変わった。"
-
-#~ msgid "Every lit hex on that map is one you cleaned."
-#~ msgstr "マップで光っているヘックスは、どれもきみがきれいにしたところ。"
-
-#~ msgid "Robots are built from parts. Old electronics hold some. The ground holds more."
-#~ msgstr "ロボットはパーツで作るの。古い電化製品の中に少し。地面の下にはもっとある。"
-
-#~ msgid "Parts hide in old electronics, and under the ground. Your detector beeps when one is near."
-#~ msgstr "パーツは古い電化製品の中や、地面の下にかくれている。近くにあると、探知機がピッと鳴るよ。"
-
-#~ msgid "Night on your side. I'm still here."
-#~ msgstr "そっちは夜ね。わたしはここにいるよ。"
-
-#~ msgid "Night down there. Less haze than before. I can see your lamp."
-#~ msgstr "そっちは夜。もやは前より薄い。きみの明かりが見える。"
-
-#~ msgid "The sky is clearer tonight. I can see your town from here."
-#~ msgstr "今夜は空が澄んでいる。ここからきみの町が見える。"
-
-#~ msgid "Clean ground under the stars. I waited a long time to see that."
-#~ msgstr "星の下の、きれいな地面。これを見るのを、長いあいだ待っていた。"
-
-#~ msgid "A rubber duck. It outlasted the whole town."
-#~ msgstr "ゴムのアヒル。町がなくなっても、残っていたのね。"
-
-#~ msgid "A rubber duck on a hydrant. Somebody put it there to make people smile. It still works."
-#~ msgstr "消火栓の上のゴムのアヒル。だれかが、みんなを笑顔にしたくて置いたの。いまも効いている。"
-
-#~ msgid "The duck is still on its hydrant. Three hundred years, and nobody took it down."
-#~ msgstr "アヒルはまだ消火栓の上にいる。三百年、だれも下ろさなかった。"
-
-#~ msgid "Music. I know that song."
-#~ msgstr "音楽。この曲、知っている。"
-
-#~ msgid "The jukebox. It plays when someone works nearby. The diner cook put it on every night at closing."
-#~ msgstr "ジュークボックス。近くでだれかが働くと鳴るの。ダイナーのコックは、毎晩店を閉めるときにかけていた。"
-
-#~ msgid "Music on the ground again. Keep working, {name}. It plays as long as you do."
-#~ msgstr "地上にまた音楽が流れている。続けて、{name}。あなたが働くあいだ、鳴りつづけるから。"
-
-#~ msgid "Those robots on the wall. I knew them."
-#~ msgstr "壁のあのロボットたち。知っている子たちよ。"
-
-#~ msgid "The last cleanup crew painted that. 'Back after lunch.' They meant it."
-#~ msgstr "最後の清掃クルーが描いたの。「昼休み後に戻ります」。本気だったのよ。"
-
-#~ msgid "They meant to come back, {name}. You came instead. They would be glad."
-#~ msgstr "戻るつもりだったのよ、{name}。かわりにあなたが来た。きっと喜ぶわ。"
-
-#~ msgid "Five garden gnomes. Somebody loved this street."
-#~ msgstr "庭のノームが5体。だれかがこの通りを大切にしていたのね。"
-
-#~ msgid "All five gnomes. They stood guard here the whole time. Nobody told them to stop."
-#~ msgstr "ノームが5体そろった。ずっとここを守っていたの。だれも「もういい」と言わなかったから。"
-
-#~ msgid "The gnomes are together again. This street had a garden once."
-#~ msgstr "ノームがまたそろった。この通りには、むかし庭があったの。"
-
-#~ msgid "A letter for later. It is later now."
-#~ msgstr "未来にあてた手紙。いまが、その未来よ。"
-
-#~ msgid "Class 4B. They thought the robots would be done by now. We are late. We are coming."
-#~ msgstr "4年B組。いまごろはロボットがぜんぶ終わらせていると思っていたのね。遅くなった。でも、いま向かっている。"
-
-#~ msgid "They wanted gardens on every roof. Let's give them that."
-#~ msgstr "どの屋根にも庭がほしかったのね。かなえてあげましょう。"
-
-#~ msgid "An old game machine. It still turns on."
-#~ msgstr "古いゲーム機。まだ電源が入る。"
-
-#~ msgid "SWEEP-O-TRON. A game about a small robot cleaning a city. I played it for three years, through a service port."
-#~ msgstr "スイープ・オ・トロン。小さなロボットが街をそうじするゲーム。わたしは保守用ポートから三年遊んだ。"
-
-#~ msgid "The high score is mine. I had a lot of time."
-#~ msgstr "ハイスコアはわたしのもの。時間はたくさんあったから。"
-
-#~ msgid "Biscuit. Someone loved him."
-#~ msgstr "ビスケット。だれかに愛されていたのね。"
-
-#~ msgid "Biscuit. Someone printed three posters for a robot cat. People were like that."
-#~ msgstr "ビスケット。ロボットのネコのために、ポスターを三枚も刷った人がいた。人って、そういうものだった。"
-
-#~ msgid "He still purrs. I will keep his collar number, in case anyone asks."
-#~ msgstr "まだゴロゴロいっている。首輪の番号は覚えておく。だれかにきかれたときのために。"
-
-#~ msgid "One can left. It kept it for us."
-#~ msgstr "一本だけ残っている。わたしたちのために取っておいてくれたのね。"
-
-#~ msgid "The last can of FIZZ. The machine held on to it for three hundred years."
-#~ msgstr "最後の FIZZ。自販機は三百年、これを守っていた。"
-
-#~ msgid "Sold out, at last. Leave the can, {name}. It is very old."
-#~ msgstr "やっと売り切れ。缶はそのままにして、{name}。とても古いから。"
-
-#~ msgid "Those five stars. That is my name up there."
-#~ msgstr "あの5つの星。あそこにあるのが、わたしの名前。"
-
-#~ msgid "The Wren. Five stars over Old Town. The Settlers named me after something you can see from anywhere."
-#~ msgstr "「ミソサザイ」。旧市街の上の5つの星。入植者たちは、どこからでも見えるものの名前をわたしにくれた。"
-
-#~ msgid "When you are alone down there, look up. Five stars. I am right beside them."
-#~ msgstr "下でひとりのときは、空を見て。5つの星。わたしはそのすぐとなりにいる。"
-
-#~ msgid "A phone, still ringing. Nobody is left to answer."
-#~ msgstr "電話がまだ鳴っている。出る人は、もういない。"
-
-#~ msgid "It has been on hold since before the Settlers left. The music outlasted the phone company."
-#~ msgstr "入植者たちが去る前から、ずっと保留のまま。保留の音楽のほうが、電話会社より長く残った。"
-
-#~ msgid "If anyone ever answers, I would like to hear what they say."
-#~ msgstr "いつかだれかが出たら、なんと言うのか聞いてみたい。"
-
-#~ msgid "All of it, kept."
-#~ msgstr "ぜんぶ、残せた。"
-
-#~ msgid "Every plinth is full. Whoever comes next will know who lived here, and what they loved."
-#~ msgstr "すべての台座が埋まった。次に来る人は、ここにだれが暮らし、何を愛していたかを知るでしょう。"
-
-#~ msgid "You didn't only clean this world, {name}. You remembered it."
-#~ msgstr "あなたはこの星をきれいにしただけじゃない、{name}。覚えていてくれたのよ。"
-
-#~ msgid "The last broadcast. 'We will be back.'"
-#~ msgstr "最後の放送。「また帰ってくる」"
-
-#~ msgid "That was the last news from Old Town. The rigs, the waste, the ships up to me. I carried every one of those people."
-#~ msgstr "あれが旧市街の最後のニュース。採掘機、ゴミ、わたしへ上がってくる船。あの人たちをみんな、わたしが運んだ。"
-
-#~ msgid "'We will be back.' They meant it. I still have the passenger list."
-#~ msgstr "「また帰ってくる」。本気だったのよ。乗客名簿は、いまも持っている。"
-
-#~ msgid "Small. Slow. Alive."
-#~ msgstr "小さい。ゆっくり。生きている。"
-
-#~ msgid "A snail. A living snail, {name}. The first animal I have seen down there in a very long time."
-#~ msgstr "カタツムリ。生きているカタツムリよ、{name}。下で動物を見るのは、ほんとうに久しぶり。"
-
-#~ msgid "Gus does not know about the Cradle, or any of it. He is doing well."
-#~ msgstr "ガスは Cradle のことも、ほかのことも何も知らない。元気にやっている。"
-
-#~ msgid "They are still waiting."
-#~ msgstr "まだ待っているのね。"
-
-#~ msgid "Two of the old cleaners, stopped in the middle of lunch. Nobody told them to stand up."
-#~ msgstr "昔の清掃ロボットが二体、お昼の途中で止まったまま。だれも「立って」と言わなかったの。"
-
-#~ msgid "When the Greenfall comes, I will try to wake them."
-#~ msgstr "Greenfall のときが来たら、起こしてみる。"
-
-#~ msgid "It still beeps."
-#~ msgstr "まだピーッと鳴る。"
-
-#~ msgid "Popcorn, three hundred years old and never popped. The oven beeps when someone works nearby."
-#~ msgstr "三百年たっても、はじけていないポップコーン。近くでだれかが働くと、レンジがピーッと鳴る。"
-
-#~ msgid "It beeps as if to say 'nearly done'. Nearly, yes."
-#~ msgstr "「もうすぐできます」と言うみたいに鳴る。そうね、もうすぐ。"
-
-#~ msgid "A warning sign. The floor has been dry a long time."
-#~ msgstr "注意の看板。床はずっと前からかわいている。"
-
-#~ msgid "That sign has warned nobody for three hundred years. It never fell over."
-#~ msgstr "あの看板は三百年、だれにも注意していない。それでも倒れなかった。"
-
-#~ msgid "When the rain comes back, that sign will be right again."
-#~ msgstr "雨が戻ってきたら、あの看板はまた正しくなる。"
-
-#~ msgid "It is watching you. It is counting."
-#~ msgstr "あなたを見ている。数えているの。"
-
-#~ msgid "An old street camera. It counts everything that moves. For three hundred years it counted nothing."
-#~ msgstr "古い街角のカメラ。動くものをぜんぶ数えるの。三百年、数えるものは何もなかった。"
-
-#~ msgid "Wave when you pass it, {name}. It has been alone a long time."
-#~ msgstr "通るときは手をふってあげて、{name}。ずっとひとりだったから。"
-
-#~ msgid "It is still standing."
-#~ msgstr "まだ立っている。"
-
-#~ msgid "Eight tyres and a duck. Someone stacked that on a dare, and it never fell."
-#~ msgstr "タイヤ8本とアヒル1羽。だれかが度胸試しで積んで、一度も倒れなかった。"
-
-#~ msgid "If that tower ever falls, I will be sorry."
-#~ msgstr "あの塔がいつか倒れたら、さびしく思う。"
-
-#~ msgid "One sock."
-#~ msgstr "靴下が片方。"
-
-#~ msgid "One sock. The Settlers never found the other one either."
-#~ msgstr "靴下が片方。もう片方は、入植者たちも見つけられなかった。"
-
-#~ msgid "Keep it. The other one may still be out there."
-#~ msgstr "持っていて。もう片方も、まだどこかにあるかもしれない。"
-
-#~ msgid "Employee of the month. It is a cube."
-#~ msgstr "今月の優秀社員。キューブよ。"
-
-#~ msgid "The crews voted for that cube every month. It never took a day off."
-#~ msgstr "クルーは毎月あのキューブに投票した。一日も休まなかったから。"
-
-#~ msgid "They were proud of their work, {name}. You can tell."
-#~ msgstr "みんな自分の仕事を誇りに思っていたのよ、{name}。見ればわかる。"
-
-#~ msgid "A forecast. It is wrong."
-#~ msgstr "天気予報。はずれている。"
-
-#~ msgid "Three hundred years of wrong forecasts. It never stopped giving them."
-#~ msgstr "三百年、はずれつづけた予報。それでも一度もやめなかった。"
-
-#~ msgid "It says 'green, everywhere, soon'. This once, I think it is right."
-#~ msgstr "「もうすぐ、どこもかしこも緑」と言っている。今回だけは、当たると思う。"
-
-#~ msgid "A very large potato."
-#~ msgstr "とても大きなジャガイモ。"
-
-#~ msgid "Best in Show. Somebody grew that with care."
-#~ msgstr "品評会の一等賞。だれかが心をこめて育てたのね。"
-
-#~ msgid "Three hundred years, and it still has its ribbon."
-#~ msgstr "三百年たっても、リボンがついたまま。"
-
-#~ msgid "A signal. From above?"
-#~ msgstr "信号。上から？"
-
-#~ msgid "A crew on the moon, still sweeping. I did not know anyone else was still working."
-#~ msgstr "月の清掃クルーが、まだそうじを続けている。ほかにも働いている者がいたなんて、知らなかった。"
-
-#~ msgid "They said 'nice work'. To us. We are not alone, {name}."
-#~ msgstr "「いい仕事だ」と言ってくれた。わたしたちに。ひとりじゃないのよ、{name}。"
-
-#~ msgid "Notes. From the builders."
-#~ msgstr "メモ。作った人たちが残したもの。"
-
-#~ msgid "'Do not fix the rust.' I agree with the builders."
-#~ msgstr "「サビは直さないこと」。わたしも同じ考えよ。"
-
-#~ msgid "Whoever built all this cared about it. You can tell."
-#~ msgstr "これをぜんぶ作った人は、大切に思っていたのね。見ればわかる。"
-
-#~ msgid "A guard in the field."
-#~ msgstr "畑の見張り。"
-
-#~ msgid "A scarecrow robot, still at its post. No birds for three hundred years."
-#~ msgstr "かかしのロボット。まだ持ち場にいる。三百年、鳥は来ていない。"
-
-#~ msgid "When the birds come back, it will have work again."
-#~ msgstr "鳥が戻ってきたら、また仕事ができる。"
-
-#~ msgid "A net. A buoy."
-#~ msgstr "網。ブイ。"
-
-#~ msgid "The fishers hung their nets to dry. They have been dry a long time."
-#~ msgstr "漁師たちは網を干していった。もう長いあいだ、かわいたまま。"
-
-#~ msgid "When the water is clean, someone will fish here again."
-#~ msgstr "水がきれいになったら、まただれかがここで魚をとる。"
-
-#~ msgid "A parking fine. Very overdue."
-#~ msgstr "駐車違反の切符。ずいぶん期限をすぎている。"
-
-#~ msgid "Somebody fined that car for parking. The fine has grown for three hundred years."
-#~ msgstr "だれかがあの車に駐車違反の切符を切った。罰金は三百年、ふえつづけている。"
-
-#~ msgid "That car is not going anywhere. It would make a good planter."
-#~ msgstr "あの車はもうどこへも行かない。いい植木ばちになりそう。"
-
-#~ msgid "Stones, stacked. A path."
-#~ msgstr "積んだ石。道ね。"
-
-#~ msgid "Every walker added a stone. Now you have added one too."
-#~ msgstr "通った人はみんな、石をひとつ足していった。あなたもひとつ足したのね。"
-
-#~ msgid "A cairn means someone was here, and you are on the right way."
-#~ msgstr "ケルンは、だれかがここを通ったしるし。道は合っている。"
-
-#~ msgid "Warm. That reads as warm."
-#~ msgstr "あたたかい。センサーにそう出ている。"
-
-#~ msgid "A campfire. I can see it from up here. One small warm point."
-#~ msgstr "たき火。ここからも見える。小さな、あたたかい点がひとつ。"
-
-#~ msgid "Sit by the fire a while, {name}. You have earned it."
-#~ msgstr "火のそばで少し休んで、{name}。それだけのことをしたのだから。"
-
-#~ msgid "'Back in five.'"
-#~ msgstr "「5分で戻ります」"
-
-#~ msgid "'Back in five minutes.' I have waited longer than that for my crew, too."
-#~ msgstr "「5分で戻ります」。わたしも、仲間をそれより長く待ってきた。"
-
-#~ msgid "They did not come back in five minutes. We came back in the end. That counts."
-#~ msgstr "5分では戻らなかった。でも最後に、わたしたちが戻ってきた。それでいいの。"
-
-#~ msgid "New ground. I don't know this place."
-#~ msgstr "新しい土地。ここは知らない場所。"
-
-#~ msgid "This is the wild. No streets, no buildings. Only the land, and what was left on it."
-#~ msgstr "ここは荒野。通りも建物もない。あるのは土地と、そこに残されたものだけ。"
-
-#~ msgid "Open country. No streets, no walls. The same work."
-#~ msgstr "開けた土地。通りも壁もない。仕事は同じ。"
-
-#~ msgid "Every part of Verdance has its own colours under the trash. Let's see what these are."
-#~ msgstr "Verdance のどの場所にも、ゴミの下に自分の色がある。ここの色を見てみよう。"
-
-#~ msgid "A light came on, far out. That was you."
-#~ msgstr "遠くで明かりがひとつ、ついた。あなたがつけたのね。"
-
-#~ msgid "An outpost scale is working again. Your Haul Bugs have a shorter way now."
-#~ msgstr "前哨基地のはかりがまた動いている。Haul Bug の道のりが短くなった。"
-
-#~ msgid "An outpost is lit again. I watched those lights go out, one by one."
-#~ msgstr "前哨基地にまた明かりがついた。あの明かりがひとつずつ消えていくのを、わたしは見ていたの。"
-
-#~ msgid "Every outpost you repair brings the far ground closer."
-#~ msgstr "前哨基地をひとつ直すたびに、遠くの土地が近くなる。"
-
-#~ msgid "The outpost is stronger now."
-#~ msgstr "前哨基地が強くなった。"
-
-#~ msgid "The outpost is upgraded. Bales weigh in for more there."
-#~ msgstr "前哨基地をアップグレードした。あそこではかるベールは、前より高くなる。"
-
-#~ msgid "That outpost is growing into a small base. Good."
-#~ msgstr "あの前哨基地は、小さな基地に育ってきた。いいことね。"
-
-#~ msgid "That looks good there."
-#~ msgstr "そこ、よく合っている。"
-
-#~ msgid "A place to sit. The Settlers would like that."
-#~ msgstr "すわれる場所。入植者たちも、きっと気に入る。"
-
-#~ msgid "A bench, a lamp, a fountain. It looks like a place people would come back to."
-#~ msgstr "ベンチに、ランプに、噴水。人が帰ってきそうな場所に見える。"
-
-#~ msgid "Supply Drop! A crate landed %s of you. Clear the junk around it."
-#~ msgstr "補給投下！君の%sに箱が落ちた。周りのゴミを片付けよう。"

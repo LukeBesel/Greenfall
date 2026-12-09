@@ -23,7 +23,7 @@ func _ready() -> void:
 	_list = VBoxContainer.new()
 	_list.add_theme_constant_override("separation", 10)
 	add_child(_list)
-	_empty = BenchKit.body(tr("Nothing new to build yet. More opens as the base grows."), UITheme.MUTED)
+	_empty = BenchKit.body(tr("Nothing new to build right now. New buildings unlock as you play."), UITheme.MUTED)
 	add_child(_empty)
 	_built = BenchKit.body("", UITheme.MUTED, BenchKit.SMALL_SIZE)
 	add_child(_built)

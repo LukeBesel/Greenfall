@@ -442,7 +442,7 @@ func _refresh_visibility() -> void:
 			PropColliders.set_active(n, n.visible)  # [world2]
 			if n.visible and not was and not is_found(id):
 				Vfx.burst("sparkle", n.global_position + OrbitUp.up(n.global_position) * 0.5, Color(0.6, 0.95, 1.0))
-				EventBus.toast.emit(tr("Something metal lay under the trash."), "info")
+				EventBus.toast.emit(tr("Something metal surfaced in the cleared ground."), "info")
 		elif bool(e["final"]):
 			n.visible = is_found(id) or _parts_seen(id).size() >= int(e["def"].get("parts", 1))
 			PropColliders.set_active(n, n.visible)  # [world2]
@@ -942,7 +942,7 @@ func _duck_hint() -> String:
 	for sid: String in Designs.ids():  # [skins]
 		if not (sid in have) and PatchModel.VARIANTS.has(sid):
 			return tr("The duck squeaks a secret: \"%s\" unlocks the %s design.") % [Designs.unlock_text(sid), tr(str(PatchModel.VARIANTS[sid]["name"]))]
-	return tr("The duck has taught you everything it knows.")
+	return tr("The duck has taught you everything it knows. Quack.")
 
 
 func _play_jukebox() -> void:
@@ -1184,4 +1184,4 @@ func found(id: String) -> void:
 				w.say("egg_found", 1.0, true))
 	if found_count() == defs.size():
 		get_tree().create_timer(6.0, false).timeout.connect(func() -> void:
-			EventBus.toast.emit(tr("Every curiosity on the list is found."), "story"))
+			EventBus.toast.emit(tr("Every curiosity on the list, found. Lumi's collection compartment is very full of memories."), "story"))

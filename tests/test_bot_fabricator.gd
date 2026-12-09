@@ -180,7 +180,7 @@ func test_panel_is_one_simple_card() -> void:
 	var buttons: Array[Node] = p.find_children("*", "Button", true, false)
 	# - and + per type, and Pause.
 	assert_eq(buttons.size(), BotFabricator.types().size() * 2 + 1)
-	assert_string_contains(p._status.text, "Robots 0 / 6")
+	assert_string_contains(p._status.text, "Fleet 0 / 6")
 	var plus: Button = buttons[1] as Button if buttons.size() > 2 else null
 	if plus:
 		var t: String = BotFabricator.types()[0]

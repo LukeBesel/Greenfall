@@ -569,7 +569,7 @@ func _salvage_find(r: Robot, sc: Dictionary) -> void:
 		EventBus.toast.emit(tr("%s spotted something green and lucky: a Lucky Clover!") % r.robot_name, "story")
 	elif rng.randi() % maxi(int(sc.get("fragment_one_in", 10)), 1) == 0:
 		add_fragments(1)
-		EventBus.toast.emit(tr("%s found a Settler Fragment in the trash: +%d parts.") % [r.robot_name, int(FRAGMENT_PARTS)], "story")  # [money]
+		EventBus.toast.emit(tr("%s spotted a Settler Fragment glinting in the junk: +%d parts.") % [r.robot_name, int(FRAGMENT_PARTS)], "story")  # [money]
 	else:
 		var t: int = rng.randi() % maxi(Economy.parts.get("types", [1]).size(), 1)
 		var rar: int = 0 if rng.randf() < 0.7 else 1

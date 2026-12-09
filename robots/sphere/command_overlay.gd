@@ -204,7 +204,7 @@ static func hint_lines(p_cmd: SphereCommand) -> Array:
 	var pad: bool = p_cmd.using_pad
 	var what: String = TranslationServer.translate(str(PAINT_WHAT.get(p_cmd.role, PAINT_WHAT["clean"])))
 	if p_cmd.painted_now > 0:
-		what = TranslationServer.translate("Your robots will work here first.")
+		what = TranslationServer.translate("Good! Your robots will work here first.")
 	var how: String = TranslationServer.translate("Hold A: paint   Hold X: erase   %s: back") % back_key(true) if pad \
 		else TranslationServer.translate("Left mouse: paint   Right mouse: erase   %s: back") % back_key(false)
 	if p_cmd.roles().size() > 1:

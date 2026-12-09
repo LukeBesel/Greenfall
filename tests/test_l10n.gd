@@ -243,7 +243,7 @@ func test_early_game_strings_translated() -> void:
 	var data: Dictionary = Economy.read_json("res://data/objectives.json")
 	for o: Dictionary in data.get("objectives", []):
 		assert_true(ids.has(str(o.get("text", ""))), "objective '%s' is in the POT (run tools/extract_strings.py)" % o.get("text", ""))
-	for must: String in ["Hover Jets", "Repair Glim", "Where to?", "Chest Size", "You can buy this now."]:
+	for must: String in ["Hover Jets", "Repair Glim", "Where to?", "Chest Size", "You can buy this now!"]:
 		assert_true(ids.has(must), "'%s' is an early-game msgid" % must)
 	for l: String in FULL:
 		var t: Translation = load("res://locale/%s.po" % l)

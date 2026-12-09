@@ -1192,7 +1192,7 @@ static func _part_shuttle() -> void:
 		await tree.create_timer(0.25).timeout
 	_check(not ShuttleBuild.building and os_.rocket_spot.visible and os_.hop.parked() != null and os_.hop.parked().visible, "shuttle: it stands finished on the pad")
 	_check(w.get_node_or_null("BuildSpot_shuttle") == null, "shuttle: the spot's marks are gone")
-	_check(_said("Rocket"), "shuttle: a line says it is built (%s)" % str(_toasts))
+	_check(_said("Shuttle"), "shuttle: a line says it is built (%s)" % str(_toasts))
 	await tree.create_timer(0.6).timeout
 	_check("ocket" in str(w.call("interact_prompt", p)), "shuttle: now E at the rocket answers (%s)" % str(w.call("interact_prompt", p)))
 	await _shot("shuttle_built")

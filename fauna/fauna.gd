@@ -2326,7 +2326,7 @@ func record_photo(sid: String) -> bool:
 	GameState.inc_stat("animal_photos")
 	var first: bool = Collection.grant("pic_" + sid, true)
 	var ph: Node = world.get("photo")
-	var msg: String = tr("Photo taken: %s. It's in your Collection.") % tr(str(FaunaRules.def(sid).get("name", sid)))
+	var msg: String = tr("Snap! A %s for your Collection.") % tr(str(FaunaRules.def(sid).get("name", sid)))
 	if ph and ph.has_method("toast") and bool(ph.get("is_open")):
 		ph.call("toast", msg)
 	else:

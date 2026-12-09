@@ -88,9 +88,9 @@ func _audit_game(w: Node) -> void:
 	var gv: GlobeView = w.get("globe")
 	gv.open_view()
 	await _frames(6)
-	_check("Map", gv.get("_root"))
+	_check("Globe map", gv.get("_root"))
 	await _shot()
-	await _close_with_b("Map", func() -> bool: return gv.is_open)
+	await _close_with_b("Globe map", func() -> bool: return gv.is_open)
 	var cx: CodexScreen = w.get("codex")
 	for t: Dictionary in CodexScreen.TABS:
 		cx.open_screen(str(t["id"]))

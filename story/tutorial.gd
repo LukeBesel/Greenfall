@@ -7,9 +7,9 @@ extends Node
 
 # l10n:begin
 const STEPS: Array[Dictionary] = [
-	{"id": "repair", "text": "Fix the Settlers' old workbench: press  {interact}"},
+	{"id": "repair", "text": "Fix the Settlers' old bench: press  {interact}"},
 	{"id": "scoop", "text": "Pick up trash: hold  {scoop}", "goal": 8},
-	{"id": "dump", "text": "Empty your chest into the trash bin"},
+	{"id": "dump", "text": "Bring your chest to the trash bin"},
 	{"id": "upgrade", "text": "Buy an upgrade at the bench"},  # [v10ui] short: the bench's own prompt shows the key
 ]
 # [onboard2] QA P2: every early step uses what Lumi has at the start (the broken bench, his scoop,

@@ -178,7 +178,7 @@ static func level_gains(h: Hub, lv: int) -> Array[String]:
 	if lv == LockerPanel.HUB_LEVEL:
 		out.append(TranslationServer.translate("Opens the Locker: style Lumi and your robots"))
 	if lv == 5:
-		out.append(TranslationServer.translate("A launch pad for the rocket"))
+		out.append(TranslationServer.translate("A launch pad: rockets to the next district"))
 	return out
 
 

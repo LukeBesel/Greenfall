@@ -39,7 +39,7 @@ func _ready() -> void:
 	vb.add_child(head)
 	var title: Label = Inst.text(tr("GLIM"), 22, Inst.CREAM, Inst.stencil())
 	head.add_child(title)
-	var sub: Label = UITheme.label("  " + tr("lantern robot"), 14, UITheme.MUTED)
+	var sub: Label = UITheme.label("  " + tr("lantern bot"), 14, UITheme.MUTED)
 	sub.size_flags_vertical = Control.SIZE_SHRINK_END
 	sub.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(sub)

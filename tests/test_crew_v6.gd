@@ -307,7 +307,7 @@ func test_command_view_offers_only_jobs_you_have_robots_for() -> void:
 	cmd.using_pad = true
 	assert_true(str(CommandOverlay.hint_lines(cmd)[1]).contains("A"), "the pad gets pad keys")
 	cmd.painted_now = 2
-	assert_eq(str(CommandOverlay.hint_lines(cmd)[0]), tr("Your robots will work here first."))
+	assert_eq(str(CommandOverlay.hint_lines(cmd)[0]), tr("Good! Your robots will work here first."))
 	assert_true(CommandOverlay.other_bases(crew, 100).is_empty(), "one base: no other-bases rows")
 
 

@@ -55,9 +55,9 @@
       "id": "patch",
       "name": "Patch",
       "tagline": "Utility / Support",
-      "desc": "Medic cross, tool box, and a case of spares for any robot in need.",
+      "desc": "Medic cross, tool box, and a case of spares for any bot in need.",
       "buff": {"stat": "*.work_rate", "amount": 0.06, "text": "+6% robot work speed"},
-      "unlock": {"text": "Repair 3 outposts or upgrade one kind of robot to Mk III", "any": [
+      "unlock": {"text": "Repair 3 outposts or upgrade a robot fleet to Mk III", "any": [
         {"type": "stat", "key": "outposts_repaired", "target": 3, "unit": "outposts"},
         {"type": "fleet_tier", "target": 2, "unit": "Mk"}
       ]}

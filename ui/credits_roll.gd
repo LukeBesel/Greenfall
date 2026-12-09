@@ -143,7 +143,7 @@ static func entries(md_path: String = "res://docs/CREDITS.md") -> Array:
 			tail.append(["small", line])
 		elif not in_tail and line != "" and not line.begins_with("#") and not line.begins_with("|") and not line.begins_with("Regenerated"):
 			intro.append(line.replace(" (https://polyhaven.com)", "").strip_edges())
-	out.append(["head", TranslationServer.translate("MADE FROM TRASH, WITH CARE")])
+	out.append(["head", TranslationServer.translate("MADE WITH LOVE AND JUNK")])
 	out.append(["name", TranslationServer.translate("Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall.")])
 	out.append(["name", TranslationServer.translate("Music by Lucas")])  # [tunes]
 	out.append(["small", TranslationServer.translate("Built with the Godot Engine.")])

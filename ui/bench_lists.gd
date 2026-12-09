@@ -53,7 +53,7 @@ static func _upgrade_item(id: String, cat: String) -> Dictionary:
 		"table": [[_tr("Level"), "%d / %d" % [lv, mx] if mx > 0 else str(lv)], [_tr("Now"), "%s%s" % [_num(now), unit]],
 			[_tr("Next"), "%s%s" % [_num(nxt), unit]], [_tr("Cost"), _price_text(cost)]],
 		"requires": Economy.lock_reason(id) if locked else "",
-		"action": _tr("Buy level %d") % (lv + 1),
+		"action": _tr("Install level %d") % (lv + 1),
 		"act": func() -> bool: return Economy.buy_upgrade(id, 1) > 0}
 	if str(d.get("stat", "")) == "auto_compactor":
 		it["table"][1][1] = _tr("Off")
@@ -179,7 +179,7 @@ static func _glim() -> Array:
 			"lv": lv, "max": mx, "price": cost, "_cost": float(cost.get("cubes", 0.0)),
 			"state": "locked" if why != "" else _state(cost),
 			"table": [[_tr("Level"), "%d / %d" % [lv, mx]], [_tr("Cost"), _price_text(cost)]],
-			"requires": _tr(why) if why != "" else "", "action": _tr("Buy level %d") % (lv + 1),
+			"requires": _tr(why) if why != "" else "", "action": _tr("Install level %d") % (lv + 1),
 			"act": func() -> bool: return Glim.buy(id)})
 	return _trim(rows)
 
@@ -224,7 +224,7 @@ static func upgrades_counter() -> String:
 			continue
 		have += GameState.level_of(id)
 		total += maxi(Economy.upgrade_max(id), GameState.level_of(id))
-	return _tr("BOUGHT  %d / %d") % [have, total]
+	return _tr("INSTALLED  %d / %d") % [have, total]
 
 
 # --- Build --------------------------------------------------------------------------------
