@@ -139,12 +139,18 @@ func nearest_from(dir: Vector3, start: int) -> int:
 
 ## Saves/loads the generated grid to a compact binary file (generation takes a few seconds).
 func save_cache(path: String) -> void:
-	var f := FileAccess.open(path, FileAccess.WRITE)
+	var tmp: String = "%s.%d.tmp" % [path, OS.get_process_id()]  # [perf] whole file or none: checks run side by side and all read this cache (tools/check_exit.sh)
+	var f := FileAccess.open(tmp, FileAccess.WRITE)
+	if f == null:
+		return
 	f.store_32(level)
 	f.store_var(centers)
 	f.store_var(neighbor_start)
 	f.store_var(neighbor_list)
 	f.store_var(tris)
+	f.close()
+	if DirAccess.rename_absolute(tmp, path) != OK:
+		DirAccess.remove_absolute(tmp)
 
 
 func load_cache(path: String) -> bool:

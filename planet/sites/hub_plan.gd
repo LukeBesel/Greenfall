@@ -37,6 +37,7 @@ static func planet_data(planet: String) -> Dictionary:
 ## Tests: drop the cached data and boosts.
 static func reload() -> void:
 	_data = {}
+	_entries_cache = {}
 	_reasons = {}
 	_mods_for = "?"
 
@@ -80,14 +81,25 @@ static var _reasons: Dictionary = {}
 
 
 ## The planet's hub entries in main-path order.
+## [perf] entries() is asked many times a frame (the HUD's "Bases n/6" walks the hubs and asks
+## is_main / main_total for each, each of which sorted the list again: 1-3 ms a frame headless).
+## The sorted list is kept per planet while its "hubs" array is the same one, same size.
+static var _entries_cache: Dictionary = {}
+
+
 static func entries(planet: String) -> Array:
-	var out: Array = []
 	var hs: Variant = planet_data(planet).get("hubs", [])
+	var hit: Variant = _entries_cache.get(planet)
+	if hit is Array and hs is Array and is_same((hit as Array)[0], hs) and int((hit as Array)[1]) == (hs as Array).size():
+		return ((hit as Array)[2] as Array).duplicate()
+	var out: Array = []
 	if hs is Array:
 		for e: Variant in hs:
 			if e is Dictionary and (e as Dictionary).has("site"):
 				out.append(e)
 	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.get("order", 99)) < int(b.get("order", 99)))
+	if hs is Array:
+		_entries_cache[planet] = [hs, (hs as Array).size(), out.duplicate()]
 	return out
 
 
@@ -325,7 +337,9 @@ static func wake(planet: String, site: int) -> Array[String]:
 	if piece is Dictionary and str((piece as Dictionary).get("id", "")) != "":
 		GameState.flags["rocket_piece_" + str(piece["id"])] = true
 		GameState.flags["rocket_pieces"] = int(GameState.flags.get("rocket_pieces", 0)) + 1
-		out.append(TranslationServer.translate("Rocket piece: %s") % TranslationServer.translate(str(piece.get("name", ""))))
+		# [one planet] Each base on the route makes the signal stronger; all of them awake bring the
+		# Cradle home. (The flags keep their old names for the saves.)
+		out.append(TranslationServer.translate("Signal: %d of %d bases") % [restored_main(planet), main_total(planet)])
 	var gift: Variant = e.get("gift", null)
 	if gift is Dictionary:
 		out.append_array(grant(gift))

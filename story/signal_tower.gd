@@ -150,7 +150,7 @@ func _build() -> void:
 	add_child(_model)
 	var t: int = tier()
 	var d: Dictionary = YardArt.signal_tower(t)
-	var mi: MeshInstance3D = (d["kit"] as YardArt.Kit).mi(0.15 if t > 0 else 0.7, "Mast")
+	var mi: MeshInstance3D = (d["kit"] as YardArt.Kit).mi(0.12 if t > 0 else 0.7, "Mast")  # [art-bases] 0.12: a mast Lumi built is clean (YardArt.state_for); at 0.15 its dishes drew as rusty balls
 	_model.add_child(mi)
 	YardArt.set_powered(mi, t > 0)
 	_lamp_mat = Mats.lamp(Color(1.0, 0.25, 0.2) if t == 0 else GLOW, 2.5)

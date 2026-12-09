@@ -51,6 +51,10 @@ static func run_dev(so: Node) -> void:
 		var ok: bool = await os_.hop_to(to_i)
 		print("[shuttle-shots] hop %d to %d: %s" % [k, to_i, ok])
 		await _save(tree, "%s_%s_landed.png" % [prefix, TIMES[k][0]])
+		for n: int in 3:  # Lumi's climb out of the seat (hub_hop.gd _climb_out), about 0.3 s apart
+			for f: int in 2:
+				await tree.process_frame
+			await _save(tree, "%s_%s_climb_out_%d.png" % [prefix, TIMES[k][0], n])
 		for f: int in 12:
 			await tree.process_frame
 		os_._sync_rocket()

@@ -17,7 +17,7 @@ const GROUP: StringName = &"outpost_pad"
 const LIGHT_ON := Color(1.0, 0.74, 0.42)
 
 static var _mesh: Mesh
-static var _deck: ShaderMaterial
+static var _deck: Dictionary = {}  # variant -> ShaderMaterial
 static var _lens: Dictionary = {}  # powered -> StandardMaterial3D
 
 
@@ -35,16 +35,20 @@ static func mesh() -> Mesh:
 	return _mesh
 
 
-static func deck_material() -> ShaderMaterial:
-	if _deck == null:
-		_deck = ShaderMaterial.new()
-		_deck.shader = SHADER
-		_deck.resource_name = "pad_deck"
-		_deck.set_shader_parameter("alb_tex", load(DIR + "pad_albedo.png"))
-		_deck.set_shader_parameter("nrm_tex", load(DIR + "pad_normal.png"))
-		_deck.set_shader_parameter("orm_tex", load(DIR + "pad_orm.png"))
-		_deck.set_shader_parameter("detail_tex", load(DIR + "pad_detail.png"))
-	return _deck
+## variant: "start" (the start yard: landing ring, pad number, bin and bench bays; 2048 px) or
+## "generic" (any far base: the same quay without those marks; 1024 px, the micro tile carries the close-up).
+static func deck_material(variant: String = "start") -> ShaderMaterial:
+	if not _deck.has(variant):
+		var pre: String = "quay_" if variant == "generic" else "pad_"
+		var m := ShaderMaterial.new()
+		m.shader = SHADER
+		m.resource_name = "pad_deck:" + variant
+		m.set_shader_parameter("alb_tex", load(DIR + pre + "albedo.png"))
+		m.set_shader_parameter("nrm_tex", load(DIR + pre + "normal.png"))
+		m.set_shader_parameter("orm_tex", load(DIR + pre + "orm.png"))
+		m.set_shader_parameter("detail_tex", load(DIR + "pad_detail.png"))
+		_deck[variant] = m
+	return _deck[variant]
 
 
 ## The lenses' glass: dark and glossy without power, a warm glow with it.
@@ -62,7 +66,7 @@ static func lens_material(on: bool) -> StandardMaterial3D:
 	return _lens[on]
 
 
-static func build() -> Node3D:
+static func build(variant: String = "start") -> Node3D:
 	var root := Node3D.new()
 	root.name = "YardPad"
 	var mi := MeshInstance3D.new()
@@ -71,6 +75,7 @@ static func build() -> Node3D:
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mi.set_meta("no_collide", true)
 	mi.set_meta("pad_powered", false)
+	mi.set_meta("pad_variant", variant)
 	mi.add_to_group(GROUP)
 	root.add_child(mi)
 	_apply(mi, false)
@@ -85,7 +90,7 @@ static func _apply(mi: MeshInstance3D, on: bool) -> void:
 		var mat: Material = mi.mesh.surface_get_material(s)
 		if nm == "" and mat:
 			nm = mat.resource_name
-		mi.set_surface_override_material(s, lens_material(on) if nm.begins_with("pad_lights") else deck_material())
+		mi.set_surface_override_material(s, lens_material(on) if nm.begins_with("pad_lights") else deck_material(str(mi.get_meta("pad_variant", "start"))))
 	mi.set_meta("pad_powered", on)
 
 
@@ -94,5 +99,5 @@ static func set_powered(tree: SceneTree, on: bool) -> void:
 	if tree == null:
 		return
 	for n: Node in tree.get_nodes_in_group(GROUP):
-		if n is MeshInstance3D and bool(n.get_meta("pad_powered", false)) != on:
+		if n is MeshInstance3D and str(n.get_meta("pad_variant", "start")) == "start" and bool(n.get_meta("pad_powered", false)) != on:  # far bases stay dark: this switch is the start yard's generator
 			_apply(n as MeshInstance3D, on)

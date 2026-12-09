@@ -235,7 +235,7 @@ func _piece(mesh: Mesh, mat: Material, xf: Transform3D, animate: bool, delay: fl
 		tw.tween_property(mi, "transform", final, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 		tw.tween_callback(func() -> void:
 			Vfx.burst("sparkle", to_global(final.origin) + Vector3(0, 0.3, 0), Color(1.0, 0.8, 0.4), 0.5)
-			Audio.play("clunk", randf_range(0.9, 1.2), -10.0))
+			Audio.play_machine("clunk", self, randf_range(0.9, 1.2), -10.0))
 	_parts.append(mi)
 	return mi
 

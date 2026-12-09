@@ -100,16 +100,16 @@ func test_rocket_lists_home_restored_and_next() -> void:
 
 
 func test_wake_gives_the_hubs_gift_once() -> void:
-	var seeds0: float = GameState.get_currency("seeds").to_float()
+	var cubes0: float = GameState.get_currency("cubes").to_float()
 	var lines: Array[String] = HubPlan.wake("verdance", 9)
 	assert_true(HubPlan.woken(9))
 	assert_true(bool(GameState.flags.get("rocket_piece_seeds", false)))
 	assert_true(bool(GameState.flags.get("hub_woken_9", false)))
-	assert_almost_eq(GameState.get_currency("seeds").to_float() - seeds0, 30.0, 0.01)
-	assert_true(Research.has("wild_mint"), "Garden Row brings the mint seeds")
+	assert_almost_eq(GameState.get_currency("cubes").to_float() - cubes0, 3000.0, 0.01, "[v13goals] its gift is cubes now")
+	assert_true(Research.has("wild_mint"), "Garden Row brings the mint (it grows by itself)")
 	assert_gt(lines.size(), 2)
 	assert_true(HubPlan.wake("verdance", 9).is_empty(), "a second wake gives nothing")
-	assert_almost_eq(GameState.get_currency("seeds").to_float() - seeds0, 30.0, 0.01)
+	assert_almost_eq(GameState.get_currency("cubes").to_float() - cubes0, 3000.0, 0.01)
 
 
 func test_boosts_apply_only_while_woken() -> void:
@@ -197,7 +197,7 @@ func test_hop_timings_come_from_data() -> void:
 	var h: Dictionary = HubPlan.defaults("verdance").get("hop", {})
 	assert_false(h.is_empty(), "verdance has hub_defaults.hop")
 	assert_almost_eq(HubHop.leg_s(), float(h["leg_s"]), 0.001)
-	assert_almost_eq(HubHop.duration(), float(h["leg_s"]) * 2.0 + float(h["fade_s"]) * 2.0, 0.001)
+	assert_almost_eq(HubHop.duration(), float(h["spool_s"]) + float(h["leg_s"]) * 2.0 + float(h["land_s"]) + float(h["fade_s"]) * 2.0, 0.001)
 	assert_lt(HubHop.duration(), 10.0)
 	assert_almost_eq(HubHop.leg_alt(1.0, true), float(h["cruise_alt_m"]), 0.01)
 

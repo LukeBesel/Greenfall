@@ -62,7 +62,7 @@ static func profile_file(n: int) -> String:
 static func read_profile(n: int) -> Dictionary:
 	if n == SaveManager.profile_slot and not CradleMode.profile.is_empty() and (FileAccess.file_exists(profile_file(n)) or not CradleMode.persist):
 		return CradleMode.profile
-	return SaveManager.read_dict(profile_file(n)) if FileAccess.file_exists(profile_file(n)) else {}
+	return SaveManager.read_save(profile_file(n))
 
 
 static func summary(n: int) -> Dictionary:
@@ -75,7 +75,7 @@ static func summary(n: int) -> Dictionary:
 		var cur: int = clampi(int(prof.get("current", 0)), 0, ws.size() - 1)
 		slot = int((ws[cur] as Dictionary).get("slot", 0))
 	var sp: String = SaveManager.profile_dir(n).path_join("slot_%d.save" % slot)
-	var save: Dictionary = SaveManager.read_dict(sp) if FileAccess.file_exists(sp) else {}
+	var save: Dictionary = SaveManager.read_save(sp)  # the older copy if the newest file is damaged: never "empty" over a game that can still load
 	return summary_from(prof, save, n)
 
 
@@ -89,7 +89,9 @@ static func rename(n: int, new_name: String) -> bool:
 		if CradleMode.persist:
 			return CradleMode.save_profile()
 		return true
-	var d: Dictionary = SaveManager.read_dict(profile_file(n)) if FileAccess.file_exists(profile_file(n)) else CradleMode.default_profile()
+	var d: Dictionary = SaveManager.read_save(profile_file(n))
+	if d.is_empty():
+		d = CradleMode.default_profile()
 	d["name"] = nm
 	d["saved_unix"] = Time.get_unix_time_from_system()
 	DirAccess.make_dir_recursive_absolute(SaveManager.profile_dir(n))

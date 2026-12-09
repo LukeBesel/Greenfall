@@ -3,6 +3,46 @@ extends PlayerInput
 ## [smove] PlayerInput plus the two planet-walk intents: hover-boost (hold) and jump (press).
 ## Actions "boost" / "jump" are registered here if the project doesn't define them yet
 ## (Shift / left trigger, Space / A); Settings defines both in the game.
+## [input] How the controls feel in play (numbers: data/patch.json "input"; the pieces:
+## planet/sphere/input_feel.gd; the window and the mouse: planet/sphere/input_guard.gd;
+## tools/input_probe.gd measures all of it):
+## - the move stick: a radial dead zone with a smooth rescale, a full-speed edge, a response curve,
+##   and no twitch the other way when it is let go; keys: a diagonal is no faster than straight on;
+## - the scoop: Hold = while the button or trigger is down (a trigger counts from one depth and lets
+##   go at a lower one); Toggle = a tap turns it on or off, a longer press works as a hold. A screen,
+##   a film or leaving the window turns a toggled scoop off; a press that began while a screen was
+##   open (the click that closed it) does not scoop until it is let go;
+## - "use" pressed a moment before there is something to use (walking up to the bench, the end of
+##   a bale press) still uses it when it turns up (interact_buffer_s). The hop keeps its own press
+##   buffer and coyote time on the motor (data/patch.json "jump");
+## - a screen or a film taking the keys drops every press held in memory and lets go of any action
+##   that reads as down with nothing bound to it down (no stuck key); keys really held stay held.
+
+## The gameplay actions this source reads (and sweeps for stuck presses).
+const OWN_ACTIONS: Array[String] = ["move_forward", "move_back", "move_left", "move_right",
+	"look_left", "look_right", "look_up", "look_down", "scoop", "cube", "interact", "drop", "boost", "jump"]
+
+## The Patch that reads this source (found by the "patch" group on the first buffered press; tests
+## set it). Without one there is no "use" buffer: the press acts on its own frame only.
+var body: Node
+
+var _stick: InputFeel.Stick
+var _move_frame: int = -1
+var _move_v := Vector2.ZERO
+var _was_enabled: bool = true
+var _seen_epoch: int = 0
+var _scoop_trig := InputFeel.Trigger.new()
+var _scoop_on: bool = false       # the scoop's button counts as down for play this frame
+var _scoop_at_off: bool = false   # it was down when a screen took the keys
+var _scoop_block: bool = false    # a press that began while the keys were away: not until let go
+var _scoop_press_t: float = 0.0
+var _press_turned_on: bool = false
+var _interact_now: bool = false
+var _interact_left: float = 0.0
+var _interact_age: int = 0
+var _interact_carried: int = 0
+var _upd_frame: int = -1          # the physics tick update() last ran in
+
 
 static func ensure_actions() -> void:
 	_ensure("boost", [_k(KEY_SHIFT), _ax(JOY_AXIS_TRIGGER_LEFT, 1.0)])
@@ -36,8 +76,188 @@ static func _jb(b: JoyButton) -> InputEvent:
 	return e
 
 
+## [input] A captured mouse's look in screen pixels (on a Retina screen, in points), times `inv` on
+## y. `relative` is measured on the stretched 1280x720 canvas: full screen at 1440p halved the turn
+## for the same hand movement and a 150% interface scale cut it by a third. A motion made in code
+## with only `relative` set still counts.
+static func mouse_look(m: InputEventMouseMotion, inv: float) -> Vector2:
+	var d: Vector2 = m.screen_relative
+	if d == Vector2.ZERO:
+		d = m.relative
+	else:
+		d /= maxf(DisplayServer.screen_get_scale(), 1.0)
+	return Vector2(d.x, d.y * inv)
+
+
 func _init() -> void:
 	ensure_actions()
+	_stick = InputFeel.Stick.new(InputFeel.cfg())
+	InputGuard.install()
+	InputGuard.watch(self)  # it sees a screen come and go while the tree is paused (no physics ticks)
+
+
+# --- per physics frame ------------------------------------------------------------------------
+
+func update(delta: float) -> void:
+	_upd_frame = Engine.get_physics_frames()
+	_sync()
+	_update_scoop(delta)
+	_update_interact(delta)
+	_sample_move()
+
+
+## A screen or a film took the keys or gave them back, or the window lost focus: what was held in
+## memory is dropped. Called each physics tick by update() and each frame by InputGuard (the pause
+## menu stops the ticks).
+func _sync() -> void:
+	if InputGuard.focus_epoch != _seen_epoch:
+		_seen_epoch = InputGuard.focus_epoch
+		_drop_latched()
+	if not enabled and _was_enabled:
+		_scoop_at_off = _scoop_on
+		_drop_latched()
+		InputGuard.release_orphans(OWN_ACTIONS)
+	elif enabled and not _was_enabled:
+		var raw: float = Input.get_action_raw_strength("scoop") if InputMap.has_action("scoop") else 0.0
+		if (_scoop_trig.on or raw >= InputFeel.num("trigger_press")) and not _scoop_at_off:
+			_scoop_block = true  # pressed while the keys were away (the click that closed a screen)
+		_drop_latched()
+		InputGuard.release_orphans(OWN_ACTIONS)
+	_was_enabled = enabled
+
+
+func _drop_latched() -> void:
+	_scoop_toggled = false
+	_press_turned_on = false
+	_interact_left = 0.0
+	_interact_now = false
+	_stick.reset()
+	_move_v = Vector2.ZERO
+
+
+func _update_scoop(delta: float) -> void:
+	var raw: float = Input.get_action_raw_strength("scoop") if InputMap.has_action("scoop") else 0.0
+	var down: bool = _scoop_trig.feed(raw, InputFeel.num("trigger_press"), InputFeel.num("trigger_release"))
+	if not down:
+		_scoop_block = false
+	var was: bool = _scoop_on
+	_scoop_on = down and enabled and not _scoop_block
+	if _scoop_on:
+		_scoop_press_t += delta
+	if Settings.hold_to_scoop:
+		return
+	if _scoop_on and not was:
+		_scoop_press_t = 0.0
+		_press_turned_on = not _scoop_toggled
+		_scoop_toggled = not _scoop_toggled
+	elif was and not _scoop_on:
+		if _press_turned_on and _scoop_press_t >= InputFeel.num("scoop_tap_s"):
+			_scoop_toggled = false  # held: it worked as a hold
+		_press_turned_on = false
+
+
+func _update_interact(delta: float) -> void:
+	_interact_now = false
+	if not enabled:
+		_interact_left = 0.0
+		return
+	if _fresh() and Input.is_action_just_pressed("interact"):
+		_interact_now = true
+		_interact_left = 0.0
+		# Nothing to use yet: the press is kept a moment for what turns up. Not when the same button
+		# also hops (A on a pad): with nothing to use the hop took it.
+		if not Input.is_action_just_pressed("jump") and _find_body() != null and not _usable_now():
+			_interact_left = InputFeel.num("interact_buffer_s")
+			_interact_age = 0
+			_interact_carried = _carried_n()
+		return
+	if _interact_left <= 0.0:
+		return
+	_interact_left -= delta
+	_interact_age += 1
+	if _carried_n() != _interact_carried:
+		_interact_left = 0.0  # the press did something after all
+	elif _usable_now():
+		# The tick after the press shows what the press itself met (it acts after Lumi moved that
+		# tick): something usable then was the press's own, not a new thing to use.
+		_interact_now = _interact_age > 1
+		_interact_left = 0.0
+
+
+func _find_body() -> Node:
+	if is_instance_valid(body):
+		return body
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	if tree == null:
+		return null
+	for n: Node in tree.get_nodes_in_group("patch"):
+		if n.get("input") == self:
+			body = n
+			return n
+	return null
+
+
+func _carried_n() -> int:
+	var c: Variant = body.get("carried") if is_instance_valid(body) else null
+	return (c as Array).size() if c is Array else 0
+
+
+## What Patch._handle_interact would act on now: a prompt, a bale in hand, a bale in reach, a
+## buried part, or something of the world's (the bench, a shard, the seed tin). Not mid bale press.
+func _usable_now() -> bool:
+	var b: Node = body
+	if not is_instance_valid(b):
+		return true
+	var cubing: Variant = b.get("_cubing")
+	if cubing != null and float(cubing) > 0.0:
+		return false
+	var pr: Variant = b.get("prompt")
+	if pr != null and str(pr) != "":
+		return true
+	var n: int = _carried_n()
+	if n > 0:
+		return true
+	if b.has_method("nearest_loose_cube") and b.call("nearest_loose_cube") != null \
+			and (not b.has_method("carry_cap") or n < int(b.call("carry_cap"))):
+		return true
+	var det: Variant = b.get("detector")
+	if det is Object and (det as Object).has_method("can_dig") and bool((det as Object).call("can_dig")):
+		return true
+	var w: Variant = b.get("world")
+	return w is Object and (w as Object).has_method("interact_prompt") and str((w as Object).call("interact_prompt", b)) != ""
+
+
+func _sample_move() -> void:
+	var f: int = Engine.get_physics_frames()
+	var dt: float = 1.0 / Engine.physics_ticks_per_second if _move_frame < 0 else float(maxi(f - _move_frame, 1)) / Engine.physics_ticks_per_second
+	_move_frame = f
+	var raw: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back", 0.0)
+	_move_v = _stick.feed(raw, dt) if enabled else Vector2.ZERO
+
+
+# --- what play reads ----------------------------------------------------------------------------
+
+func get_world_move(cam_yaw: float) -> Vector3:
+	if not enabled:
+		return Vector3.ZERO
+	if _move_frame != Engine.get_physics_frames():
+		_sample_move()
+	var w: Vector3 = Basis(Vector3.UP, cam_yaw) * Vector3(_move_v.x, 0.0, _move_v.y)
+	return w.limit_length(1.0)
+
+
+func scoop_held() -> bool:
+	if not enabled:
+		return false
+	if _upd_frame < 0:  # update() never ran: the plain reading
+		return Input.is_action_pressed("scoop") if Settings.hold_to_scoop else false
+	return _scoop_on if Settings.hold_to_scoop else _scoop_toggled
+
+
+func interact_pressed() -> bool:
+	if _upd_frame != Engine.get_physics_frames():  # read outside update()'s tick: as before
+		return _fresh() and Input.is_action_just_pressed("interact")
+	return enabled and _interact_now
 
 
 func boost_held() -> bool:

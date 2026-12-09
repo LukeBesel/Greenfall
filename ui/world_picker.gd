@@ -104,7 +104,7 @@ func _row(i: int) -> Button:
 	b.pressed.connect(func() -> void:
 		Audio.play("click", 1.0, -4.0)
 		picked.emit(i))
-	b.focus_entered.connect(func() -> void: Audio.play("blip", 1.6, -18.0, 0.0))
+	b.focus_entered.connect(func() -> void: Audio.play("focus", 1.6, -18.0, 0.0))
 	return b
 
 

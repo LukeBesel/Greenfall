@@ -19,9 +19,9 @@ timeout -k 30 900 godot --headless --path . -- --orbit --no-intro --clarity-log 
 for f in "$LOG" "$LOAD"; do
 	if grep -q "SCRIPT ERROR" "$f"; then echo "[guide] FAIL script error in $f"; grep -m3 -A2 "SCRIPT ERROR" "$f"; code=1; fi
 	if grep -q "FAULT(" "$f"; then echo "[guide] FAIL faults in $f:"; grep -m12 "FAULT(" "$f"; code=1; fi
-	grep "\[clarity\].* guide: " "$f" | tail -n 1
+	grep "\[clarity\].* guide: [0-9]* faults" "$f" | tail -n 1
 done
-grep -q "\[clarity\].* guide: " "$LOG" || { echo "[guide] FAIL the played run wrote no guide summary"; code=1; }
+grep -q "\[clarity\].* guide: [0-9]* faults" "$LOG" || { echo "[guide] FAIL the played run wrote no guide summary"; code=1; }
 if grep -q "after the load: card and guide up" "$LOAD"; then
 	grep -m1 "after the load:" "$LOAD"
 else
