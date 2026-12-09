@@ -146,7 +146,11 @@ static func tree_age(green: float, k: float) -> int:
 
 ## The green a cell grows to (0 for junk, water and hub ground).
 static func target_of(state: int, level: int, flags: int) -> float:
-	if state != 1 or (flags & SphereCells.F_HUB) != 0:
+	# [light] Clean land in any of its green stages (1 clean, 2 planted, 3 growing, 4 restored: the
+	# garden moves a cell on as its plants grow, and with planting removed every clean hex gets
+	# there by itself within minutes). Only state 1 counted: a hex lost its green and its plants
+	# the moment the garden marked it planted, and drew as dry yellow turf.
+	if state < 1 or state > 4 or (flags & SphereCells.F_HUB) != 0:
 		return 0.0
 	return TARGET[clampi(maxi(level, 1), 1, 5)]
 
@@ -190,13 +194,14 @@ func _on_cleaned(hid: int, center: Vector3, _bonus: BigNum) -> void:
 func seed_all() -> int:
 	var st: PackedByteArray = cells.state
 	var n: int = 0
-	var i: int = st.find(1)
-	while i >= 0:
-		var g: int = int(target_of(1, cells.level[i], cells.flags[i]) * _dev_k * 255.0 + 0.5)
-		if g != cells.green[i]:
-			cells.set_green(i, g)
-			n += 1
-		i = st.find(1, i + 1)
+	for state: int in [1, 2, 3, 4]:
+		var i: int = st.find(state)
+		while i >= 0:
+			var g: int = int(target_of(state, cells.level[i], cells.flags[i]) * _dev_k * 255.0 + 0.5)
+			if g != cells.green[i]:
+				cells.set_green(i, g)
+				n += 1
+			i = st.find(state, i + 1)
 	return n
 
 
@@ -253,6 +258,11 @@ const PIONEERS: int = 8  # moss, weeds and ferns per cell
 ## [light] Which species an area grows (indices into FloraKit.TREES: birch, oak, pine, blossom):
 ## birch, oak and pine in leaf green; no blossom trees (pink-white crowns read as another game).
 const TREE_MIX: Array[int] = [0, 1, 2, 1, 0, 2, 1, 0]
+const FLOWER: String = "flower_daisy"
+const BUSH: String = "bush_a"
+const WOODS: Array[int] = [0, 1, 2]  # FloraKit.TREES: birch, oak, pine
+## A tree's size by age (sapling, young, grown) as a share of the grown mesh, at the start and the end of that age.
+const TREE_SIZE: Array = [[0.16, 0.3], [0.42, 0.62], [0.78, 1.0]]
 const YELLOW := Color(1.0, 0.82, 0.22)
 const ZERO := Transform3D(Basis(Vector3.ZERO, Vector3.ZERO, Vector3.ZERO), Vector3.ZERO)
 
@@ -267,21 +277,35 @@ func _build_meshes() -> void:
 	var close: int = 1 + 3 * GRASS_NEAR * (GRASS_NEAR + 1) + 8
 	var far: int = 1 + 3 * _far * (_far + 1) + 6
 	var mat: ShaderMaterial = FloraKit.material()
-	_kind("grass_a", close * _per, mat, false)
+	# [light] The kit drawn inside the perf track's budget (docs/PERFORMANCE.md "What the art overhaul
+	# costs": it was 34 surfaces and 19 shadow casters before anything grew): 12 surfaces, 3 shadow
+	# casters. One grass, one seed-head grass, weed, fern, one flower, one bush; per species one
+	# crown mesh for every age (a sapling is the grown tree small) and its far twin. Shadows only
+	# from the near trees (within `_rings` cells of Lumi, about 40 m).
 	_kind("grass_lod", near * _per, mat, false)
 	@warning_ignore("integer_division")
 	_kind("grass_b", near * (_per / 4 + 2), mat, false)
-	for nm: String in ["moss", "weed", "fern"]:
+	for nm: String in ["weed", "fern"]:
 		_kind(nm, near * PIONEERS, mat, false)
-	for nm: String in FloraKit.FLOWERS:
-		_kind(nm, near * _fper, mat, false)
-	for nm: String in FloraKit.BUSHES:
-		_kind(nm, far * 2, mat, true)
-	for sp: int in FloraKit.TREES.size():
-		for age: int in 3:
-			_kind(FloraKit.tree(sp, age, false), (near + 12) * 2 if age > 0 else far * 2, mat, age > 0)
-			if age > 0:
-				_kind(FloraKit.tree(sp, age, true), far * 2, mat, true)
+	_kind(FLOWER, near * _fper, mat, false)
+	_kind(BUSH, far * 2, mat, false)
+	for sp: int in WOODS:
+		_kind(FloraKit.tree(sp, 2, false), (near + 12) * 2, mat, true)
+		_kind(FloraKit.tree(sp, 2, true), far * 2, mat, false)
+
+
+## Triangles the plants draw now (instances shown times their mesh's triangles), for the budget.
+func triangles() -> int:
+	var n: int = 0
+	for k: Dictionary in _kinds:
+		var mm: MultiMesh = k["mm"]
+		var per: int = 0
+		for si: int in mm.mesh.get_surface_count():
+			var a: Array = mm.mesh.surface_get_arrays(si)
+			@warning_ignore("integer_division")
+			per += (a[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3 if a[Mesh.ARRAY_INDEX] != null else (a[Mesh.ARRAY_VERTEX] as PackedVector3Array).size() / 3
+		n += per * (int(k["top"]) - (k["free"] as Array).size())
+	return n
 
 
 func _kind(nm: String, count: int, mat: Material, shadow: bool) -> void:
@@ -386,6 +410,8 @@ func _drain() -> void:
 	for c: int in _shown:
 		total += int(_shown[c])
 	stats["tufts"] = total
+	stats["tris"] = triangles()
+	stats["surfaces"] = _kinds.size()
 	Hitch.mark("verdure tufts", ht)
 
 
@@ -587,17 +613,13 @@ func _write_block(c: int, deadline_us: int = 0x7FFFFFFFFFFFFFFF) -> bool:
 				var s: float = smoothstep(0.1, 0.4, k) * bloom
 				if s <= 0.0 or fmod(rr * 7.0, 1.0) > 0.34 + 0.33 * lush:
 					continue
-				var kind: int = _area_pick(o, 0.045, 3.1, FloraKit.FLOWERS.size(), rr)
-				nm = FloraKit.FLOWERS[kind]
+				var kind: int = _area_pick(o, 0.045, 3.1, 5, rr)  # colour areas as before; one mesh
+				nm = FLOWER
 				tint = PETALS[(_area_pick(o, 0.06, 9.7, PETALS.size(), rr) + kind) % PETALS.size()].lerp(Color(0.86, 0.83, 0.74), 0.5)  # faded, not candy
 				var fs: float = (0.4 + 0.6 * s) * (0.6 if kind != 3 else 0.85)
 				sc = Vector3(fs, fs, fs)
 			C_MOSS:
-				var s: float = smoothstep(-0.45, -0.2, k) * smoothstep(0.0, 0.08, g)
-				if s <= 0.0:
-					continue
-				nm = "moss"
-				sc = Vector3.ONE * (0.5 + 0.8 * s)
+				continue  # the ground shader paints the moss; its card is not drawn (budget)
 			C_WEED:
 				var s: float = smoothstep(-0.3, -0.05, k) * smoothstep(0.03, 0.12, g)
 				if s <= 0.0:
@@ -617,7 +639,7 @@ func _write_block(c: int, deadline_us: int = 0x7FFFFFFFFFFFFFFF) -> bool:
 				var s: float = smoothstep(0.3, 0.7, k) * maxf(bloom * 0.55, lush)
 				if s <= 0.0:
 					continue
-				nm = FloraKit.BUSHES[_area_pick(o, 0.03, 5.3, FloraKit.BUSHES.size(), rr)]
+				nm = BUSH
 				tint = Color(0.86, 0.83, 0.74)
 				var bs: float = 0.35 + 0.65 * s
 				sc = Vector3(bs, bs, bs)
@@ -628,9 +650,9 @@ func _write_block(c: int, deadline_us: int = 0x7FFFFFFFFFFFFFFF) -> bool:
 				if age < 0:
 					continue
 				var into: float = [smoothstep(2.7, 3.4, st), lush, thrive][age]
-				nm = FloraKit.tree(TREE_MIX[_area_pick(o, 0.012, 1.7, TREE_MIX.size(), rr)], age, zone > 0)
+				nm = FloraKit.tree(TREE_MIX[_area_pick(o, 0.012, 1.7, TREE_MIX.size(), rr)], 2, zone > 0)
 				tint = Color(1.0, 0.82, 0.9).lerp(Color(1.0, 0.97, 0.94), fmod(rr * 3.0, 1.0))
-				var ts: float = [0.5, 0.62, 0.72][age] + [0.5, 0.38, 0.28][age] * into
+				var ts: float = lerpf(float(TREE_SIZE[age][0]), float(TREE_SIZE[age][1]), into) * (0.85 + 0.3 * rr)
 				sc = Vector3(ts, ts, ts)
 		var ki: int = _kind_of[nm]
 		var kd: Dictionary = _kinds[ki]
