@@ -732,6 +732,7 @@ static func _reload(so: SliceOrbit, tag: String, in_air: bool = false) -> SliceO
 	# the base, and say how long the player looked at a pad without its town and rocket.
 	var t0: int = Time.get_ticks_msec()
 	for k: int in 240:
+		sm2 = so2.sites.sm
 		var pf: SitePrefab = sm2.prefab(sm2.nearest) if sm2 and sm2.nearest >= 0 else null
 		if pf != null and pf.is_built and pf.is_inside_tree():
 			break
