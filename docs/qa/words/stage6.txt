@@ -1,0 +1,45 @@
+# Track G10 (words), stage 6: goal data (objectives, goals, reasons, research, requests, achievements). Wording only:
+# no ids, conditions, numbers or order. Agreed with the goals track through the integrator, 9 Dec.
+I run the Cradle, our big ship. I never stopped listening for you. ==> It's WREN, up on the Cradle. I never stopped listening for you.
+Clean the ground, and Verdance turns green by itself. That green fills your Bloom Core, and it shows the Cradle the way home. ==> Clean the ground and it turns green by itself. Green fills your Bloom Core, and it shows the Cradle the way home.
+Fix the old workbench. Pick up trash, find parts, and build a signal tower so we can [glitch]talk ag—[/glitch] ==> Find the old workbench, Lumi. Build a signal tower, so we can [glitch]talk ag—[/glitch]
+The bin turns trash into cubes. The bench builds with them. ==> The bin turns trash into cubes. The workbench builds with them.
+A bigger chest means fewer trips. The bench can fit one. ==> The workbench can fit a bigger chest, Lumi.
+Save up for the Baler. A tight bale wastes nothing, so it makes far more cubes. ==> Loose trash wastes half its worth, Lumi. A bale wastes nothing.
+Lumi... something's still holding on to your pod. Small. Lantern-shaped. Patch him up at the bench. ==> Something is still holding on to your pod, Lumi. Small, with a lamp. Repair him at the workbench.
+Clean ground turns green by itself. Clear the outline. ==> Pick up all the trash inside the outline. Clean ground turns green.
+First, one clean hex. Clear the outlined one. Green starts on clean ground. ==> Start with one hex, Lumi. Green begins on clean ground.
+The Bot Bay hums! Walk up to it and build a helper. ==> The Bot Bay has power. Go and build your first robot.
+A Haul Bug carries bales for you. Build one at the Bot Bay. ==> Your robots' bales are piling up. A Haul Bug will carry them to the scale.
+On to ten clean hexes. Your robots are learning from you, Lumi. ==> Ten hexes next. Let the robots do their share.
+A bigger base makes more power, and power runs robots. Rebuild it at the workbench. ==> The base is too small for more robots. Rebuild it, Lumi.
+Build the shuttle ==> Build the rocket
+The next one is Garden Row. Too far to walk. Build a shuttle on the pad and fly there. ==> The next one is Garden Row. Too far to walk. Build a rocket on the pad and fly there.
+Boost the tower. With a stronger signal I can look further for you. ==> My signal stops at the edge of town. Boost the tower and I can look further.
+Your bench can study now. Research unlocks new machines. ==> The workbench can study what you dig up. That is how it learns new machines.
+Twenty hexes next. The air already smells different. ==> Twenty hexes next. The haze over your town is thinner already.
+Install the Baler ==> Buy the Baler
+Buy an upgrade at the bench ==> Buy an upgrade at the workbench
+One more step toward a green world. ==> Every clean hex turns green.
+The bench studies what you find and learns to build it. ==> The workbench studies what you find and learns to build it.
+The bench learns to build something new. ==> The workbench learns to build something new.
+One helper that cleans or carries, wherever the crew is short. ==> One robot that cleans or carries, wherever the crew is short.
+Bigger Hopper ==> Bigger Chest
+Fold-out side panels for the chest compartment. ==> Fold-out side panels for the chest.
+Junk lifts, floats and glides into the hopper. It is very satisfying. ==> Trash lifts, floats and glides into the chest.
+Lumi rewrites the base's old assembly logic. The base can build a helper again: the Scoopie. ==> Lumi rewrites the base's old assembly logic. The base can build a robot again: the Scoopie.
+A second gripper on every Scoopie. It picks junk up faster. ==> A second gripper on every Scoopie. It picks up trash faster.
+A helper that cleans or carries bales, wherever the crew is short. Jack of all trades. ==> A robot that cleans or carries bales, wherever the crew is short.
+The whole fleet shares one little heartbeat. Everyone moves faster. ==> All your robots keep one beat. Every one moves faster.
+A wider net. Skimmers scoop floating junk faster. ==> A wider net. Skimmers take floating trash faster.
+A hub station that presses loose junk into bales by itself. ==> A machine at the base that presses loose trash into bales by itself.
+Grind bales back into clean stock. Junk gone for good. ==> Grinds bales into parts. That trash is gone for good.
+Cargo pods for the rocket. Hubs can trade with each other. ==> Cargo pods for the rocket. Bases can trade with each other.
+Your Scoopie's bales are piling up, Lumi. I found plans for a Haul Bug: it carries bales to the scale. Build one at the Bot Bay! ==> Bales are piling up, Lumi. I found plans for a Haul Bug.
+Press %d Pure bales (one junk type) ==> Press %d Pure bales (one kind of trash)
+Scoop %d pieces of junk ==> Pick up %d pieces of trash
+Scoop your first piece of junk. ==> Pick up your first piece of trash.
+Press 10 pure bales (one kind of junk only). ==> Press 10 pure bales (one kind of trash only).
+Junk Tycoon ==> Trash Tycoon
+Clear 1,000 kg of junk. ==> Clear 1,000 kg of trash.
+Clear 10,000 kg of junk. ==> Clear 10,000 kg of trash.
