@@ -204,9 +204,12 @@ func set_built(on: bool, animate: bool) -> void:
 		_anchor.visible = on
 	if not on or not animate:
 		return
-	position.y = 1.4
-	create_tween().tween_property(self, "position:y", 0.0, 0.45).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
-	Vfx.burst("dust", position, Color(0.7, 0.65, 0.6, 0.6), 1.0)
+	# It drops along its own up onto the spot it stands on. (On the round world "y = 0" is not the
+	# ground: the bought CD Player left its spot until the next load.)
+	var rest: Vector3 = position
+	position = rest + basis.y.normalized() * 1.4
+	create_tween().tween_property(self, "position", rest, 0.45).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+	Vfx.burst("dust", rest, Color(0.7, 0.65, 0.6, 0.6), 1.0)
 	Audio.play("clunk", 1.1, -6.0)
 
 

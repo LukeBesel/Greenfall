@@ -71,7 +71,11 @@ func test_area_pick_gives_one_kind_per_area_with_a_few_strays() -> void:
 
 func test_stages_follow_the_green() -> void:
 	# A Clean cell (level 1) carries grass, weeds and moss but no trees; a Thriving one grows them up.
-	assert_lt(CellVerdure.cover(CellVerdure.TARGET[1], 0.0), CellVerdure.TREE_AT[0], "no trees on a merely clean cell")
-	assert_gt(CellVerdure.cover(CellVerdure.TARGET[5], 0.35), CellVerdure.TREE_AT[2], "grown trees on thriving land")
-	assert_lt(CellVerdure.TREE_AT[0], CellVerdure.TREE_AT[1])
-	assert_lt(CellVerdure.TREE_AT[1], CellVerdure.TREE_AT[2])
+	var T: Array[float] = CellVerdure.TARGET
+	assert_eq(CellVerdure.tree_age(T[1], CellVerdure.cover(T[1], 0.0)), -1, "no trees on a merely clean cell")
+	assert_eq(CellVerdure.tree_age(T[2], CellVerdure.cover(T[2], 0.0)), -1, "nor on a grassy one")
+	assert_eq(CellVerdure.tree_age(T[3], CellVerdure.cover(T[3], 0.35)), 0, "saplings on blooming land")
+	assert_eq(CellVerdure.tree_age(T[4], CellVerdure.cover(T[4], 0.35)), 1, "young trees on lush land")
+	assert_eq(CellVerdure.tree_age(T[5], CellVerdure.cover(T[5], 0.35)), 2, "grown trees on thriving land")
+	for l: int in range(1, 6):
+		assert_almost_eq(CellVerdure.stage_of(T[l]), float(l), 0.001, "a level's green is that stage")

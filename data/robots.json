@@ -1,5 +1,5 @@
 {
-  "_doc": "Robot types. requires_research = research node id needed before the type can be built (absent = unlocked from the start). [ui2] parts = Parts for the first robot of the type (with cost in cubes; cubes grow x1.35 and parts x1.2 per robot owned). recipe = flavour only now (the part types a robot is made of; nothing is consumed). stats = Mk I base values. tiers = visual/stat tiers: mult multiplies all work stats; requires_core_rarity = unused since [ui2] (Mk steps cost cubes + Fleet.TIER_PARTS). Fleet upgrades apply to every robot of the type. [v10pace] The Haul Bug carries 6 bales a trip at 3.6 m/s (was 2 at 2.8): with 2 the one Haul Bug of base 1 sold 49 of 94 bales three Scoopies pressed by bot minute 36; once the Scoopies clean 150-250 m out, a trip is 300-500 m, so a hauler sold 1 bale a minute against 2 a minute a Scoopie presses.",
+  "_doc": "Robot types. requires_research = research node id needed before the type can be built (absent = unlocked from the start). [ui2] parts = Parts for the first robot of the type (with cost in cubes; cubes grow x1.35 and parts x1.2 per robot owned). recipe = flavour only now (the part types a robot is made of; nothing is consumed). stats = Mk I base values. tiers = visual/stat tiers: mult multiplies all work stats; requires_core_rarity = unused since [ui2] (Mk steps cost cubes + Fleet.TIER_PARTS). Fleet upgrades apply to every robot of the type. [v10pace] The Haul Bug carries 6 bales a trip at 3.6 m/s (was 2 at 2.8): with 2 the one Haul Bug of base 1 sold 49 of 94 bales three Scoopies pressed by bot minute 36; once the Scoopies clean 150-250 m out, a trip is 300-500 m, so a hauler sold 1 bale a minute against 2 a minute a Scoopie presses. [planets] planet = the only planet whose workbench builds this type (PlanetRobots.allowed_here); absent = every planet.",
   "types": [
     {
       "id": "scoopie",
@@ -13,8 +13,8 @@
         "arm",
         "core"
       ],
-      "cost": 220,
-      "parts": 40,
+      "cost": 150,
+      "parts": 30,
       "stats": {
         "speed": 1.6,
         "scoop_rate": 1.4,
@@ -104,112 +104,7 @@
         }
       ]
     },
-    {
-      "id": "seedling",
-      "requires_research": "seedling_blueprint",
-      "name": "Seedling",
-      "role": "plant",
-      "desc": "Plants seeds in clean ground. Uses your seed stock.",
-      "recipe": [
-        "chassis",
-        "locomotion",
-        "arm",
-        "hopper"
-      ],
-      "cost": 700,
-      "parts": 45,
-      "stats": {
-        "speed": 1.5,
-        "work_rate": 0.8
-      },
-      "upgrades": [
-        {
-          "stat": "speed",
-          "name": "Drive Motors",
-          "mode": "mul_pct",
-          "amount": 0.12,
-          "base_cost": 200,
-          "growth": 1.6,
-          "max_level": 15,
-          "unit": " m/s"
-        },
-        {
-          "stat": "work_rate",
-          "name": "Seed Drill",
-          "mode": "mul_pct",
-          "amount": 0.15,
-          "base_cost": 260,
-          "growth": 1.6,
-          "max_level": 15,
-          "unit": "/s"
-        }
-      ]
-    },
-    {
-      "id": "drip",
-      "requires_research": "drip_blueprint",
-      "name": "Drip",
-      "role": "water",
-      "desc": "Waters the thirstiest plants in its zone with a spray arc. Refills at the base barrel, a Water Tank or a clean lake.",
-      "recipe": [
-        "chassis",
-        "locomotion",
-        "hopper",
-        "battery"
-      ],
-      "cost": 700,
-      "parts": 45,
-      "stats": {
-        "speed": 1.7,
-        "work_rate": 1.0,
-        "tank": 26.0,
-        "spray_radius": 1.3,
-        "refill_rate": 5.0
-      },
-      "upgrades": [
-        {
-          "stat": "speed",
-          "name": "Drive Motors",
-          "mode": "mul_pct",
-          "amount": 0.12,
-          "base_cost": 200,
-          "growth": 1.6,
-          "max_level": 15,
-          "unit": " m/s"
-        },
-        {
-          "stat": "tank",
-          "name": "Bigger Tank",
-          "mode": "add",
-          "amount": 8.0,
-          "base_cost": 240,
-          "growth": 1.65,
-          "max_level": 15,
-          "unit": ""
-        },
-        {
-          "stat": "spray_radius",
-          "name": "Wide Nozzle",
-          "mode": "add",
-          "amount": 0.3,
-          "base_cost": 300,
-          "growth": 1.8,
-          "max_level": 8,
-          "unit": " m"
-        },
-        {
-          "stat": "refill_rate",
-          "name": "Fast Pump",
-          "mode": "mul_pct",
-          "amount": 0.25,
-          "base_cost": 220,
-          "growth": 1.6,
-          "max_level": 12,
-          "unit": "/s"
-        }
-      ]
-    },
-    {
+{
       "id": "skimmer",
       "requires_research": "skimmer_rig",
       "name": "Skimmer",
@@ -267,7 +162,7 @@
       "requires_research": "multibot_blueprint",
       "name": "Multibot",
       "role": "any",
-      "desc": "General helper. Assign it to Clean, Plant or Water on the Allocation Board. Slower than a specialist.",
+      "desc": "General helper. It cleans or carries bales, wherever its crew is short. Slower than a specialist.",
       "recipe": [
         "chassis",
         "locomotion",
@@ -296,6 +191,218 @@
           "growth": 1.6,
           "max_level": 15,
           "unit": " m/s"
+        }
+      ]
+    },
+    {
+      "id": "frost_plow",
+      "planet": "rime",
+      "name": "Frost Plow",
+      "role": "clean",
+      "desc": "Tracks and a warm blade. Thaws trash out of the ice and leaves bales behind.",
+      "recipe": [
+        "chassis",
+        "locomotion",
+        "arm",
+        "core"
+      ],
+      "cost": 900,
+      "parts": 70,
+      "stats": {
+        "speed": 1.3,
+        "scoop_rate": 2.0,
+        "capacity": 16.0,
+        "efficiency": 0.65
+      },
+      "upgrades": [
+        {
+          "stat": "speed",
+          "name": "Track Motors",
+          "mode": "mul_pct",
+          "amount": 0.12,
+          "base_cost": 300,
+          "growth": 1.6,
+          "max_level": 15,
+          "unit": " m/s"
+        },
+        {
+          "stat": "scoop_rate",
+          "name": "Warmer Blade",
+          "mode": "mul_pct",
+          "amount": 0.15,
+          "base_cost": 340,
+          "growth": 1.6,
+          "max_level": 15,
+          "unit": "/s"
+        },
+        {
+          "stat": "capacity",
+          "name": "Hopper Liner",
+          "mode": "add",
+          "amount": 3.0,
+          "base_cost": 360,
+          "growth": 1.65,
+          "max_level": 15,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "id": "sand_sifter",
+      "planet": "ochre",
+      "name": "Sand Sifter",
+      "role": "clean",
+      "desc": "Soft tyres and a turning drum. Sifts buried trash out of the sand.",
+      "recipe": [
+        "chassis",
+        "locomotion",
+        "arm",
+        "hopper"
+      ],
+      "cost": 900,
+      "parts": 70,
+      "stats": {
+        "speed": 2.0,
+        "scoop_rate": 1.6,
+        "capacity": 14.0,
+        "efficiency": 0.6
+      },
+      "upgrades": [
+        {
+          "stat": "speed",
+          "name": "Drive Motors",
+          "mode": "mul_pct",
+          "amount": 0.12,
+          "base_cost": 300,
+          "growth": 1.6,
+          "max_level": 15,
+          "unit": " m/s"
+        },
+        {
+          "stat": "scoop_rate",
+          "name": "Faster Drum",
+          "mode": "mul_pct",
+          "amount": 0.15,
+          "base_cost": 340,
+          "growth": 1.6,
+          "max_level": 15,
+          "unit": "/s"
+        },
+        {
+          "stat": "capacity",
+          "name": "Bigger Drum",
+          "mode": "add",
+          "amount": 3.0,
+          "base_cost": 360,
+          "growth": 1.65,
+          "max_level": 15,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "id": "dredger",
+      "planet": "tidewell",
+      "name": "Dredger",
+      "role": "skim",
+      "desc": "A flat float with a grab crane. Lifts trash off the sea floor and leaves bales on the shore.",
+      "recipe": [
+        "chassis",
+        "locomotion",
+        "arm",
+        "battery"
+      ],
+      "cost": 1100,
+      "parts": 80,
+      "stats": {
+        "speed": 1.6,
+        "scoop_rate": 1.8,
+        "capacity": 18.0,
+        "efficiency": 0.6
+      },
+      "upgrades": [
+        {
+          "stat": "speed",
+          "name": "Water Jets",
+          "mode": "mul_pct",
+          "amount": 0.12,
+          "base_cost": 320,
+          "growth": 1.6,
+          "max_level": 15,
+          "unit": " m/s"
+        },
+        {
+          "stat": "scoop_rate",
+          "name": "Crane Winch",
+          "mode": "mul_pct",
+          "amount": 0.15,
+          "base_cost": 360,
+          "growth": 1.6,
+          "max_level": 15,
+          "unit": "/s"
+        },
+        {
+          "stat": "capacity",
+          "name": "Deeper Hold",
+          "mode": "add",
+          "amount": 3.0,
+          "base_cost": 380,
+          "growth": 1.65,
+          "max_level": 15,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "id": "scrap_cutter",
+      "planet": "anvil",
+      "name": "Scrap Cutter",
+      "role": "clean",
+      "desc": "Heavy tracks and a cutting arm. Cuts big scrap down to bale size.",
+      "recipe": [
+        "chassis",
+        "locomotion",
+        "arm",
+        "core"
+      ],
+      "cost": 1300,
+      "parts": 90,
+      "stats": {
+        "speed": 1.2,
+        "scoop_rate": 2.4,
+        "capacity": 20.0,
+        "efficiency": 0.7
+      },
+      "upgrades": [
+        {
+          "stat": "speed",
+          "name": "Track Motors",
+          "mode": "mul_pct",
+          "amount": 0.12,
+          "base_cost": 360,
+          "growth": 1.6,
+          "max_level": 15,
+          "unit": " m/s"
+        },
+        {
+          "stat": "scoop_rate",
+          "name": "Sharper Saw",
+          "mode": "mul_pct",
+          "amount": 0.15,
+          "base_cost": 400,
+          "growth": 1.6,
+          "max_level": 15,
+          "unit": "/s"
+        },
+        {
+          "stat": "capacity",
+          "name": "Hopper Liner",
+          "mode": "add",
+          "amount": 3.0,
+          "base_cost": 420,
+          "growth": 1.65,
+          "max_level": 15,
+          "unit": ""
         }
       ]
     }

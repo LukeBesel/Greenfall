@@ -168,7 +168,7 @@ func open_panel() -> void:
 	if _tab == 0:
 		_set_more(false)  # [ui2] start simple; the full tabs stay open if you were in one
 	modulate.a = 0.0
-	_panel.scale = Vector2(0.97, 0.97)
+	_panel.scale = Vector2.ONE if Settings.reduced_motion else Vector2(0.97, 0.97)  # [a11y] a fade alone
 	_panel.pivot_offset = _panel.size * 0.5
 	var tw: Tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	tw.tween_property(self, "modulate:a", 1.0, 0.18)
@@ -571,6 +571,11 @@ func _input(event: InputEvent) -> void:
 			k.physical_keycode = src.physical_keycode if src.physical_keycode != KEY_NONE else src.keycode
 			got = k
 		elif event is InputEventMouseButton and event.is_pressed():
+			if _is_wheel(event as InputEventMouseButton) and not _capture_action.begins_with("zoom_"):
+				return  # scrolling the list while a slot waits: the wheel took E (or W) away, Reset alone gave it back
+			if (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT and not _on_capture_slot():
+				_end_capture()  # a click on another slot or button does what it says: it bound the click (E gone, Scoop's button shared)
+				return
 			var mb := InputEventMouseButton.new()
 			mb.button_index = (event as InputEventMouseButton).button_index
 			got = mb
@@ -584,6 +589,17 @@ func _input(event: InputEvent) -> void:
 	_capture_action = ""
 	apply_binding(action, got)
 	btn.grab_focus()
+
+
+## The mouse is over the slot that waits for a key (a left click there binds the left button).
+func _on_capture_slot() -> bool:
+	var btn: Button = _bind_buttons[_capture_action][1 if _capture_pad else 0]
+	var h: Control = get_viewport().gui_get_hovered_control()
+	return h != null and (h == btn or btn.is_ancestor_of(h))
+
+
+static func _is_wheel(mb: InputEventMouseButton) -> bool:
+	return mb.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN, MOUSE_BUTTON_WHEEL_LEFT, MOUSE_BUTTON_WHEEL_RIGHT]
 
 
 ## Binds `ev` to `action` (primary binding of its kind), saves, and refreshes the rows; any
@@ -605,11 +621,7 @@ func _build_gameplay(p: VBoxContainer) -> void:
 		Settings.language = codes[i]
 		Settings.apply_language()
 		_relocalize.call_deferred())  # [v6screens] the hint named the test language, which players no longer see
-	_section(p, tr("Comfort"))
-	_slider(p, tr("Camera shake"), Settings.shake_intensity, 0.0, 1.0, 0.05, _pct,
-		func(v: float) -> void: Settings.shake_intensity = v)
-	_toggle(p, tr("Reduced motion"), Settings.reduced_motion, func(v: bool) -> void: Settings.reduced_motion = v,
-		tr("Calmer camera and fewer bouncy effects."))
+	# [a11y] Camera shake and Reduced motion moved to Accessibility > Motion.
 	_section(p, tr("Interface"))
 	# [v6screens] No "Number format" (the HUD, the workbench and the map never used it) and no
 	# "Best-value tags" (the workbench lists have no upgrade cards to tag): options that did nothing.
@@ -617,8 +629,17 @@ func _build_gameplay(p: VBoxContainer) -> void:
 		Settings.hud_mode = i, tr("Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."))
 
 
+## [a11y] Every accessibility option in one place, each with a line on what it does. Every change
+## shows at once on the whole interface (this panel included): text sizes, the subtitle sample
+## below its rows, and the colour samples under Colour-blind mode.
 func _build_access(p: VBoxContainer) -> void:
-	_section(p, tr("Interface"))
+	_section(p, tr("Text"))
+	var tidx: int = 0
+	for k: int in Settings.TEXT_SCALES.size():
+		if absf(Settings.TEXT_SCALES[k] - Settings.text_scale) < 0.02:
+			tidx = k
+	_cycler(p, tr("Text size"), Settings.TEXT_SCALES.map(func(v: float) -> String: return "%d%%" % roundi(v * 100.0)), tidx, func(i: int) -> void:
+		Settings.text_scale = Settings.TEXT_SCALES[i], tr("Larger text everywhere: menus, HUD, cards and subtitles."))
 	var idx: int = 2
 	for k: int in UI_SCALES.size():
 		if absf(UI_SCALES[k] - Settings.ui_scale) < 0.02:
@@ -627,15 +648,23 @@ func _build_access(p: VBoxContainer) -> void:
 	_cycler(p, tr("Interface scale"), names, idx, func(i: int) -> void:
 		Settings.ui_scale = UI_SCALES[i]
 		Settings.apply_ui_scale(), tr("Size of menus, HUD and subtitles."))
-	_toggle(p, tr("Colour-blind palette"), Settings.colorblind, func(v: bool) -> void: Settings.colorblind = v,
-		tr("Okabe-Ito colours for hex progress, the chest meter and part rarity."))
 	_section(p, tr("Subtitles"))
 	_toggle(p, tr("Subtitles"), Settings.subtitles_enabled, func(v: bool) -> void: Settings.subtitles_enabled = v,
-		tr("WREN's lines."))
-	_cycler(p, tr("Subtitle size"), [tr("Small"), tr("Medium"), tr("Large")], Settings.subtitle_size, func(i: int) -> void:
+		tr("WREN's lines and story captions, with the speaker's name."))
+	_cycler(p, tr("Subtitle size"), [tr("Small"), tr("Medium"), tr("Large"), tr("Extra large")], Settings.subtitle_size, func(i: int) -> void:
 		Settings.subtitle_size = i)
-	_toggle(p, tr("Subtitle background"), Settings.subtitle_background, func(v: bool) -> void: Settings.subtitle_background = v,
-		tr("A solid backdrop behind subtitle text."))
+	_cycler(p, tr("Subtitle backing"), [tr("None"), tr("Soft"), tr("Solid")], Settings.subtitle_backing, func(i: int) -> void:
+		Settings.subtitle_backing = i, tr("The dark band behind subtitle text."))
+	p.add_child(SubtitleSample.new())
+	_section(p, tr("Colour"))
+	_cycler(p, tr("Colour-blind mode"), ColorblindPalette.MODE_NAMES.map(func(n: String) -> String: return tr(n)), Settings.colorblind_mode, func(i: int) -> void:
+		Settings.colorblind_mode = i, tr("Changes the interface's red, green and amber to colours your eyes can tell apart."))
+	p.add_child(ColourSample.new())
+	_section(p, tr("Motion"))
+	_toggle(p, tr("Reduced motion"), Settings.reduced_motion, func(v: bool) -> void: Settings.reduced_motion = v,
+		tr("No screen flashes, shaking or flicker; a steadier camera."))
+	_slider(p, tr("Camera shake"), Settings.shake_intensity, 0.0, 1.0, 0.05, _pct,
+		func(v: float) -> void: Settings.shake_intensity = v)
 
 
 # --- Row widgets ----------------------------------------------------------------------
@@ -793,3 +822,103 @@ func _apply_quality_now() -> void:
 		return
 	_quality_applied = -1
 	Settings.apply_quality_to_tree(get_tree().current_scene)
+
+
+# --- [a11y] Live samples on the Accessibility tab ---------------------------------------------
+
+## The subtitle bar as it will look: the speaker's name, a sample line, the chosen size and backing.
+class SubtitleSample extends CenterContainer:
+	var _pill: PanelContainer
+	var _tag: Label
+	var _text: Label
+
+	func _ready() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		custom_minimum_size = Vector2(0, 64)
+		# A slice of daylight behind it, so the backing has something to hold against.
+		var sky := PanelContainer.new()
+		sky.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		sky.add_theme_stylebox_override("panel", UITheme.box(Color(0.46, 0.55, 0.58, 0.9), Color(0, 0, 0, 0), 0, 8, 10))
+		add_child(sky)
+		_pill = PanelContainer.new()
+		_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		sky.add_child(_pill)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 12)
+		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_pill.add_child(row)
+		_tag = UITheme.label(tr("WREN"), 12, Color(0.5, 0.86, 1.0))
+		_tag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		_tag.set_meta(&"a11y_text_fixed", true)
+		row.add_child(_tag)
+		_text = UITheme.label(Subtitles.wrap_two(tr("Bring every cube to the bench by the pod.")), 19, Color(0.95, 0.94, 0.9))
+		_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_text.set_meta(&"a11y_text_fixed", true)
+		row.add_child(_text)
+		_refresh()
+		Settings.changed.connect(_refresh)
+
+	func _exit_tree() -> void:
+		if Settings.changed.is_connected(_refresh):
+			Settings.changed.disconnect(_refresh)
+
+	func _refresh() -> void:
+		var sz: Array[int] = Subtitles.font_sizes()
+		_tag.add_theme_font_size_override("font_size", sz[0])
+		_text.add_theme_font_size_override("font_size", sz[1])
+		_pill.add_theme_stylebox_override("panel", Subtitles.backing_style(Settings.subtitle_backing))
+		Subtitles.style_text(_text, Settings.subtitle_backing)
+		Subtitles.style_text(_tag, Settings.subtitle_backing)
+		modulate.a = 1.0 if Settings.subtitles_enabled else 0.45
+
+
+## The four meaning colours with their names and shapes, drawn in the art's colours: the interface
+## remap shows them as the chosen colour-blind mode has them.
+class ColourSample extends HBoxContainer:
+	# l10n:begin
+	const ITEMS: Array = [["next", "Next step"], ["danger", "Can't / danger"], ["clean", "Clean"], ["lumi", "Lumi"]]
+	# l10n:end
+
+	func _ready() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		alignment = BoxContainer.ALIGNMENT_CENTER
+		add_theme_constant_override("separation", 22)
+		for it: Array in ITEMS:
+			var hb := HBoxContainer.new()
+			hb.add_theme_constant_override("separation", 7)
+			hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			var mark := MeaningMark.new()
+			mark.role = StringName(it[0])
+			hb.add_child(mark)
+			var col: Color = ColorblindPalette.role_color(StringName(it[0]), ColorblindPalette.Mode.OFF)
+			hb.add_child(UITheme.label(tr(it[1]), 14, col))
+			add_child(hb)
+
+
+## A small swatch with the shape that goes with its meaning: an arrow (next), a cross (no), a tick
+## (clean), a dot (Lumi). Shapes carry the meaning when colours do not.
+class MeaningMark extends Control:
+	var role: StringName = &"next"
+
+	func _ready() -> void:
+		custom_minimum_size = Vector2(22, 22)
+		size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _draw() -> void:
+		var col: Color = ColorblindPalette.role_color(role, ColorblindPalette.Mode.OFF)
+		var c: Vector2 = size * 0.5
+		var r: float = minf(size.x, size.y) * 0.5 - 1.0
+		draw_circle(c, r, Color(col, 0.18))
+		draw_arc(c, r, 0.0, TAU, 28, col, 1.5, true)
+		var k: float = r * 0.45
+		match role:
+			&"next":
+				draw_polyline(PackedVector2Array([c + Vector2(-k * 0.5, -k), c + Vector2(k * 0.6, 0), c + Vector2(-k * 0.5, k)]), col, 2.0, true)
+			&"danger":
+				draw_line(c + Vector2(-k, -k), c + Vector2(k, k), col, 2.0, true)
+				draw_line(c + Vector2(-k, k), c + Vector2(k, -k), col, 2.0, true)
+			&"clean":
+				draw_polyline(PackedVector2Array([c + Vector2(-k, 0), c + Vector2(-k * 0.25, k * 0.75), c + Vector2(k, -k * 0.7)]), col, 2.0, true)
+			_:
+				draw_circle(c, k * 0.7, col)

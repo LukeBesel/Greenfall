@@ -13,6 +13,9 @@ extends Node
 
 signal changed(index: int)
 signal completed(index: int)
+## [clarity] The calm nudge: the step stood still for NUDGE_S of play. The card unfolds its why
+## line again (ui/objective_card.gd) and the beam swells once. No toast, no sound, no WREN.
+signal nudged
 
 const PATH: String = "res://data/objectives.json"
 const REFRESH_S: float = 0.25
@@ -31,7 +34,6 @@ var target_hex: int = -1
 var outline: ObjectiveHex
 var focus_outline: ObjectiveHex  ## the hex Lumi stands in: a dimmer laser border, no label
 var waypoint: Waypoint
-var marker: TutorialMarker
 var _t: float = 0.0
 var _hold: float = 0.0
 var _dev_cleaned: bool = false
@@ -57,6 +59,7 @@ func _ready() -> void:
 		GameState.flags["objectives_v2"] = true
 	_drop_zone_step()  # [v8bot]
 	_late_rocket_steps()  # [v10pace]
+	_drop_planting_steps()  # [v13goals]
 	_uncount_grant()  # [v9b]
 	if DevHooks.has("objective"):  # dev: jump to objective N (shots)
 		step = clampi(int(DevHooks.get_f("objective", 0.0)), 0, chain.size())
@@ -74,6 +77,9 @@ func _ready() -> void:
 	add_child(focus_outline)
 	waypoint = Waypoint.new()
 	waypoint.world = world
+	# [beam] The pause menu pauses the tree: a paused beam kept its last frame on screen behind the
+	# menu. Running always, it sees the menu (world.any_modal_open) and fades like for any other.
+	waypoint.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(waypoint)
 	if not GameState.flags.get("onboard_brief", false) and _veteran():
 		GameState.flags["onboard_brief"] = true  # an older save: no brief, no toasts for the backlog
@@ -103,11 +109,9 @@ func _drop_zone_step() -> void:
 	GameState.flags["objectives_v3"] = true
 	if not GameState.flags.has("objective_step"):
 		return
-	var at: int = -1
-	for i: int in chain.size():
-		if str((chain[i] as Dictionary).get("id", "")) == "hex2":
-			at = i
-			break
+	# [v13goals] The save's step is in the order of its own day (ORDER_V3, which _late_rocket_steps then
+	# maps on): "hex2" is not in today's chain any more.
+	var at: int = ORDER_V3.find("hex2")
 	if at >= 0 and step > at:
 		step -= 1
 		GameState.flags["objective_step"] = step
@@ -137,6 +141,31 @@ func _late_rocket_steps() -> void:
 	if not ids.has("shuttle"):
 		return  # another planet's own chain
 	step = remap_step(step, ORDER_V3, ids)
+	GameState.flags["objective_step"] = step
+	GameState.flags["objectives_v5"] = true  # [v13goals] mapped straight onto today's chain
+
+
+## [v13goals] Owner, 26 Nov: the player only cleans and the goal line is simpler. "Plant the first
+## seed" is gone, and so are "Buy Scoop Size" (the bench's second upgrade card in a row), "Clean 2
+## hexes" (the same action as "Clean 3 hexes" right after it) and "Look at the map" (a step that
+## only explained a key). A save from before keeps its place by step id, as in _late_rocket_steps.
+const ORDER_V4: Array[String] = ["dump3", "compartment", "scoop_size", "baler", "power", "tower", "glim", "hex", "bench2", "robot",
+	"hex2", "hex3", "seed", "robot2", "haul", "hex10", "map", "base2", "shuttle", "hub_fly_2", "hub_wake_2", "hub_fly_3", "hub_wake_3",
+	"tower2", "research1", "hex20", "rocket_tier_2", "base3", "hub_fly_4", "hub_wake_4"]
+
+
+func _drop_planting_steps() -> void:
+	if GameState.flags.has("objectives_v5"):
+		return
+	GameState.flags["objectives_v5"] = true
+	if not GameState.flags.has("objective_step"):
+		return
+	var ids: Array[String] = []
+	for d: Variant in chain:
+		ids.append(str((d as Dictionary).get("id", "")))
+	if not ids.has("shuttle") or ids.has("seed"):
+		return  # another planet's own chain, or the planting chain
+	step = remap_step(step, ORDER_V4, ids)
 	GameState.flags["objective_step"] = step
 
 
@@ -252,7 +281,27 @@ func _goal_index() -> int:
 ## A position on the timeline that changes with every finished step (the card's fade key).
 func position() -> int:
 	var g: Goals = goals()
-	return step + (g.done_count() if g else 0)
+	return step + (g.done_count() if g else 0) + (ENDING_POS if _ending_now() else 0)
+
+
+## [end] The last step: the ending is on offer and WREN has called Lumi home (Homeward.ending_open,
+## flags.ending_called: six stations awake, the end card not yet closed), so the card says "Go
+## home" (data/homeward.json closed.home_step) whatever else is left, with the beam on the home
+## base. A goal that already holds finishes first (the sixth station's own "Wake base 6 of 6").
+## The step never completes by itself: the finale and the end card take over when Lumi is there
+## (systems/homeward_director.gd "The ending"), and then the goal chain comes back.
+const ENDING_POS: int = 100000
+var _ending_was: bool = false
+func _ending_now() -> bool:
+	if not GameState.flags.get("ending_called", false) or GameState.flags.get("bloom_finale_seen", false) or not Homeward.ending_open():
+		return false  # (the flags first: this runs every frame for the card)
+	var gi: int = _goal_index()
+	return gi < 0 or goals().value_of(gi) < goals().target_of(gi)
+
+
+static func ending_step() -> Dictionary:
+	var hs: Dictionary = Homeward.closed_cfg().get("home_step", {})
+	return {"id": "ending_home", "type": "ending", "_ending": true, "text": str(hs.get("text", "")), "desc": str(hs.get("desc", ""))}
 
 
 ## Quietly completes every goal that already holds; "" or "  +N cubes" for the notice.
@@ -270,7 +319,14 @@ func _fold_goals() -> String:
 func current() -> Dictionary:
 	if not revealed:
 		return {}
+	if _ending_now():  # [end]
+		return ending_step()
 	if step < chain.size():
+		var fd: Dictionary = _far_step(chain[step])
+		if not fd.is_empty():  # [v13goals] at the far base: the card says what to do there now
+			var dd: Dictionary = (chain[step] as Dictionary).duplicate()
+			dd["desc"] = fd["text"]
+			return dd
 		return chain[step]
 	var gi: int = _goal_index()
 	if gi < 0:
@@ -407,11 +463,11 @@ const ORDINAL_KEYS: Array[String] = ["hubs_woken", "hubs_seen", "drive_tier", "r
 
 func progress() -> Array:
 	var def: Dictionary = current()
-	if def.is_empty():
+	if def.is_empty() or def.has("_ending"):  # [end] "Go home" counts nothing
 		return [-1.0, ""]
 	if def.get("hex", false):
 		var f: float = hex_fraction()
-		return [f, "%d%%" % int(floor(f * 100.0))] if target_hex >= 0 else [0.0, ""]
+		return [f, "%d%%" % int(floor(f * 100.0))] if f > 0.0 or target_hex >= 0 else [0.0, ""]
 	var wf: String = str(def.get("wait_flag", ""))
 	if wf != "" and not GameState.flags.get(wf, false):
 		# [v9b] Waiting for plans that arrive by themselves (the Haul Bug's): a bar that fills while
@@ -428,6 +484,11 @@ func progress() -> Array:
 		if need > 0.0:
 			var have: float = minf(GameState.get_currency("cubes").to_float(), need)
 			return [have / need, "%s / %s" % [Currencies.have_text(have), Settings.fmt(BigNum.from_float(need))]]
+	var fs: Dictionary = _far_step(def)
+	if not fs.is_empty() and int(fs.get("need", 0)) > 0:  # [v13goals] the far base's own count (clean N hexes, repair an outpost)
+		var fn: int = int(fs["need"])
+		var fh: int = mini(int(fs["have"]), fn)
+		return [float(fh) / float(fn), "%d / %d" % [fh, fn]]
 	var tgt: float = target_of(def)
 	var v: float = minf(value_of(def), tgt)
 	if v < tgt and str(def.get("type", "")) in ["stat", "robot", "hub_level", "upgrade", "tower", "flag", "build"]:
@@ -447,10 +508,41 @@ func progress() -> Array:
 	return [v / maxf(tgt, 0.0001), ("%d / %d" % [int(v), int(tgt)]) if tgt > 1.0 else ""]
 
 
+## [v13goals] Far-bases helper: "Wake base N of 6" said nothing while its hexes were cleaned. On a
+## wake step, standing at that far base before it is woken: {text, have, need} of the base's current
+## step (HubPurpose.step_text: "Dig the landmark out. Clean hexes here: 3 / 8", the outpost, the
+## wake and its price), else {}.
+func _far_step(def: Dictionary) -> Dictionary:
+	if str(def.get("key", "")) != "hubs_woken" or world == null:
+		return {}
+	var os_: OrbitSites = OrbitSites.of(world)
+	if os_ == null or os_.purpose == null or os_.purpose.site <= 0 or HubPlan.woken(os_.purpose.site):
+		return {}
+	var hp: HubPurpose = os_.purpose
+	var st: Dictionary = hp.current_step(hp.site)
+	if st.is_empty():
+		return {}
+	var need: int = int(st.get("need", 0)) if str(st.get("do", "")) in ["clean", "outposts"] else 0
+	var txt: String = hp.step_text(hp.site, st)
+	if str(st.get("do", "")) == "clean":  # the count is the card's own: one plain line
+		txt = tr("Clean hexes round this base. Then wake its %s.") % HubPlan.landmark_name(hp.planet, hp.site)
+	return {"text": txt, "have": int(st.get("have", 0)), "need": need}
+
+
+## [clarity] The bar of a "clean a hex" step. The step is done when ANY hex is clean, so the bar is
+## the hex nearest to done of the two the player can be working on: the outlined one and the one
+## Lumi stands in (it showed the outlined hex only: cleaning the hex next to it finished the step
+## with the bar at a third).
 func hex_fraction() -> float:
-	if target_hex < 0 or world == null or world.field == null:
+	if world == null or world.get("field") == null:
 		return 0.0
-	return (world.field as HexField).removed_fraction(target_hex)
+	var f: HexField = world.field
+	var best: float = f.removed_fraction(target_hex) if target_hex >= 0 and target_hex < f.hex_count() else 0.0
+	var p: Patch = world.get("patch") as Patch
+	var fh: int = p.focus_hex() if p else -1
+	if fh >= 0 and fh != target_hex and fh < f.hex_count() and f.hex_hub[fh] == 0 and not f.is_water(fh) and not f.is_clean(fh):
+		best = maxf(best, f.removed_fraction(fh))
+	return best
 
 
 # --- Frame ------------------------------------------------------------------------------------
@@ -469,34 +561,51 @@ func _process(delta: float) -> void:
 		_t -= delta
 		if _t <= 0.0:
 			_t = REFRESH_S
-			waypoint.set_target(waypoint_target())
+			waypoint.set_target(null if guide_off() else waypoint_target())
 		return
 	_explain_signal()
 	_narrate()  # [v2guide]
+	_full_float_t = maxf(0.0, _full_float_t - delta)
 	_bale_reminder(delta)
 	_hold = maxf(0.0, _hold - delta)
 	_t -= delta
 	if _t > 0.0:
 		return
 	_t = REFRESH_S
+	var ht: int = Hitch.t()
+	_refresh()
+	Hitch.mark("objective refresh", ht)
+
+
+func _refresh() -> void:
+	if _hold <= 0.0 and _fold_front():  # [clarity] goals that already hold never come up on the card
+		changed.emit(step)
 	var def: Dictionary = current()
+	if def.has("_ending") != _ending_was:  # [end] the last step came up, or the end card closed: the card follows
+		_ending_was = def.has("_ending")
+		changed.emit(step)
+	_nudge_tick(REFRESH_S, def)
 	var sf: String = str(def.get("sets_flag", ""))  # [v10pace] a step that opens something as it starts (the Shuttle build)
 	if sf != "" and _hold <= 0.0 and not GameState.flags.get(sf, false):
 		GameState.flags[sf] = true
 	situation = situation_hint(REFRESH_S)  # [v3clear]
-	waypoint.set_target(waypoint_target())
+	waypoint.set_target(null if guide_off() else waypoint_target())
 	if def.is_empty() or _hold > 0.0:
+		_set_hex(-1)
+		return
+	if def.has("_ending"):  # [end] nothing to count or outline: the beam and the director do the rest
 		_set_hex(-1)
 		return
 	if value_of(def) >= target_of(def):
 		complete()
 		return
+	if def.has("_goal"):
+		_goal_seen = int(def["_goal"])  # it stood on the card unmet: finishing it is the player's doing
 	if def.get("hex", false) or str(step_target(def).get("to", "")) == "hex":  # [v1guide] every step on dirty ground gets its hex
 		_set_hex(_pick_hex())
 		if DevHooks.has("objective-clean") and target_hex >= 0 and not _dev_cleaned:  # dev: part-clean it
 			_dev_cleaned = true
 			_dev_clean(clampf(DevHooks.get_f("objective-clean", 0.4), 0.0, 0.95))
-		_point_at_last()
 	else:
 		_set_hex(-1)
 
@@ -508,20 +617,24 @@ func complete() -> void:
 		_complete_goal()
 		return
 	var i: int = step
-	var t: Array[String] = texts(chain[i])
 	step += 1
 	GameState.flags["objective_step"] = step
 	if DevHooks.has("autoplay"):  # pacing log
 		print("[onboard] objective %s done at %.1f min" % [str(chain[i].get("id", "")), float(GameState.stats.get("time_played", 0.0)) / 60.0])
 	_hold = NEXT_DELAY_S
 	_set_hex(-1)
-	var folded: String = _fold_goals()  # [v1guide] goals that already hold ride along
-	var hud: Variant = world.get("hud") if world else null
-	if hud != null and (hud as Object).has_method("notify"):
-		hud.call("notify", (tr("Objective complete  ·  %s") % t[0]) + folded, "goal")
-	Audio.play("chime", 1.2, -8.0)
+	_fold_goals()  # [v1guide] goals that already hold ride along (paid, without a word)
+	if step >= chain.size():
+		_fold_front()  # [clarity] the story is done: the goals it already covered don't come up one by one
+	# [clarity] The card is the message: it turns green, says DONE, and the next step slides in. The
+	# "Objective complete · <title>  +N cubes" toast repeated the card on every step change (the
+	# first four steps each fold a goal in, so it came every time, on top of the Baler's and the
+	# tower's own lines). The folded cubes are paid; the counter shows them.
+	if Time.get_ticks_msec() >= quiet_until_ms:  # a moment with its own sound (a base waking) keeps to that one
+		chimes += 1
+		Audio.play("chime", 1.2, -8.0)
 	completed.emit(i)
-	if not done():
+	if not done() and is_inside_tree():
 		get_tree().create_timer(NEXT_DELAY_S).timeout.connect(func() -> void:
 			changed.emit(step))  # [v2guide] WREN's line for the step: _narrate
 	else:
@@ -538,7 +651,9 @@ func _complete_goal() -> void:
 	var text: String = tr(str(g.chain[gi].get("text", "")))
 	var rw: String = GoalsPanel.reward_text(g.reward_of(gi), 1.0)
 	g.complete(gi)
-	var folded: String = ""  # [v5play] a goal step pays itself only: goals that already hold come up next, one per step
+	_goal_seen = -1
+	_fold_front()  # [clarity] the goals behind it that already hold: paid quietly, never shown as a row of "Goal complete"
+	var folded: String = ""  # [v5play] a goal step pays itself only
 	if DevHooks.has("autoplay"):
 		print("[onboard] goal %s done at %.1f min" % [str(g.chain[gi].get("id", "")), float(GameState.stats.get("time_played", 0.0)) / 60.0])
 	_hold = NEXT_DELAY_S
@@ -547,7 +662,106 @@ func _complete_goal() -> void:
 	if hud != null and (hud as Object).has_method("notify"):
 		hud.call("notify", tr("Goal complete  ·  %s") % text + (("    " + rw) if rw != "" else "") + folded, "goal")
 	completed.emit(step)
-	get_tree().create_timer(NEXT_DELAY_S).timeout.connect(func() -> void: changed.emit(step))
+	if is_inside_tree():
+		get_tree().create_timer(NEXT_DELAY_S).timeout.connect(func() -> void: changed.emit(step))
+	else:
+		changed.emit(step)
+
+
+## [clarity] The goal that stood on the card unmet (-1: none yet). A goal that already holds when
+## it comes up was not seen: it is folded in quietly (_fold_front).
+var _goal_seen: int = -1
+## [clarity] Until this tick (ms) a finished step plays no chime of its own (HubPurpose.wake: the
+## base's sting is the one sound of that moment).
+static var quiet_until_ms: int = 0
+
+
+## [clarity] Owner: "far too many messages at once". Once the story steps are done, every goal
+## that already held came up on the card for a moment and completed with a toast, a coin and a
+## chime, one every 1.5 s (a dozen in a row in a normal game). Now the goals at the front of the
+## chain that already hold are paid without a toast or a sound and never reach the card: the card
+## goes straight to the first goal that is still to do. True when it folded any.
+func _fold_front() -> bool:
+	var g: Goals = goals()
+	if g == null or step < chain.size():
+		return false
+	var any: bool = false
+	var was: bool = g.quiet
+	g.quiet = true
+	while true:
+		var c: Array[int] = g.current()
+		if c.is_empty() or c[0] == _goal_seen or g.value_of(c[0]) < g.target_of(c[0]):
+			break
+		if DevHooks.has("autoplay"):
+			print("[onboard] goal %s folded in at %.1f min" % [str(g.chain[c[0]].get("id", "")), float(GameState.stats.get("time_played", 0.0)) / 60.0])
+		g.complete(c[0])
+		any = true
+	g.quiet = was
+	return any
+
+
+# --- [clarity] The calm nudge --------------------------------------------------------------------
+# Nothing told a player who had stopped: the card's why line folds away after a few seconds and
+# never came back. When the step has stood still for NUDGE_S of play (no progress on it, nothing
+# picked up, pressed, sold or emptied; time in menus, films and while a message is up not counted)
+# the card unfolds its why again and the beam swells once. At most once per NUDGE_GAP_S.
+
+const NUDGE_S: float = 50.0
+const NUDGE_GAP_S: float = 120.0
+
+var nudges: int = 0
+var chimes: int = 0  ## finished steps that played their chime (tests)
+var _nudge_t: float = 0.0
+var _nudge_gap: float = 0.0
+var _nudge_sig: String = ""
+
+
+## What counts as doing something for the step: its place on the timeline, its count, and Lumi's
+## own work (trash picked up, bales pressed and sold, the chest emptied, what he carries).
+func nudge_signature(def: Dictionary) -> String:
+	var p: Patch = _patch()
+	var st: Dictionary = GameState.stats
+	var load: int = int(p.compartment.fill) if p and p.compartment else 0
+	var bales: int = p.carried.size() if p else 0
+	return "%d|%s|%d|%d|%d|%d|%d|%d" % [position(), str(progress()[1]), int(st.get("junk_scooped", 0)), int(st.get("cubes_made", 0)),
+		int(st.get("cubes_cashed", 0)), int(st.get("junk_dumps", 0)), load, bales]
+
+
+## Play time only: not in a menu, a film or a flight, and not while a message is on the bar.
+func _nudge_paused() -> bool:
+	if world == null or _hold > 0.0:
+		return true
+	if world.has_method("any_modal_open") and bool(world.call("any_modal_open")):
+		return true
+	if world.get("launching") == true:
+		return true
+	var intro: Variant = world.get("intro")
+	if intro is Intro and (intro as Intro).busy():
+		return true
+	var s: Subtitles = Subtitles.current
+	return s != null and is_instance_valid(s) and s.current_text() != ""
+
+
+func _nudge_tick(dt: float, def: Dictionary) -> void:
+	_nudge_gap = maxf(0.0, _nudge_gap - dt)
+	if def.is_empty():
+		_nudge_t = 0.0
+		return
+	var sig: String = nudge_signature(def)
+	if sig != _nudge_sig:
+		_nudge_sig = sig
+		_nudge_t = 0.0
+		return
+	if _nudge_paused():
+		return
+	_nudge_t += dt
+	if _nudge_t >= NUDGE_S and _nudge_gap <= 0.0:
+		_nudge_t = 0.0
+		_nudge_gap = NUDGE_GAP_S
+		nudges += 1
+		if waypoint:
+			waypoint.pulse()
+		nudged.emit()
 
 
 # --- The target hex -----------------------------------------------------------------------------
@@ -607,11 +821,12 @@ func _pick_hex() -> int:
 							lay_d = dd
 							lay = hid
 						continue
+					if dd >= bd:  # [perf] only a nearer hex can win: test it (Pace.hex_clearable walks its pieces) only then
+						continue
 					if not _hex_ok(hid):
 						continue
-					if dd < bd:
-						bd = dd
-						h = hid
+					bd = dd
+					h = hid
 				_none_near = h < 0 and lay < 0  # every hex round here is laid and none can be finished now
 				if h < 0 and lay >= 0 and f.has_method("materialize_step"):
 					f.call("materialize_step", lay, 2500)  # lay it a little each refresh: then it can be judged
@@ -679,22 +894,66 @@ func hex_beam() -> Variant:
 	return null
 
 
+var _trash_h: int = -1
+var _trash_t: int = -100000
+
+
+## [clarity] A cleaning step with no beam: hex_beam() is null when no hex in reach can be FINISHED
+## with Lumi's Lift (heavy junk in every one), yet their small pieces are what he should go and
+## pick up. When no piece he can lift lies within EMPTY_R (the card says "Nothing to pick up here.
+## Walk to more trash."), the beam stands on the nearest hex that holds one. Null while trash is
+## in reach (picking up here needs no beam) or when there is none out to HEX_FAR_RINGS.
+func trash_beam() -> Variant:
+	var p: Patch = _patch()
+	var f: HexField = world.get("field") as HexField if world else null
+	if p == null or f == null:
+		return null
+	if Pace.liftable_near(f, p.global_position, EMPTY_R):
+		_trash_h = -1
+		_trash_t = -100000
+		return null
+	var now: int = Time.get_ticks_msec()
+	if now - _trash_t < 2000:
+		return f.hex_center(_trash_h) if _trash_h >= 0 else null
+	_trash_t = now
+	_trash_h = nearest_trash_hex(f, p.global_position, HEX_FAR_RINGS)
+	return f.hex_center(_trash_h) if _trash_h >= 0 else null
+
+
+## The nearest dirty land hex within `rings` of `at` that holds a piece Lumi can lift now (-1: none).
+static func nearest_trash_hex(f: HexField, at: Vector3, rings: int) -> int:
+	var best: int = -1
+	var bd: float = INF
+	var lay: int = -1  # the nearest dirty hex whose pieces aren't laid yet (far ground on the globe)
+	var lay_d: float = INF
+	var mz: Variant = f.get("materialized")
+	for hid: int in f.hexes_near(at, rings):
+		if hid < 0 or hid >= f.hex_pieces.size() or f.is_clean(hid) or f.hex_hub[hid] != 0 or f.is_water(hid) or f.locked.has(hid):
+			continue
+		var dd: float = OrbitUp.ground_dist(at, f.hex_center(hid))
+		if mz is PackedByteArray and hid < (mz as PackedByteArray).size() and (mz as PackedByteArray)[hid] == 0:
+			if dd < lay_d:
+				lay_d = dd
+				lay = hid
+			continue
+		if dd >= bd:
+			continue
+		for pid: int in f.hex_pieces[hid]:
+			if f.piece_alive[pid] == 1 and Pace.can_lift(f, pid):
+				bd = dd
+				best = hid
+				break
+	if lay >= 0 and lay_d < bd and f.has_method("materialize_step"):
+		f.call("materialize_step", lay, 2500)  # nearer but not laid: judged on a later look
+	return best if best >= 0 else lay  # dirty ground not laid yet is still a place with trash
+
+
 func _set_hex(h: int) -> void:
 	target_hex = h
 	if h >= 0:
 		_none_near = false
 	if outline:
 		outline.set_hex(h)
-	if h < 0 and marker:
-		marker.clear()
-
-
-## The last few pieces of the target hex: the amber pointer, so the last can is never a hunt.
-## [v2guide] Owner playtest 2 #37: no pointer on the last pieces of a hex (the outline is enough),
-## so this only clears the old amber pointer (saves made while it showed).
-func _point_at_last() -> void:
-	if marker:
-		marker.clear()
 
 
 # --- Focus outline and waypoint ------------------------------------------------------------------
@@ -718,15 +977,25 @@ const BENCH_STATS: Array[String] = ["upgrades_bought", "robots_built", "research
 	"decor_placed", "decor_kinds", "decor_charm_best", "greenhouses_built", "water_tanks", "heaters_placed", "drive_tier", "robots_retired", "radio_plays"]
 ## [v9d] Goal stats done at a yard build: the beam stands on it (they pointed at the bench before).
 const YARD_STATS: Dictionary = {"radio_plays": "radio", "robots_retired": "nursery", "builder_parts_fitted": "locker", "builder_full_custom": "locker"}
-const DEPOT_STATS: Array[String] = ["cubes_cashed", "junk_dumps", "robot_bales", "bales_recycled"]
+const DEPOT_STATS: Array[String] = ["cubes_cashed", "junk_dumps"]
 const HEX_STATS: Array[String] = ["hexes_cleaned", "junk_scooped", "cubes_made", "perfect_cubes", "hexes_restored", "hexes_thawed",
 	"plants_planted", "plants_bloomed", "garden_stipend", "eggs_found", "cats_petted"]
+## [clarity] Goal stats with no place to walk to (a cat, a perfect bale, clean air, curiosities,
+## decorations set down in Garden Mode): no beam and no hex outline. They outlined a dirty hex or
+## pointed at the bench, which said "clean this" / "buy here" for a goal that is neither; the
+## card's why line says how.
+## [beam] "Robots press N bales": the robots do it wherever they work; the beam stood on the scale.
+const NO_PLACE_STATS: Array[String] = ["robot_bales", "cats_petted", "perfect_cubes", "air_filtered", "eggs_found", "decor_placed", "decor_kinds",
+	"decor_charm_best", "heirloom_levels"]
 
 
 func step_target(def: Dictionary) -> Dictionary:
 	var out: Dictionary = {"to": "", "row": []}
 	if def.is_empty():
 		return out
+	if def.has("_ending"):  # [end] home: the rocket from a far base, else the home base's tower
+		var ar: Variant = away_rocket()
+		return {"to": "place", "pos": ar if ar is Vector3 else HomewardDirector.ending_spot(world), "row": []}
 	var p: Patch = world.get("patch") as Patch if world else null
 	var key: String = str(def.get("key", ""))
 	var typ: String = str(def.get("type", "stat"))
@@ -782,7 +1051,7 @@ func step_target(def: Dictionary) -> Dictionary:
 					out["to"] = "hex"
 			_:
 				out["to"] = "bench"
-		return _resolve(out)
+		return _resolve(_earn_first(def, out))
 	match typ:
 		"upgrade":
 			out = {"to": "bench", "row": ["patch", key]}
@@ -792,6 +1061,8 @@ func step_target(def: Dictionary) -> Dictionary:
 			out = {"to": "bench", "row": ["research", key]}
 		"hub_level", "bases_l5", "frontier_base":
 			out = {"to": "bench", "row": ["patch", "hub_level"]}
+			if str(def.get("hub", "")) == "second":
+				out = _second_base_target(int(def.get("target", 3)))
 		"districts":  # [v5play] "Launch the rocket onward": the beam stands on the rocket (base level 5 builds it)
 			var so: Variant = world.get("orbit")
 			var spot: Variant = (so as SliceOrbit).sites.rocket_spot if so is SliceOrbit and (so as SliceOrbit).sites != null else null
@@ -808,17 +1079,27 @@ func step_target(def: Dictionary) -> Dictionary:
 		"flag":
 			if key == "seeds_unlocked" and world.get("first_seed") != null:
 				out = {"to": "place", "pos": (world.first_seed as FirstSeed).greenhouse_point(), "row": []}
+			elif key == "seen_deer":  # [clarity] a deer is met, not walked to
+				out["to"] = ""
 			else:
 				out["to"] = "hex"
 		"stat":
 			if key == "rocket_tier":  # [v9c] "Upgrade the rocket to Mk III": to the bench, on the rocket's row (no beam before)
 				out = {"to": "bench", "row": ["patch", "rocket_tier"]}
+			elif key in NO_PLACE_STATS:  # [clarity]
+				out["to"] = ""
 			elif key == "junk_dumps":  # [v2guide] the chest goes into the bin's body, not onto the scale
 				out["to"] = "bin" if p and not p.compartment.is_empty() else "hex"
 			elif key in GROW_STATS:  # [v9d]
 				out = _grow_target(HexLevels.MAX_LEVEL)
 			elif key in YARD_STATS and _yard_point(str(YARD_STATS[key])) is Vector3:  # [v9d] the radio, nursery and locker stand in the yard, not at the bench
 				out = {"to": "place", "pos": _yard_point(str(YARD_STATS[key])), "row": []}
+			elif key == "bales_recycled":  # [beam] at the Recycler's feed plate (it stood on the scale), else build one
+				var stn: Stations = Stations.of(world)
+				if stn and stn.recycler and stn.recycler.is_inside_tree():
+					out = {"to": "place", "pos": stn.recycler.to_global(Recycler.PAD_LOCAL), "row": []}
+				else:
+					out = {"to": "bench", "row": ["build", "recycler"]}
 			elif key in DEPOT_STATS:
 				out["to"] = "depot" if key != "cubes_cashed" or (p and not p.carried.is_empty()) else "hex"
 			elif key in BENCH_STATS:
@@ -832,7 +1113,34 @@ func step_target(def: Dictionary) -> Dictionary:
 				out["to"] = "hex"
 		_:
 			out["to"] = "hex"
-	return _resolve(out)
+	return _resolve(_earn_first(def, out))
+
+
+## [beam] A step paid at the bench (or the Bot Bay) whose price can't be paid yet: the beam goes out
+## to the junk to earn it, the bench row stays the step's (the card's chips say what is missing).
+## "Rebuild the base to level 2", the rocket's Mk II and the goals' upgrades, base levels and robots
+## pointed at the bench while it could only say no; the early steps already did this one by one.
+func _earn_first(def: Dictionary, out: Dictionary) -> Dictionary:
+	if str(out.get("to", "")) != "bench" or def.is_empty() or str(def.get("id", "")) != str(current().get("id", "")):
+		return out
+	var pr: Dictionary = _step_price()
+	if not pr.is_empty() and not GameState.can_afford_all(pr):
+		out["to"] = "hex"
+	return out
+
+
+## [beam] "Fix up the new base to level N": a far base grows by cleaning its own ground
+## (HubPurpose._update_levels), not at the home bench, where the beam stood. At a woken far base
+## still below N: its hexes; anywhere else: the rocket there.
+func _second_base_target(level: int) -> Dictionary:
+	var os_: OrbitSites = OrbitSites.of(world) if world else null
+	if os_ == null or os_.purpose == null:
+		return {"to": "hex", "row": []}
+	var site: int = os_.purpose.site
+	if site > 0 and HubPlan.woken(site) and site < os_.sm.levels.size() and os_.sm.levels[site] < level:
+		return {"to": "hex", "row": []}
+	var r: Variant = away_rocket() if away_rocket() is Vector3 else os_.purpose.goal_target("rocket")
+	return {"to": "place", "pos": r, "row": []} if r is Vector3 else {"to": "hex", "row": []}
 
 
 ## [v9d] Planting goals: the nearest clean land hex whose level is still under `below` (a place
@@ -938,9 +1246,32 @@ func waypoint_target() -> Variant:
 	var pos: Variant = stt.get("pos", null)
 	if pos == null and str(stt.get("to", "")) == "hex" and not (is_lost() and needs_home()):
 		pos = hex_beam()  # [v9d] a cleaning step always points somewhere: the outlined hex, when far or off screen
+		if pos == null:
+			pos = trash_beam()  # [clarity] nothing to pick up round Lumi and no hex to finish: the nearest place with trash he can take
 	if pos == null and is_lost() and needs_home():  # [v3clear] lost on the way home: the beam stands on home (a place, owner #37)
 		pos = away_rocket() if away_rocket() is Vector3 else home_pos()  # [v6pace] from a far base home is a rocket hop
 	return pos
+
+
+## [beam] Owner, 8 Dec: the beam points only when there is a mission to walk to. Nothing to walk
+## to while the rocket flies or is about to (its list open, the launch), while the finale, the
+## credits or the end card are up: the beam stood in the sky through the flight and over the list.
+## (Menus, the bench and the map: Waypoint itself hides through world.any_modal_open and the HUD.)
+func guide_off() -> bool:
+	if world == null:
+		return true
+	var os_: OrbitSites = OrbitSites.of(world)
+	if os_ and ((os_.hop and os_.hop.flying) or (os_.picker and os_.picker.is_open)):
+		return true
+	if world.get("launching") == true or BloomFinale.playing:
+		return true
+	var hd: HomewardDirector = HomewardDirector.of(world)
+	if hd and hd.tbc and hd.tbc.is_open:
+		return true
+	for n: Node in world.get_children():
+		if n is CreditsRoll:
+			return true
+	return false
 
 
 ## [v10guide] Critic 5 (the trail ran to the next dirty hex while the card said "Carry your bale
@@ -949,6 +1280,10 @@ func waypoint_target() -> Variant:
 ## target holds. Away from home with a rocket, a place at home is reached by the rocket.
 func situation_target() -> Array:
 	if situation == "" or situation_to == "":
+		return []
+	# [beam] "Too heavy. Buy Lift Strength at the workbench.": the bench only when the next Lift can be paid;
+	# else the step's own target holds (it sent a player with no cubes to a bench that says no).
+	if situation_to == "bench" and not GameState.can_afford("cubes", Economy.upgrade_cost("lift_strength")):
 		return []
 	match situation_to:
 		"home":
@@ -1034,6 +1369,15 @@ func _narrate() -> void:
 		return
 	said.append(id)
 	GameState.flags["wren_steps"] = said
+	if (def.get("lines", []) as Array).is_empty() and str(def.get("key", "")) in ["hubs_seen", "hubs_woken", "rocket_tier"]:
+		return  # [v13goals] a station step's why is on the card already: WREN does not read it out again (the wake was a burst)
+	var wf: String = str(def.get("wait_flag", ""))
+	if wf != "" and not GameState.flags.get(wf, false):
+		# [clarity] The step waits for plans that come by themselves (the Haul Bug's): the card says
+		# "Keep cleaning. WREN is looking for Haul Bug plans." Her step line said "Build one at the
+		# Bot Bay" in the same seconds, which can't be done yet. She says so when the plans arrive
+		# (systems/research.gd), once.
+		return
 	var ls: Array = step_lines(def)
 	if not ls.is_empty():
 		# [v6story] dropped unsaid if the step is already done when her turn comes
@@ -1054,7 +1398,22 @@ func _on_upgrade_bought(id: String, lv: int) -> void:
 	if id != Pace.UP_BALER or lv < 1 or GameState.flags.get("bale_howto", false):
 		return
 	GameState.flags["bale_howto"] = true
+	# [clarity] One instruction, said once. In the story's order the next card ("Sell 3 bales")
+	# says how to press a bale in its why line, so the toast said it a second time in the same
+	# seconds. It still comes when the Baler is bought out of order (the card then says something else).
+	if card_says_bale_key():
+		return
 	EventBus.toast.emit(bale_howto(), "hint")
+
+
+## True when the card on screen after the Baler step names the bale key ({cube}) in its why line.
+func card_says_bale_key() -> bool:
+	if not revealed or step >= chain.size():
+		return false
+	var at: int = step
+	if str((chain[at] as Dictionary).get("type", "")) == "upgrade" and str((chain[at] as Dictionary).get("key", "")) == Pace.UP_BALER:
+		at += 1  # the Baler step itself is finishing with this purchase
+	return at < chain.size() and "{cube}" in step_why(chain[at])
 
 
 var _bale_nag_t: float = 0.0
@@ -1069,7 +1428,24 @@ func _bale_reminder(delta: float) -> void:
 	if p == null or p.compartment == null or p.compartment.fill < p.capacity() * 0.95:
 		return
 	_bale_nag_t = 9.0
-	Vfx.float_text(p.global_position + OrbitUp.up(p.global_position) * 2.0, tr("Your chest is full. Press [%s] to make a bale.") % Settings.glyph("cube"), Color(1.0, 0.86, 0.45), 0.55, 0.6)
+	_float_full(p, tr("Your chest is full. Press [%s] to make a bale.") % Settings.glyph("cube"))
+
+
+## [clarity] Seconds until "Your chest is full" may float over Lumi again. The reminder above and
+## situation_hint both floated it, on the same frame when the chest filled: two texts stacked.
+const FULL_FLOAT_GAP_S: float = 8.0
+var _full_float_t: float = 0.0
+var full_floats: int = 0
+
+
+## The one "chest is full" text over Lumi's head. False when one is still up.
+func _float_full(p: Node3D, line: String) -> bool:
+	if _full_float_t > 0.0:
+		return false
+	_full_float_t = FULL_FLOAT_GAP_S
+	full_floats += 1
+	Vfx.float_text(p.global_position + OrbitUp.up(p.global_position) * 2.0, line, Color(1.0, 0.86, 0.45), 0.55, 0.6)
+	return true
 
 
 # --- The part detector -------------------------------------------------------------------------
@@ -1226,7 +1602,7 @@ func _step_price() -> Dictionary:
 		var fa: Fleet = world.get("fleet")
 		if fa.robot_total() < int(def.get("target", 1)):
 			for rid: String in Economy.robots:
-				if Research.robot_unlocked(rid):
+				if Research.robot_unlocked(rid) and PlanetRobots.allowed_here(rid):  # [planets]
 					return {"cubes": fa.build_cost(rid).to_float(), "parts": fa.build_parts(rid).to_float()}
 	if typ == "robot" and world != null and world.get("fleet") is Fleet and Economy.robots.has(key) and Research.robot_unlocked(key):
 		var fl: Fleet = world.get("fleet")
@@ -1267,6 +1643,12 @@ func _arc_beam(def: Dictionary, key: String) -> Variant:
 			return bt if bt is Vector3 else "hex"
 		var lm: Variant = os_.purpose.goal_target("landmark")
 		if lm is Vector3:
+			# [beam] Short of the wake's price the landmark refuses E: go and earn first, as every
+			# other step with a price does (the beam stood on the landmark with the card saying
+			# "Need N more cubes").
+			var wp: Dictionary = _step_price()
+			if not wp.is_empty() and not GameState.can_afford_all(wp):
+				return "hex"
 			return lm
 	var price: Dictionary = _step_price()
 	if not price.is_empty() and not GameState.can_afford_all(price):
@@ -1292,7 +1674,23 @@ static func arc_price(w: Node, key: String) -> Dictionary:
 		nf += 1 if os_.sm.built[i] != 0 else 0
 	if key == "rocket_tier" or nf + 2 > RocketTiers.hub_limit():
 		return (RocketTiers.next_def().get("cost", {}) as Dictionary).duplicate()
+	if key == "hubs_seen":  # the flight is free: the wake's price shows on the wake step, where it is paid
+		return {}
 	return Hub.far_cost(nf)
+
+
+## [clarity] True when a price lacks parts and nothing else (the cubes are there).
+static func parts_only_short(price: Dictionary) -> bool:
+	var fp: Dictionary = Currencies.fold(price)
+	var parts_short: bool = false
+	for cid: String in Currencies.IDS:
+		var need: float = float(fp.get(cid, 0.0))
+		if need <= GameState.get_currency(cid).to_float() + 0.001:
+			continue
+		if cid != "parts":
+			return false
+		parts_short = true
+	return parts_short
 
 
 func situation_hint(dt: float = 0.0) -> String:
@@ -1308,8 +1706,9 @@ func situation_hint(dt: float = 0.0) -> String:
 	var full_line: String = (tr("Your chest is full. Press [%s] to make a bale.") % Settings.glyph("cube")) if press \
 		else tr("Your chest is full. Bring it to the bin.")
 	if full and not _was_full:  # the moment it fills: say it over Lumi too, with a sound
-		Vfx.float_text(p.global_position + OrbitUp.up(p.global_position) * 2.0, full_line, Color(1.0, 0.86, 0.45), 0.55, 0.6)
-		Audio.play("ding", 0.8, -8.0)
+		_bale_nag_t = maxf(_bale_nag_t, 9.0)
+		if _float_full(p, full_line):
+			Audio.play("ding", 0.8, -8.0)
 	_was_full = full
 	var far: bool = is_lost()
 	# [v9a] Goal audit (clarity read-through): on a step with a price (Glim, the Bot Bay, the first
@@ -1349,6 +1748,11 @@ func situation_hint(dt: float = 0.0) -> String:
 		situation_to = "bench"
 		return tr("Too heavy. Buy Lift Strength at the workbench.")
 	if short:
+		if parts_only_short(price):
+			# [clarity] Cubes covered, parts missing: the chips say how many, nothing said HOW to get
+			# parts (a full autoplay stood 45 min on "Build a Haul Bug  parts 24 / 40"). The card says it.
+			situation_kind = "part"
+			return tr("Dig them up, or find them in trash.")
 		situation_price = true
 		situation_kind = ""
 		return ListDetail.short_text(price)

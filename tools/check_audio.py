@@ -76,9 +76,9 @@ except ImportError:  # the CI runner has no numpy: --repeat (in tools/check_exit
 LIMITS = {
     "bed": {"peak": 0.99, "dc": 0.01, "sub80": 0.25, "clicks_s": 2.0, "seam": 0.05, "flutter": 0.3, "rotor": 0.12},
     "note": {"peak": 0.99, "dc": 0.02, "sub80": 0.6, "clicks_s": 4.0, "seam": 0.08, "flutter": 1.5},
-    "shot": {"peak": 0.99, "dc": 0.03, "sub80": 0.7, "clicks_s": 40.0, "seam": 1.0, "flutter": 1.0},
+    "shot": {"peak": 0.99, "dc": 0.03, "sub80": 0.3, "clicks_s": 40.0, "seam": 1.0, "flutter": 1.0},
     "animal": {"peak": 0.99, "dc": 0.02, "sub80": 0.15, "clicks_s": 10.0, "seam": 1.0, "flutter": 0.45, "b80_200": 0.45, "rotor": 0.12},
-    "mix": {"peak": 0.995, "dc": 0.01, "sub80": 0.30, "clicks_s": 2.0, "seam": 1.0, "flutter": 0.5, "rotor": 0.12},
+    "mix": {"peak": 0.995, "dc": 0.01, "sub80": 0.30, "clicks_s": 2.0, "spikes_s": 0.5, "seam": 1.0, "flutter": 0.5, "rotor": 0.12},
 }
 # Sounds allowed a steady 15-45 Hz beat (name without the take number; mix_music: a recording
 # with music in it, see check_mix). A frog's croak is a short
@@ -87,8 +87,11 @@ LIMITS = {
 ROTOR_OK = {"fauna_frog", "mix_music"}
 # Instruments that are meant to be deep (a kick, a sub bass): only clipping / DC / clicks apply.
 # The Master bus high-pass (data/sound.json master_highpass_hz) trims what is under it.
-DEEP = {"music_kick", "music_sub", "music_bass", "music_bass_short", "music_conga_lo",
-        "sfx_crunch", "sfx_thunk", "sfx_clunk", "sfx_hydraulic", "sfx_groan", "sfx_thud", "sfx_boom", "sfx_rumble"}
+# The machine sounds (crunch, thunk, clunk, hydraulic, groan, thud) were on this list until a
+# 30-minute recording of the real mix failed the sub-80 rule in a third of its 10 s stretches:
+# the bin's clunk alone was a 56-68 Hz thump at -17 dBFS. They now carry their weight at 100-200 Hz
+# and are checked like every other one-shot.
+DEEP = {"music_kick", "music_sub", "music_bass", "music_bass_short", "music_conga_lo"}
 
 
 def read_wav(path):
@@ -132,6 +135,24 @@ def clicks_per_s(x, rate):
     hits = (d > 6.0 * loc) & (d > 0.002)  # relative, so it works on quiet mix recordings too
     # count each burst once
     idx = np.flatnonzero(hits)
+    if idx.size == 0:
+        return 0.0
+    n = 1 + int((np.diff(idx) > int(rate * 0.002)).sum())
+    return n / (len(x) / rate)
+
+
+def spikes_per_s(x, rate):
+    """[polish] Isolated spikes: a sample far off the straight line between its two neighbours, 12x
+    the local level of that residual and over 0.01 (crackle, a dropout, a digital tick). Used instead
+    of clicks_per_s on files that hold recorded music (master, music, songs, jingles): a snare or
+    hi-hat onset is a fast step and counted as a click there (measured, 8 Dec: the seven songs read
+    0.0-8.6 clicks/s, but 0.00-0.15 isolated spikes/s)."""
+    if len(x) < 256:
+        return 0.0
+    r = np.abs(x[1:-1] - (x[:-2] + x[2:]) / 2)
+    k = max(int(rate * 0.005), 8)
+    loc = np.convolve(r, np.ones(k) / k, mode="same") + 1e-6
+    idx = np.flatnonzero((r > 12.0 * loc) & (r > 0.01))
     if idx.size == 0:
         return 0.0
     n = 1 + int((np.diff(idx) > int(rate * 0.002)).sum())
@@ -260,6 +281,7 @@ def measure(x, rate, loop=False, lb=0, le=0):
         "sub80": sub,
         "b80_200": low,
         "clicks_s": clicks_per_s(x, rate),
+        "spikes_s": spikes_per_s(x, rate),
         "seam": seam_step(x, lb, le if le > 0 else len(x)) if loop else 0.0,
         "flutter": flutter(x, rate),
         "rotor": rotor(x, rate),
@@ -273,7 +295,10 @@ def judge(name, kind, m):
         bad.append("peak %.3f" % m["peak"])
     if abs(m["dc"]) > lim["dc"]:
         bad.append("dc %+.4f" % m["dc"])
-    if kind in ("bed", "mix") and m["clicks_s"] > lim["clicks_s"]:  # tonal shots step on purpose
+    if name == "mix_music":  # [polish] recorded music: drum onsets are steps, crackle is a spike
+        if m["spikes_s"] > lim["spikes_s"]:
+            bad.append("spikes %.2f/s" % m["spikes_s"])
+    elif kind in ("bed", "mix") and m["clicks_s"] > lim["clicks_s"]:  # tonal shots step on purpose
         bad.append("clicks %.1f/s" % m["clicks_s"])
     if re.sub(r"_\d+$", "", name) not in DEEP:
         if m["sub80"] > lim["sub80"]:
@@ -318,7 +343,11 @@ def check_mix(path, seg):
     # The steady-beat (rotor) rule is for the buses without music: two low notes of a chord beat
     # against each other by nature (E2 and G2 are 16 Hz apart), so music.wav, songs.wav and
     # master.wav (which holds them) are not judged on it. Check ambience.wav and sfx.wav for beats.
-    beats = os.path.basename(path).split(".")[0] not in ("master", "music", "songs")
+    # jingles.wav holds the score's stingers, which are notes of the chord playing: on a major
+    # seventh, C#5 and D5 ring 33 Hz apart (measured: depth 0.57 for 1.5 s after an upgrade
+    # stinger). That is harmony, not a rotor. The reward one-shots themselves are held to it at
+    # the source: a sparkle's notes are at least 150 Hz apart (autoload/Audio.gd).
+    beats = os.path.basename(path).split(".")[0] not in ("master", "music", "songs", "jingles")
     fails = 0
     n = int(seg * rate)
     for s in range(0, len(x), n):

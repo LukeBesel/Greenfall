@@ -80,3 +80,88 @@ func test_lamp_head_and_wear_states() -> void:
 	assert_eq(YardArt.state_for(0.72), "broken")
 	assert_eq(YardArt.state_for(0.15), "repaired", "working yard machines are used, not showroom-new")
 	assert_eq(YardArt.state_for(0.05), "restored")
+
+
+func _tris(m: Mesh) -> int:
+	var t: int = 0
+	for s: int in m.get_surface_count():
+		var idx: Variant = m.surface_get_arrays(s)[Mesh.ARRAY_INDEX]
+		if idx is PackedInt32Array:
+			@warning_ignore("integer_division")
+			t += (idx as PackedInt32Array).size() / 3
+	return t
+
+
+func test_remodelled_structures_stay_inside_their_footprints() -> void:
+	# [art4b] The lean-to, generator, Bot Bay and signal tower were remodelled: their colliders and
+	# E spots did not move, so the models must still stand where those are.
+	var gen: MeshInstance3D = YardArt.generator().mi(0.15)
+	add_child_autofree(gen)
+	var g: AABB = gen.mesh.get_aabb()
+	assert_gt(g.position.z, -0.45, "generator back (collider 0.85 deep; only its cable trails out in front)")
+	assert_lt(g.end.y, 1.6, "generator height")
+	assert_gt(g.position.x, -1.7, "only its cable runs off toward the lean-to")
+	var bay: MeshInstance3D = YardArt.bot_bay().mi(0.12)
+	add_child_autofree(bay)
+	var b: AABB = bay.mesh.get_aabb()
+	assert_almost_eq(b.size.x, 3.25, 0.2, "Bot Bay width (BotBay.SIZE.x 3.2)")
+	assert_lt(b.end.z, 1.35, "nothing past the console at the bay's mouth")
+	assert_gt(b.position.z, -1.5)
+	var parts: Array = [YardArt.shack_frame(), YardArt.shack_roof(), YardArt.shack_side(), YardArt.shack_bulb()]
+	for kit: YardArt.Kit in parts:
+		var mi: MeshInstance3D = kit.mi(0.2)
+		add_child_autofree(mi)
+		assert_gt(mi.mesh.get_surface_count(), 0, "a lean-to part")
+	var back: MeshInstance3D = YardArt.shack_back().mi(0.18)
+	add_child_autofree(back)
+	assert_almost_eq(back.mesh.get_aabb().size.x, 3.4, 0.15, "the back wall is as wide as its collider (3.3)")
+	var total: int = _tris(gen.mesh) + _tris(bay.mesh)
+	assert_lt(_tris(gen.mesh), 30000, "generator under the machine budget")
+	assert_lt(_tris(bay.mesh), 32000, "Bot Bay triangles")
+	gut.p("generator %d tris, Bot Bay %d tris (%d)" % [_tris(gen.mesh), _tris(bay.mesh), total])
+
+
+func test_signal_tower_tiers_grow_and_keep_their_tip() -> void:
+	var last: float = 0.0
+	for t: int in [1, 2, 3, 4]:
+		var d: Dictionary = YardArt.signal_tower(t)
+		var mi: MeshInstance3D = (d["kit"] as YardArt.Kit).mi(0.15)
+		add_child_autofree(mi)
+		var tip: Vector3 = d["tip"]
+		assert_gt(tip.y, last - 0.001, "tier %d is no shorter than the one before" % t)
+		last = tip.y
+		assert_almost_eq(tip.x, 0.0, 0.001)
+		var ab: AABB = mi.mesh.get_aabb()
+		assert_lt(absf(ab.position.x), 1.5, "tier %d stays on its plinth (dishes aside)" % t)
+		assert_lt(_tris(mi.mesh), 34000, "tier %d triangles" % t)
+	assert_almost_eq((YardArt.signal_tower(1)["tip"] as Vector3).y, 0.265 + 3.0 + 0.3, 0.01)
+
+
+func test_far_base_quay_shares_the_mesh_and_stays_dark() -> void:
+	var start: Node3D = OutpostPad.build()
+	var far: Node3D = OutpostPad.build("generic")
+	add_child_autofree(start)
+	add_child_autofree(far)
+	var a: MeshInstance3D = start.get_node("CleanPad")
+	var b: MeshInstance3D = far.get_node("CleanPad")
+	assert_eq(a.mesh, b.mesh, "one mesh for every base")
+	assert_ne(OutpostPad.deck_material("start"), OutpostPad.deck_material("generic"), "its own maps: no landing ring or bin bay on a far base")
+	assert_true(b.has_meta("no_collide"))
+	OutpostPad.set_powered(get_tree(), true)
+	assert_true(bool(a.get_meta("pad_powered")), "the start yard's generator lights the start pad")
+	assert_false(bool(b.get_meta("pad_powered")), "and no other base's")
+	OutpostPad.set_powered(get_tree(), false)
+
+
+func test_lantern_shaft_follows_the_lamp() -> void:
+	var lamp: MeshInstance3D = YardArt.street_lamp().mi(0.15)
+	add_child_autofree(lamp)
+	var shaft: MeshInstance3D = YardArt.lamp_shaft()
+	lamp.add_child(shaft)
+	assert_false(shaft.visible, "no shaft from a dark lamp")
+	YardArt.set_powered(lamp, true)
+	assert_true(shaft.visible)
+	YardArt.set_powered(lamp, false)
+	assert_false(shaft.visible)
+	assert_true(shaft.has_meta("no_collide"))
+	assert_eq(shaft.cast_shadow, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)

@@ -21,7 +21,7 @@ static func _tr(s: String) -> String:
 static func bot_types(fleet: Fleet) -> Array[String]:
 	var out: Array[String] = []
 	for rid: String in Economy.robot_order:
-		if Research.robot_unlocked(rid) or (fleet and fleet.count(rid) > 0):
+		if (Research.robot_unlocked(rid) and PlanetRobots.allowed_here(rid)) or (fleet and fleet.count(rid) > 0):
 			out.append(rid)
 	return out
 

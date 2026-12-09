@@ -162,6 +162,8 @@ func setup(p_world: Node) -> void:
 			a.fade = 1.0
 		if DevHooks.has("fauna-report"):
 			print("[fauna] at start: ", census())
+	if DevHooks.has("fauna-tour"):  # [a6] every animal from the play camera, one run
+		FaunaTour.run(self)
 
 
 # --- Planning ----------------------------------------------------------------------------------
@@ -730,7 +732,7 @@ func _spawn(key: String, e: Dictionary) -> bool:
 		"school":
 			for k: int in int(e["n"]):
 				a.members.append([Vector3(_rng.randf_range(-0.7, 0.7), _rng.randf_range(-0.01, 0.01), _rng.randf_range(-0.9, 0.9)), _rng.randf() * TAU])
-			a.pos.y = _water_y(a.pos) - (HexField.WATER_Y - 0.055)  # [orbB] (0.055 on the flat game)
+			a.pos.y = _water_y(a.pos) - (HexField.WATER_Y - 0.055) - FISH_DEEP  # [orbB] (0.055 on the flat game)
 			a.state = St.SWIM
 		"swarm":
 			for k: int in int(e["n"]):
@@ -772,7 +774,8 @@ func _spawn(key: String, e: Dictionary) -> bool:
 			var ints: Node = world.get("interactables")
 			if ints:
 				var aa: Animal = a
-				ints.call("register", a.anchor, 1.9, func() -> String: return _pet_prompt(aa), func() -> void: pet(aa), func() -> bool: return _pet_enabled(aa))
+				var entry: Dictionary = ints.call("register", a.anchor, 1.9, func() -> String: return _pet_prompt(aa), func() -> void: pet(aa), func() -> bool: return _pet_enabled(aa))
+				entry["low"] = true  # a machine, the rocket or the bin in reach keeps E (story/interactables.gd)
 		_:
 			a.state = St.IDLE
 			a.t = _rng.randf_range(1.0, 4.0)
@@ -809,21 +812,25 @@ func _drive_rig(a: Animal, xf: Transform3D, dt: float) -> void:
 	var closed: float = 0.0
 	var look: bool = true
 	if a.kind != "cat":
-		# Deer and foxes (Quaternius actions): idle, walk, gallop, grazing.
+		# Deer and foxes: idle, walk, gallop, grazing. [a6] A gait plays at ground speed / the speed
+		# it was keyed for (FaunaRig.gait_speed), so feet do not slide.
+		var gs: float = a.size
 		match a.state:
 			St.GRAZE:
-				r.play("Eating", 1.0, 0.4)
+				r.play("Eating", 1.0, 0.6)
 				look = false
 			St.FLEE:
-				r.play("Gallop", clampf(spd / (6.0 if a.kind == "deer" else 4.5), 0.6, 1.6), 0.2)
+				r.play("Gallop", clampf(spd / maxf(FaunaRig.gait_speed(r.id, "Gallop") * gs, 0.1), 0.6, 1.5), 0.2)
 				look = false
 			_:
 				if spd > 2.0:
-					r.play("Gallop", clampf(spd / 6.0, 0.6, 1.6), 0.25)
+					r.play("Gallop", clampf(spd / maxf(FaunaRig.gait_speed(r.id, "Gallop") * gs, 0.1), 0.6, 1.5), 0.25)
 				elif spd > 0.05:
-					r.play("Walk", clampf(spd / (0.55 if a.kind == "deer" else 0.7), 0.6, 1.8), 0.3)
+					r.play("Walk", clampf(spd / maxf(FaunaRig.gait_speed(r.id, "Walk") * gs, 0.1), 0.5, 1.6), 0.35)
+				elif a.state == St.SIT:
+					r.play("Sit", 1.0, 0.8)
 				else:
-					r.play("Idle", 1.0, 0.4)
+					r.play("Idle", 1.0, 0.5)
 		r.look(a.head_yaw * 0.7 if look else 0.0, 0.0)
 		r.advance(dt)
 		return
@@ -841,10 +848,10 @@ func _drive_rig(a: Animal, xf: Transform3D, dt: float) -> void:
 			r.play("Pet")
 			closed = 1.0
 		_:
-			if spd > 1.1:
-				r.play("Trot", clampf(spd / 1.6, 0.7, 2.2), 0.2)
+			if spd > 0.75:
+				r.play("Trot", clampf(spd / maxf(FaunaRig.gait_speed("cat", "Trot") * a.size, 0.1), 0.6, 1.6), 0.2)
 			elif spd > 0.06:
-				r.play("Walk", clampf(spd / 0.45, 0.5, 2.0), 0.25)
+				r.play("Walk", clampf(spd / maxf(FaunaRig.gait_speed("cat", "Walk") * a.size, 0.1), 0.5, 1.7), 0.3)
 			else:
 				r.play("Sit" if a.state == St.SIT else "Idle")
 	r.set_eyes_closed(closed)
@@ -1064,9 +1071,18 @@ func _step(a: Animal, speed: float, dt: float, stop: float = 0.15) -> bool:
 	if d <= stop:
 		return true
 	var mv: float = minf(speed * dt, d)
-	a.pos += to / d * mv
+	var np: Vector3 = a.pos + to / d * mv
 	if a.kind != "swim" and a.kind != "school":
-		a.pos.y = _ground_y(a.pos)
+		# [a6] A thin prop (a lamp post, a bollard) between here and the target: the end points and
+		# the middle were free, the line was not. Stop in front of it; never when already inside
+		# something (it must be able to walk out).
+		if space != null and a.alt <= 0.01:
+			var r: float = FaunaSpace.radius_of(a.sp, a.kind) * a.size * 0.6
+			if space.blocked(np, r) and not space.blocked(a.pos, r):
+				a.target = a.pos
+				return true
+		np.y = _ground_y(np)
+	a.pos = np
 	_face(a, to, dt)
 	return false
 
@@ -1504,6 +1520,9 @@ func _update_soar(a: Animal, dt: float) -> void:
 			_sound_at("gull", a.pos, -12.0)
 
 
+## [a6] How far under the old swimming depth the fish keep: a dorsal fin stood out of the water before.
+const FISH_DEEP: float = 0.07
+
 ## Fish: a school drifts around the lake hex, darts away when Lumi comes close.
 func _update_school(a: Animal, dt: float) -> void:
 	var f: HexField = world.field
@@ -1530,7 +1549,7 @@ func _update_school(a: Animal, dt: float) -> void:
 	if to.length() > 0.01:
 		a.vel = a.vel.lerp(to.normalized() * spd, minf(dt * (5.0 if a.state == St.FLEE else 1.2), 1.0))
 	a.pos += a.vel * dt
-	a.pos.y = _water_y(a.pos) - (HexField.WATER_Y - 0.055)  # [orbB]
+	a.pos.y = _water_y(a.pos) - (HexField.WATER_Y - 0.055) - FISH_DEEP  # [orbB]
 	a.phase += dt * (25.0 if a.state == St.FLEE else 7.0)
 	a.gait = 0.9 if a.state == St.FLEE else 0.35
 	_face(a, a.vel, dt, 3.0)
@@ -1643,7 +1662,7 @@ func _update_cat(a: Animal, dt: float) -> void:
 			if to.length() > 1.05:
 				a.target = _lumi_pos - to.normalized() * 1.0
 				var running: bool = to.length() > 4.0
-				_step(a, 1.6 if running else 0.75, dt, 0.05)
+				_step(a, 1.3 if running else 0.5, dt, 0.05)  # [a6] a trot / an easy walk (the gaits' own speeds)
 				a.phase += dt * (16.0 if running else 9.0)
 				a.gait = 0.5
 				a.tail = 0.15
@@ -1660,7 +1679,7 @@ func _update_cat(a: Animal, dt: float) -> void:
 				a.t = _rng.randf_range(3.0, 6.0)
 				a.follow_cool = 30.0 if not a.named else 3.0
 		St.WALK:
-			var arrived: bool = _step(a, 0.6, dt, 0.08)
+			var arrived: bool = _step(a, 0.45, dt, 0.08)
 			a.phase += dt * 8.0
 			a.gait = 0.42
 			a.tail = 0.12
@@ -1994,6 +2013,10 @@ func _batch(model: String) -> MultiMeshInstance3D:
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.use_custom_data = true
+	# [a6] Godot 4.7 Compatibility renderer: a MultiMesh with custom data and no instance colours
+	# hands the shader COLOR = 0, so every shader-rigged animal drew black. White instance colours
+	# cost 4 floats an animal and are right on every renderer (tools/fauna_lineup.tscn shows it).
+	mm.use_colors = true
 	mm.mesh = FaunaModels.mesh(model)
 	mm.instance_count = 8
 	mm.visible_instance_count = 0
@@ -2044,6 +2067,7 @@ func _flush_batches() -> void:
 			mm.instance_count = nearest_po2(list.size())
 		for k: int in list.size():
 			mm.set_instance_transform(k, list[k][0])
+			mm.set_instance_color(k, Color.WHITE)
 			mm.set_instance_custom_data(k, list[k][1])
 		list.clear()
 

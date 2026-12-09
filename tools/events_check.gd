@@ -38,26 +38,17 @@ func _ready() -> void:
 	await _frames(3)
 	_check("supply_opened", ev.active.is_empty(), "bolts %.0f -> %.0f" % [bolts0, GameState.get_currency("bolts").to_float()])
 	_check("supply_paid", GameState.get_currency("bolts").to_float() > bolts0)
-	# --- Salvage surge: surge junk triples a bale; streak adds its bonus.
-	_check("surge_start", ev.start("salvage_surge", true))
-	var h: int = int(ev.active["hex"])
-	var pid0: int = -1
-	for pid: int in s.field.hex_pieces[h]:
-		if s.field.piece_alive[pid] == 1:
-			pid0 = pid
-			break
+	# --- The 3x Salvage Surge is gone (owner, 8 Dec 2026): it cannot start, and a bale gets no
+	# surge share; the streak still adds its bonus.
+	_check("surge_gone", not ev.start("salvage_surge", true))
 	ev.streak = Streak.new(WorldEvents.cfg()["streak"])
 	ev._bale_vol = 0.0
-	ev._bale_surge = 0.0
-	ev.on_patch_take(pid0, 2.0)
+	ev.on_patch_take(-1, 2.0)
 	var info: Dictionary = ev.apply_bale_bonus({"value": BigNum.from_float(100.0)})
-	_check("surge_triples_bale", absf((info["value"] as BigNum).to_float() - 300.0) < 0.01, str((info["value"] as BigNum).to_float()))
+	_check("plain_bale_unchanged", absf((info["value"] as BigNum).to_float() - 100.0) < 0.01, str((info["value"] as BigNum).to_float()))
 	ev.streak.add_scoop(65.0)  # tier 2
 	var info2: Dictionary = ev.apply_bale_bonus({"value": BigNum.from_float(100.0)})
 	_check("streak_bonus_on_bale", absf((info2["value"] as BigNum).to_float() - 106.0) < 0.01, str((info2["value"] as BigNum).to_float()))
-	ev.active["left"] = 0.0
-	await _frames(2)
-	_check("surge_ends", ev.active.is_empty())
 	# --- Rain: dry plants get watered.
 	var g: Garden = s.garden
 	var slot: int = -1

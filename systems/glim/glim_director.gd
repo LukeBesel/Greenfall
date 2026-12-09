@@ -389,10 +389,12 @@ func _process(delta: float) -> void:
 
 func _input_poll(delta: float) -> void:
 	if world.get("bot") != null or _blocked():
-		_hold = -1.0
+		# A press that is still down when the panel (or a menu) shuts is spent: the F that closed
+		# the panel scanned on its release, and F still held after Esc opened the panel again.
+		_hold = -2.0 if Input.is_action_pressed("glim_scan") else -1.0
 		return
 	if Input.is_action_pressed("glim_scan"):
-		if _hold < 0.0:
+		if _hold == -1.0:
 			_hold = 0.0
 		elif _hold >= 0.0:
 			_hold += delta

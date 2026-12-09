@@ -1,23 +1,43 @@
 class_name FutureLayer
 extends Node3D
-## The Future Layer: as a district is restored it builds up into a clean, glowing city.
-## Per hex (HexLevels 0..5): Clean -> light seams in the ground; Planted/Growing -> glowing
-## planters and floating seed-lanterns; Sustained -> holo way-signs and light orbs; Thriving ->
-## brighter seams, light strips on nearby buildings, holo billboards, hover platforms with light
-## bridges, and drones. Per district (score from cleaned share, hex levels and the hub level):
-## rooflines and beacons on the skyline, white glass spires rising in the distance, holo ads in
-## the sky, hover traffic on the roads and an aurora at night.
+## The Future Layer: the few pieces of field equipment that come back to restored land.
+## The reward for cleaning is the land itself turning green; this layer stays quiet beside it.
+## Per hex (HexLevels 0..5), and only on a small share of hexes (most get nothing):
+## Planted -> a low concrete planter with soil; Growing -> a slim survey marker post (foot plate,
+## orange band); Sustained -> the marker's lamp lens is fitted (dull amber by day, a small warm
+## light at night); Thriving -> a low ground lamp on a few more hexes.
+## Nothing floats, nothing pulses, no cyan or magenta: one warm glow (the kit's) and one soft white.
+## The district pieces further down (skyline, spires, sky ads, traffic, aurora, the hub accents,
+## hover platforms) belong to the flat world, which is gone: the round planet never plans them
+## (planet/future_layer_sphere.gd calls plan_hex_at only). They keep working for the tests and
+## take their colours from the same two constants.
 ## Everything is derived from seed + levels (plan() is pure and deterministic; no save data).
-## Cheap: a handful of MultiMeshes (unshaded emissive; the environment glow does the halo),
-## a few Label3D texts, no lights. New pieces draw in / flicker on via a per-instance birth time.
+## Cheap: a handful of MultiMeshes, no lights. A lamp lens swells in once when it is born.
 
-const CYAN := Color(0.62, 0.88, 1.0)  # soft sky-blue light
-const TEAL := Color(0.7, 1.0, 0.85)  # mint
-const MAGENTA := Color(1.0, 0.88, 0.7)  # warm white (was neon magenta)
-const ICE := Color(0.62, 0.86, 1.0)
-const AMBER := Color(1.0, 0.72, 0.32)
-const LIME := Color(0.62, 1.0, 0.42)
-const VIOLET := Color(0.85, 0.92, 1.0)  # pale (was violet)
+const WARM := Color(1.0, 0.72, 0.38)  # the kit's warm glow (KitMat.GLOW["warm"])
+const SOFT := Color(1.0, 0.95, 0.88)  # the kit's soft white (KitMat.GLOW["white"])
+# The old hue names stay for the district code below; every one is now WARM or SOFT.
+const CYAN := SOFT
+const TEAL := SOFT
+const MAGENTA := WARM
+const ICE := SOFT
+const AMBER := WARM
+const LIME := SOFT
+const VIOLET := SOFT
+
+## Physical pieces (instance colour = albedo): kit-like, matte, a little weathered.
+const C_CONCRETE := Color(0.62, 0.6, 0.56)
+const C_SOIL := Color(0.2, 0.15, 0.1)
+const C_POST := Color(0.8, 0.76, 0.66)  # cream paint, greyed
+const C_BAND := Color(0.82, 0.36, 0.1)  # the kit's orange, a touch duller
+const C_STEEL := Color(0.3, 0.32, 0.35)  # the kit's slate
+
+## Share of hexes that get each piece (hash per hex; the rest stay empty).
+const P_PLANTER := 0.22
+const P_MARKER := 0.1
+const P_LAMP := 0.08
+## Lamp lens energy before the layer's day/night factor (FutureLayerSphere.DAY_ENERGY).
+const LENS_EN := 2.0
 
 ## Kinds understood by art/shaders/light_seam.gdshader.
 const K_PULSE := 0.0
@@ -135,7 +155,7 @@ static func _new_plan() -> Dictionary:
 
 static func _add(p: Dictionary, ch: String, xf: Transform3D, col: Color, kind: float, en: float, key: int, seed_: float = -1.0) -> void:
 	var c: Dictionary = p[ch]
-	# Thin, delicate light lines and small orbs (owner: thin glowing lines are fine, nothing thick).
+	# Thin light lines and small lenses, nothing thick.
 	if ch == "line":
 		xf.basis.y *= 0.35
 		xf.basis.z *= 0.35
@@ -143,7 +163,7 @@ static func _add(p: Dictionary, ch: String, xf: Transform3D, col: Color, kind: f
 		xf.basis = xf.basis.scaled(Vector3.ONE * 0.65)
 	(c["xf"] as Array).append(xf)
 	(c["col"] as Array).append(col)
-	# Toned down: futuristic accents are soft light, not neon (owner: "not that Tron-like").
+	# Toned down: accents are soft light, not neon.
 	var soft: float = 0.35 if ch in ["line", "seam"] else 0.55
 	(c["cus"] as Array).append(Color(_h(key) * 10.0 if seed_ < 0.0 else seed_, kind, en * soft, 0.0))
 	(c["key"] as Array).append(key)
@@ -218,67 +238,50 @@ static func _plan_hex(p: Dictionary, fld: HexField, lay: CityLayout, hid: int, l
 ## [orbE] One hex's pieces around centre c with hex radius r. The round planet calls it with c at
 ## the origin of a cell's tangent frame and lay = null (planet/future_layer_sphere.gd).
 static func plan_hex_at(p: Dictionary, lay: CityLayout, hid: int, lv: int, slots: PackedVector3Array, c: Vector3, r: float) -> void:
-	var seam_en: float = [0.0, 1.15, 1.35, 1.5, 1.7, 2.0][lv]
-	# No seams along the hex edges: the ground itself now shows clean ground with an organic
-	# border (HexField.border_warp), and ruler-straight light lines fought that.
 	if lv < 2:
+		return  # Clean ground shows itself: no light seams, no markers
+	# Planted: a low concrete planter with soil, on a plant slot when the hex has one.
+	if _h(hid, 90) < P_PLANTER:
+		var sp_pos: Vector3
+		if slots.is_empty():
+			var ang: float = _h(hid, 91) * TAU
+			sp_pos = _ground(lay, c + Vector3(cos(ang), 0, sin(ang)) * r * (0.42 + 0.12 * _h(hid, 92)), 0.0)
+		else:
+			var best: int = 0
+			for i: int in slots.size():
+				if _h(hid, i, 7) < _h(hid, best, 7):
+					best = i
+			sp_pos = slots[best]
+		if not lay or lay.surface_at(sp_pos.x, sp_pos.z) != CityLayout.Surface.BUILDING:
+			_add(p, "planter", Transform3D(Basis(Vector3.UP, deg_to_rad(30.0)) * Basis.from_scale(Vector3.ONE * 1.3), sp_pos), C_CONCRETE, 0.0, 1.0, _key(5, hid, 0))
+			_add(p, "post", Transform3D(Basis.from_scale(Vector3(0.9, 0.2, 0.9)), sp_pos + Vector3(0, 0.1, 0)), C_SOIL, 0.0, 1.0, _key(6, hid, 0))
+	if lv < 3:
 		return
-	# Planted: circuit traces from the centre, corner nodes, glowing planters and seed-lanterns.
-	var rot: int = 1 if _h(hid, 2) < 0.5 else 0
-	var inr: float = r * 0.866
-	var spokes: Array = [0, 2, 4]
-	for sp: int in spokes:
-		var ang: float = deg_to_rad(60.0 * (sp + rot))
-		var d := Vector3(cos(ang), 0.0, sin(ang))
-		var pa: Vector3 = _ground(lay, c + d * 0.45, 0.025)
-		var pb: Vector3 = _ground(lay, c + d * inr * 0.62, 0.025)
-		pb.y = pa.y
-		_add(p, "line", seg_xf(pa, pb, 0.02, 0.04), TEAL, K_PULSE, seam_en * 0.6, _key(2, hid, sp))
-	for e: int in 6:
-		if lv >= 4 and e % 2 == 0:
-			_add(p, "orb", _orb_xf(_ground(lay, corner(c, r - 0.14, e), 0.03), 0.16, 0.5), ICE, K_STEADY, 2.6, _key(3, hid, e))
-	_add(p, "orb", _orb_xf(_ground(lay, c, 0.03), 0.22, 0.4), CYAN, K_STEADY, 2.4, _key(3, hid, 9))
-	if lv >= 3:
-		for e: int in 6:
-			var a2: Vector3 = _ground(lay, corner(c, r * 0.3, e), 0.025)
-			var b2: Vector3 = corner(c, r * 0.3, e + 1)
-			b2.y = a2.y
-			_add(p, "line", seg_xf(a2, b2, 0.02, 0.04), TEAL, K_CALM, seam_en * 0.6, _key(4, hid, e))
-	var n_plant: int = 1 if lv == 2 else 2
-	var order: Array = range(slots.size())
-	order.sort_custom(func(i: int, j: int) -> bool: return _h(hid, i, 7) < _h(hid, j, 7))
-	for k: int in mini(n_plant, order.size()):
-		var sp_pos: Vector3 = slots[int(order[k])]
-		_add(p, "planter", Transform3D(Basis(Vector3.UP, deg_to_rad(30.0)), sp_pos), Color.WHITE, 0.0, 1.0, _key(5, hid, k))
-		var rim: Color = LIME if _h(hid, k, 5) < 0.5 else TEAL
-		for e: int in 6:
-			var a3: Vector3 = corner(sp_pos, 0.52, e) + Vector3(0, 0.2, 0)
-			var b3: Vector3 = corner(sp_pos, 0.52, e + 1) + Vector3(0, 0.2, 0)
-			_add(p, "line", seg_xf(a3, b3, 0.03, 0.04), rim, K_CALM, 1.7, _key(6, hid, k, e))
-	var n_lant: int = [0, 0, 2, 4, 4, 5][lv]
-	for k: int in n_lant:
-		var ang2: float = _h(hid, k, 11) * TAU
-		var rr: float = (0.25 + 0.5 * _h(hid, k, 12)) * r
-		var pos: Vector3 = _ground(lay, c + Vector3(cos(ang2) * rr, 0, sin(ang2) * rr), 1.3 + 1.3 * _h(hid, k, 13))
-		_add(p, "orb", _orb_xf(pos, 0.15, 1.25), AMBER if _h(hid, k, 14) < 0.6 else LIME, K_DRIFT, 3.2, _key(7, hid, k))
+	# Growing: a slim survey marker post (foot plate, shaft, orange band).
+	var marker: bool = _h(hid, 20) < P_MARKER
+	var mp := Vector3.ZERO
+	if marker:
+		var ang2: float = _h(hid, 21) * TAU
+		mp = _ground(lay, c + Vector3(cos(ang2), 0, sin(ang2)) * r * 0.5, 0.0)
+		marker = not lay or lay.surface_at(mp.x, mp.z) != CityLayout.Surface.BUILDING
+	if marker:
+		_add(p, "post", Transform3D(Basis.from_scale(Vector3(0.07, 1.2, 0.07)), mp + Vector3(0, 0.6, 0)), C_POST, 0.0, 1.0, _key(8, hid, 0))
+		_add(p, "post", Transform3D(Basis.from_scale(Vector3(0.24, 0.05, 0.24)), mp + Vector3(0, 0.025, 0)), C_STEEL, 0.0, 1.0, _key(8, hid, 1))
+		_add(p, "post", Transform3D(Basis.from_scale(Vector3(0.09, 0.12, 0.09)), mp + Vector3(0, 1.0, 0)), C_BAND, 0.0, 1.0, _key(8, hid, 2))
 	if lv < 4:
 		return
-	# Sustained: a holo way-sign on a slim white post and floating light orbs.
-	if _h(hid, 20) < 0.6:
-		var ang3: float = _h(hid, 21) * TAU
-		var sp2: Vector3 = _ground(lay, c + Vector3(cos(ang3), 0, sin(ang3)) * r * 0.5, 0.0)
-		if not lay or lay.surface_at(sp2.x, sp2.z) != CityLayout.Surface.BUILDING:
-			_add(p, "post", Transform3D(Basis.from_scale(Vector3(0.07, 1.75, 0.07)), sp2 + Vector3(0, 0.875, 0)), Color.WHITE, 0.0, 1.0, _key(8, hid))
-			var yaw: float = _h(hid, 22) * TAU
-			var icon: float = 1.0 + floorf(_h(hid, 23) * 6.0)
-			var tint: Color = [CYAN, TEAL, MAGENTA, ICE][int(_h(hid, 24) * 4.0)]
-			var key_s: int = _key(9, hid)
-			_sign(p, sp2 + Vector3(0, 2.3, 0), yaw, 1.3, 0.9, tint, icon, 2.2, key_s)
-			_add(p, "orb", _orb_xf(sp2 + Vector3(0, 1.77, 0), 0.1), tint, K_STEADY, 3.0, _key(10, hid))
-	for k: int in 2:
-		var ang4: float = _h(hid, k, 30) * TAU
-		var pos2: Vector3 = _ground(lay, c + Vector3(cos(ang4), 0, sin(ang4)) * r * 0.55, 2.6 + 1.2 * _h(hid, k, 31))
-		_add(p, "orb", _orb_xf(pos2, 0.3), ICE if k == 0 else CYAN, K_BOB, 3.4, _key(11, hid, k))
+	# Sustained: the marker's lamp lens (steady; the layer dims it by day).
+	if marker:
+		_add(p, "orb", _orb_xf(mp + Vector3(0, 1.23, 0), 0.19, 0.8), WARM, K_STEADY, LENS_EN, _key(10, hid))
+	if lv < 5:
+		return
+	# Thriving: a low ground lamp on a few more hexes.
+	if _h(hid, 93) < P_LAMP:
+		var ang3: float = _h(hid, 94) * TAU
+		var lp: Vector3 = _ground(lay, c + Vector3(cos(ang3), 0, sin(ang3)) * r * 0.3, 0.0)
+		if not lay or lay.surface_at(lp.x, lp.z) != CityLayout.Surface.BUILDING:
+			_add(p, "post", Transform3D(Basis.from_scale(Vector3(0.14, 0.42, 0.14)), lp + Vector3(0, 0.21, 0)), C_STEEL, 0.0, 1.0, _key(22, hid, 0))
+			_add(p, "orb", _orb_xf(lp + Vector3(0, 0.43, 0), 0.24, 0.5), WARM, K_STEADY, LENS_EN, _key(22, hid, 1))
 
 
 static func _plan_thriving(p: Dictionary, fld: HexField, lay: CityLayout, thriving: Array[int]) -> void:
@@ -613,21 +616,22 @@ func _make_resources() -> void:
 	white.rim_enabled = true
 	white.rim = 0.25
 	white.cull_mode = BaseMaterial3D.CULL_DISABLED
+	white.vertex_color_use_as_albedo = true  # the per-hex pieces carry their own paint
 	var glass := StandardMaterial3D.new()
-	glass.albedo_color = Color(0.8, 0.9, 0.98)
+	glass.albedo_color = Color(0.9, 0.9, 0.88)
 	glass.metallic = 0.7
 	glass.roughness = 0.1
 	glass.emission_enabled = true
-	glass.emission = Color(0.16, 0.42, 0.6)
+	glass.emission = Color(0.5, 0.46, 0.4)
 	glass.emission_energy_multiplier = 0.35
 	glass.cull_mode = BaseMaterial3D.CULL_DISABLED
 	var pane := StandardMaterial3D.new()
 	pane.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	pane.albedo_color = Color(0.72, 0.92, 1.0, 0.38)
+	pane.albedo_color = Color(0.9, 0.92, 0.9, 0.38)
 	pane.metallic = 0.6
 	pane.roughness = 0.05
 	pane.emission_enabled = true
-	pane.emission = Color(0.1, 0.5, 0.7)
+	pane.emission = Color(0.5, 0.45, 0.35)
 	pane.emission_energy_multiplier = 0.25
 	pane.cull_mode = BaseMaterial3D.CULL_DISABLED
 	_mats = {"light": light, "holo": holo, "white": white, "glass": glass, "pane": pane}
@@ -670,7 +674,7 @@ func _make_resources() -> void:
 	_aurora_mat.shader = preload("res://art/shaders/future_fx.gdshader")
 	_aurora_mat.set_shader_parameter("mode", 1)
 	_aurora_mat.set_shader_parameter("tint", Color(0.2, 1.0, 0.75))
-	_aurora_mat.set_shader_parameter("tint2", Color(0.5, 0.85, 1.0))
+	_aurora_mat.set_shader_parameter("tint2", Color(0.75, 1.0, 0.8))
 	_aurora = MeshInstance3D.new()
 	_aurora.name = "Aurora"
 	_aurora.mesh = band_mesh(430.0, 70.0, 230.0, deg_to_rad(-200.0), deg_to_rad(40.0), 64)
@@ -771,7 +775,7 @@ func _build_labels(list: Array) -> void:
 		l.font_size = 96
 		l.outline_size = 18
 		var col: Color = d["col"]
-		l.modulate = Color(1.5, 1.9, 1.9)
+		l.modulate = Color(1.6, 1.5, 1.35)
 		l.outline_modulate = Color(col.r, col.g, col.b, 0.8)
 		l.shaded = false
 		l.double_sided = false  # [vqa2] one face per side: seen from behind it read mirrored
@@ -820,12 +824,11 @@ func _process(delta: float) -> void:
 	if _aurora.visible:
 		var night: float = night_factor()
 		_aurora_mat.set_shader_parameter("strength", night * float(last_plan.get("aurora", 0.0)))
-	# A built-up district clears its own air and tints its night sky (small hooks on SkyDirector).
+	# A built-up district clears its own air (a small hook on SkyDirector).
 	var sd: Node = world.get("sky_director")
 	if sd:
 		var sc: float = float(last_plan.get("score", 0.0))
 		sd.set("clear_bonus", smoothstep(0.2, 1.0, sc) * 0.7)
-		sd.set("night_tint", Color(0.55, 0.62, 0.9, smoothstep(0.3, 1.0, sc) * 0.15))
 
 
 func night_factor() -> float:

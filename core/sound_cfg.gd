@@ -60,6 +60,12 @@ static func min_gap(sound: String, tag: String = "") -> float:
 	return maxf(0.0, float(g.get(sound, g.get("_default", 0.0))))
 
 
+## The shortest real time between two of the same score stinger (data/sound.json "sting_gap_s").
+static func sting_gap(sting_name: String) -> float:
+	var g: Dictionary = _d("sting_gap_s")
+	return maxf(0.0, float(g.get(sting_name, g.get("_default", 1.0))))
+
+
 ## [v9s] data/sound.json "variety": per sound ("tag:sound" wins over "sound", then "_default").
 static func _variety(block: String, sound: String, tag: String) -> Variant:
 	var v: Variant = _d("variety").get(block)

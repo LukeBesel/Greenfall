@@ -136,7 +136,7 @@ static func pay_robot(type_id: String) -> bool:
 static func types() -> Array[String]:
 	var out: Array[String] = []
 	for id: String in Economy.robot_order:
-		if Research.robot_unlocked(id) or DevHooks.has("fabricator"):
+		if (Research.robot_unlocked(id) and PlanetRobots.allowed_here(id)) or DevHooks.has("fabricator"):
 			out.append(id)
 	return out
 

@@ -80,10 +80,10 @@ func drop_at(pos: Vector3) -> void:
 	var tw := create_tween()
 	tw.tween_property(self, "position", final, 0.9).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	tw.tween_callback(func() -> void:
-		Audio.play("thud", 0.55, 0.0)
-		Audio.play("clunk", 0.6, -3.0)
-		Audio.play("hydraulic", 0.7, -8.0)
-		EventBus.shake_requested.emit(0.3)
+		Audio.play_machine("thud", self, 0.55, 0.0)
+		Audio.play_machine("clunk", self, 0.6, -3.0)
+		Audio.play_machine("hydraulic", self, 0.7, -8.0)
+		Calm.shake_at(self, 0.3)
 		Vfx.burst("dust", global_position + Vector3(0, 0.2, 0), Color(0.72, 0.66, 0.58, 0.8), 3.0)
 		Vfx.ring(global_position + Vector3(0, 0.05, 0), 2.6, Color(1.0, 0.85, 0.5, 0.8), 0.7))
 	tw.tween_property(self, "scale", Vector3(1.04, 0.94, 1.04), 0.08)
@@ -128,8 +128,8 @@ func accept(contents: Dictionary, from: Vector3) -> void:
 			fl.rotation += Vector3(0.2, 0.15, 0.1)
 			, 0.0, 1.0, 0.45)
 		tw.tween_callback(fl.queue_free)
-	Audio.play("crunch", 1.1, -10.0)
-	Audio.play("clink", 0.9, -12.0)
+	Audio.play_machine("crunch", self, 1.1, -10.0)
+	Audio.play_machine("clink", self, 0.9, -12.0)
 	get_tree().create_timer(0.5, false).timeout.connect(func() -> void:
 		if is_instance_valid(self):
 			Vfx.burst("dust", to_global(Vector3(0, 1.9, -0.6)), Color(0.65, 0.6, 0.55, 0.5), 0.6))
@@ -187,7 +187,7 @@ func _start_press() -> void:
 	_press_take = take
 	_bale_info = Economy.evaluate_cube(contents, cap, float(cfg().get("value_mult", 0.85)))
 	_bale_info["perfect"] = false
-	Audio.play("servo", 0.7, -8.0)
+	Audio.play_machine("servo", self, 0.7, -8.0)
 
 
 func press_progress() -> float:
@@ -214,18 +214,18 @@ func _press(delta: float) -> void:
 	_t += delta
 	var k: float = press_progress()
 	if k > 0.12 and k - delta / _dur <= 0.12:
-		Audio.play("hydraulic", 1.0, -4.0)
+		Audio.play_machine("hydraulic", self, 1.0, -4.0)
 	if k >= 0.45 and not _pressed_fx:
 		_pressed_fx = true
-		Audio.play("crunch", 0.75, -3.0)
-		Audio.play("clunk", 0.6, -5.0)
-		Audio.play("steam", 1.1, -8.0)
+		Audio.play_machine("crunch", self, 0.75, -3.0)
+		Audio.play_machine("clunk", self, 0.6, -5.0)
+		Audio.play_machine("steam", self, 1.1, -8.0)
 		Vfx.burst("steam", to_global(Vector3(0.75, 2.75, -0.2)), Color(0.95, 0.95, 0.97, 0.6), 0.6)
 		Vfx.burst("dust", to_global(Vector3(0, FLOOR_Y + 0.2, 0.5)), Color(0.65, 0.6, 0.55, 0.6), 0.8)
-		EventBus.shake_requested.emit(0.06)
+		Calm.shake_at(self, 0.06)
 		_make_bale()
 	if k >= 0.62 and k - delta / _dur < 0.62:
-		Audio.play("hydraulic", 1.25, -7.0)
+		Audio.play_machine("hydraulic", self, 1.25, -7.0)
 	if k >= 0.86 and not _ejected:
 		_ejected = true
 		_eject()
@@ -253,7 +253,7 @@ func _eject() -> void:
 	var c: JunkCube = _bale
 	_bale = null
 	_ejecting = c
-	Audio.play("servo", 1.1, -9.0)
+	Audio.play_machine("servo", self, 1.1, -9.0)
 	var a := Vector3(0, FLOOR_Y + c.size * 0.5, 0)
 	var b := Vector3(0, 0.14 + c.size * 0.5, 1.95)
 	var tw := c.create_tween()
@@ -271,7 +271,7 @@ func _eject() -> void:
 		else:
 			c.set_carried(false)
 			c.claimed = false
-		Audio.play("thud", 1.0, -6.0))
+		Audio.play_machine("thud", self, 1.0, -6.0))
 
 
 func _update_visuals(_delta: float) -> void:
