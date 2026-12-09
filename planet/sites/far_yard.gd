@@ -40,6 +40,7 @@ var sm: SiteManager
 var planet: String = "verdance"
 var _t: float = 0.0
 var _roots: Dictionary = {}   # site -> Node3D
+var _bays: Dictionary = {}  # site -> the bin bay (its lamp follows the base's power)
 var _depots: Dictionary = {}  # site -> Depot
 var _models: Dictionary = {}  # "site:id" -> Node3D (the built machine)
 var _e: Dictionary = {}       # "site:id" -> Node3D (the spot's E point)
@@ -198,7 +199,10 @@ func _make(i: int) -> void:
 	dep.transform = Transform3D(Basis(Vector3.UP, SIDE_YAW), DEPOT_AT)
 	dep.seat_bin(self)
 	_depots[i] = dep
-	root.add_child(YardSite.bin_bay(DEPOT_AT, BIN_AT))
+	var bay: Node3D = YardSite.bin_bay(DEPOT_AT, BIN_AT)
+	root.add_child(bay)
+	_bays[i] = bay
+	YardSite.bay_power(bay, FarYard.is_built(i, "bench"))  # [art-bases] dark until this base's workbench is awake
 	var ia: Interactables = so.w.get("interactables") as Interactables
 	for id: String in ORDER:
 		var sp: Array = SPOTS[id]
@@ -321,6 +325,8 @@ func build(i: int, id: String, free: bool = false) -> bool:
 		EventBus.toast.emit(tr("Building it needs %s.") % Currencies.cost_text(c), "hint")
 		return false
 	FarYard.mark_built(i, id)
+	if id == "bench":
+		YardSite.bay_power(_bays.get(i) as Node, true)
 	var m: Node3D = _models.get("%d:%s" % [i, id]) as Node3D
 	if m and id != "bot_bay":
 		_show(m, true)

@@ -353,7 +353,7 @@ class Kit:
 			ol.light_color = l[1]
 			YardArt.night_light(ol, float(l[2]) * YardArt.KIT_LIGHT_X)
 			ol.omni_range = l[3]
-			ol.omni_attenuation = 1.6
+			ol.omni_attenuation = 1.2
 			ol.shadow_enabled = false
 			ol.visible = false
 			ol.set_meta("yard_light", true)
@@ -367,9 +367,15 @@ class Kit:
 ## base was a dark shape with lit lenses. Now each light has a night energy that gives a warm pool
 ## (docs/ART_DIRECTION.md 5: "pools of warm light at every lamp, bench and base"), and is turned
 ## down to DAY_K of it while the sun is up where it stands, so the pools do not show at noon.
+## [art-bases] Energies for the light track's night grade (exposure 1.78, a cool fill and a moon; open
+## ground at 46-56): a pool must read as WARM against cool, not as brighter white. Their numbers for
+## a machine's lamp: colour #ffc98a, an omni of 1.2-1.8 at 4-6 m, attenuation 1.2. A lantern 3.5 m
+## up a post needs about three times that to put the same light on the ground.
 const NIGHT_GROUP: StringName = &"yard_night_light"
-const LAMP_ENERGY: float = 13.0
-const KIT_LIGHT_X: float = 5.0
+const POOL := Color(1.0, 0.79, 0.54)
+const LAMP_ENERGY: float = 5.0
+const LANTERN_E: float = 1.8
+const KIT_LIGHT_X: float = 2.0
 const DAY_K: float = 0.12
 
 
@@ -753,17 +759,13 @@ static func dress_bench(bench: Node3D) -> void:
 	var scraps: MeshInstance3D = bench_scraps().mi(0.6, "Scraps")
 	body.add_child(scraps)
 	body.set_meta("yard_bench", true)
-	# [art-bases] The Settlers' storm lantern on the bench top, on its own cell: it burns while the bench
-	# is still broken, so the first goal stands in a pool of warm light on the first night (art review 4,
-	# #3: the start yard at night was an even blue wash). A holder, not a mesh child of the bench: Camp
-	# scatters the bench's mesh children as loose tools while it is broken.
-	if bench.get_node_or_null("Lantern") == null:
-		var holder := Node3D.new()
-		holder.name = "Lantern"
-		bench.add_child(holder)
-		var lm: MeshInstance3D = bench_lantern().mi(0.15, "LanternBody")
-		holder.add_child(lm)
-		set_powered(lm, true)
+	# [art-bases] The Settlers' storm lantern on the bench top. Owner's rule: nothing works when you land,
+	# only what you fix or build. So it is dark while the bench is broken and comes on, with the
+	# stutter of a lamp finding power, the moment Lumi fixes the bench: the lamp coming on is the
+	# reward for step 1, and from then on the bench stands in a warm pool at night. A child of the
+	# body, so bench_state's set_powered(body, ok) drives it with the bench's other lights.
+	if body.get_node_or_null("Lantern") == null:
+		body.add_child(bench_lantern().mi(0.15, "Lantern"))
 
 
 ## The storm lantern that stands on the workbench (bench-local; the top is at y 0.96).
@@ -777,7 +779,7 @@ static func bench_lantern() -> Kit:
 		k.pipe(at + d + Vector3(0, 0.05, 0), at + d + Vector3(0, 0.185, 0), 0.006, TEAL_D, false)
 	k.cyl(0.08, 0.035, at + Vector3(0, 0.2, 0), TEAL_D, Vector3.ZERO, 0.012, 12, "paint", 0.05)
 	k.ring(0.05, 0.006, at + Vector3(0, 0.26, 0), STEEL, Vector3.ZERO, 10)
-	k.light(at + Vector3(0.3, 0.55, 0.45), WARM, 1.1, 4.6)
+	k.light(at + Vector3(0.3, 0.55, 0.45), POOL, LANTERN_E / KIT_LIGHT_X, 5.0)
 	return k
 
 
@@ -943,6 +945,8 @@ static func bench_state(bench: Node3D, ok: bool, animate: bool) -> void:
 	var dr_xf := Transform3D(Basis(), Vector3(-0.65, 0.54, 0.0)) if ok else Transform3D(Basis.from_euler(Vector3(0.5, 0.0, 0.22)), Vector3(-0.62, 0.42, 0.34))
 	set_wear(body, 0.15 if ok else 0.72)  # [art-bases] old-town furniture Lumi mended: "repaired" (used), not a new machine
 	set_powered(body, ok)
+	if ok and animate and body.is_inside_tree():  # the fix: the lantern stutters on (YardArt.flicker_on)
+		flicker_on(body, body.get_node_or_null("Lantern"), 0.5)
 	if scraps:
 		scraps.visible = not ok
 	for pair: Array in [[upper, up_xf], [drawer, dr_xf]]:
