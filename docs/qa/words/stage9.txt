@@ -1,7 +1,7 @@
 # Track G10 (words), stage 9: rulings from the first-time playtest (docs/PLAYTEST_CRITIC.md), 9 Dec.
 # "shuttle" and "bench" were already gone. "District" goes: the player knows bases. "Thriving" stays only as the name
 # of the top hex level (the HUD shows the ladder); in sentences it is "fully green". "Bloom Core" stays: WREN's
-# briefing teaches it in one line ("Green fills your Bloom Core").
+# briefing teaches it at first use: "Green is what your Bloom Core runs on".
 The lakes are full of floating junk. I've sent you plans for a Skimmer: it nets what floats. Build one at the Bot Bay. ==> Trash floats on the lakes too, Lumi. I found plans for a Skimmer. It nets what floats.
 Any district ==> Anywhere
 Outside the district ==> Too far from the base
@@ -16,3 +16,4 @@ Six districts in bloom, or 3% of the planet reclaimed. ==> Six bases in bloom, o
 Twelve districts in bloom, or 5% of the planet reclaimed. ==> Twelve bases in bloom, or 5% of the planet clean.
 # Robot upgrade rows, as what the player sees (data/robots.json, by hand: "Hopper Liner" is also a part's name):
 # Drive Motors -> Speed, Arm Servos -> Pick-up speed, Hopper Liner -> Load, Compactor Tune -> Bale quality, Longer Forks -> Bales carried.
+Clean the ground and Verdance turns green by itself. Green fills your Bloom Core, and it shows the Cradle the way home. ==> Clean the ground and Verdance turns green by itself. Green is what your Bloom Core runs on, and it shows the Cradle the way home.

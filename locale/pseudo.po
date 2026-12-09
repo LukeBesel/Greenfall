@@ -12275,8 +12275,8 @@ msgid "It's WREN, up on the Cradle. I never stopped listening for you."
 msgstr "[Îţ'š ŴŔÉÑ, ûþ ôñ ţĥé Çŕàðļé. Î ñévéŕ šţôþþéð ļîšţéñîñĝ ƒôŕ ýôû. ~~~~~~~~~~~~~~~~~~~]"
 
 #: data/objectives.json:wren_brief.lines
-msgid "Clean the ground and Verdance turns green by itself. Green fills your Bloom Core, and it shows the Cradle the way home."
-msgstr "[Çļéàñ ţĥé ĝŕôûñð àñð Véŕðàñçé ţûŕñš ĝŕééñ bý îţšéļƒ. Ĝŕééñ ƒîļļš ýôûŕ Bļôôm Çôŕé, àñð îţ šĥôŵš ţĥé Çŕàðļé ţĥé ŵàý ĥômé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Clean the ground and Verdance turns green by itself. Green is what your Bloom Core runs on, and it shows the Cradle the way home."
+msgstr "[Çļéàñ ţĥé ĝŕôûñð àñð Véŕðàñçé ţûŕñš ĝŕééñ bý îţšéļƒ. Ĝŕééñ îš ŵĥàţ ýôûŕ Bļôôm Çôŕé ŕûñš ôñ, àñð îţ šĥôŵš ţĥé Çŕàðļé ţĥé ŵàý ĥômé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/objectives.json:brief.lines
 msgid "Lumi... it's WREN. Can you hear me? I can hardly reach you down there."

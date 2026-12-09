@@ -2332,7 +2332,7 @@ msgstr "Bienvenue à la maison, Lumi."
 
 #: story/verdance_ending.gd:52
 msgid "The Cradle is home. You can keep cleaning Verdance for as long as you like."
-msgstr "Le Cradle est rentré. Tu peux continuer de nettoyer Verdance aussi longtemps que tu veux."
+msgstr "Le Cradle est rentré. Continue de nettoyer Verdance aussi longtemps que tu veux."
 
 #: systems/achievements.gd:171
 msgid "%d achievements unlocked. See them in the Codex ({open_codex})."
@@ -2404,7 +2404,7 @@ msgstr "Autres mondes"
 
 #: systems/codex.gd:228 ui/codex_screen.gd:425
 msgid "Anywhere"
-msgstr ""
+msgstr "Partout"
 
 #: systems/collection.gd:53
 msgid "New for your Collection: %s. See it in the Codex ({open_codex})."
@@ -2549,7 +2549,7 @@ msgstr "Il y a déjà quelque chose ici"
 
 #: systems/decor.gd:193
 msgid "Too far from the base"
-msgstr ""
+msgstr "Trop loin de la base"
 
 #: systems/decor.gd:195
 msgid "That's water"
@@ -4272,7 +4272,7 @@ msgstr "Dans ta collection"
 
 #: ui/codex_screen.gd:708
 msgid "Hint: a shy visitor comes to Lush and Thriving hexes. Bring a camera."
-msgstr ""
+msgstr "Astuce : un visiteur timide vient sur les hexagones luxuriants et florissants. Prends un appareil photo."
 
 #: ui/codex_screen.gd:709
 msgid "Hint: animals come back as the ground heals. Photograph them in photo mode ({photo_mode})."
@@ -4681,7 +4681,7 @@ msgstr "QUARTIERS"
 
 #: ui/extras_panel.gd:240
 msgid "Lumi takes a picture of each base on arrival, and \"after\" pictures as it gets clean."
-msgstr ""
+msgstr "Lumi prend une photo de chaque base à son arrivée, puis des photos « après » quand elle devient propre."
 
 #: ui/extras_panel.gd:244
 msgid "Before only"
@@ -4717,7 +4717,7 @@ msgstr "pas encore"
 
 #: ui/extras_panel.gd:327
 msgid "The \"after\" picture comes when the land round the base is half clean."
-msgstr ""
+msgstr "La photo « après » vient quand les terres autour de la base sont à moitié propres."
 
 #: ui/extras_panel.gd:333
 msgid "CARETAKERS  ·  %d"
@@ -4741,7 +4741,7 @@ msgstr "La retraite rend quelques pièces, et le robot garde son nom et sa perso
 
 #: ui/extras_panel.gd:350
 msgid "No robots at this base."
-msgstr ""
+msgstr "Aucun robot dans cette base."
 
 #: ui/extras_panel.gd:357
 msgid "Press again to retire (+%d parts)"
@@ -7593,7 +7593,7 @@ msgstr "Un quartier en fleurs"
 
 #: data/achievements.json:achievements[bloom_district].desc
 msgid "Make 60% of the land round one base fully green."
-msgstr ""
+msgstr "Rends entièrement vertes 60% des terres autour d'une base."
 
 #: data/achievements.json:achievements[bloom_verdance].name data/bloom.json:milestones[verdance_bloom].name
 msgid "Verdance Bloom"
@@ -7797,7 +7797,7 @@ msgstr "Pittoresque"
 
 #: data/achievements.json:achievements[late_charm_25].desc
 msgid "Reach 25 charm at one base."
-msgstr ""
+msgstr "Atteins 25 de charme dans une base."
 
 #: data/achievements.json:achievements[late_eggs_40].desc
 msgid "Find 40 curiosities."
@@ -7925,7 +7925,7 @@ msgstr "25 hexagones florissants n'importe où sur Verdance."
 
 #: data/bloom.json:milestones[thriving_district].desc
 msgid "60% of the land round one base is fully green."
-msgstr ""
+msgstr "60% des terres autour d'une base sont entièrement vertes."
 
 #: data/bloom.json:milestones[green_shoots].name
 msgid "Green Shoots"
@@ -7945,11 +7945,11 @@ msgstr "Grande floraison"
 
 #: data/bloom.json:milestones[wide_bloom].desc
 msgid "Six bases in bloom, or 3% of the planet clean."
-msgstr ""
+msgstr "Six bases en fleurs, ou 3% de la planète propre."
 
 #: data/bloom.json:milestones[evergreen].desc
 msgid "Twelve bases in bloom, or 5% of the planet clean."
-msgstr ""
+msgstr "Douze bases en fleurs, ou 5% de la planète propre."
 
 #: data/camp.json:builds.shack.name data/hub.json:levels[0].name
 msgid "Lean-to"
@@ -12278,8 +12278,8 @@ msgid "It's WREN, up on the Cradle. I never stopped listening for you."
 msgstr "C'est WREN, là-haut sur le Cradle. Je n'ai jamais cessé de t'écouter."
 
 #: data/objectives.json:wren_brief.lines
-msgid "Clean the ground and Verdance turns green by itself. Green fills your Bloom Core, and it shows the Cradle the way home."
-msgstr "Nettoie le sol et Verdance reverdit toute seule. Le vert remplit ton Cœur floral et montre au Cradle le chemin de la maison."
+msgid "Clean the ground and Verdance turns green by itself. Green is what your Bloom Core runs on, and it shows the Cradle the way home."
+msgstr "Nettoie le sol et Verdance reverdit toute seule. Ton Cœur floral marche au vert, et le vert montre au Cradle le chemin de la maison."
 
 #: data/objectives.json:brief.lines
 msgid "Lumi... it's WREN. Can you hear me? I can hardly reach you down there."
@@ -13039,7 +13039,7 @@ msgstr "WREN cherche les plans du Haul Bug. Occupe bien ton Scoopie."
 
 #: data/research.json:story_unlocks[haul_rig].line
 msgid "Bales are piling up, Lumi. I found plans for a Haul Bug."
-msgstr ""
+msgstr "Les balles s'entassent, Lumi. J'ai trouvé les plans d'un Haul Bug."
 
 #: data/research.json:story_unlocks[skimmer_rig].name
 msgid "Skimmer Plans"
@@ -13051,7 +13051,7 @@ msgstr "Plus tard : WREN enverra les plans du Skimmer quand la terre reverdira."
 
 #: data/research.json:story_unlocks[skimmer_rig].line
 msgid "Trash floats on the lakes too, Lumi. I found plans for a Skimmer. It nets what floats."
-msgstr ""
+msgstr "Des déchets flottent aussi sur les lacs, Lumi. J'ai trouvé les plans d'un Skimmer. Il prend au filet ce qui flotte."
 
 #: data/research.json:branches[robotics].name
 msgid "Robotics"
@@ -13709,7 +13709,7 @@ msgstr " m/s"
 
 #: data/robots.json:types[scoopie].upgrades[1].name
 msgid "Pick-up speed"
-msgstr ""
+msgstr "Vitesse de ramassage"
 
 #: data/robots.json:types[scoopie].upgrades[1].unit data/robots.json:types[skimmer].upgrades[1].unit data/robots.json:types[frost_plow].upgrades[1].unit
 #: data/robots.json:types[sand_sifter].upgrades[1].unit data/robots.json:types[dredger].upgrades[1].unit data/robots.json:types[scrap_cutter].upgrades[1].unit
@@ -13732,7 +13732,7 @@ msgstr "Un chariot à fourches. Il porte les balles à la balance."
 
 #: data/robots.json:types[haulbug].upgrades[1].name
 msgid "Bales carried"
-msgstr ""
+msgstr "Balles portées"
 
 #: data/robots.json:types[skimmer].name
 msgid "Skimmer"
@@ -16936,6 +16936,9 @@ msgstr "Ce portique a mis à la casse la flotte minière quand l'argent a manqu�
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Un monde de rouille, vert. Les vieilles grues ont des fleurs à leurs pieds. Les comptes sont clos, {name}. Nous les avons équilibrés."
+
+#~ msgid "Clean the ground and Verdance turns green by itself. Green fills your Bloom Core, and it shows the Cradle the way home."
+#~ msgstr "Nettoie le sol et Verdance reverdit toute seule. Le vert remplit ton Cœur floral et montre au Cradle le chemin de la maison."
 
 #~ msgid "Any district"
 #~ msgstr "N'importe quel quartier"
