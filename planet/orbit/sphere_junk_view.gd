@@ -41,6 +41,19 @@ var _near := PackedInt32Array()
 var _t: float = 0.0
 var _last_cam := Vector3(INF, INF, INF)
 var _far_todo: Array[int] = []  # groups whose far mesh is still the near one (built one per frame)
+## [junk2] A heavy piece goes in bites (SphereField.bite): each bite now shows. The piece on the
+## ground gets smaller (down to 1 - WEAR_SHRINK of its size just before the last bite), settles
+## with a short dip, and what flies to Lumi is a chunk off its top, not the whole piece again.
+const WEAR_SHRINK: float = 0.4
+const JOLT_S: float = 0.28
+const JOLT_DIP: float = 0.07
+## [junk2] Swept leftovers (a cell reaching 95%) sink into the ground one after another.
+const SINK_S: float = 0.4
+const SINK_SPREAD_S: float = 0.5
+var _vol0 := PackedFloat32Array()  # pid -> its volume when first drawn (0 = not drawn yet)
+var _worn := PackedFloat32Array()  # pid -> share of it taken, as drawn (0 = whole)
+var _jolts: Dictionary = {}        # pid -> seconds of the dip left
+var _sinks: Dictionary = {}        # pid -> seconds since swept (negative: waiting its turn)
 
 
 func setup(p_field: HexField) -> void:
@@ -64,6 +77,8 @@ func _process(delta: float) -> void:
 		h = Hitch.t()
 		_build_far(_far_todo.pop_front())
 		Hitch.mark("junk far mesh", h)
+	if not _jolts.is_empty() or not _sinks.is_empty():
+		_animate_pieces(delta)
 	_t -= delta
 	if _t <= 0.0:
 		_t = JunkLod.UPDATE_EVERY
@@ -125,6 +140,8 @@ func _grow_pid_arrays() -> void:
 		_where.resize(n)
 		_slot.resize(n)
 		_grp.resize(n)
+		_vol0.resize(n)
+		_worn.resize(n)
 		for pid: int in range(old, n):
 			_grp[pid] = -1
 
@@ -135,13 +152,66 @@ func _grow_pid_arrays() -> void:
 func _xf(pid: int) -> Transform3D:
 	var xf: Transform3D = sfield.piece_xf[pid]
 	var g: int = _grp[pid] if pid < _grp.size() else -1
-	if g < 0 or _g_look[g] == "" or sfield.piece_pose[pid] == 0:
+	if g < 0:
 		return xf
-	if _g_flat[g] == 1:
-		xf.basis = xf.basis * Basis(Vector3.RIGHT, -PI * 0.5)
-	if _g_drop[g] != 0.0:
-		xf.origin -= xf.origin.normalized() * (_g_drop[g] * xf.basis.x.length())
+	if _g_look[g] != "" and sfield.piece_pose[pid] != 0:
+		if _g_flat[g] == 1:
+			xf.basis = xf.basis * Basis(Vector3.RIGHT, -PI * 0.5)
+		if _g_drop[g] != 0.0:
+			xf.origin -= xf.origin.normalized() * (_g_drop[g] * xf.basis.x.length())
+	var k: float = _draw_scale(pid)
+	return xf if k == 1.0 else _scaled_on_ground(xf, g, k, false)
+
+
+## [junk2] How big a piece is drawn, times its own size: smaller with every bite taken, a short
+## dip while it settles, down to nothing while a swept leftover sinks.
+func _draw_scale(pid: int) -> float:
+	var k: float = 1.0 - WEAR_SHRINK * _worn[pid]
+	if _jolts.has(pid):
+		k *= 1.0 - JOLT_DIP * sin(clampf(float(_jolts[pid]) / JOLT_S, 0.0, 1.0) * PI)
+	if _sinks.has(pid):
+		var u: float = clampf(float(_sinks[pid]) / SINK_S, 0.0, 1.0)
+		k *= 1.0 - u * u
+	return k
+
+
+## A piece's transform scaled by k with its lowest point (top = false) or its highest point
+## (top = true) left where it was, measured along the planet's up.
+func _scaled_on_ground(xf: Transform3D, g: int, k: float, top: bool) -> Transform3D:
+	var up: Vector3 = xf.origin.normalized()
+	var box: AABB = _g_mm[g * 2].mesh.get_aabb()
+	var edge: float = -INF if top else INF
+	for c: int in 8:
+		var h: float = (xf.basis * box.get_endpoint(c)).dot(up)
+		edge = maxf(edge, h) if top else minf(edge, h)
+	xf.origin += up * (edge * (1.0 - k))
+	xf.basis = xf.basis.scaled(Vector3.ONE * k)
 	return xf
+
+
+func _animate_pieces(delta: float) -> void:
+	for pid: int in _jolts.keys():
+		var left: float = float(_jolts[pid]) - delta
+		if left <= 0.0 or _where[pid] == 0:
+			_jolts.erase(pid)
+		else:
+			_jolts[pid] = left
+		_set_xf(pid)
+	var poofs: int = 0
+	for pid: int in _sinks.keys():
+		var t: float = float(_sinks[pid]) + delta
+		if t >= SINK_S or _where[pid] == 0:
+			var shown: bool = _where[pid] != 0
+			_sinks.erase(pid)
+			_remove(pid)
+			if shown and poofs < 2:  # a little dust where it went under, a few a frame at most
+				poofs += 1
+				var p: Vector3 = sfield.piece_pos[pid]
+				Vfx.burst("dust", p + p.normalized() * 0.1, Color(0.75, 0.72, 0.62, 0.45), 0.35)
+		else:
+			_sinks[pid] = t
+			if t > 0.0:
+				_set_xf(pid)
 
 
 ## 1 = near buffer, 2 = far, for a piece of group g in a cell of this band.
@@ -160,6 +230,8 @@ func _append(pid: int, where: int) -> void:
 		for k: int in i:
 			mm.set_instance_transform(k, _xf(list[k]))
 	list.append(pid)
+	if _vol0[pid] == 0.0:
+		_vol0[pid] = sfield.piece_vol[pid]
 	mm.set_instance_transform(i, _xf(pid))
 	mm.visible_instance_count = i + 1
 	_g_mmi[b].visible = true
@@ -408,8 +480,28 @@ func counts() -> Vector2i:
 	return Vector2i(int(stats["near"]), int(stats["far"]))
 
 
+## Where a pickup starts. After a bite that is not the piece's last (SphereField.bite took volume
+## and piece_bitten has not drawn it yet) this is the chunk that comes off: a smaller copy at the
+## piece's top. Otherwise the piece as drawn.
 func piece_transform(pid: int) -> Transform3D:
-	return _xf(pid)
+	var xf: Transform3D = _xf(pid)
+	var g: int = _grp[pid] if pid < _grp.size() else -1
+	if g < 0 or _vol0[pid] <= 0.0:
+		return xf
+	var taken: float = (1.0 - sfield.piece_vol[pid] / _vol0[pid]) - _worn[pid]
+	if taken <= 0.01:
+		return xf
+	return _scaled_on_ground(xf, g, clampf(pow(taken, 1.0 / 3.0), 0.4, 0.75), true)
+
+
+## [junk2] A bite came off this piece (slice_orbit.piece_bitten): draw it smaller, with a dip.
+func piece_bitten(pid: int) -> void:
+	if pid < 0 or pid >= _where.size() or _where[pid] == 0 or _vol0[pid] <= 0.0:
+		return
+	_worn[pid] = clampf(1.0 - sfield.piece_vol[pid] / _vol0[pid], 0.0, 1.0)
+	if not Settings.reduced_motion:
+		_jolts[pid] = JOLT_S
+	_set_xf(pid)
 
 
 func piece_mesh(pid: int) -> Mesh:
@@ -420,17 +512,20 @@ func piece_mesh(pid: int) -> Mesh:
 	return AssetLib.model_mesh(m) if m != "" and AssetLib.has_model(m) else BoxMesh.new()
 
 
-## [v2feel] The leftovers of a cell that just counted as clean: gone with a small poof each
-## (a few poofs at most, and only for pieces on screen).
+## [v2feel] The leftovers of a cell that just counted as clean. [junk2] They no longer vanish in
+## one frame: each sinks into the ground and shrinks, one after another over about a second (in
+## the order they were laid, so the tidy-up runs across the cell), with a little dust where it
+## went under. Pieces off screen, the far band and reduced motion go at once.
 func _on_swept(_cell: int, pids: PackedInt32Array) -> void:
-	var poofs: int = 0
+	var n: int = 0
 	for pid: int in pids:
 		var shown: bool = pid < _where.size() and _where[pid] != 0
-		_remove(pid)
-		if shown and poofs < 8:
-			poofs += 1
-			var p: Vector3 = sfield.piece_pos[pid]
-			Vfx.burst("dust", p + p.normalized() * 0.2, Color(0.75, 0.72, 0.62, 0.6), 0.5)
+		if not shown or _where[pid] != 1 or Settings.reduced_motion or not is_inside_tree():
+			_remove(pid)
+			continue
+		_jolts.erase(pid)
+		_sinks[pid] = -SINK_SPREAD_S * float(n) / float(maxi(pids.size(), 1))
+		n += 1
 
 
 func hide_piece(pid: int) -> void:

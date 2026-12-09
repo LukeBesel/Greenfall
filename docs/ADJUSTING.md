@@ -93,6 +93,7 @@ A new planet: add a block with its id there (and a folder if you like).
 | A fixed trim under a slider (Music, Songs, Ambience, SFX, UI, Jingles) | `bus_trim_db` |
 | Which slider a sound follows (menu clicks: Interface; animal calls and wind: Wind and animals; fanfare, chime, ding, coin, sparkle, buy: Reward sounds; the rest: Sound effects) | `bus_of` |
 | How loud the score's stingers are (upgrade, level up, robot built, hex clean; they follow Reward sounds) | `sting_db` |
+| The shortest time between two of the same stinger (buying upgrades fast no longer stacks them) | `sting_gap_s`: `"upgrade": 0.8` |
 | One sound louder or quieter everywhere | `sound_db`: `"chime": -3` |
 | A sound that repeats too fast: the shortest time between two plays, in seconds | `min_gap_s`: `"clink": 0.2` |
 | The same, only where one thing plays it: `tag:sound`. Tags: `scoop` (pieces flying into Lumi), `lumi` (start/stop squeak), `sweep` (litter), `lights` (street lights coming on), `robot` (robots at work) | `min_gap_s`: `"robot:servo": 2.0`, `sound_db`: `"scoop:pop": -3` |
@@ -140,6 +141,56 @@ Every sound with more than one take never plays the same take twice running (`Au
 - Ambience. Measured on the Ambience bus, standing (`--life-sound --audio-capture`, after the first 20 s): start yard -45.1 dBFS, lake shore south of the yard -45.2, town street -45.6, all of it the dust wind bed, on 100% of the time and louder than anything else while Lumi stands. Now `wind_dust` -34 (was -25), `leaves` -32 (was -23), the bus trimmed 3 dB, the slider starts at 0.5 (was 0.8). After, on the bus before its slider: start yard -54.5 dBFS, lake shore -54.2; with the slider and trim about 16 dB quieter at the speakers. Birds: one call per 50-120 s (was 22-50), at most 2 a minute, one species at most every 100-130 s; frogs 35-100 s; flutters 14-35 s; creaks and the life bed's birdsong at most once in 2.5 minutes. `--repeat` caps tightened to match (bird 2 a minute, all birds 3; animals 3 / 5; ambience 1 / 2).
 - Reward sounds. In-game loudness of every one-shot = its loudest 400 ms + the dB it is played at (from a `--sound-log` autoplay run): the scoop's clink sat at -34 dB, buy at -18..-22, fanfare -23, chime -25, coin -27, ding -29, and the score's stingers peaked at -11 dBFS. They now have their own bus and slider (Jingles, "Reward sounds") and land near -30, a little over the scoop. The baler and bin thumps (crunch, pop, hydraulic, clunk, groan at -22..-24) come down 3-4 dB.
 - Music. `gap_s` 3-7.5 min (was 6-15). No song before the first CD (see "The rules" above).
+
+**The 2026-12-08 pass (track G6)** (the first 30 minutes, recorded; nobody heard any of it). A fresh game on autoplay at
+time-scale 1 for 30 game minutes with `--life-sound --sound-log --audio-capture` (15 hexes, 4 robots, a bale every 20 s or so),
+then `check_audio.py --repeat` on the log and `--wav` on each bus's recording.
+- Clipping: none. Master peaks at -3.7 dBFS in 30 minutes.
+- Repeats: every sound passes the `--repeat` rules (the scoop's clink 34 a minute in 4 takes over an 89% pitch range, birds under one call a minute).
+- Rumble. The SFX bus failed the mix's sub-80 Hz rule in 64 of 176 ten-second stretches, the master in about 35. The bin's
+  clunk (99% under 80 Hz, played at 0.6-0.8 of its pitch by the bin and the baler) was a 56-68 Hz thump at -17 dBFS; the bale's
+  thunk (92%), the press's hydraulic (63-72%) and groan (47-68%) and the detector's dig (31-52%, peaking at full scale) were
+  mostly under 80 Hz too. They had been on the check's "meant to be deep" list. Their bodies moved up an octave (clunk 140-176 Hz,
+  thunk 102-122, groan 98-124, the pump 96-116, dig 128); the list now holds only the score's kick and basses, and one-shots are
+  held to 30% under 80 Hz (`tools/check_audio.py`, `tests/test_audio_quality.gd`).
+- Crackle. 32 stretches of the SFX bus had raw spikes (up to 25 a second). The arm's servo was a hard sawtooth (40-150 steps a
+  second, on most scooped pieces), the dig set a new level on every sample, the refusal buzz was a hard square, the beep jumped
+  where its note changes. Each is now built from its first harmonics or a running phase.
+- After, the same first 12 minutes recorded again: SFX 0 of 71 stretches failing (was 33 of 72), master 0 of 71 (was 20 of 72).
+- Reward bus. A sparkle's six notes were random: two could ring 15-45 Hz apart, a 22-33 Hz flutter (depth up to 0.58) with a
+  sparkle on most scooped pieces. Notes of one sparkle are now at least 150 Hz apart. Seven upgrades bought at once played seven
+  stingers on top of each other (-11 dBFS on the bus, 17 dB over one): `sting_gap_s`. What is left on that bus at 33 Hz is a
+  stinger's own chord (C#5 against D5 on a major seventh): harmony, so `jingles.wav` is judged like `music.wav`.
+- Levels against the owner's songs (400 ms loudness on each bus, with the default sliders): a song sits at -29 dBFS (median),
+  the score at -33, effects at -36 while something sounds (loudest 1%: -22, the bale press), rewards -48 (loudest 1%: -28),
+  ambience -65. While a song plays the effects are 5 dB under it at the median.
+- Robots. The globe's robots made no sound at work. `audio/crew_sounds.gd` plays what the near ones do; a 5-minute run with
+  three Scoopies and two Haul Bugs within 30 m (`--robots=scoopie:3,haulbug:2`): 22 robot sounds a minute in all, the tick 8 a
+  minute with uneven gaps (cv 0.30). The first version had a fixed shortest gap and was a metronome (a tick every 2.2 s, 62 robot
+  sounds a minute): `--repeat` failed it. Pacing: `crew` in `data/sound.json`.
+- Not fixed: the refusal buzz (a 100 Hz buzz by design) trips the low-tremolo rule in one 10 s stretch of `ui.wav` at -57 dBFS.
+- The opening film, recorded the same way (`--intro --audio-capture`). The SFX bus reached full scale (371 samples) at the
+  meteor, the breach and the landing, and that stretch was 85% under 80 Hz: the hits were the cube's thud at 0.4-0.5 of its
+  pitch and up to +4 dB, a 50-70 Hz thump. A sound made for the job, `impact` (a body falling from 190 to 95 Hz, a crack of
+  noise, a tail of debris; 28% of it over 200 Hz), plays there now. After: SFX peak -1.8 dBFS, no sample at full scale, master
+  peak -3.6 and all 21 of its stretches pass. Left: three stretches of the SFX bus are still over 30% under 80 Hz, from whooshes
+  the film plays at 0.3-0.5 of their pitch (story/intro.gd, track G8).
+- Later in a game (autoplay to minute 73, `--repeat` on minutes 30-73): all pass but the scoop beam's hum, which by then starts
+  ten times a minute as one take at one pitch; a loop now starts a little higher or lower each time (`variety.pitch_spread`
+  `"beam_hum": 0.06`). The hex-clean stinger played for every hex a crew cleaned anywhere on the planet (one every 23 s on
+  average); it now plays for hexes within 30 m of the camera.
+
+**The 2026-12-08 owner pass (polish)** (owner: "not as ai techy sounding ... bird chirping was constant and annoying, same for other things ... professional sound, just enough but not too much"). Branch `game/sound-polish`, PR 54. Nobody heard any of it.
+- Timbre. Most sounds were sine or FM tones. They are now physical: a few inharmonic partials with their own decays and a short noise contact (`_strike`, `_burst`, `_mallet`, `_fit` in autoload/Audio.gd). UI and rewards are taps and mallets; animals are short syllables set at a distance (fauna/fauna_sounds.gd `_distant`); the beam hum is an air rush; the scoop's clink has 10 takes of small things landing. Each changed sound is at or under its old A-weighted loudness (measure A-weighted: a tap at 1-3 kHz reads louder than a low hum at the same RMS).
+- Repeats. Birds 80-120 s apart (`tests/test_fauna_space.gd` keeps the longest gap at 120 s), one species at most every 200-260 s; a hex's top-level trill waits on the bird clock and, with the level-up sparkle/chime, is silent past 60 m; robot greetings once in 25-60 s; scooping keeps the clink on every piece and plays its pop, whoosh, servo and sparkle at most every 0.9, 1.5, 1.6 and 4 s.
+- New sounds: `find`, `find_rare`, `cd_case`, `shelf_set` (audio/find_sounds.gd) and each robot kind's own work sounds (audio/crew_synth.gd, `VOICES` in audio/crew_sounds.gd).
+- Recorded music and the click check: drum onsets in the songs are fast steps, so `--wav` on master/music/songs/jingles now counts isolated spikes (crackle) instead of steps: the seven songs read 0.00-0.15 spikes a second.
+
+| To change | Edit (`data/sound.json`) |
+|---|---|
+| How often the crew's work is heard (after a tick, a press, a load, a tip: wait a random time from the range) | `crew.wait_s`: `"scoop": [4, 11]` |
+| How far a robot is heard, and within what distance at full level | `crew.far_m`, `crew.near_m` |
+| How often a robot's tick comes with the arm's whir | `crew.servo_chance` |
 
 **The 2026-11-13 pass** (owner: "rattling noise constantly, like my speakers blew out"; "cat sounds like a helicopter"). Measured in the start yard (`--life-sound --audio-capture`, standing still), before -> after: the dust wind bed 42.7 -> 0.1 raw spikes a second, 57% -> 3% of the bed under 80 Hz. The purr: peak -0.4 -> -9 dBFS and played 9 dB softer, under 200 Hz 62% -> 4%, 24 Hz chop depth 1.3-1.5 -> about 0.4, at most once per 6 s. Every wind bed and the leaves 31-57% -> 1-4% under 80 Hz; the score's bass moved up an octave (E2-D#3) and its air bed was high-passed.
 
@@ -227,6 +278,110 @@ reward gaps and card waits; targets and the last measured run are in `docs/BALAN
 ## How Lumi moves (v6feel)
 `data/patch.json` `move` controls how Lumi meets things on a round planet: `max_step` (0.45 m) is the tallest kerb, step or low planter he hovers over instead of stopping, and `round_keep` (0.6) is how much of his speed he keeps while rounding a post, bin or heap he clipped nearly head-on (0 = a plain slide, which nearly stops him). Check a change with `--feel=walk` (tools/feel_probe.gd).
 
+### How he starts, stops and turns, and what the camera does (G9 feel, 8 Dec)
+The same `move` block now holds his handling. Nobody can feel it in the cloud box: it is tuned by numbers
+(`godot --headless --fixed-fps 60 --path . -- --fresh --orbit --no-intro --feel=numbers --feel-quit`, `[num]` lines) and by
+looking at rendered bursts. The target is the owner's "calm, weighty, precise clean-up job".
+
+| What | Before | Now | The knob |
+|---|---|---|---|
+| Start: 90% of the walk (4.6 m/s) | 0.27 s, a straight ramp that ends like a switch | 0.32 s, brisk off the mark, eased at the top | `accel` 15, `ease_rate` 11 |
+| Stop after letting go | 0.46 m, 0.21 s, dead stop | 0.58 m, most speed gone in 0.12 s, settles by 0.43 s | `decel` 20, `ease_rate`, `ease_floor` 1.5 |
+| Turn back at full speed | stops after 0.63 m | 0.67 m | |
+| A 90 degree corner at full speed | runs on 0.92 m | 1.01 m | |
+| About-face from rest: body turned after 0.1 s | 99 degrees (a snap) | 45 degrees; faces the new way in 0.40 s (was 0.30) | `turn_rate` 10, `turn_max` 9 rad/s |
+| A 0.1 s tap of a key | 0.16 m | 0.22 m | |
+| Hop | 0.58 m, 0.41 s | the same (`jump` block) | |
+| Boost | 18.4 m/s (x4), stops over 7.6 m | the same speed, stops over 8.5 m | `boost_mult`, `boost_ramp` |
+| Scoop walk | 55% of the walk | the same | `scoop_walk` |
+
+`ease_rate` 0 gives the old plain ramps back. Raise `ease_rate` for a crisper stop, lower it for more glide (under about 7 he
+starts to feel like he is on ice: the stop passes 0.8 m).
+
+The follow camera (planet/sphere/sphere_cam.gd; constants at the top of the file), audited with
+`--feel=camtown --feel-hubs=N` (random walks through a town with the view kept behind him, then a look all the way round at
+each leg's end; `[cam]` lines):
+
+| In 500 s of camera | Start town before | now | Garden Row before | now |
+|---|---|---|---|---|
+| Arm cut by 0.45 m or more in one frame ("pop") | 9 (up to 1.7 m) | 0 | 7 | 0 |
+| The view pitching faster than 1.5 rad/s ("swing") | 308 (up to 5.7 rad/s) | 0 | 174 | 0 |
+| Lumi not drawn (camera in his head) | 0.0% | 0.4% | 0.0% | 0.0% |
+| Camera inside a street prop | 0.2% | 0.2% | 0.4% | 0.4% |
+| Lumi behind a street prop | 1.3% | 1.3% | 1.5% | 1.5% |
+
+- `FAN`, `FAN_SLACK`, `FAN_SLACK_WIDE`, `FAN_LEAD_S`: the whiskers either side of the arm. More slack = a longer arm beside
+  walls and later, harder pull-ins; more lead = the arm comes in earlier while the player looks round.
+- `TILT_IN_RATE` / `TILT_OUT_RATE`: how fast the view may pitch down over him when a wall behind cuts the arm. Slower is calmer,
+  but he is hidden (camera in his head) a little longer: that is the 0.4% above.
+- `BOOST_BACK` / `BOOST_LENS`: the boost's pull-back and wider lens. They never ran in the game before 8 Dec (the camera looked
+  for the wrong property), so the old 45% and 12 degrees were never seen; now 22% and 5 degrees.
+- A MacBook trackpad: two fingers up and down and a pinch zoom (`PAN_ZOOM`). The stick's look eases in and a small push turns slowly.
+- Not changed: the arm (6.2 m), the pitch (18 degrees down), the lens (62 degrees). Props (layer PROP) still do not stop the
+  arm, on purpose (posts would yank it): that is where the two "prop" rows come from. (Since 8 Dec they do, softly: below.)
+
+#### Weight, the lazy follow and street props (`[lumicam]`, 8 Dec)
+Three more things the follow camera does (planet/sphere/sphere_cam.gd, `LEAD_*`, `FOLLOW_*`, `PROP_*` at the top), measured
+with `--feel=numbers` (the `framing` and `follow` lines, new) and `--feel=camtown --feel-hubs=0` / `=9`:
+
+- **It looks a little ahead of him.** The point the view looks at runs ahead by `LEAD_S` (0.36) seconds of his travel, at most
+  `LEAD_AHEAD` 1.5 m ahead, `LEAD_SIDE` 0.9 m to a side, `LEAD_BACK` 0.5 m toward the camera, on a critically damped spring
+  (`LEAD_SMOOTH_IN` 0.8 s as it grows, `LEAD_SMOOTH_OUT` 0.5 s as it goes). Only the look point moves: the camera's own place,
+  the arm and its sweeps are as before, so the lead cannot put the camera in a wall, the camera never runs back when he stops,
+  and nothing overshoots; the view tilts by a few degrees. Bigger `LEAD_AHEAD` = more ground ahead in view (and more tilt
+  when he starts and stops); a longer `LEAD_SMOOTH_IN` = more of a beat before the view catches up.
+- **It turns lazily behind him while he walks**, once the look (mouse or right stick) has been left alone `FOLLOW_IDLE_S` 3 s:
+  at `FOLLOW_RATE` 0.45 of the angle per second, never over `FOLLOW_MAX` 0.3 rad/s (17 degrees/s), easing in over about
+  1.5 s, and only while he heads within `FOLLOW_CONE_IN` 46 degrees of the view (none past `FOLLOW_CONE_OUT` 72): walking
+  sideways or toward the camera never swings it round. Never with the scoop held, while boosting (the boost has its own swing),
+  in the Command view, the map, a film or the lens view, or with Reduced motion on. Touching the look stops it at once.
+  It is a constant, not a setting (there is no camera-follow key in Settings yet).
+- **A held key never bends his path.** The view's own turns (this follow and the boost's swing) are kept apart from `frame`,
+  the frame the keys and stick are read in, and handed over only when the movement input turns (`FOLD_GAIN` times as fast as
+  it turns: a key change hands it all over at once, a stick steered round smoothly) or is let go. Before, the boost's swing
+  turned the keys with it: W+D on a boost bent his path 49 degrees in 1.6 s (a circle), S on a boost spun the view round
+  for as long as it was held. The boost's swing now also stops short of turning right round (`BOOST_CONE_*`).
+- **Street props shorten the arm, softly.** A prop on the arm's line (a parked wreck, a shelter, a kiosk) brings the camera in
+  front of it at no more than `PROP_IN_RATE` 14 m/s (`PROP_IN_FAST` 26 m/s while the camera is already inside it), and
+  the arm goes back out only after the line has been clear `PROP_HOLD_S` 0.6 s, eased. Posts are looked past as walls' posts
+  are; props nearer than `PROP_NEAR` 1.6 m along the arm are looked past too (in front of those the camera would be in his
+  head). Only the line itself counts: with the side whiskers and the wall climb seeing props as well, the arm was cut to
+  3.9 m all over the start yard (its kit is PROP) and a hop there pumped the camera up 0.5 m.
+
+| What (`--feel=numbers`, start straight) | Before | Now |
+|---|---|---|
+| Where the view looks during a walk | 0.37 m behind him, all along | 0.17 m behind at the start, then 1.12 m ahead (settled in 1.6 s) |
+| Lumi's middle on screen, walk and stop | 54-56% of the height | 55-60% (a little lower while he walks: more ground ahead) |
+| After he stops | the camera is at rest 0.12 s later | the same; the look point is back on him 1.2 s after he is still, nothing runs back (0.00 m) |
+| The camera's own path, start and stop | at most 17.4 m/s2, jerk 208 m/s3 | the same |
+| The view turning, start and stop | 0.2 degrees/s | at most 4.5 degrees/s (angular acceleration 22 degrees/s2) |
+| W held 6 s | path 0, view 0 degrees | the same |
+| W+D held 6 s, the view 45 degrees off his way | the view stays 45 degrees off | it comes round behind him: 2, 15, 27, 35, 39, 42 degrees after 1..6 s, at most 15 degrees/s; path 0 |
+| The same with the scoop held / with the look touched every second | 0 degrees | 0 degrees |
+| Boost on W+D, 1.6 s | path bends 48.7 degrees, the view turns 60 at up to 58 degrees/s | path 0, the view turns 37 at up to 47 degrees/s |
+| Boost: the look point behind him | 1.32 m | 0.09 m (the camera itself still trails; the view looks where he goes) |
+| Hop: the camera rises | 0.09 m | 0.09 m |
+
+| `--feel=camtown`, about 375 s of camera | Start town before | now | Garden Row before | now |
+|---|---|---|---|---|
+| Pops / pitch swings | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| Lumi not drawn (camera in his head) | 0.6% | 0.6% | 0.4% | 0.4% |
+| Lumi hidden behind something | 0.8% | 0.5% | 1.9% | 1.5% |
+| Camera inside something | 0.1% | 0.2% | 0.4% | 0.3% |
+| Arm under 2 m | 1.1% | 1.3% | 0.6% | 0.6% |
+| The camera's own work a frame (new `[cam]` line) | 133 us | 161 us | | 148 us |
+
+What is left behind props is mostly a low prop within 1.6 m of him (a bench) or the top edge of a car hiding his middle while
+his head shows (the probe's line runs to his middle, the arm's from his head), in the look-rounds at the end of each leg.
+The camera inside a prop is 3 to 6 frames of a post passing through the camera's spot in an 80 degrees/s look-round.
+Awnings still have no collider (planet/street_dressing.gd, planet/building_detail.gd), so nothing here can keep the camera
+out from under one; a camera-only collider there would. `--feel-debug` with `--feel=camtown` prints what the arm saw each
+frame the camera was inside or behind something; `--feel-inside-min=0` lists even the shortest.
+
+Other probes: `--feel=sweep [--feel-baler] [--feel-sweep-s=60]` (the scoop's rhythm along a lane of junk), `--feel=townmap
+--feel-out=/abs/x.png` (a 1 m map of a town), `--feel=camshot` and `--feel=cam --feel-out=PREFIX` in a rendered run (stills and
+frame bursts from the play camera). All listed at the top of tools/feel_probe.gd.
+
 ## Lumi's hop (v11jump)
 `data/patch.json` `jump` holds the hop (Space, or A on a controller; rebindable in Settings > Controls as "Jump").
 - `height_m` (0.6): how high a held hop lifts him. He gets onto things up to about `height_m` + 0.25 m high, because his body rides 0.25 m off the ground: bales, kerbs, benches, low crates. Not onto the workbench (0.95 m), bins, fences (1.8 m) or walls, and never onto or over a junk heap (heaps stop him at any height, so he still scoops them from the edge).
@@ -256,8 +411,8 @@ Set it to `true` to bring all of it back. To look at it while it is off, run wit
 
 ## Which planets are open in this release (v7play)
 
-`data/homeward.json`: each planet's `"open"` is the switch (missing = open). Today only Verdance is open: Ochre, Tidewell, Rime and Anvil have `"open": false` because their round worlds are not built yet. A closed planet still shows on the solar-system map, with `closed.map_line` ("Coming in a future update") instead of a Launch button; the goals in `closed.hide_goals` (fly to another planet, restore more planets, the Mk VI/VII and the ending) leave the goal chain, and `closed.hide_achievements` leave the Codex, while the next planet is closed. `closed.hide_builds` (the Telescope) leaves the workbench too. When the Mk V drive is built, WREN says `closed.drive_lines` and `closed.toast` shows ("To be continued...") instead of the usual drive lines, then the full-screen card shows once per save (`closed.card`: `title`, `line`, `hint`, with the home meter from data/story_arc.json; ui/to_be_continued.gd, `--open=tbc` to look at it); the player stays on Verdance and the goal chain carries on there.
-To open a planet when it is built, set its `"open": true` (or delete the key). To look at a closed one while working on it, run with `--open-planets`. Test: `tests/test_v7play.gd`. New text in `closed` needs its six translations (docs/LOCALIZATION.md).
+`data/homeward.json`: each planet's `"open"` is the switch (missing = open). Today only Verdance is open: Ochre, Tidewell, Rime and Anvil have `"open": false` because their round worlds are not built yet. A closed planet still shows on the solar-system map, with `closed.map_line` ("Coming in a future update") instead of a Launch button; the goals in `closed.hide_goals` (fly to another planet, restore more planets, the Mk VI/VII and the ending) leave the goal chain, and `closed.hide_achievements` leave the Codex, while the next planet is closed. `closed.hide_builds` (the Telescope) leaves the workbench too. While the next planet is closed the game ends on this one (owner, 8 Dec: one planet; `Homeward.ends_here`): the planet's leave gate (Verdance: six stations awake) opens no system map, sells no drive and plays no exit beat. WREN says `closed.home_line` once, the card shows `closed.home_step` ("Go home") with the beam on the home base's signal tower (the rocket, from a far base), and with Lumi within `HomewardDirector.HOME_R` metres of it the finale plays (`story/bloom_finale.gd`, its `LINES`), then the credits, then the end card once per save (`closed.card`: title, line, hint; `ui/to_be_continued.gd`). After it: free play. Tech from a closed planet caps nothing and the research that needs it is left out of the tree. Play it: `--fresh --orbit --no-intro --walk-travel --walk-travel-ending`.
+To open a planet when it is built, set its `"open": true` (or delete the key). To look at a closed one while working on it, run with `--open-planets`. Tests: `tests/test_v7play.gd`, `tests/test_one_planet_ending.gd`. New text in `closed` needs its six translations (docs/LOCALIZATION.md).
 
 ## Yard machines and landmarks (v6yard)
 
@@ -402,6 +557,20 @@ of the pod (120 m: the film is shot round the pod); the Codex has the same butto
 it plays the game is stopped (the tree is paused), a stand-in plays Lumi and the film uses a pod of
 its own, so the save and the world cannot change (`tools/check_rewatch.sh`).
 
+The ending of this release (`story/verdance_ending.gd`, class `VerdanceEnding`): the Cradle comes
+home to Verdance. It answers the opening's last line ("I will find you"): five shots in the live
+world (behind Lumi; a long lens on one moving light in the sky; the ark coming down over the town;
+close on Lumi; high and wide with the title), WREN's six lines, then the credits, and the game
+carries on with the ark at rest over the town. Everything is in tables at the top of the file:
+`LINES` (second, text, seconds), `SHOTS` (start second, camera from/to and look from/to as offsets
+from Lumi with -z toward the ark, lens), `PARK` / `FAR` (where the ark rests and comes from),
+`DESCENT` (when it starts down and when it is at rest). The travel code starts it with
+`VerdanceEnding.play(world)`; `VerdanceEnding.playing` is true while it owns the screen. See it:
+`... godot --path . --rendering-driver opengl3 --resolution 960x540 --fixed-fps 10 -- --fresh --orbit --no-intro --verdance-ending=4 --quality=1 --intro-frames=screenshots/g8/end/x --intro-every=5`
+(headless without `--intro-frames`: `[ending]` lines). Rules held by `tests/test_verdance_ending.gd`:
+lines never overlap, none names another planet or a later update, the ark is at rest before
+"Welcome home, Lumi."
+
 See it (nobody can watch it in real time in the cloud box, so it is rendered as frames):
 
 - Off-world shots, no planet needed (about 6 minutes for all of them):
@@ -424,3 +593,41 @@ look the same on Forward+ and Compatibility. The planet seen from space is
 `art/shaders/space_planet.gdshader` (its trash mottle, haze and sea) with its air in
 `art/shaders/space_atmosphere.gdshader`. On the planet the film darkens the picture a little and
 dusts the sky (`SkyDirector.film_dust`), easing back to the game's own look over the hand-off.
+
+## Treasures and hidden CDs (treasures)
+
+Each world has one person's things to find, next to the silly curiosities (`data/eggs.json`). They live in
+`data/treasures.json` under `planets.<id>`:
+- `owner`
+- `set` (the letter that opens once the set is whole: `title`, `body`, `done`)
+- `cd_sites`
+- `treasures[]`
+
+Each treasure has these fields:
+- `id`
+- `site`: the base it lies at.
+- `kind`: the model, built in `story/treasure_props.gd`.
+- `reveal`: `clean` hides it under the trash until its hex is cleaned; `open` lies in the open.
+- `max_m` (optional): how far from the pad it may lie.
+- `name`, `note` (written on paper on the shelf) and `hint` (shown while it is missing).
+
+Notes follow the story voice in docs/STORY.md: one real person, plain words. Top-level knobs:
+- `glint_m`: how near Lumi must be for the amber glint.
+- `use_m`: the E range.
+- `min_spawn_m`: the distance kept from the pad.
+
+A spot is chosen on the first visit to a base and saved in `flags.treasure_spots`, so it never moves. On worlds
+whose bases have no name in the data, the spot also keeps the town name Lumi saw there, for the shelf.
+
+`cd_sites` lists bases that each hide one CD. They take the world's CD songs that have a file, in song order, skipping the
+first CD by the pad. Every further song stays a rubble drop (`planet/cd_finds.gd` skips only the hidden ones). A new MP3
+therefore lands at a base while a site is free, and in the rubble after that.
+
+The shelf is `ui/treasure_shelf.gd`, the first tab of Pause > Keepsakes, shown from the first find. Look at it without the
+globe (rendered, about 20 s):
+```
+res://tools/treasure_preview.tscn -- --out=/abs/prefix --found=2 [--planets=rime] [--select=mitten]
+```
+In the game, `--treasure-at=ID --treasure-use=S` puts Lumi by a find and presses E at S s. ID is like `tin_rocket` or
+`cd:clean_sweep`. Add `--orbit-hop=SITE` or `--orbit-planet=ochre` for finds elsewhere. Checks: `tests/test_treasures.gd`
+and the real-input walk `--walk-treasures` (in tools/check_exit.sh).

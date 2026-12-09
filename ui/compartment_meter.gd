@@ -16,7 +16,7 @@ func _ready() -> void:
 
 func set_values(p_fill: float, p_cap: float) -> void:
 	if p_fill >= p_cap and fill >= p_cap and is_equal_approx(p_fill, fill):
-		_shake = 0.25
+		_shake = 0.0 if Settings.reduced_motion else 0.25  # [a11y]
 	fill = p_fill
 	capacity = p_cap
 

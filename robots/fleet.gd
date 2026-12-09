@@ -115,13 +115,15 @@ func crew_size(role_id: String) -> int:
 static func types_for_role(role_id: String) -> Array[String]:
 	var out: Array[String] = []
 	for id: String in Economy.robot_order:
-		if str(Economy.robots[id].get("role", "")) == role_id:
+		if str(Economy.robots[id].get("role", "")) == role_id and PlanetRobots.allowed_here(id):
 			out.append(id)
 	return out
 
 
 ## Multibot jobs, in the order a new one fills them.
 const MULTI_JOBS: Array[String] = ["clean", "plant", "water"]
+## [v13goals] A Multibot's jobs while clean ground greens by itself.
+const AUTO_JOBS: Array[String] = ["clean", "haul"]
 
 
 ## First crew a new robot of this type can join without breaking the cap ("" = all full).
@@ -129,7 +131,7 @@ const MULTI_JOBS: Array[String] = ["clean", "plant", "water"]
 func join_crew(type_id: String) -> String:
 	var jobs: Array[String] = [crew_of_type(type_id)]
 	if str(Economy.robots.get(type_id, {}).get("role", "")) == "any":
-		jobs = MULTI_JOBS
+		jobs = AUTO_JOBS if AutoGrow.on() else MULTI_JOBS  # [v13goals] nothing to plant or water
 	for j: String in jobs:
 		if crew_size(j) < crew_cap():
 			return j
@@ -141,6 +143,8 @@ func build_block_reason(type_id: String) -> String:
 	var wk: String = WeeklyChallenge.robot_block(type_id)  # [extras] Seed of the Week twist
 	if wk != "":
 		return wk
+	if not PlanetRobots.allowed_here(type_id, count(type_id)):  # [planets] another planet's own robot
+		return tr("Built on %s") % tr(str(WorldLook.planets().get(PlanetRobots.planet_of(type_id), {}).get("name", PlanetRobots.planet_of(type_id).capitalize())))
 	if not Research.robot_unlocked(type_id):
 		if Research.is_story(Research.robot_requirement(type_id)):  # [v4bots] arrives later by itself
 			return Research.robot_lock_text(type_id)

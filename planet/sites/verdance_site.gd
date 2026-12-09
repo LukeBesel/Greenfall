@@ -807,6 +807,8 @@ func _build_lots(sliced: bool = false) -> void:
 		var gp: Node3D
 		if yard and site_id == "start_yard":
 			gp = clean_pad(21.0)  # [v1yard]
+		elif yard:
+			gp = OutpostPad.build("generic")  # [art4b] every far base stands on the same quay (no per-site marks)
 		elif sliced:  # [v6qa] the patch in slices too
 			gp = await KitMesh.ground_patch_async(Vector2(21, 21) if yard else Vector2(18, 18), st, int(lot["seed"]))
 		else:

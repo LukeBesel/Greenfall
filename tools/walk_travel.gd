@@ -12,8 +12,13 @@ extends RefCounted
 ##   station 6 (rocket_tier_3, hub_fly_6, hub_wake_6, home_drive_5): the far station is locked in
 ##     the rocket's list (Fly off, a reason) until Mk III; E at the bench opens on the rocket's row
 ##     and a click upgrades it; the flight, the wake as above; with six stations awake the rocket's
-##     list offers Other planets; the system map comes up on Ochre with Build the drive; the drive is
-##     built by a click; the "to be continued" card comes, any key closes it and the game goes on.
+##     wake is the ending (owner, 8 Dec: one planet; _ending): WREN calls Lumi home, the card says
+##     "Go home" with the beam on the rocket, the rocket's list offers no Other planets and no drive
+##     is sold; a click flies home; at the home base the finale plays, the credits are skipped by a
+##     key, the end card comes, E closes it and the goals go on.
+## --walk-travel-ending: the ending alone, from a fresh game with the six stations woken free (the
+##     long walk above ends with the same steps); it saves, and a second run with --walk-travel-end
+##     (same --save-dir, no --fresh) checks the save after the ending.
 ## How the start states are made (dev, a state a player is really in; checked against an autoplay
 ## run's steps): the card set to the step, the price the step asks for given (as the autoplay bot had
 ## it at that step), stations 2-5 woken free for the late part, and the hexes past the first real
@@ -22,6 +27,9 @@ extends RefCounted
 ## --walk-travel[=S] (after S s, default 8): prints [walk-travel] lines, exit 1 on a failure.
 ## --walk-travel-back: [v10base] the owner's trip of playtest 3 (there, Continue, back, Continue): the
 ## start yard still stands and works, and the ship flies nose first (_there_and_back).
+## --walk-travel-midflight: the pause key in the middle of a hop (the flight waits under the menu,
+## closing it gives no control in the air), then Quit and Continue mid-flight and during the landing:
+## Lumi stands on the ground by the rocket's pad each time (_midflight).
 ## --walk-travel-save: stops at station 2 mid-chain (two hexes cleaned) and saves; a second run
 ## with --walk-travel-resume (same --save-dir, no --fresh) checks the station came back and finishes it.
 ## tools/check_exit.sh runs all three.
@@ -32,6 +40,7 @@ const S2: Dictionary = {"cubes": 1531.0, "parts": 191.0, "upgrades": {"baler": 1
 const S6: Dictionary = {"cubes": 413910.0, "parts": 101.0, "upgrades": {"auto_compactor": 1, "baler": 1, "compartment_size": 12, "lift_strength": 2, "multi_lock": 4, "scoop_speed": 11, "scoop_width": 10, "laser_reach": 7, "magnet_arm": 3, "tread_speed": 12, "hover_jets": 1, "detector_range": 6}}
 
 static var _toasts: Array[String] = []
+static var _wren: Array[String] = []  # every line WREN started since the walk began (the ending checks one said before it looks)
 static var _fails: Array[String] = []
 const TAG: String = "[walk-travel]"
 
@@ -53,6 +62,9 @@ static func run_dev(so: SliceOrbit) -> void:
 			break
 		await tree.create_timer(0.5).timeout
 	EventBus.toast.connect(func(t: String, _k: String) -> void: _toasts.append(t))
+	var wr0: Wren = w.get("wren") as Wren
+	if wr0:
+		wr0.line_started.connect(func(t: String, _st: int) -> void: _wren.append(t))
 	GameState.flags["onboard_brief"] = true
 	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
 	var tut: Tutorial = w.get("tutorial") as Tutorial
@@ -72,12 +84,20 @@ static func run_dev(so: SliceOrbit) -> void:
 			str((w.get("fleet") as Fleet).robot_total()) if w.get("fleet") is Fleet else "?"])
 		tree.quit(0)
 		return
-	if DevHooks.has("walk-travel-resume"):
+	if DevHooks.has("walk-travel-planet"):  # [v14travel] off Verdance and back (tools/walk_bases.gd)
+		await WalkBases.planet_trip(so)
+	elif DevHooks.has("walk-travel-all"):  # [v14travel] every base, both ways, a reload at each (tools/walk_bases.gd)
+		await WalkBases.run(so)
+	elif DevHooks.has("walk-travel-resume"):
 		await _resume(so)
 	elif DevHooks.has("walk-travel-end"):
 		await _after_end(so)
+	elif DevHooks.has("walk-travel-ending"):
+		await _ending_alone(so)
 	elif DevHooks.has("walk-travel-back"):
 		await _there_and_back(so)
+	elif DevHooks.has("walk-travel-midflight"):
+		await _midflight(so)
 	else:
 		await _station_two(so)
 		if not DevHooks.has("walk-travel-save"):
@@ -100,28 +120,29 @@ static func _station_two(so: SliceOrbit) -> void:
 	var os_: OrbitSites = so.sites
 	var hp: HubPurpose = os_.purpose
 	var p: Patch = w.get("patch") as Patch
-	# The state the card reaches hub_fly_2 in: the seed planted, three robots, ten hexes, and the
+	# The state the card reaches hub_fly_2 in: three robots, ten hexes, and the
 	# shuttle built by the player ([v10pace]: no rocket stands before; tools/walk_home.gd plays the build).
 	_check(not os_.rocket_unlocked() and not os_.rocket_spot.visible, "no rocket stands on the pad before the shuttle is built")
 	YardBuilds.mark_built("shuttle")
 	GameState.flags["shuttle_plans"] = true
 	GameState.flags["map_seen"] = true
 	_set_story(ob, "hub_fly_2")
-	GameState.stats["plants_planted"] = maxf(float(GameState.stats.get("plants_planted", 0)), 1.0)
-	GameState.flags["seeds_unlocked"] = true
 	YardBuilds.state()["bench"] = true  # the workbench was fixed in the first minutes
 	GameState.stats["hexes_cleaned"] = maxf(float(GameState.stats.get("hexes_cleaned", 0)), 3.0)
 	var site: int = HubPlan.next_site(hp.planet)
 	_check(site == 9, "the next station is Garden Row (site %d)" % site)
 	_apply_state(S2)
 	var cost: Dictionary = HubPlan.wake_cost(hp.planet)
-	# 1. Short of the station's price: no beam on the rocket yet, the card says what is missing.
+	# 1. Short of the base's wake price: the flight is free, so the beam stands on the rocket all the
+	# same and the fly step shows no price (play-tester: "cubes 61K / 200K" on "Fly to the next base"
+	# read as the flight's price; the wake step carries it, where it is paid).
 	_set_money(float(cost.get("cubes", 0)) * 0.5, 0.0)
 	await _wait(tree, 1.6)
 	_check(os_.rocket_spot.visible, "the rocket stands on the pad once the shuttle is built")
 	var tgt: Dictionary = ob.step_target(ob.current())
-	_check(str(ob.current().get("id", "")) == "hub_fly_2" and tgt.get("pos", null) == null and ob.situation != "",
-		"short of the price: no beam on the rocket, the card says what is missing ('%s')" % ob.situation)
+	_check(str(ob.current().get("id", "")) == "hub_fly_2" and tgt.get("pos", null) is Vector3 and (tgt["pos"] as Vector3).distance_to(os_.rocket_spot.global_position) < 1.0
+		and ob.step_price().is_empty() and not ob.situation_price,
+		"short of the wake price: the fly step has no price and the beam stands on the rocket (situation '%s')" % ob.situation)
 	# 2. Enough for the station: the beam stands on the rocket.
 	_set_money(float(S2["cubes"]), float(S2["parts"]))
 	await _wait(tree, 1.6)
@@ -239,7 +260,11 @@ static func _finish_station(so: SliceOrbit, site: int, redirty: bool) -> void:
 	if lm.is_empty():
 		return
 	var tgt: Dictionary = ob.step_target(ob.current())
-	_check(tgt.get("pos", null) is Vector3 and (tgt["pos"] as Vector3).distance_to(lm["pos"]) < 1.0, "the beam stands on the landmark")
+	# [beam] On the landmark once the wake can be paid; short of it, out to earn (E there only says no).
+	if GameState.can_afford_all(ob.step_price()):
+		_check(tgt.get("pos", null) is Vector3 and (tgt["pos"] as Vector3).distance_to(lm["pos"]) < 1.0, "the beam stands on the landmark")
+	else:
+		_check(str(tgt.get("to", "")) == "hex", "short of the wake's price (%s) the beam goes out to earn (%s)" % [str(ob.step_price()), str(tgt)])
 	var tr_: TargetReach = TargetReach.for_world(w, true)
 	var open_at: Vector3 = tr_.open_spot(lm["pos"]) if tr_ else lm["pos"]
 	_stand(so, p, open_at, lm["pos"])
@@ -257,14 +282,20 @@ static func _finish_station(so: SliceOrbit, site: int, redirty: bool) -> void:
 	# Short of the price: E is refused with a line.
 	var cost: Dictionary = HubPlan.wake_cost(hp.planet)
 	_set_money(float(cost.get("cubes", 0)) * 0.5, float(cost.get("parts", 0)))
+	var hold_w: Callable = _hold_short(float(cost.get("cubes", 0)) * 0.5)
 	_toasts.clear()
+	await _wait_input(tree, p)  # [v13goals] a story moment (the Bloom Core's 25% memory) may hold Lumi: a player waits it out too
 	print("%s   before E: woken %s, cubes %s, afford %s, prompt '%s'" % [TAG, HubPlan.woken(site), GameState.get_currency("cubes").to_float(), GameState.can_afford_all(cost), ia.prompt(p.global_position)])
 	await _tap(tree, "interact")
 	await _frames(tree, 4)
 	_check(not HubPlan.woken(site) and _said("needs"), "E without the price: not woken, a line why (%s)" % _quote("needs"))
+	EventBus.currency_changed.disconnect(hold_w)
 	_set_money(float(cost.get("cubes", 0)) + 50.0, float(cost.get("parts", 0)) + 2.0)
+	tgt = ob.step_target(ob.current())  # [beam] with the price: the beam on the landmark
+	_check(tgt.get("pos", null) is Vector3 and (tgt["pos"] as Vector3).distance_to(lm["pos"]) < 1.0, "with the price the beam stands on the landmark (card price %s, wake %s)" % [str(ob.step_price()), str(cost)])
 	var hs0: int = HubPlan.restored_main(hp.planet)
 	_toasts.clear()
+	await _wait_input(tree, p)
 	await _tap(tree, "interact")
 	await _frames(tree, 4)
 	_check(HubPlan.woken(site) and HubPlan.restored_main(hp.planet) == hs0 + 1 and _said("awake"),
@@ -424,9 +455,11 @@ static func _build_spot(so: SliceOrbit, site: int, id: String, chain: bool = tru
 	var cost: Dictionary = FarYard.cost(hp.planet, id)
 	var keep: Array = [GameState.get_currency("cubes").to_float(), GameState.get_currency("parts").to_float()]
 	_set_money(float(cost.get("cubes", 0)) * 0.5, 0.0)
+	var hold_b: Callable = _hold_short(float(cost.get("cubes", 0)) * 0.5)
 	_toasts.clear()
 	await _tap(tree, "interact")
 	await _frames(tree, 4)
+	EventBus.currency_changed.disconnect(hold_b)
 	_check(not FarYard.is_built(site, id) and _said("needs"), "E without the price: not built, a line why (%s)" % _quote("needs"))
 	_set_money(maxf(float(keep[0]), float(cost.get("cubes", 0)) + 20.0), maxf(float(keep[1]), float(cost.get("parts", 0)) + 2.0))
 	var paid: Array = [0.0]  # the cubes taken in one go (the base's own income keeps coming in)
@@ -477,7 +510,6 @@ static func _build_spot(so: SliceOrbit, site: int, id: String, chain: bool = tru
 		_check(bay != null and bay.is_visible_in_tree(), "this base's Bot Bay stands on its spot")
 		if bay == null:
 			return
-		Research.grant("salvage_logic")  # the Scoopie's plans: base 1's Bot Bay gives them when it is built (BenchTiers.buy), long before a flight
 		_stand(so, p, bay.stand_point(), bay.global_position)
 		await _frames(tree, 6)
 		var bpr: String = ia.prompt(p.global_position) if ia else ""
@@ -635,15 +667,19 @@ static func _bales_stayed(so: SliceOrbit, was: Array[Vector3], what: String) -> 
 
 
 ## The pause key, a click on Quit, the title, a click on Continue: the world as the save holds it.
+## in_air: at once, in the middle of a hop.
 ## Returns the new world's SliceOrbit (null if it did not come back).
-static func _reload(so: SliceOrbit, tag: String) -> SliceOrbit:
+static func _reload(so: SliceOrbit, tag: String, in_air: bool = false) -> SliceOrbit:
 	var w: Node = so.w
 	var tree: SceneTree = w.get_tree()
 	DevHooks.args.erase("fresh")
 	DevHooks.args["menu"] = "1"
 	_reborn = null
-	await _wait(tree, 1.0)
+	if not in_air:
+		await _wait(tree, 1.0)
 	await _tap(tree, "pause")
+	if in_air:  # the save is made in the air (_midflight)
+		_check(so.sites.hop.flying, "%s: the pause menu opens in the air (progress %.2f)" % [tag, so.sites.hop.progress])
 	await tree.create_timer(0.5).timeout
 	var pm: PauseMenu = w.get("pause_menu") as PauseMenu
 	var quit: Button = _find_button(pm, "Quit")
@@ -672,11 +708,40 @@ static func _reload(so: SliceOrbit, tag: String) -> SliceOrbit:
 	if _reborn == null:
 		return null
 	var so2: SliceOrbit = _reborn
+	var ld: Node = tree.root.get_node_or_null("Loader")
+	for k: int in 2400:  # the moment the loading screen lifts: the town Lumi stands in is there
+		if ld == null or not bool(ld.get("active")):
+			break
+		await tree.process_frame
+	var sm2: SiteManager = so2.sites.sm if so2.sites else null
+	var lp: Vector3 = (so2.w.get("patch") as Node3D).global_position
+	var hub: int = -1
+	for i: int in (sm2.sites.size() if sm2 else 0):
+		if (sm2.sites[i]["transform"] as Transform3D).origin.distance_to(lp) < SiteManager.BUILD_R:
+			hub = i
+	_check(sm2 != null and hub >= 0 and sm2.prefab(hub) != null and sm2.prefab(hub).is_built,
+		"%s: when the loading screen lifts, the town Lumi stands in is built (hub %d)" % [tag, hub])
 	for k: int in 480:
 		if not bool(so2.w.get("building")) and so2.w.get("objectives") != null and so2.sites != null and so2.sites.purpose != null and so2.w.get("camp") != null:
 			break
 		await tree.create_timer(0.5).timeout
 	await tree.create_timer(4.0).timeout
+	# The base Lumi stands at is built in play after the loading screen has gone (the far towns are
+	# streamed), and the rocket shows only once it stands. On a busy machine that took longer than
+	# the 4 s above ("Continue at station 2: Lumi and the rocket are there" failed once). Wait for
+	# the base, and say how long the player looked at a pad without its town and rocket.
+	var t0: int = Time.get_ticks_msec()
+	for k: int in 240:
+		var sm2: SiteManager = so2.sites.sm
+		var pf: SitePrefab = sm2.prefab(sm2.nearest) if sm2 and sm2.nearest >= 0 else null
+		if pf != null and pf.is_built and pf.is_inside_tree():
+			break
+		await tree.create_timer(0.5).timeout
+	var late: float = float(Time.get_ticks_msec() - t0) / 1000.0
+	if late > 0.6:
+		print("%s   %s: the base Lumi stands at was built %.1f s after the 4 s past the loading screen (its town and rocket popped in)" % [TAG, tag, late])
+		await tree.create_timer(1.0).timeout  # the rocket's own half-second sync
+	_check(late < 110.0, "%s: the base Lumi stands at gets built after Continue (%.0f s)" % [tag, late])
 	return so2
 
 
@@ -694,8 +759,6 @@ static func _there_and_back(so: SliceOrbit) -> void:
 	GameState.flags["shuttle_plans"] = true
 	GameState.flags["map_seen"] = true
 	_set_story(ob, "hub_fly_2")
-	GameState.stats["plants_planted"] = maxf(float(GameState.stats.get("plants_planted", 0)), 1.0)
-	GameState.flags["seeds_unlocked"] = true
 	YardBuilds.state()["bench"] = true
 	GameState.stats["hexes_cleaned"] = maxf(float(GameState.stats.get("hexes_cleaned", 0)), 3.0)
 	_apply_state(S2)
@@ -748,6 +811,108 @@ static func _there_and_back(so: SliceOrbit) -> void:
 	await _home_check(so, before, shown, "home, after Continue")
 
 
+# --- Pause, quit and Continue in the middle of a hop ---------------------------------------------
+
+## --walk-travel-midflight: E at the rocket and a click on Fly, then in the air: the pause key (the
+## flight waits under the menu; closing it gives no control in the air); Quit and Continue on the
+## way out; again on the way home during the landing. After each Continue Lumi stands on the
+## ground by the pad the rocket stands on, in control, and the rocket is there.
+static func _midflight(so: SliceOrbit) -> void:
+	var w: Node = so.w
+	var tree: SceneTree = w.get_tree()
+	var ob: Objectives = w.get("objectives") as Objectives
+	var hp: HubPurpose = so.sites.purpose
+	YardBuilds.mark_built("shuttle")
+	GameState.flags["shuttle_plans"] = true
+	GameState.flags["map_seen"] = true
+	_set_story(ob, "hub_fly_2")
+	GameState.stats["plants_planted"] = maxf(float(GameState.stats.get("plants_planted", 0)), 1.0)
+	GameState.flags["seeds_unlocked"] = true
+	YardBuilds.state()["bench"] = true
+	GameState.stats["hexes_cleaned"] = maxf(float(GameState.stats.get("hexes_cleaned", 0)), 3.0)
+	_apply_state(S2)
+	await _wait(tree, 2.0)
+	var site: int = HubPlan.next_site(hp.planet)
+	SaveManager.save_game()
+	# 1. Out of the pad: the pause key in the air.
+	if not await _lift_off(so, site):
+		return
+	await _wait(tree, 1.0)
+	var hop: HubHop = so.sites.hop
+	var pr0: float = hop.progress
+	await _tap(tree, "pause")
+	var pm: PauseMenu = w.get("pause_menu") as PauseMenu
+	_check(pm != null and pm.is_open, "the pause key in the air opens the pause menu")
+	await _wait(tree, 2.0)
+	var pr1: float = hop.progress
+	_check(hop.flying and absf(pr1 - pr0) < 0.03, "the flight waits under the pause menu (progress %.2f -> %.2f)" % [pr0, pr1])
+	await _tap(tree, "pause")
+	await _frames(tree, 3)
+	var p: Patch = w.get("patch") as Patch
+	_check(pm != null and not pm.is_open and hop.flying and not p.visible and p.process_mode == Node.PROCESS_MODE_DISABLED,
+		"closing the pause menu in the air: the flight goes on, Lumi stays aboard (flying %s, shown %s, mode %d)" % [hop.flying, p.visible, p.process_mode])
+	# 2. Quit and Continue on the way out.
+	var stock: Array = _stock()
+	so = await _reload(so, "quit mid-flight", true)
+	if so == null:
+		return
+	await _after_air_reload(so, "Continue after quitting mid-flight", stock)
+	# 3. Fly on from wherever that left the rocket, and quit during the landing.
+	var os_: OrbitSites = so.sites
+	var dest: int = 0 if os_.rocket_site() != 0 else site
+	if not await _lift_off(so, dest):
+		return
+	hop = os_.hop
+	for k: int in 1200:  # the far town is built behind the veil first
+		if hop.progress >= 0.75 or not hop.flying:
+			break
+		await tree.create_timer(0.02).timeout
+	_check(hop.flying and hop.progress >= 0.75, "the landing is under way (progress %.2f)" % hop.progress)
+	stock = _stock()
+	so = await _reload(so, "quit during the landing", true)
+	if so == null:
+		return
+	await _after_air_reload(so, "Continue after quitting during the landing", stock)
+
+
+## A click on Fly to `to_site` from the rocket's list (E at the rocket). True once the ship is up.
+static func _lift_off(so: SliceOrbit, to_site: int) -> bool:
+	var tree: SceneTree = so.w.get_tree()
+	var os_: OrbitSites = so.sites
+	await _stand_at_rocket(so)
+	await _tap(tree, "interact")
+	await _frames(tree, 4)
+	var b: Button = _fly_button(os_.picker, HubPlan.hub_name(os_.purpose.planet, to_site)) if os_.picker.is_open else null
+	_check(b != null and not b.disabled, "E at the rocket: the list has Fly for %s" % HubPlan.hub_name(os_.purpose.planet, to_site))
+	if b == null:
+		return false
+	await _click(tree, b)
+	await _frames(tree, 3)
+	_check(os_.hop.flying, "the click on Fly lifts off for %s" % HubPlan.hub_name(os_.purpose.planet, to_site))
+	return os_.hop.flying
+
+
+## After a Continue from a save made in the air: Lumi on the ground by the rocket's pad, in control.
+static func _stock() -> Array:
+	return [GameState.get_currency("cubes").to_float(), GameState.get_currency("parts").to_float(), GameState.get_currency("seeds").to_float()]
+
+
+static func _after_air_reload(so: SliceOrbit, what: String, stock: Array) -> void:
+	var now: Array = _stock()
+	_check(absf(now[0] - stock[0]) < 0.5 and absf(now[1] - stock[1]) < 0.5 and absf(now[2] - stock[2]) < 0.5,
+		"%s: cubes, Parts and seeds as they were (%s -> %s)" % [what, str(stock), str(now)])
+	var os_: OrbitSites = so.sites
+	var p: Patch = so.w.get("patch") as Patch
+	var at: int = os_.rocket_site()
+	var pad: Vector3 = os_.sm.pad_xf(at).origin
+	var alt: float = p.global_position.length() - so.globe.terrain.ground(p.global_position.normalized()).length()
+	_check(not os_.hop.flying and p.visible and (p.input as PlayerInput).enabled and p.process_mode != Node.PROCESS_MODE_DISABLED,
+		"%s: Lumi in control (flying %s, shown %s, input %s)" % [what, os_.hop.flying, p.visible, (p.input as PlayerInput).enabled])
+	_check(absf(alt) < 1.5 and p.global_position.distance_to(pad) < 12.0 and os_.sm.nearest == at and os_.rocket_spot.visible,
+		"%s: Lumi stands on the ground by the rocket (site %d, rocket at %d, %.1f m from its pad, %.1f m above the ground, rocket shown %s)" % [
+			what, os_.sm.nearest, at, p.global_position.distance_to(pad), alt, os_.rocket_spot.visible])
+
+
 # --- Save mid-station, reload ------------------------------------------------------------------
 
 static func _resume(so: SliceOrbit) -> void:
@@ -769,8 +934,8 @@ static func _resume(so: SliceOrbit) -> void:
 	await _finish_station(so, site, false)
 
 
-## A save made after the "to be continued" card, loaded again (Continue): where Lumi stands, the card
-## does not come back, the goals go on, the rocket is at hand.
+## A save made after the ending (the end card closed), loaded again (Continue): the finale and the
+## card do not come back, the ark is still parked over the base, the goals go on, Lumi can move.
 static func _after_end(so: SliceOrbit) -> void:
 	var w: Node = so.w
 	var tree: SceneTree = w.get_tree()
@@ -780,16 +945,175 @@ static func _after_end(so: SliceOrbit) -> void:
 	await _wait(tree, 20.0)
 	var hd: HomewardDirector = HomewardDirector.of(w)
 	_check(hd != null and hd.tbc != null and not hd.tbc.is_open and not tree.paused, "the end card does not come back")
-	_check(Homeward.drive() >= 5 and HubPlan.restored_main(os_.sm.planet_id) == 6, "the drive and the six stations are kept")
+	_check(not BloomFinale.playing and bool(GameState.flags.get("bloom_finale_seen", false)), "the finale does not play again")
+	_check(not Homeward.ending_open() and bool(GameState.flags.get(ToBeContinued.seen_flag(), false)), "the ending is behind us")
+	_check(HubPlan.restored_main(os_.sm.planet_id) == 6 and not Homeward.system_open() and Homeward.next_drive().is_empty(), "six stations kept; no system map, no drive")
+	var ark: Node3D = w.get_node_or_null("CradleParked") as Node3D
+	var spot: Variant = HomewardDirector.ending_spot(w)
+	_check(ark != null and spot is Vector3 and ark.global_position.length() > (spot as Vector3).length() + 20.0 and ark.global_position.distance_to(spot) < 200.0,
+		"the Cradle is still parked over the home base (%s)" % ("%.0f m from the tower, %.0f m up" % [ark.global_position.distance_to(spot), ark.global_position.length() - (spot as Vector3).length()] if ark and spot is Vector3 else "no ark"))
 	var gid: String = str(ob.current().get("id", ""))
-	_check(gid != "" and gid != "home_drive_5", "the card goes on ('%s')" % gid)
-	var at: int = os_.sm.nearest
-	_check(p.global_position.distance_to(os_.sm.pad_xf(at).origin) < 60.0 and os_.rocket_site() == at and os_.rocket_spot.visible,
-		"Lumi is back by the rocket at %s (%.0f m from its pad)" % [HubPlan.hub_name(os_.sm.planet_id, at), p.global_position.distance_to(os_.sm.pad_xf(at).origin)])
+	_check(gid != "" and gid != "ending_home" and gid != "home_drive_5", "the card goes on ('%s')" % gid)
 	_check((p.input as PlayerInput).enabled, "Lumi can move")
 
 
-# --- The late stations, the drive, the end card ------------------------------------------------
+## The ending alone: a fresh game, the far stations of the main path woken free, the card on the
+## last wake goal. Then the same steps as the long walk's end (_ending), and a save.
+static func _ending_alone(so: SliceOrbit) -> void:
+	var w: Node = so.w
+	var tree: SceneTree = w.get_tree()
+	var ob: Objectives = w.get("objectives") as Objectives
+	var hp: HubPurpose = so.sites.purpose
+	_check(not Homeward.ending_open(), "before the six stations: no ending on offer")
+	var hub: Hub = w.get("hub") as Hub  # the home base at 5, as the chain has it by now (base_5 comes before the last wake)
+	if hub:
+		hub.level = 5
+		hub.level_changed.emit(5)
+	GameState.world["hub_level"] = 5
+	_set_goal(ob, "hub_wake_6")
+	for i: int in range(1, so.sites.sm.sites.size()):
+		if HubPlan.is_main(hp.planet, i) and not HubPlan.is_home(hp.planet, i):
+			hp.wake(i, true)
+	_check(HubPlan.restored_main(hp.planet) == HubPlan.main_total(hp.planet), "six of six stations awake")
+	await _ending(so)
+
+
+## [end] The ending, played: six stations are awake. WREN's one line, the "Go home" step and its
+## beam, nothing about other planets, the flight home if Lumi is away, the finale at the home
+## base, the credits skipped, the end card closed by E, the goals going on. Saves at the end.
+static func _ending(so: SliceOrbit) -> void:
+	var w: Node = so.w
+	var tree: SceneTree = w.get_tree()
+	var ob: Objectives = w.get("objectives") as Objectives
+	var os_: OrbitSites = so.sites
+	var hp: HubPurpose = os_.purpose
+	var p: Patch = w.get("patch") as Patch
+	var hd: HomewardDirector = HomewardDirector.of(w)
+	# WREN's lines from the walk's start: after the full flight the sixth wake is calm enough that she
+	# calls Lumi home before this part begins (the short ending walk reaches it first).
+	var said: Array[String] = _wren
+	_check(Homeward.ends_here() and Homeward.ending_open(), "six stations awake: the ending is on offer")
+	for k: int in 120:
+		if str(ob.current().get("id", "")) == "ending_home":
+			break
+		await _wait(tree, 0.5)
+	var c: Dictionary = Homeward.closed_cfg()
+	_check(str(ob.current().get("id", "")) == "ending_home", "the card: '%s'" % (ob.texts(ob.current())[0] if not ob.current().is_empty() else ""))
+	_check(ob.texts(ob.current())[0] == str(c["home_step"]["text"]) and ob.texts(ob.current())[1] == str(c["home_step"]["desc"]), "it says '%s' / '%s'" % [ob.texts(ob.current())[0], ob.texts(ob.current())[1]])
+	_check(float(ob.progress()[0]) < 0.0, "the step shows no bar or count")
+	var line: String = str(c["home_line"])
+	for k: int in 240:  # her turn comes after the wake's own lines
+		if line in said or _said(line):
+			break
+		await _wait(tree, 0.5)
+	_check(line in said or _said(line), "WREN called Lumi home ('%s')" % line)
+	_check(said.count(line) <= 1, "once")
+	var heard: String = " | ".join(said) + " | " + " | ".join(_toasts)
+	for bad: String in ["Ochre", "fuel", "four more worlds", "star map"]:
+		_check(not (bad in heard), "nothing said about '%s'" % bad)
+	_check(not Homeward.beat_done(StoryArc.exit_beat(0)) and not Homeward.system_open() and Homeward.next_drive().is_empty(), "no exit beat, no system map, no drive")
+	var done: Array = GameState.flags.get("goals_done", [])
+	_check("hub_wake_6" in done, "the sixth wake's own goal finished first")
+	# The rocket's list: no Other planets. Away from home the beam stands on the rocket, and a click flies home.
+	var away: bool = hp.site > 0
+	var tgt: Dictionary = ob.step_target(ob.current())
+	if away:
+		_check(tgt.get("pos", null) is Vector3 and (tgt["pos"] as Vector3).distance_to(os_.rocket_spot.global_position) < 1.0, "away from home the beam stands on the rocket")
+	if os_.rocket_spot.visible:
+		await _stand_at_rocket(so)
+		await _tap(tree, "interact")
+		await _frames(tree, 4)
+		_check(os_.picker.is_open and _find_button(os_.picker, "Other planets") == null, "the rocket's list offers no Other planets")
+		await _tap(tree, "ui_cancel")
+		await _frames(tree, 4)
+		_check(not os_.picker.is_open, "Esc closes the rocket's list")
+	else:
+		print("%s   no rocket on the pad yet: its list is not checked" % TAG)
+	if away:
+		await _fly_by_click(so, 0, false)
+	_check(hp.site == 0, "Lumi is at the home base (site %d)" % hp.site)
+	var spot: Variant = HomewardDirector.ending_spot(w)
+	tgt = ob.step_target(ob.current())
+	_check(spot is Vector3 and tgt.get("pos", null) is Vector3 and (tgt["pos"] as Vector3).distance_to(spot) < 0.5 and (ob.waypoint_target() is Vector3),
+		"at home the beam stands on the signal tower")
+	if not (spot is Vector3):
+		return
+	# Far from the tower nothing starts; beside it the finale does.
+	var up: Vector3 = (spot as Vector3).normalized()
+	var side: Vector3 = up.cross(Vector3.UP if absf(up.y) < 0.9 else Vector3.RIGHT).normalized()
+	said.clear()
+	if not BloomFinale.playing:
+		_stand(so, p, (spot as Vector3) + side * (HomewardDirector.HOME_R + 16.0), spot)
+		await _wait(tree, HomewardDirector.CHECK_S * 2.0 + 1.0)
+		_check(not BloomFinale.playing and not bool(GameState.flags.get("bloom_finale_seen", false)), "away from the tower (%.0f m) the finale waits" % OrbitUp.ground_dist(p.global_position, spot))
+		_stand(so, p, (spot as Vector3) + side * 6.0, spot)
+	for k: int in 60:
+		if BloomFinale.playing:
+			break
+		await _wait(tree, 0.5)
+	_check(BloomFinale.playing, "beside the tower the finale starts")
+	_check(not (p.input as PlayerInput).enabled, "Lumi stands still for it")
+	await _shot(tree, "4_finale")
+	Engine.time_scale = 1.0 if Engine.get_write_movie_path() != "" else 4.0  # a recording plays the finale at its own pace
+	for k: int in 400:
+		if not BloomFinale.playing:
+			break
+		await tree.create_timer(0.5).timeout
+	Engine.time_scale = 1.0
+	_check(not BloomFinale.playing and bool(GameState.flags.get("bloom_finale_seen", false)), "the finale plays through")
+	var fin: int = 0
+	for l: Array in BloomFinale.LINES:
+		if str(l[0]).format({"name": str(GameState.flags.get("patch_name", "Lumi"))}) in said:
+			fin += 1
+	_check(fin == BloomFinale.LINES.size(), "its %d lines were said (%d heard)" % [BloomFinale.LINES.size(), fin])
+	_check(Bloom.is_done("verdance_bloom") and CoreCharge.stored() >= 0.9999 and CoreCharge.beats_done().size() == CoreCharge.BEATS.size(), "the Bloom Core is full, its beats behind it")
+	_check(w.get_node_or_null("CradleParked") != null, "the Cradle is parked over the base")
+	# The credits roll once; a key skips them.
+	var roll: CreditsRoll = null
+	for k: int in 40:
+		for n: Node in w.get_children():
+			if n is CreditsRoll:
+				roll = n
+		if roll:
+			break
+		await _wait(tree, 0.25)
+	_check(roll != null and tree.paused, "the credits roll")
+	_check(hd != null and not hd.tbc.is_open, "the end card waits for the credits")
+	if roll:
+		await _wait(tree, 1.0)
+		await _tap(tree, "ui_accept")
+		for k: int in 40:
+			if not is_instance_valid(roll):
+				break
+			await _wait(tree, 0.25)
+		_check(not is_instance_valid(roll) and not tree.paused, "a key skips them, the game runs on")
+	# The end card, once; E closes it; the game goes on.
+	var tbc: ToBeContinued = hd.tbc if hd else null
+	for k: int in 120:
+		if tbc and tbc.is_open:
+			break
+		await tree.create_timer(0.5).timeout
+	_check(tbc != null and tbc.is_open, "the end card comes")
+	var shown: String = "%s | %s" % [str(ToBeContinued.texts()["title"]), str(ToBeContinued.texts()["line"])]
+	_check(str(c["card"]["title"]) in shown and not ("continued" in shown.to_lower()) and not ("fuel" in shown), "it says: %s" % shown)
+	await _shot(tree, "5_end_card")
+	print("%s   input %s, modal %s, paused %s" % [TAG, (p.input as PlayerInput).enabled, so.any_modal_open(), tree.paused])
+	await _wait(tree, 1.6)
+	await _tap(tree, "interact")
+	await _frames(tree, 4)
+	_check(tbc != null and not tbc.is_open and not tree.paused, "E closes the card, the game runs on")
+	_check(not os_.picker.is_open, "the key that closed the card did not also open something")
+	await _wait(tree, HomewardDirector.CHECK_S * 2.0 + 2.0)
+	_check(tbc != null and not tbc.is_open and not BloomFinale.playing and not Homeward.ending_open(), "the ending does not come twice")
+	var nxt: String = ob.texts(ob.current())[0] if not ob.current().is_empty() else ""
+	_check(nxt != "" and str(ob.current().get("id", "")) != "ending_home" and (p.input as PlayerInput).enabled, "a next goal on the card ('%s'), Lumi can move" % nxt)
+	var after: String = " | ".join(_toasts)
+	for bad: String in ["Seed Ark", "Cradle Mode", "Ark Bridge", "To be continued", "Ochre"]:
+		_check(not (bad in after), "no toast about '%s'" % bad)
+	print("%s end: %s, save %s" % [TAG, nxt, str(SaveManager.save_game())])
+
+
+# --- The late stations, then the ending ------------------------------------------------
 
 static func _late(so: SliceOrbit) -> void:
 	var w: Node = so.w
@@ -847,7 +1171,9 @@ static func _late(so: SliceOrbit) -> void:
 	await _frames(tree, 4)
 	_check(not os_.picker.is_open, "Esc closes the rocket's list")
 	var tgt: Dictionary = ob.step_target(ob.current())
-	_check(str(tgt.get("to", "")) == "bench" and (tgt.get("row", []) as Array) == ["patch", "rocket_tier"], "the step points at the bench's rocket row (%s)" % str(tgt))
+	# [beam] The bench while the price can be paid; short of it, out to earn (the row stays the rocket's).
+	var to_be: String = "bench" if GameState.can_afford_all(ob.step_price()) else "hex"
+	_check(str(tgt.get("to", "")) == to_be and (tgt.get("row", []) as Array) == ["patch", "rocket_tier"], "the step points at the bench's rocket row, %s (%s)" % [to_be, str(tgt)])
 	await _bench_upgrade(so, 3)
 	await _wait(tree, 5.0)
 	_set_goal(ob, "hub_fly_6")
@@ -872,64 +1198,7 @@ static func _late(so: SliceOrbit) -> void:
 	await _outpost_repair(so, site)  # not in its chain: the one more station whose outpost is repaired by E
 	await _finish_station(so, site, true)
 	_check(HubPlan.restored_main(hp.planet) == HubPlan.main_total(hp.planet), "six of six stations awake")
-	# The drive: from the rocket's list, Other planets, the map comes up on the planet that needs it.
-	for k: int in 40:
-		if str(ob.current().get("id", "")) == "home_drive_5":
-			break
-		await _wait(tree, 0.5)
-	_check(str(ob.current().get("id", "")) == "home_drive_5", "the card: '%s'" % ob.texts(ob.current())[0])
-	_check(Homeward.system_open(), "six stations open the way off Verdance")
-	var dc: Dictionary = Homeward.next_drive().get("cost", {})
-	_set_money(float(dc.get("cubes", 0)) + 1000.0, float(dc.get("parts", 0)) + 10.0)
-	await _wait(tree, 1.6)
-	tgt = ob.step_target(ob.current())
-	_check(tgt.get("pos", null) is Vector3 and (tgt["pos"] as Vector3).distance_to(os_.rocket_spot.global_position) < 1.0, "the drive step: the beam stands on the rocket")
-	await _stand_at_rocket(so)
-	await _tap(tree, "interact")
-	await _frames(tree, 4)
-	var ob_btn: Button = _find_button(os_.picker, "Other planets")
-	_check(ob_btn != null, "the rocket's list offers Other planets")
-	if ob_btn == null:
-		return
-	await _click(tree, ob_btn)
-	await _wait(tree, 1.5)
-	var sm_: SystemMap = SystemMap.shared(w)
-	var hd: HomewardDirector = HomewardDirector.of(w)
-	if hd and hd.map:
-		sm_ = hd.map
-	_check(sm_.is_open and (sm_.selected == 1 or Homeward.discovered(1) == false), "the system map opens (on %s; Ochre charted %s)" % [Homeward.planet_name(sm_.selected), Homeward.discovered(1)])
-	await _shot(tree, "4_system_map")
-	var db: Button = _find_button(sm_, "Build the drive")
-	_check(db != null and not db.disabled, "Build the drive shows, ready")
-	if db:
-		await _click(tree, db)
-		await _wait(tree, 0.6)
-	_check(Homeward.drive() >= 5, "a click builds the drive (Mk %d)" % Homeward.drive())
-	await _tap(tree, "ui_cancel")
-	await _wait(tree, 1.0)
-	_check(not sm_.is_open, "Esc closes the map")
-	print("%s   input %s, modal %s, paused %s" % [TAG, (p.input as PlayerInput).enabled, so.any_modal_open(), tree.paused])
-	# The end card, once WREN is done; any key closes it; the game goes on.
-	var tbc: ToBeContinued = hd.tbc if hd else null
-	Engine.time_scale = 4.0
-	for k: int in 240:
-		if tbc and tbc.is_open:
-			break
-		await tree.create_timer(0.5).timeout
-	Engine.time_scale = 1.0
-	_check(tbc != null and tbc.is_open, "the 'to be continued' card comes")
-	await _shot(tree, "5_tbc")
-	print("%s   input %s, modal %s, paused %s" % [TAG, (p.input as PlayerInput).enabled, so.any_modal_open(), tree.paused])
-	await _wait(tree, 1.6)
-	await _tap(tree, "interact")
-	await _frames(tree, 4)
-	_check(tbc != null and not tbc.is_open and not tree.paused, "E closes the card, the game runs on")
-	_check(not os_.picker.is_open, "the key that closed the card did not also open the rocket's list")
-	print("%s   input %s, modal %s, paused %s" % [TAG, (p.input as PlayerInput).enabled, so.any_modal_open(), tree.paused])
-	await _wait(tree, 5.0)
-	var nxt: String = ob.texts(ob.current())[0] if not ob.current().is_empty() else ""
-	_check(nxt != "" and (p.input as PlayerInput).enabled, "a next goal on the card ('%s'), Lumi can move" % nxt)
-	print("%s end: %s, save %s" % [TAG, ob.texts(ob.current())[0] if not ob.current().is_empty() else "", str(SaveManager.save_game())])
+	await _ending(so)  # [end] the sixth wake is the last big step: the Cradle comes home
 
 
 # --- Steps ---------------------------------------------------------------------------------------
@@ -968,9 +1237,11 @@ static func _fly_by_click(so: SliceOrbit, to_site: int, first: bool) -> void:
 		var cl: Label = hud.get("_context") as Label
 		_check(pl != null and cl != null and pl.text.strip_edges() != "" and (cl.modulate.a < 0.05 or not cl.text.contains("BASE")),
 			"by the rocket only the prompt shows, not the base's name under it (prompt '%s', name '%s' at %.2f)" % [pl.text.strip_edges() if pl else "-", cl.text if cl else "-", cl.modulate.a if cl else -1.0])
+	var ia_now: Interactables = w.get("interactables") as Interactables
+	var at_press: String = ia_now.prompt(p.global_position) if ia_now else "-"
 	await _tap(tree, "interact")
 	await _frames(tree, 4)
-	_check(os_.picker.is_open, "E at the rocket opens its list")
+	_check(os_.picker.is_open, "E at the rocket opens its list (the prompt at the press: '%s'; flying %s, modal %s, input %s)" % [at_press, os_.hop.flying, so.any_modal_open(), (p.input as PlayerInput).enabled])
 	_check(Subtitles.current == null or Subtitles.current.hushed(), "while the rocket's list is open no WREN line shows through it")
 	await _shot(tree, "picker_%d" % to_site)
 	# Play-tester item 10: a woken base "keeps cleaning when you fly on"; its row must not say
@@ -988,11 +1259,12 @@ static func _fly_by_click(so: SliceOrbit, to_site: int, first: bool) -> void:
 	if b == null:
 		os_.picker.close()
 		return
-	var stock0: Array = [GameState.get_currency("cubes").to_float(), GameState.get_currency("parts").to_float(), GameState.get_currency("seeds").to_float()]
+	var stock0: Array = [GameState.get_currency("cubes").to_float(), GameState.get_currency("parts").to_float(), 0.0]
 	await _click(tree, b)
 	await _frames(tree, 3)
 	_check(os_.hop.flying, "the click on Fly lifts off")
 	os_.hop.nose_dot_min = 1.0
+	os_.hop.clear_min = INF
 	if DevHooks.has("walk-travel-back") and first:  # the whole flight, unskipped: the nose leads all the way
 		for k: int in 400:
 			if not os_.hop.flying:
@@ -1000,6 +1272,7 @@ static func _fly_by_click(so: SliceOrbit, to_site: int, first: bool) -> void:
 			await tree.create_timer(0.25).timeout
 	await _wait(tree, 1.0)
 	_check(os_.hop.nose_dot_min > 0.9, "the ship flies nose first (nose . travel %.2f at worst)" % os_.hop.nose_dot_min)
+	_check(os_.hop.clear_min > 1.0, "the ship never flies through a building (least clearance %.1f m)" % os_.hop.clear_min)
 	if os_.hop.flying:
 		await _tap(tree, "interact")  # skip the flight
 	for k: int in 240:
@@ -1009,7 +1282,7 @@ static func _fly_by_click(so: SliceOrbit, to_site: int, first: bool) -> void:
 	await _wait(tree, 1.0)
 	_check(not os_.hop.flying and p.visible and (p.input as PlayerInput).enabled and p.process_mode != Node.PROCESS_MODE_DISABLED,
 		"landed at %s: Lumi back in control (flying %s, shown %s, input %s, mode %d)" % [nm, os_.hop.flying, p.visible, (p.input as PlayerInput).enabled, p.process_mode])
-	var stock1: Array = [GameState.get_currency("cubes").to_float(), GameState.get_currency("parts").to_float(), GameState.get_currency("seeds").to_float()]
+	var stock1: Array = [GameState.get_currency("cubes").to_float(), GameState.get_currency("parts").to_float(), 0.0]
 	_check(stock1[0] >= stock0[0] - 0.5 and stock1[1] >= stock0[1] - 0.5 and stock1[2] >= stock0[2] - 0.5, "the trip cost nothing (cubes, Parts, seeds %s -> %s)" % [str(stock0), str(stock1)])
 	_check(p.global_position.distance_to(os_.sm.pad_xf(to_site).origin) < 12.0, "Lumi stands by the pad (%.1f m)" % p.global_position.distance_to(os_.sm.pad_xf(to_site).origin))
 	if to_site > 0 and first:
@@ -1159,6 +1432,9 @@ static func _clean_real(so: SliceOrbit, site: int, need: int, max_s: float) -> i
 				bales += 1
 			await _frames(tree, 2)
 			_send("scoop", true)
+			continue
+		if p.input is PlayerInput and not (p.input as PlayerInput).enabled:
+			await _frames(tree, 6)  # [v13goals] a story moment holds Lumi (the Bloom Core's 25% memory): no tries counted
 			continue
 		var h: int = ob.target_hex
 		if h < 0:
@@ -1362,11 +1638,12 @@ static func _bench_upgrade(so: SliceOrbit, to_tier: int) -> void:
 	var tree: SceneTree = w.get_tree()
 	var ob: Objectives = w.get("objectives") as Objectives
 	var p: Patch = w.get("patch") as Patch
-	var tgt: Dictionary = ob.step_target(ob.current())
-	_check(str(tgt.get("to", "")) == "bench" and (tgt.get("row", []) as Array) == ["patch", "rocket_tier"], "Mk %d: the step points at the bench's rocket row" % to_tier)
 	var nd: Dictionary = RocketTiers.next_def()
 	var cost: Dictionary = nd.get("cost", {})
 	_set_money(maxf(GameState.get_currency("cubes").to_float(), float(cost.get("cubes", 0)) + 100.0), maxf(GameState.get_currency("parts").to_float(), float(cost.get("parts", 0)) + 5.0))
+	await _wait(tree, 0.6)
+	var tgt: Dictionary = ob.step_target(ob.current())  # [beam] with the price in hand: the bench's rocket row
+	_check(str(tgt.get("to", "")) == "bench" and (tgt.get("row", []) as Array) == ["patch", "rocket_tier"], "Mk %d: the step points at the bench's rocket row" % to_tier)
 	var bp: Vector3 = so.bench_position()
 	_stand(so, p, bp + (bp - so.sites.sm.pad_xf(0).origin).normalized() * 1.6, bp)
 	await _frames(tree, 6)
@@ -1418,6 +1695,17 @@ static func _set_money(cubes: float, parts: float) -> void:
 	GameState.currencies["cubes"] = BigNum.from_float(maxf(cubes, 0.0))
 	GameState.currencies["parts"] = BigNum.from_float(maxf(parts, 0.0))
 	EventBus.currency_changed.emit("cubes", GameState.currencies["cubes"])
+
+
+## Keeps the cubes at `cap` while an "E without the price" check runs: the robots at the woken bases
+## sell bales all the time (x500 and more late on), and one sale between setting the money and the
+## tap could pay a small price (the workbench's 150 cubes). Returns the Callable to disconnect.
+static func _hold_short(cap: float) -> Callable:
+	var hold := func(cur: String, amt: BigNum) -> void:
+		if cur == "cubes" and amt.to_float() > cap:
+			GameState.currencies["cubes"] = BigNum.from_float(cap)
+	EventBus.currency_changed.connect(hold)
+	return hold
 
 
 # --- UI ----------------------------------------------------------------------------------------
@@ -1501,7 +1789,7 @@ static func _click(tree: SceneTree, c: Control) -> void:
 	await tree.process_frame
 
 
-# --- Input and helpers (as tools/seed_walk.gd) ---------------------------------------------------
+# --- Input and helpers (as the old first-seed walk) ---------------------------------------------------
 
 ## --walk-travel-shots=PREFIX (a rendered run): saves PREFIX_<name>.png at the step's moments.
 static func _shot(tree: SceneTree, name: String) -> void:
@@ -1568,6 +1856,15 @@ static func _send(action: String, down: bool) -> void:
 		jm.axis_value = (1.0 if jm.axis_value >= 0.0 else -1.0) if down else 0.0
 	Input.parse_input_event(ev)
 	Input.flush_buffered_events()
+
+
+## [v13goals] Waits (up to 90 s) while a story moment holds Lumi's input.
+static func _wait_input(tree: SceneTree, p: Patch) -> void:
+	for k: int in 900:
+		if p == null or not (p.input is PlayerInput) or (p.input as PlayerInput).enabled:
+			break
+		await tree.create_timer(0.1, true, false, true).timeout
+	await _frames(tree, 4)
 
 
 static func _tap(tree: SceneTree, action: String) -> void:

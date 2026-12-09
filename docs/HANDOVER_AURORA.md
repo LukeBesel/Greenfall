@@ -188,3 +188,55 @@ The sheet's back views draw a smaller head (0.68 against 0.75 of the body height
 - Paint: warmer cream; `hero_paint.gdshader` gained `rust_bright`, `rust_chips`, `rust_stain` (rust-orange chips and soft stains from seams), fewer dark specks.
 - Eyes: `ring_inner` 0.7 (set by PatchModel; the shader default stays 0.56 for the rocket's face), radius 0.55, a soft glow on both sides of the stroke, a smaller dot.
 - `ACC_FIT` re-fitted for the five other designs (cat ears and Pixel's fins narrower, hearts on the new ear hubs, toolbox on the slimmer hip).
+
+## Track A1, stage 1 (8 Dec): what the play camera sees
+Branch `art/lumi`. Boards: `docs/art/lumi_a1_stage1.jpg` (the first render of everything against the last, per row, the
+concept on top), `docs/art/lumi_a1_locker.jpg` (the same after rows plus every Locker choice), `docs/art/lumi_a1_motion.jpg`
+(hop and start / stop as 30 fps contact sheets), `docs/art/workers_a1_stage1.jpg`. Software GL, Low, 960x540: no evidence about a real GPU.
+
+### Tools (all under `tools/hero/`)
+```
+tools/hero/stage_render.sh OUT [studio designs play workers film title]   # everything about Lumi, one render at a time, ~30 min
+tools/hero/stage_board.py OUT.jpg BEFORE_DIR [AFTER_DIR] [--locker]       # the board
+res://tools/hero/lineup.tscn -- --out=DIR/line [--groups=designs,head,held,more,look,eyes] [--play]   # six designs + every Locker choice, one run
+godot --fixed-fps 30 ... res://tools/hero/anim.tscn -- --clip=hop|startstop|turn|scoop|carry|react|idle --out=DIR/x [--cam=play]
+tools/hero/anim_sheet.py DIR/x OUT.jpg --every=1 --from=16 --to=46        # contact sheet of a burst
+PATCH_MODEL=/tmp/pm.gd tools/hero/quick_views.py OUT GLB                  # try ARM_REST / scales before saving them
+```
+`anim.tscn` drives the model with the calls `player/patch.gd` makes (real speeds, accelerations and the hop's arc from
+`data/patch.json`): it shows the model's half of the motion. Dust, camera and sound are Patch's (track G9): see those in a globe run.
+
+### What the first render showed, and what changed
+| Seen | Change |
+|---|---|
+| A near-white glazed egg in every light, white at night too | `hero_paint`: paint tone drifts in broad patches (`stain`), dirt on undersides, under seams and spreading from recesses (a low mip of the cavity mask), lone chips on open panels are rare, recesses stay dark in direct light. His own key and fill lights cut to about a third; lacquer 0.75 -> 0.3 |
+| Thread-thin cream arms held out | Forearm = dark core under a thick cream shell, bigger joints, cuffs and palms; `ARM_REST` hangs them at his sides; `ARM_SCALE` 0.9, `CLAW_SCALE` 1.2 |
+| A T-shaped aerial | A tapered teal blade leaning back with a longer amber paddle (the sheet's side view), on a sprung hinge |
+| Seams that vanish at play distance | 13 mm wide, 15 mm deep on head and torso; a dark lower hull under the cream plates; bigger dark shoulder sockets |
+| Hover unit read as a glowing spring | One rim light and the lit lower disc |
+| Back of the helmet: a pale blob (art review A1.1) | A raised service-orange belt panel under the vent (`back_band`, material `accent`: the Locker recolours it) and `LM-1` stencilled on the back plate (`_make_stencil`) |
+| Hard cyan dot at his feet by day, nothing at night (A1.3, A1.4) | A soft dark disc and a wide additive pool in his glow colour, put on the real floor by one ray down per frame (`_update_ground`); the hover lamp is wide and soft |
+| Slid along upright; a hop had no pose | Run tilt 8 degrees, arms trail further, the fin whips; in a hop he noses up, arms pressed down on the rise and floating up and out on the fall (`_vy`, `_air_arm`); the landing squashes deeper, dips the head after the body, drops the arms |
+| Locker "held: holo" changed nothing | The screen is up whenever the claw is free (`tests/test_hero_model.gd` `test_held_holo_shows_on_lumi`) |
+| Workers: lime and mint lamps on the newer tiers; ground glow never seen on the globe | All four tiers amber (art direction 4); the glow is found by a ray a few times a second and is wider than the chassis |
+
+### Still short of the concept and of real hardware (honest list, worst first)
+1. **Head form.** The model follows the turnaround's small figures (head 0.72 wide, 0.65 tall). The concept's big panels show a
+   wider, flatter helmet with a brow that overhangs the visor and flatter cheeks. From the front and in the film he still reads
+   as a ball. Changing it moves the visor, ears, every head add-on (`ACC_FIT`) and the face shader's measures: a stage of its own.
+2. **Eyes.** The portrait's eyes are thick crescents with a large dark pupil and one hard highlight; ours are thin rings with a
+   notch. The face shader was left alone (owner fixes in it); needs the owner's word on ring against crescent.
+3. **Light strips look like tape.** Emission near 1 with no bloom at the Low preset: the cyan lines and orange latches are flat
+   colour. On a GPU with glow they may be right; here they cannot be judged. Bible: at most three lit things per machine;
+   Lumi has eyes, ear rings, chest strip and lines, hatch frame, hover ring, cheek lamps, vent lights: too many.
+4. **Hands.** Bigger now, still rounded blocks; the concept's fingers are crisp chamfered plates over visible pins.
+5. **Torso.** Reads as a cream box with a dark skirt; the concept's is dark machinery carrying separate cream plates, with
+   daylight between plate and body. The chest icon is coarse.
+6. **Wear is still procedural noise.** Better placed, but no authored story: no scrape line where the arms rub the torso, no
+   boot marks on the hatch, no drips under the vent. Baked, painted masks per part would do it.
+7. **Night.** With his own lights cut he sits in the scene's light; the cyan pool and eyes carry him. On the darkest streets
+   (the light track's crushed dusk) he may be too dark: check again when A4's night lands.
+8. **The other five designs' add-ons** (cat ears, sprout, wings, toolbox) are still the old meshes, re-fitted; clean next to the new shell.
+9. **Film** (`tend`, `seal`, `voice`): the close-ups show the shell at 10x the play size; `seal` shows him for one frame before
+   the pod door. Framing belongs to G8.
+10. **Workers:** only Mk I seen at work in the globe; Mk II-IV and the far mesh only in the studio line-up.

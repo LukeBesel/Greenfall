@@ -112,7 +112,7 @@ func _attach_world_look() -> void:
 
 ## Opens the Ark Bridge (pause menu, autoplay). False while it is still locked.
 func open_bridge() -> bool:
-	if not (CradleMode.unlocked() or Homeward.answered()):  # [home] Heirloom picks open with the Cradle's answer
+	if not (CradleMode.unlocked() or Homeward.answered()) or Homeward.ends_here():  # [home] Heirloom picks open with the Cradle's answer; [end] not in a one-planet game
 		EventBus.toast.emit(tr("The Ark Bridge opens once the Cradle has come home."), "info")
 		return false
 	if world.patch.input is PlayerInput:
@@ -146,7 +146,8 @@ func _process(delta: float) -> void:
 		return
 	_t = 0.0
 	# The finale has played: Cradle Mode opens (once per profile, a story beat).
-	if GameState.flags.get("bloom_finale_seen", false) and not GameState.flags.get("late_bridge_hint", false):
+	# [end] Not where the game ends: Cradle Mode is about other worlds (the Ark Bridge stays shut there).
+	if GameState.flags.get("bloom_finale_seen", false) and not GameState.flags.get("late_bridge_hint", false) and not Homeward.ends_here():
 		GameState.flags["late_bridge_hint"] = true
 		CradleMode.bank()
 		get_tree().create_timer(8.0, false).timeout.connect(func() -> void:

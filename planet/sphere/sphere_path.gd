@@ -43,41 +43,73 @@ static func astar(grid: GeoSphere, from: int, to: int, passable: Callable = Call
 
 
 ## [orbC] The same A* on a SphereGrid (the walkable globe's grid: neighbours in fixed strides of
-## SphereGrid.MAX_N). `max_m` (optional) gives up on cells farther than that from both ends, so a
-## blocked goal fails fast instead of flooding the planet.
+## SphereGrid.MAX_N). `max_expand` caps the cells expanded (a goal far round a lake fails there).
+## [perf] Book-keeping in packed arrays kept between calls and stamped per search (it used three
+## Dictionaries: a capped 6000-cell search took 30-50 ms headless, and late game Haul Bugs ran two
+## back to back for bales across a lake). Same expansions in the same order, same paths. Main
+## thread only (the scratch arrays are shared).
+static var _gen: int = 0
+static var _seen := PackedInt32Array()    # == _gen: _g and _came hold this search's values
+static var _closed := PackedInt32Array()  # == _gen: expanded in this search
+static var _g := PackedFloat64Array()
+static var _came := PackedInt32Array()
+
+
 static func astar_grid(grid: SphereGrid, from: int, to: int, passable: Callable = Callable(), max_expand: int = 20000) -> PackedInt32Array:
 	if from == to:
 		return PackedInt32Array([to])
+	var n: int = grid.cell_count()
+	if _seen.size() < n or _gen >= 0x7ffffff0:
+		_seen = PackedInt32Array()
+		_seen.resize(n)
+		_closed = PackedInt32Array()
+		_closed.resize(n)
+		_g = PackedFloat64Array()
+		_g.resize(n)
+		_came = PackedInt32Array()
+		_came.resize(n)
+		_gen = 0
+	_gen += 1
+	var gen: int = _gen
+	var check: bool = passable.is_valid()
 	var goal: Vector3 = grid.centers[to]
-	var g := {from: 0.0}
-	var came := {}
-	var closed := {}
+	_seen[from] = gen
+	_g[from] = 0.0
+	_came[from] = -1
 	var heap_f := PackedFloat32Array([grid.centers[from].angle_to(goal)])
 	var heap_c := PackedInt32Array([from])
 	var expanded: int = 0
 	while not heap_c.is_empty():
 		var cur: int = _pop(heap_f, heap_c)
 		if cur == to:
-			return _rebuild(came, to)
-		if closed.has(cur):
+			var out := PackedInt32Array([to])
+			var c: int = to
+			while c != from:
+				c = _came[c]
+				out.append(c)
+			out.reverse()
+			return out
+		if _closed[cur] == gen:
 			continue
-		closed[cur] = true
+		_closed[cur] = gen
 		expanded += 1
 		if expanded > max_expand:
 			break
-		var gc: float = g[cur]
+		var gc: float = _g[cur]
 		var cdir: Vector3 = grid.centers[cur]
+		var base: int = cur * SphereGrid.MAX_N
 		for k: int in grid.nbr_count[cur]:
-			var nb: int = grid.nbr[cur * SphereGrid.MAX_N + k]
-			if closed.has(nb):
+			var nb: int = grid.nbr[base + k]
+			if _closed[nb] == gen:
 				continue
-			if passable.is_valid() and nb != to and not passable.call(nb):
+			if check and nb != to and not passable.call(nb):
 				continue
 			var ng: float = gc + cdir.angle_to(grid.centers[nb])
-			if g.has(nb) and ng >= g[nb]:
+			if _seen[nb] == gen and ng >= _g[nb]:
 				continue
-			g[nb] = ng
-			came[nb] = cur
+			_seen[nb] = gen
+			_g[nb] = ng
+			_came[nb] = cur
 			_push(heap_f, heap_c, ng + grid.centers[nb].angle_to(goal), nb)
 	return PackedInt32Array()
 

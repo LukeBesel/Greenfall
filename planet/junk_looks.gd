@@ -4,7 +4,8 @@ extends RefCounted
 ## changes what a piece is: its model id, type, volume, place, seat and pose stay SphereField's. A
 ## "look" is only the mesh and material the view draws for it:
 ## - a junk model can show as a piece of the junk kit (art/models/junk/junk_kit.glb, built by
-##   build_junk.py: CRT monitor, open PC case, keyboard, boxes, a crate of parts, ...) for a share
+##   build_junk.py: CRT monitor, open PC case, keyboard, boxes, a crate of parts, ...; and
+##   junk_kit_b.glb, the colony's own hardware: power cell, hull plate, drone, ...) for a share
 ##   of its pieces, fitted into the model's own box so it sits where the model sat;
 ## - every piece, scan or kit, is drawn with art/shaders/junk_piece.gdshader: aged colour, dirt
 ##   climbing from the ground, a damp band and contact darkening at its base (junk_far.gdshader
@@ -13,14 +14,17 @@ extends RefCounted
 
 const DATA: String = "res://data/junk_looks.json"
 const MAX_SIZE: float = 0.5  # metres (size as StartArea.junk_props measures it) a small model's look may reach
-const KIT: String = "res://art/models/junk/junk_kit.glb"
-const KIT_TEX: String = "res://art/models/junk/junk_kit_%s.png"
+## The kits (build_junk.py, one atlas each): "junk_kit" is the old world's leavings (monitors, boxes,
+## bottles), "junk_kit_b" the colony's own hardware (power cells, hull plates, a downed drone).
+const KITS: Array[String] = ["junk_kit", "junk_kit_b"]
+const KIT_DIR: String = "res://art/models/junk/"
 const PIECE_SHADER: String = "res://art/shaders/junk_piece.gdshader"
 const FAR_SHADER: String = "res://art/shaders/junk_far.gdshader"
 
 static var _data: Dictionary = {}
 static var _loaded: bool = false
 static var _kit: Dictionary = {}       # "<name>_lod0" -> Mesh (as exported)
+static var _kit_of: Dictionary = {}    # piece name -> the kit it comes from
 static var _fit: Dictionary = {}       # "look id|lod" -> Mesh fitted into its host's box
 static var _fit_box: Dictionary = {}   # look id -> AABB of the fitted lod0
 static var _mats: Dictionary = {}      # key -> ShaderMaterial
@@ -90,11 +94,15 @@ static func all_looks() -> PackedStringArray:
 
 static func kit_mesh(name: String, lod: int) -> Mesh:
 	if _kit.is_empty():
-		var ps: PackedScene = load(KIT) if ResourceLoader.exists(KIT) else null
-		if ps:
+		for kit: String in KITS:
+			var path: String = KIT_DIR + kit + ".glb"
+			var ps: PackedScene = load(path) if ResourceLoader.exists(path) else null
+			if ps == null:
+				continue
 			var root: Node = ps.instantiate()
 			for n: Node in root.find_children("*", "MeshInstance3D", true, false):
 				_kit[String(n.name)] = (n as MeshInstance3D).mesh
+				_kit_of[String(n.name).get_slice("_lod", 0)] = kit
 			root.free()
 		_kit["_"] = null
 	return _kit.get("%s_lod%d" % [name, lod])
@@ -104,11 +112,14 @@ static func kit_mesh(name: String, lod: int) -> Mesh:
 static func fetch() -> void:
 	if not enabled():
 		return
-	var keep: Array = [await BuildBudget.fetch(KIT)]
-	for t: String in ["albedo", "orm", "normal"]:
-		keep.append(await BuildBudget.fetch(KIT_TEX % t))
+	var keep: Array = []
+	for kit: String in KITS:
+		keep.append(await BuildBudget.fetch(KIT_DIR + kit + ".glb"))
+		for t: String in ["albedo", "orm", "normal"]:
+			keep.append(await BuildBudget.fetch("%s%s_%s.png" % [KIT_DIR, kit, t]))
 	kit_mesh("", 0)
-	_kit_material("", AABB())
+	for kit: String in KITS:
+		_kit_material("", AABB(), false, kit)
 	keep.clear()
 
 
@@ -161,7 +172,7 @@ static func look_mesh(look: String, lod: int) -> Mesh:
 		arr[Mesh.ARRAY_TANGENT] = tg
 	var out := ArrayMesh.new()
 	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
-	out.surface_set_material(0, _kit_material(look, _fit_box[look], lod == 1))
+	out.surface_set_material(0, _kit_material(look, _fit_box[look], lod == 1, kit_of(str(sp.get("mesh", "")))))
 	_fit[key] = out
 	return out
 
@@ -220,20 +231,31 @@ static func _apply_tone(m: ShaderMaterial, model: String, box: AABB) -> void:
 	m.set_shader_parameter("dirt_h", clampf(minf(box.size.y, box.size.z) * float(g.get("dirt_share", 0.3)), 0.025, float(g.get("dirt_max", 0.14))))
 
 
-static func _kit_material(look: String, box: AABB, far: bool = false) -> ShaderMaterial:
-	var key: String = "kit:%s:%s" % [look, far]
+## The kit a piece comes from ("junk_kit" for a name no kit has).
+static func kit_of(piece: String) -> String:
+	kit_mesh("", 0)
+	return _kit_of.get(piece, KITS[0])
+
+
+## The tone entry of a kit in junk_looks.json: "kit" for the first, "kit_b" for junk_kit_b.
+static func _kit_tone(kit: String) -> String:
+	return "kit" if kit == KITS[0] else kit.trim_prefix("junk_")
+
+
+static func _kit_material(look: String, box: AABB, far: bool = false, kit: String = "junk_kit") -> ShaderMaterial:
+	var key: String = "kit:%s:%s:%s" % [look, far, kit]
 	if _mats.has(key):
 		return _mats[key]
 	var m := ShaderMaterial.new()
 	m.shader = _shader(false)
-	m.set_shader_parameter("albedo_tex", load(KIT_TEX % "albedo"))
-	m.set_shader_parameter("orm_tex", load(KIT_TEX % "orm"))
-	m.set_shader_parameter("normal_tex", load(KIT_TEX % "normal"))
+	m.set_shader_parameter("albedo_tex", load("%s%s_albedo.png" % [KIT_DIR, kit]))
+	m.set_shader_parameter("orm_tex", load("%s%s_orm.png" % [KIT_DIR, kit]))
+	m.set_shader_parameter("normal_tex", load("%s%s_normal.png" % [KIT_DIR, kit]))
 	m.set_shader_parameter("ao_mix", 1.0)
 	if far:
 		m.set_shader_parameter("normal_scale", 0.4)
 	if look != "":
-		_apply_tone(m, "kit", box)
+		_apply_tone(m, _kit_tone(kit), box)
 		var sp: Dictionary = spec(look)
 		if sp.has("val"):
 			m.set_shader_parameter("val", float(sp["val"]))
@@ -338,8 +360,8 @@ static func kit_item(name: String, lod: int) -> Mesh:
 	if src != null:
 		out = ArrayMesh.new()
 		(out as ArrayMesh).add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, src.surface_get_arrays(0))
-		var m: ShaderMaterial = _kit_material("item:" + name, src.get_aabb(), lod == 1)
-		_apply_tone(m, "kit", src.get_aabb())
+		var m: ShaderMaterial = _kit_material("item:" + name, src.get_aabb(), lod == 1, kit_of(name))
+		_apply_tone(m, _kit_tone(kit_of(name)), src.get_aabb())
 		out.surface_set_material(0, m)
 	_fit[key] = out
 	return out

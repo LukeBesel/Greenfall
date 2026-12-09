@@ -31,6 +31,10 @@ uniform vec4 rust_color : source_color = vec4(0.42, 0.22, 0.1, 1.0);
 uniform vec4 rust_bright : source_color = vec4(0.62, 0.3, 0.1, 1.0);
 uniform float rust_chips : hint_range(0.0, 1.0) = 0.55;
 uniform float rust_stain : hint_range(0.0, 1.0) = 0.6;
+// [a1] A used machine, not a glazed toy: the paint's tone drifts in broad patches (sun fade, old
+// repairs), undersides and the faces under a seam hold dirt, and lone chips on open panels are rare
+// (wear sits where things rub: edges, joints, seams). `stain` scales the tone drift and underside dirt.
+uniform float stain : hint_range(0.0, 1.0) = 0.6;
 uniform vec4 rim_color : source_color = vec4(0.62, 0.85, 1.0, 1.0);      // shadow-side rim (cool)
 uniform vec4 rim_warm : source_color = vec4(1.0, 0.72, 0.5, 1.0);        // sun-side rim (peach)
 uniform float rim_strength = 0.07;
@@ -133,7 +137,9 @@ void fragment() {
 	float ao = vcol.r;
 	float edge = vcol.g;
 	float cav = vcol.b;
+	float cav_soft = 0.0;   // [a1] the cavity mask from a low mip: dirt spreading out of seams and recesses
 	if (use_mask > 0.5) {
+		cav_soft = textureLod(mask_tex, UV, 4.5).b;
 		vec3 mk = texture(mask_tex, UV).rgb;
 		ao = mk.r;
 		edge = max(mk.g, edge * 0.5);
@@ -154,10 +160,10 @@ void fragment() {
 	float dc = clamp(dens * 0.75 + cluster * 0.65, 0.0, 1.0);
 	float r1 = 0.1 + 0.26 * dc;
 	vec2 c1 = cell(wp * 48.0 + seed);
-	float on1 = step(c1.y, 0.008 + 0.2 * dc * dc);
+	float on1 = step(c1.y, 0.0015 + 0.2 * dc * dc);
 	float sp1 = (1.0 - smoothstep(0.0, 0.06, c1.x - r1 * mix(0.7, 1.25, n3(wp * 140.0)))) * on1;
 	vec2 c2 = cell(wp * 150.0 + seed * 2.0);
-	float sp2 = (1.0 - smoothstep(0.0, 0.08, c2.x - (0.14 + 0.18 * dc))) * step(c2.y, 0.005 + 0.07 * dc);
+	float sp2 = (1.0 - smoothstep(0.0, 0.08, c2.x - (0.14 + 0.18 * dc))) * step(c2.y, 0.001 + 0.07 * dc);
 	vec2 c3 = cell(wp * 26.0 + seed * 3.0);
 	float fl_r = 0.32 * smoothstep(0.35, 1.0, edge * edge_wear * 1.4 + joint * 0.5);
 	float flake = (1.0 - smoothstep(0.0, 0.04, c3.x - fl_r)) * step(c3.y, 0.5) * step(0.001, fl_r);
@@ -167,7 +173,7 @@ void fragment() {
 	vec3 db = normalize(cross(da, vec3(0.0, 0.0, 1.0) + vec3(0.001)));
 	vec3 sq = vec3(dot(wp, da) * 30.0, dot(wp, db) * 120.0, dot(wp, cross(da, db)) * 120.0);
 	vec2 c5 = cell(sq + seed * 4.0);
-	float smear = (1.0 - smoothstep(0.0, 0.1, c5.x - 0.28)) * step(c5.y, 0.03 + 0.32 * cluster * cluster + 0.2 * dens);
+	float smear = (1.0 - smoothstep(0.0, 0.1, c5.x - 0.28)) * step(c5.y, 0.006 + 0.3 * cluster * cluster + 0.22 * dens);
 	float chips = clamp(max(max(sp1, sp2 * 0.85), max(flake, smear * 0.85)), 0.0, 1.0) * specks;
 	// Paint cover: chips (dark metal) and very worn edges where the coverage runs out.
 	float worn_n = big * 0.45 + fine * 0.55 - edge * edge_wear * 0.9 - joint * 0.3;
@@ -180,6 +186,8 @@ void fragment() {
 	vec3 pc = paint_color.rgb;
 	pc = mix(pc, vec3(dot(pc, vec3(0.33))), fade * 0.4);
 	pc *= mix(0.94, 1.03, fine);
+	float drift = smoothstep(0.28, 0.72, fbm3(opos * 2.6 + seed * 1.3 + 90.0));
+	pc *= mix(vec3(1.0), mix(vec3(0.42, 0.36, 0.3), vec3(0.8, 0.76, 0.71), drift), stain);
 	// Lighter, slightly chalky worn edges and a thin light halo round each chip.
 	float worn_light = clamp(edge * edge_wear * 1.2 + joint * 0.3, 0.0, 1.0) * smoothstep(0.3, 0.6, fine + 0.15);
 	pc = mix(pc, mix(pc, vec3(1.0, 0.98, 0.95), 0.35), worn_light * 0.6);
@@ -213,6 +221,10 @@ void fragment() {
 	float streak = smoothstep(0.55, 0.85, n3(vec3(opos.x * 34.0, opos.y * 3.0, opos.z * 34.0) + seed)) * (1.0 - smoothstep(-0.2, 0.6, onrm.y));
 	g = max(g, streak * 0.55);
 	g = max(g, smoothstep(0.5, 0.85, fbm3(q * 1.3 + 21.0)) * 0.5);  // broad brown stains (concept)
+	// [a1] Dirt that gathers: on down-facing skin, and washed down the face below a seam or recess.
+	float under = smoothstep(0.05, -0.75, onrm.y);
+	float wash = smoothstep(0.25, 0.75, cav + (1.0 - ao) * 0.6) * smoothstep(0.3, 0.75, n3(vec3(opos.x * 26.0, opos.y * 2.2, opos.z * 26.0) + seed + 5.0));
+	g = max(g, (under * 0.5 + wash * 0.45 + smoothstep(0.08, 0.5, cav_soft) * mix(0.35, 0.8, big)) * stain);
 	g *= grime;
 	alb = mix(alb, alb * vec3(0.5, 0.4, 0.3), g);
 	rough = mix(rough, 0.85, g * 0.8);
@@ -235,7 +247,7 @@ void fragment() {
 	CLEARCOAT = clearcoat * paint * (1.0 - g * 0.8) * (1.0 - d);
 	CLEARCOAT_ROUGHNESS = 0.12 + fine * 0.1;
 	AO = mix(1.0, ao, ao_strength);
-	AO_LIGHT_AFFECT = 0.4;
+	AO_LIGHT_AFFECT = 0.8;  // [a1] recesses stay dark under direct light too (was 0.4: flat)
 	// Fresnel rim: warm peach where the surface faces the sun, cool cyan on the shadow side.
 	float fres = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
 	float sunward = clamp(dot(wnrm, normalize(sun_dir)) * 0.5 + 0.5, 0.0, 1.0);
