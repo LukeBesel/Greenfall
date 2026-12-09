@@ -64,6 +64,7 @@ static func run_dev(so: SliceOrbit) -> void:
 	while so.hub_frame == null or bool(so.w.get("building")):  # [v6qa] a slow load (busy box) outlasted the 3 s timer: hub_frame was still null
 		await tree.process_frame
 	var sm: SiteManager = so.globe.site_manager
+	SiteManager.probe_at_once = true  # [v15qa] see site_settled
 	var hf: HubFrame = so.hub_frame
 	var patch: Node3D = so.w.get("patch")
 	var t_all: int = Time.get_ticks_msec()
@@ -75,12 +76,30 @@ static func run_dev(so: SliceOrbit) -> void:
 		var p: SitePrefab = sm.build_hub(i, true)
 		if not p.is_built:
 			await p.rebuilt
-		await site_settled(sm, i, tree)  # [v15qa]
 		# Lumi on the hub's pad: the cells round it materialize (parts, wrecks), colliders load.
+		# [v15qa] Before the wait below, not after it: with Lumi still at the last hub's outpost the
+		# site manager frees a far hub it was just asked to build (and builds it again later), and the
+		# audit held a freed site.
 		var pad: Transform3D = sm.pad_xf(i)
+		patch.global_position = so.globe.terrain.ground(pad.origin.normalized()) + pad.origin.normalized() * 0.3
+		await site_settled(sm, i, tree)  # [v15qa]
+		if not is_instance_valid(p) or sm.prefab(i) != p:
+			bad.append("hub %d: its site was freed and built again while the audit waited" % i)
+			p = sm.prefab(i)
+			if p == null:
+				continue
+		pad = sm.pad_xf(i)
 		patch.global_position = so.globe.terrain.ground(pad.origin.normalized()) + pad.origin.normalized() * 0.3
 		for k: int in 20:
 			await tree.process_frame
+		# [v15qa] The ground round him comes in over frames (the streamer's ring, then each cell's
+		# pieces a few ms a frame). Counting while it did gave 18 or 19 buried parts at hub 1 from run
+		# to run. Wait until the pad's own cell is in the ring, then fill every near cell now.
+		var pad_cell: int = so.globe.grid.cell_at(pad.origin)
+		var t_ring: int = Time.get_ticks_msec()
+		while not so.globe.streamer.is_near(pad_cell) and Time.get_ticks_msec() - t_ring < 60000:
+			await tree.process_frame
+		so.globe.refresh_junk_now()
 		for k: int in 3:
 			await tree.physics_frame
 		if hf.hub != i:

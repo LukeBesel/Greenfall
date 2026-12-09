@@ -650,6 +650,7 @@ func _reach_audit() -> void:
 	await get_tree().create_timer(1.0).timeout
 	sm.set_process(false)
 	var bad: int = 0
+	SiteManager.probe_at_once = true  # [v15qa] see TargetAudit.site_settled
 	var n_hubs: int = sm.sites.size() if not DevHooks.has("site-reach-hubs") else mini(sm.sites.size(), int(DevHooks.get_f("site-reach-hubs", 2.0)))
 	for i: int in n_hubs:
 		var had: bool = sm.prefab(i) != null
