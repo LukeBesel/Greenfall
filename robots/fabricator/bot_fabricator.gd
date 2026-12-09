@@ -367,12 +367,12 @@ func _tick_line(delta: float) -> void:
 		status = ""
 		return
 	if bool(st.get("paused", false)):
-		status = "Paused."
+		status = "Paused."  # l10n
 		return
 	var cur: String = str(st.get("cur", ""))
 	if cur == "":
 		if fleet_size() >= cap:
-			status = "Fleet full."
+			status = "No room for more robots."  # l10n
 			return
 		var allowed: Array[String] = only_types if not only_types.is_empty() else types()
 		var q: Array = st.get("queue", [])
@@ -380,10 +380,10 @@ func _tick_line(delta: float) -> void:
 		if not q.is_empty() and not allowed.has(str(q[0])):
 			q.pop_front()  # a queued type that is no longer allowed is dropped
 		if nt == "":
-			status = "Set a mix to start."
+			status = "Set a mix to start."  # l10n
 			return
 		if not pay_robot(nt):
-			status = "Waiting for cubes and parts."
+			status = "Waiting for cubes and parts."  # l10n
 			return
 		if not q.is_empty() and str(q[0]) == nt:
 			q.pop_front()
@@ -391,7 +391,7 @@ func _tick_line(delta: float) -> void:
 		st["t"] = 0.0
 		cur = nt
 	st["t"] = float(st["t"]) + delta / maxf(float(cfg().get("build_s", 45.0)), 0.1)
-	status = "Building."
+	status = "Building."  # l10n
 	if float(st["t"]) < 1.0:
 		return
 	var tier: int = int(GameState.flags.get("tier_" + cur, 0))

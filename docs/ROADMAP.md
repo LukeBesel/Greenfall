@@ -9,6 +9,7 @@ Start here in a new session: `docs/PROGRESS.md` (what exists, known issues, next
 - **Found, not fixed (not this track's files):** E by the rocket can pet a cat that walked up (`walk_travel` failed 1 run in 3 on main for it).
 - **Stage 2 (9 Dec):** model textures VRAM-compressed with mipmaps (texture memory at the start views 1366 -> 381 MB, model loads 3.8 -> 0.27 s); the headless load frame 5 s -> 0.18 s (it was headless only); the art guard's "lumi" view was counted under the loading screen (2139 draw calls; 1046 really); a 26-robot crew and grown regrowth measured. docs/PERFORMANCE.md, last three sections.
 - **Found, not this track's:** `walk_opening_spots` "on the lake's edge every key direction moves Lumi or is all lake (1 dead of 64)" failed 1 run in 3 on the merged line.
+- **Stage 4 (9 Dec):** the speed test: F9 in play runs a fixed route at home and shows a card with the machine's numbers; the game is put back as it was (`systems/perf_bench.gd`, `tools/check_bench.sh`). The owner presses F9 at High and at Low and pastes the two lines: those are the Mac numbers every perf decision waits for (Low preset, texture formats).
 - **Next:** the macOS export ships both texture formats (+700 MB before zip: owner's call on an arm64-only preset); `hex_audit_hubs` (9 min of computing in TargetReach's flood); green-town batching (`cine` group, 292 single meshes); a Low preset that stays playable; the Mac's own numbers.
 
 ## 8 Dec 2026: full speed again (owner), helper sessions on their own machines
@@ -185,6 +186,20 @@ by the shore against the kept fixes):
 - `--robots=scoopie:3,haulbug:2 --bot-motion --time-scale=4 --quit-after=90` on batch5 before / after: 9.0 / 1.5 reversals a
   robot-minute (the probe's bar is 4.0: FAIL / PASS), 3 / 3 hexes, 272 / 260 junk units, 16 / 19 bales hauled.
 - `--crew-debug` prints a `[crew] stall` line (how far from its goal, nearest wall and robot, speed, turn).
+
+Stage 2, 9 Dec (on `wt/batch5` 218bd23):
+- **Failed route searches** (the bugs track's open item): on a 104-minute save, 150 s of play, 38 frames of 30-156 ms came from
+  route searches and 20 `[crew] no path` lines from five bales on land the scale is not joined to. `SphereCrew.haul_land(hub)`
+  (flooded once) keeps such bales from being picked; `_strict_way` (a pocket number per open hex) skips the strict search between
+  two pockets of the town's blocked cells. After: 4 such frames (the one-off floods), 0 `no path`.
+- **Lumi's bales at far bases**: one Haul Bug anywhere made every loose bale near Lumi the crew's; at a base with no Haul Bug
+  they lay for good. `SphereBales._a_hauler_can_fetch`: only in the reach of a base that has a Haul Bug, on its land.
+- Soak on the merged code (before the far-bale fix), 82 bot minutes, 162 samples: 0 robots stuck, 0 `no path`, 0 bales in the
+  air, at most 4 on the pad; 5 `[bales] WARN`: twice 3-4 loose bales on the conveyor's hopper pad (it stands 0.7 m from the
+  nursery's E spot; the hand-over as loose bales on the pad is the bugs track's design), three single bales of Lumi's by the
+  Shack and the workbench. 250 bales lay at five far bases at the end (not yet re-measured with the far-bale fix).
+- Tried and not kept: robots driving the same way easing off behind each other (Haul Bugs 5.7 -> 5.9 reversals a minute with 20
+  robots: no gain beyond run-to-run noise).
 
 Open (G11):
 - With 20 robots at the yard Haul Bugs still weave when they meet another robot in the open (8.4 reversals a minute before the
