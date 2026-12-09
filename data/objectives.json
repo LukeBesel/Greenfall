@@ -3,8 +3,8 @@
   "wren_brief": {
     "_doc": "[v2guide] WREN once the signal tower carries her (story/objectives.gd _narrate): who she is and the plan home. Then each new story step speaks its lines[0], once.",
     "lines": [
-      "I run the Cradle, our big ship. I never stopped listening for you.",
-      "Clean the ground, and Verdance turns green by itself. That green fills your Bloom Core, and it shows the Cradle the way home."
+      "It's WREN, up on the Cradle. I never stopped listening for you.",
+      "Clean the ground and Verdance turns green by itself. Green fills your Bloom Core, and it shows the Cradle the way home."
     ]
   },
   "brief": {
@@ -17,7 +17,7 @@
     {
       "id": "dump3",
       "text": "Fill the trash bin 3 times", "short": "Fill the bin",
-      "desc": "The bin turns trash into cubes. The bench builds with them.",
+      "desc": "The bin turns trash into cubes. You build with cubes.",
       "type": "stat",
       "key": "junk_dumps",
       "target": 3,
@@ -33,7 +33,7 @@
       "key": "compartment_size",
       "target": 1,
       "lines": [
-        "A bigger chest means fewer trips. The bench can fit one."
+        "The workbench can fit a bigger chest, Lumi."
       ]
     },
     {
@@ -44,7 +44,7 @@
       "key": "baler",
       "target": 1,
       "lines": [
-        "Save up for the Baler. A tight bale wastes nothing, so it makes far more cubes."
+        "Loose trash wastes half its worth, Lumi. A bale wastes nothing."
       ]
     },
     {
@@ -75,18 +75,18 @@
       "type": "flag",
       "key": "glim_repaired",
       "target": 1,
-      "lines": ["Lumi... something's still holding on to your pod. Small. Lantern-shaped. Patch him up at the bench."]
+      "lines": ["Something is still holding on to your pod, Lumi. Small, with a lamp. Repair him at the workbench."]
     },
     {
       "id": "hex",
       "text": "Clean the glowing hex",
-      "desc": "Clean ground turns green by itself. Clear the outline.",
+      "desc": "Pick up the trash in the outline. Clean ground turns green.",
       "type": "stat",
       "key": "hexes_cleaned",
       "target": 1,
       "hex": true,
       "lines": [
-        "First, one clean hex. Clear the outlined one. Green starts on clean ground."
+        "Start with one hex, Lumi. Green begins on clean ground."
       ]
     },
     {
@@ -107,7 +107,7 @@
       "key": "any",
       "target": 1,
       "lines": [
-        "The Bot Bay hums! Walk up to it and build a helper."
+        "The Bot Bay has power. Go and build your first robot."
       ]
     },
     {
@@ -133,6 +133,17 @@
       ]
     },
     {
+      "id": "hex10",
+      "text": "Clean 10 hexes",
+      "desc": "Your robots help. The more is clean, the faster it greens.",
+      "type": "stat",
+      "key": "hexes_cleaned",
+      "target": 10,
+      "lines": [
+        "Ten hexes next. Let the robots do their share."
+      ]
+    },
+    {
       "id": "haul",
       "text": "Build a Haul Bug",
       "desc": "Bot Bay. It sells your robots' bales for you.",
@@ -142,18 +153,7 @@
       "key": "haulbug",
       "target": 1,
       "lines": [
-        "A Haul Bug carries bales for you. Build one at the Bot Bay."
-      ]
-    },
-    {
-      "id": "hex10",
-      "text": "Clean 10 hexes",
-      "desc": "Your robots help. The more is clean, the faster it greens.",
-      "type": "stat",
-      "key": "hexes_cleaned",
-      "target": 10,
-      "lines": [
-        "On to ten clean hexes. Your robots are learning from you, Lumi."
+        "Your robots' bales are piling up. A Haul Bug will carry them to the scale."
       ]
     },
     {
@@ -163,12 +163,12 @@
       "type": "hub_level",
       "target": 2,
       "lines": [
-        "A bigger base makes more power, and power runs robots. Rebuild it at the workbench."
+        "The base is too small for more robots. Rebuild it, Lumi."
       ]
     },
     {
       "id": "shuttle",
-      "text": "Build the shuttle",
+      "text": "Build the rocket",
       "desc": "Workbench, Build tab. It flies you to Garden Row.",
       "type": "build",
       "key": "shuttle",
@@ -178,7 +178,7 @@
       "lines": [
         "Lumi, the Cradle still can't find the way down. Our signal is too weak.",
         "Verdance has six old bases. Each one you wake makes the signal stronger.",
-        "The next one is Garden Row. Too far to walk. Build a shuttle on the pad and fly there."
+        "The next one is Garden Row. Too far to walk. Build a rocket on the pad and fly there."
       ]
     },
     {
@@ -216,7 +216,7 @@
       "type": "tower",
       "target": 2,
       "lines": [
-        "Boost the tower. With a stronger signal I can look further for you."
+        "My signal stops at the edge of town. Boost the tower and I can look further."
       ]
     },
     {
@@ -229,7 +229,7 @@
       "key": "research_done",
       "target": 1,
       "lines": [
-        "Your bench can study now. Research unlocks new machines."
+        "The workbench can study what you dig up. That is how it learns new machines."
       ]
     },
     {
@@ -240,7 +240,7 @@
       "key": "hexes_cleaned",
       "target": 20,
       "lines": [
-        "Twenty hexes next. The air already smells different."
+        "Twenty hexes next. The haze over your town is thinner already."
       ]
     },
     {

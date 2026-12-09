@@ -401,8 +401,8 @@ func _drop_cover() -> void:
 static func lines() -> Dictionary:
 	var out: Dictionary = {
 		"first": [TranslationServer.translate("Still no green down there, Lumi."), "wren"],
-		"wait": [TranslationServer.translate("Nothing can grow in all that trash. So the people sleep up here, and we wait."), "wren"],
-		"keep": [TranslationServer.translate("Three hundred years. And you have kept the last plants alive."), "wren"],
+		"wait": [TranslationServer.translate("Nothing grows in the trash. The people sleep, and we wait."), "wren"],
+		"keep": [TranslationServer.translate("Three hundred years. You kept the last plants alive."), "wren"],
 		"glass": [TranslationServer.translate("Lumi. Come away from the glass."), "wren"],
 		"breach": [TranslationServer.translate("The glass is breaking! Take the tray. Get to the pod!"), "wren"],
 		"send": [TranslationServer.translate("I can't keep you safe here. I have to let you go."), "wren"],
@@ -1198,7 +1198,7 @@ func _vault_base(broken: bool) -> void:
 	st.vault_pod.position = Vector3(0, 0, 3.95)
 	st.vault_pod.visible = true
 	_hold_tray = false
-	_tray_glow(0.75)
+	_tray_glow(0.06)  # [g8film] leaves are lit, they do not glow (docs/ART_DIRECTION.md 3.8)
 	EscapePod.set_open(st.vault_pod, true)
 	# The door's eye mark at the film's exposure (it bloomed into a white disc).
 	(st.vault_pod.get_meta("glyph") as StandardMaterial3D).emission_energy_multiplier = 0.8
@@ -1272,7 +1272,7 @@ func _hum(t: float, delta: float) -> void:
 		_snd("beep", 1.0 + 0.4 * (0.5 + 0.5 * sin(t * 5.3)), -15.0)  # Lumi's own voice, three notes over and over
 	_acc["since"] = since
 	var pulse: float = exp(-since * 3.2)
-	_tray_glow(0.7 + 0.7 * pulse)
+	_tray_glow(0.06 + 0.22 * pulse)  # a faint answer to the humming, no more
 	var n: int = 0
 	for c: Node in st.tray.get_children():
 		if c is Node3D and c.get_child_count() > 0 and not (c is MeshInstance3D):

@@ -11,7 +11,7 @@
     {"id": "speed", "name": "Speed"},
     {"id": "load", "name": "Load"},
     {"id": "work", "name": "Work rate"},
-    {"id": "quality", "name": "Cube quality"},
+    {"id": "quality", "name": "Bale quality"},
     {"id": "reach", "name": "Spray reach"},
     {"id": "scan", "name": "Scan"}
   ],

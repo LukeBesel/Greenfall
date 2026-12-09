@@ -888,3 +888,124 @@ one, Lumi's `.glb` was still the old import and every start printed a SCRIPT ERR
 Test time on the merged line (9 Dec): 32 jobs now (other tracks added seven). Full run 1784 s with
 two new long jobs (`planet_music` 561 s, `walk_screens` 441 s) starting last; they are in `FIRST`
 now. Sum of job time 5534 s plus GUT: about 25 minutes on four cores (not yet run in the new order). A long new step belongs in `FIRST`.
+
+## Batch 5, "cine", the 46 s frame, where Low stands (9 Dec 2026, [perf], on wt/batch5 6131a38)
+
+All software GL (Low, 960x540) or headless; no Mac number.
+
+**Batch 5 at the guard's views** (main ed7c4f8 + perf before; wt/batch5 after):
+
+| View | Draw calls | Objects | Primitives |
+|---|---|---|---|
+| lumi | 1044 -> 1039 | 1171 -> 1167 | 2.46M -> 2.47M |
+| yard | 1128 -> 1111 | 1256 -> 1242 | 2.75M -> 2.76M |
+| town | 715 -> 705 | 834 -> 827 | 2.15M -> 2.16M |
+| street | 991 -> 976 | 1132 -> 1119 | 2.81M -> 2.81M |
+| dusk / night: lumi, yard, town | 726, 808, 707 / 723, 807, 708 -> 726, 798, 701 / 723, 799, 698 | | 1.92-2.25M, same |
+
+Texture memory 427 MB before and after. Slice built 7.1-7.5 s -> 8.0 s; longest build slice 216 ->
+264 ms. Boost walk, headless: 0 frames over 30 ms in 75 s (mean 3.7-4.6 ms). So the batch costs
+nothing that shows at these views. Its three effects:
+- **Clean trail** (`art/clean_trail.gd`): no geometry; one 256 px single-channel map (64 KB) the
+  ground shader reads, redrawn within 1.2 ms a frame. Sweeping under autoplay: mean 4.7 ms a
+  frame; of 67 frames over 30 ms in 120 s, 63 are the autoplay bot's own planning (`autoplay
+  manage`: the test tool, not the game), none is the trail's.
+- **Regrowth**, start area fully grown: 34 MultiMeshes, 1461 instances, 33k triangles, 87 estimated
+  draws (unchanged). The green town's `HubFrame` went from 302 surfaces / 547k triangles to 261 /
+  394k in the batch.
+- **Beam**: not in a standing census; not measured apart.
+
+**"cine"** in the census is not town life. It is the story stage (`story/space_stage.gd`, opened
+by `story/cine.gd` `open_stage`: the film track's): a SubViewport with its own world holding a
+second Lumi and 262 single meshes. `--life-clean=6,5 --life-grown` finishes the area, a story beat
+opens the stage, and the main view's 3D is off while it shows (`disable_3d`); `close_stage` frees
+it. It is never drawn on top of the town, so there is nothing to batch for play.
+
+**The 46 s frame in `walk_travel` at Stack Works is the walk's own check**, not the game:
+`tools/walk_travel.gd` calls `HexAudit.far_hub` in one frame ("N finishable hexes within 100 m").
+That is the same work as `hex_audit_hubs` (9 minutes for nine hubs): for each piece
+`TargetReach.reach` floods outward over 1 m steps, about 460 ground tests a piece and 200 pieces a
+hex, each test sampling the terrain height five times in script (measured over 6 hexes: 555k
+tests; slope test 89% of the time, cell lookup 6%, building test 5%). No result-identical shortcut
+was found: the flood's grid is laid in each piece's own frame, so nothing is shared between
+pieces. A cut needs its owner's say (a reach cache per 1 m ground cell changes verdicts at cell
+edges) or a height function in native code.
+
+**Where Low stands.** Low differs from High in effects, shadow distance and triangles, not in
+draw calls (headless census at the start, estimated):
+
+| | Low | High |
+|---|---|---|
+| Estimated draws / surfaces / shadow-casting surfaces | 3159 / 1256 / 647 | 3308 / 1330 / 648 |
+| Triangles at LOD 0 | 2.96M | 4.75M |
+| Ground litter | 164 draws, 303k | 310 draws, 1.18M |
+| Largest groups on Low (triangles) | street furniture 368k, town props 217k, Lumi 196k, hub frame 170k, wrecks 121k, road plates 113k | same |
+
+So on a weak GPU Low saves fill and effects but draws the same 1000-odd calls a frame as High.
+Proposal for a Low that stays playable (not built: each step changes the look and has to be
+rendered and looked at; the CPU side cannot be judged on this box):
+1. no shadows from props under about 0.5 m on Low (647 casters: Lumi 96, hub frame 141, town props
+   78, crash site 44; buildings and Lumi's body keep theirs);
+2. Lumi's far mesh sooner on Low (16 surfaces instead of 124);
+3. street furniture and road plates on their lighter LOD from 40 m (481k triangles, no shadows);
+4. the `apply` budget and ring radii are already trimmed (`planet/orbit_quality.gd`).
+
+## The speed test: F9 (9 Dec 2026, [perf])
+
+The Mac's numbers are the gap in everything above, so the game can now take them itself.
+**F9 in play** (the pause menu shows "F9: speed test" in its corner) runs a fixed route at the
+home base at the current quality, about 70 seconds, then shows a card (`docs/qa/bench_card.jpg`):
+frames a second (average, the slowest 1%), the longest frame, draw calls, video and texture
+memory, preset, window size, render scale, renderer, graphics card, this session's load time with
+its build part and its longest shader warm-up frame, and frames a second per part of the route.
+It writes `user://perf_report.json` (on a Mac: `~/Library/Application Support/Greenfall/`) and puts
+a one-line summary on the clipboard. F9 or Esc stops the route early or closes the card.
+
+- **Route** (`systems/perf_bench.gd` `ROUTE`, played with the game's own input actions): stand 8 s,
+  walk a circle in the yard 14 s, boost down the main street 14 s, look over the lake 8 s, scoop
+  10 s, open and close the map 8 s. Vsync and the frame cap are off for the route and put back.
+- **Nothing is kept.** The whole game state is taken as a save in memory first; afterwards it is
+  put back and the world rebuilt from it behind the loading screen. While the test holds the
+  state `SaveManager.save_game()` saves nothing. The player gets the game a Continue at that
+  moment would give (so what a save does not hold, such as a running world event, is not kept).
+- **It needs** the game loaded, no screen open, no flight, and Lumi within 300 m of the home pad;
+  otherwise one line says why.
+- `--bench` runs it once the game is up, prints the summary and quits (for a CI job on a Mac, if
+  there is one). `--bench-scale=F` shortens the route, `--bench-shot=PNG` (rendered) saves the card.
+- **Check:** `tools/check_bench.sh` (job `bench` in `tools/check_exit.sh`): a new game goes
+  through one plain load, a real F9 key event starts the test, and the save and Lumi's place
+  afterwards must be those of the plain load (three clocks apart: play time, time of day, the
+  planet's spin, within 2 s); the route must have moved Lumi, scooped junk and opened the map; the
+  card, the hint and the report must be there. `tools/check_bench.sh --fault` keeps what the route
+  did and fails ("Lumi (..) -> (..)"). Headless and software GL run it; their numbers are not
+  judged and the card says they mean nothing. `tests/test_perf_bench.gd`: the arithmetic.
+- **What to ask the owner for:** press F9 once at High and once at Low at the home base, and paste
+  the two lines. The warm-up frame in the line is the load number this box cannot give.
+
+## Census fix, Lumi's far stand-in, restarts during renders (9 Dec 2026, [perf])
+
+- **`--scene-stats` counts what is drawn.** It left out instances past their visibility range but
+  counted far stand-ins that only show beyond a distance (`visibility_range_begin`). So Lumi read
+  100 (earlier 124) surfaces and 196k triangles: his rig plus his far stand-in. Now: 76 surfaces,
+  38 shadow casters, 97,878 triangles at the play camera (the Lumi track's own count). Budgets
+  above that quote "124 surfaces / 196k" for Lumi are that double count, and the crew's numbers
+  (taken inside 34 m) included each robot's far mesh as well: to be measured again.
+- **Lumi's far stand-in** (`planet/lumi_lod.gd`, beyond 30 m: Command view, where he is under a
+  pixel; rendered and looked at) merged his full meshes: 97,878 triangles. It is now built from
+  each mesh's coarsest imported level of detail: 7,416 triangles, same 24 surfaces, no shadows.
+  It was also re-merged every 4 s while the camera was far (30 ms on this box each time, in the
+  view where the player watches robots work): now it is built once and again only when his look
+  changes (which meshes show, their materials; `tests/test_lumi_lod.gd`).
+- **Boxes restarting during renders.** Looked for a leak across back-to-back renders on this box:
+  no Xvfb or game process left behind, /tmp 322 MB and flat, disk 26%, no swap in use; a rendered
+  run peaks at 3-5 GB of 16. This box restarted twice too, once in a render and once in a full
+  test run, both with every core at 100% for minutes. Suspect, not proven: the box's own agent
+  starved of CPU. `tools/shot.sh`, `tools/art_guard.sh`, `tools/check_exit.sh` and
+  `tools/run_tests.sh` now run at low priority (`renice 10`), and the two render tools give Mesa
+  one thread fewer than there are cores (`LP_NUM_THREADS`). Other render tools should do the same
+  (`tools/light_tour.sh`, `tools/turnaround.sh`, `tools/art_shots.sh`: two lines each).
+- **Street lamp lights** (asked by the town track): at most 12 unshadowed omnis lit near the
+  camera, 7-9 m range, distance fade from 40 m; every lamp's ground glow as one MultiMesh of
+  additive quads. The Compatibility renderer lights a mesh with at most 8 omnis and does not draw
+  Decal nodes, so one light per lamp would pop on the town's large merged meshes. Engine limits,
+  not a measurement.

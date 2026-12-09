@@ -12,6 +12,13 @@
 # target_reach.log, perf.log, render.log).
 cd "$(dirname "$0")/.."
 OUT="${ART_GUARD_OUT:-screenshots/art_guard}"
+# [perf] Low priority, and (renders) one core left free: helper boxes were restarted in the middle of
+# long renders and full test runs with every core at 100% for many minutes. Nothing leaks between
+# runs (checked: no Xvfb left, /tmp and disk flat), so the suspect is the box's own agent starved of
+# CPU. Not proven; this costs nothing. LP_NUM_THREADS is Mesa llvmpipe's thread count.
+renice -n 10 -p $$ >/dev/null 2>&1 || true
+cores=$(nproc 2>/dev/null || echo 2)
+export LP_NUM_THREADS="${LP_NUM_THREADS:-$(( cores > 2 ? cores - 1 : 1 ))}"
 mkdir -p "$OUT"
 write=""; fault=""; quick=""
 for a in "$@"; do

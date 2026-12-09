@@ -632,7 +632,7 @@ func complete() -> void:
 	# tower's own lines). The folded cubes are paid; the counter shows them.
 	if Time.get_ticks_msec() >= quiet_until_ms:  # a moment with its own sound (a base waking) keeps to that one
 		chimes += 1
-		Audio.play("chime", 1.2, -8.0)
+		Audio.play_turn("chime", 1.2, -8.0)  # [sound] takes its turn with the stingers
 	completed.emit(i)
 	if not done() and is_inside_tree():
 		get_tree().create_timer(NEXT_DELAY_S).timeout.connect(func() -> void:
@@ -1515,6 +1515,8 @@ var situation: String = ""
 var situation_price: bool = false
 ## [v9d] The picture beside the situation line: chest, bale, lock (too heavy), house, scoop.
 var situation_kind: String = ""
+## Bales sold before "Carry your bale to the scale by the bin." stops being said at home.
+const BALE_LINE_SALES: float = 3.0
 ## [v10guide] Critic 5: the place the situation line names, so the beam, the trail and the card
 ## agree: "bin", "depot" (the scale), "bench", "home", or "" (the line names no place, e.g. "press
 ## the key for a bale": the beam stays on the step's own target).
@@ -1737,10 +1739,19 @@ func situation_hint(dt: float = 0.0) -> String:
 		return full_line
 	situation_kind = "bale"
 	if not p.carried.is_empty():
-		situation_to = "depot"
 		if far_base:
+			situation_to = "depot"
 			return tr("Carry your bale to this base's scale by its bin.")
-		return tr("Carry your bale home: the scale is under the tall smoke.") if far else tr("Carry your bale to the scale by the bin.")
+		if far:
+			situation_to = "depot"
+			return tr("Carry your bale home: the scale is under the tall smoke.")
+		# At home the line and its beam are a lesson, not a refrain: after BALE_LINE_SALES bales
+		# sold the player knows where the scale is, and the card and the beam stay on the step
+		# (they flipped to the scale on every bale for the whole game: 4 beam moves a minute).
+		if float(GameState.stats.get("cubes_cashed", 0.0)) < BALE_LINE_SALES:
+			situation_to = "depot"
+			return tr("Carry your bale to the scale by the bin.")
+		situation_kind = ""
 	# [v9c] At a far station with no hex the card can outline (none finishable with this Lift): say so.
 	if target_hex < 0 and _none_near and str(step_target(current()).get("to", "")) == "hex" and Pace.lift_class() < Pace.SIZE_LARGE \
 			and (field_bench() is Vector3 or away_rocket() is Vector3) and _hold <= 0.0:
