@@ -702,7 +702,7 @@ func _take_piece(pid: int) -> void:
 	var color: Color = Color.html(str(Economy.junk_types[type_id].get("cube_color", "#888888")))
 	compartment.reserve(vol)
 	if world.get("events") != null:
-		world.events.on_patch_take(pid, vol)  # [events] streak, surge share, audit score
+		world.events.on_patch_take(pid, vol)  # [events] streak
 	if whole:
 		world.collect_piece(pid)
 	elif world.has_method("piece_bitten"):  # [orbB] the piece stays; its cell's junk goes down
@@ -800,7 +800,7 @@ func _spawn_cube() -> void:
 	var contents: Dictionary = compartment.take_all()
 	var info: Dictionary = Economy.evaluate_cube(contents, cap)
 	if world.get("events") != null:
-		info = world.events.apply_bale_bonus(info)  # [events] streak tier + Salvage Surge share
+		info = world.events.apply_bale_bonus(info)  # [events] streak tier
 	_was_in_band = false
 	model.set_fill(0.0, [0.9, 1.0])
 	EventBus.compartment_changed.emit(0.0, cap)
@@ -828,9 +828,6 @@ func _spawn_cube() -> void:
 	if info["pure"]:
 		GameState.inc_stat("pure_cubes")
 		label = tr("PURE  %s") % label
-	if float(info.get("surge_frac", 0.0)) > 0.0:
-		label = tr("SURGE  %s") % label
-		color = Color(1.0, 0.82, 0.3)
 	if float(info.get("streak_bonus", 0.0)) > 0.0:
 		label += tr("  (streak +%d%%)") % int(round(float(info["streak_bonus"]) * 100.0))
 	Vfx.float_text(global_position + up() * 1.9, label, color, 0.45, 0.7)

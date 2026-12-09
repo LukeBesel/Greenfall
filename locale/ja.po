@@ -498,7 +498,7 @@ msgstr "もう入らない。[%s] を押してベールを作ろう。"
 msgid "No Baler yet. Bring your chest to the bin."
 msgstr "ベーラーがまだない。胸のゴミをゴミ箱へ運ぼう。"
 
-#: core/pace.gd:323 systems/events.gd:513 ui/goals_panel.gd:284
+#: core/pace.gd:323 systems/events.gd:497 ui/goals_panel.gd:284
 msgid "+%s cubes"
 msgstr "+%s キューブ"
 
@@ -1012,18 +1012,14 @@ msgid "PURE  %s"
 msgstr "ピュア  %s"
 
 #: player/patch.gd:826
-msgid "SURGE  %s"
-msgstr "サージ  %s"
-
-#: player/patch.gd:829
 msgid "  (streak +%d%%)"
 msgstr "  （連続 +%d%%）"
 
-#: player/patch.gd:880
+#: player/patch.gd:877
 msgid "Salvaged: %s"
 msgstr "回収：%s"
 
-#: player/patch.gd:911
+#: player/patch.gd:908
 msgid "Recovered: %s"
 msgstr "発見：%s"
 
@@ -2356,42 +2352,38 @@ msgid "Supply Drops"
 msgstr "補給物資の投下"
 
 #: systems/collection.gd:79
-msgid "Salvage Surges"
-msgstr "サルベージラッシュ"
-
-#: systems/collection.gd:80
 msgid "Rain Showers"
 msgstr "にわか雨"
 
-#: systems/collection.gd:81
+#: systems/collection.gd:80
 msgid "Robot Hiccups"
 msgstr "ロボットのしゃっくり"
 
-#: systems/collection.gd:82
+#: systems/collection.gd:81
 msgid "Wildlife Photos"
 msgstr "生き物の写真"
 
-#: systems/collection.gd:83
+#: systems/collection.gd:82
 msgid "Animal Photos"
 msgstr "動物の写真"
 
-#: systems/collection.gd:84
+#: systems/collection.gd:83
 msgid "Rare Part Signals"
 msgstr "レアパーツの信号"
 
-#: systems/collection.gd:85
+#: systems/collection.gd:84
 msgid "Cleaning Streaks"
 msgstr "清掃コンボ"
 
-#: systems/collection.gd:86
+#: systems/collection.gd:85
 msgid "Lumi Levels"
 msgstr "Lumi のレベル"
 
-#: systems/collection.gd:87 ui/contracts_panel.gd:25 ui/upgrades_screen.gd:17
+#: systems/collection.gd:86 ui/contracts_panel.gd:25 ui/upgrades_screen.gd:17
 msgid "Requests"
 msgstr "依頼"
 
-#: systems/collection.gd:88
+#: systems/collection.gd:87
 msgid "Curio Capsules"
 msgstr "珍品カプセル"
 
@@ -2529,128 +2521,116 @@ msgid "CRADLE · SUPPLY"
 msgstr "CRADLE号 · 補給"
 
 #. compass directions fill "%s of you" ("north of you").
-#: systems/events.gd:295
+#: systems/events.gd:294
 msgid "north"
 msgstr "北"
 
 #. compass directions fill "%s of you" ("north of you").
-#: systems/events.gd:295
+#: systems/events.gd:294
 msgid "north-east"
 msgstr "北東"
 
-#: systems/events.gd:296
+#: systems/events.gd:295
 msgid "east"
 msgstr "東"
 
-#: systems/events.gd:296
+#: systems/events.gd:295
 msgid "south-east"
 msgstr "南東"
 
-#: systems/events.gd:297
+#: systems/events.gd:296
 msgid "south"
 msgstr "南"
 
-#: systems/events.gd:297
+#: systems/events.gd:296
 msgid "south-west"
 msgstr "南西"
 
-#: systems/events.gd:298
+#: systems/events.gd:297
 msgid "west"
 msgstr "西"
 
-#: systems/events.gd:298
+#: systems/events.gd:297
 msgid "north-west"
 msgstr "北西"
 
-#: systems/events.gd:473
+#: systems/events.gd:457
 msgid "STREAK x%d  +%d%%"
 msgstr "コンボ x%d  +%d%%"
 
-#: systems/events.gd:521 systems/lumi_level.gd:218
+#: systems/events.gd:505 systems/lumi_level.gd:218
 msgid "+%d seeds"
 msgstr "+%d 種"
 
-#: systems/events.gd:659
+#: systems/events.gd:643
 msgid "%d pieces of junk left around the crate"
 msgstr "箱のまわりにガラクタが残り %d 個"
 
-#: systems/events.gd:684
+#: systems/events.gd:668
 msgid "Supply crate opened: %s"
 msgstr "補給箱を開けた：%s"
 
-#: systems/events.gd:686
+#: systems/events.gd:670
 msgid "The supply crate's beacon timed out and a drone hauled it back up. Another will come."
 msgstr "補給箱のビーコンが時間切れになり、ドローンが引き上げていった。また来るよ。"
 
-#: systems/events.gd:735
-msgid "%d pieces grabbed at 3x"
-msgstr "3倍で %d 個ゲット"
-
-#: systems/events.gd:740
-msgid "The surge faded. You grabbed %d pieces at triple value; they pay out when you bale."
-msgstr "ラッシュが終わった。3倍の価値で %d 個ゲット。ベールにすると支払われる。"
-
-#: systems/events.gd:740
-msgid "The surge faded. Next time!"
-msgstr "ラッシュが終わった。また次回！"
-
-#: systems/events.gd:789
+#: systems/events.gd:719
 msgid "Every plant is drinking"
 msgstr "すべての植物が水を飲んでいる"
 
-#: systems/events.gd:799
+#: systems/events.gd:729
 msgid "The rain moves on. The ground soaked it up: %s"
 msgstr "雨が去っていく。大地が吸い込んだ：%s"
 
-#: systems/events.gd:820
+#: systems/events.gd:750
 msgid "E   fix %s's hiccup"
 msgstr "E   %s のしゃっくりを治す"
 
-#: systems/events.gd:847
+#: systems/events.gd:777
 msgid "%s is %d m away"
 msgstr "%s まで %d m"
 
-#: systems/events.gd:849
+#: systems/events.gd:779
 msgid "%s shook off its hiccups on its own. It looks embarrassed."
 msgstr "%s はひとりでしゃっくりが止まった。ちょっと恥ずかしそう。"
 
-#: systems/events.gd:863
+#: systems/events.gd:793
 msgid "%s is fixed and back to work. %s"
 msgstr "%s は修理されて仕事に戻った。%s"
 
-#: systems/events.gd:917
+#: systems/events.gd:847
 msgid "Wildlife Visit: %s"
 msgstr "生き物がやってきた：%s"
 
-#: systems/events.gd:918
+#: systems/events.gd:848
 msgid "E   take a photo of the %s"
 msgstr "E   %s の写真を撮る"
 
-#: systems/events.gd:959
+#: systems/events.gd:889
 msgid "%s, %d m away"
 msgstr "%s、%d m 先"
 
-#: systems/events.gd:962
+#: systems/events.gd:892
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "%s はどこかへ行ってしまった。どこか緑のある場所にまた現れるよ。"
 
-#: systems/events.gd:992
+#: systems/events.gd:922
 msgid "Snap! The %s is in your Collection. %s"
 msgstr "パシャ！%s がコレクションに入った。%s"
 
-#: systems/events.gd:992
+#: systems/events.gd:922
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "パシャ！%s のすてきな写真をもう一枚。%s"
 
-#: systems/events.gd:1043
+#: systems/events.gd:973
 msgid "Signal %d%%"
 msgstr "シグナル %d%%"
 
-#: systems/events.gd:1047
+#: systems/events.gd:977
 msgid "That was the signal: a stash with a rare part inside. %s"
 msgstr "あれがシグナルの正体：レアパーツが入った隠し場所。%s"
 
-#: systems/events.gd:1049
+#: systems/events.gd:979
 msgid "The signal faded. The part is still down there; the detector will find it."
 msgstr "シグナルが消えた。パーツはまだ下にある。探知機が見つけてくれる。"
 
@@ -9956,18 +9936,6 @@ msgstr "補給投下！君の%sに箱が落ちた。周りのゴミを片付け�
 msgid "Clear the junk around the crate"
 msgstr "木箱のまわりのガラクタを片づけよう"
 
-#: data/events.json:events[salvage_surge].name
-msgid "Salvage Surge"
-msgstr "サルベージラッシュ"
-
-#: data/events.json:events[salvage_surge].toast
-msgid "Salvage Surge! A glowing hex %s of you: 3x cubes."
-msgstr "サルベージ・サージ！君の%sに光るヘックス：キューブ3倍。"
-
-#: data/events.json:events[salvage_surge].hud
-msgid "Junk from the glowing hex is worth 3x"
-msgstr "光るヘックスのガラクタは3倍の価値"
-
 #: data/events.json:events[rain_shower].name
 msgid "Rain Shower"
 msgstr "にわか雨"
@@ -10173,16 +10141,16 @@ msgid "Golden Bolt"
 msgstr "金のボルト"
 
 #: data/events.json:trinkets[golden_bolt].desc
-msgid "Fell out of a surge hex, still warm. Fits nothing. Worth everything."
-msgstr "ラッシュのヘックスから落ちてきた。まだ温かい。何にも合わない。でも何より価値がある。"
+msgid "Rolled out of a capsule, still warm. Fits nothing. Worth everything."
+msgstr "カプセルから転がり出た、まだ温かい。どこにも合わない。でも何より価値がある。"
 
 #: data/events.json:trinkets[glow_shard].name
-msgid "Surge Glass"
-msgstr "ラッシュのガラス"
+msgid "Glow Glass"
+msgstr "光るガラス"
 
 #: data/events.json:trinkets[glow_shard].desc
-msgid "A sliver of glass that kept the surge's glow. It hums when you hold it."
-msgstr "ラッシュの光をとどめたガラスのかけら。持つとハミングする。"
+msgid "A sliver of glass that kept an old street light's glow. It hums when you hold it."
+msgstr "古い街灯の光を宿したガラスのかけら。手に持つとかすかにうなる。"
 
 #: data/events.json:trinkets[rain_jar].name
 msgid "Jar of First Rain"
@@ -10563,18 +10531,6 @@ msgstr "補給物資！軌道上に残っていた古い Cradle号のポッド�
 #: data/events.json:wren
 msgid "Another care package. I've been saving them for good days. This is one."
 msgstr "また差し入れ。いい日のために取っておいたんだ。今日はそういう日。"
-
-#: data/events.json:wren
-msgid "That hex is glowing. Readings say... valuable. Hurry."
-msgstr "あのヘックス、光ってる。測定値は……価値あり。急いで。"
-
-#: data/events.json:wren
-msgid "Surge! The old buried cables light up when the junk shifts. Grab it while it's bright."
-msgstr "ラッシュ！ガラクタが動くと、埋まった古いケーブルが光るんだ。光っているうちにつかまえて。"
-
-#: data/events.json:wren
-msgid "Look at that glow. Three times the value, two minutes. Go go go."
-msgstr "あの光を見て。価値3倍、2分間。行って行って行って。"
 
 #: data/events.json:wren
 msgid "Is that... water? From the sky?"
@@ -16660,6 +16616,48 @@ msgstr "あのガントリーは、お金が尽きたとき採掘船団をスク
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いている。帳簿は閉じたわ、{name}。私たちで収支を合わせた。"
+
+#~ msgid "SURGE  %s"
+#~ msgstr "サージ  %s"
+
+#~ msgid "Salvage Surges"
+#~ msgstr "サルベージラッシュ"
+
+#~ msgid "%d pieces grabbed at 3x"
+#~ msgstr "3倍で %d 個ゲット"
+
+#~ msgid "The surge faded. You grabbed %d pieces at triple value; they pay out when you bale."
+#~ msgstr "ラッシュが終わった。3倍の価値で %d 個ゲット。ベールにすると支払われる。"
+
+#~ msgid "The surge faded. Next time!"
+#~ msgstr "ラッシュが終わった。また次回！"
+
+#~ msgid "Salvage Surge"
+#~ msgstr "サルベージラッシュ"
+
+#~ msgid "Salvage Surge! A glowing hex %s of you: 3x cubes."
+#~ msgstr "サルベージ・サージ！君の%sに光るヘックス：キューブ3倍。"
+
+#~ msgid "Junk from the glowing hex is worth 3x"
+#~ msgstr "光るヘックスのガラクタは3倍の価値"
+
+#~ msgid "Fell out of a surge hex, still warm. Fits nothing. Worth everything."
+#~ msgstr "ラッシュのヘックスから落ちてきた。まだ温かい。何にも合わない。でも何より価値がある。"
+
+#~ msgid "Surge Glass"
+#~ msgstr "ラッシュのガラス"
+
+#~ msgid "A sliver of glass that kept the surge's glow. It hums when you hold it."
+#~ msgstr "ラッシュの光をとどめたガラスのかけら。持つとハミングする。"
+
+#~ msgid "That hex is glowing. Readings say... valuable. Hurry."
+#~ msgstr "あのヘックス、光ってる。測定値は……価値あり。急いで。"
+
+#~ msgid "Surge! The old buried cables light up when the junk shifts. Grab it while it's bright."
+#~ msgstr "ラッシュ！ガラクタが動くと、埋まった古いケーブルが光るんだ。光っているうちにつかまえて。"
+
+#~ msgid "Look at that glow. Three times the value, two minutes. Go go go."
+#~ msgstr "あの光を見て。価値3倍、2分間。行って行って行って。"
 
 #~ msgid "While you were away, your robots earned %s cubes."
 #~ msgstr "るすの間に、ロボットがキューブを%s個かせいだ。"
