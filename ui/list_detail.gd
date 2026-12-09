@@ -691,7 +691,7 @@ func _show_detail(it: Dictionary) -> void:
 	# What the pane has left after the name, the sentence and the stat line (about 120 px); on a
 	# short pane (the largest interface scale at 720p) the picture gives way to the small icon
 	# so the name is never pushed out of view.
-	var room: float = (_detail.get_parent() as Control).size.y - 120.0
+	var room: float = (_detail.get_parent() as Control).size.y - 120.0 - (_counter.size.y + 6.0 if modules and _counter.text != "" else 0.0)  # the Bot Bay's counter lines take room too
 	var show_pic: bool = pic != null and room >= 64.0
 	if _d_pic != null:
 		_d_pic.visible = show_pic

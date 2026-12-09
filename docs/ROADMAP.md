@@ -221,9 +221,15 @@ art direction's palette. Next: junk heaps and clusters, kit plastics, forecourts
   "need N" said once. Hotbar: the level bar shows when XP comes in; the chest bar has a chest mark.
 - **One planet:** while the next planet is closed the pause menu has no Garden Mode / Ark Bridge / Solar system and the Codex
   lists no closed-planet exhibits.
-- **Open:** a real picture of the thing you buy (workbench, Bot Bay, Locker); the end card and the system map card in the new
-  look; the rocket list and the map cards are other tracks' files (still teal); the Bot Bay's own screen, the goals list and
-  the title's Profiles pages are not on the contact sheets yet. Nothing here was seen on a real Mac GPU.
+- **Stage 2 (9 Dec, on batch 5):** HUD, title, pause, settings and profiles went back to their own tracks (hud, menus); this
+  track keeps the workbench / Bot Bay list, Locker, Codex, Glim, documents, photo panel, the rocket list and map cards (now in
+  the look), the system screen and the end card. A picture of the thing you buy: `tools/item_pictures.gd` renders the real models
+  once into `ui/pictures/`, `ui/item_picture.gd` maps a row to its picture. The message bar hides under screens that pause the
+  game. System screen in one-planet mode: Verdance large, what is left to do. End card (old saves only): a still of the ending
+  film's home shot with the title on a plate. Board: `docs/qa/screens/stage2_board.jpg`.
+- **Open:** the still on the end card is from a fresh game (the town in it is not green); the title with three profiles at
+  scale 1.5 pushes QUIT off the screen (menus track); goals list and Profiles pages are not on the sheets; item pictures for
+  Lumi's single upgrades all show Lumi. Nothing here was seen on a real Mac GPU.
 
 ## Hand-off, 26 Nov 2026 (the owner's usage ran out; all helpers stopped)
 
