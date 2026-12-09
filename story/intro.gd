@@ -50,6 +50,7 @@ var _stage: SpaceStage
 var _fade: ColorRect
 var _title: Label
 var _title_sub: Label
+var _title_box: Control
 var _skip: Label
 var _battery: Control
 var _battery_pct: Label
@@ -109,6 +110,8 @@ var _acc: Dictionary = {}  # per-shot timers ("note", "puff", ...)
 var _site_rest := Transform3D()
 var _pod_yaw: float = POD_YAW
 var _trail: CPUParticles3D
+var _cloud: ColorRect  # [opening-sky] the fall through the cloud deck (_film_cloud)
+const CLOUD_SHADER: Shader = preload("res://story/film_cloud.gdshader")
 var _fx_nodes: Array[Node] = []
 var _ark_p0 := Vector3.ZERO
 var _ark_v := Vector3.ZERO
@@ -132,6 +135,9 @@ const TABLE_PATH := "res://data/intro_shots.json"
 const FIRE_SHADER := preload("res://art/shaders/cine_fire.gdshader")
 ## Old --intro-from=N phases, as shot ids.
 const PHASE_SHOTS: Array[String] = ["planet", "storm", "apart", "sky", "impact", "hatch"]
+## [opening] The title card's ink and its line from the top of the 720p canvas.
+const TITLE_INK := Color(0.96, 0.92, 0.85)
+const TITLE_TOP: float = 104.0
 
 
 ## Builds the pod prop (also used after the intro as a landmark, and by the cinematic sets).
@@ -371,7 +377,7 @@ func cover_now() -> void:
 	_cover = CanvasLayer.new()
 	_cover.layer = 41
 	var r := ColorRect.new()
-	r.color = Color(0.02, 0.02, 0.03, 1.0)
+	r.color = Color.BLACK  # [loader2] the film's own fade colour: the loader fades out to it, the first shot fades in from it
 	r.set_anchors_preset(Control.PRESET_FULL_RECT)
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_cover.add_child(r)
@@ -812,6 +818,7 @@ func _pose(delta: float) -> void:
 	var fc: Vector3 = _v3(s.get("fade_col"), Vector3.ZERO)
 	_fade.color = Color(fc.x, fc.y, fc.z, a)
 	_film_dust(s, u)
+	_film_cloud(s)
 	# Low battery: the core and eyes stutter, the readout blinks.
 	if _flicker > 0.0:
 		var model: PatchModel = _model()
@@ -836,8 +843,87 @@ func _film_dust(s: Dictionary, u: float) -> void:
 	if str(s["id"]) == "handoff":
 		d *= 1.0 - u
 	(sd as SkyDirector).film_dust = d
+	(sd as SkyDirector).film_sun = _film_sun(sd as SkyDirector) if str(s["set"]) == "world" else 0.0
 	if _replay and (sd as SkyDirector).sphere:
 		(sd as SkyDirector).call("_apply_sphere")  # the game is stopped: its sky does not update itself
+
+
+## [opening-sky] The fall into Verdance's sky goes through a deck of warm, dusty cloud (it was a
+## flat amber fade): soft banks stream past the lens, lit from the low sun's side, and part to show
+## the ruined town. A shot's p "cloud" is [[second, amount], ...] (1 = inside the cloud, eased
+## between keys); "cloud_sun" [u, v] is where the sun's glow sits on screen, "cloud_focus" [u, v]
+## the point the banks stream out of (where the fall heads), "cloud_deck" 1 when the deck is seen
+## from above (it rises up the frame). The burning pod lights the cloud round it. Only the film's overlay draws it (story/film_cloud.gdshader): the world never changes.
+const CLOUD_SPEED: float = 0.24  # banks passed per film second / 4
+
+
+func _film_cloud(s: Dictionary) -> void:
+	var p: Dictionary = s.get("p", {}) as Dictionary
+	var keys: Array = p.get("cloud", []) as Array
+	var amt: float = 0.0
+	if keys.size() > 0:
+		amt = float(keys[0][1]) if _lt <= float(keys[0][0]) else float(keys[-1][1])
+		for i: int in keys.size() - 1:
+			var a0: float = float(keys[i][0])
+			var a1: float = float(keys[i + 1][0])
+			if _lt >= a0 and _lt <= a1:
+				amt = lerpf(float(keys[i][1]), float(keys[i + 1][1]), eased("inout", (_lt - a0) / maxf(a1 - a0, 0.01)))
+	_set_cloud(amt)
+	if amt <= 0.0:
+		return
+	var mat: ShaderMaterial = _cloud.material as ShaderMaterial
+	var sz: Vector2 = get_viewport().get_visible_rect().size
+	mat.set_shader_parameter("aspect", sz.x / maxf(sz.y, 1.0))
+	mat.set_shader_parameter("travel", _t * CLOUD_SPEED)
+	var f: Variant = p.get("cloud_focus", [0.5, 0.9])
+	mat.set_shader_parameter("focus", Vector2(float(f[0]), float(f[1])))
+	mat.set_shader_parameter("deck", float(p.get("cloud_deck", 0.0)))
+	var su: Variant = p.get("cloud_sun", [0.85, 0.08])
+	mat.set_shader_parameter("sun_uv", Vector2(float(su[0]), float(su[1])))
+	# The burning pod, where it is on screen (the stage's camera off-world, the film's on it).
+	var cam: Camera3D = _cam if _in_world() else (_stage.cam if _stage else null)
+	var pod: Node3D = _pod if _in_world() else (_stage.pod if _stage else null)
+	var fk: float = 0.0
+	if cam and pod and is_instance_valid(pod) and pod.visible and not cam.is_position_behind(pod.global_position):
+		var vs: Vector2 = Vector2(_stage.vp.size) if not _in_world() and _stage else sz
+		var at: Vector2 = cam.unproject_position(pod.global_position) / vs
+		mat.set_shader_parameter("fire_uv", at)
+		var dist: float = cam.global_position.distance_to(pod.global_position)
+		fk = float(p.get("cloud_fire", 1.0)) * clampf(18.0 / maxf(dist, 1.0), 0.15, 1.0)
+	mat.set_shader_parameter("fire_k", fk)
+
+
+## The cloud overlay (made the first time a shot has cloud; it goes with the film's layer).
+func _set_cloud(amt: float) -> void:
+	if _cloud == null or not is_instance_valid(_cloud):
+		if amt <= 0.0 or _fade == null or not is_instance_valid(_fade):
+			return
+		_cloud = ColorRect.new()
+		_cloud.name = "FilmCloud"
+		_cloud.set_anchors_preset(Control.PRESET_FULL_RECT)
+		_cloud.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var mat := ShaderMaterial.new()
+		mat.shader = CLOUD_SHADER
+		_cloud.material = mat
+		_fade.get_parent().add_child(_cloud)
+		_fade.get_parent().move_child(_cloud, _fade.get_index())  # under the fades and the bars
+	_cloud.visible = amt > 0.0
+	(_cloud.material as ShaderMaterial).set_shader_parameter("amount", clampf(amt, 0.0, 1.0))
+
+
+## [film-gold] Owner's look (style/vibe_old_town.png): a low golden sun through warm dust. The
+## film shows the landing in the hour after dawn (table "film_sun": "time", local 0..1); from the
+## shot "ease_from" on, the sun climbs to the game's own hour, which it reaches on the film's last
+## frame (the game's clock never moved: skipping or watching leave the same sky).
+func _film_sun(sd: SkyDirector) -> float:
+	var fs: Dictionary = _table.get("film_sun", {}) as Dictionary
+	if fs.is_empty() or not sd.sphere:
+		return 0.0
+	var shift: float = (float(fs.get("time", sd.time_of_day)) - sd.time_of_day) * TAU
+	var i0: int = _shot_index(str(fs.get("ease_from", "handoff")))
+	var a: float = float(_shots[maxi(i0, 0)]["t0"])
+	var b: float = float(_shots[-1]["t1"])
+	return shift * (1.0 - eased("inout", clampf((_t - a) / maxf(b - a, 0.1), 0.0, 1.0)))
 
 
 func _enter(i: int, lt: float) -> void:
@@ -870,6 +956,7 @@ func _enter(i: int, lt: float) -> void:
 	_fov_start = _cam.fov if _cam else 55.0
 	var fn: String = "_in_" + str(s["id"])
 	var t0: int = Time.get_ticks_usec()
+	_weight_rest(str(s["id"]))  # [film-weight]
 	if has_method(fn):
 		call(fn)
 	if DevHooks.has("intro") and Time.get_ticks_usec() - t0 > 8000:
@@ -1129,10 +1216,14 @@ func _space_base() -> void:
 	var far: Node3D = st.pod.get_node_or_null("FarGlow") as Node3D
 	if far:
 		far.visible = false
-	st.motes_on = true
+	# [g9film] Drifting specks only where speed matters (the calm shots set "motes": 0: there they
+	# read as dust on the lens). Each shot can cheat the sun's direction ("sun" in its p).
+	st.motes_on = _p("motes", 1.0) > 0.5
 	st.motes_vel = Vector3.ZERO
 	st.env.ambient_light_color = Color(0.32, 0.36, 0.45)
-	st.fill.light_energy = 0.55 * _p("fill", 1.0)  # the planet's warm bounce from below
+	st.fill.light_energy = 0.3 * _p("fill", 1.0)  # the planet's warm bounce from below
+	st.set_sun(_pv("sun", SpaceStage.SUN_DIR))
+	st.set_fill(_pv("fill_dir", Vector3.ZERO))
 	set_fire(_stage_fire(), 0.0, 0.0)
 	_planet(_p("planet_scale", 1.0), _pv("planet_top", Vector3(0, -60, -120)))
 
@@ -1161,13 +1252,17 @@ func _run_planet(lt: float, _u: float, _delta: float) -> void:
 func _cue_title_in() -> void:
 	_title.text = "GREENFALL"
 	var tw := _title.create_tween().set_parallel(true)
-	tw.tween_property(_title, "modulate:a", 1.0, 1.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tw.tween_property(_title, "modulate:a", 1.0, 2.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tw.tween_property(_title_sub, "modulate:a", 0.8, 1.8).set_delay(0.5)
+	# [opening] A slow rise of a few pixels while it is up: the card breathes instead of sitting still.
+	if _title_box:
+		_title_box.offset_top = TITLE_TOP + 6.0
+		tw.tween_property(_title_box, "offset_top", TITLE_TOP, 5.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 
 func _cue_title_out() -> void:
 	var tw := _title.create_tween().set_parallel(true)
-	tw.tween_property(_title, "modulate:a", 0.0, 1.1).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	tw.tween_property(_title, "modulate:a", 0.0, 1.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tw.tween_property(_title_sub, "modulate:a", 0.0, 0.8)
 
 
@@ -1182,8 +1277,8 @@ func _vault_base(broken: bool) -> void:
 	if not broken:
 		st.vault_clear_fx()
 	if broken:  # the alarm's red is in the air of the room, not only in its sweeping lamp
-		st.env.ambient_light_color = Color(0.55, 0.22, 0.18)
-		st.env.ambient_light_energy = 0.55
+		st.env.ambient_light_color = Color(0.3, 0.3, 0.31)  # [g8film] was a strong red: see SpaceStage's alarm lamp ([g9film] and no pink cast)
+		st.env.ambient_light_energy = 0.4
 	st.motes_on = false
 	st.lumi.visible = true
 	st.lumi.sleeping = false
@@ -1225,7 +1320,9 @@ func _in_window() -> void:
 func _run_window(lt: float, _u: float, _delta: float) -> void:
 	var lumi: PatchModel = _stage.lumi
 	var v: Vector3 = SpaceStage.VAULT_AT
-	lumi.position.y = 0.15 + sin(lt * 1.1) * 0.012
+	# [film-weight] He turns back to the tray in one soft hop of the dome's light pull: up, a
+	# hang at the top while he comes round, and a long slow settle.
+	lumi.position.y = 0.15 + sin(lt * 1.1) * 0.012 + _float_hop(lumi, "hop", lt, _p("hop_at", 4.55), _p("hop_dur", 1.7), _p("hop_h", 0.16))
 	var turn_at: float = _p("turn_at", 4.6)
 	if lt >= _p("droop_at", 3.2) and lt < turn_at:
 		# Nothing green tonight either: the head sinks.
@@ -1258,6 +1355,10 @@ func _in_tend() -> void:
 
 func _run_tend(lt: float, _u: float, delta: float) -> void:
 	_hum(lt, delta)
+	# [film-weight] One note lifts him: a little bounce that floats and comes down slowly. And
+	# an old seed leaf takes its time falling through the lamp light onto the tray.
+	_stage.lumi.position.y += _float_hop(_stage.lumi, "bounce", lt, _p("bounce_at", 3.2), _p("bounce_dur", 1.5), _p("bounce_h", 0.07))
+	_drift_leaf(lt)
 
 
 ## Lumi sways and hums to the seedlings, and they answer: every note, the leaves glow a little
@@ -1280,6 +1381,84 @@ func _hum(t: float, delta: float) -> void:
 			(c as Node3D).scale = Vector3.ONE * (1.0 + 0.09 * pulse * (0.6 + 0.4 * sin(n * 1.7)))
 
 
+# --- [film-weight] Light in the ark, heavy on Verdance -------------------------------------------
+## docs/STORY.md "the rocket that was too small": Lumi learned what things weigh in the garden dome,
+## where the ark's slow spin gives a gentle pull, and Verdance pulls about three times harder. The
+## film says it in motion only: in the dome his hops float up, hang and come down slowly and a leaf
+## takes seconds to fall; out of the pod he hops the way he always has, drops like a stone, lands
+## hard and has to find his footing (_run_hatch, _run_look).
+
+## Height (m) of a hop in the dome's light pull, `t` seconds after `at`: a quick lift, a hang at
+## the top and a long, slow settle that touches down with no bump. Gives the model its take-off
+## and a soft landing once each (`key` names the hop in this shot's timers).
+func _float_hop(model: PatchModel, key: String, t: float, at: float, dur: float, h: float) -> float:
+	var u: float = (t - at) / maxf(dur, 0.1)
+	if u > -0.06 and u < 0.1 and not _acc.has(key + "_up"):
+		_acc[key + "_up"] = true
+		model.hop(0.35)
+		_snd("hop", 1.25, -19.0)
+	if u >= 0.97 and u < 1.2 and not _acc.has(key + "_down"):
+		_acc[key + "_down"] = true
+		model.air = false
+		model.squash(0.08)
+	if u <= 0.0 or u >= 1.0:
+		return 0.0
+	if u < 0.32:
+		return h * sin(u / 0.32 * PI * 0.5)
+	if u < 0.46:
+		return h * (1.0 - 0.05 * (1.0 - cos((u - 0.32) / 0.14 * PI)) * 0.5)
+	return h * 0.95 * (0.5 + 0.5 * cos((u - 0.46) / 0.54 * PI))
+
+
+var _leaf: Node3D
+
+## An old seed leaf falling through the grow lamp's light onto the tray in the dome's light pull
+## (`lt` = seconds into "tend"; INF = lying where it came down).
+func _drift_leaf(lt: float) -> void:
+	var root: Node3D = _stage.root_of("vault") if _stage else null
+	if root == null:
+		return
+	if _leaf == null or not is_instance_valid(_leaf):
+		_leaf = MeshInstance3D.new()
+		_leaf.name = "FilmLeaf"
+		var m := StandardMaterial3D.new()
+		m.albedo_color = Color(0.8, 0.74, 0.34)  # yellowed: an old leaf, not one of the green seedlings
+		m.roughness = 0.65
+		m.cull_mode = BaseMaterial3D.CULL_DISABLED
+		m.backlight_enabled = true
+		m.backlight = Color(0.55, 0.5, 0.15)
+		var mesh: ArrayMesh = SpaceStage.torn_leaf_mesh(0.1)
+		mesh.surface_set_material(0, m)
+		(_leaf as MeshInstance3D).mesh = mesh
+		(_leaf as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		root.add_child(_leaf)
+	_leaf.visible = true
+	var t0: float = _p("leaf_at", 0.6)
+	var dur: float = _p("leaf_dur", 5.6)
+	var from: Vector3 = _pv("leaf_from", Vector3(0.16, 1.62, -0.12))
+	var to: Vector3 = _pv("leaf_to", Vector3(0.2, 0.905, -0.06))
+	var k: float = clampf((lt - t0) / dur, 0.0, 1.0)
+	var tt: float = lt - t0
+	if lt == INF:
+		k = 1.0
+		tt = dur
+	# Down at a slow, almost even rate that eases into the soil; it rocks side to side as it goes.
+	var e: float = 1.0 - pow(1.0 - k, 1.6)
+	var p: Vector3 = from.lerp(to, e)
+	var sway: float = sin(tt * 2.1) * (1.0 - k)
+	p.x += sway * 0.07
+	p.z += cos(tt * 1.3) * 0.03 * (1.0 - k)
+	p.y += absf(sway) * 0.012
+	_leaf.position = p
+	_leaf.rotation = Vector3(0.12 * (1.0 - k) + 0.05, tt * 0.5 + 0.6, sway * 0.65)
+
+
+## The film's leaf only shows in the two shots round the table before the storm.
+func _leaf_for(id: String) -> void:
+	if _leaf and is_instance_valid(_leaf) and id != "tend" and id != "omen":
+		_leaf.visible = false
+
+
 # --- Act 2: the storm --------------------------------------------------------------------------
 
 func _in_omen() -> void:
@@ -1289,6 +1468,7 @@ func _in_omen() -> void:
 	lumi.rotation = Vector3(0, TABLE_YAW, 0)
 	lumi.set_happy(0.6)
 	lumi.look_toward(SpaceStage.VAULT_AT + Vector3(0, 0.95, 0))
+	_drift_leaf(INF)  # the leaf lies where it came down in the last shot
 
 
 ## The first one goes by outside the glass: its light sweeps the room and Lumi looks up.
@@ -1314,6 +1494,9 @@ func _cue_more_streaks() -> void:
 func _run_omen(lt: float, _u: float, _delta: float) -> void:
 	var lumi: PatchModel = _stage.lumi
 	var v: Vector3 = SpaceStage.VAULT_AT
+	# [film-weight] The startle lifts him clean off the floor, and the light pull lets him down
+	# slowly while he stares up at the glass.
+	lumi.position.y = TABLE_SPOT.y + _float_hop(lumi, "startle", lt, _p("startle_at", 0.55), _p("startle_dur", 1.6), _p("startle_h", 0.11))
 	var sw: float = lt - float(_acc.get("sweep", INF))
 	if sw >= 0.0:
 		# Its eyes follow the light across the glass, then stay on the sky.
@@ -1356,15 +1539,19 @@ func _ark_wounds(lt: float, delta: float, vent: float, size_k: float = 1.0) -> v
 	var e: Vector3 = st.ark.engine_world()
 	var back: Vector3 = (st.ark.global_basis * Vector3(0, 0, 1)).normalized()
 	var j := Vector3(sin(lt * 9.1), cos(lt * 7.3), sin(lt * 5.7 + 1.0))
-	if _tick("smoke", 0.08, delta):
+	# [g9film] A wound, not a smoke machine: a small fire that keeps burning in the engine block, its
+	# light flickering on the hull round it, a thin grey trail and a spark now and then. (It was big
+	# brown smoke balls twelve times a second, fire puffs and a spray of chunks.)
+	if _tick("smoke", 0.13, delta):
 		# Grey-brown, not black: black smoke vanishes against black space.
 		# (A shot can keep it close to the ship: `smoke_drift`, `smoke_life`; the camera of `apart`
 		# falls back through where a long trail would be.)
-		st.puff(e + back * 1.5 + j * 1.6 * size_k, back * _p("smoke_drift", 3.2) + j * 0.9, Color(0.5, 0.45, 0.4, 0.5), 3.4 * size_k, _p("smoke_life", 3.2))
-	if _tick("fire", 0.06, delta):
-		st.puff(e + back * 0.6 + j * 0.9 * size_k, back * 2.2 + j * 1.2, Color(1.0, 0.48, 0.16, 0.55), 1.5 * size_k, 0.8)
-	if _tick("spark", 0.55, delta):
-		st.debris(e + j, 2, 7.0, 0.35, back)
+		st.puff(e + back * 1.2 + j * 0.8 * size_k, back * _p("smoke_drift", 3.2) * 0.8 + j * 0.5, Color(0.42, 0.4, 0.38, 0.3), 1.9 * size_k, _p("smoke_life", 3.2))
+	if _tick("fire", 0.09, delta):
+		st.puff(e + back * 0.4 + j * 0.45 * size_k, back * 1.4 + j * 0.6, Color(1.0, 0.52, 0.2, 0.5), 0.8 * size_k, 0.55)
+	if _tick("spark", 0.9, delta):
+		st.sparks(e + j * 0.5, 2, 6.0, back)
+	st.wound(e, 1.0)
 	if vent > 0.0:
 		_vent_dome(lt, delta, vent, size_k)
 
@@ -1397,8 +1584,8 @@ func _cue_engine_meteor() -> void:
 func _cue_engine_hit() -> void:
 	var st: SpaceStage = _stage
 	_acc["engines"] = _lt
-	st.blast(st.ark.engine_world(), 1.7, Color(0.7, 0.85, 1.0))
-	st.debris(st.ark.engine_world(), 18, 9.0, 1.0, Vector3(-1.0, 0.2, 0.3))
+	st.blast(st.ark.engine_world(), 1.7, Color(1.0, 0.72, 0.42))  # [g9film] warm (it was a blue flash)
+	st.sparks(st.ark.engine_world(), 18, 12.0, Vector3(-1.0, 0.2, 0.3))
 	st.shake = 0.0
 	_ark_state(1)
 	_trauma = 0.9
@@ -1437,6 +1624,10 @@ func _run_hit(lt: float, _u: float, delta: float) -> void:
 		# The hole opens fast, then the garden's air pours out of it: white breath, torn leaves.
 		st.ark.breach = clampf((lt - hit_at) / 0.22, 0.0, 1.0)
 		_vent_dome(lt, delta, 1.0)
+		# More glass lets go of the frame as the air pushes out, for half a second.
+		if float(_acc.get("shards_left", 0.0)) > 0.0 and _tick("shards", 0.05, delta):
+			_acc["shards_left"] = float(_acc["shards_left"]) - 0.05
+			st.glass_burst(st.ark.breach_world(), (st.ark.breach_world() - st.ark.dome_world()).normalized(), 5, 7.0, 0.45, 1.1)
 	_ark_wounds(lt, delta, 0.0, _p("fx_size", 1.0))
 
 
@@ -1445,10 +1636,10 @@ func _vent_dome(lt: float, delta: float, k: float, size_k: float = 1.0) -> void:
 	var st: SpaceStage = _stage
 	var hole: Vector3 = st.ark.breach_world()
 	var out: Vector3 = (hole - st.ark.dome_world()).normalized()
-	if _tick("vent", 0.06, delta):
+	if _tick("vent", 0.09, delta):
 		var j := Vector3(sin(lt * 9.0), cos(lt * 7.0), sin(lt * 5.0 + 1.0)) * 0.5
-		st.puff(hole + j * 0.4 * size_k, (out + j * 0.35) * 6.5 * k, Color(0.92, 0.96, 1.0, 0.5), 1.3 * size_k)
-	if _tick("leaf", 0.035, delta):
+		st.puff(hole + j * 0.4 * size_k, (out + j * 0.35) * 6.5 * k, Color(0.92, 0.94, 0.96, 0.32), 1.2 * size_k)
+	if _tick("leaf", 0.06, delta):
 		st.leaf(hole, (out + Vector3(sin(lt * 31.0), cos(lt * 23.0), sin(lt * 17.0)) * 0.45) * (4.0 + 3.0 * absf(sin(lt * 13.0))) * k)
 
 
@@ -1456,8 +1647,13 @@ func _cue_dome_hit() -> void:
 	var st: SpaceStage = _stage
 	_acc["hit"] = _lt
 	var hole: Vector3 = st.ark.breach_world()
-	st.blast(hole, 1.25)
-	st.debris(hole, 22, 7.0, 0.55, (hole - st.ark.dome_world()).normalized())
+	# [g8film] The rock goes through the glass: a short hard flash at the point it hits, and the
+	# panes round it burst outward as shards (it was a white fireball the size of the dome and
+	# chunks of white hull).
+	var out: Vector3 = (hole - st.ark.dome_world()).normalized()
+	st.blast(hole, 0.42, Color(1.0, 0.8, 0.55), false)
+	st.glass_burst(hole, out, 40, 11.0, 0.55)
+	_acc["shards_left"] = 0.5
 	st.shake = 0.0
 	_ark_state(1)
 	_trauma = 1.0
@@ -1933,6 +2129,13 @@ func _cue_glim_flare() -> void:
 
 func _in_hatch() -> void:
 	_world_state(1)
+	if DevHooks.has("intro"):
+		var dp: Dictionary = _drop_plan()
+		print("[intro] drop: sill %s tip %s edge %s land %s spot %s, hop at %.2f, %.2f s in the air, lands at %.2f" % [
+			str((dp["sill"] as Vector3).snapped(Vector3.ONE * 0.01)), str((dp["tip"] as Vector3).snapped(Vector3.ONE * 0.01)),
+			str((dp["edge"] as Vector3).snapped(Vector3.ONE * 0.01)),
+			str((dp["land"] as Vector3).snapped(Vector3.ONE * 0.01)), str((dp["spot"] as Vector3).snapped(Vector3.ONE * 0.01)),
+			float(dp["hop_at"]), float(dp["t_air"]), float(dp["land_at"])])
 
 
 func _cue_open_hatch() -> void:
@@ -1943,7 +2146,6 @@ func _cue_open_hatch() -> void:
 
 func _run_hatch(lt: float, _u: float, _delta: float) -> void:
 	var patch: Node3D = _lumi()
-	var at: float = _p("out_at", 3.4)
 	var model: PatchModel = _model()
 	if lt < _p("show_at", 2.2):
 		patch.visible = false
@@ -1953,10 +2155,199 @@ func _run_hatch(lt: float, _u: float, _delta: float) -> void:
 	if model and not bool(_acc.get("woke", false)):
 		model.sleeping = true
 		model.core_glow = 0.15
-	var k: float = eased("inout", (lt - at) / _p("out_dur", 2.6))
-	var p: Vector3 = _pod_pt(Vector3(0, 0.36, -0.2)).lerp(_door_spot(), k)
-	p.y += sin(k * PI) * 0.05
+	# [film-weight] To the sill; a breath; then the hop he has made all his life in the dome, made
+	# to float down the ramp. Verdance pulls three times harder: he drops like a stone and lands
+	# hard short of the door spot (the rest of the landing plays on in "look").
+	var dp: Dictionary = _drop_plan()
+	var p: Vector3
+	if lt < float(dp["hop_at"]):
+		# Out over the sill and along the open door, slowly, to near its far edge.
+		var k: float = eased("inout", (lt - float(dp["out_at"])) / float(dp["out_dur"]))
+		var a: Vector3 = dp["inside"]
+		var b: Vector3 = dp["sill"]
+		var c: Vector3 = dp["edge"]
+		var ab: float = a.distance_to(b)
+		var d: float = k * (ab + b.distance_to(c))
+		p = a.lerp(b, d / maxf(ab, 0.01)) if d < ab else b.lerp(c, (d - ab) / maxf(b.distance_to(c), 0.01))
+		if model and lt >= float(dp["hop_at"]) - 0.07 and not _acc.has("crouch"):
+			_acc["crouch"] = true
+			model.hop(0.8)
+			_snd("hop", 0.95, -13.0)
+	elif lt < float(dp["land_at"]):
+		var ta: float = lt - float(dp["hop_at"])
+		var s0: Vector3 = dp["edge"]
+		var l0: Vector3 = dp["land"]
+		p = s0.lerp(l0, ta / float(dp["t_air"]))
+		p.y = s0.y + float(dp["v_up"]) * ta - 0.5 * float(dp["g"]) * ta * ta
+	else:
+		if not _acc.has("landed") and lt < float(dp["land_at"]) + 0.3:
+			_acc["landed"] = true
+			_heavy_landing(dp["land"] as Vector3)
+		p = _after_landing(_t - float(dp["land_t"]), dp)
 	_put_lumi(p, _door())
+	_heavy_pose(_t - float(dp["land_t"]))
+
+
+## [film-weight] Where the drop out of the pod goes, in site coordinates, worked out from the
+## landed pod's own door (open, it sticks out of the pod as a short platform at sill height):
+## from inside the cabin over the sill out to near the door's far edge (shot "hatch" p:
+## edge_back), a hop off it with the dome's push (p: hop_up m/s) under Verdance's pull (p: g),
+## down onto the ground `land_back` metres short of the door spot; then a catch step, and two
+## heavy steps on to the door spot (shot "look" p: step_at, step_dur). Times: shot seconds
+## ("hatch") and the film clock ("land_t").
+func _drop_plan() -> Dictionary:
+	var hi: int = _shot_index("hatch")
+	var hs: Dictionary = _shots[hi] if hi >= 0 else {}
+	var hp: Dictionary = hs.get("p", {}) as Dictionary
+	var lp: Dictionary = (_shots[_shot_index("look")] as Dictionary).get("p", {}) as Dictionary if _shot_index("look") >= 0 else {}
+	var door: Vector3 = _door()
+	var spot: Vector3 = _door_spot()
+	var inside: Vector3 = _pod_pt(Vector3(0, 0.36, -0.2))
+	var sill: Vector3 = _pod_pt(Vector3(0, 0.42, -0.9))
+	var tip: Vector3 = _pod_pt(Vector3(0, 0.1, -2.0))
+	var hatch: Node3D = _pod.get_node_or_null("Hatch") as Node3D if _pod and is_instance_valid(_pod) else null
+	if hatch:
+		var open_b := Basis(Vector3.RIGHT, EscapePod.OPEN - CrashSite.LEAN.x)
+		var hinge: Vector3 = Vector3(hatch.position.x, hatch.position.y, float(_pod.get_meta("hinge_z", hatch.position.z)))
+		sill = _v(_pod.global_transform * (hinge + Vector3(0, 0.0, 0.06)))
+		tip = _v(_pod.global_transform * (hinge + open_b * Vector3(0, EscapePod.DOOR_Y1 - EscapePod.DOOR_Y0, 0.2)))
+	# He stands on the door's inner face (a wall's thickness above its hinge line).
+	var deck: float = float(hp.get("deck", 0.05))
+	sill.y += deck
+	tip.y += deck
+	var run: Vector3 = tip - sill
+	var edge: Vector3 = sill + run * clampf(1.0 - float(hp.get("edge_back", 0.22)) / maxf(run.length(), 0.1), 0.0, 1.0)
+	var land: Vector3 = spot - door * float(hp.get("land_back", 0.15))
+	land.y = spot.y
+	var out_at: float = float(hp.get("out_at", 2.85))
+	var out_dur: float = float(hp.get("out_dur", 1.2))
+	var hop_at: float = out_at + out_dur + float(hp.get("sill_wait", 0.3))
+	var g: float = float(hp.get("g", 9.8))
+	var v_up: float = float(hp.get("hop_up", 1.1))
+	var drop: float = maxf(edge.y - land.y, 0.0)
+	var t_air: float = (v_up + sqrt(v_up * v_up + 2.0 * g * drop)) / g
+	var land_at: float = hop_at + t_air
+	var catch_to: Vector3 = land.lerp(spot, float(hp.get("catch", 0.35)))
+	var step_at: Vector2 = _pair(lp.get("step_at"), 0.35, 1.35)
+	var step_dur: float = float(lp.get("step_dur", 0.85))
+	var hatch_left: float = float(hs.get("d", 5.6)) - land_at
+	return {
+		"inside": inside, "sill": sill, "tip": tip, "edge": edge, "land": land, "catch_to": catch_to, "spot": spot,
+		"out_at": out_at, "out_dur": out_dur, "hop_at": hop_at, "g": g, "v_up": v_up, "t_air": t_air,
+		"land_at": land_at, "land_t": float(hs.get("t0", 0.0)) + land_at,
+		"step1": hatch_left + step_at.x, "step2": hatch_left + step_at.y, "step_dur": step_dur,
+		"steps_end": hatch_left + step_at.y + step_dur,
+	}
+
+
+## Where he is `tau` seconds after touching down: a stumble forward that catches him, then two
+## slow steps (each a lean, a push and a heavy set-down) to the door spot.
+func _after_landing(tau: float, dp: Dictionary) -> Vector3:
+	var land: Vector3 = dp["land"]
+	var c: Vector3 = dp["catch_to"]
+	var spot: Vector3 = dp["spot"]
+	var p: Vector3 = land.lerp(c, eased("out", clampf((tau - 0.06) / 0.42, 0.0, 1.0)))
+	var mid: Vector3 = c.lerp(spot, 0.5)
+	var sd: float = float(dp["step_dur"])
+	var k1: float = eased("inout", clampf((tau - float(dp["step1"])) / sd, 0.0, 1.0))
+	var k2: float = eased("inout", clampf((tau - float(dp["step2"])) / sd, 0.0, 1.0))
+	p = p.lerp(mid, k1) if k2 <= 0.0 else mid.lerp(spot, k2)
+	for i: int in 2:
+		var k: float = k1 if i == 0 else k2
+		if k > 0.0 and k < 1.0:
+			p.y += sin(k * PI) * 0.018  # the push lifts him a finger's width; it barely leaves the ground
+	return p
+
+
+## The model's lean, sag and the antenna's whip `tau` seconds after the landing (nothing before).
+func _heavy_pose(tau: float) -> void:
+	var model: PatchModel = _model()
+	if model == null:
+		return
+	if tau < 0.0:
+		model.transform = Transform3D.IDENTITY
+		model.film_antenna(0.0)
+		return
+	var dp: Dictionary = _drop_plan()
+	# The impact: the hover gives (a sag that comes back slowly), he pitches forward and to one
+	# side, and the antenna whips.
+	var sink: float = -0.075 * (1.0 - exp(-tau / 0.03)) * exp(-tau / 0.75)
+	var pitch: float = -0.36 * exp(-2.7 * tau) * sin(6.0 * tau)
+	var roll: float = 0.17 * exp(-2.2 * tau) * sin(4.6 * tau)
+	var ap: float = -0.5 * exp(-3.8 * tau) * sin(16.0 * tau)
+	var ar: float = 0.16 * exp(-3.2 * tau) * sin(12.0 * tau + 0.7)
+	# Each heavy step: lean in, push (a dip), set down hard.
+	var sd: float = float(dp["step_dur"])
+	for i: int in 2:
+		var st: float = (tau - float(dp["step1" if i == 0 else "step2"])) / sd
+		if st > -0.25 and st < 1.4:
+			var lean: float = sin(clampf((st + 0.25) / 1.4, 0.0, 1.0) * PI)
+			pitch -= 0.09 * lean
+			roll += (0.05 if i == 0 else -0.05) * lean
+			var dip: float = exp(-pow((st - 0.88) / 0.14, 2.0))
+			sink -= 0.035 * dip
+			ap += -0.12 * dip * (1.0 if i == 0 else 0.8)
+			if st >= 0.86 and not _acc.has("plant%d" % i):
+				_acc["plant%d" % i] = true
+				_heavy_step(i)
+	model.transform = Transform3D(Basis.from_euler(Vector3(pitch, 0.0, roll)), Vector3(0, sink, 0))
+	model.film_antenna(ap, ar)
+
+
+## The moment he hits the ground: the body spring bottoms out, dust, a heavy double thud.
+func _heavy_landing(at: Vector3) -> void:
+	var model: PatchModel = _model()
+	if model:
+		model.land(1.0)
+		model.squash(0.6)
+		model.shudder(0.12)
+		model.set_happy(0.15)
+	_snd("land", 0.62, 0.0)
+	_snd("thud", 1.35, -8.0)
+	_snd("servo", 0.55, -12.0)
+	_trauma = maxf(_trauma, 0.3)
+	_ground_puff(at, 22, 0.62, 1.25)
+
+
+## A heavy step set down (i: which step): a small scuff of dust, a low pat, the hover straining.
+func _heavy_step(i: int) -> void:
+	var model: PatchModel = _model()
+	if model:
+		model.squash(0.3)
+		if i == 1:
+			model.set_happy(0.3)
+	_snd("land", 0.78 + 0.06 * i, -12.0)
+	_snd("servo", 0.7, -16.0)
+	_ground_puff(_v(_lumi().global_position), 9, 0.36, 0.6)
+
+
+## Dust kicked out flat along the ground round his feet (the film's own particles: a rewatch
+## stops the game, and the game's Vfx with it).
+func _ground_puff(at: Vector3, n: int, size: float, speed: float) -> void:
+	# Pale, sunlit dust: the pad's own tan read as nothing against it.
+	var ring: CPUParticles3D = _puffs(n, 1.8, Color(0.95, 0.88, 0.77, 0.8), size, true)
+	ring.global_transform = Transform3D(Basis(site_xf.basis.orthonormalized()), _w(at) + _up() * 0.06)
+	ring.direction = Vector3(1, 0, 0)
+	ring.spread = 180.0
+	ring.flatness = 0.85
+	ring.initial_velocity_min = speed * 0.6
+	ring.initial_velocity_max = speed * 1.5
+	ring.damping_min = 1.6
+	ring.damping_max = 2.4
+	ring.gravity = _up() * 0.05
+	ring.emitting = true
+
+
+## [film-weight] Each shot starts with Lumi's model at rest (the landing's lean and the antenna
+## are set by the hatch and look shots alone), and the dome's leaf only where it belongs.
+func _weight_rest(id: String) -> void:
+	_leaf_for(id)
+	if world == null or not is_instance_valid(world) or world.get("patch") == null:
+		return
+	var model: PatchModel = _model()
+	if model and is_instance_valid(model):
+		model.transform = Transform3D.IDENTITY
+		model.film_antenna(0.0)
 
 
 func _cue_eyes_open() -> void:
@@ -1991,6 +2382,17 @@ func _in_look() -> void:
 	if model:
 		model.look_toward(null)
 		model.set_happy(0.3)
+
+
+## [film-weight] The landing plays on: the hover sags and rocks back, then two slow, heavy steps
+## carry him to the door spot, where he finds his footing (and the shot's look round goes on).
+func _run_look(_lt: float, _u: float, _delta: float) -> void:
+	var dp: Dictionary = _drop_plan()
+	var tau: float = _t - float(dp["land_t"])
+	if tau > float(dp["steps_end"]) + 0.6:
+		return
+	_put_lumi(_after_landing(tau, dp), _door())
+	_heavy_pose(tau)
 
 
 func _cue_look_left() -> void:
@@ -2197,7 +2599,8 @@ func _puffs(amount: int, life: float, col: Color, size: float, one_shot: bool) -
 func _ensure_trail() -> void:
 	if _trail and is_instance_valid(_trail):
 		return
-	_trail = _puffs(190, 3.8, Color(0.3, 0.27, 0.25, 0.62), 6.0, false)
+	# [film-gold] A thin warm wisp that thins out fast, not a grey rope of smoke balls (owner: no big smoke).
+	_trail = _puffs(140, 2.0, Color(0.7, 0.55, 0.42, 0.3), 3.4, false)
 	_trail.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
 	_trail.emission_box_extents = Vector3(0.5, 0.5, 0.5)
 	_trail.direction = Vector3.UP
@@ -2208,54 +2611,56 @@ func _ensure_trail() -> void:
 	_trail.emitting = false
 
 
-## The hit: a flash, a ring of dust racing out along the ground, a column thrown up, flying bits.
+## The hit, a held breath let go: a short warm flash, a low skirt of dust that rolls out and
+## settles, a thin puff that is gone in a moment, a few bits. [film-gold] Owner: no big smoke,
+## nothing busy (the column and the flash ball were cut down to a breath).
 func _impact_fx() -> void:
 	var at: Vector3 = _w(POD_POS)
 	var up: Vector3 = _up()
 	var frame := Basis(site_xf.basis.orthonormalized())
-	var ring: CPUParticles3D = _puffs(64, 3.8, Color(0.55, 0.46, 0.37, 0.78), 4.4, true)
+	var ring: CPUParticles3D = _puffs(44, 5.2, Color(0.72, 0.58, 0.44, 0.46), 3.0, true)
 	ring.global_transform = Transform3D(frame, at + up * 0.5)
 	ring.direction = Vector3(1, 0, 0)
 	ring.spread = 180.0
-	ring.flatness = 0.92
-	ring.initial_velocity_min = 5.0
-	ring.initial_velocity_max = 11.0
-	ring.damping_min = 3.2
-	ring.damping_max = 4.4
-	ring.gravity = up * 0.25
+	ring.flatness = 0.97
+	ring.initial_velocity_min = 4.0
+	ring.initial_velocity_max = 8.5
+	ring.damping_min = 2.6
+	ring.damping_max = 3.6
+	ring.gravity = up * 0.04
 	ring.emitting = true
-	var column: CPUParticles3D = _puffs(34, 4.6, Color(0.46, 0.39, 0.32, 0.8), 4.6, true)
+	var column: CPUParticles3D = _puffs(9, 2.0, Color(0.7, 0.58, 0.46, 0.3), 2.2, true)
 	column.global_transform = Transform3D(frame, at + up * 0.8)
 	column.direction = Vector3(0, 1, 0)
 	column.spread = 32.0
-	column.initial_velocity_min = 4.0
-	column.initial_velocity_max = 12.0
+	column.initial_velocity_min = 1.5
+	column.initial_velocity_max = 4.0
 	column.damping_min = 2.2
 	column.damping_max = 3.2
 	column.gravity = -up * 0.4
 	column.emitting = true
 	var flash := MeshInstance3D.new()
 	flash.mesh = ProcMesh.sphere(1.0, 20, 12)
-	var fm: ShaderMaterial = SpaceStage.glow_mat(Color(1.0, 0.82, 0.55), 2.6, 0.95)
+	var fm: ShaderMaterial = SpaceStage.glow_mat(Color(1.0, 0.78, 0.5), 1.5, 0.8)
 	flash.material_override = fm
 	flash.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(flash)
 	_fx_nodes.append(flash)
 	flash.global_position = at + up * 1.0
-	flash.scale = Vector3.ONE * 1.5
+	flash.scale = Vector3.ONE * 0.8
 	var light := OmniLight3D.new()
-	light.light_color = Color(1.0, 0.75, 0.45)
-	light.light_energy = 9.0
-	light.omni_range = 26.0
+	light.light_color = Color(1.0, 0.72, 0.42)
+	light.light_energy = 6.0
+	light.omni_range = 22.0
 	flash.add_child(light)
 	var tw := flash.create_tween().set_parallel(true)
-	tw.tween_property(flash, "scale", Vector3.ONE * 4.5, 0.45).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
-	tw.tween_property(fm, "shader_parameter/strength", 0.0, 0.5).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_SINE)
-	tw.tween_property(light, "light_energy", 0.0, 0.8).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
-	for i: int in 5:
-		var a: float = TAU * i / 5.0
-		Vfx.burst("bits", at + up * 0.5 + frame * Vector3(cos(a), 0, sin(a)) * 1.2, Color(0.4, 0.38, 0.34), 1.0)
-	Vfx.burst("dust", at + up * 0.4, Color(0.6, 0.55, 0.48, 0.8), 1.6)
+	tw.tween_property(flash, "scale", Vector3.ONE * 2.2, 0.28).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+	tw.tween_property(fm, "shader_parameter/strength", 0.0, 0.3).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(light, "light_energy", 0.0, 0.9).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	for i: int in 3:
+		var a: float = TAU * i / 3.0 + 0.4
+		Vfx.burst("bits", at + up * 0.4 + frame * Vector3(cos(a), 0, sin(a)) * 1.2, Color(0.42, 0.38, 0.33), 0.8)
+	Vfx.burst("dust", at + up * 0.3, Color(0.7, 0.6, 0.48, 0.6), 1.2)
 
 
 func _clear_fx() -> void:
@@ -2331,14 +2736,21 @@ func _build_overlay() -> void:
 	# The title sits in the upper third, clear of the ark and the subtitle line.
 	var box := VBoxContainer.new()
 	box.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	box.offset_top = 104
+	box.offset_top = TITLE_TOP
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	box.add_theme_constant_override("separation", 2)
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(box)
-	_title = UITheme.label("", 64, Color(1, 1, 1))
+	# [opening] The title card: the same quiet, widely tracked Barlow as the loading screen (warm
+	# white, 36 px on the 720p canvas), so the load hands over to the film without a change of voice.
+	_title_box = box
+	_title = UITheme.label("", 36, TITLE_INK)
+	_title.add_theme_font_override("font", UITheme.face("semibold", 16))
+	_title.add_theme_font_size_override("font_size", 36)
 	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_title.add_theme_constant_override("outline_size", 0)
+	_title.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.35))
+	_title.add_theme_constant_override("shadow_offset_y", 2)
 	_title.modulate.a = 0.0
 	box.add_child(_title)
 	_title_sub = UITheme.label("", 16, Color(0.55, 1.0, 0.72))  # room for a tagline under the title; empty for now
@@ -2430,6 +2842,8 @@ func _finish() -> void:
 	var sd: Variant = world.get("sky_director") if world else null
 	if sd is SkyDirector:  # [v10guide] the game's own sky, watched or skipped
 		(sd as SkyDirector).film_dust = 0.0
+		(sd as SkyDirector).film_sun = 0.0
+	_set_cloud(0.0)  # [opening-sky]
 	_flicker = 0.0
 	if not _replay:
 		GameState.flags["intro_done"] = true
@@ -2445,13 +2859,49 @@ func _finish() -> void:
 	if _handoff_done and not _skipped and not _replay:
 		_apply_end_state()
 		_fade.color.a = 0.0
-		_done()
+		# [film-gold] A calm hand-off: the HUD eases in once the camera has settled, and the guide
+		# (its card, beams and rings start on `finished`) a breath after that, not all at once.
+		_ease_in_hud()
+		_hold_guide_marks()
+		get_tree().create_timer(GUIDE_BREATH).timeout.connect(_done)
 		return
 	var tw := create_tween()
 	tw.tween_property(_fade, "color", Color(0, 0, 0, 1), 0.4)
 	tw.tween_callback(_apply_end_state)
 	tw.tween_property(_fade, "color", Color(0, 0, 0, 0), 0.8)
 	tw.tween_callback(_done)
+
+
+## [film-gold] Seconds between the end of the hand-off and the guide's start (watched to the end).
+const GUIDE_BREATH: float = 1.0
+
+
+## [opening-guide] Seconds the guide's marks (beam, chevron, then their rings) wait after the HUD
+## starts to fade up, so they come one after another: card, beam, ring (watched to the end).
+const GUIDE_MARKS_HOLD: float = 1.2
+
+
+## [opening-guide] The guide's marks hold back GUIDE_MARKS_HOLD, then rise in their own time
+## (Waypoint / TutorialMarker hold_arrival: draws only, the targets are set as before).
+func _hold_guide_marks() -> void:
+	for n: Node in get_tree().get_nodes_in_group("guide_3d"):
+		if n.has_method("hold_arrival"):
+			n.call("hold_arrival", GUIDE_MARKS_HOLD)
+
+
+## The HUD fades up over the game view instead of popping on (its layer is shown at once; a
+## CanvasModulate on its canvas lifts it from clear to full and then goes away).
+func _ease_in_hud() -> void:
+	var hud: Variant = world.get("hud") if world else null
+	if not (hud is CanvasLayer) or not (hud as CanvasLayer).visible:
+		return
+	var cm := CanvasModulate.new()
+	cm.name = "FilmHudFade"
+	cm.color = Color(1, 1, 1, 0)
+	(hud as CanvasLayer).add_child(cm)
+	var tw := cm.create_tween()
+	tw.tween_property(cm, "color", Color(1, 1, 1, 1), 1.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_callback(cm.queue_free)
 
 
 ## Everything the game needs after the film, the same whether it was watched or skipped: the pod
@@ -2461,6 +2911,7 @@ func _apply_end_state() -> void:
 	ending = false
 	var patch: Node3D = world.patch
 	var was_replay: bool = _replay
+	_weight_rest("")  # [film-weight] the landing's pose is the film's alone
 	_close_stage()
 	_clear_fx()
 	if _cam:

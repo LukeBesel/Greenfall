@@ -38,26 +38,38 @@ void fragment() {
 	float ang = acos(clamp(dot(n, hd), -1.0, 1.0));
 	vec3 side = normalize(cross(hd, vec3(0.0, 1.0, 0.0)));
 	float az = atan(dot(n, cross(hd, side)), dot(n, side));
-	float jag = 0.78 + 0.22 * hash1(floor(az * 5.0)) + 0.12 * sin(az * 9.0);
+	// [g8film] The hole is a polygon: straight broken edges between a few corners, as glass
+	// breaks (it was a wavy round hole in a pane frosted white, which read as ice, not a shatter).
+	const float CORNERS = 9.0;
+	float k = (az / 6.2831853 + 0.5) * CORNERS;
+	float ci = floor(k);
+	float cf = fract(k);
+	float r0 = hash1(mod(ci, CORNERS) + 3.0);
+	float r1 = hash1(mod(ci + 1.0, CORNERS) + 3.0);
+	float jag = mix(0.62 + 0.5 * r0, 0.62 + 0.5 * r1, cf);
 	float edge = hole_size * breach * jag;
 	if (breach > 0.001 && ang < edge) {
 		discard;
 	}
-	// The glass is nearly clear, so the damage has to be drawn: a bright broken edge round the
-	// hole, long white cracks running out of it, and frosted glass between them.
-	// (Seen straight on, a hole in clear glass is invisible: the glass round it frosts white, so
-	// the hole reads as a clear, jagged gap in a white starred pane.)
-	float crack_zone = breach * (1.0 - smoothstep(edge, edge + hole_size * 2.6, ang));
-	float spoke = abs(fract(az * 3.3 + 0.25 * sin(ang * 14.0)) - 0.5);
-	float crack = crack_zone * (1.0 - smoothstep(0.0, 0.05 + fwidth(az) * 2.5, spoke));
-	float lip = breach * (1.0 - smoothstep(0.0, 0.045 + fwidth(ang) * 1.5, abs(ang - edge)));
-	crack = max(crack, lip);
-	float frost = crack_zone * (0.45 + 0.25 * smoothstep(edge + hole_size * 0.9, edge, ang));
+	// Cracks: one hair line running out from each corner (each its own length), and two short
+	// cross cracks joining neighbours. Thin and bright where they catch the light; the glass
+	// between them stays clear.
+	float corner_d = min(cf, 1.0 - cf) / CORNERS * 6.2831853 * sin(max(ang, 0.02));
+	float near_i = mod(ci + step(0.5, cf), CORNERS);
+	float reach = hole_size * breach * (1.2 + 2.2 * hash1(near_i + 11.0));
+	float past = ang - edge;
+	float line_w = 0.004 + fwidth(ang) * 1.2;
+	float ray = (1.0 - smoothstep(0.0, line_w, corner_d)) * step(0.0, past) * (1.0 - smoothstep(reach * 0.7, reach, ang));
+	float ring_r = hole_size * breach * (1.25 + 0.5 * hash1(ci + 21.0));
+	float arc = (1.0 - smoothstep(0.0, line_w, abs(ang - ring_r))) * step(0.55, hash1(ci + 31.0)) * step(edge, ang);
+	float lip = 1.0 - smoothstep(0.0, line_w * 1.5, abs(past));
+	float crack = breach * clamp(max(max(ray, arc), lip), 0.0, 1.0);
+	float frost = 0.0;
 	float fres = pow(1.0 - clamp(abs(dot(normalize(NORMAL), normalize(VIEW))), 0.0, 1.0), 3.0);
 	vec3 col = mix(glass.rgb, rib.rgb, r);
-	col = mix(col, vec3(0.95, 0.98, 1.0), max(crack, frost));
+	col = mix(col, vec3(0.95, 0.98, 1.0), crack);
 	ALBEDO = col;
-	ALPHA = clamp(max(max(r, crack), glass.a + fres * 0.35 + frost), 0.0, 1.0);
+	ALPHA = clamp(max(max(r, crack * 0.9), glass.a + fres * 0.35), 0.0, 1.0);
 	ROUGHNESS = mix(0.05, 0.4, r);
 	METALLIC = 0.1;
 	SPECULAR = 0.6;

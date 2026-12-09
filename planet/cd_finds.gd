@@ -28,9 +28,15 @@ const FIRST_RINGS: int = 5
 const FIRST_DISC_R: float = 0.6  # the first CD shows as a big disc on edge, turning over the junk: seen from the pad
 const FIRST_DISC_UP: float = 1.0  # over the hovering spot: its middle is about Lumi's head height
 const FIRST_RAY_H: float = 9.0
+## [opening-guide] Owner (a calm opening, no pops): after the opening film (and after a load) the
+## first CD and its ray of gold light fade in, once the guide's beam and ring have come up (Waypoint,
+## about 3.2 s into the hand-off), instead of popping on with the HUD; no sparkle before that.
+const FIRST_IN_DELAY_S: float = 3.4
+const FIRST_IN_S: float = 1.6
 const OFFSET := Vector3(-0.9, 0.04, 1.1)
 
 var world: Node
+var _calm_t: float = 0.0  # [opening-guide] seconds since the film last played (or since the world came up)
 var rng := RandomNumberGenerator.new()
 var _discs: Dictionary = {}  # song id -> Node3D
 var _t: float = 0.0
@@ -361,14 +367,21 @@ func _process(delta: float) -> void:
 	# the "film_hide" group itself then.)
 	var it: Variant = world.get("intro") if world else null
 	var film: bool = it is Intro and (it as Intro).busy()
+	_calm_t = 0.0 if film else _calm_t + delta
+	var k: float = first_fade()
 	for id: String in _discs:
 		var n: Node3D = _discs[id]
 		n.visible = not film
 		var glint: OmniLight3D = n.get_node_or_null("Glint") as OmniLight3D
 		if id.begins_with(FIRST_KEY):
 			_face_first(n)
+			for m: Variant in n.get_meta("fade_mats", []):  # [opening-guide]
+				if m is StandardMaterial3D:
+					(m as StandardMaterial3D).albedo_color.a = k
+				elif m is ShaderMaterial:
+					(m as ShaderMaterial).set_shader_parameter("fade", k)
 		if glint:
-			glint.light_energy = 0.5 + 0.35 * maxf(0.0, sin(_spin * 2.4 + float(id.length())))
+			glint.light_energy = (0.5 + 0.35 * maxf(0.0, sin(_spin * 2.4 + float(id.length())))) * (k if id.begins_with(FIRST_KEY) else 1.0)
 	_t += delta
 	if _t < 0.12 or world == null:
 		return
@@ -387,7 +400,7 @@ func _process(delta: float) -> void:
 	for id: String in _discs.keys():
 		var n: Node3D = _discs[id]
 		var first: bool = id.begins_with(FIRST_KEY)
-		if first:  # a sparkle now and then
+		if first and first_fade() >= 1.0:  # a sparkle now and then ([opening-guide] once it is in)
 			_first_t += 0.12
 			if _first_t > 2.5:
 				_first_t = 0.0
@@ -442,10 +455,18 @@ static func build_first_cd() -> Node3D:
 		[0.42, 0.050, Color(1.0, 0.6, 0.15)],
 		[0.13, 0.056, Color(0.07, 0.09, 0.2)],
 	]
-	for row: Array in rings:
+	var fade_mats: Array = []  # [opening-guide] faded in by first_fade()
+	for i: int in rings.size():
+		var row: Array = rings[i]
 		var m := StandardMaterial3D.new()
 		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		m.albedo_color = row[2]
+		# [opening-guide] It fades in. While it is see-through nothing writes depth, so the rings are
+		# drawn outer to inner (each inner one lies in front, the face always turns to the camera),
+		# after the ray behind them and before the other see-through things (the guide's beam).
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS
+		m.render_priority = i - rings.size()
+		fade_mats.append(m)
 		disc.add_child(EggProps.mesh(ProcMesh.cyl(r * float(row[0]), r * float(row[0]), float(row[1]), 40), m))
 	var q := QuadMesh.new()  # the ray: a strip of gold light behind the CD, strongest at the foot
 	q.size = Vector2(1.3, FIRST_RAY_H)
@@ -456,8 +477,11 @@ static func build_first_cd() -> Node3D:
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var sm := ShaderMaterial.new()
 	sm.shader = _ray_shader()
+	sm.render_priority = -rings.size() - 1  # [opening-guide] behind the disc's rings
 	mi.material_override = sm
 	face.add_child(mi)
+	fade_mats.append(sm)
+	root.set_meta("fade_mats", fade_mats)
 	var glint := OmniLight3D.new()
 	glint.name = "Glint"
 	glint.light_color = Color(1.0, 0.9, 0.6)
@@ -466,6 +490,12 @@ static func build_first_cd() -> Node3D:
 	glint.position = Vector3(0, FIRST_DISC_UP, 0)
 	root.add_child(glint)
 	return root
+
+
+## [opening-guide] How far the first CD has faded in, 0..1 (eased).
+func first_fade() -> float:
+	var x: float = clampf((_calm_t - FIRST_IN_DELAY_S) / FIRST_IN_S, 0.0, 1.0)
+	return x * x * (3.0 - 2.0 * x)
 
 
 ## Turns the first CD's face to the camera (about the ground's up) and bobs the disc.
@@ -493,11 +523,12 @@ static func _ray_shader() -> Shader:
 		_ray = Shader.new()
 		_ray.code = """shader_type spatial;
 render_mode unshaded, blend_mix, cull_disabled, depth_draw_never, shadows_disabled;
+uniform float fade = 1.0;  // [opening-guide]
 void fragment() {
 	float side = 1.0 - abs(UV.x - 0.5) * 2.0;
 	float up = UV.y;  // 1 at the foot
 	ALBEDO = vec3(1.0, 0.8, 0.25);
-	ALPHA = 0.7 * smoothstep(0.0, 0.7, side) * up * smoothstep(2.0, 6.0, length(VERTEX));  // fades out near the camera: never a yellow screen
+	ALPHA = fade * 0.7 * smoothstep(0.0, 0.7, side) * up * smoothstep(2.0, 6.0, length(VERTEX));  // fades out near the camera: never a yellow screen
 }
 """
 	return _ray

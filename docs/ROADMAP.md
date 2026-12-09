@@ -46,6 +46,16 @@ shots `botbay,botbay_in,lockerq`. Boards: `docs/art/bases/stage1_yard.jpg`, `sta
 Open: the cyan slab by the pad is the objective hex (`story/objective_hex.gd`, not a base asset); rocket Mk II-VII and Locker
 paints unrendered; the rocket's gear, dirt and lift-fan disc; the signal tower's tip lamp is cyan (`story/signal_tower.gd`);
 far pads have no landing ring; the Locker is still a plain cabinet. Nothing seen on a real GPU.
+### Track G8 film (branch `game/film`), stage 1, 8 Dec
+- Opening film re-rendered on the art-overhaul tree and judged shot by shot (boards: `docs/art/g8_film_before_after.jpg`,
+  `docs/art/g8_film_sheet.jpg`). Fixed: the dome breaks as glass (shards, a polygonal hole, no frost); the seed vault (drawer wall,
+  deck floor, leaf-shaped leaves, an amber emergency lamp, not a red wash); the breach and seal cameras; the ark's lamps and engines
+  warm and the garden under its dome matching the vault (docs/ART_DIRECTION.md).
+- New: the ending of this release, `story/verdance_ending.gd` (the Cradle comes home; `docs/art/g8_ending_sheet.jpg`). The travel
+  code still opens the "to be continued" card: G2 calls `VerdanceEnding.play(world)` there.
+- Open: the sky shot over the town is still hazy (distance fog and the far skyline: A4 / A2); the vault and the ark are still
+  flat-shaded next to the town; the scrambled tail on two WREN lines breaks ART_DIRECTION section 7 but is held by tests in three
+  tracks; the ending has been seen only on a fresh, dirty world.
 
 ## Hand-off, 26 Nov 2026 (the owner's usage ran out; all helpers stopped)
 

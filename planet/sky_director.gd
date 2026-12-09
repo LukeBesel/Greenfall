@@ -28,6 +28,10 @@ var storm: float = 0.0
 ## globe it sets this: the sky dome (and only the dome: the film's light stays) is dusted ochre as
 ## by `storm`. 0 in play.
 var film_dust: float = 0.0
+## [film-gold] The opening film's own hour on the planet: radians added to the spin for the suns'
+## and the moon's direction only (the clock, time_of_day and the save are untouched). The film
+## sets it for a low golden morning sun and eases it back to 0 by its last frame. 0 in play.
+var film_sun: float = 0.0
 ## [worlds2] Long Nights (systems/world_look.gd): how much darker nights are, 0..1.
 var night_dark: float = 0.0
 ## [worlds2] The binary star (planet/binary_sun.gd): the companion's disc and warm fill light.
@@ -438,9 +442,9 @@ func _apply_sphere_inner() -> void:
 	time_of_day = local_time_at(spin, p)
 	_tod_out = time_of_day
 	GameState.flags["time_of_day"] = time_of_day
-	var s1: Vector3 = sphere_sun_dir(spin)
+	var s1: Vector3 = sphere_sun_dir(spin + film_sun)
 	var s2: Vector3 = companion_dir(s1)
-	var m: Vector3 = sphere_moon_dir(spin)
+	var m: Vector3 = sphere_moon_dir(spin + film_sun)
 	var e1: float = s1.dot(u)
 	var sun_up: float = smoothstep(-0.03, 0.2, e1)
 	var comp_up: float = smoothstep(-0.03, 0.2, s2.dot(u))
@@ -488,6 +492,9 @@ func _apply_sphere_inner() -> void:
 	sky_shader.set_shader_parameter("cloud_t", _cloud_t)
 	sky_shader.set_shader_parameter("storm", clampf(maxf(storm, film_dust), 0.0, 1.0))
 	sky_shader.set_shader_parameter("rain", clampf(rain, 0.0, 1.0))
+	# [opening-sky] Under the film's dust the suns are soft warm glows, not crisp discs (0 in play:
+	# film_dust is 0 outside the film, and the film zeroes it when it ends or is skipped).
+	sky_shader.set_shader_parameter("film_sun_soft", clampf(film_dust * 1.5, 0.0, 1.0))
 	sky_shader.set_shader_parameter("night_lift", night_lift())
 	sky_shader.set_shader_parameter("night_dark", clampf(night_dark, 0.0, 1.0))
 	# Ambient and exposure: the night side keeps a readable blue fill (owner: nights not too dark).
