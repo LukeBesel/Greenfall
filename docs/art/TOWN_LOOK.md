@@ -27,7 +27,10 @@ noon light (A4).
 - **One ground ramp (X1)**, in `planet/sphere/sphere_ground.gdshader`: dirty = dusty matt grime (lighter), swept = dark damp
   earth (darker, a soft sheen), then moss, then grass. `clean`, `dirt` and the wetness block are this track's; the `verd`
   block is the light track's. Streets and pavements (TownRoad) read the effects track's trail map the same way
-  (`CleanTrail.register`), so a sweep leaves a dark path on them too. Not yet seen: a real scoop pass rendered.
+  (`CleanTrail.register`), so a sweep leaves a dark path on them too. Seen with `--town-sweep=x0,z0,x1,z1[,width]`
+  (tools/town/sweep_dev.gd takes the pieces along a line; the real scoop burst needs hours on software GL):
+  `docs/art/town_stage2_sweep.jpg`, a street and the shore lot, noon and dusk. The lane is clear of litter and the asphalt
+  under it is dark; where few pieces lay the dark comes as separate round patches (one disc a piece in the trail map).
 - **Murals (X2)**: the flower murals and the billboard poster are gone. One ghost sign a town (bleached, peeled, saturation
   under 0.3) and an empty board on the billboard frame (its posts and colliders stay where they were).
 - Dressing puddles are shallow water near the ground's tone (were dark discs / blue-white slabs); lot slabs are dark.

@@ -162,7 +162,7 @@
       "requires_research": "multibot_blueprint",
       "name": "Multibot",
       "role": "any",
-      "desc": "General helper. It cleans or carries bales, wherever its crew is short. Slower than a specialist.",
+      "desc": "A robot for any job. It cleans or carries bales, wherever its crew is short. Slower than a Scoopie or a Haul Bug.",
       "recipe": [
         "chassis",
         "locomotion",

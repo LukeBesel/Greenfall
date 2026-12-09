@@ -1239,6 +1239,12 @@ func unhandled_input(event: InputEvent) -> void:
 		cam.view = "follow" if cam.view == "command" else "command"
 		crews.on_view(self)  # [orbC]
 		w.get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("ui_cancel") and cam.view == "command":
+		# [g4pad] B / Esc leaves the Command view (a child opens it by accident with D-pad down
+		# and tried B first; only the same button closed it).
+		cam.view = "follow"
+		crews.on_view(self)
+		w.get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("pause"):
 		pm.open_menu()
 		set_input(false)

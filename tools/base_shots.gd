@@ -57,7 +57,7 @@ static func run_dev(so: Node) -> void:
 	for s: String in stages:
 		top = maxi(top, int(s))
 	for st: int in top + 1:
-		_stage(w, os_, st)
+		await _stage(w, os_, st)
 		if not stages.has(str(st)):
 			continue
 		await DevHooks.wait_wall_for(4.0)  # YardSite polls the build state once a second
@@ -113,6 +113,8 @@ static func _stage(w: Node, os_: OrbitSites, st: int) -> void:
 	var camp: Camp = Camp.of(w)
 	match st:
 		1:
+			if DevHooks.has("base-shots-fix") and camp:  # the fix as the game plays it: frames across the lamps' warm-up
+				await _fix_frames(w, os_, camp)
 			Camp.set_bench_ok(true)
 			if camp:
 				camp.call("_apply_bench", true, false)
@@ -164,3 +166,25 @@ static func _stand(so: Node, os_: OrbitSites, off: Vector3, look_at: Vector3, di
 	cam.pitch = pitch
 	cam.reset_frame(look)
 	cam.snap()
+
+
+## --base-shots-fix[=view]: at night, from `view` (default west), the bench is fixed the way the game
+## does it (Camp._apply_bench(true, true)) and every rendered frame of the next 2.2 game seconds is
+## saved as PREFIX_fix_<ms>.png (ms of game time since the fix).
+static func _fix_frames(w: Node, os_: OrbitSites, camp: Camp) -> void:
+	var so: Node = os_.so
+	var tree: SceneTree = so.get_tree()
+	var prefix: String = DevHooks.get_s("base-shots", "screenshots/bases/b")
+	var d: Array = VIEWS[DevHooks.get_s("base-shots-fix", "west") if VIEWS.has(DevHooks.get_s("base-shots-fix", "west")) else "west"]
+	_time(so, float(TIMES["night"]))
+	_stand(so, os_, d[0], d[1], float(d[2]), float(d[3]))
+	await DevHooks.wait_wall_for(5.0)
+	camp.call("_apply_bench", true, true)
+	var t: float = 0.0
+	while t < 2.2:
+		if DisplayServer.get_name() != "headless":
+			await RenderingServer.frame_post_draw
+		DevHooks.save_viewport("%s_fix_%04d.png" % [prefix, int(t * 1000.0)])
+		await tree.process_frame
+		t += tree.root.get_process_delta_time()
+	print("[base-shots] fix frames saved")

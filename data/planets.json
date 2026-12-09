@@ -80,7 +80,7 @@
        "desc": "An old base off the route. Wake it for cubes.", "gift": {"cubes": 20000}},
       {"site": 3, "order": 9, "id": "tank_hill", "name": "Tank Hill", "town": "suburb",
        "landmark": {"kind": "water_tower", "name": "Hill Tank"},
-       "desc": "An old base off the route. Wake it for Parts.", "gift": {"parts": 300}},
+       "desc": "An old base off the route. Wake it for parts.", "gift": {"parts": 300}},
       {"site": 6, "order": 10, "id": "lake_light", "name": "Lake Light", "town": "suburb",
        "landmark": {"kind": "lighthouse", "name": "Lighthouse"},
        "desc": "An old base off the route. Wake it for cubes.", "gift": {"cubes": 30000}}

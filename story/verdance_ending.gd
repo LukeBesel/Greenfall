@@ -49,7 +49,7 @@ const LINES: Array[Array] = [
 	[26.0, "The Settlers are waking. They will see what you did.", 4.8],
 	[33.4, "Welcome home, Lumi.", 3.6],
 ]
-const AFTER_TOAST := "The Cradle is home. Verdance is yours to keep cleaning for as long as you like."
+const AFTER_TOAST := "The Cradle is home. You can keep cleaning Verdance for as long as you like."
 # l10n:end
 
 ## The shots: [id, start second, camera from, camera to, look from, look to, fov from, fov to].

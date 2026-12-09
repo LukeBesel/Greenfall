@@ -6,6 +6,13 @@
 set -e
 cd "$(dirname "$0")/.."
 NAME="${1:-shot}"; shift || true
+# [perf] Low priority, and (renders) one core left free: helper boxes were restarted in the middle of
+# long renders and full test runs with every core at 100% for many minutes. Nothing leaks between
+# runs (checked: no Xvfb left, /tmp and disk flat), so the suspect is the box's own agent starved of
+# CPU. Not proven; this costs nothing. LP_NUM_THREADS is Mesa llvmpipe's thread count.
+renice -n 10 -p $$ >/dev/null 2>&1 || true
+cores=$(nproc 2>/dev/null || echo 2)
+export LP_NUM_THREADS="${LP_NUM_THREADS:-$(( cores > 2 ? cores - 1 : 1 ))}"
 RES="${RES:-960x540}"
 DELAY="${DELAY:-40}"
 stdbuf -oL flock -o /tmp/gf-render.lock timeout "${TIMEOUT:-900}" xvfb-run -a -s "-screen 0 1280x720x24" stdbuf -oL \

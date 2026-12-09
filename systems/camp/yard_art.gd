@@ -69,6 +69,52 @@ static func state_for(wear: float) -> String:
 
 # --- Meshes ---------------------------------------------------------------------------------------
 
+## [art-bases] Boxes and pins thinner than this (m) are drawn without bevels (Kit.box, Kit.cyl).
+const THIN_M: float = 0.05
+static var _plain_cache: Dictionary = {}
+
+
+## A plain box as a kit primitive ([verts, normals, colours, uvs, indices]; 24 vertices, 12 triangles):
+## hard edges, a light edge mask so paint still chips a little, the kit's bottom-up occlusion.
+static func plain_box(size: Vector3) -> Array:
+	var key: String = "%.3f,%.3f,%.3f" % [size.x, size.y, size.z]
+	if _plain_cache.has(key):
+		return _plain_cache[key]
+	var h: Vector3 = size * 0.5
+	var v := PackedVector3Array()
+	var nn := PackedVector3Array()
+	var cc := PackedColorArray()
+	var uv := PackedVector2Array()
+	var idx := PackedInt32Array()
+	for f: Array in [[0, 1.0, 2, 1], [0, -1.0, 2, 1], [1, 1.0, 0, 2], [1, -1.0, 0, 2], [2, 1.0, 0, 1], [2, -1.0, 0, 1]]:
+		var na: int = f[0]
+		var sg: float = f[1]
+		var ua: int = f[2]
+		var va: int = f[3]
+		var fn := Vector3.ZERO
+		fn[na] = sg
+		var base: int = v.size()
+		for c: Array in [[-1.0, -1.0], [1.0, -1.0], [1.0, 1.0], [-1.0, 1.0]]:
+			var p := Vector3.ZERO
+			p[na] = h[na] * sg
+			p[ua] = h[ua] * float(c[0])
+			p[va] = h[va] * float(c[1])
+			v.append(p)
+			nn.append(fn)
+			cc.append(Color(0.3, lerpf(0.5, 1.0, clampf((p.y + h.y) / minf(size.y, 1.2), 0.0, 1.0)), 0.5, 1.0))
+			uv.append(Vector2(p[ua], p[va]))
+		# wind each face so its front is along fn
+		var e1: Vector3 = v[base + 1] - v[base]
+		var e2: Vector3 = v[base + 2] - v[base]
+		# Godot's front faces are clockwise: cross(e1, e2) points away from the viewer on a front face
+		if e1.cross(e2).dot(fn) < 0.0:
+			idx.append_array(PackedInt32Array([base, base + 1, base + 2, base, base + 2, base + 3]))
+		else:
+			idx.append_array(PackedInt32Array([base, base + 2, base + 1, base, base + 3, base + 2]))
+	_plain_cache[key] = [v, nn, cc, uv, idx]
+	return _plain_cache[key]
+
+
 ## Bevelled box (smooth chamfered edges), cached by size.
 static func bbox(size: Vector3, bev: float) -> Mesh:
 	var key: String = "b%.3f_%.3f_%.3f_%.3f" % [size.x, size.y, size.z, bev]
@@ -120,8 +166,15 @@ class Kit:
 		return k
 
 	## Bevelled box. bev < 0 = auto (about a fifth of the thinnest side, at most 4 cm).
+	## [art-bases] A box thinner than THIN_M is a plain 12-triangle box: its bevel is under a centimetre,
+	## nobody sees it from the play camera, and the kit's bevel box is 108 triangles whatever its size
+	## (the workbench was 22k triangles against a budget of 12k, most of it in strips, plates and tags).
 	func box(size: Vector3, pos: Vector3, col: Color, rot: Vector3 = Vector3.ZERO, bev: float = -1.0, key: String = "paint") -> void:
-		var bv: float = bev if bev >= 0.0 else minf(0.04, minf(size.x, minf(size.y, size.z)) * 0.2)
+		var thin: float = minf(size.x, minf(size.y, size.z))
+		if thin <= YardArt.THIN_M and key != "glass":
+			b.add(_add_key(key, col), YardArt.plain_box(size), _t(ProcMesh.xf(pos, rot)))
+			return
+		var bv: float = bev if bev >= 0.0 else minf(0.04, thin * 0.2)
 		b.box(_add_key(key, col), size, _t(ProcMesh.xf(pos, rot)), bv)
 
 	## Bevelled cylinder centred on pos (Y axis before `rot`); r_top tapers it.
@@ -129,6 +182,10 @@ class Kit:
 		var bv: float = bev if bev >= 0.0 else minf(0.03, minf(r, h) * 0.2)
 		var t: Transform3D = _t(ProcMesh.xf(pos, rot)) * Transform3D(Basis(), Vector3(0, -h * 0.5, 0))
 		var k: String = _add_key(key, col)
+		if r <= YardArt.THIN_M and (r_top < 0.0 or absf(r_top - r) <= 0.002):  # [art-bases] a thin pin: no bevel rings, 8 sides at most
+			var pp := PackedVector3Array([Vector3(0, 0, 1), Vector3(r, 0, 1), Vector3(r, h, 1), Vector3(0, h, 1)])
+			b.add(k, KitMesh.lathe(pp, mini(segs, 8)), t)
+			return
 		if r_top >= 0.0 and absf(r_top - r) > 0.002:
 			var p := PackedVector3Array([Vector3(0, 0, 1), Vector3(r, 0, 1), Vector3(r_top, h, 1), Vector3(0, h, 1)])
 			b.add(k, KitMesh.lathe(p, segs), t)
@@ -164,7 +221,7 @@ class Kit:
 	## A hex bolt head standing out of a face with outward normal `nrm`.
 	func bolt(pos: Vector3, nrm: Vector3, col: Color = YardArt.STEEL, r: float = 0.022) -> void:
 		var n: Vector3 = nrm.normalized()
-		b.cyl(key_of(col, "paint"), r, r * 0.9, _t(KitMesh.look_y(pos, n)), r * 0.25, 6)
+		b.add(key_of(col, "paint"), KitMesh.bolt(r, r * 0.9), _t(KitMesh.look_y(pos, n)))  # [art-bases] the kit's cheap domed head (was a bevelled cylinder, 72 triangles a bolt)
 
 	## Bolts at the four corners of a rectangle: centre c, half-extents along u and v, face normal n.
 	func bolts4(c: Vector3, u: Vector3, v: Vector3, n: Vector3, col: Color = YardArt.STEEL, r: float = 0.022) -> void:
@@ -205,8 +262,9 @@ class Kit:
 		b.rod(key_of(col, key), pa, pe, r, 10)
 		if flanges:
 			var dn: Vector3 = d.normalized()
+			var fl := PackedVector3Array([Vector3(0, 0, 1), Vector3(r * 1.45, 0, 1), Vector3(r * 1.45, 0.05, 1), Vector3(0, 0.05, 1)])
 			for p: Vector3 in [pa + dn * 0.005, pe - dn * 0.055]:
-				b.cyl("steel", r * 1.45, 0.05, KitMesh.look_y(p, dn), 0.012, 10)
+				b.add("steel", KitMesh.lathe(fl, 8), KitMesh.look_y(p, dn))  # [art-bases] a plain collar (the bevelled one was ~200 triangles)
 
 	## A sagging cable through points (rubber unless coloured).
 	func cable(pts: Array, r: float = 0.025, col: Color = YardArt.RUBBER) -> void:
@@ -295,7 +353,7 @@ class Kit:
 			ol.light_color = l[1]
 			YardArt.night_light(ol, float(l[2]) * YardArt.KIT_LIGHT_X)
 			ol.omni_range = l[3]
-			ol.omni_attenuation = 1.6
+			ol.omni_attenuation = 1.2
 			ol.shadow_enabled = false
 			ol.visible = false
 			ol.set_meta("yard_light", true)
@@ -309,9 +367,28 @@ class Kit:
 ## base was a dark shape with lit lenses. Now each light has a night energy that gives a warm pool
 ## (docs/ART_DIRECTION.md 5: "pools of warm light at every lamp, bench and base"), and is turned
 ## down to DAY_K of it while the sun is up where it stands, so the pools do not show at noon.
+## [art-bases] Energies for the light track's night grade (exposure 1.78, a cool fill and a moon; open
+## ground at 46-56): a pool must read as WARM against cool, not as brighter white. Their numbers for
+## a machine's lamp: colour #ffc98a, an omni of 1.2-1.8 at 4-6 m, attenuation 1.2. A lantern 3.5 m
+## up a post needs about three times that to put the same light on the ground.
+## The beat of a base coming alive when its workbench is fixed (the sound track times its cue to it):
+## from the bench snapping upright, FIX_DARK_S of dark, then PowerFx.STUTTER (0.65 s: on 0.06, off
+## 0.12, dim 0.05, off 0.30, on 0.04, dim 0.08), steady light from 1.15 s.
+const FIX_DARK_S: float = 0.5
+static var events: YardLight = YardLight.new()
+
+
+class YardLight:
+	extends RefCounted
+	@warning_ignore("unused_signal")
+	signal bench_lit(bench: Node3D)
+
+
 const NIGHT_GROUP: StringName = &"yard_night_light"
-const LAMP_ENERGY: float = 13.0
-const KIT_LIGHT_X: float = 5.0
+const POOL := Color(1.0, 0.79, 0.54)
+const LAMP_ENERGY: float = 5.0
+const LANTERN_E: float = 1.8
+const KIT_LIGHT_X: float = 2.0
 const DAY_K: float = 0.12
 
 
@@ -695,6 +772,28 @@ static func dress_bench(bench: Node3D) -> void:
 	var scraps: MeshInstance3D = bench_scraps().mi(0.6, "Scraps")
 	body.add_child(scraps)
 	body.set_meta("yard_bench", true)
+	# [art-bases] The Settlers' storm lantern on the bench top. Owner's rule: nothing works when you land,
+	# only what you fix or build. So it is dark while the bench is broken and comes on, with the
+	# stutter of a lamp finding power, the moment Lumi fixes the bench: the lamp coming on is the
+	# reward for step 1, and from then on the bench stands in a warm pool at night. A child of the
+	# body, so bench_state's set_powered(body, ok) drives it with the bench's other lights.
+	if body.get_node_or_null("Lantern") == null:
+		body.add_child(bench_lantern().mi(0.15, "Lantern"))
+
+
+## The storm lantern that stands on the workbench (bench-local; the top is at y 0.96).
+static func bench_lantern() -> Kit:
+	var k := Kit.new()
+	var at := Vector3(-0.98, 0.96, 0.22)
+	k.cyl(0.075, 0.05, at + Vector3(0, 0.025, 0), TEAL_D, Vector3.ZERO, 0.012, 12)
+	k.glow_cyl(0.05, 0.13, at + Vector3(0, 0.115, 0), WARM, Vector3.ZERO, 10)
+	for a: int in 4:
+		var d := Vector3(cos(a * PI * 0.5 + 0.4), 0, sin(a * PI * 0.5 + 0.4)) * 0.062
+		k.pipe(at + d + Vector3(0, 0.05, 0), at + d + Vector3(0, 0.185, 0), 0.006, TEAL_D, false)
+	k.cyl(0.08, 0.035, at + Vector3(0, 0.2, 0), TEAL_D, Vector3.ZERO, 0.012, 12, "paint", 0.05)
+	k.ring(0.05, 0.006, at + Vector3(0, 0.26, 0), STEEL, Vector3.ZERO, 10)
+	k.light(at + Vector3(0.3, 0.55, 0.45), POOL, LANTERN_E / KIT_LIGHT_X, 5.0)
+	return k
 
 
 static func bench_body() -> Kit:
@@ -859,6 +958,9 @@ static func bench_state(bench: Node3D, ok: bool, animate: bool) -> void:
 	var dr_xf := Transform3D(Basis(), Vector3(-0.65, 0.54, 0.0)) if ok else Transform3D(Basis.from_euler(Vector3(0.5, 0.0, 0.22)), Vector3(-0.62, 0.42, 0.34))
 	set_wear(body, 0.15 if ok else 0.72)  # [art-bases] old-town furniture Lumi mended: "repaired" (used), not a new machine
 	set_powered(body, ok)
+	if ok and animate and body.is_inside_tree():  # the fix: the lantern stutters on (YardArt.flicker_on)
+		flicker_on(body, body.get_node_or_null("Lantern"), FIX_DARK_S)
+		events.bench_lit.emit(bench)  # the base comes alive on the same beat (YardSite: the bin bay's lamp)
 	if scraps:
 		scraps.visible = not ok
 	for pair: Array in [[upper, up_xf], [drawer, dr_xf]]:

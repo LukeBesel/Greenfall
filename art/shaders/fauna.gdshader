@@ -13,6 +13,7 @@ uniform vec3 coats[8];
 uniform float fur_rim = 0.25;
 uniform float roughness_base = 0.82;
 uniform float sss_amt = 0.08;
+uniform float coat_sat = 0.55;
 
 varying float v_ao;
 varying vec2 v_mask;
@@ -77,6 +78,10 @@ void vertex() {
 void fragment() {
 	// Vertex colours and coat tints are authored in sRGB.
 	vec3 alb = pow(mix(COLOR.rgb, COLOR.rgb * v_tint, v_mask.x), vec3(2.2));
+	// [a6] The 2.2 curve doubles a colour's saturation as it darkens it (a buff rabbit authored at
+	// S 0.16 drew orange-brown at S 0.6 in sunlight). Pull the coat back toward its own grey; eyes,
+	// beaks and noses (gloss) keep their colour.
+	alb = mix(vec3(dot(alb, vec3(0.2126, 0.7152, 0.0722))), alb, mix(coat_sat, 1.0, v_mask.y));
 	ALBEDO = alb * v_ao;
 	ROUGHNESS = mix(roughness_base, 0.12, v_mask.y);
 	SPECULAR = mix(0.3, 0.7, v_mask.y);
