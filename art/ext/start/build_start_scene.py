@@ -34,6 +34,15 @@ ap.add_argument("--samples", type=int, default=96)
 ap.add_argument("--seed", type=int, default=7)
 ap.add_argument("--blend", default="")
 ap.add_argument("--no-haze", action="store_true")
+ap.add_argument("--threads", type=int, default=1)       # round 2: the CPU is shared, one thread
+ap.add_argument("--anim", default="")                   # "s10": the hand-off, frame by frame
+ap.add_argument("--frames", default="")                 # "a-b" (inclusive) of the animation
+ap.add_argument("--frames-dir", default="/tmp/gf2/start/s10")
+ap.add_argument("--guide", type=float, default=0.0)     # the amber guide column at the bench in a still (0..1)
+ap.add_argument("--fast", action="store_true")
+ap.add_argument("--bare", action="store_true")
+ap.add_argument("--vol-haze", action="store_true")      # round 1's haze as a real volume (slow); default: haze in the shaders
+ap.add_argument("--border", default="")                 # x0,y0,x1,y1 (0..1 from the bottom left): render this part only          # animation settings: fewer bounces, coarser volume
 A = ap.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:])
 R = random.Random(A.seed)
 
@@ -55,13 +64,16 @@ P = {
 
 LOOKS = {
     # elev / az: where the key stands (az 0 = straight behind the scene at +Y, positive = to the right).
-    "dusk": dict(elev=6.5, az=-9, key="#ffb070", key_w=14.0, sky=0.3, exposure=-0.8, haze=0.0018, haze_col="#c9a894",
-                 cloud_lit="#ffc79a", cloud_dark="#4f5870", cover=0.50, air=1.3, dust=1.6),
-    "day": dict(elev=33, az=48, key="#ffe9c8", key_w=7.0, sky=0.13, exposure=-0.5, haze=0.0024, haze_col="#d6c4b2",
-                cloud_lit="#f4ece2", cloud_dark="#8d8f98", cover=0.42, air=1.0, dust=2.4),
-    "night": dict(elev=42, az=-112, key="#9fb4d8", key_w=0.42, sky=0.0, exposure=2.9, haze=0.0011, haze_col="#56688c",
-                  cloud_lit="#3a4a6c", cloud_dark="#0d1424", cover=0.45, air=1.0, dust=1.0,
-                  street_wet=0.76, street_rim=0.8),
+    # Round 2: every hour is a warm key against a cool sky fill. sky_tint multiplies the sky dome (the fill).
+    "dusk": dict(elev=6.5, az=-9, key="#ffb070", key_w=11.0, sky=0.50, sky_tint=(0.80, 0.95, 1.30), exposure=-0.35,
+                 haze=0.0015, haze_col="#b9a8a2", cloud_lit="#ffc79a", cloud_dark="#46536e", cover=0.52, air=1.2, dust=1.1,
+                 lumi_glow=1.6, win_lit=0.03, win_w=3.0),
+    "day": dict(elev=34, az=-128, key="#ffe6c0", key_w=5.2, sky=0.085, sky_tint=(0.85, 0.97, 1.22), exposure=0.10,
+                haze=0.0011, haze_col="#c5cbd3", cloud_lit="#fbf3e8", cloud_dark="#c3c8d4", cover=0.50, air=1.0, dust=1.2,
+                lumi_glow=2.2, win_lit=0.0, win_w=0.0),
+    "night": dict(elev=38, az=-128, key="#7ea2f0", key_w=0.32, sky=0.0, sky_tint=(1, 1, 1), exposure=3.1, wet=0.035,
+                  haze=0.0008, haze_col="#3c4d73", cloud_lit="#2a3a5e", cloud_dark="#080d1a", cover=0.45, air=1.0, dust=1.0,
+                  lumi_glow=0.085, win_lit=0.035, win_w=0.16, lamps=True),
 }
 LOOKS["fixed"] = dict(LOOKS["dusk"])
 LK = LOOKS[A.look]
@@ -71,7 +83,13 @@ NIGHT = A.look == "night"
 # ----------------------------------------------------------------------------------------------
 # Small helpers
 # ----------------------------------------------------------------------------------------------
-bpy.ops.wm.read_factory_settings(use_empty=True)
+# Round 2: the real film Lumi (art/ext/opening/lumi/build_lumi.py: the game mesh, shaded to the concept).
+# Its assemble() starts from an empty file, so it runs first and the yard is built round her.
+sys.path.insert(0, os.path.join(REPO, "art", "ext", "opening", "lumi"))
+import build_lumi as BL  # noqa: E402
+
+LUMI_RIG = BL.assemble("rest")
+BL.materials(LUMI_RIG, LK["lumi_glow"] * (1.0 if A.look != "fixed" else 1.3))
 S = bpy.context.scene
 COL = S.collection
 STORE = bpy.data.collections.new("store")  # imported originals, never rendered
@@ -182,6 +200,16 @@ def ph_tex(nt, name, scale, vec=None, res="1k"):
     return out[0], sep.outputs[1], nm
 
 
+def bump_from(nt, colr, strength=0.5, dist=0.02):
+    """Relief from a photo's own light and dark. The meshes here have no UVs, so a tangent-space normal map
+    has no tangent to stand on (round 1 lit the street by a garbage normal: the 'snow'); a bump needs none."""
+    bw = node(nt, "ShaderNodeRGBToBW")
+    nt.links.new(colr, bw.inputs[0])
+    bn = node(nt, "ShaderNodeBump", inputs={"Strength": strength, "Distance": dist})
+    nt.links.new(bw.outputs[0], bn.inputs["Height"])
+    return bn
+
+
 def tint(nt, colr, target_hex, amount=0.7):
     """Pull a photo texture toward a palette colour while keeping its detail (overlay-like)."""
     hsv = node(nt, "ShaderNodeHueSaturation", inputs={"Saturation": 0.0, "Value": 1.0})
@@ -206,8 +234,10 @@ def box(name, size, loc=(0, 0, 0), bevel=0.0, mat=None, rot=(0, 0, 0), segs=2, p
     o.rotation_euler = rot
     COL.objects.link(o)
     if bevel > 0:
+        # Round 2: only the bevel strips are smooth. With every face smooth, a slab's flat top took its corners'
+        # leaning normals and a low sun drew a false dark band across each slab.
         for p in me.polygons:
-            p.use_smooth = True
+            p.use_smooth = max(abs(c) for c in p.normal) < 0.999
     if mat:
         me.materials.append(mat)
     if parent:
@@ -284,7 +314,8 @@ def template(path):
         b = nt.nodes.get("Principled BSDF")
         if b and b.inputs["Base Color"].is_linked:
             src = b.inputs["Base Color"].links[0].from_socket
-            hs = node(nt, "ShaderNodeHueSaturation", inputs={"Saturation": 0.55, "Value": 0.88})
+            # (periwinkle's flowers are violet, and violet is not in this world: they go to a pale grey)
+            hs = node(nt, "ShaderNodeHueSaturation", inputs={"Saturation": 0.55 if "periwinkle" not in path else 0.12, "Value": 0.88})
             nt.links.new(src, hs.inputs["Color"])
             nt.links.new(hs.outputs[0], b.inputs["Base Color"])
     for c in list(tpl.users_collection):
@@ -304,33 +335,47 @@ def prop(name, loc, rz=0.0, scale=1.0, tilt=(0, 0), parent=None):
     COL.objects.link(o)
     if parent:
         o.parent = parent
+    if name.startswith("street_lamp"):
+        o.visible_shadow = False   # a lit lamp's light must get out of its own lantern
     return o
 
 
 # ----------------------------------------------------------------------------------------------
 # Materials (the eight of the art direction page, section 3)
 # ----------------------------------------------------------------------------------------------
-def ground_mat(name, tex, scale, colour, puddles, puddle_scale, damp=0.8, tint_amt=0.75, rim=0.22, dark=1.0):
-    """Concrete and asphalt: dark, damp, with puddles that mirror the sky."""
+def ground_mat(name, tex, scale, colour, puddles, puddle_scale, damp=0.8, tint_amt=0.75, rim=0.22, dark=1.0,
+               dry=(0.74, 0.96), stains=0.5):
+    """Concrete and asphalt: dark, damp, with puddles that mirror the sky.
+    Round 2: dry ground is truly rough (dry = roughness range), so at a low angle it no longer mirrors the bright
+    horizon as a pale sheet (the round-1 'snow' at night). The wet look comes from three clear states: dry and
+    matt, damp and dark with a soft sheen, and standing water that is a real mirror. Old stains break the plane."""
     m, nt, b = new_mat(name)
     colr, rough, nm = ph_tex(nt, tex, scale)
+    nm.space = "WORLD"   # a floor: the map's up is the world's up (no UVs here, so no tangent space)
     colr = tint(nt, colr, colour, tint_amt)
     if dark != 1.0:
         colr = mix_col(nt, 1.0, colr, (dark, dark, dark, 1), "MULTIPLY")
     wp = world_pos(nt)
+    # stains: oil and old run-off, large soft shapes, darker and a little warmer or cooler than the ground
+    st = ramp(nt, noise(nt, 0.11, 4.0, 0.62, wp, w=3.1), [(0.50, 0.0), (0.70, 1.0)])
+    colr = mix_col(nt, math_n(nt, "MULTIPLY", st, stains), colr, mix_col(nt, 1.0, colr, (0.42, 0.37, 0.34, 1), "MULTIPLY"))
+    st2 = ramp(nt, noise(nt, 0.9, 5.0, 0.7, wp, w=9.7), [(0.60, 0.0), (0.74, 1.0)])
+    colr = mix_col(nt, math_n(nt, "MULTIPLY", st2, stains * 0.8), colr, mix_col(nt, 1.0, colr, (0.30, 0.29, 0.30, 1), "MULTIPLY"))
     big = noise(nt, puddle_scale, 3.0, 0.5, wp)
     small = noise(nt, puddle_scale * 5.0, 2.0, 0.5, wp)
     field = math_n(nt, "ADD", math_n(nt, "MULTIPLY", big, 0.8), math_n(nt, "MULTIPLY", small, 0.2))
-    pud = ramp(nt, field, [(puddles, 0.0), (puddles + 0.035, 1.0)])
-    wet = ramp(nt, field, [(puddles - 0.16, 0.0), (puddles, 1.0)])  # the dark damp rim round each puddle
-    colr = mix_col(nt, math_n(nt, "MULTIPLY", wet, 0.55), colr, (0.012, 0.011, 0.011, 1))
+    pud = ramp(nt, field, [(puddles, 0.0), (puddles + 0.015, 1.0)])
+    wet = ramp(nt, field, [(puddles - 0.075, 0.0), (puddles - 0.015, 1.0)])  # the dark damp rim round each puddle
+    colr = mix_col(nt, math_n(nt, "MULTIPLY", wet, 0.62), colr, (0.010, 0.010, 0.011, 1))
     nt.links.new(colr, b.inputs["Base Color"])
-    r = math_n(nt, "MULTIPLY", rough, damp)
+    r = node(nt, "ShaderNodeMapRange", inputs={"From Min": 0.2, "From Max": 0.9, "To Min": dry[0], "To Max": dry[1]})
+    nt.links.new(rough, r.inputs[0])
+    r = math_n(nt, "MULTIPLY", r.outputs[0], damp)
     r = mix_col(nt, wet, r, rim)
-    r = mix_col(nt, pud, r, 0.015)
+    r = mix_col(nt, pud, r, 0.012)
     nt.links.new(r, b.inputs["Roughness"])
-    nt.links.new(mix_col(nt, pud, 0.12, 0.5), b.inputs["Specular IOR Level"])  # dry ground stays dark at a low sun
-    nt.links.new(math_n(nt, "SUBTRACT", 1.0, pud), nm.inputs["Strength"])
+    nt.links.new(mix_col(nt, wet, 0.18, 0.5), b.inputs["Specular IOR Level"])
+    nt.links.new(math_n(nt, "SUBTRACT", 1.0, math_n(nt, "MAXIMUM", pud, math_n(nt, "MULTIPLY", wet, 0.6))), nm.inputs["Strength"])
     nt.links.new(nm.outputs[0], b.inputs["Normal"])
     return m
 
@@ -397,6 +442,7 @@ def tex_mat(name, tex, scale, colour, tint_amt=0.7, rough_mul=1.0, grime_h=0.0):
     """Brick, wood, soil: a Poly Haven set pulled to the palette, with staining from the ground up."""
     m, nt, b = new_mat(name)
     colr, rough, nm = ph_tex(nt, tex, scale)
+    nm = bump_from(nt, colr, 0.55, 0.025)
     colr = tint(nt, colr, colour, tint_amt)
     if grime_h > 0:
         z = node(nt, "ShaderNodeSeparateXYZ")
@@ -419,9 +465,9 @@ M = {}
 
 def build_materials():
     # At night a damp street mirrors the whole sky at a low angle and reads as snow, so the night look keeps it drier.
-    M["asphalt"] = ground_mat("asphalt", "worn_asphalt", 0.22, "#4a3d37", LK.get("street_wet", 0.62), 0.2, damp=1.0, tint_amt=0.95,
-                              rim=LK.get("street_rim", 0.42), dark=0.62)
-    M["slab"] = ground_mat("slab", "concrete_pavement", 0.3, P["slab"], 0.58, 0.33, damp=0.6, tint_amt=0.85)
+    M["asphalt"] = ground_mat("asphalt", "worn_asphalt", 0.22, "#51443e", 0.625 - LK.get("wet", 0.0), 0.17, damp=1.0, tint_amt=0.95, rim=0.36, dark=1.45)
+    M["slab"] = ground_mat("slab", "concrete_pavement", 0.3, "#75625d", 0.60 - LK.get("wet", 0.0), 0.27, damp=1.0, tint_amt=0.85, rim=0.32,
+                           dry=(0.62, 0.9), stains=0.7)
     M["kerb"] = tex_mat("kerb", "dirty_concrete", 0.45, "#7c6a64", 0.6, 0.85, 0.0)
     M["brick_a"] = tex_mat("brick_a", "red_brick", 0.42, P["brick"], 0.72, 1.0, 2.2)
     M["brick_b"] = tex_mat("brick_b", "brick_wall_02", 0.42, "#5b4640", 0.72, 1.0, 2.2)
@@ -444,11 +490,13 @@ def build_materials():
     M["glass"] = plain("glass_dark", "#06080a", 0.06)
     M["glass"].node_tree.nodes["Principled BSDF"].inputs["Coat Weight"].default_value = 0.4
     M["window"] = plain("window", "#0b0e12", 0.12)
+    M["win_lit_a"] = plain("win_lit_a", "#3a2a18", 0.6, emit=P["lamp"], strength=LK.get("win_w", 0.0))
+    M["win_lit_b"] = plain("win_lit_b", "#3a2a18", 0.6, emit="#ffb070", strength=LK.get("win_w", 0.0) * 0.55)
     M["board"] = plain("sign_board", "#b8a98c", 0.7, bump=0.3)
     M["cloth"] = plain("cloth", "#8f7a66", 0.95, bump=0.6)
     M["cable"] = plain("cable", "#151516", 0.6)
     M["lamp_off"] = plain("lamp_off", "#3a3835", 0.25)
-    M["lamp_on"] = plain("lamp_on", "#fff2dc", 0.3, emit=P["lamp"], strength=28.0)
+    M["lamp_on"] = plain("lamp_on", "#fff2dc", 0.3, emit=P["lamp"], strength=28.0 if not NIGHT else 1.2)
     M["hazard"] = hazard_mat()
 
 
@@ -463,6 +511,7 @@ def hazard_mat():
     wear = ramp(nt, noise(nt, 7.0, 7.0, 0.7, wp), [(0.42, 0.0), (0.62, 1.0)])
     colr = mix_col(nt, stripe, srgb("#252322"), srgb(P["hazard"]))
     conc, rough, nm = ph_tex(nt, "dirty_concrete", 0.45)
+    nm = bump_from(nt, conc, 0.5, 0.02)
     colr = mix_col(nt, wear, colr, tint(nt, conc, "#7c6a64", 0.6))
     nt.links.new(colr, b.inputs["Base Color"])
     nt.links.new(rough, b.inputs["Roughness"])
@@ -562,19 +611,19 @@ def build_bench():
     # Arm lamp: base, two arms, a shade you can see the bulb in. Off until the bench is fixed.
     lamp = empty("lamp", (0.95, 0.3, 0.95), parent=root)
     cyl("lamp_base", 0.07, 0.03, (0, 0, 0), M["steel_dark"], parent=lamp)
-    a1 = math.radians(18 if not FIXED else 12)
+    a1 = math.radians(18 if not (FIXED or NIGHT) else 12)
     cyl("lamp_arm1", 0.012, 0.55, (0, 0, 0.03), M["steel"], rot=(a1, 0, 0), segs=10, parent=lamp)
     j = Vector((0, -math.sin(a1) * 0.55, 0.03 + math.cos(a1) * 0.55))
-    a2 = math.radians(105 if not FIXED else 78)
+    a2 = math.radians(105 if not (FIXED or NIGHT) else 78)
     cyl("lamp_arm2", 0.012, 0.5, j, M["steel"], rot=(a2, 0, 0), segs=10, parent=lamp)
     cyl("lamp_knuckle", 0.022, 0.05, j + Vector((-0.025, 0, 0)), M["steel_dark"], rot=(0, math.radians(90), 0), segs=10, parent=lamp)
     h = j + Vector((0, -math.sin(a2) * 0.5, math.cos(a2) * 0.5))
-    droop = math.radians(200 if not FIXED else 168)
+    droop = math.radians(200 if not (FIXED or NIGHT) else 168)
     shade = cyl("lamp_shade", 0.05, 0.14, h + Vector((0, 0, 0.02)), teal, rot=(droop, 0, 0), segs=20, r2=0.11, parent=lamp)
-    bulb = cyl("lamp_bulb", 0.04, 0.03, (0, 0, 0.1), M["lamp_on"] if FIXED else M["lamp_off"], segs=14, parent=shade)
-    if FIXED:
+    bulb = cyl("lamp_bulb", 0.04, 0.03, (0, 0, 0.1), M["lamp_on"] if (FIXED or NIGHT) else M["lamp_off"], segs=14, parent=shade)
+    if FIXED or NIGHT:
         l = bpy.data.lights.new("bench_lamp", "SPOT")
-        l.energy = 420
+        l.energy = 420 if FIXED else 18.0
         l.color = srgb(P["lamp"])[:3]
         l.spot_size = math.radians(115)
         l.spot_blend = 0.6
@@ -651,77 +700,32 @@ def lumi_face_mat(root, glow, lids):
     return m
 
 
+LUMI_HOVER = 0.16   # the film model's own hover height (build_lumi.stage)
+LUMI = {}
+
+
 def build_lumi(at, yaw, pose):
-    """pose 'wake': set down on the slab, head hanging, eyes a thread of light, one red low-power pip.
-    pose 'up': hovering, awake but faint, as play begins."""
-    wake = pose == "wake"
-    root = empty("lumi", (at[0], at[1], PAD_Z + (-0.125 if wake else 0.14)), (math.radians(-3) if wake else 0, math.radians(4) if wake else 0, yaw))
-    core = 0.04 if not FIXED else 0.3  # Bloom Core level; the eyes and rings scale with it
-    eye = (1.5 if wake else 4.0) if not FIXED else 12.0
-    lm = {
-        "paint": enamel("lumi_paint", P["shell"], 0.42, 0.2, 0.5, 0.32),
-        "trim": plain("lumi_trim", "#696f78", 0.45, 0.3, bump=0.1),
-        "plate": plain("lumi_plate", "#c9c2b5", 0.5, bump=0.1),
-        "dark": plain("lumi_dark", "#1d2024", 0.5, bump=0.1),
-        "steel": M["steel"], "claw": plain("lumi_claw", "#99948e", 0.4, 0.8), "cable": M["cable"],
-        "accent": enamel("lumi_accent", P["orange"], 0.45, 0.2, 0.3, 0.2), "latch": M["steel_dark"],
-        "lamp_accent": plain("lumi_lamp", "#c98a1f", 0.4),
-        "paddle": enamel("lumi_paddle", "#d9942b", 0.45, 0.2, 0.0, 0.1), "paddle_edge": M["steel_dark"],
-        "fin": plain("lumi_fin", "#1f4d59", 0.4),
-        "screen": M["glass"],
-        "glow": plain("lumi_glow", "#0c2a2e", 0.3, emit=P["cyan"], strength=eye * (0.12 if wake else 0.4)),
-        "glow_soft": plain("lumi_glow_soft", "#0c2a2e", 0.3, emit=P["cyan"], strength=eye * 0.2),
-        "thruster": M["steel_dark"],
-        "thruster_core": plain("lumi_thruster", "#0c2a2e", 0.3, emit=P["cyan"], strength=0.0 if wake else eye * 0.9),
-    }
-    before = set(bpy.data.objects)
-    bpy.ops.import_scene.gltf(filepath=os.path.join(REPO, "art", "models", "aurora", "aurora.glb"))
-    parts = {o.name: o for o in bpy.data.objects if o not in before}
-    head = empty("lumi_head", (0, 0, 0.64), parent=root)
-    head.rotation_euler = (math.radians(-30), math.radians(9), math.radians(-10)) if wake else (math.radians(-4), 0, math.radians(8))
-    lm["face"] = lumi_face_mat(head, eye, 0.0)
-    for name, o in parts.items():
-        if o.type != "MESH":
-            continue
-        for i, slot in enumerate(o.material_slots):
-            base = slot.material.name.split(".")[0]
-            if base in lm:
-                slot.material = lm[base]
-        if name.startswith("finger"):
-            o.hide_render = True
-            continue
-        w = o.matrix_world.copy()
-        if name in ("head", "visor", "ears", "antenna"):
-            o.parent = head
-            o.matrix_parent_inverse = Matrix.Translation((0, 0, -0.64))
-            o.matrix_basis = w
-        else:
-            o.parent = root
-            o.matrix_basis = w
-        if wake and name.startswith("arm_"):
-            pass
-    # Fingers: three per wrist, from the model's own finger mesh.
-    fin, tip = parts.get("finger"), parts.get("finger_tip")
-    for side in ("l", "r"):
-        wr = parts.get("arm_wrist_" + side)
-        if not (fin and wr):
-            continue
-        c = sum((wr.matrix_world @ Vector(v) for v in wr.bound_box), Vector()) / 8
-        cl = root.matrix_world.inverted() @ c if False else None
-    # The one warning light: signal red means low power (art direction, section 4).
-    if not FIXED:
-        pip = plain("lumi_pip", "#200806", 0.3, emit=P["red"], strength=14.0)
-        cyl("low_power_pip", 0.012, 0.04, (0.066, 0.238, 0.515), pip, rot=(math.radians(-90), 0, 0), segs=12, parent=root)
-    if not wake:
-        l = bpy.data.lights.new("hover", "POINT")
-        l.energy = 1.0 if not FIXED else 5.0
-        l.color = srgb(P["cyan"])[:3]
-        l.shadow_soft_size = 0.12
-        lo = bpy.data.objects.new("hover", l)
-        COL.objects.link(lo)
-        lo.parent = root
-        lo.location = (0, 0, 0.06)
+    """The film Lumi (LUMI_RIG, assembled at the top of the file) set down in the yard. yaw 0 faces +Y."""
+    root = empty("lumi_at", (at[0], at[1], PAD_Z + LUMI_HOVER), (0, 0, yaw + LUMI_FRONT))
+    r = LUMI_RIG["root"]
+    r.parent = root
+    r.matrix_parent_inverse = Matrix.Identity(4)
+    r.location = (0, 0, 0)
+    # The hover ring's light on the ground: small, cyan, hers alone.
+    l = bpy.data.lights.new("hover", "POINT")
+    l.energy = LK.get("hover_w", 2.2 * LK["lumi_glow"])
+    l.color = srgb(P["cyan"])[:3]
+    l.shadow_soft_size = 0.14
+    lo = bpy.data.objects.new("hover", l)
+    COL.objects.link(lo)
+    lo.parent = root
+    lo.location = (0, 0, -0.05)
+    lo.visible_glossy = False   # the light is felt, not seen: no glowing ball in the puddles
+    LUMI.update(root=root, rig=LUMI_RIG, light=lo)
     return root
+
+
+LUMI_FRONT = 0.0  # the glb's front after import, against this file's +Y
 
 
 # ----------------------------------------------------------------------------------------------
@@ -731,60 +735,16 @@ POD_AT = (-6.6, 14.2)
 
 
 def build_pod():
-    root = empty("pod", (POD_AT[0], POD_AT[1], -0.14), (0.16, 0.1, math.radians(8)))
-    segs = 12
-    # (radius, height, material) rings of the faceted gumdrop: heat shield, body, shoulder, collar, cap.
-    prof = [(0.0, 0.0, "heat"), (0.95, 0.0, "heat"), (1.22, 0.16, "heat"), (1.24, 0.3, "orange_soot"), (1.16, 0.42, "shell_soot"),
-            (1.1, 1.0, "shell_soot"), (0.93, 1.6, "shell_soot"), (0.915, 1.66, "graphite"), (0.8, 1.9, "glass"), (0.74, 1.96, "shell_soot"),
-            (0.52, 2.02, "graphite"), (0.5, 2.14, "orange_soot"), (0.34, 2.26, "shell_soot"), (0.0, 2.26, "shell_soot")]
-    names = []
-    bm = bmesh.new()
-    rings = []
-    for (r, z, _m) in prof:
-        if r == 0:
-            rings.append([bm.verts.new((0, 0, z))])
-        else:
-            rings.append([bm.verts.new((r * math.cos((i + 0.5) / segs * math.tau), r * math.sin((i + 0.5) / segs * math.tau), z)) for i in range(segs)])
-    me = bpy.data.meshes.new("pod_shell")
-    for k in range(len(prof) - 1):
-        a, b_, mname = rings[k], rings[k + 1], prof[k + 1][2]
-        if mname not in names:
-            names.append(mname)
-        for i in range(segs):
-            j = (i + 1) % segs
-            door = k in (4, 5) and i in (8, 9, 10)  # the door is the missing patch of the shell
-            if door:
-                continue
-            if len(a) == 1:
-                f = bm.faces.new((a[0], b_[i], b_[j]))
-            elif len(b_) == 1:
-                f = bm.faces.new((a[i], a[j], b_[0]))
-            else:
-                f = bm.faces.new((a[i], a[j], b_[j], b_[i]))
-            f.material_index = names.index(mname)
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    bm.to_mesh(me)
-    bm.free()
-    for n in names:
-        me.materials.append(M[n])
-    shell = bpy.data.objects.new("pod_shell", me)
-    COL.objects.link(shell)
-    shell.parent = root
-    # Cabin: dark, with the cradle and the seed tray's small green inside (the film leaves it there).
-    cyl("cabin", 0.9, 1.25, (0, 0, 0.38), M["graphite"], segs=12, parent=root)
-    ang = (9.5 + 0.5) / segs * math.tau
-    dx, dy = math.cos(ang), math.sin(ang)
-    ramp_o = box("door", (1.0, 0.07, 1.2), (dx * 1.75, dy * 1.75, 0.3), 0.02, M["shell_soot"], parent=root)
-    ramp_o.rotation_euler = (math.radians(-80), 0, ang - math.pi / 2)
-    for i in range(3):
-        a = i / 3 * math.tau + 0.5
-        leg = cyl("leg", 0.06, 0.6, (math.cos(a) * 1.05, math.sin(a) * 1.05, 0.02), M["steel_dark"], segs=10, parent=root)
-        leg.rotation_euler = (0, math.radians(28), a)
-        cyl("leg_pad", 0.2, 0.05, (math.cos(a) * 1.4, math.sin(a) * 1.4, -0.02), M["steel_dark"], segs=14, parent=root)
-    for i in range(4):
-        a = i / 4 * math.tau + 0.3
-        b = box("thruster_block", (0.22, 0.3, 0.2), (math.cos(a) * 0.86, math.sin(a) * 0.86, 1.78), 0.02, M["graphite"], parent=root)
-        b.rotation_euler = (0, 0, a)
+    """Round 2: THE pod (art/ext/opening/source/shared/pod.py, after story/escape_pod.gd), hatch down, standing
+    a little off level in broken asphalt. Its door (-Y) is turned toward the yard."""
+    sys.path.insert(0, os.path.join(REPO, "art", "ext", "opening", "source", "shared"))
+    import pod as POD
+    root = POD.build_pod(COL, hatch_open=1.0)
+    root.location = (POD_AT[0], POD_AT[1], -0.03)
+    root.rotation_euler = (0.045, 0.03, math.radians(24))
+    light = bpy.data.objects.get(root.get("cabin_light", ""))
+    if light is not None:
+        light.data.energy *= LK.get("cabin_k", 1.0)
     # The furrow: a berm of thrown-up dirt and broken asphalt behind and beside it.
     px, py = POD_AT
     back = Vector((-0.83, 0.55, 0))
@@ -872,7 +832,62 @@ def smoke(base):
 # ----------------------------------------------------------------------------------------------
 # The town: low brick and stone, windows set in, nothing lit
 # ----------------------------------------------------------------------------------------------
-def building(name, x, y, w, d, floors, mat, yaw=0.0, shop=True, floor_h=3.2, cornice=True):
+RW = random.Random(A.seed * 31 + 5)   # windows and ivy draw from their own stream, so the layout stays put
+_IVY = {}
+
+
+def ivy_mat(seed):
+    """Ivy on a wall, seen from the yard: a ragged olive mass that climbs from the ground, thick low and
+    thinning upward, with leaf-sized light and dark. One quad per patch; the shape is in the shader."""
+    if seed in _IVY:
+        return _IVY[seed]
+    m, nt, b = new_mat("ivy%d" % seed)
+    oc = obj_coord(nt)
+    wp = world_pos(nt)
+    s = node(nt, "ShaderNodeSeparateXYZ")
+    nt.links.new(oc, s.inputs[0])
+    u = math_n(nt, "MULTIPLY", math_n(nt, "ABSOLUTE", s.outputs[0]), 2.0)   # 0 centre .. 1 edge
+    v = s.outputs[2]                                                       # 0 ground .. 1 top
+    off = node(nt, "ShaderNodeVectorMath", operation="ADD", inputs={1: (seed * 13.7, seed * 5.1, 0)})
+    nt.links.new(wp, off.inputs[0])
+    big = noise(nt, 0.35, 4.0, 0.6, off.outputs[0])
+    leaf = noise(nt, 7.0, 3.0, 0.6, off.outputs[0])
+    shape = math_n(nt, "MULTIPLY", math_n(nt, "SUBTRACT", 1.0, math_n(nt, "POWER", v, 1.6)), math_n(nt, "SUBTRACT", 1.0, math_n(nt, "POWER", u, 2.5)))
+    field = math_n(nt, "ADD", math_n(nt, "ADD", shape, math_n(nt, "MULTIPLY", math_n(nt, "SUBTRACT", big, 0.5), 1.5)),
+                   math_n(nt, "MULTIPLY", math_n(nt, "SUBTRACT", leaf, 0.5), 0.5))
+    alpha = math_n(nt, "GREATER_THAN", field, 0.42)
+    colr = ramp(nt, leaf, [(0.3, srgb("#26381c")), (0.55, srgb(P["leaf_shade"])), (0.8, srgb(P["leaf_mid"]))])
+    colr = mix_col(nt, ramp(nt, big, [(0.4, 0.0), (0.7, 0.35)]), colr, srgb("#6a5a2c"))   # some of it dead and brown
+    nt.links.new(colr, b.inputs["Base Color"])
+    nt.links.new(alpha, b.inputs["Alpha"])
+    b.inputs["Roughness"].default_value = 0.55
+    bn = node(nt, "ShaderNodeBump", inputs={"Strength": 1.0, "Distance": 0.12})
+    nt.links.new(leaf, bn.inputs["Height"])
+    nt.links.new(bn.outputs[0], b.inputs["Normal"])
+    _IVY[seed] = m
+    return m
+
+
+def ivy(base, ux, n_out, width, height, parent):
+    """base: on the wall at the ground, the patch's middle. Object space: X along the wall (-0.5..0.5), Z up (0..1)."""
+    bm = bmesh.new()
+    vs = [bm.verts.new(c) for c in ((-0.5, 0, 0), (0.5, 0, 0), (0.5, 0, 1), (-0.5, 0, 1))]
+    bm.faces.new(vs)
+    me = bpy.data.meshes.new("ivy")
+    bm.to_mesh(me)
+    bm.free()
+    me.materials.append(ivy_mat(RW.randint(0, 3)))
+    o = bpy.data.objects.new("ivy", me)
+    COL.objects.link(o)
+    o.parent = parent
+    o.location = base
+    o.rotation_euler = (0, 0, math.atan2(ux.y, ux.x))
+    o.scale = (width, 1, height)
+    o.visible_shadow = False
+    return o
+
+
+def building(name, x, y, w, d, floors, mat, yaw=0.0, shop=True, floor_h=3.2, cornice=True, ivy_ok=None):
     """A block with real window reveals. x, y: centre of the footprint."""
     root = empty(name, (x, y, 0), (0, 0, yaw))
     h = floors * floor_h + 0.9
@@ -912,6 +927,8 @@ def building(name, x, y, w, d, floors, mat, yaw=0.0, shop=True, floor_h=3.2, cor
                 q = [v - n_out * 0.2 for v in p]
                 f = bm.faces.new([bm.verts.new(v) for v in q])
                 f.material_index = glass_i
+                if lit_ok and j > 1 and RW.random() < LK.get("win_lit", 0.0):
+                    f.material_index = 4 + RW.randint(0, 1)   # someone's lamp, or a fire: very few
                 for a in range(4):
                     b2 = (a + 1) % 4
                     f = bm.faces.new([bm.verts.new(v) for v in (p[a], p[b2], q[b2], q[a])])
@@ -924,6 +941,22 @@ def building(name, x, y, w, d, floors, mat, yaw=0.0, shop=True, floor_h=3.2, cor
                 frames.append((cx + Vector((0, 0, (zs[j] + zs[j + 1]) / 2)) - n_out * 0.17, (0.05, 0.05, zs[j + 1] - zs[j]), ux, "graphite"))
                 frames.append((cx + Vector((0, 0, zs[j] + (zs[j + 1] - zs[j]) * 0.62)) - n_out * 0.17, (ww, 0.05, 0.05), ux, "graphite"))
     hw, hd = w / 2, d / 2
+    lit_ok = name.startswith(("back", "side", "mid"))
+    if ivy_ok is None:
+        ivy_ok = name.startswith(("back", "side"))
+    if ivy_ok:
+        sides = [(Vector((-hw, -hd, 0)), Vector((1, 0, 0)), w, Vector((0, -1, 0))), (Vector((hw, -hd, 0)), Vector((0, 1, 0)), d, Vector((1, 0, 0))),
+                 (Vector((hw, hd, 0)), Vector((-1, 0, 0)), w, Vector((0, 1, 0))), (Vector((-hw, hd, 0)), Vector((0, -1, 0)), d, Vector((-1, 0, 0)))]
+        for (og, ux, ln, no) in sides:
+            if RW.random() < 0.62:
+                iw = RW.uniform(3.0, min(8.0, ln * 0.7))
+                ih = RW.uniform(0.45, 0.95) * h
+                at = RW.choice((iw / 2 - 0.4, ln - iw / 2 + 0.4, RW.uniform(iw / 2, ln - iw / 2)))
+                ivy(og + ux * at + no * 0.07, ux, no, iw, ih, root)
+            if RW.random() < 0.7:   # a downpipe near a corner
+                px = RW.choice((0.35, ln - 0.35))
+                c = og + ux * px + no * 0.09
+                cyl("downpipe", 0.055, h - 0.5, (c.x, c.y, 0.0), M["steel_dark"], segs=8, parent=root)
     facade(Vector((-hw, -hd, 0)), Vector((1, 0, 0)), w, Vector((0, -1, 0)))
     facade(Vector((hw, -hd, 0)), Vector((0, 1, 0)), d, Vector((1, 0, 0)))
     facade(Vector((hw, hd, 0)), Vector((-1, 0, 0)), w, Vector((0, 1, 0)))
@@ -934,7 +967,7 @@ def building(name, x, y, w, d, floors, mat, yaw=0.0, shop=True, floor_h=3.2, cor
     me = bpy.data.meshes.new(name)
     bm.to_mesh(me)
     bm.free()
-    for mm in (mat, M["window"], M["stone"], M["roof"]):
+    for mm in (mat, M["window"], M["stone"], M["roof"], M["win_lit_a"], M["win_lit_b"]):
         me.materials.append(mm)
     o = bpy.data.objects.new(name, me)
     COL.objects.link(o)
@@ -1001,6 +1034,10 @@ def build_town():
     for i, (x, y, w, d, fl, mi) in enumerate([(-33, 8, 12, 18, 3, 1), (-35, -14, 12, 16, 4, 0), (31, 10, 12, 16, 4, 2), (33, -10, 13, 16, 3, 3),
                                               (-30, -38, 16, 14, 4, 2), (4, -44, 22, 14, 4, 0), (32, -36, 14, 14, 3, 1)]):
         building("side%d" % i, x, y, w, d, fl, mats[mi])
+    # Round 2: the game camera is wide (fov 70): close the left and right of the square too.
+    for i, (x, y, w, d, fl, mi) in enumerate([(-50, 30, 16, 20, 3, 2), (-56, 6, 14, 18, 4, 0), (-70, 54, 18, 14, 4, 1), (-58, -18, 14, 16, 3, 3),
+                                              (52, 28, 16, 18, 3, 0), (56, 4, 14, 20, 4, 1), (64, 56, 18, 14, 3, 2)]):
+        building("sideb%d" % i, x, y, w, d, fl, mats[mi], cornice=True)
     # The street the sun sets in ends in more town, not in a bright horizon: nothing here may read as open water.
     building("street_end", -30, 176, 96, 14, 4, mats[1], shop=False, cornice=False)
     heap(-6.0, 66.0, 2.4, 9, 4)
@@ -1076,47 +1113,87 @@ def on_pad(x, y, margin=0.0):
     return PAD[0] - margin < x < PAD[2] + margin and PAD[1] - margin < y < PAD[3] + margin
 
 
-def heap(cx, cy, radius, n_big, n_small, z=0.0):
+THEMES = {
+    # each heap is one kind of thing first, so it has a name: "the monitors", "the boxes", "the tyres", "the bags"
+    "screens": (["Television_01", "Television_01", "vintage_microwave", "classic_laptop", "boombox", "Television_01", "electric_stove"],
+                ["circuit_board", "circuit_board", "clipboard", "can_rusted"]),
+    "boxes": (["cardboard_box_01", "cardboard_box_01", "cardboard_box_01", "wooden_crate_02", "plastic_crate_01", "cement_bag"],
+              ["long_life_food", "russian_food_cans_01", "jug_01", "can_rusted"]),
+    "tyres": (["old_tyre", "old_tyre", "old_tyre", "rusted_wheel_rim_01", "Barrel_01", "plastic_jerrycan", "rusted_wheel_rim_02"],
+              ["can_rusted", "plastic_bottle_gallon", "jug_01"]),
+    "bags": (["trashbag", "trashbag", "trashbag", "compost_bag_02", "cardboard_box_01", "industrial_pastic_container"],
+             ["plastic_bottle_gallon", "wine_bottles_01", "can_rusted", "russian_food_cans_01"]),
+}
+THEMES["mixed"] = (HEAP_BIG, HEAP_SMALL)
+
+
+def heap(cx, cy, radius, n_big, n_small, z=0.0, theme="mixed"):
+    """A pile: big things packed close and leaning on each other, a second layer on top in the middle, the small
+    things at its foot. Nothing strays far: the ground between heaps stays clear."""
+    bigs, smalls = THEMES[theme]
     placed = []
     for i in range(n_big):
-        for _try in range(20):
-            a, r = R.uniform(0, math.tau), radius * math.sqrt(R.random()) * 0.8
+        for _try in range(30):
+            a, r = R.uniform(0, math.tau), radius * math.sqrt(R.random()) * 0.72
             x, y = cx + math.cos(a) * r, cy + math.sin(a) * r
-            if all(math.hypot(x - px, y - py) > 0.55 for px, py in placed):
+            if all(math.hypot(x - px, y - py) > 0.5 for px, py in placed):
                 break
         placed.append((x, y))
-        name = R.choice(HEAP_BIG)
-        tilt = (R.uniform(-0.12, 0.12), R.uniform(-0.12, 0.12))
+        name = R.choice(bigs)
+        tilt = (R.uniform(-0.16, 0.16), R.uniform(-0.16, 0.16))
         if name in ("old_tyre", "Barrel_01") and R.random() < 0.3:
             tilt = (R.uniform(-0.05, 0.05), R.uniform(-0.05, 0.05))
-        prop(name, (x, y, z - R.uniform(0.01, 0.04)), R.uniform(0, math.tau), R.uniform(0.9, 1.15), tilt)
+        prop(name, (x, y, z - R.uniform(0.01, 0.04)), R.uniform(0, math.tau), R.uniform(0.95, 1.2), tilt)
+    for i in range(max(1, n_big // 4)):   # the top layer
+        a, r = R.uniform(0, math.tau), radius * 0.25 * R.random()
+        name = R.choice([b for b in bigs if b not in ("Barrel_01", "electric_stove", "industrial_pastic_container")])
+        prop(name, (cx + math.cos(a) * r, cy + math.sin(a) * r, z + R.uniform(0.32, 0.42)), R.uniform(0, math.tau), R.uniform(0.9, 1.05),
+             (R.uniform(-0.3, 0.3), R.uniform(-0.3, 0.3)))
     for i in range(n_small):
-        a, r = R.uniform(0, math.tau), radius * math.sqrt(R.random()) * 1.25
+        a, r = R.uniform(0, math.tau), radius * (0.55 + 0.5 * R.random())
         x, y = cx + math.cos(a) * r, cy + math.sin(a) * r
         lying = R.random() < 0.6
-        prop(R.choice(HEAP_SMALL), (x, y, z + (0.035 if lying else 0.0)), R.uniform(0, math.tau), R.uniform(0.9, 1.2),
+        prop(R.choice(smalls), (x, y, z + (0.035 if lying else 0.0)), R.uniform(0, math.tau), R.uniform(0.9, 1.2),
              (math.radians(90) if lying else R.uniform(-0.1, 0.1), R.uniform(-0.1, 0.1)))
 
 
+def drain(x, y, rz=0.0, z=0.0):
+    """A cast-iron gully grate at the kerb: a frame, bars, and a black pit under them."""
+    root = empty("drain", (x, y, z), (0, 0, rz))
+    box("drain_pit", (0.52, 0.36, 0.02), (0, 0, 0.002), 0, plain("pit", "#020202", 0.9), parent=root, segs=1)
+    for sx in (-0.27, 0.27):
+        box("drain_frame", (0.04, 0.42, 0.03), (sx, 0, 0.012), 0.004, M["steel_dark"], parent=root, segs=1)
+    for sy in (-0.2, 0.2):
+        box("drain_frame", (0.58, 0.04, 0.03), (0, sy, 0.012), 0.004, M["steel_dark"], parent=root, segs=1)
+    for k in range(7):
+        box("drain_bar", (0.03, 0.38, 0.025), (-0.21 + k * 0.07, 0, 0.011), 0.003, M["steel_dark"], parent=root, segs=1)
+
+
 def build_trash_and_weeds():
-    # Heaps round the yard on the asphalt; the slab itself is nearly clear, so the bench reads alone.
-    for (cx, cy, r, nb, ns) in [(-10.5, -1.0, 2.0, 8, 12), (10.3, 3.5, 1.9, 8, 12), (4.5, 13.2, 2.2, 9, 12), 
-                                (11.5, 11.5, 1.6, 6, 8), (-12.5, -9.5, 2.2, 8, 10), (10.5, -8.5, 2.0, 8, 10), (-16.5, 12.5, 2.2, 8, 9),
-                                (16.5, -1.0, 2.0, 7, 8), (-1.0, 21.5, 2.4, 9, 10), (12.0, 22.0, 2.0, 7, 8), (-13.0, 22.0, 2.2, 8, 8),
-                                (20.0, 18.0, 2.0, 7, 6), (-21.0, -2.0, 2.2, 8, 6), (0.5, -13.5, 2.2, 8, 10), (19.0, 8.0, 1.6, 6, 6)]:
-        heap(cx, cy, r, nb, ns)
-    # A little on the slab: what the wind brought.
-    heap(-4.8, 5.6, 0.8, 2, 4, PAD_Z)
-    heap(6.0, 2.4, 0.7, 2, 3, PAD_Z)
-    for i in range(10):
-        x, y = R.uniform(PAD[0] + 0.5, PAD[2] - 0.5), R.uniform(PAD[1] + 0.5, PAD[3] - 0.5)
-        if math.hypot(x - BENCH_AT[0], y - BENCH_AT[1]) < 2.0 or math.hypot(x, y - 1.0) < 1.6:
-            continue
-        prop(R.choice(HEAP_SMALL), (x, y, PAD_Z + 0.035), R.uniform(0, 6), 1.0, (math.radians(90), 0))
+    # Round 2: fewer, bigger, denser heaps, each of one kind, with bare ground between. Two stand on the slab in
+    # the foreground of the play camera, left and right of the lane from Lumi to the bench.
+    for (cx, cy, r, nb, ns, th) in [(-10.5, -1.0, 2.0, 13, 8, "bags"), (10.4, 4.2, 1.9, 12, 8, "boxes"), (5.6, 13.6, 2.2, 14, 9, "screens"),
+                                    (12.5, 12.0, 1.7, 9, 6, "tyres"), (-12.5, -9.5, 2.2, 12, 8, "mixed"), (10.5, -8.5, 2.0, 11, 7, "bags"),
+                                    (-17.0, 12.5, 2.3, 13, 7, "boxes"), (17.5, -1.0, 2.0, 10, 6, "screens"), (-1.5, 22.5, 2.5, 15, 8, "tyres"),
+                                    (12.5, 23.5, 2.1, 12, 6, "bags"), (-13.5, 23.0, 2.3, 13, 6, "screens"), (21.0, 18.0, 2.0, 10, 5, "boxes"),
+                                    (-21.5, -2.0, 2.2, 11, 5, "tyres"), (0.5, -13.5, 2.2, 11, 7, "boxes"), (-4.0, 34.0, 2.4, 13, 6, "bags"),
+                                    (7.0, 31.0, 2.0, 10, 5, "mixed")]:
+        heap(cx, cy, r, nb, ns, 0.0, th)
+    heap(-4.4, -1.2, 1.25, 8, 7, PAD_Z, "screens")
+    heap(4.3, -2.9, 1.15, 7, 6, PAD_Z, "boxes")
+    heap(-5.3, 5.8, 1.1, 6, 4, PAD_Z, "tyres")
+    # A little on the slab: what the wind brought. Singles, far apart.
+    for (x, y, n) in ((-1.9, 2.6, "can_rusted"), (1.2, -3.6, "plastic_bottle_gallon"), (-2.6, 6.9, "clipboard"), (6.3, 0.6, "can_rusted"),
+                      (0.4, 7.6, "jug_01"), (-6.4, 1.9, "russian_food_cans_01")):
+        prop(n, (x, y, PAD_Z + 0.035), R.uniform(0, 6), 1.0, (math.radians(90), 0))
     prop("hand_truck", (4.3, 4.4, PAD_Z), 2.4)
     prop("plastic_monobloc_chair_01", (5.6, 6.2, PAD_Z), 2.5)
     prop("metal_trash_can", (3.9, 2.7, PAD_Z), 0.3)
-    prop("WetFloorSign_01", (-5.9, -3.5, PAD_Z + 0.02), 1.0, 1.0, (math.radians(84), 0))
+    prop("WetFloorSign_01", (-5.9, -3.9, PAD_Z + 0.02), 1.0, 1.0, (math.radians(84), 0))
+    drain(-8.05, 2.2, math.pi / 2)
+    drain(2.4, 9.55, 0.0)
+    drain(8.05, -4.6, math.pi / 2)
+    drain(-6.0, 41.0, 0.0)
     # Weeds: in the joints at the pad's edge and round the bench's feet. Olive and moss, in clumps.
     spots = []
     for i in range(70):
@@ -1129,7 +1206,7 @@ def build_trash_and_weeds():
     for i in range(9):
         a = R.uniform(0, math.tau)
         spots.append((BENCH_AT[0] + math.cos(a) * R.uniform(0.9, 1.3) * 1.2, BENCH_AT[1] + 0.2 + math.sin(a) * 0.55, PAD_Z))
-    for i in range(26):  # along slab joints
+    for i in range(44):  # along slab joints: weeds in the cracks
         if R.random() < 0.5:
             spots.append((PAD[0] + 3 * R.randint(1, 4) + R.uniform(-0.02, 0.02), R.uniform(PAD[1], PAD[3]), PAD_Z - 0.01))
         else:
@@ -1138,14 +1215,66 @@ def build_trash_and_weeds():
         x, y = R.uniform(-26, 26), R.uniform(-16, 28)
         if not on_pad(x, y, 0.6):
             spots.append((x, y, 0.0))
+    lx, ly = LUMI_AT
     for (x, y, z) in spots:
-        if math.hypot(x, y - 1.0) < 1.2 or math.hypot(x + 0.2, y - 2.6) < 0.9:
+        if math.hypot(x - lx, y - ly) < 1.3 or math.hypot(x + 0.2, y - 2.6) < 0.9:
             continue
         prop(R.choice(WEEDS), (x, y, z), R.uniform(0, 6), R.uniform(0.6, 1.15))
     for i in range(14):
         x, y = R.uniform(-22, 22), R.uniform(-12, 26)
         if not on_pad(x, y, 1.0):
             prop("moss_01", (x, y, 0.0), R.uniform(0, 6), R.uniform(0.8, 1.6))
+
+
+# ---------- the one amber guide (art direction 4: amber = the next step). A thin soft column of light, no ring.
+GUIDE = {}
+
+
+def build_guide(level):
+    m = bpy.data.materials.new("guide")
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.remove(nt.nodes["Principled BSDF"])
+    em = node(nt, "ShaderNodeEmission", inputs={"Color": srgb(P["amber"]), "Strength": LK.get("guide_w", 6.0)})
+    tr = node(nt, "ShaderNodeBsdfTransparent")
+    mx = node(nt, "ShaderNodeMixShader")
+    lw = node(nt, "ShaderNodeLayerWeight", inputs={"Blend": 0.5})
+    soft = math_n(nt, "POWER", math_n(nt, "SUBTRACT", 1.0, lw.outputs["Facing"]), 2.2)   # bright down the middle, gone at the edge
+    s = node(nt, "ShaderNodeSeparateXYZ")
+    nt.links.new(obj_coord(nt), s.inputs[0])
+    fade = ramp(nt, math_n(nt, "DIVIDE", s.outputs[2], GUIDE_H), [(0.0, 0.0), (0.05, 1.0), (0.3, 0.55), (1.0, 0.0)])
+    val = node(nt, "ShaderNodeValue")
+    val.outputs[0].default_value = level
+    fac = math_n(nt, "MULTIPLY", math_n(nt, "MULTIPLY", soft, fade), val.outputs[0], clamp=True)
+    nt.links.new(fac, mx.inputs[0])
+    nt.links.new(tr.outputs[0], mx.inputs[1])
+    nt.links.new(em.outputs[0], mx.inputs[2])
+    nt.links.new(mx.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=False, segments=32, radius1=0.105, radius2=0.07, depth=GUIDE_H)
+    bmesh.ops.translate(bm, vec=(0, 0, GUIDE_H / 2), verts=bm.verts)
+    me = bpy.data.meshes.new("guide")
+    bm.to_mesh(me)
+    bm.free()
+    for f in me.polygons:
+        f.use_smooth = True
+    me.materials.append(m)
+    o = bpy.data.objects.new("guide", me)
+    COL.objects.link(o)
+    o.location = (BENCH_AT[0] - 0.25, BENCH_AT[1] - 0.05, PAD_Z + 0.96)
+    o.visible_shadow = False
+    o.visible_diffuse = False
+    lo = warm_lamp("guide_light", (BENCH_AT[0] - 0.25, BENCH_AT[1] - 0.35, PAD_Z + 1.5), 0.0, 0.25, colour=P["amber"])
+    GUIDE.update(val=val.outputs[0], light=lo.data, watts=LK.get("guide_light_w", 26.0))
+    set_guide(level)
+
+
+GUIDE_H = 7.5
+
+
+def set_guide(level):
+    GUIDE["val"].default_value = level
+    GUIDE["light"].energy = GUIDE["watts"] * level
 
 
 # ----------------------------------------------------------------------------------------------
@@ -1179,7 +1308,8 @@ def build_light():
     nt.links.new(dirv, sep.inputs[0])
     up = math_n(nt, "MAXIMUM", sep.outputs[2], 0.0)
     if NIGHT:
-        skyc = ramp(nt, up, [(0.0, srgb("#39435a")), (0.25, srgb("#1c2538")), (1.0, srgb("#0d121e"))])
+        # Round 2: a deep blue night. The horizon is no longer a bright band for the ground to mirror.
+        skyc = ramp(nt, up, [(0.0, srgb("#1b2944")), (0.18, srgb("#101a30")), (1.0, srgb("#070b16"))])
         strength = 0.02
     else:
         sky = node(nt, "ShaderNodeTexSky", sky_type="MULTIPLE_SCATTERING", sun_disc=True, sun_intensity=0.015 if A.look != "day" else 0.004,
@@ -1187,14 +1317,14 @@ def build_light():
                    air_density=LK["air"], aerosol_density=LK["dust"], ozone_density=2.0)
         sky.sun_size = math.radians(1.6)
         # the sky texture measures sun_rotation from +Y clockwise seen from above
-        skyc = sky.outputs[0]
+        skyc = mix_col(nt, 1.0, sky.outputs[0], tuple(LK["sky_tint"]) + (1,), "MULTIPLY")  # a cooler fill
         strength = LK["sky"]
     # Broken cloud: a sheet at one height, seen in perspective, lit from the sun's side.
     plane = node(nt, "ShaderNodeCombineXYZ")
     inv = math_n(nt, "DIVIDE", 1.0, math_n(nt, "ADD", up, 0.06))
     nt.links.new(math_n(nt, "MULTIPLY", sep.outputs[0], inv), plane.inputs[0])
     nt.links.new(math_n(nt, "MULTIPLY", sep.outputs[1], inv), plane.inputs[1])
-    cn = node(nt, "ShaderNodeTexNoise", inputs={"Scale": 0.55, "Detail": 7.0, "Roughness": 0.58, "Distortion": 0.35})
+    cn = node(nt, "ShaderNodeTexNoise", inputs={"Scale": 0.55, "Detail": 5.0, "Roughness": 0.58, "Distortion": 0.35})
     stretch = node(nt, "ShaderNodeMapping", inputs={"Scale": (0.55, 1.0, 1.0), "Rotation": (0, 0, 0.5)})
     nt.links.new(plane.outputs[0], stretch.inputs[0])
     nt.links.new(stretch.outputs[0], cn.inputs["Vector"])
@@ -1208,7 +1338,7 @@ def build_light():
     thick = ramp(nt, cn.outputs[0], [(1.0 - cover, 1.0), (1.0 - cover + 0.3, 0.0)])  # thin edges catch the light
     lit = srgb(LK["cloud_lit"])
     dark = srgb(LK["cloud_dark"])
-    k_lit, k_dark = (2.6, 0.5) if A.look in ("dusk", "fixed") else ((2.2, 0.9) if A.look == "day" else (0.03, 0.006))
+    k_lit, k_dark = (2.4, 0.42) if A.look in ("dusk", "fixed") else ((1.5, 1.25) if A.look == "day" else (0.03, 0.006))
     cl = mix_col(nt, math_n(nt, "MULTIPLY", toward, thick), tuple(c * k_dark for c in dark[:3]) + (1,), tuple(c * k_lit for c in lit[:3]) + (1,))
     if NIGHT:
         cl = mix_col(nt, thick, tuple(c * 0.25 for c in dark[:3]) + (1,), tuple(c * 0.5 for c in lit[:3]) + (1,))
@@ -1217,9 +1347,9 @@ def build_light():
     bg.inputs["Strength"].default_value = strength if not NIGHT else 1.0
     if NIGHT:
         # the sky is too dark to fill at night: a soft cool fill stands in for it (moonlit cloud)
-        bg.inputs["Strength"].default_value = 0.55
+        bg.inputs["Strength"].default_value = 0.5
     # Haze: takes the far town to the horizon colour and gives the low sun its shafts.
-    if not A.no_haze:
+    if A.vol_haze and not A.no_haze:
         m = bpy.data.materials.new("haze")
         m.use_nodes = True
         mt = m.node_tree
@@ -1228,42 +1358,254 @@ def build_light():
         z = node(mt, "ShaderNodeSeparateXYZ")
         mt.links.new(world_pos(mt), z.inputs[0])
         fall = ramp(mt, math_n(mt, "DIVIDE", z.outputs[2], 60.0), [(0.0, 1.0), (1.0, 0.12)])
-        mt.links.new(math_n(mt, "MULTIPLY", fall, LK["haze"]), vs.inputs["Density"])
+        # (round 2: one density, no fall-off with height: a homogeneous volume costs Cycles far less per frame)
         mt.links.new(vs.outputs[0], mt.nodes["Material Output"].inputs["Volume"])
-        hz = box("haze", (800, 800, 60), (0, 60, 30.0), 0, m)
+        # Round 2: the box's floor is well under the ground. In round 1 it lay exactly in the street's plane, and
+        # Cycles then lit the asphalt as if it were inside thick fog: that was the 'snow' at night and the glare at dusk.
+        hz = box("haze", (800, 800, 60), (0, 60, 18.0), 0, m)
         hz.visible_shadow = False
+
+
+# look: (haze away from the sun, its level, haze toward the sun, its level, density multiplier)
+FOG = {"dusk": ("#727080", 0.50, "#ffb88a", 1.45, 1.3), "day": ("#aebdd2", 1.0, "#e6e2da", 1.4, 1.6), "night": ("#1c2b4a", 0.40, "#22345a", 0.5, 2.4)}
+FOG["fixed"] = FOG["dusk"]
+
+
+def add_shader_haze():
+    """Aerial perspective without a volume: every surface fades toward the haze colour with its distance from the
+    camera (1 - exp(-k d)). A full-frame scattering volume cost Cycles more than everything else in the frame;
+    this costs nothing, so the animation can be rendered frame by frame. What it cannot do: shafts of light."""
+    if A.no_haze or A.vol_haze:
+        return
+    hex_a, lev_a, hex_s, lev_s, kmul = FOG[A.look]
+    col_a = tuple(c * lev_a for c in srgb(hex_a)[:3]) + (1,)
+    col_s = tuple(c * lev_s for c in srgb(hex_s)[:3]) + (1,)
+    sd = sun_dir()
+    k = LK["haze"] * kmul
+    for m in list(bpy.data.materials):
+        nt = m.node_tree
+        if nt is None or m.name.startswith(("haze", "smoke", "guide")):
+            continue
+        out = next((n for n in nt.nodes if n.type == "OUTPUT_MATERIAL" and n.is_active_output), None)
+        if out is None or not out.inputs["Surface"].is_linked:
+            continue
+        src = out.inputs["Surface"].links[0].from_socket
+        cd = node(nt, "ShaderNodeCameraData")
+        fac = math_n(nt, "SUBTRACT", 1.0, math_n(nt, "POWER", math.e, math_n(nt, "MULTIPLY", cd.outputs["View Distance"], -k)), clamp=True)
+        # haze glows toward the sun and is dim and cool away from it, as a real scattering haze is
+        geo = node(nt, "ShaderNodeNewGeometry")
+        dt = node(nt, "ShaderNodeVectorMath", operation="DOT_PRODUCT")
+        nt.links.new(geo.outputs["Incoming"], dt.inputs[0])
+        dt.inputs[1].default_value = -sd
+        toward = math_n(nt, "POWER", math_n(nt, "MAXIMUM", dt.outputs["Value"], 0.0), 4.0)
+        em = node(nt, "ShaderNodeEmission", inputs={"Strength": 1.0})
+        nt.links.new(mix_col(nt, toward, col_a, col_s), em.inputs["Color"])
+        mx = node(nt, "ShaderNodeMixShader")
+        nt.links.new(fac, mx.inputs[0])
+        nt.links.new(src, mx.inputs[1])
+        nt.links.new(em.outputs[0], mx.inputs[2])
+        nt.links.new(mx.outputs[0], out.inputs["Surface"])
+
+
+def warm_lamp(name, loc, watts, size=0.12, spot=None, parent=None, colour=None, aim=None):
+    """A lamp that is on: a small warm source (#ffc98a) and the light it throws."""
+    l = bpy.data.lights.new(name, "SPOT" if spot else "POINT")
+    l.energy = watts
+    l.color = srgb(colour or P["lamp"])[:3]
+    l.shadow_soft_size = size
+    if spot:
+        l.spot_size = math.radians(spot)
+        l.spot_blend = 0.7
+    lo = bpy.data.objects.new(name, l)
+    COL.objects.link(lo)
+    lo.location = loc
+    if aim is not None:
+        lo.rotation_euler = (Vector(aim) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
+    if parent:
+        lo.parent = parent
+    return lo
+
+
+def build_lamps():
+    """Night only: a few lamps the yard has brought back. Three pools of warm light in a blue town."""
+    if not LK.get("lamps"):
+        return
+    k = LK.get("lamp_k", 1.0)
+    for (x, y, kind, w) in STREET_LAMPS_ON:
+        tpl = template(os.path.join(PH, "models", kind, "%s_1k.gltf" % kind))
+        h = max(v[2] for v in tpl.bound_box) * 0.92
+        print("lamp", kind, "bbox", [tuple(round(c, 2) for c in v) for v in tpl.bound_box][::7], "h", round(h, 2))
+        glow = plain("lamp_glow", "#fff2dc", 0.3, emit=P["lamp"], strength=0.9 * k)
+        bm = bmesh.new()
+        bmesh.ops.create_uvsphere(bm, u_segments=12, v_segments=8, radius=0.13)
+        me = bpy.data.meshes.new("lamp_glow")
+        bm.to_mesh(me)
+        bm.free()
+        me.materials.append(glow)
+        o = bpy.data.objects.new("lamp_glow", me)
+        o.location = (x, y, h)
+        o.visible_shadow = False
+        COL.objects.link(o)
+        warm_lamp("street_light", (x, y, h - 0.25), w * k, 0.2)
+
+
+STREET_LAMPS_ON = [(-8.7, 3.5, "street_lamp_01", 150.0), (8.6, -2.5, "street_lamp_01", 110.0), (-10.2, 40.0, "street_lamp_01", 130.0)]
 
 
 # ----------------------------------------------------------------------------------------------
 # Cameras
 # ----------------------------------------------------------------------------------------------
+LUMI_AT = (-0.35, -1.5)
+LUMI_YAW = math.radians(-7)   # heading, turned from +Y toward +X by 7 degrees (the bench is ahead right)
+CAM_FOV, CAM_DIST, CAM_PITCH, CAM_FOCUS_H = 70.0, 6.2, -0.32, 1.1
+
+
+def game_cam_pose(at=LUMI_AT, yaw=LUMI_YAW):
+    """Where sphere_cam.gd puts the follow camera for a Lumi standing at `at` with heading `yaw`. (pos, look)"""
+    fwd = Vector((-math.sin(yaw), math.cos(yaw), 0))
+    focus = Vector((at[0], at[1], PAD_Z + CAM_FOCUS_H))
+    pos = focus - fwd * CAM_DIST * math.cos(CAM_PITCH) + Vector((0, 0, 1)) * CAM_DIST * math.sin(-CAM_PITCH)
+    return pos, focus
+
+
 SHOTS = {
     # where play begins: behind Lumi, the bench ahead, the pod to the left, the street running to the sun
-    "play": dict(pos=(0.5, -6.8, 2.15), look=(0.25, 4.0, 1.75), lens=28, fstop=8.0, focus=(-0.3, -1.4, 0.8),
+    # Round 2: the game's own follow camera (planet/sphere/sphere_cam.gd): fov 70 (vertical), 6.2 m from the focus
+    # 1.1 m above Lumi's feet, pitched 0.32 rad down, straight behind her.
+    "play": dict(game_cam=True, fstop=11.0, lumi=(LUMI_AT, LUMI_YAW, "up")),
+    "play_r1": dict(pos=(0.5, -6.8, 2.15), look=(0.25, 4.0, 1.75), lens=28, fstop=8.0, focus=(-0.3, -1.4, 0.8),
                  lumi=((-0.35, -1.5), math.radians(8), "up")),
     # the wake: on the slab beside the bench, seen low, the sun behind
     "wake": dict(ev=0.35, pos=(1.55, -0.75, 0.4), look=(0.1, 2.6, 0.72), lens=35, fstop=2.2, focus=(-0.2, 2.4, 0.8),
                  lumi=((-0.2, 2.6), math.radians(207), "wake")),
     # the whole yard
     "pod": dict(pos=(-3.0, 8.5, 1.5), look=(-6.6, 14.2, 1.0), lens=35, fstop=8.0, focus=(-6.6, 14.2, 1.0), lumi=((-0.2, 2.6), math.radians(207), "wake")),
-    "wide": dict(ev=0.55, pos=(10.5, -15.5, 8.0), look=(-1.5, 6.5, 3.2), lens=30, fstop=11.0, focus=(0.3, 2.0, 0.8),
-                 lumi=((-0.2, 2.6), math.radians(207), "wake")),
+    "wide": dict(ev=0.25, pos=(10.5, -15.5, 8.0), look=(-1.5, 6.5, 3.2), lens=30, fstop=11.0, focus=(0.3, 2.0, 0.8),
+                 lumi=(LUMI_AT, LUMI_YAW, "up")),
 }
 
 
 def build_camera(shot):
     cam = bpy.data.cameras.new("cam")
-    cam.lens = shot["lens"]
     cam.sensor_width = 36
+    cam.clip_start = 0.1
     cam.clip_end = 2000
     cam.dof.use_dof = True
     cam.dof.aperture_fstop = shot["fstop"]
     o = bpy.data.objects.new("cam", cam)
     COL.objects.link(o)
-    o.location = shot["pos"]
-    o.rotation_euler = (Vector(shot["look"]) - Vector(shot["pos"])).to_track_quat("-Z", "Y").to_euler()
-    cam.dof.focus_distance = (Vector(shot["focus"]) - Vector(shot["pos"])).length
+    if shot.get("game_cam"):
+        pos, look = game_cam_pose()
+        cam.sensor_fit = "VERTICAL"
+        cam.sensor_height = 24
+        cam.lens = 12.0 / math.tan(math.radians(CAM_FOV) / 2)   # Godot's fov is the vertical angle
+        focus = look
+    else:
+        pos, look, focus = Vector(shot["pos"]), Vector(shot["look"]), Vector(shot["focus"])
+        cam.lens = shot["lens"]
+    o.location = pos
+    o.rotation_euler = (look - pos).to_track_quat("-Z", "Y").to_euler()
+    cam.dof.focus_distance = (focus - pos).length
     S.camera = o
+    return o
+
+
+# ----------------------------------------------------------------------------------------------
+# S10 HAND-OFF (docs/ext/opening_storyboard.md): 4.0 s at 24 fps. The camera rises and swings behind Lumi into the
+# exact play camera (2.2 s glide, inout cubic). Lumi turns from the clean patch to the bench, with weight.
+# The letterbox and the hold on the play camera are put together in art/ext/opening/source/start/s10_post.py.
+# ----------------------------------------------------------------------------------------------
+S10_FPS, S10_FRAMES = 24, 96
+S10_GLIDE = (0.20, 2.40)          # seconds: the camera's move
+S10_BARS = (2.30, 3.40)           # seconds: the 2.39:1 letterbox opens (s10_post.py draws it)
+S10_TURN = (0.10, 1.50)           # seconds: Lumi's turn to the bench
+S10_TURN_FROM = math.radians(-64)  # she starts turned this far to her right: toward the camera, so the shot opens on her face
+S10_START = dict(angle=math.radians(98), dist=3.3, height=0.82, look_h=0.66, fov=46.4)   # where S9 leaves the camera
+
+
+def ease_cubic(u):
+    u = min(1.0, max(0.0, u))
+    return 4 * u * u * u if u < 0.5 else 1 - (-2 * u + 2) ** 3 / 2
+
+
+def ease_back(u, c1=0.75):
+    """In-out with a small wind-up and a small overshoot: a body with weight."""
+    u = min(1.0, max(0.0, u))
+    c2 = c1 * 1.525
+    if u < 0.5:
+        return ((2 * u) ** 2 * ((c2 + 1) * 2 * u - c2)) / 2
+    return ((2 * u - 2) ** 2 * ((c2 + 1) * (u * 2 - 2) + c2) + 2) / 2
+
+
+def s10_state(f):
+    """Everything that moves, at frame f. The last frame of the glide is the game camera, to the number."""
+    t = f / S10_FPS
+    e = ease_cubic((t - S10_GLIDE[0]) / (S10_GLIDE[1] - S10_GLIDE[0]))
+    end = dict(angle=math.pi, dist=CAM_DIST * math.cos(CAM_PITCH), height=CAM_FOCUS_H + CAM_DIST * math.sin(-CAM_PITCH), look_h=CAM_FOCUS_H, fov=CAM_FOV)
+    k = {n: S10_START[n] + (end[n] - S10_START[n]) * e for n in end}
+    # the rise runs a little behind the swing, so the path is an arc and not a straight line
+    e_h = ease_cubic((t - S10_GLIDE[0] - 0.12) / (S10_GLIDE[1] - S10_GLIDE[0] - 0.12))
+    k["height"] = S10_START["height"] + (end["height"] - S10_START["height"]) * e_h
+    turn = ease_back((t - S10_TURN[0]) / (S10_TURN[1] - S10_TURN[0]))
+    yaw = LUMI_YAW + S10_TURN_FROM * (1.0 - turn)
+    # the head leads the body into the turn and settles after it
+    u = (t - S10_TURN[0]) / (S10_TURN[1] - S10_TURN[0] + 0.45)
+    head = -math.radians(13) * math.sin(math.pi * min(1.0, max(0.0, u)) ** 0.8) if 0 < u < 1 else 0.0
+    env = 1.0 - ease_cubic((t - 1.5) / 0.9)
+    bob = 0.014 * math.sin(math.tau * 0.6 * t) * env
+    return dict(t=t, e=e, cam=k, yaw=yaw, head=head, bob=bob)
+
+
+def s10_apply(cam, st):
+    k = st["cam"]
+    base = LUMI_YAW   # the camera's orbit is measured in the frame of her final heading
+    fwd = Vector((-math.sin(base), math.cos(base), 0))
+    right = Vector((fwd.y, -fwd.x, 0))
+    feet = Vector((LUMI_AT[0], LUMI_AT[1], PAD_Z))
+    # angle pi = straight behind; angle pi/2 = at her right side
+    off = -fwd * (-math.cos(k["angle"])) + right * math.sin(k["angle"])
+    pos = feet + off * k["dist"] + Vector((0, 0, k["height"]))
+    look = feet + Vector((0, 0, k["look_h"]))
+    cam.location = pos
+    cam.rotation_euler = (look - pos).to_track_quat("-Z", "Y").to_euler()
+    cam.data.sensor_fit = "VERTICAL"
+    cam.data.sensor_height = 24
+    cam.data.lens = 12.0 / math.tan(math.radians(k["fov"]) / 2)
+    cam.data.dof.focus_distance = (look - pos).length
+    root = LUMI["root"]
+    root.rotation_euler = (0, 0, st["yaw"] + LUMI_FRONT)
+    root.location.z = PAD_Z + LUMI_HOVER + st["bob"]
+    LUMI["rig"]["head"].rotation_euler = (0, 0, st["head"])
+
+
+def anim_s10(cam, build_s):
+    import time
+    if "," in A.frames:
+        todo = [int(v) for v in A.frames.split(",")]
+    else:
+        a, b = (int(v) for v in A.frames.split("-")) if A.frames else (0, S10_FRAMES - 1)
+        todo = list(range(a, b + 1))
+    os.makedirs(A.frames_dir, exist_ok=True)
+    S.render.use_persistent_data = True   # keep the BVH and the textures between frames: only the camera and Lumi move
+    S.render.image_settings.file_format = "PNG"
+    S.render.image_settings.color_mode = "RGB"
+    S.render.image_settings.compression = 15
+    for f in todo:
+        out = os.path.join(A.frames_dir, "f_%04d.png" % f)
+        if os.path.exists(out):
+            continue
+        t1 = time.time()
+        s10_apply(cam, s10_state(f))
+        # under the closed letterbox only the 2.39:1 band is seen: render that band and no more
+        boxed = f / S10_FPS <= S10_BARS[0]
+        S.render.use_border = boxed
+        S.render.use_crop_to_border = False
+        if boxed:
+            bar = (1.0 - (16 / 9) / 2.39) / 2 - 0.004
+            S.render.border_min_x, S.render.border_max_x, S.render.border_min_y, S.render.border_max_y = 0.0, 1.0, bar, 1.0 - bar
+        S.render.filepath = out
+        bpy.ops.render.render(write_still=True)
+        print("s10 frame %d  %.1f s  (build %.0f s)" % (f, time.time() - t1, build_s), flush=True)
 
 
 # ----------------------------------------------------------------------------------------------
@@ -1273,13 +1615,17 @@ def main():
     shot = SHOTS[A.shot]
     build_materials()
     build_ground()
-    build_bench()
     build_lumi(*shot["lumi"])
-    build_pod()
-    build_town()
-    build_trash_and_weeds()
+    if not A.bare:   # --bare: ground, Lumi and light only (a quick light test)
+        build_bench()
+        build_pod()
+        build_town()
+        build_trash_and_weeds()
     build_light()
-    build_camera(shot)
+    build_lamps()
+    build_guide(A.guide)
+    add_shader_haze()
+    cam = build_camera(shot)
 
     S.render.engine = "CYCLES"
     c = S.cycles
@@ -1288,16 +1634,19 @@ def main():
     c.use_adaptive_sampling = True
     c.adaptive_threshold = 0.02
     c.use_denoising = True
-    c.max_bounces = 6
-    c.diffuse_bounces = 3
-    c.glossy_bounces = 4
-    c.transmission_bounces = 4
+    c.max_bounces = 4
+    c.diffuse_bounces = 1
+    c.glossy_bounces = 2
+    c.transmission_bounces = 2
+    c.transparent_max_bounces = 6
     c.volume_bounces = 0
-    c.volume_step_rate = 1.0
+    c.volume_step_rate = 4.0
     c.sample_clamp_indirect = 6.0
     c.caustics_reflective = False
     c.caustics_refractive = False
-    S.render.threads_mode = "AUTO"
+    c.seed = A.seed
+    S.render.threads_mode = "FIXED"
+    S.render.threads = A.threads
     w, h = (int(v) for v in A.res.split("x"))
     S.render.resolution_x, S.render.resolution_y = w, h
     S.render.resolution_percentage = 100
@@ -1314,6 +1663,14 @@ def main():
     S.render.filepath = out
     if A.blend:
         bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(A.blend))
+    if A.border:
+        x0, y0, x1, y1 = (float(v) for v in A.border.split(","))
+        S.render.use_border = True
+        S.render.use_crop_to_border = False
+        S.render.border_min_x, S.render.border_min_y, S.render.border_max_x, S.render.border_max_y = x0, y0, x1, y1
+    if A.anim == "s10":
+        anim_s10(cam, time.time() - t0)
+        return
     t1 = time.time()
     bpy.ops.render.render(write_still=True)
     print("wrote %s (build %.0f s, render %.0f s)" % (out, t1 - t0, time.time() - t1))
