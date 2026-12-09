@@ -405,6 +405,7 @@ func _exit_tree() -> void:
 
 func _ready() -> void:
 	layer = 6
+	EventBus.ui_modal_changed.connect(_on_modal)
 	if world == null:
 		world = get_parent()
 	_root = Control.new()
@@ -439,8 +440,35 @@ func _ready() -> void:
 
 
 ## Subtitle settings: on/off, size (x Text size), the backing band.
+## [g7] True while a screen that stops the game is open (the pause menu, Glim's panel, the Locker,
+## Keepsakes, the radio list): a WREN line or a toast frozen mid-sentence showed beside or behind
+## it. The bar hides for that time; the line is where it was when the screen closes. Screens that
+## keep the game running (the map, the rocket list) keep the bar: lines are spoken over them.
+var _under_screen: bool = false
+
+
+## The workbench / Locker frame hides the layers under it (HoloFrame.hide_hud) by `visible`: a
+## settings change must not bring the bar back under it.
+func _hidden_by_frame() -> bool:
+	return not visible and is_inside_tree() and get_tree().current_scene != null and get_tree().current_scene.has_method("any_modal_open") and bool(get_tree().current_scene.call("any_modal_open"))
+
+
+func _on_modal(open: bool) -> void:
+	_check_under_screen.call_deferred(open)  # the screen pauses the tree in the same call that tells us
+
+
+func _check_under_screen(open: bool) -> void:
+	var was: bool = _under_screen
+	_under_screen = open and is_inside_tree() and get_tree().paused
+	if _under_screen:
+		visible = false
+	elif was:
+		visible = true  # only what this hid comes back: the workbench hides this layer itself (HoloFrame.hide_hud)
+
+
 func _apply_settings() -> void:
-	visible = true  # [onboard2] toasts share this bar; the subtitle setting hides speech lines only
+	if not _under_screen and not _hidden_by_frame():
+		visible = true  # [onboard2] toasts share this bar; the subtitle setting hides speech lines only
 	_factor_applied = Settings.text_factor()
 	var sz: Array[int] = font_sizes()
 	_tag.add_theme_font_size_override("font_size", sz[0])

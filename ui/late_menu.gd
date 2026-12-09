@@ -6,7 +6,7 @@ extends RefCounted
 
 
 static func add_buttons(menu: Node, vb: Control, make: Callable) -> Array[Button]:
-	var garden: Button = make.call(vb, TranslationServer.translate("Garden Mode  [%s]") % Settings.glyph("garden_mode"), func() -> void:
+	var garden: Button = make.call(vb, PromptGlyph.shortcut(TranslationServer.translate("Garden Mode  [%s]"), "garden_mode"), func() -> void:  # [g7] no keyboard badge on a pad from the first frame
 		menu.call("close_menu")
 		var d: LateDirector = LateDirector.of(menu.get_parent())
 		if d:

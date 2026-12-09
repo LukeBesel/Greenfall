@@ -401,6 +401,16 @@ func _sting(name: String) -> void:
 				_sched(t + k * 0.07, "kalimba", seq[k], 0.8)
 			_sched(t + 0.35, lead, seq[seq.size() - 1], 0.7)
 			_sched(t + 0.35, bell_s, seq[seq.size() - 1] + 12 if seq[seq.size() - 1] < 79 else seq[seq.size() - 1], 0.55)
+		"wake":  # a base wakes: the first step of the Greenfall tune (a rising fourth) over its bass, then the third on top
+			_sched(t, "piano", 69, 0.8)
+			_sched(t, "bass", 50, 0.55)
+			_sched(t, bell_s, 81, 0.4)
+			_sched(t + 0.36, "piano", 74, 0.85)
+			_sched(t + 0.36, lead, 74, 0.5)
+			_sched(t + 0.36, bell_s, 86, 0.45)
+			_sched(t + 0.84, "piano", 78, 0.7)
+			_sched(t + 0.84, "kalimba", 81, 0.55)
+			_sched(t + 0.84, "bass", 57, 0.4)
 		_:
 			push_warning("Music: unknown sting '%s'" % name)
 			return

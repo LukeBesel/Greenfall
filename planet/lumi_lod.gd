@@ -15,6 +15,7 @@ var cam_fn: Callable  # () -> Vector3 camera position
 var proxy: MeshInstance3D
 var stats: Dictionary = {"surfaces_in": 0, "surfaces_out": 0}
 var _t: float = 0.0
+var builds: int = 0  # how often the stand-in was merged (tests/test_lumi_lod.gd)
 var _rig: Array[MeshInstance3D] = []
 
 
@@ -29,6 +30,7 @@ func rebuild() -> void:
 	if model == null or not is_instance_valid(model):
 		return
 	var t0: int = Time.get_ticks_usec()
+	builds += 1
 	if proxy and is_instance_valid(proxy):
 		proxy.get_parent().remove_child(proxy)
 		proxy.free()
@@ -70,6 +72,7 @@ func rebuild() -> void:
 	proxy.visibility_range_begin = SWITCH_M
 	proxy.visibility_range_begin_margin = MARGIN_M
 	model.add_child(proxy)
+	_built_look = _look()
 	var tris: int = 0
 	for i: int in am.get_surface_count():
 		@warning_ignore("integer_division")
@@ -117,8 +120,28 @@ func _process(delta: float) -> void:
 		return
 	_t = 0.0
 	var far: bool = (cam_fn.call() as Vector3).distance_to(model.global_position) > SWITCH_M - MARGIN_M
-	if far:
+	if far and _look() != _built_look:
 		rebuild()  # the far view shows the rig as it is now (cosmetics, held items)
+
+
+## [perf] What the stand-in is made of: which rig meshes show, their meshes and materials. Not
+## their pose: beyond 30 m a moved arm is nothing, and re-merging on a clock was a 30 ms frame
+## every 4 s in Command view. It is built once and again only when this changes (a Locker
+## choice, something picked up or put down).
+var _built_look: int = 0
+
+
+func _look() -> int:
+	var h: int = 17
+	for n: Node in model.find_children("*", "MeshInstance3D", true, false):
+		var mi: MeshInstance3D = n
+		if mi == proxy or mi.mesh == null or not mi.is_visible_in_tree() or mi.skin != null:
+			continue
+		h = hash([h, mi.get_instance_id(), mi.mesh.get_rid().get_id()])
+		for s: int in mi.mesh.get_surface_count():
+			var mat: Material = mi.get_active_material(s)
+			h = hash([h, mat.get_instance_id() if mat else 0])
+	return h
 
 
 func _relative(n: Node3D) -> Transform3D:

@@ -993,7 +993,9 @@ a one-line summary on the clipboard. F9 or Esc stops the route early or closes t
 - **Lumi's far stand-in** (`planet/lumi_lod.gd`, beyond 30 m: Command view, where he is under a
   pixel; rendered and looked at) merged his full meshes: 97,878 triangles. It is now built from
   each mesh's coarsest imported level of detail: 7,416 triangles, same 24 surfaces, no shadows.
-  Still open: it is rebuilt every 4 s while the camera is far (30 ms on this box each time).
+  It was also re-merged every 4 s while the camera was far (30 ms on this box each time, in the
+  view where the player watches robots work): now it is built once and again only when his look
+  changes (which meshes show, their materials; `tests/test_lumi_lod.gd`).
 - **Boxes restarting during renders.** Looked for a leak across back-to-back renders on this box:
   no Xvfb or game process left behind, /tmp 322 MB and flat, disk 26%, no swap in use; a rendered
   run peaks at 3-5 GB of 16. This box restarted twice too, once in a render and once in a full
@@ -1007,3 +1009,14 @@ a one-line summary on the clipboard. F9 or Esc stops the route early or closes t
   additive quads. The Compatibility renderer lights a mesh with at most 8 omnis and does not draw
   Decal nodes, so one light per lamp would pop on the town's large merged meshes. Engine limits,
   not a measurement.
+
+## Outpost ruins batched (9 Dec 2026, [perf])
+
+The three ruined outposts round a base were 90 single meshes (69 casting shadows, about 250
+estimated draws), there from a new game and never moving until repaired. Each ruin now merges
+into one mesh per material and shadow mode after its colliders are made (`PropBatch.merge` in
+`automation/outpost.gd` `_build_ruin`; `_clear_ruin` takes it apart first so the pieces still fly
+off one by one). Hub frame, new game, headless census: 185 -> 92 meshes, 201 -> 177 surfaces,
+141 -> 120 shadow casters, 543 -> 474 estimated draws, triangles the same. The gain is capped by
+the ruin's many one-off materials (a worn-paint material per piece): sharing them is the art
+side's next step. Rendered by an outpost and looked at; `--target-reach` (hub 0) still passes.

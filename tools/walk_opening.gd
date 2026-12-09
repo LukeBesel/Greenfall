@@ -753,6 +753,24 @@ static func _spot_test() -> void:
 				if pi < 0:
 					_check(false, "digbale %s: a buried part within 80 m" % sp)
 					continue
+				# [v15qa] Empty hands first. The step before this one (64 key directions on the shore) may
+				# or may not carry the bale of the last spot over the scale: with it still in hand (he carries
+				# one) the new bale cannot be picked up, the prompt rightly says "place" and E places it, and
+				# this step, which expected "pick_up", failed 1 run in 3 ("the prompt said 'place' and E did
+				# that (carrying 0)"). What he holds is put down with the game's own call and taken away.
+				var held0: int = _p.carried.size()
+				while not _p.carried.is_empty():
+					var put: JunkCube = _p.carried[_p.carried.size() - 1]
+					_p.place_top_cube()
+					await _frames(2)
+					if is_instance_valid(put) and not put.carried:
+						put.queue_free()
+				for n0: Node in _tree.get_nodes_in_group("junk_cube"):  # and no loose bale of an earlier spot in reach
+					if n0 is JunkCube and not (n0 as JunkCube).carried and _flat((n0 as Node3D).global_position - f2.part_pos[pi]).length() < 6.0:
+						n0.queue_free()
+				await _frames(3)
+				if held0 > 0:
+					print("%s spot %s digbale: Lumi came with %d bale(s) in hand: put down first" % [TAG, sp, held0])
 				_stand(f2.part_pos[pi] + _flat(at - f2.part_pos[pi]).normalized() * 0.5, f2.part_pos[pi])
 				await _wait(func() -> bool: return det2.can_dig(), 6.0)
 				GameState.upgrades["baler"] = maxi(1, GameState.level_of("baler"))
@@ -763,11 +781,13 @@ static func _spot_test() -> void:
 				await _wait(func() -> bool: return _p.nearest_loose_cube() != null and float(_p.get("_cubing")) <= 0.0, 8.0)
 				await _secs(0.6)
 				var parts1: float = GameState.get_currency("parts").to_float()
+				var held1: int = _p.carried.size()
 				var pr: String = str(_p.prompt)
 				print("%s spot %s digbale: on a buried part (can dig %s) with a bale %s: the prompt says '%s'" % [TAG, sp, str(det2.can_dig()), "in reach" if _p.nearest_loose_cube() != null else "out of reach", pr])
 				await _tap("interact")
 				await _secs(2.0)
 				_check(det2.can_dig() or GameState.get_currency("parts").to_float() > parts1 or pr != "pick_up" or not _p.carried.is_empty(), "digbale %s: (set-up) there was a part to dig and a bale to pick up" % sp)
+				_check(held1 == 0, "digbale %s: (set-up) Lumi's hands were empty (%d in hand)" % [sp, held1])
 				_check(pr == "pick_up" and not _p.carried.is_empty() and GameState.get_currency("parts").to_float() == parts1,
 					"digbale %s: the prompt said '%s' and E did that (carrying %d, parts %+.0f)" % [sp, pr, _p.carried.size(), GameState.get_currency("parts").to_float() - parts1])
 				continue

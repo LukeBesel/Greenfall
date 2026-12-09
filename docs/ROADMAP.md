@@ -234,6 +234,15 @@ art direction's palette. Next: junk heaps and clusters, kit plastics, forecourts
   "need N" said once. Hotbar: the level bar shows when XP comes in; the chest bar has a chest mark.
 - **One planet:** while the next planet is closed the pause menu has no Garden Mode / Ark Bridge / Solar system and the Codex
   lists no closed-planet exhibits.
+- **Stage 2 (9 Dec, on batch 5):** HUD, title, pause, settings and profiles went back to their own tracks (hud, menus); this
+  track keeps the workbench / Bot Bay list, Locker, Codex, Glim, documents, photo panel, the rocket list and map cards (now in
+  the look), the system screen and the end card. A picture of the thing you buy: `tools/item_pictures.gd` renders the real models
+  once into `ui/pictures/`, `ui/item_picture.gd` maps a row to its picture. The message bar hides under screens that pause the
+  game. System screen in one-planet mode: Verdance large, what is left to do. End card (old saves only): a still of the ending
+  film's home shot with the title on a plate. Board: `docs/qa/screens/stage2_board.jpg`.
+- **Open:** the still on the end card is from a fresh game (the town in it is not green); the title with three profiles at
+  scale 1.5 pushes QUIT off the screen (menus track); goals list and Profiles pages are not on the sheets; item pictures for
+  Lumi's single upgrades all show Lumi. Nothing here was seen on a real Mac GPU.
 - **Open:** a real picture of the thing you buy (workbench, Bot Bay, Locker); the end card and the system map card in the new
   look; the rocket list and the map cards are other tracks' files (still teal); the Bot Bay's own screen, the goals list and
   the title's Profiles pages are not on the contact sheets yet. Nothing here was seen on a real Mac GPU.
@@ -253,6 +262,14 @@ art direction's palette. Next: junk heaps and clusters, kit plastics, forecourts
   right after the build. `tests/test_g4_save.gd`.
 - **Open (next stage):** the film and the travel frames looked at; photo mode, the radio, the Glim panel and the far bases on
   a controller; Rename on a pad; D-pad down opens the Command view by accident; nothing was tried on a real controller.
+## Track G3 (qa), 8 Dec: stage 1
+
+- **World events and saves:** the event running at save time is saved and comes back at load (systems/events.gd, `tests/test_event_save.gd`).
+- **Map (M) by a machine:** opens on a side of Lumi with nothing solid, collider or drawn mesh, in its view; the camera stops before a wall (ui/globe_view.gd). `--walk-map` step 8: 26 openings by the built start yard's machines, in the lean-to and at base 2; rendered frames looked at.
+- **Hub 4 pocket:** kerb wrecks keep clear of sidewalk props; `--target-reach` PASS on 10 hubs; `target_reach` and `city_walk` in tools/check_exit.sh.
+- `tools/check_old_ledger_save.sh` no longer writes into a tracked file.
+- **Stage 2 (same day):** the play-tester's map notes done (one hint line, bigger globe with the world dimmed, no overlapping base names, WREN's line waits, the card leads with this base; boards docs/qa/v15qa_map_look.jpg, v15qa_map_lean_to.jpg); the parked rocket is solid (`tests/test_ship_solid.gd`, V15); `--walk-map` fails on any hidden-but-solid collider near a pad (the Locker's wall; the stations branch's fix of it is the one kept). From game/first-play: base names kept back on the globe, the chest's whole number.
+- **Open (docs/QA_VERDANCE.md V12):** three of the art guard's walk-through props are not settled (the pod's door edge, the bench's upper shelf, one street prop); the guard's lamp-post "invisible walls" are MultiMesh posts it cannot see.
 
 ## Hand-off, 26 Nov 2026 (the owner's usage ran out; all helpers stopped)
 

@@ -112,7 +112,10 @@ func _card(n: int) -> Control:
 		btns.append(_btn(row, tr("Play"), _new.bind(n, true), true))
 	if not s["empty"]:
 		btns.append(_btn(row, tr("Start over"), _new.bind(n, false)))
-	btns.append(_btn(row, tr("Rename"), _rename.bind(n)))
+	# [g7] On a controller Rename opened a text box nobody could type in (only B left it). There is
+	# no Rename on a controller; with a keyboard it is here as before.
+	if not Settings.last_input_pad:
+		btns.append(_btn(row, tr("Rename"), _rename.bind(n)))
 	if not s["empty"]:
 		btns.append(_btn(row, tr("Delete"), _delete.bind(n)))
 	_grid.append(btns)

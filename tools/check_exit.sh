@@ -308,6 +308,18 @@ job_planet_music() {
 	fi
 }
 
+job_target_reach() {
+	# [v15qa] The hop's audit (planet/sites/jump_reach.gd): every collectible and objective target of
+	# all ten Verdance hubs stands on ground Lumi can reach and leave (hub 4 had a strip of sidewalk
+	# shut in by a kerb wreck, a bin and a pillar: a hop got in, nothing got out).
+	run target_reach -- --fresh --orbit --no-intro --target-reach --save-dir=check_exit_reach_$$
+}
+
+job_city_walk() {
+	# [v15qa] The start town's walk area, dead-end pockets, ways out and trash in reach.
+	run city_walk -- --fresh --orbit --no-intro --city-walk --save-dir=check_exit_city_$$
+}
+
 job_walk_pad() {
 	# [g4pad] The whole opening on a controller alone (tools/walk_pad.gd): the film's A / B, the key
 	# strip's buttons, stick and bumpers, the bench and Bot Bay by D-pad and A, Start and Settings, the
