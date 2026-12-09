@@ -146,16 +146,14 @@ lets speak deleted; curiosity toasts without the winking last sentence (`docs/qa
 names outside goal data (fleet, hub, survey, hopper, junk in the Codex, designs, settings, fabricator). Stage 4 (asked by G7): one
 verb for paying (buy an upgrade, build what stands), Bot Bay labels ("N ROBOTS · ROOM FOR N AT THIS BASE", You have, Working here,
 Model), and `tools/extract_strings.py` now reads `_tr()`: about 30 workbench, Bot Bay and Locker labels had never been translated.
-Next: far-base and frontier lines once G1's branch is merged (same lines), the Codex and song text, robot status words (two sets,
-with G11), "Bale stations" (a third meaning of station), Lv / level / Mk, and older translations that still use the second word.
-### Track G12 guidance (branch `game/guide`, 8 Dec)
-Findings, frames and what is left: `docs/qa/GUIDANCE.md`. Done: only one beam draws and it fades between places
-(`story/waypoint.gd`), the trail runs only for a new place or when Lumi stands still, the checklist's amber marker stays off
-places the beam marks, the goal card's mark is amber; the clarity log writes `FAULT(kind)` lines for the guide and
-`--clarity-strict` exits 1 (`tools/check_guide.sh`, in `tools/check_exit.sh`; `tests/test_guide.gd`). Open, for other tracks: the
-first CD's gold ray beside the bench at step 1, the beam's look by day and the violet / cyan marks, the bale line and beam on
-every bale, "Build a Haul Bug" before its plans exist, two cards and extra beams at a far base, eight message bursts in an hour.
-## Track G11 robots, 8 Dec (branch `game/robots`)
+Stages 5 to 7 (9 Dec, on wt/batch5): second names in text that came with the other tracks; goal data (objectives, goals,
+reasons, research, request templates, achievements) in the glossary and WREN's voice, wording only (`docs/qa/words/stage6.txt`);
+the fabricator's status lines translated; the toast after the ending film. Kept as they were because tests hold them on the
+owner's word: WREN's crash message, "Verdance" in her briefing, card reasons under 60 characters. `tools/l10n_union.py` resolves
+a `.po` merge conflict keeping both sides.
+Next: far-base and frontier WREN lines, the Codex and song text, robot status words (two sets, with G11), "Bale stations",
+Lv / level / Mk, the one-planet texts once G1/G2 say what replaces them, Japanese きみ / あなた (for a reviewer), and older
+translations that still use the second word.
 
 Stage 1. Soak command: `godot --headless --path . -- --fresh --orbit --autoplay --soak --bale-watch --crew-debug --time-scale=8
 --save-dir=NAME --quit-after=1500` (about 100 bot minutes in 25 wall minutes on a quiet box; read the `[bales]`, `[soak] WARN`,
