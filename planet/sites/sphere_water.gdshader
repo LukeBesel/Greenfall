@@ -224,8 +224,10 @@ void fragment() {
 	if (oil > 0.001) {
 		float gz = 1.0 - clamp(dot(up, vw), 0.0, 1.0);
 		float hue = vnoise(wpos * 0.32 + vec3(TIME * 0.02, 0.0, 0.0)) * 1.3 + gz * 0.7;
-		vec3 film = 0.5 + 0.5 * cos(6.2832 * (hue + vec3(0.0, 0.33, 0.67)));
-		sky *= mix(vec3(1.0), film * 1.3 + 0.35, oil * smoothstep(0.4, 0.92, gz) * 0.3);
+		// [light] A dull two-tone sheen (straw to steel blue), not the full rainbow: at dusk its violet
+		// and green bands were the strongest colour on the lake (the art direction: no violet in the world).
+		vec3 film = mix(vec3(1.06, 0.99, 0.84), vec3(0.82, 0.93, 1.05), 0.5 + 0.5 * cos(6.2832 * hue));
+		sky *= mix(vec3(1.0), film, oil * smoothstep(0.4, 0.92, gz) * 0.5);
 	}
 	// [water] Murky water mirrors a dull sky (a film on it, no crisp surface), the ocean a wide one;
 	// scum is matte. A crest's face and the swash take a little more sky.
