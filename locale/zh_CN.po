@@ -681,7 +681,7 @@ msgstr "建造它需要 %s。"
 
 #: planet/sites/far_yard.gd:335
 msgid "Built: %s. It belongs to this base."
-msgstr ""
+msgstr "建好了：%s。它属于这座基地。"
 
 #: planet/sites/hub_hop.gd:93
 msgid "{interact}  skip"
@@ -802,7 +802,7 @@ msgstr "家：已清理 %d%%"
 
 #: planet/sites/hub_purpose.gd:453
 msgid "Awake: %d%% clean"
-msgstr ""
+msgstr "已醒来：已清理 %d%%"
 
 #: planet/sites/hub_purpose.gd:455
 msgid "New"
@@ -826,7 +826,7 @@ msgstr "%s   基地 %d/%d"
 
 #: planet/sites/hub_purpose.gd:562
 msgid "This base is awake. Next: fly to %s."
-msgstr ""
+msgstr "这座基地醒来了。下一步：飞往 %s。"
 
 #: planet/sites/hub_purpose.gd:566
 msgid "All %d bases stand. Build the drive at the rocket."
@@ -842,11 +842,11 @@ msgstr "火箭正在飞行。"
 
 #: planet/sites/orbit_sites.gd:181
 msgid "Bases awake: %d of %d"
-msgstr ""
+msgstr "已醒来的基地：%d / %d"
 
 #: planet/sites/orbit_sites.gd:219
 msgid "E   Rocket: choose where to fly"
-msgstr ""
+msgstr "E   火箭：选择飞往哪里"
 
 #: planet/sites/orbit_sites.gd:259
 msgid "HOME"

@@ -681,7 +681,7 @@ msgstr "Para construirlo hacen falta %s."
 
 #: planet/sites/far_yard.gd:335
 msgid "Built: %s. It belongs to this base."
-msgstr ""
+msgstr "Construido: %s. Es de esta base."
 
 #: planet/sites/hub_hop.gd:93
 msgid "{interact}  skip"
@@ -803,7 +803,7 @@ msgstr "Casa: %d%% limpio"
 
 #: planet/sites/hub_purpose.gd:453
 msgid "Awake: %d%% clean"
-msgstr ""
+msgstr "Despierta: %d%% limpia"
 
 #: planet/sites/hub_purpose.gd:455
 msgid "New"
@@ -827,7 +827,7 @@ msgstr "%s   BASES %d/%d"
 
 #: planet/sites/hub_purpose.gd:562
 msgid "This base is awake. Next: fly to %s."
-msgstr ""
+msgstr "Esta base ha despertado. Siguiente: vuela a %s."
 
 #: planet/sites/hub_purpose.gd:566
 msgid "All %d bases stand. Build the drive at the rocket."
@@ -843,11 +843,11 @@ msgstr "El cohete está en vuelo."
 
 #: planet/sites/orbit_sites.gd:181
 msgid "Bases awake: %d of %d"
-msgstr ""
+msgstr "Bases despiertas: %d de %d"
 
 #: planet/sites/orbit_sites.gd:219
 msgid "E   Rocket: choose where to fly"
-msgstr ""
+msgstr "E   Cohete: elige adónde volar"
 
 #: planet/sites/orbit_sites.gd:259
 msgid "HOME"
