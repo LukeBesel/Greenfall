@@ -626,7 +626,10 @@ func get_music_intensity() -> float:
 func music_sting(sting_name: String) -> void:
 	if is_music_hushed() or (_tunes_hush and Tunes.now_playing() != ""):
 		return
-	if not _turn_ask(sting_name, Time.get_ticks_msec() * 0.001, {"sting": sting_name}):
+	var what: Dictionary = {"sting": sting_name}
+	if sound_log:
+		what["from"] = sound_log.call("_caller")
+	if not _turn_ask(sting_name, Time.get_ticks_msec() * 0.001, what):
 		if sound_log:
 			sound_log.call("dropped", "sting:" + sting_name)
 
@@ -634,10 +637,23 @@ func music_sting(sting_name: String) -> void:
 ## A reward one-shot (a fanfare, a chime) that takes its turn with the score's stingers
 ## (data/sound.json sting_turns, where its name has a rank): a milestone's fanfare or a goal's
 ## chime never lands on a stinger, nor a stinger on it.
-func play_turn(sound: String, pitch: float = 1.0, volume_db: float = 0.0) -> void:
-	if not _turn_ask(sound, Time.get_ticks_msec() * 0.001, {"sound": sound, "pitch": pitch, "db": volume_db}):
+## `event`: the name it takes its turn under (its rank), when that is not the sound's own name.
+func play_turn(sound: String, pitch: float = 1.0, volume_db: float = 0.0, event: String = "") -> void:
+	var what: Dictionary = {"sound": sound, "pitch": pitch, "db": volume_db}
+	if sound_log:
+		what["from"] = sound_log.call("_caller")  # the line that asked: it plays later, from _process
+	if not _turn_ask(event if event != "" else sound, Time.get_ticks_msec() * 0.001, what):
 		if sound_log:
 			sound_log.call("dropped", sound)
+
+
+## play_turn for a place in the world: softer with distance like play_at (full within near_m of
+## the camera, nothing past far_m), measured when it is asked.
+func play_turn_at(sound: String, at: Vector3, pitch: float = 1.0, volume_db: float = 0.0, near_m: float = 14.0, far_m: float = 0.0, event: String = "") -> void:
+	var d: float = listener_distance(at)
+	if far_m > 0.0 and d > far_m:
+		return
+	play_turn(sound, pitch, volume_db - 20.0 * log(maxf(d, near_m) / near_m) / log(10.0), event)
 
 
 ## One musical event at a time. Stingers and turn-taking rewards ask here; what is asked is kept
@@ -683,6 +699,8 @@ func _turn_play(now_s: float) -> void:
 	var ev: Dictionary = _turn_due(now_s)
 	if ev.is_empty():
 		return
+	if sound_log:
+		sound_log.set("from_override", str(ev.get("from", "")))  # the asking line, not this one
 	if ev.has("sting"):
 		if _music and not is_music_hushed():
 			_music.call("sting", str(ev["sting"]))
@@ -690,6 +708,8 @@ func _turn_play(now_s: float) -> void:
 				sound_log.call("played", "sting:" + str(ev["sting"]), "Jingles", 0.0, 2.0)
 	else:
 		play(str(ev["sound"]), float(ev["pitch"]), float(ev["db"]))
+	if sound_log:
+		sound_log.set("from_override", "")
 
 
 func _process(delta: float) -> void:

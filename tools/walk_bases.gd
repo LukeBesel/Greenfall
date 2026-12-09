@@ -307,6 +307,7 @@ static func _arrival(so: SliceOrbit, site: int, first: bool) -> void:
 		WalkTravel._check(big == nm.to_upper(), "%s: the arrival title names it ('%s', why: '%s')" % [nm, big, hp.title_reason])
 	# The beam: a far base not yet woken points at its step; a woken one or home at something on
 	# the card (never at a woken landmark).
+	await WalkTravel._wait_input(tree, p)  # a story moment may start once he has landed (a Bloom Core memory): a player watches it out too
 	for k: int in 24:
 		await WalkTravel._wait(tree, 0.5)
 		if ob.waypoint_target() is Vector3 or _hex_shown(so, pad) == "":
@@ -321,7 +322,17 @@ static func _arrival(so: SliceOrbit, site: int, first: bool) -> void:
 		# the laser outline is the pointer then; Gantry Works and Stack Works land 10-12 m from theirs).
 		# So: a beam near this base, or this base's finishable hex outlined in view within the beam's range.
 		var shown: String = _hex_shown(so, pad) if not (wt is Vector3) else ""
-		if wt is Vector3:
+		if str(ob.current().get("key", "")) != "hubs_woken":
+			# Off the card's road (the card is on another step): the one beam is the card's, so this
+			# base says its step on its own card and draws no beam of its own.
+			for k2: int in 20:  # the arrival title goes first, then the base's card
+				if hp._card.visible:
+					break
+				await WalkTravel._wait(tree, 0.5)
+			var own: Variant = hp._way._target if hp._way else null
+			WalkTravel._check(hp.card_text.begins_with(nm) and hp._card.visible and not (own is Vector3),
+				"%s, off the card's road (card '%s'): the base's own card says its step ('%s') and it draws no beam of its own" % [nm, str(ob.current().get("id", "")), hp.card_text])
+		elif wt is Vector3:
 			WalkTravel._check(far_from < 160.0, "%s: the beam points at this base's step (%s, %.0f m from the pad)" % [nm, to, far_from])
 		else:
 			WalkTravel._check(to == "hex" and shown == "", "%s: no beam, so the step's hex is outlined in view by Lumi (%s%s)" % [nm, to, "" if shown == "" else "; " + shown])
@@ -339,6 +350,7 @@ static func _arrival(so: SliceOrbit, site: int, first: bool) -> void:
 		var blocked: PackedStringArray = await sightlines(so, site)
 		WalkTravel._check(blocked.is_empty(), "%s: no sign post stands between the play camera and Lumi at the rocket, the bin, the scale and the build spots%s" % [nm, "" if blocked.is_empty() else " (BLOCKED " + "; ".join(blocked) + ")"])
 	# Lumi drives off the landing spot.
+	await WalkTravel._wait_input(tree, p)
 	var at0: Vector3 = p.global_position
 	await WalkTravel._hold(tree, "move_back", 0.8)
 	WalkTravel._check(p.global_position.distance_to(at0) > 0.8, "%s: Lumi drives off the landing spot (%.1f m)" % [nm, p.global_position.distance_to(at0)])
@@ -397,6 +409,12 @@ static func _reload(so: SliceOrbit, site: int, what: String) -> SliceOrbit:
 	if so2 == null:
 		return null
 	print("%s   all: quit and Continue %s took %.0f s" % [TAG, what, (Time.get_ticks_msec() - t) / 1000.0])
+	# The purse the save was made with, read under the pause menu at the click on Quit: between the
+	# lines above and that click the game ran on (a Bloom Core film can hold the pause key for 20 s,
+	# and the robots earn meanwhile: Stack Works, Parts 402 -> 412).
+	if WalkTravel.purse_at_quit.size() == 2:
+		cubes = float(WalkTravel.purse_at_quit[0])
+		parts = float(WalkTravel.purse_at_quit[1])
 	var os_: OrbitSites = so2.sites
 	var p: Patch = so2.w.get("patch") as Patch
 	WalkTravel._check(os_.sm.nearest == site and os_.rocket_site() == site and os_.rocket_spot.visible,

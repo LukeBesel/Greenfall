@@ -135,7 +135,13 @@ func played(sound: String, bus: String, db: float, length: float, variant: Strin
 
 
 ## Who asked for the sound: the first script line outside the audio code (debug builds only).
+## Set by Audio while it plays a sound that waited for its turn: the line that asked for it.
+var from_override: String = ""
+
+
 func _caller() -> String:
+	if from_override != "":
+		return from_override
 	for f: Dictionary in get_stack():
 		var src: String = str(f.get("source", ""))
 		if src.ends_with("sound_log.gd") or src.ends_with("Audio.gd") or src.ends_with("ambience.gd"):

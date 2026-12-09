@@ -266,10 +266,11 @@ func _process(delta: float) -> void:
 # Cradle home, in three steps, each waiting for a quiet moment (nothing modal, nobody speaking):
 #   1. WREN says closed.home_line once (flags.ending_called) and the objective card shows
 #      closed.home_step with the beam on the home base (story/objectives.gd ending_step).
-#   2. With Lumi at the home base, on foot: the finale (story/bloom_finale.gd). It sets
-#      flags.bloom_finale_seen only when it has played through, so a quit replays it.
-#   3. The end card (ui/to_be_continued.gd), once per save. After it: free play. A save that saw
-#      the finale some older way gets the line and then the card, wherever Lumi is.
+#   2. With Lumi at the home base, on foot: the ending film (story/verdance_ending.gd, the Cradle
+#      comes home). It sets flags.verdance_ending_seen only when it has played through (or was
+#      skipped to its end), so a quit replays it. It ends on its own title and credits: no card.
+#   3. After it: free play. Only a save that saw the old finale (flags.bloom_finale_seen without
+#      the film) gets the line and then the end card (ui/to_be_continued.gd), wherever Lumi is.
 # Every save lands here the same way: the gate open and the card not yet closed means the ending
 # is owed, whatever the save did before (an old drive, the old exit beat, the old card).
 
@@ -321,13 +322,17 @@ func ending_tick() -> String:
 			StoryArc.speak(world, [tr(line)] as Array[String])
 		print("[end] the stations call the Cradle home at %.1f min" % (float(GameState.stats.get("time_played", 0.0)) / 60.0))
 		return "call"
-	if GameState.flags.get("bloom_finale_seen", false):  # the finale is behind us (also a quit during the credits)
+	# The one ending film (story/verdance_ending.gd: the Cradle comes home; it ends on its own title
+	# and credits, so no end card follows it). Seen: the ending is behind us, the card counts as closed.
+	if VerdanceEnding.seen():
+		GameState.flags["bloom_finale_seen"] = true
+		GameState.flags[ToBeContinued.seen_flag()] = true
+		return "seen"
+	if GameState.flags.get("bloom_finale_seen", false):  # a save that saw the old finale: the card, once
 		return "card" if maybe_show_tbc() else ""
-	var bl: Bloom = world.get_node_or_null("Bloom") as Bloom
-	if bl == null or not at_home(world):
+	if not at_home(world):
 		return ""
-	bl.play_finale()
-	return "finale" if BloomFinale.playing else ""
+	return "film" if VerdanceEnding.play(world) != null else ""
 
 
 ## [end] The end card: the ending is on offer, the finale has played and nothing else is on screen
@@ -354,7 +359,7 @@ func _on_restored(got: Array[int]) -> void:
 func _quiet() -> bool:
 	if world.has_method("any_modal_open") and world.any_modal_open():
 		return false
-	if bool(world.get("launching")) or BloomFinale.playing or CradleAnswers.playing or Homecoming.playing:
+	if bool(world.get("launching")) or BloomFinale.playing or CradleAnswers.playing or Homecoming.playing or VerdanceEnding.playing:
 		return false
 	if map and map.is_open:
 		return false
