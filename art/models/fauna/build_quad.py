@@ -127,7 +127,7 @@ def spec_cat():
 		for x in (-1, 1):
 			ec = HEAD + V(0.021 * x, 0.0325, 0.007)
 			fwd = V(0.42 * x, 1.0, 0.1).normalized()
-			e = fb.mesh_obj("Eye%d" % x, fb.ellipsoid(ec, (0.0085, 0.0065, 0.0078), segs=24, rings=14), fb.material("Eye"))
+			e = fb.mesh_obj("Eye%d" % x, fb.ellipsoid(ec, (0.0105, 0.0072, 0.0098), segs=24, rings=14), fb.material("Eye"))
 			fb.eye_uv(e, ec, fwd)
 			fb.colors(e, lambda co, n: (0, 0, 0, 1))
 			fb.bind_rigid(e, "head")
@@ -146,9 +146,9 @@ def spec_cat():
 			fb.colors(inner, lambda co, n, z0=ib.z: lin(mixc((0.5, 0.36, 0.33), (0.74, 0.6, 0.55), (co.z - z0) / 0.036)) + (1,))
 			fb.bind_rigid(inner, "ear.L" if x > 0 else "ear.R")
 			parts.append(inner)
-		nb = fb.ellipsoid(HEAD + V(0, 0.0545, -0.0135), (0.0062, 0.004, 0.0045), rot=(15, 0, 0))
+		nb = fb.ellipsoid(HEAD + V(0, 0.0545, -0.0135), (0.0074, 0.0046, 0.0054), rot=(15, 0, 0))
 		nose = fb.mesh_obj("Nose", nb, fb.material("Skin"))
-		fb.colors(nose, lambda co, n: lin((0.42, 0.27, 0.25)) + (1,))
+		fb.colors(nose, lambda co, n: lin((0.55, 0.36, 0.34)) + (1,))
 		fb.bind_rigid(nose, "head")
 		parts.append(nose)
 		return eyes
@@ -175,6 +175,13 @@ def spec_cat():
 		stripe = max(stripe, sstep(0.016, 0.006, abs(x)) * sstep(0.2, 0.215, z) * sstep(0.16, 0.1, y) * 0.9)  # dark line down the spine
 		patch = max(0.0, min(1.0, fbm(co, 9.0) * 1.6 + 0.5))
 		occ = 0.72 + 0.28 * max(0.0, min(1.0, n.z * 0.7 + 0.55))
+		# The face has to read at petting distance: a dark rim round each eye, a dark line from its
+		# outer corner, the mouth line under the nose.
+		for ex in (-1, 1):
+			ec = HEAD + V(0.021 * ex, 0.0325, 0.007)
+			occ *= 1.0 - 0.6 * sstep(0.0175, 0.0115, (co - ec).length)
+			occ *= 1.0 - 0.45 * sstep(0.004, 0.0015, abs(z - ec.z - 0.002)) * sstep(0.024, 0.03, abs(x)) * sstep(0.046, 0.038, abs(x)) * sstep(0.0, 0.02, y - HEAD.y)
+		occ *= 1.0 - 0.5 * sstep(0.0022, 0.0008, abs(x)) * sstep(-0.03, -0.02, z - HEAD.z) * sstep(-0.012, -0.018, z - HEAD.z) * sstep(0.04, 0.05, y - HEAD.y)
 		return (white, stripe, patch, occ)
 	s["color"] = coat
 	s["gaits"] = {

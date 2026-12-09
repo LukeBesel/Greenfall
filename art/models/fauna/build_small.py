@@ -99,7 +99,7 @@ BIRDS = {
 	"pigeon": {"s": 1.0, "body": (0.6, 0.62, 0.68), "breast": (0.64, 0.62, 0.66), "head": (0.47, 0.49, 0.56), "neck": (0.42, 0.52, 0.48),
 		"wing": (0.66, 0.68, 0.73), "bar": (0.15, 0.15, 0.18), "tip": (0.22, 0.22, 0.26), "beak": (0.2, 0.18, 0.18), "leg": (0.85, 0.36, 0.36),
 		"eye": (0.95, 0.45, 0.08), "tail": 0.1, "tailc": (0.55, 0.57, 0.63), "band": (0.18, 0.18, 0.2), "legh": 0.035, "neckl": 0.03, "span": 0.64,
-		"tilt": -8, "bars": 2, "cere": True, "gloss_neck": True},
+		"tilt": -20, "bars": 2, "cere": True, "gloss_neck": True},
 	"sparrow": {"s": 0.55, "body": (0.6, 0.44, 0.28), "breast": (0.8, 0.77, 0.7), "head": (0.52, 0.52, 0.55), "neck": (0.6, 0.38, 0.22),
 		"wing": (0.58, 0.4, 0.24), "bar": (0.95, 0.93, 0.88), "tip": (0.32, 0.23, 0.16), "beak": (0.22, 0.18, 0.16), "leg": (0.62, 0.5, 0.4),
 		"eye": (0.03, 0.025, 0.02), "tail": 0.085, "tailc": (0.42, 0.3, 0.2), "legh": 0.03, "neckl": 0.0, "span": 0.42, "tilt": -22, "bars": 1,
@@ -402,20 +402,20 @@ def glossy_eye(name, piv, ec, r, fwd_x):
 
 
 def rabbit_parts():
-	fur, belly, pink = (0.68, 0.64, 0.57), (0.84, 0.81, 0.75), (0.62, 0.52, 0.48)
+	fur, belly, pink = (0.76, 0.72, 0.65), (0.9, 0.88, 0.83), (0.7, 0.58, 0.54)
 	parts = []
 
 	# A wild rabbit crouched to feed: a long low loaf, the head carried forward and low, big
 	# haunches, short forelegs mostly under the chest. Darker along the back, pale under.
 	def furc(co, n):
 		v = 0.8 + 0.2 * (1.0 - max(0.0, min(1.0, (n.y + 0.1) / 0.8)))
-		if n.y < -0.45:
+		if n.y < -0.45 or (co.y < 0.05 and n.y < 0.1):
 			return (belly[0], belly[1], belly[2], 0.2)
 		return (fur[0] * v, fur[1] * v, fur[2] * v, 1.0)
 	body = [fb.ellipsoid(V(0, 0.088, 0.045), V(0.07, 0.076, 0.13)), fb.ellipsoid(V(0, 0.084, -0.07), V(0.054, 0.06, 0.072))]
 	rot_bm(body[0], (-8, 0, 0), V(0, 0.088, 0.045))
 	parts.append(Part("BODY", V(0, 0, 0), body, furc, voxel=0.004, smooth=8))
-	parts.append(Part("TAIL", V(0, 0.095, 0.155), [fb.ellipsoid(V(0, 0.1, 0.17), V(0.026, 0.026, 0.022))], lambda co, n: (0.82, 0.8, 0.75, 0) if n.y < 0.2 else (0.4, 0.35, 0.3, 0), voxel=0.003, smooth=3))
+	parts.append(Part("TAIL", V(0, 0.095, 0.155), [fb.ellipsoid(V(0, 0.105, 0.172), V(0.03, 0.03, 0.025))], lambda co, n: (0.93, 0.92, 0.89, 0) if n.y < 0.45 else (0.5, 0.46, 0.4, 0), voxel=0.003, smooth=3))
 	for x in (-1, 1):
 		hind = [fb.ellipsoid(V(0.056 * x, 0.07, 0.085), V(0.034, 0.06, 0.078)), fb.ellipsoid(V(0.056 * x, 0.014, 0.045), V(0.02, 0.013, 0.062))]
 		rot_bm(hind[0], (-14, 0, 0), V(0.056 * x, 0.07, 0.085))
@@ -437,7 +437,7 @@ def rabbit_parts():
 	for x in (-1, 1):
 		ec = c + V(0.022 * x, 0.105, 0.028)
 		ec = c + V(0.016 * x, 0.058, 0.04)
-		e = fb.ellipsoid(ec, V(0.014, 0.05, 0.008))
+		e = fb.ellipsoid(ec, V(0.016, 0.058, 0.008))
 		rot_bm(e, (-38, 0, -7 * x), ec)
 		ears.append(e)
 
