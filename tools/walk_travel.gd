@@ -1890,7 +1890,27 @@ static func _wait_input(tree: SceneTree, p: Patch) -> void:
 	await _frames(tree, 4)
 
 
+## A Bloom Core beat's film (story/core_charge.gd: the 25% memory runs about 20 s) holds Lumi and
+## takes the next key as "skip": a press sent into it did nothing in the world (E at a build spot
+## built nothing, the bale key pressed no bale). A player watches it; so does the walk, before any
+## key meant for the world.
+static func _wait_beat(tree: SceneTree) -> void:
+	var cs: Node = tree.current_scene
+	var cc: Variant = cs.get("core_charge") if cs else null
+	if not (cc is CoreCharge) or not bool((cc as CoreCharge).get("_busy")):
+		return
+	var t0: int = Time.get_ticks_msec()
+	for k: int in 1200:
+		if not is_instance_valid(cc) or not bool((cc as CoreCharge).get("_busy")):
+			break
+		await tree.create_timer(0.1, true, false, true).timeout
+	print("%s   a Bloom Core beat was playing: waited %.1f s for it" % [TAG, (Time.get_ticks_msec() - t0) / 1000.0])
+	await _frames(tree, 6)
+
+
 static func _tap(tree: SceneTree, action: String) -> void:
+	if not action.begins_with("ui_"):
+		await _wait_beat(tree)
 	await tree.physics_frame
 	_send(action, true)
 	await tree.create_timer(0.1, true, false, true).timeout
