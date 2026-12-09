@@ -197,6 +197,16 @@ func test_hop_timings_come_from_data() -> void:
 	var h: Dictionary = HubPlan.defaults("verdance").get("hop", {})
 	assert_false(h.is_empty(), "verdance has hub_defaults.hop")
 	assert_almost_eq(HubHop.leg_s(), float(h["leg_s"]), 0.001)
-	assert_almost_eq(HubHop.duration(), float(h["leg_s"]) * 2.0 + float(h["fade_s"]) * 2.0, 0.001)
+	assert_almost_eq(HubHop.duration(), float(h["spool_s"]) + float(h["leg_s"]) * 2.0 + float(h["land_s"]) + float(h["fade_s"]) * 2.0, 0.001)
 	assert_lt(HubHop.duration(), 10.0)
 	assert_almost_eq(HubHop.leg_alt(1.0, true), float(h["cruise_alt_m"]), 0.01)
+
+
+## [calm] A wake's gains reach the message bar as one line, not one toast each.
+func test_wake_gains_are_one_line() -> void:
+	var lines: Array[String] = ["Rocket piece: Seed Stock", "+30 Seeds", " ", "Everything sells for x3.5 now."]
+	var one: String = HubPlan.gain_line(lines)
+	assert_eq(one, "Rocket piece: Seed Stock · +30 Seeds · Everything sells for x3.5 now")
+	assert_eq(HubPlan.gain_line([] as Array[String]), "")
+	var src: String = FileAccess.get_file_as_string("res://planet/sites/hub_purpose.gd")
+	assert_false("for ln: String in lines" in src, "the wake sends its gains as one toast (HubPlan.gain_line)")

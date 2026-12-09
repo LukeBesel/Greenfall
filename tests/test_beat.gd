@@ -13,6 +13,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	DevHooks.args.erase("open-planets")
 	GameState.flags = _flags
 	GameState.currencies = _cur
 
@@ -92,6 +93,7 @@ func test_frontier_unlocks_name_real_research_and_are_ordered() -> void:
 
 
 func test_verdance_bloom_is_the_cradle_not_three_districts() -> void:
+	DevHooks.args["open-planets"] = true  # [end] the five-planet campaign; on one planet: tests/test_one_planet_ending.gd
 	GameState.flags["bloom_done"] = []
 	var three: Dictionary = {"thriving_hexes": 120, "thriving_districts": 3, "planet_pct": 1.2}
 	assert_false("verdance_bloom" in Bloom.check(three))

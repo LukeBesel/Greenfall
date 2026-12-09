@@ -95,8 +95,17 @@ func test_museum_lists_every_collectible_kind() -> void:
 			assert_true(_defs().has(str(x["ref"])), "%s refers to a real egg" % x["id"])
 		if str(x["kind"]) == "relic":
 			assert_false(Homeward.relic_def(str(x["ref"])).is_empty(), "%s is a real relic" % x["id"])
-	for k: String in ["egg_parts", "egg", "eggs", "shards", "trinkets", "relic"]:
+	for k: String in ["egg_parts", "egg", "eggs", "shards", "trinkets"]:
 		assert_has(kinds, k)
+	# [one planet] The four planet relics are exhibits only once their planets are open.
+	assert_does_not_have(kinds, "relic")
+	DevHooks.args["open-planets"] = true
+	var open_kinds: Array = Museum.exhibits().map(func(x: Dictionary) -> String: return str(x["kind"]))
+	DevHooks.args.erase("open-planets")
+	assert_eq(open_kinds.count("relic"), 4)
+	for x: Dictionary in Museum.cfg()["exhibits"]:
+		if str(x["kind"]) == "relic":
+			assert_false(Homeward.relic_def(str(x["ref"])).is_empty(), "%s is a real relic" % x["id"])
 	for id: String in ["gnomes", "biscuit", "time_capsule", "broadcast", "shards"]:
 		assert_has(ids, id)
 	var cost: Dictionary = Museum.cost()
@@ -157,6 +166,7 @@ func test_jukebox_hushes_music_until_lumi_walks_away() -> void:
 	assert_eq(Audio.get_hush(), 1.0)
 	var mus: int = AudioServer.get_bus_index("Music")
 	assert_true(AudioServer.is_bus_mute(mus), "background music fully out while the jukebox plays")
+	assert_true(AudioServer.is_bus_mute(AudioServer.get_bus_index("Songs")), "the jukebox also fades out recorded songs")
 	eggs.update_jukebox(Vector3(5, 0, 0))
 	assert_true(Audio.is_music_hushed(), "still playing close by")
 	eggs.update_jukebox(Vector3(EasterEggs.JUKEBOX_LEAVE_M + 1.0, 0, 0))

@@ -1,0 +1,166 @@
+{
+  "_doc": "[sky] Tidewell's sky on the globe (SkyDirector._load_planet_sky). shader: sky uniforms (a key_clean value is the healed planet's, eased by clarity). light: tints for the sun, fill, fog and moon. weather: cloud_min/max(_clean), storm_chance, storm_amount. The water world: milky grey-green sky and sea mist with showers while dirty; an aqua dome, big clean clouds, pastel sunsets, teal nights and a rainbow after rain once healed (planet/orbit/sky_tidewell.gdshaderinc).",
+  "shader": {
+    "zenith_day": [
+      0.36,
+      0.5,
+      0.6
+    ],
+    "zenith_clear": [
+      0.2,
+      0.46,
+      0.74
+    ],
+    "horizon_day": [
+      0.7,
+      0.77,
+      0.74
+    ],
+    "horizon_clear": [
+      0.58,
+      0.76,
+      0.84
+    ],
+    "haze_day": [
+      0.52,
+      0.6,
+      0.58
+    ],
+    "zenith_night": [
+      0.015,
+      0.05,
+      0.075
+    ],
+    "horizon_night": [
+      0.06,
+      0.15,
+      0.17
+    ],
+    "ground_bounce": [
+      0.38,
+      0.45,
+      0.43
+    ],
+    "moon_color": [
+      0.88,
+      0.96,
+      1.0
+    ],
+    "tide_on": 1.0,
+    "tide_tint": [
+      0.94,
+      1.0,
+      0.97
+    ],
+    "tide_tint_clean": [
+      0.86,
+      1.04,
+      1.0
+    ],
+    "tide_milk": 0.42,
+    "tide_milk_clean": 0.0,
+    "tide_milk_col": [
+      0.76,
+      0.8,
+      0.79
+    ],
+    "tide_mist": [
+      0.72,
+      0.8,
+      0.78
+    ],
+    "tide_mist_amt": 0.7,
+    "tide_mist_amt_clean": 0.32,
+    "tide_mist_h": 0.14,
+    "tide_mist_h_clean": 0.07,
+    "tide_dusk_tint": [
+      0.98,
+      0.86,
+      1.04
+    ],
+    "tide_dusk_tint_clean": [
+      1.0,
+      0.84,
+      1.1
+    ],
+    "tide_night_tint": [
+      0.82,
+      1.04,
+      1.06
+    ],
+    "tide_bow": 0.0,
+    "tide_bow_clean": 1.0,
+    "tide_aqua": [
+      0.24,
+      0.68,
+      0.8
+    ],
+    "tide_aqua_amt": 0.0,
+    "tide_aqua_amt_clean": 0.6
+  },
+  "light": {
+    "sun": [
+      0.95,
+      0.97,
+      0.95
+    ],
+    "sun_clean": [
+      1.0,
+      0.98,
+      0.95
+    ],
+    "sun_energy": 0.9,
+    "ambient_day": [
+      0.92,
+      1.03,
+      1.02
+    ],
+    "ambient_day_clean": [
+      0.9,
+      1.02,
+      1.07
+    ],
+    "ambient_night": [
+      0.82,
+      1.06,
+      1.06
+    ],
+    "fog_day": [
+      0.82,
+      0.98,
+      0.95
+    ],
+    "fog_day_clean": [
+      0.9,
+      1.0,
+      1.06
+    ],
+    "fog_night": [
+      0.78,
+      1.12,
+      1.08
+    ],
+    "fog_mult": 1.5,
+    "fog_mult_clean": 0.85,
+    "moon_energy": 1.25,
+    "moon": [
+      0.92,
+      1.03,
+      1.06
+    ]
+  },
+  "weather": {
+    "cloud_min": 0.35,
+    "cloud_max": 0.9,
+    "cloud_min_clean": 0.25,
+    "cloud_max_clean": 0.78
+  },
+  "preview_ground": [
+    "damp_sand",
+    [
+      0.5,
+      0.6,
+      0.62
+    ]
+  ]
+}

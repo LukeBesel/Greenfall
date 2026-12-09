@@ -211,7 +211,7 @@ func keep_for_haulers(c: JunkCube, depot: Node3D = null, rest_s: float = 0.0) ->
 			return false
 		if depot.global_position.distance_to(c.global_position) < ADOPT_DEPOT_M and rest_s < ADOPT_DEPOT_REST_S:
 			return false
-	return true
+	return crew.hauler_can_reach(crew.surface.up_at(c.global_position))  # not one shut in by buildings: it stays Lumi's
 
 
 ## One loose cube into the crew's bales: a record, and the cube parked here like a crew bale.

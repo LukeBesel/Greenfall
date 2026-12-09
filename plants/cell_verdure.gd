@@ -107,6 +107,32 @@ static func cover(green: float, m: float) -> float:
 	return green * 1.5 - 0.05 - m
 
 
+## [light] The hex level a green stands for, as a number that slides between the levels while a
+## cell grows (1 Clean .. 5 Thriving; under 1 while the first green comes in). What stands on a
+## cell follows this, so each level has its own look from the play camera:
+##   1 Clean: bare clean soil, moss, the first weeds and thin young grass in patches;
+##   2 Grassy: a short closed lawn;  3 Blooming: flowers in drifts, taller grass, the first bushes;
+##   4 Lush: tall grass, ferns, bushes, saplings and young trees;  5 Thriving: grown trees.
+static func stage_of(green: float) -> float:
+	if green <= TARGET[1]:
+		return green / maxf(TARGET[1], 0.001)
+	for l: int in range(2, 6):
+		if green <= TARGET[l]:
+			return float(l - 1) + (green - TARGET[l - 1]) / maxf(TARGET[l] - TARGET[l - 1], 0.001)
+	return 5.0
+
+
+## What tree a tree spot carries at this green and cover: -1 none, 0 a sapling (from late
+## Blooming), 1 a young tree (Lush), 2 a grown one (Thriving).
+static func tree_age(green: float, k: float) -> int:
+	var st: float = stage_of(green)
+	if k < 0.35 or st < 2.7:
+		return -1
+	if st > 4.3 and k >= 0.5:
+		return 2
+	return 1 if st > 3.3 and k >= 0.45 else 0
+
+
 ## The green a cell grows to (0 for junk, water and hub ground). Clean ground is state 1; the
 ## states 2..4 (planted, growing, restored: an old planting save, a keeper's restored cells) are
 ## clean ground with plants on it and green the same way. (They counted as 0: every cell lost its
@@ -217,8 +243,9 @@ const GRASS_NEAR: int = 2
 ## Rings of cells that carry bushes and trees, per quality preset.
 const FAR_RINGS: Array[int] = [9, 11, 13, 14]
 const PIONEERS: int = 8  # moss, weeds and ferns per cell
-## How far inside the green (cover) a spot must be for a sapling, a young tree and a grown one.
-const TREE_AT: Array[float] = [0.55, 0.8, 1.05]
+## [light] Which species an area grows (indices into FloraKit.TREES: birch, oak, pine, blossom):
+## green woods with a blossom tree now and then (one pick in four was blossom: a pink-white wood).
+const TREE_MIX: Array[int] = [0, 1, 2, 1, 0, 2, 3, 1]
 const YELLOW := Color(1.0, 0.82, 0.22)
 const ZERO := Transform3D(Basis(Vector3.ZERO, Vector3.ZERO, Vector3.ZERO), Vector3.ZERO)
 
@@ -505,6 +532,11 @@ func _write_block(c: int, deadline_us: int = 0x7FFFFFFFFFFFFFFF) -> bool:
 	var cursor: Dictionary = {}  # kind -> how many of the old slots are taken again
 	var shown: int = 0
 	var gg: float = 0.75 + 0.5 * g
+	var st: float = stage_of(g)
+	var lawn: float = smoothstep(1.3, 2.0, st)     # the grass closes
+	var bloom: float = smoothstep(2.3, 3.0, st)    # flowers, taller grass
+	var lush: float = smoothstep(3.3, 4.0, st)     # ferns, tall clumps, young trees
+	var thrive: float = smoothstep(4.3, 5.0, st)   # grown trees
 	for j: int in xf.size():
 		var cl: int = cls[j]
 		if not small and cl > C_BUSH:
@@ -522,23 +554,26 @@ func _write_block(c: int, deadline_us: int = 0x7FFFFFFFFFFFFFFF) -> bool:
 				if s <= 0.0:
 					continue
 				nm = "grass_a" if zone == 0 else "grass_lod"
-				var w: float = (0.75 + 0.45 * s) * (0.8 + 0.5 * rr)
-				sc = Vector3(w, (0.2 + 0.3 * s) * gg * (0.65 + 0.9 * rr * rr), w)
+				# young and thin at Clean, a short even lawn at Grassy, longer from Blooming on
+				var w: float = (0.6 + 0.3 * s) * (0.8 + 0.5 * rr) * lerpf(0.7, 1.0, lawn)
+				var h: float = (0.16 + 0.2 * s) * lerpf(0.8, 1.0, lawn) * (1.0 + 0.45 * bloom + 0.35 * lush) * (0.7 + 0.6 * rr * rr)
+				sc = Vector3(w, h, w)
 			C_TALL:
-				var s: float = smoothstep(0.02, 0.3, k)
-				if s <= 0.0:
+				var s: float = smoothstep(0.02, 0.3, k) * maxf(bloom * 0.6, lush)  # seed heads: a few at Blooming, all at Lush
+				if s <= 0.0 or (lush < 1.0 and rr > 0.35 + 0.65 * lush):
 					continue
 				nm = "grass_b" if zone == 0 or rr < 0.6 else "grass_lod"
-				var h: float = (0.35 + 0.45 * s) * gg * (0.8 + 0.4 * rr)
+				var h: float = (0.4 + 0.45 * s) * gg * (0.8 + 0.4 * rr)
 				sc = Vector3(0.7, h, 0.7) if nm == "grass_b" else Vector3(0.7, h * 0.75, 0.7)
 			C_FLOWER:
-				var s: float = smoothstep(0.22, 0.5, k)
-				if s <= 0.0:
+				# small and few (the art direction): a third of the spots at Blooming, two thirds from Lush
+				var s: float = smoothstep(0.1, 0.4, k) * bloom
+				if s <= 0.0 or fmod(rr * 7.0, 1.0) > 0.34 + 0.33 * lush:
 					continue
 				var kind: int = _area_pick(o, 0.045, 3.1, FloraKit.FLOWERS.size(), rr)
 				nm = FloraKit.FLOWERS[kind]
 				tint = PETALS[(_area_pick(o, 0.06, 9.7, PETALS.size(), rr) + kind) % PETALS.size()]
-				var fs: float = (0.3 + 0.7 * s) * (0.55 if kind != 3 else 0.8)
+				var fs: float = (0.4 + 0.6 * s) * (0.6 if kind != 3 else 0.85)
 				sc = Vector3(fs, fs, fs)
 			C_MOSS:
 				var s: float = smoothstep(-0.45, -0.2, k) * smoothstep(0.0, 0.08, g)
@@ -555,14 +590,14 @@ func _write_block(c: int, deadline_us: int = 0x7FFFFFFFFFFFFFFF) -> bool:
 				var ws: float = (0.25 + 0.3 * s) * (1.0 - 0.3 * smoothstep(0.5, 0.9, k))
 				sc = Vector3(ws, ws, ws)
 			C_FERN:
-				var s: float = smoothstep(0.05, 0.4, k)
+				var s: float = smoothstep(0.05, 0.4, k) * lush
 				if s <= 0.0:
 					continue
 				nm = "fern"
 				var fs: float = 0.35 + 0.45 * s
 				sc = Vector3(fs, fs, fs)
 			C_BUSH:
-				var s: float = smoothstep(0.4, 0.75, k)
+				var s: float = smoothstep(0.3, 0.7, k) * maxf(bloom * 0.55, lush)
 				if s <= 0.0:
 					continue
 				nm = FloraKit.BUSHES[_area_pick(o, 0.03, 5.3, FloraKit.BUSHES.size(), rr)]
@@ -570,11 +605,13 @@ func _write_block(c: int, deadline_us: int = 0x7FFFFFFFFFFFFFFF) -> bool:
 				var bs: float = 0.35 + 0.65 * s
 				sc = Vector3(bs, bs, bs)
 			C_TREE:
-				if k < TREE_AT[0]:
+				# saplings from late Blooming, young trees at Lush, grown ones at Thriving (where the
+				# green is deep: about two spots in three)
+				var age: int = tree_age(g, k)
+				if age < 0:
 					continue
-				var age: int = 2 if k >= TREE_AT[2] else (1 if k >= TREE_AT[1] else 0)
-				var into: float = clampf((k - TREE_AT[age]) / 0.25, 0.0, 1.0)
-				nm = FloraKit.tree(_area_pick(o, 0.012, 1.7, FloraKit.TREES.size(), rr), age, zone > 0)
+				var into: float = [smoothstep(2.7, 3.4, st), lush, thrive][age]
+				nm = FloraKit.tree(TREE_MIX[_area_pick(o, 0.012, 1.7, TREE_MIX.size(), rr)], age, zone > 0)
 				tint = Color(1.0, 0.82, 0.9).lerp(Color(1.0, 0.97, 0.94), fmod(rr * 3.0, 1.0))
 				var ts: float = [0.5, 0.62, 0.72][age] + [0.5, 0.38, 0.28][age] * into
 				sc = Vector3(ts, ts, ts)

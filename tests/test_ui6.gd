@@ -93,7 +93,9 @@ func test_bots_rows_and_fabricator_slot() -> void:
 	add_child_autofree(f)
 	var rows: Array = BenchBots.rows(f, Callable())
 	var builds: Array = rows.filter(func(r: Dictionary) -> bool: return str(r["cat"]) == "build")
-	assert_eq(builds.size(), Economy.robot_order.size(), "one build row per robot type")
+	# [planets] another planet's own robot (data/robots.json "planet") is built on that planet only
+	var here_types: Array = Economy.robot_order.filter(func(t: String) -> bool: return PlanetRobots.allowed_here(t))
+	assert_eq(builds.size(), here_types.size(), "one build row per robot type this planet builds")
 	assert_true(rows.filter(func(r: Dictionary) -> bool: return str(r["cat"]) == "fabricator").is_empty(), "no Fabricator until it plugs in")
 	BenchBots.set_fabricator(func(_w: Node) -> Array: return [{"id": "fab_1", "cat": "fabricator", "name": "Queue", "state": "busy"}])
 	rows = BenchBots.rows(f, Callable())

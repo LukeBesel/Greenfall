@@ -309,7 +309,8 @@ func pick_up() -> bool:
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_open:
 		if event.is_action_pressed("garden_mode") and world and not bool(world.get("launching")) \
-				and not (world.has_method("any_modal_open") and world.any_modal_open()):
+				and not (world.has_method("any_modal_open") and world.any_modal_open()) \
+				and not (world.has_method("any_screen_open") and world.any_screen_open()):
 			if open():
 				get_viewport().set_input_as_handled()
 		return

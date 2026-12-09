@@ -169,16 +169,16 @@
     {
       "id": "shuttle",
       "text": "Build the shuttle",
-      "desc": "Workbench, Build tab. Garden Row kept seeds for the Cradle.",
+      "desc": "Workbench, Build tab. It flies you to Garden Row.",
       "type": "build",
       "key": "shuttle",
       "target": 1,
       "sets_flag": "shuttle_plans",
       "say_all": true,
       "lines": [
-        "Lumi, the storm broke the Cradle's seed vault. Most of the Settlers' seeds are gone.",
-        "Far from here, an old base called Garden Row kept a seed store. Too far to walk.",
-        "Your robots keep cleaning here. Build a shuttle on the pad and fly there."
+        "Lumi, the Cradle still can't find the way down. Our signal is too weak.",
+        "Verdance has six old bases. Each one you wake makes the signal stronger.",
+        "The next one is Garden Row. Too far to walk. Build a shuttle on the pad and fly there."
       ]
     },
     {

@@ -20,3 +20,4 @@ godot-dl/
 /screenshots/sound_log*.txt
 /screenshots/autoplay_report_*.json
 /.claude/worktrees/
+/screenshots/check_exit_times.tsv

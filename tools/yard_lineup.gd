@@ -16,6 +16,9 @@ const SHOTS: Dictionary = {
 	"stations": [Vector3(66.0, 6.0, 13.0), Vector3(66.0, 0.8, 0.0)],
 	"tower": [Vector3(90.0, 4.5, 15.0), Vector3(90.0, 3.0, 0.0)],
 	"fabricator": [Vector3(115.5, 3.6, 6.5), Vector3(114.0, 1.1, -0.3)],
+	"botbay": [Vector3(142.6, 2.3, -6.6), Vector3(140.0, 1.25, -12.0)],  # [art-bases] the Bot Bay, three-quarter and into its mouth
+	"botbay_in": [Vector3(140.0, 1.5, -7.2), Vector3(140.0, 1.2, -12.0)],
+	"lockerq": [Vector3(147.6, 1.7, -8.6), Vector3(146.0, 1.1, -12.0)],
 	"bins": [Vector3(0.0, 4.4, -18.0), Vector3(0.0, 0.8, -26.5)],
 	# [v6yard] the rebuilt machines, the picture signs, the pod and the six hub landmarks
 	"baler": [Vector3(70.4, 3.4, 6.2), Vector3(66.2, 1.9, -0.8)],
@@ -112,6 +115,7 @@ func _ready() -> void:
 	_build_towers()
 	_build_bins()
 	_build_v6()
+	_build_bases()
 	if DevHooks.has("hub-level"):
 		YardArt.ground_for_level(self, int(DevHooks.get_f("hub-level", 1.0)))
 	_cam = Camera3D.new()
@@ -257,7 +261,7 @@ func _build_stations() -> void:
 func _build_towers() -> void:
 	for t: int in range(1, 5):
 		var d: Dictionary = YardArt.signal_tower(t)
-		var m: MeshInstance3D = (d["kit"] as YardArt.Kit).mi(0.15)
+		var m: MeshInstance3D = (d["kit"] as YardArt.Kit).mi(0.12)
 		m.position = Vector3(84.0 + (t - 1) * 2.6, 0, 0)
 		add_child(m)
 		YardArt.set_powered(m, true)
@@ -327,3 +331,21 @@ func _process(_delta: float) -> void:
 	_cam.position = s[0]
 	_cam.look_at(s[1])
 	_wait = 12
+
+
+## [art-bases] The Bot Bay and the Locker on their own (the game builds them in systems/camp/bot_bay.gd
+## and locker_cabinet.gd from the same YardArt calls), lit as built.
+func _build_bases() -> void:
+	var bay := Node3D.new()
+	bay.position = Vector3(140, 0, -12)
+	add_child(bay)
+	var shell: MeshInstance3D = YardArt.bot_bay().mi(0.12, "BayShell")
+	bay.add_child(shell)
+	YardArt.set_powered(shell, true)
+	var pad: MeshInstance3D = YardArt.bot_bay_pad().mi(0.12, "BayPad")
+	bay.add_child(pad)
+	YardArt.set_powered(pad, DevHooks.has("bay-busy"))
+	var lk: MeshInstance3D = YardArt.locker().mi(0.12, "LockerBody")
+	lk.position = Vector3(146, 0, -12)
+	add_child(lk)
+	YardArt.set_powered(lk, true)

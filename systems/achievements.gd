@@ -175,8 +175,10 @@ func _process(delta: float) -> void:
 			found.clear()
 	for id: String in got:
 		var a: Dictionary = def(id)
-		EventBus.toast.emit(tr("Achievement: %s. %s") % [tr(str(a.get("name", id))), tr(str(a.get("desc", "")))], "story")
-		Audio.play("chime", 1.0, -2.0)
+		var line: String = tr("Achievement: %s. %s") % [tr(str(a.get("name", id))), tr(str(a.get("desc", "")))]
+		EventBus.toast.emit(line, "story")
+		if not Subtitles.cut(line, "story"):  # [calm] the line is cut (v4calm): a chime for nothing on screen was noise
+			Audio.play("chime", 1.0, -2.0)
 	if SignalTower.tier() == 0 and not DevHooks.has("codex-toasts"):
 		found.clear()  # [v3clear] owner item 41: no Codex chatter in the first minutes (the entries are still logged)
 	if found.size() > 2:

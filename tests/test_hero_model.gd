@@ -290,3 +290,27 @@ func test_design_addons_touch_the_model() -> void:
 	var torso: AABB = _bounds("body", "paint")
 	var inner: float = box.end.x + PatchModel.acc_fit("acc_toolbox").x  # the toolbox hangs on his left hip (-X)
 	assert_almost_eq(inner, torso.position.x, 0.05, "the toolbox hangs on the hip, not away from it")
+
+
+## [a1] Locker "held: holo" shows on Lumi: the screen is up within a second of the claw being free
+## (it used to wait 2.5 s and vanish for 8 s of every 26), and folds away while he scoops.
+func test_held_holo_shows_on_lumi() -> void:
+	var m := PatchModel.new()
+	m.preview_variant = "aurora"
+	var st: Dictionary = LumiStyle.preset("aurora")
+	LumiStyle.set_value(st, "held", "holo")
+	m.set_meta("lumi_style", st)
+	add_child_autofree(m)
+	assert_not_null(m._holo, "the holo screen is built for held: holo")
+	for i: int in 40:
+		m._process(0.025)
+	assert_true(m._holo.visible, "the holo screen is up after one second")
+	assert_gt(m._prop_amt, 0.9, "and fully open")
+	for i: int in 800:  # 20 s: it does not go away by itself
+		m._process(0.025)
+	assert_true(m._holo.visible, "the holo screen stays up while the claw is free")
+	m.set_scooping(true)
+	for i: int in 20:
+		m.set_scooping(true)
+		m._process(0.025)
+	assert_false(m._holo.visible, "it folds away while he scoops")

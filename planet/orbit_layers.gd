@@ -58,6 +58,8 @@ func _build() -> void:
 			sky.spin = SkyDirector.spin_for_local_time(sky.time_of_day, patch.global_position)
 		sky.frozen = true
 	w.set("sky_director", sky)
+	LocalAir.attach(w, g.grid, g.cells, sky)  # the haze follows the land round Lumi
+	Rainfall.attach(w, sky, g.streamer.material if g.streamer else null)  # showers under a thick deck where the air is clear
 	# [v1yard] Glim, the light buddy, comes as on the flat game: GlimDirector finds him in the junk
 	# (5 min and 25 pieces in, or the first dusk) and keeps his body. Not at the start.
 	_sync_glim()
@@ -90,7 +92,8 @@ func _build() -> void:
 		if g.site_manager:
 			var pid: String = g.site_manager.planet_id
 			for i: int in g.site_manager.sites.size():
-				out.append(HubPlan.hub_name(pid, i) if HubPlan.has_plan(pid) and HubPlan.listed(pid, i) else "")
+				var known: bool = hub_named(pid, i, so.sites != null and so.sites.rocket_unlocked())
+				out.append(HubPlan.hub_name(pid, i) if HubPlan.has_plan(pid) and HubPlan.listed(pid, i) and known else "")
 		return out
 	survey.pod_dir = func() -> Vector3:  # [v2map] the crashed pod's smoke plume
 		var site: Node3D = g.start_site
@@ -183,6 +186,13 @@ func map_areas() -> Array:
 	return out
 
 
+## Whether the map's globe writes a base's name under its sprout. A base Lumi has not found is a
+## locked "?" in the map's list, so the globe keeps its name back too, until there is a rocket to
+## fly there (the rocket's list names the next base).
+static func hub_named(pid: String, site: int, has_rocket: bool) -> bool:
+	return HubPlan.is_home(pid, site) or HubPlan.woken(site) or HubPlan.seen(site) or has_rocket
+
+
 ## [v10ui] One line that points at the map (once per save). At the second clean hex, not the
 ## first: the first one already brings "Hex clean!" and WREN's next step in the same second.
 func _map_hint(_hex: int, _pos: Vector3, _bonus: BigNum) -> void:
@@ -195,7 +205,7 @@ func _map_hint(_hex: int, _pos: Vector3, _bonus: BigNum) -> void:
 
 
 func open_survey() -> void:
-	if survey.is_open or system_map.is_open or so.any_modal_open():
+	if survey.is_open or system_map.is_open or so.any_screen_open():
 		return
 	if so.sites and so.sites.picker and so.sites.picker.is_open:  # [v2map] the rocket's list is up
 		return

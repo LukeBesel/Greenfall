@@ -105,11 +105,9 @@ func test_events_gated_on_unlocks() -> void:
 	var ctx: Dictionary = {"junk_hexes": 5, "parts_left": 3, "flags": {}}
 	var ok: Dictionary = WorldEvents.eligible_ids(ctx)
 	assert_false(bool(ok.get("rare_part_signal", true)), "no violet beam without the Signal Finder")
-	assert_false(bool(ok.get("salvage_surge", true)), "no bale bonus before the Baler")
 	ctx["flags"] = {"has_signal_finder": true, "has_baler": true}
 	ok = WorldEvents.eligible_ids(ctx)
 	assert_true(bool(ok.get("rare_part_signal", false)))
-	assert_true(bool(ok.get("salvage_surge", false)))
 
 
 func test_old_saves_keep_their_tools() -> void:

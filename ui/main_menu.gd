@@ -47,7 +47,7 @@ func _ready() -> void:
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if SaveManager.has_save() and not DevHooks.has("menu-nosave"):  # [v7look] dev: the title as on a first launch
-		_save = SaveManager.read_dict(SaveManager.slot_path())
+		_save = SaveManager.read_save(SaveManager.slot_path())
 	if DevHooks.has("menu-long-save"):  # [v8ui] the longest Continue line (ui audit, title shots)
 		_save = long_save()
 	Tunes.setup_title(_save)  # [tunes] a random song (the synth score if there are no files)
@@ -627,7 +627,7 @@ func _menu_button(text: String, cb: Callable, sub: Variant = "") -> Button:
 	b.pressed.connect(func() -> void:
 		Audio.play("click", 1.0, -4.0)
 		cb.call())
-	b.focus_entered.connect(func() -> void: Audio.play("blip", 1.6, -18.0, 0.0))
+	b.focus_entered.connect(func() -> void: Audio.play("focus", 1.6, -18.0, 0.0))
 	UITheme.juice(b, 1.03)
 	_menu_box.add_child(b)
 	return b
@@ -726,14 +726,21 @@ func _go(fade: bool) -> void:
 	if _leaving:
 		return
 	_leaving = true
-	SaveManager.enabled = not (DevHooks.has("fresh") or DevHooks.has("nosave"))
 	if fade and _fade:
 		_fade.mouse_filter = Control.MOUSE_FILTER_STOP
 		var tw: Tween = create_tween().set_trans(Tween.TRANS_SINE)
 		tw.tween_property(_fade, "color:a", 1.0, 0.45)
-		tw.tween_callback(func() -> void: Loader.goto(GAME_SCENE))  # [intro2] loading screen
+		tw.tween_callback(_load_game)  # [intro2] loading screen
 	else:
-		Loader.goto(GAME_SCENE)
+		_load_game()
+
+
+## Saving goes back on only as the loading screen takes over (SaveManager refuses to save behind
+## it): during the fade the save is not loaded yet, and a focus loss then (a click on another
+## window) wrote the title's blank state over the player's slot.
+func _load_game() -> void:
+	SaveManager.enabled = not (DevHooks.has("fresh") or DevHooks.has("nosave"))
+	Loader.goto(GAME_SCENE)
 
 
 ## [worlds2] Save profiles: pick a profile (and then a world), start over in one, rename or delete.

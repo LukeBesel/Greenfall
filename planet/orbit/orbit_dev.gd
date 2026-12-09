@@ -25,6 +25,12 @@ func _ready() -> void:
 	if DevHooks.has("hitch"):  # [v5load] long frames in play, with what ran in them (systems/hitch.gd)
 		Hitch.start(DevHooks.get_f("hitch", 30.0) if DevHooks.get_f("hitch", 30.0) > 1.0 else 30.0)
 		_hitch_from = _lumi().global_position
+		# [perf] The watch ticks while the game is paused too (pause menu, photo mode): ticking only
+		# in this node's _process counted a whole pause as one frame (2 s "hitches" under a menu).
+		var tick := _HitchTick.new()
+		tick.process_mode = Node.PROCESS_MODE_ALWAYS
+		tick.where = func() -> String: return "at %.0f m from start" % so.globe.grid.great_circle_m(_lumi().global_position, _hitch_from)
+		add_child(tick)
 	if DevHooks.has("orbit-walk") and not DevHooks.has("orbit-scoop"):
 		_lap_on = true
 		_lap_start = _lumi().global_position
@@ -72,11 +78,11 @@ var _ring_t: float = 5.0
 func _exit_tree() -> void:
 	if Hitch.on:
 		print("[hitch] run: " + Hitch.summary())
+		print("[hitch] marks, " + Hitch.totals_line())
 
 
 func _process(delta: float) -> void:
 	if Hitch.on:
-		Hitch.frame("at %.0f m from start" % so.globe.grid.great_circle_m(_lumi().global_position, _hitch_from))
 		_ring_t -= delta
 		if _ring_t <= 0.0:  # the near ring's junk: every live piece of a near cell should be in a buffer
 			_ring_t = 10.0
@@ -282,3 +288,11 @@ func _fauna_perf_tick(delta: float) -> void:
 	if _fp_n == 600:
 		print("[fauna-perf] frames=600 avg=%.3f ms max=%.2f ms animals=%d" % [_fp_sum / 600.0, _fp_max, _fp_animals])
 		get_tree().quit()
+
+
+class _HitchTick:
+	extends Node
+	var where: Callable
+
+	func _process(_delta: float) -> void:
+		Hitch.frame(str(where.call()))
