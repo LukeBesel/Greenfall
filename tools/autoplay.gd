@@ -728,6 +728,14 @@ func _do_pickup(p: Patch) -> bool:
 	if loose == null:
 		return false
 	_set_task("pickup")
+	if _task_t > 30.0:
+		# [g11] A bale E does not pick up (it lay in the workbench's reach: the prompt there is "Open
+		# the workbench"): the bot pressed E at it for 88 bot minutes of a soak and nothing else.
+		# Leave that bale, and say so: a player cannot pick it up from there either.
+		print("[bot-trap] pickup: E never took the bale at %s (prompt '%s'); left lying" % [str(loose.global_position.snapped(Vector3.ONE * 0.1)), str(world.call("interact_prompt", p)) if world.has_method("interact_prompt") else "?"])
+		_no_pickup[loose.get_instance_id()] = true
+		_set_task("")
+		return false
 	var dist: float = _go(p, loose.global_position, 0.9)
 	if dist < 1.5 and _cooldown <= 0.0:
 		_interact = true
@@ -1054,12 +1062,15 @@ func _nearest_piece_in(p: Patch, h: int) -> int:
 	return best
 
 
+var _no_pickup: Dictionary = {}  # [g11] bales E did not pick up (instance id)
+
+
 func _nearest_loose(p: Patch) -> JunkCube:
 	var best: JunkCube = null
 	var best_d: float = 14.0
 	for n: Node in p.get_tree().get_nodes_in_group("junk_cube"):
 		var c: JunkCube = n
-		if c.carried or c.claimed or Stations.on_feeder(c):
+		if c.carried or c.claimed or Stations.on_feeder(c) or _no_pickup.has(c.get_instance_id()):
 			continue
 		if world.depot.pad_contains(c.global_position):
 			continue
