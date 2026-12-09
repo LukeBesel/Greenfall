@@ -48,6 +48,11 @@ the Mac (Metal, Forward+, High, 60 fps). Boards: `light_board.jpg`, `regrowth_bo
 - Night was readable but flat (fill 1.57 against a moon of 0.8): the moon key is 1.25 and the fill 1.28 on the early nights, so
   the pad shows cast shadows and its edge. `night_moon_board.jpg`: yard 54 -> 63 mean, ground 46 -> 56, p5 19 -> 26, no crushed pixels.
   Warm pools at lamps and lit windows are the town and bases tracks' (one lamp pool shows at the bench).
+- The art direction's rulings (docs/ART_DIRECTION.md "Rulings log"): dirty water is a cold grey-green (#4a5350 lit at noon), never
+  brown-olive: the MURKY body colours in the lake and far-water shaders are that hue; scum is a thin matt grey film (#7a7868) at
+  35% at most, near the bank, about 15% of dirty water and none on clean. The noon zenith rendered at 82,131,190 on this base and
+  is 90,131,182 now (asked: about 88,128,186). `water_ruling_board.jpg` (lake at noon and dusk, `--lake-view` at noon).
+- Not done from the rulings: cleaned soil at dusk to 30 without more fill (wet earth mirroring the sky, the key reaching the ground).
 - Not done: `sphere_water.gd`'s dead F_NEAR scan; the black-MultiMesh check for meadow.gd and the ivy cards; the film's sky shot.
 
 ## Open
