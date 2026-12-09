@@ -142,6 +142,8 @@ static func tour(so: Node) -> void:
 	var tree: SceneTree = so.get_tree()
 	var prefix: String = DevHooks.get_s("life-tour", "screenshots/life")
 	await DevHooks.wait_wall(DevHooks.get_f("life-tour-start", 6.0))  # [v7look] wall clock: game time crawls on software renders
+	if DevHooks.has("town-sweep"):  # [a2] a swept strip for the frames (tools/town/sweep_dev.gd)
+		TownSweepDev.run(so)
 	var k: int = 0
 	for stop: String in DevHooks.get_s("life-tour-stops", "0,0,0,0.5,4").split(";", false):
 		var a: PackedStringArray = stop.split(",")
