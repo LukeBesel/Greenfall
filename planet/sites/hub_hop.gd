@@ -191,13 +191,17 @@ func hop_with(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTerra
 	_touch_down(b)
 	var step: Vector3 = b * Vector3(4.5, 0, 3.0)
 	var north: Vector3 = -SphereGrid.frame(step.normalized()).z
+	cam.distance = old_dist
+	# [arrival] Lumi steps off facing the base's landmark and showpiece, the rocket beside them in
+	# the frame (BaseCharacter.arrival_heading): the arrival is the base's postcard. North when the
+	# base has neither.
+	var face: Vector3 = BaseCharacter.arrival_heading(sm, to_i, terrain.ground(step.normalized()), north, cam)
 	lumi.process_mode = Node.PROCESS_MODE_INHERIT
 	lumi.visible = true
-	lumi.place_on_sphere(terrain.ground(step.normalized()), north)
+	lumi.place_on_sphere(terrain.ground(step.normalized()), face)
 	cam.target = lumi
-	cam.distance = old_dist
 	cam.max_distance = old_max
-	cam.reset_frame(north)
+	cam.reset_frame(face)
 	cam.snap()
 	_focus.queue_free()
 	Audio.play("thud", 1.0, -6.0)
@@ -280,13 +284,14 @@ func _step_off(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTerr
 	_touch_down(b)
 	var step: Vector3 = b * Vector3(4.5, 0, 3.0)
 	var north: Vector3 = -SphereGrid.frame(step.normalized()).z
+	cam.distance = float(_saved_cam[0])
+	var face: Vector3 = BaseCharacter.arrival_heading(sm, to_i, terrain.ground(step.normalized()), north, cam)  # [arrival]
 	lumi.process_mode = Node.PROCESS_MODE_INHERIT
 	lumi.visible = true
-	lumi.place_on_sphere(terrain.ground(step.normalized()), north)
+	lumi.place_on_sphere(terrain.ground(step.normalized()), face)
 	cam.target = lumi
-	cam.distance = float(_saved_cam[0])
 	cam.max_distance = float(_saved_cam[1])
-	cam.reset_frame(north)
+	cam.reset_frame(face)
 	cam.snap()
 	if _focus:
 		_focus.queue_free()
