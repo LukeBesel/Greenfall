@@ -109,6 +109,10 @@ vec3 low_sky(float h, float side, float s) {
 	float belt_on = 1.0 - smoothstep(-0.02, 0.14, s);
 	vec3 belt = mix(vec3(0.84, 0.65, 0.7), vec3(0.34, 0.34, 0.54), smoothstep(0.06, 0.18, -s));
 	vec3 anti_c = mix(vec3(0.5, 0.6, 0.8), belt, belt_on);  // pale before sunset, pink after, violet late
+	// [light] With the sun low but still up, the horizon away from it is warm too (a peach band,
+	// thinning within about ten degrees): on a clean planet there is no dust left to carry the warm
+	// colour, and the whole sky away from the sun stayed a plain midday blue at the best hour.
+	anti_c = mix(anti_c, vec3(1.0, 0.78, 0.6), (1.0 - belt_on) * exp(-h * 5.0) * 0.9);
 	anti_c = mix(anti_c, zen_low, smoothstep(shadow_h + 0.05, shadow_h + 0.3, h));
 	anti_c = mix(vec3(0.19, 0.25, 0.43), anti_c, smoothstep(shadow_h - 0.012, shadow_h + 0.02, h) * belt_on + (1.0 - belt_on));
 	return mix(anti_c, c, smoothstep(0.08, 0.75, side));

@@ -570,7 +570,7 @@ func _apply_sphere_inner() -> void:
 	# [v5look] Warm golden haze (flat Verdance's fog), orange toward dawn and dusk. The sky shader
 	# paints its horizon band in this same colour, so far land fades into the sky, not against it.
 	var fog_day: Color = Color(0.62, 0.75, 0.94).lerp(Color(0.9, 0.81, 0.68), haze * 0.85)
-	fog_day = fog_day.lerp(Color(0.96, 0.62, 0.42), low_sun * 0.55)
+	fog_day = fog_day.lerp(Color(0.96, 0.62, 0.42), low_sun * (0.55 + 0.3 * (1.0 - haze)))  # [light] clean air has no dust to warm the horizon band at low sun: the band itself warms more
 	var fog_night: Color = Color(0.12, 0.16, 0.27) * (1.0 + 0.6 * lift)  # [art1] far land lifts into the night horizon
 	fog_night = fog_night.lerp(Color(0.3, 0.32, 0.5), blue_hr * 0.6)  # [sky] the blue hour's horizon
 	if night_tint.a > 0.0:
