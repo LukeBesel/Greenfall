@@ -88,6 +88,12 @@ func test_sweep_draws_one_strip() -> void:
 	t._data.resize(CleanTrail.TEX * CleanTrail.TEX)
 	CleanTrail.live = t
 	CleanTrail.sweep(Vector3(-6.0, 300.0, 2.0), Vector3(6.0, 300.0, 2.0), 1.1)
+	assert_almost_eq(t.swept_at(Vector3(0.0, 300.0, 2.0)), 0.0, 0.01, "not yet: the strip is laid a moment behind the scoop")
+	t._clock = CleanTrail.LAG_S + 0.01
+	t._process(0.0)  # (no Lumi in a unit test: _process stops early, so the due strips are laid by hand)
+	while not t._pending.is_empty():
+		var seg: Array = t._pending.pop_front()
+		t._lay(seg[1], seg[2], seg[3])
 	for x: float in [-6.0, -3.1, 0.0, 2.7, 6.0]:
 		assert_almost_eq(t.swept_at(Vector3(x, 300.0, 2.0)), 1.0, 0.01, "swept all along the strip (x %.1f)" % x)
 		assert_gt(t.swept_at(Vector3(x, 300.0, 2.8)), 0.8, "and across its width")
