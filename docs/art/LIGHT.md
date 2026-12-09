@@ -31,6 +31,14 @@ the Mac (Metal, Forward+, High, 60 fps). Boards: `light_board.jpg`, `regrowth_bo
 | Lumi close, dusk | 74 -> 85 | 1.17 -> 0.13 | 0.56 -> 0.30 | 36 -> 48 |
 | Lake, night | 56 -> 64 | 0.71 -> 0.00 | 0.61 -> 0.45 | 56 -> 62 |
 
+## 9 Dec: after the art director's second review
+- Regrowth stands in drifts with soil between (`CellVerdure.drift`, the same noise thins the sward in the ground shader), as
+  compact olive tufts (the kit's soft tussock); woods are birch, oak and pine only; flowers and bush blossom are faded.
+- The ground haze thins to 30% as the camera rises from 18 to 90 m (the sea and the town from the air were a tan blur).
+- Dusk fill up again (1.6 at the lowest sun) and a lighter sward: the cleaned field at dusk is 33-46 on the ground band (was 21-34).
+- Not done: the perf budget for the flora kit (12 surfaces, tree shadows within 40 m, 250k triangles grown) is not measured or met;
+  `sphere_water.gd`'s dead F_NEAR scan; the black-MultiMesh check for meadow.gd and the ivy cards; the film's sky shot.
+
 ## Open
 - Cleaned land at dusk sits under the art direction's ground number (27-39, wanted 40+) where a building shades the field.
 - Town edge and Lumi close at noon: 0.7-1.0% crushed (dark window glass and tyres), over the 0.5% bar.
