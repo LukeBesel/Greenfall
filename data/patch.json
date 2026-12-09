@@ -40,12 +40,12 @@
     "scoop_speed": 5
   },
   "move": {
-    "_doc": "[v6feel] How Lumi meets things on a round planet. max_step: kerbs, steps and low planters up to this high (m) are hovered over. round_keep: the share of his speed kept while rounding a prop he clipped nearly head-on (0 = a plain slide). [g9] A little mass: accel / decel (m/s2) are the hardest he speeds up and slows down; ease_rate (1/s): close to the speed asked for the push fades with what is left (never under ease_floor m/s2), so he eases onto his top speed and settles to a stop (0 = plain ramps). turn_rate (1/s) and turn_max (rad/s): how fast his body turns to face the way he goes, and the cap on it. boost_mult / boost_ramp: the hover-boost's top speed (x walk) and the seconds to reach it. scoop_walk: the share of his walking speed he keeps with the scoop running. tools/feel_probe.gd --feel=numbers prints what these come to.",
+    "_doc": "[v6feel] How Lumi meets things on a round planet. max_step: kerbs, steps and low planters up to this high (m) are hovered over. round_keep: the share of his speed kept while rounding a prop he clipped nearly head-on (0 = a plain slide). [g9] A little mass: accel / decel (m/s2) are the hardest he speeds up and slows down; ease_rate (1/s): close to the speed asked for the push fades with what is left (never under ease_floor m/s2), so he eases onto his top speed and settles to a stop (0 = plain ramps). turn_rate (1/s) and turn_max (rad/s): how fast his body turns to face the way he goes, and the cap on it. boost_mult / boost_ramp: the hover-boost's top speed (x walk) and the seconds to reach it. scoop_walk: the share of his walking speed he keeps with the scoop running. tools/feel_probe.gd --feel=numbers prints what these come to. ease_rate is 0 in the 9 Dec test build: with it on, Lumi eased onto the lake's waterline and stuck there (walk_opening_spots, 1 dead of 64); turn it back on with a fix for that.",
     "max_step": 0.45,
     "round_keep": 0.6,
     "accel": 15.0,
     "decel": 20.0,
-    "ease_rate": 11.0,
+    "ease_rate": 0.0,
     "ease_floor": 1.5,
     "turn_rate": 10.0,
     "turn_max": 9.0,
