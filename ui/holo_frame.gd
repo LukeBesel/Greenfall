@@ -209,25 +209,19 @@ class FrameDecor extends Control:
 			draw_line(Vector2(r.position.x + 1.0, sy), Vector2(r.end.x - 1.0, sy), Color(HoloFrame.EDGE, 0.55 * a), 1.5)
 
 
-## Three small status LEDs (green, cyan, amber); the green one breathes slowly.
+## Three small status LEDs (green, cyan, amber), lit steadily ([hudpro] the green one breathed:
+## no loops that pulse on their own).
 class Leds extends Control:
-	var _t: float = 0.0
-
 	func _init() -> void:
 		custom_minimum_size = Vector2(34, 12)
 		size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
-		process_mode = Node.PROCESS_MODE_ALWAYS
-
-	func _process(delta: float) -> void:
-		_t += delta
-		queue_redraw()
 
 	func _draw() -> void:
 		var cols: Array[Color] = [Color(0.4, 1.0, 0.6), HoloFrame.EDGE, Color(1.0, 0.7, 0.3)]
 		for i: int in 3:
 			var c: Color = cols[i]
-			var a: float = (0.65 + 0.35 * sin(_t * 2.2)) if i == 0 else 0.8
+			var a: float = 0.85 if i == 0 else 0.8
 			var p := Vector2(5.0 + i * 12.0, size.y * 0.5)
 			draw_circle(p, 4.5, Color(c, 0.18 * a))
 			draw_circle(p, 2.6, Color(c, a))

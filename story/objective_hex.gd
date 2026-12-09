@@ -1,27 +1,26 @@
 class_name ObjectiveHex
 extends Node3D
-## [onboard] Outlines an objective's target hex on the ground: a thin glowing line that follows the
-## hex's natural border (the same HexField.border_warp the junk placement and the ground use), a
-## faint wash just inside it and a slow light running along it (the % is on the card and the HUD line).
-## The line warms from cyan toward green as the hex clears. Fades between targets; hides with the
-## HUD (cinematics, menus) and the reduced-motion setting stops the running light.
+## [onboard] Outlines an objective's target hex on the ground: a line that follows the hex's
+## natural border (the same HexField.border_warp the junk placement and the ground use); the % is on
+## the card and the HUD line. Fades between targets; hides with the HUD (cinematics, menus).
+## [fx] Owner's direction of 8 Dec and docs/ART_DIRECTION.md section 4 (amber = your next step;
+## cyan is Lumi's alone): the objective's line is one amber (FxPalette.MARK) laid on the ground,
+## steady in colour, with a slow soft beat and a low haze over it so it reads over the junk. It was
+## a saturated cyan-to-green laser with a white-hot core, a runner light, an inner wash and a 1.5 m
+## curtain: the loudest thing on screen. The dim focus outline is the same line in cream.
 
-const CYAN := Color(0.5, 0.88, 1.0)
-const GREEN := Color(0.55, 1.0, 0.7)
 ## [v10guide] Critic 21 ("Clean the glowing hex" does not glow: by day one thin pale line). The
 ## additive cyan line went white on the pale dusty ground in daylight. The objective's outline now
 ## is a saturated laser line drawn over the ground (blend_mix), a white-hot core, a taller curtain,
 ## and a clear pulse (owner's rule: a glowing laser outline that pulses). The dim focus outline keeps
 ## the soft additive look.
-const LASER := Color(0.0, 0.78, 1.0)
-const LASER_DONE := Color(0.2, 1.0, 0.4)
-const PULSE_HZ: float = 0.9
+const PULSE_HZ: float = 0.35  # [fx] a slow breath (0.6)
 const STEP_M: float = 0.25  ## contour grid spacing
-const WIDTH_M: float = 0.55  ## the ribbon (the bright core in the shader is ~1/4 of it) [v9d] was 0.22: hard to see from 12 m
+const WIDTH_M: float = 0.42  ## the ribbon (the bright core in the shader is ~1/4 of it) [v9d] was 0.22: hard to see from 12 m
 ## [v9d] A low glowing curtain stands on the border of the objective's hex (not the dimmer focus
 ## outline), so the target reads from across the street, over the junk (step frames, 13 Nov).
-const CURTAIN_M: float = 1.5
-const WASH_M: float = 0.7  ## the inner wash band
+const CURTAIN_M: float = 0.55  # [fx] a low haze (1.5: a wall of light)
+const WASH_M: float = 0.0  ## the inner wash band
 const LIFT_M: float = 0.045
 const MIN_LOOP_M: float = 2.0  ## drop warp islands smaller than this
 const HEIGHT_REFRESH_S: float = 0.6
@@ -29,7 +28,7 @@ const HEIGHT_REFRESH_S: float = 0.6
 const SHADER_CODE: String = """
 shader_type spatial;
 render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
-uniform vec4 tint : source_color = vec4(0.5, 0.88, 1.0, 1.0);
+uniform vec4 tint : source_color = vec4(1.0, 0.7, 0.26, 1.0);
 uniform float alpha = 1.0;
 uniform float energy = 2.1;
 uniform float run = 1.0;
@@ -46,7 +45,7 @@ void fragment() {
 		col = mix(col, vec3(1.0), (1.0 - smoothstep(0.0, 0.14, d)) * hot);
 	} else if (COLOR.a > 0.25) {
 		float runner2 = pow(0.5 + 0.5 * sin(UV.x * 0.55 - TIME * 1.6), 8.0) * run;
-		a = pow(1.0 - UV.y, 1.8) * (0.32 + 0.25 * runner2);
+		a = pow(1.0 - UV.y, 2.0) * (0.16 + 0.25 * runner2);
 	} else {
 		a = pow(1.0 - UV.y, 2.2) * 0.1;
 	}
@@ -88,7 +87,7 @@ func _ready() -> void:
 			_shader_mix.code = SHADER_CODE.replace("blend_add", "blend_mix")
 		_mat.shader = _shader_mix
 		_mat.set_shader_parameter("energy", 1.0)
-		_mat.set_shader_parameter("hot", 0.55)
+		_mat.set_shader_parameter("hot", 0.0)
 	_mi = MeshInstance3D.new()
 	_mi.material_override = _mat
 	_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -102,7 +101,7 @@ func _ready() -> void:
 	_label.pixel_size = 0.0008
 	_label.outline_size = 14
 	_label.outline_modulate = Color(0, 0, 0, 0.55)
-	_label.modulate = Color(0.85, 0.97, 1.0)
+	_label.modulate = FxPalette.PAY
 	_label.render_priority = 2
 	_label.outline_render_priority = 1
 	add_child(_label)
@@ -133,12 +132,12 @@ func _process(delta: float) -> void:
 	var laser: bool = _mat.shader == _shader_mix
 	var beat: float = 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.001 * TAU * PULSE_HZ)
 	if laser:  # [v10guide] a clear pulse, steady under reduced motion
-		_mat.set_shader_parameter("alpha", _alpha * (0.85 if Settings.reduced_motion else 0.7 + 0.3 * beat))
-		_mat.set_shader_parameter("tint", LASER.lerp(LASER_DONE, clampf(frac, 0.0, 1.0)))
+		_mat.set_shader_parameter("alpha", _alpha * (0.85 if Settings.reduced_motion else 0.78 + 0.14 * beat))
+		_mat.set_shader_parameter("tint", FxPalette.MARK)
 	else:
 		_mat.set_shader_parameter("alpha", strength * _alpha * (0.8 + 0.2 * sin(Time.get_ticks_msec() * 0.0021)))
-		_mat.set_shader_parameter("tint", CYAN.lerp(GREEN, clampf(frac, 0.0, 1.0)))
-	_mat.set_shader_parameter("run", 0.0 if Settings.reduced_motion else 1.0)
+		_mat.set_shader_parameter("tint", FxPalette.PAY)
+	_mat.set_shader_parameter("run", 0.0)  # [fx] no runner light
 	_label.text = "%d%%" % int(floor(frac * 100.0))
 	_label.visible = show_label
 	_label.modulate.a = _alpha
@@ -238,7 +237,8 @@ func _mesh(f: HexField) -> void:
 			var j: int = (i + 1) % n
 			var seg: float = loop[i].distance_to(loop[j])
 			_quad(st, loop, ys, i, dist, dist + seg, inw, true)
-			_quad(st, loop, ys, i, dist, dist + seg, inw, false)
+			if WASH_M > 0.0:
+				_quad(st, loop, ys, i, dist, dist + seg, inw, false)
 			if strength >= 1.0:
 				_curtain(st, loop, ys, i, dist, dist + seg)
 			dist += seg

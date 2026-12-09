@@ -81,7 +81,7 @@ static func profile_path() -> String:
 
 
 static func load_profile() -> void:
-	var d: Dictionary = SaveManager.read_dict(profile_path()) if FileAccess.file_exists(profile_path()) else {}
+	var d: Dictionary = SaveManager.read_save(profile_path())
 	profile = from_dict(d)
 
 
@@ -519,7 +519,7 @@ static func select_world(i: int) -> bool:
 		return false
 	var carry: Dictionary = {}
 	if SaveManager.has_save():
-		var fl: Dictionary = SaveManager.read_dict(SaveManager.slot_path()).get("flags", {})
+		var fl: Dictionary = SaveManager.read_save(SaveManager.slot_path()).get("flags", {})
 		for k: Variant in WorldGen.cfg().get("carry_flags", []):
 			if fl.has(str(k)):
 				carry[str(k)] = fl[str(k)]

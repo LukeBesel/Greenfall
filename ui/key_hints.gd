@@ -4,12 +4,15 @@ extends PanelContainer
 ## enough to read over any scene. In the HUD (bottom-right) it shows for the first minutes of play,
 ## while the restart checklist runs, in Full HUD mode, and on demand: hold Tab away from the
 ## workbench for the full list. The pause menu shows the full list too (mode PAUSE).
+## [prompts] The caps are PromptGlyphs, the same badges as every other prompt (keycaps, the mouse,
+## the pad family's buttons; the goals on a pad are "hold View" with a fill). An action with no
+## binding on the device in use is left out (photo mode on a pad: it is in the pause menu). It
+## rebuilds at once on a device switch or a rebind, and fades in and out, never pops.
 
 enum Mode { HUD, PAUSE }
 
 ## Shown for this much play time in the Minimal HUD (seconds).
 const FIRST_S: float = 600.0
-const KEY_COLOR := Color(1.0, 0.76, 0.4)
 const NAME_COLOR := Color(0.93, 0.93, 0.9)
 const NAME_PX: int = 14
 const KEY_PX: int = 13
@@ -69,9 +72,22 @@ func _ready() -> void:
 	add_child(_flow)
 	_full = mode == Mode.PAUSE
 	_rebuild()
+	Settings.input_device_changed.connect(_on_device)  # [prompts] the other device's keys at once
+	Settings.changed.connect(_on_settings)
 	if mode == Mode.HUD:
 		modulate.a = 0.0
 		visible = false
+
+
+func _on_device(_pad: bool) -> void:
+	_pick_compact()
+	if _signature() != _sig:
+		_rebuild()
+
+
+func _on_settings() -> void:
+	if _signature() != _sig:
+		_rebuild()
 
 
 ## Show the full list for a few seconds (Tab tapped away from the workbench).
@@ -92,70 +108,71 @@ static func want_shown(hud_mode: int, played_s: float, tutorial_on: bool, peekin
 
 
 func _items() -> Array:
-	return items_for(_full, Pace.baler_unlocked())
+	var pad: bool = Settings.last_input_pad
+	return items_for(_full, Pace.baler_unlocked()).filter(func(it: Array) -> bool:
+		return PromptGlyph.has_binding(str(it[0]), pad))
 
 
 ## [onboard2] QA P2: "press bale" only once Lumi has the Baler.
 static func items_for(full: bool, baler: bool) -> Array:
 	if not full:
 		return SHORT
-	return FULL.filter(func(it: Array) -> bool:
-		return (baler or str(it[0]) != "cube") and (str(it[0]) != "photo_mode" or CameraBot.available()) and on_device(str(it[0])))  # [camp3]
-
-
-## [g4pad] False for an action the device in use has no button for (photo mode on a controller:
-## it is in the pause menu). The list then leaves it out; it showed the keyboard's "P" to a pad player.
-static func on_device(action: String) -> bool:
-	return not Settings.last_input_pad or Settings.binding(action, true) != null
+	return FULL.filter(func(it: Array) -> bool: return (baler or str(it[0]) != "cube") and (str(it[0]) != "photo_mode" or CameraBot.available()))  # [camp3]
 
 
 func _signature() -> String:
 	var s: String = str(_full) + str(Pace.baler_unlocked()) + str(CameraBot.available()) + TranslationServer.get_locale()
+	s += str(Settings.last_input_pad)
 	for it: Array in _items():
-		s += Settings.glyph(str(it[0])) + ","
+		s += str(it[0]) + ","
 	return s
+
+
+## The badges of one entry: the tool keys show as one D-pad on a pad, three keys on a keyboard.
+func _glyph_actions(action: String) -> Array[String]:
+	if action == "tool_scoop":
+		if Settings.last_input_pad:
+			return ["@dpad"]
+		return ["tool_scoop", "tool_plant", "tool_water"]
+	return [action]
+
+
+func _name_of(it: Array) -> String:
+	return tr("tools") if str(it[0]) == "tool_scoop" else tr(str(it[1]))
+
+
+func _level() -> Array:
+	return COMPACT[compact] if mode == Mode.HUD else COMPACT[0]
+
+
+## Text size the badges are sized to (the names' size; with no names, the compact key size).
+static func glyph_px(lv: Array) -> int:
+	return maxi(Settings.MIN_FONT_PX, int(lv[1]) if bool(lv[3]) else int(lv[0]))
 
 
 func _rebuild() -> void:
 	_sig = _signature()
 	for c: Node in _flow.get_children():
+		_flow.remove_child(c)
 		c.queue_free()
 	_flow.custom_minimum_size.x = 400.0  # a flow box needs a width or it stacks; _fit() sets the real one
+	var lv: Array = _level()
 	for it: Array in _items():
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 7)
 		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var cap := PanelContainer.new()
-		cap.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var sb := UITheme.box(Color(1, 1, 1, 0.07), Color(KEY_COLOR, 0.45), 1, 5, 0)
-		sb.content_margin_left = 6
-		sb.content_margin_right = 6
-		sb.content_margin_top = 1
-		sb.content_margin_bottom = 2
-		cap.add_theme_stylebox_override("panel", sb)
-		var g: String = Settings.glyph(str(it[0]))
-		if str(it[0]) == "tool_scoop":
-			g = tools_glyph()
-		var lv: Array = COMPACT[compact] if mode == Mode.HUD else COMPACT[0]
-		cap.add_child(UITheme.label(g, int(lv[0]), KEY_COLOR))
-		row.add_child(cap)
-		var name_: String = tr("tools") if str(it[0]) == "tool_scoop" else tr(str(it[1]))
-		var l: Label = UITheme.label(name_, int(lv[1]) if bool(lv[3]) else NAME_PX, NAME_COLOR)
+		var caps := HBoxContainer.new()
+		caps.add_theme_constant_override("separation", 3)
+		caps.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		for a: String in _glyph_actions(str(it[0])):
+			caps.add_child(PromptGlyph.new(a, glyph_px(lv)))  # [prompts] the one badge style (cream caps)
+		row.add_child(caps)
+		var l: Label = UITheme.label(_name_of(it), int(lv[1]) if bool(lv[3]) else NAME_PX, NAME_COLOR)
 		l.visible = bool(lv[3])
 		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(l)
 		_flow.add_child(row)
 	_fit.call_deferred()
-
-
-## [g4pad] The cap for the three tools: "1 2 3" on the keyboard; on a controller the D-pad's
-## three directions as one cap ("D-pad up / left / right"; it read "D-pad up D-pad left D-pad right").
-static func tools_glyph() -> String:
-	var gs: Array[String] = [Settings.glyph("tool_scoop"), Settings.glyph("tool_plant"), Settings.glyph("tool_water")]
-	const PRE: String = "D-pad "
-	if gs[0].begins_with(PRE) and gs[1].begins_with(PRE) and gs[2].begins_with(PRE):
-		return "%s%s / %s / %s" % [PRE, gs[0].trim_prefix(PRE), gs[1].trim_prefix(PRE), gs[2].trim_prefix(PRE)]
-	return " ".join(gs)
 
 
 ## One row when it fits (the HUD's short list), else wrap at the cap.
@@ -166,11 +183,12 @@ func row_width(level: int) -> float:
 	var w: float = 0.0
 	var items: Array = _items()
 	for it: Array in items:
-		var g: String = tools_glyph() if str(it[0]) == "tool_scoop" else Settings.glyph(str(it[0]))
-		w += f.get_string_size(g, HORIZONTAL_ALIGNMENT_LEFT, -1, int(lv[0])).x + 14.0
+		var acts: Array[String] = _glyph_actions(str(it[0]))
+		for a: String in acts:
+			w += PromptGlyph.badge_w(PromptGlyph.spec_for(a, Settings.last_input_pad), glyph_px(lv))
+		w += 3.0 * maxf(0.0, acts.size() - 1)
 		if bool(lv[3]):
-			var nm: String = tr("tools") if str(it[0]) == "tool_scoop" else tr(str(it[1]))
-			w += 7.0 + f.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, int(lv[1])).x
+			w += 7.0 + f.get_string_size(_name_of(it), HORIZONTAL_ALIGNMENT_LEFT, -1, int(lv[1])).x
 	return w + float(lv[2]) * maxf(0.0, items.size() - 1) + 22.0  # + the pill's padding
 
 

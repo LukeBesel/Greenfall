@@ -17,8 +17,25 @@ static func cfg() -> Dictionary:
 	return _cfg
 
 
+## The categories the Codex lists. [one planet] Without the ones this release cannot fill
+## (OnePlanet.codex_hidden: data/homeward.json closed.hide_codex).
 static func categories() -> Array:
-	return cfg().get("categories", [])
+	var all: Array = cfg().get("categories", [])
+	if not OnePlanet.on():
+		return all
+	return all.filter(func(c: Dictionary) -> bool: return not OnePlanet.codex_hidden(str(c["id"])))
+
+
+## [one planet] The entries the Codex lists, in display order: entries() without the hidden ones.
+## entries() itself stays whole, so a save that holds a hidden entry still loads and unlocks.
+static func shown() -> Array[Dictionary]:
+	if not OnePlanet.on():
+		return entries()
+	var out: Array[Dictionary] = []
+	for e: Dictionary in entries():
+		if not OnePlanet.codex_hidden(str(e["key"])):
+			out.append(e)
+	return out
 
 
 ## All entries in display order: {key, cat, id, name, desc, hint}.
@@ -107,17 +124,18 @@ static func unlock(key: String) -> bool:
 	return true
 
 
+## Entries found, of the ones listed ([one planet] a hidden one an old save holds is not counted).
 static func count(cat: String = "*") -> int:
 	var n: int = 0
 	for k: Variant in unlocked_list():
-		if cat == "*" or str(k).begins_with(cat + ":"):
+		if (cat == "*" or str(k).begins_with(cat + ":")) and not OnePlanet.codex_hidden(str(k)):
 			n += 1
 	return n
 
 
 static func total(cat: String = "*") -> int:
 	var n: int = 0
-	for e: Dictionary in entries():
+	for e: Dictionary in shown():
 		if cat == "*" or e["cat"] == cat:
 			n += 1
 	return n
@@ -215,6 +233,8 @@ static func egg_where(e: Dictionary) -> String:
 static func curiosities() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for e: Dictionary in egg_defs():
+		if egg_hidden(e):
+			continue
 		var id: String = str(e["id"])
 		var bits: Array[String] = []
 		var rew: Dictionary = e.get("reward", {})
@@ -230,9 +250,15 @@ static func curiosities() -> Array[Dictionary]:
 	return out
 
 
+## [one planet] A curiosity that lies on a planet this release has not opened (data/eggs.json
+## "where", data/homeward.json closed.hide_egg_where). Left out of the page and its counts.
+static func egg_hidden(e: Dictionary) -> bool:
+	return OnePlanet.hidden("hide_egg_where", str(e.get("where", "")))
+
+
 static func curiosities_found() -> int:
 	var n: int = 0
 	for e: Dictionary in egg_defs():
-		if EasterEggs.is_found(str(e["id"])):
+		if not egg_hidden(e) and EasterEggs.is_found(str(e["id"])):
 			n += 1
 	return n

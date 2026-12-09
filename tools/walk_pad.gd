@@ -93,7 +93,6 @@ static func run_dev(so: SliceOrbit) -> void:
 	await WalkOpening._close_bench()
 	await _quit_and_continue("after the first upgrade")
 	if not DevHooks.has("walk-pad-short"):
-		await WalkOpening._scoop_size()
 		await WalkOpening._baler()
 		await _scan("the Baler")
 		await _shot("baler")
@@ -203,8 +202,8 @@ static func _strip() -> void:
 		var caps: Array[String] = _caps(hints)
 		var want: Array[String] = []
 		for it: Array in KeyHints.SHORT:
-			want.append(Settings.glyph(str(it[0])))
-		_check(caps == want, "key strip: its caps on screen are %s (%s)" % [str(want), str(caps)])
+			want.append(str(it[0]))
+		_check(caps == want, "key strip: it draws a badge for each of %s (%s)" % [str(want), str(caps)])
 	var cam: Node = WalkOpening._p.get("sphere_cam")
 	if cam and "lens_view" in cam:
 		var was: bool = bool(cam.get("lens_view"))
@@ -223,16 +222,12 @@ static func _strip() -> void:
 		_check(gp.expanded == ex, "key strip: holding View again closes the goal list")
 
 
-## The key caps the strip shows, in order.
+## The actions of the key badges the strip draws, in order (ui/prompt_glyph.gd).
 static func _caps(hints: KeyHints) -> Array[String]:
 	var out: Array[String] = []
-	var flow: Node = hints.get("_flow")
-	for row: Node in flow.get_children():
-		if row.is_queued_for_deletion() or row.get_child_count() == 0:
-			continue
-		var cap: Node = row.get_child(0)
-		if cap.get_child_count() > 0 and cap.get_child(0) is Label:
-			out.append((cap.get_child(0) as Label).text)
+	for g: Node in hints.find_children("*", "PromptGlyph", true, false):
+		if not g.is_queued_for_deletion() and (g as PromptGlyph).is_visible_in_tree():
+			out.append((g as PromptGlyph).action)
 	return out
 
 
@@ -564,6 +559,10 @@ static func _scan_node(n: Node, found: Array[String]) -> void:
 		return
 	if n is CanvasLayer and not (n as CanvasLayer).visible:
 		return
+	if n is PromptGlyph and (n as PromptGlyph).is_visible_in_tree():  # a drawn badge: it must be the pad's own
+		var pg: PromptGlyph = n
+		if not pg.pad() or (not pg.action.begins_with("@") and not pg.action.begins_with("#") and pg.action != "" and not PromptGlyph.has_binding(pg.action, true)):
+			found.append("a keyboard badge for '%s' (%s)" % [pg.action, pg.get_parent().name])
 	if n is Control and (n as Control).is_visible_in_tree() and (n as Control).modulate.a > 0.05:
 		var t: String = ""
 		if n is RichTextLabel:

@@ -19,6 +19,31 @@ extends Node
 ##                                  with the collider. Exit 1 (with --feel-quit) on a catch.
 ##                                  --feel-boost walks the legs boosting. Add --fixed-fps 60 before
 ##                                  `--` to run faster than real time.
+##   --feel=numbers                 [g9] the handling in figures, with the stick held as a key is: start,
+##                                  stop, reverse, a 90 degree corner, an about-face, a tap, a half
+##                                  stick, the hop (held, tapped, at a walk), the boost, the scoop walk,
+##                                  and what the camera does meanwhile (`[num]` lines; --feel-walk=x,z;x,z
+##                                  is the straight it uses). The before/after table of a tuning pass.
+##   --feel=sweep                   [g9] the scoop's rhythm: Lumi sweeps a straight lane through the nearest
+##                                  junk with the scoop held (--feel-sweep-s=25 seconds, --feel-baler
+##                                  presses a bale when the chest is full): takes a second, where each
+##                                  piece was when taken, time with nothing in reach, time blocked, and
+##                                  what is left in the lane behind him (`[sweep]` lines).
+##   --feel=camtown                 [g9] the follow camera through a town: random legs as --feel=walk
+##                                  (--feel-hubs, --feel-legs, --feel-seed), the view kept behind the walk
+##                                  as a player does, then a look all the way round at each leg's end
+##                                  (twice: the play pitch and nearly level). Counts arm pops, time with
+##                                  Lumi hidden or hidden behind something, the camera inside a prop or a
+##                                  heap, pitch swings (`[cam]` lines with the place, worst first).
+##   --feel=townmap --feel-out=/abs/file.png [--feel-hubs=0] [--feel-r=110]
+##                                  [g9] a 1 m map of a town for choosing routes: walls and props (dark),
+##                                  junk heaps (brown), water (blue), free ground (pale), free ground
+##                                  under a roof (green), slopes over 8 degrees (orange tint). North (-z) is up.
+##   --feel=camshot --feel-at="x,z,yaw,pitch[,dist];..." --feel-out=/abs/prefix   (rendered)
+##                                  [g9] stills from the play camera: Lumi at x,z of the hub (--feel-hubs=N),
+##                                  the camera turned yaw degrees from north, pitch in radians.
+##   --feel=cam with --feel-out=/abs/prefix [--feel-every=6]   (rendered) saves frames along the walk
+##                                  and through a look all the way round at its end.
 ## --feel-quit quits when the timeline ends.
 
 class FeelInput:
@@ -124,6 +149,21 @@ func _ready() -> void:
 			return
 		"camwall":
 			_cam_wall()
+			return
+		"numbers":
+			_numbers()
+			return
+		"sweep":
+			_sweep()
+			return
+		"camtown":
+			_cam_town()
+			return
+		"townmap":
+			_town_map()
+			return
+		"camshot":
+			_cam_shot()
 			return
 	_t = 0.0
 	set_physics_process(true)
@@ -511,9 +551,17 @@ func _cam_walk() -> void:
 				close_t += dt
 			last_arm = arm
 			last_pos = cam.camera.global_position
+			_burst_frame("leg%d" % k)
 		var at: Vector2 = _site_xz(lumi.global_position)
 		print("[feel] cam leg %d to (%.0f, %.0f): %.1f s, reached (%.1f, %.1f), arm min %.1f m, %d jumps over 0.6 m (largest %.1f), camera pop %.2f m, closer than 1.6 m for %.1f s" % [k, pts[k].x, pts[k].y, t, at.x, at.y, arm_min, jumps, big, cam_jump, close_t])
 	inp.stick = Vector3.ZERO
+	if DevHooks.has("feel-out"):  # a look all the way round where the walk ended
+		var turned: float = 0.0
+		while turned < TAU:
+			await get_tree().process_frame
+			cam.add_yaw(1.4 * get_process_delta_time())
+			turned += 1.4 * get_process_delta_time()
+			_burst_frame("look")
 	print("[feel] cam: done")
 	if DevHooks.has("feel-quit"):
 		get_tree().quit(0)
@@ -932,3 +980,890 @@ func _props_audit() -> void:
 	print("[feel] props: %d bodies, %d ghosts" % [n, bad])
 	if DevHooks.has("feel-quit"):
 		get_tree().quit(1 if bad > 0 else 0)
+
+
+# --- numbers: the handling in figures ([g9]) -------------------------------------------------------
+
+func _tick() -> float:
+	await get_tree().physics_frame
+	return get_physics_process_delta_time()
+
+
+## [lumicam] One drawn frame (the camera moves once a frame; physics ticks twice a frame at 60 fps).
+func _ptick() -> float:
+	await get_tree().process_frame
+	return get_process_delta_time()
+
+
+## Puts Lumi at the start of the test straight, at rest; returns the unit direction along it.
+func _num_reset(a: Vector2, b: Vector2) -> Vector3:
+	inp.stick = Vector3.ZERO
+	inp.boost = false
+	inp.scoop = false
+	inp.jump_hold = false
+	_put(a.x, a.y, b)
+	lumi.sphere_motor.hv = Vector3.ZERO
+	for k: int in 30:
+		await get_tree().physics_frame
+	var d: Vector3 = _pos_at(b.x, b.y) - lumi.global_position
+	return SphereMath.tangent(d, lumi.up()).normalized()
+
+
+func _cam_lag() -> float:
+	var cam: SphereCam = so.cam
+	if cam == null:
+		return 0.0
+	var u: Vector3 = lumi.up()
+	return SphereMath.tangent(lumi.global_position + u * 1.1 - (cam.get("_focus") as Vector3), u).length()
+
+
+## [lumicam] How far the point the view looks at is ahead of Lumi along `d` (negative: it trails him).
+## The camera's `lead` (none before 8 Dec) is added to its focus.
+func _cam_ahead(d: Vector3) -> float:
+	var cam: SphereCam = so.cam
+	if cam == null:
+		return 0.0
+	var u: Vector3 = lumi.up()
+	var ld: Variant = cam.get("lead")
+	var look: Vector3 = (cam.get("_focus") as Vector3) + (ld as Vector3 if ld is Vector3 else Vector3.ZERO)
+	return SphereMath.tangent(look - lumi.global_position - u * 1.1, u).dot(d)
+
+
+func _numbers() -> void:
+	inp.world_space = true
+	var m: SphereMotor = lumi.sphere_motor
+	var cam: SphereCam = so.cam
+	var walk: float = lumi.stat("move_speed")
+	var pts: PackedStringArray = DevHooks.get_s("feel-walk", "0,6;0,-30").split(";")
+	var a := Vector2(float(pts[0].split(",")[0]), float(pts[0].split(",")[1]))
+	var b := Vector2(float(pts[1].split(",")[0]), float(pts[1].split(",")[1]))
+	print("[num] walk speed %.2f m/s, scoop reach %.2f m, width %.2f m, rate %.2f /s, chest %.1f" % [walk, lumi.stat("scoop_reach"), lumi.stat("scoop_width"), lumi.stat("scoop_rate"), lumi.capacity()])
+	# Start, then stop.
+	var d: Vector3 = await _num_reset(a, b)
+	var p0: Vector3 = lumi.global_position
+	var t: float = 0.0
+	var t50: float = -1.0
+	var t90: float = -1.0
+	var d90: float = 0.0
+	var d25: float = 0.0
+	var lag: float = 0.0
+	inp.stick = d
+	while t < 1.6:
+		t += await _tick()
+		var spd: float = m.hv.length()
+		if t50 < 0.0 and spd >= walk * 0.5:
+			t50 = t
+		if t90 < 0.0 and spd >= walk * 0.9:
+			t90 = t
+			d90 = (lumi.global_position - p0).dot(d)
+		if t <= 0.25:
+			d25 = (lumi.global_position - p0).dot(d)
+		lag = maxf(lag, -_cam_ahead(d))  # [lumicam] signed: the view may lead him now
+	print("[num] start: half speed in %.2f s, 90%% in %.2f s (%.2f m), %.2f m in the first 0.25 s, top %.2f m/s; camera lags %.2f m" % [t50, t90, d90, d25, m.hv.length(), lag])
+	p0 = lumi.global_position
+	inp.stick = Vector3.ZERO
+	t = 0.0
+	var t_stop: float = -1.0
+	var d_stop: float = 0.0
+	var t_half: float = -1.0
+	var cam_settle: float = -1.0
+	while t < 2.0:
+		t += await _tick()
+		if t_half < 0.0 and m.hv.length() <= walk * 0.5:
+			t_half = t
+		if t_stop < 0.0 and m.hv.length() <= 0.05:
+			t_stop = t
+			d_stop = (lumi.global_position - p0).dot(d)
+		if cam_settle < 0.0 and t_stop >= 0.0 and _cam_lag() < 0.03:
+			cam_settle = t
+	print("[num] stop: half speed in %.2f s, still in %.2f s, %.2f m after letting go; the camera is still %.2f s after that" % [t_half, t_stop, d_stop, cam_settle - t_stop])
+	# Reverse at full speed.
+	d = await _num_reset(a, b)
+	inp.stick = d
+	t = 0.0
+	while t < 1.2:
+		t += await _tick()
+	p0 = lumi.global_position
+	inp.stick = -d
+	t = 0.0
+	var t_zero: float = -1.0
+	var over: float = 0.0
+	var t_back: float = -1.0
+	while t < 1.6:
+		t += await _tick()
+		over = maxf(over, (lumi.global_position - p0).dot(d))
+		if t_zero < 0.0 and m.hv.dot(d) <= 0.0:
+			t_zero = t
+		if t_back < 0.0 and m.hv.dot(d) <= -walk * 0.9:
+			t_back = t
+	print("[num] reverse: stops in %.2f s after %.2f m more, 90%% the other way in %.2f s" % [t_zero, over, t_back])
+	# A 90 degree corner at full speed.
+	d = await _num_reset(a, b)
+	var side: Vector3 = d.cross(lumi.up()).normalized()
+	inp.stick = d
+	t = 0.0
+	while t < 1.2:
+		t += await _tick()
+	p0 = lumi.global_position
+	side = SphereMath.tangent(side, lumi.up()).normalized()
+	inp.stick = side
+	t = 0.0
+	over = 0.0
+	var t_vel: float = -1.0
+	var t_face: float = -1.0
+	var dip: float = walk
+	while t < 1.5:
+		t += await _tick()
+		over = maxf(over, (lumi.global_position - p0).dot(d))
+		dip = minf(dip, m.hv.length())
+		if t_vel < 0.0 and m.hv.length() > 0.5 and m.hv.normalized().dot(side) > cos(deg_to_rad(10.0)):
+			t_vel = t
+		if t_face < 0.0 and lumi.forward().dot(side) > cos(deg_to_rad(10.0)):
+			t_face = t
+	print("[num] corner 90: runs on %.2f m, the path has turned in %.2f s, his body in %.2f s, speed dips to %.2f m/s" % [over, t_vel, t_face, dip])
+	# About-face from rest.
+	d = await _num_reset(a, b)
+	inp.stick = -d
+	t = 0.0
+	t_face = -1.0
+	t90 = -1.0
+	var face_at: Array = []
+	while t < 1.5:
+		t += await _tick()
+		if t_face < 0.0 and lumi.forward().dot(-d) > cos(deg_to_rad(15.0)):
+			t_face = t
+		if t90 < 0.0 and m.hv.length() >= walk * 0.9:
+			t90 = t
+		if face_at.size() < 4 and t >= 0.1 * (face_at.size() + 1):
+			face_at.append(int(round(rad_to_deg(lumi.forward().angle_to(d)))))
+	print("[num] about-face from rest: facing the new way in %.2f s (turned %s degrees after 0.1, 0.2, 0.3, 0.4 s), 90%% speed in %.2f s" % [t_face, str(face_at), t90])
+	# Taps: how small a step can be.
+	for hold: float in [0.05, 0.1, 0.2]:
+		d = await _num_reset(a, b)
+		p0 = lumi.global_position
+		inp.stick = d
+		t = 0.0
+		while t < 1.2:
+			t += await _tick()
+			if t >= hold:
+				inp.stick = Vector3.ZERO
+		print("[num] tap %.2f s: moves %.2f m" % [hold, (lumi.global_position - p0).dot(d)])
+	# Half stick (a controller, eased in).
+	for amt: float in [0.3, 0.6]:
+		d = await _num_reset(a, b)
+		inp.stick = d * amt
+		t = 0.0
+		while t < 1.2:
+			t += await _tick()
+		print("[num] stick at %.1f: %.2f m/s" % [amt, m.hv.length()])
+	# The hop: held, tapped, at a walk.
+	for kind: String in ["held", "tapped", "at a walk"]:
+		d = await _num_reset(a, b)
+		if kind == "at a walk":
+			inp.stick = d
+			t = 0.0
+			while t < 1.0:
+				t += await _tick()
+		p0 = lumi.global_position
+		inp.jump = true
+		inp.jump_hold = kind != "tapped"
+		t = 0.0
+		var cam_rise: float = 0.0
+		var cam0: float = lumi.sphere.altitude(cam.camera.global_position) if cam else 0.0
+		var t_air: float = 0.0
+		while t < 1.0:
+			var dt: float = await _tick()
+			t += dt
+			if kind == "tapped" and t > 0.05:
+				inp.jump_hold = false
+			if not m.grounded:
+				t_air += dt
+			if cam:
+				cam_rise = maxf(cam_rise, lumi.sphere.altitude(cam.camera.global_position) - cam0)
+		inp.jump_hold = false
+		print("[num] hop %s: %.2f m high, %.2f s in the air%s; the camera rises %.2f m" % [kind, m.hop_peak, t_air, ", %.2f m along" % SphereMath.tangent(lumi.global_position - p0, lumi.up()).length() if kind == "at a walk" else "", cam_rise])
+	# Boost.
+	d = await _num_reset(a, b)
+	p0 = lumi.global_position
+	inp.stick = d
+	inp.boost = true
+	t = 0.0
+	t90 = -1.0
+	lag = 0.0
+	var top: float = 0.0
+	var fov_max: float = 0.0
+	var arm_max: float = 0.0
+	while t < 1.8:
+		t += await _tick()
+		top = maxf(top, m.hv.length())
+		if t90 < 0.0 and m.hv.length() >= walk * m.boost_mult * 0.9:
+			t90 = t
+		lag = maxf(lag, -_cam_ahead(d))
+		if cam:
+			fov_max = maxf(fov_max, cam.camera.fov)
+			arm_max = maxf(arm_max, float(cam.get("_arm")))
+	p0 = lumi.global_position
+	inp.stick = Vector3.ZERO
+	inp.boost = false
+	t = 0.0
+	t_stop = -1.0
+	while t < 2.5:
+		t += await _tick()
+		if t_stop < 0.0 and m.hv.length() <= 0.05:
+			t_stop = t
+			d_stop = (lumi.global_position - p0).dot(d)
+	print("[num] boost: top %.1f m/s (x%.1f), 90%% in %.2f s; stops in %.2f s over %.1f m; camera lags %.2f m, arm %.1f m, lens %.0f degrees" % [top, top / walk, t90, t_stop, d_stop, lag, arm_max, fov_max])
+	# Scoop walk.
+	d = await _num_reset(a, b)
+	inp.stick = d
+	inp.scoop = true
+	t = 0.0
+	while t < 1.2:
+		t += await _tick()
+	print("[num] scoop walk: %.2f m/s (%.0f%% of the walk)" % [m.hv.length(), m.hv.length() / walk * 100.0])
+	inp.scoop = false
+	inp.stick = Vector3.ZERO
+	if cam:
+		await _num_framing(a, b)
+		await _num_follow(a, b)
+		inp.world_space = true
+	# The camera at rest.
+	if cam:
+		await _num_reset(a, b)
+		var u: Vector3 = lumi.up()
+		var cp: Vector3 = cam.camera.global_position
+		var back: float = SphereMath.tangent(cp - lumi.global_position, u).length()
+		var vp: Vector2 = cam.camera.get_viewport().get_visible_rect().size
+		var sp: Vector2 = cam.camera.unproject_position(lumi.global_position + u * 0.6)
+		var ahead: Vector3 = lumi.global_position + lumi.forward() * lumi.stat("scoop_reach")
+		var sa: Vector2 = cam.camera.unproject_position(ahead)
+		# How far ahead the ground is in view: the bottom-to-top share of the screen the next 10 m take.
+		var s10: Vector2 = cam.camera.unproject_position(lumi.global_position + lumi.forward() * 10.0)
+		print("[num] camera: arm %.2f m (set %.2f, %.1f to %.1f), pitch %.2f rad (%.0f degrees down), lens %.0f degrees, %.2f m above the ground, %.2f m behind; Lumi's middle at %.0f%% of the screen's height, the end of his reach at %.0f%%, 10 m ahead at %.0f%%" % [
+			float(cam.get("_arm")), cam.distance, cam.min_distance, cam.max_distance, cam.pitch, rad_to_deg(-cam.pitch), cam.camera.fov, lumi.sphere.altitude(cp), back,
+			sp.y / vp.y * 100.0, sa.y / vp.y * 100.0, s10.y / vp.y * 100.0])
+		# [lumicam] What stands on the arm's line (a prop or a wall shortens the arm), what the camera is in.
+		var fc: Vector3 = cam.get("_focus")
+		var hit: Dictionary = lumi.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(fc, fc + (cp - fc).normalized() * cam.distance, PhysLayers.WORLD | PhysLayers.PROP, [lumi.get_rid()]))
+		print("[num] camera's line: %s; the camera is in %s, and %s stands between it and Lumi" % ["clear to %.1f m" % cam.distance if hit.is_empty() else "%s at %.1f m" % [_walk_name(hit.get("collider")), fc.distance_to(hit.get("position"))], _ct_inside(cam) if _ct_inside(cam) != "" else "nothing", _ct_between(cam) if _ct_between(cam) != "" else "nothing"])
+		print("[num] camera rates: follow %.0f /s along the ground, mouse %.4f rad per count, stick %.0f degrees/s round and %.0f up and down" % [14.0, float(Settings.mouse_sensitivity), rad_to_deg(2.6), rad_to_deg(1.8)])
+	print("[num] done")
+	if DevHooks.has("feel-quit"):
+		get_tree().quit(0)
+
+
+## [lumicam] The follow camera through a start and a stop, frame by frame: how far the view trails him
+## and then leads him, where he sits on the screen, whether the camera runs back after he stops (it
+## should only ever ease forward and settle), and how smooth its own path is (worst acceleration and
+## jerk of the camera's position, start and stop together).
+func _num_framing(a: Vector2, b: Vector2) -> void:
+	var cam: SphereCam = so.cam
+	var m: SphereMotor = lumi.sphere_motor
+	var d: Vector3 = await _num_reset(a, b)
+	var vp: Vector2 = cam.camera.get_viewport().get_visible_rect().size
+	var trail: float = 0.0
+	var aheads: Array[float] = []
+	var times: Array[float] = []
+	var sy := Vector2(100.0, 0.0)
+	var sx := Vector2(100.0, 0.0)
+	var pts: Array[Vector3] = []
+	var dts: Array[float] = []
+	var fwds: Array[Vector3] = []  # where the camera looks, each frame
+	inp.stick = d
+	var t: float = 0.0
+	while t < 3.0:
+		var dt: float = await _ptick()
+		t += dt
+		var ah: float = _cam_ahead(d)
+		trail = maxf(trail, -ah)
+		aheads.append(ah)
+		times.append(t)
+		var sp: Vector2 = cam.camera.unproject_position(lumi.global_position + lumi.up() * 0.6)
+		sy = Vector2(minf(sy.x, sp.y / vp.y * 100.0), maxf(sy.y, sp.y / vp.y * 100.0))
+		sx = Vector2(minf(sx.x, sp.x / vp.x * 100.0), maxf(sx.y, sp.x / vp.x * 100.0))
+		pts.append(cam.camera.global_position)
+		dts.append(dt)
+		fwds.append(-cam.camera.global_basis.z)
+	var lead: float = aheads.back()
+	var t_settle: float = 0.0
+	for k: int in aheads.size():
+		if absf(aheads[k] - lead) > maxf(0.05, absf(lead) * 0.15):
+			t_settle = times[k]
+	# Let go.
+	var p_ref: Vector3 = cam.camera.global_position
+	inp.stick = Vector3.ZERO
+	t = 0.0
+	var far: float = -INF
+	var t_still: float = -1.0
+	var t_look: float = -1.0
+	var along: Array[float] = []
+	var stimes: Array[float] = []
+	while t < 3.0:
+		var dt: float = await _ptick()
+		t += dt
+		if t_still < 0.0 and m.hv.length() <= 0.05:
+			t_still = t
+		var al: float = (cam.camera.global_position - p_ref).dot(d)
+		far = maxf(far, al)
+		along.append(al)
+		stimes.append(t)
+		var sp: Vector2 = cam.camera.unproject_position(lumi.global_position + lumi.up() * 0.6)
+		sy = Vector2(minf(sy.x, sp.y / vp.y * 100.0), maxf(sy.y, sp.y / vp.y * 100.0))
+		sx = Vector2(minf(sx.x, sp.x / vp.x * 100.0), maxf(sx.y, sp.x / vp.x * 100.0))
+		pts.append(cam.camera.global_position)
+		dts.append(dt)
+		fwds.append(-cam.camera.global_basis.z)
+		var ld: Variant = cam.get("lead")
+		if t_look < 0.0 and t_still >= 0.0 and (not ld is Vector3 or (ld as Vector3).length() < 0.03):
+			t_look = t
+	var t_rest: float = 0.0
+	for k: int in range(1, along.size()):
+		if absf(along[k] - along[k - 1]) / maxf(stimes[k] - stimes[k - 1], 0.001) > 0.05:
+			t_rest = stimes[k]
+	# The camera's own path: velocity, acceleration and jerk by finite differences.
+	var acc_max: float = 0.0
+	var jerk_max: float = 0.0
+	var vel: Array[Vector3] = []
+	var acc: Array[Vector3] = []
+	for k: int in range(1, pts.size()):
+		vel.append((pts[k] - pts[k - 1]) / maxf(dts[k], 0.001))
+	var acc_at: int = 0
+	for k: int in range(1, vel.size()):
+		acc.append((vel[k] - vel[k - 1]) / maxf(dts[k + 1], 0.001))
+		if acc.back().length() > acc_max:
+			acc_max = acc.back().length()
+			acc_at = k + 1
+	if DevHooks.has("feel-debug"):
+		var u0: Vector3 = lumi.up()
+		for k: int in range(maxi(1, acc_at - 3), mini(pts.size(), acc_at + 3)):
+			var dp: Vector3 = pts[k] - pts[k - 1]
+			print("[num-dbg] frame %d of %d (dt %.4f): moved %.3f along, %.3f up, %.3f across" % [k, pts.size(), dts[k], dp.dot(d), dp.dot(u0), dp.dot(d.cross(u0))])
+	for k: int in range(1, acc.size()):
+		jerk_max = maxf(jerk_max, (acc[k] - acc[k - 1]).length() / maxf(dts[k + 2], 0.001))
+	# How the camera turns meanwhile (the lead only turns it): worst rate and angular acceleration.
+	var rot_max: float = 0.0
+	var rot_acc: float = 0.0
+	var last_w: float = 0.0
+	for k: int in range(1, fwds.size()):
+		var w: float = fwds[k - 1].angle_to(fwds[k]) / maxf(dts[k], 0.001)
+		rot_max = maxf(rot_max, w)
+		if k > 1:
+			rot_acc = maxf(rot_acc, absf(w - last_w) / maxf(dts[k], 0.001))
+		last_w = w
+	print("[num] framing start: the view trails him up to %.2f m, then leads by %.2f m at a steady walk (settled %.2f s after the key went down)" % [trail, lead, t_settle])
+	print("[num] framing stop: he is still in %.2f s, the camera is at rest %.2f s after he is, and ran back %.2f m from the furthest it went; Lumi's middle stayed between %.0f%% and %.0f%% of the screen's height, %.0f%% and %.0f%% of its width" % [t_still, t_rest - t_still, far - along.back(), sy.x, sy.y, sx.x, sx.y])
+	print("[num] framing settle: the look point is back on him %.2f s after he is still" % [t_look - t_still if t_look >= 0.0 else -1.0])
+	print("[num] framing smoothness (start and stop): camera acceleration at most %.1f m/s2, jerk at most %.0f m/s3; it turns at most %.1f degrees/s (angular acceleration %.0f degrees/s2)" % [acc_max, jerk_max, rad_to_deg(rot_max), rad_to_deg(rot_acc)])
+
+
+## [lumicam] The view's own turn behind his heading, with the keys held as a player holds them (read
+## in the camera's frame, not world space): W alone along the straight; W+D with the view turned 45
+## degrees off his way (alone, with the scoop held, and with the look touched every second); a boost
+## on W+D. How far his path turns (keys held steady: should be 0) and how far the view turns.
+func _num_follow(a: Vector2, b: Vector2) -> void:
+	var cam: SphereCam = so.cam
+	var m: SphereMotor = lumi.sphere_motor
+	inp.world_space = false
+	for kind: String in ["W", "W+D", "W+D scoop", "boost W+D", "W+D look"]:
+		var d: Vector3 = await _num_reset(a, b)
+		var u: Vector3 = lumi.up()
+		if kind == "W":
+			inp.stick = Vector3(0, 0, -1)
+		else:
+			cam.reset_frame(d.rotated(u, PI / 4.0))  # the view 45 degrees left of the straight
+			inp.stick = Vector3(0.7071, 0, -0.7071)
+		inp.scoop = kind.contains("scoop")
+		inp.boost = kind.begins_with("boost")
+		var dur: float = 1.6 if inp.boost else 6.0
+		var t: float = 0.0
+		var path_turn: float = 0.0
+		var view_turn: float = 0.0
+		var rate_max: float = 0.0
+		var at_s: Array = []
+		var last_h := Vector3.ZERO
+		var last_f: Vector3 = _view_fwd(u)
+		var last_u: Vector3 = u
+		var touch: int = 0
+		while t < dur:
+			if kind.ends_with("look") and t >= float(touch) + 0.5:
+				# A one-frame touch of the right stick, left and right in turn (nets out to nothing).
+				var act: String = "look_left" if touch % 2 == 0 else "look_right"
+				Input.action_press(act, 0.6)
+				touch += 1
+				await _ptick()
+				Input.action_release(act)
+			var dt: float = await _ptick()
+			t += dt
+			var uu: Vector3 = lumi.up()
+			var f: Vector3 = _view_fwd(uu)
+			var step: float = SphereMath.transport_vec(last_f, last_u, uu).signed_angle_to(f, uu)
+			view_turn += step
+			rate_max = maxf(rate_max, absf(step) / maxf(dt, 0.001))
+			last_f = f
+			if m.hv.length() > 1.0:
+				var h: Vector3 = SphereMath.tangent(m.hv, uu).normalized()
+				if last_h != Vector3.ZERO:
+					path_turn += SphereMath.transport_vec(last_h, last_u, uu).signed_angle_to(h, uu)
+				last_h = h
+			last_u = uu
+			if at_s.size() < int(t) and at_s.size() < 6:
+				at_s.append(int(round(rad_to_deg(view_turn))))
+		inp.stick = Vector3.ZERO
+		inp.scoop = false
+		inp.boost = false
+		print("[num] follow %s for %.1f s: his path turns %.1f degrees, the view %.1f degrees (after each second %s), at most %.0f degrees/s" % [kind, dur, rad_to_deg(path_turn), rad_to_deg(view_turn), str(at_s), rad_to_deg(rate_max)])
+	Input.action_release("look_left")
+	Input.action_release("look_right")
+	inp.world_space = true
+
+
+## [lumicam] The way the view faces (its frame, without the look point's lead), along the ground.
+func _view_fwd(u: Vector3) -> Vector3:
+	var cam: SphereCam = so.cam
+	var vf: Basis = cam.call("view_frame") if cam.has_method("view_frame") else cam.frame
+	return SphereMath.tangent(-vf.z, u).normalized()
+
+
+# --- sweep: the scoop's rhythm ([g9]) --------------------------------------------------------------
+
+func _sweep() -> void:
+	inp.world_space = true
+	var field: SphereField = so.w.get("field") as SphereField
+	var m: SphereMotor = lumi.sphere_motor
+	if DevHooks.has("feel-baler"):
+		GameState.upgrades["baler"] = 1
+	if DevHooks.has("feel-walk"):
+		var c: PackedStringArray = DevHooks.get_s("feel-walk", "0,6").split(";")[0].split(",")
+		_put(float(c[0]), float(c[1]), Vector2(float(c[0]), float(c[1]) - 5.0))
+	for k: int in 20:
+		await get_tree().physics_frame
+	var u: Vector3 = lumi.up()
+	var o: Vector3 = lumi.global_position
+	var lane_len: float = DevHooks.get_f("feel-lane", 30.0)
+	var half_w: float = lumi.stat("scoop_width") * 0.5
+	# The straight with the most junk in it, of 24 ways.
+	var best_dir := Vector3.ZERO
+	var best_n: int = -1
+	var f0: Vector3 = SphereMath.tangent(lumi.forward(), u).normalized()
+	var near: PackedInt32Array = field.pieces_within(o, lane_len + 4.0)
+	for k: int in 24:
+		var dd: Vector3 = f0.rotated(u, TAU * k / 24.0)
+		var rr: Vector3 = dd.cross(u)
+		var n: int = 0
+		for pid: int in near:
+			var r: Vector3 = field.piece_pos[pid] - o
+			if r.dot(dd) > 1.0 and r.dot(dd) < lane_len and absf(r.dot(rr)) < half_w:
+				n += 1
+		if n > best_n:
+			best_n = n
+			best_dir = dd
+	var right: Vector3 = best_dir.cross(u)
+	var lane: Dictionary = {}  # pid -> volume before
+	var vol0: float = 0.0
+	var first_z: float = lane_len
+	for pid: int in near:
+		var r: Vector3 = field.piece_pos[pid] - o
+		if r.dot(best_dir) > 0.5 and r.dot(best_dir) < lane_len and absf(r.dot(right)) < half_w:
+			lane[pid] = field.piece_vol[pid]
+			vol0 += field.piece_vol[pid]
+			first_z = minf(first_z, r.dot(best_dir))
+	var at: Vector2 = _site_xz(o)
+	print("[sweep] from (%.1f, %.1f): a lane %.0f m long, %.1f m wide holds %d pieces, %.1f of junk; the first %.1f m ahead; lift class %d, chest %.1f, baler %s" % [at.x, at.y, lane_len, half_w * 2.0, lane.size(), vol0, first_z, Pace.lift_class(), lumi.capacity(), str(Pace.baler_unlocked())])
+	lumi.sphere_motor.face(lumi, best_dir)
+	if so.cam:
+		so.cam.reset_frame(best_dir)
+	var secs: float = DevHooks.get_f("feel-sweep-s", 25.0)
+	var t: float = 0.0
+	var takes: Array = []  # [t, z ahead, x aside]
+	var prev: Array = []
+	var last_timer: float = 0.0
+	var t_none: float = 0.0
+	var t_block: float = 0.0
+	var t_full: float = 0.0
+	var t_work: float = 0.0
+	var bales: int = 0
+	var was_pressing: bool = false
+	inp.scoop = true
+	while t < secs:
+		var full: bool = not lumi.compartment.can_accept(lumi.capacity())
+		var pressing: bool = float(lumi.get("_cubing")) > 0.0
+		# A player stands and works while there is something in reach, and moves on when there is not.
+		var cand: int = field.find_scoop_target_sized(lumi.scoop_origin(), lumi.forward(), lumi.stat("scoop_reach"), lumi.stat("scoop_width"), Pace.lift_class())
+		var mode_walk: bool = DevHooks.has("feel-sweep-walk")  # never stands: the trail a plain walk leaves
+		inp.stick = best_dir if (cand < 0 or mode_walk) and not full else Vector3.ZERO
+		if full and Pace.baler_unlocked() and not pressing:
+			inp.cube = true
+		if pressing and not was_pressing:
+			bales += 1
+		was_pressing = pressing
+		var dt: float = await _tick()
+		t += dt
+		var timer: float = float(lumi.get("_scoop_timer"))
+		if timer > last_timer + 0.05 and not prev.is_empty():
+			takes.append([t, prev[0], prev[1]])
+		last_timer = timer
+		prev = []
+		if cand >= 0:
+			var r: Vector3 = field.piece_pos[cand] - lumi.scoop_origin()
+			prev = [r.dot(lumi.forward()), r.dot(lumi.forward().cross(lumi.up()))]
+		if full or pressing:
+			t_full += dt
+		elif cand >= 0:
+			t_work += dt
+		else:
+			t_none += dt
+			if m.hv.length() < 0.6 and t > 0.5:
+				t_block += dt
+	inp.scoop = false
+	inp.stick = Vector3.ZERO
+	var gone: float = (lumi.global_position - o).dot(best_dir)
+	var left_n: int = 0
+	var left_v: float = 0.0
+	var behind_n: int = 0
+	var behind_v: float = 0.0
+	var passed: int = 0
+	for pid: int in lane:
+		var z: float = (field.piece_pos[pid] - o).dot(best_dir)
+		if z < gone:
+			passed += 1
+			if field.piece_alive[pid] == 1:
+				behind_n += 1
+				behind_v += field.piece_vol[pid]
+		if field.piece_alive[pid] == 1:
+			left_n += 1
+			left_v += field.piece_vol[pid]
+	var zs: Array = takes.map(func(k: Array) -> float: return float(k[1]))
+	zs.sort()
+	var gaps: Array = []
+	for k: int in range(1, takes.size()):
+		gaps.append(float(takes[k][0]) - float(takes[k - 1][0]))
+	gaps.sort()
+	print("[sweep] %.0f s: %.1f m along, %d takes (%.2f a second while something was in reach), chest %.1f of %.1f, %d bales" % [secs, gone, takes.size(), takes.size() / maxf(t_work, 0.01), lumi.compartment.fill, lumi.capacity(), bales])
+	print("[sweep] time: %.1f s working a piece, %.1f s with nothing in reach (%.1f s of it not moving), %.1f s with a full chest or pressing a bale" % [t_work, t_none, t_block, t_full])
+	if not zs.is_empty():
+		print("[sweep] pieces were taken %.2f to %.2f m ahead (middle %.2f m); between takes %.2f s at the middle, %.2f s at the longest" % [zs[0], zs[-1], zs[zs.size() / 2], gaps[gaps.size() / 2] if not gaps.is_empty() else 0.0, gaps[-1] if not gaps.is_empty() else 0.0])
+	print("[sweep] the lane behind him: %d of the %d pieces he passed are still there (%.1f of junk); the whole lane: %d of %d left, %.1f of %.1f" % [behind_n, passed, behind_v, left_n, lane.size(), left_v, vol0])
+	if DevHooks.has("feel-quit"):
+		get_tree().quit(0)
+
+
+# --- camtown: the camera through a town ([g9]) -------------------------------------------------------
+
+var _ct_ball: SphereShape3D
+var _ct_q: PhysicsShapeQueryParameters3D
+
+
+## What the camera's own spot touches (a ball a little bigger than the near plane).
+func _ct_inside(cam: SphereCam) -> String:
+	if _ct_q == null:
+		_ct_ball = SphereShape3D.new()
+		_ct_ball.radius = 0.16
+		_ct_q = PhysicsShapeQueryParameters3D.new()
+		_ct_q.shape = _ct_ball
+		_ct_q.collision_mask = PhysLayers.WORLD | PhysLayers.PROP | PhysLayers.MOUND
+		_ct_q.exclude = [lumi.get_rid()]
+	_ct_q.transform = Transform3D(Basis(), cam.camera.global_position)
+	var hits: Array[Dictionary] = lumi.get_world_3d().direct_space_state.intersect_shape(_ct_q, 2)
+	for h: Dictionary in hits:
+		if not h.get("collider") is RigidBody3D:
+			return _walk_name(h.get("collider"))
+	return ""
+
+
+## What stands between the camera and Lumi's middle.
+func _ct_between(cam: SphereCam) -> String:
+	var to: Vector3 = lumi.global_position + lumi.up() * 0.7
+	var q := PhysicsRayQueryParameters3D.create(cam.camera.global_position, to, PhysLayers.WORLD | PhysLayers.PROP | PhysLayers.MOUND, [lumi.get_rid()])
+	var hit: Dictionary = lumi.get_world_3d().direct_space_state.intersect_ray(q)
+	if hit.is_empty() or hit.get("collider") is RigidBody3D:
+		return ""
+	return _walk_name(hit.get("collider"))
+
+
+func _cam_town() -> void:
+	inp.world_space = true
+	_walk_cyl = CylinderShape3D.new()
+	_walk_cyl.height = 0.95
+	_walk_q = PhysicsShapeQueryParameters3D.new()
+	_walk_q.shape = _walk_cyl
+	_walk_q.collision_mask = PhysLayers.SOLID | PhysLayers.MOUND
+	var sm: SiteManager = so.globe.site_manager
+	var cam: SphereCam = so.cam
+	var hubs: Array[int] = []
+	for h: String in DevHooks.get_s("feel-hubs", "0").split(","):
+		hubs.append(int(h))
+	var legs: int = int(DevHooks.get_f("feel-legs", 30.0))
+	var rng := RandomNumberGenerator.new()
+	rng.seed = int(DevHooks.get_f("feel-seed", 7.0))
+	var tree: SceneTree = get_tree()
+	for hi: int in hubs:
+		if hi < 0 or hi >= sm.sites.size():
+			continue
+		var xf: Transform3D = sm.sites[hi]["transform"]
+		var r_town: float = (VerdanceSite.TOWN_R if hi == 0 else VerdanceSite.HUB_TOWN_R) - 6.0
+		var pos0: Vector3 = so.globe.terrain.ground((xf * Vector3(0, 0, 6)).normalized())
+		lumi.place_on_sphere(pos0, (so.globe.terrain.ground((xf * Vector3(0, 0, -6)).normalized()) - pos0))
+		var waited: float = 0.0
+		while waited < 90.0 and (sm.prefab(hi) == null or not sm.prefab(hi).is_built):
+			await tree.process_frame
+			waited += get_process_delta_time()
+		if sm.prefab(hi) == null or not sm.prefab(hi).is_built:
+			print("[cam] hub %d: town never built" % hi)
+			continue
+		await tree.create_timer(2.0).timeout
+		var root: Node3D = sm.roots[hi]
+		var inv: Transform3D = xf.affine_inverse()
+		var wet: Callable = sm.water_fn(hi)
+		var tot: Dictionary = {"t": 0.0, "pops": 0, "hidden": 0.0, "close": 0.0, "inside": 0.0, "behind": 0.0, "swing": 0, "arm_sum": 0.0}
+		var events: Array = []  # [score, line]
+		var n_leg: int = 0
+		var n_try: int = 0
+		while n_leg < legs and n_try < legs * 300:
+			n_try += 1
+			var ra: float = minf(r_town, 60.0) if n_try % 3 != 0 else r_town
+			var a := Vector2(rng.randf_range(-ra, ra), rng.randf_range(-ra, ra))
+			var ang: float = rng.randf() * TAU
+			var b: Vector2 = a + Vector2(cos(ang), sin(ang)) * rng.randf_range(10.0, 24.0)
+			if a.length() > r_town or b.length() > r_town or not _walk_line(root, xf, a, b, 0.0, wet):
+				continue
+			n_leg += 1
+			var pa: Vector3 = so.globe.terrain.ground((xf * Vector3(a.x, 0, a.y)).normalized())
+			var pb: Vector3 = so.globe.terrain.ground((xf * Vector3(b.x, 0, b.y)).normalized())
+			lumi.place_on_sphere(pa, pb - pa)
+			lumi.sphere_motor.hv = Vector3.ZERO
+			cam.pitch = -0.32
+			cam.reset_frame(pb - pa)
+			for k: int in 20:
+				await tree.process_frame
+			# Three parts: the walk, a look all the way round at the play pitch, and one nearly level.
+			for part: String in ["walk", "look", "look low"]:
+				var t: float = 0.0
+				var last_arm: float = float(cam.get("_arm"))
+				var last_tilt: float = float(cam.get("_tilt"))
+				var behind_run: float = 0.0
+				var behind_what: String = ""
+				var inside_run: float = 0.0
+				var inside_what: String = ""
+				var hid_run: float = 0.0
+				var turned: float = 0.0
+				var last_dbg: Array = []
+				if part == "look low":
+					cam.pitch = -0.1
+				var budget: float = a.distance_to(b) / lumi.stat("move_speed") * 2.0 + 1.0 if part == "walk" else TAU / 1.4
+				while t < budget:
+					await tree.process_frame
+					var dt: float = get_process_delta_time()
+					t += dt
+					if part == "walk":
+						var to: Vector3 = pb - lumi.global_position
+						to -= lumi.up() * to.dot(lumi.up())
+						if to.length() < 0.8:
+							break
+						inp.stick = to.normalized()
+						var head: Vector3 = SphereMath.tangent_dir(inp.stick, cam.frame.y, -cam.frame.z)
+						cam.add_yaw(clampf((-cam.frame.z).signed_angle_to(head, cam.frame.y), -1.0, 1.0) * minf(1.0, 2.5 * dt))
+					else:
+						inp.stick = Vector3.ZERO
+						cam.add_yaw(1.4 * dt)
+						turned += 1.4 * dt
+					var lp: Vector3 = inv * lumi.global_position
+					var here: String = "hub %d leg %d %s at (%.1f, %.1f)%s" % [hi, n_leg, part, lp.x, lp.z, "" if part == "walk" else " turned %.0f deg" % rad_to_deg(turned)]
+					var arm: float = float(cam.get("_arm"))
+					var tilt: float = float(cam.get("_tilt"))
+					var cu: Variant = cam.get("cost_us")  # [lumicam] none before 8 Dec
+					if cu != null:
+						tot["us"] = float(tot.get("us", 0.0)) + float(cu)
+						tot["us_n"] = int(tot.get("us_n", 0)) + 1
+						tot["us_max"] = maxf(float(tot.get("us_max", 0.0)), float(cu))
+					tot["t"] += dt
+					tot["arm_sum"] += arm * dt
+					if absf(arm - last_arm) > 0.45:
+						tot["pops"] += 1
+						events.append([absf(arm - last_arm) * 10.0, "[cam] POP %s: arm %.1f -> %.1f m in a frame (%s) sweeps %s, before %s" % [here, last_arm, arm, _ct_between(cam) if arm < last_arm else "out", str(cam.dbg), str(last_dbg)]])
+					if absf(tilt - last_tilt) / maxf(dt, 0.001) > 1.5:
+						tot["swing"] += 1
+						if absf(tilt - last_tilt) / maxf(dt, 0.001) > 2.5:
+							events.append([absf(tilt - last_tilt) / maxf(dt, 0.001), "[cam] SWING %s: the view pitches at %.1f rad/s (tilt %.2f)" % [here, (tilt - last_tilt) / maxf(dt, 0.001), tilt]])
+					if arm < 2.0:
+						tot["close"] += dt
+					if cam.hides_target():
+						tot["hidden"] += dt
+						hid_run += dt
+					elif hid_run > 0.0:
+						events.append([hid_run * 20.0, "[cam] HIDDEN %s: Lumi not drawn for %.1f s (arm %.1f)" % [here, hid_run, arm]])
+						hid_run = 0.0
+					var ins: String = _ct_inside(cam)
+					if ins != "" and DevHooks.has("feel-debug"):
+						var fc: Vector3 = cam.get("_focus")
+						var cp: Vector3 = cam.camera.global_position
+						var dd: Vector3 = (cp - fc).normalized()
+						print("[cam-dbg] inside %s %s: arm %.2f (focus to camera %.2f) soft %.2f prop cut %s tilt %.2f sweeps %s, camera %.2f m up; sweep now: walls %.2f, with props %.2f, spot free %s" % [ins, here, arm, fc.distance_to(cp), float(cam.get("_soft")), str(cam.get("_prop_cut")), tilt, str(cam.dbg), lumi.sphere.altitude(cp),
+							cam.call("_collide", fc, dd, 6.2, false), cam.call("_collide", fc, dd, 6.2, true), str(cam.call("_free_at", cp))])
+					if ins != "":
+						tot["inside"] += dt
+						inside_run += dt
+						inside_what = ins
+					elif inside_run > 0.0:
+						if inside_run > DevHooks.get_f("feel-inside-min", 0.1):
+							events.append([inside_run * 30.0, "[cam] INSIDE %s: the camera was inside %s for %.1f s" % [here, inside_what, inside_run]])
+						inside_run = 0.0
+					var bw: String = _ct_between(cam) if not cam.hides_target() else ""
+					if bw != "" and DevHooks.has("feel-debug"):
+						var q := PhysicsRayQueryParameters3D.create(cam.camera.global_position, lumi.global_position + lumi.up() * 0.7, PhysLayers.WORLD | PhysLayers.PROP | PhysLayers.MOUND, [lumi.get_rid()])
+						var hit: Dictionary = lumi.get_world_3d().direct_space_state.intersect_ray(q)
+						var hp: Vector3 = hit.get("position", Vector3.ZERO)
+						print("[cam-dbg] behind %s %s: arm %.2f prop cut %s, the hit %.2f m from Lumi's middle, %.2f m up; sweeps %s" % [bw, here, arm, str(cam.get("_prop_cut")), hp.distance_to(lumi.global_position + lumi.up() * 0.7), lumi.sphere.altitude(hp), str(cam.dbg)])
+					if bw != "":
+						tot["behind"] += dt
+						behind_run += dt
+						behind_what = bw
+					elif behind_run > 0.0:
+						if behind_run > 0.35:
+							events.append([behind_run * 10.0, "[cam] BEHIND %s: Lumi was behind %s for %.1f s" % [here, behind_what, behind_run]])
+						behind_run = 0.0
+					last_arm = arm
+					last_tilt = tilt
+					last_dbg = cam.dbg
+				if hid_run > 0.0:
+					events.append([hid_run * 20.0, "[cam] HIDDEN hub %d leg %d %s end: Lumi not drawn for %.1f s" % [hi, n_leg, part, hid_run]])
+				if inside_run > DevHooks.get_f("feel-inside-min", 0.1):
+					events.append([inside_run * 30.0, "[cam] INSIDE hub %d leg %d %s end: the camera was inside %s for %.1f s" % [hi, n_leg, part, inside_what, inside_run]])
+				if behind_run > 0.35:
+					events.append([behind_run * 10.0, "[cam] BEHIND hub %d leg %d %s end: Lumi was behind %s for %.1f s" % [hi, n_leg, part, behind_what, behind_run]])
+			inp.stick = Vector3.ZERO
+		events.sort_custom(func(x: Array, y: Array) -> bool: return float(x[0]) > float(y[0]))
+		for k: int in mini(events.size(), int(DevHooks.get_f("feel-top", 40.0))):
+			print(events[k][1])
+		var tt: float = maxf(float(tot["t"]), 0.01)
+		print("[cam] hub %d: %d legs, %.0f s of camera: arm %.1f m on average; %d pops, %d pitch swings; Lumi not drawn %.1f%% of the time, hidden behind something %.1f%%, arm under 2 m %.1f%%, camera inside something %.1f%%; %d events" % [
+			hi, n_leg, tt, float(tot["arm_sum"]) / tt, int(tot["pops"]), int(tot["swing"]), float(tot["hidden"]) / tt * 100.0, float(tot["behind"]) / tt * 100.0, float(tot["close"]) / tt * 100.0, float(tot["inside"]) / tt * 100.0, events.size()])
+		if int(tot.get("us_n", 0)) > 0:
+			print("[cam] hub %d: the camera's own work %.0f us a frame on average, %.0f at worst" % [hi, float(tot["us"]) / int(tot["us_n"]), float(tot["us_max"])])
+	print("[cam] town: done")
+	if DevHooks.has("feel-quit"):
+		get_tree().quit(0)
+
+
+# --- pictures and maps ([g9]) ---------------------------------------------------------------------
+
+var _burst_n: int = 0
+var _burst_k: int = 0
+
+
+## Saves every Nth frame of a rendered run as PREFIX_0001_tag.png (--feel-out=PREFIX --feel-every=N).
+func _burst_frame(tag: String) -> void:
+	if not DevHooks.has("feel-out"):
+		return
+	_burst_k += 1
+	if _burst_k % maxi(1, int(DevHooks.get_f("feel-every", 6.0))) != 0:
+		return
+	_burst_n += 1
+	var img: Image = get_viewport().get_texture().get_image()
+	if img:
+		img.save_png("%s_%04d_%s.png" % [DevHooks.get_s("feel-out", "/tmp/feel"), _burst_n, tag])
+
+
+## Goes to the hub of --feel-hubs and waits for its town; returns its index (-1 if it never built).
+func _go_hub() -> int:
+	var sm: SiteManager = so.globe.site_manager
+	var hi: int = int(DevHooks.get_s("feel-hubs", "0").split(",")[0])
+	var xf: Transform3D = sm.sites[hi]["transform"]
+	if hi != 0:
+		var pos0: Vector3 = so.globe.terrain.ground((xf * Vector3(0, 0, 6)).normalized())
+		lumi.place_on_sphere(pos0, (so.globe.terrain.ground((xf * Vector3(0, 0, -6)).normalized()) - pos0))
+	var waited: float = 0.0
+	while waited < 120.0 and (sm.prefab(hi) == null or not sm.prefab(hi).is_built):
+		await get_tree().process_frame
+		waited += get_process_delta_time()
+	if sm.prefab(hi) == null or not sm.prefab(hi).is_built:
+		return -1
+	await get_tree().create_timer(2.0).timeout
+	return hi
+
+
+func _town_map() -> void:
+	var hi: int = await _go_hub()
+	if hi < 0:
+		print("[feel] townmap: town never built")
+		get_tree().quit(1)
+		return
+	var sm: SiteManager = so.globe.site_manager
+	var xf: Transform3D = sm.sites[hi]["transform"]
+	var root: Node3D = sm.roots[hi]
+	var wet: Callable = sm.water_fn(hi)
+	_walk_cyl = CylinderShape3D.new()
+	_walk_cyl.height = 0.95
+	_walk_q = PhysicsShapeQueryParameters3D.new()
+	_walk_q.shape = _walk_cyl
+	_walk_q.collision_mask = PhysLayers.SOLID | PhysLayers.MOUND
+	var r: int = int(DevHooks.get_f("feel-r", 110.0))
+	var px: int = 4
+	var img := Image.create((2 * r + 1) * px, (2 * r + 1) * px, false, Image.FORMAT_RGB8)
+	var space: PhysicsDirectSpaceState3D = lumi.get_world_3d().direct_space_state
+	var n_free: int = 0
+	var n_roof: int = 0
+	for iz: int in range(-r, r + 1):
+		for ix: int in range(-r, r + 1):
+			var up: Vector3 = (xf * Vector3(ix, 0, iz)).normalized()
+			var g: Vector3 = so.globe.terrain.ground(up)
+			var col := Color(0.86, 0.84, 0.78)
+			if wet.is_valid() and bool(wet.call(float(ix), float(iz))):
+				col = Color(0.25, 0.45, 0.8)
+			elif not _walk_free(root, xf, ix, iz, -0.2):
+				# What is it: a heap or something solid?
+				_walk_q.collision_mask = PhysLayers.SOLID
+				var solid: bool = not _walk_free(root, xf, ix, iz, -0.2)
+				_walk_q.collision_mask = PhysLayers.SOLID | PhysLayers.MOUND
+				col = Color(0.16, 0.16, 0.18) if solid else Color(0.55, 0.38, 0.2)
+			else:
+				n_free += 1
+				var q := PhysicsRayQueryParameters3D.create(g + up * 1.6, g + up * 14.0, PhysLayers.WORLD | PhysLayers.PROP)
+				var hit: Dictionary = space.intersect_ray(q)
+				if not hit.is_empty():
+					n_roof += 1
+					col = Color(0.3, 0.75, 0.35)
+				var slope: float = rad_to_deg(so.globe.surface.ground_normal(up).angle_to(up))
+				if slope > 8.0:
+					col = col.lerp(Color(1.0, 0.5, 0.1), 0.6)
+			if ix % 10 == 0 or iz % 10 == 0:
+				col = col.darkened(0.12 if (ix != 0 and iz != 0) else 0.35)
+			img.fill_rect(Rect2i((ix + r) * px, (iz + r) * px, px, px), col)
+		if iz % 20 == 0:
+			await get_tree().process_frame
+	img.save_png(DevHooks.get_s("feel-out", "/tmp/townmap.png"))
+	print("[feel] townmap hub %d: %d free cells, %d under a roof, saved %s (1 m cells, lines every 10 m, -z up, x right)" % [hi, n_free, n_roof, DevHooks.get_s("feel-out", "/tmp/townmap.png")])
+	get_tree().quit(0)
+
+
+func _cam_shot() -> void:
+	var hi: int = await _go_hub()
+	if hi < 0:
+		get_tree().quit(1)
+		return
+	var sm: SiteManager = so.globe.site_manager
+	var xf: Transform3D = sm.sites[hi]["transform"]
+	var cam: SphereCam = so.cam
+	var n: int = 0
+	for part: String in DevHooks.get_s("feel-at", "0,6,0,-0.32").split(";"):
+		var c: PackedStringArray = part.split(",")
+		var x: float = float(c[0])
+		var z: float = float(c[1])
+		var yaw_deg: float = float(c[2]) if c.size() > 2 else 0.0
+		var pos: Vector3 = so.globe.terrain.ground((xf * Vector3(x, 0, z)).normalized())
+		var north: Vector3 = so.globe.terrain.ground((xf * Vector3(x, 0, z - 4.0)).normalized()) - pos
+		var u: Vector3 = pos.normalized()
+		var look: Vector3 = SphereMath.tangent(north, u).normalized().rotated(u, -deg_to_rad(yaw_deg))  # clockwise from north
+		lumi.place_on_sphere(pos, look)
+		cam.pitch = float(c[3]) if c.size() > 3 else -0.32
+		if c.size() > 4:
+			cam.distance = float(c[4])
+		cam.reset_frame(look)
+		for k: int in int(DevHooks.get_f("feel-settle", 50.0)):
+			await get_tree().process_frame
+		n += 1
+		var path: String = "%s_%02d_x%d_z%d_y%d.png" % [DevHooks.get_s("feel-out", "/tmp/camshot"), n, int(x), int(z), int(yaw_deg)]
+		var img: Image = get_viewport().get_texture().get_image()
+		if img:
+			img.save_png(path)
+		print("[feel] camshot %s: arm %.2f of %.2f, tilt %.2f, Lumi hidden %s, inside '%s', between '%s'" % [path.get_file(), float(cam.get("_arm")), cam.distance, float(cam.get("_tilt")), str(cam.hides_target()), _ct_inside(cam), _ct_between(cam)])
+	get_tree().quit(0)

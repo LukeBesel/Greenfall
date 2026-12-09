@@ -611,6 +611,40 @@ The litter is the next real win: 428 MultiMeshes for one ring. One MultiMesh per
 the whole ring would be about 12 draws, but every ring move would re-upload the buffer; a mesh
 merged per cell would lose the per-piece sweep.
 
+### Perf pass 9 (Dec 8, headless): steady costs, late game, robots
+
+Headless CPU on a shared 4-core box; nothing here is a GPU or a Mac number. Tools added to
+`--hitch`: the last frame's process / physics split, a summary every 20 s with the mean CPU per
+frame, node / object / orphan counts and static memory, the end-of-run cost per frame of every
+marked step (`[hitch] marks`), and the watch ticks while the game is paused (it used to count a
+whole pause as one frame). The local profiler works headless: `godot --headless --debug
+--profiling --path . -- ...` prints a per-function frame profile about once a second.
+
+| Run (same command before / after) | Before | After |
+|---|---|---|
+| Town boost walk, 75 s, frames over 15 ms | 226 | 50 |
+| Late save (125 game min, 6 bases), 120 s at time-scale 1: mean CPU a frame | 13.3-15.5 ms | 9.4-11.1 ms |
+| same: robot bodies / crew, ms a frame | 4.78 / 2.48 | 2.17 / 1.58 |
+| same: one capped robot route search | 41-57 ms | 31-43 ms |
+
+What changed: the HUD's planet % (4-8 ms four times a second -> 1-2 ms), the objective card's
+hex pick (8-23 ms four times a second away from town), robot steering's building lookup
+(bucketed), robot route A* (packed arrays), the HUD's hub list (cached). Same answers: each
+pinned against the old code in `tests/test_perf_scans.gd`.
+
+Left (biggest first):
+- Late game, a Haul Bug going for a bale across a lake runs two capped route searches (6000
+  cells each) in one frame and fails: 60-150 ms frames every few seconds near busy bases.
+  Needs a coarse route graph or a search spread over frames (robot behaviour).
+- Opening the Codex on its achievements tab: 100-170 ms (87 cards built at once); the Command
+  view ~140 ms; the map ~50 ms.
+- A rocket hop's landing: one ~350 ms frame (outposts plan when the hub switches; behind the
+  veil or not was not checked) plus the streamer's settle.
+- The objective card lays a cell itself when nothing near is laid: 3-7 ms on those refreshes.
+- `--autoplay` runs its own management once a second (30-45 ms): marked `autoplay manage`.
+- No growth found: nodes 4.3-6.1k, objects 13-17k, static memory flat over 420 s at time-scale 8
+  on the late save and 300 s of early-game autoplay.
+
 ## Yard machines and hub landmarks (v6yard, Nov 11 2026)
 
 Budgets (pinned by `tests/test_machine_art.gd`): a yard machine stays under 30k triangles, a hub
@@ -636,3 +670,130 @@ triangles (LOD 0), mesh surfaces (draw calls before shadows), meshes, lights and
   once: one frame of about 100 ms on this box, during the wake's own flash and shake.
 - The pod was not rebuilt. Its draw calls were already merged by `PodBatch` (story/pod_batch.gd).
   The repair cart beside it is one mesh, 5 surfaces.
+
+## Test time (8 Dec 2026, [perf])
+
+`tools/run_tests.sh` took **76 minutes** (4566 s, main `5874e71`, this 4-core / 16 GB box, one
+process after another). It now takes **20 minutes** (1195 s; 21 on the first run) with every check
+still run, same arguments, same pass rules. Where the time was: 43 Godot processes, 35 of them a
+globe build; each uses one core (CPU time = wall time) and 1.9-2.4 GB.
+
+- **Side by side.** Each `check_exit` step is a `job_NAME` function; `CHECK_EXIT_JOBS` run at a
+  time (default: one per core, no more than free memory / 3.5 GB). Steps that read an earlier
+  step's save share a job (`walk_travel` + `walk_travel_end`, `walk_travel_save` + `_resume`).
+  The long jobs start first. GUT runs beside them in one slot, with its own `user://`
+  (`XDG_DATA_HOME`: its tests write `settings.cfg` and saves). `RUN_TESTS_SERIAL=1` or
+  `CHECK_EXIT_JOBS=1` is the old order. `--only=a,b` / `CHECK_EXIT_ONLY`, `--list`.
+- **A new step** is one function: `job_NAME() { run NAME -- ...; }`. Every `job_` function runs;
+  a job that never reports is a FAIL. Times per job: `screenshots/check_exit_times.tsv`.
+- **Shared files.** The grid, shell-map and geosphere caches in `user://` are written to a temp
+  file and renamed: jobs starting together on a fresh machine read them whole or build their own.
+- **Proof it still fails.** Three faults planted at once (the hop lifts 0.12 m; birds call every
+  2-4 s; the map's wheel zooms the wrong way): `walk_jump`, `sound_repeat` and `walk_map` each
+  FAIL and the run exits 1. A step killed by its timeout FAILs. A failing GUT run with passing
+  steps makes `run_tests.sh` exit 1.
+
+| Step (job) | Processes | Before: serial, s | After: in its own slot, s |
+|---|---|---|---|
+| GUT (1276 tests) | 1 | 250 | 245 |
+| walk_travel | 2 | 719 | 735 |
+| walk_opening | 1 | 581 | 599 |
+| walk_home | 1 | 524 | 500 |
+| hex_audit_hubs | 1 | 516 | 553 |
+| walk_opening_spots | 1 | 343 | 344 |
+| clock_save | 11 | 235 | 236 |
+| walk_travel_save | 2 | 215 | 217 |
+| old_ledger | 4 | 176 | 178 |
+| sound_repeat | 1 | 156 | 157 |
+| walk_travel_back | 1 | 129 | 135 |
+| walk_jump | 1 | 87 | 87 |
+| intro | 2 | 82 | 80 |
+| walk_radio | 1 | 77 | 79 |
+| walk_map | 1 | 62 | 64 |
+| orbit_reload | 2 | 50 | 51 |
+| rewatch | 1 | 46 | 49 |
+| roundtrip | 1 | 44 | 46 |
+| walk_radio_clean | 1 | 39 | 39 |
+| hex_audit | 1 | 37 | 40 |
+| walk_goals | 1 | 36 | 39 |
+| seed_walk | 1 | 35 | 37 |
+| quit_on_hop | 1 | 27 | 28 |
+| free_mid_build | 1 | 25 | 26 |
+| title_walk | 1 | 25 | 26 |
+| quit_mid_build | 1 | 23 | 25 |
+| import | 1 | 13 | 13 |
+
+The steps themselves are no faster yet: the gain is the four cores. The floor is now the longest
+job (`walk_travel`, 12 min) and the sum of CPU time (73 min / 4). Next, in order of gain:
+`hex_audit_hubs` is 9 minutes of pure computing (nine hub towns built in one go) and can be
+profiled and cut; walks are bound by game time (a headless frame is about 7 ms, 140 a second);
+a globe build is 16-17 s of each process (5 s of it model files loaded on the main thread, as
+headless must: `BuildBudget.threads_ok`). Not verified on GitHub's runner (the workflow only runs
+on `main` and `claude/**`).
+
+Found by the baseline run, on untouched main: `walk_travel` failed once in three runs. A cat walked
+up to the rocket in the 1.5 s between the prompt check and the E press; E went to the cat ("E   pet
+the cat"), the rocket's list never opened. A real fault (E by the rocket can pet a cat), not timing.
+
+## What the art overhaul costs (8 Dec 2026, [perf])
+
+Main `5874e71` against `origin/wt/art-main` `a62c3f8` (main + the art overhaul), same box, same hour.
+**Software GL here** (Mesa llvmpipe, Compatibility, Low, 960x540) for the views; headless for the
+census, the load and the walk. None of it is a real GPU: counts (draw calls, primitives, surfaces,
+bytes) carry over to the Mac, milliseconds do not. Board: `docs/qa/art_cost_views.jpg`.
+
+| What | main | art | |
+|---|---|---|---|
+| Draw calls, day: lumi / yard / town / street | 959 / 1055 / 660 / 987 | 1084 / 1189 / 696 / 1050 | +13% / +13% / +5% / +6% |
+| Draw calls, dusk and night: lumi / yard / town | 713 / 792 / 653 | 790-812 / 873 / 692 | +11-14% / +10% / +6% |
+| Objects in frame, day | 1016 / 1119 / 713 / 1061 | 1195 / 1306 / 805 / 1179 | +11-18% |
+| Primitives, day | 3.06M / 3.47M / 2.49M / 3.61M | 2.71M / 3.11M / 2.24M / 3.17M | -10% to -12% |
+| Texture memory (every view) | 1366 MB | 1393 MB | +27 MB |
+| Video memory | 1678 MB | 1723 MB | +45 MB |
+| Peak process memory, rendered run | 4.2-6.3 GB (2 runs) | 5.0 GB | no growth seen |
+| Slice built, rendered (`[orbit] ... built=`) | 11.3 s, 11.5 s | 12.0 s | +0.5 s (junk fill 2.3 -> 2.6 s) |
+| Loader "ready", rendered | 27-83 s | 44 s | not comparable: 60-85% of it is the shader warm-up frame on software GL (4-33 s on main alone, by the state of the driver's shader cache) |
+| Load, headless (3 runs) | 16.1-17.0 s, longest frame 4.8-5.2 s | 16.3-17.1 s, 4.8-5.1 s | same |
+| Hitches on the 75 s boost walk, headless (3 runs) | 7, 5, 1 (worst 38 ms) | 11, 4, 2 (worst 42 ms) | inside the noise |
+| art/ on disk | 421 MB, 120 models, 514 textures | 455 MB, 125 models, 526 textures | +34 MB |
+
+So the overhaul is not heavier in triangles (it is lighter) and costs nothing measurable in load or
+hitches here. What it adds is **draw calls**: more surfaces and more shadow casters. Per group
+(`--scene-stats=40`, headless, what stands round the pad on a new game; `STATS_SPLIT=Globe`):
+
+| Group | Surfaces | Shadow-casting surfaces | Est. draws | Triangles |
+|---|---|---|---|---|
+| Lumi (`Patch`) | 77 -> 118 | 63 -> 95 | 217 -> 331 | 193k -> 192k |
+| Regrowth (`CellVerdure`), nothing grown yet | 2 -> 34 | 0 -> 19 | 4 -> 87 | 234k -> 0 (grows with cleaning: not measured late) |
+| New junk kinds (trash bag, compost bag, box, crate, gallon bottle, bleach, cleaner, gloves, rusted can) | 0 -> 21 | 0 -> 17 | 0 -> 59 | 0 -> 196k (trash bag 61k, rusted can 36k, gallon bottle 30k) |
+| Old junk kinds remodelled (laptop, circuit board, sprays) | 11 -> 17 | | 28 -> 43 | 146k -> 76k |
+| Workbench | 13 -> 16 | 13 -> 16 | 39 -> 48 | 8.8k -> 17.9k |
+| Whole census | 1646 -> 1770 | 582 -> 652 | 3874 -> 4192 (+8%) | 6.76M -> 6.27M |
+
+### The five most expensive additions, and a budget for each
+
+1. **Lumi: +41 surfaces, +32 of them casting shadows** (+114 estimated draws, on screen all game
+   long; the largest single addition). Budget: at most 85 surfaces and 64 shadow casters at the play
+   camera (merge parts that share a material; no shadow from parts under about 8 cm: seams, latches,
+   cables, glow strips); 150k triangles stays the cap (he is at 192k: over it before and after).
+2. **Regrowth flora: 2 -> 34 surfaces and 0 -> 19 shadow casters before a single hex is green.**
+   Budget: at most 12 surfaces (one atlas material per layer: ground cover, bush, tree), shadows
+   only from trees and only inside about 40 m, and at most 250k triangles in view with the start
+   area fully grown (main draws its 234k in 2 calls). The late-game cost must be measured
+   (`--life-clean=6,5 --life-grown --scene-stats`) before this merges: it becomes the main reward.
+3. **The new junk kit: 9 kinds, 21 surfaces, 17 casting shadows, 196k triangles round the pad.**
+   Budget: one surface per kind (the kit has one atlas: 2-3 materials a kind doubles its draws),
+   at most 20k triangles per kind in the near ring (trash bag 61k, rusted can 36k, gallon bottle
+   30k are over), no shadows from kinds under 0.4 m.
+4. **Textures: +27 MB live at the start, +34 MB on disk**: three 2048 px maps for the junk kit,
+   three plus a detail map for the outpost pad, a 2048 px mask for Lumi. Budget for the whole
+   overhaul: +40 MB of texture memory over main at the start views; prop sets at 1024 px unless
+   the camera gets within 2 m (Lumi, the workbench).
+5. **Heavier hero props: the workbench 8.8k -> 17.9k triangles and +3 shadow surfaces; the new
+   `shuttle.glb` 38.5k and `workers.glb` 24.7k triangles** (the procedural ship was 14.9-32k by
+   tier, a robot 2.3-7.3k). Not in the start views, so not in the table above. Budgets: workbench
+   12k, a worker robot 8k at LOD 0 with a far mesh under 1.5k (six kinds, crews of 10+), the ship
+   40k with LODs (it has `generate_lods`), at most 12 surfaces each.
+
+Not measured here: anything on the Mac (Metal, Forward+, High), the regrowth at late game, a base
+with 10+ of the new robots working, the far bases' new pads.

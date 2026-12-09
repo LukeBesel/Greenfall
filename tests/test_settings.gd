@@ -12,7 +12,7 @@ var _saved: Dictionary = {}
 func before_each() -> void:
 	_saved_path = Settings.settings_path
 	Settings.settings_path = TEST_PATH
-	for k: String in ["ui_scale", "subtitles_enabled", "subtitle_size", "subtitle_background", "colorblind", "fov", "shake_intensity", "mouse_smoothing"]:
+	for k: String in ["ui_scale", "subtitles_enabled", "subtitle_size", "subtitle_backing", "colorblind_mode", "text_scale", "reduced_motion", "fov", "shake_intensity", "mouse_smoothing"]:
 		_saved[k] = Settings.get(k)
 	Settings.reset_bindings()
 
@@ -131,6 +131,69 @@ func test_accessibility_settings_persist() -> void:
 	assert_almost_eq(Settings.shake_intensity, 0.4, 0.001)
 	assert_true(Settings.mouse_smoothing)
 	assert_true(Settings.screen_shake)
+
+
+## [a11y] Text size, subtitle backing and colour-blind mode persist; old files with the on/off
+## subtitle background still load (on = solid); bad values are clamped.
+func test_a11y_settings_persist_and_clamp() -> void:
+	Settings.text_scale = 1.2
+	Settings.subtitle_backing = Settings.SubtitleBacking.NONE
+	Settings.subtitle_size = Settings.SubtitleSize.EXTRA_LARGE
+	Settings.colorblind_mode = ColorblindPalette.Mode.PROTANOPIA
+	Settings.save_settings()
+	Settings.text_scale = 1.0
+	Settings.subtitle_backing = Settings.SubtitleBacking.SOFT
+	Settings.subtitle_size = 0
+	Settings.colorblind_mode = 0
+	Settings.load_settings()
+	assert_almost_eq(Settings.text_scale, 1.2, 0.001)
+	assert_eq(Settings.subtitle_backing, Settings.SubtitleBacking.NONE)
+	assert_eq(Settings.subtitle_size, Settings.SubtitleSize.EXTRA_LARGE)
+	assert_eq(Settings.colorblind_mode, ColorblindPalette.Mode.PROTANOPIA)
+	var cfg := ConfigFile.new()
+	cfg.set_value("subtitles", "background", true)
+	cfg.set_value("subtitles", "size", 99)
+	cfg.set_value("ui", "text_scale", 9.0)
+	cfg.set_value("ui", "colorblind_mode", -3)
+	cfg.save(TEST_PATH)
+	Settings.load_settings()
+	assert_eq(Settings.subtitle_backing, Settings.SubtitleBacking.SOLID, "the old solid backdrop")
+	assert_eq(Settings.subtitle_size, Settings.SubtitleSize.EXTRA_LARGE, "clamped")
+	assert_almost_eq(Settings.text_scale, Settings.TEXT_SCALES[-1], 0.001, "clamped")
+	assert_eq(Settings.colorblind_mode, 0, "clamped")
+
+
+## [a11y] Text size on top of the interface scale never passes TEXT_TOTAL_MAX (the audited 1.5).
+func test_text_factor_is_held_against_the_interface_scale() -> void:
+	Settings.text_scale = Settings.TEXT_SCALES[-1]
+	for sc: float in SettingsPanel.UI_SCALES:
+		Settings.ui_scale = sc
+		var f: float = Settings.text_factor()
+		assert_gte(f, 1.0)
+		assert_lte(f * sc, maxf(Settings.TEXT_TOTAL_MAX, sc) + 0.001, "interface %.2f" % sc)
+	Settings.ui_scale = 1.0
+	assert_almost_eq(Settings.text_factor(), Settings.TEXT_SCALES[-1], 0.001)
+	Settings.text_scale = 1.0
+	assert_almost_eq(Settings.text_factor(), 1.0, 0.001)
+
+
+## [a11y] ReadableUI: the floor, then Text size, from the size the screen asked for, and again
+## when the screen sets a new size.
+func test_text_size_scales_labels_from_their_own_size() -> void:
+	assert_eq(ReadableUI.size_for(10, 12, 1.0), 12, "floor")
+	assert_eq(ReadableUI.size_for(20, 12, 1.3), 26)
+	assert_eq(ReadableUI.size_for(2, 12, 1.3), 2, "hidden helper text left alone")
+	var l := Label.new()
+	l.add_theme_font_size_override("font_size", 20)
+	add_child_autofree(l)
+	var f0: float = ReadableUI.scale
+	ReadableUI.set_scale(1.3, get_tree())
+	assert_eq(l.get_theme_font_size("font_size"), 26)
+	l.add_theme_font_size_override("font_size", 16)  # the screen changes its mind
+	assert_eq(l.get_theme_font_size("font_size"), 21)
+	ReadableUI.set_scale(1.0, get_tree())
+	assert_eq(l.get_theme_font_size("font_size"), 16, "back to the screen's own size")
+	ReadableUI.set_scale(f0, get_tree())
 
 
 func test_colorblind_palette_differs() -> void:

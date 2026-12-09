@@ -15,20 +15,9 @@ func after_each() -> void:
 
 
 func test_key_list_on_a_pad_leaves_out_what_has_no_button() -> void:
-	Settings.last_input_pad = true
-	assert_false(KeyHints.on_device("photo_mode"), "photo mode has no pad button (it is in the pause menu)")
-	assert_true(KeyHints.on_device("interact"))
-	for it: Array in KeyHints.items_for(true, true):
-		assert_not_null(Settings.binding(str(it[0]), true), "%s is listed on a pad, so it has a pad button" % str(it[0]))
-	Settings.last_input_pad = false
-	assert_true(KeyHints.on_device("photo_mode"), "on the keyboard every action is listed")
-
-
-func test_tools_cap_reads_as_one_dpad() -> void:
-	Settings.last_input_pad = true
-	assert_eq(KeyHints.tools_glyph(), "D-pad up / left / right")
-	Settings.last_input_pad = false
-	assert_eq(KeyHints.tools_glyph(), "1 2 3")
+	assert_false(PromptGlyph.has_binding("photo_mode", true), "photo mode has no pad button (it is in the pause menu)")
+	assert_true(PromptGlyph.has_binding("interact", true))
+	assert_true(PromptGlyph.has_binding("photo_mode", false), "on the keyboard every action is listed")
 
 
 func test_pause_list_has_no_key_tags_on_a_pad() -> void:

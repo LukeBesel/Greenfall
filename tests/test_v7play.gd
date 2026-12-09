@@ -1,7 +1,8 @@
 extends GutTest
 ## [v7play] Release check for Verdance: the planets this release has not built stay closed
-## (data/homeward.json planets[k].open, "closed"), with a friendly line on the map, no goal that
-## asks for them, and a "to be continued" beat when the drive is built.
+## (data/homeward.json planets[k].open, "closed"), with a line on the map and no goal that asks for
+## them. [end] The game ends on Verdance meanwhile (tests/test_one_planet_ending.gd): no drive, and an
+## end card after the finale in place of the old "to be continued" card.
 
 var _profile: Dictionary
 var _flags: Dictionary
@@ -41,7 +42,8 @@ func test_goals_for_other_planets_leave_the_chain() -> void:
 	autofree(g)
 	g.load_chain()
 	var ids: Array = g.chain.map(func(d: Dictionary) -> String: return str(d["id"]))
-	assert_true("home_drive_5" in ids, "the drive stays: it is Verdance's last big buy")
+	assert_false("home_drive_5" in ids, "[end] no drive on one planet: the six stations are the last big step")
+	assert_true("hub_wake_6" in ids)
 	for id: Variant in Homeward.closed_cfg()["hide_goals"]:
 		assert_false(str(id) in ids, "%s needs a planet that is not open" % id)
 	var raw: Array = Economy.read_json("res://data/goals.json")["goals"]
@@ -52,9 +54,9 @@ func test_goals_for_other_planets_leave_the_chain() -> void:
 
 func test_closed_text_is_there_and_translated() -> void:
 	var c: Dictionary = Homeward.closed_cfg()
-	var texts: Array = [str(c["map_line"]), str(c["toast"])]
-	texts.append_array(c["drive_lines"])
-	assert_gt((c["drive_lines"] as Array).size(), 0)
+	# [end] The old "to be continued" toast and drive lines are gone with the drive; what is said
+	# instead: WREN's one line when the six stations are awake, and the last step on the card.
+	var texts: Array = [str(c["map_line"]), str(c["home_line"]), str(c["home_step"]["text"]), str(c["home_step"]["desc"])]
 	var was: String = TranslationServer.get_locale()
 	for loc: String in ["de", "fr", "es", "pt_BR", "zh_CN", "ja"]:
 		TranslationServer.set_locale(loc)
@@ -127,11 +129,12 @@ func test_ochre_is_charted_by_the_six_stations_not_the_core() -> void:
 	assert_true(Homeward.charted(1, low), "the six stations' exit beat charts Ochre")
 
 
-func test_to_be_continued_card_text_is_data_and_translated() -> void:
+func test_end_card_text_is_data_and_translated() -> void:
 	var t: Dictionary = ToBeContinued.texts()
 	assert_ne(str(t["title"]), "")
 	assert_ne(str(t["line"]), "")
-	assert_string_contains(str(t["meter"]), "/10", "the home meter")
+	assert_false(t.has("meter"), "[end] no fuel and power meter: nothing is left to fly to")
+	assert_false("continued" in str(t["title"]).to_lower(), "[end] an ending, not a 'to be continued'")
 	var c: Dictionary = Homeward.closed_cfg()["card"]
 	var was: String = TranslationServer.get_locale()
 	for loc: String in ["de", "fr", "es", "pt_BR", "zh_CN", "ja"]:
@@ -139,4 +142,4 @@ func test_to_be_continued_card_text_is_data_and_translated() -> void:
 		for k: String in ["title", "line", "hint"]:
 			assert_ne(TranslationServer.translate(str(c[k])), str(c[k]), "card %s has a %s translation" % [k, loc])
 	TranslationServer.set_locale(was)
-	assert_eq(ToBeContinued.seen_flag(), "tbc_seen_verdance")
+	assert_eq(ToBeContinued.seen_flag(), "end_seen_verdance", "[end] its own flag: a save that saw the old card still gets the ending once")

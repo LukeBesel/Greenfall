@@ -106,5 +106,12 @@ func test_every_step_has_a_target() -> void:
 	for i: int in g.chain.size():
 		var d2: Dictionary = (g.chain[i] as Dictionary).duplicate()
 		d2["_goal"] = i
-		assert_ne(str(o.step_target(d2).get("to", "")), "", "goal %s points somewhere" % d2["id"])
+		# [clarity] Owner, 8 Dec: the beam leads only to places. A goal with no place (a cat, a deer,
+		# a perfect bale, clean air, curiosities, Garden Mode) gets no beam and no outlined hex: it
+		# used to outline a dirty hex or stand on the bench, which pointed at the wrong thing.
+		var placeless: bool = str(d2.get("key", "")) in Objectives.NO_PLACE_STATS or str(d2.get("key", "")) == "seen_deer"
+		if placeless:
+			assert_eq(str(o.step_target(d2).get("to", "")), "", "goal %s has no place: no beam" % d2["id"])
+		else:
+			assert_ne(str(o.step_target(d2).get("to", "")), "", "goal %s points somewhere" % d2["id"])
 	o.free()

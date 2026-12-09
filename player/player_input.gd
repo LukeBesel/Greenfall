@@ -13,6 +13,12 @@ var _scoop_toggled: bool = false
 var _enabled_at: int = -1
 
 
+## A press something outside play already used (E got Lumi on or off the sled): the next physics
+## step reads no interact, hop, bale or drop press, as after a closing press.
+func swallow() -> void:
+	_enabled_at = Engine.get_physics_frames()
+
+
 func _fresh() -> bool:
 	# The closing press can still read as just_pressed on the next physics step, so skip both.
 	return enabled and (_enabled_at < 0 or Engine.get_physics_frames() - _enabled_at > 1)

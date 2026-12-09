@@ -19,6 +19,9 @@ extends Node3D
 ## pod_xform(k), release_pod(k), wake_points(), CYAN, ALARM, PEARL, TANGERINE.
 
 const CYAN := Color(0.3, 0.9, 1.0)
+## [g8film] The ark's own lines and engines are warm (docs/ART_DIRECTION.md: cyan is Lumi's alone,
+## engines burn warm). CYAN stays for callers; nothing on the ship uses it.
+const LAMP := Color(1.0, 0.86, 0.62)
 const ALARM := Color(1.0, 0.16, 0.1)
 const PEARL := Color(0.93, 0.93, 0.91)
 const TANGERINE := Color(1.0, 0.5, 0.16)
@@ -236,8 +239,8 @@ static func _paint(col: Color, rough: float = 0.45, metal: float = 0.3) -> Stand
 # --- Build -------------------------------------------------------------------------------
 
 func _ready() -> void:
-	_glow = Mats.lamp(CYAN, 2.4)
-	_engine = Mats.lamp(Color(0.6, 0.95, 1.0), 6.0)
+	_glow = Mats.lamp(LAMP, 1.6)
+	_engine = Mats.lamp(Color(1.0, 0.92, 0.8), 6.0)
 	_nav = Mats.lamp(Color(1.0, 0.36, 0.12), 4.0)
 	_build_hull()
 	_build_dome()
@@ -305,27 +308,33 @@ func _build_dome() -> void:
 	glass.name = "Glass"
 	glass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	# The garden.
-	_vault = Mats.lamp(Color(0.45, 0.95, 0.5), 0.5)
-	_vault.albedo_color = Color(0.16, 0.3, 0.14)
+	_vault = Mats.lamp(Color(0.4, 0.8, 0.45), 0.18)  # [g8film] was 0.5: the floor glowed green
+	_vault.albedo_color = Color(0.15, 0.13, 0.09)
 	_add(ProcMesh.cyl(DOME_R - 0.1, DOME_R - 0.1, 0.1, 40), _vault, Vector3(0, 0.12, 0), Vector3.ZERO, Vector3.ONE, holder)
 	var bark := _paint(Color(0.3, 0.22, 0.15), 0.9, 0.0)
-	var leaf := Mats.lamp(Color(0.35, 0.9, 0.4), 0.35)
-	leaf.albedo_color = Color(0.2, 0.55, 0.22)
-	leaf.roughness = 0.8
+	# [g8film] What is seen through the glass is what the vault set shows from inside: two
+	# crescent beds of low shrubs and ferns round a clear deck, a few saplings among them. (It was
+	# thirty ball-on-a-stick trees, glowing.)
+	var leaf := Mats.lamp(Color(0.3, 0.7, 0.34), 0.12)
+	leaf.albedo_color = Color(0.17, 0.42, 0.19)
+	leaf.roughness = 0.85
 	var crowns: Array[Transform3D] = []
 	var trunks: Array[Transform3D] = []
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7
-	for i: int in 30:
-		var a: float = rng.randf() * TAU
-		var r: float = sqrt(rng.randf()) * (DOME_R - 0.7)
-		if r < 0.9:
-			continue  # the clearing in the middle: the pedestal with the seedling tray
-		var h: float = rng.randf_range(0.5, 1.5) * (1.0 - 0.45 * r / DOME_R)
-		var p := Vector3(cos(a) * r, 0.15, sin(a) * r)
-		var cr: float = rng.randf_range(0.28, 0.55)
-		trunks.append(Transform3D(Basis().scaled(Vector3(1, h, 1)), p + Vector3(0, h * 0.5, 0)))
-		crowns.append(Transform3D(Basis().scaled(Vector3(cr, cr * rng.randf_range(0.8, 1.25), cr)), p + Vector3(0, h + cr * 0.6, 0)))
+	for i: int in 90:
+		var side: float = -1.0 if i % 2 == 0 else 1.0
+		var a: float = rng.randf_range(-1.1, 1.1)
+		var r: float = rng.randf_range(1.9, DOME_R - 0.55)
+		var p := Vector3(side * cos(a) * r, 0.15, sin(a) * r)
+		var sapling: bool = i % 11 == 0
+		var h: float = rng.randf_range(0.5, 0.9) if sapling else rng.randf_range(0.02, 0.12)
+		var cr: float = rng.randf_range(0.2, 0.3) if sapling else rng.randf_range(0.22, 0.48)
+		if sapling:
+			trunks.append(Transform3D(Basis().scaled(Vector3(1, h, 1)), p + Vector3(0, h * 0.5, 0)))
+		var squash: float = rng.randf_range(0.9, 1.3) if sapling else rng.randf_range(0.45, 0.75)
+		crowns.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(cr * rng.randf_range(0.8, 1.3), cr * squash, cr)), p + Vector3(0, h + cr * squash * 0.55, 0)))
+	_add(ProcMesh.cyl(1.7, 1.7, 0.03, 32), _paint(Color(0.3, 0.32, 0.35), 0.6, 0.3), Vector3(0, 0.19, 0), Vector3.ZERO, Vector3.ONE, holder)
 	for spec: Array in [[ProcMesh.cyl(0.035, 0.05, 1.0, 5), bark, trunks], [ProcMesh.sphere(1.0, 8, 5), leaf, crowns]]:
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
@@ -389,7 +398,7 @@ func _build_engines() -> void:
 	_plume.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 	_plume.cull_mode = BaseMaterial3D.CULL_DISABLED
 	_plume.albedo_texture = EscapePod._soft_tex()
-	_plume.albedo_color = Color(0.45, 0.85, 1.0, 0.1)
+	_plume.albedo_color = Color(1.0, 0.7, 0.42, 0.1)
 	_plume.disable_fog = true
 	var nozzles: Array = [[Vector3(0, 0, 21.4), 1.9]]
 	var pearl := Color(PEARL, 0.0)
@@ -610,13 +619,13 @@ func _process(delta: float) -> void:
 	var th: float = clampf(thrust, 0.0, 2.0)
 	var pw: float = clampf(power, 0.0, 1.0)
 	_ring.rotation.z += delta * ring_speed * 0.35
-	_glow.emission = CYAN.lerp(ALARM, a * (0.55 + 0.45 * pulse))
+	_glow.emission = LAMP.lerp(ALARM, a * (0.55 + 0.45 * pulse))
 	_glow.emission_energy_multiplier = (2.4 + a * pulse * 3.0 + 0.4 * sin(_t * ring_speed * 20.0)) * lerpf(0.35, 1.0, pw)
 	_engine.emission_energy_multiplier = maxf(0.0, 6.0 * th + (sin(_t * 23.0) * 0.3 if th > 0.02 else 0.0))
 	_plume.albedo_color.a = maxf(0.0, 0.35 * minf(th, 1.5) + (sin(_t * 31.0) * 0.02 if th > 0.02 else 0.0))
 	_engine_light.light_energy = 2.0 * th
 	var br: float = clampf(breach, 0.0, 1.0)
-	_vault.emission_energy_multiplier = (0.5 + sin(_t * 1.3) * 0.12) * (1.0 - 0.6 * br)
+	_vault.emission_energy_multiplier = (0.18 + sin(_t * 1.3) * 0.04) * (1.0 - 0.6 * br)
 	_vault_light.light_color = Color(0.55, 1.0, 0.7).lerp(ALARM, a * pulse)
 	_vault_light.light_energy = 1.6 * (1.0 - 0.55 * br * (0.6 + 0.4 * pulse))
 	_nav.emission_energy_multiplier = 6.0 if fmod(_t, 1.6) < 0.12 else 1.0
