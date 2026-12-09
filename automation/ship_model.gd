@@ -603,7 +603,8 @@ func _apply_squat() -> void:
 func _apply_heat() -> void:
 	var run: float = maxf(maxf(plume.power if plume else 0.0, lift), _charge * 0.6)
 	if _thruster:
-		_thruster.emission = Color(1.0, 0.32, 0.08).lerp(_glow_col, clampf(run * 1.6, 0.0, 1.0))
+		# Hot metal up to the flame's own colour (not the Locker glow: red into cyan passes through purple).
+		_thruster.emission = Color(1.0, 0.32, 0.08).lerp(RocketPlume.FLARE, clampf(run * 1.6, 0.0, 1.0))
 		_thruster.emission_energy_multiplier = run * 9.0 + heat * heat * 1.6
 	if _steel:
 		_steel.set_shader_parameter("glow", heat)

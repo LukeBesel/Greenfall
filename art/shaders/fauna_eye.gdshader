@@ -6,7 +6,7 @@ render_mode specular_schlick_ggx;
 
 uniform vec3 iris : source_color = vec3(0.65, 0.68, 0.18);
 uniform float pupil_w = 0.62;   // 1 = round, smaller = slit (a soft, wide cat pupil reads cute)
-uniform float pupil_r = 0.58;   // pupil size (cute = big)
+uniform float pupil_r = 0.5;
 uniform float eye_closed = 0.0;
 uniform vec3 coat_base : source_color = vec3(0.86, 0.52, 0.24);
 
@@ -32,5 +32,6 @@ void fragment() {
 	SPECULAR = mix(0.6, 0.2, closed);
 	CLEARCOAT = 0.5 * (1.0 - closed);
 	CLEARCOAT_ROUGHNESS = 0.05;
-	EMISSION = vec3(1.0) * glint * 1.6 * (1.0 - closed);
+	// [a6] no painted catchlights: the wet surface takes its highlight from the sun and sky
+	EMISSION = vec3(0.0) * glint;
 }

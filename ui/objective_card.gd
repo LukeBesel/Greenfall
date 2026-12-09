@@ -15,7 +15,9 @@ extends PanelContainer
 
 const W: float = 300.0
 const PIC: float = 56.0
-const ACCENT := Color(0.55, 0.9, 1.0)
+## [guide] Amber is "your next step" (docs/ART_DIRECTION.md section 4: the goal card's mark; cyan is
+## Lumi's only): the picture, the pips and the bar were cyan, and so was the card's border.
+const ACCENT := Color("#ffb342")
 const WHY := Color(0.78, 0.8, 0.79)
 const HINT := Color(1.0, 0.82, 0.45)  # [v3clear] a situation hint (amber)
 const WHY_S: float = 8.0
@@ -60,7 +62,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	custom_minimum_size = Vector2(W, 0)
 	size_flags_horizontal = Control.SIZE_SHRINK_END
-	var sb := UITheme.box(Color(0.025, 0.035, 0.045, 0.72), Color(0.55, 0.9, 1.0, 0.24), 1, 12, 0)
+	var sb := UITheme.box(Color(0.025, 0.035, 0.045, 0.72), UITheme.RUST, 1, 12, 0)  # [guide] a hairline border, no colour
 	sb.content_margin_left = 12
 	sb.content_margin_right = 12
 	sb.content_margin_top = 10
@@ -134,6 +136,7 @@ func bind(o: Objectives) -> void:
 	objectives = o
 	o.changed.connect(func(_i: int) -> void: refresh(true))
 	o.completed.connect(_on_completed)
+	o.nudged.connect(unfold_why)  # [clarity]
 	refresh(false)
 
 
@@ -165,6 +168,18 @@ func refresh(animate: bool) -> void:
 	if animate:
 		modulate.a = 0.0
 	create_tween().set_ignore_time_scale(true).tween_property(self, "modulate:a", 1.0, 0.45)
+
+
+## [clarity] The calm nudge: the why line comes back for another WHY_S (it folded away for good).
+func unfold_why() -> void:
+	_step_t = 0.0
+
+
+## [clarity] A step that starts while a menu is open (the Baler is bought AT the bench) used up its
+## why line's WHY_S behind the menu: the player came back to a bare title. The clock waits.
+func _menu_open() -> bool:
+	var w: Node = objectives.world if objectives else null
+	return w != null and w.has_method("any_modal_open") and bool(w.call("any_modal_open"))
 
 
 ## The goals key unfolds the card (the why and the full title).
@@ -232,6 +247,8 @@ func _set_texts(def: Dictionary) -> void:
 	var big: bool = expanded()
 	set_title(title_of(def, big))
 	_pic.set_kind(picture_of(def))
+	if t[1] != _why.text and _why.text != "" and _step_t >= WHY_S:
+		_step_t = 0.0  # [clarity] the why changed under a folded card (a far base's next step, plans that arrived): show it
 	_why.text = t[1]
 	_why.visible = _why.text != "" and (big or _step_t < WHY_S)
 	# The price of the step, when it is short: chips (the sentence it used to say is dropped).
@@ -379,7 +396,8 @@ func _process(delta: float) -> void:
 	var def: Dictionary = objectives.current()
 	if def.is_empty():
 		return
-	_step_t += delta
+	if not _menu_open():
+		_step_t += delta
 	var raw: String = objectives.situation
 	if objectives.situation_price:  # [v9d] a price is shown as cost chips, never as a sentence
 		raw = ""

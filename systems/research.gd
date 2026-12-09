@@ -56,6 +56,41 @@ static func ids() -> Array[String]:
 	return _order
 
 
+## A node the player never sees in this release: it only serves a closed planet (data/homeward.json
+## closed.hide_research), or it (or something it builds on) needs a tech from a closed planet.
+## Not listed, not counted, not startable; one an old save has finished keeps its effect.
+static func hidden(id: String) -> bool:
+	if OnePlanet.hidden("hide_research", id):
+		return true
+	if has(id):
+		return false
+	var rt: String = str(def(id).get("requires_tech", ""))
+	if rt != "" and not Homeward.has_tech(rt) and Homeward.tech_closed(rt):
+		return true
+	for r: Variant in def(id).get("requires", []):
+		if str(r) != id and exists(str(r)) and hidden(str(r)):
+			return true
+	return false
+
+
+## The tree as the player sees it: ids() without the hidden nodes.
+static func shown_ids() -> Array[String]:
+	var out: Array[String] = []
+	for id: String in ids():
+		if not hidden(id):
+			out.append(id)
+	return out
+
+
+## Finished projects among the listed ones.
+static func shown_done() -> int:
+	var n: int = 0
+	for id: String in shown_ids():
+		if has(id):
+			n += 1
+	return n
+
+
 static func def(id: String) -> Dictionary:
 	_ensure()
 	return _defs.get(id, {})
@@ -78,6 +113,8 @@ static func max_queue() -> int:
 
 static func reward(kind: String) -> float:
 	_ensure()
+	if AutoGrow.on() and _cfg.has("auto_data_rewards"):  # [v13goals] blooms and restored hexes come by themselves now
+		return float(_cfg.get("auto_data_rewards", {}).get(kind, 0.0))
 	return float(_cfg.get("data_rewards", {}).get(kind, 0.0))
 
 
@@ -187,6 +224,8 @@ static func reason(id: String) -> String:
 		return TranslationServer.translate("Unknown research")
 	if is_story(id) and not has(id):  # [v4bots]
 		return TranslationServer.translate(str(def(id).get("hint", "Comes later")))
+	if hidden(id) and not has(id):  # [one planet]
+		return TranslationServer.translate("Comes later")
 	var rt: String = str(def(id).get("requires_tech", ""))  # [pace2] tools from later planets
 	if rt != "" and not Homeward.has_tech(rt) and not has(id):
 		return Homeward.tech_hint(rt)
@@ -413,7 +452,7 @@ static func _num(v: float) -> String:
 
 # l10n:begin
 const STAT_NAMES: Dictionary = {
-	"scoop_reach": "scoop reach", "scoop_width": "scoop width", "capacity": "compartment size",
+	"scoop_reach": "scoop reach", "scoop_width": "scoop width", "capacity": "chest size",
 	"cube_value_mult": "bale value", "magnet_radius": "magnet radius", "scoop_rate": "scoop speed",
 	"data_gain": "field-note cubes", "research_speed": "research speed", "lake_clarity": "lake clarity",
 	"speed": "speed", "work_rate": "work rate", "tank": "tank", "range": "range",

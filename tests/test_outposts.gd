@@ -99,7 +99,7 @@ func test_repair_needs_a_clean_hex_and_materials() -> void:
 	assert_eq(op.items.size(), op.spots.size())
 	assert_eq(op.level_of(0), 0)
 	assert_null(op.items[0].scale_depot, "a ruin has no scale")
-	assert_string_starts_with(op.repair_block(0), "Clear the junk")
+	assert_string_starts_with(op.repair_block(0), "Clear the trash")
 	assert_string_contains(op.prompt(0), "clear its hex")
 	_clean_hex(w, 0)
 	assert_eq(op.repair_block(0), "Not enough cubes or parts.")

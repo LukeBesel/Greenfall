@@ -351,3 +351,51 @@ Direction: the flat world's vibe is better, so build it into the round world: bu
    - Also fixed on the way: dust and sparkle bursts rose along the world's Y instead of the local up (sideways or into the ground away from the start); `--city-walk` passed an empty town on a busy machine (it ran while the world was still loading), it now waits for the world.
    - How checked: `tests/test_jump.gd` (20 tests: height, tap, any place on the globe, early press, edge grace, no hop while baling or in a film, onto a crate, not onto the workbench, not onto a 0.90 m top or over a thin 0.90 m rail, heaps, bales, a leap from a height, the keys, the camera, the bursts); `--walk-jump` plays it with real key events and a controller's A at home during the checklist and on the far side of the planet (tools/walk_jump.gd, in tools/check_exit.sh); a rendered burst of every frame of three hops from the play camera (held, tapped, running), looked at again after merging the sound pass: the town and the horizon stay still, Lumi lifts off his shadow over a soft cyan thruster glow, squashes as he lands and settles; the tap rises 0.21 m, the held hop 0.58 m; `python3 tools/check_audio.py` on the two new sounds; `--city-walk` and `--target-reach` now list what a hop gets onto and fail on a spot he could hop into and not out of, except small pockets on the ground that the rescue lift covers (planet/sites/jump_reach.gd). Not judged here: the feel on a real MacBook keyboard and a real controller, and the sounds by ear. See docs/ADJUSTING.md "Lumi's hop".
 
+## 2026-11-26 (goals, planting, travel)
+
+117. "we need to make sure that all goals and story walk you through simply without overdoing it. Maybe we forget about the whole planting thing and only clean up planet and as that happens the planets slowly auto grow plants and all that simplify goal type thing. Make sure fast travels and bases are all making sense and working." In progress (v13goals; it can be turned back: data/plants.json `player_planting` brings the planting rules back, and the Seeds currency and the cut steps come back with a revert of the branch's commits).
+    - **Planting is gone from play.** The player only cleans. Clean ground greens by itself (plants/auto_grow.gd): grass first, then flowers and bushes come up without seeds and never get thirsty, then the animals, and faster the more of the neighbourhood is clean (a hex with all six neighbours clean greens three times as fast as a lone one); a rain shower doubles it while it lasts. The hex levels follow by themselves: Clean, Grassy, Blooming, Lush, Thriving (data/hex_levels.json `auto_levels`). They are quiet (a small moment only near Lumi, no toast per hex) and pay no cubes past Clean, since every hex gets there by itself; Lush and Thriving still pay the small garden stipend (capped lower). Gone: the Seeds currency (a save's seeds become 25 cubes each), the seed tin, the greenhouse and its beds, the seed finds in junk, the compost press, the seed and watering-can tools (the hotbar shows the scoop alone; keys 2 and 3 do nothing), the soil mounds, drops and can rings, the Seedling and the Drip (a save's become Scoopies; a Multibot cleans or hauls), every goal, achievement, Request, event goal and Codex hint that asked to plant, water, bloom or reach a hex level, and seeds in every reward and cost (Glim's tracks, the Museum, a Locker colour, Garden Row's and Tank Hill's gifts). The Plants and Water research branches were turned into automatic ones (Nature: nettles, mint, hedges and pines grow by themselves, the bees make clean ground green faster; Water: the lakes and the Skimmer), so the tree keeps its size. The tray of seedlings stays the story's heart: it rides in the pod until the Homecoming, and its one beat in play is WREN's line as the first robot starts: "Look at your clean hex, Lumi. Grass, coming back all by itself. The old seeds were only sleeping." Garden Row is now visited for the Cradle's seed vault, which the storm broke. Old saves: tools/check_old_planting_save.sh (in check_exit) and tests/test_planting_gone.gd.
+    - **One goal line.** The chain a new player gets on Verdance, crash to leaving, before and after (the card's title; what completes it; where the beam points):
+
+      | # | Before | After | Done when | Beam |
+      |---|---|---|---|---|
+      | 1 | Fill the trash bin 3 times | same | 3 chests in the bin | the bin |
+      | 2 | Buy a bigger chest | same | Chest Size 1 | the bench row |
+      | 3 | Buy Scoop Size | **cut** (the second upgrade card in a row; the bench still sells it) | | |
+      | 4 | Save up for the Baler | same | Baler bought | the bench row |
+      | 5 | Sell 3 bales | same | 3 bales on the scale | the scale |
+      | 6 | Build the signal tower | same | tower built | the bench row |
+      | 7 | Repair Glim | same | Glim repaired | the bench row |
+      | 8 | Clean the glowing hex | same ("Clean ground turns green by itself.") | 1 hex | the outlined hex |
+      | 9 | Build the Bot Bay | same | bench tier 2 | the bench row |
+      | 10 | Build your first robot | same | 1 robot | the Bot Bay |
+      | 11 | Clean 2 hexes | **cut** (the same action as the next card) | | |
+      | 12 | Clean 3 hexes | same; WREN: the clean hex greens by itself | 3 hexes | the nearest dirty hex |
+      | 13 | Plant the first seed (the signal, the greenhouse, the tin, the beds, water it) | **cut** | | |
+      | 14 | Build a second robot | same | 2 robots | the Bot Bay |
+      | 15 | Build a Haul Bug | same | a Haul Bug | the Bot Bay |
+      | 16 | Clean 10 hexes | same | 10 hexes | the nearest dirty hex |
+      | 17 | Look at the map | **cut** (a step that only explained a key; the map is open from the start) | | |
+      | 18 | Rebuild the base to level 2 | same | base level 2 | the bench row |
+      | 19 | Build the shuttle | same; WREN: the storm broke the Cradle's seed vault, Garden Row kept a store | shuttle built | the pad's build spot |
+      | 20-23 | Fly to the next base, Wake base 2; Fly, Wake base 3 | same | hubs seen / woken | the rocket, then the landmark |
+      | 24 | Boost the signal tower | same | tower level 2 | the bench row |
+      | 25 | Finish a research project | same | 1 project | the Research tab |
+      | 26 | Clean 20 hexes | same | 20 hexes | the nearest dirty hex |
+      | 27 | Upgrade the rocket to Mk II | same | rocket tier 2 | the bench row |
+      | 28 | Rebuild the base to level 3 | same | base level 3 | the bench row |
+      | 29-30 | Fly, Wake base 4 | same | | |
+      | 31 | Get a hex to Planted | **cut** (it greens by itself) | | |
+      | 32 | Build a Seedling planter | **cut** | | |
+      | 33 | Upgrade the base to level 4 | same | | |
+      | 34-35 | Fly, Wake base 5 | same | | |
+      | 36 | Plant 25 seeds | **cut** | | |
+      | 37 | Upgrade the rocket to Mk III | same | | |
+      | 38 | Build a Drip watering robot | **cut** | | |
+      | 39 | Upgrade the base to level 5 | same | | |
+      | 40-41 | Fly, Wake base 6 | same | | |
+      | 42 | Build the Mk V Orbital drive | same | | |
+      | 43 | Fly to another planet | same (hidden in this release: the other planets are closed, data/homeward.json) | | |
+
+      43 cards before, 34 after. WREN's briefing at the tower is two lines, not three (the tower was a burst: the brief and the next card's line), and the seed's burst (signal, tin, scene, water hint, sprout) is gone with the seed.
+    - **Fast travel and bases:** see the v13goals hand-off in docs/ROADMAP.md (what a base is for, why you fly, what you do there, how you get back, what the rocket screen says; what was fixed in text and what is left for the base helpers).

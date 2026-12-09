@@ -355,7 +355,7 @@ func _physics_process(delta: float) -> void:
 		global_position = Vector3(0.0, 0.6, 3.0)
 		velocity = Vector3.ZERO
 		GameState.inc_stat("fell_through")
-		EventBus.toast.emit(tr("Lumi rattles back up into the yard. That was odd."), "info")
+		EventBus.toast.emit(tr("Lumi is back in the yard."), "info")
 	_handle_cubing(delta)
 	_handle_tools(delta)
 	if tool == Tool.SCOOP:
@@ -557,6 +557,8 @@ func at_water_refill() -> bool:
 
 
 func set_tool(t: int) -> void:
+	if t != Tool.SCOOP and AutoGrow.on():
+		return  # [v13goals] the scoop is Lumi's only tool: clean ground greens by itself
 	if t != Tool.SCOOP and (world == null or world.get("garden") == null or not world.garden.unlocked()):
 		EventBus.toast.emit(tr("Get the seed tin first: follow the beam to the greenhouse.") if GameState.flags.get("seed_signal", false)
 			else tr("No seeds yet. Keep cleaning."), "info")  # [v8seed]
@@ -756,7 +758,6 @@ func _piece_arrived(type_id: String, vol: float, color: Color) -> void:
 	_combo_timer = 0.7
 	Audio.play_ladder("clink", _scoop_combo - 1, -7.0, "scoop")  # [first] gentle combo ladder
 	# [scoop] The body's squash as it lands is the model's (scoop_take's gulp, sized by the piece).
-	Vfx.burst("bits", to_global(model.chest_point), color, 0.4)
 	var cap: float = capacity()
 	EventBus.junk_scooped.emit(type_id, global_position)
 	EventBus.compartment_changed.emit(compartment.fill, cap)
@@ -804,7 +805,7 @@ func _handle_cubing(delta: float) -> void:
 				Audio.play("buzz", 1.2, -10.0)
 				if Time.get_ticks_msec() - _empty_bale_ms > 2500:  # [v9d] the bale key on an empty chest said nothing
 					_empty_bale_ms = Time.get_ticks_msec()
-					EventBus.toast.emit(tr("Your chest is empty. Scoop some trash first."), "info")
+					EventBus.toast.emit(tr("Your chest is empty. Pick up some trash first."), "info")
 			return
 		start_cube()
 
@@ -907,7 +908,7 @@ func _maybe_salvage_part(type_id: String) -> void:
 	var t: int = randi() % Economy.parts.get("types", [1]).size()
 	RobotParts.salvage(t, r)  # [ui2] salvaged robot parts pay Parts
 	var rd: Dictionary = Economy.rarity(r)
-	EventBus.toast.emit(tr("Salvaged: %s") % L10nFmt.part_label(tr(str(rd.get("name", ""))), tr(str(Economy.part_type(t).get("name", "part")))) + "  " + RobotParts.gain_text(r), "reward")  # [v4calm] cut  [i18n2] [ui2]
+	EventBus.toast.emit(tr("Found: %s") % L10nFmt.part_label(tr(str(rd.get("name", ""))), tr(str(Economy.part_type(t).get("name", "part")))) + "  " + RobotParts.gain_text(r), "reward")  # [v4calm] cut  [i18n2] [ui2]
 	Audio.play("ding", 1.3, -10.0)
 
 
@@ -938,7 +939,7 @@ func _on_part_found(idx: int) -> void:
 	if r >= 3:
 		Audio.play("fanfare", 1.0, -8.0)
 	Vfx.float_text(pos + pu * 1.4, L10nFmt.part_label(tr(str(rar.get("name", ""))), tr(str(pt.get("name", "Part")))), col, 0.55, 0.8)  # [i18n2]
-	EventBus.toast.emit(tr("Recovered: %s") % L10nFmt.part_label(tr(str(rar.get("name", ""))), tr(str(pt.get("name", "part")))) + "  " + RobotParts.gain_text(r), "reward")  # [v4calm] cut  [i18n2] [qafix] QA #20: name the Parts it paid
+	EventBus.toast.emit(tr("Found: %s") % L10nFmt.part_label(tr(str(rar.get("name", ""))), tr(str(pt.get("name", "part")))) + "  " + RobotParts.gain_text(r), "reward")  # [v4calm] cut  [i18n2] [qafix] QA #20: name the Parts it paid
 
 
 func nearest_loose_cube() -> JunkCube:

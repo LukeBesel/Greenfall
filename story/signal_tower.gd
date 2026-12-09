@@ -132,7 +132,7 @@ func raise() -> void:
 	Audio.play("chime", 0.9, -4.0)
 	Audio.play("servo", 0.8, -8.0)
 	Vfx.burst("sparkle", global_position + global_basis.y.normalized() * (2.0 + tier() * 1.1), GLOW)  # [orbB] local up
-	EventBus.toast.emit(tr("Relay signal %d%%. WREN can reach you.") % signal_pct() if tier() == 1 else tr("Relay signal %d%%. WREN comes through clearer.") % signal_pct(), "reward")  # [v4calm] cut: WREN's own line says it
+	EventBus.toast.emit(tr("Signal %d%%. WREN can reach you.") % signal_pct() if tier() == 1 else tr("Signal %d%%. WREN is clearer now.") % signal_pct(), "reward")  # [v4calm] cut: WREN's own line says it
 	var w: Variant = world.get("wren") if world else null
 	if w is Wren:
 		(w as Wren).on_signal_raised(tier())
@@ -150,7 +150,7 @@ func _build() -> void:
 	add_child(_model)
 	var t: int = tier()
 	var d: Dictionary = YardArt.signal_tower(t)
-	var mi: MeshInstance3D = (d["kit"] as YardArt.Kit).mi(0.15 if t > 0 else 0.7, "Mast")
+	var mi: MeshInstance3D = (d["kit"] as YardArt.Kit).mi(0.12 if t > 0 else 0.7, "Mast")  # [art-bases] 0.12: a mast Lumi built is clean (YardArt.state_for); at 0.15 its dishes drew as rusty balls
 	_model.add_child(mi)
 	YardArt.set_powered(mi, t > 0)
 	_lamp_mat = Mats.lamp(Color(1.0, 0.25, 0.2) if t == 0 else GLOW, 2.5)

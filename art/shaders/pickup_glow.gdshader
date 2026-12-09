@@ -23,10 +23,8 @@ void vertex() {
 void fragment() {
 	float ndv = clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0);
 	float fres = pow(1.0 - ndv, 2.2);
-	float scan = smoothstep(0.82, 1.0, sin(wpos.y * 70.0 - TIME * 22.0 + seed) * 0.5 + 0.5);
-	float crackle = step(0.93, hash(floor(wpos * 38.0) + floor(TIME * 24.0 + seed)));
-	vec3 c = glow_color.rgb * (fres * 1.4 + scan * 0.4 + crackle * 0.6 + 0.04) * amount;
-	c += mix(glow_color.rgb, vec3(1.0), 0.65) * heat * (0.55 + fres * 0.9);
+	// [fx] Only the work light catching the piece's edges (no scan band, no crackle, no white heat).
+	vec3 c = glow_color.rgb * fres * 0.5 * amount + glow_color.rgb * heat * 0.0;
 	ALBEDO = c;
 	ALPHA = 1.0;
 }

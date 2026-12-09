@@ -183,3 +183,11 @@ func test_the_band_ding_is_muted_and_the_ding_is_soft_and_varied() -> void:
 	assert_lte(SoundCfg.sound_db("ding"), -4.0)
 	assert_gte(SoundCfg.pitch_spread("ding"), 0.05)
 	assert_gte(float(SoundCfg.soften("ding")[0]), 30.0, "softer when it comes again within half a minute")
+
+
+func test_title_focus_sound_follows_the_interface_slider() -> void:
+	assert_true(Audio.has_sound("focus"))
+	assert_eq(SoundCfg.bus_of("focus"), "UI", "moving over a title button is an Interface sound")
+	for f: String in ["main_menu", "profile_picker", "world_picker"]:
+		var code: String = FileAccess.get_file_as_string("res://ui/%s.gd" % f)
+		assert_true(code.contains("Audio.play(\"focus\""), "%s plays it on focus" % f)
