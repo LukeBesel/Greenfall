@@ -9,6 +9,7 @@ PatchModel.ACC_FIT seats them (head pieces, shoulder pads, toolbox, chest icon) 
 The pose (ARM_REST, ARM_SCALE, CLAW_SCALE) and the view list (TURN_VIEWS) are read from
 player/patch_model.gd and scenes/hero_preview.gd, so it shows what the preview scene would."""
 import json
+import os
 import math
 import re
 import struct
@@ -100,7 +101,7 @@ def acc_fit(src, part):
 
 def posed(parts, variant="aurora", pose=""):
 	"""[(world matrix, part name)] for the idle pose, as PatchModel._build / _process place them."""
-	src = open("player/patch_model.gd").read()
+	src = open(os.environ.get("PATCH_MODEL", "player/patch_model.gd")).read()  # [a1] PATCH_MODEL: try a pose before saving it
 	rest = gd_const(src, "ARM_REST")
 	arm_s = gd_const(src, "ARM_SCALE")
 	claw_s = gd_const(src, "CLAW_SCALE")

@@ -37,6 +37,8 @@ var _was_in_band: bool = false
 var _prev_vel := Vector3.ZERO
 var _moving: bool = false
 var _idle_time: float = 0.0
+## [idle] Settle, attention, fidgets, drowse and waking while he stands still (player/lumi_idle.gd).
+var idle_life := LumiIdle.new()
 ## [v9intro] A cinematic is acting with Lumi (story/intro.gd): no idle fidgets, no dozing off, and
 ## the model's eyes and gaze are left to the film (they were overridden every frame).
 var cine_hold: bool = false
@@ -59,6 +61,8 @@ var sphere: SphereSurface
 var sphere_motor: SphereMotor
 var sphere_cam: Node3D  # SphereCam (anything with a `frame: Basis`)
 var _shape: CollisionShape3D
+## [g9] The share of his walking speed he keeps with the scoop running (data/patch.json "move").
+var scoop_walk: float = 0.55
 var _hop_fx: Dictionary = {}  # [v11jump] data/patch.json "jump" (puff, dust and sound levels)
 var water: float = 0.0
 var _plant_t: float = 0.0
@@ -121,8 +125,26 @@ func enable_sphere(surface: SphereSurface, cam_node: Node3D) -> void:
 	var mv: Dictionary = Economy.read_json("res://data/patch.json").get("move", {})  # [v6feel] tunables
 	sphere_motor.max_step = float(mv.get("max_step", sphere_motor.max_step))
 	sphere_motor.round_keep = float(mv.get("round_keep", sphere_motor.round_keep))
+	apply_move_cfg(mv)
 	apply_jump_cfg(Economy.read_json("res://data/patch.json").get("jump", {}))
 	_fit_shape()
+
+
+## [g9] How Lumi starts, stops and turns (data/patch.json "move"; tools/feel_probe.gd --feel=numbers
+## prints what they come to).
+func apply_move_cfg(mv: Dictionary) -> void:
+	var m: SphereMotor = sphere_motor
+	if m == null:
+		return
+	m.accel = float(mv.get("accel", m.accel))
+	m.decel = float(mv.get("decel", m.decel))
+	m.ease_rate = float(mv.get("ease_rate", m.ease_rate))
+	m.ease_floor = float(mv.get("ease_floor", m.ease_floor))
+	m.turn_rate = float(mv.get("turn_rate", m.turn_rate))
+	m.turn_max = float(mv.get("turn_max", m.turn_max))
+	m.boost_mult = float(mv.get("boost_mult", m.boost_mult))
+	m.boost_ramp = float(mv.get("boost_ramp", m.boost_ramp))
+	scoop_walk = float(mv.get("scoop_walk", scoop_walk))
 
 
 ## [v11jump] The hop's numbers (data/patch.json "jump") on the motor: height_m and rise_s give the
@@ -416,7 +438,7 @@ func _move(delta: float) -> void:
 				wish = f.x * mv.x + f.z * mv.z
 		else:
 			wish = input.get_world_move(cam_yaw_provider.call())
-	var speed: float = stat("move_speed") * (0.55 if input.scoop_held() and wish.length() > 0.1 else 1.0)
+	var speed: float = stat("move_speed") * (scoop_walk if input.scoop_held() and wish.length() > 0.1 else 1.0)
 	# Wading: Patch can't swim yet. Shallow lake water slows him and splashes.
 	var here: int = world.field.hex_at_exact(global_position) if world and world.field else -1  # [v9a] as _water_at
 	var hover: bool = can_hover_water()
@@ -713,6 +735,9 @@ func _take_piece(pid: int) -> void:
 	if big:
 		rumble(0.25, 0.2, 0.12)  # [v6feel] a heavy piece leaves the ground
 	var dur: float = 0.52 if big else 0.4
+	# [scoop] One grab per take, timed to the flight: the claw shuts as the piece reaches it, pulls it
+	# in and the body takes its weight as it drops into the hopper (a heavy bite dips deeper).
+	model.scoop_take(clampf(vol / BIG_PIECE_VOL, 0.0, 1.0), dur)
 	pickup_fx.launch(mesh, start_xf, dur, big, color)
 	# Arrival is timer-driven so a cut-short animation can never leave volume stuck as pending.
 	get_tree().create_timer(dur, false).timeout.connect(func() -> void:
@@ -728,7 +753,7 @@ func _piece_arrived(type_id: String, vol: float, color: Color) -> void:
 	_scoop_combo = mini(_scoop_combo + 1, 10)
 	_combo_timer = 0.7
 	Audio.play_ladder("clink", _scoop_combo - 1, -7.0, "scoop")  # [first] gentle combo ladder
-	model.squash(0.08)
+	# [scoop] The body's squash as it lands is the model's (scoop_take's gulp, sized by the piece).
 	Vfx.burst("bits", to_global(model.chest_point), color, 0.4)
 	var cap: float = capacity()
 	EventBus.junk_scooped.emit(type_id, global_position)
@@ -1194,15 +1219,13 @@ func _update_hints(delta: float) -> void:
 		prompt = ""  # auto-compactor the prompt said "Repair outpost" while E did nothing (travel walk).
 	model.look_toward(look)
 	_update_aim()
-	# Idle: after a while Patch shakes off rust flakes; much later he dozes off.
+	# Idle: he settles, looks about, now and then fidgets; much later he dozes off (player/lumi_idle.gd).
 	if model.holding:  # [v10ui] the map in his hands: the player is turning it, not away (a snore's "z" floated over the globe)
 		_idle_time = 0.0
+	_idle_time = idle_life.tick_patch(self, delta, _idle_time)  # [idle] the clock stops while he is busy
 	model.sleeping = _idle_time > 45.0
-	if _idle_time > 8.0 and fmod(_idle_time, 9.0) < delta:
-		model.shudder(0.25)
-		Vfx.burst("bits", global_position + up() * 1.0, Color(0.75, 0.4, 0.2), 0.6)
-		if _idle_time < 20.0:  # [v4calm] item 50: one soft beep per idle stretch, not every 9 s
-			Audio.play("beep", 0.9, -20.0)
+	if idle_life.started != "" and idle_life.fidget_count == 1 and _idle_time < 20.0:  # [v4calm] item 50: one soft beep per idle stretch
+		Audio.play("beep", 0.9, -20.0)
 	if model.sleeping and fmod(_idle_time, 3.0) < delta:
 		Vfx.float_text(global_position + up() * 1.8 + global_basis.x * 0.3, "z", Color(0.9, 0.9, 1.0), 0.7, 0.8)  # [v4calm] silent snore
 	# Hex under the scoop for the HUD readout.

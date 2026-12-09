@@ -37,6 +37,21 @@ State on 8 Dec, 02:30 UTC:
 
 Track A4 (light, sky, water, regrowth; branch `art/light`): state, numbers and open items in `docs/art/LIGHT.md`.
 
+### Track G9 feel (branch `game/feel`), stage 1, 8 Dec
+Measured, then tuned; table and knobs in docs/ADJUSTING.md "How he starts, stops and turns, and what the camera does".
+- Done: a little mass in Lumi's start, stop and turn (`data/patch.json` `move`); the camera no longer pops (9 -> 0 in the start
+  town audit, 7 -> 0 at Garden Row) or swings (308 -> 0, 174 -> 0); the boost's camera work reaches Lumi for the first time
+  (restrained); trackpad zoom in play; eased stick look. New probe modes: `--feel=numbers|sweep|camtown|townmap|camshot`.
+  `tests/test_g9_feel.gd`.
+- Found, not changed: the start town's streets are 8-13 m wide with no roofs over walkable ground and no slopes over 8 degrees
+  inside the town, so "narrow streets" and "under roofs" do not occur there; the three "stuck" pushes of `--feel=walk` in the
+  start town are wedges between two props under a body's width apart (84.7,-12.2 and 14.9,-48.3) and a 2.7 m rail met
+  broadside: geometry, not a slide fault. With the starter chest (12) and no Baler the scoop fills in 10 takes (3.3 s).
+- Open (next on this track): street props and the arm (camera inside one 0.2-0.4% of the time, Lumi behind one 1.3-1.5%);
+  aiming the scoop with the camera while standing; the awning over the camera in shop streets (no collider: it crosses the
+  top of the view); a pad walk for the camera with a real controller is G4's.
+- Not evidence about: a real Mac, Metal, 60 fps, a real trackpad or controller in the hand. Nobody has felt any of this.
+
 ## Hand-off, 26 Nov 2026 (the owner's usage ran out; all helpers stopped)
 
 Main line `claude/kind-wright-rhxixd` (PR #1) at a15039c, CI green, published as the rolling `latest` release on 26 Nov

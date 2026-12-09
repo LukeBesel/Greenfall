@@ -227,6 +227,110 @@ reward gaps and card waits; targets and the last measured run are in `docs/BALAN
 ## How Lumi moves (v6feel)
 `data/patch.json` `move` controls how Lumi meets things on a round planet: `max_step` (0.45 m) is the tallest kerb, step or low planter he hovers over instead of stopping, and `round_keep` (0.6) is how much of his speed he keeps while rounding a post, bin or heap he clipped nearly head-on (0 = a plain slide, which nearly stops him). Check a change with `--feel=walk` (tools/feel_probe.gd).
 
+### How he starts, stops and turns, and what the camera does (G9 feel, 8 Dec)
+The same `move` block now holds his handling. Nobody can feel it in the cloud box: it is tuned by numbers
+(`godot --headless --fixed-fps 60 --path . -- --fresh --orbit --no-intro --feel=numbers --feel-quit`, `[num]` lines) and by
+looking at rendered bursts. The target is the owner's "calm, weighty, precise clean-up job".
+
+| What | Before | Now | The knob |
+|---|---|---|---|
+| Start: 90% of the walk (4.6 m/s) | 0.27 s, a straight ramp that ends like a switch | 0.32 s, brisk off the mark, eased at the top | `accel` 15, `ease_rate` 11 |
+| Stop after letting go | 0.46 m, 0.21 s, dead stop | 0.58 m, most speed gone in 0.12 s, settles by 0.43 s | `decel` 20, `ease_rate`, `ease_floor` 1.5 |
+| Turn back at full speed | stops after 0.63 m | 0.67 m | |
+| A 90 degree corner at full speed | runs on 0.92 m | 1.01 m | |
+| About-face from rest: body turned after 0.1 s | 99 degrees (a snap) | 45 degrees; faces the new way in 0.40 s (was 0.30) | `turn_rate` 10, `turn_max` 9 rad/s |
+| A 0.1 s tap of a key | 0.16 m | 0.22 m | |
+| Hop | 0.58 m, 0.41 s | the same (`jump` block) | |
+| Boost | 18.4 m/s (x4), stops over 7.6 m | the same speed, stops over 8.5 m | `boost_mult`, `boost_ramp` |
+| Scoop walk | 55% of the walk | the same | `scoop_walk` |
+
+`ease_rate` 0 gives the old plain ramps back. Raise `ease_rate` for a crisper stop, lower it for more glide (under about 7 he
+starts to feel like he is on ice: the stop passes 0.8 m).
+
+The follow camera (planet/sphere/sphere_cam.gd; constants at the top of the file), audited with
+`--feel=camtown --feel-hubs=N` (random walks through a town with the view kept behind him, then a look all the way round at
+each leg's end; `[cam]` lines):
+
+| In 500 s of camera | Start town before | now | Garden Row before | now |
+|---|---|---|---|---|
+| Arm cut by 0.45 m or more in one frame ("pop") | 9 (up to 1.7 m) | 0 | 7 | 0 |
+| The view pitching faster than 1.5 rad/s ("swing") | 308 (up to 5.7 rad/s) | 0 | 174 | 0 |
+| Lumi not drawn (camera in his head) | 0.0% | 0.4% | 0.0% | 0.0% |
+| Camera inside a street prop | 0.2% | 0.2% | 0.4% | 0.4% |
+| Lumi behind a street prop | 1.3% | 1.3% | 1.5% | 1.5% |
+
+- `FAN`, `FAN_SLACK`, `FAN_SLACK_WIDE`, `FAN_LEAD_S`: the whiskers either side of the arm. More slack = a longer arm beside
+  walls and later, harder pull-ins; more lead = the arm comes in earlier while the player looks round.
+- `TILT_IN_RATE` / `TILT_OUT_RATE`: how fast the view may pitch down over him when a wall behind cuts the arm. Slower is calmer,
+  but he is hidden (camera in his head) a little longer: that is the 0.4% above.
+- `BOOST_BACK` / `BOOST_LENS`: the boost's pull-back and wider lens. They never ran in the game before 8 Dec (the camera looked
+  for the wrong property), so the old 45% and 12 degrees were never seen; now 22% and 5 degrees.
+- A MacBook trackpad: two fingers up and down and a pinch zoom (`PAN_ZOOM`). The stick's look eases in and a small push turns slowly.
+- Not changed: the arm (6.2 m), the pitch (18 degrees down), the lens (62 degrees). Props (layer PROP) still do not stop the
+  arm, on purpose (posts would yank it): that is where the two "prop" rows come from. (Since 8 Dec they do, softly: below.)
+
+#### Weight, the lazy follow and street props (`[lumicam]`, 8 Dec)
+Three more things the follow camera does (planet/sphere/sphere_cam.gd, `LEAD_*`, `FOLLOW_*`, `PROP_*` at the top), measured
+with `--feel=numbers` (the `framing` and `follow` lines, new) and `--feel=camtown --feel-hubs=0` / `=9`:
+
+- **It looks a little ahead of him.** The point the view looks at runs ahead by `LEAD_S` (0.36) seconds of his travel, at most
+  `LEAD_AHEAD` 1.5 m ahead, `LEAD_SIDE` 0.9 m to a side, `LEAD_BACK` 0.5 m toward the camera, on a critically damped spring
+  (`LEAD_SMOOTH_IN` 0.8 s as it grows, `LEAD_SMOOTH_OUT` 0.5 s as it goes). Only the look point moves: the camera's own place,
+  the arm and its sweeps are as before, so the lead cannot put the camera in a wall, the camera never runs back when he stops,
+  and nothing overshoots; the view tilts by a few degrees. Bigger `LEAD_AHEAD` = more ground ahead in view (and more tilt
+  when he starts and stops); a longer `LEAD_SMOOTH_IN` = more of a beat before the view catches up.
+- **It turns lazily behind him while he walks**, once the look (mouse or right stick) has been left alone `FOLLOW_IDLE_S` 3 s:
+  at `FOLLOW_RATE` 0.45 of the angle per second, never over `FOLLOW_MAX` 0.3 rad/s (17 degrees/s), easing in over about
+  1.5 s, and only while he heads within `FOLLOW_CONE_IN` 46 degrees of the view (none past `FOLLOW_CONE_OUT` 72): walking
+  sideways or toward the camera never swings it round. Never with the scoop held, while boosting (the boost has its own swing),
+  in the Command view, the map, a film or the lens view, or with Reduced motion on. Touching the look stops it at once.
+  It is a constant, not a setting (there is no camera-follow key in Settings yet).
+- **A held key never bends his path.** The view's own turns (this follow and the boost's swing) are kept apart from `frame`,
+  the frame the keys and stick are read in, and handed over only when the movement input turns (`FOLD_GAIN` times as fast as
+  it turns: a key change hands it all over at once, a stick steered round smoothly) or is let go. Before, the boost's swing
+  turned the keys with it: W+D on a boost bent his path 49 degrees in 1.6 s (a circle), S on a boost spun the view round
+  for as long as it was held. The boost's swing now also stops short of turning right round (`BOOST_CONE_*`).
+- **Street props shorten the arm, softly.** A prop on the arm's line (a parked wreck, a shelter, a kiosk) brings the camera in
+  front of it at no more than `PROP_IN_RATE` 14 m/s (`PROP_IN_FAST` 26 m/s while the camera is already inside it), and
+  the arm goes back out only after the line has been clear `PROP_HOLD_S` 0.6 s, eased. Posts are looked past as walls' posts
+  are; props nearer than `PROP_NEAR` 1.6 m along the arm are looked past too (in front of those the camera would be in his
+  head). Only the line itself counts: with the side whiskers and the wall climb seeing props as well, the arm was cut to
+  3.9 m all over the start yard (its kit is PROP) and a hop there pumped the camera up 0.5 m.
+
+| What (`--feel=numbers`, start straight) | Before | Now |
+|---|---|---|
+| Where the view looks during a walk | 0.37 m behind him, all along | 0.17 m behind at the start, then 1.12 m ahead (settled in 1.6 s) |
+| Lumi's middle on screen, walk and stop | 54-56% of the height | 55-60% (a little lower while he walks: more ground ahead) |
+| After he stops | the camera is at rest 0.12 s later | the same; the look point is back on him 1.2 s after he is still, nothing runs back (0.00 m) |
+| The camera's own path, start and stop | at most 17.4 m/s2, jerk 208 m/s3 | the same |
+| The view turning, start and stop | 0.2 degrees/s | at most 4.5 degrees/s (angular acceleration 22 degrees/s2) |
+| W held 6 s | path 0, view 0 degrees | the same |
+| W+D held 6 s, the view 45 degrees off his way | the view stays 45 degrees off | it comes round behind him: 2, 15, 27, 35, 39, 42 degrees after 1..6 s, at most 15 degrees/s; path 0 |
+| The same with the scoop held / with the look touched every second | 0 degrees | 0 degrees |
+| Boost on W+D, 1.6 s | path bends 48.7 degrees, the view turns 60 at up to 58 degrees/s | path 0, the view turns 37 at up to 47 degrees/s |
+| Boost: the look point behind him | 1.32 m | 0.09 m (the camera itself still trails; the view looks where he goes) |
+| Hop: the camera rises | 0.09 m | 0.09 m |
+
+| `--feel=camtown`, about 375 s of camera | Start town before | now | Garden Row before | now |
+|---|---|---|---|---|
+| Pops / pitch swings | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| Lumi not drawn (camera in his head) | 0.6% | 0.6% | 0.4% | 0.4% |
+| Lumi hidden behind something | 0.8% | 0.5% | 1.9% | 1.5% |
+| Camera inside something | 0.1% | 0.2% | 0.4% | 0.3% |
+| Arm under 2 m | 1.1% | 1.3% | 0.6% | 0.6% |
+| The camera's own work a frame (new `[cam]` line) | 133 us | 161 us | | 148 us |
+
+What is left behind props is mostly a low prop within 1.6 m of him (a bench) or the top edge of a car hiding his middle while
+his head shows (the probe's line runs to his middle, the arm's from his head), in the look-rounds at the end of each leg.
+The camera inside a prop is 3 to 6 frames of a post passing through the camera's spot in an 80 degrees/s look-round.
+Awnings still have no collider (planet/street_dressing.gd, planet/building_detail.gd), so nothing here can keep the camera
+out from under one; a camera-only collider there would. `--feel-debug` with `--feel=camtown` prints what the arm saw each
+frame the camera was inside or behind something; `--feel-inside-min=0` lists even the shortest.
+
+Other probes: `--feel=sweep [--feel-baler] [--feel-sweep-s=60]` (the scoop's rhythm along a lane of junk), `--feel=townmap
+--feel-out=/abs/x.png` (a 1 m map of a town), `--feel=camshot` and `--feel=cam --feel-out=PREFIX` in a rendered run (stills and
+frame bursts from the play camera). All listed at the top of tools/feel_probe.gd.
+
 ## Lumi's hop (v11jump)
 `data/patch.json` `jump` holds the hop (Space, or A on a controller; rebindable in Settings > Controls as "Jump").
 - `height_m` (0.6): how high a held hop lifts him. He gets onto things up to about `height_m` + 0.25 m high, because his body rides 0.25 m off the ground: bales, kerbs, benches, low crates. Not onto the workbench (0.95 m), bins, fences (1.8 m) or walls, and never onto or over a junk heap (heaps stop him at any height, so he still scoops them from the edge).
