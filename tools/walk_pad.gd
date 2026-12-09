@@ -437,6 +437,9 @@ static func _menu_screens() -> void:
 	var pm: PauseMenu = WalkOpening._w.get("pause_menu") as PauseMenu
 	if pm == null:
 		return
+	if not CameraBot.available():  # (the camera bot is a late yard build: given here, so photo mode is in the menu)
+		YardBuilds.mark_built(CameraBot.ID)
+		print("%s note: the camera bot is given for this run" % TAG)
 	for want: String in ["Codex", "Keepsakes", "Photo mode", "Radio"]:
 		WalkOpening._release_all()
 		await WalkOpening._tap("pause")
@@ -456,7 +459,7 @@ static func _menu_screens() -> void:
 		_check(await _focus_to(row), "%s: the D-pad reaches it in the pause menu" % want)
 		await WalkOpening._tap_ui("ui_accept")
 		await _tree.create_timer(1.2, true, false, true).timeout
-		var up: bool = not pm.is_open and (not WalkOpening._input_on() or _tree.paused)
+		var up: bool = not pm.is_open and (not WalkOpening._input_on() or _tree.paused or _photo_open())
 		_check(up, "%s: A opens it (the pause menu is gone, the screen holds the game)" % want)
 		await _scan(want)
 		await _shot("menu_" + want.to_lower().replace(" ", "_"))
@@ -470,11 +473,19 @@ static func _menu_screens() -> void:
 					lost = true
 			_check(not lost, "%s: the D-pad never loses the focus" % want)
 		for k: int in 3:  # B: out of a sub-page, then out of the screen
-			if WalkOpening._input_on() and not _tree.paused:
+			if WalkOpening._input_on() and not _tree.paused and not _photo_open():
 				break
 			await WalkOpening._tap_ui("ui_cancel")
 			await _tree.create_timer(0.8, true, false, true).timeout
-		_check(WalkOpening._input_on() and not _tree.paused and not pm.is_open, "%s: B gives play back (within three presses)" % want)
+		_check(WalkOpening._input_on() and not _tree.paused and not pm.is_open and not _photo_open(), "%s: B gives play back (within three presses)" % want)
+
+
+## Photo mode is its own layer (it leaves the game running under a free camera).
+static func _photo_open() -> bool:
+	for n: Node in _tree.root.find_children("*", "PhotoMode", true, false):
+		if bool(n.get("is_open")):
+			return true
+	return false
 
 
 ## Glim's panel: the left trigger held. It opens with a focus, names no key, B closes it.
