@@ -56,6 +56,10 @@ the Mac (Metal, Forward+, High, 60 fps). Boards: `light_board.jpg`, `regrowth_bo
   the level-4 field at the fixed spot (162,-162) is 28.6 on the ground band at dusk because the brick block to its west shades
   the whole view, and 32.8 at dawn from the same camera, where the low key reaches the ground. A building's shadow at dusk is
   meant to be darker than open ground (integrator, 9 Dec). The town track's wet-earth roughness (0.3) will lift the shade a little.
+- The far shell's dirty sea (planet/sphere/sphere_shell.gdshader) takes the same ruling: cold grey-green, paler in the shallows,
+  no yellow silt. `film_sea_board.jpg`: the film's sky shot before and after; the yellow blotches are gone, the sea is still
+  warm there because the film's dust grade lies over the whole frame. The map (M) and the planet seen from orbit take their
+  water colour from ui/ files (UITheme / GlobeView colours, ui/planet_globe.gd), not from these shaders.
 - Not done: `sphere_water.gd`'s dead F_NEAR scan; the black-MultiMesh check for meadow.gd and the ivy cards; the film's sky shot.
 
 ## Open
