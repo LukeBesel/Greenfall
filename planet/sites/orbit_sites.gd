@@ -576,6 +576,11 @@ func hop_to(i: int) -> bool:
 		return false
 	var from_i: int = sm.nearest if sm.nearest >= 0 else 0
 	var to_i: int = clampi(i, 0, sm.sites.size() - 1)
+	# No save is written while the ship flies (SaveManager.in_flight), so a quit in flight loads the
+	# last save. This one, with Lumi on the ground by the rocket he is boarding, makes that save hold
+	# everything up to the lift-off: nothing done at this base in the last minute is lost.
+	if not hop.flying and not bool(so.w.get("launching")):
+		SaveManager.save_game(true, true)
 	var ok: bool = await hop.hop_with(sm, so.w.get("patch"), so.cam, so.globe.terrain, from_i, to_i)
 	print("[hop] hub %d -> %d: %s" % [from_i, to_i, "ok" if ok else "refused"])
 	return ok

@@ -318,6 +318,12 @@ func play_finale(force: bool = false) -> void:
 	if BloomFinale.playing:
 		_finale_pending = false
 		return
+	# One planet (the next is closed): the ending is the one film at the home base
+	# (story/verdance_ending.gd, started by HomewardDirector.ending_tick). This finale is not played
+	# there, whatever asks for it (an old save that holds the Verdance Bloom milestone).
+	if Homeward.ends_here() and not force:
+		_finale_pending = false
+		return
 	if world == null or (world.has_method("any_modal_open") and world.any_modal_open()) or bool(world.get("launching")) or _busy_story():
 		_finale_pending = not Homeward.ends_here()  # [end] there the director asks again once Lumi is home and it is quiet
 		return

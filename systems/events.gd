@@ -18,6 +18,8 @@ signal event_started(id: String)
 signal event_ended(id: String, handled: bool)
 signal streak_tier_up(tier: int)
 
+var _streak_heard: int = 0  # [sound] the highest step of the running streak that has chimed
+
 const PATH: String = "res://data/events.json"
 
 static var _cfg: Dictionary = {}
@@ -219,6 +221,8 @@ func _process(delta: float) -> void:
 	if _paused():
 		return
 	streak.tick(delta)
+	if streak.points <= 0.0:
+		_streak_heard = 0  # [sound] the streak is over: the next one chimes from its first step again
 	if not active.is_empty():
 		active["left"] = float(active["left"]) - delta
 		_update_active(delta)
@@ -457,7 +461,12 @@ func _on_cube_made(info: Dictionary) -> void:
 func _on_streak_up(tier: int) -> void:
 	Contracts.note_peak("streak", tier)
 	streak_tier_up.emit(tier)
-	Audio.play_scale("chime", tier + 2, -8.0)
+	# [sound] Heard only when this streak reaches a step it has not reached yet, a step higher in
+	# pitch each time. A streak that sags a tier and is scooped back up (every few seconds in a
+	# long scoop) chimed each time: 58 chimes in a 15-minute scoop walk, one every 6 s on average.
+	if tier > _streak_heard:
+		_streak_heard = tier
+		Audio.play_scale("chime", tier + 2, -8.0)
 	# [fx] Art director's review 2: "STREAK x1 +3%" over Lumi with a ring read as an arcade. The HUD's
 	# streak readout (ui/event_hud.gd) already shows the tier and the bonus; the chime says it went up.
 	var best: float = float(GameState.stats.get("best_streak_tier", 0))

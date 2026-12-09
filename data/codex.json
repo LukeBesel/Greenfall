@@ -43,7 +43,7 @@
   "robots": {
     "scoopie": {"hint": "Build one at the workbench.", "desc": "A small, earnest cleaner with one scoop arm and a lot of enthusiasm. It hums when it finds a good pile."},
     "haulbug": {"hint": "Build one at the workbench.", "desc": "A fork cart that never complains. It carries loose bales to the scale and parks itself neatly afterwards."},
-    "multibot": {"hint": "Research the Multibot Blueprint.", "desc": "A helper that cleans or carries bales. Not the fastest at anything, but always where it is needed."},
+    "multibot": {"hint": "Research the Multibot Blueprint.", "desc": "A robot that cleans or carries bales. Not the fastest at either, but always where it is needed."},
     "skimmer": {"hint": "Build a Skimmer.", "desc": "A little raft robot with a net and a rubber duck for luck. It drifts across the lakes fishing out bottles, and leaves neat bales on the shore."},
     "frost_plow": {"hint": "Build one at the workbench on Rime.", "desc": "A low, wide plow on two rubber tracks. Its warm blade glows orange and thaws trash out of the ice. It is slow, but it never gives up."},
     "sand_sifter": {"hint": "Build one at the workbench on Ochre.", "desc": "A sifter on four soft, fat tyres. Its drum turns and turns, the sand falls through, and the trash stays behind."},

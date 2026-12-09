@@ -15,6 +15,11 @@ SELF="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")"
 cd "$(dirname "$0")/.."
 mkdir -p screenshots
 fail=0
+# [perf] Low priority, and (renders) one core left free: helper boxes were restarted in the middle of
+# long renders and full test runs with every core at 100% for many minutes. Nothing leaks between
+# runs (checked: no Xvfb left, /tmp and disk flat), so the suspect is the box's own agent starved of
+# CPU. Not proven; this costs nothing. LP_NUM_THREADS is Mesa llvmpipe's thread count.
+renice -n 10 -p $$ >/dev/null 2>&1 || true
 QUICK=""; ONLY="${CHECK_EXIT_ONLY:+,$CHECK_EXIT_ONLY,}"; LIST=""
 for a in "$@"; do
 	case "$a" in
@@ -316,6 +321,18 @@ job_guide() {
 	fi
 }
 
+job_bench() {
+	# [perf] The speed test (F9): a real key starts it, the route is played, the card and the report
+	# appear, and the save and Lumi's place afterwards are those of a plain load (tools/check_bench.sh).
+	if tools/check_bench.sh >screenshots/check_exit_bench.log 2>&1; then
+		echo "[check_exit] PASS bench (the speed test runs and leaves the game as it was)"
+	else
+		echo "[check_exit] FAIL bench: see screenshots/check_exit_bench.log"
+		grep "FAIL" screenshots/check_exit_bench.log | head -8
+		fail=1
+	fi
+}
+
 job_quit15() {
 	run quit15 -- --fresh --quit-after=15
 }
@@ -343,6 +360,13 @@ if [ -n "$ONLY" ]; then
 	ORDER="$sel"
 fi
 
+# One run at a time in a checkout: a second one would wipe the first one's results (it did: every
+# job of a finishing run read "did not finish").
+exec 9>screenshots/.check_exit.lock
+if ! flock -n 9; then
+	echo "[check_exit] FAIL: another tools/check_exit.sh is running in this checkout; wait for it"
+	exit 1
+fi
 TIMES=screenshots/check_exit_times.tsv
 : >"$TIMES"
 rm -f screenshots/check_exit_job_*.log screenshots/check_exit_job_*.code
