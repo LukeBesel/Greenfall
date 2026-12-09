@@ -763,3 +763,33 @@ hitches here. What it adds is **draw calls**: more surfaces and more shadow cast
 
 Not measured here: anything on the Mac (Metal, Forward+, High), the regrowth at late game, a base
 with 10+ of the new robots working, the far bases' new pads.
+
+## Model textures: VRAM-compressed, with mipmaps (8 Dec 2026, [perf])
+
+386 textures of the vendor models (`art/vendor/polyhaven/models/*/textures`: every junk kind and
+street prop) were imported lossless and without mipmaps. An editor on a real GPU turns such
+textures into VRAM-compressed ones the first time it draws them (`detect_3d/compress_to=1`); the
+builds come from headless imports (CI, here), where that never happens. So the game shipped them
+as RGBA8: 4 MB of video memory per 1k map, a PNG/WebP decode at every load, and no mipmaps (small
+far junk aliases). They now have the settings the ground textures already had (CLAUDE.md "Assets"):
+`compress/mode=2`, `mipmaps/generate=true`, `compress/normal_map=1` on the 125 normal maps.
+
+| Measured here (software GL, Low, 960x540; headless for the file loads) | Before | After |
+|---|---|---|
+| Texture memory at the fixed views | 1366 MB | 381 MB |
+| Video memory | 1678 MB | 693 MB |
+| Peak process memory, rendered run | 4.2-6.3 GB | 3.2 GB |
+| The 61 models the globe build loads (files, headless) | 3771 ms | 267 ms |
+| Slice built, rendered (`built=`) | 11.3-11.5 s | 7.0 s |
+| Draw calls / primitives at the views | 959 / 1055 / 660 / 987 | 960 / 1055 / 660 / 983 (same) |
+| The ten view frames, mean difference from the lossless frames | 0.2-2.3 of 255 between two lossless runs | 0.2-2.4 (street 4.7) |
+| Imported files of these textures | 737 MB | 714 MB S3TC + 714 MB ETC2 |
+
+Board (yard and street, before over after, looked at: same picture, far junk a little calmer):
+`docs/qa/tex_vram_views.jpg`.
+
+Export size: Windows and Linux ship S3TC only (about the same as before). The macOS preset is
+"universal" with both formats, so its build grows by about 700 MB before zipping. The owner's Mac
+is Apple Silicon (ETC2/ASTC); an arm64-only macOS preset with `texture_format/s3tc_bptc=false`
+would take that back and drops Intel Macs: a decision for the owner, not taken here.
+Not verified: the Mac itself (Metal reads ETC2 natively on Apple Silicon; no frame here says so).
