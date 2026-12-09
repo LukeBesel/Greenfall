@@ -85,3 +85,5 @@ Frames: `docs/qa/guide/steps_day_newart.jpg` (day, the checklist's first and las
   (`Objectives.nudged`) brings the resting trail back.
 - Suite on the merge (38512e7 / 74d27a2): see the hand-off; failures left are the batch's own (codex text naming other planets,
   the end card, the bloom finale, `walk_input` RB, `beam_audit` hub_fly_N short of the price); `walk_travel_all` not yet attributed.
+- Night frames on the new art: `docs/qa/guide/steps_night_newart.jpg`. The beam, ring and trail read well at night; the outlined
+  hex at "Clean the glowing hex" cannot be seen at night either (a faint blue patch).
