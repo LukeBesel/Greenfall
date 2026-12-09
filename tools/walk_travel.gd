@@ -22,6 +22,9 @@ extends RefCounted
 ## --walk-travel[=S] (after S s, default 8): prints [walk-travel] lines, exit 1 on a failure.
 ## --walk-travel-back: [v10base] the owner's trip of playtest 3 (there, Continue, back, Continue): the
 ## start yard still stands and works, and the ship flies nose first (_there_and_back).
+## --walk-travel-midflight: the pause key in the middle of a hop (the flight waits under the menu,
+## closing it gives no control in the air), then Quit and Continue mid-flight and during the landing:
+## Lumi stands on the ground by the rocket's pad each time (_midflight).
 ## --walk-travel-save: stops at station 2 mid-chain (two hexes cleaned) and saves; a second run
 ## with --walk-travel-resume (same --save-dir, no --fresh) checks the station came back and finishes it.
 ## tools/check_exit.sh runs all three.
@@ -78,6 +81,8 @@ static func run_dev(so: SliceOrbit) -> void:
 		await _after_end(so)
 	elif DevHooks.has("walk-travel-back"):
 		await _there_and_back(so)
+	elif DevHooks.has("walk-travel-midflight"):
+		await _midflight(so)
 	else:
 		await _station_two(so)
 		if not DevHooks.has("walk-travel-save"):
@@ -688,15 +693,19 @@ static func _bales_stayed(so: SliceOrbit, was: Array[Vector3], what: String) -> 
 
 
 ## The pause key, a click on Quit, the title, a click on Continue: the world as the save holds it.
+## in_air: at once, in the middle of a hop.
 ## Returns the new world's SliceOrbit (null if it did not come back).
-static func _reload(so: SliceOrbit, tag: String) -> SliceOrbit:
+static func _reload(so: SliceOrbit, tag: String, in_air: bool = false) -> SliceOrbit:
 	var w: Node = so.w
 	var tree: SceneTree = w.get_tree()
 	DevHooks.args.erase("fresh")
 	DevHooks.args["menu"] = "1"
 	_reborn = null
-	await _wait(tree, 1.0)
+	if not in_air:
+		await _wait(tree, 1.0)
 	await _tap(tree, "pause")
+	if in_air:  # the save is made in the air (_midflight)
+		_check(so.sites.hop.flying, "%s: the pause menu opens in the air (progress %.2f)" % [tag, so.sites.hop.progress])
 	await tree.create_timer(0.5).timeout
 	var pm: PauseMenu = w.get("pause_menu") as PauseMenu
 	var quit: Button = _find_button(pm, "Quit")
@@ -725,6 +734,19 @@ static func _reload(so: SliceOrbit, tag: String) -> SliceOrbit:
 	if _reborn == null:
 		return null
 	var so2: SliceOrbit = _reborn
+	var ld: Node = tree.root.get_node_or_null("Loader")
+	for k: int in 2400:  # the moment the loading screen lifts: the town Lumi stands in is there
+		if ld == null or not bool(ld.get("active")):
+			break
+		await tree.process_frame
+	var sm2: SiteManager = so2.sites.sm if so2.sites else null
+	var lp: Vector3 = (so2.w.get("patch") as Node3D).global_position
+	var hub: int = -1
+	for i: int in (sm2.sites.size() if sm2 else 0):
+		if (sm2.sites[i]["transform"] as Transform3D).origin.distance_to(lp) < SiteManager.BUILD_R:
+			hub = i
+	_check(sm2 != null and hub >= 0 and sm2.prefab(hub) != null and sm2.prefab(hub).is_built,
+		"%s: when the loading screen lifts, the town Lumi stands in is built (hub %d)" % [tag, hub])
 	for k: int in 480:
 		if not bool(so2.w.get("building")) and so2.w.get("objectives") != null and so2.sites != null and so2.sites.purpose != null and so2.w.get("camp") != null:
 			break
@@ -799,6 +821,108 @@ static func _there_and_back(so: SliceOrbit) -> void:
 	await _wait(tree, 12.0)
 	_bales_stayed(so, bales, "home, after Continue")
 	await _home_check(so, before, shown, "home, after Continue")
+
+
+# --- Pause, quit and Continue in the middle of a hop ---------------------------------------------
+
+## --walk-travel-midflight: E at the rocket and a click on Fly, then in the air: the pause key (the
+## flight waits under the menu; closing it gives no control in the air); Quit and Continue on the
+## way out; again on the way home during the landing. After each Continue Lumi stands on the
+## ground by the pad the rocket stands on, in control, and the rocket is there.
+static func _midflight(so: SliceOrbit) -> void:
+	var w: Node = so.w
+	var tree: SceneTree = w.get_tree()
+	var ob: Objectives = w.get("objectives") as Objectives
+	var hp: HubPurpose = so.sites.purpose
+	YardBuilds.mark_built("shuttle")
+	GameState.flags["shuttle_plans"] = true
+	GameState.flags["map_seen"] = true
+	_set_story(ob, "hub_fly_2")
+	GameState.stats["plants_planted"] = maxf(float(GameState.stats.get("plants_planted", 0)), 1.0)
+	GameState.flags["seeds_unlocked"] = true
+	YardBuilds.state()["bench"] = true
+	GameState.stats["hexes_cleaned"] = maxf(float(GameState.stats.get("hexes_cleaned", 0)), 3.0)
+	_apply_state(S2)
+	await _wait(tree, 2.0)
+	var site: int = HubPlan.next_site(hp.planet)
+	SaveManager.save_game()
+	# 1. Out of the pad: the pause key in the air.
+	if not await _lift_off(so, site):
+		return
+	await _wait(tree, 1.0)
+	var hop: HubHop = so.sites.hop
+	var pr0: float = hop.progress
+	await _tap(tree, "pause")
+	var pm: PauseMenu = w.get("pause_menu") as PauseMenu
+	_check(pm != null and pm.is_open, "the pause key in the air opens the pause menu")
+	await _wait(tree, 2.0)
+	var pr1: float = hop.progress
+	_check(hop.flying and absf(pr1 - pr0) < 0.03, "the flight waits under the pause menu (progress %.2f -> %.2f)" % [pr0, pr1])
+	await _tap(tree, "pause")
+	await _frames(tree, 3)
+	var p: Patch = w.get("patch") as Patch
+	_check(pm != null and not pm.is_open and hop.flying and not p.visible and p.process_mode == Node.PROCESS_MODE_DISABLED,
+		"closing the pause menu in the air: the flight goes on, Lumi stays aboard (flying %s, shown %s, mode %d)" % [hop.flying, p.visible, p.process_mode])
+	# 2. Quit and Continue on the way out.
+	var stock: Array = _stock()
+	so = await _reload(so, "quit mid-flight", true)
+	if so == null:
+		return
+	await _after_air_reload(so, "Continue after quitting mid-flight", stock)
+	# 3. Fly on from wherever that left the rocket, and quit during the landing.
+	var os_: OrbitSites = so.sites
+	var dest: int = 0 if os_.rocket_site() != 0 else site
+	if not await _lift_off(so, dest):
+		return
+	hop = os_.hop
+	for k: int in 1200:  # the far town is built behind the veil first
+		if hop.progress >= 0.75 or not hop.flying:
+			break
+		await tree.create_timer(0.02).timeout
+	_check(hop.flying and hop.progress >= 0.75, "the landing is under way (progress %.2f)" % hop.progress)
+	stock = _stock()
+	so = await _reload(so, "quit during the landing", true)
+	if so == null:
+		return
+	await _after_air_reload(so, "Continue after quitting during the landing", stock)
+
+
+## A click on Fly to `to_site` from the rocket's list (E at the rocket). True once the ship is up.
+static func _lift_off(so: SliceOrbit, to_site: int) -> bool:
+	var tree: SceneTree = so.w.get_tree()
+	var os_: OrbitSites = so.sites
+	await _stand_at_rocket(so)
+	await _tap(tree, "interact")
+	await _frames(tree, 4)
+	var b: Button = _fly_button(os_.picker, HubPlan.hub_name(os_.purpose.planet, to_site)) if os_.picker.is_open else null
+	_check(b != null and not b.disabled, "E at the rocket: the list has Fly for %s" % HubPlan.hub_name(os_.purpose.planet, to_site))
+	if b == null:
+		return false
+	await _click(tree, b)
+	await _frames(tree, 3)
+	_check(os_.hop.flying, "the click on Fly lifts off for %s" % HubPlan.hub_name(os_.purpose.planet, to_site))
+	return os_.hop.flying
+
+
+## After a Continue from a save made in the air: Lumi on the ground by the rocket's pad, in control.
+static func _stock() -> Array:
+	return [GameState.get_currency("cubes").to_float(), GameState.get_currency("parts").to_float(), GameState.get_currency("seeds").to_float()]
+
+
+static func _after_air_reload(so: SliceOrbit, what: String, stock: Array) -> void:
+	var now: Array = _stock()
+	_check(absf(now[0] - stock[0]) < 0.5 and absf(now[1] - stock[1]) < 0.5 and absf(now[2] - stock[2]) < 0.5,
+		"%s: cubes, Parts and seeds as they were (%s -> %s)" % [what, str(stock), str(now)])
+	var os_: OrbitSites = so.sites
+	var p: Patch = so.w.get("patch") as Patch
+	var at: int = os_.rocket_site()
+	var pad: Vector3 = os_.sm.pad_xf(at).origin
+	var alt: float = p.global_position.length() - so.globe.terrain.ground(p.global_position.normalized()).length()
+	_check(not os_.hop.flying and p.visible and (p.input as PlayerInput).enabled and p.process_mode != Node.PROCESS_MODE_DISABLED,
+		"%s: Lumi in control (flying %s, shown %s, input %s)" % [what, os_.hop.flying, p.visible, (p.input as PlayerInput).enabled])
+	_check(absf(alt) < 1.5 and p.global_position.distance_to(pad) < 12.0 and os_.sm.nearest == at and os_.rocket_spot.visible,
+		"%s: Lumi stands on the ground by the rocket (site %d, rocket at %d, %.1f m from its pad, %.1f m above the ground, rocket shown %s)" % [
+			what, os_.sm.nearest, at, p.global_position.distance_to(pad), alt, os_.rocket_spot.visible])
 
 
 # --- Save mid-station, reload ------------------------------------------------------------------

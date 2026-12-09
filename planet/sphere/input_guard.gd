@@ -1,0 +1,162 @@
+class_name InputGuard
+extends Node
+## [input] The window and the mouse, for play. One per game, under the root (SphereInput installs
+## it). Leaving the window releases every action: the key-up of a key held while the player
+## switched away goes to the other window, and the key stayed down here (Lumi walking on by
+## himself). Inputs drop what they hold in memory then too (focus_epoch). After the window gets
+## focus back, and whenever the mouse is captured, mouse moves are dropped for settle_s
+## (data/patch.json "input"): the cursor's jump back to the window's middle read as one big look
+## and swung the camera. Clicks are never dropped: the click that brings the window back still
+## scoops.
+
+## Bumped on every focus loss; SphereInput compares it to drop latched presses.
+static var focus_epoch: int = 0
+static var _inst: InputGuard
+
+## Tests and tools/input_probe.gd: a headless run never captures the mouse.
+var captured_override: bool = false
+## Mouse moves dropped while settling (for the probe).
+var dropped: int = 0
+## Inputs whose _sync() runs every frame, also while the tree is paused (here, not in a static
+## var: freed with the tree, nothing left over at exit).
+var _watched: Array[WeakRef] = []
+var _settle_until_ms: int = 0
+var _settle_frames: int = 0
+var _last_mode: int = -1
+
+
+## Adds the guard under the root once (deferred: SphereInput is made while the tree builds).
+static func install() -> void:
+	if is_instance_valid(_inst):
+		return
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	if tree == null or tree.root == null:
+		return
+	_inst = InputGuard.new()
+	_inst.name = "InputGuard"
+	tree.root.add_child.call_deferred(_inst)
+
+
+static func instance() -> InputGuard:
+	return _inst if is_instance_valid(_inst) else null
+
+
+## `o._sync()` every frame from now on (while `o` lives).
+static func watch(o: Object) -> void:
+	if is_instance_valid(_inst):
+		_inst._watched.append(weakref(o))
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_last_mode = Input.mouse_mode
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		focus_lost()
+	elif what == NOTIFICATION_APPLICATION_FOCUS_IN:
+		settle()
+
+
+## Every action let go, every latched press forgotten, the next mouse moves dropped.
+func focus_lost() -> void:
+	release_all()
+	focus_epoch += 1
+	settle()
+
+
+## Drops mouse moves for the next settle_s (and at least the next two frames).
+func settle() -> void:
+	_settle_until_ms = Time.get_ticks_msec() + roundi(InputFeel.num("settle_s") * 1000.0)
+	_settle_frames = 2
+
+
+func settling() -> bool:
+	return _settle_frames > 0 or Time.get_ticks_msec() < _settle_until_ms
+
+
+func _captured() -> bool:
+	return captured_override or Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+
+
+func _check_mode() -> void:
+	var m: int = Input.mouse_mode
+	if m != _last_mode:
+		if m == Input.MOUSE_MODE_CAPTURED:
+			settle()
+		_last_mode = m
+
+
+func _input(event: InputEvent) -> void:
+	_check_mode()
+	if event is InputEventMouseMotion and _captured() and settling():
+		dropped += 1
+		get_viewport().set_input_as_handled()
+
+
+func _process(_delta: float) -> void:
+	_check_mode()
+	if _settle_frames > 0:
+		_settle_frames -= 1
+	for i: int in range(_watched.size() - 1, -1, -1):
+		var o: Object = _watched[i].get_ref()
+		if o == null:
+			_watched.remove_at(i)
+		else:
+			o.call("_sync")
+
+
+## Releases every pressed action (what the engine does itself on most platforms when the window
+## loses focus; done here as well so no platform leaves one down).
+static func release_all() -> void:
+	for a: StringName in InputMap.get_actions():
+		if Input.is_action_pressed(a):
+			Input.action_release(a)
+
+
+## Releases those of `actions` that read as pressed while nothing bound to them is down: a press
+## made in code or by the touch overlay whose release never came, or a key whose key-up was lost.
+## A key the player really holds stays held.
+static func release_orphans(actions: Array) -> int:
+	var n: int = 0
+	for a: String in actions:
+		if InputMap.has_action(a) and Input.is_action_pressed(a) and not bound_down(a):
+			Input.action_release(a)
+			n += 1
+	return n
+
+
+## Whether anything bound to `action` is physically down now.
+static func bound_down(action: String) -> bool:
+	var dz: float = InputMap.action_get_deadzone(action)
+	for ev: InputEvent in InputMap.action_get_events(action):
+		if ev is InputEventKey:
+			var k: InputEventKey = ev
+			if (k.physical_keycode != KEY_NONE and Input.is_physical_key_pressed(k.physical_keycode)) \
+					or (k.keycode != KEY_NONE and Input.is_key_pressed(k.keycode)):
+				return true
+		elif ev is InputEventMouseButton:
+			if Input.is_mouse_button_pressed((ev as InputEventMouseButton).button_index):
+				return true
+		elif ev is InputEventJoypadButton:
+			for d: int in _pads():
+				if Input.is_joy_button_pressed(d, (ev as InputEventJoypadButton).button_index):
+					return true
+		elif ev is InputEventJoypadMotion:
+			var jm: InputEventJoypadMotion = ev
+			for d: int in _pads():
+				var v: float = Input.get_joy_axis(d, jm.axis)
+				if signf(v) == signf(jm.axis_value) and absf(v) >= dz:
+					return true
+	return false
+
+
+## The controllers to look at: the connected ones, and device 0 (a pad's events can arrive before
+## it is listed, and a headless run lists none).
+static func _pads() -> Array[int]:
+	var out: Array[int] = []
+	out.assign(Input.get_connected_joypads())
+	if not out.has(0):
+		out.append(0)
+	return out

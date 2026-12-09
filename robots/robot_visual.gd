@@ -1,13 +1,15 @@
 class_name RobotVisual
 extends Node3D
-## Procedural helper-robot models. Three body types (scoopie, haul bug, skimmer; planters,
-## waterers and multibots are scoopie bodies with a job kit), four looks by tier, each a clear leap:
-##   salvage  (Mk I)  junkyard improvisation: mismatched panels and wheels, exposed wiring, one tin-can eye.
-##   restored (Mk II) repainted and confident: chunky, matching wheels, stripes, a tidy periscope head.
-##   modern   (Mk III) glossy shells, panel seams, light strips, visor eye, magnetically floating limbs.
-##   hover    (Mk IV) levitating egg/teardrop shell, orbiting rings, detached hands, thrusters, tractor beam.
-## Helpers are deliberately warm-coloured (yellow / orange / coral / pearl) and a bit taller than Patch,
-## so they never read as "small Patches". Faces -Z.
+## Helper-robot models. Three body types (scoopie, haul bug, skimmer; planters, waterers and
+## multibots are scoopie bodies with a job kit), four looks by tier:
+##   salvage  (Mk I)  worn through: chipped faded paint, a cover missing, a patch plate, a dim amber glow.
+##   restored (Mk II) repainted, all covers on, ear rings lit.
+##   modern   (Mk III) clean lacquer, light strips, lit hubs.
+##   hover    (Mk IV) hover pods instead of wheels.
+## [art6] Scoopie and Haul Bug are Blender-built (art/models/robots) in Lumi's family: a pale
+## shell with the type's own accent colour (Scoopie yellow, Haul Bug orange), dark mechanics, a
+## visor with two eyes and a glow ring that lights the ground. The Skimmer is still procedural.
+## Faces -Z.
 
 var type_id: String = "scoopie"
 var look: String = "salvage"
@@ -22,6 +24,8 @@ var nozzle_point := Vector3(0, 0.7, -0.55)
 var emitter_point := Vector3(0, 0.5, -0.4)
 var hopper_point := Vector3(0, 0.6, 0)
 var fork_point := Vector3(0, 0.35, -0.7)
+## Where a backpack tank hangs (waterer kits).
+var back_point := Vector3(0, 0.62, 0.47)
 
 var _body: Node3D
 var _arm: Node3D
@@ -46,22 +50,42 @@ var _fill_node: Node3D
 var _fill: float = 1.0
 var _blink_phase: float = 0.0
 var _seed: float = 0.0
+## [planets] Body script of a later planet's robot (PlanetRobots.body), null for Verdance's crew.
+var _kind: Script = null
 
 const AMBER := Color(1.0, 0.55, 0.12)
 const WARM := Color(1.0, 0.72, 0.25)
-const LIME := Color(0.45, 1.0, 0.55)
-const MINT := Color(0.3, 1.0, 0.82)
+## [a1] docs/ART_DIRECTION.md 4: a worker's running lamps are amber ("you can use this"); green
+## means clean land and cyan means Lumi, so no machine carries them. The two newer tiers used to
+## glow lime and mint: they keep their names here and are now a brighter and a paler amber (a
+## better machine is bigger and cleaner, not a different colour of light).
+const LIME := Color(1.0, 0.66, 0.2)
+const MINT := Color(1.0, 0.78, 0.42)
 
 
 func build(p_type: String, p_look: String) -> void:
 	type_id = p_type
 	look = p_look
 	hover = look == "hover"
-	floats = type_id == "skimmer"
+	floats = type_id == "skimmer" or PlanetRobots.floats(type_id)
+	_kind = PlanetRobots.body(type_id)  # [planets] a later planet's own robot, or the Keeper
 	_fill_node = null
 	for c: Node in get_children():
 		remove_child(c)
 		c.queue_free()
+	_worker = false
+	_base = null
+	_far = null
+	_bucket = null
+	_meter = null
+	_ground = null
+	_near.clear()
+	_paint_mats.clear()
+	_rams.clear()
+	_clamps.clear()
+	_feelers.clear()
+	_pods.clear()
+	_load_seen = -1
 	_wheels.clear()
 	_rings.clear()
 	_floaters.clear()
@@ -80,18 +104,14 @@ func build(p_type: String, p_look: String) -> void:
 	_body = Node3D.new()
 	add_child(_body)
 	var base_type: String = "scoopie" if type_id in ["seedling", "drip", "multibot"] else type_id
-	var key: String = base_type + "/" + look
-	match key:
-		"haulbug/salvage": _haul_salvage()
-		"haulbug/restored": _haul_restored()
-		"haulbug/modern": _haul_modern()
-		"haulbug/hover": _haul_hover()
-		"scoopie/restored": _scoop_restored()
-		"scoopie/modern": _scoop_modern()
-		"scoopie/hover": _scoop_hover()
-		"skimmer/salvage", "skimmer/restored", "skimmer/modern", "skimmer/hover": _skim()
-		_: _scoop_salvage()
-	if type_id != base_type:
+	if _kind != null:
+		_kind.call("build", self)
+		RobotFarProxy.build(self)  # [planets] one cheap mesh from FAR_M on, as the workers
+	elif base_type == "skimmer":
+		_skim()
+	else:
+		_build_worker(base_type)
+	if type_id != base_type and _kind == null:
 		_job_kit(type_id)
 	_build_beam()
 
@@ -102,21 +122,36 @@ func _job_kit(t: String) -> void:
 	var shiny: bool = look in ["modern", "hover"]
 	match t:
 		"seedling":
+			# [r3] A pale seed hopper behind the big head, a seedling sprouting from its lit rim (it
+			# shows over the head from the front), and the seed chute down the side to the front.
+			var pale_c: Color = (WORKER_PAINT["seedling"][look] as Array)[1]
 			@warning_ignore("incompatible_ternary")
-			var green: Material = _gloss(Color(0.35, 0.7, 0.3), 0.3) if shiny else _worn(Color(0.35, 0.6, 0.28), 0.7, 0.4)
-			_mi(_body, ProcMesh.cyl(0.11, 0.13, 0.26, 16), green, top + Vector3(0, 0.13, 0))
-			_mi(_body, ProcMesh.cyl(0.12, 0.12, 0.04, 16), _glow(Color(0.6, 1.0, 0.4), 1.5), top + Vector3(0, 0.27, 0))
-			_rod(_body, top + Vector3(0, 0.0, -0.05), emitter_point + Vector3(0, -0.05, 0), 0.018, green)
-			_stencil(_body, "SEEDS", top + Vector3(0, 0.13, -0.125), Vector3(0, 180, 0), 28)
+			var pale: Material = _gloss(pale_c, 0.3) if shiny else _worn(pale_c, 0.8, 0.35)
+			var leaf_m: Material = _gloss(Color(0.42, 0.7, 0.26), 0.45, 0.0, 0.2)
+			var hp: Vector3 = top + Vector3(-0.07, 0.05, 0.1)
+			_mi(_body, ProcMesh.cyl(0.115, 0.135, 0.28, 16), pale, hp + Vector3(0, 0.14, 0))
+			_mi(_body, ProcMesh.torus(0.1, 0.125, 16, 4), _glow((WORKER_PAINT["seedling"]["eye"] as Color), 1.2), hp + Vector3(0, 0.285, 0))
+			_mi(_body, ProcMesh.cyl(0.1, 0.1, 0.02, 14), Mats.metal("dark_steel"), hp + Vector3(0, 0.27, 0))
+			_rod(_body, hp + Vector3(0, 0.27, 0), hp + Vector3(0.01, 0.46, 0.0), 0.009, leaf_m, 6)
+			for s: float in [-1.0, 1.0]:
+				_mi(_body, ProcMesh.sphere(0.06, 10, 5), leaf_m, hp + Vector3(s * 0.06, 0.46 + (0.02 if s > 0.0 else 0.0), 0), Vector3(0, 0, -s * 28.0), Vector3(1.2, 0.28, 0.7))
+			_rod(_body, top + Vector3(0.12, 0.0, -0.02), Vector3(0.3, 0.36, -0.31), 0.018, pale)
+			_stencil(_body, "SEEDS", hp + Vector3(0, 0.14, 0.137), Vector3.ZERO, 28)
 		"drip":
 			_drip_kit(top)
 		"multibot":
-			var rack: Material = _worn(Color(0.55, 0.55, 0.58), 0.4, 0.6)
-			_mi(_body, ProcMesh.box(Vector3(0.36, 0.04, 0.2)), rack, top + Vector3(0, 0.03, 0))
-			_mi(_body, ProcMesh.cyl(0.05, 0.05, 0.16, 10), _worn(Color(0.35, 0.6, 0.28), 0.7, 0.4), top + Vector3(-0.12, 0.12, 0))
-			_mi(_body, ProcMesh.capsule(0.05, 0.18), _worn(Color(0.3, 0.5, 0.75), 0.7, 0.4), top + Vector3(0.0, 0.12, 0), Vector3(0, 0, 90))
-			_mi(_body, _rbox(Vector3(0.1, 0.03, 0.12), 0.01, 2), _worn(Color(0.95, 0.75, 0.2), 0.7, 0.4), top + Vector3(0.13, 0.1, 0))
-			_stencil(_body, "MULTI", top + Vector3(0, 0.03, -0.105), Vector3(0, 180, 0), 24)
+			# [r3] A tool rack on two posts behind the head, high enough to show over the body:
+			# seed canister, water capsule and scoop tooth in their crewmates' colours.
+			var rack: Material = _worn(Color(0.2, 0.2, 0.22), 0.5, 0.5)
+			var rk: Vector3 = top + Vector3(0, 0.15, 0.12)
+			for x: float in [-0.13, 0.13]:
+				_mi(_body, ProcMesh.cyl(0.015, 0.015, 0.22, 6), rack, rk + Vector3(x, -0.11, 0))
+			_mi(_body, _rbox(Vector3(0.6, 0.035, 0.2), 0.012, 2), rack, rk + Vector3(0, 0.0, 0))
+			_mi(_body, ProcMesh.cyl(0.055, 0.055, 0.18, 10), _worn((WORKER_PAINT["seedling"]["restored"] as Array)[0], 0.8, 0.4), rk + Vector3(-0.22, 0.11, 0))
+			_mi(_body, ProcMesh.capsule(0.055, 0.2), _worn((WORKER_PAINT["drip"]["restored"] as Array)[0], 0.8, 0.4), rk + Vector3(0.0, 0.075, 0), Vector3(0, 0, 90))
+			_mi(_body, _rbox(Vector3(0.11, 0.04, 0.13), 0.012, 2), _worn((WORKER_PAINT["scoopie"]["restored"] as Array)[0], 0.8, 0.4), rk + Vector3(0.22, 0.04, 0))
+			_mi(_body, ProcMesh.box(Vector3(0.56, 0.012, 0.012)), _glow((WORKER_PAINT["multibot"]["eye"] as Color), 1.0), rk + Vector3(0, 0.0, 0.104))
+			_stencil(_body, "MULTI", rk + Vector3(0, -0.035, 0.105), Vector3.ZERO, 24)
 
 
 ## Waterer kit per tier: a strapped plastic drum and garden hose (Mk I), a painted tank with a
@@ -124,9 +159,14 @@ func _job_kit(t: String) -> void:
 ## a glass orb of glowing water with a ring nozzle (Mk IV). The level gauge follows the tank.
 func _drip_kit(top: Vector3) -> void:
 	var _steel: Material = Mats.metal("steel")
+	# [r3] The water glows the Drip's own pale blue (its eyes), never cyan; tanks and drums are
+	# pale against the blue body; nozzles sit clear of the big head.
+	var water: Color = WORKER_PAINT["drip"]["eye"]
+	var pale: Color = (WORKER_PAINT["drip"][look] as Array)[1]
+	var blue: Color = (WORKER_PAINT["drip"][look] as Array)[0]
 	match look:
 		"salvage":
-			var drum: Material = _worn(Color(0.2, 0.45, 0.8), 0.85, 0.2, 0.6)
+			var drum: Material = _worn(pale, 0.85, 0.2, 0.6)
 			_mi(_body, ProcMesh.cyl(0.14, 0.14, 0.42, 18), drum, top + Vector3(0, 0.14, 0.02), Vector3(0, 0, 90))
 			for x: float in [-0.15, 0.15]:
 				_mi(_body, ProcMesh.torus(0.135, 0.15, 18, 4), Mats.rubber(), top + Vector3(x, 0.14, 0.02), Vector3(0, 0, 90))
@@ -134,55 +174,55 @@ func _drip_kit(top: Vector3) -> void:
 			# Jam-jar sight glass with the water inside.
 			var jar := _mi(_body, ProcMesh.cyl(0.055, 0.055, 0.16, 14), _glass(), top + Vector3(-0.2, 0.33, 0.1))
 			jar.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			_fill_gauge(top + Vector3(-0.2, 0.255, 0.1), ProcMesh.cyl(0.048, 0.048, 0.15, 12), Mats.lamp(Color(0.35, 0.7, 1.0), 1.2), 0.15)
+			_fill_gauge(top + Vector3(-0.2, 0.255, 0.1), ProcMesh.cyl(0.048, 0.048, 0.15, 12), Mats.lamp(water, 1.1), 0.15)
 			# Garden hose to a pipe nozzle out front.
 			var hose: Material = Mats.rubber(Color(0.15, 0.55, 0.25))
-			_cable(_body, top + Vector3(-0.2, 0.14, -0.15), top + Vector3(-0.3, 0.0, -0.35), top + Vector3(0, 0.02, -0.48), 0.018, hose)
-			_mi(_body, ProcMesh.cyl(0.03, 0.02, 0.08, 10), Mats.metal("brass"), top + Vector3(0, 0.02, -0.52), Vector3(90, 0, 0))
-			nozzle_point = top + Vector3(0, 0.03, -0.57)
+			_cable(_body, top + Vector3(-0.2, 0.04, -0.1), Vector3(-0.42, 0.62, -0.08), Vector3(-0.31, 0.6, -0.36), 0.018, hose)
+			_mi(_body, ProcMesh.cyl(0.03, 0.02, 0.08, 10), Mats.metal("brass"), Vector3(-0.31, 0.6, -0.39), Vector3(90, 0, 0))
+			nozzle_point = Vector3(-0.31, 0.6, -0.44)
 		"restored":
 			# Painted backpack tank with a sight glass on top, piped to a chrome spray bar out front.
-			var blue: Material = _worn(Color(0.22, 0.5, 0.88), 0.95, 0.2, 0.3, 0.0)
-			var bp := Vector3(0, 0.62, 0.47)
-			_mi(_body, ProcMesh.capsule(0.14, 0.56), blue, bp, Vector3(0, 0, 90))
+			var tank: Material = _worn(pale, 0.95, 0.2, 0.3, 0.0)
+			var bp := back_point
+			_mi(_body, ProcMesh.capsule(0.14, 0.56), tank, bp, Vector3(0, 0, 90))
 			for x: float in [-0.18, 0.18]:
-				_mi(_body, ProcMesh.torus(0.135, 0.148, 20, 4), _worn(Color(0.95, 0.95, 0.92), 0.95, 0.1, 0.2, 0.0), bp + Vector3(x, 0, 0), Vector3(0, 0, 90))
+				_mi(_body, ProcMesh.torus(0.135, 0.148, 20, 4), _worn(blue, 0.95, 0.1, 0.2, 0.0), bp + Vector3(x, 0, 0), Vector3(0, 0, 90))
 			_mi(_body, ProcMesh.box(Vector3(0.24, 0.02, 0.05)), Mats.metal("dark_steel"), bp + Vector3(0, 0.14, 0))
 			var gauge := _node(_body, bp + Vector3(-0.11, 0.152, 0))
 			_fill_node = gauge
-			_mi(gauge, ProcMesh.box(Vector3(0.22, 0.01, 0.03)), Mats.lamp(Color(0.35, 0.75, 1.0), 1.8), Vector3(0.11, 0, 0))
+			_mi(gauge, ProcMesh.box(Vector3(0.22, 0.01, 0.03)), Mats.lamp(water, 1.5), Vector3(0.11, 0, 0))
 			gauge.set_meta("axis", "x")
-			_cable(_body, bp + Vector3(0.24, 0.0, -0.1), Vector3(0.36, 0.72, 0.0), Vector3(0.18, 0.76, -0.42), 0.02, Mats.rubber(Color(0.12, 0.12, 0.13)))
-			_mi(_body, ProcMesh.cyl(0.018, 0.018, 0.4, 8), Mats.metal("chrome"), Vector3(0, 0.76, -0.43), Vector3(0, 0, 90))
+			_cable(_body, bp + Vector3(0.24, 0.0, -0.1), Vector3(0.34, 0.7, 0.1), Vector3(0.24, 0.62, -0.44), 0.02, Mats.rubber(Color(0.12, 0.12, 0.13)))
+			_mi(_body, ProcMesh.cyl(0.018, 0.018, 0.5, 8), Mats.metal("chrome"), Vector3(0, 0.62, -0.45), Vector3(0, 0, 90))
 			for x: float in [-0.14, 0.0, 0.14]:
-				_mi(_body, ProcMesh.cyl(0.015, 0.022, 0.05, 8), _glow(Color(0.5, 0.8, 1.0), 1.0), Vector3(x, 0.74, -0.45), Vector3(-60, 0, 0))
+				_mi(_body, ProcMesh.cyl(0.015, 0.022, 0.05, 8), _glow(water, 1.0), Vector3(x * 1.5, 0.6, -0.47), Vector3(-60, 0, 0))
 			_stencil(_body, "H2O", bp + Vector3(0, 0, 0.143), Vector3.ZERO, 30)
-			nozzle_point = Vector3(0, 0.74, -0.48)
+			nozzle_point = Vector3(0, 0.6, -0.5)
 		"modern":
 			# A glossy backpack tank behind the visor head, level strip on top, hose to a front nozzle ring.
 			var white: Material = _gloss(Color(0.95, 0.95, 0.94), 0.25, 0.0, 0.6)
 			var dk: Material = _gloss(Color(0.07, 0.08, 0.09), 0.3, 0.4, 0.3)
-			var bp := Vector3(0, 0.63, 0.47)
+			var bp := back_point + Vector3(0, 0.01, 0)
 			_mi(_body, ProcMesh.capsule(0.15, 0.56), white, bp, Vector3(0, 0, 90))
 			for x: float in [-0.2, 0.2]:
-				_mi(_body, ProcMesh.torus(0.145, 0.16, 20, 4), _gloss(Color(1.0, 0.38, 0.26), 0.28), bp + Vector3(x, 0, 0), Vector3(0, 0, 90))
+				_mi(_body, ProcMesh.torus(0.145, 0.16, 20, 4), _gloss(blue, 0.28), bp + Vector3(x, 0, 0), Vector3(0, 0, 90))
 			_mi(_body, _rbox(Vector3(0.36, 0.02, 0.06), 0.01, 1), dk, bp + Vector3(0, 0.148, 0))
 			var strip := _node(_body, bp + Vector3(-0.16, 0.16, 0))
 			_fill_node = strip
-			_mi(strip, ProcMesh.box(Vector3(0.32, 0.012, 0.035)), _glow(Color(0.3, 0.85, 1.0), 2.5), Vector3(0.16, 0, 0))
+			_mi(strip, ProcMesh.box(Vector3(0.32, 0.012, 0.035)), _glow(water, 1.6), Vector3(0.16, 0, 0))
 			strip.set_meta("axis", "x")
-			_cable(_body, bp + Vector3(0.24, -0.02, -0.08), Vector3(0.38, 0.62, 0.0), Vector3(0.12, 0.6, -0.38), 0.016, dk)
-			_mi(_body, ProcMesh.cyl(0.03, 0.03, 0.08, 12), dk, Vector3(0.08, 0.6, -0.4), Vector3(90, 0, 0))
-			_mi(_body, ProcMesh.torus(0.025, 0.042, 16, 4), _glow(Color(0.3, 0.85, 1.0), 3.0), Vector3(0.08, 0.6, -0.445), Vector3(90, 0, 0))
-			nozzle_point = Vector3(0.08, 0.6, -0.46)
+			_cable(_body, bp + Vector3(0.24, -0.02, -0.08), Vector3(0.34, 0.7, 0.1), Vector3(0.29, 0.64, -0.34), 0.016, dk)
+			_mi(_body, ProcMesh.cyl(0.03, 0.03, 0.08, 12), dk, Vector3(0.29, 0.64, -0.37), Vector3(90, 0, 0))
+			_mi(_body, ProcMesh.torus(0.025, 0.042, 16, 4), _glow(water, 1.8), Vector3(0.29, 0.64, -0.415), Vector3(90, 0, 0))
+			nozzle_point = Vector3(0.29, 0.64, -0.43)
 		_:
 			# Mk IV: a floating glass orb of glowing water above the crown.
-			var orb_c: Vector3 = hopper_point + Vector3(0, 0.22, 0)
+			var orb_c: Vector3 = hopper_point + Vector3(0, 0.42, 0.17)
 			var orb := _floater(_body, orb_c, 0.02)
 			var glass := _mi(orb, ProcMesh.sphere(0.16, 24, 12), _glass(), Vector3.ZERO)
 			glass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			var inner := _node(orb, Vector3(0, -0.14, 0))
-			_mi(inner, ProcMesh.sphere(0.135, 20, 10), _glow(Color(0.3, 0.8, 1.0), 2.0), Vector3(0, 0.14, 0))
+			_mi(inner, ProcMesh.sphere(0.135, 20, 10), _glow(water, 1.4), Vector3(0, 0.14, 0))
 			_fill_node = inner
 			_mi(orb, ProcMesh.torus(0.16, 0.18, 28, 4), _gloss(Color(1.0, 0.76, 0.35), 0.2, 1.0, 0.0), Vector3.ZERO)
 			nozzle_point = emitter_point
@@ -267,24 +307,12 @@ static var _rbox_cache: Dictionary = {}
 
 
 static func _rbox(size: Vector3, radius: float, seg: int = 4) -> ArrayMesh:
+	# [planets] ProcMesh.rounded_box already winds its faces outward; the old extra flip here
+	# turned every rounded box inside out (the Skimmer's deck drew black, its hopper hollow).
 	var key: String = "%s|%.4f|%d" % [size, radius, seg]
-	if _rbox_cache.has(key):
-		return _rbox_cache[key]
-	var src: ArrayMesh = ProcMesh.rounded_box(size, radius, seg)
-	var arr: Array = src.surface_get_arrays(0)
-	for idx: int in [Mesh.ARRAY_VERTEX, Mesh.ARRAY_NORMAL, Mesh.ARRAY_COLOR]:
-		var a = arr[idx]
-		if a == null:
-			continue
-		for t: int in range(0, a.size(), 3):
-			var tmp = a[t + 1]
-			a[t + 1] = a[t + 2]
-			a[t + 2] = tmp
-		arr[idx] = a
-	var out := ArrayMesh.new()
-	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
-	_rbox_cache[key] = out
-	return out
+	if not _rbox_cache.has(key):
+		_rbox_cache[key] = ProcMesh.rounded_box(size, radius, seg)
+	return _rbox_cache[key]
 
 
 func _mi(parent: Node3D, mesh: Mesh, mat: Material, pos: Vector3, rot: Vector3 = Vector3.ZERO, scl: Vector3 = Vector3.ONE) -> MeshInstance3D:
@@ -381,69 +409,741 @@ func _round_eye(parent: Node3D, pos: Vector3, r: float, col: Color, bezel: Mater
 	_mi(_eye, ProcMesh.cyl(r * 0.35, r * 0.35, 0.014, 12), Mats.lamp(Color(1, 0.95, 0.85), 4.0), Vector3(r * 0.25, r * 0.25, -0.002), Vector3(90, 0, 0))
 
 
-# --- Scoopie ---------------------------------------------------------------------------
+# --- Workers: Scoopie and Haul Bug -----------------------------------------------------
+# [art6] Built in Blender (art/models/robots/build_workers.py -> workers.glb), same maker as Lumi:
+# pale chipped shells over dark mechanics, panel grooves, bolts, glow rings, a dark visor with two
+# round eyes. One machine per type; the four looks are its life: Mk I salvage (worn through, a side
+# cover missing, a patch plate, dim amber), Mk II restored (repainted, ear rings), Mk III modern
+# (clean lacquer, light strips, lit hubs), Mk IV hover (hover pods instead of wheels).
+# Material slots (glb surface names): paint, accent, bucket, trim, dark, steel, tyre, glass, lamp,
+# glow, eye. Colours and wear per look are in WORKER_LOOKS / WORKER_PAINT below.
 
-## Mk I: a hand-welded trough of mismatched panels on four different wheels, a tin-can eye on a bent pipe,
-## a car battery strapped to the back and a snow-shovel scoop.
-func _scoop_salvage() -> void:
-	var frame: Material = Mats.metal("dark_steel")
-	var tyre: Material = Mats.rubber()
-	var pipe: Material = _worn(Color(0.5, 0.5, 0.48), 0.2, 0.9, 0.6)
-	for x: float in [-0.21, 0.21]:
-		_mi(_body, ProcMesh.box(Vector3(0.045, 0.05, 0.68)), frame, Vector3(x, 0.2, 0))
-	for z: float in [-0.31, 0.31]:
-		_mi(_body, ProcMesh.box(Vector3(0.47, 0.04, 0.045)), frame, Vector3(0, 0.2, z))
-	# Mismatched wheels: a fat old tyre, a thin cart wheel, a caster and a painted pram wheel.
-	_rod(_body, Vector3(-0.3, 0.15, 0.25), Vector3(0.3, 0.13, 0.25), 0.018, frame)
-	_wheel(_body, Vector3(-0.31, 0.15, 0.25), 0.15, 0.09, tyre, _worn(Color(0.8, 0.2, 0.12), 0.7, 0.6))
-	_wheel(_body, Vector3(0.31, 0.13, 0.25), 0.13, 0.05, tyre, Mats.metal("steel"))
-	_rod(_body, Vector3(-0.21, 0.2, -0.27), Vector3(-0.25, 0.085, -0.27), 0.012, frame)
-	_wheel(_body, Vector3(-0.27, 0.085, -0.27), 0.085, 0.045, Mats.rubber(Color(0.75, 0.72, 0.65)), frame)
-	_rod(_body, Vector3(0.21, 0.2, -0.27), Vector3(0.26, 0.105, -0.27), 0.012, frame)
-	_wheel(_body, Vector3(0.27, 0.105, -0.27), 0.105, 0.05, tyre, _worn(Color(0.95, 0.75, 0.15), 0.8, 0.5))
-	# Trough hopper, every panel from a different scrap.
-	_mi(_body, ProcMesh.box(Vector3(0.5, 0.03, 0.56)), frame, Vector3(0, 0.24, 0))
-	_mi(_body, _rbox(Vector3(0.025, 0.36, 0.57), 0.01, 1), _worn(Color(0.38, 0.72, 0.55), 0.6, 0.7), Vector3(-0.255, 0.41, 0), Vector3(0, 0, -5))
-	_mi(_body, _rbox(Vector3(0.025, 0.33, 0.57), 0.01, 1), _worn(Color(0.82, 0.25, 0.16), 0.55, 0.8), Vector3(0.258, 0.4, 0), Vector3(0, 0, 6))
-	_mi(_body, _rbox(Vector3(0.53, 0.42, 0.025), 0.01, 1), _worn(Color(0.95, 0.7, 0.15), 0.6, 0.7), Vector3(0, 0.44, 0.285))
-	_mi(_body, _rbox(Vector3(0.52, 0.25, 0.025), 0.01, 1), _worn(Color(0.6, 0.6, 0.6), 0.1, 0.9), Vector3(0, 0.36, -0.285), Vector3(8, 0, 0))
-	# Riveted patch plate and rivets.
-	_mi(_body, ProcMesh.box(Vector3(0.012, 0.13, 0.17)), _worn(Color(0.35, 0.45, 0.75), 0.65, 0.6), Vector3(0.28, 0.46, 0.05), Vector3(0, 0, 6))
-	for p: Vector3 in [Vector3(0.29, 0.52, -0.02), Vector3(0.29, 0.52, 0.12), Vector3(0.276, 0.4, -0.02), Vector3(0.276, 0.4, 0.12)]:
-		_mi(_body, ProcMesh.sphere(0.008, 6, 3), Mats.metal("steel"), p)
-	_stencil(_body, "Nº7", Vector3(-0.08, 0.5, 0.299), Vector3.ZERO, 64, Color(0.15, 0.12, 0.1, 0.85))
-	hopper_point = Vector3(0, 0.55, 0)
-	# Car battery strapped to the back, wires everywhere.
-	_mi(_body, ProcMesh.box(Vector3(0.3, 0.02, 0.15)), frame, Vector3(0.04, 0.25, 0.37))
-	_mi(_body, _rbox(Vector3(0.22, 0.15, 0.13), 0.01, 1), _gloss(Color(0.07, 0.07, 0.08), 0.6, 0.0, 0.0), Vector3(0.05, 0.335, 0.37))
-	_mi(_body, ProcMesh.cyl(0.015, 0.015, 0.025, 8), Mats.lamp(Color(0.9, 0.15, 0.1), 0.3), Vector3(-0.02, 0.42, 0.37))
-	_mi(_body, ProcMesh.cyl(0.015, 0.015, 0.025, 8), Mats.metal("dark_steel"), Vector3(0.12, 0.42, 0.37))
-	_cable(_body, Vector3(-0.02, 0.43, 0.37), Vector3(-0.12, 0.72, 0.45), Vector3(-0.17, 0.62, 0.3), 0.009, Mats.rubber(Color(0.75, 0.1, 0.08)))
-	_cable(_body, Vector3(0.12, 0.43, 0.37), Vector3(0.36, 0.58, 0.2), Vector3(0.1, 0.6, -0.29), 0.008, Mats.rubber(Color(0.9, 0.75, 0.1)))
-	_cable(_body, Vector3(0.2, 0.3, 0.32), Vector3(0.3, 0.1, 0.1), Vector3(0.27, 0.3, -0.1), 0.007, Mats.rubber(Color(0.15, 0.35, 0.8)))
-	# Bent-pipe neck with a tin-can head.
-	_rod(_body, Vector3(-0.17, 0.4, 0.3), Vector3(-0.17, 0.82, 0.26), 0.022, pipe)
-	_mi(_body, ProcMesh.sphere(0.03, 8, 4), pipe, Vector3(-0.17, 0.82, 0.26))
-	_rod(_body, Vector3(-0.17, 0.82, 0.26), Vector3(-0.1, 0.9, 0.14), 0.022, pipe)
-	_head = _node(_body, Vector3(-0.09, 0.92, 0.1), Vector3(0, 0, 12))
-	_mi(_head, ProcMesh.cyl(0.075, 0.075, 0.15, 16), _worn(Color(0.85, 0.3, 0.2), 0.55, 0.7), Vector3.ZERO, Vector3(90, 0, 0))
-	_mi(_head, ProcMesh.torus(0.07, 0.08, 16, 4), Mats.metal("steel"), Vector3(0, 0, 0.04), Vector3(90, 0, 0))
-	_mi(_head, ProcMesh.box(Vector3(0.18, 0.012, 0.09)), _worn(Color(0.4, 0.4, 0.4), 0.1, 0.9), Vector3(0, 0.08, -0.06), Vector3(-12, 0, 0))
-	_round_eye(_head, Vector3(0, 0, -0.078), 0.045, AMBER, Mats.metal("chrome"))
-	_antenna = _node(_head, Vector3(0.03, 0.07, 0.03))
-	_rod(_antenna, Vector3.ZERO, Vector3(0.02, 0.13, 0.03), 0.004, Mats.metal("steel"), 5)
-	_mi(_antenna, ProcMesh.cyl(0.018, 0.018, 0.01, 10), _worn(Color(0.9, 0.15, 0.1), 0.8, 0.3), Vector3(0.02, 0.135, 0.03))
-	# Scoop arm: a pipe and a sawn-off snow shovel.
-	_arm = _node(_body, Vector3(0.0, 0.42, -0.31))
-	_mi(_arm, ProcMesh.cyl(0.025, 0.025, 0.2, 10), frame, Vector3.ZERO, Vector3(0, 0, 90))
-	_rod(_arm, Vector3(0.05, 0, 0), Vector3(0.05, -0.2, -0.22), 0.02, pipe)
-	_rod(_arm, Vector3(-0.05, 0, 0), Vector3(-0.07, -0.2, -0.22), 0.016, frame)
-	var shovel: Material = _worn(Color(0.95, 0.78, 0.2), 0.7, 0.5)
-	_mi(_arm, ProcMesh.box(Vector3(0.32, 0.014, 0.2)), shovel, Vector3(0, -0.25, -0.3), Vector3(-12, 0, 0))
-	for x: float in [-0.16, 0.16]:
-		_mi(_arm, ProcMesh.box(Vector3(0.012, 0.06, 0.2)), shovel, Vector3(x, -0.23, -0.3), Vector3(-12, 0, 0))
-	_mi(_arm, ProcMesh.box(Vector3(0.32, 0.08, 0.012)), shovel, Vector3(0, -0.2, -0.2), Vector3(-12, 0, 0))
-	emitter_point = _arm.position + Vector3(0, -0.25, -0.32)
+const WORKERS_PATH := "res://art/models/robots/workers.glb"
+const HERO_PAINT := preload("res://art/shaders/hero_paint.gdshader")
+const WORKER_FAR := preload("res://art/shaders/worker_far.gdshader")
+## Beyond this many metres from the camera a worker is one mesh (a few hundred triangles, one
+## draw) and its part animation rests.
+const FAR_M: float = 34.0
+## [r3] Wear per look. "amber": how far the type's eye glow leans to a dim old amber (the worn
+## Mk I), "eye" / "ring": glow energy of the eyes and of the ring and ear rings.
+const WORKER_LOOKS := {
+	"salvage": {"cover": 0.74, "rust": 0.75, "grime": 0.9, "dust": 0.65, "specks": 1.0, "edge": 0.9, "coat": 0.0, "amber": 0.35, "eye": 1.05, "ring": 1.2},
+	"restored": {"cover": 0.88, "rust": 0.35, "grime": 0.6, "dust": 0.45, "specks": 0.8, "edge": 0.65, "coat": 0.25, "amber": 0.0, "eye": 1.15, "ring": 1.8},
+	"modern": {"cover": 0.94, "rust": 0.15, "grime": 0.4, "dust": 0.3, "specks": 0.5, "edge": 0.45, "coat": 0.7, "amber": 0.0, "eye": 1.2, "ring": 2.2},
+	"hover": {"cover": 0.96, "rust": 0.1, "grime": 0.35, "dust": 0.25, "specks": 0.4, "edge": 0.4, "coat": 0.8, "amber": 0.0, "eye": 1.25, "ring": 2.5},
+}
+## [r3] The owner's look: [role colour, second colour] per type and look. The role colour paints
+## most of the body and the head (Scoopie warm yellow, Haul Bug orange, Seedling leaf green, Drip
+## water blue, Multibot graphite); the second paints the panels and trim (the old pale shell;
+## Multibot's muted violet). "eye": the
+## glow of the eyes and ear rings; "ring": the warm glow under the body; "worked" (optional): the
+## booms, bucket, fork and clamps (Multibot's muted violet), else a deeper role colour.
+## Seedling, Drip and Multibot are Scoopie bodies in their own paint (by type id, else the base).
+const WORKER_PAINT := {
+	"scoopie": {"salvage": [Color(0.74, 0.56, 0.2), Color(0.74, 0.7, 0.6)], "restored": [Color(0.93, 0.68, 0.13), Color(0.86, 0.83, 0.74)],
+		"modern": [Color(0.98, 0.72, 0.14), Color(0.92, 0.91, 0.88)], "hover": [Color(1.0, 0.76, 0.2), Color(0.95, 0.94, 0.92)],
+		"eye": Color(1.0, 0.74, 0.28), "ring": Color(1.0, 0.7, 0.3)},
+	"haulbug": {"salvage": [Color(0.74, 0.36, 0.15), Color(0.73, 0.69, 0.61)], "restored": [Color(0.92, 0.4, 0.12), Color(0.86, 0.83, 0.76)],
+		"modern": [Color(0.97, 0.43, 0.15), Color(0.92, 0.91, 0.88)], "hover": [Color(1.0, 0.47, 0.18), Color(0.95, 0.94, 0.92)],
+		"eye": Color(1.0, 0.55, 0.2), "ring": Color(1.0, 0.58, 0.26)},
+	"seedling": {"salvage": [Color(0.4, 0.5, 0.25), Color(0.74, 0.7, 0.6)], "restored": [Color(0.4, 0.6, 0.27), Color(0.86, 0.83, 0.74)],
+		"modern": [Color(0.43, 0.65, 0.3), Color(0.92, 0.91, 0.88)], "hover": [Color(0.47, 0.69, 0.33), Color(0.95, 0.94, 0.92)],
+		"eye": Color(0.62, 1.0, 0.45), "ring": Color(0.85, 0.9, 0.42)},
+	"drip": {"salvage": [Color(0.33, 0.47, 0.62), Color(0.74, 0.7, 0.6)], "restored": [Color(0.35, 0.53, 0.74), Color(0.86, 0.83, 0.74)],
+		"modern": [Color(0.38, 0.57, 0.79), Color(0.92, 0.91, 0.88)], "hover": [Color(0.42, 0.61, 0.83), Color(0.95, 0.94, 0.92)],
+		"eye": Color(0.66, 0.82, 1.0), "ring": Color(0.9, 0.82, 0.62)},
+	"multibot": {"salvage": [Color(0.34, 0.35, 0.39), Color(0.5, 0.43, 0.58)], "restored": [Color(0.38, 0.39, 0.44), Color(0.56, 0.47, 0.68)],
+		"modern": [Color(0.4, 0.41, 0.46), Color(0.6, 0.51, 0.72)], "hover": [Color(0.42, 0.43, 0.48), Color(0.63, 0.54, 0.75)],
+		"worked": Color(0.52, 0.41, 0.68), "eye": Color(0.8, 0.7, 1.0), "ring": Color(0.95, 0.75, 0.55)},
+}
+## Pivots and mounting points printed by build_workers.py (robot space, metres).
+const SC := {"head": Vector3(0, 0.7, -0.2), "eyes": Vector3(0, 0.839, -0.312), "antenna": Vector3(0.1, 0.925, -0.165), "boom": Vector3(0, 0.53, 0),
+	"bucket": Vector3(0, 0.2, -0.535), "ram_foot": Vector3(0.312, 0.25, 0.12), "ram_ear": Vector3(0.312, 0.4, -0.25), "wheel_r": 0.15,
+	"wheels": [Vector3(-0.355, 0.15, -0.25), Vector3(0.355, 0.15, -0.25), Vector3(-0.355, 0.15, 0.27), Vector3(0.355, 0.15, 0.27)],
+	"pods": [Vector3(-0.3, 0.1, -0.22), Vector3(0.3, 0.1, -0.22), Vector3(-0.3, 0.1, 0.26), Vector3(0.3, 0.1, 0.26)]}
+const HB := {"head": Vector3(0, 0.56, -0.4), "eyes": Vector3(0, 0.669, -0.522), "feeler": Vector3(0.11, 0.745, -0.4), "hinge": Vector3(0.465, 0.345, 0.3),
+	"fork": Vector3(0, 0.2, -0.6), "meter": Vector3(-0.24, 0.605, -0.005), "bed": Vector3(0, 0.335, 0.3), "wheel_r": 0.13,
+	"wheels": [Vector3(-0.4, 0.13, -0.36), Vector3(0.4, 0.13, -0.36), Vector3(-0.4, 0.13, 0.08), Vector3(0.4, 0.13, 0.08), Vector3(-0.4, 0.13, 0.5), Vector3(0.4, 0.13, 0.5)],
+	"pods": [Vector3(-0.33, 0.1, -0.3), Vector3(0.33, 0.1, -0.3), Vector3(-0.33, 0.1, 0.14), Vector3(0.33, 0.1, 0.14), Vector3(-0.33, 0.1, 0.52), Vector3(0.33, 0.1, 0.52)]}
+const CLAMP_OPEN: float = -0.5
+const CLAMP_SHUT: float = 0.16
+const HAUL_FULL: int = 6
+
+static var _wparts: Dictionary = {}
+static var _lamp_mat: StandardMaterial3D
+static var _visor_mat: StandardMaterial3D
+static var _glow_tex: GradientTexture2D
+static var _sun_dir := Vector3(-0.5, 0.6, 0.6)
+static var _sun_frame: int = -1000
+
+## True for the Blender-built bodies (Scoopie and Haul Bug bases).
+var _worker: bool = false
+var _base: Node3D
+var _far: MeshInstance3D
+var _far_mat: ShaderMaterial
+var _near: Array[MeshInstance3D] = []
+var _paint_mats: Array[ShaderMaterial] = []
+var _mats: Dictionary = {}
+var _ring_mat: StandardMaterial3D
+var _status_mat: StandardMaterial3D
+var _ground: MeshInstance3D
+var _ground_mat: StandardMaterial3D
+var _bucket: Node3D
+var _rams: Array = []          # [barrel node, rod node, foot (body space), ear (arm space)]
+var _clamps: Array[Node3D] = []
+var _feelers: Array[Node3D] = []
+var _meter: Node3D
+var _pods: Array[Node3D] = []
+var _bed_at := Vector3.ZERO
+# Motion with weight (see _animate_worker): everything below rides springs.
+var _spd_prev: float = 0.0
+var _acc: float = 0.0
+var _turn: float = 0.0
+var _fwd_prev := Vector3.ZERO
+var _sq: float = 0.0           # body height on its suspension (m)
+var _sq_v: float = 0.0
+var _pitch: float = 0.0
+var _pitch_v: float = 0.0
+var _roll: float = 0.0
+var _roll_v: float = 0.0
+var _arm_a: float = 0.0
+var _arm_v: float = 0.0
+var _curl: float = 0.0         # the bucket's tilt in the body's frame
+var _curl_v: float = 0.0
+var _cycle: float = 0.0
+var _was_working: bool = false
+var _head_yaw: float = 0.0
+var _head_yaw_v: float = 0.0
+var _head_pitch: float = 0.0
+var _head_pitch_v: float = 0.0
+var _glance: float = 0.0
+var _glance_t: float = 2.0
+var _whip: float = 0.0
+var _whip_v: float = 0.0
+var _load: int = 0
+var _load_seen: int = -1
+var _clamp: float = CLAMP_OPEN
+var _clamp_v: float = 0.0
+var _clamp_kick: float = 0.0
+var _bump_t: float = 0.0
+var _lod_t: float = 0.0
+var _is_far: bool = false
+var _dumped: bool = false
+## Life (set by BotLife on the globe; the defaults change nothing). `attend`: a world point the
+## head turns to (ZERO: none). `mood`: 0 at work or ready, 1 resting (head down, lids half shut,
+## lights low), 2 waiting for something it cannot get itself (slow looks left and right).
+## `pace`: this robot's own tempo for head moves and glances (about 0.85 to 1.2).
+const MOOD_READY: int = 0
+const MOOD_REST: int = 1
+const MOOD_WAIT: int = 2
+var attend := Vector3.ZERO
+var mood: int = MOOD_READY
+var pace: float = 1.0
+var _rest: float = 0.0         # 0 awake .. 1 settled
+var _plain_pitch: float = 0.0
+var _happy_t: float = 0.0     # [faces] > 0: the family face shows happy eyes (PlanetRobots.feel)
+
+
+## One small nod: a job done, or a hello. The antenna flicks and the springs take it.
+func nod(strength: float = 1.0) -> void:
+	_head_pitch_v -= 3.2 * strength
+	_whip_v += 5.0 * strength
+	_sq_v += 0.18 * strength
+	_happy_t = PlanetRobots.HAPPY_S
+
+
+static func _load_wparts() -> void:
+	if not _wparts.is_empty():
+		return
+	var inst: Node = (load(WORKERS_PATH) as PackedScene).instantiate()
+	for n: Node in inst.find_children("*", "MeshInstance3D", true, false):
+		var mi: MeshInstance3D = n
+		_wparts[str(mi.name)] = mi.mesh
+	inst.free()
+	# Fixed lamps (headlights, tail lights): their colour is in the vertex colours.
+	_lamp_mat = StandardMaterial3D.new()
+	_lamp_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_lamp_mat.vertex_color_use_as_albedo = true
+	_visor_mat = Mats.glass(Color(0.015, 0.02, 0.028, 1.0), 0.07)
+	_visor_mat.clearcoat_enabled = true
+	_visor_mat.clearcoat = 0.8
+	var g := Gradient.new()
+	g.set_color(0, Color(1, 1, 1, 1))
+	g.set_color(1, Color(0, 0, 0, 1))
+	g.add_point(0.3, Color(0.55, 0.55, 0.55, 1))
+	g.add_point(0.6, Color(0.16, 0.16, 0.16, 1))
+	_glow_tex = GradientTexture2D.new()
+	_glow_tex.gradient = g
+	_glow_tex.fill = GradientTexture2D.FILL_RADIAL
+	_glow_tex.fill_from = Vector2(0.5, 0.5)
+	_glow_tex.fill_to = Vector2(1.0, 0.5)
+	_glow_tex.width = 64
+	_glow_tex.height = 64
+
+
+## Triangles and draws of a worker body near and far (tests and the art report).
+static func worker_cost(base_type: String, p_look: String) -> Dictionary:
+	var v := RobotVisual.new()
+	v.build(base_type, p_look)
+	var near: int = 0
+	var draws: int = 1  # the ground glow
+	for mi: MeshInstance3D in v._near:
+		for s: int in mi.mesh.get_surface_count():
+			near += mi.mesh.surface_get_array_index_len(s) / 3
+		draws += mi.mesh.get_surface_count()
+	var far: int = v._far.mesh.surface_get_array_index_len(0) / 3
+	v.free()
+	return {"near": near, "far": far, "near_draws": draws, "far_draws": 2}
+
+
+func _hero(c: Color, seed_: float, lk: Dictionary, metal: float = 0.0, rough: float = 0.4, cover_add: float = 0.0) -> ShaderMaterial:
+	var m: ShaderMaterial = Mats.worn_paint(c, clampf(float(lk["cover"]) + cover_add, 0.0, 1.0), float(lk["rust"]), _seed + seed_, float(lk["grime"]))
+	m.shader = HERO_PAINT
+	m.set_shader_parameter("clearcoat", float(lk["coat"]) if metal < 0.5 else 0.0)
+	m.set_shader_parameter("paint_roughness", rough)
+	m.set_shader_parameter("paint_metallic", metal)
+	m.set_shader_parameter("dust", float(lk["dust"]))
+	m.set_shader_parameter("specks", float(lk["specks"]))
+	m.set_shader_parameter("edge_wear", float(lk["edge"]))
+	m.set_shader_parameter("metallic_bare", 0.3)
+	m.set_shader_parameter("rim_strength", 0.06)
+	m.set_shader_parameter("fade", 0.3 if look == "salvage" else 0.05)
+	m.set_shader_parameter("sun_dir", _sun_dir)
+	_paint_mats.append(m)
+	return m
+
+
+## A glb part as a MeshInstance3D under `parent`, at `pos`, with this robot's materials on its
+## surfaces (by surface material name).
+func _wpart(parent: Node3D, part: String, pos: Vector3 = Vector3.ZERO, shadow: bool = true) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	mi.mesh = _wparts[part]
+	mi.position = pos
+	for i: int in mi.mesh.get_surface_count():
+		var src: Material = mi.mesh.surface_get_material(i)
+		var key: String = src.resource_name if src else ""
+		if _mats.has(key):
+			mi.set_surface_override_material(i, _mats[key])
+	if not shadow:
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.visibility_range_end = FAR_M
+	mi.visibility_range_end_margin = 3.0
+	parent.add_child(mi)
+	_near.append(mi)
+	return mi
+
+
+func _build_worker(base_type: String) -> void:
+	_load_wparts()
+	_worker = true
+	var pre: String = "sc_" if base_type == "scoopie" else "hb_"
+	var a: Dictionary = SC if base_type == "scoopie" else HB
+	var lk: Dictionary = WORKER_LOOKS[look]
+	# [r3] Paint by type (Seedling, Drip, Multibot have their own), else the base body's.
+	var paint: Dictionary = WORKER_PAINT[type_id] if WORKER_PAINT.has(type_id) else WORKER_PAINT[base_type]
+	var cols: Array = paint[look]
+	var eye_c: Color = (paint["eye"] as Color).lerp(AMBER, float(lk["amber"]))
+	var glow: Color = (paint["ring"] as Color).lerp(AMBER, float(lk["amber"]))
+	var lit: bool = look in ["modern", "hover"]
+	_ring_mat = _glow(glow, float(lk["ring"]))
+	_beacon_mat = Mats.lamp(AMBER, 1.5)
+	_status_mat = Mats.lamp(glow, 1.0)
+	# The role colour paints the shell ("paint") and the second colour the panels ("accent"); the
+	# booms, clamps, fork and bucket are worked parts in a deeper, more worn role colour.
+	var role: Color = cols[0]
+	_mats = {
+		"paint": _hero(role, 3.0, lk, 0.0, 0.36),
+		"accent": _hero(cols[1], 11.0, lk, 0.0, 0.38, -0.02),
+		"bucket": _hero((paint["worked"] as Color).darkened(0.08) if paint.has("worked") else role.darkened(0.12), 17.0, lk, 0.1, 0.4, -0.08),
+		"trim": _hero(Color(0.16, 0.17, 0.19), 7.0, lk, 0.35, 0.42, 0.05),
+		"dark": _hero(Color(0.1, 0.105, 0.115), 5.0, lk, 0.85, 0.3, 0.1),
+		"steel": Mats.metal("steel"),
+		"tyre": Mats.rubber(),
+		"glass": _visor_mat,
+		"lamp": _lamp_mat,
+		"glow": _glow(glow, 2.6),
+	}
+	var worked: ShaderMaterial = _hero(paint.get("worked", role.darkened(0.06)), 13.0, lk, 0.0, 0.4, -0.04)
+	(_mats["bucket"] as ShaderMaterial).set_shader_parameter("edge_wear", 1.0)
+	# The mechanics chip to dark steel, not to the shell's warm primer, and rust less.
+	for key: String in ["trim", "dark"]:
+		var dm: ShaderMaterial = _mats[key]
+		dm.set_shader_parameter("chip_color", Color(0.2, 0.19, 0.185))
+		dm.set_shader_parameter("rust_amount", float(lk["rust"]) * 0.4)
+		dm.set_shader_parameter("paint_coverage", clampf(float(lk["cover"]) + 0.14, 0.0, 0.98))
+		dm.set_shader_parameter("dust", float(lk["dust"]) * 0.6)
+	# Unsprung: axles and wheels (hover pods hang on the body instead). The body rides above.
+	_base = _node(self, Vector3.ZERO)
+	move_child(_base, 0)
+	if not hover:
+		_wpart(_base, pre + "base")
+		for p: Vector3 in a["wheels"]:
+			var w := _node(_base, p)
+			w.set_meta("r", float(a["wheel_r"]))
+			_wpart(w, pre + "tyre")
+			if lit:
+				_wpart(w, pre + "hub_glow", Vector3.ZERO, false)
+			_wheels.append(w)
+	else:
+		for p: Vector3 in a["pods"]:
+			var pod := _node(_body, p)
+			_wpart(pod, pre + "pod")
+			_wpart(pod, pre + "pod_glow", Vector3.ZERO, false)
+			_pods.append(pod)
+	# [r3] Two-tone: the body's trim panels in the second (pale) colour over the role colour.
+	var dark_trim: Material = _mats["trim"]
+	_mats["trim"] = _hero((cols[1] as Color).darkened(0.04), 19.0, lk, 0.0, 0.4, -0.02)
+	_wpart(_body, pre + "body")
+	_mats["trim"] = dark_trim
+	_wpart(_body, pre + "lamps", Vector3.ZERO, false)
+	if lit:
+		_wpart(_body, pre + "body_glow", Vector3.ZERO, false)
+	if look == "salvage":
+		# The patch plate and the loose cable come off another machine: its paint.
+		var own: Material = _mats["accent"]
+		_mats["accent"] = _hero(Color(0.3, 0.5, 0.5), 23.0, lk, 0.0, 0.5, -0.1)
+		_wpart(_body, pre + "patch")
+		_wpart(_body, pre + "guts", Vector3.ZERO, false)
+		_mats["accent"] = own
+	_wpart(_body, pre + "ring", Vector3.ZERO, false).set_surface_override_material(0, _ring_mat)
+	_wpart(_body, pre + "status", Vector3.ZERO, false).set_surface_override_material(0, _status_mat)
+	# [r3] Head: the family face (PlanetRobots.face: a big round shell in the role colour, a dark
+	# glossy visor, two glowing crescent eyes, ear discs with a lit ring) on a short dark neck at
+	# the old head pivot. _head stays the neck, so the head nods and glances from below; the face
+	# sets _eye / _eye_mat (blink, rest). Its meshes join the near set (far view, budget): the eyes,
+	# the ear discs and the ear rings are merged to one mesh each, the shell and discs get vertex
+	# colours (soft occlusion, no edges) for the hero paint, all cached with the glb parts.
+	var sc: bool = base_type == "scoopie"
+	var hw: float = 0.52 if sc else 0.5
+	_head = _node(_body, a["head"])
+	var neck := MeshInstance3D.new()
+	if not _wparts.has("r3_neck"):
+		var nk := ArrayMesh.new()
+		nk.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, ProcMesh.cyl(0.085, 0.11, 0.16, 12).surface_get_arrays(0))
+		_wparts["r3_neck"] = nk
+	neck.mesh = _wparts["r3_neck"]
+	neck.position = Vector3(0, 0.05, 0.0)
+	neck.material_override = _mats["dark"]
+	neck.visibility_range_end = FAR_M
+	neck.visibility_range_end_margin = 3.0
+	_head.add_child(neck)
+	_near.append(neck)
+	var head_at := Vector3(0, 0.175, -0.01) if sc else Vector3(0, 0.2, -0.02)
+	var face: Node3D = PlanetRobots.face(self, _head, head_at, hw, _hero(role, 29.0, lk, 0.0, 0.34, 0.02), _mats["trim"], eye_c,
+		{"antenna": false, "squash": 0.8, "energy": float(lk["eye"])})
+	_head = face.get_parent()
+	var vcol := func(m: Mesh, key: String) -> Mesh:
+		if not _wparts.has(key):
+			var arr: Array = m.surface_get_arrays(0)
+			var nrm: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
+			var vc := PackedColorArray()
+			vc.resize(nrm.size())
+			for i: int in nrm.size():
+				vc[i] = Color(lerpf(0.55, 1.0, smoothstep(-0.9, 0.25, nrm[i].y)), 0.12, 0.0, 1.0)
+			arr[Mesh.ARRAY_COLOR] = vc
+			var am := ArrayMesh.new()
+			am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+			_wparts[key] = am
+		return _wparts[key]
+	var groups: Dictionary = {}
+	for n: Node in face.find_children("*", "MeshInstance3D", true, false):
+		var fm: MeshInstance3D = n
+		var gk: String = "%s|%d" % [fm.get_parent().name, fm.material_override.get_instance_id()]
+		if not groups.has(gk):
+			groups[gk] = []
+		(groups[gk] as Array).append(fm)
+	var gi: int = 0
+	for gk: String in groups:
+		var ms: Array = groups[gk]
+		var key: String = "r3_face_%.3f_%d" % [hw, gi]
+		gi += 1
+		# The eyes stay two meshes: the face's expressions swap each eye's shape.
+		if ms.size() > 1 and (ms[0] as MeshInstance3D).get_parent() != _eye:
+			if not _wparts.has(key):
+				var st := SurfaceTool.new()
+				for m: MeshInstance3D in ms:
+					st.append_from(m.mesh, 0, m.transform)
+				_wparts[key] = st.commit()
+			(ms[0] as MeshInstance3D).mesh = _wparts[key]
+			(ms[0] as MeshInstance3D).transform = Transform3D.IDENTITY
+			for m: MeshInstance3D in ms.slice(1):
+				m.get_parent().remove_child(m)
+				m.free()
+			ms = [ms[0]]
+		for fm: MeshInstance3D in ms:
+			if fm.material_override is ShaderMaterial:
+				fm.mesh = vcol.call(fm.mesh, key + "_vc")
+			elif not fm.mesh is ArrayMesh:
+				if not _wparts.has(key):
+					var am := ArrayMesh.new()
+					am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, fm.mesh.surface_get_arrays(0))
+					_wparts[key] = am
+				fm.mesh = _wparts[key]
+			fm.visibility_range_end = FAR_M
+			fm.visibility_range_end_margin = 3.0
+			_near.append(fm)
+	var top: Vector3 = head_at + Vector3(0, hw * 0.8 * 0.5, 0)
+	if sc:
+		# The old whip antenna with its amber beacon, up on the new crown.
+		_antenna = _node(_head, top + Vector3(0.11, -0.035, 0.05))
+		_antenna.scale = Vector3.ONE * 1.6
+		_wpart(_antenna, pre + "antenna", Vector3.ZERO, false)
+		_wpart(_antenna, pre + "beacon", Vector3.ZERO, false).set_surface_override_material(0, _beacon_mat)
+		_mats["accent"] = worked
+		_arm = _node(_body, a["boom"])
+		_wpart(_arm, pre + "boom")
+		_bucket = _node(_arm, (a["bucket"] as Vector3) - (a["boom"] as Vector3))
+		_wpart(_bucket, pre + "bucket")
+		for s: float in [-1.0, 1.0]:
+			var foot: Vector3 = (a["ram_foot"] as Vector3) * Vector3(s, 1, 1)
+			var ear: Vector3 = ((a["ram_ear"] as Vector3) - (a["boom"] as Vector3)) * Vector3(s, 1, 1)
+			var barrel := _node(_body, foot)
+			_wpart(barrel, pre + "ram_cyl", Vector3.ZERO, false)
+			var rod := _node(_body, foot)
+			_wpart(rod, pre + "ram_rod", Vector3.ZERO, false)
+			_rams.append([barrel, rod, foot, ear])
+		hopper_point = Vector3(0, 0.66, 0.12)
+		back_point = Vector3(0, 0.62, 0.62)
+		emitter_point = Vector3(0, 0.1, -0.74)
+		nozzle_point = Vector3(0, 0.5, -0.5)
+		fork_point = Vector3(0, 0.12, -0.72)
+		_aim_rams()
+	else:
+		for s: float in [-1.0, 1.0]:
+			# Two feelers up on the crown of the new head.
+			var f := _node(_head, top + Vector3(s * 0.12, -0.03, 0.03))
+			f.scale = Vector3(s * 1.5, 1.5, 1.5)
+			_wpart(f, pre + "feeler", Vector3.ZERO, false)
+			if s > 0.0:
+				_wpart(f, pre + "beacon", Vector3.ZERO, false).set_surface_override_material(0, _beacon_mat)
+			_feelers.append(f)
+		_mats["accent"] = worked
+		_arm = _node(_body, a["fork"])
+		_wpart(_arm, pre + "fork")
+		for s: float in [-1.0, 1.0]:
+			var c := _node(_body, (a["hinge"] as Vector3) * Vector3(s, 1, 1))
+			_wpart(c, pre + ("clamp_r" if s > 0.0 else "clamp_l"))
+			c.set_meta("side", s)
+			c.rotation.z = CLAMP_OPEN * s
+			_clamps.append(c)
+		_meter = _node(_body, a["meter"])
+		_wpart(_meter, pre + "meter", Vector3.ZERO, false).set_surface_override_material(0, _status_mat)
+		_meter.scale.x = 0.001
+		_meter.visible = false
+		_bed_at = a["bed"]
+		# SphereBales stacks the bales 0.12 m above the hopper point: on the deck.
+		hopper_point = _bed_at - Vector3(0, 0.12, 0)
+		fork_point = Vector3(0, 0.125, -0.8)
+		emitter_point = Vector3(0, 0.45, -0.62)
+	# One cheap mesh for the far view.
+	_far = MeshInstance3D.new()
+	_far.mesh = _wparts[pre + "far"]
+	_far_mat = ShaderMaterial.new()
+	_far_mat.shader = WORKER_FAR
+	# [r3] Far away the shell and the worked parts (the far mesh's "accent": booms, bucket, fork)
+	# are both the role colour, so a robot is told by its colour across the field.
+	_far_mat.set_shader_parameter("paint", role)
+	_far_mat.set_shader_parameter("accent", role.darkened(0.12))
+	_far_mat.set_shader_parameter("glow", glow)
+	_far.material_override = _far_mat
+	_far.visibility_range_begin = FAR_M
+	_far.visibility_range_begin_margin = 3.0
+	add_child(_far)
+	# The ring's light on the ground (the owner's world target: a robot's glow on the ground under it).
+	_ground = MeshInstance3D.new()
+	var q := PlaneMesh.new()
+	# [a1] Wider than the robot: under the chassis the glow is hidden from the play camera, so what
+	# reads is the spill round it (it was the robot's own footprint: nothing showed).
+	q.size = Vector2(2.9, 3.4) if base_type == "haulbug" else Vector2(2.8, 3.0)
+	_ground.mesh = q
+	_ground_mat = StandardMaterial3D.new()
+	_ground_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_ground_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_ground_mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	_ground_mat.albedo_texture = _glow_tex
+	_ground_mat.disable_receive_shadows = true
+	_ground.material_override = _ground_mat
+	_ground.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# Just under the ring, above the litter and slabs the robot stands among.
+	_ground.position = Vector3(0, 0.09, 0.05)
+	add_child(_ground)
+	_glance_t = randf_range(0.5, 3.0)
+	_tint_ground()
+
+
+## Bales on the Haul Bug's bed. The globe's crew hangs them as a "Cargo" node next to the visual,
+## which animate() counts; previews and tests call this.
+func set_load(n: int) -> void:
+	_load = maxi(n, 0)
+
+
+## The rams between the tub and the booms: each barrel looks at its boom ear, each rod back.
+func _aim_rams() -> void:
+	if _arm == null:
+		return
+	for r: Array in _rams:
+		var foot: Vector3 = r[2]
+		var ear: Vector3 = _arm.transform * (r[3] as Vector3)
+		var d: Vector3 = ear - foot
+		if d.length_squared() < 0.0001:
+			continue
+		(r[0] as Node3D).transform = Transform3D(Basis.looking_at(d, Vector3.UP), foot)
+		(r[1] as Node3D).transform = Transform3D(Basis.looking_at(-d, Vector3.UP), ear)
+
+
+func _tint_ground() -> void:
+	if _ring_mat == null or _ground_mat == null:
+		return
+	var c: Color = _ring_mat.emission
+	var k: float = 0.62 + 0.14 * float(_ring_mat.get_meta("base"))
+	_ground_mat.albedo_color = Color(c.r * k, c.g * k, c.b * k, 1.0)
+	if _far_mat != null:
+		_far_mat.set_shader_parameter("glow", c)
+
+
+## A few times a second: near or far, the glow on the ground (the Locker can recolour the lights),
+## the sun for the paint's rim.
+func _slow_tick() -> void:
+	_tint_ground()
+	if not is_inside_tree():
+		return
+	var cam: Camera3D = get_viewport().get_camera_3d()
+	_is_far = cam != null and cam.global_position.distance_squared_to(global_position) > (FAR_M + 2.0) * (FAR_M + 2.0)
+	# [a1] The glow lies on the floor that is really under the robot (a pad deck, a street slab):
+	# one ray down, a few times a second. It sat at a fixed 9 cm over the robot's origin, which on
+	# the globe is under the drawn ground almost everywhere, so it never showed there.
+	if _ground != null and not _is_far:
+		var up: Vector3 = global_basis.y.normalized()
+		var q := PhysicsRayQueryParameters3D.create(global_position + up * 0.35, global_position - up * 1.5)
+		q.collide_with_areas = false
+		var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(q)
+		var gy: float = 0.0
+		if not hit.is_empty():
+			gy = ((hit["position"] as Vector3) - global_position).dot(up)
+		_ground.position.y = clampf(gy, -0.5, 0.3) + 0.04
+	var f: int = Engine.get_process_frames()
+	if f - _sun_frame > 240:
+		_sun_frame = f
+		for n: Node in get_tree().root.find_children("*", "DirectionalLight3D", true, false):
+			var sun: DirectionalLight3D = n
+			if sun.visible and sun.light_energy > 0.05:
+				_sun_dir = sun.global_transform.basis.z.normalized()
+				break
+	for m: ShaderMaterial in _paint_mats:
+		m.set_shader_parameter("sun_dir", _sun_dir)
+
+
+## Scoop cycle: [until phase, boom angle, bucket tilt (body frame), body pitch]. Dip and tip the
+## lip down (anticipation), crowd in and curl, throw the booms over the head, flick the bucket
+## into the hopper, hang a beat, come back down.
+const SCOOP_KEYS: Array = [
+	[0.1, -0.03, -0.12, 0.035],
+	[0.3, -0.03, 0.55, -0.05],
+	[0.56, 2.12, 0.75, 0.03],
+	[0.7, 2.12, 2.75, 0.05],
+	[0.78, 2.0, 2.5, 0.0],
+	[1.0, 0.0, 0.1, 0.0],
+]
+const SCOOP_S: float = 2.7
+
+
+func _animate_worker(speed: float, working: bool, delta: float) -> void:
+	var dt: float = minf(delta, 0.05)
+	for w: Node3D in _wheels:
+		w.rotation.x -= speed * delta / float(w.get_meta("r", 0.12))
+	# Level of detail: far away the single mesh shows and the springs rest.
+	_lod_t -= delta
+	if _lod_t <= 0.0:
+		_lod_t = 0.4 + fmod(_seed, 0.2)
+		_slow_tick()
+	if _is_far:
+		_spd_prev = speed
+		return
+	# What the body feels: acceleration along its way and its turn rate.
+	_acc = lerpf(_acc, clampf((speed - _spd_prev) / maxf(delta, 0.001), -8.0, 8.0), clampf(delta * 9.0, 0.0, 1.0))
+	_spd_prev = speed
+	if is_inside_tree():
+		var f: Vector3 = -global_basis.z
+		var rate: float = 0.0
+		if _fwd_prev != Vector3.ZERO and delta > 0.0001:
+			rate = clampf(_fwd_prev.signed_angle_to(f, global_basis.y.normalized()) / delta, -5.0, 5.0)
+		_fwd_prev = f
+		_turn = lerpf(_turn, rate, clampf(delta * 7.0, 0.0, 1.0))
+	# The Haul Bug's load: the crew's Cargo node (two meshes a bale) sits on the bed and rides the body.
+	var cargo: Node3D = null
+	if not _clamps.is_empty():
+		var par: Node = get_parent()
+		cargo = par.get_node_or_null("Cargo") as Node3D if par != null else null
+		if cargo != null and cargo.is_queued_for_deletion():
+			cargo = null
+		if cargo != null:
+			_load = cargo.get_child_count() / 2
+		elif par is SphereBot:
+			_load = 0
+		if _load != _load_seen:
+			if _load_seen >= 0:
+				# A bale lands: the bed drops under it and bounces; taken off, it springs up. The
+				# clamps let go for a moment either way.
+				_sq_v += -0.55 if _load > _load_seen else 0.4
+				_pitch_v += -0.5 if _load > _load_seen else 0.3
+				_clamp_kick = 0.5
+			_load_seen = _load
+	var heavy: float = 1.0 + 0.2 * minf(float(_load), 8.0)
+	_rest = move_toward(_rest, 1.0 if mood == MOOD_REST and speed < 0.15 and not working else 0.0, delta * (0.5 if mood == MOOD_REST else 2.5))
+	var sag: float = -0.0065 * minf(float(_load), 8.0) - 0.014 * _rest
+	# Road: small knocks through the suspension while it rolls (the worn Mk I rattles more).
+	_bump_t -= delta * minf(speed, 3.5)
+	if _bump_t <= 0.0 and speed > 0.2 and not hover:
+		_bump_t = randf_range(0.5, 1.4)
+		var k: float = 1.5 if look == "salvage" else 1.0
+		_sq_v += randf_range(-0.16, 0.1) * k / heavy
+		_roll_v += randf_range(-0.35, 0.35) * k / heavy
+	# Targets for the tool.
+	var arm_to: float = 0.0
+	var curl_to: float = 0.06
+	var lunge: float = 0.0
+	if _bucket != null:
+		if working:
+			if not _was_working:
+				_cycle = 0.0
+			_cycle = fmod(_cycle + delta / SCOOP_S, 1.0)
+			var from: Array = [0.0, 0.0, 0.1, 0.0]
+			for key: Array in SCOOP_KEYS:
+				if _cycle <= float(key[0]):
+					var u: float = smoothstep(0.0, 1.0, (_cycle - float(from[0])) / maxf(float(key[0]) - float(from[0]), 0.001))
+					arm_to = lerpf(float(from[1]), float(key[1]), u)
+					curl_to = lerpf(float(from[2]), float(key[2]), u)
+					lunge = lerpf(float(from[3]), float(key[3]), u)
+					break
+				from = key
+			# The load leaves the bucket: the body rocks back and the suspension takes it.
+			if _cycle > 0.62 and not _dumped:
+				_dumped = true
+				_sq_v -= 0.3
+				_pitch_v += 0.6
+			elif _cycle < 0.3:
+				_dumped = false
+		else:
+			_cycle = 0.0
+			_dumped = false
+			# Under way the bucket is carried a hand off the ground, tipped back.
+			var carry: float = clampf(speed * 0.6, 0.0, 1.0)
+			arm_to = lerpf(0.0, 0.16, carry) + sin(_t * 0.8 + _seed) * 0.008
+			curl_to = lerpf(0.06, 0.42, carry)
+	elif _arm != null:
+		# Haul Bug: the fork rides a little up under way and works up and down when it loads.
+		arm_to = (0.045 + 0.04 * sin(_t * 3.0)) if working else (0.03 if speed > 0.3 else 0.0)
+	_was_working = working
+	# Springs. Suspension (softer and slower under load), pitch from acceleration, roll from turns.
+	_sq_v += (-(170.0 / heavy) * (_sq - sag) - (10.0 / sqrt(heavy)) * _sq_v) * dt
+	_sq = clampf(_sq + _sq_v * dt, -0.09, 0.05)
+	var pitch_to: float = clampf(_acc * 0.013, -0.085, 0.085) + lunge
+	_pitch_v += ((pitch_to - _pitch) * 95.0 - _pitch_v * 7.5) * dt
+	_pitch = clampf(_pitch + _pitch_v * dt, -0.16, 0.16)
+	var roll_to: float = clampf(-_turn * speed * 0.016, -0.07, 0.07)
+	_roll_v += ((roll_to - _roll) * 85.0 - _roll_v * 8.0) * dt
+	_roll = clampf(_roll + _roll_v * dt, -0.12, 0.12)
+	var bob: float = sin(_t * 2.2 + _seed) * 0.03 if hover else 0.0
+	_body.position = Vector3(0, _sq + bob, lunge * 0.5)
+	_body.rotation = Vector3(_pitch - (clampf(speed * 0.03, 0.0, 0.08) if hover else 0.0),
+		0.0,
+		_roll + (sin(_t * 1.3 + _seed) * 0.02 if hover else 0.0))
+	if cargo != null:
+		cargo.transform = transform * _body.transform * Transform3D(Basis.IDENTITY, _bed_at + Vector3(0, 0.005, 0))
+	# Booms and bucket: springs chase the keys, so the throw overshoots and the bucket follows through.
+	if _bucket != null:
+		_arm_v += ((arm_to - _arm_a) * 130.0 - _arm_v * 13.0) * dt
+		_arm_a = clampf(_arm_a + _arm_v * dt, -0.14, 2.3)
+		_curl_v += ((curl_to - _curl) * 210.0 - _curl_v * 14.0 - _arm_v * 3.0) * dt
+		_curl = clampf(_curl + _curl_v * dt, -0.6, 3.1)
+		_arm.rotation.x = _arm_a
+		# Up to the top the bucket is held level against the boom's swing; then it tips over.
+		_bucket.rotation.x = clampf(_curl - _arm_a, -1.7, 1.0)
+		_aim_rams()
+	elif _arm != null:
+		_arm_v += ((arm_to - _arm_a) * 120.0 - _arm_v * 11.0) * dt
+		_arm_a = clampf(_arm_a + _arm_v * dt, -0.02, 0.16)
+		_arm.position.y = float((HB["fork"] as Vector3).y) + _arm_a
+	# Clamps: open wide when empty, shut on a load; they let go and take hold again when it changes.
+	if not _clamps.is_empty():
+		_clamp_kick = maxf(0.0, _clamp_kick - delta)
+		var c_to: float = CLAMP_OPEN if _load <= 0 else (CLAMP_OPEN * 0.6 if _clamp_kick > 0.2 else CLAMP_SHUT)
+		_clamp_v += ((c_to - _clamp) * 140.0 - _clamp_v * 11.0) * dt
+		_clamp = clampf(_clamp + _clamp_v * dt, -0.8, 0.22)
+		for c: Node3D in _clamps:
+			c.rotation.z = _clamp * float(c.get_meta("side", 1.0))
+		if _meter != null:
+			var want: float = clampf(float(_load) / float(HAUL_FULL), 0.0, 1.0)
+			_meter.visible = want > 0.0
+			_meter.scale.x = lerpf(_meter.scale.x, maxf(want, 0.001), clampf(delta * 6.0, 0.0, 1.0))
+	# Head: watches the work (down at the dig, up after the throw), leads a turn, glances about.
+	if _head != null:
+		_glance_t -= delta * pace
+		if _glance_t <= 0.0:
+			var still: bool = speed < 0.15 and not working
+			var wide: float = 1.35 if mood == MOOD_WAIT else 1.0
+			_glance = 0.0 if (_glance != 0.0 or not still or _rest > 0.3) else randf_range(0.3, 0.75) * wide * (1.0 if randf() < 0.5 else -1.0)
+			_glance_t = randf_range(0.7, 1.8) * wide if _glance != 0.0 else randf_range(2.2, 5.5) / wide
+		if speed > 0.15 or working:
+			_glance = 0.0
+		var yaw_to: float = _glance + clampf(_turn * 0.16, -0.4, 0.4) + (sin(_t * 0.9 + _seed) * 0.25 if idle else 0.0)
+		var pit_to: float = -_pitch * 0.9 - _sq * 2.0 - 0.2 * _rest
+		if attend != Vector3.ZERO and not working and is_inside_tree():
+			# Something worth a look (Lumi): the head turns to it as far as the neck goes.
+			var l: Vector3 = (_body.global_transform * Transform3D(Basis.IDENTITY, _head.position)).affine_inverse() * attend
+			var flat: float = Vector2(l.x, l.z).length()
+			if flat > 0.2:
+				yaw_to = clampf(atan2(-l.x, -l.z), -1.0, 1.0) + clampf(_turn * 0.16, -0.4, 0.4)
+				pit_to += clampf(atan2(l.y, flat), -0.3, 0.45)
+		# [r3] The big head ducks into its collar while the booms throw the bucket over it (and
+		# peeks up at it), then pops back up when they come down.
+		var duck: float = smoothstep(0.3, 0.9, _arm_a) if _bucket != null else 0.0
+		if working and _bucket != null:
+			pit_to += lerpf(-0.42, 0.3, smoothstep(0.3, 1.6, _arm_a)) - 0.12 * duck
+		elif working:
+			pit_to -= 0.2
+		_head_yaw_v += ((yaw_to - _head_yaw) * 75.0 * pace - _head_yaw_v * 10.5) * dt
+		_head_yaw = clampf(_head_yaw + _head_yaw_v * dt, -1.0, 1.0)
+		_head_pitch_v += ((pit_to - _head_pitch) * 60.0 - _head_pitch_v * 8.0) * dt
+		_head_pitch = clampf(_head_pitch + _head_pitch_v * dt, -0.6, 0.5)
+		_head.rotation = Vector3(_head_pitch, _head_yaw, -_roll * 0.6)
+		if _bucket != null:
+			_head.position = (SC["head"] as Vector3) + Vector3(0, -0.15, 0.07) * duck
+	# Antenna and feelers whip against the motion.
+	_whip_v += ((-_acc * 0.035 - _sq_v * 0.5 - _whip) * 90.0 - _whip_v * 4.5) * dt
+	_whip = clampf(_whip + _whip_v * dt, -0.6, 0.6)
+	if _antenna != null:
+		_antenna.rotation = Vector3(_whip + cos(_t * 5.3) * 0.02, 0, _roll * 2.0 + sin(_t * 7.0) * 0.02 * minf(speed, 1.5))
+	for i: int in _feelers.size():
+		_feelers[i].rotation = Vector3(_whip * 0.9 + sin(_t * 1.7 + i * 1.3 + _seed) * 0.05, 0, (_roll * 2.0 + sin(_t * 1.1 + i * 2.0) * 0.04) * _feelers[i].scale.x)
+	# Lights: eyes blink and brighten at work; the ring breathes; the status light tells the job.
+	if _eye != null and _eye_mat != null:
+		var cyc: float = fmod(_t + _blink_phase, 4.2)
+		var blink: bool = cyc < 0.12 or (cyc > 0.3 and cyc < 0.4 and int(_blink_phase * 10.0) % 2 == 0)
+		_eye.scale.y = lerpf(_eye.scale.y, 0.1 if blink else lerpf(1.0, 0.42, _rest), clampf(delta * 30.0, 0.0, 1.0))
+		var e: float = float(_eye_mat.get_meta("base"))
+		var sputter: bool = look == "salvage" and fmod(_t * 1.7 + _blink_phase, 5.0) < 0.3 and sin(_t * 60.0) > 0.0
+		_eye_mat.emission_energy_multiplier = e * (0.3 if sputter else (1.2 if working else lerpf(1.0, 0.5, _rest)))
+	var pulse: float = 0.88 + 0.12 * sin(_t * 2.6 + _seed)
+	for m: StandardMaterial3D in _glow_mats:
+		if m != _eye_mat:
+			m.emission_energy_multiplier = float(m.get_meta("base")) * pulse * (1.25 if working and m == _ring_mat else 1.0)
+	if _status_mat != null:
+		# Working: a quick amber beat. Rolling or loaded: steady. Parked: a slow breath.
+		if working:
+			_status_mat.emission = AMBER
+			_status_mat.emission_energy_multiplier = 0.6 + 2.4 * (1.0 if fmod(_t, 0.5) < 0.25 else 0.0)
+		else:
+			_status_mat.emission = _ring_mat.emission
+			_status_mat.emission_energy_multiplier = 1.8 if speed > 0.15 or _load > 0 else (0.9 + 0.5 * sin(_t * 1.4 + _seed)) * lerpf(1.0, 0.45, _rest)
+			if mood == MOOD_WAIT and speed < 0.15:
+				# Waiting on the player: amber like work, but a slow even swell, not the work beat.
+				_status_mat.emission = AMBER
+				_status_mat.emission_energy_multiplier = 1.1 + 0.9 * sin(_t * 2.1)
+	if _beacon_mat != null:
+		_beacon_mat.emission_energy_multiplier = 0.8 + (2.4 if fmod(_t + _seed, 1.4) < 0.15 else 0.0)
+	if _beam and _beam.visible:
+		_beam_core_mat.albedo_color.a = 0.3 + 0.1 * sin(_t * 40.0)
 
 
 func _head_restored(pos: Vector3, paint: Material, trim: Material, accent: Material) -> void:
@@ -458,97 +1158,6 @@ func _head_restored(pos: Vector3, paint: Material, trim: Material, accent: Mater
 	_beacon(_antenna, Vector3(0, 0.12, 0), AMBER, 0.12)
 
 
-## Mk II: the same trough idea rebuilt properly: one sunflower-yellow shell, red stripe, fenders,
-## matching wheels, a twin-ram bucket and a neat periscope head.
-func _scoop_restored() -> void:
-	var paint: Material = _worn(Color(1.0, 0.74, 0.08), 0.94, 0.25, 0.35, 0.05)
-	var trim: Material = _worn(Color(0.15, 0.16, 0.18), 0.95, 0.2, 0.3, 0.0)
-	var accent: Material = _worn(Color(0.9, 0.16, 0.1), 0.95, 0.2, 0.3, 0.0)
-	var tyre: Material = Mats.rubber()
-	_mi(_body, _rbox(Vector3(0.6, 0.1, 0.74), 0.03, 2), trim, Vector3(0, 0.2, 0))
-	for x: float in [-0.37, 0.37]:
-		for z: float in [-0.24, 0.24]:
-			_wheel(_body, Vector3(x, 0.15, z), 0.15, 0.1, tyre, accent)
-			_mi(_body, _rbox(Vector3(0.14, 0.03, 0.34), 0.012, 2), paint, Vector3(x, 0.32, z))
-	_mi(_body, _rbox(Vector3(0.62, 0.42, 0.68), 0.08, 3), paint, Vector3(0, 0.47, 0))
-	_mi(_body, _rbox(Vector3(0.632, 0.05, 0.692), 0.08, 3), accent, Vector3(0, 0.5, 0))
-	for x: float in [-0.29, 0.29]:
-		_mi(_body, _rbox(Vector3(0.05, 0.05, 0.66), 0.015, 1), trim, Vector3(x, 0.69, 0))
-	for z: float in [-0.32, 0.32]:
-		_mi(_body, _rbox(Vector3(0.62, 0.05, 0.05), 0.015, 1), trim, Vector3(0, 0.69, z))
-	_mi(_body, ProcMesh.box(Vector3(0.52, 0.004, 0.58)), _gloss(Color(0.03, 0.03, 0.035), 0.9, 0.0, 0.0), Vector3(0, 0.683, 0))
-	_stencil(_body, "SCP-2", Vector3(0.318, 0.4, 0.05), Vector3(0, 90, 0), 52, Color(0.12, 0.12, 0.13, 0.9))
-	_stencil(_body, "SCP-2", Vector3(-0.318, 0.4, -0.05), Vector3(0, -90, 0), 52, Color(0.12, 0.12, 0.13, 0.9))
-	for x: float in [-0.2, 0.2]:
-		_mi(_body, ProcMesh.cyl(0.03, 0.03, 0.012, 14), Mats.lamp(Color(1.0, 0.92, 0.75), 1.5), Vector3(x, 0.32, -0.343), Vector3(90, 0, 0))
-		_mi(_body, ProcMesh.cyl(0.025, 0.025, 0.012, 10), Mats.lamp(Color(1.0, 0.1, 0.05), 1.0), Vector3(x, 0.32, 0.343), Vector3(90, 0, 0))
-	hopper_point = Vector3(0, 0.7, 0)
-	_head_restored(Vector3(-0.14, 0.96, 0.16), paint, trim, accent)
-	# Twin-ram bucket arm.
-	_arm = _node(_body, Vector3(0, 0.5, -0.33))
-	_mi(_arm, ProcMesh.cyl(0.03, 0.03, 0.58, 12), trim, Vector3.ZERO, Vector3(0, 0, 90))
-	for x: float in [-0.25, 0.25]:
-		_rod(_arm, Vector3(x, 0, 0), Vector3(x, -0.2, -0.24), 0.028, trim)
-		_rod(_arm, Vector3(x * 0.8, 0.02, 0), Vector3(x * 0.8, -0.12, -0.16), 0.018, Mats.metal("chrome"))
-	_mi(_arm, _rbox(Vector3(0.54, 0.13, 0.2), 0.03, 2), paint, Vector3(0, -0.27, -0.32))
-	for i: int in 5:
-		_mi(_arm, ProcMesh.box(Vector3(0.04, 0.02, 0.05)), Mats.metal("steel"), Vector3(-0.2 + i * 0.1, -0.33, -0.43))
-	emitter_point = _arm.position + Vector3(0, -0.27, -0.36)
-
-
-## Mk III: glossy pearl-white shell over a dark skirt, coral band, panel seams and lime light strips,
-## a floating visor head and forearms held on glowing magnetic joints.
-func _scoop_modern() -> void:
-	var white: Material = _gloss(Color(0.95, 0.94, 0.92), 0.35, 0.0, 0.5)
-	var coral: Material = _gloss(Color(1.0, 0.38, 0.26), 0.28)
-	var dark: Material = _gloss(Color(0.07, 0.08, 0.09), 0.35, 0.4, 0.3)
-	var lite: Material = _glow(LIME, 2.5)
-	_mi(_body, _rbox(Vector3(0.58, 0.14, 0.7), 0.06, 2), dark, Vector3(0, 0.13, 0))
-	for x: float in [-0.25, 0.25]:
-		for z: float in [-0.24, 0.24]:
-			_wheel(_body, Vector3(x, 0.09, z), 0.09, 0.07, Mats.rubber(), dark)
-	_mi(_body, _rbox(Vector3(0.64, 0.44, 0.74), 0.16, 4), white, Vector3(0, 0.43, 0))
-	_mi(_body, _rbox(Vector3(0.656, 0.2, 0.756), 0.13, 3), coral, Vector3(0, 0.31, 0))
-	# Panel seams.
-	for x: float in [-0.321, 0.321]:
-		_mi(_body, ProcMesh.box(Vector3(0.004, 0.2, 0.004)), dark, Vector3(x, 0.5, 0.12))
-	_mi(_body, ProcMesh.box(Vector3(0.3, 0.004, 0.004)), dark, Vector3(0, 0.5, -0.371))
-	# Light strips.
-	for x: float in [-0.322, 0.322]:
-		_mi(_body, ProcMesh.box(Vector3(0.006, 0.022, 0.36)), lite, Vector3(x, 0.52, -0.08))
-	_mi(_body, ProcMesh.box(Vector3(0.28, 0.022, 0.006)), lite, Vector3(0, 0.36, -0.372))
-	# Hopper mouth with a glowing ring.
-	_mi(_body, _rbox(Vector3(0.42, 0.02, 0.5), 0.05, 2), dark, Vector3(0, 0.645, 0))
-	_mi(_body, ProcMesh.torus(0.2, 0.215, 28, 4), lite, Vector3(0, 0.652, 0), Vector3.ZERO, Vector3(1.0, 1.0, 1.2))
-	hopper_point = Vector3(0, 0.66, 0)
-	# Floating visor head over a magnetic neck.
-	_mi(_body, ProcMesh.cyl(0.04, 0.05, 0.1, 14), dark, Vector3(0, 0.69, 0.22))
-	_mi(_body, ProcMesh.torus(0.045, 0.065, 18, 4), _glow(LIME, 3.0), Vector3(0, 0.755, 0.22))
-	var hf := _floater(_body, Vector3(0, 0.86, 0.2), 0.012)
-	_head = _node(hf, Vector3.ZERO)
-	_mi(_head, _rbox(Vector3(0.34, 0.19, 0.25), 0.085, 3), white, Vector3.ZERO)
-	_mi(_head, _rbox(Vector3(0.345, 0.07, 0.255), 0.03, 2), coral, Vector3(0, 0.065, 0.0))
-	_mi(_head, _rbox(Vector3(0.28, 0.1, 0.03), 0.03, 2), _gloss(Color(0.02, 0.03, 0.04), 0.05, 0.3, 1.0), Vector3(0, -0.005, -0.118))
-	_eye = _node(_head, Vector3(0, -0.005, -0.135))
-	_eye_mat = _glow(LIME, 3.5)
-	_mi(_eye, _rbox(Vector3(0.17, 0.035, 0.006), 0.012, 1), _eye_mat, Vector3.ZERO)
-	_antenna = _node(_head, Vector3(-0.12, 0.09, 0.06))
-	_rod(_antenna, Vector3.ZERO, Vector3(0, 0.08, 0), 0.006, dark, 6)
-	_mi(_antenna, ProcMesh.sphere(0.018, 10, 5), coral, Vector3(0, 0.085, 0))
-	# Arms: shoulders on the body, forearms + scoop floating on glowing joints.
-	_arm = _node(_body, Vector3(0, 0.5, -0.24))
-	for x: float in [-0.35, 0.35]:
-		_mi(_arm, ProcMesh.sphere(0.06, 14, 7), dark, Vector3(x, 0, 0))
-		_rod(_arm, Vector3(x, 0, 0), Vector3(x * 1.03, -0.09, -0.16), 0.038, white, 12)
-		_mi(_arm, ProcMesh.torus(0.03, 0.05, 16, 4), _glow(LIME, 3.0), Vector3(x * 1.03, -0.115, -0.2), Vector3(-60, 0, 0))
-	var fore := _floater(_arm, Vector3(0, -0.02, -0.02), 0.01)
-	for x: float in [-0.35, 0.35]:
-		_rod(fore, Vector3(x * 1.03, -0.12, -0.23), Vector3(x * 0.9, -0.2, -0.33), 0.034, white, 12)
-	_mi(fore, _rbox(Vector3(0.58, 0.07, 0.22), 0.03, 2), coral, Vector3(0, -0.24, -0.38), Vector3(-8, 0, 0))
-	_mi(fore, ProcMesh.box(Vector3(0.5, 0.012, 0.006)), lite, Vector3(0, -0.205, -0.49), Vector3(-8, 0, 0))
-	emitter_point = _arm.position + Vector3(0, -0.26, -0.4)
-
-
 func _thruster(parent: Node3D, pos: Vector3, r: float, shell: Material) -> void:
 	_mi(parent, ProcMesh.cyl(r * 0.75, r, r * 0.9, 18), shell, pos)
 	_mi(parent, ProcMesh.cyl(r * 0.7, r * 0.7, 0.012, 18), _glow(MINT, 4.0), pos - Vector3(0, r * 0.46, 0))
@@ -557,58 +1166,6 @@ func _thruster(parent: Node3D, pos: Vector3, r: float, shell: Material) -> void:
 	flame.set_meta("base_y", flame.position.y)
 	flame.set_meta("h", r * 3.0)
 	_flames.append(flame)
-
-
-func _float_hand(parent: Node3D, pos: Vector3, side: float, shell: Material, cuff: Material) -> void:
-	var h := _floater(parent, pos, 0.03)
-	_mi(h, ProcMesh.sphere(0.07, 16, 8), shell, Vector3.ZERO, Vector3.ZERO, Vector3(0.75, 0.6, 1.15))
-	_mi(h, ProcMesh.sphere(0.026, 10, 5), shell, Vector3(-side * 0.045, 0.02, -0.05))
-	_mi(h, ProcMesh.torus(0.045, 0.06, 18, 4), cuff, Vector3(0, 0, 0.065), Vector3(90, 0, 0))
-	_mi(h, ProcMesh.cyl(0.03, 0.03, 0.006, 14), _glow(MINT, 3.0), Vector3(-side * 0.05, 0, 0), Vector3(0, 0, 90))
-
-
-## Mk IV: a levitating pearl-and-tangerine spinning-top shell with a wraparound scanner band, two orbiting rings, floating hands,
-## a downward thruster and a tractor-beam dish; junk enters through the glowing crown intake.
-func _scoop_hover() -> void:
-	var pearl: Material = _gloss(Color(0.97, 0.96, 0.94), 0.14, 0.15, 1.0)
-	var tang: Material = _gloss(Color(1.0, 0.48, 0.12), 0.2, 0.15, 1.0)
-	var gold: Material = _gloss(Color(1.0, 0.76, 0.35), 0.2, 1.0, 0.0)
-	var dark: Material = _gloss(Color(0.05, 0.06, 0.08), 0.12, 0.3, 1.0)
-	var c := Vector3(0, 0.88, 0)
-	# Wide, low spinning-top shell (deliberately not an egg), tangerine underside.
-	_mi(_body, ProcMesh.sphere(0.3, 32, 14), pearl, c, Vector3.ZERO, Vector3(1.3, 0.8, 1.3))
-	_mi(_body, ProcMesh.hemisphere(0.305, 32, 8), tang, c, Vector3(180, 0, 0), Vector3(1.3, 0.95, 1.3))
-	_mi(_body, ProcMesh.torus(0.37, 0.4, 40, 6), gold, c, Vector3.ZERO, Vector3(1.0, 0.7, 1.0))
-	_mi(_body, ProcMesh.torus(0.392, 0.398, 40, 3), _glow(MINT, 2.5), c + Vector3(0, -0.012, 0))
-	# Scanner band: a dark ring all the way around the shell with one glowing scan segment.
-	_mi(_body, ProcMesh.torus(0.33, 0.395, 40, 6), dark, c + Vector3(0, 0.08, 0), Vector3.ZERO, Vector3(1.0, 0.55, 1.0))
-	_eye = _node(_body, c + Vector3(0, 0.08, -0.38))
-	_eye_mat = _glow(MINT, 4.0)
-	_mi(_eye, ProcMesh.box(Vector3(0.16, 0.03, 0.03)), _eye_mat, Vector3.ZERO)
-	_mi(_eye, ProcMesh.box(Vector3(0.04, 0.03, 0.03)), _glow(Color(1.0, 0.6, 0.2), 4.0), Vector3(0.11, 0, 0.01))
-	# Crown intake.
-	_mi(_body, ProcMesh.torus(0.07, 0.1, 22, 5), gold, c + Vector3(0, 0.235, 0))
-	_mi(_body, ProcMesh.cyl(0.072, 0.072, 0.01, 18), _glow(MINT, 3.0), c + Vector3(0, 0.232, 0))
-	hopper_point = c + Vector3(0, 0.27, 0)
-	# Orbiting rings.
-	var r1 := _ring(_body, c, Vector3(18, 0, 6), 0.9)
-	_mi(r1, ProcMesh.torus(0.44, 0.465, 40, 5), gold, Vector3.ZERO)
-	for i: int in 3:
-		var a: float = TAU * i / 3.0
-		_mi(r1, ProcMesh.sphere(0.022, 10, 5), _glow(MINT, 3.0), Vector3(cos(a), 0, sin(a)) * 0.4525)
-	var r2 := _ring(_body, c + Vector3(0, -0.05, 0), Vector3(-8, 0, -24), -0.6)
-	_mi(r2, ProcMesh.torus(0.5, 0.515, 40, 4), tang, Vector3.ZERO)
-	_mi(r2, ProcMesh.box(Vector3(0.05, 0.03, 0.03)), _glow(MINT, 3.0), Vector3(0.508, 0, 0))
-	_mi(r2, ProcMesh.box(Vector3(0.05, 0.03, 0.03)), _glow(MINT, 3.0), Vector3(-0.508, 0, 0))
-	# Floating hands.
-	_float_hand(_body, c + Vector3(-0.5, -0.18, -0.18), -1.0, pearl, tang)
-	_float_hand(_body, c + Vector3(0.5, -0.18, -0.18), 1.0, pearl, tang)
-	# Thruster and tractor dish.
-	_thruster(_body, c + Vector3(0, -0.37, 0.03), 0.1, dark)
-	_emitter = _node(_body, c + Vector3(0, -0.22, -0.25), Vector3(-55, 0, 0))
-	_mi(_emitter, ProcMesh.cyl(0.05, 0.085, 0.07, 18), dark, Vector3.ZERO, Vector3(180, 0, 0))
-	_mi(_emitter, ProcMesh.cyl(0.055, 0.055, 0.01, 18), _glow(MINT, 4.0), Vector3(0, -0.04, 0))
-	emitter_point = _emitter.position
 
 
 # --- Skimmer ---------------------------------------------------------------------------
@@ -784,182 +1341,6 @@ func _skim() -> void:
 	nozzle_point = emitter_point
 
 
-# --- Haul Bug --------------------------------------------------------------------------
-
-## Mk I: a pallet on mismatched wheels with a pipe mast, rebar forks, a toolbox "engine",
-## a concrete-block counterweight and a scavenged headlight eye wearing a hard hat.
-func _haul_salvage() -> void:
-	var frame: Material = Mats.metal("dark_steel")
-	var tyre: Material = Mats.rubber()
-	var pipe: Material = _worn(Color(0.5, 0.5, 0.5), 0.15, 0.9, 0.6)
-	for x: float in [-0.26, 0.26]:
-		_mi(_body, ProcMesh.box(Vector3(0.05, 0.05, 0.84)), frame, Vector3(x, 0.2, 0.12))
-	for z: float in [-0.26, 0.5]:
-		_mi(_body, ProcMesh.box(Vector3(0.56, 0.045, 0.05)), frame, Vector3(0, 0.2, z))
-	_wheel(_body, Vector3(-0.34, 0.16, 0.38), 0.16, 0.1, tyre, _worn(Color(0.2, 0.5, 0.75), 0.7, 0.6))
-	_wheel(_body, Vector3(0.34, 0.14, 0.38), 0.14, 0.06, tyre, Mats.metal("steel"))
-	_wheel(_body, Vector3(-0.32, 0.11, -0.12), 0.11, 0.06, tyre, _worn(Color(0.9, 0.75, 0.2), 0.7, 0.5))
-	_wheel(_body, Vector3(0.31, 0.09, -0.12), 0.09, 0.05, Mats.rubber(Color(0.7, 0.68, 0.6)), frame)
-	for i: int in 5:
-		_mi(_body, ProcMesh.box(Vector3(0.62, 0.025, 0.12)), _wood(randf()), Vector3(randf_range(-0.02, 0.02), 0.236, -0.18 + i * 0.15), Vector3(0, randf_range(-3, 3), 0))
-	# Counterweight and toolbox engine.
-	var conc := StandardMaterial3D.new()
-	conc.albedo_color = Color(0.55, 0.54, 0.5)
-	conc.roughness = 0.95
-	_mi(_body, ProcMesh.box(Vector3(0.4, 0.19, 0.19)), conc, Vector3(0, 0.345, 0.47))
-	_stencil(_body, "HAUL", Vector3(0, 0.35, 0.566), Vector3.ZERO, 56, Color(0.85, 0.2, 0.12, 0.85))
-	var red: Material = _worn(Color(0.85, 0.15, 0.1), 0.7, 0.6)
-	_mi(_body, _rbox(Vector3(0.3, 0.16, 0.16), 0.015, 1), red, Vector3(0.1, 0.33, 0.18))
-	_rod(_body, Vector3(0.0, 0.43, 0.18), Vector3(0.2, 0.43, 0.18), 0.008, Mats.metal("steel"))
-	_cable(_body, Vector3(0.0, 0.35, 0.1), Vector3(-0.12, 0.3, -0.05), Vector3(-0.2, 0.55, -0.22), 0.009, Mats.rubber(Color(0.85, 0.7, 0.1)))
-	_cable(_body, Vector3(0.2, 0.38, 0.1), Vector3(0.3, 0.6, 0.0), Vector3(0.2, 0.75, -0.22), 0.008, Mats.rubber(Color(0.75, 0.1, 0.08)))
-	# Pipe mast.
-	for x: float in [-0.2, 0.2]:
-		_rod(_body, Vector3(x, 0.18, -0.24), Vector3(x, 0.95, -0.24), 0.022, pipe)
-	_rod(_body, Vector3(-0.2, 0.95, -0.24), Vector3(0.2, 0.95, -0.24), 0.02, pipe)
-	_rod(_body, Vector3(-0.2, 0.6, -0.24), Vector3(0.2, 0.62, -0.24), 0.016, frame)
-	# Rebar forks on a plank carriage.
-	_mi(_body, ProcMesh.box(Vector3(0.46, 0.16, 0.03)), _wood(0.3), Vector3(0, 0.22, -0.28))
-	for x: float in [-0.15, 0.15]:
-		_mi(_body, ProcMesh.box(Vector3(0.06, 0.2, 0.025)), frame, Vector3(x, 0.2, -0.305))
-		_mi(_body, ProcMesh.box(Vector3(0.065, 0.025, 0.5)), _worn(Color(0.5, 0.5, 0.5), 0.1, 0.95), Vector3(x, 0.115, -0.55), Vector3(0, x * 10.0, 0))
-	fork_point = Vector3(0, 0.13, -0.56)
-	# Headlight eye with a hard hat, perched on the mast.
-	_head = _node(_body, Vector3(0.0, 1.03, -0.24), Vector3(0, 0, -8))
-	_mi(_head, ProcMesh.cyl(0.085, 0.07, 0.1, 18), Mats.metal("chrome"), Vector3.ZERO, Vector3(90, 0, 0))
-	_mi(_head, ProcMesh.box(Vector3(0.05, 0.06, 0.04)), frame, Vector3(0, -0.07, 0.02))
-	_round_eye(_head, Vector3(0, 0, -0.052), 0.06, AMBER, Mats.metal("steel"))
-	_mi(_head, ProcMesh.hemisphere(0.085, 16, 5), _worn(Color(1.0, 0.82, 0.1), 0.85, 0.4), Vector3(0, 0.07, 0.01))
-	_mi(_head, ProcMesh.cyl(0.105, 0.105, 0.01, 16), _worn(Color(1.0, 0.82, 0.1), 0.85, 0.4), Vector3(0, 0.072, -0.01), Vector3(-6, 0, 0))
-	_antenna = _node(_body, Vector3(0.2, 0.95, -0.24))
-	_rod(_antenna, Vector3.ZERO, Vector3(0.04, 0.2, 0.03), 0.004, Mats.metal("steel"), 5)
-	_mi(_antenna, ProcMesh.box(Vector3(0.002, 0.05, 0.08)), _worn(Color(0.9, 0.2, 0.1), 0.9, 0.2), Vector3(0.04, 0.18, 0.07))
-	emitter_point = Vector3(0, 0.5, -0.5)
-
-
-## Mk II: a stubby repainted forklift in signal orange with a striped counterweight, chrome ram and
-## the same tidy periscope head as the Mk II Scoopie.
-func _haul_restored() -> void:
-	var paint: Material = _worn(Color(1.0, 0.42, 0.06), 0.94, 0.25, 0.35, 0.05)
-	var trim: Material = _worn(Color(0.15, 0.16, 0.18), 0.95, 0.2, 0.3, 0.0)
-	var accent: Material = _worn(Color(1.0, 0.82, 0.12), 0.95, 0.2, 0.3, 0.0)
-	var tyre: Material = Mats.rubber()
-	for x: float in [-0.38, 0.38]:
-		for z: float in [-0.1, 0.4]:
-			_wheel(_body, Vector3(x, 0.15, z), 0.15, 0.11, tyre, accent)
-			_mi(_body, _rbox(Vector3(0.15, 0.03, 0.34), 0.012, 2), paint, Vector3(x, 0.32, z))
-	_mi(_body, _rbox(Vector3(0.64, 0.32, 0.74), 0.07, 3), paint, Vector3(0, 0.36, 0.15))
-	_mi(_body, _rbox(Vector3(0.66, 0.24, 0.18), 0.05, 2), trim, Vector3(0, 0.46, 0.55))
-	for i: int in 4:
-		_mi(_body, ProcMesh.box(Vector3(0.06, 0.2, 0.01)), accent, Vector3(-0.24 + i * 0.16, 0.46, 0.643), Vector3(0, 0, 35))
-	_stencil(_body, "HB-2", Vector3(0.323, 0.36, 0.1), Vector3(0, 90, 0), 56, Color(0.12, 0.12, 0.13, 0.9))
-	_stencil(_body, "HB-2", Vector3(-0.323, 0.36, 0.2), Vector3(0, -90, 0), 56, Color(0.12, 0.12, 0.13, 0.9))
-	for x: float in [-0.2, 0.2]:
-		_mi(_body, ProcMesh.cyl(0.03, 0.03, 0.012, 14), Mats.lamp(Color(1.0, 0.92, 0.75), 1.5), Vector3(x, 0.4, -0.225), Vector3(90, 0, 0))
-	# Mast with chrome ram.
-	for x: float in [-0.21, 0.21]:
-		_mi(_body, ProcMesh.box(Vector3(0.055, 0.86, 0.065)), trim, Vector3(x, 0.58, -0.27))
-	_mi(_body, ProcMesh.box(Vector3(0.48, 0.05, 0.06)), trim, Vector3(0, 1.0, -0.27))
-	_mi(_body, ProcMesh.cyl(0.025, 0.025, 0.7, 12), Mats.metal("chrome"), Vector3(0, 0.55, -0.24))
-	_mi(_body, ProcMesh.cyl(0.04, 0.04, 0.3, 12), trim, Vector3(0, 0.3, -0.24))
-	_mi(_body, ProcMesh.box(Vector3(0.5, 0.22, 0.04)), paint, Vector3(0, 0.25, -0.32))
-	for x: float in [-0.15, 0.15]:
-		_mi(_body, ProcMesh.box(Vector3(0.075, 0.22, 0.03)), Mats.metal("steel"), Vector3(x, 0.24, -0.355))
-		_mi(_body, ProcMesh.box(Vector3(0.08, 0.03, 0.52)), Mats.metal("steel"), Vector3(x, 0.13, -0.6))
-	fork_point = Vector3(0, 0.145, -0.62)
-	_head_restored(Vector3(0.1, 0.82, 0.32), paint, trim, accent)
-	emitter_point = Vector3(0, 0.5, -0.5)
-
-
-## Mk III: glossy white shell, coral band, lime strips; the forks ride a glowing mag-rail with no mast,
-## and a floating visor head sits on a magnetic neck.
-func _haul_modern() -> void:
-	var white: Material = _gloss(Color(0.95, 0.94, 0.92), 0.35, 0.0, 0.5)
-	var coral: Material = _gloss(Color(1.0, 0.38, 0.26), 0.28)
-	var dark: Material = _gloss(Color(0.07, 0.08, 0.09), 0.35, 0.4, 0.3)
-	var lite: Material = _glow(LIME, 2.5)
-	_mi(_body, _rbox(Vector3(0.62, 0.14, 0.82), 0.06, 2), dark, Vector3(0, 0.13, 0.15))
-	for x: float in [-0.27, 0.27]:
-		for z: float in [-0.12, 0.42]:
-			_wheel(_body, Vector3(x, 0.09, z), 0.09, 0.07, Mats.rubber(), dark)
-	_mi(_body, _rbox(Vector3(0.7, 0.36, 0.84), 0.15, 4), white, Vector3(0, 0.39, 0.15))
-	_mi(_body, _rbox(Vector3(0.716, 0.18, 0.856), 0.12, 3), coral, Vector3(0, 0.29, 0.15))
-	for x: float in [-0.351, 0.351]:
-		_mi(_body, ProcMesh.box(Vector3(0.004, 0.16, 0.004)), dark, Vector3(x, 0.45, 0.3))
-	for x: float in [-0.352, 0.352]:
-		_mi(_body, ProcMesh.box(Vector3(0.006, 0.022, 0.46)), lite, Vector3(x, 0.47, 0.12))
-	_mi(_body, ProcMesh.box(Vector3(0.36, 0.022, 0.006)), lite, Vector3(0, 0.47, 0.572))
-	# Mag rail and floating fork carriage.
-	_mi(_body, _rbox(Vector3(0.48, 0.4, 0.06), 0.03, 2), dark, Vector3(0, 0.42, -0.28))
-	_mi(_body, _rbox(Vector3(0.5, 0.06, 0.08), 0.025, 2), coral, Vector3(0, 0.63, -0.28))
-	for x: float in [-0.19, 0.19]:
-		_mi(_body, ProcMesh.box(Vector3(0.016, 0.34, 0.006)), lite, Vector3(x, 0.42, -0.312))
-	var forks := _floater(_body, Vector3.ZERO, 0.008)
-	_mi(forks, _rbox(Vector3(0.46, 0.14, 0.035), 0.02, 2), coral, Vector3(0, 0.26, -0.34))
-	for x: float in [-0.15, 0.15]:
-		_mi(forks, _rbox(Vector3(0.085, 0.03, 0.54), 0.012, 2), white, Vector3(x, 0.135, -0.62))
-		_mi(forks, ProcMesh.box(Vector3(0.02, 0.006, 0.4)), lite, Vector3(x, 0.151, -0.64))
-		_mi(forks, _rbox(Vector3(0.085, 0.15, 0.03), 0.012, 2), white, Vector3(x, 0.2, -0.36))
-	fork_point = Vector3(0, 0.15, -0.64)
-	# Floating head.
-	_mi(_body, ProcMesh.cyl(0.04, 0.05, 0.1, 14), dark, Vector3(0, 0.62, 0.32))
-	_mi(_body, ProcMesh.torus(0.045, 0.065, 18, 4), _glow(LIME, 3.0), Vector3(0, 0.685, 0.32))
-	var hf := _floater(_body, Vector3(0, 0.79, 0.3), 0.012)
-	_head = _node(hf, Vector3.ZERO)
-	_mi(_head, _rbox(Vector3(0.34, 0.19, 0.25), 0.085, 3), white, Vector3.ZERO)
-	_mi(_head, _rbox(Vector3(0.345, 0.07, 0.255), 0.03, 2), coral, Vector3(0, 0.065, 0.0))
-	_mi(_head, _rbox(Vector3(0.28, 0.1, 0.03), 0.03, 2), _gloss(Color(0.02, 0.03, 0.04), 0.05, 0.3, 1.0), Vector3(0, -0.005, -0.118))
-	_eye = _node(_head, Vector3(0, -0.005, -0.135))
-	_eye_mat = _glow(LIME, 3.5)
-	_mi(_eye, _rbox(Vector3(0.17, 0.035, 0.006), 0.012, 1), _eye_mat, Vector3.ZERO)
-	_antenna = _node(_head, Vector3(0.12, 0.09, 0.06))
-	_rod(_antenna, Vector3.ZERO, Vector3(0, 0.08, 0), 0.006, dark, 6)
-	_mi(_antenna, ProcMesh.sphere(0.018, 10, 5), coral, Vector3(0, 0.085, 0))
-	emitter_point = Vector3(0, 0.5, -0.5)
-
-
-## Mk IV: a hovering cargo drone. Teardrop body with an orbiting ring, twin thrusters, and two floating
-## clamp pads that hold bales in a glowing field out front.
-func _haul_hover() -> void:
-	var pearl: Material = _gloss(Color(0.97, 0.96, 0.94), 0.14, 0.15, 1.0)
-	var tang: Material = _gloss(Color(1.0, 0.48, 0.12), 0.2, 0.15, 1.0)
-	var gold: Material = _gloss(Color(1.0, 0.76, 0.35), 0.2, 1.0, 0.0)
-	var dark: Material = _gloss(Color(0.05, 0.06, 0.08), 0.12, 0.3, 1.0)
-	var c := Vector3(0, 1.02, 0.28)
-	_mi(_body, ProcMesh.sphere(0.3, 28, 14), pearl, c, Vector3.ZERO, Vector3(1.05, 0.72, 1.3))
-	_mi(_body, ProcMesh.hemisphere(0.305, 28, 8), tang, c, Vector3(180, 0, 0), Vector3(1.05, 0.8, 1.3))
-	_mi(_body, ProcMesh.cyl(0.0, 0.14, 0.32, 18), pearl, c + Vector3(0, 0, 0.42), Vector3(-90, 0, 0), Vector3(1.0, 1.0, 0.6))
-	_mi(_body, ProcMesh.torus(0.31, 0.33, 36, 6), gold, c, Vector3.ZERO, Vector3(1.05, 0.6, 1.3))
-	_mi(_body, ProcMesh.torus(0.3, 0.335, 40, 6), dark, c + Vector3(0, 0.05, 0), Vector3.ZERO, Vector3(1.05, 0.5, 1.3))
-	_eye = _node(_body, c + Vector3(0, 0.05, -0.43))
-	_eye_mat = _glow(MINT, 4.0)
-	_mi(_eye, ProcMesh.box(Vector3(0.14, 0.025, 0.03)), _eye_mat, Vector3.ZERO)
-	var r1 := _ring(_body, c, Vector3(90, 0, 0), 0.8)
-	_mi(r1, ProcMesh.torus(0.46, 0.48, 40, 5), gold, Vector3.ZERO, Vector3.ZERO, Vector3(1.0, 1.0, 0.85))
-	for i: int in 4:
-		var a: float = TAU * i / 4.0
-		_mi(r1, ProcMesh.sphere(0.02, 10, 5), _glow(MINT, 3.0), Vector3(cos(a), 0, sin(a) * 0.85) * 0.47)
-	for x: float in [-0.2, 0.2]:
-		_thruster(_body, c + Vector3(x, -0.22, 0.1), 0.08, dark)
-	# Clamp pads and field.
-	var fc := Vector3(0, 0.66, -0.68)
-	for s: float in [-1.0, 1.0]:
-		var pad := _floater(_body, fc + Vector3(s * 0.37, 0.02, 0), 0.012)
-		_mi(pad, _rbox(Vector3(0.07, 0.5, 0.48), 0.03, 2), pearl, Vector3.ZERO)
-		_mi(pad, _rbox(Vector3(0.075, 0.08, 0.5), 0.03, 2), tang, Vector3(0, 0.2, 0))
-		_mi(pad, ProcMesh.box(Vector3(0.006, 0.36, 0.36)), _glow(MINT, 3.0), Vector3(-s * 0.037, -0.02, 0))
-		_mi(pad, ProcMesh.cyl(0.03, 0.03, 0.01, 12), _glow(MINT, 3.0), Vector3(0, -0.255, 0))
-		_rod(_body, c + Vector3(s * 0.22, -0.05, -0.25), fc + Vector3(s * 0.34, 0.24, 0.2), 0.012, _additive(Color(0.2, 0.8, 0.7, 0.25)), 6)
-	_field_mat = _additive(Color(0.2, 0.9, 0.75, 0.08))
-	var field := _mi(_body, ProcMesh.box(Vector3(0.66, 0.62, 0.56)), _field_mat, fc)
-	field.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	fork_point = fc - Vector3(0, 0.3, 0)
-	_emitter = _node(_body, c + Vector3(0, -0.12, -0.32), Vector3(-40, 0, 0))
-	_mi(_emitter, ProcMesh.cyl(0.04, 0.07, 0.06, 18), dark, Vector3.ZERO, Vector3(180, 0, 0))
-	_mi(_emitter, ProcMesh.cyl(0.045, 0.045, 0.01, 18), _glow(MINT, 4.0), Vector3(0, -0.035, 0))
-	emitter_point = _emitter.position
-
-
 # --- Tractor beam ----------------------------------------------------------------------
 
 func _build_beam() -> void:
@@ -1018,10 +1399,27 @@ func beam_to(world_pos: Variant) -> void:
 	_beam_mat.set_shader_parameter("beam_length", len_)
 
 
+## The job kits' moving bits on any body: the waterer's level gauge.
+func _animate_kit_bits(delta: float) -> void:
+	if _fill_node:
+		var s0: Vector3 = _fill_node.get_meta("s0", Vector3.ONE)
+		var k: float = maxf(_fill, 0.03)
+		if str(_fill_node.get_meta("axis", "y")) == "x":
+			_fill_node.scale.x = lerpf(_fill_node.scale.x, s0.x * k, clampf(delta * 4.0, 0.0, 1.0))
+		else:
+			_fill_node.scale.y = lerpf(_fill_node.scale.y, s0.y * k, clampf(delta * 4.0, 0.0, 1.0))
+
+
 # --- Idle life -------------------------------------------------------------------------
 
 func animate(speed: float, working: bool, delta: float) -> void:
 	_t += delta
+	if _worker and _body != null:
+		_animate_worker(speed, working, delta)
+		_animate_kit_bits(delta)
+		if has_meta("face_eyes"):  # [faces] the family face's eyes show how it feels
+			PlanetRobots.feel(self, working, delta)
+		return
 	for w: Node3D in _wheels:
 		w.rotation.x -= speed * delta / float(w.get_meta("r", 0.12))
 	if hover and _body:
@@ -1048,13 +1446,9 @@ func animate(speed: float, working: bool, delta: float) -> void:
 		else:
 			_idle_t = 0.0
 			_body.rotation.y = lerpf(_body.rotation.y, 0.0, clampf(delta * 5.0, 0.0, 1.0))
-	if _fill_node:
-		var s0: Vector3 = _fill_node.get_meta("s0", Vector3.ONE)
-		var k: float = maxf(_fill, 0.03)
-		if str(_fill_node.get_meta("axis", "y")) == "x":
-			_fill_node.scale.x = lerpf(_fill_node.scale.x, s0.x * k, clampf(delta * 4.0, 0.0, 1.0))
-		else:
-			_fill_node.scale.y = lerpf(_fill_node.scale.y, s0.y * k, clampf(delta * 4.0, 0.0, 1.0))
+	_animate_kit_bits(delta)
+	if _kind != null:
+		_kind.call("animate", self, speed, working, delta)
 	for r: Node3D in _rings:
 		r.rotate_object_local(Vector3.UP, float(r.get_meta("spd", 1.0)) * delta * (2.5 if working else 1.0))
 	for f: Node3D in _floaters:
@@ -1073,8 +1467,8 @@ func animate(speed: float, working: bool, delta: float) -> void:
 	if _eye and _eye_mat:
 		var cycle: float = fmod(_t + _blink_phase, 4.2)
 		var blink: bool = cycle < 0.12 or (cycle > 0.3 and cycle < 0.4 and int(_blink_phase * 10.0) % 2 == 0)
-		_eye.scale.y = lerpf(_eye.scale.y, 0.12 if blink else 1.0, clampf(delta * 30.0, 0.0, 1.0))
-		var e: float = float(_eye_mat.get_meta("base"))
+		_eye.scale.y = lerpf(_eye.scale.y, 0.12 if blink else lerpf(1.0, 0.42, _rest), clampf(delta * 30.0, 0.0, 1.0))
+		var e: float = float(_eye_mat.get_meta("base")) * lerpf(1.0, 0.5, _rest)
 		if look == "salvage":
 			# Loose wire: the old eye sputters now and then.
 			var sputter: bool = fmod(_t * 1.7 + _blink_phase, 5.0) < 0.35 and sin(_t * 60.0) > 0.0
@@ -1082,9 +1476,25 @@ func animate(speed: float, working: bool, delta: float) -> void:
 		else:
 			_eye_mat.emission_energy_multiplier = e * (1.15 if working else 1.0) * (0.92 + 0.08 * sin(_t * 5.0))
 	if _head:
-		var look_y: float = sin(_t * 0.55 + _blink_phase) * 0.35 + sin(_t * 1.7) * 0.05
-		_head.rotation.y = lerpf(_head.rotation.y, 0.0 if working else look_y, clampf(delta * 3.0, 0.0, 1.0))
-		_head.rotation.x = lerpf(_head.rotation.x, -0.25 if working else 0.0, clampf(delta * 3.0, 0.0, 1.0))
+		# The bodies without the worker rig (the Skimmer) take the same life: rest, a look, a nod.
+		_rest = move_toward(_rest, 1.0 if mood == MOOD_REST and speed < 0.15 and not working else 0.0, delta * (0.5 if mood == MOOD_REST else 2.5))
+		var look_y: float = (sin(_t * 0.55 * pace + _blink_phase) * 0.35 * (1.35 if mood == MOOD_WAIT else 1.0) + sin(_t * 1.7) * 0.05) * (1.0 - _rest)
+		var look_x: float = -0.2 * _rest
+		var quick: float = 3.0
+		if attend != Vector3.ZERO and not working and is_inside_tree():
+			var l: Vector3 = ((_head.get_parent() as Node3D).global_transform * Transform3D(Basis.IDENTITY, _head.position)).affine_inverse() * attend
+			var flat: float = Vector2(l.x, l.z).length()
+			if flat > 0.2:
+				look_y = clampf(atan2(-l.x, -l.z), -1.0, 1.0)
+				look_x += clampf(atan2(l.y, flat), -0.3, 0.45)
+				quick = 6.0 * pace
+		var dt: float = minf(delta, 0.05)
+		_head_pitch_v += (-_head_pitch * 60.0 - _head_pitch_v * 8.0) * dt
+		_head_pitch = clampf(_head_pitch + _head_pitch_v * dt, -0.6, 0.5)
+		_head_yaw = lerpf(_head_yaw, 0.0 if working else look_y, clampf(delta * quick, 0.0, 1.0))
+		_plain_pitch = lerpf(_plain_pitch, -0.25 if working else look_x, clampf(delta * 3.0, 0.0, 1.0))
+		_head.rotation.y = _head_yaw
+		_head.rotation.x = _plain_pitch + _head_pitch
 	if _antenna:
 		_antenna.rotation.z = sin(_t * 7.0) * (0.05 + 0.1 * minf(speed, 1.5))
 		_antenna.rotation.x = cos(_t * 5.3) * 0.04
@@ -1096,3 +1506,5 @@ func animate(speed: float, working: bool, delta: float) -> void:
 		_beam_core_mat.albedo_color.a = 0.3 + 0.1 * sin(_t * 40.0)
 	if _beacon_mat:
 		_beacon_mat.emission_energy_multiplier = 1.0 + (2.0 if fmod(_t, 1.4) < 0.15 else 0.0)
+	if has_meta("face_eyes"):  # [faces] the family face's eyes show how it feels
+		PlanetRobots.feel(self, working, delta)

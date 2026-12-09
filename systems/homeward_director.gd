@@ -64,7 +64,7 @@ func _setup() -> void:
 			(orb as SliceOrbit).set_input(false))
 	tbc.closed.connect(func() -> void:
 		var orb: Variant = world.get("orbit") if world else null
-		if orb is SliceOrbit:
+		if orb is SliceOrbit and not (orb as SliceOrbit).overlay_open() and not (orb as SliceOrbit).any_modal_open():
 			(orb as SliceOrbit).on_modal_closed())
 	if DevHooks.get_s("open", "") == "tbc":  # dev: --open=tbc shows the card
 		tbc.open_card.call_deferred()
@@ -272,6 +272,12 @@ func maybe_show_tbc() -> bool:
 		return false
 	var subs: Subtitles = Subtitles.current
 	if not _quiet() or (subs and is_instance_valid(subs) and subs.is_busy()):
+		return false
+	# The map (M) and the rocket's list don't pause the game (not in _quiet): the card waited for
+	# nothing and came up over them, and the key that closed it gave Lumi's controls back under the
+	# still open screen (tests/test_end_card_overlay.gd).
+	var orb: Variant = world.get("orbit") if world else null
+	if orb is SliceOrbit and (orb as SliceOrbit).overlay_open():
 		return false
 	tbc.open_card()
 	return true

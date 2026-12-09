@@ -79,7 +79,9 @@ func _ready() -> void:
 	cl.custom_minimum_size = Vector2(64, 0)
 	cr.add_child(cl)
 	_crew_pips = BenchKit.Pips.new(3, false, _col)
+	_crew_pips.mouse_filter = Control.MOUSE_FILTER_PASS  # [focus] the row's tooltip shows over the pips too
 	cr.add_child(_crew_pips)
+	cr.tooltip_text = tr("Crew spots: how many robots of this kind can work at this base.")
 	_crew_lbl = UITheme.label("", BenchKit.SMALL_SIZE, UITheme.MUTED)
 	_crew_lbl.clip_text = true
 	_crew_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -91,7 +93,9 @@ func _ready() -> void:
 	ml.custom_minimum_size = Vector2(64, 0)
 	mr.add_child(ml)
 	_mk_pips = BenchKit.Pips.new(Economy.robot_tiers.size(), true, _col)
+	_mk_pips.mouse_filter = Control.MOUSE_FILTER_PASS
 	mr.add_child(_mk_pips)
+	mr.tooltip_text = tr("Tier: a higher tier makes every robot of this kind work faster.")
 	_mk_lbl = UITheme.label("", BenchKit.SMALL_SIZE, UITheme.MUTED)
 	_mk_lbl.clip_text = true
 	_mk_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -244,13 +248,18 @@ func refresh() -> void:
 	var why: String = fleet.build_block_reason(type_id)
 	_build.text = tr("Build") if n > 0 else tr("Build first")
 	_build.disabled = why != ""
-	_build_cost.set_cost({"cubes": fleet.build_cost(type_id).to_float(), "parts": fleet.build_parts(type_id).to_float()})
+	var bcost: Dictionary = {"cubes": fleet.build_cost(type_id).to_float(), "parts": fleet.build_parts(type_id).to_float()}
+	_build_cost.set_cost(bcost)
+	var btip: String = why if why != "" else TipPanel.text(tr("Build one more"), tr(str(Economy.robots[type_id]["name"])), Currencies.cost_text(bcost))  # [focus]
+	if _build.tooltip_text != btip:
+		_build.tooltip_text = btip
 	var req: Dictionary = fleet.tier_requirements(type_id)
 	var tier_ok: bool = false
 	if req.get("maxed", false):
 		_mk_lbl.text = tr("top tier")
 		_tier_btn.text = tr("Top tier")
 		_tier_btn.disabled = true
+		_tier_btn.tooltip_text = tr("Already at the top tier.")  # [focus]
 		_tier_cost.set_cost({}, " ")
 	else:
 		var nt: Dictionary = req["next"]
@@ -259,7 +268,12 @@ func refresh() -> void:
 		tier_ok = bool(req["ok"]) and n > 0
 		_tier_btn.disabled = not tier_ok
 		_tier_cost.set_cost({"cubes": (req["cost"] as BigNum).to_float(), "parts": (req["parts"] as BigNum).to_float()})
-		_tier_btn.tooltip_text = "" if tier_ok or n == 0 else str(req["reason"])
+		# [focus] Enabled: what it does and the price; disabled: why (or that one must be built first).
+		var ttip: String = TipPanel.text(_tier_btn.text, tr("Every robot of this kind works faster."), Currencies.cost_text({"cubes": (req["cost"] as BigNum).to_float(), "parts": (req["parts"] as BigNum).to_float()}))
+		if not tier_ok:
+			ttip = tr("Build one first.") if n == 0 else str(req["reason"])
+		if _tier_btn.tooltip_text != ttip:
+			_tier_btn.tooltip_text = ttip
 	BenchKit.style_action(_tier_btn, BenchKit.OK if tier_ok else BenchKit.HOLO)
 	# One short line on what blocks the Build (crew full, short of parts / cubes).
 	_why.text = why
@@ -269,11 +283,7 @@ func refresh() -> void:
 
 
 func _on_build() -> void:
-	var r: Robot = fleet.build(type_id, build_at.call())
-	if r:
-		Audio.play("buy", 1.0, -2.0)
-		Audio.play("confirm", 1.0, -6.0)
-	else:
+	if fleet.build(type_id, build_at.call()) == null:
 		Audio.play("buzz", 1.2, -8.0)
 		Refuse.say("")  # [v9d] say why
 	refresh()

@@ -139,7 +139,13 @@ func fade_to(a: float, dur: float) -> void:
 func hold(s: float) -> bool:
 	if skipped:
 		return true
-	await get_tree().create_timer(s).timeout
+	# Frame by frame, not one timer: Esc ends the wait at once (a 4.6 s hold used to run out first,
+	# so "skip" seemed to do nothing and was pressed again). The clock is the timer's: it runs behind
+	# the pause menu and stands still while the film is paused (StoryPause: Engine.time_scale 0).
+	var t: float = 0.0
+	while t < s and not skipped:
+		await get_tree().process_frame
+		t += get_process_delta_time()
 	return skipped
 
 
@@ -197,6 +203,10 @@ func _exit_tree() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not running or skipped:
+		# Skipped or fading out, the film still owns the screen until _restore: a second Esc opened
+		# the pause menu behind the fade, _restore then saw a menu and left the HUD hidden for good.
+		if _layer != null and not _restored:
+			_swallow(event)
 		return
 	# [intro2] Space / A pauses and resumes; Esc / B skips.
 	if StoryPause.is_pause_event(event):
@@ -206,6 +216,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		_pauser.set_paused(false)
 		skipped = true
+	else:
+		_swallow(event)
+
+
+## The world's keys (Codex, map, workbench, Command view, goals) do nothing behind the film: they
+## opened their screens over it, and the film then ended under a menu (tests/test_cine_keys.gd).
+func _swallow(event: InputEvent) -> void:
+	if (event is InputEventKey or event is InputEventJoypadButton) and event.is_pressed():
+		get_viewport().set_input_as_handled()
 
 
 func _set_player_enabled(on: bool) -> void:

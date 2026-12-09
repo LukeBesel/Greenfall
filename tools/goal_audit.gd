@@ -139,6 +139,8 @@ static func achievement_problem(c: Dictionary, w: Node, closed: Dictionary) -> S
 	var tgt: float = float(c.get("target", 1))
 	match typ:
 		"stat", "flag":
+			if key.begins_with("bloom_") and _finale_milestone(key.trim_prefix("bloom_")) and Homeward.next_closed():
+				return "the finale milestone '%s' waits while the next planet is closed (Homeward.finale_closed)" % key.trim_prefix("bloom_")
 			if key.begins_with("bloom_") or key.begins_with("egg_") or key.begins_with("museum"):
 				return ""  # written by id (Bloom milestones flags.bloom_<id>, eggs flags.egg_<id>, the Museum)
 			return key_problem(key, tgt, w, closed)
@@ -269,4 +271,12 @@ static func _has_class(n: Node, cls: String) -> bool:
 	for c: Node in n.get_children():
 		if _has_class(c, cls):
 			return true
+	return false
+
+
+## [qa] A Bloom milestone that plays the finale (data/bloom.json "finale": true).
+static func _finale_milestone(id: String) -> bool:
+	for ms: Dictionary in Bloom.milestones():
+		if str(ms.get("id", "")) == id:
+			return bool(ms.get("finale", false))
 	return false

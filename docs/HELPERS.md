@@ -30,6 +30,12 @@ What that means for the work:
 - **No bugs:** a fault found in play is fixed at its cause with a check that fails before the fix. Nothing is "known flaky".
 - **Easy guidance:** at every moment a new player knows the one next thing to do and where; one card, one beam, no bursts.
 
+## Words (track G10's glossary: one name per thing in everything the player reads)
+trash (never junk) · base (never station or hub) · rocket (never shuttle) · signal tower (never relay) · workbench (never bench) ·
+robot (never bot or helper, except the name Bot Bay) · map (never globe or survey) · "pick up" as the verb, "scoop" only as the
+tool's name · upgrades: Bale Pressure, Auto Bale, Scoop Reach. WREN is a tired, kind ship's mind: short, plain, never repeats the
+card. Code names and file names stay as they are; only player text changes.
+
 ## Rules for every track
 - Work only on your own branch (named in your prompt). Push only to it. Never push to `claude/kind-wright-rhxixd`, never force-push,
   never touch another track's branch. Open no pull request unless your prompt says so (if your session's own rules make you open a
@@ -104,6 +110,16 @@ build bakes black). Look tools: `tools/art_shots.sh`, `tools/frame_stats.py`, `t
 - **A6 art-fauna** (`art/fauna`): animals and small life. Owns `fauna/**`, `art/models/fauna/**`. List: cats, birds, fish and the
   rest look and move like animals (the owner heard a cat that sounded like a helicopter and saw odd ears and fur); they arrive as
   land gets clean and make the world feel alive, calmly; perches and paths that never put an animal inside geometry.
+- **A7 art-landmarks** (`art/landmarks`, from `wt/art-main`; run by the project thread "Redesign Greenfall buildings"): the nine
+  hub landmarks and the Future Layer. Owns `planet/sites/hub_landmarks.gd`, `planet/sites/hub_landmark_node.gd`,
+  `data/landmarks.json`, `planet/future_layer.gd`, `planet/future_layer_sphere.gd`, its lineup tool, `tests/test_landmarks_*.gd`.
+  Visuals only (kinds, foot, solids, kiosk spot and states unchanged); the Future Layer pulled back from "everything glows".
+- **A8 art-junk** (`art/junk`, from `wt/art-main`; run by a project thread, "redesign trash"): junk and litter looks, taken over
+  from A2. Owns `planet/junk_looks.gd`, `data/junk_looks.json`, `art/models/junk/**`, junk/litter shaders, the looks part of
+  `planet/orbit/sphere_junk_view.gd` and `planet/sites/sphere_litter.gd`, `tools/junk_lookdev.*`. A2 keeps buildings, streets, ground.
+- **A9 art-launch** (`art/launch`, from `wt/art-main`; run by a project thread, "rockets and launches"): take-off and landing as a
+  sequence. Owns `planet/sites/hub_hop.gd` camera and timing, `automation/rocket_plume.gd`, `art/shaders/rocket_plume.gdshader`,
+  launch dust and sounds' cues. A3 keeps the ship models; G2 keeps travel logic.
 - **G1 goals** (`game/goals`, from `wt/v13goals`): planting removed, cleaned land greens by itself, short goal chain. Owns `story/**`
   (not the film: `story/intro.gd`, `story/space_stage.gd`; not guidance: `story/waypoint.gd`, `story/tutorial*.gd`, see G12), `plants/**` logic, `data/objectives.json`, goals/achievements/requests/
   research data, `autoload/SaveManager.gd`, `autoload/GameState.gd`, `tools/goal_audit.gd`, `tools/walk_goals.gd`, `tools/walk_home.gd`.
@@ -156,7 +172,7 @@ build bakes black). Look tools: `tools/art_shots.sh`, `tools/frame_stats.py`, `t
   `automation/**` over from G3.) List: robots are the fun heart: what each is doing is readable at a glance, they never get stuck
   or pile bales (a 100-minute soak with `--bale-watch` stays clean), building and upgrading them is one clear step, they keep
   working at other bases while the game runs, and watching them clean is satisfying.
-- **G12 guidance** (`game/guide`, from main; run by the project thread "Polish Greenfall look and feel"): "it should guide you
+- **G12 guidance** (`game/guide`, from main): "it should guide you
   easily". Owns `story/waypoint.gd`, `story/tutorial.gd`, `story/tutorial_marker.gd`, the objective card's UI, `tools/clarity_log.gd`
   (taken over from G1, which keeps the goal chain and goal data). List: one card, one beam, no bursts for the first 60 minutes:
   clarity-log runs, every stretch with nothing to do or two things shouting fixed, beam, trail and card rendered and looked at;
@@ -190,8 +206,26 @@ build bakes black). Look tools: `tools/art_shots.sh`, `tools/frame_stats.py`, `t
 | G9 feel | game/feel | session_01RfzdfEqMCQdqFoiYpKFVNX |
 | G10 words | game/words | session_01RfzdfDhPBcrPQK9y25Ycr6 |
 | G11 robots | game/robots | session_01RfzdfGmaHT1r9gJRVte9eq |
-| G12 guidance | game/guide | session_01RfzdfFeWMp7xjsvowacY5d (project thread) |
+| A7 art-landmarks | art/landmarks | session_01RfzdfCxHbzeveTxzj6iFQw (project thread) |
+| A8 art-junk | art/junk | session_01RfzdfE8Nbf3Wt6Cm7Rnz7N (project thread) |
+| A9 art-launch | art/launch | session_01RfzdfGfzvjPLAkVAwd5ez3 (project thread) |
+| G12 guidance | game/guide | session_01RfzdfFkk9KVH1n1EiikqBE |
+| calm pop-ups and message bursts | game/calm | session_01RfzdfFeWMp7xjsvowacY5d (project thread) |
+| first-play review (docs/qa/FIRST_PLAY_REVIEW.md, draft PR 22) | game/first-play | project thread |
+| environment and rain | art/environment | project thread |
+| robots' body language | art/robot-life | project thread |
+| rain sound | game/rain-sound | project thread |
+| healing score between songs | game/soundscape | project thread |
+| home and far base machines | game/stations | project thread |
+| integration checker (read-only; says which branches merge cleanly) | none | session_01RfzdfDj6dCwGFj561czZvC (project thread) |
 | Q1 broad bug hunt | qa/bugs | session_01RfzdfEaNHJLxxtcM55kvpB (project thread) |
+
+Art direction: track A0's style bible is `docs/ART_DIRECTION.md` on `art/direction` (findings per track in
+`docs/art/review/FINDINGS_01.md`). Its calls bind every track: cyan = Lumi only; amber #ffb342 = the one next step / usable; red =
+no / danger; green = clean, plants only; violet and white beams retired, one guide at a time; Settler livery warm white #d9d2c4,
+graphite, one orange band; ground dark damp asphalt #55453d; greens olive / moss, never lime.
+
+Pushes to the main line cancel the build that is running, so the integrator pushes in batches.
 
 Integration order when hand-offs arrive: G2 travel, G3 qa, G1 goals, then `wt/art-main` (the art base, once its own suite and the
 art guard pass), then art and other tracks as they come; each merge batch gets one full run on the integrator's machine before the

@@ -141,3 +141,13 @@ func test_every_far_base_asks_for_a_bot_bay_and_a_robot_before_the_wake() -> voi
 		var wake: int = ids.find("wake")
 		assert_true(bench >= 0 and bay > bench and robot > bay and wake > robot, "base %d: bench, Bot Bay, a robot, then the wake (%s)" % [s, str(ids)])
 		assert_gte(int((ch[robot] as Dictionary).get("count", 0)), 1)
+
+## [playtest] A far base's Bot Bay outlives a save. SliceOrbit.save_world rebuilds GameState.orbit
+## and carries over only SliceOrbit.kept_keys: without "bot_bays" the arc bot paid for Gantry
+## Works' Bot Bay again at every autosave (once a minute) and the base's chain never moved on.
+func test_a_far_bot_bay_survives_a_save() -> void:
+	BotBay.mark_built("7")
+	assert_true(FarYard.is_built(7, "bot_bay"), "base 7's Bot Bay is built")
+	GameState.orbit = {"schema": 1}.merged(SliceOrbit.kept_keys(GameState.orbit))  # what save_world writes
+	assert_true(BotBay.built("7"), "still built after a save")
+	assert_true(FarYard.is_built(7, "bot_bay"), "the base's build step stays done after a save")

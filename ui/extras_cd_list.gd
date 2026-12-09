@@ -30,6 +30,15 @@ static func _col(body: Control, width: float, title: String) -> VBoxContainer:
 	return vb
 
 
+## [treasures] Where a missing CD is: hidden at a base (story/treasures.gd), else its planet's rubble.
+static func _where(id: String) -> String:
+	var pid: String = Tunes.found_on(id)
+	var site: int = Treasures.cd_site(pid, id)
+	if site >= 0:
+		return _t("Hidden under the trash in %s") % TreasureShelf.base_label(pid, site, "cd:" + id)
+	return _t("Found on %s") % Tunes.planet_name(pid)
+
+
 static func _wrap(text: String, size: int, col: Color) -> Label:
 	var l: Label = UITheme.label(text, size, col)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD
@@ -77,10 +86,10 @@ static func build(_panel: Node, body: Control, on_btn: Callable, rebuild: Callab
 		if ok:
 			txt = "%s%s\n%s" % ["▶  " if cur else "", _t(Tunes.title(id)), _t("by %s, from %s") % [_t(Tunes.artist_name(id)), Tunes.planet_name(Tunes.home(id))]]
 		else:
-			txt = "? ? ?\n%s" % (_t("Found on %s") % Tunes.planet_name(Tunes.found_on(id)))
+			txt = "? ? ?\n%s" % _where(id)
 		var b: Button = _row(left, txt, "" if ok else "lock", Color(UITheme.MUTED, 0.7), func() -> void:
 			if not ok:
-				EventBus.toast.emit(_t("Not found yet: CDs turn up in the rubble on %s.") % Tunes.planet_name(Tunes.found_on(id)), "hint")
+				EventBus.toast.emit(_t("Not found yet: %s.") % _where(id), "hint")
 				return
 			if Radio.play(id):
 				EventBus.toast.emit(_t("Now playing: %s by %s") % [_t(Tunes.title(id)), _t(Tunes.artist_name(id))], "low")
