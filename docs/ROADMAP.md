@@ -187,6 +187,20 @@ by the shore against the kept fixes):
   robot-minute (the probe's bar is 4.0: FAIL / PASS), 3 / 3 hexes, 272 / 260 junk units, 16 / 19 bales hauled.
 - `--crew-debug` prints a `[crew] stall` line (how far from its goal, nearest wall and robot, speed, turn).
 
+Stage 2, 9 Dec (on `wt/batch5` 218bd23):
+- **Failed route searches** (the bugs track's open item): on a 104-minute save, 150 s of play, 38 frames of 30-156 ms came from
+  route searches and 20 `[crew] no path` lines from five bales on land the scale is not joined to. `SphereCrew.haul_land(hub)`
+  (flooded once) keeps such bales from being picked; `_strict_way` (a pocket number per open hex) skips the strict search between
+  two pockets of the town's blocked cells. After: 4 such frames (the one-off floods), 0 `no path`.
+- **Lumi's bales at far bases**: one Haul Bug anywhere made every loose bale near Lumi the crew's; at a base with no Haul Bug
+  they lay for good. `SphereBales._a_hauler_can_fetch`: only in the reach of a base that has a Haul Bug, on its land.
+- Soak on the merged code (before the far-bale fix), 82 bot minutes, 162 samples: 0 robots stuck, 0 `no path`, 0 bales in the
+  air, at most 4 on the pad; 5 `[bales] WARN`: twice 3-4 loose bales on the conveyor's hopper pad (it stands 0.7 m from the
+  nursery's E spot; the hand-over as loose bales on the pad is the bugs track's design), three single bales of Lumi's by the
+  Shack and the workbench. 250 bales lay at five far bases at the end (not yet re-measured with the far-bale fix).
+- Tried and not kept: robots driving the same way easing off behind each other (Haul Bugs 5.7 -> 5.9 reversals a minute with 20
+  robots: no gain beyond run-to-run noise).
+
 Open (G11):
 - With 20 robots at the yard Haul Bugs still weave when they meet another robot in the open (8.4 reversals a minute before the
   merge): `--bot-motion --motion-debug`. A Haul Bug hands its bales to the belt as loose bales on the pad; one at a time off its
