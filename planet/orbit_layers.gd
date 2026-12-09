@@ -133,7 +133,7 @@ func _build() -> void:
 		add_child(lumi_lod)
 		lumi_lod.setup(model, sky.eye_fn)
 		if DevHooks.has("load-report"):
-			print("[orbit-load] lumi lod: %d rig surfaces -> %d far, no shadow" % [lumi_lod.stats["surfaces_in"], lumi_lod.stats["surfaces_out"]])
+			print("[orbit-load] lumi lod: %d rig surfaces -> %d far, no shadow, %d triangles, built in %.1f ms" % [lumi_lod.stats["surfaces_in"], lumi_lod.stats["surfaces_out"], int(lumi_lod.stats.get("tris", 0)), float(lumi_lod.stats.get("build_ms", 0.0))])
 	place_intro.call_deferred()  # [orbE] if the slice made an Intro (orbB ports the pod onto the "pod" anchor)
 	if DevHooks.has("orbit-tour"):
 		var tour := OrbitSkyTour.new()

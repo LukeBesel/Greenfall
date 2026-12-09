@@ -8,6 +8,11 @@
 # steps one after another, as before.
 cd "$(dirname "$0")/.."
 mkdir -p screenshots
+# [perf] Low priority, and (renders) one core left free: helper boxes were restarted in the middle of
+# long renders and full test runs with every core at 100% for many minutes. Nothing leaks between
+# runs (checked: no Xvfb left, /tmp and disk flat), so the suspect is the box's own agent starved of
+# CPU. Not proven; this costs nothing. LP_NUM_THREADS is Mesa llvmpipe's thread count.
+renice -n 10 -p $$ >/dev/null 2>&1 || true
 # Twice: after a merge that brings new models, one pass can leave a model on its old import (a part
 # missing from Lumi's .glb gave a SCRIPT ERROR at every game start until the second pass).
 godot --headless --import --path . >/dev/null 2>&1 || true
