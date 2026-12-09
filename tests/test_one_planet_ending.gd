@@ -165,6 +165,21 @@ func test_restored_planet_says_nothing_about_a_system() -> void:
 	assert_eq(_toasts, [] as Array[String], "no 'System: 20%' toast: the end card said it")
 
 
+func test_the_film_is_the_ending_and_no_card_follows_it() -> void:
+	var d: HomewardDirector = _director()
+	_six_awake()
+	assert_eq(d.ending_tick(), "call")
+	assert_eq(d.ending_tick(), "", "not at home: the film waits")
+	assert_false(VerdanceEnding.playing)
+	GameState.flags[VerdanceEnding.FLAG] = true  # the film has played through (story/verdance_ending.gd sets it at its end)
+	assert_eq(d.ending_tick(), "seen")
+	assert_false(d.tbc.is_open, "the film ends on its own title and credits: no end card")
+	assert_false(Homeward.ending_open(), "free play from here")
+	assert_true(bool(GameState.flags.get("bloom_finale_seen", false)), "the old finale will not play after it")
+	assert_eq(d.ending_tick(), "", "once per save")
+	assert_false(d.maybe_show_tbc())
+
+
 func test_end_card_shows_once_after_the_finale() -> void:
 	var d: HomewardDirector = _director()
 	_six_awake()

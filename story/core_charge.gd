@@ -221,6 +221,13 @@ func _quiet() -> bool:
 		return false
 	if bool(world.get("launching")):
 		return false
+	# Not during a rocket flight between bases: a beat's film took the camera with Lumi in the air,
+	# and he landed with his controls still held (all-bases walk, Stack Works -> Crane Court).
+	var os_: OrbitSites = OrbitSites.of(world)
+	if os_ != null and os_.hop != null and os_.hop.flying:
+		return false
+	if os_ != null and os_.purpose != null and os_.purpose.title_node() != null:
+		return false  # nor over a base's arrival title: the film hid the HUD and the name was never seen
 	var intro: Variant = world.get("intro")
 	if intro is Intro and (intro as Intro).busy():
 		return false
@@ -271,7 +278,7 @@ func _beat_memory() -> void:
 		model.set_happy(1.0)
 	Audio.play("chime", 1.2, -8.0)
 	c.caption(tr("Bloom Core  25%"))
-	c.wren(tr("There. The relay just locked on. Lumi, I can hear you properly now. Clear as the old days."), 1)
+	c.wren(tr("There. The signal holds now. I can hear you clearly, Lumi."), 1)
 	if await c.hold(4.6):
 		await c.end()
 		return
