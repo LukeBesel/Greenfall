@@ -62,8 +62,14 @@ func _on_hex_cleaned(_h: int, at: Vector3, _b: BigNum) -> void:
 		Audio.music_sting("hex_clean")
 
 
-func _on_hex_restored(_h: int) -> void:
+## A hex went up a level. As with a hex coming clean, the stinger is for the ones Lumi sees: hexes
+## level up by themselves all over the cleaned land (the travel walk: 192 asks in 28 minutes, one
+## stinger every 25 s even with the 8 s gap).
+func _on_hex_restored(h: int) -> void:
 	Audio.music_activity(0.1)
+	var field: Object = world.get("field") as Object if world else null
+	if field != null and field.has_method("hex_center") and Audio.listener_distance(field.call("hex_center", h)) > HEX_STING_M:
+		return
 	Audio.music_sting("level_up")
 
 

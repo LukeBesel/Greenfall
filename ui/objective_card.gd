@@ -182,6 +182,16 @@ func _menu_open() -> bool:
 	return w != null and w.has_method("any_modal_open") and bool(w.call("any_modal_open"))
 
 
+## [guide] At a far base that is not awake yet, the card's second line is that base's own step
+## ("Clean hexes round this base. Then wake its Windpump.", Objectives._far_step): it is what to do
+## here, not a reason, so it does not fold away. (Rendered on arrival at Garden Row: "Wake base 2 of
+## 6", two price chips, and nothing on screen said what to do first.)
+static func why_stays(ob: Objectives, def: Dictionary) -> bool:
+	if ob == null or str(def.get("key", "")) != "hubs_woken":
+		return false
+	return not (ob.call("_far_step", def) as Dictionary).is_empty()
+
+
 ## The goals key unfolds the card (the why and the full title).
 func expanded() -> bool:
 	var gp: Node = get_parent()
@@ -250,7 +260,7 @@ func _set_texts(def: Dictionary) -> void:
 	if t[1] != _why.text and _why.text != "" and _step_t >= WHY_S:
 		_step_t = 0.0  # [clarity] the why changed under a folded card (a far base's next step, plans that arrived): show it
 	_why.text = t[1]
-	_why.visible = _why.text != "" and (big or _step_t < WHY_S)
+	_why.visible = _why.text != "" and (big or _step_t < WHY_S or why_stays(objectives, def))
 	# The price of the step, when it is short: chips (the sentence it used to say is dropped).
 	if objectives and objectives.has_method("step_price"):
 		var pr: Dictionary = objectives.step_price()

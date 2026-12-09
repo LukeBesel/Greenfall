@@ -105,6 +105,14 @@ func _ready() -> void:
 			notify(tr("Lumi reached level %d%s") % [lv, ("  ·  " + rw) if rw != "" else ""], "level"))
 	Settings.changed.connect(_apply_mode)
 	_apply_mode()
+	# [g7] No HUD under an open screen: the cube count, the goal card and a toast showed through
+	# the pause menu, Settings, the Codex, Glim's panel and the rocket list as ghost text behind
+	# their text. `_root` and not `visible`: films and views switch `visible` themselves.
+	EventBus.ui_modal_changed.connect(_on_modal)
+
+
+func _on_modal(open: bool) -> void:
+	_root.visible = not open
 
 
 func _margin(preset: Control.LayoutPreset, m: int = HudReadable.SAFE) -> MarginContainer:
@@ -320,6 +328,11 @@ func _build_hints() -> void:
 func hold_corner(s: float, all: bool = false) -> void:
 	_hold_corner_s = s  # the cards fade in 0.25 s, about as fast as the title fades in
 	_hold_all = all and s > 0.0
+
+
+## [g7] True while everything steps aside for a base's arrival title (the event banner asks).
+func all_held() -> bool:
+	return _hold_all and _hold_corner_s > 0.0
 
 
 ## [v7look] Top of the key-hint pill while it is lifted over the hotbar (narrow screens) and showing,
