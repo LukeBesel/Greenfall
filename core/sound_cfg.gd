@@ -89,6 +89,21 @@ static func soften(sound: String, tag: String = "") -> Array:
 	return v if v is Array and (v as Array).size() >= 3 else []
 
 
+## The share of asks for a sound that are played (data/sound.json variety.chance; 1 when not set):
+## a sound tied to something the player does all the time comes now and then, not every time.
+static func chance(sound: String, tag: String = "") -> float:
+	var v: Variant = _variety("chance", sound, tag)
+	return clampf(float(v), 0.0, 1.0) if v != null else 1.0
+
+
+## The group whose change lets a once-only sound play again ("" when the sound is not once-only):
+## variety.once_until, e.g. "chest:buzz": "chest" (the full-chest buzz sounds once until the chest
+## changes; Audio.reset_once("chest")).
+static func once_until(sound: String, tag: String = "") -> String:
+	var v: Variant = _variety("once_until", sound, tag)
+	return str(v) if v != null else ""
+
+
 ## The least random pitch spread (+-, as a share) a play of the sound gets.
 static func pitch_spread(sound: String, tag: String = "") -> float:
 	var v: Variant = _variety("pitch_spread", sound, tag)

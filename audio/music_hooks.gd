@@ -24,7 +24,8 @@ func _ready() -> void:
 	EventBus.upgrade_bought.connect(_on_upgrade_bought)
 	EventBus.robot_built.connect(_on_robot_built)
 	EventBus.hex_restored.connect(_on_hex_restored)
-	YardArt.events.bench_lit.connect(_on_bench_lit)  # a workbench comes alive: the home one, or a far base's
+	YardArt.events.bench_lit.connect(_on_bench_lit)
+	EventBus.compartment_changed.connect(_on_chest_changed)  # a workbench comes alive: the home one, or a far base's
 	EventBus.hex_cleaned.connect(_on_hex_cleaned)
 	# [v6sound] A base restored: a song marked "base_restored" in data/songs.json, if there is one.
 	EventBus.cradle_district_complete.connect(_on_district_complete)
@@ -47,6 +48,15 @@ func _on_robot_built(_n: String) -> void:
 	Audio.music_activity(0.15)
 	Audio.music_sting("robot_built")  # the reward (Reward sounds slider; silent under a song)
 	Audio.play("robot_start", 1.0, -7.0)  # the robot itself: a latch and a two-note boot chirp
+
+
+## The chest's fill changed: the full-chest buzz may speak again (it sounds once per full chest;
+## the same fill sent again, as the buzz itself does to shake the HUD meter, changes nothing).
+var _chest_fill: float = -1.0
+func _on_chest_changed(fill: float, _cap: float) -> void:
+	if not is_equal_approx(fill, _chest_fill):
+		_chest_fill = fill
+		Audio.reset_once("chest")
 
 
 ## A workbench has just been fixed or built with its animation: its lamp is about to stutter on
