@@ -291,6 +291,30 @@ def screw(center, normal, r=0.0085, name="screw"):
 	return o
 
 
+def remap(obj, table):
+	"""[a1] Fold material slots into others ({"steel": "dark"}): fewer surfaces = fewer draw calls."""
+	names = [m.name for m in obj.data.materials]
+	for src, dst in table.items():
+		if src not in names:
+			continue
+		di = with_material(obj, dst)
+		si = names.index(src)
+		for poly in obj.data.polygons:
+			if poly.material_index == si:
+				poly.material_index = di
+	# drop the slots nothing uses any more
+	# (clearing the slot list resets every face to slot 0: read the indices first, write them last)
+	idx = [poly.material_index for poly in obj.data.polygons]
+	used = sorted(set(idx))
+	keep = [obj.data.materials[i].name for i in used]
+	obj.data.materials.clear()
+	for n_ in keep:
+		obj.data.materials.append(mat(n_))
+	for poly, i in zip(obj.data.polygons, idx):
+		poly.material_index = used.index(i)
+	return obj
+
+
 def with_material(obj, material):
 	if material not in [m.name for m in obj.data.materials]:
 		obj.data.materials.append(mat(material))
@@ -614,9 +638,9 @@ mod.append(lathe("sm_house", [(EAR_R - 0.004, 0.0), (EAR_R, 0.004), (EAR_R, 0.04
 mod.append(torus("sm_ring", EAR_R - 0.028, 0.0058, (0, 0.0635, 0), "glow_soft", axis='Y', major=72, minor=8))
 mod.append(lathe("sm_face", [(EAR_R - 0.033, 0.064), (EAR_R - 0.037, 0.056), (0.098, 0.052), (0.096, 0.058), (0.09, 0.059), (0.086, 0.052), (0.064, 0.049),
 	(0.062, 0.055), (0.056, 0.056), (0.052, 0.049), (0.034, 0.047)], "screen", segs=56))
-mod.append(lathe("sm_step", [(0.092, 0.0595), (0.094, 0.057), (0.088, 0.057), (0.089, 0.0595)], "dark", segs=56))
+mod.append(lathe("sm_step", [(0.092, 0.0595), (0.094, 0.057), (0.088, 0.057), (0.089, 0.0595)], "trim", segs=56))
 mod.append(lathe("sm_lens", [(0.0, 0.06), (0.012, 0.0595), (0.024, 0.057), (0.032, 0.052), (0.034, 0.046)], "screen", segs=32))
-mod.append(torus("sm_lens_ring", 0.036, 0.003, (0, 0.049, 0), "steel", axis='Y', major=32, minor=6))
+mod.append(torus("sm_lens_ring", 0.036, 0.003, (0, 0.049, 0), "trim", axis='Y', major=32, minor=6))
 for k in range(4):
 	a = 2 * math.pi * (k + 0.5) / 4
 	mod.append(screw((math.cos(a) * 0.075, 0.05, math.sin(a) * 0.075), (0, 1, 0), r=0.005))
@@ -624,7 +648,7 @@ side_r = join("side_module_r", mod)
 side_r.data.transform(Matrix.Translation(Vector((EAR_X, EAR_Y, EAR_Z))) @ Matrix.Rotation(math.radians(-90), 4, 'Z'))
 side_l = mirror_x(side_r, "side_module_l")
 # [hero v2] Character builder: the side modules ("ears") are their own part so they can be swapped.
-ears = join("ears", [side_r, side_l])
+ears = remap(join("ears", [side_r, side_l]), {"steel": "trim", "dark": "trim"})
 head = join("head", head_parts)
 
 # Fin (part "antenna", head pivot): a short dark stalk leaning back from the crown, carrying a small
@@ -635,7 +659,7 @@ STALK_END = FIN_BASE + Vector((0, 0.135, 0.105))
 STALK_L = (STALK_END - FIN_BASE).length
 fin_parts = [
 	rbox("fin_mount", (0.075, 0.03, 0.1), FIN_BASE + Vector((0, 0.008, 0.0)), 0.012, "trim", segs=2, sub=1),
-	cyl("fin_hinge", 0.014, 0.085, FIN_BASE + Vector((0, 0.026, -0.005)), "steel", axis='X', verts=16, bevel=0.003),
+	cyl("fin_hinge", 0.014, 0.085, FIN_BASE + Vector((0, 0.026, -0.005)), "trim", axis='X', verts=16, bevel=0.003),
 ]
 stalk = rbox("fin_stalk", (0.05, 0.026, STALK_L + 0.03), (0, 0, 0), 0.008, "fin", segs=2, sub=1)
 for v in stalk.data.vertices:  # [a1] a blade: wide and deep at the hinge, slim under the paddle (concept)
@@ -645,7 +669,7 @@ for v in stalk.data.vertices:  # [a1] a blade: wide and deep at the hinge, slim 
 ang = math.degrees(math.atan2(STALK_END.y - FIN_BASE.y, STALK_END.z - FIN_BASE.z))
 xform(stalk, (FIN_BASE + STALK_END) * 0.5 + Vector((0, 0.012, 0)), (-ang, 0, 0))
 fin_parts.append(stalk)
-fin_parts.append(rbox("fin_stalk_inset", (0.014, 0.024, STALK_L * 0.7), (0, 0, 0), 0.003, "dark", sub=0, segs=1))
+fin_parts.append(rbox("fin_stalk_inset", (0.014, 0.024, STALK_L * 0.7), (0, 0, 0), 0.003, "trim", sub=0, segs=1))
 xform(fin_parts[-1], (FIN_BASE + STALK_END) * 0.5 + Vector((0, 0.012, 0)), (-ang, 0, 0))
 # Paddle: a rounded pad on top of the stalk, reaching forward, tilted up a little at the front.
 PAD_W, PAD_L = 0.058, 0.125
@@ -663,7 +687,7 @@ xform(rim, PAD_C, (13, 0, 0))
 fin_parts.append(rim)
 fin_parts.append(screw(FIN_BASE + Vector((0.039, 0.008, 0.02)), (1, 0, 0), r=0.006))
 fin_parts.append(screw(FIN_BASE + Vector((-0.039, 0.008, 0.02)), (-1, 0, 0), r=0.006))
-antenna = join("antenna", fin_parts)
+antenna = remap(join("antenna", fin_parts), {"steel": "trim", "dark": "trim"})
 BEACON = FIN_BASE + Vector((0, 0.026, 0.055))
 
 # Visor glass: convex, sitting just behind the shell lip at its edge and swelling forward in the
@@ -881,6 +905,9 @@ hatch = join("hatch", [
 	rbox("hatch_lamp", (0.012, 0.012, 0.006), (0, HATCH_C.y + 0.004, HZ + 0.017), 0.003, "glow_soft", sub=0, segs=1),
 ])
 
+# [a1] Draw budget (docs/PERFORMANCE.md: 85 surfaces on Lumi): every material on a part is a draw
+# call, so slivers share their neighbour's material: knuckles, wrist rings, cables and the forearm
+# band are "dark"; the ear's step and lens ring and the fin's hinge and inset are "trim".
 # ---------------------------------------------------------------- ARMS (right side; left is mirrored)
 # Short, segmented: dark shoulder drum with a steel ring, cream shoulder cap, dark upper-arm core with
 # a cream guard, chunky dark elbow drum with steel caps, a cream forearm with a dark band, a dark
@@ -898,7 +925,7 @@ shoulder = join("arm_shoulder", [
 	rbox("upper_guard", (0.1, 0.082, 0.108), (S + E) * 0.5 + Vector((0.036, -0.008, -0.014)), 0.024, "paint", segs=3, sub=1, rot=(-24, 0, 24)),
 	tube("sh_piston", [S + Vector((0.02, -0.055, 0.04)), E + Vector((-0.022, 0.0, 0.032))], 0.0065, "steel", sides=8),
 	tube("sh_cable_a", [S + Vector((-0.03, -0.04, 0.03)), S + Vector((0.02, -0.08, 0.05)), E + Vector((-0.01, 0.02, 0.045))], 0.0055, "dark", sides=8),
-	tube("sh_cable_b", [S + Vector((-0.03, -0.05, 0.015)), S + Vector((0.025, -0.09, 0.035)), E + Vector((0.0, 0.015, 0.04))], 0.0045, "cable", sides=8),
+	tube("sh_cable_b", [S + Vector((-0.03, -0.05, 0.015)), S + Vector((0.025, -0.09, 0.035)), E + Vector((0.0, 0.015, 0.04))], 0.0045, "dark", sides=8),
 ])
 elbow = join("arm_elbow", [
 	cyl("el_drum", 0.054, 0.112, E, "dark", axis='X', bevel=0.015, segs=3),
@@ -909,18 +936,18 @@ elbow = join("arm_elbow", [
 	rbox("fore_core", (0.112, 0.112, 0.168), E + Vector((-0.006, -0.012, -0.084)), 0.03, "dark", segs=3, sub=1, rot=(8, 0, 0)),
 	rbox("fore_armor", (0.118, 0.142, 0.128), E + Vector((0.024, -0.004, -0.074)), 0.04, "paint", segs=4, sub=1, rot=(8, 0, 0)),
 	rbox("fore_ridge", (0.03, 0.15, 0.1), E + Vector((0.078, -0.004, -0.074)), 0.012, "paint", segs=2, sub=1, rot=(8, 0, 0)),
-	rbox("fore_band", (0.12, 0.118, 0.02), E + Vector((-0.004, -0.014, -0.15)), 0.008, "trim", sub=0, segs=2, rot=(8, 0, 0)),
+	rbox("fore_band", (0.12, 0.118, 0.02), E + Vector((-0.004, -0.014, -0.15)), 0.008, "dark", sub=0, segs=2, rot=(8, 0, 0)),
 	screw(E + Vector((0.094, -0.004, -0.045)), (1, 0, 0), r=0.007),
 	screw(E + Vector((0.094, -0.004, -0.103)), (1, 0, 0), r=0.007),
 	tube("el_piston", [E + Vector((-0.062, -0.03, -0.02)), E + Vector((-0.062, -0.03, -0.13))], 0.008, "steel", sides=8),
-	tube("el_cable", [E + Vector((-0.02, 0.04, 0.0)), E + Vector((-0.066, 0.02, -0.06)), E + Vector((-0.05, -0.008, -0.138))], 0.0065, "cable", sides=8),
+	tube("el_cable", [E + Vector((-0.02, 0.04, 0.0)), E + Vector((-0.066, 0.02, -0.06)), E + Vector((-0.05, -0.008, -0.138))], 0.0065, "dark", sides=8),
 ])
 wrist = join("arm_wrist", [
 	cyl("wr_ring", 0.048, 0.024, W + Vector((0, 0, 0.022)), "dark", axis='Z', bevel=0.006),
-	torus("wr_steel", 0.05, 0.0045, W + Vector((0, 0, 0.008)), "steel", axis='Z', major=32, minor=6),
+	torus("wr_steel", 0.05, 0.0045, W + Vector((0, 0, 0.008)), "dark", axis='Z', major=32, minor=6),
 	cyl("wr_cuff", 0.06, 0.036, W + Vector((0, 0, -0.006)), "paint", axis='Z', bevel=0.011),  # [hero v2] cream cuff (concept)
 	rbox("palm", (0.098, 0.094, 0.056), W + Vector((0, 0, -0.04)), 0.02, "dark", segs=3, sub=1),
-	torus("palm_ring", 0.052, 0.0045, W + Vector((0, 0, -0.025)), "steel", axis='Z', major=32, minor=6),
+	torus("palm_ring", 0.052, 0.0045, W + Vector((0, 0, -0.025)), "dark", axis='Z', major=32, minor=6),
 ])
 # [hero v2] Hands (concept): chunky three-finger grippers. Each finger has a dark core with a light
 # worn-grey armour plate on its outer face, a steel knuckle, then a second armoured segment ending in
@@ -930,7 +957,7 @@ finger = join("finger", [
 	rbox("fg_core", (0.03, 0.028, 0.056), (0, -0.003, -0.024), 0.009, "dark", segs=2, sub=1),
 	rbox("fg_armor", (0.042, 0.02, 0.05), (0, 0.011, -0.024), 0.009, "claw", segs=3, sub=1),
 	rbox("fg_rib", (0.044, 0.006, 0.008), (0, 0.016, -0.04), 0.002, "dark", sub=0, segs=1),
-	cyl("fg_knuckle", 0.017, 0.046, (0, 0.0, -0.051), "steel", axis='X', verts=16, bevel=0.004),
+	cyl("fg_knuckle", 0.017, 0.046, (0, 0.0, -0.051), "dark", axis='X', verts=16, bevel=0.004),
 	cyl("fg_knuckle_cap", 0.009, 0.05, (0, 0.0, -0.051), "dark", axis='X', verts=12, bevel=0.002),
 	screw((0.0, 0.021, -0.014), (0, 1, 0), r=0.0045),
 ])
@@ -953,7 +980,7 @@ S3 = S2 + Vector((0, -0.019, -0.031))  # third knuckle, another 30 deg in
 tip_parts = [
 	rbox("ft_mid", (0.04, 0.032, 0.038), (0, 0.004, -0.019), 0.01, "claw", segs=3, sub=1),
 	rbox("ft_pad", (0.028, 0.012, 0.03), (0, -0.012, -0.02), 0.004, "dark", sub=0, segs=2),
-	cyl("ft_knuckle", 0.014, 0.042, (0, 0.0, -0.034), "steel", axis='X', verts=14, bevel=0.003),
+	cyl("ft_knuckle", 0.014, 0.042, (0, 0.0, -0.034), "dark", axis='X', verts=14, bevel=0.003),
 	cyl("ft_gap2", 0.012, 0.044, S2, "dark", axis='X', verts=12, bevel=0.002),
 	seg("ft_seg2", (0.038, 0.03, 0.034), (0, 0.002, -0.017), (-32, 0, 0), S2),
 	pad_("ft_pad2", (0.026, 0.01, 0.026), (0, -0.012, -0.016), (-32, 0, 0), S2),
@@ -961,6 +988,7 @@ tip_parts = [
 	seg("ft_hook", (0.034, 0.026, 0.03), (0, 0.0, -0.013), (-62, 0, 0), S3),
 	pad_("ft_hook_tip", (0.024, 0.012, 0.012), (0, -0.006, -0.028), (-62, 0, 0), S3),
 ]
+remap(finger, {"steel": "dark"})
 tip = join("finger_tip", tip_parts)
 tip.name = tip.data.name = "finger_tip"
 

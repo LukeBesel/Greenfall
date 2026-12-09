@@ -498,7 +498,7 @@ msgstr "もう入らない。[%s] を押してベールを作ろう。"
 msgid "No Baler yet. Bring your chest to the bin."
 msgstr "ベーラーがまだない。胸のゴミをゴミ箱へ運ぼう。"
 
-#: core/pace.gd:336 systems/events.gd:502 ui/goals_panel.gd:284
+#: core/pace.gd:336 systems/events.gd:501 ui/goals_panel.gd:284
 msgid "+%s cubes"
 msgstr "+%s キューブ"
 
@@ -642,7 +642,7 @@ msgstr "いっしょに咲こう"
 msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  いのち"
 
-#: planet/orbit_layers.gd:185 planet/sites/orbit_sites.gd:280 robots/sphere/command_overlay.gd:195
+#: planet/orbit_layers.gd:185 planet/sites/orbit_sites.gd:282 robots/sphere/command_overlay.gd:195
 #: story/treasures.gd:216
 msgid "Base %d"
 msgstr "基地 %d"
@@ -667,7 +667,7 @@ msgstr "ロッカー"
 msgid "Bot Bay"
 msgstr "ボットベイ"
 
-#: planet/sites/far_yard.gd:298 systems/camp/locker_cabinet.gd:45 tools/ui_audit_run.gd:223
+#: planet/sites/far_yard.gd:298 systems/camp/locker_cabinet.gd:45 tools/ui_audit_run.gd:239
 msgid "E   open locker"
 msgstr "E   ロッカーを開く"
 
@@ -763,7 +763,7 @@ msgstr "ロケットを強化してから起こそう：%s"
 msgid "Wake the %s (%s)"
 msgstr "起こそう：%s（%s）"
 
-#: planet/sites/hub_purpose.gd:312 tools/ui_audit_run.gd:626
+#: planet/sites/hub_purpose.gd:312 tools/ui_audit_run.gd:642
 msgid "E   Wake the %s  (%s)"
 msgstr "E   起こす：%s  （%s）"
 
@@ -836,31 +836,31 @@ msgstr "%d つの基地がそろった。ロケットでドライブを建造し
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
-#: planet/sites/orbit_sites.gd:156
+#: planet/sites/orbit_sites.gd:158
 msgid "The rocket is in flight."
 msgstr "ロケットは飛行中。"
 
-#: planet/sites/orbit_sites.gd:181
+#: planet/sites/orbit_sites.gd:183
 msgid "Bases restored: %d of %d"
 msgstr "復旧した基地：%d / %d"
 
-#: planet/sites/orbit_sites.gd:219
+#: planet/sites/orbit_sites.gd:221
 msgid "E   Rocket: choose a destination"
 msgstr "E   ロケット：行き先を選ぶ"
 
-#: planet/sites/orbit_sites.gd:259
+#: planet/sites/orbit_sites.gd:261
 msgid "HOME"
 msgstr "ホーム"
 
-#: planet/sites/orbit_sites.gd:259
+#: planet/sites/orbit_sites.gd:261
 msgid "NEXT STOP"
 msgstr "次の目的地"
 
-#: planet/sites/orbit_sites.gd:261
+#: planet/sites/orbit_sites.gd:263
 msgid "Upgrade the rocket first"
 msgstr "先にロケットを強化"
 
-#: planet/sites/orbit_sites.gd:279
+#: planet/sites/orbit_sites.gd:281
 msgid "%s site"
 msgstr "%sの地点"
 
@@ -1624,7 +1624,7 @@ msgstr "基地は体験版で行けるところまで育った。"
 msgid "In the full game Lumi builds the base up to level 5, plants whole districts until they thrive, grows them into a bright future city, and flies rockets to dozens of bases across the planet. Your demo progress carries over."
 msgstr "製品版では、Lumi は基地をレベル5まで育て、地区まるごと緑で満たし、明るい未来都市へと成長させ、ロケットで星じゅうの数十の基地へ飛んでいきます。体験版の進行状況は引き継がれます。"
 
-#: steam/demo_end_screen.gd:60 ui/codex_screen.gd:799
+#: steam/demo_end_screen.gd:60 ui/codex_screen.gd:848
 msgid "Hexes cleaned"
 msgstr "片づけたヘックス"
 
@@ -1632,11 +1632,11 @@ msgstr "片づけたヘックス"
 msgid "Bales made"
 msgstr "作ったベール"
 
-#: steam/demo_end_screen.gd:62 ui/codex_screen.gd:814
+#: steam/demo_end_screen.gd:62 ui/codex_screen.gd:863
 msgid "Robots built"
 msgstr "作ったロボット"
 
-#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:822
+#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:871
 msgid "Time played"
 msgstr "プレイ時間"
 
@@ -1656,7 +1656,7 @@ msgstr "タイトル画面"
 msgid "Keep playing: the first district stays open, at base level %d."
 msgstr "プレイを続ける：最初の地区は基地レベル %d のまま遊べます。"
 
-#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:892 ui/main_menu.gd:649
+#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:941 ui/main_menu.gd:649
 msgid "%dh %02dm"
 msgstr "%d時間%02d分"
 
@@ -2077,8 +2077,8 @@ msgid "Reward: %s"
 msgstr "報酬：%s"
 
 #: story/objectives.gd:528
-msgid "Clean hexes round this base. Then wake its %s."
-msgstr "この基地のまわりのヘックスを きれいにしよう。それから%sを起こそう。"
+msgid "Clean the hexes round this base."
+msgstr "この基地のまわりのヘックスを きれいにしよう。"
 
 #: story/objectives.gd:663
 msgid "Goal complete  ·  %s"
@@ -2128,7 +2128,7 @@ msgstr "ベールをおうちへ運ぼう。はかりは高い煙の下だよ。
 msgid "Carry your bale to the scale by the bin."
 msgstr "ベールをゴミ箱のそばのはかりへ運ぼう。"
 
-#: story/objectives.gd:1755 ui/list_detail.gd:832
+#: story/objectives.gd:1755 ui/list_detail.gd:850
 msgid "Dig up parts, or find them in trash."
 msgstr "パーツを掘り出すか、ゴミの中から見つけよう。"
 
@@ -2352,11 +2352,11 @@ msgstr "ゴミの下のどこか。"
 msgid "Found on the planet it belongs to."
 msgstr "それが属する惑星で見つかった。"
 
-#: systems/codex.gd:218 ui/codex_screen.gd:387
+#: systems/codex.gd:218 ui/codex_screen.gd:425
 msgid "Old Town"
 msgstr "旧市街"
 
-#: systems/codex.gd:222 ui/codex_screen.gd:387
+#: systems/codex.gd:222 ui/codex_screen.gd:425
 msgid "Wilderness bases"
 msgstr "荒野の基地"
 
@@ -2364,7 +2364,7 @@ msgstr "荒野の基地"
 msgid " · often %s"
 msgstr " · よく出る場所：%s"
 
-#: systems/codex.gd:225 ui/codex_screen.gd:387 data/codex.json:categories[frontiers].name
+#: systems/codex.gd:225 ui/codex_screen.gd:425 data/codex.json:categories[frontiers].name
 msgid "Frontiers"
 msgstr "辺境"
 
@@ -2372,11 +2372,11 @@ msgstr "辺境"
 msgid " · %s"
 msgstr " · %s"
 
-#: systems/codex.gd:227 ui/codex_screen.gd:387
+#: systems/codex.gd:227 ui/codex_screen.gd:425
 msgid "Other worlds"
 msgstr "ほかの世界"
 
-#: systems/codex.gd:228 ui/codex_screen.gd:387
+#: systems/codex.gd:228 ui/codex_screen.gd:425
 msgid "Any district"
 msgstr "どの地区でも"
 
@@ -2591,83 +2591,83 @@ msgstr "西"
 msgid "north-west"
 msgstr "北西"
 
-#: systems/events.gd:510 systems/lumi_level.gd:218
+#: systems/events.gd:509 systems/lumi_level.gd:218
 msgid "+%d seeds"
 msgstr "+%d 種"
 
-#: systems/events.gd:648
+#: systems/events.gd:647
 msgid "%d pieces of trash left around the crate"
 msgstr "箱の周りにゴミが残り %d 個"
 
-#: systems/events.gd:673
+#: systems/events.gd:672
 msgid "Supply crate opened: %s"
 msgstr "補給箱を開けた：%s"
 
-#: systems/events.gd:675
+#: systems/events.gd:674
 msgid "The supply crate's beacon timed out and a drone hauled it back up. Another will come."
 msgstr "補給箱のビーコンが時間切れになり、ドローンが引き上げていった。また来るよ。"
 
-#: systems/events.gd:722
+#: systems/events.gd:721
 msgid "The green comes up faster in the rain"
 msgstr "雨の中では緑が早く育つ"
 
-#: systems/events.gd:732
+#: systems/events.gd:731
 msgid "Every plant is drinking"
 msgstr "すべての植物が水を飲んでいる"
 
-#: systems/events.gd:742
+#: systems/events.gd:741
 msgid "The rain moves on. The ground soaked it up: %s"
 msgstr "雨が去っていく。大地が吸い込んだ：%s"
 
-#: systems/events.gd:763
+#: systems/events.gd:762
 msgid "E   fix %s's hiccup"
 msgstr "E   %s のしゃっくりを治す"
 
-#: systems/events.gd:790
+#: systems/events.gd:789
 msgid "%s is %d m away"
 msgstr "%s まで %d m"
 
-#: systems/events.gd:792
+#: systems/events.gd:791
 msgid "%s shook off its hiccups on its own. It looks embarrassed."
 msgstr "%s はひとりでしゃっくりが止まった。ちょっと恥ずかしそう。"
 
-#: systems/events.gd:806
+#: systems/events.gd:805
 msgid "%s is fixed and back to work. %s"
 msgstr "%s は修理されて仕事に戻った。%s"
 
-#: systems/events.gd:860
+#: systems/events.gd:859
 msgid "Wildlife Visit: %s"
 msgstr "生き物がやってきた：%s"
 
-#: systems/events.gd:861
+#: systems/events.gd:860
 msgid "E   take a photo of the %s"
 msgstr "E   %s の写真を撮る"
 
-#: systems/events.gd:902
+#: systems/events.gd:901
 msgid "%s, %d m away"
 msgstr "%s、%d m 先"
 
-#: systems/events.gd:905
+#: systems/events.gd:904
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "%s はどこかへ行ってしまった。どこか緑のある場所にまた現れるよ。"
 
-#: systems/events.gd:935
+#: systems/events.gd:934
 msgid "Snap! The %s is in your Collection. %s"
 msgstr "パシャ！%s がコレクションに入った。%s"
 
-#: systems/events.gd:935
+#: systems/events.gd:934
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "パシャ！%s のすてきな写真をもう一枚。%s"
 
-#: systems/events.gd:986
+#: systems/events.gd:985
 msgid "Signal %d%%"
 msgstr "シグナル %d%%"
 
-#: systems/events.gd:990
+#: systems/events.gd:989
 msgid "That was the signal: a stash with a rare part inside. %s"
 msgstr "あれがシグナルの正体：レアパーツが入った隠し場所。%s"
 
-#: systems/events.gd:992
+#: systems/events.gd:991
 msgid "The signal faded. The part is still down there; the detector will find it."
 msgstr "シグナルが消えた。パーツはまだ下にある。探知機が見つけてくれる。"
 
@@ -2956,7 +2956,7 @@ msgstr "すでに予約済み"
 msgid "Queue is full"
 msgstr "予約がいっぱい"
 
-#: systems/research.gd:398 ui/codex_screen.gd:896
+#: systems/research.gd:398 ui/codex_screen.gd:945
 msgid "%ds"
 msgstr "%d秒"
 
@@ -3493,11 +3493,11 @@ msgstr "消去して始める"
 msgid "Settings"
 msgstr "設定"
 
-#: tools/ui_audit_run.gd:357 ui/locker_panel.gd:84 ui/telescope_view.gd:379
+#: tools/ui_audit_run.gd:373 ui/locker_panel.gd:86 ui/telescope_view.gd:379
 msgid "Close"
 msgstr "閉じる"
 
-#: tools/walk_map.gd:69 ui/hud.gd:514
+#: tools/walk_map.gd:69 ui/hud.gd:527
 msgid "%s  BASE"
 msgstr "%s  基地"
 
@@ -3653,8 +3653,8 @@ msgstr "建造"
 msgid "Models"
 msgstr "モデル"
 
-#: ui/bench_bots.gd:15 ui/bench_bots.gd:78 ui/codex_screen.gd:813
-#: ui/locker_panel.gd:248 ui/upgrades_screen.gd:15 data/codex.json:categories[robots].name
+#: ui/bench_bots.gd:15 ui/bench_bots.gd:78 ui/codex_screen.gd:862
+#: ui/locker_panel.gd:250 ui/upgrades_screen.gd:15 data/codex.json:categories[robots].name
 msgid "Robots"
 msgstr "ロボット"
 
@@ -3677,7 +3677,7 @@ msgstr "モデル"
 #: ui/bench_bots.gd:57 ui/bench_bots.gd:78 ui/bench_lists.gd:54
 #: ui/bench_lists.gd:126 ui/bench_lists.gd:138 ui/bench_lists.gd:160
 #: ui/bench_lists.gd:181 ui/bench_lists.gd:198 ui/bench_lists.gd:241
-#: ui/bench_lists.gd:285 ui/list_detail.gd:767
+#: ui/bench_lists.gd:285 ui/list_detail.gd:785
 msgid "Cost"
 msgstr "コスト"
 
@@ -3718,7 +3718,7 @@ msgstr "ボットファブリケーター"
 msgid "PAUSED"
 msgstr "ポーズ中"
 
-#: ui/bench_bots.gd:104 ui/list_detail.gd:515 ui/profile_picker.gd:97
+#: ui/bench_bots.gd:104 ui/list_detail.gd:543 ui/profile_picker.gd:97
 msgid "ACTIVE"
 msgstr "進行中"
 
@@ -3726,7 +3726,7 @@ msgstr "進行中"
 msgid "%d ROBOTS   ·   ROOM FOR %d AT THIS BASE"
 msgstr "ロボット %d台   ·   この基地は %d台まで"
 
-#: ui/bench_kit.gd:163 ui/upgrade_card.gd:237
+#: ui/bench_kit.gd:162 ui/upgrade_card.gd:237
 msgid "need %s"
 msgstr "あと%s"
 
@@ -3739,7 +3739,7 @@ msgstr "Lumi"
 msgid "Machines"
 msgstr "機械"
 
-#: ui/bench_lists.gd:11 ui/globe_view.gd:265 ui/locker_panel.gd:250
+#: ui/bench_lists.gd:11 ui/globe_view.gd:265 ui/locker_panel.gd:252
 #: ui/upgrades_panel.gd:49 data/camp.json:builds.shuttle.name
 msgid "Rocket"
 msgstr "ロケット"
@@ -3754,15 +3754,15 @@ msgstr "庭"
 
 #: ui/bench_lists.gd:53 ui/bench_lists.gd:122 ui/bench_lists.gd:138
 #: ui/bench_lists.gd:160 ui/bench_lists.gd:181 ui/bench_lists.gd:198
-#: ui/hotbar.gd:298 ui/list_detail.gd:764
+#: ui/hotbar.gd:298 ui/list_detail.gd:782
 msgid "Level"
 msgstr "レベル"
 
-#: ui/bench_lists.gd:53 ui/bench_lists.gd:123 ui/list_detail.gd:765
+#: ui/bench_lists.gd:53 ui/bench_lists.gd:123 ui/list_detail.gd:783
 msgid "Now"
 msgstr "現在"
 
-#: ui/bench_lists.gd:54 ui/bench_lists.gd:125 ui/list_detail.gd:766
+#: ui/bench_lists.gd:54 ui/bench_lists.gd:125 ui/list_detail.gd:784
 msgid "Next"
 msgstr "次"
 
@@ -4094,7 +4094,7 @@ msgstr "%sのがれきで彼らのCDを見つけよう。"
 msgid "Your CDs (%d / %d): %s"
 msgstr "持っているCD（%d / %d）：%s"
 
-#: ui/codex_screen.gd:15 ui/codex_screen.gd:828
+#: ui/codex_screen.gd:15 ui/codex_screen.gd:877
 msgid "Achievements"
 msgstr "実績"
 
@@ -4122,32 +4122,32 @@ msgstr "図鑑"
 msgid "Go back to your pod to watch it."
 msgstr "ポッドのそばに戻ると見られるよ。"
 
-#: ui/codex_screen.gd:108 ui/upgrades_screen.gd:185
+#: ui/codex_screen.gd:109 ui/upgrades_screen.gd:185
 msgid "Close  [%s]"
 msgstr "閉じる  [%s]"
 
-#: ui/codex_screen.gd:212
+#: ui/codex_screen.gd:250
 msgid "%d / %d curiosities"
 msgstr "珍品 %d / %d"
 
-#: ui/codex_screen.gd:214
+#: ui/codex_screen.gd:252
 msgid "%d / %d collectibles"
 msgstr "コレクション %d / %d"
 
-#: ui/codex_screen.gd:216
+#: ui/codex_screen.gd:254
 msgid "%d / %d achievements"
 msgstr "実績 %d / %d"
 
-#: ui/codex_screen.gd:218
+#: ui/codex_screen.gd:256
 msgid "%d / %d entries"
 msgstr "項目 %d / %d"
 
-#: ui/codex_screen.gd:347 ui/codex_screen.gd:467 ui/codex_screen.gd:635
-#: ui/codex_screen.gd:651 ui/treasure_shelf.gd:90
+#: ui/codex_screen.gd:385 ui/codex_screen.gd:505 ui/codex_screen.gd:684
+#: ui/codex_screen.gd:700 ui/treasure_shelf.gd:90
 msgid "Not found yet"
 msgstr "まだ見つかっていない"
 
-#: ui/codex_screen.gd:351
+#: ui/codex_screen.gd:389
 msgid ""
 "\n"
 "\n"
@@ -4157,219 +4157,219 @@ msgstr ""
 "\n"
 "これまでに片づけた量：%s"
 
-#: ui/codex_screen.gd:376
+#: ui/codex_screen.gd:414
 msgid "CURIOSITIES"
 msgstr "珍品"
 
-#: ui/codex_screen.gd:377 ui/codex_screen.gd:498
+#: ui/codex_screen.gd:415 ui/codex_screen.gd:536
 msgid "%d / %d found"
 msgstr "%d / %d 発見"
 
-#: ui/codex_screen.gd:471
+#: ui/codex_screen.gd:509
 msgid "Found  ·  %s"
 msgstr "発見  ·  %s"
 
-#: ui/codex_screen.gd:474
+#: ui/codex_screen.gd:512
 msgid "Parts found: %d / %d"
 msgstr "見つけたパーツ：%d / %d"
 
-#: ui/codex_screen.gd:475
+#: ui/codex_screen.gd:513
 msgid "Reward: a small surprise"
 msgstr "報酬：ちょっとしたサプライズ"
 
-#: ui/codex_screen.gd:497
+#: ui/codex_screen.gd:535
 msgid "COLLECTION"
 msgstr "コレクション"
 
-#: ui/codex_screen.gd:581
+#: ui/codex_screen.gd:630
 msgid "LUMI'S COLLECTION"
 msgstr "Lumiのコレクション"
 
-#: ui/codex_screen.gd:582
+#: ui/codex_screen.gd:631
 msgid "%d / %d complete"
 msgstr "%d / %d 完成"
 
-#: ui/codex_screen.gd:620
+#: ui/codex_screen.gd:669
 msgid "TRINKETS AND CURIOS"
 msgstr "小物と珍品"
 
-#: ui/codex_screen.gd:634
+#: ui/codex_screen.gd:683
 msgid "EVERY PLANET"
 msgstr "すべての惑星"
 
-#: ui/codex_screen.gd:637
+#: ui/codex_screen.gd:686
 msgid "In Lumi's collection. It has a plinth in the Museum."
 msgstr "Lumiのコレクションにある。博物館に台座がある。"
 
-#: ui/codex_screen.gd:637
+#: ui/codex_screen.gd:686
 msgid "In Lumi's collection."
 msgstr "Lumiのコレクションにある。"
 
-#: ui/codex_screen.gd:639
+#: ui/codex_screen.gd:688
 msgid "Hint: %s"
 msgstr "ヒント：%s"
 
-#: ui/codex_screen.gd:642
+#: ui/codex_screen.gd:691
 msgid "The Museum: built"
 msgstr "博物館：完成"
 
-#: ui/codex_screen.gd:642
+#: ui/codex_screen.gd:691
 msgid "The Museum is built at Cradle Returns, near the end of the journey."
 msgstr "博物館は旅の終わり近く、Cradle Returnsに建てられる。"
 
-#: ui/codex_screen.gd:654
+#: ui/codex_screen.gd:703
 msgid "In your collection"
 msgstr "コレクション済み"
 
-#: ui/codex_screen.gd:659
+#: ui/codex_screen.gd:708
 msgid "Hint: a shy visitor comes to Sustained and Thriving hexes. Bring a camera."
 msgstr "ヒント：維持・繁栄したヘックスに、恥ずかしがりやの訪問者がやってくる。カメラを持っていこう。"
 
-#: ui/codex_screen.gd:660
+#: ui/codex_screen.gd:709
 msgid "Hint: animals come back as the ground heals. Photograph them in photo mode ({photo_mode})."
 msgstr "ヒント：地面が癒えると動物が戻ってくる。フォトモード（{photo_mode}）で撮影しよう。"
 
-#: ui/codex_screen.gd:661
+#: ui/codex_screen.gd:710
 msgid "Hint: finish %d requests (Requests tab at the workbench)."
 msgstr "ヒント：依頼を %d 件こなそう（作業台の依頼タブ）。"
 
-#: ui/codex_screen.gd:662
+#: ui/codex_screen.gd:711
 msgid "Hint: Curio Capsules, on the Requests reward track at the workbench."
 msgstr "ヒント：珍品カプセルは、作業台の依頼の報酬トラックにある。"
 
-#: ui/codex_screen.gd:663
+#: ui/codex_screen.gd:712
 msgid "Hint: keep scooping without stopping until the streak meter is full."
 msgstr "ヒント：コンボメーターがいっぱいになるまで休まずすくい続けよう。"
 
-#: ui/codex_screen.gd:664
+#: ui/codex_screen.gd:713
 msgid "Hint: turns up during %s."
 msgstr "ヒント：%sのあいだに現れる。"
 
-#: ui/codex_screen.gd:745
+#: ui/codex_screen.gd:794
 msgid "Unlocked  ·  %s"
 msgstr "解除  ·  %s"
 
-#: ui/codex_screen.gd:796
+#: ui/codex_screen.gd:845
 msgid "Total"
 msgstr "合計"
 
-#: ui/codex_screen.gd:797
+#: ui/codex_screen.gd:846
 msgid "Trash removed"
 msgstr "取り除いたゴミ"
 
-#: ui/codex_screen.gd:797
+#: ui/codex_screen.gd:846
 msgid "by type"
 msgstr "種類別"
 
-#: ui/codex_screen.gd:798 data/research.json:branches[cleaning].name
+#: ui/codex_screen.gd:847 data/research.json:branches[cleaning].name
 msgid "Cleaning"
 msgstr "清掃"
 
-#: ui/codex_screen.gd:800
+#: ui/codex_screen.gd:849
 msgid "Hexes restored"
 msgstr "よみがえったヘックス"
 
-#: ui/codex_screen.gd:801
+#: ui/codex_screen.gd:850
 msgid "Bales pressed"
 msgstr "圧縮したベール"
 
-#: ui/codex_screen.gd:802
+#: ui/codex_screen.gd:851
 msgid "Pure bales"
 msgstr "ピュアベール"
 
-#: ui/codex_screen.gd:803
+#: ui/codex_screen.gd:852
 msgid "Perfect bales"
 msgstr "パーフェクトベール"
 
-#: ui/codex_screen.gd:804
+#: ui/codex_screen.gd:853
 msgid "Lumpy bales"
 msgstr "でこぼこベール"
 
-#: ui/codex_screen.gd:805
+#: ui/codex_screen.gd:854
 msgid "Bales cashed in"
 msgstr "換金したベール"
 
-#: ui/codex_screen.gd:806
+#: ui/codex_screen.gd:855
 msgid "Cubes earned"
 msgstr "稼いだキューブ"
 
-#: ui/codex_screen.gd:808 ui/globe_view.gd:233 data/hex_levels.json:levels[3].name
+#: ui/codex_screen.gd:857 ui/globe_view.gd:233 data/hex_levels.json:levels[3].name
 msgid "Growing"
 msgstr "栽培"
 
-#: ui/codex_screen.gd:809
+#: ui/codex_screen.gd:858
 msgid "Plants grown"
 msgstr "育った植物"
 
-#: ui/codex_screen.gd:809
+#: ui/codex_screen.gd:858
 msgid "Seeds planted"
 msgstr "植えた種"
 
-#: ui/codex_screen.gd:810
+#: ui/codex_screen.gd:859
 msgid "Plants bloomed"
 msgstr "咲いた植物"
 
-#: ui/codex_screen.gd:811
+#: ui/codex_screen.gd:860
 msgid "Air filtered"
 msgstr "ろ過した空気"
 
-#: ui/codex_screen.gd:815
+#: ui/codex_screen.gd:864
 msgid "Bales by robots"
 msgstr "ロボットのベール"
 
-#: ui/codex_screen.gd:816
+#: ui/codex_screen.gd:865
 msgid "Parts dug up"
 msgstr "掘り出したパーツ"
 
-#: ui/codex_screen.gd:818
+#: ui/codex_screen.gd:867
 msgid "Exploring"
 msgstr "探索"
 
-#: ui/codex_screen.gd:819
+#: ui/codex_screen.gd:868
 msgid "Distance rolled"
 msgstr "走った距離"
 
-#: ui/codex_screen.gd:820
+#: ui/codex_screen.gd:869
 msgid "Memory shards read"
 msgstr "読んだメモリーの破片"
 
-#: ui/codex_screen.gd:821
+#: ui/codex_screen.gd:870
 msgid "Codex entries"
 msgstr "図鑑の項目"
 
-#: ui/codex_screen.gd:824
+#: ui/codex_screen.gd:873
 msgid "Progress"
 msgstr "進行状況"
 
-#: ui/codex_screen.gd:825
+#: ui/codex_screen.gd:874
 msgid "Upgrades bought"
 msgstr "購入したアップグレード"
 
-#: ui/codex_screen.gd:826
+#: ui/codex_screen.gd:875
 msgid "Field notes logged"
 msgstr "記録したフィールドノート"
 
-#: ui/codex_screen.gd:827
+#: ui/codex_screen.gd:876
 msgid "Research done"
 msgstr "完了した研究"
 
-#: ui/codex_screen.gd:829
+#: ui/codex_screen.gd:878
 msgid "Best base level"
 msgstr "最高基地レベル"
 
-#: ui/codex_screen.gd:880
+#: ui/codex_screen.gd:929
 msgid "%s kg"
 msgstr "%s kg"
 
-#: ui/codex_screen.gd:881
+#: ui/codex_screen.gd:930
 msgid "%.1f kg"
 msgstr "%.1f kg"
 
-#: ui/codex_screen.gd:885
+#: ui/codex_screen.gd:934
 msgid "%.2f km"
 msgstr "%.2f km"
 
-#: ui/codex_screen.gd:895
+#: ui/codex_screen.gd:944
 msgid "%dm %02ds"
 msgstr "%d分%02d秒"
 
@@ -4512,11 +4512,11 @@ msgstr "メ モ リ ー の 破 片   ·   %s"
 msgid "STREAK"
 msgstr "コンボ"
 
-#: ui/event_hud.gd:263
+#: ui/event_hud.gd:266
 msgid "REQUEST READY  ·  claim it at the workbench"
 msgstr "依頼完了  ·  作業台で受け取ろう"
 
-#: ui/event_hud.gd:263
+#: ui/event_hud.gd:266
 msgid "%d REQUESTS READY  ·  claim them at the workbench"
 msgstr "依頼 %d 件完了  ·  作業台で受け取ろう"
 
@@ -4929,7 +4929,7 @@ msgstr "基地のまわりの地面がきれいになった"
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "の土地を取り戻した  ·  陸のヘックス %s / %s"
 
-#: ui/goals_panel.gd:231 ui/list_detail.gd:511 ui/objective_card.gd:375
+#: ui/goals_panel.gd:231 ui/list_detail.gd:541 ui/objective_card.gd:385
 msgid "DONE"
 msgstr "完了"
 
@@ -5049,60 +5049,60 @@ msgstr "すべて建設済み"
 msgid "Lumi reached level %d%s"
 msgstr "Lumi がレベル %d になった%s"
 
-#: ui/hud.gd:207
+#: ui/hud.gd:215
 msgid "OLD TOWN   0%"
 msgstr "旧市街   0%"
 
-#: ui/hud.gd:450
+#: ui/hud.gd:463
 msgid "WREN SIGNAL   %d%%"
 msgstr "WREN 信号   %d%%"
 
-#: ui/hud.gd:510
+#: ui/hud.gd:523
 msgid "HEX  %d%% CLEAR"
 msgstr "ヘックス  %d%% きれい"
 
-#: ui/hud.gd:530
+#: ui/hud.gd:543
 msgid "CARRYING %d/%d"
 msgstr "運搬中 %d/%d"
 
-#: ui/hud.gd:603
+#: ui/hud.gd:616
 msgid "HEX  CLEAR"
 msgstr "ヘックス  きれい"
 
-#: ui/hud.gd:607
+#: ui/hud.gd:620
 msgid "HEX  %s"
 msgstr "ヘックス  %s"
 
-#: ui/hud.gd:610
+#: ui/hud.gd:623
 msgid "  SUSTAIN %d%%"
 msgstr "  維持 %d%%"
 
-#: ui/hud.gd:612
+#: ui/hud.gd:625
 msgid "  THIRSTY"
 msgstr "  水不足"
 
 #. %s is the interact key or pad button glyph (E / A).
-#: ui/hud.gd:642
+#: ui/hud.gd:655
 msgid "%s   pick up bale"
 msgstr "%s   ベールを持つ"
 
-#: ui/hud.gd:643
+#: ui/hud.gd:656
 msgid "%s   dig up part"
 msgstr "%s   パーツを掘り出す"
 
-#: ui/hud.gd:644
+#: ui/hud.gd:657
 msgid "%s   read memory shard"
 msgstr "%s   メモリーの破片を読む"
 
-#: ui/hud.gd:645
+#: ui/hud.gd:658
 msgid "%s   pick up the seed tin"
 msgstr "%s   種の缶を拾う"
 
-#: ui/hud.gd:646
+#: ui/hud.gd:659
 msgid "%s   set bale down"
 msgstr "%s   ベールを置く"
 
-#: ui/hud.gd:647
+#: ui/hud.gd:660
 msgid "%s   workbench"
 msgstr "%s   作業台"
 
@@ -5332,51 +5332,47 @@ msgstr "◢ 埋もれたパーツ %d%%"
 msgid "Nothing here yet. Keep playing."
 msgstr "まだ何もありません。プレイを続けよう。"
 
-#: ui/list_detail.gd:387 ui/list_detail.gd:754 ui/upgrade_card.gd:87
+#: ui/list_detail.gd:405 ui/list_detail.gd:772 ui/upgrade_card.gd:87
 msgid "Buy"
 msgstr "買う"
 
-#: ui/list_detail.gd:507
-msgid "LOCKED"
-msgstr "未解放"
-
-#: ui/list_detail.gd:536
+#: ui/list_detail.gd:560
 msgid "FREE"
 msgstr "無料"
 
-#: ui/list_detail.gd:703
+#: ui/list_detail.gd:721
 msgid "LOCKED.  To unlock: %s"
 msgstr "ロック中。  解放するには：%s"
 
-#: ui/list_detail.gd:703 ui/list_detail.gd:735
+#: ui/list_detail.gd:721 ui/list_detail.gd:753
 msgid "Locked. Keep playing to unlock it."
 msgstr "ロック中。プレイを続けると解放されるよ。"
 
-#: ui/list_detail.gd:706
+#: ui/list_detail.gd:724
 msgid "REQUIRES   %s"
 msgstr "必要条件   %s"
 
-#: ui/list_detail.gd:709
+#: ui/list_detail.gd:727
 msgid "You can buy this now."
 msgstr "いま買えるよ。"
 
-#: ui/list_detail.gd:735
+#: ui/list_detail.gd:753
 msgid "To unlock: %s"
 msgstr "解放するには：%s"
 
-#: ui/list_detail.gd:818
+#: ui/list_detail.gd:836
 msgid "Need %s."
 msgstr "あと %s 必要。"
 
-#: ui/list_detail.gd:818 ui/list_detail.gd:830
+#: ui/list_detail.gd:836 ui/list_detail.gd:848
 msgid "%s more %s"
 msgstr "%s %s"
 
-#: ui/list_detail.gd:832
+#: ui/list_detail.gd:850
 msgid "Pick up trash to earn them."
 msgstr "ゴミを拾うと手に入るよ。"
 
-#: ui/list_detail.gd:835
+#: ui/list_detail.gd:853
 msgid "Need %s. %s"
 msgstr "あと %s 必要。%s"
 
@@ -5443,15 +5439,15 @@ msgstr "船の見た目：ティアの形はそのまま"
 msgid "LOCKER"
 msgstr "ロッカー"
 
-#: ui/locker_panel.gd:205
+#: ui/locker_panel.gd:207
 msgid "The Locker"
 msgstr "ロッカー"
 
-#: ui/locker_panel.gd:206
+#: ui/locker_panel.gd:208
 msgid "Build the Locker in the Build tab, then open it in the yard."
 msgstr "建設タブでロッカーを建て、庭で開こう。"
 
-#: ui/locker_panel.gd:207
+#: ui/locker_panel.gd:209
 msgid "Style Lumi and every robot: colours, eyes, head pieces, toppers, robot paint. New pieces unlock as you play."
 msgstr "Lumi とすべてのロボットを着せ替え：色、目、頭パーツ、飾り、ロボットの塗装。新しいパーツは遊ぶうちに増えるよ。"
 
@@ -16888,6 +16884,12 @@ msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いて
 
 #~ msgid "STREAK x%d  +%d%%"
 #~ msgstr "コンボ x%d  +%d%%"
+
+#~ msgid "Clean hexes round this base. Then wake its %s."
+#~ msgstr "この基地のまわりのヘックスを きれいにしよう。それから%sを起こそう。"
+
+#~ msgid "LOCKED"
+#~ msgstr "未解放"
 
 #~ msgid "Dig them up, or find them in trash."
 #~ msgstr "掘り出すか、ゴミの中から見つけよう。"

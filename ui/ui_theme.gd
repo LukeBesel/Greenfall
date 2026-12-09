@@ -8,7 +8,7 @@ const PLUM_LIGHT := Color(0.1, 0.105, 0.11, 0.78)    # raised / hovered panel
 const RUST := Color(1.0, 1.0, 1.0, 0.12)             # hairline border
 const CREAM := Color(0.9, 0.9, 0.87)                 # primary text
 const TEAL := Color(0.16, 0.17, 0.18, 0.9)           # button
-const GOLD := Color(1.0, 0.7, 0.26)                  # accent (amber)
+const GOLD := Color(1.0, 0.702, 0.259)               # accent: amber #ffb342 (docs/ART_DIRECTION.md)
 const GREEN := Color(0.62, 0.86, 0.66)               # positive numbers
 const MUTED := Color(0.58, 0.6, 0.6)                 # secondary text
 
@@ -33,7 +33,7 @@ static func box(bg: Color, border: Color = Color(0, 0, 0, 0), border_w: int = 0,
 	s.bg_color = bg
 	s.border_color = border
 	s.set_border_width_all(border_w)
-	s.set_corner_radius_all(radius)
+	s.set_corner_radius_all(mini(radius, Inst.radius()))  # [g7] one corner for every box: no round "toy" buttons or pills (docs/ART_DIRECTION.md 7)
 	s.set_content_margin_all(pad)
 	s.anti_aliasing = true
 	return s
@@ -53,8 +53,10 @@ static func get_theme() -> Theme:
 	t.set_constant("shadow_offset_x", "Label", 0)
 	t.set_constant("shadow_offset_y", "Label", 1)
 	t.set_constant("outline_size", "Label", 0)
-	t.set_stylebox("panel", "PanelContainer", box(PLUM, RUST, 1, 3, 12))
-	t.set_stylebox("panel", "Panel", box(PLUM, RUST, 1, 3, 12))
+	# [g7] Panels of every screen come from the one look (ui/inst.gd); button states and the
+	# focus ring are the HUD track's ([focus] below).
+	t.set_stylebox("panel", "PanelContainer", Inst.panel(12))
+	t.set_stylebox("panel", "Panel", Inst.panel(12))
 	# [focus] One set of button states: a quiet brighten on hover, amber when pressed, clearly dim
 	# when disabled. The focus is drawn by the FocusRing (ui/focus_ring.gd) once a control has it.
 	t.set_stylebox("normal", "Button", box(TEAL, RUST, 1, 2, 8))
@@ -155,20 +157,18 @@ const CARD_BG := Color(0.085, 0.09, 0.105, 0.94)
 static var _stripe_tex: ImageTexture
 
 
-static func hazard_strip(height: int = 7) -> TextureRect:
+## [g7] It was a yellow-and-black hazard strip on top of cards: hazard stripes are paint on
+## machines, not interface (docs/ART_DIRECTION.md 4). Now a hairline; the name stays for callers.
+static func hazard_strip(_height: int = 7) -> TextureRect:
 	if _stripe_tex == null:
-		var img := Image.create(64, 8, false, Image.FORMAT_RGBA8)
-		for y: int in 8:
-			for x: int in 64:
-				@warning_ignore("integer_division")
-				var band: bool = ((x + y) / 6) % 2 == 0
-				img.set_pixel(x, y, Color(1.0, 0.72, 0.1) if band else Color(0.08, 0.08, 0.09))
+		var img := Image.create(4, 1, false, Image.FORMAT_RGBA8)
+		img.fill(Color(1, 1, 1, 0.14))
 		_stripe_tex = ImageTexture.create_from_image(img)
 	var tr_ := TextureRect.new()
 	tr_.texture = _stripe_tex
-	tr_.stretch_mode = TextureRect.STRETCH_TILE
+	tr_.stretch_mode = TextureRect.STRETCH_SCALE
 	tr_.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	tr_.custom_minimum_size = Vector2(0, height)
+	tr_.custom_minimum_size = Vector2(0, 1)
 	tr_.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return tr_
 
@@ -176,7 +176,7 @@ static func hazard_strip(height: int = 7) -> TextureRect:
 ## A titled card. Returns [PanelContainer, VBoxContainer body].
 static func card(title: String, width: float = 300.0, subtitle: String = "") -> Array:
 	var pc := PanelContainer.new()
-	var sb := box(CARD_BG, Color(1, 1, 1, 0.08), 1, 8, 0)
+	var sb := Inst.panel(0)
 	pc.add_theme_stylebox_override("panel", sb)
 	pc.custom_minimum_size = Vector2(width, 0)
 	var outer := VBoxContainer.new()
@@ -194,7 +194,7 @@ static func card(title: String, width: float = 300.0, subtitle: String = "") -> 
 	body.add_theme_constant_override("separation", 6)
 	mc.add_child(body)
 	if subtitle != "":
-		body.add_child(label(subtitle.to_upper(), 11, Color(0.4, 0.75, 1.0)))
+		body.add_child(label(subtitle.to_upper(), 11, MUTED))
 	var t := label(title.to_upper(), 21, Color.WHITE)
 	t.add_theme_constant_override("outline_size", 0)
 	body.add_child(t)
@@ -220,14 +220,7 @@ static func stat_row(col: Color, name: String, value: String = "") -> HBoxContai
 
 
 static func orange_button(b: Button) -> void:
-	b.add_theme_stylebox_override("normal", box(ORANGE, Color(0, 0, 0, 0), 0, 5, 8))
-	b.add_theme_stylebox_override("hover", box(ORANGE.lightened(0.15), Color(0, 0, 0, 0), 0, 5, 8))
-	b.add_theme_stylebox_override("pressed", box(ORANGE.darkened(0.15), Color(0, 0, 0, 0), 0, 5, 8))
-	b.add_theme_stylebox_override("disabled", box(Color(0.3, 0.3, 0.32, 0.8), Color(0, 0, 0, 0), 0, 5, 8))
-	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-	b.add_theme_color_override("font_color", Color.WHITE)
-	b.add_theme_color_override("font_hover_color", Color.WHITE)
-	b.add_theme_color_override("font_pressed_color", Color.WHITE)
+	Inst.primary(b)  # [g7] the one amber action (it was a second, orange accent)
 
 
 ## Dark row box used for list entries (waypoints, destinations, crews).

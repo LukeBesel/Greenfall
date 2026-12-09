@@ -240,3 +240,17 @@ PATCH_MODEL=/tmp/pm.gd tools/hero/quick_views.py OUT GLB                  # try 
 9. **Film** (`tend`, `seal`, `voice`): the close-ups show the shell at 10x the play size; `seal` shows him for one frame before
    the pod door. Framing belongs to G8.
 10. **Workers:** only Mk I seen at work in the globe; Mk II-IV and the far mesh only in the studio line-up.
+
+## Track A1, stage 2 (9 Dec): budget and the art director's second review
+- **Draw budget** (docs/PERFORMANCE.md "What the art overhaul costs": 85 surfaces, 64 shadow casters, no shadow from parts under
+  8 cm, 150k triangles). Lumi was 100 surfaces, 96 casters; now **76 surfaces, 38 casters, 98k triangles**
+  (`tests/test_hero_model.gd` `test_draw_budget` prints the table per part and fails over budget). How: `remap()` in
+  build_aurora.py folds sliver materials into their neighbour's; `PatchModel.NO_SHADOW` lists the parts that cast none.
+  `test_merged_parts_keep_their_materials` guards the look materials (a first merge turned the ear rings and paddle dark).
+- **Shell colours** are capped at saturation 0.45 on the planet (`PatchModel.shell_color`, used in `_build` and in
+  `LumiStyle._recolor`): Pixel is a dusty rose, Sprout olive, Bolt ochre. Swatches, presets and saves are unchanged; lights are not muted.
+- **Wear**: the orange band chips along its edges; chips and dirt gather at edges and low on each part (`low` in hero_paint).
+- **Holo screen** (Locker "held: holo"): 0.56 x 0.4 m, out past his right shoulder, facing him: seen from the front, the play
+  camera and behind (`screenshots` only; line-up `--groups=held`).
+- Not done, waiting on the main line / main session: workers' mast beacon, two work lamps, darker chassis, the Skimmer on the
+  worker rig, the 8k triangle budget per worker (game/robot-faces changed the workers after stage 1: confirm what is left).

@@ -469,7 +469,7 @@ func _apply_sphere_inner() -> void:
 	companion.visible = companion.light_energy > 0.01
 	# The moon: soft cool light on the night side, a little brighter until nights are learned.
 	moon.global_basis = _toward_dir(m)
-	moon.light_energy = (0.5 + 0.3 * lift) * moon_up * night * (1.0 - 0.45 * nd)  # [art1] the night's key (0.38)
+	moon.light_energy = (0.95 + 0.3 * lift) * moon_up * night * (1.0 - 0.45 * nd)  # [art1] the night's key (0.38)
 	moon.visible = moon.light_energy > 0.01
 	var e: Vector3 = eye_fn.call() if eye_fn.is_valid() else p
 	var space: bool = bool(space_fn.call()) if space_fn.is_valid() else false
@@ -503,10 +503,10 @@ func _apply_sphere_inner() -> void:
 	# the ground and the shade fell to navy (the pad at dusk: 26 of 255). The low sky is bright
 	# then, and the eye is open: the fill doubles and warms, so shade reads as cool against the
 	# orange key instead of as a hole. At night the same: the fill, not the moon, makes it readable.
-	env.ambient_light_energy = (lerpf(1.08, 1.2, day) + 1.25 * low_sun + 0.7 * blue_hr) * (1.0 + 0.45 * lift) * (1.0 - 0.4 * nd)
+	env.ambient_light_energy = (lerpf(0.88, 1.2, day) + 1.6 * low_sun + 0.7 * blue_hr) * (1.0 + 0.45 * lift) * (1.0 - 0.4 * nd)
 	# [v5look] By day the fill is part sky, part warm bounce off the dusty ground (the blue sky
 	# alone gave cold, hard shadows next to flat Verdance); at night the blue fill as before.
-	env.ambient_light_sky_contribution = lerpf(0.55, 0.85, day) - 0.3 * low_sun
+	env.ambient_light_sky_contribution = lerpf(0.55, 0.85, day) - 0.4 * low_sun
 	# [sky] With a low sun the fill is the clear sky opposite it: cool, so shade reads blue-violet
 	# against the orange key (it was warmed to match the key, and the frame went one flat orange).
 	var amb_day: Color = Color(0.8, 0.86, 0.96).lerp(Color(0.97, 0.9, 0.78), haze).lerp(Color(0.9, 0.8, 0.86), low_sun * 0.75)  # [sky] cool-rose shade under the amber key
@@ -555,7 +555,11 @@ func _apply_sphere_inner() -> void:
 		env.ssr_fade_in = 0.3
 		env.ssr_fade_out = 2.0
 		env.ssr_depth_tolerance = 0.3
-	env.fog_density = lerpf(0.0005, 0.0014, haze) * fog_scale * lerpf(1.0, 0.7, clarity)  # [v5look] a real haze in Act 1; [sky] clean air sees farther
+	# [light] The haze lies on the ground. A camera above it (a take-off, the film's shot over the
+	# town, a roof) looks down through less of it: at full density the dark sea came out khaki (30%
+	# of the tan fog colour at 250 m) and the town from the air was a tan blur.
+	var high: float = smoothstep(18.0, 90.0, maxf(e.length() - planet_radius, 0.0))
+	env.fog_density = lerpf(0.0005, 0.0014, haze) * fog_scale * lerpf(1.0, 0.7, clarity) * lerpf(1.0, 0.3, high)  # [v5look] a real haze in Act 1; [sky] clean air sees farther
 	env.fog_sky_affect = 0.0
 	env.adjustment_enabled = true
 	# [light] Night keeps less colour than day (the eye does): it was a saturated blue wash (0.6).

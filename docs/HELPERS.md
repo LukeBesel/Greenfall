@@ -177,6 +177,9 @@ build bakes black). Look tools: `tools/art_shots.sh`, `tools/frame_stats.py`, `t
   (taken over from G1, which keeps the goal chain and goal data). List: one card, one beam, no bursts for the first 60 minutes:
   clarity-log runs, every stretch with nothing to do or two things shouting fixed, beam, trail and card rendered and looked at;
   goal-data text changes go to G1/G10 through the main session.
+- **G13 lake edge** (`game/lake`, from main 607940f9, started 9 Dec 04:05 UTC): one job. Lumi goes dead at the lake's edge with a key
+  held (check_exit `walk_opening_spots`, every second GitHub build). Owns `Patch.shore_clamp_at` and the step-back in
+  `player/patch.gd` `_move`, and the shore part of `tools/walk_opening.gd` `_spot_test`, until it hands off; G9 keeps `--feel=shore`.
 - **Q1 broad bug hunt** (`qa/bugs`; a second QA session started by the project coordinator): full suite, soak and autoplay logs for
   SCRIPT ERROR/WARN, save/load edge cases, a static read of the scripts for crash paths; fixes on its own branch, findings in other
   tracks' files sent to the main session as short notes. It leaves the QA_VERDANCE list to G3.
@@ -210,6 +213,7 @@ build bakes black). Look tools: `tools/art_shots.sh`, `tools/frame_stats.py`, `t
 | A8 art-junk | art/junk | session_01RfzdfE8Nbf3Wt6Cm7Rnz7N (project thread) |
 | A9 art-launch | art/launch | session_01RfzdfGfzvjPLAkVAwd5ez3 (project thread) |
 | G12 guidance | game/guide | session_01RfzdfFkk9KVH1n1EiikqBE |
+| G13 lake edge | game/lake | session_01RfzdfFVU8d53W2tJKMyqtf |
 | calm pop-ups and message bursts | game/calm | session_01RfzdfFeWMp7xjsvowacY5d (project thread) |
 | first-play review (docs/qa/FIRST_PLAY_REVIEW.md, draft PR 22) | game/first-play | project thread |
 | environment and rain | art/environment | project thread |
