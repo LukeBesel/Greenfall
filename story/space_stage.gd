@@ -251,15 +251,16 @@ func _build_vault() -> void:
 	dark.albedo_color = Color(0.12, 0.13, 0.15)
 	dark.metallic = 0.4
 	dark.roughness = 0.45
-	var white := StandardMaterial3D.new()
-	white.albedo_color = Color(0.86, 0.87, 0.86)
-	white.roughness = 0.35
+	# [g8film] The game's materials (docs/ART_DIRECTION.md 2, 3): shell white paint with grime from
+	# the floor up, graphite frames, one service-orange band. It was three flat clean colours.
+	var white: ShaderMaterial = panel_mat(0.0, 0.9, 0.5)
+	var wall_m: ShaderMaterial = panel_mat(-0.5, 0.5, 0.7)
 	var soil := StandardMaterial3D.new()
-	soil.albedo_color = Color(0.16, 0.11, 0.075)
+	soil.albedo_color = Color(0.11, 0.085, 0.065)
 	soil.roughness = 1.0
 	var orange := StandardMaterial3D.new()
-	orange.albedo_color = CradleShip.TANGERINE
-	orange.roughness = 0.4
+	orange.albedo_color = Color(0.82, 0.44, 0.15)
+	orange.roughness = 0.55
 	# Floor: a deck of plates, a lit ring round the middle, a walkway to the pod bay and the glass.
 	var deck := StandardMaterial3D.new()
 	deck.albedo_color = Color(0.3, 0.32, 0.35)
@@ -288,7 +289,7 @@ func _build_vault() -> void:
 	wall.cap_top = false
 	wall.cap_bottom = false
 	wall.flip_faces = true
-	_mesh(root, wall, white, Vector3(0, 0.5, 0))
+	_mesh(root, wall, wall_m, Vector3(0, 0.5, 0))
 	var cap := _mesh(root, ProcMesh.torus(VAULT_R - 0.08, VAULT_R + 0.12, 64, 6), orange, Vector3(0, 1.0, 0))
 	cap.scale = Vector3(1, 0.6, 1)
 	# [g8film] The seed drawers: three even rows of drawer fronts all the way round (seams between
@@ -343,6 +344,7 @@ func _build_vault() -> void:
 	_vault_dome.set_shader_parameter("ribs_round", 16.0)
 	_vault_dome.set_shader_parameter("ribs_up", 4.0)
 	_vault_dome.set_shader_parameter("rib_w", 0.008)
+	_vault_dome.set_shader_parameter("rib", Color(0.2, 0.21, 0.23))  # graphite frames against the sky
 	_vault_dome.set_shader_parameter("hole_dir", VAULT_HOLE)
 	_vault_dome.set_shader_parameter("hole_size", 0.42)
 	var glass := _mesh(root, CradleShip.dome_mesh(VAULT_R, VAULT_SY, 64, 16), _vault_dome, Vector3(0, 1.0, 0))
@@ -391,7 +393,7 @@ func _build_vault() -> void:
 	cable.roughness = 0.6
 	_mesh(_grow_pendant, ProcMesh.cyl(0.006, 0.006, 3.36, 5), cable, Vector3(0, -1.68, 0))
 	_mesh(_grow_pendant, ProcMesh.cyl(0.07, 0.2, 0.12, 16), white, Vector3(0, -3.43, 0))
-	var bulb_m: StandardMaterial3D = Mats.lamp(Color(0.75, 1.0, 0.7), 1.3)
+	var bulb_m: StandardMaterial3D = Mats.lamp(Color(1.0, 0.82, 0.6), 1.3)
 	_vault_lamp_mats.append(bulb_m)
 	_mesh(_grow_pendant, ProcMesh.cyl(0.16, 0.16, 0.02, 16), bulb_m, Vector3(0, -3.5, 0))
 	if AssetLib.has_model("watering_can_metal_01"):
@@ -411,7 +413,7 @@ func _build_vault() -> void:
 	hood.flip_faces = true
 	var bay := _mesh(root, hood, dark, Vector3(0, 1.45, 4.25))
 	bay.scale = Vector3(1, 1, 0.82)
-	var bay_rim := _mesh(root, ProcMesh.torus(1.42, 1.56, 40, 6), Mats.lamp(Color(1.0, 0.6, 0.25), 0.9), Vector3(0, 0.03, 3.95))
+	var bay_rim := _mesh(root, ProcMesh.torus(1.42, 1.56, 40, 6), Mats.lamp(Color(1.0, 0.7, 0.26), 0.35), Vector3(0, 0.03, 3.95))
 	bay_rim.scale = Vector3(1, 0.3, 0.86)
 	vault_pod = Intro.build_pod()
 	var gv: GlimBot = vault_pod.get_node_or_null(GlimDirector.STUCK_NAME) as GlimBot
@@ -422,8 +424,8 @@ func _build_vault() -> void:
 	root.add_child(vault_pod)
 	EscapePod.set_open(vault_pod, true)
 	var bay_lamp := OmniLight3D.new()
-	bay_lamp.light_color = Color(1.0, 0.7, 0.4)
-	bay_lamp.light_energy = 0.9
+	bay_lamp.light_color = Color(1.0, 0.86, 0.7)  # [g8film] was orange: Glim and the pod read pink under it
+	bay_lamp.light_energy = 0.7
 	bay_lamp.omni_range = 3.0
 	bay_lamp.position = Vector3(0, 2.5, 3.2)
 	root.add_child(bay_lamp)
@@ -431,10 +433,13 @@ func _build_vault() -> void:
 	# Lights: the grow lamp's green over the tray, two warm garden lamps, a warm fill from the
 	# planet's side, and a soft cool key with shadows.
 	_grow_light = OmniLight3D.new()
-	_grow_light.light_color = Color(0.6, 1.0, 0.62)
-	_grow_light.light_energy = 1.9
-	_grow_light.omni_range = 3.6
-	_grow_light.position = Vector3(0, 1.55, 0)
+	# [g8film] One warm lamp is the room's key and casts the shadows; the planet's bounce and a
+	# little cool sky are the fill (it was a green lamp, two warm ones and a cool key at once).
+	_grow_light.light_color = Color(1.0, 0.8, 0.56)
+	_grow_light.light_energy = 2.6
+	_grow_light.omni_range = 7.5
+	_grow_light.shadow_enabled = true
+	_grow_light.position = Vector3(0, 1.75, 0)
 	root.add_child(_grow_light)
 	_vault_lights.append(_grow_light)
 	for at: Vector3 in [Vector3(-2.9, 0, -1.6), Vector3(2.7, 0, 1.7)]:
@@ -445,28 +450,28 @@ func _build_vault() -> void:
 		_mesh(root, ProcMesh.cyl(0.2, 0.16, 0.04, 12), white, at + Vector3(0, 1.72, 0))
 		var o := OmniLight3D.new()
 		o.light_color = Color(1.0, 0.8, 0.52)
-		o.light_energy = 1.5
-		o.omni_range = 4.6
+		o.light_energy = 0.6
+		o.omni_range = 3.2
 		o.position = at + Vector3(0, 1.6, 0)
 		root.add_child(o)
 		_vault_lamps.append(o)
 		_vault_lights.append(o)
 	var planet_fill := OmniLight3D.new()
 	planet_fill.light_color = Color(0.95, 0.72, 0.5)
-	planet_fill.light_energy = 0.9
-	planet_fill.omni_range = 9.0
+	planet_fill.light_energy = 1.25
+	planet_fill.omni_range = 10.0
 	planet_fill.position = Vector3(0.5, 2.2, -4.4)
 	root.add_child(planet_fill)
 	var key := OmniLight3D.new()
-	key.light_color = Color(0.82, 0.9, 1.0)
-	key.light_energy = 0.9
-	key.omni_range = 8.0
-	key.shadow_enabled = true
+	key.light_color = Color(0.56, 0.63, 0.72)
+	key.light_energy = 0.4
+	key.omni_range = 9.0
+	key.shadow_enabled = false
 	key.position = Vector3(-1.8, 3.4, 1.6)
 	root.add_child(key)
 	_vault_lamps.append(key)
 	alarm_light = SpotLight3D.new()
-	alarm_light.light_color = Color(1.0, 0.36, 0.16)  # [g8film] emergency amber, not the hull's alarm red
+	alarm_light.light_color = Color(1.0, 0.45, 0.22)  # [g8film] emergency amber, not the hull's alarm red
 	alarm_light.light_energy = 0.0
 	alarm_light.spot_range = 9.0
 	alarm_light.spot_angle = 52.0
@@ -480,7 +485,7 @@ func _build_vault() -> void:
 
 
 ## The planting beds and what grows in them (each plant its own node, so the wind can bend it).
-func _build_beds(root: Node3D, soil: StandardMaterial3D, white: StandardMaterial3D) -> void:
+func _build_beds(root: Node3D, soil: StandardMaterial3D, _white: Material) -> void:
 	var kinds: Array = [["fern_02", 1.5, 2500], ["shrub_01", 1.0, 2500], ["shrub_02", 1.0, 2500], ["pine_sapling_small", 1.3, 2500],
 		["periwinkle_plant", 1.6, 2000], ["flower_gazania", 1.5, 1500]]  # [g8film] no grass cards: cut down to a lite mesh they drew as flat green boards
 	var meshes: Array = []
@@ -489,26 +494,27 @@ func _build_beds(root: Node3D, soil: StandardMaterial3D, white: StandardMaterial
 			meshes.append([AssetLib.model_mesh_lite(str(k[0]), int(k[2])), float(k[1]), AssetLib.model_aabb(str(k[0]))])
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 41
-	var edge := TorusMesh.new()
-	edge.inner_radius = 2.05
-	edge.outer_radius = 2.17
-	edge.rings = 48
-	edge.ring_segments = 6
-	var em := _mesh(root, edge, white, Vector3(0, 0.05, 0))
-	em.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# [g8film] Real planters: each bed is a raised graphite trough in nine straight lengths with
+	# dark soil heaped a little over its rim. (The soil lay on the deck as flattened balls.)
+	var trough := StandardMaterial3D.new()
+	trough.albedo_color = Color(0.17, 0.18, 0.19)
+	trough.roughness = 0.5
+	trough.metallic = 0.5
 	for side: float in [-1.0, 1.0]:
-		# The bed: a crescent of soil between the middle ring and the wall.
 		for i: int in 9:
 			var a: float = lerpf(-1.05, 1.05, i / 8.0)
 			var c := Vector3(side * cos(a) * 3.45, 0.0, sin(a) * 3.45)
-			var mound := _mesh(root, ProcMesh.sphere(1.0, 12, 6), soil, c + Vector3(0, 0.02, 0))
-			mound.scale = Vector3(1.25, 0.16, 1.0)
+			var box := _mesh(root, ProcMesh.box(Vector3(2.5, 0.34, 1.05)), trough, c + Vector3(0, 0.17, 0))
+			box.rotation.y = -a * side + PI * 0.5
+			var mound := _mesh(root, ProcMesh.sphere(1.0, 12, 6), soil, c + Vector3(0, 0.3, 0))
+			mound.scale = Vector3(1.2, 0.1, 1.15)
+			mound.rotation.y = box.rotation.y
 			mound.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if meshes.is_empty():
 			continue
 		for i: int in 17:
 			var a: float = lerpf(-1.08, 1.08, (i + rng.randf_range(-0.3, 0.3)) / 16.0)
-			var r: float = rng.randf_range(2.55, 4.5)
+			var r: float = rng.randf_range(2.75, 4.2)
 			var m: Array = meshes[rng.randi() % meshes.size()]
 			var aabb: AABB = m[2]
 			var want: float = rng.randf_range(0.5, 1.0) * float(m[1]) * (0.75 + 0.5 * (r - 2.5) / 2.0)
@@ -517,7 +523,7 @@ func _build_beds(root: Node3D, soil: StandardMaterial3D, white: StandardMaterial
 			var sc: float = minf(want / maxf(0.2, aabb.size.y), 1.3 / maxf(0.2, maxf(aabb.size.x, aabb.size.z)))
 			var plant := MeshInstance3D.new()
 			plant.mesh = m[0]
-			plant.position = Vector3(side * cos(a) * r, 0.1, sin(a) * r)
+			plant.position = Vector3(side * cos(a) * r, 0.36, sin(a) * r)
 			plant.rotation.y = rng.randf() * TAU
 			plant.scale = Vector3.ONE * sc
 			plant.set_meta("rest", plant.basis)
@@ -619,6 +625,17 @@ static func torn_leaf_mesh(len: float) -> ArrayMesh:
 	return st.commit()
 
 
+## [g8film] The vault's painted metal (art/shaders/vault_panel.gdshader): grime climbs from
+## object height y_low to y_high.
+static func panel_mat(y_low: float, y_high: float, grime: float) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = preload("res://art/shaders/vault_panel.gdshader")
+	m.set_shader_parameter("y_low", y_low)
+	m.set_shader_parameter("y_high", y_high)
+	m.set_shader_parameter("grime_amt", grime)
+	return m
+
+
 ## Drop every leaf and wisp in the air (a shot that starts in still air starts clean).
 func vault_clear_fx() -> void:
 	for p: CPUParticles3D in [_vault_leaves, _vault_mist]:
@@ -653,12 +670,12 @@ func _update_vault(_delta: float) -> void:
 	if _alarm > 0.05:
 		fl = pw * (0.55 + (0.45 if fmod(_t * 7.0 + sin(_t * 31.0), 1.0) > 0.35 else 0.0))
 	for i: int in _vault_lamps.size():
-		_vault_lamps[i].light_energy = [0.9, 1.5, 1.5, 0.9][mini(i, 3)] * fl
+		_vault_lamps[i].light_energy = [0.7, 0.6, 0.6, 0.4][mini(i, 3)] * fl
 	for m: StandardMaterial3D in _vault_lamp_mats:
 		m.emission_energy_multiplier = 1.3 * fl
 	for m: StandardMaterial3D in _vault_drawers:
 		m.emission_energy_multiplier = 0.7 * fl
-	_grow_light.light_energy = 1.9 * lerpf(0.5, 1.0, pw)
+	_grow_light.light_energy = 2.6 * lerpf(0.45, 1.0, pw)
 	var swing: float = 0.02 * sin(_t * 0.8) + w * (0.32 + 0.1 * sin(_t * 6.0))
 	_grow_pendant.basis = Basis(axis, swing)  # its foot goes the way the air goes
 
@@ -695,15 +712,13 @@ static func seed_leaf_mesh() -> ArrayMesh:
 static func build_tray() -> Node3D:
 	var t := Node3D.new()
 	t.name = "SeedTray"
-	var white := StandardMaterial3D.new()
-	white.albedo_color = Color(0.9, 0.9, 0.88)
-	white.roughness = 0.3
+	var white: ShaderMaterial = panel_mat(-0.05, 0.05, 0.35)
 	var soil := StandardMaterial3D.new()
-	soil.albedo_color = Color(0.17, 0.11, 0.07)
+	soil.albedo_color = Color(0.12, 0.085, 0.06)
 	soil.roughness = 1.0
 	# Leaves: a living green that glows a little (brighter when Lumi hums to them); stems pale.
 	var leaf := Mats.lamp(Color(0.2, 0.58, 0.18), 0.75)
-	leaf.albedo_color = Color(0.26, 0.56, 0.16)
+	leaf.albedo_color = Color(0.3, 0.45, 0.2)  # olive, lit by the lamp like everything else
 	leaf.roughness = 0.55
 	leaf.cull_mode = BaseMaterial3D.CULL_DISABLED
 	t.set_meta("leaf", leaf)
@@ -712,7 +727,7 @@ static func build_tray() -> Node3D:
 	stem_m.roughness = 0.6
 	stem_m.emission_enabled = true
 	stem_m.emission = Color(0.3, 0.55, 0.25)
-	stem_m.emission_energy_multiplier = 0.25
+	stem_m.emission_energy_multiplier = 0.04
 	var body := MeshInstance3D.new()
 	body.mesh = ProcMesh.rounded_box(Vector3(0.62, 0.1, 0.42), 0.03, 2)
 	body.material_override = white
@@ -1210,12 +1225,15 @@ func _process(delta: float) -> void:
 		shake = maxf(0.0, shake - delta * 0.8)
 	_update_motes(delta)
 	_update_vault(delta)
-	# Vault alarm: a sweeping red beacon and the cyan lights breathing toward red.
+	# [g8film] Vault alarm: one slow amber emergency lamp on the pod bay's side of the room, a tint
+	# in the shadows and never the key; the room's own lamps keep their colour and lose power. (A red
+	# beacon swept the room at nine times a lamp's strength and every lamp turned red: the whole
+	# picture, Lumi included, went salmon pink. Stage 1 meant to change this and its edit never applied.)
 	if alarm_light:
-		alarm_light.light_energy = _alarm * 9.0
-		alarm_light.rotation = Vector3(-0.9, _t * 3.4, 0)
+		alarm_light.light_energy = _alarm * (0.5 + 0.2 * sin(_t * 2.6))
+		alarm_light.rotation = Vector3(-1.25, 0.0, 0)
 		for i: int in _vault_lights.size():
-			_vault_lights[i].light_color = (Color(0.6, 1.0, 0.62) if i == 0 else Color(1.0, 0.8, 0.52)).lerp(CradleShip.ALARM, _alarm * (0.6 + 0.3 * sin(_t * 4.2)))
+			_vault_lights[i].light_color = (Color(1.0, 0.8, 0.56) if i == 0 else Color(1.0, 0.8, 0.52)).lerp(CradleShip.ALARM, _alarm * 0.1)
 	var i: int = _fx.size() - 1
 	while i >= 0:
 		var f: Dictionary = _fx[i]
