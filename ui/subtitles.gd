@@ -707,7 +707,7 @@ func _fits_play() -> bool:
 ## Purposeful glitches. Readable words: a light flicker and scramble on appearance only (~150 ms).
 ## Marked spans ([glitch], [REDACTED], █): heavy, continuous scramble.
 ## [a11y] Reduced motion: none of it; redacted words show once as a steady block (calm_text).
-func _glitch(delta: float) -> void:
+func _glitch(_delta: float) -> void:
 	if Settings.reduced_motion:
 		if not _calm_drawn:
 			_calm_drawn = true
@@ -716,37 +716,15 @@ func _glitch(delta: float) -> void:
 			offset = Vector2.ZERO
 			_dirty = false
 		return
-	_app_t += delta
-	var appear: float = 1.0 - clampf(_app_t / 0.15, 0.0, 1.0)
-	_noise_t -= delta
-	var tick: bool = _noise_t <= 0.0
-	if tick:
-		_noise_t = 0.045
-	if appear > 0.0 or (_heavy and tick) or _dirty:
-		var out: PackedStringArray = _chars.split("")
-		for i: int in out.size():
-			if out[i] == " " or out[i] == "\n":
-				continue
-			var heavy: bool = i < _mask.size() and bool(_mask[i])
-			if heavy and randf() < 0.75:
-				out[i] = NOISE[randi() % NOISE.length()]
-			elif appear > 0.0 and randf() < 0.4 * appear:
-				out[i] = NOISE[randi() % NOISE.length()]
-		_label.text = "".join(out)
-		_dirty = appear > 0.0
-	# Chromatic flicker: on appearance the line shifts a pixel or two and its colour splits
-	# toward cyan / magenta for a frame at a time.
-	var amt: float = appear
-	if amt > 0.0:
-		offset = Vector2(randf_range(-2.5, 2.5), randf_range(-1.0, 1.0)) * amt
-		var tint: Color = Color(0.55, 1.0, 1.0) if randf() < 0.5 else Color(1.0, 0.5, 0.85)
-		_label.add_theme_color_override("font_color", _col.lerp(tint, 0.5 * amt))
-		_dirty = true
-	elif offset != Vector2.ZERO or _dirty:
+	# [g7] The line is always whole words (docs/ART_DIRECTION.md 7 and 9): scrambled glyphs such as
+	# "Rocket piece: Se%d Stock" and "so we can 1$/k a0%", and the cyan / magenta flicker, read as
+	# a font bug. It was a 150 ms scramble on every line (toasts share this bar) and a constant
+	# one on [glitch] spans. The markup is still parsed and never reaches the screen.
+	if _label.text != _chars:
+		_label.text = _chars
+	if offset != Vector2.ZERO or _dirty:
 		offset = Vector2.ZERO
 		_label.add_theme_color_override("font_color", _col)
-		if not _heavy:
-			_label.text = _chars
 		_dirty = false
 
 
