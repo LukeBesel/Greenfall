@@ -16,10 +16,10 @@ extends Node3D
 ## the soft additive look.
 const PULSE_HZ: float = 0.35  # [fx] a slow breath (0.6)
 const STEP_M: float = 0.25  ## contour grid spacing
-const WIDTH_M: float = 0.42  ## the ribbon (the bright core in the shader is ~1/4 of it) [v9d] was 0.22: hard to see from 12 m
+const WIDTH_M: float = 0.6  ## the ribbon (the bright core in the shader is ~1/4 of it) [v9d] was 0.22: hard to see from 12 m
 ## [v9d] A low glowing curtain stands on the border of the objective's hex (not the dimmer focus
 ## outline), so the target reads from across the street, over the junk (step frames, 13 Nov).
-const CURTAIN_M: float = 0.35  # [fx] a low band, ankle high (1.5: a wall of light)
+const CURTAIN_M: float = 0.5  # [fx] a low band, ankle high (1.5: a wall of light)
 const WASH_M: float = 0.0  ## the inner wash band
 const LIFT_M: float = 0.045
 const PAD_LIFT_M: float = 0.22
@@ -48,7 +48,7 @@ void fragment() {
 	} else if (COLOR.a > 0.25) {
 		float runner2 = pow(0.5 + 0.5 * sin(UV.x * 0.55 - TIME * 1.6), 8.0) * run;
 		// [fx] a low band standing on the line: a flat ribbon is a hairline from the play camera's low angle
-		a = pow(1.0 - UV.y, 1.5) * (0.6 + 0.25 * runner2);
+		a = pow(1.0 - UV.y, 1.3) * (0.7 + 0.25 * runner2);
 	} else {
 		a = pow(1.0 - UV.y, 2.2) * 0.1;
 	}
