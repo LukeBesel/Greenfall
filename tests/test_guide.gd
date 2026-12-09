@@ -221,3 +221,29 @@ func test_the_nudge_brings_the_resting_trail_back() -> void:
 	w._trail_t = 0.0
 	w.pulse()
 	assert_almost_eq(w._trail_t, Waypoint.TRAIL_SHOW_S, 0.001)
+
+
+func test_the_edge_arrow_reads_at_a_glance() -> void:
+	# 960x540 is 0.75 of the design size: 28 px or more on that screen
+	assert_gte((EdgeArrow.SIZE + EdgeArrow.BACK) * 0.75, 28.0, "long enough")
+	assert_gte(EdgeArrow.HALF_W * 2.0 * 0.75, 24.0, "wide enough")
+	assert_gte(Waypoint.EDGE_INSET, EdgeArrow.SIZE + EdgeArrow.RIM, "whole on screen at the edge")
+	var o: PackedVector2Array = EdgeArrow.outline()
+	assert_eq(o.size(), 4)
+	assert_gt(EdgeArrow.outline(EdgeArrow.RIM)[0].x, o[0].x, "the dark rim stands outside the shape")
+
+
+func test_the_edge_arrow_swells_once_and_then_stays_still() -> void:
+	assert_eq(EdgeArrow.swell(0.0), 0.0)
+	assert_almost_eq(EdgeArrow.swell(EdgeArrow.PULSE_S * 0.5), 1.0, 0.001)
+	assert_eq(EdgeArrow.swell(EdgeArrow.PULSE_S), 0.0)
+	assert_eq(EdgeArrow.swell(30.0), 0.0, "no pulsing on")
+	assert_eq(EdgeArrow.swell(EdgeArrow.PULSE_S * 0.5, true), 0.0, "reduced motion: none")
+
+
+func test_only_a_far_bases_step_line_stays_on_the_card() -> void:
+	assert_false(ObjectiveCard.why_stays(null, {"key": "hubs_woken"}))
+	var ob := Objectives.new()
+	assert_false(ObjectiveCard.why_stays(ob, {"key": "cubes_cashed", "desc": "a reason"}), "a reason folds away as before")
+	assert_false(ObjectiveCard.why_stays(ob, {"key": "hubs_woken"}), "not at a far base: nothing to keep")
+	ob.free()

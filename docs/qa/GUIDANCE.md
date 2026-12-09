@@ -105,3 +105,8 @@ Frames: `docs/qa/guide/steps_day_newart.jpg` (day, the checklist's first and las
   ab77153): 161 checks pass, 4 fail, all in the prompts' key names (G4: `ui/key_hints.gd`, the prompt's glyph), none in the
   guide: the key strip shows "M map", "V lens", "G goals" on a pad, and at the first step the workbench prompt reads
   "E   Fix the workbench" where the pad's A is meant. The card, the beam and the steps themselves are the same as on keys.
+- Fixed, 9 Dec (`docs/qa/guide/edge_arrow_far_card.jpg`, before and after): the edge arrow is about 30 px on a 960x540 screen
+  (it was 8), the guide's colour with a dark rim and a notch, one slow swell when it appears and then still
+  (`ui/edge_arrow.gd`, `Waypoint.EDGE_INSET`); at a far base that is not awake the card keeps the base's step line under the
+  title ("Clean hexes round this base. Then wake its Windpump.") after other steps' reasons fold away
+  (`ObjectiveCard.why_stays`). Tests in `tests/test_guide.gd`.

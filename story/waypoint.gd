@@ -35,9 +35,9 @@ const NEAR_M: float = 3.0
 const BEAM_H: float = 70.0
 const BEAM_W: float = 1.6
 const RING_R: float = 2.4
-## [onboard2] Off-screen target: a small arrow on the screen edge, inside this thin band (px) that
-## the HUD keeps free (no text, nothing else lives there).
-const EDGE_INSET: float = 14.0
+## [onboard2] Off-screen target: an arrow on the screen edge, its centre this far (design px) inside.
+## [guide] 14 px held an 18 px arrow; the arrow is 40 px long now (ui/edge_arrow.gd) and must stay whole on screen.
+const EDGE_INSET: float = 30.0
 
 const SHADER_CODE: String = """
 shader_type spatial;
