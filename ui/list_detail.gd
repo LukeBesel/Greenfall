@@ -685,13 +685,17 @@ func _show_detail(it: Dictionary) -> void:
 		_d_pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_detail.add_child(_d_pic)
 		_detail.move_child(_d_pic, 0)
+	# What the pane has left after the name, the sentence and the stat line (about 120 px); on a
+	# short pane (the largest interface scale at 720p) the picture gives way to the small icon
+	# so the name is never pushed out of view.
+	var room: float = (_detail.get_parent() as Control).size.y - 120.0
+	var show_pic: bool = pic != null and room >= 64.0
 	if _d_pic != null:
-		_d_pic.visible = pic != null
+		_d_pic.visible = show_pic
 		_d_pic.texture = pic
 		_d_pic.modulate = Color(0.55, 0.55, 0.55) if locked else Color.WHITE
-		# As tall as the pane allows: a third of it, never under 90 px.
-		_d_pic.custom_minimum_size = Vector2(0, clampf(size.y * 0.42, 110.0, 260.0))
-	_d_icon_box.visible = pic == null
+		_d_pic.custom_minimum_size = Vector2(0, clampf(room, 64.0, 260.0))
+	_d_icon_box.visible = not show_pic
 	# A custom detail body (e.g. the launch pad) replaces the table.
 	var cf: Variant = it.get("custom")
 	var cid: String = str(it["id"]) if cf is Callable else ""
