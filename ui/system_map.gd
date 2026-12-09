@@ -763,12 +763,12 @@ func _info_panel() -> PanelContainer:
 	_first = act
 	if travel or _locked:  # [v2map] the drive is a rocket part: built from the rocket's list
 		_drive_row(b, k)
+	if one:
+		return pc
 	var line := ColorRect.new()
 	line.color = Color(HOLO, 0.25)
 	line.custom_minimum_size = Vector2(0, 1)
 	b.add_child(line)
-	if one:
-		return pc
 	_home_meter(b)  # [v7arc]
 	var foot: String = tr("System %d%% restored  ·  relics %d/%d") % [int(floor(Homeward.system_pct() * 100.0 + 0.0001)), Homeward.relics().size(), Homeward.planets().size() - 1]
 	if Homeward.picks() > 0:
