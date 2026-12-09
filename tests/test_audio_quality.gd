@@ -241,7 +241,18 @@ func test_the_big_moments_have_a_sound_of_their_own() -> void:
 	assert_gt(rank.find("bench_on"), rank.find("chime"))
 	assert_true(FileAccess.get_file_as_string("res://audio/music_director.gd").contains("\"wake\":"), "the wake has its own stinger")
 	assert_true(FileAccess.get_file_as_string("res://planet/sites/hub_purpose.gd").contains("music_sting(\"wake\")"))
-	assert_true(FileAccess.get_file_as_string("res://systems/camp/camp.gd").contains("play_turn_now(\"bench_on\""))
+	assert_false(FileAccess.get_file_as_string("res://systems/camp/camp.gd").contains("Audio.play(\"chime\""), "the bench fix no longer plays the general chime")
+	# The sound hangs on the lamp's own signal, so a far base's bench has it too.
+	var hooks := MusicHooks.new()
+	autofree(hooks)
+	_turns_reset()
+	hooks._on_bench_lit(null)
+	assert_eq(Audio._turn_event, "bench_on", "a bench coming alive takes the turn with its own sound")
+	var voices: int = Audio._voices_of(Audio.streams_of("bench_on"))
+	hooks._on_bench_lit(null)
+	assert_eq(Audio._voices_of(Audio.streams_of("bench_on")), voices, "asked twice for one beat: played once")
+	assert_true(FileAccess.get_file_as_string("res://planet/sites/far_yard.gd").contains("play_turn_now(\"bench_on\""), "a far base's workbench has it too")
+	assert_true(FileAccess.get_file_as_string("res://audio/music_hooks.gd").contains("YardArt.events.bench_lit.connect(_on_bench_lit)"))
 	# The bench takes the turn at once: the checklist's ding, asked in the same instant before or
 	# after it, does not sound.
 	_turns_reset()
@@ -260,6 +271,30 @@ func test_the_big_moments_have_a_sound_of_their_own() -> void:
 		notes = maxf(notes, absf(pcm[i]))
 	assert_lt(quiet, 0.02, "dark and still between the latch and the lamp's first flicker")
 	assert_gt(notes, 0.1, "the two notes come as the light holds")
+
+
+## The world keeps running behind the ending film: a milestone fanfare, a CD-found beep and hotbar
+## chimes sounded over WREN's last lines (the film track's find from the ending walk's log).
+func test_reward_sounds_keep_quiet_while_the_ending_film_plays() -> void:
+	VerdanceEnding.playing = true
+	_turns_reset()
+	var fan: int = Audio._voices_of(Audio.streams_of("fanfare"))
+	Audio.game_t += 20.0
+	Audio.play("fanfare", 1.0, -40.0)
+	Audio.play("detector", 1.0, -40.0)
+	assert_eq(Audio._voices_of(Audio.streams_of("fanfare")), fan, "no fanfare over the film")
+	assert_eq(Audio._voices_of(Audio.streams_of("detector")), 0, "no CD beep over the film")
+	Audio.music_sting("hex_clean")
+	assert_true(Audio._turn_wait.is_empty(), "no stinger from the world")
+	Audio.music_sting("first_sprout")
+	assert_eq(str(Audio._turn_wait.get("event", "")), "first_sprout", "the film's own stinger plays")
+	assert_false(Audio.film_holds("blip"), "WREN's blips stay")
+	assert_false(Audio.film_holds("clink"), "the world's work sounds stay")
+	VerdanceEnding.playing = false
+	_turns_reset()
+	Audio.game_t += 20.0
+	Audio.play("fanfare", 1.0, -40.0)
+	assert_gt(Audio._voices_of(Audio.streams_of("fanfare")), fan, "after the film the fanfare is back")
 
 
 ## The envelope's strongest 15-45 Hz component, relative to its mean (a steady chop's depth).

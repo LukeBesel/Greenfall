@@ -236,8 +236,7 @@ func repair_bench() -> void:
 			Audio.play("tick" if k % 2 == 0 else "clink", randf_range(0.9, 1.3), -8.0))
 		tw.tween_interval(dur * 0.5 / steps)
 	tw.tween_callback(func() -> void:
-		Audio.play_turn_now("bench_on", 1.0, -3.0)  # [sound] the bench's own sound, one beat with its lamp (latch 0 s, hum 0.5-1.15 s, two notes at 1.15 s)
-		_apply_bench(true, true))
+		_apply_bench(true, true))  # [sound] the bench's own sound (bench_on) plays on YardArt.events.bench_lit, with its lamp: audio/music_hooks.gd
 	tw.tween_interval(dur * 0.5)
 	tw.tween_callback(func() -> void:
 		if model:
