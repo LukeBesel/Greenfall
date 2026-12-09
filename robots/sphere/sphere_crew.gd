@@ -748,7 +748,7 @@ func route(from: int, to: int, role: String = "clean") -> PackedInt32Array:
 	var key: int = from * grid.cell_count() + to
 	if _loose_to.size() > 400:
 		_loose_to.clear()
-	if float(_loose_to.get(key, -1.0)) < _t:
+	if float(_loose_to.get(key, -1.0)) < _t and (role == "skim" or _strict_way(from, to)):
 		var rt: int = Hitch.t()
 		var strict: PackedInt32Array = SpherePath.astar_grid(grid, from, to, pass_fn, 6000)
 		Hitch.mark("crew route", rt)
@@ -762,6 +762,68 @@ func route(from: int, to: int, role: String = "clean") -> PackedInt32Array:
 	var loose: PackedInt32Array = SpherePath.astar_grid(grid, from, to, loose_fn, 6000)
 	Hitch.mark("crew route (loose)", lt)
 	return loose
+
+
+## [g11] The pockets the blocked cells cut the land into (see route): a number per open land hex,
+## flooded on demand and kept until the buildings change. Two hexes in different pockets have no
+## strict route, and finding that out by searching cost 6000 hexes each time: single frames of
+## 30-130 ms, 19 in 150 s on a 104-minute save with five Haul Bugs.
+var _pocket: Dictionary = {}  # cell -> pocket number
+var _pocket_n: int = 0
+var _pocket_blocked: int = -1
+
+
+func _pocket_of(c: int) -> int:
+	if _pocket_blocked != blocked.size():
+		_pocket.clear()
+		_pocket_blocked = blocked.size()
+	if cells.state[c] == 5 or blocked.has(c):
+		return -1
+	if _pocket.has(c):
+		return int(_pocket[c])
+	_pocket_n += 1
+	_pocket[c] = _pocket_n
+	var o: Vector3 = grid.centers[nearest_hub(grid.centers[c])]
+	var lim: float = (maxf(region_m(), 600.0) + 600.0) / surface.radius
+	var q: PackedInt32Array = PackedInt32Array([c])
+	var i: int = 0
+	while i < q.size():
+		var cur: int = q[i]
+		i += 1
+		for k: int in grid.nbr_count[cur]:
+			var nb: int = grid.nbr[cur * SphereGrid.MAX_N + k]
+			if _pocket.has(nb) or cells.state[nb] == 5 or blocked.has(nb) or o.angle_to(grid.centers[nb]) > lim:
+				continue
+			_pocket[nb] = _pocket_n
+			q.append(nb)
+	return _pocket_n
+
+
+## The pockets a route can leave from or end in at `c`: its own, or for a blocked or lake hex
+## (a route may start and end on one) those of the open hexes round it.
+func _pockets_at(c: int) -> Array[int]:
+	var out: Array[int] = []
+	var own: int = _pocket_of(c)
+	if own >= 0:
+		out.append(own)
+		return out
+	for k: int in grid.nbr_count[c]:
+		var id: int = _pocket_of(grid.nbr[c * SphereGrid.MAX_N + k])
+		if id >= 0 and not out.has(id):
+			out.append(id)
+	return out
+
+
+## False when no strict route can join the two hexes (they lie in different pockets).
+func _strict_way(from: int, to: int) -> bool:
+	for k: int in grid.nbr_count[from]:
+		if grid.nbr[from * SphereGrid.MAX_N + k] == to:
+			return true
+	var a: Array[int] = _pockets_at(from)
+	for id: int in _pockets_at(to):
+		if a.has(id):
+			return true
+	return false
 
 
 ## [v5play] Targets the strict route failed for: routed loosely until then (no second failing search).
@@ -826,6 +888,7 @@ func set_obstacles(key: Variant, circles: Array) -> void:
 	for k: Variant in _site_obs:
 		for c: int in SphereObstacles.blocked_cells(grid, _site_obs[k], -2.0):  # inflated: routes keep 2 m off walls
 			blocked[c] = true
+	_pocket.clear()  # [g11] the buildings changed
 	_obs_t = INF  # refresh the swarm's list on the next tick
 	_evict = true
 
@@ -1716,6 +1779,37 @@ func _no_land_way(c: int) -> bool:
 	return true
 
 
+## [g11] The land a base's Haul Bugs can drive to: every hex joined to its scale over land (the
+## graph of route()'s last resort), out to past its reach. Worked out once per base: lakes do not
+## move. A bale on any other land (a far shore, a bigger island: Lumi presses bales anywhere with
+## the Hover Jets) was picked every half minute by every idle Haul Bug, and each pick ran two
+## searches of 6000 hexes that both failed: frames of 90-156 ms, 38 of them in 150 s on a
+## 104-minute save, and 20 "[crew] no path" lines to five such bales.
+var _land: Dictionary = {}  # hub -> {cell: true}
+
+
+func haul_land(hub: int) -> Dictionary:
+	if _land.has(hub):
+		return _land[hub]
+	var start: int = land_cell(depot_of(hub))
+	var seen: Dictionary = {start: true}
+	var q: PackedInt32Array = PackedInt32Array([start])
+	var lim: float = (maxf(region_m(), 600.0) + 300.0) / surface.radius
+	var o: Vector3 = grid.centers[hub]
+	var i: int = 0
+	while i < q.size():
+		var c: int = q[i]
+		i += 1
+		for k: int in grid.nbr_count[c]:
+			var nb: int = grid.nbr[c * SphereGrid.MAX_N + k]
+			if seen.has(nb) or cells.state[nb] == 5 or o.angle_to(grid.centers[nb]) > lim:
+				continue
+			seen[nb] = true
+			q.append(nb)
+	_land[hub] = seen
+	return seen
+
+
 ## Where a Skimmer's bale goes: the nearest shore a Haul Bug can drive to (not an island).
 func _shore_of(c: int) -> Vector3:
 	for k: int in grid.cells_around(c, SHORE_RINGS):
@@ -1773,6 +1867,8 @@ func _find_haul(u: Dictionary, here: int) -> bool:
 				continue  # [v6crew] another hub's bale: its own haulers take it
 			if float(_skip.get(int(bales[i]["cell"]), -1.0)) >= _t:
 				continue  # [v5play] no way there just now: the next bale, not the same one for ever
+			if not haul_land(int(u["hub"])).has(land_cell(int(bales[i]["cell"]))):
+				continue  # [g11] on land its scale is not joined to: no search (see haul_land)
 			var d: float = _haul_score(u, here, bales[i], carry.size(), taken)
 			if d < best_d:
 				best_d = d
