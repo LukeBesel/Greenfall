@@ -100,6 +100,8 @@ func _setup() -> void:
 		WalkHome.run_dev(so)
 	if DevHooks.has("fx-burst"):  # [fx] dev: rendered frame bursts of the core loop (tools/fx_burst.gd)
 		FxBurst.run_dev(so)
+	if DevHooks.has("fx-outline-probe"):  # [fx] dev: where the goal hex's outline is drawn (tools/fx_burst.gd)
+		FxBurst.run_outline_probe(so)
 	if DevHooks.has("fx-walk"):  # [fx] dev: the clean trail and the hex's wipe with real keys (tools/fx_burst.gd)
 		FxBurst.run_walk(so)
 	if DevHooks.has("art-guard"):  # [artguard] dev: what new art can break (tools/art_guard.gd, tools/art_guard.sh)

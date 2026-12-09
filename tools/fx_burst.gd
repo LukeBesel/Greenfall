@@ -304,7 +304,7 @@ static func _snap() -> void:
 
 ## The outline of the goal's hex ("Clean the glowing hex") from 25, 12 and 5 m outside its border.
 static func _hexline() -> void:
-	await WalkHome._goto("hex2")
+	await WalkHome._goto("hex")
 	var h: int = WalkHome.ob.target_hex
 	if h < 0:
 		print("%s hexline: the goal has no hex" % TAG)
@@ -363,6 +363,32 @@ static func _check(ok: bool, what: String) -> void:
 	print("[fx-walk] %s: %s" % ["ok" if ok else "FAIL", what])
 	if not ok:
 		_fails += 1
+
+
+## --fx-outline-probe (headless): where the goal hex's outline is drawn against where Lumi stands.
+static func run_outline_probe(so: SliceOrbit) -> void:
+	WalkHome._bind(so)
+	await WalkHome.tree.create_timer(6.0).timeout
+	await WalkHome._wait_world()
+	WalkHome._base_state()
+	_home = WalkHome.p.global_position
+	await WalkHome._goto("hex")
+	var ob: Objectives = WalkHome.ob
+	var f: SphereField = so.globe.field
+	var h: int = ob.target_hex
+	var c: Vector3 = f.hex_center(h)
+	var up: Vector3 = c.normalized()
+	var side: Vector3 = _home - c
+	side = (side - up * side.dot(up)).normalized()
+	WalkHome._stand(c + side * (f.hex_size * 0.6 + 5.0), c)
+	await WalkHome.tree.create_timer(3.0).timeout
+	var ol: ObjectiveHex = ob.outline
+	var mi: MeshInstance3D = ol.get("_mi")
+	var ab: AABB = mi.mesh.get_aabb() if mi and mi.mesh else AABB()
+	var lumi_y: float = (ol.global_transform.affine_inverse() * WalkHome.p.global_position).y
+	print("[outline] hex %d want %d shown %d visible %s in_tree_visible %s alpha %.2f hud %s" % [h, int(ol.get("_want")), ol.hex, str(ol.visible), str(ol.is_visible_in_tree()), float(ol.get("_alpha")), str(WalkHome.w.hud.visible)])
+	print("[outline] mesh y %.2f..%.2f (its frame), Lumi's feet at y %.2f, size %s, hub hex %s, hex at home %d" % [ab.position.y, ab.end.y, lumi_y, str(ab.size), str(f.hex_hub[h]), f.hex_at(_home)])
+	WalkHome.tree.quit(0)
 
 
 static func run_walk(so: SliceOrbit) -> void:
