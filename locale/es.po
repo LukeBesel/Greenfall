@@ -654,31 +654,31 @@ msgstr "Pulsa  {open_globe}  para ver cuánto del planeta está limpio"
 msgid "Your robot cleaned a hex! It counts: %d / %d"
 msgstr "¡Tu robot limpió un hexágono! Cuenta: %d / %d"
 
-#: planet/sites/far_yard.gd:93 data/workbench.json:tiers[0].name
+#: planet/sites/far_yard.gd:97 data/workbench.json:tiers[0].name
 msgid "Workbench"
 msgstr "Banco de trabajo"
 
-#: planet/sites/far_yard.gd:95 data/camp.json:builds.locker.name
+#: planet/sites/far_yard.gd:99 data/camp.json:builds.locker.name
 msgid "Locker"
 msgstr "Taquilla"
 
-#: planet/sites/far_yard.gd:97 data/camp.json:builds.bot_bay.name data/workbench.json:tiers[1].name
+#: planet/sites/far_yard.gd:101 data/camp.json:builds.bot_bay.name data/workbench.json:tiers[1].name
 msgid "Bot Bay"
 msgstr "Bahía de robots"
 
-#: planet/sites/far_yard.gd:279 systems/camp/locker_cabinet.gd:45 tools/ui_audit_run.gd:223
+#: planet/sites/far_yard.gd:286 systems/camp/locker_cabinet.gd:45 tools/ui_audit_run.gd:223
 msgid "E   open locker"
 msgstr "E   abrir taquilla"
 
-#: planet/sites/far_yard.gd:281
+#: planet/sites/far_yard.gd:288
 msgid "E   Build here: %s  (%s)"
 msgstr "E   Construir aquí: %s  (%s)"
 
-#: planet/sites/far_yard.gd:302
+#: planet/sites/far_yard.gd:309
 msgid "Building it needs %s."
 msgstr "Para construirlo hacen falta %s."
 
-#: planet/sites/far_yard.gd:315
+#: planet/sites/far_yard.gd:322
 msgid "Built: %s. It is this base's own."
 msgstr "Construido: %s. Es de esta base."
 
@@ -824,15 +824,15 @@ msgstr "%s   %d%% LIMPIO"
 msgid "%s   BASES %d/%d"
 msgstr "%s   BASES %d/%d"
 
-#: planet/sites/hub_purpose.gd:537
+#: planet/sites/hub_purpose.gd:541
 msgid "Restored. Next: take the rocket to %s."
 msgstr "Restaurado. Siguiente: toma el cohete a %s."
 
-#: planet/sites/hub_purpose.gd:541
+#: planet/sites/hub_purpose.gd:545
 msgid "All %d bases stand. Build the drive at the rocket."
 msgstr "Las %d bases están en pie. Construye el propulsor en el cohete."
 
-#: planet/sites/hub_purpose.gd:774
+#: planet/sites/hub_purpose.gd:778
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
@@ -1561,21 +1561,21 @@ msgstr[1] "%d robots trabajan aquí"
 msgid "%s, about %d hexes an hour"
 msgstr "%s, unos %d hexágonos por hora"
 
-#: robots/sphere/crew_talk.gd:156
-msgid "While you were away, your robots here cleaned %d hex."
-msgid_plural "While you were away, your robots here cleaned %d hexes."
-msgstr[0] "Mientras no estabas, tus robots de aquí limpiaron %d hexágono."
-msgstr[1] "Mientras no estabas, tus robots de aquí limpiaron %d hexágonos."
-
-#: robots/sphere/crew_talk.gd:158
-msgid "While you were away, your robots here earned %s cubes."
-msgstr "Mientras no estabas, tus robots de aquí ganaron %s cubos."
+#: robots/sphere/crew_talk.gd:157
+msgid "Your robots here cleaned %d hex."
+msgid_plural "Your robots here cleaned %d hexes."
+msgstr[0] "Tus robots de aquí limpiaron %d hexágono."
+msgstr[1] "Tus robots de aquí limpiaron %d hexágonos."
 
 #: robots/sphere/crew_talk.gd:159
-msgid "While you were away, your robots here cleaned %d hex and earned %s cubes."
-msgid_plural "While you were away, your robots here cleaned %d hexes and earned %s cubes."
-msgstr[0] "Mientras no estabas, tus robots de aquí limpiaron %d hexágono y ganaron %s cubos."
-msgstr[1] "Mientras no estabas, tus robots de aquí limpiaron %d hexágonos y ganaron %s cubos."
+msgid "Your robots here earned %s cubes."
+msgstr "Tus robots de aquí ganaron %s cubos."
+
+#: robots/sphere/crew_talk.gd:160
+msgid "Your robots here cleaned %d hex and earned %s cubes."
+msgid_plural "Your robots here cleaned %d hexes and earned %s cubes."
+msgstr[0] "Tus robots de aquí limpiaron %d hexágono y ganaron %s cubos."
+msgstr[1] "Tus robots de aquí limpiaron %d hexágonos y ganaron %s cubos."
 
 #: robots/sphere/sphere_fleet.gd:57
 msgid "%s %s assembled. It looks around, then gets to work."
@@ -2109,7 +2109,7 @@ msgstr "Objetivo cumplido  ·  %s"
 msgid "Baler in! Fill your chest, then press [%s] for a bale."
 msgstr "¡Empacadora lista! Llena tu cofre y pulsa [%s] para una bala."
 
-#: story/objectives.gd:1072 story/objectives.gd:1308 tools/walk_opening.gd:1040
+#: story/objectives.gd:1072 story/objectives.gd:1310 tools/walk_opening.gd:1040
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "Tu pecho está lleno. Pulsa [%s] para hacer un fardo."
 
@@ -2121,43 +2121,43 @@ msgstr "Tu detector ha encontrado una pieza de robot enterrada cerca. Sigue la l
 msgid "A part is buried nearby! Walk toward it until it beeps, then dig it up."
 msgstr "¡Hay una pieza enterrada cerca! Camina hacia ella hasta que pite y desentiérrala."
 
-#: story/objectives.gd:1309
+#: story/objectives.gd:1311
 msgid "Your chest is full. Bring it to the bin."
 msgstr "Tu pecho está lleno. Llévalo al cubo."
 
-#: story/objectives.gd:1326 story/objectives.gd:1350
+#: story/objectives.gd:1328 story/objectives.gd:1352
 msgid "Too heavy. Upgrade Lift at the bench."
 msgstr "Pesa demasiado. Mejora la Fuerza de elevación en el banco."
 
-#: story/objectives.gd:1337
+#: story/objectives.gd:1339
 msgid "Your chest is full. Follow the beam to this base's bin."
 msgstr "Tu cofre está lleno. Sigue el haz hasta el contenedor de esta base."
 
-#: story/objectives.gd:1337
+#: story/objectives.gd:1339
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "Tu pecho está lleno. Vuelve a casa: el cubo está bajo el humo alto."
 
-#: story/objectives.gd:1343 tools/walk_travel.gd:360
+#: story/objectives.gd:1345 tools/walk_travel.gd:367
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "Lleva tu bala a la báscula junto al contenedor de esta base."
 
-#: story/objectives.gd:1344
+#: story/objectives.gd:1346
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "Lleva tu fardo a casa: la báscula está bajo el humo alto."
 
-#: story/objectives.gd:1344
+#: story/objectives.gd:1346
 msgid "Carry your bale to the scale by the bin."
 msgstr "Lleva tu fardo a la báscula, junto al cubo."
 
-#: story/objectives.gd:1360
+#: story/objectives.gd:1362
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "El cohete espera en la plataforma. Casa es lo primero de su lista."
 
-#: story/objectives.gd:1361
+#: story/objectives.gd:1363
 msgid "Head home: follow the beam to the tall smoke."
 msgstr "Vuelve a casa: sigue el rayo hasta el humo alto."
 
-#: story/objectives.gd:1372
+#: story/objectives.gd:1374
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "Aquí no hay nada que recoger. Camina hasta donde haya más basura."
 
@@ -17464,6 +17464,22 @@ msgstr "Un mundo de óxido, verde. Las viejas grúas tienen flores a sus pies. L
 
 #~ msgid "Not found yet: CDs turn up in the rubble on %s."
 #~ msgstr "Aún no encontrado: este CD está entre los escombros de %s."
+#~ msgid "Verdance is awake"
+#~ msgstr "Verdance está despierta"
+
+#~ msgid "All six bases stand, and the planet is turning green again. Stay as long as you like and keep cleaning."
+#~ msgstr "Las seis bases están en pie y el planeta vuelve a ponerse verde. Quédate todo lo que quieras y sigue limpiando."
+
+#~ msgid "While you were away, your robots here cleaned %d hex."
+#~ msgstr[0] "Mientras no estabas, tus robots de aquí limpiaron %d hexágono."
+#~ msgstr[1] "Mientras no estabas, tus robots de aquí limpiaron %d hexágonos."
+
+#~ msgid "While you were away, your robots here earned %s cubes."
+#~ msgstr "Mientras no estabas, tus robots de aquí ganaron %s cubos."
+
+#~ msgid "While you were away, your robots here cleaned %d hex and earned %s cubes."
+#~ msgstr[0] "Mientras no estabas, tus robots de aquí limpiaron %d hexágono y ganaron %s cubos."
+#~ msgstr[1] "Mientras no estabas, tus robots de aquí limpiaron %d hexágonos y ganaron %s cubos."
 
 #~ msgid "While you were away, your robots earned %s cubes."
 #~ msgstr "Mientras no estabas, tus robots ganaron %s cubos."

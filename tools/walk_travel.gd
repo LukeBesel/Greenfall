@@ -75,7 +75,11 @@ static func run_dev(so: SliceOrbit) -> void:
 			str((w.get("fleet") as Fleet).robot_total()) if w.get("fleet") is Fleet else "?"])
 		tree.quit(0)
 		return
-	if DevHooks.has("walk-travel-resume"):
+	if DevHooks.has("walk-travel-planet"):  # [v14travel] off Verdance and back (tools/walk_bases.gd)
+		await WalkBases.planet_trip(so)
+	elif DevHooks.has("walk-travel-all"):  # [v14travel] every base, both ways, a reload at each (tools/walk_bases.gd)
+		await WalkBases.run(so)
+	elif DevHooks.has("walk-travel-resume"):
 		await _resume(so)
 	elif DevHooks.has("walk-travel-end"):
 		await _after_end(so)
@@ -120,13 +124,16 @@ static func _station_two(so: SliceOrbit) -> void:
 	_check(site == 9, "the next station is Garden Row (site %d)" % site)
 	_apply_state(S2)
 	var cost: Dictionary = HubPlan.wake_cost(hp.planet)
-	# 1. Short of the station's price: no beam on the rocket yet, the card says what is missing.
+	# 1. Short of the base's wake price: the flight is free, so the beam stands on the rocket all the
+	# same and the fly step shows no price (play-tester: "cubes 61K / 200K" on "Fly to the next base"
+	# read as the flight's price; the wake step carries it, where it is paid).
 	_set_money(float(cost.get("cubes", 0)) * 0.5, 0.0)
 	await _wait(tree, 1.6)
 	_check(os_.rocket_spot.visible, "the rocket stands on the pad once the shuttle is built")
 	var tgt: Dictionary = ob.step_target(ob.current())
-	_check(str(ob.current().get("id", "")) == "hub_fly_2" and tgt.get("pos", null) == null and ob.situation != "",
-		"short of the price: no beam on the rocket, the card says what is missing ('%s')" % ob.situation)
+	_check(str(ob.current().get("id", "")) == "hub_fly_2" and tgt.get("pos", null) is Vector3 and (tgt["pos"] as Vector3).distance_to(os_.rocket_spot.global_position) < 1.0
+		and ob.step_price().is_empty() and not ob.situation_price,
+		"short of the wake price: the fly step has no price and the beam stands on the rocket (situation '%s')" % ob.situation)
 	# 2. Enough for the station: the beam stands on the rocket.
 	_set_money(float(S2["cubes"]), float(S2["parts"]))
 	await _wait(tree, 1.6)
@@ -698,6 +705,22 @@ static func _reload(so: SliceOrbit, tag: String, in_air: bool = false) -> SliceO
 			break
 		await tree.create_timer(0.5).timeout
 	await tree.create_timer(4.0).timeout
+	# The base Lumi stands at is built in play after the loading screen has gone (the far towns are
+	# streamed), and the rocket shows only once it stands. On a busy machine that took longer than
+	# the 4 s above ("Continue at station 2: Lumi and the rocket are there" failed once). Wait for
+	# the base, and say how long the player looked at a pad without its town and rocket.
+	var t0: int = Time.get_ticks_msec()
+	for k: int in 240:
+		var sm2: SiteManager = so2.sites.sm
+		var pf: SitePrefab = sm2.prefab(sm2.nearest) if sm2 and sm2.nearest >= 0 else null
+		if pf != null and pf.is_built and pf.is_inside_tree():
+			break
+		await tree.create_timer(0.5).timeout
+	var late: float = float(Time.get_ticks_msec() - t0) / 1000.0
+	if late > 0.6:
+		print("%s   %s: the base Lumi stands at was built %.1f s after the 4 s past the loading screen (its town and rocket popped in)" % [TAG, tag, late])
+		await tree.create_timer(1.0).timeout  # the rocket's own half-second sync
+	_check(late < 110.0, "%s: the base Lumi stands at gets built after Continue (%.0f s)" % [tag, late])
 	return so2
 
 
@@ -1091,9 +1114,11 @@ static func _fly_by_click(so: SliceOrbit, to_site: int, first: bool) -> void:
 		var cl: Label = hud.get("_context") as Label
 		_check(pl != null and cl != null and pl.text.strip_edges() != "" and (cl.modulate.a < 0.05 or not cl.text.contains("BASE")),
 			"by the rocket only the prompt shows, not the base's name under it (prompt '%s', name '%s' at %.2f)" % [pl.text.strip_edges() if pl else "-", cl.text if cl else "-", cl.modulate.a if cl else -1.0])
+	var ia_now: Interactables = w.get("interactables") as Interactables
+	var at_press: String = ia_now.prompt(p.global_position) if ia_now else "-"
 	await _tap(tree, "interact")
 	await _frames(tree, 4)
-	_check(os_.picker.is_open, "E at the rocket opens its list")
+	_check(os_.picker.is_open, "E at the rocket opens its list (the prompt at the press: '%s'; flying %s, modal %s, input %s)" % [at_press, os_.hop.flying, so.any_modal_open(), (p.input as PlayerInput).enabled])
 	_check(Subtitles.current == null or Subtitles.current.hushed(), "while the rocket's list is open no WREN line shows through it")
 	await _shot(tree, "picker_%d" % to_site)
 	# Play-tester item 10: a woken base "keeps cleaning when you fly on"; its row must not say

@@ -1299,6 +1299,8 @@ static func arc_price(w: Node, key: String) -> Dictionary:
 		nf += 1 if os_.sm.built[i] != 0 else 0
 	if key == "rocket_tier" or nf + 2 > RocketTiers.hub_limit():
 		return (RocketTiers.next_def().get("cost", {}) as Dictionary).duplicate()
+	if key == "hubs_seen":  # the flight is free: the wake's price shows on the wake step, where it is paid
+		return {}
 	return Hub.far_cost(nf)
 
 

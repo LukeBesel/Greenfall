@@ -17,7 +17,9 @@ extends Node
 signal woke(site: int)
 
 const POLL_S: float = 0.5
-const BEACON_H: float = 110.0
+## A woken landmark's gold glow: a short soft cone on the landmark itself. (It was a 110 m column:
+## a second beam beside the card's, and over every woken base for good.)
+const BEACON_H: float = 7.0
 const LANDMARK_REACH_M: float = 11.0  # how near the landmark's foot E wakes it
 const GOLD := Color(1.0, 0.82, 0.42)
 const TEAL := Color(0.47, 0.86, 0.78)
@@ -520,7 +522,11 @@ func _refresh() -> void:
 	if not lm.is_empty():
 		_spot.global_position = lm["pos"]
 	var ready_now: bool = far and not lm.is_empty() and can_wake(site)
-	_way.set_target(lm["pos"] if ready_now else null)
+	# One beam at a time: the card's beam (Objectives) stands on the landmark on the wake step. This
+	# base's own beam draws only when the card's beam is not drawn at all (a base off the card's road).
+	var ob: Objectives = so.w.get("objectives") as Objectives
+	var card_beam: bool = ob != null and ob.waypoint_target() is Vector3
+	_way.set_target(lm["pos"] if ready_now and not card_beam else null)
 	_show_beacon(far and not lm.is_empty() and HubPlan.woken(site), lm)
 	_show_mark(far and not lm.is_empty() and not HubPlan.woken(site), lm)
 	# The card.
@@ -533,7 +539,11 @@ func _refresh() -> void:
 			body = step_text(site, d)
 		else:
 			var nx: int = HubPlan.next_site(planet)
-			if nx >= 0 and HubPlan.is_main(planet, nx):
+			if nx >= 0 and HubPlan.is_main(planet, nx) and HubPlan.at_limit(planet) and not HubPlan.seen(nx):
+				# [v14travel] the next base is locked in the rocket's list until the rocket's next tier:
+				# "take the rocket to X" sent the player to a Fly button that is off
+				body = limit_text()
+			elif nx >= 0 and HubPlan.is_main(planet, nx):
 				body = tr("Restored. Next: take the rocket to %s.") % HubPlan.hub_name(planet, nx)
 			elif HubPlan.is_main(planet, site) and HubPlan.restored_main(planet) >= HubPlan.main_total(planet):
 				# [v9c] The drive is built from this rocket's list (E, Other planets); "fly home" sent
@@ -592,9 +602,11 @@ func _show_beacon(on: bool, lm: Dictionary) -> void:
 
 ## [v10base] Owner playtest 3 #101 ("Dig landmark out but there is no landmark"): the landmark
 ## stands 50 m off in the ruined town, broken and dark, and nothing marked it until the hexes were
-## done. While it sleeps a big teal pin bobs over its top on a tall thin light, so it can be seen
-## from the pad over the roofs from the moment Lumi lands. (The gold beacon is the woken one.)
-const MARK_H: float = 70.0
+## done. While it sleeps a big teal pin bobs over its top on a short glow, so it can be seen
+## from the pad over the roofs from the moment Lumi lands. (The gold glow is the woken one.)
+## Neither is a beam: the one beam is the card's (story/waypoint.gd).
+## A short teal glow under the pin. (It was a 70 m column: a second beam beside the card's.)
+const MARK_H: float = 5.0
 var _mark: Node3D
 var _mark_site: int = -1
 
@@ -779,6 +791,8 @@ func show_title(i: int, first: bool = false) -> void:
 	sub.add_theme_color_override("font_outline_color", Color(0.03, 0.06, 0.05, 0.85))
 	vb.add_child(sub)
 	title_reason = tr(HubPlan.reason(planet, i)) if HubPlan.reason(planet, i) != "" else ""
+	if HubPlan.woken(i) and not HubPlan.is_home(planet, i):  # [v14travel] back at a woken base: how it is doing, not the old errand (its piece is long given)
+		title_reason = status_text(i)
 	if title_reason != "":
 		var why: Label = UITheme.label(title_reason, 15, CREAM)
 		why.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -787,6 +801,15 @@ func show_title(i: int, first: bool = false) -> void:
 		why.add_theme_color_override("font_outline_color", Color(0.03, 0.06, 0.05, 0.85))
 		why.modulate.a = 0.92
 		vb.add_child(why)
+	# A soft dark plate behind the lines: over a bright wall or the day sky the small lines could
+	# not be read (rendered at Signal Heights by day, 8 Dec).
+	var plate := StyleBoxFlat.new()
+	plate.bg_color = Color(0.03, 0.06, 0.05, 0.46)
+	plate.set_corner_radius_all(12)
+	plate.shadow_color = Color(0.03, 0.06, 0.05, 0.3)
+	plate.shadow_size = 18
+	vb.draw.connect(func() -> void: vb.draw_style_box(plate, Rect2(Vector2(-20, -8), vb.size + Vector2(40, 18))))
+	vb.resized.connect(vb.queue_redraw)
 	_layer.get_child(0).add_child(vb)
 	_title = vb
 	fit_title()
@@ -812,13 +835,14 @@ func show_title(i: int, first: bool = false) -> void:
 		for wait: float in [1.6, 9.0]:
 			get_tree().create_timer(wait, true, false, true).timeout.connect(func() -> void:
 				await RenderingServer.frame_post_draw
-				DevHooks.save_viewport("%s_land_%d.png" % [DevHooks.get_s("hop-shots", "screenshots/hop"), int(wait)])
+				DevHooks.save_viewport("%s_land%d_%d.png" % [DevHooks.get_s("hop-shots", "screenshots/hop"), i, int(wait)])  # [v14travel] per base: --orbit-hop=a,b,c takes every arrival in one load
 				if wait > 5.0:  # then the rocket's list, and its picture
 					sites.open_rocket()
 					await DevHooks.wait_wall_for(6.0)  # [v7look] wall clock: the list was still fading in at 1 s
 					await RenderingServer.frame_post_draw
-					DevHooks.save_viewport("%s_picker.png" % DevHooks.get_s("hop-shots", "screenshots/hop"))
-					print("[hubs] dev: shots done"))
+					DevHooks.save_viewport("%s_picker%d.png" % [DevHooks.get_s("hop-shots", "screenshots/hop"), i])
+					sites.picker.close()
+					print("[hubs] dev: shots done at site %d" % i))
 
 
 ## [v7look] Where the arrival title's top edge sits (a share of the screen height), and the widest

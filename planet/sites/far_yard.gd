@@ -24,6 +24,10 @@ const SPOTS: Dictionary = {
 	"bot_bay": [Vector3(8.0, 0, 7.6), -PI * 0.5, Vector2(3.2, 2.6), "bot_bay", 2.6],
 }
 const ORDER: Array[String] = ["bench", "locker", "bot_bay"]
+## Spots whose sign post stands on the front corner away from the rocket. The Locker's stood 0.5 m
+## from the line between the play camera and Lumi at the rocket's E spot (as after landing), its
+## panel over him (tools/walk_bases.gd sightlines).
+const SIGN_FAR_CORNER: Array[String] = ["locker"]
 const DEPOT_AT := Vector3(-8.0, 0, 2.0)
 const BIN_AT := Vector3(-8.0, 0, -1.3)
 const SIDE_YAW: float = PI * 0.5
@@ -203,7 +207,10 @@ func _make(i: int) -> void:
 		holder.transform = Transform3D(Basis(Vector3.UP, float(sp[1])), sp[0])
 		root.add_child(holder)
 		var size: Vector2 = sp[2]
-		BuildSpot.mark(holder, id, size, func() -> bool: return FarYard.is_built(i, id), Callable(), str(sp[3]))
+		var spot: BuildSpot = BuildSpot.mark(holder, id, size, func() -> bool: return FarYard.is_built(i, id), Callable(), str(sp[3]))
+		var post: Node3D = spot.get_node_or_null("Sign") as Node3D
+		if post and id in SIGN_FAR_CORNER:  # the other front corner, out of the camera's line at the rocket
+			post.position.x = -post.position.x
 		var e := Node3D.new()
 		e.name = "E"
 		e.position = Vector3(0, 0, size.y * 0.5 + 0.9)
