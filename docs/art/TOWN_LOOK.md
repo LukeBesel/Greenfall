@@ -38,6 +38,18 @@ noon light (A4).
   albedo); a cleaned lot in building shade at dusk is dark (ground band 24 before the last lift); the shore lot's sand is the
   water track's beach; brick scale; skyline; the lamp near the camera at 6,18; the Crane Court sign in the launch cone.
 
+## Stage 3 (9 Dec, art director's reviews 3 and 4; board `docs/art/town_stage3.jpg`)
+- **Working lamps light the ground.** Owner rule (planet/street_power.gd): lamps start dead and come on with progress, so the
+  start town stays dark at night. A lamp that is on now throws a warm pool: one additive quad a lamp, a hex's lamps in one
+  MultiMesh (`art/shaders/lamp_pool.gdshader`, fades out by day), and the 8 working lamps nearest the camera get a real
+  unshadowed light, eased as it moves (none on Low; `--lamp-omnis` to see them there). The perf track's budget, not measured
+  on a Mac. Not yet rendered: the moment a dead street comes on (the lamps in my "before" were already on: a cleaned block
+  lights its own lamps).
+- The billboard's board is gone: frame, rails and catwalk with a few planks; posts and colliders as they were.
+- Awnings are sun-bleached canvas. The bus stop's sign is a small enamel plate (was a blue-rimmed white disc of rust blots).
+- Open: ivy on pale sunlit walls at dusk; the lake hut's blot rust; brick scale; the pink facade's shutters; skyline; the lamp
+  at 6,18; the Crane Court sign; litter past 40 m (the junk track's).
+
 ## Tools
 - `tools/town/look_preview.tscn`: a 10 s rig for these materials without the globe:
   `xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 960x540 res://tools/town/look_preview.tscn -- --out=/abs/x.png [--what=litter,ivy,road] [--globe=1]`.

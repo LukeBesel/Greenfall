@@ -72,7 +72,120 @@ func add_bulbs(list: Array) -> void:
 		mmi.visibility_range_end_margin = StreetDressing.VIS_MARGIN  # [v8bld]
 		mmi.set_meta("street_power", true)
 		add_child(mmi)
-		add_groups([{"at": c / float(items.size()), "hex": h, "mats": [m], "lights": []}])
+		# [a2] A working lamp lights the ground: a warm pool under each head (lamp_pool.gdshader, one
+		# MultiMesh a hex), switched with the heads; the nearest few also get a real light (_process).
+		var pm := MultiMesh.new()
+		pm.transform_format = MultiMesh.TRANSFORM_3D
+		pm.mesh = _pool_mesh()
+		pm.instance_count = items.size()
+		var spots: Array[Vector3] = []
+		for i: int in items.size():
+			var o: Vector3 = (items[i][0] as Transform3D).origin
+			spots.append(o)
+			pm.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3(POOL_R, 1.0, POOL_R)), Vector3(o.x, POOL_Y, o.z)))
+		var pmat := ShaderMaterial.new()
+		pmat.shader = preload("res://art/shaders/lamp_pool.gdshader")
+		pmat.set_shader_parameter("power", 0.0)
+		var pmi := MultiMeshInstance3D.new()
+		pmi.name = "LampPools%d" % h
+		pmi.multimesh = pm
+		pmi.material_override = pmat
+		pmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		pmi.visibility_range_end = 120.0
+		pmi.visibility_range_end_margin = StreetDressing.VIS_MARGIN
+		add_child(pmi)
+		_pool_mats.append(pmat)
+		add_groups([{"at": c / float(items.size()), "hex": h, "mats": [m, pmat], "lights": [], "lamps": spots}])
+
+
+const POOL_R: float = 9.0   # metres across (the art-light track's night: a lamp reaches 8-10 m)
+const POOL_Y: float = 0.07  # over the pavement and the road
+const OMNIS: int = 8        # real lights for the nearest working lamps (the perf track's budget: 8-12; none on Low)
+const OMNI_ENERGY: float = 2.4
+var _pool_mats: Array[ShaderMaterial] = []
+var _omnis: Array[OmniLight3D] = []
+var _omni_t: float = 0.0
+var _sky: Variant = null
+var _sky_looked: bool = false
+static var _pool_quad: ArrayMesh
+
+
+static func _pool_mesh() -> ArrayMesh:
+	if _pool_quad == null:
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for q: Array in [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]]:
+			st.set_normal(Vector3.UP)
+			st.set_uv(Vector2(float(q[0]) + 0.5, float(q[1]) + 0.5))
+			st.add_vertex(Vector3(float(q[0]), 0.0, float(q[1])))
+		_pool_quad = st.commit()
+	return _pool_quad
+
+
+## How much the lamps show: 0 by day, 1 at night (the sky director's daylight; 1 where there is none).
+func _night() -> float:
+	if not _sky_looked:
+		_sky_looked = true
+		var found: Array[Node] = get_tree().root.find_children("*", "SkyDirector", true, false) if is_inside_tree() else []
+		_sky = found[0] if not found.is_empty() else null
+	if _sky is SkyDirector and is_instance_valid(_sky):
+		return 1.0 - smoothstep(0.15, 0.6, (_sky as SkyDirector).daylight)
+	return 1.0
+
+
+## The lamps' light: the pools follow day and night, and a few real lights sit at the working
+## lamps nearest the camera, moved as it moves and eased so the hand-over does not pop.
+func _process(delta: float) -> void:
+	if _pool_mats.is_empty():
+		return
+	var night: float = _night()
+	for m: ShaderMaterial in _pool_mats:
+		m.set_shader_parameter("night", night)
+	if Settings.quality <= 0 and not DevHooks.has("lamp-omnis"):
+		return
+	_omni_t -= delta
+	var cam: Camera3D = get_viewport().get_camera_3d() if is_inside_tree() else null
+	if _omni_t <= 0.0 and cam != null:
+		_omni_t = 0.4
+		var cp: Vector3 = to_local(cam.global_position)
+		var near: Array = []
+		for g: Dictionary in _groups:
+			if g["on"] and g.has("lamps"):
+				for o: Vector3 in g["lamps"]:
+					var d: float = o.distance_squared_to(cp)
+					if d < 60.0 * 60.0:
+						near.append([d, o])
+		near.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
+		while _omnis.size() < mini(OMNIS, near.size()):
+			var l := OmniLight3D.new()
+			l.light_color = Color("ffc98a")
+			l.omni_range = 9.0
+			l.omni_attenuation = 1.5
+			l.shadow_enabled = false
+			l.light_energy = 0.0
+			l.set_meta("want", 0.0)
+			add_child(l)
+			_omnis.append(l)
+		var taken: Dictionary = {}
+		# a light that already stands at one of the nearest lamps stays; the others move
+		for l: OmniLight3D in _omnis:
+			l.set_meta("want", 0.0)
+			for k: int in mini(OMNIS, near.size()):
+				if not taken.has(k) and l.position.distance_squared_to((near[k][1] as Vector3) - Vector3(0, 0.25, 0)) < 0.01:
+					taken[k] = true
+					l.set_meta("want", 1.0)
+					break
+		for k: int in mini(OMNIS, near.size()):
+			if taken.has(k):
+				continue
+			for l: OmniLight3D in _omnis:
+				if float(l.get_meta("want")) == 0.0 and l.light_energy < 0.02:
+					l.position = (near[k][1] as Vector3) - Vector3(0, 0.25, 0)
+					l.set_meta("want", 1.0)
+					break
+	for l: OmniLight3D in _omnis:
+		l.light_energy = move_toward(l.light_energy, OMNI_ENERGY * night * float(l.get_meta("want")), delta * OMNI_ENERGY * 2.0)
+		l.visible = l.light_energy > 0.01
 
 
 func setup(p_field: HexField, p_levels: HexLevels, p_hub_level: int) -> void:
