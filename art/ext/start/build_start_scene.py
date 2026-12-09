@@ -38,6 +38,8 @@ ap.add_argument("--threads", type=int, default=1)       # round 2: the CPU is sh
 ap.add_argument("--anim", default="")                   # "s10": the hand-off, frame by frame
 ap.add_argument("--frames", default="")                 # "a-b" (inclusive) of the animation
 ap.add_argument("--frames-dir", default="/tmp/gf2/start/s10")
+ap.add_argument("--hold-frames", default="")            # "a-b": after the glide, Lumi's part of the play frame for these frames
+ap.add_argument("--hold-dir", default="/tmp/gf2/start/s10_hold")
 ap.add_argument("--guide", type=float, default=0.0)     # the amber guide column at the bench in a still (0..1)
 ap.add_argument("--fast", action="store_true")
 ap.add_argument("--bare", action="store_true")
@@ -1520,7 +1522,10 @@ S10_GLIDE = (0.20, 2.40)          # seconds: the camera's move
 S10_BARS = (2.30, 3.40)           # seconds: the 2.39:1 letterbox opens (s10_post.py draws it)
 S10_TURN = (0.10, 1.50)           # seconds: Lumi's turn to the bench
 S10_TURN_FROM = math.radians(-64)  # she starts turned this far to her right: toward the camera, so the shot opens on her face
-S10_START = dict(angle=math.radians(98), dist=3.3, height=0.82, look_h=0.66, fov=46.4)   # where S9 leaves the camera
+S10_LOOK = (2.75, 3.30)           # seconds: her head turns to the guide
+S10_LOOK_SIGN = -1.0              # head yaw toward the bench (her right)
+S10_HOLD_BORDER = (0.44, 0.30, 0.60, 0.58)   # the part of the play frame Lumi, her light and her near shadow touch
+S10_START = dict(angle=math.radians(98), dist=3.3, height=0.82, look_h=0.86, fov=46.4)   # where S9 leaves the camera
 
 
 def ease_cubic(u):
@@ -1551,8 +1556,10 @@ def s10_state(f):
     # the head leads the body into the turn and settles after it
     u = (t - S10_TURN[0]) / (S10_TURN[1] - S10_TURN[0] + 0.45)
     head = -math.radians(13) * math.sin(math.pi * min(1.0, max(0.0, u)) ** 0.8) if 0 < u < 1 else 0.0
-    env = 1.0 - ease_cubic((t - 1.5) / 0.9)
-    bob = 0.014 * math.sin(math.tau * 0.6 * t) * env
+    # in the hold she notices the guide: the head turns to the bench (ahead right) and stays there
+    head += S10_LOOK_SIGN * math.radians(14) * ease_cubic((t - S10_LOOK[0]) / (S10_LOOK[1] - S10_LOOK[0]))
+    # the game's own hover bob (player/patch_model.gd: sin(t * 2.4) * 0.022 at rest); it never stops
+    bob = 0.022 * math.sin(2.4 * t)
     return dict(t=t, e=e, cam=k, yaw=yaw, head=head, bob=bob)
 
 
@@ -1572,14 +1579,52 @@ def s10_apply(cam, st):
     cam.data.sensor_height = 24
     cam.data.lens = 12.0 / math.tan(math.radians(k["fov"]) / 2)
     cam.data.dof.focus_distance = (look - pos).length
+    s10_apply_lumi(st)
+
+
+def s10_apply_lumi(st):
     root = LUMI["root"]
     root.rotation_euler = (0, 0, st["yaw"] + LUMI_FRONT)
     root.location.z = PAD_Z + LUMI_HOVER + st["bob"]
     LUMI["rig"]["head"].rotation_euler = (0, 0, st["head"])
 
 
+def anim_s10_hold(cam, keep):
+    """The hold on the play camera (the frames after the glide): only Lumi moves (bob, head), so only the part
+    of the frame she touches is rendered, at the plate's own size and samples, plus one frame 'ref' with her as she
+    stands in the plate. s10_post.py adds (frame - ref) to the plate."""
+    import time
+    a, b = (int(v) for v in A.hold_frames.split("-"))
+    os.makedirs(A.hold_dir, exist_ok=True)
+    cam.location, cam.rotation_euler = keep["loc"], keep["rot"]
+    cam.data.sensor_fit, cam.data.sensor_height, cam.data.lens = keep["fit"], keep["sh"], keep["lens"]
+    cam.data.dof.focus_distance = keep["focus"]
+    S.render.resolution_x, S.render.resolution_y = 1920, 1080
+    S.cycles.samples = 20
+    S.render.use_border = True
+    S.render.use_crop_to_border = True
+    x0, y0, x1, y1 = S10_HOLD_BORDER
+    S.render.border_min_x, S.render.border_min_y, S.render.border_max_x, S.render.border_max_y = x0, y0, x1, y1
+    for f in ["ref"] + list(range(a, b + 1)):
+        out = os.path.join(A.hold_dir, "h_ref.png" if f == "ref" else "h_%04d.png" % f)
+        if os.path.exists(out):
+            continue
+        t1 = time.time()
+        if f == "ref":
+            LUMI["root"].rotation_euler, LUMI["root"].location.z = keep["lrot"], keep["lz"]
+            LUMI["rig"]["head"].rotation_euler = keep["hrot"]
+        else:
+            s10_apply_lumi(s10_state(f))
+        S.render.filepath = out
+        bpy.ops.render.render(write_still=True)
+        print("s10 hold %s  %.1f s" % (f, time.time() - t1), flush=True)
+
+
 def anim_s10(cam, build_s):
     import time
+    keep = dict(loc=cam.location.copy(), rot=cam.rotation_euler.copy(), fit=cam.data.sensor_fit, sh=cam.data.sensor_height,
+                lens=cam.data.lens, focus=cam.data.dof.focus_distance, lrot=LUMI["root"].rotation_euler.copy(),
+                lz=LUMI["root"].location.z, hrot=LUMI["rig"]["head"].rotation_euler.copy())
     if "," in A.frames:
         todo = [int(v) for v in A.frames.split(",")]
     else:
@@ -1606,6 +1651,8 @@ def anim_s10(cam, build_s):
         S.render.filepath = out
         bpy.ops.render.render(write_still=True)
         print("s10 frame %d  %.1f s  (build %.0f s)" % (f, time.time() - t1, build_s), flush=True)
+    if A.hold_frames:
+        anim_s10_hold(cam, keep)
 
 
 # ----------------------------------------------------------------------------------------------

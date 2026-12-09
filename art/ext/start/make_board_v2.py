@@ -10,7 +10,7 @@ V2 = os.path.join(HERE, "renders", "v2")
 INTER = "/usr/share/fonts/opentype/inter/"
 ROWS = [("play_day.jpg", "DAY", "warm key 34 degrees up behind the camera, cool sky fill, puddles mirror the blue"),
         ("play_dusk.jpg", "DUSK", "the hand-off hour: low sun down one street, long warm shaft, cool shade"),
-        ("play_night.jpg", "NIGHT", "blue moon key, three warm lamps, wet ground carries their light")]
+        ("play_night.jpg", "NIGHT", "blue moon key, three warm lamps (their pools on the ground are still faint)")]
 
 
 def font(name, size):

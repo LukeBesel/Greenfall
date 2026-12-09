@@ -4,6 +4,8 @@
     python3 shots.py s8 --frames 1,96,192 --res 480x270      # stills to /tmp/gf2/ground/s8/test_*.png
     python3 shots.py s8 --anim                                # all frames, 960x540, to /tmp/gf2/ground/s8/f_####.png
     python3 shots.py s8 --anim --from 60 --to 90              # a range (frames already on disk are skipped)
+    python3 shots.py s5c --anim                               # S5 as in the film: the second look (v2), 16 samples
+                                                              # ("s5" is the first, pinker look; "s5b" v2 at 6 samples)
 
 Everything moves on Blender keyframes with bezier handles; frames are rendered one by one, 24 fps.
 """
@@ -700,11 +702,13 @@ def s5(res, samples, v2=False):
         else:                                           # let go: it lags behind, tips and folds
             t = (f - BURN) / FPS
             p96, _, _ = pod_state(BURN)
-            c = p96 + Vector((0, 0, 2.26)) + Vector((0.9 * t, 0.5 * t, -7.5 * t * math.exp(-t * 1.4) - 1.2 * t * t * 0.5))
+            # the wind takes it west along the quay (away from the camera) while it spills its air,
+            # tips over and sinks: a canopy going slack, not a ball hanging in the sky
+            c = p96 + Vector((0, 0, 2.26)) + Vector((-3.4 * t * t / (t + 0.5), 1.1 * t, -7.5 * t * math.exp(-t * 1.4) - 1.5 * t * t))
             chute.location = c
-            e = ease(t / 1.6)
-            chute.rotation_euler = (0.5 * e, 0.35 * e, 0.3 + 0.4 * e)
-            chute.scale = (lerp(1.0, 0.6, e), lerp(1.0, 0.5, e), lerp(1.0, 1.25, e))
+            e = ease(t / 1.5)
+            chute.rotation_euler = (0.25 * e, -1.15 * e, 0.3 + 0.5 * e)
+            chute.scale = (lerp(1.0, 0.92, e), lerp(1.0, 0.62, e), lerp(1.0, 0.42, e))
         for pth in ("location", "rotation_euler", "scale"):
             chute.keyframe_insert(pth, frame=f)
     # retro burn from BURN: three flames, a warm glow on the hull and the ground below
@@ -764,8 +768,8 @@ def s5b(res, samples):
 
 
 # =============================================================================== runner
-SHOTS = {"s8": s8, "s9": s9, "s6": s6, "s5": s5, "s5b": s5b}
-DEFAULTS = {"s8": ("960x540", 8), "s9": ("960x540", 5), "s6": ("960x540", 6), "s5": ("960x540", 5), "s5b": ("960x540", 6)}
+SHOTS = {"s8": s8, "s9": s9, "s6": s6, "s5": s5, "s5b": s5b, "s5c": s5b}      # s5c: the film's S5 (the v2 look at 16 samples)
+DEFAULTS = {"s8": ("960x540", 8), "s9": ("960x540", 5), "s6": ("960x540", 6), "s5": ("960x540", 5), "s5b": ("960x540", 6), "s5c": ("960x540", 16)}
 
 
 def main():

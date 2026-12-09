@@ -14,8 +14,8 @@ Blender stills (Cycles, CPU), not game frames. No game code is changed.
 | `play_dusk_guide.jpg` | The same frame with the one amber guide lit at the bench. | Good. Thin soft column, no ring. Used as the last frame of S10. |
 | `play_day.jpg` | The same camera at mid-morning. 1920x1080. | The light is right (warm key, blue fill, readable shadows). The street asphalt is too dark and the cloud is streaky. |
 | `play_night.jpg` | The same camera at night. 1920x1080. | No more snow. Blue town, warm pod, one lit window, lamps. The slab is muddy and the lamp pools are faint. |
-| `wide_dusk.jpg` | The whole yard from above at dusk. 1600x900. | See "Weak points". |
-| `board_hours_v2.jpg` | Day, dusk and night side by side, captioned. | |
+| `wide_dusk.jpg` | The whole yard from above at dusk. 1600x900. | Fair. It shows the layout (pad, bench, pod, heaps with bare ground between) and the warm shaft down the street. The pod's smoke is a hard dark stripe up the building behind it, the far towers are flat orange cards, and the sky at the top right is burnt out: 2.0% of the frame is clipped, over the 0.5% rule (mean 82.9, crushed 0.00%). 16 samples. |
+| `board_hours_v2.jpg` | Day, dusk and night side by side (1280x720 each), captioned in Inter. `make_board_v2.py`. | Done. It shows the three hours fairly, faults included: day's dark asphalt, night's faint lamp pools. |
 
 Measured with `tools/frame_stats.py` (art direction: crushed and clipped under 0.5%):
 

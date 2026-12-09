@@ -69,5 +69,5 @@ for f in frames:
 if "--mp4" in sys.argv:
 	out = os.path.join(arg("--mp4", "", str), "s03_keel.mp4")
 	subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "24", "-i", os.path.join(OD, "f%04d.png"), "-frames:v", str(S.NF), "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-threads", "1", "-movflags", "+faststart", out])
-	Image.open(os.path.join(OD, "f%04d.png" % arg("--poster-frame", 66, int))).save(out.replace(".mp4", ".jpg"), quality=92)
+	Image.open(os.path.join(OD, "f%04d.png" % arg("--poster-frame", 92, int))).save(out.replace(".mp4", ".jpg"), quality=92)
 	print("wrote", out)

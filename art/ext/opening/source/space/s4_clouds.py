@@ -230,7 +230,8 @@ def bilinear(a, u, v):
 	i = y0 * w + x0
 	return (f[i] * (1 - fx) + f[i + 1] * fx) * (1 - fy) + (f[i + w] * (1 - fx) + f[i + w + 1] * fx) * fy
 
-HAZE = np.array([0.60, 0.50, 0.40], F32)                # warm haze, brightest toward the horizon
+HAZE = np.array([float(x) for x in arg('--haze', '0.50,0.51,0.54', str).split(',')], F32)      # the air between the camera and the coast
+HAZE_L = arg('--hazel', 85000.0)                        # m: its e-folding distance over the ground
 YAW = math.radians(arg("--mapyaw", 205.0))
 def ground(mips, o, d, bay, exposure=1.0):
 	"""o (3,), d (N,3) in the air frame -> linear RGB (N,3) with distance haze, and the distance."""
@@ -256,7 +257,7 @@ def ground(mips, o, d, bay, exposure=1.0):
 	rgb = col[:, :3] * exposure + sheen
 	edge = sst(0.5, 0.34, np.maximum(np.abs(mx - 0.5), np.abs(my - 0.5)))[:, None].astype(F32)
 	rgb = rgb * edge + np.array([0.20, 0.17, 0.145], F32) * (1 - edge)          # past the painted map: plain far land
-	hz = (1 - np.exp(-s / 60000.0))[:, None].astype(F32)
+	hz = (1 - np.exp(-s / HAZE_L))[:, None].astype(F32)
 	return rgb * (1 - hz) + HAZE * hz, s
 
 # ------------------------------------------------------------------ camera rays

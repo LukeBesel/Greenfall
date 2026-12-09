@@ -5,10 +5,10 @@ the cradle. Her visor is dark. At 1.2 s the two cyan eyes fade on over 0.6 s, th
 film; her ear rings and chest seam follow a moment later. At 2.8 s she blinks once, softly. A thin
 warm line of daylight comes through the hatch seam, a little cool light through the window row.
 Dark, but nothing crushed: the cabin's shapes read. Camera: 65 mm, straight on at eye height, locked.
-The storyboard's 5 cm push-in (2% of the distance) is done on the finished frames by encode.py
-(--push 0.02): the render budget ran out, and with a locked camera only the 47 frames in which
-something changes have to be rendered; the held frames are copies of an identical render (the
-sampling seed is fixed, so a re-render would give the same pixels). The camera sees the cabin
+The storyboard's 5 cm push-in is a real camera move (eased), so all 120 frames are rendered
+(12 samples, about 18 s a frame). The black rubber of Lumi's bezel and joints renders at 0 in this
+light whatever the fill; encode.py --lift 0.013 raises the toe a little so nothing sits at 0.
+The camera sees the cabin
 through the door side of the shell, which is hidden from it.
 
     python3 s07_eyes.py --frames 1,40,70,120 --res 480x270
@@ -72,7 +72,7 @@ def build(res, samples):
     c.glossy_bounces = 2
     w = bpy.data.worlds.new("dark")
     w.use_nodes = True
-    w.node_tree.nodes["Background"].inputs[0].default_value = (0.016, 0.0135, 0.012, 1)     # never pure black past the shell
+    w.node_tree.nodes["Background"].inputs[0].default_value = (0.020, 0.018, 0.018, 1)     # never pure black past the shell
     sc.world = w
     pod = POD.build_pod(hatch_open=0.0, legs=1.0)
     bpy.data.objects[pod["cabin_light"]].data.energy = 0.0
@@ -135,7 +135,7 @@ def build(res, samples):
     nt.links.new(lvl.outputs[2], add.inputs[6])
     add.inputs[7].default_value = (0.006, 0.008, 0.011, 1.0)
     nt.links.new(add.outputs[2], ec)
-    for f, v in ((1, 0.0), (EYES_ON, 0.0), (EYES_FULL, 1.0), (BLINK - 1, 1.0), (BLINK + 3, 0.55), (BLINK + 9, 1.0), (N, 1.0)):
+    for f, v in ((1, 0.0), (EYES_ON, 0.0), (EYES_FULL, 1.0), (BLINK - 1, 1.0), (BLINK + 4, 0.55), (BLINK + 11, 1.0), (N, 1.0)):
         key_socket(val.outputs[0], f, v)
     # the blink: the eye picture is pressed flat about its middle, then lets go
     div = next(n for n in nt.nodes if n.type == 'MATH' and n.operation == 'DIVIDE' and abs(n.inputs[1].default_value - 2 * BL.EYE_HALF_H) < 1e-5)
@@ -144,8 +144,13 @@ def build(res, samples):
     mul.operation = 'MULTIPLY'
     nt.links.new(src, mul.inputs[0])
     nt.links.new(mul.outputs[0], div.inputs[0])
-    for f, v in ((1, 1.0), (BLINK - 1, 1.0), (BLINK + 3, 14.0), (BLINK + 4, 14.0), (BLINK + 10, 1.0), (N, 1.0)):
-        key_socket(mul.inputs[1], f, v)
+    # keyed by the eye's height (1 / factor), a key a frame: easing the factor itself shut the
+    # eyes in two frames and popped them open in one, a snap, not a soft blink
+    heights = (1.0, 0.86, 0.60, 0.30, 0.10, 0.07, 0.09, 0.20, 0.42, 0.66, 0.85, 0.96, 1.0)     # frames BLINK-1 .. BLINK+11
+    key_socket(mul.inputs[1], 1, 1.0)
+    for k, hgt in enumerate(heights):
+        key_socket(mul.inputs[1], BLINK - 1 + k, 1.0 / hgt)
+    key_socket(mul.inputs[1], N, 1.0)
     bezier_tree(nt)
     for name, delay in (("glow", 5), ("glow_soft", 5), ("thruster", 9), ("thruster_core", 9), ("lamp_accent", 12), ("latch", 12), ("paddle_edge", 14)):
         m = bpy.data.materials.get(name)
@@ -163,7 +168,7 @@ def build(res, samples):
     eg = bpy.data.objects.new("EyeGlow", d)
     sc.collection.objects.link(eg)
     eg.location = (0.0, -0.30, eye_z - 0.05)
-    for f, v in ((1, 0.0), (EYES_ON, 0.0), (EYES_FULL, 0.42), (BLINK - 1, 0.42), (BLINK + 3, 0.2), (BLINK + 9, 0.42), (N, 0.42)):
+    for f, v in ((1, 0.0), (EYES_ON, 0.0), (EYES_FULL, 0.42), (BLINK - 1, 0.42), (BLINK + 4, 0.2), (BLINK + 11, 0.42), (N, 0.42)):
         d.energy = v
         d.keyframe_insert("energy", frame=f)
     # a small lift of the head as she wakes
@@ -174,7 +179,7 @@ def build(res, samples):
     gset.bezier(h)
     # camera
     cam = gset.camera("Cam", 65.0, clip=(0.1, 50.0))
-    for f, y in ((1, -2.75), (N, -2.75)):
+    for f, y in ((1, -2.75), (N, -2.70)):          # the storyboard's 5 cm push-in, eased
         cam.location = (0.0, y, eye_z - 0.04)
         gset.aim(cam, (0.0, 0.2, eye_z - 0.09))
         cam.keyframe_insert("location", frame=f)
@@ -186,16 +191,12 @@ def build(res, samples):
 
 def held(f):
     """The frame whose render frame f shares: nothing moves in 1-29, 65-66 and 77-120."""
-    if f <= EYES_ON:
-        return 1
-    if f in (BLINK - 2, BLINK - 1) or f >= BLINK + 10:
-        return BLINK - 2
-    return f
+    return f        # the camera moves now: every frame is its own render
 
 
 def main():
     res = tuple(int(x) for x in arg("--res", "960x540").split("x"))
-    samples = int(arg("--samples", "5"))
+    samples = int(arg("--samples", "12"))
     out = os.path.join(gset.SCRATCH, "s7")
     os.makedirs(out, exist_ok=True)
     sc = build(res, samples)
