@@ -5,6 +5,10 @@
 #   2. The globe as Ochre (--orbit-planet=ochre): Ochre's score and Ochre's bed with its loops.
 #   3. The ending (--homecoming): the homecoming mood for the whole film, the finale and the
 #      credits, then the planet's own music again (it used to stay on the ending's tune).
+# Each run ends on what it has seen (--music-watch-quit: the first [music] line, or the ending's
+# mood come and gone), not on a clock: with four checks side by side the globe took longer to
+# build than the old fixed 60 s and the run quit before the first line. --quit-after is only the
+# guard against a hang.
 #   tools/check_planet_music.sh      about 4 minutes headless
 # Logs: screenshots/check_planet_music_*.log. Exit 1 on a failure, a script error or a crash.
 # Nobody can listen here: this checks what the game asks the score to play, not how it sounds.
@@ -44,16 +48,16 @@ never() {  # what it shows, pattern
 	fi
 }
 
-play verdance --quit-after=60
+play verdance --music-watch-quit=first --quit-after=1500
 want "Verdance plays Verdance's score" "^\[music\].*planet=verdance theme=verdance mood=(base|explore|night)"
 never "Verdance has no planet bed of its own" "^\[music\].*planet=verdance.* loops=[a-z]"
 
-play ochre --orbit-planet=ochre --quit-after=60
+play ochre --orbit-planet=ochre --music-watch-quit=first --quit-after=1500
 want "the globe as Ochre plays Ochre's score" "^\[music\].*planet=ochre theme=ochre"
 want "and Ochre's bed: warm wind and heat buzz" "^\[music\].*bed=ochre loops=.*heat_buzz.*wind_warm"
 never "nothing of Verdance's score on Ochre" "^\[music\].*planet=ochre theme=verdance"
 
-play ending --homecoming=3 --time-scale=4 --quit-after=420
+play ending --homecoming=3 --time-scale=4 --music-watch-quit=ending --quit-after=1700
 want "the ending plays the homecoming mood" "^\[music\].*mood=homecoming"
 want "the credits end" "^\[finale\] credits done"
 if awk '/^\[finale\] credits done/{done=1} done && /^\[music\]/{last=$0} END{exit !(done && last ~ /mood=(base|explore|night)/)}' "$log"; then

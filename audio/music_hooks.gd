@@ -155,6 +155,7 @@ func _process(delta: float) -> void:
 	_update_intensity()
 	if _watch:
 		_watch_line()
+		_watch_quit(cur)
 
 
 ## Metres from `p` to the nearest base's bin: the home yard's, or a far base's (each has its own
@@ -179,6 +180,25 @@ func _story_on() -> bool:
 		if (c is Homecoming or c is BloomFinale) and not c.is_queued_for_deletion():
 			return true
 	return false
+
+
+## Dev: --music-watch-quit=first|ending ends the run on what was seen, not on a clock (a loaded
+## machine builds the globe slower than any fixed --quit-after: tools/check_planet_music.sh once
+## quit before the first [music] line was printed). first: a few seconds after the first [music]
+## line. ending: a few seconds after the ending's mood has come and gone again.
+var _quit_armed: bool = false
+var _saw_ending: bool = false
+func _watch_quit(mood_before: String) -> void:
+	if _quit_armed or not DevHooks.has("music-watch-quit"):
+		return
+	var want: String = DevHooks.get_s("music-watch-quit", "first")
+	if mood_before == "homecoming":
+		_saw_ending = true
+	var done: bool = _watch_last != "" if want != "ending" else (_saw_ending and Audio.get_music_mood() != "homecoming")
+	if done:
+		_quit_armed = true
+		print("[music-watch] seen (%s), quitting" % want)
+		get_tree().create_timer(3.0, true, false, true).timeout.connect(func() -> void: get_tree().quit())
 
 
 ## Dev: --music-watch prints a [music] line whenever the planet, its score, the mood, the
