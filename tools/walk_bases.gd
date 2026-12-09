@@ -409,6 +409,12 @@ static func _reload(so: SliceOrbit, site: int, what: String) -> SliceOrbit:
 	if so2 == null:
 		return null
 	print("%s   all: quit and Continue %s took %.0f s" % [TAG, what, (Time.get_ticks_msec() - t) / 1000.0])
+	# The purse the save was made with, read under the pause menu at the click on Quit: between the
+	# lines above and that click the game ran on (a Bloom Core film can hold the pause key for 20 s,
+	# and the robots earn meanwhile: Stack Works, Parts 402 -> 412).
+	if WalkTravel.purse_at_quit.size() == 2:
+		cubes = float(WalkTravel.purse_at_quit[0])
+		parts = float(WalkTravel.purse_at_quit[1])
 	var os_: OrbitSites = so2.sites
 	var p: Patch = so2.w.get("patch") as Patch
 	WalkTravel._check(os_.sm.nearest == site and os_.rocket_site() == site and os_.rocket_spot.visible,

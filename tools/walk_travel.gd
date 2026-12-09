@@ -40,6 +40,7 @@ const S2: Dictionary = {"cubes": 1531.0, "parts": 191.0, "upgrades": {"baler": 1
 const S6: Dictionary = {"cubes": 413910.0, "parts": 101.0, "upgrades": {"auto_compactor": 1, "baler": 1, "compartment_size": 12, "lift_strength": 2, "multi_lock": 4, "scoop_speed": 11, "scoop_width": 10, "laser_reach": 7, "magnet_arm": 3, "tread_speed": 12, "hover_jets": 1, "detector_range": 6}}
 
 static var _toasts: Array[String] = []
+static var purse_at_quit: Array = []  # [cubes, parts] at the last click on Quit (the walks compare a load with it)
 static var _wren: Array[String] = []  # every line WREN started since the walk began (the ending checks one said before it looks)
 static var _fails: Array[String] = []
 const TAG: String = "[walk-travel]"
@@ -701,6 +702,7 @@ static func _reload(so: SliceOrbit, tag: String, in_air: bool = false) -> SliceO
 	_check(pm != null and pm.is_open and quit != null, "%s: the pause key opens the pause menu with Quit" % tag)
 	if quit == null:
 		return null
+	purse_at_quit = [GameState.get_currency("cubes").to_float(), GameState.get_currency("parts").to_float()]  # what the save must hold (the game is paused under the menu)
 	await _click(tree, quit)
 	var menu: Node = null
 	for k: int in 240:
@@ -1074,16 +1076,21 @@ static func _ending(so: SliceOrbit) -> void:
 	await _shot(tree, "4_ending")
 	Engine.time_scale = 1.0 if Engine.get_write_movie_path() != "" else 4.0  # a recording plays the film at its own pace
 	var roll: CreditsRoll = null
-	for k: int in 400:
+	var shown: Dictionary = {}  # every line the subtitle bar showed while the film ran (it speaks there, not through WREN's queue)
+	for k: int in 2400:
 		if VerdanceEnding.seen():
 			break
-		await tree.create_timer(0.5).timeout
+		if Subtitles.current and is_instance_valid(Subtitles.current) and Subtitles.current.current_text() != "":
+			shown[Subtitles.current.current_text()] = true
+		await tree.create_timer(0.1, true, false, true).timeout
 	Engine.time_scale = 1.0
 	_check(VerdanceEnding.seen(), "the ending film plays through")
 	var fin: int = 0
 	for l: Array in VerdanceEnding.LINES:
-		if str(l[1]).format({"name": str(GameState.flags.get("patch_name", "Lumi"))}) in said or _said(str(l[1])):
-			fin += 1
+		for t: String in shown:
+			if TranslationServer.translate(str(l[1])) in t or t in TranslationServer.translate(str(l[1])):
+				fin += 1
+				break
 	_check(fin == VerdanceEnding.LINES.size(), "its %d lines were said (%d heard)" % [VerdanceEnding.LINES.size(), fin])
 	_check(w.get_node_or_null("CradleParked") != null, "the Cradle is parked over the base")
 	# The credits roll once; a key skips them.
@@ -1428,6 +1435,7 @@ static func _clean_real(so: SliceOrbit, site: int, need: int, max_s: float) -> i
 	var hex_t: Dictionary = {}  # hex -> [tries, best removed]
 	var n0: float = float(GameState.stats.get("junk_scooped", 0))
 	var bales: int = 0
+	var repress: int = 0
 	var started: int = Time.get_ticks_msec()
 	Engine.time_scale = 3.0
 	_send("scoop", true)
@@ -1449,6 +1457,20 @@ static func _clean_real(so: SliceOrbit, site: int, need: int, max_s: float) -> i
 		if p.input is PlayerInput and not (p.input as PlayerInput).enabled:
 			await _frames(tree, 6)  # [v13goals] a story moment holds Lumi (the Bloom Core's 25% memory): no tries counted
 			continue
+		# The scoop key is down and Lumi does not scoop: the key went down while a film or a screen
+		# had the keys (SphereInput blocks such a press until it is let go, so the click that closes a
+		# screen scoops nothing). Here the 25% Bloom Core film began in the very tick the walk pressed
+		# the key. A player sees him idle, lets go and presses again; so does the walk.
+		var pin: PlayerInput = p.input as PlayerInput
+		if pin != null and pin.enabled and Input.is_action_pressed("scoop") and not pin.scoop_held():
+			repress += 1
+			print("%s   the held scoop key does not scoop (pressed while a film had the keys): let go and pressed again (%d)" % [TAG, repress])
+			_send("scoop", false)
+			await _frames(tree, 6)
+			_send("scoop", true)
+			await _frames(tree, 6)
+			_check(pin.scoop_held() or not pin.enabled, "letting go and pressing again gives the scoop back")
+			continue
 		var h: int = ob.target_hex
 		if h < 0:
 			await _frames(tree, 6)
@@ -1467,6 +1489,13 @@ static func _clean_real(so: SliceOrbit, site: int, need: int, max_s: float) -> i
 					alive += 1
 					big += 1 if Pace.piece_size(f, q) > Pace.lift_class() else 0
 			_check(false, "hex %d stopped at %.0f%% (%d pieces left, %d over the lift)" % [h, rf * 100.0, alive, big])
+			var pi: PlayerInput = p.input as PlayerInput
+			var cc: Variant = w.get("core_charge")
+			var md: Node = p.get("model") as Node
+			print("%s   stopped: input %s, scoop held %s (key down %s, hold-to-scoop %s), chest %.2f + %.2f flying of %.2f, pressing %.2f, carrying %d, tool %s, time scale %.1f, Lumi mode %d shown %s, modal %s, paused %s, beat busy %s, model under %s" % [TAG,
+				pi.enabled if pi else false, pi.scoop_held() if pi else false, Input.is_action_pressed("scoop"), Settings.hold_to_scoop, p.compartment.fill, p.compartment.pending, p.capacity(),
+				float(p.get("_cubing")), p.carried.size(), str(p.get("tool")), Engine.time_scale, p.process_mode, p.visible, so.any_modal_open(), tree.paused,
+				str(cc.get("_busy")) if cc is CoreCharge else "-", str(md.get_parent().name) if md and md.get_parent() else "-"])
 		var pid: int = -1
 		var best: float = INF
 		for q: int in f.hex_pieces[h]:
