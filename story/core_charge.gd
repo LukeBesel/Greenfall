@@ -278,7 +278,7 @@ func _beat_memory() -> void:
 		model.set_happy(1.0)
 	Audio.play("chime", 1.2, -8.0)
 	c.caption(tr("Bloom Core  25%"))
-	c.wren(tr("There. The relay just locked on. Lumi, I can hear you properly now. Clear as the old days."), 1)
+	c.wren(tr("There. The signal holds now. I can hear you clearly, Lumi."), 1)
 	if await c.hold(4.6):
 		await c.end()
 		return

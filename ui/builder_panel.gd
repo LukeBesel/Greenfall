@@ -11,8 +11,8 @@ const PREVIEW_SIZE := Vector2i(360, 190)
 const BAD := Color(1.0, 0.55, 0.45)
 # l10n:begin
 const ROLE_STATS: Dictionary = {
-	"clean": [["speed", "Speed", " m/s"], ["scoop_rate", "Scoop rate", "/s"], ["capacity", "Hopper", ""], ["efficiency", "Cube quality", "x"], ["scan", "Scan", "%"]],
-	"skim": [["speed", "Speed", " m/s"], ["scoop_rate", "Net rate", "/s"], ["capacity", "Hopper", ""], ["efficiency", "Cube quality", "x"], ["scan", "Scan", "%"]],
+	"clean": [["speed", "Speed", " m/s"], ["scoop_rate", "Scoop rate", "/s"], ["capacity", "Load", ""], ["efficiency", "Bale quality", "x"], ["scan", "Scan", "%"]],
+	"skim": [["speed", "Speed", " m/s"], ["scoop_rate", "Net rate", "/s"], ["capacity", "Load", ""], ["efficiency", "Bale quality", "x"], ["scan", "Scan", "%"]],
 	"haul": [["speed", "Speed", " m/s"], ["carry", "Forks", " bales"], ["scan", "Scan", "%"]],
 	"plant": [["speed", "Speed", " m/s"], ["work_rate", "Planting", "/s"], ["scan", "Scan", "%"]],
 	"water": [["speed", "Speed", " m/s"], ["work_rate", "Spray rate", "/s"], ["tank", "Tank", ""], ["spray_radius", "Spray reach", " m"], ["refill_rate", "Refill", "/s"], ["scan", "Scan", "%"]],

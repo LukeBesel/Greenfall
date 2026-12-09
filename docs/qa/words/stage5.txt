@@ -1,0 +1,17 @@
+# Track G10 (words), stage 5: second names that came in with the other tracks (wt/batch5), outside goal data.
+There. The relay just locked on. Lumi, I can hear you properly now. Clear as the old days. ==> There. The signal holds now. I can hear you clearly, Lumi.
+The relay's strong enough now to hear the Cradle's old work orders. They're on the Requests board at the workbench. ==> The signal tower can hear the Cradle's old work orders now. They are on the Requests board at the workbench.
+...relay locking... Lumi? Lumi, I can hear you. Properly. ==> The signal holds. Lumi, I can hear you clearly now.
+Quarter charge. The relay finally stopped crackling. Hello, properly this time. ==> A quarter full. The signal has stopped crackling.
+Hopper ==> Load
+Cube quality ==> Bale quality
+Find one of their CDs in the rubble on %s. ==> Find one of their CDs under the trash on %s.
+New CDs turn up in the rubble as you clean. ==> You find new CDs under the trash as you clean.
+New CDs turn up in the rubble as you clean. Each planet hides its own. ==> You find new CDs under the trash as you clean. Each planet hides its own.
+LM-1  OPTICAL   %s\nIRIS  f/%.1f      HOPPER  %d%%\n%s ==> LM-1  OPTICAL   %s\nIRIS  f/%.1f      CHEST  %d%%\n%s
+Bring every cube to the bench by the pod. ==> Carry your bale to the scale by the bin.
+A helper that cleans or carries bales. Not the fastest at anything, but always where it is needed. ==> A robot that cleans or carries bales. Not the fastest at either, but always where it is needed.
+General helper. It cleans or carries bales, wherever its crew is short. Slower than a specialist. ==> A robot for any job. It cleans or carries bales, wherever its crew is short. Slower than a Scoopie or a Haul Bug.
+One of your helpers is stuck. Hic. ==> One of your robots is stuck.
+Garden Station ==> Garden Yard
+A hopper pad and a powered belt into the scale. Drop bales on the pad; haulers use it when it is closer. ==> A pad and a powered belt into the scale. Drop bales on the pad. Haul Bugs use it when it is closer.

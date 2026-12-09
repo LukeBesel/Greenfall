@@ -2,7 +2,7 @@
   "_doc": "Bale automation and recycling stations at the base (automation/stations.gd). Costs: cubes + parts, paid once. [money] The recycler pays Parts: parts_per_bale x (0.5 + fill) plus the bale volume x material_mult x the junk type's per_unit (hub.json). Upgrades live in upgrades.json (tab hub): belt_speed, baler_speed, recycler_yield (bases in patch.json).",
   "conveyor": {
     "name": "Conveyor Feeder",
-    "desc": "A hopper pad and a powered belt into the scale. Drop bales on the pad; haulers use it when it is closer.",
+    "desc": "A pad and a powered belt into the scale. Drop bales on the pad. Haul Bugs use it when it is closer.",
     "cost": {"cubes": 250, "parts": 12},
     "belt_speed": 1.1,
     "gap": 0.75
