@@ -134,6 +134,9 @@ void sky() {
 	zen = mix(vec3(dot(zen, vec3(0.3, 0.5, 0.2))), zen, 0.8);  // deep, not electric (the grade adds saturation on top)
 	zen = mix(zen, zenith_day, haze * 0.4);
 	zen = mix(zen, vec3(dot(zen, vec3(0.3, 0.5, 0.2))) + vec3(0.0, 0.02, 0.08), haze * 0.3);  // [light] dusty air: a greyer blue overhead
+	// [light] The art direction's ruling: the noon zenith rendered at 31,114,204 (saturation 0.85); it
+	// wants about #5880ba. The grade adds saturation on top, so the dome goes in much greyer than that.
+	zen = mix(zen, vec3(0.3, 0.4, 0.62), 0.45);
 	// [v5look] The dust is a warm golden haze over the lower sky (flat Verdance's look); it
 	// thins out as the planet is cleaned. [sky] Clean air: a pale, nearly white blue on the horizon.
 	vec3 hor = mix(mix(horizon_clear, vec3(0.66, 0.79, 0.95), clarity * 0.85), horizon_day, haze * 0.7);

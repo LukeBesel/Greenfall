@@ -247,3 +247,22 @@ func test_only_a_far_bases_step_line_stays_on_the_card() -> void:
 	assert_false(ObjectiveCard.why_stays(ob, {"key": "cubes_cashed", "desc": "a reason"}), "a reason folds away as before")
 	assert_false(ObjectiveCard.why_stays(ob, {"key": "hubs_woken"}), "not at a far base: nothing to keep")
 	ob.free()
+
+
+func test_a_checklist_lines_key_becomes_a_chip_under_the_title() -> void:
+	assert_eq(ObjectiveCard.key_of("Fix the workbench  [color=#ffb347]E[/color]"), "E")
+	assert_eq(ObjectiveCard.key_of("Empty your chest into the trash bin"), "")
+	assert_eq(ObjectiveCard.split_key("Fix the workbench E", "E"), ["Fix the workbench", "E"] as Array[String])
+	assert_eq(ObjectiveCard.split_key("Pick up trash: hold LMB", "LMB"), ["Pick up trash: hold", "LMB"] as Array[String])
+	assert_eq(ObjectiveCard.split_key("Buy an upgradE", "E"), ["Buy an upgradE", ""] as Array[String], "the tail of a word is not a key")
+	assert_eq(ObjectiveCard.split_key("Fix the workbench", ""), ["Fix the workbench", ""] as Array[String])
+	var card := ObjectiveCard.new()
+	add_child_autofree(card)
+	card.set_substep("Fix the workbench A", [-1.0, ""], "gear", "A")  # a controller's glyph
+	assert_eq(card.substep, "Fix the workbench", "the title is short: one line")
+	assert_true(card._key_chip.visible)
+	assert_eq(card._key_label.text, "A")
+	card.set_substep("Empty your chest into the trash bin", [-1.0, ""], "bin", "")
+	assert_false(card._key_chip.visible, "no key: no chip")
+	card.set_substep("")
+	assert_false(card._key_chip.visible)

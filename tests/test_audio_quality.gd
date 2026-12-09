@@ -147,34 +147,86 @@ func test_work_sounds_have_no_raw_spikes() -> void:
 			assert_lt(_spikes_per_s(_pcm_of(stream)), 10.0, "%s has no crackle" % sound)
 
 
+func _turns_reset() -> void:
+	Audio._sting_last.clear()
+	Audio._turn_wait = {}
+	Audio._turn_free_s = -100.0
+
+
+func _turn(event: String, t: float) -> bool:
+	return Audio._turn_ask(event, t, {"sound": event, "pitch": 1.0, "db": 0.0})
+
+
+func _played(t: float) -> String:
+	return str(Audio._turn_due(t).get("event", ""))
+
+
 ## Seven upgrades bought in a row played seven stingers on top of each other.
 func test_one_stinger_of_a_kind_at_a_time() -> void:
-	Audio._sting_last.clear()
-	assert_true(Audio._sting_ok("upgrade", 100.0))
-	assert_false(Audio._sting_ok("upgrade", 100.1), "the same stinger a moment later is dropped")
-	assert_true(Audio._sting_ok("level_up", 100.1), "a bigger moment's stinger may still play at once (stingers take turns by rank)")
-	assert_true(Audio._sting_ok("upgrade", 100.1 + float(SoundCfg._d("sting_turns").get("gap_s", 0.0)) + 0.01), "and the same one again after its gap and the other's turn")
+	_turns_reset()
+	assert_true(_turn("upgrade", 100.0))
+	assert_eq(_played(100.05), "", "it waits a moment for a bigger ask of the same instant")
+	assert_eq(_played(100.2), "upgrade")
+	assert_false(_turn("upgrade", 100.3), "the same stinger a moment later is dropped")
 	assert_gte(SoundCfg.sting_gap("upgrade"), 0.5)
-	Audio._sting_last.clear()
-	Audio._sting_any_s = -100.0
+	assert_true(_turn("upgrade", 100.2 + SoundCfg.sting_gap("upgrade") + 0.01), "asked again after its gap: kept")
+	assert_eq(_played(102.0), "", "but it waits for the turn to end")
+	assert_eq(_played(100.2 + float(SoundCfg._d("sting_turns")["gap_s"]) + 0.01), "upgrade")
+	_turns_reset()
 
 
-## A base wakes just after Lumi lands: the arrival motif, a hex-clean stinger and the wake's own
-## stinger came inside eight seconds, with hex level-ups before and after.
-func test_stingers_take_turns_and_the_bigger_moment_wins() -> void:
-	Audio._sting_last.clear()
-	Audio._sting_any_s = -100.0
-	assert_true(Audio._sting_ok("motif", 200.0), "the arrival motif")
-	assert_false(Audio._sting_ok("hex_clean", 201.3), "a hex-clean stinger does not land on it")
-	assert_false(Audio._sting_ok("level_up", 203.0), "nor a level-up inside the motif's turn")
-	assert_true(Audio._sting_ok("level_up", 204.5), "the wake's stinger after the turn")
-	assert_false(Audio._sting_ok("level_up", 207.0), "hex levels raised by the wake do not repeat it")
-	assert_false(Audio._sting_ok("hex_clean", 207.5))
-	assert_true(Audio._sting_ok("hex_clean", 209.0), "and play goes on")
-	assert_true(Audio._sting_ok("level_up", 210.0) == false, "level_up keeps its own 8 s gap")
-	assert_true(Audio._sting_ok("motif", 210.5), "a bigger moment may play at once")
-	Audio._sting_last.clear()
-	Audio._sting_any_s = -100.0
+## A base wakes just after Lumi lands: the arrival motif, a hex-clean stinger, a fanfare and the
+## wake's own stinger came inside eight seconds. One musical event per turn (4 s).
+func test_one_musical_event_per_turn_and_the_bigger_moment_is_kept() -> void:
+	_turns_reset()
+	var gap: float = float(SoundCfg._d("sting_turns")["gap_s"])
+	assert_gte(gap, 4.0)
+	# The first hex: its stinger and its fanfare are asked in the same instant. One plays: the fanfare.
+	assert_true(_turn("hex_clean", 200.0))
+	assert_true(_turn("fanfare", 200.0), "the bigger one takes the place of the smaller")
+	assert_false(_turn("chime", 200.05), "a smaller one does not")
+	assert_eq(_played(200.2), "fanfare")
+	assert_eq(_played(200.3), "", "and only that one")
+	# During the fanfare's turn: a chime, then the arrival motif, then a hex-clean stinger.
+	assert_true(_turn("chime", 201.0), "kept while the turn runs")
+	assert_true(_turn("motif", 202.0), "the bigger moment takes its place")
+	assert_false(_turn("hex_clean", 203.0))
+	assert_eq(_played(203.5), "", "nothing plays inside the turn")
+	assert_eq(_played(200.2 + gap + 0.01), "motif", "the motif plays when the turn ends: late by a moment, never lost")
+	# The wake's level-up, asked a second after the motif, plays one turn later; the level-ups the
+	# wake itself causes round the base are the same stinger inside its own gap.
+	var t_motif: float = 200.2 + gap + 0.01
+	assert_true(_turn("level_up", t_motif + 1.0))
+	assert_eq(_played(t_motif + 3.0), "")
+	assert_eq(_played(t_motif + gap + 0.01), "level_up")
+	assert_false(_turn("level_up", t_motif + gap + 2.0), "level_up keeps its own 8 s gap")
+	_turns_reset()
+
+
+## The milestone fanfare and the goal and far-base chimes landed in the same seconds as a stinger.
+func test_fanfares_and_chimes_take_their_turn_with_the_stingers() -> void:
+	var rank: Array = SoundCfg._d("sting_turns").get("rank", [])
+	assert_true(rank.has("chime") and rank.has("fanfare"), "both have a rank")
+	for f: String in ["res://scenes/slice_orbit.gd", "res://story/goals.gd", "res://planet/sites/far_yard.gd", "res://automation/outpost.gd", "res://story/bloom_finale.gd", "res://plants/hex_levels.gd", "res://story/objectives.gd"]:
+		assert_true(FileAccess.get_file_as_string(f).contains("Audio.play_turn"), "%s plays its reward sound in turn" % f)
+
+
+## A sound that waited for its turn plays later, from Audio's own _process: the sound log must
+## still name the line that asked for it, or a hunt for a repeating sound finds no code.
+func test_the_sound_log_keeps_the_asking_line_of_a_turn_taking_sound() -> void:
+	var log: Node = (load("res://audio/sound_log.gd") as GDScript).new()
+	autofree(log)
+	log.from_override = "goals.gd:244"
+	assert_eq(log._caller(), "goals.gd:244", "the line Audio noted when the sound was asked for")
+	log.from_override = ""
+	assert_ne(log._caller(), "goals.gd:244")
+
+
+## The streak chime sounded on every renewal of a step (58 in a 15-minute scoop walk).
+func test_the_streak_chime_is_for_a_new_step_only() -> void:
+	var code: String = FileAccess.get_file_as_string("res://systems/events.gd")
+	assert_true(code.contains("if tier > _streak_heard:"), "a step the running streak already reached does not chime again")
+	assert_true(code.contains("_streak_heard = 0"), "a new streak chimes from its first step")
 
 
 ## The envelope's strongest 15-45 Hz component, relative to its mean (a steady chop's depth).

@@ -2213,8 +2213,8 @@ msgid "New CD: %s. Press %s to play it any time."
 msgstr "新しいCD：%s。%s でいつでも聞けるよ。"
 
 #: story/tutorial.gd:10
-msgid "Fix the Settlers' old workbench: press  {interact}"
-msgstr "入植者の古い作業台を直す：  {interact}  を押す"
+msgid "Fix the workbench  {interact}"
+msgstr "作業台を直す  {interact}"
 
 #: story/tutorial.gd:11
 msgid "Pick up trash: hold  {scoop}"
@@ -16885,6 +16885,9 @@ msgstr "あのガントリーは、お金が尽きたとき採掘船団をスク
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いている。帳簿は閉じたわ、{name}。私たちで収支を合わせた。"
+
+#~ msgid "Fix the Settlers' old workbench: press  {interact}"
+#~ msgstr "入植者の古い作業台を直す：  {interact}  を押す"
 
 #~ msgid "Clean hexes round this base. Then wake its %s."
 #~ msgstr "この基地のまわりのヘックスを きれいにしよう。それから%sを起こそう。"

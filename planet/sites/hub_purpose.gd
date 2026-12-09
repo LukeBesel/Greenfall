@@ -539,8 +539,11 @@ func _refresh() -> void:
 	# landmark while the card named another goal with no place ("Pet a stray cat"): now only while
 	# the card has no step at all, and never while the card's own guide is off (a flight, a list).
 	_way.set_target(lm["pos"] if ready_now and _card_empty() else null)
-	_show_beacon(far and not lm.is_empty() and HubPlan.woken(site), lm)
-	_show_mark(far and not lm.is_empty() and not HubPlan.woken(site), lm)
+	# One guide at a time (the guidance run counted "beam, landmark mark" 51 times at the far bases):
+	# the landmark's mark and the woken landmark's glow step back while any beam draws.
+	var beam_up: bool = not Waypoint.showing(0.05).is_empty()
+	_show_beacon(far and not lm.is_empty() and HubPlan.woken(site) and not beam_up, lm)
+	_show_mark(far and not lm.is_empty() and not HubPlan.woken(site) and not beam_up, lm)
 	# The card.
 	var title: String = ""
 	var body: String = ""
