@@ -851,7 +851,7 @@ class SubtitleSample extends CenterContainer:
 		_tag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		_tag.set_meta(&"a11y_text_fixed", true)
 		row.add_child(_tag)
-		_text = UITheme.label(Subtitles.wrap_two(tr("Bring every cube to the bench by the pod.")), 19, Color(0.95, 0.94, 0.9))
+		_text = UITheme.label(Subtitles.wrap_two(tr("Carry your bale to the scale by the bin.")), 19, Color(0.95, 0.94, 0.9))
 		_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_text.set_meta(&"a11y_text_fixed", true)
 		row.add_child(_text)

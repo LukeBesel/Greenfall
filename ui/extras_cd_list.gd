@@ -134,4 +134,4 @@ static func build(_panel: Node, body: Control, on_btn: Callable, rebuild: Callab
 		right.add_child(_wrap(_t("Press %s anywhere for the radio.") % Settings.glyph(TunesPicker.ACTION), 13, UITheme.GREEN))  # [v10snd]
 	else:
 		right.add_child(_wrap(_t("The music comes from the CD player, so it's softer far away from it."), 13, UITheme.MUTED))
-	right.add_child(_wrap(_t("New CDs turn up in the rubble as you clean.") if OnePlanet.on() else _t("New CDs turn up in the rubble as you clean. Each planet hides its own."), 13, UITheme.GREEN))
+	right.add_child(_wrap(_t("You find new CDs under the trash as you clean.") if OnePlanet.on() else _t("You find new CDs under the trash as you clean. Each planet hides its own."), 13, UITheme.GREEN))

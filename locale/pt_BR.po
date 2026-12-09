@@ -1708,8 +1708,8 @@ msgid "Bloom Core  25%"
 msgstr "Núcleo Floral  25%"
 
 #: story/core_charge.gd:274
-msgid "There. The relay just locked on. Lumi, I can hear you properly now. Clear as the old days."
-msgstr "Pronto. O relé acabou de travar. Lumi, agora eu te ouço direito. Claro como nos velhos tempos."
+msgid "There. The signal holds now. I can hear you clearly, Lumi."
+msgstr ""
 
 #: story/core_charge.gd:294
 msgid "A memory  ·  the garden deck of the Cradle"
@@ -2130,7 +2130,7 @@ msgstr "Leve seu fardo até a balança ao lado da lixeira desta base."
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "Leve seu fardo para casa: a balança fica embaixo da fumaça alta."
 
-#: story/objectives.gd:1743
+#: story/objectives.gd:1743 ui/settings_panel.gd:854
 msgid "Carry your bale to the scale by the bin."
 msgstr "Leve seu fardo até a balança, ao lado da lixeira."
 
@@ -2459,8 +2459,8 @@ msgid "New at the workbench: the Requests board. Small jobs, real rewards."
 msgstr "Novo na bancada: o quadro de pedidos. Trabalhos pequenos, recompensas de verdade."
 
 #: systems/contracts.gd:347
-msgid "The relay's strong enough now to hear the Cradle's old work orders. They're on the Requests board at the workbench."
-msgstr "O relé já capta as velhas ordens de serviço do Cradle. Elas estão no quadro de pedidos, na bancada."
+msgid "The signal tower can hear the Cradle's old work orders now. They are on the Requests board at the workbench."
+msgstr ""
 
 #: systems/contracts.gd:432
 msgid "Request done: %s."
@@ -3912,13 +3912,14 @@ msgstr "Velocidade"
 msgid "Scoop rate"
 msgstr "Ritmo da pá"
 
-#: ui/builder_panel.gd:14 ui/builder_panel.gd:15
-msgid "Hopper"
-msgstr "Caçamba"
+#: ui/builder_panel.gd:14 ui/builder_panel.gd:15 ui/lumi_builder.gd:581
+#: data/robot_parts.json:stats[load].name
+msgid "Load"
+msgstr "Carga"
 
 #: ui/builder_panel.gd:14 ui/builder_panel.gd:15 data/robot_parts.json:stats[quality].name
-msgid "Cube quality"
-msgstr "Qualidade do cubo"
+msgid "Bale quality"
+msgstr ""
 
 #: ui/builder_panel.gd:14 ui/builder_panel.gd:15 ui/builder_panel.gd:16
 #: ui/builder_panel.gd:17 ui/builder_panel.gd:18 data/robot_parts.json:stats[scan].name
@@ -4105,8 +4106,8 @@ msgid "Not met yet"
 msgstr "Ainda não descoberto"
 
 #: ui/codex_artists.gd:66
-msgid "Find one of their CDs in the rubble on %s."
-msgstr "Encontre um dos CDs deles no entulho de %s."
+msgid "Find one of their CDs under the trash on %s."
+msgstr ""
 
 #: ui/codex_artists.gd:73
 msgid "Your CDs (%d / %d): %s"
@@ -4613,12 +4614,12 @@ msgid "The music comes from the CD player, so it's softer far away from it."
 msgstr "A música vem do CD player, então longe dele ela fica mais baixa."
 
 #: ui/extras_cd_list.gd:137
-msgid "New CDs turn up in the rubble as you clean."
-msgstr "Novos CDs aparecem no entulho enquanto você limpa."
+msgid "You find new CDs under the trash as you clean."
+msgstr ""
 
 #: ui/extras_cd_list.gd:137
-msgid "New CDs turn up in the rubble as you clean. Each planet hides its own."
-msgstr "Novos CDs aparecem no entulho enquanto você limpa. Cada planeta esconde os seus."
+msgid "You find new CDs under the trash as you clean. Each planet hides its own."
+msgstr ""
 
 #: ui/extras_panel.gd:9
 msgid "Treasures"
@@ -4841,7 +4842,8 @@ msgstr "???  %s"
 msgid "Verdance"
 msgstr "Verdance"
 
-#: ui/globe_view.gd:223 data/codex.json:categories[junk].name data/hex_levels.json:levels[0].name
+#: ui/globe_view.gd:223 data/codex.json:categories[junk].name data/hex_levels.json:auto_levels[0].name
+#: data/hex_levels.json:levels[0].name
 msgid "Trash"
 msgstr "Lixo"
 
@@ -5329,12 +5331,9 @@ msgstr "Ponte da Arca"
 #: ui/lens_overlay.gd:61
 msgid ""
 "LM-1  OPTICAL   %s\n"
-"IRIS  f/%.1f      HOPPER  %d%%\n"
+"IRIS  f/%.1f      CHEST  %d%%\n"
 "%s"
 msgstr ""
-"LM-1  ÓPTICA   %s\n"
-"ÍRIS  f/%.1f      CAÇAMBA  %d%%\n"
-"%s"
 
 #: ui/lens_overlay.gd:62
 msgid "REC"
@@ -5574,10 +5573,6 @@ msgstr "Visual %d"
 #: ui/lumi_builder.gd:576
 msgid "Empty"
 msgstr "Vazio"
-
-#: ui/lumi_builder.gd:581 data/robot_parts.json:stats[load].name
-msgid "Load"
-msgstr "Carga"
 
 #: ui/lumi_builder.gd:589
 msgid "Save here"
@@ -6640,10 +6635,6 @@ msgstr "Tremor da câmera"
 #: ui/settings_panel.gd:850
 msgid "WREN"
 msgstr "WREN"
-
-#: ui/settings_panel.gd:854
-msgid "Bring every cube to the bench by the pod."
-msgstr "Leve cada cubo até a bancada perto da cápsula."
 
 #: ui/settings_panel.gd:879
 msgid "Next step"
@@ -8284,8 +8275,8 @@ msgid "Research the Multibot Blueprint."
 msgstr "Pesquise o Projeto Multibot."
 
 #: data/codex.json:robots.multibot.desc
-msgid "A helper that cleans or carries bales. Not the fastest at anything, but always where it is needed."
-msgstr "Um ajudante que limpa ou carrega fardos. Não é o mais rápido em nada, mas está sempre onde é preciso."
+msgid "A robot that cleans or carries bales. Not the fastest at either, but always where it is needed."
+msgstr ""
 
 #: data/codex.json:robots.skimmer.hint
 msgid "Build a Skimmer."
@@ -11024,8 +11015,8 @@ msgid "Rain on clean ground. It smells like a memory."
 msgstr "Chuva em chão limpo. Tem cheiro de lembrança."
 
 #: data/events.json:wren
-msgid "One of your helpers is stuck. Hic."
-msgstr "Um dos seus ajudantes travou. Hic."
+msgid "One of your robots is stuck."
+msgstr ""
 
 #: data/events.json:wren
 msgid "{robot} has the hiccups. Try a firm pat on the chassis."
@@ -11648,10 +11639,6 @@ msgstr "Semeie um segundo mundo novo"
 msgid "Find 30 curiosities"
 msgstr "Encontre 30 curiosidades"
 
-#: data/hex_levels.json:auto_levels[0].name
-msgid "Junk"
-msgstr "Sucata"
-
 #: data/hex_levels.json:auto_levels[0].hint data/hex_levels.json:levels[0].hint
 msgid "Pick up every piece of trash"
 msgstr "Pegue todos os pedaços de lixo"
@@ -12122,8 +12109,8 @@ msgid "Solar panels and a greenhouse frame. Power for bigger machines."
 msgstr "Painéis solares e a estrutura de uma estufa. Energia para máquinas maiores."
 
 #: data/hub.json:levels[4].name
-msgid "Garden Station"
-msgstr "Estação jardim"
+msgid "Garden Yard"
+msgstr ""
 
 #: data/hub.json:levels[4].desc
 msgid "A wind turbine, clean paint, planters, and a pad that could take a rocket."
@@ -13729,8 +13716,8 @@ msgid "Multibot"
 msgstr "Multibot"
 
 #: data/robots.json:types[multibot].desc
-msgid "General helper. It cleans or carries bales, wherever its crew is short. Slower than a specialist."
-msgstr "Ajudante geral. Limpa ou carrega fardos onde faltar gente na equipe. Mais lento que um especialista."
+msgid "A robot for any job. It cleans or carries bales, wherever its crew is short. Slower than a Scoopie or a Haul Bug."
+msgstr ""
 
 #: data/robots.json:types[frost_plow].name
 msgid "Frost Plow"
@@ -14597,8 +14584,8 @@ msgid "Conveyor Feeder"
 msgstr "Esteira alimentadora"
 
 #: data/stations.json:conveyor.desc
-msgid "A hopper pad and a powered belt into the scale. Drop bales on the pad; haulers use it when it is closer."
-msgstr "Uma plataforma-caçamba e uma esteira motorizada até a balança. Solte fardos na plataforma; os transportadores usam quando está mais perto."
+msgid "A pad and a powered belt into the scale. Drop bales on the pad. Haul Bugs use it when it is closer."
+msgstr ""
 
 #: data/stations.json:auto_baler.name
 msgid "Auto-baler"
@@ -16488,12 +16475,12 @@ msgid "Lumi. The Cradle is coming home. Because of you. Small, blue, stubborn yo
 msgstr "Lumi. A Cradle está voltando para casa. Por sua causa. Você, pequeno, azul e teimoso."
 
 #: data/wren_lines.json:core_25
-msgid "...relay locking... Lumi? Lumi, I can hear you. Properly."
-msgstr "...relé travando... Lumi? Lumi, estou te ouvindo. Direito."
+msgid "The signal holds. Lumi, I can hear you clearly now."
+msgstr ""
 
 #: data/wren_lines.json:core_25
-msgid "Quarter charge. The relay finally stopped crackling. Hello, properly this time."
-msgstr "Um quarto de carga. O relé finalmente parou de chiar. Oi, direito desta vez."
+msgid "A quarter full. The signal has stopped crackling."
+msgstr ""
 
 #: data/wren_lines.json:core_25
 msgid "A quarter full. I can hear you humming again."
@@ -16906,6 +16893,63 @@ msgstr "Aquele pórtico sucateou a frota de mineração quando o dinheiro acabou
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Um mundo de ferrugem, verde. Os velhos guindastes têm flores aos pés. As contas estão fechadas, {name}. Nós as equilibramos."
+
+#~ msgid "There. The relay just locked on. Lumi, I can hear you properly now. Clear as the old days."
+#~ msgstr "Pronto. O relé acabou de travar. Lumi, agora eu te ouço direito. Claro como nos velhos tempos."
+
+#~ msgid "The relay's strong enough now to hear the Cradle's old work orders. They're on the Requests board at the workbench."
+#~ msgstr "O relé já capta as velhas ordens de serviço do Cradle. Elas estão no quadro de pedidos, na bancada."
+
+#~ msgid "Hopper"
+#~ msgstr "Caçamba"
+
+#~ msgid "Cube quality"
+#~ msgstr "Qualidade do cubo"
+
+#~ msgid "Find one of their CDs in the rubble on %s."
+#~ msgstr "Encontre um dos CDs deles no entulho de %s."
+
+#~ msgid "New CDs turn up in the rubble as you clean."
+#~ msgstr "Novos CDs aparecem no entulho enquanto você limpa."
+
+#~ msgid "New CDs turn up in the rubble as you clean. Each planet hides its own."
+#~ msgstr "Novos CDs aparecem no entulho enquanto você limpa. Cada planeta esconde os seus."
+
+#~ msgid ""
+#~ "LM-1  OPTICAL   %s\n"
+#~ "IRIS  f/%.1f      HOPPER  %d%%\n"
+#~ "%s"
+#~ msgstr ""
+#~ "LM-1  ÓPTICA   %s\n"
+#~ "ÍRIS  f/%.1f      CAÇAMBA  %d%%\n"
+#~ "%s"
+
+#~ msgid "Bring every cube to the bench by the pod."
+#~ msgstr "Leve cada cubo até a bancada perto da cápsula."
+
+#~ msgid "A helper that cleans or carries bales. Not the fastest at anything, but always where it is needed."
+#~ msgstr "Um ajudante que limpa ou carrega fardos. Não é o mais rápido em nada, mas está sempre onde é preciso."
+
+#~ msgid "One of your helpers is stuck. Hic."
+#~ msgstr "Um dos seus ajudantes travou. Hic."
+
+#~ msgid "Junk"
+#~ msgstr "Sucata"
+
+#~ msgid "Garden Station"
+#~ msgstr "Estação jardim"
+
+#~ msgid "General helper. It cleans or carries bales, wherever its crew is short. Slower than a specialist."
+#~ msgstr "Ajudante geral. Limpa ou carrega fardos onde faltar gente na equipe. Mais lento que um especialista."
+
+#~ msgid "A hopper pad and a powered belt into the scale. Drop bales on the pad; haulers use it when it is closer."
+#~ msgstr "Uma plataforma-caçamba e uma esteira motorizada até a balança. Solte fardos na plataforma; os transportadores usam quando está mais perto."
+
+#~ msgid "...relay locking... Lumi? Lumi, I can hear you. Properly."
+#~ msgstr "...relé travando... Lumi? Lumi, estou te ouvindo. Direito."
+
+#~ msgid "Quarter charge. The relay finally stopped crackling. Hello, properly this time."
+#~ msgstr "Um quarto de carga. O relé finalmente parou de chiar. Oi, direito desta vez."
 
 #~ msgid "Dig them up, or find them in trash."
 #~ msgstr "Desenterre-as ou ache-as no lixo."
