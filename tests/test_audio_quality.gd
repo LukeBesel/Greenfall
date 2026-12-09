@@ -169,9 +169,10 @@ func test_one_stinger_of_a_kind_at_a_time() -> void:
 	assert_eq(_played(100.2), "upgrade")
 	assert_false(_turn("upgrade", 100.3), "the same stinger a moment later is dropped")
 	assert_gte(SoundCfg.sting_gap("upgrade"), 0.5)
-	assert_true(_turn("upgrade", 100.2 + SoundCfg.sting_gap("upgrade") + 0.01), "asked again after its gap: kept")
-	assert_eq(_played(102.0), "", "but it waits for the turn to end")
-	assert_eq(_played(100.2 + float(SoundCfg._d("sting_turns")["gap_s"]) + 0.01), "upgrade")
+	assert_false(_turn("upgrade", 100.2 + SoundCfg.sting_gap("upgrade") + 0.01), "again inside its own turn: dropped, not played late")
+	var after: float = 100.2 + float(SoundCfg._d("sting_turns")["gap_s"]) + 0.01
+	assert_true(_turn("upgrade", after), "after the turn it may play again")
+	assert_eq(_played(after + 0.2), "upgrade")
 	_turns_reset()
 
 
@@ -188,18 +189,18 @@ func test_one_musical_event_per_turn_and_the_bigger_moment_is_kept() -> void:
 	assert_eq(_played(200.2), "fanfare")
 	assert_eq(_played(200.3), "", "and only that one")
 	# During the fanfare's turn: a chime, then the arrival motif, then a hex-clean stinger.
-	assert_true(_turn("chime", 201.0), "kept while the turn runs")
-	assert_true(_turn("motif", 202.0), "the bigger moment takes its place")
+	assert_false(_turn("chime", 201.0), "a smaller one inside the turn is dropped (it would come seconds late, belonging to nothing)")
+	assert_true(_turn("motif", 202.0), "a bigger moment is kept")
 	assert_false(_turn("hex_clean", 203.0))
 	assert_eq(_played(203.5), "", "nothing plays inside the turn")
 	assert_eq(_played(200.2 + gap + 0.01), "motif", "the motif plays when the turn ends: late by a moment, never lost")
 	# The wake's level-up, asked a second after the motif, plays one turn later; the level-ups the
 	# wake itself causes round the base are the same stinger inside its own gap.
 	var t_motif: float = 200.2 + gap + 0.01
-	assert_true(_turn("level_up", t_motif + 1.0))
-	assert_eq(_played(t_motif + 3.0), "")
-	assert_eq(_played(t_motif + gap + 0.01), "level_up")
-	assert_false(_turn("level_up", t_motif + gap + 2.0), "level_up keeps its own 8 s gap")
+	assert_false(_turn("wake", t_motif + 1.0), "(a wake asked inside the arrival motif's turn is the smaller of the two)")
+	assert_true(_turn("wake", t_motif + gap + 0.5), "the wake's own stinger")
+	assert_eq(_played(t_motif + gap + 0.7), "wake")
+	assert_false(_turn("level_up", t_motif + gap + 2.0), "the hex levels a wake raises do not sound on it")
 	_turns_reset()
 
 
@@ -227,6 +228,38 @@ func test_the_streak_chime_is_for_a_new_step_only() -> void:
 	var code: String = FileAccess.get_file_as_string("res://systems/events.gd")
 	assert_true(code.contains("if tier > _streak_heard:"), "a step the running streak already reached does not chime again")
 	assert_true(code.contains("_streak_heard = 0"), "a new streak chimes from its first step")
+
+
+## The three big moments of the first hour each have a sound of their own: the workbench coming
+## alive (it was the general chime, with the checklist's ding on top), a robot built, a base woken
+## (it was the stinger of a hex levelling up).
+func test_the_big_moments_have_a_sound_of_their_own() -> void:
+	assert_gte(Audio.streams_of("bench_on").size(), 3, "the workbench coming alive")
+	assert_gte(Audio.streams_of("robot_start").size(), 3, "a robot built")
+	var rank: Array = SoundCfg._d("sting_turns").get("rank", [])
+	assert_gt(rank.find("wake"), rank.find("level_up"), "a base waking ranks over a hex levelling up")
+	assert_gt(rank.find("bench_on"), rank.find("chime"))
+	assert_true(FileAccess.get_file_as_string("res://audio/music_director.gd").contains("\"wake\":"), "the wake has its own stinger")
+	assert_true(FileAccess.get_file_as_string("res://planet/sites/hub_purpose.gd").contains("music_sting(\"wake\")"))
+	assert_true(FileAccess.get_file_as_string("res://systems/camp/camp.gd").contains("play_turn_now(\"bench_on\""))
+	# The bench takes the turn at once: the checklist's ding, asked in the same instant before or
+	# after it, does not sound.
+	_turns_reset()
+	assert_true(_turn("chime", 400.0), "the ding asked a frame before the bench")
+	Audio.play_turn_now("bench_on", 1.0, -80.0)
+	assert_true(Audio._turn_wait.is_empty(), "the bench took the turn: the waiting ding is gone")
+	assert_false(_turn("chime", Time.get_ticks_msec() * 0.001 + 0.5), "and a ding just after it is dropped")
+	_turns_reset()
+	# The lamp is steady from 1.15 s: the bench's two notes start there, not before.
+	var pcm: PackedFloat32Array = _pcm_of(Audio.streams_of("bench_on")[0])
+	var quiet: float = 0.0
+	for i: int in range(int(0.12 * RATE), int(0.48 * RATE)):
+		quiet = maxf(quiet, absf(pcm[i]))
+	var notes: float = 0.0
+	for i: int in range(int(1.15 * RATE), int(1.6 * RATE)):
+		notes = maxf(notes, absf(pcm[i]))
+	assert_lt(quiet, 0.02, "dark and still between the latch and the lamp's first flicker")
+	assert_gt(notes, 0.1, "the two notes come as the light holds")
 
 
 ## The envelope's strongest 15-45 Hz component, relative to its mean (a steady chop's depth).

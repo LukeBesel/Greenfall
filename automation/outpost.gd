@@ -139,6 +139,7 @@ func _conform(root: Node3D) -> void:
 func _clear_ruin() -> void:
 	var old: Node3D = _ruin
 	_ruin = null
+	PropBatch.unmerge(old)  # [perf] the pieces fly apart one by one
 	var rb: Node = old.get_node_or_null("Props")  # [world2] its colliders go at once
 	if rb:
 		old.remove_child(rb)
@@ -417,6 +418,10 @@ func _build_ruin() -> void:
 	_model(_ruin, "rusted_wheel_rim_01", Vector3(1.2, 0.05, -1.0), 10.0, 0.12)
 	_conform(_ruin)  # [v3qa]
 	PropColliders.fit(PropColliders.body(_ruin, "Props"), _ruin)  # [world2] the wreck is solid
+	# [perf] The wreck never moves until it is repaired: its 30 loose meshes (23 casting shadows)
+	# draw as one mesh per material (after the colliders are made from the pieces). Three outposts
+	# stand round every base from a new game on: 90 meshes, about 250 draws a frame with shadows. _clear_ruin takes the batch apart again first.
+	PropBatch.merge(_ruin)
 
 
 # --- Working outpost -------------------------------------------------------------------

@@ -49,6 +49,7 @@ var _d_name: Label
 var _d_desc: Label
 var _d_icon_box: CenterContainer
 var _d_icon_key: String = ""
+var _d_pic: TextureRect  # [g7] the picture of the selected thing
 var _d_table: GridContainer
 var _d_line: HBoxContainer  # [v9d] now -> next
 var _d_line_sig: String = ""
@@ -126,8 +127,11 @@ func _ready() -> void:
 		er.add_theme_constant_override("separation", 10)
 		_detail.add_child(er)
 		er.add_child(_d_eyebrow)
+		# [g7] The counter ("2 ROBOTS · ROOM FOR 3 AT THIS BASE") has its own line under the
+		# eyebrow, left-aligned: beside it, the longer wording ran into "BUILD" and the pane's edge.
 		_counter.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		er.add_child(_counter)
+		_counter.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		_detail.add_child(_counter)
 	else:
 		_detail.add_child(_d_eyebrow)
 	var nr := HBoxContainer.new()
@@ -515,6 +519,7 @@ func _style_row(b: Button, it: Dictionary) -> void:
 		for c: Node in tl.get_children():
 			tl.remove_child(c)
 			c.queue_free()
+		var sub_text: String = ""
 		var tg: Dictionary = Inst.tag(st, on)
 		var bg: Color = tg["bg"]
 		var fg: Color = tg["fg"]
@@ -537,6 +542,7 @@ func _style_row(b: Button, it: Dictionary) -> void:
 						tl.add_child(wl)
 					else:
 						wl.free()
+						sub_text = why  # too long for the tag: a small line under the name instead
 			"done":
 				tl.add_child(_tag_label(tr("DONE"), fg))
 			"busy":
@@ -559,6 +565,7 @@ func _style_row(b: Button, it: Dictionary) -> void:
 				if shown == 0 and not price.has("_"):
 					tl.add_child(_tag_label(tr("FREE"), fg))
 		tag.add_theme_stylebox_override("panel", Inst.box(bg, Color(0, 0, 0, 0), 0, 4))
+		_set_sub(b, sub_text)
 	# [g7] Row: the selected one carries the amber bar (and is a light plate in the hardware
 	# variant); the goal's row carries the bar too. Affordable rows are bright, the rest muted.
 	var rs: Dictionary = Inst.row(on, goal)
@@ -570,6 +577,35 @@ func _style_row(b: Button, it: Dictionary) -> void:
 	var tip: String = tag_tip(it)  # [focus] the price square is the mouse's buy button: say what it does
 	if tag.tooltip_text != tip:
 		tag.tooltip_text = tip
+
+
+## [g7] A locked row's reason when it is a sentence ("Comes when two bases are awake."): a small
+## line under the name, shown only if it fits the row whole (else the detail pane has it).
+func _set_sub(b: Button, text: String) -> void:
+	var sub: Label = b.get_meta("sub") as Label if b.has_meta("sub") else null
+	var hb: Control = b.get_child(0) as Control
+	var room: float = (b.size.x if b.size.x > 1.0 else _list.size.x) - 44.0 - 70.0
+	var fits: bool = text != "" and ThemeDB.fallback_font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x * 1.08 <= room
+	if not fits:
+		if sub:
+			sub.visible = false
+		if hb:
+			hb.offset_bottom = 0
+		return
+	if sub == null:
+		sub = Inst.text("", 12, Inst.DIM)
+		sub.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		sub.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+		sub.offset_left = 44
+		sub.offset_top = -19
+		sub.offset_bottom = -3
+		sub.set_meta("ui_audit_overlap_ok", true)
+		b.add_child(sub)
+		b.set_meta("sub", sub)
+	sub.text = text
+	sub.visible = true
+	if hb:
+		hb.offset_bottom = -13  # the name sits in the upper part of the row
 
 
 func _tag_label(t: String, col: Color) -> Label:
@@ -674,6 +710,27 @@ func _show_detail(it: Dictionary) -> void:
 			_d_icon_box.remove_child(c)
 			c.queue_free()
 		_d_icon_box.add_child(_icon("lock" if locked else str(it.get("icon", "cube")), "hud" if locked else str(it.get("icon_set", "hud")), 64.0, LOCK_GREY if locked else BenchKit.HOLO))
+	# [g7] The picture of the thing itself (ui/item_picture.gd), above its name; the small drawn
+	# icon stays for rows that have none.
+	var pic: Texture2D = ItemPicture.for_row(it) if modules else null
+	if _d_pic == null and pic != null:
+		_d_pic = TextureRect.new()
+		_d_pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_d_pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		_d_pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_detail.add_child(_d_pic)
+		_detail.move_child(_d_pic, 0)
+	# What the pane has left after the name, the sentence and the stat line (about 120 px); on a
+	# short pane (the largest interface scale at 720p) the picture gives way to the small icon
+	# so the name is never pushed out of view.
+	var room: float = (_detail.get_parent() as Control).size.y - 120.0 - (_counter.size.y + 6.0 if modules and _counter.text != "" else 0.0)  # the Bot Bay's counter lines take room too
+	var show_pic: bool = pic != null and room >= 64.0
+	if _d_pic != null:
+		_d_pic.visible = show_pic
+		_d_pic.texture = pic
+		_d_pic.modulate = Color(0.55, 0.55, 0.55) if locked else Color.WHITE
+		_d_pic.custom_minimum_size = Vector2(0, clampf(room, 64.0, 260.0))
+	_d_icon_box.visible = not show_pic
 	# A custom detail body (e.g. the launch pad) replaces the table.
 	var cf: Variant = it.get("custom")
 	var cid: String = str(it["id"]) if cf is Callable else ""
