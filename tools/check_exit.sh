@@ -255,6 +255,11 @@ job_walk_input() {
 	run walk_input -- --fresh --orbit --no-intro --glim --orbit-sled=1 --walk-input --save-dir=check_exit_input_$$
 }
 
+job_walk_stations() {
+	# Every station's own setup: Workbench, Locker and Bot Bay built at far bases, robots built there with base 1's crew full, at work there.
+	run walk_stations -- --fresh --orbit --no-intro --hop-skip --walk-stations --time-scale=4 --quit-after=6000 --save-dir=check_exit_stations_$$
+}
+
 job_quit15() {
 	run quit15 -- --fresh --quit-after=15
 }
