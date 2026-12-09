@@ -199,6 +199,9 @@ func test_rename() -> void:
 
 
 func test_picker_cards_and_focus_grid() -> void:
+	# Rename shows only with a keyboard ([g7]); an earlier test may leave the last input on a pad.
+	var was_pad: bool = Settings.last_input_pad
+	Settings.last_input_pad = false
 	CradleMode.save_profile()
 	SaveManager.write_dict(SaveManager.slot_path(0), GameState.to_dict())
 	var p := ProfilePicker.new()
@@ -210,6 +213,7 @@ func test_picker_cards_and_focus_grid() -> void:
 	var b: Button = row1[3]
 	assert_eq(b.get_node(b.focus_neighbor_bottom), (p._grid[1] as Array)[1], "down clamps to the row below")
 	assert_eq(b.get_node(b.focus_neighbor_left), row1[2])
+	Settings.last_input_pad = was_pad
 
 
 # --- Steam Cloud -----------------------------------------------------------------------------
