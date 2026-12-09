@@ -49,9 +49,12 @@ const vec3 SEA_DEEP = vec3(0.004, 0.038, 0.082);
 const vec3 SEA_SHALLOW = vec3(0.025, 0.155, 0.18);
 const vec3 AQUA = vec3(0.06, 0.23, 0.2);  // clean shallows over a light bed: turquoise
 const vec3 SAND_BED = vec3(0.3, 0.28, 0.19);  // the bed itself, right at the edge
-const vec3 MURKY_DEEP = vec3(0.042, 0.047, 0.033);  // [light] grey-green, not khaki
-const vec3 MURKY_SHALLOW = vec3(0.088, 0.086, 0.06);
-const vec3 SCUM = vec3(0.17, 0.16, 0.1);  // yellowed, dried-looking film
+// [first-hour] Owner: dirty water read as mud / pea soup. It is slate now: a dull grey-teal that still
+// mirrors the sky (his reference: steel-blue flood water with junk afloat); the dirt shows as the
+// matte film, the pale scum rafts and the missing sparkle, not as brown.
+const vec3 MURKY_DEEP = vec3(0.024, 0.038, 0.054);
+const vec3 MURKY_SHALLOW = vec3(0.058, 0.076, 0.084);
+const vec3 SCUM = vec3(0.14, 0.15, 0.14);  // a pale, greyed film
 const float SHORE_B_M = 32.0;  // COLOR.b = metres to land / this (SphereWater.SHORE_B_M)
 
 varying vec3 wpos;
@@ -139,7 +142,9 @@ void fragment() {
 	NORMAL = normalize((VIEW_MATRIX * vec4(nw, 0.0)).xyz);
 	vec3 vw = normalize(CAMERA_POSITION_WORLD - wpos);
 	float ndv = clamp(dot(nw, vw), 0.0, 1.0);
-	float fres = 0.02 + 0.98 * pow(1.0 - ndv, 5.0);
+	// [first-hour] A little more mirror from the high play camera (it was 2% and the fifth power: the
+	// water showed only its body colour unless seen almost flat).
+	float fres = 0.05 + 0.95 * pow(1.0 - ndv, 4.0);
 
 	// [water] Waves lapping in. dist: metres to land, bent by a slow noise so the crests wander
 	// instead of copying the hex shoreline. ph grows outward and with time, so a crest (fixed ph)
@@ -195,7 +200,7 @@ void fragment() {
 			sn += (vnoise(wpos * 1.9 - vec3(0.0, TIME * 0.04, 0.0)) - 0.5) * 0.25 * fine;
 		}
 		scum = smoothstep(0.55, 0.8, sn) * (1.0 - c);
-		col = mix(col, SCUM, scum * 0.55);
+		col = mix(col, SCUM, scum * 0.3);
 		if (lap_far > 0.0) {
 			oil = smoothstep(0.35, 0.7, vnoise(wpos * 0.21 + vec3(-TIME * 0.012, TIME * 0.01, 0.0))) * (1.0 - scum) * (1.0 - c) * lap_far;
 		}
@@ -216,8 +221,14 @@ void fragment() {
 	float el = clamp(dot(rv, up), 0.0, 1.0);
 	vec3 sky = mix(sky_hor, sky_zen, mix(0.3, 0.05, sky_low) + mix(0.7, 0.95, sky_low) * smoothstep(0.0, 0.45, el));  // blue-leaning by day: the dusty horizon alone read as concrete
 	// [water] A film on stagnant water: the sky it mirrors is greyed and yellowed, not blue.
-	vec3 dull = vec3(dot(sky, vec3(0.3, 0.5, 0.2))) * vec3(0.95, 0.98, 0.84);
-	sky = mix(mix(sky, dull, 0.5), sky, c);
+	vec3 dull = vec3(dot(sky, vec3(0.3, 0.5, 0.2))) * vec3(0.9, 0.96, 1.0);
+	sky = mix(mix(mix(sky, sky_zen, 0.35 * (1.0 - sky_low)), dull, 0.4), sky, c);
+	// [first-hour] Golden hour: the water toward a low sun mirrors its warm glow (the reference's
+	// wide gold on the flood), dirty water too: a film still shines at a grazing angle.
+	vec3 rvh = rv - up * dot(rv, up);
+	vec3 sdh = sun_dir - up * dot(sun_dir, up);
+	float toward = pow(max(dot(normalize(rvh + vec3(1e-5)), normalize(sdh + vec3(1e-5))), 0.0), 3.0) * sky_low * sun_vis;
+	sky = mix(sky, sun_col * vec3(1.0, 0.84, 0.66), toward * 0.5);
 	// [water] Thin-film oil: the mirrored sky shifts through faint rainbow bands at grazing angles.
 	// From the flat surface and broad noise only (the rippled normal made it a pixel speckle).
 	if (oil > 0.001) {
@@ -239,6 +250,8 @@ void fragment() {
 	float nh = clamp(dot(nw, h), 0.0, 1.0);
 	float glint = pow(nh, mix(140.0, 600.0, c)) * mix(0.06, 4.0, c * c) + pow(nh, 60.0) * mix(0.03, 0.12, c);
 	em += sun_col * glint * sun_vis * (1.0 - foam) * (1.0 - scum);
+	// [first-hour] The low sun's glitter path: broad and soft, calm (no sparkle), on any water.
+	em += sun_col * pow(nh, 26.0) * 0.55 * sky_low * sun_vis * (1.0 - foam) * (1.0 - scum * 0.5) * mix(0.75, 1.0, c);
 	em += mix(sky_hor, sky_zen, 0.5) * 0.3 * (1.0 - sky_day) * (1.0 - foam);  // [art1] skylight scattered in the water: no black holes at night
 	if (moon_vis > 0.001) {
 		float nm = clamp(dot(nw, normalize(moon_dir + vw)), 0.0, 1.0);

@@ -361,6 +361,9 @@ static func frame_score(at: Vector3, up: Vector3, f: Vector3, rocket: Vector3, a
 	var rb: float = bear.call(rocket + up * 1.6)
 	var rd: float = (rocket - cam).length()
 	var r_half: float = atan2(4.2, maxf(rd, 1.0))  # the rocket's half width as seen from the camera
+	var w_top: float = 0.0
+	for a0: Array in aims:
+		w_top = maxf(w_top, float(a0[1]))
 	for a: Array in aims:
 		var x: Vector3 = a[0]
 		var w: float = float(a[1])
@@ -368,7 +371,9 @@ static func frame_score(at: Vector3, up: Vector3, f: Vector3, rocket: Vector3, a
 		if absf(b) <= edge:
 			s += w * (1.0 - 0.55 * pow(absf(b) / edge, 2.0))
 		else:
-			s -= w * (absf(b) - edge) / half_h
+			# [first-hour] Out of frame is out of frame: capped, so when two aims cannot share a frame the
+			# heading keeps the heaviest aim (the showpiece) in frame instead of half-facing both.
+			s -= w * (1.0 + (absf(b) - edge) / half_h) if w >= w_top else w * minf((absf(b) - edge) / half_h, 0.35)
 		if absf(b - rb) < r_half and (x - cam).length() > rd:
 			s -= w * 0.6 * (1.0 - absf(b - rb) / r_half)  # the rocket stands in front of it
 	# The rocket: in the frame and off to one side (a foreground piece, not the subject).

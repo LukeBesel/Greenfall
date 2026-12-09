@@ -55,6 +55,8 @@ func _setup() -> void:
 	Bellford.attach(so)  # [bellford] the Wend's banks and bridge (a globe with the river only)
 	if DevHooks.has("base-tour"):  # dev: every base side by side (tools/base_tour.gd)
 		BaseTour.run.call_deferred(self)
+	if DevHooks.has("fh-tour"):  # [first-hour] dev: the first hour's looks from one load (tools/first_hour_tour.gd)
+		FirstHourTour.run.call_deferred(so)
 	if DevHooks.has("soak"):  # dev QA soak (planet/sites/soak_watch.gd)
 		SoakWatch.attach(so)
 	if DevHooks.has("soak") or DevHooks.has("bale-watch"):  # [v10pace] bales heaped on the pad (tools/bale_watch.gd)

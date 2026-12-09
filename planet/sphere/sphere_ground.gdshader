@@ -42,9 +42,9 @@ const vec3 CLEAR_DEEP = vec3(0.008, 0.052, 0.06);
 const vec3 CLEAR_SHALLOW = vec3(0.035, 0.165, 0.135);
 const vec3 SEA_DEEP = vec3(0.004, 0.038, 0.082);
 const vec3 SEA_SHALLOW = vec3(0.025, 0.155, 0.18);
-const vec3 MURKY_DEEP = vec3(0.042, 0.047, 0.033);
-const vec3 MURKY_SHALLOW = vec3(0.088, 0.086, 0.06);
-const vec3 SCUM = vec3(0.17, 0.16, 0.1);
+const vec3 MURKY_DEEP = vec3(0.024, 0.038, 0.054);  // [first-hour] slate, as sphere_water.gdshader
+const vec3 MURKY_SHALLOW = vec3(0.058, 0.076, 0.084);
+const vec3 SCUM = vec3(0.14, 0.15, 0.14);
 const vec3 WD[4] = vec3[](vec3(0.71, 0.12, 0.69), vec3(-0.35, 0.62, 0.70), vec3(0.88, -0.45, 0.15), vec3(-0.6, -0.5, 0.62));
 const float WK[4] = float[](0.698132, 1.102313, 1.847996, 2.991993);
 const float WSP[4] = float[](3.746661, 2.981677, 2.302834, 1.809809);
@@ -119,7 +119,7 @@ void fragment() {
 	float tl = dot(tri(tex_rubble, wpos * 0.09, w), vec3(0.333));
 	float tl2 = dot(tri(tex_rubble, wpos * 0.23 + 3.7, w), vec3(0.333));
 	vec3 trash = mix(vec3(0.07, 0.07, 0.08), vec3(0.4, 0.31, 0.22), smoothstep(0.3, 0.46, tl));
-	trash = mix(trash, vec3(0.74, 0.7, 0.6), smoothstep(0.52, 0.62, tl2) * 0.85);
+	trash = mix(trash, vec3(0.6, 0.56, 0.48), smoothstep(0.55, 0.66, tl2) * 0.7);  // [first-hour] was paler and wider: the far land read as bare sand from the air
 	dirt = mix(dirt, trash, far_k * 0.7) * tint_dirt;
 	vec3 clean = tri(tex_clean, p, w) * vec3(0.95, 0.93, 0.9) * tint_clean;
 	vec3 grass = tri(tex_grass, p * 0.8, w) * vec3(0.85, 1.0, 0.8) * tint_grass;
@@ -260,14 +260,18 @@ void fragment() {
 		// the shallows take all of that cell: the colour step where the near ring ends stays small.
 		float deep = smoothstep(WL, 1.0, wet) * 0.8;
 		vec3 wcol = mix(mix(MURKY_SHALLOW, mix(CLEAR_SHALLOW, SEA_SHALLOW, sea), c), mix(MURKY_DEEP, mix(CLEAR_DEEP, SEA_DEEP, sea), c), deep);
-		wcol = mix(wcol, SCUM, scum_w * 0.45);
+		wcol = mix(wcol, SCUM, scum_w * 0.26);
 		float foam = (1.0 - smoothstep(WL, WL + 0.13, wet)) * smoothstep(WL - 0.05, WL, wet) * (0.5 + 0.5 * far_m);
 		vec3 foam_c = mix(vec3(0.5, 0.5, 0.44), vec3(0.78, 0.85, 0.84), c);
 		float ndv = clamp(dot(nw, vw) + sl * 1.5, 0.0, 1.0);
-		float fres = 0.02 + 0.98 * pow(1.0 - ndv, 5.0);
+		float fres = 0.05 + 0.95 * pow(1.0 - ndv, 4.0);  // [first-hour] as sphere_water.gdshader
 		vec3 rv = reflect(-vw, nw);
 		float el = clamp(dot(rv, up) + sl * 2.0, 0.0, 1.0);
 		vec3 sky = mix(sky_hor, sky_zen, mix(0.3, 0.05, sky_low) + mix(0.7, 0.95, sky_low) * smoothstep(0.0, 0.45, el));
+		vec3 rvh = rv - up * dot(rv, up);  // [first-hour] the low sun's glow in the water (as sphere_water.gdshader)
+		vec3 sdh = sun_dir - up * dot(sun_dir, up);
+		float toward = pow(max(dot(normalize(rvh + vec3(1e-5)), normalize(sdh + vec3(1e-5))), 0.0), 3.0) * sky_low * sun_vis;
+		sky = mix(sky, sun_col * vec3(1.0, 0.84, 0.66), toward * 0.5);
 		float matte = (1.0 - foam * 0.8) * (1.0 - scum_w * 0.6);
 		wem = sky * min(fres, mix(0.9, mix(0.8, 0.88, sky_low), sky_day)) * mix(0.5, mix(0.72, 0.82, sea), c) * matte * mix(1.5, 1.0, sky_day);
 		vec3 hv = normalize(sun_dir + vw);
@@ -276,6 +280,7 @@ void fragment() {
 		float ee = 1.0 / (1.0 / es + lost * 0.5);  // a wider, dimmer glitter path where waves were filtered
 		float glint = pow(nh, ee) * mix(0.06, 4.0, c * c) * (ee / es) + pow(nh, 60.0) * mix(0.03, 0.12, c);  // stagnant water: hardly a glint
 		wem += sun_col * glint * sun_vis * matte;
+		wem += sun_col * pow(nh, 26.0) * 0.55 * sky_low * sun_vis * matte * mix(0.75, 1.0, c);  // [first-hour] the low sun's path
 		wem += mix(sky_hor, sky_zen, 0.5) * 0.3 * (1.0 - sky_day) * (1.0 - foam);  // [art1]
 		if (moon_vis > 0.001) {
 			float nm = clamp(dot(nw, normalize(moon_dir + vw)), 0.0, 1.0);

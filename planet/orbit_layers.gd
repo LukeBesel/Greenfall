@@ -224,5 +224,11 @@ func _process(_delta: float) -> void:
 	if glim == null and Glim.is_found():
 		_sync_glim()
 	sky.fog_scale = 0.27 if so.cam and so.cam.view == "command" else 1.0
+	# [first-hour] The dust is a low layer: from the air (the rocket, a high camera) the eye looks
+	# down through little of it. It was one flat veil that hid the town from the pod and the rocket.
+	var vc: Camera3D = get_viewport().get_camera_3d()
+	if vc and so.globe and so.globe.terrain:
+		var alt: float = vc.global_position.length() - so.globe.terrain.R
+		sky.fog_scale = minf(sky.fog_scale, lerpf(1.0, 0.2, smoothstep(25.0, 220.0, alt)))
 	so.day.stats["local_time"] = sky.time_of_day
 	so.day.stats["daylight"] = sky.daylight
