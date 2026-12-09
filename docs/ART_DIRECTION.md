@@ -3,6 +3,7 @@
 The owner, 8 Dec: "Perfect the vibe and feel / looks. Moon sweeper vibes but don't make it feel like AI. Like a professional
 sci-fi game to clean up this planet." Every art, screens and film track follows this page. If your work and this page disagree,
 this page wins; if this page is wrong, tell the main session and it is changed here, not worked around.
+Rulings since the first issue are marked in place; the log is at the end.
 
 Targets the owner approved: `art/concept/world_target.jpg` (the world), `art/concept/lumi_concept.png` (Lumi).
 Frames of the game as it is (8 Dec tour, software GL, Low, 960x540): `docs/art/review/base/`. Re-render the same tour on any
@@ -28,7 +29,9 @@ completely clean", its growth from a toothbrush to rovers and robot vacuums): th
 | Brick, stone | `#6b4a40` to `#433939` | low saturation; no orange or pink walls |
 | Cardboard, paper, old plastic | `#6c5033`, `#a8875f`, `#b8a98c` | junk is beige, grey and brown first; a few faded reds and blues |
 | Rust, wet wood | `#8a4a2a`, `#4a3c30` | |
-| Water day / dusk / night | `#656866` / `#3c4658` / `#1c2a44` | grey-green, not khaki; always shows the sky |
+| Water on screen, day / dusk / night | `#656866` / `#3c4658` / `#1c2a44` | cold grey-green, never brown or khaki; always shows the sky |
+| Water body colour, noon: dirty / half / clean | `#4a5350` / `#3f5a5e` / `#2f5f6c` | the shader's own colour before the sky is mirrored; dusk: `#333a40` / `#2c3d4a` / `#263f52` |
+| Scum (dirty water only) | `#7a7868` film | a thin matt surface film in patches by the shore: 35% opacity at most, 15% of the water at most when dirty, 5% half clean, none clean. Never a body colour |
 | Living green: shade / mid / lit | `#3d5a2a` / `#5c7a3a` / `#8fa24e` | olive and moss, never lime; flowers are small and few |
 | Hardware shell (Settler white) | `#d9d2c4` | warm off-white; never pure white; stained from the ground up |
 | Hardware dark (graphite) | `#2b2d30` | frames, joints, rubber, visor surrounds |
@@ -38,6 +41,9 @@ completely clean", its growth from a toothbrush to rovers and robot vacuums): th
 
 Numbers every play frame must meet (`tools/frame_stats.py`): day mean 85-125, saturation 0.25-0.38, ground band 55-100;
 dusk mean 60-95, ground 40 or more; night mean 40-65, p5 10 or more, ground 35 or more; crushed and clipped under 0.5% each.
+The ground numbers are for hard ground (paving, asphalt, pads). Soil and plants are darker by nature: cleaned ground reads 30 or more at
+dusk and 28 or more at night, and gets there from the damp earth mirroring the sky and the low sun raking it, not from a brighter fill.
+The sky is not exempt from the saturation limit: zenith at noon about `#5880ba`, never a cobalt `#1f72cc`.
 Nothing in the world is more saturated than S 0.6 except the accents of section 4, small flowers and lit lamps.
 
 ## 3. Materials: eight, used everywhere
@@ -136,3 +142,11 @@ Render the tour on your branch, put your frame beside the same view in `docs/art
 `docs/art/review/target_world.jpg`, and ask: is it calmer, is the palette tighter, can I name every object, does it meet the
 numbers of section 2, is every accent used for its one meaning? A0 reviews each push and sends numbered findings, worst first.
 Nothing here has been seen on a real GPU (Metal, Forward+, High): colours and values are judged on software GL at Low.
+
+## Rulings log
+- 9 Dec: cleaned ground at dusk (asked by the integrator for A2 and A4). A2's dark damp earth stays as it is; the dusk fill is not raised
+  (the yard would over-lift); the bible's floor for soil and plants is 30 at dusk, 28 at night (section 2). A4 reaches it with sky
+  reflection on the damp earth and puddles and a raking warm key, as in the target picture.
+- 9 Dec: polluted water is cold grey-green with scum only as a thin surface film; it clears to a blue-grey teal as the land round it is
+  cleaned. Values in section 2. Brown-olive body colours are out.
+- 9 Dec: the noon sky's zenith is inside the saturation limit (section 2).
