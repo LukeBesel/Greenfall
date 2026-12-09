@@ -54,7 +54,6 @@ static func run(fa: Fauna) -> void:
 				a = _conjure(fa, sid)
 				if a:
 					print("[tour] %s: none had come; one put down for the frame" % tag)
-					await _frames(tree, 20)
 			if a == null:
 				print("[tour] %s: none here (%s)" % [tag, str(fa.census())])
 				continue
@@ -142,7 +141,9 @@ static func _conjure(fa: Fauna, sid: String) -> Fauna.Animal:
 			var p: Vector3 = fa._lumi_pos + Vector3(cos(TAU * k / 8.0), 0, sin(TAU * k / 8.0)) * (6.0 + 8.0 * ring)
 			var h: int = fa._hex_at(p)
 			if h >= 0 and fa._spawn("tour_%s_%d_%d" % [sid, ring, k], {"sp": sid, "hex": h}):
-				return _nearest(fa, sid)
+				var a: Fauna.Animal = fa.animals[-1]
+				a.hold = true  # the planner would send it away at once (it did not come by the rules)
+				return a
 	return null
 
 
