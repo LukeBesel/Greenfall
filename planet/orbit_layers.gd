@@ -92,7 +92,8 @@ func _build() -> void:
 		if g.site_manager:
 			var pid: String = g.site_manager.planet_id
 			for i: int in g.site_manager.sites.size():
-				out.append(HubPlan.hub_name(pid, i) if HubPlan.has_plan(pid) and HubPlan.listed(pid, i) else "")
+				var known: bool = hub_named(pid, i, so.sites != null and so.sites.rocket_unlocked())
+				out.append(HubPlan.hub_name(pid, i) if HubPlan.has_plan(pid) and HubPlan.listed(pid, i) and known else "")
 		return out
 	survey.pod_dir = func() -> Vector3:  # [v2map] the crashed pod's smoke plume
 		var site: Node3D = g.start_site
@@ -183,6 +184,13 @@ func map_areas() -> Array:
 		var nm: String = HubPlan.hub_name(pid, i) if plan else ""
 		out.append({"name": nm if nm != "" else tr("Base %d") % (out.size() + 1), "ok": rc.x, "n": rc.y, "kind": kind, "here": i == sm.nearest})
 	return out
+
+
+## Whether the map's globe writes a base's name under its sprout. A base Lumi has not found is a
+## locked "?" in the map's list, so the globe keeps its name back too, until there is a rocket to
+## fly there (the rocket's list names the next base).
+static func hub_named(pid: String, site: int, has_rocket: bool) -> bool:
+	return HubPlan.is_home(pid, site) or HubPlan.woken(site) or HubPlan.seen(site) or has_rocket
 
 
 ## [v10ui] The first clean hex: one line that points at the map (once per save).
