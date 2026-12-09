@@ -47,12 +47,21 @@ func setup_globe(g: Node) -> void:
 			_tint(c))
 	EventBus.hex_cleaned.connect(_on_clean)
 
+	# [water] life: junk afloat on polluted cells; reeds, lily pads and shore rocks on clean shallows
+	# (planet/sites/water_life.gd; it follows the same near ring and frees with these cells).
+	var life := WaterLife.new()
+	life.name = "WaterLife"
+	add_child(life)
+	life.setup(self, g)
+
 
 func _on_near(added: PackedInt32Array, removed: PackedInt32Array) -> void:
 	for c: int in removed:
 		if _cell.has(c):
 			(_cell[c] as Node).queue_free()
 			_cell.erase(c)
+			_clar.erase(c)
+			_clar_fly.erase(c)
 			_fish = _fish.filter(func(f: Dictionary) -> bool: return int(f["cell"]) != c)
 	var h: int = Hitch.t()
 	for c: int in added:
@@ -109,16 +118,20 @@ func _build(c: int) -> void:
 		mi.material_override = dm
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mi.transform = xf
+	# [water] Ocean or lake (sphere_water.gdshader); dev: --water-sea=0..1 forces it (the ocean look on a near lake).
+	mi.set_instance_shader_parameter("sea", DevHooks.get_f("water-sea", 1.0) if DevHooks.has("water-sea") else _sea_of(c))
 	add_child(mi)
 	_cell[c] = mi
-	_tint(c)
+	_tint(c, true)
 	if _clear(c):
 		_stock_fish(c)
 
 
 ## [v4world] Shore and depth at a ground direction: r = 1 at the waterline fading out ~4 m onto
 ## the water, g = 0 at the bank to 1 about SHORE_DEEP_M out (the deep middle of a lake).
+## [water] b = metres to land / SHORE_B_M (0 at the waterline): the shader's waves lapping in.
 const SHORE_DEEP_M: float = 22.0
+const SHORE_B_M: float = SHORE_DEEP_M + 10.0  # the search reach; sphere_water.gdshader SHORE_B_M
 var _shore_cache: Dictionary = {}
 
 
@@ -134,7 +147,7 @@ func _shore_col(d: Vector3) -> Color:
 		# Distance to that land cell's edge, about its centre distance less its inradius.
 		land_m = minf(land_m, grid.centers[o].angle_to(d) * terrain.R - _inradius())
 	land_m = maxf(land_m, 0.0)
-	var col := Color(1.0 - smoothstep(0.0, 4.5, land_m), smoothstep(1.5, SHORE_DEEP_M, land_m), 0.0, 1.0)
+	var col := Color(1.0 - smoothstep(0.0, 4.5, land_m), smoothstep(1.5, SHORE_DEEP_M, land_m), clampf(land_m / SHORE_B_M, 0.0, 1.0), 1.0)
 	if _shore_cache.size() > 20000:
 		_shore_cache.clear()
 	_shore_cache[key] = col
@@ -244,11 +257,97 @@ static func _c(v: Variant) -> Color:
 	return Color.WHITE
 
 
-## Clarity from the cell's junk: a cleaned lake goes clear.
-func _tint(c: int) -> void:
+## Clarity from the cell's junk: a cleaned lake goes clear. [water] It eases there (_ease_clarity)
+## so cleaning visibly clears the water; snap for a new surface.
+func _tint(c: int, snap: bool = false) -> void:
 	var mi: MeshInstance3D = _cell[c]
 	var clear: float = 1.0 - cells.junk[c]
-	mi.set_instance_shader_parameter("clarity", clear)
+	if snap or not _clar.has(c):
+		_clar[c] = clear
+		_clar_fly.erase(c)
+		mi.set_instance_shader_parameter("clarity", clear)
+		return
+	var fly: Variant = _clar_fly.get(c)
+	if fly == null and absf(clear - float(_clar[c])) < 0.002:
+		return
+	_clar_fly[c] = [clear, 0.0 if fly == null else float((fly as Array)[1])]  # keeps its speed on a retarget
+
+
+## [water] The clean-up moment: each cell in flight moves its clarity toward the target as a
+## critically damped spring (no overshoot, no jolt when the target moves on), stepped exactly so a
+## long frame cannot overshoot: about 95% of the way in 2.4 s.
+const CLEAR_EASE_W: float = 2.0
+var _clar: Dictionary = {}  # cell -> the clarity its surface shows now
+var _clar_fly: Dictionary = {}  # cell -> [target, speed], only cells still easing
+
+
+func _ease_clarity(dt: float) -> void:
+	if _clar_fly.is_empty() or dt <= 0.0:
+		return
+	var w: float = CLEAR_EASE_W
+	var e: float = exp(-w * dt)
+	for c: int in _clar_fly.keys():
+		var mi: MeshInstance3D = _cell.get(c)
+		if mi == null or not is_instance_valid(mi):
+			_clar_fly.erase(c)
+			continue
+		var f: Array = _clar_fly[c]
+		var to: float = f[0]
+		var y: float = float(_clar[c]) - to
+		var v: float = f[1]
+		var k: float = v + w * y
+		y = (y + k * dt) * e
+		v = (v - w * k * dt) * e
+		if absf(y) < 0.002 and absf(v) < 0.01:
+			y = 0.0
+			_clar_fly.erase(c)
+		else:
+			_clar_fly[c] = [to, v]
+		_clar[c] = to + y
+		mi.set_instance_shader_parameter("clarity", to + y)
+
+
+## [water] Ocean or lake: how big the connected body of water a cell lies in is, by a flood fill
+## that stops at SEA_CELLS (the ocean has more; a full fill would walk all of it). Every cell the
+## fill reaches is cached, so a body is filled about once. Sizes round the start (--lake-view
+## prints them): the ocean by Garden Row ~13700 cells, the big lake by the start ~5100, then 2300,
+## 1600 and smaller, so lakes up to LAKE_CELLS stay lakes (0) and SEA_CELLS and over are sea (1).
+const LAKE_CELLS: int = 6000
+const SEA_CELLS: int = 10000
+var _sea := PackedFloat32Array()  # cell -> 0..1, -1 not filled yet
+
+
+func _sea_of(c: int) -> float:
+	if _sea.size() != cells.n:
+		_sea.resize(cells.n)
+		_sea.fill(-1.0)
+	if _sea[c] >= 0.0:
+		return _sea[c]
+	var body: PackedInt32Array = water_body(grid, cells, c, SEA_CELLS)
+	var v: float = smoothstep(float(LAKE_CELLS), float(SEA_CELLS), float(body.size()))
+	for o: int in body:
+		_sea[o] = v
+	return v
+
+
+## Water cells joined to c through water neighbours (c first), at most about `cap` of them.
+## Reads the grid's neighbour table directly: neighbors() makes an array per cell.
+static func water_body(g: SphereGrid, cs: SphereCells, c: int, cap: int) -> PackedInt32Array:
+	var out := PackedInt32Array([c])
+	var seen := PackedByteArray()
+	seen.resize(cs.n)
+	seen.fill(0)
+	seen[c] = 1
+	var i: int = 0
+	while i < out.size() and out.size() < cap:
+		var a: int = out[i]
+		for k: int in g.nbr_count[a]:
+			var o: int = g.nbr[a * SphereGrid.MAX_N + k]
+			if seen[o] == 0 and cs.state[o] == 5:
+				seen[o] = 1
+				out.append(o)
+		i += 1
+	return out
 
 
 func _clear(c: int) -> bool:
@@ -308,6 +407,7 @@ func _new_jump(fish: Dictionary) -> void:
 
 func _process(_delta: float) -> void:
 	_sky_tick(_delta)  # [v4world]
+	_ease_clarity(_delta)  # [water]
 	if _fish.is_empty():
 		return
 	var t: float = Time.get_ticks_msec() * 0.001
@@ -410,3 +510,17 @@ static func dev_view(so: SliceOrbit) -> void:
 		hc.look_at_from_position(eye, at + to_w * hh * 1.4, up)
 		hc.current = true
 	print("[lake-view] Lumi on the shore of lake cell %d, %.0f m from the start, facing the water" % [best, bd * g.terrain.R])
+	# [water] The sizes of the water bodies round the start (how SphereWater tells ocean from lake).
+	var seen: Dictionary = {}
+	var sizes: Array[int] = []
+	for c1: int in g.grid.cells_within(from, 2500.0):
+		if g.cells.state[c1] == 5 and not seen.has(c1):
+			var body: PackedInt32Array = water_body(g.grid, g.cells, c1, 20000)
+			for o: int in body:
+				seen[o] = true
+			sizes.append(body.size())
+	sizes.sort()
+	sizes.reverse()
+	var t0: int = Time.get_ticks_usec()
+	var cap_n: int = water_body(g.grid, g.cells, best, SEA_CELLS).size()
+	print("[lake-view] water bodies within 2.5 km (cells): %s; this lake %d (a capped fill: %d cells in %d us)" % [str(sizes.slice(0, 12)), water_body(g.grid, g.cells, best, 20000).size(), cap_n, Time.get_ticks_usec() - t0])
