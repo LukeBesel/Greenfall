@@ -101,3 +101,7 @@ Frames: `docs/qa/guide/steps_day_newart.jpg` (day, the checklist's first and las
     the screen's left edge (and the trail, which starts behind Lumi here). The pad's own painted amber arrows on the ground
     sit beside it and are far larger: once the guide turns amber they will read as the guide (A3/A5).
   - The clarity log now prints `drawn: beam + trail` while the trail's arrows draw.
+- Controller only, the opening to the first robot (`--walk-opening --walk-opening-pad --walk-opening-no-reload`, headless, on
+  ab77153): 161 checks pass, 4 fail, all in the prompts' key names (G4: `ui/key_hints.gd`, the prompt's glyph), none in the
+  guide: the key strip shows "M map", "V lens", "G goals" on a pad, and at the first step the workbench prompt reads
+  "E   Fix the workbench" where the pad's A is meant. The card, the beam and the steps themselves are the same as on keys.
