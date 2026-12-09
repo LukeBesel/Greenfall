@@ -35,7 +35,7 @@ for m in list(bpy.data.meshes):
 MATS = {}
 _src = open(AURORA).read()
 _want = {"mat", "link", "from_bm", "apply_mods", "smooth", "xform", "rbox", "cyl", "torus", "lathe", "tube", "boolean",
-	"groove", "join", "mirror_x", "prism", "with_material", "loop_tube", "rrect_loop", "curvature", "sstep", "write_glb"}
+	"groove", "join", "mirror_x", "prism", "with_material", "remap", "loop_tube", "rrect_loop", "curvature", "sstep", "write_glb"}
 _mod = ast.parse(_src)
 _mod.body = [n for n in _mod.body if isinstance(n, ast.FunctionDef) and n.name in _want]
 import json
@@ -638,6 +638,19 @@ def ray_ao(o, tree, reach=0.22):
 		out.append(max(0.0, 1.0 - 2.2 * hit / len(DIRS)))
 	return out
 
+
+# [a1] Draw budget (docs/PERFORMANCE.md: a worker near the camera is 8k triangles and 16 surfaces;
+# a crew of 26 drew 346k triangles): the bolts and axles that were their own "steel" surface on a
+# part share its main material, and each part is thinned to what reads at play distance (a worker
+# is about 30 px tall there). The far mesh is built from boxes above and is not touched.
+FOLD = {"base": {"steel": "dark"}, "body": {"steel": "dark"}, "bucket": {"steel": "bucket"}, "fork": {"steel": "accent"}}
+LEAN = {"body": 0.5, "tyre": 0.58, "boom": 0.6, "bucket": 0.62, "base": 0.6, "clamp_l": 0.7, "clamp_r": 0.7}
+for o in objs:
+	k_ = o.name[3:]
+	if k_ in FOLD:
+		remap(o, FOLD[k_])
+	if k_ in LEAN:
+		decimate(o, LEAN[k_])
 
 for pre in ("sc", "hb"):
 	group = [o for o in objs if o.name.startswith(pre + "_") and not o.name.endswith("_far") and not o.get("lamp")

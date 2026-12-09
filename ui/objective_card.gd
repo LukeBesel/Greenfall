@@ -15,7 +15,9 @@ extends PanelContainer
 
 const W: float = 300.0
 const PIC: float = 56.0
-const ACCENT := Color(0.55, 0.9, 1.0)
+## [guide] Amber is "your next step" (docs/ART_DIRECTION.md section 4: the goal card's mark; cyan is
+## Lumi's only): the picture, the pips and the bar were cyan, and so was the card's border.
+const ACCENT := Color("#ffb342")
 const WHY := Color(0.78, 0.8, 0.79)
 const HINT := Color(1.0, 0.82, 0.45)  # [v3clear] a situation hint (amber)
 const WHY_S: float = 8.0
@@ -28,6 +30,8 @@ var _pic: StepIcons.Picture
 var _count: Label
 var _title: Label
 var _why: Label
+var _key_chip: PanelContainer
+var _key_label: Label
 var _hint: Label
 var _hint_row: HBoxContainer
 var _hint_pic: StepIcons.Picture
@@ -60,7 +64,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	custom_minimum_size = Vector2(W, 0)
 	size_flags_horizontal = Control.SIZE_SHRINK_END
-	var sb := UITheme.box(Color(0.025, 0.035, 0.045, 0.72), Color(0.55, 0.9, 1.0, 0.24), 1, 12, 0)
+	var sb := UITheme.box(Color(0.025, 0.035, 0.045, 0.72), UITheme.RUST, 1, 12, 0)  # [guide] a hairline border, no colour
 	sb.content_margin_left = 12
 	sb.content_margin_right = 12
 	sb.content_margin_top = 10
@@ -83,6 +87,19 @@ func _ready() -> void:
 	_title.custom_minimum_size = Vector2(tw, 0)
 	# [v10ui] Never cut with "…" (owner: "press E at the what?"): the title wraps and the card grows.
 	vb.add_child(_title)
+	_key_chip = PanelContainer.new()  # [guide] the key of a checklist line, as a chip under the title
+	var kb := UITheme.box(Color(0, 0, 0, 0.35), Color(ACCENT, 0.9), 1, 5, 0)
+	kb.content_margin_left = 8
+	kb.content_margin_right = 8
+	kb.content_margin_top = 1
+	kb.content_margin_bottom = 1
+	_key_chip.add_theme_stylebox_override("panel", kb)
+	_key_chip.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_key_chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_key_label = UITheme.label("", 15, ACCENT)
+	_key_chip.add_child(_key_label)
+	_key_chip.visible = false
+	vb.add_child(_key_chip)
 	var prow := HBoxContainer.new()  # the one progress element and its number
 	prow.add_theme_constant_override("separation", 8)
 	prow.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -180,6 +197,16 @@ func _menu_open() -> bool:
 	return w != null and w.has_method("any_modal_open") and bool(w.call("any_modal_open"))
 
 
+## [guide] At a far base that is not awake yet, the card's second line is that base's own step
+## ("Clean hexes round this base. Then wake its Windpump.", Objectives._far_step): it is what to do
+## here, not a reason, so it does not fold away. (Rendered on arrival at Garden Row: "Wake base 2 of
+## 6", two price chips, and nothing on screen said what to do first.)
+static func why_stays(ob: Objectives, def: Dictionary) -> bool:
+	if ob == null or str(def.get("key", "")) != "hubs_woken":
+		return false
+	return not (ob.call("_far_step", def) as Dictionary).is_empty()
+
+
 ## The goals key unfolds the card (the why and the full title).
 func expanded() -> bool:
 	var gp: Node = get_parent()
@@ -248,7 +275,7 @@ func _set_texts(def: Dictionary) -> void:
 	if t[1] != _why.text and _why.text != "" and _step_t >= WHY_S:
 		_step_t = 0.0  # [clarity] the why changed under a folded card (a far base's next step, plans that arrived): show it
 	_why.text = t[1]
-	_why.visible = _why.text != "" and (big or _step_t < WHY_S)
+	_why.visible = _why.text != "" and (big or _step_t < WHY_S or why_stays(objectives, def))
 	# The price of the step, when it is short: chips (the sentence it used to say is dropped).
 	if objectives and objectives.has_method("step_price"):
 		var pr: Dictionary = objectives.step_price()
@@ -356,9 +383,37 @@ static func icon_of(def: Dictionary) -> String:
 
 
 ## [v2guide] Sets (or clears, with "") the sub-step shown in place of the objective; plain text.
-func set_substep(text: String, pr: Array = [-1.0, ""], pic: String = "") -> void:
+## [guide] The key a checklist line ends in ("Fix the workbench  E"), split off the title and shown
+## as a chip under it: the bare letter wrapped onto a line of its own. Returns [title, key]; key is
+## "" when the line does not end in the glyph.
+static func split_key(text: String, glyph: String) -> Array[String]:
+	var t: String = text.strip_edges()
+	if glyph == "" or not t.ends_with(glyph) or t.length() <= glyph.length():
+		return [t, ""]
+	var head: String = t.substr(0, t.length() - glyph.length()).strip_edges()
+	if head == "" or t[t.length() - glyph.length() - 1] != " ":
+		return [t, ""]  # the glyph is the tail of a word, not a key on its own
+	return [head, glyph]
+
+
+## [guide] The last key glyph of a checklist line as the game sends it (Tutorial.glyphs_bb colours
+## each "[color=#...]E[/color]"), "" when it has none.
+static func key_of(bb: String) -> String:
+	var a: int = bb.rfind("[color=")
+	var b: int = bb.rfind("[/color]")
+	if a < 0 or b < a:
+		return ""
+	var open_end: int = bb.find("]", a)
+	return bb.substr(open_end + 1, b - open_end - 1).strip_edges() if open_end > 0 and open_end < b else ""
+
+
+func set_substep(text: String, pr: Array = [-1.0, ""], pic: String = "", key: String = "") -> void:
 	substep_progress = pr
 	substep_pic = pic if text != "" else ""
+	var sk: Array[String] = split_key(text, key)
+	text = sk[0]
+	_key_chip.visible = sk[1] != "" and text != ""
+	_key_label.text = sk[1]
 	if text == substep:
 		return
 	substep = text

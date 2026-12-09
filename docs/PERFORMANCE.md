@@ -797,3 +797,187 @@ hitches here. What it adds is **draw calls**: more surfaces and more shadow cast
 
 Not measured here: anything on the Mac (Metal, Forward+, High), the regrowth at late game, a base
 with 10+ of the new robots working, the far bases' new pads.
+
+## Model textures: VRAM-compressed, with mipmaps (8 Dec 2026, [perf])
+
+386 textures of the vendor models (`art/vendor/polyhaven/models/*/textures`: every junk kind and
+street prop) were imported lossless and without mipmaps. An editor on a real GPU turns such
+textures into VRAM-compressed ones the first time it draws them (`detect_3d/compress_to=1`); the
+builds come from headless imports (CI, here), where that never happens. So the game shipped them
+as RGBA8: 4 MB of video memory per 1k map, a PNG/WebP decode at every load, and no mipmaps (small
+far junk aliases). They now have the settings the ground textures already had (CLAUDE.md "Assets"):
+`compress/mode=2`, `mipmaps/generate=true`, `compress/normal_map=1` on the 125 normal maps.
+
+| Measured here (software GL, Low, 960x540; headless for the file loads) | Before | After |
+|---|---|---|
+| Texture memory at the fixed views | 1366 MB | 381 MB |
+| Video memory | 1678 MB | 693 MB |
+| Peak process memory, rendered run | 4.2-6.3 GB | 3.2 GB |
+| The 61 models the globe build loads (files, headless) | 3771 ms | 267 ms |
+| Slice built, rendered (`built=`) | 11.3-11.5 s | 7.0 s |
+| Draw calls / primitives at the views | 959 / 1055 / 660 / 987 | 960 / 1055 / 660 / 983 (same) |
+| The ten view frames, mean difference from the lossless frames | 0.2-2.3 of 255 between two lossless runs | 0.2-2.4 (street 4.7) |
+| Imported files of these textures | 737 MB | 714 MB S3TC + 714 MB ETC2 |
+
+Board (yard and street, before over after, looked at: same picture, far junk a little calmer):
+`docs/qa/tex_vram_views.jpg`.
+
+Export size: Windows and Linux ship S3TC only (about the same as before). The macOS preset is
+"universal" with both formats, so its build grows by about 700 MB before zipping. The owner's Mac
+is Apple Silicon (ETC2/ASTC); an arm64-only macOS preset with `texture_format/s3tc_bptc=false`
+would take that back and drops Intel Macs: a decision for the owner, not taken here.
+Not verified: the Mac itself (Metal reads ETC2 natively on Apple Silicon; no frame here says so).
+
+## Load frames, the guard's "lumi" view, a full crew (9 Dec 2026, [perf], main line 357f8d9+ with the art in)
+
+**The 5 s load frame was headless only.** Headless runs may not make meshes on worker threads
+(`BuildBudget.threads_ok`), so the preload's worker task (61 model files, their merged and "lite"
+meshes) and the junk view's mesh warm-up ran on the main thread as one piece each: 4.8-5.2 s and
+0.8-2.5 s frames in `--load-report`, by construction. Both now do one model at a time with a yield
+when there is no thread (`planet/orbit_preload.gd` `warm`, `planet/orbit/sphere_junk_view.gd`).
+`--load-report` also prints which yields the build's frames went to (`[budget] frames handed back,
+by yield`).
+
+| Load, new game | Before | After |
+|---|---|---|
+| Headless: `[loader] ready`, longest frame | 16-17 s, 4.8-5.2 s | 8.0 s, 181 ms (longest build slice 152 ms) |
+| Rendered, software GL, warm caches: slice built / longest build slice | 11.3-11.5 s / 220 ms | 7.1-7.5 s / 216-222 ms |
+| Rendered: `[loader] ready` / its longest frame | 27-83 s / 4-33 s | 21.3-21.7 s / 3.3-3.5 s; cold caches 80 s / 36 s |
+
+(The headless and build gains are mostly the model textures above; the frame is the slicing.)
+What the rendered numbers say about a real GPU: the build's own longest main-thread slice is about
+0.2 s; every longer frame is the shader warm-up stage, which on software GL compiles and draws 480
+materials on the CPU. How long that frame is on Metal is the one load number only the Mac can give.
+The first run after a reboot built in 48 s here (cold disk and driver caches): not a game cost.
+
+**For the art guard's perf check** (proposal, `tools/art_guard.py` is main's): compare the
+headless `longest build slice` (now a real number: 152 ms) and, in the render pass, `built=` and
+`longest build slice` from a `--load-report` on the views run. Do not compare `[loader] ready` or
+`longest frame` from a rendered run: they are the software warm-up frame, 3 to 36 s by cache state.
+
+**The guard's "lumi" view: 2139 draw calls was the loading screen.** `run_views` waited 20 s of
+wall time after the build; on a cold box the loader's warm-up frame alone lasts longer, so the
+first view was counted with the loader's 3D vignette and warm-up meshes still drawn. It now waits
+for `Loader.busy()` to end first. Cold caches (warm-up frame 36 s): lumi 1046 draw calls, 1171
+objects; warm: 1044. Main before the art: 959. The baseline in `docs/art_baseline.json` still
+holds 2139 for that view: it needs re-recording (through the main session).
+
+**A full crew** (`--robots=scoopie:8,haulbug:6,drip:4,seedling:4,multibot:4`, 26 robots at base 1):
+
+| | No robots | 26 robots | Before the art, 26 robots |
+|---|---|---|---|
+| Draw calls / primitives at the play camera (rendered, software GL, Low) | 960 / 2.42M | 1445 / 2.48M | not rendered |
+| Crew census, all within 30 m (headless): meshes / surfaces / shadow casters / triangles | | 780 / 1090 / 714 / 346k | 1658 / 1718 / 1628 / 83k |
+| Main-thread CPU per frame, headless, this box | 3.8 ms | 8.3 ms | |
+
+The new robots are 13k triangles each instead of 3k but half the meshes and less than half the
+shadow casters, and each has a far mesh from 34 m (`robots/robot_visual.gd` `FAR_M`, 2 draws), so
+a crew spread over the yard costs about 19 draw calls a robot at the play camera. Left to cut:
+within 34 m a robot is 30 meshes and 27 shadow casters (suggested budget for the art track: 12 meshes, 6 shadow casters).
+The script side is 0.17 ms a robot a frame here; 26 robots are over half the frame's CPU.
+
+**Regrowth, start area fully grown** (`--life-clean=6,5 --life-grown`, headless census): the flora
+(`CellVerdure`) is 34 MultiMeshes, 1461 instances, 33k triangles, 87 estimated draws: small. The
+same view's town life is larger: `HubFrame` 302 surfaces and 547k triangles (201 and 169k on a new
+game), and a `cine` group of 292 single meshes with 345 shadow casters (about 1070 draws): the
+next thing to batch in a green town. Not rendered yet.
+
+A merge that brings new models needs two import passes (`tools/run_tests.sh` now runs two): after
+one, Lumi's `.glb` was still the old import and every start printed a SCRIPT ERROR.
+
+Test time on the merged line (9 Dec): 32 jobs now (other tracks added seven). Full run 1784 s with
+two new long jobs (`planet_music` 561 s, `walk_screens` 441 s) starting last; they are in `FIRST`
+now. Sum of job time 5534 s plus GUT: about 25 minutes on four cores (not yet run in the new order). A long new step belongs in `FIRST`.
+
+## Batch 5, "cine", the 46 s frame, where Low stands (9 Dec 2026, [perf], on wt/batch5 6131a38)
+
+All software GL (Low, 960x540) or headless; no Mac number.
+
+**Batch 5 at the guard's views** (main ed7c4f8 + perf before; wt/batch5 after):
+
+| View | Draw calls | Objects | Primitives |
+|---|---|---|---|
+| lumi | 1044 -> 1039 | 1171 -> 1167 | 2.46M -> 2.47M |
+| yard | 1128 -> 1111 | 1256 -> 1242 | 2.75M -> 2.76M |
+| town | 715 -> 705 | 834 -> 827 | 2.15M -> 2.16M |
+| street | 991 -> 976 | 1132 -> 1119 | 2.81M -> 2.81M |
+| dusk / night: lumi, yard, town | 726, 808, 707 / 723, 807, 708 -> 726, 798, 701 / 723, 799, 698 | | 1.92-2.25M, same |
+
+Texture memory 427 MB before and after. Slice built 7.1-7.5 s -> 8.0 s; longest build slice 216 ->
+264 ms. Boost walk, headless: 0 frames over 30 ms in 75 s (mean 3.7-4.6 ms). So the batch costs
+nothing that shows at these views. Its three effects:
+- **Clean trail** (`art/clean_trail.gd`): no geometry; one 256 px single-channel map (64 KB) the
+  ground shader reads, redrawn within 1.2 ms a frame. Sweeping under autoplay: mean 4.7 ms a
+  frame; of 67 frames over 30 ms in 120 s, 63 are the autoplay bot's own planning (`autoplay
+  manage`: the test tool, not the game), none is the trail's.
+- **Regrowth**, start area fully grown: 34 MultiMeshes, 1461 instances, 33k triangles, 87 estimated
+  draws (unchanged). The green town's `HubFrame` went from 302 surfaces / 547k triangles to 261 /
+  394k in the batch.
+- **Beam**: not in a standing census; not measured apart.
+
+**"cine"** in the census is not town life. It is the story stage (`story/space_stage.gd`, opened
+by `story/cine.gd` `open_stage`: the film track's): a SubViewport with its own world holding a
+second Lumi and 262 single meshes. `--life-clean=6,5 --life-grown` finishes the area, a story beat
+opens the stage, and the main view's 3D is off while it shows (`disable_3d`); `close_stage` frees
+it. It is never drawn on top of the town, so there is nothing to batch for play.
+
+**The 46 s frame in `walk_travel` at Stack Works is the walk's own check**, not the game:
+`tools/walk_travel.gd` calls `HexAudit.far_hub` in one frame ("N finishable hexes within 100 m").
+That is the same work as `hex_audit_hubs` (9 minutes for nine hubs): for each piece
+`TargetReach.reach` floods outward over 1 m steps, about 460 ground tests a piece and 200 pieces a
+hex, each test sampling the terrain height five times in script (measured over 6 hexes: 555k
+tests; slope test 89% of the time, cell lookup 6%, building test 5%). No result-identical shortcut
+was found: the flood's grid is laid in each piece's own frame, so nothing is shared between
+pieces. A cut needs its owner's say (a reach cache per 1 m ground cell changes verdicts at cell
+edges) or a height function in native code.
+
+**Where Low stands.** Low differs from High in effects, shadow distance and triangles, not in
+draw calls (headless census at the start, estimated):
+
+| | Low | High |
+|---|---|---|
+| Estimated draws / surfaces / shadow-casting surfaces | 3159 / 1256 / 647 | 3308 / 1330 / 648 |
+| Triangles at LOD 0 | 2.96M | 4.75M |
+| Ground litter | 164 draws, 303k | 310 draws, 1.18M |
+| Largest groups on Low (triangles) | street furniture 368k, town props 217k, Lumi 196k, hub frame 170k, wrecks 121k, road plates 113k | same |
+
+So on a weak GPU Low saves fill and effects but draws the same 1000-odd calls a frame as High.
+Proposal for a Low that stays playable (not built: each step changes the look and has to be
+rendered and looked at; the CPU side cannot be judged on this box):
+1. no shadows from props under about 0.5 m on Low (647 casters: Lumi 96, hub frame 141, town props
+   78, crash site 44; buildings and Lumi's body keep theirs);
+2. Lumi's far mesh sooner on Low (16 surfaces instead of 124);
+3. street furniture and road plates on their lighter LOD from 40 m (481k triangles, no shadows);
+4. the `apply` budget and ring radii are already trimmed (`planet/orbit_quality.gd`).
+
+## The speed test: F9 (9 Dec 2026, [perf])
+
+The Mac's numbers are the gap in everything above, so the game can now take them itself.
+**F9 in play** (the pause menu shows "F9: speed test" in its corner) runs a fixed route at the
+home base at the current quality, about 70 seconds, then shows a card (`docs/qa/bench_card.jpg`):
+frames a second (average, the slowest 1%), the longest frame, draw calls, video and texture
+memory, preset, window size, render scale, renderer, graphics card, this session's load time with
+its build part and its longest shader warm-up frame, and frames a second per part of the route.
+It writes `user://perf_report.json` (on a Mac: `~/Library/Application Support/Greenfall/`) and puts
+a one-line summary on the clipboard. F9 or Esc stops the route early or closes the card.
+
+- **Route** (`systems/perf_bench.gd` `ROUTE`, played with the game's own input actions): stand 8 s,
+  walk a circle in the yard 14 s, boost down the main street 14 s, look over the lake 8 s, scoop
+  10 s, open and close the map 8 s. Vsync and the frame cap are off for the route and put back.
+- **Nothing is kept.** The whole game state is taken as a save in memory first; afterwards it is
+  put back and the world rebuilt from it behind the loading screen. While the test holds the
+  state `SaveManager.save_game()` saves nothing. The player gets the game a Continue at that
+  moment would give (so what a save does not hold, such as a running world event, is not kept).
+- **It needs** the game loaded, no screen open, no flight, and Lumi within 300 m of the home pad;
+  otherwise one line says why.
+- `--bench` runs it once the game is up, prints the summary and quits (for a CI job on a Mac, if
+  there is one). `--bench-scale=F` shortens the route, `--bench-shot=PNG` (rendered) saves the card.
+- **Check:** `tools/check_bench.sh` (job `bench` in `tools/check_exit.sh`): a new game goes
+  through one plain load, a real F9 key event starts the test, and the save and Lumi's place
+  afterwards must be those of the plain load (three clocks apart: play time, time of day, the
+  planet's spin, within 2 s); the route must have moved Lumi, scooped junk and opened the map; the
+  card, the hint and the report must be there. `tools/check_bench.sh --fault` keeps what the route
+  did and fails ("Lumi (..) -> (..)"). Headless and software GL run it; their numbers are not
+  judged and the card says they mean nothing. `tests/test_perf_bench.gd`: the arithmetic.
+- **What to ask the owner for:** press F9 once at High and once at Low at the home base, and paste
+  the two lines. The warm-up frame in the line is the load number this box cannot give.

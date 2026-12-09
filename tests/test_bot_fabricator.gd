@@ -96,7 +96,7 @@ func test_builds_robots_pays_and_stops_at_the_cap() -> void:
 		f.tick(bs * 0.5)
 		f.tick(bs * 0.5 + 0.01)
 	assert_eq(crew.robots().size(), 6, "stops at the fleet cap")
-	assert_eq(f.status, "Fleet full.")
+	assert_eq(f.status, "No room for more robots.")
 	var per: float = float(BotFabricator.robot_cost("scoopie")["cubes"])
 	assert_lt(GameState.get_currency("cubes").to_float(), c0 - per * 3.0, "paid cubes for its robots")
 	var hubs: Dictionary = {}
@@ -180,7 +180,7 @@ func test_panel_is_one_simple_card() -> void:
 	var buttons: Array[Node] = p.find_children("*", "Button", true, false)
 	# - and + per type, and Pause.
 	assert_eq(buttons.size(), BotFabricator.types().size() * 2 + 1)
-	assert_string_contains(p._status.text, "Fleet 0 / 6")
+	assert_string_contains(p._status.text, "Robots 0 / 6")
 	var plus: Button = buttons[1] as Button if buttons.size() > 2 else null
 	if plus:
 		var t: String = BotFabricator.types()[0]

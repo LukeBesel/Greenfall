@@ -1134,7 +1134,7 @@ static func _part_shuttle() -> void:
 		return
 	await tree.create_timer(1.0).timeout
 	var c: Array[String] = _card()
-	_check(c[0] == "Build the shuttle" and c[1].contains("Garden Row"), "shuttle: the card says Build the shuttle and why (%s)" % str(c))
+	_check(c[0] == "Build the rocket" and c[1].contains("Garden Row"), "shuttle: the card says Build the shuttle and why (%s)" % str(c))
 	_check(bool(GameState.flags.get("shuttle_plans", false)) and HubBuilds.listed(w, "shuttle"), "shuttle: the step lists the Shuttle in the Build tab")
 	_check(spot != null and is_instance_valid(spot) and spot.visible and spot.global_position.distance_to(os_.sm.pad_xf(0).origin) < 1.0, "shuttle: its spot on the launch pad is marked")
 	_check(ob.step_price() == cost, "shuttle: the card shows its price (%s)" % str(ob.step_price()))
@@ -1192,7 +1192,7 @@ static func _part_shuttle() -> void:
 		await tree.create_timer(0.25).timeout
 	_check(not ShuttleBuild.building and os_.rocket_spot.visible and os_.hop.parked() != null and os_.hop.parked().visible, "shuttle: it stands finished on the pad")
 	_check(w.get_node_or_null("BuildSpot_shuttle") == null, "shuttle: the spot's marks are gone")
-	_check(_said("Shuttle"), "shuttle: a line says it is built (%s)" % str(_toasts))
+	_check(_said("Rocket"), "shuttle: a line says it is built (%s)" % str(_toasts))
 	await tree.create_timer(0.6).timeout
 	_check("ocket" in str(w.call("interact_prompt", p)), "shuttle: now E at the rocket answers (%s)" % str(w.call("interact_prompt", p)))
 	await _shot("shuttle_built")

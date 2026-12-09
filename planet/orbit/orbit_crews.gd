@@ -218,7 +218,7 @@ func _robot_hex_note(w: Node) -> void:
 	if def.is_empty() or str(def.get("key", "")) != "hexes_cleaned" or def.has("_goal"):
 		return
 	_note_ms = Time.get_ticks_msec()
-	EventBus.toast.emit(tr("Your robot cleaned a hex! It counts: %d / %d") % [int(ob.value_of(def)), int(ob.target_of(def))], "info")
+	EventBus.toast.emit(tr("Your robot cleaned a hex: %d / %d") % [int(ob.value_of(def)), int(ob.target_of(def))], "info")
 
 
 ## Builds the crew into the slice (`so` = SliceOrbit, after Patch and the camera exist).

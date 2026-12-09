@@ -33,7 +33,7 @@ static func build(body: Control) -> Control:
 	head.add_child(UITheme.label(_t("ARTISTS"), 15, COLOR))
 	head.add_child(UITheme.label(_t("%d / %d known") % [known.size(), Tunes.listed_artists().size()], 13, UITheme.MUTED))
 	var det := PanelContainer.new()
-	det.add_theme_stylebox_override("panel", UITheme.box(Color(0.04, 0.045, 0.055, 0.85), Color(1, 1, 1, 0.07), 1, 14, 20))
+	det.add_theme_stylebox_override("panel", Inst.panel(20))
 	det.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hb.add_child(det)
 	var dv := VBoxContainer.new()
@@ -63,7 +63,7 @@ static func build(body: Control) -> Control:
 		var home_shown: bool = not OnePlanet.planet_closed(Tunes.artist_home(aid))  # [one planet]
 		genre.text = (("%s  ·  %s" % [_t(str(a.get("genre", ""))), _t("From %s") % Tunes.planet_name(Tunes.artist_home(aid))]) if home_shown else _t(str(a.get("genre", "")))).to_upper() if got else ""
 		nm.text = _t(str(a.get("name", ""))) if got else _t("Not met yet")
-		bio.text = _t(str(a.get("bio", ""))) if got else (_t("Find one of their CDs in the rubble on %s.") % Tunes.planet_name(Tunes.artist_home(aid)))
+		bio.text = _t(str(a.get("bio", ""))) if got else (_t("Find one of their CDs under the trash on %s.") % Tunes.planet_name(Tunes.artist_home(aid)))
 		var have: PackedStringArray = []
 		var total: int = 0
 		for id: String in Tunes.listed_songs_by(aid):

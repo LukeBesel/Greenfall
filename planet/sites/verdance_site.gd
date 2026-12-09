@@ -248,6 +248,7 @@ func _make() -> void:
 	city.buildings = CITY_BUILDINGS  # [v1world] the flat district's brick and factory buildings (owner, Nov 8); was the kit's
 	city.flush_walks = true
 	city.water_fn = water  # [v3city]
+	city.cell_fn = func(x: float, z: float) -> int: return _cell_at(Vector3(x, 0.0, z))  # [a2]
 	# [v3city] kit facades on the inner ring, proxies (with colliders) beyond; props everywhere
 	city.detail_ring = 1
 	city.proxy_collide = true
@@ -594,8 +595,8 @@ func _ruin_layout(reshuffle: bool) -> void:
 
 
 func _sidewalk_material() -> Material:
-	var m: StandardMaterial3D = AssetLib.pbr_material("concrete_pavement", 1.1, Color(0.58, 0.56, 0.52), true)
-	return m
+	# [a2] pavement slabs in the streets' surface language (was pale dry concrete)
+	return TownRoad.material(globe_ctx.get("cells") if not globe_ctx.is_empty() else null, SphereCells.TEX_W, true, seed_value)
 
 
 ## Asphalt streets between the blocks: one merged mesh of road strips with worn, broken ends
@@ -620,17 +621,13 @@ func _roads() -> void:
 				if not town or Vector2(c, t).length() < _road_r + 6.0 or Vector2(c, t1).length() < _road_r + 6.0:
 					_road_quad(st, axis, c, t, t1, half_w, e)
 				t = t1
-	st.generate_normals()
+	st.generate_tangents()
 	var mi := MeshInstance3D.new()
 	mi.name = "Roads"
 	mi.mesh = st.commit()
-	var m: StandardMaterial3D = AssetLib.pbr_material("asphalt_02", 0.22, Color(0.72, 0.7, 0.68), true)
-	m.vertex_color_use_as_albedo = false
-	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS
-	m.vertex_color_is_srgb = false
-	m.albedo_color = Color(0.72, 0.7, 0.68, 1.0)
-	# Alpha comes from vertex colour (ends fade out).
-	m.vertex_color_use_as_albedo = true
+	# [a2] Dark damp asphalt that shows the clean-up (art/shaders/town_road.gdshader); the ends break up.
+	var cells: SphereCells = globe_ctx.get("cells") if not globe_ctx.is_empty() else null
+	var m: ShaderMaterial = TownRoad.material(cells, SphereCells.TEX_W, false, seed_value)
 	mi.material_override = m
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mi.set_meta("no_collide", true)
@@ -642,10 +639,6 @@ var _road_r: float = INF
 
 func _road_quad(st: SurfaceTool, axis: int, c: float, t0: float, t1: float, hw: float, e: float) -> void:
 	var y: float = 0.03
-	var pts: Array[Vector3] = []
-	for tt: float in [t0, t1]:
-		for s: float in [-hw, hw]:
-			pts.append(Vector3(c + s, y, tt) if axis == 0 else Vector3(tt, y, c + s))
 	var rr: float = _road_r
 	var fade := func(tt: float, s: float) -> float:
 		var edge: float = e - absf(tt)
@@ -653,25 +646,41 @@ func _road_quad(st: SurfaceTool, axis: int, c: float, t0: float, t1: float, hw: 
 			edge = rr - Vector2(c + s, tt).length()
 		var wob: float = sin(tt * 0.7 + s * 1.3 + c) * 2.5
 		return clampf((edge - 4.0 + wob) / 10.0, 0.0, 1.0)
-	var cols: Array[Color] = []
-	var shown: float = 0.0
-	for tt: float in [t0, t1]:
-		for s: float in [-hw, hw]:
-			var a: float = fade.call(tt, s)
-			var pv: Vector3 = pts[cols.size()]
-			if a > 0.0 and _wet(pv.x, pv.z):
-				a = 0.0  # [v3city] the street runs out at the lake shore
-			shown += a
-			var g: float = 0.9 + 0.1 * sin(tt * 1.7 + c)
-			cols.append(Color(g, g, g, a))
-	if shown < 0.01:
-		return
-	var idx: Array[int] = [0, 1, 2, 1, 3, 2]
-	for i: int in idx:
-		st.set_color(cols[i])
-		var p: Vector3 = pts[i]
-		st.set_uv(Vector2(p.x, p.z) * 0.25)
-		st.add_vertex(p)
+	# [a2] three strips across, so the surface follows the hexes' state (TownRoad: UV2.x = owner cell)
+	for k: int in 3:
+		var pts: Array[Vector3] = []
+		var across: Array = []
+		var solid: Array = []
+		var cell: Array = []
+		var shown: float = 0.0
+		for tt: float in [t0, t1]:
+			for q: int in 2:
+				var s: float = lerpf(-hw, hw, float(k + q) / 3.0)
+				var pv: Vector3 = Vector3(c + s, y, tt) if axis == 0 else Vector3(tt, y, c + s)
+				var a: float = fade.call(tt, s)
+				if a > 0.0 and _wet(pv.x, pv.z):
+					a = 0.0  # [v3city] the street runs out at the lake shore
+				shown += a
+				pts.append(pv)
+				across.append(s / hw)
+				solid.append(a)
+				cell.append(_cell_at(pv))
+		if shown < 0.01:
+			continue
+		TownRoad.quad(st, pts[0], pts[1], pts[2], pts[3], across, solid, cell)
+
+
+var _cell_cache: Dictionary = {}
+
+
+## [a2] The globe cell under a site point (-1 off a globe), for surfaces that show the clean-up.
+func _cell_at(p: Vector3) -> int:
+	if globe_ctx.is_empty():
+		return -1
+	var key := Vector2i(roundi(p.x * 4.0), roundi(p.z * 4.0))
+	if not _cell_cache.has(key):
+		_cell_cache[key] = (globe_ctx["grid"] as SphereGrid).cell_at((globe_ctx["xf"] as Transform3D) * Vector3(p.x, 0.0, p.z))
+	return _cell_cache[key]
 
 
 ## Block layouts in block-local metres (the inner rect is ~21.8 m square): [kind, x, z, yaw°].

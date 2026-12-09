@@ -335,11 +335,49 @@ func test_a_hex_cleaned_far_away_plays_no_stinger() -> void:
 	var hooks := MusicHooks.new()
 	autofree(hooks)
 	Audio._sting_last.clear()
+	Audio._turn_wait = {}
+	Audio._turn_free_s = -100.0
 	hooks._on_hex_cleaned(7, cam.global_position + Vector3(MusicHooks.HEX_STING_M + 20.0, 0, 0), BigNum.from_float(1.0))
-	assert_false(Audio._sting_last.has("hex_clean"), "a robot's hex out of sight: no stinger")
+	assert_true(Audio._turn_wait.is_empty(), "a robot's hex out of sight: no stinger asked")
 	hooks._on_hex_cleaned(8, cam.global_position + Vector3(6.0, 0, 0), BigNum.from_float(1.0))
-	assert_true(Audio._sting_last.has("hex_clean"), "Lumi's own hex: the stinger")
+	assert_eq(str(Audio._turn_wait.get("event", "")), "hex_clean", "Lumi's own hex: the stinger")
+	Audio._turn_wait = {}
+
+
+class FieldWorld:
+	extends Node
+	var field: FakeField
+
+
+class FakeField:
+	extends RefCounted
+	var at: Vector3
+
+	func hex_center(_h: int) -> Vector3:
+		return at
+
+
+## Hexes level up by themselves all over the cleaned land; each asked for the level-up stinger.
+func test_a_hex_levelling_up_far_away_plays_no_stinger() -> void:
+	var cam := Camera3D.new()
+	add_child_autofree(cam)
+	cam.make_current()
+	var world := FieldWorld.new()
+	add_child_autofree(world)
+	world.field = FakeField.new()
+	var hooks := MusicHooks.new()
+	autofree(hooks)
+	hooks.world = world
 	Audio._sting_last.clear()
+	Audio._turn_wait = {}
+	Audio._turn_free_s = -100.0
+	world.field.at = cam.global_position + Vector3(MusicHooks.HEX_STING_M + 50.0, 0, 0)
+	hooks._on_hex_restored(3)
+	assert_true(Audio._turn_wait.is_empty(), "out of sight: no stinger asked")
+	world.field.at = cam.global_position + Vector3(5.0, 0, 0)
+	hooks._on_hex_restored(4)
+	assert_eq(str(Audio._turn_wait.get("event", "")), "level_up", "beside Lumi: the stinger")
+	Audio._turn_wait = {}
 
 
 func test_hover_spray_loop_and_duck() -> void:

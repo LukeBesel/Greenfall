@@ -228,7 +228,7 @@ func _visit_biome() -> void:
 	seen.append(b)
 	GameState.flags["biomes_visited"] = seen
 	var nm: String = tr(str(Economy.biome_set(b).get("name", b.capitalize())))
-	EventBus.toast.emit(tr("Wilderness: %s. New ground, new junk, new colours under it.") % nm, "story")
+	EventBus.toast.emit(tr("Wilderness: %s.") % nm, "story")
 	if world.get("wren") != null:
 		get_tree().create_timer(4.0, false).timeout.connect(func() -> void: world.wren.say("biome_arrival", 1.0, true))
 
@@ -316,6 +316,12 @@ func play_finale(force: bool = false) -> void:
 		_finale_pending = false
 		return
 	if BloomFinale.playing:
+		_finale_pending = false
+		return
+	# One planet (the next is closed): the ending is the one film at the home base
+	# (story/verdance_ending.gd, started by HomewardDirector.ending_tick). This finale is not played
+	# there, whatever asks for it (an old save that holds the Verdance Bloom milestone).
+	if Homeward.ends_here() and not force:
 		_finale_pending = false
 		return
 	if world == null or (world.has_method("any_modal_open") and world.any_modal_open()) or bool(world.get("launching")) or _busy_story():

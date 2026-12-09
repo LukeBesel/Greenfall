@@ -143,7 +143,36 @@ func wanted() -> float:
 	return clampf(float(rf.get("amount")), 0.0, 1.0)
 
 
+## Dev: --rain-shower=S (an orbit run): a real shower through the Rainfall node, to measure the
+## sound's rise and fall. From 15 s on the sky's cloud cover is held thick and its air clear for
+## S seconds, then the cover is thinned; the Rainfall node eases its own amount by its own rule
+## and this bed follows it. Prints a [rain] line every 2 s (the node's amount, what is heard).
+var _dev_t: float = 0.0
+var _dev_print: float = 0.0
+func _dev_shower(delta: float) -> void:
+	_dev_t += delta
+	var hold: float = DevHooks.get_f("rain-shower", 40.0)
+	var sky: Object = world.get("sky_director") as Object if world else null
+	var rf: Node = world.get_node_or_null("Rainfall") if world else null
+	if sky == null or rf == null:
+		return
+	sky.set("weather_frozen", true)
+	if _dev_t >= 15.0 and _dev_t < 15.0 + hold:
+		sky.set("clouds", 0.95)
+		sky.set("haze", minf(float(sky.get("haze")), 0.2))
+	else:
+		sky.set("clouds", 0.2)
+	_dev_print += delta
+	if _dev_print >= 2.0:
+		_dev_print = 0.0
+		var g: Vector2 = gains(amount, cfg)
+		print("[rain] %5.1f s  node %.2f  heard %.2f  far %6.1f dB  near %6.1f dB" % [_dev_t, float(rf.get("amount")), amount,
+			float(cfg.get("far_db", -27.0)) + linear_to_db(maxf(g.x, 0.0001)), float(cfg.get("near_db", -31.0)) + linear_to_db(maxf(g.y, 0.0001))])
+
+
 func _process(delta: float) -> void:
+	if DevHooks.has("rain-shower"):
+		_dev_shower(delta)
 	if _task >= 0 and WorkerThreadPool.is_task_completed(_task):
 		WorkerThreadPool.wait_for_task_completion(_task)
 		_task = -1

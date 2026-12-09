@@ -1,8 +1,8 @@
 {
   "_doc": "[money] The single source of truth for currencies (core/currencies.gd). The game has exactly two: Cubes (the main money, from bales sold) and Parts (robot parts and building stock, from scooped junk, dug-up robot parts and the recycler). [v13goals] Seeds went with planting (owner, 26 Nov: the player only cleans, clean ground greens by itself): seeds in a save become cubes (save rate 25 each, SaveManager v6); seeds anywhere else are worth nothing (rate 0). legacy maps every retired currency id to one of the three at `rate` new units per old unit: GameState.add_currency/get_currency/spend/can_afford accept the old ids (with a push_warning in debug builds) so older code keeps working, and SaveManager's v2 migration converts old saves with the same table. `save` (optional) overrides the rate for save migration only; `into` names a non-currency home for the old balance (compost -> the press hopper).",
   "currencies": [
-    {"id": "cubes", "name": "Cubes", "short": "CUBES", "icon": "cube", "color": "#f4ecd8", "desc": "Clean building blocks. The bin's recycler makes them from trash and bales. Everything is built from cubes, and bigger machines need many more. Pays for upgrades, robots, base levels, research, rockets and decorations."},
-    {"id": "parts", "name": "Parts", "short": "PARTS", "icon": "part", "color": "#9fd3ff", "desc": "Robot parts and building stock salvaged from junk, dug up with the detector, or made by the recycler. Pays for robots and their Mk tiers, base levels, stations, Locker styles, rocket stages and outpost repairs."}
+    {"id": "cubes", "name": "Cubes", "short": "CUBES", "icon": "cube", "color": "#f4ecd8", "desc": "Clean building blocks. The bin makes them from trash and bales. Everything is built from cubes. Bigger machines need many more."},
+    {"id": "parts", "name": "Parts", "short": "PARTS", "icon": "part", "color": "#9fd3ff", "desc": "Old machine parts. Found in trash, dug out of the ground, or made by the recycler. Robots and bigger builds need them."}
   ],
   "legacy": {
     "bolts": {"to": "parts", "rate": 5.0},

@@ -62,7 +62,7 @@ func _ready() -> void:
 	top.add_theme_constant_override("separation", 18)
 	add_child(top)
 	var frame := PanelContainer.new()
-	frame.add_theme_stylebox_override("panel", UITheme.box(Color(0.03, 0.035, 0.045, 0.85), Color(1, 1, 1, 0.07), 1, 10, 0))
+	frame.add_theme_stylebox_override("panel", Inst.panel(0))
 	top.add_child(frame)
 	_preview = DesignPreview.new(Vector2i(300, 300))
 	_preview.process_mode = Node.PROCESS_MODE_ALWAYS

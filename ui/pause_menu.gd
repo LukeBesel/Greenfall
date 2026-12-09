@@ -106,6 +106,18 @@ func _ready() -> void:
 	keys_mc.add_child(KeyHints.new(KeyHints.Mode.PAUSE))
 	_center_keys = keys_mc
 	_root.add_child(keys_mc)
+	# [perf] The speed test's key (systems/perf_bench.gd): one quiet line in the corner.
+	var bench := Label.new()
+	bench.name = "SpeedTestHint"
+	bench.text = tr("F9: speed test")
+	bench.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	bench.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	bench.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	bench.position -= Vector2(16, 6)
+	bench.add_theme_font_size_override("font_size", 13)
+	bench.modulate = Color(1, 1, 1, 0.55)
+	bench.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(bench)
 	_settings = SettingsPanel.new()
 	_settings.dim_background = false
 	_settings.closed.connect(func() -> void:

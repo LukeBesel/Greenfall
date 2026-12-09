@@ -31,6 +31,37 @@ the Mac (Metal, Forward+, High, 60 fps). Boards: `light_board.jpg`, `regrowth_bo
 | Lumi close, dusk | 74 -> 85 | 1.17 -> 0.13 | 0.56 -> 0.30 | 36 -> 48 |
 | Lake, night | 56 -> 64 | 0.71 -> 0.00 | 0.61 -> 0.45 | 56 -> 62 |
 
+## 9 Dec: after the art director's second review
+- Regrowth stands in drifts with soil between (`CellVerdure.drift`, the same noise thins the sward in the ground shader), as
+  compact olive tufts (the kit's soft tussock); woods are birch, oak and pine only; flowers and bush blossom are faded.
+- The ground haze thins to 30% as the camera rises from 18 to 90 m (the sea and the town from the air were a tan blur).
+- Dusk fill up again (1.6 at the lowest sun) and a lighter sward: the cleaned field at dusk is 33-46 on the ground band (was 21-34).
+- On the goals track's base (planting removed) the garden marks every clean hex planted within minutes; regrowth counted
+  only plain clean cells, so green and plants vanished and the hex drew as dry yellow turf. Clean land in any green stage
+  (states 1-4) now keeps its regrowth (`CellVerdure.target_of`, tests/test_cell_verdure.gd fails without it).
+- Perf budget (docs/PERFORMANCE.md): the kit draws 12 surfaces (was 34) and 3 shadow casters (was 19, near trees only).
+  Measured in the rendered stages run on open land, Low, Lumi in the middle of 127 grown hexes: 5.9k triangles at level 1,
+  15.7k at 2, 62.6k at 3, 87.4k at 4, 90.7k at 5 (budget 250k). Not measured at Medium to Ultra or on the Mac.
+- On the town track's dark swept earth (art/town merged in a side worktree, not on this branch yet) the sward read yellow-lime:
+  its colours and dry tips are quieter. Frames of the five levels on that ground: `regrowth_on_town_ground.jpg`. The cleaned
+  field at dusk is 25-27 on the ground band there (the earth is dark): under the art direction's 40.
+- Night was readable but flat (fill 1.57 against a moon of 0.8): the moon key is 1.25 and the fill 1.28 on the early nights, so
+  the pad shows cast shadows and its edge. `night_moon_board.jpg`: yard 54 -> 63 mean, ground 46 -> 56, p5 19 -> 26, no crushed pixels.
+  Warm pools at lamps and lit windows are the town and bases tracks' (one lamp pool shows at the bench).
+- The art direction's rulings (docs/ART_DIRECTION.md "Rulings log"): dirty water is a cold grey-green (#4a5350 lit at noon), never
+  brown-olive: the MURKY body colours in the lake and far-water shaders are that hue; scum is a thin matt grey film (#7a7868) at
+  35% at most, near the bank, about 15% of dirty water and none on clean. The noon zenith rendered at 82,131,190 on this base and
+  is 90,131,182 now (asked: about 88,128,186). `water_ruling_board.jpg` (lake at noon and dusk, `--lake-view` at noon).
+- Cleaned soil at dusk (ruling: 30 or more on soil and plants, without more fill): settled, no change. `field_dusk_dawn.jpg`:
+  the level-4 field at the fixed spot (162,-162) is 28.6 on the ground band at dusk because the brick block to its west shades
+  the whole view, and 32.8 at dawn from the same camera, where the low key reaches the ground. A building's shadow at dusk is
+  meant to be darker than open ground (integrator, 9 Dec). The town track's wet-earth roughness (0.3) will lift the shade a little.
+- The far shell's dirty sea (planet/sphere/sphere_shell.gdshader) takes the same ruling: cold grey-green, paler in the shallows,
+  no yellow silt. `film_sea_board.jpg`: the film's sky shot before and after; the yellow blotches are gone, the sea is still
+  warm there because the film's dust grade lies over the whole frame. The map (M) and the planet seen from orbit take their
+  water colour from ui/ files (UITheme / GlobeView colours, ui/planet_globe.gd), not from these shaders.
+- Not done: `sphere_water.gd`'s dead F_NEAR scan; the black-MultiMesh check for meadow.gd and the ivy cards; the film's sky shot.
+
 ## Open
 - Cleaned land at dusk sits under the art direction's ground number (27-39, wanted 40+) where a building shades the field.
 - Town edge and Lumi close at noon: 0.7-1.0% crushed (dark window glass and tyres), over the 0.5% bar.

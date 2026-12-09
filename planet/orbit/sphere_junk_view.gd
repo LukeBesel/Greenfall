@@ -344,15 +344,25 @@ func rebuild_async(near: PackedInt32Array) -> void:
 			await BuildBudget.check("junk colours")
 		var q: int = quality
 		var lm_tris: int = LANDMARK_TRIS[clampi(Settings.quality, 0, 3)]
-		var warm := func() -> void:
+		var warm_one := func(m: String) -> void:
+			var nm: Mesh = AssetLib.model_mesh_lite(m, [320, 500, 700, 700][q])
+			var fm: Mesh = JunkLod.far_mesh(m, JunkLod.FAR_TRIS[q] * (4 if JunkLod._tris(nm) > JunkLod.HEAVY_TRIS else 1))
+			if not DevHooks.has("no-far-single"):
+				JunkFarSingle.single(fm)
+		if BuildBudget.threads_ok():
+			var warm := func() -> void:
+				for m: String in todo:
+					warm_one.call(m)
+				for m: String in marks:
+					AssetLib.model_mesh_lite(m, lm_tris)
+			await BuildBudget.run_mesh_task(warm, "junk meshes")
+		else:  # [perf] headless: on this thread (v12load), a model at a time so the frame stays short
 			for m: String in todo:
-				var nm: Mesh = AssetLib.model_mesh_lite(m, [320, 500, 700, 700][q])
-				var fm: Mesh = JunkLod.far_mesh(m, JunkLod.FAR_TRIS[q] * (4 if JunkLod._tris(nm) > JunkLod.HEAVY_TRIS else 1))
-				if not DevHooks.has("no-far-single"):
-					JunkFarSingle.single(fm)
+				warm_one.call(m)
+				await BuildBudget.check("junk meshes")
 			for m: String in marks:
 				AssetLib.model_mesh_lite(m, lm_tris)
-		await BuildBudget.run_mesh_task(warm, "junk meshes")  # [v12load] on this thread when headless
+				await BuildBudget.check("junk meshes")
 		# [art3] The looks, on the main thread (materials and small meshes): the scans in the piece
 		# shader, near and far, and the junk kit's pieces, so a model first met in play costs nothing.
 		if JunkLooks.enabled():

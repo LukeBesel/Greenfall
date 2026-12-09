@@ -18,7 +18,7 @@ extends VBoxContainer
 signal acted(id: String)
 
 const ROW_H: float = 48.0  # [v3clear] big readable rows (owner item 41)
-const GOAL := Color(0.55, 0.9, 1.0)  # [v3clear] the row the objective card asks for
+const GOAL := Color(1.0, 0.702, 0.259)  # [g7] amber: "your next step" (was cyan)  # [v3clear] the row the objective card asks for
 const TAG_OK := Color(1.0, 0.55, 0.18)
 const SEL_BG := Color(1.0, 0.55, 0.18, 0.9)
 const LOCK_GREY := Color(0.5, 0.52, 0.55)
@@ -119,7 +119,7 @@ func _ready() -> void:
 	_detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_detail.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	dsc.add_child(_detail)
-	_d_eyebrow = BenchKit.caps("", TAG_OK)
+	_d_eyebrow = BenchKit.caps("", Inst.MUTED)
 	if modules:
 		_d_eyebrow.add_theme_font_override("font", HoloFrame.mono())
 		var er := HBoxContainer.new()
@@ -136,11 +136,20 @@ func _ready() -> void:
 	var nv := VBoxContainer.new()
 	nv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	nr.add_child(nv)
-	_d_name = UITheme.label("", 26, Color.WHITE)
-	_d_name.add_theme_constant_override("outline_size", 0)
+	# [g7] The name stands on a plate like the list's selected row (hardware variant), so the
+	# detail reads as the same piece of kit.
+	_d_name = Inst.text("", 24, Inst.row_ink(true), Inst.strong())
 	_d_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_d_name.custom_minimum_size.x = 120
-	nv.add_child(_d_name)
+	var plate := PanelContainer.new()
+	var psb: StyleBoxFlat = Inst.box(Inst.SHELL if Inst.b() else Color(0, 0, 0, 0), Color(0, 0, 0, 0), 0, 0)
+	psb.content_margin_left = 10 if Inst.b() else 0
+	psb.content_margin_right = 10 if Inst.b() else 0
+	psb.content_margin_top = 3
+	psb.content_margin_bottom = 4
+	plate.add_theme_stylebox_override("panel", psb)
+	plate.add_child(_d_name)
+	nv.add_child(plate)
 	_d_desc = BenchKit.body("", UITheme.MUTED, BenchKit.SMALL_SIZE + 1)
 	nv.add_child(_d_desc)
 	_d_icon_box = CenterContainer.new()
@@ -172,6 +181,11 @@ func _ready() -> void:
 	(dp[1] as VBoxContainer).add_child(foot)
 	_detail.remove_child(_d_cost)
 	foot.add_child(_d_cost)
+	# [g7] Why the button is grey ("Need 2 more cubes.") stands right above the button, centred,
+	# not up under the description.
+	_detail.remove_child(_d_req)
+	_d_req.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	foot.add_child(_d_req)
 	foot.add_child(_d_btn)
 	_d_line = HBoxContainer.new()  # [v9d] ONE "now -> next" line with a picture
 	_d_line.add_theme_constant_override("separation", 8)
@@ -280,9 +294,7 @@ func _rebuild_cats(cats_here: Array[String]) -> void:
 		b.add_theme_font_size_override("font_size", 14)
 		b.focus_mode = Control.FOCUS_NONE  # LB / RB style: the list keeps the focus
 		var on: bool = cid == _cat
-		b.add_theme_stylebox_override("normal", BenchKit.holo(Color(TAG_OK, 0.9) if on else Color(BenchKit.HOLO, 0.15), Color(TAG_OK, 0.18) if on else Color(0, 0, 0, 0.2), 0.6 if on else 0.0, 6, 6))
-		b.add_theme_stylebox_override("hover", BenchKit.holo(Color(TAG_OK, 0.6), Color(TAG_OK, 0.12), 0.4, 6, 6))
-		b.add_theme_color_override("font_color", Color.WHITE if on else UITheme.MUTED)
+		Inst.tab(b, on)
 		b.pressed.connect(func() -> void: set_category(cid))
 		_cat_row.add_child(b)
 		_cat_btns[cid] = b
@@ -340,6 +352,10 @@ func _rebuild_rows(rows: Array) -> void:
 		b.custom_minimum_size = Vector2(0, ROW_H)
 		b.focus_mode = Control.FOCUS_ALL
 		b.focus_entered.connect(func() -> void: _select(id))
+		b.resized.connect(func() -> void:  # [g7] a locked row's reason is fitted to the row's width
+			var row_it: Dictionary = _find(id)
+			if not row_it.is_empty() and str(row_it.get("state", "")) == "locked" and b.has_meta("parts"):
+				_style_row(b, row_it))
 		b.gui_input.connect(func(ev: InputEvent) -> void:
 			# Left / right on the list flips the category (the shoulders still change tabs).
 			if ev.is_action_pressed("ui_left") or ev.is_action_pressed("ui_right"):
@@ -370,6 +386,8 @@ func _rebuild_rows(rows: Array) -> void:
 		hb.add_child(icon_box)
 		var nm: Label = UITheme.label("", 19, UITheme.CREAM)  # [v3clear] 17 -> 19
 		nm.add_theme_constant_override("outline_size", 0)
+		nm.add_theme_constant_override("shadow_outline_size", 0)
+		nm.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
 		nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		nm.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		nm.clip_text = true
@@ -439,11 +457,7 @@ class _HazardEdge extends Control:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	func _draw() -> void:
-		draw_rect(Rect2(Vector2.ZERO, size), Color(0.08, 0.08, 0.09, 0.9))
-		var x: float = -size.y
-		while x < size.x:
-			draw_colored_polygon(PackedVector2Array([Vector2(x, size.y), Vector2(x + size.y, 0), Vector2(x + size.y + 6, 0), Vector2(x + 6, size.y)]), Color(1.0, 0.62, 0.18, 0.75))
-			x += 12.0
+		draw_rect(Rect2(0, 0, size.x, 1.0), Inst.LINE)  # [g7] a hairline (it was a hazard strip)
 
 
 class _ResearchGlyph extends Control:
@@ -476,7 +490,7 @@ func _style_row(b: Button, it: Dictionary) -> void:
 			icon_box.remove_child(c)
 			c.queue_free()
 		if not locked:
-			var ic: Control = _icon(str(it.get("icon", "cube")), str(it.get("icon_set", "hud")), 22.0, Color(0.08, 0.06, 0.04) if on else BenchKit.HOLO)
+			var ic: Control = _icon(str(it.get("icon", "cube")), str(it.get("icon_set", "hud")), 22.0, Inst.row_ink(on))
 			ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			icon_box.add_child(ic)
 	# [v3clear] Locked rows keep their name (the detail says what unlocks them); the goal's row is cyan;
@@ -484,43 +498,53 @@ func _style_row(b: Button, it: Dictionary) -> void:
 	var goal: bool = str(it["id"]) == _goal and not locked and st != "done"
 	nm.text = ("▸ " if goal else "") + str(it.get("name", ""))
 	_fit_name(nm)  # [v6screens]
-	nm.add_theme_color_override("font_color", Color(0.08, 0.06, 0.04) if on else (LOCK_GREY if locked else (GOAL if goal else (UITheme.CREAM if st == "ready" else UITheme.CREAM.darkened(0.25)))))
+	nm.add_theme_color_override("font_color", Inst.row_ink(true) if on else (Inst.DIM if locked else (UITheme.CREAM if st == "ready" or goal else Inst.MUTED)))
 	var mx: int = int(it.get("max", 0))
-	pips.visible = mx > 0 and not locked and mx <= 10
+	pips.visible = mx > 0 and not locked  # [g7] every upgrade row shows its level the same way (it was dots, on short ladders only)
+	if not pips.meter:
+		pips.meter = true
+		pips.custom_minimum_size.x = 0.0  # set_counts sizes it again
 	if pips.visible:
-		pips.col = Color(0.08, 0.06, 0.04) if on else TAG_OK
+		pips.col = Inst.row_ink(on) if on else Inst.MUTED
 		pips.set_counts(int(it.get("lv", 0)), mx)
 		pips.queue_redraw()
 	# Price tag: orange when you can pay, dim red when short, grey LOCKED / DONE.
-	var tsig: String = "%s|%s|%s" % [st, JSON.stringify(it.get("price", {})), str(on)]
+	var tsig: String = "%s|%s|%s|%s|%d" % [st, JSON.stringify(it.get("price", {})), str(on), str(it.get("requires", "")) if locked else "", int(b.size.x / 16.0) if locked else 0]  # a locked row's reason depends on the row's width
 	if str(tag.get_meta("sig", "")) != tsig:
 		tag.set_meta("sig", tsig)
 		for c: Node in tl.get_children():
 			tl.remove_child(c)
 			c.queue_free()
-		var bg: Color = TAG_OK
-		var fg: Color = Color(0.1, 0.06, 0.02) if not on else TAG_OK.lightened(0.3)  # on the orange row the tag turns dark: light text
+		var tg: Dictionary = Inst.tag(st, on)
+		var bg: Color = tg["bg"]
+		var fg: Color = tg["fg"]
 		match st:
 			"locked":
-				bg = Color(0.3, 0.31, 0.33, 0.9)
-				fg = Color(0.75, 0.76, 0.78)
-				tl.add_child(_tag_label(tr("LOCKED"), fg))
+				# [g7] The row itself says what unlocks it (it said LOCKED and nothing else).
+				tl.add_child(_icon("lock", "hud", 14.0, fg))
+				var why: String = str(it.get("requires", ""))
+				if why != "":
+					var wl: Label = _tag_label(why, fg)
+					# The reason shows whole or not at all (never cut, never squeezing the name): on a
+					# narrow list or in a long language the lock alone stays, and the detail pane has
+					# the sentence.
+					var f: Font = wl.get_theme_font("font")
+					var want: float = f.get_string_size(why, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x + 6.0
+					var name_w: float = nm.get_theme_font("font").get_string_size(str(it.get("name", "")), HORIZONTAL_ALIGNMENT_LEFT, -1, NAME_PX).x
+					var room: float = (b.size.x if b.size.x > 1.0 else _list.size.x) - name_w - 165.0
+					if want <= room:
+						wl.custom_minimum_size.x = want
+						tl.add_child(wl)
+					else:
+						wl.free()
 			"done":
-				bg = Color(BenchKit.OK, 0.25)
-				fg = BenchKit.OK
 				tl.add_child(_tag_label(tr("DONE"), fg))
 			"busy":
-				bg = Color(BenchKit.HOLO, 0.25)
-				fg = BenchKit.HOLO
 				tl.add_child(_tag_label(str(it.get("tag", tr("ACTIVE"))), fg))
 			_:
-				if st == "short":
-					bg = Color(0.55, 0.16, 0.1, 0.85)
-					fg = Color(1.0, 0.82, 0.76)
 				var price: Dictionary = Currencies.fold(it.get("price", {}))
 				if str(it.get("tag", "")) != "" and price.is_empty():  # [ui7] WORN / OWNED style tags
-					bg = Color(BenchKit.HOLO, 0.22)
-					fg = BenchKit.HOLO
+					fg = Inst.CREAM
 					tl.add_child(_tag_label(str(it["tag"]), fg))
 					price = {"_": 1.0}
 				var shown: int = 0
@@ -534,19 +558,13 @@ func _style_row(b: Button, it: Dictionary) -> void:
 					tl.add_child(_tag_label(Settings.fmt(BigNum.from_float(ceilf(v))), fg))
 				if shown == 0 and not price.has("_"):
 					tl.add_child(_tag_label(tr("FREE"), fg))
-		if on and st != "locked":
-			bg = Color(0.08, 0.06, 0.04, 0.85)
-		tag.add_theme_stylebox_override("panel", UITheme.box(bg, Color(0, 0, 0, 0), 0, 4, 4))
-	# Row background: solid orange when selected.
-	var sel_sb: StyleBoxFlat = UITheme.box(SEL_BG, Color(0, 0, 0, 0), 0, 5, 6)
-	var idle: StyleBoxFlat = UITheme.box(Color(1, 1, 1, 0.03), Color(0, 0, 0, 0), 0, 5, 6)
-	if goal:  # [v3clear] the row the current goal needs: a cyan frame
-		idle = UITheme.box(Color(GOAL, 0.12), Color(GOAL, 0.9), 2, 5, 6)
-	elif st == "ready":  # [v3clear] affordable rows stand out
-		idle = UITheme.box(Color(TAG_OK, 0.1), Color(TAG_OK, 0.35), 1, 5, 6)
-	b.add_theme_stylebox_override("normal", sel_sb if on else idle)
-	b.add_theme_stylebox_override("hover", sel_sb if on else UITheme.box(Color(1, 1, 1, 0.08), Color(0, 0, 0, 0), 0, 5, 6))
-	b.add_theme_stylebox_override("pressed", sel_sb)
+		tag.add_theme_stylebox_override("panel", Inst.box(bg, Color(0, 0, 0, 0), 0, 4))
+	# [g7] Row: the selected one carries the amber bar (and is a light plate in the hardware
+	# variant); the goal's row carries the bar too. Affordable rows are bright, the rest muted.
+	var rs: Dictionary = Inst.row(on, goal)
+	b.add_theme_stylebox_override("normal", rs["normal"])
+	b.add_theme_stylebox_override("hover", rs["hover"])
+	b.add_theme_stylebox_override("pressed", rs["hover"])
 	b.add_theme_stylebox_override("focus", FocusRing.empty_box())  # [focus] the FocusRing marks the focused row
 	b.set_meta("own_focus_ring", true)
 	var tip: String = tag_tip(it)  # [focus] the price square is the mouse's buy button: say what it does
@@ -701,13 +719,13 @@ func _show_detail(it: Dictionary) -> void:
 	var req: String = str(it.get("requires", ""))
 	if locked:
 		_d_req.text = (tr("LOCKED.  To unlock: %s") % req) if req != "" else tr("Locked. Keep playing to unlock it.")  # [v3clear]
-		_d_req.add_theme_color_override("font_color", Color(1.0, 0.6, 0.45))
+		_d_req.add_theme_color_override("font_color", Inst.MUTED)
 	elif req != "":
 		_d_req.text = tr("REQUIRES   %s") % req
-		_d_req.add_theme_color_override("font_color", Color(1.0, 0.6, 0.45) if st == "short" else UITheme.MUTED)
+		_d_req.add_theme_color_override("font_color", Inst.MUTED if st == "short" else UITheme.MUTED)
 	else:
-		_d_req.text = tr("You can buy this now!") if st == "ready" else (need_text(it.get("price", {})) if st == "short" else "")  # [v3clear] [v9d] the one blocking need
-		_d_req.add_theme_color_override("font_color", BenchKit.OK if st == "ready" else Color(1.0, 0.6, 0.45))
+		_d_req.text = tr("You can buy this now.") if st == "ready" else (need_text(it.get("price", {})) if st == "short" else "")  # [v3clear] [v9d] the one blocking need
+		_d_req.add_theme_color_override("font_color", BenchKit.OK if st == "ready" else Inst.MUTED)
 	_d_req.visible = _d_req.text != ""
 	var action: String = str(it.get("action", ""))
 	_d_btn.visible = action != "" and not locked
@@ -829,7 +847,7 @@ static func short_text(price: Dictionary) -> String:
 		if need > have + 0.001:
 			miss.append(TranslationServer.translate("%s more %s") % [Currencies.missing_text(cid, need), Currencies.display_name(cid).to_lower()])
 			if how == "":
-				how = TranslationServer.translate("Pick up trash to earn them.") if cid == "cubes" else TranslationServer.translate("Dig up parts and salvage junk to get them.")
+				how = TranslationServer.translate("Pick up trash to earn them.") if cid == "cubes" else TranslationServer.translate("Dig up parts, or find them in trash.")
 	if miss.is_empty():
 		return ""
 	return TranslationServer.translate("Need %s. %s") % [", ".join(miss), how]  # [v5text] no English "and"

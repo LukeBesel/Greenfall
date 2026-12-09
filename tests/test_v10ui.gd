@@ -90,7 +90,7 @@ func _small_texts() -> Array:
 		for k: String in ["why", "hint"]:
 			if d.has(k):
 				out.append(["objective %s %s" % [d["id"], k], str(d[k])])
-	out.append(["hint", "Too heavy. Upgrade Lift at the bench."])
+	out.append(["hint", "Too heavy. Buy Lift Strength at the workbench."])
 	return out
 
 
@@ -157,7 +157,7 @@ func test_upgrade_step_is_short() -> void:
 	for s: Dictionary in Tutorial.STEPS:
 		if s["id"] == "upgrade":
 			t = str(s["text"])
-	assert_eq(t, "Buy an upgrade at the bench")
+	assert_eq(t, "Buy a workbench upgrade")
 	var card := ObjectiveCard.new()
 	add_child_autofree(card)
 	card.visible = true

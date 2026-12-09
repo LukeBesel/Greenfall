@@ -70,8 +70,10 @@ func test_upgrades_screen_tab_closes_and_focus_follows_tabs() -> void:
 		assert_false(owner_.is_queued_for_deletion())
 		assert_true(scr._grid.is_ancestor_of(owner_) or scr._list_host.is_ancestor_of(owner_), "focus is inside the research panel")  # [ui7] list tabs float in _list_host
 	# Active tab lit ([ui2] holo), the others quiet.
-	assert_eq(scr._tab_buttons[3].get_theme_color("font_color"), BenchKit.HOLO.lightened(0.5))
-	assert_eq(scr._tab_buttons[0].get_theme_color("font_color"), UITheme.MUTED)
+	# [g7] The open tab is bright and the others muted (the look itself is ui/inst.gd).
+	assert_eq(scr._tab_buttons[3].get_theme_color("font_color"), Inst.tab_ink(true))
+	assert_eq(scr._tab_buttons[0].get_theme_color("font_color"), Inst.tab_ink(false))
+	assert_ne(Inst.tab_ink(true), Inst.tab_ink(false), "the open tab reads differently from the others")
 	# RB from Build goes to the next tab on screen (Research), per TABS order ([v10pace] Bots is the Bot Bay's own screen).
 	scr._tab = "build"
 	var ev := InputEventAction.new()

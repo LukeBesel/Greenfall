@@ -344,7 +344,7 @@ func _announce_unlock() -> void:
 	EventBus.toast.emit(tr("New at the workbench: the Requests board. Small jobs, real rewards."), "story")
 	Audio.play("chime", 1.1, -6.0)
 	if world.get("wren") != null:
-		(world.wren as Wren).speak(tr("The relay's strong enough now to hear the Cradle's old work orders. They're on the Requests board at the workbench."), 1)
+		(world.wren as Wren).speak(tr("The signal tower can hear the Cradle's old work orders now. They are on the Requests board at the workbench."), 1)
 
 
 ## [onboard] World events handled before the board opened don't count toward its reward track.
@@ -471,7 +471,7 @@ func _grant_step(t: Dictionary) -> void:
 			var id: String = str(t.get("id", ""))
 			if not (id in owned()):
 				owned().append(id)
-			EventBus.toast.emit(tr("Requests reward: %s. Paint your fleet with it in the Locker.") % track_name(t), "story")  # [ui2]
+			EventBus.toast.emit(tr("Requests reward: %s. Paint your robots with it in the Locker.") % track_name(t), "story")  # [ui2]
 		"builder":
 			RobotBuilder.add_part(str(t.get("id", "")))
 			EventBus.toast.emit(tr("Requests reward: %s. Fit it in the Locker.") % track_name(t), "story")  # [ui2]
