@@ -7,7 +7,9 @@ Start here in a new session: `docs/PROGRESS.md` (what exists, known issues, next
 
 - **Done:** `tools/run_tests.sh` 76 min -> 20 min with every check kept (steps side by side, GUT beside them; docs/PERFORMANCE.md "Test time"). What the art overhaul costs against main, with the five most expensive additions and a budget each (docs/PERFORMANCE.md "What the art overhaul costs", board `docs/qa/art_cost_views.jpg`).
 - **Found, not fixed (not this track's files):** E by the rocket can pet a cat that walked up (`walk_travel` failed 1 run in 3 on main for it).
-- **Next:** `hex_audit_hubs` (9 min of computing), vendor model textures that are not VRAM-compressed (decoded at every load, texture memory 1.37 GB at the start), load time and memory in rendered runs, a Low preset that stays playable, export size.
+- **Stage 2 (9 Dec):** model textures VRAM-compressed with mipmaps (texture memory at the start views 1366 -> 381 MB, model loads 3.8 -> 0.27 s); the headless load frame 5 s -> 0.18 s (it was headless only); the art guard's "lumi" view was counted under the loading screen (2139 draw calls; 1046 really); a 26-robot crew and grown regrowth measured. docs/PERFORMANCE.md, last three sections.
+- **Found, not this track's:** `walk_opening_spots` "on the lake's edge every key direction moves Lumi or is all lake (1 dead of 64)" failed 1 run in 3 on the merged line.
+- **Next:** the macOS export ships both texture formats (+700 MB before zip: owner's call on an arm64-only preset); `hex_audit_hubs` (9 min of computing in TargetReach's flood); green-town batching (`cine` group, 292 single meshes); a Low preset that stays playable; the Mac's own numbers.
 
 ## 8 Dec 2026: full speed again (owner), helper sessions on their own machines
 
@@ -15,6 +17,22 @@ Rules and the track list with file ownership: `docs/HELPERS.md`. The integrator 
 `claude/kind-wright-rhxixd` after a full `tools/run_tests.sh`. The art overhaul branch (`claude/practical-meitner-eipd0h`, state in
 its `studio/HANDOFF.md`) is merged onto main as `wt/art-main` (conflicts: the hop's `_sq` spring vs the art body spring, now `_bob`
 in player/patch_model.gd; junk meshes on the main thread when headless; the offline dev hook dropped) and is on the main line since 8 Dec.
+
+State on 9 Dec, 03:00 UTC (integrator session; the 8 Dec block below is older):
+- **Two sessions merge now.** The owner's "Build a playable test version" session put 18 tracks on the main line on 9 Dec
+  (`ed7c4f8a`: perf, qa/bugs, no-surge, junk, environment, rain-sound, robot-life, landmarks, light, stations, first-play, sky, hud,
+  water, lumi-motion, robot-faces, treasures, sound-polish; it reports 1,605 unit tests and 32 play checks green). The older
+  integrator session cannot message it, so it only fast-forwards the main line, and only while no "Build game" run is in progress.
+- **`wt/batch4`** (on `ed7c4f8a`): game/travel, game/goals (planting removed: clean ground greens by itself), game/calm, art/launch,
+  art/fx hand-off 1 (CleanTrail, quiet hex-done and sale). Merge notes: machine sounds stay positional (sound polish) with calm's
+  `Calm.shake_at`; `FeelFx.hex_done` plays main's `hex_done` sound; the wake is one toast; `check_exit.sh` gains
+  `job_walk_travel_all`, `job_old_planting` (in place of the seed walk, with planting gone), `job_fx_walk`.
+- **`wt/batch5`** (on batch 4): game/planet-guide `365a9e46` (one card, one beam, the one-planet ending flow, `job_beam_audit`),
+  game/film, art/bases, art/fauna, game/sound. The wake line and the base beam follow planet-guide (`wake_line`, `_card_empty`).
+- **Asked to merge the new base and hand off again** (their conflicts are their look or logic): art/town (ground shader vs water,
+  light, fx), game/words, game/screens (vs game/hud, game/menus), game/qa, game/playtest, game/robots, game/guide (last merge).
+- **Still open with the owner:** the list in the 8 Dec block, plus: the guide's colour (planet-guide keeps "the purple beam" in the
+  owner's words; the art bible says amber), and which session pushes the main line.
 
 State on 8 Dec, 02:30 UTC:
 - **On the main line:** the art overhaul (light, Lumi v2, buildings, bases round 1, rocket, workers, regrowth, trash looks). Full
@@ -116,6 +134,96 @@ Open: the cyan slab by the pad is the objective hex (`story/objective_hex.gd`, n
 paints unrendered; the rocket's gear, dirt and lift-fan disc; the signal tower's tip lamp is cyan (`story/signal_tower.gd`);
 far pads have no landing ring; the Locker is still a plain cabinet. Nothing seen on a real GPU.
 
+### Track G10 words (branch `game/words`)
+
+Stage 1 (8 Dec): the first hour's text read in play order and rewritten outside goal data: one name per thing (trash, base, rocket,
+signal tower, workbench, robot, map; Baler upgrades Bale Pressure / Auto Bale; Scoop Reach), WREN's live lines in one voice, upgrade,
+robot, yard-build, bin and Glim text cut to plain short lines; six languages refilled for the 124 changed strings. Before/after:
+`docs/qa/words_first_hour.md`; the applied table `docs/qa/words/stage1.txt`; the tool `tools/reword.py`; voice and glossary rules in
+`docs/LOCALIZATION.md` ("Words: voice and glossary"). Goal-data rewrites (objectives, reasons, achievements) were sent to G1.
+Stage 2: WREN's curiosity, outpost and museum lines, one per signal stage, in her one voice; the eight pools `Wren.MUTED` never
+lets speak deleted; curiosity toasts without the winking last sentence (`docs/qa/words/stage2.txt`). Stage 3: the last second
+names outside goal data (fleet, hub, survey, hopper, junk in the Codex, designs, settings, fabricator). Stage 4 (asked by G7): one
+verb for paying (buy an upgrade, build what stands), Bot Bay labels ("N ROBOTS · ROOM FOR N AT THIS BASE", You have, Working here,
+Model), and `tools/extract_strings.py` now reads `_tr()`: about 30 workbench, Bot Bay and Locker labels had never been translated.
+Next: far-base and frontier lines once G1's branch is merged (same lines), the Codex and song text, robot status words (two sets,
+with G11), "Bale stations" (a third meaning of station), Lv / level / Mk, and older translations that still use the second word.
+### Track G12 guidance (branch `game/guide`, 8 Dec)
+Findings, frames and what is left: `docs/qa/GUIDANCE.md`. Done: only one beam draws and it fades between places
+(`story/waypoint.gd`), the trail runs only for a new place or when Lumi stands still, the checklist's amber marker stays off
+places the beam marks, the goal card's mark is amber; the clarity log writes `FAULT(kind)` lines for the guide and
+`--clarity-strict` exits 1 (`tools/check_guide.sh`, in `tools/check_exit.sh`; `tests/test_guide.gd`). Open, for other tracks: the
+first CD's gold ray beside the bench at step 1, the beam's look by day and the violet / cyan marks, the bale line and beam on
+every bale, "Build a Haul Bug" before its plans exist, two cards and extra beams at a far base, eight message bursts in an hour.
+## Track G11 robots, 8 Dec (branch `game/robots`)
+
+Stage 1. Soak command: `godot --headless --path . -- --fresh --orbit --autoplay --soak --bale-watch --crew-debug --time-scale=8
+--save-dir=NAME --quit-after=1500` (about 100 bot minutes in 25 wall minutes on a quiet box; read the `[bales]`, `[soak] WARN`,
+`[crew] no path` and `[crew] stall` lines). Run one heavy job at a time: a soak plus two renders restarted the box.
+
+| | main (4a01519), 104 bot min | fixed (be146c3), 100 bot min |
+|---|---|---|
+| `[bales] WARN` | 21 from minute 85: up to 12 bales in the air (8.2 m) over the conveyor's hopper | 1 (one loose bale of Lumi's by the Shack, one sample) |
+| most bales on the home pad | 12 | 1 |
+| Haul Bugs "stuck" (`[soak] WARN robot`) | 73 lines from minute 83, in the end all five home Haul Bugs | 0 |
+| `[crew] no path` | from minute 74, for good | 0 |
+| bales waiting at base 1 at the end | 59-62 (5 Haul Bugs) | 5 (3 Haul Bugs) |
+
+The bugs track (qa/bugs) found and fixed three of these faults in the same hours; at the merge of `wt/batch5` (9 Dec) its
+versions were kept where the two overlapped and this track's dropped (the fixed-code column above was measured with this
+track's versions; a soak on the merged code is still to run):
+- A fast Haul Bug circling its bale: the turning circle must fit the gap left (planet/sphere/sphere_bot.gd).
+- Bales in a column over the conveyor's hopper: four side by side on the pad, the rest sold (`conveyor_drop_spots`).
+- A stalled Haul Bug re-taking its bale; bales on islands and wide lakes (`_no_land_way`, `SHORE_RINGS`).
+
+This track's own (tests/test_g11_robots.gd, 5 tests, which also play the fast robot, the stalled bale and a bale on an island
+by the shore against the kept fixes):
+- **Scoopies zig-zagged** to whichever piece was nearest (13 steering reversals a robot-minute, 8000 degrees of turning per 100 m,
+  `--bot-motion`). They mow the hex in 2 m lanes at one steady crawl (`_sweep_of`, `_next_piece`, `_lane_stand`), same hexes a
+  minute. Board: `docs/qa/g11_lanes_3robots.png` (software GL, Low: no evidence about a Mac).
+- **A shimmy past every post and robot**: the avoidance push was measured along the heading; now along the way to the goal.
+- `--robots=scoopie:3,haulbug:2 --bot-motion --time-scale=4 --quit-after=90` on batch5 before / after: 9.0 / 1.5 reversals a
+  robot-minute (the probe's bar is 4.0: FAIL / PASS), 3 / 3 hexes, 272 / 260 junk units, 16 / 19 bales hauled.
+- `--crew-debug` prints a `[crew] stall` line (how far from its goal, nearest wall and robot, speed, turn).
+
+Open (G11):
+- With 20 robots at the yard Haul Bugs still weave when they meet another robot in the open (8.4 reversals a minute before the
+  merge): `--bot-motion --motion-debug`. A Haul Bug hands its bales to the belt as loose bales on the pad; one at a time off its
+  back would read better (dropped at the merge, see the first commit of this branch).
+- Robot speed: Drive Motors x Mk tier takes a Haul Bug to 19 m/s and far beyond at the top; that is not a calm crew to watch.
+  A cap on the speed shown, with the rest of the upgrade as carry or rate, needs the goals track (prices, pacing).
+- Far bases: 240 robot bales lay at far bases at minute 100 of the soak (Scoopies there, no Haul Bug of their own).
+- A Haul Bug still drives up to two hexes onto a lake for a bale lying there (as on main since 26 Nov).
+- From the play camera a robot is small against the trash; what it is doing reads from its motion and badge only close by.
+  Renders of the lanes: `docs/qa/g11_*.png` when present; software GL, Low: no evidence about a Mac.
+- Bot Bay screen: building is one clear step (rendered: pick a robot, price, one button, "Need N more parts"). Upgrading is not:
+  it sits behind separate TIERS and FLEET tabs, and five robots show only LOCKED. Next: a robot's upgrades on its own row.
+- `planet/sites/hub_purpose.gd:181` still says "while you were away" (travel track's file).
+### Track A2 art-town (branch `art/town`), stage 1, 8 Dec
+What looked cheap and where each point stands: `docs/art/TOWN_LOOK.md`; boards `docs/art/town_stage1_streets.jpg`,
+`docs/art/town_stage1_clean.jpg`. Done: streets and pavements as one dark damp surface that shows the clean-up
+(`planet/sites/town_road.gd`, `art/shaders/town_road.gdshader`), darker ground and shallow puddles, the litter art on by default
+in drifts, mipmaps on the town kit and junk textures (the facade sparkle), ivy cards on, murals / bunting / awnings faded to the
+art direction's palette. Next: junk heaps and clusters, kit plastics, forecourts, mural design, ivy shape, skyline, far shore.
+
+## 8 Dec, track G7 (screens): one look, every screen checked at three sizes
+
+- **Look (ui/inst.gd):** every panel, header, tab, row and button is built in one place. Chosen: painted hardware plates for
+  screens (variant b), light glass chips for the in-play HUD; amber is the one action, cream plate = the selected row, no cyan,
+  glow, chamfers, scanlines, LEDs or hazard strips in the interface. `--ui-style=a` shows the other variant. HoloFrame, BenchKit
+  and UITheme keep their APIs and draw the new look. Boards: `docs/qa/screens/style_a.jpg`, `style_b.jpg`.
+- **Checked by rendering** every screen at 1280x720, 1440x900, 1920x1080, scale 1 and 1.5 (`--ui-audit --ui-audit-shots=DIR`,
+  `tools/screens_sheet.py`; sheets and how to remake them in `docs/qa/screens/`). Fixed: HUD text showing through open menus;
+  title list off the bottom with three profiles at scale 1.5; Codex tabs broken inside a word; the event banner across a base's
+  arrival title; end card text across the rocket; the pause key strip after a resize or under Settings.
+- **Message bar:** always whole words (the 150 ms scramble swapped letters for glyphs such as "%": "Se%d Stock").
+- **Workbench:** a level readout on every upgrade row, the reason right above a grey button, locked rows say what unlocks them,
+  "need N" said once. Hotbar: the level bar shows when XP comes in; the chest bar has a chest mark.
+- **One planet:** while the next planet is closed the pause menu has no Garden Mode / Ark Bridge / Solar system and the Codex
+  lists no closed-planet exhibits.
+- **Open:** a real picture of the thing you buy (workbench, Bot Bay, Locker); the end card and the system map card in the new
+  look; the rocket list and the map cards are other tracks' files (still teal); the Bot Bay's own screen, the goals list and
+  the title's Profiles pages are not on the contact sheets yet. Nothing here was seen on a real Mac GPU.
 ### Track G4 playtest (branch `game/playtest`, 8 Dec), stage 1
 - **Play-tester's list:** `docs/PLAYTEST_CRITIC.md` (boards `docs/qa/g4_critic_board.jpg`, `docs/qa/g4_pad_board.jpg`): a
   105-bot-minute soak with the clarity log from New Game to the Mk V drive (0 script errors, no stuck spot; the story ends at

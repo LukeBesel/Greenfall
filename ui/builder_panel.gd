@@ -105,7 +105,7 @@ func _column(title: String, width: float) -> VBoxContainer:
 	vb.add_theme_constant_override("separation", 6)
 	sc.add_child(vb)
 	if title != "":
-		vb.add_child(UITheme.label(title, 12, Color(0.4, 0.75, 1.0)))
+		vb.add_child(UITheme.label(title, 12, UITheme.MUTED))
 	return vb
 
 
@@ -236,7 +236,7 @@ func _build_right() -> void:
 		b.focus_entered.connect(func() -> void: _set_slot(s))
 		_right.add_child(b)
 		_slot_btns[s] = b
-	_right.add_child(UITheme.label(tr("PARTS THAT FIT"), 12, Color(0.4, 0.75, 1.0)))
+	_right.add_child(UITheme.label(tr("PARTS THAT FIT"), 12, UITheme.MUTED))
 	_opts = VBoxContainer.new()
 	_opts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_opts.add_theme_constant_override("separation", 4)

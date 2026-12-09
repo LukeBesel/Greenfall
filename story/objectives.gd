@@ -525,7 +525,7 @@ func _far_step(def: Dictionary) -> Dictionary:
 	var need: int = int(st.get("need", 0)) if str(st.get("do", "")) in ["clean", "outposts"] else 0
 	var txt: String = hp.step_text(hp.site, st)
 	if str(st.get("do", "")) == "clean":  # the count is the card's own: one plain line
-		txt = tr("Clean hexes round this base. Then wake its %s.") % HubPlan.landmark_name(hp.planet, hp.site)
+		txt = tr("Clean the hexes round this base.")  # [guide] one sentence, two lines on the card; the wake line comes with the wake step
 	return {"text": txt, "have": int(st.get("have", 0)), "need": need}
 
 
@@ -557,7 +557,7 @@ func _process(delta: float) -> void:
 	if not revealed:
 		# [v9a] Goal audit: before the card shows (WREN's brief), the restart checklist runs and its
 		# beam must follow it; the waypoint was only refreshed after the reveal, so it stayed on the
-		# bench while the checklist said "Bring your chest to the trash bin".
+		# bench while the checklist said "Empty your chest into the trash bin".
 		_t -= delta
 		if _t <= 0.0:
 			_t = REFRESH_S
@@ -1281,7 +1281,7 @@ func guide_off() -> bool:
 func situation_target() -> Array:
 	if situation == "" or situation_to == "":
 		return []
-	# [beam] "Too heavy. Upgrade Lift at the bench.": the bench only when the next Lift can be paid;
+	# [beam] "Too heavy. Buy Lift Strength at the workbench.": the bench only when the next Lift can be paid;
 	# else the step's own target holds (it sent a player with no cubes to a bench that says no).
 	if situation_to == "bench" and not GameState.can_afford("cubes", Economy.upgrade_cost("lift_strength")):
 		return []
@@ -1391,7 +1391,7 @@ func _narrate() -> void:
 
 ## Owner 2026-11-08 #21: after the Baler there was no word on how to make a bale.
 static func bale_howto() -> String:
-	return TranslationServer.translate("Baler in! Fill your chest, then press [%s] for a bale.") % Settings.glyph("cube")
+	return TranslationServer.translate("Baler fitted. Fill your chest, then press [%s] to make a bale.") % Settings.glyph("cube")
 
 
 func _on_upgrade_bought(id: String, lv: int) -> void:
@@ -1461,9 +1461,9 @@ func _explain_signal() -> void:
 	GameState.flags["signal_explained"] = true
 	var w: Wren = _wren()
 	if w and w.awake():  # [qafix] WREN only gets through once a tower is up; otherwise the toast says it
-		w.speak(tr("Your detector's found a robot part buried nearby. Follow the BURIED PART reading; it beeps once you're right on top of it."), 1)  # [v4calm] the lamp is quiet now
+		w.speak(tr("A robot part is buried nearby. Follow the BURIED PART reading. It beeps when you stand on it."), 1)  # [v4calm] the lamp is quiet now
 	else:  # [qafix] QA P1 #2: one line, not WREN and a toast saying the same thing
-		EventBus.toast.emit(tr("A part is buried nearby! Walk toward it until it beeps, then dig it up."), "hint")
+		EventBus.toast.emit(tr("A robot part is buried nearby. Walk toward it. When it beeps, dig."), "hint")
 
 
 # --- Dev ---------------------------------------------------------------------------------------
@@ -1722,7 +1722,7 @@ func situation_hint(dt: float = 0.0) -> String:
 	# those few seconds it comes before the step's price (v9b's "Needs Lift N" met v9a's price rule).
 	if Time.get_ticks_msec() - Pace.heavy_at < HEAVY_MS and Pace.heavy_at > 0:
 		situation_to = "bench"
-		return Pace.heavy_line() if Pace.heavy_need > 0 else tr("Too heavy. Upgrade Lift at the bench.")  # [v9b] which Lift
+		return Pace.heavy_line() if Pace.heavy_need > 0 else tr("Too heavy. Buy Lift Strength at the workbench.")  # [v9b] which Lift
 	var price: Dictionary = _step_price()
 	var short: bool = not price.is_empty() and not GameState.can_afford_all(price)
 	situation_kind = "chest"
@@ -1746,13 +1746,13 @@ func situation_hint(dt: float = 0.0) -> String:
 			and (field_bench() is Vector3 or away_rocket() is Vector3) and _hold <= 0.0:
 		situation_kind = "lock"
 		situation_to = "bench"
-		return tr("Too heavy. Upgrade Lift at the bench.")
+		return tr("Too heavy. Buy Lift Strength at the workbench.")
 	if short:
 		if parts_only_short(price):
 			# [clarity] Cubes covered, parts missing: the chips say how many, nothing said HOW to get
 			# parts (a full autoplay stood 45 min on "Build a Haul Bug  parts 24 / 40"). The card says it.
 			situation_kind = "part"
-			return tr("Dig up parts and salvage junk to get them.")
+			return tr("Dig up parts, or find them in trash.")
 		situation_price = true
 		situation_kind = ""
 		return ListDetail.short_text(price)

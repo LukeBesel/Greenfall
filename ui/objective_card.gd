@@ -15,7 +15,9 @@ extends PanelContainer
 
 const W: float = 300.0
 const PIC: float = 56.0
-const ACCENT := Color(0.55, 0.9, 1.0)
+## [guide] Amber is "your next step" (docs/ART_DIRECTION.md section 4: the goal card's mark; cyan is
+## Lumi's only): the picture, the pips and the bar were cyan, and so was the card's border.
+const ACCENT := Color("#ffb342")
 const WHY := Color(0.78, 0.8, 0.79)
 const HINT := Color(1.0, 0.82, 0.45)  # [v3clear] a situation hint (amber)
 const WHY_S: float = 8.0
@@ -60,7 +62,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	custom_minimum_size = Vector2(W, 0)
 	size_flags_horizontal = Control.SIZE_SHRINK_END
-	var sb := UITheme.box(Color(0.025, 0.035, 0.045, 0.72), Color(0.55, 0.9, 1.0, 0.24), 1, 12, 0)
+	var sb := UITheme.box(Color(0.025, 0.035, 0.045, 0.72), UITheme.RUST, 1, 12, 0)  # [guide] a hairline border, no colour
 	sb.content_margin_left = 12
 	sb.content_margin_right = 12
 	sb.content_margin_top = 10
@@ -180,6 +182,16 @@ func _menu_open() -> bool:
 	return w != null and w.has_method("any_modal_open") and bool(w.call("any_modal_open"))
 
 
+## [guide] At a far base that is not awake yet, the card's second line is that base's own step
+## ("Clean hexes round this base. Then wake its Windpump.", Objectives._far_step): it is what to do
+## here, not a reason, so it does not fold away. (Rendered on arrival at Garden Row: "Wake base 2 of
+## 6", two price chips, and nothing on screen said what to do first.)
+static func why_stays(ob: Objectives, def: Dictionary) -> bool:
+	if ob == null or str(def.get("key", "")) != "hubs_woken":
+		return false
+	return not (ob.call("_far_step", def) as Dictionary).is_empty()
+
+
 ## The goals key unfolds the card (the why and the full title).
 func expanded() -> bool:
 	var gp: Node = get_parent()
@@ -248,7 +260,7 @@ func _set_texts(def: Dictionary) -> void:
 	if t[1] != _why.text and _why.text != "" and _step_t >= WHY_S:
 		_step_t = 0.0  # [clarity] the why changed under a folded card (a far base's next step, plans that arrived): show it
 	_why.text = t[1]
-	_why.visible = _why.text != "" and (big or _step_t < WHY_S)
+	_why.visible = _why.text != "" and (big or _step_t < WHY_S or why_stays(objectives, def))
 	# The price of the step, when it is short: chips (the sentence it used to say is dropped).
 	if objectives and objectives.has_method("step_price"):
 		var pr: Dictionary = objectives.step_price()

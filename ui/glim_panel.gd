@@ -30,16 +30,16 @@ func _ready() -> void:
 	_root.add_child(cc)
 	var pc := PanelContainer.new()
 	pc.custom_minimum_size = Vector2(860, 0)
-	pc.add_theme_stylebox_override("panel", UITheme.box(Color(0.05, 0.06, 0.07, 0.9), Color(0.45, 0.9, 1.0, 0.22), 1, 12, 20))
+	pc.add_theme_stylebox_override("panel", Inst.panel(20))
 	cc.add_child(pc)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 14)
 	pc.add_child(vb)
 	var head := HBoxContainer.new()
 	vb.add_child(head)
-	var title: Label = UITheme.label(tr("GLIM"), 26, Color(0.62, 0.95, 1.0))
+	var title: Label = Inst.text(tr("GLIM"), 22, Inst.CREAM, Inst.stencil())
 	head.add_child(title)
-	var sub: Label = UITheme.label("  " + tr("lantern bot"), 14, UITheme.MUTED)
+	var sub: Label = UITheme.label("  " + tr("lantern robot"), 14, UITheme.MUTED)
 	sub.size_flags_vertical = Control.SIZE_SHRINK_END
 	sub.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(sub)
@@ -159,7 +159,7 @@ func _track_row(t: Dictionary) -> Control:
 	var tier: int = Glim.tier(id)
 	var mx: int = Glim.max_tier(id)
 	pips.text = "   " + "●".repeat(tier) + "○".repeat(maxi(0, mx - tier))
-	pips.add_theme_color_override("font_color", Color(0.45, 0.9, 1.0))
+	pips.add_theme_color_override("font_color", Inst.MUTED)
 	pips.add_theme_font_size_override("font_size", 14)
 	top.add_child(pips)
 	var desc: Label = UITheme.label(tr(str(t.get("desc", ""))), 13, UITheme.MUTED)
@@ -256,10 +256,10 @@ class GlimLooksEditor extends VBoxContainer:
 			b.tooltip_text = hint_text
 			b.disabled = true
 		var col: Color = Color.html(str(l.get("color", "#2a3036"))) if open and l.has("color") else Color(0.16, 0.18, 0.2)
-		var border: Color = Color(0.5, 0.95, 1.0) if worn else Color(1, 1, 1, 0.12)
+		var border: Color = UITheme.GOLD if worn else Color(1, 1, 1, 0.12)
 		b.add_theme_stylebox_override("normal", UITheme.box(col.darkened(0.25) if open else col, border, 2 if worn else 1, 6, 10))
-		b.add_theme_stylebox_override("hover", UITheme.box(col.darkened(0.1) if open else col.lightened(0.1), Color(0.6, 0.95, 1.0), 1, 6, 10))
-		b.add_theme_stylebox_override("focus", UITheme.box(Color(0, 0, 0, 0), Color(0.6, 0.95, 1.0), 2, 6, 10))
+		b.add_theme_stylebox_override("hover", UITheme.box(col.darkened(0.1) if open else col.lightened(0.1), UITheme.GOLD, 1, 6, 10))
+		b.add_theme_stylebox_override("focus", UITheme.box(Color(0, 0, 0, 0), UITheme.GOLD, 2, 6, 10))
 		b.add_theme_color_override("font_color", Color.WHITE if open else UITheme.MUTED)
 		b.pressed.connect(func() -> void:
 			if not Glim.look_unlocked(slot, id) and not Glim.buy_look(slot, id):
