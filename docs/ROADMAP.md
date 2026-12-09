@@ -271,6 +271,17 @@ art direction's palette. Next: junk heaps and clusters, kit plastics, forecourts
 - **Stage 2 (same day):** the play-tester's map notes done (one hint line, bigger globe with the world dimmed, no overlapping base names, WREN's line waits, the card leads with this base; boards docs/qa/v15qa_map_look.jpg, v15qa_map_lean_to.jpg); the parked rocket is solid (`tests/test_ship_solid.gd`, V15); `--walk-map` fails on any hidden-but-solid collider near a pad (the Locker's wall; the stations branch's fix of it is the one kept). From game/first-play: base names kept back on the globe, the chest's whole number.
 - **Open (docs/QA_VERDANCE.md V12):** three of the art guard's walk-through props are not settled (the pod's door edge, the bench's upper shelf, one street prop); the guard's lamp-post "invisible walls" are MultiMesh posts it cannot see.
 
+### Track A3 art-bases, stages 2-3, 9 Dec
+Owner's rule kept: nothing is lit on landing. Fixing a workbench (the start yard's or a far base's) brings its base alive in
+one beat: the bench's storm lantern and the bin bay's lamp stutter on together (0.5 s dark, 0.65 s stutter, steady from 1.15 s;
+`YardArt.FIX_DARK_S`, the sound `bench_on` is timed to it), a far base's pad-edge lenses follow. Far bases have the Settlers'
+field bench (`YardArt.field_bench`) in place of the orange stand-in. Yard lights: no shadows, fade from 40 m, on Low only pool
+lights. Thin kit parts are drawn without bevels: workbench 22.1k -> 8.4k triangles, Bot Bay 31.1k -> 11.4k. Pad arrows worn.
+Look tools: `tools/base_shots.sh OUT --base-shots-fix` with `FIXED_FPS=30` (frames across the fix),
+`--faryard-look=PREFIX --faryard-look-time=T` (a far base at its own local time, before and after waking).
+Boards: `docs/art/bases/stage2_first_night.jpg`, `stage3_far_bases.jpg`. Open: Air Scrubber in the yard (needs a collider:
+G3), rocket Mk II-VII / Locker paints / lift-fan disc, `--faryard-look-time` does not give night at every base (Bus Depot).
+
 ## Hand-off, 26 Nov 2026 (the owner's usage ran out; all helpers stopped)
 
 Main line `claude/kind-wright-rhxixd` (PR #1) at a15039c, CI green, published as the rolling `latest` release on 26 Nov

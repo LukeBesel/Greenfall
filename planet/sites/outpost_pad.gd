@@ -94,6 +94,13 @@ static func _apply(mi: MeshInstance3D, on: bool) -> void:
 	mi.set_meta("pad_powered", on)
 
 
+## [art-bases] One pad's deck-edge lenses (a far base's pad, lit once its workbench is awake: from where
+## the rocket stands a woken base then looks alive; lenses only, no light sources).
+static func power_pad(mi: MeshInstance3D, on: bool) -> void:
+	if mi and bool(mi.get_meta("pad_powered", false)) != on:
+		_apply(mi, on)
+
+
 ## Lights (or kills) the deck-edge lenses of every pad in the tree. Cheap to call again.
 static func set_powered(tree: SceneTree, on: bool) -> void:
 	if tree == null:

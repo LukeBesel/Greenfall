@@ -203,6 +203,7 @@ func _make(i: int) -> void:
 	root.add_child(bay)
 	_bays[i] = bay
 	YardSite.bay_power(bay, FarYard.is_built(i, "bench"))  # [art-bases] dark until this base's workbench is awake
+	_pad_lights(i, FarYard.is_built(i, "bench"))
 	var ia: Interactables = so.w.get("interactables") as Interactables
 	for id: String in ORDER:
 		var sp: Array = SPOTS[id]
@@ -258,6 +259,16 @@ func _block(i: int) -> void:
 	if crew == null or root == null or crew.surface == null:
 		return
 	crew.set_obstacles("faryard%d" % i, SphereObstacles.circles(root, crew.surface))
+
+
+## [art-bases] The deck-edge lenses of base i's pad (OutpostPad.power_pad): on once its workbench is awake.
+func _pad_lights(i: int, on: bool) -> void:
+	var pf: Node = sm.prefab(i)
+	if pf == null or not is_inside_tree():
+		return
+	for n: Node in get_tree().get_nodes_in_group(OutpostPad.GROUP):
+		if n is MeshInstance3D and pf.is_ancestor_of(n):
+			OutpostPad.power_pad(n as MeshInstance3D, on)
 
 
 ## The machine on its spot (hidden until built; the Bot Bay shows itself).
@@ -349,6 +360,9 @@ func build(i: int, id: String, free: bool = false) -> bool:
 			YardArt.flicker_on(self, bay_post, YardArt.FIX_DARK_S, true)
 		if m and m.get_node_or_null("Body"):
 			YardArt.flicker_on(self, m.get_node("Body"), YardArt.FIX_DARK_S, true)
+		var tw: Tween = create_tween()  # the pad's deck-edge lenses come on as the lamps hold
+		tw.tween_interval(YardArt.FIX_DARK_S + 0.65)
+		tw.tween_callback(func() -> void: _pad_lights(i, true))
 	if m and id != "bot_bay":
 		_show(m, true)
 		m.scale = Vector3(1, 0.05, 1)  # it rises out of its marked spot
