@@ -717,6 +717,8 @@ func _turn_ask(event: String, now_s: float, what: Dictionary) -> bool:
 ## straight after it. What was waiting is dropped unless it is a bigger moment.
 func play_turn_now(sound: String, pitch: float = 1.0, volume_db: float = 0.0) -> void:
 	var now_s: float = Time.get_ticks_msec() * 0.001
+	if now_s - float(_sting_last.get(sound, -100.0)) < SoundCfg.sting_gap(sound):
+		return  # asked twice for one moment (two hooks on the same beat): once is enough
 	var rank: Array = SoundCfg._d("sting_turns").get("rank", [])
 	if not _turn_wait.is_empty() and rank.find(str(_turn_wait["event"])) <= rank.find(sound):
 		if sound_log:

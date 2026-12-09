@@ -248,6 +248,10 @@ func test_the_big_moments_have_a_sound_of_their_own() -> void:
 	_turns_reset()
 	hooks._on_bench_lit(null)
 	assert_eq(Audio._turn_event, "bench_on", "a bench coming alive takes the turn with its own sound")
+	var voices: int = Audio._voices_of(Audio.streams_of("bench_on"))
+	hooks._on_bench_lit(null)
+	assert_eq(Audio._voices_of(Audio.streams_of("bench_on")), voices, "asked twice for one beat: played once")
+	assert_true(FileAccess.get_file_as_string("res://planet/sites/far_yard.gd").contains("play_turn_now(\"bench_on\""), "a far base's workbench has it too")
 	assert_true(FileAccess.get_file_as_string("res://audio/music_hooks.gd").contains("YardArt.events.bench_lit.connect(_on_bench_lit)"))
 	# The bench takes the turn at once: the checklist's ding, asked in the same instant before or
 	# after it, does not sound.
