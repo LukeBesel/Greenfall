@@ -980,6 +980,9 @@ static func _part_haul() -> void:
 	_check(c[1].contains("Bot Bay"), "haul: then the card says Bot Bay (%s)" % str(c))
 	# [beam] Short of its price (the card's chips say 0 / 400): the beam goes out to earn, not to a
 	# Bot Bay that can only say no; with the price, on the Bot Bay.
+	# (Ten hexes come before this step now, so the walk arrives rich: it is made short of the price.)
+	_set_money(0.0, 0.0)
+	await tree.create_timer(0.6).timeout
 	_check(not _beam_on_bay() and str(ob.step_target(ob.current()).get("to", "")) == "hex",
 		"haul: short of the price, the beam goes out to earn (%s)" % str(ob.waypoint_target()))
 	_set_money(400.0, 40.0)
