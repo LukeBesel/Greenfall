@@ -461,7 +461,8 @@ static func _shore_free(pos: Vector3, dir: Vector3, probe_m: float, is_water: Ca
 ## gave it, his speed, the step), and counts of what a held key must never meet at the water:
 ## put_backs (his step ended in the water and shore_settle moved him), flips (the slide changed
 ## sides from one tick to the next), still (ticks with a free way and no step); per tick the step
-## he made and the step the rule allowed. tools/walk_opening.gd reads them.
+## he made, the step the rule allowed and how far his speed is from the speed the rule asks for.
+## tools/walk_opening.gd reads them.
 var _shore: Dictionary = {}  # shore_way's memory of the held key
 static var shore_old: bool = false  # dev (--walk-opening-shore-old): the rule as it was, to count its dead pushes
 static var shore_trace_on: bool = false
@@ -471,7 +472,7 @@ static var shore_stats: Dictionary = {}
 static func shore_trace_start(on: bool) -> void:
 	shore_trace_on = on
 	shore_trace.clear()
-	shore_stats = {"ticks": 0, "put_backs": 0, "flips": 0, "no_way": 0, "still": 0, "stopped": 0, "slid": 0, "hopped": 0, "hindered": 0, "pocket": 0, "side": 0, "path": 0.0, "steps": PackedFloat32Array(), "allowed": PackedFloat32Array()}
+	shore_stats = {"ticks": 0, "put_backs": 0, "flips": 0, "no_way": 0, "still": 0, "stopped": 0, "slid": 0, "hopped": 0, "hindered": 0, "pocket": 0, "side": 0, "path": 0.0, "steps": PackedFloat32Array(), "allowed": PackedFloat32Array(), "gap": PackedFloat32Array()}
 
 
 func _shore_trace_line(raw: Vector3, wish: Vector3, from: Vector3, put_back: bool, motor_to: Vector3, motor_hv: Vector3) -> void:
@@ -494,6 +495,12 @@ func _shore_trace_line(raw: Vector3, wish: Vector3, from: Vector3, put_back: boo
 	var allowed: PackedFloat32Array = shore_stats["allowed"]
 	allowed.append(0.0 if hindered else wish.length() * stat("move_speed") * get_physics_process_delta_time())
 	shore_stats["allowed"] = allowed
+	# How far his speed is from the speed the rule asks for (m/s); -1 where nothing is asked or
+	# something else holds him. With a way free this must shrink tick by tick.
+	var dt: float = get_physics_process_delta_time()
+	var gap: PackedFloat32Array = shore_stats["gap"]
+	gap.append(-1.0 if hindered or wish.length() <= 0.001 else (SphereMath.tangent(wish, u) * stat("move_speed") - step / dt).length())
+	shore_stats["gap"] = gap
 	shore_stats["ticks"] += 1
 	shore_stats["path"] += step.length()
 	var steps: PackedFloat32Array = shore_stats["steps"]  # (a packed array in a Dictionary is a copy: put it back)
