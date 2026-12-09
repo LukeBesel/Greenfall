@@ -58,6 +58,8 @@ static func run(fa: Fauna) -> void:
 				print("[tour] %s: none here (%s)" % [tag, str(fa.census())])
 				continue
 			a.hold = true
+			if pose != "walk" and a.kind in ["bird", "heron"] and a.state in [Fauna.St.FLY, Fauna.St.LEAVE] and a.alt <= 0.05:
+				a.state = Fauna.St.IDLE  # frozen on the first frame of a take-off: show it standing
 			match pose:
 				"sit": a.state = Fauna.St.SIT
 				"groom": a.state = Fauna.St.GROOM

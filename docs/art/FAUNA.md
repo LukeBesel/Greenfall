@@ -63,6 +63,16 @@ of the heron). Seen: the roe deer and fox read as animals close and at play dist
   colours, whisker cards are dropped (invisible at 15 px, hair-thin noise close). `FaunaRig._material` no longer
   names them; `tests/test_fauna_rig.gd` fails on a surface whose material FaunaRig does not paint.
 
+## After review 3 (9 Dec)
+- The "heron splat" was the tour, not the heron: an animal the tour put down was sent away by the planner at once and
+  frozen on the first frame of its take-off (flight mesh at ground level). The tour now keeps it standing; the heron
+  stands in `batch5_close.jpg`. Still true and open: the first frames of any bird's take-off use the flight mesh flat
+  at ground level (no rearing up, no legs), and the heron's take-off was not caught in a burst.
+- Rabbit rebuilt as a crouched wild rabbit (long low loaf, head forward, ears back, darker back, no white muzzle puffs).
+- `art/shaders/fauna.gdshader` `coat_sat` 0.55: the shader's 2.2 curve doubled every small animal's saturation; the
+  game's look (saturation 1.2) adds to it. Fox and deer bake one more step down.
+- Seen in the last run: a walking pigeon sunk to its belly on painted hatch markings (not looked into).
+
 ## Open after stage 1 (seen in the last tour, not fixed yet)
 1. Fish: still read as dark torpedoes as long as the duck, drawn at the surface. Wants a smaller fish, under the
    surface, seen as a shadow and a flank, never from the side out of the water.
