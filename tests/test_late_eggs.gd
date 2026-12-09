@@ -68,7 +68,7 @@ func test_other_world_eggs_only_on_new_worlds() -> void:
 
 
 func test_codex_groups_cover_every_egg() -> void:
-	var groups: Array[String] = ["Old Town", "Any district", "Wilderness bases", "Frontiers", "Other worlds"]
+	var groups: Array[String] = ["Old Town", "Anywhere", "Wilderness bases", "Frontiers", "Other worlds"]
 	for c: Dictionary in Codex.curiosities():
 		var ok: bool = false
 		for g: String in groups:

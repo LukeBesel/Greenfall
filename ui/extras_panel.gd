@@ -237,7 +237,7 @@ func _build_album() -> void:
 			_album_hub = hubs[0]
 	var left: VBoxContainer = _col(250, tr("DISTRICTS"))
 	if hubs.is_empty():
-		left.add_child(_wrap(tr("Lumi takes a picture of each district on arrival, and \"after\" pictures as it is restored."), 13, UITheme.MUTED))
+		left.add_child(_wrap(tr("Lumi takes a picture of each base on arrival, and \"after\" pictures as it gets clean."), 13, UITheme.MUTED))
 	for h: int in hubs:
 		var e: Dictionary = PhotoAlbum.entry(h)
 		var after: String = PhotoAlbum.latest_after(h)
@@ -324,7 +324,7 @@ func _build_album() -> void:
 			_rebuild())
 		row.add_child(mb)
 	if _album_kind == "":
-		right.add_child(_wrap(tr("The \"after\" picture comes when the district is half clean."), 13, UITheme.MUTED))
+		right.add_child(_wrap(tr("The \"after\" picture comes when the land round the base is half clean."), 13, UITheme.MUTED))
 
 
 # --- Nursery -----------------------------------------------------------------------------
@@ -347,7 +347,7 @@ func _build_nursery() -> void:
 	var fl: Fleet = world.get("fleet") as Fleet if world else null
 	right.add_child(_wrap(tr("Retiring gives a few parts back, and the robot keeps its name and personality in the nursery."), 13, UITheme.MUTED))
 	if fl == null or fl.robots().is_empty():
-		right.add_child(_wrap(tr("No robots in this district."), 14, UITheme.MUTED))
+		right.add_child(_wrap(tr("No robots at this base."), 14, UITheme.MUTED))
 		return
 	for rb: Robot in fl.robots():
 		var why: String = Nursery.retire_block_reason(rb)

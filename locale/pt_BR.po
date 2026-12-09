@@ -464,7 +464,7 @@ msgid "Requires base level %d or research: %s."
 msgstr "Requer base nível %d ou a pesquisa: %s."
 
 #: automation/telescope.gd:112 automation/trash_bin.gd:87 robots/fabricator/bot_fabricator.gd:96
-#: systems/camp/camp.gd:443 systems/camp/hub_builds.gd:73 systems/camp/hub_builds.gd:150
+#: systems/camp/camp.gd:442 systems/camp/hub_builds.gd:73 systems/camp/hub_builds.gd:150
 #: systems/camp/hub_builds.gd:160 systems/camp/hub_builds.gd:188 systems/camp/yard_builds.gd:98
 #: ui/telescope_panel.gd:41
 msgid "Not enough materials."
@@ -1622,7 +1622,7 @@ msgstr "E   Abrir a bancada"
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "Melhorias precisam de uma bancada. Volte para a base."
 
-#: scenes/slice_orbit.gd:1190 systems/camp/camp.gd:252
+#: scenes/slice_orbit.gd:1190 systems/camp/camp.gd:251
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Bancada consertada! Aperte %s nela para comprar melhorias."
 
@@ -2403,8 +2403,8 @@ msgid "Other worlds"
 msgstr "Outros mundos"
 
 #: systems/codex.gd:228 ui/codex_screen.gd:425
-msgid "Any district"
-msgstr "Qualquer distrito"
+msgid "Anywhere"
+msgstr ""
 
 #: systems/collection.gd:53
 msgid "New for your Collection: %s. See it in the Codex ({open_codex})."
@@ -2548,8 +2548,8 @@ msgid "Something is already here"
 msgstr "Já tem algo aqui"
 
 #: systems/decor.gd:193
-msgid "Outside the district"
-msgstr "Fora do distrito"
+msgid "Too far from the base"
+msgstr ""
 
 #: systems/decor.gd:195
 msgid "That's water"
@@ -3206,15 +3206,15 @@ msgstr "Glim será o seu rádio quando você o construir."
 msgid "E   open the Bot Bay"
 msgstr "E   abrir a baia de robôs"
 
-#: systems/camp/camp.gd:427
+#: systems/camp/camp.gd:426
 msgid "E   %s (Lv %d): fully upgraded"
 msgstr "E   %s (Nv %d): totalmente melhorado"
 
-#: systems/camp/camp.gd:433
+#: systems/camp/camp.gd:432
 msgid "E   %s (Lv %d): upgrade to %s for %s"
 msgstr "E   %s (Nv %d): melhorar para %s por %s"
 
-#: systems/camp/camp.gd:439
+#: systems/camp/camp.gd:438
 msgid "Trash bin upgraded: %s. Bales sell for %d%% here."
 msgstr "Lixeira melhorada: %s. Fardos vendem por %d%% aqui."
 
@@ -3931,6 +3931,8 @@ msgstr "Construído:  %s"
 
 #: ui/builder_panel.gd:14 ui/builder_panel.gd:15 ui/builder_panel.gd:16
 #: ui/builder_panel.gd:17 ui/builder_panel.gd:18 data/robot_parts.json:stats[speed].name
+#: data/robots.json:types[scoopie].upgrades[0].name data/robots.json:types[haulbug].upgrades[0].name data/robots.json:types[multibot].upgrades[0].name
+#: data/robots.json:types[sand_sifter].upgrades[0].name
 msgid "Speed"
 msgstr "Velocidade"
 
@@ -3939,11 +3941,13 @@ msgid "Scoop rate"
 msgstr "Ritmo da pá"
 
 #: ui/builder_panel.gd:14 ui/builder_panel.gd:15 ui/lumi_builder.gd:583
-#: data/robot_parts.json:stats[load].name
+#: data/robot_parts.json:stats[load].name data/robots.json:types[scoopie].upgrades[2].name data/robots.json:types[frost_plow].upgrades[2].name
+#: data/robots.json:types[scrap_cutter].upgrades[2].name
 msgid "Load"
 msgstr "Carga"
 
 #: ui/builder_panel.gd:14 ui/builder_panel.gd:15 data/robot_parts.json:stats[quality].name
+#: data/robots.json:types[scoopie].upgrades[3].name
 msgid "Bale quality"
 msgstr "Qualidade do fardo"
 
@@ -4267,8 +4271,8 @@ msgid "In your collection"
 msgstr "Na sua coleção"
 
 #: ui/codex_screen.gd:708
-msgid "Hint: a shy visitor comes to Sustained and Thriving hexes. Bring a camera."
-msgstr "Dica: um visitante tímido aparece em hexágonos sustentados e prósperos. Leve uma câmera."
+msgid "Hint: a shy visitor comes to Lush and Thriving hexes. Bring a camera."
+msgstr ""
 
 #: ui/codex_screen.gd:709
 msgid "Hint: animals come back as the ground heals. Photograph them in photo mode ({photo_mode})."
@@ -4676,8 +4680,8 @@ msgid "DISTRICTS"
 msgstr "DISTRITOS"
 
 #: ui/extras_panel.gd:240
-msgid "Lumi takes a picture of each district on arrival, and \"after\" pictures as it is restored."
-msgstr "Lumi tira uma foto de cada distrito ao chegar, e fotos de \"depois\" conforme ele é restaurado."
+msgid "Lumi takes a picture of each base on arrival, and \"after\" pictures as it gets clean."
+msgstr ""
 
 #: ui/extras_panel.gd:244
 msgid "Before only"
@@ -4712,8 +4716,8 @@ msgid "not yet"
 msgstr "ainda não"
 
 #: ui/extras_panel.gd:327
-msgid "The \"after\" picture comes when the district is half clean."
-msgstr "A foto de \"depois\" vem quando o distrito está meio limpo."
+msgid "The \"after\" picture comes when the land round the base is half clean."
+msgstr ""
 
 #: ui/extras_panel.gd:333
 msgid "CARETAKERS  ·  %d"
@@ -4736,8 +4740,8 @@ msgid "Retiring gives a few parts back, and the robot keeps its name and persona
 msgstr "Aposentar devolve algumas peças, e o robô mantém o nome e a personalidade no viveiro."
 
 #: ui/extras_panel.gd:350
-msgid "No robots in this district."
-msgstr "Nenhum robô neste distrito."
+msgid "No robots at this base."
+msgstr ""
 
 #: ui/extras_panel.gd:357
 msgid "Press again to retire (+%d parts)"
@@ -7588,8 +7592,8 @@ msgid "A District in Bloom"
 msgstr "Um distrito em flor"
 
 #: data/achievements.json:achievements[bloom_district].desc
-msgid "Bring one district to 60% Thriving."
-msgstr "Leve um distrito a 60% próspero."
+msgid "Make 60% of the land round one base fully green."
+msgstr ""
 
 #: data/achievements.json:achievements[bloom_verdance].name data/bloom.json:milestones[verdance_bloom].name
 msgid "Verdance Bloom"
@@ -7792,8 +7796,8 @@ msgid "Picture Perfect"
 msgstr "Cartão-postal"
 
 #: data/achievements.json:achievements[late_charm_25].desc
-msgid "Reach 25 charm in one district."
-msgstr "Alcance 25 de charme em um distrito."
+msgid "Reach 25 charm at one base."
+msgstr ""
 
 #: data/achievements.json:achievements[late_eggs_40].desc
 msgid "Find 40 curiosities."
@@ -7920,8 +7924,8 @@ msgid "25 Thriving hexes anywhere on Verdance."
 msgstr "25 hexágonos prósperos em qualquer lugar de Verdance."
 
 #: data/bloom.json:milestones[thriving_district].desc
-msgid "One district with 60% of its land Thriving."
-msgstr "Um distrito com 60% da terra próspera."
+msgid "60% of the land round one base is fully green."
+msgstr ""
 
 #: data/bloom.json:milestones[green_shoots].name
 msgid "Green Shoots"
@@ -7940,12 +7944,12 @@ msgid "Wide Bloom"
 msgstr "Florada ampla"
 
 #: data/bloom.json:milestones[wide_bloom].desc
-msgid "Six districts in bloom, or 3% of the planet reclaimed."
-msgstr "Seis distritos em flor, ou 3% do planeta recuperado."
+msgid "Six bases in bloom, or 3% of the planet clean."
+msgstr ""
 
 #: data/bloom.json:milestones[evergreen].desc
-msgid "Twelve districts in bloom, or 5% of the planet reclaimed."
-msgstr "Doze distritos em flor, ou 5% do planeta recuperado."
+msgid "Twelve bases in bloom, or 5% of the planet clean."
+msgstr ""
 
 #: data/camp.json:builds.shack.name data/hub.json:levels[0].name
 msgid "Lean-to"
@@ -12589,8 +12593,7 @@ msgstr "Núcleo de Controle"
 msgid "Battery Cell"
 msgstr "Célula de bateria"
 
-#: data/parts.json:types[hopper].name data/robots.json:types[scoopie].upgrades[2].name data/robots.json:types[frost_plow].upgrades[2].name
-#: data/robots.json:types[scrap_cutter].upgrades[2].name
+#: data/parts.json:types[hopper].name
 msgid "Hopper Liner"
 msgstr "Revestimento da caçamba"
 
@@ -13690,11 +13693,6 @@ msgstr "Scoopie"
 msgid "A small cleaner. It picks up the trash in a hex and leaves bales."
 msgstr "Um limpador pequeno. Ele pega o lixo de um hexágono e deixa fardos."
 
-#: data/robots.json:types[scoopie].upgrades[0].name data/robots.json:types[haulbug].upgrades[0].name data/robots.json:types[multibot].upgrades[0].name
-#: data/robots.json:types[sand_sifter].upgrades[0].name
-msgid "Drive Motors"
-msgstr "Motores de tração"
-
 #: data/robots.json:types[scoopie].upgrades[0].unit data/robots.json:types[haulbug].upgrades[0].unit data/robots.json:types[skimmer].upgrades[0].unit
 #: data/robots.json:types[multibot].upgrades[0].unit data/robots.json:types[frost_plow].upgrades[0].unit data/robots.json:types[sand_sifter].upgrades[0].unit
 #: data/robots.json:types[dredger].upgrades[0].unit data/robots.json:types[scrap_cutter].upgrades[0].unit data/upgrades.json:upgrades[tread_speed].unit
@@ -13702,18 +13700,14 @@ msgid " m/s"
 msgstr " m/s"
 
 #: data/robots.json:types[scoopie].upgrades[1].name
-msgid "Arm Servos"
-msgstr "Servos do braço"
+msgid "Pick-up speed"
+msgstr ""
 
 #: data/robots.json:types[scoopie].upgrades[1].unit data/robots.json:types[skimmer].upgrades[1].unit data/robots.json:types[frost_plow].upgrades[1].unit
 #: data/robots.json:types[sand_sifter].upgrades[1].unit data/robots.json:types[dredger].upgrades[1].unit data/robots.json:types[scrap_cutter].upgrades[1].unit
 #: data/upgrades.json:upgrades[scoop_speed].unit
 msgid "/s"
 msgstr "/s"
-
-#: data/robots.json:types[scoopie].upgrades[3].name
-msgid "Compactor Tune"
-msgstr "Ajuste do compactador"
 
 #: data/robots.json:types[scoopie].upgrades[3].unit data/upgrades.json:upgrades[compactor_pressure].unit data/upgrades.json:upgrades[belt_speed].unit
 #: data/upgrades.json:upgrades[baler_speed].unit data/upgrades.json:upgrades[recycler_yield].unit
@@ -13729,8 +13723,8 @@ msgid "A fork cart. It carries bales to the scale."
 msgstr "Um carrinho com garfo. Ele leva fardos até a balança."
 
 #: data/robots.json:types[haulbug].upgrades[1].name
-msgid "Longer Forks"
-msgstr "Garfos mais longos"
+msgid "Bales carried"
+msgstr ""
 
 #: data/robots.json:types[skimmer].name
 msgid "Skimmer"
@@ -16934,6 +16928,51 @@ msgstr "Aquele pórtico sucateou a frota de mineração quando o dinheiro acabou
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Um mundo de ferrugem, verde. Os velhos guindastes têm flores aos pés. As contas estão fechadas, {name}. Nós as equilibramos."
+
+#~ msgid "Any district"
+#~ msgstr "Qualquer distrito"
+
+#~ msgid "Outside the district"
+#~ msgstr "Fora do distrito"
+
+#~ msgid "Hint: a shy visitor comes to Sustained and Thriving hexes. Bring a camera."
+#~ msgstr "Dica: um visitante tímido aparece em hexágonos sustentados e prósperos. Leve uma câmera."
+
+#~ msgid "Lumi takes a picture of each district on arrival, and \"after\" pictures as it is restored."
+#~ msgstr "Lumi tira uma foto de cada distrito ao chegar, e fotos de \"depois\" conforme ele é restaurado."
+
+#~ msgid "The \"after\" picture comes when the district is half clean."
+#~ msgstr "A foto de \"depois\" vem quando o distrito está meio limpo."
+
+#~ msgid "No robots in this district."
+#~ msgstr "Nenhum robô neste distrito."
+
+#~ msgid "Bring one district to 60% Thriving."
+#~ msgstr "Leve um distrito a 60% próspero."
+
+#~ msgid "Reach 25 charm in one district."
+#~ msgstr "Alcance 25 de charme em um distrito."
+
+#~ msgid "One district with 60% of its land Thriving."
+#~ msgstr "Um distrito com 60% da terra próspera."
+
+#~ msgid "Six districts in bloom, or 3% of the planet reclaimed."
+#~ msgstr "Seis distritos em flor, ou 3% do planeta recuperado."
+
+#~ msgid "Twelve districts in bloom, or 5% of the planet reclaimed."
+#~ msgstr "Doze distritos em flor, ou 5% do planeta recuperado."
+
+#~ msgid "Drive Motors"
+#~ msgstr "Motores de tração"
+
+#~ msgid "Arm Servos"
+#~ msgstr "Servos do braço"
+
+#~ msgid "Compactor Tune"
+#~ msgstr "Ajuste do compactador"
+
+#~ msgid "Longer Forks"
+#~ msgstr "Garfos mais longos"
 
 #~ msgid "Bases restored: %d of %d"
 #~ msgstr "Bases restauradas: %d de %d"

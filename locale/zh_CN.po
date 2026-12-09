@@ -464,7 +464,7 @@ msgid "Requires base level %d or research: %s."
 msgstr "需要基地等级 %d 或研究：%s。"
 
 #: automation/telescope.gd:112 automation/trash_bin.gd:87 robots/fabricator/bot_fabricator.gd:96
-#: systems/camp/camp.gd:443 systems/camp/hub_builds.gd:73 systems/camp/hub_builds.gd:150
+#: systems/camp/camp.gd:442 systems/camp/hub_builds.gd:73 systems/camp/hub_builds.gd:150
 #: systems/camp/hub_builds.gd:160 systems/camp/hub_builds.gd:188 systems/camp/yard_builds.gd:98
 #: ui/telescope_panel.gd:41
 msgid "Not enough materials."
@@ -1616,7 +1616,7 @@ msgstr "E   打开工作台"
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "升级需要工作台。回基地去吧。"
 
-#: scenes/slice_orbit.gd:1190 systems/camp/camp.gd:252
+#: scenes/slice_orbit.gd:1190 systems/camp/camp.gd:251
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "工作台修好了！在它旁边按 %s 购买升级。"
 
@@ -2397,8 +2397,8 @@ msgid "Other worlds"
 msgstr "其他世界"
 
 #: systems/codex.gd:228 ui/codex_screen.gd:425
-msgid "Any district"
-msgstr "任意街区"
+msgid "Anywhere"
+msgstr ""
 
 #: systems/collection.gd:53
 msgid "New for your Collection: %s. See it in the Codex ({open_codex})."
@@ -2542,8 +2542,8 @@ msgid "Something is already here"
 msgstr "这里已经有东西了"
 
 #: systems/decor.gd:193
-msgid "Outside the district"
-msgstr "在城区之外"
+msgid "Too far from the base"
+msgstr ""
 
 #: systems/decor.gd:195
 msgid "That's water"
@@ -3194,15 +3194,15 @@ msgstr "造好Glim后，它就是你的收音机。"
 msgid "E   open the Bot Bay"
 msgstr "E   打开机器人舱"
 
-#: systems/camp/camp.gd:427
+#: systems/camp/camp.gd:426
 msgid "E   %s (Lv %d): fully upgraded"
 msgstr "E   %s（%d 级）：已满级"
 
-#: systems/camp/camp.gd:433
+#: systems/camp/camp.gd:432
 msgid "E   %s (Lv %d): upgrade to %s for %s"
 msgstr "E   %s（%d 级）：升级为 %s，需要 %s"
 
-#: systems/camp/camp.gd:439
+#: systems/camp/camp.gd:438
 msgid "Trash bin upgraded: %s. Bales sell for %d%% here."
 msgstr "垃圾桶已升级：%s。捆包在这里按 %d%% 出售。"
 
@@ -3918,6 +3918,8 @@ msgstr "已建成：  %s"
 
 #: ui/builder_panel.gd:14 ui/builder_panel.gd:15 ui/builder_panel.gd:16
 #: ui/builder_panel.gd:17 ui/builder_panel.gd:18 data/robot_parts.json:stats[speed].name
+#: data/robots.json:types[scoopie].upgrades[0].name data/robots.json:types[haulbug].upgrades[0].name data/robots.json:types[multibot].upgrades[0].name
+#: data/robots.json:types[sand_sifter].upgrades[0].name
 msgid "Speed"
 msgstr "速度"
 
@@ -3926,11 +3928,13 @@ msgid "Scoop rate"
 msgstr "铲取速度"
 
 #: ui/builder_panel.gd:14 ui/builder_panel.gd:15 ui/lumi_builder.gd:583
-#: data/robot_parts.json:stats[load].name
+#: data/robot_parts.json:stats[load].name data/robots.json:types[scoopie].upgrades[2].name data/robots.json:types[frost_plow].upgrades[2].name
+#: data/robots.json:types[scrap_cutter].upgrades[2].name
 msgid "Load"
 msgstr "载重"
 
 #: ui/builder_panel.gd:14 ui/builder_panel.gd:15 data/robot_parts.json:stats[quality].name
+#: data/robots.json:types[scoopie].upgrades[3].name
 msgid "Bale quality"
 msgstr "捆包品质"
 
@@ -4253,8 +4257,8 @@ msgid "In your collection"
 msgstr "已收藏"
 
 #: ui/codex_screen.gd:708
-msgid "Hint: a shy visitor comes to Sustained and Thriving hexes. Bring a camera."
-msgstr "提示：一位害羞的访客会来到稳定和繁茂的六角格。带上相机。"
+msgid "Hint: a shy visitor comes to Lush and Thriving hexes. Bring a camera."
+msgstr ""
 
 #: ui/codex_screen.gd:709
 msgid "Hint: animals come back as the ground heals. Photograph them in photo mode ({photo_mode})."
@@ -4660,8 +4664,8 @@ msgid "DISTRICTS"
 msgstr "街区"
 
 #: ui/extras_panel.gd:240
-msgid "Lumi takes a picture of each district on arrival, and \"after\" pictures as it is restored."
-msgstr "Lumi 到达每个街区时会拍一张照片，修复过程中还会拍“之后”的照片。"
+msgid "Lumi takes a picture of each base on arrival, and \"after\" pictures as it gets clean."
+msgstr ""
 
 #: ui/extras_panel.gd:244
 msgid "Before only"
@@ -4696,8 +4700,8 @@ msgid "not yet"
 msgstr "尚未"
 
 #: ui/extras_panel.gd:327
-msgid "The \"after\" picture comes when the district is half clean."
-msgstr "街区清理过半时会拍下“之后”的照片。"
+msgid "The \"after\" picture comes when the land round the base is half clean."
+msgstr ""
 
 #: ui/extras_panel.gd:333
 msgid "CARETAKERS  ·  %d"
@@ -4720,8 +4724,8 @@ msgid "Retiring gives a few parts back, and the robot keeps its name and persona
 msgstr "退休会返还一些零件，机器人在苗圃里保留它的名字和个性。"
 
 #: ui/extras_panel.gd:350
-msgid "No robots in this district."
-msgstr "这个街区没有机器人。"
+msgid "No robots at this base."
+msgstr ""
 
 #: ui/extras_panel.gd:357
 msgid "Press again to retire (+%d parts)"
@@ -7571,8 +7575,8 @@ msgid "A District in Bloom"
 msgstr "繁花街区"
 
 #: data/achievements.json:achievements[bloom_district].desc
-msgid "Bring one district to 60% Thriving."
-msgstr "让一个街区达到 60% 繁茂。"
+msgid "Make 60% of the land round one base fully green."
+msgstr ""
 
 #: data/achievements.json:achievements[bloom_verdance].name data/bloom.json:milestones[verdance_bloom].name
 msgid "Verdance Bloom"
@@ -7775,8 +7779,8 @@ msgid "Picture Perfect"
 msgstr "美如画"
 
 #: data/achievements.json:achievements[late_charm_25].desc
-msgid "Reach 25 charm in one district."
-msgstr "在一个城区达到 25 点魅力。"
+msgid "Reach 25 charm at one base."
+msgstr ""
 
 #: data/achievements.json:achievements[late_eggs_40].desc
 msgid "Find 40 curiosities."
@@ -7903,8 +7907,8 @@ msgid "25 Thriving hexes anywhere on Verdance."
 msgstr "Verdance 上任意地方的 25 个繁茂六角格。"
 
 #: data/bloom.json:milestones[thriving_district].desc
-msgid "One district with 60% of its land Thriving."
-msgstr "一个街区 60% 的土地繁茂。"
+msgid "60% of the land round one base is fully green."
+msgstr ""
 
 #: data/bloom.json:milestones[green_shoots].name
 msgid "Green Shoots"
@@ -7923,12 +7927,12 @@ msgid "Wide Bloom"
 msgstr "遍地花开"
 
 #: data/bloom.json:milestones[wide_bloom].desc
-msgid "Six districts in bloom, or 3% of the planet reclaimed."
-msgstr "六个街区繁花盛开，或收复星球的 3%。"
+msgid "Six bases in bloom, or 3% of the planet clean."
+msgstr ""
 
 #: data/bloom.json:milestones[evergreen].desc
-msgid "Twelve districts in bloom, or 5% of the planet reclaimed."
-msgstr "十二个街区繁花盛开，或收复星球的 5%。"
+msgid "Twelve bases in bloom, or 5% of the planet clean."
+msgstr ""
 
 #: data/camp.json:builds.shack.name data/hub.json:levels[0].name
 msgid "Lean-to"
@@ -12572,8 +12576,7 @@ msgstr "控制核心"
 msgid "Battery Cell"
 msgstr "电池单元"
 
-#: data/parts.json:types[hopper].name data/robots.json:types[scoopie].upgrades[2].name data/robots.json:types[frost_plow].upgrades[2].name
-#: data/robots.json:types[scrap_cutter].upgrades[2].name
+#: data/parts.json:types[hopper].name
 msgid "Hopper Liner"
 msgstr "料斗内衬"
 
@@ -13673,11 +13676,6 @@ msgstr "Scoopie"
 msgid "A small cleaner. It picks up the trash in a hex and leaves bales."
 msgstr "小型清洁机器人。它捡起一个六角格里的垃圾，并留下捆包。"
 
-#: data/robots.json:types[scoopie].upgrades[0].name data/robots.json:types[haulbug].upgrades[0].name data/robots.json:types[multibot].upgrades[0].name
-#: data/robots.json:types[sand_sifter].upgrades[0].name
-msgid "Drive Motors"
-msgstr "驱动电机"
-
 #: data/robots.json:types[scoopie].upgrades[0].unit data/robots.json:types[haulbug].upgrades[0].unit data/robots.json:types[skimmer].upgrades[0].unit
 #: data/robots.json:types[multibot].upgrades[0].unit data/robots.json:types[frost_plow].upgrades[0].unit data/robots.json:types[sand_sifter].upgrades[0].unit
 #: data/robots.json:types[dredger].upgrades[0].unit data/robots.json:types[scrap_cutter].upgrades[0].unit data/upgrades.json:upgrades[tread_speed].unit
@@ -13685,18 +13683,14 @@ msgid " m/s"
 msgstr " 米/秒"
 
 #: data/robots.json:types[scoopie].upgrades[1].name
-msgid "Arm Servos"
-msgstr "手臂伺服"
+msgid "Pick-up speed"
+msgstr ""
 
 #: data/robots.json:types[scoopie].upgrades[1].unit data/robots.json:types[skimmer].upgrades[1].unit data/robots.json:types[frost_plow].upgrades[1].unit
 #: data/robots.json:types[sand_sifter].upgrades[1].unit data/robots.json:types[dredger].upgrades[1].unit data/robots.json:types[scrap_cutter].upgrades[1].unit
 #: data/upgrades.json:upgrades[scoop_speed].unit
 msgid "/s"
 msgstr "/秒"
-
-#: data/robots.json:types[scoopie].upgrades[3].name
-msgid "Compactor Tune"
-msgstr "压实机调校"
 
 #: data/robots.json:types[scoopie].upgrades[3].unit data/upgrades.json:upgrades[compactor_pressure].unit data/upgrades.json:upgrades[belt_speed].unit
 #: data/upgrades.json:upgrades[baler_speed].unit data/upgrades.json:upgrades[recycler_yield].unit
@@ -13712,8 +13706,8 @@ msgid "A fork cart. It carries bales to the scale."
 msgstr "一辆叉车。它把捆包运到秤上。"
 
 #: data/robots.json:types[haulbug].upgrades[1].name
-msgid "Longer Forks"
-msgstr "加长货叉"
+msgid "Bales carried"
+msgstr ""
 
 #: data/robots.json:types[skimmer].name
 msgid "Skimmer"
@@ -16917,6 +16911,51 @@ msgstr "资金耗尽时，那座龙门吊把采矿船队拆成了废铁。方舟
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了，{name}。我们把它平了。"
+
+#~ msgid "Any district"
+#~ msgstr "任意街区"
+
+#~ msgid "Outside the district"
+#~ msgstr "在城区之外"
+
+#~ msgid "Hint: a shy visitor comes to Sustained and Thriving hexes. Bring a camera."
+#~ msgstr "提示：一位害羞的访客会来到稳定和繁茂的六角格。带上相机。"
+
+#~ msgid "Lumi takes a picture of each district on arrival, and \"after\" pictures as it is restored."
+#~ msgstr "Lumi 到达每个街区时会拍一张照片，修复过程中还会拍“之后”的照片。"
+
+#~ msgid "The \"after\" picture comes when the district is half clean."
+#~ msgstr "街区清理过半时会拍下“之后”的照片。"
+
+#~ msgid "No robots in this district."
+#~ msgstr "这个街区没有机器人。"
+
+#~ msgid "Bring one district to 60% Thriving."
+#~ msgstr "让一个街区达到 60% 繁茂。"
+
+#~ msgid "Reach 25 charm in one district."
+#~ msgstr "在一个城区达到 25 点魅力。"
+
+#~ msgid "One district with 60% of its land Thriving."
+#~ msgstr "一个街区 60% 的土地繁茂。"
+
+#~ msgid "Six districts in bloom, or 3% of the planet reclaimed."
+#~ msgstr "六个街区繁花盛开，或收复星球的 3%。"
+
+#~ msgid "Twelve districts in bloom, or 5% of the planet reclaimed."
+#~ msgstr "十二个街区繁花盛开，或收复星球的 5%。"
+
+#~ msgid "Drive Motors"
+#~ msgstr "驱动电机"
+
+#~ msgid "Arm Servos"
+#~ msgstr "手臂伺服"
+
+#~ msgid "Compactor Tune"
+#~ msgstr "压实机调校"
+
+#~ msgid "Longer Forks"
+#~ msgstr "加长货叉"
 
 #~ msgid "Bases restored: %d of %d"
 #~ msgstr "已修复基地：%d / %d"

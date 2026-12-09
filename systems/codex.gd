@@ -225,7 +225,7 @@ static func egg_where(e: Dictionary) -> String:
 		return TranslationServer.translate("Frontiers") + TranslationServer.translate(" · %s") % TranslationServer.translate(str(Economy.biome_set(fb).get("name", fb.capitalize().replace("_", " "))))
 	if str(e.get("where", "")) == "new_world":  # [late]
 		return TranslationServer.translate("Other worlds")
-	return TranslationServer.translate("Any district")
+	return TranslationServer.translate("Anywhere")
 
 
 ## Every curiosity in data order: {id, name, found, hint, lore, toast, where, reward, parts, parts_seen}.
