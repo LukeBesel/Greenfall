@@ -170,7 +170,7 @@ func _ready() -> void:
 	header.add_child(sp)
 	# [money] [ui2] The currencies, same icons and size: cubes, parts ([v13goals] no seeds).
 	for cur: String in Currencies.IDS:
-		header.add_child(CurrencyIcon.new(cur, 24.0))
+		header.add_child(CurrencyIcon.new(cur, 24.0, Inst.CREAM))  # [g7] one ink for the counters
 		var l: Label = HoloFrame.mono_label("0", 21, Color.WHITE)
 		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		header.add_child(l)
@@ -370,10 +370,7 @@ func _style_tabs() -> void:
 		b.visible = (on or tab_visible(tid, fleet.world if fleet else null)) and not (tid in SOLO_TABS)  # [ui2] tabs appear once they are open
 		b.tooltip_text = tr(str(TABS[i]["name"]))
 		# [ui2] Holo tabs: the active one is a lit glass pill, the rest are quiet text.
-		b.add_theme_stylebox_override("normal", BenchKit.holo(Color(BenchKit.HOLO, 0.8), Color(0.1, 0.25, 0.32, 0.55), 1.0, 8, 8) if on else BenchKit.holo(Color(BenchKit.HOLO, 0.12), Color(0, 0, 0, 0.2), 0.0, 8, 8))
-		b.add_theme_stylebox_override("hover", BenchKit.holo(Color(BenchKit.HOLO, 0.5), Color(0.08, 0.18, 0.22, 0.5), 0.6, 8, 8))
-		b.add_theme_color_override("font_color", BenchKit.HOLO.lightened(0.5) if on else UITheme.MUTED)
-		b.add_theme_color_override("font_hover_color", Color.WHITE)
+		Inst.tab(b, on)
 
 
 ## Gives controller/keyboard players a focused control on every tab. The old tab's children are
