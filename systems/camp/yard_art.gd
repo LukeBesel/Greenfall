@@ -347,7 +347,13 @@ class Kit:
 		KitMat.apply(m, st, false)
 		m.set_meta("kit_state", st)
 		m.set_meta("kit_powered", false)
+		# The perf track's budget: on Low (also the Compatibility fallback: 8 omnis a mesh) a machine
+		# keeps only its pool light (LOW_KEEP_E and up: the bench's lantern, the Bot Bay's strip lamp);
+		# its small status lights are glow only.
+		var low: bool = Settings.quality == Settings.Quality.LOW
 		for l: Array in lights:
+			if low and float(l[2]) < YardArt.LOW_KEEP_E:
+				continue
 			var ol := OmniLight3D.new()
 			ol.position = l[0]
 			ol.light_color = l[1]
@@ -389,12 +395,18 @@ const POOL := Color(1.0, 0.79, 0.54)
 const LAMP_ENERGY: float = 5.0
 const LANTERN_E: float = 1.8
 const KIT_LIGHT_X: float = 2.0
+const LOW_KEEP_E: float = 0.5
 const DAY_K: float = 0.12
 
 
 static func night_light(l: Light3D, energy: float) -> void:
 	l.set_meta("night_e", energy)
 	l.light_energy = energy
+	# The perf track's budget for local lights: no shadows, gone by 48 m (a fade from 40 m).
+	l.shadow_enabled = false
+	l.distance_fade_enabled = true
+	l.distance_fade_begin = 40.0
+	l.distance_fade_length = 8.0
 	if not l.is_in_group(NIGHT_GROUP):
 		l.add_to_group(NIGHT_GROUP)
 
@@ -432,13 +444,16 @@ static func set_powered(root: Node, on: bool) -> void:
 
 ## The "it comes back on" moment for a Kit build (world3's stutter, planet/power_fx.gd): after
 ## `delay` s a spark, a few stutters, then steady light.
-static func flicker_on(host: Node, node: Node, delay: float = 0.0) -> void:
+## quiet: no spark and no "clunk" of its own (the workbench's beat has one sound: Audio "bench_on").
+static func flicker_on(host: Node, node: Node, delay: float = 0.0, quiet: bool = false) -> void:
 	if host == null or node == null:
 		return
 	set_powered(node, false)
 	var tw: Tween = host.create_tween()
 	tw.tween_interval(delay)
 	tw.tween_callback(func() -> void:
+		if quiet:
+			return
 		if node is Node3D and (node as Node3D).is_inside_tree():
 			Vfx.burst("sparkle", (node as Node3D).global_position + Vector3(0, 1.0, 0), Color(1.0, 0.85, 0.5), 0.4)
 		Audio.play("clunk", randf_range(1.6, 2.0), -14.0))
@@ -782,9 +797,8 @@ static func dress_bench(bench: Node3D) -> void:
 
 
 ## The storm lantern that stands on the workbench (bench-local; the top is at y 0.96).
-static func bench_lantern() -> Kit:
+static func bench_lantern(at: Vector3 = Vector3(-0.98, 0.96, 0.22)) -> Kit:
 	var k := Kit.new()
-	var at := Vector3(-0.98, 0.96, 0.22)
 	k.cyl(0.075, 0.05, at + Vector3(0, 0.025, 0), TEAL_D, Vector3.ZERO, 0.012, 12)
 	k.glow_cyl(0.05, 0.13, at + Vector3(0, 0.115, 0), WARM, Vector3.ZERO, 10)
 	for a: int in 4:
@@ -793,6 +807,34 @@ static func bench_lantern() -> Kit:
 	k.cyl(0.08, 0.035, at + Vector3(0, 0.2, 0), TEAL_D, Vector3.ZERO, 0.012, 12, "paint", 0.05)
 	k.ring(0.05, 0.006, at + Vector3(0, 0.26, 0), STEEL, Vector3.ZERO, 10)
 	k.light(at + Vector3(0.3, 0.55, 0.45), POOL, LANTERN_E / KIT_LIGHT_X, 5.0)
+	return k
+
+
+## [art-bases] A far base's workbench: the Settlers' field bench in their livery (shell white, graphite,
+## one service-orange band), with its storm lantern. It replaces hub_purpose's stand-in (raw orange
+## and dark boxes with a glowing teal screen). Footprint 1.7 x 0.9 m, top at 0.93 m, back board to
+## 1.68 m: inside the collider the stand-in had. Origin on the ground, front +Z. Dark until powered.
+static func field_bench() -> Kit:
+	var k := Kit.new()
+	for z: float in [-0.36, 0.36]:  # skids
+		k.box(Vector3(1.7, 0.08, 0.12), Vector3(0, 0.04, z), TEAL_D, Vector3.ZERO, 0.02)
+	k.box(Vector3(1.5, 0.74, 0.7), Vector3(0, 0.47, 0), CREAM, Vector3.ZERO, 0.04)  # cabinet
+	k.box(Vector3(1.52, 0.07, 0.012), Vector3(0, 0.775, 0.352), ORANGE)  # the one orange band
+	for x: float in [-0.37, 0.37]:  # two drawers you could pull
+		k.box(Vector3(0.64, 0.42, 0.02), Vector3(x, 0.42, 0.352), TEAL, Vector3.ZERO, 0.008)
+		k.box(Vector3(0.26, 0.03, 0.035), Vector3(x, 0.52, 0.375), STEEL, Vector3.ZERO, 0.01)
+		k.bolts4(Vector3(x, 0.42, 0.363), Vector3(0.28, 0, 0), Vector3(0, 0.17, 0), Vector3.BACK, STEEL, 0.012)
+	k.box(Vector3(1.7, 0.07, 0.9), Vector3(0, 0.895, 0), TEAL_D, Vector3.ZERO, 0.02)  # work top
+	k.box(Vector3(0.6, 0.012, 0.44), Vector3(0.35, 0.936, 0.1), STEEL)  # wear plate
+	for x: float in [-0.78, 0.78]:  # back board on two posts
+		k.box(Vector3(0.06, 0.78, 0.06), Vector3(x, 1.3, -0.4), TEAL_D, Vector3.ZERO, 0.012)
+	k.box(Vector3(1.5, 0.56, 0.045), Vector3(0, 1.38, -0.4), CREAM, Vector3.ZERO, 0.012)
+	k.box(Vector3(0.66, 0.38, 0.03), Vector3(0.32, 1.4, -0.37), DARK, Vector3.ZERO, 0.01)  # the screen, dark glass
+	k.glow_box(Vector3(0.5, 0.025, 0.01), Vector3(0.32, 1.27, -0.352), CYAN)
+	k.box(Vector3(0.05, 0.3, 0.014), Vector3(-0.5, 1.4, -0.372), STEEL, Vector3(0, 0, 12))  # a spanner and a driver on pegs
+	k.box(Vector3(0.03, 0.26, 0.014), Vector3(-0.34, 1.38, -0.372), STEEL)
+	k.cyl(0.035, 0.09, Vector3(-0.34, 1.21, -0.365), ORANGE.darkened(0.35), Vector3.ZERO, 0.008, 8)
+	k.box(Vector3(0.22, 0.16, 0.26), Vector3(0.62, 1.01, -0.18), TEAL, Vector3.ZERO, 0.03)  # parts box on the top
 	return k
 
 
@@ -959,7 +1001,7 @@ static func bench_state(bench: Node3D, ok: bool, animate: bool) -> void:
 	set_wear(body, 0.15 if ok else 0.72)  # [art-bases] old-town furniture Lumi mended: "repaired" (used), not a new machine
 	set_powered(body, ok)
 	if ok and animate and body.is_inside_tree():  # the fix: the lantern stutters on (YardArt.flicker_on)
-		flicker_on(body, body.get_node_or_null("Lantern"), FIX_DARK_S)
+		flicker_on(body, body.get_node_or_null("Lantern"), FIX_DARK_S, true)
 		events.bench_lit.emit(bench)  # the base comes alive on the same beat (YardSite: the bin bay's lamp)
 	if scraps:
 		scraps.visible = not ok
