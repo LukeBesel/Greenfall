@@ -146,6 +146,13 @@ verb for paying (buy an upgrade, build what stands), Bot Bay labels ("N ROBOTS Â
 Model), and `tools/extract_strings.py` now reads `_tr()`: about 30 workbench, Bot Bay and Locker labels had never been translated.
 Next: far-base and frontier lines once G1's branch is merged (same lines), the Codex and song text, robot status words (two sets,
 with G11), "Bale stations" (a third meaning of station), Lv / level / Mk, and older translations that still use the second word.
+### Track G12 guidance (branch `game/guide`, 8 Dec)
+Findings, frames and what is left: `docs/qa/GUIDANCE.md`. Done: only one beam draws and it fades between places
+(`story/waypoint.gd`), the trail runs only for a new place or when Lumi stands still, the checklist's amber marker stays off
+places the beam marks, the goal card's mark is amber; the clarity log writes `FAULT(kind)` lines for the guide and
+`--clarity-strict` exits 1 (`tools/check_guide.sh`, in `tools/check_exit.sh`; `tests/test_guide.gd`). Open, for other tracks: the
+first CD's gold ray beside the bench at step 1, the beam's look by day and the violet / cyan marks, the bale line and beam on
+every bale, "Build a Haul Bug" before its plans exist, two cards and extra beams at a far base, eight message bursts in an hour.
 
 ## Hand-off, 26 Nov 2026 (the owner's usage ran out; all helpers stopped)
 

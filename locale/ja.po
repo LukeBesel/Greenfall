@@ -4933,7 +4933,7 @@ msgstr "基地のまわりの地面がきれいになった"
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "の土地を取り戻した  ·  陸のヘックス %s / %s"
 
-#: ui/goals_panel.gd:231 ui/list_detail.gd:511 ui/objective_card.gd:373
+#: ui/goals_panel.gd:231 ui/list_detail.gd:511 ui/objective_card.gd:375
 msgid "DONE"
 msgstr "完了"
 

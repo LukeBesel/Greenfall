@@ -1,0 +1,72 @@
+# Guidance: the first 60 minutes (track G12, 8 Dec 2026)
+
+The owner: "It should guide you easily through the game"; goals and story "walk you through simply without overdoing it".
+The rule (docs/ART_DIRECTION.md section 4): one guide at a time: one beam, one ring, one trail; amber `#ffb342` is the next step.
+
+Everything here was seen in headless runs and software-GL frames (opengl3, Low, 960x540). Nothing here says anything about a real
+Mac GPU. Frames named `screenshots/...` are not in git (the folder is ignored); the boards under `docs/qa/guide/` are.
+
+## How it was looked at
+- `godot --headless --path . -- --fresh --orbit --no-intro --autoplay --time-scale=8 --clarity-log --quit-after=3700`: 64 game
+  minutes on main + game/calm, before any change (`screenshots/guide/clarity60.log`).
+- `--walk-opening` on main: PASS (143 checks), read for the same faults.
+- Step frames, the checklist's four cards and story steps 0-10, Lumi stood 12 m from the step's target:
+  `tools/shot.sh guide/steps_day --orbit --no-intro --step-shots=6 --step-shots-checklist --step-shots-to=10 --step-shots-goals=0
+  --step-shots-tag=_day` (before the fixes) and the same with `--orbit-time=0.02 --step-shots-tag=_night` (after the first fixes).
+  Boards: `docs/qa/guide/steps_day_before.jpg`, `docs/qa/guide/steps_night_after1.jpg`, and the day frames again after all
+  the fixes, `docs/qa/guide/steps_day_after.jpg`.
+- After the fixes: `--walk-opening` PASS and `--walk-home` PASS (17 reloads) on the first stage (74228c2); `tools/check_guide.sh`
+  PASS on the second (15 game minutes played, 0 faults; after the load the card and guide were up in 0.1 s); the full
+  `tools/run_tests.sh` on the merge with main: see the hand-off message.
+
+## Found
+| # | What | Where seen | Whose | State |
+|---|---|---|---|---|
+| 1 | Step 1 "Fix the bench": five marks on the bench at once: beam, ring, trail, the checklist's amber chevron and its own ring | `steps_day_before.jpg` top left; clarity log `drawn: beam, marker` | G12 | fixed |
+| 2 | The beam slid across the yard as a streak when its place changed by under 30 m, and popped at full strength when over | code read; the log's beam line flips bin, hex, bin inside 2 s at 5.2-5.4, 6.3-6.4, 8.0-8.6 min | G12 | fixed |
+| 3 | A far base has a second Waypoint (its landmark beam) that can draw while the card's beam draws | `planet/sites/hub_purpose.gd` `_way` | G12 | fixed (only one draws) |
+| 4 | The trail ran from Lumi's feet all the time, wherever he went: a player who wanders off is followed by arrows | play frames | G12 | fixed (trail only for a new place or when Lumi stands still) |
+| 5 | The goal card's picture, pips, bar and border were cyan (cyan is Lumi's only) | `steps_day_before.jpg` | G12 | fixed (amber, hairline border) |
+| 6 | The first CD's gold ray and big disc stand 4 m from the bench and are brighter than the guide beam by day: at step 1 it reads as "go here" | `steps_day_before.jpg` top row | `planet/cd_finds.gd` (owner item 108 asked for the ray) | open: sent to the main session |
+| 7 | The guide beam is a thin white line by day (additive on a bright sky); the arrows are violet; the hex outline is a cyan curtain | both boards | A5 (look), A0 | open: sent |
+| 8 | "Carry your bale to the scale by the bin" and the beam to the bin come back on every bale for the whole hour: the beam went to another place 4.4 times a minute | clarity log 4.7-13 min and on | G1 (`story/objectives.gd` `situation_hint`) | open: sent. Say it for the first few bales only |
+| 9 | "Build a Haul Bug" shows with "84% .. 97%" for a minute before the plans exist: nothing the player can do matches the card | clarity log 16.0-17.0 min | G1 | open: sent |
+| 10 | "Wake base 2 of 6" stood 5.5 minutes with no line saying what to do there; "Wake base 3 of 6" the same | clarity log 32.1-37.5, 39.5-47.3 min | G1 (fixed on game/goals: the far base's step is on the card) | open until game/goals merges |
+| 11 | At a far base two cards say what to do (the goal card and the base's own) and the landmark's own tall mark draws beside the card's beam: in a 63-minute strict run after the fixes, 0 faults at home (0-37 min), then `FAULT(cards)` on arriving at bases 2, 3 and 4 and `FAULT(two)` 44 times in 25 minutes there | `screenshots/guide/clarity60_new2.log`; `planet/sites/hub_purpose.gd` `_card`, `_mark`, `_beacon` | G2 / G1 | open: sent |
+| 12 | Message bursts: 8 in 60 minutes. Worst 47.3-48.1 min (base 3 wakes, tower boost, research, rocket Mk II: 14 messages in 50 s); also 6.5 (tower), 10.1 (first robot), 13.2 (seed tin), 22.2 (shuttle), 37.6 (base 2 wakes) | clarity log `BURST` lines | game/calm | open: sent |
+| 13 | The goal card's title wraps to two lines at 960x540 for six of the first eleven steps (210 px for the title beside a 56 px picture) | both boards | G7 / G12 | open: a layout choice with the panel under it (`ChecklistCard.W`) |
+| 14 | The clarity log named the beam's place by the nearest yard object, so a hex beam near the bench read "beam: bench" | clarity log 7.4-8.5 min | G12 | fixed ("beam: hex, site 0 (x, z)"; the log also prints what is drawn: `drawn: beam`) |
+
+Not faults, checked: the checklist's "Bring your chest to the trash bin" has no beam only when the chest is empty (the frame forced
+that state; in play the step starts with the eight pieces just scooped in the chest). No stretch without a card in 64 minutes
+(longest 0 s). The beam's spot is on walkable ground wherever the log's reach check looked.
+
+## Fixed (each with a check that fails without it)
+- **One beam** (`story/waypoint.gd`): every Waypoint is listed; the card's (child of Objectives) goes first, another waits while it
+  has a place. `tests/test_guide.gd` (3 tests).
+- **A fade, never a slide** (`story/waypoint.gd` `_settle`): the beam shows a first place at once and stays there as long as that
+  place is asked for at least once every 0.6 s; then it fades out and comes up wherever is asked now (about 1.4 s in all). A flip
+  shorter than 0.6 s moves nothing. `tests/test_guide.gd` (7 tests). The first version waited for the NEW place to be asked 0.6 s
+  without a break: a cleaning step's hex beam flickers with the camera (it is asked for only while the hex is off screen), so the
+  beam stayed 19 m from the card's place. The log's own `mismatch` check caught it (`screenshots/guide/clarity_dbg.log`, 2.2 min).
+- **The amber marker stays off places the beam marks** (`story/tutorial.gd` `marker_yields`). With the fix taken out,
+  `--clarity-log --clarity-strict` writes `FAULT(two): 2 guides at once for 1.5 s: beam, marker` and exits 1
+  (`screenshots/guide/clarity_before_fix.log`); with it, 0 faults.
+- **The trail rests** (`story/waypoint.gd` `_trail_for`, `_trail_wanted`): 12 s of arrows when the beam comes up at a place it has
+  not stood on in the last 5 minutes, 12 s again when Lumi has stood still for 5 s. `tests/test_guide.gd` (3 tests).
+- **Card colours** (`ui/objective_card.gd`, `ui/checklist_card.gd`): amber mark, pips and bar; hairline border.
+- **The clarity log watches the guide** (`tools/clarity_log.gd`): `FAULT(kind)` lines, `--clarity-strict` exits 1:
+  `empty` (no card 60 s), `nothing` (a card and nothing to act on 60 s), `two` (two guides drawn 1.5 s), `cards` (two cards),
+  `mismatch` (the drawn beam is not where the card's step sends Lumi for 4 s), `reach` (the beam stands where Lumi cannot walk),
+  `late` (after a load the card and guide took over 3 s). The summary line adds how often the beam moved.
+- **`tools/check_guide.sh`** (in `tools/check_exit.sh`): a new game played about a quarter of an hour and its save loaded, strict.
+
+## Left
+- For G1, new: a cleaning step's beam is asked for only while its hex is off screen or over 15 m away (`Objectives.hex_beam`), so
+  the ask flickers as the camera turns while Lumi works 6 m from the hex. The beam now holds steady through it, but a beam on the
+  hex Lumi is already working beside adds nothing: ask for it only when Lumi is outside the hex and some way off.
+- For G10: the checklist's lines in `story/tutorial.gd` say "bench" ("Fix the Settlers' old bench", "Buy an upgrade at the
+  bench"); the glossary says workbench. Left to the words track with its six translations.
+- Not looked at: the guide at the far bases in rendered frames (the log's `cards` and `two` checks will speak there), a controller,
+  the High preset, a real Mac.
+See the table: 6 (CD ray), 7 (beam look and colours), 8-10 (goal logic), 11 (far-base card and marks), 12 (bursts), 13 (title width).

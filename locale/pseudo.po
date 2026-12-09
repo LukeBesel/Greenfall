@@ -4946,7 +4946,7 @@ msgstr "[ôƒ ţĥé ĝŕôûñð àŕôûñð ýôûŕ bàšéš îš çļéà�
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "[ôƒ ţĥé þļàñéţ ŕéçļàîméð  ·  %s ôƒ %s ļàñð ĥéxéš ~~~~~~~~~~~~~]"
 
-#: ui/goals_panel.gd:231 ui/list_detail.gd:511 ui/objective_card.gd:373
+#: ui/goals_panel.gd:231 ui/list_detail.gd:511 ui/objective_card.gd:375
 msgid "DONE"
 msgstr "[ÐÔÑÉ ~]"
 

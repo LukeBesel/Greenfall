@@ -9,7 +9,7 @@ extends PanelContainer
 ## card says so and fades away. Other systems can borrow it for a one-off "NEXT STEP" (first seed).
 
 const W: float = 300.0
-const CYAN := Color(0.55, 0.9, 1.0)
+const CYAN := Color("#ffb342")  # [guide] amber: the next step (the name stays: one use, the bar)
 const DONE_HOLD_S: float = 2.6
 
 var tutorial: Tutorial
