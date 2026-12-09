@@ -505,31 +505,31 @@ msgstr ""
 msgid "No loose trash now. Press [%s] for a bale, then put it on the scale."
 msgstr ""
 
-#: fauna/fauna.gd:1760
+#: fauna/fauna.gd:1762
 msgid "E   pet %s"
 msgstr ""
 
-#: fauna/fauna.gd:1761
+#: fauna/fauna.gd:1763
 msgid "E   pet the cat"
 msgstr ""
 
-#: fauna/fauna.gd:1819
+#: fauna/fauna.gd:1821
 msgid "E   scatter crumbs for the birds"
 msgstr ""
 
-#: fauna/fauna.gd:1867
+#: fauna/fauna.gd:1869
 msgid "The birds have decided you're all right. Crumb Bag added to your Collection."
 msgstr ""
 
-#: fauna/fauna.gd:1923
+#: fauna/fauna.gd:1925
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr ""
 
-#: fauna/fauna.gd:2258 ui/subtitles.gd:553
+#: fauna/fauna.gd:2260 ui/subtitles.gd:553
 msgid "New sighting: %s. It's in the Codex now."
 msgstr ""
 
-#: fauna/fauna.gd:2329
+#: fauna/fauna.gd:2331
 msgid "Photo taken: %s. It's in your Collection."
 msgstr ""
 
@@ -654,31 +654,31 @@ msgstr ""
 msgid "Your robot cleaned a hex: %d / %d"
 msgstr ""
 
-#: planet/sites/far_yard.gd:98 data/workbench.json:tiers[0].name
+#: planet/sites/far_yard.gd:99 data/workbench.json:tiers[0].name
 msgid "Workbench"
 msgstr ""
 
-#: planet/sites/far_yard.gd:100 data/camp.json:builds.locker.name
+#: planet/sites/far_yard.gd:101 data/camp.json:builds.locker.name
 msgid "Locker"
 msgstr ""
 
-#: planet/sites/far_yard.gd:102 data/camp.json:builds.bot_bay.name data/workbench.json:tiers[1].name
+#: planet/sites/far_yard.gd:103 data/camp.json:builds.bot_bay.name data/workbench.json:tiers[1].name
 msgid "Bot Bay"
 msgstr ""
 
-#: planet/sites/far_yard.gd:298 systems/camp/locker_cabinet.gd:45 tools/ui_audit_run.gd:239
+#: planet/sites/far_yard.gd:302 systems/camp/locker_cabinet.gd:45 tools/ui_audit_run.gd:239
 msgid "E   open locker"
 msgstr ""
 
-#: planet/sites/far_yard.gd:300
+#: planet/sites/far_yard.gd:304
 msgid "E   Build here: %s  (%s)"
 msgstr ""
 
-#: planet/sites/far_yard.gd:321
+#: planet/sites/far_yard.gd:325
 msgid "Building it needs %s."
 msgstr ""
 
-#: planet/sites/far_yard.gd:335
+#: planet/sites/far_yard.gd:341
 msgid "Built: %s. It is this base's own."
 msgstr ""
 
@@ -739,7 +739,7 @@ msgid "New Lumi design: %s"
 msgstr ""
 
 #: planet/sites/hub_purpose.gd:181
-msgid "%s: %d%% clean, up %d%% while you were away."
+msgid "%s: %d%% clean, up %d%% since your last visit."
 msgstr ""
 
 #: planet/sites/hub_purpose.gd:270

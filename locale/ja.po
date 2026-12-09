@@ -506,31 +506,31 @@ msgstr "+%s キューブ"
 msgid "No loose trash now. Press [%s] for a bale, then put it on the scale."
 msgstr "もうバラのゴミは入れられないよ。[%s] でベールを作って、はかりにのせよう。"
 
-#: fauna/fauna.gd:1760
+#: fauna/fauna.gd:1762
 msgid "E   pet %s"
 msgstr "E   %s をなでる"
 
-#: fauna/fauna.gd:1761
+#: fauna/fauna.gd:1763
 msgid "E   pet the cat"
 msgstr "E   ネコをなでる"
 
-#: fauna/fauna.gd:1819
+#: fauna/fauna.gd:1821
 msgid "E   scatter crumbs for the birds"
 msgstr "E   鳥にパンくずをまく"
 
-#: fauna/fauna.gd:1867
+#: fauna/fauna.gd:1869
 msgid "The birds have decided you're all right. Crumb Bag added to your Collection."
 msgstr "鳥たちはきみを気に入ったみたい。パンくず袋をコレクションに追加した。"
 
-#: fauna/fauna.gd:1923
+#: fauna/fauna.gd:1925
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "このネコはきみを自分のものだと決めたらしい。%s だよ。これからはこの基地で暮らすって。"
 
-#: fauna/fauna.gd:2258 ui/subtitles.gd:553
+#: fauna/fauna.gd:2260 ui/subtitles.gd:553
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "新しく発見：%s。図鑑に追加されたよ。"
 
-#: fauna/fauna.gd:2329
+#: fauna/fauna.gd:2331
 msgid "Photo taken: %s. It's in your Collection."
 msgstr "写真を撮った：%s。コレクションに入ったよ。"
 
@@ -655,31 +655,31 @@ msgstr "{open_globe}  を押すと、星がどれだけきれいか見られる�
 msgid "Your robot cleaned a hex: %d / %d"
 msgstr "ロボットがヘックスを1つきれいにした：%d / %d"
 
-#: planet/sites/far_yard.gd:98 data/workbench.json:tiers[0].name
+#: planet/sites/far_yard.gd:99 data/workbench.json:tiers[0].name
 msgid "Workbench"
 msgstr "作業台"
 
-#: planet/sites/far_yard.gd:100 data/camp.json:builds.locker.name
+#: planet/sites/far_yard.gd:101 data/camp.json:builds.locker.name
 msgid "Locker"
 msgstr "ロッカー"
 
-#: planet/sites/far_yard.gd:102 data/camp.json:builds.bot_bay.name data/workbench.json:tiers[1].name
+#: planet/sites/far_yard.gd:103 data/camp.json:builds.bot_bay.name data/workbench.json:tiers[1].name
 msgid "Bot Bay"
 msgstr "ボットベイ"
 
-#: planet/sites/far_yard.gd:298 systems/camp/locker_cabinet.gd:45 tools/ui_audit_run.gd:239
+#: planet/sites/far_yard.gd:302 systems/camp/locker_cabinet.gd:45 tools/ui_audit_run.gd:239
 msgid "E   open locker"
 msgstr "E   ロッカーを開く"
 
-#: planet/sites/far_yard.gd:300
+#: planet/sites/far_yard.gd:304
 msgid "E   Build here: %s  (%s)"
 msgstr "E   ここに建てる：%s  (%s)"
 
-#: planet/sites/far_yard.gd:321
+#: planet/sites/far_yard.gd:325
 msgid "Building it needs %s."
 msgstr "建てるには %s が必要です。"
 
-#: planet/sites/far_yard.gd:335
+#: planet/sites/far_yard.gd:341
 msgid "Built: %s. It is this base's own."
 msgstr "完成：%s。この基地のものです。"
 
@@ -740,8 +740,8 @@ msgid "New Lumi design: %s"
 msgstr "Lumi の新デザイン：%s"
 
 #: planet/sites/hub_purpose.gd:181
-msgid "%s: %d%% clean, up %d%% while you were away."
-msgstr "%s：%d%% きれい。留守のあいだに +%d%%。"
+msgid "%s: %d%% clean, up %d%% since your last visit."
+msgstr "%s：%d%% きれい。前に来たときから +%d%%。"
 
 #: planet/sites/hub_purpose.gd:270
 msgid "Clean hexes here to wake the %s: %d / %d"
@@ -16900,6 +16900,9 @@ msgstr "あのガントリーは、お金が尽きたとき採掘船団をスク
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いている。帳簿は閉じたわ、{name}。私たちで収支を合わせた。"
 
+#~ msgid "There. The relay just locked on. Lumi, I can hear you properly now. Clear as the old days."
+#~ msgstr "よし。リレーがつながった。Lumi、やっとちゃんと聞こえる。昔みたいにはっきりと。"
+
 #~ msgid "Snap! A %s for your Collection."
 #~ msgstr "パシャ！%s の写真をコレクションに追加。"
 
@@ -16930,8 +16933,8 @@ msgstr "錆の世界が、緑に。古いクレーンの足元に花が咲いて
 #~ msgid "%s %s assembled. It looks around, then gets to work."
 #~ msgstr "%s %s 組み立て完了。きょろきょろしてから、仕事に取りかかった。"
 
-#~ msgid "There. The relay just locked on. Lumi, I can hear you properly now. Clear as the old days."
-#~ msgstr "よし。リレーがつながった。Lumi、やっとちゃんと聞こえる。昔みたいにはっきりと。"
+#~ msgid "%s: %d%% clean, up %d%% while you were away."
+#~ msgstr "%s：%d%% きれい。留守のあいだに +%d%%。"
 
 #~ msgid "Clean hexes round this base. Then wake its %s."
 #~ msgstr "この基地のまわりのヘックスを きれいにしよう。それから%sを起こそう。"

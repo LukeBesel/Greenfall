@@ -506,31 +506,31 @@ msgstr "+%s Würfel"
 msgid "No loose trash now. Press [%s] for a bale, then put it on the scale."
 msgstr "Jetzt kein loser Müll. Drück [%s] für einen Ballen und stell ihn auf die Waage."
 
-#: fauna/fauna.gd:1760
+#: fauna/fauna.gd:1762
 msgid "E   pet %s"
 msgstr "E   %s streicheln"
 
-#: fauna/fauna.gd:1761
+#: fauna/fauna.gd:1763
 msgid "E   pet the cat"
 msgstr "E   die Katze streicheln"
 
-#: fauna/fauna.gd:1819
+#: fauna/fauna.gd:1821
 msgid "E   scatter crumbs for the birds"
 msgstr "E   Krümel für die Vögel streuen"
 
-#: fauna/fauna.gd:1867
+#: fauna/fauna.gd:1869
 msgid "The birds have decided you're all right. Crumb Bag added to your Collection."
 msgstr "Die Vögel finden dich jetzt ganz in Ordnung. Krümeltüte zu deiner Sammlung hinzugefügt."
 
-#: fauna/fauna.gd:1923
+#: fauna/fauna.gd:1925
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "Die Katze hat beschlossen, dass du zu ihr gehörst. Darf ich vorstellen: %s. Sie wohnt jetzt an dieser Basis."
 
-#: fauna/fauna.gd:2258 ui/subtitles.gd:553
+#: fauna/fauna.gd:2260 ui/subtitles.gd:553
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "Neue Sichtung: %s. Steht jetzt im Kodex."
 
-#: fauna/fauna.gd:2329
+#: fauna/fauna.gd:2331
 msgid "Photo taken: %s. It's in your Collection."
 msgstr "Foto gemacht: %s. Es ist in deiner Sammlung."
 
@@ -655,31 +655,31 @@ msgstr "Drück  {open_globe}  und sieh, wie viel vom Planeten sauber ist"
 msgid "Your robot cleaned a hex: %d / %d"
 msgstr "Dein Roboter hat ein Hexfeld sauber gemacht: %d / %d"
 
-#: planet/sites/far_yard.gd:98 data/workbench.json:tiers[0].name
+#: planet/sites/far_yard.gd:99 data/workbench.json:tiers[0].name
 msgid "Workbench"
 msgstr "Werkbank"
 
-#: planet/sites/far_yard.gd:100 data/camp.json:builds.locker.name
+#: planet/sites/far_yard.gd:101 data/camp.json:builds.locker.name
 msgid "Locker"
 msgstr "Spind"
 
-#: planet/sites/far_yard.gd:102 data/camp.json:builds.bot_bay.name data/workbench.json:tiers[1].name
+#: planet/sites/far_yard.gd:103 data/camp.json:builds.bot_bay.name data/workbench.json:tiers[1].name
 msgid "Bot Bay"
 msgstr "Bot-Bucht"
 
-#: planet/sites/far_yard.gd:298 systems/camp/locker_cabinet.gd:45 tools/ui_audit_run.gd:239
+#: planet/sites/far_yard.gd:302 systems/camp/locker_cabinet.gd:45 tools/ui_audit_run.gd:239
 msgid "E   open locker"
 msgstr "E   Spind öffnen"
 
-#: planet/sites/far_yard.gd:300
+#: planet/sites/far_yard.gd:304
 msgid "E   Build here: %s  (%s)"
 msgstr "E   Hier bauen: %s  (%s)"
 
-#: planet/sites/far_yard.gd:321
+#: planet/sites/far_yard.gd:325
 msgid "Building it needs %s."
 msgstr "Zum Bauen brauchst du %s."
 
-#: planet/sites/far_yard.gd:335
+#: planet/sites/far_yard.gd:341
 msgid "Built: %s. It is this base's own."
 msgstr "Gebaut: %s. Gehört zu dieser Basis."
 
@@ -740,8 +740,8 @@ msgid "New Lumi design: %s"
 msgstr "Neues Lumi-Design: %s"
 
 #: planet/sites/hub_purpose.gd:181
-msgid "%s: %d%% clean, up %d%% while you were away."
-msgstr "%s: %d%% sauber, +%d%% während du weg warst."
+msgid "%s: %d%% clean, up %d%% since your last visit."
+msgstr "%s: %d%% sauber, +%d%% seit deinem letzten Besuch."
 
 #: planet/sites/hub_purpose.gd:270
 msgid "Clean hexes here to wake the %s: %d / %d"
@@ -16917,6 +16917,9 @@ msgstr "Dieser Portalkran verschrottete die Bergbauflotte, als das Geld ausging.
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Eine Rostwelt, grün. Die alten Kräne haben Blumen zu ihren Füßen. Die Bücher sind geschlossen, {name}. Wir haben sie ausgeglichen."
 
+#~ msgid "There. The relay just locked on. Lumi, I can hear you properly now. Clear as the old days."
+#~ msgstr "Da. Das Relais hat gerade eingerastet. Lumi, jetzt höre ich dich richtig. Klar wie in alten Zeiten."
+
 #~ msgid "Snap! A %s for your Collection."
 #~ msgstr "Klick! Ein Foto (%s) für deine Sammlung."
 
@@ -16947,8 +16950,8 @@ msgstr "Eine Rostwelt, grün. Die alten Kräne haben Blumen zu ihren Füßen. Di
 #~ msgid "%s %s assembled. It looks around, then gets to work."
 #~ msgstr "%s %s zusammengebaut. Er schaut sich um und legt los."
 
-#~ msgid "There. The relay just locked on. Lumi, I can hear you properly now. Clear as the old days."
-#~ msgstr "Da. Das Relais hat gerade eingerastet. Lumi, jetzt höre ich dich richtig. Klar wie in alten Zeiten."
+#~ msgid "%s: %d%% clean, up %d%% while you were away."
+#~ msgstr "%s: %d%% sauber, +%d%% während du weg warst."
 
 #~ msgid "Clean hexes round this base. Then wake its %s."
 #~ msgstr "Mach Felder rund um diese Basis sauber. Dann weck ihren %s."
