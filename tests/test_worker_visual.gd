@@ -79,3 +79,49 @@ func test_scoop_throws_over_the_head_and_comes_back() -> void:
 	for i: int in 150:
 		v.animate(0.0, false, 0.02)
 	assert_almost_eq(v._arm.rotation.x, 0.0, 0.05, "and settle back down")
+
+
+## [a1] The perf track's near budget for a worker (docs/PERFORMANCE.md; a crew of 26 was 1090
+## surfaces and 714 shadow casters at the play camera): 12 meshes, 16 surfaces, 6 shadow casters,
+## 8k triangles, counted on what draws inside FAR_M (the far mesh and the ground glow apart).
+const NEAR_BUDGET := {"meshes": 12, "surfaces": 16, "casters": 6, "tris": 8000}
+const NEAR_CEILING := {"meshes": 41, "surfaces": 52, "casters": 9, "tris": 15100}
+func test_near_draw_budget() -> void:
+	for t: String in ["scoopie", "haulbug", "seedling", "drip", "multibot"]:
+		for l: String in ["salvage", "restored", "modern", "hover"]:
+			var v := RobotVisual.new()
+			add_child_autofree(v)
+			v.build(t, l)
+			var meshes: int = 0
+			var surfaces: int = 0
+			var casters: int = 0
+			var tris: int = 0
+			var rows: Dictionary = {}
+			for n: Node in v.find_children("*", "MeshInstance3D", true, false):
+				var mi: MeshInstance3D = n
+				if mi.mesh == null or not mi.visible or mi == v._far or mi == v._ground or mi.visibility_range_begin > 0.0:
+					continue
+				var sc: int = mi.mesh.get_surface_count()
+				var cast: bool = mi.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				var tr: int = 0
+				for i: int in sc:
+					var a: Array = mi.mesh.surface_get_arrays(i)
+					var idx: Variant = a[Mesh.ARRAY_INDEX]
+					tr += ((idx as PackedInt32Array).size() if idx != null else (a[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()) / 3
+				meshes += 1
+				surfaces += sc
+				casters += 1 if cast else 0
+				tris += tr
+				var key: String = "%s<%s" % [mi.mesh.resource_name if mi.mesh.resource_name != "" else str(mi.name).rstrip("0123456789@"), str(mi.get_parent().name).rstrip("0123456789@")]
+				var r: Array = rows.get(key, [0, 0, 0, 0])
+				rows[key] = [int(r[0]) + 1, int(r[1]) + sc, int(r[2]) + (1 if cast else 0), int(r[3]) + tr]
+			if t in ["scoopie", "haulbug"] and l == "restored":
+				for k: String in rows:
+					gut.p("[wbudget] %s %-34s x%d  %d surf, %d cast, %d tris" % [t, k, rows[k][0], rows[k][1], rows[k][2], rows[k][3]])
+			gut.p("[wbudget] %s/%s: %d meshes, %d surfaces, %d shadow casters, %d triangles" % [t, l, meshes, surfaces, casters, tris])
+			# A ratchet toward that budget: NEAR_CEILING is where each number stands today (the worst
+			# of the 20 builds); lower it with every step, never raise it.
+			assert_lte(meshes, int(NEAR_CEILING["meshes"]), "%s/%s meshes" % [t, l])
+			assert_lte(surfaces, int(NEAR_CEILING["surfaces"]), "%s/%s surfaces" % [t, l])
+			assert_lte(casters, int(NEAR_CEILING["casters"]), "%s/%s shadow casters" % [t, l])
+			assert_lte(tris, int(NEAR_CEILING["tris"]), "%s/%s triangles" % [t, l])

@@ -113,6 +113,15 @@ func build(p_type: String, p_look: String) -> void:
 		_build_worker(base_type)
 	if type_id != base_type and _kind == null:
 		_job_kit(type_id)
+		# [a1] A job kit (seed drum, water tank, tool rack) is small parts on the body: only its big
+		# pieces (25 cm and up) cast a shadow.
+		for n: Node in _body.find_children("*", "MeshInstance3D", true, false):
+			var km: MeshInstance3D = n
+			if _near.has(km) or km.mesh == null or km.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
+				continue
+			var ks: Vector3 = km.get_aabb().size * km.global_basis.get_scale() if km.is_inside_tree() else km.get_aabb().size * km.scale
+			if maxf(ks.x, maxf(ks.y, ks.z)) < 0.25:
+				km.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_build_beam()
 
 
@@ -676,18 +685,21 @@ func _build_worker(base_type: String) -> void:
 	_base = _node(self, Vector3.ZERO)
 	move_child(_base, 0)
 	if not hover:
-		_wpart(_base, pre + "base")
+		# [a1] Shadow budget (perf track: 6 casters a robot; a crew of 26 had 714): the axle frame and
+		# the wheels stand inside the body's own shadow, so they cast none. Body, head shell and the
+		# working tool keep theirs.
+		_wpart(_base, pre + "base", Vector3.ZERO, false)
 		for p: Vector3 in a["wheels"]:
 			var w := _node(_base, p)
 			w.set_meta("r", float(a["wheel_r"]))
-			_wpart(w, pre + "tyre")
+			_wpart(w, pre + "tyre", Vector3.ZERO, false)
 			if lit:
 				_wpart(w, pre + "hub_glow", Vector3.ZERO, false)
 			_wheels.append(w)
 	else:
 		for p: Vector3 in a["pods"]:
 			var pod := _node(_body, p)
-			_wpart(pod, pre + "pod")
+			_wpart(pod, pre + "pod", Vector3.ZERO, false)
 			_wpart(pod, pre + "pod_glow", Vector3.ZERO, false)
 			_pods.append(pod)
 	# [r3] Two-tone: the body's trim panels in the second (pale) colour over the role colour.
@@ -726,6 +738,7 @@ func _build_worker(base_type: String) -> void:
 	neck.material_override = _mats["dark"]
 	neck.visibility_range_end = FAR_M
 	neck.visibility_range_end_margin = 3.0
+	neck.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_head.add_child(neck)
 	_near.append(neck)
 	var head_at := Vector3(0, 0.175, -0.01) if sc else Vector3(0, 0.2, -0.02)
@@ -782,6 +795,15 @@ func _build_worker(base_type: String) -> void:
 			fm.visibility_range_end = FAR_M
 			fm.visibility_range_end_margin = 3.0
 			_near.append(fm)
+	# [a1] Of the face only the big shell casts a shadow (visor, eyes, ear discs and rings lie on it).
+	var shell_fm: MeshInstance3D = null
+	for fn: Node in face.find_children("*", "MeshInstance3D", true, false):
+		var fmi: MeshInstance3D = fn
+		if shell_fm == null or fmi.get_aabb().get_volume() > shell_fm.get_aabb().get_volume():
+			shell_fm = fmi
+	for fn: Node in face.find_children("*", "MeshInstance3D", true, false):
+		if fn != shell_fm:
+			(fn as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var top: Vector3 = head_at + Vector3(0, hw * 0.8 * 0.5, 0)
 	if sc:
 		# The old whip antenna with its amber beacon, up on the new crown.
