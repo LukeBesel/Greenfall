@@ -29,6 +29,10 @@ const RESTORED: int = 4
 
 const PLAY_BUDGET_US: int = 4000  # [orbE] reach audit work per frame in play
 const PLAY_SLICE_US: int = 6000  # [v3city] a hub town's build work per frame in play
+## [v15qa] Audits (--site-reach, --target-reach) set this: the anchor fix after a build runs in one
+## go instead of a few ms a frame. Spread over frames it took minutes where frames are slow (the
+## target audit: 0.4 s a frame), and the audits measured a site whose probe was still running.
+static var probe_at_once: bool = false
 var probed: Dictionary = {}  # [orbE] hub index -> true once its footprint probe and anchor fix are done
 var globe: Node3D
 var planet_id: String = "verdance"
@@ -201,7 +205,7 @@ func _probe_footprints(i: int, p: SitePrefab) -> int:
 	var n: int = probe_cells(i, p)
 	# [orbE] In play, a few ms a frame: a hub built as Lumi comes near is "constructing" for a
 	# moment instead of freezing the game (the loading screen uses its own budget).
-	SiteReach.play_budget(get_tree(), PLAY_BUDGET_US)
+	SiteReach.play_budget(get_tree(), 0 if probe_at_once else PLAY_BUDGET_US)
 	var tf: int = Time.get_ticks_msec()
 	var f0: int = SiteReach.frames_yielded
 	var moved: PackedStringArray = await SiteReach.fix_anchors(p, terrain)  # [orbE] yields

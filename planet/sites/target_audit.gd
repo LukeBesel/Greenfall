@@ -15,12 +15,56 @@ extends RefCounted
 const CD_EVERY: int = 3
 
 
+## [v15qa] A site is ready to be measured when its own after-build work is done: SiteManager's
+## footprint probe (cells under its buildings go clean: that changes which hexes count) and its
+## anchor fix, which runs spread over frames with SiteReach's shared budget. Measured before that,
+## the numbers moved with the machine's load: hub 1's walkable area read 15500 / 14665 / 11411 /
+## 10399 m2 on one tree, and the targets 1423 or 1426 (art guard, 8 Dec). Waits for
+## `SiteManager.probed[i]`, then three physics frames; prints how long it waited.
+static func site_settled(sm: SiteManager, i: int, tree: SceneTree) -> void:
+	var t0: int = Time.get_ticks_msec()
+	while (not sm.probed.has(i) or BuildBudget.active()) and Time.get_ticks_msec() - t0 < 180000:
+		await tree.process_frame
+	for k: int in 6:
+		await tree.physics_frame
+	if not sm.probed.has(i):
+		print("[settle] FAIL hub %d: its footprint probe did not finish in 180 s; the numbers below are not to be trusted" % i)
+	elif DevHooks.has("settle-log"):
+		print("[settle] hub %d ready after %d ms" % [i, Time.get_ticks_msec() - t0])
+		census(sm, i)
+
+
+## --settle-log: what is solid round hub i's pad right now, by owner: enabled collision shapes
+## within 130 m, counted per top node under the world (two runs that differ here differ in what
+## they measure).
+static func census(sm: SiteManager, i: int) -> void:
+	var pad: Vector3 = sm.pad_xf(i).origin
+	var root: Node = sm.get_tree().current_scene
+	var by: Dictionary = {}
+	for n: Node in root.find_children("*", "CollisionShape3D", true, false):
+		var cs: CollisionShape3D = n
+		if cs.disabled or cs.shape == null or not cs.is_inside_tree() or cs.global_position.distance_to(pad) > 130.0:
+			continue
+		var top: Node = cs
+		var path: Array[String] = []
+		while top.get_parent() != null and top.get_parent() != root:
+			top = top.get_parent()
+			path.push_front(str(top.name))
+		var key: String = "/".join(path.slice(0, 4))
+		by[key] = int(by.get(key, 0)) + 1
+	var keys: Array = by.keys()
+	keys.sort()
+	for k: String in keys:
+		print("[settle]   hub %d  %5d  %s" % [i, int(by[k]), k])
+
+
 static func run_dev(so: SliceOrbit) -> void:
 	var tree: SceneTree = so.w.get_tree()
 	await tree.create_timer(DevHooks.get_f("target-reach", 3.0)).timeout
 	while so.hub_frame == null or bool(so.w.get("building")):  # [v6qa] a slow load (busy box) outlasted the 3 s timer: hub_frame was still null
 		await tree.process_frame
 	var sm: SiteManager = so.globe.site_manager
+	SiteManager.probe_at_once = true  # [v15qa] see site_settled
 	var hf: HubFrame = so.hub_frame
 	var patch: Node3D = so.w.get("patch")
 	var t_all: int = Time.get_ticks_msec()
@@ -33,10 +77,29 @@ static func run_dev(so: SliceOrbit) -> void:
 		if not p.is_built:
 			await p.rebuilt
 		# Lumi on the hub's pad: the cells round it materialize (parts, wrecks), colliders load.
+		# [v15qa] Before the wait below, not after it: with Lumi still at the last hub's outpost the
+		# site manager frees a far hub it was just asked to build (and builds it again later), and the
+		# audit held a freed site.
 		var pad: Transform3D = sm.pad_xf(i)
+		patch.global_position = so.globe.terrain.ground(pad.origin.normalized()) + pad.origin.normalized() * 0.3
+		await site_settled(sm, i, tree)  # [v15qa]
+		if not is_instance_valid(p) or sm.prefab(i) != p:
+			bad.append("hub %d: its site was freed and built again while the audit waited" % i)
+			p = sm.prefab(i)
+			if p == null:
+				continue
+		pad = sm.pad_xf(i)
 		patch.global_position = so.globe.terrain.ground(pad.origin.normalized()) + pad.origin.normalized() * 0.3
 		for k: int in 20:
 			await tree.process_frame
+		# [v15qa] The ground round him comes in over frames (the streamer's ring, then each cell's
+		# pieces a few ms a frame). Counting while it did gave 18 or 19 buried parts at hub 1 from run
+		# to run. Wait until the pad's own cell is in the ring, then fill every near cell now.
+		var pad_cell: int = so.globe.grid.cell_at(pad.origin)
+		var t_ring: int = Time.get_ticks_msec()
+		while not so.globe.streamer.is_near(pad_cell) and Time.get_ticks_msec() - t_ring < 60000:
+			await tree.process_frame
+		so.globe.refresh_junk_now()
 		for k: int in 3:
 			await tree.physics_frame
 		if hf.hub != i:

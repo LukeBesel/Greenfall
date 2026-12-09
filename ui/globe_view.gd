@@ -209,7 +209,7 @@ func _ready() -> void:
 	_bar.add_theme_stylebox_override("fill", UITheme.box(_legend_col(PlanetData.State.CLEAN), Color(0, 0, 0, 0), 0, 4, 0))
 	_bar.add_theme_stylebox_override("background", UITheme.box(Color(_legend_col(PlanetData.State.JUNK), 0.35), Color(0, 0, 0, 0), 0, 4, 0))
 	b1.add_child(_bar)
-	_areas_lbl = UITheme.label("", 15, CREAM)  # [v10ui] "2 of 6 bases clean"
+	_areas_lbl = UITheme.label("", 12, CREAM)  # [v10ui] "2 of 6 bases clean"; [v15qa] small: the planet's % under this base's
 	_areas_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_areas_lbl.visible = false
 	b1.add_child(_areas_lbl)
@@ -319,9 +319,9 @@ func _fit_top() -> void:
 	var w: float = _root.size.x
 	var left_end: float = _left_card.position.x + _left_card.get_combined_minimum_size().x
 	var right_w: float = _rocket_card.get_combined_minimum_size().x + 28.0 if _rocket_card and _rocket_card.visible else 0.0
-	var plate_w: float = maxf(_big.get_minimum_size().x, maxf(_hint.get_combined_minimum_size().x, _first_hint.get_combined_minimum_size().x if _first_hint.visible else 0.0)) + 24.0  # the same whether _big shows or not
+	var plate_w: float = maxf(0.0 if progress_mode() else _big.get_minimum_size().x, maxf(_hint.get_combined_minimum_size().x, _first_hint.get_combined_minimum_size().x if _first_hint.visible else 0.0)) + 24.0  # the same whether _big shows or not
 	var narrow: bool = w * 0.5 - plate_w * 0.5 < left_end + 12.0 or (right_w > 0.0 and w * 0.5 + plate_w * 0.5 > w - right_w - 12.0)
-	_big.visible = not narrow
+	_big.visible = not narrow and not progress_mode()  # [v15qa] the card says it; the plate keeps to the controls
 	if narrow:  # under the rocket card on the right (the survey card fills the left)
 		var below: float = 28.0 + (_rocket_card.get_combined_minimum_size().y + 12.0 if _rocket_card and _rocket_card.visible else 0.0)
 		_top_plate.set_anchors_preset(Control.PRESET_TOP_RIGHT)
@@ -424,9 +424,6 @@ func open_view() -> void:
 	_rocket_card.visible = travel_in_map  # [v2map]
 	if travel_in_map:
 		_refresh_hubs()
-	elif not _hint.has_meta("v2map"):
-		_hint.set_meta("v2map", true)
-		_hint.set_template(tr("[k]Drag to spin   ·   Wheel to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close") + "     {lens_view}  " + tr("Find Lumi"))
 	# [v10ui] Until the player has turned the globe once: one plain line that says how.
 	_first_hint.visible = not bool(GameState.flags.get("map_turned", false))
 	_first_hint.modulate.a = 1.0
@@ -559,17 +556,41 @@ func _set_handheld(on: bool) -> void:
 			_world_cam.fov = 55.0
 			_world_cam.near = 0.05
 			world_root.add_child(_world_cam)
+			# [v15qa] Play-test: "the globe is small with the busy world showing behind it". A dark,
+			# see-through shell round the globe, seen from inside: whatever lies further than
+			# SHADE_R from the globe is dimmed, Lumi and the ground at his feet keep their light.
+			_shade = MeshInstance3D.new()
+			_shade.name = "MapShade"
+			var shell := SphereMesh.new()
+			shell.radius = SHADE_R
+			shell.height = SHADE_R * 2.0
+			shell.radial_segments = 24
+			shell.rings = 12
+			_shade.mesh = shell
+			_shade_mat = StandardMaterial3D.new()
+			_shade_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+			_shade_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			_shade_mat.cull_mode = BaseMaterial3D.CULL_FRONT
+			_shade_mat.albedo_color = Color(SHADE_COL, 0.0)
+			_shade_mat.render_priority = -1  # before the hologram and its glyphs
+			_shade.material_override = _shade_mat
+			_shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			world_root.add_child(_shade)
 		_pivot.reparent(_anchor, false)
 		_pivot.position = Vector3.ZERO
 		_anchor.visible = true
 		_beam.visible = true
+		_shade.visible = true
+		_shade_mat.albedo_color.a = 0.0
+		create_tween().tween_property(_shade_mat, "albedo_color:a", SHADE_A, 0.5)
 		_prev_cam = get_viewport().get_camera_3d()
+		_pick_hand_side()  # [v15qa] a side with a clear view, chosen anew at every opening
 		_world_cam.global_transform = _prev_cam.global_transform if _prev_cam else Transform3D.IDENTITY
 		_world_cam.current = true
 		_dim.visible = false
 		_svc.visible = false
 		_anchor.scale = Vector3.ONE * 0.01
-		create_tween().tween_property(_anchor, "scale", Vector3.ONE * 0.38, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		create_tween().tween_property(_anchor, "scale", Vector3.ONE * HAND_R, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		Audio.play("sparkle", 0.6, -10.0)
 		if world_root.get("hud") != null:
 			world_root.hud.visible = false
@@ -586,6 +607,7 @@ func _set_handheld(on: bool) -> void:
 		if _anchor:
 			_anchor.visible = false
 			_beam.visible = false
+			_shade.visible = false
 		if _prev_cam and is_instance_valid(_prev_cam) and _handheld:
 			_prev_cam.current = true
 		_dim.visible = true
@@ -648,15 +670,31 @@ func _refresh_text() -> void:
 func _refresh_progress() -> void:
 	var areas: Array = areas_fn.call()
 	var pr: Dictionary = progress_of(areas)
-	_pct.text = tr("%d%% clean") % int(pr["pct"])
-	# The whole % stays at 0 for the first hour (six big areas), so the line under it counts hexes:
-	# a number that moves with every hex cleaned.
-	_pct_sub.text = tr("%s of %s hexes around the bases") % [_num(int(pr["ok"])), _num(int(pr["n"]))]
-	if _card_title:
-		_card_title.text = tr(str(Economy.planet.get("name", "Verdance")))
-		_card_sub.text = tr("How much is clean")
-	_bar.value = float(pr["frac"]) * 100.0
-	_areas_lbl.text = tr("%d of %d bases clean") % [int(pr["done"]), int(pr["total"])]
+	# [v15qa] Play-test: a new player's first look said "0% clean, 1 of 4,955 hexes" after he had
+	# cleaned ten. The card leads with the base Lumi is at (home when he is between bases): its
+	# name, its own whole %, its own hexes, numbers that move in the first minutes. The planet's
+	# total and the bases done stay, small, under it.
+	var here: Dictionary = here_area(areas)
+	var planet_name: String = tr(str(Economy.planet.get("name", "Verdance")))
+	if not here.is_empty():
+		var hn: int = int(here.get("n", 0))
+		var hok: int = int(here.get("ok", 0))
+		_pct.text = tr("%d%% clean") % whole_pct(hok, hn)
+		_pct_sub.text = tr("%s of %s hexes") % [_num(hok), _num(hn)]
+		_bar.value = 100.0 * hok / maxf(hn, 1.0)
+		if _card_title:
+			_card_title.text = str(here.get("name", ""))
+			_card_sub.text = tr("This base")
+		# (One small line: the rows under it already show every base with its tick or lock.)
+		_areas_lbl.text = tr("%s: %d%% clean") % [planet_name, int(pr["pct"])]
+	else:
+		_pct.text = tr("%d%% clean") % int(pr["pct"])
+		_pct_sub.text = tr("%s of %s hexes around the bases") % [_num(int(pr["ok"])), _num(int(pr["n"]))]
+		_bar.value = float(pr["frac"]) * 100.0
+		if _card_title:
+			_card_title.text = planet_name
+			_card_sub.text = tr("How much is clean")
+		_areas_lbl.text = tr("%d of %d bases clean") % [int(pr["done"]), int(pr["total"])]
 	_areas_lbl.visible = true
 	_area_rows.visible = true
 	_legend.visible = true
@@ -681,7 +719,21 @@ func _refresh_progress() -> void:
 		_area_rows.add_child(_area_row(a))
 
 
-## [v10ui] What the progress card shows, as text (walks and tests): {pct, done, total, big, rows:
+## [v15qa] The area the card leads with: where Lumi is, else home; {} if neither has ground.
+static func here_area(areas: Array) -> Dictionary:
+	var home: Dictionary = {}
+	for a: Dictionary in areas:
+		if int(a.get("n", 0)) <= 0 or str(a.get("kind", "")) == "locked":
+			continue
+		if bool(a.get("here", false)):
+			return a
+		if str(a.get("kind", "")) == "home":
+			home = a
+	return home
+
+
+## [v10ui] What the progress card shows, as text (walks and tests): {pct (the planet's), done, total,
+## big (the card's big number: this base's), here_pct, planet (the small planet line), rows:
 ## [{name, pct, kind, done, here}]}.
 func read_progress() -> Dictionary:
 	var areas: Array = areas_fn.call() if progress_mode() else []
@@ -690,7 +742,9 @@ func read_progress() -> Dictionary:
 	for a: Dictionary in areas:
 		var p: int = whole_pct(int(a.get("ok", 0)), int(a.get("n", 0)))
 		rows.append({"name": str(a.get("name", "")), "pct": p, "kind": str(a.get("kind", "")), "done": p >= AREA_DONE_PCT, "here": bool(a.get("here", false))})
-	return {"pct": int(pr["pct"]), "done": int(pr["done"]), "total": int(pr["total"]), "big": _pct.text, "sub": _pct_sub.text, "ok": int(pr["ok"]), "n": int(pr["n"]), "areas": _areas_lbl.text, "rows": rows, "shown_rows": _area_rows.get_child_count()}
+	var ha: Dictionary = here_area(areas)
+	return {"pct": int(pr["pct"]), "done": int(pr["done"]), "total": int(pr["total"]), "big": _pct.text,
+		"here_pct": whole_pct(int(ha.get("ok", 0)), int(ha.get("n", 0))) if not ha.is_empty() else int(pr["pct"]), "here": str(ha.get("name", "")), "planet": _areas_lbl.text, "title": _card_title.text if _card_title else "", "sub": _pct_sub.text, "ok": int(pr["ok"]), "n": int(pr["n"]), "areas": _areas_lbl.text, "rows": rows, "shown_rows": _area_rows.get_child_count()}
 
 
 const AREA_PICS: Dictionary = {"home": "house", "awake": "flag", "asleep": "flag", "locked": "lock"}
@@ -891,6 +945,8 @@ func _process(delta: float) -> void:
 	_cam.look_at(Vector3.ZERO)
 	if _handheld:
 		_place_handheld(delta)
+		if Subtitles.current and progress_mode():  # [v15qa] WREN's line waits while the map is up (it lay over the map)
+			Subtitles.current.hush(0.4)
 	if _fly_t >= 0.0:
 		_fly_t += delta / _fly_dur
 		var t: float = clampf(_fly_t, 0.0, 1.0)
@@ -1048,17 +1104,18 @@ func _hide_first_hint() -> void:
 	_fit_top()
 
 
-## The small key line under the title. While the first-time line is up it already says how to turn
-## and zoom, so the small line keeps only what that one does not say (close, Find Lumi): the same
-## thing is never written twice on the card.
+## The small key line under the title. Each thing is said once (first-play review and the
+## play-tester, 8 Dec: the plate said its controls two or three times): while the first-time line
+## is up, the small line only says how to close; after it, drag / wheel / close; Find Lumi's key
+## stands on its button, not in the line as well.
 func _sync_hint() -> void:
 	if travel_in_map or _hint == null:
 		return
-	var full: String = tr("[k]Drag to spin   ·   Wheel to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close")
-	var at: int = full.find("{open_globe}")
-	if _first_hint != null and _first_hint.visible and at > 0:
-		full = full.substr(at)
-	_hint.set_template(full + "     {lens_view}  " + tr("Find Lumi"))
+	if _first_hint != null and _first_hint.visible:
+		_hint.set_template(tr("%s  close") % "{open_globe}")
+	else:
+		_hint.set_template(tr("[k]Drag to spin   ·   Wheel to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"))
+	_find_btn.text = "%s   %s" % [tr("Find Lumi"), Settings.glyph("lens_view")]
 
 
 ## What the small key line says now (the map walk reads it).
@@ -1083,7 +1140,7 @@ func find_lumi() -> void:
 ## What the walk and tests read: where the globe is turned to, and what it is doing.
 func view_state() -> Dictionary:
 	return {"yaw": _yaw, "pitch": _pitch, "zoom": _zoom, "zoom_to": _zoom_to, "home_yaw": _home_yaw, "home_pitch": _home_pitch,
-		"drag": _drag, "spin": _spin, "homing": _homing, "hint": _first_hint != null and _first_hint.visible and _first_hint.modulate.a > 0.5}
+		"drag": _drag, "spin": _spin, "homing": _homing, "turn": _hand_turn_deg, "hint": _first_hint != null and _first_hint.visible and _first_hint.modulate.a > 0.5}
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -1101,14 +1158,241 @@ func _unhandled_input(event: InputEvent) -> void:
 	# (Controller spin / zoom: polled in _process.)
 
 
+## [v15qa] QA V5: opened by a yard machine or in the Shack, the hologram stood inside the machine
+## and the camera inside a wall (the walls filled the view). On opening, the globe and the camera
+## are turned round Lumi (he turns with them) to the first side where nothing solid stands between
+## his head and the globe, between the globe and the camera, or on the camera; where no side is
+## free (a narrow room) the freest one is taken and the camera comes in to stand before the wall.
+const HAND_TURNS: Array[float] = [0.0, 30.0, -30.0, 60.0, -60.0, 90.0, -90.0, 120.0, -120.0, 150.0, -150.0, 180.0]
+const HAND_R: float = 0.46  # the hologram's radius, m ([v15qa] was 0.38: the globe is the subject of the view)
+const HAND_UP: float = 1.8  # its middle over Lumi's feet (the antenna's tip stays under it)
+const HAND_CAM_MIN: float = 0.9  # the camera never comes closer to the globe's middle than this
+const SHADE_R: float = 2.4  # m round the globe that keep their light
+const SHADE_A: float = 0.5  # (0.62 was heavy in the art overhaul's darker light)
+const SHADE_COL := Color(0.03, 0.07, 0.08)
+var _shade: MeshInstance3D
+var _shade_mat: StandardMaterial3D
+var _hand_fwd := Vector3.ZERO  # the side the globe floats on (ZERO: in front of Lumi's model)
+var _hand_turn_deg: float = 0.0  # what the last opening turned by (walks and logs)
+
+
+## Where the hologram and its camera stand for a globe floating on the `fwd` side of Lumi.
+func _hand_spots(fwd: Vector3, up: Vector3, zoom: float) -> Dictionary:
+	var center: Vector3 = holder.global_position + up * HAND_UP + fwd * 0.9 + fwd.cross(up).normalized() * 0.05
+	var right: Vector3 = fwd.cross(up).normalized()
+	var dist: float = remap(zoom, ZOOM_MIN, ZOOM_MAX, 1.0, 2.8)
+	return {"center": center, "right": right, "dist": dist, "cam": center - fwd * dist + right * dist * 0.5 + up * dist * 0.22}
+
+
+## Everything solid (ground, buildings, machines, props) in the way of the map's view when the
+## globe's middle is at `center` and the camera at `cam`: one line per thing. Empty: a clear view.
+func view_blockers(center: Vector3, cam: Vector3) -> PackedStringArray:
+	var out := PackedStringArray()
+	if holder == null or not holder.is_inside_tree():
+		return out
+	var space: PhysicsDirectSpaceState3D = holder.get_world_3d().direct_space_state
+	if space == null:
+		return out
+	var up: Vector3 = (holder.call("up") as Vector3) if holder.has_method("up") else Vector3.UP
+	var mask: int = PhysLayers.WORLD | PhysLayers.PROP
+	var ball := SphereShape3D.new()
+	for pair: Array in [["the globe stands in", center, HAND_R + 0.04], ["the camera stands in", cam, 0.14]]:
+		ball.radius = float(pair[2])
+		var q := PhysicsShapeQueryParameters3D.new()
+		q.shape = ball
+		q.transform = Transform3D(Basis(), pair[1])
+		q.collision_mask = mask
+		for hit: Dictionary in space.intersect_shape(q, 4):
+			out.append("%s %s" % [pair[0], _solid_name(hit.get("collider"))])
+	var to_cam: Vector3 = (cam - center).normalized()
+	var ax: Vector3 = up.cross(to_cam).normalized()
+	var ay: Vector3 = to_cam.cross(ax).normalized()
+	var rays: Array = [["Lumi's head and the globe", holder.global_position + up * 1.25, center],
+		["the camera and the globe", cam, center]]
+	for k: int in 4:  # the globe's rim as the camera sees it
+		var rim: Vector3 = center + (ax if k < 2 else ay) * HAND_R * (1.0 if k % 2 == 0 else -1.0)
+		rays.append(["the camera and the globe's rim", cam, rim])
+	for ray: Array in rays:
+		var what: String = _seg_blocker(space, ray[1], ray[2])
+		if what != "":
+			var line: String = "between %s: %s" % [ray[0], what]
+			if not (line in out):
+				out.append(line)
+	# The globe itself in something that has no collider (a roof, a sign): three lines through it.
+	for axis: Vector3 in [ax, ay, to_cam]:
+		var inside: String = _mesh_hit(center - axis * HAND_R, center + axis * HAND_R).get("name", "")
+		if inside != "" and not (("the globe stands in %s" % inside) in out):
+			out.append("the globe stands in %s" % inside)
+	return out
+
+
+## What stands on the line a-b: a collider (asked both ways: a ray that starts inside a solid does
+## not hit it) or a mesh that is drawn there without one (the lean-to's roof). "" if nothing.
+func _seg_blocker(space: PhysicsDirectSpaceState3D, a: Vector3, b: Vector3) -> String:
+	var mask: int = PhysLayers.WORLD | PhysLayers.PROP
+	for flip: int in 2:
+		var hit: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(a if flip == 0 else b, b if flip == 0 else a, mask))
+		if not hit.is_empty():
+			return _solid_name(hit.get("collider"))
+	return str(_mesh_hit(a, b).get("name", ""))
+
+
+## The solid-looking meshes round Lumi, collected when the map opens: [[TriangleMesh, to-local
+## transform, to-world transform, name]]. Colliders do not cover everything that is drawn (the
+## lean-to's roof has none, so the camera stood over it and the roof filled the view).
+var _view_meshes: Array = []
+const VIEW_MESH_REACH: float = 5.0  # m round Lumi's head
+const VIEW_MESH_MAX: float = 40.0  # bigger meshes (ground shells, the sky, whole streets) are left to their colliders
+
+
+func _collect_view_meshes() -> void:
+	_view_meshes.clear()
+	if world_root == null or holder == null:
+		return
+	var up: Vector3 = (holder.call("up") as Vector3) if holder.has_method("up") else Vector3.UP
+	var head: Vector3 = holder.global_position + up * 1.7
+	var stack: Array[Node] = [world_root]
+	while not stack.is_empty():
+		var n: Node = stack.pop_back()
+		if n == holder or n == _anchor or n == _beam or n == _world_cam or n == _shade:
+			continue
+		if n is Node3D and not (n as Node3D).visible:
+			continue
+		if n is MeshInstance3D and (n as MeshInstance3D).mesh != null:
+			var mi: MeshInstance3D = n
+			var ab: AABB = mi.global_transform * mi.get_aabb()
+			if ab.get_longest_axis_size() <= VIEW_MESH_MAX and ab.grow(VIEW_MESH_REACH).has_point(head) and _looks_solid(mi):
+				var tm: TriangleMesh = mi.mesh.generate_triangle_mesh()
+				if tm != null:
+					_view_meshes.append([tm, mi.global_transform.affine_inverse(), mi.global_transform, _solid_name(mi)])
+		for c: Node in n.get_children():
+			stack.append(c)
+
+
+## Not see-through: glass, glows, beams, decals and holograms do not hide the map.
+static func _looks_solid(mi: MeshInstance3D) -> bool:
+	if mi.transparency > 0.5:
+		return false
+	var mat: Material = mi.get_active_material(0)
+	if mat is BaseMaterial3D:
+		var bm: BaseMaterial3D = mat
+		return bm.transparency == BaseMaterial3D.TRANSPARENCY_DISABLED or bm.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	if mat is ShaderMaterial and (mat as ShaderMaterial).shader != null:
+		var code: String = (mat as ShaderMaterial).shader.code
+		return not (code.contains("blend_add") or code.contains("ALPHA =") or code.contains("ALPHA="))
+	return true
+
+
+## The first collected mesh the line a-b passes through, nearest to a: {name, pos} or {}.
+func _mesh_hit(a: Vector3, b: Vector3) -> Dictionary:
+	var best: Dictionary = {}
+	var best_d: float = INF
+	for e: Array in _view_meshes:
+		var inv: Transform3D = e[1]
+		var hit: Dictionary = (e[0] as TriangleMesh).intersect_segment(inv * a, inv * b)
+		if hit.is_empty():
+			continue
+		var pos: Vector3 = (e[2] as Transform3D) * (hit["position"] as Vector3)
+		var d: float = pos.distance_to(a)
+		if d < best_d:
+			best_d = d
+			best = {"name": e[3], "pos": pos}
+	return best
+
+
+static func _solid_name(c: Variant) -> String:
+	if not (c is Node):
+		return "?"
+	var n: Node = c
+	var names: Array[String] = [str(n.name)]
+	for k: int in 2:
+		n = n.get_parent()
+		if n == null:
+			break
+		names.push_front(str(n.name))
+	return "/".join(names)
+
+
+## What stands in the open map's view right now (the walk's check): [] is a clear view.
+func view_blocked_now() -> PackedStringArray:
+	if not _handheld or _anchor == null or _world_cam == null:
+		return PackedStringArray()
+	return view_blockers(_anchor.global_position, _world_cam.global_position)
+
+
+## Picks the side of Lumi the globe floats on (see HAND_TURNS) and turns Lumi to it.
+func _pick_hand_side() -> void:
+	_hand_fwd = Vector3.ZERO
+	_hand_turn_deg = 0.0
+	_view_meshes.clear()
+	if holder == null:
+		return
+	var t0: int = Time.get_ticks_usec()
+	_collect_view_meshes()
+	if DevHooks.has("walk-map-debug"):
+		print("[map] %d meshes round Lumi collected in %.1f ms" % [_view_meshes.size(), (Time.get_ticks_usec() - t0) / 1000.0])
+	if DevHooks.get_s("map-fault", "") == "old":
+		return
+	var model: PatchModel = holder.get("model")
+	var up: Vector3 = (holder.call("up") as Vector3) if holder.has_method("up") else Vector3.UP
+	var fwd0: Vector3 = -(model.global_basis.z if model else holder.global_basis.z)
+	fwd0 = (fwd0 - up * fwd0.dot(up)).normalized()
+	var best: float = 0.0
+	var best_n: int = 1 << 30
+	for deg: float in HAND_TURNS:
+		var fwd: Vector3 = fwd0.rotated(up, deg_to_rad(deg))
+		var sp: Dictionary = _hand_spots(fwd, up, ZOOM_HOME)
+		var n: int = view_blockers(sp["center"], sp["cam"]).size()
+		if n > 0:  # with the camera brought in before the wall: is that view free?
+			var cam2: Vector3 = _cam_before_wall(sp["center"], sp["cam"])
+			var n2: int = view_blockers(sp["center"], cam2).size()
+			n = n2 * 10 + 1 if n2 > 0 else 1
+		if n < best_n:
+			best_n = n
+			best = deg
+		if n == 0:
+			break
+	if best == 0.0:
+		return
+	_hand_turn_deg = best
+	_hand_fwd = fwd0.rotated(up, deg_to_rad(best))
+	if holder.has_method("place_on_sphere") and holder.get("sphere") != null:
+		holder.call("place_on_sphere", holder.global_position, _hand_fwd)  # Lumi faces his map
+
+
+## The camera's spot pulled in along its line from the globe so that it stands before the first
+## solid thing on that line (never closer than HAND_CAM_MIN).
+func _cam_before_wall(center: Vector3, cam: Vector3) -> Vector3:
+	var space: PhysicsDirectSpaceState3D = holder.get_world_3d().direct_space_state if holder and holder.is_inside_tree() else null
+	if space == null:
+		return cam
+	var dir: Vector3 = cam - center
+	var len_: float = dir.length()
+	dir /= maxf(len_, 0.001)
+	var from: Vector3 = center + dir * (HAND_R + 0.05)
+	var rq := PhysicsRayQueryParameters3D.create(from, cam + dir * 0.3, PhysLayers.WORLD | PhysLayers.PROP)
+	var hit: Dictionary = space.intersect_ray(rq)
+	var free: float = INF
+	if not hit.is_empty():
+		free = (hit["position"] as Vector3).distance_to(center)
+	var mh: Dictionary = _mesh_hit(from, cam + dir * 0.3)  # (a roof, a sign: drawn, no collider)
+	if not mh.is_empty():
+		free = minf(free, (mh["pos"] as Vector3).distance_to(center))
+	if free == INF:
+		return cam
+	return center + dir * clampf(free - 0.3, HAND_CAM_MIN, len_)
+
+
 func _place_handheld(delta: float) -> void:
 	var model: PatchModel = holder.get("model")
 	# [orbE] Local up: on a round planet "up" is the radial direction under Lumi.
 	var up: Vector3 = (holder.call("up") as Vector3) if holder.has_method("up") else Vector3.UP
 	var hand: Vector3 = model.hand_point() if model else holder.global_position + up * 1.0
-	var r: float = 0.38
+	var r: float = HAND_R
 	var side: Vector3 = (model.global_basis.x if model else holder.global_basis.x).normalized()
 	var fwd0: Vector3 = -(model.global_basis.z if model else holder.global_basis.z)
+	if _hand_fwd != Vector3.ZERO:  # [v15qa] the side picked on opening
+		fwd0 = _hand_fwd
 	fwd0 -= up * fwd0.dot(up)
 	fwd0 = fwd0.normalized()
 	# [v2map] Glitch pass: the globe floats in front of Lumi at eye height and the camera looks over
@@ -1117,16 +1401,21 @@ func _place_handheld(delta: float) -> void:
 	# [v10ui] Critic 12: Lumi's head still filled the lower middle and the globe took a seventh of the
 	# screen. The globe floats higher and a little bigger; the camera stands further to his right.
 	# [v10ui] 1.55 -> 1.7: the tip of Lumi's antenna stood in front of the globe's underside.
-	var center: Vector3 = holder.global_position + up * 1.7 + fwd0 * 0.85 + side * 0.05
+	# [v15qa] 0.38 m -> 0.46 m, 1.7 -> 1.8 m up, the camera a little closer: the globe is the subject.
+	var sp: Dictionary = _hand_spots(fwd0, up, _zoom)
+	var center: Vector3 = sp["center"]
 	_anchor.global_position = center
-	var right: Vector3 = fwd0.cross(up).normalized()
-	var dist: float = remap(_zoom, ZOOM_MIN, ZOOM_MAX, 1.1, 3.0)
-	var want: Vector3 = center - fwd0 * dist + right * dist * 0.5 + up * dist * 0.22
+	var right: Vector3 = sp["right"]
+	var dist: float = sp["dist"]
+	var want: Vector3 = sp["cam"]
+	if DevHooks.get_s("map-fault", "") != "old":
+		want = _cam_before_wall(center, want)  # [v15qa] zoomed out in a narrow place: it stops before the wall
 	# [v10ui] The globe's "front" is the side the camera sees (it was the side facing Lumi, a good
 	# 28 degrees off), so the map opens with Lumi's glyph in the middle and a drag turns it squarely.
 	var to_cam: Vector3 = (want - center).normalized()
 	var ax: Vector3 = up.cross(to_cam).normalized()
 	_anchor.global_basis = Basis(ax, to_cam.cross(ax).normalized(), to_cam).scaled(_anchor.scale)
+	_shade.global_position = center
 	# Beam: from the claw to the globe's underside.
 	var bottom: Vector3 = center - up * r * 0.8
 	var axis: Vector3 = bottom - hand
@@ -1230,9 +1519,50 @@ func _declutter(lumi_dir: Vector3) -> void:
 					(l as Label3D).pixel_size = GLYPH_PX * sc
 			sp.no_depth_test = true
 			sp.visible = faces_camera(sp.global_position - centre, to_cam)
+	_declutter_names(cam, lumi_dir)
 	if _plume and is_instance_valid(_plume):
 		_plume.offset = Vector2(float(lay["plume_px"]), MapGlyphs.SIZE * 0.5)
 		_plume.visible = _plume.visible and bool(lay["plume_visible"])
+
+
+## [v15qa] Play-test: "Landing Yard" and "Garden Row" lay over each other. Names are placed in the
+## order of their base's distance from Lumi; a name whose box on screen would touch one already
+## placed is not drawn (its sprout stays; turning or zooming the globe brings it out).
+func _declutter_names(cam: Camera3D, lumi_dir: Vector3) -> void:
+	if _glyphs == null or cam == null:
+		return
+	var order: Array = []
+	for g: Node in _glyphs.get_children():
+		var sp: Sprite3D = g as Sprite3D
+		for l: Node in sp.get_children():
+			if l is Label3D:
+				order.append([(sp.position.normalized() - lumi_dir).length() if lumi_dir != Vector3.ZERO else 0.0, sp, l])
+	order.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) < float(b[0]))
+	var placed: Array[Rect2] = []
+	for e: Array in order:
+		var sp: Sprite3D = e[1]
+		var l: Label3D = e[2]
+		if not sp.visible:
+			l.visible = false
+			continue
+		var box: Rect2 = name_box(cam, sp.global_position, l)
+		var free: bool = true
+		for r: Rect2 in placed:
+			if r.intersects(box):
+				free = false
+		l.visible = free
+		if free:
+			placed.append(box)
+
+
+## The screen box of a base's name (a billboard Label3D under its sprout), a little padded.
+static func name_box(cam: Camera3D, at: Vector3, l: Label3D) -> Rect2:
+	var c: Vector2 = cam.unproject_position(at)
+	var px: float = (cam.unproject_position(at + cam.global_basis.x * l.pixel_size) - c).length()  # screen px per font px
+	var w: float = l.text.length() * l.font_size * 0.56 * px
+	var h: float = l.font_size * 1.25 * px
+	var mid: Vector2 = c + Vector2(l.offset.x, -l.offset.y) * px
+	return Rect2(mid - Vector2(w, h) * 0.5, Vector2(w, h)).grow(4.0)
 
 
 ## Whether a glyph anchored at `from_centre` (from the globe's middle) is on the side the camera sees.
