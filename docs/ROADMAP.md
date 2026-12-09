@@ -3,6 +3,36 @@
 Start here in a new session: `docs/PROGRESS.md` (what exists, known issues, next steps), `docs/PLAN.md` (milestones + owner feature requests), `docs/DECISIONS.md` (choices and assumptions), `docs/BUILD_PROMPT.md` (the owner's full brief).
 
 
+## Track G13 lake (9 Dec, branch `game/lake`): Lumi dead at the lake's edge with a key held
+
+The Mac build's `walk_opening_spots` step failed about every second run on GitHub. Three things, told apart with a per-tick
+trace of the held key (`--walk-opening-shore-log`, `--walk-opening-shore-ticks`):
+- **Game fault 1, fixed: put back with no speed on every tick.** After the move the game asked "is he in the water?" and, if so,
+  put him back where he stood with no speed. His first step from rest is 1 mm; the shore rule's nearest look is 2 cm. The tip of
+  a lake corner fits in between (so does a shove from a steep bank or a prop): the same step into the same water on every tick,
+  0.000 m in 0.8 s with the way judged free (clamp 1.00), 96 put-backs in 96 ticks, for as long as the key is held.
+  `Patch.shore_settle`: while the rule gives a way he keeps it (his own speed's step along it, or the nearest spot the rule
+  looked at, with the speed that points along it, and only where nothing solid stands in it); no way: back and stopped, as before.
+- **Game fault 2, fixed: the slide swapped sides.** The rule, asked afresh on every tick, tried +25, -25, +50 ... +85, -85 degrees
+  and took the first free one: in a bend of the shore +85 and -85 took turns every few centimetres (5 swaps in 0.8 s, 3.5 cm
+  gone of the 12 cm allowed). `Patch.shore_way` remembers the side of a held key and keeps it while a turn on it is free; the
+  other side takes over once; a second hand-over within 1.5 m is a pocket of the shore and he stands until the key points
+  another way (more than 20 degrees off) or straight on is free.
+- **The check's own measure, fixed (2 of the 3 failures seen).** It judged where he ended against where he began. The press
+  "into" the shore leaves him sliding along it at up to 3.9 m/s; the next key turns him round: 0.13 m back, 0.22 m on is 0.09 m
+  "moved" of 0.35 m of ground covered, and 0.099 m was the line. The 607940f answer (`cl > 0.1`) is undone. Now every push is
+  judged tick by tick from the game's own rule (`Patch.shore_stats`): with a way free his speed must close on the speed the rule
+  asks for; dead = 0.2 s on end without closing, or more than 2 ticks stood still, or more than 2 side swaps, or under a quarter
+  of the allowed ground in the hold (from a clamp of 0.05 up; no 0.15 m cap). `--walk-opening-shore-old` plays the old rule: it
+  fails the new check.
+- Tests: `tests/test_shore_hold.gd` (7: corner tip, every side of a corner, speed into the lake, a shove into the lake, no way,
+  a bend of a six-sided shore, a pocket; 3 of the first 4 fail on the commit before the fix).
+- **Found, not fixed (not the shore rule):** the quay pieces at the start lake (yard (-11, -22), `Furniture/FurnitureBody`) can
+  shove Lumi half a metre in one tick toward the water when he is pressed along them (the "diagonal push near (-11.9, -21.0)"
+  noted on 8 Dec); the shore rule now holds him on land there and he walks on, but the shove itself is the quay collider's.
+  `--target-reach` fails on hub 4 ("29 cells@(-0.4,-48.3)" hop trap) on 607940f and on this branch alike.
+- **Paused 9 Dec before the last checks:** see docs/handoff/lake.md (10 runs alone and the full `tools/run_tests.sh` not run).
+
 ## Track G5 perf, stage 1 (8 Dec, branch `game/perf`)
 
 - **Done:** `tools/run_tests.sh` 76 min -> 20 min with every check kept (steps side by side, GUT beside them; docs/PERFORMANCE.md "Test time"). What the art overhaul costs against main, with the five most expensive additions and a budget each (docs/PERFORMANCE.md "What the art overhaul costs", board `docs/qa/art_cost_views.jpg`).

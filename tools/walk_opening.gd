@@ -557,6 +557,7 @@ static func _stuck_report(what: String, target: Vector3) -> void:
 ## spot and walks (keys) to the bench and to the bin; a stuck prints the report above.
 static func _spot_test() -> void:
 	_steer_log = DevHooks.has("walk-opening-steer-log")
+	Patch.shore_old = DevHooks.has("walk-opening-shore-old")
 	await _wait(func() -> bool: return _ob.revealed and _input_on(), 300.0)
 	_p.compartment.fill = _p.capacity()  # a full chest, as when he heads for the bin
 	var xf: Transform3D = _so.globe.sites[0]["transform"] as Transform3D
@@ -603,6 +604,7 @@ static func _spot_test() -> void:
 						_release_all()
 						await _frames(2)
 						var p0: Vector3 = _p.global_position
+						Patch.shore_trace_start(true)
 						for a: String in along:
 							_hold_action(a, true)
 						await _secs(0.8)
@@ -616,10 +618,48 @@ static func _spot_test() -> void:
 						if bool(_p.call("_water_at", _p.global_position)):
 							wet += 1
 							print("%s spot %s shore: IN THE LAKE at %s after %s then %s" % [TAG, sp, _yard(_p.global_position).split(" =")[0], str(into), str(along)])
-						if went < minf(0.15, 0.3 * _p.stat("move_speed") * cl * 0.8) and cl > 0.1 and not bumped:  # (a slide at 85 degrees, clamp 0.09, is slow, not dead: with the smooth follow camera of game/lumi-motion the last-resort 85 degree way flips sides as the view settles and the 0.8 s moved 0.03-0.10 m, about every second run; 70 degrees and less must still move)
+						# [lake] Dead = the shore rule gave him a way and he did not take it. Judged tick by tick
+						# from the game's own rule (Patch.shore_stats; ticks on a steep bank or against a prop are
+						# left out, that is not the lake's doing). With a way free his speed must close on the
+						# speed the rule asks for on every tick, as the motor does (0.0125 m/s a tick at the least):
+						# - stalled: 0.2 s on end (24 ticks) more than a quarter off that speed and not closing, or
+						# - more than 2 ticks stood still with a way free, or
+						# - the slide changed sides more than twice in the hold (a held key keeps its side), or
+						# - the ground covered in the whole hold is under a quarter of what the rule allowed
+						#   (from a clamp of 0.05 up, as before).
+						# Where he ended against where he began (`went`) is printed, not judged: the press "into"
+						# leaves him sliding along the shore at up to 3.9 m/s, the next key turns him round, and
+						# 0.4 m back then 0.4 m on is 0 m gone with Lumi moving all the time (2 of the 3 failures
+						# seen were that); and a way that closes at the end of the hold is no dead key either.
+						var st: Dictionary = Patch.shore_stats
+						var allowed: PackedFloat32Array = st["allowed"]
+						var gap: PackedFloat32Array = st["gap"]
+						var ms: float = _p.stat("move_speed")
+						var let_all: float = 0.0
+						for v: float in allowed:
+							let_all += v
+						var stall: int = 0
+						var run: int = 0
+						for i: int in range(1, gap.size()):
+							var asked: float = allowed[i] * Engine.physics_ticks_per_second
+							if gap[i] >= 0.0 and gap[i - 1] >= 0.0 and gap[i] > maxf(0.25 * asked, 0.05) and gap[i] > gap[i - 1] - 0.002:
+								run += 1
+								stall = maxi(stall, run)
+							else:
+								run = 0
+						var frozen: bool = stall >= 24 or int(st["still"]) > 2 or int(st["flips"]) > 2 or (let_all > 0.05 * ms * 0.8 and float(st["path"]) < 0.25 * let_all)
+						if frozen and not bumped:
 							dead += 1
-							print("%s spot %s shore: DEAD after pressing %s into the shore, %s held 0.8 s moved %.3f m though the shore rule lets him go (clamp %.2f) at %s" % [TAG, sp, str(into), str(along), went, cl, _yard(_p.global_position).split(" =")[0]])
+							print("%s spot %s shore: DEAD after pressing %s into the shore, %s held 0.8 s moved %.3f m (path %.3f m of the %.3f m the rule let him, stalled %d ticks on end, %d ticks still, %d side swaps, %d settled) though the shore rule lets him go (clamp at the end %.2f) at %s" % [TAG, sp, str(into), str(along), went, float(st["path"]), let_all, stall, int(st["still"]), int(st["flips"]), int(st["put_backs"]), cl, _yard(_p.global_position).split(" =")[0]])
 							_freeze_report("the shore", _p.global_position + wish * 3.0)
+							for ln: String in Patch.shore_trace:
+								print("%s   tick %s" % [TAG, ln])
+						if DevHooks.has("walk-opening-shore-log") and cl > 0.05 and not bumped and (went < 0.15 or int(st["put_backs"]) + int(st["flips"]) + int(st["still"]) + int(st["pocket"]) > 0):
+							print("%s spot %s shore: note after %s, %s held 0.8 s moved %.3f m (clamp %.2f) at %s: path %.3f m of %.3f m let, stalled %d ticks, settled %d (stopped %d, slid %d, hopped %d), flips %d, still %d, no way %d (pocket %d), hindered %d" % [TAG, sp, str(into), str(along), went, cl, _yard(_p.global_position).split(" =")[0], float(st["path"]), let_all, stall, int(st["put_backs"]), int(st["stopped"]), int(st["slid"]), int(st["hopped"]), int(st["flips"]), int(st["still"]), int(st["no_way"]), int(st["pocket"]), int(st["hindered"])])
+							if DevHooks.has("walk-opening-shore-ticks") and int(st["put_backs"]) + int(st["flips"]) > 3:
+								for ln: String in Patch.shore_trace:
+									print("%s   tick %s" % [TAG, ln])
+						Patch.shore_trace_start(false)
 						_release_all()
 						await _frames(2)
 					_stand(at, _w.call("bench_pos"))
