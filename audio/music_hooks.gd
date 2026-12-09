@@ -138,7 +138,12 @@ func _process(delta: float) -> void:
 	elif not _near_base and d < BASE_ENTER:
 		_near_base = true
 	var mood: String = "explore"
-	if _cinematic:
+	if VerdanceEnding.playing:
+		# The ending film (story/verdance_ending.gd) asks for the cinematic mood like any cutscene. It
+		# is the ending: it gets the ending's music, the Greenfall tune in full (docs/AUDIO.md
+		# "Homecoming"), which was written for this moment and was left on the old ending's path.
+		mood = "homecoming"
+	elif _cinematic:
 		mood = "cinematic"
 	elif _near_base:
 		mood = "base"
@@ -179,7 +184,7 @@ func _story_on() -> bool:
 	for c: Node in world.get_children():
 		if (c is Homecoming or c is BloomFinale) and not c.is_queued_for_deletion():
 			return true
-	return false
+	return VerdanceEnding.playing
 
 
 ## Dev: --music-watch-quit=first|ending ends the run on what was seen, not on a clock (a loaded
