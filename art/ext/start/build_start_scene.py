@@ -44,6 +44,8 @@ ap.add_argument("--guide", type=float, default=0.0)     # the amber guide column
 ap.add_argument("--fast", action="store_true")
 ap.add_argument("--bare", action="store_true")
 ap.add_argument("--vol-haze", action="store_true")      # round 1's haze as a real volume (slow); default: haze in the shaders
+ap.add_argument("--driver", default="")                 # round 3: a script run inside this file once the yard stands (it builds the crash, the cameras, the frames)
+ap.add_argument("--dargs", default="")                  # round 3: "key=value key=value" for the driver
 ap.add_argument("--border", default="")                 # x0,y0,x1,y1 (0..1 from the bottom left): render this part only          # animation settings: fewer bounces, coarser volume
 A = ap.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:])
 R = random.Random(A.seed)
@@ -1665,7 +1667,13 @@ def main():
     build_lumi(*shot["lumi"])
     if not A.bare:   # --bare: ground, Lumi and light only (a quick light test)
         build_bench()
+        before = set(bpy.data.objects) if A.driver else None
         build_pod()
+        if before is not None:
+            # round 3: the driver builds its own crashed pod. Round 2's standing pod is built and taken away again,
+            # so the random stream (and with it every heap in the yard) stays as it was.
+            for o in [o for o in bpy.data.objects if o not in before]:
+                bpy.data.objects.remove(o, do_unlink=True)
         build_town()
         build_trash_and_weeds()
     build_light()
@@ -1715,6 +1723,11 @@ def main():
         S.render.use_border = True
         S.render.use_crop_to_border = False
         S.render.border_min_x, S.render.border_min_y, S.render.border_max_x, S.render.border_max_y = x0, y0, x1, y1
+    if A.driver:
+        g = globals()
+        g.update(CAM=cam, BUILD_T0=t0)
+        exec(compile(open(A.driver).read(), A.driver, "exec"), g)
+        return
     if A.anim == "s10":
         anim_s10(cam, time.time() - t0)
         return
