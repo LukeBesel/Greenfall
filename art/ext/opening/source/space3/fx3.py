@@ -252,7 +252,7 @@ def smoke_fire(C, t, src, back, start, seed, size=1.0, rate=14.0, life=3.4, spee
 				C.late.append(("streak", P[i], P[i] - v[i] / 24.0, 0.025 * size, c[i], c[i] * 0.3))
 
 
-def vent(C, t, hole, out, start, seed, size=1.0, k=1.0, stop=12.0):
+def vent(C, t, hole, out, start, seed, size=1.0, k=1.0, stop=12.0, leaf=1.0, near=False, air=1.0):
 	"""The garden's air out of the broken dome: a pale jet that widens and thins, and torn leaves in it."""
 	hole = np.asarray(hole, np.float64); out = norm(out)
 	E = Emitter(seed, start, stop, 170.0, 1.3)
@@ -264,7 +264,7 @@ def vent(C, t, hole, out, start, seed, size=1.0, k=1.0, stop=12.0):
 		P = hole[None] + g * 0.22 * size + drift(v, age[:, None], 0.9)
 		r = size * (0.40 + 2.3 * age ** 0.8) * (0.8 + 0.4 * u[:, 5])
 		a = 0.085 * surge * np.clip(age / 0.05, 0, 1) * (1 - kk) ** 1.5
-		C.puffs(P, r * 1.3, (0.80, 0.84, 0.88), a * 0.45, lit=(1.7, 0.0), seed=seed + 3, plain=True)
+		C.puffs(P, r * 1.3, (0.80, 0.84, 0.88), a * 0.45 * air, lit=(1.7, 0.0), seed=seed + 3, plain=True)
 	Lf = Emitter(seed + 1, start, stop, 34.0, 3.2)
 	m, age, kk = Lf.alive(t)
 	if m.any():
@@ -273,7 +273,37 @@ def vent(C, t, hole, out, start, seed, size=1.0, k=1.0, stop=12.0):
 		P = hole[None] + g * 0.2 + drift(v, age[:, None], 0.5)
 		tw = 0.55 + 0.45 * np.sin(age * (9 + 14 * u[:, 2]) + u[:, 3] * 6.3)        # a tumbling leaf flashes as it turns
 		col = np.array([[0.105, 0.15, 0.04]]) * (0.5 + 0.9 * u[:, 4:5]) * (0.35 + 1.3 * tw[:, None])
-		C.late.append(("leaves", P, 0.07 + 0.06 * u[:, 5], col, np.clip(1.2 * (1 - kk), 0, 1)))
+		if near:                                               # seen from close by: real leaf shapes, turning (leaves2_draw)
+			C.late.append(("leaves2", P, (0.07 + 0.06 * u[:, 5]) * leaf, u[:, 4], np.clip(1.2 * (1 - kk), 0, 1), age * (3 + 6 * u[:, 2]) + u[:, 3] * 6.3, 1.7))
+		else:
+			C.late.append(("leaves", P, (0.07 + 0.06 * u[:, 5]) * leaf, col, np.clip(1.2 * (1 - kk), 0, 1)))
+
+
+LEAF_COLS = np.array([[0.050, 0.085, 0.022], [0.075, 0.105, 0.030], [0.035, 0.065, 0.020], [0.095, 0.085, 0.028], [0.060, 0.095, 0.035]], np.float32)
+
+
+def leaves2_draw(C, P, size, hue, alpha, phase, gain=1.0):
+	"""Leaves near the lens: each a small pointed oval, turning (its width breathes and it flashes pale as it faces the
+	light), a dark olive-green, a few of them yellowed. size: half length in metres; phase: its turn now (radians)."""
+	x, y, d = C.project(P)
+	for i in range(len(P)):
+		if d[i] < 0.4: continue
+		L = max(1.1, size[i] / d[i] * C.f)
+		xi = int(round(x[i])); yi = int(round(y[i]))
+		if not (0 <= xi < C.W and 0 <= yi < C.H) or C.z[yi, xi] < d[i]: continue
+		ph = float(phase[i]); ang = 0.7 * ph + 6.3 * float(hue[i])
+		wd = max(0.7, L * (0.16 + 0.34 * abs(math.sin(ph))))
+		r = int(math.ceil(L + 2))
+		xa, xb = max(xi - r, 0), min(xi + r + 1, C.W); ya, yb = max(yi - r, 0), min(yi + r + 1, C.H)
+		dx = (np.arange(xa, xb) - x[i])[None, :]; dy = (np.arange(ya, yb) - y[i])[:, None]
+		ca, sa = math.cos(ang), math.sin(ang)
+		a_ = (dx * ca + dy * sa) / L; b_ = (-dx * sa + dy * ca) / wd
+		q = np.abs(a_) ** 1.6 + b_ * b_ / np.maximum(1 - np.abs(a_) ** 1.5, 0.05)        # pointed at both ends
+		m = np.clip((1 - q) * max(1.0, 0.8 * wd) + 0.5, 0, 1)
+		a = (m * alpha[i] * min(1.0, (L / 1.6) ** 2 + 0.3))[..., None].astype(np.float32)
+		face = 0.45 + 0.9 * abs(math.sin(ph)) ** 2
+		col = LEAF_COLS[int(hue[i] * 997) % len(LEAF_COLS)] * face * gain
+		reg = C.lin[ya:yb, xa:xb]; reg *= (1 - a); reg += a * col
 
 
 def leaves_draw(C, P, size, col, alpha):
@@ -341,6 +371,7 @@ def draw_late(C):
 	for it in C.late:
 		if it[0] == "streak": C.streak(it[1], it[2], it[3], it[4], it[5], power=it[6] if len(it) > 6 else 1.6)
 		elif it[0] == "leaves": leaves_draw(C, it[1], it[2], it[3], it[4])
+		elif it[0] == "leaves2": leaves2_draw(C, it[1], it[2], it[3], it[4], it[5], it[6] if len(it) > 6 else 1.0)
 	C.late = []
 
 

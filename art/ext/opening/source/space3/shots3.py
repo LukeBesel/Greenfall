@@ -275,6 +275,10 @@ class S10(Shot):
 
 	def fov(self, t): return 46.0 + 2.0 * smooth(t / self.DUR)
 
+	def grade_bg(self, rgb, t):
+		"""This lens looks down at the sea astern, which the plate has dark olive: warmed toward the brown of shots 6 and 7."""
+		return rgb * np.array([1.22, 1.0, 0.78], np.float32)
+
 	def clamp_open(self, t):
 		x = (t - self.T_REL) / 0.30
 		if x <= 0: return 0.0
@@ -285,10 +289,10 @@ class S10(Shot):
 
 	def pod_state(self, t):
 		tr = max(0.0, t - self.T_REL - 0.12)
-		TK = 1.3
+		TK = 0.9
 		te = min(tr, TK); tl = max(0.0, tr - TK)
-		drop = 0.5 * 1.9 * te * te * (te / (te + 0.25) if te > 0 else 0) + (1.9 * TK * 0.9) * tl
-		far = 1.35 * max(0.0, tr - 0.7) ** 3
+		drop = 0.5 * 1.5 * te * te * (te / (te + 0.25) if te > 0 else 0) + (1.5 * TK) * tl      # pushed off, then coasting
+		far = 0.50 * max(0.0, tr - 0.7) ** 3                 # about 30 m off at the cut: small, still a pod
 		return np.array([0.0, 0.0, -drop]) + self.AWAY * far, np.array([1.7 * tr, -1.1 * tr, 3.2 * tr])
 
 	def loose_pod(self, t):
@@ -312,20 +316,39 @@ class S10(Shot):
 		d = wounded(t); d["fire_at"] = tuple(self.FIRE_AT + np.array([0, -1.0, -0.8])); d["fire"] *= 0.8
 		return d
 
+	# the alarm under the keel: red lamps down both sides of the rack (the ark's own keel lamps sit inside the pods' tops)
+	RED_AT = ((2.6, 7.2, -6.5), (2.6, 1.8, -6.5), (2.6, -3.6, -6.5), (-2.6, 4.5, -6.5), (-2.6, -1.0, -6.5), (3.4, 12.5, -6.2))
+	RED_W = 400.0
+
+	def build(self, O, sc, pods):
+		import bpy
+		out = []
+		for i, p in enumerate(S10.RED_AT):
+			ld = bpy.data.lights.new("keel_red%d" % i, 'POINT'); ld.energy = 0.0; ld.color = (1.0, 0.06, 0.03); ld.shadow_soft_size = 0.3
+			lo = bpy.data.objects.new("keel_red%d" % i, ld); sc.collection.objects.link(lo); lo.location = p
+			out.append(lo)
+		return out
+
+	def animate(self, lamps, t, sc):
+		a = alarm_pulse(t + 0.3)
+		for lo in lamps: lo.data.energy = 30.0 + self.RED_W * a          # never quite dark between the beats
+
+	SMOKE_DIR = norm((0.55, -0.50, -0.62))                    # the smoke streams down and to starboard, into the open sky under the wing
+	VENT_AT = np.array([6.45, -2.4, -3.4]); VENT_OUT = norm((0.02, -0.30, -0.95))      # a second split seam, in the starboard chine: the only one this lens can see
+
 	def fx(self, C, t):
-		fx3.smoke_fire(C, t, self.FIRE_AT, (0.05, -1.0, -0.22), -6.0, 151, size=1.5, rate=13.0, life=3.8, speed=2.6, fire=1.5, lit=(0.2, 0.6))
-		fx3.smoke_fire(C, t, NOZ[4] + np.array([0, -0.6, -0.6]), (0.0, -1.0, -0.3), -6.0, 155, size=1.5, rate=11.0, life=3.8, speed=2.4, fire=0.9, lit=(0.2, 0.6))
-		fx3.vent(C, t, LEAK, LEAK_OUT, -8.0, 265, size=0.8, k=0.8)
+		fx3.smoke_fire(C, t, self.FIRE_AT, self.SMOKE_DIR, -8.0, 151, size=0.72, rate=24.0, life=5.0, speed=6.5, fire=2.2, lit=(0.20, 0.55))
+		fx3.smoke_fire(C, t, NOZ[4] + np.array([0, -0.6, -0.6]), (0.25, -0.8, -0.5), -8.0, 155, size=0.9, rate=12.0, life=4.4, speed=4.0, fire=0.9, lit=(0.2, 0.55))
+		fx3.vent(C, t, self.VENT_AT, self.VENT_OUT, -8.0, 265, size=0.6, k=0.45, leaf=0.6, near=True, air=0.9)
 		a = t - self.T_REL                                    # the clamp lets go: a small breath of gas, no bang
 		if 0 <= a < 0.9:
 			rng = np.random.default_rng(5)
 			g = rng.normal(0, 1, (10, 3)); g[:, 2] = -abs(g[:, 2]) * 0.3
 			P = np.array([[0.0, RACK_Y[self.K], -6.1]]) + g * 0.15 + g * 1.8 * (1 - math.exp(-a * 3.0)) / 1.5
 			C.puffs(P, 0.18 + 0.9 * a, (0.8, 0.84, 0.88), 0.22 * (1 - a / 0.9) ** 1.5, lit=(0.5, 0.8), seed=3)
+		# leaves that left the dome a while ago, drifting down past the keel
 		P = self.leaf_p + self.leaf_v * t
-		tw = 0.55 + 0.45 * np.sin(t * (4 + 7 * self.leaf_u[:, 0]) + self.leaf_u[:, 1] * 6.3)
-		col = np.array([[0.085, 0.12, 0.035]]) * (0.5 + 0.7 * self.leaf_u[:, 2:3]) * (0.35 + 1.2 * tw[:, None])
-		C.late.append(("leaves", P, 0.035 + 0.035 * self.leaf_u[:, 3], col, np.ones(len(P))))
+		C.late.append(("leaves2", P, 0.030 + 0.030 * self.leaf_u[:, 3], self.leaf_u[:, 2], np.ones(len(P)), t * (2 + 5 * self.leaf_u[:, 0]) + self.leaf_u[:, 1] * 6.3, 1.7))
 
 
 # ------------------------------------------------------------------ 11 APART: beside the falling pod, looking back up
@@ -371,6 +394,13 @@ class S11(Shot):
 	def state(self, t):
 		return wounded(t, 2.0)
 
+	# shot 10's red lamps down the rack, so the keel is as red here as it was a moment ago
+	def build(self, O, sc, pods): return S10.build(self, O, sc, pods)
+
+	def animate(self, lamps, t, sc):
+		a = alarm_pulse(t + 0.3 + 2.0)
+		for lo in lamps: lo.data.energy = 30.0 + S10.RED_W * a
+
 	def fx(self, C, t):
 		k = 1.5
 		L = (0.24, 0.60)                                       # the planet lights the smoke from below, on the lens's side
@@ -379,7 +409,8 @@ class S11(Shot):
 		fx3.smoke_fire(C, t, NOZ[2] + np.array([0, -0.6, 0]), (0.05, -1.0, -0.1), -8.0, 257, size=0.8 * k, rate=9.0, life=3.6, speed=2.8, fire=0.8, lit=L)
 		fx3.smoke_fire(C, t, NOZ[4] + np.array([0, -0.6, 0]), (0.0, -1.0, 0.0), -8.0, 258, size=0.9 * k, rate=9.0, life=3.8, speed=2.6, fire=0.6, lit=L)
 		fx3.vent(C, t, BREACH, BREACH_OUT, -8.0, 261, size=1.3, k=0.8)
-		fx3.vent(C, t, LEAK, LEAK_OUT, -8.0, 265, size=1.1, k=0.9)
+		fx3.vent(C, t, LEAK, LEAK_OUT, -8.0, 265, size=1.1, k=0.9, near=True)
+		fx3.vent(C, t, S10.VENT_AT, S10.VENT_OUT, -8.0, 267, size=1.0, k=0.8, near=True)      # the seam shot 10 looks at
 
 
 # ------------------------------------------------------------------ 12 REENTRY: the pod burns into the air

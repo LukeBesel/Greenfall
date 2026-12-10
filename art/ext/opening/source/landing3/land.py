@@ -698,6 +698,8 @@ def mode_fg_look(cam):
             o.hide_render = False
         elif o.type == "LIGHT" or o is cam:
             continue
+        elif o.name.startswith("furrow") or (o.name.startswith(("clod", "shard", "lump", "hull")) and (Vector((o.location.x, o.location.y, 0)) - POD).length < 5.0):
+            continue                             # the thrown dirt the ramp falls into: in this layer, or the buried ramp tip shows black
         elif o.name.startswith(("slab", "ground", "furrow", "kerb")) or (o.type == "MESH" and max(o.dimensions) > 9.0):
             o.visible_camera = False             # still there to shade and to bounce
         else:
@@ -708,6 +710,23 @@ def mode_fg_look(cam):
     S.cycles.samples = int(DA.get("spp", 16))
     S.render.resolution_percentage = int(DA.get("scale", 100))
     light = bpy.data.objects.get(CR["pod"].get("cabin_light", ""))
+    if DA.get("probe"):                       # what is in a pixel (probe=x,y in 0..1 from the top left): the chain of hits
+        CR["podm"].set_hatch(CR["pod"], 1.0)
+        bpy.context.view_layer.update()
+        dg = bpy.context.evaluated_depsgraph_get()
+        px, py = (float(v) for v in DA["probe"].split(","))
+        th = math.tan(cam.data.angle_y / 2)
+        asp = S.render.resolution_x / S.render.resolution_y
+        dirv = (cam.matrix_world.to_3x3() @ Vector(((px * 2 - 1) * th * asp, (1 - py * 2) * th, -1))).normalized()
+        o0 = cam.matrix_world.translation.copy()
+        for i in range(10):
+            hit, loc, nor, idx, ob, mw = S.ray_cast(dg, o0, dirv, distance=50)
+            if not hit:
+                break
+            print("[probe] %d %s at %.2f %.2f %.2f hide %s cam %s mat %s" % (i, ob.name, loc.x, loc.y, loc.z, ob.hide_render, ob.visible_camera,
+                  ob.material_slots[ob.data.polygons[idx].material_index].material.name if ob.type == "MESH" and ob.material_slots else "-"), flush=True)
+            o0 = loc + dirv * 0.002
+        return
     for fr in frames_arg():
         out = os.path.join(d, "g_%04d.png" % fr)
         if valid(out):

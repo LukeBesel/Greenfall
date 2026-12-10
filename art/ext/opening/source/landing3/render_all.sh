@@ -14,8 +14,12 @@ B)  # plates, then the layers
     $B --dargs "mode=jobs state=before jobs=impact_a,sky" >> $S/logs/plates_before.log 2>&1
     $B --dargs "mode=jobs state=after jobs=impact_b,dust,voice,look_bg,alone,bench" >> $S/logs/plates_after.log 2>&1
     $B --dargs "mode=lumi state=after job=voice frames=0-150" >> $S/logs/voice_lumi.log 2>&1
-    $B --dargs "mode=fg state=after shot=look frames=0-76" >> $S/logs/look_fg.log 2>&1
-    $B --res 960x540 --dargs "mode=fg state=after shot=hatch frames=0-133 over=1.0" >> $S/logs/hatch.log 2>&1
+    # 17: the cabin, the hatch and the crash dirt from the cradle, at 60 % size (frames 1-13 are frame 0: the hatch is shut)
+    $B --dargs "mode=fg state=after shot=look frames=0,14-76 scale=60" >> $S/logs/look_fg.log 2>&1
+    for i in 01 02 03 04 05 06 07 08 09 10 11 12 13; do cp $S/look_fg/g_0000.png $S/look_fg/g_00$i.png; done
+    # 16: whole frames (frames 1-35 are frame 0), and frame 0 once more with the low-battery lamp on (the pulse is mixed in comp.py)
+    $B --dargs "mode=fg state=after shot=hatch frames=0,36-133 over=1.08 lampstrip=0.35 dir=$S/hatch" >> $S/logs/hatch.log 2>&1
+    $B --dargs "mode=fg state=after shot=hatch frames=0 pulse=1 over=1.08 lampstrip=0.35 dir=$S/hatch_p1" >> $S/logs/hatch_p1.log 2>&1
     $B --dargs "mode=lumi state=after job=bench frames=0-191" >> $S/logs/bench_lumi.log 2>&1
     ;;
 comp)

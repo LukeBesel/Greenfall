@@ -549,6 +549,7 @@ class Streaks:
 
 # ------------------------------------------------------------------------------- the shots
 TABLE_SPOT = Vector((TRAY_AT[0] - 0.02, 0.68, 0.40))      # Lumi at the planter table, on the window's side of it
+OMEN_A, OMEN_B = Vector((-80, 62, 44)), Vector((95, 44, 10))     # the first streak's way past the glass
 TABLE_YAW = math.pi + 0.12                   # facing the tray, a touch toward the camera side
 
 
@@ -562,6 +563,27 @@ def ang_lerp(a, b, k):
     return a + d * k
 
 
+def clear_bay(S):
+    """The dome's ribs and glass run through the pod bay's alcove (and the pod): cut them off at the
+    hood's walls and roof. Only the seal shot looks in there."""
+    cx, cy = VS.POD_AT.x, VS.POD_AT.y
+    x0, x1, yf, zt = cx - 1.55, cx + 1.55, S["bay_front"] + 0.02, 2.77
+    for o in (S["ribs"], S["glass"]):
+        bm = bmesh.new()
+        bm.from_mesh(o.data)
+        for co, no in (((x0, 0, 0), (1, 0, 0)), ((x1, 0, 0), (1, 0, 0)), ((0, yf, 0), (0, 1, 0)), ((0, 0, zt), (0, 0, 1))):
+            bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], dist=1e-5, plane_co=co, plane_no=no)
+        dead = []
+        for f in bm.faces:
+            c = f.calc_center_median()
+            if x0 < c.x < x1 and c.y < yf and c.z < zt:
+                dead.append(f)
+        bmesh.ops.delete(bm, geom=dead, context='FACES')
+        bm.to_mesh(o.data)
+        bm.free()
+        o.data.update()
+
+
 class Shot:
     def __init__(self, S, name):
         self.S = S
@@ -571,6 +593,8 @@ class Shot:
         if name in ("breach", "seal"):
             self.breach.show(True)
         self.tray_tab = None
+        if name == "seal":
+            clear_bay(S)
 
     def apply(self, f):
         t = f / FPS
@@ -667,7 +691,7 @@ class Shot:
         dur = 5.5
         first = 0.5
         sw = t - first
-        A, B = Vector((-70, 60, 62)), Vector((95, 44, 8))
+        A, B = OMEN_A, OMEN_B
         u1 = sw / 1.5
         p = self.streaks.place(0, A, B, u1, 26.0)
         flash = math.exp(-((sw - 0.62) / 0.34) ** 2) if sw > -1 else 0.0
@@ -678,9 +702,9 @@ class Shot:
         for i in range(3):
             a = Vector((-80 + i * 22, 75 - i * 9, 70 - i * 6)) * 2.2
             b = Vector((70 + i * 20, 50 + i * 6, 14 + i * 5)) * 2.2
-            ui = (t - 3.0 - 0.28 * i) / (1.3 + 0.25 * i)
-            self.streaks.place(1 + i, a, b, ui, 30.0)
-        late = sum(math.exp(-((t - (3.6 + 0.3 * i)) / 0.3) ** 2) for i in range(3))
+            ui = (t - 2.6 - 0.62 * i) / (1.25 + 0.2 * i)
+            self.streaks.place(1 + i, a, b, ui, 44.0)
+        late = sum(math.exp(-((t - (3.2 + 0.62 * i)) / 0.3) ** 2) for i in range(3))
         room_power(S, 1.0 - 0.10 * flash - 0.05 * smooth(seg(t, 3.2, 4.2)))
         S["planet_shine"][0].data.energy = S["planet_shine"][1] * (1.0 + 0.5 * flash + 0.14 * late)
         # Lumi: at the tray; the light crosses the room; a start, then head and body round to the glass
@@ -690,20 +714,21 @@ class Shot:
         react = 0.22
         k = seg(sw, react, react + 1.3)
         ky = smoother(seg(sw, react + 0.12, react + 1.25))
-        yaw_glass = yaw_to(pos, Vector((1.6, 5.0, 0)))
+        yaw_glass = yaw_to(pos, Vector((4.6, 3.2, 0)))        # three-quarters from the camera: her ear and cheek stay in view
         yaw = ang_lerp(TABLE_YAW, yaw_glass + math.tau, ky + 0.03 * math.sin(ky * math.pi) * (1 - ky)) if sw > react else TABLE_YAW
         # eyes follow the light across the glass, then stay on the sky
-        tgt = vlerp((-4.0, 6.0, 3.9), (4.5, 6.0, 3.3), smooth(seg(sw, react, 1.6)))
+        tgt = vlerp((-4.0, 6.0, 5.5), (5.5, 4.0, 4.2), smooth(seg(sw, react, 1.6)))
+        tgt = vlerp(tgt, (4.0, 6.0, 6.0), smooth(seg(t, 2.7, 3.4)))        # up again, to the ones that follow
         hd1 = head_to(S, pos, yaw, tgt, lim=(0.55, 1.2))
         kh = smoother(seg(sw, react, react + 0.55))
         head = hmix(hd0, hd1, kh)
         jolt = math.exp(-max(sw - react, 0) * 5.0) * math.sin(max(sw - react, 0) * 22.0) if sw > react else 0.0
         pos = pos + Vector((0, 0, 0.03 * abs(jolt)))
         # she backs a little from the glass as more come
-        back = smooth(seg(t, 3.3, 5.3))
-        pos = pos + Vector((-0.02, -0.10, 0)) * back
+        back = smooth(seg(t, 3.0, 5.3))
+        pos = pos + Vector((-0.12, -0.26, 0)) * back
         arms = pose_mix(LOW, PRE_HOLD, 0.45 * smooth(seg(sw, react, react + 0.35)) * (1 - 0.6 * smooth(seg(sw, 1.4, 2.6))))
-        lumi_set(S, pos, yaw, pitch=0.05 * jolt + 0.05 * kh, roll=0.0, head=head, arms=arms)
+        lumi_set(S, pos, yaw, pitch=0.05 * jolt + 0.13 * kh, roll=0.0, head=head, arms=arms)
         u = smoother(t / dur)
         hx, hy, hr = hand2(t, 0.25)
         return {"move": (lerp(1.035, 1.09, u), lerp(-8, 10, u) + hx, lerp(7, -7, u) + hy, hr), "w": {"all": 1.0 - 0.10 * flash - 0.05 * smooth(seg(t, 3.2, 4.2)), "streak_a": flash * (1 - smooth(seg(u1, 0.25, 0.62))), "streak_b": flash * smooth(seg(u1, 0.25, 0.62))},
@@ -806,6 +831,7 @@ class Shot:
         drop = 3.5 * (0.7 * dk ** 2.4 + 0.3 * smooth(dk)) if dk > 0 else 0.0
         jolt = 0.012 * math.exp(-max(t - drop_at, 0) * 7.0) * math.sin(max(t - drop_at, 0) * 26.0) if t > drop_at else 0.0
         S["lift"].location = VS.POD_AT + Vector((0, 0, -drop + jolt))
+        VS.set_emit(S["M"]["amber2"], lerp(1.5, 7.0, smooth(seg(dk, 0.1, 0.8))))     # the shaft's strips come up as it goes down
         bpy.context.view_layer.update()
         # Lumi: up the ramp and in, round to face the room she is leaving
         a = self.path(1.0)
@@ -840,7 +866,7 @@ SPEC = {
     "tend": {"ov": 1.10, "cam": (Vector((1.05, -1.12, 1.06)), Vector((-0.12, 0.42, 0.78)), 37.0), "dof": 5.0, "out_blur": 1.5, "plates": ("all",), "pose_f": 0},
     "omen": {"ov": 1.10, "cam": (G(-1.5, 0.64, 1.68), G(0.62, 1.85, -3.0), 52.0), "dof": None, "plates": ("all", "streak_a", "streak_b"), "pose_f": 0},
     "breach": {"ov": 1.15, "cam": (Vector((-1.15, -2.55, 1.40)), Vector((0.67, 1.0, 1.15)), 50.0), "dof": None, "plates": ("const", "warm", "red"), "pose_f": 0, "plate_wind": 0.6, "lift": 0.005, "fg_spp": 8},
-    "seal": {"ov": 1.15, "cam": (G(1.22, 1.2, 1.6), Vector((0.0, -3.7, 1.02)), 42.0), "dof": None, "plates": ("const", "warm", "red"), "pose_f": 0, "plate_wind": 0.8, "lift": 0.005, "fg_spp": 8},
+    "seal": {"ov": 1.15, "cam": (Vector((1.5, 0.3, 1.45)), Vector((0.0, -3.6, 1.0)), 40.0), "dof": None, "plates": ("const", "warm", "red"), "pose_f": 0, "plate_wind": 0.8, "lift": 0.005, "fg_spp": 8},
 }
 OUT_W, OUT_H = 960, 540
 
@@ -890,7 +916,7 @@ def lights_state(S, pname):
         v.inputs[1].default_value = 0.004 * const
     sl = S["streak_light"]
     if streak:
-        A, B = Vector((-70, 60, 62)), Vector((95, 44, 8))
+        A, B = OMEN_A, OMEN_B
         sl.location = A.lerp(B, 0.25 if pname == "streak_a" else 0.62) * 0.16 + Vector((0, 3.0, 1.0))
     sl.data.energy = 26000.0 * streak
     S["lumi_hover"].data.energy = 0.0

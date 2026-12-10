@@ -498,18 +498,30 @@ def motes(buf, plate, t, centre, spread=(5.0, 5.0, 2.2), n=70, seed=40, amount=0
 def shot_hatch(frames):
     src = os.path.join(ROOT, "hatch")
     f0 = np.asarray(Image.open(os.path.join(src, "f_0000.png")).convert("RGB"), np.float32)
-    p1 = np.asarray(Image.open(os.path.join(ROOT, "hatch_p1", "f_0000.png")).convert("RGB"), np.float32)
-    red = np.clip(p1 - f0, 0, 255)                      # what the low-battery lamp adds when it is on
+    p1p = os.path.join(ROOT, "hatch_p1", "f_0000.png")
+    red = np.clip(np.asarray(Image.open(p1p).convert("RGB"), np.float32) - f0, 0, 255) if os.path.exists(p1p) else 0.0   # what the low-battery lamp adds
+    if not isinstance(red, float):                      # a dim lamp in a dark cabin: its light on the wall three times over, and a soft halo
+        from PIL import ImageFilter
+        halo = np.asarray(Image.fromarray(np.clip(red, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(16)), np.float32)
+        red = np.clip(red - 2.0, 0, 255) * 3.0 + halo * 5.0 * np.array([1.0, 0.35, 0.25], np.float32)
+    H0, W0 = f0.shape[:2]
+    yy, xx = np.mgrid[0:H0, 0:W0].astype(np.float32)
+    # the cut-away shell's edges (the camera looks in through the door side) go to black: the cabin is a pool of dim light
+    ex = np.clip((np.abs(xx / W0 - 0.5) - 0.33) / 0.17, 0, 1)
+    ey = np.clip((np.abs(yy / H0 - 0.5) - 0.36) / 0.14, 0, 1)
+    low_left = np.clip((yy / H0 - 0.62) / 0.2, 0, 1) * (xx < W0 / 2)          # not over the tray of seedlings
+    vig = (1.0 - 0.93 * (ex * ex * (3 - 2 * ex)) * (1.0 - 0.75 * low_left)) * (1.0 - 0.45 * ey * ey * (1.0 - low_left))
+    vig = vig[..., None]
     for f in frames:
         t = f / FPS
         k = 0 if f < 36 else f                          # nothing moves before the eyes flutter: one render
         a = np.asarray(Image.open(os.path.join(src, "f_%04d.png" % k)).convert("RGB"), np.float32)
         pulse = (0.5 + 0.5 * math.sin(t * 2 * math.pi / 1.25 - 1.2)) ** 2
-        im = Image.fromarray(np.clip(a + red * pulse, 0, 255).astype(np.uint8))
+        im = Image.fromarray(np.clip((a + red * pulse) * vig, 0, 255).astype(np.uint8))
         e = ease(f / 133.0)
-        z = 1.0 + max(im.width / 960.0 - 1.0, 0.035) * e
+        z = 1.05 + 0.05 * e                             # the slow push-in
         w, h = im.width / z, im.height / z
-        x0, y0 = (im.width - w) / 2, (im.height - h) / 2 - 2.0 * e
+        x0, y0 = (im.width - w) / 2 - 4.0, (im.height - h) * (0.80 - 0.15 * e)
         im = im.resize((960, 540), Image.LANCZOS, box=(x0, y0, x0 + w, y0 + h))
         save(im, "hatch", f)
 
@@ -527,6 +539,7 @@ def shot_look(frames):
     door = v3(d["door"])
     fgd = os.path.join(ROOT, "look_fg")
     cache = {}
+    hole = None
     for f in frames:
         t = f / FPS
         buf = base(pl)
@@ -537,20 +550,33 @@ def shot_look(frames):
             g = Image.open(os.path.join(fgd, "g_%04d.png" % k)).convert("RGBA")
             if g.size != (pl.w, pl.h):          # the cabin is rendered smaller (it is the soft, dark frame of the picture)
                 g = g.resize((pl.w, pl.h), Image.BICUBIC)
-            cache[k] = np.asarray(g, np.float32) / 255.0
+            a = np.asarray(g, np.float32) / 255.0
+            # the furrow's rim dips under the slabs at its edge: seen from in here that is two black patches. Out they go
+            # (found once, in the last frame, where the ramp lies open; a pixel leaves only while it is black)
+            if hole is None:
+                g76 = np.asarray(Image.open(os.path.join(fgd, "g_%04d.png" % LOOK_FG_LAST)).convert("RGBA").resize((pl.w, pl.h), Image.BICUBIC), np.float32) / 255.0
+                hm = (g76[..., 3] > 0.8) & (g76[..., :3].max(axis=2) < 0.016)
+                hm[:int(pl.h * 0.62)] = False
+                hole = np.asarray(Image.fromarray((hm * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.GaussianBlur(1.5)), np.float32) / 255.0
+            dark = np.clip(1.0 - a[..., :3].max(axis=2) / 0.05, 0, 1)
+            a[..., 3] *= 1.0 - hole * dark
+            # the cabin round the door is only a dark frame to her: warm walls go down to a deep brown, the cool ramp stays
+            warm = np.clip((a[..., 0] - a[..., 2] * 1.15) / (a[..., 0] + 1e-3) * 4.0, 0, 1)[..., None]
+            a[..., :3] *= 1.0 - 0.60 * warm
+            cache[k] = a
         fg = cache[k]
         # her eyes are used to the dark: the first light blooms, then settles
         open_k = ease((t - 1.95) / 0.6)
-        adapt = open_k * (0.35 + 0.65 * math.exp(-max(0.0, t - 2.6) * 1.7)) + 0.6 * min(1.0, max(0.0, (t - 0.55) / 0.2)) * (1 - open_k)
+        adapt = open_k * (0.10 + 0.90 * math.exp(-max(0.0, t - 2.6) * 1.7)) + 0.6 * min(1.0, max(0.0, (t - 0.55) / 0.2)) * (1 - open_k)
         seen = buf * (1 - fg[..., 3:4])
         hi = np.clip(seen - 0.42, 0, 1)
         bl = np.asarray(Image.fromarray((np.clip(hi * 1.6, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(22)), np.float32) / 255.0
         fx.over(buf, fg)
-        buf = buf + bl * (0.75 * adapt) * np.array([1.0, 0.86, 0.70], np.float32)
+        buf = buf + bl * (0.65 * adapt) * np.array([1.0, 0.86, 0.70], np.float32)
         buf = buf * (1.0 + 0.10 * adapt * (1 if t > 1.9 else 0))
         # where she looks
-        yaw = -7.5 * (ease_cubic((t - 2.95) / 0.75) - ease_cubic((t - 3.75) / 0.9)) + 7.0 * (ease_cubic((t - 3.75) / 0.9) - ease_cubic((t - 4.65) / 0.8)) \
-            + 1.2 * ease_cubic((t - 4.65) / 0.8)
+        yaw = -7.5 * (ease_cubic((t - 2.95) / 0.75) - ease_cubic((t - 3.75) / 0.9)) + 3.0 * (ease_cubic((t - 3.75) / 0.9) - ease_cubic((t - 4.65) / 0.8)) \
+            - 1.5 * ease_cubic((t - 4.65) / 0.8)
         pitch = -1.5 * ease_cubic((t - 2.95) / 0.75) + 2.6 * ease_cubic((t - 4.65) / 0.8)
         jolt = 0.0
         for at, amp in ((0.55, 0.35), (1.15, 0.12), (1.52, 0.2), (2.73, 0.5)):
@@ -598,6 +624,17 @@ def shot_bench(frames):
         buf = base(pl)
         fx.plume(buf, pl, top + np.array([0, 0, -0.15]), t + 60.0, rate=8.0, life=7.0, wind=WIND, alpha=0.36, seed=5, sun_px=sp)
         motes(buf, pl, t, v3(d["end"]) + np.array([0, 0, 0.3]), (4.0, 4.0, 1.8), n=60, seed=44, amount=0.07)
+        # her soft shade and the thrusters' cyan on the slabs under her (the layer has no ground of its own)
+        kk = ease_cubic((t - 2.6) / 3.4)
+        feet = v3(d["door"]) * (1 - kk) + v3(d["end"]) * kk
+        feet[2] = d["pad_z"]
+        fxp, fyp, fzp = pl.project([feet, feet + v3(d["r"]) * 0.30])
+        rx = abs(fxp[1] - fxp[0])
+        yy, xx = np.mgrid[0:pl.h, 0:pl.w]
+        g = np.exp(-(((xx - fxp[0]) / (rx * 1.15)) ** 2 + ((yy - fyp[0]) / (rx * 0.30)) ** 2))[..., None].astype(np.float32)
+        buf = buf * (1 - 0.42 * g)
+        g2 = np.exp(-(((xx - fxp[0]) / (rx * 0.75)) ** 2 + ((yy - fyp[0]) / (rx * 0.19)) ** 2))[..., None].astype(np.float32)
+        buf = buf + g2 * 0.085 * np.array([0.35, 0.95, 1.0], np.float32)
         fx.over(buf, fx.load_rgba(os.path.join(ld, "l_%04d.png" % f)))
         # the pan: holds on her by the pod, starts a little after her head finds the bench, lands before she does
         e = ease_cubic((t - 1.3) / 5.4)
