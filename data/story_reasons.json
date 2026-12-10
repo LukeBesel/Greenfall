@@ -1,0 +1,83 @@
+{
+  "_doc": "[v6story] Story text that has no other home (docs/STORY_VERDANCE.md). goal_reasons: the one-line in-world reason shown on the objective card above a goal's reward (story/objectives.gd goal_reason): by goal id, else by id prefix (by_prefix), else by kind (\"type:key\" of the goals.json entry), else by type, else `default`. Goals can be added, moved or re-priced in data/goals.json without touching this file. exit: WREN's lines when the Orbital drive is built (drive_built), spoken once (systems/homeward_director.gd). [v7arc] The lines when the way onward opens are each planet's story block in data/story_arc.json. Data stays English; tr() at display.",
+  "goal_reasons": {
+    "default": "Every clean hex turns green.",
+    "by_id": {
+      "home_land_1": "You can fly on now. The rest of Verdance can wait.",
+      "rocket": "Other old bases are waiting to be woken up.",
+      "hub_fly_2": "Garden Row is the next base. Waking it makes the signal stronger.",
+      "hub_fly_3": "Gantry Works is still asleep. Wake it and the signal reaches further.",
+      "hub_fly_4": "Signal Heights has the tallest mast on Verdance.",
+      "hub_fly_5": "The Fairground is base five. The Cradle is starting to hear us.",
+      "hub_fly_6": "Stack Works is the last base. Then the Cradle can find us.",
+      "hub_wake_3": "Wake the Gantry Crane. The signal grows with every base.",
+      "hub_wake_4": "Wake the Signal Mast. It sends the signal high above Verdance.",
+      "hub_wake_5": "Wake the Big Wheel. One more base after this.",
+      "hub_wake_6": "Wake the Tall Stack. With six bases awake, the Cradle finds us.",
+      "base2_3": "A strong second base keeps its side of Verdance clean.",
+      "base2_4": "A strong second base keeps its side of Verdance clean."
+    },
+    "by_prefix": {
+      "hub_fly_": "Other old bases are waiting to be woken up.",
+      "hub_wake_": "A woken base keeps cleaning, and makes the signal stronger.",
+      "rocket_tier_": "A bigger rocket can fly to more bases."
+    },
+    "by_kind": {
+      "stat:junk_scooped": "Every piece you pick up is one less on Verdance.",
+      "stat:junk_dumps": "The bin turns trash into cubes.",
+      "stat:upgrades_bought": "Better tools mean more trash in every trip.",
+      "upgrade:baler": "A tight bale wastes nothing, so it makes more cubes.",
+      "stat:cubes_made": "Pressed trash recycles better than loose trash.",
+      "stat:cubes_cashed": "The scale weighs your bale and recycles it into cubes.",
+      "upgrade:lift_strength": "Big trash holds the most cubes. It takes strong arms.",
+      "stat:hexes_cleaned": "Clean ground turns green by itself.",
+      "stat:perfect_cubes": "A perfect bale has no gaps, so nothing is lost.",
+      "upgrade:compartment_size": "A bigger chest means fewer walks to the bin.",
+      "stat:shards_found": "The Settlers left these behind. They tell what happened here.",
+      "stat:parts_found": "Old machine parts. Robots are built from them.",
+      "earned:": "Big machines are built from a great many cubes.",
+      "stat:research_done": "The workbench studies what you find and learns to build it.",
+      "stat:cats_petted": "The animals are coming back. Say hello.",
+      "hub_level:": "A bigger base makes more power for robots and machines.",
+      "robot:scoopie": "A planet is too big for one small robot.",
+      "zone:": "Robots clean where you point.",
+      "robot:haulbug": "Robot bales pile up. A Haul Bug carries them to the scale.",
+      "stat:robot_bales": "Your robots turn trash into cubes while you do other things.",
+      "stat:robots_built": "More robots, more clean ground. They carry on when you fly on.",
+      "hex_level:2": "Green ground gives green light for your Bloom Core.",
+      "stat:bales_recycled": "The Recycler turns bales into parts for robots.",
+      "hex_level:3": "The more ground round it is clean, the faster it greens.",
+      "robot:skimmer": "Trash floats on the lakes too. A Skimmer nets it.",
+      "stat:radio_plays": "A little music makes the base feel like home.",
+      "stat:builder_parts_fitted": "Your robots work hard. Let them look their best.",
+      "stat:builder_full_custom": "Your robots work hard. Let them look their best.",
+      "robot:multibot": "One robot that cleans or carries, wherever the crew is short.",
+      "tier:any": "A Mk II robot does the same job faster.",
+      "research:pollinator_survey": "Bees carry pollen. With bees, clean ground greens faster.",
+      "hex_level:4": "Green ground that is left alone looks after itself.",
+      "flag:seen_deer": "Animals come back where the ground is green.",
+      "hex_level:5": "Thriving ground is a home for animals again.",
+      "stat:air_filtered": "Clean air lets the sun through to the plants.",
+      "stat:robots_retired": "Old robots have earned a rest in the nursery garden.",
+      "stat:hexes_restored": "Fully restored ground stays green without you.",
+      "bases_l5:": "Every strong base keeps its part of Verdance clean.",
+      "stat:drive_tier": "The hop rocket can't leave the planet. A drive can.",
+      "stat:planets_landed": "Five worlds are buried in trash. The Cradle waits for all of them.",
+      "stat:planets_restored": "Five worlds are buried in trash. The Cradle waits for all of them."
+    },
+    "by_type": {
+      "research": "The workbench learns to build something new.",
+      "robot": "Robots keep working while you do other things.",
+      "upgrade": "Better tools mean more trash in every trip.",
+      "frontier_base": "A bigger base makes more power for robots and machines.",
+      "frontier_growing": "Clean ground turns green by itself, and green ground gives green light.",
+      "hex_level": "Clean ground turns green by itself, and green ground gives green light."
+    }
+  },
+  "exit": {
+    "drive_built": [
+      "The rocket can leave now. Verdance isn't finished, and that's all right.",
+      "Some of its trash needs tools the Settlers left on other worlds. We'll bring them back."
+    ]
+  }
+}
