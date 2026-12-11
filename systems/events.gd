@@ -557,21 +557,18 @@ func _on_cube_made(info: Dictionary) -> void:
 func _on_streak_up(tier: int) -> void:
 	Contracts.note_peak("streak", tier)
 	streak_tier_up.emit(tier)
-	var p: Patch = world.patch
-	var col: Color = Color(0.45, 0.9, 1.0).lerp(Color(1.0, 0.75, 0.25), float(tier) / maxf(streak.max_tier, 1))
 	# [sound] Heard only when this streak reaches a step it has not reached yet, a step higher in
 	# pitch each time. A streak that sags a tier and is scooped back up (every few seconds in a
 	# long scoop) chimed each time: 58 chimes in a 15-minute scoop walk, one every 6 s on average.
 	if tier > _streak_heard:
 		_streak_heard = tier
 		Audio.play_scale("chime", tier + 2, -8.0)
-	Vfx.ring(p.global_position + OrbitUp.up(p.global_position) * 0.1, 1.2 + tier * 0.25, col, 0.5)
-	Vfx.float_text(p.global_position + OrbitUp.up(p.global_position) * 2.2, tr("STREAK x%d  +%d%%") % [tier, int(round(streak.bonus() * 100.0))], col, 0.55, 0.9)
+	# [fx] Art director's review 2: "STREAK x1 +3%" over Lumi with a ring read as an arcade. The HUD's
+	# streak readout (ui/event_hud.gd) already shows the tier and the bonus; the chime says it went up.
 	var best: float = float(GameState.stats.get("best_streak_tier", 0))
 	if tier > best:
 		GameState.stats["best_streak_tier"] = tier
 	if tier >= streak.max_tier:
-		Vfx.burst("sparkle", p.global_position + OrbitUp.up(p.global_position) * 1.2, col, 1.0)
 		GameState.inc_stat("max_streaks")
 		if Collection.grant("streak_medal") or rng.randf() < 0.3:
 			if world.get("wren") != null:

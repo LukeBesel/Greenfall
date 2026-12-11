@@ -124,8 +124,6 @@ func launch(mesh: Mesh, xf: Transform3D, dur: float, big: bool, tint: Color) -> 
 		model.eye_flash(0.6 if big else 0.35)
 	# [fx] One quiet sound as it comes loose (was blip + servo + sparkle + whoosh + pop per piece).
 	_sfx("servo", (1.0 if big else 1.6) + _rng.randf_range(-0.1, 0.1), -21.0, 0.16)
-	if big:
-		EventBus.shake_requested.emit(0.04)
 	Vfx.burst("dust", xf.origin + up_dir * 0.05, FxPalette.dust(0.4), 0.45 if big else 0.25)
 
 

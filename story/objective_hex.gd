@@ -16,12 +16,14 @@ extends Node3D
 ## the soft additive look.
 const PULSE_HZ: float = 0.35  # [fx] a slow breath (0.6)
 const STEP_M: float = 0.25  ## contour grid spacing
-const WIDTH_M: float = 0.42  ## the ribbon (the bright core in the shader is ~1/4 of it) [v9d] was 0.22: hard to see from 12 m
+const WIDTH_M: float = 0.6  ## the ribbon (the bright core in the shader is ~1/4 of it) [v9d] was 0.22: hard to see from 12 m
 ## [v9d] A low glowing curtain stands on the border of the objective's hex (not the dimmer focus
 ## outline), so the target reads from across the street, over the junk (step frames, 13 Nov).
-const CURTAIN_M: float = 0.55  # [fx] a low haze (1.5: a wall of light)
+const CURTAIN_M: float = 0.5  # [fx] a low band, ankle high (1.5: a wall of light)
 const WASH_M: float = 0.0  ## the inner wash band
 const LIFT_M: float = 0.045
+const PAD_LIFT_M: float = 0.22
+const CLIMB_M: float = 1.6  ## [fx] the line stands on a pad or kerb up to this high over the terrain
 const MIN_LOOP_M: float = 2.0  ## drop warp islands smaller than this
 const HEIGHT_REFRESH_S: float = 0.6
 
@@ -45,7 +47,8 @@ void fragment() {
 		col = mix(col, vec3(1.0), (1.0 - smoothstep(0.0, 0.14, d)) * hot);
 	} else if (COLOR.a > 0.25) {
 		float runner2 = pow(0.5 + 0.5 * sin(UV.x * 0.55 - TIME * 1.6), 8.0) * run;
-		a = pow(1.0 - UV.y, 2.0) * (0.16 + 0.25 * runner2);
+		// [fx] a low band standing on the line: a flat ribbon is a hairline from the play camera's low angle
+		a = pow(1.0 - UV.y, 1.3) * (0.7 + 0.25 * runner2);
 	} else {
 		a = pow(1.0 - UV.y, 2.2) * 0.1;
 	}
@@ -214,6 +217,20 @@ func _surface(f: HexField, x: float, z: float) -> float:
 		var d: Vector3 = (ctr + (fr.x * x + fr.z * z) / sf.grid.radius_m).normalized()
 		var g: Vector3 = sf.terrain.ground(d)
 		g += d * sf.ground_height(hex, g)
+		# [fx] The line lies on what Lumi walks on: the yard's pad, a quay, a kerb stand over the
+		# terrain, and the line drawn on the terrain was hidden under them ("Clean the glowing hex"
+		# and nothing to see at the first base: G12's frames, 9 Dec). Static things only, up to CLIMB_M.
+		if is_inside_tree() and get_world_3d() != null:
+			# from above Lumi's own feet too: the yard's pad can stand higher over the terrain than CLIMB_M
+			var lumi: Node3D = world.get("patch") as Node3D if world else null
+			var top: float = maxf(g.length() + CLIMB_M, (lumi.global_position.length() + 1.0) if lumi else 0.0)
+			var q := PhysicsRayQueryParameters3D.create(d * top, g - d * 0.05)
+			if lumi is CollisionObject3D:
+				q.exclude = [(lumi as CollisionObject3D).get_rid()]
+			q.collide_with_areas = false
+			var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(q)
+			if not hit.is_empty() and hit["collider"] is StaticBody3D:
+				g = (hit["position"] as Vector3) + d * PAD_LIFT_M  # a pad's drawn top stands over its collider
 		return (global_transform.affine_inverse() * g).y
 	var lay: CityLayout = f.layout
 	var y: float = lay.height_at(x, z) if lay else 0.0

@@ -9,6 +9,7 @@ extends RefCounted
 ##   sell   the bale picked up, carried and put on the scale
 ##   hex    a hex a few pieces short of clean: the last pieces go and the hex finishes
 ##   robot  a Scoopie working next to Lumi
+##   guide  the one guide (beam, ring, arrows) seen from 40, 18 and 6 m (add --orbit-time=T for the hour)
 ## tools/fx_sheet.py makes contact sheets of the folder. Prints [fx-burst] lines.
 
 const TAG: String = "[fx-burst]"
@@ -80,6 +81,8 @@ static func run_dev(so: SliceOrbit) -> void:
 			"sell": await _sell()
 			"hex": await _hex()
 			"robot": await _robot()
+			"guide": await _guide()
+			"hexline": await _hexline()
 	print("%s done" % TAG)
 	WalkHome.tree.quit(0)
 
@@ -118,7 +121,7 @@ static func _stand_by(h: int, back: float) -> void:
 	away = away - up * away.dot(up)
 	away = away.normalized() if away.length() > 0.05 else -SphereGrid.frame(up).z
 	WalkHome._stand(c + away * back, c)
-	WalkHome.so.cam.snap()
+	_snap()
 
 
 ## Lumi `back` m before the nearest liftable piece (of hex h, or any), facing it. False if none.
@@ -150,7 +153,7 @@ static func _scoop() -> void:
 	if _cell < 0 or not _stand_at_piece(2.2, _cell):
 		print("%s scoop: no junk near" % TAG)
 		return
-	WalkHome.so.cam.snap()
+	_snap()
 	WalkHome.p.compartment.take_all()
 	await WalkHome._frames(40)
 	WalkHome._send("scoop", true)
@@ -206,7 +209,7 @@ static func _sell() -> void:
 	var side: Vector3 = _home - goal
 	side = (side - gu * side.dot(gu)).normalized()
 	WalkHome._stand(goal + side * 7.0, goal)
-	WalkHome.so.cam.snap()
+	_snap()
 	await WalkHome._frames(20)
 	var cashed0: int = int(GameState.stats.get("cubes_cashed", 0))
 	print("%s sell: carrying %d, %.1f m to the bin, %.1f m to the scale plate (radius %.1f)" % [TAG, p.carried.size(), p.global_position.distance_to(goal), p.global_position.distance_to(pad), depot.pad_radius])
@@ -246,7 +249,7 @@ static func _hex() -> void:
 	print("%s hex %d at %.0f%%, %d pieces left" % [TAG, h, f.removed_fraction(h) * 100.0, alive.size()])
 	p.compartment.take_all()
 	_stand_at_piece(2.0, h)
-	WalkHome.so.cam.snap()
+	_snap()
 	await WalkHome._frames(30)
 	WalkHome._send("scoop", true)
 	# Piece by piece, as a player would, until the hex counts; then the frames of the finish.
@@ -286,9 +289,97 @@ static func _robot() -> void:
 	print("%s robot working=%s at %.0f m" % [TAG, str(r.working), r.global_position.distance_to(WalkHome.p.global_position)])
 	var up: Vector3 = r.global_position.normalized()
 	WalkHome._stand(r.global_position + SphereGrid.frame(up).x * 3.5, r.global_position)
-	WalkHome.so.cam.snap()
+	_snap()
 	await _grab("robot", 40)
 
+
+
+## The play camera behind Lumi, looking where he looks (the camera keeps its own heading otherwise).
+static func _snap() -> void:
+	var p: Patch = WalkHome.p
+	var cam: SphereCam = WalkHome.so.cam
+	cam.frame = SphereMath.basis_from_up_fwd(p.global_position.normalized(), p.forward())
+	cam.snap()
+
+
+## The outline of the goal's hex ("Clean the glowing hex") from 25, 12 and 5 m outside its border.
+static func _hexline() -> void:
+	await WalkHome._goto("hex")
+	var h: int = WalkHome.ob.target_hex
+	if h < 0:
+		print("%s hexline: the goal has no hex" % TAG)
+		return
+	var f: SphereField = WalkHome.so.globe.field
+	var c: Vector3 = f.hex_center(h)
+	var up: Vector3 = c.normalized()
+	var side: Vector3 = _home - c
+	side = side - up * side.dot(up)
+	side = side.normalized() if side.length() > 0.5 else SphereGrid.frame(up).x
+	for d: float in [25.0, 12.0, 5.0]:
+		WalkHome._stand(c + side * (f.hex_size * 0.6 + d), c)
+		_snap()
+		await WalkHome.tree.create_timer(3.0).timeout
+		var keep: int = _every
+		_every = 1
+		await _grab("hexline%02d" % int(d), 1)
+		var ol: ObjectiveHex = WalkHome.ob.outline
+		var mi: MeshInstance3D = ol.get("_mi")
+		var cam: Camera3D = WalkHome.tree.root.get_camera_3d()
+		var on: int = 0
+		var all: int = 0
+		var vp: Rect2 = WalkHome.tree.root.get_visible_rect()
+		if mi and mi.mesh and cam:
+			for v: Vector3 in mi.mesh.get_faces():
+				all += 1
+				var wp: Vector3 = mi.global_transform * v
+				if not cam.is_position_behind(wp) and vp.has_point(cam.unproject_position(wp)):
+					on += 1
+		print("%s hexline %d m: outline hex %d visible %s alpha %.2f, %d of %d vertices on screen, mat alpha %s tint %s, Lumi %.1f m from the hex centre" % [TAG, int(d), ol.hex, str(ol.is_visible_in_tree()), float(ol.get("_alpha")), on, all,
+			str((ol.get("_mat") as ShaderMaterial).get_shader_parameter("alpha")), str((ol.get("_mat") as ShaderMaterial).get_shader_parameter("tint")), WalkHome.p.global_position.distance_to(c)])
+		_every = keep
+	if DevHooks.has("fx-burst-xray"):  # the same view with the line drawn through everything: where is it?
+		var m: ShaderMaterial = WalkHome.ob.outline.get("_mat")
+		var sh := Shader.new()
+		sh.code = m.shader.code.replace("depth_draw_never", "depth_draw_never, depth_test_disabled")
+		m.shader = sh
+		_every = 3
+		await _grab("hexlinex", 1)
+		var lp: Patch = WalkHome.p
+		var mi2: MeshInstance3D = WalkHome.ob.outline.get("_mi")
+		var lo: float = INF
+		var hi: float = -INF
+		for v: Vector3 in mi2.mesh.get_faces():
+			var r: float = (mi2.global_transform * v).length()
+			lo = minf(lo, r)
+			hi = maxf(hi, r)
+		print("%s xray: the line's height above Lumi's origin %.2f..%.2f m" % [TAG, lo - lp.global_position.length(), hi - lp.global_position.length()])
+	print("%s hexline: hex %d at %.0f%%" % [TAG, h, f.removed_fraction(h) * 100.0])
+
+
+static func _guide() -> void:
+	var way: Variant = WalkHome.ob.waypoint_target()
+	for k: int in 40:
+		if way is Vector3:
+			break
+		await WalkHome.tree.create_timer(0.5).timeout
+		way = WalkHome.ob.waypoint_target()
+	if not (way is Vector3):
+		print("%s guide: the goal has no place to point at" % TAG)
+		return
+	var at: Vector3 = way
+	var up: Vector3 = at.normalized()
+	var side: Vector3 = _home - at
+	side = side - up * side.dot(up)
+	side = side.normalized() if side.length() > 0.5 else SphereGrid.frame(up).x
+	for d: float in [40.0, 18.0, 6.0]:
+		WalkHome._stand(at + side * d, at)
+		_snap()
+		await WalkHome.tree.create_timer(3.0).timeout  # the guide holds, then fades in
+		var keep: int = _every
+		_every = 1
+		await _grab("guide%02d" % int(d), 1)
+		_every = keep
+	print("%s guide: at %s" % [TAG, str(at)])
 
 # --- [fx] --fx-walk: the clean trail and the hex's wipe, played with real keys (headless) ----------
 ## Lumi scoops in an open junk hex: the ground map is swept where a piece was taken and not where
@@ -302,6 +393,32 @@ static func _check(ok: bool, what: String) -> void:
 	print("[fx-walk] %s: %s" % ["ok" if ok else "FAIL", what])
 	if not ok:
 		_fails += 1
+
+
+## --fx-outline-probe (headless): where the goal hex's outline is drawn against where Lumi stands.
+static func run_outline_probe(so: SliceOrbit) -> void:
+	WalkHome._bind(so)
+	await WalkHome.tree.create_timer(6.0).timeout
+	await WalkHome._wait_world()
+	WalkHome._base_state()
+	_home = WalkHome.p.global_position
+	await WalkHome._goto("hex")
+	var ob: Objectives = WalkHome.ob
+	var f: SphereField = so.globe.field
+	var h: int = ob.target_hex
+	var c: Vector3 = f.hex_center(h)
+	var up: Vector3 = c.normalized()
+	var side: Vector3 = _home - c
+	side = (side - up * side.dot(up)).normalized()
+	WalkHome._stand(c + side * (f.hex_size * 0.6 + 5.0), c)
+	await WalkHome.tree.create_timer(3.0).timeout
+	var ol: ObjectiveHex = ob.outline
+	var mi: MeshInstance3D = ol.get("_mi")
+	var ab: AABB = mi.mesh.get_aabb() if mi and mi.mesh else AABB()
+	var lumi_y: float = (ol.global_transform.affine_inverse() * WalkHome.p.global_position).y
+	print("[outline] hex %d want %d shown %d visible %s in_tree_visible %s alpha %.2f hud %s" % [h, int(ol.get("_want")), ol.hex, str(ol.visible), str(ol.is_visible_in_tree()), float(ol.get("_alpha")), str(WalkHome.w.hud.visible)])
+	print("[outline] mesh y %.2f..%.2f (its frame), Lumi's feet at y %.2f, size %s, hub hex %s, hex at home %d" % [ab.position.y, ab.end.y, lumi_y, str(ab.size), str(f.hex_hub[h]), f.hex_at(_home)])
+	WalkHome.tree.quit(0)
 
 
 static func run_walk(so: SliceOrbit) -> void:

@@ -78,3 +78,26 @@ func test_ground_shader_reads_the_trail() -> void:
 	var code: String = (load("res://planet/sphere/sphere_ground.gdshader") as Shader).code
 	for u: String in ["trail_tex", "trail_ax", "trail_az", "trail_dir", "trail_size", "reveal_cell", "reveal_from", "reveal_r"]:
 		assert_true(code.contains("uniform") and code.contains(u), "sphere_ground.gdshader has %s (art/clean_trail.gd sets it)" % u)
+
+
+func test_sweep_draws_one_strip() -> void:
+	var t := CleanTrail.new()
+	t._dir = Vector3.UP
+	t._ax = Vector3.RIGHT
+	t._az = Vector3.BACK
+	t._data.resize(CleanTrail.TEX * CleanTrail.TEX)
+	CleanTrail.live = t
+	CleanTrail.sweep(Vector3(-6.0, 300.0, 2.0), Vector3(6.0, 300.0, 2.0), 1.1)
+	assert_almost_eq(t.swept_at(Vector3(0.0, 300.0, 2.0)), 0.0, 0.01, "not yet: the strip is laid a moment behind the scoop")
+	t._clock = CleanTrail.LAG_S + 0.01
+	t._process(0.0)  # (no Lumi in a unit test: _process stops early, so the due strips are laid by hand)
+	while not t._pending.is_empty():
+		var seg: Array = t._pending.pop_front()
+		t._lay(seg[1], seg[2], seg[3])
+	for x: float in [-6.0, -3.1, 0.0, 2.7, 6.0]:
+		assert_almost_eq(t.swept_at(Vector3(x, 300.0, 2.0)), 1.0, 0.01, "swept all along the strip (x %.1f)" % x)
+		assert_gt(t.swept_at(Vector3(x, 300.0, 2.8)), 0.8, "and across its width")
+		assert_almost_eq(t.swept_at(Vector3(x, 300.0, 4.6)), 0.0, 0.01, "not beside it")
+	CleanTrail.live = null
+	CleanTrail.sweep(Vector3.UP, Vector3.UP)  # no trail in play: nothing happens
+	t.free()
