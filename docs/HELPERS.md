@@ -30,6 +30,27 @@ What that means for the work:
 - **No bugs:** a fault found in play is fixed at its cause with a check that fails before the fix. Nothing is "known flaky".
 - **Easy guidance:** at every moment a new player knows the one next thing to do and where; one card, one beam, no bursts.
 
+When two goals pull apart, the order is: no bugs a player can hit > looks and feel > guidance > anything new. When a track's list
+item would make the game look busier, louder or more generic, drop it and say why in the hand-off.
+
+## How the work is split
+- **One track = one area of files.** The track list at the end names who owns which files. Two tracks never own the same file. A
+  track is sized for one session: a first solid hand-off in 2-3 hours, at most about a day of work in total.
+- **Split by files, not by feature.** A feature that crosses areas (e.g. "regrowth is the reward": A4 owns the look, G1 the logic) is
+  cut at the seam between files; each side names what it needs from the other in its hand-off, and the main session relays it.
+- **Judging and doing are separate.** A0 (looks) and G4 (playtest) find and rank problems with evidence; the owning track fixes
+  them. A critic changes only its own files.
+- **Files nobody owns** (only the main session edits them; a track that needs a change sends one line asking for it):
+  `CLAUDE.md`, `docs/ROADMAP.md`, `docs/HELPERS.md`, `project.godot` (autoloads, input map, settings), `export_presets.cfg`,
+  `.github/**`, `tools/run_tests.sh`. Exceptions named in a track's list (e.g. G3 adds lines to `tools/check_exit.sh`) stand.
+- **Shared by everyone, merged by rule:** `locale/*.po` and `locale/greenfall.pot` (G10 owns the wording; any track that adds a
+  `tr()` string runs `python3 tools/extract_strings.py` and commits the result; on a merge keep every string from both sides, then
+  rerun it); `data/orbit_preload.json` (regenerate after the merge with `--record-preload`, never
+  hand-merge); `tools/check_exit.sh` (add your own lines at the end of your area's block, never reorder or remove others').
+- **New tests go in new files** named after your area (`tests/test_<area>_<thing>.gd`), so two tracks never edit one test file.
+- **A new track or a re-split** is the main session's call: it adds the track here (branch, base, owned files, list) before the
+  session starts. A helper that finds its list done picks the next most valuable thing inside its own files (rule 5 below).
+
 ## Words (track G10's glossary: one name per thing in everything the player reads)
 trash (never junk) · base (never station or hub) · rocket (never shuttle) · signal tower (never relay) · workbench (never bench) ·
 robot (never bot or helper, except the name Bot Bay) · map (never globe or survey) · "pick up" as the verb, "scoop" only as the
@@ -52,9 +73,32 @@ card. Code names and file names stay as they are; only player text changes.
   `--site-reach`, `--hex-audit` still passing.
 - Player text: plain words a child can read; six languages (`python3 tools/extract_strings.py`, docs/LOCALIZATION.md).
 - Commits: small, signed if git signs here, message says what and why, ending with
-  `Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>`. No model names inside files. No bulk frames in git: keep a few
+  `Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>` (or the model you are running on, if not Fable). No model names inside files. No bulk frames in git: keep a few
   before/after boards under docs/art/ or docs/qa/.
-- Sub-helpers inside your session: allowed (Fable), at most 3 at a time, each in its own worktree; your machine has 4 cores.
+- Model (owner, 8 Dec): Fable 5.2 (`claude-fable-5-2`) wherever possible; when it runs out, carry on with Opus 5.5
+  (`claude-opus-5-5`) and say so in the hand-off.
+- Sub-helpers inside your session: allowed (same model rule), at most 3 at a time, each in its own worktree; your machine has 4 cores.
+  (The owner's "go heavy" of 8 Dec lifts the older "at most 6 agents" note in CLAUDE.md for this push.)
+
+## Branches and merging
+- **The main line is `claude/kind-wright-rhxixd`** (PR #1 into `main`). GitHub's `main` is only the empty first commit; nothing
+  merges into `main` without the owner.
+- **Track branches are `art/<name>` or `game/<name>`**, cut from the base your track names. `wt/*` branches are the main session's
+  scratch lines (e.g. `wt/art-main`); read them, never push to them. Old `claude/*` and `codex/*` branches are read-only history:
+  a track that is told to review one takes what is right by cherry-pick or by hand onto its own branch.
+- **Never push a branch named `claude/...`.** `.github/workflows/build.yml` runs on every push to `claude/**` and, when it passes,
+  replaces the rolling `latest` release, which is what the owner's Mac updater installs. An unmerged branch there puts untested
+  work on the owner's machine. If your session's own rules pick a `claude/...` name, rename the branch to your track's name before
+  the first push.
+- **History only moves forward.** No force-push, no rebase of a pushed branch, no rewriting another track's commits. Bring main in
+  with `git merge`, not rebase, so the main session can see what was resolved.
+- **How the main session merges** a hand-off:
+  1. Only a branch whose hand-off reports a green full `tools/run_tests.sh` on a sha that already contains the current main line.
+  2. One track at a time, art before game when both are waiting (art changes what the game checks render).
+  3. Full `tools/run_tests.sh` (and `tools/art_guard.sh` for art) on the merged commit before the main line is pushed.
+  4. A merge that fails is not pushed: the failure (check name, log lines, sha) goes back to the track, which fixes it first.
+  5. A fault found on the main line after a push is fixed forward with a revert commit or a fix, never by rewriting the line.
+  6. After each push of the main line: tell every running track the new sha, and note the merge in `docs/ROADMAP.md`.
 
 ## Testing and hand-off
 1. While working: the GUT files and check_exit steps your change touches.
@@ -69,6 +113,44 @@ card. Code names and file names stay as they are; only player text changes.
 4. Hand off in stages: a first solid stage within about 2-3 hours, then carry on with the next items of your track on the same
    branch, merging main again before each later hand-off. If the main session reports a merge-run failure in your area, fix it first.
 5. When your list is done, look for the next most valuable thing inside your track's area and say what you chose and why.
+
+### Which checks a change needs (step 1; the full suite still runs before every hand-off)
+All headless with `-- --fresh --orbit --no-intro` unless noted; exact flags in `CLAUDE.md`.
+
+| You changed | Run while working |
+|---|---|
+| Colliders, props, buildings, junk placement, the hop | `--city-walk`, `--target-reach`, `--site-reach`, `--hex-audit --hex-audit-quit`, `--ground-probe` |
+| Lumi, robots, machines (visual) | `tools/turnaround.sh`, `tools/art_guard.sh`, a play-camera render, `--load-report`, `--hitch` |
+| Light, sky, water, regrowth look | renders at day, dusk and night, `--lake-view`, `tools/art_guard.sh`, `--load-report` |
+| Goals, story, saves, `GameState`, `SaveManager` | `--walk-goals`, `--walk-home`, `res://tools/save_roundtrip.tscn`, `tools/check_old_ledger_save.sh`, `tools/check_clock_save.sh`, `tests/test_goal_audit.gd` |
+| The opening and early game | `--walk-opening` (with and without `--no-intro`), `tools/check_intro.sh`, `--autoplay --clarity-log` |
+| Travel, bases, the rocket | `--walk-travel` (plus `--walk-travel-save` / `-resume` / `-end`), the all-bases walk (`tools/walk_bases.gd`, coming with G2), `--hex-audit-hubs` |
+| Screens, HUD, prompts, text | renders at 1280x720, 1440x900, 1920x1080 and big interface scale, `--title-walk`, `--walk-map`, `extract_strings.py`, `tests/test_l10n.gd`, `--locale=pseudo --l10n-audit` |
+| Input, controller | `--walk-jump`, `--walk-opening`, the pad walk, `--walk-map` |
+| Sound | `tools/dump_audio.tscn` + `check_audio.py`, `--sound-log` + `check_audio.py --repeat` |
+| Film | `tools/check_intro.sh`, `tools/check_rewatch.sh`, frame renders + `tools/intro_sheet.py` |
+| Load paths, streaming, meshes | `--load-report`, `--hitch`, `res://tools/rid_race_stress.tscn`, `--record-preload` if the load list changed |
+
+### Done means (all of these, or the hand-off says which is missing and why)
+- The fault or item is fixed at its cause; a bug fix comes with a check that fails on the old code and passes on the new.
+- Played with real input (a walk in `tools/`), not only unit-tested.
+- For anything on screen: rendered from the play camera, opened and looked at, compared with `docs/ART_DIRECTION.md`, and none of
+  the "made by AI" tells above in the frame. 1-3 before/after boards committed under `docs/art/` or `docs/qa/`.
+- No new error lines in the run's logs and no new GDScript warnings in your files (`tools/warnings_audit.sh`).
+- Load time and hitches no worse than before (numbers in the hand-off), old saves load, text in all six languages.
+- Main merged in and the full `tools/run_tests.sh` green on that merged sha.
+
+### Hand-off message (copy and fill; at most 20 lines)
+```
+TRACK: G3 qa   BRANCH: game/qa @ <sha> (contains main @ <sha>)
+DONE AND TESTED: <item> - <check that proves it> (full run_tests.sh green on <sha>)
+PLAYED: <walks / autoplay run>   LOOKED AT: docs/qa/<board>.png
+NUMBERS: load <before> -> <after> ms, longest frame <before> -> <after> ms
+OUTSIDE MY FILES: <path> - <one line why>
+NEEDS FROM OTHER TRACKS: <track>: <one line>
+OPEN: <item> - <what is known>
+NOT VERIFIED: real Mac GPU / High preset / sound by ear / <other>
+```
 
 ## Tracks and the files they own
 Art tracks start from branch `wt/art-main` (= main + the art overhaul branch `claude/practical-meitner-eipd0h` merged; read
