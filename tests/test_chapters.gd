@@ -199,7 +199,7 @@ func test_a_new_chapter_is_one_quiet_moment() -> void:
 	o.complete()  # base 2 done: the walk to the coast starts
 	var notes: Array = w.get("hud").get("notes")
 	assert_eq(notes.size(), 1, "one notice, no second toast")
-	assert_true(str(notes[0]).begins_with("Objective complete"))
+	# [clarity] main line: a step change itself says nothing (the card is the message); a chapter's end is the one notice
 	assert_true(str(notes[0]).ends_with(". Three robots now work on their own."), "the finished chapter's done line: %s" % notes[0])
 	assert_eq(o.chapter_label(), "Chapter 4 · The walk to the coast")
 	assert_true("coast" in (GameState.flags["chapters_seen"] as Array))
@@ -217,8 +217,7 @@ func test_a_new_chapter_is_one_quiet_moment() -> void:
 	assert_eq(wren._queue.size(), n, "the chapter line is said once")
 	# The next step stays in the same chapter: a plain notice.
 	o.complete()
-	assert_eq(notes.size(), 2)
-	assert_false(str(notes[1]).contains("."), "no done line inside a chapter: %s" % notes[1])
+	assert_eq(notes.size(), 1, "no notice inside a chapter")
 	o._hold = 0.0
 	o._narrate()
 	assert_eq(_texts(wren._queue).count("You've done all you can here for now."), 1, "still once")

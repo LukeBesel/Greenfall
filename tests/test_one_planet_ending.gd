@@ -36,6 +36,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	Homeward.hud_override = -1.0
 	DevHooks.args.erase("close-planets")
 	EventBus.toast.disconnect(_on_toast)
 	DevHooks.args.erase("open-planets")
@@ -114,6 +115,7 @@ func test_no_drive_is_sold() -> void:
 	assert_eq(Homeward.drive(), 0)
 	assert_true(Objectives.arc_price(null, "drive_tier").is_empty(), "nothing to save up for")
 	_open_planets()
+	Homeward.hud_override = 0.26  # [planets] open, the way on is 25% of Verdance clean
 	assert_eq(int(Homeward.next_drive().get("tier", 0)), 5, "the old campaign: the Mk V")
 	assert_eq(Homeward.drive_blocker(), "")
 	assert_true(Homeward.buy_drive())
@@ -153,6 +155,7 @@ func test_six_stations_call_the_cradle_and_play_no_exit_beat() -> void:
 
 func test_open_planets_keep_the_exit_beat() -> void:
 	_open_planets()
+	Homeward.hud_override = 0.26  # [planets] open, the way on is 25% of Verdance clean
 	var d: HomewardDirector = _director()
 	_six_awake()
 	d._process(HomewardDirector.CHECK_S + 0.1)
