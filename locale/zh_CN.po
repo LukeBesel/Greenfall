@@ -460,7 +460,7 @@ msgstr "每 %d 个捆包送 1 个去回收炉"
 msgid "Requires base level %d or research: %s."
 msgstr "需要基地等级 %d 或研究：%s。"
 
-#: automation/telescope.gd:112 automation/trash_bin.gd:87 robots/fabricator/bot_fabricator.gd:96 systems/camp/camp.gd:441 systems/camp/hub_builds.gd:73 systems/camp/hub_builds.gd:150 systems/camp/hub_builds.gd:160 systems/camp/hub_builds.gd:188 systems/camp/yard_builds.gd:104 ui/telescope_panel.gd:41 systems/camp/camp.gd:443 systems/camp/hub_builds.gd:149 systems/camp/hub_builds.gd:159 systems/camp/hub_builds.gd:187 systems/camp/yard_builds.gd:98 systems/camp/camp.gd:442
+#: automation/telescope.gd:112 automation/trash_bin.gd:87 robots/fabricator/bot_fabricator.gd:96 systems/camp/camp.gd:441 systems/camp/hub_builds.gd:73 systems/camp/hub_builds.gd:150 systems/camp/hub_builds.gd:160 systems/camp/hub_builds.gd:188 systems/camp/yard_builds.gd:104 ui/telescope_panel.gd:41 systems/camp/camp.gd:443 systems/camp/hub_builds.gd:149 systems/camp/hub_builds.gd:159 systems/camp/hub_builds.gd:187 systems/camp/yard_builds.gd:98 systems/camp/camp.gd:442 systems/camp/hub_builds.gd:147 systems/camp/hub_builds.gd:157 systems/camp/hub_builds.gd:185
 msgid "Not enough materials."
 msgstr "材料不足。"
 
@@ -492,7 +492,7 @@ msgstr "这里装不下了。按 [%s] 压一个捆包。"
 msgid "No Baler yet. Bring your chest to the bin."
 msgstr "还没有打包机。把胸舱带到垃圾桶去。"
 
-#: core/pace.gd:336 systems/events.gd:609 ui/goals_panel.gd:285 core/pace.gd:323 systems/events.gd:513 ui/goals_panel.gd:284 systems/events.gd:510
+#: core/pace.gd:336 systems/events.gd:609 ui/goals_panel.gd:285 core/pace.gd:323 systems/events.gd:513 ui/goals_panel.gd:284 systems/events.gd:510 systems/events.gd:501
 msgid "+%s cubes"
 msgstr "+%s 方块"
 
@@ -500,27 +500,27 @@ msgstr "+%s 方块"
 msgid "No loose trash now. Press [%s] for a bale, then put it on the scale."
 msgstr "现在不收散装垃圾了。按 [%s] 压一个垃圾块，再把它放到秤上。"
 
-#: fauna/fauna.gd:1762 fauna/fauna.gd:1741 fauna/fauna.gd:1760
+#: fauna/fauna.gd:1762 fauna/fauna.gd:1741 fauna/fauna.gd:1760 fauna/fauna.gd:1742
 msgid "E   pet %s"
 msgstr "E   摸摸%s"
 
-#: fauna/fauna.gd:1763 fauna/fauna.gd:1742 fauna/fauna.gd:1761
+#: fauna/fauna.gd:1763 fauna/fauna.gd:1742 fauna/fauna.gd:1761 fauna/fauna.gd:1743
 msgid "E   pet the cat"
 msgstr "E   摸摸猫咪"
 
-#: fauna/fauna.gd:1821 fauna/fauna.gd:1800 fauna/fauna.gd:1819
+#: fauna/fauna.gd:1821 fauna/fauna.gd:1800 fauna/fauna.gd:1819 fauna/fauna.gd:1801
 msgid "E   scatter crumbs for the birds"
 msgstr "E   给鸟儿撒面包屑"
 
-#: fauna/fauna.gd:1869 fauna/fauna.gd:1848 fauna/fauna.gd:1867
+#: fauna/fauna.gd:1869 fauna/fauna.gd:1848 fauna/fauna.gd:1867 fauna/fauna.gd:1849
 msgid "The birds have decided you're all right. Crumb Bag added to your Collection."
 msgstr "鸟儿们觉得你还不错。面包屑袋已加入你的收藏。"
 
-#: fauna/fauna.gd:1925 fauna/fauna.gd:1904 fauna/fauna.gd:1923
+#: fauna/fauna.gd:1925 fauna/fauna.gd:1904 fauna/fauna.gd:1923 fauna/fauna.gd:1905
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "这只猫认定你是她的了。来认识一下%s吧。她现在住在这个基地。"
 
-#: fauna/fauna.gd:2260 ui/subtitles.gd:581 fauna/fauna.gd:2234 ui/subtitles.gd:448 fauna/fauna.gd:2258 ui/subtitles.gd:553 ui/subtitles.gd:641
+#: fauna/fauna.gd:2260 ui/subtitles.gd:581 fauna/fauna.gd:2234 ui/subtitles.gd:448 fauna/fauna.gd:2258 ui/subtitles.gd:553 ui/subtitles.gd:641 fauna/fauna.gd:2235 ui/subtitles.gd:539
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "新发现：%s。已收入图鉴。"
 
@@ -536,7 +536,7 @@ msgstr "垃圾下面有一张刮花的CD。"
 msgid "An old CD lay under the trash."
 msgstr "垃圾下面有一张旧CD。"
 
-#: planet/cd_finds.gd:439 planet/cd_finds.gd:417
+#: planet/cd_finds.gd:439 planet/cd_finds.gd:417 planet/cd_finds.gd:433
 msgid "Your CD case is full."
 msgstr "你的CD盒满了。"
 
@@ -636,11 +636,11 @@ msgstr "一起绽放"
 msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  生命"
 
-#: planet/orbit_layers.gd:185 planet/sites/orbit_sites.gd:288 robots/sphere/command_overlay.gd:195 story/treasures.gd:216 planet/orbit_layers.gd:182 planet/sites/orbit_sites.gd:268 planet/sites/orbit_sites.gd:282
+#: planet/orbit_layers.gd:185 planet/sites/orbit_sites.gd:288 robots/sphere/command_overlay.gd:195 story/treasures.gd:216 planet/orbit_layers.gd:182 planet/sites/orbit_sites.gd:268 planet/sites/orbit_sites.gd:282 planet/sites/orbit_sites.gd:274
 msgid "Base %d"
 msgstr "基地 %d"
 
-#: planet/orbit_layers.gd:204 planet/orbit_layers.gd:191
+#: planet/orbit_layers.gd:204 planet/orbit_layers.gd:191 planet/orbit_layers.gd:201
 msgid "Press  {open_globe}  to see how much of the planet is clean"
 msgstr "按  {open_globe}  看看星球有多少已经干净"
 
@@ -648,27 +648,27 @@ msgstr "按  {open_globe}  看看星球有多少已经干净"
 msgid "Your robot cleaned a hex: %d / %d"
 msgstr "你的机器人清理了一个六角格：%d / %d"
 
-#: planet/sites/far_yard.gd:99 data/workbench.json:tiers[0].name planet/sites/far_yard.gd:100 planet/sites/far_yard.gd:98
+#: planet/sites/far_yard.gd:99 data/workbench.json:tiers[0].name planet/sites/far_yard.gd:100 planet/sites/far_yard.gd:98 planet/sites/far_yard.gd:94
 msgid "Workbench"
 msgstr "工作台"
 
-#: planet/sites/far_yard.gd:101 data/camp.json:builds.locker.name planet/sites/far_yard.gd:102 planet/sites/far_yard.gd:100
+#: planet/sites/far_yard.gd:101 data/camp.json:builds.locker.name planet/sites/far_yard.gd:102 planet/sites/far_yard.gd:100 planet/sites/far_yard.gd:96
 msgid "Locker"
 msgstr "储物柜"
 
-#: planet/sites/far_yard.gd:103 data/camp.json:builds.bot_bay.name data/workbench.json:tiers[1].name planet/sites/far_yard.gd:104 planet/sites/far_yard.gd:102
+#: planet/sites/far_yard.gd:103 data/camp.json:builds.bot_bay.name data/workbench.json:tiers[1].name planet/sites/far_yard.gd:104 planet/sites/far_yard.gd:102 planet/sites/far_yard.gd:98
 msgid "Bot Bay"
 msgstr "机器人舱"
 
-#: planet/sites/far_yard.gd:302 systems/camp/locker_cabinet.gd:45 tools/ui_audit_run.gd:239 planet/sites/far_yard.gd:340 tools/ui_audit_run.gd:223 planet/sites/far_yard.gd:298
+#: planet/sites/far_yard.gd:302 systems/camp/locker_cabinet.gd:45 tools/ui_audit_run.gd:239 planet/sites/far_yard.gd:340 tools/ui_audit_run.gd:223 planet/sites/far_yard.gd:298 planet/sites/far_yard.gd:291
 msgid "E   open locker"
 msgstr "E   打开储物柜"
 
-#: planet/sites/far_yard.gd:304 planet/sites/far_yard.gd:342 planet/sites/far_yard.gd:300
+#: planet/sites/far_yard.gd:304 planet/sites/far_yard.gd:342 planet/sites/far_yard.gd:300 planet/sites/far_yard.gd:293
 msgid "E   Build here: %s  (%s)"
 msgstr "E   在这里建造：%s  (%s)"
 
-#: planet/sites/far_yard.gd:325 planet/sites/far_yard.gd:363 planet/sites/far_yard.gd:321
+#: planet/sites/far_yard.gd:325 planet/sites/far_yard.gd:363 planet/sites/far_yard.gd:321 planet/sites/far_yard.gd:314
 msgid "Building it needs %s."
 msgstr "建造它需要 %s。"
 
@@ -676,7 +676,7 @@ msgstr "建造它需要 %s。"
 msgid "Built: %s. It belongs to this base."
 msgstr "建好了：%s。它属于这座基地。"
 
-#: planet/sites/hub_hop.gd:93 planet/sites/hub_hop.gd:60
+#: planet/sites/hub_hop.gd:93 planet/sites/hub_hop.gd:60 planet/sites/hub_hop.gd:66
 msgid "{interact}  skip"
 msgstr "{interact}  跳过"
 
@@ -704,7 +704,7 @@ msgstr "港口镇"
 msgid "landmark"
 msgstr "地标"
 
-#: planet/sites/hub_plan.gd:310 planet/sites/hub_plan.gd:298
+#: planet/sites/hub_plan.gd:310 planet/sites/hub_plan.gd:298 planet/sites/hub_plan.gd:313
 msgid "Everything sells for x%s now."
 msgstr "现在所有东西的售价 x%s。"
 
@@ -712,23 +712,23 @@ msgstr "现在所有东西的售价 x%s。"
 msgid "Signal: %d of %d bases"
 msgstr "信号：%d / %d 座基地"
 
-#: planet/sites/hub_plan.gd:364 planet/sites/hub_plan.gd:339
+#: planet/sites/hub_plan.gd:364 planet/sites/hub_plan.gd:339 planet/sites/hub_plan.gd:354
 msgid "+%s Cubes"
 msgstr "+%s 方块"
 
-#: planet/sites/hub_plan.gd:366 planet/sites/hub_plan.gd:341
+#: planet/sites/hub_plan.gd:366 planet/sites/hub_plan.gd:341 planet/sites/hub_plan.gd:356
 msgid "+%d Parts"
 msgstr "+%d 零件"
 
-#: planet/sites/hub_plan.gd:368 planet/sites/hub_plan.gd:343
+#: planet/sites/hub_plan.gd:368 planet/sites/hub_plan.gd:343 planet/sites/hub_plan.gd:358
 msgid "+%d Seeds"
 msgstr "+%d 种子"
 
-#: planet/sites/hub_plan.gd:372 planet/sites/hub_plan.gd:347
+#: planet/sites/hub_plan.gd:372 planet/sites/hub_plan.gd:347 planet/sites/hub_plan.gd:362
 msgid "New: %s"
 msgstr "新获得：%s"
 
-#: planet/sites/hub_plan.gd:376 planet/sites/hub_plan.gd:351
+#: planet/sites/hub_plan.gd:376 planet/sites/hub_plan.gd:351 planet/sites/hub_plan.gd:366
 msgid "New Lumi design: %s"
 msgstr "新的 Lumi 外观：%s"
 
@@ -736,60 +736,60 @@ msgstr "新的 Lumi 外观：%s"
 msgid "%s: %d%% clean, up %d%% since your last visit."
 msgstr "%s：已清理 %d%%，自你上次来后增加了 %d%%。"
 
-#: planet/sites/hub_purpose.gd:270 planet/sites/hub_purpose.gd:266
+#: planet/sites/hub_purpose.gd:270 planet/sites/hub_purpose.gd:266 planet/sites/hub_purpose.gd:269
 msgid "Clean hexes here to wake the %s: %d / %d"
 msgstr "清理这里的格子来唤醒：%s  %d / %d"
 
-#: planet/sites/hub_purpose.gd:272 planet/sites/hub_purpose.gd:268
+#: planet/sites/hub_purpose.gd:272 planet/sites/hub_purpose.gd:268 planet/sites/hub_purpose.gd:271
 msgid "Repair an outpost here: %d / %d"
 msgstr "修好这里的前哨站：%d / %d"
 
-#: planet/sites/hub_purpose.gd:274 planet/sites/hub_purpose.gd:270
+#: planet/sites/hub_purpose.gd:274 planet/sites/hub_purpose.gd:270 planet/sites/hub_purpose.gd:273
 msgid "Build on the marked spot: %s (%s)"
 msgstr "在标记的位置建造：%s (%s)"
 
-#: planet/sites/hub_purpose.gd:277 planet/sites/hub_purpose.gd:273
+#: planet/sites/hub_purpose.gd:277 planet/sites/hub_purpose.gd:273 planet/sites/hub_purpose.gd:280
 msgid "Upgrade the rocket, then wake the %s"
 msgstr "先升级火箭，再唤醒：%s"
 
-#: planet/sites/hub_purpose.gd:278 planet/sites/hub_purpose.gd:274
+#: planet/sites/hub_purpose.gd:278 planet/sites/hub_purpose.gd:274 planet/sites/hub_purpose.gd:281
 msgid "Wake the %s (%s)"
 msgstr "唤醒：%s（%s）"
 
-#: planet/sites/hub_purpose.gd:312 tools/ui_audit_run.gd:642 planet/sites/hub_purpose.gd:308 tools/ui_audit_run.gd:626
+#: planet/sites/hub_purpose.gd:312 tools/ui_audit_run.gd:642 planet/sites/hub_purpose.gd:308 tools/ui_audit_run.gd:626 planet/sites/hub_purpose.gd:315
 msgid "E   Wake the %s  (%s)"
 msgstr "E   唤醒：%s  （%s）"
 
-#: planet/sites/hub_purpose.gd:313 planet/sites/hub_purpose.gd:309
+#: planet/sites/hub_purpose.gd:313 planet/sites/hub_purpose.gd:309 planet/sites/hub_purpose.gd:316
 msgid "%s: asleep. %s"
 msgstr "%s：沉睡中。%s"
 
-#: planet/sites/hub_purpose.gd:318 planet/sites/hub_purpose.gd:314
+#: planet/sites/hub_purpose.gd:318 planet/sites/hub_purpose.gd:314 planet/sites/hub_purpose.gd:321
 msgid "The rocket can carry supplies to %d bases. Upgrade it at the workbench."
 msgstr "火箭最多能给 %d 个基地运送补给。去工作台升级火箭。"
 
-#: planet/sites/hub_purpose.gd:334 planet/sites/hub_purpose.gd:330
+#: planet/sites/hub_purpose.gd:334 planet/sites/hub_purpose.gd:330 planet/sites/hub_purpose.gd:337
 msgid "Waking the %s needs %s."
 msgstr "唤醒（%s）需要 %s。"
 
-#: planet/sites/hub_purpose.gd:360 planet/sites/hub_purpose.gd:355
+#: planet/sites/hub_purpose.gd:360 planet/sites/hub_purpose.gd:355 planet/sites/hub_purpose.gd:362
 msgid "%s is awake. %s keeps cleaning when you fly on."
 msgstr "%s 醒来了。你飞走以后，%s 会继续清理。"
 
-#: planet/sites/hub_purpose.gd:394 planet/sites/hub_purpose.gd:382
+#: planet/sites/hub_purpose.gd:394 planet/sites/hub_purpose.gd:382 planet/sites/hub_purpose.gd:389
 msgid "%s grows: level %d."
 msgstr "%s 成长了：等级 %d。"
 
-#: planet/sites/hub_purpose.gd:425 planet/sites/hub_purpose.gd:413
+#: planet/sites/hub_purpose.gd:425 planet/sites/hub_purpose.gd:413 planet/sites/hub_purpose.gd:420
 msgid "Cleans by itself: %d hexes a minute"
 msgstr "自动清理：每分钟 %d 格"
 
-#: planet/sites/hub_purpose.gd:429 planet/sites/hub_purpose.gd:417
+#: planet/sites/hub_purpose.gd:429 planet/sites/hub_purpose.gd:417 planet/sites/hub_purpose.gd:424
 msgid "%d robot working"
 msgid_plural "%d robots working"
 msgstr[0] "%d 台机器人在工作"
 
-#: planet/sites/hub_purpose.gd:451 planet/sites/hub_purpose.gd:439
+#: planet/sites/hub_purpose.gd:451 planet/sites/hub_purpose.gd:439 planet/sites/hub_purpose.gd:446
 msgid "Home: %d%% clean"
 msgstr "家：已清理 %d%%"
 
@@ -797,23 +797,23 @@ msgstr "家：已清理 %d%%"
 msgid "Awake: %d%% clean"
 msgstr "已醒来：已清理 %d%%"
 
-#: planet/sites/hub_purpose.gd:455 planet/sites/hub_purpose.gd:443
+#: planet/sites/hub_purpose.gd:455 planet/sites/hub_purpose.gd:443 planet/sites/hub_purpose.gd:450
 msgid "New"
 msgstr "新建"
 
-#: planet/sites/hub_purpose.gd:458 planet/sites/hub_purpose.gd:446
+#: planet/sites/hub_purpose.gd:458 planet/sites/hub_purpose.gd:446 planet/sites/hub_purpose.gd:453
 msgid "Ready to wake"
 msgstr "可以唤醒"
 
-#: planet/sites/hub_purpose.gd:459 planet/sites/hub_purpose.gd:447 planet/sites/hub_purpose.gd:461
+#: planet/sites/hub_purpose.gd:459 planet/sites/hub_purpose.gd:447 planet/sites/hub_purpose.gd:461 planet/sites/hub_purpose.gd:454
 msgid "Asleep: %d / %d"
 msgstr "沉睡中：%d / %d"
 
-#: planet/sites/hub_purpose.gd:470 ui/globe_view.gd:704 planet/sites/hub_purpose.gd:458 ui/globe_view.gd:667 ui/globe_view.gd:669 planet/sites/hub_purpose.gd:472 ui/globe_view.gd:666
+#: planet/sites/hub_purpose.gd:470 ui/globe_view.gd:704 planet/sites/hub_purpose.gd:458 ui/globe_view.gd:667 ui/globe_view.gd:669 planet/sites/hub_purpose.gd:472 ui/globe_view.gd:666 planet/sites/hub_purpose.gd:465
 msgid "%s   %d%% CLEAN"
 msgstr "%s   已清理 %d%%"
 
-#: planet/sites/hub_purpose.gd:472 planet/sites/hub_purpose.gd:460 planet/sites/hub_purpose.gd:474
+#: planet/sites/hub_purpose.gd:472 planet/sites/hub_purpose.gd:460 planet/sites/hub_purpose.gd:474 planet/sites/hub_purpose.gd:467
 msgid "%s   BASES %d/%d"
 msgstr "%s   基地 %d/%d"
 
@@ -821,15 +821,15 @@ msgstr "%s   基地 %d/%d"
 msgid "This base is awake. Next: fly to %s."
 msgstr "这座基地醒来了。下一步：飞往 %s。"
 
-#: planet/sites/hub_purpose.gd:566 planet/sites/hub_purpose.gd:541 planet/sites/hub_purpose.gd:568
+#: planet/sites/hub_purpose.gd:566 planet/sites/hub_purpose.gd:541 planet/sites/hub_purpose.gd:568 planet/sites/hub_purpose.gd:552
 msgid "All %d bases stand. Build the drive at the rocket."
 msgstr "%d 个基地都立起来了。到火箭那里造推进器吧。"
 
-#: planet/sites/hub_purpose.gd:824 planet/sites/hub_purpose.gd:774 planet/sites/hub_purpose.gd:826
+#: planet/sites/hub_purpose.gd:824 planet/sites/hub_purpose.gd:774 planet/sites/hub_purpose.gd:826 planet/sites/hub_purpose.gd:785
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
-#: planet/sites/orbit_sites.gd:164 planet/sites/orbit_sites.gd:144 planet/sites/orbit_sites.gd:158
+#: planet/sites/orbit_sites.gd:164 planet/sites/orbit_sites.gd:144 planet/sites/orbit_sites.gd:158 planet/sites/orbit_sites.gd:150
 msgid "The rocket is in flight."
 msgstr "火箭正在飞行。"
 
@@ -841,19 +841,19 @@ msgstr "已醒来的基地：%d / %d"
 msgid "E   Rocket: choose where to fly"
 msgstr "E   火箭：选择飞往哪里"
 
-#: planet/sites/orbit_sites.gd:267 planet/sites/orbit_sites.gd:247 planet/sites/orbit_sites.gd:261
+#: planet/sites/orbit_sites.gd:267 planet/sites/orbit_sites.gd:247 planet/sites/orbit_sites.gd:261 planet/sites/orbit_sites.gd:253
 msgid "HOME"
 msgstr "家"
 
-#: planet/sites/orbit_sites.gd:267 planet/sites/orbit_sites.gd:247 planet/sites/orbit_sites.gd:261
+#: planet/sites/orbit_sites.gd:267 planet/sites/orbit_sites.gd:247 planet/sites/orbit_sites.gd:261 planet/sites/orbit_sites.gd:253
 msgid "NEXT STOP"
 msgstr "下一站"
 
-#: planet/sites/orbit_sites.gd:269 planet/sites/orbit_sites.gd:249 planet/sites/orbit_sites.gd:263
+#: planet/sites/orbit_sites.gd:269 planet/sites/orbit_sites.gd:249 planet/sites/orbit_sites.gd:263 planet/sites/orbit_sites.gd:255
 msgid "Upgrade the rocket first"
 msgstr "先升级火箭"
 
-#: planet/sites/orbit_sites.gd:287 planet/sites/orbit_sites.gd:267 planet/sites/orbit_sites.gd:281
+#: planet/sites/orbit_sites.gd:287 planet/sites/orbit_sites.gd:267 planet/sites/orbit_sites.gd:281 planet/sites/orbit_sites.gd:273
 msgid "%s site"
 msgstr "%s地点"
 
@@ -953,39 +953,39 @@ msgstr "Lumi 回到了院子里。"
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumi 不会游泳。在工作台装上悬浮喷口，他就能飘过湖面。"
 
-#: player/patch.gd:563 player/patch.gd:531
+#: player/patch.gd:563 player/patch.gd:531 player/patch.gd:561
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "先去拿种子罐：跟着光束走到温室。"
 
-#: player/patch.gd:564 player/patch.gd:532
+#: player/patch.gd:564 player/patch.gd:532 player/patch.gd:562
 msgid "No seeds yet. Keep cleaning."
 msgstr "还没有种子。继续清理吧。"
 
-#: player/patch.gd:607 player/patch.gd:635 player/patch.gd:575 player/patch.gd:603
+#: player/patch.gd:607 player/patch.gd:635 player/patch.gd:575 player/patch.gd:603 player/patch.gd:605 player/patch.gd:633
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "种子用完了。开花的植物会掉落更多。"
 
-#: player/patch.gd:614 player/patch.gd:582
+#: player/patch.gd:614 player/patch.gd:582 player/patch.gd:612
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "先种下：按  {tool_plant}  拿出种子"
 
-#: player/patch.gd:618 player/patch.gd:586
+#: player/patch.gd:618 player/patch.gd:586 player/patch.gd:616
 msgid "Watering can is empty. Refill at the base."
 msgstr "水壶空了。回基地补水。"
 
-#: player/patch.gd:637 player/patch.gd:605
+#: player/patch.gd:637 player/patch.gd:605 player/patch.gd:635
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "先把这个六边形清理干净。种子需要干净的土地。"
 
-#: player/patch.gd:639 player/patch.gd:607
+#: player/patch.gd:639 player/patch.gd:607 player/patch.gd:637
 msgid "Something is growing here already. Try a free spot."
 msgstr "这里已经长着东西了。换个空位试试。"
 
-#: player/patch.gd:640 player/patch.gd:608
+#: player/patch.gd:640 player/patch.gd:608 player/patch.gd:638
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "种子要种在泥土里，不能种在路上或平台上。试试温室的苗床。"
 
-#: player/patch.gd:641 player/patch.gd:609
+#: player/patch.gd:641 player/patch.gd:609 player/patch.gd:639
 msgid "Seeds need soil, not road or the pad."
 msgstr "种子要种在泥土里，不能种在路上或平台上。"
 
@@ -993,19 +993,19 @@ msgstr "种子要种在泥土里，不能种在路上或平台上。"
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "你的胸舱是空的。先去捡些垃圾。"
 
-#: player/patch.gd:848 player/patch.gd:814
+#: player/patch.gd:848 player/patch.gd:814 player/patch.gd:847
 msgid "PERFECT BALE  %s"
 msgstr "完美捆包  %s"
 
-#: player/patch.gd:854 player/patch.gd:820
+#: player/patch.gd:854 player/patch.gd:820 player/patch.gd:853
 msgid "OVERSTUFFED  %s"
 msgstr "塞爆了  %s"
 
-#: player/patch.gd:858 player/patch.gd:824
+#: player/patch.gd:858 player/patch.gd:824 player/patch.gd:857
 msgid "PURE  %s"
 msgstr "纯净  %s"
 
-#: player/patch.gd:860 player/patch.gd:829
+#: player/patch.gd:860 player/patch.gd:829 player/patch.gd:859
 msgid "  (streak +%d%%)"
 msgstr "  （连击 +%d%%）"
 
@@ -1129,23 +1129,23 @@ msgstr "看上面"
 msgid "Ride the hover-sled"
 msgstr "乘上悬浮雪橇"
 
-#: robots/fleet.gd:147
+#: robots/fleet.gd:147 robots/fleet.gd:145
 msgid "Built on %s"
 msgstr "在%s建造"
 
-#: robots/fleet.gd:151 robots/fleet.gd:147
+#: robots/fleet.gd:151 robots/fleet.gd:147 robots/fleet.gd:149
 msgid "Locked · research %s"
 msgstr "未解锁 · 研究 %s"
 
-#: robots/fleet.gd:153 robots/fleet.gd:149
+#: robots/fleet.gd:153 robots/fleet.gd:149 robots/fleet.gd:151
 msgid "Crew full (%d/%d): upgrade the base"
 msgstr "队伍已满（%d/%d）：请升级基地"
 
-#: robots/fleet.gd:155 robots/fleet.gd:231 ui/bench_bots.gd:55 robots/fleet.gd:151 robots/fleet.gd:227
+#: robots/fleet.gd:155 robots/fleet.gd:231 ui/bench_bots.gd:55 robots/fleet.gd:151 robots/fleet.gd:227 robots/fleet.gd:153 robots/fleet.gd:229
 msgid "Not enough parts"
 msgstr "零件不足"
 
-#: robots/fleet.gd:157 robots/fleet.gd:233 robots/water_net.gd:149 systems/research.gd:252 systems/robot_builder.gd:350 systems/robot_builder.gd:402 ui/bench_bots.gd:55 ui/globe_view.gd:625 robots/fleet.gd:153 robots/fleet.gd:229 systems/research.gd:213 ui/globe_view.gd:604 ui/globe_view.gd:606 ui/globe_view.gd:603
+#: robots/fleet.gd:157 robots/fleet.gd:233 robots/water_net.gd:149 systems/research.gd:252 systems/robot_builder.gd:350 systems/robot_builder.gd:402 ui/bench_bots.gd:55 ui/globe_view.gd:625 robots/fleet.gd:153 robots/fleet.gd:229 systems/research.gd:213 ui/globe_view.gd:604 ui/globe_view.gd:606 ui/globe_view.gd:603 robots/fleet.gd:155 robots/fleet.gd:231
 msgid "Not enough cubes"
 msgstr "方块不足"
 
@@ -1153,7 +1153,7 @@ msgstr "方块不足"
 msgid "%s %s is built. It starts cleaning.%s"
 msgstr "%s %s 造好了。它开始清理。%s"
 
-#: robots/fleet.gd:195 robots/fleet.gd:191
+#: robots/fleet.gd:195 robots/fleet.gd:191 robots/fleet.gd:193
 msgid " Seems %s."
 msgstr " 看起来%s。"
 
@@ -1591,23 +1591,23 @@ msgstr "走到发射台上的火箭旁，按 [%s] 选择要飞去的地方。"
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "能量电池充能中：%s。火箭升级能让它们充得更快。"
 
-#: scenes/slice_orbit.gd:444 scenes/slice_orbit.gd:441
+#: scenes/slice_orbit.gd:444 scenes/slice_orbit.gd:441 scenes/slice_orbit.gd:446
 msgid "Milestone: %d hexes clean!"
 msgstr "里程碑：%d 个六角格已清理！"
 
-#: scenes/slice_orbit.gd:522 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:569 scenes/slice_orbit.gd:519 tools/orbit_roundtrip.gd:565
+#: scenes/slice_orbit.gd:522 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:569 scenes/slice_orbit.gd:519 tools/orbit_roundtrip.gd:565 scenes/slice_orbit.gd:524
 msgid "E   Fix the workbench"
 msgstr "E   修理工作台"
 
-#: scenes/slice_orbit.gd:522 systems/camp/camp.gd:205 scenes/slice_orbit.gd:519
+#: scenes/slice_orbit.gd:522 systems/camp/camp.gd:205 scenes/slice_orbit.gd:519 scenes/slice_orbit.gd:524
 msgid "E   Open the workbench"
 msgstr "E   打开工作台"
 
-#: scenes/slice_orbit.gd:1090 scenes/slice_orbit.gd:1058
+#: scenes/slice_orbit.gd:1090 scenes/slice_orbit.gd:1058 scenes/slice_orbit.gd:1086
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "升级需要工作台。回基地去吧。"
 
-#: scenes/slice_orbit.gd:1190 systems/camp/camp.gd:250 scenes/slice_orbit.gd:1158 systems/camp/camp.gd:252 systems/camp/camp.gd:251
+#: scenes/slice_orbit.gd:1190 systems/camp/camp.gd:250 scenes/slice_orbit.gd:1158 systems/camp/camp.gd:252 systems/camp/camp.gd:251 scenes/slice_orbit.gd:1186
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "工作台修好了！在它旁边按 %s 购买升级。"
 
@@ -1703,11 +1703,11 @@ msgstr "谢谢你，{name}。我们到家了。"
 msgid "The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the hologram ({open_globe})."
 msgstr "Cradle号到家了。种子方舟已开启：Verdance 上的每一朵花都计入下一波。进度显示在全息图上（{open_globe}）。"
 
-#: story/core_charge.gd:253 story/core_charge.gd:215
+#: story/core_charge.gd:253 story/core_charge.gd:215 story/core_charge.gd:242
 msgid "Bloom Core 100%. Lumi's core is full of green light."
 msgstr "绽放核心 100%。Lumi 的核心充满了绿光。"
 
-#: story/core_charge.gd:280 story/core_charge.gd:241
+#: story/core_charge.gd:280 story/core_charge.gd:241 story/core_charge.gd:269
 msgid "Bloom Core  25%"
 msgstr "绽放核心  25%"
 
@@ -1715,11 +1715,11 @@ msgstr "绽放核心  25%"
 msgid "There. The signal holds now. I can hear you clearly, Lumi."
 msgstr "好了。信号稳住了。Lumi，我能清楚地听见你了。"
 
-#: story/core_charge.gd:301 story/core_charge.gd:262
+#: story/core_charge.gd:301 story/core_charge.gd:262 story/core_charge.gd:290
 msgid "A memory  ·  the garden deck of the Cradle"
 msgstr "一段回忆  ·  Cradle号的花园甲板"
 
-#: story/core_charge.gd:312 story/core_charge.gd:273
+#: story/core_charge.gd:312 story/core_charge.gd:273 story/core_charge.gd:301
 msgid "Remember the garden deck? You watered every bed twice, just to be sure."
 msgstr "还记得花园甲板吗？你每块苗床都浇两遍，就为了保险。"
 
@@ -1727,31 +1727,31 @@ msgstr "还记得花园甲板吗？你每块苗床都浇两遍，就为了保险
 msgid "Every patch you clean down there turns into a bed like these. You're not lost, Lumi. You're bringing it back."
 msgstr "你在下面清理的每一块地，都会变成这样的花床。你没有迷路，Lumi。你在让它重新活过来。"
 
-#: story/core_charge.gd:319 story/core_charge.gd:280
+#: story/core_charge.gd:319 story/core_charge.gd:280 story/core_charge.gd:308
 msgid "Bloom Core 25%: WREN's signal is clear now."
 msgstr "绽放核心 25%：WREN 的信号清晰了。"
 
-#: story/core_charge.gd:337 story/core_charge.gd:298
+#: story/core_charge.gd:337 story/core_charge.gd:298 story/core_charge.gd:326
 msgid "Bloom Core 50%: Lumi's glow is back, brighter than it has been in years."
 msgstr "绽放核心 50%：Lumi 的光芒回来了，比这些年来都要亮。"
 
-#: story/core_charge.gd:339 story/core_charge.gd:300
+#: story/core_charge.gd:339 story/core_charge.gd:300 story/core_charge.gd:328
 msgid "Half charged. You're glowing, Lumi. Properly glowing. I'd forgotten you could be this bright."
 msgstr "充了一半。你在发光，Lumi。是真正地发光。我都忘了你能这么亮。"
 
-#: story/core_charge.gd:373 story/core_charge.gd:334
+#: story/core_charge.gd:373 story/core_charge.gd:334 story/core_charge.gd:362
 msgid "That night..."
 msgstr "那天夜里……"
 
-#: story/core_charge.gd:397 story/core_charge.gd:358
+#: story/core_charge.gd:397 story/core_charge.gd:358 story/core_charge.gd:386
 msgid "Lumi, look up. That light. West to east, steady, not twinkling."
 msgstr "Lumi，抬头看。那道光。从西到东，平稳，不闪烁。"
 
-#: story/core_charge.gd:402 story/core_charge.gd:363
+#: story/core_charge.gd:402 story/core_charge.gd:363 story/core_charge.gd:391
 msgid "That's the Cradle. When your core lit up, the ark heard it. She turned around. We're coming back for you."
 msgstr "那是 Cradle号。你的核心亮起时，方舟听见了。它调头了。我们回来接你了。"
 
-#: story/core_charge.gd:412 story/core_charge.gd:373
+#: story/core_charge.gd:412 story/core_charge.gd:373 story/core_charge.gd:401
 msgid "Bloom Core 75%: the Cradle is on its way home. Look for it crossing the night sky."
 msgstr "绽放核心 75%：Cradle号正在回家的路上。夜里留意它划过天空。"
 
@@ -2081,7 +2081,7 @@ msgstr "我的引擎坏了。我没法去追你。"
 msgid "Lumi— I will find you— I will find—"
 msgstr "Lumi—我会找到你—我会找—"
 
-#: story/objectives.gd:338 story/objectives.gd:305
+#: story/objectives.gd:338 story/objectives.gd:305 story/objectives.gd:282
 msgid "Reward: %s"
 msgstr "奖励：%s"
 
@@ -2089,7 +2089,7 @@ msgstr "奖励：%s"
 msgid "Clean the hexes round this base."
 msgstr "清理这个基地周围的六角格。"
 
-#: story/objectives.gd:663 story/objectives.gd:578
+#: story/objectives.gd:663 story/objectives.gd:578 story/objectives.gd:554
 msgid "Goal complete  ·  %s"
 msgstr "目标完成  ·  %s"
 
@@ -2097,7 +2097,7 @@ msgstr "目标完成  ·  %s"
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "打包机装好了。装满胸舱，然后按 [%s] 压一个捆包。"
 
-#: story/objectives.gd:1431 story/objectives.gd:1708 tools/walk_opening.gd:1052 story/objectives.gd:1105 story/objectives.gd:1343 tools/walk_opening.gd:1040 tools/walk_opening.gd:1031 tools/walk_opening.gd:1032
+#: story/objectives.gd:1431 story/objectives.gd:1708 tools/walk_opening.gd:1052 story/objectives.gd:1105 story/objectives.gd:1343 tools/walk_opening.gd:1040 tools/walk_opening.gd:1031 tools/walk_opening.gd:1032 story/objectives.gd:1079 story/objectives.gd:1320
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "你的胸舱满了。按 [%s] 压一个捆包。"
 
@@ -2109,7 +2109,7 @@ msgstr "附近埋着一个机器人零件。跟着“埋藏零件”的读数走
 msgid "A robot part is buried nearby. Walk toward it. When it beeps, dig."
 msgstr "附近埋着一个机器人零件。朝它走。响了就挖。"
 
-#: story/objectives.gd:1709 story/objectives.gd:1344
+#: story/objectives.gd:1709 story/objectives.gd:1344 story/objectives.gd:1321
 msgid "Your chest is full. Bring it to the bin."
 msgstr "你的胸舱满了。带到垃圾桶去。"
 
@@ -2117,23 +2117,23 @@ msgstr "你的胸舱满了。带到垃圾桶去。"
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr "太重了。去工作台购买举升力。"
 
-#: story/objectives.gd:1738 story/objectives.gd:1380
+#: story/objectives.gd:1738 story/objectives.gd:1380 story/objectives.gd:1349
 msgid "Your chest is full. Follow the beam to this base's bin."
 msgstr "你的储物舱满了。跟着光束去这个基地的垃圾桶。"
 
-#: story/objectives.gd:1738 story/objectives.gd:1380
+#: story/objectives.gd:1738 story/objectives.gd:1380 story/objectives.gd:1349
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "你的胸舱满了。回家吧：垃圾桶就在高高的烟柱下面。"
 
-#: story/objectives.gd:1744 tools/walk_travel.gd:404 story/objectives.gd:1386 tools/walk_travel.gd:360
+#: story/objectives.gd:1744 tools/walk_travel.gd:404 story/objectives.gd:1386 tools/walk_travel.gd:360 story/objectives.gd:1355 tools/walk_travel.gd:371
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "把垃圾块搬到这个基地垃圾桶旁的秤上。"
 
-#: story/objectives.gd:1747 story/objectives.gd:1387
+#: story/objectives.gd:1747 story/objectives.gd:1387 story/objectives.gd:1356
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "把捆包搬回家：秤就在高高的烟柱下面。"
 
-#: story/objectives.gd:1753 ui/settings_panel.gd:873 story/objectives.gd:1387 ui/settings_panel.gd:854
+#: story/objectives.gd:1753 ui/settings_panel.gd:873 story/objectives.gd:1387 ui/settings_panel.gd:854 story/objectives.gd:1356
 msgid "Carry your bale to the scale by the bin."
 msgstr "把捆包搬到垃圾桶旁边的秤上。"
 
@@ -2141,15 +2141,15 @@ msgstr "把捆包搬到垃圾桶旁边的秤上。"
 msgid "Dig up parts, or find them in trash."
 msgstr "挖出零件，或者在垃圾里找。"
 
-#: story/objectives.gd:1775 story/objectives.gd:1403
+#: story/objectives.gd:1775 story/objectives.gd:1403 story/objectives.gd:1372
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "火箭停在发射台上。目的地列表的第一项就是家。"
 
-#: story/objectives.gd:1776 story/objectives.gd:1404
+#: story/objectives.gd:1776 story/objectives.gd:1404 story/objectives.gd:1373
 msgid "Head home: follow the beam to the tall smoke."
 msgstr "回家吧：跟着光柱走到高高的烟柱那里。"
 
-#: story/objectives.gd:1787 story/objectives.gd:1415
+#: story/objectives.gd:1787 story/objectives.gd:1415 story/objectives.gd:1384
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "这里没有东西可捡。走到垃圾更多的地方去。"
 
@@ -2321,7 +2321,7 @@ msgstr "Cradle号到家了。你可以继续清理 Verdance，想清理多久都
 msgid "%d achievements unlocked. See them in the Codex ({open_codex})."
 msgstr "已解锁 %d 个成就。在图鉴（{open_codex}）里查看。"
 
-#: systems/achievements.gd:178 ui/notify_stack.gd:40 ui/subtitles.gd:579 ui/notify_stack.gd:38 ui/subtitles.gd:446 ui/subtitles.gd:551 ui/subtitles.gd:639
+#: systems/achievements.gd:178 ui/notify_stack.gd:40 ui/subtitles.gd:579 ui/notify_stack.gd:38 ui/subtitles.gd:446 ui/subtitles.gd:551 ui/subtitles.gd:639 ui/subtitles.gd:537
 msgid "Achievement: %s. %s"
 msgstr "成就：%s。%s"
 
@@ -2333,11 +2333,11 @@ msgstr "图鉴：%d 条新条目。"
 msgid "Codex entry: %s"
 msgstr "图鉴条目：%s"
 
-#: systems/bloom.gd:191 systems/bloom.gd:169
+#: systems/bloom.gd:191 systems/bloom.gd:169 systems/bloom.gd:171
 msgid "Verdance Bloom %d / %d  ·  next: %s"
 msgstr "Verdance 绽放 %d / %d  ·  下一个：%s"
 
-#: systems/bloom.gd:193 systems/bloom.gd:171
+#: systems/bloom.gd:193 systems/bloom.gd:171 systems/bloom.gd:173
 msgid "Seed Ark wave %d  ·  %d / %d blooms planet-wide"
 msgstr "种子方舟第 %d 波  ·  全星球 %d / %d 朵花"
 
@@ -2345,11 +2345,11 @@ msgstr "种子方舟第 %d 波  ·  全星球 %d / %d 朵花"
 msgid "Wilderness: %s."
 msgstr "荒野：%s。"
 
-#: systems/bloom.gd:278 systems/bloom.gd:255
+#: systems/bloom.gd:278 systems/bloom.gd:255 systems/bloom.gd:257
 msgid "Seed Ark wave %d planted across Verdance. The Cradle drops a gift. Next wave: %d blooms."
 msgstr "种子方舟第 %d 波已在 Verdance 各地种下。Cradle号投下了一份礼物。下一波：%d 朵花。"
 
-#: systems/bloom.gd:289 systems/bloom.gd:266
+#: systems/bloom.gd:289 systems/bloom.gd:266 systems/bloom.gd:268
 msgid "Verdance Bloom: %s. %s"
 msgstr "Verdance 绽放：%s。%s"
 
@@ -2566,44 +2566,44 @@ msgid "CRADLE · SUPPLY"
 msgstr "CRADLE号 · 补给"
 
 #. compass directions fill "%s of you" ("north of you").
-#: systems/events.gd:307 systems/events.gd:295 systems/events.gd:298
+#: systems/events.gd:307 systems/events.gd:295 systems/events.gd:298 systems/events.gd:294
 msgid "north"
 msgstr "北方"
 
 #. compass directions fill "%s of you" ("north of you").
-#: systems/events.gd:307 systems/events.gd:295 systems/events.gd:298
+#: systems/events.gd:307 systems/events.gd:295 systems/events.gd:298 systems/events.gd:294
 msgid "north-east"
 msgstr "东北方"
 
-#: systems/events.gd:308 systems/events.gd:296 systems/events.gd:299
+#: systems/events.gd:308 systems/events.gd:296 systems/events.gd:299 systems/events.gd:295
 msgid "east"
 msgstr "东方"
 
-#: systems/events.gd:308 systems/events.gd:296 systems/events.gd:299
+#: systems/events.gd:308 systems/events.gd:296 systems/events.gd:299 systems/events.gd:295
 msgid "south-east"
 msgstr "东南方"
 
-#: systems/events.gd:309 systems/events.gd:297 systems/events.gd:300
+#: systems/events.gd:309 systems/events.gd:297 systems/events.gd:300 systems/events.gd:296
 msgid "south"
 msgstr "南方"
 
-#: systems/events.gd:309 systems/events.gd:297 systems/events.gd:300
+#: systems/events.gd:309 systems/events.gd:297 systems/events.gd:300 systems/events.gd:296
 msgid "south-west"
 msgstr "西南方"
 
-#: systems/events.gd:310 systems/events.gd:298 systems/events.gd:301
+#: systems/events.gd:310 systems/events.gd:298 systems/events.gd:301 systems/events.gd:297
 msgid "west"
 msgstr "西方"
 
-#: systems/events.gd:310 systems/events.gd:298 systems/events.gd:301
+#: systems/events.gd:310 systems/events.gd:298 systems/events.gd:301 systems/events.gd:297
 msgid "north-west"
 msgstr "西北方"
 
-#: systems/events.gd:569 systems/events.gd:473
+#: systems/events.gd:569 systems/events.gd:473 systems/events.gd:461
 msgid "STREAK x%d  +%d%%"
 msgstr "连击 x%d  +%d%%"
 
-#: systems/events.gd:617 systems/lumi_level.gd:218 systems/events.gd:521 systems/events.gd:518
+#: systems/events.gd:617 systems/lumi_level.gd:218 systems/events.gd:521 systems/events.gd:518 systems/events.gd:509
 msgid "+%d seeds"
 msgstr "+%d 种子"
 
@@ -2611,11 +2611,11 @@ msgstr "+%d 种子"
 msgid "%d pieces of trash left around the crate"
 msgstr "箱子周围还剩 %d 块垃圾"
 
-#: systems/events.gd:792 systems/events.gd:684 systems/events.gd:681
+#: systems/events.gd:792 systems/events.gd:684 systems/events.gd:681 systems/events.gd:672
 msgid "Supply crate opened: %s"
 msgstr "补给箱已打开：%s"
 
-#: systems/events.gd:794 systems/events.gd:686 systems/events.gd:683
+#: systems/events.gd:794 systems/events.gd:686 systems/events.gd:683 systems/events.gd:674
 msgid "The supply crate's beacon timed out and a drone hauled it back up. Another will come."
 msgstr "补给箱的信标超时了，无人机把它拉回了天上。还会再来的。"
 
@@ -2623,63 +2623,63 @@ msgstr "补给箱的信标超时了，无人机把它拉回了天上。还会再
 msgid "The green comes up faster in the rain"
 msgstr "下雨时绿意长得更快"
 
-#: systems/events.gd:851 systems/events.gd:789 systems/events.gd:740 systems/events.gd:743
+#: systems/events.gd:851 systems/events.gd:789 systems/events.gd:740 systems/events.gd:743 systems/events.gd:723
 msgid "Every plant is drinking"
 msgstr "所有植物都在喝水"
 
-#: systems/events.gd:861 systems/events.gd:799 systems/events.gd:750 systems/events.gd:753
+#: systems/events.gd:861 systems/events.gd:799 systems/events.gd:750 systems/events.gd:753 systems/events.gd:733
 msgid "The rain moves on. The ground soaked it up: %s"
 msgstr "雨移走了。大地把雨水都吸收了：%s"
 
-#: systems/events.gd:889 systems/events.gd:820 systems/events.gd:771 systems/events.gd:774
+#: systems/events.gd:889 systems/events.gd:820 systems/events.gd:771 systems/events.gd:774 systems/events.gd:754
 msgid "E   fix %s's hiccup"
 msgstr "E   治好 %s 的嗝"
 
-#: systems/events.gd:916 systems/events.gd:847 systems/events.gd:798 systems/events.gd:801
+#: systems/events.gd:916 systems/events.gd:847 systems/events.gd:798 systems/events.gd:801 systems/events.gd:781
 msgid "%s is %d m away"
 msgstr "%s 在 %d 米外"
 
-#: systems/events.gd:918 systems/events.gd:849 systems/events.gd:800 systems/events.gd:803
+#: systems/events.gd:918 systems/events.gd:849 systems/events.gd:800 systems/events.gd:803 systems/events.gd:783
 msgid "%s shook off its hiccups on its own. It looks embarrassed."
 msgstr "%s 自己止住了嗝。看起来有点不好意思。"
 
-#: systems/events.gd:932 systems/events.gd:863 systems/events.gd:814 systems/events.gd:817
+#: systems/events.gd:932 systems/events.gd:863 systems/events.gd:814 systems/events.gd:817 systems/events.gd:797
 msgid "%s is fixed and back to work. %s"
 msgstr "%s 修好了，回去干活了。%s"
 
-#: systems/events.gd:995 systems/events.gd:917 systems/events.gd:868 systems/events.gd:871
+#: systems/events.gd:995 systems/events.gd:917 systems/events.gd:868 systems/events.gd:871 systems/events.gd:851
 msgid "Wildlife Visit: %s"
 msgstr "野生动物来访：%s"
 
-#: systems/events.gd:996 systems/events.gd:918 systems/events.gd:869 systems/events.gd:872
+#: systems/events.gd:996 systems/events.gd:918 systems/events.gd:869 systems/events.gd:872 systems/events.gd:852
 msgid "E   take a photo of the %s"
 msgstr "E   给%s拍张照"
 
-#: systems/events.gd:1037 systems/events.gd:959 systems/events.gd:910 systems/events.gd:913
+#: systems/events.gd:1037 systems/events.gd:959 systems/events.gd:910 systems/events.gd:913 systems/events.gd:893
 msgid "%s, %d m away"
 msgstr "%s，%d 米外"
 
-#: systems/events.gd:1040 systems/events.gd:962 systems/events.gd:913 systems/events.gd:916
+#: systems/events.gd:1040 systems/events.gd:962 systems/events.gd:913 systems/events.gd:916 systems/events.gd:896
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "%s走开了。它会在某个绿色的地方再出现。"
 
-#: systems/events.gd:1070 systems/events.gd:992 systems/events.gd:943 systems/events.gd:946
+#: systems/events.gd:1070 systems/events.gd:992 systems/events.gd:943 systems/events.gd:946 systems/events.gd:926
 msgid "Snap! The %s is in your Collection. %s"
 msgstr "咔嚓！%s已加入你的收藏。%s"
 
-#: systems/events.gd:1070 systems/events.gd:992 systems/events.gd:943 systems/events.gd:946
+#: systems/events.gd:1070 systems/events.gd:992 systems/events.gd:943 systems/events.gd:946 systems/events.gd:926
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "咔嚓！又一张漂亮的%s照片。%s"
 
-#: systems/events.gd:1125 systems/events.gd:1043 systems/events.gd:994 systems/events.gd:997
+#: systems/events.gd:1125 systems/events.gd:1043 systems/events.gd:994 systems/events.gd:997 systems/events.gd:977
 msgid "Signal %d%%"
 msgstr "信号 %d%%"
 
-#: systems/events.gd:1129 systems/events.gd:1047 systems/events.gd:998 systems/events.gd:1001
+#: systems/events.gd:1129 systems/events.gd:1047 systems/events.gd:998 systems/events.gd:1001 systems/events.gd:981
 msgid "That was the signal: a stash with a rare part inside. %s"
 msgstr "原来是这个信号：一个藏着稀有零件的储藏点。%s"
 
-#: systems/events.gd:1131 systems/events.gd:1049 systems/events.gd:1000 systems/events.gd:1003
+#: systems/events.gd:1131 systems/events.gd:1049 systems/events.gd:1000 systems/events.gd:1003 systems/events.gd:983
 msgid "The signal faded. The part is still down there; the detector will find it."
 msgstr "信号消失了。零件还在下面；探测器会找到它的。"
 
@@ -2743,35 +2743,35 @@ msgstr "在 Verdance 的 Cradle号归来建造"
 msgid "Rocket drive built: %s."
 msgstr "火箭推进器已建成：%s。"
 
-#: systems/homeward_director.gd:410 systems/homeward_director.gd:337
+#: systems/homeward_director.gd:410 systems/homeward_director.gd:337 systems/homeward_director.gd:343
 msgid "Intercepted: %s"
 msgstr "截获：%s"
 
-#: systems/homeward_director.gd:425 systems/homeward_director.gd:352
+#: systems/homeward_director.gd:425 systems/homeward_director.gd:352 systems/homeward_director.gd:358
 msgid "%s: %s"
 msgstr "%s：%s"
 
-#: systems/homeward_director.gd:438 systems/homeward_director.gd:362
+#: systems/homeward_director.gd:438 systems/homeward_director.gd:362 systems/homeward_director.gd:368
 msgid "%s is restored. System: %d%%."
 msgstr "%s 已恢复。星系：%d%%。"
 
-#: systems/homeward_director.gd:441 systems/homeward_director.gd:365
+#: systems/homeward_director.gd:441 systems/homeward_director.gd:365 systems/homeward_director.gd:371
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "遗物：%s。传家宝选择 +1（方舟舰桥）。"
 
-#: systems/homeward_director.gd:449 systems/homeward_director.gd:373
+#: systems/homeward_director.gd:449 systems/homeward_director.gd:373 systems/homeward_director.gd:379
 msgid "Every planet in the system is alive. The Settlers will wake to five green worlds."
 msgstr "星系里的每个星球都活过来了。定居者醒来时会看到五个绿色的世界。"
 
-#: systems/homeward_director.gd:625 systems/homeward_director.gd:569
+#: systems/homeward_director.gd:625 systems/homeward_director.gd:569 systems/homeward_director.gd:575
 msgid "E   launch home"
 msgstr "E   发射回家"
 
-#: systems/homeward_director.gd:625 systems/homeward_director.gd:569
+#: systems/homeward_director.gd:625 systems/homeward_director.gd:569 systems/homeward_director.gd:575
 msgid "E   plant the last seed"
 msgstr "E   种下最后一颗种子"
 
-#: systems/homeward_director.gd:636 systems/homeward_director.gd:580
+#: systems/homeward_director.gd:636 systems/homeward_director.gd:580 systems/homeward_director.gd:586
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "最后一颗种子已经入土。一切就绪。在这里再按一次 {interact} 就能发射回家。"
 
@@ -3159,7 +3159,7 @@ msgstr "新CD：%s，演奏：%s，来自%s"
 msgid "by %s"
 msgstr "演奏：%s"
 
-#: systems/tunes.gd:406 ui/extras_cd_list.gd:78 ui/extras_cd_list.gd:111
+#: systems/tunes.gd:406 ui/extras_cd_list.gd:78 ui/extras_cd_list.gd:111 ui/extras_cd_list.gd:87 ui/extras_cd_list.gd:120
 msgid "by %s, from %s"
 msgstr "演奏：%s，来自%s"
 
@@ -3191,7 +3191,7 @@ msgstr "E   %s（%d 级）：升级为 %s，需要 %s"
 msgid "Trash bin upgraded: %s. Bales sell for %d%% here."
 msgstr "垃圾桶已升级：%s。捆包在这里按 %d%% 出售。"
 
-#: systems/camp/hub_builds.gd:143 systems/camp/hub_builds.gd:142
+#: systems/camp/hub_builds.gd:143 systems/camp/hub_builds.gd:142 systems/camp/hub_builds.gd:140
 msgid "Trash bin, level %d of %d"
 msgstr "垃圾桶，%d / %d级"
 
@@ -3199,19 +3199,19 @@ msgstr "垃圾桶，%d / %d级"
 msgid "WREN reaches you through the signal tower. Each level makes her clearer."
 msgstr "WREN 通过信号塔联系你。每升一级，她的声音更清楚。"
 
-#: systems/camp/hub_builds.gd:152 systems/camp/hub_builds.gd:151
+#: systems/camp/hub_builds.gd:152 systems/camp/hub_builds.gd:151 systems/camp/hub_builds.gd:149
 msgid "Tier %d of %d"
 msgstr "等级 %d / %d"
 
-#: systems/camp/hub_builds.gd:161 systems/camp/hub_builds.gd:160
+#: systems/camp/hub_builds.gd:161 systems/camp/hub_builds.gd:160 systems/camp/hub_builds.gd:158
 msgid "%d of %d built"
 msgstr "已建 %d / %d"
 
-#: systems/camp/hub_builds.gd:177 systems/camp/hub_builds.gd:176
+#: systems/camp/hub_builds.gd:177 systems/camp/hub_builds.gd:176 systems/camp/hub_builds.gd:174
 msgid "Museum"
 msgstr "博物馆"
 
-#: systems/camp/hub_builds.gd:178 systems/camp/hub_builds.gd:177
+#: systems/camp/hub_builds.gd:178 systems/camp/hub_builds.gd:177 systems/camp/hub_builds.gd:175
 msgid "A hall with a plinth for everything Lumi found, for whoever comes next."
 msgstr "一座大厅，为卢米找到的每件东西都设了展台，留给后来的人。"
 
@@ -3503,7 +3503,7 @@ msgstr "设置"
 msgid "Close"
 msgstr "关闭"
 
-#: tools/walk_map.gd:80 ui/hud.gd:527 tools/walk_map.gd:69 ui/hud.gd:429
+#: tools/walk_map.gd:80 ui/hud.gd:527 tools/walk_map.gd:69 ui/hud.gd:429 ui/hud.gd:514
 msgid "%s  BASE"
 msgstr "%s  基地"
 
@@ -3675,7 +3675,7 @@ msgstr "在此工作"
 msgid "Model"
 msgstr "型号"
 
-#: ui/bench_bots.gd:57 ui/bench_bots.gd:78 ui/bench_lists.gd:54 ui/bench_lists.gd:126 ui/bench_lists.gd:138 ui/bench_lists.gd:160 ui/bench_lists.gd:181 ui/bench_lists.gd:198 ui/bench_lists.gd:241 ui/bench_lists.gd:285 ui/list_detail.gd:842 ui/list_detail.gd:724 ui/list_detail.gd:785
+#: ui/bench_bots.gd:57 ui/bench_bots.gd:78 ui/bench_lists.gd:54 ui/bench_lists.gd:126 ui/bench_lists.gd:138 ui/bench_lists.gd:160 ui/bench_lists.gd:181 ui/bench_lists.gd:198 ui/bench_lists.gd:241 ui/bench_lists.gd:285 ui/list_detail.gd:842 ui/list_detail.gd:724 ui/list_detail.gd:785 ui/list_detail.gd:767
 msgid "Cost"
 msgstr "费用"
 
@@ -3715,7 +3715,7 @@ msgstr "机器人制造机"
 msgid "PAUSED"
 msgstr "已暂停"
 
-#: ui/bench_bots.gd:104 ui/list_detail.gd:549 ui/profile_picker.gd:97 ui/list_detail.gd:513 ui/list_detail.gd:543
+#: ui/bench_bots.gd:104 ui/list_detail.gd:549 ui/profile_picker.gd:97 ui/list_detail.gd:513 ui/list_detail.gd:543 ui/list_detail.gd:515
 msgid "ACTIVE"
 msgstr "进行中"
 
@@ -3747,15 +3747,15 @@ msgstr "故事"
 msgid "Yard"
 msgstr "院子"
 
-#: ui/bench_lists.gd:53 ui/bench_lists.gd:122 ui/bench_lists.gd:138 ui/bench_lists.gd:160 ui/bench_lists.gd:181 ui/bench_lists.gd:198 ui/hotbar.gd:298 ui/list_detail.gd:839 ui/list_detail.gd:721 ui/list_detail.gd:782
+#: ui/bench_lists.gd:53 ui/bench_lists.gd:122 ui/bench_lists.gd:138 ui/bench_lists.gd:160 ui/bench_lists.gd:181 ui/bench_lists.gd:198 ui/hotbar.gd:298 ui/list_detail.gd:839 ui/list_detail.gd:721 ui/list_detail.gd:782 ui/hotbar.gd:293 ui/list_detail.gd:764
 msgid "Level"
 msgstr "等级"
 
-#: ui/bench_lists.gd:53 ui/bench_lists.gd:123 ui/list_detail.gd:840 ui/list_detail.gd:722 ui/list_detail.gd:783
+#: ui/bench_lists.gd:53 ui/bench_lists.gd:123 ui/list_detail.gd:840 ui/list_detail.gd:722 ui/list_detail.gd:783 ui/list_detail.gd:765
 msgid "Now"
 msgstr "当前"
 
-#: ui/bench_lists.gd:54 ui/bench_lists.gd:125 ui/list_detail.gd:841 ui/list_detail.gd:723 ui/list_detail.gd:784
+#: ui/bench_lists.gd:54 ui/bench_lists.gd:125 ui/list_detail.gd:841 ui/list_detail.gd:723 ui/list_detail.gd:784 ui/list_detail.gd:766
 msgid "Next"
 msgstr "下一级"
 
@@ -4497,11 +4497,11 @@ msgstr "记 忆 碎 片   ·   %s"
 msgid "STREAK"
 msgstr "连击"
 
-#: ui/event_hud.gd:266 ui/event_hud.gd:192
+#: ui/event_hud.gd:266 ui/event_hud.gd:192 ui/event_hud.gd:263
 msgid "REQUEST READY  ·  claim it at the workbench"
 msgstr "委托已就绪  ·  到工作台领取"
 
-#: ui/event_hud.gd:266 ui/event_hud.gd:192
+#: ui/event_hud.gd:266 ui/event_hud.gd:192 ui/event_hud.gd:263
 msgid "%d REQUESTS READY  ·  claim them at the workbench"
 msgstr "%d 个委托已就绪  ·  到工作台领取"
 
@@ -4925,7 +4925,7 @@ msgstr "的星球已收复  ·  %s / %s 个陆地六角格"
 msgid "[k]Drag to spin   ·   Wheel to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr "[k]拖动旋转   ·   滚轮缩放   ·   [/k][p]{@look}  旋转     {zoom_out}{zoom_in}  缩放     [/p]{open_globe}  关闭"
 
-#: ui/goals_panel.gd:232 ui/list_detail.gd:547 ui/objective_card.gd:428 ui/goals_panel.gd:231 ui/list_detail.gd:509 ui/objective_card.gd:358 ui/list_detail.gd:541 ui/objective_card.gd:458
+#: ui/goals_panel.gd:232 ui/list_detail.gd:547 ui/objective_card.gd:428 ui/goals_panel.gd:231 ui/list_detail.gd:509 ui/objective_card.gd:358 ui/list_detail.gd:541 ui/objective_card.gd:458 ui/list_detail.gd:511
 msgid "DONE"
 msgstr "完成"
 
@@ -4945,11 +4945,11 @@ msgstr "铲子"
 msgid "PLANT"
 msgstr "种植"
 
-#: ui/hotbar.gd:308 ui/hotbar.gd:281
+#: ui/hotbar.gd:308 ui/hotbar.gd:281 ui/hotbar.gd:303
 msgid "+%d XP"
 msgstr "+%d 经验"
 
-#: ui/hotbar.gd:318 ui/hotbar.gd:291
+#: ui/hotbar.gd:318 ui/hotbar.gd:291 ui/hotbar.gd:313
 msgid "CORE %d%%"
 msgstr "核心 %d%%"
 
@@ -5045,11 +5045,11 @@ msgstr "已全部建成"
 msgid "Lumi reached level %d%s"
 msgstr "Lumi 达到了 %d 级%s"
 
-#: ui/hud.gd:215 ui/hud.gd:185
+#: ui/hud.gd:215 ui/hud.gd:185 ui/hud.gd:207
 msgid "OLD TOWN   0%"
 msgstr "老城区   0%"
 
-#: ui/hud.gd:463 ui/hud.gd:369
+#: ui/hud.gd:463 ui/hud.gd:369 ui/hud.gd:450
 msgid "WREN SIGNAL   %d%%"
 msgstr "WREN 信号   %d%%"
 
@@ -5057,7 +5057,7 @@ msgstr "WREN 信号   %d%%"
 msgid "HEX  %d%% CLEAN"
 msgstr "六角格  已清理 %d%%"
 
-#: ui/hud.gd:543 ui/hud.gd:445
+#: ui/hud.gd:543 ui/hud.gd:445 ui/hud.gd:530
 msgid "CARRYING %d/%d"
 msgstr "携带 %d/%d"
 
@@ -5065,40 +5065,40 @@ msgstr "携带 %d/%d"
 msgid "HEX  CLEAN"
 msgstr "六角格  已清理"
 
-#: ui/hud.gd:620 ui/hud.gd:504
+#: ui/hud.gd:620 ui/hud.gd:504 ui/hud.gd:607
 msgid "HEX  %s"
 msgstr "六角格  %s"
 
-#: ui/hud.gd:623 ui/hud.gd:507
+#: ui/hud.gd:623 ui/hud.gd:507 ui/hud.gd:610
 msgid "  SUSTAIN %d%%"
 msgstr "  稳定 %d%%"
 
-#: ui/hud.gd:625 ui/hud.gd:509
+#: ui/hud.gd:625 ui/hud.gd:509 ui/hud.gd:612
 msgid "  THIRSTY"
 msgstr "  缺水"
 
 #. %s is the interact key or pad button glyph (E / A).
-#: ui/hud.gd:655 ui/hud.gd:539
+#: ui/hud.gd:655 ui/hud.gd:539 ui/hud.gd:642
 msgid "%s   pick up bale"
 msgstr "%s   拿起捆包"
 
-#: ui/hud.gd:656 ui/hud.gd:540
+#: ui/hud.gd:656 ui/hud.gd:540 ui/hud.gd:643
 msgid "%s   dig up part"
 msgstr "%s   挖出零件"
 
-#: ui/hud.gd:657 ui/hud.gd:541
+#: ui/hud.gd:657 ui/hud.gd:541 ui/hud.gd:644
 msgid "%s   read memory shard"
 msgstr "%s   阅读记忆碎片"
 
-#: ui/hud.gd:658 ui/hud.gd:542
+#: ui/hud.gd:658 ui/hud.gd:542 ui/hud.gd:645
 msgid "%s   pick up the seed tin"
 msgstr "%s   拿起种子罐"
 
-#: ui/hud.gd:659 ui/hud.gd:543
+#: ui/hud.gd:659 ui/hud.gd:543 ui/hud.gd:646
 msgid "%s   set bale down"
 msgstr "%s   放下捆包"
 
-#: ui/hud.gd:660 ui/hud.gd:544
+#: ui/hud.gd:660 ui/hud.gd:544 ui/hud.gd:647
 msgid "%s   workbench"
 msgstr "%s   工作台"
 
@@ -5327,23 +5327,23 @@ msgstr "◢ 埋藏零件 %d%%"
 msgid "Nothing here yet. Keep playing."
 msgstr "这里还什么都没有。继续游戏吧。"
 
-#: ui/list_detail.gd:409 ui/list_detail.gd:829 ui/upgrade_card.gd:87 ui/list_detail.gd:386 ui/upgrade_card.gd:85 ui/list_detail.gd:405 ui/list_detail.gd:772
+#: ui/list_detail.gd:409 ui/list_detail.gd:829 ui/upgrade_card.gd:87 ui/list_detail.gd:386 ui/upgrade_card.gd:85 ui/list_detail.gd:405 ui/list_detail.gd:772 ui/list_detail.gd:387 ui/list_detail.gd:754
 msgid "Buy"
 msgstr "购买"
 
-#: ui/list_detail.gd:566 ui/list_detail.gd:534 ui/list_detail.gd:560
+#: ui/list_detail.gd:566 ui/list_detail.gd:534 ui/list_detail.gd:560 ui/list_detail.gd:536
 msgid "FREE"
 msgstr "免费"
 
-#: ui/list_detail.gd:778 ui/list_detail.gd:696 ui/list_detail.gd:721
+#: ui/list_detail.gd:778 ui/list_detail.gd:696 ui/list_detail.gd:721 ui/list_detail.gd:703
 msgid "LOCKED.  To unlock: %s"
 msgstr "未解锁。  解锁方法：%s"
 
-#: ui/list_detail.gd:778 ui/list_detail.gd:810 ui/list_detail.gd:696 ui/list_detail.gd:721 ui/list_detail.gd:753
+#: ui/list_detail.gd:778 ui/list_detail.gd:810 ui/list_detail.gd:696 ui/list_detail.gd:721 ui/list_detail.gd:753 ui/list_detail.gd:703 ui/list_detail.gd:735
 msgid "Locked. Keep playing to unlock it."
 msgstr "未解锁。继续玩就能解锁。"
 
-#: ui/list_detail.gd:781 ui/list_detail.gd:699 ui/list_detail.gd:724
+#: ui/list_detail.gd:781 ui/list_detail.gd:699 ui/list_detail.gd:724 ui/list_detail.gd:706
 msgid "REQUIRES   %s"
 msgstr "需要   %s"
 
@@ -5351,23 +5351,23 @@ msgstr "需要   %s"
 msgid "You can buy this now."
 msgstr "现在可以买了。"
 
-#: ui/list_detail.gd:810 ui/list_detail.gd:753
+#: ui/list_detail.gd:810 ui/list_detail.gd:753 ui/list_detail.gd:735
 msgid "To unlock: %s"
 msgstr "解锁方法：%s"
 
-#: ui/list_detail.gd:893 ui/list_detail.gd:775 ui/list_detail.gd:836
+#: ui/list_detail.gd:893 ui/list_detail.gd:775 ui/list_detail.gd:836 ui/list_detail.gd:818
 msgid "Need %s."
 msgstr "还需要 %s。"
 
-#: ui/list_detail.gd:893 ui/list_detail.gd:905 ui/list_detail.gd:775 ui/list_detail.gd:787 ui/list_detail.gd:836 ui/list_detail.gd:848
+#: ui/list_detail.gd:893 ui/list_detail.gd:905 ui/list_detail.gd:775 ui/list_detail.gd:787 ui/list_detail.gd:836 ui/list_detail.gd:848 ui/list_detail.gd:818 ui/list_detail.gd:830
 msgid "%s more %s"
 msgstr "%s %s"
 
-#: ui/list_detail.gd:907 ui/list_detail.gd:789 ui/list_detail.gd:850
+#: ui/list_detail.gd:907 ui/list_detail.gd:789 ui/list_detail.gd:850 ui/list_detail.gd:832
 msgid "Pick up trash to earn them."
 msgstr "捡垃圾就能赚到。"
 
-#: ui/list_detail.gd:910 ui/list_detail.gd:792 ui/list_detail.gd:853
+#: ui/list_detail.gd:910 ui/list_detail.gd:792 ui/list_detail.gd:853 ui/list_detail.gd:835
 msgid "Need %s. %s"
 msgstr "还差 %s。%s"
 
@@ -17006,6 +17006,14 @@ msgstr "更大的引擎和新的座舱罩。火箭可以给每座基地送补给
 #: ui/objective_card.gd:489
 msgid "Parts are buried in the trash. Dig where it beeps."
 msgstr "零件埋在垃圾里。在发出哔哔声的地方挖。"
+
+#: planet/sites/hub_purpose.gd:276
+msgid "Build a robot at the Bot Bay"
+msgstr "在机器人舱建造一台机器人"
+
+#: planet/sites/hub_purpose.gd:277
+msgid "Build robots at the Bot Bay: %d / %d"
+msgstr "在机器人舱建造机器人：%d / %d"
 
 #~ msgid "Bases restored: %d of %d"
 #~ msgstr "已修复基地：%d / %d"

@@ -217,13 +217,19 @@ static func _finish_station(so: SliceOrbit, site: int, redirty: bool) -> void:
 		_clean_cells(os_, site, int(st.get("need", 0)) - int(st.get("have", 0)))
 	await _wait(tree, 1.2)
 	st = hp.current_step(site)
-	if str(st.get("do", "")) == "build":  # [v10base] the base's own machine on its marked spot
-		await _far_sell(so, site, redirty)  # the stations played by real scooping have a bale to sell
-		await _build_spot(so, site, str(st.get("id", "bench")))
-		if redirty:  # station 2, played in full: the two machines the player may add
+	var sold: bool = false
+	while str(st.get("do", "")) == "build":  # [v10base] the base's own machines on their marked spots: the Workbench, then the Bot Bay
+		if not sold:
+			await _far_sell(so, site, redirty)  # the stations played by real scooping have a bale to sell
+			sold = true
+		var bid: String = str(st.get("id", "bench"))
+		await _build_spot(so, site, bid)
+		if redirty and bid == "bench":  # station 2, played in full: the machine the player may add
 			await _build_spot(so, site, "locker", false)
-			await _build_spot(so, site, "bot_bay", false)
 		await _wait(tree, 1.2)
+		st = hp.current_step(site)
+	if str(st.get("do", "")) == "robot":  # the base's first robot, at its own Bot Bay
+		await _robot_step(so, site)
 		st = hp.current_step(site)
 	if str(st.get("do", "")) == "outposts":
 		var op: Variant = hp.outpost_target()
@@ -535,6 +541,11 @@ static func _build_spot(so: SliceOrbit, site: int, id: String, chain: bool = tru
 		if not bay.is_open():
 			return
 		await _shot(tree, "botbay_open_%d" % site)
+		if chain:  # the base's chain asks for its robot next: played by _robot_step
+			await _tap(tree, "ui_cancel")
+			await _wait(tree, 0.8)
+			_set_money(float(keep[0]), float(keep[1]))
+			return
 		var fl: Fleet = w.get("fleet") as Fleet
 		_set_money(maxf(GameState.get_currency("cubes").to_float(), fl.build_cost("scoopie").to_float() + 20.0), maxf(GameState.get_currency("parts").to_float(), fl.build_parts("scoopie").to_float() + 2.0))
 		await _frames(tree, 4)
@@ -558,6 +569,49 @@ static func _build_spot(so: SliceOrbit, site: int, id: String, chain: bool = tru
 		_check(not bay.is_open() and (p.input as PlayerInput).enabled, "the Bot Bay's screen is shut and Lumi moves again")
 		await _shot(tree, "botbay_robot_%d" % site)
 	_set_money(float(keep[0]), float(keep[1]))
+
+
+## The base's "Build a robot at the Bot Bay" step: the card says it, the beam stands in front of
+## this base's Bot Bay; if the Bot Bay's own check (in _build_spot) has not built one yet, E and a
+## click on the Scoopie's row do. Then the chain moves on.
+static func _robot_step(so: SliceOrbit, site: int) -> void:
+	var w: Node = so.w
+	var tree: SceneTree = w.get_tree()
+	var ob: Objectives = w.get("objectives") as Objectives
+	var hp: HubPurpose = so.sites.purpose
+	var p: Patch = w.get("patch") as Patch
+	var bay: BotBay = BotBay.of(w, str(site))
+	var fl: Fleet = w.get("fleet") as Fleet
+	if bay == null or fl == null:
+		_check(false, "the robot step: this base's Bot Bay stands")
+		return
+	var keep: Array[float] = [GameState.get_currency("cubes").to_float(), GameState.get_currency("parts").to_float()]
+	_check(hp.card_text.contains("Bot Bay"), "the robot step: the card asks for a robot at the Bot Bay ('%s')" % hp.card_text)
+	var wt: Variant = ob.waypoint_target()
+	_check(wt is Vector3 and (wt as Vector3).distance_to(bay.stand_point()) < 1.5, "the robot step: the beam stands in front of this base's Bot Bay")
+	_stand(so, p, bay.stand_point(), bay.global_position)
+	await _frames(tree, 6)
+	await _tap(tree, "interact")
+	await _wait(tree, 1.0)
+	_check(bay.is_open(), "the robot step: E at the Bot Bay opens its screen")
+	_set_money(maxf(keep[0], fl.build_cost("scoopie").to_float() + 20.0), maxf(keep[1], fl.build_parts("scoopie").to_float() + 2.0))
+	await _frames(tree, 4)
+	var ld: ListDetail = bay.screen.get("_panel") as ListDetail if bay.is_open() else null
+	var row: Button = (ld.get("_rows") as Dictionary).get("build_scoopie") as Button if ld else null
+	if row == null and ld:
+		ld.select_id("build_scoopie")
+		await _frames(tree, 3)
+		row = (ld.get("_rows") as Dictionary).get("build_scoopie") as Button
+	if row:
+		await _click(tree, (row.get_meta("parts") as Array)[3] as Control)
+		await _wait(tree, 1.0)
+	if bay.is_open():
+		await _tap(tree, "ui_cancel")
+		await _wait(tree, 0.8)
+	await _wait(tree, 1.2)
+	_check(str(hp.current_step(site).get("do", "")) != "robot" and int(hp.crew_summary(site).get("robots", 0)) >= 1,
+		"the robot step: a Scoopie built here finishes it (%d robots here; next '%s')" % [int(hp.crew_summary(site).get("robots", 0)), str(hp.current_step(site).get("do", ""))])
+	_set_money(keep[0], keep[1])
 
 
 # --- Home again: the yard still stands -------------------------------------------------------
@@ -1569,10 +1623,15 @@ static func _outpost_no_parts(so: SliceOrbit, site: int) -> void:
 	if str(st.get("do", "")) == "clean":
 		_clean_cells(so.sites, site, int(st.get("need", 0)) - int(st.get("have", 0)))
 		await _wait(tree, 1.2)
-	if str(hp.current_step(site).get("do", "")) == "build":  # [v10base] the base's own workbench first
-		await _far_sell(so, site, true)
+	var sold: bool = false
+	while str(hp.current_step(site).get("do", "")) == "build":  # [v10base] the base's own workbench and Bot Bay first
+		if not sold:
+			await _far_sell(so, site, true)
+			sold = true
 		await _build_spot(so, site, str(hp.current_step(site).get("id", "bench")))
 		await _wait(tree, 1.2)
+	if str(hp.current_step(site).get("do", "")) == "robot":
+		await _robot_step(so, site)
 	_check(str(hp.current_step(site).get("do", "")) == "outposts", "the chain reaches its outpost step")
 	await _wait(tree, 1.0)
 	await _shot(tree, "outpost_step_%d" % site)
