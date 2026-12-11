@@ -709,23 +709,23 @@ msgstr "[Évéŕýţĥîñĝ šéļļš ƒôŕ x%s ñôŵ. ~~~~~~~]"
 msgid "Signal: %d of %d bases"
 msgstr "[Šîĝñàļ: %d ôƒ %d bàšéš ~~~~~]"
 
-#: planet/sites/hub_plan.gd:364 planet/sites/hub_plan.gd:339 planet/sites/hub_plan.gd:354
+#: planet/sites/hub_plan.gd:364 planet/sites/hub_plan.gd:339 planet/sites/hub_plan.gd:354 planet/sites/hub_plan.gd:340
 msgid "+%s Cubes"
 msgstr "[+%s Çûbéš ~]"
 
-#: planet/sites/hub_plan.gd:366 planet/sites/hub_plan.gd:341 planet/sites/hub_plan.gd:356
+#: planet/sites/hub_plan.gd:366 planet/sites/hub_plan.gd:341 planet/sites/hub_plan.gd:356 planet/sites/hub_plan.gd:342
 msgid "+%d Parts"
 msgstr "[+%d Þàŕţš ~]"
 
-#: planet/sites/hub_plan.gd:368 planet/sites/hub_plan.gd:343 planet/sites/hub_plan.gd:358
+#: planet/sites/hub_plan.gd:368 planet/sites/hub_plan.gd:343 planet/sites/hub_plan.gd:358 planet/sites/hub_plan.gd:344
 msgid "+%d Seeds"
 msgstr "[+%d Šééðš ~]"
 
-#: planet/sites/hub_plan.gd:372 planet/sites/hub_plan.gd:347 planet/sites/hub_plan.gd:362
+#: planet/sites/hub_plan.gd:372 planet/sites/hub_plan.gd:347 planet/sites/hub_plan.gd:362 planet/sites/hub_plan.gd:348
 msgid "New: %s"
 msgstr "[Ñéŵ: %s ~]"
 
-#: planet/sites/hub_plan.gd:376 planet/sites/hub_plan.gd:351 planet/sites/hub_plan.gd:366
+#: planet/sites/hub_plan.gd:376 planet/sites/hub_plan.gd:351 planet/sites/hub_plan.gd:366 planet/sites/hub_plan.gd:352
 msgid "New Lumi design: %s"
 msgstr "[Ñéŵ Ļûmî ðéšîĝñ: %s ~~~~]"
 
@@ -1606,11 +1606,11 @@ msgstr "E   [Fîx ţĥé ŵôŕķbéñçĥ ~~~]"
 msgid "E   Open the workbench"
 msgstr "E   [Ôþéñ ţĥé ŵôŕķbéñçĥ ~~~]"
 
-#: scenes/slice_orbit.gd:1090 scenes/slice_orbit.gd:1058 scenes/slice_orbit.gd:1086
+#: scenes/slice_orbit.gd:1090 scenes/slice_orbit.gd:1058 scenes/slice_orbit.gd:1086 scenes/slice_orbit.gd:1061
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "[Ûþĝŕàðéš ñééð à ŵôŕķbéñçĥ. Ĥéàð bàçķ ţô ţĥé bàšé. ~~~~~~~~~~~~~~]"
 
-#: scenes/slice_orbit.gd:1190 systems/camp/camp.gd:250 scenes/slice_orbit.gd:1158 systems/camp/camp.gd:252 systems/camp/camp.gd:251 scenes/slice_orbit.gd:1186
+#: scenes/slice_orbit.gd:1190 systems/camp/camp.gd:250 scenes/slice_orbit.gd:1158 systems/camp/camp.gd:252 systems/camp/camp.gd:251 scenes/slice_orbit.gd:1186 scenes/slice_orbit.gd:1161
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "[Ŵôŕķbéñçĥ ƒîxéð! Þŕéšš %s àţ îţ ţô bûý ûþĝŕàðéš. ~~~~~~~~~~~~~~]"
 
@@ -2084,7 +2084,7 @@ msgstr "[Mý éñĝîñéš àŕé ĝôñé. Î çàñ'ţ çômé àƒţéŕ ý�
 msgid "Lumi— I will find you— I will find—"
 msgstr "[Ļûmî— Î ŵîļļ ƒîñð ýôû— Î ŵîļļ ƒîñð— ~~~~~~~~~]"
 
-#: story/objectives.gd:338 story/objectives.gd:305 story/objectives.gd:282
+#: story/objectives.gd:338 story/objectives.gd:305 story/objectives.gd:282 story/objectives.gd:307
 msgid "Reward: %s"
 msgstr "[Ŕéŵàŕð: %s ~]"
 
@@ -2092,7 +2092,7 @@ msgstr "[Ŕéŵàŕð: %s ~]"
 msgid "Clean the hexes round this base."
 msgstr "[Çļéàñ ţĥé ĥéxéš ŕôûñð ţĥîš bàšé. ~~~~~~~~]"
 
-#: story/objectives.gd:663 story/objectives.gd:578 story/objectives.gd:554
+#: story/objectives.gd:663 story/objectives.gd:578 story/objectives.gd:554 story/objectives.gd:585
 msgid "Goal complete  ·  %s"
 msgstr "[Ĝôàļ çômþļéţé  ·  %s ~~~~]"
 
@@ -2100,7 +2100,7 @@ msgstr "[Ĝôàļ çômþļéţé  ·  %s ~~~~]"
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "[Bàļéŕ ƒîţţéð. Fîļļ ýôûŕ çĥéšţ, ţĥéñ þŕéšš [%s] ţô màķé à bàļé. ~~~~~~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:1431 story/objectives.gd:1708 tools/walk_opening.gd:1052 story/objectives.gd:1105 story/objectives.gd:1343 tools/walk_opening.gd:1040 tools/walk_opening.gd:1031 tools/walk_opening.gd:1032 story/objectives.gd:1079 story/objectives.gd:1320
+#: story/objectives.gd:1431 story/objectives.gd:1708 tools/walk_opening.gd:1052 story/objectives.gd:1105 story/objectives.gd:1343 tools/walk_opening.gd:1040 tools/walk_opening.gd:1031 tools/walk_opening.gd:1032 story/objectives.gd:1079 story/objectives.gd:1320 story/objectives.gd:1222 story/objectives.gd:1460
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "[Ýôûŕ çĥéšţ îš ƒûļļ. Þŕéšš [%s] ţô màķé à bàļé. ~~~~~~~~~~~~~]"
 
@@ -2112,7 +2112,7 @@ msgstr "[À ŕôbôţ þàŕţ îš bûŕîéð ñéàŕbý. Fôļļôŵ ţĥé 
 msgid "A robot part is buried nearby. Walk toward it. When it beeps, dig."
 msgstr "[À ŕôbôţ þàŕţ îš bûŕîéð ñéàŕbý. Ŵàļķ ţôŵàŕð îţ. Ŵĥéñ îţ bééþš, ðîĝ. ~~~~~~~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:1709 story/objectives.gd:1344 story/objectives.gd:1321
+#: story/objectives.gd:1709 story/objectives.gd:1344 story/objectives.gd:1321 story/objectives.gd:1461
 msgid "Your chest is full. Bring it to the bin."
 msgstr "[Ýôûŕ çĥéšţ îš ƒûļļ. Bŕîñĝ îţ ţô ţĥé bîñ. ~~~~~~~~~~~]"
 
@@ -2120,23 +2120,23 @@ msgstr "[Ýôûŕ çĥéšţ îš ƒûļļ. Bŕîñĝ îţ ţô ţĥé bîñ. ~~
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr "[Ţôô ĥéàvý. Bûý Ļîƒţ Šţŕéñĝţĥ àţ ţĥé ŵôŕķbéñçĥ. ~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:1738 story/objectives.gd:1380 story/objectives.gd:1349
+#: story/objectives.gd:1738 story/objectives.gd:1380 story/objectives.gd:1349 story/objectives.gd:1497
 msgid "Your chest is full. Follow the beam to this base's bin."
 msgstr "[Ýôûŕ çĥéšţ îš ƒûļļ. Fôļļôŵ ţĥé béàm ţô ţĥîš bàšé'š bîñ. ~~~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:1738 story/objectives.gd:1380 story/objectives.gd:1349
+#: story/objectives.gd:1738 story/objectives.gd:1380 story/objectives.gd:1349 story/objectives.gd:1497
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "[Ýôûŕ çĥéšţ îš ƒûļļ. Ĥéàð ĥômé: ţĥé bîñ îš ûñðéŕ ţĥé ţàļļ šmôķé. ~~~~~~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:1744 tools/walk_travel.gd:404 story/objectives.gd:1386 tools/walk_travel.gd:360 story/objectives.gd:1355 tools/walk_travel.gd:371
+#: story/objectives.gd:1744 tools/walk_travel.gd:404 story/objectives.gd:1386 tools/walk_travel.gd:360 story/objectives.gd:1355 tools/walk_travel.gd:371 story/objectives.gd:1503
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "[Çàŕŕý ýôûŕ bàļé ţô ţĥîš bàšé'š šçàļé bý îţš bîñ. ~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:1747 story/objectives.gd:1387 story/objectives.gd:1356
+#: story/objectives.gd:1747 story/objectives.gd:1387 story/objectives.gd:1356 story/objectives.gd:1504
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "[Çàŕŕý ýôûŕ bàļé ĥômé: ţĥé šçàļé îš ûñðéŕ ţĥé ţàļļ šmôķé. ~~~~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:1753 ui/settings_panel.gd:873 story/objectives.gd:1387 ui/settings_panel.gd:854 story/objectives.gd:1356
+#: story/objectives.gd:1753 ui/settings_panel.gd:873 story/objectives.gd:1387 ui/settings_panel.gd:854 story/objectives.gd:1356 story/objectives.gd:1504
 msgid "Carry your bale to the scale by the bin."
 msgstr "[Çàŕŕý ýôûŕ bàļé ţô ţĥé šçàļé bý ţĥé bîñ. ~~~~~~~~~~~]"
 
@@ -2144,15 +2144,15 @@ msgstr "[Çàŕŕý ýôûŕ bàļé ţô ţĥé šçàļé bý ţĥé bîñ. ~~
 msgid "Dig up parts, or find them in trash."
 msgstr "[Ðîĝ ûþ þàŕţš, ôŕ ƒîñð ţĥém îñ ţŕàšĥ. ~~~~~~~~~~]"
 
-#: story/objectives.gd:1775 story/objectives.gd:1403 story/objectives.gd:1372
+#: story/objectives.gd:1775 story/objectives.gd:1403 story/objectives.gd:1372 story/objectives.gd:1520
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "[Ţĥé ŕôçķéţ ŵàîţš ôñ ţĥé þàð. Ĥômé îš ƒîŕšţ ôñ îţš ļîšţ. ~~~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:1776 story/objectives.gd:1404 story/objectives.gd:1373
+#: story/objectives.gd:1776 story/objectives.gd:1404 story/objectives.gd:1373 story/objectives.gd:1521
 msgid "Head home: follow the beam to the tall smoke."
 msgstr "[Ĥéàð ĥômé: ƒôļļôŵ ţĥé béàm ţô ţĥé ţàļļ šmôķé. ~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:1787 story/objectives.gd:1415 story/objectives.gd:1384
+#: story/objectives.gd:1787 story/objectives.gd:1415 story/objectives.gd:1384 story/objectives.gd:1532
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "[Ñôţĥîñĝ ţô þîçķ ûþ ĥéŕé. Ŵàļķ ţô môŕé ţŕàšĥ. ~~~~~~~~~~~~]"
 
@@ -4938,7 +4938,7 @@ msgstr "[ôƒ ţĥé þļàñéţ ŕéçļàîméð  ·  %s ôƒ %s ļàñð ĥ�
 msgid "[k]Drag to spin   ·   Wheel to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr "[[k]Ðŕàĝ ţô šþîñ   ·   Ŵĥééļ ţô žôôm   ·   [/k][p]{@look}  šþîñ     {zoom_out}{zoom_in}  žôôm     [/p]{open_globe}  çļôšé ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/goals_panel.gd:232 ui/list_detail.gd:547 ui/objective_card.gd:428 ui/goals_panel.gd:231 ui/list_detail.gd:509 ui/objective_card.gd:358 ui/list_detail.gd:541 ui/objective_card.gd:458 ui/list_detail.gd:511
+#: ui/goals_panel.gd:232 ui/list_detail.gd:547 ui/objective_card.gd:428 ui/goals_panel.gd:231 ui/list_detail.gd:509 ui/objective_card.gd:358 ui/list_detail.gd:541 ui/objective_card.gd:458 ui/list_detail.gd:511 ui/objective_card.gd:389
 msgid "DONE"
 msgstr "[ÐÔÑÉ ~]"
 
@@ -6185,7 +6185,7 @@ msgstr "[{ui_cancel}  çļôšé ~~~]"
 msgid "No other bases found yet."
 msgstr "[Ñô ôţĥéŕ bàšéš ƒôûñð ýéţ. ~~~~~~]"
 
-#: ui/rocket_picker.gd:153 story/objectives.gd:1493
+#: ui/rocket_picker.gd:153 story/objectives.gd:1493 story/objectives.gd:1619
 msgid "%.1f km"
 msgstr "[%.1f ķm ~]"
 
@@ -16933,7 +16933,7 @@ msgstr "[Ţĥé ŕôçķéţ ñééðš %s. ~~~~]"
 msgid "Built: %s. It is this base's own."
 msgstr "[Bûîļţ: %s. Îţ îš ţĥîš bàšé'š ôŵñ. ~~~~~~~~~]"
 
-#: planet/sites/hub_plan.gd:317 planet/sites/hub_plan.gd:332
+#: planet/sites/hub_plan.gd:317 planet/sites/hub_plan.gd:332 planet/sites/hub_plan.gd:318
 msgid "Rocket piece: %s"
 msgstr "[Ŕôçķéţ þîéçé: %s ~~~]"
 
@@ -17029,7 +17029,7 @@ msgstr[1] "[Ŵĥîļé ýôû ŵéŕé àŵàý, ýôûŕ ŕôbôţš ĥéŕé �
 msgid "%s %s assembled. It looks around, then gets to work."
 msgstr "[%s %s àššémbļéð. Îţ ļôôķš àŕôûñð, ţĥéñ ĝéţš ţô ŵôŕķ. ~~~~~~~~~~~~~~~]"
 
-#: scenes/slice_orbit.gd:425 scenes/slice_orbit.gd:430
+#: scenes/slice_orbit.gd:425 scenes/slice_orbit.gd:430 scenes/slice_orbit.gd:428
 msgid "HEX CLEAN!  +%s"
 msgstr "[ĤÉX ÇĻÉÀÑ!  +%s ~~]"
 
@@ -17093,35 +17093,35 @@ msgstr "[Ñôţĥîñĝ çàñ ĝŕôŵ îñ àļļ ţĥàţ ţŕàšĥ. Šô ţ
 msgid "Three hundred years. And you have kept the last plants alive."
 msgstr "[Ţĥŕéé ĥûñðŕéð ýéàŕš. Àñð ýôû ĥàvé ķéþţ ţĥé ļàšţ þļàñţš àļîvé. ~~~~~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:551 story/objectives.gd:527
+#: story/objectives.gd:551 story/objectives.gd:527 story/objectives.gd:556
 msgid "Objective complete  ·  %s"
 msgstr "[Ôbĵéçţîvé çômþļéţé  ·  %s ~~~~~~]"
 
-#: story/objectives.gd:1083 story/objectives.gd:1057
+#: story/objectives.gd:1083 story/objectives.gd:1057 story/objectives.gd:1200
 msgid "Baler in! Fill your chest, then press [%s] for a bale."
 msgstr "[Bàļéŕ îñ! Fîļļ ýôûŕ çĥéšţ, ţĥéñ þŕéšš [%s] ƒôŕ à bàļé. ~~~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:1121 story/objectives.gd:1095
+#: story/objectives.gd:1121 story/objectives.gd:1095 story/objectives.gd:1238
 msgid "Your detector's found a robot part buried nearby. Follow the BURIED PART reading; it beeps once you're right on top of it."
 msgstr "[Ýôûŕ ðéţéçţôŕ'š ƒôûñð à ŕôbôţ þàŕţ bûŕîéð ñéàŕbý. Fôļļôŵ ţĥé BÛŔÎÉÐ ÞÀŔŢ ŕéàðîñĝ; îţ bééþš ôñçé ýôû'ŕé ŕîĝĥţ ôñ ţôþ ôƒ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:1123 story/objectives.gd:1097
+#: story/objectives.gd:1123 story/objectives.gd:1097 story/objectives.gd:1240
 msgid "A part is buried nearby! Walk toward it until it beeps, then dig it up."
 msgstr "[À þàŕţ îš bûŕîéð ñéàŕbý! Ŵàļķ ţôŵàŕð îţ ûñţîļ îţ bééþš, ţĥéñ ðîĝ îţ ûþ. ~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:1361 story/objectives.gd:1393 story/objectives.gd:1338 story/objectives.gd:1362
+#: story/objectives.gd:1361 story/objectives.gd:1393 story/objectives.gd:1338 story/objectives.gd:1362 story/objectives.gd:1478 story/objectives.gd:1510
 msgid "Too heavy. Upgrade Lift at the bench."
 msgstr "[Ţôô ĥéàvý. Ûþĝŕàðé Ļîƒţ àţ ţĥé béñçĥ. ~~~~~~~~~~]"
 
-#: story/objectives.gd:1372
+#: story/objectives.gd:1372 story/objectives.gd:1489
 msgid "Your chest is full. %s has a bin too."
 msgstr "[Ýôûŕ çĥéšţ îš ƒûļļ. %s ĥàš à bîñ ţôô. ~~~~~~~~~~]"
 
-#: story/objectives.gd:1376
+#: story/objectives.gd:1376 story/objectives.gd:1493
 msgid "Carry your bale on to %s. It has a scale."
 msgstr "[Çàŕŕý ýôûŕ bàļé ôñ ţô %s. Îţ ĥàš à šçàļé. ~~~~~~~~~~~]"
 
-#: story/objectives.gd:1494
+#: story/objectives.gd:1494 story/objectives.gd:1620
 msgid "%d m"
 msgstr "[%d m ~]"
 
@@ -19670,3 +19670,143 @@ msgstr "[Î ƒôûñð àñôţĥéŕ ôļð bàšé, ƒàŕ àŵàý: Ĝàŕð�
 #: data/objectives.json:objectives[shuttle].lines
 msgid "Too far to walk. Your robots keep cleaning here. Build a shuttle on the pad and fly there."
 msgstr "[Ţôô ƒàŕ ţô ŵàļķ. Ýôûŕ ŕôbôţš ķééþ çļéàñîñĝ ĥéŕé. Bûîļð à šĥûţţļé ôñ ţĥé þàð àñð ƒļý ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: story/chapters.gd:123
+msgid "Chapter %d · %s"
+msgstr "[Çĥàþţéŕ %d · %s ~~]"
+
+#: data/chapters.json:verdance[crash_yard].title
+msgid "The crash yard"
+msgstr "[Ţĥé çŕàšĥ ýàŕð ~~]"
+
+#: data/chapters.json:verdance[crash_yard].line
+msgid "Start with the yard, Lumi. One load at a time."
+msgstr "[Šţàŕţ ŵîţĥ ţĥé ýàŕð, Ļûmî. Ôñé ļôàð àţ à ţîmé. ~~~~~~~~~~~~~]"
+
+#: data/chapters.json:verdance[crash_yard].done
+msgid "The old base has power again."
+msgstr "[Ţĥé ôļð bàšé ĥàš þôŵéŕ àĝàîñ. ~~~~~~~]"
+
+#: data/chapters.json:verdance[voice].title
+msgid "A voice on the air"
+msgstr "[À vôîçé ôñ ţĥé àîŕ ~~~]"
+
+#: data/chapters.json:verdance[voice].line
+msgid "Power's back. Now a signal, so we can talk."
+msgstr "[Þôŵéŕ'š bàçķ. Ñôŵ à šîĝñàļ, šô ŵé çàñ ţàļķ. ~~~~~~~~~~~~]"
+
+#: data/chapters.json:verdance[voice].done
+msgid "WREN can reach you, and Glim is back."
+msgstr "[ŴŔÉÑ çàñ ŕéàçĥ ýôû, àñð Ĝļîm îš bàçķ. ~~~~~~~~~~]"
+
+#: data/chapters.json:verdance[first_crew].title
+msgid "The first crew"
+msgstr "[Ţĥé ƒîŕšţ çŕéŵ ~~]"
+
+#: data/chapters.json:verdance[first_crew].line
+msgid "This base used to build robots. It still remembers how."
+msgstr "[Ţĥîš bàšé ûšéð ţô bûîļð ŕôbôţš. Îţ šţîļļ ŕémémbéŕš ĥôŵ. ~~~~~~~~~~~~~~~~]"
+
+#: data/chapters.json:verdance[first_crew].done
+msgid "Three robots now work on their own."
+msgstr "[Ţĥŕéé ŕôbôţš ñôŵ ŵôŕķ ôñ ţĥéîŕ ôŵñ. ~~~~~~~~~]"
+
+#: data/chapters.json:verdance[coast].title
+msgid "The walk to the coast"
+msgstr "[Ţĥé ŵàļķ ţô ţĥé çôàšţ ~~~~]"
+
+#: data/chapters.json:verdance[coast].line
+msgid "You've done all you can here for now."
+msgstr "[Ýôû'vé ðôñé àļļ ýôû çàñ ĥéŕé ƒôŕ ñôŵ. ~~~~~~~~~~]"
+
+#: data/chapters.json:verdance[coast].done
+msgid "Garden Row is awake, and a rocket stands on its pad."
+msgstr "[Ĝàŕðéñ Ŕôŵ îš àŵàķé, àñð à ŕôçķéţ šţàñðš ôñ îţš þàð. ~~~~~~~~~~~~~~~]"
+
+#: data/chapters.json:verdance[by_air].title
+msgid "Bases by air"
+msgstr "[Bàšéš bý àîŕ ~]"
+
+#: data/chapters.json:verdance[by_air].line
+msgid "No more long walks, Lumi. The rocket can carry you now."
+msgstr "[Ñô môŕé ļôñĝ ŵàļķš, Ļûmî. Ţĥé ŕôçķéţ çàñ çàŕŕý ýôû ñôŵ. ~~~~~~~~~~~~~~~~]"
+
+#: data/chapters.json:verdance[by_air].done
+msgid "All six bases are awake again."
+msgstr "[Àļļ šîx bàšéš àŕé àŵàķé àĝàîñ. ~~~~~~~]"
+
+#: data/chapters.json:verdance[quarter].title
+msgid "A quarter of Verdance"
+msgstr "[À qûàŕţéŕ ôƒ Véŕðàñçé ~~~~]"
+
+#: data/chapters.json:verdance[quarter].line
+msgid "Six bases, six crews. Now we clean the land between them."
+msgstr "[Šîx bàšéš, šîx çŕéŵš. Ñôŵ ŵé çļéàñ ţĥé ļàñð béţŵééñ ţĥém. ~~~~~~~~~~~~~~~~~]"
+
+#: data/chapters.json:verdance[quarter].done
+msgid "A quarter of Verdance is clean."
+msgstr "[À qûàŕţéŕ ôƒ Véŕðàñçé îš çļéàñ. ~~~~~~~~]"
+
+#: data/chapters.json:verdance[off_ground].title
+msgid "Off the ground"
+msgstr "[Ôƒƒ ţĥé ĝŕôûñð ~~]"
+
+#: data/chapters.json:verdance[off_ground].line
+msgid "Verdance is on its way back. Other worlds still need you."
+msgstr "[Véŕðàñçé îš ôñ îţš ŵàý bàçķ. Ôţĥéŕ ŵôŕļðš šţîļļ ñééð ýôû. ~~~~~~~~~~~~~~~~~]"
+
+#: data/chapters.json:verdance[off_ground].done
+msgid "The rocket can leave Verdance now."
+msgstr "[Ţĥé ŕôçķéţ çàñ ļéàvé Véŕðàñçé ñôŵ. ~~~~~~~~~]"
+
+#: data/goals.json:goals[pct_17].text
+msgid "Clean Verdance to 17%"
+msgstr "[Çļéàñ Véŕðàñçé ţô 17% ~~~~]"
+
+#: data/goals.json:goals[pct_21].text
+msgid "Clean Verdance to 21%"
+msgstr "[Çļéàñ Véŕðàñçé ţô 21% ~~~~]"
+
+#: data/goals.json:goals[pct_25].text
+msgid "Clean a quarter of Verdance"
+msgstr "[Çļéàñ à qûàŕţéŕ ôƒ Véŕðàñçé ~~~~~~]"
+
+#: data/goals.json:goals[pct_25].short
+msgid "Clean Verdance to 25%"
+msgstr "[Çļéàñ Véŕðàñçé ţô 25% ~~~~]"
+
+#: data/planets.json:verdance.hubs[garden_row].piece.name
+msgid "Repair Parts"
+msgstr "[Ŕéþàîŕ Þàŕţš ~]"
+
+#: data/planets.json:verdance.hubs[garden_row].piece.line
+msgid "Repair parts from the old sheds. Enough to patch the rocket and fly low."
+msgstr "[Ŕéþàîŕ þàŕţš ƒŕôm ţĥé ôļð šĥéðš. Éñôûĝĥ ţô þàţçĥ ţĥé ŕôçķéţ àñð ƒļý ļôŵ. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets.json:verdance.hubs[gantry_works].piece.line
+msgid "Hull plates from the crane yard. This frame will not fold."
+msgstr "[Ĥûļļ þļàţéš ƒŕôm ţĥé çŕàñé ýàŕð. Ţĥîš ƒŕàmé ŵîļļ ñôţ ƒôļð. ~~~~~~~~~~~~~~~~~]"
+
+#: data/planets.json:verdance.hubs[signal_heights].piece.line
+msgid "The mast's star chart. It still knows where the stars are."
+msgstr "[Ţĥé màšţ'š šţàŕ çĥàŕţ. Îţ šţîļļ ķñôŵš ŵĥéŕé ţĥé šţàŕš àŕé. ~~~~~~~~~~~~~~~~~]"
+
+#: data/planets.json:verdance.hubs[fairground].piece.line
+msgid "The Big Wheel's power cell. It turned that wheel for forty summers. It can lift a rocket."
+msgstr "[Ţĥé Bîĝ Ŵĥééļ'š þôŵéŕ çéļļ. Îţ ţûŕñéð ţĥàţ ŵĥééļ ƒôŕ ƒôŕţý šûmméŕš. Îţ çàñ ļîƒţ à ŕôçķéţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets.json:verdance.hubs[stack_works].piece.line
+msgid "Rocket fuel, still sealed. They filled it for the last launch and kept some back."
+msgstr "[Ŕôçķéţ ƒûéļ, šţîļļ šéàļéð. Ţĥéý ƒîļļéð îţ ƒôŕ ţĥé ļàšţ ļàûñçĥ àñð ķéþţ šômé bàçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/story_reasons.json:goal_reasons
+msgid "The more ground is clean, the more the crews can keep clean without you."
+msgstr "[Ţĥé môŕé ĝŕôûñð îš çļéàñ, ţĥé môŕé ţĥé çŕéŵš çàñ ķééþ çļéàñ ŵîţĥôûţ ýôû. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/story_reasons.json:goal_reasons
+msgid "Green is spreading between the towns. The Cradle can see it from up here."
+msgstr "[Ĝŕééñ îš šþŕéàðîñĝ béţŵééñ ţĥé ţôŵñš. Ţĥé Çŕàðļé çàñ šéé îţ ƒŕôm ûþ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/story_reasons.json:goal_reasons
+msgid "A quarter clean, and Verdance can look after itself. Then we fly on."
+msgstr "[À qûàŕţéŕ çļéàñ, àñð Véŕðàñçé çàñ ļôôķ àƒţéŕ îţšéļƒ. Ţĥéñ ŵé ƒļý ôñ. ~~~~~~~~~~~~~~~~~~~~~]"

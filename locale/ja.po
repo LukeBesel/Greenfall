@@ -712,23 +712,23 @@ msgstr "すべての売値が x%s になった。"
 msgid "Signal: %d of %d bases"
 msgstr "電波：基地 %d / %d"
 
-#: planet/sites/hub_plan.gd:364 planet/sites/hub_plan.gd:339 planet/sites/hub_plan.gd:354
+#: planet/sites/hub_plan.gd:364 planet/sites/hub_plan.gd:339 planet/sites/hub_plan.gd:354 planet/sites/hub_plan.gd:340
 msgid "+%s Cubes"
 msgstr "+%s キューブ"
 
-#: planet/sites/hub_plan.gd:366 planet/sites/hub_plan.gd:341 planet/sites/hub_plan.gd:356
+#: planet/sites/hub_plan.gd:366 planet/sites/hub_plan.gd:341 planet/sites/hub_plan.gd:356 planet/sites/hub_plan.gd:342
 msgid "+%d Parts"
 msgstr "+%d パーツ"
 
-#: planet/sites/hub_plan.gd:368 planet/sites/hub_plan.gd:343 planet/sites/hub_plan.gd:358
+#: planet/sites/hub_plan.gd:368 planet/sites/hub_plan.gd:343 planet/sites/hub_plan.gd:358 planet/sites/hub_plan.gd:344
 msgid "+%d Seeds"
 msgstr "+%d 種"
 
-#: planet/sites/hub_plan.gd:372 planet/sites/hub_plan.gd:347 planet/sites/hub_plan.gd:362
+#: planet/sites/hub_plan.gd:372 planet/sites/hub_plan.gd:347 planet/sites/hub_plan.gd:362 planet/sites/hub_plan.gd:348
 msgid "New: %s"
 msgstr "新しい：%s"
 
-#: planet/sites/hub_plan.gd:376 planet/sites/hub_plan.gd:351 planet/sites/hub_plan.gd:366
+#: planet/sites/hub_plan.gd:376 planet/sites/hub_plan.gd:351 planet/sites/hub_plan.gd:366 planet/sites/hub_plan.gd:352
 msgid "New Lumi design: %s"
 msgstr "Lumi の新デザイン：%s"
 
@@ -1603,11 +1603,11 @@ msgstr "E   作業台を直す"
 msgid "E   Open the workbench"
 msgstr "E   作業台を開く"
 
-#: scenes/slice_orbit.gd:1090 scenes/slice_orbit.gd:1058 scenes/slice_orbit.gd:1086
+#: scenes/slice_orbit.gd:1090 scenes/slice_orbit.gd:1058 scenes/slice_orbit.gd:1086 scenes/slice_orbit.gd:1061
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "アップグレードには作業台が必要。基地に戻ろう。"
 
-#: scenes/slice_orbit.gd:1190 systems/camp/camp.gd:250 scenes/slice_orbit.gd:1158 systems/camp/camp.gd:252 systems/camp/camp.gd:251 scenes/slice_orbit.gd:1186
+#: scenes/slice_orbit.gd:1190 systems/camp/camp.gd:250 scenes/slice_orbit.gd:1158 systems/camp/camp.gd:252 systems/camp/camp.gd:251 scenes/slice_orbit.gd:1186 scenes/slice_orbit.gd:1161
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "作業台が直った！そばで %s を押してアップグレードを買おう。"
 
@@ -2081,7 +2081,7 @@ msgstr "エンジンがやられた。追いかけられない。"
 msgid "Lumi— I will find you— I will find—"
 msgstr "Lumi— 必ず見つける— 必ず見つ—"
 
-#: story/objectives.gd:338 story/objectives.gd:305 story/objectives.gd:282
+#: story/objectives.gd:338 story/objectives.gd:305 story/objectives.gd:282 story/objectives.gd:307
 msgid "Reward: %s"
 msgstr "報酬：%s"
 
@@ -2089,7 +2089,7 @@ msgstr "報酬：%s"
 msgid "Clean the hexes round this base."
 msgstr "この基地のまわりのヘックスを きれいにしよう。"
 
-#: story/objectives.gd:663 story/objectives.gd:578 story/objectives.gd:554
+#: story/objectives.gd:663 story/objectives.gd:578 story/objectives.gd:554 story/objectives.gd:585
 msgid "Goal complete  ·  %s"
 msgstr "目標達成  ·  %s"
 
@@ -2097,7 +2097,7 @@ msgstr "目標達成  ·  %s"
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "ベーラーを取り付けた。胸をいっぱいにして、[%s] を押してベールを作ろう。"
 
-#: story/objectives.gd:1431 story/objectives.gd:1708 tools/walk_opening.gd:1052 story/objectives.gd:1105 story/objectives.gd:1343 tools/walk_opening.gd:1040 tools/walk_opening.gd:1031 tools/walk_opening.gd:1032 story/objectives.gd:1079 story/objectives.gd:1320
+#: story/objectives.gd:1431 story/objectives.gd:1708 tools/walk_opening.gd:1052 story/objectives.gd:1105 story/objectives.gd:1343 tools/walk_opening.gd:1040 tools/walk_opening.gd:1031 tools/walk_opening.gd:1032 story/objectives.gd:1079 story/objectives.gd:1320 story/objectives.gd:1222 story/objectives.gd:1460
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "胸がいっぱい。[%s] を押してベールを作ろう。"
 
@@ -2109,7 +2109,7 @@ msgstr "近くにロボットのパーツが埋まっている。「埋もれた
 msgid "A robot part is buried nearby. Walk toward it. When it beeps, dig."
 msgstr "近くにロボットのパーツが埋まっている。そっちへ歩こう。ピッと鳴ったら掘ろう。"
 
-#: story/objectives.gd:1709 story/objectives.gd:1344 story/objectives.gd:1321
+#: story/objectives.gd:1709 story/objectives.gd:1344 story/objectives.gd:1321 story/objectives.gd:1461
 msgid "Your chest is full. Bring it to the bin."
 msgstr "胸がいっぱい。ゴミ箱へ運ぼう。"
 
@@ -2117,23 +2117,23 @@ msgstr "胸がいっぱい。ゴミ箱へ運ぼう。"
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr "重すぎる。作業台でリフト力を買おう。"
 
-#: story/objectives.gd:1738 story/objectives.gd:1380 story/objectives.gd:1349
+#: story/objectives.gd:1738 story/objectives.gd:1380 story/objectives.gd:1349 story/objectives.gd:1497
 msgid "Your chest is full. Follow the beam to this base's bin."
 msgstr "むねのタンクがいっぱい。ビームをたどって、この基地のゴミ箱へ。"
 
-#: story/objectives.gd:1738 story/objectives.gd:1380 story/objectives.gd:1349
+#: story/objectives.gd:1738 story/objectives.gd:1380 story/objectives.gd:1349 story/objectives.gd:1497
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "胸がいっぱい。おうちへ帰ろう。ゴミ箱は高い煙の下だよ。"
 
-#: story/objectives.gd:1744 tools/walk_travel.gd:404 story/objectives.gd:1386 tools/walk_travel.gd:360 story/objectives.gd:1355 tools/walk_travel.gd:371
+#: story/objectives.gd:1744 tools/walk_travel.gd:404 story/objectives.gd:1386 tools/walk_travel.gd:360 story/objectives.gd:1355 tools/walk_travel.gd:371 story/objectives.gd:1503
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "ゴミのかたまりを、この基地のゴミ箱の横のはかりへ運ぼう。"
 
-#: story/objectives.gd:1747 story/objectives.gd:1387 story/objectives.gd:1356
+#: story/objectives.gd:1747 story/objectives.gd:1387 story/objectives.gd:1356 story/objectives.gd:1504
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "ベールをおうちへ運ぼう。はかりは高い煙の下だよ。"
 
-#: story/objectives.gd:1753 ui/settings_panel.gd:873 story/objectives.gd:1387 ui/settings_panel.gd:854 story/objectives.gd:1356
+#: story/objectives.gd:1753 ui/settings_panel.gd:873 story/objectives.gd:1387 ui/settings_panel.gd:854 story/objectives.gd:1356 story/objectives.gd:1504
 msgid "Carry your bale to the scale by the bin."
 msgstr "ベールをゴミ箱のそばのはかりへ運ぼう。"
 
@@ -2141,15 +2141,15 @@ msgstr "ベールをゴミ箱のそばのはかりへ運ぼう。"
 msgid "Dig up parts, or find them in trash."
 msgstr "パーツを掘り出すか、ゴミの中から見つけよう。"
 
-#: story/objectives.gd:1775 story/objectives.gd:1403 story/objectives.gd:1372
+#: story/objectives.gd:1775 story/objectives.gd:1403 story/objectives.gd:1372 story/objectives.gd:1520
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "ロケットは発着場で待っている。リストの一番上がホームだ。"
 
-#: story/objectives.gd:1776 story/objectives.gd:1404 story/objectives.gd:1373
+#: story/objectives.gd:1776 story/objectives.gd:1404 story/objectives.gd:1373 story/objectives.gd:1521
 msgid "Head home: follow the beam to the tall smoke."
 msgstr "おうちへ帰ろう。光の柱を追って高い煙のところへ。"
 
-#: story/objectives.gd:1787 story/objectives.gd:1415 story/objectives.gd:1384
+#: story/objectives.gd:1787 story/objectives.gd:1415 story/objectives.gd:1384 story/objectives.gd:1532
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "ここには拾うものがない。もっとゴミのあるところへ歩こう。"
 
@@ -4925,7 +4925,7 @@ msgstr "の土地を取り戻した  ·  陸のヘックス %s / %s"
 msgid "[k]Drag to spin   ·   Wheel to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr "[k]ドラッグで回転   ·   ホイールでズーム   ·   [/k][p]{@look}  回転     {zoom_out}{zoom_in}  ズーム     [/p]{open_globe}  閉じる"
 
-#: ui/goals_panel.gd:232 ui/list_detail.gd:547 ui/objective_card.gd:428 ui/goals_panel.gd:231 ui/list_detail.gd:509 ui/objective_card.gd:358 ui/list_detail.gd:541 ui/objective_card.gd:458 ui/list_detail.gd:511
+#: ui/goals_panel.gd:232 ui/list_detail.gd:547 ui/objective_card.gd:428 ui/goals_panel.gd:231 ui/list_detail.gd:509 ui/objective_card.gd:358 ui/list_detail.gd:541 ui/objective_card.gd:458 ui/list_detail.gd:511 ui/objective_card.gd:389
 msgid "DONE"
 msgstr "完了"
 
@@ -6171,7 +6171,7 @@ msgstr "{ui_cancel}  閉じる"
 msgid "No other bases found yet."
 msgstr "ほかの基地はまだ見つかっていない。"
 
-#: ui/rocket_picker.gd:153 story/objectives.gd:1493
+#: ui/rocket_picker.gd:153 story/objectives.gd:1493 story/objectives.gd:1619
 msgid "%.1f km"
 msgstr "%.1f km"
 
@@ -16863,15 +16863,15 @@ msgstr "E   ここでロケットを作る（%s）"
 msgid "The rocket needs %s."
 msgstr "ロケットには %s が必要です。"
 
-#: story/objectives.gd:1372
+#: story/objectives.gd:1372 story/objectives.gd:1489
 msgid "Your chest is full. %s has a bin too."
 msgstr "チェストがいっぱいです。%s にもゴミ箱があります。"
 
-#: story/objectives.gd:1376
+#: story/objectives.gd:1376 story/objectives.gd:1493
 msgid "Carry your bale on to %s. It has a scale."
 msgstr "ベールを %s まで運ぼう。はかりがあります。"
 
-#: story/objectives.gd:1494
+#: story/objectives.gd:1494 story/objectives.gd:1620
 msgid "%d m"
 msgstr "%d m"
 
@@ -17014,6 +17014,146 @@ msgstr "ボットベイでロボットを作ろう"
 #: planet/sites/hub_purpose.gd:277
 msgid "Build robots at the Bot Bay: %d / %d"
 msgstr "ボットベイでロボットを作ろう: %d / %d"
+
+#: story/chapters.gd:123
+msgid "Chapter %d · %s"
+msgstr "第%d章 · %s"
+
+#: data/chapters.json:verdance[crash_yard].title
+msgid "The crash yard"
+msgstr "墜落地点"
+
+#: data/chapters.json:verdance[crash_yard].line
+msgid "Start with the yard, Lumi. One load at a time."
+msgstr "まずはこの広場から、Lumi。一回ずつでいいよ。"
+
+#: data/chapters.json:verdance[crash_yard].done
+msgid "The old base has power again."
+msgstr "古い基地に電気が戻った。"
+
+#: data/chapters.json:verdance[voice].title
+msgid "A voice on the air"
+msgstr "電波にのった声"
+
+#: data/chapters.json:verdance[voice].line
+msgid "Power's back. Now a signal, so we can talk."
+msgstr "電気が戻ったね。次は信号。そうすれば話せる。"
+
+#: data/chapters.json:verdance[voice].done
+msgid "WREN can reach you, and Glim is back."
+msgstr "WRENの声が届き、Glimも戻ってきた。"
+
+#: data/chapters.json:verdance[first_crew].title
+msgid "The first crew"
+msgstr "はじめての仲間"
+
+#: data/chapters.json:verdance[first_crew].line
+msgid "This base used to build robots. It still remembers how."
+msgstr "この基地は昔ロボットを作っていた。やり方はまだ覚えてる。"
+
+#: data/chapters.json:verdance[first_crew].done
+msgid "Three robots now work on their own."
+msgstr "これで3台のロボットが自分で働いている。"
+
+#: data/chapters.json:verdance[coast].title
+msgid "The walk to the coast"
+msgstr "海岸への道"
+
+#: data/chapters.json:verdance[coast].line
+msgid "You've done all you can here for now."
+msgstr "ここでできることは、今はもう全部やったね。"
+
+#: data/chapters.json:verdance[coast].done
+msgid "Garden Row is awake, and a rocket stands on its pad."
+msgstr "ガーデン通りが目を覚まし、発射台にはロケットが立っている。"
+
+#: data/chapters.json:verdance[by_air].title
+msgid "Bases by air"
+msgstr "空から基地へ"
+
+#: data/chapters.json:verdance[by_air].line
+msgid "No more long walks, Lumi. The rocket can carry you now."
+msgstr "もう長く歩かなくていいよ、Lumi。これからはロケットが運んでくれる。"
+
+#: data/chapters.json:verdance[by_air].done
+msgid "All six bases are awake again."
+msgstr "6つの基地がすべて目を覚ました。"
+
+#: data/chapters.json:verdance[quarter].title
+msgid "A quarter of Verdance"
+msgstr "Verdanceの4分の1"
+
+#: data/chapters.json:verdance[quarter].line
+msgid "Six bases, six crews. Now we clean the land between them."
+msgstr "6つの基地に、6つの仲間。次はその間の土地をきれいにしよう。"
+
+#: data/chapters.json:verdance[quarter].done
+msgid "A quarter of Verdance is clean."
+msgstr "Verdanceの4分の1がきれいになった。"
+
+#: data/chapters.json:verdance[off_ground].title
+msgid "Off the ground"
+msgstr "地上をはなれて"
+
+#: data/chapters.json:verdance[off_ground].line
+msgid "Verdance is on its way back. Other worlds still need you."
+msgstr "Verdanceは元に戻りつつある。ほかの星も、まだ助けを待ってる。"
+
+#: data/chapters.json:verdance[off_ground].done
+msgid "The rocket can leave Verdance now."
+msgstr "ロケットはもうVerdanceを出られる。"
+
+#: data/goals.json:goals[pct_17].text
+msgid "Clean Verdance to 17%"
+msgstr "Verdanceを17%きれいにする"
+
+#: data/goals.json:goals[pct_21].text
+msgid "Clean Verdance to 21%"
+msgstr "Verdanceを21%きれいにする"
+
+#: data/goals.json:goals[pct_25].text
+msgid "Clean a quarter of Verdance"
+msgstr "Verdanceの4分の1をきれいにする"
+
+#: data/goals.json:goals[pct_25].short
+msgid "Clean Verdance to 25%"
+msgstr "Verdanceを25%きれいにする"
+
+#: data/planets.json:verdance.hubs[garden_row].piece.name
+msgid "Repair Parts"
+msgstr "修理パーツ"
+
+#: data/planets.json:verdance.hubs[garden_row].piece.line
+msgid "Repair parts from the old sheds. Enough to patch the rocket and fly low."
+msgstr "古い物置の修理パーツだ。ロケットを直して、低く飛ぶには足りる。"
+
+#: data/planets.json:verdance.hubs[gantry_works].piece.line
+msgid "Hull plates from the crane yard. This frame will not fold."
+msgstr "クレーン置き場の船体プレートだ。このフレームなら折れない。"
+
+#: data/planets.json:verdance.hubs[signal_heights].piece.line
+msgid "The mast's star chart. It still knows where the stars are."
+msgstr "マストの星図だ。星の場所をまだ覚えている。"
+
+#: data/planets.json:verdance.hubs[fairground].piece.line
+msgid "The Big Wheel's power cell. It turned that wheel for forty summers. It can lift a rocket."
+msgstr "観覧車の電力セルだ。40回の夏、あの輪を回してきた。ロケットだって持ち上げられる。"
+
+#: data/planets.json:verdance.hubs[stack_works].piece.line
+msgid "Rocket fuel, still sealed. They filled it for the last launch and kept some back."
+msgstr "ロケット燃料、まだ封がしてある。最後の打ち上げ用に詰めて、少し取っておいたんだ。"
+
+#: data/story_reasons.json:goal_reasons
+msgid "The more ground is clean, the more the crews can keep clean without you."
+msgstr "きれいな土地が増えるほど、ロボットたちだけで守れる場所も増える。"
+
+#: data/story_reasons.json:goal_reasons
+msgid "Green is spreading between the towns. The Cradle can see it from up here."
+msgstr "町と町のあいだに緑が広がっている。Cradle号からも見えるよ。"
+
+#: data/story_reasons.json:goal_reasons
+msgid "A quarter clean, and Verdance can look after itself. Then we fly on."
+msgstr "4分の1がきれいになれば、Verdance は自分でやっていける。そうしたら次へ飛ぼう。"
 
 #~ msgid "Bases restored: %d of %d"
 #~ msgstr "復旧した基地：%d / %d"
@@ -22338,3 +22478,12 @@ msgstr "ボットベイでロボットを作ろう: %d / %d"
 
 #~ msgid "Supply Drop! A crate landed %s of you. Clear the junk around it."
 #~ msgstr "補給投下！君の%sに箱が落ちた。周りのゴミを片付けよう。"
+
+#~ msgid "Six bases are awake. Help their crews clean the land between them."
+#~ msgstr "6つの基地が目覚めた。あいだの土地をロボットたちと一緒にきれいにしよう。"
+
+#~ msgid "The air is clearing over the towns. Keep the crews busy."
+#~ msgstr "町の上の空気が澄んできた。ロボットたちを働かせ続けよう。"
+
+#~ msgid "A quarter clean, and the robots can keep it going. Then we fly on."
+#~ msgstr "4分の1がきれいになれば、あとはロボットが続けてくれる。そうしたら次へ飛ぼう。"

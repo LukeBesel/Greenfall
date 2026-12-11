@@ -1,0 +1,54 @@
+{
+  "_doc": "[chapters] The journey in chapters, per planet id (story/chapters.gd). Each chapter starts at a story step (data/objectives.json id) or a goal (data/goals.json id) and lasts until the next one starts; goals off the main path belong to the last chapter whose start was passed. The objective card shows 'Chapter N · title' above the step. When a step completes in play and the next one starts a new chapter, the completion notice ends with the finished chapter's 'done' line, and WREN says the new chapter's 'line' once as its first step shows (only if her tower carries her then). A planet with no entry shows no chapters. Lines: WREN's voice, short and plain, under 70 characters.",
+  "verdance": [
+    {
+      "id": "crash_yard",
+      "title": "The crash yard",
+      "starts_at": "dump3",
+      "line": "Start with the yard, Lumi. One load at a time.",
+      "done": "The old base has power again."
+    },
+    {
+      "id": "voice",
+      "title": "A voice on the air",
+      "starts_at": "tower",
+      "line": "Power's back. Now a signal, so we can talk.",
+      "done": "WREN can reach you, and Glim is back."
+    },
+    {
+      "id": "first_crew",
+      "title": "The first crew",
+      "starts_at": "bench2",
+      "line": "This base used to build robots. It still remembers how.",
+      "done": "Three robots now work on their own."
+    },
+    {
+      "id": "coast",
+      "title": "The walk to the coast",
+      "starts_at": "hub_fly_2",
+      "line": "You've done all you can here for now.",
+      "done": "Garden Row is awake, and a rocket stands on its pad."
+    },
+    {
+      "id": "by_air",
+      "title": "Bases by air",
+      "starts_at": "hub_fly_3",
+      "line": "No more long walks, Lumi. The rocket can carry you now.",
+      "done": "All six bases are awake again."
+    },
+    {
+      "id": "quarter",
+      "title": "A quarter of Verdance",
+      "starts_at": "pct_17",
+      "line": "Six bases, six crews. Now we clean the land between them.",
+      "done": "A quarter of Verdance is clean."
+    },
+    {
+      "id": "off_ground",
+      "title": "Off the ground",
+      "starts_at": "home_drive_5",
+      "line": "Verdance is on its way back. Other worlds still need you.",
+      "done": "The rocket can leave Verdance now."
+    }
+  ]
+}

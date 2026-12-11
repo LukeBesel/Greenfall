@@ -27,3 +27,6 @@ godot-dl/
 /screenshots/.check_exit.lock
 /screenshots/.check_exit_print.lock
 /screenshots/check_exit_job_*.code
+
+# Translation draft scratch files (tools/l10n_merge_draft.py input; merged into locale/*.po)
+.l10n_work/

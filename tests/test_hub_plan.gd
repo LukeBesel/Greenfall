@@ -103,7 +103,7 @@ func test_wake_gives_the_hubs_gift_once() -> void:
 	var cubes0: float = GameState.get_currency("cubes").to_float()
 	var lines: Array[String] = HubPlan.wake("verdance", 9)
 	assert_true(HubPlan.woken(9))
-	assert_true(bool(GameState.flags.get("rocket_piece_seeds", false)))
+	assert_true(bool(GameState.flags.get("rocket_piece_repair", false)), "Garden Row, the crash town: the wreck's repair parts")
 	assert_true(bool(GameState.flags.get("hub_woken_9", false)))
 	assert_almost_eq(GameState.get_currency("cubes").to_float() - cubes0, 3000.0, 0.01, "[v13goals] its gift is cubes now")
 	assert_true(Research.has("wild_mint"), "Garden Row brings the mint (it grows by itself)")
@@ -210,3 +210,14 @@ func test_wake_gains_are_one_line() -> void:
 	assert_eq(HubPlan.gain_line([] as Array[String]), "")
 	var src: String = FileAccess.get_file_as_string("res://planet/sites/hub_purpose.gd")
 	assert_false("for ln: String in lines" in src, "the wake sends its gains as one toast (HubPlan.gain_line)")
+## [missions] A rocket piece with its own found line says that line on the wake, in place of the plain
+## "Rocket piece: <name>" (one line either way: no extra toast); a piece without one keeps the plain line.
+func test_a_rocket_piece_says_its_own_line() -> void:
+	var lines: Array[String] = HubPlan.wake("verdance", 7)  # Gantry Works: the hull plates
+	assert_true(bool(GameState.flags.get("rocket_piece_plates", false)))
+	assert_has(lines, "Hull plates from the crane yard. This frame will not fold.")
+	for l: String in lines:
+		assert_false(l.begins_with("Rocket piece:"), "the plain line is replaced, not added to: %s" % l)
+	for s: int in [9, 8, 2, 4]:  # every town's piece on Verdance says what it is
+		var pc: Variant = HubPlan.entry("verdance", s).get("piece", null)
+		assert_true(pc is Dictionary and str((pc as Dictionary).get("line", "")) != "", "site %d's piece has its found line" % s)

@@ -52,6 +52,8 @@ JSON_RULES: dict[str, dict] = {
     "treasures.json": {"keys": COMMON_KEYS | {"note", "done"}},  # [treasures] the finds' notes and the set letter
     "research.json": {"keys": COMMON_KEYS | {"line"}},  # WREN's line when new robot plans arrive (systems/research.gd)
     "homeward.json": {"keys": COMMON_KEYS | {"map_line", "drive_lines", "home_line", "line", "hint"}},  # [v7play] the release gate ("closed"); [end] the ending
+    "planets.json": {"keys": COMMON_KEYS | {"line"}},  # [missions] a rocket piece's found line  # [v7play] the release gate ("closed")
+    "chapters.json": {"keys": COMMON_KEYS | {"line", "done"}},  # [chapters] WREN's chapter line, the done line
     # Data-only files: nothing player-facing (asset lists, tuning, Steam API stat names).
     "assets.json": {"skip": True},
     "intro_shots.json": {"skip": True},  # [v10guide] the film's shot table: "lines" holds line ids (story/intro.gd has the text)

@@ -35,7 +35,7 @@ const RETIRED_FRONTIER_STATS: Array[String] = ["sandstorms", "drain_stages", "he
 
 func test_every_goal_type_is_known_and_its_key_exists() -> void:
 	var known: Array[String] = ["stat", "earned", "upgrade", "robot", "tier", "zone", "hub_level", "hex_level", "flag", "districts",
-		"research", "bases_l5", "frontier_base", "frontier_growing"]
+		"research", "bases_l5", "frontier_base", "frontier_growing", "planet_pct"]
 	var code: String = _all_code()
 	var ids: Dictionary = {}
 	for g: Dictionary in Economy.read_json("res://data/goals.json")["goals"]:
