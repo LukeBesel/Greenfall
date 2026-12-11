@@ -316,6 +316,17 @@ art direction's palette. Next: junk heaps and clusters, kit plastics, forecourts
 - **9 Dec:** audits made steady (target count 1426 on 3 hubs, 5746 on 10; site-reach hub 1 10015 m2: they measured too early, the world never differed; QA V18); the opening walk's digbale step empties Lumi's hands first (V19); new dev checks `--cam-wall` (play camera never in or behind a wall, V20), `--bale-spots` (a bale by every station is picked up: the workbench is not, V21, with the feel track), `--mesh-at` (drawn vs solid at a spot, V23); outpost ruins batched: colliders and repair as before (V22).
 - **Open:** V21 the workbench takes E from a bale in reach; V23 Lumi passes through the pod's open hatch door and the broken bench's slumped pegboard (small, in the opening's path: not changed); `--bale-spots` and `--cam-wall` are not in check_exit.
 
+### Track A3 art-bases, stages 2-3, 9 Dec
+Owner's rule kept: nothing is lit on landing. Fixing a workbench (the start yard's or a far base's) brings its base alive in
+one beat: the bench's storm lantern and the bin bay's lamp stutter on together (0.5 s dark, 0.65 s stutter, steady from 1.15 s;
+`YardArt.FIX_DARK_S`, the sound `bench_on` is timed to it), a far base's pad-edge lenses follow. Far bases have the Settlers'
+field bench (`YardArt.field_bench`) in place of the orange stand-in. Yard lights: no shadows, fade from 40 m, on Low only pool
+lights. Thin kit parts are drawn without bevels: workbench 22.1k -> 8.4k triangles, Bot Bay 31.1k -> 11.4k. Pad arrows worn.
+Look tools: `tools/base_shots.sh OUT --base-shots-fix` with `FIXED_FPS=30` (frames across the fix),
+`--faryard-look=PREFIX --faryard-look-time=T` (a far base at its own local time, before and after waking).
+Boards: `docs/art/bases/stage2_first_night.jpg`, `stage3_far_bases.jpg`. Open: Air Scrubber in the yard (needs a collider:
+G3), rocket Mk II-VII / Locker paints / lift-fan disc, `--faryard-look-time` does not give night at every base (Bus Depot).
+
 ## Hand-off, 26 Nov 2026 (the owner's usage ran out; all helpers stopped)
 
 Main line `claude/kind-wright-rhxixd` (PR #1) at a15039c, CI green, published as the rolling `latest` release on 26 Nov

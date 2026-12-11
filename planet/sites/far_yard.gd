@@ -203,6 +203,7 @@ func _make(i: int) -> void:
 	root.add_child(bay)
 	_bays[i] = bay
 	YardSite.bay_power(bay, FarYard.is_built(i, "bench"))  # [art-bases] dark until this base's workbench is awake
+	_pad_lights(i, FarYard.is_built(i, "bench"))
 	var ia: Interactables = so.w.get("interactables") as Interactables
 	for id: String in ORDER:
 		var sp: Array = SPOTS[id]
@@ -260,12 +261,38 @@ func _block(i: int) -> void:
 	crew.set_obstacles("faryard%d" % i, SphereObstacles.circles(root, crew.surface))
 
 
+## [art-bases] The deck-edge lenses of base i's pad (OutpostPad.power_pad): on once its workbench is awake.
+func _pad_lights(i: int, on: bool) -> void:
+	var pf: Node = sm.prefab(i)
+	if pf == null or not is_inside_tree():
+		return
+	for n: Node in get_tree().get_nodes_in_group(OutpostPad.GROUP):
+		if n is MeshInstance3D and pf.is_ancestor_of(n):
+			OutpostPad.power_pad(n as MeshInstance3D, on)
+
+
 ## The machine on its spot (hidden until built; the Bot Bay shows itself).
 func _stand(i: int, id: String, holder: Node3D) -> void:
 	var m: Node3D
 	match id:
 		"bench":
-			m = sites.purpose.make_bench()
+			# [art-bases] The Settlers' field bench (YardArt.field_bench) with its storm lantern, where
+			# hub_purpose's stand-in stood: the same solid box, layer and size.
+			m = Node3D.new()
+			m.name = "FieldBench"
+			var fb: MeshInstance3D = YardArt.field_bench().mi(0.12, "Body")
+			m.add_child(fb)
+			fb.add_child(YardArt.bench_lantern(Vector3(-0.62, 0.93, 0.16)).mi(0.12, "Lantern"))
+			YardArt.set_powered(fb, FarYard.is_built(i, "bench"))
+			var sb := StaticBody3D.new()
+			sb.collision_layer = 1
+			var cs := CollisionShape3D.new()
+			var bs := BoxShape3D.new()
+			bs.size = Vector3(1.7, 1.0, 0.9)
+			cs.shape = bs
+			cs.position = Vector3(0, 0.5, 0)
+			sb.add_child(cs)
+			m.add_child(sb)
 			var sign_mi: MeshInstance3D = MachineArt.sign_post("workbench", 2.3).mi(0.15, "Sign")
 			sign_mi.position = Vector3(-1.2, 0, -0.3)
 			m.add_child(sign_mi)
@@ -325,9 +352,17 @@ func build(i: int, id: String, free: bool = false) -> bool:
 		EventBus.toast.emit(tr("Building it needs %s.") % Currencies.cost_text(c), "hint")
 		return false
 	FarYard.mark_built(i, id)
-	if id == "bench":
-		YardSite.bay_power(_bays.get(i) as Node, true)
 	var m: Node3D = _models.get("%d:%s" % [i, id]) as Node3D
+	if id == "bench":  # [art-bases] this base comes alive: the bench's lantern and the bin bay's lamp, one beat
+		var bay_post: Node = (_bays.get(i) as Node).get_node_or_null("BayLamp") if _bays.has(i) else null
+		if bay_post:
+			bay_post.set_meta("bay_on", true)
+			YardArt.flicker_on(self, bay_post, YardArt.FIX_DARK_S, true)
+		if m and m.get_node_or_null("Body"):
+			YardArt.flicker_on(self, m.get_node("Body"), YardArt.FIX_DARK_S, true)
+		var tw: Tween = create_tween()  # the pad's deck-edge lenses come on as the lamps hold
+		tw.tween_interval(YardArt.FIX_DARK_S + 0.65)
+		tw.tween_callback(func() -> void: _pad_lights(i, true))
 	if m and id != "bot_bay":
 		_show(m, true)
 		m.scale = Vector3(1, 0.05, 1)  # it rises out of its marked spot
@@ -360,6 +395,14 @@ func _dev_look(i: int) -> void:
 	var root: Node3D = _roots[i] as Node3D
 	var pad: Transform3D = sm.pad_xf(i)
 	await DevHooks.wait_wall_for(DevHooks.get_f("faryard-look-wait", 8.0))
+	if DevHooks.has("faryard-look-time"):  # [art-bases] the local time at THIS base (0 midnight, 0.5 noon, 0.735 dusk): each base has its own sun
+		var sky: Variant = so.w.get("sky_director")
+		if sky is SkyDirector and p:
+			var t: float = DevHooks.get_f("faryard-look-time", 0.5)
+			(sky as SkyDirector).time_of_day = t
+			(sky as SkyDirector).spin = SkyDirector.spin_for_local_time(t, pad.origin)
+			(sky as SkyDirector).frozen = true
+		await DevHooks.wait_wall_for(3.0)
 	var looks: Array = [["rocket", pad * Vector3(4.5, 0, 3.0), pad.origin],
 		["pad", root.global_transform * Vector3(4.0, 0, 9.5), root.global_transform * Vector3(-6.0, 0, 1.0)]]
 	for lk: Array in looks:
@@ -368,6 +411,22 @@ func _dev_look(i: int) -> void:
 		await RenderingServer.frame_post_draw
 		DevHooks.save_viewport("%s_%s.png" % [pre, lk[0]])
 		print("[faryard] look %s: prompt '%s'" % [lk[0], str(p.prompt) if p else "-"])
+	build(i, "bench", true)  # [art-bases] the same two views once this base's bench is awake (lantern, bin bay lamp)
+	var fb0: Node = (_models.get("%d:bench" % i) as Node).get_node_or_null("Body")
+	for f: int in 600:  # the lamps' warm-up runs in game time: a software render takes many frames for 1.15 s
+		if fb0 == null or bool(fb0.get_meta("kit_powered", false)):
+			break
+		await get_tree().process_frame
+	for lk: Array in looks:
+		_dev_stand(p, cam, lk[1], lk[2])
+		await DevHooks.wait_wall_for(4.0)
+		await RenderingServer.frame_post_draw
+		DevHooks.save_viewport("%s_%s_awake.png" % [pre, lk[0]])
+		var bm: Node = (_models.get("%d:bench" % i) as Node).get_node_or_null("Body")
+		var bp: Node = (_bays.get(i) as Node).get_node_or_null("BayLamp")
+		var bl: Light3D = bp.get_node_or_null("BayLight") as Light3D if bp else null
+		print("[faryard] awake %s: bench powered %s, bay on %s, bay light visible %s energy %.2f, paused %s" % [lk[0], str(bm.get_meta("kit_powered", "?")) if bm else "-",
+			str(bp.get_meta("bay_on", "?")) if bp else "-", str(bl.visible) if bl else "-", bl.light_energy if bl else -1.0, str(get_tree().paused)])
 	for id: String in ORDER:
 		build(i, id, true)
 	await DevHooks.wait_wall_for(2.0)

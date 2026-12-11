@@ -152,7 +152,6 @@ func _build(bench: Node3D) -> void:
 		light.spot_range = 11.0
 		light.spot_angle = 62.0
 		YardArt.night_light(light, YardArt.LAMP_ENERGY)
-		light.shadow_enabled = i == 0
 		light.rotation_degrees = Vector3(-90, 0, 0)
 		holder.add_child(light)
 		if i == 0:
@@ -258,7 +257,7 @@ func _on_bench_lit(bench: Node3D) -> void:
 		return
 	post.set_meta("bay_on", true)
 	_bay_fix_t = YardArt.FIX_DARK_S + 1.0
-	YardArt.flicker_on(self, post, YardArt.FIX_DARK_S)
+	YardArt.flicker_on(self, post, YardArt.FIX_DARK_S, true)
 
 
 func _process(delta: float) -> void:
