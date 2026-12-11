@@ -16,8 +16,10 @@ uniform float far_from = 30.0;
 uniform float far_to = 110.0;
 uniform float far_amt = 0.45;
 uniform float rough = 0.8;
+uniform float sink = 0.012;
 
 varying float v_h;
+varying float v_age;
 varying float v_far;
 
 void vertex() {
@@ -25,15 +27,25 @@ void vertex() {
 	vec3 up_w = dot(origin, origin) > 1.0 ? normalize(origin) : vec3(0.0, 1.0, 0.0);
 	mat3 m3 = mat3(MODEL_MATRIX);
 	float sc = length(m3[0]);
-	vec3 up_l = normalize(up_w * m3);
+	// Collapsed MultiMesh slots have a zero basis. Keep their vertices finite.
+	vec3 up_l = up_w * m3;
+	up_l /= max(length(up_l), 0.001);
 	v_h = (dot(VERTEX - box_center, up_l) + dot(abs(up_l), box_half)) * sc;
+	// The random heading varies the sun bleaching. It stays the same
+	// across draw distances and when a piece shrinks or slides.
+	vec3 axis = m3[0] / max(sc, 0.001);
+	v_age = 0.5 + 0.5 * dot(axis, normalize(vec3(0.73, 1.17, 0.49)));
 	v_far = smoothstep(far_from, far_to, distance(origin, CAMERA_POSITION_WORLD)) * far_amt;
+	VERTEX -= up_l * (sink / max(sc, 0.001));
 }
 
 void fragment() {
-	vec3 c = pow(COLOR.rgb, vec3(2.2));  // stored sRGB (JunkFarSingle)
+	// JunkFarSingle stores sRGB vertex colours. Match the near texture
+	// sampling path on both Compatibility and linear renderers.
+	vec3 c = OUTPUT_IS_SRGB ? COLOR.rgb : pow(COLOR.rgb, vec3(2.2));
 	float l = dot(c, vec3(0.299, 0.587, 0.114));
-	c = mix(vec3(l), c, sat) * val;
+	c = mix(vec3(l), c, sat * (1.0 - 0.19 * v_age)) * val;
+	c *= mix(vec3(0.88, 0.85, 0.81), vec3(1.09, 1.07, 1.03), v_age);
 	c = mix(c, dust, dust_amt);
 	float climb = 1.0 - smoothstep(0.0, dirt_h, v_h);
 	c = mix(c, dirt, climb * 0.72);

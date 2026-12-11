@@ -240,10 +240,12 @@ static func sky_params(sm: ShaderMaterial, cam: Camera3D) -> Dictionary:
 	var s1: Vector3 = gv.call("sun1_dir", Vector3.UP)
 	var up: Vector3 = cam.global_position.normalized() if cam else Vector3.UP
 	var md: Vector3 = gv.call("moon_dir", Vector3.DOWN)
+	# As in orbit_sky, rain and dust soften the light paths under the cloud deck.
+	var cover: float = (1.0 - 0.8 * float(gv.call("storm", 0.0))) * (1.0 - 0.7 * float(gv.call("rain", 0.0)))
 	out["moon_dir"] = md.normalized()
-	out["moon_vis"] = smoothstep(-0.02, 0.1, md.normalized().dot(up)) * (1.0 - day)
+	out["moon_vis"] = smoothstep(-0.02, 0.1, md.normalized().dot(up)) * (1.0 - day) * cover
 	out["sun_dir"] = s1.normalized()
-	out["sun_vis"] = smoothstep(-0.03, 0.12, s1.normalized().dot(up))
+	out["sun_vis"] = smoothstep(-0.03, 0.12, s1.normalized().dot(up)) * cover
 	var warm: float = 1.0 - smoothstep(0.05, 0.4, s1.normalized().dot(up))  # low sun: a warmer glint
 	out["sun_col"] = Vector3(1.0, 0.95, 0.85).lerp(Vector3(1.0, 0.62, 0.32), warm)
 	return out

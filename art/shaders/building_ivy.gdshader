@@ -51,24 +51,32 @@ void fragment() {
 	float h_top = UV2.x;
 	float k = COLOR.r;
 	float reach = 1.5 + 12.0 * smoothstep(0.42, 0.9, vnoise(vec2(p.x * 0.16, 5.0 + k * 9.0)));
-	float body = vnoise(p * 0.4 + 13.0) * 0.7 + vnoise(p * 1.9 + 3.0) * 0.3;
+	// Narrow stems wander sideways as they climb. The same stems trail down
+	// from the parapet in clumps of different lengths on each building.
+	float bend = 0.38 * (vnoise(p * vec2(0.65, 0.5) + 13.0) - 0.5);
+	float strand = vnoise(vec2((p.x + bend) * 2.4, k * 37.0 + 1.0));
+	float body = vnoise(p * vec2(0.52, 0.27) + 13.0) * 0.56 + strand * 0.44;
 	float iv = (1.0 - smoothstep(reach * 0.45, reach, h_base)) * smoothstep(0.4, 0.58, body - layer * 0.08);
-	float hang = 0.5 + 2.4 * vnoise(vec2(p.x * 0.45, 8.0));
+	float hang = 0.22 + (0.65 + 2.9 * strand) * vnoise(vec2(p.x * 0.45, 8.0));
 	iv = max(iv, (1.0 - smoothstep(hang * 0.5, hang, h_top)) * smoothstep(0.5, 0.62, vnoise(vec2(p.x * 0.3, 21.0 + k)) - layer * 0.05));
 	// Shop windows and doors stay clear: growth keeps to columns on the ground floor.
 	iv *= mix(smoothstep(0.55, 0.7, vnoise(vec2(p.x * 0.35, 31.0))), 1.0, smoothstep(2.6, 3.6, h_base));
 	vec2 lf = leaves(p * (7.0 + layer * 1.5) + layer * 11.0);
-	float cut = smoothstep(0.2, 0.6, iv) + (0.38 - lf.x) * 1.3;  // [a2] ragged, leaf by leaf, at its edge
+	// When a leaf is only a few pixels across, keep the vine silhouette
+	// and ease away the per-leaf cutouts and tiny flecks that shimmer in motion.
+	float detail = 1.0 - smoothstep(0.025, 0.09, max(fwidth(p.x), fwidth(p.y)));
+	float cut = smoothstep(0.2, 0.6, iv) + (0.38 - lf.x) * 1.3 * detail;
+	lf = mix(vec2(0.3, 0.5), lf, detail);
 	if (cut < 0.5) {
 		discard;
 	}
 	vec3 green = mix(vec3(0.075, 0.115, 0.05), vec3(0.17, 0.225, 0.085), lf.y);  // [a2] olive, shade to mid of the art direction's living green (never lime)
 	vec3 dry = mix(vec3(0.12, 0.095, 0.05), vec3(0.23, 0.18, 0.085), lf.y);  // [a2] dead leaves are brown, not yellow lights in the green
-	float dead = smoothstep(0.45, 0.8, vnoise(p * 0.25 + 40.0)) * (1.0 - alive) + step(0.93, lf.y) * 0.6;
+	float dead = smoothstep(0.45, 0.8, vnoise(p * 0.25 + 40.0)) * (1.0 - alive) + smoothstep(0.88, 0.98, lf.y) * 0.6;
 	vec3 c = mix(green, dry, clamp(dead, 0.0, 1.0));
 	c *= mix(1.0, 0.75, smoothstep(0.15, 0.5, lf.x));  // each leaf darker toward its edge
 	c *= 0.8 + 0.3 * layer;                             // the inner layer sits in the outer one's shade
 	ALBEDO = c;
-	ROUGHNESS = 0.62;
+	ROUGHNESS = 0.74;
 	SPECULAR = 0.35;
 }

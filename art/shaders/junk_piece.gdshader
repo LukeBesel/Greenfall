@@ -29,6 +29,7 @@ uniform float far_to = 110.0;
 uniform float far_amt = 0.45;
 
 varying float v_h;
+varying float v_age;
 varying vec3 v_lp;
 varying float v_far;
 
@@ -37,9 +38,15 @@ void vertex() {
 	vec3 up_w = dot(origin, origin) > 1.0 ? normalize(origin) : vec3(0.0, 1.0, 0.0);  // off the globe (previews): plain up
 	mat3 m3 = mat3(MODEL_MATRIX);
 	float sc = length(m3[0]);
-	vec3 up_l = normalize(up_w * m3);  // transpose(m3) * up_w
+	// Collapsed MultiMesh slots have a zero basis. Keep their vertices finite.
+	vec3 up_l = up_w * m3;
+	up_l /= max(length(up_l), 0.001);
 	v_h = (dot(VERTEX - box_center, up_l) + dot(abs(up_l), box_half)) * sc;
 	v_lp = VERTEX;
+	// The random heading varies the sun bleaching. It stays the same
+	// across draw distances and when a piece shrinks or slides.
+	vec3 axis = m3[0] / max(sc, 0.001);
+	v_age = 0.5 + 0.5 * dot(axis, normalize(vec3(0.73, 1.17, 0.49)));
 	v_far = smoothstep(far_from, far_to, distance(origin, CAMERA_POSITION_WORLD)) * far_amt;
 	VERTEX -= up_l * (sink / max(sc, 0.001));
 }
@@ -63,20 +70,31 @@ void fragment() {
 	vec3 orm = texture(orm_tex, UV).rgb;
 	vec3 c = a.rgb;
 	float l = dot(c, vec3(0.299, 0.587, 0.114));
-	c = mix(vec3(l), c, sat) * val;
-	c = mix(c, dust, dust_amt * (0.6 + 0.8 * vnoise(v_lp * 9.0)));
+	c = mix(vec3(l), c, sat * (1.0 - 0.19 * v_age)) * val;
+	c *= mix(vec3(0.88, 0.85, 0.81), vec3(1.09, 1.07, 1.03), v_age);
+	// Dust collects in seams. Reuse the broad
+	// weathering mask for patches of dull paint and the dry tide line.
+	float cavity = mix(1.0, orm.r, ao_mix);
+	float patchiness = vnoise(v_lp * 9.0);
+	float powder = dust_amt * (0.45 + patchiness + (1.0 - cavity) * 0.55);
+	c = mix(c, dust, powder);
 	// dirt from the ground up, ragged; damp and dark at the very bottom
 	float n = vnoise(v_lp * 23.0) * 0.6 + vnoise(v_lp * 61.0) * 0.4;
 	float climb = 1.0 - smoothstep(0.0, dirt_h, v_h + (n - 0.5) * dirt_h * 0.9);
 	float damp = 1.0 - smoothstep(0.0, dirt_h * 0.35, v_h + (n - 0.5) * dirt_h * 0.3);
+	// A narrow dry ochre tide mark where the water has receded.
+	float rim = 4.0 * climb * (1.0 - climb) * smoothstep(0.3, 0.7, patchiness);
+	c = mix(c, dust * vec3(1.14, 0.92, 0.74), 0.27 * rim);
 	c = mix(c, dirt * (0.8 + 0.5 * n), climb * 0.72);
 	c *= mix(0.45, 1.0, smoothstep(-0.01, 0.07, v_h));  // contact darkening
 	ALBEDO = mix(c, far_mean, v_far);
-	float rough = orm.g * roughness_mul;
-	rough = mix(rough, 0.9, climb * 0.6);
-	ROUGHNESS = mix(rough, 0.32, damp * 0.7);
-	METALLIC = orm.b * metallic_mul * (1.0 - climb * 0.8);
-	AO = mix(1.0, orm.r, ao_mix) * mix(0.55, 1.0, smoothstep(0.0, 0.09, v_h));
+	// Keep the low sun from flashing off subpixel flakes of paint.
+	float metal = orm.b * metallic_mul * (1.0 - climb * 0.8);
+	float rough = max(orm.g * roughness_mul, mix(0.47, 0.36, metal));
+	rough = mix(rough, 0.9, clamp(climb * 0.55 + powder + 0.1 * rim, 0.0, 1.0));
+	ROUGHNESS = mix(rough, 0.43, damp * 0.7);
+	METALLIC = metal * (1.0 - powder);
+	AO = cavity * mix(0.55, 1.0, smoothstep(0.0, 0.09, v_h));
 	NORMAL_MAP = texture(normal_tex, UV).rgb;
-	NORMAL_MAP_DEPTH = normal_scale;
+	NORMAL_MAP_DEPTH = normal_scale * (1.0 - v_far);
 }

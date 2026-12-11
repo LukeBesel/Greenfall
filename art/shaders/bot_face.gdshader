@@ -45,7 +45,9 @@ float sd_heart(vec2 p) {
 // [v10ui] happy never shows two shapes at once: the eye shuts over 0..0.5 (s_open) and the ^ arc
 // opens over 0.5..1 (a_open), as art/shaders/lumi_eyes does.
 vec4 eye(vec2 p, vec2 c, float R, float bl, float hp) {
-	float aa = 0.018;
+	// The visor spans hundreds of pixels in the Locker and a handful in play.
+	// Feather the edges by a screen pixel while preserving the dark centre.
+	float aa = clamp(0.5 * max(fwidth(p.x), fwidth(p.y)), 0.012, 0.13);
 	float s_open = max((1.0 - bl * 0.94) * (1.0 - smoothstep(0.0, 0.5, hp)), 0.0);
 	vec2 d = p - c;
 	d.y /= max(s_open, 0.04);
@@ -74,7 +76,9 @@ vec4 eye(vec2 p, vec2 c, float R, float bl, float hp) {
 		// one small dot floating in the gap (both eyes alike). One shape per side: no inner ring.
 		vec2 gd = normalize(gap_dir);
 		float ring = disc * smoothstep(R * ring_inner - aa, R * ring_inner + aa, r);
-		float gap = smoothstep(0.86, 0.9, dot(normalize(d + vec2(1e-5)), gd));
+		float gap_cos = dot(d / max(r, 0.0001), gd);
+		float gap_aa = clamp(0.5 * fwidth(gap_cos), 0.02, 0.12);
+		float gap = smoothstep(0.88 - gap_aa, 0.88 + gap_aa, gap_cos);
 		gap *= smoothstep(0.12, 0.35, s_open);  // nearly shut: one clean lid line
 		core = ring * (1.0 - gap);
 		float mid = R * (1.0 + ring_inner) * 0.5;
@@ -83,7 +87,9 @@ vec4 eye(vec2 p, vec2 c, float R, float bl, float hp) {
 		// Soft glow inside the ring too (the concept's ring lights the glass on both sides of it).
 		float di = max(R * ring_inner - r, 0.0);
 		halo_in = (exp(-di * di * 150.0) * 0.5 + exp(-di * di * 14.0) * 0.2) * step(r, R * ring_inner) * (1.0 - gap);
-		glint = (1.0 - smoothstep(0.085 * R, 0.125 * R, length(d - gd * R * (1.0 + ring_inner) * 0.5))) * step(0.3, s_open) * step(0.0, R);
+		float dot_radius = 0.105 * R;
+		float dot_aa = min(aa, dot_radius);
+		glint = (1.0 - smoothstep(dot_radius - dot_aa, dot_radius + dot_aa, length(d - gd * mid))) * step(0.3, s_open);
 	}
 	core *= on_c;
 	// Soft glow just outside the shape only (never across the C's opening).
@@ -110,13 +116,16 @@ void fragment() {
 	vec2 p = vec2(lp.x, lp.y) / half_height;
 	vec2 off = look * vec2(0.1, 0.06);
 	float hp = eye_shape == 2 ? 1.0 : clamp(happy, 0.0, 1.0);
-	vec4 a = eye(p, vec2(eye_spacing, 0.02) + off, eye_radius, blink, hp);
-	vec4 b = eye(p, vec2(-eye_spacing, 0.02) + off, eye_radius, max(blink, wink), hp);
+	// Overlay eyes use a negative radius as a switch. Keep it out of the
+	// distance calculations to avoid reversed smoothstep bounds on some GPUs.
+	float radius = max(eye_radius, 0.001);
+	vec4 a = eye(p, vec2(eye_spacing, 0.02) + off, radius, blink, hp);
+	vec4 b = eye(p, vec2(-eye_spacing, 0.02) + off, radius, max(blink, wink), hp);
 	if (eye_shape == 3) {
 		// Visor bar: one rounded bar across both eye positions (squashes for blink and happy).
 		float open_ = max((1.0 - blink * 0.94) * (1.0 - smoothstep(0.0, 0.5, hp)), 0.0);
 		vec2 bp = p - vec2(0.0, 0.02) - off;
-		vec2 hs = vec2(eye_spacing + eye_radius * 0.75, eye_radius * 0.32 * max(open_, 0.05));
+		vec2 hs = vec2(eye_spacing + radius * 0.75, radius * 0.32 * max(open_, 0.05));
 		float rr = hs.y;
 		vec2 qd = abs(bp) - hs + vec2(rr);
 		float sd = length(max(qd, 0.0)) + min(max(qd.x, qd.y), 0.0) - rr;
@@ -128,6 +137,10 @@ void fragment() {
 		a = vec4(max(bar, arcs_a.x), mix(shade_b, arcs_a.y, arcs_a.x), max(bar_halo, arcs_a.z), 0.0);
 		b = arcs_b;
 	}
+	if (eye_radius <= 0.0) {
+		a = vec4(0.0);
+		b = vec4(0.0);
+	}
 	float front = smoothstep(0.55, 0.8, -ln.z);
 	float core = clamp(a.x + b.x, 0.0, 1.0) * front;
 	float shade = clamp(a.y * a.x + b.y * b.x, 0.0, 1.0);
@@ -136,15 +149,15 @@ void fragment() {
 	// Glossy convex glass: a soft reflection band across the upper left and a fresnel sheen.
 	vec2 q = vec2(lp.x / half_width, lp.y / half_height);
 	float streak = (1.0 - smoothstep(0.0, 0.2, abs(q.y - 0.66 + q.x * 0.28))) * smoothstep(-0.2, 0.7, q.x) * front;
-	float streak2 = (1.0 - smoothstep(0.0, 0.07, abs(q.y + 0.62 - q.x * 0.1))) * smoothstep(0.1, -0.6, q.x) * front;
+	float streak2 = (1.0 - smoothstep(0.0, 0.07, abs(q.y + 0.62 - q.x * 0.1))) * (1.0 - smoothstep(-0.6, 0.1, q.x)) * front;
 	float fres = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 4.0);
 	vec3 glass = vec3(0.006, 0.008, 0.011);
 	ALBEDO = glass * (1.0 - core) + eye_color.rgb * 0.12 * core;
-	ROUGHNESS = 0.07;
+	ROUGHNESS = 0.16;
 	METALLIC = 0.0;
 	SPECULAR = 0.5;   // [art2] the concept's visor stays black: a mirror finish turned half of it sky-coloured
-	CLEARCOAT = 0.45;
-	CLEARCOAT_ROUGHNESS = 0.03;
+	CLEARCOAT = 0.28;
+	CLEARCOAT_ROUGHNESS = 0.13;
 	vec3 cyan = eye_color.rgb;
 	// One solid shape: even cyan, a touch lighter along the middle of the stroke (no separate ring).
 	// Kept under the clip point so the ring stays the eye colour (the concept's saturated cyan), not white.

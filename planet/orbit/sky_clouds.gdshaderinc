@@ -9,6 +9,10 @@
 //   cleaned (clarity) they turn crisp bright white with clean edges and the cirrus shows.
 // Cost per pixel: about three fbm (deck 4 + detail 2 + light 2, cirrus 4 value-noise taps).
 
+// Verdance's broken banks catch the low light. Keep the same weather clock and
+// sample count as the inland deck. Other planets retain their own cloud profile.
+uniform float coastal_clouds = 0.0;
+
 // Where a view ray from the eye leaves a shell of radius r round the planet's centre (-1: misses).
 float cloud_shell_t(vec3 d, float r) {
 	float b = dot(eye_pos, d);
@@ -83,13 +87,17 @@ vec3 cloud_deck(vec3 col, vec3 d, float e, float c1, float cm, float vism, float
 	float coarse = 0.5 * vnoise(q0) + 0.25 * vnoise(q1);
 	float n = coarse + 0.125 * vnoise(q2) + 0.0625 * vnoise(q3);
 	// Broken edges and small cloudlets: crisp over a clean planet, smudged in dusty air.
-	float crisp = mix(1.3, 0.55, dingy);
+	float coast = coastal_clouds * (1.0 - rain) * (1.0 - storm_k);
+	float crisp = mix(1.3, 0.55 + 0.32 * coast, dingy);
 	vec3 qd = (hit + wind * 1.3) / 130.0;
 	float puff = vnoise(qd);
 	n += ((puff - 0.5) * 0.16 + (vnoise((hit + wind * 1.6) / 47.0) - 0.5) * 0.07) * crisp;
-	float cover = mix(0.72, 0.38, clouds);
+	// Break up the initial clear sky but leave both ends of the forecast alone.
+	// The 0.35 starting cover on dusty Verdance otherwise exposes only the very
+	// highest peaks of the noise, without enough cloud body to cast soft shade.
+	float cover = mix(0.72, 0.38, clouds) - coast * clouds * (1.0 - clouds) * 0.28;
 	cover = mix(cover, 0.2, rain);
-	float soft = mix(0.045, 0.15, dingy);
+	float soft = mix(0.045, 0.15 - 0.056 * coast, dingy);
 	float a = smoothstep(cover, cover + soft, n);
 	if (a <= 0.001) {
 		return col;
@@ -113,14 +121,19 @@ vec3 cloud_deck(vec3 col, vec3 d, float e, float c1, float cm, float vism, float
 	float low = 1.0 - smoothstep(0.05, 0.35, s1e);
 	vec3 shade = mix(vec3(0.5, 0.56, 0.67), vec3(0.62, 0.57, 0.5), dingy);
 	shade = mix(shade, vec3(0.46, 0.44, 0.56), low * 0.7);
-	shade = mix(shade, col, 0.12);
+	// The cool undersides pick up the surrounding sky, excluding the HDR sun
+	// disc. Reserve the warmest colour for a thin edge facing the sun.
+	shade = mix(shade, vec3(0.36, 0.41, 0.52), coast * low * thick * 0.55);
+	shade = mix(shade, mix(col, min(col, vec3(1.0)), coast), 0.12);
 	vec3 day_cc = mix(shade, sun_c * mix(1.08, 0.95, dingy), light * sun_on);
 	// Undersides catch the low sun and keep its afterglow: strongest toward the sun.
 	day_cc = mix(day_cc, glow_col * 0.95, after * thick * mix(0.35, 0.8, toward) * 0.7);
 	// Silver lining: thin edges in front of the sun.
 	// (Gold with the sun low: the sun breaking through the deck lights its edges, Lucas's target.)
 	vec3 rim_c = mix(vec3(1.0, 0.7, 0.36), sun1_color, smoothstep(0.1, 0.45, s1e));
-	day_cc += rim_c * (pow(max(c1, 0.0), 10.0) * 0.25 + pow(max(c1, 0.0), 60.0) * 0.6) * mix(1.0, 1.8, low) * (1.0 - thick) * vis1 * sun_on;
+	float rim = pow(max(c1, 0.0), 10.0) * 0.25 + pow(max(c1, 0.0), 60.0) * 0.6;
+	rim *= mix(1.0, 1.8, low) * (1.0 - thick) * vis1 * sun_on;
+	day_cc += rim_c * rim * mix(1.0, 0.18 + 0.52 * facing, coast);
 
 	// Night: the sky's own blue with moonlit sides and darker bases (readable, never a grey smear).
 	vec3 sky_n = vec3(0.075, 0.095, 0.15) * lift;

@@ -23,10 +23,8 @@ var night_tint := Color(0, 0, 0, 0)
 var grade: Dictionary = {}
 var grade_amt: float = 1.0
 var storm: float = 0.0
-## [v10guide] Critic 23: the opening film's dead, dusty planet had a clear blue sky with white
-## clouds wherever the camera looked up (the falling pod at 77.5 s). While the film plays on the
-## globe it sets this: the sky dome (and only the dome: the film's light stays) is dusted ochre as
-## by `storm`. 0 in play.
+## The ground shots of the opening use a low, dusty sunset. Intro fades this to zero
+## through its final camera move and resets it on skip. Never advance the saved clock.
 var film_dust: float = 0.0
 ## [worlds2] Long Nights (systems/world_look.gd): how much darker nights are, 0..1.
 var night_dark: float = 0.0
@@ -335,6 +333,12 @@ func setup_sphere(p_env: Environment, p_sun: DirectionalLight3D, p_sky: ShaderMa
 		binary._quad.visible = false
 		binary.set_process(false)
 	companion = binary.fill
+	if binary.planet_id == "verdance":
+		# The unshadowed fill reaches even under roofs. Keep it diffuse so it cannot
+		# paint a second, moving sun glint through a wall onto wet slabs and visors.
+		companion.light_specular = 0.0
+		sun.light_specular = 0.76
+		sun.directional_shadow_blend_splits = true
 	companion.light_color = BinarySun.color_of(_suns["b"].get("color"), BinarySun.DEFAULT_B["color"])
 	sun.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
 	sky_shader.set_shader_parameter("sun1_color", BinarySun.color_of(_suns["a"].get("color"), BinarySun.DEFAULT_A["color"]))
@@ -441,6 +445,18 @@ func _apply_sphere_inner() -> void:
 	var s1: Vector3 = sphere_sun_dir(spin)
 	var s2: Vector3 = companion_dir(s1)
 	var m: Vector3 = sphere_moon_dir(spin)
+	# Keep the direction across the street fixed through the handoff. Only the altitude
+	# changes. Tilt the whole group together so the discs, reflections and shadow agree.
+	var film: float = smoothstep(0.0, 1.0, film_dust)
+	if film > 0.0:
+		var axis := s1.cross(u)
+		if axis.length_squared() < 0.000001:  # overhead or directly underfoot on a replay
+			axis = s1.cross(Vector3.UP)
+		var altitude := asin(clampf(s1.dot(u), -1.0, 1.0))
+		var tilt := Basis(axis.normalized(), (deg_to_rad(8.0) - altitude) * film)
+		s1 = tilt * s1
+		s2 = tilt * s2
+		m = tilt * m
 	var e1: float = s1.dot(u)
 	var sun_up: float = smoothstep(-0.03, 0.2, e1)
 	var comp_up: float = smoothstep(-0.03, 0.2, s2.dot(u))
@@ -483,10 +499,10 @@ func _apply_sphere_inner() -> void:
 	sky_shader.set_shader_parameter("space", 1.0 if space else 0.0)
 	sky_shader.set_shader_parameter("haze", haze)
 	sky_shader.set_shader_parameter("clarity", clarity)
-	sky_shader.set_shader_parameter("morning", 1.0 if time_of_day < 0.5 else 0.0)  # [sky] dawn's cooler palette
-	sky_shader.set_shader_parameter("clouds", clouds)
+	sky_shader.set_shader_parameter("morning", 1.0 - film if time_of_day < 0.5 else 0.0)  # [sky] dawn's cooler palette
+	sky_shader.set_shader_parameter("clouds", lerpf(clouds, 0.56, film))
 	sky_shader.set_shader_parameter("cloud_t", _cloud_t)
-	sky_shader.set_shader_parameter("storm", clampf(maxf(storm, film_dust), 0.0, 1.0))
+	sky_shader.set_shader_parameter("storm", clampf(maxf(storm, 0.16 * film), 0.0, 1.0))
 	sky_shader.set_shader_parameter("rain", clampf(rain, 0.0, 1.0))
 	sky_shader.set_shader_parameter("night_lift", night_lift())
 	sky_shader.set_shader_parameter("night_dark", clampf(night_dark, 0.0, 1.0))
@@ -517,10 +533,8 @@ func _apply_sphere_inner() -> void:
 	env.ambient_light_color = amb
 	env.tonemap_exposure = lerpf(1.55, 0.92, day) * (1.0 + 0.15 * lift) * (1.0 - 0.2 * nd)  # [art1] day 1.25: pale ground clipped to white
 	env.tonemap_exposure *= 1.0 + 0.22 * day * (1.0 - smoothstep(0.1, 0.45, maxf(e1, 0.0)))  # the eye opens up as the sun gets low
-	# [v11film] The opening film's grade (with its dusty sky): a little darker and harder, so the
-	# white landing pad and the pale town hold their shape. It eases off with film_dust.
-	var film: float = clampf(film_dust, 0.0, 1.0)
-	env.tonemap_exposure *= lerpf(1.0, 0.94, film)  # [art1] was 0.8 under a day exposure of 1.25; the day is 0.98 now
+	# Keep detail in the pale pod without closing down the shade under the bench.
+	env.tonemap_exposure *= lerpf(1.0, 0.94, film)
 	# Fog: dusty and warm in Act 1, clear blue as the air is scrubbed, deep blue at night.
 	env.fog_enabled = not space
 	# Volumetric fog is for the flat district's short distances: the quality pass turns it on at
@@ -566,7 +580,7 @@ func _apply_sphere_inner() -> void:
 	# Low sun: less added contrast, the long shadows already carry it.
 	# [sky] Clean air: colours a little richer by day (the dust greys them).
 	env.adjustment_saturation = lerpf(0.86, 1.2, day) - 0.08 * low_sun + 0.04 * clarity * day
-	env.adjustment_contrast = lerpf(0.97, 1.12, day) - 0.07 * low_sun + 0.08 * film
+	env.adjustment_contrast = lerpf(0.97, 1.12, day) - 0.07 * low_sun + 0.025 * film
 	# [v5look] Warm golden haze (flat Verdance's fog), orange toward dawn and dusk. The sky shader
 	# paints its horizon band in this same colour, so far land fades into the sky, not against it.
 	var fog_day: Color = Color(0.62, 0.75, 0.94).lerp(Color(0.9, 0.81, 0.68), haze * 0.85)

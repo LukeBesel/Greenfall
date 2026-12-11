@@ -613,7 +613,7 @@ static func _recolor(model: Node, s: Dictionary) -> void:
 	if fl is Node3D:
 		for c: Node in (fl as Node3D).get_children():
 			# The hover light: the one omni light not limited to the hero layer.
-			if c is OmniLight3D and (c as OmniLight3D).omni_range < 1.8 and (c as OmniLight3D).light_cull_mask != PatchModel.HERO_LAYER:
+			if c is OmniLight3D and (c as OmniLight3D).light_cull_mask != PatchModel.HERO_LAYER:
 				(c as OmniLight3D).light_color = col(s, "hover")
 	var face: Variant = model.get("_face_mat")
 	if face is ShaderMaterial:

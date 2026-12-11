@@ -177,14 +177,22 @@ void fragment() {
 	vec3 sq = vec3(dot(wp, da) * 30.0, dot(wp, db) * 120.0, dot(wp, cross(da, db)) * 120.0);
 	vec2 c5 = cell(sq + seed * 4.0);
 	float smear = (1.0 - smoothstep(0.0, 0.1, c5.x - 0.28)) * step(c5.y, 0.006 + 0.3 * cluster * cluster + 0.22 * dens);
-	float chips = clamp(max(max(sp1, sp2 * 0.85), max(flake, smear * 0.85)), 0.0, 1.0) * specks;
+	// Retire the smallest marks first as their diameter falls below one pixel.
+	// The mask atlas still carries the panel seams and worn edges at play distance.
+	float footprint = max(length(dFdx(opos)), length(dFdy(opos)));
+	float chip_detail = 1.0 - smoothstep(0.007, 0.022, footprint);
+	float fleck_detail = 1.0 - smoothstep(0.002, 0.007, footprint);
+	float chips = max(sp1 * chip_detail, sp2 * 0.85 * fleck_detail);
+	chips = max(chips, max(flake, smear * 0.85 * fleck_detail)) * specks;
 	// Paint cover: chips (dark metal) and very worn edges where the coverage runs out.
 	float worn_n = big * 0.45 + fine * 0.55 - edge * edge_wear * 0.9 - joint * 0.3;
-	float bare_edge = 1.0 - smoothstep(1.0 - paint_coverage - 0.04, 1.0 - paint_coverage + 0.04, worn_n);
+	float edge_aa = clamp(fwidth(worn_n) * 0.5, 0.04, 0.15);
+	float bare_edge = 1.0 - smoothstep(1.0 - paint_coverage - edge_aa, 1.0 - paint_coverage + edge_aa, worn_n);
 	float paint = (1.0 - chips) * (1.0 - bare_edge);
 	// Rust / dirt specks (tiny, warm brown).
 	vec2 c4 = cell(opos * 330.0 + seed * 5.0);
 	float rs = (1.0 - smoothstep(0.0, 0.08, c4.x - 0.2)) * step(c4.y, 0.12 + rust_amount * 0.3) * smoothstep(0.35, 0.7, fbm3(q * 1.6 + 40.0));
+	rs *= 1.0 - smoothstep(0.0009, 0.003, footprint);
 	// Colours.
 	vec3 pc = paint_color.rgb;
 	pc = mix(pc, vec3(dot(pc, vec3(0.33))), fade * 0.4);
@@ -195,11 +203,12 @@ void fragment() {
 	float worn_light = clamp(edge * edge_wear * 1.2 + joint * 0.3, 0.0, 1.0) * smoothstep(0.3, 0.6, fine + 0.15);
 	pc = mix(pc, mix(pc, vec3(1.0, 0.98, 0.95), 0.35), worn_light * 0.6);
 	float halo = (1.0 - smoothstep(0.0, 0.03, abs(c1.x - r1))) * on1;
-	pc = mix(pc, pc * 1.08, halo * 0.5);
+	pc = mix(pc, pc * 1.08, halo * 0.5 * chip_detail);
 	// [skins] Hazard chevrons painted across the part (worn with the paint).
 	float stp = step(0.5, fract((opos.x + opos.y * 0.9 - opos.z * 0.4) * 11.0 + seed * 0.37));
 	pc = mix(pc, stripe_color.rgb * mix(0.9, 1.1, fine), stp * stripes);
 	float rusty = step(fract(c1.y * 91.7 + c3.y * 37.3 + c5.y * 13.1), rust_chips);
+	rusty = mix(rust_chips, rusty, fleck_detail);
 	vec3 bare = mix(mix(chip_color.rgb, m_alb * 0.4, 0.2), rust_bright.rgb, rusty * 0.85) * mix(0.75, 1.15, fine);
 	vec3 alb = mix(bare, pc, paint);
 	alb = mix(alb, rust_color.rgb * mix(0.7, 1.2, fine), rs * 0.85);
@@ -211,7 +220,7 @@ void fragment() {
 	// Fine scratches (two directions, patchy, more on edges and joints): bright bare metal lines.
 	float scr = smoothstep(0.986, 1.0, n3(vec3(opos.x * 170.0, opos.y * 8.0, opos.z * 170.0) + seed));
 	scr = max(scr, smoothstep(0.988, 1.0, n3(vec3(opos.y * 170.0 + opos.x * 60.0, opos.x * 7.0, opos.z * 170.0) + seed + 9.0)));
-	scr *= clamp(smoothstep(0.35, 0.7, fbm3(q * 0.9 + 41.0)) + edge * 0.6 + joint * 0.6, 0.0, 1.0);
+	scr *= fleck_detail * clamp(smoothstep(0.35, 0.7, fbm3(q * 0.9 + 41.0)) + edge * 0.6 + joint * 0.6, 0.0, 1.0);
 	alb = mix(alb, m_alb * 0.95 + 0.1, scr * paint * 0.55);
 	rough = mix(rough, 0.3, scr * paint * 0.5);
 	// Rust stains: soft orange-brown blooms that start at seams, cavities and worn edges.
@@ -225,7 +234,7 @@ void fragment() {
 	g = max(g, streak * 0.55);
 	g = max(g, smoothstep(0.5, 0.85, fbm3(q * 1.3 + 21.0)) * 0.5);  // broad brown stains (concept)
 	// [a1] Dirt that gathers: on down-facing skin, and washed down the face below a seam or recess.
-	float under = smoothstep(0.05, -0.75, onrm.y);
+	float under = 1.0 - smoothstep(-0.75, 0.05, onrm.y);
 	float wash = smoothstep(0.25, 0.75, cav + (1.0 - ao) * 0.6) * smoothstep(0.3, 0.75, n3(vec3(opos.x * 26.0, opos.y * 2.2, opos.z * 26.0) + seed + 5.0));
 	g = max(g, (under * 0.5 + wash * 0.45 + smoothstep(0.08, 0.5, cav_soft) * mix(0.35, 0.8, big) + low * mix(0.15, 0.5, big)) * stain);
 	g *= grime;

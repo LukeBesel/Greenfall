@@ -24,31 +24,7 @@ uniform float wetness = 0.85;
 // Debug: tint each LOD (0 = off).
 uniform float lod_tint = 0.0;
 uniform vec3 lod_color = vec3(1.0);
-// [v4world] The sky the far water mirrors (SphereWater.sync_sky feeds these, as for the lake surface).
-uniform vec3 sky_zen : source_color = vec3(0.18, 0.38, 0.75);
-uniform vec3 sky_hor : source_color = vec3(0.62, 0.66, 0.66);
-uniform float sky_day = 1.0;
-uniform vec3 sun_dir = vec3(0.0, 1.0, 0.0);
-uniform vec3 sun_col : source_color = vec3(1.0, 0.95, 0.85);
-uniform float sun_vis = 1.0;
-uniform vec3 moon_dir = vec3(0.0, -1.0, 0.0);  // [art1]
-uniform float moon_vis = 0.0;
-uniform float sky_low = 0.0;  // [water] 1 with the sun on the horizon (SphereWater.sky_params), as the lake surface
-
-// [water] The lake surface's colours and long waves (planet/sites/sphere_water.gdshader, as on the
-// water/surface branch): the far water past the near ring uses the same numbers, so the two meet
-// without a seam. Keep them in step.
-const vec3 CLEAR_DEEP = vec3(0.008, 0.052, 0.06);
-const vec3 CLEAR_SHALLOW = vec3(0.035, 0.165, 0.135);
-const vec3 SEA_DEEP = vec3(0.004, 0.038, 0.082);
-const vec3 SEA_SHALLOW = vec3(0.025, 0.155, 0.18);
-const vec3 MURKY_DEEP = vec3(0.031, 0.039, 0.036);  // [light] the art direction's ruling (docs/ART_DIRECTION.md "Rulings log"): dirty water is a cold grey-green (#4a5350 lit at noon), never brown-olive
-const vec3 MURKY_SHALLOW = vec3(0.05, 0.062, 0.058);
-const vec3 SCUM = vec3(0.1, 0.097, 0.073);
-const vec3 WD[4] = vec3[](vec3(0.71, 0.12, 0.69), vec3(-0.35, 0.62, 0.70), vec3(0.88, -0.45, 0.15), vec3(-0.6, -0.5, 0.62));
-const float WK[4] = float[](0.698132, 1.102313, 1.847996, 2.991993);
-const float WSP[4] = float[](3.746661, 2.981677, 2.302834, 1.809809);
-const float WS[4] = float[](0.05, 0.05, 0.045, 0.04);
+#include "res://planet/sites/water_reflection.gdshaderinc"
 // [water] The waterline in `wet` units (UV2.y): the bank drops 0.6 m over wet 0.55..0.85
 // (sphere_chunk_job) and meets the lake surface (SphereWater.BELOW_LAND under the land) about here.
 const float WL = 0.68;
@@ -277,20 +253,12 @@ void fragment() {
 		float drift = TIME * 0.012;
 		float wpat = vnoise3(wpos * 0.017 + vec3(drift, drift * 0.4, -drift * 0.7)) * 0.65 + vnoise3(wpos * 0.055 + vec3(-drift * 1.6, 0.0, drift * 1.3)) * 0.35;
 		float rough = mix(1.0, mix(0.4, 1.5, smoothstep(0.32, 0.68, wpat)), far_m * c);
-		float slow = mix(1.0, 0.45, calm);
-		vec3 g = vec3(0.0);
-		float lost = 0.0;
-		for (int i = 0; i < 4; i++) {
-			float wph = dot(wpos, WD[i]) * WK[i] - TIME * WSP[i] * slow * WK[i] + float(i) * 1.7;
-			float a = WS[i] * mix(1.0, i < 3 ? 0.6 : 0.2, calm) * (i < 2 ? mix(0.65, 1.0, sea) : 1.0) * rough;
-			float keep = 1.0 - smoothstep(0.5, 1.3, fp * WK[i]);
-			g += WD[i] * a * keep * cos(wph);
-			lost += a * a * (1.0 - keep * keep);
-		}
+		float variance;
+		vec3 g = water_slopes(wpos, TIME, calm, 0.0, sea, fp, rough, variance);
 		g -= up * dot(g, up);
 		vec3 nw = normalize(up - g);
-		float sl = sqrt(lost * 0.5);  // rms slope filtered away
-		float scum_w = smoothstep(0.62, 0.8, wpat) * calm * mix(0.35, 1.0, far_m);  // [light] about 15% of dirty water at most
+		float sl = sqrt(variance);  // rms slope filtered away
+		float scum_w = smoothstep(0.62, 0.8, wpat) * calm * calm * (1.0 - smoothstep(WL, 1.0, wet));  // [light] about 15% of dirty water at most
 		// Depth: the ground only knows the first cell off a coast (wet saturates there), while the near
 		// lake deepens over ~22 m, so open water stops a little short of the lake's deepest colour and
 		// the shallows take all of that cell: the colour step where the near ring ends stays small.
@@ -301,22 +269,11 @@ void fragment() {
 		vec3 foam_c = mix(vec3(0.5, 0.5, 0.44), vec3(0.78, 0.85, 0.84), c);
 		float ndv = clamp(dot(nw, vw) + sl * 1.5, 0.0, 1.0);
 		float fres = 0.02 + 0.98 * pow(1.0 - ndv, 5.0);
-		vec3 rv = reflect(-vw, nw);
-		float el = clamp(dot(rv, up) + sl * 2.0, 0.0, 1.0);
-		vec3 sky = mix(sky_hor, sky_zen, mix(0.3, 0.05, sky_low) + mix(0.7, 0.95, sky_low) * smoothstep(0.0, 0.45, el));
+		vec3 sky = water_sky(reflect(-vw, nw), up, sl, c);
 		float matte = (1.0 - foam * 0.8) * (1.0 - scum_w * 0.6);
 		wem = sky * min(fres, mix(0.9, mix(0.8, 0.88, sky_low), sky_day)) * mix(0.5, mix(0.72, 0.82, sea), c) * matte * mix(1.5, 1.0, sky_day);
-		vec3 hv = normalize(sun_dir + vw);
-		float nh = clamp(dot(nw, hv), 0.0, 1.0);
-		float es = mix(140.0, 600.0, c);
-		float ee = 1.0 / (1.0 / es + lost * 0.5);  // a wider, dimmer glitter path where waves were filtered
-		float glint = pow(nh, ee) * mix(0.06, 4.0, c * c) * (ee / es) + pow(nh, 60.0) * mix(0.03, 0.12, c);  // stagnant water: hardly a glint
-		wem += sun_col * glint * sun_vis * matte;
+		wem += water_highlights(nw, vw, c, variance) * matte;
 		wem += mix(sky_hor, sky_zen, 0.5) * 0.3 * (1.0 - sky_day) * (1.0 - foam);  // [art1]
-		if (moon_vis > 0.001) {
-			float nm = clamp(dot(nw, normalize(moon_dir + vw)), 0.0, 1.0);
-			wem += vec3(0.62, 0.72, 1.0) * (pow(nm, mix(90.0, 260.0, c)) * mix(0.35, 1.3, c) + pow(nm, 24.0) * 0.05) * moon_vis * matte;
-		}
 		col = mix(col, mix(wcol, foam_c, foam * mix(0.3, 0.45, c)), ow);
 	}
 	// [art3] Damp patches and standing puddles on level ground (world-space noise, so they stay put

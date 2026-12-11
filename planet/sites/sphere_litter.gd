@@ -327,7 +327,7 @@ func _compute_cell(c: int) -> Dictionary:
 		var col: Color = _color(rng) if m < 4 else Color.WHITE
 		if _art and m < 4:
 			# [art3] a kind for this spot: paper and cardboard in the drifts, small dark stuff between
-			var drift: float = smoothstep(0.44, 0.60, _grid_h(zg, lx, lz))
+			var drift: float = smoothstep(0.45, 0.56, _grid_h(zg, lx, lz))
 			var pick: float = lr.randf() * lerpf(w_gap, w_drift, drift)
 			var kind: int = KINDS.size() - 1
 			for ki: int in KINDS.size():
@@ -337,8 +337,13 @@ func _compute_cell(c: int) -> Dictionary:
 					break
 			y += SHEET_LIFT
 			var kd2: Array = KINDS[kind]
-			var grow: float = scl * lerpf(0.8, 1.05, drift)
-			bas = bas.rotated(Vector3.RIGHT, tilt * SHEET_TILT) * Basis.from_scale(Vector3(float(kd2[0]) * grow, (float(kd2[0]) + float(kd2[1])) * 0.5 * grow, float(kd2[1]) * grow))
+			# Overlap scraps inside drifts, leave more asphalt visible between
+			# them. Use existing pose jitter so the next piece's draw is unchanged.
+			var grow: float = scl * lerpf(0.68, 1.18, drift)
+			var aspect: float = 1.0 + tilt * 0.72
+			var width: float = float(kd2[0]) * grow * aspect
+			var depth: float = float(kd2[1]) * grow / aspect
+			bas = bas.rotated(Vector3.RIGHT, tilt * SHEET_TILT) * Basis.from_scale(Vector3(width, (width + depth) * 0.5, depth))
 			var v: float = lr.randf_range(0.62, 1.0) * lerpf(0.8, 1.0, drift)
 			var warm: float = lr.randf_range(-0.05, 0.05)
 			col = Color(v * (1.0 + warm), v, v * (1.0 - warm), (float(kind) + 0.5) / 16.0)

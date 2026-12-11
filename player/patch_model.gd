@@ -153,6 +153,7 @@ const EYE_MIN_ENERGY: float = 2.8  # [v2feel]
 const GLOW_E: float = 1.0
 const GLOW_SOFT_E: float = 0.95
 const RING_E: float = 1.1
+var _thrust_light: float = 0.0
 
 
 ## Set before adding to the tree to build a given design (previews) instead of the worn one.
@@ -257,8 +258,8 @@ static func _col(v: Dictionary, key: String) -> Color:
 
 func _paint(c: Color, seed_: float, coverage: float = 0.88, metal: float = 0.0, rough: float = 0.42, coat: float = 0.0) -> ShaderMaterial:
 	var m: ShaderMaterial = Mats.worn_paint(c, coverage, 0.25, seed_, 0.5)
-	m.set_shader_parameter("clearcoat", coat)
 	m.shader = HERO_PAINT
+	m.set_shader_parameter("clearcoat", coat)
 	m.set_shader_parameter("paint_roughness", rough)
 	m.set_shader_parameter("paint_metallic", metal)
 	m.set_shader_parameter("dust", 0.45)
@@ -353,14 +354,14 @@ func _build() -> void:
 	_mats = {
 		# [a1] Satin, not glazed: a thin worn lacquer (0.3) over paint with a soft highlight (the
 		# concept's shell has broad dull highlights; the old 0.75 coat read as porcelain).
-		"paint": _paint(shell_color(v["paint"] as Color), 3.0, cover, float(v.get("metal", 0.0)), 0.42 - float(v.get("metal", 0.0)) * 0.15, 0.3),
+		"paint": _paint(shell_color(v["paint"] as Color), 3.0, cover, float(v.get("metal", 0.0)), 0.46 - float(v.get("metal", 0.0)) * 0.15, 0.3),
 		"trim": _paint(shell_color(v["trim"] as Color).darkened(0.45), 7.0, cover, 0.35, 0.4),
 		"accent": _paint(accent_c, 11.0, cover - 0.04),
 		# [hero v2] Dark joint metal (sampled #1D2024): metallic with sharp highlights.
-		"dark": _paint(_col(v, "dark"), 5.0, 0.8, 0.85, 0.26),
+		"dark": _paint(_col(v, "dark"), 5.0, 0.8, 0.85, 0.35),
 		# [art2] The side modules (ear ring housings) have their own slot: the Locker's "side" colour
 		# (LumiStyle._recolor); the trim colour until it is set. Same dark metal finish as "dark".
-		"side": _paint((v["trim"] as Color).darkened(0.45), 9.0, 0.8, 0.85, 0.26),
+		"side": _paint((v["trim"] as Color).darkened(0.45), 9.0, 0.8, 0.85, 0.35),
 		"steel": Mats.metal("steel"),
 		"glow": _lamp(glow, GLOW_E),
 		"lamp_accent": _lamp(lamp_c, 1.0),  # saturated amber, not blown out
@@ -368,7 +369,7 @@ func _build() -> void:
 		# the raised chest plate, the fin and the claws.
 		"glow_soft": _lamp(glow, GLOW_SOFT_E),
 		"plate": _paint(shell_color(v["paint"] as Color).lightened(0.05), 17.0, cover, 0.2, 0.38, 0.25),
-		"fin": _paint(_col(v, "fin"), 19.0, 0.97, 0.9, 0.28),  # concept: dark teal-grey stalk
+		"fin": _paint(_col(v, "fin"), 19.0, 0.97, 0.9, 0.35),  # concept: dark teal-grey stalk
 		"claw": _paint(_col(v, "claw"), 23.0, 0.85, 0.3, 0.34),  # [hero v2] light worn-grey finger armour (concept)
 		"paddle": _paint(v.get("paddle", accent_c), 29.0, 0.97, 0.1, 0.3, 0.6),
 		"paddle_edge": _lamp((v.get("paddle", accent_c) as Color).lightened(0.1), 0.9),
@@ -387,6 +388,14 @@ func _build() -> void:
 	# (review 2, A1.1: "a flat untextured strip").
 	(_mats["accent"] as ShaderMaterial).set_shader_parameter("edge_wear", 1.0)
 	(_mats["accent"] as ShaderMaterial).set_shader_parameter("paint_coverage", cover - 0.1)
+	# Save the warm primer for rubbed seams. The open crown and chest catch the sky,
+	# while the joint seals and recessed metal retain the heavier grime.
+	for k: String in ["paint", "plate"]:
+		var enamel: ShaderMaterial = _mats[k]
+		enamel.set_shader_parameter("stain", 0.4)
+		enamel.set_shader_parameter("dust", 0.32)
+		enamel.set_shader_parameter("rust_stain", 0.72)
+		enamel.set_shader_parameter("specks", 0.68)
 	# [hero] The chest plate stays readable: lighter edge wear than the shell.
 	(_mats["plate"] as ShaderMaterial).set_shader_parameter("edge_wear", 0.25)
 	# [hero v2] The concept's paddle is clean, saturated amber: a few chips, no grime wash.
@@ -436,7 +445,10 @@ func _build() -> void:
 	# until the player mends it, so his hover light is the moving light of the first minutes): a
 	# soft pool of 2-3 m under and a little ahead of him. One unshadowed omni; by day it is lost
 	# in the sun. (It was 0.7 over 0.9 m: a hard dot at his feet.)
-	hover_light.light_energy = 0.9
+	hover_light.light_energy = 0.8
+	# Wet slabs and visor glass already reflect the sky. The close omni should make
+	# a soft pool, without a moving white pinprick riding through the eyes.
+	hover_light.light_specular = 0.08
 	hover_light.omni_range = 3.4
 	hover_light.omni_attenuation = 1.3
 	hover_light.position = Vector3(0, 0.12, -0.3)
@@ -455,7 +467,9 @@ func _build() -> void:
 	key.position = Vector3(0.4, 1.5, 0.9)  # above/behind: the side the game camera usually sees
 	_float.add_child(key)
 	var fill := key.duplicate() as OmniLight3D
-	fill.light_energy = 0.15
+	fill.light_color = Color(0.78, 0.86, 1.0)
+	fill.light_energy = 0.16
+	fill.light_specular = 0.0
 	fill.position = Vector3(-0.5, 1.1, -1.0)  # soft front fill for the face and chest
 	_float.add_child(fill)
 	var icon: String = str(v.get("icon", "recycle"))
@@ -843,7 +857,7 @@ func _process(delta: float) -> void:
 	# Hover bob (smaller under way) on the body spring, and ring pulse.
 	_float.position.y = 0.04 + sin(_t * 2.4) * lerpf(0.022, 0.01, clampf(_speed_ratio, 0.0, 1.0)) + _bob - _dip - _crouch_amt * 0.05
 	_dip = maxf(0.0, _dip - delta * 0.4)
-	_ring_mat.emission_energy_multiplier = (RING_E + sin(_t * 9.0) * 0.12) * core_glow + _flash * 2.0
+	_ring_mat.emission_energy_multiplier = (RING_E + _thrust_light + sin(_t * 2.4) * 0.035) * core_glow + _flash * 2.0
 	if _mats.has("glow"):
 		(_mats["glow"] as StandardMaterial3D).emission_energy_multiplier = GLOW_E * core_glow
 	if _mats.has("glow_soft"):
@@ -935,7 +949,9 @@ func set_motion(speed: float, speed_ratio: float, local_accel: Vector2, delta: f
 	_lean += _lean_v * dt
 	_lean = Vector2(clampf(_lean.x, -0.42, 0.34), clampf(_lean.y, -0.28, 0.28))
 	_speed_ratio = speed_ratio
-	_ring_mat.emission_energy_multiplier += speed * 0.1
+	# Several physics ticks can land between frames. Resolve the hover brightness
+	# once in _process so those ticks cannot stack up into a flash.
+	_thrust_light = lerpf(_thrust_light, clampf(speed * 0.025, 0.0, 0.18), 1.0 - exp(-delta * 8.0))
 
 
 ## Lock the claw's tractor beam onto a world position (null releases it). `big` widens it.
@@ -1080,7 +1096,8 @@ func _update_ground(delta: float) -> void:
 	var k: float = 1.0 / (1.0 + maxf(0.0, h - 0.3) * 1.6)
 	var glow: Color = _ring_mat.emission
 	var e: float = clampf(_ring_mat.emission_energy_multiplier / RING_E, 0.4, 2.2) * (0.0 if sleeping else 1.0)
-	_pool_mat.albedo_color = Color(glow.r * 0.3 * e * k, glow.g * 0.3 * e * k, glow.b * 0.3 * e * k, 1.0)
+	var pool: float = 0.22 * e * k
+	_pool_mat.albedo_color = Color(glow.r * pool, glow.g * pool, glow.b * pool, 1.0)
 	_shade_mat.albedo_color.a = 0.5 * k
 	(_ground.get_child(0) as Node3D).scale = Vector3.ONE * 1.25 * (1.0 + maxf(0.0, h - 0.3) * 0.5)
 	(_ground.get_child(1) as Node3D).scale = Vector3.ONE * 1.9 * (1.0 + maxf(0.0, h - 0.3) * 0.8)

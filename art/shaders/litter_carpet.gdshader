@@ -18,9 +18,10 @@ uniform float normal_depth = 0.9;
 
 varying vec3 v_tint;
 varying float v_far;
+varying float v_seat;
 
 void vertex() {
-	float kind = floor(COLOR.a * 16.0);
+	float kind = min(15.0, floor(COLOR.a * 16.0));
 	UV = (vec2(mod(kind, 4.0), floor(kind * 0.25)) + UV) * 0.25;
 	vec3 origin = MODEL_MATRIX[3].xyz;
 	float d = distance(origin, CAMERA_POSITION_WORLD);
@@ -30,8 +31,20 @@ void vertex() {
 	if (h < f * thin || h < end) {
 		VERTEX = vec3(0.0);
 	} else {
+		// Each four-triangle sheet has a raised centre. Bend opposite corners
+		// away from it. The packed tint stays with the scrap during a sweep.
+		float paper = (kind < 9.0 || kind == 13.0 || kind == 14.0) ? 1.0 : 0.0;
+		float fold = clamp((COLOR.r - COLOR.b) * 12.0, -1.0, 1.0) * paper;
+		float twist = fold * 0.21 * (1.0 - f);
+		vec2 q = VERTEX.xz;
+		// Set the low corners into the sheet's lift allowance. Preserve a
+		// little clearance above the road, including on sloping ground.
+		float curl = twist * q.x * q.y;
+		VERTEX.y += curl - 0.035;
+		NORMAL = normalize(vec3(q.x * 0.15 - twist * q.y, 1.0, q.y * 0.15 - twist * q.x));
 		VERTEX.xz *= 1.0 + f * grow;
 	}
+	v_seat = smoothstep(-0.065, 0.025, VERTEX.y);
 	v_tint = COLOR.rgb;
 	v_far = f;
 }
@@ -44,9 +57,14 @@ void fragment() {
 	vec3 c = a.rgb * v_tint;
 	// [a2] soiled toward its torn edge (the atlas alpha falls off there): the piece sits in the dirt
 	c *= mix(0.55, 1.0, smoothstep(0.5, 0.95, a.a));
+	// Low corners wick up water while the fold stays light and matte.
+	float wet = (1.0 - v_seat) * (1.0 - v_far);
+	c *= mix(vec3(1.0), vec3(0.78, 0.73, 0.68), wet);
 	ALBEDO = mix(c, far_mean, v_far * far_amt);
+	AO = 1.0 - 0.23 * wet;
 	float l = dot(c, vec3(0.299, 0.587, 0.114));
-	ROUGHNESS = mix(0.5, 0.92, smoothstep(0.02, 0.25, l));  // dark = damp or film: a little sheen
+	float dry = mix(0.61, 0.93, smoothstep(0.02, 0.25, l));
+	ROUGHNESS = mix(dry, 0.57, wet * 0.65);
 	NORMAL_MAP = texture(normal_atlas, UV).rgb;
 	NORMAL_MAP_DEPTH = normal_depth * (1.0 - v_far);
 }

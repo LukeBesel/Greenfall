@@ -90,6 +90,7 @@ static func material() -> ShaderMaterial:
 		_mat.set_shader_parameter("tex_red_brick", AssetLib.tex("red_brick", "diff"))
 		_mat.set_shader_parameter("tex_brick", AssetLib.tex("brick_wall_02", "diff"))
 		_mat.set_shader_parameter("tex_concrete", AssetLib.tex("concrete_wall_008", "diff"))
+		_mat.set_shader_parameter("nrm_red_brick", AssetLib.tex("red_brick", "nor_gl"))
 		_mat.set_shader_parameter("nrm_brick", AssetLib.tex("brick_wall_02", "nor_gl"))
 		_mat.set_shader_parameter("nrm_concrete", AssetLib.tex("concrete_wall_008", "nor_gl"))
 		_mat.set_shader_parameter("tex_roof", AssetLib.tex("asphalt_02", "diff"))
