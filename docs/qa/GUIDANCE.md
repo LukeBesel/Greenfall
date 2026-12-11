@@ -113,3 +113,31 @@ Frames: `docs/qa/guide/steps_day_newart.jpg` (day, the checklist's first and las
 - Step 1's card (A0's review 4): "Fix the Settlers' old workbench: press E" wrapped to three lines. Now the title "Fix the
   workbench" and the key as an amber chip under it (`docs/qa/guide/step1_card_after.jpg`); the chip takes whatever glyph the
   active device has (`ObjectiveCard.key_of`, `split_key`; `story/tutorial.gd` text "Fix the workbench  {interact}", six languages).
+
+## 9 Dec, after G4's first-timer play of batch 5 (docs/PLAYTEST_CRITIC.md on game/playtest)
+| # | Found | Done |
+|---|---|---|
+| 1 | Bursts: 7.0-7.3 min three toasts, three WREN lines and two card changes in 20 s, two keys taught at once; 39.7 min five things in 10 s | The message bar (`ui/subtitles.gd`) starts at most 3 messages (a toast, or one whole WREN line) in any 32 s of its clock and one new hint per 20 s; the rest wait in their order; a hint or goal line held back 45 s is stale and goes; story and WREN lines are never dropped. The film's lines are not paced. The clarity log counts a message when it STARTS ON THE BAR and a burst is `FAULT(burst)`. |
+| 2 | Minute 0.7: "A robot part is buried nearby..." under the card "Buy an upgrade" | Hints (kinds hint / tip) are cut until the first robot is built (`Subtitles.cut`, `hints_wait`). |
+| 3 | 32.0 min: "Fly to the next base" with "Head home: follow the beam to the tall smoke." under it | The card drops the "head home" line on a travel step (`ObjectiveCard.one_direction`); the beam still leads to the rocket. |
+| 4 | A card that arrives already done ("Clean 20 hexes 20 / 20") | The card moves on without its green DONE beat when a step ends before its card has faded in. Open for G1: `Objectives.complete` still sends "Objective complete" and its chime for such a step. |
+| 5 | Bases 2-4: beam and landmark mark together | G2's (`planet/sites/hub_purpose.gd`); not touched. |
+| 6 | 19.4 min: "parts 95 / 150" and nothing says where parts come from | When only Parts are short the card's line reads "Parts are buried in the trash. Dig where it beeps." (six languages). |
+| 7 | "A visitor north-west of you ... press E for a photo" (no compass, photos never introduced) | The visitor event needs the flag `photo_taught` (data/events.json); nothing sets it yet. |
+
+Before / after, New Game to the landing at base 2, autoplay, strict (`--clarity-quit-at-far`):
+- before (the merged branch, `screenshots/guide/clarity60_merged.log`): bursts at 3.7, 6.7, 23.0 and 26.8 min.
+- after (`screenshots/guide/clarity_pace_after.log`): landed at 27.5 min; 0 bursts, the busiest 30 s had 3 messages; 0 guide
+  faults; 14 toasts and 16 WREN lines shown, 87 cut.
+`tools/check_guide.sh` now plays exactly that stretch (job `guide` in tools/check_exit.sh), so a burst before base 2 fails the suite.
+
+Changed on purpose, by the ruling "one new thing at a time": `tests/test_onboard.gd` test_story_goes_before_info_and_speech_before_both
+expected four messages back to back; the fourth (a plain info line) now waits for the pace and goes stale, the order of the
+first three is still asserted. `tests/test_events.gd` now expects no visitor without `photo_taught`.
+
+Open:
+- Glim's key hint ("Tap F: Glim shows the trash you missed...") comes at minute 7, before the first robot, so it is cut with
+  the other early hints and F is not taught on the bar any more. It belongs on the "Repair Glim" card's line (G1/G10).
+- "New sighting: ..." lines arrive as kind hint (four inside a minute at 20.2-21.3 min) and were already cut as low value.
+- German "Empty your chest into the trash bin" reads "Leere deine Brust in die Mülltonne" (Brust is a person's chest): G10.
+- data/events.json rare_part_signal still says "Follow the violet beam": a second beam by design, behind the Signal Finder.

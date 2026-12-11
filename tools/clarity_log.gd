@@ -17,6 +17,8 @@ extends Node
 ##   mismatch   the beam is not where the card's step sends Lumi for MISMATCH_S (missing, extra, elsewhere)
 ##   reach      the beam stands where Lumi cannot walk
 ##   late       after a load: the card and its guide took more than LOAD_S to show
+##   burst      BURST_AT messages started on the message bar inside BURST_WINDOW_S
+## --clarity-quit-at-far: the run ends (with its verdict) when Lumi first lands at a far base.
 ## --clarity-strict: the run exits 1 when any fault was written (tools/check_guide.sh).
 ## --clarity-load-quit: a run that loaded a save ends 3 game seconds after the "late" verdict.
 
@@ -56,6 +58,7 @@ const MISMATCH_M: float = 10.0  # the beam stands on open ground by its place (T
 const LOAD_S: float = 3.0
 const REACH_EVERY_S: float = 5.0
 var _faults: Dictionary = {}  # kind -> count
+var _bar_starts: int = 0
 var _last_guides: String = "-"
 var _two_t: float = 0.0
 var _cards_t: float = 0.0
@@ -110,8 +113,7 @@ func _ready() -> void:
 		_bus_toasts.append(tr(text))
 		if _bus_toasts.size() > 12:
 			_bus_toasts.pop_front()
-		_say("toast(%s): %s" % [kind, text])
-		_message())
+		_say("toast(%s): %s" % [kind, text]))
 	EventBus.shake_requested.connect(func(s: float) -> void:
 		_shakes += 1
 		var k: String = "%.2f" % s
@@ -151,6 +153,7 @@ func _message() -> void:
 			_in_burst = true
 			_bursts += 1
 			_say("BURST: %d messages inside %d s" % [_msg_t.size(), int(BURST_WINDOW_S)])
+			_fault("burst", "%d messages started on the bar inside %d s" % [_msg_t.size(), int(BURST_WINDOW_S)])
 	else:
 		_in_burst = false
 
@@ -172,9 +175,22 @@ func _process(delta: float) -> void:
 			_wren_hooked = true
 			(wr as Wren).line_out.connect(func(text: String, _st: int) -> void:  # [v4calm] what reaches the screen
 				_wren_n += 1
-				_say("WREN: " + text)
-				_message())
+				_say("WREN: " + text))
 	_watch_guide(delta)
+	# [guide] Bursts are counted when a message STARTS ON THE BAR (ui/subtitles.gd starts_total), not
+	# when the game asks for it: the bar paces them, and what the player sees is what counts.
+	var sb: Subtitles = Subtitles.current
+	if sb != null and is_instance_valid(sb):
+		while _bar_starts < sb.starts_total:
+			_bar_starts += 1
+			_message()
+	if DevHooks.has("clarity-quit-at-far") and not _summed:  # New Game to the first far base, then the verdict
+		var os_: OrbitSites = OrbitSites.of(world)
+		if os_ and os_.purpose and os_.purpose.site > 0:
+			_say("arrived at a far base (site %d): the run ends here" % os_.purpose.site)
+			_summary()
+			get_tree().quit(1 if DevHooks.has("clarity-strict") and fault_count() > 0 else 0)
+			return
 	if _load_done and DevHooks.has("clarity-load-quit") and not _summed:
 		_load_quit_t += delta
 		if _load_quit_t >= 3.0:

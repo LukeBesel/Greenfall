@@ -197,6 +197,31 @@ func _menu_open() -> bool:
 	return w != null and w.has_method("any_modal_open") and bool(w.call("any_modal_open"))
 
 
+## [guide] One card, one direction. A travel step ("Fly to the next base") sends Lumi to the rocket;
+## the "head home" line under it read as a second place to go (seen at minute 32 of a first play).
+## The beam already stands on the way; the line goes.
+const TRAVEL_KEYS: Array[String] = ["hubs_seen"]
+static func one_direction(def: Dictionary, hint: String, kind: String) -> String:
+	return "" if kind == "house" and str(def.get("key", "")) in TRAVEL_KEYS else hint
+
+
+## [guide] True when the step's price is short of Parts only (the cubes are there, or none are asked).
+static func parts_short(price: Dictionary) -> bool:
+	if price.is_empty():
+		return false
+	var fp: Dictionary = Currencies.fold(price)
+	var need_parts: float = float(fp.get("parts", 0.0))
+	if need_parts <= 0.0 or GameState.get_currency("parts").to_float() >= need_parts:
+		return false
+	var need_cubes: float = float(fp.get("cubes", 0.0))
+	return need_cubes <= 0.0 or GameState.get_currency("cubes").to_float() >= need_cubes
+
+
+## [guide] A step that was already met when its card came up ("Clean 20 hexes 20 / 20") is not a
+## moment: no green DONE beat for it. MET_S: how long a card must have been up for its end to count.
+const MET_S: float = 1.5
+
+
 ## [guide] At a far base that is not awake yet, the card's second line is that base's own step
 ## ("Clean hexes round this base. Then wake its Windpump.", Objectives._far_step): it is what to do
 ## here, not a reason, so it does not fold away. (Rendered on arrival at Garden Row: "Wake base 2 of
@@ -423,6 +448,11 @@ func set_substep(text: String, pr: Array = [-1.0, ""], pic: String = "", key: St
 
 
 func _on_completed(_i: int) -> void:
+	if visible and _step_t < MET_S and modulate.a < 0.99:  # [guide] done before it was ever read: move on quietly
+		_index = -1
+		visible = false
+		refresh(true)
+		return
 	_busy = true
 	_title.add_theme_color_override("font_color", UITheme.GREEN)
 	_count.text = tr("DONE")
@@ -454,6 +484,9 @@ func _process(delta: float) -> void:
 	var raw: String = objectives.situation
 	if objectives.situation_price:  # [v9d] a price is shown as cost chips, never as a sentence
 		raw = ""
+	raw = one_direction(def, raw, str(objectives.situation_kind))
+	if raw == "" and parts_short(objectives.step_price() if objectives.has_method("step_price") else {}):
+		raw = tr("Parts are buried in the trash. Dig where it beeps.")  # [guide] "parts 95 / 150" and nothing said where parts come from
 	_hold_hint(raw if substep == "" else "", delta)
 	_set_texts(def)  # the why can change (a wait flag), and the language
 	var pr: Array = objectives.progress() if substep == "" else substep_progress  # [v2guide]

@@ -77,7 +77,11 @@ func test_eligibility_from_context() -> void:
 	assert_false(late["rare_part_signal"])
 	assert_true(late["rain_shower"])
 	assert_true(late["robot_hiccup"])
-	assert_true(late["wildlife_visit"])
+	# [guide] Ruling of 9 Dec: the visitor ("north-west of you ... press E for a photo") is off until a
+	# step has introduced the photo (flag photo_taught; nothing sets it yet): no compass, no photo taught.
+	assert_false(late["wildlife_visit"], "no visitor before the photo has been introduced")
+	var taught: Dictionary = WorldEvents.eligible_ids({"junk_hexes": 0, "planted": 40, "robots": 6, "max_hex_level": 5, "parts_left": 0, "flags": {"photo_taught": true}})
+	assert_true(taught["wildlife_visit"])
 
 
 func test_reward_scaling_is_a_spike_not_a_flood() -> void:

@@ -314,7 +314,10 @@ func test_story_goes_before_info_and_speech_before_both() -> void:
 	s.queue_toast("A story beat.", "story")
 	s.queue_line("WREN speaks.", "wren")
 	var order: Array = _run(s, 45.0).map(func(e: Array) -> String: return str(e[0]))  # [v4calm] longer gaps round toasts
-	assert_eq(order, ["First info line.", "WREN speaks.", "A story beat.", "Second info line."])
+	# [guide] Owner's ruling of 9 Dec (one new thing at a time): three messages may start inside half a
+	# minute; the fourth waits for the pace, and a plain info line that waited over 20 s is stale and
+	# goes (tests/test_guide.gd holds the pace). The order of the three is what this test is about.
+	assert_eq(order, ["First info line.", "WREN speaks.", "A story beat."])
 
 
 func test_numbers_merge_into_one_line() -> void:

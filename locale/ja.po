@@ -520,7 +520,7 @@ msgstr "鳥たちはきみを気に入ったみたい。パンくず袋をコレ
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "このネコはきみを自分のものだと決めたらしい。%s だよ。これからはこの基地で暮らすって。"
 
-#: fauna/fauna.gd:2260 ui/subtitles.gd:581 fauna/fauna.gd:2234 ui/subtitles.gd:448 fauna/fauna.gd:2258 ui/subtitles.gd:553
+#: fauna/fauna.gd:2260 ui/subtitles.gd:581 fauna/fauna.gd:2234 ui/subtitles.gd:448 fauna/fauna.gd:2258 ui/subtitles.gd:553 ui/subtitles.gd:641
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "新しく発見：%s。図鑑に追加されたよ。"
 
@@ -809,7 +809,7 @@ msgstr "起こせる"
 msgid "Asleep: %d / %d"
 msgstr "眠っている：%d / %d"
 
-#: planet/sites/hub_purpose.gd:470 ui/globe_view.gd:704 planet/sites/hub_purpose.gd:458 ui/globe_view.gd:667 ui/globe_view.gd:669 planet/sites/hub_purpose.gd:472
+#: planet/sites/hub_purpose.gd:470 ui/globe_view.gd:704 planet/sites/hub_purpose.gd:458 ui/globe_view.gd:667 ui/globe_view.gd:669 planet/sites/hub_purpose.gd:472 ui/globe_view.gd:666
 msgid "%s   %d%% CLEAN"
 msgstr "%s   %d%% きれい"
 
@@ -1145,7 +1145,7 @@ msgstr "クルーが満員（%d/%d）：基地をアップグレードしよう"
 msgid "Not enough parts"
 msgstr "パーツが足りません"
 
-#: robots/fleet.gd:157 robots/fleet.gd:233 robots/water_net.gd:149 systems/research.gd:252 systems/robot_builder.gd:350 systems/robot_builder.gd:402 ui/bench_bots.gd:55 ui/globe_view.gd:625 robots/fleet.gd:153 robots/fleet.gd:229 systems/research.gd:213 ui/globe_view.gd:604 ui/globe_view.gd:606
+#: robots/fleet.gd:157 robots/fleet.gd:233 robots/water_net.gd:149 systems/research.gd:252 systems/robot_builder.gd:350 systems/robot_builder.gd:402 ui/bench_bots.gd:55 ui/globe_view.gd:625 robots/fleet.gd:153 robots/fleet.gd:229 systems/research.gd:213 ui/globe_view.gd:604 ui/globe_view.gd:606 ui/globe_view.gd:603
 msgid "Not enough cubes"
 msgstr "キューブが足りない"
 
@@ -1671,7 +1671,7 @@ msgstr "プレイを続ける：最初の地区は基地レベル %d のまま�
 msgid "%dh %02dm"
 msgstr "%d時間%02d分"
 
-#: steam/demo_end_screen.gd:124 systems/remote_progress.gd:312 ui/globe_view.gd:811 ui/upgrade_card.gd:279 ui/globe_view.gd:758 ui/upgrade_card.gd:260 ui/globe_view.gd:760
+#: steam/demo_end_screen.gd:124 systems/remote_progress.gd:312 ui/globe_view.gd:811 ui/upgrade_card.gd:279 ui/globe_view.gd:758 ui/upgrade_card.gd:260 ui/globe_view.gd:760 ui/globe_view.gd:757
 msgid "%d min"
 msgstr "%d 分"
 
@@ -2321,7 +2321,7 @@ msgstr "Cradle号が帰還した。好きなだけ Verdance の掃除を続け�
 msgid "%d achievements unlocked. See them in the Codex ({open_codex})."
 msgstr "実績を %d 個解除。図鑑（{open_codex}）で見られます。"
 
-#: systems/achievements.gd:178 ui/notify_stack.gd:40 ui/subtitles.gd:579 ui/notify_stack.gd:38 ui/subtitles.gd:446 ui/subtitles.gd:551
+#: systems/achievements.gd:178 ui/notify_stack.gd:40 ui/subtitles.gd:579 ui/notify_stack.gd:38 ui/subtitles.gd:446 ui/subtitles.gd:551 ui/subtitles.gd:639
 msgid "Achievement: %s. %s"
 msgstr "実績：%s。%s"
 
@@ -3611,7 +3611,7 @@ msgstr "新しい世界に種をまく"
 msgid "The Cradle has to come home first."
 msgstr "まずは Cradle号が帰ってこないと。"
 
-#: ui/ark_bridge.gd:248 ui/frontier_rockets.gd:42 ui/globe_view.gd:491 ui/rockets_panel.gd:88 ui/system_map.gd:756 ui/globe_view.gd:496 ui/system_map.gd:745 ui/globe_view.gd:497 ui/system_map.gd:748
+#: ui/ark_bridge.gd:248 ui/frontier_rockets.gd:42 ui/globe_view.gd:491 ui/rockets_panel.gd:88 ui/system_map.gd:756 ui/globe_view.gd:496 ui/system_map.gd:745 ui/globe_view.gd:497 ui/system_map.gd:748 ui/globe_view.gd:494
 msgid "Launch"
 msgstr "発射"
 
@@ -4861,31 +4861,31 @@ msgstr "{@look}  星を回す     {zoom_out}{zoom_in}  ズーム"
 msgid "[k]Drag to spin   ·   Wheel to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_globe}  close"
 msgstr "[k]ドラッグで回転   ·   ホイールでズーム   ·   [/k][p]{@look}  回転     {zoom_out}{zoom_in}  ズーム     {@dpad}  発射リスト     [/p]{open_globe}  閉じる"
 
-#: ui/globe_view.gd:297 ui/globe_view.gd:1118 ui/globe_view.gd:432 ui/globe_view.gd:1064
+#: ui/globe_view.gd:297 ui/globe_view.gd:1118 ui/globe_view.gd:432 ui/globe_view.gd:1064 ui/globe_view.gd:429 ui/globe_view.gd:1061
 msgid "Find Lumi"
 msgstr "Lumi をさがす"
 
-#: ui/globe_view.gd:488 ui/globe_view.gd:493 ui/globe_view.gd:494
+#: ui/globe_view.gd:488 ui/globe_view.gd:493 ui/globe_view.gd:494 ui/globe_view.gd:491
 msgid "%d sectors away"
 msgstr "%d セクター先"
 
-#: ui/globe_view.gd:659 ui/globe_view.gd:638 ui/globe_view.gd:640
+#: ui/globe_view.gd:659 ui/globe_view.gd:638 ui/globe_view.gd:640 ui/globe_view.gd:637
 msgid "%s HEXES CLEAN"
 msgstr "きれいなヘックス %s"
 
-#: ui/globe_view.gd:661 ui/globe_view.gd:642
+#: ui/globe_view.gd:661 ui/globe_view.gd:642 ui/globe_view.gd:639
 msgid "Map made %s ago%s"
 msgstr "%s前にマップ作成%s"
 
-#: ui/globe_view.gd:661 ui/globe_view.gd:640 ui/globe_view.gd:642
+#: ui/globe_view.gd:661 ui/globe_view.gd:640 ui/globe_view.gd:642 ui/globe_view.gd:639
 msgid "   ·   OUTDATED"
 msgstr "   ·   古い情報"
 
-#: ui/globe_view.gd:662 ui/globe_view.gd:643
+#: ui/globe_view.gd:662 ui/globe_view.gd:643 ui/globe_view.gd:640
 msgid "New map      %s cubes"
 msgstr "新しいマップ      %s キューブ"
 
-#: ui/globe_view.gd:682 ui/globe_view.gd:691 ui/system_map.gd:790 ui/globe_view.gd:652 ui/globe_view.gd:654
+#: ui/globe_view.gd:682 ui/globe_view.gd:691 ui/system_map.gd:790 ui/globe_view.gd:652 ui/globe_view.gd:654 ui/globe_view.gd:651
 msgid "%d%% clean"
 msgstr "%d%% きれい"
 
@@ -4901,31 +4901,31 @@ msgstr "この基地"
 msgid "%s: %d%% clean"
 msgstr "%s：%d%% きれい"
 
-#: ui/globe_view.gd:692 ui/system_map.gd:794 ui/globe_view.gd:655 ui/globe_view.gd:657
+#: ui/globe_view.gd:692 ui/system_map.gd:794 ui/globe_view.gd:655 ui/globe_view.gd:657 ui/globe_view.gd:654
 msgid "%s of %s hexes around the bases"
 msgstr "基地のまわり %s / %s ヘックス"
 
-#: ui/globe_view.gd:696 ui/globe_view.gd:658 ui/globe_view.gd:660
+#: ui/globe_view.gd:696 ui/globe_view.gd:658 ui/globe_view.gd:660 ui/globe_view.gd:657
 msgid "How much is clean"
 msgstr "どれだけきれいになった？"
 
-#: ui/globe_view.gd:697 ui/system_map.gd:793 ui/globe_view.gd:660 ui/globe_view.gd:662
+#: ui/globe_view.gd:697 ui/system_map.gd:793 ui/globe_view.gd:660 ui/globe_view.gd:662 ui/globe_view.gd:659
 msgid "%d of %d bases clean"
 msgstr "%d / %d 基地がきれい"
 
-#: ui/globe_view.gd:793 ui/globe_view.gd:740 ui/globe_view.gd:742
+#: ui/globe_view.gd:793 ui/globe_view.gd:740 ui/globe_view.gd:742 ui/globe_view.gd:739
 msgid "of the ground around your bases is clean"
 msgstr "基地のまわりの地面がきれいになった"
 
-#: ui/globe_view.gd:795 ui/globe_view.gd:742 ui/globe_view.gd:744
+#: ui/globe_view.gd:795 ui/globe_view.gd:742 ui/globe_view.gd:744 ui/globe_view.gd:741
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "の土地を取り戻した  ·  陸のヘックス %s / %s"
 
-#: ui/globe_view.gd:1117 ui/globe_view.gd:432 ui/globe_view.gd:1060
+#: ui/globe_view.gd:1117 ui/globe_view.gd:432 ui/globe_view.gd:1060 ui/globe_view.gd:429 ui/globe_view.gd:1057
 msgid "[k]Drag to spin   ·   Wheel to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr "[k]ドラッグで回転   ·   ホイールでズーム   ·   [/k][p]{@look}  回転     {zoom_out}{zoom_in}  ズーム     [/p]{open_globe}  閉じる"
 
-#: ui/goals_panel.gd:232 ui/list_detail.gd:547 ui/objective_card.gd:428 ui/goals_panel.gd:231 ui/list_detail.gd:509 ui/objective_card.gd:358 ui/list_detail.gd:541
+#: ui/goals_panel.gd:232 ui/list_detail.gd:547 ui/objective_card.gd:428 ui/goals_panel.gd:231 ui/list_detail.gd:509 ui/objective_card.gd:358 ui/list_detail.gd:541 ui/objective_card.gd:458
 msgid "DONE"
 msgstr "完了"
 
@@ -17002,6 +17002,10 @@ msgstr "つばさが長く、機体がじょうぶになる。ロケットは5�
 #: data/rockets.json:tiers[2].desc
 msgid "Bigger engines and a new canopy. The rocket can carry supplies to every base."
 msgstr "エンジンが大きくなり、キャノピーも新しくなる。ロケットはどの基地にも物資を運べる。"
+
+#: ui/objective_card.gd:489
+msgid "Parts are buried in the trash. Dig where it beeps."
+msgstr "パーツはゴミの中にうまっている。ピッと鳴るところをほろう。"
 
 #~ msgid "Bases restored: %d of %d"
 #~ msgstr "復旧した基地：%d / %d"
