@@ -12,11 +12,13 @@ extends CanvasLayer
 ##      systems/build_budget.gd), the bar shows its real progress and Lumi keeps moving,
 ##   3. ShaderWarmup draws every material in the new scene once, off-screen behind this cover,
 ##      for a few frames so the first gameplay frames neither hitch nor flash,
-## then it fades out. [v1menu] The picture (owner, 2026-11-08: "simple, clean, continuous"): a
-## night sky with a small round Verdance in the middle, red Pixel Lumi orbiting it, and a thin
-## progress ring around the planet. All 2D on this canvas (the 3D LoadingVignette, whose Lumi
-## showed two sets of eyes, is dormant); animation steps are capped per frame so a long build
-## slice slows the orbit for a frame instead of making it jump.
+## then it fades out. [opening] The picture (owner, 8 Dec: the old one was "not up to par"; his
+## style reference is a warm golden-hour waterfront): Verdance from orbit at golden hour, a huge
+## dusty limb with a low sun behind it, green spreading over the lit land as the load goes on and
+## a small cyan light (Lumi) at the green's edge; "GREENFALL", a hairline bar and one status line.
+## One shader (ui/loading_planet.gdshader) on a full-screen rect; the words on this canvas. The
+## 3D LoadingVignette stays dormant; animation steps are capped per frame, so a long build slice
+## slows the drift for a frame instead of making it jump.
 ##   Loader.goto("res://scenes/slice.tscn")      # instead of change_scene_to_file
 ##   Loader.reload()                              # instead of reload_current_scene
 ##   await Loader.wait_done()                    # e.g. the intro starts once the cover is gone
@@ -42,6 +44,46 @@ const SKY_BOTTOM := Color(0.06, 0.05, 0.11)
 const SEA := Color(0.1, 0.36, 0.42)
 const LAND := Color(0.36, 0.6, 0.3)
 const ATMO := Color(0.55, 0.85, 1.0)
+const PLANET_SHADER := preload("res://ui/loading_planet.gdshader")
+## [opening] Title, status line and hairline bar (warm white on the golden-hour picture).
+const INK := Color(0.96, 0.92, 0.85)
+const HAIR_W: float = 260.0
+## [loader2] Hand-over fades (seconds, eased): in over the title's own 0.45 s fade to black (or
+## over the boot splash's colour at start-up), out to what is under the cover: the film's black
+## on a new game (its first shot then fades in from black), the world on Continue, the title.
+const FADE_IN_S: float = 0.45
+const FADE_OUT_S: float = 0.7
+## [loader2] The picture's colours per planet (shader uniforms of ui/loading_planet.gdshader): the
+## destination of a trip, or of New Game / Continue. A planet's data/planets.json "look": {"loader":
+## {...}} block overrides any of these keys ([r, g, b] lists, numbers). The green that spreads with
+## the progress and Lumi's light are the same on every planet.
+const PLANET_LOOKS: Dictionary = {
+	"verdance": {  # ochre dust and slate seas, a warm gold haze
+		"land_a": Vector3(0.36, 0.25, 0.16), "land_b": Vector3(0.52, 0.38, 0.24), "land_dark": Vector3(0.20, 0.15, 0.12),
+		"sea_shallow": Vector3(0.17, 0.30, 0.29), "sea_deep": Vector3(0.035, 0.085, 0.13), "sea_level": 0.40, "green_sea": 0.0,
+		"cloud": Vector3(0.80, 0.70, 0.58), "cloud_amt": 0.26,
+		"haze": Vector3(1.00, 0.66, 0.34), "sun_col": Vector3(1.00, 0.84, 0.60), "sky_low": Vector3(0.096, 0.068, 0.056)},
+	"ochre": {  # dry amber dunes and terracotta ridges, no sea, a dusty amber sky
+		"land_a": Vector3(0.50, 0.28, 0.12), "land_b": Vector3(0.70, 0.47, 0.22), "land_dark": Vector3(0.36, 0.15, 0.08),
+		"sea_shallow": Vector3(0.17, 0.30, 0.29), "sea_deep": Vector3(0.035, 0.085, 0.13), "sea_level": 0.0, "green_sea": 0.0,
+		"cloud": Vector3(0.86, 0.64, 0.42), "cloud_amt": 0.20,
+		"haze": Vector3(1.00, 0.58, 0.26), "sun_col": Vector3(1.00, 0.80, 0.52), "sky_low": Vector3(0.115, 0.070, 0.042)},
+	"tidewell": {  # nearly all ocean, a scatter of sandy islands, soft sea-light haze
+		"land_a": Vector3(0.42, 0.36, 0.25), "land_b": Vector3(0.66, 0.59, 0.43), "land_dark": Vector3(0.24, 0.20, 0.15),
+		"sea_shallow": Vector3(0.13, 0.42, 0.41), "sea_deep": Vector3(0.03, 0.11, 0.18), "sea_level": 0.62, "green_sea": 1.0,
+		"cloud": Vector3(0.88, 0.83, 0.76), "cloud_amt": 0.34,
+		"haze": Vector3(0.96, 0.72, 0.48), "sun_col": Vector3(1.00, 0.88, 0.70), "sky_low": Vector3(0.080, 0.070, 0.066)},
+	"rime": {  # pale ice sheets over blue-grey rock, frozen seas, a cool sky with a pale gold edge
+		"land_a": Vector3(0.46, 0.52, 0.58), "land_b": Vector3(0.74, 0.80, 0.86), "land_dark": Vector3(0.24, 0.28, 0.34),
+		"sea_shallow": Vector3(0.36, 0.52, 0.62), "sea_deep": Vector3(0.09, 0.17, 0.28), "sea_level": 0.36, "green_sea": 0.0,
+		"cloud": Vector3(0.88, 0.89, 0.92), "cloud_amt": 0.30,
+		"haze": Vector3(0.92, 0.74, 0.56), "sun_col": Vector3(1.00, 0.90, 0.78), "sky_low": Vector3(0.060, 0.064, 0.084)},
+	"anvil": {  # rust plains and dark iron, small soot-black basins, a red-orange haze
+		"land_a": Vector3(0.40, 0.15, 0.08), "land_b": Vector3(0.56, 0.24, 0.11), "land_dark": Vector3(0.11, 0.085, 0.075),
+		"sea_shallow": Vector3(0.15, 0.12, 0.11), "sea_deep": Vector3(0.045, 0.040, 0.042), "sea_level": 0.33, "green_sea": 0.0,
+		"cloud": Vector3(0.66, 0.42, 0.30), "cloud_amt": 0.22,
+		"haze": Vector3(1.00, 0.48, 0.24), "sun_col": Vector3(1.00, 0.76, 0.52), "sky_low": Vector3(0.110, 0.055, 0.040)},
+}
 
 var active: bool = false
 ## Displayed (smoothed) progress 0..1 and the target it eases toward.
@@ -66,6 +108,8 @@ var _blink_wait: float = 2.0
 var _scene_changed: bool = false
 var _tip: int = 0
 var _vignette: LoadingVignette
+var _sky: ColorRect
+var _sky_mat: ShaderMaterial
 ## Longest gap between two loader frames during this load (ms), and when the last frame ran.
 var max_stall_ms: float = 0.0
 ## [perf] The last finished load in numbers, for the speed test's card (systems/perf_bench.gd):
@@ -75,6 +119,9 @@ var last_load: Dictionary = {}
 var _build_t0: int = 0
 var _warm_t0: int = 0
 var _warm_max_ms: float = 0.0
+## [loader2] Whose colours the picture shows (a PLANET_LOOKS key).
+var planet_id: String = ""
+static var _planets_json: Dictionary = {}
 var _stall_stage: int = 0
 var _last_frame_us: int = 0
 var _build_frames: int = -1
@@ -94,6 +141,15 @@ func _ready() -> void:
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(bg)
+	# [opening] The picture: Verdance from orbit at golden hour (ui/loading_planet.gdshader).
+	_sky = ColorRect.new()
+	_sky.color = BG
+	_sky.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_sky.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_sky_mat = ShaderMaterial.new()
+	_sky_mat.shader = PLANET_SHADER
+	_sky.material = _sky_mat
+	_root.add_child(_sky)
 	_canvas = Control.new()
 	_canvas.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -105,9 +161,11 @@ func _ready() -> void:
 	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_status.offset_top = -120
 	_status.offset_bottom = -96
+	_status.visible = false  # [opening] its text is drawn under the title (see _draw_bar)
 	_root.add_child(_status)
 	visible = false
 	get_tree().scene_changed.connect(func() -> void: _scene_changed = true)
+	_hc_prefix = DevHooks.get_s("handover-frames", "")
 
 
 func busy() -> bool:
@@ -152,9 +210,12 @@ func goto(path: String) -> void:
 	_reset_pieces()
 	_ensure_vignette()
 	_status.text = _status_text(0)
+	set_planet(_planet_for(path))
 	visible = true
 	if _alpha <= 0.0:
-		_alpha = 1.0 if get_tree().current_scene == null or _is_boot() else 0.0
+		# [loader2] Fades in over whatever is under it: the title's fade to black, the game, or at
+		# start-up the boot splash's colour (the project's clear colour), never a hard cut.
+		_alpha = 0.0
 	_apply_alpha()
 	_threaded = BuildBudget.threads_ok()
 	var err: int = ResourceLoader.load_threaded_request(path, "PackedScene", true) if _threaded else OK
@@ -198,11 +259,13 @@ func _ensure_vignette() -> void:
 
 
 func _apply_alpha() -> void:
-	_root.modulate.a = _alpha
+	_root.modulate.a = smoothstep(0.0, 1.0, _alpha)  # [loader2] eased, as the title's sine fade
 	visible = _alpha > 0.001
 
 
 func _process(delta: float) -> void:
+	if _hc_prefix != "":
+		_handover_capture(delta)
 	if not visible and not active:
 		return
 	if active:
@@ -226,7 +289,7 @@ func _process(delta: float) -> void:
 	real = minf(real, 0.1)
 	_t += real
 	if not _fading_out and _alpha < 1.0:
-		_alpha = minf(1.0, _alpha + real / 0.25)
+		_alpha = minf(1.0, _alpha + real / FADE_IN_S)
 		_apply_alpha()
 	match _stage:
 		1:
@@ -294,7 +357,7 @@ func _process(delta: float) -> void:
 					if BuildBudget.lap_on:  # [v5load]
 						print("[loader] longest frame by main-thread CPU time: %.0f ms (stage %s); longest build slice %.0f ms at %s" % [_max_cpu_us / 1000.0, ["idle", "load", "pre-build", "warm-up", "fade", "switch", "build"][_cpu_stage], BuildBudget.longest_cpu_us / 1000.0, BuildBudget.longest_cpu_at])
 		4:
-			_alpha = maxf(0.0, _alpha - real / 0.45)
+			_alpha = maxf(0.0, _alpha - real / FADE_OUT_S)
 			_apply_alpha()
 			if _alpha <= 0.0:
 				_stage = 0
@@ -329,6 +392,70 @@ func _dev_shot() -> void:
 	print("[loader] shot %d at %.1fs (stage %d)" % [_shots, _t, _stage])
 
 
+## [loader2] Dev, rendered: the hand-over from the title into the game as frames. With --menu
+## (and a throwaway --save-dir), --handover-frames=PREFIX presses New Game (--handover-continue:
+## Continue) after --handover-at=S seconds on the title (default 4), then saves PREFIX_NNNNN_tag.png:
+## (S counted from the moment the title is up, after the start-up load) the title, every frame of its fade and the loader's fade-in, one frame every 3 s of the load,
+## every frame of the loader's fade-out and the first 5 s after it, then one every 0.5 s, and quits
+## 12 s after the cover is gone. Pace it with --fixed-fps 10.
+var _hc_prefix: String = ""
+var _hc_t: float = 0.0
+var _hc_press: float = -1.0
+var _hc_title: float = -1.0
+var _hc_out: float = -1.0
+var _hc_last: float = -100.0
+var _hc_n: int = 0
+func _handover_capture(delta: float) -> void:
+	_hc_t += delta
+	var at: float = DevHooks.get_f("handover-at", 4.0)
+	var tag: String = ""
+	if _hc_press < 0.0:
+		var sc: Node = get_tree().current_scene
+		if active or sc == null or not sc.has_method("_start_new"):
+			_hc_title = -1.0
+			return
+		if _hc_title < 0.0:
+			_hc_title = _hc_t
+		if _hc_t - _hc_title >= at - 0.25:
+			if _hc_t - _hc_title >= at:
+				_hc_press = _hc_t
+				print("[handover] press at %.1fs" % _hc_t)
+				if DevHooks.has("handover-continue"):
+					sc.call("_go", true)
+				else:
+					sc.call("_start_new")
+			tag = "title"
+	elif _hc_out < 0.0:
+		if _hc_t - _hc_press < 1.5:
+			tag = "in"
+		elif _stage == 4:
+			_hc_out = _hc_t
+			tag = "out"
+		elif _hc_t - _hc_last >= 3.0:
+			tag = "load"
+	else:
+		var k: float = _hc_t - _hc_out
+		if k < FADE_OUT_S + 5.0:
+			tag = "out" if active else "film"
+		elif k < 12.0:
+			tag = "film" if _hc_t - _hc_last >= 0.5 else ""
+		else:
+			print("[handover] done, %d frames" % _hc_n)
+			get_tree().quit()
+			_hc_prefix = ""
+			return
+	if tag == "":
+		return
+	if tag == "out" or (tag == "film" and _hc_t - _hc_out < FADE_OUT_S + 0.5):
+		var vp: Viewport = get_viewport()
+		print("[handover] %s t=%.1f alpha=%.2f 3d=%s objects=%d" % [tag, _hc_t, _alpha, str(not vp.disable_3d),
+			vp.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE, Viewport.RENDER_INFO_OBJECTS_IN_FRAME)])
+	_hc_last = _hc_t
+	_hc_n += 1
+	if DisplayServer.get_name() != "headless":
+		get_viewport().get_texture().get_image().save_png("%s_%05d_%s.png" % [_hc_prefix, int(round(_hc_t * 10.0)), tag])
+
+
 ## [leftovers] The new scene is still building across frames (scenes/slice.gd `building`). A
 ## build coroutine stopped by a script error would never finish: after 60 loader frames with
 ## no build frame, carry on with what exists.
@@ -352,134 +479,90 @@ func _headless() -> bool:
 	return DisplayServer.get_name() == "headless" or DevHooks.has("shot")
 
 
-# --- [v1menu] The picture: night sky, round Verdance, orbiting Lumi, progress ring ----------
+# --- [opening] The picture: Verdance from orbit at golden hour --------------------------------
+## The planet, sun, haze, stars and the green spreading with progress are one shader on _sky;
+## this canvas draws only the words and the hairline bar. Calm: nothing moves fast.
 
 func _reset_pieces() -> void:
-	if _stars.size() > 0:
-		return
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 7
-	for i: int in 90:
-		_stars.append(Vector3(rng.randf(), rng.randf(), rng.randf() * TAU))
+	pass
 
 
-func _centre() -> Vector2:
-	return _canvas.size * Vector2(0.5, 0.46)
+## [loader2] The planet the load is going to: the game's current planet (already the destination
+## on a trip: CradleMode switches the world before it calls goto), Verdance for the title, a fresh
+## profile, a world beyond the system or an unknown id. Dev: --loader-planet=ID.
+func _planet_for(path: String) -> String:
+	var dev: String = DevHooks.get_s("loader-planet", "")
+	if dev != "":
+		return dev
+	if not path.ends_with("slice.tscn") or CradleMode.profile.is_empty():
+		return "verdance"
+	var id: String = str(Homeward.planet_def(Homeward.current_planet()).get("id", ""))
+	return id if PLANET_LOOKS.has(id) else "verdance"
 
 
+## [loader2] Paints the picture in planet `id`'s colours (PLANET_LOOKS, then its data/planets.json
+## "look"."loader" keys on top).
+func set_planet(id: String) -> void:
+	if not PLANET_LOOKS.has(id):
+		id = "verdance"
+	planet_id = id
+	var look: Dictionary = (PLANET_LOOKS[id] as Dictionary).duplicate()
+	var over: Dictionary = _data_look(id)
+	for k: String in over:
+		if look.has(k):
+			var v: Variant = over[k]
+			if v is Array and (v as Array).size() >= 3:
+				look[k] = Vector3(float(v[0]), float(v[1]), float(v[2]))
+			elif v is float or v is int:
+				look[k] = float(v)
+	for k: String in look:
+		_sky_mat.set_shader_parameter(k, look[k])
+
+
+## data/planets.json "<id>"."look"."loader", or {} (the key is optional; any shape is tolerated).
+static func _data_look(id: String) -> Dictionary:
+	if _planets_json.is_empty():
+		_planets_json = Economy.read_json("res://data/planets.json")
+		if _planets_json.is_empty():
+			_planets_json = {"_": {}}
+	var p: Variant = _planets_json.get(id)
+	var look: Variant = (p as Dictionary).get("look") if p is Dictionary else null
+	var ld: Variant = (look as Dictionary).get("loader") if look is Dictionary else null
+	return ld if ld is Dictionary else {}
+
+
+## Kept for the old callers: the picture's slow clock (the shader drifts the land and twinkles).
 func _update_lumi(dt: float) -> void:
-	_orbit_a = fmod(_orbit_a + dt * 0.9, TAU)
-	_blink_wait -= dt
-	if _blink_wait <= 0.0:
-		_blink = 0.14
-		_blink_wait = randf_range(1.8, 3.6)
-	_blink = maxf(0.0, _blink - dt)
+	_orbit_a += dt
+	if _sky_mat:
+		_sky_mat.set_shader_parameter("t", _orbit_a)
+		_sky_mat.set_shader_parameter("progress", shown)
+		_sky_mat.set_shader_parameter("res", _canvas.size if _canvas.size.x > 1.0 else Vector2(1280, 720))
 
 
 func _draw_bar() -> void:
 	var c: Control = _canvas
 	var sz: Vector2 = c.size
-	var ctr: Vector2 = _centre()
-	# Sky: a soft vertical gradient and slowly twinkling stars.
-	c.draw_polygon(PackedVector2Array([Vector2.ZERO, Vector2(sz.x, 0), sz, Vector2(0, sz.y)]),
-		PackedColorArray([SKY_TOP, SKY_TOP, SKY_BOTTOM, SKY_BOTTOM]))
-	for st: Vector3 in _stars:
-		var tw: float = 0.35 + 0.3 * sin(_t * 1.3 + st.z)
-		c.draw_circle(Vector2(st.x * sz.x, st.y * sz.y), 0.6 + fmod(st.z, 1.0), Color(CREAM, tw * 0.55))
-	# Lumi behind the planet first (the far half of the orbit).
-	var lp: Vector2 = ctr + Vector2(cos(_orbit_a) * ORBIT.x, sin(_orbit_a) * ORBIT.y)
-	var front: bool = sin(_orbit_a) > 0.0
-	var depth: float = 0.5 + 0.5 * sin(_orbit_a)  # 0 far .. 1 near
-	if not front:
-		_draw_trail(c, ctr)
-		_draw_lumi(c, lp, depth)
-	_draw_planet(c, ctr)
-	# Progress ring around the planet.
-	c.draw_arc(ctr, RING_R, 0.0, TAU, 96, Color(1, 1, 1, 0.07), 3.0, true)
-	if shown > 0.002:
-		c.draw_arc(ctr, RING_R, -PI * 0.5, -PI * 0.5 + TAU * shown, maxi(8, int(96 * shown)), Color(GLOW, 0.22), 7.0, true)
-		c.draw_arc(ctr, RING_R, -PI * 0.5, -PI * 0.5 + TAU * shown, maxi(8, int(96 * shown)), Color(0.96, 0.9, 0.9), 2.5, true)
-	if front:
-		_draw_trail(c, ctr)
-		_draw_lumi(c, lp, depth)
-	var font: Font = UITheme.font()
+	var k: float = clampf(sz.y / 720.0, 0.75, 2.0)  # sizes follow the window height
+	var title_font: Font = UITheme.face("semibold", int(round(14.0 * k)))
+	var small_font: Font = UITheme.face("cond", int(round(3.0 * k)))
 	var title: String = "GREENFALL"
-	var tw2: float = font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 30).x
-	var ty: float = maxf(ctr.y - RING_R - 90.0, TITLE_TOP + font.get_ascent(30))
-	c.draw_string(font, Vector2((sz.x - tw2) * 0.5, ty), title, HORIZONTAL_ALIGNMENT_LEFT, -1, 30, Color(CREAM, 0.85))
-	var pct: String = "%d%%" % int(round(shown * 100.0))
-	var pw: float = font.get_string_size(pct, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
-	c.draw_string(font, Vector2((sz.x - pw) * 0.5, ctr.y + RING_R + ORBIT.y * 0.2 + 40.0), pct, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(CREAM, 0.5))
-
-
-## A small round Verdance: sea, a few green lands, a lit side and a soft atmosphere rim.
-func _draw_planet(c: Control, ctr: Vector2) -> void:
-	for k: int in 6:
-		c.draw_circle(ctr, PLANET_R + 34.0 - k * 6.0, Color(ATMO, 0.012 + k * 0.006))
-	c.draw_circle(ctr, PLANET_R, SEA)
-	var spin: float = _t * 0.12  # the lands drift slowly round
-	for i: int in 7:
-		var a: float = spin + i * 2.4
-		var lat: float = sin(i * 1.7) * 0.7
-		var x: float = sin(a) * cos(lat)
-		if cos(a) < 0.0:
-			continue  # on the far side
-		var p: Vector2 = ctr + Vector2(x, lat * 0.9) * PLANET_R * 0.78
-		var r: float = PLANET_R * (0.16 + 0.07 * sin(i * 3.1)) * (0.55 + 0.45 * cos(a))
-		c.draw_circle(p, r, Color(LAND, 0.92))
-		c.draw_circle(p + Vector2(r * 0.4, -r * 0.2), r * 0.6, LAND.lightened(0.08))
-	# Night side: dark crescents stacked towards the lower right.
-	for k: int in 5:
-		var off: float = PLANET_R * (0.32 + k * 0.12)
-		c.draw_arc(ctr + Vector2(off, off) * 0.28, PLANET_R - off * 0.42, -0.4, PI * 0.95, 32, Color(0.0, 0.01, 0.04, 0.16), off * 0.55, true)
-	c.draw_circle(ctr + Vector2(-PLANET_R * 0.38, -PLANET_R * 0.42), PLANET_R * 0.22, Color(1, 1, 1, 0.05))
-	c.draw_arc(ctr, PLANET_R + 1.5, 0.0, TAU, 72, Color(ATMO, 0.45), 2.0, true)
-
-
-## A fading wisp along the orbit behind Lumi.
-func _draw_trail(c: Control, ctr: Vector2) -> void:
-	for k: int in 10:
-		var a: float = _orbit_a - (k + 1) * 0.07
-		var p: Vector2 = ctr + Vector2(cos(a) * ORBIT.x, sin(a) * ORBIT.y)
-		var d: float = 0.5 + 0.5 * sin(a)
-		c.draw_circle(p, (3.2 - k * 0.25) * (0.7 + 0.5 * d), Color(GLOW, 0.22 * (1.0 - k / 10.0)))
-
-
-## A tiny Pixel-design Lumi: red shell, white face plate, pink-red glowing C eyes, an antenna bulb
-## and a thruster wisp. `depth` 0 (far side of the orbit, smaller and dimmer) .. 1 (near).
-func _draw_lumi(c: Control, at: Vector2, depth: float = 1.0) -> void:
-	var dir: float = -1.0 if sin(_orbit_a) > 0.0 else 1.0  # faces the way he flies
-	var s: float = LUMI_SCALE * (0.62 + 0.38 * depth)
-	at.y += sin(_t * 3.2) * 3.0
-	var tilt: float = sin(_t * 1.7) * 0.05 + 0.08 * dir
-	c.draw_set_transform(at, tilt, Vector2(s * dir, s))
-	var dim: Color = Color(1, 1, 1).lerp(Color(0.55, 0.55, 0.7), 1.0 - depth)
-	c.draw_circle(Vector2(-20, 6), 6.0, Color(GLOW, 0.3))
-	c.draw_circle(Vector2(-20, 6), 3.0, Color(1.0, 0.8, 0.85, 0.8))
-	var body := StyleBoxFlat.new()
-	body.bg_color = RED * dim
-	body.set_corner_radius_all(14)
-	body.anti_aliasing = true
-	body.shadow_color = Color(0, 0, 0, 0.35)
-	body.shadow_size = 4
-	c.draw_style_box(body, Rect2(-18, -16, 36, 34))
-	c.draw_rect(Rect2(-18, 8, 36, 4), WHITE * dim)
-	var face := StyleBoxFlat.new()
-	face.bg_color = Color(0.1, 0.08, 0.1)
-	face.set_corner_radius_all(9)
-	face.border_color = WHITE * dim
-	face.set_border_width_all(2)
-	face.anti_aliasing = true
-	c.draw_style_box(face, Rect2(-8, -11, 24, 16))
-	for ex: float in [0.0, 9.0]:  # one pair of eyes
-		var e := Vector2(ex, -3.0)
-		if _blink > 0.0:
-			c.draw_line(e + Vector2(-2.5, 0), e + Vector2(2.5, 0), GLOW, 2.0)
-		else:  # [main] one solid eye each (the C arc + halo read as two sets of eyes)
-			c.draw_circle(e, 3.0, Color(1.0, 0.5, 0.65))
-			c.draw_circle(e + Vector2(-0.9, -1.0), 0.9, Color(1, 1, 1, 0.9))
-	c.draw_line(Vector2(2, -16), Vector2(5, -25), WHITE * dim, 2.0)
-	var pulse: float = 0.6 + 0.4 * sin(_t * 5.0)
-	c.draw_circle(Vector2(5, -26), 4.5, Color(GLOW, 0.25 * pulse))
-	c.draw_circle(Vector2(5, -26), 2.5, Color(1.0, 0.55, 0.7))
-	c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	var ts: int = int(round(34.0 * k))
+	var tw: float = title_font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, ts).x
+	var ty: float = sz.y * 0.36
+	# A soft dark bed under the words so they read over the haze.
+	c.draw_string(title_font, Vector2((sz.x - tw) * 0.5 + 7.0 * k, ty + 2.0), title, HORIZONTAL_ALIGNMENT_LEFT, -1, ts, Color(0, 0, 0, 0.25))
+	c.draw_string(title_font, Vector2((sz.x - tw) * 0.5 + 7.0 * k, ty), title, HORIZONTAL_ALIGNMENT_LEFT, -1, ts, Color(INK, 0.92))
+	# Hairline progress bar.
+	var bw: float = HAIR_W * k
+	var by: float = ty + 30.0 * k
+	var bx: float = (sz.x - bw) * 0.5
+	var hh: float = maxf(1.0, 1.5 * k)
+	c.draw_rect(Rect2(bx, by, bw, hh), Color(1, 1, 1, 0.1))
+	if shown > 0.001:
+		c.draw_rect(Rect2(bx, by, bw * clampf(shown, 0.0, 1.0), hh), Color(INK, 0.85))
+	# Status, small caps under the bar.
+	var st: String = _status.text.to_upper()
+	var ss: int = int(round(12.0 * k))
+	var sw: float = small_font.get_string_size(st, HORIZONTAL_ALIGNMENT_LEFT, -1, ss).x
+	c.draw_string(small_font, Vector2((sz.x - sw) * 0.5 + 1.5 * k, by + 24.0 * k), st, HORIZONTAL_ALIGNMENT_LEFT, -1, ss, Color(CREAM, 0.55))

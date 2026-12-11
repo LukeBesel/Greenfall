@@ -159,7 +159,7 @@ func _setup() -> void:
 	BuildSpot.mark(world, "bot_bay", BotBay.SIZE, func() -> bool: return BotBay.built(),
 		func() -> bool: return bench_ok() and SignalTower.tier() >= 1, "bot_bay")
 	BuildSpot.mark(world, "shuttle", SHUTTLE_SPOT, func() -> bool: return Hub.rocket_built(),
-		func() -> bool: return bool(GameState.flags.get("shuttle_plans", false)), "shuttle")
+		func() -> bool: return bool(GameState.flags.get("shuttle_plans", false)) and FarYard.rocket_base(PlanetCfg.current_or("verdance")) <= 0, "shuttle")  # [journey] a far pad takes it
 	await _slice("camp:bot bay")
 	if hub:
 		hub.level_changed.connect(func(_l: int) -> void: _apply_builds())  # after the slice's own ruin/level pass

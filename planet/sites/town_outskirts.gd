@@ -136,6 +136,8 @@ func build() -> void:
 			if not tiles.has(tk):
 				tiles[tk] = []
 			(tiles[tk] as Array).append_array(blds)
+	if kind == "start" and not BellfordRiver.live.is_empty():
+		_east_town(tiles, rng)  # [bellford]
 	stats = {"tiles": 0, "buildings": 0, "skipped_wet": 0, "skipped_slope": 0, "lots": lots, "tallest": 0}
 	var cleared: Dictionary = {}
 	for tk: Vector2i in tiles:
@@ -144,6 +146,55 @@ func build() -> void:
 	stats["footprints"] = foot.size()
 	await BuildBudget.check("town:waterfront")
 	_build_waterfront()
+
+
+## [bellford] The east bank of Bellford (across the Wend) is a town of its own, not the end of the
+## outskirts: past R_OUT, round BellfordRiver.east_core, an old main-street core of brick blocks
+## (3-7 floors, a works or two) and round it streets of detached houses with yards (the outskirts
+## Lucas asked for: "houses on the outskirts", found by walking through town). Blocks on the river's
+## near side, or whose middle is within a block of the water, are left out (a riverside walk).
+func _east_town(tiles: Dictionary, rng: RandomNumberGenerator) -> void:
+	var g: Dictionary = BellfordRiver.live
+	var ec: Dictionary = BellfordRiver.cfg().get("east_town", {})
+	var core: Vector2 = BellfordRiver.east_core(g)
+	var core_r: float = float(ec.get("core_r_m", 105.0))
+	var houses_r: float = float(ec.get("houses_r_m", 230.0))
+	var lots_share: float = float(ec.get("lots", 0.14))
+	var half: float = CityLayout.PITCH * 0.5 - CityLayout.ROAD_W * 0.5 - CityLayout.WALK_W
+	var n0: Vector2i = Vector2i(roundi(core.x / CityLayout.PITCH), roundi(core.y / CityLayout.PITCH))
+	var nr: int = int(ceil(houses_r / CityLayout.PITCH))
+	var made: int = 0
+	for bx: int in range(n0.x - nr, n0.x + nr + 1):
+		for bz: int in range(n0.y - nr, n0.y + nr + 1):
+			var c := Vector2(bx, bz) * CityLayout.PITCH
+			if c.length() <= R_OUT:
+				continue  # the outskirts' own blocks (above)
+			var dc: float = c.distance_to(core)
+			if dc > houses_r or BellfordRiver.side_of(g, c) < float(g["hw"]) + CityLayout.PITCH * 0.6:
+				continue
+			if rng.randf() < lots_share:
+				continue
+			var rect := Rect2(c - Vector2(half, half), Vector2(half, half) * 2.0)
+			var blds: Array = []
+			if dc < core_r:
+				blds = _lay._make_buildings(rect, rng, Vector2i(bx, bz))
+				for bd: Dictionary in blds:
+					bd["floors"] = rng.randi_range(3, 7) if dc < core_r * 0.6 else rng.randi_range(2, 5)
+					bd["ruined"] = rng.randf() < 0.15
+					bd["style"] = "factory" if rng.randf() < 0.18 else "apartments"
+			else:
+				blds = VerdanceSite._houses(rect, rng)
+				for bd: Dictionary in blds:
+					bd["floors"] = rng.randi_range(1, 2)
+					bd["ruined"] = rng.randf() < 0.12
+					bd["style"] = "apartments"
+			blds = CityLayout.drop_overlaps(blds)
+			var tk := Vector2i(floori((c.x + TILE_M * 0.5) / TILE_M), floori((c.y + TILE_M * 0.5) / TILE_M))
+			if not tiles.has(tk):
+				tiles[tk] = []
+			(tiles[tk] as Array).append_array(blds)
+			made += blds.size()
+	print("[bellford] east bank town: %d buildings round %s" % [made, str(core.snapped(Vector2.ONE))])
 
 
 ## A tower block: one tower (podium plus setbacks via the proxy's tiers) on the side facing the

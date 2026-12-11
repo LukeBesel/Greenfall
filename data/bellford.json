@@ -1,0 +1,35 @@
+{
+ "_doc": "Bellford, the start city on Verdance, split by the river Wend (planet/bellford/*.gd, docs/BELLFORD.md). New games only: a save keeps the ground it was made on (orbit.bellford in the save; 0 = no river). river: the Wend runs past the start pad offset_m away (measured to its middle), half_w_m either side of its line, parallel to the direction with the most lake water round town (it flows into that lake), down_m that way (it stops early where it meets water) and up_m the other way (it stops early near another base: hub_gap_m). It bends wiggle_m side to side every wiggle_len_m, but runs straight for straight_m round the bridge. junk: the floating trash a river hex starts with (0..1). city_r_m: the cells this close to the pad count for the two banks' clean shares (west = the pad's side, east = across the bridge). bridge: the one crossing, square across the river at its nearest point to the pad; cost to repair at the repair spot (on the west end), allowed once the west bank is west_share clean. banks_goal: both banks this clean sets GameState flag bellford_banks_clean (the short rocket's parts are found). east_town: the east bank's own town (TownOutskirts._east_town), round a core core_m past the river's middle: old main-street blocks within core_r_m, detached houses out to houses_r_m, lots = share of blocks left open; the hinterland keeps off it.",
+ "planets": [
+  "verdance"
+ ],
+ "river": {
+  "offset_m": 205.0,
+  "half_w_m": 15.0,
+  "down_m": 1200.0,
+  "up_m": 1300.0,
+  "wiggle_m": 40.0,
+  "wiggle_len_m": 520.0,
+  "straight_m": 90.0,
+  "hub_gap_m": 260.0,
+  "drop": 0.08,
+  "junk": 0.65
+ },
+ "city_r_m": 430.0,
+ "bridge": {
+  "width_m": 7.0,
+  "land_m": 7.0,
+  "deck_lift_m": 0.7,
+  "cost": {
+   "parts": 25
+  },
+  "west_share": 0.2
+ },
+ "banks_goal": 0.35,
+ "east_town": {
+  "core_m": 150.0,
+  "core_r_m": 105.0,
+  "houses_r_m": 230.0,
+  "lots": 0.14
+ }
+}

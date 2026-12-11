@@ -20,8 +20,12 @@ void fragment() {
 	// How close this line of sight passes to the planet's centre, in planet radii.
 	float d = sqrt(max(0.0, 1.0 - c * c)) * shell;
 	float outside = exp(-max(d - 1.0, 0.0) / (shell - 1.0) * 4.0) * smoothstep(shell, mix(1.0, shell, 0.55), d);
-	float veil = pow(clamp(d, 0.0, 1.0), 9.0) * 0.55 + 0.03;
+	// [space2] A thinner veil: it washed the whole lit side of the disc out to a pale haze.
+	float veil = pow(clamp(d, 0.0, 1.0), 16.0) * 0.4 + 0.012;
 	float g = d > 1.0 ? outside : veil;
-	float lit = smoothstep(-0.3, 0.35, dot(normalize(wn), normalize(sun_dir)));
-	ALBEDO = tint.rgb * g * lit * strength;
+	float sl = dot(normalize(wn), normalize(sun_dir));
+	float lit = smoothstep(-0.3, 0.35, sl);
+	// [space2] Near the terminator the light has crossed more dusty air: it reddens.
+	vec3 tc = mix(tint.rgb * vec3(1.0, 0.62, 0.42), tint.rgb, smoothstep(-0.1, 0.45, sl));
+	ALBEDO = tc * g * lit * strength;
 }

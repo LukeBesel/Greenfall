@@ -183,6 +183,16 @@
     ["Seed Ark wave done. The Cradle is already loading the next one. More seeds, more green. More light for your core.", "Another wave planted across the planet. The Cradle hums a little louder each time."],
     ["Wave after wave. We're not finishing a job any more, {name}. We're tending a garden."]
   ],
+  "walk_half": [
+    ["...halfway... keep going..."],
+    ["Halfway, Lumi. The base is still working behind you."],
+    ["Halfway. Your robots are still working back home."]
+  ],
+  "walk_sea": [
+    ["...water ahead... the sea..."],
+    ["That's the sea. Garden Row is on the shore."],
+    ["That's the sea, Lumi. Garden Row is right on the shore."]
+  ],
   "biome_arrival": [
     ["New ground. I don't know this place."],
     ["This is the wild. No streets, no buildings. Only the land, and what was left on it.", "Open country. No streets, no walls. The same work."],

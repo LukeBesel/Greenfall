@@ -68,6 +68,7 @@ var furniture: StreetFurniture  # [v3city] the start town's street life
 var town_r: float = TOWN_R  # [v3city] the town's reach on its pad (the pad's flat radius, less a margin)
 var kind: String = "start"   # [v3city] the town's character (KINDS)
 var outskirts: TownOutskirts  # [v3city] the city past the pad (the skyline)
+var character: BaseCharacter  # [bases] the base's own pieces (planet/sites/base_character.gd, data/base_looks.json)
 var globe_ctx: Dictionary = {}  # [v3city] {terrain, grid, cells, xf, clear} from SiteManager
 ## [v3city] func(x, z) -> bool: a site-local point on a lake cell (the start yard is by a lake).
 var water: Callable
@@ -212,6 +213,8 @@ func set_level(l: int) -> void:
 		dressing.set_level(level, is_inside_tree())
 	if _rubble:
 		_rubble.visible = level <= 1
+	if character and character.is_inside_tree():
+		character.set_level(level)  # [bases]
 	var ks: String = kit_state(level)
 	if furniture:
 		furniture.set_state(ks)  # [v3city]
@@ -241,6 +244,9 @@ func _make() -> void:
 	layout = CityLayout.new(seed_value, START_EXTENT)  # [v3city] every Verdance hub is a town now
 	kind = "start" if start else _pick_kind()
 	_town_layout()
+	character = BaseCharacter.for_site(self, str(HubPlan.entry(_plan_planet(), hub_index).get("id", "")))  # [bases]
+	if character:
+		character.plan()
 	BuildBudget.lap("site:town layout")
 	city = CityView.new()
 	city.name = "City"
@@ -283,6 +289,11 @@ func _make() -> void:
 		_extra_foot.append_array(furniture.prop_rects)
 		if DevHooks.has("load-report") or DevHooks.has("town-map"):
 			print("[town] street furniture: %s, %d road paint quads" % [str(furniture.counts), furniture._paint_n])
+	if character:  # [bases] before the outskirts: its footprints go into the junk keep-out with the town's
+		add_child(character)
+		await character.build()
+		_extra_foot.append_array(character.foot)
+		BuildBudget.lap("site:character")
 	if not globe_ctx.is_empty():  # [v3city] the city round the pad
 		outskirts = TownOutskirts.new()
 		outskirts.name = "Outskirts"

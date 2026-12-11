@@ -33,6 +33,7 @@ uniform float rain = 0.0;         // a shower 0..1 (planet/rainfall.gd): the dec
 uniform float night_lift = 1.0;   // brighter early nights (SkyDirector.night_lift)
 uniform float night_dark = 0.0;   // Long Nights
 uniform vec3 fog_col : source_color = vec3(0.9, 0.82, 0.7);  // [v5look] the depth fog's colour (SkyDirector)
+uniform float film_sun_soft = 0.0;  // [opening-sky] opening film only (SkyDirector): the suns through its dust are soft glows, no discs. 0 in play
 uniform vec3 zenith_day : source_color = vec3(0.17, 0.37, 0.76);
 uniform vec3 zenith_clear : source_color = vec3(0.12, 0.38, 0.9);
 uniform vec3 horizon_day : source_color = vec3(0.88, 0.79, 0.66);
@@ -190,6 +191,7 @@ void sky() {
 	// [v5look] The discs stay out of the radiance map: the ambient light is the sky's, the suns
 	// are real lights already (with the discs in, sunlit pale ground was lit twice and blew out).
 	float disc_on = AT_CUBEMAP_PASS ? 0.0 : 1.0;
+	float hard = 1.0 - film_sun_soft;
 	// [sky] The suns: a crisp limb-darkened disc (1 degree; it was a 4-degree blob under a wide
 	// glare), a tight bloom, then the aureole, the bright scatter round a sun that is wide in
 	// dusty air and tight in clean air. Low suns redden and dim through the long air path.
@@ -209,12 +211,15 @@ void sky() {
 	// part of the sky, so the clouds in front of it take it too (cloud_deck runs after this).
 	float gold = (1.0 - smoothstep(0.04, 0.42, s1e)) * vis1 * clear_sky * (1.0 - rain * 0.7);
 	col += (vec3(1.0, 0.62, 0.28) * exp(-a1 / 0.34) * 0.4 + vec3(1.0, 0.78, 0.5) * exp(-a1 / 0.09) * 0.34) * gold * mix(1.0, 0.75, clarity);
-	col += sun1_color * ext1 * ((sun_disc(a1, r1) * mix(5.0, 16.0, path1) + bloom1) * disc_on + aur1 * mix(1.0, 0.6, float(AT_CUBEMAP_PASS))) * vis1 * clear_sky;
+	col += sun1_color * ext1 * ((sun_disc(a1, r1) * mix(5.0, 16.0, path1) + bloom1) * disc_on * hard + aur1 * mix(1.0, 0.6, float(AT_CUBEMAP_PASS))) * vis1 * clear_sky;
 	float path2 = smoothstep(-0.02, 0.3, s2e);
 	vec3 ext2 = mix(vec3(1.0, 0.5, 0.25), vec3(1.0), path2);
 	float aur2 = exp(-a2 / (aw * 0.6)) * mix(0.04, 0.12, haze) * mix(1.0, 0.6, clarity);
 	float bloom2 = exp(-max(a2 - r2s, 0.0) / (r2s * 0.35)) * 0.35;
-	col += sun2_color * ext2 * ((sun_disc(a2, r2s) * mix(4.0, 10.0, path2) + bloom2) * sun2_strength * disc_on + aur2 * sun2_strength) * vis2 * clear_sky;
+	col += sun2_color * ext2 * ((sun_disc(a2, r2s) * mix(4.0, 10.0, path2) + bloom2) * sun2_strength * disc_on * hard + aur2 * sun2_strength) * vis2 * clear_sky;
+	// [opening-sky] Golden hour through the film's dust: the primary diffused into a warm glow.
+	float g1 = max(c1, 0.0);
+	col += (mix(sun1_color, dusk, 0.15) * pow(g1, 1000.0) * 0.85 + mix(sun1_color, dusk, 0.45) * (pow(g1, 120.0) * 0.38 + pow(g1, 14.0) * 0.2)) * vis1 * disc_on * film_sun_soft;
 	// The moon: a pale disc with soft maria, bright at night, a ghost by day.
 	float md = smoothstep(0.99972, 0.99978, cm);
 	col = moon_disc(col, d, cm, md, vism, clear_sky);  // [sky] planet/orbit/sky_night.gdshaderinc

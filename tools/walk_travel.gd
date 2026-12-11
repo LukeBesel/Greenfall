@@ -1262,6 +1262,15 @@ static func _fly_by_click(so: SliceOrbit, to_site: int, first: bool) -> void:
 		var cl: Label = hud.get("_context") as Label
 		_check(pl != null and cl != null and pl.text.strip_edges() != "" and (cl.modulate.a < 0.05 or not cl.text.contains("BASE")),
 			"by the rocket only the prompt shows, not the base's name under it (prompt '%s', name '%s' at %.2f)" % [pl.text.strip_edges() if pl else "-", cl.text if cl else "-", cl.modulate.a if cl else -1.0])
+	# a wandering cat can step between the prompt check and the tap (its "pet the cat" wins): stand again
+	for _try in 4:
+		if ia == null or ia.prompt(p.global_position) == os_.rocket_prompt():
+			break
+		print("%s   prompt now '%s' (a cat came by?): stand again" % [TAG, ia.prompt(p.global_position)])
+		var rx2: Transform3D = os_.sm.pad_xf(os_.rocket_site())
+		var offs: Array = [Vector3(-4.5, 0, 3.0), Vector3(4.5, 0, -3.0), Vector3(-4.5, 0, -3.0), Vector3(4.5, 0, 3.0)]
+		_stand(so, p, rx2 * (offs[_try] as Vector3), rx2.origin)
+		await _frames(tree, 6)
 	var ia_now: Interactables = w.get("interactables") as Interactables
 	var at_press: String = ia_now.prompt(p.global_position) if ia_now else "-"
 	await _tap(tree, "interact")

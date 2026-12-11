@@ -6,6 +6,12 @@ extends Node3D
 ## forward. Hidden near the target, with the HUD, and while there is nothing to point at.
 ## [guide] One beam at a time, a fade between places, and the trail only while it helps (below).
 ## Reduced motion: the chevrons don't flow.
+## [opening-guide] Owner (a calm opening, no pops): the marks arrive one after another instead of
+## popping on at full strength. Each time the beam comes up for a target (the hand-off at the end of
+## the opening film, a new place, back after a menu) the shaft rises out of the ground and brightens
+## over ARRIVE_BEAM_S, then the ring opens out and fades in and the trail follows (ARRIVE_RING_*);
+## the ring's outward pulse only starts once it stands. Only how the marks draw changes: what the
+## beam targets and when the target is set are untouched (tools/walk_opening.gd reads _raw/_target).
 ## [v1guide] Owner 2026-11-08 #17: the markers were barely noticeable on the globe. The beam is now
 ## a tall shaft of light up into the sky (BEAM_H, with a bright core) and the ground gets a wide
 ## glowing ring with a pulse running out from it, all oriented to the local up (OrbitUp), so it
@@ -35,6 +41,17 @@ const NEAR_M: float = 3.0
 const BEAM_H: float = 70.0
 const BEAM_W: float = 1.6
 const RING_R: float = 2.4
+## [opening-guide] The beam's arrival: it rises and brightens over this long, eased.
+const ARRIVE_BEAM_S: float = 1.4
+## [opening-guide] The ground ring (and the trail) start this long after the beam, then fade and
+## open out (from RING_FROM of its size) over ARRIVE_RING_S. Reduced motion: they only fade in.
+const ARRIVE_RING_DELAY_S: float = 0.8
+const ARRIVE_RING_S: float = 1.4
+const RING_FROM: float = 0.82
+## [opening-guide] A new target this far from where the beam stands: it fades out there (SWAP_OUT_S)
+## and rises again at the new place instead of sliding across the yard.
+const SWAP_M: float = 6.0
+const SWAP_OUT_S: float = 0.3
 ## [onboard2] Off-screen target: an arrow on the screen edge, its centre this far (design px) inside.
 ## [guide] 14 px held an 18 px arrow; the arrow is 40 px long now (ui/edge_arrow.gd) and must stay whole on screen.
 const EDGE_INSET: float = 30.0
@@ -48,6 +65,8 @@ uniform float energy = 1.8;
 uniform bool beam = false;
 uniform bool disc = false;
 uniform float pulse = 0.0;
+uniform float rise = 2.0;  // [opening-guide] the beam shows up to this fraction of its height (feathered)
+uniform float wave = 1.0;  // [opening-guide] the ring's outward pulse (off while the ring arrives)
 void fragment() {
 	float a;
 	vec3 col = tint.rgb * energy;
@@ -57,13 +76,14 @@ void fragment() {
 		float soft = pow(across, 2.2) * (0.25 + 0.75 * pow(up, 1.6));
 		float core = pow(across, 14.0) * (0.35 + 0.65 * up);
 		a = soft * 0.6 + core * 0.9;
+		a *= 1.0 - smoothstep(rise - 0.035, rise, 1.0 - UV.y);  // [opening-guide] 1 - UV.y: 0 at the foot
 		col = mix(col, vec3(1.0, 0.92, 1.0) * energy, core * 0.6);
 	} else if (disc) {
 		float r = length(UV - vec2(0.5)) * 2.0;  // 0 centre, 1 edge
 		float band = exp(-pow((r - 0.78) / 0.05, 2.0));
 		float inner = smoothstep(0.78, 0.0, r) * 0.12;
-		float wave = exp(-pow((r - pulse) / 0.04, 2.0)) * (1.0 - pulse) * 0.9;
-		a = band + inner + wave * step(r, 1.0);
+		float w = exp(-pow((r - pulse) / 0.04, 2.0)) * (1.0 - pulse) * 0.9 * wave;
+		a = band + inner + w * step(r, 1.0);
 	} else {
 		a = COLOR.a;
 	}
@@ -90,6 +110,10 @@ static var _shader: Shader
 static var _shader_mix: Shader  # [qafix]
 var _mat_trail: ShaderMaterial  # [qafix]
 var _trail_alpha: float = 1.0  # [v10guide] fades out when the target is close and on screen
+## [opening-guide] Seconds since the beam began to come up at its spot (negative: held back, see
+## hold_arrival); 0 while hidden, so the next showing arrives fresh.
+var _arrive: float = 0.0
+var _out: float = 1.0  # [opening-guide] 1, or fading to 0 at the old spot before a swap
 
 ## [guide] One guide at a time (docs/ART_DIRECTION.md section 4: "a second beam is a fault"). Every
 ## Waypoint in the tree is listed here; the card's own (the child of Objectives) is the lead, any
@@ -374,20 +398,37 @@ func _process(delta: float) -> void:
 	visible = _alpha > 0.0
 	if not visible or not (_shown is Vector3) or p == null:
 		arrow.visible = false
+		_arrive = minf(_arrive + delta, 0.0)  # [opening-guide] hidden: the next showing arrives fresh
+		_out = 1.0
 		return
 	var goal: Vector3 = _shown
 	# [guide] within MOVE_SAME_M the beam follows its spot; a new place is reached by a fade (_settle), never a slide
-	_pos = goal if _pos == Vector3.ZERO or _pos.distance_to(goal) > MOVE_SAME_M * 2.0 else _pos.lerp(goal, clampf(delta * 6.0, 0.0, 1.0))
+	if _arrive <= 0.0 or _pos == Vector3.ZERO or _pos.distance_to(goal) > MOVE_SAME_M * 2.0:
+		if _arrive > 0.0 and _pos != Vector3.ZERO and _pos.distance_to(goal) > SWAP_M:
+			_arrive = 0.0  # [opening-guide] a new place: the beam rises there again
+		_pos = goal
+	else:
+		_pos = _pos.lerp(goal, clampf(delta * 6.0, 0.0, 1.0))
+	_out = 1.0  # [guide] _settle fades between places
+	_arrive += delta
+	var bk: float = beam_in() * _out
+	var rk: float = ring_in() * _out
 	var pulse: float = 1.0 - PULSE_DEPTH + PULSE_DEPTH * sin(_t * PULSE_RATE)
 	_pulse_t = maxf(0.0, _pulse_t - delta)
 	var swell: float = 0.0 if Settings.reduced_motion else sin(PI * (1.0 - _pulse_t / PULSE_S)) * float(_pulse_t > 0.0)
 	_ring.scale = Vector3.ONE * (1.0 + 0.5 * swell)
 	pulse = lerpf(pulse, 1.0, swell)
 	_mat.set_shader_parameter("alpha", _alpha * pulse)
-	_mat_beam.set_shader_parameter("alpha", _alpha * pulse)
-	_mat_disc.set_shader_parameter("alpha", _alpha)
-	_mat_disc.set_shader_parameter("pulse", 0.4 if Settings.reduced_motion else fmod(_t * RING_PULSE_HZ, 1.0))
-	_mat_trail.set_shader_parameter("alpha", _alpha * pulse)  # [qafix]
+	_mat_beam.set_shader_parameter("alpha", _alpha * pulse * bk)
+	# the shaft grows up out of the ground: steadily through the first ten metres (the ones on
+	# screen from the play camera), then on up into the sky
+	var rx: float = clampf(_arrive / ARRIVE_BEAM_S, 0.0, 1.0)
+	_mat_beam.set_shader_parameter("rise", 2.0 if rx >= 1.0 or Settings.reduced_motion else (13.0 * rx + (BEAM_H - 13.0) * pow(rx, 6.0)) / BEAM_H + 0.035)
+	_mat_disc.set_shader_parameter("alpha", _alpha * rk)
+	var ring_t: float = _arrive - ARRIVE_RING_DELAY_S - ARRIVE_RING_S  # the pulse starts once the ring stands
+	_mat_disc.set_shader_parameter("wave", clampf(ring_t, 0.0, 1.0))
+	_mat_disc.set_shader_parameter("pulse", 0.4 if Settings.reduced_motion else fmod(maxf(ring_t, 0.0) * RING_PULSE_HZ, 1.0))
+	_mat_trail.set_shader_parameter("alpha", _alpha * pulse * rk)  # [qafix]
 	var up: Vector3 = OrbitUp.up(_pos)  # [v1guide] local up: straight on the round planet
 	_beam.global_position = _pos
 	var cam: Camera3D = get_viewport().get_camera_3d()
@@ -397,7 +438,8 @@ func _process(delta: float) -> void:
 		if to.length() > 0.01:
 			var z: Vector3 = to.normalized()
 			_beam.global_basis = Basis(up.cross(z).normalized(), up, z)
-	_ring.global_basis = _up_basis(up)
+	var open: float = 1.0 if Settings.reduced_motion else lerpf(RING_FROM, 1.0, ring_in())  # [opening-guide] opens out
+	_ring.global_basis = _up_basis(up).scaled(Vector3.ONE * open)
 	_ring.global_position = _pos + up * 0.12
 	var near_seen: bool = cam != null and OrbitUp.ground_dist(p.global_position, _pos) < TRAIL_HIDE_NEAR_M \
 		and not cam.is_position_behind(_pos) and get_viewport().get_visible_rect().has_point(cam.unproject_position(_pos + up * 1.0))
@@ -405,6 +447,29 @@ func _process(delta: float) -> void:
 	_trail_alpha = move_toward(_trail_alpha, 1.0 if trail_on else 0.0, delta * (2.5 if not trail_on else 1.2))
 	_update_trail(p, _pos)
 	_update_arrow(cam)
+
+
+## [opening-guide] How far the beam has come up at its spot, 0..1 (eased in and out).
+func beam_in() -> float:
+	return arrive_curve(_arrive / ARRIVE_BEAM_S)
+
+
+## [opening-guide] How far the ground ring (and the trail) has come in, 0..1, after the beam.
+func ring_in() -> float:
+	return arrive_curve((_arrive - ARRIVE_RING_DELAY_S) / ARRIVE_RING_S)
+
+
+## [opening-guide] The arrivals' soft curve: 0 before, 1 after, eased in and out between.
+static func arrive_curve(x: float) -> float:
+	x = clampf(x, 0.0, 1.0)
+	return x * x * (3.0 - 2.0 * x)
+
+
+## [opening-guide] Holds the marks back for `s` seconds before they come up (the opening film's
+## hand-off: first the HUD and the card, then the beam, then the ring). Draws only: the target and
+## when it is set are unchanged.
+func hold_arrival(s: float) -> void:
+	_arrive = minf(_arrive, -s)
 
 
 ## [v1guide] A basis with +Y along `up` (any yaw).
@@ -429,7 +494,7 @@ func _update_arrow(cam: Camera3D) -> void:
 	if local.z > 0.0 and absf(dir.x) < 0.001:  # straight behind: point down (turn around)
 		dir = Vector2(0, 1)
 	arrow.visible = true
-	arrow.place(edge_point(rect, dir), dir.angle(), _alpha)
+	arrow.place(edge_point(rect, dir), dir.angle(), _alpha * beam_in() * _out)  # [opening-guide]
 
 
 ## Where a ray from the rect's centre along dir leaves the rect.

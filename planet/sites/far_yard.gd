@@ -28,6 +28,14 @@ const ORDER: Array[String] = ["bench", "locker", "bot_bay"]
 ## from the line between the play camera and Lumi at the rocket's E spot (as after landing), its
 ## panel over him (tools/walk_bases.gd sightlines).
 const SIGN_FAR_CORNER: Array[String] = ["locker"]
+
+## [journey] The first rocket is built on the launch pad of the base the plan marks first_rocket
+## (Garden Row: Lumi walks there, owner 8 Dec): a marked spot on its rocket pad while the story
+## asks for it (flags.shuttle_plans) and no rocket stands. Its price is the Shuttle build's
+## (data/camp.json), and building it is that build (YardBuilds "shuttle": ShuttleBuild raises it).
+const ROCKET: String = "rocket"
+const ROCKET_SIZE := Vector2(5.0, 6.0)  # as base 1's pad spot (Camp.SHUTTLE_SPOT)
+const ROCKET_REACH: float = 4.0
 const DEPOT_AT := Vector3(-8.0, 0, 2.0)
 const BIN_AT := Vector3(-8.0, 0, -1.3)
 const SIDE_YAW: float = PI * 0.5
@@ -102,6 +110,19 @@ static func title(id: String) -> String:
 		"bot_bay":
 			return TranslationServer.translate("Bot Bay")
 	return id
+
+
+## [journey] The base whose pad takes the first rocket (data/planets.json hubs[].first_rocket), -1.
+static func rocket_base(planet_id: String) -> int:
+	for e: Dictionary in HubPlan.entries(planet_id):
+		if bool(e.get("first_rocket", false)):
+			return int(e.get("site", -1))
+	return -1
+
+
+## [journey] Whether base i's rocket spot is open: the story asks for the rocket, none stands yet.
+static func rocket_wanted(planet_id: String, i: int) -> bool:
+	return i > 0 and i == rocket_base(planet_id) and bool(GameState.flags.get("shuttle_plans", false)) and not Hub.rocket_built()
 
 
 # --- Where things are (for the card's beam, the checks) -----------------------------------------
@@ -227,6 +248,8 @@ func _make(i: int) -> void:
 			func() -> bool: return is_instance_valid(e) and e.is_inside_tree() and not sites.hop.flying and (id == "locker" or not FarYard.is_built(i, id)))
 		_stand(i, id, holder)
 	_block(i)
+	if i == FarYard.rocket_base(planet):
+		_rocket_spot(i, root, ia)
 	print("[faryard] base %d (%s): bin ready; built %s" % [i, HubPlan.hub_name(planet, i), str(ORDER.filter(func(id: String) -> bool: return FarYard.is_built(i, id)))])
 	if DevHooks.has("faryard-look"):
 		_dev_look.call_deferred(i)
@@ -269,6 +292,44 @@ func _pad_lights(i: int, on: bool) -> void:
 	for n: Node in get_tree().get_nodes_in_group(OutpostPad.GROUP):
 		if n is MeshInstance3D and pf.is_ancestor_of(n):
 			OutpostPad.power_pad(n as MeshInstance3D, on)
+
+## [journey] The marked spot on base i's rocket pad where the first rocket is built.
+func _rocket_spot(i: int, root: Node3D, ia: Interactables) -> void:
+	var holder := Node3D.new()
+	holder.name = "Spot_%s" % ROCKET
+	root.add_child(holder)
+	holder.global_transform = sm.pad_xf(i)
+	BuildSpot.mark(holder, ROCKET, ROCKET_SIZE, func() -> bool: return Hub.rocket_built(),
+		func() -> bool: return FarYard.rocket_wanted(planet, i), "shuttle")
+	var e := Node3D.new()
+	e.name = "E"
+	e.position = Vector3(0, 0, ROCKET_SIZE.y * 0.5 + 0.9)
+	holder.add_child(e)
+	_e["%d:%s" % [i, ROCKET]] = e
+	ia.register(e, ROCKET_REACH,
+		func() -> String: return tr("E   Build the rocket here  (%s)") % Currencies.cost_text(YardBuilds.def("shuttle").get("cost", {})),
+		func() -> void: build_rocket(i),
+		func() -> bool: return is_instance_valid(e) and e.is_inside_tree() and not sites.hop.flying and FarYard.rocket_wanted(planet, i))
+
+
+## [journey] Pays for the first rocket and raises it on base i's pad (ShuttleBuild, through the
+## Shuttle build's own event). False when it can't be paid: a short line says what it needs.
+func build_rocket(i: int, free: bool = false) -> bool:
+	if not FarYard.rocket_wanted(planet, i) and not free:
+		return false
+	var c: Dictionary = YardBuilds.def("shuttle").get("cost", {})
+	if not free and not GameState.spend_all(c):
+		Audio.play("blip", 0.7, -6.0)
+		EventBus.toast.emit(tr("The rocket needs %s.") % Currencies.cost_text(c), "hint")
+		return false
+	GameState.orbit["rocket_site"] = i  # it stands here: the rocket's list flies from this pad
+	YardBuilds.mark_built("shuttle")
+	GameState.inc_stat("yard_builds")
+	GameState.inc_stat("far_builds")
+	print("[faryard] base %d: rocket built on the pad" % i)
+	YardBuilds.events.built.emit("shuttle")  # Camp: ShuttleBuild raises it piece by piece
+	built.emit(i, ROCKET)
+	return true
 
 
 ## The machine on its spot (hidden until built; the Bot Bay shows itself).

@@ -530,11 +530,16 @@ var _bfly_wings: Array[Node3D] = []
 var _idle_t: float = 0.0
 var _prop_amt: float = 0.0
 var _happy_bias: float = 0.0
+## [film-weight] The antenna add-on (film_antenna), its rest transform, and its root in head space.
+var _antenna: MeshInstance3D
+var _antenna_rest := Transform3D()
+const ANTENNA_ROOT := Vector3(0, 0.655, 0.1)
 
 
 func _build_accessories(v: Dictionary) -> void:
 	_sprout = null
 	_fin_pivot = null
+	_antenna = null
 	_holo = null
 	_case = null
 	_gear = null
@@ -555,6 +560,9 @@ func _build_accessories(v: Dictionary) -> void:
 					hp_off = -FIN_LOCAL
 				var hp: MeshInstance3D = _part(hp_parent, a, _pivot(a) - head_p + acc_fit(a) + hp_off)
 				hp.scale = (ACC_FIT.get(a, {}) as Dictionary).get("scale", Vector3.ONE)
+				if a == "antenna":
+					_antenna = hp
+					_antenna_rest = hp.transform
 				if a == "acc_pixel":
 					var hearts: MeshInstance3D = _part(_head, "acc_pixel_hearts", _pivot(a) - head_p + acc_fit("acc_pixel_hearts"))
 					hearts.scale = ACC_FIT["acc_pixel_hearts"]["scale"]
@@ -1567,6 +1575,15 @@ func set_fill(ratio: float, band: Array) -> void:
 		m.emission = Color(1.0, 0.8, 0.3)
 	else:
 		m.emission = VARIANTS[variant]["glow"]
+
+
+## [film-weight] The opening film's antenna whip (story/intro.gd, the landing on Verdance): the
+## antenna tipped about its root, in radians (0, 0 = at rest). Only the film calls it.
+func film_antenna(pitch: float, roll: float = 0.0) -> void:
+	if _antenna == null:
+		return
+	var b := Basis.from_euler(Vector3(pitch, 0.0, roll))
+	_antenna.transform = _antenna_rest * Transform3D(b, ANTENNA_ROOT - b * ANTENNA_ROOT)
 
 
 func shudder(duration: float = 0.3) -> void:

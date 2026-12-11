@@ -153,6 +153,13 @@ systems/camp/machine_reveal.gd, robots/fleet.gd); WREN's `lines` on the steps be
   flat-shaded next to the town; the scrambled tail on two WREN lines breaks ART_DIRECTION section 7 but is held by tests in three
   tracks; the ending has been seen only on a fresh, dirty world.
 
+### Track A2 art-town (branch `art/town`), stage 1, 8 Dec
+What looked cheap and where each point stands: `docs/art/TOWN_LOOK.md`; boards `docs/art/town_stage1_streets.jpg`,
+`docs/art/town_stage1_clean.jpg`. Done: streets and pavements as one dark damp surface that shows the clean-up
+(`planet/sites/town_road.gd`, `art/shaders/town_road.gdshader`), darker ground and shallow puddles, the litter art on by default
+in drifts, mipmaps on the town kit and junk textures (the facade sparkle), ivy cards on, murals / bunting / awnings faded to the
+art direction's palette. Next: junk heaps and clusters, kit plastics, forecourts, mural design, ivy shape, skyline, far shore.
+
 ### Track A3 art-bases (branch `art/bases`), stage 1, 8 Dec
 Done: the yard machines wear the art direction's Settler livery (shell white, graphite, one service orange; old-town teal on
 the workbench, lean-to and lamps only; no cyan or green lamps; small picture signs), lamps and machine lights give warm pools at
@@ -326,6 +333,16 @@ Look tools: `tools/base_shots.sh OUT --base-shots-fix` with `FIXED_FPS=30` (fram
 `--faryard-look=PREFIX --faryard-look-time=T` (a far base at its own local time, before and after waking).
 Boards: `docs/art/bases/stage2_first_night.jpg`, `stage3_far_bases.jpg`. Open: Air Scrubber in the yard (needs a collider:
 G3), rocket Mk II-VII / Locker paints / lift-fan disc, `--faryard-look-time` does not give night at every base (Bus Depot).
+### Track G8 film (branch `game/film`), stage 1, 8 Dec
+- Opening film re-rendered on the art-overhaul tree and judged shot by shot (boards: `docs/art/g8_film_before_after.jpg`,
+  `docs/art/g8_film_sheet.jpg`). Fixed: the dome breaks as glass (shards, a polygonal hole, no frost); the seed vault (drawer wall,
+  deck floor, leaf-shaped leaves, an amber emergency lamp, not a red wash); the breach and seal cameras; the ark's lamps and engines
+  warm and the garden under its dome matching the vault (docs/ART_DIRECTION.md).
+- New: the ending of this release, `story/verdance_ending.gd` (the Cradle comes home; `docs/art/g8_ending_sheet.jpg`). The travel
+  code still opens the "to be continued" card: G2 calls `VerdanceEnding.play(world)` there.
+- Open: the sky shot over the town is still hazy (distance fog and the far skyline: A4 / A2); the vault and the ark are still
+  flat-shaded next to the town; the scrambled tail on two WREN lines breaks ART_DIRECTION section 7 but is held by tests in three
+  tracks; the ending has been seen only on a fresh, dirty world.
 
 ## Hand-off, 26 Nov 2026 (the owner's usage ran out; all helpers stopped)
 
@@ -1761,3 +1778,7 @@ Open: rendered check of the look (the tour render was blocked by memory); the hi
 - Done: source fixes the old film's frames showed: soft meteors, blasts, puffs and re-entry fire (`art/shaders/cine_*`), a hazier planet with air on its limb, a fill light under the ark, no stand-in pod on the ground before the crash, Lumi held still for the film (`Patch.cine_hold`), the game's own pod placed at the crash (built ahead under the fade: 0.9 ms on the hit frame), the last shot ending on the game camera (no cut), the start spot beside the pod facing the workbench.
 - Tools: `tools/intro_capture.gd` (frames at a fixed film rate), `tools/intro_preview.tscn` (off-world shots without the globe), `tools/intro_sheet.py` (contact sheets), `tools/check_intro.sh` (watched = skipped at the start, mid-fall, before the crash, at the hatch; `--quick` runs in `tools/check_exit.sh`), `tests/test_intro_film.gd`.
 - Open: nobody has watched it in real time, heard it, or seen it on Forward+ (the owner's Mac). The fade into the first planet shot sets up in about 80 ms (hidden under a full white frame). The aerial fall is hazy by the game's own fog; the yard's sky is bluer than the planet looks from orbit (the white fade bridges it).
+
+## 2026-12-09: first-hour art (branch art/first-hour, PR 91)
+- Done: one branch carrying art/base-looks, art/water, art/sky, game/opening, game/bellford and art/base-looks-arrival, plus two fix commits: haze thins with camera height, dirty water is slate blue-teal with a low-sun path, trashed ground is a darker grey-brown with puddles that mirror our own sky, arrivals keep the base's showpiece in frame, the loader planet has frayed coasts and relief. `--fh-tour=PREFIX [--fh-views=yard,air,river]` (tools/first_hour_tour.gd) renders the yard, air and river views by day (0.42) and golden hour (0.715) from one load.
+- Open: the opening film's weak spots (PR 56 list); near water in shade at golden hour is dark; blocky shore foam; a flat fog band above the horizon from the air; a white unlit paper sheet near the bridge at dusk; `--sea-view` finds no sea at Garden Row on this branch; puddles and water judged in software GL only; full suite and tools/check_exit.sh not run.

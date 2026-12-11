@@ -82,7 +82,7 @@
       "yaw_deg": -90.0
     },
     "shuttle": {
-      "_doc": "[v10pace] The shuttle (the Mk I rocket) is built by the player on the launch pad: no rocket stands before (data/hub.json rocket.build). Listed once WREN has said why to fly on (flags.shuttle_plans, set when the story step 'shuttle' starts). The price is the first big save of the game.",
+      "_doc": "[v10pace] The shuttle (the Mk I rocket) is built by the player on the launch pad: no rocket stands before (data/hub.json rocket.build). Listed once WREN has said why to fly on (flags.shuttle_plans, set when the story step 'shuttle' starts). The price is the first big save of the game. [journey] far_pad: built on the launch pad of the far base marked first_rocket (data/planets.json; Lumi walks there first), never at the home workbench or on the home pad.",
       "name": "Rocket",
       "desc": "A small one-seat rocket, built on the pad. It flies Lumi to the other old bases.",
       "cost": {"cubes": 2000, "parts": 100},
@@ -90,7 +90,8 @@
       "requires_bench": true,
       "requires_flag": "shuttle_plans",
       "hidden_until_unlocked": true,
-      "global": true
+      "global": true,
+      "far_pad": true
     },
     "glim": {
       "name": "Repair Glim",

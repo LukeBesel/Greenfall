@@ -366,6 +366,14 @@ job_bench() {
 	fi
 }
 
+job_walk_journey() {
+	run walk_journey -- --fresh --orbit --no-intro --walk-journey --quit-after=1500 --save-dir=check_exit_journey_$$
+}
+
+job_walk_bellford() {
+	run walk_bellford -- --fresh --orbit --no-intro --walk-bellford --quit-after=600 --save-dir=check_exit_bellford_$$
+}
+
 job_quit15() {
 	run quit15 -- --fresh --quit-after=15
 }
