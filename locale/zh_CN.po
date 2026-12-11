@@ -500,27 +500,27 @@ msgstr "+%s 方块"
 msgid "No loose trash now. Press [%s] for a bale, then put it on the scale."
 msgstr "现在不收散装垃圾了。按 [%s] 压一个垃圾块，再把它放到秤上。"
 
-#: fauna/fauna.gd:1762 fauna/fauna.gd:1741 fauna/fauna.gd:1760 fauna/fauna.gd:1742
+#: fauna/fauna.gd:1762 fauna/fauna.gd:1741 fauna/fauna.gd:1760 fauna/fauna.gd:1742 fauna/fauna.gd:1759
 msgid "E   pet %s"
 msgstr "E   摸摸%s"
 
-#: fauna/fauna.gd:1763 fauna/fauna.gd:1742 fauna/fauna.gd:1761 fauna/fauna.gd:1743
+#: fauna/fauna.gd:1763 fauna/fauna.gd:1742 fauna/fauna.gd:1761 fauna/fauna.gd:1743 fauna/fauna.gd:1760
 msgid "E   pet the cat"
 msgstr "E   摸摸猫咪"
 
-#: fauna/fauna.gd:1821 fauna/fauna.gd:1800 fauna/fauna.gd:1819 fauna/fauna.gd:1801
+#: fauna/fauna.gd:1821 fauna/fauna.gd:1800 fauna/fauna.gd:1819 fauna/fauna.gd:1801 fauna/fauna.gd:1818
 msgid "E   scatter crumbs for the birds"
 msgstr "E   给鸟儿撒面包屑"
 
-#: fauna/fauna.gd:1869 fauna/fauna.gd:1848 fauna/fauna.gd:1867 fauna/fauna.gd:1849
+#: fauna/fauna.gd:1869 fauna/fauna.gd:1848 fauna/fauna.gd:1867 fauna/fauna.gd:1849 fauna/fauna.gd:1866
 msgid "The birds have decided you're all right. Crumb Bag added to your Collection."
 msgstr "鸟儿们觉得你还不错。面包屑袋已加入你的收藏。"
 
-#: fauna/fauna.gd:1925 fauna/fauna.gd:1904 fauna/fauna.gd:1923 fauna/fauna.gd:1905
+#: fauna/fauna.gd:1925 fauna/fauna.gd:1904 fauna/fauna.gd:1923 fauna/fauna.gd:1905 fauna/fauna.gd:1922
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "这只猫认定你是她的了。来认识一下%s吧。她现在住在这个基地。"
 
-#: fauna/fauna.gd:2260 ui/subtitles.gd:581 fauna/fauna.gd:2234 ui/subtitles.gd:448 fauna/fauna.gd:2258 ui/subtitles.gd:553 ui/subtitles.gd:641 fauna/fauna.gd:2235 ui/subtitles.gd:539
+#: fauna/fauna.gd:2260 ui/subtitles.gd:581 fauna/fauna.gd:2234 ui/subtitles.gd:448 fauna/fauna.gd:2258 ui/subtitles.gd:553 ui/subtitles.gd:641 fauna/fauna.gd:2235 ui/subtitles.gd:539 fauna/fauna.gd:2257
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "新发现：%s。已收入图鉴。"
 
@@ -17411,6 +17411,110 @@ msgstr "生锈秤盘上一只瘪了的垃圾桶。下面的回收炉把垃圾变
 #: data/upgrades.json:upgrades[baler].desc
 msgid "Fit the bale press in your chest. A tight bale recycles with nothing wasted: it pays far more than loose trash."
 msgstr "把打包机装进胸舱。结实的捆包回收时一点也不浪费：比零散垃圾赚得多得多。"
+
+#: data/codex.json:animals.seal.hint
+msgid "Where: The Frozen Port and clean sea shores."
+msgstr "出没：冰封港口和干净的海边。"
+
+#: data/codex.json:animals.glasswing.name data/fauna.json:species[glasswing].name
+msgid "Glasswing"
+msgstr "玻璃翼"
+
+#: data/codex.json:animals.glasswing.hint
+msgid "Where: High over Sustained and Thriving hexes, by day."
+msgstr "出没：白天，稳定和繁茂六角格的高空。"
+
+#: data/codex.json:animals.glasswing.desc
+msgid "Glasswings are Verdance's own, and they only come back where the land below is green again. They circle in pairs, high and slow, and hardly ever flap. With the sun behind them, their long wings shine like thin glass."
+msgstr "玻璃翼是 Verdance 土生土长的动物，只有地面重新变绿的地方，它们才会回来。它们成双成对，在高空慢慢盘旋，几乎不扇动翅膀。逆着阳光看，它们长长的翅膀亮得像薄薄的玻璃。"
+
+#: data/codex.json:animals.mossback.name data/fauna.json:species[mossback].name
+msgid "Mossback"
+msgstr "苔背兽"
+
+#: data/codex.json:animals.mossback.hint
+msgid "Where: Growing hexes, city or wild."
+msgstr "出没：种植中的六角格，城里城外都有。"
+
+#: data/codex.json:animals.mossback.desc
+msgid "A small, slow grazer with a shell on its back and real moss growing on top. Nobody knows where mossbacks hid all those years, but they come back as soon as the grass does. Come too close and one tucks in tight, moss and all."
+msgstr "一种又小又慢的食草动物，背上有一层壳，壳上长着真正的苔藓。没人知道苔背兽这些年躲在哪里，但草一长回来，它们就回来了。靠得太近的话，它会一下子缩进壳里，只剩一团苔藓。"
+
+#: data/codex.json:animals.skipper.name data/fauna.json:species[skipper].name
+msgid "Sand Skipper"
+msgstr "沙跑虫"
+
+#: data/codex.json:animals.skipper.hint
+msgid "Where: Clean shores, by day."
+msgstr "出没：白天干净的岸边。"
+
+#: data/codex.json:animals.skipper.desc
+msgid "Tiny six-legged scuttlers that live where the sand meets the water. A skipper runs in quick bursts, stops dead, then runs again. Listen closely and a busy shore patters like light rain."
+msgstr "六条腿的小不点，住在沙子和水交界的地方。沙跑虫跑一阵，猛地停住，再接着跑。仔细听，热闹的岸边会响起细雨般的沙沙声。"
+
+#: data/codex.json:animals.driftbell.name data/fauna.json:species[driftbell].name
+msgid "Driftbell"
+msgstr "漂铃"
+
+#: data/codex.json:animals.driftbell.hint
+msgid "Where: The sea, along the coast."
+msgstr "出没：沿岸的海里。"
+
+#: data/codex.json:animals.driftbell.desc
+msgid "Pale bells that drift just under the sea's surface, going wherever the current goes. They never make a sound. Driftbells are Verdance's own, and on a calm day you can watch a whole crowd of them slide by."
+msgstr "一只只淡白色的“铃铛”，就漂在海面下面，水流去哪儿，它们就去哪儿。它们从不发出一点声音。漂铃是 Verdance 土生土长的动物，风平浪静的日子里，你能看到一大群从眼前缓缓漂过。"
+
+#: data/codex.json:animals.longback.name data/fauna.json:species[longback].name
+msgid "Longback"
+msgstr "长背兽"
+
+#: data/codex.json:animals.longback.hint
+msgid "Where: Far out on the open sea."
+msgstr "出没：远离海岸的开阔海面。"
+
+#: data/codex.json:animals.longback.desc
+msgid "Far out at sea, something huge comes up for air: a long grey back, a slow, misty breath, then two broad flukes, and it's gone. Longbacks are the biggest of Verdance's own animals, and the calmest. Nobody has seen one up close."
+msgstr "在遥远的海面上，有个庞然大物浮上来换气：先是一道长长的灰色脊背，然后是一口缓慢、带着水雾的呼气，接着是宽大的尾巴，随后就不见了。长背兽是 Verdance 土生土长的动物里个头最大的，也是最温和的。从来没有人近距离见过它。"
+
+#: data/events.json:trinkets[pic_glasswing].name
+msgid "Photo: Glasswing"
+msgstr "照片：玻璃翼"
+
+#: data/events.json:trinkets[pic_glasswing].desc
+msgid "A photo from photo mode. Glasswings are Verdance's own, and they only come back where the land below is green again."
+msgstr "一张用拍照模式拍下的照片。玻璃翼是 Verdance 土生土长的动物，只有地面重新变绿的地方，它们才会回来。"
+
+#: data/events.json:trinkets[pic_mossback].name
+msgid "Photo: Mossback"
+msgstr "照片：苔背兽"
+
+#: data/events.json:trinkets[pic_mossback].desc
+msgid "A photo from photo mode. A small, slow grazer with a shell on its back and real moss growing on top."
+msgstr "一张用拍照模式拍下的照片。一种又小又慢的食草动物，背上有一层壳，壳上长着真正的苔藓。"
+
+#: data/events.json:trinkets[pic_skipper].name
+msgid "Photo: Sand Skipper"
+msgstr "照片：沙跑虫"
+
+#: data/events.json:trinkets[pic_skipper].desc
+msgid "A photo from photo mode. Tiny six-legged scuttlers that live where the sand meets the water."
+msgstr "一张用拍照模式拍下的照片。六条腿的小不点，住在沙子和水交界的地方。"
+
+#: data/events.json:trinkets[pic_driftbell].name
+msgid "Photo: Driftbell"
+msgstr "照片：漂铃"
+
+#: data/events.json:trinkets[pic_driftbell].desc
+msgid "A photo from photo mode. Pale bells that drift just under the sea's surface, going wherever the current goes."
+msgstr "一张用拍照模式拍下的照片。一只只淡白色的“铃铛”，就漂在海面下面，水流去哪儿，它们就去哪儿。"
+
+#: data/events.json:trinkets[pic_longback].name
+msgid "Photo: Longback"
+msgstr "照片：长背兽"
+
+#: data/events.json:trinkets[pic_longback].desc
+msgid "A photo from photo mode. Longbacks are the biggest of Verdance's own animals, and the calmest."
+msgstr "一张用拍照模式拍下的照片。长背兽是 Verdance 土生土长的动物里个头最大的，也是最温和的。"
 
 #~ msgid "Bases restored: %d of %d"
 #~ msgstr "已修复基地：%d / %d"

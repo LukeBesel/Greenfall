@@ -46,7 +46,11 @@
   "meow": "Ambience",
   "seal": "Ambience",
   "mew": "Ambience",
-  "bird": "Ambience"
+  "bird": "Ambience",
+  "glasswing_call": "Ambience",
+  "skipper_click": "Ambience",
+  "mossback_tuck": "Ambience",
+  "longback_breath": "Ambience"
  },
  "_doc_sound_db_v10": "[v10snd] Measured in play (autoplay, --sound-log, loudest 400 ms of each sound + the dB it is played at): the scoop's clink sits at -34 dB; before this pass buy was at -18..-22, fanfare -23, chime -25 (up to -20), coin -27, ding -29, the score's stingers peaked at -11 dBFS, and the baler's crunch, pop, hydraulic, clunk and groan sat at -22..-24. Now the reward sounds land at about -30 (-32 with the Reward sounds slider at its start level), a little over the scoop; the machine sounds come 3-4 dB down. sting_db: the score's stingers (upgrade, level up, robot built, hex clean).",
  "sting_db": -6.0,
@@ -108,13 +112,17 @@
   "robot:crew_net": 2.0,
   "robot:crew_bed": 2.0,
   "robot:crew_tip": 2.0,
-  "robot:crew_roll": 15.0
+  "robot:crew_roll": 15.0,
+  "glasswing_call": 45.0,
+  "skipper_click": 12.0,
+  "mossback_tuck": 10.0,
+  "longback_breath": 90.0
  },
  "_doc_variety": "[v9s] Repetition (owner 2026-11-13: \"super annoying to hear the same bird chirp so many times over and over ... lively but just peaceful\"). Every sound with more than one take never plays the same take twice running. Keys are \"sound\" or \"tag:sound\" (the tag wins), else \"_default\". max_voices: at most this many of the sound sounding at once (a new play is dropped). soften: [window s, dB, max dB]: a play within window s of the last one of the same key is dB softer per play in the run, at most max dB, so fast repeats are a patter, not a hammer; a pause longer than the window resets it. pitch_spread: the least random pitch spread (+- share, 0.05 = 5%). ladder_roots: semitones a new scoop combo's rising ladder starts on (one picked per combo, never the same twice running). Check: tools/check_audio.py --repeat (docs/ADJUSTING.md, Listen by numbers).",
  "variety": {
   "chance": {"lumi:squeak": 0.45},
   "once_until": {"chest:buzz": "chest"},
-  "max_voices": {"find_rare": 1, "find": 2, "hex_done": 2, "chime": 2, "sparkle": 3, "fanfare": 1, "ding": 2, "click": 1, "coin": 2, "bin_spill": 1, "robot_start": 1, "roar": 3},
+  "max_voices": {"find_rare": 1, "find": 2, "hex_done": 2, "chime": 2, "sparkle": 3, "fanfare": 1, "ding": 2, "click": 1, "coin": 2, "bin_spill": 1, "robot_start": 1, "roar": 3, "glasswing_call": 1, "skipper_click": 1, "mossback_tuck": 1, "longback_breath": 1},
   "soften": {
    "scoop:clink": [0.9, 1.0, 5.0],
    "scoop:pop": [1.2, 1.5, 6.0],
@@ -133,15 +141,19 @@
    "coin": [30.0, 1.0, 3.0],
    "chime": [20.0, 2.0, 6.0],
    "sparkle": [10.0, 1.5, 4.5],
-   "ding": [30.0, 1.5, 6.0]
+   "ding": [30.0, 1.5, 6.0],
+   "mossback_tuck": [60.0, 2.0, 6.0],
+   "skipper_click": [60.0, 1.5, 4.5]
   },
   "pitch_spread": {"lumi:squeak": 0.12, "beam_hum": 0.06, "ding": 0.05, "coin": 0.03, "thunk": 0.05, "crunch": 0.06, "hydraulic": 0.04, "groan": 0.05, "clunk": 0.05, "pop": 0.05},
   "ladder_roots": [0, 2, -3, -5]
  },
  "_doc_wildlife": "[v9s] The wildlife's calls (fauna/fauna.gd), every planet. gap_s: [shortest, longest] seconds between two calls of a category: call (every bird call in the game shares one clock, also the life bed's birds; twice as long at night), flutter (a flock's wings), frog (all frogs share one clock, mostly near the short end with now and then a long hush; frog_night_mult at night). species_gap_s: one kind of call never twice within about this many seconds. calls_per_min: at most this many bird calls in any minute. While Lumi stands still the bird gap grows from 1x at still_after_s to still_mult at still_full_s. phrase: sound -> [chance, shortest s, longest s]: after a call the same bird calls once more that much later (another take), then silence.",
  "_doc_polish": "Mix pass (13-minute autoplay recorded per bus): a chest press played nine sounds in 1.7 s every 18 s (two dings, hydraulic, groan, crunch, thunk, two clunks, pop) and a sale three more, the loudest repeating thing in the game. The chest's band ding now passes its tag, so band:ding mutes it as intended; hydraulic and groan sit 2-3 dB lower, thunk 2 dB; and hydraulic, groan, clunk and whoosh soften by 1 dB per repeat within 30 s (at most 3), like thunk and crunch: the first press is full, the twentieth is a background. Scooping played five layers per piece (clink 35, pop 18, servo 18, whoosh 13 and sparkle 13 a minute in a 10-minute autoplay); now the clink carries it and the others come at most every 0.9 s (pop), 1.5 s (whoosh), 1.6 s (servo) and 4 s (sparkle); Lumi's tread squeak at most every 5 s. [polish] Owner, 2026-12-08: 'bird chirping was constant and annoying, same for other things ... professional sound, just enough but not too much'. Birds: one call in 80-120 s (was 50-120; the test keeps the world from going silent for over 2 minutes by day), one species at most every 200-260 s (was 100-130), so the same bird is not heard twice in a few minutes, fewer answering phrases, flocks' wings 35-90 s, frogs 60-150 s; the life bed's birdsong and creaks at most once in 3-4 minutes, its wind and leaves beds 2 dB lower; a robot's greeting chirp once in 25-60 s for the crew (was 2-4 s). Measured, not heard.",
+ "_doc_wildlife_native": "[wildlife] Verdance's own animals (fauna/fauna_native_sounds.gd: glasswing_call, skipper_click, mossback_tuck, longback_breath; driftbells are silent). All four follow the Ambience slider (bus_of), never sound sooner than min_gap_s (game s) whoever plays them, one voice at a time (max_voices), and the tucks and patters soften when they come close together (soften). gap_s glasswing / skipper / mossback / longback: the shared clock of each kind, as for flutter and frog, fauna.gd's SND_CAT maps each sound to its own clock (twice as long at night). Measured, not heard (check_audio.py): glasswing peak -22 dBFS, 400 ms -35; skipper -30 / -50; mossback tuck -21 / -39; longback -19 / -31, 1% under 80 Hz, no 15-45 Hz beat.",
  "wildlife": {
-  "gap_s": {"call": [80.0, 120.0], "flutter": [35.0, 90.0], "frog": [60.0, 150.0]},
+  "gap_s": {"call": [80.0, 120.0], "flutter": [35.0, 90.0], "frog": [60.0, 150.0],
+   "glasswing": [90.0, 200.0], "skipper": [25.0, 70.0], "mossback": [15.0, 40.0], "longback": [120.0, 300.0]},
   "frog_night_mult": 0.85,
   "species_gap_s": {"song": 240.0, "chirp": 200.0, "coo": 260.0, "gull": 220.0, "quack": 200.0, "heron": 260.0},
   "calls_per_min": 2,

@@ -21,8 +21,15 @@ extends Node3D
 ## (--fauna-gap, --fauna-coat, --fauna-lerp, --fauna-fov, --fauna-free; after --fauna-look-at=S,
 ## default 0), --fauna-lakes cleans every lake, --fauna-pose=sit|groom|sleep|pet|graze|fly holds a pose, --fauna-dense spawns on
 ## every qualifying hex, --fauna-report[=S] prints the census.
+##
+## [wildlife] Verdance's own species (data/fauna.json "native"): glasswings circle in pairs high over
+## Sustained ground, mossbacks graze and tuck into their shells when Lumi comes close, sand skippers
+## scuttle sideways on shores, and in a hub on the sea (region "coast", FaunaSea) driftbells drift
+## under the surface and a longback surfaces now and then far out. Dev: --fauna-sea-report (the
+## field's water bodies, the hub's coast), --fauna-sea-shore[=K] (Lumi to the hub's sea shore),
+## --fauna-native-watch[=S] (where the native animals are; BAD marks a broken rule).
 
-enum St { IDLE, WALK, GRAZE, SIT, GROOM, SLEEP, FOLLOW, FLEE, FLY, PECK, PET, BASK, SWIM, SOAR, LEAVE, PERCH }
+enum St { IDLE, WALK, GRAZE, SIT, GROOM, SLEEP, FOLLOW, FLEE, FLY, PECK, PET, BASK, SWIM, SOAR, LEAVE, PERCH, TUCK }  # [wildlife] TUCK: a mossback in its shell
 ## [fauna2] Share of each species that likes a perch (lamp posts, roof crowns, trees) over the ground.
 const PERCH_LIKE: Dictionary = {"songbird": 0.6, "sparrow": 0.3, "pigeon": 0.3, "gull": 0.25}
 
@@ -69,6 +76,8 @@ class Animal:
 	var rig: FaunaRig  # [fauna2] skinned model (cats), else drawn in a MultiMesh
 	var rig_prev: Vector3 = Vector3.INF
 	var fed_t: float = 0.0  # [fauna2] coming to / pecking at crumbs: not shy of Lumi meanwhile
+	var base: float = 0.0  # [wildlife] per kind: a glasswing pair's shared start angle, a longback's clock up top, a driftbell group's current, a skipper's scuttles left, a mossback's tuck length
+	var pitch: float = 0.0  # [wildlife] nose down (+) / up, drawn about the body's side axis (longbacks)
 
 var world: Node
 var animals: Array[Animal] = []
@@ -118,8 +127,27 @@ func setup(p_world: Node) -> void:
 	_globe = f is SphereField  # [orbB]
 	district_seed = f.seed_value
 	regs = FaunaRules.regions(f.biome)
+	var ts0: int = Time.get_ticks_usec()
+	if _globe and FaunaSea.field_has_sea(f as SphereField, frame_cells):  # [wildlife] a hub on the sea: the coast's own animals
+		regs.append("coast")
+	var ts1: int = Time.get_ticks_usec() - ts0
+	if _globe and DevHooks.has("fauna-sea-report"):  # [wildlife] dev: the field's water bodies, largest first
+		var t0: int = Time.get_ticks_msec()
+		var ms: Dictionary = FaunaSea.measure(f as SphereField)
+		var sz: Array = ms["sizes"]
+		var lakes: Array = sz.filter(func(v: int) -> bool: return v < FaunaSea.SEA_CELLS)
+		print("[fauna] sea: %d water cells of %d in %d bodies; largest %s; lakes (< %d): %d, largest lake %d; %d ms" % [int(ms["water"]), int(ms["cells"]),
+			sz.size(), str(sz.slice(0, 12)), FaunaSea.SEA_CELLS, lakes.size(), int(lakes[0]) if not lakes.is_empty() else 0, Time.get_ticks_msec() - t0])
+		var near_b: Dictionary = {}
+		for c: int in frame_cells:
+			if int(ms["body"][c]) >= 0:
+				near_b[int(ms["body_sizes"][int(ms["body"][c])])] = int(near_b.get(int(ms["body_sizes"][int(ms["body"][c])]), 0)) + 1
+		print("[fauna] sea: hub region %d cells, water bodies in it (size: cells in region) %s, coast %s (%.1f ms), regs %s" % [frame_cells.size(), str(near_b), str("coast" in regs), ts1 / 1000.0, str(regs)])
+	if "coast" in regs and DevHooks.has("fauna-sea-shore"):
+		_dev_to_sea_shore()
 	dense = DevHooks.has("fauna-dense")
 	FaunaSounds.ensure()
+	FaunaNativeSounds.ensure()  # [wildlife] Verdance's own animals' calls
 	_crickets = AudioStreamPlayer.new()
 	_crickets.bus = "Ambience"  # [v6sound] wildlife beds follow the Ambience slider
 	_crickets.stream = FaunaSounds.crickets_loop()
@@ -148,7 +176,7 @@ func setup(p_world: Node) -> void:
 				fl.cleaned_count += 1
 			if fl.is_water(h):
 				world.view.refresh_hex(h, false)
-	if (DevHooks.has("fauna-look") or DevHooks.has("fauna-dense")) and not DevHooks.has("core-beat"):
+	if (DevHooks.has("fauna-look") or DevHooks.has("fauna-dense") or DevHooks.has("fauna-clip")) and not DevHooks.has("core-beat"):
 		# Shots: --future previews would otherwise trigger the Bloom Core story beats (cinematics).
 		var beats: Array = CoreCharge.beats_done()
 		for b: int in [25, 50, 75]:
@@ -164,6 +192,8 @@ func setup(p_world: Node) -> void:
 			print("[fauna] at start: ", census())
 	if DevHooks.has("fauna-tour"):  # [a6] every animal from the play camera, one run
 		FaunaTour.run(self)
+	if _globe and DevHooks.has("fauna-clip"):  # [wildlife] dev: a held camera on one animal for clips (fauna/fauna_clip.gd)
+		FaunaClip.attach(self)
 
 
 # --- Planning ----------------------------------------------------------------------------------
@@ -253,7 +283,7 @@ func _rp_apply_part(budget_us: int) -> bool:
 			continue
 		var sid: String = str(e["sp"])
 		var kind: String = str(FaunaRules.def(sid).get("kind", ""))
-		if kind in ["swarm", "school"]:
+		if FaunaRules.is_group(kind):  # [wildlife] driftbells too
 			_desired["%s|%d" % [sid, h]] = e
 		else:
 			for k: int in int(e["n"]):
@@ -360,7 +390,7 @@ func _dense_plan(ctxs: Array, fd: Dictionary) -> Array:
 			if used >= cap:
 				break
 			if FaunaRules.suits(d, c, regs, _night > 0.5):
-				var group: bool = str(d.get("kind", "")) in ["swarm", "school"]
+				var group: bool = FaunaRules.is_group(str(d.get("kind", "")))  # [wildlife]
 				var n: int = int((d.get("per_hex", [1, 1]) as Array)[1])
 				if not group:
 					n = mini(n, cap - used)
@@ -455,6 +485,21 @@ func _hexes() -> Variant:
 	return frame_cells if _globe else world.field.hex_count()
 
 
+## [wildlife] A point in the sea's open water (FaunaSea); far: FaunaSea.FAR_RINGS rings or more from land
+## (a longback's water, about 25 m clear of the shore).
+func sea_spot(p: Vector3, far: bool = false) -> bool:
+	if not _globe:
+		return false
+	var sf: SphereField = world.field as SphereField
+	var h: int = _hex_at(p)
+	if h < 0 or not sf.is_water(h) or not open_water(p):
+		return false
+	var sea := FaunaSea.of(sf)
+	if not sea.is_sea(h, sf.is_water, sf.grid.neighbors):
+		return false
+	return not far or sea.land_rings(h, sf.is_water, sf.grid.neighbors) >= FaunaSea.FAR_RINGS
+
+
 ## Visible lake surface: in city districts a lake hex's kerbs and lots sit above the water line,
 ## so only its road area shows open water.
 func open_water(p: Vector3) -> bool:
@@ -485,6 +530,10 @@ func find_spot(sid: String, h: int, near: Vector3 = Vector3.INF, spread: float =
 		var p: Vector3 = c + Vector3(_rng.randf_range(-1, 1), 0, _rng.randf_range(-1, 1)) * rad
 		var ph: int = _hex_at(p)
 		if ph < 0:
+			continue
+		if where == "sea":  # [wildlife] open sea water (a longback: well clear of the land)
+			if sea_spot(p, bool(d.get("open_sea", false))) and FaunaSpace.spaced_ok(p, FaunaSpace.radius_of(sid, str(d.get("kind", ""))), _others(null)):
+				return Vector3(p.x, _water_y(p), p.z)
 			continue
 		if where == "water":
 			# Open water only: kerbs and lots in a city lake hex sit above the water line.
@@ -652,7 +701,7 @@ func _others(me: Animal) -> Array:
 
 
 func _grounded(o: Animal) -> bool:
-	if o.kind in ["school", "swarm", "soarer"] or o.state in [St.FLY, St.SOAR, St.LEAVE, St.PERCH] or o.hex == -1:
+	if o.kind in ["school", "swarm", "soarer", "drift", "surfacer"] or o.state in [St.FLY, St.SOAR, St.LEAVE, St.PERCH] or o.hex == -1:  # [wildlife] drift, surfacer: in the sea
 		return false
 	return true
 
@@ -746,6 +795,28 @@ func _spawn(key: String, e: Dictionary) -> bool:
 			a.alt = _rng.randf_range(16.0, 30.0)
 			a.target = Vector3(_rng.randf_range(18.0, 34.0), 0, _rng.randf_range(0.08, 0.14) * (1 if _rng.randf() < 0.7 else -1))
 			a.fade = 1.0
+			if sid == "glasswing":
+				_glasswing_pair(a)  # [wildlife]
+		"drift":  # [wildlife] driftbells: a loose group just under the sea's surface
+			for k: int in int(e["n"]):
+				var ang: float = _rng.randf() * TAU
+				var rr: float = sqrt(_rng.randf()) * 2.6
+				a.members.append([Vector3(cos(ang) * rr, -_rng.randf_range(0.0, 0.22), sin(ang) * rr), _rng.randf() * TAU])
+			a.alt = DRIFT_DEPTH
+			a.pos.y = _water_y(a.pos) - a.alt
+			a.base = _rng.randf() * TAU  # the current's heading
+			a.state = St.SWIM
+			a.t = _rng.randf_range(8.0, 20.0)
+			a.yaw = _rng.randf() * TAU
+		"surfacer":  # [wildlife] the longback: down below first, up in a while
+			a.state = St.IDLE
+			a.bob = LONGBACK_DEEP
+			a.pos.y = _water_y(a.pos)  # [wildlife] at the water line: the draw adds a.bob (it was counted twice)
+			a.t = _rng.randf_range(12.0, 40.0)  # the first time a little sooner than the usual 40-90 s
+			a.fade = 1.0
+		"skitter":  # [wildlife] sand skippers
+			a.state = St.IDLE
+			a.t = _rng.randf_range(0.5, 3.0)
 		"swim":
 			a.state = St.SWIM
 		"bird":
@@ -779,10 +850,13 @@ func _spawn(key: String, e: Dictionary) -> bool:
 		_:
 			a.state = St.IDLE
 			a.t = _rng.randf_range(1.0, 4.0)
+			if sid == "mossback":
+				a.base = _rng.randf() * TAU  # [wildlife] its own tuck length
 			if a.kind == "deer":
 				_attach_rig(a, "stag" if hash(a.key) % 3 == 0 else "deer")
 			elif sid in ["fox", "fennec", "arctic_fox"]:
 				_attach_rig(a, sid)
+	FaunaArrival.begin(self, a)  # [wildlife] in view or near Lumi: walks in to its spot (fauna/fauna_arrival.gd)
 	animals.append(a)
 	return true
 
@@ -881,6 +955,8 @@ func _leave(a: Animal) -> void:
 			a.vel = Vector3(_rng.randf_range(-1, 1), 0, _rng.randf_range(-1, 1)).normalized() * 5.0 + Vector3(0, 3.0, 0)
 		"rat":
 			a.target = _toward_junk(a.pos)
+		"skitter", "drift", "surfacer":  # [wildlife] they fade (or go down) where they are
+			a.target = a.pos
 		_:
 			var away: Vector3 = (a.pos - _lumi_pos)
 			away.y = 0.0
@@ -1002,14 +1078,14 @@ func _process(delta: float) -> void:
 	var cam_p: Vector3 = _l(_cam.global_position) if _cam else _lumi_pos
 	for i: int in range(animals.size() - 1, -1, -1):
 		var a: Animal = animals[i]
-		if a.hex >= 0 and a.pos.distance_to(_lumi_pos) > despawn_r:
+		if a.hex >= 0 and (a.home if a.kind in ["soarer", "surfacer"] else a.pos).distance_to(_lumi_pos) > despawn_r:  # [wildlife] circlers and longbacks by the spot they keep to
 			_remove(a)
 			continue
-		var far: bool = a.pos.distance_to(cam_p) > UPDATE_FAR
+		var far: bool = a.pos.distance_to(cam_p) > UPDATE_FAR and not FaunaClip.smooth  # [wildlife] a clip (dev) updates every frame
 		a.acc += delta
 		if far and (_frame + i) % 3 != 0:
 			continue
-		if _globe and (_frame + i) % (6 if far else 3) != 0 and a.pos.distance_to(_lumi_pos) > 10.0 and not _in_view(a.pos):
+		if _globe and not FaunaClip.smooth and (_frame + i) % (6 if far else 3) != 0 and a.pos.distance_to(_lumi_pos) > 10.0 and not _in_view(a.pos):
 			continue  # [orbB] offscreen and not by Lumi: every 3rd frame (far: every 6th)
 		var dt: float = minf(a.acc, 0.25)
 		a.acc = 0.0
@@ -1043,6 +1119,8 @@ func _process(delta: float) -> void:
 			print("[fauna] bird calls: %d in the last minute (%d birds/ducks, night %.1f)" % [calls_played - int(get_meta("cc_n0")), birds, _night])
 			set_meta("cc_t0", now_s)
 			set_meta("cc_n0", calls_played)
+	if DevHooks.has("fauna-native-watch"):  # [wildlife] dev: where Verdance's own animals are, every few seconds
+		_dev_native_watch(delta)
 	if DevHooks.has("fauna-report") and not has_meta("reported"):
 		if age > DevHooks.get_f("fauna-report", 8.0):
 			set_meta("reported", true)
@@ -1144,11 +1222,13 @@ func _update(a: Animal, dt: float) -> void:
 	if a.state == St.LEAVE:
 		_update_leave(a, dt)
 		return
+	if a.has_meta("arrive") and FaunaArrival.step(self, a, dt):  # [wildlife] still walking in to its spot
+		return
 	# Never stand in junk: a stray piece moves the animal on.
 	a.check_t -= dt
 	if a.check_t <= 0.0:
 		a.check_t = 1.0 + _rng.randf()
-		if a.kind in ["quad", "deer", "hopper", "cat", "lizard", "frog", "seal", "heron"] or (a.kind == "bird" and a.state != St.FLY and a.state != St.SOAR and a.state != St.PERCH):
+		if a.kind in ["quad", "deer", "hopper", "cat", "lizard", "frog", "seal", "heron", "skitter"] or (a.kind == "bird" and a.state != St.FLY and a.state != St.SOAR and a.state != St.PERCH):  # [wildlife] skitter
 			if not FaunaRules.spot_ok(world.field, _w(a.pos), 0.2, false) or _props_blocked(a.pos, FaunaSpace.radius_of(a.sp, a.kind) * a.size * 0.8):
 				a.target = _wander_target(a, 4.0)
 				a.state = St.WALK
@@ -1162,7 +1242,14 @@ func _update(a: Animal, dt: float) -> void:
 		"swarm": _update_swarm(a, dt)
 		"swim": _update_swim(a, dt)
 		"hopper", "frog": _update_hopper(a, dt)
-		_: _update_walker(a, dt)
+		"skitter": _update_skitter(a, dt)  # [wildlife] sand skippers
+		"drift": _update_drift(a, dt)  # [wildlife] driftbells
+		"surfacer": _update_surfacer(a, dt)  # [wildlife] the longback
+		_:
+			if a.sp == "mossback":
+				_update_mossback(a, dt)  # [wildlife]
+			else:
+				_update_walker(a, dt)
 
 
 func _update_leave(a: Animal, dt: float) -> void:
@@ -1174,8 +1261,14 @@ func _update_leave(a: Animal, dt: float) -> void:
 			a.phase += dt * 22.0
 			a.gait = 0.9
 			_face(a, a.vel, dt)
-		"school", "swarm", "swim":
+		"school", "swarm", "swim", "drift":  # [wildlife] drift
 			a.fade -= dt * 0.6
+		"surfacer":  # [wildlife] a longback leaves by going down
+			a.bob = maxf(a.bob - dt * 0.8, LONGBACK_DEEP)
+			a.pos.y = _water_y(a.pos)  # [wildlife] at the water line: the draw adds a.bob (it was counted twice)
+			a.pitch = lerpf(a.pitch, 0.2, minf(dt, 1.0))
+			if a.bob <= LONGBACK_DEEP + 0.01:
+				a.fade = 0.0
 		_:
 			var arrived: bool = _step(a, 3.2 if a.kind != "seal" else 0.6, dt)
 			a.phase += dt * 14.0
@@ -1350,17 +1443,17 @@ func _update_bird(a: Animal, dt: float) -> void:
 		var hd: float = Vector2(to.x, to.z).length()
 		if a.alt > 0.5:
 			# Climbing / cruising: circle out then head for the landing spot.
-			var want := Vector3(to.x, 0, to.z).normalized() * (5.0 if not heron else 3.0)
+			var want := Vector3(to.x, 0, to.z).normalized() * FaunaArrival.landing_speed(hd, 5.0 if not heron else 3.0)  # [wildlife] eases off to land softly
 			var cruise: float = maxf(a.alt * 4.0, 2.5)
 			want.y = clampf((a.target.y + cruise) - a.pos.y, -2.5, 3.0)
 			if hd < 6.0:
 				want.y = clampf((a.target.y + hd * 0.35) - a.pos.y, -3.0, 1.0)
-			a.vel = a.vel.lerp(want, minf(dt * 2.0, 1.0))
+			a.vel = a.vel.lerp(want, minf(dt * FaunaArrival.landing_turn(hd), 1.0))  # [wildlife]
 			a.pos += a.vel * dt
 			a.gait = 0.95 if a.vel.y > -0.4 else 0.25
 			_face(a, a.vel, dt, 4.0)
 			a.roll = lerpf(a.roll, clampf(wrapf(atan2(-a.vel.x, -a.vel.z) - a.yaw, -PI, PI) * 2.0, -0.6, 0.6), dt * 3.0)
-			if hd < 0.4 and absf(a.pos.y - a.target.y) < 0.4:
+			if FaunaArrival.touched_down(hd, a.pos.y - a.target.y):  # [wildlife] (was within 0.4 m)
 				a.pos = a.target
 				a.state = St.PERCH if a.perch else St.PECK
 				a.alt = 0.0
@@ -1503,6 +1596,9 @@ func _take_off(a: Animal, scared: bool) -> void:
 
 ## Circling high: cradle cranes, soaring gulls. target = (radius, -, angular speed).
 func _update_soar(a: Animal, dt: float) -> void:
+	if a.sp == "glasswing":
+		_update_glide(a, dt)  # [wildlife]
+		return
 	a.t += dt
 	var r: float = a.target.x
 	var w: float = a.target.z
@@ -1628,6 +1724,358 @@ func _update_swim(a: Animal, dt: float) -> void:
 		a.sound_t = _rng.randf_range(6.0, 16.0)
 		if _lumi_dist(a) < 16.0:
 			_sound_at("quack", a.pos, -10.0)
+
+
+# --- [wildlife] Verdance's own animals -----------------------------------------------------------
+
+## A native species' sound (the ids come with the sounds branch: glasswing_call, mossback_tuck,
+## skipper_click, longback_breath); silent while the game has no such sound.
+func _native_sound(id: String, p: Vector3, db: float) -> void:
+	if Audio.has_sound(id):
+		_sound_at(id, p, db)
+
+
+func _dist_xz(p: Vector3) -> float:
+	return Vector2(p.x - _lumi_pos.x, p.z - _lumi_pos.z).length()
+
+
+## Glasswings circle as a pair over the restored ground they came to: both share the centre (their
+## hex), the radius, the turn and the clock (Fauna's age), the second a little behind, out and up.
+func _glasswing_pair(a: Animal) -> void:
+	var r := RandomNumberGenerator.new()
+	r.seed = hash([district_seed, a.sp, a.hex])
+	var second: bool = int(a.key.get_slice("|", 2)) % 2 == 1
+	a.home = _hex_c(a.hex) if a.hex >= 0 else Vector3.ZERO
+	a.alt = r.randf_range(19.0, 26.0) + (1.8 if second else 0.0)
+	var w: float = r.randf_range(0.045, 0.07) * (1.0 if r.randf() < 0.5 else -1.0)
+	a.target = Vector3(r.randf_range(11.0, 16.0) + (1.4 if second else 0.0), 0.3 if second else 0.0, w)  # radius, lag (rad), turn (rad/s)
+	a.base = r.randf() * TAU
+	a.phase = a.base + (0.6 if second else 0.0)
+	a.sound_t = r.randf_range(25.0, 70.0)
+	a.fade = 0.0  # a slow fade in (a pair can come and go as Lumi walks on)
+
+
+## A glasswing: very slow wide circles high up, long glides with a few slow wingbeats now and then
+## (the pair beats together: the same clock), the odd call.
+func _update_glide(a: Animal, dt: float) -> void:
+	var r: float = a.target.x
+	var w: float = a.target.z
+	var ang: float = a.base + age * w - a.target.y * signf(w)
+	a.pos = a.home + Vector3(cos(ang) * r, a.alt + sin(age * 0.11 + a.base) * 1.2, sin(ang) * r)
+	var tangent := Vector3(-sin(ang), 0, cos(ang)) * signf(w)
+	a.yaw = atan2(-tangent.x, -tangent.z)
+	a.roll = -0.22 * signf(w)
+	var flap: bool = fmod(age + a.base * 3.0, 18.0) < 1.8
+	a.gait = lerpf(a.gait, 0.45 if flap else 0.03, minf(dt * 3.0, 1.0))
+	a.phase += dt * (3.2 if flap else 0.35)
+	if a.sound_t <= 0.0:
+		a.sound_t = _rng.randf_range(50.0, 120.0)
+		if a.key.get_slice("|", 2) == "0" and _lumi_dist(a) < 40.0:
+			_native_sound("glasswing_call", a.pos, -12.0)
+
+
+## Mossbacks graze slowly and often. Lumi close by doesn't send one running: it tucks into its shell,
+## stays tucked a few seconds after he has gone, then comes out, looks round and wanders on.
+const MOSSBACK_TUCK_M: float = 2.8
+
+
+func _update_mossback(a: Animal, dt: float) -> void:
+	var dl: float = _lumi_dist(a)
+	var near: bool = dl < MOSSBACK_TUCK_M or (_lumi_speed > 3.0 and dl < MOSSBACK_TUCK_M * 1.7)
+	if near:
+		if a.state != St.TUCK:
+			a.state = St.TUCK
+			a.target = a.pos
+			if a.sound_t <= 0.0:
+				a.sound_t = _rng.randf_range(20.0, 45.0)
+				_native_sound("mossback_tuck", a.pos, -14.0)
+		a.t = 3.5 + fposmod(a.base, 2.0)  # out again this long after Lumi has gone
+	match a.state:
+		St.TUCK:
+			a.gait = lerpf(a.gait, 0.0, minf(dt * 8.0, 1.0))
+			a.head_pitch = lerpf(a.head_pitch, 0.0, minf(dt * 6.0, 1.0))
+			_relax_head(a, dt)
+			if not near and a.t <= 0.0:
+				a.state = St.IDLE
+				a.t = _rng.randf_range(2.0, 4.0)
+		St.WALK:
+			var arrived: bool = _step(a, 0.22, dt)
+			a.phase += dt * 1.9
+			a.gait = lerpf(a.gait, 0.35, minf(dt * 3.0, 1.0))
+			a.head_pitch = lerpf(a.head_pitch, 0.2, dt * 2.0)
+			if arrived:
+				a.state = St.GRAZE if _rng.randf() < 0.75 else St.IDLE
+				a.t = _rng.randf_range(5.0, 12.0)
+		St.GRAZE:
+			a.gait = lerpf(a.gait, 0.0, minf(dt * 4.0, 1.0))
+			a.head_pitch = lerpf(a.head_pitch, 0.7 + sin(age * 1.4 + a.phase) * 0.07, dt * 2.0)
+			_relax_head(a, dt)
+			if a.t <= 0.0:
+				_mossback_next(a)
+		_:
+			a.gait = lerpf(a.gait, 0.0, minf(dt * 4.0, 1.0))
+			a.head_pitch = lerpf(a.head_pitch, 0.0, dt * 2.0)
+			if dl < 8.0:
+				_look_at_lumi(a, dt, 0.5)
+			else:
+				_relax_head(a, dt)
+			if a.t <= 0.0:
+				_mossback_next(a)
+	a.tail = 0.1
+	a.bob = 0.0
+
+
+func _mossback_next(a: Animal) -> void:
+	if _rng.randf() < 0.45:
+		a.target = _wander_target(a, 3.5)
+		a.state = St.WALK
+	else:
+		a.state = St.GRAZE if _rng.randf() < 0.7 else St.IDLE
+		a.t = _rng.randf_range(4.0, 10.0)
+
+
+## Sand skippers: short sideways scuttles in bursts of one to three, a pause between bursts. Lumi
+## within SKIP_SCARE_M sends one quickly to the water's edge (or away from him), where it stops.
+## Never into the water, junk or props. a.base: scuttles left in this burst.
+const SKIP_SCARE_M: float = 3.0
+
+
+func _update_skitter(a: Animal, dt: float) -> void:
+	if a.state != St.FLEE and _scared(a, SKIP_SCARE_M):
+		a.state = St.FLEE
+		a.target = _skitter_escape(a)
+		a.t = 2.5
+		a.base = 0.0
+		if a.sound_t <= 0.0:
+			a.sound_t = _rng.randf_range(15.0, 40.0)
+			_native_sound("skipper_click", a.pos, -16.0)
+	match a.state:
+		St.FLEE, St.WALK:
+			var fast: bool = a.state == St.FLEE
+			var to: Vector3 = a.target - a.pos
+			var yaw0: float = a.yaw
+			var arrived: bool = _step(a, 2.4 if fast else 0.8, dt, 0.06)
+			a.yaw = yaw0
+			_skitter_face(a, to, dt)
+			a.phase += dt * (34.0 if fast else 22.0)
+			a.gait = 0.8
+			if arrived or a.t <= 0.0:
+				if fast:
+					a.home = a.pos
+				a.state = St.IDLE
+				a.t = _rng.randf_range(0.15, 0.5) if a.base > 0.0 else _rng.randf_range(2.0, 6.0) * (1.5 if fast else 1.0)
+		_:
+			a.gait = lerpf(a.gait, 0.0, minf(dt * 10.0, 1.0))
+			if a.t <= 0.0:
+				if a.base <= 0.0:
+					a.base = float(_rng.randi_range(1, 3))
+				a.base -= 1.0
+				a.target = _skitter_hop(a)
+				a.state = St.WALK
+				a.t = 1.5
+	a.bob = 0.0
+
+
+## Sideways: the skipper turns its side, not its head, to where it goes (whichever side is nearer).
+func _skitter_face(a: Animal, to: Vector3, dt: float) -> void:
+	if Vector2(to.x, to.z).length() < 0.01:
+		return
+	var mv: float = atan2(-to.x, -to.z)
+	var c1: float = mv + PI * 0.5
+	var c2: float = mv - PI * 0.5
+	var want: float = c1 if absf(angle_difference(a.yaw, c1)) < absf(angle_difference(a.yaw, c2)) else c2
+	a.yaw = lerp_angle(a.yaw, want, minf(dt * 10.0, 1.0))
+
+
+## A spot a skipper may stand on: dry land, clean ground, no junk, prop or other animal.
+func _skitter_ok(a: Animal, p: Vector3) -> bool:
+	var h: int = _hex_at(p)
+	if h < 0 or world.field.is_water(h):
+		return false
+	if not FaunaRules.spot_ok(world.field, _w(p), 0.12) or near_outpost(p):
+		return false
+	if not spot_free(p, a.sp, a.kind, a, a.size):
+		return false
+	return not space.blocked((p + a.pos) * 0.5, FaunaSpace.radius_of(a.sp, a.kind) * 0.7 * a.size)
+
+
+## Water within r of p (the shore strip the skippers keep to).
+func _wet_near(p: Vector3, r: float) -> bool:
+	for k: int in 6:
+		var ang: float = TAU * k / 6.0
+		if world.field.is_water(_hex_at(p + Vector3(cos(ang), 0, sin(ang)) * r)):
+			return true
+	return false
+
+
+## The next short sideways scuttle (0.3-0.9 m), back toward home when it has strayed.
+func _skitter_hop(a: Animal) -> Vector3:
+	var side := Vector3(cos(a.yaw), 0, -sin(a.yaw))  # the body's right (it faces -Z)
+	if side.dot(a.home - a.pos) < 0.0 and a.pos.distance_to(a.home) > 2.5:
+		side = -side
+	for k: int in 6:
+		var dir: Vector3 = (side if k % 2 == 0 else -side).rotated(Vector3.UP, _rng.randf_range(-0.4, 0.4))
+		var p: Vector3 = a.pos + dir * _rng.randf_range(0.3, 0.9)
+		if p.distance_to(a.home) < 4.0 and _skitter_ok(a, p) and _wet_near(p, 2.6):
+			p.y = _ground_y(p)
+			return p
+	return a.pos
+
+
+## Away from Lumi to the water's edge (dry land with the water just beyond), else just away.
+func _skitter_escape(a: Animal) -> Vector3:
+	var away: Vector3 = a.pos - _lumi_pos
+	away.y = 0.0
+	away = away.normalized() if away.length() > 0.05 else Vector3.FORWARD
+	var best := Vector3.INF
+	var bd: float = INF
+	for k: int in 12:
+		var dir := Vector3(cos(TAU * k / 12.0), 0, sin(TAU * k / 12.0))
+		if dir.dot(away) < -0.2:
+			continue
+		for step: float in [0.8, 1.4, 2.0, 2.6]:
+			var q: Vector3 = a.pos + dir * step
+			if world.field.is_water(_hex_at(q)):
+				break
+			if world.field.is_water(_hex_at(q + dir * 0.45)):
+				if step < bd and _skitter_ok(a, q):
+					best = q
+					bd = step
+				break
+	if best == Vector3.INF:
+		for k: int in 5:
+			var ang: float = float((k + 1) >> 1) * 0.5 * (1.0 if k % 2 == 0 else -1.0)
+			var q2: Vector3 = a.pos + away.rotated(Vector3.UP, ang) * 2.2
+			if _skitter_ok(a, q2):
+				best = q2
+				break
+	if best == Vector3.INF:
+		return a.pos
+	best.y = _ground_y(best)
+	return best
+
+
+## Driftbells: a loose group just under the sea's surface, carried slowly round the spot they came
+## to by a gentle current (the same for the whole group), pulsing slowly. They keep to open sea
+## water and sink a little deeper while Lumi is close. a.alt: depth under the surface; a.base: the
+## current's heading.
+const DRIFT_DEPTH: float = 0.28
+
+
+func _update_drift(a: Animal, dt: float) -> void:
+	var to: Vector3 = a.target - a.pos
+	to.y = 0.0
+	if a.t <= 0.0 or to.length() < 0.5:
+		a.t = _rng.randf_range(14.0, 30.0)
+		var nt: Vector3 = find_spot(a.sp, a.hex) if a.hex >= 0 else Vector3.INF
+		a.target = nt if nt != Vector3.INF else a.home
+		to = a.target - a.pos
+		to.y = 0.0
+	if to.length() > 0.01 and not sea_spot(a.pos + to.normalized() * 2.0):
+		a.target = a.home
+		to = a.target - a.pos
+		to.y = 0.0
+	var cur := Vector3(cos(age * 0.013 + a.base), 0, sin(age * 0.013 + a.base)) * 0.04
+	var want: Vector3 = (to.normalized() * 0.12 if to.length() > 0.01 else Vector3.ZERO) + cur
+	a.vel = a.vel.lerp(want, minf(dt * 0.4, 1.0))
+	var np: Vector3 = a.pos + a.vel * dt
+	if sea_spot(np):
+		a.pos = np
+	else:
+		a.vel = Vector3.ZERO
+	a.alt = lerpf(a.alt, DRIFT_DEPTH + (0.25 if _lumi_dist(a) < 3.0 else 0.0), minf(dt * 0.8, 1.0))
+	a.pos.y = _water_y(a.pos) - a.alt
+	a.phase += dt * 1.5  # the slow pulse
+	a.gait = 0.5
+	if a.vel.length() > 0.02:
+		_face(a, a.vel, dt, 0.5)
+
+
+## The longback: one big animal far out in the open sea. Down below for 40-90 s, then up slowly (its
+## back to the water line over LONGBACK_RISE_S), 10-15 m on at the surface (~LONGBACK_SWIM_S), the
+## flukes lifted briefly as it goes down again. Its water is FaunaSea.FAR_RINGS rings or more from
+## land with open sea 10 m round (about 25 m clear of the shore), and never near Lumi.
+## a.bob: the body's height to the water line; a.base: seconds since it started up.
+const LONGBACK_DEEP: float = -3.2
+const LONGBACK_UP: float = 0.0  # the back just out at the surface: the model's y = 0 is its water line (fauna_native_models.gd)
+const LONGBACK_RISE_S: float = 3.0
+const LONGBACK_SWIM_S: float = 10.0
+const LONGBACK_DIVE_S: float = 4.0
+
+
+func _update_surfacer(a: Animal, dt: float) -> void:
+	if a.state != St.SWIM:
+		a.bob = LONGBACK_DEEP
+		a.pos.y = _water_y(a.pos)  # [wildlife] at the water line: the draw adds a.bob (it was counted twice)
+		a.pitch = 0.0
+		a.tail = 0.0
+		if a.t <= 0.0 and not _longback_route(a):
+			a.t = _rng.randf_range(8.0, 15.0)  # no clear water just now: later
+		return
+	a.base += dt
+	var tt: float = a.base
+	a.pos += a.vel * dt
+	a.phase += dt * 0.8
+	a.gait = 0.25
+	if tt < LONGBACK_RISE_S:
+		var u: float = smoothstep(0.0, LONGBACK_RISE_S, tt)
+		a.bob = lerpf(LONGBACK_DEEP, LONGBACK_UP, u)
+		a.pitch = lerpf(-0.12, 0.0, u)
+	elif tt < LONGBACK_RISE_S + LONGBACK_SWIM_S:
+		a.bob = LONGBACK_UP + sin(tt * 0.9) * 0.04
+		a.pitch = 0.0
+	else:
+		var v: float = clampf((tt - LONGBACK_RISE_S - LONGBACK_SWIM_S) / LONGBACK_DIVE_S, 0.0, 1.0)
+		a.pitch = lerpf(0.0, 0.35, smoothstep(0.0, 0.5, v))
+		a.bob = lerpf(LONGBACK_UP, LONGBACK_DEEP, smoothstep(0.15, 1.0, v))
+		a.tail = sin(clampf(v * 1.4, 0.0, 1.0) * PI)  # the flukes up as it goes down
+		if v >= 1.0:
+			a.state = St.IDLE
+			a.t = _rng.randf_range(40.0, 90.0)
+			a.tail = 0.0
+			a.pitch = 0.0
+	a.pos.y = _water_y(a.pos)  # [wildlife] at the water line: the draw adds a.bob (it was counted twice)
+	if a.sound_t <= 0.0:
+		a.sound_t = 999.0  # one breath a surfacing
+		if _lumi_dist(a) < 90.0:
+			_native_sound("longback_breath", a.pos, -8.0)
+
+
+## Picks where the longback comes up and which way it goes; false when no clear water was found.
+func _longback_route(a: Animal) -> bool:
+	var total: float = LONGBACK_RISE_S + LONGBACK_SWIM_S + LONGBACK_DIVE_S
+	for k: int in 12:
+		var ang: float = _rng.randf() * TAU
+		var dir := Vector3(cos(ang), 0, sin(ang))
+		var s0: Vector3 = a.home + Vector3(_rng.randf_range(-1, 1), 0, _rng.randf_range(-1, 1)) * 12.0
+		var ln: float = _rng.randf_range(10.0, 15.0)
+		var ok: bool = true
+		for i: int in 5:
+			var q: Vector3 = s0 + dir * ln * float(i) / 4.0
+			if not _longback_water(q):
+				ok = false
+				break
+		if ok:
+			a.pos = Vector3(s0.x, _water_y(s0), s0.z)
+			a.vel = dir * ln / total
+			a.yaw = atan2(-dir.x, -dir.z)
+			a.state = St.SWIM
+			a.base = 0.0
+			a.sound_t = LONGBACK_RISE_S * 0.9
+			if DevHooks.has("fauna-native-watch"):
+				_watch_up[a.key] = int(_watch_up.get(a.key, 0)) + 1
+			return true
+	return false
+
+
+func _longback_water(q: Vector3) -> bool:
+	if _dist_xz(q) < 18.0 or not sea_spot(q, true):
+		return false
+	for k: int in 6:
+		var ang: float = TAU * k / 6.0
+		if not sea_spot(q + Vector3(cos(ang), 0, sin(ang)) * 10.0):
+			return false
+	return true
 
 
 # --- Cats --------------------------------------------------------------------------------------
@@ -1961,6 +2409,11 @@ func _heart(p: Vector3) -> void:
 
 func _hold_pose(a: Animal, dt: float) -> void:
 	a.fade = 1.0
+	if a.kind == "surfacer":  # [wildlife] a held longback keeps coming up (down below it shows nothing)
+		if a.state != St.SWIM:
+			a.t = minf(a.t, 2.0)
+		_update_surfacer(a, dt)
+		return
 	match a.state:
 		St.GROOM:
 			a.phase = -PI * 0.5
@@ -1977,8 +2430,8 @@ func _hold_pose(a: Animal, dt: float) -> void:
 			_update_soar(a, dt)
 		St.SWIM:
 			# Held: the school stays in frame and just swims on the spot.
-			a.phase += dt * 7.0
-			a.gait = 0.35
+			a.phase += dt * (1.5 if a.kind == "drift" else 7.0)  # [wildlife] driftbells: the slow pulse
+			a.gait = 0.5 if a.kind == "drift" else 0.35
 		_:
 			pass
 	if a.kind == "swarm":
@@ -2005,6 +2458,8 @@ func _model_for(a: Animal) -> String:
 		"deer":
 			return "deer_stag" if hash(a.key) % 3 == 0 else "deer"
 		"quad":
+			if a.sp == "mossback" and a.state == St.TUCK:
+				return "mossback_tuck"  # [wildlife]
 			return a.sp
 	return a.sp
 
@@ -2030,18 +2485,18 @@ func _batch(model: String) -> MultiMeshInstance3D:
 	if is_rigged(mm.mesh):
 		var mat := ShaderMaterial.new()
 		mat.shader = preload("res://art/shaders/fauna.gdshader")
-		var sid: String = model.trim_suffix("_fly").trim_suffix("_sit").trim_suffix("_curl").trim_suffix("_stag")
+		var sid: String = model.trim_suffix("_fly").trim_suffix("_sit").trim_suffix("_curl").trim_suffix("_stag").trim_suffix("_tuck")  # [wildlife] _tuck
 		var coats: Array = FaunaRules.def(sid).get("coats", ["#ffffff"])
 		var pal := PackedVector3Array()
 		for k: int in 8:
 			var c: Color = Color.html(str(coats[k % coats.size()]))
 			pal.append(Vector3(c.r, c.g, c.b))
 		mat.set_shader_parameter("coats", pal)
-		if sid in ["fish", "frog", "turtle", "seal", "duck"]:
+		if sid in ["fish", "frog", "turtle", "seal", "duck", "driftbell", "longback", "skipper"]:  # [wildlife] wet ones
 			mat.set_shader_parameter("fur_rim", 0.12)
 			mat.set_shader_parameter("roughness_base", 0.72 if sid == "frog" else 0.5)  # [a6] damp skin, not plastic
 		mi.material_override = mat
-	if model in ["bee", "frog", "lizard", "sparrow", "songbird"]:  # [fauna2] fish shadow on the lakebed
+	if model in ["bee", "frog", "lizard", "sparrow", "songbird", "skipper", "driftbell"]:  # [fauna2] fish shadow on the lakebed; [wildlife] skipper, driftbell
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(mi)
 	_batches[model] = mi
@@ -2115,6 +2570,17 @@ func _draw_all() -> void:
 					if not world.field.is_water(_hex_at(p)) or not open_water(p):
 						continue
 					_put("fish", Transform3D(Basis(Vector3.UP, fy).scaled(Vector3.ONE * s * (0.8 + 0.25 * fmod(ph, 1.0))), p), pack_custom(a.phase + ph, a.gait, 0.0, 0.0, a.coat, 0.0))
+			"drift":  # [wildlife] driftbells, each a little out of step with the others
+				var tbd: Basis = _tilt(a.pos)
+				var bd: Basis = tbd * Basis(Vector3.UP, a.yaw)
+				for m: Array in a.members:
+					var off3: Vector3 = m[0]
+					var ph3: float = float(m[1])
+					var sway := Vector3(sin(now * 0.21 + ph3) * 0.35, sin(a.phase + ph3) * 0.03, cos(now * 0.17 + ph3 * 1.3) * 0.3)
+					var p3: Vector3 = a.pos + bd * (off3 + sway)
+					if not world.field.is_water(_hex_at(p3)) or not open_water(p3):
+						continue
+					_put("driftbell", Transform3D(tbd * Basis(Vector3.UP, ph3).scaled(Vector3.ONE * s * (0.8 + 0.3 * fmod(ph3, 1.0))), p3), pack_custom(a.phase + ph3, a.gait, 0.0, 0.0, a.coat, 0.0))
 			"swarm":
 				for m: Array in a.members:
 					var off2: Vector3 = m[0]
@@ -2127,10 +2593,14 @@ func _draw_all() -> void:
 						var blink: float = clampf(sin(now * (1.3 + fmod(ph2, 0.7)) + ph2 * 5.0) * 2.0 - 0.6, 0.0, 1.0) * clampf(_night * 1.5 - 0.3, 0.0, 1.0) * a.fade
 						_put_glow(p2 + Vector3(0, 0.3, 0), blink)
 			_:
+				if a.kind == "surfacer" and a.state != St.SWIM and a.state != St.LEAVE:
+					continue  # [wildlife] the longback is down below
 				var tb: Basis = _tilt(a.pos)  # [orbB] the ground's own up (identity on the flat game)
 				var b2 := tb * Basis(Vector3.UP, a.yaw)
 				if a.roll != 0.0:
 					b2 = b2 * Basis(Vector3.BACK, a.roll)
+				if a.pitch != 0.0:
+					b2 = b2 * Basis(Vector3.RIGHT, -a.pitch)  # [wildlife] nose down
 				if a.kind == "swim" and a.state == St.GRAZE and a.sp == "duck":
 					b2 = b2 * Basis(Vector3.RIGHT, -0.9 * clampf(a.head_pitch / 1.3, 0.0, 1.0))
 				var breathe: float = 1.0
@@ -2270,9 +2740,11 @@ func _sightings() -> void:
 	for a: Animal in animals:
 		if a.seen or a.state == St.LEAVE or a.fade < 0.9:
 			continue
-		var reach: float = 14.0 if a.kind in ["swarm", "school", "frog", "lizard", "rat"] else 26.0
-		if a.kind == "soarer":
+		var reach: float = 14.0 if a.kind in ["swarm", "school", "frog", "lizard", "rat", "drift", "skitter"] else 26.0  # [wildlife] drift, skitter
+		if a.kind in ["soarer", "surfacer"]:
 			reach = 60.0
+		if a.kind == "surfacer" and a.state != St.SWIM:
+			continue  # [wildlife] seen only while it is up
 		if a.kind == "swarm" and a.sp == "firefly" and _night < 0.5:
 			continue
 		var p: Vector3 = a.pos + Vector3(0, 0.2, 0)
@@ -2297,7 +2769,7 @@ func photo_subjects(cam: Camera3D) -> Array[String]:
 		return out
 	var vh: float = float(cam.get_viewport().get_visible_rect().size.y) if cam.get_viewport() else 720.0
 	for a: Animal in animals:
-		if a.state == St.LEAVE or a.sp in out:
+		if a.state == St.LEAVE or a.sp in out or (a.kind == "surfacer" and a.state != St.SWIM):  # [wildlife] not a longback down below
 			continue
 		var p: Vector3 = a.pos + Vector3(0, 0.25 * a.size, 0)
 		if not cam.is_position_in_frustum(p):
@@ -2305,7 +2777,7 @@ func photo_subjects(cam: Camera3D) -> Array[String]:
 		var d: float = _l(cam.global_position).distance_to(p)
 		var body: float = _body_size(a)
 		var proj: float = body / maxf(d * 2.0 * tan(deg_to_rad(cam.fov) * 0.5), 0.001)
-		if proj >= 0.04 or (a.kind in ["swarm", "school"] and d < 6.0):
+		if proj >= 0.04 or (a.kind in ["swarm", "school", "drift"] and d < 6.0):  # [wildlife] drift
 			out.append(a.sp)
 	if vh <= 0.0:
 		return out
@@ -2314,6 +2786,7 @@ func photo_subjects(cam: Camera3D) -> Array[String]:
 
 func _body_size(a: Animal) -> float:
 	match a.kind:
+		"surfacer": return 4.0  # [wildlife]
 		"deer", "heron", "soarer": return 1.2
 		"cat", "quad", "seal": return 0.55
 		"bird", "swim", "hopper": return 0.3
@@ -2346,8 +2819,10 @@ func record_photo(sid: String) -> bool:
 ## per minute, calls thinning out while Lumi stands still, and the odd short phrase (a second call
 ## from the same bird a moment later, another take), then real silence. Frogs share a clock too
 ## (they had none: 15 croaks a minute by a pond).
-const SND_CAT: Dictionary = {"flutter": "flutter", "song": "call", "coo": "call", "chirp": "call", "gull": "gull", "quack": "quack", "heron": "call", "frog": "frog"}
-const SND_GAP: Dictionary = {"flutter": Vector2(5.0, 14.0), "call": Vector2(22.0, 50.0), "gull": Vector2(20.0, 60.0), "quack": Vector2(15.0, 40.0), "frog": Vector2(8.0, 40.0)}
+const SND_CAT: Dictionary = {"flutter": "flutter", "song": "call", "coo": "call", "chirp": "call", "gull": "gull", "quack": "quack", "heron": "call", "frog": "frog",
+	"glasswing_call": "glasswing", "skipper_click": "skipper", "mossback_tuck": "mossback", "longback_breath": "longback"}  # [wildlife] own clocks (data/sound.json wildlife.gap_s); the glasswing is not "call": CALL_NEAR (18 m) would mute a bird that circles 18-30 m up
+const SND_GAP: Dictionary = {"flutter": Vector2(5.0, 14.0), "call": Vector2(22.0, 50.0), "gull": Vector2(20.0, 60.0), "quack": Vector2(15.0, 40.0), "frog": Vector2(8.0, 40.0),
+	"glasswing": Vector2(90.0, 200.0), "skipper": Vector2(25.0, 70.0), "mossback": Vector2(15.0, 40.0), "longback": Vector2(120.0, 300.0)}  # [wildlife] fallbacks
 ## Bird calls only when a bird is this close to the listener.
 const CALL_NEAR: float = 18.0
 var _snd_next: Dictionary = {}
@@ -2546,6 +3021,72 @@ func _dev_cat_probe(delta: float) -> void:
 		pet(best)
 
 
+var _watch_t: float = 0.0
+var _watch_up: Dictionary = {}  # key -> times a longback came up
+
+
+## [wildlife] Dev (--fauna-native-watch[=S]): every S s (default 10) a [fauna] native line per animal of
+## Verdance's own species: state, distance to Lumi, and for the sea's ones the cell (sea? rings to
+## land); "BAD" marks one where it must never be (a skipper or mossback in water, sea life off the
+## sea, a longback near land or Lumi).
+func _dev_native_watch(delta: float) -> void:
+	_watch_t -= delta
+	if _watch_t > 0.0:
+		return
+	_watch_t = DevHooks.get_f("fauna-native-watch", 10.0)
+	var sf: SphereField = world.field as SphereField
+	for a: Animal in animals:
+		if not bool(FaunaRules.def(a.sp).get("native", false)):
+			continue
+		var h: int = _hex_at(a.pos)
+		var wet: bool = h >= 0 and world.field.is_water(h)
+		var info: String = "%s %s %s, Lumi %.1f m, cell %d %s" % [a.sp, a.key.get_slice("|", 2), St.keys()[a.state], _dist_xz(a.pos), h, "water" if wet else "land"]
+		var bad: bool = false
+		if a.kind in ["drift", "surfacer"] and sf:
+			var sea := FaunaSea.of(sf)
+			var is_s: bool = wet and sea.is_sea(h, sf.is_water, sf.grid.neighbors)
+			var rings: int = sea.land_rings(h, sf.is_water, sf.grid.neighbors) if is_s else 0
+			info += " sea %s rings %d" % [str(is_s), rings]
+			bad = not is_s or (a.kind == "surfacer" and (rings < FaunaSea.FAR_RINGS or (a.state == St.SWIM and _dist_xz(a.pos) < 15.0)))
+			if a.kind == "surfacer":
+				info += " depth %.2f, up %d times" % [a.bob, int(_watch_up.get(a.key, 0))]
+		elif a.kind in ["skitter", "quad"]:
+			bad = wet
+			if a.kind == "skitter":
+				info += " water within 2.6 m: %s" % str(_wet_near(a.pos, 2.6))
+		elif a.kind == "soarer":
+			info += " alt %.1f over home %.1f m from Lumi" % [a.pos.y - a.home.y, _dist_xz(a.home)]
+		print("[fauna] native %s%s" % [info, " BAD" if bad else ""])
+
+
+## [wildlife] Dev (--fauna-sea-shore[=K], a coast hub): Lumi to the K-th nearest sea-shore cell of the
+## hub region (from the hub's middle, default 0), facing the sea. Add --life-clean-at=S to clean
+## round him there (sea life comes back as the shore is cleaned).
+func _dev_to_sea_shore() -> void:
+	var sf: SphereField = world.field as SphereField
+	var patch: Node3D = world.get("patch") as Node3D
+	if sf == null or patch == null or not patch.has_method("place_on_sphere"):
+		return
+	var sea := FaunaSea.of(sf)
+	var found: Array = []  # [metres from the hub's middle, land cell, sea cell]
+	for c: int in frame_cells:
+		if sf.is_water(c):
+			continue
+		for j: int in sf.grid.neighbors(c):
+			if sf.is_water(j) and sea.is_sea(j, sf.is_water, sf.grid.neighbors):
+				found.append([_hex_c(c).length(), c, j])
+				break
+	if found.is_empty():
+		return
+	found.sort_custom(func(x: Array, y: Array) -> bool: return float(x[0]) < float(y[0]))
+	var e: Array = found[clampi(int(DevHooks.get_f("fauna-sea-shore", 0.0)), 0, found.size() - 1)]
+	var dir: Vector3 = sf.grid.centers[int(e[1])]
+	var to_sea: Vector3 = sf.grid.centers[int(e[2])] - dir
+	patch.call("place_on_sphere", sf.terrain.ground(dir), (to_sea - dir * to_sea.dot(dir)).normalized())
+	_lumi_pos = _l(patch.global_position)
+	print("[fauna] sea shore: Lumi to cell %d, %.0f m from the hub's middle (%d shore cells in the region)" % [int(e[1]), float(e[0]), found.size()])
+
+
 ## --fauna-look=SPECIES[,dist,pitch,yaw]: put Lumi beside the nearest one and frame both.
 ## [fauna2] --fauna-look=wide[,dist,pitch,yaw]: a wide shot centred on the busiest patch of
 ## animals near Lumi (he stands at its edge, watching).
@@ -2593,20 +3134,27 @@ func _dev_look() -> void:
 	var a: Animal = best
 	var patch: Node3D = world.patch
 	var side: float = float(parts[4]) if parts.size() > 4 else 1.0
-	var gap: float = 1.1 if a.kind == "cat" else (3.5 if a.kind in ["deer", "bird", "swim", "school"] else 2.0)
+	var gap: float = 1.1 if a.kind == "cat" else (3.5 if a.kind in ["deer", "bird", "swim", "school", "drift"] else 2.0)
+	if a.kind == "surfacer":
+		gap = 30.0  # [wildlife]
 	if wide:
 		gap = 5.0
 	if DevHooks.has("fauna-gap"):
 		gap = DevHooks.get_f("fauna-gap", gap)
 	var dir := Vector3(sin(a.yaw + 0.9 * side), 0, cos(a.yaw + 0.9 * side)) * -1.0
 	var lp: Vector3 = a.pos + dir * gap
-	if a.kind in ["school", "swim"]:
+	if a.kind in ["school", "swim", "drift", "surfacer"]:  # [wildlife] drift, surfacer (out to 3x the gap: the sea is wide)
 		lp = a.pos + dir * gap
 		var f: HexField = world.field
-		for k: int in 16:
-			var cand: Vector3 = a.pos + Vector3(cos(TAU * k / 16.0), 0, sin(TAU * k / 16.0)) * gap
-			if not f.is_water(_hex_at(cand)):
-				lp = cand
+		var found: bool = false
+		for mul: float in ([1.0] if a.kind in ["school", "swim"] else [1.0, 1.5, 2.0, 3.0]):
+			for k: int in 16:
+				var cand: Vector3 = a.pos + Vector3(cos(TAU * k / 16.0), 0, sin(TAU * k / 16.0)) * gap * mul
+				if not f.is_water(_hex_at(cand)):
+					lp = cand
+					found = true
+					break
+			if found:
 				break
 	patch.global_position = Vector3(lp.x, _ground_y(lp) + 0.05, lp.z)
 	var to: Vector3 = a.pos - lp

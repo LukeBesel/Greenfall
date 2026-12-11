@@ -500,27 +500,27 @@ msgstr "+%s cubes"
 msgid "No loose trash now. Press [%s] for a bale, then put it on the scale."
 msgstr "Plus de déchets en vrac. Appuie sur [%s] pour une balle, puis pose-la sur la balance."
 
-#: fauna/fauna.gd:1762 fauna/fauna.gd:1741 fauna/fauna.gd:1760 fauna/fauna.gd:1742
+#: fauna/fauna.gd:1762 fauna/fauna.gd:1741 fauna/fauna.gd:1760 fauna/fauna.gd:1742 fauna/fauna.gd:1759
 msgid "E   pet %s"
 msgstr "E   caresser %s"
 
-#: fauna/fauna.gd:1763 fauna/fauna.gd:1742 fauna/fauna.gd:1761 fauna/fauna.gd:1743
+#: fauna/fauna.gd:1763 fauna/fauna.gd:1742 fauna/fauna.gd:1761 fauna/fauna.gd:1743 fauna/fauna.gd:1760
 msgid "E   pet the cat"
 msgstr "E   caresser le chat"
 
-#: fauna/fauna.gd:1821 fauna/fauna.gd:1800 fauna/fauna.gd:1819 fauna/fauna.gd:1801
+#: fauna/fauna.gd:1821 fauna/fauna.gd:1800 fauna/fauna.gd:1819 fauna/fauna.gd:1801 fauna/fauna.gd:1818
 msgid "E   scatter crumbs for the birds"
 msgstr "E   lancer des miettes aux oiseaux"
 
-#: fauna/fauna.gd:1869 fauna/fauna.gd:1848 fauna/fauna.gd:1867 fauna/fauna.gd:1849
+#: fauna/fauna.gd:1869 fauna/fauna.gd:1848 fauna/fauna.gd:1867 fauna/fauna.gd:1849 fauna/fauna.gd:1866
 msgid "The birds have decided you're all right. Crumb Bag added to your Collection."
 msgstr "Les oiseaux ont décidé que tu étais quelqu'un de bien. Sac de miettes ajouté à ta Collection."
 
-#: fauna/fauna.gd:1925 fauna/fauna.gd:1904 fauna/fauna.gd:1923 fauna/fauna.gd:1905
+#: fauna/fauna.gd:1925 fauna/fauna.gd:1904 fauna/fauna.gd:1923 fauna/fauna.gd:1905 fauna/fauna.gd:1922
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "La chatte a décidé que tu étais à elle. Voici %s. Elle vit à cette base maintenant."
 
-#: fauna/fauna.gd:2260 ui/subtitles.gd:581 fauna/fauna.gd:2234 ui/subtitles.gd:448 fauna/fauna.gd:2258 ui/subtitles.gd:553 ui/subtitles.gd:641 fauna/fauna.gd:2235 ui/subtitles.gd:539
+#: fauna/fauna.gd:2260 ui/subtitles.gd:581 fauna/fauna.gd:2234 ui/subtitles.gd:448 fauna/fauna.gd:2258 ui/subtitles.gd:553 ui/subtitles.gd:641 fauna/fauna.gd:2235 ui/subtitles.gd:539 fauna/fauna.gd:2257
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "Nouvelle observation : %s. Elle est maintenant dans le Codex."
 
@@ -17449,6 +17449,110 @@ msgstr "Une poubelle cabossée sur un plateau de pesée rouillé. Le recycleur d
 #: data/upgrades.json:upgrades[baler].desc
 msgid "Fit the bale press in your chest. A tight bale recycles with nothing wasted: it pays far more than loose trash."
 msgstr "Installe la presse à balles dans ton coffre. Un ballot bien tassé se recycle sans rien perdre : il rapporte bien plus que des déchets en vrac."
+
+#: data/codex.json:animals.seal.hint
+msgid "Where: The Frozen Port and clean sea shores."
+msgstr "Où : le Port gelé et les rivages propres de la mer."
+
+#: data/codex.json:animals.glasswing.name data/fauna.json:species[glasswing].name
+msgid "Glasswing"
+msgstr "Aile-de-verre"
+
+#: data/codex.json:animals.glasswing.hint
+msgid "Where: High over Sustained and Thriving hexes, by day."
+msgstr "Où : haut au-dessus des hexagones durables et florissants, en journée."
+
+#: data/codex.json:animals.glasswing.desc
+msgid "Glasswings are Verdance's own, and they only come back where the land below is green again. They circle in pairs, high and slow, and hardly ever flap. With the sun behind them, their long wings shine like thin glass."
+msgstr "Les ailes-de-verre viennent de Verdance même, et elles ne reviennent que là où la terre, en dessous, est redevenue verte. Elles tournent par deux, haut et lentement, sans presque jamais battre des ailes. À contre-jour, leurs longues ailes brillent comme du verre fin."
+
+#: data/codex.json:animals.mossback.name data/fauna.json:species[mossback].name
+msgid "Mossback"
+msgstr "Dos-de-mousse"
+
+#: data/codex.json:animals.mossback.hint
+msgid "Where: Growing hexes, city or wild."
+msgstr "Où : hexagones en croissance, en ville ou en pleine nature."
+
+#: data/codex.json:animals.mossback.desc
+msgid "A small, slow grazer with a shell on its back and real moss growing on top. Nobody knows where mossbacks hid all those years, but they come back as soon as the grass does. Come too close and one tucks in tight, moss and all."
+msgstr "Un petit brouteur tout lent, avec une carapace sur le dos et de la vraie mousse qui pousse dessus. Personne ne sait où les dos-de-mousse se sont cachés pendant toutes ces années, mais ils reviennent dès que l'herbe repousse. Approche-toi trop et il rentre dans sa carapace, mousse comprise."
+
+#: data/codex.json:animals.skipper.name data/fauna.json:species[skipper].name
+msgid "Sand Skipper"
+msgstr "Trotte-sable"
+
+#: data/codex.json:animals.skipper.hint
+msgid "Where: Clean shores, by day."
+msgstr "Où : rivages propres, en journée."
+
+#: data/codex.json:animals.skipper.desc
+msgid "Tiny six-legged scuttlers that live where the sand meets the water. A skipper runs in quick bursts, stops dead, then runs again. Listen closely and a busy shore patters like light rain."
+msgstr "De minuscules bestioles à six pattes qui vivent là où le sable rejoint l'eau. Un trotte-sable file par petites rafales, s'arrête net, puis repart. Tends l'oreille : un rivage animé crépite comme une pluie légère."
+
+#: data/codex.json:animals.driftbell.name data/fauna.json:species[driftbell].name
+msgid "Driftbell"
+msgstr "Cloche-dérive"
+
+#: data/codex.json:animals.driftbell.hint
+msgid "Where: The sea, along the coast."
+msgstr "Où : la mer, le long de la côte."
+
+#: data/codex.json:animals.driftbell.desc
+msgid "Pale bells that drift just under the sea's surface, going wherever the current goes. They never make a sound. Driftbells are Verdance's own, and on a calm day you can watch a whole crowd of them slide by."
+msgstr "Des cloches pâles qui dérivent juste sous la surface de la mer, là où le courant les emmène. Elles ne font jamais aucun bruit. Les cloches-dérive viennent de Verdance même, et par temps calme, on peut en voir passer toute une foule."
+
+#: data/codex.json:animals.longback.name data/fauna.json:species[longback].name
+msgid "Longback"
+msgstr "Long-dos"
+
+#: data/codex.json:animals.longback.hint
+msgid "Where: Far out on the open sea."
+msgstr "Où : loin au large, en pleine mer."
+
+#: data/codex.json:animals.longback.desc
+msgid "Far out at sea, something huge comes up for air: a long grey back, a slow, misty breath, then two broad flukes, and it's gone. Longbacks are the biggest of Verdance's own animals, and the calmest. Nobody has seen one up close."
+msgstr "Loin au large, quelque chose d'immense remonte respirer : un long dos gris, un lent souffle de brume, puis les deux pointes d'une large queue, et puis plus rien. Les long-dos sont les plus grands animaux originaires de Verdance, et les plus calmes. Personne n'en a jamais vu un de près."
+
+#: data/events.json:trinkets[pic_glasswing].name
+msgid "Photo: Glasswing"
+msgstr "Photo : Aile-de-verre"
+
+#: data/events.json:trinkets[pic_glasswing].desc
+msgid "A photo from photo mode. Glasswings are Verdance's own, and they only come back where the land below is green again."
+msgstr "Une photo prise en mode photo. Les ailes-de-verre viennent de Verdance même, et elles ne reviennent que là où la terre, en dessous, est redevenue verte."
+
+#: data/events.json:trinkets[pic_mossback].name
+msgid "Photo: Mossback"
+msgstr "Photo : Dos-de-mousse"
+
+#: data/events.json:trinkets[pic_mossback].desc
+msgid "A photo from photo mode. A small, slow grazer with a shell on its back and real moss growing on top."
+msgstr "Une photo prise en mode photo. Un petit brouteur tout lent, avec une carapace sur le dos et de la vraie mousse qui pousse dessus."
+
+#: data/events.json:trinkets[pic_skipper].name
+msgid "Photo: Sand Skipper"
+msgstr "Photo : Trotte-sable"
+
+#: data/events.json:trinkets[pic_skipper].desc
+msgid "A photo from photo mode. Tiny six-legged scuttlers that live where the sand meets the water."
+msgstr "Une photo prise en mode photo. De minuscules bestioles à six pattes qui vivent là où le sable rejoint l'eau."
+
+#: data/events.json:trinkets[pic_driftbell].name
+msgid "Photo: Driftbell"
+msgstr "Photo : Cloche-dérive"
+
+#: data/events.json:trinkets[pic_driftbell].desc
+msgid "A photo from photo mode. Pale bells that drift just under the sea's surface, going wherever the current goes."
+msgstr "Une photo prise en mode photo. Des cloches pâles qui dérivent juste sous la surface de la mer, là où le courant les emmène."
+
+#: data/events.json:trinkets[pic_longback].name
+msgid "Photo: Longback"
+msgstr "Photo : Long-dos"
+
+#: data/events.json:trinkets[pic_longback].desc
+msgid "A photo from photo mode. Longbacks are the biggest of Verdance's own animals, and the calmest."
+msgstr "Une photo prise en mode photo. Les long-dos sont les plus grands animaux originaires de Verdance, et les plus calmes."
 
 #~ msgid "Bases restored: %d of %d"
 #~ msgstr "Bases restaurées : %d sur %d"

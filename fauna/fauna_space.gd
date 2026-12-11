@@ -50,6 +50,8 @@ static func radius_of(sp: String, kind: String) -> float:
 		"gull": return 0.22
 		"pigeon": return 0.14
 		"sparrow", "songbird", "frog", "lizard", "rat": return 0.1
+		"mossback": return 0.3  # [wildlife]
+		"skipper": return 0.08  # [wildlife]
 	match kind:
 		"bird": return 0.14
 		"quad": return 0.35
