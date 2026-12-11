@@ -329,9 +329,10 @@ job_walk_pad() {
 }
 
 job_walk_pad_screens() {
-	# [g4pad] The Locker (D-pad over its choices, A, B) and the rocket (A at the rocket, A on Fly, the
-	# flight, the new base) on a controller alone.
-	run walk_pad_screens -- --fresh --orbit --no-intro --rocket --locker --walk-pad --walk-pad-screens --save-dir=check_exit_pads_$$
+	# [g4pad] On a controller alone: the Locker (D-pad over its choices, A, B); what a pad reaches only
+	# through the pause menu (Codex, Keepsakes, the radio); Glim's panel on the held left trigger; the
+	# rocket (A at the rocket, A on Fly, the flight, the new base).
+	run walk_pad_screens -- --fresh --orbit --no-intro --rocket --locker --glim --glim-music --walk-pad --walk-pad-screens --save-dir=check_exit_pads_$$
 }
 
 job_walk_pad_title() {

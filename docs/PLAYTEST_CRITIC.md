@@ -1,5 +1,57 @@
 # Play-tester's list: Verdance from New Game to leaving the planet (track G4, 8 Dec 2026)
 
+## 9 Dec: batch5 (new look, no planting, new travel) from New Game to the second base, as a first-time player
+
+Played on `game/playtest` 1f75330 (= `wt/batch5` 5726ce9 + this track): a clarity-log soak to base 4 (45 bot minutes),
+the pad walk rendered from the film on (frames `b5pad/*`, looked at), two save-storm runs (166 saves at home, 94 at a
+far base: no state lost). The older list below was played on main 5874e71 and is kept for its evidence.
+
+**Better than on 8 Dec:** the first robot comes at 7.2 bot minutes (was 14.8: B1 is gone); the first view after the
+film shows the workbench with a beam and a ground ring, one card, one WREN line; the light, Lumi and the town read as
+one world; "While you were away" is gone ("Your robots here cleaned 8 hexes and earned 489 cubes."); the pause list
+and key strip draw one badge style and follow the controller.
+
+**Every moment a new player would not know what to do, or is told too much at once (bot minutes):**
+
+| When | What he meets | Area |
+|---|---|---|
+| 0.7 | Toast "A robot part is buried nearby. Walk toward it. When it beeps, dig." in the first minute, while the card says "Buy an upgrade at the bench". A second job before the first is done; no button named for "dig". | guidance (G12) |
+| 0.1-0.9 | The card says "bench" twice ("Buy an upgrade at the bench"); the glossary says "workbench" everywhere. | words (G10) / goals (G1) |
+| 3.5-3.9 | Four WREN lines and a new card in 25 s ("I hear you", the Cradle, "That green fills your Bloom Core", Glim). "Bloom Core" is never shown or explained at this point. | words (G10) / guidance (G12) |
+| 7.0-7.3 | Three toasts, three WREN lines and two card changes in 20 s: "Hex clean.", "Press M to see how much of the planet is clean", "Tap F: Glim shows the trash you missed. Hold F: his upgrades.", "Build a Bot Bay", "Bot Bay built.", "Scoopie Fuse-26 is built." The clarity log flags it (BURST x4). Two new keys taught in one second. | guidance (G12) |
+| 12.0-14.2 | "Build a Haul Bug: Keep cleaning. WREN is looking for Haul Bug plans. 69%": still a waiting bar; nothing he does moves it. | goals (G1) / robots (G11) |
+| 13.5, 45.3 | Toast "A visitor north-west of you. Come close quietly and press E for a photo." There is no compass anywhere on screen, and nothing has said he can take photos. | guidance (G12) / fauna (A6) |
+| 19.4 | "Base to level 2: parts 95 / 150". Still nothing says where parts come from. | guidance (G12) |
+| 22.1-26.9 | One thing, two names: card "Build the shuttle", WREN "Build a shuttle on the pad", then toast "Rocket built." and card "Fly to the next base"; later "Rocket to Mk II". Glossary: rocket. | words (G10) / goals (G1) |
+| 24.5-25.2 | While he saves 2K for the rocket: three WREN lines about the garden deck, then toasts "Verdance Bloom: A District in Bloom. One district with 60% of its land Thriving.", "+4.6K cubes", "Bloom Core 25%: WREN's signal is clear now." District, Thriving, Bloom Core: three words nobody taught; and the 4.6K gift pays the rocket he was saving for in one go. | goals (G1) / words (G10) |
+| 29.2-31.7 | At base 2: two guides at once (beam + trail and the landmark's mark), 12 times in 2.5 minutes; 21 more times at bases 3 and 4. (Known to the guidance track; still there on this tree.) | guidance (G12) |
+| 31.8 | At base 2 the toast "Workbench Mk III: Research Desk built. New workbench tab: Research" comes with "Built: Workbench. It is this base's own.": two workbench messages, one about a tab he has not seen. | goals (G1) |
+| 32.0 | Card "Fly to the next base: Gantry Works is still asleep." with the hint line "Head home: follow the beam to the tall smoke." under it. Fly on, or go home? | guidance (G12) / travel (G2) |
+| 39.7-39.8 | Back home, five things in ten seconds: "Clean 20 hexes 20 / 20" (a card that is already done), "Rocket to Mk II", "Rocket upgraded: Mk II Glide.", "Base upgraded: Depot.", WREN's Skimmer plans, "The Requests board is ready to build". | guidance (G12) |
+| 39.8 | WREN: "The lakes are full of floating junk." Glossary: trash. | words (G10) |
+
+**Seen in the frames (new look):**
+- First view (b5pad/01): WREN's subtitle lies on the HUD's "LANDING YARD · BASE" line: two texts on one spot. The key
+  strip at the lower right is too dim to read. (screens G7)
+- After the checklist (b5pad/03): three pointers at once: a purple arrow at the left screen edge, a white arrow on the
+  ground pointing right, yellow arrows painted on the pad. (known: guide / fx) A rainbow fringe along the sea horizon;
+  black blotches on a pink building (ivy cards, A2). The rate "+0.43/s" still stands by the cube count (C14).
+- Workbench (b5pad/07): solid panels now, every line readable; a locked row says why ("Needs Baler Lv 1"); "Need 70
+  more cubes." under the price. C3 of the old list is answered for the workbench.
+- At the workbench in play (b5pad/06): the prompt "A Open the workbench" has the red line "BURIED PART · SIGNAL 71%"
+  directly under it: no longer on top of each other, but an alarm-red line under the one thing he should do. A wide
+  white arc (the ground ring) crosses the bottom of the screen and reads as glare. A purple arrow sits at the left
+  screen edge while the card says "Save up for the Baler" (it points at nothing he was told about). From this side the
+  workbench shows the camera a blank pale back panel. (guidance G12, fx A5, bases A3)
+- The pause menu's "Photo mode" did nothing at all (fixed here, see the controller section): found by the pad walk.
+- Command view opened by accident with no robot (b5pad/02): it now says "No robots here yet. Build one at the
+  workbench." and how to leave; B leaves it too.
+
+**Suite on this tree:** nothing fails that passes on clean batch5. Clean batch5 5726ce9 itself fails `walk_travel`
+("hex 29221 stopped at 77%": real scooping at Stack Works no longer finishes a hex), `walk_travel_all`, `beam_audit`,
+`walk_input` ("RB tapped: the next tool (0 -> 0)") and GUT `test_bloom_closed_release.gd`, `test_end_card_overlay.gd`.
+
+
 Played the way a child of eight would meet it, on main 5874e71 (before the planting removal of track G1 and the travel
 work of track G2). Software GL at 960x540, Low: nothing here says anything about a real Mac, a real controller in a real
 hand, or how it sounds (nobody can listen here).

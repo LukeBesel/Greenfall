@@ -276,6 +276,20 @@ art direction's palette. Next: junk heaps and clusters, kit plastics, forecourts
 - **Open:** a real picture of the thing you buy (workbench, Bot Bay, Locker); the end card and the system map card in the new
   look; the rocket list and the map cards are other tracks' files (still teal); the Bot Bay's own screen, the goals list and
   the title's Profiles pages are not on the contact sheets yet. Nothing here was seen on a real Mac GPU.
+### Track G4 playtest, stage 2 (9 Dec, on `wt/batch5` 5726ce9)
+- Merged batch5 twice (conflicts: slice_orbit, key_hints, check_exit, travel walk, locale, roadmap). Full run on 1f75330:
+  GUT 1721/1724, check_exit 39 jobs, 4 failed (`walk_travel`, `walk_travel_all`, `beam_audit`, `walk_input`); all of these
+  and the 3 GUT failures fail the same way on a clean worktree of batch5 5726ce9. Nothing fails that passes there.
+- First-time play of batch5 to the second base: table of every "did not know what to do" moment at the top of
+  `docs/PLAYTEST_CRITIC.md` (first robot now at 7.2 bot minutes; bursts at 7.0 and 39.8; "shuttle" against "rocket";
+  "Bloom Core", "District", "Thriving" untaught; a 4.6K gift while saving 2K).
+- Controller: `walk_pad_screens` also walks the pause menu's Codex, Keepsakes and Radio and Glim's panel; the radio's
+  hint said "N / Esc close" on a pad. Rebinding onto the radio's N / Garden's H shows a conflict now.
+- `tools/save_storm.gd` (`--save-storm`): during an autoplay, the live state's key paths before and after every save;
+  a planted key is reported LOST; 166 saves at home and 94 at a far base lost nothing.
+- Open: frames of base 2 and of the ending on this tree looked at; photo mode on a controller (its dev flag opens it at
+  once, so it needs the camera bot built in the walk); Rename on a pad; a real controller.
+
 ### Track G4 playtest (branch `game/playtest`, 8 Dec), stage 1
 - **Play-tester's list:** `docs/PLAYTEST_CRITIC.md` (boards `docs/qa/g4_critic_board.jpg`, `docs/qa/g4_pad_board.jpg`): a
   105-bot-minute soak with the clarity log from New Game to the Mk V drive (0 script errors, no stuck spot; the story ends at

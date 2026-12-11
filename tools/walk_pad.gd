@@ -66,6 +66,8 @@ static func run_dev(so: SliceOrbit) -> void:
 		await WalkOpening._wait(func() -> bool: return WalkOpening._input_on(), 300.0)
 		await _button(JOY_BUTTON_LEFT_SHOULDER)  # the first thing a pad player does is press a button
 		await _locker()
+		await _menu_screens()
+		await _glim_panel()
 		await _rocket()
 		await _finish()
 		return
@@ -426,6 +428,87 @@ static func _locker() -> void:
 	_check(not is_instance_valid(cl) or cl.has_meta("closing"), "locker: B closes it")
 	await _tree.create_timer(0.6, true, false, true).timeout
 	_check(not _tree.paused and WalkOpening._input_on(), "locker: the game runs and Lumi takes the stick again")
+
+
+## What a pad reaches only through the pause menu (no button of its own): the Codex, Keepsakes,
+## photo mode, the radio. Each: Start, D-pad to its row, A; the screen is up (Lumi does not take
+## the stick), nothing on it names a key, the D-pad never loses the focus, B gives play back.
+static func _menu_screens() -> void:
+	var pm: PauseMenu = WalkOpening._w.get("pause_menu") as PauseMenu
+	if pm == null:
+		return
+	if not CameraBot.available():  # (the camera bot is a late yard build: given here, so photo mode is in the menu)
+		YardBuilds.mark_built(CameraBot.ID)
+		print("%s note: the camera bot is given for this run" % TAG)
+	for want: String in ["Codex", "Keepsakes", "Photo mode", "Radio"]:
+		WalkOpening._release_all()
+		await WalkOpening._tap("pause")
+		await _tree.create_timer(0.6, true, false, true).timeout
+		if not pm.is_open:
+			_check(false, "%s: Start opens the pause menu" % want)
+			return
+		var row: Button = null
+		for b: Node in pm.find_children("*", "Button", true, false):
+			if (b as Button).is_visible_in_tree() and (b as Button).text.begins_with(TranslationServer.translate(want)):
+				row = b
+		if row == null:
+			print("%s note: no '%s' in the pause menu on this run (not unlocked)" % [TAG, want])
+			await WalkOpening._tap_ui("ui_cancel")
+			await _tree.create_timer(0.5, true, false, true).timeout
+			continue
+		_check(await _focus_to(row), "%s: the D-pad reaches it in the pause menu" % want)
+		await WalkOpening._tap_ui("ui_accept")
+		await _tree.create_timer(1.2, true, false, true).timeout
+		var up: bool = not pm.is_open and (not WalkOpening._input_on() or _tree.paused or _photo_open())
+		_check(up, "%s: A opens it (the pause menu is gone, the screen holds the game)" % want)
+		await _scan(want)
+		await _shot("menu_" + want.to_lower().replace(" ", "_"))
+		var f0: Control = _tree.root.gui_get_focus_owner()
+		if f0 != null:
+			var lost: bool = false
+			for dir: String in ["ui_down", "ui_down", "ui_right", "ui_up", "ui_left"]:
+				await WalkOpening._tap_ui(dir)
+				var f: Control = _tree.root.gui_get_focus_owner()
+				if f == null or not f.is_visible_in_tree():
+					lost = true
+			_check(not lost, "%s: the D-pad never loses the focus" % want)
+		for k: int in 3:  # B: out of a sub-page, then out of the screen
+			if WalkOpening._input_on() and not _tree.paused and not _photo_open():
+				break
+			await WalkOpening._tap_ui("ui_cancel")
+			await _tree.create_timer(0.8, true, false, true).timeout
+		_check(WalkOpening._input_on() and not _tree.paused and not pm.is_open and not _photo_open(), "%s: B gives play back (within three presses)" % want)
+
+
+## Photo mode is its own layer (it leaves the game running under a free camera).
+static func _photo_open() -> bool:
+	for n: Node in _tree.root.find_children("*", "PhotoMode", true, false):
+		if bool(n.get("is_open")):
+			return true
+	return false
+
+
+## Glim's panel: the left trigger held. It opens with a focus, names no key, B closes it.
+static func _glim_panel() -> void:
+	if not InputMap.has_action("glim_scan") or not (DevHooks.has("glim") or DevHooks.has("glim-music")):
+		print("%s note: no Glim on this run (add --glim)" % TAG)
+		return
+	WalkOpening._release_all()
+	await _axis(JOY_AXIS_TRIGGER_LEFT, 1.0)
+	await _tree.create_timer(1.2, true, false, true).timeout
+	await _axis(JOY_AXIS_TRIGGER_LEFT, 0.0)
+	await _tree.create_timer(0.5, true, false, true).timeout
+	var up: bool = not WalkOpening._input_on() or _tree.paused
+	_check(up, "glim: holding the left trigger opens his panel")
+	if not up:
+		return
+	var f: Control = _tree.root.gui_get_focus_owner()
+	_check(f != null and f.is_visible_in_tree(), "glim: the panel opens with the focus on one of its buttons (%s)" % _fname(f))
+	await _scan("Glim's panel")
+	await _shot("glim_panel")
+	await WalkOpening._tap_ui("ui_cancel")
+	await _tree.create_timer(0.8, true, false, true).timeout
+	_check(WalkOpening._input_on() and not _tree.paused, "glim: B closes the panel and Lumi takes the stick")
 
 
 static func _rocket() -> void:

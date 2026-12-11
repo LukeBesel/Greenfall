@@ -67,7 +67,12 @@ func _ready() -> void:
 	buttons.append(film_btn)
 	var photo_btn: Button = _button(vb, tr("Photo mode  [%s]") % Settings.glyph("photo_mode"), func() -> void:  # [photo]
 		close_menu()
-		photo_requested.emit())
+		photo_requested.emit()
+		# [g4pad] Nobody listened to that signal since the flat world went: the button closed the
+		# menu and did nothing, and a controller (no photo key) could not reach photo mode at all.
+		var ph: Variant = get_parent().get("photo") if get_parent() else null
+		if ph is PhotoMode and photo_requested.get_connections().is_empty():
+			(ph as PhotoMode).open.call_deferred(true))
 	Settings.bind_text(photo_btn, func() -> String: return _tagged(tr("Photo mode  [%s]"), "photo_mode"))  # [g4pad]
 	photo_btn.name = "PhotoBtn"  # [camp3] hidden until Blink, the camera bot, is built
 	Settings.bind_text(photo_btn, func() -> String: return PromptGlyph.shortcut(tr("Photo mode  [%s]"), "photo_mode"))  # [prompts] no "[P]" on a pad

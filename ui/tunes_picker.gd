@@ -75,7 +75,8 @@ func open() -> void:
 		return
 	is_open = true
 	_title.text = tr("GLIM'S RADIO") if Tunes.glim_built() else tr("RADIO")
-	_hint.text = tr("%s / Esc  close") % Settings.glyph(ACTION)
+	# [g4pad] On a controller the radio has no key of its own (it is in the pause menu) and there is no Esc: "B  close".
+	_hint.text = tr("{ui_cancel}  close").replace("{ui_cancel}", Settings.glyph("ui_cancel")) if Settings.last_input_pad else tr("%s / Esc  close") % Settings.glyph(ACTION)
 	_fill()
 	_root.visible = true
 	get_tree().paused = true
