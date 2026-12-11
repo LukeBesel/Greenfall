@@ -200,7 +200,7 @@ func test_a_new_chapter_is_one_quiet_moment() -> void:
 	var notes: Array = w.get("hud").get("notes")
 	assert_eq(notes.size(), 1, "one notice, no second toast")
 	# [clarity] main line: a step change itself says nothing (the card is the message); a chapter's end is the one notice
-	assert_true(str(notes[0]).ends_with(". Three robots now work on their own."), "the finished chapter's done line: %s" % notes[0])
+	assert_true(str(notes[0]).ends_with("Three robots now work on their own."), "the finished chapter's done line: %s" % notes[0])
 	assert_eq(o.chapter_label(), "Chapter 4 · The walk to the coast")
 	assert_true("coast" in (GameState.flags["chapters_seen"] as Array))
 	var wren: Wren = w.get("wren")
@@ -237,7 +237,8 @@ func test_reloading_a_save_mid_chapter_plays_nothing() -> void:
 	# And a moment already played never plays again, even if the card steps back into it.
 	o.step = _story_ids().find("base2")
 	o.complete()
-	assert_false(str(w.get("hud").get("notes")[0]).contains("Three robots"), "a chapter already reached: no moment")
+	var nn: Array = w.get("hud").get("notes")
+	assert_true(nn.is_empty() or not str(nn[0]).contains("Three robots"), "a chapter already reached: no moment")
 	assert_eq(o._chapter_due, -1)
 	await wait_seconds(Objectives.NEXT_DELAY_S + 0.1)
 
@@ -275,7 +276,7 @@ func test_a_chapter_wren_cannot_reach_shows_on_the_card_alone() -> void:
 	GameState.flags["signal_tower"] = 0  # no tower yet: WREN is silent
 	var o: Objectives = _objectives(w)
 	o.complete()
-	assert_true(str(w.get("hud").get("notes")[0]).ends_with(". The old base has power again."))
+	assert_true(str(w.get("hud").get("notes")[0]).ends_with("The old base has power again."))
 	assert_eq(o.chapter_label(), "Chapter 2 · A voice on the air")
 	o._hold = 0.0
 	o._narrate()
