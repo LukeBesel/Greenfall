@@ -120,3 +120,25 @@ func test_fire_fades_in_from_nothing() -> void:
 	assert_lt(light.light_energy, 0.3, "it starts faint, it does not pop")
 	Intro.set_fire(fire, 1.0, 1.0)
 	assert_gt(light.light_energy, 4.0)
+
+
+func test_opening_score_marks_before_translation_extensions() -> void:
+	# Subtitle reading time can extend the live timeline. Check the authored cut.
+	var marks: Dictionary = {}
+	for shot: Dictionary in Intro.timeline(Intro.load_table(), func(_key: String) -> float: return 0.0):
+		var start: float = shot["t0"]
+		for cue: Array in shot["cues"]:
+			if cue[1] in ["title_in", "dome_hit"]:
+				marks[cue[1]] = start + float(cue[0])
+		if shot["id"] == "impact":
+			marks["impact"] = start + float(shot["p"]["hit_at"])
+	assert_almost_eq(float(marks.get("title_in", -1)), 2.5, 0.001)
+	assert_almost_eq(float(marks.get("dome_hit", -1)), 41.5, 0.001)
+	assert_almost_eq(float(marks.get("impact", -1)), 76.5, 0.001)
+
+
+func test_shoots_are_close_to_the_hatch_and_outside_the_ramp() -> void:
+	var spot: Array = Intro.load_table()["door_spot"]
+	var door := Vector3(spot[0], spot[1], spot[2])
+	assert_lt(CrashSite.SHOOTS.distance_to(door), 1.0)
+	assert_lt(CrashSite.SHOOTS.z, door.z)
