@@ -841,7 +841,7 @@ func _handle_scoop(delta: float) -> void:
 	if not compartment.can_accept(cap):
 		if _buzz_cooldown <= 0.0:
 			_buzz_cooldown = 0.8
-			Audio.play("buzz", 1.0, -8.0)
+			Audio.play("buzz", 1.0, -8.0, 0.04, "chest")  # [sound] tagged: once per full chest, at the clink's level (data/sound.json "chest:buzz")
 			model.shudder(0.12)
 			rumble(0.35, 0.0, 0.12)  # [v6feel] chest full
 			EventBus.compartment_changed.emit(compartment.fill, cap)  # HUD shakes the meter

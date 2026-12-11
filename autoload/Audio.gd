@@ -62,6 +62,8 @@ const MACHINE_FAR_M: float = 60.0
 var _loop_tune: Dictionary = {}  # loop name -> pitch factor picked when it last started
 var _turn_wait: Dictionary = {}  # the musical event waiting for its turn ({} when none)
 var _turn_free_s: float = -100.0  # real second from which the next one may play
+var _coin_s: float = -100.0  # real second a coin last played
+var _once_said: Dictionary = {}  # "tag:sound" -> group, for sounds that play once until the group changes
 var _turn_event: String = ""  # the event that has the turn now (or had it last)
 var _sting_last: Dictionary = {}  # sting name -> real second it last played
 var _tunes_hush: bool = false  # [tunes] a song (or the quiet between songs) owns the music
@@ -257,6 +259,25 @@ func play(sound: String, pitch: float = 1.0, volume_db: float = 0.0, jitter: flo
 		if sound_log:
 			sound_log.call("dropped", key)
 		return
+	# Once until something changes (variety.once_until): the full-chest buzz says "full" one time;
+	# it buzzed again on every try, 5.8 a minute in the opening walk, louder than any reward.
+	var once: String = SoundCfg.once_until(sound, tag)
+	if once != "":
+		if _once_said.has(key):
+			if sound_log:
+				sound_log.call("dropped", key)
+			return
+		_once_said[key] = once
+	# Now and then, not every time (variety.chance): Lumi's start/stop squeak.
+	var chance: float = SoundCfg.chance(sound, tag)
+	if chance < 1.0 and randf() > chance:
+		if sound_log:
+			sound_log.call("dropped", key)
+		return
+	if sound == "coin":  # one reward sound per moment: a coin takes the place of a step's ding (play_turn)
+		_coin_s = Time.get_ticks_msec() * 0.001
+		if str(_turn_wait.get("event", "")) == "chime":
+			_turn_wait = {}
 	var trim: float = SoundCfg.sound_db(sound, tag)
 	if trim <= SoundCfg.OFF_DB:  # [v6sound] muted in data/sound.json
 		if sound_log:
@@ -643,11 +664,23 @@ func music_sting(sting_name: String) -> void:
 			sound_log.call("dropped", "sting:" + sting_name)
 
 
+## Something a once-only sound waits on has changed (variety.once_until): it may play again.
+func reset_once(group: String) -> void:
+	for k: String in _once_said.keys():
+		if str(_once_said[k]) == group:
+			_once_said.erase(k)
+
+
 ## A reward one-shot (a fanfare, a chime) that takes its turn with the score's stingers
 ## (data/sound.json sting_turns, where its name has a rank): a milestone's fanfare or a goal's
 ## chime never lands on a stinger, nor a stinger on it.
 ## `event`: the name it takes its turn under (its rank), when that is not the sound's own name.
 func play_turn(sound: String, pitch: float = 1.0, volume_db: float = 0.0, event: String = "") -> void:
+	var ev: String = event if event != "" else sound
+	if ev == "chime" and Time.get_ticks_msec() * 0.001 - _coin_s < float(SoundCfg._d("sting_turns").get("coin_first_s", 0.0)):
+		if sound_log:
+			sound_log.call("dropped", sound)
+		return  # a coin has just played for this moment: one reward sound, not two
 	var what: Dictionary = {"sound": sound, "pitch": pitch, "db": volume_db}
 	if sound_log:
 		what["from"] = sound_log.call("_caller")  # the line that asked: it plays later, from _process
