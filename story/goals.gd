@@ -135,6 +135,8 @@ func value_of(i: int) -> float:
 ## [missions] The planet % the HUD shows (SiteManager.planet_fraction(): clean share of every hub
 ## region's land), 0..1. 0 off the globe or before the sites are up.
 static func planet_pct(w: Node) -> float:
+	if Homeward.hud_override >= 0.0:  # [merge] checks hold the HUD % (Homeward.hud_override): goals read the same
+		return Homeward.hud_override
 	if w == null:
 		return 0.0
 	var orb: Variant = w.get("orbit")

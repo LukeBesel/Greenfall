@@ -1274,19 +1274,20 @@ static func _late(so: SliceOrbit) -> void:
 	await _outpost_repair(so, site)  # not in its chain: the one more station whose outpost is repaired by E
 	await _finish_station(so, site, true)
 	_check(HubPlan.restored_main(hp.planet) == HubPlan.main_total(hp.planet), "six of six stations awake")
+	# [planets] The way off Verdance is 25% of it clean (the HUD %), not the six stations: held
+	# here as a player at this step has it (the pacing runs measure the %; tools/walk_planets.gd
+	# plays the gate itself, below and at 25%). [merge] The missions' "Clean Verdance to 17% / 21% /
+	# 25%" cards come between the sixth base and the drive: the held 26% meets them.
+	_check(not Homeward.system_open() or Homeward.leave_ready(0), "six stations alone don't open the way")
+	Homeward.hud_override = 0.26
+	await _wait(tree, 1.0)
+	_check(Homeward.system_open(), "25% of Verdance opens the way off it")
 	# The drive: from the rocket's list, Other planets, the map comes up on the planet that needs it.
 	for k: int in 40:
 		if str(ob.current().get("id", "")) == "home_drive_5":
 			break
 		await _wait(tree, 0.5)
 	_check(str(ob.current().get("id", "")) == "home_drive_5", "the card: '%s'" % ob.texts(ob.current())[0])
-	# [planets] The way off Verdance is 25% of it clean (the HUD %), not the six stations: held
-	# here as a player at this step has it (the pacing runs measure the %; tools/walk_planets.gd
-	# plays the gate itself, below and at 25%).
-	_check(not Homeward.system_open() or Homeward.leave_ready(0), "six stations alone don't open the way")
-	Homeward.hud_override = 0.26
-	await _wait(tree, 1.0)
-	_check(Homeward.system_open(), "25% of Verdance opens the way off it")
 	var dc: Dictionary = Homeward.next_drive().get("cost", {})
 	_set_money(float(dc.get("cubes", 0)) + 1000.0, float(dc.get("parts", 0)) + 10.0)
 	await _wait(tree, 1.6)
