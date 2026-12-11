@@ -345,7 +345,7 @@ job_shore() {
 	# [g9] Lumi cannot get into a lake without Hover Jets, from any point of the start town's shores
 	# at any heading, walking, on the boost or wandering along the edge, and no push on the edge is
 	# dead (tools/feel_probe.gd --feel=shore; the full sweep is the same line without step/headings).
-	run shore --fixed-fps 60 -- --fresh --orbit --no-intro --feel=shore --feel-step=6 --feel-headings=8 --feel-push-s=0.4 --feel-quit
+	run shore --fixed-fps 60 -- --fresh --orbit --no-intro --feel=shore --feel-step=6 --feel-headings=8 --feel-push-s=0.4 --feel-r=240 --feel-quit
 }
 
 job_guide() {
