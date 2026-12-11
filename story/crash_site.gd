@@ -53,15 +53,92 @@ func setup(yaw: float) -> void:
 	if scorch:
 		scorch.visible = false
 	_build_ground()
+	_build_shoots(yaw)
 	_build_damage()
 	set_stage(stage_for_upgrades())
 	PropBatch.merge(self)  # [orbE] perf: the furrow's clods and shards (static) as one mesh per material
+	_build_wreckage(yaw)
 	_build_plume()  # [v2feel] after the merge: the plume's shader works in its own frame
 	_build_tray()  # [v11film]
 	PodBatch.merge(pod)  # [orbE] perf: the pod's static shell and each repair-stage group, merged per material
 	_build_service()  # [v6yard]
 	if not EventBus.upgrade_bought.is_connected(_on_upgrade):
 		EventBus.upgrade_bought.connect(_on_upgrade)
+
+
+## Loose wreckage belongs to the damaged pod. Keep it beside the scorched banks,
+## outside the door path, and clear it when the hull is patched.
+var _wreckage: Node3D
+
+
+func _build_wreckage(yaw: float) -> void:
+	_wreckage = Node3D.new()
+	_wreckage.name = "Wreckage"
+	_wreckage.rotation.y = yaw
+	add_child(_wreckage)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 713
+	var scraps := ["paper_pile", "box_crushed", "can_crushed", "hull_panel", "ewaste_pile"]
+	for bank: Vector3 in [Vector3(-1.36, 0, -1.36), Vector3(1.56, 0, -0.78), Vector3(1.04, 0, -2.83), Vector3(-1.85, 0, 0.37)]:
+		for i: int in 7:
+			var mesh := JunkLooks.kit_item(scraps[rng.randi_range(0, scraps.size() - 1)], 0)
+			if mesh == null:
+				continue
+			var item := MeshInstance3D.new()
+			item.mesh = mesh
+			var box := mesh.get_aabb()
+			var width: float = 0.53 if i == 0 else rng.randf_range(0.12, 0.31)
+			var size: float = width / maxf(box.get_longest_axis_size(), 0.001)
+			item.rotation.y = rng.randf() * TAU
+			item.scale = Vector3.ONE * size
+			var foot := box.get_center()
+			foot.y = box.position.y
+			var angle: float = TAU * i / 6.0
+			var offset := Vector3(cos(angle), 0.0, sin(angle)) * (0.0 if i == 0 else rng.randf_range(0.29, 0.45))
+			item.position = bank + offset - item.basis * foot
+			_wreckage.add_child(item)
+	PropBatch.merge(_wreckage)
+	_wreckage.visible = stage == 0
+
+
+## Three surviving shoots at the edge of the furrow. The camera and actor share this
+## point in the pod's level frame, independent of hull tilt and the globe's latitude.
+const SHOOTS := Vector3(0.36, 0.0, -3.04)
+
+
+func _build_shoots(yaw: float) -> void:
+	var patch := Node3D.new()
+	patch.position = Basis(Vector3.UP, yaw) * SHOOTS
+	patch.rotation.y = yaw
+	add_child(patch)
+	var earth := MeshInstance3D.new()
+	earth.mesh = ProcMesh.sphere(0.26, 9, 5)
+	earth.scale = Vector3(1.05, 0.26, 0.64)
+	var soil := StandardMaterial3D.new()
+	soil.albedo_color = Color("463531")
+	soil.roughness = 0.92
+	earth.material_override = soil
+	patch.add_child(earth)
+	var green := StandardMaterial3D.new()
+	green.albedo_color = Color("8fa24e")
+	green.cull_mode = BaseMaterial3D.CULL_DISABLED
+	green.roughness = 0.68
+	var leaf := SpaceStage.seed_leaf_mesh()
+	for i: int in 3:
+		var h: float = [0.16, 0.25, 0.13][i]
+		var stem := MeshInstance3D.new()
+		stem.mesh = ProcMesh.cyl(0.004, 0.006, h, 6)
+		stem.material_override = green
+		stem.position = Vector3((i - 1) * 0.135, 0.035 + h * 0.5, 0.045 if i == 1 else -0.03)
+		patch.add_child(stem)
+		for j: int in 4:
+			var blade := MeshInstance3D.new()
+			blade.mesh = leaf
+			blade.material_override = green
+			blade.position = stem.position + Vector3.UP * h * (0.5 if j < 2 else 0.23)
+			blade.rotation = Vector3(0.0, i * 1.72 + j * PI + (1.57 if j >= 2 else 0.0), 0.47 if j < 2 else 0.18)
+			blade.scale = Vector3.ONE * (0.074 if j < 2 else 0.10)
+			patch.add_child(blade)
 
 
 ## [v11film] The tray of seedlings Lumi carried down in the opening film. It stays where it is
@@ -78,7 +155,8 @@ func _build_tray() -> void:
 	var glow := OmniLight3D.new()
 	glow.name = "TrayGlow"
 	glow.light_color = Color(0.55, 1.0, 0.6)
-	glow.light_energy = 0.5
+	glow.light_energy = 0.14
+	glow.light_specular = 0.0
 	glow.omni_range = 1.3
 	glow.position = Vector3(0, 1.1, 0.2)
 	pod.add_child(glow)
@@ -106,6 +184,8 @@ func _on_upgrade(_id: String, _lvl: int) -> void:
 
 func set_stage(s: int) -> void:
 	stage = clampi(s, 0, 3)
+	if _wreckage:
+		_wreckage.visible = stage == 0
 	_show_service()  # [v6yard]
 	_smoke.emitting = stage < 2
 	_smoke.color = Color(0.42, 0.4, 0.38, 0.45 if stage == 0 else 0.18)

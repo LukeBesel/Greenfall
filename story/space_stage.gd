@@ -740,8 +740,8 @@ static func build_tray() -> Node3D:
 	var soil := StandardMaterial3D.new()
 	soil.albedo_color = Color(0.12, 0.085, 0.06)
 	soil.roughness = 1.0
-	# Leaves: a living green that glows a little (brighter when Lumi hums to them); stems pale.
-	var leaf := Mats.lamp(Color(0.2, 0.58, 0.18), 0.75)
+	# Leaves: olive green under the grow lamps; stems pale.
+	var leaf := Mats.lamp(Color(0.2, 0.58, 0.18), 0.06)
 	leaf.albedo_color = Color(0.3, 0.45, 0.2)  # olive, lit by the lamp like everything else
 	leaf.roughness = 0.55
 	leaf.cull_mode = BaseMaterial3D.CULL_DISABLED

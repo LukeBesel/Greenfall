@@ -895,8 +895,11 @@ func _fire_cues(lt: float) -> void:
 		_snd(str(x[1]), float(x[2]) if x.size() > 2 else 1.0, float(x[3]) if x.size() > 3 else 0.0)
 
 
-func _snd(name_: String, pitch: float = 1.0, db: float = 0.0, fallback: String = "blip") -> void:
-	Audio.play(name_ if Audio.has_sound(name_) else fallback, pitch, db)
+func _snd(name_: String, pitch: float = 1.0, db: float = 0.0, fallback: String = "") -> void:
+	if Audio.has_sound(name_):
+		Audio.play(name_, pitch, db)
+	elif not fallback.is_empty():
+		Audio.play(fallback, pitch, db)
 
 
 ## True once every `every` seconds of the current shot (a steady, repeatable rhythm for puffs).
@@ -1256,28 +1259,13 @@ func _in_tend() -> void:
 	lumi.look_toward(SpaceStage.VAULT_AT + Vector3(0, 0.95, 0))
 
 
-func _run_tend(lt: float, _u: float, delta: float) -> void:
-	_hum(lt, delta)
-
-
-## Lumi sways and hums to the seedlings, and they answer: every note, the leaves glow a little
-## brighter and the whole tray shivers.
-func _hum(t: float, delta: float) -> void:
-	var st: SpaceStage = _stage
-	st.lumi.rotation.z = sin(t * 2.2) * 0.06
-	st.lumi.position.y = 0.15 + sin(t * 1.1) * 0.015
-	var since: float = float(_acc.get("since", 9.0)) + delta
-	if _tick("note", 0.8, delta):
-		since = 0.0
-		_snd("beep", 1.0 + 0.4 * (0.5 + 0.5 * sin(t * 5.3)), -15.0)  # Lumi's own voice, three notes over and over
-	_acc["since"] = since
-	var pulse: float = exp(-since * 3.2)
-	_tray_glow(0.06 + 0.22 * pulse)  # a faint answer to the humming, no more
-	var n: int = 0
-	for c: Node in st.tray.get_children():
-		if c is Node3D and c.get_child_count() > 0 and not (c is MeshInstance3D):
-			n += 1
-			(c as Node3D).scale = Vector3.ONE * (1.0 + 0.09 * pulse * (0.6 + 0.4 * sin(n * 1.7)))
+## One inspection, then stillness. Resolve from shot time so seeking works mid-lean.
+func _run_tend(lt: float, _u: float, _delta: float) -> void:
+	var lean: float = eased("smoother", (lt - 0.45) / 2.45) - eased("smoother", (lt - 5.9) / 2.1)
+	var tilt: float = eased("inout", (lt - 1.75) / 1.6) - eased("inout", (lt - 5.45) / 1.8)
+	var lumi: PatchModel = _stage.lumi
+	lumi.position = TABLE_SPOT + Vector3(0.02, -0.035, 0.09) * lean
+	lumi.rotation = Vector3(-0.13 * lean, TABLE_YAW, 0.075 * tilt)
 
 
 # --- Act 2: the storm --------------------------------------------------------------------------
@@ -1497,7 +1485,6 @@ func _cue_grab_tray() -> void:
 	_stage.lumi.holding = true
 	_hold_tray = true
 	_stage.lumi.set_happy(0.45)
-	_snd("beep", 1.5, -8.0)
 
 
 ## Lumi's way from the planter table to the drop pod: round the table, never through it.
@@ -1923,7 +1910,6 @@ func _land(with_fx: bool) -> void:
 	_impact_fx()
 	if DevHooks.has("intro"):
 		print("[intro] crash at %.2fs: pod swap and effects in %.1f ms" % [_t, (Time.get_ticks_usec() - t0) / 1000.0])
-	_tunes_land()  # [tunes]
 	_snd("impact", 1.0, -1.0, "thud")
 	_snd("crunch", 0.6, -3.0)  # [sound] with the impact, the whoosh and the last roar the bus reached full scale
 	_trauma = 1.15
@@ -1977,9 +1963,7 @@ func _cue_eyes_open() -> void:
 	var tw := create_tween()
 	for step: Array in [[false, 0.07], [true, 0.16], [false, 0.1], [true, 0.12]]:
 		tw.tween_callback(func() -> void:
-			model.sleeping = bool(step[0])
-			if not step[0]:
-				_snd("blip", 0.65 + float(step[1]), -9.0))
+			model.sleeping = bool(step[0]))
 		tw.tween_interval(float(step[1]))
 	tw.tween_callback(func() -> void:
 		model.sleeping = false
@@ -1991,7 +1975,6 @@ func _cue_eyes_open() -> void:
 func _cue_battery() -> void:
 	_flicker = 1.0
 	_battery.create_tween().tween_property(_battery, "modulate:a", 1.0, 0.5)
-	_snd("beep", 0.5, -10.0)
 
 
 func _in_look() -> void:
@@ -2002,31 +1985,25 @@ func _in_look() -> void:
 		model.set_happy(0.3)
 
 
-func _cue_look_left() -> void:
+## Eyes first, then the body. Hold the pose until the signal draws Lumi away.
+func _run_look(lt: float, _u: float, _delta: float) -> void:
+	var point: Vector3 = _pod_pt(CrashSite.SHOOTS) + Vector3.UP * 0.24
+	var gaze: float = eased("smoother", (lt - 0.25) / 1.65)
+	var lean: float = eased("smoother", (lt - 0.7) / 2.0) - eased("inout", (lt - 4.1) / 1.45)
+	var at: Vector3 = _door_spot().lerp(point, lean * 0.14)
+	at.y -= 0.058 * lean
+	_put_lumi(at, _door().lerp((point - at).slide(Vector3.UP).normalized(), lean * 0.55))
 	var model: PatchModel = _model()
 	if model:
-		model.sleeping = false
-		model.look_toward(_w(_pod_pt(Vector3(-5, 0.6, -4.3))))
-
-
-func _cue_look_right() -> void:
-	var model: PatchModel = _model()
-	if model:
-		model.look_toward(_w(_pod_pt(Vector3(5, 0.6, -4.3))))
-
-
-func _cue_look_far() -> void:
-	var model: PatchModel = _model()
-	if model:
-		model.look_toward(_w(_pod_pt(Vector3(0, 2.5, -40.0))))
-		model.set_happy(0.2)
+		model.look_toward(_w((_door_spot() + _door() + Vector3.UP * 0.8).lerp(point, gaze)))
+		model.set_happy(0.3 + lean * 0.36)
 
 
 func _in_voice() -> void:
 	_world_state(3)
 	var model: PatchModel = _model()
 	if model:
-		model.look_toward(_w(_pod_pt(Vector3(0, 2.5, -40.0))))
+		model.look_toward(_w(_pod_pt(CrashSite.SHOOTS) + Vector3.UP * 0.24))
 		model.set_happy(0.2)
 
 
@@ -2583,7 +2560,7 @@ func _tunes_start() -> void:
 	print("[intro] score: %s" % (Tunes.now_playing() if Tunes.now_playing() != "" else "synth"))
 
 
-## The pod has landed: the song fades out under the impact and the quiet wake-up.
+## Keep the score through the yard. Fade at handoff or on skip.
 func _tunes_land(fade: float = 4.0) -> void:
 	var td: Node = Tunes.director()
 	if td and Tunes.context() == "intro" and Tunes.now_playing() != "":
