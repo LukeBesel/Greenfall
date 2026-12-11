@@ -534,6 +534,14 @@ var _arm_v: float = 0.0
 var _curl: float = 0.0         # the bucket's tilt in the body's frame
 var _curl_v: float = 0.0
 var _cycle: float = 0.0
+## [quirks] A worker's rare idle quirk: the Scoopie shakes its bucket out and watches it, the Haul
+## Bug lifts its forks and taps its clamps. It plays after 10-20 s parked and awake, on a rhythm of
+## its own (seeded), and ends with a small satisfied nod. -1 = not playing.
+var _qk_u: float = -1.0
+var _qk_t: float = -1.0
+var _qk_still: float = 0.0
+var _qk_n: float = 0.0
+var _qk_nodded: bool = false
 var _was_working: bool = false
 var _head_yaw: float = 0.0
 var _head_yaw_v: float = 0.0
@@ -1077,6 +1085,8 @@ func _animate_worker(speed: float, working: bool, delta: float) -> void:
 			_load_seen = _load
 	var heavy: float = 1.0 + 0.2 * minf(float(_load), 8.0)
 	_rest = move_toward(_rest, 1.0 if mood == MOOD_REST and speed < 0.15 and not working else 0.0, delta * (0.5 if mood == MOOD_REST else 2.5))
+	_worker_quirk(speed, working, delta)
+	var qk: float = _qk_u
 	var sag: float = -0.0065 * minf(float(_load), 8.0) - 0.014 * _rest
 	# Road: small knocks through the suspension while it rolls (the worn Mk I rattles more).
 	_bump_t -= delta * minf(speed, 3.5)
@@ -1117,9 +1127,15 @@ func _animate_worker(speed: float, working: bool, delta: float) -> void:
 			var carry: float = clampf(speed * 0.6, 0.0, 1.0)
 			arm_to = lerpf(0.0, 0.16, carry) + sin(_t * 0.8 + _seed) * 0.008
 			curl_to = lerpf(0.06, 0.42, carry)
+			if qk >= 0.0:
+				# [quirks] Lift the bucket a little and shake the last grit out of it.
+				arm_to += 0.32 * _qk_env(qk, 0.0, 0.2, 0.72, 0.95)
+				curl_to += sin(qk * PI * 7.0) * 0.24 * _qk_env(qk, 0.18, 0.28, 0.58, 0.72)
 	elif _arm != null:
 		# Haul Bug: the fork rides a little up under way and works up and down when it loads.
 		arm_to = (0.045 + 0.04 * sin(_t * 3.0)) if working else (0.03 if speed > 0.3 else 0.0)
+		if qk >= 0.0:
+			arm_to += 0.11 * _qk_env(qk, 0.0, 0.22, 0.7, 0.9)  # [quirks] forks up for a look
 	_was_working = working
 	# Springs. Suspension (softer and slower under load), pitch from acceleration, roll from turns.
 	_sq_v += (-(170.0 / heavy) * (_sq - sag) - (10.0 / sqrt(heavy)) * _sq_v) * dt
@@ -1155,6 +1171,10 @@ func _animate_worker(speed: float, working: bool, delta: float) -> void:
 	if not _clamps.is_empty():
 		_clamp_kick = maxf(0.0, _clamp_kick - delta)
 		var c_to: float = CLAMP_OPEN if _load <= 0 else (CLAMP_OPEN * 0.6 if _clamp_kick > 0.2 else CLAMP_SHUT)
+		if qk >= 0.0:
+			# [quirks] Two taps of the clamps, as if testing them.
+			var tap: float = _qk_env(qk, 0.3, 0.36, 0.4, 0.46) + _qk_env(qk, 0.48, 0.54, 0.58, 0.64)
+			c_to = lerpf(c_to, CLAMP_SHUT, clampf(tap, 0.0, 1.0))
 		_clamp_v += ((c_to - _clamp) * 140.0 - _clamp_v * 11.0) * dt
 		_clamp = clampf(_clamp + _clamp_v * dt, -0.8, 0.22)
 		for c: Node3D in _clamps:
@@ -1189,6 +1209,12 @@ func _animate_worker(speed: float, working: bool, delta: float) -> void:
 			pit_to += lerpf(-0.42, 0.3, smoothstep(0.3, 1.6, _arm_a)) - 0.12 * duck
 		elif working:
 			pit_to -= 0.2
+		if qk >= 0.0:
+			# [quirks] Watches its own tool do it: down at the bucket, or down and round at the forks.
+			var look_k: float = _qk_env(qk, 0.04, 0.2, 0.78, 0.96)
+			pit_to -= (0.34 if _bucket != null else 0.3) * look_k
+			if _bucket == null:
+				yaw_to += 0.35 * _qk_env(qk, 0.1, 0.28, 0.6, 0.8) * (1.0 if fmod(_seed, 2.0) < 1.0 else -1.0)
 		_head_yaw_v += ((yaw_to - _head_yaw) * 75.0 * pace - _head_yaw_v * 10.5) * dt
 		_head_yaw = clampf(_head_yaw + _head_yaw_v * dt, -1.0, 1.0)
 		_head_pitch_v += ((pit_to - _head_pitch) * 60.0 - _head_pitch_v * 8.0) * dt
@@ -1231,6 +1257,44 @@ func _animate_worker(speed: float, working: bool, delta: float) -> void:
 		_beacon_mat.emission_energy_multiplier = 0.8 + (2.4 if fmod(_t + _seed, 1.4) < 0.15 else 0.0)
 	if _beam and _beam.visible:
 		_beam_core_mat.albedo_color.a = 0.3 + 0.1 * sin(_t * 40.0)
+
+
+## [quirks] Advances the worker's idle quirk (sets _qk_u: 0..1 while it plays, -1 otherwise).
+func _worker_quirk(speed: float, working: bool, delta: float) -> void:
+	var calm: bool = speed < 0.1 and not working and _rest < 0.5 and attend == Vector3.ZERO and _load <= 0
+	var length: float = 2.0 if _bucket != null else 1.8
+	if _qk_t >= 0.0:
+		_qk_t += delta
+		if not calm or _qk_t >= length:
+			_qk_t = -1.0
+		elif _qk_t / length > 0.84 and not _qk_nodded:
+			_qk_nodded = true
+			nod(0.35)  # done: a small satisfied nod (the eyes go happy)
+			if _clamps.size() > 0:
+				_whip_v += 2.5  # the feelers flick
+	elif calm:
+		_qk_still += delta
+		if _qk_still >= _qk_wait():
+			_qk_t = 0.0
+			_qk_still = 0.0
+			_qk_n += 1.0
+			_qk_nodded = false
+	else:
+		_qk_still = 0.0
+	_qk_u = _qk_t / length if _qk_t >= 0.0 else -1.0
+
+
+## Seconds parked before the next quirk: 10-20, a stable sequence of its own per robot.
+func _qk_wait() -> float:
+	if DevHooks.has("quirk-now"):
+		return maxf(DevHooks.get_f("quirk-now", 3.0), 0.5) if _qk_n < 1.0 else 6.0
+	var x: float = sin(_qk_n * 12.9898 + _seed * 78.233) * 43758.5453
+	return 10.0 + 10.0 * (x - floorf(x))
+
+
+## 0 -> 1 over u in [a, b], back to 0 over [c, d].
+static func _qk_env(u: float, a: float, b: float, c: float, d: float) -> float:
+	return smoothstep(a, b, u) * (1.0 - smoothstep(c, d, u))
 
 
 func _head_restored(pos: Vector3, paint: Material, trim: Material, accent: Material) -> void:
