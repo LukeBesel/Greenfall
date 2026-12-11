@@ -1592,23 +1592,23 @@ msgstr ""
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr ""
 
-#: scenes/slice_orbit.gd:444 scenes/slice_orbit.gd:441 scenes/slice_orbit.gd:446 scenes/slice_orbit.gd:440
+#: scenes/slice_orbit.gd:444 scenes/slice_orbit.gd:441 scenes/slice_orbit.gd:446 scenes/slice_orbit.gd:440 scenes/slice_orbit.gd:443
 msgid "Milestone: %d hexes clean!"
 msgstr ""
 
-#: scenes/slice_orbit.gd:522 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:569 scenes/slice_orbit.gd:519 tools/orbit_roundtrip.gd:565 scenes/slice_orbit.gd:524 scenes/slice_orbit.gd:518
+#: scenes/slice_orbit.gd:522 systems/camp/camp.gd:204 tools/orbit_roundtrip.gd:569 scenes/slice_orbit.gd:519 tools/orbit_roundtrip.gd:565 scenes/slice_orbit.gd:524 scenes/slice_orbit.gd:518 scenes/slice_orbit.gd:521
 msgid "E   Fix the workbench"
 msgstr ""
 
-#: scenes/slice_orbit.gd:522 systems/camp/camp.gd:205 scenes/slice_orbit.gd:519 scenes/slice_orbit.gd:524 scenes/slice_orbit.gd:518
+#: scenes/slice_orbit.gd:522 systems/camp/camp.gd:205 scenes/slice_orbit.gd:519 scenes/slice_orbit.gd:524 scenes/slice_orbit.gd:518 scenes/slice_orbit.gd:521
 msgid "E   Open the workbench"
 msgstr ""
 
-#: scenes/slice_orbit.gd:1090 scenes/slice_orbit.gd:1058 scenes/slice_orbit.gd:1086 scenes/slice_orbit.gd:1061 scenes/slice_orbit.gd:1057
+#: scenes/slice_orbit.gd:1090 scenes/slice_orbit.gd:1058 scenes/slice_orbit.gd:1086 scenes/slice_orbit.gd:1061 scenes/slice_orbit.gd:1057 scenes/slice_orbit.gd:1060
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr ""
 
-#: scenes/slice_orbit.gd:1190 systems/camp/camp.gd:250 scenes/slice_orbit.gd:1158 systems/camp/camp.gd:252 systems/camp/camp.gd:251 scenes/slice_orbit.gd:1186 scenes/slice_orbit.gd:1161 scenes/slice_orbit.gd:1157
+#: scenes/slice_orbit.gd:1190 systems/camp/camp.gd:250 scenes/slice_orbit.gd:1158 systems/camp/camp.gd:252 systems/camp/camp.gd:251 scenes/slice_orbit.gd:1186 scenes/slice_orbit.gd:1161 scenes/slice_orbit.gd:1157 scenes/slice_orbit.gd:1160
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr ""
 
@@ -6163,7 +6163,7 @@ msgstr ""
 msgid "No other bases found yet."
 msgstr ""
 
-#: ui/rocket_picker.gd:153 story/objectives.gd:1493 story/objectives.gd:1619
+#: ui/rocket_picker.gd:153 story/objectives.gd:1493 story/objectives.gd:1619 story/objectives.gd:1502
 msgid "%.1f km"
 msgstr ""
 
@@ -16759,7 +16759,7 @@ msgstr[1] ""
 msgid "%s %s assembled. It looks around, then gets to work."
 msgstr ""
 
-#: scenes/slice_orbit.gd:425 scenes/slice_orbit.gd:430 scenes/slice_orbit.gd:428 scenes/slice_orbit.gd:424
+#: scenes/slice_orbit.gd:425 scenes/slice_orbit.gd:430 scenes/slice_orbit.gd:428 scenes/slice_orbit.gd:424 scenes/slice_orbit.gd:427
 msgid "HEX CLEAN!  +%s"
 msgstr ""
 
@@ -16851,7 +16851,7 @@ msgstr ""
 msgid "Carry your bale on to %s. It has a scale."
 msgstr ""
 
-#: story/objectives.gd:1494 story/objectives.gd:1620
+#: story/objectives.gd:1494 story/objectives.gd:1620 story/objectives.gd:1503
 msgid "%d m"
 msgstr ""
 
@@ -19909,4 +19909,56 @@ msgstr ""
 
 #: data/events.json:trinkets[pic_longback].desc
 msgid "A photo from photo mode. Longbacks are the biggest of Verdance's own animals, and the calmest."
+msgstr ""
+
+#: data/objectives.json:objectives[hub_fly_2].lines
+msgid "The Cradle still cannot find the way down, Lumi. Our signal is too weak."
+msgstr ""
+
+#: data/objectives.json:objectives[hub_fly_2].lines
+msgid "The nearest old base is Garden Row, down on the coast."
+msgstr ""
+
+#: data/objectives.json:objectives[hub_fly_2].lines
+msgid "It is a long walk. Your robots will keep this base clean while you are gone."
+msgstr ""
+
+#: data/objectives.json:objectives[shuttle].desc
+msgid "A rocket can fly you between the old bases."
+msgstr ""
+
+#: data/objectives.json:objectives[shuttle].lines
+msgid "Garden Row still has its launch pad. Someone kept it swept."
+msgstr ""
+
+#: data/objectives.json:objectives[shuttle].lines
+msgid "From here, home is a short flight. So is everywhere else."
+msgstr ""
+
+#: data/story_reasons.json:goal_reasons
+msgid "Garden Row grew the Settlers' food. Some may still be growing."
+msgstr ""
+
+#: data/wren_lines.json:walk_half
+msgid "...halfway..."
+msgstr ""
+
+#: data/wren_lines.json:walk_half
+msgid "Halfway, Lumi. Your robots are still at work behind you."
+msgstr ""
+
+#: data/wren_lines.json:walk_half
+msgid "Halfway. Behind you, the first base is still turning green."
+msgstr ""
+
+#: data/wren_lines.json:walk_sea
+msgid "...the sea..."
+msgstr ""
+
+#: data/wren_lines.json:walk_sea
+msgid "That is the sea. Garden Row is on the shore."
+msgstr ""
+
+#: data/wren_lines.json:walk_sea
+msgid "That is the sea. Three hundred years, and it is still blue."
 msgstr ""

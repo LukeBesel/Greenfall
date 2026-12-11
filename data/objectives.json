@@ -176,9 +176,9 @@
       "walk_to": 2,
       "say_all": true,
       "lines": [
-        "Lumi, the Cradle still can't find the way down. Our signal is too weak.",
-        "Verdance has six old bases. Each one you wake makes the signal stronger.",
-        "It's a long walk. Your robots will keep this base clean while you're gone."
+        "The Cradle still cannot find the way down, Lumi. Our signal is too weak.",
+        "The nearest old base is Garden Row, down on the coast.",
+        "It is a long walk. Your robots will keep this base clean while you are gone."
       ]
     },
     {
@@ -191,7 +191,7 @@
     {
       "id": "shuttle",
       "text": "Build the rocket",
-      "desc": "On Garden Row's launch pad. Then you can fly between bases.",
+      "desc": "A rocket can fly you between the old bases.",
       "type": "build",
       "key": "shuttle",
       "target": 1,
@@ -199,8 +199,8 @@
       "far_pad": 2,
       "say_all": true,
       "lines": [
-        "Garden Row still has its launch pad. Build a rocket on it, Lumi.",
-        "With a rocket, every old base is a short flight away. Home too."
+        "Garden Row still has its launch pad. Someone kept it swept.",
+        "From here, home is a short flight. So is everywhere else."
       ]
     },
     {
