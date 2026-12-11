@@ -415,6 +415,11 @@ def cam_pose(shot, u):
         return pos, look, CAM_FOV
     if shot == "handoff0":
         return handoff_cam(0)
+    if shot == "wide":
+        # the dressed yard from high over its south-east corner (renders/v3/yard_trash_wide.jpg)
+        return P3(-8.8, 10.0, 7.4), P3(8.5, -1.2, 0.6), 54
+    if shot == "wide2":
+        return P3(-6.0, -12.0, 8.0), P3(9.0, 2.5, 0.0), 50
     raise SystemExit("no camera for " + shot)
 
 
@@ -483,6 +488,7 @@ JOBS = {
     "voice": dict(shot="voice", res=(1152, 648), over=1.2, spp=20, lumi=0, hatch=1.0),
     "bench": dict(shot="bench", res=(2200, 966), fov=66.1, over=1.0, spp=16, lumi=0, hatch=1.0),
     "alone": dict(shot="alone", res=(1152, 648), over=1.2, spp=20, lumi=1, hatch=1.0),
+    "wide": dict(shot="wide", res=(1920, 1080), over=1.0, spp=24, lumi=1, hatch=1.0),
 }
 
 
@@ -529,6 +535,10 @@ def drv_main():
     set_guide(float(DA.get("guide", 0.0)))
     if "sky" in DA.get("jobs", "").split(","):
         filler_town()
+    if DA.get("trash", "1") == "1":
+        # the polish pass: the yard and the town buried in trash (trash.py)
+        exec(compile(open(os.path.join(os.path.dirname(A.driver), "trash.py")).read(), "trash.py", "exec"), globals())
+        dress_trash(STATE, "sky" if "sky" in DA.get("jobs", "").split(",") else "yard")
     cam = CAM
     lumi_on = DA.get("lumi", "1") == "1" and STATE == "after"
     if not lumi_on:

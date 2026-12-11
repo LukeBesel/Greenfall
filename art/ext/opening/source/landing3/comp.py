@@ -344,6 +344,74 @@ def shards(buf, plate, th, n=15, seed=91):
         fx.over(buf, np.asarray(layer, np.float32) / 255.0)
 
 
+def trash_flung(buf, plate, th, n=52, seed=131):
+    """The trash the pod ploughed through, thrown up and turning: card and paper (they flutter and hang in the air),
+    bottles, cans, black bag, a monitor's grey shell. Real sizes, lit on one face by the low sun as they turn."""
+    if th <= 0:
+        return
+    from PIL import ImageDraw, ImageFilter
+    d = plate.d
+    pod, back, side = v3(d["pod"]), v3(d["back"]), v3(d["side"])
+    h_, w_ = buf.shape[:2]
+    layer = Image.new("RGBA", (w_, h_), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(layer)
+    kinds = [  # (colour lit, colour shade, size m, aspect, drag)
+        ((168, 135, 95), (96, 76, 52), 0.42, 0.75, 1.6),      # cardboard
+        ((184, 169, 140), (110, 100, 84), 0.28, 0.7, 2.6),    # paper
+        ((150, 140, 120), (84, 78, 68), 0.32, 0.55, 2.2),     # newspaper
+        ((40, 38, 38), (22, 21, 21), 0.45, 0.8, 1.2),         # black bag
+        ((150, 82, 62), (80, 44, 34), 0.14, 0.45, 0.4),       # faded red can / bottle
+        ((86, 104, 126), (46, 56, 70), 0.24, 0.4, 0.5),       # blue bottle
+        ((196, 190, 176), (120, 116, 106), 0.20, 0.5, 0.6),   # white plastic
+        ((116, 110, 102), (64, 60, 56), 0.38, 0.85, 0.3),     # grey monitor shell / pc case
+        ((108, 80, 52), (60, 44, 30), 0.5, 0.35, 0.5),        # crate slat
+    ]
+    order = []
+    for i in range(n):
+        h = [hash01(i, seed + k) for k in range(10)]
+        kind = kinds[(0, 1, 3, 3, 4, 5, 6, 7, 7, 8, 8, 0, 2)[int(h[9] * 13) % 13]]
+        u0 = 9.5 * h[0]
+        t0 = (1.0 - u0 / 9.5) * 0.30
+        a = th - t0
+        if a <= 0:
+            continue
+        drag = kind[4]
+        v = -back * (1.0 + 4.5 * h[1]) + side * ((h[2] - 0.5) * 6.0) + np.array([0, 0, 2.5 + 4.5 * h[3]])
+        # light things slow down in the air and sink slowly, swaying; heavy things fly a clean arc
+        k = 1.0 / (1.0 + drag * 0.9)
+        tt = (1.0 - math.exp(-drag * a)) / drag
+        vt = 9.8 / (drag * 2.2)
+        zfall = -4.9 * a * a if drag < 0.7 else -min(4.9 * a * a, vt * a)
+        p = pod + back * u0 + side * (h[4] - 0.5) * 1.6 + np.array([0, 0, 0.3]) + v * (tt if drag >= 0.7 else a) + np.array([0, 0, zfall])
+        p = p + np.array([math.sin(a * 3.1 + h[5] * 6.0), math.cos(a * 2.6 + h[6] * 6.0), 0]) * 0.25 * min(1.0, a) * (drag > 1.0)
+        if p[2] < 0.04:
+            continue
+        x, y, z = plate.project([p])
+        if not z[0] > 0.5:
+            continue
+        sz = min(16.0, kind[2] * (0.75 + 0.5 * h[7]) * plate.fp / z[0] * 0.5)
+        if sz < 0.8:
+            continue
+        spin = (3.0 + 7.0 * h[8]) / (1.0 + 0.4 * drag)
+        ang = h[6] * 6.3 + a * spin * (1 if h[8] > 0.5 else -1)
+        turn = math.cos(a * spin * 0.8 + h[5] * 6.3)
+        squash = 0.12 + 0.88 * abs(turn)
+        lit = turn > 0
+        col = tuple(int(c * 0.82) for c in (kind[0] if lit else kind[1]))
+        asp = kind[3]
+        pts = []
+        for cx_, cy_ in ((-1, -asp), (1, -asp * (0.8 + 0.3 * h[4])), (1, asp), (-1 + 0.3 * h[2], asp * 1.05)):
+            px_, py_ = cx_ * sz, cy_ * sz * squash
+            pts.append((x[0] + px_ * math.cos(ang) - py_ * math.sin(ang), y[0] + px_ * math.sin(ang) + py_ * math.cos(ang)))
+        fade = min(1.0, max(0.0, 1.0 - (a - 3.2) / 0.8))
+        order.append((z[0], pts, col + (int(235 * fade),)))
+    for _, pts, c in sorted(order, key=lambda o: -o[0]):
+        dr.polygon(pts, fill=c)
+    if order:
+        layer = layer.filter(ImageFilter.GaussianBlur(0.55))
+        fx.over(buf, np.asarray(layer, np.float32) / 255.0)
+
+
 def embers(buf, plate, th, n=46, seed=55):
     """Hot bits from the heat shield, for half a second."""
     if th <= 0 or th > 0.9:
@@ -409,6 +477,7 @@ def shot_impact(frames):
             if th < 0.9:
                 fireball(buf, pb, path(t), size=1.3 * math.exp(-th * 4.0) + 0.3, heat=math.exp(-th * 5.0), core=th < 0.2)
             dust_field(buf, pb, th)
+            trash_flung(buf, pb, th)
             splash(buf, pb, th)
             debris(buf, pb, th)
             shards(buf, pb, th)

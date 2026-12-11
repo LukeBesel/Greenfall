@@ -74,3 +74,50 @@ where the game starts (5.4 m short of the bench), the bench.
   clips together are 1067 frames, 44.458 s, against the table's 44.5 s (one frame short).
 - 16 was rendered by two processes that met at frame 111 (rendered twice, the same picture); 16 and 17 have not been
   checked frame by frame, only on sheets of nine.
+
+## Polish pass, 11 Dec 2026: the yard buried in trash
+
+The owner: "when he lands the ground hardly has trash on it". The yard and the town round it are now dressed after
+`art/concept/world_target.jpg` by `source/landing3/trash.py` (run by `land.py` after the crash is built; `trash=0` turns
+it off), and every shot that shows the ground was rendered and comped again (`source/landing3/render_v4.sh`, scratch
+`/tmp/gf3/landing/v4`, `GF3_LAND` points `comp.py` there): 13, 14, 15, 17, 18, 19, 20, 21. 16 (the cabin) is unchanged.
+Same lengths, cameras, Lumi, light and comp as before.
+
+- **Big heaps, each of one kind first** (bags, boxes, screens, tyres, appliances, bottles, mixed): a low core of packed
+  rubbish (dark Voronoi fragments of black bag, wet card, grey plastic, grime; the core alone would read as dirt, so the
+  props cover most of it) with real props on the slope, a second layer on top, small things spilling round the foot,
+  cables. 25 heaps by hand round the pad (outside the kerbs, spilling in) and 7 lower ones on the pad either side of her
+  path; in the streets, heaps found by rays: against walls first (long side along the wall, crest at the wall, up to
+  2.4 m), a few in the open; the middle of a street mostly clear. Drifts and single pieces across the pad and the
+  streets, more toward the edges. About 6400 instances in the yard and town (2200 in the yard); 13 dresses the far
+  town too (about 33 000 pieces in all, heaps along the walls and in the open).
+- **Pieces**: `art/models/junk/junk_kit.glb` (its baked atlas: CRT monitors, PC cases, keyboards, open and crushed boxes,
+  paper piles, tarp heaps, e-waste, PET bottles, crushed cans), Poly Haven props (trash bags, compost bags, cardboard
+  boxes, crates, TVs, microwaves, stoves, laptops, tyres, rims, barrels, jerrycans, gas bottles, a generator, bottles,
+  cans, cleaners, boots, gloves...), procedural paper and card sheets, cables, mattresses, fridges, washing machines and
+  three wrecked cars (rusted, no glass, flat tyres). Every piece rests on its lowest corner and is pushed a little into
+  the ground or the heap; tyres mostly lie flat.
+- **Clear ground**: the pod's ring and furrow, the path from the door to the bench (1.35 m each side, only flat litter at
+  its edges), the bench and the game's start spot. The lines from the 18 and 19 plate cameras to Lumi are kept low
+  (her layer is rendered alone and laid over the plate), so nothing stands in front of her.
+- **The furrow**: before the crash (14's first half) 150 pieces lie across its line; after, the same pieces are shoved to
+  its lips and into the ring, tipped over, some gone. In 14 the comp also throws trash: about 50 tumbling pieces of
+  card, paper, black bag, cans, bottles, grey shells and crate slats (`trash_flung` in `comp.py`), lit on one face as
+  they turn, the light ones hanging in the air.
+- 18 and 19 were rendered with `litter=1`: low litter (lying cans, bottles, keyboards, paper, card) between those two
+  cameras and her path, under the line to her, so their foregrounds are not bare. Those few dozen pieces are not in
+  the other shots.
+- `art/ext/start/renders/v3/yard_trash_wide.jpg` (1920x1080): the dressed yard from high over its south-east corner.
+- Times on the shared CPU (one thread): the yard builds in 100-115 s (the dressing 30-55 s; 13's far town, 33 000
+  pieces, takes 11 min to dress); plates 2-6 min (the 1920x1080 still 11.5 min); hand-off frames 95-120 s (58 frames, two processes).
+- `build_start_scene.py` is not changed (its modes work as before); the dressing lives in the driver, on by default, so
+  `render_all.sh` now also renders the dressed yard (`trash=0` in its dargs gives the old bare one).
+
+Weak points of the pass: the dressing is generated, not placed piece by piece; seen close, a heap is props on a dark
+mound, and some pale appliances and boxes stand out at dusk. The foreground of 19 (between the camera and her path)
+has only low litter, because her layer would sit in front of anything taller there. In 13 the trash in the streets
+is small and dark under the roofs (heaps along the walls, drifts in the open): the town reads as dead and littered,
+but from that height the roofs still dominate.
+`greenfall_opening_v3.mp4` and its sheet were not rebuilt in this pass: they still hold the old 13-21. Lumi's layers (18, 19) and the look
+foreground (17) are the round-3 renders laid over the new plates, so their shading does not know about the heaps.
+The flung trash in 14 is drawn 2D, like the other debris.

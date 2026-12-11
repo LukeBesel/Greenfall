@@ -120,8 +120,8 @@ def hmix(a, b, k):
 TRAY_AT = (-0.08, 0.29)
 
 
-def tray_on_table(S, yaw=0.0, at=TRAY_AT):
-    S["tray"].matrix_world = Matrix.Translation((at[0], at[1], VS.TABLE_H)) @ Matrix.Rotation(yaw, 4, 'Z')
+def tray_on_table(S, yaw=0.0, at=TRAY_AT, lift=0.0):
+    S["tray"].matrix_world = Matrix.Translation((at[0], at[1], VS.TABLE_H + lift)) @ Matrix.Rotation(yaw, 4, 'Z')
 
 
 def tray_in_hands(S, k=1.0, table=None, tilt=0.0):
@@ -584,6 +584,280 @@ def clear_bay(S):
         o.data.update()
 
 
+# ------------------------------------------------------------------------------- 04 tend (polish, 11 Dec)
+# The owner: in the old tend shot Lumi "kind of just humps the plants" (her whole body pitched at the
+# tray over and over). Now: side-on, the body still, the claws do the work and touch the plants.
+# Her arms are short for the low table (shoulders 0.84 m, soil 0.53 m: about 10 cm out of reach), so
+# here the tray stands on two empty trays, a potting stack, 12 cm up.
+TEND_LIFT = 0.12
+TEND_XY = (-0.60, 0.25)                       # at the tray's -x end, side-on to the camera
+TEND_YAW = -math.pi / 2 + 0.55                # facing +x, turned a little so the right claw is toward the tray
+TEND_PITCH = -0.10                            # one small lean, held, never pumped
+TEND_HEAD_DOWN = 0.36                         # how far her head bows (more and the visor hides her claws)
+TEND_TURN = 0.15                              # the body's one slow turn toward the glass at the end
+TEND_PLANET_LOOK = Vector((4.6, 1.9, 1.30))   # out through the glass, the planet below the ark
+TEND_CROOKED = 11                             # the seedling that leans over until she straightens it (tray corner nearest her and the camera)
+TEND_LEAF = 8                                 # the big seedling next to it, whose leaf she touches
+TEND_CROOK = (-0.30, 0.30)                    # seedling 10 leans over (tray-local X, Y radians) until she straightens it
+TEND_T = {"go": 0.0, "above": 0.8, "touch": 1.1, "straight0": 1.25, "straight1": 2.05, "off": 2.25, "lifted": 2.6,
+          "pause1": 2.6, "to_soil": 2.9, "soil_above": 3.4, "press": 3.62, "press_hold": 3.85, "soil_up": 4.1,
+          "to_leaf": 4.35, "leaf_near": 4.85, "leaf_touch": 5.05, "leaf_hold": 5.25, "leaf_off": 5.6, "look": 5.35}
+TEND_CACHE = os.path.join(SCRATCH, "tend", "ik_keys_v2.json")
+
+
+def tend_stack(S):
+    """Two empty trays under the working one, a little askew: a potting stack (static, in the plate)."""
+    body = next(o for o in S["tray"].children if o.name.startswith("TrayBody"))
+    objs = []
+    for k, (dz, dx, dy, rz) in enumerate(((0.0, 0.014, -0.008, 0.06), (0.06, -0.004, 0.005, -0.035))):
+        o = bpy.data.objects.new("TrayStack%d" % k, body.data)
+        VS.link(o)
+        o.matrix_world = Matrix.Translation((TRAY_AT[0] + dx, TRAY_AT[1] + dy, VS.TABLE_H + dz)) @ Matrix.Rotation(TABLE_YAW + rz, 4, 'Z')
+        objs.append(o)
+    S["tend_stack"] = objs
+    return objs
+
+
+def _claw_tip(S, side, tgt):
+    pts = [o.matrix_world @ Vector((0, 0.045, 0)) for o in S["lumi_objs"] if o.name.startswith("finger_tip_" + side)]
+    return min(pts, key=lambda p: (p - tgt).length)
+
+
+def reach(S, side, body, other, target, start, reg=0.002, keep_above=None):
+    """Shoulder (x, y, z) and elbow angles that put her nearest claw tip on `target` (coordinate descent).
+    keep_above = (x0, x1, y0, y1, z): the elbow and wrist stay above z over that box (the tray)."""
+    pos, yaw, pitch, head = body
+    tgt = Vector(target)
+    rig = S["rig"]
+
+    def cost(v):
+        arms = {side: ((v[0], v[1], v[2]), v[3]), ("l" if side == "r" else "r"): other}
+        lumi_set(S, pos, yaw, pitch=pitch, head=head, arms=arms)
+        d = (_claw_tip(S, side, tgt) - tgt).length
+        pen = 0.0
+        if keep_above:
+            x0, x1, y0, y1, z = keep_above
+            for j in ("elbow_", "wrist_"):
+                p = rig[j + side].matrix_world.translation
+                if x0 < p.x < x1 and y0 < p.y < y1 and p.z < z:
+                    pen += (z - p.z) * 20.0
+        return d * d * 100.0 + pen + reg * sum((v[i] - start[i]) ** 2 for i in range(4)), d
+
+    v = list(start)
+    best, dd = cost(v)
+    step = 0.2
+    while step > 0.002:
+        imp = False
+        for i in range(4):
+            for sg in (1.0, -1.0):
+                w = list(v)
+                w[i] += sg * step
+                c, d = cost(w)
+                if c < best:
+                    v, best, dd, imp = w, c, d, True
+        if not imp:
+            step *= 0.6
+    return [[v[0], v[1], v[2]], v[3]], dd
+
+
+def eye_image_gaze(gx, gz, w=1200):
+    """build_lumi.eye_image with the pupils moved: (gx, gz) in eye radii from the eye's middle,
+    +x her right, +z up (the stock eyes look a little up and to her left: (-0.20, 0.13))."""
+    BL = VS.BL
+    R, HW, HH, SP = BL.EYE_R, BL.EYE_HALF_W, BL.EYE_HALF_H, BL.EYE_SPACING
+    h = int(w * HH / HW)
+    x = (np.arange(w) + 0.5) / w * 2 * HW - HW
+    z = (np.arange(h) + 0.5) / h * 2 * HH - HH
+    X, Z = np.meshgrid(x, z)
+    px = np.zeros((h, w, 4), np.float32)
+    px[..., 3] = 1.0
+    aa = 2.0 * HW / w * 1.5
+    for cx in (-SP, SP):
+        cz = 0.02 * HH
+        Zs = cz + (Z - cz) * BL.HEAD_SQUASH
+        r = np.hypot(X - cx, Zs - cz)
+        pup_c = (cx + gx * R, cz + gz * R)
+        pup_r = 0.60 * R
+        rp = np.hypot(X - pup_c[0], Zs - pup_c[1])
+        disc = np.clip((R - r) / aa + 0.5, 0, 1)
+        hole = np.clip((pup_r - rp) / aa + 0.5, 0, 1)
+        core = disc * (1 - hole)
+        shade = np.clip(1.0 - np.abs(r - 0.80 * R) / (0.55 * R), 0, 1)
+        d_out = np.maximum(r - R, 0) / R
+        d_in = np.maximum(pup_r - rp, 0) / R
+        halo = (np.exp(-d_out ** 2 * 60) * 0.5 + np.exp(-d_out ** 2 * 6) * 0.05) * (1 - disc) + np.exp(-d_in ** 2 * 80) * 0.25 * hole
+        gl = np.hypot(X - (pup_c[0] - 0.30 * pup_r), Zs - (pup_c[1] + 0.34 * pup_r))
+        glint = np.clip((0.085 * R - gl) / aa + 0.5, 0, 1)
+        px[..., 0] = np.maximum(px[..., 0], core * (0.72 + 0.28 * shade ** 1.5))
+        px[..., 1] = np.maximum(px[..., 1], halo)
+        px[..., 2] = np.maximum(px[..., 2], glint)
+    img = bpy.data.images.new("lumi_eyes_g", w, h, alpha=False, float_buffer=False, is_data=True)
+    img.pixels.foreach_set(px.ravel())
+    img.pack()
+    return img
+
+
+def lumi_gaze(S, gx, gz):
+    """Point her pupils (a new eye image when the look changes by more than a hair)."""
+    key = (round(gx / 0.03) * 0.03, round(gz / 0.03) * 0.03)
+    if S.get("gaze_key") == key:
+        return
+    if "eye_nodes" not in S:
+        S["eye_nodes"] = [n for m in bpy.data.materials if m.use_nodes for n in m.node_tree.nodes
+                          if n.type == 'TEX_IMAGE' and n.image and n.image.name.startswith("lumi_eyes")]
+    img = eye_image_gaze(*key)
+    old = S.get("gaze_img")
+    for n in S["eye_nodes"]:
+        n.image = img
+    if old is not None:
+        bpy.data.images.remove(old)
+    S["gaze_img"], S["gaze_key"] = img, key
+
+
+TEND_GAZE_WORK = (0.26, -0.24)       # pupils down and to her right: on the claw's work
+TEND_GAZE_OUT = (0.10, 0.12)         # up and out at the end
+
+
+def tend_nudges(t):
+    """Seedling 10 crooked until she straightens it (a small settle when she lets go, a small give
+    when she firms the soil at its foot); seedling 11 gives under the touch on its leaf and swings back."""
+    T = TEND_T
+    k = smoother(seg(t, T["straight0"], T["straight1"]))
+    rel = max(t - T["off"], 0.0)
+    wob10 = 0.05 * math.exp(-rel * 4.5) * math.sin(rel * 13.0) if t > T["off"] else 0.0
+    pr = math.sin(math.pi * seg(t, T["press"] - 0.05, T["press_hold"] + 0.1)) * 0.03
+    n10 = (TEND_CROOK[0] * (1 - k) + wob10 - pr * 0.5, TEND_CROOK[1] * (1 - k) - wob10 * 0.6 + pr)
+    push = smooth(seg(t, T["leaf_near"], T["leaf_touch"])) * (1 - smoother(seg(t, T["leaf_hold"], T["leaf_hold"] + 0.12)))
+    rel9 = max(t - T["leaf_hold"], 0.0)
+    back = 0.14 * math.exp(-rel9 * 3.5) * math.cos(rel9 * 11.0) if t > T["leaf_hold"] else 0.0
+    nl = (0.05 * push, -(0.16 * push + back))
+    return {TEND_CROOKED: n10, TEND_LEAF: nl}
+
+
+def tend_solve(S):
+    """Key poses for the tend shot (cached in scratch: the solve takes ~half a minute)."""
+    import json
+    if os.path.exists(TEND_CACHE):
+        with open(TEND_CACHE) as f:
+            return json.load(f)
+    tray_on_table(S, TABLE_YAW, lift=TEND_LIFT)
+    bpy.context.view_layer.update()
+    # her height: as low as she can be without her body touching the table or the stack
+    rig = S["rig"]
+    body_o = [o for o in S["lumi_objs"] if o.name in ("body", "thruster", "hatch")]
+    pos = Vector((TEND_XY[0], TEND_XY[1], 0.40))
+    lumi_set(S, pos, TEND_YAW, pitch=TEND_PITCH, arms=LOW)
+    tx = (TRAY_AT[0] - 0.27, TRAY_AT[0] + 0.27, TRAY_AT[1] - 0.19, TRAY_AT[1] + 0.19)
+    dz = -9.0
+    for o in body_o:
+        mw = o.matrix_world
+        for v in o.data.vertices:
+            p = mw @ v.co
+            fl = VS.TABLE_H + 0.03 if math.hypot(p.x, p.y) < 0.57 else -9.0
+            if tx[0] < p.x < tx[1] and tx[2] < p.y < tx[3]:
+                fl = VS.TABLE_H + TEND_LIFT + 0.10
+            dz = max(dz, fl - p.z)
+    pos.z += dz + 0.01
+    body = (pos, TEND_YAW, TEND_PITCH, (-0.4, 0.0, 0.0))
+    top_soil = VS.TABLE_H + TEND_LIFT + 0.079
+    keep = (tx[0], tx[1], tx[2], tx[3], top_soil + 0.06)
+
+    def seed_pt(i, h, nud=None):
+        seedlings_sway(S, 0.0, nudge={i: nud} if nud else None)
+        bpy.context.view_layer.update()
+        o = S["seedlings"][i]["o"]
+        hgt = max((o.matrix_world @ Vector(c)).z for c in o.bound_box) - o.matrix_world.translation.z
+        q = o.matrix_world.to_3x3().normalized()
+        return o.matrix_world.translation + q @ Vector((0, 0, hgt * h))
+
+    tgts = {
+        "above": seed_pt(TEND_CROOKED, 0.75, TEND_CROOK) + Vector((0.0, -0.035, 0.06)),
+        "touch": seed_pt(TEND_CROOKED, 0.75, TEND_CROOK),
+        "straight": seed_pt(TEND_CROOKED, 0.75),
+        "lifted": seed_pt(TEND_CROOKED, 0.75) + Vector((-0.02, -0.03, 0.07)),
+        "soil_above": seed_pt(TEND_CROOKED, 0.0) + Vector((-0.01, -0.035, 0.055)),
+        "press": seed_pt(TEND_CROOKED, 0.0) + Vector((-0.01, -0.035, -0.004)),
+        "leaf_near": seed_pt(TEND_LEAF, 0.95) + Vector((-0.05, -0.03, 0.03)),
+        "leaf_touch": seed_pt(TEND_LEAF, 0.95) + Vector((-0.03, -0.012, 0.0)),
+        "steady_l": Vector((TRAY_AT[0] - 0.255, TRAY_AT[1] + 0.06, VS.TABLE_H + TEND_LIFT + 0.08)),
+        "rest_r": Vector((TRAY_AT[0] - 0.255, TRAY_AT[1] - 0.17, VS.TABLE_H + TEND_LIFT + 0.085)),     # her claw comes to rest on the tray's corner
+    }
+    seedlings_sway(S, 0.0)
+    starts = [[0.5, 0.0, 0.2, -0.6], [0.7, 0.4, 0.0, -0.9], [0.3, 0.6, 0.1, -1.0], [0.9, 0.2, -0.3, -0.5],
+              [0.6, -0.4, 0.3, -1.0], [0.2, 0.2, 0.5, -0.3], [1.0, 0.6, 0.3, -1.2], [0.4, 0.9, -0.2, -0.8]]
+    out = {"pos": list(pos), "miss": {}}
+    prev = None
+    for name in ("above", "touch", "straight", "lifted", "soil_above", "press", "leaf_near", "leaf_touch"):
+        best = None
+        cands = ([prev[0] + [prev[1]]] if prev else []) + starts
+        for st in cands:
+            side = "r"
+            pz, d = reach(S, side, body, LOW["l"], tgts[name], st, reg=0.004, keep_above=keep if name != "lifted" else None)
+            # prefer the pose next to the last one: no flips between keys
+            sc = d + (0.02 * sum((pz[0][i] - prev[0][i]) ** 2 for i in range(3)) + 0.02 * (pz[1] - prev[1]) ** 2 if prev else 0.0)
+            if best is None or sc < best[2]:
+                best = (pz, d, sc)
+        out[name] = best[0]
+        out["miss"][name] = best[1]
+        prev = best[0]
+    best = None
+    for st in ([0.5, 0.0, -0.2, -0.6], [0.7, -0.4, 0.0, -0.9], [0.3, -0.6, -0.1, -1.0], [0.9, -0.2, 0.3, -0.5]):
+        pz, d = reach(S, "l", body, LOW["r"], tgts["steady_l"], st, reg=0.004)
+        if best is None or d < best[1]:
+            best = (pz, d)
+    out["steady_l"] = best[0]
+    out["miss"]["steady_l"] = best[1]
+    out["ready"] = [[0.30, 0.25, -0.05], -0.75]
+    best = None
+    for st in ([out["leaf_near"][0] + [out["leaf_near"][1]]] + starts):
+        pz, d = reach(S, "r", body, LOW["l"], tgts["rest_r"], st, reg=0.004)
+        if best is None or d < best[1]:
+            best = (pz, d)
+    out["soft_r"] = best[0]
+    out["miss"]["rest_r"] = best[1]
+    out["soft_l"] = [[0.0, 0.0, -0.34], -0.55]
+    out["tgts"] = {k: list(v) for k, v in tgts.items()}
+    os.makedirs(os.path.dirname(TEND_CACHE), exist_ok=True)
+    import json
+    with open(TEND_CACHE, "w") as f:
+        json.dump(out, f, indent=1)
+    print("[vault] tend keys", {k: round(v, 3) for k, v in out["miss"].items()}, "pos", [round(x, 3) for x in pos], flush=True)
+    return out
+
+
+def _pz(p):
+    return {"r": ((p[0][0], p[0][1], p[0][2]), p[1]), "l": LOW["l"]}
+
+
+def tend_track(K, t):
+    """The right claw through its keys, each move eased in and out; holds between."""
+    T = TEND_T
+    seq = [(T["go"], "ready"), (T["above"], "above"), (T["touch"], "touch"), (T["straight0"], "touch"),
+           (T["straight1"], "straight"), (T["off"], "straight"), (T["lifted"], "lifted"), (T["to_soil"], "lifted"),
+           (T["soil_above"], "soil_above"), (T["press"], "press"), (T["press_hold"], "press"), (T["soil_up"], "soil_above"),
+           (T["to_leaf"], "soil_above"), (T["leaf_near"], "leaf_near"), (T["leaf_touch"], "leaf_touch"),
+           (T["leaf_hold"], "leaf_touch"), (T["leaf_off"], "leaf_near"), (99.0, "leaf_near")]
+    # the first move starts already under way (the shot opens mid-reach)
+    t = max(t, 0.0) + 0.25
+    for (ta, a), (tb, b) in zip(seq, seq[1:]):
+        if t <= tb:
+            k = smoother(seg(t, ta, tb)) if a != b else 0.0
+            return pose_mix(_pz(K[a]), _pz(K[b]), k)["r"]
+    return _pz(K["leaf_near"])["r"]
+
+
+def tend_focus(K, t):
+    """Where her eyes are: a little ahead of the claw, on the plant it is going to."""
+    T = TEND_T
+    g = K["tgts"]
+    pts = [(0.0, g["touch"]), (T["off"] + 0.2, g["straight"]), (T["to_soil"] - 0.15, g["straight"]), (T["soil_above"] - 0.1, g["press"]),
+           (T["soil_up"] + 0.1, g["press"]), (T["leaf_near"] - 0.2, g["leaf_touch"]), (99.0, g["leaf_touch"])]
+    for (ta, a), (tb, b) in zip(pts, pts[1:]):
+        if t <= tb:
+            return vlerp(a, b, smoother(seg(t, ta, tb)))
+    return Vector(g["leaf_touch"])
+
+
 class Shot:
     def __init__(self, S, name):
         self.S = S
@@ -595,6 +869,17 @@ class Shot:
         self.tray_tab = None
         if name == "seal":
             clear_bay(S)
+            self.gust = Gust(S)
+            # a red alarm beacon in the bay's mouth (per-frame pass only: it lights the bay, pod and shaft)
+            d = bpy.data.lights.new("BayAlarm", 'POINT')
+            d.color = (1.0, 0.10, 0.06)
+            d.energy = 0.0
+            d.shadow_soft_size = 0.15
+            lo = VS.link(bpy.data.objects.new("BayAlarm", d))
+            lo.location = (VS.POD_AT.x - 1.2, S["bay_front"] - 0.25, 2.45)
+            self.bay_alarm = lo
+        if name == "tend":
+            tend_stack(S)
 
     def apply(self, f):
         t = f / FPS
@@ -642,44 +927,49 @@ class Shot:
 
     # 04 --------------------------------------------------------------------------------------
     def s_tend(self, t):
+        """Careful work, seen from the side: the body hardly moves (a slow hover drift, one lean held);
+        the right claw does three things once each, with a pause between: it straightens a crooked
+        seedling, presses the soil beside it, touches a leaf. The left claw steadies the tray's rim.
+        Then she straightens and looks out through the glass at the planet (over WREN's
+        "And you have kept the last plants alive", from 4.15 s)."""
         S = self.S
+        K = self.tend_keys()
         room_power(S, 1.0)
         alarm(S, 0.0)
         plants_wind(S, t, 0.0)
-        tray_on_table(S, TABLE_YAW)
-        dur = 8.2
-        pos = TABLE_SPOT + Vector((0, 0, 0.012 * math.sin(t * 1.1)))
-        tray_c = Vector((TRAY_AT[0], TRAY_AT[1], VS.TABLE_H + 0.12))
-        hd0 = head_to(S, pos, TABLE_YAW, tray_c, lim=(0.30, 1.0))
-        # the careful hands: the left out to one seedling, two small touches, back; then the right;
-        # then both held over the tray, the head lifting a little: content
-        RL, TL = ((0.30, -0.20, -0.22), -0.62), ((0.60, 0.0, 0.10), -0.9)
-        RR, TR = ((0.30, 0.20, 0.22), -0.62), ((0.60, 0.0, -0.10), -0.9)
-        a1 = back_out(seg(t, 0.5, 1.6), 0.9)
-        tap = math.sin(math.pi * seg(t, 1.9, 2.5)) ** 2 + math.sin(math.pi * seg(t, 2.8, 3.5)) ** 2
-        back1 = smoother(seg(t, 3.8, 4.8))
-        a2 = back_out(seg(t, 4.3, 5.4), 0.9)
-        tap2 = math.sin(math.pi * seg(t, 5.6, 6.3)) ** 2
-        fin = smoother(seg(t, 6.7, 7.9))
-        kl = a1 * (1 - back1)
-        la = pose_mix({"l": LOW["l"], "r": LOW["r"]}, {"l": RL, "r": LOW["r"]}, kl)
-        la = pose_mix(la, {"l": TL, "r": LOW["r"]}, tap * (1 - back1))
-        ra = pose_mix({"l": LOW["l"], "r": LOW["r"]}, {"l": LOW["l"], "r": RR}, a2)
-        ra = pose_mix(ra, {"l": LOW["l"], "r": TR}, tap2)
-        arms = {"l": la["l"], "r": ra["r"]}
-        soft = {"l": ((0.22, -0.16, -0.26), -0.6), "r": ((0.26, 0.18, 0.24), -0.62)}
-        arms = pose_mix(arms, soft, fin)
-        head = (hd0[0] - 0.04 * tap + 0.02 * kl, hd0[1] - 0.20 * kl + 0.20 * a2 * (1 - fin), -0.08 * kl + 0.08 * a2 * (1 - fin))
-        head = hmix(head, (hd0[0] + 0.12, hd0[1], 0.0), fin)
-        lean = 0.05 * kl + 0.04 * tap * (1 - back1) + 0.05 * a2 * (1 - fin) + 0.04 * tap2
-        fw = Matrix.Rotation(TABLE_YAW, 3, 'Z') @ Vector((0, 1, 0))
-        lumi_set(S, pos + fw * (0.5 * lean) + Vector((0, 0, -0.25 * lean)), TABLE_YAW + 0.03 * math.sin(t * 0.7) + 0.05 * kl - 0.05 * a2 * (1 - fin),
-                 pitch=-lean, roll=0.02 * math.sin(t * 2.2) * fin, head=head, arms=arms)
-        nd = {0: (0.16 * tap, 0.08 * tap), 3: (0.05 * tap, -0.04 * tap), 9: (-0.14 * tap2, 0.10 * tap2)}
-        seedlings_sway(S, t, nudge=nd)
-        u = smoother(t / dur)
-        hx, hy, hr = hand2(t, 0.1)
-        return {"move": (lerp(1.03, 1.10, u), lerp(7, -4, u) + hx, lerp(-6, 4, u) + hy, hr), "w": {"all": 1.0}, "feather": (pos.x, pos.y, 0.3)}
+        tray_on_table(S, TABLE_YAW, lift=TEND_LIFT)
+        T = TEND_T
+        # the body: one held lean, a hover drift too slow and small to read as a rhythm
+        up = smoother(seg(t, T["look"], T["look"] + 1.6))
+        drift = Vector((0.004 * math.sin(t * 0.55 + 0.4), 0.003 * math.sin(t * 0.42 + 1.1), 0.005 * math.sin(t * 0.7)))
+        pos = Vector(K["pos"]) + drift + Vector((-0.02, 0.0, 0.015)) * up
+        yaw = TEND_YAW + 0.006 * math.sin(t * 0.37) + TEND_TURN * up
+        pitch = TEND_PITCH * (1.0 - up) + 0.03 * up
+        # the right claw: key poses, eased one to the next
+        right = tend_track(K, t)
+        right = pose_mix({"r": right, "l": LOW["l"]}, {"r": tuple(K["soft_r"]), "l": LOW["l"]}, smoother(seg(t, T["look"] + 0.1, T["look"] + 1.3)))["r"]
+        left = pose_mix({"l": tuple(K["steady_l"]), "r": LOW["r"]}, {"l": tuple(K["soft_l"]), "r": LOW["r"]}, smoother(seg(t, T["look"] + 0.35, T["look"] + 1.5)))["l"]
+        # the head: on the claw's work, then up and round to the glass
+        foc = tend_focus(K, t)
+        hd = head_to(S, pos, yaw, foc, lim=(TEND_HEAD_DOWN, 1.1))
+        hd = (hd[0], hd[1], 0.0)
+        insp = math.sin(math.pi * seg(t, T["pause1"], T["pause1"] + 0.55))
+        hd = (hd[0], hd[1], 0.07 * insp)                 # a small tilt of the head: is it straight now?
+        out = head_to(S, pos, yaw, TEND_PLANET_LOOK, lim=(0.5, 1.1))
+        hk = smoother(seg(t, T["look"] - 0.1, T["look"] + 1.25))
+        head = hmix(hd, out, hk)
+        lumi_set(S, pos, yaw, pitch=pitch, head=head, arms={"r": right, "l": left})
+        ge = smoother(seg(t, T["look"] - 0.2, T["look"] + 0.05))      # the eyes go up first, the head follows
+        lumi_gaze(S, lerp(TEND_GAZE_WORK[0], TEND_GAZE_OUT[0], ge), lerp(TEND_GAZE_WORK[1], TEND_GAZE_OUT[1], ge))
+        seedlings_sway(S, t, nudge=tend_nudges(t))
+        u = smoother(t / 8.2)
+        hx, hy, hr = hand2(t, 0.08)
+        return {"move": (lerp(1.03, 1.085, u), lerp(-6, 4, u) + hx, lerp(4, -3, u) + hy, hr), "w": {"all": 1.0}, "feather": (pos.x, pos.y, 0.3)}
+
+    def tend_keys(self):
+        if getattr(self, "_tk", None) is None:
+            self._tk = tend_solve(self.S)
+        return self._tk
 
     # 05 --------------------------------------------------------------------------------------
     def s_omen(self, t):
@@ -806,54 +1096,134 @@ class Shot:
                 "w": {"const": 1.0, "warm": brownout(t), "red": alarm_pulse(t + 0.5)}, "feather": (pos.x, pos.y, 0.02)}
 
     # 09 --------------------------------------------------------------------------------------
+    # Polish (11 Dec): the owner saw "a weird pause" here: the hatch shut at ~2.5 s and the closed pod
+    # then stood still until ~3.8 s. Now she is in fast (she is fleeing), the hatch bangs shut at
+    # ~2.05 s and the lift lets go with it (a clunk, then it sinks at once and faster and faster);
+    # the pod is down the shaft by ~4.5 s. The alarm's
+    # red is stronger in this view, the bay's amber strips blink as the lift runs, and a gust of
+    # leaves crosses the bay's mouth toward the hole, so the empty well at the end is not calm.
+    SEAL_T = {"in": 0.80, "turn0": 0.30, "turn1": 1.05, "seal": 1.40, "seal_dur": 0.75, "drop": 2.08, "drop_dur": 3.0}
+
     def warm_seal(self, t):
-        return brownout(5.6 + t) * (1 - 0.35 * smooth(seg(t, 2.0, 5.0)))
+        return brownout(5.6 + t) * (1 - 0.35 * smooth(seg(t, 1.6, 5.0)))
 
     def s_seal(self, t):
         S = self.S
         br = self.breach
         T0 = 5.6
         tb = T0 + t
-        air = 1.0 - 0.45 * smooth(seg(t, 0.5, 5.5))        # the room is emptying
+        Q = self.SEAL_T
+        air = 1.0 - 0.35 * smooth(seg(t, 0.5, 5.5))        # the room is emptying
         br.apply(tb, wind_scale=air)
+        self.gust_apply(t)
         room_power(S, self.warm_seal(t), bay=0.9)
         alarm(S, alarm_pulse(tb + 0.5))
+        self.bay_alarm.data.energy = SEAL_BAY_RED * alarm_pulse(tb + 0.5)
         plants_wind(S, tb, air, calm=0.0)
         H = VS.hole_point()
         pull = Vector((H.x, H.y, 0)).normalized()
-        seal_at, drop_at = 1.7, 3.3
-        # the pod: the hatch comes up (0.8 s, a clunk), then the lift lets go
-        hk = seg(t, seal_at, seal_at + 0.8)
-        shut = smooth(hk) ** 1.3
-        bounce = 0.012 * math.exp(-max(t - seal_at - 0.8, 0) * 9.0) * math.cos(max(t - seal_at - 0.8, 0) * 30.0) if t > seal_at + 0.8 else 0.0
-        VS.POD.set_hatch(S["pod"], clamp(1.0 - shut + bounce))
-        dk = seg(t, drop_at, drop_at + 2.15)
-        drop = 3.5 * (0.7 * dk ** 2.4 + 0.3 * smooth(dk)) if dk > 0 else 0.0
-        jolt = 0.012 * math.exp(-max(t - drop_at, 0) * 7.0) * math.sin(max(t - drop_at, 0) * 26.0) if t > drop_at else 0.0
+        seal_at, drop_at = Q["seal"], Q["drop"]
+        shut_t = seal_at + Q["seal_dur"]
+        # the pod: the hatch swings up fast and bangs shut (a small bounce), the lift lets go at once
+        hk = seg(t, seal_at, shut_t)
+        shut = smooth(hk) ** 1.5
+        bounce = 0.02 * math.exp(-max(t - shut_t, 0) * 10.0) * math.sin(max(t - shut_t, 0) * 34.0) if t > shut_t else 0.0
+        VS.POD.set_hatch(S["pod"], clamp(1.0 - shut + abs(bounce)))
+        dk = seg(t, drop_at, drop_at + Q["drop_dur"])
+        # a clunk as the clamps let go (4 cm at once), then it goes down faster and faster
+        clunk = 0.04 * ease_out(seg(t, drop_at, drop_at + 0.12))
+        drop = clunk + 3.5 * (0.35 * dk + 0.65 * dk ** 2) if dk > 0 else clunk       # moving at once, then faster
+        jolt = 0.012 * math.exp(-max(t - drop_at - 0.12, 0) * 8.0) * math.sin(max(t - drop_at - 0.12, 0) * 30.0) if t > drop_at + 0.12 else 0.0
         S["lift"].location = VS.POD_AT + Vector((0, 0, -drop + jolt))
-        VS.set_emit(S["M"]["amber2"], lerp(1.5, 7.0, smooth(seg(dk, 0.1, 0.8))))     # the shaft's strips come up as it goes down
+        run = seg(t, drop_at - 0.05, drop_at + 0.1)
+        blink = 0.5 + 0.5 * math.cos(math.tau * 2.2 * max(t - drop_at, 0.0))
+        VS.set_emit(S["M"]["amber2"], lerp(1.5, 8.0, smooth(seg(dk, 0.05, 0.6))) * (1.0 - 0.45 * run * (1 - blink)))     # the shaft's strips come up as it goes down
+        VS.set_emit(S["M"]["amber"], 3.0 * (1.0 + run * (1.1 * blink - 0.25)))                                   # the posts' strips blink while the lift runs
         bpy.context.view_layer.update()
-        # Lumi: up the ramp and in, round to face the room she is leaving
+        # Lumi: up the ramp and in, fast, round to face the room she is leaving
         a = self.path(1.0)
         seat = Vector((0.0, -3.80, 0.46))
-        k2 = ease_out(seg(t, 0.0, 1.15))
+        k2 = ease_out(seg(t, 0.0, Q["in"]))
         pos = a.lerp(seat, k2)
-        pos.z = lerp(a.z, seat.z, smooth(seg(t, 0.0, 0.7))) + 0.012 * math.sin(tb * 9.0) * (1 - k2)
+        pos.z = lerp(a.z, seat.z, smooth(seg(t, 0.0, 0.5))) + 0.012 * math.sin(tb * 9.0) * (1 - k2)
         yaw0 = yaw_to(a, seat)
-        ky = smoother(seg(t, 0.55, 1.45))
-        yaw = ang_lerp(yaw0, 0.0, ky)
+        ky = smoother(seg(t, Q["turn0"], Q["turn1"]))
+        yaw = ang_lerp(yaw0, 0.0, ky + 0.06 * math.sin(math.pi * ky) * (1 - ky))
         pos = pos + Vector((0, 0, -drop + jolt))
         look_room = Vector((0.0, 0.2, 0.9))
-        head = hmix((0.06, 0.0, 0.0), head_to(S, pos, yaw, look_room), smooth(seg(t, 1.2, 1.7)))
+        head = hmix((0.06, 0.0, 0.0), head_to(S, pos, yaw, look_room), smooth(seg(t, Q["turn1"] - 0.3, Q["turn1"] + 0.2)))
         head = (head[0], head[1] + 0.35 * math.sin(ky * math.pi), 0.0)
-        lumi_set(S, pos, yaw, pitch=-0.08 * (1 - k2), roll=0.02 * math.sin(tb * 9.0) * (1 - k2), head=head, arms=HOLD)
+        lumi_set(S, pos, yaw, pitch=-0.12 * (1 - k2), roll=0.02 * math.sin(tb * 9.0) * (1 - k2), head=head, arms=HOLD)
         tray_in_hands(S, 1.0)
         seedlings_sway(S, tb, wind=0.4 * air * (1 - smooth(seg(t, 0.3, 1.0))), pull=pull)
-        tr = 0.10 + 0.35 * math.exp(-((t - seal_at - 0.8) / 0.12) ** 2) + 0.3 * math.exp(-max(t - drop_at, 0) * 3.0) * (1 if t > drop_at else 0)
+        tr = 0.12 + 0.45 * math.exp(-((t - shut_t) / 0.10) ** 2) + 0.4 * math.exp(-max(t - drop_at, 0) * 3.0) * (1 if t > drop_at else 0)
         u = smoother(t / 5.5)
-        follow = smoother(seg(t, drop_at + 0.3, 5.5))          # it follows the pod down a little, late
+        follow = smoother(seg(t, drop_at + 0.2, drop_at + 2.6))          # it follows the pod down a little, late
+        red = alarm_pulse(tb + 0.5) * SEAL_RED
         return {"move": (lerp(1.04, 1.12, u), lerp(10, -8, u) + 9.0 * tr * wob(tb, 1.0, 9.0), lerp(-12, -4, u) + 26 * follow + 9.0 * tr * wob(tb, 2.0, 8.0), 0.006 * tr * wob(tb, 3.0, 7.0)),
-                "w": {"const": 1.0, "warm": self.warm_seal(t), "red": alarm_pulse(tb + 0.5)}, "feather": (0.0, -3.6, 7.0)}
+                "w": {"const": 1.0, "warm": self.warm_seal(t), "red": red}, "feather": (0.0, -3.6, 7.0)}
+
+    def gust_apply(self, t):
+        self.gust.apply(t)
+
+
+SEAL_BAY_RED = 90.0     # W, the bay's own red beacon at the top of its mouth
+SEAL_RED = 2.2          # the alarm's red plate, stronger in the seal shot (it hardly showed toward the bay)
+
+
+class Gust:
+    """A few leaves torn off the beds, blown across the bay's mouth toward the hole (seal shot): each
+    on its own curving path, tumbling, there for about a second. Analytic, so any frame stands alone."""
+
+    def __init__(self, S, n=22, seed=31):
+        self.S = S
+        rng = np.random.default_rng(seed)
+        self.n = n
+        me = bpy.data.meshes.new("Gust")
+        me.from_pydata([(0, 0, 0)] * (n * 4), [], [(4 * k, 4 * k + 1, 4 * k + 2, 4 * k + 3) for k in range(n)])
+        cols = ("#3d5a2a", "#4d6a30", "#5c7a3a", "#6a6238", "#7a6a3a")
+        for k, c in enumerate(cols):
+            me.materials.append(VS.m_plain("v_gust%d" % k, VS.srgb(c), 0.5))
+        for pl in me.polygons:
+            pl.material_index = int(rng.integers(0, len(cols)))
+        o = VS.link(bpy.data.objects.new("Gust", me))
+        o.visible_shadow = False
+        self.o = o
+        H = VS.hole_point()
+        self.H = np.array(tuple(H), np.float32)
+        # starts: low over the beds left of the bay and in the bay's mouth
+        self.p0 = np.stack([rng.uniform(-2.4, 0.4, n), rng.uniform(-2.7, -1.3, n), rng.uniform(0.15, 1.3, n)], 1).astype(np.float32)
+        self.t0 = (np.sort(rng.uniform(-0.6, 5.2, n)) + rng.uniform(-0.1, 0.1, n)).astype(np.float32)
+        self.speed = rng.uniform(2.2, 3.6, n).astype(np.float32)
+        self.seed = rng.uniform(0, 6.28, (n, 3)).astype(np.float32)
+        self.size = (np.array((0.05, 0.022), np.float32) * rng.uniform(0.8, 1.5, (n, 1))).astype(np.float32)
+        self.spin = rng.uniform(5, 14, n).astype(np.float32)
+
+    def apply(self, t):
+        n = self.n
+        age = (t - self.t0).astype(np.float32)
+        live = (age > 0) & (age < 1.6)
+        d = self.H[None, :] - self.p0
+        d /= np.linalg.norm(d, axis=1)[:, None]
+        # picks up speed, lifts, wavers
+        s = self.speed * (age * 0.6 + 0.4 * age * age)
+        p = self.p0 + d * s[:, None]
+        p[:, 2] += 0.25 * age * age
+        sw = np.stack([np.sin(age * 5.0 + self.seed[:, 0]), np.sin(age * 4.3 + self.seed[:, 1]), np.sin(age * 6.1 + self.seed[:, 2])], 1)
+        p += sw * 0.12 * np.minimum(age, 1.0)[:, None]
+        v = d * (self.speed * (0.6 + 0.8 * age))[:, None]
+        a1 = self.spin * age + self.seed[:, 0]
+        a2 = self.spin * 0.6 * age + self.seed[:, 1]
+        e1 = np.stack([np.cos(a1) * np.cos(a2), np.sin(a1) * np.cos(a2), np.sin(a2)], 1)
+        up = np.stack([-np.sin(a1), np.cos(a1), np.zeros(n)], 1)
+        e2 = np.cross(e1, up)
+        fade = (np.clip(age / 0.15, 0, 1) * np.clip((1.6 - age) / 0.2, 0, 1) * live).astype(np.float32)
+        A = e1 * (self.size[:, 0:1] * fade[:, None]) + v * (0.5 / FPS) * (fade[:, None] > 0)
+        B = e2 * (self.size[:, 1:2] * fade[:, None])
+        p = np.where(live[:, None], p, np.array((0.0, 0.0, -50.0), np.float32))
+        q = np.stack([p - A, p - B, p + A, p + B], 1).reshape(-1, 3)
+        self.o.data.vertices.foreach_set("co", q.astype(np.float32).ravel())
+        self.o.data.update()
 
 
 # ------------------------------------------------------------------------------- layers
@@ -863,7 +1233,7 @@ class Shot:
 # The camera's move is done in 2D on the layers (the room pushes in more than the planet does).
 SPEC = {
     "window": {"ov": 1.10, "cam": (G(1.13, 1.43, -0.95), G(-0.16, 0.98, -5.0), 45.0), "dof": None, "plates": ("all",), "pose_f": 0},
-    "tend": {"ov": 1.10, "cam": (Vector((1.05, -1.12, 1.06)), Vector((-0.12, 0.42, 0.78)), 37.0), "dof": 5.0, "out_blur": 1.5, "plates": ("all",), "pose_f": 0},
+    "tend": {"ov": 1.10, "cam": (Vector((0.95, -1.10, 0.88)), Vector((-0.38, 0.22, 0.90)), 32.0), "dof": 6.0, "focus": (-0.26, 0.18, 0.78), "out_blur": 1.5, "plates": ("all",), "pose_f": 0, "lift": 0.0045},
     "omen": {"ov": 1.10, "cam": (G(-1.5, 0.64, 1.68), G(0.62, 1.85, -3.0), 52.0), "dof": None, "plates": ("all", "streak_a", "streak_b"), "pose_f": 0},
     "breach": {"ov": 1.15, "cam": (Vector((-1.15, -2.55, 1.40)), Vector((0.67, 1.0, 1.15)), 50.0), "dof": None, "plates": ("const", "warm", "red"), "pose_f": 0, "plate_wind": 0.6, "lift": 0.005, "fg_spp": 8},
     "seal": {"ov": 1.15, "cam": (Vector((1.5, 0.3, 1.45)), Vector((0.0, -3.6, 1.0)), 40.0), "dof": None, "plates": ("const", "warm", "red"), "pose_f": 0, "plate_wind": 0.8, "lift": 0.005, "fg_spp": 8},
@@ -877,7 +1247,7 @@ def live_objs(S, shot):
     if name in ("breach", "seal"):
         live += S["tray_objs"]
     if name == "tend":
-        live += [S["seedlings"][k]["o"] for k in (0, 3, 9)]
+        live += [S["seedlings"][k]["o"] for k in (TEND_CROOKED, TEND_LEAF)]
     if name == "breach":
         live.append(S["table"])
     if name == "omen":
@@ -887,7 +1257,7 @@ def live_objs(S, shot):
         live += [b.shards, b.cracks, b.leaves["o"], b.dust["o"]] + S["pendant_objs"]
         live += shot.hero_plants()
     if name == "seal":
-        live += S["pod_objs"] + [S["hood"], S["shaft"], S["shaft_strips"], S["bay_strips"]]
+        live += S["pod_objs"] + [S["hood"], S["shaft"], S["shaft_strips"], S["bay_strips"], shot.gust.o]
     return live
 
 
@@ -1154,7 +1524,7 @@ def encode(name):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "24", "-i", os.path.join(d, "f_%04d.png"), "-frames:v", str(n),
                     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-preset", "slow", "-movflags", "+faststart", "-threads", "1", out], check=True)
     from PIL import Image
-    poster = {"window": 70, "tend": 60, "omen": 40, "breach": 40, "seal": 36}[name]
+    poster = {"window": 70, "tend": 120, "omen": 40, "breach": 40, "seal": 30}[name]
     Image.open(os.path.join(d, "f_%04d.png" % poster)).convert("RGB").save(os.path.join(FILM, "%02d_%s.jpg" % (num, name)), quality=92)
     print("[vault] wrote", out)
     return True
@@ -1204,7 +1574,7 @@ def main():
         sc.render.resolution_percentage = scale
         shot = Shot(S, name)
         cp, look, fov = spec["cam"]
-        cam_set(S, cp, look, fov, dof=((Vector((-0.1, 0.5, 0.8)) - Vector(cp)).length, spec["dof"]) if spec["dof"] else None)
+        cam_set(S, cp, look, fov, dof=((Vector(spec.get("focus", (-0.1, 0.5, 0.8))) - Vector(cp)).length, spec["dof"]) if spec["dof"] else None)
         if "--no-plates" in args and need_plates:
             print("[vault] plates missing:", need_plates)
             return

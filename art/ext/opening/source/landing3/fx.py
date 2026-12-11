@@ -14,7 +14,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 W, H, FPS = 960, 540, 24
-ROOT = "/tmp/gf3/landing"
+ROOT = os.environ.get("GF3_LAND", "/tmp/gf3/landing")   # the polish pass renders to /tmp/gf3/landing/v4
 
 
 def srgb(h):
