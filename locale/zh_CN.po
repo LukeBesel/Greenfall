@@ -636,7 +636,7 @@ msgstr "一起绽放"
 msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  生命"
 
-#: planet/orbit_layers.gd:185 planet/sites/orbit_sites.gd:288 robots/sphere/command_overlay.gd:195 story/treasures.gd:216 planet/orbit_layers.gd:182 planet/sites/orbit_sites.gd:268 planet/sites/orbit_sites.gd:282 planet/sites/orbit_sites.gd:274
+#: planet/orbit_layers.gd:185 planet/sites/orbit_sites.gd:288 robots/sphere/command_overlay.gd:195 story/treasures.gd:216 planet/orbit_layers.gd:182 planet/sites/orbit_sites.gd:268 planet/sites/orbit_sites.gd:282 planet/sites/orbit_sites.gd:274 planet/sites/orbit_sites.gd:266
 msgid "Base %d"
 msgstr "基地 %d"
 
@@ -829,7 +829,7 @@ msgstr "%d 个基地都立起来了。到火箭那里造推进器吧。"
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
-#: planet/sites/orbit_sites.gd:164 planet/sites/orbit_sites.gd:144 planet/sites/orbit_sites.gd:158 planet/sites/orbit_sites.gd:150
+#: planet/sites/orbit_sites.gd:164 planet/sites/orbit_sites.gd:144 planet/sites/orbit_sites.gd:158 planet/sites/orbit_sites.gd:150 planet/sites/orbit_sites.gd:142
 msgid "The rocket is in flight."
 msgstr "火箭正在飞行。"
 
@@ -841,19 +841,19 @@ msgstr "已醒来的基地：%d / %d"
 msgid "E   Rocket: choose where to fly"
 msgstr "E   火箭：选择飞往哪里"
 
-#: planet/sites/orbit_sites.gd:267 planet/sites/orbit_sites.gd:247 planet/sites/orbit_sites.gd:261 planet/sites/orbit_sites.gd:253
+#: planet/sites/orbit_sites.gd:267 planet/sites/orbit_sites.gd:247 planet/sites/orbit_sites.gd:261 planet/sites/orbit_sites.gd:253 planet/sites/orbit_sites.gd:245
 msgid "HOME"
 msgstr "家"
 
-#: planet/sites/orbit_sites.gd:267 planet/sites/orbit_sites.gd:247 planet/sites/orbit_sites.gd:261 planet/sites/orbit_sites.gd:253
+#: planet/sites/orbit_sites.gd:267 planet/sites/orbit_sites.gd:247 planet/sites/orbit_sites.gd:261 planet/sites/orbit_sites.gd:253 planet/sites/orbit_sites.gd:245
 msgid "NEXT STOP"
 msgstr "下一站"
 
-#: planet/sites/orbit_sites.gd:269 planet/sites/orbit_sites.gd:249 planet/sites/orbit_sites.gd:263 planet/sites/orbit_sites.gd:255
+#: planet/sites/orbit_sites.gd:269 planet/sites/orbit_sites.gd:249 planet/sites/orbit_sites.gd:263 planet/sites/orbit_sites.gd:255 planet/sites/orbit_sites.gd:247
 msgid "Upgrade the rocket first"
 msgstr "先升级火箭"
 
-#: planet/sites/orbit_sites.gd:287 planet/sites/orbit_sites.gd:267 planet/sites/orbit_sites.gd:281 planet/sites/orbit_sites.gd:273
+#: planet/sites/orbit_sites.gd:287 planet/sites/orbit_sites.gd:267 planet/sites/orbit_sites.gd:281 planet/sites/orbit_sites.gd:273 planet/sites/orbit_sites.gd:265
 msgid "%s site"
 msgstr "%s地点"
 
@@ -2687,59 +2687,59 @@ msgstr "信号消失了。零件还在下面；探测器会找到它的。"
 msgid "Wake %d old bases on %s to level %d (%d so far)"
 msgstr "唤醒 %d 座旧基地(%s)到 %d 级(已完成 %d 座)"
 
-#: systems/homeward.gd:205 systems/homeward.gd:189 systems/homeward.gd:202
+#: systems/homeward.gd:205 systems/homeward.gd:189 systems/homeward.gd:202 systems/homeward.gd:191
 msgid "Restore %s to %d%% (%d%%) or get a base to level %d"
 msgstr "将 %s 恢复到 %d%%（%d%%），或把一座基地升到 %d 级"
 
-#: systems/homeward.gd:206 systems/homeward.gd:190 systems/homeward.gd:203
+#: systems/homeward.gd:206 systems/homeward.gd:190 systems/homeward.gd:203 systems/homeward.gd:192
 msgid "Restore %s to %d%% (%d%%)"
 msgstr "将 %s 恢复到 %d%%（%d%%）"
 
-#: systems/homeward.gd:213 systems/homeward.gd:197 systems/homeward.gd:210
+#: systems/homeward.gd:213 systems/homeward.gd:197 systems/homeward.gd:210 systems/homeward.gd:199
 msgid "Restore another planet to %d%% (best %d%%)"
 msgstr "将另一颗星球恢复到 %d%%（最高 %d%%）"
 
-#: systems/homeward.gd:302 systems/homeward.gd:286 systems/homeward.gd:323
+#: systems/homeward.gd:302 systems/homeward.gd:286 systems/homeward.gd:323 systems/homeward.gd:306
 msgid "Needs %s: found on %s"
 msgstr "需要 %s：在 %s 上找到"
 
-#: systems/homeward.gd:454 systems/homeward.gd:431 systems/homeward.gd:504
+#: systems/homeward.gd:454 systems/homeward.gd:431 systems/homeward.gd:504 systems/homeward.gd:487
 msgid "New tech: %s. %s"
 msgstr "新技术：%s。%s"
 
-#: systems/homeward.gd:507 systems/homeward.gd:484 systems/homeward.gd:559
+#: systems/homeward.gd:507 systems/homeward.gd:484 systems/homeward.gd:559 systems/homeward.gd:542
 msgid "Needs the %s drive"
 msgstr "需要 %s 推进器"
 
-#: systems/homeward.gd:509 systems/homeward.gd:486 systems/homeward.gd:563
+#: systems/homeward.gd:509 systems/homeward.gd:486 systems/homeward.gd:563 systems/homeward.gd:546
 msgid "No chart yet: restore %s to %d%%"
 msgstr "还没有星图：把 %s 恢复到 %d%%"
 
-#: systems/homeward.gd:605 systems/homeward.gd:580 systems/homeward.gd:662
+#: systems/homeward.gd:605 systems/homeward.gd:580 systems/homeward.gd:662 systems/homeward.gd:645
 msgid "The Homeward rocket is built"
 msgstr "归乡火箭已建成"
 
-#: systems/homeward.gd:608 systems/museum.gd:122 systems/homeward.gd:583 systems/museum.gd:117 systems/homeward.gd:665
+#: systems/homeward.gd:608 systems/museum.gd:122 systems/homeward.gd:583 systems/museum.gd:117 systems/homeward.gd:665 systems/homeward.gd:648
 msgid "The Cradle has to answer first (Cradle Returns)"
 msgstr "Cradle 号得先回应（Cradle号归来）"
 
-#: systems/homeward.gd:613 systems/homeward.gd:588 systems/homeward.gd:670
+#: systems/homeward.gd:613 systems/homeward.gd:588 systems/homeward.gd:670 systems/homeward.gd:653
 msgid "Needs full fuel and power. %s"
 msgstr "需要燃料和能量都满。%s"
 
-#: systems/homeward.gd:615 systems/homeward.gd:590 systems/homeward.gd:672
+#: systems/homeward.gd:615 systems/homeward.gd:590 systems/homeward.gd:672 systems/homeward.gd:655
 msgid "Needs %d planet relics (%d)"
 msgstr "需要 %d 件星球遗物（%d）"
 
-#: systems/homeward.gd:617 systems/homeward.gd:592 systems/homeward.gd:674
+#: systems/homeward.gd:617 systems/homeward.gd:592 systems/homeward.gd:674 systems/homeward.gd:657
 msgid "Restore every planet first (%d%%)"
 msgstr "先恢复每一个星球（%d%%）"
 
-#: systems/homeward.gd:619 systems/homeward.gd:594 systems/homeward.gd:676
+#: systems/homeward.gd:619 systems/homeward.gd:594 systems/homeward.gd:676 systems/homeward.gd:659
 msgid "Build it at Verdance's Cradle Returns"
 msgstr "在 Verdance 的 Cradle号归来建造"
 
-#: systems/homeward.gd:637 systems/homeward.gd:610 systems/homeward.gd:692
+#: systems/homeward.gd:637 systems/homeward.gd:610 systems/homeward.gd:692 systems/homeward.gd:675
 msgid "Rocket drive built: %s."
 msgstr "火箭推进器已建成：%s。"
 
@@ -17160,7 +17160,7 @@ msgstr "清理完四分之一，Verdance就能照顾好自己。然后我们继�
 msgid "Not enough %s or parts."
 msgstr "%s或零件不足。"
 
-#: automation/rocket_tiers.gd:62 systems/homeward.gd:678
+#: automation/rocket_tiers.gd:62 systems/homeward.gd:678 systems/homeward.gd:661
 msgid "Not enough %s or parts"
 msgstr "%s或零件不足"
 
@@ -17180,7 +17180,7 @@ msgid "Not enough %s to upgrade the press."
 msgstr "%s不够，无法升级压制机。"
 
 #. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
-#: robots/fleet.gd:153 robots/fleet.gd:229 robots/water_net.gd:149 systems/research.gd:214 systems/robot_builder.gd:350 systems/robot_builder.gd:402 ui/globe_view.gd:604
+#: robots/fleet.gd:153 robots/fleet.gd:229 robots/water_net.gd:149 systems/research.gd:214 systems/robot_builder.gd:350 systems/robot_builder.gd:402 ui/globe_view.gd:604 robots/fleet.gd:155 robots/fleet.gd:231 systems/research.gd:213
 msgid "Not enough %s"
 msgstr "%s不足"
 
@@ -17200,7 +17200,7 @@ msgid "While you were away, your robots here cleaned %d hex and earned %s."
 msgid_plural "While you were away, your robots here cleaned %d hexes and earned %s."
 msgstr[0] "你不在的时候，这里的机器人清理了 %d 个六角格，赚了 %s。"
 
-#: systems/homeward.gd:258
+#: systems/homeward.gd:258 systems/homeward.gd:241
 msgid "Clean %d%% of %s (%d%% now)"
 msgstr "目标%d%%：清理%s（现在%d%%）"
 

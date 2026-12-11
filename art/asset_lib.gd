@@ -228,6 +228,11 @@ static func has_model(id: String) -> bool:
 	return ResourceLoader.exists(MODEL_DIR % [id, id])
 
 
+## [planet-looks] has_model, or a procedural model a planet registered in _meshes (Ochre's ochre_*).
+static func has_mesh(id: String) -> bool:
+	return _meshes.has(id) or has_model(id)
+
+
 static func _load_model(id: String) -> void:
 	var path: String = MODEL_DIR % [id, id]
 	if tracing and not traced.has(id):

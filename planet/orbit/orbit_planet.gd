@@ -113,6 +113,7 @@ func build(p_seed: int, p_spec: Dictionary = GlobeSpec.DEFAULT, n_hubs: int = -1
 		await BuildBudget.join(BuildBudget.add_task(func() -> void: field = SphereField.new(grid, terrain, cells, seed_value), "globe field"))
 	else:
 		field = SphereField.new(grid, terrain, cells, seed_value)
+	_planet_junk(str(spec.get("id", planet_id)))
 	var ko: YardKeepOut = yard_keep_out()  # [v1yard] junk right up to the pad's edge, small pieces near the start
 	if ko:
 		field.keep_out = ko.blocks
@@ -154,10 +155,27 @@ func build(p_seed: int, p_spec: Dictionary = GlobeSpec.DEFAULT, n_hubs: int = -1
 	junk_view = SphereJunkView.new()
 	junk_view.name = "Junk"
 	junk_view.setup(field)
+	junk_view.coat = PlanetLook.junk_coat(str(spec.get("id", planet_id)))  # [planet-looks] alpha 0 (Verdance): no coat
 	add_child(junk_view)
 	_build_gravity()
 	stats["junkview_ms"] = Time.get_ticks_msec() - tq
 	stats["build_ms"] = Time.get_ticks_msec() - t0
+
+
+## [planet-looks] The planet's own junk on the globe (PlanetLook.junk: data/planet_looks.json, then
+## data/planets.json <id>.look.junk): its biome set (biome_model swaps pieces into it), its wrecks
+## and its density. Verdance (biome "", density 1) leaves the field exactly as it was.
+func _planet_junk(pid: String) -> void:
+	var j: Dictionary = PlanetLook.junk(pid)
+	field.density = maxf(0.0, float(j.get("density", 1.0)))
+	var bs: Dictionary = PlanetLook.register_junk(pid)
+	if bs.is_empty():
+		return
+	field.biome = str(j.get("biome", ""))
+	field.biome_set = bs
+	if bs.has("landmarks"):
+		field.landmark_defs = Economy.landmarks_for(field.biome)
+	print("[planet-looks] %s junk: set %s (swap %.2f), density %.2f, coat %s" % [pid, field.biome, float(bs.get("swap", 0.0)), field.density, PlanetLook.junk_coat(pid)])
 
 
 # --- Hubs and sites -----------------------------------------------------------------------
