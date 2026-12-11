@@ -690,7 +690,8 @@ func _awning(top_mid: Vector3, al: Vector3, out: Vector3, width: float, col: Col
 	for i: int in stripes:
 		if i == torn or i == torn + 1:
 			continue  # a rip: a couple of stripes gone
-		var base_c: Color = col if i % 2 == 0 else CREAM
+		# [a2] sun-bleached canvas: the candy stripes were the loudest thing left in town (art direction, review 3)
+		var base_c: Color = col.lerp(Color(0.6, 0.56, 0.5), 0.45) if i % 2 == 0 else Color(0.7, 0.66, 0.58)
 		var shade: float = _rng.randf_range(0.88, 1.0) * dirt
 		for j: int in rows:
 			var bleach: float = 0.25 * (1.0 - float(j) / rows)
@@ -950,7 +951,13 @@ func _build_billboard() -> void:
 		_solid_box(Transform3D(Basis(), p + Vector3(0, y0 * 0.5, 0)), Vector3(0.8, y0, 0.8))  # [world2] PROP layer
 	# Back panel, frame, catwalk and railing.
 	var c := Vector3(x, y0 + h * 0.5, z)
-	_deco.box(Transform3D(Basis(), c - Vector3(0, 0, 0.12)), Vector3(w, h, 0.2), Color(0.35, 0.34, 0.33, STEEL))
+	# [a2] The board itself is gone (review 3: an empty board was a big dark rectangle): the frame's
+	# rails, catwalk and posts stand, with a few planks of the old backing left on them.
+	for k: int in 3:
+		var bw: float = w * [0.16, 0.1, 0.22][k]
+		var bx2: float = x + w * [-0.38, -0.05, 0.3][k]
+		var by: float = y0 + h * [0.3, 0.72, 0.2][k]
+		_deco.box(Transform3D(Basis(Vector3.BACK, [0.03, -0.05, 0.02][k]), Vector3(bx2, by, z - 0.12)), Vector3(bw, h * [0.5, 0.35, 0.3][k], 0.06), Color(0.3, 0.27, 0.24, PAINT))
 	for k: int in 4:
 		var yy: float = y0 + k * h / 3.0
 		_deco.box(Transform3D(Basis(), Vector3(x, yy, z - 0.3)), Vector3(w, 0.18, 0.18), rust if k % 2 == 0 else steel)
@@ -965,15 +972,6 @@ func _build_billboard() -> void:
 		_deco.rod(Vector3(px2, y0 + h, z - 0.1), Vector3(px2, y0 + h + 0.5, z + 0.3), 0.03, steel)
 		_deco.rod(Vector3(px2, y0 + h + 0.5, z + 0.3), Vector3(px2, y0 + h + 0.35, z + 0.9), 0.03, steel)
 		_deco.box(Transform3D(Basis(), Vector3(px2, y0 + h + 0.3, z + 0.95)), Vector3(0.35, 0.12, 0.25), steel)
-	var mi := MeshInstance3D.new()
-	var qm := QuadMesh.new()
-	qm.size = Vector2(w, h)
-	mi.mesh = qm
-	mi.position = c + Vector3(0, 0, 0.0)
-	mi.material_override = _mural_material(1.0, Vector2(w, h), 5.1 + float(layout.seed_value % 5), 1.0)  # [a2] an empty board: old paper, no poster
-	mi.visibility_range_end = 260.0
-	mi.visibility_range_end_margin = VIS_MARGIN  # [v8bld]
-	_cur.add_child(mi)
 	# [v10ui] Owner, playtest 3: "brighter days ahead sign messed up". The slogan was a cream,
 	# dark-outlined Label3D laid over the top of the mural, wider than its place (it hung off the
 	# board's left edge) and, at the start base, the same words as the name board right under it:

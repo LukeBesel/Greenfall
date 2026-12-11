@@ -257,9 +257,10 @@ func _bus_stop(p: Vector2, o: Vector2) -> void:
 	# [v6feel] 1.25 m past the shelter's end (was 0.7): the 0.6 m gap wedged Lumi; now he fits through.
 	var pole := xf * KitMesh.xf(Vector3(w * 0.5 + 1.25, 0, 0.5))
 	b.cyl("paint:#2c2e31", 0.04, 2.7, pole, 0.005, 8)
-	b.cyl("paint:#1f5fa8", 0.3, 0.04, pole * KitMesh.xf(Vector3(0, 2.55, 0), Vector3(90, 0, 0)), 0.01, 16)
-	b.cyl("paint:#f2efe6", 0.22, 0.05, pole * KitMesh.xf(Vector3(0, 2.55, 0.0), Vector3(90, 0, 0)), 0.01, 16)
-	b.box("paint:#f2efe6", Vector3(0.3, 0.42, 0.06), pole * KitMesh.xf(Vector3(0, 1.5, 0.05)), 0.01)
+	# [a2] A small plate in old-town enamel (was a blue-rimmed white disc as large as Lumi's head, its
+	# white face a field of rust blots in the camera's line: art direction, review 4 #4).
+	b.cyl("paint:#4f6b62", 0.19, 0.03, pole * KitMesh.xf(Vector3(0, 2.58, 0), Vector3(90, 0, 0)), 0.01, 16)
+	b.box("paint:#8f8672", Vector3(0.26, 0.36, 0.05), pole * KitMesh.xf(Vector3(0, 1.5, 0.05)), 0.01)
 	_collide(xf * Transform3D(Basis(), Vector3(0, 0, -d * 0.5 + 0.1)), Vector3(w, h, 0.25))
 	_collide(xf * Transform3D(Basis(), Vector3(w * 0.5 - 0.1, 0, 0)), Vector3(0.25, h, d))
 	_collide(pole, Vector3(0.15, 2.7, 0.15))
