@@ -34,7 +34,7 @@ var sparse: bool = false
 
 func setup() -> void:
 	cfg = Economy.read_json("res://data/hex_levels.json")
-	_window = maxi(1, int(round(float(cfg.get("sustain_window_s", 180)) / float(cfg.get("sample_s", 1.0)))))
+	_window = maxi(1, int(round(th("sustain_window_s", 180.0) / float(cfg.get("sample_s", 1.0)))))
 	var field: HexField = world.field
 	if sparse:  # [orbB]
 		EventBus.hex_cleaned.connect(_on_cleaned_sparse)
@@ -45,6 +45,14 @@ func setup() -> void:
 	_load()
 	_recalc_bonus()
 	add_to_group("persist")
+
+
+## A level rule's number: while the ground greens by itself, data's "auto_<key>" where it has one
+## (the pace of the self-greening levels, docs in data/hex_levels.json auto_doc), else <key>.
+func th(key: String, def: float) -> float:
+	if AutoGrow.on() and cfg.has("auto_" + key):
+		return float(cfg["auto_" + key])
+	return float(cfg.get(key, def))
 
 
 func level_of(hid: int) -> int:
@@ -210,14 +218,14 @@ func _target_level(hid: int, m: Vector3i) -> int:
 		total = g.soil_count(hid)
 		if total == 0:
 			return _paved_level(hid)
-	if total == 0 or m.x < maxi(1, ceili(float(cfg.get("planted_min_frac", 0.25)) * total)):
+	if total == 0 or m.x < maxi(1, ceili(th("planted_min_frac", 0.25) * total)):
 		return 1
 	var life: float = float(g.hex_life.get(hid, 0.0))
-	if life < float(cfg.get("growing_life", 0.35)):
+	if life < th("growing_life", 0.35):
 		return 2
-	if not sustained_now(hid):
+	if not sustained_now(hid) or life < th("lush_life", 0.0):  # [regions] self-greening: Lush is its own step, not Blooming's twin
 		return 3
-	if m.z < m.x or life < float(cfg.get("thriving_life", 0.8)):
+	if m.z < m.x or life < th("thriving_life", 0.8):
 		return 4
 	return 5
 

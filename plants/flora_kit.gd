@@ -42,6 +42,18 @@ static func material() -> ShaderMaterial:
 	return _mat
 
 
+## [regions] The same material for trees and bushes: they thin out (dithered) right in front of the
+## camera, so a crown between the camera and Lumi no longer hides him. Their shadows stay whole.
+static func material_near_fade() -> ShaderMaterial:
+	if _mat_fade == null:
+		_mat_fade = material().duplicate() as ShaderMaterial
+		_mat_fade.set_shader_parameter("near_fade", 4.5)  # metres: whole from 4.5 m, gone inside about 2 m
+	return _mat_fade
+
+
+static var _mat_fade: ShaderMaterial
+
+
 ## A tree mesh name: species, age 0..2 (sapling, young, grown), far = its low-detail twin.
 static func tree(species: int, age: int, far: bool) -> String:
 	var nm: String = "tree_%s_%d" % [TREES[species % TREES.size()], clampi(age, 0, 2)]

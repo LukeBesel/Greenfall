@@ -485,6 +485,7 @@ func _attach_power(i: int, p: SitePrefab) -> void:
 	for c: Node in p.content.get_children():
 		if c is VerdanceSite:
 			TownLife.attach(c, grid, cells, i, self)  # [v6life] blocks wake up as they are cleaned (before the lights: SitePower asks it)
+			TownGreen.attach(c, grid, cells, self)  # [greening] and their streets green up (plants/town_green.gd)
 			var sp: StreetPower = SitePower.attach(c, grid, hl, lvl)
 			if sp:
 				power[i] = sp

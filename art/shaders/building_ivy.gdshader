@@ -9,6 +9,18 @@ shader_type spatial;
 render_mode diffuse_burley;
 
 uniform float alive = 0.45;  // 0 dry brown .. 1 all in leaf
+// [greening] The town's block life (planet/sites/town_life.gd, copied over by plants/town_green.gd):
+// with it on, the cards spread and come into leaf with their block's clean share (G), as the ivy the
+// city shader paints does. Off (tools, previews): the fixed `alive` look, as before.
+global uniform mat4 site_inv;
+uniform sampler2D life_tex : filter_nearest;
+uniform float life_on = 0.0;
+
+varying vec2 lp;
+
+void vertex() {
+	lp = (site_inv * MODEL_MATRIX * vec4(VERTEX, 1.0)).xz;
+}
 
 float h21(vec2 p) {
 	p = fract(p * vec2(123.34, 456.21));
@@ -50,11 +62,22 @@ void fragment() {
 	float h_base = UV.y;
 	float h_top = UV2.x;
 	float k = COLOR.r;
-	float reach = 1.5 + 12.0 * smoothstep(0.42, 0.9, vnoise(vec2(p.x * 0.16, 5.0 + k * 9.0)));
+	float leafy = alive;
+	float rk = 1.0;
+	float thin = 0.0;
+	float hk = 1.0;
+	if (life_on > 0.5) {
+		float spread = texture(life_tex, (floor(lp / 36.0 + 0.5) + 8.5) / 16.0).g;
+		leafy = spread;
+		rk = mix(0.45, 1.15, spread);
+		thin = 0.09 * (1.0 - spread);
+		hk = mix(0.5, 1.1, spread);
+	}
+	float reach = (1.5 + 12.0 * smoothstep(0.42, 0.9, vnoise(vec2(p.x * 0.16, 5.0 + k * 9.0)))) * rk;
 	float body = vnoise(p * 0.4 + 13.0) * 0.7 + vnoise(p * 1.9 + 3.0) * 0.3;
-	float iv = (1.0 - smoothstep(reach * 0.45, reach, h_base)) * smoothstep(0.4, 0.58, body - layer * 0.08);
-	float hang = 0.5 + 2.4 * vnoise(vec2(p.x * 0.45, 8.0));
-	iv = max(iv, (1.0 - smoothstep(hang * 0.5, hang, h_top)) * smoothstep(0.5, 0.62, vnoise(vec2(p.x * 0.3, 21.0 + k)) - layer * 0.05));
+	float iv = (1.0 - smoothstep(reach * 0.45, reach, h_base)) * smoothstep(0.4 + thin, 0.58 + thin, body - layer * 0.08);
+	float hang = (0.5 + 2.4 * vnoise(vec2(p.x * 0.45, 8.0))) * hk;
+	iv = max(iv, (1.0 - smoothstep(hang * 0.5, hang, h_top)) * smoothstep(0.5 + thin, 0.62 + thin, vnoise(vec2(p.x * 0.3, 21.0 + k)) - layer * 0.05));
 	// Shop windows and doors stay clear: growth keeps to columns on the ground floor.
 	iv *= mix(smoothstep(0.55, 0.7, vnoise(vec2(p.x * 0.35, 31.0))), 1.0, smoothstep(2.6, 3.6, h_base));
 	vec2 lf = leaves(p * (7.0 + layer * 1.5) + layer * 11.0);
@@ -64,7 +87,7 @@ void fragment() {
 	}
 	vec3 green = mix(vec3(0.075, 0.115, 0.05), vec3(0.17, 0.225, 0.085), lf.y);  // [a2] olive, shade to mid of the art direction's living green (never lime)
 	vec3 dry = mix(vec3(0.12, 0.095, 0.05), vec3(0.23, 0.18, 0.085), lf.y);  // [a2] dead leaves are brown, not yellow lights in the green
-	float dead = smoothstep(0.45, 0.8, vnoise(p * 0.25 + 40.0)) * (1.0 - alive) + step(0.93, lf.y) * 0.6;
+	float dead = smoothstep(0.45, 0.8, vnoise(p * 0.25 + 40.0)) * (1.0 - leafy) + step(0.93, lf.y) * 0.6;
 	vec3 c = mix(green, dry, clamp(dead, 0.0, 1.0));
 	c *= mix(1.0, 0.75, smoothstep(0.15, 0.5, lf.x));  // each leaf darker toward its edge
 	c *= 0.8 + 0.3 * layer;                             // the inner layer sits in the outer one's shade

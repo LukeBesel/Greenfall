@@ -2,7 +2,8 @@ shader_type spatial;
 render_mode cull_disabled, world_vertex_coords, depth_draw_opaque;
 // [art7] Every plant of the regrowth kit (art/models/flora, plants/flora_kit.gd): one material.
 // Vertex colour: r sway weight, g ambient occlusion, b flutter phase, a kind (0 wood, 0.5 leaf,
-// 1 petal). INSTANCE_CUSTOM: rgb petal colour, a a random per plant. No instance colours.
+// 1 petal). INSTANCE_CUSTOM: rgb petal colour, a a random per plant in its fraction and [regions]
+// how dry its land is in eighths in its whole part (CellVerdure.pack_rnd). No instance colours.
 // Wind: a lean downwind that gusts in bands travelling across the land, each plant swinging in
 // it at its own phase; leaf cards flutter on top. All of it along the ground at the plant (the
 // world is a sphere: up is the plant's own position).
@@ -14,10 +15,14 @@ uniform float gain = 1.0;
 uniform float leaf_gain = 1.0;
 // 0 = this plant's own colours; towards 1 the far crowns sink into the ground's green.
 uniform float lush = 1.0;
+// [greening] Metres round the camera in which the plant dissolves (a street tree's crown over the
+// sidewalk, the camera behind Lumi); 0 = off (plants/town_green.gd sets it on its own copy).
+uniform float near_fade = 0.0;
 
 varying vec4 vc;
 varying vec3 tint;
 varying float rnd;
+varying float dry;
 varying float patchy;
 
 const vec3 W1 = vec3(0.62, 0.21, 0.76);
@@ -26,7 +31,9 @@ const vec3 W2 = vec3(-0.48, 0.55, 0.68);
 void vertex() {
 	vc = COLOR;
 	tint = INSTANCE_CUSTOM.rgb;
-	rnd = INSTANCE_CUSTOM.a;
+	float packed = INSTANCE_CUSTOM.a;
+	dry = floor(packed) * 0.125;
+	rnd = packed - floor(packed);
 	vec3 origin = MODEL_MATRIX[3].xyz;
 	vec3 up = normalize(origin);
 	float sc = length(MODEL_MATRIX[1].xyz);
@@ -59,6 +66,12 @@ void fragment() {
 		NORMAL = -NORMAL;
 	}
 	ALPHA = t.a;
+	if (near_fade > 0.0) {
+		float ign = fract(52.9829189 * fract(dot(FRAGCOORD.xy, vec2(0.06711056, 0.00583715))));
+		if (smoothstep(near_fade * 0.45, near_fade, length(VERTEX)) < ign) {
+			discard;
+		}
+	}
 	// far cards keep their cover as the mipmaps thin the blades out
 	ALPHA_SCISSOR_THRESHOLD = mix(cut, 0.16, smoothstep(8.0, 45.0, length(VERTEX)));
 	vec3 col = t.rgb;
@@ -69,18 +82,28 @@ void fragment() {
 	float mn = min(col.r, min(col.g, col.b));
 	float white = petal * (1.0 - smoothstep(0.1, 0.32, (mx - mn) / max(mx, 0.001)));
 	col = mix(col, col * tint, white);
+	// [regions] the moss card is built as kind 0 (wood) and kept its atlas lime (bright discs on
+	// fresh ground, more of them with the moss-rich communities): green-dominant texels of a wood
+	// card take the leaves' colour steps too; bark (brown, grey, birch white) is not green-dominant
+	float lf = max(leaf, (1.0 - leaf) * smoothstep(0.03, 0.1, col.g - max(col.r, col.b)));
 	// leaves: every plant a little its own green, drier or lusher in patches
 	vec3 var_c = mix(vec3(1.08, 1.03, 0.8), vec3(0.82, 0.98, 0.92), clamp(rnd * 0.7 + patchy * 0.4 + 0.15, 0.0, 1.0)) * mix(0.82, 1.12, fract(rnd * 7.3));
-	col = mix(col, col * var_c, leaf * (1.0 - white));
+	col = mix(col, col * var_c, lf * (1.0 - white));
 	// [light] Leaves sat a lime card on a dark sward. Greens are pulled toward a quieter leaf
 	// green (less yellow), and a clump's foot sinks into the ground's own dark green, so the grass
 	// stands in the lawn instead of on it.
 	// The greens are the art direction's living green (olive and moss, never lime): the atlas keeps
 	// its light and dark, its hue is pulled most of the way to that ramp.
 	float lum = dot(col, vec3(0.3, 0.55, 0.15));
-	// albedo, so that the SUNLIT leaf lands on the palette's lit green (#8fa24e), not above it
-	vec3 olive = mix(vec3(0.05, 0.09, 0.022), vec3(0.15, 0.2, 0.05), smoothstep(0.04, 0.42, lum));
-	col = mix(col, olive * mix(vec3(1.0), var_c, 0.6), 0.8 * leaf * (1.0 - white));
+	vec3 olive = mix(vec3(0.085, 0.15, 0.036), vec3(0.25, 0.33, 0.075), smoothstep(0.04, 0.42, lum));
+	col = mix(col, olive * mix(vec3(1.0), var_c, 0.6), 0.72 * lf * (1.0 - white));
+	// [regions] dust and pioneer land: leaves go toward a dry straw khaki (still a plant, never brown)
+	float dl = dot(col, vec3(0.3, 0.55, 0.15));
+	col = mix(col, vec3(1.34, 1.12, 0.58) * dl, clamp(dry, 0.0, 1.0) * 0.8 * lf * (1.0 - white));
+	// [regions] Leaves at the art direction's saturation (about 0.5, hue toward moss): in the noon sun
+	// the olive ramp rendered as lime (S 0.75-0.85 at hue 70 on the tufts, frames at S 0.40-0.51).
+	float ll = dot(col, vec3(0.3, 0.55, 0.15));
+	col = mix(col, mix(vec3(ll), col, 0.55) * vec3(0.95, 1.0, 1.14), lf * (1.0 - white));
 	col *= mix(mix(0.5, 0.36, leaf), 1.0, vc.g);
 	// leaves are painted at their true (dark) reflectance; the game's ground is graded brighter
 	// petals are paper-white at most: at 0.92 a blossom crown glowed under the moon

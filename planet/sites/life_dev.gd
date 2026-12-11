@@ -37,6 +37,7 @@ static func attach(so: Node) -> void:
 				print("[life] land at %d,%d: %d of %d cells (%d site)" % [int(x), int(z), land, around.size(), site])
 	if DevHooks.has("life-tour"):
 		tour(so)
+	GreenPace.attach(so)  # --green-pace: how long cleaned ground takes to green (tools/green_pace.gd)
 	if DevHooks.has("life-report"):
 		var t := Timer.new()
 		t.wait_time = 5.0

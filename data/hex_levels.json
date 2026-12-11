@@ -9,6 +9,12 @@
   "bonus_caps": {"grow_pct": 1.0, "seed_pct": 1.0, "cubes_per_min": 900, "wildlife_cubes_per_min": 300},
   "auto_doc": "[v13goals] While data/plants.json player_planting is false (the game now: the player only cleans, clean ground greens by itself, plants/auto_grow.gd) these levels are used instead of levels: the same rules, met by the plants that come up by themselves (they never get thirsty, so Lush is Blooming kept for sustain_window_s). Level-ups are quiet (a small moment only near Lumi, no toast) and pay no cubes past Clean: every clean hex gets there by itself, so the money stays what cleaning pays. Lush and Thriving still pay a small garden stipend (1 and 2 cubes a minute per hex, at most 60 a minute: it greens everywhere by itself, so it is kept small).",
   "auto_bonus_caps": {"grow_pct": 1.0, "cubes_per_min": 60, "wildlife_cubes_per_min": 30},
+  "auto_pace_doc": "[regions] The pace of the self-greening levels (auto_ numbers replace the ones above while the ground greens by itself; HexLevels.th). A hex in a cleaned area (all six neighbours clean): Grassy about 1.5 min after it is clean, Blooming about 4, Lush about 7.5, Thriving about 11-12; a lone hex about 2.5 times slower (tools/green_pace.gd measures it). Grassy: auto_planted_min_frac of its soil has a plant. Blooming: life (mean plant stage) at auto_growing_life. Lush: auto_sustain_window_s since its first plant and life at auto_lush_life. Thriving: every plant in bloom and life at auto_thriving_life.",
+  "auto_planted_min_frac": 0.15,
+  "auto_growing_life": 0.3,
+  "auto_lush_life": 0.58,
+  "auto_sustain_window_s": 420,
+  "auto_thriving_life": 0.85,
   "auto_levels": [
     {"level": 0, "name": "Trash", "hint": "Pick up every piece of trash"},
     {"level": 1, "name": "Clean", "hint": "Grass comes back by itself", "reward": {"cubes": 25}, "bonus": {}},

@@ -34,6 +34,7 @@ const F_STRIPES: int = 64
 const F_CURTAIN: int = 128   # [art3] glass from column to column over a spandrel band
 const F_RUIN: int = 2048     # [art3] whole bays of the skin are gone: rooms and slab edges show
 const F_LOUVRE: int = 4096   # [art3] K_METAL: a louvred plant screen
+const F_PLANT: int = 8192    # [greening] K_FLAT: a rooftop or terrace planting (dry in a dirty block, in leaf in a clean one)
 # Wall materials (packed into UV2.y above the flags: * T_SHIFT).
 const T_RED_BRICK: int = 0
 const T_BRICK: int = 1
@@ -861,14 +862,15 @@ func _dead_garden(g: Geo, area: Rect2, y: float, n: int) -> void:
 		g.abox(_v3(p - ps * 0.5, y), Vector3(ps.x, 0.5, ps.y))
 		g.mat(K_SOIL, SOIL)
 		g.abox(_v3(p - ps * 0.5 + Vector2(0.06, 0.06), y + 0.5), Vector3(ps.x - 0.12, 0.02, ps.y - 0.12))
-		# Dry stalks and a withered shrub.
-		g.mat(K_FLAT, DEAD_PLANT.darkened(rng.randf_range(0.0, 0.2)))
+		# Dry stalks and a withered shrub; the city shader brings them back into leaf as the block is
+		# cleaned (F_PLANT, TownLife's life texture).
+		g.mat(K_FLAT, DEAD_PLANT.darkened(rng.randf_range(0.0, 0.2)), 0, F_PLANT)
 		for s: int in rng.randi_range(3, 6):
 			var sp := Vector2(rng.randf_range(-ps.x * 0.4, ps.x * 0.4), rng.randf_range(-ps.y * 0.4, ps.y * 0.4))
 			var tip := Vector3(rng.randf_range(-0.2, 0.2), rng.randf_range(0.35, 0.9), rng.randf_range(-0.2, 0.2))
 			g.rod(_v3(p + sp, y + 0.5), _v3(p + sp, y + 0.5) + tip, 0.018)
 		if rng.randf() < 0.6:
-			g.mat(K_FLAT, Color(0.4, 0.36, 0.28))
+			g.mat(K_FLAT, Color(0.4, 0.36, 0.28), 0, F_PLANT)
 			g.cyl(Transform3D(Basis.IDENTITY, _v3(p, y + 0.75)), 0.12, 0.32, 0.5, 6)
 
 

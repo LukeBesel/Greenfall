@@ -154,7 +154,7 @@ func _mmi(nm: String, mesh: Mesh, mat: Material) -> MultiMeshInstance3D:
 
 ## How many flutter over a cell: by its hex level, on clean land only.
 static func count_for(state: int, level: int, flags: int) -> int:
-	if state != 1 or (flags & SphereCells.F_HUB) != 0:
+	if not CellVerdure.is_land_clean(state) or (flags & SphereCells.F_HUB) != 0:  # planted / growing / restored land too
 		return 0
 	return PER_LEVEL[clampi(level, 0, 5)]
 
