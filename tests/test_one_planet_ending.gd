@@ -19,6 +19,7 @@ class StubWorld extends Node:
 
 
 func before_each() -> void:
+	DevHooks.args["close-planets"] = true  # [planets] these checks are the one-planet release's: every planet after Verdance shut
 	_keep = [GameState.currencies.duplicate(), GameState.flags.duplicate(true), GameState.stats.duplicate(true), GameState.world,
 		GameState.districts, GameState.current_hub]
 	_profile = CradleMode.profile.duplicate(true)
@@ -35,6 +36,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	DevHooks.args.erase("close-planets")
 	EventBus.toast.disconnect(_on_toast)
 	DevHooks.args.erase("open-planets")
 	get_tree().paused = false

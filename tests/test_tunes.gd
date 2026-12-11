@@ -11,6 +11,7 @@ var _rng := RandomNumberGenerator.new()
 
 
 func before_each() -> void:
+	DevHooks.args["close-planets"] = true  # [planets] these checks are the one-planet release's: every planet after Verdance shut
 	Audio._duck_until_us = 0  # [main] no spoken line left over from an earlier test (a song waits for lines)
 	Audio._duck = 0.0
 	_flags = GameState.flags.duplicate(true)
@@ -23,6 +24,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	DevHooks.args.erase("close-planets")
 	GameState.flags = _flags
 	GameState.stats = _stats
 	Tunes.file_override = {}

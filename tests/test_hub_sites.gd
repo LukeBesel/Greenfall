@@ -34,7 +34,7 @@ func test_site_for_hub() -> void:
 	assert_eq(SiteBuilders.site_for_hub("verdance", 0), "start_yard")
 	assert_eq(SiteBuilders.site_for_hub("verdance", 4), "ruin_block")
 	assert_eq(SiteBuilders.site_for_hub("anvil", 0), "foundry_yard")
-	assert_eq(SiteBuilders.site_for_hub("tidewell", 0), "hub_raft")
+	assert_eq(SiteBuilders.site_for_hub("tidewell", 0), "hub_stilts")  # [planet-looks] data/planets.json: Saltpan Landing is a stilt yard
 	assert_eq(SiteBuilders.site_for_hub("rime", 0), "hub_camp")
 	assert_eq(SiteBuilders.site_for_hub("ochre", 0), "hub_base")
 	assert_eq(SiteBuilders.site_for_hub("ochre", 5), "hub_base", "only hub bases are hubs")

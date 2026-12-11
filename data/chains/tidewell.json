@@ -26,7 +26,7 @@
     {"id": "tw_crew10", "text": "Grow the crew to ten robots", "short": "Ten robots",
      "desc": "Tidewell is big and mostly water. More hands, and floats.",
      "type": "robot", "key": "any", "target": 10,
-     "lines": ["Ledger dug this seabed bare in a few years. We have more time than they did. Not much more."]},
+     "lines": ["Corran dug this seabed bare in a few years. We have more time than they did. Not much more."]},
     {"hub": 4},
     {"id": "tw_pct10", "text": "Clean 10% of Tidewell", "short": "Tidewell to 10%",
      "desc": "The planet % on the HUD. Every base's crew counts toward it.",

@@ -406,7 +406,7 @@ msgstr "Nível máximo"
 msgid "Needs the Rocket Cargo research"
 msgstr "Requer a pesquisa Carga de Foguete"
 
-#: automation/rocket_tiers.gd:62 systems/homeward.gd:703
+#: automation/rocket_tiers.gd:62 systems/homeward.gd:705
 msgid "Not enough %s or parts"
 msgstr "Precisa de mais %s ou peças"
 
@@ -1637,14 +1637,14 @@ msgstr[1] "Seus robôs daqui limparam %d hexágonos."
 #. %s is an amount of the planet's money with its word ("320 cubes", "320 glass").
 #: robots/sphere/crew_talk.gd:160
 msgid "Your robots here earned %s."
-msgstr ""
+msgstr "Seus robôs daqui ganharam %s."
 
 #. %d is a number of hexes; %s an amount of the planet's money with its word ("320 cubes").
 #: robots/sphere/crew_talk.gd:162
 msgid "Your robots here cleaned %d hex and earned %s."
 msgid_plural "Your robots here cleaned %d hexes and earned %s."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Seus robôs daqui limparam %d hexágono e ganharam %s."
+msgstr[1] "Seus robôs daqui limparam %d hexágonos e ganharam %s."
 
 #: robots/sphere/sphere_fleet.gd:68
 msgid "%s %s is built. It starts cleaning."
@@ -2153,91 +2153,91 @@ msgstr "Meus motores pararam. Não posso ir atrás de você."
 msgid "Lumi— I will find you— I will find—"
 msgstr "Lumi— eu vou achar você— eu vou ach—"
 
-#: story/objectives.gd:363
+#: story/objectives.gd:365
 msgid "Reward: %s"
 msgstr "Recompensa: %s"
 
-#: story/objectives.gd:563
+#: story/objectives.gd:565
 msgid "Clean the hexes round this base."
 msgstr "Limpe os hexágonos em volta desta base."
 
-#: story/objectives.gd:706
+#: story/objectives.gd:708
 msgid "Goal complete  ·  %s"
 msgstr "Objetivo concluído  ·  %s"
 
-#: story/objectives.gd:1532
+#: story/objectives.gd:1534
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "Enfardadeira instalada. Encha seu peito e aperte [%s] para fazer um fardo."
 
-#: story/objectives.gd:1569 story/objectives.gd:1860 tools/walk_opening.gd:1092
+#: story/objectives.gd:1571 story/objectives.gd:1862 tools/walk_opening.gd:1092
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "Seu peito está cheio. Aperte [%s] para fazer um fardo."
 
-#: story/objectives.gd:1602
+#: story/objectives.gd:1604
 msgid "A robot part is buried nearby. Follow the BURIED PART reading. It beeps when you stand on it."
 msgstr "Há uma peça de robô enterrada por perto. Siga a leitura PEÇA ENTERRADA. Ela apita quando você está em cima."
 
-#: story/objectives.gd:1604
+#: story/objectives.gd:1606
 msgid "A robot part is buried nearby. Walk toward it. When it beeps, dig."
 msgstr "Há uma peça de robô enterrada por perto. Ande até ela. Quando apitar, cave."
 
-#: story/objectives.gd:1861
+#: story/objectives.gd:1863
 msgid "Your chest is full. Bring it to the bin."
 msgstr "Seu peito está cheio. Leve até a lixeira."
 
-#: story/objectives.gd:1879 story/objectives.gd:1920
+#: story/objectives.gd:1881 story/objectives.gd:1922
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr "Pesado demais. Compre Força de levantamento na bancada."
 
-#: story/objectives.gd:1890
+#: story/objectives.gd:1892
 msgid "Your chest is full. %s has a bin too."
 msgstr "Seu baú está cheio. %s também tem uma caçamba."
 
-#: story/objectives.gd:1894
+#: story/objectives.gd:1896
 msgid "Carry your bale on to %s. It has a scale."
 msgstr "Leve seu fardo até %s. Lá tem uma balança."
 
-#: story/objectives.gd:1898
+#: story/objectives.gd:1900
 msgid "Your chest is full. Follow the beam to this base's bin."
 msgstr "Seu baú está cheio. Siga o feixe até a lixeira desta base."
 
-#: story/objectives.gd:1898
+#: story/objectives.gd:1900
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "Seu peito está cheio. Volte para casa: a lixeira fica embaixo da fumaça alta."
 
-#: story/objectives.gd:1904 tools/walk_travel.gd:410
+#: story/objectives.gd:1906 tools/walk_travel.gd:410
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "Leve seu fardo até a balança ao lado da lixeira desta base."
 
-#: story/objectives.gd:1907
+#: story/objectives.gd:1909
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "Leve seu fardo para casa: a balança fica embaixo da fumaça alta."
 
-#: story/objectives.gd:1913 ui/settings_panel.gd:873
+#: story/objectives.gd:1915 ui/settings_panel.gd:873
 msgid "Carry your bale to the scale by the bin."
 msgstr "Leve seu fardo até a balança, ao lado da lixeira."
 
-#: story/objectives.gd:1926 ui/list_detail.gd:939
+#: story/objectives.gd:1928 ui/list_detail.gd:939
 msgid "Dig up parts, or find them in trash."
 msgstr "Desenterre peças ou ache-as no lixo."
 
-#: story/objectives.gd:1935
+#: story/objectives.gd:1937
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "O foguete espera na plataforma. Casa é o primeiro da lista."
 
-#: story/objectives.gd:1936
+#: story/objectives.gd:1938
 msgid "Head home: follow the beam to the tall smoke."
 msgstr "Volte para casa: siga o feixe até a fumaça alta."
 
-#: story/objectives.gd:1947
+#: story/objectives.gd:1949
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "Nada para pegar aqui. Ande até onde tem mais lixo."
 
-#: story/objectives.gd:2034 ui/rocket_picker.gd:153
+#: story/objectives.gd:2036 ui/rocket_picker.gd:153
 msgid "%.1f km"
 msgstr "%.1f km"
 
-#: story/objectives.gd:2035
+#: story/objectives.gd:2037
 msgid "%d m"
 msgstr "%d m"
 
@@ -2768,67 +2768,67 @@ msgstr "Era esse o sinal: um esconderijo com uma peça rara. %s"
 msgid "The signal faded. The part is still down there; the detector will find it."
 msgstr "O sinal sumiu. A peça continua lá embaixo; o detector vai achar."
 
-#: systems/homeward.gd:216
+#: systems/homeward.gd:218
 msgid "Wake %d old bases on %s to level %d (%d so far)"
 msgstr "Acorde %d bases antigas em %s até o nível %d (%d até agora)"
 
-#: systems/homeward.gd:218
+#: systems/homeward.gd:220
 msgid "Restore %s to %d%% (%d%%) or get a base to level %d"
 msgstr "Restaure %s a %d%% (%d%%) ou leve uma base ao nível %d"
 
-#: systems/homeward.gd:219
+#: systems/homeward.gd:221
 msgid "Restore %s to %d%% (%d%%)"
 msgstr "Restaure %s a %d%% (%d%%)"
 
-#: systems/homeward.gd:226
+#: systems/homeward.gd:228
 msgid "Restore another planet to %d%% (best %d%%)"
 msgstr "Restaure outro planeta a %d%% (melhor %d%%)"
 
-#: systems/homeward.gd:274
+#: systems/homeward.gd:276
 msgid "Clean %d%% of %s (%d%% now)"
 msgstr "Limpe %d%% de %s (agora %d%%)"
 
-#: systems/homeward.gd:339
+#: systems/homeward.gd:341
 msgid "Needs %s: found on %s"
 msgstr "Precisa de %s: encontrado em %s"
 
-#: systems/homeward.gd:527
+#: systems/homeward.gd:529
 msgid "New tech: %s. %s"
 msgstr "Nova tecnologia: %s. %s"
 
-#: systems/homeward.gd:582
+#: systems/homeward.gd:584
 msgid "Needs the %s drive"
 msgstr "Precisa do propulsor %s"
 
-#: systems/homeward.gd:586
+#: systems/homeward.gd:588
 msgid "No chart yet: restore %s to %d%%"
 msgstr "Ainda sem carta: restaure %s até %d%%"
 
-#: systems/homeward.gd:687
+#: systems/homeward.gd:689
 msgid "The Homeward rocket is built"
 msgstr "O foguete do Regresso está construído"
 
-#: systems/homeward.gd:690 systems/museum.gd:122
+#: systems/homeward.gd:692 systems/museum.gd:122
 msgid "The Cradle has to answer first (Cradle Returns)"
 msgstr "A Cradle precisa responder primeiro (Retorno da Cradle)"
 
-#: systems/homeward.gd:695
+#: systems/homeward.gd:697
 msgid "Needs full fuel and power. %s"
 msgstr "Precisa de combustível e energia cheios. %s"
 
-#: systems/homeward.gd:697
+#: systems/homeward.gd:699
 msgid "Needs %d planet relics (%d)"
 msgstr "Precisa de %d artefatos planetários (%d)"
 
-#: systems/homeward.gd:699
+#: systems/homeward.gd:701
 msgid "Restore every planet first (%d%%)"
 msgstr "Restaure todos os planetas primeiro (%d%%)"
 
-#: systems/homeward.gd:701
+#: systems/homeward.gd:703
 msgid "Build it at Verdance's Cradle Returns"
 msgstr "Construa no Retorno da Cradle, em Verdance"
 
-#: systems/homeward.gd:719
+#: systems/homeward.gd:721
 msgid "Rocket drive built: %s."
 msgstr "Propulsor construído: %s."
 
@@ -5085,7 +5085,7 @@ msgstr "   ·   DESATUALIZADO"
 
 #: ui/globe_view.gd:662
 msgid "New map      %s"
-msgstr ""
+msgstr "Mapa novo      %s"
 
 #: ui/globe_view.gd:682 ui/globe_view.gd:691 ui/system_map.gd:790
 msgid "%d%% clean"
@@ -13371,8 +13371,8 @@ msgid "Hall Tank"
 msgstr ""
 
 #: data/planets.json:rime.hubs[mess_hall].desc data/planets.json:rime.hubs[ferry_cut].desc
-msgid "An old station off the route. Wake it for Seeds."
-msgstr "Uma velha estação fora da rota. Acorde-a e ganhe Sementes."
+msgid "An old station off the route. Wake it for parts."
+msgstr ""
 
 #: data/planets.json:rime.hubs[ice_road].name
 msgid "Ice Road Halt"
@@ -13570,20 +13570,20 @@ msgstr ""
 msgid "The north quay. The Quay Pump can push clean water back into the mangroves."
 msgstr ""
 
-#: data/planets.json:tidewell.hubs[ledger_rig].name
-msgid "Ledger Rig"
+#: data/planets.json:tidewell.hubs[corran_rig].name
+msgid "Corran Rig"
 msgstr ""
 
-#: data/planets.json:tidewell.hubs[ledger_rig].landmark.name
+#: data/planets.json:tidewell.hubs[corran_rig].landmark.name
 msgid "Bucket Crane"
 msgstr ""
 
-#: data/planets.json:tidewell.hubs[ledger_rig].desc
+#: data/planets.json:tidewell.hubs[corran_rig].desc
 msgid "The old dredging rig. Its crane can lift the silt off the reef."
 msgstr ""
 
-#: data/planets.json:tidewell.hubs[ledger_rig].hint
-msgid "Ledger's rig. Wake the Bucket Crane and it can lift silt instead of ore."
+#: data/planets.json:tidewell.hubs[corran_rig].hint
+msgid "Corran's rig. Wake the Bucket Crane and it can lift silt instead of ore."
 msgstr ""
 
 #: data/planets.json:tidewell.hubs[ore_barge].name
@@ -13707,7 +13707,7 @@ msgid "Far Crane"
 msgstr ""
 
 #: data/planets.json:tidewell.hubs[far_rig].desc
-msgid "Ledger's last rig, at the edge of the charts."
+msgid "Corran's last rig, at the edge of the charts."
 msgstr ""
 
 #: data/planets.json:tidewell.tagline
@@ -18077,6 +18077,9 @@ msgstr "Aquele pórtico sucateou a frota de mineração quando o dinheiro acabou
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Um mundo de ferrugem, verde. Os velhos guindastes têm flores aos pés. As contas estão fechadas, {name}. Nós as equilibramos."
+
+#~ msgid "An old station off the route. Wake it for Seeds."
+#~ msgstr "Uma velha estação fora da rota. Acorde-a e ganhe Sementes."
 
 #~ msgid "Not enough cubes or parts."
 #~ msgstr "Cubos ou peças insuficientes."

@@ -144,6 +144,7 @@ func _late_rocket_steps() -> void:
 	step = remap_step(step, ORDER_V3, ids)
 	GameState.flags["objective_step"] = step
 	GameState.flags["objectives_v5"] = true  # [v13goals] mapped straight onto today's chain
+	GameState.flags["objectives_journey"] = true  # [journey] (today's chain already has the walk)
 
 
 ## [v13goals] Owner, 26 Nov: the player only cleans and the goal line is simpler. "Plant the first
@@ -168,6 +169,7 @@ func _drop_planting_steps() -> void:
 		return  # another planet's own chain, or the planting chain
 	step = remap_step(step, ORDER_V4, ids)
 	GameState.flags["objective_step"] = step
+	GameState.flags["objectives_journey"] = true  # [journey] mapped straight onto today's chain, walk included
 
 
 ## [journey] Owner, 8 Dec: Lumi walks to the second base and builds the first rocket there, so

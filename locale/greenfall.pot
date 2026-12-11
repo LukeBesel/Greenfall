@@ -405,7 +405,7 @@ msgstr ""
 msgid "Needs the Rocket Cargo research"
 msgstr ""
 
-#: automation/rocket_tiers.gd:62 systems/homeward.gd:703
+#: automation/rocket_tiers.gd:62 systems/homeward.gd:705
 msgid "Not enough %s or parts"
 msgstr ""
 
@@ -2139,91 +2139,91 @@ msgstr ""
 msgid "Lumi— I will find you— I will find—"
 msgstr ""
 
-#: story/objectives.gd:363
+#: story/objectives.gd:365
 msgid "Reward: %s"
 msgstr ""
 
-#: story/objectives.gd:563
+#: story/objectives.gd:565
 msgid "Clean the hexes round this base."
 msgstr ""
 
-#: story/objectives.gd:706
+#: story/objectives.gd:708
 msgid "Goal complete  ·  %s"
 msgstr ""
 
-#: story/objectives.gd:1532
+#: story/objectives.gd:1534
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr ""
 
-#: story/objectives.gd:1569 story/objectives.gd:1860 tools/walk_opening.gd:1092
+#: story/objectives.gd:1571 story/objectives.gd:1862 tools/walk_opening.gd:1092
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr ""
 
-#: story/objectives.gd:1602
+#: story/objectives.gd:1604
 msgid "A robot part is buried nearby. Follow the BURIED PART reading. It beeps when you stand on it."
 msgstr ""
 
-#: story/objectives.gd:1604
+#: story/objectives.gd:1606
 msgid "A robot part is buried nearby. Walk toward it. When it beeps, dig."
 msgstr ""
 
-#: story/objectives.gd:1861
+#: story/objectives.gd:1863
 msgid "Your chest is full. Bring it to the bin."
 msgstr ""
 
-#: story/objectives.gd:1879 story/objectives.gd:1920
+#: story/objectives.gd:1881 story/objectives.gd:1922
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr ""
 
-#: story/objectives.gd:1890
+#: story/objectives.gd:1892
 msgid "Your chest is full. %s has a bin too."
 msgstr ""
 
-#: story/objectives.gd:1894
+#: story/objectives.gd:1896
 msgid "Carry your bale on to %s. It has a scale."
 msgstr ""
 
-#: story/objectives.gd:1898
+#: story/objectives.gd:1900
 msgid "Your chest is full. Follow the beam to this base's bin."
 msgstr ""
 
-#: story/objectives.gd:1898
+#: story/objectives.gd:1900
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr ""
 
-#: story/objectives.gd:1904 tools/walk_travel.gd:410
+#: story/objectives.gd:1906 tools/walk_travel.gd:410
 msgid "Carry your bale to this base's scale by its bin."
 msgstr ""
 
-#: story/objectives.gd:1907
+#: story/objectives.gd:1909
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr ""
 
-#: story/objectives.gd:1913 ui/settings_panel.gd:873
+#: story/objectives.gd:1915 ui/settings_panel.gd:873
 msgid "Carry your bale to the scale by the bin."
 msgstr ""
 
-#: story/objectives.gd:1926 ui/list_detail.gd:939
+#: story/objectives.gd:1928 ui/list_detail.gd:939
 msgid "Dig up parts, or find them in trash."
 msgstr ""
 
-#: story/objectives.gd:1935
+#: story/objectives.gd:1937
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr ""
 
-#: story/objectives.gd:1936
+#: story/objectives.gd:1938
 msgid "Head home: follow the beam to the tall smoke."
 msgstr ""
 
-#: story/objectives.gd:1947
+#: story/objectives.gd:1949
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr ""
 
-#: story/objectives.gd:2034 ui/rocket_picker.gd:153
+#: story/objectives.gd:2036 ui/rocket_picker.gd:153
 msgid "%.1f km"
 msgstr ""
 
-#: story/objectives.gd:2035
+#: story/objectives.gd:2037
 msgid "%d m"
 msgstr ""
 
@@ -2754,67 +2754,67 @@ msgstr ""
 msgid "The signal faded. The part is still down there; the detector will find it."
 msgstr ""
 
-#: systems/homeward.gd:216
+#: systems/homeward.gd:218
 msgid "Wake %d old bases on %s to level %d (%d so far)"
 msgstr ""
 
-#: systems/homeward.gd:218
+#: systems/homeward.gd:220
 msgid "Restore %s to %d%% (%d%%) or get a base to level %d"
 msgstr ""
 
-#: systems/homeward.gd:219
+#: systems/homeward.gd:221
 msgid "Restore %s to %d%% (%d%%)"
 msgstr ""
 
-#: systems/homeward.gd:226
+#: systems/homeward.gd:228
 msgid "Restore another planet to %d%% (best %d%%)"
 msgstr ""
 
-#: systems/homeward.gd:274
+#: systems/homeward.gd:276
 msgid "Clean %d%% of %s (%d%% now)"
 msgstr ""
 
-#: systems/homeward.gd:339
+#: systems/homeward.gd:341
 msgid "Needs %s: found on %s"
 msgstr ""
 
-#: systems/homeward.gd:527
+#: systems/homeward.gd:529
 msgid "New tech: %s. %s"
 msgstr ""
 
-#: systems/homeward.gd:582
+#: systems/homeward.gd:584
 msgid "Needs the %s drive"
 msgstr ""
 
-#: systems/homeward.gd:586
+#: systems/homeward.gd:588
 msgid "No chart yet: restore %s to %d%%"
 msgstr ""
 
-#: systems/homeward.gd:687
+#: systems/homeward.gd:689
 msgid "The Homeward rocket is built"
 msgstr ""
 
-#: systems/homeward.gd:690 systems/museum.gd:122
+#: systems/homeward.gd:692 systems/museum.gd:122
 msgid "The Cradle has to answer first (Cradle Returns)"
 msgstr ""
 
-#: systems/homeward.gd:695
+#: systems/homeward.gd:697
 msgid "Needs full fuel and power. %s"
 msgstr ""
 
-#: systems/homeward.gd:697
+#: systems/homeward.gd:699
 msgid "Needs %d planet relics (%d)"
 msgstr ""
 
-#: systems/homeward.gd:699
+#: systems/homeward.gd:701
 msgid "Restore every planet first (%d%%)"
 msgstr ""
 
-#: systems/homeward.gd:701
+#: systems/homeward.gd:703
 msgid "Build it at Verdance's Cradle Returns"
 msgstr ""
 
-#: systems/homeward.gd:719
+#: systems/homeward.gd:721
 msgid "Rocket drive built: %s."
 msgstr ""
 
@@ -13186,7 +13186,7 @@ msgid "Hall Tank"
 msgstr ""
 
 #: data/planets.json:rime.hubs[mess_hall].desc data/planets.json:rime.hubs[ferry_cut].desc
-msgid "An old station off the route. Wake it for Seeds."
+msgid "An old station off the route. Wake it for parts."
 msgstr ""
 
 #: data/planets.json:rime.hubs[ice_road].name
@@ -13385,20 +13385,20 @@ msgstr ""
 msgid "The north quay. The Quay Pump can push clean water back into the mangroves."
 msgstr ""
 
-#: data/planets.json:tidewell.hubs[ledger_rig].name
-msgid "Ledger Rig"
+#: data/planets.json:tidewell.hubs[corran_rig].name
+msgid "Corran Rig"
 msgstr ""
 
-#: data/planets.json:tidewell.hubs[ledger_rig].landmark.name
+#: data/planets.json:tidewell.hubs[corran_rig].landmark.name
 msgid "Bucket Crane"
 msgstr ""
 
-#: data/planets.json:tidewell.hubs[ledger_rig].desc
+#: data/planets.json:tidewell.hubs[corran_rig].desc
 msgid "The old dredging rig. Its crane can lift the silt off the reef."
 msgstr ""
 
-#: data/planets.json:tidewell.hubs[ledger_rig].hint
-msgid "Ledger's rig. Wake the Bucket Crane and it can lift silt instead of ore."
+#: data/planets.json:tidewell.hubs[corran_rig].hint
+msgid "Corran's rig. Wake the Bucket Crane and it can lift silt instead of ore."
 msgstr ""
 
 #: data/planets.json:tidewell.hubs[ore_barge].name
@@ -13522,7 +13522,7 @@ msgid "Far Crane"
 msgstr ""
 
 #: data/planets.json:tidewell.hubs[far_rig].desc
-msgid "Ledger's last rig, at the edge of the charts."
+msgid "Corran's last rig, at the edge of the charts."
 msgstr ""
 
 #: data/planets.json:tidewell.tagline

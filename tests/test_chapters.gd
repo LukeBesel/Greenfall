@@ -104,7 +104,7 @@ func test_a_planet_without_chapters_shows_none() -> void:
 
 func test_story_steps_find_their_chapter() -> void:
 	var ids: Array = _story_ids()
-	var want: Dictionary = {"dump3": 0, "power": 0, "tower": 1, "glim": 1, "hex": 1, "bench2": 2, "seed": 2, "base2": 2,
+	var want: Dictionary = {"dump3": 0, "power": 0, "tower": 1, "glim": 1, "hex": 1, "bench2": 2, "hex3": 2, "base2": 2,
 		"hub_fly_2": 3, "shuttle": 3, "hub_fly_3": 4, "research1": 4, "hub_wake_4": 4}
 	for id: String in want:
 		assert_eq(Chapters.of_step(ids.find(id), ids, "verdance"), int(want[id]), "%s is in chapter %d" % [id, int(want[id]) + 1])
@@ -173,7 +173,7 @@ func _world_node() -> Node:
 
 ## An Objectives as a load makes it (flags already set), then driven by hand.
 func _objectives(w: Node) -> Objectives:
-	for f: String in ["objectives_v2", "objectives_v3", "objectives_v4", "objectives_journey", "research_grant_v9", "onboard_brief", "wren_briefed"]:
+	for f: String in ["objectives_v2", "objectives_v3", "objectives_v4", "objectives_v5", "objectives_journey", "research_grant_v9", "onboard_brief", "wren_briefed"]:
 		GameState.flags[f] = true
 	var o := Objectives.new()
 	add_child_autofree(o)
@@ -245,7 +245,7 @@ func test_reloading_a_save_mid_chapter_plays_nothing() -> void:
 
 func test_old_save_shows_its_chapter_without_a_moment() -> void:
 	var w: Node = _world_node()
-	GameState.flags["objective_step"] = _story_ids().find("seed")  # a save from before chapters
+	GameState.flags["objective_step"] = _story_ids().find("hex3")  # a save from before chapters
 	var o: Objectives = _objectives(w)
 	assert_eq(o.chapter_label(), "Chapter 3 · The first crew")
 	assert_eq(o._chapter_due, -1)
@@ -255,7 +255,7 @@ func test_old_save_shows_its_chapter_without_a_moment() -> void:
 	card.objectives = o
 	card.refresh(false)
 	assert_eq(card.chapter_text(), "Chapter 3 · The first crew", "the card's small label")
-	assert_eq(card._title.text, ObjectiveCard.title_of(_story()[_story_ids().find("seed")]), "the title is still the step")
+	assert_eq(card._title.text, ObjectiveCard.title_of(_story()[_story_ids().find("hex3")]), "the title is still the step")
 
 
 func test_catch_up_never_fires_a_moment() -> void:

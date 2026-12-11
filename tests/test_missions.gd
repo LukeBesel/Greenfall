@@ -63,7 +63,7 @@ func test_every_mission_on_the_way_out_has_a_reason() -> void:
 func test_parts_rewards_are_shown() -> void:
 	var t: String = GoalsPanel.reward_text({"cubes": 15000, "parts": 40}, 1.0)
 	assert_string_contains(t, "cubes")
-	assert_string_contains(t, "Parts")
+	assert_string_contains(t.to_lower(), "parts")  # main line writes "+40 parts" (L10nFmt)
 	assert_eq(GoalsPanel.reward_text({"parts": 0}, 1.0), "")
 
 

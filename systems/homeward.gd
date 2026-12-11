@@ -44,6 +44,8 @@ static func planet_def(k: int) -> Dictionary:
 static func planet_open(k: int) -> bool:
 	if DevHooks.has("open-planets"):
 		return true
+	if DevHooks.has("close-planets") and k > 0:  # [planets] tests and dev: a one-planet release (every planet after Verdance shut)
+		return false
 	return bool(planet_def(k).get("open", true))
 
 

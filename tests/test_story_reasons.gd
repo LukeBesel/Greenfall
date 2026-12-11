@@ -46,11 +46,10 @@ func test_goal_reason_lookup_order() -> void:
 	assert_eq(why, "Clean ground turns green by itself.")
 	assert_eq(Objectives.goal_reason({"id": "x", "type": "research", "key": "nope"}), "The workbench learns to build something new.")
 	assert_eq(Objectives.goal_reason({"id": "rocket", "type": "districts"}), "Other old bases are waiting to be woken up.")
-	# [one planet] The bases make the signal stronger so the Cradle can come home: no rocket pieces.
-	assert_true(Objectives.goal_reason({"id": "hub_fly_4", "type": "flag"}).contains("tallest mast"))
-	assert_true(Objectives.goal_reason({"id": "hub_wake_2", "type": "flag"}).contains("signal stronger"))  # [v7play] the prefix line; 3-6 have their own
+	# [missions] Each base on the route holds a piece the rocket needs (data/planets.json hubs[].piece).
+	assert_true(Objectives.goal_reason({"id": "hub_fly_4", "type": "flag"}).contains("star chart"))
 	assert_true(Objectives.goal_reason({"id": "hub_wake_3", "type": "flag"}).contains("Gantry Crane"))
-	assert_true(Objectives.goal_reason({"id": "hub_wake_6", "type": "flag"}).contains("six bases awake"))
+	assert_true(Objectives.goal_reason({"id": "hub_wake_6", "type": "flag"}).contains("Tall Stack"))
 	assert_true(Objectives.goal_reason({"id": "rocket_tier_2", "type": "stat"}).contains("more bases"))
 	assert_true(Objectives.goal_reason({"id": "hub_fly_9", "type": "flag"}).contains("bases"))
 

@@ -8,6 +8,7 @@ var _cur: Dictionary
 
 
 func before_each() -> void:
+	DevHooks.args["close-planets"] = true  # [planets] these checks are the one-planet release's: every planet after Verdance shut
 	_flags = GameState.flags.duplicate(true)
 	_stats = GameState.stats.duplicate(true)
 	_cur = GameState.currencies.duplicate()
@@ -17,6 +18,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	DevHooks.args.erase("close-planets")
 	DevHooks.args.erase("open-planets")
 	GameState.flags = _flags
 	GameState.stats = _stats

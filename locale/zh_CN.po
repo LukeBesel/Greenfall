@@ -406,7 +406,7 @@ msgstr "最高等级"
 msgid "Needs the Rocket Cargo research"
 msgstr "需要研究“火箭货运”"
 
-#: automation/rocket_tiers.gd:62 systems/homeward.gd:703
+#: automation/rocket_tiers.gd:62 systems/homeward.gd:705
 msgid "Not enough %s or parts"
 msgstr "%s或零件不足"
 
@@ -1632,13 +1632,13 @@ msgstr[0] "这里的机器人清理了 %d 个六角格。"
 #. %s is an amount of the planet's money with its word ("320 cubes", "320 glass").
 #: robots/sphere/crew_talk.gd:160
 msgid "Your robots here earned %s."
-msgstr ""
+msgstr "这里的机器人赚了 %s。"
 
 #. %d is a number of hexes; %s an amount of the planet's money with its word ("320 cubes").
 #: robots/sphere/crew_talk.gd:162
 msgid "Your robots here cleaned %d hex and earned %s."
 msgid_plural "Your robots here cleaned %d hexes and earned %s."
-msgstr[0] ""
+msgstr[0] "这里的机器人清理了 %d 个六角格，赚了 %s。"
 
 #: robots/sphere/sphere_fleet.gd:68
 msgid "%s %s is built. It starts cleaning."
@@ -2147,91 +2147,91 @@ msgstr "我的引擎坏了。我没法去追你。"
 msgid "Lumi— I will find you— I will find—"
 msgstr "Lumi—我会找到你—我会找—"
 
-#: story/objectives.gd:363
+#: story/objectives.gd:365
 msgid "Reward: %s"
 msgstr "奖励：%s"
 
-#: story/objectives.gd:563
+#: story/objectives.gd:565
 msgid "Clean the hexes round this base."
 msgstr "清理这个基地周围的六角格。"
 
-#: story/objectives.gd:706
+#: story/objectives.gd:708
 msgid "Goal complete  ·  %s"
 msgstr "目标完成  ·  %s"
 
-#: story/objectives.gd:1532
+#: story/objectives.gd:1534
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "打包机装好了。装满胸舱，然后按 [%s] 压一个捆包。"
 
-#: story/objectives.gd:1569 story/objectives.gd:1860 tools/walk_opening.gd:1092
+#: story/objectives.gd:1571 story/objectives.gd:1862 tools/walk_opening.gd:1092
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "你的胸舱满了。按 [%s] 压一个捆包。"
 
-#: story/objectives.gd:1602
+#: story/objectives.gd:1604
 msgid "A robot part is buried nearby. Follow the BURIED PART reading. It beeps when you stand on it."
 msgstr "附近埋着一个机器人零件。跟着“埋藏零件”的读数走。站到它上面时会响。"
 
-#: story/objectives.gd:1604
+#: story/objectives.gd:1606
 msgid "A robot part is buried nearby. Walk toward it. When it beeps, dig."
 msgstr "附近埋着一个机器人零件。朝它走。响了就挖。"
 
-#: story/objectives.gd:1861
+#: story/objectives.gd:1863
 msgid "Your chest is full. Bring it to the bin."
 msgstr "你的胸舱满了。带到垃圾桶去。"
 
-#: story/objectives.gd:1879 story/objectives.gd:1920
+#: story/objectives.gd:1881 story/objectives.gd:1922
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr "太重了。去工作台购买举升力。"
 
-#: story/objectives.gd:1890
+#: story/objectives.gd:1892
 msgid "Your chest is full. %s has a bin too."
 msgstr "你的储物舱满了。%s 也有垃圾箱。"
 
-#: story/objectives.gd:1894
+#: story/objectives.gd:1896
 msgid "Carry your bale on to %s. It has a scale."
 msgstr "把草捆带到 %s。那里有秤。"
 
-#: story/objectives.gd:1898
+#: story/objectives.gd:1900
 msgid "Your chest is full. Follow the beam to this base's bin."
 msgstr "你的储物舱满了。跟着光束去这个基地的垃圾桶。"
 
-#: story/objectives.gd:1898
+#: story/objectives.gd:1900
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "你的胸舱满了。回家吧：垃圾桶就在高高的烟柱下面。"
 
-#: story/objectives.gd:1904 tools/walk_travel.gd:410
+#: story/objectives.gd:1906 tools/walk_travel.gd:410
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "把垃圾块搬到这个基地垃圾桶旁的秤上。"
 
-#: story/objectives.gd:1907
+#: story/objectives.gd:1909
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "把捆包搬回家：秤就在高高的烟柱下面。"
 
-#: story/objectives.gd:1913 ui/settings_panel.gd:873
+#: story/objectives.gd:1915 ui/settings_panel.gd:873
 msgid "Carry your bale to the scale by the bin."
 msgstr "把捆包搬到垃圾桶旁边的秤上。"
 
-#: story/objectives.gd:1926 ui/list_detail.gd:939
+#: story/objectives.gd:1928 ui/list_detail.gd:939
 msgid "Dig up parts, or find them in trash."
 msgstr "挖出零件，或者在垃圾里找。"
 
-#: story/objectives.gd:1935
+#: story/objectives.gd:1937
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "火箭停在发射台上。目的地列表的第一项就是家。"
 
-#: story/objectives.gd:1936
+#: story/objectives.gd:1938
 msgid "Head home: follow the beam to the tall smoke."
 msgstr "回家吧：跟着光柱走到高高的烟柱那里。"
 
-#: story/objectives.gd:1947
+#: story/objectives.gd:1949
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "这里没有东西可捡。走到垃圾更多的地方去。"
 
-#: story/objectives.gd:2034 ui/rocket_picker.gd:153
+#: story/objectives.gd:2036 ui/rocket_picker.gd:153
 msgid "%.1f km"
 msgstr "%.1f 公里"
 
-#: story/objectives.gd:2035
+#: story/objectives.gd:2037
 msgid "%d m"
 msgstr "%d 米"
 
@@ -2762,67 +2762,67 @@ msgstr "原来是这个信号：一个藏着稀有零件的储藏点。%s"
 msgid "The signal faded. The part is still down there; the detector will find it."
 msgstr "信号消失了。零件还在下面；探测器会找到它的。"
 
-#: systems/homeward.gd:216
+#: systems/homeward.gd:218
 msgid "Wake %d old bases on %s to level %d (%d so far)"
 msgstr "唤醒 %d 座旧基地(%s)到 %d 级(已完成 %d 座)"
 
-#: systems/homeward.gd:218
+#: systems/homeward.gd:220
 msgid "Restore %s to %d%% (%d%%) or get a base to level %d"
 msgstr "将 %s 恢复到 %d%%（%d%%），或把一座基地升到 %d 级"
 
-#: systems/homeward.gd:219
+#: systems/homeward.gd:221
 msgid "Restore %s to %d%% (%d%%)"
 msgstr "将 %s 恢复到 %d%%（%d%%）"
 
-#: systems/homeward.gd:226
+#: systems/homeward.gd:228
 msgid "Restore another planet to %d%% (best %d%%)"
 msgstr "将另一颗星球恢复到 %d%%（最高 %d%%）"
 
-#: systems/homeward.gd:274
+#: systems/homeward.gd:276
 msgid "Clean %d%% of %s (%d%% now)"
 msgstr "目标%d%%：清理%s（现在%d%%）"
 
-#: systems/homeward.gd:339
+#: systems/homeward.gd:341
 msgid "Needs %s: found on %s"
 msgstr "需要 %s：在 %s 上找到"
 
-#: systems/homeward.gd:527
+#: systems/homeward.gd:529
 msgid "New tech: %s. %s"
 msgstr "新技术：%s。%s"
 
-#: systems/homeward.gd:582
+#: systems/homeward.gd:584
 msgid "Needs the %s drive"
 msgstr "需要 %s 推进器"
 
-#: systems/homeward.gd:586
+#: systems/homeward.gd:588
 msgid "No chart yet: restore %s to %d%%"
 msgstr "还没有星图：把 %s 恢复到 %d%%"
 
-#: systems/homeward.gd:687
+#: systems/homeward.gd:689
 msgid "The Homeward rocket is built"
 msgstr "归乡火箭已建成"
 
-#: systems/homeward.gd:690 systems/museum.gd:122
+#: systems/homeward.gd:692 systems/museum.gd:122
 msgid "The Cradle has to answer first (Cradle Returns)"
 msgstr "Cradle 号得先回应（Cradle号归来）"
 
-#: systems/homeward.gd:695
+#: systems/homeward.gd:697
 msgid "Needs full fuel and power. %s"
 msgstr "需要燃料和能量都满。%s"
 
-#: systems/homeward.gd:697
+#: systems/homeward.gd:699
 msgid "Needs %d planet relics (%d)"
 msgstr "需要 %d 件星球遗物（%d）"
 
-#: systems/homeward.gd:699
+#: systems/homeward.gd:701
 msgid "Restore every planet first (%d%%)"
 msgstr "先恢复每一个星球（%d%%）"
 
-#: systems/homeward.gd:701
+#: systems/homeward.gd:703
 msgid "Build it at Verdance's Cradle Returns"
 msgstr "在 Verdance 的 Cradle号归来建造"
 
-#: systems/homeward.gd:719
+#: systems/homeward.gd:721
 msgid "Rocket drive built: %s."
 msgstr "火箭推进器已建成：%s。"
 
@@ -5061,7 +5061,7 @@ msgstr "   ·   已过时"
 
 #: ui/globe_view.gd:662
 msgid "New map      %s"
-msgstr ""
+msgstr "新地图      %s"
 
 #: ui/globe_view.gd:682 ui/globe_view.gd:691 ui/system_map.gd:790
 msgid "%d%% clean"
@@ -13346,8 +13346,8 @@ msgid "Hall Tank"
 msgstr ""
 
 #: data/planets.json:rime.hubs[mess_hall].desc data/planets.json:rime.hubs[ferry_cut].desc
-msgid "An old station off the route. Wake it for Seeds."
-msgstr "航线之外的一座旧清理站。唤醒它可以得到种子。"
+msgid "An old station off the route. Wake it for parts."
+msgstr ""
 
 #: data/planets.json:rime.hubs[ice_road].name
 msgid "Ice Road Halt"
@@ -13545,20 +13545,20 @@ msgstr ""
 msgid "The north quay. The Quay Pump can push clean water back into the mangroves."
 msgstr ""
 
-#: data/planets.json:tidewell.hubs[ledger_rig].name
-msgid "Ledger Rig"
+#: data/planets.json:tidewell.hubs[corran_rig].name
+msgid "Corran Rig"
 msgstr ""
 
-#: data/planets.json:tidewell.hubs[ledger_rig].landmark.name
+#: data/planets.json:tidewell.hubs[corran_rig].landmark.name
 msgid "Bucket Crane"
 msgstr ""
 
-#: data/planets.json:tidewell.hubs[ledger_rig].desc
+#: data/planets.json:tidewell.hubs[corran_rig].desc
 msgid "The old dredging rig. Its crane can lift the silt off the reef."
 msgstr ""
 
-#: data/planets.json:tidewell.hubs[ledger_rig].hint
-msgid "Ledger's rig. Wake the Bucket Crane and it can lift silt instead of ore."
+#: data/planets.json:tidewell.hubs[corran_rig].hint
+msgid "Corran's rig. Wake the Bucket Crane and it can lift silt instead of ore."
 msgstr ""
 
 #: data/planets.json:tidewell.hubs[ore_barge].name
@@ -13682,7 +13682,7 @@ msgid "Far Crane"
 msgstr ""
 
 #: data/planets.json:tidewell.hubs[far_rig].desc
-msgid "Ledger's last rig, at the edge of the charts."
+msgid "Corran's last rig, at the edge of the charts."
 msgstr ""
 
 #: data/planets.json:tidewell.tagline
@@ -18052,6 +18052,9 @@ msgstr "资金耗尽时，那座龙门吊把采矿船队拆成了废铁。方舟
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "一个锈蚀世界，绿了。老吊车脚下开着花。账本合上了，{name}。我们把它平了。"
+
+#~ msgid "An old station off the route. Wake it for Seeds."
+#~ msgstr "航线之外的一座旧清理站。唤醒它可以得到种子。"
 
 #~ msgid "Not enough cubes or parts."
 #~ msgstr "方块或零件不足。"

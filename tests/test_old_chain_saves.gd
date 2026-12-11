@@ -64,8 +64,8 @@ func _id(i: int) -> String:
 
 
 func test_the_chain_is_the_one_these_saves_map_onto() -> void:
-	assert_eq(_now, ["dump3", "compartment", "baler", "power", "tower", "glim", "hex", "bench2", "robot", "hex3", "robot2", "haul",
-		"hex10", "base2", "hub_fly_2", "hub_wake_2", "shuttle", "hub_fly_3", "hub_wake_3", "tower2", "research1", "hex20",
+	assert_eq(_now, ["dump3", "compartment", "baler", "power", "tower", "glim", "hex", "bench2", "robot", "hex3", "robot2", "hex10",
+		"haul", "base2", "hub_fly_2", "hub_wake_2", "shuttle", "hub_fly_3", "hub_wake_3", "tower2", "research1", "hex20",
 		"rocket_tier_2", "base3", "hub_fly_4", "hub_wake_4"] as Array[String], "this file's tables are written for this chain")
 
 
@@ -73,7 +73,7 @@ func test_the_chain_is_the_one_these_saves_map_onto() -> void:
 func test_main_line_saves_land_on_the_step_they_had_not_finished() -> void:
 	var want: Dictionary = {"dump3": "dump3", "compartment": "compartment", "scoop_size": "baler", "baler": "baler",
 		"power": "power", "tower": "tower", "glim": "glim", "hex": "hex", "bench2": "bench2", "robot": "robot",
-		"hex2": "hex3", "hex3": "hex3", "seed": "robot2", "robot2": "robot2", "haul": "haul", "hex10": "hex10",
+		"hex2": "hex3", "hex3": "hex3", "seed": "robot2", "robot2": "robot2", "haul": "hex10", "hex10": "hex10",  # [v13goals] ten hexes come before the Haul Bug now: a save on the Haul Bug owes them first
 		"map": "base2", "base2": "base2",
 		"shuttle": "hub_fly_2",  # saving up for the rocket at home: the walk to Garden Row now
 		"hub_fly_2": "hub_fly_2",  # the rocket stands at home: it flies there (see the rocket test)

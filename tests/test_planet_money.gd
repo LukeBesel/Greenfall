@@ -147,7 +147,7 @@ func test_the_profile_world_names_the_planet() -> void:
 
 func test_the_balance_id_stays_cubes() -> void:
 	PlanetCfg.current = "ochre"
-	assert_eq(Currencies.IDS, ["cubes", "parts", "seeds"] as Array[String])
+	assert_eq(Currencies.IDS, ["cubes", "parts"] as Array[String])  # [v13goals] no seeds on the main line
 	assert_false(Currencies.is_currency("glass"))
 	assert_eq(str(Currencies.def("cubes").get("id", "")), "cubes")
 	assert_eq(str(Currencies.local_def("anvil").get("id", "")), "cubes")
@@ -156,9 +156,8 @@ func test_the_balance_id_stays_cubes() -> void:
 	assert_almost_eq(GameState.get_currency("cubes").to_float(), before + 10.0, 0.001, "Glass is paid into the cubes balance")
 	GameState.spend("cubes", BigNum.from_float(10.0))
 	assert_almost_eq(GameState.get_currency("cubes").to_float(), before, 0.001)
-	# Parts and seeds keep their own names on every planet.
+	# Parts keep their own name on every planet.
 	assert_eq(Currencies.display_name("parts"), "Parts")
-	assert_eq(Currencies.display_name("seeds"), "Seeds")
 
 
 func test_refusals_name_the_planet_money_and_still_read_as_not_enough() -> void:
@@ -166,7 +165,6 @@ func test_refusals_name_the_planet_money_and_still_read_as_not_enough() -> void:
 	var lack: String = TranslationServer.translate("Not enough %s or parts.") % Currencies.local_unit()
 	assert_eq(lack, "Not enough ice or parts.")
 	assert_true(HubBuilds.not_enough(lack), "the bench still shows the cost for it")
-	assert_true(HubBuilds.not_enough(TranslationServer.translate("Not enough %s, parts or seeds") % Currencies.local_unit()))
 	PlanetCfg.current = "verdance"
 	assert_eq(TranslationServer.translate("Not enough %s") % Currencies.local_unit(), "Not enough cubes", "Verdance reads as before")
 	assert_true(CrewTalk.away_text(3, 320.0).ends_with("earned 320 cubes."))

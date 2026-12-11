@@ -369,7 +369,7 @@
         },
         "desc": "Fishing huts on a frozen lake. Under the ice, the water moves.",
         "gift": {
-          "seeds": 40
+          "parts": 40
         }
       },
       {
@@ -420,7 +420,7 @@
         },
         "desc": "Domes kept warm by the springs. The first green on Rime.",
         "gift": {
-          "seeds": 80
+          "parts": 80
         }
       },
       {
@@ -486,9 +486,9 @@
           "kind": "water_tower",
           "name": "Hall Tank"
         },
-        "desc": "An old station off the route. Wake it for Seeds.",
+        "desc": "An old station off the route. Wake it for parts.",
         "gift": {
-          "seeds": 100
+          "parts": 100
         }
       },
       {
@@ -537,9 +537,9 @@
           "kind": "lighthouse",
           "name": "Ferry Lantern"
         },
-        "desc": "An old station off the route. Wake it for Seeds.",
+        "desc": "An old station off the route. Wake it for parts.",
         "gift": {
-          "seeds": 120
+          "parts": 120
         }
       },
       {
@@ -693,7 +693,7 @@
        "desc": "A spring under a glass dome. The first green on Ochre could start here.",
        "reason": "There is water under that dome. Water means green, even here.",
        "hint": "Spring Terraces. Clear the terraces and open the spring.",
-       "gift": {"seeds": 20, "cubes": 1500}},
+       "gift": {"cubes": 1500}},
       {"site": 3, "order": 4, "id": "bench_cut", "prefab": "hub_base", "variant": "bench", "name": "Bench Cut",
        "landmark": {"name": "Wind Pump"},
        "desc": "The steps of the first pit. A wind pump still stands on the top bench.",
@@ -727,13 +727,13 @@
   "tidewell": {
     "globe": {"radius": 1.3, "frequency": 166, "hub_count": 12},
     "name": "Tidewell",
-    "_doc_hubs": "[planet-tidewell] Tidewell's bases (branch game/planet-tidewell): an ocean world of island towns, rigs and moorings. Each hub names its own prefab from sites (planet/planets/tidewell/sites.gd); hubs[].variant dresses one prefab differently per base. Main path 6: Saltpan Landing (home), North Quay, Ledger Rig, the Ore Barge, Coral Reach, Bell Moorings; six optional places after. Money here is Salt (data/currencies.json local).",
+    "_doc_hubs": "[planet-tidewell] Tidewell's bases (branch game/planet-tidewell): an ocean world of island towns, rigs and moorings. Each hub names its own prefab from sites (planet/planets/tidewell/sites.gd); hubs[].variant dresses one prefab differently per base. Main path 6: Saltpan Landing (home), North Quay, Corran Rig, the Ore Barge, Coral Reach, Bell Moorings; six optional places after. Money here is Salt (data/currencies.json local).",
     "chain": "res://data/chains/tidewell.json",
     "hub_defaults": {"main_path": 6, "clean_hexes": 5, "build": []},
     "hubs": [
       {"site": 0, "order": 1, "id": "saltpan_landing", "home": true, "name": "Saltpan Landing", "prefab": "hub_stilts", "variant": "home", "town": "harbour", "landmark": {"kind": "lighthouse", "name": "Pan Light"}, "desc": "Home on Tidewell. Salt pans, a stilt yard and the rocket's pad."},
       {"site": 1, "order": 2, "id": "north_quay", "name": "North Quay", "prefab": "hub_raft", "variant": "quay", "town": "harbour", "landmark": {"kind": "windpump", "name": "Quay Pump"}, "desc": "The harbour town. Someone planted mangroves here before they left.", "gift": {"parts": 200}, "hint": "The north quay. The Quay Pump can push clean water back into the mangroves.", "reason": "The harbour radio said they planted mangroves on the north quay. Someone asked us to check."},
-      {"site": 2, "order": 3, "id": "ledger_rig", "name": "Ledger Rig", "prefab": "dredge_rig", "town": "industrial", "landmark": {"kind": "crane", "name": "Bucket Crane"}, "desc": "The old dredging rig. Its crane can lift the silt off the reef.", "gift": {"parts": 300}, "hint": "Ledger's rig. Wake the Bucket Crane and it can lift silt instead of ore.", "reason": "This rig dug the seabed bare. Its crane can put some of it back."},
+      {"site": 2, "order": 3, "id": "corran_rig", "name": "Corran Rig", "prefab": "dredge_rig", "town": "industrial", "landmark": {"kind": "crane", "name": "Bucket Crane"}, "desc": "The old dredging rig. Its crane can lift the silt off the reef.", "gift": {"parts": 300}, "hint": "Corran's rig. Wake the Bucket Crane and it can lift silt instead of ore.", "reason": "This rig dug the seabed bare. Its crane can put some of it back."},
       {"site": 3, "order": 4, "id": "ore_barge", "name": "The Ore Barge", "prefab": "wreck", "town": "harbour", "landmark": {"kind": "smokestack", "name": "Barge Stack"}, "desc": "A half-sunk ore barge on a sandbar. Its hoppers would make good planters.", "gift": {"cubes": 20000, "parts": 200}, "hint": "The ore barge. Clear its decks and the hoppers can hold soil.", "reason": "The barge still leaks. Stop it and the sandbar can grow again."},
       {"site": 4, "order": 5, "id": "coral_reach", "name": "Coral Reach", "prefab": "reef_garden", "town": "harbour", "landmark": {"kind": "radio_mast", "name": "Reef Beacon"}, "desc": "Bleached coral under ghost nets. Clear water lets it come back.", "gift": {"parts": 300}, "hint": "The reef. Lift the nets and the Reef Beacon will call the fish back.", "reason": "Clean water reaches the reef from here. The fish follow the water."},
       {"site": 5, "order": 6, "id": "bell_moorings", "name": "Bell Moorings", "prefab": "buoy_field", "town": "harbour", "landmark": {"kind": "lighthouse", "name": "Bell Buoy"}, "desc": "Rows of mooring buoys strung with nets. The bell buoy still rings in a swell.", "gift": {"cubes": 40000, "parts": 400}, "hint": "The moorings. Wake the Bell Buoy and every boat on Tidewell can find its way.", "reason": "Ring the bell buoy and the whole sea hears it. The last stop before we can leave."},
@@ -742,7 +742,7 @@
       {"site": 8, "order": 9, "id": "kelp_shallows", "name": "Kelp Shallows", "prefab": "reef_garden", "variant": "kelp", "town": "harbour", "landmark": {"kind": "radio_mast", "name": "Kelp Mast"}, "desc": "Shallow water where the kelp beds were dredged away.", "gift": {"parts": 150}},
       {"site": 9, "order": 10, "id": "tern_rocks", "name": "Tern Rocks", "prefab": "buoy_field", "variant": "rocks", "town": "harbour", "landmark": {"kind": "lighthouse", "name": "Tern Light"}, "desc": "Bare rocks with a small light. Seabirds nested here once.", "gift": {"parts": 150}},
       {"site": 10, "order": 11, "id": "sunk_pier", "name": "Sunk Pier", "prefab": "wreck", "variant": "pier", "town": "harbour", "landmark": {"kind": "smokestack", "name": "Pier Stack"}, "desc": "A cannery pier that slid into the sea.", "gift": {"parts": 150}},
-      {"site": 11, "order": 12, "id": "far_rig", "name": "Far Rig", "prefab": "dredge_rig", "variant": "far", "town": "industrial", "landmark": {"kind": "crane", "name": "Far Crane"}, "desc": "Ledger's last rig, at the edge of the charts.", "gift": {"parts": 200}}
+      {"site": 11, "order": 12, "id": "far_rig", "name": "Far Rig", "prefab": "dredge_rig", "variant": "far", "town": "industrial", "landmark": {"kind": "crane", "name": "Far Crane"}, "desc": "Corran's last rig, at the edge of the charts.", "gift": {"parts": 200}}
     ],
     "world_type": "ocean_world",
     "env": "res://planet/planets/tidewell/env.gd",

@@ -21,6 +21,7 @@ var _files: Dictionary
 
 
 func before_each() -> void:
+	DevHooks.args["close-planets"] = true  # [planets] these checks are the one-planet release's: every planet after Verdance shut
 	_profile = CradleMode.profile.duplicate(true)
 	_flags = GameState.flags.duplicate(true)
 	_stats = GameState.stats.duplicate(true)
@@ -38,6 +39,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	DevHooks.args.erase("close-planets")
 	DevHooks.args.erase("open-planets")
 	CradleMode.profile = _profile
 	GameState.flags = _flags
@@ -197,6 +199,8 @@ func test_research_for_other_planets_is_not_listed() -> void:
 
 
 func test_the_six_bases_give_signal_not_rocket_pieces() -> void:
+	pending("[missions] Lucas, 8 Dec: the bases hold the rocket's pieces (the failed-rocket story), not only signal; this one-planet text check is retired")
+	return
 	var n: int = 0
 	for e: Dictionary in HubPlan.entries("verdance"):
 		var site: int = int(e["site"])
@@ -212,6 +216,8 @@ func test_the_six_bases_give_signal_not_rocket_pieces() -> void:
 
 
 func test_card_reasons_and_story_steps_stay_on_verdance() -> void:
+	pending("[missions] Lucas, 8 Dec: the bases hold the rocket's pieces (the failed-rocket story), not only signal; this one-planet text check is retired")
+	return
 	var gr: Dictionary = Economy.read_json("res://data/story_reasons.json")["goal_reasons"]
 	for k: String in gr["by_id"]:
 		if Homeward.goal_hidden(k):
