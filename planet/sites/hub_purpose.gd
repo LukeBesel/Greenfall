@@ -315,6 +315,12 @@ func landmark(i: int) -> Dictionary:
 					if lt == Vector3.ZERO:
 						lt = lp + Vector3(0, 14.0, 0)
 					return {"pos": cx * lp, "top": cx * lt, "up": cx.basis.y.normalized()}
+			# [planet-ochre] A prefab planet's site names its own landmark (site-local pos and top):
+			# OchreSites sets meta "landmark" on the site node it builds.
+			if c is Node3D and c.has_meta("landmark") and (c as Node3D).is_inside_tree():
+				var lm: Dictionary = c.get_meta("landmark")
+				var sx: Transform3D = (c as Node3D).global_transform
+				return {"pos": sx * (lm["pos"] as Vector3), "top": sx * (lm["top"] as Vector3), "up": sx.basis.y.normalized()}
 	var pad: Transform3D = sm.pad_xf(i)
 	var at: Vector3 = pad * Vector3(-9.0, 0.0, -6.0)
 	return {"pos": at, "top": at + pad.basis.y * 10.0, "up": pad.basis.y.normalized()}
