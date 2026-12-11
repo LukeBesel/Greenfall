@@ -75,6 +75,12 @@ primitives do, and are what the tables below use. On real hardware use the same 
 - `--scene-stats[=S]` (headless works): `tools/scene_stats.gd` census per top-level node:
   visible geometry nodes, MultiMesh instances, surfaces, shadow casters, an estimated draw
   count and triangles. `STATS_SPLIT=City` breaks one group down by node name.
+- `--tex-census[=S]` (rendered for real VRAM numbers): `tools/tex_census.gd` lists every texture
+  the scene draws (and, as `held:`, those only the model caches keep loaded) with size, format,
+  mipmaps and GPU bytes, then the renderer's texture / buffer / video memory, static memory and
+  RSS. `TEX_CENSUS_ALL=1` lists all, `TEX_CENSUS_MESH=1` adds mesh and collision-shape bytes.
+  Every 3D texture should show a block format (DXT1 / RGTC / DXT5) with mips: a vendor texture
+  imported as `compress/mode=0` is 4 MB of uncompressed RGBA per 1K map on the GPU, with no mips.
 - Late game: `--future=5 --hub-level=5` (every hex Thriving, base level 5).
 - Presets: `--quality=0..3`; Deck screen: `--resolution 1280x800`, `--ui-scale=1.1`.
 - Controller / layout audit: `--pad-audit` (headless) opens every screen, checks focus

@@ -46,6 +46,7 @@ extends Node
 ##           after --design-unlock-at=S s (systems/designs.gd)
 ##   --pad-audit        [deck] open every screen pad-only and check focus reachability + B to close
 ##   --scene-stats[=S]  [deck] print a geometry census (tools/scene_stats.gd) after S s (headless ok)
+##   --tex-census[=S]   [mem] print a texture and memory census (tools/tex_census.gd) after S s (rendered for VRAM)
 ##   --objective=N --objective-clean=F --near-part --hints-full --requests-unlocked --detector-on --signal-tower=N  [onboard] story objectives (shots)
 ##   --tab=contracts    with --open=upgrades: the Requests board and its reward track [money] (--contracts-sample fills it)
 ##   [hud] --lumi-level=N start at Lumi Level N; --lumi-xp=N grant N XP; --lumi-levelup=S level up S s after start
@@ -85,6 +86,7 @@ var _perf_frames: int = 0
 var _perf_wall: float = 0.0
 var _stats_done: bool = false  # [deck]
 var _garden_done: bool = false  # [green]
+var _tex_done: bool = false  # [mem]
 var _nan_t: float = 0.0  # [v7play] --nan-probe
 
 
@@ -202,6 +204,9 @@ func _process(delta: float) -> void:
 	if has("scene-stats") and _elapsed >= get_f("scene-stats", 4.0) and not _stats_done:  # [deck] geometry census
 		_stats_done = true
 		SceneStats.print_census(get_tree().current_scene)
+	if has("tex-census") and _elapsed >= get_f("tex-census", 60.0) and not _tex_done:  # [mem] texture / memory census
+		_tex_done = true
+		TexCensus.print_census(get_tree().root)
 	if has("garden-report") and _elapsed >= get_f("garden-report", 4.0) and not _garden_done:  # [green]
 		_garden_done = true
 		if get_tree().current_scene and get_tree().current_scene.get("garden") != null:
