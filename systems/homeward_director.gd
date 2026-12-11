@@ -213,7 +213,7 @@ static func registry_entry(id: String) -> Dictionary:
 ## part of v6story's exit beat, so it is said once.
 func _leave_line() -> void:
 	var k: int = Homeward.current_planet()
-	var lv: Variant = Homeward.planet_def(k).get("leave", {})
+	var lv: Variant = Homeward.leave_def(k)
 	print("[home] leave gate open on %s at %.1f min" % [str(Homeward.planet_def(k).get("id", "")), float(GameState.stats.get("time_played", 0.0)) / 60.0])
 	if not (lv is Dictionary) or str((lv as Dictionary).get("toast", "")) == "":
 		return

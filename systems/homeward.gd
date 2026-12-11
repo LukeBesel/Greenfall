@@ -232,21 +232,34 @@ static func progress_blocker(nd: Dictionary) -> String:
 ## [v6pace] The base level on planet k that opens the way onward (data/homeward.json
 ## planets[k].leave.base_level), or `fallback` when the planet names none.
 static func leave_base_level(k: int, fallback: int = 0) -> int:
-	var lv: Variant = planet_def(k).get("leave", {})
+	var lv: Variant = leave_def(k)
 	return int((lv as Dictionary).get("base_level", fallback)) if lv is Dictionary else fallback
+
+
+## [planets] Planet k's leave gate (data/homeward.json planets[k].leave). While the planet after it
+## is shut (a one-planet release: "open": false, or --close-planets) its leave.closed block is the
+## gate instead: on Verdance the six stations that call the Cradle home, as before the planets opened.
+static func leave_def(k: int) -> Dictionary:
+	var lv: Variant = planet_def(k).get("leave", {})
+	if not (lv is Dictionary):
+		return {}
+	var cl: Variant = (lv as Dictionary).get("closed", null)
+	if cl is Dictionary and k >= 0 and k + 1 < planets().size() and not planet_open(k + 1):
+		return cl
+	return lv
 
 
 ## [v6pace] Whether planet k's drive also opens from its restoration % (requires_planet_pct) when the
 ## planet names a stations gate (planets[k].leave.pct_opens, default true).
 static func leave_pct_opens(k: int) -> bool:
-	var lv: Variant = planet_def(k).get("leave", {})
+	var lv: Variant = leave_def(k)
 	return bool((lv as Dictionary).get("pct_opens", true)) if lv is Dictionary else true
 
 
 ## [v6pace] (hubs, level): planet k's leave gate by hubs restored (planets[k].leave.hubs hubs at
 ## leave.hub_level or better), (0, 0) when it names none.
 static func leave_hubs(k: int) -> Vector2i:
-	var lv: Variant = planet_def(k).get("leave", {})
+	var lv: Variant = leave_def(k)
 	if not (lv is Dictionary) or int((lv as Dictionary).get("hubs", 0)) <= 0:
 		return Vector2i.ZERO
 	return Vector2i(int((lv as Dictionary)["hubs"]), int((lv as Dictionary).get("hub_level", 2)))
@@ -255,7 +268,7 @@ static func leave_hubs(k: int) -> Vector2i:
 ## [planets] Planet k's clean share that opens the way onward (data/homeward.json planets[k].leave.pct,
 ## the HUD planet %: SiteManager.planet_fraction), 0 when the planet names none (old gates apply).
 static func leave_pct(k: int) -> float:
-	var lv: Variant = planet_def(k).get("leave", {})
+	var lv: Variant = leave_def(k)
 	return float((lv as Dictionary).get("pct", 0.0)) if lv is Dictionary else 0.0
 
 
@@ -569,7 +582,7 @@ static func charted(k: int, pcts: Array) -> bool:
 	# chart_at. Verdance's % is its Bloom Core charge, which is not tied to the stations.
 	if leave_pct(k - 1) > 0.0:  # [planets] the previous planet's clean share charts the way (pcts = planet_clean)
 		return float(pcts[k - 1]) >= leave_pct(k - 1) - 0.0001
-	var lv: Variant = planet_def(k - 1).get("leave", {})
+	var lv: Variant = leave_def(k - 1)
 	if lv is Dictionary and str((lv as Dictionary).get("chart", "")) == "leave" and beat_done(StoryArc.exit_beat(k - 1)):
 		return true
 	return float(pcts[k - 1]) >= float(cfg().get("chart_at", 0.5)) - 0.0001
