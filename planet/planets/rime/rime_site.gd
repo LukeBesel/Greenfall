@@ -8,7 +8,8 @@ extends TidewellEnv
 ##     site_id      one of SITES
 ##     stage        0 ruin, 1 restored, 2 futuristic
 ##     restoration  0..1: rust, moss, thawed pools, lit windows
-##     opts         {"radius": m (ground patch), "seed": int}
+##     opts         {"radius": m (ground patch), "seed": int, "hub": {"variant": 0|1}} (SiteBuilders.site_opts)
+##   anchors() -> {name: [Vector3, yaw]}: the base's clear, flat yard spots (SitePrefab reads it).
 ##   set_state(stage, restoration) re-dresses a built site.
 ## Sites: hub_camp (the drill camp: cabins on skids, greenhouse dome, tanks, comms mast, snowcat),
 ## derrick (a Ledger core-drill derrick frozen into the ice), borehole (the shaft with its
@@ -22,6 +23,16 @@ const SITES: Dictionary = {
 	"derrick": {"kind": "landmark", "radius": 42.0, "pad": 12.0},
 	"borehole": {"kind": "landmark", "radius": 46.0, "pad": 18.0},
 	"hot_springs": {"kind": "landmark", "radius": 40.0, "pad": 9.0},
+	# Hub bases built by RimeBases (rime_bases.gd): a standard yard (anchors()) round the centre,
+	# the base's own feature round it, flattened ground under every structure.
+	"hub_springs": {"kind": "hub", "radius": 44.0, "pad": 12.0},
+	"hub_derrick": {"kind": "hub", "radius": 44.0, "pad": 12.0},
+	"hub_lake": {"kind": "hub", "radius": 44.0, "pad": 12.0},
+	"hub_melt": {"kind": "hub", "radius": 44.0, "pad": 12.0},
+	"hub_borehole": {"kind": "hub", "radius": 46.0, "pad": 12.0},
+	"hub_glasshouse": {"kind": "hub", "radius": 44.0, "pad": 12.0},
+	"hub_depot": {"kind": "hub", "radius": 44.0, "pad": 12.0},
+	"hub_relay": {"kind": "hub", "radius": 44.0, "pad": 12.0},
 }
 const ICE_SHADER := preload("res://planet/planets/rime/rime_ice.gdshader")
 const PROP_ICE_SHADER := preload("res://planet/planets/rime/rime_prop_ice.gdshader")
@@ -37,11 +48,20 @@ var _pools_mi: Array[MeshInstance3D] = []
 var _steam: Array[CPUParticles3D] = []
 var _decks: Array[Vector3] = []
 var _ice_b: Dictionary = {}  # group -> PropBatch.Batch of glassy ice (custom material, not kit)
+## Per-hub re-dress (opts.hub.variant): 1 mirrors and turns the feature layout, swaps paints/props.
+var variant: int = 0
+## Flattened discs (x, z, radius) under structures: the drift noise fades out over them.
+var _flat: Array[Vector3] = []
+## Keep-clear discs (x, z, radius) round the anchors: no clutter, no props.
+var _keep: Array[Vector3] = []
+var _anchor_d: Dictionary = {}
 
 
 static func place(p_site: String, root: Node3D, p_stage: int = 0, p_restoration: float = 0.0, opts: Dictionary = {}) -> RimeHubSite:
 	var s := RimeHubSite.new()
 	s.name = "RimeSite_" + p_site
+	var hub: Variant = opts.get("hub", {})
+	s.variant = int((hub as Dictionary).get("variant", opts.get("variant", 0))) if hub is Dictionary else int(opts.get("variant", 0))
 	root.add_child(s)
 	s._make(p_site, int(opts.get("seed", hash(p_site) % 100000)), float(opts.get("radius", float(SITES.get(p_site, {}).get("radius", 44.0)))))
 	s.set_state(p_stage, p_restoration)
@@ -71,6 +91,10 @@ func _make(p_site: String, seed_v: int, r: float) -> void:
 		n.name = g.capitalize()
 		add_child(n)
 		_groups[g] = n
+	if site_id == "hub_camp":
+		_camp_anchors()
+	elif RimeBases.has(site_id):
+		RimeBases.plan(self)
 	_ground()
 	_pad_dressing()
 	_ice_rocks()
@@ -83,6 +107,9 @@ func _make(p_site: String, seed_v: int, r: float) -> void:
 			_site_borehole()
 		"hot_springs":
 			_site_springs()
+		_:
+			if RimeBases.has(site_id):
+				RimeBases.build(self)
 	for g: String in _ice_b:
 		(_ice_b[g] as PropBatch.Batch).flush(_groups[g])
 
@@ -111,6 +138,8 @@ func set_state(p_stage: int, p_restoration: float) -> void:
 func _hm(x: float, z: float) -> Array:
 	var d: float = Vector2(x, z).length()
 	var pad: float = smoothstep(pad_r, pad_r + 7.0, d)
+	for f: Vector3 in _flat:
+		pad = minf(pad, smoothstep(f.z, f.z + 4.5, Vector2(x - f.x, z - f.y).length()))
 	var edge: float = 1.0 - smoothstep(radius * 0.8, radius, d)
 	var n: float = _hn.get_noise_2d(x, z)
 	var rg: float = _rn.get_noise_2d(x * 1.3, z)
@@ -215,6 +244,9 @@ func _pad_dressing() -> void:
 	var o := Vector3.ZERO
 	var bs := Basis()
 	var n: int = int(pad_r * pad_r * 0.06)
+	if RimeBases.has(site_id):
+		n = 0
+		RimeBases.yard_plates(self, a)
 	for k: int in n:
 		var ang: float = _rng.randf() * TAU
 		var d: float = sqrt(_rng.randf()) * pad_r * 0.9
@@ -245,6 +277,8 @@ func _ice_rocks() -> void:
 		var ang: float = _rng.randf() * TAU
 		var d: float = _rng.randf_range(pad_r + 5.0, radius * 0.9)
 		var p := Vector3(cos(ang) * d, 0, sin(ang) * d)
+		if _in_flat(p, 1.5):
+			continue
 		p.y = ground_y(p.x, p.z) - 0.3
 		var s: float = _rng.randf_range(0.8, 2.6)
 		if k % 3 == 0:
@@ -259,7 +293,7 @@ func _ice_rocks() -> void:
 		var ang: float = _rng.randf() * TAU
 		var d: float = _rng.randf_range(pad_r + 7.0, radius * 0.88)
 		var p := Vector3(cos(ang) * d, 0, sin(ang) * d)
-		if _rn.get_noise_2d(p.x * 1.3, p.z) < 0.55:
+		if _rn.get_noise_2d(p.x * 1.3, p.z) < 0.55 or _in_flat(p, 2.0):
 			continue
 		placed += 1
 		p.y = ground_y(p.x, p.z) - 0.4
@@ -487,7 +521,7 @@ func _site_camp() -> void:
 	_tank(a, Vector3(2.0, 0, 11.5), 0.15, 6.0, 1.0, "red")
 	_tank(a, Vector3(5.5, 0, 13.5), 0.25, 5.0, 0.9, "cream")
 	_mast(a, grn, Vector3(15.0, 0, -10.0), 14.0)
-	_snowcat(a, grn, Vector3(2.0, 0, 2.5), 2.4, "ledger")
+	_snowcat(a, grn, Vector3(9.5, 0, 8.5), 2.4, "ledger")  # parked off the yard's rocket and bench spots
 	# Covered walkway between the first two cabins.
 	var w0 := Vector3(-3.6, ground_y(-3.6, -7.5) + 1.9, -7.5)
 	var w1 := Vector3(1.6, ground_y(1.6, -9.0) + 1.9, -9.0)
@@ -801,4 +835,43 @@ func _on_deck(p: Vector3) -> bool:
 	for d: Vector3 in _decks:
 		if Vector2(p.x - d.x, p.z - d.y).length() < d.z + 1.2:
 			return true
+	return in_keep(p)
+
+
+## Inside a keep-clear disc round an anchor (plus `pad` m).
+func in_keep(p: Vector3, pad: float = 0.0) -> bool:
+	for d: Vector3 in _keep:
+		if Vector2(p.x - d.x, p.z - d.y).length() < d.z + pad:
+			return true
 	return false
+
+
+func _in_flat(p: Vector3, pad: float = 0.0) -> bool:
+	for f: Vector3 in _flat:
+		if Vector2(p.x - f.x, p.z - f.y).length() < f.z + pad:
+			return true
+	return false
+
+
+## The base's standard spots, site-local, for SitePrefab (func anchors() -> {name: [pos, yaw]}):
+## rocket_pad (the launch plate, ~5.5 m clear round it), bench, locker, depot (the trash bin),
+## bot_bay and door (the way in). All on the flat compacted yard, kept free of props/colliders.
+func anchors() -> Dictionary:
+	return _anchor_d.duplicate(true)
+
+
+## Sets an anchor and its keep-clear disc.
+func set_anchor(nm: String, p: Vector3, yaw: float, keep_r: float) -> void:
+	p.y = 0.0
+	_anchor_d[nm] = [p, yaw]
+	_keep.append(Vector3(p.x, p.z, keep_r))
+
+
+## The drill camp's yard spots (between its cabins, dome and tanks).
+func _camp_anchors() -> void:
+	set_anchor("rocket_pad", Vector3(-1.5, 0, -0.5), 0.0, 4.5)
+	set_anchor("bench", Vector3(-4.5, 0, 4.5), PI * 0.5, 1.6)
+	set_anchor("locker", Vector3(-1.0, 0, 6.0), 0.0, 1.3)
+	set_anchor("depot", Vector3(5.0, 0, 3.0), -PI * 0.5, 1.8)
+	set_anchor("bot_bay", Vector3(4.0, 0, 7.0), -PI * 0.5, 1.6)
+	set_anchor("door", Vector3(0.5, 0, 9.0), 0.0, 1.5)
