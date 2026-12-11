@@ -77,14 +77,27 @@ static func run_dev(p_so: SliceOrbit) -> void:
 		await tree.create_timer(0.1).timeout
 	var prompted: bool = false
 	var held: Dictionary = {}
-	for j: int in 160:  # the move keys as the camera sees it, until the prompt shows
-		var g: Node3D = n.get_node_or_null("Glint") as Node3D
-		glinted = glinted or (g != null and g.visible)
-		if _prompt().contains(TranslationServer.translate("Tin Rocket")):
-			prompted = true
+	# [merge] The town round the yard changed (Bellford, base looks): from the north a wall can stand
+	# between Lumi and the find. Walk up from the north first, then from the other three sides.
+	var up_at: Vector3 = at.normalized()
+	for side_k: int in 4:
+		if prompted:
 			break
-		_steer(at, held)
-		await tree.create_timer(0.1).timeout
+		if side_k > 0:
+			_release(held)
+			held = {}
+			WalkHome._stand(at + _side(at).rotated(up_at, side_k * PI * 0.5) * 7.0, at)
+			await WalkHome._frames(6)
+		for j: int in 160:  # the move keys as the camera sees it, until the prompt shows
+			var g: Node3D = n.get_node_or_null("Glint") as Node3D
+			glinted = glinted or (g != null and g.visible)
+			if _prompt().contains(TranslationServer.translate("Tin Rocket")):
+				prompted = true
+				break
+			_steer(at, held)
+			await tree.create_timer(0.1).timeout
+		if not prompted:
+			print("[walk-treasures]   from side %d no prompt (%.1f m off)" % [side_k, WalkHome.p.global_position.distance_to(at)])
 	_release(held)
 	await WalkHome._frames(4)
 	_check(glinted, "walking up, it catches the light")

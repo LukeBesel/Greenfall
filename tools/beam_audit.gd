@@ -579,6 +579,19 @@ static func _fly_step(id: String) -> void:
 	if hp.site != 0:
 		await _fly(0)
 	_at_home_spot()
+	# [merge] The journey's "Walk to Garden Row": on foot, the beam stands on that base's pad.
+	var def: Dictionary = {}
+	for d: Dictionary in ob.chain:
+		if str(d.get("id", "")) == id:
+			def = d
+	if not def.is_empty() and ob.walking(def):
+		_broke()
+		await _wait(SETTLE_S)
+		await _judge(id + " on foot", id, {"at": ob.walk_point(def), "what": "the base's pad", "r": 2.0})
+		var to_w: int = HubPlan.next_site(hp.planet)
+		if to_w >= 0:
+			await _fly(to_w)  # standing in for the walk: arriving counts the step (hubs_seen)
+		return
 	_broke()
 	await _wait(SETTLE_S)
 	if ob.step_price().is_empty():
@@ -646,6 +659,13 @@ static func _far_chain(card: String, site: int, reload: bool) -> void:
 					await _reload_check(tag)
 					site = hp.site
 				HubPlan.state(site)["outposts"] = int(st.get("need", 1))
+				await _wait(1.0)
+			"robot":  # [merge] this base's own robots, built at its Bot Bay (stations guide)
+				await _judge(tag, card, {"at": hp.build_target(), "what": "Bot Bay", "r": 2.0})
+				var cr: SphereCrew = so.crews.crew if so.crews else null
+				var hc: int = int(os_.sm.sites[site]["cell"])
+				while cr != null and cr.hub_robots(hc).size() < int(st.get("need", 1)):
+					cr.spawn("scoopie", 0, cr.depot_of(hc), hc)
 				await _wait(1.0)
 			"wake":
 				var lm: Dictionary = hp.landmark(site)
@@ -829,6 +849,11 @@ static func _part_ending() -> void:
 		_rich()
 		await _far_chain("hub_wake_6", hp.site, false)
 	_check(HubPlan.restored_main(hp.planet) == HubPlan.main_total(hp.planet), "ending", "six of six bases awake (%d)" % HubPlan.restored_main(hp.planet))
+	if not Homeward.ends_here():
+		# [merge] Planets are open (Lucas, 8 Dec): six bases lead on to the next planet, not to the
+		# one-planet ending. That ending is checked with --close-planets (test_one_planet_ending).
+		print("[beam-audit] the next planet is open: no one-planet ending to audit")
+		return
 	if hp.site <= 0:
 		for i: int in range(1, os_.sm.sites.size()):
 			if HubPlan.is_main(hp.planet, i) and not HubPlan.is_home(hp.planet, i):
