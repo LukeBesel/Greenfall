@@ -713,7 +713,9 @@ func _info_panel() -> PanelContainer:
 		status = why
 	b.add_child(_wrap(status, 13, status_col))
 	var p: float = Homeward.stored_pct(k)
-	if here or p > 0.0 or Homeward.world_of(k) >= 0:
+	# [g7] One planet, one number: with "N% clean" on the card the "Bloom Core 4%" bar beside it
+	# was a second percentage nothing explained.
+	if (here or p > 0.0 or Homeward.world_of(k) >= 0) and not OnePlanet.on():
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 8)
 		var bar := _bar(p, Color(0.55, 1.0, 0.6))

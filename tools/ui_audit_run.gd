@@ -359,7 +359,9 @@ func _screens_pass() -> void:
 				continue
 			up.call("_set_tab", id)
 			await _wait_s(0.2)
-			await _each_size("workbench/" + id, func(cfg: String) -> void: _audit(cfg, "workbench", [up], true, _tab_buttons_of(up)))
+			await _each_size("workbench/" + id, func(cfg: String) -> void:
+				_audit(cfg, "workbench", [up], true, _tab_buttons_of(up))
+				await _check_detail(cfg, up))
 		up.close_screen()
 		await _wait_s(0.3)
 		up.queue_free()
@@ -614,6 +616,18 @@ func _check_arrival(cfg: String, hp: HubPurpose, hud: HUD, subs: Subtitles) -> v
 		var x: Rect2 = tr_.intersection(others[k])
 		if minf(x.size.x, x.size.y) >= UIAudit.OVERLAP_MIN:
 			_report(cfg, "overlap", "arrival title with " + k, "title %s other %s" % [_r(tr_), _r(others[k])])
+
+
+## [g7] The detail pane of a list screen (ui/list_detail.gd) with the item's picture up: the
+## name, sentence, stat line, price and button must all show without scrolling ("12 -> 17" was cut
+## through under the picture at scale 1). The pane may scroll only when the picture has given way.
+func _check_detail(cfg: String, screen: Node) -> void:
+	await _wait_s(0.6)  # the pane refits on its refresh tick
+	for n: Node in screen.find_children("*", "", true, false):
+		if n is ListDetail and (n as ListDetail).is_visible_in_tree():
+			var ld: ListDetail = n
+			if ld.picture_shown() and not ld.detail_fits():
+				_report(cfg, "clipped", "detail pane under the item picture", "the pane needs scrolling with the picture up")
 
 
 func _tab_buttons_of(up: Node) -> Array:

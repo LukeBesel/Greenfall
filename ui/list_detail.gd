@@ -672,6 +672,46 @@ func _flash_row(id: String) -> void:
 		c.create_tween().set_ignore_time_scale(true).tween_property(c, "modulate", Color.WHITE, 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 
+## [g7] The picture takes exactly what the pane has left once the name, the sentence, the stat
+## line and the counter are laid out, so nothing under it is ever cut or scrolled away; under
+## 56 px it gives way to the small drawn icon. Measured from the real layout (it was a guess of
+## 120 px, and "12 -> 17" was cut through at scale 1). Runs again whenever the pane refreshes.
+var _d_pic_want: Texture2D
+var _d_pic_locked: bool = false
+
+
+func _fit_picture() -> void:
+	var scroll: Control = _detail.get_parent() as Control
+	if scroll == null:
+		return
+	if _d_pic != null:
+		_d_pic.visible = false
+		_d_pic.custom_minimum_size.y = 0.0
+	_d_icon_box.visible = true
+	if _d_pic == null or _d_pic_want == null:
+		return
+	var rest: float = _detail.get_combined_minimum_size().y  # everything but the picture, icon shown
+	var room: float = scroll.size.y - rest - float(_detail.get_theme_constant("separation")) - 4.0
+	if room < 56.0:
+		return
+	_d_icon_box.visible = false
+	_d_pic.texture = _d_pic_want
+	_d_pic.modulate = Color(0.55, 0.55, 0.55) if _d_pic_locked else Color.WHITE
+	_d_pic.custom_minimum_size = Vector2(0, minf(room, 260.0))
+	_d_pic.visible = true
+
+
+## True when the detail pane shows everything without scrolling (tools/ui_audit_run.gd: with a
+## picture up, nothing under it may be cut).
+func detail_fits() -> bool:
+	var scroll: Control = _detail.get_parent() as Control
+	return scroll == null or _detail.get_combined_minimum_size().y <= scroll.size.y + 1.0
+
+
+func picture_shown() -> bool:
+	return _d_pic != null and _d_pic.visible
+
+
 ## [v6screens] A row name that does not fit its width steps down from 19 px to 14 px before the
 ## ellipsis cuts it (long names in German, French and Portuguese on a narrow screen).
 const NAME_PX: int = 19
@@ -720,17 +760,9 @@ func _show_detail(it: Dictionary) -> void:
 		_d_pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_detail.add_child(_d_pic)
 		_detail.move_child(_d_pic, 0)
-	# What the pane has left after the name, the sentence and the stat line (about 120 px); on a
-	# short pane (the largest interface scale at 720p) the picture gives way to the small icon
-	# so the name is never pushed out of view.
-	var room: float = (_detail.get_parent() as Control).size.y - 120.0 - (_counter.size.y + 6.0 if modules and _counter.text != "" else 0.0)  # the Bot Bay's counter lines take room too
-	var show_pic: bool = pic != null and room >= 64.0
-	if _d_pic != null:
-		_d_pic.visible = show_pic
-		_d_pic.texture = pic
-		_d_pic.modulate = Color(0.55, 0.55, 0.55) if locked else Color.WHITE
-		_d_pic.custom_minimum_size = Vector2(0, clampf(room, 64.0, 260.0))
-	_d_icon_box.visible = not show_pic
+	_d_pic_want = pic
+	_d_pic_locked = locked
+	_fit_picture.call_deferred()  # after the rest of the pane is filled in below
 	# A custom detail body (e.g. the launch pad) replaces the table.
 	var cf: Variant = it.get("custom")
 	var cid: String = str(it["id"]) if cf is Callable else ""

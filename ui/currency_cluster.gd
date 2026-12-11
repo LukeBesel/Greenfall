@@ -151,7 +151,9 @@ func _process(delta: float) -> void:
 	_count.add_theme_color_override("font_color", UITheme.CREAM.lerp(UITheme.GOLD, 0.6 * _bump))  # a warm touch as cubes land, not a flash
 	_icon.queue_redraw()
 	var rate: float = GameState.income_rate()
-	_rate.text = ("+%s/s" % Settings.fmt(BigNum.from_float(rate))) if rate > 0.0 else ""
+	# [g7] No "+0.43/s" before the first robot: nothing earns by itself until then (the figure was
+	# an average of Lumi's own sales and read as income from minute one).
+	_rate.text = ("+%s/s" % Settings.fmt(BigNum.from_float(rate))) if rate > 0.0 and float(GameState.stats.get("robots_built", 0)) > 0.0 else ""
 	var full: bool = Settings.hud_mode == Settings.HudMode.FULL
 	var want: float = 1.0 if full or _since_cash < 6.0 else 0.0
 	_rate.modulate.a = move_toward(_rate.modulate.a, want, delta * (4.0 if want > 0.0 else 0.6))

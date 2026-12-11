@@ -73,7 +73,7 @@ func _init(p_mode: int = Mode.HUD) -> void:
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	theme = HudReadable.theme()
-	add_theme_stylebox_override("panel", HudReadable.pill(0.72 if mode == Mode.PAUSE else 0.62))
+	add_theme_stylebox_override("panel", HudReadable.pill(0.82))  # [g7] was 0.62 in play: the strip was too dim to read over bright ground
 	_flow = HFlowContainer.new()
 	_flow.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_flow.add_theme_constant_override("h_separation", 12)
