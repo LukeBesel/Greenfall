@@ -67,8 +67,24 @@ func build(p_seed: int, p_spec: Dictionary = GlobeSpec.DEFAULT, n_hubs: int = -1
 		if shore_v >= 1 and JourneyGround.applies(str(spec.get("id", "verdance"))) and not planet.hubs.is_empty():  # [journey] no lake in the start town (new games)
 			stats["home_dried"] = JourneyGround.dry_home(planet, planet.hubs[0], sea, shore_v)
 		BellfordRiver.live = {}
+		BellfordRiver.carved = {}
 		if bellford_v >= 1 and BellfordRiver.applies(str(spec.get("id", "verdance"))) and not planet.hubs.is_empty():  # [bellford] the Wend through the start city (new games)
+			var walk_to_shore: bool = shore_v >= 1 and JourneyGround.applies(str(spec.get("id", "verdance")))
+			var snap: Array = [planet.state.duplicate(), planet.elevation.duplicate(), planet.junk.duplicate(), planet.biome.duplicate()] if walk_to_shore else []
 			bellford = BellfordRiver.carve(planet, planet.hubs[0], sea, Array(planet.hubs.slice(1)))
+			# [merge] The walk to the second base (Garden Row, on the lake shore) must not cross the
+			# river: if no shore spot has a dry way from home with the river on this side, it runs on
+			# the other side of town instead.
+			if walk_to_shore:
+				var home_only: Array[int] = [planet.hubs[0]]
+				if JourneyGround.second_pick(planet, home_only, -1) < 0:
+					planet.state = snap[0]
+					planet.elevation = snap[1]
+					planet.junk = snap[2]
+					planet.biome = snap[3]
+					planet.recount()
+					bellford = BellfordRiver.carve(planet, planet.hubs[0], sea, Array(planet.hubs.slice(1)), -float(bellford.get("side", 1.0)))
+					stats["river_side_flipped"] = true
 			stats["river_cells"] = int(bellford.get("cells", 0))
 			BellfordRiver.live = bellford
 		if not planet_state.is_empty():

@@ -81,7 +81,8 @@ static func _ground(so: SliceOrbit) -> void:
 	_check(g.shore_v == JourneyGround.VERSION, "a new game has the journey ground (shore %d)" % g.shore_v)
 	var near_w: float = INF
 	for c: int in grid.cells_within(grid.centers[home], dry_m + 200.0, home):
-		if g.cells.state[c] == OrbitPlanet.WATER:
+		# [merge] Bellford's river Wend runs through the start city by design (Lucas, 8 Dec): no lake.
+		if g.cells.state[c] == OrbitPlanet.WATER and not BellfordRiver.carved.has(c):
 			near_w = minf(near_w, grid.distance_m(c, home))
 	_check(near_w >= dry_m - 10.0 and near_w < dry_m + 200.0, "no lake in the start town: the nearest water is %.0f m from the pad, and there is some within %.0f m" % [near_w, dry_m + 200.0])
 	var site: int = _site(so)

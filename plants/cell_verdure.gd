@@ -533,7 +533,7 @@ func _make_cache(c: int, small: bool, deadline_us: int = 0x7FFFFFFFFFFFFFFF) -> 
 		@warning_ignore("integer_division")
 		var tall_n: int = clampi(int(round(float(_per / 5) * float(rk["tall_k"]))), 0, _per / 2)
 		var flower_n: int = clampi(int(round(_fper * float(rk["flower_k"]))), 0, int(ceil(_fper * FLOWER_K_MAX)))
-		e = {"xf": x0, "m": PackedFloat32Array(), "rnd": PackedFloat32Array(), "cls": PackedByteArray(), "slots": slots.size(), "rng": r0,
+		e = {"xf": x0, "m": PackedFloat32Array(), "dr": PackedFloat32Array(), "rnd": PackedFloat32Array(), "cls": PackedByteArray(), "slots": slots.size(), "rng": r0,
 			"plan": [[C_TREE, n_tree], [C_BUSH, n_bush], [C_FLOWER, flower_n], [C_MOSS, moss_n], [C_WEED, weed_n], [C_FERN, fern_n], [C_TALL, tall_n], [C_GRASS, _per - tall_n]],
 			"phase": 0, "made": 0, "attempt": 0, "drifts": d0, "dpos": dp, "done": false, "small": false}
 	var in_town: bool = cells.has_flag(c, SphereCells.F_SITE)

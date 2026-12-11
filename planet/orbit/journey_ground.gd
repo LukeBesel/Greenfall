@@ -134,6 +134,11 @@ static func second_pick(p: PlanetData, picks: Array[int], skip: int) -> int:
 	var hd: Vector3 = g.centers[home]
 	var reach: float = (float(rng_home[1]) + float(shore[1]) + 60.0) / R
 	var n: int = p.cell_count()
+	# [merge] Bellford's river (carved first) is not the coast: judge the shore on the land as it was,
+	# then keep the pick off the river and its straight line from home dry (it crosses no river).
+	var river: Dictionary = BellfordRiver.carved
+	for c: int in river:
+		p.state[c] = river[c]
 	# Water bodies (flood fill over the whole planet, from the water near home).
 	var body := PackedInt32Array()
 	body.resize(n)
@@ -184,10 +189,22 @@ static func second_pick(p: PlanetData, picks: Array[int], skip: int) -> int:
 			# sea far off is not on the coast).
 			cands.append([dh + float(s.get("shore_weight", 4.0)) * (w_big - float(shore[0])), c])
 	cands.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) < float(b[0]))
+	for c: int in river:
+		p.state[c] = PlanetData.State.WATER
+	var river_gap: float = float(s.get("river_gap_m", 150.0)) / R
+	var river_dirs: Array[Vector3] = []
+	for c: int in river:
+		river_dirs.append(g.centers[c])
 	# The first whose straight line from home stays on land: the card's beam points straight at
 	# it, so following the beam must never walk Lumi into a lake.
 	for e: Array in cands:
-		if dry_line(p, home, int(e[1])):
+		var cd: Vector3 = g.centers[int(e[1])]
+		var off_river: bool = true
+		for rd: Vector3 in river_dirs:
+			if cd.angle_to(rd) < river_gap:
+				off_river = false
+				break
+		if off_river and dry_line(p, home, int(e[1])):
 			return int(e[1])
 	return -1
 
