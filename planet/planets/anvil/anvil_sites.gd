@@ -11,16 +11,26 @@ extends RefCounted
 ##   foundry_tower   landmark: the Ledger's colossal foundry stack, buttresses, a lattice crane
 ##   lava_forge      landmark: a running furnace pouring molten slag down a channel to a pool
 ##   ruined_smelter  landmark: a collapsed smelter hall, tipped pots, a toppled stack
+## [anvil-bases] More hub bases, so Anvil's 20 bases differ (built in AnvilHubs, anvil_hubs.gd):
+##   rolling_mill    hub: long saw-tooth mill shed, coil yard under a portal gantry crane
+##   slag_quarry     hub: horseshoe of terraced slag tips, tipping rail with pot cars, winch house
+##   rail_depot      hub: ore wagons on sidings, water and sand towers, signal gantry, turntable
+##                   and brick roundhouse
+##   cooling_towers  hub: squat hyperboloid cooling towers, big pipes, brick pump house
+##   furnace_row     hub: a workers' town street, brick terraces, the canteen, a little square
+##   ore_dock        hub: canal with ore barges, ship loader, hopper bins, bucket-wheel reclaimer
+## Hubs take an optional opts {"seed"} / {"hub_index"}: build(site_root, id, stage, r, opts).
 ## Every site is fully trashed while ruined (junk MultiMeshes with the rust/soot coat, scrap
 ## mounds); restoration clears the trash, cools the lava, greens the ground and plants it, and
 ## stage 4-5 adds vertical gardens, domes and thin warm-white light lines.
 
 const Batch = PropBatch.Batch
-const SITES: Array[String] = ["foundry_yard", "foundry_tower", "lava_forge", "ruined_smelter"]
+const SITES: Array[String] = ["foundry_yard", "foundry_tower", "lava_forge", "ruined_smelter",
+	"rolling_mill", "slag_quarry", "rail_depot", "cooling_towers", "furnace_row", "ore_dock"]
 const TRASH: Array[String] = ["rusted_wheel_rim_02", "Barrel_01", "old_tyre", "tire_pump", "wooden_crate_02", "metal_jerrycan", "can_rusted", "oil_tin", "propane_tank"]
 
 
-static func build(site_root: Node3D, site_id: String, stage: int, restoration: float) -> Node3D:
+static func build(site_root: Node3D, site_id: String, stage: int, restoration: float, opts: Dictionary = {}) -> Node3D:
 	var kit: AnvilEnv = AnvilEnv.kit()
 	site_root.add_child(kit)
 	var root := Node3D.new()
@@ -43,7 +53,12 @@ static func build(site_root: Node3D, site_id: String, stage: int, restoration: f
 		"ruined_smelter":
 			_ruined_smelter(kit, root, stage, restoration)
 		_:
-			push_warning("AnvilSites: unknown site " + site_id)
+			if AnvilHubs.has(site_id):
+				for step: Callable in AnvilHubs.steps(site_id, kit, root, stage, restoration, opts):
+					step.call()
+			else:
+				push_warning("AnvilSites: unknown site " + site_id)
+	_vary(root, site_id, opts)
 	KitBatch.merge(root)  # [orbE] perf: the site's kit buildings as one surface per material
 	PropBatch.merge(root)  # [orbE] and its static loose pieces
 	root.set_meta("site", site_id)
@@ -54,9 +69,9 @@ static func build(site_root: Node3D, site_id: String, stage: int, restoration: f
 
 ## [orbE] build() behind the globe's loading screen: the hub yard yields between its steps
 ## (BuildBudget) so no frame runs over ~1 s; the landmarks build at once, as before. Same result.
-static func build_async(site_root: Node3D, site_id: String, stage: int, restoration: float) -> Node3D:
-	if site_id != "foundry_yard" or not BuildBudget.active():
-		return build(site_root, site_id, stage, restoration)
+static func build_async(site_root: Node3D, site_id: String, stage: int, restoration: float, opts: Dictionary = {}) -> Node3D:
+	if not is_hub(site_id) or not BuildBudget.active():
+		return build(site_root, site_id, stage, restoration, opts)
 	var kit: AnvilEnv = AnvilEnv.kit()
 	site_root.add_child(kit)
 	var root := Node3D.new()
@@ -68,15 +83,31 @@ static func build_async(site_root: Node3D, site_id: String, stage: int, restorat
 	kit.restore = restoration
 	kit.terrain_mat.set_shader_parameter("restore", restoration * 0.55)
 	kit.slag_mat.set_shader_parameter("restore", restoration * 0.8)
-	for step: Callable in _foundry_yard_steps(kit, root, stage, restoration):
+	var steps: Array[Callable] = _foundry_yard_steps(kit, root, stage, restoration) if site_id == "foundry_yard" else AnvilHubs.steps(site_id, kit, root, stage, restoration, opts)
+	for step: Callable in steps:
 		step.call()
-		await BuildBudget.check("anvil:yard")
+		await BuildBudget.check("anvil:" + site_id)
+	_vary(root, site_id, opts)
 	KitBatch.merge(root)  # [orbE]
 	PropBatch.merge(root)
 	root.set_meta("site", site_id)
 	root.set_meta("stage", stage)
 	root.set_meta("restoration", restoration)
 	return root
+
+
+## [anvil-bases] Hub prefabs (the stepped, async-built ones): the foundry yard and AnvilHubs'.
+static func is_hub(site_id: String) -> bool:
+	return site_id == "foundry_yard" or AnvilHubs.has(site_id)
+
+
+## [anvil-bases] A base's own heading: with opts seed / hub_index the whole hub yard turns about
+## its clear core, so the same prefab at two bases meets the suns and the paths differently.
+static func _vary(root: Node3D, site_id: String, opts: Dictionary) -> void:
+	if not is_hub(site_id) or not (opts.has("seed") or opts.has("hub_index")):
+		return
+	root.rotation.y = AnvilHubs.variation(site_id, opts).yaw
+	root.set_meta("variation", opts.duplicate())
 
 
 ## Restoration actually shown (a high base stage counts too: a rebuilt base is never grim).
