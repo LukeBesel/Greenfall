@@ -63,6 +63,14 @@ var sphere_cam: Node3D  # SphereCam (anything with a `frame: Basis`)
 var _shape: CollisionShape3D
 ## [g9] The share of his walking speed he keeps with the scoop running (data/patch.json "move").
 var scoop_walk: float = 0.55
+## [g9] ... and the share he keeps while the scoop is taking trash in (till a moment after the last take).
+var scoop_work: float = 0.55
+var _scoop_busy: float = 0.0
+## [g9] ... and the share while trash lies within SCOOP_NEAR_M of the scoop's mouth (looked at ten times a second).
+var scoop_crawl: float = 0.55
+const SCOOP_NEAR_M: float = 1.0
+var _scoop_near: bool = false
+var _scoop_look: float = 0.0
 var _hop_fx: Dictionary = {}  # [v11jump] data/patch.json "jump" (puff, dust and sound levels)
 var water: float = 0.0
 var _plant_t: float = 0.0
@@ -145,6 +153,8 @@ func apply_move_cfg(mv: Dictionary) -> void:
 	m.boost_mult = float(mv.get("boost_mult", m.boost_mult))
 	m.boost_ramp = float(mv.get("boost_ramp", m.boost_ramp))
 	scoop_walk = float(mv.get("scoop_walk", scoop_walk))
+	scoop_work = float(mv.get("scoop_work", scoop_walk))
+	scoop_crawl = float(mv.get("scoop_crawl", scoop_work))
 
 
 ## [v11jump] The hop's numbers (data/patch.json "jump") on the motor: height_m and rise_s give the
@@ -586,7 +596,25 @@ func _move(delta: float) -> void:
 				wish = f.x * mv.x + f.z * mv.z
 		else:
 			wish = input.get_world_move(cam_yaw_provider.call())
-	var speed: float = stat("move_speed") * (scoop_walk if input.scoop_held() and wish.length() > 0.1 else 1.0)
+	# [g9] With the scoop running he walks slower, and slower still while it is taking trash in
+	# (scoop_work): a plain walk with the scoop held outran it and left two thirds of a lane behind.
+	_scoop_busy = maxf(0.0, _scoop_busy - delta)
+	var scoop_k: float = 1.0
+	if input.scoop_held() and wish.length() > 0.1:
+		scoop_k = scoop_work if _scoop_busy > 0.0 else scoop_walk
+		# Trash right under the scoop's mouth (he is about to pass it): he creeps till it is in. In a
+		# thick patch the scoop_work pace alone still outran the scoop (12 of 33 pieces of a lane left).
+		_scoop_look -= delta
+		if _scoop_look <= 0.0:
+			_scoop_look = 0.1
+			_scoop_near = tool == Tool.SCOOP and world != null and world.get("field") != null and compartment.can_accept(capacity()) \
+				and Pace.find_scoop_target(world.field, scoop_origin(), forward(), SCOOP_NEAR_M, stat("scoop_width"), Pace.lift_class()) >= 0
+		if _scoop_near:
+			scoop_k = minf(scoop_k, scoop_crawl)
+	else:
+		_scoop_near = false
+		_scoop_look = 0.0
+	var speed: float = stat("move_speed") * scoop_k
 	# Wading: Patch can't swim yet. Shallow lake water slows him and splashes.
 	var here: int = world.field.hex_at_exact(global_position) if world and world.field else -1  # [v9a] as _water_at
 	var hover: bool = can_hover_water()
@@ -617,6 +645,7 @@ func _move(delta: float) -> void:
 		jump = jump and sphere_motor.can_jump and not _use_takes_press()
 		sphere_motor.jump_hold = input.has_method("jump_held") and bool(input.call("jump_held"))
 		sphere_motor.step(self, wish, delta, boost, jump)
+		_aim_scoop(delta, wish)
 		_pocket_watch(delta, wish.length() > 0.3 or sphere_motor.jump_hold)
 	else:
 		var target: Vector3 = wish * speed
@@ -688,6 +717,32 @@ func _move(delta: float) -> void:
 			_distance_accum = 0.0
 	else:
 		_idle_time += delta
+
+
+## [g9] Standing with the scoop running, Lumi turns with the view: the player sweeps the beam over
+## the trash with the mouse, the trackpad or the right stick instead of shuffling his feet to aim.
+## Only what the player turns by hand counts (the view's own lazy follow does not), only while he
+## stands, and never faster than AIM_MAX rad/s (what is over waits, up to a half turn).
+const AIM_MAX: float = 5.0
+var _aim_left: float = 0.0
+
+
+func _aim_scoop(delta: float, wish: Vector3) -> void:
+	if sphere_cam == null or not "look_yaw" in sphere_cam:
+		return
+	var turned: float = float(sphere_cam.get("look_yaw"))
+	sphere_cam.set("look_yaw", 0.0)
+	var aiming: bool = tool == Tool.SCOOP and input.scoop_held() and wish.length() < 0.05 and _cubing <= 0.0 \
+		and sphere_motor.grounded and sphere_motor.hv.length() < 0.5 and not cine_hold and input.get("world_space") != true
+	if not aiming:
+		_aim_left = 0.0
+		return
+	_aim_left = clampf(_aim_left + turned, -PI, PI)
+	var step: float = clampf(_aim_left, -AIM_MAX * delta, AIM_MAX * delta)
+	if absf(step) < 1e-5:
+		return
+	_aim_left -= step
+	sphere_motor.face(self, forward().rotated(up(), step))
 
 
 ## The part of v along the ground (drops the local-up component).
@@ -827,8 +882,10 @@ func _handle_scoop(delta: float) -> void:
 	var holding: bool = input.scoop_held()
 	if not holding:
 		_scoop_timer = 0.0
+		_trail_from = Vector3.ZERO
 		return
 	model.set_scooping(true)
+	_trail_step(delta)
 	_sweep_timer -= delta
 	if _sweep_timer <= 0.0 and world.get("litter") != null:
 		_sweep_timer = 0.08
@@ -879,6 +936,44 @@ func _handle_scoop(delta: float) -> void:
 				_take_piece(e)
 	if took > 0:
 		_scoop_timer = 1.0 / maxf(stat("scoop_rate"), 0.5)
+		_scoop_busy = _scoop_timer + 0.2  # [g9] he works the trash in reach before he moves on
+
+
+## [g9] The swept path: while the scoop is held and he moves, the ground under its mouth is marked
+## swept (art/clean_trail.gd draws it), one unbroken strip as wide as the scoop. Only ground the
+## scoop has really cleared: not with a full chest (he walks over the trash then), and not while
+## any piece, liftable or not, still lies within SCOOP_NEAR_M of the mouth (looked at ten times a
+## second; with move.scoop_crawl he waits there for what he can lift, so the strip seldom breaks).
+const TRAIL_AHEAD_M: float = 0.3
+var _trail_from := Vector3.ZERO
+var _trail_look: float = 0.0
+var _trail_clear: bool = false
+var trail_m: float = 0.0  # (for checks) metres of strip laid
+var trail_on: bool = true  # (for checks) false = no strip, to time it against
+
+
+func _trail_step(delta: float) -> void:
+	var field: Variant = world.get("field") if world else null
+	if sphere_motor == null or not sphere_motor.grounded or not (field is SphereField) or not compartment.can_accept(capacity()):
+		_trail_from = Vector3.ZERO
+		return
+	_trail_look -= delta
+	if _trail_look <= 0.0:
+		_trail_look = 0.1
+		_trail_clear = (field as SphereField).find_scoop_target_sized(scoop_origin(), forward(), SCOOP_NEAR_M, stat("scoop_width"), 99) < 0
+	if not _trail_clear:
+		return  # the strip waits where it is; once the mouth is clear it is laid up to him in one piece
+	var at: Vector3 = scoop_origin() + forward() * TRAIL_AHEAD_M
+	if _trail_from == Vector3.ZERO:
+		_trail_from = at
+		return
+	var step: float = at.distance_to(_trail_from)
+	if step < 0.03:
+		return
+	if step < 10.0 and trail_on:  # (further: he was put somewhere else)
+		CleanTrail.sweep(_trail_from, at, stat("scoop_width") * 0.5, _scoop_busy > 0.0)
+		trail_m += step
+	_trail_from = at
 
 
 func _take_piece(pid: int) -> void:

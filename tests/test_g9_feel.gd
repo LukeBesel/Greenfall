@@ -463,3 +463,91 @@ func test_zoom_out_is_not_held_back() -> void:
 	for i: int in 30:
 		cam.update_camera(DT)
 	assert_gt(cam._arm, 8.5, "half a second after zooming out the arm is %.2f m of 10" % cam._arm)
+
+
+# --- the scoop's pace ------------------------------------------------------------------------------
+
+class View:
+	extends Node3D
+	var frame := Basis()
+	var look_yaw: float = 0.0
+
+
+func _real_lumi() -> Array:
+	var surf := SphereSurface.new(R)
+	var lumi := Patch.new()
+	var inp := FeelProbe.FeelInput.new()
+	lumi.input = inp
+	var view := View.new()
+	add_child_autofree(view)
+	lumi.enable_sphere(surf, view)
+	add_child_autofree(lumi)
+	lumi.place_on_sphere(Vector3.UP * R, Vector3.FORWARD)
+	view.frame = lumi.global_basis
+	for k: int in 4:
+		await get_tree().physics_frame
+	return [lumi, inp, view]
+
+
+# With the scoop running he walks slower, and slower still while it is taking trash in.
+func test_scoop_slows_him_more_while_it_works() -> void:
+	var rig: Array = await _real_lumi()
+	var lumi: Patch = rig[0]
+	var inp: FeelProbe.FeelInput = rig[1]
+	var walk: float = lumi.stat("move_speed")
+	inp.scoop = true
+	inp.stick = Vector3(0, 0, -1)
+	for k: int in int(Engine.physics_ticks_per_second * 0.8):
+		await get_tree().physics_frame
+	assert_almost_eq(lumi.sphere_motor.hv.length(), walk * lumi.scoop_walk, 0.05, "nothing in reach: the scoop walk")
+	for k: int in int(Engine.physics_ticks_per_second * 0.8):
+		lumi._scoop_busy = 0.3  # as after each take
+		await get_tree().physics_frame
+	assert_lt(lumi.scoop_work, lumi.scoop_walk - 0.1, "data/patch.json move.scoop_work is the slower one")
+	assert_almost_eq(lumi.sphere_motor.hv.length(), walk * lumi.scoop_work, 0.05, "taking trash in: he works it before he moves on")
+	for k: int in int(Engine.physics_ticks_per_second * 1.0):
+		await get_tree().physics_frame
+	assert_almost_eq(lumi.sphere_motor.hv.length(), walk * lumi.scoop_walk, 0.05, "and picks his pace up again a moment after the last take")
+
+
+func _heading(lumi: Patch) -> float:
+	return rad_to_deg(Vector3.FORWARD.signed_angle_to(lumi.forward(), Vector3.UP))
+
+
+# Standing with the scoop running, turning the view by hand turns him with it; steadily, not in a snap.
+func test_scoop_turns_with_the_view_while_standing() -> void:
+	var rig: Array = await _real_lumi()
+	var lumi: Patch = rig[0]
+	var inp: FeelProbe.FeelInput = rig[1]
+	var view: View = rig[2]
+	inp.scoop = true
+	view.look_yaw = deg_to_rad(60.0)  # one quick sweep of the mouse to the left
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	assert_lt(absf(_heading(lumi)), 30.0, "not all at once (%.0f degrees after two ticks)" % _heading(lumi))
+	for k: int in int(Engine.physics_ticks_per_second * 0.5):
+		await get_tree().physics_frame
+	assert_almost_eq(_heading(lumi), 60.0, 1.5, "he has turned the 60 degrees the view turned")
+	assert_lt(lumi.global_position.distance_to(Vector3.UP * (R + lumi.sphere_motor.ride_height)), 0.05, "and has not left his spot")
+
+
+# Not without the scoop, and not while he walks: then his feet decide where he faces.
+func test_view_does_not_turn_him_otherwise() -> void:
+	var rig: Array = await _real_lumi()
+	var lumi: Patch = rig[0]
+	var inp: FeelProbe.FeelInput = rig[1]
+	var view: View = rig[2]
+	view.look_yaw = deg_to_rad(60.0)
+	for k: int in 30:
+		await get_tree().physics_frame
+	assert_almost_eq(_heading(lumi), 0.0, 0.5, "scoop off: he keeps facing where he did")
+	inp.scoop = true
+	inp.stick = Vector3(0, 0, -1)  # walking forward (camera frame)
+	for k: int in 30:
+		view.look_yaw = deg_to_rad(2.0)
+		await get_tree().physics_frame
+	assert_almost_eq(_heading(lumi), 0.0, 2.0, "walking with the scoop: he faces the way he walks")
+	inp.stick = Vector3.ZERO
+	for k: int in int(Engine.physics_ticks_per_second * 0.6):
+		await get_tree().physics_frame
+	assert_almost_eq(_heading(lumi), 0.0, 2.0, "and what the view turned while he walked is not made up afterwards")

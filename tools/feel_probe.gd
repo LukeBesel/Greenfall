@@ -44,6 +44,13 @@ extends Node
 ##                                  the camera turned yaw degrees from north, pitch in radians.
 ##   --feel=cam with --feel-out=/abs/prefix [--feel-every=6]   (rendered) saves frames along the walk
 ##                                  and through a look all the way round at its end.
+##   --feel=shore [--feel-hubs=N] [--feel-step=3] [--feel-headings=12] [--feel-push-s=0.5]
+##                                  [g9] the lake rule, proved: from every point of a town's shores (one every
+##                                  --feel-step m) Lumi is pushed every way (walking), run at the water on the
+##                                  boost, and wandered along the shore with the stick mostly at the water.
+##                                  FAIL (exit 1 with --feel-quit) on any tick in the water without Hover Jets,
+##                                  and on a push that does not move him though the shore rule lets him go
+##                                  and nothing solid is in the way (`[shore]` lines).
 ## --feel-quit quits when the timeline ends.
 
 class FeelInput:
@@ -164,6 +171,9 @@ func _ready() -> void:
 			return
 		"camshot":
 			_cam_shot()
+			return
+		"shore":
+			_shore()
 			return
 	_t = 0.0
 	set_physics_process(true)
@@ -518,6 +528,11 @@ func _cam_walk() -> void:
 		pts.append(Vector2(float(c[0]), float(c[1])))
 	var cam: SphereCam = so.cam
 	_put(pts[0].x, pts[0].y, pts[1])
+	if DevHooks.has("feel-baler"):  # [g9] a scoop pass that goes on: the chest is pressed when full
+		GameState.upgrades["baler"] = 1
+	if DevHooks.has("feel-old-scoop"):  # [g9] the pace before the work / crawl speeds, for a before picture
+		lumi.scoop_work = lumi.scoop_walk
+		lumi.scoop_crawl = lumi.scoop_walk
 	await get_tree().physics_frame
 	for k: int in range(1, pts.size()):
 		var goal: Vector3 = _pos_at(pts[k].x, pts[k].y)
@@ -529,13 +544,16 @@ func _cam_walk() -> void:
 		var last_arm: float = float(cam.get("_arm"))
 		var last_pos: Vector3 = cam.camera.global_position
 		var cam_jump: float = 0.0
-		while lumi.global_position.distance_to(goal) > 1.2 and t < 40.0:
+		while lumi.global_position.distance_to(goal) > 1.2 and t < DevHooks.get_f("feel-leg-s", 40.0):
 			await get_tree().process_frame
 			var dt: float = get_process_delta_time()
 			t += dt
 			var to: Vector3 = goal - lumi.global_position
 			inp.stick = (to - lumi.up() * to.dot(lumi.up())).normalized()
 			inp.boost = DevHooks.has("feel-boost")
+			inp.scoop = DevHooks.has("feel-scoop")  # [g9] a pass with the scoop held: the path it leaves
+			if inp.scoop and Pace.baler_unlocked() and not lumi.compartment.can_accept(lumi.capacity()) and float(lumi.get("_cubing")) <= 0.0:
+				inp.cube = true
 			# A player keeps the camera roughly behind the walk.
 			var head: Vector3 = SphereMath.tangent_dir(inp.stick, cam.frame.y, -cam.frame.z)
 			cam.add_yaw(clampf((-cam.frame.z).signed_angle_to(head, cam.frame.y), -1.0, 1.0) * minf(1.0, 2.5 * dt))
@@ -555,6 +573,7 @@ func _cam_walk() -> void:
 		var at: Vector2 = _site_xz(lumi.global_position)
 		print("[feel] cam leg %d to (%.0f, %.0f): %.1f s, reached (%.1f, %.1f), arm min %.1f m, %d jumps over 0.6 m (largest %.1f), camera pop %.2f m, closer than 1.6 m for %.1f s" % [k, pts[k].x, pts[k].y, t, at.x, at.y, arm_min, jumps, big, cam_jump, close_t])
 	inp.stick = Vector3.ZERO
+	inp.scoop = false
 	if DevHooks.has("feel-out"):  # a look all the way round where the walk ended
 		var turned: float = 0.0
 		while turned < TAU:
@@ -1432,6 +1451,7 @@ func _sweep() -> void:
 	var m: SphereMotor = lumi.sphere_motor
 	if DevHooks.has("feel-baler"):
 		GameState.upgrades["baler"] = 1
+	lumi.trail_on = not DevHooks.has("feel-no-strip")  # [g9] time the swept strip against none (--hitch)
 	if DevHooks.has("feel-walk"):
 		var c: PackedStringArray = DevHooks.get_s("feel-walk", "0,6").split(";")[0].split(",")
 		_put(float(c[0]), float(c[1]), Vector2(float(c[0]), float(c[1]) - 5.0))
@@ -1469,6 +1489,28 @@ func _sweep() -> void:
 			first_z = minf(first_z, r.dot(best_dir))
 	var at: Vector2 = _site_xz(o)
 	print("[sweep] from (%.1f, %.1f): a lane %.0f m long, %.1f m wide holds %d pieces, %.1f of junk; the first %.1f m ahead; lift class %d, chest %.1f, baler %s" % [at.x, at.y, lane_len, half_w * 2.0, lane.size(), vol0, first_z, Pace.lift_class(), lumi.capacity(), str(Pace.baler_unlocked())])
+	# What lies round him, by size class and by volume: what a "small litter" rule would cover.
+	var by_size: Dictionary = {}
+	var vols: Array = []
+	for pid: int in field.pieces_within(o, 40.0):
+		var sz: int = field.piece_size[pid]
+		var e: Array = by_size.get(sz, [0, 0.0])
+		by_size[sz] = [int(e[0]) + 1, float(e[1]) + field.piece_vol[pid]]
+		vols.append(field.piece_vol[pid])
+	vols.sort()
+	var cuts: PackedStringArray = []
+	for lim: float in [0.6, 1.22, 2.0, 3.0, 5.0]:
+		var n: int = 0
+		var v: float = 0.0
+		for x: float in vols:
+			if x <= lim:
+				n += 1
+				v += x
+		cuts.append("up to %.2f: %d pieces, %.0f" % [lim, n, v])
+	var tot: float = 0.0
+	for x: float in vols:
+		tot += x
+	print("[sweep] within 40 m: %d pieces, %.0f of junk; by size class %s; by volume: %s; bite %.2f" % [vols.size(), tot, str(by_size), "; ".join(cuts), SphereField.FLAT_BITE_VOL])
 	lumi.sphere_motor.face(lumi, best_dir)
 	if so.cam:
 		so.cam.reset_frame(best_dir)
@@ -1529,6 +1571,8 @@ func _sweep() -> void:
 			if field.piece_alive[pid] == 1:
 				behind_n += 1
 				behind_v += field.piece_vol[pid]
+				if DevHooks.has("feel-left"):
+					print("[sweep] left behind: %.1f m along, %+.2f m aside, %.2f of %.2f left, size class %d" % [z, (field.piece_pos[pid] - o).dot(right), field.piece_vol[pid], float(lane[pid]), field.piece_size[pid]])
 		if field.piece_alive[pid] == 1:
 			left_n += 1
 			left_v += field.piece_vol[pid]
@@ -1542,6 +1586,7 @@ func _sweep() -> void:
 	print("[sweep] time: %.1f s working a piece, %.1f s with nothing in reach (%.1f s of it not moving), %.1f s with a full chest or pressing a bale" % [t_work, t_none, t_block, t_full])
 	if not zs.is_empty():
 		print("[sweep] pieces were taken %.2f to %.2f m ahead (middle %.2f m); between takes %.2f s at the middle, %.2f s at the longest" % [zs[0], zs[-1], zs[zs.size() / 2], gaps[gaps.size() / 2] if not gaps.is_empty() else 0.0, gaps[-1] if not gaps.is_empty() else 0.0])
+	print("[sweep] swept path: %.1f m of strip laid over the %.1f m he went (the trail map is %s)" % [float(lumi.get("trail_m")), gone, "live" if CleanTrail.live != null else "not there"])
 	print("[sweep] the lane behind him: %d of the %d pieces he passed are still there (%.1f of junk); the whole lane: %d of %d left, %.1f of %.1f" % [behind_n, passed, behind_v, left_n, lane.size(), left_v, vol0])
 	if DevHooks.has("feel-quit"):
 		get_tree().quit(0)
@@ -1867,3 +1912,201 @@ func _cam_shot() -> void:
 			img.save_png(path)
 		print("[feel] camshot %s: arm %.2f of %.2f, tilt %.2f, Lumi hidden %s, inside '%s', between '%s'" % [path.get_file(), float(cam.get("_arm")), cam.distance, float(cam.get("_tilt")), str(cam.hides_target()), _ct_inside(cam), _ct_between(cam)])
 	get_tree().quit(0)
+
+
+# --- shore: no way into the lake, no dead push on its edge ([g9]) ---------------------------------
+
+func _shore() -> void:
+	inp.world_space = true
+	var hi: int = await _go_hub()
+	if hi < 0:
+		print("[shore] the town never built")
+		get_tree().quit(1)
+		return
+	var sm: SiteManager = so.globe.site_manager
+	var xf: Transform3D = sm.sites[hi]["transform"]
+	var root: Node3D = sm.roots[hi]
+	_walk_cyl = CylinderShape3D.new()
+	_walk_cyl.height = 0.95
+	_walk_q = PhysicsShapeQueryParameters3D.new()
+	_walk_q.shape = _walk_cyl
+	_walk_q.collision_mask = PhysLayers.SOLID | PhysLayers.MOUND
+	var terr: SphereTerrain = so.globe.terrain
+	var at := func(x: float, z: float) -> Vector3: return terr.ground((xf * Vector3(x, 0, z)).normalized())
+	var r: float = DevHooks.get_f("feel-r", (VerdanceSite.TOWN_R if hi == 0 else VerdanceSite.HUB_TOWN_R) - 6.0)
+	var gap: float = DevHooks.get_f("feel-step", 3.0)
+	var n_head: int = int(DevHooks.get_f("feel-headings", 12.0))
+	var push_s: float = DevHooks.get_f("feel-push-s", 0.5)
+	var walk: float = lumi.stat("move_speed")
+	# Shore points: land with water within 1.2 m, where his body is clear of everything solid.
+	var pts: Array = []  # [x, z, toward the water (site-local, unit)]
+	var ir: int = int(r)
+	for iz: int in range(-ir, ir + 1):
+		for ix: int in range(-ir, ir + 1):
+			if Vector2(ix, iz).length() > r or lumi._water_at(at.call(float(ix), float(iz))):
+				continue
+			var to_water := Vector2.ZERO
+			for k: int in 8:
+				var d := Vector2(cos(k * TAU / 8.0), sin(k * TAU / 8.0))
+				if lumi._water_at(at.call(ix + d.x * 1.2, iz + d.y * 1.2)):
+					to_water += d
+			if to_water == Vector2.ZERO or not _walk_free(root, xf, ix, iz, 0.05):
+				continue
+			var near: bool = false
+			for q: Array in pts:
+				if Vector2(float(q[0]) - ix, float(q[1]) - iz).length() < gap:
+					near = true
+					break
+			if not near:
+				pts.append([float(ix), float(iz), to_water.normalized() if to_water.length() > 0.01 else Vector2.RIGHT])
+	print("[shore] hub %d: %d shore points (one every %.0f m within %.0f m), %d headings each, %.1f s a push" % [hi, pts.size(), gap, r, n_head, push_s])
+	var wet: int = 0
+	var dead: int = 0
+	var pushes: int = 0
+	var lines: PackedStringArray = []
+	var m: SphereMotor = lumi.sphere_motor
+	var is_water := Callable(lumi, "_water_at")
+	if DevHooks.has("feel-debug"):  # one push, tick by tick: --feel-debug=x,z,degrees
+		var want: PackedStringArray = DevHooks.get_s("feel-debug", "").split(",")
+		pts = pts.filter(func(q: Array) -> bool: return int(q[0]) == int(want[0]) and int(q[1]) == int(want[1]))
+	for q: Array in pts:
+		var here: Vector3 = at.call(float(q[0]), float(q[1]))
+		for h: int in n_head:
+			var d2 := Vector2(cos(h * TAU / n_head), sin(h * TAU / n_head))
+			lumi.place_on_sphere(here, at.call(float(q[0]) + d2.x, float(q[1]) + d2.y) - here)
+			m.hv = Vector3.ZERO
+			await get_tree().physics_frame
+			var p0: Vector3 = lumi.global_position
+			var w: Vector3 = SphereMath.tangent(at.call(float(q[0]) + d2.x * 6.0, float(q[1]) + d2.y * 6.0) - p0, lumi.up()).normalized()
+			inp.stick = w
+			var t: float = 0.0
+			var bumped: bool = false
+			var in_water: bool = false
+			var dbg: bool = DevHooks.get_s("feel-debug", "") == "%d,%d,%d" % [int(q[0]), int(q[1]), roundi(rad_to_deg(h * TAU / n_head))]
+			while t < push_s:
+				var before: Vector3 = lumi.global_position
+				t += await _tick()
+				bumped = bumped or not m.hits.is_empty()
+				if dbg:
+					var cw: Vector3 = Patch.shore_clamp_at(before, before.normalized(), w, 0.9 + walk * get_physics_process_delta_time() * 4.0, is_water)
+					print("[shore] dbg t %.3f moved %.4f m, hv %.3f, clamp %.2f turned %.0f deg, speed stat %.2f" % [t, SphereMath.tangent(lumi.global_position - before, lumi.up()).length(), m.hv.length(), cw.length(), rad_to_deg(cw.angle_to(w)) if cw.length() > 0.01 else 0.0, m.speed])
+				if lumi._water_at(lumi.global_position):
+					in_water = true
+					break
+			inp.stick = Vector3.ZERO
+			pushes += 1
+			var went: float = SphereMath.tangent(lumi.global_position - p0, lumi.up()).length()
+			var cl: float = Patch.shore_clamp_at(lumi.global_position, lumi.up(), w, 1.2, is_water).length()
+			if in_water:
+				wet += 1
+				lines.append("[shore] IN THE LAKE from (%.0f, %.0f) pushed %d degrees, after %.2f s" % [q[0], q[1], roundi(rad_to_deg(h * TAU / n_head)), t])
+			# Dead: nothing at all, or far less than the rule's own slide allows. (The steepest slide,
+			# 85 degrees, is 0.4 m/s at most and eases in: 0.03 m in half a second is that, not a freeze.)
+			elif cl > 0.05 and not bumped and (went < 0.01 or (cl >= 0.3 and went < minf(0.15, 0.3 * walk * cl * push_s))):
+				dead += 1
+				lines.append("[shore] DEAD at (%.0f, %.0f) pushed %d degrees: moved %.3f m in %.1f s though the shore rule lets him go (%.2f)" % [q[0], q[1], roundi(rad_to_deg(h * TAU / n_head)), went, push_s, cl])
+	# [g9] Into the shore, then along it (how the opening walk found its dead pushes, 9 Dec: the plain
+	# pushes above start from rest on open ground and missed them): 1.2 s straight at the water, let
+	# go, then each heading for 0.8 s from wherever that left him, judged as tools/walk_opening.gd does.
+	var along_n: int = 0
+	if not DevHooks.has("feel-no-along"):
+		for q: Array in pts:
+			var tw0: Vector2 = q[2]
+			for h: int in 8:
+				var here2: Vector3 = at.call(float(q[0]), float(q[1]))
+				lumi.place_on_sphere(here2, at.call(float(q[0]) + tw0.x, float(q[1]) + tw0.y) - here2)
+				m.hv = Vector3.ZERO
+				await get_tree().physics_frame
+				inp.stick = SphereMath.tangent(at.call(float(q[0]) + tw0.x * 6.0, float(q[1]) + tw0.y * 6.0) - lumi.global_position, lumi.up()).normalized()
+				var ti: float = 0.0
+				while ti < 1.2:
+					ti += await _tick()
+				inp.stick = Vector3.ZERO
+				await get_tree().physics_frame
+				await get_tree().physics_frame
+				var pa0: Vector3 = lumi.global_position
+				var lp0: Vector3 = xf.affine_inverse() * pa0
+				var d3 := Vector2(cos(h * TAU / 8.0), sin(h * TAU / 8.0))
+				var w3: Vector3 = SphereMath.tangent(at.call(lp0.x + d3.x * 6.0, lp0.z + d3.y * 6.0) - pa0, lumi.up()).normalized()
+				inp.stick = w3
+				var ta: float = 0.0
+				var bumped3: bool = false
+				var wet3: bool = false
+				while ta < 0.8:
+					ta += await _tick()
+					bumped3 = bumped3 or not m.hits.is_empty()
+					wet3 = wet3 or lumi._water_at(lumi.global_position)
+				inp.stick = Vector3.ZERO
+				along_n += 1
+				var went3: float = SphereMath.tangent(lumi.global_position - pa0, lumi.up()).length()
+				var cl3: float = Patch.shore_clamp_at(lumi.global_position, lumi.up(), w3, 1.2, is_water).length()
+				if wet3:
+					wet += 1
+					lines.append("[shore] IN THE LAKE along the edge from (%.1f, %.1f) pushed %d degrees" % [lp0.x, lp0.z, h * 45])
+				elif went3 < minf(0.15, 0.3 * walk * cl3 * 0.8) and cl3 > 0.05 and not bumped3:
+					dead += 1
+					lines.append("[shore] DEAD along the edge at (%.1f, %.1f) (pressed into the shore from (%.0f, %.0f)), pushed %d degrees for 0.8 s: moved %.3f m though the shore rule lets him go (clamp %.2f)" % [lp0.x, lp0.z, q[0], q[1], h * 45, went3, cl3])
+	# A run at the water on the boost, from 7 m inland where the way is clear.
+	var runs: int = 0
+	for q: Array in pts:
+		var tw: Vector2 = q[2]
+		var a := Vector2(float(q[0]), float(q[1])) - tw * 7.0
+		# (the line's water test looks 1.5 m to each side: stop it short of the shore point)
+		if not _walk_line(root, xf, a, Vector2(float(q[0]), float(q[1])) - tw * 2.5, 0.05, func(x: float, z: float) -> bool: return lumi._water_at(at.call(x, z))):
+			continue
+		runs += 1
+		var pa: Vector3 = at.call(a.x, a.y)
+		lumi.place_on_sphere(pa, at.call(float(q[0]), float(q[1])) - pa)
+		m.hv = Vector3.ZERO
+		await get_tree().physics_frame
+		inp.boost = true
+		var t2: float = 0.0
+		while t2 < 1.8:
+			inp.stick = SphereMath.tangent(at.call(float(q[0]) + tw.x * 8.0, float(q[1]) + tw.y * 8.0) - lumi.global_position, lumi.up()).normalized()
+			t2 += await _tick()
+			if lumi._water_at(lumi.global_position):
+				wet += 1
+				lines.append("[shore] IN THE LAKE on the boost at (%.0f, %.0f), %.2f s into the run (%.1f m/s)" % [q[0], q[1], t2, m.hv.length()])
+				break
+		inp.boost = false
+		inp.stick = Vector3.ZERO
+	# A wander along the shore: the stick mostly at the water, turning every 0.4 s (how a walk drifted in).
+	var rng := RandomNumberGenerator.new()
+	rng.seed = int(DevHooks.get_f("feel-seed", 7.0))
+	var wanders: int = 0
+	var k_pt: int = 0
+	for q: Array in pts:
+		k_pt += 1
+		if k_pt % 4 != 0:
+			continue
+		wanders += 1
+		var ps: Vector3 = at.call(float(q[0]), float(q[1]))
+		lumi.place_on_sphere(ps, lumi.forward())
+		m.hv = Vector3.ZERO
+		await get_tree().physics_frame
+		var base_ang: float = (q[2] as Vector2).angle()
+		var t3: float = 0.0
+		var next: float = 0.0
+		var got_in: bool = false
+		while t3 < 8.0 and not got_in:
+			if t3 >= next:
+				next = t3 + 0.4
+				var ang: float = base_ang + rng.randf_range(-1.4, 1.4)
+				var lp: Vector3 = xf.affine_inverse() * lumi.global_position
+				inp.stick = SphereMath.tangent(at.call(lp.x + cos(ang) * 6.0, lp.z + sin(ang) * 6.0) - lumi.global_position, lumi.up()).normalized()
+				inp.boost = rng.randf() < 0.2
+			t3 += await _tick()
+			if lumi._water_at(lumi.global_position):
+				got_in = true
+				wet += 1
+				var lp2: Vector3 = xf.affine_inverse() * lumi.global_position
+				lines.append("[shore] IN THE LAKE on a wander from (%.0f, %.0f): at (%.1f, %.1f) after %.1f s" % [q[0], q[1], lp2.x, lp2.z, t3])
+		inp.boost = false
+		inp.stick = Vector3.ZERO
+	for k: int in mini(lines.size(), 30):
+		print(lines[k])
+	var ok: bool = wet == 0 and dead == 0 and pts.size() > 0
+	print("[shore] hub %d: %d pushes along the edge after pressing into it" % [hi, along_n])
+	print("[shore] hub %d: %d pushes, %d boost runs, %d wanders: %d times in the lake, %d dead pushes: %s" % [hi, pushes, runs, wanders, wet, dead, "PASS" if ok else "FAIL"])
+	if DevHooks.has("feel-quit"):
+		get_tree().quit(0 if ok else 1)
