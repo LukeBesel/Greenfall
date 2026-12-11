@@ -1278,6 +1278,14 @@ static func _fly_by_click(so: SliceOrbit, to_site: int, first: bool) -> void:
 	_check(os_.picker.is_open, "E at the rocket opens its list (the prompt at the press: '%s'; flying %s, modal %s, input %s)" % [at_press, os_.hop.flying, so.any_modal_open(), (p.input as PlayerInput).enabled])
 	_check(Subtitles.current == null or Subtitles.current.hushed(), "while the rocket's list is open no WREN line shows through it")
 	await _shot(tree, "picker_%d" % to_site)
+	# What a flight costs is said before the click: nothing.
+	var free_said: bool = false
+	for l: Node in os_.picker.find_children("*", "Label", true, false):
+		free_said = free_said or (l as Label).text.contains(TranslationServer.translate("Flying costs nothing."))
+	_check(free_said, "the rocket's list says that flying costs nothing")
+	for i: int in range(1, os_.sm.sites.size()):
+		if not HubPlan.woken(i) and _row_of(os_.picker, HubPlan.hub_name(hp.planet, i)) != null:
+			_check(not _row_has(os_.picker, HubPlan.hub_name(hp.planet, i), "No robots"), "the rocket's list, %s (asleep): no line about robots" % HubPlan.hub_name(hp.planet, i))
 	# Play-tester item 10: a woken base "keeps cleaning when you fly on"; its row must not say
 	# "No robots here yet".
 	for i: int in range(1, os_.sm.sites.size()):

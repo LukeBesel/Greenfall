@@ -803,27 +803,27 @@ msgstr "[Ñéŵ ~]"
 msgid "Ready to wake"
 msgstr "[Ŕéàðý ţô ŵàķé ~~]"
 
-#: planet/sites/hub_purpose.gd:459 planet/sites/hub_purpose.gd:447
+#: planet/sites/hub_purpose.gd:459 planet/sites/hub_purpose.gd:447 planet/sites/hub_purpose.gd:461
 msgid "Asleep: %d / %d"
 msgstr "[Àšļééþ: %d / %d ~~]"
 
-#: planet/sites/hub_purpose.gd:470 ui/globe_view.gd:704 planet/sites/hub_purpose.gd:458 ui/globe_view.gd:667 ui/globe_view.gd:669
+#: planet/sites/hub_purpose.gd:470 ui/globe_view.gd:704 planet/sites/hub_purpose.gd:458 ui/globe_view.gd:667 ui/globe_view.gd:669 planet/sites/hub_purpose.gd:472
 msgid "%s   %d%% CLEAN"
 msgstr "[%s   %d%% ÇĻÉÀÑ ~~]"
 
-#: planet/sites/hub_purpose.gd:472 planet/sites/hub_purpose.gd:460
+#: planet/sites/hub_purpose.gd:472 planet/sites/hub_purpose.gd:460 planet/sites/hub_purpose.gd:474
 msgid "%s   BASES %d/%d"
 msgstr "[%s   BÀŠÉŠ %d/%d ~~~]"
 
-#: planet/sites/hub_purpose.gd:562
+#: planet/sites/hub_purpose.gd:562 planet/sites/hub_purpose.gd:564
 msgid "This base is awake. Next: fly to %s."
 msgstr "[Ţĥîš bàšé îš àŵàķé. Ñéxţ: ƒļý ţô %s. ~~~~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:566 planet/sites/hub_purpose.gd:541
+#: planet/sites/hub_purpose.gd:566 planet/sites/hub_purpose.gd:541 planet/sites/hub_purpose.gd:568
 msgid "All %d bases stand. Build the drive at the rocket."
 msgstr "[Àļļ %d bàšéš šţàñð. Bûîļð ţĥé ðŕîvé àţ ţĥé ŕôçķéţ. ~~~~~~~~~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:824 planet/sites/hub_purpose.gd:774
+#: planet/sites/hub_purpose.gd:824 planet/sites/hub_purpose.gd:774 planet/sites/hub_purpose.gd:826
 msgid "%s  ·  the %s"
 msgstr "[%s  ·  ţĥé %s ~~]"
 
@@ -831,11 +831,11 @@ msgstr "[%s  ·  ţĥé %s ~~]"
 msgid "The rocket is in flight."
 msgstr "[Ţĥé ŕôçķéţ îš îñ ƒļîĝĥţ. ~~~~~]"
 
-#: planet/sites/orbit_sites.gd:189 planet/sites/orbit_sites.gd:183
+#: planet/sites/orbit_sites.gd:189 planet/sites/orbit_sites.gd:183 planet/sites/orbit_sites.gd:188
 msgid "Bases awake: %d of %d"
 msgstr "[Bàšéš àŵàķé: %d ôƒ %d ~~~~]"
 
-#: planet/sites/orbit_sites.gd:227 planet/sites/orbit_sites.gd:221
+#: planet/sites/orbit_sites.gd:227 planet/sites/orbit_sites.gd:221 planet/sites/orbit_sites.gd:226
 msgid "E   Rocket: choose where to fly"
 msgstr "E   [Ŕôçķéţ: çĥôôšé ŵĥéŕé ţô ƒļý ~~~~~~]"
 
@@ -2100,7 +2100,7 @@ msgstr "[Ĝôàļ çômþļéţé  ·  %s ~~~~]"
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "[Bàļéŕ ƒîţţéð. Fîļļ ýôûŕ çĥéšţ, ţĥéñ þŕéšš [%s] ţô màķé à bàļé. ~~~~~~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:1431 story/objectives.gd:1708 tools/walk_opening.gd:1052 story/objectives.gd:1105 story/objectives.gd:1343 tools/walk_opening.gd:1040 tools/walk_opening.gd:1031
+#: story/objectives.gd:1431 story/objectives.gd:1708 tools/walk_opening.gd:1052 story/objectives.gd:1105 story/objectives.gd:1343 tools/walk_opening.gd:1040 tools/walk_opening.gd:1031 tools/walk_opening.gd:1032
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "[Ýôûŕ çĥéšţ îš ƒûļļ. Þŕéšš [%s] ţô màķé à bàļé. ~~~~~~~~~~~~~]"
 
@@ -2610,7 +2610,7 @@ msgstr "[ŠŢŔÉÀĶ x%d  +%d%% ~~~]"
 msgid "+%d seeds"
 msgstr "[+%d šééðš ~]"
 
-#: systems/events.gd:767 systems/events.gd:656
+#: systems/events.gd:767 systems/events.gd:656 systems/events.gd:659
 msgid "%d pieces of trash left around the crate"
 msgstr "[%d þîéçéš ôƒ ţŕàšĥ ļéƒţ àŕôûñð ţĥé çŕàţé ~~~~~~~~~~~]"
 
@@ -2622,67 +2622,67 @@ msgstr "[Šûþþļý çŕàţé ôþéñéð: %s ~~~~~]"
 msgid "The supply crate's beacon timed out and a drone hauled it back up. Another will come."
 msgstr "[Ţĥé šûþþļý çŕàţé'š béàçôñ ţîméð ôûţ àñð à ðŕôñé ĥàûļéð îţ bàçķ ûþ. Àñôţĥéŕ ŵîļļ çômé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/events.gd:841 systems/events.gd:730
+#: systems/events.gd:841 systems/events.gd:730 systems/events.gd:733
 msgid "The green comes up faster in the rain"
 msgstr "[Ţĥé ĝŕééñ çôméš ûþ ƒàšţéŕ îñ ţĥé ŕàîñ ~~~~~~~~~~]"
 
-#: systems/events.gd:851 systems/events.gd:789 systems/events.gd:740
+#: systems/events.gd:851 systems/events.gd:789 systems/events.gd:740 systems/events.gd:743
 msgid "Every plant is drinking"
 msgstr "[Évéŕý þļàñţ îš ðŕîñķîñĝ ~~~~~]"
 
-#: systems/events.gd:861 systems/events.gd:799 systems/events.gd:750
+#: systems/events.gd:861 systems/events.gd:799 systems/events.gd:750 systems/events.gd:753
 msgid "The rain moves on. The ground soaked it up: %s"
 msgstr "[Ţĥé ŕàîñ môvéš ôñ. Ţĥé ĝŕôûñð šôàķéð îţ ûþ: %s ~~~~~~~~~~~~~]"
 
-#: systems/events.gd:889 systems/events.gd:820 systems/events.gd:771
+#: systems/events.gd:889 systems/events.gd:820 systems/events.gd:771 systems/events.gd:774
 msgid "E   fix %s's hiccup"
 msgstr "E   [ƒîx %s'š ĥîççûþ ~~]"
 
-#: systems/events.gd:916 systems/events.gd:847 systems/events.gd:798
+#: systems/events.gd:916 systems/events.gd:847 systems/events.gd:798 systems/events.gd:801
 msgid "%s is %d m away"
 msgstr "[%s îš %d m àŵàý ~~]"
 
-#: systems/events.gd:918 systems/events.gd:849 systems/events.gd:800
+#: systems/events.gd:918 systems/events.gd:849 systems/events.gd:800 systems/events.gd:803
 msgid "%s shook off its hiccups on its own. It looks embarrassed."
 msgstr "[%s šĥôôķ ôƒƒ îţš ĥîççûþš ôñ îţš ôŵñ. Îţ ļôôķš émbàŕŕàššéð. ~~~~~~~~~~~~~~~~~]"
 
-#: systems/events.gd:932 systems/events.gd:863 systems/events.gd:814
+#: systems/events.gd:932 systems/events.gd:863 systems/events.gd:814 systems/events.gd:817
 msgid "%s is fixed and back to work. %s"
 msgstr "[%s îš ƒîxéð àñð bàçķ ţô ŵôŕķ. %s ~~~~~~~~]"
 
-#: systems/events.gd:995 systems/events.gd:917 systems/events.gd:868
+#: systems/events.gd:995 systems/events.gd:917 systems/events.gd:868 systems/events.gd:871
 msgid "Wildlife Visit: %s"
 msgstr "[Ŵîļðļîƒé Vîšîţ: %s ~~~]"
 
-#: systems/events.gd:996 systems/events.gd:918 systems/events.gd:869
+#: systems/events.gd:996 systems/events.gd:918 systems/events.gd:869 systems/events.gd:872
 msgid "E   take a photo of the %s"
 msgstr "E   [ţàķé à þĥôţô ôƒ ţĥé %s ~~~~~]"
 
-#: systems/events.gd:1037 systems/events.gd:959 systems/events.gd:910
+#: systems/events.gd:1037 systems/events.gd:959 systems/events.gd:910 systems/events.gd:913
 msgid "%s, %d m away"
 msgstr "[%s, %d m àŵàý ~~]"
 
-#: systems/events.gd:1040 systems/events.gd:962 systems/events.gd:913
+#: systems/events.gd:1040 systems/events.gd:962 systems/events.gd:913 systems/events.gd:916
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "[Ţĥé %s ŵàñðéŕéð ôƒƒ. Îţ'ļļ bé bàçķ šôméŵĥéŕé ĝŕééñ. ~~~~~~~~~~~~~~~]"
 
-#: systems/events.gd:1070 systems/events.gd:992 systems/events.gd:943
+#: systems/events.gd:1070 systems/events.gd:992 systems/events.gd:943 systems/events.gd:946
 msgid "Snap! The %s is in your Collection. %s"
 msgstr "[Šñàþ! Ţĥé %s îš îñ ýôûŕ Çôļļéçţîôñ. %s ~~~~~~~~~~]"
 
-#: systems/events.gd:1070 systems/events.gd:992 systems/events.gd:943
+#: systems/events.gd:1070 systems/events.gd:992 systems/events.gd:943 systems/events.gd:946
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "[Šñàþ! Àñôţĥéŕ ļôvéļý šĥôţ ôƒ ţĥé %s. %s ~~~~~~~~~~~]"
 
-#: systems/events.gd:1125 systems/events.gd:1043 systems/events.gd:994
+#: systems/events.gd:1125 systems/events.gd:1043 systems/events.gd:994 systems/events.gd:997
 msgid "Signal %d%%"
 msgstr "[Šîĝñàļ %d%% ~]"
 
-#: systems/events.gd:1129 systems/events.gd:1047 systems/events.gd:998
+#: systems/events.gd:1129 systems/events.gd:1047 systems/events.gd:998 systems/events.gd:1001
 msgid "That was the signal: a stash with a rare part inside. %s"
 msgstr "[Ţĥàţ ŵàš ţĥé šîĝñàļ: à šţàšĥ ŵîţĥ à ŕàŕé þàŕţ îñšîðé. %s ~~~~~~~~~~~~~~~~~]"
 
-#: systems/events.gd:1131 systems/events.gd:1049 systems/events.gd:1000
+#: systems/events.gd:1131 systems/events.gd:1049 systems/events.gd:1000 systems/events.gd:1003
 msgid "The signal faded. The part is still down there; the detector will find it."
 msgstr "[Ţĥé šîĝñàļ ƒàðéð. Ţĥé þàŕţ îš šţîļļ ðôŵñ ţĥéŕé; ţĥé ðéţéçţôŕ ŵîļļ ƒîñð îţ. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
@@ -3464,7 +3464,7 @@ msgstr "[Ôñļý bîĝ þîéçéš ļéƒţ ~~~~]"
 msgid "Glim is still scanning. Try again in a moment."
 msgstr "[Ĝļîm îš šţîļļ šçàññîñĝ. Ţŕý àĝàîñ îñ à môméñţ. ~~~~~~~~~~~~~]"
 
-#: tools/focus_shot.gd:65 tools/title_walk.gd:153 tools/walk_opening.gd:878 tools/walk_pad.gd:490 ui/main_menu.gd:415 ui/pause_menu.gd:95 tools/walk_opening.gd:866 ui/main_menu.gd:413 ui/pause_menu.gd:91 tools/walk_opening.gd:857 ui/pause_menu.gd:93
+#: tools/focus_shot.gd:65 tools/title_walk.gd:153 tools/walk_opening.gd:878 tools/walk_pad.gd:490 ui/main_menu.gd:415 ui/pause_menu.gd:95 tools/walk_opening.gd:866 ui/main_menu.gd:413 ui/pause_menu.gd:91 tools/walk_opening.gd:857 ui/pause_menu.gd:93 tools/walk_opening.gd:858
 msgid "Quit"
 msgstr "[Qûîţ ~]"
 
@@ -19622,3 +19622,19 @@ msgstr "[Þîçķ-ûþ šþééð ~~]"
 #: data/robots.json:types[haulbug].upgrades[1].name
 msgid "Bales carried"
 msgstr "[Bàļéš çàŕŕîéð ~~]"
+
+#: planet/sites/hub_purpose.gd:460
+msgid "Asleep: %d of %d hexes clean"
+msgstr "[Àšļééþ: %d ôƒ %d ĥéxéš çļéàñ ~~~~~~~]"
+
+#: planet/sites/orbit_sites.gd:188
+msgid "Flying costs nothing."
+msgstr "[Fļýîñĝ çôšţš ñôţĥîñĝ. ~~~~]"
+
+#: data/rockets.json:tiers[1].desc
+msgid "Longer wings and a stronger hull. The rocket can carry supplies to 5 bases."
+msgstr "[Ļôñĝéŕ ŵîñĝš àñð à šţŕôñĝéŕ ĥûļļ. Ţĥé ŕôçķéţ çàñ çàŕŕý šûþþļîéš ţô 5 bàšéš. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/rockets.json:tiers[2].desc
+msgid "Bigger engines and a new canopy. The rocket can carry supplies to every base."
+msgstr "[Bîĝĝéŕ éñĝîñéš àñð à ñéŵ çàñôþý. Ţĥé ŕôçķéţ çàñ çàŕŕý šûþþļîéš ţô évéŕý bàšé. ~~~~~~~~~~~~~~~~~~~~~~~~]"

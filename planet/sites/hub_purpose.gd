@@ -456,6 +456,8 @@ func status_text(i: int) -> String:
 	var d: Dictionary = current_step(i)
 	if str(d.get("do", "")) == "wake":
 		return tr("Ready to wake")
+	if str(d.get("do", "")) == "clean":  # "Asleep: 0 / 4" did not say 0 of 4 what
+		return tr("Asleep: %d of %d hexes clean") % [int(d.get("have", 0)), int(d.get("need", 1))]
 	return tr("Asleep: %d / %d") % [int(d.get("have", 0)), int(d.get("need", 1))]
 
 

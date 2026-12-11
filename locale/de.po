@@ -806,27 +806,27 @@ msgstr "Neu"
 msgid "Ready to wake"
 msgstr "Bereit zum Wecken"
 
-#: planet/sites/hub_purpose.gd:459 planet/sites/hub_purpose.gd:447
+#: planet/sites/hub_purpose.gd:459 planet/sites/hub_purpose.gd:447 planet/sites/hub_purpose.gd:461
 msgid "Asleep: %d / %d"
 msgstr "Schläft: %d / %d"
 
-#: planet/sites/hub_purpose.gd:470 ui/globe_view.gd:704 planet/sites/hub_purpose.gd:458 ui/globe_view.gd:667 ui/globe_view.gd:669
+#: planet/sites/hub_purpose.gd:470 ui/globe_view.gd:704 planet/sites/hub_purpose.gd:458 ui/globe_view.gd:667 ui/globe_view.gd:669 planet/sites/hub_purpose.gd:472
 msgid "%s   %d%% CLEAN"
 msgstr "%s   %d%% SAUBER"
 
-#: planet/sites/hub_purpose.gd:472 planet/sites/hub_purpose.gd:460
+#: planet/sites/hub_purpose.gd:472 planet/sites/hub_purpose.gd:460 planet/sites/hub_purpose.gd:474
 msgid "%s   BASES %d/%d"
 msgstr "%s   BASEN %d/%d"
 
-#: planet/sites/hub_purpose.gd:562
+#: planet/sites/hub_purpose.gd:562 planet/sites/hub_purpose.gd:564
 msgid "This base is awake. Next: fly to %s."
 msgstr "Diese Basis ist wach. Weiter: flieg nach %s."
 
-#: planet/sites/hub_purpose.gd:566 planet/sites/hub_purpose.gd:541
+#: planet/sites/hub_purpose.gd:566 planet/sites/hub_purpose.gd:541 planet/sites/hub_purpose.gd:568
 msgid "All %d bases stand. Build the drive at the rocket."
 msgstr "Alle %d Basen stehen. Bau den Antrieb an der Rakete."
 
-#: planet/sites/hub_purpose.gd:824 planet/sites/hub_purpose.gd:774
+#: planet/sites/hub_purpose.gd:824 planet/sites/hub_purpose.gd:774 planet/sites/hub_purpose.gd:826
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
@@ -834,11 +834,11 @@ msgstr "%s  ·  %s"
 msgid "The rocket is in flight."
 msgstr "Die Rakete ist unterwegs."
 
-#: planet/sites/orbit_sites.gd:189 planet/sites/orbit_sites.gd:183
+#: planet/sites/orbit_sites.gd:189 planet/sites/orbit_sites.gd:183 planet/sites/orbit_sites.gd:188
 msgid "Bases awake: %d of %d"
 msgstr "Wache Basen: %d von %d"
 
-#: planet/sites/orbit_sites.gd:227 planet/sites/orbit_sites.gd:221
+#: planet/sites/orbit_sites.gd:227 planet/sites/orbit_sites.gd:221 planet/sites/orbit_sites.gd:226
 msgid "E   Rocket: choose where to fly"
 msgstr "E   Rakete: Flugziel wählen"
 
@@ -2103,7 +2103,7 @@ msgstr "Ziel erreicht  ·  %s"
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "Ballenpresse eingebaut. Füll dein Brustfach, dann drück [%s] für einen Ballen."
 
-#: story/objectives.gd:1431 story/objectives.gd:1708 tools/walk_opening.gd:1052 story/objectives.gd:1105 story/objectives.gd:1343 tools/walk_opening.gd:1040 tools/walk_opening.gd:1031
+#: story/objectives.gd:1431 story/objectives.gd:1708 tools/walk_opening.gd:1052 story/objectives.gd:1105 story/objectives.gd:1343 tools/walk_opening.gd:1040 tools/walk_opening.gd:1031 tools/walk_opening.gd:1032
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "Dein Brustfach ist voll. Drück [%s] für einen Ballen."
 
@@ -2613,7 +2613,7 @@ msgstr "SERIE x%d  +%d%%"
 msgid "+%d seeds"
 msgstr "+%d Samen"
 
-#: systems/events.gd:767 systems/events.gd:656
+#: systems/events.gd:767 systems/events.gd:656 systems/events.gd:659
 msgid "%d pieces of trash left around the crate"
 msgstr "Noch %d Stück Müll um die Kiste"
 
@@ -2625,67 +2625,67 @@ msgstr "Versorgungskiste geöffnet: %s"
 msgid "The supply crate's beacon timed out and a drone hauled it back up. Another will come."
 msgstr "Das Leuchtfeuer der Versorgungskiste ist abgelaufen, und eine Drohne hat sie wieder hochgezogen. Es kommt eine neue."
 
-#: systems/events.gd:841 systems/events.gd:730
+#: systems/events.gd:841 systems/events.gd:730 systems/events.gd:733
 msgid "The green comes up faster in the rain"
 msgstr "Im Regen wächst das Grün schneller"
 
-#: systems/events.gd:851 systems/events.gd:789 systems/events.gd:740
+#: systems/events.gd:851 systems/events.gd:789 systems/events.gd:740 systems/events.gd:743
 msgid "Every plant is drinking"
 msgstr "Jede Pflanze trinkt"
 
-#: systems/events.gd:861 systems/events.gd:799 systems/events.gd:750
+#: systems/events.gd:861 systems/events.gd:799 systems/events.gd:750 systems/events.gd:753
 msgid "The rain moves on. The ground soaked it up: %s"
 msgstr "Der Regen zieht weiter. Der Boden hat ihn aufgesogen: %s"
 
-#: systems/events.gd:889 systems/events.gd:820 systems/events.gd:771
+#: systems/events.gd:889 systems/events.gd:820 systems/events.gd:771 systems/events.gd:774
 msgid "E   fix %s's hiccup"
 msgstr "E   %s vom Schluckauf befreien"
 
-#: systems/events.gd:916 systems/events.gd:847 systems/events.gd:798
+#: systems/events.gd:916 systems/events.gd:847 systems/events.gd:798 systems/events.gd:801
 msgid "%s is %d m away"
 msgstr "%s ist %d m entfernt"
 
-#: systems/events.gd:918 systems/events.gd:849 systems/events.gd:800
+#: systems/events.gd:918 systems/events.gd:849 systems/events.gd:800 systems/events.gd:803
 msgid "%s shook off its hiccups on its own. It looks embarrassed."
 msgstr "%s hat den Schluckauf selbst abgeschüttelt. Es wirkt verlegen."
 
-#: systems/events.gd:932 systems/events.gd:863 systems/events.gd:814
+#: systems/events.gd:932 systems/events.gd:863 systems/events.gd:814 systems/events.gd:817
 msgid "%s is fixed and back to work. %s"
 msgstr "%s ist repariert und wieder bei der Arbeit. %s"
 
-#: systems/events.gd:995 systems/events.gd:917 systems/events.gd:868
+#: systems/events.gd:995 systems/events.gd:917 systems/events.gd:868 systems/events.gd:871
 msgid "Wildlife Visit: %s"
 msgstr "Tierbesuch: %s"
 
-#: systems/events.gd:996 systems/events.gd:918 systems/events.gd:869
+#: systems/events.gd:996 systems/events.gd:918 systems/events.gd:869 systems/events.gd:872
 msgid "E   take a photo of the %s"
 msgstr "E   %s fotografieren"
 
-#: systems/events.gd:1037 systems/events.gd:959 systems/events.gd:910
+#: systems/events.gd:1037 systems/events.gd:959 systems/events.gd:910 systems/events.gd:913
 msgid "%s, %d m away"
 msgstr "%s, %d m entfernt"
 
-#: systems/events.gd:1040 systems/events.gd:962 systems/events.gd:913
+#: systems/events.gd:1040 systems/events.gd:962 systems/events.gd:913 systems/events.gd:916
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "%s ist weitergezogen. Taucht irgendwo im Grünen wieder auf."
 
-#: systems/events.gd:1070 systems/events.gd:992 systems/events.gd:943
+#: systems/events.gd:1070 systems/events.gd:992 systems/events.gd:943 systems/events.gd:946
 msgid "Snap! The %s is in your Collection. %s"
 msgstr "Klick! %s ist jetzt in deiner Sammlung. %s"
 
-#: systems/events.gd:1070 systems/events.gd:992 systems/events.gd:943
+#: systems/events.gd:1070 systems/events.gd:992 systems/events.gd:943 systems/events.gd:946
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "Klick! Noch ein schönes Foto: %s. %s"
 
-#: systems/events.gd:1125 systems/events.gd:1043 systems/events.gd:994
+#: systems/events.gd:1125 systems/events.gd:1043 systems/events.gd:994 systems/events.gd:997
 msgid "Signal %d%%"
 msgstr "Signal %d%%"
 
-#: systems/events.gd:1129 systems/events.gd:1047 systems/events.gd:998
+#: systems/events.gd:1129 systems/events.gd:1047 systems/events.gd:998 systems/events.gd:1001
 msgid "That was the signal: a stash with a rare part inside. %s"
 msgstr "Das war das Signal: ein Versteck mit einem seltenen Teil darin. %s"
 
-#: systems/events.gd:1131 systems/events.gd:1049 systems/events.gd:1000
+#: systems/events.gd:1131 systems/events.gd:1049 systems/events.gd:1000 systems/events.gd:1003
 msgid "The signal faded. The part is still down there; the detector will find it."
 msgstr "Das Signal ist verblasst. Das Teil liegt noch da unten; der Detektor findet es."
 
@@ -3467,7 +3467,7 @@ msgstr "Nur noch große Teile übrig"
 msgid "Glim is still scanning. Try again in a moment."
 msgstr "Glim scannt noch. Versuch es gleich noch mal."
 
-#: tools/focus_shot.gd:65 tools/title_walk.gd:153 tools/walk_opening.gd:878 tools/walk_pad.gd:490 ui/main_menu.gd:415 ui/pause_menu.gd:95 tools/walk_opening.gd:866 ui/main_menu.gd:413 ui/pause_menu.gd:91 tools/walk_opening.gd:857 ui/pause_menu.gd:93
+#: tools/focus_shot.gd:65 tools/title_walk.gd:153 tools/walk_opening.gd:878 tools/walk_pad.gd:490 ui/main_menu.gd:415 ui/pause_menu.gd:95 tools/walk_opening.gd:866 ui/main_menu.gd:413 ui/pause_menu.gd:91 tools/walk_opening.gd:857 ui/pause_menu.gd:93 tools/walk_opening.gd:858
 msgid "Quit"
 msgstr "Beenden"
 
@@ -17003,6 +17003,22 @@ msgstr "Sammeltempo"
 #: data/robots.json:types[haulbug].upgrades[1].name
 msgid "Bales carried"
 msgstr "Ballen pro Fahrt"
+
+#: planet/sites/hub_purpose.gd:460
+msgid "Asleep: %d of %d hexes clean"
+msgstr "Schläft: %d von %d Hexfeldern sauber"
+
+#: planet/sites/orbit_sites.gd:188
+msgid "Flying costs nothing."
+msgstr "Fliegen kostet nichts."
+
+#: data/rockets.json:tiers[1].desc
+msgid "Longer wings and a stronger hull. The rocket can carry supplies to 5 bases."
+msgstr "Längere Flügel und ein stärkerer Rumpf. Die Rakete kann 5 Basen versorgen."
+
+#: data/rockets.json:tiers[2].desc
+msgid "Bigger engines and a new canopy. The rocket can carry supplies to every base."
+msgstr "Größere Triebwerke und eine neue Kanzel. Die Rakete kann jede Basis versorgen."
 
 #~ msgid "Bases restored: %d of %d"
 #~ msgstr "Basen wiederhergestellt: %d von %d"
