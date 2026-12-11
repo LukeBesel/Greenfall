@@ -622,7 +622,7 @@ func _set_handheld(on: bool) -> void:
 func _on_resurvey() -> void:
 	if not GameState.spend("cubes", survey_cost()):
 		Audio.play("buzz", 1.2, -8.0)
-		EventBus.toast.emit(tr("Not enough cubes"), "info")  # [v9d] a refused survey said nothing
+		EventBus.toast.emit(tr("Not enough %s") % Currencies.local_unit(), "info")  # [v9d] a refused survey said nothing; [planets-money]
 		return
 	survey()
 	Audio.play("sparkle", 0.8, -6.0)
@@ -659,7 +659,7 @@ func _refresh_text() -> void:
 	_big.text = tr("%s HEXES CLEAN") % _num(cleaned)
 	var age: float = float(GameState.stats.get("time_played", 0.0)) - _snapshot_time
 	_age.text = tr("Map made %s ago%s") % [_fmt_age(age), tr("   ·   OUTDATED") if age > 600.0 else ""]
-	_resurvey.text = tr("New map      %s cubes") % Settings.fmt(survey_cost())
+	_resurvey.text = tr("New map      %s") % Currencies.local_amount(survey_cost().to_float())  # [planets-money]
 	if _system_btn:  # [home]
 		_system_btn.visible = open_system.is_valid() and Homeward.system_open()  # [pace2] partial progress opens the system
 	_ark.text = Bloom.globe_line()

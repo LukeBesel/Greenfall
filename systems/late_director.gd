@@ -206,7 +206,14 @@ func _arrive_new_world() -> void:
 	var bots: Array = GameState.flags.get("late_start_robots", [])
 	GameState.flags.erase("late_start_robots")
 	var fl: Fleet = world.get("fleet")
-	if fl:
+	if fl is SphereFleet:  # [away] the globe: real crew robots at the start hub's depot, at their Mk tier
+		var made: Array[String] = []
+		for i: int in bots.size():
+			var u: Dictionary = (fl as SphereFleet).spawn_kit(str(bots[i]), "Heir-%d" % (i + 1))
+			if not u.is_empty():
+				made.append("%s %s Mk%d" % [u["name"], u["type"], int(u["tier"]) + 1])
+		print("[late] kit crew at hub cell %d: %s" % [(fl as SphereFleet).crew.hub_cell if (fl as SphereFleet).crew else -1, ", ".join(made)])
+	elif fl:
 		for i: int in bots.size():
 			var rb: Robot = fl.spawn(str(bots[i]), 0, Vector3(-2.4 + i * 1.6, 0.2, 0.8), 0.0, "Heir-%d" % (i + 1))
 			if rb:
@@ -215,9 +222,11 @@ func _arrive_new_world() -> void:
 		WorldBanner.show_world(world, w)
 	print("[late] arrived on world %d %s: cubes=%s data=%s seeds_unlocked=%s robots=%d research=%d" % [int(w.get("index", 0)), str(w.get("name", "")),
 		GameState.get_currency("cubes").format(), GameState.get_currency(Research.CURRENCY).format(), str(GameState.flags.get("seeds_unlocked", false)),
-		fl.robots().size() if fl else 0, Research.done_list().size()])
+		fl.robot_total() if fl else 0, Research.done_list().size()])
 	GameState.inc_stat("worlds_landed")
-	if world.get("wren") != null:
+	# [planets] On a campaign planet WREN's own arrival lines (HomewardDirector, data/story_arc.json)
+	# greet the landing; the generic "new world" bark would talk over them.
+	if world.get("wren") != null and (Homeward.current_planet() <= 0 or StoryArc.arrive_lines(Homeward.current_planet()).is_empty()):
 		get_tree().create_timer(5.0, false).timeout.connect(func() -> void: world.wren.say("new_world", 1.0, true))
 
 

@@ -1307,6 +1307,7 @@ func persist_save() -> void:
 		"lumi": {"at": g.to_dirh(_lumi_save_pos(patch)), "fwd": _v_arr(patch.forward()), "cargo": pd},
 		"cubes": cubes,
 		"robots": crews.save_crew(),  # [orbC]
+		"crew_regions": crews.region_summary(globe.site_manager),  # [away] read from another planet (RemoteProgress.snapshot_from_save)
 		"site_state": sites.save_state() if sites else {},  # [orbD] built hubs, levels, growth (main: renamed from "sites", which orbB uses for site geometry)
 	}
 	GameState.orbit.merge(keep)
@@ -1376,6 +1377,8 @@ func restore_world() -> void:
 	var remote: Dictionary = RemoteProgress.arrive(crews)
 	if float(remote.get("cubes", 0.0)) + float(remote.get("waiting_value", 0.0)) >= 1.0:
 		get_tree().create_timer(2.5).timeout.connect(func() -> void: EventBus.toast.emit(RemoteProgress.arrival_text(remote), "story"))
+	if not remote.is_empty() and HomewardDirector.of(w) != null:  # [away] the cleaned cells go into the stored planet % now
+		HomewardDirector.of(w).check_soon()
 	if ClockCheck.wanted():
 		ClockCheck.after_restore(self)
 

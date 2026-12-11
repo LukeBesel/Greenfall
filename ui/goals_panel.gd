@@ -282,7 +282,7 @@ func _celebrate(r: Dictionary) -> void:
 static func reward_text(reward: Dictionary, t: float) -> String:
 	var parts: Array[String] = []
 	if float(reward.get("cubes", 0.0)) > 0.0:
-		parts.append(TranslationServer.translate("+%s cubes") % _n(round(float(reward["cubes"]) * t)))
+		parts.append(Currencies.local_amount(round(float(reward["cubes"]) * t), "", true)  # [planets-money] "+12 glass")
 	if float(reward.get("parts", 0.0)) > 0.0:
 		parts.append(L10nFmt.amount("parts", round(float(reward["parts"]) * t), true))
 	if float(reward.get("seeds", 0.0)) > 0.0:  # no goal pays seeds any more; kept so the string and its translations stay

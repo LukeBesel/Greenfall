@@ -410,4 +410,8 @@ func status_line() -> String:
 	var head: String = TranslationServer.translate("Robots %d / %d") % [fleet_size(), cap]
 	if cur != "" and not paused():
 		return head + "  ·  " + TranslationServer.translate("Building a %s, %d%%") % [TranslationServer.translate(str(Economy.robots.get(cur, {}).get("name", cur))), int(float(st["t"]) * 100.0)]
-	return head + ("  ·  " + TranslationServer.translate(status) if status != "" else "")
+	var said: String = TranslationServer.translate(status)
+	if status == "Waiting for cubes and parts.":  # [planets-money] the planet's money
+		# TRANSLATORS: %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
+		said = TranslationServer.translate("Waiting for %s and parts.") % Currencies.local_unit()
+	return head + ("  ·  " + said if status != "" else "")

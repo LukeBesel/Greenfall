@@ -333,7 +333,7 @@ static func dump_compartment(patch: Node3D, at: Vector3, into: Object = null) ->
 	# ticking into the counter. (It also threw 22 gold sparkles and a gold ring.)
 	Vfx.burst("dust", at, FxPalette.dust(0.5), 0.8)
 	if paid > 0.0:
-		Vfx.float_text(at + up * 0.6, TranslationServer.translate("+%s cubes") % Settings.fmt(BigNum.from_float(paid)), FxPalette.PAY, 0.6, 1.0)
+		Vfx.float_text(at + up * 0.6, Currencies.local_amount(paid, "", true), FxPalette.PAY, 0.6, 1.0)
 		CoinFlight.fly(at, paid)
 	return paid
 

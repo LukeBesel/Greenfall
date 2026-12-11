@@ -33,6 +33,10 @@ const SOURCES: Dictionary = {
 	"builder_parts_fitted": "core", "builder_full_custom": "core", "builder_maker_set": "core", "builder_toppers": "core",
 	"decor_placed": "core", "decor_kinds": "core", "decor_charm_best": "core",
 	"outposts_repaired": "core", "outpost_pads": "core",
+	"planets_landed": "core",  # [planets] HomewardDirector's arrival beat on every new planet
+	"planets_restored": "core",  # [planets] Homeward.mirror_stats: a planet at 100% (the save's HUD %)
+	"relics_found": "core",  # [planets] Homeward.mirror_stats: the relic of a planet at 100%
+	"homecoming": "core",  # [planets] Homeward.mirror_stats once the Homeward launch ends the game (OrbitSites.launch_home)
 	"water_tanks": "closed:no Water Tanks on the round world (the flat WaterNet; SphereFleet has none)",
 	"weekly_chips": "closed:Seed of the Week is hidden",
 }

@@ -139,7 +139,7 @@ static func summary_text(s: Dictionary) -> Array[String]:
 	# TRANSLATORS: Save profile summary: how far the Bloom (restoration milestones) has come.
 	parts.append(TranslationServer.translate("Bloom %d%%") % int(s["bloom_pct"]))
 	# Only the game's three currencies: Cubes, Seeds, Parts.
-	parts.append(TranslationServer.translate("%s cubes") % Settings.fmt(BigNum.from_float(float(s.get("cubes", 0.0)))))
+	parts.append(L10nFmt.amount("cubes", float(s.get("cubes", 0.0)), false, str(s.get("planet", Currencies.VERDANCE))))  # [planets-money] that world's money
 	parts.append(TranslationServer.translate("%s seeds") % Settings.fmt(BigNum.from_float(float(s.get("seeds", 0.0)))))
 	parts.append(TranslationServer.translate_plural("%d part", "%d parts", int(s.get("parts", 0.0))) % int(s.get("parts", 0.0)))
 	return [a, "  ·  ".join(parts)]

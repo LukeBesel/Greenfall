@@ -92,9 +92,10 @@ func test_rocket_tiers_reach_more_hubs() -> void:
 	assert_eq(float(RocketTiers.def(3)["cost"]["cubes"]), MK3)
 
 
-func test_leave_gate_counts_hubs_not_cleaning() -> void:
-	assert_eq(Homeward.leave_hubs(0), Vector2i(6, 2))
-	assert_eq(Homeward.leave_hubs(1), Vector2i.ZERO, "other planets keep their gates for now")
+## [planets] Since 8 Dec the way off each planet is its own clean share (the HUD %, 25%), not its stations.
+func test_leave_gate_is_the_planets_clean_share() -> void:
+	assert_eq(Homeward.leave_hubs(0), Vector2i.ZERO, "six stations alone no longer open the way")
+	assert_almost_eq(Homeward.leave_pct(0), 0.25, 0.0001)
 	var d5: Dictionary = Homeward.drive_def(5)
 	assert_eq(float(d5["cost"]["cubes"]), DRIVE, "the drive is the biggest number of the arc")
 	assert_gt(DRIVE, FAR[FAR.size() - 1])
@@ -244,10 +245,10 @@ func test_bot_bay_brings_the_first_robots_parts() -> void:
 	assert_lte(float((bay["cost"] as Dictionary)["cubes"]), 1000.0, "the Bot Bay is a short save in the first half hour")
 
 
-## [v6pace] Verdance opens on its six stations only, not on half its Bloom Core.
-func test_verdance_leaves_on_stations_only() -> void:
-	assert_false(Homeward.leave_pct_opens(0))
-	assert_eq(Homeward.leave_hubs(0), Vector2i(6, 2))
+## [planets] Verdance opens the way on 25% of the planet clean (the owner, 8 Dec), not its six stations.
+func test_verdance_leaves_on_a_quarter_clean() -> void:
+	assert_almost_eq(Homeward.leave_pct(0), 0.25, 0.0001)
+	assert_eq(Homeward.leave_hubs(0), Vector2i.ZERO)
 
 
 func test_base_prices() -> void:
@@ -278,6 +279,6 @@ const FAR: Array[float] = [600.0, 2400.0, 9600.0, 38000.0, 200000.0]  # hub 6: c
 const MK2: float = 8000.0
 const PACE: float = 3.2
 const MK3: float = 100000.0
-const DRIVE: float = 500000.0
+const DRIVE: float = 1200000.0  # [planets] about 10-12 min of income at 25% (pacing runs, 8 Dec)
 const BASE3: float = 9000.0
 const BASE5: float = 150000.0

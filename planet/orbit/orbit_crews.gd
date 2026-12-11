@@ -292,6 +292,48 @@ func restore_crew(_so: Node, od: Dictionary) -> void:
 		crew.from_dict(rd)
 
 
+## [away] Saved with the globe (GameState.orbit["crew_regions"], scenes/slice_orbit.gd) so another
+## planet can show this one's planet % and what its crews do while Lumi is away without building
+## its grid (RemoteProgress.snapshot_from_save, SphereWork.estimate): the HUD planet %'s counts
+## (SiteManager.planet_counts) and, per hub that has robots, its crew region (the cells catch_up
+## works) as [land junk units, lake junk units, dirty cells that count for the planet %, their units,
+## SphereWork.clean_steps (the units at which each tenth of those turns clean)].
+func region_summary(sm: SiteManager) -> Dictionary:
+	if crew == null or globe == null:
+		return {}
+	var cells: SphereCells = globe.cells
+	var pc: Vector2i = sm.planet_counts() if sm != null else Vector2i.ZERO
+	var all_r: bool = sm.all_regions_count() if sm != null else false
+	var counts: Callable = func(c: int) -> bool: return sm != null and sm.counts_for_pct(c, all_r)
+	var hubs: Dictionary = {}
+	for u: Dictionary in crew.robots():
+		var h: int = int(u["hub"])
+		if hubs.has(str(h)) or h < 0:
+			continue
+		var reg: Array = _region_lists(h)
+		var list: PackedInt32Array = reg[0]
+		var dirty: int = 0
+		var du: float = 0.0
+		for c: int in list:
+			if cells.is_dirty(c) and counts.call(c):
+				dirty += 1
+				du += cells.junk[c] * SphereWork.UNITS_PER_CELL
+		hubs[str(h)] = [snappedf(SphereWork.units_left(cells, list), 0.01), snappedf(SphereWork.units_left(cells, reg[1]), 0.01), dirty,
+			snappedf(du, 0.01), SphereWork.clean_steps(cells, list, counts)]
+	return {"pct": [pc.x, pc.y], "hubs": hubs}
+
+
+## A hub's crew region as [land cells, lake cells] (SphereWork.region / region_water), kept: the
+## grid and the lakes never change, and a save asks every minute.
+var _regions: Dictionary = {}
+
+
+func _region_lists(h: int) -> Array:
+	if not _regions.has(h):
+		_regions[h] = [SphereWork.region(globe.grid, globe.cells, h, crew.rings), SphereWork.region_water(globe.grid, globe.cells, h, crew.rings)]
+	return _regions[h]
+
+
 ## This planet's crews catch up on `play_s` seconds of PLAY they worked while Lumi was on another
 ## planet (systems/remote_progress.gd counts them while the game runs), at `pace` of the full
 ## rate, hub by hub. Pieces it removes are hidden in the junk view. Does not pay: the caller does.

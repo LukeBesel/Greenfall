@@ -459,6 +459,9 @@ func _build_orrery() -> void:
 ## [globes] How restored a world's globe looks: the live planet for the one you stand on, else
 ## its saved district share (a district is only part of the planet, so it counts half).
 func _globe_restoration(en: Dictionary) -> float:
+	var hk: int = Homeward.planet_index(str(en.get("id", "")))
+	if hk >= 0 and (bool(en.get("here", false)) or Homeward.world_of(hk) >= 0):  # [away] a system planet: the HUD's planet %, with the crews' away work
+		return Homeward.clean_share(hk)
 	if bool(en.get("here", false)) and world and world.get("planet") != null and world.planet.has_method("restored_fraction"):
 		return clampf(float(world.planet.restored_fraction()), 0.0, 1.0)
 	if bool(en.get("visited", false)):
@@ -477,7 +480,11 @@ func _select(i: int) -> void:
 		EventBus.toast.emit(tr("Spotted %s: it now shows on the system map") % Homeward.planet_name(hk), "info")
 	if bool(en["visited"]):
 		var snap: Dictionary = RemoteProgress.snapshot(w)
-		_right.text = tr("%s\nDistrict %d%% clean · %d robots\nLast visit %s") % [tr(str(en["name"])), int(round(float(snap.get("share", 0.0)) * 100.0)), (snap.get("robots", []) as Array).size(), ago_text(float(snap.get("saved_unix", 0.0)))]
+		if bool(snap.get("globe", false)):  # [away] a round planet: its planet % now, as the system map shows it
+			var pc: float = float(snap.get("share", 0.0)) + RemoteProgress.estimate_gain(w)
+			_right.text = tr("%s\nPlanet %d%% clean · %d robots\nLast visit %s") % [tr(str(en["name"])), int(floor(pc * 100.0 + 0.0001)), (snap.get("robots", []) as Array).size(), ago_text(float(snap.get("saved_unix", 0.0)))]
+		else:
+			_right.text = tr("%s\nDistrict %d%% clean · %d robots\nLast visit %s") % [tr(str(en["name"])), int(round(float(snap.get("share", 0.0)) * 100.0)), (snap.get("robots", []) as Array).size(), ago_text(float(snap.get("saved_unix", 0.0)))]
 	elif bool(en["here"]):
 		_right.text = tr("%s\nYou are here.") % tr(str(en["name"]))
 	else:
@@ -606,6 +613,9 @@ func _show_remote(i: int) -> void:
 	_button(tr("Back to system"), _show_system, 170.0)
 	_hint.text = tr("Right stick or drag: turn and zoom.  Hold something in the reticle to log it.")
 	_refresh_remote()
+	if DevHooks.has("scope-debug"):  # [away] what the remote view was built from
+		print("[scope] remote %s: globe=%s robots=%d share=%.4f pending=%s | %s" % [str(en["name"]), str(snap.get("globe", false)),
+			(snap.get("robots", []) as Array).size(), float(snap.get("share", 0.0)), JSON.stringify(RemoteProgress.pending(snap, w)), _left.text.replace("\n", " / ")])
 	if _first:
 		_first.call_deferred("grab_focus")
 	if DevHooks.has("scope-look"):
@@ -650,14 +660,19 @@ func _refresh_remote() -> void:
 	var snap: Dictionary = district.snap
 	var pend: Dictionary = RemoteProgress.pending(snap, w)
 	var cubes: float = float(pend["cubes"]) + float(pend["waiting_value"])
-	_left.text = tr("PLANET     %s\nDISTRICT   %.2f%% clean\nROBOTS     %d active of %d\nLAST VISIT %s") % [tr(str(en["name"])), district.district_share() * 100.0,
-		district.active_bots(), district.bots.size(), ago_text(float(snap.get("saved_unix", 0.0)))]
+	if bool(snap.get("globe", false)):  # [away] a round planet: the planet % it will show when Lumi lands
+		_left.text = tr("PLANET     %s\nCLEAN      %.2f%%\nROBOTS     %d active of %d\nLAST VISIT %s") % [tr(str(en["name"])), (float(snap.get("share", 0.0)) + float(pend.get("gain", 0.0))) * 100.0,
+			district.active_bots(), district.bots.size(), ago_text(float(snap.get("saved_unix", 0.0)))]
+	else:
+		_left.text = tr("PLANET     %s\nDISTRICT   %.2f%% clean\nROBOTS     %d active of %d\nLAST VISIT %s") % [tr(str(en["name"])), district.district_share() * 100.0,
+			district.active_bots(), district.bots.size(), ago_text(float(snap.get("saved_unix", 0.0)))]
 	var bl: float = RemoteProgress.boost_left(w)
 	var boost_line: String = (tr("\nCARE PACKAGE  %d:%02d left") % [int(bl / 60.0), int(bl) % 60]) if bl > 0.0 else ""
-	_right.text = tr("Your robots there work while you play here.\nWaiting for you: %s cubes%s") % [Settings.fmt(BigNum.from_float(cubes)), boost_line]
+	# TRANSLATORS: the first %s is an amount of that planet's money with its word ("320 cubes", "320 glass"); the second an optional line.
+	_right.text = tr("Your robots there work while you play here.\nWaiting for you: %s%s") % [Currencies.local_amount(cubes, Currencies.world_planet(w)), boost_line]  # [planets-money] that planet's own money
 	district.boost = float(RemoteProgress.care_cfg().get("boost_mult", 2.0)) if bl > 0.0 else 1.0
 	var why: String = RemoteProgress.care_block_reason(w)
-	_care_btn.text = tr("Send a care package (%s cubes)") % Settings.fmt(BigNum.from_float(RemoteProgress.care_cost()))
+	_care_btn.text = tr("Send a care package (%s)") % Currencies.local_amount(RemoteProgress.care_cost())  # [planets-money] paid here, in this planet's money
 	_care_btn.tooltip_text = why
 
 

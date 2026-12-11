@@ -1015,14 +1015,8 @@ static func _after_end(so: SliceOrbit) -> void:
 	var p: Patch = w.get("patch") as Patch
 	await _wait(tree, 20.0)
 	var hd: HomewardDirector = HomewardDirector.of(w)
-	_check(hd != null and hd.tbc != null and not hd.tbc.is_open and not tree.paused, "the end card does not come back")
-	_check(not BloomFinale.playing and bool(GameState.flags.get("bloom_finale_seen", false)), "the finale does not play again")
-	_check(not Homeward.ending_open() and bool(GameState.flags.get(ToBeContinued.seen_flag(), false)), "the ending is behind us")
-	_check(HubPlan.restored_main(os_.sm.planet_id) == 6 and not Homeward.system_open() and Homeward.next_drive().is_empty(), "six stations kept; no system map, no drive")
-	var ark: Node3D = w.get_node_or_null("CradleParked") as Node3D
-	var spot: Variant = HomewardDirector.ending_spot(w)
-	_check(ark != null and spot is Vector3 and ark.global_position.length() > (spot as Vector3).length() + 20.0 and ark.global_position.distance_to(spot) < 200.0,
-		"the Cradle is still parked over the home base (%s)" % ("%.0f m from the tower, %.0f m up" % [ark.global_position.distance_to(spot), ark.global_position.length() - (spot as Vector3).length()] if ark and spot is Vector3 else "no ark"))
+	_check(hd != null and (hd.tbc == null or not hd.tbc.is_open) and not tree.paused, "no end card on load")  # [planets]
+	_check(Homeward.drive() >= 5 and HubPlan.restored_main(os_.sm.planet_id) == 6 and Homeward.stored_pct(0) >= 0.25, "the drive, the six stations and the 25% are kept")
 	var gid: String = str(ob.current().get("id", ""))
 	_check(gid != "" and gid != "ending_home" and gid != "home_drive_5", "the card goes on ('%s')" % gid)
 	await _wait_beat(tree)  # a Bloom Core film may play after the load (seen once on a busy machine): a player watches it
@@ -1277,7 +1271,62 @@ static func _late(so: SliceOrbit) -> void:
 	await _outpost_repair(so, site)  # not in its chain: the one more station whose outpost is repaired by E
 	await _finish_station(so, site, true)
 	_check(HubPlan.restored_main(hp.planet) == HubPlan.main_total(hp.planet), "six of six stations awake")
-	await _ending(so)  # [end] the sixth wake is the last big step: the Cradle comes home
+	# The drive: from the rocket's list, Other planets, the map comes up on the planet that needs it.
+	for k: int in 40:
+		if str(ob.current().get("id", "")) == "home_drive_5":
+			break
+		await _wait(tree, 0.5)
+	_check(str(ob.current().get("id", "")) == "home_drive_5", "the card: '%s'" % ob.texts(ob.current())[0])
+	# [planets] The way off Verdance is 25% of it clean (the HUD %), not the six stations: held
+	# here as a player at this step has it (the pacing runs measure the %; tools/walk_planets.gd
+	# plays the gate itself, below and at 25%).
+	_check(not Homeward.system_open() or Homeward.leave_ready(0), "six stations alone don't open the way")
+	Homeward.hud_override = 0.26
+	await _wait(tree, 1.0)
+	_check(Homeward.system_open(), "25% of Verdance opens the way off it")
+	var dc: Dictionary = Homeward.next_drive().get("cost", {})
+	_set_money(float(dc.get("cubes", 0)) + 1000.0, float(dc.get("parts", 0)) + 10.0)
+	await _wait(tree, 1.6)
+	tgt = ob.step_target(ob.current())
+	_check(tgt.get("pos", null) is Vector3 and (tgt["pos"] as Vector3).distance_to(os_.rocket_spot.global_position) < 1.0, "the drive step: the beam stands on the rocket")
+	await _stand_at_rocket(so)
+	await _tap(tree, "interact")
+	await _frames(tree, 4)
+	var ob_btn: Button = _find_button(os_.picker, "Other planets")
+	_check(ob_btn != null, "the rocket's list offers Other planets")
+	if ob_btn == null:
+		return
+	await _click(tree, ob_btn)
+	await _wait(tree, 1.5)
+	var sm_: SystemMap = SystemMap.shared(w)
+	var hd: HomewardDirector = HomewardDirector.of(w)
+	if hd and hd.map:
+		sm_ = hd.map
+	_check(sm_.is_open and (sm_.selected == 1 or Homeward.discovered(1) == false), "the system map opens (on %s; Ochre charted %s)" % [Homeward.planet_name(sm_.selected), Homeward.discovered(1)])
+	await _shot(tree, "4_system_map")
+	var db: Button = _find_button(sm_, "Build the drive")
+	_check(db != null and not db.disabled, "Build the drive shows, ready")
+	if db:
+		await _click(tree, db)
+		await _wait(tree, 0.6)
+	_check(Homeward.drive() >= 5, "a click builds the drive (Mk %d)" % Homeward.drive())
+	await _tap(tree, "ui_cancel")
+	await _wait(tree, 1.0)
+	_check(not sm_.is_open, "Esc closes the map")
+	print("%s   input %s, modal %s, paused %s" % [TAG, (p.input as PlayerInput).enabled, so.any_modal_open(), tree.paused])
+	# [planets] No "to be continued" card any more: Ochre is open, WREN says her lines and the card
+	# goes on to the flight (tools/walk_planets.gd flies there and back).
+	Engine.time_scale = 4.0
+	await tree.create_timer(30.0).timeout
+	Engine.time_scale = 1.0
+	_check(hd == null or hd.tbc == null or not hd.tbc.is_open, "no 'to be continued' card: the next planet is open")
+	_check(SystemMap.launch_blocker(w, 1) == "" or SystemMap.launch_blocker(w, 1) == TranslationServer.translate("Rocket not ready"), "Ochre can be flown to ('%s')" % SystemMap.launch_blocker(w, 1))
+	await _shot(tree, "5_ochre_open")
+	print("%s   input %s, modal %s, paused %s" % [TAG, (p.input as PlayerInput).enabled, so.any_modal_open(), tree.paused])
+	await _wait(tree, 5.0)
+	var nxt: String = ob.texts(ob.current())[0] if not ob.current().is_empty() else ""
+	_check(nxt != "" and (p.input as PlayerInput).enabled, "a next goal on the card ('%s'), Lumi can move" % nxt)
+	print("%s end: %s, save %s" % [TAG, ob.texts(ob.current())[0] if not ob.current().is_empty() else "", str(SaveManager.save_game())])
 
 
 # --- Steps ---------------------------------------------------------------------------------------

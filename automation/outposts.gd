@@ -374,7 +374,7 @@ func repair_block(i: int) -> String:
 	if clean_fraction(i) < clean_needed():
 		return tr("Clear the trash around it first (%d%% of %d%%).") % [int(clean_fraction(i) * 100.0), int(clean_needed() * 100.0)]
 	if not Hub.can_pay(repair_cost(i)):
-		return tr("Not enough cubes or parts.")  # [money]
+		return tr("Not enough %s or parts.") % Currencies.local_unit()  # [money] [planets-money] the planet's money
 	return ""
 
 
@@ -389,7 +389,7 @@ func upgrade_block(i: int) -> String:
 	if items.size() > i and items[i].busy:
 		return "Building..."
 	if not Hub.can_pay(upgrade_cost(i)):
-		return tr("Not enough cubes or parts.")  # [money]
+		return tr("Not enough %s or parts.") % Currencies.local_unit()  # [money] [planets-money] the planet's money
 	return ""
 
 

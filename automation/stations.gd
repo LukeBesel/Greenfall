@@ -128,7 +128,8 @@ func block_reason(id: String) -> String:
 	if hub_level() < int(d.get("requires_level", 1)):
 		return tr("Requires base level %d.") % int(d.get("requires_level", 1))
 	if not Hub.can_pay(d.get("cost", {})):
-		return tr("Not enough cubes or parts.")  # [money]
+		# TRANSLATORS: %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
+		return tr("Not enough %s or parts.") % Currencies.local_unit()  # [money] [planets-money]
 	return ""
 
 

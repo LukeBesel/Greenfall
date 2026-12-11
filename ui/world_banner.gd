@@ -34,7 +34,10 @@ func _build(w: Dictionary) -> void:
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 6)
 	pc.add_child(vb)
-	var sub := UITheme.label(tr("SEED MISSION  ·  WORLD %d") % (int(w.get("index", 0)) + 1), HudReadable.PX_CAPTION, UITheme.MUTED)
+	var k: int = Homeward.current_planet()
+	# [planets] A campaign planet (data/homeward.json) says which of the five it is, not the old Seed Mission's world count.
+	var head: String = tr("PLANET %d OF %d") % [k + 1, Homeward.planets().size()] if k > 0 else tr("SEED MISSION  ·  WORLD %d") % (int(w.get("index", 0)) + 1)
+	var sub := UITheme.label(head, HudReadable.PX_CAPTION, UITheme.MUTED)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(sub)
 	var t := UITheme.label(str(w.get("name", "")).to_upper(), 40, Color.WHITE)
@@ -56,7 +59,7 @@ func _build(w: Dictionary) -> void:
 		d.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		row.add_child(d)
-	var kit := UITheme.label(ArkBridge._kit_text(CradleMode.start_kit(CradleMode.profile.get("heirlooms", {}))), HudReadable.PX_BODY, UITheme.CREAM)  # [hudpro] green is for clean ground and plants
+	var kit := UITheme.label(kit_text(k), HudReadable.PX_BODY, UITheme.CREAM)  # [hudpro] green is for clean ground and plants
 	kit.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(kit)
 	root.modulate.a = 1.0 if DevHooks.has("banner-hold") else 0.0  # shots: already up
@@ -67,4 +70,27 @@ func _build(w: Dictionary) -> void:
 	tw.tween_property(root, "modulate:a", 0.0, 1.2)
 	tw.tween_callback(queue_free)
 	Audio.play("chime", 0.8, -6.0)
-	EventBus.toast.emit(tr("Lumi's pod is down on %s. A new world, ruined and waiting. Grow something.") % str(w.get("name", "")), "story")
+	if k <= 0:  # [planets] a campaign planet's arrival is told by WREN's arrival lines (data/story_arc.json)
+		EventBus.toast.emit(tr("Lumi's pod is down on %s. A new world, ruined and waiting. Grow something.") % str(w.get("name", "")), "story")
+
+
+## [planets] The kit Lumi lands with: a campaign planet's arrival kit (data/homeward.json "arrival":
+## the planet's own money, Parts, the robots waiting, research known), else the Seed Mission's
+## Heirloom kit.
+static func kit_text(k: int) -> String:
+	if k <= 0:
+		return ArkBridge._kit_text(CradleMode.start_kit(CradleMode.profile.get("heirlooms", {})))
+	var a: Dictionary = Homeward.arrival_kit(k)
+	var bits: Array[String] = []
+	if float(a.get("cubes", 0)) > 0.0:
+		bits.append(L10nFmt.amount("cubes", float(a["cubes"]), false, str(Homeward.planet_def(k).get("id", ""))))
+	if float(a.get("parts", 0)) > 0.0:
+		bits.append(L10nFmt.amount("parts", float(a["parts"])))
+	var bots: Array = a.get("robots", [])
+	if not bots.is_empty():
+		bits.append(TranslationServer.translate("robots waiting: %d") % bots.size())
+	if int(a.get("research_tier", 0)) > 0:
+		bits.append(TranslationServer.translate("research tier %d known") % int(a["research_tier"]))
+	if bits.is_empty():
+		return TranslationServer.translate("Starting kit: just Lumi. Heirlooms add to it.")
+	return TranslationServer.translate("Starting kit: %s") % ", ".join(bits)

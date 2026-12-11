@@ -196,9 +196,9 @@ func _refresh_ups() -> void:
 			(r["val"] as Label).text = "Lv %d%s  ·  %s → %s%s" % [lv, ("/%d" % mx) if mx > 0 else "", _num(now), _num(Economy.stat_with_upgrade_level(uid, lv + 1)), unit]
 			var cost: BigNum = Economy.upgrade_cost(uid)
 			var can: bool = Economy.is_unlocked(uid) and GameState.can_afford("cubes", cost)
-			b.text = tr("+  %s cubes") % Settings.fmt(cost)
+			b.text = "+  " + Currencies.local_amount(cost.to_float())  # [planets-money] the planet's money
 			b.disabled = not can
-			b.tooltip_text = "" if can else tr("Need %s more cubes") % Currencies.missing_text("cubes", cost.to_float())
+			b.tooltip_text = "" if can else tr("Need %s.") % (tr("%s more %s") % [Currencies.missing_text("cubes", cost.to_float()), Currencies.local_unit()])  # [planets-money]
 
 
 static func _num(v: float) -> String:

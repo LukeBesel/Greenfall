@@ -146,7 +146,7 @@ func place_block_reason(pos: Vector3) -> String:
 		if pos.distance_to(t["pos"]) < spacing:
 			return tr("Too close to another tank")
 	if not GameState.can_afford("cubes", tank_cost()):
-		return tr("Not enough cubes")
+		return tr("Not enough %s") % Currencies.local_unit()  # [planets-money] the planet's money
 	return ""
 
 

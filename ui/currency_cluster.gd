@@ -1,8 +1,8 @@
 class_name CurrencyCluster
 extends VBoxContainer
-## Top-left currency readout: the main currency (Cubes) with a thin cube icon, a smooth count-up
-## and its income rate in small muted text. [money] The only other currency, Parts
-## (core/currencies.gd), appears only when it changes, as a small chip that fades in and out.
+## Top-left currency readout: the main currency (Cubes, or the planet's own money) with its thin
+## icon, a smooth count-up and its income rate in small muted text. [money] The only other currencies, Parts and Seeds
+## (core/currencies.gd), appear only when they change, as a small chip that fades in and out.
 ## No panel: text with a soft shadow, hairline icons.
 ## [hudpro] The counter eases to each new amount over a fixed short time (0.3-0.8 s, longer for
 ## bigger jumps) instead of a long exponential tail; HUD type scale; chip deltas are cream, not
@@ -41,7 +41,7 @@ func _ready() -> void:
 	_icon.custom_minimum_size = Vector2(24, 24)
 	_icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_icon.draw.connect(func() -> void: HudIcons.draw(_icon, "cube", _icon.size * 0.5, 11.0, UITheme.CREAM.lerp(UITheme.GOLD, 0.35 + 0.5 * _bump), 1.5))
+	_icon.draw.connect(_draw_icon)
 	row.add_child(_icon)
 	_count = UITheme.label("0", HudReadable.PX_DISPLAY, UITheme.CREAM)
 	_count.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -68,6 +68,14 @@ func _ready() -> void:
 	EventBus.cube_cashed.connect(func(_v: BigNum, _p: Vector3) -> void:
 		_bump = 1.0
 		_since_cash = 0.0)
+
+
+## [planets-money] The main readout's glyph is the planet's money (Currencies.local_icon): Verdance
+## keeps its cream-and-gold cube; another planet's money rests in its own colour. A cash-in flashes
+## gold on every planet.
+func _draw_icon() -> void:
+	var rest: Color = UITheme.CREAM.lerp(UITheme.GOLD, 0.35) if Currencies.local_is_cubes() else Currencies.local_color()
+	HudIcons.draw(_icon, Currencies.local_icon(), _icon.size * 0.5, 11.0, rest.lerp(UITheme.GOLD, _bump), 1.5)
 
 
 func _on_currency(id: String, amount: BigNum) -> void:

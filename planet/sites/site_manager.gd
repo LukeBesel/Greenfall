@@ -502,9 +502,16 @@ func set_built(i: int, on: bool = true) -> void:
 ## playable world: the number only goes up, it doesn't drop when a new region is woken). The
 ## whole-globe share stays in SphereCells.clean_fraction() for a planet's later "100%".
 func planet_fraction() -> float:
+	var pc: Vector2i = planet_counts()
+	return float(pc.x) / maxf(1.0, float(pc.y))
+
+
+## [away] planet_fraction() as (clean cells, cells that count). Saved with the globe so another
+## planet can show this one's % (RemoteProgress.snapshot_from_save) without its grid.
+func planet_counts() -> Vector2i:
 	if cells == null:
-		return 0.0
-	var all_regions: bool = str(Hub.far_cfg().get("pct_over", "built_regions")) == "all_regions"
+		return Vector2i.ZERO
+	var all_regions: bool = all_regions_count()
 	if _reg_cells.size() != _region_of.size():
 		_pack_regions()
 	# [perf] Runs a few times a second for the HUD over every hub-region cell (~20k on Verdance): plain
@@ -530,7 +537,22 @@ func planet_fraction() -> float:
 		n += 1
 		if not (s0 == 0 and jk[ci] > left):  # not SphereCells.is_dirty
 			ok += 1
-	return float(ok) / maxf(1.0, float(n))
+	return Vector2i(ok, n)
+
+
+## [away] Whether cell c counts for the planet % (planet_counts' rule for one cell). `all_regions`:
+## all_regions_count(), read once by a caller that asks for many cells.
+func counts_for_pct(c: int, all_regions: bool) -> bool:
+	if cells == null or not _region_of.has(c):
+		return false
+	if built[int(_region_of[c])] == 0 and not all_regions:
+		return false
+	return cells.state[c] != 5 and not (cells.flags[c] & SphereCells.F_HUB)
+
+
+## data/hub.json far_hub.pct_over "all_regions": every hub region counts, woken or not.
+func all_regions_count() -> bool:
+	return str(Hub.far_cfg().get("pct_over", "built_regions")) == "all_regions"
 
 
 ## _region_of as two packed arrays (cell, its hub), in the same order.

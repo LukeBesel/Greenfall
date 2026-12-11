@@ -381,6 +381,15 @@ job_walk_bellford() {
 	run walk_bellford -- --fresh --orbit --no-intro --walk-bellford --quit-after=600 --save-dir=check_exit_bellford_$$
 }
 
+job_walk_planets() {
+	# [planets] Verdance to Ochre and back with real input: the 25% gate, the drive, money per planet, away crews.
+	run walk_planets -- --fresh --orbit --no-intro --walk-planets --quit-after=2400 --save-dir=check_exit_planets_$$
+}
+
+job_walk_planets_all() {
+	run walk_planets_all -- --fresh --orbit --no-intro --walk-planets --walk-planets-all --quit-after=2400 --save-dir=check_exit_planets_all_$$
+}
+
 job_quit15() {
 	run quit15 -- --fresh --quit-after=15
 }

@@ -60,7 +60,7 @@ const ICON_WORDS: Array = [["cube", "cube"], ["Cube", "cube"], ["bale", "bale"],
 static func icon_for(src: String, kind: String) -> String:
 	for wv: Array in ICON_WORDS:
 		if str(wv[0]) in src:
-			return str(wv[1])
+			return Currencies.local_icon() if str(wv[1]) == "cube" else str(wv[1])  # [planets-money] the planet's money
 	match kind:
 		"story": return "star"
 		"hint": return "data"

@@ -447,6 +447,15 @@ static func prepare_new_world_state(carry: Dictionary) -> void:
 			if int(Research.def(rid).get("tier", 0)) < tier:
 				Research.grant(rid)
 	Homeward.apply_arrival(Homeward.current_planet())  # [orbC] the tools and bots of the planets before this one
+	if Homeward.current_planet() > 0:
+		# [planets] Lumi lands on a later planet knowing the job: Verdance's crash briefing (WREN's
+		# crackly first lines) and its first-minutes checklist do not play again; the card shows at
+		# once with the planet's own steps, and the bench at the landing yard works.
+		GameState.flags["onboard_brief"] = true
+		GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
+		GameState.flags["wren_briefed"] = true  # WREN's "who I am, make Verdance green" lines
+		GameState.flags["signal_explained"] = true  # the detector's first-part line
+		YardBuilds.state()["bench"] = true
 	mirror_stats()
 
 

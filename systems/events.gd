@@ -603,7 +603,7 @@ func _pay(rw: Dictionary, at: Vector3, source: String) -> String:
 	if rw.has("income_s"):
 		var c: float = progress_cubes(float(rw["income_s"]))
 		GameState.add_currency("cubes", BigNum.from_float(c))
-		bits.append(tr("+%s cubes") % Settings.fmt(BigNum.from_float(c)))
+		bits.append(Currencies.local_amount(c, "", true))  # [planets-money] "+120 glass"
 	if rw.has("parts"):  # [money] bolts/materials are Parts now
 		var b: int = _range_i(rw["parts"])
 		GameState.add_currency("parts", BigNum.from_float(b))

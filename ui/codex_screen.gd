@@ -852,7 +852,8 @@ func _build_stats() -> Control:
 		[UITheme.GOLD, tr("Perfect bales"), _int(st.get("perfect_cubes", 0))],
 		[UITheme.MUTED, tr("Lumpy bales"), _int(st.get("lumpy_cubes", 0))],
 		[UITheme.GOLD, tr("Bales cashed in"), _int(st.get("cubes_cashed", 0))],
-		[UITheme.GOLD, tr("Cubes earned"), Settings.fmt(BigNum.from_serialized(st.get("cubes_earned_total", [0.0, 0])))],
+		# TRANSLATORS: a stat line; {money} is the planet's money by name (Cubes, Glass, Salt, Ice, Ingots).
+		[UITheme.GOLD, tr("{money} earned").format({"money": Currencies.local_name()}), Settings.fmt(BigNum.from_serialized(st.get("cubes_earned_total", [0.0, 0])))],  # [planets-money]
 	])
 	_stat_card(grid, tr("Growing"), "", [
 		[UITheme.GREEN, tr("Plants grown") if AutoGrow.on() else tr("Seeds planted"), _int(st.get("plants_sprouted" if AutoGrow.on() else "plants_planted", 0))],  # [v13goals]

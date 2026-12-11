@@ -52,7 +52,7 @@ static func rows(fleet: Fleet, build_at: Callable) -> Array:
 		else:
 			var cost: Dictionary = {"cubes": fleet.build_cost(rid).to_float(), "parts": fleet.build_parts(rid).to_float()}
 			var why: String = fleet.build_block_reason(rid)
-			var short: bool = why == _tr("Not enough parts") or why == _tr("Not enough cubes")
+			var short: bool = why == _tr("Not enough parts") or why == _tr("Not enough %s") % Currencies.local_unit()
 			var table: Array = [[_tr("You have"), str(n)], [_tr("Working here"), "%d / %d" % [mini(in_crew, cap), cap]],
 				[_tr("Model"), Economy.tier_name(t)], [_tr("Cost"), Currencies.cost_text(cost)]]
 			if str(def.get("role", "")) == "water" and fleet.water_net:

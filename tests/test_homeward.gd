@@ -28,6 +28,7 @@ func before_each() -> void:
 
 func after_each() -> void:
 	DevHooks.args.erase("open-planets")
+	Homeward.hud_override = -1.0
 	CradleMode.profile = _profile
 	GameState.currencies = _keep[0]
 	GameState.flags = _keep[1]
@@ -78,11 +79,38 @@ func test_store_never_drops_and_restoring_gives_relic_and_pick() -> void:
 	assert_eq(int(GameState.stats["planets_restored"]), 1)
 
 
-func test_verdance_pct_is_the_bloom_core() -> void:
-	GameState.flags["core_charge"] = 0.42
-	assert_almost_eq(Homeward.measure_current(), 0.42, 0.0001)
+## [away] Owner's design (Dec 8): the planet % that matters is the HUD's (SiteManager
+## .planet_fraction), on Verdance too; it was the Bloom Core charge there. Changed on purpose.
+func test_stored_pct_is_the_hud_planet_fraction() -> void:
+	GameState.flags["core_charge"] = 0.9
 	GameState.flags["cradle_returned"] = true
-	assert_almost_eq(Homeward.measure_current(), 1.0, 0.0001)
+	Homeward.hud_override = 0.3
+	assert_almost_eq(Homeward.measure_current(), 0.3, 0.0001, "the HUD's %, not the Bloom Core charge")
+	Homeward.store_current(Homeward.measure_current())
+	assert_almost_eq(Homeward.stored_pct(0), 0.3, 0.0001)
+	Homeward.hud_override = 0.2
+	Homeward.store_current(Homeward.measure_current())
+	assert_almost_eq(Homeward.stored_pct(0), 0.3, 0.0001, "never drops")
+	Homeward.hud_override = 0.95
+	Homeward.store_current(Homeward.measure_current())
+	assert_almost_eq(Homeward.stored_pct(0), Homeward.cap_for(0), 0.0001, "the needs_tech cap holds on the new number")
+	Homeward.hud_override = -1.0
+	assert_almost_eq(Homeward.measure_current(), Homeward.stored_pct(0), 0.0001, "no globe up: nothing new measured")
+
+
+## [away] planet_clean: live HUD % where Lumi is, saved % + the crews' away work elsewhere, 0 unvisited.
+func test_planet_clean_live_here_stored_elsewhere_zero_unvisited() -> void:
+	Homeward.hud_override = 0.27
+	(Homeward.state()["pct"] as Dictionary)["verdance"] = 0.4  # e.g. an older save's Bloom Core value
+	assert_almost_eq(Homeward.planet_clean(0), 0.27, 0.0001, "here: the HUD's % as it is now")
+	assert_eq(Homeward.planet_clean(1), 0.0, "Ochre not visited yet")
+	var w: Dictionary = Homeward.make_planet_world(1)
+	w["slot"] = 9876  # no save on disk: its stored %, nothing estimated
+	(Homeward.state()["pct"] as Dictionary)["ochre"] = 0.31
+	w["away_s"] = 4000.0
+	assert_almost_eq(Homeward.planet_clean(1), 0.31, 0.0001)
+	assert_eq(Homeward.planet_clean(-1), 0.0)
+	assert_eq(Homeward.planet_clean(99), 0.0)
 
 
 func test_reach_needs_drive_and_chart() -> void:
@@ -90,55 +118,53 @@ func test_reach_needs_drive_and_chart() -> void:
 	assert_ne(Homeward.reach_blocker(1, 0, pcts), "", "no drive")
 	assert_eq(Homeward.reach_blocker(1, 5, pcts), "", "Mk V reaches Ochre")
 	assert_ne(Homeward.reach_blocker(2, 5, pcts), "", "Tidewell needs Ochre's chart")
-	pcts[1] = 0.5
+	pcts[1] = 0.25  # [planets] Ochre a quarter clean charts Tidewell
 	assert_eq(Homeward.reach_blocker(2, 5, pcts), "")
 	pcts[2] = 0.6
 	assert_ne(Homeward.reach_blocker(3, 5, pcts), "", "Rime needs Mk VI")
 	assert_eq(Homeward.reach_blocker(3, 6, pcts), "")
 
 
+## [planets] Since 8 Dec: Verdance's way out is 25% of it clean (the HUD %), the Mk V is the buy
+## after that, the Mk VI is built on Tidewell at its 25%, and the Homeward rocket needs every planet
+## fully clean (the owner's call) as well as the home meters.
 func test_drive_gates_and_costs() -> void:
 	var pct: Dictionary = Homeward.state()["pct"]
-	assert_ne(Homeward.drive_blocker(), "", "Mk V waits for a partly restored Verdance")
+	Homeward.hud_override = 0.1
+	assert_ne(Homeward.drive_blocker(), "", "Mk V waits for a quarter of Verdance")
 	assert_false(Homeward.system_open())
-	GameState.world["hub_level"] = 5  # [v6pace] one tall base is not the gate any more ...
-	assert_false(Homeward.system_open(), "the leave gate counts hubs, not one base's level")
-	for k: int in range(1, 6):  # ... six hubs at level 2 are (owner note 61; data planets[0].leave)
-		GameState.districts[k] = {"hub_level": 2}
-	assert_true(Homeward.system_open(), "six restored hubs open the system")
-	assert_string_contains(Homeward.drive_blocker(), "cubes")
-	GameState.districts = {0: GameState.world}
-	GameState.world["hub_level"] = 1
-	assert_false(Homeward.system_open())
-	pct["verdance"] = 0.55  # [v6pace] half of Verdance's Bloom Core no longer opens it (leave.pct_opens false)
-	assert_false(Homeward.system_open(), "only the six stations open Verdance's way out")
+	GameState.world["hub_level"] = 5
 	for k: int in range(1, 7):
 		GameState.districts[k] = {"hub_level": 2}
-	assert_true(Homeward.system_open(), "the system map opens before 100%")
-	assert_string_contains(Homeward.drive_blocker(), "cubes")
+	assert_false(Homeward.system_open(), "six stations and a tall base alone don't open the way any more")
+	GameState.districts = {0: GameState.world}
+	GameState.world["hub_level"] = 1
+	Homeward.hud_override = 0.25
+	assert_true(Homeward.system_open(), "25% opens the system map")
+	assert_string_contains(Homeward.drive_blocker(), Currencies.local_unit(), "then it is the price, in this planet's money")
 	GameState.add_currency("cubes", BigNum.from_float(5.0e6))
 	GameState.add_currency("parts", BigNum.from_float(1000))
 	assert_eq(Homeward.drive_blocker(), "")
 	assert_true(Homeward.buy_drive())
 	assert_eq(Homeward.drive(), 5)
-	assert_ne(Homeward.drive_blocker(), "", "Mk VI needs another planet about half restored")
-	pct["ochre"] = 0.5  # [pace2] Ochre's chart, no relic needed
+	Homeward.hud_override = -1.0
+	assert_ne(Homeward.drive_blocker(), "", "Mk VI waits for Tidewell's 25%")
+	pct["ochre"] = 0.9
+	assert_ne(Homeward.drive_blocker(), "", "Ochre's progress does not build Tidewell's drive")
+	pct["tidewell"] = 0.25
 	assert_eq(Homeward.drive_blocker(), "")
 	assert_true(Homeward.relics().is_empty())
 	assert_true(Homeward.buy_drive())
 	assert_eq(Homeward.drive(), 6)
 	GameState.add_currency("cubes", BigNum.from_float(1.0e7))
 	GameState.add_currency("parts", BigNum.from_float(3000))
-	# [v7arc] Mk VII needs the home meters full (fuel and power from every planet's exit beat),
-	# not every planet at 100% or any relic: those are the optional extra.
-	assert_string_contains(Homeward.drive_blocker(true), "fuel")
-	for k: int in Homeward.planets().size() - 1:
+	for k: int in Homeward.planets().size():
 		Homeward.mark_beat(StoryArc.exit_beat(k))
-	assert_string_contains(Homeward.drive_blocker(true), "fuel", "one planet short is not enough")
-	Homeward.mark_beat(StoryArc.exit_beat(Homeward.planets().size() - 1))
 	assert_true(StoryArc.full())
-	assert_true(Homeward.relics().is_empty())
 	assert_lt(Homeward.system_pct(), 1.0)
+	assert_string_contains(Homeward.drive_blocker(true), "Restore every planet", "the ending waits for all five fully clean")
+	for d: Dictionary in Homeward.planets():
+		pct[str(d["id"])] = 1.0
 	assert_ne(Homeward.drive_blocker(false), "", "only at the Homeward complex")
 	assert_eq(Homeward.drive_blocker(true), "")
 
@@ -213,9 +239,8 @@ func test_score_track_waits_for_the_ending() -> void:
 	assert_gt(float(CradleMode.profile.get("starseeds_total", 0.0)), 0.0, "post-game: the score track runs")
 
 
-## [pace2] Leaving each planet at about 50%: the chart (chart_at) and drive tiers open every next
-## planet without any planet at 100%.
-func test_leave_each_planet_at_half() -> void:
+## [planets] Leaving each planet at a quarter clean opens every next planet in turn, no planet at 100%.
+func test_leave_each_planet_at_a_quarter() -> void:
 	var pct: Dictionary = Homeward.state()["pct"]
 	GameState.add_currency("cubes", BigNum.from_float(1.0e8))
 	GameState.add_currency("parts", BigNum.from_float(1.0e5))
@@ -223,17 +248,14 @@ func test_leave_each_planet_at_half() -> void:
 	for d: Dictionary in Homeward.planets():
 		ids.append(str(d["id"]))
 	for k: int in range(1, ids.size()):
-		pct[ids[k - 1]] = 0.55
-		if k == 1:  # [v6pace] Verdance opens on its six stations only (leave.pct_opens false)
-			for h: int in range(1, 7):
-				GameState.districts[h] = {"hub_level": 2}
+		assert_ne(Homeward.reach_blocker(k, 7, Homeward.pct_list()), "", "%s shut before %s's 25%%" % [ids[k], ids[k - 1]])
+		pct[ids[k - 1]] = 0.25
 		while Homeward.drive() < int(Homeward.planet_def(k).get("nav", 0)):
-			assert_eq(Homeward.drive_blocker(), "", "drive for %s at about half: %s" % [ids[k], Homeward.drive_blocker()])
+			assert_eq(Homeward.drive_blocker(), "", "drive for %s: %s" % [ids[k], Homeward.drive_blocker()])
 			assert_true(Homeward.buy_drive())
 		assert_eq(Homeward.reach_blocker(k, Homeward.drive(), Homeward.pct_list()), "", "%s reachable" % ids[k])
-	assert_false(Homeward.answered(), "the Cradle can answer later")
 	assert_true(Homeward.relics().is_empty())
-	assert_ne(Homeward.drive_blocker(true), "", "Mk VII Homeward needs full fuel and power")  # [v7arc]
+	assert_ne(Homeward.drive_blocker(true), "", "Mk VII Homeward needs every planet fully clean")
 
 
 ## [pace2] 100% needs tools from later planets: Verdance stops at its cap until Ochre's Deep Drill,

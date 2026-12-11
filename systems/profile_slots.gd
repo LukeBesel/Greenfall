@@ -29,6 +29,7 @@ static func summary_from(prof: Dictionary, save: Dictionary, n: int) -> Dictiona
 	out["time_s"] = t
 	out["worlds"] = maxi(ws.size(), 1)
 	out["world"] = str((ws[cur] as Dictionary).get("name", "Verdance")) if not ws.is_empty() and ws[cur] is Dictionary else "Verdance"
+	out["planet"] = Currencies.world_planet(ws[cur]) if not ws.is_empty() and ws[cur] is Dictionary else Currencies.VERDANCE  # [planets-money] whose money
 	var flags: Dictionary = save.get("flags", {})
 	out["district"] = str(flags.get("last_district", "")) if flags.get("last_district", "") != "<null>" else ""
 	var total: int = maxi(Bloom.milestones().size(), 1)

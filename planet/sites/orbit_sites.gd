@@ -87,6 +87,8 @@ func _setup() -> void:
 		WalkJourney.run_dev(so)
 	if DevHooks.has("base-shots"):  # [art-bases] dev: the start yard at each build stage (tools/base_shots.gd)
 		BaseShots.run_dev(so)
+	if DevHooks.has("walk-planets"):  # [planets] dev: Verdance to Ochre and back with real input (tools/walk_planets.gd)
+		WalkPlanets.run_dev(so)
 	if DevHooks.has("shuttle-shots"):  # [art5] dev: frames of the shuttle and its hops (tools/shuttle_shots.gd)
 		ShuttleShots.run_dev(so)
 	if DevHooks.has("walk-goals"):  # [v9d] dev: every goal can complete, one of each kind played with real input (tools/walk_goals.gd)
@@ -416,6 +418,9 @@ func launch_planet(target: int) -> bool:
 	var k: int = Homeward.PLANET_BASE - target
 	if sm == null or hop.flying:
 		return false
+	# [planets] Save the planet Lumi leaves first: save_game refuses while "launching", so a planet
+	# that had not autosaved yet (or the last minute of play) would be lost on the way out.
+	SaveManager.save_game()
 	so.w.set("launching", true)
 	GameState.flags["arrived_from_rocket"] = true
 	var from_i: int = sm.nearest if sm.nearest >= 0 else 0

@@ -225,6 +225,11 @@ func _leave_line() -> void:
 	else:
 		EventBus.toast.emit(line, "story")
 
+## [away] Measure the planet % on the next frame (landing: the crews' away work just cleaned cells).
+func check_soon() -> void:
+	_t = CHECK_S
+
+
 func _process(delta: float) -> void:
 	_t += delta
 	if _t < CHECK_S:
@@ -487,6 +492,8 @@ static func launch_planet(w: Node, k: int) -> bool:
 
 
 static func _launch(w: Node, target: int) -> bool:
+	if w == null:  # [planets] nothing to fly from (a test, a map opened with no world)
+		return false
 	if bool(w.get("launching")):
 		return false
 	if OrbitSites.of(w):  # [orbD] on a walkable globe: lift off from the hub's pad, then switch worlds

@@ -12,13 +12,14 @@ static func _t(msg: String, ctx: String = "") -> String:
 
 ## "+N <currency>" for a reward dictionary key. [money] Only cubes, parts and seeds exist; a legacy
 ## id (bolts, data, ...) is shown as the currency it pays now, converted at its rate.
-static func reward(currency: String, n: int) -> String:
+## [planets-money] Cubes are counted in planet `planet`'s money ("" = the current planet).
+static func reward(currency: String, n: int, planet: String = "") -> String:
 	var c: String = Currencies.canonical(currency)
 	if c != currency:
 		n = int(round(n * Currencies.rate(currency)))
 	match c:
 		"cubes":
-			return TranslationServer.translate_plural("+%d cube", "+%d cubes", n) % n
+			return _money_reward(Currencies.local_money(planet), n) % n
 		"seeds":
 			return TranslationServer.translate_plural("+%d seed", "+%d seeds", n) % n
 		"parts":
@@ -35,8 +36,9 @@ static func has_count(currency: String) -> bool:
 
 
 ## "<amount> <currency>" for a big formatted amount ("1.2K cubes", "1 seed"); `plus` prefixes "+".
-## [money] Legacy ids are converted to the currency they pay now.
-static func amount(currency: String, value: float, plus: bool = false) -> String:
+## [money] Legacy ids are converted to the currency they pay now. [planets-money] Cubes are counted
+## in planet `planet`'s money ("" = the current planet): "12 glass", "1 ingot".
+static func amount(currency: String, value: float, plus: bool = false, planet: String = "") -> String:
 	var c: String = Currencies.canonical(currency)
 	if c != currency:
 		value *= Currencies.rate(currency)
@@ -45,7 +47,7 @@ static func amount(currency: String, value: float, plus: bool = false) -> String
 	var out: String
 	match c:
 		"cubes":
-			out = TranslationServer.translate_plural("%s cube", "%s cubes", n) % txt
+			out = _money_amount(Currencies.local_money(planet), n) % txt
 		"seeds":
 			out = TranslationServer.translate_plural("%s seed", "%s seeds", n) % txt
 		"parts":
@@ -53,6 +55,39 @@ static func amount(currency: String, value: float, plus: bool = false) -> String
 		_:
 			out = "%s %s" % [txt, _t(currency.replace("_", " "))]
 	return ("+" + out) if plus else out
+
+
+## [planets-money] The counted pattern ("%s cube" / "%s cubes") of a planet's money word set
+## (Currencies.local_money). One translate_plural each, so every language picks its own forms.
+static func _money_amount(money: String, n: int) -> String:
+	match money:
+		"glass":
+			# TRANSLATORS: an amount of Ochre's money, glass bricks ("12 glass"). %s is the number.
+			return TranslationServer.translate_plural("%s glass", "%s glass", n)
+		"salt":
+			# TRANSLATORS: an amount of Tidewell's money, salt blocks ("12 salt"). %s is the number.
+			return TranslationServer.translate_plural("%s salt", "%s salt", n)
+		"ice":
+			# TRANSLATORS: an amount of Rime's money, ice bricks ("12 ice"). %s is the number.
+			return TranslationServer.translate_plural("%s ice", "%s ice", n)
+		"ingots":
+			# TRANSLATORS: an amount of Anvil's money, iron bars ("12 ingots"). %s is the number.
+			return TranslationServer.translate_plural("%s ingot", "%s ingots", n)
+	return TranslationServer.translate_plural("%s cube", "%s cubes", n)
+
+
+## The same as _money_amount for a reward ("+12 glass"). %d is the number.
+static func _money_reward(money: String, n: int) -> String:
+	match money:
+		"glass":
+			return TranslationServer.translate_plural("+%d glass", "+%d glass", n)
+		"salt":
+			return TranslationServer.translate_plural("+%d salt", "+%d salt", n)
+		"ice":
+			return TranslationServer.translate_plural("+%d ice", "+%d ice", n)
+		"ingots":
+			return TranslationServer.translate_plural("+%d ingot", "+%d ingots", n)
+	return TranslationServer.translate_plural("+%d cube", "+%d cubes", n)
 
 
 ## Every entry of a reward dictionary ({cubes: 25, trinkets: 1}) as "+25 cubes  +1 trinket".

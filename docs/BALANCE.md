@@ -718,24 +718,33 @@ being played**. Nothing is earned while the game is closed: there is no offline 
 "They work when I am in different locations and on different planets but not when i log off").
 `RemoteProgress` (systems/remote_progress.gd) counts play seconds; `CrewRate.fleet_work` (core/crew_rate.gd)
 is the rate maths, the same per-robot numbers the far crews on the round planet use every tick.
-- **Rate:** `remote_factor` 0.25 of the full rate (data/telescope.json): a crew on another planet works at
-  **25%** of what it does with Lumi there (the same pace as before the change).
+- **Rate:** `remote_factor` 0.5 of the full rate (data/telescope.json): a crew on another planet works at
+  **50%** of what it does with Lumi there (was 25% until Dec 8: the player now leaves each planet at 25% and
+  the crews left behind should visibly move the planet %).
 - **The count:** every second of play (EventBus.sim_tick: not paused, not loading) adds to the `away_s` of every
   OTHER visited world in the profile. It is saved with the profile at every save.
-- **Caps:** 8 h of away play time per stay (`RemoteProgress.CAP_S`), and the junk left in the crews' hub regions.
+- **Caps:** 24 h of away play time per stay (`RemoteProgress.CAP_S`, 8 h until Dec 8), and the junk left in the
+  crews' hub regions.
 - **When it pays:** on landing on that planet (`RemoteProgress.arrive`, called by scenes/slice_orbit.gd after
   the crew is restored): the crews' regions are really cleaned by what they baled (`OrbitCrews.catch_up`,
   `SphereWork.catch_up`), Lumi gets the cubes, and `away_s` goes back to 0, so nothing can pay twice. Under
   120 s (`min_away_s`) pays nothing. Loading a save never pays: the system clock is not read.
 - **Care package:** 5 minutes of play at double speed for that crew (it waits while the game is closed).
-- Other planets are closed in this release (data/homeward.json `closed`), so this path is covered by unit
-  tests and the save round trip only, not by a played flight.
-- **What the telescope shows** is the same number live (`RemoteProgress.pending`): the district % and
-  "waiting for you" cubes tick up at the remote rate; piles shrink and hexes turn clean nearest the base first.
-  Estimates use the current world's upgrades; the payout on arrival uses the visited world's own.
-- **Size of it:** a Mk I Scoopie earns about 0.05 cubes/s remotely (~180 cubes/h, with a hauler in the crew).
-  A full 8 h away banks what that crew makes in about 2 h with Lumi there, and never more junk than the
-  district has left.
+- Other planets are closed in this release (data/homeward.json `closed`); with `--open-planets` a played
+  trip Verdance -> Ochre -> Verdance (664 s of play away) landed with 7 cells cleaned, planet % +0.084
+  (estimated +0.086) and 198 cubes (estimated 198) (`[away]` line on landing).
+- **The planet % (Dec 8):** the stored per-planet % is the HUD's planet % (`SiteManager.planet_fraction`),
+  best value kept, capped by needs_tech. `Homeward.planet_clean(k)`: live on the planet Lumi walks; elsewhere
+  the % its save holds plus `RemoteProgress.estimate_gain` (arrive()'s maths on the save's
+  `orbit.crew_regions`: each crew hub's junk and the budgets at which each tenth of its counted cells turns
+  clean); 0 unvisited. The system map and the telescope show it.
+- **What the telescope shows** is the same number live (`RemoteProgress.pending`): on a round planet the
+  planet % and "waiting for you" cubes tick up at the remote rate; piles shrink and hexes turn clean nearest
+  the base first. Estimates use the current world's upgrades; the payout on arrival uses the visited world's own.
+- **On landing:** one line, "Your robots cleaned 4% of Verdance while we were away. +1,240 Cubes."
+- **Size of it:** a Mk I Scoopie earns about 0.1 cubes/s remotely (~360 cubes/h, with a hauler in the crew).
+  A full 24 h away banks what that crew makes in about 12 h with Lumi there, and never more junk than its
+  hub region has left.
 - **Care package:** 400 cubes spent here, 5 min of double speed for the watched world's crew, one at a time
   per world. Its extra payout is capped at 75% of its cost (`care.extra_cap`), so it can never turn cubes
   here into more cubes there. It is a nudge you can watch, not an income source.

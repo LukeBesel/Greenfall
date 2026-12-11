@@ -74,6 +74,21 @@ func build(type_id: String, at: Vector3) -> Robot:
 	return stand_in
 
 
+## [away] A robot that lands with Lumi on a new planet (the planet's arrival kit, the Old Crew
+## heirloom: flags.late_start_robots): a crew robot of the start hub, rolling out of its depot at
+## its type's Mk tier (flags.tier_<type>, which the kit's robot_tier raises), saved and paid like one
+## built at the bench. Fleet.spawn would make a flat Robot node by the globe's centre. Returns its
+## crew record ({} with no crew or an unknown type).
+func spawn_kit(type_id: String, p_name: String) -> Dictionary:
+	if crew == null or not Economy.robots.has(type_id):
+		return {}
+	var u: Dictionary = crew.spawn(type_id, tier_of(type_id), crew.depot_of(crew.hub_cell), crew.hub_cell, p_name)
+	if str(Economy.robots[type_id].get("role", "")) == "any":
+		u["role"] = join_crew(type_id) if join_crew(type_id) != "" else "clean"
+	crew.greet(u)
+	return u
+
+
 func upgrade_tier(type_id: String) -> bool:
 	if not super(type_id):
 		return false
