@@ -427,17 +427,19 @@ static func frog() -> Mesh:
 	var skin := Color(0.44, 0.46, 0.34)  # [a6] a pond frog is olive, not signal green
 	var belly := Color(0.7, 0.69, 0.52)
 	b.ell(Vector3(0, 0.045, 0.0), Vector3(0.05, 0.035, 0.06), skin, 0.4, Vector3(-15, 0, 0), 12, 7, 0.4)
-	b.ell(Vector3(0, 0.035, -0.005), Vector3(0.045, 0.025, 0.055), belly, 0.0)
+	b.ell(Vector3(0, 0.03, -0.005), Vector3(0.05, 0.025, 0.058), belly, 0.0)
+	b.ell(Vector3(0, 0.04, -0.056), Vector3(0.037, 0.019, 0.022), belly, 0.0)  # [a6] the pale throat is what reads on asphalt
+	var leg: Color = skin.darkened(0.1)
 	b.ell(Vector3(0, 0.055, -0.04), Vector3(0.045, 0.028, 0.035), skin, 0.4, Vector3.ZERO, 12, 6, 0.4)
 	for x: float in [-1.0, 1.0]:
 		b.ell(Vector3(0.026 * x, 0.074, -0.045), Vector3(0.013, 0.012, 0.013), skin, 0.4, Vector3.ZERO, 10, 6, 0.4)
 		b.ell(Vector3(0.03 * x, 0.078, -0.05), Vector3(0.0075, 0.0075, 0.006), Color(0.4, 0.32, 0.12), 0.0, Vector3.ZERO, 8, 5, 1.0)
 		b.ell(Vector3(0.031 * x, 0.078, -0.0545), Vector3(0.005, 0.003, 0.0025), EYE_DARK, 0.0, Vector3.ZERO, 6, 3, 1.0)
 		b.rig(M.HIND, Vector3(0.04 * x, 0.04, 0.04))
-		b.ell(Vector3(0.05 * x, 0.03, 0.035), Vector3(0.02, 0.022, 0.045), skin, 0.4, Vector3(0, 30 * x, 0))
-		b.ell(Vector3(0.06 * x, 0.008, 0.0), Vector3(0.016, 0.006, 0.04), skin, 0.4, Vector3(0, -20 * x, 0))
+		b.ell(Vector3(0.056 * x, 0.03, 0.035), Vector3(0.022, 0.024, 0.05), leg, 0.4, Vector3(0, 34 * x, 0))
+		b.ell(Vector3(0.07 * x, 0.008, -0.004), Vector3(0.016, 0.006, 0.046), leg, 0.4, Vector3(0, -24 * x, 0))
 		b.rig(M.FRONT, Vector3(0.03 * x, 0.035, -0.04))
-		b.limb(Vector3(0.032 * x, 0.03, -0.04), Vector3(0.036 * x, 0.004, -0.055), 0.008, 0.006, skin, 0.4, 5)
+		b.limb(Vector3(0.034 * x, 0.03, -0.04), Vector3(0.044 * x, 0.004, -0.06), 0.01, 0.008, leg, 0.4, 5)
 	return b.commit()
 
 

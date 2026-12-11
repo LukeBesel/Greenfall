@@ -73,6 +73,13 @@ of the heron). Seen: the roe deer and fox read as animals close and at play dist
   game's look (saturation 1.2) adds to it. Fox and deer bake one more step down.
 - Seen in the last run: a walking pigeon sunk to its belly on painted hatch markings (not looked into).
 
+## After the integrator's look at batch 5 (9 Dec, second pass)
+- Cat: eyes a quarter larger with a dark rim and a line from the outer corner, a larger nose, a mouth line, brighter
+  irises (the one accent), tabby bars with real contrast, the cream coat striped (it was a white cut-out).
+- Rabbit: lighter buff, pale lower flank, a white scut, longer ears. Frog: pale throat and belly band, legs that
+  stand apart from the body, matt. Pigeon: 0.82 of its size and upright (it read as a duck).
+- Boards: `docs/art/fauna/batch5_close.jpg`, `batch5_play.jpg` (noon and dusk).
+
 ## Open after stage 1 (seen in the last tour, not fixed yet)
 1. Fish: still read as dark torpedoes as long as the duck, drawn at the surface. Wants a smaller fish, under the
    surface, seen as a shadow and a flank, never from the side out of the water.

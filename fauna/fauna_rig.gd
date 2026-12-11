@@ -29,12 +29,12 @@ static func gait_speed(p_id: String, action: String) -> float:
 ## Cat coats (index = Animal.coat): ginger tabby, black tuxedo, grey tabby, brown tabby,
 ## cream, calico.
 const CAT_COATS: Array[Dictionary] = [
-	{"base": Color(0.5, 0.38, 0.28), "stripe": Color(0.37, 0.27, 0.19), "stripe_amt": 0.8, "white_amt": 0.4, "iris": Color(0.55, 0.44, 0.14)},
-	{"base": Color(0.075, 0.07, 0.07), "stripe": Color(0.05, 0.05, 0.05), "stripe_amt": 0.0, "white_amt": 0.62, "iris": Color(0.5, 0.52, 0.16)},
-	{"base": Color(0.43, 0.42, 0.4), "stripe": Color(0.2, 0.2, 0.2), "stripe_amt": 0.85, "white_amt": 0.3, "iris": Color(0.42, 0.5, 0.24)},
-	{"base": Color(0.42, 0.34, 0.25), "stripe": Color(0.16, 0.12, 0.09), "stripe_amt": 0.9, "white_amt": 0.15, "iris": Color(0.56, 0.46, 0.16)},
-	{"base": Color(0.8, 0.76, 0.68), "stripe": Color(0.66, 0.58, 0.47), "stripe_amt": 0.5, "white_amt": 0.5, "iris": Color(0.36, 0.5, 0.6)},
-	{"base": Color(0.55, 0.42, 0.3), "stripe": Color(0.42, 0.3, 0.2), "stripe_amt": 0.2, "white_amt": 0.75, "iris": Color(0.55, 0.45, 0.16), "patch": Color(0.1, 0.085, 0.08), "patch_amt": 1.0},
+	{"base": Color(0.52, 0.4, 0.29), "stripe": Color(0.3, 0.2, 0.13), "stripe_amt": 0.9, "white_amt": 0.4, "iris": Color(0.72, 0.6, 0.22)},
+	{"base": Color(0.075, 0.07, 0.07), "stripe": Color(0.05, 0.05, 0.05), "stripe_amt": 0.0, "white_amt": 0.62, "iris": Color(0.7, 0.68, 0.22)},
+	{"base": Color(0.45, 0.44, 0.41), "stripe": Color(0.17, 0.17, 0.17), "stripe_amt": 0.9, "white_amt": 0.3, "iris": Color(0.56, 0.66, 0.3)},
+	{"base": Color(0.42, 0.34, 0.25), "stripe": Color(0.16, 0.12, 0.09), "stripe_amt": 0.9, "white_amt": 0.15, "iris": Color(0.72, 0.6, 0.22)},
+	{"base": Color(0.74, 0.68, 0.58), "stripe": Color(0.5, 0.42, 0.33), "stripe_amt": 0.75, "white_amt": 0.35, "iris": Color(0.42, 0.6, 0.72)},
+	{"base": Color(0.55, 0.42, 0.3), "stripe": Color(0.42, 0.3, 0.2), "stripe_amt": 0.2, "white_amt": 0.75, "iris": Color(0.72, 0.6, 0.22), "patch": Color(0.1, 0.085, 0.08), "patch_amt": 1.0},
 ]
 
 static var _scenes: Dictionary = {}

@@ -2039,7 +2039,7 @@ func _batch(model: String) -> MultiMeshInstance3D:
 		mat.set_shader_parameter("coats", pal)
 		if sid in ["fish", "frog", "turtle", "seal", "duck"]:
 			mat.set_shader_parameter("fur_rim", 0.12)
-			mat.set_shader_parameter("roughness_base", 0.5)
+			mat.set_shader_parameter("roughness_base", 0.72 if sid == "frog" else 0.5)  # [a6] damp skin, not plastic
 		mi.material_override = mat
 	if model in ["bee", "frog", "lizard", "sparrow", "songbird"]:  # [fauna2] fish shadow on the lakebed
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
