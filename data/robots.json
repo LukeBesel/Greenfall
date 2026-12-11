@@ -24,7 +24,7 @@
       "upgrades": [
         {
           "stat": "speed",
-          "name": "Drive Motors",
+          "name": "Speed",
           "mode": "mul_pct",
           "amount": 0.12,
           "base_cost": 90,
@@ -34,7 +34,7 @@
         },
         {
           "stat": "scoop_rate",
-          "name": "Arm Servos",
+          "name": "Pick-up speed",
           "mode": "mul_pct",
           "amount": 0.15,
           "base_cost": 110,
@@ -44,7 +44,7 @@
         },
         {
           "stat": "capacity",
-          "name": "Hopper Liner",
+          "name": "Load",
           "mode": "add",
           "amount": 3.0,
           "base_cost": 130,
@@ -54,7 +54,7 @@
         },
         {
           "stat": "efficiency",
-          "name": "Compactor Tune",
+          "name": "Bale quality",
           "mode": "mul_pct",
           "amount": 0.1,
           "base_cost": 160,
@@ -84,7 +84,7 @@
       "upgrades": [
         {
           "stat": "speed",
-          "name": "Drive Motors",
+          "name": "Speed",
           "mode": "mul_pct",
           "amount": 0.12,
           "base_cost": 100,
@@ -94,7 +94,7 @@
         },
         {
           "stat": "carry",
-          "name": "Longer Forks",
+          "name": "Bales carried",
           "mode": "add",
           "amount": 1.0,
           "base_cost": 250,
@@ -184,7 +184,7 @@
       "upgrades": [
         {
           "stat": "speed",
-          "name": "Drive Motors",
+          "name": "Speed",
           "mode": "mul_pct",
           "amount": 0.12,
           "base_cost": 300,
@@ -237,7 +237,7 @@
         },
         {
           "stat": "capacity",
-          "name": "Hopper Liner",
+          "name": "Load",
           "mode": "add",
           "amount": 3.0,
           "base_cost": 360,
@@ -270,7 +270,7 @@
       "upgrades": [
         {
           "stat": "speed",
-          "name": "Drive Motors",
+          "name": "Speed",
           "mode": "mul_pct",
           "amount": 0.12,
           "base_cost": 300,
@@ -396,7 +396,7 @@
         },
         {
           "stat": "capacity",
-          "name": "Hopper Liner",
+          "name": "Load",
           "mode": "add",
           "amount": 3.0,
           "base_cost": 420,

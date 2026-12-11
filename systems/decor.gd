@@ -190,7 +190,7 @@ func place_block_reason(type_id: String, cell: Vector2i, rot: int, ignore_item: 
 			return TranslationServer.translate("Too close to the base machines")
 		var h: int = f.hex_at(to_global(p)) if _globe else f.hex_at(p)
 		if h < 0:
-			return TranslationServer.translate("Outside the district")
+			return TranslationServer.translate("Too far from the base")
 		if f.is_water(h):
 			return TranslationServer.translate("That's water")
 		if f.hex_hub[h] == 0 and not f.is_clean(h):

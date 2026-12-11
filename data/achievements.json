@@ -666,7 +666,7 @@
   {
    "id": "bloom_district",
    "name": "A District in Bloom",
-   "desc": "Bring one district to 60% Thriving.",
+   "desc": "Make 60% of the land round one base fully green.",
    "icon": "tree",
    "cond": {
     "type": "flag",
@@ -952,7 +952,7 @@
   {
    "id": "late_charm_25",
    "name": "Picture Perfect",
-   "desc": "Reach 25 charm in one district.",
+   "desc": "Reach 25 charm at one base.",
    "icon": "leaf",
    "cond": {
     "type": "stat",

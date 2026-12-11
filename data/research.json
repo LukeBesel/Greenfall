@@ -12,7 +12,7 @@
      "effects": [{"unlock_robot": "haulbug"}]},
     {"id": "skimmer_rig", "icon": "bot", "name": "Skimmer Plans", "hint": "Comes later: WREN will send Skimmer plans once the land is greening.", "requires": ["haul_rig"],
      "when": [["since_first_robot", 2100], ["stat", "hexes_cleaned", 6]], "any": [["owned", "skimmer", 1], ["hub_level", 3]],
-     "line": "The lakes are full of floating junk. I've sent you plans for a Skimmer: it nets what floats. Build one at the Bot Bay.",
+     "line": "Trash floats on the lakes too, Lumi. I found plans for a Skimmer. It nets what floats.",
      "effects": [{"unlock_robot": "skimmer"}]}
   ],
   "branches": [

@@ -460,7 +460,7 @@ msgstr "1 balle sur %d au recycleur"
 msgid "Requires base level %d or research: %s."
 msgstr "Nécessite la base niveau %d ou la recherche : %s."
 
-#: automation/telescope.gd:112 automation/trash_bin.gd:87 robots/fabricator/bot_fabricator.gd:96 systems/camp/camp.gd:441 systems/camp/hub_builds.gd:73 systems/camp/hub_builds.gd:150 systems/camp/hub_builds.gd:160 systems/camp/hub_builds.gd:188 systems/camp/yard_builds.gd:104 ui/telescope_panel.gd:41 systems/camp/camp.gd:443 systems/camp/hub_builds.gd:149 systems/camp/hub_builds.gd:159 systems/camp/hub_builds.gd:187 systems/camp/yard_builds.gd:98
+#: automation/telescope.gd:112 automation/trash_bin.gd:87 robots/fabricator/bot_fabricator.gd:96 systems/camp/camp.gd:441 systems/camp/hub_builds.gd:73 systems/camp/hub_builds.gd:150 systems/camp/hub_builds.gd:160 systems/camp/hub_builds.gd:188 systems/camp/yard_builds.gd:104 ui/telescope_panel.gd:41 systems/camp/camp.gd:443 systems/camp/hub_builds.gd:149 systems/camp/hub_builds.gd:159 systems/camp/hub_builds.gd:187 systems/camp/yard_builds.gd:98 systems/camp/camp.gd:442
 msgid "Not enough materials."
 msgstr "Matériaux insuffisants."
 
@@ -672,7 +672,7 @@ msgstr "E   Construire ici : %s  (%s)"
 msgid "Building it needs %s."
 msgstr "Pour le construire, il faut %s."
 
-#: planet/sites/far_yard.gd:344
+#: planet/sites/far_yard.gd:344 planet/sites/far_yard.gd:341
 msgid "Built: %s. It belongs to this base."
 msgstr "Construit : %s. Il appartient à cette base."
 
@@ -834,11 +834,11 @@ msgstr "%s  ·  %s"
 msgid "The rocket is in flight."
 msgstr "La fusée est en vol."
 
-#: planet/sites/orbit_sites.gd:189
+#: planet/sites/orbit_sites.gd:189 planet/sites/orbit_sites.gd:183
 msgid "Bases awake: %d of %d"
 msgstr "Bases réveillées : %d sur %d"
 
-#: planet/sites/orbit_sites.gd:227
+#: planet/sites/orbit_sites.gd:227 planet/sites/orbit_sites.gd:221
 msgid "E   Rocket: choose where to fly"
 msgstr "E   Fusée : choisir où voler"
 
@@ -1613,7 +1613,7 @@ msgstr "E   Ouvrir l'établi"
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "Les améliorations demandent un établi. Retourne à la base."
 
-#: scenes/slice_orbit.gd:1190 systems/camp/camp.gd:250 scenes/slice_orbit.gd:1158 systems/camp/camp.gd:252
+#: scenes/slice_orbit.gd:1190 systems/camp/camp.gd:250 scenes/slice_orbit.gd:1158 systems/camp/camp.gd:252 systems/camp/camp.gd:251
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Établi réparé ! Appuie sur %s devant lui pour acheter des améliorations."
 
@@ -3191,15 +3191,15 @@ msgstr "Glim sera ta radio quand tu l'auras construit."
 msgid "E   open the Bot Bay"
 msgstr "E   ouvrir la baie à robots"
 
-#: systems/camp/camp.gd:425 systems/camp/camp.gd:427
+#: systems/camp/camp.gd:425 systems/camp/camp.gd:427 systems/camp/camp.gd:426
 msgid "E   %s (Lv %d): fully upgraded"
 msgstr "E   %s (Niv %d) : entièrement amélioré"
 
-#: systems/camp/camp.gd:431 systems/camp/camp.gd:433
+#: systems/camp/camp.gd:431 systems/camp/camp.gd:433 systems/camp/camp.gd:432
 msgid "E   %s (Lv %d): upgrade to %s for %s"
 msgstr "E   %s (Niv %d) : passer à %s pour %s"
 
-#: systems/camp/camp.gd:437 systems/camp/camp.gd:439
+#: systems/camp/camp.gd:437 systems/camp/camp.gd:439 systems/camp/camp.gd:438
 msgid "Trash bin upgraded: %s. Bales sell for %d%% here."
 msgstr "Poubelle améliorée : %s. Les balles se vendent ici à %d%%."
 
@@ -3889,7 +3889,7 @@ msgstr "Rien de nouveau à construire pour l'instant. D'autres choses s'ouvrent 
 msgid "Built:  %s"
 msgstr "Construit :  %s"
 
-#: ui/builder_panel.gd:14 ui/builder_panel.gd:15 ui/builder_panel.gd:16 ui/builder_panel.gd:17 ui/builder_panel.gd:18 data/robot_parts.json:stats[speed].name
+#: ui/builder_panel.gd:14 ui/builder_panel.gd:15 ui/builder_panel.gd:16 ui/builder_panel.gd:17 ui/builder_panel.gd:18 data/robot_parts.json:stats[speed].name data/robots.json:types[scoopie].upgrades[0].name data/robots.json:types[haulbug].upgrades[0].name data/robots.json:types[multibot].upgrades[0].name data/robots.json:types[sand_sifter].upgrades[0].name
 msgid "Speed"
 msgstr "Vitesse"
 
@@ -3897,11 +3897,11 @@ msgstr "Vitesse"
 msgid "Scoop rate"
 msgstr "Débit de pelle"
 
-#: ui/builder_panel.gd:14 ui/builder_panel.gd:15 ui/lumi_builder.gd:583 data/robot_parts.json:stats[load].name ui/lumi_builder.gd:581
+#: ui/builder_panel.gd:14 ui/builder_panel.gd:15 ui/lumi_builder.gd:583 data/robot_parts.json:stats[load].name ui/lumi_builder.gd:581 data/robots.json:types[scoopie].upgrades[2].name data/robots.json:types[frost_plow].upgrades[2].name data/robots.json:types[scrap_cutter].upgrades[2].name
 msgid "Load"
 msgstr "Charge"
 
-#: ui/builder_panel.gd:14 ui/builder_panel.gd:15 data/robot_parts.json:stats[quality].name
+#: ui/builder_panel.gd:14 ui/builder_panel.gd:15 data/robot_parts.json:stats[quality].name data/robots.json:types[scoopie].upgrades[3].name
 msgid "Bale quality"
 msgstr "Qualité des balles"
 
@@ -16939,6 +16939,70 @@ msgstr "C'est la mer. Allée des Jardins est sur le rivage."
 #: data/wren_lines.json:walk_sea
 msgid "That's the sea, Lumi. Garden Row is right on the shore."
 msgstr "C'est la mer, Lumi. Allée des Jardins est juste sur le rivage."
+
+#: systems/codex.gd:228 ui/codex_screen.gd:425
+msgid "Anywhere"
+msgstr "Partout"
+
+#: systems/decor.gd:193
+msgid "Too far from the base"
+msgstr "Trop loin de la base"
+
+#: ui/codex_screen.gd:708
+msgid "Hint: a shy visitor comes to Lush and Thriving hexes. Bring a camera."
+msgstr "Astuce : un visiteur timide vient sur les hexagones luxuriants et florissants. Prends un appareil photo."
+
+#: ui/extras_panel.gd:240
+msgid "Lumi takes a picture of each base on arrival, and \"after\" pictures as it gets clean."
+msgstr "Lumi prend une photo de chaque base à son arrivée, puis des photos « après » quand elle devient propre."
+
+#: ui/extras_panel.gd:327
+msgid "The \"after\" picture comes when the land round the base is half clean."
+msgstr "La photo « après » vient quand les terres autour de la base sont à moitié propres."
+
+#: ui/extras_panel.gd:350
+msgid "No robots at this base."
+msgstr "Aucun robot dans cette base."
+
+#: data/achievements.json:achievements[bloom_district].desc
+msgid "Make 60% of the land round one base fully green."
+msgstr "Rends entièrement vertes 60% des terres autour d'une base."
+
+#: data/achievements.json:achievements[late_charm_25].desc
+msgid "Reach 25 charm at one base."
+msgstr "Atteins 25 de charme dans une base."
+
+#: data/bloom.json:milestones[thriving_district].desc
+msgid "60% of the land round one base is fully green."
+msgstr "60% des terres autour d'une base sont entièrement vertes."
+
+#: data/bloom.json:milestones[wide_bloom].desc
+msgid "Six bases in bloom, or 3% of the planet clean."
+msgstr "Six bases en fleurs, ou 3% de la planète propre."
+
+#: data/bloom.json:milestones[evergreen].desc
+msgid "Twelve bases in bloom, or 5% of the planet clean."
+msgstr "Douze bases en fleurs, ou 5% de la planète propre."
+
+#: data/objectives.json:wren_brief.lines
+msgid "Clean the ground and Verdance turns green by itself. Green is what your Bloom Core runs on, and it shows the Cradle the way home."
+msgstr "Nettoie le sol et Verdance reverdit toute seule. Ton Cœur floral marche au vert, et le vert montre au Cradle le chemin de la maison."
+
+#: data/research.json:story_unlocks[haul_rig].line
+msgid "Bales are piling up, Lumi. I found plans for a Haul Bug."
+msgstr "Les balles s'entassent, Lumi. J'ai trouvé les plans d'un Haul Bug."
+
+#: data/research.json:story_unlocks[skimmer_rig].line
+msgid "Trash floats on the lakes too, Lumi. I found plans for a Skimmer. It nets what floats."
+msgstr "Des déchets flottent aussi sur les lacs, Lumi. J'ai trouvé les plans d'un Skimmer. Il prend au filet ce qui flotte."
+
+#: data/robots.json:types[scoopie].upgrades[1].name
+msgid "Pick-up speed"
+msgstr "Vitesse de ramassage"
+
+#: data/robots.json:types[haulbug].upgrades[1].name
+msgid "Bales carried"
+msgstr "Balles portées"
 
 #~ msgid "Bases restored: %d of %d"
 #~ msgstr "Bases restaurées : %d sur %d"
