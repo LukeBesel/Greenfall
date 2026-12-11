@@ -157,7 +157,7 @@ func test_hex_levels_follow_the_plants_without_watering() -> void:
 	w.hex_levels.step(1.0)
 	assert_gte(w.hex_levels.level_of(h), 2, "Grassy once a quarter of its soil grows")
 	# Every plant grows to bloom (no water given), then the sustain window passes.
-	var window: int = int(w.hex_levels.cfg.get("sustain_window_s", 180)) + 2
+	var window: int = int(w.hex_levels.th("sustain_window_s", 180.0)) + 2  # the self-greening window (auto_sustain_window_s)
 	# The hex has stood Grassy for longer than the window already: Blooming is still its own stage.
 	for k: int in window:
 		w.hex_levels.step(1.0)
@@ -165,8 +165,12 @@ func test_hex_levels_follow_the_plants_without_watering() -> void:
 		if w.garden.slot_species[sl] >= 0:
 			w.garden.slot_stage[sl] = 4
 	w.garden._recount(h)
-	var window: int = int(w.hex_levels.th("sustain_window_s", 180.0)) + 2  # the self-greening window (auto_sustain_window_s)
-	for k: int in window:
+	w.hex_levels.step(1.0)
+	assert_eq(w.hex_levels.level_of(h), 3, "Blooming first, however long it stood Grassy")
+	for k: int in window - 12:
+		w.hex_levels.step(1.0)
+	assert_eq(w.hex_levels.level_of(h), 3, "still Blooming inside the window")
+	for k: int in 14:
 		w.hex_levels.step(1.0)
 	assert_eq(w.hex_levels.level_of(h), 5, "Thriving, with nobody watering it")
 	assert_almost_eq(GameState.get_currency("cubes").to_float(), cubes0, 0.01, "levels past Clean pay no cubes: they come by themselves")
