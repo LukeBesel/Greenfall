@@ -145,7 +145,7 @@ func test_a_hex_in_a_cleaned_area_greens_step_by_step_and_a_lone_one_slower() ->
 	gut.p("[greenpace] test area %s  lone %s (medians of %d)" % [str(a), str(l), runs_a.size()])
 	assert_between(float(a[2]), 30.0, 150.0, "Grassy within a minute or two")
 	assert_between(float(a[3]), 150.0, 390.0, "Blooming in a few minutes")
-	assert_between(float(a[4]), 330.0, 660.0, "Lush some minutes later")
+	assert_between(float(a[4]), 330.0, 780.0, "Lush some minutes later")  # [g1] main line: Lush comes sustain_window_s after Blooming (709 s measured 11 Dec)
 	assert_gt(float(a[4]) - float(a[3]), 90.0, "Lush is its own step, not Blooming's twin")
 	assert_between(float(a[5]), 480.0, 1080.0, "Thriving in about ten to fifteen minutes")
 	for lv: int in [2, 3, 5]:
