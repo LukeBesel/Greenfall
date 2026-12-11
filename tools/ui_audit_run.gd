@@ -625,7 +625,7 @@ func _tab_buttons_of(up: Node) -> Array:
 
 
 ## The prompts that sit over the hotbar (wake a far hub's landmark, the planet's BASES line) must
-## fit the screen in every language.
+## fit the screen in every language. [hud2] As drawn: wrapped at the safe width, two lines at most.
 func _check_prompts(cfg: String, hud: Node) -> void:
 	var view: Rect2 = get_viewport().get_visible_rect()
 	var prompt: Label = hud.get("_prompt") as Label
@@ -642,12 +642,15 @@ func _check_prompts(cfg: String, hud: Node) -> void:
 			texts.append(tr("E   Wake the %s  (%s)") % [HubPlan.landmark_name(str(hp.get("planet")), i), Outposts.cost_text(HubPlan.wake_cost(str(hp.get("planet"))))])
 		hp.set("site", site0)
 	if prompt:
-		var font: Font = prompt.get_theme_font("font")
-		var fs: int = prompt.get_theme_font_size("font_size")
+		# [hud2] Measured as the prompt lays it out (ui/world_prompt.gd wraps at the HUD's safe width):
+		# its widest line must keep HudReadable.SAFE from both screen edges, in at most two lines.
+		var safe_w: float = view.size.x - 2.0 * HudReadable.SAFE
 		for t: String in texts:
-			var wpx: float = font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-			if wpx > view.size.x - 32.0:
-				_report(cfg, "offscreen", "prompt", "\"%s\" wants %d px, screen %d" % [t.left(48), roundi(wpx), roundi(view.size.x)])
+			var m: Dictionary = (prompt as WorldPrompt).measure(t) if prompt is WorldPrompt else {"w": prompt.get_theme_font("font").get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, prompt.get_theme_font_size("font_size")).x, "lines": 1}
+			if float(m["w"]) > safe_w:
+				_report(cfg, "offscreen", "prompt", "\"%s\" wants %d px, safe width %d" % [t.left(48), roundi(float(m["w"])), roundi(safe_w)])
+			if int(m["lines"]) > 2:
+				_report(cfg, "clipped", "prompt", "\"%s\" takes %d lines" % [t.left(48), int(m["lines"])])
 	var pl: Label = hud.get("_planet_label") as Label
 	if pl and pl.is_visible_in_tree():
 		var why: String = UIAudit.label_clipped(pl)

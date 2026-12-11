@@ -132,7 +132,10 @@ func _rebuild() -> void:
 	for t: Variant in Glim.tracks():
 		_tracks.add_child(_track_row(t as Dictionary))
 	_looks.rebuild()
-	if _first == null:  # [v6screens] nothing affordable yet: a pad still starts on the first row (it says what it needs)
+	# [hud2] The focus starts on the first thing that can be bought; with nothing to buy yet (a fresh
+	# game), on the first row: every locked button says why in its tip (TipPanel), so the d-pad
+	# stops on each (MenuNav) and a pad player reads every reason, as the mouse does by pointing.
+	if _first == null:
 		for c: Node in _tracks.find_children("*", "Button", true, false):
 			_first = c as Button
 			break
@@ -168,6 +171,7 @@ func _track_row(t: Dictionary) -> Control:
 	info.add_child(desc)
 	var b := Button.new()
 	b.custom_minimum_size = Vector2(150, 44)
+	b.name = "Buy_" + id
 	var why: String = Glim.block_reason(id)
 	if why == "Maxed":
 		b.text = tr("Maxed")
@@ -195,6 +199,11 @@ func _track_row(t: Dictionary) -> Control:
 				_rebuild())
 		if ok and _first == null:
 			_first = b
+	# [hud2] A button that can't be pressed says why (the tip's last line, in soft red), so it is a
+	# stop for the d-pad too (MenuNav skips only disabled buttons with nothing to say).
+	if b.disabled:
+		var reason: String = tr("Maxed") if why == "Maxed" else GlimBench.reason_text(id)
+		b.tooltip_text = TipPanel.text(tr(str(t.get("name", id))), "", reason if reason != "" else b.text)
 	hb.add_child(b)
 	return pc
 

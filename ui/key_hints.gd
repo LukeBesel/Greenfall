@@ -54,6 +54,16 @@ var cap_w: float = 380.0:
 var compact: int = 0
 ## Per compact level: [key px, name px, gap between items, show names].
 const COMPACT: Array = [[13, 14, 12, true], [11, 12, 8, true], [12, 0, 6, false]]
+## [hud2] The pause strip wraps at `wrap_w` (at most PAUSE_W): the pause menu sets the room it has
+## on screen, so the strip never runs off a narrow screen (UI scale 1.5).
+const PAUSE_W: float = 1180.0
+var wrap_w: float = PAUSE_W:
+	set(v):
+		v = minf(v, PAUSE_W)
+		if absf(v - wrap_w) > 0.5:
+			wrap_w = v
+			if is_inside_tree() and _flow:
+				_fit()
 
 
 func _init(p_mode: int = Mode.HUD) -> void:
@@ -216,8 +226,42 @@ func _fit() -> void:
 		_flow.add_theme_constant_override("h_separation", int(COMPACT[compact][2]))
 		_flow.custom_minimum_size.x = w + 2.0
 		return
-	var cap: float = 1180.0
-	_flow.custom_minimum_size.x = minf(w, cap)
+	_flow.custom_minimum_size.x = minf(w, wrap_w)  # [hud2] was a fixed 1180
+
+
+## [hud2] The entries on the strip now.
+func item_count() -> int:
+	return _flow.get_children().filter(func(c: Node) -> bool: return not c.is_queued_for_deletion()).size() if _flow else 0
+
+
+## [hud2] The pill's height when its entries wrap at `w` (the flow's width), worked out from the
+## entries' sizes, so a parent knows it before the next layout (the pause menu shows the strip only
+## where it clears the menu).
+func height_at(w: float) -> float:
+	if _flow == null:
+		return 0.0
+	var hs: float = float(_flow.get_theme_constant("h_separation"))
+	var vs: float = float(_flow.get_theme_constant("v_separation"))
+	var rows: int = 0
+	var row_w: float = 0.0
+	var row_h: float = 0.0
+	var total: float = 0.0
+	for c: Node in _flow.get_children():
+		if c.is_queued_for_deletion() or not (c as Control).visible:
+			continue
+		var s: Vector2 = (c as Control).get_combined_minimum_size()
+		if rows == 0 or row_w + hs + s.x > w + 0.5:
+			if rows > 0:
+				total += row_h + vs
+			rows += 1
+			row_w = s.x
+			row_h = s.y
+		else:
+			row_w += hs + s.x
+			row_h = maxf(row_h, s.y)
+	total += row_h
+	var sb: StyleBox = get_theme_stylebox("panel")
+	return total + (sb.get_minimum_size().y if sb else 0.0)
 
 
 func _process(delta: float) -> void:

@@ -827,11 +827,17 @@ func _unhandled_input(event: InputEvent) -> void:
 				_panel.refresh("distance")
 		get_viewport().set_input_as_handled()
 	elif event is InputEventMouseMotion and _dragging:
-		var mm: InputEventMouseMotion = event
-		var s: float = Settings.mouse_sensitivity * 1.2
-		_t_yaw -= mm.relative.x * s
-		_t_pitch -= mm.relative.y * s * (-1.0 if Settings.invert_y else 1.0)
+		var turn: Vector2 = drag_turn(event as InputEventMouseMotion)
+		_t_yaw -= turn.x
+		_t_pitch -= turn.y
 		get_viewport().set_input_as_handled()
+
+
+## [hud2] How far a mouse drag turns the photo camera (yaw, pitch in radians), read like the play
+## camera's look (SphereInput.mouse_look): screen pixels, so a drag turns the same in a window, full
+## screen and at any UI scale (event.relative shrinks as the interface scale grows).
+static func drag_turn(mm: InputEventMouseMotion) -> Vector2:
+	return SphereInput.mouse_look(mm, -1.0 if Settings.invert_y else 1.0) * Settings.mouse_sensitivity * 1.2
 
 
 func _set_ui_hidden(h: bool) -> void:
