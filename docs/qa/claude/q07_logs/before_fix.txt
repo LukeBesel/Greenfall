@@ -1,0 +1,35 @@
+[q07] bench open on tab patch; tabs a player sees: ["patch", "build"]
+[q07] ok   open: the focus is inside the bench (@Button@4273:Button)
+[q07] ok   RB to tab build: the focus is inside it (@Button@6678:Button)
+[q07] ok   tab build: the focus is not parked on a disabled row (@Button@6678:Button)
+[q07] ok   tab build: the D-pad keeps the focus inside the bench
+[q07] ok   tab build: the D-pad did not close the bench
+[q07] ok   tab build: D-pad down did not open the Command view behind the bench
+[q07] tab build: the D-pad reached 6 controls
+[q07] ok   RB to tab patch: the focus is inside it (@Button@6839:Button)
+[q07] ok   tab patch: the focus is not parked on a disabled row (@Button@6839:Button)
+[q07] ok   tab patch: the D-pad keeps the focus inside the bench
+[q07] ok   tab patch: the D-pad did not close the bench
+[q07] ok   tab patch: D-pad down did not open the Command view behind the bench
+[q07] tab patch: the D-pad reached 11 controls
+[q07] ok   RB round all 2 tabs comes back to the first (patch, order ["build", "patch"])
+[q07] ok   LB goes back one tab (build)
+[q07] ok   LB: the focus is inside the bench (@Button@7376:Button)
+[q07] ok   buy 1 with A (@Button@7436:Button): the focus is still inside the bench (@Button@7436:Button)
+[q07] ok   buy 2 with A (@Button@7436:Button): the focus is still inside the bench (@Button@7436:Button)
+[q07] ok   buy 3 with A (@Button@7436:Button): the focus is still inside the bench (@Button@7436:Button)
+[q07] ok   buy 4 with A (@Button@7436:Button): the focus is still inside the bench (@Button@7436:Button)
+[q07] ok   buy 5 with A (@Button@7436:Button): the focus is still inside the bench (@Button@7436:Button)
+[q07] ok   buy 6 with A (@Button@7436:Button): the focus is still inside the bench (@Button@7436:Button)
+[q07] bought 2 upgrades with A
+[q07] ok   focus released (as after a click on empty glass)
+[q07] FAIL recovery: one D-pad press puts the focus back in the bench (nothing)
+[q07] ok   recovery: a tab switch (RB) puts the focus back (@Button@7605:Button)
+[q07] ok   B closes the bench
+[q07] ok   after B no hidden bench control keeps the focus (nothing)
+[q07] ok   the B that closed the bench did not open the pause menu
+[q07] ok   the B that closed the bench did not drop what Lumi carries
+[q07] ok   reopened: the focus is inside the bench again (@Button@7605:Button)
+[q07] ok   Y closes the bench
+[q07] ok   no key or mouse event was sent (0)
+[q07] FAIL (1 failed)

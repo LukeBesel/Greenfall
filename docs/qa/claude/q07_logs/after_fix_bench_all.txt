@@ -1,0 +1,46 @@
+[q07] bench open on tab patch; tabs a player sees: ["patch", "build", "research", "contracts"]
+[q07] ok   open: the focus is inside the bench (@Button@4274:Button)
+[q07] ok   RB to tab build: the focus is inside it (@Button@6679:Button)
+[q07] ok   tab build: the focus is not parked on a disabled row (@Button@6679:Button)
+[q07] ok   tab build: the D-pad keeps the focus inside the bench
+[q07] ok   tab build: the D-pad did not close the bench
+[q07] ok   tab build: D-pad down did not open the Command view behind the bench
+[q07] tab build: the D-pad reached 6 controls
+[q07] ok   RB to tab research: the focus is inside it (@Button@6843:Button)
+[q07] ok   tab research: the focus is not parked on a disabled row (@Button@6843:Button)
+[q07] ok   tab research: the D-pad keeps the focus inside the bench
+[q07] ok   tab research: the D-pad did not close the bench
+[q07] ok   tab research: D-pad down did not open the Command view behind the bench
+[q07] tab research: the D-pad reached 7 controls
+[q07] ok   RB to tab contracts: the focus is inside it (@Button@4214:Button 'Close  [Y]')
+[q07] ok   tab contracts: the focus is not parked on a disabled row (@Button@4214:Button 'Close  [Y]')
+[q07] ok   tab contracts: the D-pad keeps the focus inside the bench
+[q07] ok   tab contracts: the D-pad did not close the bench
+[q07] ok   tab contracts: D-pad down did not open the Command view behind the bench
+[q07] tab contracts: the D-pad reached 1 controls
+[q07] ok   RB to tab patch: the focus is inside it (@Button@7089:Button)
+[q07] ok   tab patch: the focus is not parked on a disabled row (@Button@7089:Button)
+[q07] ok   tab patch: the D-pad keeps the focus inside the bench
+[q07] ok   tab patch: the D-pad did not close the bench
+[q07] ok   tab patch: D-pad down did not open the Command view behind the bench
+[q07] tab patch: the D-pad reached 11 controls
+[q07] ok   RB round all 4 tabs comes back to the first (patch, order ["build", "research", "contracts", "patch"])
+[q07] ok   LB goes back one tab (contracts)
+[q07] ok   LB: the focus is inside the bench (@Button@4214:Button 'Close  [Y]')
+[q07] ok   buy 1 with A (@Button@7551:Button): the focus is still inside the bench (@Button@7551:Button)
+[q07] ok   buy 2 with A (@Button@7551:Button): the focus is still inside the bench (@Button@7551:Button)
+[q07] ok   buy 3 with A (@Button@7551:Button): the focus is still inside the bench (@Button@7551:Button)
+[q07] ok   buy 4 with A (@Button@7551:Button): the focus is still inside the bench (@Button@7551:Button)
+[q07] ok   buy 5 with A (@Button@7551:Button): the focus is still inside the bench (@Button@7551:Button)
+[q07] ok   buy 6 with A (@Button@7551:Button): the focus is still inside the bench (@Button@7551:Button)
+[q07] bought 2 upgrades with A
+[q07] ok   focus released (as after a click on empty glass)
+[q07] ok   recovery: one D-pad press puts the focus back in the bench (@Button@7551:Button)
+[q07] ok   B closes the bench
+[q07] ok   after B no hidden bench control keeps the focus (nothing)
+[q07] ok   the B that closed the bench did not open the pause menu
+[q07] ok   the B that closed the bench did not drop what Lumi carries
+[q07] ok   reopened: the focus is inside the bench again (@Button@7551:Button)
+[q07] ok   Y closes the bench
+[q07] ok   no key or mouse event was sent (0)
+[q07] PASS (0 failed)
