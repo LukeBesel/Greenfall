@@ -1,0 +1,47 @@
+[q16] planet verdance, 10 hub sites: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[q16] hub 0 1/Landing Yard broken: surfaces 763, meshes 288, multimeshes 311 (1835 instances), materials 190, shadow casters 177, lights 0, particles 0, re-dress 22 ms
+[q16] hub 0 1/Landing Yard repairing: surfaces 784, meshes 294, multimeshes 313 (1751 instances), materials 213, shadow casters 179, lights 1, particles 0, re-dress 99 ms
+[q16] hub 0 1/Landing Yard restored: surfaces 827, meshes 309, multimeshes 318 (1893 instances), materials 215, shadow casters 188, lights 1, particles 0, re-dress 44 ms
+[q16] hub 1 2/Crane Court broken: surfaces 592, meshes 230, multimeshes 209 (1811 instances), materials 141, shadow casters 137, lights 0, particles 0, re-dress 93 ms
+[q16] hub 1 2/Crane Court repairing: surfaces 618, meshes 239, multimeshes 215 (2634 instances), materials 164, shadow casters 141, lights 1, particles 0, re-dress 75 ms
+[q16] hub 1 2/Crane Court restored: surfaces 656, meshes 250, multimeshes 220 (2668 instances), materials 168, shadow casters 146, lights 3, particles 0, re-dress 43 ms
+[q16] hub 2 3/Fairground broken: surfaces 561, meshes 172, multimeshes 229 (1926 instances), materials 110, shadow casters 97, lights 0, particles 0, re-dress 79 ms
+[q16] hub 2 3/Fairground repairing: surfaces 582, meshes 180, multimeshes 235 (2506 instances), materials 131, shadow casters 100, lights 1, particles 0, re-dress 120 ms
+[q16] hub 2 3/Fairground restored: surfaces 621, meshes 193, multimeshes 240 (2648 instances), materials 135, shadow casters 107, lights 1, particles 0, re-dress 69 ms
+[q16] hub 3 4/Tank Hill broken: surfaces 604, meshes 204, multimeshes 230 (1012 instances), materials 117, shadow casters 119, lights 0, particles 0, re-dress 78 ms
+[q16] hub 3 4/Tank Hill repairing: surfaces 619, meshes 210, multimeshes 232 (1323 instances), materials 141, shadow casters 121, lights 1, particles 0, re-dress 90 ms
+[q16] hub 3 4/Tank Hill restored: surfaces 667, meshes 224, multimeshes 237 (1357 instances), materials 143, shadow casters 129, lights 2, particles 0, re-dress 44 ms
+[q16] hub 4 5/Stack Works broken: surfaces 609, meshes 226, multimeshes 225 (1783 instances), materials 138, shadow casters 130, lights 0, particles 0, re-dress 89 ms
+[q16] hub 4 5/Stack Works repairing: surfaces 626, meshes 231, multimeshes 227 (1788 instances), materials 160, shadow casters 131, lights 1, particles 0, re-dress 101 ms
+[q16] hub 4 5/Stack Works restored: surfaces 664, meshes 243, multimeshes 232 (1930 instances), materials 163, shadow casters 137, lights 2, particles 0, re-dress 58 ms
+[q16] hub 5 6/Bus Depot broken: surfaces 621, meshes 222, multimeshes 237 (2125 instances), materials 139, shadow casters 127, lights 0, particles 0, re-dress 86 ms
+[q16] hub 5 6/Bus Depot repairing: surfaces 643, meshes 229, multimeshes 243 (2621 instances), materials 162, shadow casters 130, lights 1, particles 0, re-dress 82 ms
+[q16] hub 5 6/Bus Depot restored: surfaces 680, meshes 240, multimeshes 248 (2763 instances), materials 164, shadow casters 135, lights 1, particles 0, re-dress 58 ms
+[q16] hub 6 7/Lake Light broken: surfaces 584, meshes 165, multimeshes 245 (2054 instances), materials 123, shadow casters 98, lights 0, particles 0, re-dress 80 ms
+[q16] hub 6 7/Lake Light repairing: surfaces 605, meshes 172, multimeshes 251 (2267 instances), materials 145, shadow casters 100, lights 1, particles 0, re-dress 98 ms
+[q16] hub 6 7/Lake Light restored: surfaces 651, meshes 186, multimeshes 256 (2409 instances), materials 150, shadow casters 108, lights 5, particles 0, re-dress 54 ms
+[q16] hub 7 8/Gantry Works broken: surfaces 684, meshes 245, multimeshes 258 (1540 instances), materials 139, shadow casters 145, lights 0, particles 0, re-dress 93 ms
+[q16] hub 7 8/Gantry Works repairing: surfaces 703, meshes 251, multimeshes 264 (1966 instances), materials 161, shadow casters 147, lights 1, particles 0, re-dress 98 ms
+[q16] hub 7 8/Gantry Works restored: surfaces 739, meshes 262, multimeshes 269 (2054 instances), materials 165, shadow casters 152, lights 3, particles 0, re-dress 55 ms
+[q16] hub 8 9/Signal Heights broken: surfaces 645, meshes 242, multimeshes 241 (2826 instances), materials 147, shadow casters 138, lights 0, particles 0, re-dress 88 ms
+[q16] hub 8 9/Signal Heights repairing: surfaces 669, meshes 249, multimeshes 247 (2837 instances), materials 172, shadow casters 140, lights 1, particles 0, re-dress 97 ms
+[q16] hub 8 9/Signal Heights restored: surfaces 709, meshes 261, multimeshes 252 (3033 instances), materials 173, shadow casters 146, lights 1, particles 0, re-dress 67 ms
+[q16] hub 9 10/Garden Row broken: surfaces 547, meshes 210, multimeshes 172 (490 instances), materials 122, shadow casters 127, lights 0, particles 0, re-dress 87 ms
+[q16] hub 9 10/Garden Row repairing: surfaces 565, meshes 217, multimeshes 175 (887 instances), materials 149, shadow casters 129, lights 1, particles 0, re-dress 86 ms
+[q16] hub 9 10/Garden Row restored: surfaces 610, meshes 236, multimeshes 180 (921 instances), materials 150, shadow casters 142, lights 8, particles 0, re-dress 40 ms
+[q16] most surfaces: hub 0 1/Landing Yard restored (827)
+[q16] most materials: hub 0 1/Landing Yard restored (215)
+[q16] most lights: hub 9 10/Garden Row restored (8)
+[q16] most particles: hub 0 1/Landing Yard broken (0)
+[q16] most mm_instances: hub 8 9/Signal Heights restored (3033)
+[q16] hub 0 1/Landing Yard broken -> restored: surfaces +64, materials +25, lights +1, particles +0
+[q16] hub 1 2/Crane Court broken -> restored: surfaces +64, materials +27, lights +3, particles +0
+[q16] hub 2 3/Fairground broken -> restored: surfaces +60, materials +25, lights +1, particles +0
+[q16] hub 3 4/Tank Hill broken -> restored: surfaces +63, materials +26, lights +2, particles +0
+[q16] hub 4 5/Stack Works broken -> restored: surfaces +55, materials +25, lights +2, particles +0
+[q16] hub 5 6/Bus Depot broken -> restored: surfaces +59, materials +25, lights +1, particles +0
+[q16] hub 6 7/Lake Light broken -> restored: surfaces +67, materials +27, lights +5, particles +0
+[q16] hub 7 8/Gantry Works broken -> restored: surfaces +55, materials +26, lights +3, particles +0
+[q16] hub 8 9/Signal Heights broken -> restored: surfaces +64, materials +26, lights +1, particles +0
+[q16] hub 9 10/Garden Row broken -> restored: surfaces +63, materials +28, lights +8, particles +0
+[q16] DONE
