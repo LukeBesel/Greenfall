@@ -1,0 +1,15 @@
+[q18] planet tidewell, after reload, 12 hubs: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+[q18] reload hub 0 Saltpan Landing: level 1, restoration 0.00, lit 0 of 4 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 1 North Quay: level 5, restoration 0.00, lit 7 of 7 lights, farthest reach 2401.9 m from the site centre (@OmniLight3D@3122 at 2395 m, range 7.0, Content/TideSite_hub_raft/Green/@OmniLight3D@3122): @OmniLight3D@3122(r 7), @OmniLight3D@3121(r 7), @OmniLight3D@3120(r 7), @OmniLight3D@3119(r 7), @OmniLight3D@3118(r 7), @OmniLight3D@3117(r 7)
+[q18] reload hub 2 Corran Rig: level 1, restoration 0.00, lit 0 of 6 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 3 The Ore Barge: level 1, restoration 0.00, lit 0 of 2 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 4 Coral Reach: level 1, restoration 0.00, lit 0 of 0 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 5 Bell Moorings: level 1, restoration 0.00, lit 0 of 10 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 6 Pim's Hill: level 1, restoration 0.00, lit 0 of 4 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 7 Old Ferry Dock: level 1, restoration 0.00, lit 0 of 7 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 8 Kelp Shallows: level 1, restoration 0.00, lit 0 of 0 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 9 Tern Rocks: level 1, restoration 0.00, lit 0 of 10 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 10 Sunk Pier: level 1, restoration 0.00, lit 0 of 2 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 11 Far Rig: level 1, restoration 0.00, lit 0 of 6 lights, farthest reach 0.0 m from the site centre
+[q18] FLAG reload hub 1 North Quay: 7 of 7 lit lights stand over 150 m from the site (@OmniLight3D@3122 at 2395 m, range 7.0, Content/TideSite_hub_raft/Green/@OmniLight3D@3122)
+[q18] FAIL (1 flagged)

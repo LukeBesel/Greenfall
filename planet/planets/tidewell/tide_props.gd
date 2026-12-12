@@ -75,7 +75,7 @@ static func flush(env: Node, b: KitMesh.Builder, group: String) -> MeshInstance3
 			ol.omni_range = float(ld.get("range", 6.0))
 			ol.light_energy = float(ld.get("energy", 1.2))
 			ol.shadow_enabled = false
-			ol.position = (env as Node3D).to_local(ld["pos"]) if (env as Node3D).is_inside_tree() else ld["pos"]
+			ol.position = ld["pos"]  # [claude Q18] site-local, like every mesh here (to_local put them ~R m off when env was in the tree)
 			_g(env, group).add_child(ol)
 	if group in ["always", "mid"]:
 		var mats: Dictionary = env.get("_mats")

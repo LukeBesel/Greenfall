@@ -261,7 +261,7 @@ static func _yard(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 
 ## A warm point light (site-local p) for the restored group (TideProps.flush makes it).
 static func _light(s: RimeHubSite, g: KitMesh.Builder, p: Vector3, rng: float, energy: float) -> void:
-	g.lights.push_front({"pos": s.to_global(p) if s.is_inside_tree() else p, "color": KitMat.GLOW["warm"], "range": rng, "energy": energy})
+	g.lights.push_front({"pos": p, "color": KitMat.GLOW["warm"], "range": rng, "energy": energy})
 
 
 ## A lantern string from p0 to p1 (sagging): a thin dark wire always, warm bulbs when restored.
