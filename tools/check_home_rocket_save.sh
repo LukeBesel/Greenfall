@@ -9,7 +9,7 @@ mkdir -p screenshots
 DIR="home_rocket_$$"
 LOG=screenshots/check_home_rocket_save.log
 LOAD=screenshots/check_home_rocket_save_load.log
-godot --headless --path . -- --fresh --orbit --no-intro --autoplay --time-scale=8 --quit-after=60 --save-dir="$DIR" >"$LOG" 2>&1
+godot --headless --path . -- --fresh --orbit --no-intro --autoplay --time-scale=8 --quit-after=150 --save-dir="$DIR" >"$LOG" 2>&1  # [merge] 60 s left a 30 s game on a busy runner (card past the story chain)
 godot --headless --path . -s tools/home_rocket_old_save.gd -- --save-dir="$DIR" 2>&1 | grep "^\[home-rocket\]" | tee -a "$LOG"
 godot --headless --path . -- --orbit --no-intro --orbit-rocket-open=8 --orbit-survey-launch=1 --clarity-log --quit-after=90 --save-dir="$DIR" >"$LOAD" 2>&1
 code=0

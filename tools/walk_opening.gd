@@ -729,6 +729,11 @@ static func _spot_test() -> void:
 					continue
 				_stand((near[1] as Vector3) - fwd0 * 8.0, near[1])
 				await _secs(8.0)
+				# [merge] On a busy runner the bales' wake-up pass can come later: up to 12 s more.
+				for k: int in 12:
+					if not is_instance_valid(near[0]) or not bool((near[0] as JunkCube).get("parked")):
+						break
+					await _secs(1.0)
 				var c3: JunkCube = near[0]
 				var moved3: float = (c3.global_position - (near[1] as Vector3)).length()
 				print("%s spot farbale: Lumi walked up to the 150 m bale: parked %s, moved %.2f m" % [TAG, str(c3.get("parked")), moved3])

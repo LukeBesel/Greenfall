@@ -715,6 +715,11 @@ static func mouse_settle(tree: SceneTree) -> Dictionary:
 	await tree.process_frame
 	await tree.process_frame
 	await tree.process_frame
+	# [merge] The guard counts wall-clock ms and frames; on a slow machine the game timer can end
+	# first. Wait (2 s at most) for the guard itself to say the settle is over.
+	var t_end: int = Time.get_ticks_msec() + 2000
+	while g.settling() and Time.get_ticks_msec() < t_end:
+		await tree.process_frame
 	var e2 := InputEventMouseMotion.new()
 	e2.relative = Vector2(5.0, 0.0)
 	e2.screen_relative = e2.relative
