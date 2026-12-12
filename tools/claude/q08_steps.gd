@@ -76,6 +76,18 @@ func run(tree: SceneTree) -> void:
 				if hh < over:
 					over = hh
 					over_what = str((h["collider"] as Node).get_path()) if h["collider"] is Node else "?"
+		# The globe's ground colliders stream in round Lumi a few frames after a landing (sphere_streamer
+		# collide_m): wait up to 60 s for any ground under the pad before measuring, and say how long it took.
+		var waited := 0
+		while waited < 3600:
+			var wq := PhysicsRayQueryParameters3D.create(pad * Vector3(0.05, 0, 0.05) + up * 12.0, pad * Vector3(0.05, 0, 0.05) - up * 80.0)
+			wq.exclude = ex
+			if not space.intersect_ray(wq).is_empty():
+				break
+			await t.physics_frame
+			waited += 1
+		if waited > 0:
+			print("[q08]   site %d: ground under the pad showed up %d physics frames after landing%s" % [to_i, waited, " (never, 60 s)" if waited >= 3600 else ""])
 		# What the ship stands on: the first solid under the pad's middle, from 12 m up.
 		var dq := PhysicsRayQueryParameters3D.create(pad.origin + up * 12.0, pad.origin - up * 6.0)
 		dq.exclude = ex
@@ -118,6 +130,33 @@ func run(tree: SceneTree) -> void:
 							hits += 1
 				rows.append("%.0fm %d/%d" % [r_m, hits, tot])
 			print("[q08]   ground rays round site %d's pad (hits/rays): %s" % [to_i, ", ".join(rows)])
+			# The middle, from several heights, back faces and inside hits on: what is there and how high.
+			for top: float in [40.0, 12.0, 3.0, 1.0, 0.2]:
+				var mq := PhysicsRayQueryParameters3D.create(pad.origin + up * top, pad.origin - up * 80.0)
+				mq.exclude = ex
+				mq.hit_back_faces = true
+				mq.hit_from_inside = true
+				var mh: Dictionary = space.intersect_ray(mq)
+				print("[q08]     from %4.1f m up: %s" % [top, "nothing" if mh.is_empty() else "%+.2f m %s" % [((mh["position"] as Vector3) - pad.origin).dot(up), str((mh["collider"] as Node).get_path()) if mh["collider"] is Node else "?"]])
+			var lp: Vector3 = p.global_position
+			print("[q08]     Lumi stands %+.2f m off the pad's plane, on_floor %s" % [(lp - pad.origin).dot(up), str(p.is_on_floor())])
+			var lq := PhysicsRayQueryParameters3D.create(lp + up * 2.0, lp - up * 20.0)
+			lq.exclude = ex
+			var lh: Dictionary = space.intersect_ray(lq)
+			print("[q08]     under Lumi: %s" % ("nothing" if lh.is_empty() else "%+.2f m %s" % [((lh["position"] as Vector3) - lp).dot(up), str((lh["collider"] as Node).get_path()) if lh["collider"] is Node else "?"]))
+			var sph := SphereShape3D.new()
+			sph.radius = 15.0
+			var sp := PhysicsShapeQueryParameters3D.new()
+			sp.shape = sph
+			sp.transform = Transform3D(Basis(), pad.origin)
+			sp.exclude = ex
+			var names: Array[String] = []
+			for r: Dictionary in space.intersect_shape(sp, 24):
+				names.append(str((r["collider"] as Node).get_path()) if r["collider"] is Node else "?")
+			print("[q08]     colliders within 15 m: %s" % ", ".join(names))
+			var ss: Variant = so.globe.get("streamer") if so.globe else null
+			if ss and ss.get("stats") is Dictionary:
+				print("[q08]     streamer stats: %s" % str(ss.stats))
 		var overlap: Array[String] = []
 		if ship:
 			var sq := PhysicsShapeQueryParameters3D.new()

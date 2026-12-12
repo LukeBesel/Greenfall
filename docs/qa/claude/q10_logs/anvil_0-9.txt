@@ -1,0 +1,48 @@
+[q08] planet anvil: 10 hops [1, 2, 3, 4, 5, 6, 7, 8, 9, 0]
+[q08]   site 1: ground under the pad showed up 14 physics frames after landing
+[q08] site 1 Coilworks (from 0): FAIL  least clearance 7.1 m, nose 1.00, pad sky clear to 40 m, Lumi 5.4 m from pad, ground under the pad +1.80 m; pad at dir (-0.6141, 0.6081, 0.5031) yaw 0 deg  <- the ground under the pad is 1.80 m above the pad (the ship sinks into it)
+[q08] site 2 Furnace Row (from 1): PASS  least clearance 7.3 m, nose 1.00, pad sky clear to 40 m, Lumi 5.4 m from pad, ground under the pad -0.00 m; pad at dir (-0.5799, -0.3215, -0.7486) yaw 0 deg
+[q08] site 3 Tipple Junction (from 2): PASS  least clearance 8.3 m, nose 1.00, pad sky clear to 40 m, Lumi 5.4 m from pad, ground under the pad -0.00 m; pad at dir (0.7517, 0.6576, 0.0507) yaw 0 deg
+[q08]   site 4: ground under the pad showed up 3600 physics frames after landing (never, 60 s)
+[q08]   ground rays round site 4's pad (hits/rays): 0m 0/16, 2m 0/16, 4m 0/16, 6m 0/16, 10m 0/16
+[q08]     from 40.0 m up: nothing
+[q08]     from 12.0 m up: nothing
+[q08]     from  3.0 m up: nothing
+[q08]     from  1.0 m up: nothing
+[q08]     from  0.2 m up: nothing
+[q08]     Lumi stands -0.01 m off the pad's plane, on_floor false
+[q08]     under Lumi: nothing
+[q08]     colliders within 15 m: /root/Slice/Globe/Sites/HubSite4/Site_slag_quarry_4/SiteBody, /root/Slice/Globe/Sites/HubSite4/Site_slag_quarry_4/SiteBody, /root/Slice/Globe/Sites/HubSite4/Site_slag_quarry_4/SiteBody, /root/Slice/Globe/Sites/HubSite4/Site_slag_quarry_4/SiteBody, /root/Slice/Globe/Sites/HubSite4/Site_slag_quarry_4/SiteBody, /root/Slice/Globe/Sites/HubSite4/Site_slag_quarry_4/SiteBody, /root/Slice/Globe/Sites/HubSite4/Site_slag_quarry_4/SiteBody, /root/Slice/Globe/Sites/HubSite4/Site_slag_quarry_4/SiteBody, /root/Slice/Globe/Sites/HubSite4/Site_slag_quarry_4/SiteBody, /root/Sli
+[q08]     streamer stats: { "shell_tris": 61440, "shell_ms": 324, "view_alt": 3.05769222046592, "horizon_m": 625.095612478041, "lod0": 7, "lod1": 13, "lod2": 0, "collide": 1, "chunk_tris": 82848, "jobs": 4, "pending": 15, "near": 54, "built": 334, "build_us_sum": 16991639, "build_us_max": 150461, "apply_us_sum": 280320, "apply_us_max": 9975, "settle_wants_ms": 143, "settle_loop_ms": 2533 }
+[q08] site 4 Slagback Quarry (from 3): FAIL  least clearance 7.2 m, nose 1.00, pad sky clear to 40 m, Lumi 5.4 m from pad, ground under the pad +nan m; pad at dir (-0.5248, -0.5798, 0.6232) yaw -0 deg  <- nothing solid under the pad down to 80 m (the ship stands on no collider)
+[q08] site 5 Stillwater Towers (from 4): PASS  least clearance 7.5 m, nose 1.00, pad sky clear to 40 m, Lumi 5.4 m from pad, ground under the pad +0.00 m; pad at dir (0.5702, -0.0802, -0.8176) yaw 0 deg
+[q08]   site 6: ground under the pad showed up 3600 physics frames after landing (never, 60 s)
+[q08]   ground rays round site 6's pad (hits/rays): 0m 0/16, 2m 0/16, 4m 0/16, 6m 0/16, 10m 0/16
+[q08]     from 40.0 m up: nothing
+[q08]     from 12.0 m up: nothing
+[q08]     from  3.0 m up: nothing
+[q08]     from  1.0 m up: nothing
+[q08]     from  0.2 m up: nothing
+[q08]     Lumi stands -0.01 m off the pad's plane, on_floor false
+[q08]     under Lumi: nothing
+[q08]     colliders within 15 m: /root/Slice/OrbitSites/FarYard/FarYard_6/Depot/@StaticBody3D@9631, /root/Slice/Globe/Sites/HubSite6/Site_ore_dock_6/SiteBody, /root/Slice/Globe/Sites/HubSite6/Site_ore_dock_6/SiteBody, /root/Slice/Globe/Sites/HubSite6/Site_ore_dock_6/SiteBody, /root/Slice/Globe/Sites/HubSite6/Site_ore_dock_6/SiteBody, /root/Slice/Globe/Sites/HubSite6/Site_ore_dock_6/SiteBody, /root/Slice/Globe/Sites/HubSite6/Site_ore_dock_6/SiteBody, /root/Slice/Globe/Sites/HubSite6/Site_ore_dock_6/SiteBody, /root/Slice/Globe/Sites/HubSite6/Site_ore_dock_6/SiteBody, /root/Slice/Globe/Sites/HubS
+[q08]     streamer stats: { "shell_tris": 61440, "shell_ms": 324, "view_alt": 3.05812826153442, "horizon_m": 625.101267897275, "lod0": 7, "lod1": 11, "lod2": 0, "collide": 2, "chunk_tris": 76812, "jobs": 4, "pending": 22, "near": 64, "built": 486, "build_us_sum": 24296906, "build_us_max": 150461, "apply_us_sum": 411869, "apply_us_max": 9975, "settle_wants_ms": 181, "settle_loop_ms": 2505 }
+[q08] site 6 Barge Cut (from 5): FAIL  least clearance 10.0 m, nose 1.00, pad sky clear to 40 m, Lumi 5.4 m from pad, ground under the pad +nan m; pad at dir (-0.0279, 0.7477, -0.6634) yaw 0 deg  <- nothing solid under the pad down to 80 m (the ship stands on no collider)
+[q08]   site 7: ground under the pad showed up 849 physics frames after landing
+[q08] site 7 The Pour (from 6): FAIL  least clearance 7.0 m, nose 1.00, pad sky 2.5 m, Lumi 5.4 m from pad, ground under the pad +0.00 m; pad at dir (0.2357, 0.2387, 0.9421) yaw 0 deg  <- something 2.5 m over the pad (/root/Slice/Globe/Sites/HubSite7/Site_lava_forge_7/SiteBody)
+[q08] site 8 Old Smelt (from 7): PASS  least clearance 7.3 m, nose 1.00, pad sky clear to 40 m, Lumi 5.4 m from pad, ground under the pad +0.00 m; pad at dir (-0.1748, -0.9472, -0.2687) yaw 0 deg
+[q08] site 9 Tallstack (from 8): FAIL  least clearance 7.0 m, nose 1.00, pad sky 3.0 m, Lumi 5.4 m from pad, ground under the pad +3.60 m; pad at dir (-0.9849, -0.0938, 0.1459) yaw 0 deg  <- something 3.0 m over the pad (/root/Slice/Globe/Sites/HubSite9/Site_foundry_tower_9/SiteBody); the ground under the pad is 3.60 m above the pad (the ship sinks into it)
+[q08]   site 0: ground under the pad showed up 3600 physics frames after landing (never, 60 s)
+[q08]   ground rays round site 0's pad (hits/rays): 0m 0/16, 2m 6/16, 4m 6/16, 6m 6/16, 10m 6/16
+[q08]     from 40.0 m up: nothing
+[q08]     from 12.0 m up: nothing
+[q08]     from  3.0 m up: nothing
+[q08]     from  1.0 m up: nothing
+[q08]     from  0.2 m up: nothing
+[q08]     Lumi stands -0.01 m off the pad's plane, on_floor false
+[q08]     under Lumi: nothing
+[q08]     colliders within 15 m: /root/Slice/Globe/Sites/StartSite/Site_foundry_yard_0/SiteBody, /root/Slice/Globe/Sites/StartSite/Site_foundry_yard_0/SiteBody, /root/Slice/Globe/Sites/StartSite/Site_foundry_yard_0/SiteBody, /root/Slice/Globe/Sites/StartSite/Site_foundry_yard_0/SiteBody, /root/Slice/Globe/Sites/StartSite/Site_foundry_yard_0/SiteBody, /root/Slice/Globe/Sites/StartSite/Site_foundry_yard_0/SiteBody, /root/Slice/Globe/Sites/StartSite/Site_foundry_yard_0/SiteBody, /root/Slice/Globe/Sites/StartSite/Site_foundry_yard_0/SiteBody, /root/Slice/Globe/Sites/StartSite/Site_foundry_yard_0/S
+[q08]     streamer stats: { "shell_tris": 61440, "shell_ms": 324, "view_alt": 3.05780974654772, "horizon_m": 625.097136793332, "lod0": 8, "lod1": 10, "lod2": 0, "collide": 2, "chunk_tris": 79594, "jobs": 4, "pending": 19, "near": 63, "built": 825, "build_us_sum": 41227205, "build_us_max": 158007, "apply_us_sum": 698800, "apply_us_max": 9975, "settle_wants_ms": 191, "settle_loop_ms": 3355 }
+[q08] site 0 Cinder Gate (from 9): FAIL  least clearance 7.0 m, nose 1.00, pad sky clear to 40 m, Lumi 5.4 m from pad, ground under the pad +nan m; pad at dir (0.6660, -0.7415, 0.0811) yaw -0 deg  <- nothing solid under the pad down to 80 m (the ship stands on no collider)
+[q08] least clearance on anvil: site 0 Cinder Gate, 7.0 m
+[q08] FAIL (6 of 10 sites flagged)
