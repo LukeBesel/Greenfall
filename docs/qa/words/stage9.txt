@@ -1,0 +1,19 @@
+# Track G10 (words), stage 9: rulings from the first-time playtest (docs/PLAYTEST_CRITIC.md), 9 Dec.
+# "shuttle" and "bench" were already gone. "District" goes: the player knows bases. "Thriving" stays only as the name
+# of the top hex level (the HUD shows the ladder); in sentences it is "fully green". "Bloom Core" stays: WREN's
+# briefing teaches it at first use: "Green is what your Bloom Core runs on".
+The lakes are full of floating junk. I've sent you plans for a Skimmer: it nets what floats. Build one at the Bot Bay. ==> Trash floats on the lakes too, Lumi. I found plans for a Skimmer. It nets what floats.
+Any district ==> Anywhere
+Outside the district ==> Too far from the base
+Hint: a shy visitor comes to Sustained and Thriving hexes. Bring a camera. ==> Hint: a shy visitor comes to Lush and Thriving hexes. Bring a camera.
+Lumi takes a picture of each district on arrival, and \"after\" pictures as it is restored. ==> Lumi takes a picture of each base on arrival, and \"after\" pictures as it gets clean.
+The \"after\" picture comes when the district is half clean. ==> The \"after\" picture comes when the land round the base is half clean.
+No robots in this district. ==> No robots at this base.
+Bring one district to 60% Thriving. ==> Make 60% of the land round one base fully green.
+Reach 25 charm in one district. ==> Reach 25 charm at one base.
+One district with 60% of its land Thriving. ==> 60% of the land round one base is fully green.
+Six districts in bloom, or 3% of the planet reclaimed. ==> Six bases in bloom, or 3% of the planet clean.
+Twelve districts in bloom, or 5% of the planet reclaimed. ==> Twelve bases in bloom, or 5% of the planet clean.
+# Robot upgrade rows, as what the player sees (data/robots.json, by hand: "Hopper Liner" is also a part's name):
+# Drive Motors -> Speed, Arm Servos -> Pick-up speed, Hopper Liner -> Load, Compactor Tune -> Bale quality, Longer Forks -> Bales carried.
+Clean the ground and Verdance turns green by itself. Green fills your Bloom Core, and it shows the Cradle the way home. ==> Clean the ground and Verdance turns green by itself. Green is what your Bloom Core runs on, and it shows the Cradle the way home.

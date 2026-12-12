@@ -1,0 +1,9 @@
+{
+ "_doc": "The sound of rain (audio/rain_bed.gd). A light, calm shower: a soft far hiss and a thin patter of single drops close by, both on the Ambience bus (the 'Wind and animals' slider), following the Rainfall node's amount (0 dry .. 1 a steady shower). It is silent when it does not rain, in space and on the map. enabled: false turns it off. far_db / near_db: level of each layer in a full shower (the hiss loop is levelled to -20 dBFS RMS, so -27 puts a full shower at about -47 dBFS on the bus (-50 after the bus trim), a little over the wind bed and far under the songs; the patter loop is levelled to -26 so its loudest drops keep their shape). near_from: the patter only joins once the shower is this strong. fade_s: how fast the sound follows a change (the rain itself eases over about 20 s). drops_per_s: single drops a second in the patter loop at full strength; kept irregular and under 8 a second: at 14 a second three of nine seeds showed a steady 15-45 Hz beat in tools/check_audio.py (a ticking), at 7 none did.",
+ "enabled": true,
+ "far_db": -27.0,
+ "near_db": -31.0,
+ "near_from": 0.25,
+ "fade_s": 3.0,
+ "drops_per_s": 7.0
+}

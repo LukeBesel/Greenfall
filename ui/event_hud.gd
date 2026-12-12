@@ -1,0 +1,375 @@
+class_name EventHUD
+extends CanvasLayer
+## World-event and streak overlay (owned by WorldEvents):
+##   top centre    event banner: name, what to do, live progress, time left; or a "contract ready" nudge
+##   on screen     a diamond marker over the event (clamped to the screen edge with an arrow when off-screen)
+##   bottom right  cleaning streak meter: tier pips, fill bar, bale bonus
+##   full screen   camera flash (wildlife photos) and a soft cool tint while it rains
+## [hudpro] The HUD's type scale and glass card; the event's colour only keys the small diamond to
+## its marker in the world; nothing bobs, pulses or pops; the banner keeps clear of the corner
+## cards on narrow screens; the streak sits in the hotbar's right column (ui/hotbar.gd).
+
+const BANNER_W: float = 320.0
+## Off-screen arrows run along a frame this far in from the screen edges...
+const EDGE_INSET: float = 64.0
+## ...except across the bottom-centre band (hotbar, level bar, prompt): an arrow that would land
+## there sits beside the band instead, this high above the bottom, still pointing the true way.
+const BAND_ARROW_Y: float = 120.0
+const BAND_TOP: float = 210.0
+const NUDGE_S: float = 12.0  # "REQUEST READY" shows this long after the count goes up (always in Full)
+
+var events: WorldEvents
+
+var _root: Control
+var _banner: PanelContainer
+var _b_icon: Control
+var _b_col: Color = UITheme.GOLD
+var _b_title: Label
+var _b_hint: Label
+var _b_prog: Label
+var _b_time: Label
+var _nudge: Label
+var _nudge_n: int = 0
+var _nudge_t: float = 0.0
+var _banner_box: VBoxContainer
+var _marker: Control
+var _streak: PanelContainer
+var _s_tier: Label
+var _s_bonus: Label
+var _s_bar: ProgressBar
+var _s_pips: Array[ColorRect] = []
+var _flash: ColorRect
+var _rain: ColorRect
+var _shown_id: String = ""
+var _pulse: float = 0.0  # a one-off brighten of the tier on a tier-up
+var _t: float = 0.0
+
+
+func _ready() -> void:
+	layer = 6
+	_root = Control.new()
+	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.theme = HudReadable.theme()  # [hudpro] the HUD's font and halo
+	add_child(_root)
+	# Rain tint sits below the main HUD (layer 5) so text stays crisp.
+	var tint := CanvasLayer.new()
+	tint.layer = 2
+	add_child(tint)
+	_rain = ColorRect.new()
+	_rain.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_rain.color = Color(0.22, 0.3, 0.42, 0.0)
+	_rain.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tint.add_child(_rain)
+	_marker = Control.new()
+	_marker.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_marker.draw.connect(_draw_marker)
+	_root.add_child(_marker)
+	_build_banner()
+	_build_streak()
+	_flash = ColorRect.new()
+	_flash.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_flash.color = Color(1, 1, 1, 0)
+	_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(_flash)
+	if events:
+		events.streak_tier_up.connect(func(_t2: int) -> void: _pulse = 1.0)
+
+
+func _build_banner() -> void:
+	# [hudpro] A card like the goal cards: diamond, name and time left on a caption line; what to
+	# do in body size; the live progress as a quiet caption under it (they ran together on one line).
+	var vb := VBoxContainer.new()
+	vb.alignment = BoxContainer.ALIGNMENT_BEGIN
+	vb.add_theme_constant_override("separation", 6)
+	vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(vb)
+	_banner_box = vb
+	_banner = PanelContainer.new()
+	_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_banner.custom_minimum_size = Vector2(BANNER_W, 0)
+	var sb: StyleBoxFlat = UITheme.box(Color(0.03, 0.04, 0.05, 0.55), Color(0.9, 0.9, 0.85, 0.14), 1, 11, 0)
+	sb.content_margin_left = 14
+	sb.content_margin_right = 14
+	sb.content_margin_top = 8
+	sb.content_margin_bottom = 9
+	_banner.add_theme_stylebox_override("panel", sb)
+	vb.add_child(_banner)
+	var tv := VBoxContainer.new()
+	tv.add_theme_constant_override("separation", 3)
+	tv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_banner.add_child(tv)
+	var top := HBoxContainer.new()
+	top.add_theme_constant_override("separation", 8)
+	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tv.add_child(top)
+	_b_icon = Control.new()
+	_b_icon.custom_minimum_size = Vector2(10, 10)
+	_b_icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_b_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_b_icon.draw.connect(func() -> void:
+		var c: Vector2 = _b_icon.size * 0.5
+		var r: float = 4.5
+		_b_icon.draw_colored_polygon(PackedVector2Array([c + Vector2(0, -r), c + Vector2(r, 0), c + Vector2(0, r), c + Vector2(-r, 0)]), _b_col))
+	top.add_child(_b_icon)
+	_b_title = UITheme.label("", HudReadable.PX_CAPTION, UITheme.CREAM)
+	_b_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_b_title.clip_text = true
+	_b_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	top.add_child(_b_title)
+	_b_time = UITheme.label("", HudReadable.PX_CAPTION, UITheme.MUTED)
+	top.add_child(_b_time)
+	_b_hint = UITheme.label("", HudReadable.PX_BODY, UITheme.CREAM)
+	_b_hint.custom_minimum_size = Vector2(BANNER_W - 28.0, 0)
+	_b_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_b_hint.max_lines_visible = 2
+	_b_hint.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	tv.add_child(_b_hint)
+	_b_prog = UITheme.label("", HudReadable.PX_CAPTION, UITheme.MUTED)
+	_b_prog.custom_minimum_size = Vector2(BANNER_W - 28.0, 0)
+	_b_prog.clip_text = true
+	_b_prog.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	tv.add_child(_b_prog)
+	_banner.visible = false
+	_nudge = UITheme.label("", HudReadable.PX_CAPTION, Color(UITheme.GOLD, 0.95))  # [hudpro] something to claim: amber (was green)
+	_nudge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_nudge.modulate.a = 0.0
+	vb.add_child(_nudge)
+
+
+## [hudpro] Top centre; on a narrow screen it slides left of the top-right cards, and when even
+## that would run into the cube counter it sits under the counter instead.
+func _place_banner() -> void:
+	var vs: Vector2 = _root.size
+	_banner_box.size = _banner_box.get_combined_minimum_size()
+	var w: float = _banner_box.size.x
+	var x: float = floorf((vs.x - w) * 0.5)
+	var y: float = 16.0
+	var hud: Node = events.world.get("hud") if events and events.world else null
+	if hud and hud.has_method("corner_rect") and hud.has_method("top_left_rect"):
+		var cr: Rect2 = hud.call("corner_rect")
+		var tl: Rect2 = hud.call("top_left_rect")
+		var right: float = cr.position.x - 12.0 if cr.size.x > 0.0 else vs.x - float(HudReadable.SAFE)
+		var left: float = tl.end.x + 12.0 if tl.size.x > 0.0 else float(HudReadable.SAFE)
+		if x + w > right:
+			x = right - w
+		if x < left:
+			x = tl.position.x if tl.size.x > 0.0 else float(HudReadable.SAFE)
+			y = (tl.end.y if tl.size.y > 0.0 else 16.0) + 12.0
+	_banner_box.position = Vector2(x, y)
+
+
+func _build_streak() -> void:
+	# [hud] Small and panel-free, to the right of the hotbar; only visible while a streak runs.
+	# [hudpro] In the hotbar's right-hand column (with "+XP" above and the hopper's numbers below),
+	# bottom-aligned with the slots.
+	_streak = PanelContainer.new()
+	_streak.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+	_streak.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_streak.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	_streak.offset_left = Hotbar.LEVEL_W * 0.5 + 10.0
+	_streak.offset_right = _streak.offset_left + 140.0
+	_streak.offset_top = -104.0
+	_streak.offset_bottom = -42.0
+	_root.add_child(_streak)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 4)
+	vb.alignment = BoxContainer.ALIGNMENT_END
+	vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_streak.add_child(vb)
+	var top := HBoxContainer.new()
+	top.add_theme_constant_override("separation", 6)
+	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vb.add_child(top)
+	top.add_child(UITheme.label(tr("STREAK"), HudReadable.PX_CAPTION, UITheme.MUTED))
+	_s_tier = UITheme.label("x0", HudReadable.PX_BODY, UITheme.CREAM)
+	top.add_child(_s_tier)
+	_s_bonus = UITheme.label("", HudReadable.PX_CAPTION, UITheme.CREAM)
+	top.add_child(_s_bonus)
+	var pips := HBoxContainer.new()
+	pips.add_theme_constant_override("separation", 3)
+	pips.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vb.add_child(pips)
+	var n: int = events.streak.max_tier if events else 5
+	for i: int in n:
+		var p := ColorRect.new()
+		p.custom_minimum_size = Vector2(18, 2)
+		p.color = Color(1, 1, 1, 0.12)
+		p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		pips.add_child(p)
+		_s_pips.append(p)
+	_s_bar = ProgressBar.new()
+	_s_bar.show_percentage = false
+	_s_bar.max_value = 1.0
+	_s_bar.custom_minimum_size = Vector2(0, 2)
+	_s_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_s_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vb.add_child(_s_bar)
+	_streak.modulate.a = 0.0
+
+
+## [hudpro] Neutral cream that warms to amber at the top tier (it ran cyan to amber: cyan is Lumi's).
+static func tier_color(tier: int, max_tier: int) -> Color:
+	var f: float = float(tier) / maxf(float(max_tier), 1.0)
+	return UITheme.CREAM.lerp(UITheme.GOLD, 0.15 + 0.6 * f * f)
+
+
+func flash() -> void:
+	if Settings.reduced_motion:  # [a11y] no full-screen flash
+		return
+	_flash.color.a = 0.85
+	var tw := create_tween()
+	tw.tween_property(_flash, "color:a", 0.0, 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+
+func set_rain(on: bool) -> void:
+	var tw := create_tween()
+	tw.tween_property(_rain, "color:a", 0.14 if on else 0.0, 3.0)
+
+
+func _modal() -> bool:
+	var w: Node = events.world if events else null
+	return w != null and w.has_method("any_modal_open") and bool(w.call("any_modal_open"))
+
+
+func _process(delta: float) -> void:
+	if events == null:
+		return
+	_t += delta
+	# [g7] A base's arrival title is shown top centre, where the banner is: the banner waits out
+	# the title like the goal card and the hotbar do.
+	var hud: HUD = events.world.get("hud") as HUD if events.world else null
+	_root.visible = not _modal() and not SphereCommand.open_in(events.world) and not (hud != null and hud.has_method("all_held") and hud.all_held())  # [v8bot] the Command view's hint sits where the banner does
+	_banner_box.visible = Settings.hud_mode != Settings.HudMode.HIDDEN  # [hud]
+	_streak.visible = Settings.hud_mode != Settings.HudMode.HIDDEN
+	_update_banner(delta)
+	_update_streak(delta)
+	if _banner_box.visible:
+		_place_banner()
+	_marker.queue_redraw()
+
+
+func _update_banner(delta: float) -> void:
+	var a: Dictionary = events.active
+	if a.is_empty():
+		if _banner.visible and _shown_id != "":
+			var tw := create_tween()
+			tw.tween_property(_banner, "modulate:a", 0.0, 0.4)
+			tw.tween_callback(func() -> void: _banner.visible = events.active.size() > 0)
+		_shown_id = ""
+		var ready_n: int = Contracts.count_state("done")
+		if ready_n > _nudge_n:
+			_nudge_t = NUDGE_S  # [hudpro] a new one to claim: say so for a while, then leave it to the workbench
+		_nudge_n = ready_n
+		_nudge_t = maxf(0.0, _nudge_t - delta)
+		_nudge.text = (tr("REQUEST READY  ·  claim it at the workbench") if ready_n == 1 else tr("%d REQUESTS READY  ·  claim them at the workbench") % ready_n) if ready_n > 0 else ""
+		var want: float = 1.0 if ready_n > 0 and (_nudge_t > 0.0 or Settings.hud_mode == Settings.HudMode.FULL) else 0.0
+		_nudge.modulate.a = move_toward(_nudge.modulate.a, want, delta * (3.0 if want > 0.0 else 0.8))
+		return
+	_nudge.text = ""
+	_nudge.modulate.a = 0.0
+	_b_col = a.get("color", UITheme.GOLD)
+	if _shown_id != str(a["id"]):
+		_shown_id = str(a["id"])
+		_banner.visible = true
+		_banner.modulate.a = 0.0
+		var tw := create_tween()
+		tw.tween_property(_banner, "modulate:a", 1.0, 0.35)
+		Audio.play("blip", 1.5, -10.0)
+		_b_icon.queue_redraw()
+	_b_title.text = tr(str(a.get("name", ""))).to_upper()
+	_b_hint.text = tr(str(a.get("hint", "")))
+	_b_prog.text = str(a.get("progress", ""))
+	_b_prog.visible = _b_prog.text != ""
+	var left: float = maxf(float(a.get("left", 0.0)), 0.0)
+	@warning_ignore("integer_division")
+	_b_time.text = "%d:%02d" % [int(left) / 60, int(left) % 60]
+	_b_time.add_theme_color_override("font_color", UITheme.MUTED if left > 20.0 else Color(1.0, 0.55, 0.35))
+
+
+func _update_streak(delta: float) -> void:
+	var s: Streak = events.streak
+	var tier: int = s.tier()
+	var col: Color = tier_color(tier, s.max_tier)
+	var want: float = 1.0 if s.active() else 0.0
+	_streak.modulate.a = move_toward(_streak.modulate.a, want, delta * (3.0 if want > 0.0 else 0.8))
+	_pulse = maxf(0.0, _pulse - delta * 1.5)  # [hudpro] a tier-up brightens the number once; no scale pop
+	_s_tier.text = "x%d" % tier
+	_s_tier.add_theme_color_override("font_color", col.lerp(Color.WHITE, 0.6 * _pulse) if tier > 0 else UITheme.MUTED)
+	for i: int in _s_pips.size():
+		_s_pips[i].color = Color(col, 0.9) if i < tier else Color(1, 1, 1, 0.14)
+	_s_bar.value = s.fill()
+	_s_bar.modulate = Color(col, 0.8)
+	var draining: bool = s.since_scoop > s.grace_s
+	_s_bonus.text = ("+%d%%" % int(round(s.bonus() * 100.0))) if tier > 0 else ""
+	_s_bonus.add_theme_color_override("font_color", UITheme.MUTED if draining else Color(UITheme.CREAM, 0.8))
+
+
+## Diamond over the event, or an arrow at the screen edge pointing to it.
+func _draw_marker() -> void:
+	var p: Variant = events.marker_pos()
+	if not (p is Vector3):
+		return
+	var cam: Camera3D = _marker.get_viewport().get_camera_3d()
+	if cam == null:
+		return
+	var w: Node = events.world
+	var col: Color = events.active.get("color", UITheme.GOLD)
+	var wp: Vector3 = (p as Vector3) + Vector3(0, 2.2, 0)
+	var vs: Vector2 = _marker.size
+	var behind: bool = cam.is_position_behind(wp)
+	var sp: Vector2 = cam.unproject_position(wp)
+	var dist: float = 0.0
+	if w and w.get("patch") != null:
+		dist = (p as Vector3).distance_to(w.patch.global_position)
+	var m: float = 56.0
+	var on_screen: bool = not behind and sp.x > m and sp.x < vs.x - m and sp.y > m and sp.y < vs.y - m
+	if on_screen:
+		if dist < 4.0:
+			return
+		var c: Vector2 = sp  # [hudpro] steady (it bobbed)
+		var r: float = 9.0
+		var pts := PackedVector2Array([c + Vector2(0, -r), c + Vector2(r, 0), c + Vector2(0, r), c + Vector2(-r, 0)])
+		_marker.draw_colored_polygon(pts, Color(col, 0.22))
+		pts.append(pts[0])
+		_marker.draw_polyline(pts, col, 1.5, true)
+		_marker.draw_circle(c, 2.5, col)
+		_dist_text(c + Vector2(0, r + 17.0), dist)
+		return
+	# Off screen: an arrow on the edge of the inset frame, beside the bottom-centre band (it sat on
+	# the hotbar, or under the subtitle line, when the event was behind Lumi).
+	var area := Rect2(Vector2(EDGE_INSET, EDGE_INSET), vs - Vector2(EDGE_INSET, EDGE_INSET) * 2.0)
+	var centre: Vector2 = area.get_center()
+	var dir: Vector2 = sp - centre
+	if behind:
+		dir = -dir
+	if dir.length() < 0.001:
+		dir = Vector2.DOWN
+	dir = dir.normalized()
+	var half: Vector2 = area.size * 0.5
+	var k: float = minf(absf(half.x / dir.x) if absf(dir.x) > 0.0001 else INF, absf(half.y / dir.y) if absf(dir.y) > 0.0001 else INF)
+	var at: Vector2 = centre + dir * k
+	var side_x: float = Hotbar.BAND_HALF_W + 30.0
+	if at.y > vs.y - BAND_TOP and absf(at.x - vs.x * 0.5) < side_x:
+		at = Vector2(vs.x * 0.5 + (side_x if dir.x >= 0.0 else -side_x), vs.y - BAND_ARROW_Y)
+	var perp := Vector2(-dir.y, dir.x)
+	var tip: Vector2 = at + dir * 12.0
+	var tri := PackedVector2Array([tip, at - dir * 3.0 + perp * 9.0, at - dir * 3.0 - perp * 9.0])
+	var sh := PackedVector2Array()
+	for q: Vector2 in tri:
+		sh.append(q + Vector2(0, 1.5))
+	_marker.draw_colored_polygon(sh, Color(0, 0, 0, 0.4))
+	_marker.draw_colored_polygon(tri, Color(col, 0.9))
+	_dist_text(at - dir * 24.0 + Vector2(0, 4.0), dist)
+
+
+## "12 m" centred on a point, in the HUD's caption size with its halo.
+func _dist_text(at: Vector2, dist: float) -> void:
+	var f: Font = HudReadable.font()
+	var px: int = HudReadable.PX_CAPTION
+	var t: String = "%d m" % int(dist)
+	var w: float = f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+	var p := Vector2(at.x - w * 0.5, at.y)
+	_marker.draw_string_outline(f, p + Vector2(0, 1), t, HORIZONTAL_ALIGNMENT_LEFT, -1, px, HudReadable.HALO_PX, HudReadable.HALO)
+	_marker.draw_string(f, p, t, HORIZONTAL_ALIGNMENT_LEFT, -1, px, UITheme.CREAM)

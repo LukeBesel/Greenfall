@@ -1,0 +1,11 @@
+# Track G10 (words), stage 4: asked by the screens track and the art director through the main session.
+# One verb for paying: you BUY an upgrade (a level of something Lumi or a machine has), you BUILD a thing that stands (robot, building, base level).
+Install level %d ==> Buy level %d
+%s installed. New workbench tab: %s ==> %s built. New workbench tab: %s
+# The Bot Bay's labels, as a person would say them.
+ROBOTS  %d   ·   CREW SPOTS %d ==> %d ROBOTS   ·   ROOM FOR %d AT THIS BASE
+Crew ==> Working here
+Tier ==> Model
+Tiers ==> Models
+# (ui/bench_bots.gd only, by hand: the table label "Built" -> "You have"; "Built" stays as the state of a building.)
+INSTALLED  %d / %d ==> BOUGHT  %d / %d

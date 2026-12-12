@@ -1,0 +1,65 @@
+extends GutTest
+## [orbE] The Future Layer on the globe: per-cell plans from SphereCells.level are deterministic,
+## grow with the level and never shrink, clamp above Thriving, and sit on the cell's ground plane
+## in its local frame (local up, not world up).
+
+
+func test_plan_grows_with_level_and_is_deterministic() -> void:
+	var last: int = 0
+	for lv: int in range(0, 6):
+		var n: int = FutureLayer.count(FutureLayerSphere.plan_cell(4242, lv, 5.8))
+		assert_true(n >= last, "level %d keeps every piece of level %d" % [lv, lv - 1])
+		last = n
+	assert_lt(last, 10, "a cell holds a few real objects at most")
+	assert_eq(FutureLayer.count(FutureLayerSphere.plan_cell(4242, 0, 5.8)), 0)
+	assert_eq(FutureLayer.count(FutureLayerSphere.plan_cell(4242, 4, 5.8)), FutureLayer.count(FutureLayerSphere.plan_cell(4242, 4, 5.8)))
+
+
+func test_show_level_clamps() -> void:
+	assert_eq(FutureLayerSphere.show_level(0), 0)
+	assert_eq(FutureLayerSphere.show_level(3), 3)
+	assert_eq(FutureLayerSphere.show_level(15), 5)
+
+
+func test_to_world_uses_the_local_frame() -> void:
+	var up := Vector3(1, 1, 0).normalized()
+	var f: Basis = SphereGrid.frame(up)
+	var plane: Array = [f, up * 1840.0, 0.0, 0.0]
+	var t := Transform3D(Basis.IDENTITY, Vector3(0, 2.0, 0))  # 2 m above the cell centre
+	var w: Transform3D = FutureLayerSphere.to_world(plane, t)
+	assert_almost_eq(w.origin.length(), 1842.0, 0.01)
+	assert_gt(w.basis.y.normalized().dot(up), 0.999, "piece up = local up")
+	var side: Transform3D = FutureLayerSphere.to_world([f, up * 1840.0, 0.1, 0.0], Transform3D(Basis.IDENTITY, Vector3(3.0, 0, 0)))
+	assert_almost_eq((side.origin - up * 1840.0).dot(up), 0.3, 0.001, "follows the ground slope")
+
+
+func test_cell_slots_inside_the_hex() -> void:
+	for p: Vector3 in FutureLayerSphere.cell_slots(99, 5.8):
+		assert_lt(p.length(), 5.8 * 0.7)
+
+
+## Restored land stays quiet: most cells get nothing, nothing floats, nothing is cyan or magenta,
+## nothing pulses, and no seams, signs or platforms are planned on the globe.
+func test_restored_land_is_sparse_and_calm() -> void:
+	var empty: int = 0
+	var with_planter: int = 0
+	var with_lens: int = 0
+	for cell: int in range(1000, 1400):
+		var p: Dictionary = FutureLayerSphere.plan_cell(cell, 5, 5.8)
+		if FutureLayer.count(p) == 0:
+			empty += 1
+		with_planter += 1 if not (p["planter"]["xf"] as Array).is_empty() else 0
+		with_lens += 1 if not (p["orb"]["xf"] as Array).is_empty() else 0
+		for ch: String in ["line", "sign", "platform"]:
+			assert_eq((p[ch]["xf"] as Array).size(), 0, "no %s on a restored cell" % ch)
+		assert_eq((p["movers"] as Array).size() + (p["labels"] as Array).size(), 0)
+		for ch: String in FutureLayerSphere.CHANNELS:
+			for t: Transform3D in p[ch]["xf"]:
+				assert_lt(t.origin.y, 1.5, "nothing floats: every piece stands on the ground")
+		for k: int in (p["orb"]["xf"] as Array).size():
+			var col: Color = p["orb"]["col"][k]
+			assert_true(col.r >= col.g and col.g > col.b, "lamp lenses are warm, never cyan or magenta")
+			assert_eq(float((p["orb"]["cus"][k] as Color).g), FutureLayer.K_STEADY, "lenses are steady")
+	assert_gt(empty, 240, "most Thriving cells get nothing (%d of 400 empty)" % empty)
+	assert_between(with_planter, 40, 140)
+	assert_between(with_lens, 20, 110)

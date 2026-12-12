@@ -1,0 +1,19 @@
+# Track G10 (words), stage 2: the curiosities' toasts without the winking last sentence.
+# (WREN's curiosity, outpost and museum pools were rewritten in data/wren_lines.json in the same
+# stage, one line per signal stage; the pools that never speak were deleted.)
+Lumi finds a coin in its compartment. SWEEP-O-TRON boots up: 'NEW CHALLENGER'. ==> Lumi finds a coin in his chest. SWEEP-O-TRON starts up: 'NEW CHALLENGER'.
+KA-CHUNK. The machine gives up its very last can of FIZZ. SOLD OUT lights up, proudly. ==> The machine gives up its last can of FIZZ. SOLD OUT lights up.
+Inside: one bag of popcorn, three hundred years old and perfectly un-popped. Patience is a virtue. ==> Inside: one bag of popcorn, three hundred years old and never popped.
+CAUTION: WET FLOOR. The floor has been dry for three centuries. The sign remains cautious. ==> CAUTION: WET FLOOR. The floor has been dry for three hundred years.
+The old camera has been following Lumi around. Lumi waves. The red light blinks twice, flustered. ==> The old camera has been following Lumi. Lumi waves. Its red light blinks twice.
+The tyre tower wobbles... wobbles... and holds. The duck on top does not even blink. ==> The tyre tower wobbles, and holds. The duck on top does not move.
+'TODAY: A LIGHT DRIZZLE OF CONFETTI. TOMORROW: SMOOTH JAZZ.' The Weatherman whirs, very pleased with itself. ==> 'TODAY: A LIGHT DRIZZLE OF CONFETTI. TOMORROW: SMOOTH JAZZ.'
+Lumi pins a ribbon on the potato: 1ST PLACE. It was the only entry. It earned it anyway. ==> Lumi pins a ribbon on the potato: 1ST PLACE. It was the only entry.
+PARKING NOTICE: overstay of 109,500 days. Amount due: yes. Lumi tucks the ticket back, gently. ==> PARKING NOTICE: overstay of 109,500 days. Lumi tucks the ticket back under the wiper.
+A small, safe, warm glow. Lumi sits for a moment. Nobody says anything. It's nice. ==> A small, safe, warm glow. Lumi sits for a moment.
+Lumi hops the hopscotch. The hover bowl counts as one foot. It's a personal best. ==> Lumi hops the hopscotch. The hover bowl counts as one foot.
+A tiny, ancient tree. It has been waiting patiently, which is what it does best. ==> A tiny, ancient tree, still green.
+Lumi's tin of Verdance soil. A little bit of home, already spilled on new ground. Good. ==> Lumi's tin of Verdance soil. A little bit of home, already spilled on new ground.
+Every curiosity on the list, found. Lumi's collection compartment is very full of memories. ==> Every curiosity on the list is found.
+The duck has taught you everything it knows. Quack. ==> The duck has taught you everything it knows.
+%s fleet upgraded to %s. ==> Every %s is now %s.
