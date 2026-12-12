@@ -13,6 +13,9 @@ const ROLES: Array[String] = ["store", "allot", "glass", "allot", "orchard", "al
 var sea: Dictionary = {}
 var sea_a: float = -PI * 0.5  # no water found (the preview): the sea is to the north
 var gardens: Array[Vector2i] = []
+## [restart] The Windpump's pump starting when the base wakes (issue 97, garden_pump.gd).
+var pump: GardenPump
+var _last_state: String = ""
 
 
 func plan(c: BaseCharacter) -> void:
@@ -47,8 +50,21 @@ func build(c: BaseCharacter) -> void:
 		await BuildBudget.check("site:character")
 	_seafront(c)
 	_beach_pier(c)
+	pump = GardenPump.new()
+	pump.name = "PumpStart"
+	c.add_child(pump)
+	pump.setup(c)
 	print("[base-look] garden_row: sea %s, gardens %s, %s" % [
 		"none" if sea.is_empty() else "%.0f m at %.0f deg" % [float(sea["r"]), rad_to_deg(sea_a)], str(gardens), str(stats)] + " tris %d" % _tris())
+
+
+func set_state(c: BaseCharacter, state: String, level: int) -> void:
+	super.set_state(c, state, level)
+	# [restart] Played once on a live broken -> powered change; a load or a base streamed back in
+	# shows the pump running and the bed watered at once.
+	if is_instance_valid(pump):
+		pump.set_state(state, level, _last_state == "broken" and state != "broken" and level >= 2 and pump.is_inside_tree())
+	_last_state = state
 
 
 ## One garden block. Local frame: +z faces the yard (the block's front), x along the front.

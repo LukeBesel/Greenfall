@@ -1,11 +1,12 @@
 extends GutTest
-## The base restarts (issue 97): Gantry Works' plate lift (planet/sites/character/gantry_lift.gd).
-## It plays once on a live repair, never on a
+## The base restarts (issue 97): Gantry Works' plate lift (planet/sites/character/gantry_lift.gd)
+## and Garden Row's pump start (garden_pump.gd). Each plays once on a live repair, never on a
 ## repeated state update, shows its settled pose at once on a load or a base built already
 ## repaired, survives its base being unloaded mid-move, keeps still under reduced motion and pause,
 ## and does no work once settled far from the camera.
 
 const GANTRY_HUB: int = 7
+const GARDEN_HUB: int = 9
 const STEP: float = 0.1
 
 
@@ -21,6 +22,15 @@ func _build(hub: int, stage: int) -> Array:
 
 func _lift(vs: VerdanceSite) -> GantryLift:
 	return vs.character._builder.get("lift") if vs and vs.character else null
+
+
+func _pump(vs: VerdanceSite) -> GardenPump:
+	var pm: GardenPump = vs.character._builder.get("pump") if vs and vs.character else null
+	var waited: int = 0
+	while pm and not pm.attached and waited < 600:
+		await get_tree().process_frame
+		waited += 1
+	return pm
 
 
 func after_each() -> void:
@@ -184,3 +194,83 @@ func test_gantry_far_wake_settles_at_once() -> void:
 	assert_false(lift.playing, "out of sight: nothing plays")
 	assert_eq(lift.t, GantryLift.DURATION, "out of sight: settled")
 	assert_false(lift.is_processing())
+
+
+# --- Garden Row ------------------------------------------------------------------------------------
+
+func test_garden_pump_first_repair() -> void:
+	var b: Array = await _build(GARDEN_HUB, 1)
+	var vs: VerdanceSite = b[1]
+	var pump: GardenPump = await _pump(vs)
+	assert_not_null(pump, "Garden Row has its pump start")
+	if pump == null:
+		return
+	assert_true(pump.attached, "the pump found the Windpump")
+	assert_eq(pump.t, 0.0, "asleep: the broken pose")
+	assert_eq(pump.water_reach(), 0.0, "asleep: the bed is dry")
+	assert_eq(pump.shoots_up(), 0, "asleep: no shoots")
+	vs.set_level(2)
+	assert_true(pump.playing, "the wake starts the pump")
+	var reach_prev: float = 0.0
+	var water_before_catch: bool = false
+	while pump.playing:
+		pump._process(STEP)
+		var r: float = pump.water_reach()
+		assert_true(r >= reach_prev - 0.0001, "t %.1f: the water only runs forward" % pump.t)
+		reach_prev = r
+		if pump.t < GardenPump.T_CATCH and r > 0.0:
+			water_before_catch = true
+	assert_false(water_before_catch, "no water before the pump catches")
+	assert_almost_eq(pump.water_reach(), 1.0, 0.001, "the water reached the whole bed")
+	assert_eq(pump.shoots_up(), 14, "the shoots are up")
+	assert_eq(pump.played, 1)
+	for lv: int in [3, 4, 5, 2]:
+		vs.set_level(lv)
+		assert_false(pump.playing, "level %d: no replay" % lv)
+	assert_eq(pump.played, 1, "played once")
+	assert_almost_eq(pump.water_reach(), 1.0, 0.001, "still watered")
+	vs.set_level(1)
+	assert_eq(pump.water_reach(), 0.0, "broken again: dry")
+
+
+func test_garden_pump_loads_settled() -> void:
+	var b: Array = await _build(GARDEN_HUB, 2)
+	var pump: GardenPump = await _pump(b[1])
+	if pump == null:
+		fail_test("no pump")
+		return
+	assert_false(pump.playing, "a load does not play the pump start")
+	assert_eq(pump.played, 0)
+	assert_almost_eq(pump.water_reach(), 1.0, 0.001, "watered at once")
+	assert_eq(pump.shoots_up(), 14, "shoots up at once")
+
+
+func test_garden_pump_unloaded_mid_move_and_far() -> void:
+	var b: Array = await _build(GARDEN_HUB, 1)
+	var root: Node3D = b[0]
+	var vs: VerdanceSite = b[1]
+	var pump: GardenPump = await _pump(vs)
+	if pump == null:
+		fail_test("no pump")
+		return
+	vs.set_level(2)
+	for k: int in 3:
+		await get_tree().process_frame
+	assert_true(pump.playing)
+	var ref: WeakRef = weakref(pump)
+	root.queue_free()
+	for k: int in 4:
+		await get_tree().process_frame
+	assert_null(ref.get_ref(), "the pump went with its base")
+	# Settled far from the camera: the flywheel's idle turn stops (no work on a distant base).
+	var b2: Array = await _build(GARDEN_HUB, 2)
+	var pump2: GardenPump = await _pump(b2[1])
+	var cam := Camera3D.new()
+	add_child_autofree(cam)
+	cam.global_position = pump2.global_position + Vector3(0, 40, GardenPump.NEAR_M + 60.0)
+	cam.current = true
+	pump2._on_check()
+	assert_false(pump2.is_processing(), "far away: nothing runs")
+	cam.global_position = pump2.global_position + Vector3(0, 4, 12)
+	pump2._on_check()
+	assert_true(pump2.is_processing(), "near: the flywheel turns with the rotor")
