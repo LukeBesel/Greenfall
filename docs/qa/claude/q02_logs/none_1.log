@@ -1,0 +1,166 @@
+[DevHooks] args: { "fresh": "1", "orbit": "1", "no-intro": "1", "autoplay": "1", "time-scale": "8", "save-dir": "q02_none_1", "game-minutes": "30", "quit-after": "1300" }
+[card] 0.0 min  dump3  "Fill the trash bin 3 times"  cubes=0 earned=0  planet 0.0% hubs 1 hexes 0 plants 0 base 1 income 0/min robots 0
+[Autoplay]    0.3 min  goal {"id":"scoop_15","n":1}
+[Autoplay]    0.3 min  goal {"id":"dump_1","n":2}
+[card] 0.3 min  compartment  "Buy a bigger chest"  price { "cubes": 35.0 }  cubes=20 earned=20  planet 0.0% hubs 1 hexes 0 plants 0 base 1 income 68/min robots 0
+[Autoplay]   0.9 min cubes=29 rate=0.57/s partscur=12 seeds=0 parts=0 hexes=0 lv=[0, 0, 0, 0, 0] robots={  } hub=1 task=clean goals=2 research= pos=(1307.6, 286.6, -1262.1) esc=0
+[Autoplay] first_upgrade_s at 70.6s
+[Campaign] first_upgrade_s at 1.2 min
+[Autoplay]    1.2 min  goal {"id":"upgrade_1","n":3}
+[card] 1.2 min  baler  "Save up for the Baler"  price { "cubes": 80.0 }  cubes=11 earned=46  planet 0.0% hubs 1 hexes 0 plants 0 base 1 income 43/min robots 0
+[Autoplay]   1.9 min cubes=42 rate=0.87/s partscur=41 seeds=0 parts=0 hexes=0 lv=[0, 0, 0, 0, 0] robots={  } hub=1 task=clean goals=3 research= pos=(1300.8, 291.0, -1268.0) esc=0
+[Autoplay]   2.9 min cubes=60 rate=0.34/s partscur=49 seeds=0 parts=0 hexes=0 lv=[0, 0, 0, 0, 0] robots={  } hub=1 task=clean goals=3 research= pos=(1298.7, 286.9, -1271.2) esc=0
+[Autoplay]   3.9 min cubes=78 rate=0.32/s partscur=54 seeds=0 parts=0 hexes=0 lv=[0, 0, 0, 0, 0] robots={  } hub=1 task=clean goals=3 research= pos=(1302.3, 283.5, -1268.2) esc=0
+[Autoplay] baler_s at 240.1s
+[Campaign] baler_s at 4.0 min
+[Autoplay]    4.0 min  goal {"id":"baler_1","n":4}
+[card] 4.0 min  power  "Sell 3 bales"  cubes=18 earned=133  planet 0.0% hubs 1 hexes 0 plants 0 base 1 income 42/min robots 0
+[Autoplay] first_cube_s at 249.3s
+[Campaign] first_cube_s at 4.2 min
+[Autoplay] first_cashin_s at 254.1s
+[Campaign] first_cashin_s at 4.2 min
+[Autoplay]    4.8 min  goal {"id":"bale_1","n":5}
+[Autoplay]    4.8 min  goal {"id":"cash_1","n":6}
+[card] 4.9 min  tower  "Build the signal tower"  price { "cubes": 50.0 }  cubes=64 earned=179  planet 0.0% hubs 1 hexes 0 plants 0 base 1 income 75/min robots 0
+[Autoplay] lift_1_s at 291.8s
+[Campaign] lift_1_s at 4.9 min
+[Autoplay]   4.9 min cubes=13 rate=1.22/s partscur=60 seeds=0 parts=0 hexes=0 lv=[0, 0, 0, 0, 0] robots={  } hub=1 task=clean goals=6 research= pos=(1305.3, 291.7, -1263.2) esc=0
+[Autoplay]   5.9 min cubes=29 rate=0.35/s partscur=66 seeds=0 parts=0 hexes=0 lv=[0, 0, 0, 0, 0] robots={  } hub=1 task=clean goals=6 research= pos=(1298.9, 281.6, -1272.2) esc=0
+[Autoplay] first_hex_s at 412.0s
+[Campaign] first_hex_s at 6.9 min
+[Autoplay]    6.9 min  hex_clean {"hex":99760,"n":1}
+[Autoplay] first_hexlv_1_s at 412.9s
+[Campaign] first_hexlv_1_s at 6.9 min
+[Autoplay]    6.9 min  hex_level {"hex":99760,"level":1}
+[Autoplay]   6.9 min cubes=332 rate=6.19/s partscur=84 seeds=0 parts=0 hexes=1 lv=[1, 0, 0, 0, 0] robots={  } hub=1 task=clean goals=6 research= pos=(1297.3, 284.4, -1273.2) esc=0
+[Autoplay]    7.1 min  signal_tower {"tier":1}
+[Autoplay]    7.1 min  bench_tier {"tier":2}
+[Autoplay]    7.1 min  goal {"id":"lift_1","n":7}
+[Autoplay]    7.1 min  goal {"id":"hex_1","n":8}
+[card] 7.1 min  glim  "Repair Glim"  price { "cubes": 80.0, "parts": 25.0 }  cubes=172 earned=567  planet 0.0% hubs 1 hexes 1 plants 0 base 1 income 518/min robots 0
+[Autoplay]    7.1 min  build {"id":"glim"}
+[Autoplay] glim_repair_s at 425.1s
+[Campaign] glim_repair_s at 7.1 min
+[card] 7.1 min  hex  "Clean the glowing hex"  cubes=97 earned=572  planet 0.0% hubs 1 hexes 1 plants 0 base 1 income 513/min robots 0
+[Autoplay]    7.1 min  glim_light {"tier":1}
+[card] 7.1 min  bench2  "Build the Bot Bay"  cubes=37 earned=572  planet 0.0% hubs 1 hexes 1 plants 0 base 1 income 490/min robots 0
+[card] 7.2 min  robot  "Build your first robot"  price { "cubes": 150.0, "parts": 30.0 }  cubes=37 earned=572  planet 0.0% hubs 1 hexes 1 plants 0 base 1 income 479/min robots 0
+[Autoplay]   7.9 min cubes=47 rate=1.73/s partscur=68 seeds=0 parts=0 hexes=1 lv=[1, 0, 0, 0, 0] robots={  } hub=1 task=clean goals=8 research= pos=(1301.2, 284.6, -1269.1) esc=0
+[Autoplay]   8.9 min cubes=63 rate=0.36/s partscur=72 seeds=0 parts=0 hexes=1 lv=[1, 0, 0, 0, 0] robots={  } hub=1 task=clean goals=8 research= pos=(1304.3, 293.4, -1263.9) esc=0
+[Autoplay]   9.9 min cubes=74 rate=0.28/s partscur=89 seeds=0 parts=0 hexes=1 lv=[1, 0, 0, 0, 0] robots={  } hub=1 task=deliver goals=8 research= pos=(1301.5, 293.6, -1266.7) esc=0
+[Autoplay]  10.9 min cubes=90 rate=0.27/s partscur=96 seeds=0 parts=0 hexes=1 lv=[1, 0, 0, 0, 0] robots={  } hub=1 task=clean goals=8 research= pos=(1300.9, 283.9, -1269.6) esc=0
+[Autoplay]  11.9 min cubes=100 rate=0.25/s partscur=102 seeds=0 parts=0 hexes=1 lv=[1, 0, 0, 0, 0] robots={  } hub=1 task=deliver goals=8 research= pos=(1300.7, 286.8, -1269.1) esc=0
+[Autoplay]  12.9 min cubes=117 rate=0.31/s partscur=117 seeds=0 parts=0 hexes=1 lv=[1, 0, 0, 0, 0] robots={  } hub=1 task=clean goals=8 research= pos=(1305.3, 296.7, -1262.0) esc=0
+[Autoplay]  13.9 min cubes=127 rate=0.26/s partscur=122 seeds=0 parts=0 hexes=1 lv=[1, 0, 0, 0, 0] robots={  } hub=1 task=deliver goals=8 research= pos=(1293.5, 279.7, -1278.3) esc=0
+[Autoplay]  14.9 min cubes=137 rate=0.20/s partscur=125 seeds=0 parts=0 hexes=1 lv=[1, 0, 0, 0, 0] robots={  } hub=1 task=deliver goals=8 research= pos=(1304.8, 290.6, -1264.0) esc=0
+[Autoplay] first_robot_s at 945.9s
+[Campaign] first_robot_s at 15.8 min
+[Autoplay] first_scoopie_s at 945.9s
+[Campaign] first_scoopie_s at 15.8 min
+[Autoplay]   15.8 min  robot {"fleet":1,"name":"Socket-29","type":"scoopie"}
+[card] 15.8 min  hex3  "Clean 3 hexes"  cubes=2 earned=687  planet 0.0% hubs 1 hexes 1 plants 0 base 1 income 18/min robots 1
+[Autoplay]  15.9 min cubes=2 rate=0.26/s partscur=98 seeds=0 parts=0 hexes=1 lv=[1, 0, 0, 0, 0] robots={  } hub=1 task=clean goals=8 research= pos=(1295.7, 272.9, -1277.5) esc=0
+[Autoplay]   16.4 min  hex_clean {"hex":151939,"n":2}
+[Autoplay]   16.4 min  hex_level {"hex":151939,"level":1}
+[Autoplay]   16.6 min  glim_scan {"tier":1}
+[Autoplay]  16.9 min cubes=178 rate=6.56/s partscur=102 seeds=0 parts=0 hexes=2 lv=[2, 0, 0, 0, 0] robots={  } hub=1 task=deliver goals=8 research= pos=(1301.8, 297.7, -1265.4) esc=0
+[Autoplay]   17.9 min  robot {"fleet":2,"name":"Tack-59","type":"scoopie"}
+[Autoplay]  17.9 min cubes=42 rate=1.15/s partscur=70 seeds=0 parts=0 hexes=2 lv=[2, 0, 0, 0, 0] robots={  } hub=1 task=clean goals=8 research= pos=(1308.6, 298.6, -1258.1) esc=0
+[Autoplay]   18.7 min  hex_clean {"hex":109,"n":3}
+[Autoplay] first_hexlv_2_s at 1121.0s
+[Campaign] first_hexlv_2_s at 18.7 min
+[Autoplay]   18.7 min  hex_level {"hex":109,"level":2}
+[Autoplay]   18.7 min  goal {"id":"upgrades_5","n":9}
+[Autoplay]   18.7 min  goal {"id":"cash_10","n":10}
+[Autoplay]   18.7 min  goal {"id":"hex_3","n":11}
+[card] 18.7 min  robot2  "Build a second robot"  cubes=560 earned=1537  planet 0.0% hubs 1 hexes 3 plants 0 base 1 income 569/min robots 2
+[Autoplay]   18.7 min  goal {"id":"earn_1k","n":12}
+[Autoplay]   18.7 min  goal {"id":"scoopie_1","n":13}
+[card] 18.7 min  hex10  "Clean 10 hexes"  cubes=860 earned=1837  planet 0.0% hubs 1 hexes 3 plants 0 base 1 income 995/min robots 2
+[Autoplay] lift_2_s at 1124.6s
+[Campaign] lift_2_s at 18.7 min
+[Autoplay]   18.7 min  robot {"fleet":3,"name":"Cog-25","type":"scoopie"}
+[Autoplay]  18.9 min cubes=44 rate=13.84/s partscur=29 seeds=0 parts=0 hexes=3 lv=[3, 1, 0, 0, 0] robots={  } hub=1 task=clean goals=13 research= pos=(1304.3, 293.4, -1263.9) esc=1
+[Autoplay] first_hexlv_3_s at 1155.9s
+[Campaign] first_hexlv_3_s at 19.3 min
+[Autoplay]   19.3 min  hex_level {"hex":109,"level":3}
+[Autoplay]   19.3 min  hex_level {"hex":99760,"level":2}
+[Autoplay]   19.3 min  hex_level {"hex":151939,"level":2}
+[Autoplay]  19.9 min cubes=46 rate=1.10/s partscur=30 seeds=0 parts=0 hexes=3 lv=[3, 3, 1, 0, 0] robots={  } hub=1 task=pickup goals=13 research= pos=(1310.5, 291.5, -1257.8) esc=1
+[Autoplay]   20.8 min  hex_clean {"hex":99759,"n":4}
+[Autoplay]   20.8 min  hex_level {"hex":99759,"level":1}
+[Autoplay]  20.9 min cubes=25 rate=5.36/s partscur=31 seeds=0 parts=0 hexes=4 lv=[4, 3, 1, 0, 0] robots={  } hub=1 task=clean goals=13 research= pos=(1299.2, 295.2, -1268.7) esc=1
+[Autoplay]   21.7 min  hex_clean {"hex":152614,"n":5}
+[Autoplay]   21.7 min  hex_level {"hex":152614,"level":1}
+[Autoplay]   21.8 min  hex_clean {"hex":25026,"n":6}
+[Autoplay]   21.8 min  hex_level {"hex":25026,"level":1}
+[Autoplay]   21.9 min  hex_level {"hex":25026,"level":2}
+[Autoplay]  21.9 min cubes=330 rate=10.75/s partscur=33 seeds=0 parts=0 hexes=6 lv=[6, 4, 1, 0, 0] robots={  } hub=1 task=pickup goals=13 research= pos=(1290.1, 283.0, -1281.0) esc=1
+[Autoplay]   22.4 min  hex_level {"hex":152614,"level":2}
+[Autoplay]  22.9 min cubes=51 rate=1.33/s partscur=35 seeds=0 parts=0 hexes=6 lv=[6, 5, 1, 0, 0] robots={  } hub=1 task=deliver goals=13 research= pos=(1288.6, 279.3, -1283.4) esc=1
+[Autoplay]   23.6 min  hex_clean {"hex":25024,"n":7}
+[Autoplay]   23.6 min  hex_level {"hex":25024,"level":1}
+[Autoplay]   23.6 min  hex_level {"hex":152614,"level":3}
+[Autoplay]  23.9 min cubes=378 rate=6.26/s partscur=47 seeds=0 parts=0 hexes=7 lv=[7, 5, 2, 0, 0] robots={  } hub=1 task=deliver goals=13 research= pos=(1297.2, 267.4, -1277.4) esc=1
+[Autoplay]   24.0 min  hex_level {"hex":25026,"level":3}
+[Autoplay]   24.1 min  hex_level {"hex":99759,"level":2}
+[Autoplay]   24.4 min  glim_light {"tier":2}
+[Autoplay]   24.7 min  hex_clean {"hex":100274,"n":8}
+[Autoplay]   24.7 min  hex_level {"hex":100274,"level":1}
+[Autoplay]   24.7 min  hex_level {"hex":25024,"level":2}
+[Autoplay]   24.7 min  hex_clean {"hex":99765,"n":9}
+[Autoplay]   24.7 min  hex_level {"hex":99765,"level":1}
+[Autoplay]   24.8 min  glim_scan {"tier":2}
+[Autoplay]  24.9 min cubes=299 rate=11.09/s partscur=34 seeds=0 parts=0 hexes=9 lv=[9, 7, 3, 0, 0] robots={  } hub=1 task=clean goals=13 research= pos=(1296.7, 284.8, -1273.8) esc=1
+[Autoplay]   25.2 min  hex_level {"hex":99765,"level":2}
+[Autoplay]   25.2 min  hex_level {"hex":25024,"level":3}
+[Autoplay]   25.7 min  hex_level {"hex":99765,"level":3}
+[Autoplay]  25.9 min cubes=440 rate=2.80/s partscur=43 seeds=0 parts=0 hexes=9 lv=[9, 8, 5, 0, 0] robots={  } hub=1 task=deliver goals=13 research= pos=(1292.2, 278.8, -1279.8) esc=1
+[Autoplay] first_haulbug_s at 1559.7s
+[Campaign] first_haulbug_s at 26.0 min
+[Autoplay]   26.0 min  robot {"fleet":4,"name":"Bolt-06","type":"haulbug"}
+[Autoplay]   26.2 min  hex_clean {"hex":100874,"n":10}
+[Autoplay]   26.2 min  hex_level {"hex":100874,"level":1}
+[Autoplay]   26.2 min  goal {"id":"earn_3k","n":14}
+[Autoplay]   26.2 min  goal {"id":"hex_5","n":15}
+[Autoplay]   26.2 min  goal {"id":"hex_7","n":16}
+[card] 26.2 min  haul  "Build a Haul Bug"  cubes=1058 earned=4887  planet 0.1% hubs 1 hexes 10 plants 0 base 1 income 1141/min robots 4
+[Autoplay]   26.3 min  goal {"id":"hex_10","n":17}
+[Autoplay] first_hexlv_5_s at 1576.0s
+[Campaign] first_hexlv_5_s at 26.3 min
+[Autoplay]   26.3 min  hex_level {"hex":109,"level":5}
+[card] 26.3 min  base2  "Rebuild the base to level 2"  price { "cubes": 1500.0, "parts": 80.0 }  cubes=1547 earned=5376  planet 0.1% hubs 1 hexes 10 plants 0 base 1 income 1699/min robots 4
+[Autoplay] first_hexlv_4_s at 1577.1s
+[Campaign] first_hexlv_4_s at 26.3 min
+[Autoplay]   26.3 min  hex_level {"hex":99760,"level":4}
+[Autoplay]   26.3 min  hex_level {"hex":151939,"level":4}
+[Autoplay]   26.3 min  hex_level {"hex":99759,"level":3}
+[Autoplay]   26.3 min  hex_level {"hex":100274,"level":2}
+[Autoplay]   26.5 min  hex_level {"hex":100874,"level":2}
+[Autoplay]   26.5 min  hex_clean {"hex":153090,"n":11}
+[Autoplay]   26.5 min  hex_level {"hex":153090,"level":1}
+[Autoplay]  26.9 min cubes=1674 rate=38.28/s partscur=27 seeds=0 parts=0 hexes=11 lv=[11, 10, 8, 3, 1] robots={  } hub=1 task=clean goals=17 research= pos=(1297.9, 283.4, -1272.8) esc=2
+[Autoplay]   27.1 min  hex_level {"hex":153090,"level":2}
+[Autoplay]   27.4 min  hex_clean {"hex":100276,"n":12}
+[Autoplay]   27.4 min  hex_level {"hex":100276,"level":1}
+[Autoplay]   27.5 min  hex_clean {"hex":99764,"n":13}
+[Autoplay]   27.5 min  hex_level {"hex":99764,"level":1}
+[Autoplay]   27.6 min  hex_level {"hex":100276,"level":2}
+[Autoplay]  27.9 min cubes=1559 rate=9.65/s partscur=40 seeds=0 parts=0 hexes=13 lv=[13, 12, 8, 3, 1] robots={  } hub=1 task=clean goals=17 research= pos=(1292.3, 290.4, -1276.9) esc=2
+[Autoplay]   28.1 min  hex_level {"hex":100276,"level":3}
+[Autoplay]   28.5 min  hex_level {"hex":99764,"level":2}
+[Autoplay]  28.9 min cubes=1621 rate=1.18/s partscur=61 seeds=0 parts=0 hexes=13 lv=[13, 13, 9, 3, 1] robots={  } hub=1 task=bench goals=17 research= pos=(1284.4, 283.4, -1286.8) esc=2
+[Autoplay]   28.9 min  hex_level {"hex":100274,"level":3}
+[Autoplay]   29.0 min  hex_clean {"hex":25164,"n":14}
+[Autoplay]   29.0 min  hex_level {"hex":25164,"level":1}
+[Autoplay]   29.0 min  hex_level {"hex":25164,"level":2}
+[Autoplay]   29.2 min  hex_level {"hex":153090,"level":3}
+[Autoplay]   29.6 min  goal {"id":"base_2","n":18}
+[Autoplay]   29.6 min  goal {"id":"haulbug_1","n":19}
+[card] 29.6 min  hub_fly_2  "Walk to Garden Row"  cubes=884 earned=7435  planet 0.2% hubs 1 hexes 14 plants 0 base 2 income 1178/min robots 4
+[Autoplay] base_2_s at 1775.6s
+[Campaign] base_2_s at 29.6 min
+[Autoplay]   29.6 min  base {"level":2}
+[Autoplay]  29.9 min cubes=915 rate=19.48/s partscur=1 seeds=0 parts=0 hexes=14 lv=[14, 14, 11, 3, 1] robots={  } hub=2 task=walk_base goals=19 research= pos=(1332.6, 379.9, -1213.9) esc=2
+[Autoplay] stopping: game-minutes at 30.0 min
+exit 0

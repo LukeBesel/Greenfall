@@ -1,0 +1,470 @@
+[DevHooks] args: { "fresh": "1", "orbit": "1", "no-intro": "1", "autoplay": "1", "autoplay-spend": "plan", "time-scale": "8", "save-dir": "q02_plan_3", "game-minutes": "50", "quit-after": "1700" }
+[q02] spend mode: plan
+[card] 0.0 min  dump3  "Fill the trash bin 3 times"  cubes=0 earned=0  planet 0.0% hubs 1 hexes 0 plants 0 base 1 income 0/min robots 0
+[q02]   0.0 min card -> dump3
+[q02] sample {"bale":0.0,"bales_sold":0,"card":"dump3","card_bales":-1.0,"card_cubes":0.0,"cheapest_upg_bales":-1.0,"cubes":0.0,"hub":1,"parts":0.0,"robots":0,"scoopie_bales":-1.0,"scoopie_parts":30.0,"t_min":0.0,"tag":"","upg_le_2bales":0,"upgrades_bought":0}
+[Autoplay]    0.3 min  goal {"id":"scoop_15","n":1}
+[Autoplay]    0.3 min  goal {"id":"dump_1","n":2}
+[card] 0.3 min  compartment  "Buy a bigger chest"  price { "cubes": 35.0 }  cubes=20 earned=20  planet 0.0% hubs 1 hexes 0 plants 0 base 1 income 69/min robots 0
+[q02]   0.3 min card -> compartment
+[Autoplay]   0.9 min cubes=29 rate=0.56/s partscur=12 seeds=0 parts=0 hexes=0 lv=[0, 0, 0, 0, 0] robots={  } hub=1 task=clean goals=2 research= pos=(1304.2, 293.4, -1263.9) esc=0
+[q02] sample {"bale":0.0,"bales_sold":0,"card":"compartment","card_bales":-1.0,"card_cubes":35.0,"cheapest_upg_bales":-1.0,"cubes":30.0,"hub":1,"parts":14.0,"robots":0,"scoopie_bales":-1.0,"scoopie_parts":30.0,"t_min":1.0,"tag":"","upg_le_2bales":0,"upgrades_bought":0}
+[Autoplay] first_upgrade_s at 79.8s
+[Campaign] first_upgrade_s at 1.3 min
+[Autoplay]    1.3 min  goal {"id":"upgrade_1","n":3}
+[card] 1.3 min  baler  "Save up for the Baler"  price { "cubes": 80.0 }  cubes=11 earned=46  planet 0.0% hubs 1 hexes 0 plants 0 base 1 income 29/min robots 0
+[q02]   1.3 min card -> baler
+[Autoplay]   1.9 min cubes=42 rate=0.97/s partscur=28 seeds=0 parts=0 hexes=0 lv=[0, 0, 0, 0, 0] robots={  } hub=1 task=clean goals=3 research= pos=(1309.0, 298.7, -1257.7) esc=0
+[q02] sample {"bale":0.0,"bales_sold":0,"card":"baler","card_bales":-1.0,"card_cubes":80.0,"cheapest_upg_bales":-1.0,"cubes":42.0,"hub":1,"parts":30.0,"robots":0,"scoopie_bales":-1.0,"scoopie_parts":30.0,"t_min":2.0,"tag":"","upg_le_2bales":0,"upgrades_bought":1}
+[Autoplay]   2.9 min cubes=56 rate=0.30/s partscur=47 seeds=0 parts=0 hexes=0 lv=[0, 0, 0, 0, 0] robots={  } hub=1 task=dump goals=3 research= pos=(1303.4, 291.2, -1265.6) esc=0
+[q02] sample {"bale":0.0,"bales_sold":0,"card":"baler","card_bales":-1.0,"card_cubes":80.0,"cheapest_upg_bales":-1.0,"cubes":61.0,"hub":1,"parts":47.0,"robots":0,"scoopie_bales":-1.0,"scoopie_parts":30.0,"t_min":3.0,"tag":"","upg_le_2bales":0,"upgrades_bought":1}
+[Autoplay]   3.9 min cubes=74 rate=0.32/s partscur=66 seeds=0 parts=0 hexes=0 lv=[0, 0, 0, 0, 0] robots={  } hub=1 task=dump goals=3 research= pos=(1298.9, 287.1, -1270.9) esc=0
+[q02] sample {"bale":0.0,"bales_sold":0,"card":"baler","card_bales":-1.0,"card_cubes":80.0,"cheapest_upg_bales":-1.0,"cubes":79.0,"hub":1,"parts":66.0,"robots":0,"scoopie_bales":-1.0,"scoopie_parts":30.0,"t_min":4.1,"tag":"","upg_le_2bales":0,"upgrades_bought":1}
+[Autoplay] baler_s at 255.5s
+[Campaign] baler_s at 4.3 min
+[Autoplay]    4.3 min  goal {"id":"baler_1","n":4}
+[card] 4.3 min  power  "Sell 3 bales"  cubes=18 earned=133  planet 0.0% hubs 1 hexes 0 plants 0 base 1 income 42/min robots 0
+[q02]   4.3 min card -> power
+[Autoplay] first_cube_s at 267.1s
+[Campaign] first_cube_s at 4.5 min
+[Autoplay] first_cashin_s at 274.9s
+[Campaign] first_cashin_s at 4.6 min
+[Autoplay]   4.9 min cubes=24 rate=0.54/s partscur=70 seeds=0 parts=0 hexes=0 lv=[0, 0, 0, 0, 0] robots={  } hub=1 task=deliver goals=4 research= pos=(1303.3, 293.3, -1264.9) esc=0
+[q02] sample {"bale":5.4,"bales_sold":2,"card":"power","card_bales":0.0,"card_cubes":0.0,"cheapest_upg_bales":8.4,"cubes":29.0,"hub":1,"parts":70.0,"robots":0,"scoopie_bales":27.8,"scoopie_parts":30.0,"t_min":4.9,"tag":"2nd_bale","upg_le_2bales":0,"upgrades_bought":2}
+[q02] sample {"bale":5.4,"bales_sold":2,"card":"power","card_bales":0.0,"card_cubes":0.0,"cheapest_upg_bales":8.4,"cubes":29.0,"hub":1,"parts":70.0,"robots":0,"scoopie_bales":27.8,"scoopie_parts":30.0,"t_min":5.1,"tag":"","upg_le_2bales":0,"upgrades_bought":2}
+[Autoplay]    5.3 min  goal {"id":"bale_1","n":5}
+[Autoplay]    5.3 min  goal {"id":"cash_1","n":6}
+[card] 5.3 min  tower  "Build the signal tower"  price { "cubes": 50.0 }  cubes=64 earned=179  planet 0.0% hubs 1 hexes 0 plants 0 base 1 income 63/min robots 0
+[q02]   5.3 min card -> tower
+[Autoplay] lift_1_s at 318.5s
+[Campaign] lift_1_s at 5.3 min
+[Autoplay]   5.9 min cubes=20 rate=0.79/s partscur=75 seeds=0 parts=0 hexes=0 lv=[0, 0, 0, 0, 0] robots={  } hub=1 task=deliver goals=6 research= pos=(1307.2, 295.4, -1260.4) esc=0
+[q02] sample {"bale":5.2,"bales_sold":5,"card":"tower","card_bales":9.5,"card_cubes":50.0,"cheapest_upg_bales":8.6,"cubes":25.0,"hub":1,"parts":77.0,"robots":0,"scoopie_bales":28.6,"scoopie_parts":30.0,"t_min":6.1,"tag":"","upg_le_2bales":0,"upgrades_bought":3}
+[Autoplay]   6.9 min cubes=40 rate=0.34/s partscur=80 seeds=0 parts=0 hexes=0 lv=[0, 0, 0, 0, 0] robots={  } hub=1 task=clean goals=6 research= pos=(1301.0, 281.3, -1270.1) esc=0
+[Autoplay] first_hex_s at 415.1s
+[Campaign] first_hex_s at 6.9 min
+[Autoplay]    6.9 min  hex_clean {"hex":99760,"n":1}
+[Autoplay] first_hexlv_1_s at 415.9s
+[Campaign] first_hexlv_1_s at 6.9 min
+[Autoplay]    6.9 min  hex_level {"hex":99760,"level":1}
+[Autoplay]    7.1 min  signal_tower {"tier":1}
+[Autoplay]    7.1 min  bench_tier {"tier":2}
+[Autoplay]    7.1 min  goal {"id":"lift_1","n":7}
+[Autoplay]    7.1 min  goal {"id":"hex_1","n":8}
+[card] 7.1 min  glim  "Repair Glim"  price { "cubes": 80.0, "parts": 25.0 }  cubes=169 earned=564  planet 0.0% hubs 1 hexes 1 plants 0 base 1 income 424/min robots 0
+[q02]   7.1 min card -> glim
+[q02] sample {"bale":5.2,"bales_sold":8,"card":"glim","card_bales":15.5,"card_cubes":80.0,"cheapest_upg_bales":8.7,"cubes":169.0,"hub":1,"parts":87.0,"robots":0,"scoopie_bales":29.0,"scoopie_parts":30.0,"t_min":7.1,"tag":"","upg_le_2bales":0,"upgrades_bought":3}
+[Autoplay]    7.1 min  build {"id":"glim"}
+[Autoplay] glim_repair_s at 425.0s
+[Campaign] glim_repair_s at 7.1 min
+[card] 7.1 min  hex  "Clean the glowing hex"  cubes=94 earned=569  planet 0.0% hubs 1 hexes 1 plants 0 base 1 income 422/min robots 0
+[q02]   7.1 min card -> hex
+[card] 7.1 min  bench2  "Build the Bot Bay"  cubes=94 earned=569  planet 0.0% hubs 1 hexes 1 plants 0 base 1 income 406/min robots 0
+[q02]   7.1 min card -> bench2
+[Autoplay]    7.1 min  glim_light {"tier":1}
+[card] 7.2 min  robot  "Build your first robot"  price { "cubes": 150.0, "parts": 30.0 }  cubes=34 earned=569  planet 0.0% hubs 1 hexes 1 plants 0 base 1 income 392/min robots 0
+[q02]   7.2 min card -> robot
+[Autoplay]   7.9 min cubes=44 rate=6.43/s partscur=66 seeds=0 parts=0 hexes=1 lv=[1, 0, 0, 0, 0] robots={  } hub=1 task=clean goals=8 research= pos=(1301.4, 290.2, -1267.6) esc=0
+[q02] sample {"bale":5.2,"bales_sold":11,"card":"robot","card_bales":28.9,"card_cubes":150.0,"cheapest_upg_bales":8.7,"cubes":45.0,"hub":1,"parts":68.0,"robots":0,"scoopie_bales":28.9,"scoopie_parts":30.0,"t_min":8.1,"tag":"","upg_le_2bales":0,"upgrades_bought":4}
+[Autoplay]   8.9 min cubes=55 rate=0.25/s partscur=70 seeds=0 parts=0 hexes=1 lv=[1, 0, 0, 0, 0] robots={  } hub=1 task=deliver goals=8 research= pos=(1308.6, 296.0, -1258.7) esc=0
+[q02] sample {"bale":5.3,"bales_sold":14,"card":"robot","card_bales":28.4,"card_cubes":150.0,"cheapest_upg_bales":8.5,"cubes":61.0,"hub":1,"parts":72.0,"robots":0,"scoopie_bales":28.4,"scoopie_parts":30.0,"t_min":9.1,"tag":"","upg_le_2bales":0,"upgrades_bought":4}
+[Autoplay]   9.9 min cubes=71 rate=0.28/s partscur=87 seeds=0 parts=0 hexes=1 lv=[1, 0, 0, 0, 0] robots={  } hub=1 task=clean goals=8 research= pos=(1291.0, 282.6, -1280.1) esc=0
+[q02] sample {"bale":5.5,"bales_sold":17,"card":"robot","card_bales":27.1,"card_cubes":150.0,"cheapest_upg_bales":8.1,"cubes":77.0,"hub":1,"parts":87.0,"robots":0,"scoopie_bales":27.1,"scoopie_parts":30.0,"t_min":10.1,"tag":"","upg_le_2bales":0,"upgrades_bought":4}
+[Autoplay]  10.9 min cubes=83 rate=0.24/s partscur=89 seeds=0 parts=0 hexes=1 lv=[1, 0, 0, 0, 0] robots={  } hub=1 task=clean goals=8 research= pos=(1308.3, 299.2, -1258.4) esc=0
+[q02] sample {"bale":5.5,"bales_sold":19,"card":"robot","card_bales":27.4,"card_cubes":150.0,"cheapest_upg_bales":8.2,"cubes":88.0,"hub":1,"parts":91.0,"robots":0,"scoopie_bales":27.4,"scoopie_parts":30.0,"t_min":11.1,"tag":"","upg_le_2bales":0,"upgrades_bought":4}
+[Autoplay]  11.9 min cubes=93 rate=0.18/s partscur=97 seeds=0 parts=0 hexes=1 lv=[1, 0, 0, 0, 0] robots={  } hub=1 task=clean goals=8 research= pos=(1298.2, 273.1, -1275.0) esc=0
+[q02] sample {"bale":5.0,"bales_sold":21,"card":"robot","card_bales":30.2,"card_cubes":150.0,"cheapest_upg_bales":9.1,"cubes":98.0,"hub":1,"parts":97.0,"robots":0,"scoopie_bales":30.2,"scoopie_parts":30.0,"t_min":12.1,"tag":"","upg_le_2bales":0,"upgrades_bought":4}
+[Autoplay]  12.9 min cubes=102 rate=0.19/s partscur=113 seeds=0 parts=0 hexes=1 lv=[1, 0, 0, 0, 0] robots={  } hub=1 task=deliver goals=8 research= pos=(1306.2, 296.9, -1261.1) esc=0
+[q02] sample {"bale":4.7,"bales_sold":23,"card":"robot","card_bales":31.7,"card_cubes":150.0,"cheapest_upg_bales":9.5,"cubes":108.0,"hub":1,"parts":114.0,"robots":0,"scoopie_bales":31.7,"scoopie_parts":30.0,"t_min":13.1,"tag":"","upg_le_2bales":0,"upgrades_bought":4}
+[Autoplay]  13.9 min cubes=118 rate=0.27/s partscur=140 seeds=0 parts=0 hexes=1 lv=[1, 0, 0, 0, 0] robots={  } hub=1 task=clean goals=8 research= pos=(1302.9, 294.1, -1265.1) esc=0
+[q02] sample {"bale":5.3,"bales_sold":25,"card":"robot","card_bales":28.4,"card_cubes":150.0,"cheapest_upg_bales":8.5,"cubes":119.0,"hub":1,"parts":142.0,"robots":0,"scoopie_bales":28.4,"scoopie_parts":30.0,"t_min":14.1,"tag":"","upg_le_2bales":0,"upgrades_bought":4}
+[Autoplay]  14.9 min cubes=127 rate=0.23/s partscur=144 seeds=0 parts=0 hexes=1 lv=[1, 0, 0, 0, 0] robots={  } hub=1 task=deliver goals=8 research= pos=(1295.9, 271.4, -1277.8) esc=0
+[q02] sample {"bale":4.7,"bales_sold":28,"card":"robot","card_bales":32.2,"card_cubes":150.0,"cheapest_upg_bales":9.7,"cubes":132.0,"hub":1,"parts":144.0,"robots":0,"scoopie_bales":32.2,"scoopie_parts":30.0,"t_min":15.1,"tag":"","upg_le_2bales":0,"upgrades_bought":4}
+[Autoplay]  15.9 min cubes=138 rate=0.22/s partscur=148 seeds=0 parts=0 hexes=1 lv=[1, 0, 0, 0, 0] robots={  } hub=1 task=deliver goals=8 research= pos=(1302.4, 287.3, -1267.3) esc=0
+[q02] sample {"bale":5.5,"bales_sold":30,"card":"robot","card_bales":27.3,"card_cubes":150.0,"cheapest_upg_bales":8.2,"cubes":144.0,"hub":1,"parts":150.0,"robots":0,"scoopie_bales":27.3,"scoopie_parts":30.0,"t_min":16.2,"tag":"","upg_le_2bales":0,"upgrades_bought":4}
+[Autoplay] first_robot_s at 1011.9s
+[Campaign] first_robot_s at 16.9 min
+[Autoplay] first_scoopie_s at 1011.9s
+[Campaign] first_scoopie_s at 16.9 min
+[Autoplay]   16.9 min  robot {"fleet":1,"name":"Cog-85","type":"scoopie"}
+[card] 16.9 min  hex3  "Clean 3 hexes"  cubes=4 earned=689  planet 0.0% hubs 1 hexes 1 plants 0 base 1 income 18/min robots 1
+[q02]  16.9 min card -> hex3
+[Autoplay]  16.9 min cubes=4 rate=0.29/s partscur=122 seeds=0 parts=0 hexes=1 lv=[1, 0, 0, 0, 0] robots={  } hub=1 task=clean goals=8 research= pos=(1305.4, 291.6, -1263.2) esc=0
+[q02] sample {"bale":5.4,"bales_sold":32,"card":"hex3","card_bales":0.0,"card_cubes":0.0,"cheapest_upg_bales":8.3,"cubes":4.0,"hub":1,"parts":123.0,"robots":1,"scoopie_bales":37.4,"scoopie_parts":36.0,"t_min":17.2,"tag":"","upg_le_2bales":0,"upgrades_bought":4}
+[Autoplay]   17.4 min  hex_clean {"hex":151939,"n":2}
+[Autoplay]   17.4 min  hex_level {"hex":151939,"level":1}
+[Autoplay]   17.7 min  glim_scan {"tier":1}
+[Autoplay]  17.9 min cubes=179 rate=7.20/s partscur=125 seeds=0 parts=0 hexes=2 lv=[2, 0, 0, 0, 0] robots={  } hub=1 task=deliver goals=8 research= pos=(1302.2, 297.8, -1265.0) esc=0
+[q02] sample {"bale":3.5,"bales_sold":35,"card":"hex3","card_bales":0.0,"card_cubes":0.0,"cheapest_upg_bales":12.8,"cubes":182.0,"hub":1,"parts":126.0,"robots":1,"scoopie_bales":57.8,"scoopie_parts":36.0,"t_min":18.2,"tag":"","upg_le_2bales":0,"upgrades_bought":5}
+[Autoplay]   18.8 min  robot {"fleet":2,"name":"Widget-66","type":"scoopie"}
+[Autoplay]  18.9 min cubes=49 rate=1.24/s partscur=91 seeds=0 parts=0 hexes=2 lv=[2, 0, 0, 0, 0] robots={  } hub=1 task=clean goals=8 research= pos=(1304.7, 280.8, -1266.5) esc=0
+[q02] sample {"bale":3.9,"bales_sold":37,"card":"hex3","card_bales":0.0,"card_cubes":0.0,"cheapest_upg_bales":11.5,"cubes":49.0,"hub":1,"parts":93.0,"robots":2,"scoopie_bales":69.6,"scoopie_parts":44.0,"t_min":19.2,"tag":"","upg_le_2bales":0,"upgrades_bought":5}
+[Autoplay]   19.7 min  hex_clean {"hex":109,"n":3}
+[Autoplay]   19.7 min  hex_level {"hex":109,"level":1}
+[Autoplay]   19.7 min  goal {"id":"upgrades_5","n":9}
+[Autoplay]   19.7 min  goal {"id":"cash_10","n":10}
+[Autoplay]   19.7 min  goal {"id":"hex_3","n":11}
+[card] 19.7 min  robot2  "Build a second robot"  cubes=567 earned=1544  planet 0.0% hubs 1 hexes 3 plants 0 base 1 income 541/min robots 2
+[q02]  19.7 min card -> robot2
+[Autoplay] lift_2_s at 1184.5s
+[Campaign] lift_2_s at 19.7 min
+[Autoplay]   19.8 min  goal {"id":"earn_1k","n":12}
+[Autoplay]   19.8 min  goal {"id":"scoopie_1","n":13}
+[card] 19.8 min  hex10  "Clean 10 hexes"  cubes=367 earned=1844  planet 0.0% hubs 1 hexes 3 plants 0 base 1 income 885/min robots 2
+[q02]  19.8 min card -> hex10
+[Autoplay]   19.8 min  robot {"fleet":3,"name":"Socket-58","type":"scoopie"}
+[Autoplay]  19.9 min cubes=50 rate=22.57/s partscur=57 seeds=0 parts=0 hexes=3 lv=[3, 0, 0, 0, 0] robots={  } hub=1 task=clean goals=13 research= pos=(1302.3, 276.0, -1270.1) esc=0
+[Autoplay] first_hexlv_2_s at 1197.8s
+[Campaign] first_hexlv_2_s at 20.0 min
+[Autoplay]   20.0 min  hex_level {"hex":109,"level":2}
+[q02] sample {"bale":4.2,"bales_sold":40,"card":"hex10","card_bales":0.0,"card_cubes":0.0,"cheapest_upg_bales":13.0,"cubes":16.0,"hub":1,"parts":58.0,"robots":3,"scoopie_bales":87.5,"scoopie_parts":52.0,"t_min":20.2,"tag":"","upg_le_2bales":0,"upgrades_bought":8}
+[Autoplay]  20.9 min cubes=6 rate=1.30/s partscur=60 seeds=0 parts=0 hexes=3 lv=[3, 1, 0, 0, 0] robots={  } hub=1 task=deliver goals=13 research= pos=(1308.9, 291.5, -1259.6) esc=0
+[Autoplay] first_hexlv_3_s at 1270.0s
+[Campaign] first_hexlv_3_s at 21.2 min
+[Autoplay]   21.2 min  hex_level {"hex":109,"level":3}
+[Autoplay]   21.2 min  hex_level {"hex":99760,"level":2}
+[Autoplay]   21.2 min  hex_level {"hex":151939,"level":2}
+[q02] sample {"bale":3.2,"bales_sold":45,"card":"hex10","card_bales":0.0,"card_cubes":0.0,"cheapest_upg_bales":17.1,"cubes":18.0,"hub":1,"parts":62.0,"robots":3,"scoopie_bales":114.9,"scoopie_parts":52.0,"t_min":21.2,"tag":"","upg_le_2bales":0,"upgrades_bought":9}
+[Autoplay]   21.7 min  hex_clean {"hex":99759,"n":4}
+[Autoplay]   21.7 min  hex_level {"hex":99759,"level":1}
+[Autoplay]  21.9 min cubes=49 rate=5.45/s partscur=65 seeds=0 parts=0 hexes=4 lv=[4, 3, 1, 0, 0] robots={  } hub=1 task=clean goals=13 research= pos=(1307.8, 296.8, -1259.4) esc=0
+[q02] sample {"bale":3.4,"bales_sold":50,"card":"hex10","card_bales":0.0,"card_cubes":0.0,"cheapest_upg_bales":26.0,"cubes":63.0,"hub":1,"parts":65.0,"robots":3,"scoopie_bales":109.0,"scoopie_parts":52.0,"t_min":22.2,"tag":"","upg_le_2bales":0,"upgrades_bought":13}
+[Autoplay]   22.8 min  hex_clean {"hex":152614,"n":5}
+[Autoplay]   22.8 min  hex_level {"hex":152614,"level":1}
+[Autoplay]   22.8 min  hex_clean {"hex":25026,"n":6}
+[Autoplay]   22.8 min  hex_level {"hex":25026,"level":1}
+[Autoplay]   22.8 min  glim_light {"tier":2}
+[Autoplay]   22.8 min  hex_level {"hex":25026,"level":2}
+[Autoplay]  22.9 min cubes=100 rate=9.89/s partscur=66 seeds=0 parts=0 hexes=6 lv=[6, 4, 1, 0, 0] robots={  } hub=1 task=clean goals=13 research= pos=(1309.5, 300.7, -1256.7) esc=0
+[q02] sample {"bale":4.2,"bales_sold":54,"card":"hex10","card_bales":0.0,"card_cubes":0.0,"cheapest_upg_bales":26.1,"cubes":132.0,"hub":1,"parts":69.0,"robots":3,"scoopie_bales":87.4,"scoopie_parts":52.0,"t_min":23.3,"tag":"","upg_le_2bales":0,"upgrades_bought":17}
+[Autoplay]   23.3 min  hex_level {"hex":152614,"level":2}
+[Autoplay]   23.7 min  hex_level {"hex":25026,"level":3}
+[Autoplay]   23.8 min  hex_level {"hex":99759,"level":2}
+[Autoplay]  23.9 min cubes=69 rate=1.32/s partscur=105 seeds=0 parts=0 hexes=6 lv=[6, 6, 2, 0, 0] robots={  } hub=1 task=deliver goals=13 research= pos=(1295.8, 261.1, -1280.4) esc=0
+[Autoplay]   24.1 min  hex_level {"hex":152614,"level":3}
+[q02] sample {"bale":8.8,"bales_sold":57,"card":"hex10","card_bales":0.0,"card_cubes":0.0,"cheapest_upg_bales":13.0,"cubes":99.0,"hub":1,"parts":107.0,"robots":3,"scoopie_bales":41.7,"scoopie_parts":52.0,"t_min":24.3,"tag":"","upg_le_2bales":0,"upgrades_bought":18}
+[Autoplay]   24.5 min  hex_clean {"hex":25024,"n":7}
+[Autoplay]   24.5 min  hex_level {"hex":25024,"level":1}
+[Autoplay] first_haulbug_s at 1493.4s
+[Campaign] first_haulbug_s at 24.9 min
+[Autoplay]   24.9 min  robot {"fleet":4,"name":"Piston-42","type":"haulbug"}
+[Autoplay]  24.9 min cubes=24 rate=6.74/s partscur=71 seeds=0 parts=0 hexes=7 lv=[7, 6, 3, 0, 0] robots={  } hub=1 task=bench goals=13 research= pos=(1308.0, 291.0, -1260.6) esc=0
+[Autoplay]   25.3 min  hex_level {"hex":25024,"level":2}
+[q02] sample {"bale":8.8,"bales_sold":58,"card":"hex10","card_bales":0.0,"card_cubes":0.0,"cheapest_upg_bales":11.3,"cubes":231.0,"hub":1,"parts":79.0,"robots":4,"scoopie_bales":41.8,"scoopie_parts":52.0,"t_min":25.3,"tag":"","upg_le_2bales":0,"upgrades_bought":18}
+[Autoplay]   25.4 min  hex_clean {"hex":38035,"n":8}
+[Autoplay]   25.4 min  hex_level {"hex":38035,"level":2}
+[Autoplay]   25.7 min  hex_clean {"hex":99765,"n":9}
+[Autoplay]   25.7 min  hex_level {"hex":99765,"level":1}
+[Autoplay]   25.7 min  hex_clean {"hex":100274,"n":10}
+[Autoplay]   25.7 min  hex_level {"hex":100274,"level":1}
+[Autoplay]   25.7 min  goal {"id":"earn_3k","n":14}
+[Autoplay]   25.7 min  goal {"id":"hex_5","n":15}
+[Autoplay]   25.7 min  goal {"id":"hex_7","n":16}
+[card] 25.7 min  haul  "Build a Haul Bug"  cubes=1840 earned=5054  planet 0.1% hubs 1 hexes 10 plants 0 base 1 income 1883/min robots 4
+[q02]  25.7 min card -> haul
+[Autoplay]   25.7 min  goal {"id":"hex_10","n":17}
+[card] 25.7 min  base2  "Rebuild the base to level 2"  price { "cubes": 1500.0, "parts": 80.0 }  cubes=2240 earned=5454  planet 0.1% hubs 1 hexes 10 plants 0 base 1 income 2450/min robots 4
+[q02]  25.7 min card -> base2
+[Autoplay]   25.8 min  hex_level {"hex":99765,"level":2}
+[Autoplay]   25.9 min  glim_scan {"tier":2}
+[Autoplay]   25.9 min  goal {"id":"base_2","n":18}
+[Autoplay]   25.9 min  goal {"id":"haulbug_1","n":19}
+[card] 25.9 min  hub_fly_2  "Walk to Garden Row"  cubes=1120 earned=6214  planet 0.1% hubs 1 hexes 10 plants 0 base 2 income 3300/min robots 4
+[q02]  25.9 min card -> hub_fly_2
+[Autoplay] base_2_s at 1552.3s
+[Campaign] base_2_s at 25.9 min
+[Autoplay]   25.9 min  base {"level":2}
+[Autoplay]  25.9 min cubes=774 rate=53.42/s partscur=16 seeds=0 parts=0 hexes=10 lv=[10, 9, 3, 0, 0] robots={  } hub=2 task=walk_base goals=19 research= pos=(1308.8, 302.1, -1257.1) esc=0
+[q02] sample {"bale":8.8,"bales_sold":58,"card":"hub_fly_2","card_bales":0.0,"card_cubes":0.0,"cheapest_upg_bales":13.6,"cubes":805.0,"hub":2,"parts":16.0,"robots":4,"scoopie_bales":41.8,"scoopie_parts":52.0,"t_min":26.3,"tag":"","upg_le_2bales":0,"upgrades_bought":22}
+[Autoplay]   26.3 min  hex_level {"hex":25024,"level":3}
+[Autoplay]   26.3 min  hex_level {"hex":99765,"level":3}
+[Autoplay]   26.4 min  hex_level {"hex":38035,"level":3}
+[Autoplay]  26.9 min cubes=875 rate=1.93/s partscur=16 seeds=0 parts=0 hexes=10 lv=[10, 9, 6, 0, 0] robots={  } hub=2 task=walk_base goals=19 research= pos=(1398.6, 502.4, -1085.3) esc=0
+[Autoplay]   27.1 min  hex_clean {"hex":100874,"n":11}
+[Autoplay]   27.1 min  hex_level {"hex":100874,"level":1}
+[Autoplay]   27.1 min  hex_level {"hex":100874,"level":2}
+[q02] sample {"bale":8.8,"bales_sold":58,"card":"hub_fly_2","card_bales":0.0,"card_cubes":0.0,"cheapest_upg_bales":13.6,"cubes":1132.0,"hub":2,"parts":17.0,"robots":4,"scoopie_bales":41.8,"scoopie_parts":52.0,"t_min":27.3,"tag":"","upg_le_2bales":0,"upgrades_bought":22}
+[Autoplay]   27.7 min  hex_level {"hex":100274,"level":2}
+[Autoplay]  27.9 min cubes=1244 rate=6.66/s partscur=17 seeds=0 parts=0 hexes=11 lv=[11, 11, 6, 0, 0] robots={  } hub=2 task=walk_base goals=19 research= pos=(1459.2, 682.6, -905.2) esc=0
+[Autoplay]   28.1 min  hex_clean {"hex":99764,"n":12}
+[Autoplay]   28.1 min  hex_clean {"hex":100276,"n":13}
+[Autoplay]   28.1 min  hex_level {"hex":99764,"level":1}
+[Autoplay]   28.1 min  hex_level {"hex":100276,"level":1}
+[Autoplay] first_hexlv_5_s at 1689.9s
+[Campaign] first_hexlv_5_s at 28.2 min
+[Autoplay]   28.2 min  hex_level {"hex":109,"level":5}
+[Autoplay] first_hexlv_4_s at 1691.0s
+[Campaign] first_hexlv_4_s at 28.2 min
+[Autoplay]   28.2 min  hex_level {"hex":99760,"level":4}
+[Autoplay]   28.2 min  hex_level {"hex":151939,"level":4}
+[Autoplay]   28.2 min  hex_level {"hex":99759,"level":3}
+[q02] sample {"bale":8.8,"bales_sold":58,"card":"hub_fly_2","card_bales":0.0,"card_cubes":0.0,"cheapest_upg_bales":13.6,"cubes":1758.0,"hub":2,"parts":19.0,"robots":4,"scoopie_bales":41.8,"scoopie_parts":52.0,"t_min":28.3,"tag":"","upg_le_2bales":0,"upgrades_bought":22}
+[Autoplay]   28.4 min  hex_level {"hex":100276,"level":2}
+[Autoplay]  28.9 min cubes=1823 rate=9.74/s partscur=19 seeds=0 parts=0 hexes=13 lv=[13, 12, 9, 3, 1] robots={  } hub=2 task=walk_base goals=19 research= pos=(1482.1, 828.3, -718.7) esc=0
+[Autoplay]   29.2 min  hex_clean {"hex":25164,"n":14}
+[Autoplay]   29.2 min  hex_level {"hex":25164,"level":1}
+[Autoplay]   29.3 min  hex_level {"hex":99764,"level":2}
+[q02] sample {"bale":8.8,"bales_sold":58,"card":"hub_fly_2","card_bales":0.0,"card_cubes":0.0,"cheapest_upg_bales":13.6,"cubes":2103.0,"hub":2,"parts":20.0,"robots":4,"scoopie_bales":41.8,"scoopie_parts":52.0,"t_min":29.4,"tag":"","upg_le_2bales":0,"upgrades_bought":22}
+[Autoplay]   29.5 min  hex_level {"hex":100276,"level":3}
+[Autoplay]  29.9 min cubes=2177 rate=6.36/s partscur=20 seeds=0 parts=0 hexes=14 lv=[14, 13, 10, 3, 1] robots={  } hub=2 task=walk_base goals=19 research= pos=(1481.5, 986.4, -484.4) esc=0
+[Autoplay]   30.1 min  hex_level {"hex":25164,"level":2}
+[Autoplay]   30.2 min  hex_level {"hex":100274,"level":3}
+[Autoplay]   30.3 min  hex_clean {"hex":100275,"n":15}
+[Autoplay]   30.3 min  hex_level {"hex":100275,"level":1}
+[q02] sample {"bale":8.8,"bales_sold":58,"card":"hub_fly_2","card_bales":0.0,"card_cubes":0.0,"cheapest_upg_bales":13.6,"cubes":2457.0,"hub":2,"parts":21.0,"robots":4,"scoopie_bales":41.8,"scoopie_parts":52.0,"t_min":30.4,"tag":"","upg_le_2bales":0,"upgrades_bought":22}
+[Autoplay]   30.4 min  hex_level {"hex":100275,"level":2}
+[Autoplay]   30.5 min  hex_level {"hex":99764,"level":3}
+[Autoplay]   30.7 min  hex_clean {"hex":99766,"n":16}
+[Autoplay]   30.7 min  hex_level {"hex":25026,"level":5}
+[Autoplay]   30.7 min  hex_level {"hex":99766,"level":1}
+[Autoplay]   30.8 min  hex_level {"hex":99759,"level":4}
+[Autoplay]  30.9 min cubes=2750 rate=10.22/s partscur=22 seeds=0 parts=0 hexes=16 lv=[16, 15, 12, 5, 2] robots={  } hub=2 task=walk_base goals=19 research= pos=(1475.7, 1047.0, -337.0) esc=0
+[Autoplay]   31.1 min  hex_level {"hex":152614,"level":5}
+[Autoplay]   31.3 min  hex_clean {"hex":100281,"n":17}
+[Autoplay]   31.3 min  hex_level {"hex":100281,"level":1}
+[Autoplay]   31.4 min  hex_level {"hex":25164,"level":3}
+[q02] sample {"bale":8.8,"bales_sold":58,"card":"hub_fly_2","card_bales":0.0,"card_cubes":0.0,"cheapest_upg_bales":13.6,"cubes":3035.0,"hub":2,"parts":23.0,"robots":4,"scoopie_bales":41.8,"scoopie_parts":52.0,"t_min":31.4,"tag":"","upg_le_2bales":0,"upgrades_bought":22}
+[Autoplay]   31.5 min  hex_level {"hex":99766,"level":2}
+[Autoplay]  31.9 min cubes=3102 rate=6.26/s partscur=23 seeds=0 parts=0 hexes=17 lv=[17, 16, 13, 6, 3] robots={  } hub=2 task=walk_base goals=19 research= pos=(1429.1, 1154.6, -136.5) esc=0
+[Autoplay]   32.0 min  hex_level {"hex":100281,"level":2}
+[q02] sample {"bale":8.8,"bales_sold":58,"card":"hub_fly_2","card_bales":0.0,"card_cubes":0.0,"cheapest_upg_bales":13.6,"cubes":3141.0,"hub":2,"parts":23.0,"robots":4,"scoopie_bales":41.8,"scoopie_parts":52.0,"t_min":32.4,"tag":"","upg_le_2bales":0,"upgrades_bought":22}
+[Autoplay]   32.4 min  hex_clean {"hex":25162,"n":18}
+[Autoplay]   32.4 min  hex_level {"hex":25162,"level":1}
+[Autoplay]   32.6 min  hex_level {"hex":99766,"level":3}
+[Autoplay]  32.9 min cubes=3520 rate=7.12/s partscur=24 seeds=0 parts=0 hexes=18 lv=[18, 17, 14, 6, 3] robots={  } hub=2 task=walk_base goals=19 research= pos=(1313.4, 1289.7, 134.8) esc=0
+[Autoplay]   32.9 min  hex_level {"hex":100281,"level":3}
+[Autoplay]   33.0 min  hex_level {"hex":25162,"level":2}
+[Autoplay]   33.1 min  hex_clean {"hex":6301,"n":19}
+[Autoplay]   33.1 min  hex_level {"hex":6301,"level":1}
+[Autoplay]   33.3 min  hex_level {"hex":6301,"level":2}
+[Autoplay] landed_2_s at 1998.4s
+[Campaign] landed_2_s at 33.3 min
+[card] 33.3 min  hub_wake_2  "Wake base 2 of 6"  cubes=3783 earned=9223  planet 0.2% hubs 1 hexes 19 plants 0 base 2 income 677/min robots 4
+[q02]  33.3 min card -> hub_wake_2
+[Autoplay]   33.3 min  hex_level {"hex":25024,"level":5}
+[Autoplay]   33.3 min  hex_level {"hex":100874,"level":4}
+[Autoplay]   33.3 min  hex_level {"hex":99765,"level":5}
+[Autoplay] core_25_s at 2001.8s
+[Campaign] core_25_s at 33.4 min
+[Autoplay]   33.4 min  hex_level {"hex":25162,"level":3}
+[Autoplay]   33.4 min  hex_level {"hex":38035,"level":5}
+[q02] sample {"bale":8.8,"bales_sold":58,"card":"hub_wake_2","card_bales":0.0,"card_cubes":0.0,"cheapest_upg_bales":13.6,"cubes":3914.0,"hub":2,"parts":56.0,"robots":4,"scoopie_bales":41.8,"scoopie_parts":52.0,"t_min":33.4,"tag":"","upg_le_2bales":0,"upgrades_bought":22}
+[Autoplay]   33.4 min  hex_clean {"hex":100280,"n":20}
+[Autoplay]   33.4 min  hex_level {"hex":100280,"level":1}
+[Autoplay]   33.6 min  hex_level {"hex":6301,"level":3}
+[Autoplay]   33.7 min  hex_level {"hex":100280,"level":2}
+[Autoplay]  33.9 min cubes=4234 rate=12.17/s partscur=86 seeds=0 parts=0 hexes=20 lv=[20, 20, 18, 10, 6] robots={  } hub=2 task=clean goals=19 research= pos=(1266.5, 1324.1, 204.2) esc=0
+[q02] sample {"bale":8.8,"bales_sold":58,"card":"hub_wake_2","card_bales":0.0,"card_cubes":0.0,"cheapest_upg_bales":13.6,"cubes":4656.0,"hub":2,"parts":105.0,"robots":4,"scoopie_bales":41.8,"scoopie_parts":52.0,"t_min":34.4,"tag":"","upg_le_2bales":0,"upgrades_bought":22}
+[Autoplay]   34.6 min  hex_clean {"hex":152615,"n":21}
+[Autoplay]   34.6 min  hex_level {"hex":152615,"level":1}
+[Autoplay]   34.6 min  hex_clean {"hex":40251,"n":22}
+[Autoplay]   34.6 min  hex_level {"hex":40251,"level":1}
+[Autoplay]  34.9 min cubes=5213 rate=17.04/s partscur=124 seeds=0 parts=0 hexes=22 lv=[22, 20, 18, 10, 6] robots={  } hub=2 task=clean goals=19 research= pos=(1276.3, 1315.8, 196.5) esc=0
+[Autoplay]   35.0 min  hex_level {"hex":40251,"level":2}
+[Autoplay]   35.1 min  hex_level {"hex":152615,"level":2}
+[q02] sample {"bale":8.8,"bales_sold":58,"card":"hub_wake_2","card_bales":0.0,"card_cubes":0.0,"cheapest_upg_bales":13.6,"cubes":5270.0,"hub":2,"parts":141.0,"robots":4,"scoopie_bales":41.8,"scoopie_parts":52.0,"t_min":35.4,"tag":"","upg_le_2bales":0,"upgrades_bought":22}
+[Autoplay]   35.5 min  hex_clean {"hex":99779,"n":23}
+[Autoplay]   35.5 min  hex_level {"hex":99779,"level":1}
+[Autoplay]   35.6 min  hex_clean {"hex":100282,"n":24}
+[Autoplay]   35.6 min  hex_level {"hex":100282,"level":1}
+[Autoplay]   35.6 min  hex_level {"hex":100282,"level":2}
+[Autoplay]  35.9 min cubes=5797 rate=10.21/s partscur=157 seeds=0 parts=0 hexes=24 lv=[24, 23, 18, 10, 6] robots={  } hub=2 task=clean goals=19 research= pos=(1281.1, 1312.3, 189.0) esc=0
+[Autoplay]   36.0 min  hex_level {"hex":100280,"level":3}
+[Autoplay]   36.0 min  hex_clean {"hex":160940,"n":25}
+[Autoplay]   36.0 min  hex_level {"hex":99779,"level":2}
+[Autoplay]   36.0 min  hex_level {"hex":160940,"level":1}
+[Autoplay]   36.0 min  hex_level {"hex":40251,"level":3}
+[Autoplay]   36.3 min  hex_level {"hex":160940,"level":2}
+[Autoplay]   36.4 min  hex_level {"hex":152615,"level":3}
+[q02] sample {"bale":8.8,"bales_sold":58,"card":"hub_wake_2","card_bales":0.0,"card_cubes":0.0,"cheapest_upg_bales":13.6,"cubes":6102.0,"hub":2,"parts":180.0,"robots":4,"scoopie_bales":41.8,"scoopie_parts":52.0,"t_min":36.5,"tag":"","upg_le_2bales":0,"upgrades_bought":22}
+[Autoplay]   36.5 min  hex_level {"hex":100276,"level":5}
+[Autoplay]   36.5 min  hex_level {"hex":100275,"level":4}
+[Autoplay]   36.6 min  hex_level {"hex":160940,"level":3}
+[Autoplay]   36.7 min  hex_clean {"hex":38204,"n":26}
+[Autoplay]   36.7 min  hex_level {"hex":38204,"level":1}
+[Autoplay]  36.9 min cubes=6392 rate=10.35/s partscur=195 seeds=0 parts=0 hexes=26 lv=[26, 25, 23, 12, 7] robots={  } hub=2 task=clean goals=19 research= pos=(1291.0, 1299.6, 207.9) esc=0
+[Autoplay]   37.0 min  hex_level {"hex":38204,"level":4}
+[Autoplay]   37.2 min  hex_clean {"hex":160939,"n":27}
+[Autoplay]   37.2 min  hex_level {"hex":100274,"level":4}
+[Autoplay]   37.2 min  hex_level {"hex":160939,"level":1}
+[q02] sample {"bale":8.8,"bales_sold":58,"card":"hub_wake_2","card_bales":0.0,"card_cubes":0.0,"cheapest_upg_bales":13.6,"cubes":6867.0,"hub":2,"parts":230.0,"robots":4,"scoopie_bales":41.8,"scoopie_parts":52.0,"t_min":37.5,"tag":"","upg_le_2bales":0,"upgrades_bought":22}
+[Autoplay]   37.5 min  hex_level {"hex":99764,"level":5}
+[Autoplay]   37.6 min  hex_level {"hex":160939,"level":2}
+[Autoplay]   37.7 min  hex_clean {"hex":6340,"n":28}
+[Autoplay]   37.7 min  hex_level {"hex":6340,"level":1}
+[Autoplay]  37.9 min cubes=7203 rate=13.92/s partscur=243 seeds=0 parts=0 hexes=28 lv=[28, 27, 24, 15, 8] robots={  } hub=2 task=clean goals=19 research= pos=(1286.3, 1301.2, 225.6) esc=0
+[Autoplay]   37.9 min  hex_clean {"hex":99781,"n":29}
+[Autoplay]   37.9 min  hex_level {"hex":99781,"level":1}
+[Autoplay]   38.0 min  hex_level {"hex":99781,"level":2}
+[Autoplay]   38.0 min  hex_level {"hex":100274,"level":5}
+[Autoplay]   38.1 min  hex_level {"hex":160939,"level":3}
+[Autoplay]   38.3 min  hex_level {"hex":25164,"level":5}
+[Autoplay]   38.4 min  hex_clean {"hex":10071,"n":30}
+[Autoplay]   38.4 min  signal_tower {"tier":2}
+[Autoplay]   38.4 min  bench_tier {"tier":3}
+[Autoplay]   38.4 min  research_start {"id":"soil_survey"}
+[Autoplay]   38.4 min  research_start {"id":"water_testing"}
+[Autoplay]   38.4 min  research_start {"id":"field_notebook"}
+[Autoplay]   38.4 min  glim_light {"tier":3}
+[Autoplay]   38.4 min  robot {"fleet":5,"name":"Grommet-27","type":"haulbug"}
+[Autoplay]   38.4 min  robot {"fleet":6,"name":"Gizmo-52","type":"scoopie"}
+[Autoplay]   38.4 min  hex_level {"hex":10071,"level":1}
+[q02] sample {"bale":8.8,"bales_sold":58,"card":"hub_wake_2","card_bales":0.0,"card_cubes":0.0,"cheapest_upg_bales":13.6,"cubes":530.0,"hub":2,"parts":5.0,"robots":6,"scoopie_bales":56.4,"scoopie_parts":63.0,"t_min":38.5,"tag":"","upg_le_2bales":0,"upgrades_bought":28}
+[Autoplay]   38.5 min  hex_level {"hex":10071,"level":2}
+[Autoplay]   38.8 min  hex_level {"hex":6340,"level":2}
+[Autoplay]   38.8 min  hex_clean {"hex":153090,"n":31}
+[Autoplay]   38.8 min  hex_level {"hex":153090,"level":1}
+[Autoplay]  38.9 min cubes=838 rate=14.82/s partscur=6 seeds=0 parts=0 hexes=31 lv=[31, 30, 25, 16, 10] robots={  } hub=2 task=clean goals=19 research=soil_survey pos=(1336.8, 1270.0, 114.4) esc=0
+[Autoplay] first_research_s at 2336.0s
+[Campaign] first_research_s at 38.9 min
+[Autoplay]   38.9 min  research {"id":"soil_survey"}
+[Autoplay]   39.1 min  hex_level {"hex":10071,"level":3}
+[Autoplay]   39.4 min  research {"id":"water_testing"}
+[q02] sample {"bale":8.8,"bales_sold":58,"card":"hub_wake_2","card_bales":0.0,"card_cubes":0.0,"cheapest_upg_bales":13.6,"cubes":996.0,"hub":2,"parts":6.0,"robots":6,"scoopie_bales":56.4,"scoopie_parts":63.0,"t_min":39.5,"tag":"","upg_le_2bales":0,"upgrades_bought":28}
+[Autoplay]   39.6 min  hex_level {"hex":99766,"level":5}
+[Autoplay]   39.6 min  hex_level {"hex":99779,"level":4}
+[Autoplay]   39.6 min  hex_level {"hex":99781,"level":3}
+[Autoplay]   39.8 min  hex_clean {"hex":100295,"n":32}
+[Autoplay]   39.8 min  hex_level {"hex":100295,"level":1}
+[Autoplay]   39.9 min  hex_level {"hex":153090,"level":2}
+[Autoplay]  39.9 min cubes=1310 rate=7.93/s partscur=7 seeds=0 parts=0 hexes=32 lv=[32, 31, 28, 18, 11] robots={  } hub=2 task=clean goals=19 research=field_notebook pos=(1421.4, 1153.6, -184.9) esc=0
+[Autoplay]   39.9 min  hex_level {"hex":100281,"level":5}
+[Autoplay]   39.9 min  hex_level {"hex":100282,"level":4}
+[Autoplay]   39.9 min  research {"id":"field_notebook"}
+[Autoplay]   40.2 min  hex_level {"hex":6340,"level":3}
+[Autoplay]   40.2 min  hex_level {"hex":100295,"level":2}
+[Autoplay]   40.4 min  hex_clean {"hex":99780,"n":33}
+[Autoplay]   40.4 min  hex_level {"hex":25162,"level":5}
+[Autoplay]   40.4 min  hex_level {"hex":99780,"level":1}
+[q02] sample {"bale":8.8,"bales_sold":58,"card":"hub_wake_2","card_bales":0.0,"card_cubes":0.0,"cheapest_upg_bales":13.6,"cubes":1733.0,"hub":2,"parts":8.0,"robots":6,"scoopie_bales":56.4,"scoopie_parts":63.0,"t_min":40.5,"tag":"","upg_le_2bales":0,"upgrades_bought":28}
+[Autoplay]   40.5 min  hex_clean {"hex":153092,"n":34}
+[Autoplay]   40.5 min  hex_level {"hex":153092,"level":1}
+[Autoplay]   40.6 min  hex_level {"hex":6301,"level":5}
+[Autoplay]   40.6 min  hex_level {"hex":99781,"level":4}
+[Autoplay]   40.7 min  hex_level {"hex":153092,"level":4}
+[Autoplay]   40.8 min  hex_clean {"hex":162008,"n":35}
+[Autoplay]   40.8 min  hex_level {"hex":162008,"level":1}
+[Autoplay]  40.9 min cubes=2316 rate=16.81/s partscur=10 seeds=0 parts=0 hexes=35 lv=[35, 33, 31, 24, 14] robots={  } hub=2 task=clean goals=19 research= pos=(1483.4, 1004.2, -439.4) esc=0
+[Autoplay]   41.2 min  hex_level {"hex":100295,"level":3}
+[Autoplay]   41.3 min  hex_level {"hex":99780,"level":3}
+[q02] sample {"bale":8.8,"bales_sold":58,"card":"hub_wake_2","card_bales":0.0,"card_cubes":0.0,"cheapest_upg_bales":13.6,"cubes":2434.0,"hub":2,"parts":10.0,"robots":6,"scoopie_bales":56.4,"scoopie_parts":63.0,"t_min":41.5,"tag":"","upg_le_2bales":0,"upgrades_bought":28}
+[Autoplay]   41.6 min  hex_level {"hex":153090,"level":3}
+[Autoplay]  41.9 min cubes=2606 rate=4.88/s partscur=10 seeds=0 parts=0 hexes=35 lv=[35, 34, 34, 24, 14] robots={  } hub=2 task=clean goals=19 research= pos=(1492.4, 856.1, -663.1) esc=0
+[Autoplay]   42.0 min  hex_clean {"hex":100297,"n":36}
+[Autoplay]   42.0 min  hex_level {"hex":100297,"level":1}
+[q02] sample {"bale":8.8,"bales_sold":58,"card":"hub_wake_2","card_bales":0.0,"card_cubes":0.0,"cheapest_upg_bales":13.6,"cubes":2986.0,"hub":2,"parts":11.0,"robots":6,"scoopie_bales":56.4,"scoopie_parts":63.0,"t_min":42.6,"tag":"","upg_le_2bales":0,"upgrades_bought":28}
+[Autoplay]   42.7 min  hex_clean {"hex":153091,"n":37}
+[Autoplay]   42.7 min  hex_level {"hex":153091,"level":1}
+[Autoplay]   42.7 min  hex_clean {"hex":25031,"n":38}
+[Autoplay]   42.7 min  hex_level {"hex":25031,"level":1}
+[Autoplay]  42.9 min cubes=3606 rate=16.86/s partscur=13 seeds=0 parts=0 hexes=38 lv=[38, 34, 34, 24, 14] robots={  } hub=2 task=clean goals=19 research= pos=(1488.4, 743.0, -802.1) esc=0
+[Autoplay]   43.0 min  hex_clean {"hex":161998,"n":39}
+[Autoplay]   43.0 min  hex_level {"hex":100280,"level":5}
+[Autoplay]   43.0 min  hex_level {"hex":161998,"level":1}
+[Autoplay]   43.0 min  hex_level {"hex":25031,"level":3}
+[Autoplay]   43.0 min  hex_level {"hex":40251,"level":5}
+[Autoplay]   43.3 min  hex_level {"hex":162008,"level":2}
+[Autoplay]   43.4 min  hex_level {"hex":153091,"level":3}
+[Autoplay]   43.4 min  hex_level {"hex":152615,"level":5}
+[q02] sample {"bale":8.8,"bales_sold":58,"card":"hub_wake_2","card_bales":0.0,"card_cubes":0.0,"cheapest_upg_bales":13.6,"cubes":3993.0,"hub":2,"parts":14.0,"robots":6,"scoopie_bales":56.4,"scoopie_parts":63.0,"t_min":43.6,"tag":"","upg_le_2bales":0,"upgrades_bought":28}
+[Autoplay]   43.6 min  hex_level {"hex":160940,"level":5}
+[Autoplay]   43.6 min  hex_level {"hex":100297,"level":2}
+[Autoplay]  43.9 min cubes=4094 rate=8.20/s partscur=14 seeds=0 parts=0 hexes=39 lv=[39, 38, 36, 28, 18] robots={  } hub=2 task=clean goals=19 research= pos=(1459.5, 616.5, -946.6) esc=1
+[Autoplay]   44.1 min  hex_clean {"hex":100296,"n":40}
+[Autoplay]   44.1 min  hex_level {"hex":100296,"level":1}
+[q02] sample {"bale":8.8,"bales_sold":58,"card":"hub_wake_2","card_bales":0.0,"card_cubes":0.0,"cheapest_upg_bales":13.6,"cubes":4535.0,"hub":2,"parts":15.0,"robots":6,"scoopie_bales":56.4,"scoopie_parts":63.0,"t_min":44.6,"tag":"","upg_le_2bales":0,"upgrades_bought":28}
+[Autoplay]   44.7 min  hex_clean {"hex":151942,"n":41}
+[Autoplay]   44.7 min  hex_level {"hex":151942,"level":1}
+[Autoplay]   44.9 min  hex_level {"hex":151942,"level":2}
+[Autoplay]  44.9 min cubes=4871 rate=12.96/s partscur=19 seeds=0 parts=0 hexes=41 lv=[41, 39, 36, 28, 18] robots={  } hub=2 task=clean goals=19 research= pos=(1397.3, 499.5, -1088.5) esc=1
+[Autoplay]   44.9 min  hex_level {"hex":161998,"level":2}
+[Autoplay] hub_2_s at 2697.6s
+[Campaign] hub_2_s at 45.0 min
+[Autoplay]   45.0 min  goal {"id":"research_1","n":20}
+[Autoplay]   45.0 min  goal {"id":"bales_20","n":21}
+[Autoplay]   45.0 min  goal {"id":"hex_12","n":22}
+[card] 45.0 min  shuttle  "Build the rocket"  price { "cubes": 2000.0, "parts": 100.0 }  cubes=7932 earned=21212  planet 0.5% hubs 2 hexes 41 plants 0 base 2 income 4439/min robots 6
+[q02]  45.0 min card -> shuttle
+[Autoplay]   45.1 min  hex_level {"hex":100296,"level":2}
+[Autoplay]   45.1 min  hex_clean {"hex":99787,"n":42}
+[Autoplay]   45.1 min  hex_level {"hex":99787,"level":1}
+[Autoplay]   45.1 min  hex_level {"hex":160939,"level":5}
+[Autoplay]   45.1 min  hex_clean {"hex":160930,"n":43}
+[Autoplay]   45.1 min  hex_level {"hex":160930,"level":1}
+[Autoplay]   45.3 min  hex_level {"hex":151942,"level":3}
+[Autoplay]   45.3 min  hex_clean {"hex":160949,"n":44}
+[Autoplay]   45.4 min  hex_level {"hex":160949,"level":1}
+[Autoplay]   45.6 min  hex_level {"hex":99787,"level":4}
+[q02] sample {"bale":8.8,"bales_sold":58,"card":"shuttle","card_bales":226.5,"card_cubes":2000.0,"cheapest_upg_bales":13.6,"cubes":9020.0,"hub":2,"parts":11.0,"robots":6,"scoopie_bales":56.4,"scoopie_parts":63.0,"t_min":45.6,"tag":"","upg_le_2bales":0,"upgrades_bought":28}
+[Autoplay]   45.7 min  hex_clean {"hex":160928,"n":45}
+[Autoplay]   45.7 min  hex_level {"hex":160928,"level":1}
+[Autoplay]   45.8 min  hex_level {"hex":100296,"level":3}
+[Autoplay]  45.9 min cubes=9341 rate=84.93/s partscur=13 seeds=0 parts=0 hexes=45 lv=[45, 42, 39, 30, 19] robots={  } hub=2 task=far_walk goals=22 research= pos=(1448.1, 697.9, -909.1) esc=1
+[Autoplay]   46.1 min  hex_clean {"hex":162009,"n":46}
+[Autoplay]   46.1 min  hex_level {"hex":162009,"level":1}
+[Autoplay]   46.1 min  hex_level {"hex":10071,"level":5}
+[Autoplay]   46.3 min  hex_clean {"hex":25169,"n":47}
+[Autoplay]   46.3 min  hex_level {"hex":25169,"level":1}
+[Autoplay]   46.3 min  hex_level {"hex":25169,"level":2}
+[Autoplay]   46.4 min  hex_clean {"hex":160936,"n":48}
+[Autoplay]   46.4 min  hex_level {"hex":160936,"level":1}
+[q02] sample {"bale":8.8,"bales_sold":58,"card":"shuttle","card_bales":226.5,"card_cubes":2000.0,"cheapest_upg_bales":13.6,"cubes":10308.0,"hub":2,"parts":17.0,"robots":6,"scoopie_bales":56.4,"scoopie_parts":63.0,"t_min":46.6,"tag":"","upg_le_2bales":0,"upgrades_bought":28}
+[Autoplay]   46.8 min  hex_clean {"hex":160950,"n":49}
+[Autoplay]   46.8 min  hex_level {"hex":160950,"level":1}
+[Autoplay]   46.8 min  hex_level {"hex":100297,"level":3}
+[Autoplay]   46.9 min  hex_clean {"hex":151944,"n":50}
+[Autoplay]   46.9 min  hex_level {"hex":151944,"level":1}
+[Autoplay]  46.9 min cubes=10997 rate=27.59/s partscur=20 seeds=0 parts=0 hexes=50 lv=[50, 43, 40, 31, 20] robots={  } hub=2 task=far_walk goals=22 research= pos=(1456.2, 857.7, -728.6) esc=1
+[Autoplay]   47.1 min  hex_clean {"hex":160951,"n":51}
+[Autoplay]   47.1 min  hex_level {"hex":160951,"level":1}
+[Autoplay]   47.2 min  hex_level {"hex":6340,"level":5}
+[Autoplay]   47.4 min  hex_level {"hex":162008,"level":3}
+[Autoplay]   47.5 min  hex_clean {"hex":25025,"n":52}
+[Autoplay]   47.5 min  hex_level {"hex":25025,"level":1}
+[Autoplay]   47.5 min  hex_clean {"hex":40249,"n":53}
+[Autoplay]   47.5 min  hex_level {"hex":40249,"level":1}
+[Autoplay]   47.6 min  hex_level {"hex":160928,"level":2}
+[Autoplay]   47.6 min  hex_level {"hex":160949,"level":2}
+[q02] sample {"bale":8.8,"bales_sold":58,"card":"shuttle","card_bales":226.5,"card_cubes":2000.0,"cheapest_upg_bales":13.6,"cubes":11984.0,"hub":2,"parts":25.0,"robots":6,"scoopie_bales":56.4,"scoopie_parts":63.0,"t_min":47.6,"tag":"","upg_le_2bales":0,"upgrades_bought":28}
+[Autoplay]   47.7 min  hex_level {"hex":160930,"level":2}
+[Autoplay]   47.8 min  hex_clean {"hex":160929,"n":54}
+[Autoplay]   47.8 min  hex_level {"hex":160929,"level":1}
+[Autoplay]  47.9 min cubes=12272 rate=21.36/s partscur=26 seeds=0 parts=0 hexes=54 lv=[54, 46, 41, 32, 21] robots={  } hub=2 task=far_walk goals=22 research= pos=(1456.2, 857.7, -728.6) esc=1
+[Autoplay]   48.2 min  hex_clean {"hex":40248,"n":55}
+[Autoplay]   48.2 min  hex_level {"hex":100295,"level":5}
+[Autoplay]   48.2 min  hex_level {"hex":25169,"level":4}
+[Autoplay]   48.2 min  hex_level {"hex":40248,"level":1}
+[Autoplay]   48.5 min  hex_level {"hex":160936,"level":2}
+[Autoplay]   48.5 min  hex_level {"hex":162009,"level":2}
+[Autoplay]   48.5 min  hex_clean {"hex":40518,"n":56}
+[Autoplay]   48.5 min  hex_level {"hex":40518,"level":1}
+[Autoplay]   48.6 min  hex_level {"hex":153090,"level":5}
+[q02] sample {"bale":8.8,"bales_sold":58,"card":"shuttle","card_bales":226.5,"card_cubes":2000.0,"cheapest_upg_bales":13.6,"cubes":12956.0,"hub":2,"parts":29.0,"robots":6,"scoopie_bales":56.4,"scoopie_parts":63.0,"t_min":48.7,"tag":"","upg_le_2bales":0,"upgrades_bought":28}
+[Autoplay]   48.8 min  hex_clean {"hex":100303,"n":57}
+[Autoplay]   48.8 min  hex_level {"hex":100303,"level":1}
+[Autoplay]   48.9 min  hex_clean {"hex":40521,"n":58}
+[Autoplay]   48.9 min  hex_level {"hex":40521,"level":1}
+[Autoplay]  48.9 min cubes=13549 rate=21.41/s partscur=32 seeds=0 parts=0 hexes=58 lv=[58, 48, 42, 35, 23] robots={  } hub=2 task=far_walk goals=22 research= pos=(1455.2, 858.5, -729.2) esc=1
+[Autoplay]   49.0 min  hex_clean {"hex":9535,"n":59}
+[Autoplay]   49.0 min  hex_level {"hex":9535,"level":1}
+[Autoplay]   49.1 min  hex_level {"hex":25025,"level":2}
+[Autoplay]   49.1 min  hex_level {"hex":9535,"level":2}
+[Autoplay]   49.3 min  hex_clean {"hex":162006,"n":60}
+[Autoplay]   49.3 min  hex_level {"hex":162006,"level":1}
+[Autoplay]   49.3 min  hex_level {"hex":160949,"level":3}
+[Autoplay]   49.4 min  hex_level {"hex":25025,"level":3}
+[Autoplay]   49.5 min  hex_level {"hex":161998,"level":3}
+[Autoplay]   49.5 min  hex_level {"hex":160951,"level":2}
+[Autoplay]   49.6 min  hex_level {"hex":160929,"level":2}
+[Autoplay]   49.6 min  hex_level {"hex":9535,"level":3}
+[Autoplay]   49.6 min  hex_clean {"hex":160935,"n":61}
+[Autoplay]   49.6 min  hex_level {"hex":160935,"level":1}
+[q02] sample {"bale":8.8,"bales_sold":58,"card":"shuttle","card_bales":226.5,"card_cubes":2000.0,"cheapest_upg_bales":13.6,"cubes":15199.0,"hub":2,"parts":37.0,"robots":6,"scoopie_bales":56.4,"scoopie_parts":63.0,"t_min":49.7,"tag":"","upg_le_2bales":0,"upgrades_bought":28}
+[Autoplay]   49.8 min  hex_clean {"hex":99762,"n":62}
+[Autoplay]   49.8 min  hex_level {"hex":99762,"level":1}
+[Autoplay]   49.9 min  hex_level {"hex":151944,"level":2}
+[Autoplay]  49.9 min cubes=15516 rate=32.90/s partscur=38 seeds=0 parts=0 hexes=62 lv=[62, 53, 46, 35, 23] robots={  } hub=2 task=far_walk goals=22 research= pos=(1454.9, 858.8, -729.4) esc=1
+[Autoplay]   50.0 min  hex_clean {"hex":160933,"n":63}
+[Autoplay]   50.0 min  hex_level {"hex":160933,"level":1}
+[Autoplay] stopping: game-minutes at 50.0 min
+exit 0
