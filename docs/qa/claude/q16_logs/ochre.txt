@@ -1,0 +1,39 @@
+[q16] planet ochre, 8 hub sites: [0, 1, 2, 3, 4, 5, 6, 7]
+[q16] hub 0 1/Old Haul Depot broken: surfaces 33, meshes 10, multimeshes 13 (1816 instances), materials 23, shadow casters 9, lights 0, particles 0, re-dress 170 ms
+[q16] hub 0 1/Old Haul Depot repairing: surfaces 98, meshes 18, multimeshes 26 (1474 instances), materials 24, shadow casters 13, lights 7, particles 0, re-dress 764 ms
+[q16] hub 0 1/Old Haul Depot restored: surfaces 95, meshes 17, multimeshes 19 (1570 instances), materials 20, shadow casters 12, lights 7, particles 0, re-dress 687 ms
+[q16] hub 1 2/The Fallen Wheel broken: surfaces 33, meshes 14, multimeshes 11 (1190 instances), materials 16, shadow casters 13, lights 0, particles 0, re-dress 305 ms
+[q16] hub 1 2/The Fallen Wheel repairing: surfaces 52, meshes 16, multimeshes 19 (517 instances), materials 23, shadow casters 14, lights 5, particles 0, re-dress 409 ms
+[q16] hub 1 2/The Fallen Wheel restored: surfaces 49, meshes 19, multimeshes 10 (304 instances), materials 21, shadow casters 17, lights 5, particles 0, re-dress 387 ms
+[q16] hub 2 3/Spring Terraces broken: surfaces 24, meshes 5, multimeshes 11 (890 instances), materials 18, shadow casters 5, lights 0, particles 0, re-dress 151 ms
+[q16] hub 2 3/Spring Terraces repairing: surfaces 47, meshes 12, multimeshes 19 (415 instances), materials 26, shadow casters 10, lights 6, particles 0, re-dress 269 ms
+[q16] hub 2 3/Spring Terraces restored: surfaces 44, meshes 12, multimeshes 12 (296 instances), materials 22, shadow casters 10, lights 6, particles 0, re-dress 287 ms
+[q16] hub 3 4/Bench Cut broken: surfaces 46, meshes 13, multimeshes 13 (1816 instances), materials 24, shadow casters 12, lights 0, particles 0, re-dress 239 ms
+[q16] hub 3 4/Bench Cut repairing: surfaces 95, meshes 20, multimeshes 25 (1369 instances), materials 31, shadow casters 16, lights 12, particles 0, re-dress 422 ms
+[q16] hub 3 4/Bench Cut restored: surfaces 90, meshes 19, multimeshes 17 (1409 instances), materials 19, shadow casters 15, lights 12, particles 0, re-dress 316 ms
+[q16] hub 4 5/Mirror Field broken: surfaces 34, meshes 10, multimeshes 13 (1816 instances), materials 23, shadow casters 9, lights 0, particles 0, re-dress 232 ms
+[q16] hub 4 5/Mirror Field repairing: surfaces 84, meshes 16, multimeshes 25 (1368 instances), materials 23, shadow casters 12, lights 9, particles 0, re-dress 343 ms
+[q16] hub 4 5/Mirror Field restored: surfaces 79, meshes 15, multimeshes 17 (1406 instances), materials 19, shadow casters 11, lights 9, particles 0, re-dress 337 ms
+[q16] hub 5 6/Truck Stop OH-7 broken: surfaces 27, meshes 10, multimeshes 11 (1190 instances), materials 20, shadow casters 9, lights 0, particles 0, re-dress 149 ms
+[q16] hub 5 6/Truck Stop OH-7 repairing: surfaces 46, meshes 10, multimeshes 19 (526 instances), materials 25, shadow casters 8, lights 6, particles 0, re-dress 255 ms
+[q16] hub 5 6/Truck Stop OH-7 restored: surfaces 41, meshes 10, multimeshes 11 (307 instances), materials 21, shadow casters 8, lights 6, particles 0, re-dress 271 ms
+[q16] hub 6 7/Slag Dunes broken: surfaces 43, meshes 12, multimeshes 13 (1816 instances), materials 24, shadow casters 11, lights 0, particles 0, re-dress 210 ms
+[q16] hub 6 7/Slag Dunes repairing: surfaces 93, meshes 18, multimeshes 25 (1365 instances), materials 31, shadow casters 14, lights 12, particles 0, re-dress 371 ms
+[q16] hub 6 7/Slag Dunes restored: surfaces 88, meshes 17, multimeshes 17 (1402 instances), materials 19, shadow casters 13, lights 12, particles 0, re-dress 292 ms
+[q16] hub 7 8/Sun-Glass Flats broken: surfaces 31, meshes 8, multimeshes 11 (890 instances), materials 19, shadow casters 7, lights 0, particles 0, re-dress 190 ms
+[q16] hub 7 8/Sun-Glass Flats repairing: surfaces 57, meshes 14, multimeshes 20 (432 instances), materials 34, shadow casters 12, lights 8, particles 0, re-dress 268 ms
+[q16] hub 7 8/Sun-Glass Flats restored: surfaces 53, meshes 14, multimeshes 12 (308 instances), materials 22, shadow casters 12, lights 8, particles 0, re-dress 246 ms
+[q16] most surfaces: hub 0 1/Old Haul Depot repairing (98)
+[q16] most materials: hub 7 8/Sun-Glass Flats repairing (34)
+[q16] most lights: hub 3 4/Bench Cut repairing (12)
+[q16] most particles: hub 0 1/Old Haul Depot broken (0)
+[q16] most mm_instances: hub 0 1/Old Haul Depot broken (1816)
+[q16] hub 0 1/Old Haul Depot broken -> restored: surfaces +62, materials -3, lights +7, particles +0
+[q16] hub 1 2/The Fallen Wheel broken -> restored: surfaces +16, materials +5, lights +5, particles +0
+[q16] hub 2 3/Spring Terraces broken -> restored: surfaces +20, materials +4, lights +6, particles +0
+[q16] hub 3 4/Bench Cut broken -> restored: surfaces +44, materials -5, lights +12, particles +0
+[q16] hub 4 5/Mirror Field broken -> restored: surfaces +45, materials -4, lights +9, particles +0
+[q16] hub 5 6/Truck Stop OH-7 broken -> restored: surfaces +14, materials +1, lights +6, particles +0
+[q16] hub 6 7/Slag Dunes broken -> restored: surfaces +45, materials -5, lights +12, particles +0
+[q16] hub 7 8/Sun-Glass Flats broken -> restored: surfaces +22, materials +3, lights +8, particles +0
+[q16] DONE

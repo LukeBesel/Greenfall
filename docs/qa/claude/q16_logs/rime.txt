@@ -1,0 +1,71 @@
+[q16] planet rime, 16 hub sites: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+[q16] hub 0 1/Drill Camp broken: surfaces 42, meshes 7, multimeshes 14 (39 instances), materials 24, shadow casters 7, lights 0, particles 0, re-dress 19 ms
+[q16] hub 0 1/Drill Camp repairing: surfaces 26, meshes 7, multimeshes 6 (7 instances), materials 18, shadow casters 7, lights 7, particles 0, re-dress 20 ms
+[q16] hub 0 1/Drill Camp restored: surfaces 28, meshes 8, multimeshes 6 (7 instances), materials 18, shadow casters 8, lights 7, particles 0, re-dress 22 ms
+[q16] hub 1 2/Thaw Springs broken: surfaces 36, meshes 10, multimeshes 15 (67 instances), materials 23, shadow casters 7, lights 0, particles 4, re-dress 41 ms
+[q16] hub 1 2/Thaw Springs repairing: surfaces 32, meshes 10, multimeshes 5 (13 instances), materials 23, shadow casters 7, lights 8, particles 4, re-dress 25 ms
+[q16] hub 1 2/Thaw Springs restored: surfaces 34, meshes 11, multimeshes 5 (13 instances), materials 19, shadow casters 8, lights 8, particles 4, re-dress 23 ms
+[q16] hub 2 3/Derrick Nine broken: surfaces 33, meshes 9, multimeshes 12 (59 instances), materials 21, shadow casters 9, lights 0, particles 0, re-dress 45 ms
+[q16] hub 2 3/Derrick Nine repairing: surfaces 29, meshes 7, multimeshes 5 (13 instances), materials 22, shadow casters 7, lights 9, particles 0, re-dress 24 ms
+[q16] hub 2 3/Derrick Nine restored: surfaces 31, meshes 8, multimeshes 5 (13 instances), materials 18, shadow casters 8, lights 9, particles 0, re-dress 24 ms
+[q16] hub 3 4/Lantern Lake broken: surfaces 31, meshes 8, multimeshes 12 (59 instances), materials 22, shadow casters 7, lights 0, particles 0, re-dress 42 ms
+[q16] hub 3 4/Lantern Lake repairing: surfaces 30, meshes 8, multimeshes 5 (13 instances), materials 23, shadow casters 7, lights 10, particles 0, re-dress 24 ms
+[q16] hub 3 4/Lantern Lake restored: surfaces 32, meshes 9, multimeshes 5 (13 instances), materials 19, shadow casters 8, lights 10, particles 0, re-dress 24 ms
+[q16] hub 4 5/Melt Works broken: surfaces 31, meshes 7, multimeshes 12 (59 instances), materials 21, shadow casters 7, lights 0, particles 4, re-dress 40 ms
+[q16] hub 4 5/Melt Works repairing: surfaces 29, meshes 7, multimeshes 5 (13 instances), materials 22, shadow casters 7, lights 10, particles 4, re-dress 23 ms
+[q16] hub 4 5/Melt Works restored: surfaces 31, meshes 8, multimeshes 5 (13 instances), materials 18, shadow casters 8, lights 10, particles 4, re-dress 36 ms
+[q16] hub 5 6/The Borehole broken: surfaces 33, meshes 8, multimeshes 12 (58 instances), materials 21, shadow casters 8, lights 0, particles 1, re-dress 45 ms
+[q16] hub 5 6/The Borehole repairing: surfaces 28, meshes 7, multimeshes 5 (13 instances), materials 21, shadow casters 7, lights 10, particles 1, re-dress 24 ms
+[q16] hub 5 6/The Borehole restored: surfaces 30, meshes 8, multimeshes 5 (13 instances), materials 18, shadow casters 8, lights 10, particles 1, re-dress 27 ms
+[q16] hub 6 7/Glasshouse Ridge broken: surfaces 33, meshes 7, multimeshes 12 (41 instances), materials 23, shadow casters 7, lights 0, particles 1, re-dress 43 ms
+[q16] hub 6 7/Glasshouse Ridge repairing: surfaces 33, meshes 7, multimeshes 8 (17 instances), materials 26, shadow casters 7, lights 10, particles 1, re-dress 24 ms
+[q16] hub 6 7/Glasshouse Ridge restored: surfaces 35, meshes 8, multimeshes 8 (17 instances), materials 22, shadow casters 8, lights 10, particles 1, re-dress 26 ms
+[q16] hub 7 8/Snowcat Depot broken: surfaces 38, meshes 7, multimeshes 15 (66 instances), materials 22, shadow casters 7, lights 0, particles 0, re-dress 53 ms
+[q16] hub 7 8/Snowcat Depot repairing: surfaces 37, meshes 7, multimeshes 8 (20 instances), materials 24, shadow casters 7, lights 10, particles 0, re-dress 24 ms
+[q16] hub 7 8/Snowcat Depot restored: surfaces 39, meshes 8, multimeshes 8 (20 instances), materials 20, shadow casters 8, lights 10, particles 0, re-dress 26 ms
+[q16] hub 8 9/Relay Ridge broken: surfaces 40, meshes 7, multimeshes 14 (61 instances), materials 27, shadow casters 7, lights 0, particles 0, re-dress 41 ms
+[q16] hub 8 9/Relay Ridge repairing: surfaces 38, meshes 7, multimeshes 7 (15 instances), materials 28, shadow casters 7, lights 9, particles 0, re-dress 25 ms
+[q16] hub 8 9/Relay Ridge restored: surfaces 40, meshes 8, multimeshes 7 (15 instances), materials 24, shadow casters 8, lights 9, particles 0, re-dress 22 ms
+[q16] hub 9 10/Cold Store broken: surfaces 36, meshes 7, multimeshes 12 (59 instances), materials 24, shadow casters 7, lights 0, particles 4, re-dress 39 ms
+[q16] hub 9 10/Cold Store repairing: surfaces 30, meshes 7, multimeshes 5 (13 instances), materials 23, shadow casters 7, lights 10, particles 4, re-dress 26 ms
+[q16] hub 9 10/Cold Store restored: surfaces 32, meshes 8, multimeshes 5 (13 instances), materials 19, shadow casters 8, lights 10, particles 4, re-dress 28 ms
+[q16] hub 10 11/Mess Hall broken: surfaces 41, meshes 10, multimeshes 15 (68 instances), materials 27, shadow casters 7, lights 0, particles 4, re-dress 43 ms
+[q16] hub 10 11/Mess Hall repairing: surfaces 33, meshes 10, multimeshes 5 (13 instances), materials 24, shadow casters 7, lights 8, particles 4, re-dress 27 ms
+[q16] hub 10 11/Mess Hall restored: surfaces 35, meshes 11, multimeshes 5 (13 instances), materials 20, shadow casters 8, lights 8, particles 4, re-dress 23 ms
+[q16] hub 11 12/Ice Road Halt broken: surfaces 43, meshes 7, multimeshes 15 (66 instances), materials 26, shadow casters 7, lights 0, particles 0, re-dress 44 ms
+[q16] hub 11 12/Ice Road Halt repairing: surfaces 38, meshes 7, multimeshes 8 (20 instances), materials 26, shadow casters 7, lights 10, particles 0, re-dress 25 ms
+[q16] hub 11 12/Ice Road Halt restored: surfaces 40, meshes 8, multimeshes 8 (20 instances), materials 22, shadow casters 8, lights 10, particles 0, re-dress 25 ms
+[q16] hub 12 13/North Shaft broken: surfaces 38, meshes 8, multimeshes 12 (59 instances), materials 24, shadow casters 8, lights 0, particles 1, re-dress 42 ms
+[q16] hub 12 13/North Shaft repairing: surfaces 29, meshes 7, multimeshes 5 (13 instances), materials 22, shadow casters 7, lights 10, particles 1, re-dress 25 ms
+[q16] hub 12 13/North Shaft restored: surfaces 31, meshes 8, multimeshes 5 (13 instances), materials 19, shadow casters 8, lights 10, particles 1, re-dress 25 ms
+[q16] hub 13 14/Ferry Cut broken: surfaces 36, meshes 8, multimeshes 12 (59 instances), materials 25, shadow casters 7, lights 0, particles 0, re-dress 48 ms
+[q16] hub 13 14/Ferry Cut repairing: surfaces 31, meshes 8, multimeshes 5 (13 instances), materials 24, shadow casters 7, lights 10, particles 0, re-dress 23 ms
+[q16] hub 13 14/Ferry Cut restored: surfaces 33, meshes 9, multimeshes 5 (13 instances), materials 20, shadow casters 8, lights 10, particles 0, re-dress 24 ms
+[q16] hub 14 15/Weather Hut broken: surfaces 45, meshes 7, multimeshes 14 (61 instances), materials 28, shadow casters 7, lights 0, particles 0, re-dress 42 ms
+[q16] hub 14 15/Weather Hut repairing: surfaces 39, meshes 7, multimeshes 7 (15 instances), materials 27, shadow casters 7, lights 9, particles 0, re-dress 25 ms
+[q16] hub 14 15/Weather Hut restored: surfaces 41, meshes 8, multimeshes 7 (15 instances), materials 23, shadow casters 8, lights 9, particles 0, re-dress 24 ms
+[q16] hub 15 16/Pipe Bend broken: surfaces 38, meshes 9, multimeshes 12 (52 instances), materials 24, shadow casters 9, lights 0, particles 0, re-dress 44 ms
+[q16] hub 15 16/Pipe Bend repairing: surfaces 30, meshes 7, multimeshes 5 (13 instances), materials 23, shadow casters 7, lights 9, particles 0, re-dress 25 ms
+[q16] hub 15 16/Pipe Bend restored: surfaces 32, meshes 8, multimeshes 5 (13 instances), materials 19, shadow casters 8, lights 9, particles 0, re-dress 27 ms
+[q16] most surfaces: hub 14 15/Weather Hut broken (45)
+[q16] most materials: hub 8 9/Relay Ridge repairing (28)
+[q16] most lights: hub 3 4/Lantern Lake repairing (10)
+[q16] most particles: hub 1 2/Thaw Springs broken (4)
+[q16] most mm_instances: hub 10 11/Mess Hall broken (68)
+[q16] hub 0 1/Drill Camp broken -> restored: surfaces -14, materials -6, lights +7, particles +0
+[q16] hub 1 2/Thaw Springs broken -> restored: surfaces -2, materials -4, lights +8, particles +0
+[q16] hub 2 3/Derrick Nine broken -> restored: surfaces -2, materials -3, lights +9, particles +0
+[q16] hub 3 4/Lantern Lake broken -> restored: surfaces +1, materials -3, lights +10, particles +0
+[q16] hub 4 5/Melt Works broken -> restored: surfaces +0, materials -3, lights +10, particles +0
+[q16] hub 5 6/The Borehole broken -> restored: surfaces -3, materials -3, lights +10, particles +0
+[q16] hub 6 7/Glasshouse Ridge broken -> restored: surfaces +2, materials -1, lights +10, particles +0
+[q16] hub 7 8/Snowcat Depot broken -> restored: surfaces +1, materials -2, lights +10, particles +0
+[q16] hub 8 9/Relay Ridge broken -> restored: surfaces +0, materials -3, lights +9, particles +0
+[q16] hub 9 10/Cold Store broken -> restored: surfaces -4, materials -5, lights +10, particles +0
+[q16] hub 10 11/Mess Hall broken -> restored: surfaces -6, materials -7, lights +8, particles +0
+[q16] hub 11 12/Ice Road Halt broken -> restored: surfaces -3, materials -4, lights +10, particles +0
+[q16] hub 12 13/North Shaft broken -> restored: surfaces -7, materials -5, lights +10, particles +0
+[q16] hub 13 14/Ferry Cut broken -> restored: surfaces -3, materials -5, lights +10, particles +0
+[q16] hub 14 15/Weather Hut broken -> restored: surfaces -4, materials -5, lights +9, particles +0
+[q16] hub 15 16/Pipe Bend broken -> restored: surfaces -6, materials -5, lights +9, particles +0
+[q16] DONE
