@@ -1,0 +1,7 @@
+[ui-audit] screen workbench/patch: 53 texts/buttons, 12 focusable
+[ui-audit] screen workbench/build: 22 texts/buttons, 3 focusable
+[ui-audit] screen workbench/research: 33 texts/buttons, 4 focusable
+[ui-audit] screen workbench/contracts: 11 texts/buttons, 1 focusable
+[ui-audit] screen botbay: 19 texts/buttons, 5 focusable
+[ui-audit] CLIPPED workbench workbench/patch pseudo 1280x720@1.25 row launch_pad ScrollContainer/VBoxContainer/Button/HBoxContainer/Label "[Mķ ÎÎ Ĝļîðé ~]" at 132,225 65x22  wants 80 px, has 65   [x2; pseudo; e.g. workbench/patch pseudo 1280x720@1.25 row launch_pad, workbench/patch pseudo 1280x800@1.25 row launch_pad]
+[ui-audit] done: 2 issues (1 places)

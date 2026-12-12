@@ -1,0 +1,6 @@
+[ui-audit] screen workbench/patch: 53 texts/buttons, 12 focusable
+[ui-audit] screen workbench/build: 22 texts/buttons, 3 focusable
+[ui-audit] screen workbench/research: 33 texts/buttons, 4 focusable
+[ui-audit] screen workbench/contracts: 11 texts/buttons, 1 focusable
+[ui-audit] screen locker: 5 texts/buttons, 1 focusable
+[ui-audit] done: 0 issues (0 places)
