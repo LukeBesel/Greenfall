@@ -1,0 +1,14 @@
+[vd29] hex 25026: 5 soil slots, 25.6 m from Lumi; Lumi moved to 6 m from its centre (forced)
+[vd29] STATE before cleanup: hex 25026 level 0 clean false plants 0 | cubes 0.00 parts 0.00 | hexes_cleaned 0 hex_lvl_1 0 hex_lvl_2 0 hex_level_ups 0 plants_sprouted 0 | Lumi level 1 xp total 0 | lumi at 6.0 m from the hex
+[vd29] STATE cleaned, 200 pieces taken: hex 25026 level 1 clean true plants 0 | cubes 246.75 parts 1.00 | hexes_cleaned 1 hex_lvl_1 1 hex_lvl_2 0 hex_level_ups 1 plants_sprouted 0 | Lumi level 1 xp total 55 | lumi at 6.0 m from the hex
+[vd29]   event t 8.7 cubes now 121.75
+[vd29]   event t 8.7 toast [story] Hex clean. Green can grow here now.
+[vd29]   event t 8.7 cubes now 221.75
+[vd29]   event t 8.9 toast [story] Achievement: Clean Slate. Clean your first hex.
+[vd29]   event t 9.5 cubes now 246.75
+[vd29]   event t 9.5 toast [reward] Hex Lv 1  Clean.   +25 cubes
+[vd29]   event t 9.5 hex_level_changed 25026 -> 1
+[vd29] STATE first greenery at +159.0 game s: hex 25026 level 2 clean true plants 1 | cubes 246.75 parts 1.00 | hexes_cleaned 1 hex_lvl_1 1 hex_lvl_2 1 hex_level_ups 2 plants_sprouted 1 | Lumi level 1 xp total 70 | lumi at 6.0 m from the hex
+[vd29] STATE end of watch (+179.3 game s, level at load 1): hex 25026 level 2 clean true plants 1 | cubes 246.75 parts 1.00 | hexes_cleaned 1 hex_lvl_1 1 hex_lvl_2 1 hex_level_ups 2 plants_sprouted 1 | Lumi level 1 xp total 70 | lumi at 6.0 m from the hex
+[vd29] level changes of hex 25026 this run: 1 ["t 170.5 hex_level_changed 25026 -> 2"]
+[vd29]   event t 170.5 hex_level_changed 25026 -> 2
