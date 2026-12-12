@@ -1,0 +1,25 @@
+[vd28] spawned VD28-0 at cell 25047 (149 m from the depot cell), load [1000.0, 1010.0], routed to the depot: true, mode to_depot
+[vd28] spawned VD28-1 at cell 25179 (151 m from the depot cell), load [1100.0, 1110.0], routed to the depot: true, mode to_depot
+[vd28] spawned VD28-2 at cell 25183 (141 m from the depot cell), load [1200.0, 1210.0], routed to the depot: true, mode to_depot
+[vd28] mode CONTROL (no trip); loads worth 6630.00 raw, 2071.88 at the home trade rate 0.312; robots 3
+[vd28] t   0.00 mark 'start': Lumi at site (-0, 0), wallet 0.00, sales so far 0
+[vd28]     VD28-0 haulbug near mode to_depot load [1000.0, 1010.0] at site (-113.1, 97.9) hauled 0
+[vd28]     VD28-1 haulbug near mode to_depot load [1100.0, 1110.0] at site (114.2, -99.1) hauled 0
+[vd28]     VD28-2 haulbug near mode to_depot load [1200.0, 1210.0] at site (12.7, -140.4) hauled 0
+[vd28] t   4.01 mark 'leave': Lumi at site (-0, 0), wallet 0.00, sales so far 0
+[vd28]     VD28-0 haulbug near mode to_depot load [1000.0, 1010.0] at site (-94.8, 107.2) hauled 0
+[vd28]     VD28-1 haulbug near mode to_depot load [1100.0, 1110.0] at site (96.9, -104.9) hauled 0
+[vd28]     VD28-2 haulbug near mode to_depot load [1200.0, 1210.0] at site (-4.5, -144.0) hauled 0
+[vd28] t  19.00 mark 'control at the same time as leaving away': Lumi at site (-0, 0), wallet 0.00, sales so far 0
+[vd28]     VD28-0 haulbug near mode to_depot load [1000.0, 1010.0] at site (-24.2, 124.1) hauled 0
+[vd28]     VD28-1 haulbug near mode to_depot load [1100.0, 1110.0] at site (22.0, -136.3) hauled 0
+[vd28]     VD28-2 haulbug near mode to_depot load [1200.0, 1210.0] at site (-55.4, -101.5) hauled 0
+[vd28]   t  43.47 sale by a Haul Bug 753.12 (Lumi home)
+[vd28]   t  43.98 sale by a Haul Bug 628.12 (Lumi home)
+[vd28]   t  64.40 sale by a Haul Bug 690.62 (Lumi home)
+[vd28] t  67.90 mark 'end': Lumi at site (-0, 0), wallet 2071.88, sales so far 3
+[vd28]     VD28-0 haulbug near mode idle load [] at site (-5.0, 2.9) hauled 2
+[vd28]     VD28-1 haulbug near mode idle load [] at site (-3.7, 1.5) hauled 2
+[vd28]     VD28-2 haulbug near mode idle load [] at site (-5.2, -2.0) hauled 2
+[vd28] result: 3 sales ["hauler 753.12 @43.5s (home)", "hauler 628.12 @44.0s (home)", "hauler 690.62 @64.4s (home)"], total 2071.88, wallet +2071.88, expected 2071.88 in 3 sales; hauled ["VD28-0 2", "VD28-1 2", "VD28-2 2"]
+[vd28] PASS

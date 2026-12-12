@@ -1,0 +1,43 @@
+[vd28] spawned VD28-0 at cell 6299 (56 m from the depot cell), load [1000.0, 1010.0], routed to the depot: true, mode to_depot
+[vd28] spawned VD28-1 at cell 25025 (45 m from the depot cell), load [1100.0, 1110.0], routed to the depot: true, mode to_depot
+[vd28] spawned VD28-2 at cell 25162 (45 m from the depot cell), load [1200.0, 1210.0], routed to the depot: true, mode to_depot
+[vd28] mode TRIP to hub 1 for 40 s; loads worth 6630.00 raw, 2071.88 at the home trade rate 0.312; robots 3
+[vd28] t   0.00 mark 'start': Lumi at site (-0, 0), wallet 0.00, sales so far 0
+[vd28]     VD28-0 haulbug near mode to_depot load [1000.0, 1010.0] at site (-52.3, -19.0) hauled 0
+[vd28]     VD28-1 haulbug near mode to_depot load [1100.0, 1110.0] at site (-43.5, 11.9) hauled 0
+[vd28]     VD28-2 haulbug near mode to_depot load [1200.0, 1210.0] at site (43.5, -11.9) hauled 0
+[vd28] t   4.01 mark 'leave': Lumi at site (-0, 0), wallet 0.00, sales so far 0
+[vd28]     VD28-0 haulbug near mode to_depot load [1000.0, 1010.0] at site (-33.2, -12.0) hauled 0
+[vd28]     VD28-1 haulbug near mode to_depot load [1100.0, 1110.0] at site (-24.5, 14.7) hauled 0
+[vd28]     VD28-2 haulbug near mode to_depot load [1200.0, 1210.0] at site (26.5, -15.0) hauled 0
+[vd28]   t  10.23 sale by a Haul Bug 628.12 (Lumi flying out)
+[vd28]   t  10.49 sale by a Haul Bug 690.62 (Lumi flying out)
+[vd28]   t  10.75 sale by a Haul Bug 753.12 (Lumi flying out)
+[hop] hub 0 -> 1: ok
+[vd28] t  11.18 mark 'landed away (hop ok)': Lumi at site (-167, 148), wallet 2071.88, sales so far 3
+[vd28]     VD28-0 haulbug far mode idle load [] at site (-5.8, 4.6) hauled 2
+[vd28]     VD28-1 haulbug far mode idle load [] at site (-4.8, 3.2) hauled 2
+[vd28]     VD28-2 haulbug far mode idle load [] at site (-5.4, -0.2) hauled 2
+[vd28] t  44.00 mark 'leaving away': Lumi at site (-167, 148), wallet 2071.88, sales so far 3
+[vd28]     VD28-0 haulbug far mode idle load [] at site (-5.8, 4.6) hauled 2
+[vd28]     VD28-1 haulbug far mode idle load [] at site (-4.8, 3.2) hauled 2
+[vd28]     VD28-2 haulbug far mode idle load [] at site (-5.4, -0.2) hauled 2
+[hop] hub 1 -> 0: ok
+[vd28] t  44.95 mark 'back home (hop ok)': Lumi at site (4, -4), wallet 2071.88, sales so far 3
+[vd28]     VD28-0 haulbug far mode idle load [] at site (-5.8, 4.6) hauled 2
+[vd28]     VD28-1 haulbug far mode idle load [] at site (-4.8, 3.2) hauled 2
+[vd28]     VD28-2 haulbug far mode idle load [] at site (-5.4, -0.2) hauled 2
+[vd28] t  45.02 mark 'back home, first frame': Lumi at site (4, -4), wallet 2071.88, sales so far 3
+[vd28]     VD28-0 haulbug far mode idle load [] at site (-5.8, 4.6) hauled 2
+[vd28]     VD28-1 haulbug far mode idle load [] at site (-4.8, 3.2) hauled 2
+[vd28]     VD28-2 haulbug far mode idle load [] at site (-5.4, -0.2) hauled 2
+[vd28] t  49.95 mark 'back home +5 s': Lumi at site (4, -4), wallet 2071.88, sales so far 3
+[vd28]     VD28-0 haulbug near mode idle load [] at site (-5.8, 4.6) hauled 2
+[vd28]     VD28-1 haulbug near mode idle load [] at site (-4.8, 3.2) hauled 2
+[vd28]     VD28-2 haulbug near mode idle load [] at site (-5.4, -0.2) hauled 2
+[vd28] t  52.95 mark 'end': Lumi at site (4, -4), wallet 2071.88, sales so far 3
+[vd28]     VD28-0 haulbug near mode idle load [] at site (-5.8, 4.6) hauled 2
+[vd28]     VD28-1 haulbug near mode idle load [] at site (-4.8, 3.2) hauled 2
+[vd28]     VD28-2 haulbug near mode idle load [] at site (-5.4, -0.2) hauled 2
+[vd28] result: 3 sales ["hauler 628.12 @10.2s (flying out)", "hauler 690.62 @10.5s (flying out)", "hauler 753.12 @10.8s (flying out)"], total 2071.88, wallet +2071.88, expected 2071.88 in 3 sales; hauled ["VD28-0 2", "VD28-1 2", "VD28-2 2"]
+[vd28] PASS
