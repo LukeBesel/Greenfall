@@ -1,0 +1,19 @@
+[q08] planet rime: 16 hops [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 0]
+[q08] site 1 Thaw Springs (from 0): PASS  least clearance 7.0 m, nose 1.00, pad sky clear to 40 m, Lumi 5.4 m from pad, ground under the pad -0.00 m; pad at dir (-0.7417, 0.5996, -0.3007) yaw 0 deg
+[q08] site 2 Derrick Nine (from 1): PASS  least clearance 7.1 m, nose 1.00, pad sky clear to 40 m, Lumi 5.4 m from pad, ground under the pad -0.00 m; pad at dir (0.4412, 0.7867, 0.4319) yaw -0 deg
+[q08] site 3 Lantern Lake (from 2): PASS  least clearance 7.3 m, nose 1.00, pad sky clear to 40 m, Lumi 5.4 m from pad, ground under the pad -0.00 m; pad at dir (-0.4256, -0.6508, -0.6288) yaw -0 deg
+[q08] site 4 Melt Works (from 3): PASS  least clearance 7.4 m, nose 1.00, pad sky clear to 40 m, Lumi 5.4 m from pad, ground under the pad -0.00 m; pad at dir (-0.7805, -0.3569, 0.5133) yaw 0 deg
+[q08] site 5 The Borehole (from 4): PASS  least clearance 7.1 m, nose 1.00, pad sky clear to 40 m, Lumi 5.4 m from pad, ground under the pad +0.00 m; pad at dir (0.2357, 0.3391, -0.9107) yaw -0 deg
+[q08] site 6 Glasshouse Ridge (from 5): PASS  least clearance 7.1 m, nose 1.00, pad sky clear to 40 m, Lumi 5.4 m from pad, ground under the pad +0.00 m; pad at dir (0.0155, -0.2045, 0.9787) yaw 0 deg
+[q08] site 7 Snowcat Depot (from 6): PASS  least clearance 7.1 m, nose 1.00, pad sky clear to 40 m, Lumi 5.4 m from pad, ground under the pad -0.00 m; pad at dir (0.7361, -0.4902, -0.4667) yaw 0 deg
+[q08] site 8 Relay Ridge (from 7): PASS  least clearance 7.2 m, nose 1.00, pad sky clear to 40 m, Lumi 5.4 m from pad, ground under the pad +nan m; pad at dir (-0.0772, -0.9929, 0.0901) yaw 0 deg
+[q08] site 9 Cold Store (from 8): PASS  least clearance 7.0 m, nose 1.00, pad sky clear to 40 m, Lumi 5.4 m from pad, ground under the pad +0.00 m; pad at dir (-0.5165, 0.7563, 0.4016) yaw 0 deg
+[q08] site 10 Mess Hall (from 9): PASS  least clearance 7.0 m, nose 1.00, pad sky clear to 40 m, Lumi 5.4 m from pad, ground under the pad +0.00 m; pad at dir (-0.1481, 0.8956, -0.4195) yaw 0 deg
+[q08] site 11 Ice Road Halt (from 10): PASS  least clearance 7.0 m, nose 1.00, pad sky clear to 40 m, Lumi 5.4 m from pad, ground under the pad -0.00 m; pad at dir (-0.8365, -0.1457, -0.5283) yaw 0 deg
+[q08] site 12 North Shaft (from 11): PASS  least clearance 7.6 m, nose 1.00, pad sky clear to 40 m, Lumi 5.4 m from pad, ground under the pad +0.00 m; pad at dir (0.6491, -0.0272, 0.7602) yaw 0 deg
+[q08] site 13 Ferry Cut (from 12): PASS  least clearance 7.7 m, nose 1.00, pad sky clear to 40 m, Lumi 5.4 m from pad, ground under the pad +nan m; pad at dir (0.8868, 0.4314, 0.1659) yaw -0 deg
+[q08] site 14 Weather Hut (from 13): PASS  least clearance 7.0 m, nose 1.00, pad sky clear to 40 m, Lumi 5.4 m from pad, ground under the pad +0.00 m; pad at dir (0.1730, -0.7887, -0.5900) yaw -0 deg
+[q08] site 15 Pipe Bend (from 14): PASS  least clearance 8.0 m, nose 1.00, pad sky clear to 40 m, Lumi 5.4 m from pad, ground under the pad +0.00 m; pad at dir (0.4632, 0.8746, -0.1432) yaw 0 deg
+[q08] site 0 Drill Camp (from 15): PASS  least clearance 7.3 m, nose 1.00, pad sky clear to 40 m, Lumi 5.4 m from pad, ground under the pad +0.00 m; pad at dir (0.6980, -0.5778, 0.4230) yaw -0 deg
+[q08] least clearance on rime: site 1 Thaw Springs, 7.0 m
+[q08] PASS (0 of 16 sites flagged)
