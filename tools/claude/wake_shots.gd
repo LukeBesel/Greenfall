@@ -10,7 +10,8 @@ extends RefCounted
 ##     --wake-shots=/abs/dir [--wake-shots-from=console|works] [--wake-shots-at=3,6,9]
 ## --wake-shots-from: console (default): Lumi at the landmark's wake console, facing the wake;
 ##   works: Lumi on open ground --wake-shots-dist m (16) from it, on the pad's side, facing it.
-## --wake-shots-aim=move|landmark, --wake-shots-yaw=DEG, --wake-shots-wait=S (35).
+## --wake-shots-aim=move|landmark, --wake-shots-yaw=DEG, --wake-shots-wait=S (35),
+## --wake-shots-around=DEG (works view: swing the stand point round the focus).
 ## Writes DIR/<base>_<from>_<n>_<label>.png and [wake-shots] lines; quits when done.
 ## Started by the wake helpers (fairground_wake.gd ...) when the flag is given.
 
@@ -67,8 +68,13 @@ static func _run(helper: Node3D, c: BaseCharacter) -> void:
 		var up: Vector3 = focus.normalized()
 		var to_pad: Vector3 = pad - focus
 		to_pad = (to_pad - up * to_pad.dot(up)).normalized()
+		# --wake-shots-around=DEG: swing the stand point round the focus (from the pad's side).
+		to_pad = to_pad.rotated(up, deg_to_rad(DevHooks.get_f("wake-shots-around", 0.0)))
 		var want: Vector3 = focus + to_pad * DevHooks.get_f("wake-shots-dist", 16.0)
 		stand = tr_.open_spot(want) if tr_ else want
+		var ax: Vector3 = helper.global_transform.basis.z
+		ax = (ax - up * ax.dot(up)).normalized()
+		print("[wake-shots] stand %.1f m off where asked; the view is %.0f deg off the helper's +z" % [stand.distance_to(want), rad_to_deg(ax.signed_angle_to(-to_pad, up))])
 		aim = focus
 	else:
 		stand = tr_.open_spot(foot) if tr_ else foot
