@@ -1,0 +1,6 @@
+[q08] planet rime: 3 hops [8, 13, 0]
+[q08] site 8 Relay Ridge (from 0): PASS  least clearance 7.1 m, nose 1.00, pad sky clear to 40 m, Lumi 5.4 m from pad, ground under the pad -0.00 m; pad at dir (-0.0772, -0.9929, 0.0901) yaw 0 deg
+[q08] site 13 Ferry Cut (from 8): PASS  least clearance 7.5 m, nose 1.00, pad sky clear to 40 m, Lumi 5.4 m from pad, ground under the pad +0.00 m; pad at dir (0.8868, 0.4314, 0.1659) yaw -0 deg
+[q08] site 0 Drill Camp (from 13): PASS  least clearance 7.4 m, nose 1.00, pad sky clear to 40 m, Lumi 5.4 m from pad, ground under the pad +0.00 m; pad at dir (0.6980, -0.5778, 0.4230) yaw -0 deg
+[q08] least clearance on rime: site 8 Relay Ridge, 7.1 m
+[q08] PASS (0 of 3 sites flagged)

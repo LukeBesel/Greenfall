@@ -80,7 +80,44 @@ func run(tree: SceneTree) -> void:
 		var dq := PhysicsRayQueryParameters3D.create(pad.origin + up * 12.0, pad.origin - up * 6.0)
 		dq.exclude = ex
 		var dh: Dictionary = space.intersect_ray(dq)
+		if dh.is_empty():
+			# A ray straight down a vertex or edge of a trimesh can slip through (seen on Rime 8 and 13, where
+			# rays 5 cm off the middle, or from 1 m up, all hit). Try 5 cm off before calling it a hole.
+			for o: Vector3 in [Vector3(0.05, 0, 0), Vector3(0, 0, 0.05), Vector3(-0.05, 0, -0.05)]:
+				var oq := PhysicsRayQueryParameters3D.create(pad * o + up * 12.0, pad * o - up * 6.0)
+				oq.exclude = ex
+				dh = space.intersect_ray(oq)
+				if not dh.is_empty():
+					break
 		var deck: float = ((dh["position"] as Vector3) - pad.origin).dot(up) if not dh.is_empty() else NAN
+		var deck_note := ""
+		if is_nan(deck):
+			# Nothing solid within 6 m under the pad: look 80 m down and name what is there (a hole or no collider).
+			var dq2 := PhysicsRayQueryParameters3D.create(pad.origin + up * 12.0, pad.origin - up * 80.0)
+			dq2.exclude = ex
+			var dh2: Dictionary = space.intersect_ray(dq2)
+			if dh2.is_empty():
+				deck_note = ("nothing solid under the pad down to 80 m (the ship stands on no collider)")
+			else:
+				deck_note = ("nothing solid under the pad for %.1f m (first: %s)" % [-((dh2["position"] as Vector3) - pad.origin).dot(up), str((dh2["collider"] as Node).get_path()) if dh2["collider"] is Node else "?"])
+		if deck_note != "":
+			# Where round the pad is there ground? Rays every 2 m out to 10 m on 8 headings, and from 1 m up only.
+			var rows: Array[String] = []
+			for r_m: float in [0.0, 2.0, 4.0, 6.0, 10.0]:
+				var hits := 0
+				var tot := 0
+				for k in 8:
+					var a := TAU * k / 8.0
+					var at2: Vector3 = pad * Vector3(cos(a) * r_m, 0.0, sin(a) * r_m)
+					for top: float in [1.0, 12.0]:
+						var rq := PhysicsRayQueryParameters3D.create(at2 + up * top, at2 - up * 6.0)
+						rq.exclude = ex
+						rq.hit_back_faces = true
+						tot += 1
+						if not space.intersect_ray(rq).is_empty():
+							hits += 1
+				rows.append("%.0fm %d/%d" % [r_m, hits, tot])
+			print("[q08]   ground rays round site %d's pad (hits/rays): %s" % [to_i, ", ".join(rows)])
 		var overlap: Array[String] = []
 		if ship:
 			var sq := PhysicsShapeQueryParameters3D.new()
@@ -94,6 +131,8 @@ func run(tree: SceneTree) -> void:
 					overlap.append(nm)
 		var lumi_d: float = p.global_position.distance_to(pad.origin)
 		var bad: Array[String] = []
+		if deck_note != "":
+			bad.append(deck_note)
 		if not ok:
 			bad.append("hop refused")
 		if hop.clear_min < MIN_CLEAR_M:
