@@ -27,6 +27,7 @@ extends CanvasLayer
 ##                      compare the state after the test with it (exit 1 on a difference); --bench-diff lists
 ##                      the keys; --bench-fault keeps what the route did (the check must fail);
 ##                      --bench-shot=PNG (rendered) saves the card
+##   --bench-crew=F     late case only: the crew's counts x F (0 = no robots; profiling, docs/qa/claude/q05.md)
 
 ## True from the moment the state is taken until it is back: nothing may be saved meanwhile.
 static var active: bool = false
@@ -264,9 +265,10 @@ func _prepare_late(so: SliceOrbit) -> void:
 	var crew: SphereCrew = so.crews.crew if so.crews else null
 	var around: PackedInt32Array = g.grid.cells_around(g.start_cell(), 2)
 	var k: int = 0
+	var crew_x: float = maxf(0.0, DevHooks.get_f("bench-crew", 1.0))
 	if crew:
 		for spec: Array in LATE_CREW:
-			for i: int in int(spec[1]):
+			for i: int in int(round(float(spec[1]) * crew_x)):
 				crew.spawn(str(spec[0]), 0, around[(k + 1) % around.size()], g.start_cell(), "Bench-%d" % k)
 				k += 1
 	# So much cleaned at once sets off the game's own moments (a base levelling up, a story beat),

@@ -168,8 +168,12 @@ func _set_hub(i: int) -> void:
 	if i >= 0:
 		global_transform = so.globe.sites[i]["transform"]
 		for key: String in _hosts:
+			var h: int = Hitch.t()
 			_build(key)
+			Hitch.mark("hub frame " + key, h)
+	var hc: int = Hitch.t()
 	hub_changed.emit(i)
+	Hitch.mark("hub frame changed signal", hc)
 	print("[hubframe] %s" % ("hub %d" % i if i >= 0 else "asleep (between hubs)"))
 
 
