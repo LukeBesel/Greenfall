@@ -495,6 +495,13 @@ func _input(event: InputEvent) -> void:
 		close_screen()
 		get_viewport().set_input_as_handled()
 		return
+	# [claude Q07] Nothing focused (a click on empty glass, or the focused row was freed): the first
+	# D-pad press puts the focus back on the tab's default control instead of doing nothing.
+	if get_viewport().gui_get_focus_owner() == null and (event.is_action_pressed("ui_down") or event.is_action_pressed("ui_up") \
+			or event.is_action_pressed("ui_left") or event.is_action_pressed("ui_right")):
+		_focus_default()
+		get_viewport().set_input_as_handled()
+		return
 	if solo == "" and (event.is_action_pressed("ui_tab_next") or event.is_action_pressed("ui_tab_prev")):
 		var order: Array[String] = []
 		for t: Dictionary in TABS:
