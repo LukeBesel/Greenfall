@@ -3,10 +3,11 @@ extends Node3D
 ## Tank Hill's water coming back (issue 98, V03): the covered reservoir's level gauge and the valve
 ## on its main to the pump house. No watering mechanic: it only shows the flow.
 ##
-## The gauge is the old float-and-board kind: a tall graduated board on two posts at the reservoir
-## roof's front-west corner (turned to face both the yard and the Hill Tank's console), a pulley at
-## its head, a cable from the float in the reservoir (through a sleeve in the roof) over the pulley
-## to a weighted pointer that slides on the board. As the water rises the float lifts and the pointer
+## The gauge is the old float-and-board kind: a tall graduated board on two posts on the ground at
+## the reservoir's front-west corner, its back to the wall (facing the street towards the Hill Tank's
+## console, and the yard side on the slant), a pulley at its head, a cable from the float in the
+## reservoir (through a sleeve in the roof) over the pulley to a weighted pointer that slides on the
+## board. Low enough to sit in the play camera's view below the objective card. As the water rises the float lifts and the pointer
 ## comes DOWN: the board's red band (empty) is at the top, its green band (full) low down.
 ##
 ## Asleep (broken): the pointer rests at the top in the red, the valve's handwheel is shut with its
@@ -33,16 +34,18 @@ const T_FILL0: float = 4.0
 const T_FILL1: float = 10.6
 const FAR_M: float = 160.0
 
-const BOARD_Y0: float = 0.4    # board bottom above the roof
+const BOARD_Y0: float = 0.5    # board bottom above the ground
 const BOARD_H: float = 4.0
-const PTR_EMPTY: float = 3.85  # pointer height (above the roof) when empty: in the red band
-const PTR_FULL: float = 1.1    # ...when full: in the green band
+const PTR_EMPTY: float = 3.95  # pointer height when empty: in the red band
+const PTR_FULL: float = 1.2    # ...when full: in the green band
 const PULLEY_Y: float = 4.75
 const PULLEY_R: float = 0.24
 const DIAL_DEG: float = 210.0  # working pressure
 ## The dial faces out to the side of the main (its -x in the valve's frame: west, to the yard path).
 const DIAL_XF: Transform3D = Transform3D(Basis(Vector3(0, 0, 1), Vector3(0, 1, 0), Vector3(-1, 0, 0)), Vector3.ZERO)
 
+## Where the float cable goes into the reservoir (gauge frame): a sleeve on the roof behind the board.
+var sleeve := Vector3(0.3, 1.9, -1.2)
 var played: int = 0
 var t: float = DURATION
 var playing: bool = false
@@ -50,7 +53,7 @@ var playing: bool = false
 var _state: String = "broken"
 var _calm: bool = false
 var _clunked: bool = false
-var _gauge: Node3D        # on the roof, board facing its +z
+var _gauge: Node3D        # on the ground, board facing its +z
 var _pointer: Node3D
 var _pulley: Node3D
 var _cable_a: MeshInstance3D   # pointer -> pulley (front)
@@ -61,8 +64,8 @@ var _chain: MeshInstance3D
 var _all: Array[MeshInstance3D] = []
 
 
-## gauge_xf / valve_xf: where the gauge (on the roof, y = roof top) and the valve (on the pipe's axis)
-## stand, in this node's frame.
+## gauge_xf / valve_xf: where the gauge (on the ground, board facing its +z) and the valve (on the
+## pipe's axis) stand, in this node's frame. Set `sleeve` first.
 func setup(seed_: int, gauge_xf: Transform3D, valve_xf: Transform3D) -> void:
 	_gauge = Node3D.new()
 	_gauge.name = "LevelGauge"
@@ -73,7 +76,8 @@ func setup(seed_: int, gauge_xf: Transform3D, valve_xf: Transform3D) -> void:
 	for s: float in [-1.0, 1.0]:
 		b.box("dark_steel", Vector3(0.12, PULLEY_Y + 0.1, 0.12), KitMesh.xf(Vector3(s * 0.52, (PULLEY_Y + 0.1) * 0.5, 0)), 0.01)
 		b.box("dark_steel", Vector3(0.4, 0.05, 0.4), KitMesh.xf(Vector3(s * 0.52, 0.025, 0)), 0.005)
-		b.rod("dark_steel", Vector3(s * 0.52, 1.2, -0.05), Vector3(s * 0.52, 0.05, -0.9), 0.03, 4)  # stays
+		b.rod("dark_steel", Vector3(s * 0.52, 1.3, -0.06), Vector3(s * 0.52, 1.3, -0.5), 0.03, 4)  # bracket to the wall
+		b.rod("dark_steel", Vector3(s * 0.52, 3.4, -0.06), Vector3(s * 0.52, 1.95, -0.85), 0.03, 4)  # stay to the roof edge
 	b.box("dark_steel", Vector3(1.2, 0.12, 0.2), KitMesh.xf(Vector3(0, PULLEY_Y + 0.12, 0)), 0.01)
 	b.box("paint:#d9d4c6", Vector3(0.9, BOARD_H, 0.05), KitMesh.xf(Vector3(0, BOARD_Y0 + BOARD_H * 0.5, -0.04)), 0.01)
 	b.box("paint:#a8432e", Vector3(0.9, 0.9, 0.012), KitMesh.xf(Vector3(0, BOARD_Y0 + BOARD_H - 0.55, -0.01)), 0.002)
@@ -85,9 +89,9 @@ func setup(seed_: int, gauge_xf: Transform3D, valve_xf: Transform3D) -> void:
 	b.rod("steel", Vector3(0.3, BOARD_Y0, 0.08), Vector3(0.3, BOARD_Y0 + BOARD_H, 0.08), 0.02, 5)  # the pointer's guide
 	for yy: float in [BOARD_Y0, BOARD_Y0 + BOARD_H]:
 		b.box("dark_steel", Vector3(0.1, 0.06, 0.14), KitMesh.xf(Vector3(0.3, yy, 0.03)), 0.005)
-	# The roof sleeve the float cable goes down through, behind the board.
-	b.cyl("dark_steel", 0.16, 0.35, KitMesh.xf(Vector3(0.3, 0.0, -0.5)), 0.02, 10)
-	b.rod("steel", Vector3(0.3, 0.35, -0.5), Vector3(0.3, PULLEY_Y, -0.5 + 0.0), 0.012, 4)  # the float side of the cable
+	# The roof sleeve the float cable goes down through, behind the board, and that side of the cable.
+	b.cyl("dark_steel", 0.16, 0.35, KitMesh.xf(sleeve), 0.02, 10)
+	b.rod("steel", sleeve + Vector3(0, 0.35, 0), Vector3(0.3, PULLEY_Y, -0.25 - PULLEY_R), 0.012, 4)
 	_all.append(_mesh(b, "GaugeFrame", _gauge))
 	# The pulley (turns with the cable), on the head beam's back.
 	_pulley = Node3D.new()
@@ -279,7 +283,7 @@ func dial_at(at: float) -> float:
 	return DIAL_DEG * (rise + over)
 
 
-## The pointer's height above the roof: it comes down as the float goes up (slowing as it fills).
+## The pointer's height: it comes down as the float goes up (slowing as it fills).
 func pointer_at(at: float) -> float:
 	var k: float = clampf((at - T_FILL0) / (T_FILL1 - T_FILL0), 0.0, 1.0)
 	var f: float = k if _calm else 1.0 - pow(1.0 - k, 2.0)
@@ -312,7 +316,7 @@ func focus_point() -> Vector3:
 	return _gauge.global_transform * Vector3(0, 2.4, 0)
 
 
-## The pointer's height above the roof now, and whether the cable runs from it to the pulley.
+## The pointer's height above the gauge's foot now, and whether the cable runs from it to the pulley.
 func pointer_height() -> float:
 	return _pointer.position.y
 

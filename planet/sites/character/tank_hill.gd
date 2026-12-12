@@ -167,19 +167,21 @@ func _reservoir(c: BaseCharacter, tb: Transform3D, bs: Dictionary, h: float) -> 
 	_bump("reservoir")
 
 
-## [V03] The float gauge on the roof's front-west corner (turned 45 degrees to face both the yard and
-## the street to the west), the valve on the west main between the reservoir and the pump house.
+## [V03] The float gauge on the ground at the reservoir's front-west corner, its back to the wall
+## (facing the street to the west, the yard on the slant), the valve on the west main between the
+## reservoir and the pump house.
 func _make_gauge(c: BaseCharacter, tb: Transform3D, w: float, d: float, zc: float, ph: Vector2) -> void:
 	if gauge != null:
 		return  # one reservoir per base
-	var gp := Vector3(-w * 0.5 + 1.0, 1.9, zc + d * 0.5 - 2.7)
+	var gp := Vector3(-w * 0.5 - 0.45, 0.0, zc + d * 0.5 - 1.6)
 	var front: float = zc + d * 0.5
 	gauge = TankHillGauge.new()
 	gauge.name = "ReservoirGauge"
 	gauge.transform = tb
 	c.add_child(gauge)
-	gauge.setup(c.hub_index * 37 + 11, Transform3D(Basis(Vector3.UP, -PI * 0.25), gp), Transform3D(Basis(), Vector3(1.6, 0.6, (front + ph.y - 2.3) * 0.5)))
-	_solid(c, tb, Vector2(gp.x, gp.z), Vector3(1.3, 1.9 + TankHillGauge.PULLEY_Y + 0.2, 0.5), -PI * 0.25)
+	gauge.sleeve = Vector3(0.3, 1.9, -1.2)  # on the roof, 0.75 m in from the wall
+	gauge.setup(c.hub_index * 37 + 11, Transform3D(Basis(Vector3.UP, -PI * 0.5), gp), Transform3D(Basis(), Vector3(1.6, 0.6, (front + ph.y - 2.3) * 0.5)))
+	_solid(c, tb, Vector2(gp.x - 0.05, gp.z), Vector3(0.6, TankHillGauge.PULLEY_Y + 0.3, 1.3))
 	gauge.show_broken()
 
 

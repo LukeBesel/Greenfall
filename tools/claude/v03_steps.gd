@@ -47,6 +47,7 @@ func run(p_tree: SceneTree) -> void:
 	var patch: Node3D = so.w.get("patch")
 	var cam: SphereCam = so.cam
 	var foot: Vector3 = hp.landmark(i)["pos"]
+	print("%s landmark at %s, gauge focus at %s (%.1f m apart)" % [TAG, str(foot), str(bay.focus_point()), foot.distance_to(bay.focus_point())])
 	var focus: Vector3 = bay.focus_point()
 	var from: String = DevHooks.get_s("v03-from", "apron")
 	var tr_: TargetReach = TargetReach.for_world(so.w, true)
