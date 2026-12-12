@@ -12,6 +12,7 @@ extends Node
 ##   --ui-audit-screens=pause,settings     (default: all; names in SCREENS / TITLE_SCREENS)
 ##   --ui-audit-verbose                    every issue in every configuration, not one per place
 ##   --ui-audit-shots=/abs/dir             rendered run: a PNG of every screen at every size and scale
+##   --ui-audit-rows                       every row of every workbench list selected in turn, and the Bot Bay
 ##   --ui-audit-stay                       no quit; the long line stays up (for a `--shot` render)
 ## Prints `[ui-audit]` lines and `[ui-audit] done: N issues` and quits (exit 1 on issues). An issue
 ## seen in several configurations is printed once with how many and the first few.
@@ -361,12 +362,31 @@ func _screens_pass() -> void:
 			await _wait_s(0.2)
 			await _each_size("workbench/" + id, func(cfg: String) -> void:
 				_audit(cfg, "workbench", [up], true, _tab_buttons_of(up))
-				await _check_detail(cfg, up))
+				await _check_detail(cfg, up)
+				await _each_row(cfg, "workbench", up))
 		up.close_screen()
 		await _wait_s(0.3)
 		up.queue_free()
 		get_tree().paused = false
 		await _frames(2)
+		if DevHooks.has("ui-audit-rows"):  # [claude Q13] the Bot Bay's own screen (a workbench in solo mode)
+			var bay := UpgradesScreen.new()
+			bay.solo = "bots"
+			bay.fleet = w.get("fleet")
+			bay.hub = w.get("hub")
+			w.add_child(bay)
+			await _frames(2)
+			bay.open_screen()
+			await _wait_s(0.6)
+			await _each_size("botbay", func(cfg: String) -> void:
+				_audit(cfg, "botbay", [bay], true)
+				await _check_detail(cfg, bay)
+				await _each_row(cfg, "botbay", bay))
+			bay.close_screen()
+			await _wait_s(0.3)
+			bay.queue_free()
+			get_tree().paused = false
+			await _frames(2)
 	if _want("locker"):
 		var cl: CanvasLayer = LockerPanel.open_overlay(w)
 		await _wait_s(0.6)
@@ -621,6 +641,29 @@ func _check_arrival(cfg: String, hp: HubPurpose, hud: HUD, subs: Subtitles) -> v
 ## [g7] The detail pane of a list screen (ui/list_detail.gd) with the item's picture up: the
 ## name, sentence, stat line, price and button must all show without scrolling ("12 -> 17" was cut
 ## through under the picture at scale 1). The pane may scroll only when the picture has given way.
+## [claude Q13] --ui-audit-rows: every row of every list on the screen selected in turn (its own
+## name, description, table and buy line in the detail pane), not only the first. Off by default.
+func _each_row(cfg: String, name_: String, screen: Node) -> void:
+	if not DevHooks.has("ui-audit-rows"):
+		return
+	for n: Node in screen.find_children("*", "ListDetail", true, false):
+		if not is_instance_valid(n) or not (n as ListDetail).is_visible_in_tree():
+			continue
+		var ld: ListDetail = n
+		var keep: String = str(ld.get("_sel"))
+		var items: Array = (ld.get("_items") as Array).duplicate()
+		for it: Dictionary in items:
+			var id: String = str(it.get("id", ""))
+			if id == "" or not ld.select_id(id):
+				continue
+			await _frames(3)
+			_audit("%s row %s" % [cfg, id], name_, [screen], false)
+			await _check_detail("%s row %s" % [cfg, id], screen)
+		if keep != "":
+			ld.select_id(keep)
+		await _frames(2)
+
+
 func _check_detail(cfg: String, screen: Node) -> void:
 	await _wait_s(0.6)  # the pane refits on its refresh tick
 	for n: Node in screen.find_children("*", "", true, false):
