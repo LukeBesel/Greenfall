@@ -35,6 +35,14 @@ func run(p_tree: SceneTree) -> void:
 		tree.quit(1)
 		return
 	var i: int = 5
+	if DevHooks.has("v02-load"):  # Continue from a save made mid-wake: settled at once, no replay
+		for k: int in 30:
+			await tree.process_frame
+		var ok: bool = bay.played == 0 and not bay.playing and bay.t >= BusDepotBay.DURATION and bay.lamp_flags() == [true, true, true]
+		print("%s loaded: woken %s, level %d, bay t %.1f playing %s played %d lamps %s bottom %.2f -> %s" % [TAG, str(HubPlan.woken(i)),
+			int(hp.sm.levels[i]), bay.t, str(bay.playing), bay.played, str(bay.lamp_flags()), bay.curtain_bottom(), "PASS" if ok else "FAIL"])
+		tree.quit(0 if ok else 1)
+		return
 	var so: SliceOrbit = hp.so
 	var patch: Node3D = so.w.get("patch")
 	var cam: SphereCam = so.cam
@@ -77,6 +85,14 @@ func run(p_tree: SceneTree) -> void:
 	if not used:
 		hp.wake(i, true)
 	print("%s woken (%s; prompt '%s'); bay playing %s played %d" % [TAG, "E at the landmark" if used else "HubPurpose.wake", seen, str(bay.playing), bay.played])
+	if DevHooks.has("v02-save-mid"):  # save mid-wake (the door half up), then quit: --v02-load checks it
+		while bay.t < 4.5 and bay.playing:
+			await tree.process_frame
+		var saved: bool = SaveManager.save_game(true, false)
+		print("%s saved mid-wake at bay t %.1f: %s" % [TAG, bay.t, str(saved)])
+		await tree.create_timer(0.5).timeout
+		tree.quit(0 if saved else 1)
+		return
 	for s: String in DevHooks.get_s("v02-at", "1.2,4.5,8.3").split(",", false):
 		var at: float = float(s)
 		var g: int = 0
