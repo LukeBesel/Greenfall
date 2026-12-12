@@ -209,9 +209,13 @@ func hop_with(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTerra
 	if g and g.has_method("update_centres"):
 		g.call("update_centres")
 	var st: Variant = g.get("streamer") if g else null
+	var ht: int = Hitch.t()  # [Q05] what the landing frame holds (docs/qa/claude/q05.md)
 	if st is SphereStreamer:
 		(st as SphereStreamer).settle(6000)
+	Hitch.mark("hop settle", ht)
+	ht = Hitch.t()
 	var p: SitePrefab = sm.build_hub(to_i)
+	Hitch.mark("hop build_hub", ht)
 	if not p.is_built:
 		await p.rebuilt
 	for hf: Node in get_tree().get_nodes_in_group("hub_frame"):  # [v5load] the hub's systems too, while the veil hides the frame
@@ -235,8 +239,11 @@ func hop_with(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTerra
 			await _fade(1.0)
 	_show_skip_hint(false)
 	cam.pitch = old_pitch
+	ht = Hitch.t()
 	if hud_was and is_instance_valid(hud):
 		(hud as CanvasLayer).visible = true
+	Hitch.mark("hop hud back", ht)
+	ht = Hitch.t()
 	var b: Transform3D = sm.pad_xf(to_i)
 	ship.global_transform = b
 	ship.set_lift(0.0)
@@ -256,10 +263,13 @@ func hop_with(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTerra
 	cam.reset_frame(face)
 	cam.snap()
 	_focus.queue_free()
+	Hitch.mark("hop touch down", ht)
 	print("[hop] least clearance over the town %.1f m" % clear_min)
 	Audio.play("thud", 1.0, -6.0)
 	flying = false
+	ht = Hitch.t()
 	hopped.emit(to_i)
+	Hitch.mark("hop hopped signal", ht)
 	_fade(0.0, true)  # [v6hubs] lifts whatever veil is left (a skipped approach lands behind it)
 	var keep: ShipModel = ship  # parked on the pad until the next hop
 	ship = null

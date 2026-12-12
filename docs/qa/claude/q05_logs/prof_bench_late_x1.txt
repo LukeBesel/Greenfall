@@ -1,0 +1,32 @@
+40 profiled frames; mean frame 48.60 ms, mean script 37.07 ms
+self ms/fr total ms/fr  calls/fr  function
+     2.726       4.116      44.3  planet/sphere/sphere_swarm.gd::98::SphereSwarm.obstacles_near
+     2.217       4.122     538.9  planet/sphere/sphere_terrain.gd::70::SphereTerrain.elevation_at
+     2.026       6.902     538.9  planet/sphere/sphere_terrain.gd::103::SphereTerrain.height
+     1.807       8.375      26.0  planet/sphere/sphere_bot.gd::111::SphereBot.step
+     1.706       3.889       0.1  planet/sites/sphere_litter.gd::260::SphereLitter._compute_cell
+     1.139       1.139     836.6  planet/sphere/sphere_grid.gd::226::SphereGrid.walk
+     0.775       0.775     129.8  art/clean_trail.gd::229::CleanTrail.stamp
+     0.560       0.560       0.1  planet/sphere/sphere_cells.gd::156::SphereCells.clean_fraction
+     0.558       0.558     705.9  planet/sphere/sphere_grid.gd::429::SphereGrid._bucket_index
+     0.540       0.931      13.1  planet/orbit/sphere_field.gd::1014::SphereField.find_scoop_target_sized
+     0.534       0.636      26.0  robots/robot_visual.gd::1046::RobotVisual._animate_worker
+     0.507       0.561      14.0  fauna/fauna.gd::711::Fauna._separate
+     0.486       0.494       1.0  ui/objective_card.gd::308::ObjectiveCard._set_texts
+     0.475       2.236      26.0  planet/sphere/sphere_bot.gd::243::SphereBot._apply_transform
+     0.451       0.763       5.5  story/interactables.gd::29::Interactables.nearest
+     0.400       0.506      26.9  planet/sphere/sphere_swarm.gd::69::SphereSwarm.neighbor_bots
+     0.377       4.745     538.9  planet/sphere/sphere_terrain.gd::94::SphereTerrain.raw_height
+     0.354       4.107      69.8  planet/sphere/sphere_chunk_job.gd::111::SphereChunkJob._vertex
+     0.341       1.141       1.0  fauna/fauna.gd::2548::Fauna._draw_all
+     0.336       0.336       0.5  plants/cell_verdure.gd::326::CellVerdure.triangles
+     0.333       0.333      26.0  robots/kinds/planet_robots.gd::302::PlanetRobots._face_eyes
+     0.313       0.316       6.3  planet/sphere/sphere_grid.gd::320::SphereGrid.chunks_within
+     0.306       0.306     438.7  planet/sites/sphere_litter.gd::512::SphereLitter._grid_h
+     0.290       0.306       5.5  planet/orbit/orbit_crews.gd::168::OrbitCrews.robot_prompt
+     0.273       0.345     252.9  planet/sites/sphere_litter.gd::403::SphereLitter._ko_blocks
+     0.261       0.439      26.0  planet/sphere/sphere_swarm.gd::51::SphereSwarm.neighbors
+     0.257       0.279       2.1  story/objectives.gd::1312::Objectives.guide_off
+     0.246       0.396     144.2  plants/town_green.gd::1088::TownGreen._write_spot
+     0.238       0.542      92.0  systems/cradle_mode.gd::340::CradleMode.heirloom_mult
+     0.228       0.228       1.0  planet/sites/site_manager.gd::412::SiteManager.region_counts
