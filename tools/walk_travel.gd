@@ -1222,6 +1222,10 @@ static func _late(so: SliceOrbit) -> void:
 		await _wait(tree, 1.6)
 		_check(str(ob.current().get("id", "")) == str(e[0]), "the card: '%s'" % ob.texts(ob.current())[0])
 		await _fly_by_click(so, int(e[1]), true)
+		for k: int in 12:  # [merge] the card turns on the next check after the landing counts (busy box: a beat later)
+			if str(ob.current().get("id", "")).begins_with("hub_wake_"):
+				break
+			await _wait(tree, 0.25)
 		_check(str(ob.current().get("id", "")).begins_with("hub_wake_"), "landed: the card says '%s'" % ob.texts(ob.current())[0])
 		_count_hexes(so, ob, p, int(e[1]))
 		await _finish_station(so, int(e[1]), false)
@@ -1282,6 +1286,10 @@ static func _late(so: SliceOrbit) -> void:
 	Homeward.hud_override = 0.26
 	await _wait(tree, 1.0)
 	_check(Homeward.system_open(), "25% of Verdance opens the way off it")
+	# The missions' cards on the way (a robot type to Mk II, the planet % marks) are played elsewhere
+	# (walk_goals): this walk goes on at the drive.
+	if str(ob.current().get("id", "")) != "home_drive_5":
+		_set_goal(ob, "home_drive_5")
 	# The drive: from the rocket's list, Other planets, the map comes up on the planet that needs it.
 	for k: int in 40:
 		if str(ob.current().get("id", "")) == "home_drive_5":
