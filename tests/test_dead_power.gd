@@ -108,3 +108,19 @@ func test_old_save_keeps_what_it_earned() -> void:
 			assert_false(g["on"])
 		assert_almost_eq(float((g["mats"][0] as ShaderMaterial).get_shader_parameter("power")), 1.0 if g["on"] else 0.0, 0.01, "no flicker on load")
 	assert_gt(near_on, 0)
+
+
+## [q03] A light freed while its flicker runs (the town rebuilt or let go while the tween waits):
+## PowerFx stepped it with `l is Light3D`, a script error on a freed instance (63 of them in a
+## Q03 census run that restored the bases one after another). It is passed over.
+func test_a_light_freed_mid_flicker_is_passed_over() -> void:
+	var gone := OmniLight3D.new()
+	var kept := OmniLight3D.new()
+	kept.light_energy = 2.0
+	add_child_autofree(kept)
+	var lights: Array = [gone, kept]
+	gone.free()
+	PowerFx._step([], lights, 0.5)
+	PowerFx.set_power([], lights, true)
+	assert_almost_eq(kept.light_energy, 2.0, 0.001, "the live light still follows the power")
+	assert_true(kept.visible)

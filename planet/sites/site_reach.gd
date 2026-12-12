@@ -214,8 +214,8 @@ static func audit(p: SitePrefab, terrain: SphereTerrain, only: Node = null) -> D
 		while not stack.is_empty():
 			if (reach & 63) == 0 and _due():  # [orbE] hand frames back (loading screen or gameplay budget)
 				await _pause("site audit")
-				if not _alive(p):
-					return {}  # the site went away while we waited
+				if not _alive(p) or not is_instance_valid(own):
+					return {}  # the site went away while we waited (or, for fix_anchors, its content: a restage rebuilt it)
 			var c: int = stack[stack.size() - 1]
 			stack.resize(stack.size() - 1)
 			reach += 1

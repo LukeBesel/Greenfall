@@ -32,7 +32,7 @@ static func set_power(mats: Array, lights: Array, on: bool) -> void:
 	for m: Material in mats:
 		_set_mat(m, 1.0 if on else 0.0)
 	for l: Variant in lights:
-		if l is Light3D:
+		if is_instance_valid(l) and l is Light3D:  # [q03] a light freed mid-flicker (its town rebuilt or let go): `is` on it is a script error
 			_set_light(l, 1.0 if on else 0.0)
 
 
@@ -40,7 +40,7 @@ static func _step(mats: Array, lights: Array, p: float) -> void:
 	for m: Material in mats:
 		_set_mat(m, p)
 	for l: Variant in lights:
-		if l is Light3D:
+		if is_instance_valid(l) and l is Light3D:  # [q03] a light freed mid-flicker (its town rebuilt or let go): `is` on it is a script error
 			_set_light(l, p)
 
 
