@@ -4,8 +4,10 @@ extends BaseLook
 ## the street to a buffer stop; a long fabrication shed with roof lights faces the yard. Painted
 ## crane yellow, red-oxide and grey primer plates, grey-green shed cladding: from the rocket the
 ## yard reads as a yellow frame over red and grey rectangles, not another grid of brick roofs.
-## Broken: faded, rusty, the hoisted plate hangs askew, lamps dark. Restored: clean paint, the plate
-## hangs level, yard lamps and shed roof lights warm.
+## Broken: faded, rusty, rail clamps on the carriages, the hoist slack over a hull plate lying askew
+## on a stack, lamps dark. Woken in play, the crane lifts that plate onto the wagon under it
+## (gantry_lift.gd, issue 97). Restored: clean paint, the plate lashed down on the wagon, yard lamps
+## and shed roof lights warm.
 
 ## A block type no town pass dresses (no lot fence, no dumped wrecks, no lot ground patch): the
 ## works lays its own concrete.
@@ -30,6 +32,10 @@ var _slab: MeshInstance3D  # the works' own concrete: darker, oil-stained (reads
 var _broken_only: Array[Node3D] = []
 var _restored_only: Array[Node3D] = []
 var _lights: Array[OmniLight3D] = []
+## [restart] The crane's restart (issue 97, gantry_lift.gd): the moving trolley, hook and plate.
+var lift: GantryLift
+var _stacks: Array = []  # yard plate stacks: [site centre, plates]
+var _last_state: String = ""
 
 
 func plan(c: BaseCharacter) -> void:
@@ -128,6 +134,7 @@ func build(c: BaseCharacter) -> void:
 		_fab_shed(c, _rect(c, _shed))
 	await BuildBudget.check("site:character")
 	_lamps(c, yr)
+	_make_lift(c, yr)
 	var w: Array[Vector2] = []
 	var r := RandomNumberGenerator.new()
 	r.seed = c.hub_index * 7 + 3
@@ -244,10 +251,7 @@ func _gantry(c: BaseCharacter, yr: Rect2) -> void:
 		b.rod("steel", Vector3(px, top + 1.75, 2.35), Vector3(px, top + 2.8, 2.35), 0.03)
 	b.rod("steel", Vector3(-bl * 0.5 + 0.4, top + 2.8, 2.35), Vector3(bl * 0.5 - 0.4, top + 2.8, 2.35), 0.035)
 	b.rod("steel", Vector3(-bl * 0.5 + 0.4, top + 2.3, 2.35), Vector3(bl * 0.5 - 0.4, top + 2.3, 2.35), 0.03)
-	# Trolley on the girder rails, the hoist drum on it, a machinery house at the west end.
-	var tx: float = 0.0
-	b.box("paint:main", Vector3(3.6, 1.3, 3.4), Transform3D(Basis(), Vector3(tx, top + 2.4, 0)))
-	b.cyl("dark_steel", 0.55, 2.6, Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(tx, top + 3.4, 1.3)), 0.04, 14)
+	# A machinery house at the west end (the trolley, its hoist and the plate move: gantry_lift.gd).
 	b.box("paint:accent", Vector3(3.2, 2.4, 3.0), Transform3D(Basis(), Vector3(-bl * 0.5 + 1.8, top + 2.9, 0)))
 	b.box("trim:warm", Vector3(0.4, 0.25, 0.1), Transform3D(Basis(), Vector3(-bl * 0.5 + 1.8, top + 3.6, 1.52)), 0.0)
 	# Operator cab under the girders near the east leg, glass to the yard.
@@ -256,32 +260,76 @@ func _gantry(c: BaseCharacter, yr: Rect2) -> void:
 	b.box("glass", Vector3(2.0, 1.2, 0.06), Transform3D(Basis(), cab + Vector3(0, 0.3, 1.22)), 0.0)
 	b.box("glass", Vector3(0.06, 1.2, 1.8), Transform3D(Basis(), cab + Vector3(-1.22, 0.3, 0)), 0.0)
 	b.box("hazard", Vector3(SPAN - 2.0, 0.35, 0.05), Transform3D(Basis(), Vector3(0, top + 0.3, 1.54)), 0.0)
-	# Hoist ropes down to a spreader beam with two magnet lifters.
-	var hook_y: float = 7.2
-	for rx: float in [-0.35, 0.35]:
-		for rz: float in [-0.9, 0.9]:
-			b.rod("steel", Vector3(tx + rx, top + 1.8, rz), Vector3(tx + rx, hook_y + 0.9, rz * 1.4), 0.03)
-	b.box("paint:main", Vector3(1.0, 0.8, 1.4), Transform3D(Basis(), Vector3(tx, hook_y + 0.6, 0)))
-	b.box("paint:main", Vector3(0.5, 0.35, 6.4), Transform3D(Basis(), Vector3(tx, hook_y, 0)))
 	_kit(c, b, BaseCharacter.at(Vector2(cx, gz)))
-	# The plate under the magnets: level when restored, askew while broken.
-	var pb := _new(c.hub_index * 13 + 4)
-	for mz: float in [-2.2, 2.2]:
-		pb.rod("steel", Vector3(0, -0.2, mz), Vector3(0, -0.75, mz), 0.04)
-		pb.cyl("dark_steel", 0.42, 0.25, Transform3D(Basis(), Vector3(0, -1.0, mz)), 0.03, 12)
-	pb.box("paint:oxide", Vector3(2.2, 0.12, 6.0), Transform3D(Basis(), Vector3(0, -1.08, 0)), 0.02)
-	var hung := _kit(c, pb, Transform3D(Basis(), Vector3(cx + tx, hook_y, gz)))
-	_restored_only.append(hung)
-	var pb2 := _new(c.hub_index * 13 + 5)
-	for mz2: float in [-2.2, 2.2]:
-		pb2.rod("steel", Vector3(0, -0.2, mz2), Vector3(0, -0.75, mz2), 0.04)
-		pb2.cyl("dark_steel", 0.42, 0.25, Transform3D(Basis(), Vector3(0, -1.0, mz2)), 0.03, 12)
-	pb2.box("paint:oxide", Vector3(2.2, 0.12, 6.0), Transform3D(Basis(Vector3.RIGHT, 0.17) * Basis(Vector3.FORWARD, 0.06), Vector3(0.2, -1.6, -0.5)), 0.02)
-	var askew := _kit(c, pb2, Transform3D(Basis(), Vector3(cx + tx, hook_y, gz)))
-	_broken_only.append(askew)
+	# [restart] Out of service: rail clamps chock both carriages to the rails (gone once powered).
+	var ch := _new(c.hub_index * 13 + 5)
+	for s4: float in [-1.0, 1.0]:
+		for zz4: float in [-4.5, 4.5]:
+			ch.box("hazard", Vector3(0.55, 0.36, 0.34), Transform3D(Basis(), Vector3(s4 * half, 0.38, zz4)), 0.03)
+			ch.box("dark_steel", Vector3(0.7, 0.08, 0.5), Transform3D(Basis(), Vector3(s4 * half, 0.2, zz4)), 0.01)
+	var clamps: MeshInstance3D = _kit(c, ch, BaseCharacter.at(Vector2(cx, gz)))
+	clamps.name = "RailClamps"
+	_broken_only.append(clamps)
 	# Colliders: the carriages and legs (the bridge is far overhead).
 	for s3: float in [-1.0, 1.0]:
 		c.solid(Vector3(cx + s3 * half, 0, gz), Vector3(1.2, GANTRY_H + 1.7, 8.6))
+
+
+# --- [restart] The crane's restart: the hull plate recovered (gantry_lift.gd, issue 97) ------------
+
+## The trolley, hook, ropes and plate as moving parts. The plate lies askew on top of the yard stack
+## under the bridge (or, where no stack stands under it, hangs askew off one magnet high up); the
+## repaired crane has set it down on the flat wagon under the bridge.
+func _make_lift(c: BaseCharacter, yr: Rect2) -> void:
+	var cx: float = yr.get_center().x
+	var gz: float = _gantry_z(yr)
+	lift = GantryLift.new()
+	lift.name = "PlateLift"
+	lift.top = GANTRY_H
+	lift.position = Vector3(cx, 0, gz)
+	c.add_child(lift)
+	lift.setup(func(sd: int) -> KitMesh.Builder: return _new(sd), func(bb: KitMesh.Builder, xf: Transform3D) -> MeshInstance3D: return _kit(c, bb, xf), c.hub_index * 13 + 20)
+	# Where the plate lies: the top of a yard stack the bridge passes over (its z span covers most of
+	# a plate under the hook), nearest the wagon.
+	var best: Array = []
+	for st: Array in _stacks:
+		var p: Vector2 = st[0]
+		if absf(p.y - gz) < 2.9 and absf(p.x - cx) < SPAN * 0.5 - 2.0 and (best.is_empty() or absf(p.x - cx) < absf((best[0] as Vector2).x - cx)):
+			best = st
+	if not best.is_empty():
+		var top_y: float = 0.03 + 0.27 + float(int(best[1]) - 1) * 0.105 + 0.05
+		var bx: float = (best[0] as Vector2).x - cx
+		lift.pick = Vector3(bx, top_y + GantryLift.PLATE_HALF_H + 0.03 + GantryLift.PLATE_DROP, 0)
+		lift.pick_tilt = Vector3(0.035, 0.16 * -signf(bx), 0.0)  # slewed round on the stack, one edge proud
+		lift.pick_note = "off the stack at x %+.1f m" % bx
+	else:
+		lift.pick = Vector3(-4.0, 7.2, 0)
+		lift.pick_tilt = Vector3(0.17, 0.0, 0.06)  # hanging off one magnet
+		lift.slack_amount = 0.25
+		lift.pick_note = "hanging askew"
+	# Where it goes: on the loaded wagon under the bridge (its three plates' top at 1.53 m).
+	if _wagon.x != 99:
+		lift.drop = Vector3(0, 1.27 + 2.0 * 0.105 + 0.05 + GantryLift.PLATE_HALF_H + GantryLift.PLATE_DROP, 0)
+	else:
+		lift.drop = Vector3(0, 7.2, 0)  # no siding: it hangs level, as the old repaired look did
+	lift.travel_y = maxf(lift.drop.y, lift.pick.y) + 3.4 if _wagon.x != 99 else maxf(lift.drop.y, lift.pick.y)
+	# Lashing chains over the delivered plate once the works is fully restored.
+	if _wagon.x != 99:
+		var lb := _new(c.hub_index * 13 + 25)
+		var py: float = lift.drop.y - GantryLift.PLATE_DROP + GantryLift.PLATE_HALF_H
+		for lz: float in [-1.6, 1.6]:
+			lb.box("dark_steel", Vector3(2.5, 0.03, 0.09), Transform3D(Basis(), Vector3(0, py + 0.02, lz)), 0.0)
+			for sx: float in [-1.0, 1.0]:
+				lb.box("dark_steel", Vector3(0.03, 0.4, 0.09), Transform3D(Basis(), Vector3(sx * 1.24, py - 0.18, lz)), 0.0)
+		var lashing: MeshInstance3D = _kit(c, lb, BaseCharacter.at(Vector2(cx, gz)))
+		lashing.name = "Lashing"
+		_restored_only.append(lashing)
+	lift.settled.connect(func() -> void:
+		for n: Node3D in _restored_only:
+			if is_instance_valid(n):
+				n.visible = _last_state == "restored")
+	lift.show_broken()
+	BaseRestartShots.maybe_start(lift, c)  # dev: --base-restart-shots (tools/base_restart_shots.gd)
 
 
 # --- Hull plates on timber bearers, a curved hull section on a cradle -----------------------------
@@ -309,6 +357,8 @@ func _plates(c: BaseCharacter, yr: Rect2, hull: bool = true) -> void:
 			continue
 		var n: int = s[1]
 		_plate_stack(b, Vector3(p.x, 0.03, p.y), n, 6.0, 2.2, s[2])
+		if hull:
+			_stacks.append([yc + p, n])  # [restart] where the lift may find its fallen plate
 		c.solid(Vector3(yc.x + p.x, 0, yc.y + p.y), Vector3(2.6, 0.3 + n * 0.105, 6.2))
 	_kit(c, b, BaseCharacter.at(yc))
 	if not hull:
@@ -515,12 +565,24 @@ func set_state(_c: BaseCharacter, state: String, level: int) -> void:
 			KitMat.apply(mi, state, powered, PAL)
 	if is_instance_valid(_slab):
 		_slab.set_surface_override_material(0, KitMat.concrete(state, Color(0.36, 0.355, 0.34)))
+	# [restart] The plate lift: played once on a live broken -> powered change (the base woken in
+	# play); a load, a base streamed back in or a repeated update shows the settled pose at once.
+	if is_instance_valid(lift):
+		var live: bool = _last_state == "broken" and powered and lift.is_inside_tree()
+		if not powered:
+			lift.show_broken()
+		elif live:
+			lift.play()
+		elif not lift.playing:
+			lift.show_settled()
+		lift.refresh_materials()
+	_last_state = state
 	for n: Node3D in _broken_only:
 		if is_instance_valid(n):
 			n.visible = state == "broken"
 	for n2: Node3D in _restored_only:
 		if is_instance_valid(n2):
-			n2.visible = state != "broken"
+			n2.visible = state == "restored" and not (is_instance_valid(lift) and lift.playing)
 	for l: OmniLight3D in _lights:
 		if is_instance_valid(l):
 			l.visible = state == "restored"
