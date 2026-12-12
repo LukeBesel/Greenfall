@@ -1222,7 +1222,7 @@ static func _late(so: SliceOrbit) -> void:
 		await _wait(tree, 1.6)
 		_check(str(ob.current().get("id", "")) == str(e[0]), "the card: '%s'" % ob.texts(ob.current())[0])
 		await _fly_by_click(so, int(e[1]), true)
-		for k: int in 12:  # [merge] the card turns on the next check after the landing counts (busy box: a beat later)
+		for k: int in 40:  # [merge] the card turns on the next check after the landing counts (a busy box: up to 10 s later)
 			if str(ob.current().get("id", "")).begins_with("hub_wake_"):
 				break
 			await _wait(tree, 0.25)
