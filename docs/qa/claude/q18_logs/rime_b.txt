@@ -1,0 +1,19 @@
+[q18] planet rime, after reload, 16 hubs: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+[q18] reload hub 0 Drill Camp: level 1, restoration 0.00, lit 0 of 7 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 1 Thaw Springs: level 5, restoration 0.00, lit 8 of 8 lights, farthest reach 2966.7 m from the site centre (@OmniLight3D@3141 at 2960 m, range 7.0, Content/RimeSite_hub_springs/Green/@OmniLight3D@3141): @OmniLight3D@3147(r 7), @OmniLight3D@3146(r 7), @OmniLight3D@3145(r 7), @OmniLight3D@3144(r 7), @OmniLight3D@3143(r 7), @OmniLight3D@3142(r 7)
+[q18] reload hub 2 Derrick Nine: level 1, restoration 0.00, lit 0 of 9 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 3 Lantern Lake: level 1, restoration 0.00, lit 0 of 10 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 4 Melt Works: level 1, restoration 0.00, lit 0 of 10 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 5 The Borehole: level 1, restoration 0.00, lit 0 of 10 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 6 Glasshouse Ridge: level 1, restoration 0.00, lit 0 of 10 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 7 Snowcat Depot: level 1, restoration 0.00, lit 0 of 10 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 8 Relay Ridge: level 1, restoration 0.00, lit 0 of 9 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 9 Cold Store: level 1, restoration 0.00, lit 0 of 10 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 10 Mess Hall: level 1, restoration 0.00, lit 0 of 8 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 11 Ice Road Halt: level 1, restoration 0.00, lit 0 of 10 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 12 North Shaft: level 1, restoration 0.00, lit 0 of 10 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 13 Ferry Cut: level 1, restoration 0.00, lit 0 of 10 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 14 Weather Hut: level 1, restoration 0.00, lit 0 of 9 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 15 Pipe Bend: level 1, restoration 0.00, lit 0 of 9 lights, farthest reach 0.0 m from the site centre
+[q18] FLAG reload hub 1 Thaw Springs: 7 of 8 lit lights stand over 150 m from the site (@OmniLight3D@3141 at 2960 m, range 7.0, Content/RimeSite_hub_springs/Green/@OmniLight3D@3141)
+[q18] FAIL (1 flagged)

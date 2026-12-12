@@ -1,0 +1,20 @@
+[q18] planet tidewell, new game, 4 hubs: [1, 5, 7, 11]
+[q18] new hub 1 North Quay: level 1, restoration 0.00, lit 0 of 7 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 5 Bell Moorings: level 1, restoration 0.00, lit 0 of 10 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 7 Old Ferry Dock: level 1, restoration 0.00, lit 0 of 7 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 11 Far Rig: level 1, restoration 0.00, lit 0 of 6 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 5 Bell Moorings restored, 3061 m from hub 1 North Quay
+[q18] restored hub 5 Bell Moorings: level 5, restoration 1.00, lit 10 of 10 lights, farthest reach 35.3 m from the site centre (@OmniLight3D@3341 at 29 m, range 6.0, Content/TideSite_buoy_field/Green/@OmniLight3D@3341): @OmniLight3D@3342(r 6), @OmniLight3D@3341(r 6), @OmniLight3D@3340(r 6), @OmniLight3D@3339(r 6), @OmniLight3D@3338(r 6), @OmniLight3D@3337(r 6)
+[q18] nearby hub 1 North Quay: level 1, restoration 0.00, lit 0 of 7 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 11 Far Rig restored, 2000 m from hub 5 Bell Moorings
+[q18] restored hub 11 Far Rig: level 5, restoration 1.00, lit 6 of 6 lights, farthest reach 29.8 m from the site centre (@OmniLight3D@3415 at 23 m, range 7.0, Content/TideSite_dredge_rig/Green/@OmniLight3D@3415): @OmniLight3D@3415(r 7), @OmniLight3D@3414(r 7), @OmniLight3D@3413(r 7), @OmniLight3D@3412(r 7), @OmniLight3D@3411(r 7), @OmniLight3D@3410(r 7)
+[q18] nearby hub 5 Bell Moorings: level 1, restoration 0.00, lit 0 of 10 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 11 Far Rig restored, 3762 m from hub 7 Old Ferry Dock
+[q18] restored hub 11 Far Rig: level 5, restoration 1.00, lit 6 of 6 lights, farthest reach 29.8 m from the site centre (@OmniLight3D@3485 at 23 m, range 7.0, Content/TideSite_dredge_rig/Green/@OmniLight3D@3485): @OmniLight3D@3485(r 7), @OmniLight3D@3484(r 7), @OmniLight3D@3483(r 7), @OmniLight3D@3482(r 7), @OmniLight3D@3481(r 7), @OmniLight3D@3480(r 7)
+[q18] nearby hub 7 Old Ferry Dock: level 1, restoration 0.00, lit 0 of 7 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 5 Bell Moorings restored, 2000 m from hub 11 Far Rig
+[q18] restored hub 5 Bell Moorings: level 5, restoration 1.00, lit 10 of 10 lights, farthest reach 35.3 m from the site centre (@OmniLight3D@3557 at 29 m, range 6.0, Content/TideSite_buoy_field/Green/@OmniLight3D@3557): @OmniLight3D@3558(r 6), @OmniLight3D@3557(r 6), @OmniLight3D@3556(r 6), @OmniLight3D@3555(r 6), @OmniLight3D@3554(r 6), @OmniLight3D@3553(r 6)
+[q18] nearby hub 11 Far Rig: level 1, restoration 0.00, lit 0 of 6 lights, farthest reach 0.0 m from the site centre
+[q18] saved hub 1 North Quay: level 5, restoration 0.00, lit 7 of 7 lights, farthest reach 22.6 m from the site centre (@OmniLight3D@3606 at 16 m, range 7.0, Content/TideSite_hub_raft/Green/@OmniLight3D@3606): @OmniLight3D@3606(r 7), @OmniLight3D@3605(r 7), @OmniLight3D@3604(r 7), @OmniLight3D@3603(r 7), @OmniLight3D@3602(r 7), @OmniLight3D@3601(r 7)
+[q18] saved (hub 1 at level 5): true
+[q18] PASS (0 flagged)

@@ -1,0 +1,81 @@
+[q18] planet rime, new game, 16 hubs: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+[q18] new hub 0 Drill Camp: level 1, restoration 0.00, lit 0 of 7 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 1 Thaw Springs: level 1, restoration 0.00, lit 0 of 8 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 2 Derrick Nine: level 1, restoration 0.00, lit 0 of 9 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 3 Lantern Lake: level 1, restoration 0.00, lit 0 of 10 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 4 Melt Works: level 1, restoration 0.00, lit 0 of 10 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 5 The Borehole: level 1, restoration 0.00, lit 0 of 10 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 6 Glasshouse Ridge: level 1, restoration 0.00, lit 0 of 10 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 7 Snowcat Depot: level 1, restoration 0.00, lit 0 of 10 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 8 Relay Ridge: level 1, restoration 0.00, lit 0 of 9 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 9 Cold Store: level 1, restoration 0.00, lit 0 of 10 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 10 Mess Hall: level 1, restoration 0.00, lit 0 of 8 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 11 Ice Road Halt: level 1, restoration 0.00, lit 0 of 10 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 12 North Shaft: level 1, restoration 0.00, lit 0 of 10 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 13 Ferry Cut: level 1, restoration 0.00, lit 0 of 10 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 14 Weather Hut: level 1, restoration 0.00, lit 0 of 9 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 15 Pipe Bend: level 1, restoration 0.00, lit 0 of 9 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 10 Mess Hall restored, 1991 m from hub 1 Thaw Springs
+[q18] restored hub 10 Mess Hall: level 5, restoration 1.00, lit 8 of 8 lights, farthest reach 2962.4 m from the site centre (@OmniLight3D@4075 at 2955 m, range 7.0, Content/RimeSite_hub_springs/Green/@OmniLight3D@4075): @OmniLight3D@4075(r 7), @OmniLight3D@4074(r 7), @OmniLight3D@4073(r 7), @OmniLight3D@4072(r 7), @OmniLight3D@4071(r 7), @OmniLight3D@4070(r 7)
+[q18] nearby hub 1 Thaw Springs: level 1, restoration 0.00, lit 0 of 8 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 15 Pipe Bend restored, 1722 m from hub 2 Derrick Nine
+[q18] restored hub 15 Pipe Bend: level 5, restoration 1.00, lit 9 of 9 lights, farthest reach 2960.9 m from the site centre (@OmniLight3D@4184 at 2954 m, range 7.0, Content/RimeSite_hub_derrick/Green/@OmniLight3D@4184): @OmniLight3D@4189(r 7), @OmniLight3D@4188(r 7), @OmniLight3D@4187(r 7), @OmniLight3D@4186(r 7), @OmniLight3D@4185(r 7), @OmniLight3D@4184(r 7)
+[q18] nearby hub 2 Derrick Nine: level 1, restoration 0.00, lit 0 of 9 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 14 Weather Hut restored, 1813 m from hub 3 Lantern Lake
+[q18] restored hub 14 Weather Hut: level 5, restoration 1.00, lit 9 of 9 lights, farthest reach 2969.2 m from the site centre (@OmniLight3D@4303 at 2962 m, range 7.0, Content/RimeSite_hub_relay/Green/@OmniLight3D@4303): @OmniLight3D@4309(r 7), @OmniLight3D@4308(r 7), @OmniLight3D@4307(r 7), @OmniLight3D@4306(r 7), @OmniLight3D@4305(r 7), @OmniLight3D@4304(r 7)
+[q18] nearby hub 3 Lantern Lake: level 1, restoration 0.00, lit 0 of 10 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 6 Glasshouse Ridge restored, 2757 m from hub 4 Melt Works
+[q18] restored hub 6 Glasshouse Ridge: level 5, restoration 1.00, lit 10 of 10 lights, farthest reach 2977.0 m from the site centre (@OmniLight3D@4416 at 2970 m, range 7.0, Content/RimeSite_hub_glasshouse/Green/@OmniLight3D@4416): @OmniLight3D@4423(r 7), @OmniLight3D@4422(r 7), @OmniLight3D@4421(r 7), @OmniLight3D@4420(r 7), @OmniLight3D@4419(r 7), @OmniLight3D@4418(r 7)
+[q18] nearby hub 4 Melt Works: level 1, restoration 0.00, lit 0 of 10 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 10 Mess Hall restored, 2467 m from hub 5 The Borehole
+[q18] restored hub 10 Mess Hall: level 5, restoration 1.00, lit 8 of 8 lights, farthest reach 2962.4 m from the site centre (@OmniLight3D@4547 at 2955 m, range 7.0, Content/RimeSite_hub_springs/Green/@OmniLight3D@4547): @OmniLight3D@4547(r 7), @OmniLight3D@4546(r 7), @OmniLight3D@4545(r 7), @OmniLight3D@4544(r 7), @OmniLight3D@4543(r 7), @OmniLight3D@4542(r 7)
+[q18] nearby hub 5 The Borehole: level 1, restoration 0.00, lit 0 of 10 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 12 North Shaft restored, 2046 m from hub 6 Glasshouse Ridge
+[q18] restored hub 12 North Shaft: level 5, restoration 1.00, lit 10 of 10 lights, farthest reach 2982.8 m from the site centre (@OmniLight3D@4667 at 2976 m, range 7.0, Content/RimeSite_hub_borehole/Green/@OmniLight3D@4667): @OmniLight3D@4674(r 7), @OmniLight3D@4673(r 7), @OmniLight3D@4672(r 7), @OmniLight3D@4671(r 7), @OmniLight3D@4670(r 7), @OmniLight3D@4669(r 7)
+[q18] nearby hub 6 Glasshouse Ridge: level 1, restoration 0.00, lit 0 of 10 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 14 Weather Hut restored, 1913 m from hub 7 Snowcat Depot
+[q18] restored hub 14 Weather Hut: level 5, restoration 1.00, lit 9 of 9 lights, farthest reach 2969.2 m from the site centre (@OmniLight3D@4777 at 2962 m, range 7.0, Content/RimeSite_hub_relay/Green/@OmniLight3D@4777): @OmniLight3D@4783(r 7), @OmniLight3D@4782(r 7), @OmniLight3D@4781(r 7), @OmniLight3D@4780(r 7), @OmniLight3D@4779(r 7), @OmniLight3D@4778(r 7)
+[q18] nearby hub 7 Snowcat Depot: level 1, restoration 0.00, lit 0 of 10 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 14 Weather Hut restored, 2212 m from hub 8 Relay Ridge
+[q18] restored hub 14 Weather Hut: level 5, restoration 1.00, lit 9 of 9 lights, farthest reach 2969.2 m from the site centre (@OmniLight3D@4889 at 2962 m, range 7.0, Content/RimeSite_hub_relay/Green/@OmniLight3D@4889): @OmniLight3D@4895(r 7), @OmniLight3D@4894(r 7), @OmniLight3D@4893(r 7), @OmniLight3D@4892(r 7), @OmniLight3D@4891(r 7), @OmniLight3D@4890(r 7)
+[q18] nearby hub 8 Relay Ridge: level 1, restoration 0.00, lit 0 of 9 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 1 Thaw Springs restored, 2229 m from hub 9 Cold Store
+[q18] restored hub 1 Thaw Springs: level 5, restoration 1.00, lit 8 of 8 lights, farthest reach 2966.7 m from the site centre (@OmniLight3D@4999 at 2960 m, range 7.0, Content/RimeSite_hub_springs/Green/@OmniLight3D@4999): @OmniLight3D@5005(r 7), @OmniLight3D@5004(r 7), @OmniLight3D@5003(r 7), @OmniLight3D@5002(r 7), @OmniLight3D@5001(r 7), @OmniLight3D@5000(r 7)
+[q18] nearby hub 9 Cold Store: level 1, restoration 0.00, lit 0 of 10 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 15 Pipe Bend restored, 1987 m from hub 10 Mess Hall
+[q18] restored hub 15 Pipe Bend: level 5, restoration 1.00, lit 9 of 9 lights, farthest reach 2960.9 m from the site centre (@OmniLight3D@5107 at 2954 m, range 7.0, Content/RimeSite_hub_derrick/Green/@OmniLight3D@5107): @OmniLight3D@5112(r 7), @OmniLight3D@5111(r 7), @OmniLight3D@5110(r 7), @OmniLight3D@5109(r 7), @OmniLight3D@5108(r 7), @OmniLight3D@5107(r 7)
+[q18] nearby hub 10 Mess Hall: level 1, restoration 0.00, lit 0 of 8 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 3 Lantern Lake restored, 1944 m from hub 11 Ice Road Halt
+[q18] restored hub 3 Lantern Lake: level 5, restoration 1.00, lit 10 of 10 lights, farthest reach 2973.8 m from the site centre (@OmniLight3D@5228 at 2967 m, range 7.0, Content/RimeSite_hub_lake/Green/@OmniLight3D@5228): @OmniLight3D@5228(r 7), @OmniLight3D@5227(r 7), @OmniLight3D@5226(r 7), @OmniLight3D@5225(r 7), @OmniLight3D@5224(r 7), @OmniLight3D@5223(r 7)
+[q18] nearby hub 11 Ice Road Halt: level 1, restoration 0.00, lit 0 of 10 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 6 Glasshouse Ridge restored, 2046 m from hub 12 North Shaft
+[q18] restored hub 6 Glasshouse Ridge: level 5, restoration 1.00, lit 10 of 10 lights, farthest reach 2977.0 m from the site centre (@OmniLight3D@5349 at 2970 m, range 7.0, Content/RimeSite_hub_glasshouse/Green/@OmniLight3D@5349): @OmniLight3D@5356(r 7), @OmniLight3D@5355(r 7), @OmniLight3D@5354(r 7), @OmniLight3D@5353(r 7), @OmniLight3D@5352(r 7), @OmniLight3D@5351(r 7)
+[q18] nearby hub 12 North Shaft: level 1, restoration 0.00, lit 0 of 10 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 2 Derrick Nine restored, 1858 m from hub 13 Ferry Cut
+[q18] restored hub 2 Derrick Nine: level 5, restoration 1.00, lit 9 of 9 lights, farthest reach 2964.8 m from the site centre (@OmniLight3D@5468 at 2958 m, range 7.0, Content/RimeSite_hub_derrick/Green/@OmniLight3D@5468): @OmniLight3D@5474(r 7), @OmniLight3D@5473(r 7), @OmniLight3D@5472(r 7), @OmniLight3D@5471(r 7), @OmniLight3D@5470(r 7), @OmniLight3D@5469(r 7)
+[q18] nearby hub 13 Ferry Cut: level 1, restoration 0.00, lit 0 of 10 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 3 Lantern Lake restored, 1813 m from hub 14 Weather Hut
+[q18] restored hub 3 Lantern Lake: level 5, restoration 1.00, lit 10 of 10 lights, farthest reach 2973.8 m from the site centre (@OmniLight3D@5594 at 2967 m, range 7.0, Content/RimeSite_hub_lake/Green/@OmniLight3D@5594): @OmniLight3D@5594(r 7), @OmniLight3D@5593(r 7), @OmniLight3D@5592(r 7), @OmniLight3D@5591(r 7), @OmniLight3D@5590(r 7), @OmniLight3D@5589(r 7)
+[q18] nearby hub 14 Weather Hut: level 1, restoration 0.00, lit 0 of 9 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 2 Derrick Nine restored, 1722 m from hub 15 Pipe Bend
+[q18] restored hub 2 Derrick Nine: level 5, restoration 1.00, lit 9 of 9 lights, farthest reach 2964.8 m from the site centre (@OmniLight3D@5702 at 2958 m, range 7.0, Content/RimeSite_hub_derrick/Green/@OmniLight3D@5702): @OmniLight3D@5708(r 7), @OmniLight3D@5707(r 7), @OmniLight3D@5706(r 7), @OmniLight3D@5705(r 7), @OmniLight3D@5704(r 7), @OmniLight3D@5703(r 7)
+[q18] nearby hub 15 Pipe Bend: level 1, restoration 0.00, lit 0 of 9 lights, farthest reach 0.0 m from the site centre
+[q18] saved hub 1 Thaw Springs: level 5, restoration 0.00, lit 8 of 8 lights, farthest reach 2966.7 m from the site centre (@OmniLight3D@5755 at 2960 m, range 7.0, Content/RimeSite_hub_springs/Green/@OmniLight3D@5755): @OmniLight3D@5761(r 7), @OmniLight3D@5760(r 7), @OmniLight3D@5759(r 7), @OmniLight3D@5758(r 7), @OmniLight3D@5757(r 7), @OmniLight3D@5756(r 7)
+[q18] saved (hub 1 at level 5): true
+[q18] FLAG restored hub 10 Mess Hall: 7 of 8 lit lights stand over 150 m from the site (@OmniLight3D@4075 at 2955 m, range 7.0, Content/RimeSite_hub_springs/Green/@OmniLight3D@4075)
+[q18] FLAG restored hub 15 Pipe Bend: 8 of 9 lit lights stand over 150 m from the site (@OmniLight3D@4184 at 2954 m, range 7.0, Content/RimeSite_hub_derrick/Green/@OmniLight3D@4184)
+[q18] FLAG restored hub 14 Weather Hut: 8 of 9 lit lights stand over 150 m from the site (@OmniLight3D@4303 at 2962 m, range 7.0, Content/RimeSite_hub_relay/Green/@OmniLight3D@4303)
+[q18] FLAG restored hub 6 Glasshouse Ridge: 8 of 10 lit lights stand over 150 m from the site (@OmniLight3D@4416 at 2970 m, range 7.0, Content/RimeSite_hub_glasshouse/Green/@OmniLight3D@4416)
+[q18] FLAG restored hub 10 Mess Hall: 7 of 8 lit lights stand over 150 m from the site (@OmniLight3D@4547 at 2955 m, range 7.0, Content/RimeSite_hub_springs/Green/@OmniLight3D@4547)
+[q18] FLAG restored hub 12 North Shaft: 8 of 10 lit lights stand over 150 m from the site (@OmniLight3D@4667 at 2976 m, range 7.0, Content/RimeSite_hub_borehole/Green/@OmniLight3D@4667)
+[q18] FLAG restored hub 14 Weather Hut: 8 of 9 lit lights stand over 150 m from the site (@OmniLight3D@4777 at 2962 m, range 7.0, Content/RimeSite_hub_relay/Green/@OmniLight3D@4777)
+[q18] FLAG restored hub 14 Weather Hut: 8 of 9 lit lights stand over 150 m from the site (@OmniLight3D@4889 at 2962 m, range 7.0, Content/RimeSite_hub_relay/Green/@OmniLight3D@4889)
+[q18] FLAG restored hub 1 Thaw Springs: 7 of 8 lit lights stand over 150 m from the site (@OmniLight3D@4999 at 2960 m, range 7.0, Content/RimeSite_hub_springs/Green/@OmniLight3D@4999)
+[q18] FLAG restored hub 15 Pipe Bend: 8 of 9 lit lights stand over 150 m from the site (@OmniLight3D@5107 at 2954 m, range 7.0, Content/RimeSite_hub_derrick/Green/@OmniLight3D@5107)
+[q18] FLAG restored hub 3 Lantern Lake: 8 of 10 lit lights stand over 150 m from the site (@OmniLight3D@5228 at 2967 m, range 7.0, Content/RimeSite_hub_lake/Green/@OmniLight3D@5228)
+[q18] FLAG restored hub 6 Glasshouse Ridge: 8 of 10 lit lights stand over 150 m from the site (@OmniLight3D@5349 at 2970 m, range 7.0, Content/RimeSite_hub_glasshouse/Green/@OmniLight3D@5349)
+[q18] FLAG restored hub 2 Derrick Nine: 8 of 9 lit lights stand over 150 m from the site (@OmniLight3D@5468 at 2958 m, range 7.0, Content/RimeSite_hub_derrick/Green/@OmniLight3D@5468)
+[q18] FLAG restored hub 3 Lantern Lake: 8 of 10 lit lights stand over 150 m from the site (@OmniLight3D@5594 at 2967 m, range 7.0, Content/RimeSite_hub_lake/Green/@OmniLight3D@5594)
+[q18] FLAG restored hub 2 Derrick Nine: 8 of 9 lit lights stand over 150 m from the site (@OmniLight3D@5702 at 2958 m, range 7.0, Content/RimeSite_hub_derrick/Green/@OmniLight3D@5702)
+[q18] FLAG saved hub 1 Thaw Springs: 7 of 8 lit lights stand over 150 m from the site (@OmniLight3D@5755 at 2960 m, range 7.0, Content/RimeSite_hub_springs/Green/@OmniLight3D@5755)
+[q18] FAIL (16 flagged)

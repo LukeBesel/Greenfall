@@ -1,0 +1,16 @@
+[q18] planet rime, new game, 3 hubs: [1, 2, 6]
+[q18] new hub 1 Thaw Springs: level 1, restoration 0.00, lit 0 of 8 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 2 Derrick Nine: level 1, restoration 0.00, lit 0 of 9 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 6 Glasshouse Ridge: level 1, restoration 0.00, lit 0 of 10 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 2 Derrick Nine restored, 4149 m from hub 1 Thaw Springs
+[q18] restored hub 2 Derrick Nine: level 5, restoration 1.00, lit 9 of 9 lights, farthest reach 33.0 m from the site centre (@OmniLight3D@3360 at 26 m, range 7.0, Content/RimeSite_hub_derrick/Green/@OmniLight3D@3360): @OmniLight3D@3367(r 7), @OmniLight3D@3366(r 7), @OmniLight3D@3365(r 7), @OmniLight3D@3364(r 7), @OmniLight3D@3363(r 7), @OmniLight3D@3362(r 7)
+[q18] nearby hub 1 Thaw Springs: level 1, restoration 0.00, lit 0 of 8 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 6 Glasshouse Ridge restored, 3569 m from hub 2 Derrick Nine
+[q18] restored hub 6 Glasshouse Ridge: level 5, restoration 1.00, lit 10 of 10 lights, farthest reach 30.3 m from the site centre (@OmniLight3D@3474 at 20 m, range 10.0, Content/RimeSite_hub_glasshouse/Green/@OmniLight3D@3474): @OmniLight3D@3482(r 7), @OmniLight3D@3481(r 7), @OmniLight3D@3480(r 7), @OmniLight3D@3479(r 7), @OmniLight3D@3478(r 7), @OmniLight3D@3477(r 7)
+[q18] nearby hub 2 Derrick Nine: level 1, restoration 0.00, lit 0 of 9 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 2 Derrick Nine restored, 3569 m from hub 6 Glasshouse Ridge
+[q18] restored hub 2 Derrick Nine: level 5, restoration 1.00, lit 9 of 9 lights, farthest reach 33.0 m from the site centre (@OmniLight3D@3586 at 26 m, range 7.0, Content/RimeSite_hub_derrick/Green/@OmniLight3D@3586): @OmniLight3D@3593(r 7), @OmniLight3D@3592(r 7), @OmniLight3D@3591(r 7), @OmniLight3D@3590(r 7), @OmniLight3D@3589(r 7), @OmniLight3D@3588(r 7)
+[q18] nearby hub 6 Glasshouse Ridge: level 1, restoration 0.00, lit 0 of 10 lights, farthest reach 0.0 m from the site centre
+[q18] saved hub 1 Thaw Springs: level 5, restoration 0.00, lit 8 of 8 lights, farthest reach 24.2 m from the site centre (@OmniLight3D@3641 at 17 m, range 7.0, Content/RimeSite_hub_springs/Green/@OmniLight3D@3641): @OmniLight3D@3646(r 7), @OmniLight3D@3645(r 7), @OmniLight3D@3644(r 7), @OmniLight3D@3643(r 7), @OmniLight3D@3642(r 7), @OmniLight3D@3641(r 7)
+[q18] saved (hub 1 at level 5): true
+[q18] PASS (0 flagged)

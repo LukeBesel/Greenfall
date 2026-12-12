@@ -1,0 +1,22 @@
+[q18] planet anvil, after reload, 20 hubs: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+[q18] reload hub 0 Cinder Gate: level 1, restoration 0.00, lit 0 of 3 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 1 Coilworks: level 5, restoration 0.00, lit 12 of 12 lights, farthest reach 52.0 m from the site centre (@OmniLight3D@3078 at 44 m, range 7.5, Content/AnvilSite_rolling_mill/Kit_greenhouse/@OmniLight3D@3078): @OmniLight3D@3079(r 9), @OmniLight3D@3078(r 8), @OmniLight3D@3077(r 4), @OmniLight3D@3076(r 9), @OmniLight3D@3075(r 7), @OmniLight3D@3074(r 4)
+[q18] reload hub 2 Furnace Row: level 1, restoration 0.00, lit 0 of 1 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 3 Tipple Junction: level 1, restoration 0.00, lit 0 of 1 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 4 Slagback Quarry: level 1, restoration 0.00, lit 0 of 1 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 5 Stillwater Towers: level 1, restoration 0.00, lit 0 of 2 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 6 Barge Cut: level 1, restoration 0.00, lit 0 of 1 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 7 The Pour: level 1, restoration 0.00, lit 0 of 1 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 8 Old Smelt: level 1, restoration 0.00, lit 0 of 0 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 9 Tallstack: level 1, restoration 0.00, lit 0 of 1 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 10 11: level 1, restoration 0.00, lit 0 of 1 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 11 12: level 1, restoration 0.00, lit 0 of 2 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 12 13: level 1, restoration 0.00, lit 0 of 1 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 13 14: level 1, restoration 0.00, lit 0 of 1 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 14 15: level 1, restoration 0.00, lit 0 of 3 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 15 16: level 1, restoration 0.00, lit 0 of 2 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 16 17: level 1, restoration 0.00, lit 0 of 1 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 17 18: level 1, restoration 0.00, lit 0 of 1 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 18 19: level 1, restoration 0.00, lit 0 of 2 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 19 20: level 1, restoration 0.00, lit 0 of 1 lights, farthest reach 0.0 m from the site centre
+[q18] PASS (0 flagged)

@@ -1,0 +1,43 @@
+[q18] planet verdance, new game, 10 hubs: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[q18] new hub 0 Landing Yard: level 1, restoration 0.00, lit 0 of 7 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 1 Crane Court: level 1, restoration 0.00, lit 0 of 9 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 2 Fairground: level 1, restoration 0.00, lit 0 of 7 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 3 Tank Hill: level 1, restoration 0.00, lit 0 of 8 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 4 Stack Works: level 1, restoration 0.00, lit 0 of 8 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 5 Bus Depot: level 1, restoration 0.00, lit 0 of 7 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 6 Lake Light: level 1, restoration 0.00, lit 0 of 11 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 7 Gantry Works: level 1, restoration 0.00, lit 0 of 9 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 8 Signal Heights: level 1, restoration 0.00, lit 0 of 7 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 9 Garden Row: level 1, restoration 0.00, lit 0 of 13 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 6 Lake Light restored, 1785 m from hub 1 Crane Court
+[q18] restored hub 6 Lake Light: level 5, restoration 1.00, lit 9 of 16 lights, farthest reach 118.7 m from the site centre (@OmniLight3D@26328 at 110 m, range 9.0, Content/VerdanceSite_ruin_block/Character/@OmniLight3D@26328): @OmniLight3D@26644(r 6), @OmniLight3D@26643(r 7), @OmniLight3D@26642(r 30), @OmniLight3D@26641(r 4), @OmniLight3D@26640(r 4), @OmniLight3D@26331(r 9)
+[q18] nearby hub 1 Crane Court: level 1, restoration 0.00, lit 0 of 9 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 9 Garden Row restored, 1090 m from hub 2 Fairground
+[q18] restored hub 9 Garden Row: level 5, restoration 1.00, lit 10 of 16 lights, farthest reach 237.0 m from the site centre (@OmniLight3D@29476 at 228 m, range 9.0, Content/VerdanceSite_ruin_block/Character/@OmniLight3D@29476): @OmniLight3D@29905(r 6), @OmniLight3D@29904(r 11), @OmniLight3D@29903(r 4), @OmniLight3D@29477(r 9), @OmniLight3D@29476(r 9), @OmniLight3D@29473(r 9)
+[q18] nearby hub 2 Fairground: level 1, restoration 0.00, lit 0 of 7 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 7 Gantry Works restored, 1636 m from hub 3 Tank Hill
+[q18] restored hub 7 Gantry Works: level 5, restoration 1.00, lit 5 of 12 lights, farthest reach 85.6 m from the site centre (@OmniLight3D@33096 at 64 m, range 22.0, Content/VerdanceSite_ruin_block/Character/@OmniLight3D@33096): @OmniLight3D@33572(r 6), @OmniLight3D@33571(r 15), @OmniLight3D@33570(r 15), @OmniLight3D@33096(r 22), @OmniLight3D@33093(r 22)
+[q18] nearby hub 3 Tank Hill: level 1, restoration 0.00, lit 0 of 8 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 8 Signal Heights restored, 1994 m from hub 4 Stack Works
+[q18] restored hub 8 Signal Heights: level 5, restoration 1.00, lit 3 of 10 lights, farthest reach 63.3 m from the site centre (@OmniLight3D@37516 at 53 m, range 10.0, Content/VerdanceSite_ruin_block/Dressing/Base/Landmark/@OmniLight3D@37516): @OmniLight3D@37517(r 6), @OmniLight3D@37516(r 10), @OmniLight3D@37515(r 4)
+[q18] nearby hub 4 Stack Works: level 1, restoration 0.00, lit 0 of 8 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 9 Garden Row restored, 1397 m from hub 5 Bus Depot
+[q18] restored hub 9 Garden Row: level 5, restoration 1.00, lit 10 of 16 lights, farthest reach 237.0 m from the site centre (@OmniLight3D@40869 at 228 m, range 9.0, Content/VerdanceSite_ruin_block/Character/@OmniLight3D@40869): @OmniLight3D@41298(r 6), @OmniLight3D@41297(r 11), @OmniLight3D@41296(r 4), @OmniLight3D@40870(r 9), @OmniLight3D@40869(r 9), @OmniLight3D@40866(r 9)
+[q18] nearby hub 5 Bus Depot: level 1, restoration 0.00, lit 0 of 7 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 5 Bus Depot restored, 1719 m from hub 6 Lake Light
+[q18] restored hub 5 Bus Depot: level 5, restoration 1.00, lit 2 of 9 lights, farthest reach 53.8 m from the site centre (@OmniLight3D@44888 at 46 m, range 8.0, Content/VerdanceSite_ruin_block/Dressing/Base/Landmark/@OmniLight3D@44888): @OmniLight3D@44889(r 6), @OmniLight3D@44888(r 8)
+[q18] nearby hub 6 Lake Light: level 1, restoration 0.00, lit 0 of 11 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 5 Bus Depot restored, 1565 m from hub 7 Gantry Works
+[q18] restored hub 5 Bus Depot: level 5, restoration 1.00, lit 2 of 9 lights, farthest reach 53.8 m from the site centre (@OmniLight3D@48787 at 46 m, range 8.0, Content/VerdanceSite_ruin_block/Dressing/Base/Landmark/@OmniLight3D@48787): @OmniLight3D@48788(r 6), @OmniLight3D@48787(r 8)
+[q18] nearby hub 7 Gantry Works: level 1, restoration 0.00, lit 0 of 9 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 2 Fairground restored, 1555 m from hub 8 Signal Heights
+[q18] restored hub 2 Fairground: level 5, restoration 1.00, lit 3 of 10 lights, farthest reach 67.9 m from the site centre (@OmniLight3D@52351 at 59 m, range 9.0, Content/VerdanceSite_ruin_block/Dressing/Base/Landmark/@OmniLight3D@52351): @OmniLight3D@52352(r 6), @OmniLight3D@52351(r 9), @OmniLight3D@52350(r 9)
+[q18] nearby hub 8 Signal Heights: level 1, restoration 0.00, lit 0 of 7 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 2 Fairground restored, 1090 m from hub 9 Garden Row
+[q18] restored hub 2 Fairground: level 5, restoration 1.00, lit 3 of 10 lights, farthest reach 67.9 m from the site centre (@OmniLight3D@55614 at 59 m, range 9.0, Content/VerdanceSite_ruin_block/Dressing/Base/Landmark/@OmniLight3D@55614): @OmniLight3D@55615(r 6), @OmniLight3D@55614(r 9), @OmniLight3D@55613(r 9)
+[q18] nearby hub 9 Garden Row: level 1, restoration 0.00, lit 0 of 13 lights, farthest reach 0.0 m from the site centre
+[q18] saved hub 1 Crane Court: level 5, restoration 0.00, lit 9 of 11 lights, farthest reach 74.1 m from the site centre (@OmniLight3D@56934 at 54 m, range 20.0, Content/VerdanceSite_ruin_block/Character/@OmniLight3D@56934): @OmniLight3D@57629(r 9), @OmniLight3D@57628(r 12), @OmniLight3D@57596(r 6), @OmniLight3D@57595(r 14), @OmniLight3D@57575(r 4), @OmniLight3D@57574(r 4)
+[q18] saved (hub 1 at level 5): true
+[q18] FLAG restored hub 9 Garden Row: 2 of 10 lit lights stand over 150 m from the site (@OmniLight3D@29476 at 228 m, range 9.0, Content/VerdanceSite_ruin_block/Character/@OmniLight3D@29476)
+[q18] FLAG restored hub 9 Garden Row: 2 of 10 lit lights stand over 150 m from the site (@OmniLight3D@40869 at 228 m, range 9.0, Content/VerdanceSite_ruin_block/Character/@OmniLight3D@40869)
+[q18] FAIL (2 flagged)

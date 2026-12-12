@@ -1,0 +1,33 @@
+[q18] planet ochre, new game, 8 hubs: [0, 1, 2, 3, 4, 5, 6, 7]
+[q18] new hub 0 Old Haul Depot: level 1, restoration 0.00, lit 0 of 0 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 1 The Fallen Wheel: level 1, restoration 0.00, lit 0 of 0 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 2 Spring Terraces: level 1, restoration 0.00, lit 0 of 0 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 3 Bench Cut: level 1, restoration 0.00, lit 0 of 0 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 4 Mirror Field: level 1, restoration 0.00, lit 0 of 0 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 5 Truck Stop OH-7: level 1, restoration 0.00, lit 0 of 0 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 6 Slag Dunes: level 1, restoration 0.00, lit 0 of 0 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 7 Sun-Glass Flats: level 1, restoration 0.00, lit 0 of 0 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 5 Truck Stop OH-7 restored, 1740 m from hub 1 The Fallen Wheel
+[q18] restored hub 5 Truck Stop OH-7: level 5, restoration 1.00, lit 6 of 6 lights, farthest reach 38.4 m from the site centre (@OmniLight3D@3335 at 29 m, range 9.0, Content/OchreSite_toppled_excavator/Kit_module_small/@OmniLight3D@3335): @OmniLight3D@3339(r 9), @OmniLight3D@3338(r 9), @OmniLight3D@3337(r 9), @OmniLight3D@3336(r 9), @OmniLight3D@3335(r 9), @OmniLight3D@3334(r 4)
+[q18] nearby hub 1 The Fallen Wheel: level 1, restoration 0.00, lit 0 of 0 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 5 Truck Stop OH-7 restored, 1740 m from hub 2 Spring Terraces
+[q18] restored hub 5 Truck Stop OH-7: level 5, restoration 1.00, lit 6 of 6 lights, farthest reach 38.4 m from the site centre (@OmniLight3D@3494 at 29 m, range 9.0, Content/OchreSite_toppled_excavator/Kit_module_small/@OmniLight3D@3494): @OmniLight3D@3498(r 9), @OmniLight3D@3497(r 9), @OmniLight3D@3496(r 9), @OmniLight3D@3495(r 9), @OmniLight3D@3494(r 9), @OmniLight3D@3493(r 4)
+[q18] nearby hub 2 Spring Terraces: level 1, restoration 0.00, lit 0 of 0 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 7 Sun-Glass Flats restored, 1482 m from hub 3 Bench Cut
+[q18] restored hub 7 Sun-Glass Flats: level 5, restoration 1.00, lit 8 of 8 lights, farthest reach 42.9 m from the site centre (@OmniLight3D@3666 at 33 m, range 10.0, Content/OchreSite_oasis/Landmark/@OmniLight3D@3666): @OmniLight3D@3673(r 9), @OmniLight3D@3672(r 9), @OmniLight3D@3671(r 9), @OmniLight3D@3670(r 9), @OmniLight3D@3669(r 4), @OmniLight3D@3667(r 6)
+[q18] nearby hub 3 Bench Cut: level 1, restoration 0.00, lit 0 of 0 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 6 Slag Dunes restored, 1672 m from hub 4 Mirror Field
+[q18] restored hub 6 Slag Dunes: level 5, restoration 1.00, lit 12 of 12 lights, farthest reach 45.9 m from the site centre (@OmniLight3D@3831 at 36 m, range 10.0, Content/OchreSite_hub_base/Landmark/@OmniLight3D@3831): @OmniLight3D@3847(r 9), @OmniLight3D@3846(r 7), @OmniLight3D@3845(r 9), @OmniLight3D@3844(r 8), @OmniLight3D@3843(r 9), @OmniLight3D@3842(r 4)
+[q18] nearby hub 4 Mirror Field: level 1, restoration 0.00, lit 0 of 0 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 7 Sun-Glass Flats restored, 1475 m from hub 5 Truck Stop OH-7
+[q18] restored hub 7 Sun-Glass Flats: level 5, restoration 1.00, lit 8 of 8 lights, farthest reach 42.9 m from the site centre (@OmniLight3D@4020 at 33 m, range 10.0, Content/OchreSite_oasis/Landmark/@OmniLight3D@4020): @OmniLight3D@4027(r 9), @OmniLight3D@4026(r 9), @OmniLight3D@4025(r 9), @OmniLight3D@4024(r 9), @OmniLight3D@4023(r 4), @OmniLight3D@4021(r 6)
+[q18] nearby hub 5 Truck Stop OH-7: level 1, restoration 0.00, lit 0 of 0 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 4 Mirror Field restored, 1672 m from hub 6 Slag Dunes
+[q18] restored hub 4 Mirror Field: level 5, restoration 1.00, lit 9 of 9 lights, farthest reach 33.9 m from the site centre (@OmniLight3D@4190 at 27 m, range 7.0, Content/OchreSite_hub_base/Kit_tank_farm/@OmniLight3D@4190): @OmniLight3D@4191(r 9), @OmniLight3D@4190(r 7), @OmniLight3D@4189(r 9), @OmniLight3D@4188(r 8), @OmniLight3D@4187(r 9), @OmniLight3D@4186(r 4)
+[q18] nearby hub 6 Slag Dunes: level 1, restoration 0.00, lit 0 of 0 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 5 Truck Stop OH-7 restored, 1475 m from hub 7 Sun-Glass Flats
+[q18] restored hub 5 Truck Stop OH-7: level 5, restoration 1.00, lit 6 of 6 lights, farthest reach 38.4 m from the site centre (@OmniLight3D@4348 at 29 m, range 9.0, Content/OchreSite_toppled_excavator/Kit_module_small/@OmniLight3D@4348): @OmniLight3D@4352(r 9), @OmniLight3D@4351(r 9), @OmniLight3D@4350(r 9), @OmniLight3D@4349(r 9), @OmniLight3D@4348(r 9), @OmniLight3D@4347(r 4)
+[q18] nearby hub 7 Sun-Glass Flats: level 1, restoration 0.00, lit 0 of 0 lights, farthest reach 0.0 m from the site centre
+[q18] saved hub 1 The Fallen Wheel: level 5, restoration 0.00, lit 5 of 5 lights, farthest reach 38.6 m from the site centre (@OmniLight3D@4443 at 30 m, range 9.0, Content/OchreSite_toppled_excavator/@OmniLight3D@4443): @OmniLight3D@4444(r 9), @OmniLight3D@4443(r 9), @OmniLight3D@4442(r 9), @OmniLight3D@4441(r 9), @OmniLight3D@4440(r 4)
+[q18] saved (hub 1 at level 5): true
+[q18] PASS (0 flagged)

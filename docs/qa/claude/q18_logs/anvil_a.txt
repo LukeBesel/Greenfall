@@ -1,0 +1,81 @@
+[q18] planet anvil, new game, 20 hubs: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+[q18] new hub 0 Cinder Gate: level 1, restoration 0.00, lit 0 of 3 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 1 Coilworks: level 1, restoration 0.00, lit 0 of 2 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 2 Furnace Row: level 1, restoration 0.00, lit 0 of 1 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 3 Tipple Junction: level 1, restoration 0.00, lit 0 of 1 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 4 Slagback Quarry: level 1, restoration 0.00, lit 0 of 1 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 5 Stillwater Towers: level 1, restoration 0.00, lit 0 of 2 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 6 Barge Cut: level 1, restoration 0.00, lit 0 of 1 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 7 The Pour: level 1, restoration 0.00, lit 0 of 1 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 8 Old Smelt: level 1, restoration 0.00, lit 0 of 0 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 9 Tallstack: level 1, restoration 0.00, lit 0 of 1 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 10 11: level 1, restoration 0.00, lit 0 of 1 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 11 12: level 1, restoration 0.00, lit 0 of 2 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 12 13: level 1, restoration 0.00, lit 0 of 1 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 13 14: level 1, restoration 0.00, lit 0 of 1 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 14 15: level 1, restoration 0.00, lit 0 of 3 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 15 16: level 1, restoration 0.00, lit 0 of 2 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 16 17: level 1, restoration 0.00, lit 0 of 1 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 17 18: level 1, restoration 0.00, lit 0 of 1 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 18 19: level 1, restoration 0.00, lit 0 of 2 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 19 20: level 1, restoration 0.00, lit 0 of 1 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 13 14 restored, 2464 m from hub 1 Coilworks
+[q18] restored hub 13 14: level 5, restoration 1.00, lit 9 of 9 lights, farthest reach 58.4 m from the site centre (@OmniLight3D@3357 at 54 m, range 4.5, Content/AnvilSite_ore_dock/@OmniLight3D@3357): @OmniLight3D@3357(r 4), @OmniLight3D@3356(r 9), @OmniLight3D@3355(r 7), @OmniLight3D@3354(r 4), @OmniLight3D@3353(r 9), @OmniLight3D@3352(r 4)
+[q18] nearby hub 1 Coilworks: level 1, restoration 0.00, lit 0 of 2 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 18 19 restored, 1874 m from hub 2 Furnace Row
+[q18] restored hub 18 19: level 5, restoration 1.00, lit 12 of 12 lights, farthest reach 44.5 m from the site centre (@OmniLight3D@3462 at 37 m, range 7.5, Content/AnvilSite_cooling_towers/Kit_greenhouse/@OmniLight3D@3462): @OmniLight3D@3463(r 9), @OmniLight3D@3462(r 8), @OmniLight3D@3461(r 4), @OmniLight3D@3460(r 9), @OmniLight3D@3459(r 7), @OmniLight3D@3458(r 4)
+[q18] nearby hub 2 Furnace Row: level 1, restoration 0.00, lit 0 of 1 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 19 20 restored, 1762 m from hub 3 Tipple Junction
+[q18] restored hub 19 20: level 5, restoration 1.00, lit 12 of 12 lights, farthest reach 55.6 m from the site centre (@OmniLight3D@3559 at 47 m, range 9.0, Content/AnvilSite_furnace_row/Kit_tank_farm/@OmniLight3D@3559): @OmniLight3D@3565(r 9), @OmniLight3D@3564(r 8), @OmniLight3D@3563(r 4), @OmniLight3D@3562(r 9), @OmniLight3D@3561(r 7), @OmniLight3D@3560(r 4)
+[q18] nearby hub 3 Tipple Junction: level 1, restoration 0.00, lit 0 of 1 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 17 18 restored, 1914 m from hub 4 Slagback Quarry
+[q18] restored hub 17 18: level 5, restoration 1.00, lit 8 of 8 lights, farthest reach 46.5 m from the site centre (@OmniLight3D@3668 at 42 m, range 4.5, Content/AnvilSite_rail_depot/@OmniLight3D@3668): @OmniLight3D@3668(r 4), @OmniLight3D@3667(r 9), @OmniLight3D@3666(r 7), @OmniLight3D@3665(r 4), @OmniLight3D@3664(r 9), @OmniLight3D@3663(r 4)
+[q18] nearby hub 4 Slagback Quarry: level 1, restoration 0.00, lit 0 of 1 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 12 13 restored, 2430 m from hub 5 Stillwater Towers
+[q18] restored hub 12 13: level 5, restoration 1.00, lit 12 of 12 lights, farthest reach 53.8 m from the site centre (@OmniLight3D@3771 at 45 m, range 9.0, Content/AnvilSite_furnace_row/Kit_tank_farm/@OmniLight3D@3771): @OmniLight3D@3777(r 9), @OmniLight3D@3776(r 8), @OmniLight3D@3775(r 4), @OmniLight3D@3774(r 9), @OmniLight3D@3773(r 7), @OmniLight3D@3772(r 4)
+[q18] nearby hub 5 Stillwater Towers: level 1, restoration 0.00, lit 0 of 2 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 15 16 restored, 2630 m from hub 6 Barge Cut
+[q18] restored hub 15 16: level 5, restoration 1.00, lit 12 of 12 lights, farthest reach 52.0 m from the site centre (@OmniLight3D@3881 at 44 m, range 7.5, Content/AnvilSite_rolling_mill/Kit_greenhouse/@OmniLight3D@3881): @OmniLight3D@3882(r 9), @OmniLight3D@3881(r 8), @OmniLight3D@3880(r 4), @OmniLight3D@3879(r 9), @OmniLight3D@3878(r 7), @OmniLight3D@3877(r 4)
+[q18] nearby hub 6 Barge Cut: level 1, restoration 0.00, lit 0 of 1 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 16 17 restored, 2021 m from hub 7 The Pour
+[q18] restored hub 16 17: level 5, restoration 1.00, lit 9 of 9 lights, farthest reach 51.1 m from the site centre (@OmniLight3D@3985 at 47 m, range 4.5, Content/AnvilSite_slag_quarry/@OmniLight3D@3985): @OmniLight3D@3985(r 4), @OmniLight3D@3984(r 9), @OmniLight3D@3983(r 7), @OmniLight3D@3982(r 4), @OmniLight3D@3981(r 9), @OmniLight3D@3980(r 4)
+[q18] nearby hub 7 The Pour: level 1, restoration 0.00, lit 0 of 1 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 17 18 restored, 2021 m from hub 8 Old Smelt
+[q18] restored hub 17 18: level 5, restoration 1.00, lit 8 of 8 lights, farthest reach 46.5 m from the site centre (@OmniLight3D@4085 at 42 m, range 4.5, Content/AnvilSite_rail_depot/@OmniLight3D@4085): @OmniLight3D@4085(r 4), @OmniLight3D@4084(r 9), @OmniLight3D@4083(r 7), @OmniLight3D@4082(r 4), @OmniLight3D@4081(r 9), @OmniLight3D@4080(r 4)
+[q18] nearby hub 8 Old Smelt: level 1, restoration 0.00, lit 0 of 0 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 18 19 restored, 2218 m from hub 9 Tallstack
+[q18] restored hub 18 19: level 5, restoration 1.00, lit 12 of 12 lights, farthest reach 44.5 m from the site centre (@OmniLight3D@4189 at 37 m, range 7.5, Content/AnvilSite_cooling_towers/Kit_greenhouse/@OmniLight3D@4189): @OmniLight3D@4190(r 9), @OmniLight3D@4189(r 8), @OmniLight3D@4188(r 4), @OmniLight3D@4187(r 9), @OmniLight3D@4186(r 7), @OmniLight3D@4185(r 4)
+[q18] nearby hub 9 Tallstack: level 1, restoration 0.00, lit 0 of 1 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 14 15 restored, 2315 m from hub 10 11
+[q18] restored hub 14 15: level 5, restoration 1.00, lit 17 of 17 lights, farthest reach 51.2 m from the site centre (@OmniLight3D@4308 at 47 m, range 4.5, Content/AnvilSite_foundry_yard/@OmniLight3D@4308): @OmniLight3D@4310(r 4), @OmniLight3D@4308(r 4), @OmniLight3D@4307(r 9), @OmniLight3D@4306(r 8), @OmniLight3D@4305(r 4), @OmniLight3D@4303(r 9)
+[q18] nearby hub 10 11: level 1, restoration 0.00, lit 0 of 1 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 6 Barge Cut restored, 2708 m from hub 11 12
+[q18] restored hub 6 Barge Cut: level 5, restoration 1.00, lit 9 of 9 lights, farthest reach 58.4 m from the site centre (@OmniLight3D@4420 at 54 m, range 4.5, Content/AnvilSite_ore_dock/@OmniLight3D@4420): @OmniLight3D@4420(r 4), @OmniLight3D@4419(r 9), @OmniLight3D@4418(r 7), @OmniLight3D@4417(r 4), @OmniLight3D@4416(r 9), @OmniLight3D@4415(r 4)
+[q18] nearby hub 11 12: level 1, restoration 0.00, lit 0 of 2 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 5 Stillwater Towers restored, 2430 m from hub 12 13
+[q18] restored hub 5 Stillwater Towers: level 5, restoration 1.00, lit 12 of 12 lights, farthest reach 44.5 m from the site centre (@OmniLight3D@4525 at 37 m, range 7.5, Content/AnvilSite_cooling_towers/Kit_greenhouse/@OmniLight3D@4525): @OmniLight3D@4526(r 9), @OmniLight3D@4525(r 8), @OmniLight3D@4524(r 4), @OmniLight3D@4523(r 9), @OmniLight3D@4522(r 7), @OmniLight3D@4521(r 4)
+[q18] nearby hub 12 13: level 1, restoration 0.00, lit 0 of 1 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 16 17 restored, 1930 m from hub 13 14
+[q18] restored hub 16 17: level 5, restoration 1.00, lit 9 of 9 lights, farthest reach 51.1 m from the site centre (@OmniLight3D@4627 at 47 m, range 4.5, Content/AnvilSite_slag_quarry/@OmniLight3D@4627): @OmniLight3D@4627(r 4), @OmniLight3D@4626(r 9), @OmniLight3D@4625(r 7), @OmniLight3D@4624(r 4), @OmniLight3D@4623(r 9), @OmniLight3D@4622(r 4)
+[q18] nearby hub 13 14: level 1, restoration 0.00, lit 0 of 1 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 10 11 restored, 2315 m from hub 14 15
+[q18] restored hub 10 11: level 5, restoration 1.00, lit 8 of 8 lights, farthest reach 46.5 m from the site centre (@OmniLight3D@4732 at 42 m, range 4.5, Content/AnvilSite_rail_depot/@OmniLight3D@4732): @OmniLight3D@4732(r 4), @OmniLight3D@4731(r 9), @OmniLight3D@4730(r 7), @OmniLight3D@4729(r 4), @OmniLight3D@4728(r 9), @OmniLight3D@4727(r 4)
+[q18] nearby hub 14 15: level 1, restoration 0.00, lit 0 of 3 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 2 Furnace Row restored, 2149 m from hub 15 16
+[q18] restored hub 2 Furnace Row: level 5, restoration 1.00, lit 12 of 12 lights, farthest reach 47.9 m from the site centre (@OmniLight3D@4836 at 39 m, range 9.0, Content/AnvilSite_furnace_row/Kit_tank_farm/@OmniLight3D@4836): @OmniLight3D@4842(r 9), @OmniLight3D@4841(r 8), @OmniLight3D@4840(r 4), @OmniLight3D@4839(r 9), @OmniLight3D@4838(r 7), @OmniLight3D@4837(r 4)
+[q18] nearby hub 15 16: level 1, restoration 0.00, lit 0 of 2 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 13 14 restored, 1930 m from hub 16 17
+[q18] restored hub 13 14: level 5, restoration 1.00, lit 9 of 9 lights, farthest reach 58.4 m from the site centre (@OmniLight3D@4948 at 54 m, range 4.5, Content/AnvilSite_ore_dock/@OmniLight3D@4948): @OmniLight3D@4948(r 4), @OmniLight3D@4947(r 9), @OmniLight3D@4946(r 7), @OmniLight3D@4945(r 4), @OmniLight3D@4944(r 9), @OmniLight3D@4943(r 4)
+[q18] nearby hub 16 17: level 1, restoration 0.00, lit 0 of 1 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 4 Slagback Quarry restored, 1914 m from hub 17 18
+[q18] restored hub 4 Slagback Quarry: level 5, restoration 1.00, lit 9 of 9 lights, farthest reach 50.5 m from the site centre (@OmniLight3D@5057 at 46 m, range 4.5, Content/AnvilSite_slag_quarry/@OmniLight3D@5057): @OmniLight3D@5057(r 4), @OmniLight3D@5056(r 9), @OmniLight3D@5055(r 7), @OmniLight3D@5054(r 4), @OmniLight3D@5053(r 9), @OmniLight3D@5052(r 4)
+[q18] nearby hub 17 18: level 1, restoration 0.00, lit 0 of 1 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 2 Furnace Row restored, 1874 m from hub 18 19
+[q18] restored hub 2 Furnace Row: level 5, restoration 1.00, lit 12 of 12 lights, farthest reach 47.9 m from the site centre (@OmniLight3D@5156 at 39 m, range 9.0, Content/AnvilSite_furnace_row/Kit_tank_farm/@OmniLight3D@5156): @OmniLight3D@5162(r 9), @OmniLight3D@5161(r 8), @OmniLight3D@5160(r 4), @OmniLight3D@5159(r 9), @OmniLight3D@5158(r 7), @OmniLight3D@5157(r 4)
+[q18] nearby hub 18 19: level 1, restoration 0.00, lit 0 of 2 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 3 Tipple Junction restored, 1762 m from hub 19 20
+[q18] restored hub 3 Tipple Junction: level 5, restoration 1.00, lit 8 of 8 lights, farthest reach 46.5 m from the site centre (@OmniLight3D@5265 at 42 m, range 4.5, Content/AnvilSite_rail_depot/@OmniLight3D@5265): @OmniLight3D@5265(r 4), @OmniLight3D@5264(r 9), @OmniLight3D@5263(r 7), @OmniLight3D@5262(r 4), @OmniLight3D@5261(r 9), @OmniLight3D@5260(r 4)
+[q18] nearby hub 19 20: level 1, restoration 0.00, lit 0 of 1 lights, farthest reach 0.0 m from the site centre
+[q18] saved hub 1 Coilworks: level 5, restoration 0.00, lit 12 of 12 lights, farthest reach 52.0 m from the site centre (@OmniLight3D@5322 at 44 m, range 7.5, Content/AnvilSite_rolling_mill/Kit_greenhouse/@OmniLight3D@5322): @OmniLight3D@5323(r 9), @OmniLight3D@5322(r 8), @OmniLight3D@5321(r 4), @OmniLight3D@5320(r 9), @OmniLight3D@5319(r 7), @OmniLight3D@5318(r 4)
+[q18] saved (hub 1 at level 5): true
+[q18] PASS (0 flagged)

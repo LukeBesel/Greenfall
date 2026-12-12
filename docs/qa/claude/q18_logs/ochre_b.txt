@@ -1,0 +1,10 @@
+[q18] planet ochre, after reload, 8 hubs: [0, 1, 2, 3, 4, 5, 6, 7]
+[q18] reload hub 0 Old Haul Depot: level 1, restoration 0.00, lit 0 of 0 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 1 The Fallen Wheel: level 5, restoration 0.00, lit 5 of 5 lights, farthest reach 38.6 m from the site centre (@OmniLight3D@3054 at 30 m, range 9.0, Content/OchreSite_toppled_excavator/@OmniLight3D@3054): @OmniLight3D@3055(r 9), @OmniLight3D@3054(r 9), @OmniLight3D@3053(r 9), @OmniLight3D@3052(r 9), @OmniLight3D@3051(r 4)
+[q18] reload hub 2 Spring Terraces: level 1, restoration 0.00, lit 0 of 0 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 3 Bench Cut: level 1, restoration 0.00, lit 0 of 0 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 4 Mirror Field: level 1, restoration 0.00, lit 0 of 0 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 5 Truck Stop OH-7: level 1, restoration 0.00, lit 0 of 0 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 6 Slag Dunes: level 1, restoration 0.00, lit 0 of 0 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 7 Sun-Glass Flats: level 1, restoration 0.00, lit 0 of 0 lights, farthest reach 0.0 m from the site centre
+[q18] PASS (0 flagged)

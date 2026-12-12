@@ -1,0 +1,58 @@
+[q18] planet tidewell, new game, 12 hubs: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+[q18] new hub 0 Saltpan Landing: level 1, restoration 0.00, lit 0 of 4 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 1 North Quay: level 1, restoration 0.00, lit 0 of 7 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 2 Corran Rig: level 1, restoration 0.00, lit 0 of 6 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 3 The Ore Barge: level 1, restoration 0.00, lit 0 of 2 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 4 Coral Reach: level 1, restoration 0.00, lit 0 of 0 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 5 Bell Moorings: level 1, restoration 0.00, lit 0 of 10 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 6 Pim's Hill: level 1, restoration 0.00, lit 0 of 4 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 7 Old Ferry Dock: level 1, restoration 0.00, lit 0 of 7 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 8 Kelp Shallows: level 1, restoration 0.00, lit 0 of 0 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 9 Tern Rocks: level 1, restoration 0.00, lit 0 of 10 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 10 Sunk Pier: level 1, restoration 0.00, lit 0 of 2 lights, farthest reach 0.0 m from the site centre
+[q18] new hub 11 Far Rig: level 1, restoration 0.00, lit 0 of 6 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 9 Tern Rocks restored, 2729 m from hub 1 North Quay
+[q18] restored hub 9 Tern Rocks: level 5, restoration 1.00, lit 10 of 10 lights, farthest reach 2412.3 m from the site centre (@OmniLight3D@3495 at 2406 m, range 6.0, Content/TideSite_buoy_field/Green/@OmniLight3D@3495): @OmniLight3D@3504(r 6), @OmniLight3D@3503(r 6), @OmniLight3D@3502(r 6), @OmniLight3D@3501(r 6), @OmniLight3D@3500(r 6), @OmniLight3D@3499(r 6)
+[q18] nearby hub 1 North Quay: level 1, restoration 0.00, lit 0 of 7 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 7 Old Ferry Dock restored, 2191 m from hub 2 Corran Rig
+[q18] restored hub 7 Old Ferry Dock: level 5, restoration 1.00, lit 7 of 7 lights, farthest reach 2406.3 m from the site centre (@OmniLight3D@3573 at 2399 m, range 7.0, Content/TideSite_hub_raft/Green/@OmniLight3D@3573): @OmniLight3D@3574(r 7), @OmniLight3D@3573(r 7), @OmniLight3D@3572(r 7), @OmniLight3D@3571(r 7), @OmniLight3D@3570(r 7), @OmniLight3D@3569(r 7)
+[q18] nearby hub 2 Corran Rig: level 1, restoration 0.00, lit 0 of 6 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 11 Far Rig restored, 1680 m from hub 3 The Ore Barge
+[q18] restored hub 11 Far Rig: level 5, restoration 1.00, lit 6 of 6 lights, farthest reach 2406.9 m from the site centre (@OmniLight3D@3615 at 2400 m, range 7.0, Content/TideSite_dredge_rig/Green/@OmniLight3D@3615): @OmniLight3D@3620(r 7), @OmniLight3D@3619(r 7), @OmniLight3D@3618(r 7), @OmniLight3D@3617(r 7), @OmniLight3D@3616(r 7), @OmniLight3D@3615(r 7)
+[q18] nearby hub 3 The Ore Barge: level 1, restoration 0.00, lit 0 of 2 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 8 Kelp Shallows restored, 1923 m from hub 4 Coral Reach
+[q18] restored hub 8 Kelp Shallows: level 5, restoration 1.00, lit 0 of 0 lights, farthest reach 0.0 m from the site centre
+[q18] nearby hub 4 Coral Reach: level 1, restoration 0.00, lit 0 of 0 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 10 Sunk Pier restored, 1933 m from hub 5 Bell Moorings
+[q18] restored hub 10 Sunk Pier: level 5, restoration 1.00, lit 2 of 2 lights, farthest reach 2403.1 m from the site centre (@OmniLight3D@3685 at 2396 m, range 7.0, Content/TideSite_wreck/Green/@OmniLight3D@3685): @OmniLight3D@3686(r 7), @OmniLight3D@3685(r 7)
+[q18] nearby hub 5 Bell Moorings: level 1, restoration 0.00, lit 0 of 10 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 4 Coral Reach restored, 2343 m from hub 6 Pim's Hill
+[q18] restored hub 4 Coral Reach: level 5, restoration 1.00, lit 0 of 0 lights, farthest reach 0.0 m from the site centre
+[q18] nearby hub 6 Pim's Hill: level 1, restoration 0.00, lit 0 of 4 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 8 Kelp Shallows restored, 1891 m from hub 7 Old Ferry Dock
+[q18] restored hub 8 Kelp Shallows: level 5, restoration 1.00, lit 0 of 0 lights, farthest reach 0.0 m from the site centre
+[q18] nearby hub 7 Old Ferry Dock: level 1, restoration 0.00, lit 0 of 7 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 7 Old Ferry Dock restored, 1891 m from hub 8 Kelp Shallows
+[q18] restored hub 7 Old Ferry Dock: level 5, restoration 1.00, lit 7 of 7 lights, farthest reach 2406.3 m from the site centre (@OmniLight3D@3843 at 2399 m, range 7.0, Content/TideSite_hub_raft/Green/@OmniLight3D@3843): @OmniLight3D@3844(r 7), @OmniLight3D@3843(r 7), @OmniLight3D@3842(r 7), @OmniLight3D@3841(r 7), @OmniLight3D@3840(r 7), @OmniLight3D@3839(r 7)
+[q18] nearby hub 8 Kelp Shallows: level 1, restoration 0.00, lit 0 of 0 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 3 The Ore Barge restored, 1879 m from hub 9 Tern Rocks
+[q18] restored hub 3 The Ore Barge: level 5, restoration 1.00, lit 2 of 2 lights, farthest reach 2418.1 m from the site centre (@OmniLight3D@3901 at 2411 m, range 7.0, Content/TideSite_wreck/Green/@OmniLight3D@3901): @OmniLight3D@3902(r 7), @OmniLight3D@3901(r 7)
+[q18] nearby hub 9 Tern Rocks: level 1, restoration 0.00, lit 0 of 10 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 5 Bell Moorings restored, 1933 m from hub 10 Sunk Pier
+[q18] restored hub 5 Bell Moorings: level 5, restoration 1.00, lit 10 of 10 lights, farthest reach 2414.2 m from the site centre (@OmniLight3D@3986 at 2408 m, range 6.0, Content/TideSite_buoy_field/Green/@OmniLight3D@3986): @OmniLight3D@3994(r 6), @OmniLight3D@3993(r 6), @OmniLight3D@3992(r 6), @OmniLight3D@3991(r 6), @OmniLight3D@3990(r 6), @OmniLight3D@3989(r 6)
+[q18] nearby hub 10 Sunk Pier: level 1, restoration 0.00, lit 0 of 2 lights, farthest reach 0.0 m from the site centre
+[q18] nearby: hub 3 The Ore Barge restored, 1680 m from hub 11 Far Rig
+[q18] restored hub 3 The Ore Barge: level 5, restoration 1.00, lit 2 of 2 lights, farthest reach 2418.1 m from the site centre (@OmniLight3D@4022 at 2411 m, range 7.0, Content/TideSite_wreck/Green/@OmniLight3D@4022): @OmniLight3D@4023(r 7), @OmniLight3D@4022(r 7)
+[q18] nearby hub 11 Far Rig: level 1, restoration 0.00, lit 0 of 6 lights, farthest reach 0.0 m from the site centre
+[q18] saved hub 1 North Quay: level 5, restoration 0.00, lit 7 of 7 lights, farthest reach 2401.9 m from the site centre (@OmniLight3D@4088 at 2395 m, range 7.0, Content/TideSite_hub_raft/Green/@OmniLight3D@4088): @OmniLight3D@4088(r 7), @OmniLight3D@4087(r 7), @OmniLight3D@4086(r 7), @OmniLight3D@4085(r 7), @OmniLight3D@4084(r 7), @OmniLight3D@4083(r 7)
+[q18] saved (hub 1 at level 5): true
+[q18] FLAG restored hub 9 Tern Rocks: 10 of 10 lit lights stand over 150 m from the site (@OmniLight3D@3495 at 2406 m, range 6.0, Content/TideSite_buoy_field/Green/@OmniLight3D@3495)
+[q18] FLAG restored hub 7 Old Ferry Dock: 7 of 7 lit lights stand over 150 m from the site (@OmniLight3D@3573 at 2399 m, range 7.0, Content/TideSite_hub_raft/Green/@OmniLight3D@3573)
+[q18] FLAG restored hub 11 Far Rig: 6 of 6 lit lights stand over 150 m from the site (@OmniLight3D@3615 at 2400 m, range 7.0, Content/TideSite_dredge_rig/Green/@OmniLight3D@3615)
+[q18] FLAG restored hub 10 Sunk Pier: 2 of 2 lit lights stand over 150 m from the site (@OmniLight3D@3685 at 2396 m, range 7.0, Content/TideSite_wreck/Green/@OmniLight3D@3685)
+[q18] FLAG restored hub 7 Old Ferry Dock: 7 of 7 lit lights stand over 150 m from the site (@OmniLight3D@3843 at 2399 m, range 7.0, Content/TideSite_hub_raft/Green/@OmniLight3D@3843)
+[q18] FLAG restored hub 3 The Ore Barge: 2 of 2 lit lights stand over 150 m from the site (@OmniLight3D@3901 at 2411 m, range 7.0, Content/TideSite_wreck/Green/@OmniLight3D@3901)
+[q18] FLAG restored hub 5 Bell Moorings: 10 of 10 lit lights stand over 150 m from the site (@OmniLight3D@3986 at 2408 m, range 6.0, Content/TideSite_buoy_field/Green/@OmniLight3D@3986)
+[q18] FLAG restored hub 3 The Ore Barge: 2 of 2 lit lights stand over 150 m from the site (@OmniLight3D@4022 at 2411 m, range 7.0, Content/TideSite_wreck/Green/@OmniLight3D@4022)
+[q18] FLAG saved hub 1 North Quay: 7 of 7 lit lights stand over 150 m from the site (@OmniLight3D@4088 at 2395 m, range 7.0, Content/TideSite_hub_raft/Green/@OmniLight3D@4088)
+[q18] FAIL (9 flagged)

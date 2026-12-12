@@ -1,0 +1,12 @@
+[q18] planet verdance, after reload, 10 hubs: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[q18] reload hub 0 Landing Yard: level 1, restoration 0.00, lit 0 of 7 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 1 Crane Court: level 5, restoration 0.00, lit 9 of 11 lights, farthest reach 74.1 m from the site centre (@OmniLight3D@7875 at 54 m, range 20.0, Content/VerdanceSite_ruin_block/Character/@OmniLight3D@7875): @OmniLight3D@8570(r 9), @OmniLight3D@8569(r 12), @OmniLight3D@8537(r 6), @OmniLight3D@8536(r 14), @OmniLight3D@8516(r 4), @OmniLight3D@8515(r 4)
+[q18] reload hub 2 Fairground: level 1, restoration 0.00, lit 0 of 7 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 3 Tank Hill: level 1, restoration 0.00, lit 0 of 8 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 4 Stack Works: level 1, restoration 0.00, lit 0 of 8 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 5 Bus Depot: level 1, restoration 0.00, lit 0 of 7 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 6 Lake Light: level 1, restoration 0.00, lit 0 of 11 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 7 Gantry Works: level 1, restoration 0.00, lit 0 of 9 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 8 Signal Heights: level 1, restoration 0.00, lit 0 of 7 lights, farthest reach 0.0 m from the site centre
+[q18] reload hub 9 Garden Row: level 1, restoration 0.00, lit 0 of 13 lights, farthest reach 0.0 m from the site centre
+[q18] PASS (0 flagged)
