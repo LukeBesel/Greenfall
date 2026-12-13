@@ -251,12 +251,13 @@ func refresh(entry: Button = null) -> void:
 	var st := BotFabricator.state(fab.planet_id)
 	if fab.shuttle_on():
 		_help.text = tr("New orders are on hold. Switch off the shuttle to build again.")
+	elif status.get("saving", false):
+		# A queued order restarts on income just like a mix order.
+		_help.text = tr("Building resumes automatically when the reserve is safe.")
 	elif fab.planet_id == "verdance" and not fab.queue().is_empty():
 		_help.text = tr("One order ahead of the mix. Cancel it under Build next before work starts.")
 	elif status.get("waiting_for_work", false):
 		_help.text = tr("No jobs for this mix. Building resumes when a job opens.")
-	elif status.get("saving", false):
-		_help.text = tr("Building resumes automatically when the reserve is safe.")
 	elif st.get("cur", "") != "":
 		_help.text = tr("Mix · Set a model to 0 to skip it.")
 	else:

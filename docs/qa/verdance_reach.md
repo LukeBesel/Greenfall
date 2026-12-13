@@ -148,6 +148,20 @@ In Bot Fabricator and Build next, a Haul Bug shows its real charge of 400 cubes 
 
 The December 13 [controller audit](../../tools/audit_fabricator.gd) passed 5,743 checks in 21 layouts with 357 controller stops. Its staged drive reserve leaves enough Parts for a Haul Bug and too few spendable cubes. Both menus correctly mute only the cube amount. The numbers on the recipe stay at 400 and 40. The staged run covers seven languages at three UI scales, all at 1280 × 720.
 
+At 720p with enlarged text, scroll to the last mix control. Go directly
+from **Bot Fabricator** to **Build next**. The paid receipt and summary
+should be visible without scrolling back. Scroll down with two fingers.
+When the balance updates, the controls should stay where you left them.
+Repeat in reverse. The headless input audit reproduced 63 failed checks
+before the fix and passed all 6,695 afterward across 21 layouts, including
+14 with scrolling. It injected trackpad events on Linux.
+
+[Buy a faster arm](../../tests/test_bot_fabricator.gd) during a paid Scoopie
+print and leave a queued Haul Bug one Part short of the protected balance.
+Save, Continue and let the cleaner finish. Check that **Saving** explains
+that assembly resumes automatically. One more Part starts the driver once
+and leaves the full reserve in the wallet.
+
 ### One robot ahead of the mix
 
 On Verdance, choose **Bot Bay → Fabricator → Build next**. The [720p capture](../progress/verdance_build_next.png) shows the staged menu while a paid Scoopie is 42% complete. The blue cube and gold gear beside each model show the price for one robot. The bar tracks the current build. The counter shows whether the single extra slot is taken.

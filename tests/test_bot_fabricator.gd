@@ -1735,6 +1735,48 @@ func test_priority_reports_the_unpaid_gap_while_a_different_worker_is_building()
 	await wait_process_frames(2)
 
 
+func test_queued_order_explains_automatic_restart_after_a_paid_print_and_continue() -> void:
+	var f := _verdance_fab()
+	var keep := f.reserve()
+	var arm := f.upgrade_cost()
+	var driver := BotFabricator.robot_cost("haulbug", f.planet_id)
+	var cleaner := BotFabricator.robot_cost("scoopie", f.planet_id)
+	_give(keep.cubes + arm.cubes + cleaner.cubes + driver.cubes,
+		keep.parts + arm.parts + cleaner.parts + driver.parts - 1)
+	f.set_paused(false)
+	f.tick(f.build_seconds() * 0.5)
+	assert_true(f.prioritize("haulbug"))
+	assert_true(f.upgrade(), "a manual arm purchase leaves the next order one Part short")
+	GameState.flags.fabricator = JSON.parse_string(JSON.stringify(GameState.flags.fabricator))
+	watch_signals(EventBus)
+	var panel := FabricatorPanel.new()
+	panel.fab = f
+	add_child_autofree(panel)
+	var restart := tr("Building resumes automatically when the reserve is safe.")
+	assert_true(panel._receipt.visible)
+	assert_string_contains(panel._status.text, "Scoopie")
+	assert_false(panel._help.text.contains(restart), "the paid print is still running")
+	f.tick(f.build_seconds() * 0.5)
+	f.tick(0.1)
+	panel.refresh()
+	assert_eq(f.built_count(), 1)
+	assert_signal_not_emitted(EventBus, "fabricator_order_paid")
+	assert_eq(f.queue(), ["haulbug"])
+	assert_false(panel._receipt.visible)
+	assert_string_contains(panel._status.text, "You still need 1 part.")
+	assert_eq(panel._help.text, restart)
+	GameState.add_currency("parts", BigNum.from_float(1))
+	f.tick(0.1)
+	panel.refresh()
+	assert_signal_emit_count(EventBus, "fabricator_order_paid", 1)
+	assert_true(panel._receipt.visible)
+	assert_string_contains(panel._status.text, "Haul Bug")
+	assert_false(panel._help.text.contains(restart))
+	for id: String in keep:
+		assert_almost_eq(GameState.get_currency(id).to_float(), float(keep[id]), 0.001)
+	await wait_process_frames(2)
+
+
 func test_both_fabricator_menus_quote_only_the_price_but_protect_the_reserve() -> void:
 	var f := _verdance_fab()
 	var cost := BotFabricator.robot_cost("haulbug", f.planet_id)

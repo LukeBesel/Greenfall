@@ -825,6 +825,10 @@ func _show_detail(it: Dictionary) -> void:
 		if cf is Callable:
 			_d_custom = (cf as Callable).call(world) as Control
 			if _d_custom:
+				# A direct switch between the mix and Build next shares this
+				# scroll area. Show the paid order first on entry, never on a tick.
+				if _d_custom is FabricatorPanel or _d_custom is FabricatorPanel.Priority:
+					(_detail.get_parent() as ScrollContainer).scroll_vertical = 0
 				_detail.add_child(_d_custom)
 				_detail.move_child(_d_custom, _d_table.get_index() + 1)
 				if _d_custom.has_signal("refresh_requested"):

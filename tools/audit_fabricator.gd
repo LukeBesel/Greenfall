@@ -261,6 +261,28 @@ func priority_controls(gs: Node, paid: Dictionary, wallet: Dictionary) -> void:
 	inside(menu._rows.priority, content(menu._list.get_parent()), "priority return")
 
 
+# Selecting a row directly skips Build speed and Crew shuttle, whose
+# shorter details would otherwise hide an inherited scroll offset.
+func switch_panels(sc: ScrollContainer) -> void:
+	for id: String in ["priority", "fabricator"]:
+		menu._rows[id].grab_focus()
+		await wait_frames(5)
+		check(sc.scroll_vertical == 0, id + " inherited the previous detail scroll")
+		inside(menu._counter, content(sc), id + " summary on entry")
+		paid_receipt(menu._d_custom, content(sc))
+		if id == "priority" and sc.get_v_scroll_bar().is_visible_in_tree():
+			var pan := InputEventPanGesture.new()
+			pan.position = content(sc).get_center()
+			pan.delta = Vector2(0, 2)
+			root.push_input(pan, true)
+			await wait_frames(3)
+			var offset := sc.scroll_vertical
+			check(offset > 0, "two-finger scroll did not move Build next")
+			menu.refresh()
+			await wait_frames(3)
+			check(sc.scroll_vertical == offset, "status update moved Build next")
+
+
 func audit_priority(gs: Node) -> void:
 	# The audit yard has no globe. Give all four types work while the paid
 	# assembly is frozen, then restore the original demand cache and save.
@@ -365,6 +387,8 @@ func sample(world: Yard, locale: String, scale: float, orders: Array) -> void:
 	check(reached - first == 10, "missing controller stops")
 	await pad(JOY_BUTTON_B)
 	check(bay.is_open and menu._rows.fabricator.has_focus(), "B missed Fabricator row")
+	if moved > 0:
+		await switch_panels(sc)
 	await pad(JOY_BUTTON_DPAD_DOWN)
 	await wait_frames(5)
 	check(menu._rows.fabricator_upgrade.has_focus(), "upgrade unreachable")
