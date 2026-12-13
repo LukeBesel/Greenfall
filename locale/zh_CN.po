@@ -127,7 +127,7 @@ msgstr "透镜视图"
 msgid "Codex"
 msgstr "图鉴"
 
-#: autoload/Settings.gd:20 systems/tunes.gd:723 ui/fabricator_panel.gd:293
+#: autoload/Settings.gd:20 systems/tunes.gd:723 ui/fabricator_panel.gd:305
 msgid "Pause"
 msgstr "暂停"
 
@@ -338,7 +338,7 @@ msgstr "%s或零件不足。"
 msgid "Repair it first."
 msgstr "请先修复。"
 
-#: automation/outposts.gd:392 automation/trash_bin.gd:82 ui/bench_bots.gd:654
+#: automation/outposts.gd:392 automation/trash_bin.gd:82 ui/bench_bots.gd:658
 #: ui/bench_tiers.gd:83
 msgid "Fully upgraded."
 msgstr "已满级。"
@@ -922,8 +922,8 @@ msgstr "新建"
 msgid "Asleep: %d of %d hexes clean"
 msgstr "沉睡中：%d / %d 个六角格已清理"
 
-#: planet/sites/hub_purpose.gd:537 robots/fabricator/bot_fabricator.gd:981 ui/globe_view.gd:769
-#: ui/system_map.gd:910
+#: planet/sites/hub_purpose.gd:537 robots/fabricator/bot_fabricator.gd:981 ui/bench_bots.gd:635
+#: ui/globe_view.gd:769 ui/system_map.gd:910
 msgid "%d of %d bases clean"
 msgstr "%d / %d 座基地已干净"
 
@@ -1275,8 +1275,8 @@ msgstr "未解锁 · 研究 %s"
 
 #: robots/fleet.gd:155 robots/fabricator/bot_fabricator.gd:878 robots/fabricator/bot_fabricator.gd:904
 #: robots/fabricator/bot_fabricator.gd:943 robots/fabricator/bot_fabricator.gd:974 robots/fabricator/bot_fabricator.gd:985
-#: tools/audit_fabricator.gd:496 tools/audit_fabricator.gd:503 ui/bench_bots.gd:609
-#: ui/bench_bots.gd:656 ui/fabricator_panel.gd:400 ui/fabricator_panel.gd:417
+#: tools/audit_fabricator.gd:492 tools/audit_fabricator.gd:502 ui/bench_bots.gd:609
+#: ui/bench_bots.gd:660 ui/fabricator_panel.gd:251 ui/fabricator_panel.gd:412
 msgid "No room for more robots."
 msgstr "没有地方再放机器人了。"
 
@@ -1463,7 +1463,7 @@ msgid "Not yet."
 msgstr "还不行。"
 
 #: robots/fabricator/bot_fabricator.gd:429 robots/fabricator/bot_fabricator.gd:981 robots/fabricator/bot_fabricator.gd:983
-#: tools/audit_fabricator.gd:508 ui/bench_bots.gd:635
+#: tools/audit_fabricator.gd:515 ui/bench_bots.gd:639
 msgid "Crew shuttle"
 msgstr "机器人班车"
 
@@ -1472,13 +1472,13 @@ msgstr "机器人班车"
 msgid "On my way to work."
 msgstr "正在去干活的路上。"
 
-#: robots/fabricator/bot_fabricator.gd:897 robots/fabricator/bot_fabricator.gd:967 tools/audit_fabricator.gd:515
-#: ui/bench_bots.gd:609 ui/bench_bots.gd:633
+#: robots/fabricator/bot_fabricator.gd:897 robots/fabricator/bot_fabricator.gd:967 tools/audit_fabricator.gd:522
+#: ui/bench_bots.gd:609 ui/bench_bots.gd:637
 msgid "Paused."
 msgstr "已暂停。"
 
 #: robots/fabricator/bot_fabricator.gd:914 robots/fabricator/bot_fabricator.gd:921 robots/fabricator/bot_fabricator.gd:991
-#: ui/bench_bots.gd:629 ui/fabricator_panel.gd:419
+#: ui/bench_bots.gd:629 ui/fabricator_panel.gd:431
 msgid "Waiting for work."
 msgstr "等待工作。"
 
@@ -1507,8 +1507,8 @@ msgid "PAUSED"
 msgstr "已暂停"
 
 #: robots/fabricator/bot_fabricator.gd:974 robots/fabricator/bot_fabricator.gd:985 robots/sphere/crew_talk.gd:71
-#: tools/audit_fabricator.gd:335 tools/audit_fabricator.gd:494 ui/ark_bridge.gd:303
-#: ui/bench_bots.gd:389 ui/bench_bots.gd:658 ui/bench_bots.gd:692
+#: tools/audit_fabricator.gd:335 tools/audit_fabricator.gd:500 ui/ark_bridge.gd:303
+#: ui/bench_bots.gd:389 ui/bench_bots.gd:662 ui/bench_bots.gd:696
 #: ui/settings_panel.gd:647
 msgid "Full"
 msgstr "完整"
@@ -1531,18 +1531,18 @@ msgid "SAVING"
 msgstr "储备中"
 
 #: robots/fabricator/bot_fabricator.gd:1000 tools/audit_fabricator.gd:349 ui/bench_bots.gd:452
-#: ui/bench_bots.gd:623 ui/bench_bots.gd:660 ui/bench_lists.gd:67
+#: ui/bench_bots.gd:623 ui/bench_bots.gd:664 ui/bench_lists.gd:67
 #: ui/bench_lists.gd:191 ui/list_detail.gd:986 ui/rockets_panel.gd:132
 #: ui/stations_panel.gd:138 ui/tunes_picker.gd:196
 msgid "Next"
 msgstr "下一级"
 
-#: robots/sphere/command_overlay.gd:17 ui/bench_bots.gd:369 ui/bench_bots.gd:703
+#: robots/sphere/command_overlay.gd:17 ui/bench_bots.gd:369 ui/bench_bots.gd:707
 msgid "Cleaners"
 msgstr "清洁队"
 
 #: robots/sphere/command_overlay.gd:17 robots/sphere/command_overlay.gd:264 robots/sphere/crew_talk.gd:71
-#: ui/bench_bots.gd:369 ui/bench_bots.gd:705 ui/coin_flight.gd:145
+#: ui/bench_bots.gd:369 ui/bench_bots.gd:709 ui/coin_flight.gd:145
 #: ui/currency_cluster.gd:300
 msgid "Haulers"
 msgstr "运输队"
@@ -1592,7 +1592,7 @@ msgid "%d robot"
 msgid_plural "%d robots"
 msgstr[0] "%d 台机器人"
 
-#: robots/sphere/command_overlay.gd:130 ui/bench_bots.gd:717
+#: robots/sphere/command_overlay.gd:130 ui/bench_bots.gd:721
 msgid "About %d hexes an hour"
 msgstr "每小时约 %d 个六角格"
 
@@ -1600,7 +1600,7 @@ msgstr "每小时约 %d 个六角格"
 msgid "Bales in transit"
 msgstr "运送中的捆包"
 
-#: robots/sphere/command_overlay.gd:183 ui/bench_bots.gd:453 ui/bench_bots.gd:656
+#: robots/sphere/command_overlay.gd:183 ui/bench_bots.gd:453 ui/bench_bots.gd:660
 #: data/fabricator.json:name
 msgid "Bot Fabricator"
 msgstr "机器人制造机"
@@ -2404,7 +2404,7 @@ msgstr "拾取速度"
 msgid "Try %s at the Bot Bay. It speeds up every Scoopie."
 msgstr "去机器人舱试试“%s”吧。所有Scoopie都会提速。"
 
-#: story/launch_jobs.gd:217 systems/research.gd:421 ui/bench_bots.gd:642
+#: story/launch_jobs.gd:217 systems/research.gd:421 ui/bench_bots.gd:646
 #: ui/bench_lists.gd:317 ui/codex_screen.gd:1001
 msgid "%ds"
 msgstr "%d秒"
@@ -2434,7 +2434,7 @@ msgstr "飞往%s"
 msgid "We could fly to %s and start a crew there."
 msgstr "我们可以飞到%s，在那儿组建一支小队。"
 
-#: story/objectives.gd:474 tools/walk_opening_drive.gd:1104 ui/rocket_picker.gd:245
+#: story/objectives.gd:474 tools/walk_opening_drive.gd:1120 ui/rocket_picker.gd:245
 msgid "Other planets"
 msgstr "其他星球"
 
@@ -2527,7 +2527,7 @@ msgstr "趁队伍清理时，到秤上卖掉捆包。"
 msgid "Clean new hexes for Parts. Sell bales for cubes."
 msgstr "清理新的六角格获取零件，卖掉捆包赚取方块。"
 
-#: story/objectives.gd:843 story/objectives.gd:846 tools/audit_fabricator.gd:538
+#: story/objectives.gd:843 story/objectives.gd:846 tools/audit_fabricator.gd:545
 #: data/robots.json:types[haulbug].name
 msgid "Haul Bug"
 msgstr "Haul Bug"
@@ -4404,19 +4404,19 @@ msgstr "最近交付"
 msgid "Paid"
 msgstr "已支付"
 
-#: tools/audit_fabricator.gd:210 tools/audit_fabricator.gd:254 tools/walk_opening_drive.gd:992
-#: ui/bench_lists.gd:432 ui/fabricator_panel.gd:444
+#: tools/audit_fabricator.gd:210 tools/audit_fabricator.gd:254 tools/walk_opening_drive.gd:1008
+#: ui/bench_lists.gd:432 ui/fabricator_panel.gd:456
 msgid "Queue"
 msgstr "加入队列"
 
 #: tools/audit_fabricator.gd:240 tools/title_walk.gd:95 tools/title_walk.gd:104
-#: tools/walk_opening_drive.gd:1006 tools/walk_pad_title.gd:115 ui/bench_lists.gd:408
-#: ui/fabricator_panel.gd:444 ui/lumi_builder.gd:198 ui/profile_picker.gd:274
+#: tools/walk_opening_drive.gd:1022 tools/walk_pad_title.gd:115 ui/bench_lists.gd:408
+#: ui/fabricator_panel.gd:456 ui/lumi_builder.gd:198 ui/profile_picker.gd:274
 #: ui/profile_picker.gd:291
 msgid "Cancel"
 msgstr "取消"
 
-#: tools/audit_fabricator.gd:240 ui/fabricator_panel.gd:397
+#: tools/audit_fabricator.gd:240 ui/fabricator_panel.gd:409
 msgid "Unpaid. Cancel before assembly starts."
 msgstr "尚未付款。组装开始前可取消。"
 
@@ -4424,12 +4424,12 @@ msgstr "尚未付款。组装开始前可取消。"
 msgid "Use shuttle"
 msgstr "启用班车"
 
-#: tools/audit_fabricator.gd:439 ui/bench_lists.gd:329 ui/fabricator_panel.gd:279
-#: ui/fabricator_panel.gd:393
+#: tools/audit_fabricator.gd:439 ui/bench_lists.gd:329 ui/fabricator_panel.gd:291
+#: ui/fabricator_panel.gd:405
 msgid "Drive reserve"
 msgstr "引擎预留资金"
 
-#: tools/audit_fabricator.gd:440 tools/audit_fabricator.gd:520 ui/fabricator_panel.gd:244
+#: tools/audit_fabricator.gd:440 tools/audit_fabricator.gd:527 ui/fabricator_panel.gd:244
 msgid "Building resumes automatically when the reserve is safe."
 msgstr "余款足够保留储备时，制造会自动恢复。"
 
@@ -4437,30 +4437,29 @@ msgstr "余款足够保留储备时，制造会自动恢复。"
 msgid "Keep cleaning. Building starts automatically when you have enough."
 msgstr "继续清理吧。资源足够后就会自动开始组装。"
 
-#: tools/audit_fabricator.gd:481 ui/fabricator_panel.gd:270
+#: tools/audit_fabricator.gd:481 ui/fabricator_panel.gd:282
 msgid "No jobs for this mix. Building resumes when a job opens."
 msgstr "暂无适合该组合的任务。有任务时将自动恢复生产。"
 
-#: tools/audit_fabricator.gd:502 tools/audit_fabricator.gd:515 ui/bench_bots.gd:608
-#: ui/bench_bots.gd:626
+#: tools/audit_fabricator.gd:491 ui/fabricator_panel.gd:254
+msgid "Crew shuttle moves spare robots for free."
+msgstr "机器人班车可免费调动空闲的机器人。"
+
+#: tools/audit_fabricator.gd:508 tools/audit_fabricator.gd:522 tools/walk_opening_drive.gd:702
+#: ui/bench_bots.gd:608 ui/bench_bots.gd:626
 msgid "Stop shuttle"
 msgstr "停止接驳"
 
-#: tools/audit_fabricator.gd:509 ui/fabricator_panel.gd:264 ui/fabricator_panel.gd:402
-#: ui/fabricator_panel.gd:415
-msgid "New orders are on hold. Switch off the shuttle to build again."
-msgstr "新订单已暂停。关闭班车即可恢复制造。"
-
-#: tools/audit_fabricator.gd:519 ui/bench_bots.gd:622 ui/bench_lists.gd:329
-#: ui/fabricator_panel.gd:279 ui/fabricator_panel.gd:393
+#: tools/audit_fabricator.gd:526 ui/bench_bots.gd:622 ui/bench_lists.gd:329
+#: ui/fabricator_panel.gd:291 ui/fabricator_panel.gd:405
 msgid "Keep in reserve"
 msgstr "预留资源"
 
-#: tools/audit_fabricator.gd:525 ui/bench_bots.gd:604
+#: tools/audit_fabricator.gd:532 ui/bench_bots.gd:604
 msgid "Resume hiring"
 msgstr "恢复雇用"
 
-#: tools/audit_fabricator.gd:526 ui/bench_bots.gd:605
+#: tools/audit_fabricator.gd:533 ui/bench_bots.gd:605
 msgid "The Fabricator charges for each new robot as soon as work starts."
 msgstr "制造机在开始组装每个新机器人时扣款。"
 
@@ -4517,7 +4516,7 @@ msgstr "设置"
 msgid "Close"
 msgstr "关闭"
 
-#: tools/walk_homecoming.gd:39 tools/walk_opening_drive.gd:1140 ui/system_map.gd:996
+#: tools/walk_homecoming.gd:39 tools/walk_opening_drive.gd:1156 ui/system_map.gd:996
 msgid "Build the drive"
 msgstr "建造推进器"
 
@@ -4689,7 +4688,7 @@ msgstr "建造"
 msgid "Models"
 msgstr "型号"
 
-#: ui/bench_bots.gd:13 ui/bench_bots.gd:406 ui/bench_bots.gd:657
+#: ui/bench_bots.gd:13 ui/bench_bots.gd:406 ui/bench_bots.gd:661
 #: ui/codex_screen.gd:916 ui/locker_panel.gd:235 ui/upgrades_screen.gd:15
 #: data/codex.json:categories[robots].name
 msgid "Robots"
@@ -4756,7 +4755,7 @@ msgid "Upgrades %d robot on this planet"
 msgid_plural "Upgrades %d robots on this planet"
 msgstr[0] "升级本星球上的 %d 台机器人"
 
-#: ui/bench_bots.gd:411 ui/bench_bots.gd:684 ui/robot_card.gd:267
+#: ui/bench_bots.gd:411 ui/bench_bots.gd:688 ui/robot_card.gd:267
 #: ui/rockets_panel.gd:139 ui/yard_builds_panel.gd:126
 msgid "Upgrade to %s"
 msgstr "升级到 %s"
@@ -4783,41 +4782,41 @@ msgstr "优先制造"
 msgid "Check every %ds for a spare bot to move for free. Paid work finishes first. New orders wait."
 msgstr "每隔 %d 秒查看是否有闲置机器人可免费调派。先完成已付款的订单，新订单暂缓。"
 
-#: ui/bench_bots.gd:635 ui/bench_lists.gd:81 ui/bench_lists.gd:82
-#: ui/bench_lists.gd:93 ui/fabricator_panel.gd:285 ui/photo_panel.gd:243
+#: ui/bench_bots.gd:639 ui/bench_lists.gd:81 ui/bench_lists.gd:82
+#: ui/bench_lists.gd:93 ui/fabricator_panel.gd:297 ui/photo_panel.gd:243
 #: ui/photo_panel.gd:245 ui/photo_panel.gd:283 ui/settings_panel.gd:773
 msgid "On"
 msgstr "开"
 
-#: ui/bench_bots.gd:635 ui/bench_lists.gd:81 ui/bench_lists.gd:93
-#: ui/colorblind_palette.gd:24 ui/fabricator_panel.gd:285 ui/photo_mode.gd:373
+#: ui/bench_bots.gd:639 ui/bench_lists.gd:81 ui/bench_lists.gd:93
+#: ui/colorblind_palette.gd:24 ui/fabricator_panel.gd:297 ui/photo_mode.gd:373
 #: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
 #: ui/settings_panel.gd:773
 msgid "Off"
 msgstr "关"
 
-#: ui/bench_bots.gd:649 ui/bench_lists.gd:66 ui/bench_lists.gd:189
+#: ui/bench_bots.gd:653 ui/bench_lists.gd:66 ui/bench_lists.gd:189
 #: ui/list_detail.gd:985
 msgid "Now"
 msgstr "当前"
 
-#: ui/bench_bots.gd:651
+#: ui/bench_bots.gd:655
 msgid "Build speed"
 msgstr "组装速度"
 
-#: ui/bench_bots.gd:661
+#: ui/bench_bots.gd:665
 msgid "An extra arm shortens the time to build each robot."
 msgstr "增加一条机械臂，缩短每台机器人的组装时间。"
 
-#: ui/bench_bots.gd:670
+#: ui/bench_bots.gd:674
 msgid "Time left on %s"
 msgstr "%s 剩余时间"
 
-#: ui/bench_bots.gd:681
+#: ui/bench_bots.gd:685
 msgid "You’ll need %s to refill the reserve."
 msgstr "升级后储备金还差 %s。"
 
-#: ui/bench_bots.gd:703 ui/globe_view.gd:759
+#: ui/bench_bots.gd:707 ui/globe_view.gd:759
 msgid "This base"
 msgstr "这个基地"
 
@@ -5829,35 +5828,39 @@ msgstr "还没有照片"
 msgid "Likely yard · %s"
 msgstr "预计派往 · %s"
 
-#: ui/fabricator_panel.gd:268
+#: ui/fabricator_panel.gd:276 ui/fabricator_panel.gd:414 ui/fabricator_panel.gd:429
+msgid "New orders are on hold. Switch off the shuttle to build again."
+msgstr "新订单已暂停。关闭班车即可恢复制造。"
+
+#: ui/fabricator_panel.gd:280
 msgid "One order ahead of the mix. Cancel it under Build next before work starts."
 msgstr "有一个优先订单。组装开始前可在“优先制造”中取消。"
 
-#: ui/fabricator_panel.gd:272
+#: ui/fabricator_panel.gd:284
 msgid "Mix · Set a model to 0 to skip it."
 msgstr "比例 · 设为 0 即可跳过该机型。"
 
-#: ui/fabricator_panel.gd:274
+#: ui/fabricator_panel.gd:286
 msgid "Each robot is paid for when work starts. Set its share to zero to skip it."
 msgstr "每台机器人在开始组装时扣款。将比例设为零即可跳过该型号。"
 
-#: ui/fabricator_panel.gd:291 ui/pause_menu.gd:90
+#: ui/fabricator_panel.gd:303 ui/pause_menu.gd:90
 msgid "Resume"
 msgstr "继续"
 
-#: ui/fabricator_panel.gd:291
+#: ui/fabricator_panel.gd:303
 msgid "Start building"
 msgstr "开始组装"
 
-#: ui/fabricator_panel.gd:404
+#: ui/fabricator_panel.gd:416
 msgid "This order will still build even if no jobs remain."
 msgstr "即使没有剩余任务，也会继续制造该机器人。"
 
-#: ui/fabricator_panel.gd:411
+#: ui/fabricator_panel.gd:423
 msgid "Start the line in Bot Fabricator."
 msgstr "请在机器人制造机中启动生产线。"
 
-#: ui/fabricator_panel.gd:421
+#: ui/fabricator_panel.gd:433
 msgid "Queue one ahead of the mix. Pay when assembly starts. Routes can change."
 msgstr "优先组装一台机器人。开始组装时扣款，派送地点可能会变。"
 
@@ -8789,9 +8792,9 @@ msgstr "让一座基地周围 60% 的土地完全变绿。"
 msgid "Verdance Bloom"
 msgstr "Verdance 绽放"
 
-#: data/achievements.json:achievements[bloom_verdance].desc
-msgid "Fill the Bloom Core and bring the Cradle home."
-msgstr "充满绽放核心，迎 Cradle号回家。"
+#: data/achievements.json:achievements[bloom_verdance].desc data/bloom.json:milestones[verdance_bloom].desc
+msgid "The Cradle picked up Lumi's signal."
+msgstr "Cradle号收到了Lumi的信号。"
 
 #: data/achievements.json:achievements[bloom_evergreen].name data/bloom.json:milestones[evergreen].name
 msgid "Evergreen"
@@ -9152,10 +9155,6 @@ msgstr "新绿萌芽"
 #: data/bloom.json:milestones[green_shoots].desc
 msgid "Reclaim 0.25% of the planet, as the hologram counts it."
 msgstr "按全息图统计，收复星球的 0.25%。"
-
-#: data/bloom.json:milestones[verdance_bloom].desc
-msgid "The Cradle picked up Lumi's signal."
-msgstr "Cradle号收到了Lumi的信号。"
 
 #: data/bloom.json:milestones[wide_bloom].name
 msgid "Wide Bloom"
@@ -19641,6 +19640,9 @@ msgstr "清理Tidewell的 30%"
 #: data/chains/tidewell.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewell达 30%"
+
+#~ msgid "Fill the Bloom Core and bring the Cradle home."
+#~ msgstr "充满绽放核心，迎 Cradle号回家。"
 
 #~ msgid "Hold A: paint   Hold X: erase   %s: back"
 #~ msgstr "按住 A：涂   按住 X：擦除   %s：返回"

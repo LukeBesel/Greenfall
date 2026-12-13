@@ -158,7 +158,7 @@ static func run_dev(so: SliceOrbit) -> void:
 		mode = "earned Stack Works save to Ochre and back"
 		var drive_mode := DevHooks.get_s("walk-opening-drive", "")
 		if drive_mode == "shuttle":
-			mode = "paid build and first Crew shuttle dispatch"
+			mode = "Crew shuttle dispatch and saved assignments"
 		elif drive_mode == "pickup":
 			mode = "Tank Hill pickup and passenger flight"
 		elif drive_mode in ["return", "yard", "next", "survey"]:

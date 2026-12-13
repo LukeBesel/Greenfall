@@ -488,6 +488,12 @@ func sample(world: Yard, locale: String, scale: float, orders: Array) -> void:
 	# detail pane retires the previous price and action along with the row.
 	var count: Callable = fab.count_fn
 	fab.count_fn = fab.cap_now
+	var shuttle_hint := TranslationServer.translate("Crew shuttle moves spare robots for free.")
+	var no_room := TranslationServer.translate("No room for more robots.")
+	panel.refresh()
+	await wait_frames(5)
+	check(panel._status.text.contains(no_room) and panel._help.text == shuttle_hint, "no shuttle offer at cap")
+	layout("full fleet before dispatch")
 	menu.select_id("fabricator_upgrade")
 	await wait_frames(8)
 	var arm: Dictionary = menu._find("fabricator_upgrade")
@@ -500,14 +506,15 @@ func sample(world: Yard, locale: String, scale: float, orders: Array) -> void:
 	menu._do("crew_shuttle")
 	await wait_frames(6)
 	check(fab.shuttle_on() and menu._d_btn.text == TranslationServer.translate("Stop shuttle"), "shuttle promises hiring at cap")
-	check(menu._d_desc.text == TranslationServer.translate("No room for more robots."), "missing shuttle limit reason")
+	check(menu._d_desc.text.contains(no_room) and menu._d_desc.text.contains(fab.status_line()), "missing shuttle clock or limit")
 	layout("shuttle at cap")
-	menu.select_id("fabricator")
-	await wait_frames(8)
-	panel = menu._d_custom
-	check(panel._status.text == fab.status_line() and panel._status.text.contains(TranslationServer.translate("Crew shuttle")), "shuttle clock at cap")
-	check(panel._help.text == TranslationServer.translate("New orders are on hold. Switch off the shuttle to build again."), "shuttle help")
-	layout("shuttle running")
+	for id: String in ["fabricator", "priority"]:
+		menu.select_id(id)
+		await wait_frames(8)
+		panel = menu._d_custom
+		check(panel._status.text == fab.status_line() and panel._status.text.contains(TranslationServer.translate("Crew shuttle")), "shuttle clock at cap")
+		check(panel._help.text == no_room + " " + shuttle_hint, "full shuttle help in " + id)
+		layout("shuttle running in " + id)
 	fab.count_fn = count
 	fab.set_paused(true)
 	menu.select_id("crew_shuttle")

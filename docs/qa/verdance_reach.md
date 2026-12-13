@@ -387,6 +387,52 @@ In a separate headless 4× replay from the earned ten-town save, Bolt-92’s rec
 
 The [Multibot check](../../tests/test_crew_employment.gd) sends one helper to two yards with three bales between them. Each yard has one idle driver. The new worker heads for the yard with two bales and claims the extra load. A paid helper still prefers a yard with covered loads to an empty one if all the work is taken before assembly finishes.
 
+### What Verdance Bloom means
+
+At 129.6 game minutes in the keyboard replay, the Verdance Bloom
+achievement described the Cradle coming home. WREN reported a denied
+landing at 129.8 minutes. The achievement now uses the same description
+as the [Bloom milestone](../../data/bloom.json). The Cradle has picked
+up Lumi’s signal. A completed survey, a fully restored world and the
+flight home each have their own conditions.
+
+### Moving workers at the hiring limit
+
+With the shuttle off, the earned save moved from 5,840 to 6,873
+counted blocks in 16.7 game minutes at 8×. The 80% checkpoint had
+98 workers. The Fabricator had made 50 Scoopies and 25 Haul Bugs.
+Fairground, Lake Light, Gantry Works, Signal Heights and Garden Row
+had 30 idle cleaners between them. Landing Yard still had 591 counted
+blocks left and Tank Hill had 600. The map matched the save.
+
+At 1280 × 720, the [Bot Bay audit](../../tools/audit_fabricator.gd)
+checked 21 layouts across seven languages at 100%, 125% and 150%.
+It reached all 357 controls and passed 6,800 checks, including cases
+where the last slot filled with the panel open.
+
+At 98 of 98 workers and with all ten towns awake, compare **Bot
+Fabricator** and **Build next**. Both should explain that Crew shuttle
+moves spare robots for free. Turn it on. Check its next dispatch time
+beside the hiring limit. Stopping the shuttle keeps the crew count
+unchanged. The offer should disappear once every surveyed street is
+clear.
+
+Use a copy of the earned full crew save with
+`--walk-opening-drive=shuttle --walk-opening-fabricator`. The first
+trip must keep every slot occupied, record the worker’s original and
+new yards, and produce work at the destination. Run the same command
+on the saved dispatch to check the remaining timer and two more trips.
+
+In two headless Godot runs at 4×, the controller switched the full
+crew to the shuttle. Tack-78 moved from Fairground to Landing Yard.
+Continue on keyboard restored 55.6 seconds on the clock. Rivet-17
+left Fairground for Tank Hill after 55.6 seconds and Tin-18 left
+for Landing Yard 60 seconds later. All three cleaned at their new
+yards. The save kept 98 workers, 75 automatic builds, three trips
+and no paid order. Both runs recorded zero guide faults. The final
+autosave counted 6,993 of 8,586 blocks. The Deep Drill was still
+needed for full restoration credit.
+
 ### Crew shuttle at the Fabricator
 
 After all ten towns wake, open the Bot Bay and choose **Fabricator → Crew shuttle → Use shuttle**. If the table is paused, resume it. Any paid robot finishes first. The shuttle then checks once a minute for an idle worker at a completed yard with a spare cleaner or hauler. It leaves at least one of that role, respects zone calls and only sends a worker to an open Bay with work and room. A passenger selection or local flight holds the shuttle clock.

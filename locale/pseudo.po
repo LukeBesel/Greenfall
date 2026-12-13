@@ -124,7 +124,7 @@ msgstr "[Ļéñš vîéŵ ~]"
 msgid "Codex"
 msgstr "[Çôðéx ~]"
 
-#: autoload/Settings.gd:20 systems/tunes.gd:723 ui/fabricator_panel.gd:293
+#: autoload/Settings.gd:20 systems/tunes.gd:723 ui/fabricator_panel.gd:305
 msgid "Pause"
 msgstr "[Þàûšé ~]"
 
@@ -335,7 +335,7 @@ msgstr "[Ñôţ éñôûĝĥ %s ôŕ þàŕţš. ~~~~~]"
 msgid "Repair it first."
 msgstr "[Ŕéþàîŕ îţ ƒîŕšţ. ~~~]"
 
-#: automation/outposts.gd:392 automation/trash_bin.gd:82 ui/bench_bots.gd:654
+#: automation/outposts.gd:392 automation/trash_bin.gd:82 ui/bench_bots.gd:658
 #: ui/bench_tiers.gd:83
 msgid "Fully upgraded."
 msgstr "[Fûļļý ûþĝŕàðéð. ~~]"
@@ -921,8 +921,8 @@ msgstr "[Ñéŵ ~]"
 msgid "Asleep: %d of %d hexes clean"
 msgstr "[Àšļééþ: %d ôƒ %d ĥéxéš çļéàñ ~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:537 robots/fabricator/bot_fabricator.gd:981 ui/globe_view.gd:769
-#: ui/system_map.gd:910
+#: planet/sites/hub_purpose.gd:537 robots/fabricator/bot_fabricator.gd:981 ui/bench_bots.gd:635
+#: ui/globe_view.gd:769 ui/system_map.gd:910
 msgid "%d of %d bases clean"
 msgstr "[%d ôƒ %d bàšéš çļéàñ ~~~~]"
 
@@ -1274,8 +1274,8 @@ msgstr "[Ļôçķéð · ŕéšéàŕçĥ %s ~~~~]"
 
 #: robots/fleet.gd:155 robots/fabricator/bot_fabricator.gd:878 robots/fabricator/bot_fabricator.gd:904
 #: robots/fabricator/bot_fabricator.gd:943 robots/fabricator/bot_fabricator.gd:974 robots/fabricator/bot_fabricator.gd:985
-#: tools/audit_fabricator.gd:496 tools/audit_fabricator.gd:503 ui/bench_bots.gd:609
-#: ui/bench_bots.gd:656 ui/fabricator_panel.gd:400 ui/fabricator_panel.gd:417
+#: tools/audit_fabricator.gd:492 tools/audit_fabricator.gd:502 ui/bench_bots.gd:609
+#: ui/bench_bots.gd:660 ui/fabricator_panel.gd:251 ui/fabricator_panel.gd:412
 msgid "No room for more robots."
 msgstr "[Ñô ŕôôm ƒôŕ môŕé ŕôbôţš. ~~~~~]"
 
@@ -1463,7 +1463,7 @@ msgid "Not yet."
 msgstr "[Ñôţ ýéţ. ~]"
 
 #: robots/fabricator/bot_fabricator.gd:429 robots/fabricator/bot_fabricator.gd:981 robots/fabricator/bot_fabricator.gd:983
-#: tools/audit_fabricator.gd:508 ui/bench_bots.gd:635
+#: tools/audit_fabricator.gd:515 ui/bench_bots.gd:639
 msgid "Crew shuttle"
 msgstr "[Çŕéŵ šĥûţţļé ~]"
 
@@ -1472,13 +1472,13 @@ msgstr "[Çŕéŵ šĥûţţļé ~]"
 msgid "On my way to work."
 msgstr "[Ôñ mý ŵàý ţô ŵôŕķ. ~~~]"
 
-#: robots/fabricator/bot_fabricator.gd:897 robots/fabricator/bot_fabricator.gd:967 tools/audit_fabricator.gd:515
-#: ui/bench_bots.gd:609 ui/bench_bots.gd:633
+#: robots/fabricator/bot_fabricator.gd:897 robots/fabricator/bot_fabricator.gd:967 tools/audit_fabricator.gd:522
+#: ui/bench_bots.gd:609 ui/bench_bots.gd:637
 msgid "Paused."
 msgstr "[Þàûšéð. ~]"
 
 #: robots/fabricator/bot_fabricator.gd:914 robots/fabricator/bot_fabricator.gd:921 robots/fabricator/bot_fabricator.gd:991
-#: ui/bench_bots.gd:629 ui/fabricator_panel.gd:419
+#: ui/bench_bots.gd:629 ui/fabricator_panel.gd:431
 msgid "Waiting for work."
 msgstr "[Ŵàîţîñĝ ƒôŕ ŵôŕķ. ~~~]"
 
@@ -1507,8 +1507,8 @@ msgid "PAUSED"
 msgstr "[ÞÀÛŠÉÐ ~]"
 
 #: robots/fabricator/bot_fabricator.gd:974 robots/fabricator/bot_fabricator.gd:985 robots/sphere/crew_talk.gd:71
-#: tools/audit_fabricator.gd:335 tools/audit_fabricator.gd:494 ui/ark_bridge.gd:303
-#: ui/bench_bots.gd:389 ui/bench_bots.gd:658 ui/bench_bots.gd:692
+#: tools/audit_fabricator.gd:335 tools/audit_fabricator.gd:500 ui/ark_bridge.gd:303
+#: ui/bench_bots.gd:389 ui/bench_bots.gd:662 ui/bench_bots.gd:696
 #: ui/settings_panel.gd:647
 msgid "Full"
 msgstr "[Fûļļ ~]"
@@ -1531,18 +1531,18 @@ msgid "SAVING"
 msgstr "[ŠÀVÎÑĜ ~]"
 
 #: robots/fabricator/bot_fabricator.gd:1000 tools/audit_fabricator.gd:349 ui/bench_bots.gd:452
-#: ui/bench_bots.gd:623 ui/bench_bots.gd:660 ui/bench_lists.gd:67
+#: ui/bench_bots.gd:623 ui/bench_bots.gd:664 ui/bench_lists.gd:67
 #: ui/bench_lists.gd:191 ui/list_detail.gd:986 ui/rockets_panel.gd:132
 #: ui/stations_panel.gd:138 ui/tunes_picker.gd:196
 msgid "Next"
 msgstr "[Ñéxţ ~]"
 
-#: robots/sphere/command_overlay.gd:17 ui/bench_bots.gd:369 ui/bench_bots.gd:703
+#: robots/sphere/command_overlay.gd:17 ui/bench_bots.gd:369 ui/bench_bots.gd:707
 msgid "Cleaners"
 msgstr "[Çļéàñéŕš ~]"
 
 #: robots/sphere/command_overlay.gd:17 robots/sphere/command_overlay.gd:264 robots/sphere/crew_talk.gd:71
-#: ui/bench_bots.gd:369 ui/bench_bots.gd:705 ui/coin_flight.gd:145
+#: ui/bench_bots.gd:369 ui/bench_bots.gd:709 ui/coin_flight.gd:145
 #: ui/currency_cluster.gd:300
 msgid "Haulers"
 msgstr "[Ĥàûļéŕš ~]"
@@ -1593,7 +1593,7 @@ msgid_plural "%d robots"
 msgstr[0] "[%d ŕôbôţ ~]"
 msgstr[1] "[%d ŕôbôţš ~]"
 
-#: robots/sphere/command_overlay.gd:130 ui/bench_bots.gd:717
+#: robots/sphere/command_overlay.gd:130 ui/bench_bots.gd:721
 msgid "About %d hexes an hour"
 msgstr "[Àbôûţ %d ĥéxéš àñ ĥôûŕ ~~~~~]"
 
@@ -1601,7 +1601,7 @@ msgstr "[Àbôûţ %d ĥéxéš àñ ĥôûŕ ~~~~~]"
 msgid "Bales in transit"
 msgstr "[Bàļéš îñ ţŕàñšîţ ~~~]"
 
-#: robots/sphere/command_overlay.gd:183 ui/bench_bots.gd:453 ui/bench_bots.gd:656
+#: robots/sphere/command_overlay.gd:183 ui/bench_bots.gd:453 ui/bench_bots.gd:660
 #: data/fabricator.json:name
 msgid "Bot Fabricator"
 msgstr "[Bôţ Fàbŕîçàţôŕ ~~]"
@@ -2410,7 +2410,7 @@ msgstr "[Þîçķ-ûþ šþééð ~~]"
 msgid "Try %s at the Bot Bay. It speeds up every Scoopie."
 msgstr "[Ţŕý %s àţ ţĥé Bôţ Bàý. Îţ šþééðš ûþ évéŕý Šçôôþîé. ~~~~~~~~~~~~~~~]"
 
-#: story/launch_jobs.gd:217 systems/research.gd:421 ui/bench_bots.gd:642
+#: story/launch_jobs.gd:217 systems/research.gd:421 ui/bench_bots.gd:646
 #: ui/bench_lists.gd:317 ui/codex_screen.gd:1001
 msgid "%ds"
 msgstr "[%dš ~]"
@@ -2440,7 +2440,7 @@ msgstr "[Fļý ţô %s ~]"
 msgid "We could fly to %s and start a crew there."
 msgstr "[Ŵé çôûļð ƒļý ţô %s àñð šţàŕţ à çŕéŵ ţĥéŕé. ~~~~~~~~~~~~]"
 
-#: story/objectives.gd:474 tools/walk_opening_drive.gd:1104 ui/rocket_picker.gd:245
+#: story/objectives.gd:474 tools/walk_opening_drive.gd:1120 ui/rocket_picker.gd:245
 msgid "Other planets"
 msgstr "[Ôţĥéŕ þļàñéţš ~~]"
 
@@ -2533,7 +2533,7 @@ msgstr "[Šéļļ bàļéš àţ ţĥé šçàļé ŵĥîļé ýôûŕ çŕéŵ 
 msgid "Clean new hexes for Parts. Sell bales for cubes."
 msgstr "[Çļéàñ ñéŵ ĥéxéš ƒôŕ Þàŕţš. Šéļļ bàļéš ƒôŕ çûbéš. ~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:843 story/objectives.gd:846 tools/audit_fabricator.gd:538
+#: story/objectives.gd:843 story/objectives.gd:846 tools/audit_fabricator.gd:545
 #: data/robots.json:types[haulbug].name
 msgid "Haul Bug"
 msgstr "[Ĥàûļ Bûĝ ~]"
@@ -4424,19 +4424,19 @@ msgstr "[Ŕéçéñţ ðéļîvéŕîéš ~~~]"
 msgid "Paid"
 msgstr "[Þàîð ~]"
 
-#: tools/audit_fabricator.gd:210 tools/audit_fabricator.gd:254 tools/walk_opening_drive.gd:992
-#: ui/bench_lists.gd:432 ui/fabricator_panel.gd:444
+#: tools/audit_fabricator.gd:210 tools/audit_fabricator.gd:254 tools/walk_opening_drive.gd:1008
+#: ui/bench_lists.gd:432 ui/fabricator_panel.gd:456
 msgid "Queue"
 msgstr "[Qûéûé ~]"
 
 #: tools/audit_fabricator.gd:240 tools/title_walk.gd:95 tools/title_walk.gd:104
-#: tools/walk_opening_drive.gd:1006 tools/walk_pad_title.gd:115 ui/bench_lists.gd:408
-#: ui/fabricator_panel.gd:444 ui/lumi_builder.gd:198 ui/profile_picker.gd:274
+#: tools/walk_opening_drive.gd:1022 tools/walk_pad_title.gd:115 ui/bench_lists.gd:408
+#: ui/fabricator_panel.gd:456 ui/lumi_builder.gd:198 ui/profile_picker.gd:274
 #: ui/profile_picker.gd:291
 msgid "Cancel"
 msgstr "[Çàñçéļ ~]"
 
-#: tools/audit_fabricator.gd:240 ui/fabricator_panel.gd:397
+#: tools/audit_fabricator.gd:240 ui/fabricator_panel.gd:409
 msgid "Unpaid. Cancel before assembly starts."
 msgstr "[Ûñþàîð. Çàñçéļ béƒôŕé àššémbļý šţàŕţš. ~~~~~~~~~~]"
 
@@ -4444,12 +4444,12 @@ msgstr "[Ûñþàîð. Çàñçéļ béƒôŕé àššémbļý šţàŕţš. ~~~
 msgid "Use shuttle"
 msgstr "[Ûšé šĥûţţļé ~]"
 
-#: tools/audit_fabricator.gd:439 ui/bench_lists.gd:329 ui/fabricator_panel.gd:279
-#: ui/fabricator_panel.gd:393
+#: tools/audit_fabricator.gd:439 ui/bench_lists.gd:329 ui/fabricator_panel.gd:291
+#: ui/fabricator_panel.gd:405
 msgid "Drive reserve"
 msgstr "[Ðŕîvé ŕéšéŕvé ~~]"
 
-#: tools/audit_fabricator.gd:440 tools/audit_fabricator.gd:520 ui/fabricator_panel.gd:244
+#: tools/audit_fabricator.gd:440 tools/audit_fabricator.gd:527 ui/fabricator_panel.gd:244
 msgid "Building resumes automatically when the reserve is safe."
 msgstr "[Bûîļðîñĝ ŕéšûméš àûţômàţîçàļļý ŵĥéñ ţĥé ŕéšéŕvé îš šàƒé. ~~~~~~~~~~~~~~~~~]"
 
@@ -4457,30 +4457,29 @@ msgstr "[Bûîļðîñĝ ŕéšûméš àûţômàţîçàļļý ŵĥéñ ţĥé
 msgid "Keep cleaning. Building starts automatically when you have enough."
 msgstr "[Ķééþ çļéàñîñĝ. Bûîļðîñĝ šţàŕţš àûţômàţîçàļļý ŵĥéñ ýôû ĥàvé éñôûĝĥ. ~~~~~~~~~~~~~~~~~~~~]"
 
-#: tools/audit_fabricator.gd:481 ui/fabricator_panel.gd:270
+#: tools/audit_fabricator.gd:481 ui/fabricator_panel.gd:282
 msgid "No jobs for this mix. Building resumes when a job opens."
 msgstr "[Ñô ĵôbš ƒôŕ ţĥîš mîx. Bûîļðîñĝ ŕéšûméš ŵĥéñ à ĵôb ôþéñš. ~~~~~~~~~~~~~~~~~]"
 
-#: tools/audit_fabricator.gd:502 tools/audit_fabricator.gd:515 ui/bench_bots.gd:608
-#: ui/bench_bots.gd:626
+#: tools/audit_fabricator.gd:491 ui/fabricator_panel.gd:254
+msgid "Crew shuttle moves spare robots for free."
+msgstr "[Çŕéŵ šĥûţţļé môvéš šþàŕé ŕôbôţš ƒôŕ ƒŕéé. ~~~~~~~~~~~]"
+
+#: tools/audit_fabricator.gd:508 tools/audit_fabricator.gd:522 tools/walk_opening_drive.gd:702
+#: ui/bench_bots.gd:608 ui/bench_bots.gd:626
 msgid "Stop shuttle"
 msgstr "[Šţôþ šĥûţţļé ~]"
 
-#: tools/audit_fabricator.gd:509 ui/fabricator_panel.gd:264 ui/fabricator_panel.gd:402
-#: ui/fabricator_panel.gd:415
-msgid "New orders are on hold. Switch off the shuttle to build again."
-msgstr "[Ñéŵ ôŕðéŕš àŕé ôñ ĥôļð. Šŵîţçĥ ôƒƒ ţĥé šĥûţţļé ţô bûîļð àĝàîñ. ~~~~~~~~~~~~~~~~~~~]"
-
-#: tools/audit_fabricator.gd:519 ui/bench_bots.gd:622 ui/bench_lists.gd:329
-#: ui/fabricator_panel.gd:279 ui/fabricator_panel.gd:393
+#: tools/audit_fabricator.gd:526 ui/bench_bots.gd:622 ui/bench_lists.gd:329
+#: ui/fabricator_panel.gd:291 ui/fabricator_panel.gd:405
 msgid "Keep in reserve"
 msgstr "[Ķééþ îñ ŕéšéŕvé ~~]"
 
-#: tools/audit_fabricator.gd:525 ui/bench_bots.gd:604
+#: tools/audit_fabricator.gd:532 ui/bench_bots.gd:604
 msgid "Resume hiring"
 msgstr "[Ŕéšûmé ĥîŕîñĝ ~~]"
 
-#: tools/audit_fabricator.gd:526 ui/bench_bots.gd:605
+#: tools/audit_fabricator.gd:533 ui/bench_bots.gd:605
 msgid "The Fabricator charges for each new robot as soon as work starts."
 msgstr "[Ţĥé Fàbŕîçàţôŕ çĥàŕĝéš ƒôŕ éàçĥ ñéŵ ŕôbôţ àš šôôñ àš ŵôŕķ šţàŕţš. ~~~~~~~~~~~~~~~~~~~~]"
 
@@ -4537,7 +4536,7 @@ msgstr "[Šéţţîñĝš ~]"
 msgid "Close"
 msgstr "[Çļôšé ~]"
 
-#: tools/walk_homecoming.gd:39 tools/walk_opening_drive.gd:1140 ui/system_map.gd:996
+#: tools/walk_homecoming.gd:39 tools/walk_opening_drive.gd:1156 ui/system_map.gd:996
 msgid "Build the drive"
 msgstr "[Bûîļð ţĥé ðŕîvé ~~]"
 
@@ -4709,7 +4708,7 @@ msgstr "[Bûîļð ~]"
 msgid "Models"
 msgstr "[Môðéļš ~]"
 
-#: ui/bench_bots.gd:13 ui/bench_bots.gd:406 ui/bench_bots.gd:657
+#: ui/bench_bots.gd:13 ui/bench_bots.gd:406 ui/bench_bots.gd:661
 #: ui/codex_screen.gd:916 ui/locker_panel.gd:235 ui/upgrades_screen.gd:15
 #: data/codex.json:categories[robots].name
 msgid "Robots"
@@ -4777,7 +4776,7 @@ msgid_plural "Upgrades %d robots on this planet"
 msgstr[0] "[Ûþĝŕàðéš %d ŕôbôţ ôñ ţĥîš þļàñéţ ~~~~~~~~]"
 msgstr[1] "[Ûþĝŕàðéš %d ŕôbôţš ôñ ţĥîš þļàñéţ ~~~~~~~~~]"
 
-#: ui/bench_bots.gd:411 ui/bench_bots.gd:684 ui/robot_card.gd:267
+#: ui/bench_bots.gd:411 ui/bench_bots.gd:688 ui/robot_card.gd:267
 #: ui/rockets_panel.gd:139 ui/yard_builds_panel.gd:126
 msgid "Upgrade to %s"
 msgstr "[Ûþĝŕàðé ţô %s ~~]"
@@ -4804,41 +4803,41 @@ msgstr "[Bûîļð ñéxţ ~]"
 msgid "Check every %ds for a spare bot to move for free. Paid work finishes first. New orders wait."
 msgstr "[Çĥéçķ évéŕý %dš ƒôŕ à šþàŕé bôţ ţô môvé ƒôŕ ƒŕéé. Þàîð ŵôŕķ ƒîñîšĥéš ƒîŕšţ. Ñéŵ ôŕðéŕš ŵàîţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/bench_bots.gd:635 ui/bench_lists.gd:81 ui/bench_lists.gd:82
-#: ui/bench_lists.gd:93 ui/fabricator_panel.gd:285 ui/photo_panel.gd:243
+#: ui/bench_bots.gd:639 ui/bench_lists.gd:81 ui/bench_lists.gd:82
+#: ui/bench_lists.gd:93 ui/fabricator_panel.gd:297 ui/photo_panel.gd:243
 #: ui/photo_panel.gd:245 ui/photo_panel.gd:283 ui/settings_panel.gd:773
 msgid "On"
 msgstr "[Ôñ ~]"
 
-#: ui/bench_bots.gd:635 ui/bench_lists.gd:81 ui/bench_lists.gd:93
-#: ui/colorblind_palette.gd:24 ui/fabricator_panel.gd:285 ui/photo_mode.gd:373
+#: ui/bench_bots.gd:639 ui/bench_lists.gd:81 ui/bench_lists.gd:93
+#: ui/colorblind_palette.gd:24 ui/fabricator_panel.gd:297 ui/photo_mode.gd:373
 #: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
 #: ui/settings_panel.gd:773
 msgid "Off"
 msgstr "[Ôƒƒ ~]"
 
-#: ui/bench_bots.gd:649 ui/bench_lists.gd:66 ui/bench_lists.gd:189
+#: ui/bench_bots.gd:653 ui/bench_lists.gd:66 ui/bench_lists.gd:189
 #: ui/list_detail.gd:985
 msgid "Now"
 msgstr "[Ñôŵ ~]"
 
-#: ui/bench_bots.gd:651
+#: ui/bench_bots.gd:655
 msgid "Build speed"
 msgstr "[Bûîļð šþééð ~]"
 
-#: ui/bench_bots.gd:661
+#: ui/bench_bots.gd:665
 msgid "An extra arm shortens the time to build each robot."
 msgstr "[Àñ éxţŕà àŕm šĥôŕţéñš ţĥé ţîmé ţô bûîļð éàçĥ ŕôbôţ. ~~~~~~~~~~~~~~~]"
 
-#: ui/bench_bots.gd:670
+#: ui/bench_bots.gd:674
 msgid "Time left on %s"
 msgstr "[Ţîmé ļéƒţ ôñ %s ~~]"
 
-#: ui/bench_bots.gd:681
+#: ui/bench_bots.gd:685
 msgid "You’ll need %s to refill the reserve."
 msgstr "[Ýôû’ļļ ñééð %s ţô ŕéƒîļļ ţĥé ŕéšéŕvé. ~~~~~~~~~~]"
 
-#: ui/bench_bots.gd:703 ui/globe_view.gd:759
+#: ui/bench_bots.gd:707 ui/globe_view.gd:759
 msgid "This base"
 msgstr "[Ţĥîš bàšé ~]"
 
@@ -5853,35 +5852,39 @@ msgstr "[Ñô þîçţûŕé ýéţ ~~]"
 msgid "Likely yard · %s"
 msgstr "[Ļîķéļý ýàŕð · %s ~~~]"
 
-#: ui/fabricator_panel.gd:268
+#: ui/fabricator_panel.gd:276 ui/fabricator_panel.gd:414 ui/fabricator_panel.gd:429
+msgid "New orders are on hold. Switch off the shuttle to build again."
+msgstr "[Ñéŵ ôŕðéŕš àŕé ôñ ĥôļð. Šŵîţçĥ ôƒƒ ţĥé šĥûţţļé ţô bûîļð àĝàîñ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: ui/fabricator_panel.gd:280
 msgid "One order ahead of the mix. Cancel it under Build next before work starts."
 msgstr "[Ôñé ôŕðéŕ àĥéàð ôƒ ţĥé mîx. Çàñçéļ îţ ûñðéŕ Bûîļð ñéxţ béƒôŕé ŵôŕķ šţàŕţš. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/fabricator_panel.gd:272
+#: ui/fabricator_panel.gd:284
 msgid "Mix · Set a model to 0 to skip it."
 msgstr "[Mîx · Šéţ à môðéļ ţô 0 ţô šķîþ îţ. ~~~~~~~~~]"
 
-#: ui/fabricator_panel.gd:274
+#: ui/fabricator_panel.gd:286
 msgid "Each robot is paid for when work starts. Set its share to zero to skip it."
 msgstr "[Éàçĥ ŕôbôţ îš þàîð ƒôŕ ŵĥéñ ŵôŕķ šţàŕţš. Šéţ îţš šĥàŕé ţô žéŕô ţô šķîþ îţ. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/fabricator_panel.gd:291 ui/pause_menu.gd:90
+#: ui/fabricator_panel.gd:303 ui/pause_menu.gd:90
 msgid "Resume"
 msgstr "[Ŕéšûmé ~]"
 
-#: ui/fabricator_panel.gd:291
+#: ui/fabricator_panel.gd:303
 msgid "Start building"
 msgstr "[Šţàŕţ bûîļðîñĝ ~~]"
 
-#: ui/fabricator_panel.gd:404
+#: ui/fabricator_panel.gd:416
 msgid "This order will still build even if no jobs remain."
 msgstr "[Ţĥîš ôŕðéŕ ŵîļļ šţîļļ bûîļð évéñ îƒ ñô ĵôbš ŕémàîñ. ~~~~~~~~~~~~~~~]"
 
-#: ui/fabricator_panel.gd:411
+#: ui/fabricator_panel.gd:423
 msgid "Start the line in Bot Fabricator."
 msgstr "[Šţàŕţ ţĥé ļîñé îñ Bôţ Fàbŕîçàţôŕ. ~~~~~~~~~]"
 
-#: ui/fabricator_panel.gd:421
+#: ui/fabricator_panel.gd:433
 msgid "Queue one ahead of the mix. Pay when assembly starts. Routes can change."
 msgstr "[Qûéûé ôñé àĥéàð ôƒ ţĥé mîx. Þàý ŵĥéñ àššémbļý šţàŕţš. Ŕôûţéš çàñ çĥàñĝé. ~~~~~~~~~~~~~~~~~~~~~~]"
 
@@ -8814,9 +8817,9 @@ msgstr "[Màķé 60% oƒ ţĥé ļàñð ŕôûñð ôñé bàšé ƒûļļý ĝ
 msgid "Verdance Bloom"
 msgstr "[Véŕðàñçé Bļôôm ~~]"
 
-#: data/achievements.json:achievements[bloom_verdance].desc
-msgid "Fill the Bloom Core and bring the Cradle home."
-msgstr "[Fîļļ ţĥé Bļôôm Çôŕé àñð bŕîñĝ ţĥé Çŕàðļé ĥômé. ~~~~~~~~~~~~~]"
+#: data/achievements.json:achievements[bloom_verdance].desc data/bloom.json:milestones[verdance_bloom].desc
+msgid "The Cradle picked up Lumi's signal."
+msgstr "[Ţĥé Çŕàðļé þîçķéð ûþ Ļûmî'š šîĝñàļ. ~~~~~~~~~]"
 
 #: data/achievements.json:achievements[bloom_evergreen].name data/bloom.json:milestones[evergreen].name
 msgid "Evergreen"
@@ -9177,10 +9180,6 @@ msgstr "[Ĝŕééñ Šĥôôţš ~]"
 #: data/bloom.json:milestones[green_shoots].desc
 msgid "Reclaim 0.25% of the planet, as the hologram counts it."
 msgstr "[Ŕéçļàîm 0.25% oƒ ţĥé þļàñéţ, àš ţĥé ĥôļôĝŕàm çôûñţš îţ. ~~~~~~~~~~~~~~~~]"
-
-#: data/bloom.json:milestones[verdance_bloom].desc
-msgid "The Cradle picked up Lumi's signal."
-msgstr "[Ţĥé Çŕàðļé þîçķéð ûþ Ļûmî'š šîĝñàļ. ~~~~~~~~~]"
 
 #: data/bloom.json:milestones[wide_bloom].name
 msgid "Wide Bloom"

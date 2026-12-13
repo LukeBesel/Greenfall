@@ -606,7 +606,7 @@ static func _shuttle_row(fab: BotFabricator) -> Dictionary:
 		var st := BotFabricator.state(fab.planet_id)
 		if fab.paused() or fab.fleet_size() + int(st.cur != "") >= fab.cap_now():
 			action = _tr("Stop shuttle")
-			desc = _tr("Paused.") if fab.paused() else _tr("No room for more robots.")
+			desc = _tr("Paused.") if fab.paused() else fab.status_line() + "\n" + _tr("No room for more robots.")
 		else:
 			# Preview the saved queue and mix without switching modes or taking payment.
 			var allowed := fab.only_types if not fab.only_types.is_empty() else BotFabricator.types()
@@ -629,8 +629,12 @@ static func _shuttle_row(fab: BotFabricator) -> Dictionary:
 					desc = _tr("Waiting for work.")
 			if st.cur != "":
 				desc = fab.status_line() + "\n" + desc
-	elif fab.paused():
-		desc = _tr("Paused.") + " " + desc
+	else:
+		var clear := fab._shuttle_clear_bases(OrbitSites.of(fab.world))
+		if clear > 0:
+			desc = _tr("%d of %d bases clean") % [clear, clear]
+		if fab.paused():
+			desc = _tr("Paused.") + " " + desc
 	return {"id": "crew_shuttle", "cat": "fabricator", "icon": "fab_shuttle", "icon_set": "ui",
 		"picture": "bot_fabricator", "name": _tr("Crew shuttle"), "tag": _tr("On") if on else _tr("Off"),
 		"desc": desc,

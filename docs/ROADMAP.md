@@ -2,6 +2,8 @@
 
 ## Active route · December 11–13
 
+Check [Crew shuttle at 98 workers](qa/verdance_reach.md#moving-workers-at-the-hiring-limit) with an idle yard. Confirm that both Fabricator screens explain free transfers and that the transferred worker collects or hauls after Continue. When [Verdance Bloom](qa/verdance_reach.md#what-verdance-bloom-means) unlocks, the Codex should describe the signal reaching the Cradle.
+
 On the branch after the Mac export, [the first departure](qa/verdance_reach.md#confirming-the-first-flight) should select Other planets once the Orbital drive is affordable and every repair is complete. Try a missing Part, buying from either planet card and choosing local flights after backing out.
 
 [Mac playtest 155b422c](PLAYTEST.md#on-mac) includes the latest Command and rocket fixes. Try Finder launch and Continue on a Mac. Compare the [Parts model](PACING.md#how-much-do-random-parts-help) with a first player's Workshop purchases. Check the [full crew](qa/verdance_reach.md#the-full-crew-at-the-tool-limit) when the drill becomes required.

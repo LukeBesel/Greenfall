@@ -147,6 +147,15 @@ func test_cradle_answer_keeps_the_reward_and_leaves_the_story_to_the_film() -> v
 	assert_true(bloom._finale_pending)
 
 
+func test_verdance_bloom_achievement_matches_the_signal_milestone() -> void:
+	DevHooks.args["open-planets"] = true
+	var ms: Dictionary = Bloom.milestones().filter(func(m: Dictionary) -> bool: return m.id == "verdance_bloom")[0]
+	var achievement := Achievements.def("bloom_verdance")
+	assert_has(Bloom.check({"planet_pct": 2.0}), ms.id)
+	assert_true(Achievements.met(achievement))
+	assert_eq(achievement.desc, ms.desc, "the Cradle has heard Lumi but is still in orbit")
+
+
 func test_globe_line_shows_next_bloom_before_the_ark() -> void:
 	Bloom.done_list().append("first_meadow")
 	assert_string_contains(Bloom.globe_line(), "Verdance Bloom 1 /")

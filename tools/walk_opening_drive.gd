@@ -14,7 +14,7 @@ extends RefCounted
 ## --walk-opening-drive=pickup flies from Tank Hill to a finished yard
 ## and brings one of its idle robots back in the rocket.
 ## --walk-opening-drive=shuttle uses the local Bot Bay on a ten-town
-## save with one paid robot in assembly and spare workers at a clean yard.
+## save with spare workers and either a full fleet or one paid build.
 ## Run again on its saved shuttle checkpoint to follow two more trips.
 ## Add --walk-opening-model-offers to buy only the models Juno actually
 ## suggests at each stop, checking both the quote and the selected row.
@@ -530,8 +530,8 @@ static func _pickup_probed(sites: OrbitSites, site: int) -> void:
 	WalkOpening._check(sites.sm.probed.get(site, false), "%s finished its ground and anchor checks" % sites.site_name(site))
 
 
-## Turn on the shuttle during a paid build. The line still owes one
-## delivery, then the same crew should keep working without new orders.
+## Switch on the shuttle during assembly or at the hiring limit. Deliver
+## any prepaid worker first, then transfer without charging for new hires.
 static func _shuttle() -> void:
 	var sites := WalkOpening._so.sites
 	var crew := WalkOpening._so.crews.crew
@@ -545,8 +545,14 @@ static func _shuttle() -> void:
 		and HubPlan.next_site("verdance") < 0 and sites.sm.nearest == site and WalkOpening._input_on()
 		and fab and not fab.paused() and fab.queue().is_empty(),
 		"continue at a staffed yard with all ten towns awake and the Fabricator running")
+	if not WalkOpening._fails.is_empty():
+		return
+	var full := model.is_empty() and fab.fleet_size() >= fab.cap_now()
 	if resume:
 		WalkOpening._check(model.is_empty() and not st.has("paid"), "the active shuttle resumed without a purchase")
+	elif full:
+		WalkOpening._check(not st.has("paid") and fab.shuttle_available() and fab.display_status().get("full", false),
+			"the hiring limit leaves the free crew shuttle available")
 	else:
 		WalkOpening._check(not model.is_empty() and st.has("paid"), "a paid order is in progress before switching to the shuttle")
 	if not WalkOpening._fails.is_empty():
@@ -559,13 +565,13 @@ static func _shuttle() -> void:
 	if resume:
 		await _resume_shuttle(fab, hubs)
 	else:
-		await _shuttle_trip(site, fab, model, st.paid.duplicate(), hubs)
+		await _shuttle_trip(site, fab, model, st.get("paid", {}).duplicate(), hubs)
 	EventBus.fabricator_order_paid.disconnect(record)
-	var added := 0 if resume else 1
+	var added := 0 if model.is_empty() else 1
 	WalkOpening._check(orders.is_empty() and not st.has("paid") and st.cur == "" and fab.shuttle_on()
 		and fab.built_count() == built + added and crew.units.size() == hubs.size() + added,
-		"no automatic hires or paid orders after Continue" if resume else
-		"only the previously paid robot joined the fleet, no automatic orders during shuttle duty")
+		"only the previously paid robot joined the fleet, no automatic orders during shuttle duty" if added else
+		"the shuttle kept the same roster size without a paid order")
 
 
 ## Reload the first dispatch with the shuttle still on. Never open the Bay
@@ -689,15 +695,21 @@ static func _shuttle_trip(site: int, fab: BotFabricator, model: String, paid: Di
 	var controls := await _shuttle_menu(site)
 	if not controls:
 		return
+	var before_log: Array = st.get("deliveries", []).duplicate(true)
 	await WalkOpening._click_tag("crew_shuttle", site)
-	WalkOpening._check(fab.shuttle_on() and st.cur == model and st.get("paid") == paid,
-		"the Crew shuttle switch keeps the paid %s in assembly" % model)
+	if model.is_empty():
+		WalkOpening._check(fab.shuttle_on() and st.cur == "" and not st.has("paid")
+			and controls._d_btn.text == TranslationServer.translate("Stop shuttle"),
+			"the full crew can switch modes without starting an order")
+	else:
+		WalkOpening._check(fab.shuttle_on() and st.cur == model and st.get("paid") == paid,
+			"the Crew shuttle switch keeps the paid %s in assembly" % model)
 	await WalkOpening._close_bay(site)
 	if not WalkOpening._fails.is_empty():
 		return
 	var dispatched := func() -> bool:
 		var logbook: Array = st.get("deliveries", [])
-		return not logbook.is_empty() and logbook[0].has("from")
+		return not logbook.is_empty() and logbook[0].has("from") and logbook != before_log
 	await WalkOpening._wait(dispatched, fab.build_seconds() + 90.0)
 	if not dispatched.call():
 		_survey_yards(sites, crew)
@@ -707,9 +719,13 @@ static func _shuttle_trip(site: int, fab: BotFabricator, model: String, paid: Di
 	var src := int(trip.from)
 	var dst := int(trip.site)
 	var slot := _shuttle_slot(crew, hubs, trip)
-	WalkOpening._check(crew.units.size() == hubs.size() + 1 and crew.units.back().type == model
-		and st.deliveries.size() >= 2 and st.deliveries[1].name == crew.units.back().name,
-		"the first shuttle follows the paid build")
+	if model.is_empty():
+		WalkOpening._check(crew.units.size() == hubs.size() and crew.units.size() == fab.cap_now(),
+			"the first transfer leaves all slots occupied")
+	else:
+		WalkOpening._check(crew.units.size() == hubs.size() + 1 and crew.units.back().type == model
+			and st.deliveries.size() >= 2 and st.deliveries[1].name == crew.units.back().name,
+			"the first shuttle follows the paid build")
 	if not WalkOpening._fails.is_empty():
 		return
 	var worker := crew.units[slot]

@@ -1672,6 +1672,45 @@ class ShuttleSurvey extends SiteManager:
 		return super.live_counts()
 
 
+func test_full_bay_explains_free_moves_without_promising_another_hire() -> void:
+	var orbit := GameState.orbit
+	GameState.orbit = {}
+	var f := _verdance_fab()
+	f.cap = 98
+	f.count_fn = f.cap_now
+	f.shuttle_fn = func() -> Dictionary: return {}
+	f.set_paused(false)
+	var panel := FabricatorPanel.new()
+	panel.fab = f
+	add_child_autofree(panel)
+	var priority := FabricatorPanel.Priority.new(f)
+	add_child_autofree(priority)
+	var hint := tr("Crew shuttle moves spare robots for free.")
+	assert_false(panel._help.text.contains(hint), "the locked shuttle is not offered")
+	for entry: Dictionary in HubPlan.entries("verdance"):
+		HubPlan.state(int(entry.site)).woken = true
+	for on: bool in [false, true]:
+		if on:
+			assert_true(f.toggle_shuttle())
+		for view in [panel, priority]:
+			view.refresh()
+			assert_string_contains(view._help.text, hint)
+			assert_eq((view._status.text + view._help.text).count(tr("No room for more robots.")), 1)
+			assert_false(view._help.text.contains("Switch off"))
+	f.set_paused(true)
+	panel.refresh()
+	assert_false(panel._help.text.contains(hint))
+	assert_string_contains(panel._status.text, tr("Paused."))
+	f.set_paused(false)
+	f.enqueue("haulbug")
+	panel.refresh()
+	priority.refresh()
+	assert_string_contains(panel._help.text, "Cancel it under Build next")
+	assert_string_contains(priority._help.text, "Unpaid. Cancel")
+	assert_false(priority._buttons.haulbug.disabled)
+	GameState.orbit = orbit
+
+
 func test_shuttle_idles_at_the_last_surveyed_block_without_resuming_hiring() -> void:
 	var orbit := GameState.orbit
 	GameState.orbit = {}
@@ -1727,6 +1766,13 @@ func test_shuttle_idles_at_the_last_surveyed_block_without_resuming_hiring() -> 
 	f.tick(f.build_seconds() - 30.0)
 	assert_eq(f.built_count(), 1)
 	assert_eq(f.display_status().tag, "IDLE")
+	f.cap = f.fleet_size()
+	assert_eq(FabricatorPanel.full_help(f, f.display_status()), tr("No room for more robots."))
+	assert_string_contains(BenchBots._shuttle_row(f).desc, "10 of 10 bases clean")
+	assert_true(f.toggle_shuttle())
+	assert_eq(FabricatorPanel.full_help(f, f.display_status()), "", "the full status already explains the limit")
+	assert_eq(BenchBots._shuttle_row(f).desc, "10 of 10 bases clean")
+	assert_true(f.toggle_shuttle())
 	sm.cells = SphereCells.new(11)
 	assert_eq(f.display_status().tag, "ACTIVE", "a different survey can have work")
 	GameState.orbit = orbit
@@ -1769,7 +1815,8 @@ func test_crew_shuttle_honors_paid_work_and_pauses_the_queue_until_hiring_resume
 	f.cap = f.fleet_size()
 	row = BenchBots._shuttle_row(f)
 	assert_eq(row.action, "Stop shuttle")
-	assert_eq(row.desc, "No room for more robots.")
+	assert_string_contains(row.desc, f.status_line())
+	assert_string_contains(row.desc, "No room for more robots.")
 	f.tick(0.1)
 	assert_eq(trips.size(), 1, "even a full line can send a free worker")
 	assert_eq(f.display_status().tag, "ACTIVE")

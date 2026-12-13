@@ -677,7 +677,7 @@
   {
    "id": "bloom_verdance",
    "name": "Verdance Bloom",
-   "desc": "Fill the Bloom Core and bring the Cradle home.",
+   "desc": "The Cradle picked up Lumi's signal.",
    "icon": "tree",
    "cond": {
     "type": "flag",

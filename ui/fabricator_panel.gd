@@ -245,6 +245,15 @@ static func restart_help(status: Dictionary) -> String:
 	return TranslationServer.translate("Keep cleaning. Building starts automatically when you have enough.")
 
 
+## Stopping the shuttle never frees a slot. The status line shows either
+## the hiring limit or the shuttle clock, so only add the missing detail.
+static func full_help(machine: BotFabricator, status: Dictionary) -> String:
+	var text: String = "" if status.get("full", false) else TranslationServer.translate("No room for more robots.")
+	if machine.paused() or not machine.shuttle_available() or machine._shuttle_clear_bases(OrbitSites.of(machine.world)) > 0:
+		return text
+	return (text + " " + TranslationServer.translate("Crew shuttle moves spare robots for free.")).strip_edges()
+
+
 func refresh(entry: Button = null) -> void:
 	if fab == null or _status == null:
 		return
@@ -260,7 +269,10 @@ func refresh(entry: Button = null) -> void:
 	# A manual order survives a zero share or a disappearing job. Explain
 	# where to cancel while there's still time, even if the line lacks funds.
 	var overrides_mix := next != "" and (fab.weight(next) == 0 or not fab._has_work(next))
-	if fab.shuttle_on():
+	var full := fab.planet_id == "verdance" and fab.fleet_size() + int(st.cur != "") >= fab.cap_now()
+	if full and next == "" and (st.cur == "" or fab.shuttle_on()):
+		_help.text = full_help(fab, status)
+	elif fab.shuttle_on() and not full:
 		_help.text = tr("New orders are on hold. Switch off the shuttle to build again.")
 	elif status.get("waiting_for_funds", false) and not overrides_mix:
 		_help.text = restart_help(status)
@@ -411,10 +423,10 @@ class Priority extends VBoxContainer:
 					_help.text += " " + tr("Start the line in Bot Fabricator.")
 			elif status.get("waiting_for_funds", false):
 				_help.text += " " + FabricatorPanel.restart_help(status)
+		elif full:
+			_help.text = FabricatorPanel.full_help(_fab, status)
 		elif _fab.shuttle_on():
 			_help.text = tr("New orders are on hold. Switch off the shuttle to build again.")
-		elif full:
-			_help.text = "" if status.get("full", false) else tr("No room for more robots.")
 		elif allowed.is_empty():
 			_help.text = "" if status.get("waiting_for_work", false) else tr("Waiting for work.")
 		else:
