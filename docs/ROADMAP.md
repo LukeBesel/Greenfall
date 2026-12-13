@@ -1,5 +1,7 @@
 # Greenfall Roadmap
 
+See [the December 13 checkpoint](HANDOFF.md) for the playable builds and the remaining work. The first Mac hardware check and a real-time pacing run come first.
+
 ## Active route · December 11–13
 
 Start a [fresh Mac playtest](qa/verdance_opening.md#fresh-start-from-the-mac-zip)
@@ -10,8 +12,7 @@ The same pack reached ten clears and the Workshop at 17 game minutes
 with a driver working from block four.
 
 At Lake Light, [check the extra driver](qa/verdance_reach.md#when-a-driver-has-already-claimed-the-last-bale).
-Watch the next sale after Continue and the flight marker immediately
-after the Lighthouse wakes. Check the [new glass and van doors](VISUAL_AUDIT.md)
+The [scripted return to Crane Court](qa/verdance_reach.md#keeping-the-fairground-load-through-the-next-trip) verified the 12-bale sale. Check the player’s view of the flight, the Tank Hill arrival and the Cradle transmission next. Check the [new glass and van doors](VISUAL_AUDIT.md)
 while driving past a repaired block.
 
 In the next build, [follow the first sale](qa/verdance_opening.md#following-the-first-sale-on-the-branch)

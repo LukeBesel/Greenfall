@@ -138,6 +138,23 @@ manual sales the earlier build could briefly ask for the tenth before
 offering the next flight. The [story regression](../../tests/test_story_arc.gd)
 checks for the flight immediately, with the manual goal still unpaid.
 
+### Keeping the Fairground load through the next trip
+
+Continue the Lighthouse save with `--walk-opening-drive=next`. In the 4×
+keyboard run Gizmo-52 kept the 12 bales in transit. The next saved sample
+had 12 hauled and empty forks. Fairground had credited 323,437.57 cubes,
+matching the sale. At Crane Court the new local driver sold within 30 game
+seconds. The Tower Crane wake cost 9,800,000 cubes and 320 Parts, with
+16 local sales at 134.9 minutes. The card went directly to Tank Hill.
+
+From that ground save the fleet earned Verdance Bloom during the hop.
+The original run played the Cradle while the pod was airborne and failed
+the landing control check. Repeat from `tower573` in the private kit. Check
+that the log reports the hop and the saved pad before the Cradle answers.
+Wait for control after the last line, then verify that Juno points to the
+first cleanable block. The corrected run showed a fully visible marker
+10 m from Lumi. Reward waves can accrue throughout the trip.
+
 ## The first survey on return
 
 Continue the [keyboard round trip](../PACING.md#one-priority-order-by-primary-click)

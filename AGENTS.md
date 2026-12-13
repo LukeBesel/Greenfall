@@ -1,6 +1,8 @@
 # Greenfall
 Start every session by reading docs/TASKS.md. Use docs/LUCAS_PLAN.md for the latest targets, dates, art and full requirements. Use docs/DECISIONS.md for context. Older briefs, exclusions and milestones yield to that plan. Run python3 tools/check_lucas_plan.py after plan edits. Restore five polluted worlds with Lumi and a growing crew. Prioritize the sunlit, wet, physically grounded three-quarter play view, readable silhouettes and visible recovery. Original work only. Track asset licenses. Keep touch and desktop paths, stable saves, data-driven worlds and the playable loop intact. Commit at verified milestones and record screenshots in docs/progress. New brief supersedes historical exclusions in the tool notes below.
 
+Read [the current handoff](docs/HANDOFF.md) before running the editor, importing, exporting or pushing. It records the branch, storage constraints, checkpoints and outstanding verification.
+
 Run with godot --path . from this directory.
 ## 9. Workstreams (put these in AGENTS.md so any session can pick one up)
 Define each with its owner files, goals, and done criteria:

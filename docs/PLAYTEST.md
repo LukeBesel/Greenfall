@@ -11,6 +11,21 @@ Use the ZIP shared with the playtest. The `codex/planet-one` branch does not pub
 3. Choose **Play** on first launch or **Continue** to resume. To make a backup, quit first. In Finder, press **Shift-Command-G**, enter `~/Library/Application Support/Godot/app_userdata/Greenfall/` and copy the `saves_round` folder somewhere safe.
 4. Move with WASD. Hold **X** to scoop. Walk onto the bin to unload. Once the Baler is installed, press **C** on the check mark. Press **E** to pick up your bale and walk onto the scale to sell it.
 
+**Optional Mac update for the eac1c823 app.** Quit Greenfall. Extract
+`Greenfall-Mac-eac1c823-to-87d63ab9.zip` in a writable folder with 2 GB
+free. Keep the Data folder beside `Update.command`. Inspect the command
+before running it. Double-click it, then select the original app in the
+picker. It verifies the app, builds a separate copy and uses macOS
+`codesign` to sign and check that copy locally. Finder reveals
+`Greenfall 87d63ab9.app` on success. You can keep the original.
+The two copies share saves. If signing or approval fails, keep playing
+the original. The pack passed scripted Linux release tests. Native Mac
+launch, the file picker and local signing still need hardware verification.
+
+This small private update includes the Bot Bay plans, first-sale feedback,
+improved driver assignments, Mac control hints, parked car changes and a fix for the Cradle interrupting shuttle flights. Use this update directly on the original app even if you previously applied the 2de891e2 update.
+Check [the handoff](HANDOFF.md) for any newer source changes.
+
 **Keyboard navigation.** Use **Q / E** for workbench tabs. With a row selected, use **← / →** for categories like Machines or Fabricator and **↑ / ↓** for rows. The D-pad works the same way. **Return** or controller **A** confirms a purchase. On the built Fabricator, confirm once to focus Start and again to start automatic orders. Esc returns to the list.
 
 **First automated order.** Wake the Gantry Crane and look for the Bot Fabricator under **Workbench → Build → Machines**. The green estimate means you can cover the table, the example Scoopie and your reserve. The table price alone gets you the machine. Go to **Bot Bay → Fabricator → Start building** to begin funding workers from cleanup earnings.

@@ -1,5 +1,7 @@
 # Greenfall · current work
 
+Start with the [December 13 handoff](HANDOFF.md) for the current GitHub branch, tested builds, replay profiles and the next three priorities.
+
 ## Current plan
 
 **Mac playtests.** Lucas plays on a Mac. Include a standalone universal Greenfall.app for Apple silicon and Intel in desktop checkpoints. Run `python3 tools/check_mac_playtest.py path/to/Greenfall.zip` on the final archive. On Mac, launch from Finder, check two-finger zoom at the yard and on the globe, then use X to scoop and C to press. Keep the distinction between packaged gameplay checks on Linux and a native Mac playtest.
