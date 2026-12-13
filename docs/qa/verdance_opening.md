@@ -2,6 +2,42 @@
 
 These checks compare three different measurements. The [opening walk](../../tools/walk_opening.gd) drives the game through its controls. The [seeded opening test](../../tests/test_opening_pace.gd) spends real prices on a small field and counts work without walking. The [projection](../../tools/verdance_pace.py) adds assumptions about finding trash, travel and later purchases. Player timings still need a playtest.
 
+## Crew deliveries and station prices
+
+On December 13 a fresh keyboard run took both early hires. At 4× speed
+with a scripted 520 ms response, it bought the second Scoopie after two
+clears and the Haul Bug after five. The first automatic sale paid 31.05
+cubes. The Workshop objective appeared at 15.6 game minutes. Juno logged
+zero guide faults. The script answered 85 of 88 press cues and earned
+Perfect on all 85. Check the following separately in live play.
+
+- Save with Juno’s first crew delivery at the bottom of a two-bale stack.
+  Continue and sell the top bale. The scale should stay marked until the
+  offered bale sells or Lumi puts it down. A staged test on a copy of
+  the earned save wrote this stack in one Godot process and loaded it
+  in another. Each sale counted once. The pickup line stayed heard.
+- Follow the early driver tip with 400 cubes and 39 Parts. Juno should
+  point out how to earn the final Part. One more Part should make the
+  hire available without changing the ten-block requirement.
+- Start with 809 cubes at Belt Drive level zero. Hold Max for one level,
+  receive one cube and release. Pay 300, see 510 left and get a fresh
+  quote for the second level. If another purchase already changed the
+  level, check that the old quote simply refreshes.
+- At the cleaning frontier, try to move the auto-baler to the same spot.
+  The preview can take three seconds to catch up. The live check should
+  always protect the 40 cubes, including after a quick second click.
+- Pause a half-built Scoopie with a Haul Bug queued under Build next.
+  Leave one Part less than the price plus protected savings and reload.
+  Look for both the missing Part and the instruction to restart the line.
+
+At the centre of the Wend repair pad, a ready repair takes precedence
+over picking up or dropping a bale. Walk to the rim to collect the bale
+first. The separate drop control still works. A headless run using
+`--fresh --orbit --no-intro --walk-bellford --walk-bellford-load`
+staged the bank cleanup, Parts and cargo. E left the bridge closed
+one Part short, then opened it for the exact price. Lumi carried the
+same bale over the river and back. The save recorded the repair.
+
 ## Keyboard opening after the Mac export
 
 On the branch after f3444fd5, check the approach to the broken workbench.

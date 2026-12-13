@@ -6,6 +6,7 @@ extends RefCounted
 ##   2. broken: walking at the bridge from the west end keeps Lumi on the west bank and out of the water
 ##   3. the repair spot asks for a cleaner west bank first; E there does nothing yet
 ##   4. with the west bank clean enough and the parts, E repairs it (flag set, parts spent)
+##      Add --walk-bellford-load to take a bale through the repair and both crossings.
 ##   5. fixed: Lumi walks over to the east bank, and back again
 ##   6. the flag is in the save (GameState.to_dict)
 ## [walk-bellford] lines; exit 1 on a failure.
@@ -78,6 +79,12 @@ static func run_dev(so: SliceOrbit) -> void:
 	await WalkTravel._tap(tree, "interact")
 	_check(not Bellford.bridge_fixed() and is_equal_approx(GameState.get_currency("parts").to_float(), short),
 		"a short payment keeps the Parts and the bridge stays closed")
+	var cargo: JunkCube
+	if DevHooks.has("walk-bellford-load"):
+		cargo = JunkCube.create(BigNum.from_float(20.0), {})
+		w.add_cube(cargo)
+		cargo.global_position = p.global_position
+		p.pick_up(cargo)
 	GameState.add_currency("parts", BigNum.from_float(1.0))
 	var target := ob.step_target(ob.current())
 	_check(target.to == "place" and target.pos.is_equal_approx(spot), "the last Part points to the breaker")
@@ -86,6 +93,8 @@ static func run_dev(so: SliceOrbit) -> void:
 	await WalkTravel._tap(tree, "interact")
 	await tree.create_timer(0.5).timeout
 	_check(Bellford.bridge_fixed(), "E at the repair spot repairs the bridge")
+	if cargo:
+		_check(p.carried.has(cargo), "the repair leaves the bale in Lumi’s hands")
 	_check(ob.current().get("id") == "wend_east", "east cleanup follows the repair")
 	_check(is_zero_approx(GameState.get_currency("parts").to_float()), "the repair took exactly its Parts")
 	# 5. Walk from the actual controls, outside the rail. Follow the
@@ -97,6 +106,8 @@ static func run_dev(so: SliceOrbit) -> void:
 	await _follow_bridge(tree, p, ob, "west")
 	clear_for_test(bf, "west", bf.bank_goal())
 	_check(not Bellford.crossing_due() and ob.current().get("id") == "hub_fly_2", "both banks lead to the Garden Row walk")
+	if cargo:
+		_check(p.carried.has(cargo), "the same bale crossed to both banks")
 	# 6. Saved.
 	var d: Dictionary = GameState.to_dict()
 	_check(bool((d.get("flags", {}) as Dictionary).get(Bellford.FLAG_FIXED, false)), "the bridge flag is in the save")

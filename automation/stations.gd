@@ -12,6 +12,7 @@ extends Node3D
 const HOPPER_POS := Vector3(7.0, 0.0, -0.8)
 const RECYCLER_POS := Vector3(7.0, 0.0, -4.8)
 const DEMO_BALER_POS := Vector3(-5.8, 0.0, -2.2)
+const FRONTIER_REFRESH_MS := 3000
 ## Auto-route settings: 0 = off, N = every Nth bale on the feeder goes to the recycler.
 const ROUTES: Array[int] = [0, 4, 2, 1]
 
@@ -22,6 +23,8 @@ var baler: AutoBaler
 var recycler: Recycler
 var route_n: int = 0
 var route_count: int = 0
+var _frontier := Vector3.ZERO
+var _frontier_until := 0
 
 
 func _ready() -> void:
@@ -153,7 +156,7 @@ func build(id: String) -> bool:
 			EventBus.toast.emit(tr("Recycler lit. Bales that go in here are gone for good."), "story")
 			MachineReveal.reveal(world, tr(str(def("recycler").get("name", "Recycler"))), RECYCLER_POS, false)  # [camp]
 		"auto_baler":
-			var p: Vector3 = frontier_pos()
+			var p := _baler_destination(true)
 			_spawn_baler(p, true)
 			st["baler"] = baler.to_dict()
 			EventBus.toast.emit(tr("Auto-baler dropped at the cleaning frontier. Cleaners will tip their hoppers into it."), "story")
@@ -162,13 +165,34 @@ func build(id: String) -> bool:
 	return true
 
 
+## The Build panel refreshes four times a second. Share the region scan
+## between previews, but always check the live frontier before charging.
+func _baler_destination(fresh := false) -> Vector3:
+	var now := Time.get_ticks_msec()
+	if fresh or now >= _frontier_until:
+		_frontier = frontier_pos()
+		_frontier_until = now + FRONTIER_REFRESH_MS
+	return _frontier
+
+
+func baler_at_frontier() -> bool:
+	return baler != null and _baler_at(_baler_destination())
+
+
+func _baler_at(destination: Vector3) -> bool:
+	# The target is in the yard's tangent plane. The actual machine sits
+	# on the terrain below it, or may still be descending onto the spot.
+	return OrbitUp.ground_dist(baler.global_position, to_global(destination)) < 0.5
+
+
 ## Moves the auto-baler to the current cleaning frontier (small fee).
 func relocate_baler() -> bool:
 	if baler == null or not baler.idle():
 		return false
-	if not Hub.pay(def("auto_baler").get("relocate_cost", {})):
+	var destination := _baler_destination(true)
+	if _baler_at(destination) or not Hub.pay(def("auto_baler").get("relocate_cost", {})):
 		return false
-	_spawn_baler(frontier_pos(), true)  # on the round world it is seated on the ground, as when it was built (the air drop is flat-world maths)
+	_spawn_baler(destination, true)
 	state()["baler"] = baler.to_dict()
 	return true
 

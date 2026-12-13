@@ -402,6 +402,66 @@ func test_bale_station_cards_quote_and_charge_the_exact_local_max() -> void:
 	PlanetCfg.current = old
 
 
+class MovingFrontier extends Stations:
+	var target := Vector3(25.0, 0.0, 6.0)
+	var scans := 0
+
+	func frontier_pos() -> Vector3:
+		scans += 1
+		return target
+
+
+func test_frontier_move_charges_once_and_rechecks_the_preview_before_payment() -> void:
+	var s := MovingFrontier.new()
+	add_child_autofree(s)
+	_rich()
+	assert_true(s.build("auto_baler"))
+	var panel := StationsPanel.new()
+	panel.compact = true
+	add_child_autofree(panel)
+	var fee := float(s.def("auto_baler").relocate_cost.cubes)
+	var balance := GameState.get_currency("cubes").to_float()
+	for i in 4:
+		panel.refresh()
+	assert_eq(s.scans, 1, "the preview reuses the placement scan")
+	assert_true(panel._relocate.disabled)
+	assert_eq(panel._relocate.text, tr("Already at the frontier"))
+	assert_false(s.relocate_baler())
+	assert_eq(GameState.get_currency("cubes").to_float(), balance)
+	var first := s.target
+	s.target += Vector3.RIGHT * 12.0
+	s._frontier_until = 0
+	panel.refresh()
+	assert_false(panel._relocate.disabled)
+	s.target = first
+	panel._relocate.pressed.emit()
+	assert_eq(GameState.get_currency("cubes").to_float(), balance, "the frontier returned before the click")
+	assert_true(panel._relocate.disabled)
+	s.target += Vector3.RIGHT * 12.0
+	s._frontier_until = 0
+	panel.refresh()
+	panel._relocate.pressed.emit()
+	assert_eq(s.baler.position.x, s.target.x)
+	assert_true(panel._relocate.disabled)
+	assert_false(s.relocate_baler())
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), balance - fee, 0.001)
+
+
+func test_ground_seating_does_not_make_the_same_frontier_a_paid_move() -> void:
+	var radius := JunkCube.planet_radius
+	JunkCube.planet_radius = 1840.0
+	GameState.world["stations"] = {"baler": {"pos": [240.0, 0.0]}}
+	var s := MovingFrontier.new()
+	s.target = Vector3.RIGHT * 240.0
+	s.position = Vector3.UP * JunkCube.planet_radius
+	add_child_autofree(s)
+	s.baler.global_position = s.to_global(s.target).normalized() * (JunkCube.planet_radius + 8.0)
+	assert_true(s.baler_at_frontier())
+	s.baler.position.x += 12.0
+	assert_false(s.baler_at_frontier())
+	JunkCube.planet_radius = radius
+
+
 func test_auto_baler_presses_a_bale() -> void:
 	var s := _stations()
 	_rich()
@@ -489,3 +549,78 @@ func test_hub_panel_shows_stations_section() -> void:
 	# Allow one complete frame before GUT counts detached nodes.
 	await get_tree().process_frame
 	await get_tree().process_frame
+
+
+func test_max_never_spends_income_that_arrives_after_the_quote() -> void:
+	var s := _stations()
+	_rich()
+	assert_true(s.build("conveyor"))
+	GameState.currencies["cubes"] = BigNum.from_float(809.0)
+	var card := UpgradeCard.new("belt_speed")
+	add_child_autofree(card)
+	assert_false(card._btnmax.disabled)
+	assert_string_contains(card._btnmax.tooltip_text, Currencies.cost_text({"cubes": 300.0}, 1.0, true))
+	GameState.add_currency("cubes", BigNum.from_float(1.0))
+	card._btnmax.pressed.emit()
+	assert_eq(GameState.level_of("belt_speed"), 1)
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), 510.0, 0.001)
+	assert_string_contains(card._btnmax.tooltip_text, Currencies.cost_text({"cubes": 510.0}, 1.0, true))
+	card._btnmax.pressed.emit()
+	assert_eq(GameState.level_of("belt_speed"), 2)
+	assert_true(GameState.get_currency("cubes").is_zero())
+
+
+func test_stale_max_refreshes_instead_of_buying_a_different_level() -> void:
+	var s := _stations()
+	_rich()
+	assert_true(s.build("conveyor"))
+	GameState.currencies["cubes"] = BigNum.from_float(810.0)
+	var card := UpgradeCard.new("belt_speed")
+	add_child_autofree(card)
+	assert_eq(Economy.buy_upgrade("belt_speed", 1), 1)
+	card._btnmax.pressed.emit()
+	assert_eq(GameState.level_of("belt_speed"), 1)
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), 510.0, 0.001)
+	assert_string_contains(card._btnmax.tooltip_text, Currencies.cost_text({"cubes": 510.0}, 1.0, true))
+
+
+func test_max_quote_stays_put_during_a_controller_press() -> void:
+	var pad := Settings.last_input_pad
+	var s := _stations()
+	_rich()
+	assert_true(s.build("conveyor"))
+	GameState.currencies["cubes"] = BigNum.from_float(809.0)
+	var card := UpgradeCard.new("belt_speed")
+	add_child_autofree(card)
+	await wait_process_frames(2)
+	card._btnmax.grab_focus()
+	for down: bool in [true, false]:
+		var edge := InputEventJoypadButton.new()
+		edge.button_index = JOY_BUTTON_A
+		edge.pressed = down
+		get_viewport().push_input(edge, true)
+		await wait_process_frames(2)
+		if down:
+			assert_true(card._btnmax.button_pressed)
+			GameState.add_currency("cubes", BigNum.from_float(1.0))
+			card.refresh()
+			assert_string_contains(card._btnmax.tooltip_text, Currencies.cost_text({"cubes": 300.0}, 1.0, true))
+	assert_eq(GameState.level_of("belt_speed"), 1)
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), 510.0, 0.001)
+	assert_string_contains(card._btnmax.tooltip_text, Currencies.cost_text({"cubes": 510.0}, 1.0, true))
+	Settings.last_input_pad = pad
+
+
+func test_max_requotes_if_the_wallet_no_longer_covers_the_batch() -> void:
+	var s := _stations()
+	_rich()
+	assert_true(s.build("conveyor"))
+	GameState.currencies["cubes"] = BigNum.from_float(810.0)
+	var card := UpgradeCard.new("belt_speed")
+	add_child_autofree(card)
+	assert_string_contains(card._btnmax.tooltip_text, Currencies.cost_text({"cubes": 810.0}, 1.0, true))
+	assert_true(GameState.spend("cubes", BigNum.from_float(1.0)))
+	card._btnmax.pressed.emit()
+	assert_eq(GameState.level_of("belt_speed"), 0)
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), 809.0, 0.001)
+	assert_string_contains(card._btnmax.tooltip_text, Currencies.cost_text({"cubes": 300.0}, 1.0, true))

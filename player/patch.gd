@@ -1427,7 +1427,14 @@ func pickup_target() -> JunkCube:
 			return _ejected_bale
 		return null
 	var loose := nearest_loose_cube()
-	return null if loose and (_bench_first(loose) or _at_bay_controls()) else loose
+	return null if loose and (_bench_first(loose) or _at_bay_controls() or Bellford.at_repair_controls(self)) else loose
+
+
+## Keep the stack at the controls. The dedicated drop button still works.
+func _carry_prompt() -> String:
+	if Bellford.at_repair_controls(self):
+		return world.interact_prompt(self)
+	return OrbitSites.boarding_prompt(world, global_position)
 
 
 func _handle_interact() -> void:
@@ -1446,7 +1453,7 @@ func _handle_interact() -> void:
 			pick_up(c)
 		elif detector.can_dig() and carried.is_empty():
 			detector.dig(_on_part_found)
-		elif not carried.is_empty() and OrbitSites.boarding_prompt(world, global_position).is_empty():
+		elif not carried.is_empty() and _carry_prompt().is_empty():
 			place_top_cube()
 		elif world and world.has_method("try_interact"):
 			world.try_interact(self)
@@ -1784,7 +1791,7 @@ func _update_hints(delta: float) -> void:
 		prompt = "pick_up"
 		look = near_cube.global_position
 	elif not carried.is_empty():
-		prompt = OrbitSites.boarding_prompt(world, global_position)
+		prompt = _carry_prompt()
 		if prompt.is_empty():
 			var depot: Node3D = world.depot if world else null
 			if depot:
@@ -1872,6 +1879,13 @@ func to_dict() -> Dictionary:
 		"compartment": compartment.to_dict(),
 		"carried": c,
 	}
+	# Juno's first voluntary delivery belongs to one carried bale. Store
+	# its position in this planet's stack, never a live node or a sale.
+	var ob := world.get("objectives") as Objectives if world else null
+	if ob and is_instance_valid(ob.offered_bale):
+		var slot := carried.find(ob.offered_bale)
+		if slot >= 0:
+			cargo["guided_bale"] = slot
 	# The field lost these bites already. Keep each one separate because
 	# each arrival earns its own XP and salvage. Saving never pays it.
 	if not _incoming.is_empty():
@@ -1918,3 +1932,8 @@ func restore_cargo(d: Dictionary) -> void:
 		var cube: JunkCube = JunkCube.from_dict(cd)
 		world.add_cube(cube)
 		pick_up(cube)
+	var slot: Variant = d.get("guided_bale")
+	if (slot is int or slot is float) and slot >= 0 and slot < carried.size() and slot == int(slot):
+		var ob := world.get("objectives") as Objectives if world else null
+		if ob:
+			ob.resume_delivery(carried[int(slot)])

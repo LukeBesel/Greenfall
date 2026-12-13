@@ -39,6 +39,9 @@ class GuideWorld extends Node3D:
 	var modal := false
 	var by_bench := false
 
+	func add_cube(cube: JunkCube) -> void:
+		_cubes_root.add_child(cube)
+
 	func near_bench() -> bool:
 		return by_bench
 
@@ -2142,6 +2145,67 @@ func test_junos_one_delivery_leads_to_a_real_sale_after_nine_manual_sales(own: b
 	p.pick_up(next)
 	ob.situation = ob.situation_hint()
 	assert_ne(ob.situation_to, "depot")
+
+
+func test_continue_keeps_only_the_accepted_bale_on_the_route(drop: bool = use_parameters([false, true])) -> void:
+	var bale := _place_first_crew_bale(true)
+	bale.value = BigNum.from_float(12.0)
+	world._cubes_root = Node3D.new()
+	world._cubes_root.name = "Cubes"
+	world.add_child(world._cubes_root)
+	world.depot = Depot.new()
+	world.add_child(world.depot)
+	world.depot.position.x = -8.0
+	var ob: Objectives = autofree(Objectives.new())
+	ob.world = world
+	ob.chain = card.chain
+	ob.revealed = true
+	world.objectives = ob
+	GameState.stats["hexes_cleaned"] = 1
+	GameState.stats["cubes_cashed"] = 9
+	GameState.currencies["cubes"] = BigNum.from_float(111.0)
+	_settle()
+	assert_eq(ob.offered_bale, bale)
+	var pilot := world.patch
+	pilot.pick_up(bale)
+	var other := JunkCube.create(BigNum.from_float(7.0), {})
+	world.add_cube(other)
+	pilot.pick_up(other)
+	var cargo: Dictionary = JSON.parse_string(JSON.stringify(pilot.to_dict()))
+	# Recreate the stack and the mission as on Continue, before another guide tick.
+	pilot.free()
+	pilot = Patch.new()
+	pilot.world = world
+	pilot.process_mode = Node.PROCESS_MODE_DISABLED
+	world.add_child(pilot)
+	world.patch = pilot
+	world.depot.patch = pilot
+	ob = autofree(Objectives.new())
+	ob.world = world
+	ob.chain = card.chain
+	ob.revealed = true
+	world.objectives = ob
+	pilot.restore_cargo(cargo)
+	assert_eq(pilot.carried.size(), 2)
+	assert_eq(ob.offered_bale, pilot.carried[0])
+	assert_false(pilot.carried[0].has_meta("crew_delivery"))
+	assert_eq(float(GameState.stats.cubes_cashed), 9.0, "restoring never sells")
+	pilot.position = world.depot.position
+	world.depot._feed_player(Vector3.ZERO)
+	assert_eq(pilot.carried.size(), 1)
+	ob.situation = ob.situation_hint()
+	assert_eq(ob.guide_target(), world.depot.global_position, "selling the top bale leaves Juno's delivery active")
+	assert_true(director.guide.next_cue(ob).is_empty(), "no repeated pickup line")
+	if drop:
+		pilot.place_top_cube()
+	else:
+		world.depot._feed_player(Vector3.ZERO)
+	ob.situation = ob.situation_hint()
+	assert_eq(ob.situation_target(), [])
+	assert_eq(float(GameState.stats.cubes_cashed), 10.0 if drop else 11.0)
+	assert_eq(world.depot.cashed, 1 if drop else 2)
+	assert_false(pilot.to_dict().has("guided_bale"))
+	assert_eq(ob.step_target(ob.current()).to, "hex")
 
 
 func test_the_first_scoopie_explains_lumis_unpaid_pile_if_the_next_hire_needs_sales() -> void:

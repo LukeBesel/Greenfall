@@ -817,7 +817,8 @@ func _first_crew_card(def: Dictionary) -> Dictionary:
 					tip = tr("Clean new hexes for Parts. Sell bales for cubes.")
 				return _hire_gap(def, tr("Haul Bug"), bill, tip)
 			# The optional scanner detour is useful only once the sales are done.
-			var saving := _hire_gap(def, tr("Haul Bug"), bill)
+			var parts_tip := tr("Clean new hexes for Parts.") if HexSalvage.per_hex() > 0 else ""
+			var saving := _hire_gap(def, tr("Haul Bug"), bill, parts_tip)
 			saving["_haul_price"] = bill
 			return saving
 		if short_parts and HexSalvage.per_hex() > 0:
@@ -3013,6 +3014,13 @@ var _was_full: bool = false
 
 func _patch() -> Patch:
 	return world.get("patch") as Patch if world else null
+
+
+## Continue has already rebuilt the stack. Do not replay the pickup
+## invitation or hold on to the bale if Lumi puts it down immediately.
+func resume_delivery(bale: JunkCube) -> void:
+	offered_bale = bale
+	_took_offer = true
 
 
 func _delivering_offer(p: Patch) -> bool:

@@ -440,6 +440,17 @@ func test_lifting_a_crew_bale_transfers_the_delivery_to_lumi() -> void:
 		assert_false(player.to_dict().carried[0].crew_delivery)
 
 
+func test_old_or_invalid_guide_slot_cannot_redirect_an_ordinary_bale(slot: Variant = use_parameters([null, "0", -1, 0.5, 1])) -> void:
+	var cargo := {"carried": [{"value": BigNum.from_float(16.0).serialize()}]}
+	if slot != null:
+		cargo["guided_bale"] = slot
+	yard.objectives = autofree(Objectives.new())
+	player.restore_cargo(cargo)
+	assert_eq(player.carried.size(), 1)
+	assert_null(yard.objectives.offered_bale)
+	assert_false(player.to_dict().has("guided_bale"))
+
+
 func test_continue_clears_an_old_crew_tag_on_lumis_stack() -> void:
 	var cargo := {"carried": [{"value": BigNum.from_float(16.0).serialize(), "perfect": true, "crew_delivery": true}]}
 	player.restore_cargo(cargo)

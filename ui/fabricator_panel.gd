@@ -400,13 +400,13 @@ class Priority extends VBoxContainer:
 				_help.text += " " + tr("New orders are on hold. Switch off the shuttle to build again.")
 			elif not _fab._has_work(_pending):
 				_help.text += " " + tr("This order will still build even if no jobs remain.")
-			elif _fab.paused():
-				_help.text += " " + tr("Start the line in Bot Fabricator.")
-			elif st.cur != "":
-				# The bar and header still belong to the paid robot.
+			elif _fab.paused() or st.cur != "":
+				# The header shows the pause or paid robot instead of the queued cost.
 				var left := _fab.order_shortfall(_pending)
 				if not left.is_empty():
 					_help.text += " " + left
+				if _fab.paused():
+					_help.text += " " + tr("Start the line in Bot Fabricator.")
 			elif status.get("waiting_for_funds", false):
 				_help.text += " " + FabricatorPanel.restart_help(status)
 		elif _fab.shuttle_on():

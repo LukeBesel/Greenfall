@@ -126,8 +126,9 @@ func refresh(entry: Button = null) -> void:
 	_relocate.visible = s.baler != null
 	if s.baler:
 		var price: Dictionary = s.def("auto_baler").get("relocate_cost", {})
-		_relocate.text = tr("Move to frontier") + "  ·  " + Currencies.cost_text(price, 1.0, true)
-		_relocate.disabled = not s.baler.idle() or not Hub.can_pay(price)
+		var here := s.baler_at_frontier()
+		_relocate.text = tr("Already at the frontier") if here else tr("Move to frontier") + "  ·  " + Currencies.cost_text(price, 1.0, true)
+		_relocate.disabled = here or not s.baler.idle() or not Hub.can_pay(price)
 	_route_btn.visible = s.recycler != null and s.conveyor != null
 	_next.visible = _route_btn.visible and s.route_n > 1
 	if _route_btn.visible:

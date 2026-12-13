@@ -669,7 +669,7 @@ func run() -> void:
 	if hooks.has("stations"):
 		for machine in ["conveyor", "recycler", "auto_baler"]:
 			research.grant(machine)
-		gs.world.stations = {"conveyor": true, "recycler": true, "route_n": 4, "route_count": 3, "baler": {}}
+		gs.world.stations = {"conveyor": true, "recycler": true, "route_n": 4, "route_count": 3, "baler": {"pos": [18.0, 0.0]}}
 		world.add_child(load("res://automation/stations.gd").new())
 		for locale: String in LANGS:
 			for scale: float in SCALES:

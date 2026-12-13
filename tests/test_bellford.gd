@@ -124,6 +124,89 @@ func test_the_last_part_moves_both_goals_and_the_marker_to_the_controls() -> voi
 	GameState.currencies = wallet
 
 
+class RepairYard extends Node3D:
+	var orbit: SliceOrbit
+	var interactables: Interactables
+	var field = null
+
+	func try_interact(p: Patch) -> void:
+		orbit.try_interact(p)
+
+	func interact_prompt(p: Patch) -> String:
+		return orbit.interact_prompt(p)
+
+
+class RepairBridge extends BellfordBridge:
+	func set_fixed(on: bool, _animate: bool) -> void:
+		fixed = on  # omit the mesh rebuild
+
+
+func test_repair_controls_and_bale_share_one_press(scenario: String = use_parameters([
+		"carried", "loose", "unfunded", "dirty", "rim", "nearer"])) -> void:
+	var previous := Bellford.inst
+	var flags := GameState.flags
+	var wallet := GameState.currencies
+	var stats := GameState.stats
+	GameState.flags = {}
+	GameState.currencies = wallet.duplicate()
+	GameState.stats = {}
+	var yard := RepairYard.new()
+	add_child_autofree(yard)
+	yard.interactables = Interactables.new()
+	yard.add_child(yard.interactables)
+	yard.orbit = autofree(SliceOrbit.new())
+	yard.orbit.w = yard
+	var town: Bellford = autofree(Bellford.new())
+	Bellford.inst = town
+	town.so = yard.orbit
+	town.so.globe = autofree(OrbitPlanet.new())
+	town.so.globe.shore_v = 5
+	town.so.globe.cells = SphereCells.new(2)
+	town.west_cells = PackedInt32Array([0])
+	town.east_cells = PackedInt32Array([1])
+	if scenario != "dirty":
+		town.so.globe.cells.set_junk(0, 0.0)
+	town._measure()
+	town.bridge = autofree(RepairBridge.new())
+	var anchor := Node3D.new()
+	yard.add_child(anchor)
+	anchor.position = Vector3.RIGHT * (1.7 if scenario == "rim" else 0.5)
+	town.bridge.repair_anchor = anchor
+	town._register()
+	if scenario == "nearer":
+		yard.interactables.register(yard, 1.0, "Other controls", func() -> void: pass)
+	var balance := float(town.cost().parts) - (1.0 if scenario == "unfunded" else 0.0)
+	GameState.currencies.parts = BigNum.from_float(balance)
+	var controls := FeelProbe.FeelInput.new()
+	var p := Patch.new()
+	p.world = yard
+	p.input = controls
+	yard.add_child(p)
+	p.set_physics_process(false)
+	var bale := JunkCube.create(BigNum.from_float(20.0), {})
+	yard.add_child(bale)
+	bale.position = Vector3.FORWARD * 1.25
+	if scenario == "carried":
+		p.pick_up(bale)
+	var repair := scenario in ["carried", "loose"]
+	p._update_hints(0.01)
+	assert_eq(p.prompt, town.prompt(true) if repair else "pick_up")
+	assert_eq(p.prompt_bill, town.cost() if repair else {})
+	assert_eq(p.pickup_target(), null if repair else bale)
+	assert_false(Bellford.bridge_fixed(), "looking at the controls cannot spend Parts")
+	controls.interact = true
+	p._handle_interact()
+	assert_eq(Bellford.bridge_fixed(), repair)
+	assert_eq(GameState.get_currency("parts").to_float(), 0.0 if repair else balance)
+	assert_eq(p.carried.has(bale), scenario != "loose")
+	if scenario == "loose":
+		assert_same(p.pickup_target(), bale, "the repaired bridge releases the button")
+	Bellford.inst = previous
+	GameState.flags = flags
+	GameState.currencies = wallet
+	GameState.stats = stats
+
+
 func test_the_span_covers_the_water() -> void:
 	var br: Dictionary = _g["bridge"]
 	assert_lt(float(br["a"]), float(br["water_a"]))

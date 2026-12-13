@@ -214,6 +214,25 @@ func cost() -> Dictionary:
 	return bcfg().get("cost", {"parts": 25})
 
 
+func _can_repair() -> bool:
+	return float(shares["west"]) >= west_needed() and GameState.can_afford_all(cost())
+
+
+## Only the centre of the repair pad takes priority over handling a bale.
+## Keep the rim free for pickup, even if the bale is on the marker itself.
+static func at_repair_controls(p: Patch) -> bool:
+	if not active() or not inst._registered or bridge_fixed() or not p.world or inst.so.w != p.world:
+		return false
+	var anchor := inst.bridge.repair_anchor
+	if not is_instance_valid(anchor) or not anchor.is_inside_tree():
+		return false
+	var offset := anchor.global_position - p.global_position
+	if offset.length_squared() > 3.2 * 3.2 or offset.slide(p.up()).length_squared() > 1.25 * 1.25:
+		return false
+	var ia := p.world.get("interactables") as Interactables
+	return ia != null and inst._can_repair() and ia.nearest(p.global_position).get("node") == anchor
+
+
 func inland() -> bool:
 	return so != null and so.globe != null and so.globe.shore_v >= 5
 
@@ -395,7 +414,7 @@ func use() -> void:
 	_measure()
 	# The field already shows the live count or shortage. A queued copy
 	# can play after the crew finishes the work or the bridge opens.
-	if float(shares["west"]) < west_needed() or not GameState.can_afford_all(cost()):
+	if not _can_repair():
 		Audio.play("blip", 0.7, -6.0)
 		return
 	GameState.spend_all(cost())

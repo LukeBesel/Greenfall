@@ -370,6 +370,33 @@ func test_driver_savings_follow_both_wallets_while_the_street_stays_marked() -> 
 	assert_true(ob.step_price().is_empty())
 
 
+func test_the_last_cube_reveals_where_to_earn_the_drivers_final_part() -> void:
+	Research.unlock_story("haul_rig")
+	Settings.subtitles_enabled = false
+	GameState.currencies = {"cubes": BigNum.from_float(399), "parts": BigNum.from_float(39)}
+	var panel: GoalsPanel = add_child_autofree(GoalsPanel.new())
+	panel.process_mode = Node.PROCESS_MODE_DISABLED
+	var card := panel.objective
+	card.bind(yard.objectives)
+	card._process(12.0)
+	assert_false(card._why.visible, "the earlier sales instruction has folded")
+	GameState.add_currency("cubes", BigNum.from_float(1))
+	card._process(0.1)
+	assert_true(card._why.visible, "one fresh instruction after the sale")
+	assert_string_contains(card._why.text, tr("Clean new hexes for Parts."))
+	assert_true(card._reward_row.visible)
+	assert_eq(card._reward_row.get_child(1).currency, "parts")
+	assert_eq(card._reward_row.get_child(2).text, "1")
+	assert_eq(card._count.text, "5 / 10")
+	card._process(12.0)
+	assert_false(card._why.visible, "keep only the shortfall after reading")
+	assert_true(card._reward_row.visible)
+	GameState.add_currency("parts", BigNum.from_float(1))
+	card._process(0.1)
+	assert_false(card._reward_row.visible)
+	assert_true(yard.objectives.current().has("_haul_offer"))
+
+
 func test_early_driver_parts_quote_leaves_the_ten_block_job_in_charge() -> void:
 	var ob: Objectives = autofree(Objectives.new())
 	ob.world = yard
@@ -383,6 +410,8 @@ func test_early_driver_parts_quote_leaves_the_ten_block_job_in_charge() -> void:
 	assert_eq(saving.get("_haul_price"), {"cubes": 400.0, "parts": 40.0})
 	assert_true(ObjectiveCard.why_stays(ob, saving))
 	assert_eq(saving._hire_gap, {"parts": 1.0})
+	assert_gt(HexSalvage.per_hex(), 0.0)
+	assert_string_contains(Objectives.texts(saving)[1], tr("Clean new hexes for Parts."))
 	assert_string_contains(Objectives.texts(saving)[1], tr("Haul Bug"))
 	assert_string_contains(Objectives.texts(saving)[1], L10nFmt.amount("parts", 1))
 	assert_eq(ob.value_of(saving), 5.0)

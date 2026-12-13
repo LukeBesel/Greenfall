@@ -2,6 +2,8 @@
 
 ## Active route · December 11–13
 
+[Verdance deliveries and station prices](qa/verdance_opening.md#crew-deliveries-and-station-prices) now cover an interrupted delivery, Max during a crew sale, the cost of a baler move and the reserve behind a paused order. Check these in the branch build after f3444fd5.
+
 At Stack Works, [check the shelter view](qa/block_repairs.md#camera-under-the-bus-shelter) while backing in, hopping and returning to the road.
 
 After the Mac export, [the keyboard opening](qa/verdance_opening.md#keyboard-opening-after-the-mac-export) reached the Workshop with X and C. The next hands-on check covers the workbench approach, manual timing, the last bale before a purchase and an unpaid Build next order after its automatic share reaches zero. Keep the export and later source results separate.

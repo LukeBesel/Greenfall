@@ -28,6 +28,8 @@ var _shine: ColorRect
 var _particles: CPUParticles2D
 var _bounce_t: float = 0.0
 var _affordable: bool = false
+var _quoted_level := -1
+var _quoted_max := 0
 
 
 func _init(id: String) -> void:
@@ -150,6 +152,16 @@ func first_button() -> Button:
 
 
 func _on_buy(n: int) -> void:
+	# Crew sales can arrive between the price preview and the click.
+	# Never pass zero (buy as many as possible) on a quoted purchase.
+	if GameState.level_of(upgrade_id) != _quoted_level:
+		refresh(true)
+		return
+	if n == 0:
+		if _quoted_max < 1 or not GameState.get_currency("cubes").gte(Economy.cost_for_n(upgrade_id, _quoted_max)):
+			refresh(true)
+			return
+		n = _quoted_max
 	var got: int = Economy.buy_upgrade(upgrade_id, n)
 	if got <= 0:
 		Audio.play("buzz", 1.3, -8.0)
@@ -180,11 +192,15 @@ func _on_buy(n: int) -> void:
 	var tw3 := create_tween()
 	tw3.tween_interval(0.4)
 	tw3.tween_callback(func() -> void: _level.add_theme_color_override("font_color", UITheme.MUTED))
+	# Parent panels rebuild controller focus from the new button states.
+	refresh(true)
 	bought.emit(upgrade_id, got)
-	refresh()
 
 
-func refresh() -> void:
+func refresh(after_click := false) -> void:
+	# Keep the same offer from button-down through release.
+	if not after_click and _btnmax.button_pressed:
+		return
 	var def: Dictionary = Economy.upgrade_defs[upgrade_id]
 	var lv: int = GameState.level_of(upgrade_id)
 	var maxed: bool = Economy.is_maxed(upgrade_id)
@@ -222,12 +238,13 @@ func refresh() -> void:
 	_bar.value = 1.0 if maxed or enough else clampf(money.ratio_to(cost), 0.0, 1.0)
 	_affordable = unlocked and not maxed and enough
 	_cost.add_theme_color_override("font_color", BenchKit.OK if _affordable or maxed else (BenchKit.SHORT if not enough else UITheme.MUTED))
-	var can10: int = Economy.max_affordable(upgrade_id)
+	_quoted_level = lv
+	_quoted_max = Economy.max_affordable(upgrade_id) if _affordable else 0
 	_btn1.disabled = not _affordable
-	_btn10.disabled = not unlocked or maxed or can10 < 2
-	_btn10.text = "x%d" % mini(10, maxi(can10, 2)) if can10 >= 2 else "x10"
-	_btnmax.disabled = not unlocked or maxed or can10 < 1
-	_btnmax.text = tr("Max (%d)") % can10 if can10 > 1 else tr("Max")
+	_btn10.disabled = not unlocked or maxed or _quoted_max < 2
+	_btn10.text = "x%d" % mini(10, maxi(_quoted_max, 2)) if _quoted_max >= 2 else "x10"
+	_btnmax.disabled = not unlocked or maxed or _quoted_max < 1
+	_btnmax.text = tr("Max (%d)") % _quoted_max if _quoted_max > 1 else tr("Max")
 	# [focus] What each button does, or why it can't (a dim button always says why).
 	var why: String = ""
 	if not unlocked:
@@ -243,7 +260,7 @@ func refresh() -> void:
 	if _btnmax.disabled:
 		_tip(_btnmax, why)
 	else:
-		var bill := Economy.cost_for_n(upgrade_id, can10)
+		var bill := Economy.cost_for_n(upgrade_id, _quoted_max)
 		_tip(_btnmax, TipPanel.text(_btnmax.text, "", Currencies.cost_text({"cubes": bill.to_float()}, 1.0, true)))
 	if enough or maxed or not unlocked:  # Locked cards already say why.
 		_eta.text = ""
