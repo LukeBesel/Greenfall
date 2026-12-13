@@ -1,0 +1,20 @@
+[chk] site 0 level 1 at 8.83 s after boot (world building true)
+[chk] planet verdance site 0 'Landing Yard' state sleeping, world up 18.0 s after boot
+[chk] wallet at the trace: 0 cubes, 0 parts
+[chk] ==== trace after sleeping: 4 stations; yard ; woken home; level 1; rocket built false at site 0; robots here 0
+[chk]   Slice/TrashBinReach robots' obstacle map: anchor inside false, 0 circles within 1.5 m, nearest edge inf m
+[chk] Slice/TrashBinReach at pad-local (-8.0, 5.2) r 1.6: reach ''; E taken by it 7/7 (other [], none 0); walk-grid cells in E disc 19, joined to the rocket 19 -> joined; own prompt ''
+[chk]   Workbench robots' obstacle map: anchor inside true, 2 circles within 1.5 m, nearest edge -1.17 m
+[chk] Workbench at pad-local (-8.0, 14.0) r 3.2: reach ''; E taken by it 8/8 (other [], none 0); walk-grid cells in E disc 90, joined to the rocket 90 -> joined; own prompt 'workbench'
+[chk]   Bin robots' obstacle map: anchor inside false, 0 circles within 1.5 m, nearest edge inf m
+[chk] Bin at pad-local (-8.0, 5.2) r 2.6: reach ''; E taken by it 0/0 (other [], none 0); walk-grid cells in E disc 65, joined to the rocket 65 -> joined; own prompt '(bin: drop / sell by walking in)'
+[chk]   Landmark foot robots' obstacle map: anchor inside false, 1 circles within 1.5 m, nearest edge 0.53 m
+[chk] Landmark foot at pad-local (14.7, -40.6) r 11.0: reach ''; E taken by it 0/8 (other ["E   read the poster"], none 7); walk-grid cells in E disc 63, joined to the rocket 63 -> joined; own prompt 'Water Tower: asleep. '
+[chk] note Landmark foot: its E spot is off here (HubPurpose shows it only at an unwoken far base)
+[chk] rocket: spot true visible false at pad-local (0.000122, -1839.696, 6.500015); parked ship false; flood start (0.0, 6.5), 23248 cells joined of 23252 free
+[chk] lane: spawned scoopie Bolt-0, haulbug Rivet-1 for hub cell 99758 at pad-local (7.50116, 0.249878, 14.10106) (SIMULATED: SphereCrew.spawn, no bay order)
+[chk] lane t 34: haulbug Rivet-1 1.47 m from Workbench's E point, pad-local (-8.75, 12.74), mode to_depot, inside-building false, bale -1
+[chk] lane 240 game s (time scale 4.0): hexes worked 2, bales cashed 7 (11.9 cubes), robots inside a building 0 of 240 looks, haul drop 0.0 m from the bin's depot; scoopie Bolt-0 16 m now work at (17.42957, -0.000122, 12.84799), haulbug Rivet-1 373 m now to_depot at (9.326782, 0.000122, 18.31433); modes {"Bolt-0:go":5,"Bolt-0:idle":1,"Bolt-0:work":114,"Rivet-1:idle":60,"Rivet-1:to_bale":26,"Rivet-1:to_depot":34}
+[chk] lane: inside a yard machine's solid by geometry: {} (machines [])
+[chk] ---- 0 faults
+[chk] PASS
