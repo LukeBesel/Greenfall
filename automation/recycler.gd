@@ -62,16 +62,20 @@ func busy() -> bool:
 	return _cur != null or not queue.is_empty()
 
 
-## Takes a bale (from a belt, the pad or Patch) and drops it into the throat.
-func feed(cube: JunkCube) -> void:
-	cube.claimed = true
-	cube.set_carried(true)
+func _enqueue(cube: JunkCube) -> void:
 	if cube.get_parent() != self:
 		if cube.get_parent():
 			cube.reparent(self, true)
 		else:
 			add_child(cube)
+	cube.claimed = true
+	cube.set_carried(true)
 	queue.append(cube)
+
+
+## Takes a bale (from a belt, the pad or Patch) and drops it into the throat.
+func feed(cube: JunkCube) -> void:
+	_enqueue(cube)
 	var start: Vector3 = cube.global_position
 	var upv: Vector3 = _gd(Vector3.UP)  # [orbD] local up
 	var end: Vector3 = throat_world() + upv * 0.25
@@ -177,13 +181,23 @@ func _physics_process(delta: float) -> void:
 		_work(delta)
 
 
-func _start(c: JunkCube) -> void:
+func _set_active(c: JunkCube, elapsed: float) -> void:
 	_cur = c
-	_t = 0.0
 	var d: Dictionary = stations.def("recycler") if stations else {}
 	_dur = float(d.get("process_time", 3.2))
+	_t = clampf(elapsed, 0.0, _dur)
+
+
+func _start(c: JunkCube) -> void:
+	_set_active(c, 0.0)
 	Audio.play_machine("servo", self, 0.6, -6.0)
 	Audio.play_machine("hydraulic", self, 0.8, -8.0)
+
+
+func _pose_bale(k: float, shake: Vector3) -> void:
+	_cur.global_position = throat_world() + _gd(Vector3(0, 0.25 - 0.55 * smoothstep(0.0, 1.0, k), 0) + shake)
+	_cur.scale = Vector3.ONE * lerpf(1.0, 0.15, smoothstep(0.1, 1.0, k))
+	_cur.rotation.z = sin(_t * 30.0) * 0.06
 
 
 func _work(delta: float) -> void:
@@ -192,14 +206,12 @@ func _work(delta: float) -> void:
 		return
 	_t += delta
 	var k: float = clampf(_t / _dur, 0.0, 1.0)
-	var base: Vector3 = throat_world()
 	# The bale sinks between the drums, chewed smaller and shaking.
 	var shake := Vector3(randf_range(-1, 1), 0, randf_range(-1, 1)) * 0.03 * (1.0 - k)
-	_cur.global_position = base + _gd(Vector3(0, 0.25 - 0.55 * smoothstep(0.0, 1.0, k), 0) + shake)  # [orbD]
-	_cur.scale = Vector3.ONE * lerpf(1.0, 0.15, smoothstep(0.1, 1.0, k))
-	_cur.rotation.z = sin(_t * 30.0) * 0.06
+	_pose_bale(k, shake)
 	_spark_t -= delta
 	if _spark_t <= 0.0:
+		var base := throat_world()
 		_spark_t = randf_range(0.1, 0.2)
 		var cols: Array = _cur.info.get("colors", [])
 		var col: Color = cols[0] if cols.size() > 0 else Color(0.55, 0.52, 0.5)
@@ -250,8 +262,22 @@ func held_dicts() -> Array:
 	var out: Array = []
 	for c: JunkCube in queue:
 		if is_instance_valid(c):
-			out.append(c.to_dict())
+			var record := c.to_dict()
+			record["recycler_queue"] = true
+			if c == _cur:
+				record["recycler_elapsed_s"] = _t
+			out.append(record)
 	return out
+
+
+## The working bale still occupies one queue slot. Restore its pose
+## without replaying intake or issuing a payout until play resumes.
+func restore_queued(cube: JunkCube, record: Dictionary) -> void:
+	_enqueue(cube)
+	cube.position = THROAT + Vector3.UP * 0.25
+	if _cur == null and record.has("recycler_elapsed_s"):
+		_set_active(cube, float(record["recycler_elapsed_s"]))
+		_pose_bale(_t / _dur, Vector3.ZERO)
 
 
 # --- Construction -------------------------------------------------------------------

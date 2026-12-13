@@ -2,6 +2,8 @@
 
 ## Active route · December 11–13
 
+[Verdance street and station checks](qa/verdance_opening.md#on-the-way-to-the-scale) cover the first hire with full hands, a clear walk between parked cars, routing bales with a controller and resuming a loaded recycler. At a later base, queue a Haul Bug while a Scoopie is building and switch to the crew shuttle. Check that Resume hiring shows the next payment and respects the balance you set aside.
+
 [From Workshop to Windpump](PACING.md#from-a-delayed-hire-to-a-second-crew), check whether a player recognizes the two separate payments, can carry a bale home over the deck and can tell how much the crew earned while away. A working east-bank scale should save a trip. Watch for a blocked turn on the way to the Garden Row workbench.
 
 [The second Scoopie](PACING.md#hiring-while-the-street-is-still-marked) can start before the third block clears. The Bay focuses the offer when Lumi visits. During the first three and ten blocks, watch for the cyan fill between amber clears. Check that a player can tell when the crew finished a block, when to head for the Bay, and whether to keep working instead.

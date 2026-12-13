@@ -43,6 +43,54 @@ func test_flush_kerb_clears_asphalt_without_raising_the_walk_or_touching_paint()
 	assert_lt(top, paint.position.y - CoplanarAudit.TOL, "separate from the road paint")
 
 
+func _parking_street(seed_v: int) -> StreetFurniture:
+	var street: StreetFurniture = autofree(StreetFurniture.new())
+	street.layout = CityLayout.new(seed_v, 72.0)
+	street._rng.seed = seed_v + 9091
+	street._body = PropColliders.body(street)
+	street.goal_r = 18.0
+	return street
+
+
+func test_sliding_a_wreck_leaves_room_between_bumpers_and_off_the_crosswalk() -> void:
+	for axis in 2:
+		var street := _parking_street(4471)
+		var control := _parking_street(4471)
+		var along := Vector2.RIGHT if axis == 0 else Vector2.DOWN
+		var origin := Vector2(36.0, 14.75) if axis == 0 else Vector2(14.75, -36.0)
+		var yaw := PI * 0.5 if axis == 0 else 0.0
+		# Two neighbours, a third slid too near the pair and one across the zebra.
+		var slots := [-6.5, 0.0, 4.2, 9.5]
+		for i in slots.size():
+			street._car(origin + along * float(slots[i]), yaw, axis)
+			control._car(origin + along * (i * 8.0), yaw)
+		assert_eq(street._parking.cars.size(), 2)
+		assert_eq(street.prop_rects.size(), 2)
+		assert_eq(street._body.get_child_count(), 2)
+		assert_eq(street._rng.state, control._rng.state, "later blocks keep the same seed sequence")
+		if street.prop_rects.size() == 2:
+			assert_true(street.prop_rects[0].get_center().is_equal_approx(origin - along * 6.5))
+			assert_true(street.prop_rects[1].get_center().is_equal_approx(origin))
+
+
+func test_seeded_yards_leave_a_passage_between_rotated_cars_and_rebuild_the_same_spaces() -> void:
+	var street := _parking_street(4471)
+	var repeat := _parking_street(4471)
+	for layout: StreetFurniture in [street, repeat]:
+		layout.obstacles.append(Vector2(36.0, 12.8))
+		await layout._park_wrecks()
+	assert_eq(street.prop_rects, repeat.prop_rects)
+	assert_eq(street.obstacles.size(), street._parking.cars.size() + 1, "empty bays do not block regrowth")
+	assert_eq(street._body.get_child_count(), street._parking.cars.size())
+	assert_gt(street.prop_rects.size(), 20, "keep parked groups across the grid")
+	for i in street.prop_rects.size():
+		var space := street.prop_rects[i].grow(StreetFurniture.KERB_PASS_M)
+		for j in i:
+			if space.intersects(street.prop_rects[j]):
+				fail_test("tight parking at %s and %s" % [street.prop_rects[i], street.prop_rects[j]])
+				return
+
+
 func test_oblique_view_beside_downpipe_hits_the_corner_before_the_room() -> void:
 	var city: CityView = autofree(CityView.new())
 	await city._load_kit(CityView.APT)

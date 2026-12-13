@@ -433,6 +433,33 @@ func test_a_prop_coming_round_shortens_the_arm_gently() -> void:
 	assert_false(cam.hides_target(), "and he is drawn")
 
 
+func test_follow_camera_stays_in_front_of_the_bus_shelter_roof() -> void:
+	var street := StreetFurniture.new()
+	add_child_autofree(street)
+	street._rng.seed = 4471
+	street._body = PropColliders.body(street)
+	street._body.global_position = Vector3.UP * R
+	street._bus_stop(Vector2(0, 6), Vector2.UP)
+	var rig: Array = await _cam()
+	var cam: SphereCam = rig[0]
+	# From the open side, the full arm crosses the roof above the bench
+	# and passes over the back wall. Neither side post blocks the view.
+	cam.pitch = -atan(0.25)
+	cam.snap()
+	var space := cam.get_world_3d().direct_space_state
+	var eye := cam._focus + Vector3(0, 0.25, 1).normalized() * cam.distance
+	var sight := PhysicsRayQueryParameters3D.create(cam._focus, eye, PhysLayers.PROP)
+	assert_false(space.intersect_ray(sight).is_empty(), "the full view would cross the roof")
+	sight.to = cam.camera.global_position
+	assert_true(space.intersect_ray(sight).is_empty(), "the adjusted arm keeps Lumi visible")
+	assert_between(cam._arm, 4.0, 5.3)
+	var hop := PhysicsShapeQueryParameters3D.new()
+	hop.shape = PropColliders.cyl_shape(Patch.BODY_R, 0.95)
+	hop.collision_mask = PhysLayers.PROP
+	hop.transform.origin = Vector3(0, R + 0.725 + JumpReach.hop_height(), 5.6)
+	assert_true(space.intersect_shape(hop).is_empty(), "Lumi fits under the roof at the top of a hop")
+
+
 # [lumicam] A post across the arm is looked past, as a wall post is.
 func test_a_prop_post_is_looked_past() -> void:
 	var rig: Array = await _cam([[Vector2(0.0, 3.0), Vector3(0.3, 5.0, 0.3), PhysLayers.PROP]])

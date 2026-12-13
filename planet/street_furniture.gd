@@ -15,6 +15,8 @@ extends Node3D
 const CELL: float = 144.0  # [v3city] batch: one mesh per 144 m square and kind (few draws)
 const KERB: float = CityLayout.PITCH * 0.5 - CityLayout.ROAD_W * 0.5  # 13.5: kerb line from a block centre
 const ROAD_C: float = CityLayout.PITCH * 0.5                          # 18: road centre line
+const ZEBRA_OFFSET := 6.6
+const ZEBRA_HALF := 1.3
 const CAR_COLS: Array[String] = ["#8f3b2e", "#3d5f86", "#d8cfb8", "#6f9a83", "#c49a3a", "#6d6f72", "#b8b6ae",
 	"#4a3f5c", "#2f6f73", "#a8572f", "#e1dccd", "#556b2f"]
 const SHELTER_COL: Array[String] = ["#2f6f73", "#3d5f86", "#7a3b30", "#55606b"]
@@ -27,6 +29,7 @@ var keep_r: float = 24.0   # no furniture this close to the yard centre (its mac
 var goal_r: float = 40.0   # no wrecks this close (the first hexes)
 var state: String = "broken"
 var obstacles: Array[Vector2] = []  # lamps, hydrants, boxes CityView put on the sidewalks
+var bollards: Array[Vector2] = []  # regrowth only, to preserve seeded parking and furniture
 var prop_rects: Array[Rect2] = []   # junk keep-out (site-local)
 var counts: Dictionary = {}
 var buildings: Array[Rect2] = []    # the town's building footprints (the quay keeps off them)
@@ -36,6 +39,7 @@ var _rng := RandomNumberGenerator.new()
 var _b: Dictionary = {}       # cell -> KitMesh.Builder (street furniture)
 const Parked := preload("res://planet/street_vehicles.gd")
 var _parking := Parked.new()
+var _parking_gaps: Array[Rect2] = []
 var _boats: Dictionary = {}   # Moored and sunken boats keep their weathering as the yard grows.
 var _paint := SurfaceTool.new()
 var _paint_n: int = 0
@@ -55,9 +59,7 @@ func build(p_layout: CityLayout, seed_v: int) -> void:
 	await BuildBudget.check("town:corners")
 	await _corners()  # [v6qa] yields inside (a hub town building in play: no step over a few ms)
 	await BuildBudget.check("town:wrecks")
-	await _kerb_wrecks()  # [v6qa] yields inside (a hub town building in play: no step over a few ms)
-	await BuildBudget.check("town:lot wrecks")  # [v5load]
-	await _lot_wrecks()  # [v6qa] yields inside (a hub town building in play: no step over a few ms)
+	await _park_wrecks()
 	if water_fn.is_valid():
 		await BuildBudget.check("town:waterfront")
 		await _waterfront()  # [v6qa] yields inside
@@ -170,13 +172,13 @@ func _road_paint() -> void:
 				var wear: float = _rng.randf_range(0.35, 0.8)
 				if live >= 3:
 					# Zebra: stripes along the traffic, side by side across the road.
-					var zc: Vector2 = ic + d * 6.6
+					var zc: Vector2 = ic + d * ZEBRA_OFFSET
 					for k: int in 8:
 						var off: float = -3.85 + k * 1.1
 						var col := Color(white.r, white.g, white.b, wear * _rng.randf_range(0.6, 1.0))
 						if _rng.randf() < 0.12:
 							col.a = 0.0  # missing until this block is repainted
-						_quad(zc + across * off, d, 1.3, 0.28, col)
+						_quad(zc + across * off, d, ZEBRA_HALF, 0.28, col)
 					# Stop line on the approach half.
 					_quad(ic + d * 8.6 + across * 2.2, across, 2.1, 0.16, Color(white.r, white.g, white.b, wear))
 					_count("crossings")
@@ -248,7 +250,12 @@ func _bus_stop(p: Vector2, o: Vector2) -> void:
 		for sz: float in [-1.0, 1.0]:
 			b.box(col, Vector3(0.08, h, 0.08), xf * KitMesh.xf(Vector3(sx * (w * 0.5 - 0.05), h * 0.5, sz * (d * 0.5 - 0.05))), 0.01)
 	var tilt: float = _rng.randf_range(-3.0, 3.0) if _rng.randf() < 0.4 else 0.0
-	b.box(col, Vector3(w + 0.2, 0.1, d + 0.25), xf * KitMesh.xf(Vector3(0, h + 0.05, 0.08), Vector3(tilt, 0, 0)), 0.03)
+	var roof := xf * KitMesh.xf(Vector3(0, h + 0.05, 0.08), Vector3(tilt, 0, 0))
+	var roof_size := Vector3(w + 0.2, 0.1, d + 0.25)
+	b.box(col, roof_size, roof, 0.03)
+	# The camera can look through the open front and hit only the roof.
+	# Keep the same tilt and height so Lumi can still hop underneath.
+	PropColliders.add_box(_body, roof, roof_size)
 	b.box("paint:#9a9c9e", Vector3(w + 0.22, 0.14, 0.06), xf * KitMesh.xf(Vector3(0, h, d * 0.5 + 0.2)), 0.01)
 	if _rng.randf() < 0.75:
 		b.box("glass", Vector3(w - 0.15, 1.75, 0.03), xf * KitMesh.xf(Vector3(0, 1.15, -d * 0.5 + 0.04)), 0.005)
@@ -447,6 +454,7 @@ func _bollard(p: Vector2) -> void:
 	b.cyl("paint:#2a2c30", 0.09, 0.85, xf, 0.02, 10)
 	b.cyl("paint:yellow", 0.095, 0.1, xf * KitMesh.xf(Vector3(0, 0.62, 0)), 0.01, 10)
 	_collide(_at(p, 0.0), Vector3(0.2, 0.85, 0.2))
+	bollards.append(p)
 	_count("bollards")
 
 
@@ -566,6 +574,26 @@ func _traffic_light(p: Vector2, ic: Vector2) -> void:
 
 # --- Wrecks -----------------------------------------------------------------------------------
 
+## Like the gap around a parked car, a reserved landmark rejects a
+## vehicle after its random draws and before any body or mesh is added.
+func reserve_landmark(clearance: Array[Rect2]) -> void:
+	_parking_gaps.append_array(clearance)
+
+
+func _park_wrecks() -> void:
+	var before_parking := obstacles.size()
+	await _kerb_wrecks()
+	await BuildBudget.check("town:lot wrecks")
+	await _lot_wrecks()
+	# Slot reservations only guide the seeded parking pass. Give later
+	# scenery and regrowth the positions of vehicles that actually fit.
+	_parking_gaps.clear()
+	obstacles.resize(before_parking)
+	for car in _parking.cars:
+		var at: Vector3 = car.upright.origin
+		obstacles.append(Vector2(at.x, at.z))
+
+
 ## Parked wrecks along both kerbs of each street segment between junctions.
 func _kerb_wrecks() -> void:
 	var n: int = int(ceil(layout.extent / CityLayout.PITCH)) + 1
@@ -605,14 +633,14 @@ func _kerb_wrecks() -> void:
 							_count("wrecks_slid" if slid else "wrecks_left_out")
 							if not slid:
 								continue
-						_car(p, yaw + PI * 0.5)
+						_car(p, yaw + PI * 0.5, axis)
 
 
 ## [v11jump] A wreck parked at the kerb with a sidewalk prop (a bin, a bench, a lamp) less than
 ## KERB_PASS_M from its side leaves a slot between the two that Lumi cannot walk through, and with
 ## a second choke further along (a pillar, another prop) a strip of sidewalk is shut in: hub 4 had
 ## one that his hop could get into over a bin and not out of. Such a wreck is not parked.
-## The car is taken at its largest (4.8 x 1.95 m, skewed a little).
+## Use a conservative envelope here, before choosing a vehicle model.
 const KERB_PASS_M: float = 1.3
 
 
@@ -675,7 +703,7 @@ func show_vehicle_repairs(life: TownLife) -> void:
 
 ## A wrecked car at p, its length along local Z after `yaw`. Kinds: sedan, hatchback, van.
 ## Some lost their wheels (sitting on the ground, nose down), a few lie on their roof.
-func _car(p: Vector2, yaw: float) -> void:
+func _car(p: Vector2, yaw: float, kerb_axis: int = -1) -> void:
 	for o: Vector2 in obstacles:
 		if o.distance_squared_to(p) < 9.0:
 			return
@@ -697,11 +725,23 @@ func _car(p: Vector2, yaw: float) -> void:
 			flats.append(0.06 if _rng.randf() < 0.4 else 0.0)
 	if flipped:
 		wreck = upright * KitMesh.xf(Vector3(0, Parked.HEIGHT[kind] - 0.02, 0), Vector3(0, 0, 180))
+	# Reserve the original candidate after its random draws so rejecting a
+	# tight fit never rerolls the next block. Only accepted cars become solid.
+	obstacles.append(p)
+	# Allow for bumpers and tyres, including after a stripped wreck is repaired.
+	var bounds := _rect_of(p, Vector2(W + 0.2, L + 0.2), yaw)
+	if kerb_axis >= 0:
+		var along := absf(wrapf(p[kerb_axis], -ROAD_C, ROAD_C))
+		if along + bounds.size[kerb_axis] * 0.5 > ROAD_C - ZEBRA_OFFSET - ZEBRA_HALF:
+			return
+	for gap in _parking_gaps:
+		if gap.intersects(bounds):
+			return
+	_parking_gaps.append(bounds.grow(KERB_PASS_M))
 	_parking.cars.append({"kind": kind, "key": layout.block_key_at(p.x, p.y), "paint": paint,
 		"upright": upright, "wreck": wreck, "flats": flats})
 	_collide(upright, Vector3(W + 0.1, 2.2 if kind == 2 else 1.47, L + 0.1))
 	prop_rects.append(_rect_of(p, Vector2(W, L), yaw))
-	obstacles.append(p)
 	_count("wrecks")
 
 

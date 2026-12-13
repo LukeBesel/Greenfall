@@ -144,6 +144,7 @@ var _sign_x: float = -3.8
 var _garden_rail := Vector3.ZERO
 var _lm_kind: String = ""
 var lm_kind_override: String = ""  # [v6hubs] set before build(): the landmark kind for this hub
+var landmark_clearance: Array[Rect2] = []  # site-local footprint and wake approach
 
 
 ## [v6hubs] The landmark: {kind, pos, top} in this node's local metres (top = ZERO if it has none).
@@ -168,6 +169,8 @@ func build(p_layout: CityLayout, p_field: HexField, p_hub: int = 0, p_district: 
 	_style.seed = layout.seed_value * 31 + 4242
 	_pick_style()
 	_garden_rail = Vector3.ZERO
+	landmark_clearance.clear()
+	var billboard := Vector2.INF
 	await BuildBudget.check("dress:layer")  # [v5load]
 	await _begin("Base")
 	if not layout.wild and not skip_facades:  # [biomes]
@@ -177,8 +180,11 @@ func build(p_layout: CityLayout, p_field: HexField, p_hub: int = 0, p_district: 
 		await BuildBudget.check("dress:murals")
 		_build_murals()
 		await BuildBudget.check("dress:billboard")
-		_build_billboard()
+		# Keep the original draws before picking the landmark. Only fit
+		# the sign once the saved town's console position is known.
+		billboard = _billboard_spot()
 		if start_base:
+			_build_billboard(billboard)
 			await BuildBudget.check("dress:street_lines")
 			_build_street_lines()
 	await BuildBudget.check("dress:yard_paint")
@@ -197,6 +203,8 @@ func build(p_layout: CityLayout, p_field: HexField, p_hub: int = 0, p_district: 
 		HubLandmarks.warm(_lm_kind, HubLandmarks.state_for_level(level), hub_index + 1, HubPlan.active_planet)
 		await BuildBudget.check("dress:landmark mesh")
 	_build_landmark()
+	if not start_base:
+		_build_billboard(billboard)
 	await BuildBudget.check("dress:name_sign")
 	if level <= 1 and not start_base:
 		await BuildBudget.check("dress:layer")  # [v5load]
@@ -1038,18 +1046,32 @@ func _build_murals() -> void:
 
 ## An old billboard across the parking lot from the hub, in the default view's line of sight.
 ## Its legs stand on the far sidewalk, outside the junk field.
-func _build_billboard() -> void:
+func _billboard_spot() -> Vector2:
 	var key := Vector2i(0, -1)
 	if not layout.blocks.has(key):
-		return
+		return Vector2.INF
 	var blk: Rect2 = layout.blocks[key]["rect"]
 	var z: float = blk.position.y - CityLayout.WALK_W * 0.55
 	var x: float = _rng.randf_range(-3.0, 3.0)
+	if not start_base:
+		_style.randi()  # The old slogan draw still determines the landmark's side.
 	for probe: float in [0.0, -3.0, 3.0, -6.0, 6.0]:
 		if field == null or (field.hex_at(Vector3(x + probe - 6.0, 0, z)) < 0 and field.hex_at(Vector3(x + probe + 6.0, 0, z)) < 0):
 			x += probe
 			break
+	return Vector2(x, z)
+
+
+func _build_billboard(spot: Vector2) -> void:
+	if spot == Vector2.INF:
+		return
+	var x := spot.x
+	var z := spot.y
 	var w: float = 15.0
+	for zone in landmark_clearance:
+		for leg: float in [-w * 0.3, w * 0.3]:
+			if zone.grow(0.4).has_point(spot + Vector2(leg, 0)):
+				return  # Keep both feet off the console without moving a post into the street.
 	var h: float = 6.5
 	var y0: float = 6.0
 	var steel := Color(0.22, 0.22, 0.24, STEEL)
@@ -1092,14 +1114,6 @@ func _build_billboard() -> void:
 		_deco.rod(Vector3(px2, y0 + h, z - 0.3), Vector3(px2, y0 + h + 0.5, z + 0.3), 0.03, steel)
 		_deco.rod(Vector3(px2, y0 + h + 0.5, z + 0.3), Vector3(px2, y0 + h + 0.35, z + 0.9), 0.03, steel)
 		_deco.box(Transform3D(Basis(), Vector3(px2, y0 + h + 0.3, z + 0.95)), Vector3(0.35, 0.12, 0.25), steel)
-	# [v10ui] Owner, playtest 3: "brighter days ahead sign messed up". The slogan was a cream,
-	# dark-outlined Label3D laid over the top of the mural, wider than its place (it hung off the
-	# board's left edge) and, at the start base, the same words as the name board right under it:
-	# it read as a faint second print over the picture. Now the mural is the picture alone at the
-	# start base; elsewhere the slogan is on its own paper strip along the bottom, inside the board.
-	if start_base:
-		return
-	_style.randi()  # [a2] the slogan strip is gone with the poster (X2); its draw stays so the town's other dressing lands where it did
 
 
 ## When Garden Row wakes, reuse the old sign above the seed store.
@@ -2185,6 +2199,11 @@ func _kit_landmark(p: Vector3) -> void:
 	_lm_top = _lm_node.transform * _lm_node.data.top
 	# The spot HubPurpose's prompt and beam point at: just in front of the wake console.
 	_lm_pos = _lm_node.transform * (_lm_node.data.kiosk + Vector3(0, 0, 1.1))
+	if kit_yard and not start_base:
+		# The wake point is 1.1 m in front of the kiosk. Protect both,
+		# even when they extend past the model's own footprint.
+		landmark_clearance.append(Rect2(Vector2(p.x, p.z), Vector2.ZERO).grow(HubLandmarks.foot(_lm_kind, HubPlan.active_planet)))
+		landmark_clearance.append(Rect2(Vector2(_lm_pos.x, _lm_pos.z), Vector2.ZERO).grow(2.5))
 	if DevHooks.has("lm-report"):  # dev: where each hub's landmark landed and whether its footprint is clear
 		var r: float = HubLandmarks.foot(_lm_kind, HubPlan.active_planet)
 		var blocked: int = _spot_blocked(p, r)
@@ -2825,7 +2844,9 @@ func _build_guide_lights() -> void:
 
 ## White planter pods with flowers, and flags on the pole tops (level 4+).
 func _build_planters() -> void:
-	var spots: Array[Vector3] = [Vector3(-5.2, 0, 7.8), Vector3(5.2, 0, 7.8), Vector3(_sign_x - 3.1, 0, -7.75), Vector3(_sign_x + 3.1, 0, -7.75), Vector3(7.8, 0, 1.8)]
+	# The far yard's Workbench and Bot Bay both face the middle of the pad.
+	var front_x := 3.8 if kit_yard and not start_base else 5.2
+	var spots: Array[Vector3] = [Vector3(-front_x, 0, 7.8), Vector3(front_x, 0, 7.8), Vector3(_sign_x - 3.1, 0, -7.75), Vector3(_sign_x + 3.1, 0, -7.75), Vector3(7.8, 0, 1.8)]
 	var flowers: Array[String] = ["flower_gazania", "flower_heliophila", "celandine_01", "dandelion_01"]
 	for sp: Vector3 in spots:
 		_deco.cyl(sp, sp + Vector3(0, 0.55, 0), 0.38, 0.46, GLOSS, 16)

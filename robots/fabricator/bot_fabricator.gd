@@ -824,6 +824,10 @@ func _order(st: Dictionary, allowed: Array[String]) -> String:
 	for item: Variant in q:
 		if allowed.has(str(item)):
 			return str(item)
+	# A paid worker is still missing from made. Only an explicit request
+	# is fixed until delivery updates the mix and the available jobs.
+	if st.get("cur", "") != "":
+		return ""
 	return _mix_order(st, st.made, allowed)
 
 

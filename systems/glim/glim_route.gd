@@ -5,6 +5,7 @@ extends RefCounted
 const STEP_M := 2.2
 const COUNT := 3
 const TURNS := [0.0, 0.5, -0.5, 0.97, -0.97, 1.4, -1.4]
+const FIRST_TURNS_BY_BALES := TURNS + [1.95, -1.95]
 
 var field: SphereField
 var terrain: SphereTerrain
@@ -15,6 +16,44 @@ var _from := -1
 var _to := -1
 var _via := Vector3.ZERO
 var _terraces: TerraceWalk
+var _bale_check := PhysicsShapeQueryParameters3D.new()
+var _nearby := PhysicsShapeQueryParameters3D.new()
+var _blocked_from := Vector3.INF
+var _blocked_to := Vector3.ZERO
+
+
+func _init() -> void:
+	# Match Patch._fit_shape. Carried bales disable their collision shape.
+	var body := CylinderShape3D.new()
+	body.radius = Patch.BODY_R
+	body.height = 0.95
+	_bale_check.shape = body
+	_bale_check.collision_mask = PhysLayers.CUBE
+	var reach := SphereShape3D.new()
+	reach.radius = STEP_M * COUNT + 2.5
+	_nearby.shape = reach
+	_nearby.collision_mask = PhysLayers.CUBE
+
+
+## One local physics query, independent of the number of bales in the yard.
+func bales_near(at: Vector3) -> bool:
+	_nearby.transform = Transform3D(Basis.IDENTITY, at)
+	return not space.intersect_shape(_nearby, 1).is_empty()
+
+
+func _bale_clear(start: Vector3, end: Vector3) -> bool:
+	var frame := SphereGrid.frame(start)
+	var center := start + frame.y * 0.725
+	var motion := end - start
+	_bale_check.transform = Transform3D(frame, center)
+	_bale_check.motion = motion
+	if space.cast_motion(_bale_check)[0] < 1.0:
+		return false
+	# cast_motion ignores bodies already touching the cylinder. Check just
+	# inside the proposed step so walking away from a stack is still legal.
+	_bale_check.motion = Vector3.ZERO
+	_bale_check.transform.origin = center + motion.normalized() * 0.12
+	return space.intersect_shape(_bale_check, 1).is_empty()
 
 
 func setup(world: Node) -> void:
@@ -254,15 +293,44 @@ func road_turn(at: Vector3, dest: Vector3) -> Vector3:
 	return Bellford.inst._bank_target(at, aim) if Bellford.active() else _turn(at, aim)
 
 
-func guide(at: Vector3, dest: Vector3) -> Array[Transform3D]:
+func guide(at: Vector3, dest: Vector3, offset := Vector3.ZERO, bend := Vector3.ZERO) -> Array[Transform3D]:
+	_blocked_from = Vector3.INF
 	if not terrain or not space:
 		return []
-	return steps(at, _turn(at, dest), _step)
+	var bales := bales_near(at)
+	var probe: Callable = _step_around_bales if bales else _step
+	if bend != Vector3.ZERO:
+		return steps(at, bend, probe, true, bales)
+	# With loose cargo in reach, check the first step from Lumi's feet.
+	# Else the side trail keeps the marks visible past his shoulder.
+	if not bales and offset != Vector3.ZERO:
+		var side := steps(at + offset, _turn(at + offset, dest), probe)
+		if not side.is_empty():
+			return side
+	return steps(at, _turn(at, dest), probe, false, bales)
+
+
+func _step_around_bales(start: Vector3, stride: Vector3) -> Variant:
+	var end: Variant = _step(start, stride)
+	if end == null:
+		return null
+	if not _bale_clear(start, end):
+		if _blocked_from == Vector3.INF:
+			_blocked_from = start
+			_blocked_to = end
+		return null
+	return end
+
+
+## Recheck only the first step that forced a detour. Another stack in
+## the same block can stay put after the driver clears our path.
+func bale_lane_reopened() -> bool:
+	return _blocked_from != Vector3.INF and _bale_clear(_blocked_from, _blocked_to)
 
 
 ## Each arrow lies in the local tangent plane. Stop at a dead end instead
 ## of leading a player through a wall or across an unrepaired span.
-static func steps(at: Vector3, goal: Vector3, probe: Callable, gate: bool = false) -> Array[Transform3D]:
+static func steps(at: Vector3, goal: Vector3, probe: Callable, gate: bool = false, beside_bales := false) -> Array[Transform3D]:
 	var out: Array[Transform3D] = []
 	var last := Vector3.ZERO
 	for i: int in COUNT:
@@ -275,7 +343,8 @@ static func steps(at: Vector3, goal: Vector3, probe: Callable, gate: bool = fals
 			# Draw the final arrow on the bend, even on a short approach.
 			stride = ahead.length() / clampi(roundi(ahead.length() / STEP_M), 1, COUNT - i)
 		var start := at
-		for angle: float in TURNS:
+		# A bale against the scoop can require one step back and sideways.
+		for angle: float in (FIRST_TURNS_BY_BALES if beside_bales and i == 0 else TURNS):
 			var heading := ahead.normalized().rotated(up, angle)
 			if last.dot(heading) < -0.1:
 				continue

@@ -847,13 +847,17 @@ func _bay_card(def: Dictionary) -> Dictionary:
 	var action := "unlock"
 	if why.is_empty():
 		var cost := BenchTiers.next_cost() if building else _price_for(def)
-		if GameState.can_afford_all(cost):
-			return def
+		var funded := GameState.can_afford_all(cost)
+		# Interact puts a carried bale down before it can open the Bay.
+		# Free Lumi's hands even if the starter kit covers the first hire.
+		var unload: bool = def.get("id") == "robot" and funded and not cost.is_empty()
 		action = "save"
 		var pilot := _patch()
-		if pilot and not pilot.carried.is_empty() and not GameState.can_afford_all({"cubes": cost.get("cubes", 0)}):
+		if pilot and not pilot.carried.is_empty() and (unload or not GameState.can_afford_all({"cubes": cost.get("cubes", 0)})):
 			action = "sell"
 			why = tr("Carry your bale to the scale by the bin.") if pilot.carried.size() == 1 else tr("Sell bales at the scale for cubes.")
+		elif funded:
+			return def
 		elif GameState.can_afford_all({"parts": cost.get("parts", 0)}):
 			why = tr("Sell bales at the scale for cubes.")
 		elif part_signal_available():

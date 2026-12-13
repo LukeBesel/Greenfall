@@ -6,6 +6,7 @@ extends PanelContainer
 
 signal bought(id: String, count: int)
 
+var compact := false  # One column in the Build detail pane.
 var upgrade_id: String
 var is_best_value: bool = false
 
@@ -34,7 +35,7 @@ func _init(id: String) -> void:
 
 
 func _ready() -> void:
-	custom_minimum_size = Vector2(330, 0)
+	custom_minimum_size = Vector2(0 if compact else 330, 0)
 	clip_contents = true
 	var def: Dictionary = Economy.upgrade_defs[upgrade_id]
 	var vb := VBoxContainer.new()
@@ -92,6 +93,14 @@ func _ready() -> void:
 	_breakdown.autowrap_mode = TextServer.AUTOWRAP_WORD
 	_breakdown.visible = false
 	vb.add_child(_breakdown)
+	if compact:
+		for label: Label in [_name, _change, _breakdown, _desc, _eta]:
+			label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_eta.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_eta.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		sp.visible = false
+		_name.add_theme_font_size_override("font_size", 17)
+		_change.add_theme_font_size_override("font_size", 16)
 	# Overlays for the buy flourish.
 	_flash = ColorRect.new()
 	_flash.color = Color(1, 1, 0.8, 0)

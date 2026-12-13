@@ -110,6 +110,14 @@ func _setup_globe(data: Dictionary) -> void:
 		avoid.append(s["pos"] as Vector3)
 	await BuildBudget.check("eggs:outposts")
 	var plan: Array[Dictionary] = plan_spots_cells(self, f, frame_cells, ids, defs, avoid, f.seed_value + 9091 + hub_index * 31)
+	if "vending" in ids and PlanetCfg.current_or() == "verdance" and so is SliceOrbit:
+		var globe := (so as SliceOrbit).globe
+		var site: SitePrefab = globe.site_manager.prefab(hub_index) if globe and globe.site_manager else null
+		if site and site.content:
+			for town in site.content.get_children():
+				if town is VerdanceSite:
+					_move_road_vending(town, f, plan, avoid)
+					break
 	for p: Dictionary in plan:
 		await BuildBudget.check("eggs:spawn")
 		_spawn(p)
@@ -123,6 +131,57 @@ func _setup_globe(data: Dictionary) -> void:
 	EventBus.junk_scooped.connect(_on_scooped)
 	EventBus.hex_cleaned.connect(func(_h: int, _p: Vector3, _b: BigNum) -> void: _refresh_visibility())
 	_refresh_visibility()
+
+
+## The hub frame shares the town's coordinates. Move only a machine on
+## asphalt, after the last random draw, so every other find stays put.
+func _move_road_vending(town: VerdanceSite, f: SphereField, plan: Array[Dictionary], avoid: Array[Vector3]) -> void:
+	var layout := town.layout
+	for egg in plan:
+		if egg.id != "vending":
+			continue
+		var p: Vector3 = egg.pos
+		var at := Vector2(p.x, p.z)
+		if at.length() > town.town_r or layout.surface_at(p.x, p.z) != CityLayout.Surface.ROAD:
+			continue
+		var used: Array[Vector3] = avoid.duplicate()
+		for other in plan:
+			if other.id != egg.id:
+				used.append(other.pos)
+		for lm: Dictionary in f.landmarks:
+			used.append(to_local(lm.pos))
+		var reach := TargetReach.for_field(f, get_world_3d().direct_space_state)
+		for ring: int in range(1, 7):
+			for k: int in 16:
+				var toward := Vector2.RIGHT.rotated(TAU * k / 16.0)
+				var q := at + toward * (1.5 * ring)
+				var key := layout.block_key_at(q.x, q.y)
+				if not layout.blocks.has(key) or q.length() < 15.0 or q.length() > town.town_r:
+					continue
+				# Leave the cabinet's full footprint on the inside of the kerb.
+				var offset := (q - Vector2(key) * CityLayout.PITCH).abs()
+				if maxf(offset.x, offset.y) > (CityLayout.PITCH - CityLayout.ROAD_W) * 0.5 - 1.0:
+					continue
+				if layout.surface_at(q.x, q.y) not in [CityLayout.Surface.SIDEWALK, CityLayout.Surface.LOT]:
+					continue
+				if town._lane_blocks(q, 0.8) or (town.furniture and not town.furniture._clear_of(q, 1.5)):
+					continue
+				if used.any(func(u: Vector3) -> bool: return q.distance_to(Vector2(u.x, u.z)) < 5.0):
+					continue
+				var wp := f.terrain.ground(to_global(Vector3(q.x, 0, q.y)).normalized())
+				var hid := f.hex_at(wp)
+				if hid not in frame_cells or f.hex_hub[hid] != 0 or f.ground_height(hid, wp) > 0.05:
+					continue
+				if f.keep_out.is_valid() and f.keep_out.call(wp.normalized()):
+					continue
+				# Face the street, leaving a reachable spot in front for Lumi and the can.
+				var front := wp - global_basis * Vector3(toward.x, 0, toward.y) * 1.5
+				if not reach.is_free(wp) or not reach.escapes(front):
+					continue
+				egg.pos = to_local(wp)
+				egg.hex = hid
+				egg.yaw = atan2(-toward.x, -toward.y)
+				return
 
 
 ## plan_spots for a globe hub region, in `frame`'s local metres (+Y up): open, clean-able land away

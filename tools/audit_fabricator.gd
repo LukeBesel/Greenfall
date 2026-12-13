@@ -3,6 +3,7 @@ extends SceneTree
 ## and a crew over the local hiring limit. Drive the order controls by gamepad.
 ## godot --headless --path . --resolution 1280x720 --fixed-fps 60 --script res://tools/audit_fabricator.gd -- --no-steam --fresh --save-dir=qa_bay_$$ --quality=0 --locale=en
 
+## Append --stations to check the Build tab’s bale routing and upgrade controls instead.
 const LANGS := ["en", "de", "fr", "es", "pt_BR", "zh_CN", "ja"]
 const SCALES := [1.0, 1.25, 1.5]
 const TOL := 1.5
@@ -491,6 +492,20 @@ func sample(world: Yard, locale: String, scale: float, orders: Array) -> void:
 	check(menu._d_desc.text.contains(TranslationServer.translate("The Fabricator charges for each new robot as soon as work starts.")), "missing automatic payment warning")
 	inside(menu._d_btn, root.get_visible_rect(), "resume hiring action")
 	layout("resume hiring")
+	# A paid robot keeps building even as the player switches to shuttle mode.
+	# Show the next explicit order and preserve both jobs while looking.
+	var paid := live.duplicate(true)
+	paid["shuttle"] = true
+	paid["queue"] = ["haulbug"]
+	gs.flags.fabricator.verdance = paid
+	menu.refresh()
+	await wait_frames(8)
+	check(menu._d_desc.text.contains(fab.status_line()), "missing paid progress")
+	check(menu._d_desc.text.contains(TranslationServer.translate("Haul Bug")), "missing queued Haul Bug")
+	check(menu._d_desc.text.contains("400"), "missing queued robot price")
+	check(paid.queue == ["haulbug"] and paid.t == live.t, "preview changed paid order")
+	inside(menu._d_btn, root.get_visible_rect(), "resume after paid job")
+	layout("queued after paid job")
 	gs.flags.fabricator.verdance = live
 	tested += 1
 	print("[bay-audit] ", context, " slots=", slots, " detail=", pane.size, " deliveries=", orders.size(), " reached=", reached - first, "/17 dpad_scroll=", moved, " errors=", errors - initial)
@@ -498,6 +513,52 @@ func sample(world: Yard, locale: String, scale: float, orders: Array) -> void:
 	await wait_frames(8)
 	bay.queue_free()
 	await wait_frames(2)
+
+
+func station_layout(world: Yard, locale: String, scale: float) -> void:
+	context = "Build %s %.2fx" % [locale, scale]
+	var settings = root.get_node("Settings")
+	settings.locale_override = locale
+	settings.apply_language()
+	settings.ui_scale = scale
+	settings.apply_ui_scale()
+	await wait_frames(3)
+	check(TranslationServer.get_locale() == locale, "unexpected locale")
+	check(absf(root.get_visible_rect().size.y * scale - 720.0) < 2, "unexpected viewport")
+	bay = load("res://ui/upgrades_screen.gd").new()
+	bay.fleet = world.fleet
+	world.add_child(bay)
+	bay.open_screen()
+	bay._set_tab("build")
+	menu = bay._panel
+	check(menu.select_id("stations_ctl"), "missing Bale stations")
+	await wait_frames(12)
+	var panel = menu._d_custom
+	var row: Button = menu._rows.stations_ctl
+	row.grab_focus()
+	await pad(JOY_BUTTON_A)
+	await wait_frames()
+	hit(panel._route_btn, "auto-route")
+	check(panel._next.text.contains("4 / 4"), "wrong destination number")
+	inside(panel._next, content(menu._detail.get_parent()), "next bale")
+	await pad(JOY_BUTTON_DPAD_DOWN)
+	await wait_frames()
+	hit(panel._relocate, "move to frontier")
+	for card in panel._cards:
+		await pad(JOY_BUTTON_DPAD_DOWN)
+		await wait_frames()
+		hit(card._btn1, card.upgrade_id)
+		await pad(JOY_BUTTON_DPAD_RIGHT)
+		await wait_frames()
+		hit(card._btnmax, card.upgrade_id + " max")
+		await pad(JOY_BUTTON_DPAD_LEFT)
+	await pad(JOY_BUTTON_B)
+	check(row.has_focus(), "B missed Bale stations")
+	bay.close_screen()
+	await wait_frames(8)
+	bay.queue_free()
+	await wait_frames(2)
+	tested += 1
 
 
 func run() -> void:
@@ -543,6 +604,22 @@ func run() -> void:
 	world.fleet.world = world
 	world.fleet.crew = crew
 	world.add_child(world.fleet)
+	audit = load("res://tools/ui_audit.gd")
+	root.get_node("Settings").text_scale = 1.0
+	root.get_node("Settings").no_write = true
+	root.size = Vector2i(1280, 720)
+	if hooks.has("stations"):
+		for machine in ["conveyor", "recycler", "auto_baler"]:
+			research.grant(machine)
+		gs.world.stations = {"conveyor": true, "recycler": true, "route_n": 4, "route_count": 3, "baler": {}}
+		world.add_child(load("res://automation/stations.gd").new())
+		for locale: String in LANGS:
+			for scale: float in SCALES:
+				await station_layout(world, locale, scale)
+		check(reached == 8 * LANGS.size() * SCALES.size(), "incomplete station traversal")
+		print("[bay-audit] ", "PASS" if errors == 0 else "FAIL", " station layouts=", tested, " controls=", reached, " checks=", checks, " errors=", errors)
+		quit(0 if errors == 0 else 1)
+		return
 	var factory = load("res://robots/fabricator/bot_fabricator.gd")
 	if not factory.build(world):
 		print("[bay-audit] FAIL build ", factory.block_reason(world))
@@ -571,11 +648,7 @@ func run() -> void:
 	for i in 3:
 		fab.tick(fab.build_seconds())
 	fab.tick(fab.build_seconds() * 0.42)
-	audit = load("res://tools/ui_audit.gd")
 	economy = root.get_node("Economy")
-	root.get_node("Settings").text_scale = 1.0
-	root.get_node("Settings").no_write = true
-	root.size = Vector2i(1280, 720)
 	var orders: Array = factory.state("verdance").get("deliveries", [])
 	check(orders.size() == 3 and fab.built_count() == 3, "three paid deliveries")
 	# Staged crew modes cover long activity lines in the narrowest pane.

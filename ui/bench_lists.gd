@@ -322,10 +322,9 @@ static func builds(world: Node) -> Array:
 	var st: Stations = Stations.of(world) if world else null
 	if st and (st.conveyor != null or st.baler != null or st.recycler != null):
 		out.append({"id": "stations_ctl", "cat": "machines", "icon": "auto", "icon_set": "ui", "name": _tr("Bale stations"), "desc": "",
-			"state": "done", "table": [], "action": "", "custom": func(_w: Node) -> Control:
+			"state": "busy", "tag": _tr("Controls"), "table": [], "action": "", "custom": func(_w: Node) -> Control:
 				var sp := StationsPanel.new()
-				for g: Node in sp.find_children("*", "GridContainer", true, false):
-					(g as Control).visible = false
+				sp.compact = true
 				return sp})
 	var t: Telescope = Telescope.of(world) if world else null
 	if t and t.built():

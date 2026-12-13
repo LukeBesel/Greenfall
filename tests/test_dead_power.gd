@@ -107,6 +107,44 @@ func test_only_powered_posts_reflect_at_twilight_and_midday_is_clear() -> void:
 	assert_eq(LightAudit._mat_glow(head, panes), "", "unpowered glass at night stays cold")
 
 
+func _prop_positions(city: CityView, mesh: Mesh) -> Array[Vector2]:
+	var result: Array[Vector2] = []
+	for batch: Dictionary in city._props._inst.values():
+		if batch.mesh == mesh:
+			for xf: Transform3D in batch.xfs:
+				result.append(Vector2(xf.origin.x, xf.origin.z))
+	return result
+
+
+func test_utility_boxes_leave_room_for_actual_lamp_posts_without_rerolling_the_street() -> void:
+	var street := CityLayout.new(4471, 48.0)
+	var box := AssetLib.lite(AssetLib.model_mesh("utility_box_01"), 2500)
+	var skipped := 0
+	var kept := 0
+	for seed_v in [4471, 4490, 4568, 4741]:
+		var city: CityView = add_child_autofree(CityView.new())
+		var control: CityView = add_child_autofree(CityView.new())
+		# Exclude just the east row of lamps so every proposed box is present.
+		control.road_clear = func(p: Vector2, _radius: float) -> bool:
+			return absf(wrapf(p.x, -18.0, 18.0) - 12.8) < 0.01
+		for view: CityView in [city, control]:
+			view.layout = street
+			view._rng.seed = seed_v
+			await view._build_street_props()
+		assert_eq(city._rng.state, control._rng.state)
+		var posts := _prop_positions(city, CityView.StreetLantern.casing())
+		var boxes := _prop_positions(city, box)
+		for at in _prop_positions(control, box):
+			if posts.any(func(post: Vector2) -> bool: return post.distance_to(at) < 1.6):
+				skipped += 1
+				assert_false(at in boxes, "no cabinet inside a post at %s" % at)
+			else:
+				kept += 1
+				assert_true(at in boxes)
+	assert_gt(skipped, 0)
+	assert_gt(kept, 0)
+
+
 func test_street_bulbs_stand_on_posts_and_the_service_lane_stays_clear() -> void:
 	var street := CityLayout.new(4471, 48.0, false)
 	var seeded: int = 0
@@ -119,9 +157,15 @@ func test_street_bulbs_stand_on_posts_and_the_service_lane_stays_clear() -> void
 		await city._build_street_props()
 		if blocked:
 			assert_true(city.lamp_bulbs.is_empty(), "no bulb, light or pool without its post")
+			assert_null(city._prop_body, "manhole covers stay non-solid")
 			assert_eq(city._rng.state, seeded, "skipping a post leaves the rest of the street in place")
 			continue
 		seeded = city._rng.state
+		var covers := _prop_positions(city, AssetLib.lite(AssetLib.model_mesh("water_manhole_cover"), 2500))
+		assert_eq(covers.size(), 5, "one cover in the running lane of each block")
+		for at in covers:
+			var offset := absf(wrapf(at.y - CityLayout.PITCH * 0.5, -18.0, 18.0))
+			assert_almost_eq(offset, 1.1, 0.001)
 		assert_gt(city.lamp_bulbs.size(), 2)
 		for item: Array in city.lamp_bulbs:
 			assert_gt((item[0] as Transform3D).origin.y, 3.0, "the wall bracket was at knee height")

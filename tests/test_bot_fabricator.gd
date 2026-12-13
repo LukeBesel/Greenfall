@@ -1459,6 +1459,47 @@ func test_shuttle_preview_keeps_the_saved_order_and_explains_the_first_payment()
 		assert_almost_eq(GameState.get_currency(id).to_float(), float(keep[id]), 0.00001)
 
 
+func test_shuttle_preview_quotes_a_queued_request_behind_paid_work() -> void:
+	var f := _verdance_fab()
+	var st := BotFabricator.state(f.planet_id)
+	f.set_mix({"scoopie": 1})
+	f.set_paused(false)
+	_give(1e7, 1e6)
+	f.tick(f.build_seconds() * 0.75)
+	assert_eq(st.cur, "scoopie")
+	assert_true(f.prioritize("haulbug"))
+	st["shuttle"] = true
+	var price := BotFabricator.robot_cost("haulbug", f.planet_id)
+	var keep := f.reserve()
+	_give(keep.cubes + price.cubes, keep.parts + price.parts - 1.0)
+	var row := BenchBots._shuttle_row(f)
+	assert_eq(row.action, "Resume hiring")
+	assert_string_contains(row.desc, f.status_line())
+	assert_string_contains(row.desc, "Haul Bug")
+	assert_string_contains(row.desc, Currencies.cost_text(price, 1.0, true))
+	assert_string_contains(row.desc, "Building resumes automatically when the reserve is safe.")
+	assert_true(row.price.is_empty())
+	assert_true(f.shuttle_on())
+	assert_eq(f.queue(), ["haulbug"])
+	assert_eq(st.paid, BotFabricator.robot_cost("scoopie", f.planet_id))
+	assert_almost_eq(st.t, 0.75, 0.00001)
+	_give(keep.cubes + price.cubes, keep.parts + price.parts)
+	row = BenchBots._shuttle_row(f)
+	assert_string_contains(row.desc, "The Fabricator charges for each new robot as soon as work starts.")
+	assert_true(row.act.call())
+	f.tick(f.build_seconds())
+	assert_eq(f.queue(), ["haulbug"])
+	assert_eq(GameState.get_currency("parts").to_float(), keep.parts + price.parts)
+	f.tick(0.1)
+	assert_eq(st.cur, "haulbug")
+	for id: String in keep:
+		assert_almost_eq(GameState.get_currency(id).to_float(), float(keep[id]), 0.00001)
+	st["shuttle"] = true
+	row = BenchBots._shuttle_row(f)
+	assert_string_contains(row.desc, f.status_line())
+	assert_false(row.desc.contains("Scoopie"), "do not quote a mix choice before the paid worker arrives")
+
+
 func test_shuttle_preview_waits_for_work_or_a_mix() -> void:
 	var f := _verdance_fab()
 	f.set_paused(false)

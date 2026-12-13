@@ -2,13 +2,14 @@
 
 Lumi needs a way back to WREN and the Settlers. Every load should help him make something, every new machine should change what he can do, and every crew should leave a place recognizably healthier. The player should know what to try next and have room to get sidetracked. Keep the existing game, its profiles and the work of other contributors.
 
-## Current directions · December 11–12
+## Current directions · December 11–13
 
 These are the most recent directions from Lucas in the thread. They take precedence over older numbers in the [original December 11 list](reference/lucas_dec11.txt), preserved line for line in the checklist for traceability.
 
 | Decision | What to build and check |
 |---|---|
 | **Verdance first** · December 12 | Keep new development on Planet 1 until the opening, six bases, automation, pacing, visuals and restoration have held up in real play. Keep existing travel and saves working. Reuse what players learn here when designing the next planets later. |
+| **Street scale** · December 13 | Check proportions at walking height on every vehicle type, including field wrecks. Leave a walkable gap between neighbouring cars and room to cross the street, use a station and reach the landing site. Inspect both derelict and restored streets for props sharing the same space. |
 | **Bot Fabricator** · supersedes the timing in GF-021 and GF-076 | Wake the Gantry Crane on Verdance to learn the plans. Let Lumi build the table, start or pause it, choose a crew mix and upgrade the builder’s arms. The resulting workers clean and sell to fund further orders. Keep an optional reserve for the next yard and then Mk V. Protect paid orders through Continue and keep the next town’s first hires in the player’s hands. |
 | **Currency feedback** · December 12 | Use a luminous blue cube for Verdance money and a gold gear for Parts from pickup to receipt, wallet and purchase. Keep silhouettes clear at small sizes. Count actual gains, support reduced motion and keep the scene visible while earnings arrive. |
 | **First departure** · replaces the Verdance numbers in GF-017, GF-045 and GF-167 | **15% clean in 3½–5 active hours**. Keep about six bases, a built rocket and the repairs. Check below, exactly at and above the gate, after an early optional purchase and on Continue. Change plot, UI and requirements together. A smaller number by itself does not establish elapsed play time. |

@@ -285,6 +285,12 @@ func _make() -> void:
 	BuildBudget.lap("site:roads")
 	await BuildBudget.check("site:kit")
 	await _kit_blocks()
+	# Far yards keep their original seeded wake point. Park the vehicles
+	# around it, before publishing their colliders and junk exclusions.
+	if not start:
+		await _build_dressing()
+		# A skipped wreck must not free the console for scenery or junk.
+		_extra_foot.append_array(dressing.landmark_clearance)
 	if true:  # [v3city] bus stops, benches, bins, signs, traffic lights, road paint, parked wrecks
 		furniture = StreetFurniture.new()
 		furniture.name = "Furniture"
@@ -301,6 +307,8 @@ func _make() -> void:
 				if cs is CollisionShape3D:
 					furniture.obstacles.append(Vector2((cs as Node3D).position.x, (cs as Node3D).position.z))
 		add_child(furniture)
+		if not start:
+			furniture.reserve_landmark(dressing.landmark_clearance)
 		await furniture.build(layout, seed_value)
 		BuildBudget.lap("site:furniture")
 		_extra_foot.append_array(furniture.prop_rects)
@@ -335,16 +343,8 @@ func _make() -> void:
 				for fr: Rect2 in _foot + _extra_foot:
 					items.append([sxf, fr])
 				(ko as YardKeepOut).add_world("town%d" % hub_index, items)
-	dressing = StreetDressing.new()
-	dressing.name = "Dressing"
-	dressing.skip_facades = not CITY_BUILDINGS  # [v1world] shopfronts, awnings, neon, murals, billboard, string lights
-	dressing.kit_yard = true
-	if site_id != "start_yard":  # [v6hubs] the far hubs' landmarks come from the planet's data (the start yard keeps its own)
-		dressing.lm_kind_override = HubPlan.landmark_kind(_plan_planet(), hub_index)
-	elif HubPlan.landmark_kind(_plan_planet(), 0) != "":  # [v7planet] the start yard's too, when the data names one (Verdance's is its water tower either way)
-		dressing.lm_kind_override = HubPlan.landmark_kind(_plan_planet(), 0)
-	add_child(dressing)
-	await dressing.build(layout, null, hub_index, district_name, "", level)
+	if start:
+		await _build_dressing()
 	if start and _plan_planet() == "verdance" and level == 1:
 		_quay_salvage = preload("res://planet/sites/quay_salvage.gd").new()
 		add_child(_quay_salvage)
@@ -352,6 +352,16 @@ func _make() -> void:
 	BuildBudget.lap("site:set_level")
 	if DevHooks.has("town-map") and (start or DevHooks.has("town-map-hubs")):
 		_town_map(DevHooks.get_s("town-map", "user://town_map.png") if start else DevHooks.get_s("town-map", "user://town_map.png").replace(".png", "_hub%d.png" % hub_index))
+
+
+func _build_dressing() -> void:
+	dressing = StreetDressing.new()
+	dressing.name = "Dressing"
+	dressing.skip_facades = not CITY_BUILDINGS
+	dressing.kit_yard = true
+	dressing.lm_kind_override = HubPlan.landmark_kind(_plan_planet(), hub_index)
+	add_child(dressing)
+	await dressing.build(layout, null, hub_index, district_name, "", level)
 
 
 ## [v3city] The start town's blocks: the yard in the middle, the main street north and south of it

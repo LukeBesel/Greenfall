@@ -1637,9 +1637,10 @@ static var _unstick_to: Vector3
 
 
 static func _town_route() -> bool:
-	# Gantry's industrial lots need the same body clearance and close corner
-	# steering whether the walk starts at the Windpump or a later checkpoint.
-	return _full and (DevHooks.has("walk-opening-gantry") or DevHooks.has("walk-opening-route")
+	# The bridge controls and the Garden Row bench have the same tight
+	# corners as later towns. Use the full body clearance on the way there.
+	return _full and (DevHooks.has("walk-opening-garden")
+		or DevHooks.has("walk-opening-gantry") or DevHooks.has("walk-opening-route")
 		or DevHooks.has("walk-opening-drive") or DevHooks.has("walk-opening-requests") or DevHooks.has("walk-opening-command"))
 
 
@@ -1648,7 +1649,7 @@ static func _scoop_piece(f: HexField, pid: int) -> void:
 	# A marked block can be behind a row of shops. Give the route around
 	# them time to finish before backing out and trying another piece.
 	var timeout := 8.0
-	if _town_route() or (_full and (DevHooks.has("walk-opening-garden") or DevHooks.has("walk-opening-assist"))):
+	if _town_route() or (_full and DevHooks.has("walk-opening-assist")):
 		timeout += minf(15.0, _flat(at - _p.global_position).length() * 0.6)
 	# Stop chasing the last target as soon as nearby pieces have filled
 	# the chest. The next move is pressing, even across a pile of bales.
@@ -2147,6 +2148,13 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 			# choosing the same blocked first step. Move clear before retrying.
 			if town_route and not scoop:
 				corner = _p.global_position
+				var contacts: PackedStringArray = []
+				for hit: KinematicCollision3D in _p.sphere_motor.hits:
+					var obstacle := hit.get_collider() as Node
+					if obstacle and absf(hit.get_normal().dot(corner.normalized())) < 0.8:
+						contacts.append(str(obstacle.get_path()))
+				print("%s stalled turn toward %s at %s, next %.2f m away, side contacts %s" % [
+					TAG, what, _yard(corner), _flat(path[0] - corner).length(), contacts])
 			path.clear()
 			side = 0.0
 		if still > 1.0 and side <= 0.0:

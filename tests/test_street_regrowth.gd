@@ -57,6 +57,28 @@ func test_the_final_pickup_keeps_the_same_shoots_until_the_lawn_grows() -> void:
 	assert_false(v._inst.has(3), "small shoots are released outside the near ring")
 
 
+func test_kerb_trees_and_grass_avoid_only_the_bollards_that_were_placed() -> void:
+	var site: VerdanceSite = autofree(VerdanceSite.new())
+	site.layout = CityLayout.new(4471, VerdanceSite.START_EXTENT)
+	var street := StreetFurniture.new()
+	site.add_child(street)
+	site.furniture = street
+	street._body = PropColliders.body(street)
+	street._rng.seed = 4471
+	var post := Vector2(43.5, 49.0)
+	var tree := Vector2(post.x, CityLayout.PITCH + TownGreen.KERB - TownGreen.PIT_IN)
+	var clear := TownGreen.context_of(site)
+	assert_true(TownGreen.free_at(site.layout, clear, [], [], tree, 2.6, true))
+	street._bollard(post)
+	street.road_clear = func(_p: Vector2, _radius: float) -> bool: return true
+	street._bollard(post + Vector2.LEFT * 5.0)
+	var ctx := TownGreen.context_of(site)
+	assert_false(TownGreen.free_at(site.layout, ctx, [], [], tree, 2.6, true))
+	assert_false(TownGreen.free_at(site.layout, ctx, [], [], post, 0.85, false))
+	assert_true(TownGreen.free_at(site.layout, ctx, [], [], tree + Vector2.LEFT * 5.0, 2.6, true))
+	assert_true(street.obstacles.is_empty(), "regrowth leaves the seeded parking pass unchanged")
+
+
 func test_street_pots_follow_soil_height_quality_and_their_own_patch() -> void:
 	var layout := CityLayout.new(4471, VerdanceSite.START_EXTENT)
 	var key := Vector2i(1, 1)

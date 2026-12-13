@@ -377,9 +377,7 @@ func persist_save() -> void:
 	if conveyor:
 		held.append_array(conveyor.held_dicts())
 	if recycler:
-		for record: Dictionary in recycler.held_dicts():
-			record["recycler_queue"] = true
-			held.append(record)
+		held.append_array(recycler.held_dicts())
 	if baler:
 		held.append_array(baler.held_dicts())
 	st["held"] = held
@@ -392,9 +390,7 @@ func _restore_held(list: Array) -> void:
 		if conveyor and conveyor.restore_bale(c, cd):
 			continue
 		if recycler and cd.get("recycler_queue", false):
-			recycler.add_child(c)
-			c.global_position = recycler.throat_world()
-			recycler.feed(c)
+			recycler.restore_queued(c, cd)
 			continue
 		# Earlier saves and the auto-baler have no assigned destination.
 		var base: Vector3 = conveyor.hopper_pos() if conveyor else Vector3(1.5, 0, 1.5)

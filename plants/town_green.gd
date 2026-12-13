@@ -182,6 +182,7 @@ static func context_of(vs: VerdanceSite) -> Dictionary:
 	var keep: Array[Vector3] = []  # x, z, radius: trees and bushes keep out
 	if vs.furniture:
 		obstacles.append_array(vs.furniture.obstacles)
+		obstacles.append_array(vs.furniture.bollards)
 	elif vs.city:
 		var pb: Variant = vs.city.get("_prop_body")
 		if pb is Node:

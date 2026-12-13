@@ -829,6 +829,8 @@ func _show_detail(it: Dictionary) -> void:
 				_detail.move_child(_d_custom, _d_table.get_index() + 1)
 				if _d_custom.has_signal("refresh_requested"):
 					_d_custom.connect("refresh_requested", refresh)
+	elif _d_custom is StationsPanel:
+		(_d_custom as StationsPanel).refresh(_rows.get(_sel))
 	elif _d_custom is FabricatorPanel.Priority:
 		(_d_custom as FabricatorPanel.Priority).refresh(_rows.get(_sel))
 	elif _d_custom is FabricatorPanel:

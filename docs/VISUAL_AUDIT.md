@@ -1,5 +1,21 @@
 # VISUAL AUDIT
 
+## December 13 · Kerbs and crossings
+
+A fresh Landing Yard rendered in Godot at 1280 × 720 on Low using software OpenGL. Three inspection cameras sampled pairs along the kerb with the HUD hidden. The second frame uses the same spot with just vehicle repairs staged, so the road and buildings stay in their original condition. The green van starts with no wheels and recovers all four. The red vending machine moved out of the traffic lane. Walk these gaps again with a full load during regular play.
+
+| Abandoned | Vehicles repaired |
+|---|---|
+| ![Vans beside the crossing](progress/verdance_parked_vans.png) | ![The pair after refitting the wheels](progress/verdance_refitted_vans.png) |
+
+[Hatchbacks by the lot](progress/verdance_kerb.png) show space between the bumpers, a clear road stripe beside the drain cover and a rolled van in the lot. The three body lengths are 3.45, 3.90 and 4.25 metres. A new parking space needs 1.3 metres clear of other vehicle footprints after rotation. The separate field wrecks now use the same saloon and wheel geometry. These close views still show angular tyres and simple window reflections.
+
+## December 13 · Station controls
+
+The [controller audit](../tools/audit_fabricator.gd) opened the Bot Bay and the Workbench in seven languages at 100%, 125% and 150% interface scale at 1280 × 720. The Bot Bay passed 6,415 checks including a pending Haul Bug behind a paid build. The second run with `--stations` passed 463 checks. The D-pad reached all 168 active station controls across the 21 layouts. The screenshot uses staged funds and the fourth bale going to the recycler. It shows the workbench in isolation.
+
+![Workbench with the next bale headed for the recycler](progress/verdance_stations.png)
+
 ## December 13 · Buying the Workshop and the crossing
 
 Staged English cards captured from Godot at 1280 × 720 on Low using software OpenGL. Each is 300 pixels wide. The original base level counter is gone from the funded Workshop. The second card shows the bridge icon and the cost at the west controls. Once the directions fold, the bill stays. Both prices yield to radio dialogue.

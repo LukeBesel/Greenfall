@@ -869,6 +869,7 @@ func _build_street_props() -> void:
 			if not near:
 				continue
 			# Lamps and poles on two sidewalks of each block.
+			var posts: Array[Vector2] = []
 			for side: int in 2:
 				var count: int = int(CityLayout.PITCH / lamp_spacing)
 				for k: int in count:
@@ -885,19 +886,23 @@ func _build_street_props() -> void:
 							lean = 0.2 if p.x > p.y else -0.18  # [world3] more of them bent (own hash: the RNG stays as it was)
 						var foot := Vector3(p.x, _walk_h(), p.y)
 						var placed := _mesh_prop("street_lamp", foot, lamp_yaw, near, 1.0, lean, post_limit)
-						if placed and lean == 0.0:  # the maintenance lane can exclude a standing post
+						if not placed:
+							continue
+						posts.append(p)
+						if lean == 0.0:
 							var head := Transform3D(Basis(Vector3.UP, lamp_yaw), foot + Vector3.UP * StreetLantern.HEAD_Y)
 							lamp_bulbs.append([head, Color(1.0, 0.64, 0.27)])
-			if not near:
-				continue
-			# Hydrant, manholes, a payphone, benches, utility boxes.
 			var q: Vector2 = c + Vector2(_rng.randf_range(-half + 5, half - 5), -walk_mid + 0.7)
 			_mesh_prop("fire_hydrant::fire_hydrant_aged", Vector3(q.x, _walk_h(), q.y), _rng.randf() * TAU, true)
-			var m: Vector2 = c + Vector2(_rng.randf_range(-6, 6), half)
+			# Seat the cover in the running lane, clear of the painted centre line.
+			var m: Vector2 = c + Vector2(_rng.randf_range(-6, 6), half - 1.1)
 			_mesh_prop("water_manhole_cover", Vector3(m.x, 0.005, m.y), _rng.randf() * TAU, false)
 			if _rng.randf() < 0.4:
 				var u: Vector2 = c + Vector2(walk_mid + 0.5, _rng.randf_range(-half + 4, half - 4))
-				_mesh_prop("utility_box_01", Vector3(u.x, _walk_h(), u.y), -PI * 0.5, true)
+				# Leave walking room beside leaning posts too. Keep the original
+				# position draw so a skipped box never rerolls the next street.
+				if not posts.any(func(post: Vector2) -> bool: return post.distance_to(u) < 1.6):
+					_mesh_prop("utility_box_01", Vector3(u.x, _walk_h(), u.y), -PI * 0.5, true)
 			if _rng.randf() < 0.1:
 				var pp: Vector2 = c + Vector2(_rng.randf_range(-half + 4, half - 4), walk_mid + 0.3)
 				_mesh_prop("korean_public_payphone_01", Vector3(pp.x, _walk_h(), pp.y), 0.0, true)

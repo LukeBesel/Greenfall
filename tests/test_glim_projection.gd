@@ -231,6 +231,98 @@ func test_distant_goal_projects_a_short_walk_and_stops_at_water() -> void:
 	assert_true(guide._route.guide(at, yard.objectives.spot).is_empty())
 
 
+func test_loose_bales_turn_the_arrows_from_lumis_feet_until_picked_up() -> void:
+	guide.set_process(false)
+	bot.set_process(false)
+	var grid := SphereGrid.for_freq(32, 10.0)
+	var ground := SphereTerrain.new(grid)
+	var pad: Transform3D = ground.reserve_site(100, 24.0).transform
+	yard.field = SphereField.new(grid, ground, SphereCells.new(grid.cell_count()))
+	guide._objectives = yard.objectives
+	guide._route.setup(yard)
+	var at := pad.origin
+	var ahead := pad.basis.z
+	bot.target.position = at
+	bot.position = at + pad.basis.x * 1.16 + pad.basis.y
+	yard.objectives.spot = at + ahead * 18.0
+	guide._sample(at)
+	var straight := guide._marks.duplicate()
+	assert_eq(straight.size(), Route.COUNT)
+	# A small bale is below the wall ray, and on the far side of Juno's
+	# offset. It still blocks a full-width walk from Lumi to the first mark.
+	var bale := JunkCube.create(BigNum.from_float(10.0), {"fill": 0.5})
+	bale.freeze = true
+	yard.add_child(bale)
+	bale.set_physics_process(false)
+	bale.transform = pad.translated_local(Vector3(0.0, bale.size * 0.52, 1.3))
+	await get_tree().physics_frame
+	guide._marks.clear()
+	guide._sample(at)
+	assert_eq(guide._goal, yard.objectives.spot)
+	assert_false(guide._marks.is_empty(), "there is room to pass")
+	var last := at
+	for mark: Transform3D in guide._marks:
+		var closest := Geometry3D.get_closest_point_to_segment(bale.position, last, mark.origin)
+		var gap := (bale.position - closest).slide(pad.basis.y).length()
+		assert_gt(gap, Patch.BODY_R + bale.size * 0.5, "guide leaves body clearance")
+		last = mark.origin
+	bale.set_carried(true)
+	await get_tree().physics_frame
+	guide._sample(at)
+	assert_eq(guide._marks, straight, "pickup reopens the lane without moving Lumi")
+
+
+func test_starting_against_a_bale_allows_a_step_out_but_never_through() -> void:
+	guide.set_process(false)
+	bot.set_process(false)
+	var grid := SphereGrid.for_freq(32, 10.0)
+	var ground := SphereTerrain.new(grid)
+	var pad: Transform3D = ground.reserve_site(100, 24.0).transform
+	yard.field = SphereField.new(grid, ground, SphereCells.new(grid.cell_count()))
+	var route := guide._route
+	route.setup(yard)
+	var bale := JunkCube.create(BigNum.from_float(10.0), {"fill": 1.0})
+	bale.freeze = true
+	yard.add_child(bale)
+	bale.set_physics_process(false)
+	# A centimetre of overlap represents a bale that just settled at the scoop.
+	var contact := Patch.BODY_R + bale.size * 0.515 - 0.01
+	bale.transform = pad.translated_local(Vector3(0.0, bale.size * 0.52, contact))
+	await get_tree().physics_frame
+	route.space = yard.get_world_3d().direct_space_state
+	var at := pad.origin
+	var ahead := pad.basis.z
+	assert_false(route._bale_clear(at, at + ahead * Route.STEP_M))
+	assert_true(route._bale_clear(at, at - ahead * Route.STEP_M))
+	bot.target.position = at
+	bot.position = at + pad.basis.y
+	yard.objectives.spot = at + ahead * 18.0
+	var camera := yard.get_viewport().get_camera_3d()
+	camera.global_position = at - ahead * 7.0 + pad.basis.y * 3.0
+	camera.look_at(at + ahead * 2.0, pad.basis.y)
+	guide._process(0.1)
+	assert_false(guide._marks.is_empty(), "step clear of the stack")
+	if not guide._marks.is_empty():
+		assert_lt((guide._marks[0].origin - at).dot(ahead), 0.0)
+	assert_true(guide._turning, "the first side step is behind the camera")
+	# A driver lifts the obstructing bale. Another bale beside the route
+	# keeps the local pile present even though the straight path is clear.
+	var other := JunkCube.new()
+	other.freeze = true
+	yard.add_child(other)
+	other.set_physics_process(false)
+	other.transform = pad.translated_local(Vector3(4.0, 0.3, 0.0))
+	bale.queue_free()
+	await get_tree().process_frame
+	await get_tree().physics_frame
+	guide._process(GuideLight.CHECK_S + 0.01)
+	assert_true(route.bales_near(at))
+	assert_false(guide._turning)
+	assert_true(guide.visible, "the lamp resumes without a move or a camera turn")
+	if not guide._marks.is_empty():
+		assert_gt((guide._marks[0].origin - at).dot(ahead), 2.0)
+
+
 func test_juno_holds_the_road_between_boost_gestures_only_for_the_walk_to_the_pad(back = use_parameters([false, true])) -> void:
 	var grid := SphereGrid.for_freq(32)
 	var ground := SphereTerrain.new(grid)

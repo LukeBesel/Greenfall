@@ -535,6 +535,44 @@ func test_skipping_a_return_flight_restores_the_correct_street_in_the_landing_fr
 		assert_eq(mat.get_shader_parameter("life_on"), 1.0)
 
 
+func test_compact_vehicle_silhouettes_keep_round_tyres_and_fit_their_footprints() -> void:
+	const Parked := preload("res://planet/street_vehicles.gd")
+	var tyre := Parked._model(Parked.TYRE).get_aabb().size
+	assert_almost_eq(tyre.y, tyre.z, 0.001, "round in side view")
+	assert_almost_eq(tyre.y, 0.66, 0.001, "the hub is 33 cm above the road")
+	for k in 3:
+		var body := Parked._model(k).get_aabb()
+		# Include the actual mirrors and bumpers in the silhouette. A long
+		# hatch roof or a van rail left at its old length can overhang the box.
+		var ratio := body.size.z / body.size.x
+		assert_between(ratio, 1.85, 2.0 if k == 1 else 2.22, "body %d seen from above" % k)
+		assert_almost_eq(body.get_center().z, 0.0, 0.005)
+		assert_almost_eq(body.size.z, Parked.LENGTH[k] + 0.16, 0.005, "8 cm plates at both ends")
+		assert_almost_eq(body.end.y, Parked.HEIGHT[k], 0.005, "roof meets the road when overturned")
+
+
+func test_hinterland_wreck_has_the_town_saloon_and_four_exposed_wheels_in_one_mesh() -> void:
+	const Parked := preload("res://planet/street_vehicles.gd")
+	var outskirts := Hinterland.new()
+	var wreck := outskirts._prop_mesh("car")
+	outskirts.free()
+	var box := wreck.get_aabb()
+	assert_eq(wreck.get_surface_count(), 1)
+	assert_almost_eq(box.size.z, Parked._model(0).get_aabb().size.z, 0.001)
+	assert_almost_eq(box.position.y, 0.0, 0.001, "tyres sit on the road")
+	assert_almost_eq(box.end.y, Parked.HEIGHT[0], 0.001)
+	assert_lt(box.size.x, Hinterland.CAR_CLEARANCE.x)
+	assert_lt(box.size.z, Hinterland.CAR_CLEARANCE.y)
+	# Look for an outboard hub beyond each door at axle height. A wheel
+	# buried inside a sill still touches the road but fails this check.
+	var hubs := {}
+	for v: Vector3 in wreck.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
+		if absf(v.y - 0.33) < 0.001 and absf(v.x) > Parked.WIDTH[0] * 0.5 + 0.05 \
+				and absf(absf(v.z) - Parked.LENGTH[0] * Parked.AXLE_FRACTION) < 0.001:
+			hubs[Vector2(signf(v.x), signf(v.z))] = true
+	assert_eq(hubs.size(), 4)
+
+
 func test_vehicle_repairs_keep_the_seeded_lane_and_follow_the_last_clean_hex() -> void:
 	var site: VerdanceSite = add_child_autofree(VerdanceSite.new())
 	var grid := SphereGrid.for_freq(8)
@@ -564,6 +602,9 @@ func test_vehicle_repairs_keep_the_seeded_lane_and_follow_the_last_clean_hex() -
 	var cars := street._parking.cars
 	assert_eq(cars.size(), 2)
 	assert_lt(cars[0].wreck.basis.y.y, -0.99)
+	for car in cars:
+		assert_true(car.wreck.basis.get_scale().is_equal_approx(Vector3.ONE))
+		assert_true(car.upright.basis.get_scale().is_equal_approx(Vector3.ONE))
 	var original := street.prop_rects.duplicate()
 	street._parking.build(street, street.town_r)
 	var wheels: MultiMesh = street.get_node("Wheels").multimesh

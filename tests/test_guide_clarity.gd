@@ -653,6 +653,75 @@ func test_first_bay_and_hire_follow_a_stack_to_the_scale_after_an_optional_purch
 	PlanetCfg.current = planet
 
 
+class HireYard extends World:
+	var interactables := Interactables.new()
+
+	func try_interact(p: Patch) -> void:
+		interactables.try_use(p.global_position)
+
+
+class HireBay extends BotBay:
+	var opened := false
+
+	func open() -> void:
+		opened = true
+
+
+class HireVisitor extends Lumi:
+	func place_top_cube() -> void:
+		carried.pop_back() # Exercise input priority without animating the drop.
+
+
+func test_funded_first_scoopie_waits_for_empty_hands_before_marking_the_bay() -> void:
+	var planet := PlanetCfg.current
+	PlanetCfg.current = "verdance"
+	Glim.set_found()
+	Research.grant("salvage_logic")
+	GameState.flags["bench_tier"] = 2
+	GameState.stats["cubes_cashed"] = 8 # The ordinary scale lesson has ended.
+	var w := HireYard.new()
+	add_child_autofree(w)
+	w.add_child(w.interactables)
+	w.fleet = autofree(SphereFleet.new())
+	w.depot = Node3D.new()
+	w.add_child(w.depot)
+	w.depot.position = Vector3.LEFT * 12
+	var bay := HireBay.new()
+	w.add_child(bay)
+	bay.setup(w)
+	var lumi := HireVisitor.new()
+	w.add_child(lumi)
+	lumi.world = w
+	w.patch = lumi
+	lumi.position = bay.stand_point()
+	lumi.detector = autofree(PartDetector.new())
+	var controls := FeelProbe.FeelInput.new()
+	lumi.input = controls
+	var chain: Array = Economy.read_json(Objectives.PATH)["objectives"]
+	var ob := _objectives(w, chain.filter(func(d: Dictionary) -> bool: return d.id == "robot"))
+	var price := ob.step_price()
+	GameState.currencies = {"cubes": BigNum.from_float(price.cubes), "parts": BigNum.from_float(price.parts)}
+	var row := ob.bench_row()
+	lumi.carried.append(autofree(JunkCube.new()))
+	lumi.carried.append(autofree(JunkCube.new()))
+	assert_eq(ob.guide_target(), w.depot.global_position)
+	assert_eq(ob.bench_row(), row)
+	assert_eq(ob.step_price(), price)
+	controls.interact = true
+	lumi._handle_interact()
+	assert_false(bay.opened, "the button places a bale instead of opening the Bay")
+	assert_eq(lumi.carried.size(), 1)
+	assert_eq(Objectives.texts(ob.current())[1], tr("Carry your bale to the scale by the bin."))
+	assert_eq(ob.guide_target(), w.depot.global_position)
+	lumi.carried.clear()
+	assert_eq(ob.guide_target(), bay.stand_point())
+	assert_false(ob.current().has("_bay_action"))
+	controls.interact = true
+	lumi._handle_interact()
+	assert_true(bay.opened, "the same button can now open the marked Bay")
+	PlanetCfg.current = planet
+
+
 func test_workshop_only_suggests_salvage_that_can_actually_pay_parts() -> void:
 	var w := _world()
 	var lumi := Lumi.new()

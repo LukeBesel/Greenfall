@@ -95,6 +95,63 @@ func test_starter_yard_is_never_ruined() -> void:
 	assert_true((d.get_node("Yard") as Node3D).visible, "[camp] poles, crates and festoons come with level 2")
 
 
+func test_restored_far_yard_planters_leave_room_at_the_machine_doors() -> void:
+	var d := StreetDressing.new()
+	add_child_autofree(d)
+	d.kit_yard = true
+	await d.build(layout, null, 1, "Crane Court", "", 4)
+	var shapes := []
+	_shapes(d.get_node("Thrive"), shapes)
+	assert_eq(shapes.size(), 5, "keep all five planters")
+	for id in FarYard.ORDER:
+		var spot: Array = FarYard.SPOTS[id]
+		var xf := Transform3D(Basis(Vector3.UP, spot[1]), spot[0])
+		var size: Vector2 = spot[2]
+		var doors: Array[Vector3] = [xf * Vector3(0, 0, size.y * 0.5 + 0.9)]
+		if id == "bot_bay":
+			var bay := BotBay.new()
+			add_child_autofree(bay)
+			bay.place(xf)
+			doors.append(bay.stand_point())
+		for cs: CollisionShape3D in shapes:
+			var pot := cs.shape as CylinderShape3D
+			for door in doors:
+				var gap := Vector2(door.x - cs.position.x, door.z - cs.position.z).length() - pot.radius
+				assert_gte(gap, SiteReach.LANE_M, "%s at %s" % [id, door])
+
+
+func test_kit_landmark_keeps_its_wake_spot_clear_of_posts_and_wrecks() -> void:
+	var d := StreetDressing.new()
+	add_child_autofree(d)
+	d.layout = layout
+	d._cur = d
+	d.kit_yard = true
+	d.start_base = false
+	d._lm_kind = "tower_crane"
+	await d._begin("Base")
+	d._kit_landmark(Vector3(0, 0, -52))
+	var wake := d._lm_pos
+	var e := Vector2(wake.x, wake.z)
+	# A leg beyond the tower's footprint, but just behind Lumi.
+	d._build_billboard(e + Vector2(4.5, 1.1))
+	assert_eq(d._body.get_child_count(), 0)
+	assert_true(d._deco.v.is_empty(), "no floating rails above removed legs")
+	d._build_billboard(e + Vector2(18, 1.1))
+	assert_eq(d._body.get_child_count(), 2, "a clear site keeps its sign")
+	var street := StreetFurniture.new()
+	add_child_autofree(street)
+	street.layout = layout
+	street._body = PropColliders.body(street)
+	street.reserve_landmark(d.landmark_clearance)
+	street._car(Vector2(0, -52), 0.0)
+	street._car(e + Vector2(0, 3), 0.4)
+	street._car(e + Vector2(15, 12), 0.0)
+	assert_eq(street._body.get_child_count(), 1)
+	assert_eq(street._parking.cars.size(), 1)
+	assert_eq(street.prop_rects.size(), 1)
+	assert_eq(d.landmark_info().pos, wake)
+
+
 func test_billboard_rails_and_lamps_stay_on_their_posts_after_garden_row_wakes() -> void:
 	var d := StreetDressing.new()
 	add_child_autofree(d)
@@ -104,7 +161,7 @@ func test_billboard_rails_and_lamps_stay_on_their_posts_after_garden_row_wakes()
 	await d._begin("Base")
 	var planet := HubPlan.active_planet
 	HubPlan.active_planet = "verdance"
-	d._build_billboard()
+	d._build_billboard(d._billboard_spot())
 	HubPlan.active_planet = planet
 	var shapes := []
 	_shapes(d, shapes)

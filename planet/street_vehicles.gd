@@ -6,10 +6,14 @@ const BODY := "paint:#ffffff"
 const GLASS := "paint:#0000ff"
 const RUBBER := "paint:#18222a"
 const STEEL := "paint:#9da5a4"
-const LENGTH := [4.3, 3.8, 4.8]
+## Saloon, hatchback and delivery van. Keep the cabin, axles and street's
+## collision box in metres so the lamps and tyres retain their shape.
+const LENGTH := [3.90, 3.45, 4.25]
 const WIDTH := [1.78, 1.78, 1.95]
-const HEIGHT := [1.42, 1.47, 2.2]
+const HEIGHT := [1.47, 1.47, 2.2]
+const AXLE_FRACTION := 0.32
 const TYRE := 3
+const SALOON_WRECK := 4
 
 var cars: Array[Dictionary] = []
 var _batches: Dictionary = {}
@@ -62,16 +66,34 @@ func show_repairs(life: TownLife) -> void:
 		if not done and car.flats.is_empty():
 			continue
 		for i in 4:
-			var side := -1.0 if i < 2 else 1.0
-			var axle := -0.32 if i % 2 == 0 else 0.32
 			var flat: float = 0.0 if done else car.flats[i]
-			var pos := Vector3(side * (WIDTH[k] * 0.5 - 0.05), 0.33 - flat, axle * LENGTH[k])
-			var wheel := Transform3D(Basis(Vector3.UP, PI if side < 0 else 0.0), pos)
-			wheel.basis = wheel.basis.scaled(Vector3(1, pos.y / 0.33, 1))
-			tyres.set_instance_transform(counts[TYRE], pose * wheel)
+			tyres.set_instance_transform(counts[TYRE], pose * _wheel_pose(k, i, flat))
 			tyres.set_instance_custom_data(counts[TYRE], tint)
 			counts[TYRE] += 1
 	tyres.visible_instance_count = counts[TYRE]
+
+
+static func _wheel_pose(k: int, i: int, flat: float = 0.0) -> Transform3D:
+	var side := -1.0 if i < 2 else 1.0
+	var axle := -AXLE_FRACTION if i % 2 == 0 else AXLE_FRACTION
+	var pos := Vector3(side * (WIDTH[k] * 0.5 - 0.05), 0.33 - flat, axle * LENGTH[k])
+	var wheel := Transform3D(Basis(Vector3.UP, PI if side < 0 else 0.0), pos)
+	wheel.basis = wheel.basis.scaled(Vector3(1, pos.y / 0.33, 1))
+	return wheel
+
+
+static func _tyre(b: KitMesh.Builder, pose := Transform3D.IDENTITY) -> void:
+	# Only the tread and outboard face are visible under a parked car.
+	var axis := pose * KitMesh.xf(Vector3.ZERO, Vector3(0, 0, -90))
+	b.add(RUBBER, KitMesh.lathe(PackedVector3Array([
+		Vector3(0, -0.11, 0), Vector3(0.33, -0.11, 0), Vector3(0.33, 0.047, 0),
+		Vector3(0.295, 0.09, 0), Vector3(0.209, 0.09, 0)]), 12), axis)
+	b.add(STEEL, KitMesh.lathe(PackedVector3Array([
+		Vector3(0.209, 0.09, 0), Vector3(0.17, 0.103, 0), Vector3(0.148, 0.088, 0)]), 12), axis)
+	b.add(RUBBER, KitMesh.lathe(PackedVector3Array([
+		Vector3(0.148, 0.088, 0), Vector3(0.078, 0.088, 0)]), 12), axis)
+	b.add(STEEL, KitMesh.lathe(PackedVector3Array([
+		Vector3(0.078, 0.088, 0), Vector3(0, 0.117, 0)]), 12), axis)
 
 
 static func _model(kind: int) -> ArrayMesh:
@@ -79,17 +101,13 @@ static func _model(kind: int) -> ArrayMesh:
 		return _models[kind]
 	var b := KitMesh.Builder.new(85 + kind, {}, "restored")
 	if kind == TYRE:
-		# Only the tread and outboard face are visible under a parked car.
-		var axis := KitMesh.xf(Vector3.ZERO, Vector3(0, 0, -90))
-		b.add(RUBBER, KitMesh.lathe(PackedVector3Array([
-			Vector3(0, -0.11, 0), Vector3(0.33, -0.11, 0), Vector3(0.33, 0.047, 0),
-			Vector3(0.295, 0.09, 0), Vector3(0.209, 0.09, 0)]), 12), axis)
-		b.add(STEEL, KitMesh.lathe(PackedVector3Array([
-			Vector3(0.209, 0.09, 0), Vector3(0.17, 0.103, 0), Vector3(0.148, 0.088, 0)]), 12), axis)
-		b.add(RUBBER, KitMesh.lathe(PackedVector3Array([
-			Vector3(0.148, 0.088, 0), Vector3(0.078, 0.088, 0)]), 12), axis)
-		b.add(STEEL, KitMesh.lathe(PackedVector3Array([
-			Vector3(0.078, 0.088, 0), Vector3(0, 0.117, 0)]), 12), axis)
+		_tyre(b)
+	elif kind == SALOON_WRECK:
+		# Field and driveway wrecks never change pose. Batch the four
+		# wheels with their saloon so each car needs just one instance.
+		_body(b, 0)
+		for i in 4:
+			_tyre(b, _wheel_pose(0, i))
 	else:
 		_body(b, kind)
 	var mesh := b.commit()
@@ -139,12 +157,17 @@ static func _body(b: KitMesh.Builder, k: int) -> void:
 	var l: float = LENGTH[k] * 0.5
 	var h := 1.20 if van else 0.92
 	var top: float = HEIGHT[k] - 0.06
-	var front: float = [1.30, 1.16, 1.89][k]
-	var back: float = [-1.54, -1.79, -2.31][k]
-	var nose: float = [0.62, 0.52, 1.49][k]
-	var tail: float = [-1.03, -1.56, -2.29][k]
+	# Leave a boot on the saloon and a short deck below the hatch.
+	# The van's cargo doors and roof end at the same upright rear edge.
+	var front: float = l - [0.76, 0.64, 0.52][k]
+	var back: float = -l + [0.60, 0.17, 0.10][k]
+	var nose: float = front - [0.66, 0.61, 0.41][k]
+	var tail: float = back + [0.51, 0.31, 0.0][k]
 	var belt := w - 0.068
 	var roof := w - (0.10 if van else 0.17)
+	var axle: float = LENGTH[k] * AXLE_FRACTION
+	var arch := KitMesh.lathe(PackedVector3Array([
+		Vector3(0.38, -0.009, 0), Vector3(0.36, 0.012, 0), Vector3(0, 0.012, 0)]), 8, 180.0)
 	b.box_on(BODY, Vector3(2*w, h-0.30, 2*l), Vector3(0, 0.30, 0), Vector3.ZERO, 0.115)
 	b.box_on(BODY, Vector3(2*roof+0.095, 0.096, nose-tail+0.095), Vector3(0, top-0.036, (nose+tail)*0.5), Vector3.ZERO, 0.042)
 	_panel(b, GLASS, Vector3(-belt,h,front), Vector3(belt,h,front), Vector3(roof,top,nose), Vector3(-roof,top,nose))
@@ -171,10 +194,15 @@ static func _body(b: KitMesh.Builder, k: int) -> void:
 		_trim(b, RUBBER, Vector3(0.018, h-0.52, 0.019), Vector3(x, 0.43, pillar))
 		_trim(b, STEEL, Vector3(0.045, 0.04, 0.19), Vector3(x, h-0.18, pillar+0.19))
 		b.box_on(RUBBER, Vector3(0.145, 0.095, 0.17), Vector3(x-0.03*sign_x, h, front-0.18), Vector3.ZERO, 0.032)
-		_trim(b, STEEL, Vector3(0.026, 0.043, 2*l-0.28), Vector3(x, 0.42, 0))
+		# Break the sill at the wheel wells. Even a stripped wreck keeps
+		# the two openings in the side panel when the tyres are gone.
+		var side := Basis(Vector3.BACK * sign_x, Vector3.RIGHT * sign_x, Vector3.UP)
+		for z: float in [-axle, axle]:
+			b.add(RUBBER, arch, Transform3D(side, Vector3(x, 0.33, z)))
+		_trim(b, STEEL, Vector3(0.026, 0.043, 2*axle-0.72), Vector3(x, 0.42, 0))
 		if van:
 			_trim(b, "paint:#e6a33e", Vector3(0.025, 0.115, 2*l-0.25), Vector3(x, 0.84, 0))
-			_trim(b, STEEL, Vector3(0.048, 0.04, 1.96), Vector3(x, 1.03, -1.12))
+			_trim(b, STEEL, Vector3(0.048, 0.04, l-0.44), Vector3(x, 1.03, -l*0.5+0.08))
 		else:
 			_strip(b, STEEL, Vector3(x*0.72,h,front), Vector3(x*0.78,h,l-0.15), 0.016)
 		var foot := Vector3(sign_x*belt*0.42, h, front)

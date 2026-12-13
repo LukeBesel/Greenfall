@@ -109,7 +109,10 @@ func _sample(at: Vector3) -> void:
 	_hit = null
 	var space := get_world_3d().direct_space_state
 	_route.space = space
-	if _marks.is_empty() or _anchor.distance_to(at) >= Route.STEP_M or at.distance_to(destination) <= LASER_M:
+	# A sideways exit can be behind the camera. Its gesture timer pauses
+	# while Lumi turns, but a Haul Bug can reopen the lane meanwhile.
+	var redraw := _marks.is_empty() or _anchor.distance_to(at) >= Route.STEP_M or _route.bale_lane_reopened()
+	if redraw or at.distance_to(destination) <= LASER_M:
 		# Use Lumi's centre line between the terraces and bridge rails.
 		# A detour to unload or the old rocket route keeps its own target.
 		var bend := _route.terrace_turn(at, destination)
@@ -119,7 +122,7 @@ func _sample(at: Vector3) -> void:
 			if _objectives.walk_point(_objectives.current()) == destination:
 				bend = _route.road_turn(at, destination)
 		if bend != Vector3.ZERO:
-			_marks = Route.steps(at, bend, _route._step, true)
+			_marks = _route.guide(at, destination, Vector3.ZERO, bend)
 			_anchor = at
 			return
 	if at.distance_to(destination) <= LASER_M:
@@ -142,13 +145,11 @@ func _sample(at: Vector3) -> void:
 			_hit = hit.position + hit.normal * 0.055
 	if _hit != null:
 		_marks.clear()
-	elif _marks.is_empty() or _anchor.distance_to(at) >= Route.STEP_M:
+	elif redraw:
 		# Cast from Juno's side of the path so the first step stays in
 		# view past Lumi. A narrow doorway can require the centre line.
 		var offset := (_bot.global_position - at).slide(at.normalized()).normalized() * 1.16
-		_marks = _route.guide(at + offset, destination)
-		if _marks.is_empty():
-			_marks = _route.guide(at, destination)
+		_marks = _route.guide(at, destination, offset)
 		_anchor = at
 
 

@@ -595,23 +595,23 @@ static func _shuttle_row(fab: BotFabricator) -> Dictionary:
 		if fab.paused() or fab.fleet_size() + int(st.cur != "") >= fab.cap_now():
 			action = _tr("Stop shuttle")
 			desc = _tr("Paused.") if fab.paused() else _tr("No room for more robots.")
-		elif st.cur != "":
-			desc = fab.status_line() + "\n" + desc
 		else:
 			# Preview the saved queue and mix without switching modes or taking payment.
 			var allowed := fab.only_types if not fab.only_types.is_empty() else BotFabricator.types()
 			var order := fab._order(st, allowed)
-			if order.is_empty():
+			if not order.is_empty():
+				var price := BotFabricator.robot_cost(order, fab.planet_id)
+				if not GameState.can_afford_all(fab._required(order)):
+					desc = _tr("Building resumes automatically when the reserve is safe.") if GameState.can_afford_all(price) else _tr("Waiting for cubes and parts.")
+				desc = "%s  %s  ·  %s\n%s" % [_tr("Next"), _tr(str(Economy.robots[order].name)), Currencies.cost_text(price, 1.0, true), desc]
+			elif st.cur == "":
 				if BotFabricator.next_type(st.mix, st.made, allowed).is_empty():
 					action = _tr("Stop shuttle")
 					desc = _tr("Set a mix to start.")
 				else:
 					desc = _tr("No jobs for this mix. Building resumes when a job opens.")
-			else:
-				var price := BotFabricator.robot_cost(order, fab.planet_id)
-				if not GameState.can_afford_all(fab._required(order)):
-					desc = _tr("Building resumes automatically when the reserve is safe.") if GameState.can_afford_all(price) else _tr("Waiting for cubes and parts.")
-				desc = "%s  %s  ·  %s\n%s" % [_tr("Next"), _tr(str(Economy.robots[order].name)), Currencies.cost_text(price, 1.0, true), desc]
+			if st.cur != "":
+				desc = fab.status_line() + "\n" + desc
 	elif fab.paused():
 		desc = _tr("Paused.") + " " + desc
 	return {"id": "crew_shuttle", "cat": "fabricator", "icon": "fab_shuttle", "icon_set": "ui",
