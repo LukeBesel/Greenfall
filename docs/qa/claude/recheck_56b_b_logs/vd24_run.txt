@@ -1,0 +1,32 @@
+[vd24] planet verdance: 10 hubs in the globe's sites (the list spawn_on_globe counts), 10 in SiteManager; crew hub_cell 99758; fleet cap 98; robots now 0
+[hubs] woke site 7 (gantry_works): level 2, bases 2/6, gave ["Frame repaired. Find the Bot Fabricator at the workbench under Build → Machines.", "+150 Parts", "Everything sells for x3.5 now."]
+[vd24] woke hub 7 Gantry Works (free, forced): true, woken true, 1787 m from home
+[hubs] woke site 9 (garden_row): level 2, bases 3/6, gave ["Hear that hum? The lift coil still works.", "+3K Cubes", "+100 Parts", "New: Wild Mint", "Everything sells for x12 now."]
+[vd24] woke hub 9 Garden Row (free, forced): true, woken true, 1787 m from home
+[vd24] staged Bolt-0 haulbug at site 0 (H unpaired hauler)
+[vd24] staged Rivet-1 scoopie at site 7 (C unpaired cleaner)
+[vd24] staged Tin-2 scoopie at site 9 (F full crew)
+[vd24] staged Sprocket-3 scoopie at site 9 (F full crew)
+[vd24] staged Gizmo-4 scoopie at site 9 (F full crew)
+[vd24] staged Piston-5 haulbug at site 9 (F full crew)
+[vd24] robots per hub (staged): site 0 [H unpaired hauler] { "haulbug": 1 }; site 7 [C unpaired cleaner] { "scoopie": 1 }; site 9 [F full crew] { "scoopie": 3, "haulbug": 1 }
+[vd24] mix { "scoopie": 2.0, "haulbug": 1.0 }, queue [], upcoming ["scoopie", "scoopie", "scoopie", "scoopie", "scoopie", "scoopie"]
+[vd24] delivery 1: nothing delivered (status 'Robots 6 / 98  ·  Building a Scoopie, 28%', built 0 -> 0)
+[vd24] delivery 2: nothing delivered (status 'Robots 6 / 98  ·  Building a Scoopie, 53%', built 0 -> 0)
+[vd24] delivery 3: nothing delivered (status 'Robots 6 / 98  ·  Building a Scoopie, 78%', built 0 -> 0)
+[vd24] delivery 4: Nib-6 scoopie (next was 'scoopie') joined site 0 'Landing Yard' (H unpaired hauler, woken true), placed 10 m from that hub's pad, 10 m from home, near
+[vd24] robots per hub (after delivery 4): site 0 [H unpaired hauler] { "haulbug": 1, "scoopie": 1 }; site 7 [C unpaired cleaner] { "scoopie": 1 }; site 9 [F full crew] { "scoopie": 3, "haulbug": 1 }
+[vd24] F's hauler Piston-5 loaded (forced) and sent to its depot cell 160941: true
+[vd24] F's hauler unloaded: carry [], wallet +3828.13
+[vd24] robots per hub (after F unloaded): site 0 [H unpaired hauler] { "haulbug": 1, "scoopie": 1 }; site 7 [C unpaired cleaner] { "scoopie": 1 }; site 9 [F full crew] { "scoopie": 3, "haulbug": 1 }
+[vd24] delivery 5: nothing delivered (status 'Robots 7 / 98  ·  Next  Haul Bug', built 1 -> 1)
+[vd24] F emptied (forced): ["Piston-5", "Gizmo-4", "Sprocket-3", "Tin-2"] taken off
+[vd24] robots per hub (after F emptied): site 0 [H unpaired hauler] { "haulbug": 1, "scoopie": 1 }; site 7 [C unpaired cleaner] { "scoopie": 1 }
+[vd24] delivery 6: nothing delivered (status 'Robots 3 / 98  ·  Next  Haul Bug', built 1 -> 1)
+[vd24] ---- notes
+[vd24] NOTE delivery 1: nothing delivered
+[vd24] NOTE delivery 2: nothing delivered
+[vd24] NOTE delivery 3: nothing delivered
+[vd24] NOTE delivery 5: nothing delivered
+[vd24] NOTE delivery 6: nothing delivered
+[vd24] DONE

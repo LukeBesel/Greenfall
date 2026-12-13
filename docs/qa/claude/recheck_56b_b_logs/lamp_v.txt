@@ -1,0 +1,7 @@
+[rblamp] planet verdance glim_found false lamp true day_process false
+[rblamp] sky night_dark 0.00 grade_keys 0
+[rblamp] no WorldLookView
+[rblamp] time 0.50 daylight 1.0 lamp_e 1.00 lamp_visible true exp 0.92 amb 1.42
+[rblamp] time 0.00 daylight 0.0 lamp_e 1.00 lamp_visible true exp 1.78 amb 1.72
+[rblamp] time 0.50 daylight 1.0 lamp_e 1.00 lamp_visible true exp 0.92 amb 1.42
+[rblamp] done

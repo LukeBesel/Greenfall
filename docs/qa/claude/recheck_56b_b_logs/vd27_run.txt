@@ -1,0 +1,29 @@
+[vd27] bale spot A (6.0, -5.0), across the street B (2.0, -12.0) (site-local m); depot (-8.00, 2.00), sell factor 0.312
+[vd27] 2 Haul Bugs spawned at the home base (forced); robots now 2
+[vd27]   sale by a Haul Bug: 324.06 at t 5.66
+[vd27] trial #1 control (trigger 3.00 m): value 1037, claimed by Bolt-0 at 2.55 s, record gone at 2.60 s; Bolt-0 took a bale (load [1037.0]) at 2.60 s, hauler at (4.95, -2.99), 2.47 m from the bale's last spot (6.28, -5.07);  sales 1 ["hauler 324.06"], wallet +324.06, bales of this value left lying 0 | act 'control' at 2.47 s, claimer 2.98 m from the cube; claim changed Bolt-0 -> '' at 2.54 s
+[vd27]   sale by a Haul Bug: 335.62 at t 18.07
+[vd27] trial #2 nudge (trigger 3.00 m): value 1074, claimed by Bolt-0 at 0.07 s, record gone at 3.26 s; Bolt-0 took a bale (load [1074.0]) at 3.26 s, hauler at (4.43, -3.13), 2.30 m from the bale's last spot (6.67, -3.66);  sales 1 ["hauler 335.62"], wallet +335.62, bales of this value left lying 0 | act 'nudge' at 3.18 s, claimer 2.97 m from the cube
+[vd27]   sale by a Haul Bug: 347.19 at t 29.85
+[vd27] trial #3 shove (trigger 3.00 m): value 1111, claimed by Rivet-1 at 1.24 s, record gone at 2.62 s; Rivet-1 took a bale (load [1111.0]) at 2.62 s, hauler at (2.94, -9.72), 2.46 m from the bale's last spot (2.01, -12.00);  sales 1 ["hauler 347.19"], wallet +347.19, bales of this value left lying 0 | act 'shove' at 1.15 s, claimer 2.98 m from the cube; claim changed Rivet-1 -> '' at 1.23 s
+[vd27]   sale by a Haul Bug: 358.75 at t 47.66
+[vd27] trial #4 carry (trigger 3.00 m): value 1148, claimed by Rivet-1 at 0.37 s, record gone at 3.32 s; Rivet-1 took a bale (load [1148.0]) at 8.66 s, hauler at (2.96, -9.82), 5.80 m from the bale's last spot (6.28, -5.07);  sales 1 ["hauler 358.75"], wallet +358.75, bales of this value left lying 0 | act 'carry' at 3.26 s, claimer 2.96 m from the cube, Lumi holds it: true; dropped across the street at 4.01 s (Lumi carries 0)
+[vd27]   sale at the Depot (Lumi's): 370.31 at t 58.28
+[vd27] trial #5 race (trigger 2.55 m): value 1185, claimed by Bolt-0 at 3.54 s, record gone at 3.61 s; no hauler took it;  sales 1 ["depot 370.31"], wallet +370.31, bales of this value left lying 0 | claim changed Bolt-0 -> '' at 3.53 s; act 'race' at 3.58 s, claimer 2.54 m from the cube, Lumi holds it: true; Lumi put on the depot's scale at 4.61 s holding 1
+[vd27]   sale at the Depot (Lumi's): 381.87 at t 65.67
+[vd27] trial #6 race (trigger 2.67 m): value 1222, claimed by Bolt-0 at 0.35 s, record gone at 0.38 s; no hauler took it;  sales 1 ["depot 381.87"], wallet +381.88, bales of this value left lying 0 | act 'race' at 0.35 s, claimer 1.72 m from the cube, Lumi holds it: true; Lumi put on the depot's scale at 1.37 s holding 1
+[vd27]   sale at the Depot (Lumi's): 393.44 at t 75.87
+[vd27] trial #7 race (trigger 2.79 m): value 1259, claimed by nobody at 0.20 s, record gone at 3.23 s; no hauler took it;  sales 1 ["depot 393.44"], wallet +393.44, bales of this value left lying 0 | act 'race' at 3.18 s, claimer 2.78 m from the cube, Lumi holds it: true; claim changed Rivet-1 -> '' at 3.20 s; Lumi put on the depot's scale at 4.19 s holding 1
+[vd27]   sale by a Haul Bug: 405.00 at t 84.93
+[vd27] trial #8 race (trigger 2.91 m): value 1296, claimed by Rivet-1 at 0.34 s, record gone at 0.37 s; Rivet-1 took a bale (load [1296.0]) at 0.37 s, hauler at (4.12, -4.62), 1.94 m from the bale's last spot (6.01, -5.07);  sales 1 ["hauler 405.00"], wallet +405.00, bales of this value left lying 0 | act 'race' at 0.34 s, claimer 1.95 m from the cube, Lumi holds it: false; Lumi put on the depot's scale at 1.36 s holding 0
+[vd27]   sale at the Depot (Lumi's): 416.56 at t 94.84
+[vd27] trial #9 race (trigger 3.03 m): value 1333, claimed by Rivet-1 at 0.08 s, record gone at 2.97 s; no hauler took it;  sales 1 ["depot 416.56"], wallet +416.56, bales of this value left lying 0 | act 'race' at 2.89 s, claimer 3.02 m from the cube, Lumi holds it: true; Lumi put on the depot's scale at 3.91 s holding 1
+[vd27]   sale by a Haul Bug: 428.12 at t 103.90
+[vd27] trial #10 race (trigger 3.15 m): value 1370, claimed by nobody at -1.00 s, record gone at 0.06 s; Rivet-1 took a bale (load [1370.0]) at 0.06 s, hauler at (4.09, -4.59), 1.96 m from the bale's last spot (6.00, -5.00);  sales 1 ["hauler 428.12"], wallet +428.12, bales of this value left lying 0
+[vd27]   sale by a Haul Bug: 439.69 at t 113.15
+[vd27] trial #11 race (trigger 3.27 m): value 1407, claimed by Bolt-0 at 0.17 s, record gone at 0.19 s; Bolt-0 took a bale (load [1407.0]) at 0.19 s, hauler at (4.90, -3.80), 1.66 m from the bale's last spot (6.00, -5.03);  sales 1 ["hauler 439.69"], wallet +439.69, bales of this value left lying 0 | act 'race' at 0.17 s, claimer 1.66 m from the cube, Lumi holds it: false; Lumi put on the depot's scale at 1.18 s holding 0
+[vd27]   sale at the Depot (Lumi's): 451.25 at t 124.20
+[vd27] trial #12 race (trigger 3.39 m): value 1444, claimed by Bolt-0 at 0.65 s, record gone at 4.15 s; no hauler took it;  sales 1 ["depot 451.25"], wallet +451.25, bales of this value left lying 0 | act 'race' at 4.03 s, claimer 3.38 m from the cube, Lumi holds it: true; Lumi put on the depot's scale at 5.04 s holding 1
+[vd27] ---- 12 trials, 1 faults
+[vd27] FAULT carry #4: Rivet-1 took the bale 5.80 m from where it lay ((6.28, -5.07))
+[vd27] FAIL

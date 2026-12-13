@@ -1,0 +1,40 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[tunes] 92 songs listed, 18 with a file, 74 waiting for one (skipped)
+---  GUT  ---
+[1m[INFO]:  [0musing [/root/.local/share/godot/app_userdata/Greenfall] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/test_claude_vd26.gd
+[0m* test_upgrade_mid_assembly_far_delivery_then_near_and_reload
+    Mk II upgrade paid (900.0, 200.0)
+    new, far: { "near": false, "tier": 1, "capacity": 18.0, "speed": 2.4, "look": "", "badge": false }
+    built before the upgrade, far: { "near": false, "tier": 1, "capacity": 18.0, "speed": 2.4, "look": "", "badge": false }
+    new, near: { "near": true, "tier": 1, "capacity": 18.0, "speed": 2.4, "look": "restored", "badge": true }
+    after reload, near: { "near": true, "tier": 1, "capacity": 18.0, "speed": 2.4, "look": "restored", "badge": true }
+    after reload, far: { "near": false, "tier": 1, "capacity": 18.0, "speed": 2.4, "look": "", "badge": false }
+* test_upgrade_mid_assembly_near_delivery_and_reload
+    Mk II upgrade paid (900.0, 200.0)
+    new, near: { "near": true, "tier": 1, "capacity": 18.0, "speed": 2.4, "look": "restored", "badge": true }
+[1m2/2 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               1
+Tests                 2
+Passing Tests         2
+Asserts              18
+Time              0.597s
+
+
+[32m---- All tests passed! ----
+[0m

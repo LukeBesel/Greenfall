@@ -1,0 +1,14 @@
+[q08] planet anvil: 11 hops [1, 4, 6, 7, 9, 10, 11, 12, 13, 19, 0]
+[q08] site 1 Coilworks (from 0): PASS  least clearance 7.2 m, nose 1.00, pad sky clear to 40 m, Lumi 5.4 m from pad, ground under the pad +0.00 m; pad at dir (-0.6141, 0.6081, 0.5031) yaw 0 deg
+[q08] site 4 Slagback Quarry (from 1): PASS  least clearance 10.5 m, nose 1.00, pad sky clear to 40 m, Lumi 5.4 m from pad, ground under the pad -0.00 m; pad at dir (-0.5248, -0.5798, 0.6232) yaw -0 deg
+[q08] site 6 Barge Cut (from 4): PASS  least clearance 11.9 m, nose 1.00, pad sky clear to 40 m, Lumi 5.4 m from pad, ground under the pad +0.00 m; pad at dir (-0.0279, 0.7477, -0.6634) yaw 0 deg
+[q08] site 7 The Pour (from 6): PASS  least clearance 7.5 m, nose 1.00, pad sky clear to 40 m, Lumi 5.4 m from pad, ground under the pad +0.00 m; pad at dir (0.2342, 0.2348, 0.9434) yaw 0 deg
+[q08] site 9 Tallstack (from 7): PASS  least clearance 11.0 m, nose 1.00, pad sky clear to 40 m, Lumi 5.4 m from pad, ground under the pad +0.00 m; pad at dir (-0.9840, -0.0953, 0.1504) yaw 90 deg
+[q08] site 10 Switchback Yard (from 9): PASS  least clearance 10.0 m, nose 1.00, pad sky clear to 40 m, Lumi 5.4 m from pad, ground under the pad +0.00 m; pad at dir (0.9381, -0.0144, 0.3459) yaw -0 deg
+[q08] site 11 Raincatch (from 10): PASS  least clearance 7.3 m, nose 1.00, pad sky clear to 40 m, Lumi 5.4 m from pad, ground under the pad -0.00 m; pad at dir (-0.1188, 0.9927, 0.0205) yaw 0 deg
+[q08] site 12 Kiln Street (from 11): PASS  least clearance 8.5 m, nose 1.00, pad sky clear to 40 m, Lumi 5.4 m from pad, ground under the pad +0.00 m; pad at dir (0.2622, -0.6527, -0.7108) yaw 0 deg
+[q08] site 13 Bucket Bend (from 12): PASS  least clearance 11.1 m, nose 1.00, pad sky clear to 40 m, Lumi 5.4 m from pad, ground under the pad +0.00 m; pad at dir (-0.5687, 0.0225, 0.8222) yaw 0 deg
+[q08] site 19 Lantern Court (from 13): PASS  least clearance 7.0 m, nose 1.00, pad sky clear to 40 m, Lumi 5.4 m from pad, ground under the pad +0.00 m; pad at dir (0.5405, 0.6925, 0.4778) yaw 0 deg
+[q08] site 0 Cinder Gate (from 19): PASS  least clearance 7.0 m, nose 1.00, pad sky clear to 40 m, Lumi 5.4 m from pad, ground under the pad -0.00 m; pad at dir (0.6660, -0.7415, 0.0811) yaw -0 deg
+[q08] least clearance on anvil: site 0 Cinder Gate, 7.0 m
+[q08] PASS (0 of 11 sites flagged)

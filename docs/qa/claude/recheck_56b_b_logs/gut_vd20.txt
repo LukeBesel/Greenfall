@@ -1,0 +1,56 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[tunes] 92 songs listed, 18 with a file, 74 waiting for one (skipped)
+---  GUT  ---
+[1m[INFO]:  [0musing [/root/.local/share/godot/app_userdata/Greenfall] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/test_claude_vd20.gd
+[0m* test_order_paid_once_at_start
+[33m    1 Orphans[0m
+[33m        * [<CharacterBody3D#1097884241606>(robot.gd)][0m
+* test_completion_does_not_exceed_the_cap
+[33m    1 Orphans[0m
+[33m        * [<CharacterBody3D#1098605661899>(robot.gd)][0m
+* test_save_load_halfway_neither_pays_nor_delivers_twice
+[31m    [Failed]:  [0m[0] expected to equal [1]:  delivered once
+      at line 172
+[33m    1 Orphans[0m
+[33m        * [<CharacterBody3D#1099360636624>(robot.gd)][0m
+* test_space_returns_one_new_paid_order
+[31m    [Failed]:  [0m[VECTOR2(0.0, 0.0)] expected to equal [VECTOR2(53.0, 11.0)]:  space back: one new paid order (fleet had been 0 over the cap)
+      at line 192
+[33m    1 Orphans[0m
+[33m        * [<CharacterBody3D#1100417601210>(robot.gd)][0m
+[33m4 orphans[0m
+[1m2/4 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m[4m
+res://tests/test_claude_vd20.gd
+[0m- test_save_load_halfway_neither_pays_nor_delivers_twice
+[31m    [Failed]:  [0m[0] expected to equal [1]:  delivered once
+          at line 172
+- test_space_returns_one_new_paid_order
+[31m    [Failed]:  [0m[VECTOR2(0.0, 0.0)] expected to equal [VECTOR2(53.0, 11.0)]:  space back: one new paid order (fleet had been 0 over the cap)
+          at line 192
+
+Totals
+------
+Scripts               1
+Tests                 4
+Passing Tests         2
+Failing Tests         2
+Asserts           34/36
+Time              0.546s
+
+
+[31m---- 2 failing tests ----
+[0m

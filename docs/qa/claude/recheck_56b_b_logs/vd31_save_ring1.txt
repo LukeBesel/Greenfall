@@ -1,0 +1,43 @@
+[vd31] mode save, time scale 1.0, save dir user://saves_rb56vd31_round/p1
+[vd31] f1 0.07 gs 4 ms: phase boot -> build, cubes 0.00
+[vd31] f2 0.09 gs 14 ms: phase build -> loader, cubes 0.00
+[vd31] f446 9.86 gs 11445 ms: crew up (loader true), crew cashed 0.00, robots 0
+[vd31] f727 15.49 gs 18849 ms: FIRST PLAYABLE FRAME, cubes 0.00
+[vd31] f727 15.49 gs 18849 ms: phase loader -> play, cubes 0.00
+[vd31] hubs [99758, 61247, 160941] (of 10), trade_mult 0.3125, cubes 0.00, crew bales 0
+[vd31] VD31-A: hub 99758 (home), scale cell 99758, placed at cell 109, 18.6 m from the scale, 0 m from home, carry 6 bales worth 621 (sells for 194.06), near true
+[vd31] VD31-B: hub 61247 (far), scale cell 61247, placed at cell 61448, 18.7 m from the scale, 1865 m from home, carry 6 bales worth 1221 (sells for 381.56), near false
+[vd31] VD31-C: hub 160941 (far), scale cell 160941, placed at cell 160928, 18.6 m from the scale, 1867 m from home, carry 6 bales worth 1821 (sells for 569.06), near false
+[vd31] SAVED (ok) at f886 18.43 gs: live cubes 0.00, disk cubes 0.00, crew cashed 0.00, haulers on disk { "VD31-A": { "n": 6, "sum": 621.0, "hub": 99758 }, "VD31-B": { "n": 6, "sum": 1221.0, "hub": 61247 }, "VD31-C": { "n": 6, "sum": 1821.0, "hub": 160941 } }, loose crew bales [], stipend 0
+[vd31] f887 18.50 gs: VD31-A back in the crew, carry 6, mode to_depot, near true, phase play
+[vd31] f887 18.50 gs: VD31-B back in the crew, carry 6, mode idle, near false, phase play
+[vd31] f887 18.50 gs: VD31-C back in the crew, carry 6, mode idle, near false, phase play
+[vd31] f1018 19.96 gs 23483 ms play: A 22.4 m to_depot near carry 6; B 16.7 m to_depot far carry 6; C 5.9 m to_depot far carry 6
+[vd31] f1239 21.96 gs 25481 ms play: A 15.5 m to_depot near carry 6; B 10.9 m to_depot far carry 6; C 1.8 m to_depot far carry 6
+[vd31] f1476 23.96 gs 27492 ms play: A 8.6 m to_depot near carry 6; B 7.8 m to_depot far carry 6; C 7.6 m to_depot far carry 6
+[vd31] f1629 25.14 gs 28662 ms: SALE 569.06 cubes (VD31-C full load) during play
+[vd31] f1630 25.15 gs 28669 ms: cubes 0.00 -> 569.06 (+569.06: crew sales +569.06, stipend +0, other +0.00) phase play
+[vd31] f1630 25.15 gs 28669 ms: VD31-C carry 6 -> 0 (mode idle, drop '') phase play
+[vd31] f1633 25.17 gs 28691 ms: SALE 194.06 cubes (VD31-A full load) during play
+[vd31] f1634 25.18 gs 28697 ms: cubes 569.06 -> 763.12 (+194.06: crew sales +194.06, stipend +0, other +0.00) phase play
+[vd31] f1634 25.18 gs 28697 ms: VD31-A carry 6 -> 0 (mode idle, drop '') phase play
+[vd31] f1707 25.96 gs 29484 ms play: A 4.5 m idle near carry 0; B 4.6 m to_depot far carry 6; C 3.4 m idle far carry 0
+[vd31] f1923 27.97 gs 31487 ms play: A 4.5 m idle near carry 0; B 9.4 m to_depot far carry 6; C 3.4 m idle far carry 0
+[vd31] f2173 29.97 gs 33490 ms play: A 4.5 m idle near carry 0; B 4.8 m to_depot far carry 6; C 3.4 m idle far carry 0
+[vd31] f2205 30.23 gs 33747 ms: SALE 381.56 cubes (VD31-B full load) during play
+[vd31] f2206 30.23 gs 33755 ms: cubes 763.12 -> 1144.69 (+381.56: crew sales +381.56, stipend +0, other +0.00) phase play
+[vd31] f2206 30.23 gs 33755 ms: VD31-B carry 6 -> 0 (mode idle, drop '') phase play
+[vd31] f2420 31.98 gs 35497 ms play: A 4.5 m idle near carry 0; B 3.4 m idle far carry 0; C 3.4 m idle far carry 0
+[vd31] f2649 33.98 gs 37505 ms play: A 4.5 m idle near carry 0; B 3.4 m idle far carry 0; C 3.4 m idle far carry 0
+[vd31] f2852 35.98 gs 39509 ms play: A 4.5 m idle near carry 0; B 3.4 m idle far carry 0; C 3.4 m idle far carry 0
+[vd31] f3031 37.99 gs 41508 ms play: A 4.5 m idle near carry 0; B 3.4 m idle far carry 0; C 3.4 m idle far carry 0
+[vd31] f3223 40.00 gs 43521 ms play: A 4.5 m idle near carry 0; B 3.4 m idle far carry 0; C 3.4 m idle far carry 0
+[vd31] f3417 42.01 gs 45532 ms play: A 4.5 m idle near carry 0; B 3.4 m idle far carry 0; C 3.4 m idle far carry 0
+[vd31] f3638 44.01 gs 47529 ms play: A 4.5 m idle near carry 0; B 3.4 m idle far carry 0; C 3.4 m idle far carry 0
+[vd31] f3854 46.01 gs 49532 ms play: A 4.5 m idle near carry 0; B 3.4 m idle far carry 0; C 3.4 m idle far carry 0
+[vd31] f4052 48.02 gs 51541 ms play: A 4.5 m idle near carry 0; B 3.4 m idle far carry 0; C 3.4 m idle far carry 0
+[vd31] f4273 50.02 gs 53550 ms play: A 4.5 m idle near carry 0; B 3.4 m idle far carry 0; C 3.4 m idle far carry 0
+[vd31] f4462 52.02 gs 55545 ms play: A 4.5 m idle near carry 0; B 3.4 m idle far carry 0; C 3.4 m idle far carry 0
+[vd31] f4644 54.02 gs 57552 ms play: A 4.5 m idle near carry 0; B 3.4 m idle far carry 0; C 3.4 m idle far carry 0
+[vd31] SUMMARY control (no reload) at 1.0x: disk cubes 0.00, first playable frame f727 (15.49 gs), sales 3 worth 1144.69 (0 worth 0.00 before the first playable frame), by load { "VD31-C full load": 1, "VD31-A full load": 1, "VD31-B full load": 1 }, three loads at trade_mult 0.3125 = 1144.69, stipend 0, other 0.00, cubes now 1144.69
+[vd31] PASS

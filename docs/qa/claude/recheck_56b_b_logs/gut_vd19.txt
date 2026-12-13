@@ -1,0 +1,46 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[tunes] 92 songs listed, 18 with a file, 74 waiting for one (skipped)
+---  GUT  ---
+[1m[INFO]:  [0musing [/root/.local/share/godot/app_userdata/Greenfall] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/test_claude_vd19.gd
+[0m* test_vd19_control_unblocked_order_delivers_once
+[vd19] tick 0 cubes -140 (total -140) parts -14 (total -14) cur=haulbug t=0.00 queue=[] made={  } robots=0 made_events=0 robots_built=0 calls=[] status=Building.
+[vd19] tick 1800 cubes +0 (total -140) parts +0 (total -14) cur= t=0.00 queue=[] made={ "haulbug": 1 } robots=1 made_events=1 robots_built=1 calls=[["haulbug", true]] status=Building.
+* test_vd19_blocked_three_whole_build_ticks_then_open
+[vd19] tick 0 (blocked call) cubes -140 (total -140) parts -14 (total -14) cur=haulbug t=1.00 queue=[] made={  } robots=0 made_events=0 robots_built=0 calls=[["haulbug", false]] status=Waiting for delivery.
+[vd19] tick 1 (blocked call) cubes +0 (total -140) parts +0 (total -14) cur=haulbug t=1.00 queue=[] made={  } robots=0 made_events=0 robots_built=0 calls=[["haulbug", false], ["haulbug", false]] status=Waiting for delivery.
+[vd19] tick 2 (blocked call) cubes +0 (total -140) parts +0 (total -14) cur=haulbug t=1.00 queue=[] made={  } robots=0 made_events=0 robots_built=0 calls=[["haulbug", false], ["haulbug", false], ["haulbug", false]] status=Waiting for delivery.
+[vd19] tick 3 cubes +0 (total -140) parts +0 (total -14) cur= t=0.00 queue=[] made={ "haulbug": 1 } robots=1 made_events=1 robots_built=1 calls=[["haulbug", false], ["haulbug", false], ["haulbug", false], ["haulbug", true]] status=Building.
+[vd19] whole-build ticks: spent 140 cubes / 14 parts for 1 robot(s); one Haul Bug costs 140 / 14; deliveries [["haulbug", false], ["haulbug", false], ["haulbug", false], ["haulbug", true]]; robot_made ["haulbug"]
+* test_vd19_blocked_three_deliveries_at_60fps_then_open
+[vd19] tick 0 cubes -140 (total -140) parts -14 (total -14) cur=haulbug t=0.00 queue=[] made={  } robots=0 made_events=0 robots_built=0 calls=[] status=Building.
+[vd19] tick 1800 (blocked call) cubes +0 (total -140) parts +0 (total -14) cur=haulbug t=1.00 queue=[] made={  } robots=0 made_events=0 robots_built=0 calls=[["haulbug", false]] status=Waiting for delivery.
+[vd19] tick 1801 (blocked call) cubes +0 (total -140) parts +0 (total -14) cur=haulbug t=1.00 queue=[] made={  } robots=0 made_events=0 robots_built=0 calls=[["haulbug", false], ["haulbug", false]] status=Waiting for delivery.
+[vd19] tick 1802 (blocked call) cubes +0 (total -140) parts +0 (total -14) cur=haulbug t=1.00 queue=[] made={  } robots=0 made_events=0 robots_built=0 calls=[["haulbug", false], ["haulbug", false], ["haulbug", false]] status=Waiting for delivery.
+[vd19] tick 1803 cubes +0 (total -140) parts +0 (total -14) cur= t=0.00 queue=[] made={ "haulbug": 1 } robots=1 made_events=1 robots_built=1 calls=[["haulbug", false], ["haulbug", false], ["haulbug", false], ["haulbug", true]] status=Building.
+[vd19] 60 fps frames: spent 140 cubes / 14 parts for 1 robot(s); one Haul Bug costs 140 / 14; deliveries [["haulbug", false], ["haulbug", false], ["haulbug", false], ["haulbug", true]]; robot_made ["haulbug"]
+[1m3/3 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               1
+Tests                 3
+Passing Tests         3
+Asserts              17
+Time              0.557s
+
+
+[32m---- All tests passed! ----
+[0m
