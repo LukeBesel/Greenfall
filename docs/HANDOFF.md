@@ -6,6 +6,36 @@ The last gameplay commit for this handoff is [87d63ab9](https://github.com/LukeB
 Later handoff commits contain instructions and verification. The [Dec 9 notes](HANDOFF_2026-12-09.md)
 are historical. Their branch, update script and integration instructions are obsolete here.
 
+## Start here · Garden Row
+
+**Lucas paused the Mac walkthrough because he could not find Garden Row.** The
+[walkthrough checklist](ROADMAP.md#mac-playthrough-notes--december-13) contains 75 open items.
+Read the full list. Items 65, 66, 68 and 69 describe the first problem to reproduce.
+Items 70–75 set the standard for teaching the game. This checkpoint records feedback only.
+
+1. **Reproduce the lost player’s view.** Once fixes are requested, use an isolated
+   Verdance profile at “Walk to Garden Row” after WREN mentions the Windpump’s spare
+   lift coil. The player saw 1.5–2 km remaining. A roadside sign repeated the distance.
+   A nearby Rare Part Signal had a useful diamond and distance, but the main route
+   was hard to follow. Capture normal and Juno views before editing.
+2. **Trace the existing guidance.** Start with `story/waypoint.gd`,
+   `story/waypoint_badge.gd`, `systems/glim/glim_guide.gd`, `systems/glim/glim_route.gd`
+   and `robots/sphere/sphere_command.gd`. Keep one clear destination across views.
+   Check turns around buildings, leaving signal range, a competing part signal,
+   returning from a menu and continuing a save. Test until a new player can reach
+   the Windpump, identify the next action and find home without coaching.
+3. **Teach through play across the game.** Start a fresh save. Track each unlock,
+   its purpose, first action, feedback, way back and repeatable help. Check movement,
+   camera, cleanup, baling, sales, cubes and gears, scanning, upgrades, every bot role,
+   assignments, automation, Juno, music, Codex, Keepsakes, sections, repairs, travel
+   and return. Apply the same check to every optional screen and future unlock.
+   Start the companion and collection review in `ui/glim_panel.gd`, `ui/glim_studio.gd`,
+   `ui/codex_screen.gd` and `ui/extras_panel.gd`. Use the player's actual bindings.
+   Check whether a beginner can say what to do, why, where to go and which button
+   to use without reading a guide. Record any point that needs outside help.
+4. **Continue the full checklist.** Recheck the Mac issues and pacing below. Mark an
+   item complete only with evidence and keep outstanding human checks visible.
+
 ## Prompt for any AI
 
 > Read the [Mac walkthrough checklist](ROADMAP.md#mac-playthrough-notes--december-13) first.
@@ -13,7 +43,7 @@ are historical. Their branch, update script and integration instructions are obs
 > continue Greenfall on codex/planet-one. Read AGENTS.md, docs/TASKS.md,
 > docs/HANDOFF.md and docs/LUCAS_PLAN.md. Check the live branch and local changes
 > first. Preserve saves, downloads and other contributors' work. Focus on Verdance.
-> Start with the most important unverified item below. Reproduce it in Godot 4.7.2
+> Start with the Garden Row route above. Reproduce it in Godot 4.7.2
 > with an isolated profile, make a focused fix and retest the actual player route.
 > Record what you saw, distinguish scripted evidence from a human playtest, and
 > commit verified work. Keep the first flight, immediate return and earning crews
@@ -65,7 +95,7 @@ a player's normal save folder. A new checkout can also start from scratch.
 
 **Start with Lucas’s [December 13 Mac playthrough](ROADMAP.md#mac-playthrough-notes--december-13).**
 These open items capture player observations and proposed changes. Use them when earlier plans conflict.
-After the walkthrough, reproduce the startup stalls, stuck movement and camera jumps first.
+After the Garden Row check, reproduce the startup stalls, stuck movement and camera jumps.
 Then walk the first Scoopie through Juno training, gear hunting, Bot Bay expansion and the
 West Bank before the bridge. Check that the East Bank leads forward without a repeat trip.
 

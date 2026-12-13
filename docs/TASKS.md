@@ -1,6 +1,6 @@
 # Greenfall · current work
 
-Start with the [Mac walkthrough checklist](ROADMAP.md#mac-playthrough-notes--december-13) and [December 13 handoff](HANDOFF.md). Lucas is collecting feedback on Verdance. Wait for his go-ahead before implementing fixes.
+Start with the [Mac walkthrough checklist](ROADMAP.md#mac-playthrough-notes--december-13) and [December 13 handoff](HANDOFF.md). **The Mac walkthrough paused at “Walk to Garden Row.”** When Lucas requests fixes, [start with that route](HANDOFF.md#start-here--garden-row), then audit first-use guidance throughout the game.
 
 ## Current plan
 
