@@ -1266,15 +1266,23 @@ static func survey_progress(counts: Vector2i, target: float, expanded: bool) -> 
 	return [share / maxf(target, 0.0001), text]
 
 
-## Later main flights name one specific town. Use that name on both
-## the card and the picker so confirming cannot send Lumi home instead.
+## Follow a named flight or the card's "Back to" repair after a supply
+## trip. A visited town remains open even at the ship's supply limit.
 func flight_destination(def: Dictionary) -> String:
 	var sid := str(def.get("id", ""))
-	if sid not in ["hub_fly_4", "hub_fly_5", "hub_fly_6"] or def.has("_supply_upgrade") \
-			or PlanetSteps.planet() != "verdance" or not Hub.rocket_built():
+	var repair: bool = sid.begins_with("hub_wake_") and def.get("key") == "hubs_woken"
+	if not repair and sid not in ["hub_fly_4", "hub_fly_5", "hub_fly_6"]:
+		return ""
+	if def.has("_supply_upgrade") or PlanetSteps.planet() != "verdance" or not Hub.rocket_built():
 		return ""
 	var site := plan_site(int(sid.get_slice("_", 2)))
-	if site <= 0 or HubPlan.seen(site) or HubPlan.woken(site) or HubPlan.at_limit("verdance"):
+	if site <= 0 or HubPlan.woken(site):
+		return ""
+	if repair:
+		var sites := OrbitSites.of(world)
+		if not sites or not _other_base(def, sites) or not HubPlan.seen(site) or situation_to == "home":
+			return ""
+	elif HubPlan.seen(site) or HubPlan.at_limit("verdance"):
 		return ""
 	return HubPlan.hub_name("verdance", site)
 
@@ -1360,6 +1368,13 @@ func progress(expanded: bool = false, def: Dictionary = {}) -> Array:
 		var have_c: float = GameState.get_currency("cubes").to_float()
 		if need_c > 0.0 and have_c < need_c:
 			return [have_c / need_c, "%s / %s" % [Currencies.have_text(have_c), Settings.fmt(BigNum.from_float(need_c))]]
+	# The number of towns awake is not repair progress. On a return
+	# trip, count down to the same boarding spot as the guide.
+	if v < tgt and def.get("key") == "hubs_woken" and not flight_destination(def).is_empty():
+		var spot := OrbitSites.of(world).rocket_spot
+		if is_instance_valid(spot) and spot.is_visible_in_tree():
+			return [-1.0, _pad_range(tr("Rocket"), spot.global_position, OrbitSites.BOARDING_RADIUS)]
+		return [-1.0, ""]
 	if v < tgt and def.get("key") == "hubs_seen":
 		var stop := flight_destination(def)
 		if not stop.is_empty():
@@ -3686,14 +3701,16 @@ func _rocket_pad_label(def: Dictionary) -> String:
 	if site <= 0:
 		return ""
 	var place := HubPlan.hub_name(PlanetCfg.current_or("verdance"), site)
+	var at: Variant = far_pad_point(def)
+	return _pad_range(place, at, 4.0) if at is Vector3 else place
+
+
+func _pad_range(place: String, at: Vector3, radius: float) -> String:
 	var p := _patch()
 	if p == null:
 		return place
-	var at: Variant = far_pad_point(def)
-	if not at is Vector3:
-		return place
 	var left := OrbitUp.ground_dist(p.global_position, at)
-	if left < 4.0:
+	if left < radius:
 		return place  # the interaction prompt takes over here
 	var distance := dist_text(left) if left >= 100.0 else tr("%d m") % roundi(left)
 	return place + "  ·  " + distance

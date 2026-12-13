@@ -347,7 +347,7 @@ static func at_limit(planet: String) -> bool:
 static func trade_line() -> String:
 	if opt_static("res://automation/hub.gd", "trade_mult") == null:
 		return ""
-	# Hub.trade_mult() caches the count of restored hubs for the frame; at a wake that is one short.
+	# Show growth relative to the starting price. Both prices include the same pace factor.
 	var cfg: Variant = opt_static("res://automation/hub.gd", "far_cfg")
 	var v: float = pow(float((cfg as Dictionary).get("sell_growth", 1.0)), float(woken_count(active_planet))) if cfg is Dictionary else 1.0
 	if v > 1.001:

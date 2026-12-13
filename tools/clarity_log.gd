@@ -273,6 +273,16 @@ func _process(delta: float) -> void:
 	var entry := departure_sample()
 	if not entry.is_empty():
 		_say(entry)
+	# Flight keeps the previous card alive under a hidden CanvasLayer.
+	# Do not report invisible instructions, or count a film as lost time.
+	var hud: Variant = world.get("hud")
+	if hud is CanvasLayer and not (hud as CanvasLayer).visible and Subtitles.film_holds_toasts:
+		_last_card = ""
+		_last_prompt = ""
+		_last_beam = "-"
+		_empty_since = -1.0
+		_lost_since = -1.0
+		return
 	var card: String = card_text(world, false)
 	if card != _last_card:
 		_last_card = card
@@ -311,7 +321,6 @@ func _process(delta: float) -> void:
 	if beam != _last_beam:
 		_last_beam = beam
 		_say("beam: " + beam)
-	var hud: Variant = world.get("hud")
 	var pr: String = ""
 	if hud is HUD:
 		var pl: Variant = (hud as HUD).get("_prompt")

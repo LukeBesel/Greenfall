@@ -140,6 +140,11 @@ static func far_restored() -> int:
 	return _far_n
 
 
+## A crew can sell again in the same frame that a landmark wakes.
+static func invalidate_trade_cache() -> void:
+	_far_frame = -1
+
+
 ## What every sale is multiplied by: sell_growth for each restored far hub (its trade route).
 static func trade_mult() -> float:
 	# [v6pace] far_hub.pace: the one knob for the whole planet's speed. Every sale (bin, scale, crew

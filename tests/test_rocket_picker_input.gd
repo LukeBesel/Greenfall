@@ -70,7 +70,7 @@ class ClimbStops extends OrbitSites:
 	var locked := false
 
 	func destinations() -> Array:
-		var gantry := {"site": 7, "name": "Gantry Works", "km": 1.8, "tag": "NEXT STOP",
+		var gantry := {"site": 7, "name": HubPlan.hub_name("verdance", 7), "km": 1.8, "tag": "NEXT STOP",
 			"offer": tr(OrbitSites.destination_offer("verdance", 7))}
 		if locked:
 			gantry["locked"] = "Offline"
@@ -136,6 +136,8 @@ class FlightCard extends Objectives:
 
 class FlightYard extends Node3D:
 	var objectives: Objectives
+	var orbit: SliceOrbit
+	var patch: Patch
 
 
 class RouteStops extends OrbitSites:
@@ -143,6 +145,70 @@ class RouteStops extends OrbitSites:
 
 	func destinations() -> Array:
 		return rows.duplicate(true)
+
+
+func test_return_to_gantry_follows_the_unfinished_repair_after_a_supply_hop(joy: bool = use_parameters([true, false])) -> void:
+	var saved := [GameState.orbit, GameState.flags, PlanetCfg.current]
+	PlanetCfg.current = "verdance"
+	GameState.flags = {"rocket_tier": 1, "rocket_frame_bent": true}
+	var stops := _climb_stops()
+	GameState.orbit.rocket_owned = true
+	HubPlan.state(7).seen = true
+	stops.so = autofree(SliceOrbit.new())
+	stops.so.sites = stops
+	stops.purpose = autofree(HubPurpose.new())
+	stops.purpose.site = 9
+	var yard: FlightYard = autofree(FlightYard.new())
+	yard.orbit = stops.so
+	stops.so.w = yard
+	var ob: Objectives = autofree(Objectives.new())
+	yard.objectives = ob
+	ob.world = yard
+	ob.revealed = true
+	ob.chain = [{"id": "hub_wake_3", "key": "hubs_woken", "type": "stat", "target": 2}]
+	var card := ob.current()
+	assert_eq(card.desc, tr("Back to %s") % HubPlan.hub_name("verdance", 7))
+	assert_eq(ob.progress(false, card), [-1.0, ""], "the repair has no partial credit while the pad loads")
+	stops.rocket_spot = Node3D.new()
+	add_child_autofree(stops.rocket_spot)
+	yard.patch = Patch.new()
+	yard.patch.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child_autofree(yard.patch)
+	var old_radius := JunkCube.planet_radius
+	JunkCube.planet_radius = 0.0
+	yard.patch.position.x = 29
+	assert_eq(ob.progress(false, card), [-1.0, tr("Rocket") + "  ·  " + tr("%d m") % 29])
+	yard.patch.position.x = 4
+	assert_eq(ob.progress(false, card), [-1.0, tr("Rocket")])
+	JunkCube.planet_radius = old_radius
+	assert_eq(stops._picker_destinations()[1].offer, tr(OrbitSites.destination_offer("verdance", 7)),
+		"returning for the repair never repeats the failed climb")
+	await _open()
+	var view := get_viewport()
+	assert_true(_p._list.get_child(1).is_ancestor_of(view.gui_get_focus_owner()))
+	await _tap("ui_up", joy)
+	assert_eq(view.gui_get_focus_owner(), _p._first, "Home remains one press away")
+	await _tap("ui_cancel", joy)
+	await _open()
+	await _tap("ui_accept", joy)
+	assert_eq(_picked, [7], "confirm returns to the unfinished crane")
+	ob.situation_to = "home"
+	assert_eq(ob.flight_destination(card), "", "a supply hint can still send Lumi home")
+	ob.situation_to = ""
+	assert_eq(ob.flight_destination(card.merged({"_supply_upgrade": true})), "")
+	stops.purpose.site = 7
+	assert_eq(ob.flight_destination(card), "", "already at the repair")
+	stops.purpose.site = 9
+	HubPlan.state(7).seen = false
+	assert_eq(ob.flight_destination(card), "", "a repair cannot replace the first flight")
+	HubPlan.state(7).seen = true
+	HubPlan.state(7).woken = true
+	await _open()
+	assert_eq(view.gui_get_focus_owner(), _p._first, "a completed repair leaves Home first")
+	_p.close()
+	GameState.orbit = saved[0]
+	GameState.flags = saved[1]
+	PlanetCfg.current = saved[2]
 
 
 func test_later_flights_follow_the_active_card_only_when_available(joy: bool = use_parameters([true, false])) -> void:

@@ -1,5 +1,44 @@
 # Verdance crew coverage after departure
 
+## Back to the crane after a supply trip
+
+The Windpump save came from the [second driver route](verdance_opening.md#a-second-driver-on-the-return-crossing).
+Launch with `--walk-opening-gantry` on a copy of that save. The pilot
+paid 2,000 cubes and 100 Parts for the rocket. The first climb failed
+and left a bent frame on the pad at Gantry Works. The direct route
+reached the crane at 67.1 game minutes.
+
+On another copy, add `--walk-opening-gantry-supply=out`. Fly the
+damaged ship back to Garden Row before fixing the crane. Restart
+with `--walk-opening-gantry-supply=back` and Continue. At 60.6 minutes
+the card said **Back to Gantry Works**. Return boarded the ship for
+that town. The flight hid the HUD, returned control on landing and
+saved the new pad with the frame still bent. The crash happened once.
+
+The pilot cleared a first block, opened both machines and hired a
+Scoopie and Haul Bug. Within 32 game seconds the driver sold a load
+for 344.24 cubes. The outpost cost 450 cubes and 26 Parts. The
+crane cost 2,400 cubes and 42 Parts. The plates went on at 68.2
+minutes with eight workers and 14 local sales. The next job was
+**Boost the signal tower**.
+
+The keyboard runs used headless Godot 4.7.2 on Linux at 4×, with a
+1440 × 900 viewport and 520 ms scripted reactions. The return run
+scored 44 Perfect presses out of 44. Both detour legs reported zero
+guide faults. The outbound process reported resource cleanup errors
+on exit. The next process loaded its save and completed the repair.
+
+The keyboard log still showed 1 / 2 restored towns beside the repair.
+The updated card replaces that count with the distance to the rocket.
+Check the last few metres at normal speed. The distance should give
+way to the boarding prompt and the flight list should select the
+unfinished repair. Up should reach Landing Yard in one press.
+
+A separate sale test primes the Garden Row price, pays the crane
+and delivers a second load in the same frame. A 32-unit load pays
+35 cubes before the repair and 122.5 after it. The crew ledger and
+wallet both have to use the new rate immediately.
+
 ## The first survey on return
 
 Continue the [keyboard round trip](../PACING.md#one-priority-order-by-primary-click)

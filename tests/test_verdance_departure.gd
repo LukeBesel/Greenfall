@@ -77,7 +77,7 @@ func after_each() -> void:
 	CradleMode.persist = _old[3]
 	Homeward.hud_override = _old[4]
 	Objectives.quiet_until_ms = _old[5]
-	Hub._far_frame = -1
+	Hub.invalidate_trade_cache()
 	if _scene:
 		_scene.free()
 	await get_tree().process_frame  # release the queued sold bales and robot stand-ins
@@ -139,7 +139,7 @@ func _attach_sites() -> void:
 	_scene.orbit = so
 	get_tree().root.add_child(_scene)
 	get_tree().current_scene = _scene
-	Hub._far_frame = -1
+	Hub.invalidate_trade_cache()
 	# Match Bellford's two measured population sizes on seed 4471.
 	# The east bank extends outside the 18-ring home region.
 	_river = autofree(Bellford.new())
@@ -557,6 +557,25 @@ func test_the_bridge_quote_survives_the_walk_and_tracks_the_last_part() -> void:
 	assert_false(card._reward_row.visible, "a detour can spend the last Part")
 
 
+func test_gantry_wake_boosts_a_second_crew_sale_in_the_same_frame() -> void:
+	_attach_sites()
+	assert_true(_yard.wake(_world.objectives.plan_site(2), true))
+	var gantry := _world.objectives.plan_site(3)
+	var cost := HubPlan.wake_cost(PLANET)
+	GameState.currencies.cubes = BigNum.from_float(cost.cubes)
+	GameState.currencies.parts = BigNum.from_float(cost.parts)
+	var cfg := Hub.far_cfg()
+	var first := 32.0 * float(cfg.sell_growth) / float(cfg.pace)
+	_crew.cash(32.0, HOME)
+	assert_almost_eq(_crew.cashed, first, 0.001)
+	assert_true(_yard.wake(gantry))
+	var before := _balance("cubes")
+	_crew.cash(32.0, _crew.hubs[gantry])
+	var boosted := first * float(cfg.sell_growth)
+	assert_almost_eq(_balance("cubes") - before, boosted, 0.001)
+	assert_almost_eq(_crew.cashed, first + boosted, 0.001)
+
+
 func test_gantry_tracks_the_crew_clearing_the_ruin_then_charges_for_the_repair() -> void:
 	_attach_sites()
 	var o := _world.objectives
@@ -665,7 +684,6 @@ func _station() -> bool:
 				if not _work(label, HubPlan.wake_cost(PLANET)):
 					return false
 				assert_true(_yard.wake(site))
-				Hub._far_frame = -1
 				assert_eq(Hub.far_restored(), HubPlan.woken_count(PLANET))
 				_mark(label)
 				if first:

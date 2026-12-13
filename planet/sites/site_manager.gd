@@ -540,7 +540,10 @@ func _attach_power(i: int, p: SitePrefab) -> void:
 
 ## Marks hub i as built (its region now counts for planet %).
 func set_built(i: int, on: bool = true) -> void:
-	built[i] = 1 if on or i == 0 else 0
+	var value := 1 if on or i == 0 else 0
+	if built[i] != value:
+		built[i] = value
+		Hub.invalidate_trade_cache()
 
 
 ## Planet %: clean share over the regions of the built hubs (cells counted once).
@@ -689,7 +692,7 @@ func load_state(d: Dictionary) -> void:
 	var g: Array = d.get("growth", [])
 	for i: int in sites.size():
 		if i < b.size():
-			built[i] = int(b[i])
+			set_built(i, int(b[i]) != 0)
 		if i < l.size():
 			levels[i] = clampi(int(l[i]), 1, 5)
 		if i < g.size():
