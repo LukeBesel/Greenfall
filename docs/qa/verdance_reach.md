@@ -52,6 +52,24 @@ and check that the next one lights up. At the 68% tool limit, follow
 the new flight instruction. The [survey test](../../tests/test_last_verdance.gd)
 stages 100 counted blocks to check all three transitions.
 
+### Continue with eight sales
+
+The first 8× replay of the Hill Tank landing briefly showed **Sell 10
+bales** at eight before returning to **Clean Verdance to 35%**. The
+crew crossed that mark while Lumi stood still. At 135.8 game minutes
+the map and save agreed on 3,015 of 8,586 counted blocks. There were
+73 workers, including 50 automatic hires, and a Scoopie was 84% built.
+The target moved to 40%.
+
+On the replay after the fix, the first logged card read **Clean
+Verdance to 35%**. This run ended with 3,008 blocks, 73 workers and
+the next Scoopie at 75%. The original and both replay saves each
+had eight personal sales and no payment for the ten-sale goal.
+
+On Continue, check the first visible frame before an objective update.
+The saved survey should already be on the card. The eight hand sales
+should remain available in Goals with no extra credit or lost progress.
+
 ## A useful first hire
 
 On a fresh inland Bay, unlock the Skimmer while the first cleaner and

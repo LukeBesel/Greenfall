@@ -600,7 +600,7 @@ func test_earned_survey_steps_keep_the_partial_block_until_the_drive_takes_over(
 
 
 func test_crew_reaching_35_percent_keeps_the_partial_block_until_it_is_clear() -> void:
-	var dirty := _departure_survey(34, [])
+	var dirty := _departure_survey(34, ["cash_10"])
 	# Back from Ochre with ten yards awake and the return survey paid.
 	Homeward.state().drive = 5
 	Homeward.state().pct.clear()
@@ -608,6 +608,12 @@ func test_crew_reaching_35_percent_keeps_the_partial_block_until_it_is_clear() -
 	Homeward.techs().clear()
 	GameState.flags.goals_done = ["home_land_1", "verdance_return_68"]
 	GameState.flags.verdance_return_job = {"id": "verdance_return_68", "target": 16}
+	GameState.stats.cubes_cashed = 8
+	assert_eq(_ob.current().get("id"), "cash_10")
+	_ob._catch_up()
+	assert_eq(_ob.current().get("id"), "home_restore", "the first card on Continue precedes the first process tick")
+	assert_eq(GameState.stats.cubes_cashed, 8)
+	assert_false(GameState.flags.goals_done.has("cash_10"))
 	_start_block(dirty[0])
 	assert_eq(_ob.current().id, "home_restore")
 	assert_eq(_ob.current().target, 0.35)

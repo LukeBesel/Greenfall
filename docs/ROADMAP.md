@@ -4,7 +4,7 @@
 
 [First sales](qa/verdance_opening.md#from-a-press-to-the-scale) should teach pickup as soon as the bale lands. Check the [two-bale trip](PACING.md#using-both-slots) and whether a new player can spot the extra slot while saving for Juno.
 
-Check a [partly cleared block](qa/verdance_reach.md#keep-a-half-cleared-block-in-view) as a remote worker finishes the 35% milestone. In Build next, hold Cancel through the final sale and release after the button changes. Check that only a fresh press places another order.
+On [Continue at Tank Hill](qa/verdance_reach.md#continue-with-eight-sales), look for the survey from the first frame. Check a [partly cleared block](qa/verdance_reach.md#keep-a-half-cleared-block-in-view) as a remote worker finishes the 35% milestone. In Build next, hold Cancel through the final sale and release after the button changes. Check that only a fresh press places another order.
 
 [MacBook controls](qa/verdance_opening.md#slow-trackpad-movement-and-the-map) should follow deliberate trackpad movement after WASD and keep the yard camera still during map zoom. Check the small Build list and the station’s Buy and Max buttons at 150% scale.
 

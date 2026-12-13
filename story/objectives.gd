@@ -258,6 +258,10 @@ func _catch_up() -> void:
 		step += 1
 	GameState.flags["objective_step"] = step
 	_see_chapters(_chapter_here())
+	# On Continue the HUD binds before our first process tick. Restore
+	# the return route before an unfinished starter sale takes its place.
+	if step >= chain.size() and Homeward.drive() >= 5 and Homeward.current_planet() == 0:
+		_refresh_route()
 
 
 func _after_intro(intro: Intro) -> void:
