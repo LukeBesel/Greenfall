@@ -120,7 +120,7 @@ func _ready() -> void:
 			_say("cut(%s): %s" % [kind, text])
 			return
 		_toasts += 1
-		_bus_toasts.append(tr(text))
+		_bus_toasts.append(Objectives.glyphs(tr(text)) if "{" in text else tr(text))
 		if _bus_toasts.size() > 12:
 			_bus_toasts.pop_front()
 		_say("toast(%s): %s" % [kind, text]))

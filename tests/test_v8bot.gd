@@ -309,6 +309,53 @@ func test_command_keyboard_uses_the_highlight_and_never_paints_through_the_count
 	assert_eq(cmd._paint, 0)
 
 
+func test_command_slow_trackpad_motion_aims_paint_erase_and_dispatch() -> void:
+	var fixture := _three_and_a_zone()
+	var crew: SphereCrew = fixture[0]
+	var goal: int = fixture[2]
+	var cmd := _painter(crew, _g.neighbors(goal)[0])
+	cmd.cursor = cmd.cam.camera.unproject_position(crew.surface.ground(_g.centers[goal]))
+	var motion := InputEventMouseMotion.new()
+	motion.relative = Vector2.RIGHT
+	for i: int in 3:
+		cmd._unhandled_input(motion)
+		cmd._process(0.01)
+	assert_eq(cmd.hover_cell, goal)
+	_key_edge(cmd, KEY_X)
+	_key_edge(cmd, KEY_X, false)
+	assert_true(crew.zone_for("clean", 100).has(goal))
+	_key_edge(cmd, KEY_C)
+	_key_edge(cmd, KEY_C, false)
+	assert_false(cmd.zone_here())
+	crew.cells.set_state(goal, 0)
+	crew.cells.set_junk(goal, 1.0)
+	assert_false(crew.is_claimed(goal))
+	_key_edge(cmd, KEY_V)
+	assert_true(crew.is_claimed(goal))
+
+
+func test_command_reticle_ignores_jitter_and_resets_motion_when_panning() -> void:
+	var cmd := _painter(_crew(), 100)
+	var motion := InputEventMouseMotion.new()
+	for dx: float in [2.0, -2.0, 2.0]:
+		motion.relative = Vector2(dx, 0)
+		cmd._unhandled_input(motion)
+	assert_true(cmd.centered(), "jitter cannot take aim away from the reticle")
+	_key_edge(cmd, KEY_W)
+	_key_edge(cmd, KEY_W, false)
+	cmd._unhandled_input(motion)
+	assert_true(cmd.centered(), "panning starts a fresh motion threshold")
+	_pad_edge(cmd, JOY_BUTTON_Y)
+	cmd._unhandled_input(motion)
+	assert_true(cmd.using_pad, "small motions before and after a device change stay separate")
+	var other := _g.neighbors(100)[0]
+	var point := cmd.cam.camera.unproject_position(cmd.surface.ground(_g.centers[other]))
+	_mouse_edge(cmd, point, MOUSE_BUTTON_LEFT, true)
+	_mouse_edge(cmd, point, MOUSE_BUTTON_LEFT, false)
+	assert_false(cmd.centered())
+	assert_true(cmd.crew.zone_for("clean", 100).has(other), "a click immediately targets the pointer")
+
+
 func test_command_keyboard_stops_on_interrupt_and_waits_for_a_new_press() -> void:
 	var cmd := _painter(_crew(), 100)
 	for what: int in [Node.NOTIFICATION_APPLICATION_FOCUS_OUT, Node.NOTIFICATION_WM_WINDOW_FOCUS_OUT, Node.NOTIFICATION_PAUSED]:

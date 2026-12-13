@@ -234,3 +234,4 @@ func test_receiver_shows_one_juno_and_restores_only_its_own_follower() -> void:
 	assert_false(guide.bot.visible, "a companion hidden before opening stays hidden")
 	guide.bot.show()
 	GameState.flags = flags
+	await get_tree().process_frame  # The receiver replaces disc rows with queue_free().

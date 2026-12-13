@@ -32,6 +32,7 @@ var _paint_key: Key = KEY_NONE  # Only the key that started this stroke can rele
 ## paint a zone at all, so "Send your robot to work" never finished.
 var using_pad: bool = false
 var _keyboard_aim := false
+var _pointer_delta := Vector2.ZERO
 var dispatch_hint := ""
 var _hint_left := 0.0
 var _pad_paint: int = 0
@@ -183,6 +184,7 @@ func cancel_stroke() -> void:
 
 func _notification(what: int) -> void:
 	if what in [NOTIFICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT]:
+		_pointer_delta = Vector2.ZERO
 		cancel_stroke()
 
 
@@ -228,6 +230,7 @@ func _process(_delta: float) -> void:
 			dispatch_hint = ""
 	if on != _was_command:
 		_was_command = on
+		_pointer_delta = Vector2.ZERO
 		if on:
 			using_pad = Settings.last_input_pad
 			_keyboard_aim = true
@@ -245,6 +248,7 @@ func _process(_delta: float) -> void:
 	if ready_to_paint and InputMap.has_action("move_left"):
 		cam.pan_command(Input.get_vector("move_left", "move_right", "move_forward", "move_back"), _delta)
 	if not ready_to_paint or cam.camera == null:
+		_pointer_delta = Vector2.ZERO
 		cancel_stroke()
 		hover_cell = -1
 		hover_unit = {}
@@ -318,9 +322,16 @@ func _unhandled_input(event: InputEvent) -> void:
 	var send := event.is_action_pressed("lens_view")
 	if event is InputEventJoypadButton or (event is InputEventJoypadMotion and (send or absf(event.axis_value) > 0.4)):
 		using_pad = true  # [v3qa]
+		_pointer_delta = Vector2.ZERO
 		_paint = 0
 		_paint_key = KEY_NONE
-	elif event is InputEventMouseMotion and (event as InputEventMouseMotion).relative.length() > 2.0 or event is InputEventMouseButton:
+	elif event is InputEventMouseMotion or event is InputEventMouseButton:
+		if event is InputEventMouseMotion and centered():
+			# Slow trackpad motion adds up. Back-and-forth jitter cancels out.
+			_pointer_delta += event.relative
+			if _pointer_delta.length() <= 2.0:
+				return
+		_pointer_delta = Vector2.ZERO
 		# A pointer stroke follows the trackpad. A centred one must not
 		# jump across the globe when the pointer takes over.
 		if _paint_key != KEY_NONE and (_keyboard_aim or event is InputEventMouseButton):
@@ -332,6 +343,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if using_pad or (_paint == 0 and (event.is_action_pressed("move_left") or event.is_action_pressed("move_right")
 				or event.is_action_pressed("move_forward") or event.is_action_pressed("move_back"))):
 			_keyboard_aim = true
+			_pointer_delta = Vector2.ZERO
 		using_pad = false
 		_pad_paint = 0
 	if send and dispatch_binding(using_pad):

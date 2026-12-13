@@ -53,6 +53,8 @@ Press **B**, aim at a dirty block using the trackpad or pan with WASD, then pres
 
 On the branch after the Mac playtest, hold **X** to paint a priority zone and **C** to erase. Aim with the trackpad or pan with WASD. A remapped scoop or bale key can change the shortcut shown in Command view. In the ZIP use left and right drag for these two actions.
 
+On the branch, try panning with WASD and then sliding one finger slowly across the trackpad. The target should move from the center to the pointer. If you assign keyboard shortcuts to Zoom in and Zoom out in Settings, try them with the map open. Close the map with **M** and check that your view of the yard stayed at the same distance.
+
 ## Good things to try in a first session
 
 - Watch the intro (Space skips it). Clean your first hex, press a bale, and sell it on the scale.

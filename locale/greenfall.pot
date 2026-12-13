@@ -869,7 +869,7 @@ msgstr ""
 msgid "Wake the %s (%s)"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:351 tools/ui_audit_run.gd:724
+#: planet/sites/hub_purpose.gd:351 tools/ui_audit_run.gd:731
 msgid "E   Wake the %s  (%s)"
 msgstr ""
 
@@ -1465,8 +1465,8 @@ msgstr ""
 msgid "Crew shuttle"
 msgstr ""
 
-#: robots/fabricator/bot_fabricator.gd:511 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:435
-#: tools/ui_audit_run.gd:508
+#: robots/fabricator/bot_fabricator.gd:511 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:447
+#: tools/ui_audit_run.gd:515
 msgid "On my way to work."
 msgstr ""
 
@@ -1813,15 +1813,15 @@ msgid_plural "Your robots here cleaned %d hexes and earned %s."
 msgstr[0] ""
 msgstr[1] ""
 
-#: robots/sphere/sphere_command.gd:439
+#: robots/sphere/sphere_command.gd:451
 msgid "Already assigned."
 msgstr ""
 
-#: robots/sphere/sphere_command.gd:441
+#: robots/sphere/sphere_command.gd:453
 msgid "Pick a block with work for this robot."
 msgstr ""
 
-#: robots/sphere/sphere_command.gd:443
+#: robots/sphere/sphere_command.gd:455
 msgid "No available robot can reach this block."
 msgstr ""
 
@@ -2919,11 +2919,11 @@ msgstr ""
 msgid "For orbit we need a stronger frame, guidance, a fuel cell and thrusters. One short hop at a time."
 msgstr ""
 
-#: story/wren.gd:282
+#: story/wren.gd:287
 msgid "I can hear your crew from orbit, Lumi. The yard scale just rang."
 msgstr ""
 
-#: story/wren.gd:291
+#: story/wren.gd:296
 msgid "Remember that first blade of grass, Lumi? Look at your map now [%s]."
 msgstr ""
 
@@ -4510,7 +4510,7 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: tools/ui_audit_run.gd:358 ui/locker_panel.gd:80 ui/telescope_view.gd:387
+#: tools/ui_audit_run.gd:365 ui/locker_panel.gd:80 ui/telescope_view.gd:387
 #: ui/tunes_picker.gd:328
 msgid "Close"
 msgstr ""
@@ -4770,7 +4770,7 @@ msgstr ""
 
 #: ui/bench_bots.gd:455 ui/bench_lists.gd:66 ui/bench_lists.gd:188
 #: ui/bench_lists.gd:204 ui/bench_lists.gd:226 ui/bench_lists.gd:247
-#: ui/bench_lists.gd:265 ui/hotbar.gd:377 ui/list_detail.gd:984
+#: ui/bench_lists.gd:265 ui/hotbar.gd:379 ui/list_detail.gd:984
 msgid "Level"
 msgstr ""
 
@@ -5900,7 +5900,7 @@ msgstr ""
 msgid "lantern robot"
 msgstr ""
 
-#: ui/glim_panel.gd:73 ui/globe_view.gd:1204
+#: ui/glim_panel.gd:73 ui/globe_view.gd:1208
 msgid "%s  close"
 msgstr ""
 
@@ -6045,19 +6045,11 @@ msgstr ""
 msgid "Travel between bases"
 msgstr ""
 
-#: ui/globe_view.gd:305
-msgid "Drag to turn the planet. Scroll to zoom."
-msgstr ""
-
-#: ui/globe_view.gd:305
-msgid "{@look}  turn the planet     {zoom_out}{zoom_in}  zoom"
-msgstr ""
-
 #: ui/globe_view.gd:310
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_globe}  close"
 msgstr ""
 
-#: ui/globe_view.gd:317 ui/globe_view.gd:1207
+#: ui/globe_view.gd:317 ui/globe_view.gd:1215
 msgid "Find Lumi"
 msgstr ""
 
@@ -6113,7 +6105,15 @@ msgstr ""
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr ""
 
-#: ui/globe_view.gd:1206
+#: ui/globe_view.gd:1204
+msgid "{@look}  turn the planet     {zoom_out}{zoom_in}  zoom"
+msgstr ""
+
+#: ui/globe_view.gd:1205
+msgid "Drag to turn the planet. Scroll to zoom."
+msgstr ""
+
+#: ui/globe_view.gd:1214
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr ""
 
@@ -6137,11 +6137,11 @@ msgstr ""
 msgid "PLANT"
 msgstr ""
 
-#: ui/hotbar.gd:376
+#: ui/hotbar.gd:378
 msgid "+%d XP"
 msgstr ""
 
-#: ui/hotbar.gd:394
+#: ui/hotbar.gd:396
 msgid "CORE %d%%"
 msgstr ""
 

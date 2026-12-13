@@ -869,7 +869,7 @@ msgstr "先升级火箭，再唤醒：%s"
 msgid "Wake the %s (%s)"
 msgstr "唤醒：%s（%s）"
 
-#: planet/sites/hub_purpose.gd:351 tools/ui_audit_run.gd:724
+#: planet/sites/hub_purpose.gd:351 tools/ui_audit_run.gd:731
 msgid "E   Wake the %s  (%s)"
 msgstr "E   唤醒：%s  （%s）"
 
@@ -1467,8 +1467,8 @@ msgstr "还不行。"
 msgid "Crew shuttle"
 msgstr "机器人班车"
 
-#: robots/fabricator/bot_fabricator.gd:511 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:435
-#: tools/ui_audit_run.gd:508
+#: robots/fabricator/bot_fabricator.gd:511 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:447
+#: tools/ui_audit_run.gd:515
 msgid "On my way to work."
 msgstr "正在去干活的路上。"
 
@@ -1809,15 +1809,15 @@ msgid "Your robots here cleaned %d hex and earned %s."
 msgid_plural "Your robots here cleaned %d hexes and earned %s."
 msgstr[0] "这里的机器人清理了 %d 个六角格，赚了 %s。"
 
-#: robots/sphere/sphere_command.gd:439
+#: robots/sphere/sphere_command.gd:451
 msgid "Already assigned."
 msgstr "已分配任务。"
 
-#: robots/sphere/sphere_command.gd:441
+#: robots/sphere/sphere_command.gd:453
 msgid "Pick a block with work for this robot."
 msgstr "请为这个机器人选择有活可干的街区。"
 
-#: robots/sphere/sphere_command.gd:443
+#: robots/sphere/sphere_command.gd:455
 msgid "No available robot can reach this block."
 msgstr "空闲的机器人都无法到达这个街区。"
 
@@ -2924,11 +2924,11 @@ msgstr "Lumi？找到你了。Verdance 的引力比我算的还要强。"
 msgid "For orbit we need a stronger frame, guidance, a fuel cell and thrusters. One short hop at a time."
 msgstr "要进入轨道，我们还需要加固机架、制导系统、燃料电池和推进器。先飞短途，一件件凑齐。"
 
-#: story/wren.gd:282
+#: story/wren.gd:287
 msgid "I can hear your crew from orbit, Lumi. The yard scale just rang."
 msgstr "Lumi，我在轨道上都能听见你的队伍干活。刚才基地的秤响了一声。"
 
-#: story/wren.gd:291
+#: story/wren.gd:296
 msgid "Remember that first blade of grass, Lumi? Look at your map now [%s]."
 msgstr "Lumi，还记得最初那棵小草吗？快看看现在的地图 [%s]。"
 
@@ -4501,7 +4501,7 @@ msgstr "删除并开始"
 msgid "Settings"
 msgstr "设置"
 
-#: tools/ui_audit_run.gd:358 ui/locker_panel.gd:80 ui/telescope_view.gd:387
+#: tools/ui_audit_run.gd:365 ui/locker_panel.gd:80 ui/telescope_view.gd:387
 #: ui/tunes_picker.gd:328
 msgid "Close"
 msgstr "关闭"
@@ -4760,7 +4760,7 @@ msgstr "继承等级"
 
 #: ui/bench_bots.gd:455 ui/bench_lists.gd:66 ui/bench_lists.gd:188
 #: ui/bench_lists.gd:204 ui/bench_lists.gd:226 ui/bench_lists.gd:247
-#: ui/bench_lists.gd:265 ui/hotbar.gd:377 ui/list_detail.gd:984
+#: ui/bench_lists.gd:265 ui/hotbar.gd:379 ui/list_detail.gd:984
 msgid "Level"
 msgstr "等级"
 
@@ -5890,7 +5890,7 @@ msgstr "JUNO"
 msgid "lantern robot"
 msgstr "灯笼机器人"
 
-#: ui/glim_panel.gd:73 ui/globe_view.gd:1204
+#: ui/glim_panel.gd:73 ui/globe_view.gd:1208
 msgid "%s  close"
 msgstr "%s  关闭"
 
@@ -6035,19 +6035,11 @@ msgstr "太阳系"
 msgid "Travel between bases"
 msgstr "在基地间旅行"
 
-#: ui/globe_view.gd:305
-msgid "Drag to turn the planet. Scroll to zoom."
-msgstr "拖动可以转动星球。滚动可以缩放。"
-
-#: ui/globe_view.gd:305
-msgid "{@look}  turn the planet     {zoom_out}{zoom_in}  zoom"
-msgstr "{@look}  转动星球     {zoom_out}{zoom_in}  缩放"
-
 #: ui/globe_view.gd:310
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_globe}  close"
 msgstr "[k]拖动旋转   ·   滚动缩放   ·   [/k][p]{@look}  旋转     {zoom_out}{zoom_in}  缩放     {@dpad}  发射列表     [/p]{open_globe}  关闭"
 
-#: ui/globe_view.gd:317 ui/globe_view.gd:1207
+#: ui/globe_view.gd:317 ui/globe_view.gd:1215
 msgid "Find Lumi"
 msgstr "找到 Lumi"
 
@@ -6103,7 +6095,15 @@ msgstr "基地周围的土地已清理干净"
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "的星球已收复  ·  %s / %s 个陆地六角格"
 
-#: ui/globe_view.gd:1206
+#: ui/globe_view.gd:1204
+msgid "{@look}  turn the planet     {zoom_out}{zoom_in}  zoom"
+msgstr "{@look}  转动星球     {zoom_out}{zoom_in}  缩放"
+
+#: ui/globe_view.gd:1205
+msgid "Drag to turn the planet. Scroll to zoom."
+msgstr "拖动可以转动星球。滚动可以缩放。"
+
+#: ui/globe_view.gd:1214
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr "[k]拖动旋转   ·   滚动缩放   ·   [/k][p]{@look}  旋转     {zoom_out}{zoom_in}  缩放     [/p]{open_globe}  关闭"
 
@@ -6127,11 +6127,11 @@ msgstr "铲子"
 msgid "PLANT"
 msgstr "种植"
 
-#: ui/hotbar.gd:376
+#: ui/hotbar.gd:378
 msgid "+%d XP"
 msgstr "+%d 经验"
 
-#: ui/hotbar.gd:394
+#: ui/hotbar.gd:396
 msgid "CORE %d%%"
 msgstr "核心 %d%%"
 

@@ -869,7 +869,7 @@ msgstr "ロケットを強化してから起こそう：%s"
 msgid "Wake the %s (%s)"
 msgstr "起こそう：%s（%s）"
 
-#: planet/sites/hub_purpose.gd:351 tools/ui_audit_run.gd:724
+#: planet/sites/hub_purpose.gd:351 tools/ui_audit_run.gd:731
 msgid "E   Wake the %s  (%s)"
 msgstr "E   起こす：%s  （%s）"
 
@@ -1467,8 +1467,8 @@ msgstr "まだだめ。"
 msgid "Crew shuttle"
 msgstr "ロボシャトル"
 
-#: robots/fabricator/bot_fabricator.gd:511 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:435
-#: tools/ui_audit_run.gd:508
+#: robots/fabricator/bot_fabricator.gd:511 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:447
+#: tools/ui_audit_run.gd:515
 msgid "On my way to work."
 msgstr "仕事に向かっている。"
 
@@ -1809,15 +1809,15 @@ msgid "Your robots here cleaned %d hex and earned %s."
 msgid_plural "Your robots here cleaned %d hexes and earned %s."
 msgstr[0] "ここのロボットが%dヘックスを片づけ、%sをかせいだ。"
 
-#: robots/sphere/sphere_command.gd:439
+#: robots/sphere/sphere_command.gd:451
 msgid "Already assigned."
 msgstr "担当が決まっているよ。"
 
-#: robots/sphere/sphere_command.gd:441
+#: robots/sphere/sphere_command.gd:453
 msgid "Pick a block with work for this robot."
 msgstr "このロボットが働ける区画を選ぼう。"
 
-#: robots/sphere/sphere_command.gd:443
+#: robots/sphere/sphere_command.gd:455
 msgid "No available robot can reach this block."
 msgstr "この区画に行けるロボットは今いないよ。"
 
@@ -2924,11 +2924,11 @@ msgstr "Lumi？ そこにいたんだね。Verdanceの重力は計算よりも�
 msgid "For orbit we need a stronger frame, guidance, a fuel cell and thrusters. One short hop at a time."
 msgstr "軌道に乗るには強化フレーム、誘導システム、燃料電池、スラスターが必要だよ。短い距離を飛んで一つずつ集めよう。"
 
-#: story/wren.gd:282
+#: story/wren.gd:287
 msgid "I can hear your crew from orbit, Lumi. The yard scale just rang."
 msgstr "軌道上まで仲間の音が届いたよ、Lumi。今、ヤードのはかりが鳴った。"
 
-#: story/wren.gd:291
+#: story/wren.gd:296
 msgid "Remember that first blade of grass, Lumi? Look at your map now [%s]."
 msgstr "Lumi、最初の草の芽を覚えてる？ 今の地図を見てみて [%s]。"
 
@@ -4501,7 +4501,7 @@ msgstr "消去して始める"
 msgid "Settings"
 msgstr "設定"
 
-#: tools/ui_audit_run.gd:358 ui/locker_panel.gd:80 ui/telescope_view.gd:387
+#: tools/ui_audit_run.gd:365 ui/locker_panel.gd:80 ui/telescope_view.gd:387
 #: ui/tunes_picker.gd:328
 msgid "Close"
 msgstr "閉じる"
@@ -4760,7 +4760,7 @@ msgstr "引き継いだレベル"
 
 #: ui/bench_bots.gd:455 ui/bench_lists.gd:66 ui/bench_lists.gd:188
 #: ui/bench_lists.gd:204 ui/bench_lists.gd:226 ui/bench_lists.gd:247
-#: ui/bench_lists.gd:265 ui/hotbar.gd:377 ui/list_detail.gd:984
+#: ui/bench_lists.gd:265 ui/hotbar.gd:379 ui/list_detail.gd:984
 msgid "Level"
 msgstr "レベル"
 
@@ -5890,7 +5890,7 @@ msgstr "JUNO"
 msgid "lantern robot"
 msgstr "ランタンのロボット"
 
-#: ui/glim_panel.gd:73 ui/globe_view.gd:1204
+#: ui/glim_panel.gd:73 ui/globe_view.gd:1208
 msgid "%s  close"
 msgstr "%s  閉じる"
 
@@ -6035,19 +6035,11 @@ msgstr "太陽系"
 msgid "Travel between bases"
 msgstr "基地間を移動"
 
-#: ui/globe_view.gd:305
-msgid "Drag to turn the planet. Scroll to zoom."
-msgstr "ドラッグで星を回す。スクロールでズーム。"
-
-#: ui/globe_view.gd:305
-msgid "{@look}  turn the planet     {zoom_out}{zoom_in}  zoom"
-msgstr "{@look}  星を回す     {zoom_out}{zoom_in}  ズーム"
-
 #: ui/globe_view.gd:310
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_globe}  close"
 msgstr "[k]ドラッグで回転   ·   スクロールでズーム   ·   [/k][p]{@look}  回転     {zoom_out}{zoom_in}  ズーム     {@dpad}  発射リスト     [/p]{open_globe}  閉じる"
 
-#: ui/globe_view.gd:317 ui/globe_view.gd:1207
+#: ui/globe_view.gd:317 ui/globe_view.gd:1215
 msgid "Find Lumi"
 msgstr "Lumi をさがす"
 
@@ -6103,7 +6095,15 @@ msgstr "基地のまわりの地面がきれいになった"
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "の土地を取り戻した  ·  陸のヘックス %s / %s"
 
-#: ui/globe_view.gd:1206
+#: ui/globe_view.gd:1204
+msgid "{@look}  turn the planet     {zoom_out}{zoom_in}  zoom"
+msgstr "{@look}  星を回す     {zoom_out}{zoom_in}  ズーム"
+
+#: ui/globe_view.gd:1205
+msgid "Drag to turn the planet. Scroll to zoom."
+msgstr "ドラッグで星を回す。スクロールでズーム。"
+
+#: ui/globe_view.gd:1214
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr "[k]ドラッグで回転   ·   スクロールでズーム   ·   [/k][p]{@look}  回転     {zoom_out}{zoom_in}  ズーム     [/p]{open_globe}  閉じる"
 
@@ -6127,11 +6127,11 @@ msgstr "すくう"
 msgid "PLANT"
 msgstr "植える"
 
-#: ui/hotbar.gd:376
+#: ui/hotbar.gd:378
 msgid "+%d XP"
 msgstr "+%d XP"
 
-#: ui/hotbar.gd:394
+#: ui/hotbar.gd:396
 msgid "CORE %d%%"
 msgstr "コア %d%%"
 

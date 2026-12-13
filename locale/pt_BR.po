@@ -870,7 +870,7 @@ msgstr "Melhore o foguete e depois desperte: %s"
 msgid "Wake the %s (%s)"
 msgstr "Desperte: %s (%s)"
 
-#: planet/sites/hub_purpose.gd:351 tools/ui_audit_run.gd:724
+#: planet/sites/hub_purpose.gd:351 tools/ui_audit_run.gd:731
 msgid "E   Wake the %s  (%s)"
 msgstr "E   Despertar: %s  (%s)"
 
@@ -1470,8 +1470,8 @@ msgstr "Ainda não."
 msgid "Crew shuttle"
 msgstr "Transporte de robôs"
 
-#: robots/fabricator/bot_fabricator.gd:511 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:435
-#: tools/ui_audit_run.gd:508
+#: robots/fabricator/bot_fabricator.gd:511 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:447
+#: tools/ui_audit_run.gd:515
 msgid "On my way to work."
 msgstr "A caminho do trabalho."
 
@@ -1818,15 +1818,15 @@ msgid_plural "Your robots here cleaned %d hexes and earned %s."
 msgstr[0] "Seus robôs daqui limparam %d hexágono e ganharam %s."
 msgstr[1] "Seus robôs daqui limparam %d hexágonos e ganharam %s."
 
-#: robots/sphere/sphere_command.gd:439
+#: robots/sphere/sphere_command.gd:451
 msgid "Already assigned."
 msgstr "Já recebeu a tarefa."
 
-#: robots/sphere/sphere_command.gd:441
+#: robots/sphere/sphere_command.gd:453
 msgid "Pick a block with work for this robot."
 msgstr "Escolha uma quadra com trabalho para este robô."
 
-#: robots/sphere/sphere_command.gd:443
+#: robots/sphere/sphere_command.gd:455
 msgid "No available robot can reach this block."
 msgstr "Nenhum robô livre consegue chegar aqui."
 
@@ -2933,11 +2933,11 @@ msgstr "Lumi? Aí está você. A gravidade de Verdance é maior do que calculei.
 msgid "For orbit we need a stronger frame, guidance, a fuel cell and thrusters. One short hop at a time."
 msgstr "Pra entrar em órbita, precisamos de uma estrutura reforçada, um sistema de orientação, uma célula de combustível e propulsores. Um voo curto de cada vez."
 
-#: story/wren.gd:282
+#: story/wren.gd:287
 msgid "I can hear your crew from orbit, Lumi. The yard scale just rang."
 msgstr "Ouço sua equipe daqui da órbita, Lumi. A balança do pátio acabou de tocar."
 
-#: story/wren.gd:291
+#: story/wren.gd:296
 msgid "Remember that first blade of grass, Lumi? Look at your map now [%s]."
 msgstr "Lembra daquela primeira folhinha de grama, Lumi? Olha o mapa agora [%s]."
 
@@ -4524,7 +4524,7 @@ msgstr "Apagar e começar"
 msgid "Settings"
 msgstr "Configurações"
 
-#: tools/ui_audit_run.gd:358 ui/locker_panel.gd:80 ui/telescope_view.gd:387
+#: tools/ui_audit_run.gd:365 ui/locker_panel.gd:80 ui/telescope_view.gd:387
 #: ui/tunes_picker.gd:328
 msgid "Close"
 msgstr "Fechar"
@@ -4784,7 +4784,7 @@ msgstr "Níveis herdados"
 
 #: ui/bench_bots.gd:455 ui/bench_lists.gd:66 ui/bench_lists.gd:188
 #: ui/bench_lists.gd:204 ui/bench_lists.gd:226 ui/bench_lists.gd:247
-#: ui/bench_lists.gd:265 ui/hotbar.gd:377 ui/list_detail.gd:984
+#: ui/bench_lists.gd:265 ui/hotbar.gd:379 ui/list_detail.gd:984
 msgid "Level"
 msgstr "Nível"
 
@@ -5917,7 +5917,7 @@ msgstr "JUNO"
 msgid "lantern robot"
 msgstr "robô lanterna"
 
-#: ui/glim_panel.gd:73 ui/globe_view.gd:1204
+#: ui/glim_panel.gd:73 ui/globe_view.gd:1208
 msgid "%s  close"
 msgstr "%s  fechar"
 
@@ -6062,19 +6062,11 @@ msgstr "Sistema solar"
 msgid "Travel between bases"
 msgstr "Viajar entre bases"
 
-#: ui/globe_view.gd:305
-msgid "Drag to turn the planet. Scroll to zoom."
-msgstr "Arraste para girar o planeta. Role para dar zoom."
-
-#: ui/globe_view.gd:305
-msgid "{@look}  turn the planet     {zoom_out}{zoom_in}  zoom"
-msgstr "{@look}  girar o planeta     {zoom_out}{zoom_in}  zoom"
-
 #: ui/globe_view.gd:310
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_globe}  close"
 msgstr "[k]Arraste para girar   ·   Role para dar zoom   ·   [/k][p]{@look}  girar     {zoom_out}{zoom_in}  zoom     {@dpad}  lista de voos     [/p]{open_globe}  fechar"
 
-#: ui/globe_view.gd:317 ui/globe_view.gd:1207
+#: ui/globe_view.gd:317 ui/globe_view.gd:1215
 msgid "Find Lumi"
 msgstr "Achar Lumi"
 
@@ -6130,7 +6122,15 @@ msgstr "do chão em volta das suas bases está limpo"
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "do planeta recuperado  ·  %s de %s hexágonos de terra"
 
-#: ui/globe_view.gd:1206
+#: ui/globe_view.gd:1204
+msgid "{@look}  turn the planet     {zoom_out}{zoom_in}  zoom"
+msgstr "{@look}  girar o planeta     {zoom_out}{zoom_in}  zoom"
+
+#: ui/globe_view.gd:1205
+msgid "Drag to turn the planet. Scroll to zoom."
+msgstr "Arraste para girar o planeta. Role para dar zoom."
+
+#: ui/globe_view.gd:1214
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr "[k]Arraste para girar   ·   Role para dar zoom   ·   [/k][p]{@look}  girar     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  fechar"
 
@@ -6154,11 +6154,11 @@ msgstr "PÁ"
 msgid "PLANT"
 msgstr "PLANTAR"
 
-#: ui/hotbar.gd:376
+#: ui/hotbar.gd:378
 msgid "+%d XP"
 msgstr "+%d XP"
 
-#: ui/hotbar.gd:394
+#: ui/hotbar.gd:396
 msgid "CORE %d%%"
 msgstr "NÚCLEO %d%%"
 

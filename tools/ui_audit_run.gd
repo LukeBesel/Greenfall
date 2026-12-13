@@ -238,7 +238,13 @@ func _play_pass(cfg: String) -> void:
 			goals.expanded = expand
 		var c2: String = cfg + (" goals+" if expand else "")
 		hud.set("prompt_override", "E   " + TranslationServer.translate("E   open locker").substr(4))  # [v9d] a prompt and a line at once
+		# The same synthetic line is sampled at every size. show_now
+		# starts it synchronously. Keep these samples out of the live
+		# radio window so later layouts get a real line to measure too.
+		var starts := subs._starts
+		subs._starts = []
 		subs.show_now(tr(LONG_LINE), "wren")
+		subs._starts = starts
 		await _frames(40)
 		_check_play(c2, hud, cam, patch, subs, goals)
 		subs.clear()
@@ -260,8 +266,9 @@ func _check_play(cfg: String, hud: Node, cam: SphereCam, patch: Node3D, subs: Su
 		print("[ui-audit] play %s view %dx%d lumi %s pill %s goals %s" % [cfg, roundi(view.size.x), roundi(view.size.y), _r(lr), _r(pill), _r(gr)])
 	if lr.size.y < 1.0:
 		_report(cfg, "missing", "Lumi", "not on screen")
-	if not subs.pill().visible or subs.pill().modulate.a < 0.5:
+	if not subs.pill().is_visible_in_tree() or subs.pill().modulate.a < 0.5 or subs.hushed() or subs.current_text().is_empty():
 		_report(cfg, "hidden", "subtitle", "the line is not showing")
+		return  # Its last rectangle belongs to a different viewport.
 	if not view.encloses(pill):
 		_report(cfg, "offscreen", "subtitle", _r(pill))
 	if pill.intersects(lr):
@@ -287,7 +294,7 @@ func _check_play(cfg: String, hud: Node, cam: SphereCam, patch: Node3D, subs: Su
 			_report(cfg, "offplace", "key hints mid-screen", "hints %s view %dx%d" % [_r(kr), roundi(view.size.x), roundi(view.size.y)])
 	if hb and hb.is_visible_in_tree():
 		var ink: Rect2 = hb.get_global_rect().grow_side(SIDE_TOP, -14.0)
-		if pill.intersects(ink) and hb.self_modulate.a > 0.5:
+		if pill.intersects(ink) and hb.modulate.a * hb.self_modulate.a > 0.5:
 			_report(cfg, "covers", "subtitle over the hotbar (not dimmed)", "hotbar %s" % _r(ink))
 
 

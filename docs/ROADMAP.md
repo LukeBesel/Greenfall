@@ -2,6 +2,8 @@
 
 ## Active route · December 11–13
 
+[MacBook controls](qa/verdance_opening.md#slow-trackpad-movement-and-the-map) should follow deliberate trackpad movement after WASD and keep the yard camera still during map zoom. Check the small Build list and the station’s Buy and Max buttons at 150% scale.
+
 [Return flights and hiring](qa/verdance_reach.md#the-first-survey-on-return) need a player check with both eight and ten personal sales. Confirm the town Juno names, revisit a half-finished yard and check that the first hire has local work. Look for a spare Multibot covering the final bale before a new payment.
 
 [The keyboard round trip](PACING.md#keyboard-and-trackpad-controls-through-six-bases) reached the flight gate in 110.8 game minutes and returned with 41 workers. Check real Mac controls, the priority delivery, the time to reach the gate and whether the flight reward is clear. Count each direct goal receipt once in the clarity log even if the subtitle waits.

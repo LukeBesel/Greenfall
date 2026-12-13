@@ -19,6 +19,19 @@ buildings. Each save matched the map at the time of landing or repair.
 | Last Bus | 117.8 | 4 | 36 s | 12 | 610,000 and 160 |
 | Lighthouse | 122.6 | 4 | 27 s | 10 | 2,500,000 and 230 |
 | Tower Crane | 128.1 | 4 | 30 s | 12 | 9,800,000 and 320 |
+| Hill Tank | 134.3 | 4 | 30 s | 13 | 39,000,000 and 440 |
+
+The last leg landed with 64 workers, 43 built automatically, and a Haul
+Bug at 78%. The Cradle answered during cleanup. After the repair all
+ten towns were awake and both the map and the save showed 2,884 of
+8,586 blocks. The next card asked for 35%. The guide reported no faults.
+
+The first run hit 32 of 33 press cues. One appeared with only 507 ms
+left when a message cleared. A countdown now has to be visible after
+the HUD settles to continue on the next frame. Replaying from Crane
+Court with the same 520 ms reaction hit all 34 cues. This is a scripted
+timing check. On a laptop, try pressing C through the Cradle exchange
+and check the first prompt after dialogue clears.
 
 The [story tests](../../tests/test_story_arc.gd) also cover a different
 route. Finish the starter jobs before the survey. A personal challenge

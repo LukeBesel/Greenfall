@@ -145,6 +145,40 @@ The [Command tests](../../tests/test_v8bot.gd) exercise these inputs with
 a staged crew. The layout audit runs keyboard, PlayStation and named
 worker replies with an event active at five resolutions and four scales.
 
+### Slow trackpad movement and the map
+
+In Command view, pan with W and then move the pointer slowly toward a
+different dirty block. The outline should follow that block. Use X to
+paint and C to erase, then V to send a worker. Check the new target
+after each action. A small motion back and forth should leave the
+reticle centered. A click should select the pointer location immediately.
+
+Assign = and − to Zoom in and Zoom out in Settings. Check both keys
+in the yard and on the globe, first on a new profile and again after
+turning the globe. The map should show the new keys. One press changes
+the globe by one step. Closing the map should reveal the original yard
+view. Try this alongside pinch, scroll and finding Lumi.
+
+The English HUD audit checked 18 subtitle placements at 1280 × 800,
+1440 × 900 and 1500 × 1000 at 100%, 125% and 150%. All 18 passed with
+the caption visible and the level bar out of the way. Each sample gets
+a fresh speech budget. In play, lines still have to wait their turn.
+
+### Checking the workbench on a small screen
+
+The 720p [station audit](../../tools/audit_fabricator.gd) ran with
+`--stations` in seven languages at 100%, 125% and 150%. It reached 168
+controls across the 21 layouts, including Buy and Max on each of the
+three station cards. The 463 checks passed.
+
+A separate headless [layout audit](../../tools/ui_audit_run.gd) used
+`--stations --route=2 --bench-all --ui-audit --ui-audit-rows` with
+`--ui-audit-screens=workbench --ui-audit-sizes=1280x720,1500x1000`
+and `--ui-audit-scales=1.5 --ui-audit-locales=en,de,ja`. In English,
+German and Japanese the checks opened 252 of 252 rows across both
+window sizes with zero reported issues. This checks geometry and focus.
+Check readability on a physical display separately.
+
 ## From the first driver to the Workshop
 
 ### Two optional hires

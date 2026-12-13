@@ -260,6 +260,8 @@ func _process(delta: float) -> void:
 	_using_prompt = borrowed
 	_press_visible = offer and (modulate.a >= 0.5 or borrowed)
 	_offered_fill = patch.compartment.reserved_fill() if _press_visible else -1.0
+	if _press_visible and is_inside_tree():
+		_verify_press_offer.call_deferred()
 	if _lvl_t > 0.0 and _restore_delay <= 0.0:
 		var floor_s := 2.9 if DevHooks.has("lumi-levelup") else 0.0
 		_lvl_t = maxf(floor_s, _lvl_t - delta)
@@ -689,6 +691,14 @@ func _can_borrow_prompt() -> bool:
 	var speech := Subtitles.current
 	return not is_instance_valid(speech) or not speech.pill() or not speech.pill().is_visible_in_tree() \
 		or not badge.grow(5).intersects(speech.pill().get_global_rect())
+
+
+## Speech and the interaction line can move after this bar processes.
+## Only carry a countdown forward if its badge survived final placement.
+func _verify_press_offer() -> void:
+	if _press_visible and not press_on_screen():
+		_press_visible = false
+		_offered_fill = -1.0
 
 
 func press_on_screen() -> bool:

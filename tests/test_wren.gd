@@ -31,6 +31,23 @@ func test_wake_when_the_signal_tower_goes_up() -> void:  # [onboard] was: on the
 	assert_string_contains(str(wren._queue[0]["text"]), "Lumi")  # the first line after the tower greets Lumi
 
 
+func test_ark_gifts_use_each_line_once_per_signal_stage_across_continue() -> void:
+	GameState.flags["signal_tower"] = 2
+	wren.say("ark_wave", 1.0, true)
+	wren.say("ark_wave", 1.0, true)
+	assert_eq(wren.queued(), 2)
+	assert_ne(wren._queue[0].text, wren._queue[1].text)
+	GameState.flags = JSON.parse_string(JSON.stringify(GameState.flags))
+	var resumed := Wren.new()
+	add_child_autofree(resumed)
+	resumed.say("ark_wave", 1.0, true)
+	assert_eq(resumed.queued(), 0, "the next gift can announce its own count")
+	GameState.flags["signal_tower"] = 3
+	resumed.say("ark_wave", 1.0, true)
+	resumed.say("ark_wave", 1.0, true)
+	assert_eq(resumed.queued(), 1, "a stronger signal has a new line")
+
+
 func test_first_natural_green_answers_wren_once_after_contact() -> void:
 	var old_planet := PlanetCfg.current
 	var old_grow := AutoGrow.force

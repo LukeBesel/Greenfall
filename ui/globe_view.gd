@@ -302,7 +302,7 @@ func _ready() -> void:
 	_big = UITheme.label("", 24, CREAM)
 	_big.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	tv.add_child(_big)
-	_first_hint = PromptLabel.new("[k]" + tr("Drag to turn the planet. Scroll to zoom.") + "[/k][p]" + tr("{@look}  turn the planet     {zoom_out}{zoom_in}  zoom") + "[/p]", 17, CREAM)
+	_first_hint = PromptLabel.new("", 17, CREAM)
 	_first_hint.name = "FirstHint"
 	_first_hint.align_center = true
 	_first_hint.visible = false
@@ -1198,10 +1198,18 @@ func _hide_first_hint() -> void:
 ## is up, the small line only says how to close; after it, drag / wheel / close; Find Lumi's key
 ## stands on its button, not in the line as well.
 func _sync_hint() -> void:
-	if travel_in_map or _hint == null:
+	if _hint == null:
 		return
-	if _first_hint != null and _first_hint.visible:
-		_hint.set_template(tr("%s  close") % "{open_globe}")
+	var keys := Settings.binding("zoom_in", false) is InputEventKey or Settings.binding("zoom_out", false) is InputEventKey
+	var controls := tr("{@look}  turn the planet     {zoom_out}{zoom_in}  zoom")
+	_first_hint.set_template(controls if keys else "[k]" + tr("Drag to turn the planet. Scroll to zoom.") + "[/k][p]" + controls + "[/p]")
+	if travel_in_map:
+		return
+	var close_key := tr("%s  close") % "{open_globe}"
+	if _first_hint.visible:
+		_hint.set_template(close_key)
+	elif keys:
+		_hint.set_template(controls + "     " + close_key)
 	else:
 		_hint.set_template(tr("[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"))
 	_find_btn.text = "%s   %s" % [tr("Find Lumi"), Settings.glyph("lens_view")]
@@ -1243,6 +1251,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			return
 		close_view()
+		get_viewport().set_input_as_handled()
+	elif event is InputEventKey and (event.is_action_pressed("zoom_in") or event.is_action_pressed("zoom_out")):
+		_zoom_by(0.9 if event.is_action_pressed("zoom_in") else 1.1)
 		get_viewport().set_input_as_handled()
 	# (Controller spin / zoom: polled in _process.)
 

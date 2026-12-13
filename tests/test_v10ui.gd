@@ -455,6 +455,47 @@ func test_map_root_reads_the_mouse_itself() -> void:
 	assert_eq(g._root.mouse_filter, Control.MOUSE_FILTER_STOP, "and keeps them from the game behind")
 
 
+func test_globe_shows_and_consumes_rebound_zoom_keys() -> void:
+	var old_in := InputMap.action_get_events("zoom_in")
+	var old_out := InputMap.action_get_events("zoom_out")
+	var pad := Settings.last_input_pad
+	var flags := GameState.flags
+	GameState.flags = flags.duplicate()
+	Settings.last_input_pad = false
+	Settings.set_binding("zoom_in", Settings._key(KEY_EQUAL))
+	Settings.set_binding("zoom_out", Settings._key(KEY_MINUS))
+	var yard := SphereCam.new()
+	add_child_autofree(yard)
+	var distance := yard.distance
+	var g := GlobeView.new()
+	g.travel_in_map = false
+	g.planet = PlanetData.new()
+	add_child_autofree(g)
+	g._root.visible = true
+	g.is_open = true
+	for first: bool in [true, false]:
+		g._first_hint.visible = first
+		g._sync_hint()
+		var line := g._first_hint if first else g._hint
+		assert_has(line._parts, ["glyph", "zoom_in"])
+		assert_has(line._parts, ["glyph", "zoom_out"])
+		assert_has(g._hint._parts, ["glyph", "open_globe"])
+	for code: Key in [KEY_EQUAL, KEY_MINUS]:
+		var before := g._zoom_to
+		for down: bool in [true, false]:
+			var key := Settings._key(code)
+			key.pressed = down
+			get_viewport().push_input(key, true)
+		assert_almost_eq(g._zoom_to, before * (0.9 if code == KEY_EQUAL else 1.1), 0.001)
+		assert_eq(yard.distance, distance, "the same key must not zoom the yard underneath")
+	g.is_open = false
+	Settings._set_events("zoom_in", old_in)
+	Settings._set_events("zoom_out", old_out)
+	Settings.last_input_pad = pad
+	GameState.flags = flags
+	await get_tree().process_frame  # Allow the first-use glyphs to retire.
+
+
 func test_title_has_no_new_game_button() -> void:
 	var src: String = FileAccess.get_file_as_string("res://ui/main_menu.gd") + FileAccess.get_file_as_string("res://ui/profile_picker.gd")
 	assert_false(src.contains("tr(\"New Game\")"), "no New Game button on the title or the Profiles page")

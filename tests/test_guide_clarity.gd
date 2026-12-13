@@ -2034,6 +2034,24 @@ class QuietAudit extends ClarityLog:
 		pass
 
 
+func test_clarity_log_matches_the_map_shortcut_in_the_cradle_message() -> void:
+	var previous := Subtitles.current
+	var bar: Subtitles = autofree(Subtitles.new())
+	Subtitles.current = bar
+	var audit := QuietAudit.new()
+	add_child_autofree(audit)
+	audit.set_process(false)
+	var notice := "Check the solar map ({open_globe}) to see which worlds still need you."
+	EventBus.toast.emit(notice, "story")
+	assert_eq(audit._toasts, 1)
+	var shown := Objectives.glyphs(notice)
+	assert_ne(shown, notice)
+	bar._cur = {"speaker": "toast:story", "notice": shown, "text": "Check the solar map"}
+	audit._bar_toast()
+	assert_eq(audit._toasts, 1, "the HUD substituted a key on the original notice")
+	Subtitles.current = previous
+
+
 func test_clarity_log_counts_a_direct_goal_once_across_request_and_display() -> void:
 	var audit: QuietAudit = autofree(QuietAudit.new())
 	var previous := Subtitles.current

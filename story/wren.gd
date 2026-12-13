@@ -216,12 +216,17 @@ func say(trigger: String, chance: float = 1.0, important: bool = false, vars: Di
 	if pool.is_empty():
 		return
 	var used_key: String = "wren_used_%s_%d" % [trigger, st]
-	var used: Array = GameState.flags.get(used_key, [])
+	# JSON restores indices as floats, but Array membership compares types.
+	var used: Array = GameState.flags.get(used_key, []).map(func(n: Variant) -> int: return int(n))
 	var options: Array = []
 	for i: int in pool.size():
 		if not (i in used):
 			options.append(i)
 	if options.is_empty():
+		# A large crew can plant several waves a minute. The gift still
+		# carries the count. Save the radio for a new signal stage.
+		if trigger == "ark_wave":
+			return
 		used = []
 		options = range(pool.size())
 	var pick: int = options[randi() % options.size()]

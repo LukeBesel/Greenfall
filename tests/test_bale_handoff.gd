@@ -204,6 +204,23 @@ func test_live_hand_press_can_borrow_the_prompt_during_speech_without_restoring_
 	assert_eq(bar.modulate.a, 0.0, "the XP and Core dock stays hidden")
 	assert_true(bar.press_on_screen())
 	assert_true(prompt.press_painter.is_valid())
+	# At 4x the radio can take the whole first frame before the player
+	# has a chance to see the borrowed badge. A new offer needs full lead.
+	player._scoop_timer = 0.640
+	bar._process(0.016)
+	var clear := prompt.global_position
+	prompt.global_position = radio.pill().get_global_rect().get_center() - prompt.size * 0.5
+	assert_false(bar.press_on_screen())
+	bar._verify_press_offer()
+	assert_false(bar._press_visible)
+	prompt.global_position = clear
+	player._scoop_timer = 0.507
+	bar._process(0.016)
+	assert_false(bar.press_on_screen(), "an obscured first frame cannot start a late offer")
+	player._scoop_timer = 0.640
+	bar._process(0.016)
+	assert_true(bar.press_on_screen(), "a fresh offer with enough lead can start")
+	await get_tree().process_frame
 	player._scoop_timer = 0.12
 	bar._process(0.016)
 	assert_true(bar.press_on_screen(), "the same live check can finish counting down")
