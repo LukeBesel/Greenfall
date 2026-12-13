@@ -1,0 +1,46 @@
+[vd32] revision: c11b84d9
+[vd32] FORCED: tutorial done, bench ok, Bot Bay built (visible true), baler 1, carry_stack lvl 1 -> carry cap 2, cubes 0, parts 30 (Scoopie costs 150 cubes + 30 parts), sell factor 0.312
+[vd32] places (site m): Bay E spot (6.0, 7.6), scale (-8.0, 2.0), bench (-8.0, 7.5), bin (-8.0, -1.3), free spot (6.0, -5.0)
+[vd32] #1 start | TARGET prompt '', HUD '', card -, beam on nothing | at site (-0.0, 0.5) | state { "carried": 0, "bay_open": false, "robots": 0, "cubes": 0.0, "sold": 0, "loose_near": 0, "crew_bales": 0 }
+[vd32]   (FORCED) a 168 bale made in front of Lumi at (6.0, -3.9)
+[vd32] #2 sale 1: pick up (before E) | TARGET prompt 'pick_up', HUD 'E   pick up bale', card -, beam on nothing | at site (6.0, -5.0) | state { "carried": 0, "bay_open": false, "robots": 0, "cubes": 0.0, "sold": 0, "loose_near": 1, "crew_bales": 0 }
+[vd32] #3 sale 1: pick up (E) | ACTUAL picked up 1 (hand 1) | then TARGET prompt 'place', HUD 'E   set bale down', card dump3, beam on nothing
+[vd32] #4 sale 1 (on the scale, FORCED stand) | ACTUAL put down 1 (hand 0), sold 1, cubes +52.5 | then TARGET prompt '', HUD '', card dump3, beam on nothing
+[vd32]   (FORCED) a 169 bale made in front of Lumi at (6.0, -3.9)
+[vd32] #5 sale 2: pick up (before E) | TARGET prompt 'pick_up', HUD 'E   pick up bale', card dump3, beam on nothing | at site (6.0, -5.0) | state { "carried": 0, "bay_open": false, "robots": 0, "cubes": 52.5, "sold": 1, "loose_near": 1, "crew_bales": 0 }
+[vd32] #6 sale 2: pick up (E) | ACTUAL picked up 1 (hand 1) | then TARGET prompt 'place', HUD 'E   set bale down', card dump3 ('Carry your bale to the scale by the bin.'), beam on nothing
+[vd32] #7 sale 2 (on the scale, FORCED stand) | ACTUAL put down 1 (hand 0), sold 1, cubes +52.8 | then TARGET prompt '', HUD '', card dump3, beam on nothing
+[vd32]   (FORCED) a 170 bale made in front of Lumi at (6.0, -3.9)
+[vd32] #8 sale 3: pick up (before E) | TARGET prompt 'pick_up', HUD 'E   pick up bale', card dump3, beam on nothing | at site (6.0, -5.0) | state { "carried": 0, "bay_open": false, "robots": 0, "cubes": 105.3125, "sold": 2, "loose_near": 1, "crew_bales": 0 }
+[vd32] #9 sale 3: pick up (E) | ACTUAL picked up 1 (hand 1) | then TARGET prompt 'place', HUD 'E   set bale down', card dump3 ('Carry your bale to the scale by the bin.'), beam on nothing
+[vd32] #10 sale 3 (on the scale, FORCED stand) | ACTUAL put down 1 (hand 0), sold 1, cubes +53.1 | then TARGET prompt '', HUD '', card dump3, beam on nothing
+[vd32] after three sales: cubes 158.4 (Scoopie needs 150): enough
+[vd32] #11 fund: open the Bay (before E) | TARGET prompt 'E   open the Bot Bay', HUD 'E   open the Bot Bay', card dump3, beam on nothing | at Bay | state { "carried": 0, "bay_open": false, "robots": 0, "cubes": 158.4375, "sold": 3, "loose_near": 0, "crew_bales": 0 }
+[vd32] #12 fund: open the Bay (E) | ACTUAL Bay screen OPENED | then TARGET prompt 'E   open the Bot Bay', HUD 'E   open the Bot Bay', card dump3, beam on nothing
+[vd32] #13 fund: Bay row build_scoopie | ACTUAL row act true; robots 0 -> 1, cubes 158.4 -> 8.4, Bay screen open false | then TARGET prompt 'E   open the Bot Bay', HUD 'E   open the Bot Bay', card dump3, beam on nothing
+[vd32]   (FORCED) a 50 bale made in front of Lumi at (6.0, -3.9)
+[vd32] #14 carry: pick up bale 1 (before E) | TARGET prompt 'pick_up', HUD 'E   pick up bale', card dump3, beam on nothing | at site (6.0, -5.0) | state { "carried": 0, "bay_open": false, "robots": 1, "cubes": 8.43750000000001, "sold": 3, "loose_near": 1, "crew_bales": 0 }
+[vd32] #15 carry: pick up bale 1 (E) | ACTUAL picked up 1 (hand 1) | then TARGET prompt 'place', HUD 'E   set bale down', card dump3, beam on nothing
+[vd32]   (FORCED) a 51 bale made in front of Lumi at (6.0, -3.9)
+[vd32] #16 carry: pick up bale 2 (before E) | TARGET prompt 'pick_up', HUD 'E   pick up bale', card dump3, beam on nothing | at site (6.0, -5.0) | state { "carried": 1, "bay_open": false, "robots": 1, "cubes": 8.43750000000001, "sold": 3, "loose_near": 1, "crew_bales": 0 }
+[vd32] #17 carry: pick up bale 2 (E) | ACTUAL picked up 1 (hand 2) | then TARGET prompt 'place', HUD 'E   set bale down', card dump3, beam on nothing
+[vd32] #18 Bay with bales, press 1 (before E) | TARGET prompt 'place', HUD 'E   set bale down', card dump3, beam on nothing | at Bay | state { "carried": 2, "bay_open": false, "robots": 1, "cubes": 8.43750000000001, "sold": 3, "loose_near": 0, "crew_bales": 0 }
+[vd32] #19 Bay with bales, press 1 (E) | ACTUAL put down 1 (hand 1) | then TARGET prompt 'pick_up', HUD 'E   pick up bale', card dump3, beam on nothing
+[vd32] #20 Bay with bales, 0.6 s after press 1 | TARGET prompt 'pick_up', HUD 'E   pick up bale', card dump3, beam on nothing | at Bay | state { "carried": 1, "bay_open": false, "robots": 1, "cubes": 8.43750000000001, "sold": 3, "loose_near": 1, "crew_bales": 0 }
+[vd32] #21 Bay with bales, press 2 (before E) | TARGET prompt 'pick_up', HUD 'E   pick up bale', card dump3, beam on nothing | at Bay | state { "carried": 1, "bay_open": false, "robots": 1, "cubes": 8.43750000000001, "sold": 3, "loose_near": 1, "crew_bales": 0 }
+[vd32] #22 Bay with bales, press 2 (E) | ACTUAL picked up 1 (hand 2) | then TARGET prompt 'place', HUD 'E   set bale down', card dump3, beam on nothing
+[vd32] #23 Bay with bales, 0.6 s after press 2 | TARGET prompt 'place', HUD 'E   set bale down', card dump3, beam on nothing | at Bay | state { "carried": 2, "bay_open": false, "robots": 1, "cubes": 8.43750000000001, "sold": 3, "loose_near": 0, "crew_bales": 0 }
+[vd32] at the Bay after two presses: 2 in hand, 0 loose bales within 3 m of its E spot, screen open false
+[vd32] #24 unload what is in hand (on the scale, FORCED stand) | ACTUAL put down 2 (hand 0), sold 2, cubes +31.6 | then TARGET prompt '', HUD '', card dump3, beam on nothing
+[vd32] #25 control: empty hands, Bay press 1 (before E) | TARGET prompt 'E   open the Bot Bay', HUD 'E   open the Bot Bay', card dump3, beam on nothing | at Bay | state { "carried": 0, "bay_open": false, "robots": 1, "cubes": 40.0, "sold": 5, "loose_near": 0, "crew_bales": 0 }
+[vd32] #26 control: empty hands, Bay press 1 (E) | ACTUAL Bay screen OPENED | then TARGET prompt 'E   open the Bot Bay', HUD 'E   open the Bot Bay', card dump3, beam on nothing
+[vd32] #27 control: empty hands, Bay press 2 (before E) | TARGET prompt 'E   open the Bot Bay', HUD 'E   open the Bot Bay', card dump3, beam on nothing | at Bay | state { "carried": 0, "bay_open": true, "robots": 1, "cubes": 40.0, "sold": 5, "loose_near": 0, "crew_bales": 0 }
+[vd32] #28 control: empty hands, Bay press 2 (E) | ACTUAL NOTHING changed | then TARGET prompt 'E   open the Bot Bay', HUD 'E   open the Bot Bay', card dump3, beam on nothing
+[vd32] #29 control: close the Bay screen | ACTUAL Bay screen open false | then TARGET prompt 'E   open the Bot Bay', HUD 'E   open the Bot Bay', card dump3, beam on nothing
+[vd32] #30 UNLOAD: a robot dropped a bale (crew bales 0 -> 1) | ACTUAL robot unload; Lumi at site (6.0, -5.0), hand 0 | then TARGET prompt '', HUD '', card dump3, beam on nothing
+[vd32] #31 UNLOAD: a robot dropped a bale (crew bales 1 -> 2) | ACTUAL robot unload; Lumi at site (6.0, -5.0), hand 0 | then TARGET prompt '', HUD '', card dump3, beam on nothing
+[vd32] #32 UNLOAD: a robot dropped a bale (crew bales 2 -> 3) | ACTUAL robot unload; Lumi at site (6.0, -5.0), hand 0 | then TARGET prompt '', HUD '', card dump3, beam on nothing
+[vd32] #33 end | TARGET prompt '', HUD '', card dump3, beam on nothing | at site (6.0, -5.0) | state { "carried": 0, "bay_open": false, "robots": 1, "cubes": 70.0, "sold": 5, "loose_near": 0, "crew_bales": 3 }
+[vd32] ---- 33 events, sales ["52.5", "52.8", "53.1", "15.9", "15.6"], 0 faults
+[vd32] NOTE Bay with two bales: press 1 set the top bale down at the Bay, press 2 picked the same bale up again; net nothing, the Bay never opened (each press did what its prompt said)
+[vd32] PASS
