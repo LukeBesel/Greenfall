@@ -1379,6 +1379,41 @@ static func _skip(l: int) -> Dictionary:
 		"fill": [Vector3(0, h * 0.55, 0), Vector3(1.15, 0.5, 0.7)]}
 
 
+## A guidance mark, independent of the scale's power. Draw the glow with the stripe
+## so the green rim also reads in daylight and without a bloom pass on Low.
+static var _deposit_rim: PlaneMesh
+
+
+static func _deposit_border(side: float) -> MeshInstance3D:
+	if _deposit_rim == null:
+		var mat := ShaderMaterial.new()
+		mat.shader = Shader.new()
+		mat.shader.code = """
+shader_type spatial;
+render_mode unshaded, blend_mix, depth_draw_never, shadows_disabled;
+void fragment() {
+	vec2 p = abs(UV - vec2(0.5)) * 1.2;
+	float d = abs(max(p.x, p.y) - 0.47);
+	float aa = clamp(fwidth(d), 0.001, 0.02);
+	float core = 1.0 - smoothstep(0.017 - aa, 0.017 + aa, d);
+	float halo = exp(-d * d * 420.0);
+	ALBEDO = mix(vec3(0.01, 0.9, 0.09), vec3(0.19, 1.0, 0.35), core);
+	ALPHA = max(core, 0.66 * halo);
+}
+"""
+		_deposit_rim = PlaneMesh.new()
+		_deposit_rim.size = Vector2.ONE * 1.2
+		_deposit_rim.material = mat
+	var rim := MeshInstance3D.new()
+	rim.name = "DepositBorder"
+	rim.mesh = _deposit_rim
+	rim.scale = Vector3(side, 1.0, side)
+	rim.position.y = 0.112  # just above the four corner bumpers
+	rim.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	rim.set_meta("no_collide", true)
+	return rim
+
+
 ## The weigh plate (radius = half its width): tread panels, a drain grate, hazard border, bumpers.
 ## Stays under 10 cm so bales and robots roll over it.
 static func depot_pad(radius: float) -> MeshInstance3D:
@@ -1404,6 +1439,7 @@ static func depot_pad(radius: float) -> MeshInstance3D:
 	k.decal("chevrons", Vector2(1.0, 0.32), Vector3(0, 0.09, -s * 0.5 + 0.38), Vector3(-90, 0, 0))
 	k.decal("arrow", Vector2(0.5, 0.5), Vector3(0, 0.09, s * 0.5 - 0.5), Vector3(-90, 180, 0))
 	var m: MeshInstance3D = k.mi(0.35, "Plate")
+	m.add_child(_deposit_border(s))
 	return m
 
 

@@ -65,6 +65,8 @@ and after resuming a save. No native Mac build or visual confirmation for this p
 
 **Loading, Lens and landing.** Show percentages during ordinary loads and planet flights. Meter work on cached and uncached assets and prepare wildlife calls alongside world setup. Lens view hides the shell until exit. The falling capsule lines up with the parked model and the intro uses separate engine, glass and ground impacts. Headless suites passed 62 tests for sound, intro and loading plus 130 covering worker progress, lens, camera, bots and far yards. The runs overlap. Check actual Metal load stalls, motion and audio on Mac. A displayed percentage cannot refresh during a main-thread stall.
 
+**Base guidance and crew portraits.** Both ground outlines clip against the nearest yard on the globe. Ground probes use the world layer so street props such as parked cars no longer lift the ribbon. The weigh plate has a green rim independent of bloom. Check parking rows, the quay and a second yard in motion on Mac. Command view uses its own geometry. Godot passed 79 tests across onboard, far yard and checklist focus. The three shader variants passed an isolated OpenGL compile check. All six shop portraits were rendered from the game models and checked together for front visibility. Regenerate with tools/item_pictures.gd when models change.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include

@@ -425,3 +425,35 @@ func test_finishing_during_a_tick_keeps_the_completion_then_the_new_hint() -> vo
 	await wait_seconds(ChecklistCard.DONE_HOLD_S + 1.1)
 	assert_true(card.visible)
 	assert_almost_eq(card.modulate.a, 1.0, 0.01)
+
+
+func test_hex_border_clips_to_nearby_yard_only() -> void:
+	var ko := YardKeepOut.new()
+	ko.xf_inv = Transform3D.IDENTITY
+	var far_pad := Transform3D(Basis(Vector3.UP, 0.6), Vector3(400, 30, 120))
+	ko.pads[1] = far_pad.affine_inverse()
+	for strength: float in [0.4, 1.0]:
+		var line := ObjectiveHex.new()
+		line.strength = strength
+		add_child_autofree(line)
+		line._clip_yard(ko)
+		assert_eq(line._mat.get_shader_parameter("yard_half"), YardKeepOut.PAD_HALF_M)
+		line.global_transform = far_pad.translated_local(Vector3(7, 1, 3))
+		line._clip_yard(ko)
+		var frame: Projection = line._mat.get_shader_parameter("yard_from_hex")
+		assert_lt(frame.w.distance_to(Vector4(7, 1, 3, 1)), 0.001)
+		line.global_position = Vector3(0, 300, 0)
+		line._clip_yard(ko)
+		assert_eq(line._mat.get_shader_parameter("yard_half"), -1.0)
+		line.global_transform = far_pad
+		line._clip_yard(ko)
+		line._clip_yard(null)
+		assert_eq(line._mat.get_shader_parameter("yard_half"), -1.0)
+
+
+func test_weigh_plate_rim_scales_without_blocking_crew() -> void:
+	for side: float in [2.0, 3.23]:
+		var rim: MeshInstance3D = autofree(YardArt._deposit_border(side))
+		assert_eq(rim.scale, Vector3(side, 1, side))
+		assert_true(rim.get_meta("no_collide"))
+		assert_eq(rim.cast_shadow, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)

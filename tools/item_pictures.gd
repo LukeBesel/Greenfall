@@ -143,6 +143,12 @@ func _run() -> void:
 		var r: float = maxf(box.size.length() * 0.5, 0.2)
 		var dist: float = r / tan(deg_to_rad(cam.fov * 0.5)) * 1.08
 		var dir: Vector3 = Vector3(0.62, 0.36, 0.7).normalized()
+		if model is RobotVisual:
+			# Crew faces point toward -Z. Keep the eyes visible in every shop thumbnail.
+			key.rotation_degrees = Vector3(-35, 165, 0)
+			env.ambient_light_energy = 0.85
+			dir = Vector3(0.44, 0.32, -1.0).normalized()
+			dist *= 0.9
 		if model is FabricatorModel:
 			dir = Vector3(-0.28, 0.23, 1.0).normalized()
 			dist *= 0.81

@@ -26,6 +26,12 @@ uniform vec4 tint : source_color = vec4(1.0, 0.7, 0.26, 1.0);
 uniform float alpha = 1.0;
 uniform float energy = 2.1;
 uniform bool goal = false;
+uniform mat4 yard_from_hex = mat4(1.0);
+uniform float yard_half = -1.0;
+varying vec2 yard_pos;
+void vertex() {
+	yard_pos = (yard_from_hex * vec4(VERTEX, 1.0)).xz;
+}
 void fragment() {
 	float a;
 	vec3 col = tint.rgb;
@@ -51,6 +57,9 @@ void fragment() {
 	} else {
 		a = pow(1.0 - UV.y, 2.2) * 0.1;
 	}
+	// Cut the entire ribbon, including its halo and standing curtain, at the quay.
+	float edge = max(abs(yard_pos.x), abs(yard_pos.y));
+	a *= smoothstep(yard_half, yard_half + 0.12, edge);
 	ALBEDO = col * energy;
 	ALPHA = clamp(a * alpha, 0.0, 1.0);
 }
@@ -153,6 +162,7 @@ func _build(f: HexField) -> void:
 	if f is SphereField:  # [orbB] the globe: the cell's own frame and corners
 		_build_sphere(f as SphereField)
 		return
+	_clip_yard(null)
 	if not _cache.has(hex):
 		_cache[hex] = contour(f, hex, maxf(STEP_M, f.hex_size * 0.06))
 	_loops = _cache[hex]
@@ -178,12 +188,30 @@ func _inward_sign(f: HexField, loop: PackedVector2Array) -> float:
 	return 1.0 if vote >= 0.0 else -1.0
 
 
+## Use the same site frames as the junk keep-out, even while a yard is still streaming in.
+## Only look up the pad on a change of cell. A distant pad on the far side of the globe
+## can project onto the same x/z, so only consider pads within a cell of the quay.
+func _clip_yard(ko: YardKeepOut) -> void:
+	if ko:
+		var local: Transform3D = ko.xf_inv * global_transform
+		for inv: Transform3D in ko.pads.values():
+			var candidate: Transform3D = inv * global_transform
+			if candidate.origin.length_squared() < local.origin.length_squared():
+				local = candidate
+		if local.origin.length_squared() < 40.0 * 40.0:
+			_mat.set_shader_parameter("yard_from_hex", Projection(local))
+			_mat.set_shader_parameter("yard_half", YardKeepOut.PAD_HALF_M)
+			return
+	_mat.set_shader_parameter("yard_half", -1.0)
+
+
 ## [orbB] On the globe this node sits on the cell's centre with local up (+Y); loops are in metres
 ## east/south of it, along the cell's real corners (subdivided so the line hugs the terrain).
 func _build_sphere(f: SphereField) -> void:
 	var ctr: Vector3 = f.grid.centers[hex]
 	var fr: Basis = SphereGrid.frame(ctr)
 	global_transform = Transform3D(fr, f.terrain.ground(ctr))
+	_clip_yard(f.keep_out.get_object() as YardKeepOut if f.keep_out.is_valid() else null)
 	if not _cache.has(hex):
 		var loop := PackedVector2Array()
 		var cs: PackedVector3Array = f.grid.corners(hex)
@@ -222,9 +250,8 @@ func _surface(f: HexField, x: float, z: float) -> float:
 			# from above Lumi's own feet too: the yard's pad can stand higher over the terrain than CLIMB_M
 			var lumi: Node3D = world.get("patch") as Node3D if world else null
 			var top: float = maxf(g.length() + CLIMB_M, (lumi.global_position.length() + 1.0) if lumi else 0.0)
-			var q := PhysicsRayQueryParameters3D.create(d * top, g - d * 0.05)
-			if lumi is CollisionObject3D:
-				q.exclude = [(lumi as CollisionObject3D).get_rid()]
+			# Parked cars, furniture and moving bodies must occlude the line, never lift it.
+			var q := PhysicsRayQueryParameters3D.create(d * top, g - d * 0.05, PhysLayers.WORLD)
 			q.collide_with_areas = false
 			var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(q)
 			if not hit.is_empty() and hit["collider"] is StaticBody3D:
