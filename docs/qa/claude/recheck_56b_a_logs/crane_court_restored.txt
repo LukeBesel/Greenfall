@@ -1,0 +1,86 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[DevHooks] args: { "fresh": "1", "orbit": "1", "no-intro": "1", "orbit-hop": "1", "hop-skip": "1", "check-state": "restored", "time-scale": "4" }
+[tunes] 92 songs listed, 18 with a file, 74 waiting for one (skipped)
+[loader] loading res://scenes/slice.tscn
+[town] hub 0 start town: 37 blocks (types { 1: 28, 2: 5, 4: 1, 3: 2, 0: 1 }), 108 buildings up to 25 floors, 0 blocks left to the lake
+[base-look] landing_yard: 65 solids
+[bellford] east bank town: 178 buildings round (354.0, 31.0)
+[town] hub 0 outskirts (start): { "tiles": 71, "buildings": 615, "skipped_wet": 167, "skipped_slope": 1, "lots": 51, "tallest": 30, "footprints": 615, "pilings": 293 }
+[sites] verdance hub 0 (start_yard): 0 junk cells under its buildings cleared
+[tunes] context play
+[hubframe] hub 0
+[outposts] hub 0: 3 outposts hex6305@(-139,116) hex100362@(18,-181) hex152665@(167,70) levels []
+[treasures] verdance hub 0: ["tin_rocket hex 100280 under trash"]
+[eggs] hub 0: 12 eggs, 19 props placed
+[orbit] verdance f=128 near ring: pieces=13221 parts=30 landmarks=0 mounds=0
+[orbit] slice on the globe: R=1840m hexes=163842 around=11.6km hubs=10 (nearest hub mean 1616m, min 1105m) loaded=false built=18386ms planet=961ms grid=24ms settle=1329ms junk_fill=3188ms
+[warmup] 739 materials across 2 viewports
+[loader] ready in 19349 ms, longest frame 799 ms (ending in stage build) (res://scenes/slice.tscn)
+[town] hub 1 downtown town: 21 blocks (types { 1: 20, 0: 1 }), 89 buildings up to 30 floors, 0 blocks left to the lake
+[hubframe] asleep (between hubs)
+[tunes] CD in the rubble: first:sunbaked at hex 99759 (still there)
+[orbit-perf] process_ms avg=118.55 max=189.41 physics_ms avg=4.24 junk=3600 (near 0 far 4800) junk_ms=0 mounds=32 landmarks=19 draw_calls=0 prims=0 streamer={"apply_us_max":9714,"apply_us_sum":56959,"build_us_max":142140,"build_us_sum":3435915,"built":47,"chunk_tris":122562,"collide":4,"horizon_m":706.052079946555,"jobs":0,"lod0":7,"lod1":24,"lod2":4,"near":63,"pending":0,"shell_ms":270,"shell_tris":61440,"view_alt":50.1304405477919}
+[town] hub 1 outskirts (downtown): { "tiles": 64, "buildings": 613, "skipped_wet": 0, "skipped_slope": 1, "lots": 35, "tallest": 34, "footprints": 613, "pilings": 0 }
+[outposts] hub 1: 3 outposts hex143613@(-161,40) hex80273@(40,-158) hex35977@(126,106) levels []
+[eggs] hub 1: 10 eggs, 10 props placed
+[treasures] verdance hub 1: ["cd:verdance_in_bloom hex 9037 under trash"]
+[hubframe] hub 1
+[faryard] base 1 (Crane Court): bin ready; built []
+[hop] least clearance over the town inf m
+[hubs] arrived at site 1: Crane Court (Downtown  ·  the Tower Crane) | Restart the crane that built this skyline.
+[hop] hub 0 -> 1: ok
+[hop] to hub 1: ok in 15802 ms, 5.4 m from its pad, site built true
+[check] crane_court hub 1 state restored: woken false, level 1, yard yes
+[faryard] base 1: built bench
+[faryard] base 1: built bot_bay
+[check] crane_court chain step 'robot': 1 Scoopie(s) spawned at the hub (SIMULATED)
+[hubs] woke site 1 (crane_court): level 2, bases 1/6, gave ["+20K Cubes", "Everything sells for x3.5 now."]
+[orbit-perf] process_ms avg=105.32 max=183.92 physics_ms avg=105.62 junk=3755 (near 1999 far 2534) junk_ms=0 mounds=74 landmarks=47 draw_calls=0 prims=0 streamer={"apply_us_max":9714,"apply_us_sum":73335,"build_us_max":142140,"build_us_sum":3890908,"built":53,"chunk_tris":79716,"collide":4,"horizon_m":441.792984103175,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":64,"pending":0,"shell_ms":270,"shell_tris":61440,"view_alt":3.03275493729848}
+[check] crane_court woken true, level 5
+[check] crane_court census now: woken true, level 5, built bench,bot_bay, robots 2 [Bolt-0 scoopie t0 work; Rivet-1 scoopie t0 work], cubes 20600.00, parts 30.00
+[check] crane_court dressing: landmark tower_crane centre (-7.10, -53.88), foot radius 4.60, E point (-4.96, -49.40) 4.96 m from the centre; Lumi (-9.28, -48.08), eye (-10.95, -43.88, 6.74 up)
+[check] crane_court dressing:   solid Base/@StaticBody3D@7282 box (4.2, 3.2, 4.2) at (-7.10, -53.88, 1.60): 0.00 m from the landmark's centre, 4.96 m from the E point, layer 32
+[check] crane_court dressing:   solid Base/@StaticBody3D@7282 box (1.1, 1.4, 0.7) at (-5.10, -50.59, 0.70): 3.85 m from the landmark's centre, 1.20 m from the E point, layer 32
+[check] crane_court console:   between the eye and the landmark 3 m up its foot: mesh Slice/Globe/Sites/HubSite1/Site_ruin_block_1/Content/VerdanceSite_ruin_block/Dressing/Base/Landmark/Body | ArrayMesh | made by hub_landmark_node.gd (Landmark), street_dressing.gd (Dressing), verdance_site.gd (VerdanceSite_ruin_block), site_prefab.gd (Site_ruin_block_1) | at 0.94 of the way [Landmark-local (-0.29, 3.22, 0.55)]
+[check] crane_court console: screen 1280x1280, landmark 25.4 m tall: foot (640, 274) in frame at 0.21 of the height, middle (730, -5525) above the frame at -4.32 of the height, top behind the camera, console (1027, 488) in frame at 0.38 of the height; hub card at [P: (489.0, 64.0), S: (302.0, 61.0)]
+[check] crane_court console: E point why='building' escapes=false, open ground 4.5 m off, Lumi stood 0.0 m from it (4.5 m from the E point), prompt '', camera arm 7.2 m
+[check] crane_court   'building' at site-local (-4.96, -49.40): none of the site's own footprints (another hub's / outskirts' keep-out)
+[check] crane_court bin: E point why='solid' escapes=false, open ground 1.5 m off, Lumi stood 0.0 m from it (1.5 m from the E point), prompt '', camera arm 7.2 m
+[check] crane_court   'solid' at the E point: Slice/OrbitSites/FarYard/FarYard_1/Depot/@Node3D@9042/BinBody layer 1, shape #0 @CollisionShape3D@9044 box (0.96, 1.25, 1.02) at body-local (0.0, 0.625, 0.0)
+[orbit-perf] process_ms avg=106.84 max=213.30 physics_ms avg=12.79 junk=7901 (near 2169 far 5902) junk_ms=0 mounds=74 landmarks=47 draw_calls=0 prims=0 streamer={"apply_us_max":9714,"apply_us_sum":74359,"build_us_max":142140,"build_us_sum":4090783,"built":57,"chunk_tris":79716,"collide":4,"horizon_m":442.019643199803,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":69,"pending":0,"shell_ms":270,"shell_tris":61440,"view_alt":3.05743595575791}
+[check] crane_court bench: E point why='' escapes=true, open ground 0.0 m off, Lumi stood 0.0 m from it (0.0 m from the E point), prompt '', camera arm 7.2 m
+[check] crane_court bench: built, SliceOrbit.near_bench() true (bench_position 1.7 m from Lumi)
+[check] crane_court locker: E point why='' escapes=true, open ground 0.0 m off, Lumi stood 0.0 m from it (0.0 m from the E point), prompt 'E   Build here: Locker  (600 cubes  ·  120 parts)', camera arm 7.2 m
+[check] crane_court bot_bay: E point why='' escapes=true, open ground 0.0 m off, Lumi stood 0.0 m from it (0.0 m from the E point), prompt 'E   open the Bot Bay', camera arm 7.2 m
+[check] crane_court pad: E point why='' escapes=true, open ground 0.0 m off, Lumi stood 0.0 m from it (0.0 m from the E point), prompt 'E   Rocket: choose where to fly', camera arm 7.2 m
+[check] crane_court pad_view:   between the eye and the landmark 3 m up its foot: mesh Slice/Globe/Sites/HubSite1/Site_ruin_block_1/Content/VerdanceSite_ruin_block/Dressing/Base/Landmark/Body | ArrayMesh | made by hub_landmark_node.gd (Landmark), street_dressing.gd (Dressing), verdance_site.gd (VerdanceSite_ruin_block), site_prefab.gd (Site_ruin_block_1) | at 0.99 of the way [Landmark-local (0.02, 3.00, 0.62)]
+[check] crane_court pad_view:   between the eye and the landmark 3 m up its foot: mesh Slice/Globe/Sites/HubSite1/Site_ruin_block_1/Content/VerdanceSite_ruin_block/Character/@MeshInstance3D@7681 | ArrayMesh | made by base_character.gd (Character), verdance_site.gd (VerdanceSite_ruin_block), site_prefab.gd (Site_ruin_block_1), site_manager.gd (Sites) | at 0.77 of the way [VerdanceSite_ruin_block-local (-5.62, 3.02, -43.98)]
+[check] crane_court pad_view:   between the eye and the landmark 3 m up its foot: mesh Slice/Globe/Sites/HubSite1/Site_ruin_block_1/Content/VerdanceSite_ruin_block/Character/@MeshInstance3D@7683 | ArrayMesh | made by base_character.gd (Character), verdance_site.gd (VerdanceSite_ruin_block), site_prefab.gd (Site_ruin_block_1), site_manager.gd (Sites) | at 0.55 of the way [VerdanceSite_ruin_block-local (-4.23, 3.05, -34.69)]
+[check] crane_court pad_view:   between the eye and the landmark 3 m up its foot: mesh Slice/Globe/Sites/HubSite1/Site_ruin_block_1/Content/VerdanceSite_ruin_block/Character/@MeshInstance3D@7714 | ArrayMesh | made by base_character.gd (Character), verdance_site.gd (VerdanceSite_ruin_block), site_prefab.gd (Site_ruin_block_1), site_manager.gd (Sites) | at 0.39 of the way [VerdanceSite_ruin_block-local (-3.21, 3.06, -27.92)]
+[check] crane_court pad_view: screen 1280x1280, landmark 25.4 m tall: foot (640, 416) in frame at 0.32 of the height, middle (640, 58) in frame at 0.05 of the height, top (640, -372) above the frame at -0.29 of the height, console (681, 425) in frame at 0.33 of the height; hub card at [P: (489.0, 64.0), S: (302.0, 61.0)]
+[check] crane_court pad_view: E point why='' escapes=true, open ground 0.0 m off, Lumi stood 0.0 m from it (0.0 m from the E point), prompt '', camera arm 7.2 m
+[check] crane_court robots: spawned a haulbug at the pad cell 143620 (hub cell 143620, depot cell 143620)
+[sites] verdance hub 1 (ruin_block): 0 junk cells under its buildings cleared
+[orbit-perf] process_ms avg=100.59 max=161.61 physics_ms avg=5.49 junk=8426 (near 2113 far 6702) junk_ms=0 mounds=74 landmarks=47 draw_calls=0 prims=0 streamer={"apply_us_max":9714,"apply_us_sum":74359,"build_us_max":142140,"build_us_sum":4090783,"built":57,"chunk_tris":79716,"collide":4,"horizon_m":441.818257295767,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":64,"pending":0,"shell_ms":270,"shell_tris":61440,"view_alt":3.03550558339339}
+[orbit-perf] process_ms avg=43.28 max=141.31 physics_ms avg=6.49 junk=8426 (near 2062 far 6702) junk_ms=0 mounds=74 landmarks=47 draw_calls=0 prims=0 streamer={"apply_us_max":9714,"apply_us_sum":74359,"build_us_max":142140,"build_us_sum":4090783,"built":57,"chunk_tris":79716,"collide":4,"horizon_m":441.818257295767,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":64,"pending":0,"shell_ms":270,"shell_tris":61440,"view_alt":3.03550558339339}
+[orbit-perf] process_ms avg=21.25 max=25.42 physics_ms avg=6.21 junk=8426 (near 2008 far 6702) junk_ms=0 mounds=74 landmarks=47 draw_calls=0 prims=0 streamer={"apply_us_max":9714,"apply_us_sum":74359,"build_us_max":142140,"build_us_sum":4090783,"built":57,"chunk_tris":79716,"collide":4,"horizon_m":441.818257295767,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":64,"pending":0,"shell_ms":270,"shell_tris":61440,"view_alt":3.03550558339339}
+[orbit-perf] process_ms avg=23.05 max=27.98 physics_ms avg=5.87 junk=8426 (near 1956 far 6702) junk_ms=0 mounds=74 landmarks=47 draw_calls=0 prims=0 streamer={"apply_us_max":9714,"apply_us_sum":74359,"build_us_max":142140,"build_us_sum":4090783,"built":57,"chunk_tris":79716,"collide":4,"horizon_m":441.818257295767,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":64,"pending":0,"shell_ms":270,"shell_tris":61440,"view_alt":3.03550558339339}
+[orbit-perf] process_ms avg=23.35 max=30.32 physics_ms avg=5.60 junk=8426 (near 1902 far 6702) junk_ms=0 mounds=74 landmarks=47 draw_calls=0 prims=0 streamer={"apply_us_max":9714,"apply_us_sum":74359,"build_us_max":142140,"build_us_sum":4090783,"built":57,"chunk_tris":79716,"collide":4,"horizon_m":441.818257295767,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":64,"pending":0,"shell_ms":270,"shell_tris":61440,"view_alt":3.03550558339339}
+[orbit-perf] process_ms avg=26.42 max=31.18 physics_ms avg=5.87 junk=8426 (near 1851 far 6702) junk_ms=0 mounds=74 landmarks=47 draw_calls=0 prims=0 streamer={"apply_us_max":9714,"apply_us_sum":74359,"build_us_max":142140,"build_us_sum":4090783,"built":57,"chunk_tris":79716,"collide":4,"horizon_m":441.818257295767,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":64,"pending":0,"shell_ms":270,"shell_tris":61440,"view_alt":3.03550558339339}
+[check] crane_court robot Bolt-0 (scoopie) near true mode work: junk 60.2 bales 4 hauled 0 cells 1 stall 0.0 s unstuck 0 idle 0.0 s, 14.3 m from the pad, moved 15.3 m
+[check] crane_court robot Rivet-1 (scoopie) near true mode go: junk 59.9 bales 4 hauled 0 cells 1 stall 0.0 s unstuck 0 idle 0.0 s, 30.6 m from the pad, moved 17.4 m
+[check] crane_court robot Tin-2 (haulbug) near true mode idle: junk 0.0 bales 0 hauled 8 cells 0 stall 0.0 s unstuck 0 idle 65.3 s, 10.8 m from the pad, moved 6.4 m
+[check] crane_court robots: crew cashed +48.07 in 121 game s
+[check] crane_court toast t 54.2 [info] Built: Workbench. It belongs to this base.
+[check] crane_court toast t 54.2 [info] Built: Bot Bay. It belongs to this base.
+[check] crane_court toast t 56.4 [story] Tower Crane is awake. Crane Court keeps cleaning when you fly on. / +20K Cubes
+[check] crane_court toast t 57.2 [story] Achievement: Pocket Change. Earn 1,000 cubes in total.
+[check] crane_court toast t 95.3 [story] New robot plans: Haul Bug Plans. Unlocks the Haul Bug robot
+[check] crane_court toast t 208.8 [reward] Hex Lv 1  Clean.   +25 cubes
+[check] crane_court toast t 208.9 [story] Achievement: Clean Slate. Clean your first hex.
+[check] crane_court toast t 213.8 [info] Press  M  to see how much of the planet is clean
+[check] crane_court toast t 213.8 [reward] Hex Lv 1  Clean.   +25 cubes
+[check] FAIL console: E point not on open ground that leads out (why 'building', escapes false, open 4.5 m off)
+[check] RESULT crane_court restored FAIL (1)
+[tunes] context none

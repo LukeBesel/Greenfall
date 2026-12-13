@@ -1,0 +1,41 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[tunes] 92 songs listed, 18 with a file, 74 waiting for one (skipped)
+---  GUT  ---
+[1m[INFO]:  [0musing [/root/.local/share/godot/app_userdata/Greenfall] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/test_claude_check_garden_row_live.gd
+[0m* test_the_earlier_machine_is_covered_but_the_last_one_bought_is_not
+[faryard] base 9: built bench
+[faryard] base 9: built locker
+[31m    [Failed]:  [0mthe Locker, bought last, is in the robots' map (circles in faryard9: 1)
+      at line 116
+[1m0/1 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m[4m
+res://tests/test_claude_check_garden_row_live.gd
+[0m- test_the_earlier_machine_is_covered_but_the_last_one_bought_is_not
+[31m    [Failed]:  [0mthe Locker, bought last, is in the robots' map (circles in faryard9: 1)
+          at line 116
+
+Totals
+------
+Scripts               1
+Tests                 1
+Passing Tests      none
+Failing Tests         1
+Asserts             3/4
+Time              2.376s
+
+
+[31m---- 1 failing tests ----
+[0m

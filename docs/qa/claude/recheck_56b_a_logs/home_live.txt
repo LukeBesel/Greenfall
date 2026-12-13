@@ -1,0 +1,132 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[DevHooks] args: { "fresh": "1", "orbit": "1", "no-intro": "1", "save-dir": "ra56_home", "chk-site": "0", "chk-state": "live", "chk-cross": "1", "chk-lane": "60", "time-scale": "4" }
+[tunes] 92 songs listed, 18 with a file, 74 waiting for one (skipped)
+[loader] loading res://scenes/slice.tscn
+[town] hub 0 start town: 37 blocks (types { 1: 28, 2: 5, 4: 1, 3: 2, 0: 1 }), 108 buildings up to 25 floors, 0 blocks left to the lake
+[base-look] landing_yard: 65 solids
+[bellford] east bank town: 178 buildings round (354.0, 31.0)
+[town] hub 0 outskirts (start): { "tiles": 71, "buildings": 615, "skipped_wet": 167, "skipped_slope": 1, "lots": 51, "tallest": 30, "footprints": 615, "pilings": 293 }
+[sites] verdance hub 0 (start_yard): 0 junk cells under its buildings cleared
+[chk] site 0 level 1 at 10.42 s after boot (world building true)
+[tunes] context play
+[hubframe] hub 0
+[outposts] hub 0: 3 outposts hex6305@(-139,116) hex100362@(18,-181) hex152665@(167,70) levels []
+[eggs] hub 0: 12 eggs, 19 props placed
+[treasures] verdance hub 0: ["tin_rocket hex 100280 under trash"]
+[orbit] verdance f=128 near ring: pieces=12643 parts=29 landmarks=0 mounds=0
+[orbit] slice on the globe: R=1840m hexes=163842 around=11.6km hubs=10 (nearest hub mean 1616m, min 1105m) loaded=false built=16054ms planet=587ms grid=27ms settle=912ms junk_fill=3284ms
+[warmup] 692 materials across 2 viewports
+[loader] ready in 17012 ms, longest frame 510 ms (ending in stage build) (res://scenes/slice.tscn)
+[tunes] CD in the rubble: first:sunbaked at hex 99759 (still there)
+[chk] planet verdance site 0 'Landing Yard' state live, world up 20.8 s after boot
+[chk] lane: spawned scoopie Bolt-0, haulbug Rivet-1 for hub cell 99758 at pad-local (7.50116, 0.249878, 14.10106) (SIMULATED: SphereCrew.spawn, no bay order)
+[chk] home live: bench ok false, hub level 1, camp true
+[chk] home live: bench repaired true
+[chk] home live: build signal_tower -> true (reason before '')
+[orbit-perf] process_ms avg=58.48 max=226.62 physics_ms avg=7.63 junk=12643 (near 2200 far 10442) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1063,"apply_us_sum":9696,"build_us_max":87224,"build_us_sum":1369126,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":313,"shell_tris":61440,"view_alt":3.03572043039003}
+[chk] home live:   new solid SignalTower/@StaticBody3D@4243 at pad-local (9.4, -1.0): 0/1 circle centres in the robots' map; robots inside it now []
+[chk] fault: home live: SignalTower/@StaticBody3D@4243 (built signal_tower) is not in the robots' obstacle map (0/1 circles)
+[chk] home live: build shack -> true (reason before '')
+[chk] home live:   no new tall solid near the yard after shack
+[chk] home live: build generator -> true (reason before '')
+[orbit-perf] process_ms avg=18.65 max=59.79 physics_ms avg=10.09 junk=12643 (near 2173 far 10442) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1063,"apply_us_sum":9696,"build_us_max":87224,"build_us_sum":1369126,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":313,"shell_tris":61440,"view_alt":3.03572043039003}
+[chk] home live:   no new tall solid near the yard after generator
+[chk] home live: build lamps -> true (reason before '')
+[chk] home live:   no new tall solid near the yard after lamps
+[chk] home live: hub level 2
+[chk] home live: build radio -> true (reason before '')
+[orbit-perf] process_ms avg=16.30 max=22.67 physics_ms avg=27.93 junk=12643 (near 2148 far 10442) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1063,"apply_us_sum":9696,"build_us_max":87224,"build_us_sum":1369126,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":313,"shell_tris":61440,"view_alt":3.03572043039003}
+[chk] home live:   no new tall solid near the yard after radio
+[chk] home live: build locker -> true (reason before '')
+[chk] home live:   new solid LockerCabinet/LockerSolid at pad-local (8.5, 6.7): 0/1 circle centres in the robots' map; robots inside it now []
+[chk] fault: home live: LockerCabinet/LockerSolid (built locker) is not in the robots' obstacle map (0/1 circles)
+[chk] home live: build camera_bot -> true (reason before '')
+[chk] home live:   no new tall solid near the yard after camera_bot
+[chk] home live: build nursery -> true (reason before '')
+[orbit-perf] process_ms avg=19.97 max=33.66 physics_ms avg=11.83 junk=12643 (near 2123 far 10442) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1063,"apply_us_sum":9696,"build_us_max":87224,"build_us_sum":1369126,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":313,"shell_tris":61440,"view_alt":3.03572043039003}
+[chk] home live:   no new tall solid near the yard after nursery
+[orbit-perf] process_ms avg=23.86 max=31.77 physics_ms avg=15.16 junk=12643 (near 2098 far 10442) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1063,"apply_us_sum":9696,"build_us_max":87224,"build_us_sum":1369126,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":313,"shell_tris":61440,"view_alt":3.03572043039003}
+[orbit-perf] process_ms avg=16.76 max=18.23 physics_ms avg=5.05 junk=12643 (near 2071 far 10442) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1063,"apply_us_sum":9696,"build_us_max":87224,"build_us_sum":1369126,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":313,"shell_tris":61440,"view_alt":3.03572043039003}
+[orbit-perf] process_ms avg=18.73 max=23.40 physics_ms avg=6.29 junk=12643 (near 2042 far 10442) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1063,"apply_us_sum":9696,"build_us_max":87224,"build_us_sum":1369126,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":313,"shell_tris":61440,"view_alt":3.03572043039003}
+[orbit-perf] process_ms avg=20.85 max=27.95 physics_ms avg=4.40 junk=12643 (near 2011 far 10442) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1063,"apply_us_sum":9696,"build_us_max":87224,"build_us_sum":1369126,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":313,"shell_tris":61440,"view_alt":3.03572043039003}
+[chk] home live: bot_bay ready after 20 real s ('')
+[chk] home live: build bot_bay -> true (reason before '')
+[chk] home live:   new solid BotBay/BayBack at pad-local (8.0, 14.1): 0/1 circle centres in the robots' map; robots inside it now []
+[chk] fault: home live: BotBay/BayBack (built bot_bay) is not in the robots' obstacle map (0/1 circles)
+[chk] home live:   new solid BotBay/BaySide at pad-local (8.0, 14.1): 0/1 circle centres in the robots' map; robots inside it now []
+[chk] fault: home live: BotBay/BaySide (built bot_bay) is not in the robots' obstacle map (0/1 circles)
+[chk] home live:   new solid BotBay/@StaticBody3D@4692 at pad-local (8.0, 14.1): 0/1 circle centres in the robots' map; robots inside it now []
+[chk] fault: home live: BotBay/@StaticBody3D@4692 (built bot_bay) is not in the robots' obstacle map (0/1 circles)
+[chk] home live: yard now shack,generator,lamps,radio,locker,camera_bot,nursery,bot_bay; hub level 2
+[orbit-perf] process_ms avg=18.78 max=29.81 physics_ms avg=6.90 junk=12643 (near 1997 far 10442) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1063,"apply_us_sum":9696,"build_us_max":87224,"build_us_sum":1369126,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":313,"shell_tris":61440,"view_alt":3.03572043039003}
+[orbit-perf] process_ms avg=18.79 max=22.83 physics_ms avg=7.86 junk=12643 (near 1970 far 10442) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1063,"apply_us_sum":9696,"build_us_max":87224,"build_us_sum":1369126,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":313,"shell_tris":61440,"view_alt":3.03572043039003}
+[chk] wallet at the trace: 10000000 cubes, 10000000 parts
+[chk] note: skipped the moving fauna anchor FeedAnchor ('E   scatter crumbs for the birds')
+[chk] ==== trace after live: 8 stations; yard shack,generator,lamps,radio,locker,camera_bot,nursery,bot_bay; woken home; level 2; rocket built false at site 0; robots here 2
+[chk]   Slice/SignalTower robots' obstacle map: anchor inside false, 1 circles within 1.5 m, nearest edge 1.24 m
+[chk] Slice/SignalTower at pad-local (9.4, -1.0) r 2.2: reach ''; E taken by it 7/7 (other [], none 0); walk-grid cells in E disc 47, joined to the rocket 47 -> joined; own prompt 'E   boost the signal tower  ·  900 cubes  ·  60 parts'
+[chk]   Slice/RadioReach robots' obstacle map: anchor inside false, 0 circles within 1.5 m, nearest edge inf m
+[chk] Slice/RadioReach at pad-local (5.0, 6.0) r 1.6: reach ''; E taken by it 8/8 (other [], none 0); walk-grid cells in E disc 37, joined to the rocket 37 -> joined; own prompt 'E   CD player: mood music'
+[chk]   Slice/LockerReach robots' obstacle map: anchor inside false, 0 circles within 1.5 m, nearest edge inf m
+[chk] Slice/LockerReach at pad-local (7.6, 6.7) r 2.2: reach ''; E taken by it 8/8 (other [], none 0); walk-grid cells in E disc 46, joined to the rocket 46 -> joined; own prompt 'E   open locker'
+[chk]   Slice/BotBayReach robots' obstacle map: anchor inside false, 0 circles within 1.5 m, nearest edge inf m
+[chk] Slice/BotBayReach at pad-local (6.0, 14.1) r 2.6: reach ''; E taken by it 6/6 (other [], none 0); walk-grid cells in E disc 70, joined to the rocket 70 -> joined; own prompt 'E   open the Bot Bay'
+[chk]   Slice/TrashBinReach robots' obstacle map: anchor inside false, 0 circles within 1.5 m, nearest edge inf m
+[chk] Slice/TrashBinReach at pad-local (-8.0, 5.2) r 1.6: reach ''; E taken by it 7/7 (other [], none 0); walk-grid cells in E disc 19, joined to the rocket 19 -> joined; own prompt 'E   Dented Bin (Lv 1): upgrade to Scrap Skip for 250 cubes'
+[chk]   Workbench robots' obstacle map: anchor inside true, 2 circles within 1.5 m, nearest edge -1.17 m
+[chk] Workbench at pad-local (-8.0, 14.0) r 3.2: reach ''; E taken by it 6/6 (other [], none 0); walk-grid cells in E disc 64, joined to the rocket 64 -> joined; own prompt 'workbench'
+[chk]   Bin robots' obstacle map: anchor inside false, 0 circles within 1.5 m, nearest edge inf m
+[chk] Bin at pad-local (-8.0, 5.2) r 2.6: reach ''; E taken by it 0/0 (other [], none 0); walk-grid cells in E disc 65, joined to the rocket 65 -> joined; own prompt '(bin: drop / sell by walking in)'
+[chk]   Landmark foot robots' obstacle map: anchor inside false, 1 circles within 1.5 m, nearest edge 0.53 m
+[chk] Landmark foot at pad-local (14.7, -40.6) r 11.0: reach ''; E taken by it 0/8 (other [], none 8); walk-grid cells in E disc 63, joined to the rocket 63 -> joined; own prompt 'Water Tower: asleep. '
+[chk] note Landmark foot: its E spot is off here (HubPurpose shows it only at an unwoken far base)
+[chk] yard solids after live, circle centres in the robots' map: Globe/@Node3D@3266/BinBody (-8.0, 5.2) 0/1, route cell blocked false; Globe/Depot/@StaticBody3D@3271 (-8.0, 8.5) 0/1, route cell blocked false; SignalTower/@StaticBody3D@4243 (9.4, -1.0) 0/1, route cell blocked false; LockerCabinet/LockerSolid (8.5, 6.7) 0/1, route cell blocked false; BotBay/BayBack (8.0, 14.1) 0/1, route cell blocked false; BotBay/BaySide (8.0, 14.1) 0/1, route cell blocked false; BotBay/@StaticBody3D@4692 (8.0, 14.1) 0/1, route cell blocked false; CrashSite/LandingPod/PodBody (0.0, 16.3) 0/1, route cell blocked false; map keys ["site0"]
+[chk] rocket: spot true visible false at pad-local (0.000122, -1839.696, 6.500015); parked ship false; flood start (0.0, 6.5), 23859 cells joined of 23863 free
+[orbit-perf] process_ms avg=21.03 max=55.88 physics_ms avg=218.00 junk=13043 (near 1945 far 10497) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":8528,"apply_us_sum":33452,"build_us_max":139451,"build_us_sum":1933702,"built":24,"chunk_tris":79474,"collide":3,"horizon_m":441.472511709472,"jobs":2,"lod0":8,"lod1":10,"lod2":0,"near":65,"pending":0,"shell_ms":313,"shell_tris":61440,"view_alt":2.99790553646312}
+[chk] cross SignalTower/@StaticBody3D@4243: centre pad-local (9.4, -1.0), Haul Bug put at (13.8, -3.4) heading home: 7 physics frames inside its solid, deepest 0.52 (0 edge .. 1 centre), home/handed in true after 6.2 game s; robots' map covers its centre false
+[chk] cross SignalTower/@StaticBody3D@4243 track: (13.8,-3.4 g0.0,6.5 s) (12.1,-2.8 g0.0,6.5 s) (10.8,-1.8 g0.0,6.5 s) (9.5,-0.7 g0.0,6.5 s) (7.7,0.6 g0.0,6.5 s) (6.3,1.7 g0.0,6.5 s) (4.8,2.9 g0.0,6.5 s) (3.3,4.0 g0.0,6.5 s) (2.1,4.9 g-5.8,11.1 s) (0.6,6.1 g-5.8,11.1 s) (-0.8,7.2 g-5.8,11.1 s) (-2.2,8.3 g-5.8,11.1 s) (-3.6,9.4 g-5.8,11.1 s)
+[chk] fault: cross: a Haul Bug drove through SignalTower/@StaticBody3D@4243 (7 frames inside, deepest 0.52)
+[orbit-perf] process_ms avg=30.12 max=70.31 physics_ms avg=11.69 junk=13043 (near 1917 far 10442) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":8528,"apply_us_sum":41660,"build_us_max":145950,"build_us_sum":2137819,"built":26,"chunk_tris":82570,"collide":3,"horizon_m":441.69304230882,"jobs":0,"lod0":8,"lod1":11,"lod2":0,"near":65,"pending":0,"shell_ms":313,"shell_tris":61440,"view_alt":3.02188097504836}
+[chk] cross LockerCabinet/LockerSolid: centre pad-local (8.5, 6.7), Haul Bug put at (13.5, 6.2) heading home: 0 physics frames inside its solid, deepest 0.00 (0 edge .. 1 centre), home/handed in true after 6.3 game s; robots' map covers its centre false
+[chk] cross LockerCabinet/LockerSolid track: (13.5,6.2 g0.0,6.5 s) (14.0,5.7 g0.0,6.5 s) (13.6,5.0 g0.0,6.5 s) (12.1,4.9 g0.0,6.5 s) (10.4,5.1 g0.0,6.5 s) (8.6,5.3 g0.0,6.5 s) (6.7,5.6 g0.0,6.5 s) (4.9,5.9 g0.0,6.5 s) (3.3,6.3 g-5.8,11.1 s) (1.6,7.2 g-5.8,11.1 s) (0.1,8.0 g-5.8,11.1 s) (-1.6,8.9 g-5.8,11.1 s) (-3.1,9.7 g-5.8,11.1 s)
+[orbit-perf] process_ms avg=20.53 max=24.46 physics_ms avg=6.93 junk=13043 (near 1887 far 10442) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":9016,"apply_us_sum":50676,"build_us_max":152569,"build_us_sum":2290388,"built":27,"chunk_tris":82570,"collide":4,"horizon_m":441.69304230882,"jobs":0,"lod0":8,"lod1":11,"lod2":0,"near":65,"pending":0,"shell_ms":313,"shell_tris":61440,"view_alt":3.02188097504836}
+[chk] cross BotBay/BayBack: centre pad-local (9.0, 14.1), Haul Bug put at (13.7, 15.7) heading home: 5 physics frames inside its solid, deepest 0.55 (0 edge .. 1 centre), home/handed in true after 5.3 game s; robots' map covers its centre false
+[chk] cross BotBay/BayBack track: (13.7,15.7 g-5.8,11.1 s) (13.1,14.8 g-5.8,11.1 s) (11.5,14.5 g-5.8,11.1 s) (9.8,14.1 g-5.8,11.1 s) (7.9,13.8 g-5.8,11.1 s) (6.3,13.5 g-5.8,11.1 s) (4.4,13.1 g-5.8,11.1 s) (2.7,12.8 g-5.8,11.1 s) (0.9,12.4 g-5.8,11.1 s) (-0.8,12.1 g-5.8,11.1 s) (-2.8,11.7 g-5.8,11.1 s)
+[chk] fault: cross: a Haul Bug drove through BotBay/BayBack (5 frames inside, deepest 0.55)
+[orbit-perf] process_ms avg=22.36 max=24.40 physics_ms avg=10.04 junk=13043 (near 1858 far 10442) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":9016,"apply_us_sum":50676,"build_us_max":152569,"build_us_sum":2290388,"built":27,"chunk_tris":82570,"collide":3,"horizon_m":441.69304230882,"jobs":0,"lod0":8,"lod1":11,"lod2":0,"near":65,"pending":0,"shell_ms":313,"shell_tris":61440,"view_alt":3.02188097504836}
+[orbit-perf] process_ms avg=24.51 max=44.63 physics_ms avg=12.13 junk=13043 (near 1830 far 10442) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":9016,"apply_us_sum":57803,"build_us_max":152569,"build_us_sum":2419271,"built":28,"chunk_tris":82570,"collide":4,"horizon_m":441.69304230882,"jobs":0,"lod0":8,"lod1":11,"lod2":0,"near":65,"pending":0,"shell_ms":313,"shell_tris":61440,"view_alt":3.02188097504836}
+[chk] cross BotBay/BaySide: centre pad-local (8.2, 12.8), Haul Bug put at (13.0, 14.1) heading home: 0 physics frames inside its solid, deepest 0.00 (0 edge .. 1 centre), home/handed in true after 5.7 game s; robots' map covers its centre false
+[chk] cross BotBay/BaySide track: (13.0,14.1 g-5.8,11.1 s) (13.2,14.6 g-5.8,11.1 s) (12.3,15.3 g-5.8,11.1 s) (10.9,15.0 g-5.8,11.1 s) (9.1,14.6 g-5.8,11.1 s) (7.4,14.2 g-5.8,11.1 s) (5.5,13.7 g-5.8,11.1 s) (3.8,13.4 g-5.8,11.1 s) (2.2,13.0 g-5.8,11.1 s) (0.2,12.5 g-5.8,11.1 s) (-1.5,12.1 g-5.8,11.1 s) (-3.4,11.7 g-5.8,11.1 s)
+[orbit-perf] process_ms avg=22.91 max=35.28 physics_ms avg=12.90 junk=13043 (near 1800 far 10442) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":9016,"apply_us_sum":57803,"build_us_max":152569,"build_us_sum":2419271,"built":28,"chunk_tris":82570,"collide":3,"horizon_m":441.69304230882,"jobs":0,"lod0":8,"lod1":11,"lod2":0,"near":65,"pending":0,"shell_ms":313,"shell_tris":61440,"view_alt":3.02188097504836}
+[orbit-perf] process_ms avg=18.85 max=35.53 physics_ms avg=6.72 junk=13043 (near 1800 far 10436) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":9016,"apply_us_sum":57803,"build_us_max":152569,"build_us_sum":2419271,"built":28,"chunk_tris":82570,"collide":3,"horizon_m":441.69304230882,"jobs":0,"lod0":8,"lod1":11,"lod2":0,"near":65,"pending":0,"shell_ms":313,"shell_tris":61440,"view_alt":3.02188097504836}
+[chk] cross BotBay/@StaticBody3D@4692: centre pad-local (8.2, 15.4), Haul Bug put at (12.8, 17.4) heading home: 1 physics frames inside its solid, deepest 0.06 (0 edge .. 1 centre), home/handed in true after 5.5 game s; robots' map covers its centre false
+[chk] cross BotBay/@StaticBody3D@4692 track: (12.8,17.4 g-5.8,11.1 s) (12.8,16.7 g-5.8,11.1 s) (11.8,16.1 g-5.8,11.1 s) (10.0,16.4 g-5.8,11.1 s) (8.2,15.9 g-5.8,11.1 s) (6.5,15.3 g-5.8,11.1 s) (4.8,14.7 g-5.8,11.1 s) (3.0,14.1 g-5.8,11.1 s) (1.3,13.5 g-5.8,11.1 s) (-0.4,13.0 g-5.8,11.1 s) (-2.1,12.4 g-5.8,11.1 s)
+[chk] fault: cross: a Haul Bug drove through BotBay/@StaticBody3D@4692 (1 frames inside, deepest 0.06)
+[orbit-perf] process_ms avg=19.83 max=35.53 physics_ms avg=6.12 junk=13043 (near 1800 far 10408) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":9016,"apply_us_sum":65290,"build_us_max":152569,"build_us_sum":2533601,"built":29,"chunk_tris":82570,"collide":4,"horizon_m":441.69304230882,"jobs":0,"lod0":8,"lod1":11,"lod2":0,"near":65,"pending":0,"shell_ms":313,"shell_tris":61440,"view_alt":3.02188097504836}
+[chk] cross CrashSite/LandingPod/PodBody: centre pad-local (0.1, 16.5), Haul Bug put at (3.7, 19.9) heading home: 14 physics frames inside its solid, deepest 0.25 (0 edge .. 1 centre), home/handed in true after 3.9 game s; robots' map covers its centre false
+[chk] cross CrashSite/LandingPod/PodBody track: (3.7,19.9 g-5.8,11.1 s) (4.3,19.6 g-5.8,11.1 s) (3.9,18.4 g-5.8,11.1 s) (2.7,17.5 g-5.8,11.1 s) (1.3,16.5 g-5.8,11.1 s) (-0.2,15.3 g-5.8,11.1 s) (-1.6,14.3 g-5.8,11.1 s) (-3.1,13.2 g-5.8,11.1 s)
+[chk] fault: cross: a Haul Bug drove through CrashSite/LandingPod/PodBody (14 frames inside, deepest 0.25)
+[orbit-perf] process_ms avg=21.03 max=34.39 physics_ms avg=4.79 junk=13043 (near 1800 far 10380) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":9016,"apply_us_sum":65290,"build_us_max":152569,"build_us_sum":2533601,"built":29,"chunk_tris":82570,"collide":3,"horizon_m":441.69304230882,"jobs":0,"lod0":8,"lod1":11,"lod2":0,"near":65,"pending":0,"shell_ms":313,"shell_tris":61440,"view_alt":3.02188097504836}
+[orbit-perf] process_ms avg=22.62 max=35.97 physics_ms avg=5.73 junk=13043 (near 1800 far 10352) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":12624,"apply_us_sum":77914,"build_us_max":152569,"build_us_sum":2644250,"built":30,"chunk_tris":82570,"collide":4,"horizon_m":441.69304230882,"jobs":0,"lod0":8,"lod1":11,"lod2":0,"near":65,"pending":0,"shell_ms":313,"shell_tris":61440,"view_alt":3.02188097504836}
+[chk] cross CONTROL Workbench (site0 map): centre pad-local (-8.0, 14.0), Haul Bug put at (-8.0, 19.0) heading home: 0 physics frames inside its solid, deepest 0.00 (0 edge .. 1 centre), home/handed in true after 2.5 game s; robots' map covers its centre true
+[chk] cross CONTROL Workbench (site0 map) track: (-8.0,19.0 g-5.8,11.1 s) (-7.6,19.4 g-5.8,11.1 s) (-6.6,18.7 g-5.8,11.1 s) (-6.4,17.0 g-5.8,11.1 s) (-6.2,15.2 g-5.8,11.1 s) (-6.0,13.4 g- s)
+[chk] note: skipped the moving fauna anchor FeedAnchor ('E   scatter crumbs for the birds')
+[orbit-perf] process_ms avg=26.07 max=45.05 physics_ms avg=6.39 junk=13043 (near 1800 far 10323) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":12624,"apply_us_sum":77914,"build_us_max":152569,"build_us_sum":2644250,"built":30,"chunk_tris":82570,"collide":3,"horizon_m":441.69304230882,"jobs":0,"lod0":8,"lod1":11,"lod2":0,"near":65,"pending":0,"shell_ms":313,"shell_tris":61440,"view_alt":3.02188097504836}
+[orbit-perf] process_ms avg=19.46 max=26.05 physics_ms avg=5.35 junk=13043 (near 1800 far 10300) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":12624,"apply_us_sum":84585,"build_us_max":152569,"build_us_sum":2777878,"built":31,"chunk_tris":82570,"collide":4,"horizon_m":441.69304230882,"jobs":0,"lod0":8,"lod1":11,"lod2":0,"near":65,"pending":0,"shell_ms":313,"shell_tris":61440,"view_alt":3.02188097504836}
+[orbit-perf] process_ms avg=18.03 max=26.00 physics_ms avg=5.48 junk=13043 (near 1800 far 10275) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":12624,"apply_us_sum":84585,"build_us_max":152569,"build_us_sum":2777878,"built":31,"chunk_tris":82570,"collide":3,"horizon_m":441.69304230882,"jobs":0,"lod0":8,"lod1":11,"lod2":0,"near":65,"pending":1,"shell_ms":313,"shell_tris":61440,"view_alt":3.02188097504836}
+[chk] lane 60 game s (time scale 4.0): hexes worked 1, bales cashed 1 (1.7 cubes), robots inside a building 0 of 60 looks, haul drop 0.0 m from the bin's depot; scoopie Bolt-0 51 m now work at (21.02325, 0.000122, 36.76552), haulbug Rivet-1 88 m now to_depot at (1.543762, 0.000122, 20.44885); modes {"Bolt-0:work":30,"Rivet-1:idle":16,"Rivet-1:to_bale":8,"Rivet-1:to_depot":6}
+[chk] lane: inside a yard machine's solid by geometry: {} (machines ["Globe/@Node3D@3266/BinBody", "Globe/Depot/@StaticBody3D@3271", "SignalTower/@StaticBody3D@4243", "LockerCabinet/LockerSolid", "BotBay/BayBack", "BotBay/BaySide", "BotBay/@StaticBody3D@4692", "CrashSite/LandingPod/PodBody"])
+[chk] ---- 9 faults
+[chk] FAULT home live: SignalTower/@StaticBody3D@4243 (built signal_tower) is not in the robots' obstacle map (0/1 circles)
+[chk] FAULT home live: LockerCabinet/LockerSolid (built locker) is not in the robots' obstacle map (0/1 circles)
+[chk] FAULT home live: BotBay/BayBack (built bot_bay) is not in the robots' obstacle map (0/1 circles)
+[chk] FAULT home live: BotBay/BaySide (built bot_bay) is not in the robots' obstacle map (0/1 circles)
+[chk] FAULT home live: BotBay/@StaticBody3D@4692 (built bot_bay) is not in the robots' obstacle map (0/1 circles)
+[chk] FAULT cross: a Haul Bug drove through SignalTower/@StaticBody3D@4243 (7 frames inside, deepest 0.52)
+[chk] FAULT cross: a Haul Bug drove through BotBay/BayBack (5 frames inside, deepest 0.55)
+[chk] FAULT cross: a Haul Bug drove through BotBay/@StaticBody3D@4692 (1 frames inside, deepest 0.06)
+[chk] FAULT cross: a Haul Bug drove through CrashSite/LandingPod/PodBody (14 frames inside, deepest 0.25)
+[chk] FAIL
+[tunes] context none
+EXIT 0

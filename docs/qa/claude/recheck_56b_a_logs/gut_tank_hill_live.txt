@@ -1,0 +1,32 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[tunes] 92 songs listed, 18 with a file, 74 waiting for one (skipped)
+---  GUT  ---
+[1m[INFO]:  [0musing [/root/.local/share/godot/app_userdata/Greenfall] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/test_claude_check_tank_hill_live.gd
+[0m* test_every_shelter_roof_is_seen_by_the_camera
+    105 bus shelters, 0 with a roof the play camera's prop sweep cannot see
+[1m1/1 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               1
+Tests                 1
+Passing Tests         1
+Asserts               2
+Time              2.698s
+
+
+[32m---- All tests passed! ----
+[0m

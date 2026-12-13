@@ -1,0 +1,42 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[tunes] 92 songs listed, 18 with a file, 74 waiting for one (skipped)
+---  GUT  ---
+[1m[INFO]:  [0musing [/root/.local/share/godot/app_userdata/Greenfall] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/test_claude_check_fairground_sleeping.gd
+[0m* test_haulbug_does_not_drive_through_the_bot_bay_to_a_bale_behind_it
+    Haul Bug at 3.60 m/s, arrived true in 6.7 s; deepest in the Bot Bay: 0.49 of a circle's radius at (8.79, 13.36)
+[31m    [Failed]:  [0m[0.49113924461907] expected to be > than [0.7]:  the Haul Bug's centre stays out of the Bot Bay's box (0.7 r, the --bot-motion rule)
+      at line 79
+* test_control_a_leg_clear_of_the_bay_stays_clear
+    control: deepest 6.59 r, arrived true
+[1m1/2 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m[4m
+res://tests/test_claude_check_fairground_sleeping.gd
+[0m- test_haulbug_does_not_drive_through_the_bot_bay_to_a_bale_behind_it
+[31m    [Failed]:  [0m[0.49113924461907] expected to be > than [0.7]:  the Haul Bug's centre stays out of the Bot Bay's box (0.7 r, the --bot-motion rule)
+          at line 79
+
+Totals
+------
+Scripts               1
+Tests                 2
+Passing Tests         1
+Failing Tests         1
+Asserts             3/4
+Time              0.489s
+
+
+[31m---- 1 failing tests ----
+[0m

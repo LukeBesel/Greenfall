@@ -1,0 +1,49 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[tunes] 92 songs listed, 18 with a file, 74 waiting for one (skipped)
+---  GUT  ---
+[1m[INFO]:  [0musing [/root/.local/share/godot/app_userdata/Greenfall] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/test_claude_check_gantry_works_live.gd
+[0m* test_a_bench_built_in_play_is_an_obstacle_for_the_robots
+[faryard] base 7: built bench
+[31m    [Failed]:  [0mthe robots' map has the built bench (circles round it: 0 in faryard7)
+      at line 112
+* test_a_locker_built_in_play_is_an_obstacle_for_the_robots
+[faryard] base 7: built locker
+[31m    [Failed]:  [0mthe robots' map has the built locker (circles: 0 in faryard7)
+      at line 119
+* test_control_the_same_bench_is_covered_once_the_map_is_made_again
+[faryard] base 7: built bench
+[1m1/3 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m[4m
+res://tests/test_claude_check_gantry_works_live.gd
+[0m- test_a_bench_built_in_play_is_an_obstacle_for_the_robots
+[31m    [Failed]:  [0mthe robots' map has the built bench (circles round it: 0 in faryard7)
+          at line 112
+- test_a_locker_built_in_play_is_an_obstacle_for_the_robots
+[31m    [Failed]:  [0mthe robots' map has the built locker (circles: 0 in faryard7)
+          at line 119
+
+Totals
+------
+Scripts               1
+Tests                 3
+Passing Tests         1
+Failing Tests         2
+Asserts             4/6
+Time              2.977s
+
+
+[31m---- 2 failing tests ----
+[0m

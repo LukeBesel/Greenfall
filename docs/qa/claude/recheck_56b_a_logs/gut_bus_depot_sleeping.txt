@@ -1,0 +1,43 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[tunes] 92 songs listed, 18 with a file, 74 waiting for one (skipped)
+---  GUT  ---
+[1m[INFO]:  [0musing [/root/.local/share/godot/app_userdata/Greenfall] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/test_claude_check_bus_depot_sleeping.gd
+[0m* test_the_parked_ship_has_a_solid_on_the_pad
+* test_haulbug_does_not_drive_through_the_parked_rocket
+    Haul Bug arrived true in 6.5 s; closest to the pad centre 0.63 m; 84 steps (of 60/s) inside the parked ship's solid, first at (-1.552017, 1.656138)
+[31m    [Failed]:  [0m[84] expected to equal [0]:  the Haul Bug's body never overlaps the rocket parked on the pad
+      at line 108
+* test_control_a_leg_past_the_pad_stays_clear
+    control: closest 8.00 m, 0 steps inside, arrived true
+[1m2/3 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m[4m
+res://tests/test_claude_check_bus_depot_sleeping.gd
+[0m- test_haulbug_does_not_drive_through_the_parked_rocket
+[31m    [Failed]:  [0m[84] expected to equal [0]:  the Haul Bug's body never overlaps the rocket parked on the pad
+          at line 108
+
+Totals
+------
+Scripts               1
+Tests                 3
+Passing Tests         2
+Failing Tests         1
+Asserts             4/5
+Time              0.588s
+
+
+[31m---- 1 failing tests ----
+[0m

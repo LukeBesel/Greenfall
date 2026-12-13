@@ -1,0 +1,88 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[DevHooks] args: { "fresh": "1", "orbit": "1", "no-intro": "1", "orbit-hop": "3", "hop-skip": "1", "check-state": "live", "time-scale": "4" }
+[tunes] 92 songs listed, 18 with a file, 74 waiting for one (skipped)
+[loader] loading res://scenes/slice.tscn
+[town] hub 0 start town: 37 blocks (types { 1: 28, 2: 5, 4: 1, 3: 2, 0: 1 }), 108 buildings up to 25 floors, 0 blocks left to the lake
+[base-look] landing_yard: 65 solids
+[bellford] east bank town: 178 buildings round (354.0, 31.0)
+[town] hub 0 outskirts (start): { "tiles": 71, "buildings": 615, "skipped_wet": 167, "skipped_slope": 1, "lots": 51, "tallest": 30, "footprints": 615, "pilings": 293 }
+[sites] verdance hub 0 (start_yard): 0 junk cells under its buildings cleared
+[tunes] context play
+[hubframe] hub 0
+[outposts] hub 0: 3 outposts hex6305@(-139,116) hex100362@(18,-181) hex152665@(167,70) levels []
+[treasures] verdance hub 0: ["tin_rocket hex 100280 under trash"]
+[eggs] hub 0: 12 eggs, 19 props placed
+[orbit] verdance f=128 near ring: pieces=13388 parts=33 landmarks=0 mounds=0
+[orbit] slice on the globe: R=1840m hexes=163842 around=11.6km hubs=10 (nearest hub mean 1616m, min 1105m) loaded=false built=19044ms planet=759ms grid=39ms settle=996ms junk_fill=3112ms
+[warmup] 739 materials across 2 viewports
+[loader] ready in 20035 ms, longest frame 1372 ms (ending in stage build) (res://scenes/slice.tscn)
+[town] hub 3 harbour town: 18 blocks (types { 1: 16, 4: 1, 0: 1 }), 73 buildings up to 14 floors, 3 blocks left to the lake
+[hubframe] asleep (between hubs)
+[tunes] CD in the rubble: first:sunbaked at hex 99759 (still there)
+[base-look] tank_hill: { "towers": [(0, -2)], "reservoir": [(1, -1)], "terrace": [(-1, -1), (-1, 1), (1, 1)] }, { "towers": 3.0, "reservoir": 1.0, "cottages": 16.0 } tris 83380
+[town] hub 3 outskirts (harbour): { "tiles": 54, "buildings": 432, "skipped_wet": 160, "skipped_slope": 1, "lots": 47, "tallest": 15, "footprints": 432, "pilings": 102 }
+[outposts] hub 3: 4 outposts hex90411@(-39,-159) hex148741@(152,-54) hex37325@(12,160) hex5716@(-156,56) levels []
+[eggs] hub 3: 10 eggs, 10 props placed
+[hubframe] hub 3
+[faryard] base 3 (Tank Hill): bin ready; built []
+[hop] least clearance over the town inf m
+[hubs] arrived at site 3: Tank Hill (Harbour town  ·  the Hill Tank) | Repair the tank that fed the hillside gardens.
+[hop] hub 0 -> 3: ok
+[hop] to hub 3: ok in 12550 ms, 5.4 m from its pad, site built true
+[orbit-perf] process_ms avg=134.15 max=204.68 physics_ms avg=81.99 junk=2777 (near 2000 far 912) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":9007,"apply_us_sum":66253,"build_us_max":160838,"build_us_sum":3684686,"built":54,"chunk_tris":85616,"collide":3,"horizon_m":441.61341894405,"jobs":0,"lod0":8,"lod1":12,"lod2":0,"near":68,"pending":0,"shell_ms":388,"shell_tris":61440,"view_alt":3.01322154983836}
+[check] tank_hill hub 3 state live: woken false, level 1, yard yes
+[faryard] base 3: built bench
+[faryard] base 3: built bot_bay
+[check] tank_hill chain step 'robot': 1 Scoopie(s) spawned at the hub (SIMULATED)
+[hubs] woke site 3 (tank_hill): level 2, bases 1/6, gave ["+300 Parts", "Everything sells for x3.5 now."]
+[check] tank_hill E at the console: prompt 'E   Wake the Hill Tank  (600 cubes  ·  30 parts)', woke true, level 2
+[check] tank_hill console+0.3s: E point why='building' escapes=false, open ground 4.5 m off, Lumi stood 0.0 m from it (4.5 m from the E point), prompt '', camera arm 7.2 m
+[check] tank_hill   'building' at site-local (24.98, -37.73): base character foot rect [P: (24.9, -47.1), S: (22.2, 22.2)] (grown 1.0 m)
+[check] tank_hill console+2.0s: E point why='building' escapes=false, open ground 4.5 m off, Lumi stood 0.0 m from it (4.5 m from the E point), prompt '', camera arm 7.2 m
+[check] tank_hill   'building' at site-local (24.98, -37.73): base character foot rect [P: (24.9, -47.1), S: (22.2, 22.2)] (grown 1.0 m)
+[check] tank_hill console+5.0s: E point why='building' escapes=false, open ground 4.5 m off, Lumi stood 0.0 m from it (4.5 m from the E point), prompt '', camera arm 7.2 m
+[check] tank_hill   'building' at site-local (24.98, -37.73): base character foot rect [P: (24.9, -47.1), S: (22.2, 22.2)] (grown 1.0 m)
+[check] tank_hill dressing: landmark water_tower centre (22.87, -44.17), foot radius 5.50, E point (24.98, -37.73) 6.78 m from the centre; Lumi (22.52, -33.95), eye (22.32, -27.03, 3.16 up)
+[check] tank_hill dressing:   solid Base/@StaticBody3D@7103 box (1.1, 2.6, 1.1) at (26.43, -45.50, 1.30): 3.80 m from the landmark's centre, 7.91 m from the E point, layer 32
+[check] tank_hill dressing:   solid Base/@StaticBody3D@7103 box (1.1, 2.6, 1.1) at (24.20, -40.61, 1.30): 3.80 m from the landmark's centre, 2.98 m from the E point, layer 32
+[check] tank_hill dressing:   solid Base/@StaticBody3D@7103 box (1.1, 2.6, 1.1) at (19.31, -42.84, 1.30): 3.80 m from the landmark's centre, 7.63 m from the E point, layer 32
+[check] tank_hill dressing:   solid Base/@StaticBody3D@7103 box (1.0, 1.3, 3.6) at (22.17, -42.63, 0.65): 1.70 m from the landmark's centre, 5.64 m from the E point, layer 32
+[check] tank_hill dressing:   solid Base/@StaticBody3D@7103 box (2.3, 0.6, 1.5) at (21.75, -41.72, 0.30): 2.70 m from the landmark's centre, 5.13 m from the E point, layer 32
+[check] tank_hill dressing:   solid Base/@StaticBody3D@7103 box (1.1, 1.4, 0.7) at (25.48, -38.82, 0.70): 5.95 m from the landmark's centre, 1.20 m from the E point, layer 32
+[check] tank_hill console: E point why='building' escapes=false, open ground 4.5 m off, Lumi stood 0.0 m from it (4.5 m from the E point), prompt '', camera arm 7.2 m
+[check] tank_hill   'building' at site-local (24.98, -37.73): base character foot rect [P: (24.9, -47.1), S: (22.2, 22.2)] (grown 1.0 m)
+[orbit-perf] process_ms avg=115.18 max=229.99 physics_ms avg=25.55 junk=6345 (near 2183 far 4360) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":9007,"apply_us_sum":67214,"build_us_max":160838,"build_us_sum":3902498,"built":56,"chunk_tris":85604,"collide":3,"horizon_m":442.031854330748,"jobs":0,"lod0":9,"lod1":10,"lod2":0,"near":65,"pending":0,"shell_ms":388,"shell_tris":61440,"view_alt":3.05876641342479}
+[check] tank_hill bin: E point why='solid' escapes=false, open ground 1.5 m off, Lumi stood 0.0 m from it (1.5 m from the E point), prompt '', camera arm 7.2 m
+[check] tank_hill bench: E point why='' escapes=true, open ground 0.0 m off, Lumi stood 0.0 m from it (0.0 m from the E point), prompt '', camera arm 7.2 m
+[check] tank_hill bench: built, SliceOrbit.near_bench() true (bench_position 1.7 m from Lumi)
+[check] tank_hill locker: E point why='' escapes=true, open ground 0.0 m off, Lumi stood 0.0 m from it (0.0 m from the E point), prompt 'E   Build here: Locker  (600 cubes  ·  120 parts)', camera arm 7.2 m
+[check] tank_hill bot_bay: E point why='' escapes=true, open ground 0.0 m off, Lumi stood 0.0 m from it (0.0 m from the E point), prompt 'E   open the Bot Bay', camera arm 2.6 m
+[check] tank_hill pad: E point why='' escapes=true, open ground 0.0 m off, Lumi stood 0.0 m from it (0.0 m from the E point), prompt 'E   Rocket: choose where to fly', camera arm 7.2 m
+[check] tank_hill robots: spawned a haulbug at the pad cell 90439 (hub cell 90439, depot cell 90439)
+[orbit-perf] process_ms avg=115.09 max=178.88 physics_ms avg=5.05 junk=8690 (near 1928 far 6735) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":9007,"apply_us_sum":67490,"build_us_max":160838,"build_us_sum":3952859,"built":57,"chunk_tris":88664,"collide":3,"horizon_m":441.78818519805,"jobs":0,"lod0":9,"lod1":11,"lod2":0,"near":66,"pending":0,"shell_ms":388,"shell_tris":61440,"view_alt":3.03223267988665}
+[sites] verdance hub 3 (ruin_block): 0 junk cells under its buildings cleared
+[orbit-perf] process_ms avg=30.58 max=67.43 physics_ms avg=5.87 junk=8690 (near 1876 far 6735) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":9007,"apply_us_sum":67490,"build_us_max":160838,"build_us_sum":3952859,"built":57,"chunk_tris":88664,"collide":3,"horizon_m":441.78818519805,"jobs":0,"lod0":9,"lod1":11,"lod2":0,"near":66,"pending":0,"shell_ms":388,"shell_tris":61440,"view_alt":3.03223267988665}
+[orbit-perf] process_ms avg=21.18 max=27.23 physics_ms avg=5.65 junk=8690 (near 1826 far 6735) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":9007,"apply_us_sum":74036,"build_us_max":160838,"build_us_sum":4061076,"built":58,"chunk_tris":88664,"collide":3,"horizon_m":441.78818519805,"jobs":0,"lod0":9,"lod1":11,"lod2":0,"near":66,"pending":0,"shell_ms":388,"shell_tris":61440,"view_alt":3.03223267988665}
+[orbit-perf] process_ms avg=26.86 max=33.44 physics_ms avg=6.39 junk=8690 (near 1774 far 6735) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":9007,"apply_us_sum":81554,"build_us_max":168691,"build_us_sum":4229767,"built":59,"chunk_tris":88664,"collide":4,"horizon_m":441.78818519805,"jobs":0,"lod0":9,"lod1":11,"lod2":0,"near":66,"pending":0,"shell_ms":388,"shell_tris":61440,"view_alt":3.03223267988665}
+[orbit-perf] process_ms avg=23.38 max=28.21 physics_ms avg=4.69 junk=8690 (near 1716 far 6735) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":9007,"apply_us_sum":81554,"build_us_max":168691,"build_us_sum":4229767,"built":59,"chunk_tris":88664,"collide":3,"horizon_m":441.78818519805,"jobs":0,"lod0":9,"lod1":11,"lod2":0,"near":66,"pending":0,"shell_ms":388,"shell_tris":61440,"view_alt":3.03223267988665}
+[orbit-perf] process_ms avg=24.05 max=27.23 physics_ms avg=5.13 junk=8690 (near 1662 far 6735) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":9007,"apply_us_sum":89188,"build_us_max":168691,"build_us_sum":4349695,"built":60,"chunk_tris":88664,"collide":4,"horizon_m":441.78818519805,"jobs":0,"lod0":9,"lod1":11,"lod2":0,"near":66,"pending":0,"shell_ms":388,"shell_tris":61440,"view_alt":3.03223267988665}
+[check] tank_hill robot Bolt-0 (scoopie) near true mode go: junk 59.9 bales 4 hauled 0 cells 1 stall 0.0 s unstuck 0 idle 0.0 s, 21.7 m from the pad, moved 20.9 m
+[check] tank_hill robot Rivet-1 (scoopie) near true mode go: junk 60.0 bales 4 hauled 0 cells 1 stall 0.0 s unstuck 0 idle 0.0 s, 30.4 m from the pad, moved 17.0 m
+[check] tank_hill robot Tin-2 (haulbug) near true mode idle: junk 0.0 bales 0 hauled 8 cells 0 stall 0.0 s unstuck 0 idle 70.7 s, 16.3 m from the pad, moved 11.3 m
+[check] tank_hill robots: crew cashed +48.08 in 120 game s
+[check] tank_hill toast t 40.3 [info] Built: Workbench. It belongs to this base.
+[check] tank_hill toast t 40.3 [info] Built: Bot Bay. It belongs to this base.
+[check] tank_hill toast t 47.1 [story] Hill Tank is awake. Tank Hill keeps cleaning when you fly on. / +300 Parts
+[check] tank_hill toast t 76.4 [story] New robot plans: Haul Bug Plans. Unlocks the Haul Bug robot
+[check] tank_hill toast t 191.7 [story] Achievement: Clean Slate. Clean your first hex.
+[check] tank_hill toast t 191.9 [reward] Hex Lv 1  Clean.   +25 cubes
+[check] tank_hill toast t 193.7 [info] Press  M  to see how much of the planet is clean
+[check] tank_hill toast t 193.8 [story] Achievement: Pocket Change. Earn 1,000 cubes in total.
+[check] tank_hill toast t 193.9 [reward] Hex Lv 1  Clean.   +25 cubes
+[check] FAIL console+0.3s: E point not on open ground that leads out (why 'building', escapes false, open 4.5 m off)
+[check] FAIL console+2.0s: E point not on open ground that leads out (why 'building', escapes false, open 4.5 m off)
+[check] FAIL console+5.0s: E point not on open ground that leads out (why 'building', escapes false, open 4.5 m off)
+[check] FAIL console: E point not on open ground that leads out (why 'building', escapes false, open 4.5 m off)
+[check] RESULT tank_hill live FAIL (4)
+[tunes] context none
