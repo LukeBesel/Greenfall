@@ -147,8 +147,19 @@ dark recess. Move past the windows and check that the sky reflection
 follows the view without any speckling on the enamel. The boats stay weathered. The sunken boats are separate from the
 street crews’ work.
 
-On seed 4471, a fresh headless hop through sites 0–9 found 560 parked
-vehicles and zero overlapping pairs. The closest pair in each town
+Before the stop line change, seed 4471 had 560 parked vehicles. The
+[VD37 measurement](https://github.com/LukeBesel/Greenfall/tree/de7f2fdb749409050e0d6aae2c9afa9a73d23522/tools/claude)
+found cars over 29 stop lines. The generator now leaves 40 cm around
+the actual painted bar on the approach side. It reserves rejected slots
+until parking finishes so later cars keep their places. The
+[parking tests](../../tests/test_city_repairs.gd) check all four approaches,
+the opposite kerb and the random state after placement.
+
+A new headless hop through sites 0–9 found 530 parked vehicles and zero
+overlapping pairs. VD37 measured 887 crossings and 885 stop lines with
+no car bodies on either. The smallest body clearance to a stop line was
+0.524 m. The crossing measurement uses the body dimensions while the
+bumper gap check below adds the mirrors and number plates. The closest pair in each town
 passed the six-metre sweep with Lumi’s collision cylinder. A carried
 bale disables its own collision. Garden Row had the narrowest body gap
 at 1.411 m, with 1.471 m between colliders. To repeat, use the

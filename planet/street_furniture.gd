@@ -40,6 +40,7 @@ var _b: Dictionary = {}       # cell -> KitMesh.Builder (street furniture)
 const Parked := preload("res://planet/street_vehicles.gd")
 var _parking := Parked.new()
 var _parking_gaps: Array[Rect2] = []
+var _stop_gaps: Array[Rect2] = []
 var _boats: Dictionary = {}   # Moored and sunken boats keep their weathering as the yard grows.
 var _paint := SurfaceTool.new()
 var _paint_n: int = 0
@@ -125,10 +126,13 @@ func _has(k: Vector2i) -> bool:
 
 # --- Road paint -------------------------------------------------------------------------------
 
-func _quad(c: Vector2, along: Vector2, half_l: float, half_w: float, col: Color, half_dash: bool = false) -> void:
+func _quad(c: Vector2, along: Vector2, half_l: float, half_w: float, col: Color, half_dash: bool = false, parking_clearance: float = 0.0) -> void:
 	if _wet(c) or c.length() > town_r - 3.0:
 		return
 	var across := Vector2(-along.y, along.x)
+	if parking_clearance > 0.0:
+		var extent := along.abs() * half_l + across.abs() * half_w
+		_stop_gaps.append(Rect2(c - extent, 2.0 * extent).grow(parking_clearance))
 	var y: float = 0.045
 	var corners: Array[Vector2] = [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]
 	# Clockwise from above. Two-sided lighting flips the back face normal.
@@ -179,8 +183,9 @@ func _road_paint() -> void:
 						if _rng.randf() < 0.12:
 							col.a = 0.0  # missing until this block is repainted
 						_quad(zc + across * off, d, ZEBRA_HALF, 0.28, col)
-					# Stop line on the approach half.
-					_quad(ic + d * 8.6 + across * 2.2, across, 2.1, 0.16, Color(white.r, white.g, white.b, wear))
+					# Keep bumpers 40 cm off the painted approach half only.
+					_quad(ic + d * 8.6 + across * 2.2, across, 2.1, 0.16,
+						Color(white.r, white.g, white.b, wear), false, 0.4)
 					_count("crossings")
 				# Centre dashes down this arm to the middle of the block side.
 				for k2: int in 3:
@@ -588,6 +593,7 @@ func _park_wrecks() -> void:
 	# Slot reservations only guide the seeded parking pass. Give later
 	# scenery and regrowth the positions of vehicles that actually fit.
 	_parking_gaps.clear()
+	_stop_gaps.clear()
 	obstacles.resize(before_parking)
 	for car in _parking.cars:
 		var at: Vector3 = car.upright.origin
@@ -747,6 +753,12 @@ func _car(p: Vector2, yaw: float, kerb_axis: int = -1) -> void:
 		if gap.intersects(bounds):
 			return
 	_parking_gaps.append(bounds.grow(KERB_PASS_M))
+	# Reserve the original slot first so a later wreck cannot move into
+	# the passage beside a stop line newly cleared of its parked car.
+	if kerb_axis >= 0:
+		for stop in _stop_gaps:
+			if stop.intersects(bounds):
+				return
 	_parking.cars.append({"kind": kind, "key": layout.block_key_at(p.x, p.y), "paint": paint,
 		"upright": upright, "wreck": wreck, "flats": flats})
 	_collide(upright, Vector3(W + 0.1, 2.2 if kind == 2 else 1.47, L + 0.1))

@@ -73,6 +73,35 @@ func test_sliding_a_wreck_leaves_room_between_bumpers_and_off_the_crosswalk() ->
 			assert_true(street.prop_rects[1].get_center().is_equal_approx(origin))
 
 
+func test_marked_approach_keeps_bumpers_off_stop_line_without_emptying_other_kerb() -> void:
+	var junction := Vector2(18, 18)
+	for arm: Vector2 in [Vector2.RIGHT, Vector2.LEFT, Vector2.DOWN, Vector2.UP]:
+		var axis := 0 if arm.x != 0.0 else 1
+		var side := Vector2(-arm.y, arm.x) * StreetFurniture.PARKING_OFFSET
+		var yaw := PI * 0.5 if axis == 0 else 0.0
+		for gap: float in [-0.1, 0.2, 0.45]:
+			var street := _parking_street(4471)
+			street._paint.begin(Mesh.PRIMITIVE_TRIANGLES)
+			await street._road_paint()
+			var control := _parking_street(4471)
+			control._rng.state = street._rng.state
+			var kind := street._rng.randi() % 3
+			street._rng.state = control._rng.state
+			# The stripe ends at 8.76 m. All three cases clear the zebra at 7.90 m.
+			var centre: Vector2 = junction + arm * (8.76 + gap + StreetFurniture.Parked.LENGTH[kind] * 0.5 + 0.1)
+			for sign_side: float in [1.0, -1.0]:
+				street._car(centre + sign_side * side, yaw, axis)
+				control._car(centre + sign_side * side, yaw, axis)
+			assert_eq(control._parking.cars.size(), 2, "both slots fit without the line")
+			var expected := 1 if gap < 0.4 else 2
+			assert_eq(street._parking.cars.size(), expected, "arm %s, clearance %.2f" % [arm, gap])
+			assert_eq(street.prop_rects.size(), expected)
+			assert_eq(street._body.get_child_count(), expected)
+			assert_eq(street._rng.state, control._rng.state)
+			if not street._parking.cars.is_empty():
+				assert_eq(street._parking.cars.back(), control._parking.cars.back(), "same opposite vehicle and repair block")
+
+
 func test_skewed_vehicles_leave_the_pavement_clear_after_repairs() -> void:
 	for axis in 2:
 		var street := _parking_street(4471)
