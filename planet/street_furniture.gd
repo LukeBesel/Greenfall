@@ -731,15 +731,15 @@ func _car(p: Vector2, yaw: float, kerb_axis: int = -1) -> void:
 			yaw = snappedf(yaw, PI * 0.5)
 	var upright := _at(p, yaw)
 	var wreck := upright
-	var flats: Array[float] = []
 	if not wheels:
 		# Keep the old pitch and roll draws for the next block's seed.
 		_rng.randf_range(-3, 3)
 		_rng.randf_range(-4, 4)
 		wreck = upright.translated_local(Vector3.DOWN * Parked.STRIPPED_DROP)
 	else:
+		# Consume the former flat-tyre rolls so later streets keep their layout.
 		for i in 4:
-			flats.append(0.06 if _rng.randf() < 0.4 else 0.0)
+			_rng.randf()
 	if flipped:
 		wreck = upright * KitMesh.xf(Vector3(0, Parked.HEIGHT[kind] - 0.02, 0), Vector3(0, 0, 180))
 	# Reserve the original candidate after its random draws so rejecting a
@@ -762,7 +762,7 @@ func _car(p: Vector2, yaw: float, kerb_axis: int = -1) -> void:
 			if stop.intersects(bounds):
 				return
 	_parking.cars.append({"kind": kind, "key": layout.block_key_at(p.x, p.y), "paint": paint,
-		"upright": upright, "wreck": wreck, "flats": flats})
+		"upright": upright, "wreck": wreck, "stripped": not wheels})
 	_collide(upright, Vector3(W + 0.1, 2.2 if kind == 2 else 1.47, L + 0.1))
 	prop_rects.append(_rect_of(p, Vector2(W, L), yaw))
 	_count("wrecks")

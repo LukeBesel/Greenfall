@@ -30,7 +30,7 @@ func build(parent: Node3D, radius: float) -> void:
 	var counts := [0, 0, 0, 4 * cars.size(), 0]
 	for car in cars:
 		counts[car.kind] += 1
-		if car.flats.is_empty() and car.wreck.basis.y.y > 0.0:
+		if car.stripped and car.wreck.basis.y.y > 0.0:
 			counts[STRIPPED] += 4
 	for i in counts.size():
 		if not counts[i]:
@@ -68,14 +68,13 @@ func show_repairs(life: TownLife) -> void:
 		body.set_instance_transform(counts[k], pose)
 		body.set_instance_custom_data(counts[k], tint)
 		counts[k] += 1
-		var stripped: bool = not done and car.flats.is_empty()
+		var stripped: bool = not done and car.stripped
 		if stripped and pose.basis.y.y < 0.0:
 			continue  # no blocks under an overturned car
 		var part := STRIPPED if stripped else TYRE
 		var batch: MultiMesh = _batches[part]
 		for i in 4:
-			var flat: float = 0.0 if done or stripped else car.flats[i]
-			batch.set_instance_transform(counts[part], pose * _wheel_pose(k, i, flat))
+			batch.set_instance_transform(counts[part], pose * _wheel_pose(k, i))
 			batch.set_instance_custom_data(counts[part], tint)
 			counts[part] += 1
 	_batches[TYRE].visible_instance_count = counts[TYRE]
@@ -83,13 +82,11 @@ func show_repairs(life: TownLife) -> void:
 		_batches[STRIPPED].visible_instance_count = counts[STRIPPED]
 
 
-static func _wheel_pose(k: int, i: int, flat: float = 0.0) -> Transform3D:
+static func _wheel_pose(k: int, i: int) -> Transform3D:
 	var side := -1.0 if i < 2 else 1.0
 	var axle := -AXLE_FRACTION if i % 2 == 0 else AXLE_FRACTION
-	var pos := Vector3(side * (WIDTH[k] * 0.5 - 0.05), 0.33 - flat, axle * LENGTH[k])
-	var wheel := Transform3D(Basis(Vector3.UP, PI if side < 0 else 0.0), pos)
-	wheel.basis = wheel.basis.scaled(Vector3(1, pos.y / 0.33, 1))
-	return wheel
+	var pos := Vector3(side * (WIDTH[k] * 0.5 - 0.05), 0.33, axle * LENGTH[k])
+	return Transform3D(Basis(Vector3.UP, PI if side < 0 else 0.0), pos)
 
 
 static func _tyre(b: KitMesh.Builder, pose := Transform3D.IDENTITY) -> void:

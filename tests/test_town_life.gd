@@ -582,6 +582,39 @@ func test_compact_vehicle_silhouettes_keep_round_tyres_and_fit_their_footprints(
 		assert_almost_eq(body.end.y, Parked.HEIGHT[k], 0.005, "roof meets the road when overturned")
 
 
+func test_wreck_wheels_stay_round_and_centred_on_both_axles() -> void:
+	var street: StreetFurniture = autofree(StreetFurniture.new())
+	street.layout = CityLayout.new(4471, CityLayout.PITCH)
+	street._body = PropColliders.body(street)
+	var roll := RandomNumberGenerator.new()
+	# Find one upright and one overturned car whose first rim used to be squashed.
+	for flipped in [false, true]:
+		for candidate in 1000:
+			roll.seed = candidate
+			roll.randi()
+			roll.randi()
+			if roll.randf() <= 0.3 or (roll.randf() < 0.06) != flipped or roll.randf() >= 0.4:
+				continue
+			for i in 3:
+				roll.randf()
+			street._rng.seed = candidate
+			street._car(Vector2(-36 if flipped else 36, 0), 0.23)
+			assert_eq(street._rng.state, roll.state, "preserve all four wheel rolls")
+			break
+	var cars := street._parking.cars
+	assert_eq(cars.size(), 2)
+	street._parking.build(street, street.town_r)
+	var wheels: MultiMesh = street.get_node("Wheels").multimesh
+	assert_eq(wheels.visible_instance_count, 8)
+	for c in cars.size():
+		for i in 4:
+			var wheel := StreetFurniture.Parked._wheel_pose(cars[c].kind, i)
+			if DisplayServer.get_name() != "headless":
+				wheel = cars[c].wreck.inverse() * wheels.get_instance_transform(c * 4 + i)
+			assert_true(wheel.basis.get_scale().is_equal_approx(Vector3.ONE))
+			assert_almost_eq(wheel.origin.y, 0.33, 0.001, "hub stays on the axle")
+
+
 func test_overturned_vehicles_show_a_recessed_floor_that_clears_the_road_on_blocks() -> void:
 	const Parked := preload("res://planet/street_vehicles.gd")
 	for k in 3:

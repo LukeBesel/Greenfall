@@ -1,5 +1,19 @@
 # VISUAL AUDIT
 
+## December 13 · Wreck wheel alignment
+
+The old flat tyre effect scaled the entire rim and shifted the hub down
+6 cm. It could also affect a car resting on its roof. The street generator
+now keeps all four wheels on their axles and consumes the same random
+draws so the next street stays in place. Missing wheels still return
+when the block clears.
+
+The [wheel regression](../tests/test_town_life.gd) checks a seeded upright
+car and an overturned one. Godot 4.7.2 with software OpenGL read back all
+eight wheel transforms from the MultiMesh. Every wheel had unit scale and
+a hub centre 33 cm above the chassis baseline. The pictures below predate
+the change.
+
 ## December 13 · Stripped cars on blocks
 
 Inspect the teal hatchback below. The brake discs sit in front of the wheel
