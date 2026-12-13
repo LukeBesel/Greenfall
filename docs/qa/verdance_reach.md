@@ -108,6 +108,15 @@ The return leg selected Other planets with the pointer. The
 local fallback and buying on Verdance after switching cards. An explicit
 choice of **Bases on this planet** should always lead to the local list.
 
+After the loading and yard obstacle changes, the 4× keyboard and
+controller runs both returned at 1,338 of 8,727. Each started from
+the same earned 1,314-block save. Neither paid a sale during the 43
+ascent frames. All 38 workers kept their names, jobs, homes and tiers.
+The prepaid Scoopie went from 77.11% at boarding to 84.44% at touchdown
+and 84.89% on regaining control. Both saved counts matched the map
+and Juno reported zero guide faults. These are scripted checkpoint
+replays. Use a new profile for a first-time pacing test.
+
 ### Mac package round trip
 
 The universal Mac playtest 155b422c passed ZIP integrity, executable
