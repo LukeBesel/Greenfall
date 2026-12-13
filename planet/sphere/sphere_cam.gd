@@ -67,6 +67,7 @@ const PROP_IN_FAST: float = 26.0  # while the camera is inside it
 const PROP_HOLD_S: float = 0.6
 var _prop_cut: float = 0.0  # how much shorter than wanted a prop makes the arm (m)
 var _prop_clear_t: float = 0.0
+var _shelter_reach := INF
 ## Auto swing-behind (rad/s at full boost); manual look suspends it for `manual_hold` seconds.
 var follow_rate: float = 1.6
 var manual_hold: float = 1.5
@@ -690,12 +691,29 @@ func _update_camera(delta: float) -> void:
 			_prop_cut = lerpf(_prop_cut, cut_to, SphereMath.damp(2.5 * ease_in, delta))
 		var arm_to: float = minf(minf(_soft, d), want_d - _prop_cut)
 		_arm = minf(d, lerpf(_arm, arm_to, SphereMath.damp(18.0 if arm_to < _arm else 10.0, delta)))
-	_hide_target(view == "follow" and not lens_view and _mode_t < 0.05)
 	var p_follow: Vector3 = _focus + dir * _arm
 	var alt: float = surface.altitude(p_follow)
 	if alt < 0.45:
 		p_follow += surface.up_at(p_follow) * (0.45 - alt)
 	var look_follow: Vector3 = _focus + lead
+	var follow := view == "follow" and not lens_view and _mode_t < 0.05
+	if follow and not chasing and (prop_mask & PhysLayers.PROP) != 0 and follow_focus_offset == Vector3.ZERO:
+		var chest := tp + u * 0.6
+		_shelter_reach = _shelter_limit(chest, p_follow, delta)
+		if is_finite(_shelter_reach):
+			p_follow = chest.move_toward(p_follow, _shelter_reach)
+			# Slide up the rear wall as the arm closes. Otherwise the eye
+			# crosses the back of Lumi's head before the wall tilt catches up.
+			if _shelter_reach < HIDE_OUT_M:
+				var side := SphereMath.tangent(p_follow - chest, u)
+				var height := sqrt(maxf(0.0, HIDE_OUT_M * HIDE_OUT_M - side.length_squared()))
+				var raised := chest + side + u * height
+				var room := _shelter_limit(chest, raised, 0.0)
+				p_follow = chest.move_toward(raised, room) if is_finite(room) else raised
+			look_follow = chest.lerp(look_follow, smoothstep(1.5, 3.0, _shelter_reach))
+	else:
+		_shelter_reach = INF
+	_hide_target(follow)
 	# Command pose: high above the local area looking down, screen-up = frame forward.
 	var p_cmd: Vector3 = _focus + fu * command_height * cos(command_tilt) + vf.z * command_height * sin(command_tilt)
 	var look_cmd: Vector3 = _focus - vf.z * command_height * 0.12
@@ -857,6 +875,27 @@ func _free_at(p: Vector3, radius: float = 0.4, mask: int = -1) -> bool:
 	q.collision_mask = collide_mask if mask < 0 else mask
 	q.transform = Transform3D(Basis(), p)
 	return space.intersect_shape(q, 1).is_empty()
+
+
+## When backing under a bus stop both the rear panel and the roof can be
+## inside PROP_NEAR. Check the actual tilted boxes along the final sightline
+## from Lumi, since the camera pivot lags behind during a hop. Keep the
+## normal spring running so other props, zoom and wall tilt are unaffected.
+func _shelter_limit(chest: Vector3, eye: Vector3, delta: float) -> float:
+	var limit := INF
+	for panel: CollisionShape3D in get_tree().get_nodes_in_group(&"shelter_panel"):
+		if panel.global_position.distance_squared_to(chest) > 25.0 or panel.disabled or panel.get_world_3d() != get_world_3d():
+			continue
+		var local := panel.global_transform.affine_inverse()
+		var half := (panel.shape as BoxShape3D).size * 0.5 + Vector3.ONE * 0.18
+		var start := local * chest
+		var hit: Variant = AABB(-half, half * 2.0).intersects_segment(start, local * eye)
+		if hit is Vector3:
+			limit = minf(limit, start.distance_to(hit))
+	# Ease back out after clearing the edge. A snap starts fresh.
+	if delta > 0.0 and is_finite(_shelter_reach):
+		limit = minf(limit, _shelter_reach + 6.0 * delta)
+	return maxf(0.05, limit) if limit < chest.distance_to(eye) else INF
 
 
 ## [v6feel] With a wall right behind him the arm ends in Lumi's head, which then fills the screen:

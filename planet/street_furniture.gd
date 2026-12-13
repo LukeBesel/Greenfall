@@ -112,11 +112,10 @@ static func _at(p: Vector2, yaw: float, y: float = 0.0) -> Transform3D:
 	return Transform3D(Basis(Vector3.UP, yaw), Vector3(p.x, y, p.y))
 
 
-func _collide(xf: Transform3D, size: Vector3) -> void:
+func _collide(xf: Transform3D, size: Vector3) -> CollisionShape3D:
 	if size.x <= 0.3 and is_equal_approx(size.x, size.z) and size.y > 1.0:  # [v6feel] poles are round: Lumi slides off them
-		PropColliders.add_cyl(_body, xf.origin, size.x * 0.5, size.y)
-		return
-	PropColliders.add_box(_body, xf * Transform3D(Basis(), Vector3(0, size.y * 0.5, 0)), size)
+		return PropColliders.add_cyl(_body, xf.origin, size.x * 0.5, size.y)
+	return PropColliders.add_box(_body, xf * Transform3D(Basis(), Vector3(0, size.y * 0.5, 0)), size)
 
 
 ## Whether a block exists (kept on the pad and not given to the lake).
@@ -260,7 +259,7 @@ func _bus_stop(p: Vector2, o: Vector2) -> void:
 	b.box(col, roof_size, roof, 0.03)
 	# The camera can look through the open front and hit only the roof.
 	# Keep the same tilt and height so Lumi can still hop underneath.
-	PropColliders.add_box(_body, roof, roof_size)
+	PropColliders.add_box(_body, roof, roof_size).add_to_group(&"shelter_panel")
 	b.box("paint:#9a9c9e", Vector3(w + 0.22, 0.14, 0.06), xf * KitMesh.xf(Vector3(0, h, d * 0.5 + 0.2)), 0.01)
 	if _rng.randf() < 0.75:
 		b.box("glass", Vector3(w - 0.15, 1.75, 0.03), xf * KitMesh.xf(Vector3(0, 1.15, -d * 0.5 + 0.04)), 0.005)
@@ -282,8 +281,8 @@ func _bus_stop(p: Vector2, o: Vector2) -> void:
 	# white face a field of rust blots in the camera's line: art direction, review 4 #4).
 	b.cyl("paint:#4f6b62", 0.19, 0.03, pole * KitMesh.xf(Vector3(0, 2.58, 0), Vector3(90, 0, 0)), 0.01, 16)
 	b.box("paint:#8f8672", Vector3(0.26, 0.36, 0.05), pole * KitMesh.xf(Vector3(0, 1.5, 0.05)), 0.01)
-	_collide(xf * Transform3D(Basis(), Vector3(0, 0, -d * 0.5 + 0.1)), Vector3(w, h, 0.25))
-	_collide(xf * Transform3D(Basis(), Vector3(w * 0.5 - 0.1, 0, 0)), Vector3(0.25, h, d))
+	_collide(xf * Transform3D(Basis(), Vector3(0, 0, -d * 0.5 + 0.1)), Vector3(w, h, 0.25)).add_to_group(&"shelter_panel")
+	_collide(xf * Transform3D(Basis(), Vector3(w * 0.5 - 0.1, 0, 0)), Vector3(0.25, h, d)).add_to_group(&"shelter_panel")
 	_collide(pole, Vector3(0.15, 2.7, 0.15))
 	var gx: Vector2 = Vector2(cos(-yaw), sin(-yaw))
 	prop_rects.append(_rect_of(p, Vector2(w + 0.4, d + 0.4), yaw))

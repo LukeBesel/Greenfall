@@ -216,3 +216,41 @@ after advancing the last part of a paid order. For the second frame only,
 the capture applies the repaired pose to the vehicles in memory. The litter
 and buildings deliberately remain unchanged to isolate the comparison.
 The capture does not award survey credit or write a player save.
+
+## Camera under the bus shelter
+
+At Stack Works, stand three metres in front of the bus shelter nearest
+the Tall Stack console. Face the street. Hold S and hop a quarter second
+later, release under the roof, then wait 2.5 seconds. Walk out with W
+and let the view settle. Repeat facing the other way. The camera should
+stay clear of the back panel, keep Lumi in sight and return to its normal
+distance outside. The shelter still has a roof and the hop still fits.
+
+The [follow camera test](../../tests/test_g9_feel.gd) checks clearance
+at 30 frames per second. The December 13 VD41 comparison used the
+[helper probe at 51f8d774](https://github.com/LukeBesel/Greenfall/blob/51f8d774/tools/claude/vd41_steps.gd)
+on a fresh isolated save with a forced trip to hub 4 and staged starting
+positions. It used movement inputs for the crossings. The closest shelter
+was 44.1 m from the console approach. Both headless runs used the same
+30 fps setting. The measurements describe collision and visibility.
+
+| Backing in and standing | Before | After |
+| --- | ---: | ---: |
+| Frames inside solid geometry out of 97 | 2 | 0 |
+| Frames within 15 cm of a solid | 11 | 0 |
+| Frames with the roof between camera and chest | 72 | 0 |
+| Obstructing meshes while standing | 1 | 0 |
+
+On the corrected crossing the camera stayed at least 0.99 m from the
+head reference. The exit had no clipping in 226 frames. After five
+seconds at rest the camera was 7.17 m away, compared with 7.22 m on a
+fresh reset. Facing in, the live and reset readings both measured
+5.02 m. The console stayed clear. The full rendered Stack Works replay
+exhausted the test machine's memory.
+
+For a visual check, the test scene used the actual street shelter, Lumi
+and the gameplay camera on an empty floor. At 864 × 486 on the low preset
+the [close view](../progress/verdance_shelter_inside.png) shows Lumi
+between the panels. The [exit view](../progress/verdance_shelter_exit.png)
+shows the canopy below the player. The full starting yard also exceeded
+renderer memory. Check the moving view and input feel in a desktop build.

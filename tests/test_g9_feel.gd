@@ -460,6 +460,48 @@ func test_follow_camera_stays_in_front_of_the_bus_shelter_roof() -> void:
 	assert_true(space.intersect_shape(hop).is_empty(), "Lumi fits under the roof at the top of a hop")
 
 
+func test_backing_under_a_shelter_keeps_the_eye_clear_through_a_hop_and_exit() -> void:
+	var street := StreetFurniture.new()
+	add_child_autofree(street)
+	street._rng.seed = 4471
+	street._body = PropColliders.body(street)
+	street._body.global_position = Vector3.UP * R
+	street._bus_stop(Vector2(0, 3), Vector2.UP)
+	var rig := await _cam()
+	var cam: SphereCam = rig[0]
+	var pilot: Target = rig[1]
+	var space := cam.get_world_3d().direct_space_state
+	cam.pitch = -0.27
+	cam.snap()
+	var clipped := 0
+	var closest := INF
+	var blocked := 0
+	var hidden_at_rest := false
+	for i in 240:
+		var t := float(i) / 30.0
+		var z := minf(2.98, t * 3.8) - clampf((t - 3.3) * 3.8, 0.0, 7.6)
+		var hop := sin(clampf((t - 0.25) / 0.54, 0, 1) * PI) * 0.7
+		pilot.global_position = Vector3(0, R + hop, z)
+		cam.update_camera(1.0 / 30.0)
+		var eye := cam.camera.global_position
+		if not cam._free_at(eye, 0.15, PhysLayers.PROP):
+			clipped += 1
+		var chest := pilot.global_position + Vector3.UP * 0.6
+		if hop < 0.1:
+			closest = minf(closest, eye.distance_to(pilot.global_position + Vector3.UP * 1.2))
+		if not space.intersect_ray(PhysicsRayQueryParameters3D.create(chest, eye, PhysLayers.PROP)).is_empty():
+			blocked += 1
+		if t > 1.8 and t < 3.3 and cam.hides_target():
+			hidden_at_rest = true
+	assert_gt(closest, 0.85, "the wall should not squeeze the camera into Lumi")
+	assert_eq(clipped, 0, "no frames inside the back panel or canopy")
+	assert_eq(blocked, 0, "the camera stays on Lumi’s side of the roof")
+	assert_false(hidden_at_rest, "standing under the roof should still show Lumi")
+	var live := cam.camera.global_position
+	cam.snap()
+	assert_lt(live.distance_to(cam.camera.global_position), 0.3, "the arm returns after walking out")
+
+
 # [lumicam] A post across the arm is looked past, as a wall post is.
 func test_a_prop_post_is_looked_past() -> void:
 	var rig: Array = await _cam([[Vector2(0.0, 3.0), Vector3(0.3, 5.0, 0.3), PhysLayers.PROP]])

@@ -32,6 +32,12 @@ minutes with ten clears and zero guidance faults. The runs used fresh
 profiles, so the difference in total bales is not an estimate of player
 speed.
 
+A second fresh run used the controller with a 320 ms delay and held off
+on the driver until the required Haul Bug step. The opening switched from
+the left stick to A at the bench. The script hit 104 of 104 answered
+cues, paid for the driver after ten clears, saw the first sale and
+finished at 17.4 game minutes. Both routes reported zero guide faults.
+
 Carry a stack during tower construction, Juno's repair, the Haul Bug
 hire and the Workshop upgrade. Let one delivery cover the bill. Even if
 Lumi passes heavy scrap, check that the remaining bale leads to the
