@@ -606,6 +606,11 @@ static func _supply_hop(garden: int, leg: String) -> void:
 	else:
 		await WalkOpening._click(button)
 	await _landing(destination, false, true)
+	if not back and WalkOpening._fails.is_empty():
+		# The ship saves the instant Lumi lands. The town is still checking
+		# its walking lanes. Let the physics queries finish before quitting.
+		await WalkOpening._wait(func() -> bool: return sites.sm.probed.has(destination), 45.0)
+		WalkOpening._check(sites.sm.probed.has(destination), "the new yard finished its landing checks")
 
 
 static func _build_rocket(launch: int) -> void:

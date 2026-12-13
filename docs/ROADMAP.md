@@ -44,6 +44,8 @@ and the Gantry Crane repairs the hull once.
 Check [Juno’s builder invitation](qa/verdance_reach.md#finding-the-builder-after-continue)
 at the Gantry workbench. After the first automatic delivery, find
 the new worker in its assigned town and check its work record.
+On Continue, watch the first second of the tower objective as the
+local bench loads. Check for a stable destination at the landing pad.
 
 At Gantry Works, compare [buying the table early and saving for its first order](PACING.md#when-the-first-robot-arrives). Record when a new player starts the line at the Bay, when the first worker reaches a yard and how much they spent after opening the table. The first protected order can begin with 17,650 cubes and 580 Parts before the table purchase.
 

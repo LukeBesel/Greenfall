@@ -684,7 +684,7 @@ msgstr "Repariere die Wendbrücke"
 msgid "Use {interact} at the west end of the bridge."
 msgstr "Drücke am Westende der Brücke {interact}."
 
-#: planet/bellford/bellford.gd:270 story/objectives.gd:3551 ui/list_detail.gd:1048
+#: planet/bellford/bellford.gd:270 story/objectives.gd:3571 ui/list_detail.gd:1048
 #: ui/objective_card.gd:493 ui/objective_card.gd:862
 msgid "Dig up parts, or find them in trash."
 msgstr "Grab Teile aus oder finde sie im Müll."
@@ -961,7 +961,7 @@ msgstr "%s  ·  %s"
 msgid "The rocket is in flight."
 msgstr "Die Rakete ist unterwegs."
 
-#: planet/sites/orbit_sites.gd:241 tools/walk_opening_garden.gd:684
+#: planet/sites/orbit_sites.gd:241 tools/walk_opening_garden.gd:689
 msgid "Bases awake: %d of %d"
 msgstr "Wache Basen: %d von %d"
 
@@ -2491,7 +2491,7 @@ msgstr "Die Forschung läuft. Hilf beim Säubern des nächsten Hexfelds."
 msgid "Reward: %s"
 msgstr "Belohnung: %s"
 
-#: story/objectives.gd:665 story/objectives.gd:3560
+#: story/objectives.gd:665 story/objectives.gd:3580
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "Die Rakete wartet auf dem Startplatz. Zuhause steht ganz oben auf ihrer Liste."
 
@@ -2542,7 +2542,7 @@ msgid "Haul Bug"
 msgstr "Haul Bug"
 
 #: story/objectives.gd:846 story/objectives.gd:851 story/objectives.gd:869
-#: story/objectives.gd:910 story/objectives.gd:991 story/objectives.gd:3344
+#: story/objectives.gd:910 story/objectives.gd:991 story/objectives.gd:3364
 #: story/survey_route.gd:194 systems/glim/glim_guide.gd:194
 msgid "Clean new hexes for Parts."
 msgstr "Säubere neue Hexfelder für Teile."
@@ -2552,7 +2552,7 @@ msgid "You can build a second Scoopie at the Bot Bay now."
 msgstr "In der Bot-Bucht kannst du jetzt einen zweiten Scoopie bauen."
 
 #: story/objectives.gd:867 story/objectives.gd:904 story/objectives.gd:1464
-#: story/objectives.gd:3422 story/survey_route.gd:175 ui/objective_card.gd:402
+#: story/objectives.gd:3442 story/survey_route.gd:175 ui/objective_card.gd:402
 #: ui/objective_card.gd:495
 msgid "Sell bales at the scale for cubes."
 msgstr "Verkauf Ballen an der Waage für Würfel."
@@ -2561,12 +2561,12 @@ msgstr "Verkauf Ballen an der Waage für Würfel."
 msgid "Scoopie"
 msgstr "Scoopie"
 
-#: story/objectives.gd:906 story/objectives.gd:985 story/objectives.gd:3333
+#: story/objectives.gd:906 story/objectives.gd:985 story/objectives.gd:3353
 #: systems/glim/glim_guide.gd:176 systems/glim/glim_guide.gd:190
 msgid "Follow the signal and press [%s] to dig."
 msgstr "Folge dem Signal und drück [%s] zum Graben."
 
-#: story/objectives.gd:908 story/objectives.gd:3342 systems/glim/glim_guide.gd:192
+#: story/objectives.gd:908 story/objectives.gd:3362 systems/glim/glim_guide.gd:192
 msgid "Scoop up scrap metal for Parts."
 msgstr "Sammle Altmetall für Teile."
 
@@ -2655,99 +2655,99 @@ msgstr "Mach die Hexfelder rund um diese Basis sauber."
 msgid "Goal complete  ·  %s"
 msgstr "Ziel erreicht  ·  %s"
 
-#: story/objectives.gd:2231 story/objectives.gd:3497 story/objectives.gd:3531
+#: story/objectives.gd:2231 story/objectives.gd:3517 story/objectives.gd:3551
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr "Zu schwer. Kauf Hebekraft an der Werkbank."
 
-#: story/objectives.gd:2788
+#: story/objectives.gd:2808
 msgid "The Windpump has a spare lift coil. Your crew can keep working here."
 msgstr "Die Windpumpe hat eine Ersatz-Hubspule. Dein Team kann hier weiterarbeiten."
 
-#: story/objectives.gd:2922
+#: story/objectives.gd:2942
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "Ballenpresse eingebaut. Füll dein Brustfach, dann drück [%s] für einen Ballen."
 
-#: story/objectives.gd:2959 story/objectives.gd:3461 tools/walk_opening.gd:1351
+#: story/objectives.gd:2979 story/objectives.gd:3481 tools/walk_opening.gd:1351
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "Dein Brustfach ist voll. Drück [%s] für einen Ballen."
 
-#: story/objectives.gd:3014 systems/glim/glim_guide.gd:148
+#: story/objectives.gd:3034 systems/glim/glim_guide.gd:148
 msgid "Watch your red lamp. Faster flashes mean Parts are close."
 msgstr "Achte auf dein rotes Licht. Je schneller es blinkt, desto näher sind die Teile."
 
-#: story/objectives.gd:3339
+#: story/objectives.gd:3359
 msgid "Scoop metal for Parts while the crew sells bales."
 msgstr "Sammle Metall für Teile, während dein Team Ballen verkauft."
 
-#: story/objectives.gd:3428
+#: story/objectives.gd:3448
 msgid "Stack another bale or sell at the scale."
 msgstr "Stapel noch einen Ballen oder verkaufe an der Waage."
 
-#: story/objectives.gd:3429 ui/settings_panel.gd:873
+#: story/objectives.gd:3449 ui/settings_panel.gd:873
 msgid "Carry your bale to the scale by the bin."
 msgstr "Trag deinen Ballen zur Waage neben der Tonne."
 
-#: story/objectives.gd:3435
+#: story/objectives.gd:3455
 msgid "Walk onto the outpost scale to sell."
 msgstr "Geh zum Verkaufen auf die Waage am Außenposten."
 
-#: story/objectives.gd:3437 tools/walk_travel.gd:445
+#: story/objectives.gd:3457 tools/walk_travel.gd:445
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "Trag deinen Ballen zur Waage an der Tonne dieser Basis."
 
-#: story/objectives.gd:3439
+#: story/objectives.gd:3459
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "Trag deinen Ballen nach Hause: Die Waage steht unter der hohen Rauchsäule."
 
-#: story/objectives.gd:3462
+#: story/objectives.gd:3482
 msgid "Your chest is full. Bring it to the bin."
 msgstr "Dein Brustfach ist voll. Bring es zur Tonne."
 
-#: story/objectives.gd:3508
+#: story/objectives.gd:3528
 msgid "Your chest is full. %s has a bin too."
 msgstr "Dein Laderaum ist voll. %s hat auch einen Müllcontainer."
 
-#: story/objectives.gd:3512
+#: story/objectives.gd:3532
 msgid "Carry your bale on to %s. It has a scale."
 msgstr "Trag deinen Ballen weiter nach %s. Dort gibt es eine Waage."
 
-#: story/objectives.gd:3516
+#: story/objectives.gd:3536
 msgid "Chest full. Follow the amber marker to this base's bin."
 msgstr "Fach voll. Folge der gelben Markierung zur Tonne dieser Basis."
 
-#: story/objectives.gd:3516
+#: story/objectives.gd:3536
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "Dein Brustfach ist voll. Ab nach Hause: Die Tonne steht unter der hohen Rauchsäule."
 
-#: story/objectives.gd:3561
+#: story/objectives.gd:3581
 msgid "Follow the amber marker home to the tall smoke."
 msgstr "Folge der gelben Markierung nach Hause zur hohen Rauchsäule."
 
-#: story/objectives.gd:3569
+#: story/objectives.gd:3589
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "Hier gibt es nichts aufzuheben. Lauf dorthin, wo mehr Müll liegt."
 
-#: story/objectives.gd:3646
+#: story/objectives.gd:3666
 msgid "Fly to Garden Row"
 msgstr "Zur Gartenzeile fliegen"
 
-#: story/objectives.gd:3647
+#: story/objectives.gd:3667
 msgid "Take your rocket to Garden Row. The Windpump has a spare lift coil."
 msgstr "Flieg mit deiner Rakete zur Gartenzeile. In der Windpumpe steckt eine Ersatz-Hubspule."
 
-#: story/objectives.gd:3715 story/objectives.gd:3768
+#: story/objectives.gd:3735 story/objectives.gd:3788
 msgid "%d m"
 msgstr "%d m"
 
-#: story/objectives.gd:3757
+#: story/objectives.gd:3777
 msgid "Halfway, Lumi. Your crew sold a load back home."
 msgstr "Halbzeit, Lumi. Dein Team hat am Hof eine Ladung verkauft."
 
-#: story/objectives.gd:3761
+#: story/objectives.gd:3781
 msgid "Halfway, Lumi. I can still hear you."
 msgstr "Die Hälfte ist geschafft, Lumi. Ich kann dich noch hören."
 
-#: story/objectives.gd:3767 ui/rocket_picker.gd:178
+#: story/objectives.gd:3787 ui/rocket_picker.gd:178
 msgid "%.1f km"
 msgstr "%.1f km"
 

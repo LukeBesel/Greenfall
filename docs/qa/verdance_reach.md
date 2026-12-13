@@ -25,8 +25,11 @@ minutes with eight workers and 14 local sales. The next job was
 The keyboard runs used headless Godot 4.7.2 on Linux at 4×, with a
 1440 × 900 viewport and 520 ms scripted reactions. The return run
 scored 44 Perfect presses out of 44. Both detour legs reported zero
-guide faults. The outbound process reported resource cleanup errors
-on exit. The next process loaded its save and completed the repair.
+guide faults. Quitting the test immediately after the landing save
+interrupted the town’s walking checks. A verbose repeat waited for
+Garden Row to finish checking the ground before quitting. Juno named
+the return stop and the process exited cleanly. The landing save
+check still runs the moment the pilot regains control.
 
 The keyboard log still showed 1 / 2 restored towns beside the repair.
 The updated card replaces that count with the distance to the rocket.
@@ -38,7 +41,6 @@ A simulated controller confirmed the same trip from the same detour
 save in a separate process. The card showed **Rocket** inside boarding
 range and Confirm chose Gantry Works. The local driver's first sale was
 356.72 cubes after 37 seconds. The plates went on at 68.0 minutes.
-The script used keyboard steering as well as controller buttons.
 
 A separate sale test primes the Garden Row price, pays the crane
 and delivers a second load in the same frame. A 32-unit load pays
@@ -62,6 +64,24 @@ Gantry block and pressed eight bales. Fuse-11 had hauled six loads
 at Landing Yard. Grommet-12 had just arrived at Garden Row. The
 fourth order was a Scoopie at 8.56% with 150 cubes and 30 Parts
 already paid. The two manual hires at Signal Heights made 14 sales.
+
+A separate process continued with `--walk-opening-route=5` and
+`--walk-opening-fabricator`. The same Scoopie was 8.6% built. The line
+dispatched Pip-13 to Signal Heights before charging for another order.
+By the time Lumi earned the fuel cell at Fairground, Pip had pressed ten
+bales and cleared two blocks at Signal Heights. The Big Wheel cost
+38,000 cubes and 82 Parts. The save at 82.2 game minutes had 18 workers,
+six built automatically. The next Scoopie was 82.67% complete. Both legs
+had zero automated guidance faults. The guide audit missed a momentary
+instruction to head home while Gantry’s local workbench was loading.
+
+After the fix, a simulated controller resumed the repaired ship at
+Gantry. The tower stayed on the card with no detour to Landing Yard.
+The workbench marker was 0.0 m from the local machine. The guide
+offered the optional builder at 68.3 minutes. Confirm highlighted
+Start without spending. The second press started production. The
+[regression](../../tests/test_hub_plan.gd) also checks that a town
+with no paid bench still offers a flight home.
 
 For a first playtest, linger at the workbench after the crane. Try
 buying the table before Juno speaks and verify the next reminder points

@@ -2504,6 +2504,9 @@ func _resolve(t: Dictionary) -> Dictionary:
 			var fb: Variant = field_bench()  # [v6pace] at a woken far base: its field bench by the pad
 			if fb is Vector3:
 				t["pos"] = fb
+			elif _field_bench_pending():
+				t["to"] = ""
+				t["pos"] = null
 			elif away_rocket() is Vector3:  # at a far base with no bench: the rocket home
 				t["pos"] = away_rocket()
 				t["fly_home"] = true
@@ -2666,6 +2669,23 @@ func field_bench() -> Variant:
 	if os_ == null or os_.purpose == null:
 		return null
 	return os_.purpose.bench_point()
+
+
+## Continue restores Lumi before the hub and its yard finish their first
+## polls. Wait for a paid bench instead of marking home or its rocket.
+func _field_bench_pending() -> bool:
+	var sites := OrbitSites.of(world)
+	var pilot := _patch()
+	if not sites or not sites.purpose or not sites.sm or not pilot or not pilot.is_inside_tree():
+		return false
+	# The nearest-site cache can still say home. Use HubFrame's actual
+	# arrival radius. Home is first, and a live field bench skips this check.
+	var at := pilot.global_position
+	for i: int in sites.sm.sites.size():
+		var xf: Variant = sites.sm.sites[i].get("transform")
+		if xf is Transform3D and OrbitUp.ground_dist(at, xf.origin) < HubFrame.WAKE_M:
+			return i > 0 and FarYard.is_built(i, "bench") and not HubPlan.is_home(sites.sm.planet_id, i)
+	return false
 
 
 ## [v6pace] The rocket's spot while Lumi is at another hub than home (the way home is a hop, not a

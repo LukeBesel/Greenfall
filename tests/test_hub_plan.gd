@@ -1310,6 +1310,49 @@ class FairgroundScale extends FarYard:
 		return null
 
 
+func test_continue_at_gantry_waits_for_the_saved_bench_instead_of_pointing_home() -> void:
+	var saved := [JunkCube.planet_radius, Pace.heavy_at]
+	JunkCube.planet_radius = 0.0
+	Pace.heavy_at = 0
+	GameState.flags = {"signal_tower": 1}
+	GameState.currencies = {"cubes": BigNum.from_float(10000), "parts": BigNum.from_float(1000)}
+	var yard := _garden_row()
+	var o := _yard_card(yard, "tower2")
+	var w := o.world as TravelWorld
+	w.depot = add_child_autofree(Node3D.new())
+	w.patch = Walker.new()
+	w.patch.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child_autofree(w.patch)
+	w.patch.position = Vector3.RIGHT * 1600.0
+	yard.sm.sites[7].transform = Transform3D(Basis(), w.patch.position)
+	yard.sites.rocket_spot = add_child_autofree(Node3D.new())
+	yard.sites.rocket_spot.position = w.patch.position + Vector3.FORWARD * 5.0
+	var local := FairgroundScale.new()
+	local.current_site = 7
+	local.name = "FarYard"
+	yard.sites.add_child(local)
+	yard.site = 7
+	assert_true(o.step_target(o.current()).get("fly_home", false), "a yard without a bench still needs a flight")
+	FarYard.mark_built(7, "bench")
+	HubPlan.state(7)["woken"] = true
+	yard.sm.nearest = 0
+	assert_true(o.is_lost(), "the only registered bin is still at Landing Yard")
+	for site: int in [0, -1, 7]:
+		yard.site = site
+		o.situation = o.situation_hint()
+		assert_eq(o.situation, "", "no smoke or flight instruction during the yard polls")
+		assert_null(o.waypoint_target())
+		assert_eq(o.bench_row(), ["patch", "hb_signal_tower"])
+	var bench: Node3D = add_child_autofree(Node3D.new())
+	bench.position = w.patch.position + Vector3.RIGHT * 15.0
+	local._models["7:bench"] = bench
+	o.situation = o.situation_hint()
+	assert_eq(o.situation, "")
+	assert_eq(o.waypoint_target(), bench.global_position)
+	JunkCube.planet_radius = saved[0]
+	Pace.heavy_at = saved[1]
+
+
 func test_recent_heavy_scrap_keeps_garden_rows_scale_and_funded_jobs_in_reach() -> void:
 	var saved := [PlanetCfg.current, Pace.heavy_at, Pace.heavy_need]
 	PlanetCfg.current = "verdance"
