@@ -1,0 +1,452 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[DevHooks] args: { "orbit": "1", "no-intro": "1", "chk-site": "2", "chk-state": "reloaded", "chk-phase": "load", "save-dir": "cb_chk_fg", "chk-track": "1" }
+[tunes] 90 songs listed, 7 with a file, 83 waiting for one (skipped)
+[loader] loading res://scenes/slice.tscn
+[town] hub 0 start town: 37 blocks (types { 1: 29, 2: 4, 4: 1, 3: 2, 0: 1 }), 114 buildings up to 25 floors, 0 blocks left to the lake
+[base-look] landing_yard: 64 solids
+[bellford] east bank town: 178 buildings round (354.0, 31.0)
+[town] hub 0 outskirts (start): { "tiles": 72, "buildings": 627, "skipped_wet": 167, "skipped_slope": 1, "lots": 51, "tallest": 30, "footprints": 627, "pilings": 293 }
+[sites] verdance hub 0 (start_yard): 0 junk cells under its buildings cleared
+[tunes] context play
+[hubframe] hub 0
+[outposts] hub 0: 3 outposts hex6305@(-139,116) hex100362@(18,-181) hex152665@(167,70) levels []
+[treasures] verdance hub 0: ["tin_rocket hex 100280 under trash"]
+[eggs] hub 0: 12 eggs, 19 props placed
+[town] hub 2 harbour town: 15 blocks (types { 1: 10, 4: 2, 0: 1, 2: 2 }), 35 buildings up to 8 floors, 6 blocks left to the lake
+[base-look] fairground: fair on block (0, -1), pier yes, 13 solids
+[town] hub 2 outskirts (harbour): { "tiles": 42, "buildings": 303, "skipped_wet": 279, "skipped_slope": 0, "lots": 45, "tallest": 16, "footprints": 303, "pilings": 254 }
+[sites] verdance hub 2 (ruin_block): 0 junk cells under its buildings cleared
+[orbit] verdance f=128 near ring: pieces=4634 parts=12 landmarks=0 mounds=0
+[orbit] slice on the globe: R=1840m hexes=163842 around=11.6km hubs=10 (nearest hub mean 1616m, min 1105m) loaded=true built=14614ms planet=663ms grid=24ms settle=1306ms junk_fill=1852ms
+[warmup] 810 materials across 2 viewports
+[hubframe] asleep (between hubs)
+[loader] ready in 15811 ms, longest frame 524 ms (ending in stage build) (res://scenes/slice.tscn)
+[faryard] base 2 (Fairground): bin ready; built ["bench", "locker", "bot_bay"]
+[tunes] CD in the rubble: first:sunbaked at hex 99759 (still there)
+[outposts] hub 2: 4 outposts hex77030@(126,100) hex77255@(-54,153) hex77100@(-160,-32) hex78013@(137,-89) levels []
+[eggs] hub 2: 10 eggs, 14 props placed
+[treasures] verdance hub 2: ["ride_token hex 77009 under trash"]
+[hubframe] hub 2
+[orbit-perf] process_ms avg=56.07 max=200.36 physics_ms avg=7.18 junk=4634 (near 1392 far 3242) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1182,"apply_us_sum":10382,"build_us_max":182994,"build_us_sum":1793780,"built":20,"chunk_tris":88824,"collide":3,"horizon_m":442.099473759336,"jobs":0,"lod0":9,"lod1":11,"lod2":0,"near":53,"pending":0,"shell_ms":253,"shell_tris":61440,"view_alt":3.06613530112327}
+[chk] site 2 'Fairground' state reloaded phase load; Lumi near hub 2
+[chk] PASS the far yard of site 2 stands (FarYard.site() = 2)
+[chk] loaded: Lumi at (-2.12, -2.98) (near hub 2), robots of this base 2, cubes 10000000, parts 1000000
+[chk] PASS after Continue the base's robots are still its own
+[chk] PASS after Continue the base is still woken
+[chk] PASS after Continue the base level is kept (5)
+[chk] PASS after Continue the bench is still built
+[chk] PASS after Continue the locker is still built
+[chk] PASS after Continue the bot_bay is still built
+[chk] ==== trace 'after Continue': woken true, level 5, step ''
+[chk] after Continue landmark foot at (14.42, -46.44) (48.6 m from the pad centre), top 21.4 m up, foot ground ''
+[chk] after Continue pad centre ground 'solid' escapes false; parked ship true
+[chk] after Continue station OrbitSites/RocketSpot at (0.00, 0.00) r 6.5 m, ground 'solid', prompt 'E   Rocket: choose where to fly'
+[chk] after Continue station Spot_locker/E at (6.90, 6.70) r 2.4 m, ground '', prompt 'E   open locker'
+[chk] after Continue station Slice/@Node3D@8046 at (6.00, 14.10) r 2.6 m, ground 'solid', prompt 'E   open the Bot Bay'
+[chk] after Continue station Bin(dump 2.2 m / scale) at (-8.00, 5.20) r 2.2 m, ground 'solid', prompt ''
+[chk] after Continue station Workbench(model) at (-8.00, 14.00) r 3.2 m, ground 'solid', prompt ''
+[orbit-perf] process_ms avg=17.61 max=25.59 physics_ms avg=8.55 junk=4296 (near 1385 far 2930) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1182,"apply_us_sum":11081,"build_us_max":182994,"build_us_sum":1914164,"built":22,"chunk_tris":88824,"collide":3,"horizon_m":441.607216945143,"jobs":0,"lod0":9,"lod1":11,"lod2":0,"near":55,"pending":0,"shell_ms":253,"shell_tris":61440,"view_alt":3.01254719518533}
+[orbit-perf] process_ms avg=21.85 max=26.36 physics_ms avg=10.13 junk=5445 (near 1580 far 2730) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":7138,"apply_us_sum":25357,"build_us_max":182994,"build_us_sum":2193154,"built":25,"chunk_tris":88824,"collide":4,"horizon_m":441.652746035333,"jobs":0,"lod0":9,"lod1":11,"lod2":0,"near":54,"pending":0,"shell_ms":253,"shell_tris":61440,"view_alt":3.01749813609081}
+[chk] after Continue walks OrbitSites/RocketSpot: 7/7 straight approaches reach its E (ooo-oooo; - = start not open ground, b = stopped by the station's own body (came from behind it, not counted), from site -z clockwise)
+[orbit-perf] process_ms avg=21.10 max=37.14 physics_ms avg=9.26 junk=5307 (near 2373 far 3132) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":7138,"apply_us_sum":25848,"build_us_max":182994,"build_us_sum":2319384,"built":27,"chunk_tris":85776,"collide":3,"horizon_m":441.672372138557,"jobs":0,"lod0":9,"lod1":10,"lod2":0,"near":54,"pending":0,"shell_ms":253,"shell_tris":61440,"view_alt":3.01963266767621}
+[chk] after Continue walk Spot_locker/E from 90 deg: start (13.3, 6.7), STOPPED after 1.8 s, ended (9.37, 6.70) 2.47 m from E, nearest E '-', prompt ''; in the way: /OrbitSites/FarYard/FarYard_2/Spot_locker/Locker/LockerSolid at (8.88, 6.70)
+[orbit-perf] process_ms avg=20.98 max=37.14 physics_ms avg=8.36 junk=6413 (near 1566 far 3954) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":7138,"apply_us_sum":33158,"build_us_max":182994,"build_us_sum":2560536,"built":30,"chunk_tris":85776,"collide":3,"horizon_m":441.94473928941,"jobs":0,"lod0":9,"lod1":10,"lod2":0,"near":56,"pending":1,"shell_ms":253,"shell_tris":61440,"view_alt":3.04927658640463}
+[chk] after Continue walks Spot_locker/E: 6/6 straight approaches reach its E (oobo-ooo; - = start not open ground, b = stopped by the station's own body (came from behind it, not counted), from site -z clockwise)
+[chk] after Continue walk Slice/@Node3D@8046 from 90 deg: start (12.6, 14.1), STOPPED after 1.6 s, ended (9.70, 14.10) 3.70 m from E, nearest E '-', prompt '~ Bolt-0 the Scoopie: Cleaning this hex.'; in the way: e/OrbitSites/FarYard/FarYard_2/Spot_bot_bay/BotBay_2/BayBack at (9.20, 14.10)
+[orbit-perf] process_ms avg=19.70 max=22.68 physics_ms avg=9.02 junk=5517 (near 1759 far 3844) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":7138,"apply_us_sum":33604,"build_us_max":182994,"build_us_sum":2674576,"built":32,"chunk_tris":88848,"collide":3,"horizon_m":441.502953628787,"jobs":0,"lod0":9,"lod1":11,"lod2":0,"near":52,"pending":0,"shell_ms":253,"shell_tris":61440,"view_alt":3.00121354152293}
+[orbit-perf] process_ms avg=22.11 max=27.40 physics_ms avg=10.92 junk=5975 (near 1750 far 3532) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":7138,"apply_us_sum":40456,"build_us_max":182994,"build_us_sum":2832825,"built":34,"chunk_tris":88824,"collide":3,"horizon_m":442.073763853893,"jobs":0,"lod0":9,"lod1":11,"lod2":0,"near":54,"pending":0,"shell_ms":253,"shell_tris":61440,"view_alt":3.06333325242554}
+[chk] after Continue walks Slice/@Node3D@8046: 7/7 straight approaches reach its E (oobooooo; - = start not open ground, b = stopped by the station's own body (came from behind it, not counted), from site -z clockwise)
+[orbit-perf] process_ms avg=18.70 max=24.22 physics_ms avg=8.48 junk=5278 (near 1545 far 3220) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":7138,"apply_us_sum":47917,"build_us_max":182994,"build_us_sum":3094582,"built":37,"chunk_tris":85788,"collide":4,"horizon_m":441.718370863416,"jobs":0,"lod0":9,"lod1":10,"lod2":0,"near":54,"pending":0,"shell_ms":253,"shell_tris":61440,"view_alt":3.02463629005933}
+[chk] after Continue walks Bin(dump 2.2 m / scale): 7/7 straight approaches reach its E (-ooooooo; - = start not open ground, b = stopped by the station's own body (came from behind it, not counted), from site -z clockwise)
+[orbit-perf] process_ms avg=19.02 max=26.68 physics_ms avg=9.92 junk=4249 (near 1739 far 2820) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":9459,"apply_us_sum":58710,"build_us_max":182994,"build_us_sum":3510758,"built":43,"chunk_tris":88824,"collide":3,"horizon_m":442.07801950199,"jobs":0,"lod0":9,"lod1":11,"lod2":0,"near":51,"pending":0,"shell_ms":253,"shell_tris":61440,"view_alt":3.06379703881157}
+[orbit-perf] process_ms avg=24.07 max=35.27 physics_ms avg=10.22 junk=5665 (near 1531 far 3420) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":9459,"apply_us_sum":74656,"build_us_max":182994,"build_us_sum":3802274,"built":46,"chunk_tris":85788,"collide":4,"horizon_m":441.532163324788,"jobs":0,"lod0":9,"lod1":10,"lod2":0,"near":55,"pending":0,"shell_ms":253,"shell_tris":61440,"view_alt":3.00438811266599}
+[chk] after Continue walks Workbench(model): 8/8 straight approaches reach its E (oooooooo; - = start not open ground, b = stopped by the station's own body (came from behind it, not counted), from site -z clockwise)
+[orbit-perf] process_ms avg=16.96 max=20.58 physics_ms avg=8.89 junk=4725 (near 1325 far 3198) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":9459,"apply_us_sum":75133,"build_us_max":182994,"build_us_sum":3912549,"built":48,"chunk_tris":85776,"collide":3,"horizon_m":441.724413437708,"jobs":0,"lod0":9,"lod1":10,"lod2":0,"near":50,"pending":0,"shell_ms":253,"shell_tris":61440,"view_alt":3.02529366995054}
+[chk] after Continue pad walk from 45 deg: closest 3.07 m to the pad centre, stopped by the parked ship
+[chk] after Continue pad walk from 90 deg: closest 1.98 m to the pad centre, stopped by the parked ship
+[orbit-perf] process_ms avg=15.19 max=18.54 physics_ms avg=9.50 junk=5695 (near 1918 far 4044) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":9459,"apply_us_sum":75754,"build_us_max":182994,"build_us_sum":3976648,"built":49,"chunk_tris":85776,"collide":3,"horizon_m":441.720925756852,"jobs":0,"lod0":9,"lod1":10,"lod2":0,"near":55,"pending":0,"shell_ms":253,"shell_tris":61440,"view_alt":3.02491423800961}
+[chk] after Continue pad walk from 135 deg: closest 11.67 m, ended (8.64, 7.85), in the way: k/Dressing/Thrive/Props, /root/Slice/Globe/Streamer/Chunk316/Collision at -
+[chk] after Continue pad walk from 180 deg: closest 3.68 m to the pad centre, stopped by the parked ship
+[orbit-perf] process_ms avg=17.23 max=24.11 physics_ms avg=8.58 junk=5426 (near 1713 far 2864) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":9459,"apply_us_sum":91983,"build_us_max":182994,"build_us_sum":4269200,"built":52,"chunk_tris":85788,"collide":4,"horizon_m":441.724176373972,"jobs":0,"lod0":9,"lod1":10,"lod2":0,"near":55,"pending":0,"shell_ms":253,"shell_tris":61440,"view_alt":3.02526787909483}
+[chk] after Continue pad walk from 225 deg: closest 1.99 m to the pad centre, stopped by the parked ship
+[orbit-perf] process_ms avg=18.47 max=26.16 physics_ms avg=9.44 junk=4281 (near 1400 far 3080) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":9459,"apply_us_sum":100814,"build_us_max":182994,"build_us_sum":4554356,"built":56,"chunk_tris":88824,"collide":3,"horizon_m":441.812086304435,"jobs":0,"lod0":9,"lod1":11,"lod2":0,"near":57,"pending":0,"shell_ms":253,"shell_tris":61440,"view_alt":3.03483392263706}
+[chk] after Continue pad walk from 270 deg: closest 1.99 m to the pad centre, stopped by the parked ship
+[chk] after Continue pad walk from 315 deg: closest 3.59 m, ended (-2.12, -2.98), in the way: ite_ruin_block_2/Content/VerdanceSite_ruin_block/Dressing/Future/Props at (-1.83, -2.57)
+[chk] after Continue pad walks: 5/7 straight approaches reach the pad (within 2 m of its centre, or up against the parked ship) (-ooXoooX)
+[chk] SIMULATED: a Scoopie and a Haul Bug of this base spawned at the pad (SphereCrew.spawn, hub cell 77699); lane watch 150 game s at time scale 4
+[chk] lane: Haul Bug drop point (-8.00, 8.50)
+[orbit-perf] process_ms avg=17.24 max=18.94 physics_ms avg=9.21 junk=4452 (near 1200 far 3162) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":9459,"apply_us_sum":101290,"build_us_max":182994,"build_us_sum":4673154,"built":58,"chunk_tris":91872,"collide":3,"horizon_m":441.689618130467,"jobs":0,"lod0":9,"lod1":12,"lod2":0,"near":53,"pending":0,"shell_ms":253,"shell_tris":61440,"view_alt":3.02150850919611}
+[chk] circle (-10.89, -19.96) r 1.36
+[chk] circle (10.89, -19.95) r 1.38
+[chk] circle (-23.18, -5.49) r 0.18
+[chk] circle (-12.00, -6.30) r 0.18
+[chk] circle (12.69, 1.58) r 0.30
+[chk] circle (23.99, -6.30) r 0.18
+[chk] circle (-12.83, -16.62) r 0.18
+[chk] circle (12.83, -16.62) r 0.18
+[chk] circle (-4.91, -14.74) r 1.36
+[chk] circle (-2.96, -14.74) r 1.36
+[chk] circle (0.94, -14.74) r 1.36
+[chk] circle (2.89, -14.74) r 1.36
+[chk] circle (-21.24, 3.20) r 1.45
+[chk] circle (-21.24, 5.39) r 1.45
+[chk] circle (-21.24, 7.18) r 1.60
+[chk] circle (-21.24, 9.63) r 1.60
+[chk] circle (9.49, -21.89) r 1.36
+[chk] circle (9.49, -20.29) r 1.36
+[chk] circle (-9.49, -20.29) r 1.36
+[chk] circle (-9.49, -21.89) r 1.36
+[chk] circle (-4.50, -20.18) r 1.27
+[chk] circle (-6.64, -2.44) r 0.14
+[chk] circle (-1.75, -2.44) r 0.14
+[chk] circle (-8.84, -2.34) r 0.21
+[chk] circle (8.84, -2.34) r 0.21
+[chk] circle (8.84, 15.34) r 0.21
+[chk] circle (-8.84, 15.34) r 0.21
+[chk] circle (-6.69, -2.44) r 0.25
+[chk] circle (-1.70, -2.44) r 0.25
+[chk] circle (-8.00, 5.20) r 0.70
+[chk] circle (-9.02, 6.72) r 0.18
+[chk] circle (-9.94, 3.35) r 0.21
+[chk] circle (-8.00, 14.00) r 0.96
+[chk] circle (8.49, 6.70) r 0.75
+[chk] circle (8.94, 14.09) r 1.52
+[chk] circle (8.19, 12.80) r 0.97
+[chk] circle (8.19, 15.39) r 0.97
+[chk] track 0.5 idle (0.25, 6.46)
+[chk] track 1.0 idle (0.25, 6.46)
+[chk] track 1.5 idle (0.25, 6.46)
+[chk] track 2.0 idle (0.25, 6.46)
+[chk] track 2.5 idle (0.25, 6.46)
+[chk] track 3.0 idle (0.25, 6.46)
+[chk] track 3.5 idle (0.25, 6.46)
+[chk] track 4.0 idle (0.25, 6.46)
+[chk] track 4.5 idle (0.25, 6.46)
+[chk] track 5.0 idle (0.25, 6.46)
+[chk] track 5.5 idle (0.25, 6.46)
+[chk] track 6.0 idle (0.25, 6.46)
+[chk] track 6.5 idle (0.25, 6.46)
+[chk] track 7.0 idle (0.25, 6.46)
+[chk] track 7.5 idle (0.25, 6.46)
+[chk] track 8.0 idle (0.25, 6.46)
+[chk] track 8.5 idle (0.25, 6.46)
+[chk] track 9.0 idle (0.25, 6.46)
+[chk] track 9.5 idle (0.25, 6.46)
+[chk] track 10.0 idle (0.25, 6.46)
+[chk] track 10.5 idle (0.25, 6.46)
+[chk] track 11.0 idle (0.25, 6.46)
+[chk] track 11.5 idle (0.25, 6.46)
+[chk] track 12.0 idle (0.25, 6.46)
+[chk] track 12.5 idle (0.25, 6.46)
+[chk] track 13.0 idle (0.25, 6.46)
+[chk] track 13.5 idle (0.25, 6.46)
+[chk] track 14.0 idle (0.25, 6.46)
+[chk] track 14.5 idle (0.25, 6.46)
+[chk] track 15.0 idle (0.25, 6.46)
+[chk] track 15.5 idle (0.25, 6.46)
+[chk] track 16.0 idle (0.25, 6.46)
+[chk] track 16.5 idle (0.25, 6.46)
+[orbit-perf] process_ms avg=19.16 max=23.04 physics_ms avg=7.90 junk=4452 (near 1194 far 3135) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":9459,"apply_us_sum":101290,"build_us_max":182994,"build_us_sum":4673154,"built":58,"chunk_tris":91872,"collide":3,"horizon_m":441.689618130467,"jobs":0,"lod0":9,"lod1":12,"lod2":0,"near":53,"pending":0,"shell_ms":253,"shell_tris":61440,"view_alt":3.02150850919611}
+[chk] track 17.0 idle (0.25, 6.46)
+[chk] track 17.5 idle (0.25, 6.46)
+[chk] track 18.0 idle (0.25, 6.46)
+[chk] track 18.5 idle (0.25, 6.46)
+[chk] track 19.0 idle (0.25, 6.46)
+[chk] track 19.5 idle (0.25, 6.46)
+[chk] track 20.0 idle (0.25, 6.46)
+[chk] track 20.5 idle (0.25, 6.46)
+[chk] track 21.0 idle (0.25, 6.46)
+[chk] track 21.5 idle (0.25, 6.46)
+[chk] track 22.0 idle (0.25, 6.46)
+[chk] track 22.5 idle (0.25, 6.46)
+[chk] track 23.0 idle (0.25, 6.46)
+[chk] track 23.5 idle (0.25, 6.46)
+[chk] track 24.0 idle (0.25, 6.46)
+[chk] track 24.5 idle (0.25, 6.46)
+[chk] track 25.0 idle (0.25, 6.46)
+[chk] track 25.5 idle (0.25, 6.46)
+[chk] track 26.0 idle (0.25, 6.46)
+[chk] track 26.5 idle (0.25, 6.46)
+[chk] track 27.0 idle (0.25, 6.46)
+[chk] track 27.5 idle (0.25, 6.46)
+[chk] track 28.0 idle (0.25, 6.46)
+[chk] track 28.5 idle (0.25, 6.46)
+[chk] track 29.0 idle (0.25, 6.46)
+[chk] track 29.5 idle (0.25, 6.46)
+[chk] track 30.0 idle (0.25, 6.46)
+[chk] track 30.5 idle (0.25, 6.46)
+[chk] track 31.0 idle (0.25, 6.46)
+[chk] track 31.5 idle (0.25, 6.46)
+[chk] track 32.0 idle (0.25, 6.46)
+[chk] track 32.5 idle (0.25, 6.46)
+[chk] track 33.0 idle (0.25, 6.46)
+[chk] track 33.5 idle (0.25, 6.46)
+[chk] track 34.0 idle (0.25, 6.46)
+[chk] track 34.5 idle (0.25, 6.46)
+[chk] track 35.0 idle (0.25, 6.46)
+[orbit-perf] process_ms avg=23.87 max=33.02 physics_ms avg=7.80 junk=4452 (near 1162 far 3110) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":9459,"apply_us_sum":101290,"build_us_max":182994,"build_us_sum":4673154,"built":58,"chunk_tris":91872,"collide":3,"horizon_m":441.689618130467,"jobs":0,"lod0":9,"lod1":12,"lod2":0,"near":53,"pending":0,"shell_ms":253,"shell_tris":61440,"view_alt":3.02150850919611}
+[chk] track 35.5 idle (0.25, 6.46)
+[chk] track 36.0 idle (0.25, 6.46)
+[chk] track 36.5 idle (0.25, 6.46)
+[chk] track 37.0 idle (0.25, 6.46)
+[chk] track 37.5 idle (0.25, 6.46)
+[chk] track 38.0 idle (0.25, 6.46)
+[chk] track 38.5 idle (0.25, 6.46)
+[chk] track 39.0 idle (0.25, 6.46)
+[chk] track 39.5 idle (0.25, 6.46)
+[chk] track 40.0 idle (0.25, 6.46)
+[chk] track 40.5 idle (0.25, 6.46)
+[chk] track 41.0 idle (0.25, 6.46)
+[chk] track 41.5 idle (0.25, 6.46)
+[chk] track 42.0 idle (0.25, 6.46)
+[chk] track 42.5 idle (0.25, 6.46)
+[chk] track 43.0 idle (0.25, 6.46)
+[chk] track 43.5 idle (0.25, 6.46)
+[chk] track 44.0 idle (0.25, 6.46)
+[chk] track 44.5 idle (0.25, 6.46)
+[chk] track 45.0 idle (0.25, 6.46)
+[chk] track 45.5 idle (0.25, 6.46)
+[chk] track 46.0 idle (0.25, 6.46)
+[chk] track 46.5 idle (0.25, 6.46)
+[chk] track 47.0 idle (0.25, 6.46)
+[chk] track 47.5 idle (0.25, 6.46)
+[chk] track 48.0 idle (0.25, 6.46)
+[chk] track 48.5 idle (0.25, 6.49)
+[chk] track 49.0 idle (0.25, 6.50)
+[chk] track 49.5 idle (0.25, 6.50)
+[chk] track 50.0 idle (0.25, 6.50)
+[chk] track 50.5 idle (0.25, 6.50)
+[chk] track 51.0 idle (0.25, 6.50)
+[chk] track 51.5 idle (0.25, 6.50)
+[chk] track 52.0 idle (0.25, 6.50)
+[chk] track 52.5 idle (0.25, 6.50)
+[chk] track 53.0 idle (0.25, 6.50)
+[chk] track 53.5 idle (0.25, 6.50)
+[orbit-perf] process_ms avg=25.40 max=27.36 physics_ms avg=7.79 junk=4452 (near 1137 far 3083) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":9459,"apply_us_sum":101290,"build_us_max":182994,"build_us_sum":4673154,"built":58,"chunk_tris":91872,"collide":3,"horizon_m":441.689618130467,"jobs":0,"lod0":9,"lod1":12,"lod2":0,"near":53,"pending":0,"shell_ms":253,"shell_tris":61440,"view_alt":3.02150850919611}
+[chk] track 54.0 idle (0.25, 6.50)
+[chk] track 54.5 idle (0.25, 6.50)
+[chk] track 55.0 idle (0.25, 6.50)
+[chk] track 55.5 idle (0.25, 6.50)
+[chk] track 56.0 idle (0.25, 6.50)
+[chk] track 56.5 idle (0.25, 6.50)
+[chk] track 57.0 idle (0.25, 6.50)
+[chk] track 57.5 idle (0.25, 6.50)
+[chk] track 58.0 idle (0.25, 6.50)
+[chk] track 58.5 idle (0.25, 6.50)
+[chk] track 59.0 idle (0.25, 6.50)
+[chk] track 59.5 idle (0.25, 6.50)
+[chk] track 60.0 idle (0.25, 6.50)
+[chk] track 60.5 idle (0.25, 6.50)
+[chk] track 61.0 idle (0.25, 6.50)
+[chk] track 61.5 idle (0.25, 6.50)
+[chk] track 62.0 idle (0.25, 6.50)
+[chk] track 62.5 idle (0.25, 6.50)
+[chk] track 63.0 idle (0.25, 6.50)
+[chk] track 63.5 idle (0.25, 6.50)
+[chk] track 64.0 idle (0.25, 6.50)
+[chk] track 64.5 idle (0.25, 6.50)
+[chk] track 65.0 idle (0.25, 6.50)
+[chk] track 65.5 idle (0.25, 6.50)
+[chk] track 66.0 idle (0.25, 6.50)
+[chk] track 66.5 idle (0.25, 6.50)
+[chk] track 67.0 idle (0.25, 6.50)
+[chk] track 67.5 idle (0.25, 6.50)
+[chk] track 68.0 idle (0.25, 6.50)
+[chk] track 68.5 idle (0.25, 6.50)
+[chk] track 69.0 idle (0.25, 6.50)
+[chk] track 69.5 idle (0.25, 6.50)
+[chk] track 70.0 idle (0.25, 6.50)
+[chk] track 70.5 idle (0.25, 6.50)
+[chk] track 71.0 to_bale (0.25, 6.75)
+[chk] track 71.5 to_bale (0.08, 8.92)
+[orbit-perf] process_ms avg=23.95 max=31.01 physics_ms avg=8.71 junk=4452 (near 1112 far 3062) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":9459,"apply_us_sum":101290,"build_us_max":182994,"build_us_sum":4673154,"built":58,"chunk_tris":91872,"collide":3,"horizon_m":441.689618130467,"jobs":1,"lod0":9,"lod1":12,"lod2":0,"near":53,"pending":1,"shell_ms":253,"shell_tris":61440,"view_alt":3.02150850919611}
+[chk] track 72.0 to_bale (-0.09, 10.91)
+[chk] track 72.5 to_bale (-0.27, 13.00)
+[chk] track 73.0 to_bale (-0.46, 15.29)
+[chk] track 73.5 to_bale (-0.66, 17.55)
+[chk] track 74.0 to_bale (-0.85, 19.88)
+[chk] track 74.5 to_bale (-1.17, 22.27)
+[chk] track 75.0 to_bale (-1.73, 24.44)
+[chk] track 75.5 to_bale (-2.32, 26.72)
+[chk] track 76.0 to_bale (-2.28, 28.95)
+[chk] track 76.5 to_bale (-2.52, 31.14)
+[chk] track 77.0 to_depot (-2.85, 32.63)
+[chk] track 77.5 to_depot (-4.76, 32.94)
+[chk] track 78.0 to_depot (-6.51, 31.21)
+[chk] track 78.5 to_depot (-7.65, 29.42)
+[chk] track 79.0 to_depot (-9.06, 27.21)
+[chk] track 79.5 to_depot (-10.22, 25.38)
+[chk] track 80.0 to_depot (-11.60, 23.19)
+[chk] track 80.5 to_depot (-12.83, 21.26)
+[chk] track 81.0 to_depot (-14.02, 19.36)
+[chk] track 81.5 to_depot (-14.44, 16.78)
+[chk] track 82.0 to_depot (-13.70, 14.62)
+[chk] track 82.5 to_depot (-13.03, 12.68)
+[chk] track 83.0 to_depot (-12.33, 10.66)
+[chk] track 83.5 idle (-11.83, 9.21)
+[chk] track 84.0 idle (-11.81, 9.13)
+[chk] track 84.5 idle (-11.81, 9.13)
+[chk] track 85.0 idle (-11.81, 9.13)
+[chk] track 85.5 idle (-11.81, 9.13)
+[chk] track 86.0 idle (-11.81, 9.13)
+[chk] track 86.5 idle (-11.81, 9.13)
+[chk] track 87.0 idle (-11.81, 9.13)
+[chk] track 87.5 idle (-11.81, 9.13)
+[chk] track 88.0 idle (-11.81, 9.13)
+[chk] track 88.5 idle (-11.81, 9.13)
+[chk] track 89.0 idle (-11.81, 9.13)
+[orbit-perf] process_ms avg=30.88 max=37.17 physics_ms avg=10.51 junk=4452 (near 1083 far 3037) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":9459,"apply_us_sum":101290,"build_us_max":182994,"build_us_sum":4673154,"built":58,"chunk_tris":91872,"collide":3,"horizon_m":441.689618130467,"jobs":1,"lod0":9,"lod1":12,"lod2":0,"near":53,"pending":1,"shell_ms":253,"shell_tris":61440,"view_alt":3.02150850919611}
+[chk] track 89.5 idle (-11.81, 9.13)
+[chk] track 90.0 idle (-11.81, 9.13)
+[chk] track 90.5 idle (-11.81, 9.13)
+[chk] track 91.0 idle (-11.81, 9.13)
+[chk] track 91.5 idle (-11.81, 9.13)
+[chk] track 92.0 idle (-11.81, 9.13)
+[chk] track 92.5 idle (-11.81, 9.13)
+[chk] track 93.0 idle (-11.81, 9.13)
+[chk] track 93.5 idle (-11.81, 9.13)
+[chk] track 94.0 idle (-11.81, 9.13)
+[chk] track 94.5 idle (-11.81, 9.13)
+[chk] track 95.0 idle (-11.81, 9.13)
+[chk] track 95.5 idle (-11.81, 9.13)
+[chk] track 96.0 idle (-11.81, 9.13)
+[chk] track 96.5 idle (-11.81, 9.13)
+[chk] track 97.0 idle (-11.81, 9.13)
+[chk] track 97.5 idle (-11.81, 9.13)
+[chk] track 98.0 idle (-11.81, 9.13)
+[chk] track 98.5 idle (-11.81, 9.13)
+[chk] track 99.0 idle (-11.81, 9.13)
+[chk] track 99.5 idle (-11.81, 9.13)
+[chk] track 100.0 idle (-11.81, 9.13)
+[chk] track 100.5 to_bale (-11.65, 8.95)
+[chk] track 101.0 to_bale (-10.33, 9.20)
+[chk] track 101.5 to_bale (-8.85, 10.87)
+[chk] track 102.0 to_bale (-7.18, 12.55)
+[chk] track 102.5 to_bale (-6.07, 14.79)
+[chk] track 103.0 to_bale (-5.17, 16.82)
+[chk] track 103.5 to_bale (-4.20, 19.00)
+[chk] track 104.0 to_bale (-3.34, 20.94)
+[chk] track 104.5 to_bale (-2.69, 22.84)
+[chk] track 105.0 to_bale (-2.26, 24.97)
+[chk] track 105.5 to_bale (-1.72, 27.06)
+[chk] track 106.0 to_depot (-1.27, 28.30)
+[chk] track 106.5 to_depot (-2.19, 28.77)
+[orbit-perf] process_ms avg=33.37 max=51.24 physics_ms avg=7.38 junk=4452 (near 1054 far 3012) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":9459,"apply_us_sum":101290,"build_us_max":182994,"build_us_sum":4673154,"built":58,"chunk_tris":91872,"collide":3,"horizon_m":441.689618130467,"jobs":1,"lod0":9,"lod1":12,"lod2":0,"near":53,"pending":1,"shell_ms":253,"shell_tris":61440,"view_alt":3.02150850919611}
+[chk] track 107.0 to_depot (-3.69, 27.62)
+[chk] track 107.5 to_depot (-5.28, 26.08)
+[chk] track 108.0 to_depot (-6.80, 24.61)
+[chk] track 108.5 to_depot (-8.35, 23.12)
+[chk] track 109.0 to_depot (-10.04, 21.49)
+[chk] track 109.5 to_depot (-11.67, 19.91)
+[chk] track 110.0 to_depot (-13.29, 18.29)
+[chk] track 110.5 to_depot (-14.02, 16.10)
+[chk] track 111.0 to_depot (-13.30, 13.84)
+[chk] track 111.5 to_depot (-12.56, 11.58)
+[chk] track 112.0 to_depot (-11.87, 9.45)
+[chk] track 112.5 idle (-11.74, 9.03)
+[chk] track 113.0 idle (-11.73, 9.01)
+[chk] track 113.5 idle (-11.73, 9.01)
+[chk] track 114.0 idle (-11.73, 9.01)
+[chk] track 114.5 idle (-11.73, 9.01)
+[chk] track 115.0 idle (-11.73, 9.01)
+[chk] track 115.5 idle (-11.73, 9.01)
+[chk] track 116.0 idle (-11.73, 9.01)
+[chk] track 116.5 to_bale (-10.23, 8.39)
+[chk] track 117.0 to_bale (-7.94, 7.96)
+[chk] track 117.5 to_bale (-5.72, 7.57)
+[chk] track 118.0 to_bale (-3.64, 7.26)
+[chk] track 118.5 to_bale (-1.59, 6.67)
+[chk] track 119.0 to_bale (0.28, 5.81)
+[chk] track 119.5 to_bale (2.09, 4.97)
+[chk] track 120.0 to_bale (4.32, 3.94)
+[chk] track 120.5 to_bale (6.32, 3.01)
+[chk] track 121.0 to_bale (8.19, 2.14)
+[chk] track 121.5 to_bale (10.06, 1.27)
+[chk] track 122.0 to_bale (12.21, 0.26)
+[chk] track 122.5 to_bale (13.79, -1.08)
+[chk] track 123.0 to_bale (13.93, -3.07)
+[chk] track 123.5 to_depot (13.83, -4.71)
+[chk] track 124.0 to_depot (12.38, -4.86)
+[chk] track 124.5 to_depot (11.00, -3.47)
+[orbit-perf] process_ms avg=29.38 max=41.77 physics_ms avg=6.22 junk=4452 (near 1029 far 2990) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":9459,"apply_us_sum":101290,"build_us_max":182994,"build_us_sum":4673154,"built":58,"chunk_tris":91872,"collide":3,"horizon_m":441.689618130467,"jobs":1,"lod0":9,"lod1":12,"lod2":0,"near":53,"pending":1,"shell_ms":253,"shell_tris":61440,"view_alt":3.02150850919611}
+[chk] track 125.0 to_depot (9.29, -1.84)
+[chk] track 125.5 to_depot (7.35, -0.09)
+[chk] track 126.0 to_depot (5.80, 1.29)
+[chk] track 126.5 to_depot (4.25, 2.69)
+[chk] track 127.0 to_depot (2.64, 3.98)
+[chk] track 127.5 to_depot (0.83, 5.02)
+[chk] track 128.0 to_depot (-1.01, 6.05)
+[chk] track 128.5 to_depot (-3.12, 7.23)
+[chk] track 129.0 to_depot (-5.06, 8.30)
+[chk] track 129.5 to_depot (-6.81, 9.24)
+[chk] track 130.0 to_depot (-8.64, 10.27)
+[chk] track 130.5 to_depot (-10.66, 11.41)
+[chk] track 131.0 to_depot (-12.42, 12.38)
+[chk] track 131.5 to_depot (-14.23, 12.89)
+[chk] track 132.0 to_depot (-14.80, 11.88)
+[chk] track 132.5 to_depot (-13.56, 9.97)
+[chk] track 133.0 idle (-12.42, 8.66)
+[chk] track 133.5 idle (-12.36, 8.59)
+[chk] track 134.0 idle (-12.36, 8.58)
+[chk] track 134.5 idle (-12.36, 8.58)
+[chk] track 135.0 idle (-12.36, 8.58)
+[chk] track 135.5 idle (-12.36, 8.58)
+[chk] track 136.0 idle (-12.36, 8.58)
+[chk] track 136.5 idle (-12.36, 8.58)
+[chk] track 137.0 idle (-12.36, 8.58)
+[chk] track 137.5 idle (-12.36, 8.58)
+[chk] track 138.0 idle (-12.36, 8.58)
+[chk] track 138.5 idle (-12.36, 8.58)
+[chk] track 139.0 idle (-12.36, 8.58)
+[chk] track 139.5 idle (-12.36, 8.58)
+[chk] track 140.0 idle (-12.36, 8.58)
+[chk] track 140.5 idle (-12.36, 8.58)
+[chk] track 141.0 idle (-12.36, 8.58)
+[chk] track 141.5 idle (-12.36, 8.58)
+[chk] track 142.0 idle (-12.36, 8.58)
+[chk] track 142.5 idle (-12.36, 8.58)
+[orbit-perf] process_ms avg=31.68 max=43.67 physics_ms avg=7.30 junk=4452 (near 1000 far 2963) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":9459,"apply_us_sum":101290,"build_us_max":182994,"build_us_sum":4673154,"built":58,"chunk_tris":91872,"collide":3,"horizon_m":441.689618130467,"jobs":1,"lod0":9,"lod1":12,"lod2":0,"near":53,"pending":1,"shell_ms":253,"shell_tris":61440,"view_alt":3.02150850919611}
+[chk] track 143.0 idle (-12.36, 8.58)
+[chk] track 143.5 idle (-12.36, 8.58)
+[chk] track 144.0 idle (-12.36, 8.58)
+[chk] track 144.5 idle (-12.36, 8.58)
+[chk] track 145.0 idle (-12.36, 8.58)
+[chk] track 145.5 idle (-12.36, 8.58)
+[chk] track 146.0 idle (-12.36, 8.58)
+[chk] track 146.5 idle (-12.36, 8.58)
+[chk] track 147.0 idle (-12.36, 8.58)
+[chk] track 147.5 idle (-12.36, 8.58)
+[chk] track 148.0 idle (-12.36, 8.58)
+[chk] track 148.5 idle (-12.36, 8.58)
+[chk] track 149.0 idle (-12.36, 8.58)
+[chk] track 149.5 idle (-12.36, 8.58)
+[chk] track 150.0 idle (-12.36, 8.58)
+[chk] lane: 3 hexes of this base worked, 8 bales sold for 54 cubes in 150 game s; robots of this base 4
+[chk] lane: modes (samples) { "scoopie Tin-2:go": 30, "haulbug Sprocket-3:idle": 218, "scoopie Tin-2:work": 270, "haulbug Sprocket-3:to_bale": 37, "haulbug Sprocket-3:to_depot": 45 }
+[chk] lane: samples every 0.5 game s; centre in a building circle (graze) {  }, inside 0.7 r (deep) {  }, 10 s stalls {  }
+[chk] lane closest pass scoopie Tin-2|OrbitSites/RocketSpot: 6.2 m
+[chk] lane closest pass scoopie Tin-2|Spot_locker/E: 3.3 m
+[chk] lane closest pass scoopie Tin-2|Slice/@Node3D@8046: 10.0 m
+[chk] lane closest pass scoopie Tin-2|Bin(dump 2.2 m / scale): 12.6 m
+[chk] lane closest pass scoopie Tin-2|Workbench(model): 15.9 m
+[chk] lane closest pass haulbug Sprocket-3|OrbitSites/RocketSpot: 4.8 m
+[chk] lane closest pass haulbug Sprocket-3|Spot_locker/E: 3.7 m
+[chk] lane closest pass haulbug Sprocket-3|Slice/@Node3D@8046: 6.4 m
+[chk] lane closest pass haulbug Sprocket-3|Bin(dump 2.2 m / scale): 2.8 m
+[chk] lane closest pass haulbug Sprocket-3|Workbench(model): 1.7 m
+[chk] lane end: scoopie Tin-2 mode work idle '' at (35.27, -6.71)
+[chk] lane end: haulbug Sprocket-3 mode idle idle 'no bales' at (-12.36, 8.58)
+[chk] PASS lane: the Scoopie works this base's hexes (3)
+[chk] PASS lane: a bale is sold (8, 54 cubes)
+[chk] PASS lane: no robot deep inside a building near the yard (0.7 r rule) ({  })
+[chk] PASS lane: no robot stands still 10 s while busy ({  })
+[chk] ALL PASS
+[tunes] context none
+WARNING: 17 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 6 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: 1 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
