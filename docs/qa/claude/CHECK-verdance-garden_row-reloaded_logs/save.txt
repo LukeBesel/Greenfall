@@ -1,0 +1,18 @@
+[chk] site 9 level 1 at 8.24 s after boot (world building true)
+[chk] planet verdance site 9 'Garden Row' state reloaded, world up 17.1 s after boot
+[chk] hop to 9: true, yard site 9
+[chk] SIMULATED restore of site 9: woken true, level 5, yard bench,locker,bot_bay
+[chk] ==== trace after reloaded: 6 stations; yard bench,locker,bot_bay; woken true; level 5; rocket built true at site 9; robots here 0
+[chk] OrbitSites/RocketSpot at pad-local (0.0, 0.0) r 6.5: reach 'solid'; E taken by it 2/2 (other [], none 0); walk-grid cells in E disc 18, joined to the rocket 18 -> joined; own prompt 'E   Rocket: choose where to fly'
+[chk] Spot_locker/E at pad-local (6.9, 6.7) r 2.4: reach ''; E taken by it 4/4 (other [], none 0); walk-grid cells in E disc 50, joined to the rocket 50 -> joined; own prompt 'E   open locker'
+[chk] Slice/@Node3D@9342 at pad-local (6.0, 14.1) r 2.6: reach ''; E taken by it 4/4 (other [], none 0); walk-grid cells in E disc 55, joined to the rocket 55 -> joined; own prompt 'E   open the Bot Bay'
+[chk] Workbench at pad-local (-8.0, 14.0) r 3.2: reach ''; E taken by it 7/7 (other [], none 0); walk-grid cells in E disc 99, joined to the rocket 99 -> joined; own prompt 'workbench'
+[chk] Bin at pad-local (-8.0, 5.2) r 2.6: reach ''; E taken by it 0/0 (other [], none 0); walk-grid cells in E disc 65, joined to the rocket 65 -> joined; own prompt '(bin: drop / sell by walking in)'
+[chk] Landmark foot at pad-local (-18.8, -33.6) r 11.0: reach ''; E taken by it 0/5 (other [], none 5); walk-grid cells in E disc 82, joined to the rocket 82 -> joined; own prompt ''
+[chk] note Landmark foot: its E is offered from only 0 of 5 spots round it
+[chk] rocket: spot true visible true at pad-local (0.0, 0.0, 0.0); parked ship true; flood start (-2.0, 1.0), 17632 cells joined of 17642 free
+[chk] lane: spawned scoopie Bolt-0, haulbug Rivet-1 for hub cell 160941 at pad-local (7.501007, 0.25, 14.10101) (SIMULATED: SphereCrew.spawn, no bay order)
+[chk] lane 120 game s (time scale 4.0): hexes worked 1, bales cashed 3 (17.8 cubes), robots inside a building 0 of 120 looks, haul drop 0.0 m from the bin's depot; scoopie Bolt-0 88 m now work at (12.56509, -0.000122, 15.47757), haulbug Rivet-1 97 m now to_bale at (-2.934891, 0.0, 9.64747); modes {"Bolt-0:work":60,"Rivet-1:idle":46,"Rivet-1:to_bale":6,"Rivet-1:to_depot":8}
+[chk] saved: true; fingerprint {"bases":2,"cubes":10000057.83,"level":5,"lumi_local":"(0.0, 0.0, 0.0)","parts":10000000.0,"robots":["haulbug:Rivet-1:t0","scoopie:Bolt-0:t0"],"rocket_built":true,"rocket_site":9,"woken":true,"yard":"bench,locker,bot_bay"}
+[chk] ---- 0 faults
+[chk] PASS
