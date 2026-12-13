@@ -1580,6 +1580,8 @@ func _refresh() -> void:
 		# A fast repair can finish while Juno is still at the controls.
 		if not _river_id.is_empty() and is_instance_valid(Subtitles.current):
 			Subtitles.current.dismiss_guide(_river_id)
+			if _river_id == "wend_west":
+				Subtitles.current.dismiss_guide("wend_west/haul")
 		_river_id = river_id
 		_set_hex(-1)
 		changed.emit(step)

@@ -102,6 +102,52 @@ func after_each() -> void:
 	JunkCube.planet_radius = _old[5]
 
 
+func test_second_driver_only_when_the_next_yard_and_crew_still_fit() -> void:
+	var prior := PlanetCfg.current
+	PlanetCfg.current = "verdance"
+	GameState.flags["bench_tier"] = 2
+	var fleet := yard.fleet
+	crew.spawn("scoopie", 0, HOME)
+	crew.spawn("scoopie", 0, HOME)
+	var guide := Guide.new()
+	var target := {"to": "hex"}
+	var bill := Guide._crossing_budget(fleet)
+	for key: String in bill:
+		GameState.currencies[key] = BigNum.from_float(bill[key])
+	var tip := guide._automatic_task(WEST, target, ob)
+	assert_eq(tip.get("id"), "wend_west/haul")
+	assert_eq(tip.get("hire_role"), "haul")
+	assert_eq(tip.get("text"), CrewTalk.pile_line(crew, HOME))
+	assert_eq(target, {"to": "hex"})
+	assert_eq(fleet.count("haulbug"), 1)
+	for key: String in ["parts", "cubes"]:
+		GameState.currencies[key] = BigNum.from_float(bill[key] - 1)
+		assert_false(guide._can_relieve_crossing(fleet), "protect every unit of " + key)
+		GameState.currencies[key] = BigNum.from_float(bill[key])
+	crew.bales[0].claimed = "already on the way"
+	assert_false(guide._can_relieve_crossing(fleet), "recheck the live pile")
+	crew.bales[0].claimed = ""
+	var scale := {"to": "hex", "scale_cost": yard.outposts.repair_cost(0)}
+	assert_eq(guide._automatic_task(WEST, scale, ob).get("id"), "wend_west", "the nearby outpost comes first")
+	GameState.flags["glim_guide"] = {"wend_west/haul": true}
+	assert_ne(guide._automatic_task(WEST, target, ob).get("id"), "wend_west/haul")
+	var price := fleet.build_cost("haulbug").to_float()
+	var parts := fleet.build_parts("haulbug").to_float()
+	crew.spawn("haulbug", 0, HOME)
+	assert_false(guide._can_relieve_crossing(fleet), "never suggest a third driver")
+	var remaining := HubPlan.wake_cost("verdance").duplicate()
+	for building: String in ["bench", "bot_bay"]:
+		var cost := FarYard.cost("verdance", building)
+		for key: String in cost:
+			remaining[key] = float(remaining.get(key, 0)) + float(cost[key])
+	for model: String in ["scoopie", "haulbug"]:
+		remaining.cubes += fleet.build_cost(model).to_float()
+		remaining.parts += fleet.build_parts(model).to_float()
+	assert_almost_eq(float(bill.cubes) - price, float(remaining.cubes), 0.001)
+	assert_almost_eq(float(bill.parts) - parts, float(remaining.parts), 0.001)
+	PlanetCfg.current = prior
+
+
 func test_one_return_block_offers_the_local_price_without_charging_or_requiring_it() -> void:
 	ob._set_hex(ob._pick_hex())
 	assert_eq(ob.target_hex, site)

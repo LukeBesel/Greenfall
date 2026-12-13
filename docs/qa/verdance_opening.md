@@ -286,6 +286,51 @@ automatic payout](../../tests/test_guide_clarity.gd) replaces the dig hint
 with the repair quote and sends the next beam to the bridge controls.
 The repair still waits for the player's input.
 
+### A second driver on the return crossing
+
+On the workbench, check the Workshop's two effects separately. The
+scale bonus moves from +0% to +10%. Each crew can grow from three to
+five robots. Sell a manual bale and a crew bale on the same Haul Bug.
+The driver delivers the manual bale at the scale price and sells the
+crew bale directly at the trade rate. At an outpost scale both bales
+use that station's rate.
+
+A scripted keyboard run on December 13 loaded a copy of the earned
+17.3-minute Workshop save on Linux at 4×. It bought Lift Strength II,
+Scoop Speed II and Chest Size III before the bridge. It took 296.4 game
+seconds to clear the west approach and 746.9 more to clear the east.
+The east leg included a story cutscene, 67 pressed bales and six
+driver deliveries. Back near home, 89 bales awaited pickup. The script
+bought a second Haul Bug, then more tools. The home crew made 11 sales
+while Lumi finished the west bank and seven during the walk to Garden Row.
+
+Check Juno's new suggestion on a repeat. The local scale offer has
+priority at the ramp. On a regular west block, with a backlog and
+exactly one driver, Juno can suggest another. The route stays on the
+street and hiring is optional. For this save the check covers all
+six bills below.
+
+| Purchase | Cubes | Parts |
+| --- | ---: | ---: |
+| Second home Haul Bug | 540 | 48 |
+| Garden Row workbench | 150 | 0 |
+| Garden Row Bot Bay | 450 | 20 |
+| Garden Row Scoopie | 274 | 44 |
+| Garden Row Haul Bug after the home hire | 729 | 58 |
+| Windpump | 600 | 30 |
+| Total | 2,743 | 200 |
+
+The scripted run reached Garden Row at 53.6 game minutes. The first
+local driver sold a load 51 game seconds after the hire. At 59.6 game
+minutes the local crew had made six sales and the Windpump was awake.
+The save kept both crews and pointed to the shuttle. The guide logged
+no faults. These measurements predate the new suggestion. They show
+what the script could afford, not how a new player responds to advice.
+
+Try with one Part less, then one cube less. In each case the optional
+hire suggestion should stay silent. This budget controls advice only.
+It never locks the wallet or places an automatic order.
+
 ### Passing the east bank shops
 
 Two December 13 replays continued separate copies of the same ten-block

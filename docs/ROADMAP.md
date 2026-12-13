@@ -14,6 +14,10 @@ while turning away and while selling another bale. Check for a single
 wallet credit and a readable source. Leave the tenth block to a worker
 and check its payment on the completion card.
 
+On the return from east Bellford, [test the second driver suggestion](qa/verdance_opening.md#a-second-driver-on-the-return-crossing).
+Check whether a player spots the pile, understands the Workshop’s
+larger crew limit and still has the money for Garden Row.
+
 Watch the [Fairground sign](qa/block_repairs.md#the-fairground-sign)
 as the yard wakes. Check that the next hauler can take the opening
 without waiting for a reload.

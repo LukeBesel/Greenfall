@@ -97,8 +97,12 @@ func base_level() -> int:
 
 ## Max robots per crew: base + per_level * hub level (data/robots.json "crew_cap").
 func crew_cap() -> int:
+	return crew_cap_at(base_level())
+
+
+static func crew_cap_at(level: int) -> int:
 	var c: Dictionary = Economy.robot_cfg.get("crew_cap", {})
-	return int(c.get("base", 3)) + int(c.get("per_level", 3)) * base_level()
+	return int(c.get("base", 3)) + int(c.get("per_level", 3)) * level
 
 
 ## The crew a newly built robot of this type joins (multibots start as cleaners).
@@ -172,16 +176,18 @@ func _priced_count(type_id: String) -> int:
 	return maxi(0, n)
 
 
-func build_cost(type_id: String) -> BigNum:
+## An optional hire can raise the next yard's price. Quote that future
+## hire with the same growth and rounding as the Bot Bay.
+func build_cost(type_id: String, extra_hires: int = 0) -> BigNum:
 	var base: float = float(Economy.robots[type_id].get("cost", 100))
 	var growth := float(Economy.robot_cfg.get("cost_growth", 1.35))
-	return BigNum.from_float(Currencies.price_units(base * pow(growth, _priced_count(type_id))))
+	return BigNum.from_float(Currencies.price_units(base * pow(growth, _priced_count(type_id) + maxi(0, extra_hires))))
 
 
-func build_parts(type_id: String) -> BigNum:
+func build_parts(type_id: String, extra_hires: int = 0) -> BigNum:
 	var base: float = float(Economy.robots[type_id].get("parts", 30))
 	var growth := float(Economy.robot_cfg.get("parts_growth", 1.2))
-	return BigNum.from_float(Currencies.price_units(base * pow(growth, _priced_count(type_id))))
+	return BigNum.from_float(Currencies.price_units(base * pow(growth, _priced_count(type_id) + maxi(0, extra_hires))))
 
 
 func can_build(type_id: String) -> bool:

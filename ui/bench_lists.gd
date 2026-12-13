@@ -184,11 +184,16 @@ static func _base(world: Node) -> Array:
 		var nxt: Dictionary = hub.level_def(hub.level + 1)
 		if not nxt.is_empty():
 			var cost: Dictionary = nxt.get("cost", {})
-			var gains: Array[String] = HubPanel.level_gains(hub, hub.level + 1)
+			# A Haul Bug can sell robot bales directly. Only weighed bales
+			# get the scale bonus. Every crew gains the extra slots.
+			var next_scale := float(nxt.get("bonus", {}).get("sell_mult", 0.0))
 			var table: Array = [[_tr("Level"), "%d / %d" % [hub.level, (hub.data.get("levels", []) as Array).size()]],
-				[_tr("Now"), _tr("Bales +%d%%") % int(round(hub.sell_mult() * 100.0))]]
-			if not gains.is_empty():
-				table.append([_tr("Next"), gains[0]])
+				[_tr("Now"), _tr("Scale +%d%%") % roundi(hub.sell_mult() * 100.0)],
+				[_tr("Next"), _tr("Scale +%d%%") % roundi(next_scale * 100.0)]]
+			var cap := Fleet.crew_cap_at(hub.level)
+			var next_cap := Fleet.crew_cap_at(hub.level + 1)
+			if next_cap > cap:
+				table.append([_tr("Robots per crew"), "%d → %d" % [cap, next_cap]])
 			table.append([_tr("Cost"), _price_text(cost)])
 			# [v9b] The card says "Rebuild the base to level 2"; the row said only "Workshop". Both now.
 			out.append({"id": "hub_level", "cat": "base", "icon": "hex", "icon_set": "ui", "name": "%s  ·  %s" % [TranslationServer.translate("Base level %d") % (hub.level + 1), _tr(str(nxt.get("name", "")))],

@@ -159,6 +159,36 @@ func _check_delivery(expected: float, outpost_bales: int) -> void:
 	assert_eq(int(GameState.stats.get("outpost_bales", 0)), outpost_bales)
 
 
+func test_workshop_quote_matches_crew_capacity_and_the_scale_share_of_a_mixed_load() -> void:
+	yard.hub.level = 1
+	GameState.world["hub_level"] = 1
+	var fleet := autofree(SphereFleet.new()) as SphereFleet
+	fleet.world = yard
+	assert_eq(fleet.crew_cap(), 3)
+	_load_fork()
+	yard.outposts = null
+	_reload()
+	var before := yard.depot.sell_factor()
+	var cost: Dictionary = yard.hub.level_def(2).cost
+	for id: String in cost:
+		GameState.currencies[id] = BigNum.from_float(cost[id])
+	var rows := BenchLists._base(yard)
+	var index := rows.find_custom(func(item: Dictionary) -> bool: return item.id == "hub_level")
+	assert_gte(index, 0)
+	var item: Dictionary = rows[index]
+	assert_eq(item.price, cost)
+	var shown := ListDetail.squeeze_table(item.table)
+	assert_eq(shown[1], tr("Scale +%d%%") % 0)
+	assert_eq(shown[2], tr("Scale +%d%%") % 10)
+	assert_eq(shown[3], [[tr("Robots per crew"), "3 → 5"]])
+	assert_true(item.act.call())
+	assert_eq(fleet.crew_cap(), 5)
+	assert_eq(GameState.get_currency("cubes").to_float(), 0.0)
+	assert_eq(GameState.get_currency("parts").to_float(), 0.0)
+	assert_almost_eq(yard.depot.sell_factor(), before * 1.1, 0.0001)
+	_check_delivery(MANUAL_VALUE * before * 1.1 + robot_value * Hub.trade_mult(), 0)
+
+
 func test_weigh_station_takes_both_bales_at_its_own_price_after_continue() -> void:
 	_load_fork()
 	_reload()

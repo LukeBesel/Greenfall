@@ -1914,6 +1914,20 @@ func test_a_fast_bridge_repair_retires_only_the_finished_bank_instruction() -> v
 	assert_eq(_spoken.size(), 2, "no second announcement after Continue")
 
 
+func test_last_crew_clear_drops_the_spare_driver_hint_before_the_walk() -> void:
+	card.waypoint = autofree(Waypoint.new())
+	card.chain = [{"id": "wend_west", "type": "river", "bank": "west", "have": 31, "need": 32},
+		{"id": "hub_fly_2", "type": "stat", "key": "hubs_seen", "target": 2}]
+	card._refresh()
+	bar.queue_line("One more Haul Bug would help.", "glim", "wend_west/haul")
+	bar.queue_line("The Windpump has a spare lift coil.", "wren")
+	assert_true(bar.is_busy("glim"))
+	card.step = 1
+	card._refresh()
+	assert_false(bar.is_busy("glim"))
+	assert_true(bar.is_busy("wren"))
+
+
 func test_west_bank_offers_the_entire_lift_upgrade_only_while_still_at_the_bench() -> void:
 	var previous := Bellford.inst
 	var town: Bellford = autofree(Bellford.new())

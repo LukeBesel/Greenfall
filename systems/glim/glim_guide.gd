@@ -48,7 +48,7 @@ func tick(delta: float, world: Node) -> String:
 		return ""
 	# Leave the timed press to the player. Keep a settled cue ready for
 	# the first quiet moment, provided the action is still available.
-	if id in ["scan", "hex3/scoopie"]:
+	if id in ["scan", "hex3/scoopie", "wend_west/haul"]:
 		var pilot := ob._patch()
 		if pilot and (pilot._scoop_busy > 0.0 or pilot._cubing > 0.0 or pilot.compartment.pending > 0.0):
 			return ""
@@ -279,12 +279,44 @@ func _automatic_task(d: Dictionary, target: Dictionary, ob: Objectives) -> Dicti
 			var left := ob.walk_left_m(d)
 			if float(GameState.flags.get("walk_from_m", left)) - left < 100.0:
 				return {}
+	if d.get("id") == "wend_west" and target.get("to") == "hex" and not target.has("scale_cost") \
+			and not GameState.flags.get("glim_guide", {}).has("wend_west/haul"):
+		var fleet := ob.world.get("fleet") as SphereFleet if ob.world else null
+		if _can_relieve_crossing(fleet):
+			return {"id": "wend_west/haul", "hire_role": "haul", "text": CrewTalk.pile_line(fleet.crew, fleet.crew.hub_cell)}
 	var cue := task_cue(d, target, ob)
 	var line := str(cue.get("text", "")).strip_edges()
 	if line.is_empty() or line == ObjectiveCard.title_of(d, true).strip_edges() \
 			or (d.has("short") and line == ObjectiveCard.title_of(d).strip_edges()):
 		return {}
 	return cue
+
+
+## Back on the home bank, cover both the extra driver and the first
+## Garden Row crew before suggesting a detour to the Bay.
+func _can_relieve_crossing(fleet: SphereFleet) -> bool:
+	if not fleet or not fleet.crew or not BotBay.built() or PlanetCfg.current_or("verdance") != "verdance":
+		return false
+	var home := fleet.crew.hub_cell
+	if not fleet.crew.short_haul.get(home, false) or fleet.here_hub() != home or fleet.crew_size("haul") != 1:
+		return false
+	if not fleet.can_build("haulbug") or not CrewTalk.needs_hauler(fleet.crew, home):
+		return false
+	return GameState.can_afford_all(_crossing_budget(fleet))
+
+
+static func _crossing_budget(fleet: SphereFleet) -> Dictionary:
+	var total := HubPlan.wake_cost("verdance").duplicate()
+	for building: String in ["bench", "bot_bay"]:
+		var price := FarYard.cost("verdance", building)
+		for key: String in price:
+			total[key] = float(total.get(key, 0)) + float(price[key])
+	for model: String in ["scoopie", "haulbug"]:
+		total["cubes"] = float(total.get("cubes", 0)) + fleet.build_cost(model).to_float()
+		total["parts"] = float(total.get("parts", 0)) + fleet.build_parts(model).to_float()
+	total["cubes"] += fleet.build_cost("haulbug", 1).to_float()
+	total["parts"] += fleet.build_parts("haulbug", 1).to_float()
+	return total
 
 
 ## While saving for the last two towns, one optional hire can put a local
