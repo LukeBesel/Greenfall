@@ -30,6 +30,7 @@ func test_lens_pose_on_the_curve() -> void:
 	var near0: float = cam.camera.near
 	cam.lens_view = true
 	cam.update_camera(0.0)
+	assert_false(t.model.visible, "the shell cannot cover the first-person view")
 	var lens_p: Vector3 = (t.get("model") as Node3D).to_global(Vector3(0, 0.78, -0.3))
 	assert_almost_eq(cam.camera.global_position.distance_to(lens_p), 0.0, 0.01, "the eye sits at the lens")
 	var u: Vector3 = surface.up_at(t.global_position)
@@ -38,6 +39,7 @@ func test_lens_pose_on_the_curve() -> void:
 	assert_almost_eq(cam.camera.near, 0.32, 0.001)
 	cam.lens_view = false
 	cam.update_camera(0.0)
+	assert_true(t.model.visible, "leaving the lens restores the shell")
 	assert_almost_eq(cam.camera.near, near0, 0.001, "near plane given back")
 
 

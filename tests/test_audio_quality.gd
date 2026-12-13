@@ -104,6 +104,24 @@ func test_score_air_bed_is_not_rumble() -> void:
 	assert_lt(_sub80(air["pcm"]), 0.3, "the score's air bed is not mostly sub-bass")
 
 
+func test_film_impacts_leave_headroom_and_have_audible_aftershocks() -> void:
+	for sound: String in ["engine_blast", "dome_break", "pod_crash"]:
+		var takes := Audio.streams_of(sound)
+		assert_eq(takes.size(), 1, sound)
+		if takes.is_empty():
+			continue
+		var pcm := _pcm_of(takes[0])
+		var peak := _peak_dc(pcm)
+		assert_between(peak.x, 0.5, 0.7, sound)
+		assert_lt(absf(peak.y), 0.01, sound)
+		assert_lt(_sub80(pcm), 0.25, sound)
+		assert_eq(pcm[0], 0.0)
+		assert_eq(pcm[-1], 0.0)
+		var at := 0.7 if sound == "engine_blast" else (0.49 if sound == "dome_break" else 0.23)
+		var tail := pcm.slice(int(at * RATE), int((at + 0.07) * RATE))
+		assert_gt(_peak_dc(tail).x, 0.012, sound)
+
+
 func test_work_cues_have_headroom_and_little_sub_bass() -> void:
 	for sound: String in ["bin_spill", "robot_start", "crunch", "roar", "impact"]:
 		var takes: Array = Audio.streams_of(sound)

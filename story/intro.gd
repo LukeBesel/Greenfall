@@ -102,6 +102,7 @@ var _film: bool = false
 ## The game's pod stands in its crash site (from the impact on).
 var _placed: bool = false
 var _trauma: float = 0.0
+var _rumble: float = 0.0
 var _look_pt := Vector3.ZERO
 var _look_set: bool = false
 var _cam_start := Transform3D()
@@ -683,6 +684,7 @@ func play() -> void:
 	_placed = false
 	_handoff_done = false
 	_trauma = 0.0
+	_rumble = 0.0
 	_flicker = 0.0
 	if DevHooks.has("intro-frames"):  # dev: the film as a frame sequence (tools/intro_capture.gd)
 		var cap := IntroCapture.new()
@@ -801,6 +803,9 @@ func _pose(delta: float) -> void:
 		call(fn, _lt, u, delta)
 	if _placed and _in_world():
 		_site_settle(_t - _land_t)  # the pod rocks to rest and its smoke column grows
+	# Ease into a hit rather than jumping straight to a full camera offset.
+	# Decay after sampling so a slow frame cannot swallow the whole impulse.
+	_rumble = lerpf(_rumble, _trauma * _trauma, 1.0 - exp(-delta * 17.0))
 	_trauma = maxf(0.0, _trauma - delta * 1.1)
 	_aim_camera(s, u, delta)
 	if _hold_tray and _stage:
@@ -1150,10 +1155,10 @@ func _aim_camera(s: Dictionary, u: float, delta: float) -> void:
 	var roll: Vector2 = _pair(c.get("roll"), 0.0, 0.0)
 	var r: float = deg_to_rad(lerpf(roll.x, roll.y, e))
 	# Hand-held sway (slow) and shake from hits (fast, decaying): rotations, plus a small shove.
-	var hand: float = deg_to_rad(float(c.get("hand", 0.0)))
+	var motion := 0.0 if Settings.reduced_motion else Settings.shake_intensity
+	var hand: float = deg_to_rad(float(c.get("hand", 0.0))) * motion
 	var sw: Vector3 = Vector3(sin(_t * 0.9) + sin(_t * 1.7 + 1.0) * 0.5, sin(_t * 1.1 + 2.0) + sin(_t * 2.3) * 0.5, sin(_t * 0.7 + 0.5)) * hand
-	var tr2: float = _trauma * _trauma
-	var sh: Vector3 = SpaceStage.shake_offset(_t, tr2)
+	var sh := SpaceStage.shake_offset(_t, minf(_rumble, 1.0) * motion * 0.7)
 	xf.basis = xf.basis * Basis.from_euler(Vector3(sw.x + sh.x * 0.022, sw.y + sh.y * 0.022, r + sw.z * 0.5 + sh.z * 0.03))
 	xf.origin += xf.basis * Vector3(sh.y, sh.x, 0.0) * 0.07
 	if world_shot:
@@ -1597,8 +1602,7 @@ func _cue_engine_hit() -> void:
 	st.shake = 0.0
 	_ark_state(1)
 	_trauma = 0.9
-	_snd("impact", 1.0, -2.0, "thud")  # [sound] made for the film's hits: reads on small speakers, stays under full scale
-	_snd("crunch", 0.55, -3.0)
+	_snd("engine_blast", 1.0, -2.0, "impact")
 	_snd("groan", 0.6, -4.0)
 	_snd("siren", 1.0, -10.0)
 
@@ -1665,8 +1669,7 @@ func _cue_dome_hit() -> void:
 	st.shake = 0.0
 	_ark_state(1)
 	_trauma = 1.0
-	_snd("impact", 0.95, -1.0, "thud")
-	_snd("crunch", 0.5, -2.0)
+	_snd("dome_break", 1.0, -2.0, "impact")
 	_snd("roar", 1.3, -8.0)  # the air going out
 
 
@@ -2078,6 +2081,18 @@ func _approach(lt: float) -> void:
 	var sky: Dictionary = _shots[_si - 1] if _si > 0 and _shots[_si - 1]["id"] == "sky" else {}
 	var pose := approach_pose(sky, _shots[_si], lt)
 	_fall_pose(pose.x, pose.y, pose.z)
+	# Right the capsule before it hits. Match the actual hatch and fin orientation
+	# of the grounded model, including a yard rotated on the sphere.
+	var hit := _p("hit_at", 1.0)
+	var align := smoothstep(maxf(0.0, hit - 0.9), hit, lt)
+	if align > 0.0:
+		var frame := site_xf.basis.orthonormalized()
+		var rest := frame * Basis.from_euler(Vector3(CrashSite.LEAN.x, POD_YAW, CrashSite.LEAN.z))
+		if _real_site is CrashSite:
+			rest = (_real_site as CrashSite).pod.global_basis.orthonormalized()
+		# A fixed end correction avoids changing the shortest turn mid-spin.
+		var end := frame * fall_basis(-FALL_FROM.normalized(), pose.y + maxf(0.0, hit - lt), 0.12, 0.9)
+		_pod.global_basis *= Basis.IDENTITY.slerp(end.inverse() * rest, align)
 
 
 func _run_impact(lt: float, _u: float, _delta: float) -> void:
@@ -2143,8 +2158,7 @@ func _land(with_fx: bool) -> void:
 	if DevHooks.has("intro"):
 		print("[intro] crash at %.2fs: pod swap and effects in %.1f ms" % [_t, (Time.get_ticks_usec() - t0) / 1000.0])
 	_tunes_land()  # [tunes]
-	_snd("impact", 1.0, -1.0, "thud")
-	_snd("crunch", 0.6, -3.0)  # [sound] with the impact, the whoosh and the last roar the bus reached full scale
+	_snd("pod_crash", 1.0, -1.0, "impact")
 	_trauma = 1.15
 
 
@@ -2871,11 +2885,6 @@ func _finish() -> void:
 	ending = true
 	_film = false
 	_hold_tray = false
-	var sd: Variant = world.get("sky_director") if world else null
-	if sd is SkyDirector:  # [v10guide] the game's own sky, watched or skipped
-		(sd as SkyDirector).film_dust = 0.0
-		(sd as SkyDirector).film_sun = 0.0
-	_set_cloud(0.0)  # [opening-sky]
 	_flicker = 0.0
 	if not _replay:
 		GameState.flags["intro_done"] = true
@@ -2946,6 +2955,12 @@ func _ease_in_hud() -> void:
 ## game camera behind it, HUD and controls back, the film's own things gone.
 func _apply_end_state(hold_input: bool = false) -> void:
 	ending = hold_input
+	# On Skip, keep the cloud deck and lighting until the fade covers the cut.
+	var sd: Variant = world.get("sky_director") if world else null
+	if sd is SkyDirector:
+		(sd as SkyDirector).film_dust = 0.0
+		(sd as SkyDirector).film_sun = 0.0
+	_set_cloud(0.0)
 	var patch: Node3D = world.patch
 	var was_replay: bool = _replay
 	_weight_rest("")  # [film-weight] the landing's pose is the film's alone

@@ -1858,23 +1858,23 @@ msgstr ""
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr ""
 
-#: scenes/slice_orbit.gd:505 ui/objective_card.gd:802
+#: scenes/slice_orbit.gd:524 ui/objective_card.gd:802
 msgid "Milestone: %d hexes clean!"
 msgstr ""
 
-#: scenes/slice_orbit.gd:585 systems/camp/camp.gd:210 tools/orbit_roundtrip.gd:569
+#: scenes/slice_orbit.gd:604 systems/camp/camp.gd:210 tools/orbit_roundtrip.gd:569
 msgid "E   Fix the workbench"
 msgstr ""
 
-#: scenes/slice_orbit.gd:585 systems/camp/camp.gd:211 ui/hud.gd:909
+#: scenes/slice_orbit.gd:604 systems/camp/camp.gd:211 ui/hud.gd:909
 msgid "E   Open the workbench"
 msgstr ""
 
-#: scenes/slice_orbit.gd:1188
+#: scenes/slice_orbit.gd:1209
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr ""
 
-#: scenes/slice_orbit.gd:1288 systems/camp/camp.gd:256
+#: scenes/slice_orbit.gd:1309 systems/camp/camp.gd:256
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr ""
 
@@ -2321,35 +2321,35 @@ msgstr ""
 msgid "Homecoming"
 msgstr ""
 
-#: story/intro.gd:409
+#: story/intro.gd:410
 msgid "Still no green down there, Lumi."
 msgstr ""
 
-#: story/intro.gd:410
+#: story/intro.gd:411
 msgid "Nothing grows in the trash. The people sleep, and we wait."
 msgstr ""
 
-#: story/intro.gd:411
+#: story/intro.gd:412
 msgid "Three hundred years. You kept the last plants alive."
 msgstr ""
 
-#: story/intro.gd:412
+#: story/intro.gd:413
 msgid "Lumi. Come away from the glass."
 msgstr ""
 
-#: story/intro.gd:413
+#: story/intro.gd:414
 msgid "The glass is breaking! Take the tray. Get to the pod!"
 msgstr ""
 
-#: story/intro.gd:414
+#: story/intro.gd:415
 msgid "I can't keep you safe here. I have to let you go."
 msgstr ""
 
-#: story/intro.gd:415
+#: story/intro.gd:416
 msgid "My engines are gone. I can't come after you."
 msgstr ""
 
-#: story/intro.gd:416
+#: story/intro.gd:417
 msgid "Lumi— I will find you— I will find—"
 msgstr ""
 
@@ -6649,7 +6649,7 @@ msgstr ""
 msgid "Warming up"
 msgstr ""
 
-#: ui/loading_screen.gd:692 data/homeward.json:docs.verdance_first_orbit.title
+#: ui/loading_screen.gd:697 data/homeward.json:docs.verdance_first_orbit.title
 msgid "First orbit"
 msgstr ""
 

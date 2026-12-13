@@ -1535,12 +1535,37 @@ func _generate_all() -> void:
 	_sounds["focus"] = _sounds["blip"]
 
 
+## Mix the material and its aftershocks into the contact sound before playback.
+## One peak limit for the whole hit, one voice, no timers left over on Skip.
+func _film_impact(take: int, contact: PackedFloat32Array) -> void:
+	var hit := contact.duplicate()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 6740 + take
+	match take:
+		0:  # The engine casing tears open, then the pressure wave rolls down the hull.
+			hit.resize(int(RATE * 1.55))
+			_burst(hit, 0.012, 820.0, 0.65, 0.14, 0.72, rng)
+			_burst(hit, 0.066, 205.0, 0.9, 0.43, 1.1, rng)
+			_strike(hit, 0.075, [Vector3(109, 0.33, 4.8), Vector3(237, 0.15, 6.2)], 0.025)
+			_burst(hit, 0.21, 390.0, 0.85, 0.17, 0.53, rng)
+		1:  # A sharp fracture with smaller panes breaking away in succession.
+			_burst(hit, 0.005, 3150.0, 0.8, 0.057, 0.48, rng)
+			for at: float in [0.04, 0.11, 0.21, 0.32, 0.49]:
+				var f := rng.randf_range(1550.0, 2900.0)
+				_strike(hit, at, [Vector3(f, 0.09, 22), Vector3(f * 1.57, 0.04, 32)])
+				_burst(hit, at, 2470.0, 1.0, 0.023, 0.24, rng)
+		2:  # The ground gives way, the skids bite a second time and grit settles.
+			hit.resize(int(RATE * 1.32))
+			_burst(hit, 0.018, 345.0, 0.8, 0.31, 0.92, rng)
+			_burst(hit, 0.106, 1070.0, 0.7, 0.23, 0.38, rng)
+			_strike(hit, 0.23, [Vector3(131, 0.32, 12), Vector3(356, 0.12, 14), Vector3(682, 0.06, 8)], 0.005)
+			_burst(hit, 0.23, 580.0, 0.8, 0.075, 0.65, rng)
+			for at: float in [0.46, 0.54, 0.73, 0.95]:
+				_burst(hit, at, rng.randf_range(700.0, 1800.0), 1.4, 0.025, 0.19 * (1.2 - at), rng)
+	_add(["engine_blast", "dome_break", "pod_crash"][take], _fit(hit, -3.5, 0.18))
+
+
 func _generate_work_cues() -> void:
-	# Impact: the film's big hits (the meteor, the breach, the pod's landing). They were the cube's
-	# thud played at 0.4-0.5 of its pitch and up to +4 dB: a 50-70 Hz thump (85% of the SFX bus
-	# under 80 Hz in that stretch of the recorded film) that went over full scale on the bus, so a
-	# laptop played a limiter working and little else. This one is made for the job at pitch 1: a
-	# body that falls from about 190 to 95 Hz, a crack of noise on top, a tail of debris.
 	# Bench on: the workbench coming alive, one beat with its lamp (art: dark for 0.5 s after the
 	# bench snaps upright, a 0.65 s stutter, steady light from 1.15 s). A latch as it snaps to; a
 	# low hum that catches with the lamp's stutter and rises; two warm notes, a fourth apart like
@@ -1583,6 +1608,7 @@ func _generate_work_cues() -> void:
 			_strike(done, at, _mallet("marimba", f, g, 6.5, hxr), 0.002)
 		_fit(done, -15.0, 0.15)
 		_add("hex_done", _declick(done))
+	# Keep the body above 95 Hz at normal pitch so it carries on laptop speakers.
 	for take: int in 3:
 		var hit := _buf(0.95)
 		var ph: float = 0.0
@@ -1601,6 +1627,7 @@ func _generate_work_cues() -> void:
 			var crack: float = (fast - mid) * exp(-t * 28.0)
 			var debris: float = (mid - slow) * exp(-t * 4.0) * smoothstep(0.0, 0.06, t)
 			hit[i] = tanh((body * 0.5 + crack * 1.5 + debris * 1.1) * 1.3) * 0.72
+		_film_impact(take, hit)
 		_add("impact", _declick(hit))
 	var bsr := RandomNumberGenerator.new()  # robot_start's own (the bin's spill keeps drawing _rng)
 	bsr.seed = 5126

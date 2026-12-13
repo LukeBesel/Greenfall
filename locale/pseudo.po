@@ -1860,23 +1860,23 @@ msgstr "[Ŵàļķ ţô ţĥé ŕôçķéţ ôñ ţĥé ļàûñçĥ þàð àñ�
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "[Éñéŕĝý çéļļš ŕéçĥàŕĝîñĝ: %s. Ŕôçķéţ ûþĝŕàðéš ŕéƒîļļ ţĥém ƒàšţéŕ. ~~~~~~~~~~~~~~~~~~~]"
 
-#: scenes/slice_orbit.gd:505 ui/objective_card.gd:802
+#: scenes/slice_orbit.gd:524 ui/objective_card.gd:802
 msgid "Milestone: %d hexes clean!"
 msgstr "[Mîļéšţôñé: %d ĥéxéš çļéàñ! ~~~~~~]"
 
-#: scenes/slice_orbit.gd:585 systems/camp/camp.gd:210 tools/orbit_roundtrip.gd:569
+#: scenes/slice_orbit.gd:604 systems/camp/camp.gd:210 tools/orbit_roundtrip.gd:569
 msgid "E   Fix the workbench"
 msgstr "E   [Fîx ţĥé ŵôŕķbéñçĥ ~~~]"
 
-#: scenes/slice_orbit.gd:585 systems/camp/camp.gd:211 ui/hud.gd:909
+#: scenes/slice_orbit.gd:604 systems/camp/camp.gd:211 ui/hud.gd:909
 msgid "E   Open the workbench"
 msgstr "E   [Ôþéñ ţĥé ŵôŕķbéñçĥ ~~~]"
 
-#: scenes/slice_orbit.gd:1188
+#: scenes/slice_orbit.gd:1209
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "[Ûþĝŕàðéš ñééð à ŵôŕķbéñçĥ. Ĥéàð bàçķ ţô ţĥé bàšé. ~~~~~~~~~~~~~~]"
 
-#: scenes/slice_orbit.gd:1288 systems/camp/camp.gd:256
+#: scenes/slice_orbit.gd:1309 systems/camp/camp.gd:256
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "[Ŵôŕķbéñçĥ ƒîxéð! Þŕéšš %s àţ îţ ţô bûý ûþĝŕàðéš. ~~~~~~~~~~~~~~]"
 
@@ -2332,35 +2332,35 @@ msgstr "[Ļîšţéñ. Fîvé çŕéŵš çĥéçķîñĝ îñ. Î ûšéð ţô
 msgid "Homecoming"
 msgstr "[Ĥôméçômîñĝ ~]"
 
-#: story/intro.gd:409
+#: story/intro.gd:410
 msgid "Still no green down there, Lumi."
 msgstr "[Šţîļļ ñô ĝŕééñ ðôŵñ ţĥéŕé, Ļûmî. ~~~~~~~~]"
 
-#: story/intro.gd:410
+#: story/intro.gd:411
 msgid "Nothing grows in the trash. The people sleep, and we wait."
 msgstr "[Ñôţĥîñĝ ĝŕôŵš îñ ţĥé ţŕàšĥ. Ţĥé þéôþļé šļééþ, àñð ŵé ŵàîţ. ~~~~~~~~~~~~~~~~~]"
 
-#: story/intro.gd:411
+#: story/intro.gd:412
 msgid "Three hundred years. You kept the last plants alive."
 msgstr "[Ţĥŕéé ĥûñðŕéð ýéàŕš. Ýôû ķéþţ ţĥé ļàšţ þļàñţš àļîvé. ~~~~~~~~~~~~~~~]"
 
-#: story/intro.gd:412
+#: story/intro.gd:413
 msgid "Lumi. Come away from the glass."
 msgstr "[Ļûmî. Çômé àŵàý ƒŕôm ţĥé ĝļàšš. ~~~~~~~~]"
 
-#: story/intro.gd:413
+#: story/intro.gd:414
 msgid "The glass is breaking! Take the tray. Get to the pod!"
 msgstr "[Ţĥé ĝļàšš îš bŕéàķîñĝ! Ţàķé ţĥé ţŕàý. Ĝéţ ţô ţĥé þôð! ~~~~~~~~~~~~~~~~]"
 
-#: story/intro.gd:414
+#: story/intro.gd:415
 msgid "I can't keep you safe here. I have to let you go."
 msgstr "[Î çàñ'ţ ķééþ ýôû šàƒé ĥéŕé. Î ĥàvé ţô ļéţ ýôû ĝô. ~~~~~~~~~~~~~~]"
 
-#: story/intro.gd:415
+#: story/intro.gd:416
 msgid "My engines are gone. I can't come after you."
 msgstr "[Mý éñĝîñéš àŕé ĝôñé. Î çàñ'ţ çômé àƒţéŕ ýôû. ~~~~~~~~~~~~]"
 
-#: story/intro.gd:416
+#: story/intro.gd:417
 msgid "Lumi— I will find you— I will find—"
 msgstr "[Ļûmî— Î ŵîļļ ƒîñð ýôû— Î ŵîļļ ƒîñð— ~~~~~~~~~]"
 
@@ -6668,7 +6668,7 @@ msgstr "[Ļôàðîñĝ ~]"
 msgid "Warming up"
 msgstr "[Ŵàŕmîñĝ ûþ ~]"
 
-#: ui/loading_screen.gd:692 data/homeward.json:docs.verdance_first_orbit.title
+#: ui/loading_screen.gd:697 data/homeward.json:docs.verdance_first_orbit.title
 msgid "First orbit"
 msgstr "[Fîŕšţ ôŕbîţ ~]"
 

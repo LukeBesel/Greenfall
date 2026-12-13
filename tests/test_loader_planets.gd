@@ -240,3 +240,26 @@ func test_localized_transfer_captions_clear_the_wing_and_exhaust() -> void:
 			assert_lte(detail.get_string_size(status, HORIZONTAL_ALIGNMENT_LEFT, -1, ss).x, width)
 	TranslationServer.set_locale(original)
 	CJKFallback.apply(original)
+
+
+func test_progress_reports_real_work_and_holds_100_for_completion() -> void:
+	assert_eq(LoadingScreen.status_line("Loading", 0.0, false), "Loading  ·  0%")
+	assert_eq(LoadingScreen.status_line("Loading", 0.423, false), "Loading  ·  42%")
+	assert_eq(LoadingScreen.status_line("Loading", 1.0, false), "Loading  ·  99%")
+	assert_eq(LoadingScreen.status_line("Ready", 0.99, true), "Ready  ·  100%")
+
+
+func test_measured_worker_group_finishes_only_its_own_progress_span() -> void:
+	var budget := BuildBudget.begin(get_tree())
+	BuildBudget.span(0.15, 0.40)
+	BuildBudget.sub(0.4)
+	var done := [false, false, false, false]
+	var work := func(i: int) -> void:
+		OS.delay_msec(3)
+		done[i] = true
+	var group := BuildBudget.add_group_task(work, done.size(), "progress check", 1)
+	await BuildBudget.join_group(group, done.size())
+	BuildBudget.end()
+	assert_false(done.has(false))
+	assert_almost_eq(budget.progress(), 0.40, 0.001)
+	assert_false(BuildBudget._groups.has(group))

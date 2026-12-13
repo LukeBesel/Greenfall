@@ -60,6 +60,12 @@ func build(p_world: Node3D) -> void:
 	AssetLib.tracing = DevHooks.has("load-report") or DevHooks.has("record-preload")  # [v5load] blocking model loads, to the end of the build
 	AssetLib.traced.clear()
 	var ck_task: int = BuildBudget.add_task(FaunaSounds.crickets_loop, "crickets") if BuildBudget.active() else -1  # [v5load] the cricket bed's synthesis (pure maths)
+	# The native calls used to hold the first yard frame for most of a
+	# second. Generate the waveforms alongside the survey, away from Audio.
+	var calls := {}
+	var calls_task := -1
+	if BuildBudget.active() and not Audio.has_sound("glasswing_call"):
+		calls_task = BuildBudget.add_task(FaunaNativeSounds.synth_all.bind(calls), "native calls")
 	var preload_n: int = OrbitPreload.start()  # [orbE] junk models load on threads while the planet builds
 	# The planet: --orbit-planet=<id>, else the saved one, else Verdance. Its size is data (GlobeSpec).
 	var home_pid: String = str(Homeward.planet_def(maxi(Homeward.current_planet(), 0)).get("id", "verdance"))  # [orbD] a new world after an interplanet flight
@@ -88,7 +94,7 @@ func build(p_world: Node3D) -> void:
 		hook = func(g: OrbitPlanet) -> void: report.merge(OrbitMigrate.apply(g))
 	if DevHooks.has("load-report"):  # [orbE] the stretch before the first yield
 		print("[orbit-load] before globe: %d ms" % (Time.get_ticks_msec() - t0))
-	BuildBudget.span(0.0, 0.5)  # [orbE] loading bar: the globe is the first half
+	BuildBudget.span(0.0, 0.13)
 	globe.shore_v = JourneyGround.VERSION if od.is_empty() else int(od.get("shore", 0))  # [journey] a save keeps the ground it was made on
 	if DevHooks.has("shore-old"):  # dev: the survey's ground as before (before/after frames)
 		globe.shore_v = 0
@@ -97,7 +103,7 @@ func build(p_world: Node3D) -> void:
 		globe.bellford_v = 0
 	globe.refill_old_pads = not od.is_empty() and int(od.get("pads", 1)) < OrbitPlanet.PADS_V  # [v10base] an older save: junk back round the far pads
 	await globe.build(seed_v, spec, int(DevHooks.get_f("orbit-hubs", -1.0)), od.get("planet", {}), od.get("cells", {}), OrbitSave.site_cells(od), hook)
-	BuildBudget.span(0.5, 0.65)
+	BuildBudget.span(0.13, 0.15)
 	hub_states = (od.get("hubs", {}) as Dictionary).duplicate(true)
 	# GameState.world is the start site's own dict on the globe (the flat one is kept for saves).
 	GameState.use_orbit_world(OrbitMigrate.hub_world() if migrate else ((od.get("hub_worlds", {}) as Dictionary).get("0", {}) as Dictionary).duplicate(true))
@@ -135,8 +141,11 @@ func build(p_world: Node3D) -> void:
 	w.set("_cubes_root", cubes_root)
 	await BuildBudget.check("orbit crews")  # [orbE]
 	var tq: int = Time.get_ticks_msec()  # [orbE] load breakdown
+	BuildBudget.span(0.15, 0.40)
 	await OrbitPreload.warm()  # [v5load] the build's own models: files from the loader threads, meshes within budget
+	BuildBudget.span(0.40, 0.60)
 	var site: Node3D = await globe.build_start_site()
+	BuildBudget.sub(0.85)
 	BuildBudget.lap("orbit start site")
 	if DevHooks.has("load-report"):  # [orbE] what the start site loads on the main thread
 		print("[orbit-load] start site %d ms" % (Time.get_ticks_msec() - tq))
@@ -147,6 +156,7 @@ func build(p_world: Node3D) -> void:
 	var wait_t: int = Time.get_ticks_msec()
 	while BuildBudget.active() and globe.site_manager and not globe.site_manager.probed.has(0) and Time.get_ticks_msec() - wait_t < 30000:
 		await BuildBudget.pause("site probe")
+	BuildBudget.span(0.60, 0.65)
 	_build_patch(not loaded)
 	BuildBudget.lap("orbit patch")
 	await BuildBudget.check("orbit patch")  # [v5load]
@@ -154,6 +164,7 @@ func build(p_world: Node3D) -> void:
 	BuildBudget.lap("orbit depot")
 	await BuildBudget.check("orbit lumi")  # [orbE]
 	sites = OrbitSites.attach(self)  # [orbD] sled, rocket hops, planet %, site state
+	BuildBudget.sub(0.5)
 	BuildBudget.lap("orbit sites attach")
 	await BuildBudget.check("orbit sites")  # [v5load]
 	_build_hub()
@@ -227,6 +238,10 @@ func build(p_world: Node3D) -> void:
 	BuildBudget.lap("orbit codex")
 	await BuildBudget.check("orbit codex")  # [orbE]
 	await BuildBudget.join(ck_task)  # [v5load]
+	if calls_task >= 0:
+		await BuildBudget.join(calls_task)
+		FaunaNativeSounds.ensure(calls)
+	BuildBudget.sub(0.2)
 	if BuildBudget.active():
 		await FaunaModels.prewarm()  # [v5load] the animals' procedural meshes, before the hub frame makes the wildlife
 		StorySfx.ensure()  # [v6qa] the eggs' synthesised sounds (40 ms): behind the loader, not at the first hub switch (a save loaded between hubs)
@@ -234,6 +249,7 @@ func build(p_world: Node3D) -> void:
 	_build_story()
 	BuildBudget.lap("orbit story")
 	await _build_yard_systems()
+	BuildBudget.sub(0.75)
 	BuildBudget.lap("orbit yard systems")
 	await BuildBudget.check("orbit story")  # [orbE]
 	if loaded and not migrate:
@@ -250,6 +266,7 @@ func build(p_world: Node3D) -> void:
 	BuildBudget.span(0.8, 1.0)
 	var tw: int = Time.get_ticks_msec()
 	await OrbitPreload.finish()  # [orbE] models were loading on threads all along; the settle seats them
+	BuildBudget.sub(0.05)
 	globe.stats["preload_wait_ms"] = Time.get_ticks_msec() - tw
 	globe.stats["preload_models"] = preload_n
 	BuildBudget.lap("orbit preload finish")
@@ -257,9 +274,11 @@ func build(p_world: Node3D) -> void:
 	var t2: int = Time.get_ticks_msec()
 	globe.defer_fill = BuildBudget.active()  # [v5load] the first ring's junk fills in slices (refresh_junk_async)
 	await globe.streamer.settle_async(20000, not DevHooks.has("orbit-settle-all"))  # [orbE] near chunks only; the rest streams in
+	BuildBudget.sub(0.4)
 	globe.stats["settle_ms"] = Time.get_ticks_msec() - t2
 	var t3: int = Time.get_ticks_msec()
 	await globe.refresh_junk_async()
+	BuildBudget.sub(0.95)
 	OrbitPreload.done()  # [v5load] the surface copies the worker mesh tasks read
 	globe.stats["junk_fill_ms"] = Time.get_ticks_msec() - t3
 	BuildBudget.lap("orbit junk fill")
@@ -698,6 +717,7 @@ func _build_yard_systems() -> void:
 	var tslot: Array = yard_slot("telescope", scope.call("_pos"))
 	scope.global_transform = (tslot[0] as Node3D).global_transform * (tslot[1] as Transform3D) * Transform3D(Basis(), -(scope.call("_pos") as Vector3))
 	await _attach_camp()
+	BuildBudget.sub(0.4)
 	BuildBudget.lap("yard:_attach_camp")
 	await BuildBudget.check("yard:_attach_camp")  # [v5load]
 	GlimDirector.attach(w)  # Glim the lantern bot: light, hex scanner, upgrades, looks (systems/glim/)
@@ -721,6 +741,7 @@ func _build_yard_systems() -> void:
 	await BuildBudget.check("yard:obj")  # [v5load]
 	w.set("objectives", obj)
 	await _build_hub_frame()
+	BuildBudget.sub(0.65)
 	BuildBudget.lap("yard:_build_hub_frame")
 	await BuildBudget.check("yard:_build_hub_frame")  # [v5load]
 	_attach_seed_economy()

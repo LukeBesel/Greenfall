@@ -172,9 +172,9 @@ static func add_task(c: Callable, label: String) -> int:
 	return id
 
 
-static func add_group_task(c: Callable, n: int, label: String) -> int:
+static func add_group_task(c: Callable, n: int, label: String, workers: int = -1) -> int:
 	_prune()
-	var id: int = WorkerThreadPool.add_group_task(c, n, -1, true, label)
+	var id: int = WorkerThreadPool.add_group_task(c, n, workers, true, label)
 	_groups.append(id)
 	_group_refs[id] = c.get_object()
 	return id
@@ -209,10 +209,15 @@ static func join(task_id: int) -> void:
 	_task_refs.erase(task_id)
 
 
-static func join_group(group_id: int) -> void:
+## A measured group can fill the rest of the current span. Only the main
+## thread reads the completion count and updates the loader.
+static func join_group(group_id: int, elements: int = 0) -> void:
 	if group_id < 0:
 		return
+	var start := current._sub if current else 0.0
 	while current != null and _groups.has(group_id) and not WorkerThreadPool.is_group_task_completed(group_id):  # [v6qa]
+		if elements > 0:
+			sub(lerpf(start, 1.0, float(WorkerThreadPool.get_group_processed_element_count(group_id)) / elements))
 		await pause("join")
 	if not _groups.has(group_id):  # [v6qa]
 		return
@@ -221,6 +226,8 @@ static func join_group(group_id: int) -> void:
 	WorkerThreadPool.wait_for_group_task_completion(group_id)
 	_groups.erase(group_id)
 	_group_refs.erase(group_id)
+	if elements > 0:
+		sub(1.0)
 
 
 ## Quitting mid-build (Audio._exit_tree): wait for whatever is still running.

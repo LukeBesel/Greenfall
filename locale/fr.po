@@ -1863,23 +1863,23 @@ msgstr "Va jusqu'à la fusée sur l'aire de lancement et appuie sur [%s] pour ch
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "Cellules d'énergie en recharge : %s. Les améliorations de fusée les remplissent plus vite."
 
-#: scenes/slice_orbit.gd:505 ui/objective_card.gd:802
+#: scenes/slice_orbit.gd:524 ui/objective_card.gd:802
 msgid "Milestone: %d hexes clean!"
 msgstr "Étape : %d hexagones propres !"
 
-#: scenes/slice_orbit.gd:585 systems/camp/camp.gd:210 tools/orbit_roundtrip.gd:569
+#: scenes/slice_orbit.gd:604 systems/camp/camp.gd:210 tools/orbit_roundtrip.gd:569
 msgid "E   Fix the workbench"
 msgstr "E   Réparer l'établi"
 
-#: scenes/slice_orbit.gd:585 systems/camp/camp.gd:211 ui/hud.gd:909
+#: scenes/slice_orbit.gd:604 systems/camp/camp.gd:211 ui/hud.gd:909
 msgid "E   Open the workbench"
 msgstr "E   Ouvrir l'établi"
 
-#: scenes/slice_orbit.gd:1188
+#: scenes/slice_orbit.gd:1209
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "Les améliorations demandent un établi. Retourne à la base."
 
-#: scenes/slice_orbit.gd:1288 systems/camp/camp.gd:256
+#: scenes/slice_orbit.gd:1309 systems/camp/camp.gd:256
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Établi réparé ! Appuie sur %s devant lui pour acheter des améliorations."
 
@@ -2335,35 +2335,35 @@ msgstr "Écoute. Cinq équipes à l’appel. Avant, j’attendais toute la nuit 
 msgid "Homecoming"
 msgstr "Retour au foyer"
 
-#: story/intro.gd:409
+#: story/intro.gd:410
 msgid "Still no green down there, Lumi."
 msgstr "Toujours pas de vert en bas, Lumi."
 
-#: story/intro.gd:410
+#: story/intro.gd:411
 msgid "Nothing grows in the trash. The people sleep, and we wait."
 msgstr "Rien ne pousse dans les déchets. Les gens dorment, et nous attendons."
 
-#: story/intro.gd:411
+#: story/intro.gd:412
 msgid "Three hundred years. You kept the last plants alive."
 msgstr "Trois cents ans. Tu as gardé les dernières plantes en vie."
 
-#: story/intro.gd:412
+#: story/intro.gd:413
 msgid "Lumi. Come away from the glass."
 msgstr "Lumi. Éloigne-toi de la vitre."
 
-#: story/intro.gd:413
+#: story/intro.gd:414
 msgid "The glass is breaking! Take the tray. Get to the pod!"
 msgstr "La vitre se brise ! Prends le plateau. Va à la capsule !"
 
-#: story/intro.gd:414
+#: story/intro.gd:415
 msgid "I can't keep you safe here. I have to let you go."
 msgstr "Je ne peux pas te protéger ici. Je dois te laisser partir."
 
-#: story/intro.gd:415
+#: story/intro.gd:416
 msgid "My engines are gone. I can't come after you."
 msgstr "Mes moteurs sont morts. Je ne peux pas te suivre."
 
-#: story/intro.gd:416
+#: story/intro.gd:417
 msgid "Lumi— I will find you— I will find—"
 msgstr "Lumi— je te retrouverai— je te retrou—"
 
@@ -6671,7 +6671,7 @@ msgstr "Chargement"
 msgid "Warming up"
 msgstr "Préchauffage"
 
-#: ui/loading_screen.gd:692 data/homeward.json:docs.verdance_first_orbit.title
+#: ui/loading_screen.gd:697 data/homeward.json:docs.verdance_first_orbit.title
 msgid "First orbit"
 msgstr "Première orbite"
 

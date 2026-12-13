@@ -95,6 +95,18 @@ static func record(traced: Array[String]) -> void:
 	print("[orbit-load] preload list: %d models (%d this build)" % [have.size(), traced.size()])
 
 
+## A cached mesh can still need another LOD or a named part. Skip only
+## completed entries so the title's work needs no new surface readback.
+static func _needs_mesh(entry: String) -> bool:
+	if entry.begins_with("tex:"):
+		return false
+	if entry.begins_with("lite:"):
+		return not AssetLib._lite.has(entry.substr(5))
+	if entry.begins_with("part:"):
+		return not AssetLib._parts.has(entry.substr(5))
+	return not AssetLib._meshes.has(entry)
+
+
 ## [v5load] Behind the loading screen: wait (yielding frames) for each listed model's file, which
 ## the loader threads have been reading since start(), then build its mesh within the frame
 ## budget, so the builders' model_mesh() / model_part() calls are cache hits.
@@ -117,20 +129,19 @@ static func warm() -> void:
 	# Nothing else builds meanwhile (the build awaits this), so AssetLib's caches have one writer.
 	# First, here on the main thread, a copy of every listed model's surfaces (AssetLib.snapshot):
 	# the worker must not read meshes back from the rendering server.
-	var todo: Array = listed()
-	for e: Variant in todo:
-		var sid: String = str(e)
-		if sid.begins_with("tex:"):
-			continue
+	var todo: Array = listed().filter(_needs_mesh)
+	if todo.is_empty():
+		return
+	for i: int in todo.size():
+		var sid: String = todo[i]
 		if sid.begins_with("lite:"):
 			sid = sid.substr(5).get_slice("@", 0)
 		elif sid.begins_with("part:"):
 			sid = sid.substr(5).get_slice("::", 0)
 		await snapshot(sid)
-	var one := func(e: Variant) -> void:
-		var id: String = str(e)
-		if id.begins_with("tex:"):
-			return  # textures: start() asked for them; held above
+		BuildBudget.sub(0.4 * (i + 1) / todo.size())
+	var one := func(i: int) -> void:
+		var id: String = todo[i]
 		if id.begins_with("lite:"):
 			var spec: String = id.substr(5)
 			if AssetLib.has_model(spec.get_slice("@", 0)):
@@ -142,16 +153,17 @@ static func warm() -> void:
 			AssetLib.model_mesh(id)
 	AssetLib.tracing = false  # fetched: not blocking loads
 	if BuildBudget.threads_ok():
-		var work := func() -> void:
-			for e: Variant in todo:
-				one.call(e)
-		await BuildBudget.run_mesh_task(work, "preload meshes")
+		# One writer, as before. The pool reports completed entries while
+		# the rest of the meshes are still being prepared.
+		var group := BuildBudget.add_group_task(one, todo.size(), "preload meshes", 1)
+		await BuildBudget.join_group(group, todo.size())
 	else:
 		# [perf] Headless: no worker may make meshes (v12load), and no loader thread read the files, so
 		# all of it is here on the main thread: 3-5 s. One model at a time with a yield between, or the
 		# whole list was a single frame and --load-report's "longest frame" said 5 s by construction.
-		for e: Variant in todo:
-			one.call(e)
+		for i: int in todo.size():
+			one.call(i)
+			BuildBudget.sub(0.4 + 0.6 * (i + 1) / todo.size())
 			await BuildBudget.check("preload mesh")
 	AssetLib.tracing = was
 

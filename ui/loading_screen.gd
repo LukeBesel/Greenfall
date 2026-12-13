@@ -665,10 +665,15 @@ func _draw_bar() -> void:
 		c.draw_rect(Rect2(bx, by, bw * clampf(shown, 0.0, 1.0), hh), Color(INK, 0.92))
 	Scoop.draw(c, Vector2(bx, by), bw, k, shown, _orbit_a, Settings.reduced_motion)
 	# Status, small caps under the bar.
-	var st: String = _status.text.to_upper()
-	var ss: int = int(round(15.0 * k))
+	var st := status_line(_status.text, shown, _stage == 4).to_upper()
+	var ss := flight_text_size(small_font, st, 15.0 * k, bw)
 	var sw: float = small_font.get_string_size(st, HORIZONTAL_ALIGNMENT_LEFT, -1, ss).x
 	c.draw_string(small_font, Vector2((sz.x - sw) * 0.5 + 1.5 * k, by + 31.0 * k), st, HORIZONTAL_ALIGNMENT_LEFT, -1, ss, Color(CREAM, 0.8))
+
+
+static func status_line(caption: String, progress: float, complete: bool) -> String:
+	var percent := 100 if complete else clampi(floori(progress * 100.0), 0, 99)
+	return "%s  ·  %d%%" % [caption, percent]
 
 
 func _clear_flight() -> void:
@@ -695,7 +700,7 @@ func _draw_flight(c: Control) -> void:
 	var bar := Vector2(330.0, 2.0) * k
 	c.draw_rect(Rect2(start, bar), Color(INK, 0.2))
 	c.draw_rect(Rect2(start, Vector2(bar.x * clampf(shown, 0, 1), bar.y)), gold)
-	_flight_line(c, small, start + Vector2(0, 32) * k, _status.text, 16 * k, Color(CREAM, 0.9), available)
+	_flight_line(c, small, start + Vector2(0, 32) * k, status_line(_status.text, shown, _stage == 4), 16 * k, Color(CREAM, 0.9), available)
 
 
 ## Longer destination names and localized approach text stay inside the

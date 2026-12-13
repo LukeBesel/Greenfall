@@ -1854,23 +1854,23 @@ msgstr "発射台のロケットまで歩いて、[%s]を押して行き先を�
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "エネルギーセル充電中：%s。ロケットのアップグレードで充電が速くなる。"
 
-#: scenes/slice_orbit.gd:505 ui/objective_card.gd:802
+#: scenes/slice_orbit.gd:524 ui/objective_card.gd:802
 msgid "Milestone: %d hexes clean!"
 msgstr "マイルストーン：きれいなヘックス %d 個！"
 
-#: scenes/slice_orbit.gd:585 systems/camp/camp.gd:210 tools/orbit_roundtrip.gd:569
+#: scenes/slice_orbit.gd:604 systems/camp/camp.gd:210 tools/orbit_roundtrip.gd:569
 msgid "E   Fix the workbench"
 msgstr "E   作業台を直す"
 
-#: scenes/slice_orbit.gd:585 systems/camp/camp.gd:211 ui/hud.gd:909
+#: scenes/slice_orbit.gd:604 systems/camp/camp.gd:211 ui/hud.gd:909
 msgid "E   Open the workbench"
 msgstr "E   作業台を開く"
 
-#: scenes/slice_orbit.gd:1188
+#: scenes/slice_orbit.gd:1209
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "アップグレードには作業台が必要。基地に戻ろう。"
 
-#: scenes/slice_orbit.gd:1288 systems/camp/camp.gd:256
+#: scenes/slice_orbit.gd:1309 systems/camp/camp.gd:256
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "作業台が直った！そばで %s を押してアップグレードを買おう。"
 
@@ -2326,35 +2326,35 @@ msgstr "聞いて。5つのチームから通信だよ。前は一晩中、た�
 msgid "Homecoming"
 msgstr "帰郷"
 
-#: story/intro.gd:409
+#: story/intro.gd:410
 msgid "Still no green down there, Lumi."
 msgstr "下にはまだ緑がないね、Lumi。"
 
-#: story/intro.gd:410
+#: story/intro.gd:411
 msgid "Nothing grows in the trash. The people sleep, and we wait."
 msgstr "ゴミの中では何も育たない。人々は眠り、わたしたちは待つ。"
 
-#: story/intro.gd:411
+#: story/intro.gd:412
 msgid "Three hundred years. You kept the last plants alive."
 msgstr "三百年。あなたが最後の植物を生かしてきた。"
 
-#: story/intro.gd:412
+#: story/intro.gd:413
 msgid "Lumi. Come away from the glass."
 msgstr "Lumi。ガラスから離れて。"
 
-#: story/intro.gd:413
+#: story/intro.gd:414
 msgid "The glass is breaking! Take the tray. Get to the pod!"
 msgstr "ガラスが割れる！トレイを持って。ポッドへ急いで！"
 
-#: story/intro.gd:414
+#: story/intro.gd:415
 msgid "I can't keep you safe here. I have to let you go."
 msgstr "ここではあなたを守れない。行かせるしかないの。"
 
-#: story/intro.gd:415
+#: story/intro.gd:416
 msgid "My engines are gone. I can't come after you."
 msgstr "エンジンがやられた。追いかけられない。"
 
-#: story/intro.gd:416
+#: story/intro.gd:417
 msgid "Lumi— I will find you— I will find—"
 msgstr "Lumi— 必ず見つける— 必ず見つ—"
 
@@ -6644,7 +6644,7 @@ msgstr "読み込み中"
 msgid "Warming up"
 msgstr "ウォームアップ中"
 
-#: ui/loading_screen.gd:692 data/homeward.json:docs.verdance_first_orbit.title
+#: ui/loading_screen.gd:697 data/homeward.json:docs.verdance_first_orbit.title
 msgid "First orbit"
 msgstr "初めての軌道飛行"
 

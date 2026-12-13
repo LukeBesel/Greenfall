@@ -13,12 +13,12 @@ const NAMES: Array[String] = ["glasswing_call", "skipper_click", "mossback_tuck"
 static var _done: bool = false
 
 
-static func ensure() -> void:
+static func ensure(bufs: Dictionary = {}) -> void:
 	if _done or Audio.has_sound("glasswing_call"):
 		return
 	_done = true
-	var bufs: Dictionary = {}
-	synth_all(bufs)
+	if bufs.is_empty():
+		synth_all(bufs)
 	for nm: String in NAMES:
 		Audio.override(nm, bufs[nm])
 

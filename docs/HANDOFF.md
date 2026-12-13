@@ -63,6 +63,8 @@ and after resuming a save. No native Mac build or visual confirmation for this p
 
 **Settings and guidance.** All six tabs have reset confirmation. Gameplay saves Show control hints, enabled by default. The normal strip still yields to radio, menus and hidden HUD mode. Bale prompts show both desktop bindings and adapt to touch and gamepad. The first CD card checks live playback. Godot headless passed 274 tests across 15 suites including onboarding, resets, input glyphs, CDs, goals and HUD. Six draft locales passed placeholder validation. Check long translations and controller focus visually. The full Juno, CD and discovery lessons remain open.
 
+**Loading, Lens and landing.** Show percentages during ordinary loads and planet flights. Meter work on cached and uncached assets and prepare wildlife calls alongside world setup. Lens view hides the shell until exit. The falling capsule lines up with the parked model and the intro uses separate engine, glass and ground impacts. Headless suites passed 62 tests for sound, intro and loading plus 130 covering worker progress, lens, camera, bots and far yards. The runs overlap. Check actual Metal load stalls, motion and audio on Mac. A displayed percentage cannot refresh during a main-thread stall.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include

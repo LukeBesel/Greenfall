@@ -90,6 +90,65 @@ func test_ground_camera_keeps_the_airborne_pods_position_spin_flame_and_speed() 
 		assert_almost_eq(previous.x, 0.0, 0.00001, "the pod reaches its actual resting place")
 
 
+func test_falling_pod_turns_smoothly_into_the_parked_pods_orientation() -> void:
+	var film := Intro.new()
+	add_child_autofree(film)
+	film._shots = Intro.timeline(Intro.load_table())
+	film._si = film._shot_index("impact")
+	film._pod = Node3D.new()
+	film.add_child(film._pod)
+	var up := Vector3(-0.2, 0.9, 0.38).normalized()
+	var anchor := Transform3D(SphereGrid.frame(up), up * 1840.0)
+	film.site_xf = Intro.site_for_anchor(anchor)
+	var site := CrashSite.new()
+	film.add_child(site)
+	site.set_process(false)
+	site.global_transform = anchor * Transform3D(Basis(Vector3.UP, 0.5), Vector3.ZERO)
+	site.pod = Node3D.new()
+	site.add_child(site.pod)
+	site.pod.rotation = Vector3(CrashSite.LEAN.x, Intro.POD_YAW, CrashSite.LEAN.z)
+	film._real_site = site
+	var hit := film._p("hit_at", 1.0)
+	film._approach(0.0)
+	var last := film._pod.global_basis.get_rotation_quaternion()
+	var largest := 0.0
+	for frame: int in range(1, 133):
+		film._approach(hit * frame / 132.0)
+		var now := film._pod.global_basis.get_rotation_quaternion()
+		largest = maxf(largest, last.angle_to(now))
+		last = now
+	assert_lt(largest, deg_to_rad(7.0))
+	assert_lt(last.angle_to(site.pod.global_basis.get_rotation_quaternion()), 0.002)
+
+
+func test_intro_shake_and_handheld_sway_follow_motion_settings() -> void:
+	var reduced := Settings.reduced_motion
+	var shake := Settings.shake_intensity
+	var film := Intro.new()
+	add_child_autofree(film)
+	film._shots = Intro.timeline(Intro.load_table())
+	film._si = film._shot_index("impact")
+	var shot: Dictionary = film._shots[film._si]
+	film._cam = Camera3D.new()
+	film.add_child(film._cam)
+	film._rumble = 1.0
+	Settings.shake_intensity = 0.0
+	Settings.reduced_motion = false
+	film._aim_camera(shot, 0.5, 0.016)
+	var steady := film._cam.global_transform
+	film._t = 2.2
+	Settings.shake_intensity = 1.0
+	Settings.reduced_motion = true
+	film._aim_camera(shot, 0.5, 0.016)
+	assert_true(steady.is_equal_approx(film._cam.global_transform))
+	Settings.reduced_motion = false
+	film._aim_camera(shot, 0.5, 0.016)
+	assert_false(steady.is_equal_approx(film._cam.global_transform))
+	assert_lt(steady.origin.distance_to(film._cam.global_position), 0.12)
+	Settings.shake_intensity = shake
+	Settings.reduced_motion = reduced
+
+
 func test_reentry_cut_keeps_the_burning_pod_and_skip_waits_for_a_visible_yard() -> void:
 	var flags := GameState.flags.duplicate(true)
 	var hold := Settings.hold_to_scoop
@@ -118,15 +177,18 @@ func test_reentry_cut_keeps_the_burning_pod_and_skip_waits_for_a_visible_yard() 
 	Input.action_press("move_forward")
 	Input.action_press("scoop")
 	film.running = true
+	film._set_cloud(1.0)
 	film.skip()
+	assert_true(film._cloud.visible, "the cloud cut stays covered as Skip fades to black")
 	var darkest := 0.0
 	var cover := false
 	for tick: int in 360:
 		await get_tree().physics_frame
 		if not film._layer:
 			break
-		if film._placed and film._fade.color.a > 0.5:
+		if not cover and film._placed and film._fade.color.a > 0.5:
 			cover = true
+			assert_false(film._cloud.visible, "the landing is clear under the fade")
 		var input := yard.patch.input
 		if yard.cam.input_enabled or input.scoop_held() or not input.get_world_move(0.0).is_zero_approx() or not film.busy():
 			darkest = maxf(darkest, film._fade.color.a)

@@ -911,7 +911,9 @@ func _shelter_limit(chest: Vector3, eye: Vector3, delta: float) -> float:
 ## closer than HIDE_IN_M his model is hidden (and shown again past HIDE_OUT_M, so it never flickers).
 func _hide_target(allowed: bool) -> void:
 	var m: Node3D = target.get("model") as Node3D if target and "model" in target else null
-	var hide: bool = allowed and m != null and (_arm < HIDE_IN_M or (_hid != null and _arm < HIDE_OUT_M))
+	# The camera can look back through the shell at any arm length in Lens view.
+	var inside := _arm < HIDE_IN_M or (_hid != null and _arm < HIDE_OUT_M)
+	var hide := m != null and ((lens_view and view == "follow") or (allowed and inside))
 	if hide == (_hid != null):
 		return
 	if is_instance_valid(_hid):
