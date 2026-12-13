@@ -34,9 +34,8 @@ func _build() -> void:
 	day.set_process(false)
 	if day.sun2:
 		day.sun2.visible = false  # the director's companion fill replaces it
-	if day.lamp and Glim.is_found():  # [v1yard] Glim carries the local light once he is found; Lumi's lamp until then
-		day.lamp.queue_free()
-		day.lamp = null
+	if Glim.is_found():
+		day.release_lamp()
 	sky = SkyDirector.new()
 	sky.name = "SkyDirector"
 	sky.world = w
@@ -69,6 +68,7 @@ func _build() -> void:
 	# [v1yard] Glim, the light buddy, comes as on the flat game: GlimDirector finds him in the junk
 	# (5 min and 25 pieces in, or the first dusk) and keeps his body. Not at the start.
 	_sync_glim()
+	day.update_lamp(sky.daylight)
 	# The Future Layer per cell on the near chunks.
 	future = FutureLayerSphere.new()
 	future.name = "FutureLayer"
@@ -343,16 +343,17 @@ func _unhandled_input(event: InputEvent) -> void:
 func _sync_glim() -> void:
 	var gd: GlimDirector = GlimDirector.of(so.w)
 	glim = gd.bot if gd else null
-	if glim and glim.sky == null:
+	if not is_instance_valid(glim):
+		return
+	if not is_instance_valid(glim.sky):
 		glim.sky = sky
-	if glim and so.day.lamp:
-		so.day.lamp.queue_free()
-		so.day.lamp = null
+	so.day.release_lamp()
 
 
 func _process(_delta: float) -> void:
-	if glim == null and Glim.is_found():
+	if not is_instance_valid(glim) and Glim.is_found():
 		_sync_glim()
+	so.day.update_lamp(sky.daylight)
 	sky.fog_scale = 0.27 if so.cam and so.cam.view == "command" else 1.0
 	# [first-hour] The dust is a low layer: from the air (the rocket, a high camera) the eye looks
 	# down through little of it. It was one flat veil that hid the town from the pod and the rocket.

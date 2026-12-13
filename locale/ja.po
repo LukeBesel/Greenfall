@@ -663,7 +663,7 @@ msgstr "いっしょに咲こう"
 msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  いのち"
 
-#: planet/orbit_layers.gd:281 planet/sites/orbit_sites.gd:396 robots/sphere/command_overlay.gd:181
+#: planet/orbit_layers.gd:281 planet/sites/orbit_sites.gd:398 robots/sphere/command_overlay.gd:181
 #: robots/sphere/command_overlay.gd:262 story/treasures.gd:218 ui/bench_bots.gd:233
 msgid "Base %d"
 msgstr "基地 %d"
@@ -771,15 +771,15 @@ msgstr "E   ここに建てる：%s  (%s)"
 msgid "Building it needs %s."
 msgstr "建てるには %s が必要です。"
 
-#: planet/sites/far_yard.gd:716
+#: planet/sites/far_yard.gd:721
 msgid "Built: %s. It belongs to this base."
 msgstr "完成：%s。この基地のものです。"
 
-#: planet/sites/hub_hop.gd:117
+#: planet/sites/hub_hop.gd:119
 msgid "{interact}  skip"
 msgstr "{interact}  スキップ"
 
-#: planet/sites/hub_hop.gd:936
+#: planet/sites/hub_hop.gd:939
 msgid "Losing height. Set down at Gantry Works."
 msgstr "高度が落ちてる。ガントリー工場に降りて。"
 
@@ -955,35 +955,35 @@ msgstr "%s：%s%% きれい"
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
-#: planet/sites/orbit_sites.gd:204
+#: planet/sites/orbit_sites.gd:206
 msgid "The rocket is in flight."
 msgstr "ロケットは飛行中。"
 
-#: planet/sites/orbit_sites.gd:239 tools/walk_opening_garden.gd:628
+#: planet/sites/orbit_sites.gd:241 tools/walk_opening_garden.gd:628
 msgid "Bases awake: %d of %d"
 msgstr "目を覚ました基地：%d / %d"
 
-#: planet/sites/orbit_sites.gd:239 tools/walk_travel.gd:1453 ui/rockets_panel.gd:51
+#: planet/sites/orbit_sites.gd:241 tools/walk_travel.gd:1453 ui/rockets_panel.gd:51
 msgid "Flying costs nothing."
 msgstr "飛ぶのにお金はかからない。"
 
-#: planet/sites/orbit_sites.gd:277
+#: planet/sites/orbit_sites.gd:279
 msgid "E   Rocket: choose where to fly"
 msgstr "E   ロケット：行き先を選ぶ"
 
-#: planet/sites/orbit_sites.gd:328
+#: planet/sites/orbit_sites.gd:330
 msgid "HOME"
 msgstr "ホーム"
 
-#: planet/sites/orbit_sites.gd:328 planet/sites/orbit_sites.gd:375 story/survey_route.gd:192
+#: planet/sites/orbit_sites.gd:330 planet/sites/orbit_sites.gd:377 story/survey_route.gd:192
 msgid "NEXT STOP"
 msgstr "次の目的地"
 
-#: planet/sites/orbit_sites.gd:330 story/objectives.gd:1328
+#: planet/sites/orbit_sites.gd:332 story/objectives.gd:1328
 msgid "Upgrade the rocket first"
 msgstr "先にロケットを強化"
 
-#: planet/sites/orbit_sites.gd:395
+#: planet/sites/orbit_sites.gd:397
 msgid "%s site"
 msgstr "%sの地点"
 
@@ -1836,11 +1836,11 @@ msgstr "E   作業台を直す"
 msgid "E   Open the workbench"
 msgstr "E   作業台を開く"
 
-#: scenes/slice_orbit.gd:1150
+#: scenes/slice_orbit.gd:1180
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "アップグレードには作業台が必要。基地に戻ろう。"
 
-#: scenes/slice_orbit.gd:1250 systems/camp/camp.gd:256
+#: scenes/slice_orbit.gd:1280 systems/camp/camp.gd:256
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "作業台が直った！そばで %s を押してアップグレードを買おう。"
 

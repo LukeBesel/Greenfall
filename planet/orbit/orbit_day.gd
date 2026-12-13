@@ -87,6 +87,22 @@ func add_lamp(on: Node3D) -> void:
 	lamp.position = Vector3(0, 2.4, 0.4)
 
 
+## OrbitLayers takes over the sky clock on the globe. Both clocks use
+## the same light curve until Juno carries the lantern.
+func update_lamp(daylight: float) -> void:
+	if not is_instance_valid(lamp) or lamp.is_queued_for_deletion():
+		return
+	lamp.light_energy = lerpf(2.2, 0.0, daylight)
+	lamp.visible = daylight < 0.98
+
+
+func release_lamp() -> void:
+	if is_instance_valid(lamp) and not lamp.is_queued_for_deletion():
+		lamp.hide()
+		lamp.queue_free()
+	lamp = null
+
+
 ## The quality pass sets the flat-world fog density; on the globe that is several times too thick.
 func after_quality(command_view: bool) -> void:
 	env.fog_density = 0.0003 if command_view else 0.0011
@@ -142,9 +158,7 @@ func _process(delta: float) -> void:
 	env.ambient_light_sky_contribution = lerpf(0.25, 1.0, day)
 	env.ambient_light_color = Color(0.36, 0.44, 0.62)
 	env.tonemap_exposure = lerpf(1.55, 1.25, day)
-	if lamp:
-		lamp.light_energy = lerpf(2.2, 0.0, day)
-		lamp.visible = day < 0.98
+	update_lamp(day)
 	stats["local_time"] = local_time(body.global_position)
 	stats["daylight"] = day
 

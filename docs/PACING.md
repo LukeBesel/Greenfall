@@ -1,5 +1,11 @@
 # Pacing sheet · 13 December 2026
 
+## A paid assembly in orbit
+
+The Linux desktop pack from 491b38d6 resumed a copy of a 14% controller save at 4×. The walker crossed the threshold at 1,311 of 8,726 blocks after another 89.5 game seconds. It paid 1,200,000 cubes and 300 Parts for Mk V, landed on Ochre and came straight home. All six bases and the identities, roles and tiers of 39 workers survived. The paid Scoopie stayed at 43.33% through boarding and reached 51.11% after touchdown and return to control. The Fabricator still protected 12,500 cubes and 300 Parts. There was no second charge for the Scoopie.
+
+The optimized save reached 15% at 110.2 game minutes. That is early for the 210–300 minute target. The model for regular play is within the window, but the walker already knows the route and times its presses. Measure a first player’s time to first delivery, crossing, first flight and Mk V before raising a price. Watch whether each upgrade earns back the trip it costs.
+
 ## Hiring while the street is still marked
 
 Start a fresh [two-hire walk](qa/verdance_opening.md#two-optional-hires). On the early route, Juno spoke at 457.4 game seconds with two blocks finished. The Bay charged 203 cubes and 36 Parts for the second Scoopie at 477.5. Both cleaners worked on the three-block goal. The fourth block unlocked the Haul Bug with 11 bales waiting. Its first sale paid 31.24 cubes. The script detected it 9.5 game seconds after the Bay interaction, then saw 15 further sales before the Workshop objective at 15.6 game minutes.

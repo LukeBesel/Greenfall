@@ -28,6 +28,12 @@ After the prompt fix, the deferred route reached the Workshop at 16.7 minutes an
 
 A fresh 4× replay after the button fix used the same 320 ms delay. It left the second Scoopie until 10.4 game minutes, hired the Haul Bug after four clears and reached the Workshop at 16.7. The first automatic delivery paid 30.11 cubes and 17 more followed. The guide logged zero faults. All 95 answered cues scored Perfect. Of the other six bales, one was Perfect and five overfilled. This was a different field. The [focused test](../../tests/test_bale_handoff.gd) repeats the exact 93.98% reservation and immediate restart.
 
+### A clear route past the Bay
+
+The [Fairground test](../../tests/test_sphere_move.gd) replays the pad to the east bale, its return and a clear road. Compare a stock and a fully upgraded Haul Bug at 1×, 4× and 8×. The whole body should pass the back and sides of the Bay and reach the target. The nearest post once steered the driver into the back wall. In the live yard, watch two or more trips with other workers crossing the same space.
+
+Start again at Landing Yard. Check the open end of the Bay as a worker rolls out, then check after a reload. Build the Locker at another base while a robot is driving past. Its mesh should rise into view with the footprint already reserved. Fly away and back. Check that the crew goes around the parked rocket and takes the short route once the pad is empty.
+
 ### Earlier opening runs
 
 In a fresh December 13 controller walk at 4×, the first Scoopie arrived at 6.0 game minutes and the second at 10.4. The plans unlocked after four blocks. At five blocks, Juno offered the Haul Bug with 16 bales waiting. Its first sale paid 31.57 cubes 10.6 game seconds after the Bay interaction. It sold 12 more loads while Lumi finished block ten. The Workshop came next at 17.3 game minutes with zero guide faults. The script hit 80 of 80 answered cues with a 320 ms reaction setting. Two bales overfilled. Check the gap between the second and third clears with a new player. The script took nearly 158 game seconds there.

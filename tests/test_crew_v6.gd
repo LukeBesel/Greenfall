@@ -225,6 +225,88 @@ class RolloutYard extends Node3D:
 	var _ruin_bits := {}
 
 
+func _home_crew(yard: Node3D, crew: SphereCrew) -> SliceOrbit:
+	var so := SliceOrbit.new()
+	yard.add_child(so)
+	so.w = yard
+	so.crews = OrbitCrews.new()
+	so.add_child(so.crews)
+	so.crews.crew = crew
+	so._queue_home_obstacles()
+	return so
+
+
+func test_landing_yard_obstacles_follow_built_machines_and_leave_the_scale_clear() -> void:
+	var old := [GameState.flags, GameState.world]
+	GameState.flags = {}
+	GameState.world = {}
+	var crew: SphereCrew = _world().crew
+	var yard := RolloutYard.new()
+	add_child_autofree(yard)
+	yard.global_transform = Transform3D(SphereGrid.frame(_g.centers[100]), crew.focus.global_position)
+	var anchors := VerdanceSite.START_YARD_ANCHORS
+	var pod := Node3D.new()
+	yard.add_child(pod)
+	pod.position = anchors.pod[0]
+	SliceOrbit.pod_body(pod)
+	yard.set_meta("orbit_pod", pod)
+	var tower := SignalTower.new()
+	tower.name = "SignalTower"
+	tower.world = yard
+	yard.add_child(tower)
+	tower.position = anchors.signal_tower[0]
+	var locker := LockerCabinet.new()
+	yard.add_child(locker)
+	locker.setup(yard)
+	locker.position = anchors.locker[0]
+	var bay := BotBay.new()
+	yard.add_child(bay)
+	bay.setup(yard)
+	bay.position = anchors.bot_bay[0]
+	bay.rotation.y = anchors.bot_bay[1]
+	var so := _home_crew(yard, crew)
+	await get_tree().process_frame
+	crew.tick(0.0)
+	var mast := crew.surface.up_at(tower.global_position)
+	var cabinet := crew.surface.up_at(locker.global_position)
+	var back := crew.surface.up_at(bay.to_global(Vector3(0, 0, -0.95)))
+	assert_true(crew._inside_building(crew.surface.up_at(pod.global_position)))
+	for spot: Vector3 in [mast, cabinet, back]:
+		assert_false(crew._inside_building(spot), "nothing stands on a marked build spot")
+	assert_false(crew._inside_building(mast, 0.35, crew._walls_at(100)))
+	GameState.flags.signal_tower = 1
+	tower._show_built()
+	locker._show(true)
+	BotBay.mark_built(BotBay.HOME)
+	await get_tree().process_frame
+	crew.tick(0.0)
+	for spot: Vector3 in [mast, cabinet, back]:
+		assert_true(crew._inside_building(spot), "the purchase changes steering")
+		assert_true(crew._inside_building(spot, 0.35, crew._walls_at(100)), "away routes see the same walls")
+	for side: float in [-1.3, 1.3]:
+		assert_true(crew._inside_building(crew.surface.up_at(bay.to_global(Vector3(side, 0, -0.2)))))
+	var scale := crew.surface.up_at(yard.to_global(anchors.depot[0]))
+	assert_true(crew._dry_street(_g.centers[100], scale))
+	locker.position.x -= 4.0
+	so._queue_home_obstacles()
+	await get_tree().process_frame
+	crew.tick(0.0)
+	assert_false(crew._inside_building(cabinet), "reseating frees the previous footprint")
+	var moved := crew.surface.up_at(locker.global_position)
+	assert_true(crew._inside_building(moved))
+	# Detaching a scene during the deferred refresh must not publish stale walls.
+	locker.position.x += 4.0
+	so._queue_home_obstacles()
+	yard.remove_child(so)
+	await get_tree().process_frame
+	yard.add_child(so)
+	crew.tick(0.0)
+	assert_true(crew._inside_building(moved))
+	assert_false(crew._inside_building(cabinet))
+	GameState.flags = old[0]
+	GameState.world = old[1]
+
+
 class BayDetector extends PartDetector:
 	var reachable := false
 
@@ -275,9 +357,14 @@ func test_paid_first_hire_leaves_the_real_bay_and_its_prompt_stays_clear(side: f
 	var frame := SphereGrid.frame(_g.centers[100])
 	var bay := BotBay.new()
 	yard.add_child(bay)
-	bay.add_to_group("bot_bay")
+	bay.setup(yard)
 	bay.global_transform = Transform3D(frame * Basis(Vector3.UP, -PI * 0.5),
 		crew.focus.global_position + frame * Vector3(8.0, 0.0, 7.6))
+	_home_crew(yard, crew)
+	await get_tree().process_frame
+	crew.tick(0.0)
+	assert_true(crew._inside_building(crew.surface.up_at(bay.to_global(Vector3(0, 0, -0.95)))))
+	assert_false(crew._inside_building(crew.surface.up_at(bay.build_point())), "the back wall leaves the launch pad open")
 	crew.focus.global_position = bay.to_global(Vector3(side * 0.35, 0.0, 2.0))
 	var opening := tr("E   open the Bot Bay")
 	var hud := HUD.new()

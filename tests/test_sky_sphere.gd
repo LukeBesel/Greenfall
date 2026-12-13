@@ -70,6 +70,59 @@ func test_night_is_readable_and_day_is_lit() -> void:
 	assert_false(_sd.moon.visible)
 
 
+func _lamp_layers() -> OrbitLayers:
+	_setup(1840.0, Vector3(0, 0, 1840), 0.0)
+	var layers := OrbitLayers.new()
+	layers.sky = _sd
+	layers.so = autofree(SliceOrbit.new())
+	layers.so.w = add_child_autofree(Node3D.new())
+	layers.so.day = add_child_autofree(OrbitDay.new())
+	layers.so.day.set_process(false)
+	layers.so.day.add_lamp(layers.so.w)
+	add_child_autofree(layers)
+	layers.set_process(false)
+	return layers
+
+
+func test_lumi_lamp_tracks_the_active_sky_until_juno_takes_over() -> void:
+	var layers := _lamp_layers()
+	var light := layers.so.day.lamp
+	layers._process(0.0)
+	assert_true(light.visible)
+	assert_almost_eq(light.light_energy, 2.2, 0.001)
+	_sd.time_of_day = 0.5
+	_sd._process(0.0)
+	layers._process(0.0)
+	assert_false(light.visible)
+	assert_almost_eq(light.light_energy, 0.0, 0.001)
+	_sd.daylight = 0.5
+	layers._process(0.0)
+	assert_true(light.visible)
+	assert_almost_eq(light.light_energy, 1.1, 0.001)
+	var director := GlimDirector.new()
+	director.name = "GlimDirector"
+	layers.so.w.add_child(director)
+	director.set_process(false)
+	director.bot = autofree(GlimBot.new())
+	Glim.set_found()
+	layers._process(0.0)
+	assert_same(director.bot.sky, _sd)
+	assert_true(light.is_queued_for_deletion())
+	assert_false(light.visible)
+	assert_null(layers.so.day.lamp)
+	_sd.daylight = 0.0
+	layers._process(0.0)
+	assert_null(layers.so.day.lamp, "the next night leaves the light to Juno")
+
+
+func test_missing_lumi_lamp_is_safe_during_the_handoff() -> void:
+	var layers := _lamp_layers()
+	layers.so.day.lamp.free()
+	layers._process(0.0)
+	layers.so.day.release_lamp()
+	assert_null(layers.so.day.lamp)
+
+
 func test_clock_saves_and_advances() -> void:
 	_setup(1840.0, Vector3(0, 0, 1840), 0.3)
 	_sd.day_period_s = 100.0

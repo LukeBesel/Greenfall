@@ -744,9 +744,8 @@ func yard_point(anchor: String) -> Vector3:
 	return (slot[0] as Node3D).global_transform * (slot[1] as Transform3D).origin
 
 
-## Extras as on the flat game (radio / CD player, robot nursery, album, Seed of the
-## Week); the radio and the nursery stand on the start site's anchors (the nursery's caretakers
-## wander in its own frame, so they come along).
+## The radio and nursery stand on the start site's anchors. The caretakers
+## wander in the nursery's frame so they move with it.
 func _attach_extras() -> void:
 	var ex: ExtrasDirector = ExtrasDirector.attach(w)
 	await BuildBudget.idle()  # [v5load] its setup hands frames back behind the loader
@@ -941,6 +940,7 @@ func _place_pod() -> void:
 	EscapePod.set_open(pod, true, CrashSite.LEAN.x)
 	pod_body(pod)  # [v1yard] colliders that fit the model (it was one box round the fins and the open ramp)
 	w.set_meta("orbit_pod", site)
+	_queue_home_obstacles()
 
 
 ## [v1yard] The crashed pod's colliders, fitted to EscapePod's model in its own (leaning) frame: the
@@ -1006,6 +1006,7 @@ func _attach_camp() -> void:
 		camp.camera_bot.set("_home", home)
 		camp.camera_bot.global_position = home + home.normalized() * 1.5
 	_seat_builds()  # [v10pace] the Bot Bay and the marked build spots
+	_queue_home_obstacles()
 	if sp0:  # [orbD] anchors that settle later (moved out of another planet's geometry) carry their interactables
 		sp0.anchors_moved.connect(func(_names: PackedStringArray) -> void: reseat_yard())
 
@@ -1024,6 +1025,34 @@ func _seat_builds() -> void:
 	var pad: Node3D = w.get_node_or_null("BuildSpot_shuttle") as Node3D
 	if pad and globe.site_manager:
 		pad.global_transform = globe.site_manager.pad_xf(0)
+
+
+## The home machines and crash site live on the slice, outside OrbitCrews' site prefabs.
+## Collect once next frame so the Locker's deferred collision change has taken effect.
+func _queue_home_obstacles() -> void:
+	if not is_inside_tree() or not is_instance_valid(crews) or not is_instance_valid(crews.crew) or crews.crew.planet_id != "verdance":
+		return
+	if not get_tree().process_frame.is_connected(_refresh_home_obstacles):
+		get_tree().process_frame.connect(_refresh_home_obstacles, CONNECT_ONE_SHOT)
+
+
+func _refresh_home_obstacles() -> void:
+	if not is_inside_tree() or not is_instance_valid(w) or not is_instance_valid(crews) or not is_instance_valid(crews.crew):
+		return
+	var crew := crews.crew
+	var circles: Array = []
+	for id: String in ["SignalTower", "LockerCabinet", "BotBay"]:
+		var machine := w.get_node_or_null(id) as Node3D
+		if not machine:
+			continue
+		if not machine.visibility_changed.is_connected(_queue_home_obstacles):
+			machine.visibility_changed.connect(_queue_home_obstacles)
+		# One circle round the Bay's entire back wall would cover the rollout pad.
+		var spacing := 0.55 if machine is BotBay else SphereObstacles.STEP_M
+		circles.append_array(SphereObstacles.circles(machine, crew.surface, spacing))
+	if w.has_meta("orbit_pod") and is_instance_valid(w.get_meta("orbit_pod")):
+		circles.append_array(SphereObstacles.circles(w.get_meta("orbit_pod"), crew.surface))
+	crew.set_obstacles("home", circles)
 
 
 ## [orbD] Re-reads the start site's anchors for everything attached to them at setup: the signal
@@ -1078,6 +1107,7 @@ func reseat_yard() -> void:
 	if pod_site:
 		var at: Vector3 = yard_point("pod")
 		pod_site.global_transform = Transform3D(SphereGrid.frame(at.normalized()) * Basis(Vector3.UP, 0.5), at)
+	_queue_home_obstacles()
 	if DevHooks.has("yard-report"):
 		var dd := func(n: Variant, anchor: String) -> String:
 			return "%.2f" % (n as Node3D).global_position.distance_to(yard_point(anchor)) if n is Node3D else "-"

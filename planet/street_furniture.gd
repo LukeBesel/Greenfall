@@ -615,13 +615,13 @@ func _kerb_wrecks() -> void:
 						if _rng.randf() > 0.4:
 							continue
 						var t: float = seg_c - 6.0 + slot * 6.0 + _rng.randf_range(-0.6, 0.6)
-						var off: float = line + sgn * 3.25
+						var off: float = line + sgn * PARKING_OFFSET
 						var p: Vector2 = Vector2(t, off) if axis == 0 else Vector2(off, t)
 						if not _ok(p, goal_r):
 							continue
 						var yaw: float = (0.0 if axis == 0 else PI * 0.5) + (PI if _rng.randf() < 0.5 else 0.0)
 						if _rng.randf() < 0.12:
-							yaw += _rng.randf_range(-0.5, 0.5)  # left skewed across the lane
+							yaw += _rng.randf_range(-0.5, 0.5)
 						if _kerb_squeeze(p, axis):  # slide along the kerb to a clear stretch, else leave it out
 							var slid: bool = false
 							for dt: float in [2.0, -2.0, 4.0, -4.0]:
@@ -642,6 +642,7 @@ func _kerb_wrecks() -> void:
 ## one that his hop could get into over a bin and not out of. Such a wreck is not parked.
 ## Use a conservative envelope here, before choosing a vehicle model.
 const KERB_PASS_M: float = 1.3
+const PARKING_OFFSET := 3.25
 
 
 func _kerb_squeeze(p: Vector2, axis: int) -> bool:
@@ -714,6 +715,12 @@ func _car(p: Vector2, yaw: float, kerb_axis: int = -1) -> void:
 	var W: float = Parked.WIDTH[kind]
 	var wheels := _rng.randf() > 0.3
 	var flipped := _rng.randf() < 0.06
+	# Keep even the repaired bumpers on asphalt. A skewed van can reach
+	# over the kerb despite a clear centre. Lot wrecks may face any way.
+	if kerb_axis >= 0:
+		var extent := _rect_of(p, Vector2(W + 0.2, L + 0.2), yaw).size[1 - kerb_axis] * 0.5
+		if extent > ROAD_C - KERB - PARKING_OFFSET:
+			yaw = snappedf(yaw, PI * 0.5)
 	var upright := _at(p, yaw)
 	var wreck := upright
 	var flats: Array[float] = []

@@ -53,6 +53,7 @@ const DODGE_HOLD_S: float = 1.2
 var _dodge_s: float = 0.0
 var _dodge_t: float = 0.0
 var _wall_o := Vector3.ZERO
+var _wall_radius := 0.0
 var _wall_s: float = 0.0
 ## [v6crew] Turn on the spot at this rate (rad/s) while standing (a new robot looking around).
 var look_turn: float = 0.0
@@ -158,8 +159,8 @@ func step(delta: float) -> void:
 			bots.append([nb.dir, body_radius])
 		# [v6crew] Passing a robot or a prop: pick a side once and keep it for DODGE_HOLD_S, so a Haul
 		# Bug driving past a working Scoopie or a bin by the Depot doesn't swing left-right-left as
-		# the centres line up. Robots are passed all on the held side; of the props only the one
-		# that was nearest ahead (a corridor between two still steers round each on its own side).
+		# the centres line up. Use one side for overlapping pieces of the same wall so their pushes
+		# cannot cancel. Separate walls still let a bot thread a corridor between them.
 		_dodge_t -= delta
 		# The side is judged along the way to the goal (steady), not the heading (it swings).
 		# [g11] The push itself too: measured along the heading it fell away as soon as the robot had
@@ -169,8 +170,23 @@ func step(delta: float) -> void:
 		if _dodge_t <= 0.0:
 			_dodge_s = SphereSteer.nearest_ahead(dir, way, bots, 4.0, body_radius, surface.radius)[1]
 			var wa: Array = SphereSteer.nearest_ahead(dir, way, obs, 4.0, body_radius, surface.radius)
-			_wall_o = obs[int(wa[0])][0] if int(wa[0]) >= 0 else Vector3.ZERO
 			_wall_s = float(wa[1])
+			_wall_o = Vector3.ZERO
+			if _wall_s != 0.0:
+				var first: Array = obs[int(wa[0])]
+				_wall_o = first[0]
+				_wall_radius = float(first[1])
+				# A post on the opposite side of the line to the back wall can
+				# point into the building. Use the widest blocking piece to choose.
+				for piece: Array in obs:
+					var radius := float(piece[1])
+					if radius <= _wall_radius or _wall_o.distance_to(piece[0]) * surface.radius > _wall_radius + radius:
+						continue
+					var side := float(SphereSteer.nearest_ahead(dir, way, [piece], 4.0 + _wall_radius, body_radius, surface.radius)[1])
+					if side != 0.0:
+						_wall_s = side
+						_wall_o = piece[0]
+						_wall_radius = radius
 			if _dodge_s != 0.0 or _wall_s != 0.0:
 				_dodge_t = DODGE_HOLD_S
 		var free_obs: Array = obs
@@ -178,7 +194,8 @@ func step(delta: float) -> void:
 		if _wall_o != Vector3.ZERO:
 			free_obs = []
 			for o: Array in obs:
-				if (o[0] as Vector3).is_equal_approx(_wall_o):
+				var span := (_wall_radius + float(o[1])) / surface.radius
+				if (o[0] as Vector3).distance_squared_to(_wall_o) <= span * span:
 					held.append(o)
 				else:
 					free_obs.append(o)

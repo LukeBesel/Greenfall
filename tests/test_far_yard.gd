@@ -159,6 +159,82 @@ func test_continue_parks_only_the_saved_far_rocket_before_the_first_pad_poll() -
 	await get_tree().physics_frame
 
 
+func test_crew_routes_follow_the_solid_ship_from_continue_to_the_next_pad() -> void:
+	var world := PadWorld.new()
+	add_child_autofree(world)
+	world.add_child(world.interactables)
+	world.add_child(world.orbit)
+	world.orbit.w = world
+	world.orbit.crews = OrbitCrews.new()
+	world.add_child(world.orbit.crews)
+	var sites := OrbitSites.new()
+	world.add_child(sites)
+	sites.so = world.orbit
+	world.orbit.sites = sites
+	sites.sm = autofree(SiteManager.new())
+	sites.rocket_spot = Node3D.new()
+	world.add_child(sites.rocket_spot)
+	sites.hop = HubHop.new()
+	world.add_child(sites.hop)
+	var grid := SphereGrid.for_freq(16)
+	var surface := SphereSurface.new(grid.radius_m)
+	for cell: int in [100, 200]:
+		var p := SitePrefab.new()
+		p.transform = Transform3D(SphereGrid.frame(grid.centers[cell]), surface.ground(grid.centers[cell]))
+		p.set_anchor("rocket_pad", Vector3.ZERO)
+		p.is_built = true
+		world.add_child(p)
+		sites.sm.prefabs.append(p)
+		sites.sm.sites.append({"transform": p.transform})
+	GameState.orbit["rocket_owned"] = true
+	sites._sync_rocket()  # The ship can be solid before OrbitCrews installs the crew.
+	var ship := sites.hop.parked()
+	assert_true(ship.has_node(HubHop.SOLID_NAME))
+	var previous := SphereCrew.active
+	var crew := SphereCrew.new()
+	crew.visuals = false
+	world.add_child(crew)
+	world.orbit.crews.crew = crew
+	var cells := SphereCells.new(grid.cell_count())
+	cells.state.fill(1)
+	crew.setup(grid, cells, null, surface, SphereSwarm.new(surface))
+	SphereCrew.active = previous
+	var pad := sites.sm.pad_xf(0)
+	var a := surface.up_at(pad * (Vector3.LEFT * 6.0))
+	var b := surface.up_at(pad * (Vector3.RIGHT * 6.0))
+	sites._sync_rocket()
+	crew._refresh_swarm_obstacles(0.0)
+	assert_false(crew._dry_street(a, b), "the hauler cannot cross the parked hull")
+	assert_false(crew._inside_building(surface.up_at(pad * HubHop.STEP_OFF)))
+	var walls := crew._walls_at(100)
+	assert_false(crew._dry_street(a, b, walls), "distant deliveries avoid the same hull")
+	sites._sync_rocket()
+	assert_same(crew._walls_at(100), walls, "a pad poll should not rebuild the crew map")
+	ship.refit(2 if ship.tier == 1 else 1)
+	sites._sync_rocket()
+	assert_not_same(crew._walls_at(100), walls, "a refitted solid updates the footprint")
+	sites.sm.prefab(0).is_built = false
+	sites._sync_rocket()
+	crew._refresh_swarm_obstacles(0.0)
+	assert_true(crew._dry_street(a, b), "a hidden ship leaves no invisible wall")
+	sites.sm.prefab(0).is_built = true
+	sites._sync_rocket()
+	assert_false(crew._dry_street(a, b, crew._walls_at(100)))
+	sites.hop.flying = true
+	assert_same(sites.hop._take_parked(), ship)
+	assert_true(crew._dry_street(a, b, crew._walls_at(100)), "boarding clears the pad before the next poll")
+	sites._sync_rocket()
+	crew._refresh_swarm_obstacles(0.0)
+	assert_true(crew._dry_street(a, b), "a flight cannot restore the old obstacle")
+	ship.name = "ParkedShip"
+	GameState.orbit["rocket_site"] = 1
+	sites.hop.flying = false
+	sites._sync_rocket()
+	crew._refresh_swarm_obstacles(0.0)
+	assert_true(crew._dry_street(a, b))
+	assert_true(crew._inside_building(grid.centers[200]), "the landing blocks only the new pad")
+
+
 func test_boarding_after_the_map_releases_the_town_title_and_radio() -> void:
 	var world := PadWorld.new()
 	add_child_autofree(world)

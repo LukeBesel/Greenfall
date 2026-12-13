@@ -73,6 +73,24 @@ func test_sliding_a_wreck_leaves_room_between_bumpers_and_off_the_crosswalk() ->
 			assert_true(street.prop_rects[1].get_center().is_equal_approx(origin))
 
 
+func test_skewed_vehicles_leave_the_pavement_clear_after_repairs() -> void:
+	for axis in 2:
+		var street := _parking_street(4471)
+		var lot := _parking_street(4471)
+		for i in 8:
+			var p := Vector2(6.1 + 36.0 * i, 14.75)
+			if axis == 1:
+				p = Vector2(p.y, p.x)
+			var yaw := (PI * 0.5 if axis == 0 else 0.0) + (0.48 if i % 2 else -0.48)
+			street._car(p, yaw, axis)
+			lot._car(p, yaw)
+		assert_eq(street.prop_rects.size(), 8)
+		assert_eq(street._rng.state, lot._rng.state)
+		for rect: Rect2 in street.prop_rects:
+			assert_gt(rect.position[1 - axis], StreetFurniture.KERB + 0.09)
+		assert_lt(lot.prop_rects[0].position[1 - axis], StreetFurniture.KERB, "lot angles survive")
+
+
 func test_seeded_yards_leave_a_passage_between_rotated_cars_and_rebuild_the_same_spaces() -> void:
 	var street := _parking_street(4471)
 	var repeat := _parking_street(4471)

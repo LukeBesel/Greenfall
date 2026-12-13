@@ -361,6 +361,51 @@ func test_site_colliders_become_obstacles_and_blocked_cells() -> void:
 	assert_false(crew._inside_building(crew.surface.up_at(stand)), "scoops a piece under a wall from outside")
 
 
+func test_far_yard_purchases_block_the_crew_while_both_machines_are_rising() -> void:
+	var saved := [GameState.orbit, GameState.flags, GameState.stats, GameState.currencies]
+	GameState.orbit = {"schema": 1}
+	GameState.flags = {}
+	GameState.stats = {}
+	GameState.currencies = {"cubes": BigNum.from_float(1000.0), "parts": BigNum.from_float(200.0)}
+	var crew: SphereCrew = _world(false).crew
+	var yard := FarYard.new()
+	add_child_autofree(yard)
+	yard.set_process(false)
+	yard.so = autofree(SliceOrbit.new())
+	yard.so.crews = autofree(OrbitCrews.new())
+	yard.so.crews.crew = crew
+	yard.sm = autofree(SiteManager.new())
+	var up := _g5.centers[crew.hub_cell]
+	yard.global_transform = Transform3D(SphereGrid.frame(up), crew.surface.ground(up))
+	yard._roots[1] = yard
+	var spots: Array[Vector3] = []
+	for id: String in ["bench", "locker"]:
+		var holder := Node3D.new()
+		yard.add_child(holder)
+		var sp: Array = FarYard.SPOTS[id]
+		holder.transform = Transform3D(Basis(Vector3.UP, sp[1]), sp[0])
+		yard._stand(1, id, holder)
+		spots.append(crew.surface.up_at(holder.global_position))
+	yard._block(1)
+	crew._refresh_swarm_obstacles(0.0)
+	assert_false(crew._inside_building(spots[0]), "unbuilt marks leave the yard open")
+	assert_true(yard.build(1, "bench"))
+	crew._refresh_swarm_obstacles(0.0)
+	assert_true(crew._inside_building(spots[0]))
+	assert_false(crew._inside_building(spots[1]))
+	assert_false(crew._inside_building(spots[1], 0.35, crew._walls_at(crew.hub_cell)))
+	# A second purchase in the same frame must keep the first obstacle.
+	assert_true(yard.build(1, "locker"))
+	crew._refresh_swarm_obstacles(0.0)
+	for d in spots:
+		assert_true(crew._inside_building(d), "nearby robots steer around each machine")
+		assert_true(crew._inside_building(d, 0.35, crew._walls_at(crew.hub_cell)), "offscreen deliveries do too")
+	GameState.orbit = saved[0]
+	GameState.flags = saved[1]
+	GameState.stats = saved[2]
+	GameState.currencies = saved[3]
+
+
 func test_near_robot_drives_to_each_piece() -> void:
 	var w: Dictionary = _world()
 	var crew: SphereCrew = w["crew"]

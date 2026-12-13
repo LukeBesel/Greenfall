@@ -702,8 +702,13 @@ func build(i: int, id: String, free: bool = false) -> bool:
 		tw.tween_callback(func() -> void: _pad_lights(i, true))
 	if m and id != "bot_bay":
 		_show(m, true)
-		m.scale = Vector3(1, 0.05, 1)  # it rises out of its marked spot
-		create_tween().tween_property(m, "scale", Vector3.ONE, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		# Raise the artwork only. Every purchase rescans the whole yard for
+		# crew obstacles, including any machine still rising beside this one.
+		var rise := create_tween().set_parallel().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		for piece in m.get_children():
+			if piece is MeshInstance3D:
+				piece.scale.y = 0.05
+				rise.tween_property(piece, "scale:y", 1.0, 0.5)
 	if m:
 		Vfx.burst("sparkle", m.global_position + m.global_basis.y * 1.0, Color(1.0, 0.8, 0.4), 0.6)
 	if id == "bench":  # [sound] a base's workbench comes alive with its lamp (t = 0 is this call): its own sound, as at home

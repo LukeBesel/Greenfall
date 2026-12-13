@@ -14,7 +14,7 @@ const STEP_M: float = 3.0
 
 
 ## [[dir, radius_m], ...] for the solid shapes under `root` (a SitePrefab), in world space.
-static func circles(root: Node3D, surface: SphereSurface) -> Array:
+static func circles(root: Node3D, surface: SphereSurface, step_m: float = STEP_M) -> Array:
 	var out: Array = []
 	var yard := root as SitePrefab
 	var sliced: StaticBody3D = yard.body if yard and yard.planet_id == "ochre" else null
@@ -32,7 +32,7 @@ static func circles(root: Node3D, surface: SphereSurface) -> Array:
 			var ab: AABB = _shape_aabb(cs.shape)
 			if ab.size == Vector3.ZERO:
 				continue
-			out.append_array(_circles_of(cs.global_transform, ab, surface))
+			out.append_array(_circles_of(cs.global_transform, ab, surface, step_m))
 	for tile: Vector2i in walls:
 		var pt := Vector3(tile.x, 0.0, tile.y) * TILE_M
 		out.append([surface.up_at(root.to_global(pt)), TILE_M * 0.8])
@@ -104,7 +104,7 @@ static func _shape_aabb(sh: Shape3D) -> AABB:
 
 
 ## Circles covering an oriented box's ground footprint (local up = the radial direction there).
-static func _circles_of(xf: Transform3D, ab: AABB, surface: SphereSurface) -> Array:
+static func _circles_of(xf: Transform3D, ab: AABB, surface: SphereSurface, step_m: float = STEP_M) -> Array:
 	var ctr: Vector3 = xf * ab.get_center()
 	var up: Vector3 = surface.up_at(ctr)
 	# The box's three axes in world space; the two most horizontal span the footprint.
@@ -125,10 +125,10 @@ static func _circles_of(xf: Transform3D, ab: AABB, surface: SphereSurface) -> Ar
 	var short_m: float = b.length()
 	if long_m < 0.05:
 		return []
-	# Tile the footprint with circles at most STEP_M apart: a tight fit, so robots can work right
+	# Tile the footprint with circles at most step_m apart: a tight fit, so robots can work right
 	# up to a wall instead of keeping off a building's whole bounding circle.
-	var na: int = maxi(1, ceili(long_m / STEP_M))
-	var nb: int = maxi(1, ceili(short_m / STEP_M))
+	var na: int = maxi(1, ceili(long_m / step_m))
+	var nb: int = maxi(1, ceili(short_m / step_m))
 	var r: float = sqrt(pow(long_m / na * 0.5, 2.0) + pow(short_m / nb * 0.5, 2.0))
 	var out: Array = []
 	for i: int in na:

@@ -309,3 +309,36 @@ func test_place_and_scoop_on_curve() -> void:
 	var pulled: Vector3 = SpherePlace.pull_along(surf, ahead, o, 0.5)
 	assert_almost_eq(pulled.length(), r, 1e-3, "magnet pull stays on the ground")
 	assert_almost_eq(pulled.distance_to(o), 1.5, 0.01)
+
+
+## The Fairground run from a sale to an east-side bale passed through
+## the rear of the Bot Bay. Test both directions and a clear street.
+func test_hauler_passes_the_connected_bay_walls_at_fairground(mps: float = use_parameters([3.6, 6.0])) -> void:
+	var surf := SphereSurface.new(1840.0)
+	var swarm := SphereSwarm.new(surf)
+	var point := func(x: float, z: float) -> Vector3: return Vector3(x, surf.radius, z).normalized()
+	# Back and both side walls, followed by the small lamp on the approach.
+	for c: Array in [[8.94, 14.09, 1.52], [8.19, 12.80, 0.97], [8.19, 15.39, 0.97], [8.84, 15.34, 0.21]]:
+		swarm.obstacles.append([point.call(c[0], c[1]), c[2]])
+	var pad: Vector3 = point.call(-3.42, 6.84)
+	var bale: Vector3 = point.call(15.55, 17.06)
+	for leg: Array in [[pad, bale], [bale, pad], [pad, point.call(16.0, 2.0)]]:
+		for rate in [1, 4, 8]:
+			var b := SphereBot.new()
+			add_child_autofree(b)
+			b.set_process(false)
+			b.setup(surf, leg[0], SphereSteer.seek(leg[0], leg[1], Vector3.RIGHT))
+			SphereRobotKinds.apply(b, "haulbug", 0)
+			b.speed = mps
+			b.swarm = swarm
+			b.go_to_point(surf.ground(leg[1]))
+			var clearance := INF
+			var seconds := 0.0
+			while b.has_goal() and seconds < 12.0:
+				b.step(DT * rate)
+				seconds += DT * rate
+				for wall: Array in swarm.obstacles:
+					clearance = minf(clearance, b.dir.angle_to(wall[0]) * surf.radius - float(wall[1]))
+			var detail := "%s at %dx in %.2fs, %.2fm clear" % [leg, rate, seconds, clearance]
+			assert_false(b.has_goal(), detail)
+			assert_gt(clearance, b.body_radius, detail)

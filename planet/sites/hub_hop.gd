@@ -14,6 +14,8 @@ extends Node3D
 ## [v6hubs] All timings and heights are data: data/planets.json <planet>.hub_defaults.hop (cfg()).
 ## Dev: --orbit-hop=N[,M] (planet/sites/orbit_sites.gd).
 
+## The parked hull has stopped blocking the departure pad.
+signal boarded
 signal hopped(to_hub: int)
 ## The far shore is ready but still covered, so capture lighting can follow the ship.
 signal approaching
@@ -624,6 +626,7 @@ static func set_solid(s: ShipModel, on: bool) -> bool:
 func _take_parked() -> ShipModel:
 	var s: ShipModel = parked()
 	set_solid(s, false)  # [v15qa] in the air it is not a wall
+	boarded.emit()
 	# A drive can be bought and launched before the next parked-ship refresh.
 	var look: int = ShipTiers.look()
 	if s == null:

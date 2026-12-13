@@ -2,6 +2,8 @@
 
 ## Active route · December 11–13
 
+[The Fairground run](qa/verdance_opening.md#a-clear-route-past-the-bay) now checks the full width of a Haul Bug past the Bay. Look for a smooth turn when a second driver joins it and check the same sale after Continue. [The desktop round trip](PACING.md#a-paid-assembly-in-orbit) keeps an active Fabricator order through the first interplanetary flight.
+
 [Verdance street and station checks](qa/verdance_opening.md#on-the-way-to-the-scale) cover the first hire with full hands, a clear walk between parked cars, routing bales with a controller and resuming a loaded recycler. At a later base, queue a Haul Bug while a Scoopie is building and switch to the crew shuttle. Check that Resume hiring shows the next payment and respects the balance you set aside.
 
 [From Workshop to Windpump](PACING.md#from-a-delayed-hire-to-a-second-crew), check whether a player recognizes the two separate payments, can carry a bale home over the deck and can tell how much the crew earned while away. A working east-bank scale should save a trip. Watch for a blocked turn on the way to the Garden Row workbench.

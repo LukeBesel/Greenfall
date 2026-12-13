@@ -183,6 +183,8 @@ var picker: RocketPicker
 var purpose: HubPurpose  # [v6hubs]
 var keepers: BaseKeepers  # [v6pace]
 var rocket_spot: Node3D
+var _rocket_crew: SphereCrew
+var _rocket_at: Vector3
 var _site_hub: Dictionary = {}  # site index -> planet.hubs index
 
 
@@ -417,9 +419,11 @@ func _sync_rocket() -> void:
 	var on: bool = rocket_unlocked() and p != null and p.is_built and p.is_inside_tree()
 	rocket_spot.visible = on
 	if hop.flying:
+		_clear_rocket_obstacle()
 		return
 	var ship: ShipModel = hop.parked()
 	if not on:
+		_clear_rocket_obstacle()
 		if ship:
 			ship.visible = false
 			HubHop.set_solid(ship, false)  # [v15qa] hidden: no invisible wall
@@ -437,9 +441,37 @@ func _sync_rocket() -> void:
 	ship.visible = true
 	if ship.global_position.distance_to(xf.origin) > 0.5:
 		ship.global_transform = xf
-	if HubHop.set_solid(ship, true):  # [v15qa] QA V15: Lumi walked through the parked rocket
+	var fitted := HubHop.set_solid(ship, true)
+	if fitted:  # [v15qa] QA V15: Lumi walked through the parked rocket
 		_step_out_of_ship(ship, xf)
+	_sync_rocket_obstacle(ship, fitted)
 	Hitch.mark("rocket park", h)
+
+
+## The ship belongs to HubHop, outside the site colliders the crew scans.
+## On Continue the solid can already be in place when the crew first loads.
+func _sync_rocket_obstacle(ship: ShipModel, fitted: bool) -> void:
+	var crew := so.crews.crew if so.crews else null
+	if crew == null or crew.planet_id != "verdance" or crew.surface == null:
+		return
+	if not fitted and crew == _rocket_crew and ship.global_position == _rocket_at:
+		return
+	if not hop.boarded.is_connected(_clear_rocket_obstacle):
+		hop.boarded.connect(_clear_rocket_obstacle)
+	_rocket_crew = crew
+	_rocket_at = ship.global_position
+	# Use the actual solid's reach. The corners of a box around both wings
+	# and the nose could cover the spot where Lumi and a passenger step off.
+	var reach_sq := 0.0
+	for v: Vector3 in HubHop.solid_shape(ship).get_faces():
+		reach_sq = maxf(reach_sq, v.x * v.x + v.z * v.z)
+	crew.set_obstacles("rocket", [[crew.surface.up_at(_rocket_at), sqrt(reach_sq)]])
+
+
+func _clear_rocket_obstacle() -> void:
+	if is_instance_valid(_rocket_crew):
+		_rocket_crew.set_obstacles("rocket", [])
+	_rocket_crew = null
 
 
 ## [v15qa] The rocket has just become solid (built on the pad, or an old save with Lumi standing
@@ -560,6 +592,7 @@ func launch_planet(target: int) -> bool:
 	if not Homeward.travel_to_planet(k, get_tree()):
 		GameState.flags.erase("arrived_from_rocket")
 		hop.cancel_departure(sm, patch, so.cam, so.globe.terrain, from_i)
+		_sync_rocket()
 		so.w.set("launching", false)
 		if not so.any_screen_open():
 			so.on_modal_closed()
