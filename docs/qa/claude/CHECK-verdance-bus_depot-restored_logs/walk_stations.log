@@ -1,0 +1,70 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[DevHooks] args: { "fresh": "1", "orbit": "1", "no-intro": "1", "hop-skip": "1", "hub-wake": "5", "walk-stations": "5", "time-scale": "4", "crew-debug": "1" }
+[loader] loading res://scenes/slice.tscn
+[town] hub 0 start town: 37 blocks (types { 1: 29, 2: 4, 4: 1, 3: 2, 0: 1 }), 114 buildings up to 25 floors, 0 blocks left to the lake
+[base-look] landing_yard: 64 solids
+[bellford] east bank town: 178 buildings round (354.0, 31.0)
+[town] hub 0 outskirts (start): { "tiles": 72, "buildings": 627, "skipped_wet": 167, "skipped_slope": 1, "lots": 51, "tallest": 30, "footprints": 627, "pilings": 293 }
+[sites] verdance hub 0 (start_yard): 0 junk cells under its buildings cleared
+[tunes] 90 songs listed, 7 with a file, 83 waiting for one (skipped)
+[hubs] woke site 5 (bus_depot): level 2, bases 1/6, gave ["+250 Parts", "Everything sells for x3.5 now."]
+[tunes] context play
+[hubframe] hub 0
+[outposts] hub 0: 3 outposts hex6305@(-139,116) hex100362@(18,-181) hex152665@(167,70) levels []
+[treasures] verdance hub 0: ["tin_rocket hex 100280 under trash"]
+[eggs] hub 0: 12 eggs, 19 props placed
+[walk-stations] PASS base 1's cleaning crew is full (3 / 3)
+[orbit] verdance f=128 near ring: pieces=12711 parts=31 landmarks=0 mounds=0
+[orbit] slice on the globe: R=1840m hexes=163842 around=11.6km hubs=10 (nearest hub mean 1616m, min 1105m) loaded=false built=13923ms planet=912ms grid=24ms settle=745ms junk_fill=2020ms
+[warmup] 828 materials across 2 viewports
+[loader] ready in 15150 ms, longest frame 722 ms (ending in stage build) (res://scenes/slice.tscn)
+[town] hub 5 oldtown town: 21 blocks (types { 1: 20, 0: 1 }), 84 buildings up to 6 floors, 0 blocks left to the lake
+[hubframe] asleep (between hubs)
+[tunes] CD in the rubble: first:sunbaked at hex 99759 (still there)
+[base-look] bus_depot: garage on block (0, -1), bus park on (1, -1), 21 solids
+[orbit-perf] process_ms avg=97.48 max=1015.35 physics_ms avg=6.65 junk=20778 (near 2362 far 18978) junk_ms=0 mounds=60 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":17901,"apply_us_sum":56355,"build_us_max":114117,"build_us_sum":1459470,"built":23,"chunk_tris":104074,"collide":7,"horizon_m":459.706356445595,"jobs":0,"lod0":11,"lod1":12,"lod2":0,"near":119,"pending":0,"settle_loop_ms":608,"settle_wants_ms":252,"shell_ms":349,"shell_tris":61440,"view_alt":5.06817031959895}
+[town] hub 5 outskirts (oldtown): { "tiles": 60, "buildings": 567, "skipped_wet": 165, "skipped_slope": 0, "lots": 50, "tallest": 7, "footprints": 567, "pilings": 372 }
+[outposts] hub 5: 4 outposts hex58198@(1,160) hex56102@(-163,-21) hex58073@(17,-164) hex58416@(164,5) levels []
+[eggs] hub 5: 10 eggs, 13 props placed
+[hubframe] hub 5
+[hop] least clearance over the town inf m
+[hubs] arrived at site 5: Bus Depot (Old town  ·  the Last Bus) | Awake: 0% clean
+[hop] hub 0 -> 5: ok
+[faryard] base 5 (Bus Depot): bin ready; built ["bench"]
+[walk-stations] PASS Bus Depot: Lumi lands and the base's yard stands
+[walk-stations] PASS Bus Depot: the bin and scale stand ready
+[walk-stations] FAIL Bus Depot: the Workbench is built on its spot for its price (150 cubes)
+[faryard] base 5: built locker
+[walk-stations] PASS Bus Depot: the Locker is built on its spot for its price (600 cubes  ·  120 parts)
+[faryard] base 5: built bot_bay
+[walk-stations] PASS Bus Depot: the Bot Bay is built on its spot for its price (450 cubes  ·  20 parts)
+[walk-stations] PASS Bus Depot: the Bot Bay stands
+[walk-stations] PASS Bus Depot: the Bot Bay brings the Scoopie's plans
+[walk-stations] PASS Bus Depot: a scoopie is built at this base's Bot Bay
+[walk-stations] PASS Bus Depot: a scoopie is built at this base's Bot Bay
+[walk-stations] PASS Bus Depot: the 3 robots belong to this base (0 here before, 3 now)
+[walk-stations] PASS Bus Depot: Haul Bugs unload at this base's scale (0.0 m from it)
+[orbit-perf] process_ms avg=113.06 max=474.41 physics_ms avg=12.62 junk=6792 (near 1393 far 5598) junk_ms=0 mounds=60 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":17901,"apply_us_sum":66266,"build_us_max":124736,"build_us_sum":2520906,"built":39,"chunk_tris":82788,"collide":3,"horizon_m":442.043379662343,"jobs":0,"lod0":7,"lod1":13,"lod2":0,"near":55,"pending":0,"settle_loop_ms":608,"settle_wants_ms":252,"shell_ms":349,"shell_tris":61440,"view_alt":3.06002222348229}
+[sites] verdance hub 5 (ruin_block): 0 junk cells under its buildings cleared
+[orbit-perf] process_ms avg=25.49 max=86.15 physics_ms avg=7.90 junk=6991 (near 1343 far 5798) junk_ms=0 mounds=60 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":17901,"apply_us_sum":66266,"build_us_max":124736,"build_us_sum":2520906,"built":39,"chunk_tris":82788,"collide":3,"horizon_m":442.043379662343,"jobs":0,"lod0":7,"lod1":13,"lod2":0,"near":55,"pending":0,"settle_loop_ms":608,"settle_wants_ms":252,"shell_ms":349,"shell_tris":61440,"view_alt":3.06002222348229}
+[orbit-perf] process_ms avg=14.79 max=22.51 physics_ms avg=6.39 junk=6991 (near 1288 far 5798) junk_ms=0 mounds=60 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":17901,"apply_us_sum":66266,"build_us_max":124736,"build_us_sum":2520906,"built":39,"chunk_tris":82788,"collide":3,"horizon_m":442.043379662343,"jobs":0,"lod0":7,"lod1":13,"lod2":0,"near":55,"pending":0,"settle_loop_ms":608,"settle_wants_ms":252,"shell_ms":349,"shell_tris":61440,"view_alt":3.06002222348229}
+[orbit-perf] process_ms avg=37.57 max=58.30 physics_ms avg=13.47 junk=6991 (near 1230 far 5798) junk_ms=0 mounds=60 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":17901,"apply_us_sum":66266,"build_us_max":124736,"build_us_sum":2520906,"built":39,"chunk_tris":82788,"collide":3,"horizon_m":442.043379662343,"jobs":0,"lod0":7,"lod1":13,"lod2":0,"near":55,"pending":0,"settle_loop_ms":608,"settle_wants_ms":252,"shell_ms":349,"shell_tris":61440,"view_alt":3.06002222348229}
+[orbit-perf] process_ms avg=25.68 max=46.03 physics_ms avg=8.99 junk=6991 (near 1178 far 5798) junk_ms=0 mounds=60 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":17901,"apply_us_sum":66266,"build_us_max":124736,"build_us_sum":2520906,"built":39,"chunk_tris":82788,"collide":3,"horizon_m":442.043379662343,"jobs":0,"lod0":7,"lod1":13,"lod2":0,"near":55,"pending":0,"settle_loop_ms":608,"settle_wants_ms":252,"shell_ms":349,"shell_tris":61440,"view_alt":3.06002222348229}
+[orbit-perf] process_ms avg=26.62 max=41.97 physics_ms avg=7.79 junk=6991 (near 1121 far 5798) junk_ms=0 mounds=60 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":17901,"apply_us_sum":66266,"build_us_max":124736,"build_us_sum":2520906,"built":39,"chunk_tris":82788,"collide":3,"horizon_m":442.043379662343,"jobs":0,"lod0":7,"lod1":13,"lod2":0,"near":55,"pending":0,"settle_loop_ms":608,"settle_wants_ms":252,"shell_ms":349,"shell_tris":61440,"view_alt":3.06002222348229}
+[orbit-perf] process_ms avg=27.05 max=41.97 physics_ms avg=9.98 junk=6991 (near 1069 far 5798) junk_ms=0 mounds=60 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":17901,"apply_us_sum":66266,"build_us_max":124736,"build_us_sum":2520906,"built":39,"chunk_tris":82788,"collide":3,"horizon_m":442.043379662343,"jobs":0,"lod0":7,"lod1":13,"lod2":0,"near":55,"pending":0,"settle_loop_ms":608,"settle_wants_ms":252,"shell_ms":349,"shell_tris":61440,"view_alt":3.06002222348229}
+[walk-stations] Bus Depot: 2 hexes worked, 48 cubes from bales, 0 bales waiting, robots idle together in 0 of 15 looks; scoopie go, scoopie work, haulbug idle (no bales)
+[walk-stations] PASS Bus Depot: the robots clean this base's hexes (2 worked in 150 s)
+[walk-stations] PASS Bus Depot: their bales are sold at this base (48 cubes)
+[walk-stations] PASS Bus Depot: no robot stands inside a yard machine (0 looks)
+[walk-stations] PASS Bus Depot: the crew is at work most of the time (all idle in 0 of 15 looks)
+[walk-stations] FAILED 1: Bus Depot: the Workbench is built on its spot for its price (150 cubes)
+[tunes] context none
+WARNING: 17 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 6 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: 1 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+exit 1

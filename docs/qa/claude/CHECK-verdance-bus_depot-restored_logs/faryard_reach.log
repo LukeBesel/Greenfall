@@ -1,0 +1,54 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[DevHooks] args: { "fresh": "1", "orbit": "1", "no-intro": "1", "hub-wake": "5", "orbit-hop": "5", "hop-skip": "1", "faryard-reach": "1", "faryard-reach-quit": "1" }
+[loader] loading res://scenes/slice.tscn
+[town] hub 0 start town: 37 blocks (types { 1: 29, 2: 4, 4: 1, 3: 2, 0: 1 }), 114 buildings up to 25 floors, 0 blocks left to the lake
+[base-look] landing_yard: 64 solids
+[bellford] east bank town: 178 buildings round (354.0, 31.0)
+[town] hub 0 outskirts (start): { "tiles": 72, "buildings": 627, "skipped_wet": 167, "skipped_slope": 1, "lots": 51, "tallest": 30, "footprints": 627, "pilings": 293 }
+[sites] verdance hub 0 (start_yard): 0 junk cells under its buildings cleared
+[tunes] 90 songs listed, 7 with a file, 83 waiting for one (skipped)
+[hubs] woke site 5 (bus_depot): level 2, bases 1/6, gave ["+250 Parts", "Everything sells for x3.5 now."]
+[tunes] context play
+[hubframe] hub 0
+[outposts] hub 0: 3 outposts hex6305@(-139,116) hex100362@(18,-181) hex152665@(167,70) levels []
+[treasures] verdance hub 0: ["tin_rocket hex 100280 under trash"]
+[eggs] hub 0: 12 eggs, 19 props placed
+[orbit] verdance f=128 near ring: pieces=11913 parts=28 landmarks=0 mounds=0
+[orbit] slice on the globe: R=1840m hexes=163842 around=11.6km hubs=10 (nearest hub mean 1616m, min 1105m) loaded=false built=12170ms planet=628ms grid=25ms settle=893ms junk_fill=2050ms
+[warmup] 752 materials across 2 viewports
+[loader] ready in 13144 ms, longest frame 498 ms (ending in stage build) (res://scenes/slice.tscn)
+[town] hub 5 oldtown town: 21 blocks (types { 1: 20, 0: 1 }), 84 buildings up to 6 floors, 0 blocks left to the lake
+[tunes] CD in the rubble: first:sunbaked at hex 99759 (still there)
+[hubframe] asleep (between hubs)
+[base-look] bus_depot: garage on block (0, -1), bus park on (1, -1), 21 solids
+[town] hub 5 outskirts (oldtown): { "tiles": 60, "buildings": 567, "skipped_wet": 165, "skipped_slope": 0, "lots": 50, "tallest": 7, "footprints": 567, "pilings": 372 }
+[outposts] hub 5: 4 outposts hex58198@(1,160) hex56102@(-163,-21) hex58073@(17,-164) hex58416@(164,5) levels []
+[eggs] hub 5: 10 eggs, 13 props placed
+[hubframe] hub 5
+[hop] least clearance over the town inf m
+[hubs] arrived at site 5: Bus Depot (Old town  ·  the Last Bus) | Awake: 0% clean
+[hop] hub 0 -> 5: ok
+[hop] to hub 5: ok in 9036 ms, 5.4 m from its pad, site built true
+[orbit-perf] process_ms avg=134.45 max=621.33 physics_ms avg=4.95 junk=20977 (near 2400 far 18777) junk_ms=0 mounds=60 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":8677,"apply_us_sum":37597,"build_us_max":83955,"build_us_sum":1432033,"built":23,"chunk_tris":24528,"collide":2,"horizon_m":442.043379662343,"jobs":0,"lod0":4,"lod1":0,"lod2":0,"near":55,"pending":16,"settle_loop_ms":430,"settle_wants_ms":112,"shell_ms":246,"shell_tris":61440,"view_alt":3.06002222348229}
+[faryard] base 5 (Bus Depot): bin ready; built ["bench"]
+[faryard] reach spots base 5 bin E at site-local (-8.0, -1.3): why='solid' escapes=false box_fits=true open ground 1.5 m off -> ok
+[faryard] reach spots base 5 bench E at site-local (-6.3, 7.5): why='' escapes=true box_fits=true -> ok
+[faryard] reach spots base 5 locker E at site-local (6.9, 0.2): why='' escapes=true box_fits=true -> ok
+[faryard] reach spots base 5 bot_bay E at site-local (5.8, 7.6): why='' escapes=true box_fits=true -> ok
+[faryard] base 5: built locker
+[faryard] base 5: built bot_bay
+[faryard] reach built base 5 bin E at site-local (-8.0, -1.3): why='solid' escapes=false box_fits=true open ground 1.5 m off -> ok
+[faryard] reach built base 5 bench E at site-local (-6.3, 7.5): why='' escapes=true box_fits=true -> ok
+[faryard] reach built base 5 locker E at site-local (6.9, 0.2): why='' escapes=true box_fits=true -> ok
+[faryard] reach built base 5 bot_bay E at site-local (5.8, 7.6): why='' escapes=true box_fits=true -> ok
+[faryard] reach base 5 (verdance): PASS
+[tunes] context none
+WARNING: 26 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 7 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: 1 RID allocations of type 'P11JoltShape3D' were leaked at exit.
+ERROR: 1 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.

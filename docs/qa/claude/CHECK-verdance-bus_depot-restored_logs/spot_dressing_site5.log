@@ -1,0 +1,70 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[DevHooks] args: { "fresh": "1", "orbit": "1", "no-intro": "1", "hop-skip": "1", "chk-site": "5", "chk-state": "spot", "chk-spot": "-1.75,-2.45" }
+[tunes] 90 songs listed, 7 with a file, 83 waiting for one (skipped)
+[loader] loading res://scenes/slice.tscn
+[town] hub 0 start town: 37 blocks (types { 1: 29, 2: 4, 4: 1, 3: 2, 0: 1 }), 114 buildings up to 25 floors, 0 blocks left to the lake
+[base-look] landing_yard: 64 solids
+[bellford] east bank town: 178 buildings round (354.0, 31.0)
+[town] hub 0 outskirts (start): { "tiles": 72, "buildings": 627, "skipped_wet": 167, "skipped_slope": 1, "lots": 51, "tallest": 30, "footprints": 627, "pilings": 293 }
+[sites] verdance hub 0 (start_yard): 0 junk cells under its buildings cleared
+[tunes] context play
+[hubframe] hub 0
+[outposts] hub 0: 3 outposts hex6305@(-139,116) hex100362@(18,-181) hex152665@(167,70) levels []
+[treasures] verdance hub 0: ["tin_rocket hex 100280 under trash"]
+[eggs] hub 0: 12 eggs, 19 props placed
+[orbit] verdance f=128 near ring: pieces=12711 parts=31 landmarks=0 mounds=0
+[orbit] slice on the globe: R=1840m hexes=163842 around=11.6km hubs=10 (nearest hub mean 1616m, min 1105m) loaded=false built=12544ms planet=635ms grid=29ms settle=953ms junk_fill=2066ms
+[warmup] 705 materials across 2 viewports
+[loader] ready in 13562 ms, longest frame 530 ms (ending in stage build) (res://scenes/slice.tscn)
+[tunes] CD in the rubble: first:sunbaked at hex 99759 (still there)
+[chk] site 5 'Bus Depot' state spot; Lumi near hub 0
+[chk] SIMULATED: tutorial flags done, wallet set to 1e7 cubes / 1e6 parts (every price prompt shows)
+[orbit-perf] process_ms avg=42.51 max=181.41 physics_ms avg=6.63 junk=12711 (near 2800 far 9911) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":988,"apply_us_sum":8011,"build_us_max":79088,"build_us_sum":1166643,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":459.451272528043,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":248,"shell_tris":61440,"view_alt":5.03798170488062}
+[town] hub 5 oldtown town: 21 blocks (types { 1: 20, 0: 1 }), 84 buildings up to 6 floors, 0 blocks left to the lake
+[hubframe] asleep (between hubs)
+[base-look] bus_depot: garage on block (0, -1), bus park on (1, -1), 21 solids
+[town] hub 5 outskirts (oldtown): { "tiles": 60, "buildings": 567, "skipped_wet": 165, "skipped_slope": 0, "lots": 50, "tallest": 7, "footprints": 567, "pilings": 372 }
+[outposts] hub 5: 4 outposts hex58198@(1,160) hex56102@(-163,-21) hex58073@(17,-164) hex58416@(164,5) levels []
+[eggs] hub 5: 10 eggs, 13 props placed
+[hubframe] hub 5
+[hop] least clearance over the town inf m
+[hubs] arrived at site 5: Bus Depot (Old town  ·  the Last Bus) | An old base off the route. Wake it for parts.
+[hop] hub 0 -> 5: ok
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+   GDScript backtrace (most recent call first):
+       [0] _attend (res://player/lumi_idle.gd:176)
+       [1] tick (res://player/lumi_idle.gd:152)
+       [2] tick_patch (res://player/lumi_idle.gd:399)
+       [3] _update_hints (res://player/patch.gd:1489)
+       [4] _physics_process (res://player/patch.gd:375)
+[faryard] base 5 (Bus Depot): bin ready; built []
+[orbit-perf] process_ms avg=142.17 max=470.25 physics_ms avg=6.38 junk=12062 (near 1400 far 9264) junk_ms=0 mounds=60 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":8439,"apply_us_sum":46900,"build_us_max":131405,"build_us_sum":2235331,"built":35,"chunk_tris":70512,"collide":3,"horizon_m":442.043379662343,"jobs":4,"lod0":7,"lod1":9,"lod2":0,"near":55,"pending":0,"settle_loop_ms":316,"settle_wants_ms":74,"shell_ms":248,"shell_tris":61440,"view_alt":3.06002222348229}
+[chk] PASS the far yard of site 5 stands (FarYard.site() = 5)
+[chk] spot asleep dressing /Globe/Sites/HubSite5/Site_ruin_block_5/Content/VerdanceSite_ruin_block/Dressing: origin (-0.00, 6.50), yaw -0.0 deg against the pad, kit_yard true, yard pole corners (-8.85, -2.35), (8.85, -2.35), (8.85, 15.35), (-8.85, 15.35)
+[chk] spot asleep (-1.75, -2.45) at +0.5 m: /root/Slice/Globe/Streamer/Chunk231/Collision#0 [layer 1, shape ConcavePolygonShape3D , shape centre (0.00, 6.50), owner node @CollisionShape3D@6609]
+[chk] spot asleep (-1.75, -2.45) at +0.5 m: /root/Slice/HubHop/ParkedShip/ShipSolid#0 [layer 32, shape ConcavePolygonShape3D , shape centre (0.00, 0.00), owner node @CollisionShape3D@9397]
+[chk] spot asleep (-1.75, -2.45) at +2.0 m: /root/Slice/Globe/Sites/HubSite5/Site_ruin_block_5/Content/VerdanceSite_ruin_block/Dressing/Ruin/Props#1 [layer 32, shape CylinderShape3D , shape centre (-1.75, -2.45), owner node @CollisionShape3D@8962]
+[chk] spot asleep (-1.75, -2.45): TargetReach 'solid', 3 colliders
+[hubs] woke site 5 (bus_depot): level 2, bases 1/6, gave ["+250 Parts", "Everything sells for x3.5 now."]
+[faryard] base 5: built locker
+[faryard] base 5: built bot_bay
+[chk] SIMULATED: woken free (HubPurpose.wake(free)), machines built free, level 5, prefab state 5 / 1.0
+[sites] verdance hub 5 (ruin_block): 0 junk cells under its buildings cleared
+[orbit-perf] process_ms avg=64.52 max=222.52 physics_ms avg=12.58 junk=6998 (near 1400 far 5798) junk_ms=0 mounds=60 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":8439,"apply_us_sum":47897,"build_us_max":131405,"build_us_sum":2480414,"built":39,"chunk_tris":82788,"collide":3,"horizon_m":442.043379662343,"jobs":0,"lod0":7,"lod1":13,"lod2":0,"near":55,"pending":0,"settle_loop_ms":316,"settle_wants_ms":74,"shell_ms":248,"shell_tris":61440,"view_alt":3.06002222348229}
+[orbit-perf] process_ms avg=8.83 max=10.37 physics_ms avg=6.38 junk=6998 (near 1400 far 5798) junk_ms=0 mounds=60 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":8439,"apply_us_sum":47897,"build_us_max":131405,"build_us_sum":2480414,"built":39,"chunk_tris":82788,"collide":3,"horizon_m":442.043379662343,"jobs":0,"lod0":7,"lod1":13,"lod2":0,"near":55,"pending":0,"settle_loop_ms":316,"settle_wants_ms":74,"shell_ms":248,"shell_tris":61440,"view_alt":3.06002222348229}
+[chk] spot restored dressing /Globe/Sites/HubSite5/Site_ruin_block_5/Content/VerdanceSite_ruin_block/Dressing: origin (-0.00, 6.50), yaw -0.0 deg against the pad, kit_yard true, yard pole corners (-8.85, -2.35), (8.85, -2.35), (8.85, 15.35), (-8.85, 15.35)
+[chk] spot restored (-1.75, -2.45) at +0.5 m: /root/Slice/Globe/Streamer/Chunk231/Collision#0 [layer 1, shape ConcavePolygonShape3D , shape centre (0.00, 6.50), owner node @CollisionShape3D@6609]
+[chk] spot restored (-1.75, -2.45) at +0.5 m: /root/Slice/HubHop/ParkedShip/ShipSolid#0 [layer 32, shape ConcavePolygonShape3D , shape centre (0.00, 0.00), owner node @CollisionShape3D@9397]
+[chk] spot restored (-1.75, -2.45) at +2.0 m: /root/Slice/Globe/Sites/HubSite5/Site_ruin_block_5/Content/VerdanceSite_ruin_block/Dressing/Future/Props#1 [layer 32, shape CylinderShape3D , shape centre (-1.70, -2.45), owner node @CollisionShape3D@8980]
+[chk] spot restored (-1.75, -2.45): TargetReach 'solid', 3 colliders
+[chk] ALL PASS
+[tunes] context none
+WARNING: 17 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 6 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: 1 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
