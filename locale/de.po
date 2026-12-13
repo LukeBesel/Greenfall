@@ -1147,7 +1147,7 @@ msgstr "SERIE"
 msgid "BALE READY"
 msgstr "BALLEN FERTIG"
 
-#: player/patch.gd:1492 player/patch.gd:1513
+#: player/patch.gd:1502 player/patch.gd:1523
 msgid "Found: %s"
 msgstr "Gefunden: %s"
 

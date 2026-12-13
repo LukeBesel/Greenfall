@@ -544,6 +544,52 @@ class HireOffer extends Objectives:
 		return offer
 
 
+func test_bot_bay_keeps_partial_and_full_stacks_while_the_rim_and_drop_still_work() -> void:
+	GameState.upgrades["carry_stack"] = 1
+	assert_eq(player.carry_cap(), 2)
+	var cubes := Node3D.new()
+	cubes.name = "Cubes"
+	yard.add_child(cubes)
+	yard.interactables = Interactables.new()
+	yard.add_child(yard.interactables)
+	var bay := BayProbe.new()
+	yard.add_child(bay)
+	bay.setup(yard)
+	bay.place(Transform3D(Basis.IDENTITY, Vector3(0, 0, -2)))
+	bay.visible = true
+	var first := JunkCube.create(BigNum.from_float(10.0), {})
+	var loose := JunkCube.create(BigNum.from_float(12.0), {})
+	yard.add_cube(first)
+	yard.add_cube(loose)
+	player.position = bay.stand_point()
+	player.pick_up(first)
+	loose.position = bay.stand_point()
+	player._update_hints(0.01)
+	assert_eq(player.prompt, tr("E   open the Bot Bay"))
+	assert_null(player.pickup_target(), "a spare slot must not steal the hire button")
+	_use()
+	assert_eq(bay.used, 1)
+	assert_eq(player.carried, [first])
+	player.position = bay.stand_point() + Vector3(1.8, 0, 0)
+	player._update_hints(0.01)
+	assert_eq(player.prompt, "pick_up")
+	assert_same(player.pickup_target(), loose)
+	_use()
+	assert_eq(player.carried, [first, loose])
+	assert_eq(bay.used, 1)
+	player.position = bay.stand_point()
+	player._update_hints(0.01)
+	assert_eq(player.prompt, tr("E   open the Bot Bay"))
+	_use()
+	assert_eq(bay.used, 2)
+	assert_eq(player.carried, [first, loose], "opening the Bay must not drop the top bale")
+	controls.drop = true
+	player._handle_interact()
+	assert_eq(player.carried, [first], "the dedicated drop button still unloads one bale")
+	assert_same(loose.get_parent(), cubes)
+	assert_eq(bay.used, 2)
+
+
 func test_optional_hire_works_through_a_pile_with_the_beam_still_on_the_street(job: String = use_parameters(["hex3", "hex10"])) -> void:
 	yard.interactables = Interactables.new()
 	yard.add_child(yard.interactables)

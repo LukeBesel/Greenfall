@@ -329,6 +329,14 @@ A fresh 4× replay after the button fix used the same 320 ms delay. It left the 
 
 The [Fairground test](../../tests/test_sphere_move.gd) replays the pad to the east bale, its return and a clear road. Compare a stock and a fully upgraded Haul Bug at 1×, 4× and 8×. The whole body should pass the back and sides of the Bay and reach the target. The nearest post once steered the driver into the back wall. In the live yard, watch two or more trips with other workers crossing the same space.
 
+At Landing Yard, buy Carry Stack and bring one bale to the middle
+of the Bot Bay pad. Leave a second bale at the controls. **E** should
+open the Bay with the first bale still in hand. Step 1.8 m to the side,
+pick up the second bale and step back to the middle. Opening the Bay
+should keep both bales. Close the panel and press **Q** to put down
+only the top bale. The [handoff test](../../tests/test_bale_handoff.gd)
+checks the prompt and the action at each position.
+
 Start again at Landing Yard. Check the open end of the Bay as a worker rolls out, then check after a reload. Build the Locker at another base while a robot is driving past. Its mesh should rise into view with the footprint already reserved. Fly away and back. Check that the crew goes around the parked rocket and takes the short route once the pad is empty.
 
 ### Earlier opening runs

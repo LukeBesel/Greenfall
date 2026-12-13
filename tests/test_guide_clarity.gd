@@ -751,6 +751,9 @@ func test_early_purchases_keep_their_row_until_the_last_bale_sells(job: String =
 class HireYard extends World:
 	var interactables := Interactables.new()
 
+	func interact_prompt(p: Patch) -> String:
+		return interactables.prompt(p.global_position, p.prompt_bill)
+
 	func try_interact(p: Patch) -> void:
 		interactables.try_use(p.global_position)
 
@@ -804,8 +807,16 @@ func test_funded_first_scoopie_waits_for_empty_hands_before_marking_the_bay() ->
 	assert_eq(ob.step_price(), price)
 	controls.interact = true
 	lumi._handle_interact()
-	assert_false(bay.opened, "the button places a bale instead of opening the Bay")
+	assert_true(bay.opened, "a deliberate stop at the console can open the Bay before selling")
+	assert_eq(lumi.carried.size(), 2)
+	assert_eq(ob.guide_target(), w.depot.global_position, "the delivery remains the next job")
+	bay.opened = false
+	lumi.position += Vector3.RIGHT * 2.0
+	controls.interact = true
+	lumi._handle_interact()
+	assert_false(bay.opened, "outside the center, interact still places the top bale")
 	assert_eq(lumi.carried.size(), 1)
+	lumi.position = bay.stand_point()
 	assert_eq(Objectives.texts(ob.current())[1], tr("Carry your bale to the scale by the bin."))
 	assert_eq(ob.guide_target(), w.depot.global_position)
 	lumi.carried.clear()

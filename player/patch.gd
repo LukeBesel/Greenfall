@@ -1394,8 +1394,18 @@ func _bench_first(bale: JunkCube = null) -> bool:
 ## Juno led us here. The rim stays within pickup range even of a bale
 ## sitting exactly on the console. Test the same live entry as try_use.
 func _at_bay_controls() -> bool:
-	if not world or not carried.is_empty():
+	if not world or not world.is_inside_tree():
 		return false
+	if not carried.is_empty():
+		# Hauling checks the prompt every frame. Skip the full interaction
+		# registry on the walk to the scale, allowing for deck height.
+		var nearby := false
+		for node: Node in world.get_tree().get_nodes_in_group("bot_bay"):
+			if node is BotBay and node.visible and global_position.distance_squared_to(node.stand_point()) < 3.2 * 3.2:
+				nearby = true
+				break
+		if not nearby:
+			return false
 	var ia := world.get("interactables") as Interactables
 	if not ia:
 		return false
@@ -1432,7 +1442,7 @@ func pickup_target() -> JunkCube:
 
 ## Keep the stack at the controls. The dedicated drop button still works.
 func _carry_prompt() -> String:
-	if Bellford.at_repair_controls(self):
+	if Bellford.at_repair_controls(self) or _at_bay_controls():
 		return world.interact_prompt(self)
 	return OrbitSites.boarding_prompt(world, global_position)
 

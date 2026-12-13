@@ -1144,7 +1144,7 @@ msgstr "[ŠŢŔÉÀĶ ~]"
 msgid "BALE READY"
 msgstr "[BÀĻÉ ŔÉÀÐÝ ~]"
 
-#: player/patch.gd:1492 player/patch.gd:1513
+#: player/patch.gd:1502 player/patch.gd:1523
 msgid "Found: %s"
 msgstr "[Fôûñð: %s ~]"
 
