@@ -328,8 +328,7 @@ func _watch_sites(g: Object) -> void:
 	var add: Callable = func(i: int, p: SitePrefab) -> void:
 		if p == null or crew == null:
 			return
-		var circ: Array = SphereObstacles.circles(p, crew.surface)
-		crew.set_obstacles("site%d" % i, circ)
+		_on_site_rebuilt(i, p)
 		if not p.rebuilt.is_connected(_on_site_rebuilt.bind(i, p)):
 			p.rebuilt.connect(_on_site_rebuilt.bind(i, p))
 	sm.site_built.connect(add)
@@ -340,8 +339,40 @@ func _watch_sites(g: Object) -> void:
 
 
 func _on_site_rebuilt(i: int, p: SitePrefab) -> void:
-	if crew != null and is_instance_valid(p):
-		crew.set_obstacles("site%d" % i, SphereObstacles.circles(p, crew.surface))
+	if crew == null or not is_instance_valid(p):
+		return
+	if p.planet_id == "verdance" and p.content:
+		for site in p.content.get_children():
+			if site is VerdanceSite and site.dressing:
+				_watch_dressing(i, p, site.dressing)
+				return
+	crew.set_obstacles("site%d" % i, SphereObstacles.circles(p, crew.surface))
+
+
+## A live wake swaps the ruined sign for open ground without rebuilding the site.
+## Keep the surrounding town's circles in their original steering order.
+func _watch_dressing(i: int, p: SitePrefab, dressing: StreetDressing) -> void:
+	var before: Array[Node] = []
+	var after: Array[Node] = []
+	var reached := false
+	for body in p.find_children("*", "StaticBody3D", true, false):
+		if dressing.is_ancestor_of(body):
+			reached = true
+		elif reached:
+			after.append(body)
+		else:
+			before.append(body)
+	var update := _refresh_dressing.bind(i, p, dressing, SphereObstacles.for_bodies(p, crew.surface, before), SphereObstacles.for_bodies(p, crew.surface, after))
+	if not dressing.solids_changed.is_connected(update):
+		dressing.solids_changed.connect(update)
+	update.call()
+
+
+func _refresh_dressing(i: int, p: SitePrefab, dressing: StreetDressing, before: Array, after: Array) -> void:
+	if not is_instance_valid(crew) or not is_instance_valid(p):
+		return
+	var bodies := dressing.find_children("*", "StaticBody3D", true, false)
+	crew.set_obstacles("site%d" % i, before + SphereObstacles.for_bodies(p, crew.surface, bodies) + after)
 
 
 func save_crew() -> Dictionary:

@@ -12,6 +12,8 @@ extends Node3D
 ## one body per level layer, switched off while the layer is hidden. The yard has no fence any
 ## more (the owner's playtest: it boxed Lumi in at the start and had no hitbox).
 
+signal solids_changed
+
 ## [v8bld] Visibility-range margins: with the fade off a margin is hysteresis (shown again only
 ## MARGIN m inside the end, hidden MARGIN m past it), so a prop at its range edge doesn't flicker on
 ## and off as the camera swings round Lumi on its arm (up to 26 m).
@@ -311,6 +313,7 @@ func _begin(nm: String) -> void:
 ## Shows the layers for hub level `l`. Live (animate): new layers rise out of the slab with
 ## sparkles, the ruin sinks away in a puff of dust, paint freshens, neon and seams light up.
 func set_level(l: int, animate: bool) -> void:
+	var old_level := level
 	level = clampi(l, 1, 5)
 	if is_instance_valid(_lm_node):  # [v6yard] the landmark wakes with the hub
 		var previous_solids := _lm_node.data.solids
@@ -357,6 +360,8 @@ func set_level(l: int, animate: bool) -> void:
 			tw.tween_callback(node.queue_free if level > r.y else node.hide)
 	_apply_surface(animate)
 	set_process(level >= 4)
+	if _built and old_level != level:
+		solids_changed.emit()
 
 
 ## [world3] A layer that arrives in play: its lamps, bulbs and tubes stutter on (the layer's own

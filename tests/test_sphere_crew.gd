@@ -361,6 +361,62 @@ func test_site_colliders_become_obstacles_and_blocked_cells() -> void:
 	assert_false(crew._inside_building(crew.surface.up_at(stand)), "scoops a piece under a wall from outside")
 
 
+## The real far-yard sign and pole layers between two permanent street props.
+func _sign_site(crew: SphereCrew, level: int) -> SitePrefab:
+	var p: SitePrefab = add_child_autofree(SitePrefab.new())
+	p.planet_id = "verdance"
+	p.global_transform = Transform3D(SphereGrid.frame(_g5.centers[100]), crew.focus.global_position)
+	p.content = Node3D.new()
+	p.content.name = "Content"
+	p.add_child(p.content)
+	PropColliders.add_cyl(PropColliders.body(p.content, "West"), Vector3(-18, 0, 0), 0.4, 2.0)
+	var town := VerdanceSite.new()
+	p.content.add_child(town)
+	var d := StreetDressing.new()
+	town.dressing = d
+	town.add_child(d)
+	d.layout = CityLayout.new(4471, CityLayout.PITCH)
+	d.district = "Fairground"
+	d.start_base = false
+	d._cur = d
+	if level == 1:
+		await d._begin("Ruin")
+		d._build_name_sign(true)
+	await d._begin("Salvage")
+	d._build_name_sign(false)
+	await d._begin("Yard")
+	d._build_poles()
+	d.set_level(level, false)
+	d._built = true
+	PropColliders.add_cyl(PropColliders.body(p.content, "East"), Vector3(18, 0, 0), 0.4, 2.0)
+	return p
+
+
+func test_crew_clears_the_fallen_sign_during_a_live_yard_wake() -> void:
+	var crew: SphereCrew = _world(false).crew
+	var crews: OrbitCrews = autofree(OrbitCrews.new())
+	crews.crew = crew
+	var fresh := await _sign_site(crew, 2)
+	var p := await _sign_site(crew, 1)
+	var d := (p.content.get_child(1) as VerdanceSite).dressing
+	var board := crew.surface.up_at(p.to_global(Vector3(d._sign_x, 0, -CityLayout.YARD_HALF - 0.45)))
+	var pole := crew.surface.up_at(p.to_global(d._pole_tops()[2] * Vector3(1, 0, 1)))
+	crews._on_site_rebuilt(1, p)
+	crew._refresh_swarm_obstacles(0.0)
+	assert_true(crew._inside_building(board), "the broken board hangs down across the opening")
+	assert_false(crew._inside_building(pole), "the hidden yard does not block a route")
+	var asleep := crew._walls_at(100)
+	d.set_level(2, true)
+	crew._refresh_swarm_obstacles(0.0)
+	assert_false(crew._inside_building(board), "clear before the old board finishes fading")
+	assert_true(crew._inside_building(pole), "the new pole is solid even as the art rises")
+	assert_not_same(crew._walls_at(100), asleep)
+	assert_eq(crew._walls_at(100).obstacles, SphereObstacles.circles(fresh, crew.surface))
+	var awake := crew._walls_at(100)
+	d.set_level(2, true)
+	assert_same(crew._walls_at(100), awake, "no repeated invalidation at the same level")
+
+
 func test_far_yard_purchases_block_the_crew_while_both_machines_are_rising() -> void:
 	var saved := [GameState.orbit, GameState.flags, GameState.stats, GameState.currencies]
 	GameState.orbit = {"schema": 1}

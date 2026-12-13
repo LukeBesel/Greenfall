@@ -315,6 +315,19 @@ the Workshop save. All 220 timed presses scored Perfect with no guide
 faults. The run predates the new second-yard preview and the check for
 an unfunded Windpump. It reached the wake with both currencies covered.
 
+## The Fairground sign
+
+Stand in front of the fallen sign as the yard reaches level 2. The
+opening should become a valid crew route when the repair starts, even
+while the old board is fading. The new poles should block the crew
+as soon as they rise. Save, continue and check the same opening.
+
+The [crew test](../../tests/test_sphere_crew.gd) builds the Fairground
+sign and poles between two permanent obstacles. It checks the nearby
+steering map and compares the distant crew’s obstacle list with a yard
+built directly at level 2. Asking for the same level twice should leave
+the cached map alone.
+
 ## Gantry Works
 
 Before the repair, pass the dropped cassette on either side and keep

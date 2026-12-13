@@ -2,6 +2,10 @@
 
 ## Active route · December 11–13
 
+Watch the [Fairground sign](qa/block_repairs.md#the-fairground-sign)
+as the yard wakes. Check that the next hauler can take the opening
+without waiting for a reload.
+
 On a slower Mac, repeat the [Continue check with three loaded Haul Bugs](qa/verdance_reach.md#sales-on-the-first-playable-frame)
 on the branch. Check the saved balance before the first delivery and
 listen for each sale. The 8× headless replay had three sales after the

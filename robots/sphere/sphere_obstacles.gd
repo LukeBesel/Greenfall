@@ -15,12 +15,19 @@ const STEP_M: float = 3.0
 
 ## [[dir, radius_m], ...] for the solid shapes under `root` (a SitePrefab), in world space.
 static func circles(root: Node3D, surface: SphereSurface, step_m: float = STEP_M) -> Array:
+	return for_bodies(root, surface, root.find_children("*", "StaticBody3D", true, false), step_m)
+
+
+## Keep the same site frame and extent when only the yard's movable props change.
+static func for_bodies(root: Node3D, surface: SphereSurface, bodies: Array[Node], step_m: float = STEP_M) -> Array:
 	var out: Array = []
 	var yard := root as SitePrefab
 	var sliced: StaticBody3D = yard.body if yard and yard.planet_id == "ochre" else null
 	var walls: Dictionary = {}
-	for b: Node in root.find_children("*", "StaticBody3D", true, false):
-		for c: Node in (b as Node).get_children():
+	for b: StaticBody3D in bodies:
+		if b.collision_layer == 0 and b.has_meta("layer_on"):
+			continue  # PropColliders.set_active switches the whole layer off before it fades.
+		for c: Node in b.get_children():
 			var cs: CollisionShape3D = c as CollisionShape3D
 			if cs == null or cs.shape == null or cs.disabled:
 				continue
