@@ -4,8 +4,9 @@
 
 Development resumed after the Mac walkthrough. The current source is on
 [LukeBesel/Greenfall · codex/planet-one](https://github.com/LukeBesel/Greenfall/tree/codex/planet-one).
-The previous packaged Mac checkpoint is [87d63ab9](https://github.com/LukeBesel/Greenfall/commit/87d63ab92561f515ca6751643f5ea63b184a94c5).
-Build from the branch tip for the newer navigation work. The [Dec 9 notes](HANDOFF_2026-12-09.md)
+The latest private Mac update targets [44d7c690](https://github.com/LukeBesel/Greenfall/commit/44d7c690b32263c3a212d26f6b825bfb4f56887c).
+It includes the navigation, loading, settings, crew art and music changes below.
+Apply it to the **original eac1c823** app. Keep the resulting copy separate and back up saves before testing. The [Dec 9 notes](HANDOFF_2026-12-09.md)
 are historical. Their branch, update script and integration instructions are obsolete here.
 
 ## Start here · Garden Row
@@ -69,6 +70,8 @@ and after resuming a save. No native Mac build or visual confirmation for this p
 
 **First CD and old saves.** Sunbaked starts as before. Morning Shift now joins it and Greenfall in the early shuffle, including on Continue. This bonus track does not consume a second pickup or unlock the Music upgrade. The shared music director now treats deleted listeners and decks as absent after a scene change. A combined test run caught a stale listener from a different suite. All 73 tests then passed across music rules, Tunes, picker, scratched CDs, secrets and profile rewards. Verify the three tracks on a real early save and check audio between yards. Still teach the difference between permanent CDs, one-play discs and Juno’s portable player in the game.
 
+**Mac update 44d7c690.** The ZIP passed integrity and shell checks. The pack step rejected a mismatched input and rebuilt SHA-256 `fcc0898019c1956d729d2a63c4adf51e856a4ad42a3005a0a76257fc86e8e21a` from the original. The same pack ran in Godot 4.7.2 Linux release headless with cached geometry, fresh Verdance and intro skipped. Loader ready in 14.18 s, longest reported frame 424 ms during build. Six gameplay performance samples followed and exit was clean. Profile the build stage on native Mac with a cold cache. Finder selection, codesign, Metal rendering, live sound and Continue from the actual Garden Row save remain unverified.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include
@@ -106,8 +109,8 @@ For each change, record the original case, other cases checked, results and unte
   Use a larger machine for a new desktop build.
 - In this exact old checkout `origin/int/merge-all` is a stale upstream. Local
   history used separate GitHub snapshots to avoid exposing a private email.
-  Local `97616853` and GitHub `87d63ab9` have the same tree
-  `b4b83bfdaa5576a7b8f2774c92ef034f0bcfbca9`. Compare trees, not commit IDs.
+  Local `2f39605b` and GitHub `44d7c690` have the same tree
+  `dec15105849dba7df94add3b649d8c0a5416797b`. Compare trees, not commit IDs.
   Start new work from the live GitHub branch in a clean directory. Never reset
   someone else's checkout. Use a GitHub-approved author address for future pushes.
 - Prior helper findings and assignments live on [issue 98](https://github.com/LukeBesel/Greenfall/issues/98).
@@ -191,6 +194,7 @@ from source with the matching templates. Use `export_presets.cfg` presets
 | File | Contents |
 |---|---|
 | Greenfall-Mac-eac1c823.zip | Standalone universal app for Apple silicon and Intel, ad hoc signed |
+| Greenfall-Mac-eac1c823-to-44d7c690.zip | Latest cumulative walkthrough update. Choose the original app, even after installing earlier patches |
 | Greenfall-Mac-eac1c823-to-87d63ab9.zip | Optional update for that exact original, includes the flight fix. Supersedes the 2de891e2 update |
 | Greenfall-491b38d6.zip | Earlier Windows and Linux playtest with a shared PCK. Re-export for the latest gameplay |
 | Greenfall-Continue-87d63ab9.zip | Optional private AI handoff with scripted profiles and evidence. Start with START HERE.md |
@@ -248,11 +252,12 @@ These files are separate from the source checkout.
 
 ```text
 1cdf88d155aa3582950007f6af33ea50107217542414cbb40d573120221a7438  Greenfall-Mac-eac1c823.zip
+e51266f0132af34426a227bb273d719ac2099ea0ca8ac7dc95c7a82c80786d09  Greenfall-Mac-eac1c823-to-44d7c690.zip
 ce015149aabf8ca883ced405cdb19550dddf9312fd7790fe95d010752c4b5131  Greenfall-Mac-eac1c823-to-87d63ab9.zip
 290bf2f0c968568c79b79e62da55a4fc4c21e54c0b08ac46524e33ff57f7e776  Greenfall-491b38d6.zip
 ```
 
-The final 87d63ab9 pack repeated the 4× round trip from the earned
+The earlier 87d63ab9 pack repeated the 4× round trip from the earned
 flight335 checkpoint in the Linux release runtime. All 38 workers kept
 their names, slots, models, jobs, tiers and homes. The map and save both
 showed 1,338 of 8,727 eligible blocks. The guide audit found zero faults.
