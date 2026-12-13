@@ -121,7 +121,8 @@ func mouth_world() -> Vector3:
 
 
 func _physics_process(delta: float) -> void:
-	if world and world.get("launching") == true:
+	# Continue restores deliveries before the loading screen has faded.
+	if Loader.active or (world and world.get("launching") == true):
 		return
 	_t += delta
 	_needle_t = maxf(0.0, _needle_t - delta * 0.8)

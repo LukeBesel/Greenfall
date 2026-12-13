@@ -202,6 +202,14 @@ func test_loose_delivery_waits_for_an_aborted_launch_before_paying() -> void:
 	assert_false(bale.claimed)
 	assert_true(GameState.get_currency("cubes").is_zero())
 	yard.launching = false
+	var previous := Loader.active
+	Loader.active = true
+	for i in 80:
+		pad._physics_process(0.1)
+	Loader.active = previous
+	assert_eq(pad.cashed, 0, "the screen is still covering the incoming yard")
+	assert_false(bale.claimed)
+	assert_true(GameState.get_currency("cubes").is_zero())
 	pad._physics_process(0.1)
 	pad._physics_process(0.1)
 	assert_eq(pad.cashed, 1)

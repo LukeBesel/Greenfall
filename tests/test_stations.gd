@@ -261,6 +261,17 @@ func test_no_machine_advances_after_the_departure_save_and_a_cancel_resumes_once
 	assert_true(GameState.get_currency("cubes").is_zero())
 	assert_true(GameState.get_currency("parts").is_zero())
 	yard.launching = false
+	var previous := Loader.active
+	Loader.active = true
+	for i in 80:
+		for machine: Node in [s.baler, s.conveyor, s.recycler]:
+			machine._physics_process(0.1)
+	Loader.active = previous
+	assert_eq(s.baler.press_progress(), 0.0)
+	assert_eq(s.conveyor.distance, 0.0)
+	assert_eq(s.recycler.queue.size(), 1, "even an overdue load waits for the yard to appear")
+	assert_true(GameState.get_currency("cubes").is_zero())
+	assert_true(GameState.get_currency("parts").is_zero())
 	for machine: Node in [s.baler, s.conveyor, s.recycler]:
 		machine._physics_process(0.1)
 		machine._physics_process(0.1)

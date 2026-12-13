@@ -2,6 +2,11 @@
 
 ## Active route · December 11–13
 
+On a slower Mac, repeat the [Continue check with three loaded Haul Bugs](qa/verdance_reach.md#sales-on-the-first-playable-frame)
+on the branch. Check the saved balance before the first delivery and
+listen for each sale. The 8× headless replay had three sales after the
+screen cleared and matched the uninterrupted total.
+
 On the [last street](qa/verdance_reach.md#finishing-the-survey-with-98-workers),
 compare from 95% with and without the new priority for counted streets. Check that spare cleaners still sell scrap beyond the boundary.
 Walk the four pier entrances and check the glass on repaired cars at street level.

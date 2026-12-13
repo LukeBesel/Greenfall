@@ -180,6 +180,21 @@ The [fork test](../../tests/test_crew_handoff.gd) advances a loaded driver for e
 
 A headless 4× controller replay from the earned 15% save checked 43 frames of the ascent from Verdance. Crew sales held steady until the loader. All 38 workers retained their identities, jobs, bases and tiers through immediate return. The same prepaid Scoopie went from 76.67% on boarding to 84.00% at touchdown and 84.44% when the controls returned. The next job was 16% clean.
 
+### Sales on the first playable frame
+
+Use the [three-hauler check](https://github.com/LukeBesel/Greenfall/tree/569d19dd85df6e872c2040035393ebd3fabb1d68/tools/claude)
+with a separate profile. Run the save step with `--vd31-ring=1` and
+load at 8×. The probe stages three Haul Bugs with six bales each.
+Check the first playable balance against the value on disk. Let each
+driver sell once, then compare the total with the uninterrupted run.
+
+The December 13 headless replay showed 0.00 cubes on disk and on the
+first playable frame (642). The first pair sold on frame 654 and the
+last on 667. Both runs paid 1,144.69 cubes for three full loads. No
+payment arrived under the loading screen. The fork and scale tests
+also hold the incoming yard under cover for eight seconds. Before the
+fix, both paid during that interval.
+
 ## One Part short of Mk V
 
 With six main bases awake and the survey complete, check the last Part with the [drive tests](../../tests/test_last_verdance.gd). Give Lumi the drive's exact cube price and one fewer Part than the bill. A first clear can pay Parts even beyond the normal 14-ring search. A previously paid block cannot. Clear the last local block, then check the named yard, rocket prompt and initial destination selection. Once there, follow Juno to fresh ground. As soon as crew income covers the drive, the rocket becomes the destination again.

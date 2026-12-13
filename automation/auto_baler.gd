@@ -146,7 +146,7 @@ func _output_blocked() -> bool:
 
 
 func _physics_process(delta: float) -> void:
-	if stations and stations.departing():
+	if stations and stations.processing_held():
 		return
 	_clock += delta
 	match phase:

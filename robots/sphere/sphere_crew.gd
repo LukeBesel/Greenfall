@@ -1700,7 +1700,8 @@ func _process(delta: float) -> void:
 ## are stepped every far_every seconds; demotion and promotion with hysteresis.
 func tick(delta: float) -> void:
 	# After the pad save, the outgoing world's receipts can no longer be saved.
-	if world and world.get("launching") == true:
+	# Continue restores deliveries before the loading screen has faded.
+	if Loader.active or (world and world.get("launching") == true):
 		return
 	_t += delta
 	_talk_t -= delta

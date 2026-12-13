@@ -1722,7 +1722,16 @@ func test_haul_bug_lifts_lumis_bale_then_sells_once_after_a_mid_trip_reload() ->
 	yard.launching = false
 	crew.focus.global_position = crew.surface.ground(grid.centers[HOME])
 	crew.from_dict(crew.to_dict())
-	crew.run_far(30.0, 0.5)
+	var previous := Loader.active
+	Loader.active = true
+	for i in 80:
+		crew.tick(0.1)
+	Loader.active = previous
+	assert_eq(crew.cashed, 0.0, "Continue must show the yard before the first sale")
+	assert_eq(crew.units[0].carry.size(), 1, "keep the saved load on the forks")
+	assert_eq(GameState.get_currency("cubes").to_float(), 0.0)
+	for i in 60:
+		crew.tick(0.5)
 	var expected: float = 20.0 * yard.depot.sell_factor()
 	assert_almost_eq(float(crew.hub_log.get(AWAY, {}).get("cubes", 0.0)), expected, 0.001)
 	assert_almost_eq(GameState.get_currency("cubes").to_float(), expected, 0.001)
