@@ -81,6 +81,12 @@ no three-second stalls and two sales back home. Lumi covered 1,621 m.
 The card measured 1,805 m to the pad at the start. Entering the town
 counts as arrival before reaching the pad itself.
 
+The same controller continued cleanup at 4×, installed the local bench
+and Bay, and hired both robots. The driver sold the first load for 1.69
+cubes. At 52.3 game minutes the Windpump was working, the new crew had
+made six sales, and the rocket was the active job. The profile saved with
+18,873 cubes and 1,658 Parts. This route used the earlier wake gift rules.
+
 ### On the way to the scale
 
 1. Carry a bale from the east bank with the Wend open. Follow Juno to the ramp, cross and watch the target return to the scale. Repair an east-bank outpost and repeat nearby. The working local scale should win.

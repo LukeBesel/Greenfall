@@ -609,6 +609,18 @@ The initial manual attempt stopped 55 m from the Fairground workbench. The walke
 
 The new drive check records time when the active order would be affordable except for the reserve. Use `--walk-opening-drive=first --walk-opening-fabricator --walk-opening-arms` on a copy of the builder’s sixth repair. The check starts after loading Verdance and stops before opening the flight. It verifies the full drive balance after each automatic payment. A manual purchase can still draw down those savings.
 
+#### What a landmark pays
+
+A wake gift is a one-time award. Previously it also counted as a sale
+for the next minute and raised the production floor used for event and
+request rewards. On the December 13 [campaign check](../tests/test_campaign_parts.gd)
+a crew sold 6,000 cubes over 50 seconds. Signal Heights then awarded
+12,000 cubes. The wallet and lifetime earnings reached 18,000. Production
+remained 6,000 and the 30-second quote stayed at 3,600 through Continue.
+After the sale aged out, the 90-second quote returned to its 40-cube floor.
+These figures come from a controlled test. Existing saves retain prior
+income history. The change applies to new gifts.
+
 #### First reserve hold
 
 On the same builder route, the first automatic payment after the sixth repair waited 122.7 game seconds behind protected savings. Crew sales continued. At 6% the wallet held 1,219,917 cubes and 2,756 Parts. The player could already afford the 1,200,000-cube and 300-Part drive. The remaining requirement was restoration.

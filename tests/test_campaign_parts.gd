@@ -360,6 +360,8 @@ func test_garden_row_gift_releases_only_the_overlapping_paid_project(running: bo
 	var paid := GameState.get_currency("cubes").to_float()
 	var gift: Dictionary = HubPlan.entry("verdance", 9).gift
 	HubPlan.grant(gift)
+	_check(float(gift.parts))
+	assert_eq(GameState.production_earnings(), 50000.0)
 	var refunded := paid + float(gift.cubes) + Research.cost("wild_mint").to_float()
 	assert_almost_eq(GameState.get_currency("cubes").to_float(), refunded, 0.00001)
 	assert_almost_eq(BigNum.from_serialized(GameState.stats.cubes_earned_total).to_float(),
@@ -702,6 +704,27 @@ func test_old_yard_cannot_replace_another_profiles_growth_xp() -> void:
 	level._process(LumiLevel.POLL_S)
 	assert_eq(int(LumiLevel.state().total), LumiLevel.xp_for("bloomed"))
 	level.free()
+
+
+func test_signal_mast_gift_keeps_rain_and_request_prices_based_on_sales_after_continue() -> void:
+	GameState._clock = 0.0
+	GameState.add_crew_sale(BigNum.from_float(6000.0))
+	GameState._clock += 50.0
+	var rain: Dictionary = WorldEvents.def("rain_shower").reward
+	var quote := WorldEvents.progress_cubes(float(rain.income_s))
+	assert_eq(quote, 3600.0)
+	HubPlan.grant(HubPlan.entry("verdance", 8).gift)
+	assert_eq(WorldEvents.progress_cubes(float(rain.income_s)), quote)
+	assert_true(SaveManager.save_game(false))
+	_use(1)
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), 18000.0, 0.00001)
+	assert_almost_eq(BigNum.from_serialized(GameState.stats.cubes_earned_total).to_float(), 18000.0, 0.00001)
+	assert_eq(GameState.production_earnings(), 6000.0)
+	assert_eq(GameState.income_rate(), 120.0)
+	assert_eq(GameState.crew_sale_rate(), 120.0)
+	assert_eq(WorldEvents.progress_cubes(float(rain.income_s)), quote)
+	GameState._clock += 10.1
+	assert_eq(WorldEvents.progress_cubes(90.0), 40.0, "the sale expired and the gift did not raise the floor")
 
 
 func test_event_and_level_awards_pay_once_without_feeding_the_next_quote() -> void:

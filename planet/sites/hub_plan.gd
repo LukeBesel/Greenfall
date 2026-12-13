@@ -424,10 +424,14 @@ static func grant(gift: Dictionary) -> Array[String]:
 		if float(gift.get(c, 0.0)) > 0.0:
 			pay[c] = float(gift[c])
 	if not pay.is_empty():
-		GameState.add_all(pay)
 		if pay.has("cubes"):
+			# A landmark gift counts toward lifetime earnings. Keep it out
+			# of the production rate and floor used for events and requests.
+			GameState.award_scaled_cubes(float(pay["cubes"]))
 			# TRANSLATORS: a gift of the planet's money: {amount} is a number, {money} the money by name (Cubes, Glass, Salt, Ice, Ingots).
 			out.append(TranslationServer.translate("+{amount} {money}").format({"amount": BigNum.from_float(float(pay["cubes"])).format(), "money": Currencies.local_name()}))  # [planets-money]
+			pay.erase("cubes")
+		GameState.add_all(pay)
 		if pay.has("parts"):
 			out.append(TranslationServer.translate("+%d Parts") % int(pay["parts"]))
 		if pay.has("seeds"):

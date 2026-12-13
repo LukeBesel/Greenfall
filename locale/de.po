@@ -816,23 +816,23 @@ msgid "Signal: %d of %d bases"
 msgstr "Signal: %d von %d Basen"
 
 #. a gift of the planet's money: {amount} is a number, {money} the money by name (Cubes, Glass, Salt, Ice, Ingots).
-#: planet/sites/hub_plan.gd:430
+#: planet/sites/hub_plan.gd:432
 msgid "+{amount} {money}"
 msgstr "+{amount} {money}"
 
-#: planet/sites/hub_plan.gd:432
+#: planet/sites/hub_plan.gd:436
 msgid "+%d Parts"
 msgstr "+%d Teile"
 
-#: planet/sites/hub_plan.gd:434
+#: planet/sites/hub_plan.gd:438
 msgid "+%d Seeds"
 msgstr "+%d Samen"
 
-#: planet/sites/hub_plan.gd:438
+#: planet/sites/hub_plan.gd:442
 msgid "New: %s"
 msgstr "Neu: %s"
 
-#: planet/sites/hub_plan.gd:442
+#: planet/sites/hub_plan.gd:446
 msgid "New Lumi design: %s"
 msgstr "Neues Lumi-Design: %s"
 
