@@ -1863,23 +1863,23 @@ msgstr "Camina hasta el cohete en la plataforma de lanzamiento y pulsa [%s] para
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "Celdas de energía recargando: %s. Las mejoras del cohete las recargan más rápido."
 
-#: scenes/slice_orbit.gd:524 ui/objective_card.gd:802
+#: scenes/slice_orbit.gd:515 ui/objective_card.gd:802
 msgid "Milestone: %d hexes clean!"
 msgstr "Hito: ¡%d hexágonos limpios!"
 
-#: scenes/slice_orbit.gd:604 systems/camp/camp.gd:210 tools/orbit_roundtrip.gd:569
+#: scenes/slice_orbit.gd:595 systems/camp/camp.gd:210 tools/orbit_roundtrip.gd:569
 msgid "E   Fix the workbench"
 msgstr "E   Arreglar el banco de trabajo"
 
-#: scenes/slice_orbit.gd:604 systems/camp/camp.gd:211 ui/hud.gd:909
+#: scenes/slice_orbit.gd:595 systems/camp/camp.gd:211 ui/hud.gd:909
 msgid "E   Open the workbench"
 msgstr "E   Abrir el banco de trabajo"
 
-#: scenes/slice_orbit.gd:1209
+#: scenes/slice_orbit.gd:1200
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "Las mejoras necesitan un banco de trabajo. Vuelve a la base."
 
-#: scenes/slice_orbit.gd:1309 systems/camp/camp.gd:256
+#: scenes/slice_orbit.gd:1300 systems/camp/camp.gd:256
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "¡Banco de trabajo arreglado! Pulsa %s en él para comprar mejoras."
 
@@ -2745,7 +2745,7 @@ msgstr "Vuela a la Calle de los Jardines"
 msgid "Take your rocket to Garden Row. The Windpump has a spare lift coil."
 msgstr "Vuela a la Calle de los Jardines. La bomba de viento tiene una bobina de elevación de repuesto."
 
-#: story/objectives.gd:3748 story/objectives.gd:3801 story/waypoint_badge.gd:119
+#: story/objectives.gd:3748 story/objectives.gd:3801 story/waypoint_badge.gd:121
 msgid "%d m"
 msgstr "%d m"
 

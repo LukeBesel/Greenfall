@@ -1854,23 +1854,23 @@ msgstr "発射台のロケットまで歩いて、[%s]を押して行き先を�
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "エネルギーセル充電中：%s。ロケットのアップグレードで充電が速くなる。"
 
-#: scenes/slice_orbit.gd:524 ui/objective_card.gd:802
+#: scenes/slice_orbit.gd:515 ui/objective_card.gd:802
 msgid "Milestone: %d hexes clean!"
 msgstr "マイルストーン：きれいなヘックス %d 個！"
 
-#: scenes/slice_orbit.gd:604 systems/camp/camp.gd:210 tools/orbit_roundtrip.gd:569
+#: scenes/slice_orbit.gd:595 systems/camp/camp.gd:210 tools/orbit_roundtrip.gd:569
 msgid "E   Fix the workbench"
 msgstr "E   作業台を直す"
 
-#: scenes/slice_orbit.gd:604 systems/camp/camp.gd:211 ui/hud.gd:909
+#: scenes/slice_orbit.gd:595 systems/camp/camp.gd:211 ui/hud.gd:909
 msgid "E   Open the workbench"
 msgstr "E   作業台を開く"
 
-#: scenes/slice_orbit.gd:1209
+#: scenes/slice_orbit.gd:1200
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "アップグレードには作業台が必要。基地に戻ろう。"
 
-#: scenes/slice_orbit.gd:1309 systems/camp/camp.gd:256
+#: scenes/slice_orbit.gd:1300 systems/camp/camp.gd:256
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "作業台が直った！そばで %s を押してアップグレードを買おう。"
 
@@ -2736,7 +2736,7 @@ msgstr "ガーデン通りへ飛ぼう"
 msgid "Take your rocket to Garden Row. The Windpump has a spare lift coil."
 msgstr "ロケットでガーデン通りへ。風力ポンプに予備の浮上コイルがあるよ。"
 
-#: story/objectives.gd:3748 story/objectives.gd:3801 story/waypoint_badge.gd:119
+#: story/objectives.gd:3748 story/objectives.gd:3801 story/waypoint_badge.gd:121
 msgid "%d m"
 msgstr "%d m"
 

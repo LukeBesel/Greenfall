@@ -63,7 +63,7 @@ static func clear_position(at: Vector2, frame: Rect2, panels: Array[Rect2]) -> V
 	return best
 
 
-func track(cam: Camera3D, point: Vector3, bench: bool, alpha: float, swell: float = 0.0, hud: HUD = null, metres: float = 0.0) -> void:
+func track(cam: Camera3D, point: Vector3, bench: bool, alpha: float, swell: float = 0.0, hud: HUD = null, metres: float = 0.0, reserved := Rect2()) -> void:
 	if cam == null or alpha <= 0.0:
 		clear()
 		return
@@ -75,6 +75,8 @@ func track(cam: Camera3D, point: Vector3, bench: bool, alpha: float, swell: floa
 	var panels: Array[Rect2] = []
 	if hud:
 		panels = hud.guide_panels()
+	if reserved.has_area():
+		panels.append(reserved)
 	var behind := cam.is_position_behind(point)
 	var at := Vector2.ZERO if behind else cam.unproject_position(point)
 	if behind or not rect.has_point(at):
@@ -147,3 +149,34 @@ static func draw_badge(item: CanvasItem, bench: bool, stem: bool = true) -> void
 	else:
 		item.draw_colored_polygon(PackedVector2Array([Vector2(0, -6), Vector2(6, 0),
 			Vector2(0, 6), Vector2(-6, 0)]), LIGHT)
+
+
+## Use a free stretch of the top edge. The mission, wallet and events have priority.
+static func home_slot(view: Rect2, avoid: Array[Rect2]) -> Vector2:
+	for y: float in [36.0, 82.0, 128.0]:
+		for shift: float in [0.0, -140.0, 140.0, -280.0, 280.0, 76.0 - view.size.x * 0.5, view.size.x * 0.5 - 76.0]:
+			var at := Vector2(view.get_center().x + shift, view.position.y + y)
+			var box := Rect2(at - Vector2(68, 22), Vector2(136, 44))
+			if not view.encloses(box):
+				continue
+			var clear := true
+			for panel: Rect2 in avoid:
+				if panel.has_area() and box.intersects(panel):
+					clear = false
+					break
+			if clear:
+				return at
+	return Vector2.INF
+
+
+static func draw_home(item: CanvasItem, font: Font, label: String, direction: Vector2) -> void:
+	const CYAN := Color("#66efff")
+	item.draw_colored_polygon(PackedVector2Array([Vector2(-65,-10),Vector2(-58,-17),Vector2(65,-17),
+		Vector2(65,10),Vector2(58,17),Vector2(-65,17)]), Color(INK, 0.94))
+	item.draw_polyline(PackedVector2Array([Vector2(-54,0),Vector2(-45,-8),Vector2(-36,0)]), CYAN, 2, true)
+	item.draw_polyline(PackedVector2Array([Vector2(-51,0),Vector2(-51,7),Vector2(-39,7),Vector2(-39,0)]), CYAN, 2, true)
+	item.draw_string(font, Vector2(-34, 6), label, HORIZONTAL_ALIGNMENT_CENTER, 69, 16, Color.WHITE)
+	var c := Vector2(47, 0)
+	var side := direction.orthogonal() * 6
+	item.draw_colored_polygon(PackedVector2Array([c + direction * 10, c - direction * 6 + side,
+		c - direction * 3, c - direction * 6 - side]), CYAN)

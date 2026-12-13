@@ -72,6 +72,8 @@ and after resuming a save. No native Mac build or visual confirmation for this p
 
 **Mac update 44d7c690.** The ZIP passed integrity and shell checks. The pack step rejected a mismatched input and rebuilt SHA-256 `fcc0898019c1956d729d2a63c4adf51e856a4ad42a3005a0a76257fc86e8e21a` from the original. The same pack ran in Godot 4.7.2 Linux release headless with cached geometry, fresh Verdance and intro skipped. Loader ready in 14.18 s, longest reported frame 424 ms during build. Six gameplay performance samples followed and exit was clean. Profile the build stage on native Mac with a cold cache. Finder selection, codesign, Metal rendering, live sound and Continue from the actual Garden Row save remain unverified.
 
+**After the Mac package · home bearing.** Follow and Command show a cyan house, heading and ground distance beyond 65 m from the first yard. Suppress near home or when the objective points there. Removed the repeated 250 m physical boards from the game. Godot passed 137 tests across waypoint, journey, clarity, onboarding, overlay keys and crew commands. A fresh headless --walk-journey --walk-journey-only=walk --walk-journey-boost reached Garden Row from 1,870 m, saw the home cue and passed the full-chest and straying checks. This scripted driver knows its destination. Check a real player turning back at Wend Bridge and compare Juno after panning, especially near events and narrow HUD layouts. These edits postdate 44d7c690.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include

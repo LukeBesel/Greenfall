@@ -16,6 +16,9 @@ var _bench_anchor: Variant = null
 var _arrive: float = 0.0
 var _badge: Badge
 var arrow: EdgeArrow
+var _home: Control
+var _home_dir := Vector2.UP
+var _home_label := ""
 static var _all: Array[Waypoint] = []
 
 ## The card can briefly switch targets when the camera moves. Hold for 0.3s
@@ -144,6 +147,12 @@ func _ready() -> void:
 	layer.add_child(_badge.edge)
 	layer.add_child(_badge)
 	arrow = _badge.edge
+	if is_lead():
+		_home = Control.new()
+		_home.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_home.draw.connect(_draw_home)
+		_home.hide()
+		layer.add_child(_home)
 	visible = false
 
 
@@ -218,6 +227,10 @@ func _process(delta: float) -> void:
 	var off: bool = ob is Objectives and (ob as Objectives).guide_off()
 	var has: bool = _settle(delta) and p != null and hud_on and not modal and not yields() and not off
 	var orb: Variant = world.get("orbit") if world else null
+	if _home:
+		_home.hide()
+		if p and hud_on and not modal and not off and orb is SliceOrbit and orb.cam and orb.cam.view == "follow":
+			_track_home(orb, p.global_position, hud as HUD)
 	if orb is SliceOrbit and (orb as SliceOrbit).cam != null and (orb as SliceOrbit).cam.view == "command":
 		has = false  # the map owns guidance at command height
 	if has:
@@ -243,7 +256,8 @@ func _process(delta: float) -> void:
 	var metres := OrbitUp.ground_dist(p.global_position, anchor)
 	if OrbitUp.on_globe() and metres > 80.0:
 		pt = bearing_point(p.global_position, anchor)
-	_badge.track(get_viewport().get_camera_3d(), pt, bench, _alpha * arrive_curve(_arrive / ARRIVE_S), swell, world.get("hud") as HUD, metres if is_lead() and not bench else 0.0)
+	var reserved := Rect2(_home.position - Vector2(68, 22), Vector2(136, 44)) if home_visible() else Rect2()
+	_badge.track(get_viewport().get_camera_3d(), pt, bench, _alpha * arrive_curve(_arrive / ARRIVE_S), swell, world.get("hud") as HUD, metres if is_lead() and not bench else 0.0, reserved)
 
 
 ## [opening-guide] The arrivals' soft curve: 0 before, 1 after, eased in and out between.
@@ -266,3 +280,52 @@ static func edge_point(rect: Rect2, dir: Vector2) -> Vector2:
 	var tx: float = h.x / absf(dir.x) if absf(dir.x) > 1e-6 else INF
 	var ty: float = h.y / absf(dir.y) if absf(dir.y) > 1e-6 else INF
 	return c + dir * minf(tx, ty)
+
+
+## The first yard stays fixed when the nearest site changes along the route.
+static func home_site(orb: SliceOrbit) -> Vector3:
+	if not orb or not orb.sites or not orb.sites.sm or orb.sites.sm.sites.is_empty():
+		return Vector3.ZERO
+	return (orb.sites.sm.sites[0]["transform"] as Transform3D).origin
+
+
+static func home_direction(here: Vector3, home: Vector3, camera: Basis) -> Vector2:
+	var up := here.normalized()
+	var forward := -camera.z.slide(up)
+	if forward.length_squared() < 0.0001:
+		forward = camera.y.slide(up)
+	forward = forward.normalized()
+	var toward := home.slide(up)
+	return Vector2(toward.dot(forward.cross(up)), -toward.dot(forward)).normalized()
+
+
+func home_visible() -> bool:
+	return _home != null and _home.visible
+
+
+func _track_home(orb: SliceOrbit, here: Vector3, hud: HUD) -> void:
+	var home := home_site(orb)
+	var cam := get_viewport().get_camera_3d()
+	if not cam or home == Vector3.ZERO:
+		return
+	var metres := OrbitUp.ground_dist(here, home)
+	if metres < 65.0 or (_target is Vector3 and OrbitUp.ground_dist(_target, home) < 24.0):
+		return
+	_home_dir = home_direction(here, home, cam.global_basis)
+	if _home_dir.is_zero_approx():
+		return
+	var view := get_viewport().get_visible_rect()
+	var avoid: Array[Rect2] = []
+	if hud:
+		avoid = hud.guide_panels()
+	var at := Badge.home_slot(view, avoid)
+	if not at.is_finite():
+		return
+	_home.position = at
+	_home_label = Badge.distance_text(metres)
+	_home.show()
+	_home.queue_redraw()
+
+
+func _draw_home() -> void:
+	Badge.draw_home(_home, _home.get_theme_default_font(), _home_label, _home_dir)

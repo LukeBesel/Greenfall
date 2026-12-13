@@ -526,6 +526,23 @@ func _draw_navigation(cam: Camera3D, surf: SphereSurface, crew: SphereCrew) -> v
 	if not objectives or not objectives.waypoint or objectives.guide_off():
 		return
 	var target: Variant = objectives.waypoint.command_target()
+	var avoid: Array[Rect2] = []
+	for panel: Dictionary in panels:
+		avoid.append(panel.rect.grow(14))
+	var hud := crew.world.get("hud") as HUD
+	if hud:
+		for r: Rect2 in hud.guide_panels():
+			avoid.append(r.grow(14))
+	var home := Waypoint.home_site(crew.world.get("orbit") as SliceOrbit)
+	if home != Vector3.ZERO and OrbitUp.ground_dist(here, home) >= 65.0 and (
+			not target is Vector3 or OrbitUp.ground_dist(target, home) >= 24.0):
+		var slot := Waypoint.Badge.home_slot(Rect2(Vector2.ZERO, size), avoid)
+		var toward := Waypoint.home_direction(here, home, cam.global_basis)
+		if slot.is_finite() and not toward.is_zero_approx():
+			draw_set_transform(slot)
+			Waypoint.Badge.draw_home(self, _font, Waypoint.Badge.distance_text(OrbitUp.ground_dist(here, home)), toward)
+			draw_set_transform(Vector2.ZERO)
+			avoid.append(Rect2(slot - Vector2(68, 22), Vector2(136, 44)))
 	if not target is Vector3:
 		return
 	var metres := OrbitUp.ground_dist(here, target)
@@ -539,13 +556,6 @@ func _draw_navigation(cam: Camera3D, surf: SphereSurface, crew: SphereCrew) -> v
 	if direction.is_zero_approx():
 		direction = Vector2.UP
 	var at: Vector2 = Waypoint.edge_point(frame, direction) if outside else projected
-	var avoid: Array[Rect2] = []
-	for panel: Dictionary in panels:
-		avoid.append(panel.rect.grow(14))
-	var hud := crew.world.get("hud") as HUD
-	if hud:
-		for r: Rect2 in hud.guide_panels():
-			avoid.append(r.grow(14))
 	at = Waypoint.Badge.clear_position(at, frame, avoid)
 	if not at.is_finite():
 		return

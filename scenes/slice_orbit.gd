@@ -27,7 +27,6 @@ extends Node
 ## (--orbit=globe, --orbit=v1) are gone.
 
 const SCHEMA: int = OrbitSave.SCHEMA  # GameState.orbit layout: core/save_orbit.gd
-const CoastMileposts := preload("res://planet/sites/coast_mileposts.gd")
 const GlimHatFinds := preload("res://systems/glim/glim_hat_finds.gd")
 const HEX_MILESTONES: Array[int] = [1, 5, 10, 25, 50, 100, 150, 200, 264]  # slice.gd's, by cell id here
 
@@ -378,14 +377,6 @@ func _build_patch(fresh: bool) -> void:
 	patch.place_on_sphere(g.terrain.ground(spawn_dir), north)
 	patch.detector.field = g.field
 	w.set("patch", patch)
-	if g.terrain.service_clear_m > 0.0:
-		var shore := g._shore_site(g.hubs.size())
-		if shore > 0:
-			var markers := CoastMileposts.new()
-			markers.name = "CoastMileposts"
-			g.add_child(markers)
-			markers.setup(patch, g.terrain, g.grid.centers[hub_cell], g.grid.centers[g.hubs[shore]], shore,
-				func(up: Vector3) -> bool: return g.cells.state[g.grid.cell_at_exact(up)] == OrbitPlanet.WATER)
 	cam.target = patch
 	w.add_child(cam)
 	cam.reset_frame(north)

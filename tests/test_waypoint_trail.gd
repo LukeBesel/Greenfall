@@ -163,3 +163,18 @@ func test_distance_uses_card_units_and_resets_for_local_tools() -> void:
 	assert_eq(w._badge._distance, tr("%d m") % 47)
 	w._badge.track(cam, pt, true, 1.0)
 	assert_eq(w._badge._distance, "")
+
+
+func test_home_tracks_heading_and_yields_to_other_panels() -> void:
+	var here := Vector3.UP * 1800
+	var home := here + Vector3.FORWARD * 140
+	assert_eq(Waypoint.home_direction(here, home, Basis.IDENTITY), Vector2.UP)
+	assert_true(Waypoint.home_direction(here, home, Basis(Vector3.UP, PI / 2)).is_equal_approx(Vector2.RIGHT))
+	assert_true(Waypoint.home_direction(here, home, Basis(Vector3.UP, PI)).is_equal_approx(Vector2.DOWN))
+	assert_true(Waypoint.home_direction(here, home, Basis(Vector3.RIGHT, -PI / 2)).is_equal_approx(Vector2.UP))
+	var screen := Rect2(0,0,960,540)
+	var occupied := Rect2(260,0,440,120)
+	var slot := Waypoint.Badge.home_slot(screen, [occupied])
+	assert_true(screen.has_point(slot))
+	assert_false(occupied.has_point(slot))
+	assert_false(Waypoint.Badge.home_slot(screen, [screen]).is_finite())

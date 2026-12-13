@@ -165,8 +165,8 @@ static func walk_there(so: SliceOrbit, probe_chest: bool = true) -> Dictionary:
 	var use_boost := DevHooks.has("walk-journey-boost")
 	var boosted_s := 0.0
 	var boosted_m := 0.0
-	var boards := so.globe.get_node_or_null("CoastMileposts") as SliceOrbit.CoastMileposts
-	var seen_boards := {}
+	var saw_home := false
+	_check(not so.globe.has_node("CoastMileposts"), "no repetitive distance boards")
 	var last: Vector3 = p.global_position
 	var start_m: float = OrbitUp.ground_dist(p.global_position, pad)
 	var best: float = start_m
@@ -183,8 +183,8 @@ static func walk_there(so: SliceOrbit, probe_chest: bool = true) -> Dictionary:
 	var slow_why: Dictionary = {}
 	print("%s   walking: %.0f m to Garden Row as the crow flies" % [TAG, start_m])
 	while hp_site(os_) != site:
-		if boards and boards.visible and boards.global_position.distance_to(p.global_position) < 25.0:
-			seen_boards[boards._index] = boards._letters[1].text
+		if ob.waypoint and ob.waypoint.home_visible():
+			saw_home = true
 		var dt: float = 3.0 / float(Engine.physics_ticks_per_second) * scale
 		gt += dt
 		if gt > 1500.0:
@@ -270,9 +270,8 @@ static func walk_there(so: SliceOrbit, probe_chest: bool = true) -> Dictionary:
 			await _full_chest(so, pad)
 	Engine.time_scale = old_scale
 	_release()
+	_check(saw_home, "a bearing back to the first yard appeared during travel")
 	if use_boost:
-		if so.globe.terrain.service_clear_m > 0.0:
-			_check(not seen_boards.is_empty(), "road boards on approach: %s" % str(seen_boards.values()))
 		var mean_speed := boosted_m / boosted_s if boosted_s > 0.0 else 0.0
 		var walk_speed := p.stat("move_speed") * p.sphere_motor.speed_mult
 		_check(mean_speed > walk_speed, "boosted %.1f of %.1f travel s, %.0f m at %.2f m/s vs %.2f m/s walking" % [boosted_s, gt, boosted_m, mean_speed, walk_speed])
