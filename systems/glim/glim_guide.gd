@@ -624,8 +624,14 @@ func town_cue(ob: Objectives, d: Dictionary) -> Dictionary:
 		"build":
 			line = tr("I've marked a spot for the %s.") % FarYard.title(str(job["id"]))
 		"wake":
+			var growth := float(Hub.far_cfg().get("sell_growth", 1.0)) if town == "garden_row" else 1.0
 			if repairing:
 				line = tr("Wake the crane. Let's get those plates on our rocket.")
+			elif growth > 1.0:
+				# Preview the change from today's price, even on a return visit
+				# with other trade routes already paying their share.
+				var factor := String.num(growth, 2)
+				line = tr("Wake the Windpump and every bale sells for %s× as much!") % factor
 			else:
 				line = tr("Time to wake the %s. Right this way!") % HubPlan.landmark_name(hp.planet, hp.site)
 	return {"id": cue_id, "text": line}

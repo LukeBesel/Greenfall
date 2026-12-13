@@ -942,7 +942,17 @@ func test_juno_distinguishes_the_windpump_a_diversion_and_an_ordinary_visit() ->
 	sites.purpose = town
 	town.site = card.plan_site(2)
 	var guide := director.guide
-	assert_string_contains(guide.town_cue(card, {"id": "hub_wake_2"}).text, "Windpump")
+	var garden := {"id": "hub_wake_2"}
+	var first := guide.town_cue(card, garden)
+	assert_string_contains(first.text, "Windpump")
+	assert_false(first.text.contains("×"), "the first clear comes before the trade route")
+	var cleaning := town.task
+	town.task = {"do": "wake"}
+	var wake := guide.town_cue(card, garden)
+	assert_ne(wake.id, first.id)
+	assert_string_contains(wake.text, "Windpump")
+	assert_string_contains(wake.text, "3.5×")
+	town.task = cleaning
 	town.site = card.plan_site(3)
 	var task := {"id": "hub_wake_3"}
 	assert_false(guide.town_cue(card, task).text.contains("repair crew"))

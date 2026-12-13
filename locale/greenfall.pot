@@ -2374,11 +2374,11 @@ msgstr ""
 msgid "Bales carried"
 msgstr ""
 
-#: story/launch_jobs.gd:171 systems/glim/glim_guide.gd:774 data/robots.json:types[scoopie].upgrades[1].name
+#: story/launch_jobs.gd:171 systems/glim/glim_guide.gd:780 data/robots.json:types[scoopie].upgrades[1].name
 msgid "Pick-up speed"
 msgstr ""
 
-#: story/launch_jobs.gd:172 systems/glim/glim_guide.gd:791
+#: story/launch_jobs.gd:172 systems/glim/glim_guide.gd:797
 msgid "Try %s at the Bot Bay. It speeds up every Scoopie."
 msgstr ""
 
@@ -2443,7 +2443,7 @@ msgid "Rocket"
 msgstr ""
 
 #: story/objectives.gd:612 story/objectives.gd:909 story/objectives.gd:971
-#: systems/glim/glim_guide.gd:275 systems/glim/glim_guide.gd:577 systems/glim/glim_guide.gd:763
+#: systems/glim/glim_guide.gd:275 systems/glim/glim_guide.gd:577 systems/glim/glim_guide.gd:769
 msgid "Add a Haul Bug here to sell the crew’s bales."
 msgstr ""
 
@@ -4351,11 +4351,15 @@ msgstr ""
 msgid "I've marked a spot for the %s."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:628
+#: systems/glim/glim_guide.gd:629
 msgid "Wake the crane. Let's get those plates on our rocket."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:630
+#: systems/glim/glim_guide.gd:634
+msgid "Wake the Windpump and every bale sells for %s× as much!"
+msgstr ""
+
+#: systems/glim/glim_guide.gd:636
 msgid "Time to wake the %s. Right this way!"
 msgstr ""
 

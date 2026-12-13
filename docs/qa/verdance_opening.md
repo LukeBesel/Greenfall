@@ -87,6 +87,19 @@ cubes. At 52.3 game minutes the Windpump was working, the new crew had
 made six sales, and the rocket was the active job. The profile saved with
 18,873 cubes and 1,658 Parts. This route used the earlier wake gift rules.
 
+Continue at the Windpump with `--walk-opening-gantry` in place of the
+Garden Row flags. The 4× replay paid 2,000 cubes and 100 Parts for the
+rocket, boarded and reached the hard landing at 53.0 game minutes. The
+controller cleared four Gantry blocks, repaired the outpost and fitted
+the plates at 59.7 minutes. It recorded 12 local sales, six home sales
+and zero guide faults. The run checked the assembly, flight and pad
+states headlessly. Check the camera and motion visually in a desktop run.
+
+On the next Garden Row visit with the Windpump still asleep, check
+that Juno's first line asks for one clear. At the final wake step the
+same subtitle slot should explain that bales will be worth 3.5× as much.
+The subsequent lift coil reveal still belongs to the story.
+
 ### On the way to the scale
 
 1. Carry a bale from the east bank with the Wend open. Follow Juno to the ramp, cross and watch the target return to the scale. Repair an east-bank outpost and repeat nearby. The working local scale should win.

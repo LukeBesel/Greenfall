@@ -2379,11 +2379,11 @@ msgstr " m/s"
 msgid "Bales carried"
 msgstr "ベール積載数"
 
-#: story/launch_jobs.gd:171 systems/glim/glim_guide.gd:774 data/robots.json:types[scoopie].upgrades[1].name
+#: story/launch_jobs.gd:171 systems/glim/glim_guide.gd:780 data/robots.json:types[scoopie].upgrades[1].name
 msgid "Pick-up speed"
 msgstr "拾う速度"
 
-#: story/launch_jobs.gd:172 systems/glim/glim_guide.gd:791
+#: story/launch_jobs.gd:172 systems/glim/glim_guide.gd:797
 msgid "Try %s at the Bot Bay. It speeds up every Scoopie."
 msgstr "ボットベイで「%s」を試そう。Scoopieがみんな速くなるよ。"
 
@@ -2448,7 +2448,7 @@ msgid "Rocket"
 msgstr "ロケット"
 
 #: story/objectives.gd:612 story/objectives.gd:909 story/objectives.gd:971
-#: systems/glim/glim_guide.gd:275 systems/glim/glim_guide.gd:577 systems/glim/glim_guide.gd:763
+#: systems/glim/glim_guide.gd:275 systems/glim/glim_guide.gd:577 systems/glim/glim_guide.gd:769
 msgid "Add a Haul Bug here to sell the crew’s bales."
 msgstr "ここでHaul Bugを作って仲間のベールを売ろう。"
 
@@ -4342,11 +4342,15 @@ msgstr "この前哨基地は修理が必要だよ。ついてきて！"
 msgid "I've marked a spot for the %s."
 msgstr "%sを建てる場所に印をつけたよ。"
 
-#: systems/glim/glim_guide.gd:628
+#: systems/glim/glim_guide.gd:629
 msgid "Wake the crane. Let's get those plates on our rocket."
 msgstr "クレーンを動かそう。あの装甲板をロケットに取り付けるよ。"
 
-#: systems/glim/glim_guide.gd:630
+#: systems/glim/glim_guide.gd:634
+msgid "Wake the Windpump and every bale sells for %s× as much!"
+msgstr "風力ポンプを動かすと、どのベールも今の%s倍で売れるよ！"
+
+#: systems/glim/glim_guide.gd:636
 msgid "Time to wake the %s. Right this way!"
 msgstr "%sを目覚めさせよう。こっちだよ！"
 
