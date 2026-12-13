@@ -1,0 +1,40 @@
+[check] tank_hill hub 3 state restored: woken false, level 1, yard yes
+[check] tank_hill chain step 'robot': 1 Scoopie(s) spawned at the hub (SIMULATED)
+[check] tank_hill woken true, level 5
+[check] tank_hill census now: woken true, level 5, built bench,bot_bay, robots 1 [Bolt-0 scoopie t0 work], cubes 600.00, parts 330.00
+[check] tank_hill dressing: landmark water_tower centre (22.87, -44.17), foot radius 5.50, E point (24.98, -37.73) 6.78 m from the centre; Lumi (23.73, -36.89), eye (24.46, -31.11, 3.16 up)
+[check] tank_hill dressing:   solid Base/@StaticBody3D@8358 box (1.1, 2.6, 1.1) at (26.43, -45.50, 1.30): 3.80 m from the landmark's centre, 7.91 m from the E point, layer 32
+[check] tank_hill dressing:   solid Base/@StaticBody3D@8358 box (1.1, 2.6, 1.1) at (24.20, -40.61, 1.30): 3.80 m from the landmark's centre, 2.98 m from the E point, layer 32
+[check] tank_hill dressing:   solid Base/@StaticBody3D@8358 box (1.1, 2.6, 1.1) at (19.31, -42.84, 1.30): 3.80 m from the landmark's centre, 7.63 m from the E point, layer 32
+[check] tank_hill dressing:   solid Base/@StaticBody3D@8358 box (1.0, 1.3, 3.6) at (22.17, -42.63, 0.65): 1.70 m from the landmark's centre, 5.64 m from the E point, layer 32
+[check] tank_hill dressing:   solid Base/@StaticBody3D@8358 box (2.3, 0.6, 1.5) at (21.75, -41.72, 0.30): 2.70 m from the landmark's centre, 5.13 m from the E point, layer 32
+[check] tank_hill dressing:   solid Base/@StaticBody3D@8358 box (1.1, 1.4, 0.7) at (25.48, -38.82, 0.70): 5.95 m from the landmark's centre, 1.20 m from the E point, layer 32
+[check] tank_hill console:   between the eye and the landmark 3 m up its foot: mesh Slice/Globe/Sites/HubSite3/Site_ruin_block_3/Content/VerdanceSite_ruin_block/Dressing/Base/Landmark/Body | ArrayMesh | made by hub_landmark_node.gd (Landmark), street_dressing.gd (Dressing), verdance_site.gd (VerdanceSite_ruin_block), site_prefab.gd (Site_ruin_block_3) | at 0.98 of the way [Landmark-local (0.17, 3.00, 0.27)]
+[check] tank_hill console: screen 1280x1280, landmark 19.2 m tall: foot (640, 530) in frame at 0.41 of the height, middle (625, -443) above the frame at -0.35 of the height, top (596, -2290) above the frame at -1.79 of the height, console (838, 758) in frame at 0.59 of the height; hub card at [P: (489.0, 64.0), S: (302.0, 61.0)]
+[check] tank_hill console: E point why='building' escapes=false, open ground 1.5 m off, Lumi stood 0.0 m from it (1.5 m from the E point), prompt '', camera arm 6.2 m
+[check] tank_hill console:   in the view (eye -> Lumi's chest): mesh Slice/Globe/Sites/HubSite3/Site_ruin_block_3/Content/VerdanceSite_ruin_block/Furniture/Furniture_0_-1 | ArrayMesh | made by street_furniture.gd (Furniture), verdance_site.gd (VerdanceSite_ruin_block), site_prefab.gd (Site_ruin_block_3), site_manager.gd (Sites) meta{no_collide=true} | at 0.24 of the way [VerdanceSite_ruin_block-local (24.29, 2.55, -32.48); furniture solid box (3.4, 2.45, 0.25) at (24.50, -31.00, 1.23) yaw -90]
+[check] tank_hill console:   Lumi 7.33 m from what he faces, the eye 13.21 m (ground distance)
+[check] tank_hill   'building' at site-local (24.98, -37.73): base character foot rect [P: (24.9, -47.1), S: (22.2, 22.2)] (grown 1.0 m)
+[check] tank_hill bin: E point why='solid' escapes=false, open ground 1.5 m off, Lumi stood 0.0 m from it (1.5 m from the E point), prompt '', camera arm 6.2 m
+[check] tank_hill   'solid' at the E point: Slice/OrbitSites/FarYard/FarYard_3/Depot/@Node3D@8796/BinBody layer 1, shape #0 @CollisionShape3D@8798 box (0.96, 1.25, 1.02) at body-local (0.0, 0.625, 0.0)
+[check] tank_hill bench: E point why='' escapes=true, open ground 0.0 m off, Lumi stood 0.0 m from it (0.0 m from the E point), prompt '', camera arm 6.2 m
+[check] tank_hill bench: built, SliceOrbit.near_bench() true (bench_position 1.7 m from Lumi)
+[check] tank_hill locker: E point why='' escapes=true, open ground 0.0 m off, Lumi stood 0.0 m from it (0.0 m from the E point), prompt 'E   Build here: Locker  (600 cubes  ·  120 parts)', camera arm 6.2 m
+[check] tank_hill bot_bay: E point why='solid' escapes=false, open ground 1.5 m off, Lumi stood 0.0 m from it (1.5 m from the E point), prompt 'E   open the Bot Bay', camera arm 6.2 m
+[check] tank_hill   'solid' at the E point: Slice/Globe/Sites/HubSite3/Site_ruin_block_3/Content/VerdanceSite_ruin_block/Dressing/Thrive/Props layer 32, shape #1 @CollisionShape3D@8391 cyl r 0.45 h 0.55 at body-local (5.2, 0.275, 7.8) [Dressing-local (5.80, 0.00, 7.60)]
+[check] tank_hill pad: E point why='' escapes=true, open ground 0.0 m off, Lumi stood 0.0 m from it (0.0 m from the E point), prompt 'E   Rocket: choose where to fly', camera arm 6.2 m
+[check] tank_hill pad_view:   between the eye and the landmark 3 m up its foot: mesh Slice/Globe/Sites/HubSite3/Site_ruin_block_3/Content/VerdanceSite_ruin_block/Dressing/Base/Landmark/Body | ArrayMesh | made by hub_landmark_node.gd (Landmark), street_dressing.gd (Dressing), verdance_site.gd (VerdanceSite_ruin_block), site_prefab.gd (Site_ruin_block_3) | at 0.99 of the way [Landmark-local (-0.04, 3.00, 0.31)]
+[check] tank_hill pad_view: screen 1280x1280, landmark 19.2 m tall: foot (640, 370) in frame at 0.29 of the height, middle (641, 59) in frame at 0.05 of the height, top (641, -315) above the frame at -0.25 of the height, console (807, 383) in frame at 0.30 of the height; hub card at [P: (489.0, 64.0), S: (302.0, 61.0)]
+[check] tank_hill pad_view: E point why='' escapes=true, open ground 0.0 m off, Lumi stood 0.0 m from it (0.0 m from the E point), prompt '', camera arm 6.2 m
+[check] tank_hill robots: spawned a haulbug at the pad cell 90439 (hub cell 90439, depot cell 90439)
+[check] tank_hill robot Bolt-0 (scoopie) near true mode work: junk 109.5 bales 9 hauled 0 cells 1 stall 0.0 s unstuck 0 idle 0.0 s, 30.3 m from the pad, moved 28.7 m
+[check] tank_hill robot Rivet-1 (haulbug) near true mode to_bale: junk 0.0 bales 0 hauled 8 cells 0 stall 0.0 s unstuck 0 idle 126.3 s, 14.3 m from the pad, moved 10.2 m
+[check] tank_hill robots: crew cashed +47.90 in 240 game s
+[check] tank_hill toast t 47.6 [story] Hill Tank is awake. Tank Hill keeps cleaning when you fly on. / +300 Parts
+[check] tank_hill toast t 85.5 [story] New robot plans: Haul Bug Plans. Unlocks the Haul Bug robot
+[check] tank_hill toast t 197.2 [story] Hex clean. Green can grow here now.
+[check] tank_hill toast t 197.3 [story] Achievement: Clean Slate. Clean your first hex.
+[check] tank_hill toast t 197.4 [reward] Hex Lv 1  Clean.   +25 cubes
+[check] FAIL console: 1 visible mesh(es) between the play camera and Lumi (first: mesh Slice/Globe/Sites/HubSite3/Site_ruin_block_3/Content/VerdanceSite_ruin_block/Furniture/Furniture_0_-1 | ArrayMesh | made by street_furniture.gd (Furniture), verdance_site.gd (VerdanceSite_ruin_block), site_prefab.gd (Site_ruin_block_3), site_manager.gd (Sites) meta{no_collide=true} | at 0.24 of the way [VerdanceSite_ruin_block-local (24.29, 2.55, -32.48); furniture solid box (3.4, 2.45, 0.25) at (24.50, -31.00, 1.23) yaw -90])
+[check] RESULT tank_hill restored FAIL (1)
+real	1m51.707s
