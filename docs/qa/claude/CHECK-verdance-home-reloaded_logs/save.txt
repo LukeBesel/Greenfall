@@ -1,0 +1,61 @@
+[chk] site 0 level 1 at 8.22 s after boot (world building true)
+[chk] planet verdance site 0 'Landing Yard' state reloaded, world up 16.8 s after boot
+[chk] home: hub level 5
+[chk] SIMULATED restore of site 0 (home: every YardBuilds machine marked built, the hub levelled by Hub.upgrade): woken false, level 5, yard shack,generator,lamps,composter,radio,locker,camera_bot,nursery,bot_bay,shuttle
+SCRIPT ERROR: Left operand of 'is' is a previously freed instance.
+SCRIPT ERROR: Left operand of 'is' is a previously freed instance.
+SCRIPT ERROR: Left operand of 'is' is a previously freed instance.
+SCRIPT ERROR: Left operand of 'is' is a previously freed instance.
+SCRIPT ERROR: Left operand of 'is' is a previously freed instance.
+SCRIPT ERROR: Left operand of 'is' is a previously freed instance.
+SCRIPT ERROR: Left operand of 'is' is a previously freed instance.
+[chk] wallet at the trace: 10000000 cubes, 10000000 parts
+[chk] note: skipped the moving fauna anchor FeedAnchor ('E   scatter crumbs for the birds')
+[chk] ==== trace after reloaded: 8 stations; yard shack,generator,lamps,composter,radio,locker,camera_bot,nursery,bot_bay,shuttle; woken home; level 5; rocket built true at site 0; robots here 0
+[chk]   Slice/RadioReach robots' obstacle map: anchor inside false, 0 circles within 1.5 m, nearest edge inf m
+[chk] Slice/RadioReach at pad-local (5.0, 6.0) r 1.6: reach ''; E taken by it 8/8 (other [], none 0); walk-grid cells in E disc 37, joined to the rocket 37 -> joined; own prompt 'E   CD player: mood music'
+[chk]   Slice/LockerReach robots' obstacle map: anchor inside false, 0 circles within 1.5 m, nearest edge inf m
+[chk] Slice/LockerReach at pad-local (7.6, 6.7) r 2.2: reach ''; E taken by it 7/7 (other [], none 0); walk-grid cells in E disc 37, joined to the rocket 37 -> joined; own prompt 'E   open locker'
+[chk]   Slice/BotBayReach robots' obstacle map: anchor inside false, 0 circles within 1.5 m, nearest edge inf m
+[chk] Slice/BotBayReach at pad-local (6.0, 14.1) r 2.6: reach ''; E taken by it 6/6 (other [], none 0); walk-grid cells in E disc 55, joined to the rocket 55 -> joined; own prompt 'E   open the Bot Bay'
+[chk]   Slice/TrashBinReach robots' obstacle map: anchor inside false, 0 circles within 1.5 m, nearest edge inf m
+[chk] Slice/TrashBinReach at pad-local (-8.0, 5.2) r 1.6: reach ''; E taken by it 7/7 (other [], none 0); walk-grid cells in E disc 19, joined to the rocket 19 -> joined; own prompt 'E   Dented Bin (Lv 1): upgrade to Scrap Skip for 250 cubes'
+[chk]   OrbitSites/RocketSpot robots' obstacle map: anchor inside false, 0 circles within 1.5 m, nearest edge inf m
+[chk] OrbitSites/RocketSpot at pad-local (0.0, 0.0) r 6.5: reach 'solid'; E taken by it 7/8 (other ["E   scatter crumbs for the b"], none 0); walk-grid cells in E disc 18, joined to the rocket 18 -> joined; own prompt 'E   Rocket: choose where to fly'
+[chk]   Workbench robots' obstacle map: anchor inside true, 2 circles within 1.5 m, nearest edge -1.17 m
+[chk] Workbench at pad-local (-8.0, 14.0) r 3.2: reach ''; E taken by it 6/6 (other [], none 0); walk-grid cells in E disc 57, joined to the rocket 57 -> joined; own prompt 'workbench'
+[chk]   Bin robots' obstacle map: anchor inside false, 0 circles within 1.5 m, nearest edge inf m
+[chk] Bin at pad-local (-8.0, 5.2) r 2.6: reach ''; E taken by it 0/0 (other [], none 0); walk-grid cells in E disc 65, joined to the rocket 65 -> joined; own prompt '(bin: drop / sell by walking in)'
+[chk]   Landmark foot robots' obstacle map: anchor inside false, 1 circles within 1.5 m, nearest edge 0.53 m
+[chk] Landmark foot at pad-local (14.7, -40.6) r 11.0: reach ''; E taken by it 0/8 (other ["E   read the poster"], none 7); walk-grid cells in E disc 63, joined to the rocket 63 -> joined; own prompt 'Water Tower: asleep. '
+[chk] note Landmark foot: its E spot is off here (HubPurpose shows it only at an unwoken far base)
+[chk] yard solids after reloaded, circle centres in the robots' map: Globe/@Node3D@3297/BinBody (-8.0, 5.2) 0/1, route cell blocked false; Globe/Depot/@StaticBody3D@3302 (-8.0, 8.5) 0/1, route cell blocked false; HubHop/ParkedShip/ShipSolid (0.0, 0.0) 0/9, route cell blocked false; LockerCabinet/LockerSolid (8.5, 6.7) 0/1, route cell blocked false; BotBay/BayBack (8.0, 14.1) 0/1, route cell blocked false; BotBay/BaySide (8.0, 14.1) 0/1, route cell blocked false; BotBay/@StaticBody3D@4883 (8.0, 14.1) 0/1, route cell blocked false; CrashSite/LandingPod/PodBody (0.0, 16.3) 0/1, route cell blocked false; map keys ["site0"]
+[chk] rocket: spot true visible true at pad-local (0.0, 0.0, 0.0); parked ship true; flood start (-2.0, 1.0), 22964 cells joined of 22968 free
+[chk] lane: spawned scoopie Bolt-0, haulbug Rivet-1 for hub cell 99758 at pad-local (7.50116, 0.249878, 14.10106) (SIMULATED: SphereCrew.spawn, no bay order)
+[chk] cross HubHop/ParkedShip/ShipSolid: centre pad-local (0.0, -0.7), Haul Bug put at (3.3, -4.5) heading home: 41 physics frames inside its solid, deepest 0.00 (0 edge .. 1 centre), home/handed in true after 4.5 game s; robots' map covers its centre false
+[chk] cross HubHop/ParkedShip/ShipSolid: mesh hull: lowest hull surface over the robot's spot 0.70 m above the ground (frames counted when under 1.2 m: the robot's own height)
+[chk] cross HubHop/ParkedShip/ShipSolid track: (3.3,-4.5 g-5.8,11.1 s) (2.3,-3.5 g-5.8,11.1 s) (1.4,-1.9 g-5.8,11.1 s) (0.6,-0.4 g-5.8,11.1 s) (-0.3,1.2 g-5.8,11.1 s) (-1.2,2.8 g-5.8,11.1 s) (-2.1,4.4 g-5.8,11.1 s) (-3.0,6.0 g-5.8,11.1 s) (-3.9,7.6 g-5.8,11.1 s) (-4.7,9.1 g- s)
+[chk] fault: cross: a Haul Bug drove through HubHop/ParkedShip/ShipSolid (41 frames inside, deepest 0.00)
+[chk] cross LockerCabinet/LockerSolid: centre pad-local (8.5, 6.7), Haul Bug put at (13.5, 6.2) heading home: 0 physics frames inside its solid, deepest 0.00 (0 edge .. 1 centre), home/handed in true after 5.3 game s; robots' map covers its centre false
+[chk] cross LockerCabinet/LockerSolid track: (13.5,6.2 g-5.8,11.1 s) (13.0,7.0 g-5.8,11.1 s) (11.3,7.5 g-5.8,11.1 s) (9.7,7.8 g-5.8,11.1 s) (8.0,8.2 g-5.8,11.1 s) (6.2,8.6 g-5.8,11.1 s) (4.3,9.0 g-5.8,11.1 s) (2.5,9.3 g-5.8,11.1 s) (0.8,9.7 g-5.8,11.1 s) (-1.0,10.1 g-5.8,11.1 s) (-2.8,10.5 g-5.8,11.1 s)
+[chk] cross BotBay/BayBack: centre pad-local (9.0, 14.1), Haul Bug put at (13.7, 15.7) heading home: 5 physics frames inside its solid, deepest 0.64 (0 edge .. 1 centre), home/handed in true after 5.4 game s; robots' map covers its centre false
+[chk] cross BotBay/BayBack track: (13.7,15.7 g-5.8,11.1 s) (12.9,16.2 g-5.8,11.1 s) (11.4,15.5 g-5.8,11.1 s) (9.9,14.9 g-5.8,11.1 s) (8.2,14.5 g-5.8,11.1 s) (6.5,14.1 g-5.8,11.1 s) (4.6,13.6 g-5.8,11.1 s) (2.8,13.2 g-5.8,11.1 s) (1.0,12.8 g-5.8,11.1 s) (-0.7,12.3 g-5.8,11.1 s) (-2.5,11.9 g-5.8,11.1 s)
+[chk] fault: cross: a Haul Bug drove through BotBay/BayBack (5 frames inside, deepest 0.64)
+[chk] cross BotBay/BaySide: centre pad-local (8.2, 12.8), Haul Bug put at (13.0, 14.1) heading home: 0 physics frames inside its solid, deepest 0.00 (0 edge .. 1 centre), home/handed in true after 6.0 game s; robots' map covers its centre false
+[chk] cross BotBay/BaySide track: (13.0,14.1 g-5.8,11.1 s) (13.7,13.8 g-5.8,11.1 s) (13.6,13.1 g-5.8,11.1 s) (12.6,12.7 g-5.8,11.1 s) (10.8,12.7 g-5.8,11.1 s) (9.0,12.5 g-5.8,11.1 s) (7.1,12.3 g-5.8,11.1 s) (5.3,12.1 g-5.8,11.1 s) (3.5,12.0 g-5.8,11.1 s) (1.7,11.8 g-5.8,11.1 s) (-0.0,11.7 g-5.8,11.1 s) (-1.9,11.5 g-5.8,11.1 s)
+[chk] cross BotBay/@StaticBody3D@4883: centre pad-local (8.2, 15.4), Haul Bug put at (12.8, 17.4) heading home: 0 physics frames inside its solid, deepest 0.00 (0 edge .. 1 centre), home/handed in true after 6.5 game s; robots' map covers its centre false
+[chk] cross BotBay/@StaticBody3D@4883 track: (12.8,17.4 g0.0,6.5 s) (12.6,18.2 g0.0,6.5 s) (11.7,18.2 g0.0,6.5 s) (10.9,16.8 g0.0,6.5 s) (10.0,15.4 g0.0,6.5 s) (8.6,14.2 g0.0,6.5 s) (7.1,12.9 g0.0,6.5 s) (5.8,11.7 g0.0,6.5 s) (4.5,10.5 g0.0,6.5 s) (3.1,9.4 g0.0,6.5 s) (1.4,9.2 g-5.8,11.1 s) (-0.4,9.7 g-5.8,11.1 s) (-2.1,10.1 g-5.8,11.1 s)
+[chk] cross CrashSite/LandingPod/PodBody: centre pad-local (0.1, 16.5), Haul Bug put at (3.7, 19.9) heading home: 0 physics frames inside its solid, deepest 0.00 (0 edge .. 1 centre), home/handed in true after 4.7 game s; robots' map covers its centre false
+[chk] cross CrashSite/LandingPod/PodBody track: (3.7,19.9 g0.0,6.5 s) (2.9,19.9 g0.0,6.5 s) (2.3,18.5 g0.0,6.5 s) (2.0,17.0 g0.0,6.5 s) (1.6,15.2 g0.0,6.5 s) (1.3,13.4 g0.0,6.5 s) (0.9,11.5 g0.0,6.5 s) (0.2,9.9 g-5.8,11.1 s) (-1.4,9.8 g-5.8,11.1 s) (-3.2,10.3 g-5.8,11.1 s)
+[chk] cross CONTROL Workbench (site0 map): centre pad-local (-8.0, 14.0), Haul Bug put at (-8.0, 19.0) heading home: 0 physics frames inside its solid, deepest 0.00 (0 edge .. 1 centre), home/handed in true after 4.6 game s; robots' map covers its centre true
+[chk] cross CONTROL Workbench (site0 map) track: (-8.0,19.0 g0.0,6.5 s) (-6.8,18.4 g0.0,6.5 s) (-5.9,16.8 g0.0,6.5 s) (-5.1,15.5 g0.0,6.5 s) (-4.2,13.8 g0.0,6.5 s) (-3.3,12.3 g0.0,6.5 s) (-2.4,10.7 g0.0,6.5 s) (-2.0,9.2 g-5.8,11.1 s) (-2.8,8.6 g-5.8,11.1 s) (-4.1,9.4 g-5.8,11.1 s)
+[chk] lane 240 game s (time scale 4.0): hexes worked 3, bales cashed 7 (11.9 cubes), robots inside a building 0 of 240 looks, haul drop 0.0 m from the bin's depot; scoopie Bolt-0 197 m now work at (3.451965, 0.000122, 32.36139), haulbug Rivet-1 334 m now idle at (-4.733704, 0.000122, 12.74121); modes {"Bolt-0:go":10,"Bolt-0:work":110,"Rivet-1:idle":68,"Rivet-1:to_bale":27,"Rivet-1:to_depot":25}
+[chk] lane: inside a yard machine's solid by geometry: {} (machines ["Globe/@Node3D@3297/BinBody", "Globe/Depot/@StaticBody3D@3302", "HubHop/ParkedShip/ShipSolid", "LockerCabinet/LockerSolid", "BotBay/BayBack", "BotBay/BaySide", "BotBay/@StaticBody3D@4883", "CrashSite/LandingPod/PodBody"])
+[chk] saved: true; fingerprint {"bases":1,"cubes":10000927.22,"level":5,"lumi_local":"(0.0, 0.0, 0.0)","parts":10000003.0,"robots":["haulbug:Rivet-1:t0","scoopie:Bolt-0:t0"],"rocket_built":true,"rocket_site":0,"woken":true,"yard":"shack,generator,lamps,composter,radio,locker,camera_bot,nursery,bot_bay,shuttle"}
+[chk] ---- 2 faults
+[chk] FAULT cross: a Haul Bug drove through HubHop/ParkedShip/ShipSolid (41 frames inside, deepest 0.00)
+[chk] FAULT cross: a Haul Bug drove through BotBay/BayBack (5 frames inside, deepest 0.64)
+[chk] FAIL
+ERROR: 6 resources still in use at exit (run with --verbose for details).
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+ERROR: 1 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
