@@ -791,6 +791,33 @@ func test_funded_flight_keeps_the_real_price_and_rocket_directions_together() ->
 	assert_lte(card.get_combined_minimum_size().x, ObjectiveCard.W)
 
 
+func test_launch_from_the_drive_purchase_saves_only_the_earned_reward() -> void:
+	_awaiting_drive()
+	var goals := _world.goals
+	goals.load_chain()
+	var flight := goals.chain.filter(func(g: Dictionary) -> bool: return g.id in ["home_drive_5", "home_land_1"])
+	goals.chain = flight
+	var cost: Dictionary = Homeward.next_drive().cost
+	GameState.currencies.cubes = BigNum.from_float(cost.cubes)
+	GameState.currencies.parts = BigNum.from_float(cost.parts)
+	assert_eq(_world.objectives.current().id, "home_drive_5")
+	assert_true(Homeward.buy_drive())
+	HomewardDirector.on_drive_built(_world, true)
+	# The player can launch from the same paused map without a world tick.
+	var boarding := GameState.to_dict()
+	assert_eq(BigNum.from_serialized(boarding.currencies.cubes).to_float(), 5000.0)
+	assert_eq(boarding.flags.get("goals_done", []).count("home_drive_5"), 1)
+	assert_eq(_world.objectives.current().id, "home_land_1")
+	GameState.from_dict(boarding)
+	Homeward.make_planet_world(1)
+	Homeward.mirror_stats()
+	goals.load_chain()
+	goals.chain = flight
+	assert_true(_world.objectives._fold_front())
+	assert_eq(_balance("cubes"), 10000.0, "only the landing reward is left on return")
+	assert_eq(GameState.flags.goals_done.count("home_drive_5"), 1)
+
+
 func test_early_fifteen_percent_keeps_the_drive_bill_and_offers_only_small_local_help() -> void:
 	var pad := _awaiting_drive()
 	var o := _world.objectives

@@ -3366,15 +3366,15 @@ msgstr "[%s îš ŕéšţôŕéð. Šýšţém: %d%%. ~~~~~~~]"
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "[Ŕéļîç: %s. Ĥéîŕļôôm þîçķ +1 (Àŕķ Bŕîðĝé). ~~~~~~~~~~~]"
 
-#: systems/homeward_director.gd:961
+#: systems/homeward_director.gd:967
 msgid "E   launch home"
 msgstr "E   [ļàûñçĥ ĥômé ~]"
 
-#: systems/homeward_director.gd:961
+#: systems/homeward_director.gd:967
 msgid "E   plant the last seed"
 msgstr "E   [þļàñţ ţĥé ļàšţ šééð ~~~~]"
 
-#: systems/homeward_director.gd:982
+#: systems/homeward_director.gd:988
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "[Ţĥé ļàšţ šééð îš îñ ţĥé ĝŕôûñð. Évéŕýţĥîñĝ îš ŕéàðý. Þŕéšš {interact} àĝàîñ ĥéŕé ţô ļàûñçĥ ĥômé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
@@ -4500,7 +4500,7 @@ msgstr "[Šéţţîñĝš ~]"
 msgid "Close"
 msgstr "[Çļôšé ~]"
 
-#: tools/walk_homecoming.gd:39 tools/walk_opening_drive.gd:1103 ui/system_map.gd:996
+#: tools/walk_homecoming.gd:39 tools/walk_opening_drive.gd:1104 ui/system_map.gd:996
 msgid "Build the drive"
 msgstr "[Bûîļð ţĥé ðŕîvé ~~]"
 

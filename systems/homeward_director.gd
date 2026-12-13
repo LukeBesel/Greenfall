@@ -840,6 +840,12 @@ static func on_drive_built(w: Node, shown_on_map: bool = false) -> void:
 		d._build_home_site()
 	if Homeward.drive() == 5 and Homeward.current_planet() == 0 and not Homeward.beat_done("verdance_drive"):  # [v6story]
 		Homeward.mark_beat("verdance_drive")
+		# The map pauses objectives. Launch saves Verdance before the next
+		# tick, so finish the active drive goal here while still at the pad.
+		var ob := w.get("objectives") as Objectives if w else null
+		var task := ob.current() if ob else {}
+		if task.get("id") == "home_drive_5" and task.has("_goal") and ob.value_of(task) >= ob.target_of(task):
+			ob.complete()
 		if d and not Homeward.beat_done(StoryArc.exit_beat(0)) and StoryArc.leave_open(0):  # [v7play] the exit beat first, if still owed
 			d._queue.erase("exit")
 			d._exit_beat(0)

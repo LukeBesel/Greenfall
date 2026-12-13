@@ -3360,15 +3360,15 @@ msgstr "%s 已恢复。星系：%d%%。"
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "遗物：%s。传家宝选择 +1（方舟舰桥）。"
 
-#: systems/homeward_director.gd:961
+#: systems/homeward_director.gd:967
 msgid "E   launch home"
 msgstr "E   发射回家"
 
-#: systems/homeward_director.gd:961
+#: systems/homeward_director.gd:967
 msgid "E   plant the last seed"
 msgstr "E   种下最后一颗种子"
 
-#: systems/homeward_director.gd:982
+#: systems/homeward_director.gd:988
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "最后一颗种子已经入土。一切就绪。在这里再按一次 {interact} 就能发射回家。"
 
@@ -4480,7 +4480,7 @@ msgstr "设置"
 msgid "Close"
 msgstr "关闭"
 
-#: tools/walk_homecoming.gd:39 tools/walk_opening_drive.gd:1103 ui/system_map.gd:996
+#: tools/walk_homecoming.gd:39 tools/walk_opening_drive.gd:1104 ui/system_map.gd:996
 msgid "Build the drive"
 msgstr "建造推进器"
 

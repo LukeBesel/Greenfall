@@ -3355,15 +3355,15 @@ msgstr ""
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr ""
 
-#: systems/homeward_director.gd:961
+#: systems/homeward_director.gd:967
 msgid "E   launch home"
 msgstr ""
 
-#: systems/homeward_director.gd:961
+#: systems/homeward_director.gd:967
 msgid "E   plant the last seed"
 msgstr ""
 
-#: systems/homeward_director.gd:982
+#: systems/homeward_director.gd:988
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr ""
 
@@ -4489,7 +4489,7 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: tools/walk_homecoming.gd:39 tools/walk_opening_drive.gd:1103 ui/system_map.gd:996
+#: tools/walk_homecoming.gd:39 tools/walk_opening_drive.gd:1104 ui/system_map.gd:996
 msgid "Build the drive"
 msgstr ""
 

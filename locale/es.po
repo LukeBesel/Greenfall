@@ -3369,15 +3369,15 @@ msgstr "%s está restaurado. Sistema: %d%%."
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "Reliquia: %s. Elección de herencia +1 (Puente del Arca)."
 
-#: systems/homeward_director.gd:961
+#: systems/homeward_director.gd:967
 msgid "E   launch home"
 msgstr "E   despegar hacia casa"
 
-#: systems/homeward_director.gd:961
+#: systems/homeward_director.gd:967
 msgid "E   plant the last seed"
 msgstr "E   plantar la última semilla"
 
-#: systems/homeward_director.gd:982
+#: systems/homeward_director.gd:988
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "La última semilla está en la tierra. Todo está listo. Pulsa {interact} otra vez aquí para despegar hacia casa."
 
@@ -4503,7 +4503,7 @@ msgstr "Ajustes"
 msgid "Close"
 msgstr "Cerrar"
 
-#: tools/walk_homecoming.gd:39 tools/walk_opening_drive.gd:1103 ui/system_map.gd:996
+#: tools/walk_homecoming.gd:39 tools/walk_opening_drive.gd:1104 ui/system_map.gd:996
 msgid "Build the drive"
 msgstr "Construye el propulsor"
 

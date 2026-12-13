@@ -1096,6 +1096,7 @@ static func _fly(destination: int, verify: bool, boarding: Dictionary) -> void:
 		await WalkOpening._tap("ui_left" if panel.selected > destination else "ui_right")
 		await WalkOpening._frames(4)
 	var planet := Homeward.planet_name(destination)
+	var earning_drive := false
 	WalkOpening._check(panel.selected == destination, "selected " + planet)
 	if not WalkOpening._fails.is_empty():
 		return
@@ -1105,6 +1106,7 @@ static func _fly(destination: int, verify: bool, boarding: Dictionary) -> void:
 		if not WalkOpening._fails.is_empty():
 			return
 		var cost: Dictionary = Homeward.next_drive()["cost"]
+		earning_drive = WalkOpening._ob.current().get("id") == "home_drive_5"
 		await Towns._pay(cost, "Mk V", WalkOpening._click.bind(button))
 		WalkOpening._check(Homeward.drive() == 5, "the Orbital drive is installed")
 		_save("mk_v")
@@ -1167,6 +1169,10 @@ static func _fly(destination: int, verify: bool, boarding: Dictionary) -> void:
 		_check_record(saved)
 	if first:
 		var departure := SaveManager.read_save(source)
+		if earning_drive:
+			var goals: Array = departure.get("flags", {}).get("goals_done", [])
+			WalkOpening._check(goals.count("home_drive_5") == 1 and not goals.has("home_land_1"),
+				"Verdance saved the drive reward before boarding and reserved the landing reward")
 		if verify:
 			_check_kit(departure, landed)
 		boarding.merge(_assembly_snapshot(departure))

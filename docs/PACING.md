@@ -8,6 +8,12 @@ A controller run chained earned saves from a fresh game through both Wend banks,
 
 **Where the controller had an advantage.** The final leg used 4× simulation with 320 ms press reactions and hit 194 of 194 cues. It bought Mk III cleaners at 6% before Juno offered them. The wallet covered the drive at 6.90%, leaving eight blocks before the original suggestion expired. The new offer can stay through 7% if no request needs the space. Add `--walk-opening-model-offers` to the [priority order run](qa/verdance_reach.md) to restrict model purchases at the survey stops to Juno's actual offers. Check the displayed prices, the highlighted Bay row and the drive balance. Human time to first flight still needs measurement against 210–300 active minutes.
 
+### Waiting for the actual price
+
+On a second copy the controller skipped Mk III at 6%, followed the offer at 7%, and opened the suggested row for all three model purchases. At 10.06% the Request Board showed its own 8,000 cubes and 150 Parts. At 15% the rocket card showed the drive price and the route through Other planets. The crossing opened at 106.3 minutes. The 38 workers on Verdance retained their assignments. This checked the offers at whole percentage stops. It did not time a new player reading the cards.
+
+The outgoing Verdance save used to miss the drive bonus until the return when both goals paid together. A fresh run from that earned 15% save checked the new ordering. Purchase Mk V and launch without unpausing the game. On Ochre, read Verdance's saved goals. The drive should appear once and the landing should still be absent. Returning should retain both once. The [save test](../tests/test_verdance_departure.gd) isolates the two 5,000-cube rewards from ongoing crew sales.
+
 ## A paid assembly in orbit
 
 The Linux desktop pack from 491b38d6 resumed a copy of a 14% controller save at 4×. The walker crossed the threshold at 1,311 of 8,726 blocks after another 89.5 game seconds. It paid 1,200,000 cubes and 300 Parts for Mk V, landed on Ochre and came straight home. All six bases and the identities, roles and tiers of 39 workers survived. The paid Scoopie stayed at 43.33% through boarding and reached 51.11% after touchdown and return to control. The Fabricator still protected 12,500 cubes and 300 Parts. There was no second charge for the Scoopie.
