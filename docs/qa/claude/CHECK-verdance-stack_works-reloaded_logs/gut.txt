@@ -1,0 +1,18 @@
+    hub 1 tower_crane seed 10001: furniture footprint [P: (20.36, -44.16885), S: (1.78, 3.8)] lies 1.95 m from the landmark's centre (foot 4.60)
+    hub 1 tower_crane seed 10083: furniture footprint [P: (13.86, -41.63266), S: (1.78, 4.3)] covers the E point
+    hub 1 tower_crane seed 10206: furniture footprint [P: (-8.458794, -58.225), S: (4.8, 1.95)] lies 2.16 m from the landmark's centre (foot 4.60)
+    hub 3 water_tower seed 25921: furniture footprint [P: (-5.780247, -58.14), S: (4.3, 1.78)] lies 3.78 m from the landmark's centre (foot 5.50)
+    hub 3 water_tower seed 26372: furniture footprint [P: (-5.216207, -43.73329), S: (2.232414, 4.466586)] covers the E point
+    hub 3 water_tower seed 26864: furniture footprint [P: (-4.767319, -51.725), S: (4.8, 1.95)] covers the console kiosk
+    hub 4 smokestack seed 33717: furniture footprint [P: (5.315552, -52.36804), S: (4.65326, 3.236074)] lies 4.66 m from the landmark's centre (foot 7.30)
+    hub 4 smokestack seed 33799: furniture footprint [P: (-9.128096, -66.287), S: (4.64266, 3.509658)] lies 6.99 m from the landmark's centre (foot 7.30)
+    hub 4 smokestack seed 34086: furniture footprint [P: (5.595362, -58.14), S: (3.8, 1.78)] lies 4.57 m from the landmark's centre (foot 7.30)
+    hub 4 smokestack seed 34168: furniture footprint [P: (-10.30148, -43.6937), S: (2.002959, 4.387396)] covers the E point
+    hub 4 smokestack seed 34291: furniture footprint [P: (20.36, -41.67288), S: (1.78, 4.3)] lies 5.88 m from the landmark's centre (foot 7.30)
+    hub 4 smokestack seed 34332: furniture footprint [P: (-10.35754, -43.47245), S: (2.115092, 3.944903)] lies 6.42 m from the landmark's centre (foot 7.30)
+    22 furniture footprints on a wake console or in a landmark's footprint, in 120 towns
+[31m    [Failed]:  [0m[22] expected to equal [0]:  no furniture on a wake console (22 found in 120 towns)
+[31m    [Failed]:  [0m[22] expected to equal [0]:  no furniture on a wake console (22 found in 120 towns)
+Passing Tests      none
+Failing Tests         1
+Asserts             1/2

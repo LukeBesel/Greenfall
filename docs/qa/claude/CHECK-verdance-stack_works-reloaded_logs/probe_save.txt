@@ -1,0 +1,24 @@
+[check] stack_works hub 4 state save: woken false, level 1, yard yes
+[check] stack_works chain step 'robot': 1 Scoopie(s) spawned at the hub (SIMULATED)
+[check] stack_works woken true, level 5
+[check] stack_works census now: woken true, level 5, built bench,bot_bay, robots 1 [Bolt-0 scoopie t0 work], cubes 600.00, parts 430.00
+[check] stack_works dressing: landmark smokestack centre (-16.74, -46.65), foot radius 7.30, E point (-14.06, -41.52) 5.79 m from the centre; Lumi (-12.58, -41.27), eye (-9.00, -36.68, 3.18 up)
+[check] stack_works dressing:   solid Base/@StaticBody3D@8990 box (4.7, 4.4, 4.7) at (-16.74, -46.65, 2.20): 0.00 m from the landmark's centre, 5.79 m from the E point, layer 32
+[check] stack_works dressing:   solid Base/@StaticBody3D@8990 box (4.2, 4.0, 3.9) at (-12.04, -48.36, 2.00): 5.00 m from the landmark's centre, 7.13 m from the E point, layer 32
+[check] stack_works dressing:   solid Base/@StaticBody3D@8990 box (3.0, 4.4, 3.0) at (-20.76, -44.12, 2.20): 4.75 m from the landmark's centre, 7.18 m from the E point, layer 32
+[check] stack_works dressing:   solid Base/@StaticBody3D@8990 box (1.1, 1.4, 0.7) at (-14.43, -42.67, 0.70): 4.61 m from the landmark's centre, 1.20 m from the E point, layer 32
+[check] stack_works console: E point why='building' escapes=false, open ground 1.5 m off, Lumi stood 0.0 m from it (1.5 m from the E point), prompt '', camera arm 6.2 m
+[check] stack_works   'building' at site-local (-14.06, -41.52): furniture prop_rects rect [P: (-15.64, -45.76613), S: (1.78, 4.3)] (grown 1.0 m)
+[check] stack_works bin: E point why='solid' escapes=false, open ground 1.5 m off, Lumi stood 0.0 m from it (1.5 m from the E point), prompt '', camera arm 6.2 m
+[check] stack_works bench: E point why='' escapes=true, open ground 0.0 m off, Lumi stood 0.0 m from it (0.0 m from the E point), prompt '', camera arm 6.2 m
+[check] stack_works bench: built, SliceOrbit.near_bench() true (bench_position 1.7 m from Lumi)
+[check] stack_works locker: E point why='' escapes=true, open ground 0.0 m off, Lumi stood 0.0 m from it (0.0 m from the E point), prompt 'E   Build here: Locker  (600 cubes  ·  120 parts)', camera arm 6.2 m
+[check] stack_works bot_bay: E point why='solid' escapes=false, open ground 1.5 m off, Lumi stood 0.0 m from it (1.5 m from the E point), prompt 'E   open the Bot Bay', camera arm 6.2 m
+[check] stack_works pad: E point why='' escapes=true, open ground 0.0 m off, Lumi stood 0.0 m from it (0.0 m from the E point), prompt 'E   Rocket: choose where to fly', camera arm 6.2 m
+[check] stack_works robots: spawned a haulbug at the pad cell 116386 (hub cell 116386, depot cell 116386)
+[check] stack_works robot Bolt-0 (scoopie) near true mode work: junk 58.9 bales 4 hauled 0 cells 0 stall 0.0 s unstuck 0 idle 0.0 s, 18.8 m from the pad, moved 13.9 m
+[check] stack_works robot Rivet-1 (haulbug) near true mode idle: junk 0.0 bales 0 hauled 4 cells 0 stall 0.0 s unstuck 0 idle 78.2 s, 14.3 m from the pad, moved 12.1 m
+[check] stack_works robots: crew cashed +23.89 in 120 game s
+[check] stack_works census at the save: woken true, level 5, built bench,bot_bay, robots 2 [Bolt-0 scoopie t0 go; Rivet-1 haulbug t0 idle], cubes 885.64, parts 431.00
+[check] stack_works saved: true (/root/.local/share/godot/app_userdata/Greenfall/saves_cc_sw_round/p1/slot_0.save)
+[check] RESULT stack_works save PASS
