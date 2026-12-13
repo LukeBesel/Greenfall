@@ -1,0 +1,13 @@
+[faryard] base 7 (Gantry Works): bin ready; built []
+[faryard] reach spots base 7 bin E at site-local (-8.0, -1.3): why='solid' escapes=false box_fits=true open ground 1.5 m off -> ok
+[faryard] reach spots base 7 bench E at site-local (-6.3, 7.5): why='' escapes=true box_fits=true -> ok
+[faryard] reach spots base 7 locker E at site-local (6.9, 0.2): why='' escapes=true box_fits=true -> ok
+[faryard] reach spots base 7 bot_bay E at site-local (5.8, 7.6): why='' escapes=true box_fits=true -> ok
+[faryard] base 7: built bench
+[faryard] base 7: built locker
+[faryard] base 7: built bot_bay
+[faryard] reach built base 7 bin E at site-local (-8.0, -1.3): why='solid' escapes=false box_fits=true open ground 1.5 m off -> ok
+[faryard] reach built base 7 bench E at site-local (-6.3, 7.5): why='' escapes=true box_fits=true -> ok
+[faryard] reach built base 7 locker E at site-local (6.9, 0.2): why='' escapes=true box_fits=true -> ok
+[faryard] reach built base 7 bot_bay E at site-local (5.8, 7.6): why='' escapes=true box_fits=true -> ok
+[faryard] reach base 7 (verdance): PASS

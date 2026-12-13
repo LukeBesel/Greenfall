@@ -1,0 +1,47 @@
+[chk] site 7 level 1 at 8.40 s after boot (world building true)
+[chk] planet verdance site 7 'Gantry Works' state sleeping, world up 18.3 s after boot
+[hubs] arrived at site 7: Gantry Works (Industrial town  ·  the Gantry Crane) | The rocket's skin is too thin for space. Gantry Works made hulls.
+[hop] hub 0 -> 7: ok
+[chk] hop to 7: true, yard site 7
+[chk] wallet at the trace: 10000000 cubes, 10000000 parts
+[chk] ==== trace after sleeping: 7 stations; yard ; woken false; level 1; rocket built true at site 7; robots here 0
+[chk]   OrbitSites/RocketSpot robots' obstacle map: anchor inside false, 0 circles within 1.5 m, nearest edge inf m
+[chk] OrbitSites/RocketSpot at pad-local (0.0, 0.0) r 6.5: reach 'solid'; E taken by it 8/8 (other [], none 0); walk-grid cells in E disc 18, joined to the rocket 18 -> joined; own prompt 'E   Rocket: choose where to fly'
+[chk]   HubPurpose/LandmarkSpot robots' obstacle map: anchor inside false, 3 circles within 1.5 m, nearest edge 0.53 m
+[chk] HubPurpose/LandmarkSpot at pad-local (23.0, -33.8) r 11.0: reach ''; E taken by it 7/7 (other [], none 0); walk-grid cells in E disc 68, joined to the rocket 66 -> joined; own prompt 'Gantry Crane: asleep. Clean hexes here to wake the Gantry Cr'
+[chk]   Spot_bench/E robots' obstacle map: anchor inside false, 0 circles within 1.5 m, nearest edge inf m
+[chk] Spot_bench/E at pad-local (-6.3, 14.0) r 3.0: reach ''; E taken by it 8/8 (other [], none 0); walk-grid cells in E disc 110, joined to the rocket 110 -> joined; own prompt 'E   Build here: Workbench  (150 cubes)'
+[chk]   Spot_locker/E robots' obstacle map: anchor inside false, 0 circles within 1.5 m, nearest edge inf m
+[chk] Spot_locker/E at pad-local (6.9, 6.7) r 2.4: reach ''; E taken by it 8/8 (other [], none 0); walk-grid cells in E disc 72, joined to the rocket 72 -> joined; own prompt 'E   Build here: Locker  (600 cubes  ·  120 parts)'
+[chk]   Spot_bot_bay/E robots' obstacle map: anchor inside false, 0 circles within 1.5 m, nearest edge inf m
+[chk] Spot_bot_bay/E at pad-local (5.8, 14.1) r 2.6: reach ''; E taken by it 8/8 (other [], none 0); walk-grid cells in E disc 83, joined to the rocket 83 -> joined; own prompt 'E   Build here: Bot Bay  (450 cubes  ·  20 parts)'
+[chk]   Bin robots' obstacle map: anchor inside true, 1 circles within 1.5 m, nearest edge -0.70 m
+[chk] Bin at pad-local (-8.0, 5.2) r 2.6: reach ''; E taken by it 0/0 (other [], none 0); walk-grid cells in E disc 65, joined to the rocket 65 -> joined; own prompt '(bin: drop / sell by walking in)'
+[chk]   Landmark foot robots' obstacle map: anchor inside false, 3 circles within 1.5 m, nearest edge 0.53 m
+[chk] Landmark foot at pad-local (23.0, -33.8) r 11.0: reach ''; E taken by it 7/7 (other [], none 0); walk-grid cells in E disc 68, joined to the rocket 66 -> joined; own prompt 'Gantry Crane: asleep. Clean hexes here to wake the Gantry Cr'
+[chk] machine-map (faryard7: 3 circles): 
+[chk] rocket: spot true visible true at pad-local (0.0, 0.0, 0.0); parked ship true; flood start (-2.0, 1.0), 16109 cells joined of 16142 free
+[chk] asleep: Lumi at 3.0 m from the landmark foot, prompt 'Gantry Crane: asleep. Clean hexes here to wake the Gantry Crane: 0 / 4'
+[chk] asleep: real E at the landmark: woken false, cubes +0.00, parts +0.00, toasts ["info: Clean hexes here to wake the Gantry Crane: 0 / 4"], overlay false, steps changed false
+[chk] lane: spawned scoopie Bolt-0, haulbug Rivet-1 for hub cell 61247 at pad-local (7.500977, 0.250244, 14.10107) (SIMULATED: SphereCrew.spawn, no bay order)
+[chk] lane t 80: haulbug Rivet-1 1.04 m from Spot_bench/E's E point, pad-local (-6.75, 13.06), mode idle, inside-building false, bale -1
+[chk] lane t 82: haulbug Rivet-1 1.16 m from Spot_bench/E's E point, pad-local (-6.86, 12.98), mode idle, inside-building false, bale -1
+[chk] lane t 84: haulbug Rivet-1 1.16 m from Spot_bench/E's E point, pad-local (-6.86, 12.98), mode idle, inside-building false, bale -1
+[chk] lane t 86: haulbug Rivet-1 1.16 m from Spot_bench/E's E point, pad-local (-6.86, 12.98), mode idle, inside-building false, bale -1
+[chk] lane t 88: haulbug Rivet-1 1.16 m from Spot_bench/E's E point, pad-local (-6.86, 12.98), mode idle, inside-building false, bale -1
+[chk] lane t 90: haulbug Rivet-1 1.42 m from Spot_bench/E's E point, pad-local (-7.46, 13.18), mode to_bale, inside-building false, bale 3
+[chk] lane t 154: haulbug Rivet-1 0.70 m from Spot_bench/E's E point, pad-local (-6.72, 13.44), mode to_bale, inside-building false, bale 5
+[chk] lane t 192: haulbug Rivet-1 1.36 m from Spot_bench/E's E point, pad-local (-6.53, 12.66), mode idle, inside-building false, bale -1
+[chk] lane t 194: haulbug Rivet-1 1.40 m from Spot_bench/E's E point, pad-local (-6.60, 12.63), mode idle, inside-building false, bale -1
+[chk] lane t 196: haulbug Rivet-1 1.40 m from Spot_bench/E's E point, pad-local (-6.60, 12.63), mode idle, inside-building false, bale -1
+[chk] lane t 198: haulbug Rivet-1 1.40 m from Spot_bench/E's E point, pad-local (-6.60, 12.63), mode idle, inside-building false, bale -1
+[chk] lane t 200: haulbug Rivet-1 1.40 m from Spot_bench/E's E point, pad-local (-6.60, 12.63), mode idle, inside-building false, bale -1
+[chk] lane 240 game s (time scale 4.0): hexes worked 2, bales cashed 7 (12.0 cubes), robots inside a building 0 of 240 looks, haul drop 0.0 m from the bin's depot; scoopie Bolt-0 156 m now work at (9.536591, 0.000244, 23.75946), haulbug Rivet-1 250 m now to_bale at (-2.473572, 0.0, 16.26929); modes {"Bolt-0:go":3,"Bolt-0:work":117,"Rivet-1:idle":78,"Rivet-1:to_bale":22,"Rivet-1:to_depot":20}
+[chk] lane: inside a yard machine's solid by geometry: {} (machines [])
+[chk] steps before the lane [{"do":"clean","done":false,"have":0,"need":4,"open":true},{"do":"build","done":false,"have":0,"id":"bench","need":1,"open":false},{"do":"build","done":false,"have":0,"id":"bot_bay","need":1,"open":false},{"do":"robot","done":false,"have":0,"need":1,"open":false},{"do":"outposts","done":false,"have":0,"need":1,"open":false},{"do":"wake","done":false,"have":0,"need":1,"open":false}]
+[chk] steps after the lane  [{"do":"clean","done":false,"have":1,"need":4,"open":true},{"do":"build","done":false,"have":0,"id":"bench","need":1,"open":false},{"do":"build","done":false,"have":0,"id":"bot_bay","need":1,"open":false},{"do":"robot","done":true,"have":1,"need":1,"open":false},{"do":"outposts","done":false,"have":0,"need":1,"open":false},{"do":"wake","done":false,"have":0,"need":1,"open":false}]; landmark prompt 'Gantry Crane: asleep. Clean hexes here to wake the Gantry Crane: 1 / 4'
+[chk] ---- 0 faults
+[chk] PASS
+ERROR: 6 resources still in use at exit (run with --verbose for details).
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+ERROR: 1 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
