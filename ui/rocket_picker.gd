@@ -98,11 +98,11 @@ func _ready() -> void:
 	vb.add_child(_hint)
 
 
-func open() -> void:
+func open(prefer_planets: bool = false) -> void:
 	if is_open:
 		return
 	is_open = true
-	var initial := _rebuild()
+	var initial := _rebuild(prefer_planets)
 	_root.visible = true
 	_root.modulate.a = 0.0
 	create_tween().tween_property(_root, "modulate:a", 1.0, 0.18)
@@ -130,7 +130,7 @@ func offered_sites() -> Array:
 	return out
 
 
-func _rebuild() -> Button:
+func _rebuild(prefer_planets: bool = false) -> Button:
 	# The departure pad changed. Remove the old rows from layout before
 	# focus scrolls to Fly, or their height leaves it above the viewport.
 	for c: Node in _list.get_children():
@@ -247,6 +247,8 @@ func _rebuild() -> Button:
 			close()
 			open_planets.call())
 		_foot.add_child(pb)
+		if prefer_planets:
+			preferred = pb
 		if _first == null:
 			_first = pb
 		else:

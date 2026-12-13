@@ -663,7 +663,7 @@ msgstr "ENSEMBLE, FLEURISSONS"
 msgid "LIGHT  WATER  LIFE"
 msgstr "LUMIÈRE  EAU  VIE"
 
-#: planet/orbit_layers.gd:281 planet/sites/orbit_sites.gd:405 robots/sphere/command_overlay.gd:180
+#: planet/orbit_layers.gd:281 planet/sites/orbit_sites.gd:412 robots/sphere/command_overlay.gd:180
 #: robots/sphere/command_overlay.gd:261 story/treasures.gd:218 ui/bench_bots.gd:233
 msgid "Base %d"
 msgstr "Base %d"
@@ -973,19 +973,19 @@ msgstr "Voler ne coûte rien."
 msgid "E   Rocket: choose where to fly"
 msgstr "E   Fusée : choisir où voler"
 
-#: planet/sites/orbit_sites.gd:330
+#: planet/sites/orbit_sites.gd:337
 msgid "HOME"
 msgstr "MAISON"
 
-#: planet/sites/orbit_sites.gd:330 planet/sites/orbit_sites.gd:384 story/survey_route.gd:198
+#: planet/sites/orbit_sites.gd:337 planet/sites/orbit_sites.gd:391 story/survey_route.gd:198
 msgid "NEXT STOP"
 msgstr "PROCHAIN ARRÊT"
 
-#: planet/sites/orbit_sites.gd:332 story/objectives.gd:1400
+#: planet/sites/orbit_sites.gd:339 story/objectives.gd:1400
 msgid "Upgrade the rocket first"
 msgstr "Améliore d'abord la fusée"
 
-#: planet/sites/orbit_sites.gd:404
+#: planet/sites/orbit_sites.gd:411
 msgid "%s site"
 msgstr "Site : %s"
 
@@ -1470,7 +1470,7 @@ msgstr "Pas encore."
 msgid "Crew shuttle"
 msgstr "Navette des robots"
 
-#: robots/fabricator/bot_fabricator.gd:511 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:447
+#: robots/fabricator/bot_fabricator.gd:511 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:463
 #: tools/ui_audit_run.gd:515
 msgid "On my way to work."
 msgstr "En route pour le travail."
@@ -1818,15 +1818,15 @@ msgid_plural "Your robots here cleaned %d hexes and earned %s."
 msgstr[0] "Tes robots ici ont nettoyé %d hexagone et gagné %s."
 msgstr[1] "Tes robots ici ont nettoyé %d hexagones et gagné %s."
 
-#: robots/sphere/sphere_command.gd:451
+#: robots/sphere/sphere_command.gd:467
 msgid "Already assigned."
 msgstr "Déjà affecté."
 
-#: robots/sphere/sphere_command.gd:453
+#: robots/sphere/sphere_command.gd:469
 msgid "Pick a block with work for this robot."
 msgstr "Choisis un îlot où ce robot peut travailler."
 
-#: robots/sphere/sphere_command.gd:455
+#: robots/sphere/sphere_command.gd:471
 msgid "No available robot can reach this block."
 msgstr "Aucun robot libre ne peut atteindre cet îlot."
 
@@ -7413,7 +7413,7 @@ msgstr "FUSÉE"
 msgid "Where to?"
 msgstr "On va où ?"
 
-#: ui/rocket_picker.gd:96 ui/rocket_picker.gd:259
+#: ui/rocket_picker.gd:96 ui/rocket_picker.gd:261
 msgid "{ui_cancel}  close"
 msgstr "{ui_cancel}  fermer"
 
@@ -7421,15 +7421,15 @@ msgstr "{ui_cancel}  fermer"
 msgid "No other bases found yet."
 msgstr "Pas encore d'autre base trouvée."
 
-#: ui/rocket_picker.gd:258 ui/system_map.gd:895
+#: ui/rocket_picker.gd:260 ui/system_map.gd:895
 msgid "{ui_accept}  confirm"
 msgstr "{ui_accept}  confirmer"
 
-#: ui/rocket_picker.gd:266
+#: ui/rocket_picker.gd:268
 msgid "An idle robot you bring will work at the new base."
 msgstr "Le robot que tu emmènes travaillera à la nouvelle base."
 
-#: ui/rocket_picker.gd:275
+#: ui/rocket_picker.gd:277
 msgid "Fly with %s"
 msgstr "Voler avec %s"
 

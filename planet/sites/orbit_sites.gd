@@ -280,12 +280,19 @@ func rocket_prompt() -> String:
 
 
 func open_rocket() -> void:
+	_open_picker(false)
+
+
+func _open_picker(local_choice: bool) -> void:
 	if picker == null or picker.is_open or hop.flying:
 		return
 	so.set_input(false)
 	if Subtitles.current:  # [v10base] play-tester item 22: a WREN line stayed readable through the list
 		Subtitles.current.hush(3600.0)
-	picker.open()
+	# A required tool trip starts with Other planets. An early invitation
+	# to go for the drill leaves the local flights in focus.
+	var ob := so.w.get("objectives") as Objectives
+	picker.open(not local_choice and ob != null and ob.current().has("_tool_trip"))
 
 
 ## Restored destinations already show their live clean and crew status.
@@ -413,7 +420,8 @@ func _open_planets() -> void:
 	if m == null:
 		so.on_modal_closed()
 		return
-	m.on_here = open_rocket
+	# "Bases on this planet" is an explicit request for the local list.
+	m.on_here = _open_picker.bind(true)
 	m.open_map(false, true)
 
 

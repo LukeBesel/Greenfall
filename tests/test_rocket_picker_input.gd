@@ -385,6 +385,82 @@ func test_other_planets_is_one_press_from_the_first_available_flight() -> void:
 	assert_true(_picked.is_empty())
 
 
+func test_verdance_tool_trip_focuses_other_planets_only_when_required(joy: bool = use_parameters([true, false])) -> void:
+	var keep := [CradleMode.profile, CradleMode.persist, GameState.orbit, GameState.flags, Homeward.hud_override]
+	var size_before := get_tree().root.size
+	var scale_before := Settings.ui_scale
+	get_tree().root.size = Vector2i(1280, 720)
+	Settings.ui_scale = 1.25
+	Settings.apply_ui_scale()
+	CradleMode.persist = false
+	CradleMode.profile = CradleMode.default_profile()
+	Homeward.make_planet_world(1)
+	Homeward.state().drive = 5
+	Homeward.hud_override = 0.35
+	GameState.flags = {"rocket_tier": 3}
+	GameState.orbit = {"rocket_owned": true, "rocket_site": 3}
+	var stops: RouteStops = autofree(RouteStops.new())
+	stops.sm = autofree(SiteManager.new())
+	stops.sm.sites.resize(10)
+	stops.hop = autofree(HubHop.new())
+	stops.so = autofree(SliceOrbit.new())
+	stops.so.cam = autofree(SphereCam.new())
+	var yard: FlightYard = autofree(FlightYard.new())
+	stops.so.w = yard
+	var ob: FlightCard = autofree(FlightCard.new())
+	yard.objectives = ob
+	for site: int in 10:
+		HubPlan.state(site).woken = true
+		if site != 3:
+			stops.rows.append({"site": site, "home": site == 0, "name": HubPlan.hub_name("verdance", site), "km": 2.5})
+	var m := SystemMap.new()
+	add_child_autofree(m)
+	stops.so.layers = autofree(OrbitLayers.new())
+	stops.so.layers.system_map = m
+	stops.picker = _p
+	_p.entries_fn = stops._picker_destinations
+	_p.planets_open = Homeward.system_open
+	_p.open_planets = stops._open_planets
+	var view := get_viewport()
+	ob.card = {"id": "home_restore", "_drill_option": StoryArc.tool_goal("deep_drill")}
+	stops.open_rocket()
+	await wait_process_frames(3)
+	assert_eq(view.gui_get_focus_owner(), _p._first, "the early drill offer leaves local flights first")
+	await _tap("ui_cancel", joy)
+	Homeward.hud_override = 0.68
+	ob.card = Objectives._return_trip()
+	assert_true(ob.card.has("_tool_trip"))
+	stops.open_rocket()
+	await wait_process_frames(3)
+	var other := _p._foot.get_child(0) as Button
+	assert_eq(view.gui_get_focus_owner(), other)
+	assert_true(view.get_visible_rect().encloses(other.get_global_rect()))
+	await _tap("ui_down", joy)
+	assert_eq(view.gui_get_focus_owner(), _p._first)
+	assert_true(_p._scroll.get_global_rect().encloses(_p._first.get_global_rect()))
+	await _tap("ui_up", joy)
+	assert_eq(view.gui_get_focus_owner(), other)
+	await _tap("ui_accept", joy)
+	assert_true(_picked.is_empty(), "confirm must not fly to Landing Yard")
+	assert_true(m.is_open)
+	assert_eq(m.selected, 1, "the drill is on Ochre")
+	assert_eq(m._zoom_planet, -1, "one press only opens the overview")
+	m.close_map()
+	if m.on_here.is_valid():
+		m.on_here.call()
+		await wait_process_frames(3)
+		assert_eq(view.gui_get_focus_owner(), _p._first, "choosing local bases overrides the tool trip")
+		_p.close()
+	get_tree().root.size = size_before
+	Settings.ui_scale = scale_before
+	Settings.apply_ui_scale()
+	CradleMode.profile = keep[0]
+	CradleMode.persist = keep[1]
+	GameState.orbit = keep[2]
+	GameState.flags = keep[3]
+	Homeward.hud_override = keep[4]
+
+
 func test_other_planets_offers_verdance_then_keeps_a_deliberate_choice_without_reusing_zoom(joy: bool = use_parameters([true, false])) -> void:
 	var keep := [CradleMode.profile, CradleMode.persist, GameState.flags]
 	var size_before := get_tree().root.size

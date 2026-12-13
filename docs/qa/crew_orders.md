@@ -1,5 +1,18 @@
 # Calling one cleaner in a six-base save
 
+## Aiming around the crew card
+
+Hold X over a clear patch of the map and sweep the pointer across the crew
+card and instructions. The highlight and paint should pause under each
+panel and resume on exposed ground. Start on a panel and drag out. No
+stroke should start until you press again. Try the same with C, then
+press V over the panel and Command-V over an open job. Neither should
+send a cleaner. The count buttons still adjust the crew. Pan with WASD
+to aim from the centre again.
+
+The [Command tests](../../tests/test_v8bot.gd) use projected ground and
+simulated input. Repeat on a MacBook to check the physical trackpad.
+
 At Stack Works, open Command with B or D-pad down. Paint one block with the left mouse button or A. Use the minus button or D-pad left to call just one of the two cleaners. Close Command with Escape or controller B and keep working. The other cleaner continues on its own. The same job at a different base keeps its own count.
 
 ## Observed on December 12

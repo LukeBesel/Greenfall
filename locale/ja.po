@@ -663,7 +663,7 @@ msgstr "いっしょに咲こう"
 msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  いのち"
 
-#: planet/orbit_layers.gd:281 planet/sites/orbit_sites.gd:405 robots/sphere/command_overlay.gd:180
+#: planet/orbit_layers.gd:281 planet/sites/orbit_sites.gd:412 robots/sphere/command_overlay.gd:180
 #: robots/sphere/command_overlay.gd:261 story/treasures.gd:218 ui/bench_bots.gd:233
 msgid "Base %d"
 msgstr "基地 %d"
@@ -971,19 +971,19 @@ msgstr "飛ぶのにお金はかからない。"
 msgid "E   Rocket: choose where to fly"
 msgstr "E   ロケット：行き先を選ぶ"
 
-#: planet/sites/orbit_sites.gd:330
+#: planet/sites/orbit_sites.gd:337
 msgid "HOME"
 msgstr "ホーム"
 
-#: planet/sites/orbit_sites.gd:330 planet/sites/orbit_sites.gd:384 story/survey_route.gd:198
+#: planet/sites/orbit_sites.gd:337 planet/sites/orbit_sites.gd:391 story/survey_route.gd:198
 msgid "NEXT STOP"
 msgstr "次の目的地"
 
-#: planet/sites/orbit_sites.gd:332 story/objectives.gd:1400
+#: planet/sites/orbit_sites.gd:339 story/objectives.gd:1400
 msgid "Upgrade the rocket first"
 msgstr "先にロケットを強化"
 
-#: planet/sites/orbit_sites.gd:404
+#: planet/sites/orbit_sites.gd:411
 msgid "%s site"
 msgstr "%sの地点"
 
@@ -1467,7 +1467,7 @@ msgstr "まだだめ。"
 msgid "Crew shuttle"
 msgstr "ロボシャトル"
 
-#: robots/fabricator/bot_fabricator.gd:511 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:447
+#: robots/fabricator/bot_fabricator.gd:511 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:463
 #: tools/ui_audit_run.gd:515
 msgid "On my way to work."
 msgstr "仕事に向かっている。"
@@ -1809,15 +1809,15 @@ msgid "Your robots here cleaned %d hex and earned %s."
 msgid_plural "Your robots here cleaned %d hexes and earned %s."
 msgstr[0] "ここのロボットが%dヘックスを片づけ、%sをかせいだ。"
 
-#: robots/sphere/sphere_command.gd:451
+#: robots/sphere/sphere_command.gd:467
 msgid "Already assigned."
 msgstr "担当が決まっているよ。"
 
-#: robots/sphere/sphere_command.gd:453
+#: robots/sphere/sphere_command.gd:469
 msgid "Pick a block with work for this robot."
 msgstr "このロボットが働ける区画を選ぼう。"
 
-#: robots/sphere/sphere_command.gd:455
+#: robots/sphere/sphere_command.gd:471
 msgid "No available robot can reach this block."
 msgstr "この区画に行けるロボットは今いないよ。"
 
@@ -7385,7 +7385,7 @@ msgstr "ロケット"
 msgid "Where to?"
 msgstr "どこへ行く？"
 
-#: ui/rocket_picker.gd:96 ui/rocket_picker.gd:259
+#: ui/rocket_picker.gd:96 ui/rocket_picker.gd:261
 msgid "{ui_cancel}  close"
 msgstr "{ui_cancel}  閉じる"
 
@@ -7393,15 +7393,15 @@ msgstr "{ui_cancel}  閉じる"
 msgid "No other bases found yet."
 msgstr "ほかの基地はまだ見つかっていない。"
 
-#: ui/rocket_picker.gd:258 ui/system_map.gd:895
+#: ui/rocket_picker.gd:260 ui/system_map.gd:895
 msgid "{ui_accept}  confirm"
 msgstr "{ui_accept}  決定"
 
-#: ui/rocket_picker.gd:266
+#: ui/rocket_picker.gd:268
 msgid "An idle robot you bring will work at the new base."
 msgstr "待機中のロボットを連れていくと、新しい拠点で働きます。"
 
-#: ui/rocket_picker.gd:275
+#: ui/rocket_picker.gd:277
 msgid "Fly with %s"
 msgstr "%sと飛ぶ"
 

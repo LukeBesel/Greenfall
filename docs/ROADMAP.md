@@ -2,6 +2,8 @@
 
 ## Active route · December 11–13
 
+In [Command](qa/crew_orders.md#aiming-around-the-crew-card), drag across both panels and try Command-V. Check that the [required tool flight](qa/verdance_reach.md#when-verdance-needs-the-drill) opens the planet map on the first confirmation. Choosing local bases should put the player back on the town list.
+
 [First sales](qa/verdance_opening.md#from-a-press-to-the-scale) should teach pickup as soon as the bale lands. Check the [two-bale trip](PACING.md#using-both-slots) and whether a new player can spot the extra slot while saving for Juno.
 
 On [Continue at Tank Hill](qa/verdance_reach.md#continue-with-eight-sales), look for the survey from the first frame. Check a [partly cleared block](qa/verdance_reach.md#keep-a-half-cleared-block-in-view) as a remote worker finishes the 35% milestone. In Build next, hold Cancel through the final sale and release after the button changes. Check that only a fresh press places another order.

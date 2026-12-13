@@ -309,6 +309,50 @@ func test_command_keyboard_uses_the_highlight_and_never_paints_through_the_count
 	assert_eq(cmd._paint, 0)
 
 
+func test_command_pointer_cannot_work_through_the_crew_card_or_instructions() -> void:
+	var fixture := _three_and_a_zone()
+	var crew: SphereCrew = fixture[0]
+	var goal: int = fixture[2]
+	var cmd := _painter(crew, goal)
+	cmd.cursor = get_viewport().get_visible_rect().size * 0.5
+	var target := Rect2(cmd.cursor - Vector2.ONE * 12, Vector2.ONE * 24)
+	crew.set_zone_cell("clean", goal, true)
+	crew.cells.set_state(goal, 0)
+	crew.cells.set_junk(goal, 1.0)
+	for panel: String in ["card", "hints"]:
+		cmd.overlay.panels.assign([{"name": panel, "rect": target}])
+		_mouse_edge(cmd, cmd.cursor, MOUSE_BUTTON_RIGHT, true)
+		_mouse_edge(cmd, cmd.cursor, MOUSE_BUTTON_RIGHT, false)
+		_key_edge(cmd, KEY_C)
+		_key_edge(cmd, KEY_C, false)
+		assert_true(cmd.zone_here(), panel + " protects the existing zone")
+		crew.set_zone_cell("clean", goal, false)
+		_mouse_edge(cmd, cmd.cursor, MOUSE_BUTTON_LEFT, true)
+		_mouse_edge(cmd, cmd.cursor, MOUSE_BUTTON_LEFT, false)
+		_mouse_edge(cmd, cmd.cursor, MOUSE_BUTTON_MIDDLE, true)
+		_mouse_edge(cmd, cmd.cursor, MOUSE_BUTTON_MIDDLE, false)
+		_key_edge(cmd, KEY_V)
+		_key_edge(cmd, KEY_V, false)
+		_key_edge(cmd, KEY_X)
+		cmd._process(0.1)
+		assert_eq(cmd.hover_cell, -1)
+		assert_false(crew.is_claimed(goal))
+		cmd.overlay.panels.clear()
+		cmd._process(0.1)
+		assert_false(cmd.zone_here(), "a blocked key press never arms a stroke")
+		_key_edge(cmd, KEY_X, false)
+		_key_edge(cmd, KEY_X)
+		assert_true(cmd.zone_here())
+		crew.set_zone_cell("clean", goal, false)
+		cmd.overlay.panels.assign([{"name": panel, "rect": target}])
+		cmd._process(0.1)
+		assert_false(cmd.zone_here(), "a held stroke pauses over the panel")
+		cmd.overlay.panels.clear()
+		cmd._process(0.1)
+		assert_true(cmd.zone_here(), "the same stroke resumes on exposed ground")
+		_key_edge(cmd, KEY_X, false)
+
+
 func test_command_slow_trackpad_motion_aims_paint_erase_and_dispatch() -> void:
 	var fixture := _three_and_a_zone()
 	var crew: SphereCrew = fixture[0]
@@ -330,6 +374,11 @@ func test_command_slow_trackpad_motion_aims_paint_erase_and_dispatch() -> void:
 	crew.cells.set_state(goal, 0)
 	crew.cells.set_junk(goal, 1.0)
 	assert_false(crew.is_claimed(goal))
+	var paste := Settings._key(KEY_V)
+	paste.pressed = true
+	paste.meta_pressed = true
+	cmd._unhandled_input(paste)
+	assert_false(crew.is_claimed(goal), "Cmd+V cannot dispatch a cleaner")
 	_key_edge(cmd, KEY_V)
 	assert_true(crew.is_claimed(goal))
 

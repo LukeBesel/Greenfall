@@ -45,12 +45,30 @@ count intact.
 
 ### Keep a half-cleared block in view
 
+At Tank Hill the 8× keyboard replay continued from 3,008 of 8,586 blocks.
+After 5.1 game minutes the crews had cleared 435 more. The card changed
+to 45% and the save matched the map. The Fabricator had built 55 of 78
+workers and was 84% through a Haul Bug. Its reserve was still 12,500
+cubes and 300 Parts.
+
 At 34% after the return flight, start a block and point at its neighbor.
 When the crew reaches 35% elsewhere, the card should move to 40% and
 the outline should stay with the piece you started. Finish the block
 and check that the next one lights up. At the 68% tool limit, follow
 the new flight instruction. The [survey test](../../tests/test_last_verdance.gd)
 stages 100 counted blocks to check all three transitions.
+
+### When Verdance needs the drill
+
+At 35%, the drill is optional. Open the rocket and confirm a local
+flight. At 68% with no drill, press Return once. The planet map should
+open with Ochre selected. No launch should start. Choose **Bases on this
+planet** and confirm that the list selects a local flight again.
+
+The [rocket tests](../../tests/test_rocket_picker_input.gd) stage these
+two cards with nine local destinations on a 1280 × 720 screen at 125%.
+Keyboard and controller checks include moving down from **Other planets**
+to the first local row and back up before confirming.
 
 ### Continue with eight sales
 

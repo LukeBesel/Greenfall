@@ -257,11 +257,26 @@ func _process(_delta: float) -> void:
 	if vp == null:
 		return
 	var at := _aim_point(vp)
+	if not centered() and _over_controls(at):
+		hover_cell = -1
+		hover_unit = {}
+		return
 	hover_cell = pick_cell(cam.camera, at, surface, grid)
 	var paint: int = _pad_paint if using_pad else _paint
-	if paint != 0 and (using_pad or _count_button(at) == 0):
+	if paint != 0:
 		_brush(hover_cell, paint)
 	hover_unit = _unit_near(at, 26.0) if crew != null and paint == 0 else {}
+
+
+## The card and hints are drawn directly, so GUI input does not stop at
+## their edges. The moving robot tooltip must never interrupt a stroke.
+func _over_controls(at: Vector2) -> bool:
+	if overlay == null:
+		return false
+	for panel: Dictionary in overlay.panels:
+		if panel.name in ["card", "hints"] and (panel.rect as Rect2).has_point(at):
+			return true
+	return _count_button(at) != 0
 
 
 func _count_button(at: Vector2) -> int:
@@ -290,7 +305,7 @@ func _key_stroke(event: InputEventKey, action: String) -> void:
 	if not crew or not cam.camera:
 		return
 	var point := _aim_point(cam.get_viewport())
-	if not centered() and _count_button(point) != 0:
+	if not centered() and _over_controls(point):
 		return
 	var cell := pick_cell(cam.camera, point, surface, grid)
 	if cell >= 0:
@@ -313,6 +328,10 @@ func _unhandled_input(event: InputEvent) -> void:
 				cancel_stroke()
 			return
 		if event.echo:
+			return
+		# Leave Cmd+V, Cmd+C and other shortcuts alone. A modifier can
+		# be a tool binding itself. Always process stroke releases above.
+		if (event.ctrl_pressed or event.meta_pressed or event.alt_pressed) and KeyNames.code_of(event) not in [KEY_CTRL, KEY_META, KEY_ALT]:
 			return
 	# A late release from the previous device cannot move a new stroke.
 	if event is InputEventJoypadButton and not event.pressed and not using_pad:
@@ -354,7 +373,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 		if crew and cam.camera:
 			var point := _aim_point(cam.get_viewport())
-			if not centered() and _count_button(point) != 0:
+			if not centered() and _over_controls(point):
 				return
 			var cell := pick_cell(cam.camera, point, surface, grid)
 			_dispatch(cell)
@@ -399,13 +418,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		if kc in [KEY_EQUAL, KEY_PLUS, KEY_KP_ADD]:
 			change_count(1)
 			return
-		# Leave shortcuts such as Cmd+C alone. A modifier can itself be
-		# rebound to a tool, in which case its own key-down is intentional.
-		if kc in [KEY_CTRL, KEY_META, KEY_ALT] or not (event.ctrl_pressed or event.meta_pressed or event.alt_pressed):
-			for action: String in ["scoop", "cube"]:
-				if event.is_action_pressed(action) and Settings.same_event(event, paint_binding(action)):
-					_key_stroke(event, action)
-					return
+		for action: String in ["scoop", "cube"]:
+			if event.is_action_pressed(action) and Settings.same_event(event, paint_binding(action)):
+				_key_stroke(event, action)
+				return
 	if event is InputEventMouseButton:
 		var mb: InputEventMouseButton = event
 		if mb.button_index not in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT, MOUSE_BUTTON_MIDDLE]:
@@ -421,7 +437,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			if mb.button_index == MOUSE_BUTTON_LEFT:
 				change_count(step)
 			return
-		if not cam.camera:
+		if not cam.camera or _over_controls(mb.position):
 			return
 		var c: int = pick_cell(cam.camera, mb.position, surface, grid)
 		if mb.button_index == MOUSE_BUTTON_LEFT:

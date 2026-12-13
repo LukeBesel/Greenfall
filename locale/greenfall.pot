@@ -662,7 +662,7 @@ msgstr ""
 msgid "LIGHT  WATER  LIFE"
 msgstr ""
 
-#: planet/orbit_layers.gd:281 planet/sites/orbit_sites.gd:405 robots/sphere/command_overlay.gd:180
+#: planet/orbit_layers.gd:281 planet/sites/orbit_sites.gd:412 robots/sphere/command_overlay.gd:180
 #: robots/sphere/command_overlay.gd:261 story/treasures.gd:218 ui/bench_bots.gd:233
 msgid "Base %d"
 msgstr ""
@@ -972,19 +972,19 @@ msgstr ""
 msgid "E   Rocket: choose where to fly"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:330
+#: planet/sites/orbit_sites.gd:337
 msgid "HOME"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:330 planet/sites/orbit_sites.gd:384 story/survey_route.gd:198
+#: planet/sites/orbit_sites.gd:337 planet/sites/orbit_sites.gd:391 story/survey_route.gd:198
 msgid "NEXT STOP"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:332 story/objectives.gd:1400
+#: planet/sites/orbit_sites.gd:339 story/objectives.gd:1400
 msgid "Upgrade the rocket first"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:404
+#: planet/sites/orbit_sites.gd:411
 msgid "%s site"
 msgstr ""
 
@@ -1465,7 +1465,7 @@ msgstr ""
 msgid "Crew shuttle"
 msgstr ""
 
-#: robots/fabricator/bot_fabricator.gd:511 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:447
+#: robots/fabricator/bot_fabricator.gd:511 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:463
 #: tools/ui_audit_run.gd:515
 msgid "On my way to work."
 msgstr ""
@@ -1813,15 +1813,15 @@ msgid_plural "Your robots here cleaned %d hexes and earned %s."
 msgstr[0] ""
 msgstr[1] ""
 
-#: robots/sphere/sphere_command.gd:451
+#: robots/sphere/sphere_command.gd:467
 msgid "Already assigned."
 msgstr ""
 
-#: robots/sphere/sphere_command.gd:453
+#: robots/sphere/sphere_command.gd:469
 msgid "Pick a block with work for this robot."
 msgstr ""
 
-#: robots/sphere/sphere_command.gd:455
+#: robots/sphere/sphere_command.gd:471
 msgid "No available robot can reach this block."
 msgstr ""
 
@@ -7388,7 +7388,7 @@ msgstr ""
 msgid "Where to?"
 msgstr ""
 
-#: ui/rocket_picker.gd:96 ui/rocket_picker.gd:259
+#: ui/rocket_picker.gd:96 ui/rocket_picker.gd:261
 msgid "{ui_cancel}  close"
 msgstr ""
 
@@ -7396,15 +7396,15 @@ msgstr ""
 msgid "No other bases found yet."
 msgstr ""
 
-#: ui/rocket_picker.gd:258 ui/system_map.gd:895
+#: ui/rocket_picker.gd:260 ui/system_map.gd:895
 msgid "{ui_accept}  confirm"
 msgstr ""
 
-#: ui/rocket_picker.gd:266
+#: ui/rocket_picker.gd:268
 msgid "An idle robot you bring will work at the new base."
 msgstr ""
 
-#: ui/rocket_picker.gd:275
+#: ui/rocket_picker.gd:277
 msgid "Fly with %s"
 msgstr ""
 
