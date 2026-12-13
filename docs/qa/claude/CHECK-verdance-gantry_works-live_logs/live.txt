@@ -1,0 +1,61 @@
+[chk] site 7 level 1 at 8.60 s after boot (world building true)
+[chk] planet verdance site 7 'Gantry Works' state live, world up 17.7 s after boot
+[hubs] arrived at site 7: Gantry Works (Industrial town  ·  the Gantry Crane) | The rocket's skin is too thin for space. Gantry Works made hulls.
+[faryard] base 7 (Gantry Works): bin ready; built []
+[chk] hop to 7: true, yard site 7
+[chk] live: steps before [{"do":"clean","done":false,"have":0,"need":4,"open":true},{"do":"build","done":false,"have":0,"id":"bench","need":1,"open":false},{"do":"build","done":false,"have":0,"id":"bot_bay","need":1,"open":false},{"do":"robot","done":false,"have":0,"need":1,"open":false},{"do":"outposts","done":false,"have":0,"need":1,"open":false},{"do":"wake","done":false,"have":0,"need":1,"open":false}]
+[faryard] base 7: built bench
+[faryard] base 7: built bot_bay
+[chk] lane: spawned scoopie Bolt-0, haulbug Rivet-1 for hub cell 61247 at pad-local (7.500977, 0.250244, 14.10107) (SIMULATED: SphereCrew.spawn, no bay order)
+[chk] live: SIMULATED steps; now [{"do":"clean","done":true,"have":4,"need":4,"open":false},{"do":"build","done":true,"have":1,"id":"bench","need":1,"open":false},{"do":"build","done":true,"have":1,"id":"bot_bay","need":1,"open":false},{"do":"robot","done":true,"have":1,"need":1,"open":false},{"do":"outposts","done":true,"have":1,"need":1,"open":false},{"do":"wake","done":false,"have":0,"need":1,"open":true}]; can_wake true; prompt 'E   Wake the Gantry Crane  (600 cubes  ·  30 parts)'
+[chk] live: Lumi at 3.0 m from the landmark foot (ring 1), prompt 'E   Wake the Gantry Crane  (600 cubes  ·  30 parts)'
+[hubs] woke site 7 (gantry_works): level 2, bases 2/6, gave ["Hull plates from the crane yard. This frame will not fold.", "+150 Parts", "Everything sells for x3.5 now."]
+[chk] live: after real E: woken true (woke signals 1), cubes -600, parts +120 (wake price before E {"cubes":600.0,"parts":30.0}; the wake's gift is added)
+[chk] ==== trace during the wake (1.5 s after E): 6 stations; yard bench,bot_bay; woken true; level 2; rocket built true at site 7; robots here 2
+[chk]   OrbitSites/RocketSpot robots' obstacle map: anchor inside false, 0 circles within 1.5 m, nearest edge inf m
+[chk] OrbitSites/RocketSpot at pad-local (0.0, 0.0) r 6.5: reach 'solid'; E taken by it 2/2 (other [], none 0); walk-grid cells in E disc 18, joined to the rocket 18 -> joined; own prompt 'E   Rocket: choose where to fly'
+[chk]   Spot_locker/E robots' obstacle map: anchor inside false, 0 circles within 1.5 m, nearest edge inf m
+[chk] Spot_locker/E at pad-local (6.9, 6.7) r 2.4: reach ''; E taken by it 8/8 (other [], none 0); walk-grid cells in E disc 72, joined to the rocket 72 -> joined; own prompt 'E   Build here: Locker  (600 cubes  ·  120 parts)'
+[chk]   Slice/@Node3D@9500 robots' obstacle map: anchor inside false, 1 circles within 1.5 m, nearest edge 1.41 m
+[chk] Slice/@Node3D@9500 at pad-local (6.0, 14.1) r 2.6: reach ''; E taken by it 6/6 (other [], none 0); walk-grid cells in E disc 71, joined to the rocket 71 -> joined; own prompt 'E   open the Bot Bay'
+[chk]   Workbench robots' obstacle map: anchor inside false, 1 circles within 1.5 m, nearest edge 1.36 m
+[chk] Workbench at pad-local (-8.0, 14.0) r 3.2: reach ''; E taken by it 7/7 (other [], none 0); walk-grid cells in E disc 93, joined to the rocket 93 -> joined; own prompt 'workbench'
+[chk]   Bin robots' obstacle map: anchor inside true, 1 circles within 1.5 m, nearest edge -0.70 m
+[chk] Bin at pad-local (-8.0, 5.2) r 2.6: reach ''; E taken by it 0/0 (other [], none 0); walk-grid cells in E disc 65, joined to the rocket 65 -> joined; own prompt '(bin: drop / sell by walking in)'
+[chk]   Landmark foot robots' obstacle map: anchor inside false, 3 circles within 1.5 m, nearest edge 0.53 m
+[chk] Landmark foot at pad-local (23.0, -33.8) r 11.0: reach ''; E taken by it 0/5 (other [], none 5); walk-grid cells in E disc 68, joined to the rocket 66 -> joined; own prompt ''
+[chk] note Landmark foot: its E is offered from only 0 of 5 spots round it
+[chk] rocket: spot true visible true at pad-local (0.0, 0.0, 0.0); parked ship true; flood start (-2.0, 1.0), 16078 cells joined of 16111 free
+[chk] ==== trace after live: 6 stations; yard bench,bot_bay; woken true; level 2; rocket built true at site 7; robots here 2
+[chk]   OrbitSites/RocketSpot robots' obstacle map: anchor inside false, 0 circles within 1.5 m, nearest edge inf m
+[chk] OrbitSites/RocketSpot at pad-local (0.0, 0.0) r 6.5: reach 'solid'; E taken by it 2/2 (other [], none 0); walk-grid cells in E disc 18, joined to the rocket 18 -> joined; own prompt 'E   Rocket: choose where to fly'
+[chk]   Spot_locker/E robots' obstacle map: anchor inside false, 0 circles within 1.5 m, nearest edge inf m
+[chk] Spot_locker/E at pad-local (6.9, 6.7) r 2.4: reach ''; E taken by it 8/8 (other [], none 0); walk-grid cells in E disc 72, joined to the rocket 72 -> joined; own prompt 'E   Build here: Locker  (600 cubes  ·  120 parts)'
+[chk]   Slice/@Node3D@9500 robots' obstacle map: anchor inside false, 1 circles within 1.5 m, nearest edge 1.41 m
+[chk] Slice/@Node3D@9500 at pad-local (6.0, 14.1) r 2.6: reach ''; E taken by it 6/6 (other [], none 0); walk-grid cells in E disc 71, joined to the rocket 71 -> joined; own prompt 'E   open the Bot Bay'
+[chk]   Workbench robots' obstacle map: anchor inside false, 1 circles within 1.5 m, nearest edge 1.36 m
+[chk] Workbench at pad-local (-8.0, 14.0) r 3.2: reach ''; E taken by it 7/7 (other [], none 0); walk-grid cells in E disc 93, joined to the rocket 93 -> joined; own prompt 'workbench'
+[chk]   Bin robots' obstacle map: anchor inside true, 1 circles within 1.5 m, nearest edge -0.70 m
+[chk] Bin at pad-local (-8.0, 5.2) r 2.6: reach ''; E taken by it 0/0 (other [], none 0); walk-grid cells in E disc 65, joined to the rocket 65 -> joined; own prompt '(bin: drop / sell by walking in)'
+[chk]   Landmark foot robots' obstacle map: anchor inside false, 3 circles within 1.5 m, nearest edge 0.53 m
+[chk] Landmark foot at pad-local (23.0, -33.8) r 11.0: reach ''; E taken by it 0/5 (other [], none 5); walk-grid cells in E disc 68, joined to the rocket 66 -> joined; own prompt ''
+[chk] note Landmark foot: its E is offered from only 0 of 5 spots round it
+[chk] rocket: spot true visible true at pad-local (0.0, 0.0, 0.0); parked ship true; flood start (-2.0, 1.0), 16078 cells joined of 16111 free
+[chk] lane t 18: haulbug Rivet-1 0.26 m from Workbench's E point, pad-local (-8.17, 13.80), mode idle, inside-building false, bale -1
+[chk] lane t 20: haulbug Rivet-1 0.26 m from Workbench's E point, pad-local (-8.17, 13.80), mode idle, inside-building false, bale -1
+[chk] lane: haulbug Rivet-1 stands on Workbench's E point (pad-local -8.2, 13.8), mode idle
+[chk] lane t 22: haulbug Rivet-1 0.26 m from Workbench's E point, pad-local (-8.17, 13.80), mode idle, inside-building false, bale -1
+[chk] lane t 24: haulbug Rivet-1 0.26 m from Workbench's E point, pad-local (-8.17, 13.80), mode idle, inside-building false, bale -1
+[chk] lane t 26: haulbug Rivet-1 0.26 m from Workbench's E point, pad-local (-8.17, 13.80), mode idle, inside-building false, bale -1
+[chk] lane t 28: haulbug Rivet-1 0.27 m from Workbench's E point, pad-local (-8.17, 13.78), mode to_bale, inside-building false, bale 4
+[chk] lane t 72: haulbug Rivet-1 1.46 m from Workbench's E point, pad-local (-6.75, 13.25), mode idle, inside-building false, bale -1
+[chk] lane t 74: haulbug Rivet-1 1.40 m from Workbench's E point, pad-local (-6.93, 13.10), mode idle, inside-building false, bale -1
+[chk] lane t 76: haulbug Rivet-1 1.40 m from Workbench's E point, pad-local (-6.93, 13.10), mode idle, inside-building false, bale -1
+[chk] lane t 78: haulbug Rivet-1 1.40 m from Workbench's E point, pad-local (-6.93, 13.10), mode idle, inside-building false, bale -1
+[chk] lane t 80: haulbug Rivet-1 1.40 m from Workbench's E point, pad-local (-6.93, 13.10), mode idle, inside-building false, bale -1
+[chk] lane t 82: haulbug Rivet-1 1.40 m from Workbench's E point, pad-local (-6.93, 13.10), mode idle, inside-building false, bale -1
+[chk] lane 120 game s (time scale 4.0): hexes worked 2, bales cashed 4 (24.1 cubes), robots inside a building 0 of 120 looks, haul drop 0.0 m from the bin's depot; scoopie Bolt-0 79 m now work at (-3.09967, 0.000122, 21.76611), haulbug Rivet-1 158 m now to_bale at (-4.886932, 0.000244, 17.83722); modes {"Bolt-0:go":3,"Bolt-0:work":57,"Rivet-1:idle":37,"Rivet-1:to_bale":12,"Rivet-1:to_depot":11}
+[chk] fault: lane: Rivet-1@Workbench parked on an E point (two looks running)
+[chk] ---- 1 faults
+[chk] FAULT lane: Rivet-1@Workbench parked on an E point (two looks running)
+[chk] FAIL
