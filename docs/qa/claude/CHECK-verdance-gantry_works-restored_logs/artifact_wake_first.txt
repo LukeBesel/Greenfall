@@ -1,0 +1,37 @@
+[chk] site 7 level 1 at 9.73 s after boot (world building true)
+[chk] planet verdance site 7 'Gantry Works' state restored, world up 18.6 s after boot
+[faryard] base 7 (Gantry Works): bin ready; built []
+[chk] hop to 7: true, yard site 7
+[faryard] base 7: built locker
+[faryard] base 7: built bot_bay
+[chk] SIMULATED restore of site 7 (home: every YardBuilds machine marked built, the hub levelled by Hub.upgrade): woken true, level 5, yard bench,locker,bot_bay
+[chk] wallet at the trace: 10000000 cubes, 10000000 parts
+[chk] ==== trace after restored: 6 stations; yard bench,locker,bot_bay; woken true; level 5; rocket built true at site 7; robots here 0
+[chk]   OrbitSites/RocketSpot robots' obstacle map: anchor inside false, 0 circles within 1.5 m, nearest edge inf m
+[chk] OrbitSites/RocketSpot at pad-local (0.0, 0.0) r 6.5: reach 'solid'; E taken by it 8/8 (other [], none 0); walk-grid cells in E disc 18, joined to the rocket 18 -> joined; own prompt 'E   Rocket: choose where to fly'
+[chk]   Spot_locker/E robots' obstacle map: anchor inside false, 0 circles within 1.5 m, nearest edge inf m
+[chk] Spot_locker/E at pad-local (6.9, 6.7) r 2.4: reach ''; E taken by it 5/5 (other [], none 0); walk-grid cells in E disc 50, joined to the rocket 50 -> joined; own prompt 'E   open locker'
+[chk]   Slice/@Node3D@9500 robots' obstacle map: anchor inside false, 1 circles within 1.5 m, nearest edge 1.41 m
+[chk] Slice/@Node3D@9500 at pad-local (6.0, 14.1) r 2.6: reach ''; E taken by it 6/6 (other [], none 0); walk-grid cells in E disc 56, joined to the rocket 56 -> joined; own prompt 'E   open the Bot Bay'
+[chk]   Workbench robots' obstacle map: anchor inside false, 1 circles within 1.5 m, nearest edge 1.36 m
+[chk] Workbench at pad-local (-8.0, 14.0) r 3.2: reach ''; E taken by it 8/8 (other [], none 0); walk-grid cells in E disc 100, joined to the rocket 100 -> joined; own prompt 'workbench'
+[chk]   Bin robots' obstacle map: anchor inside true, 1 circles within 1.5 m, nearest edge -0.70 m
+[chk] Bin at pad-local (-8.0, 5.2) r 2.6: reach ''; E taken by it 0/0 (other [], none 0); walk-grid cells in E disc 65, joined to the rocket 65 -> joined; own prompt '(bin: drop / sell by walking in)'
+[chk]   Landmark foot robots' obstacle map: anchor inside false, 3 circles within 1.5 m, nearest edge 0.53 m
+[chk] Landmark foot at pad-local (23.0, -33.8) r 11.0: reach ''; E taken by it 0/7 (other [], none 7); walk-grid cells in E disc 68, joined to the rocket 66 -> joined; own prompt ''
+[chk] note Landmark foot: its E spot is off here (HubPurpose shows it only at an unwoken far base)
+[chk] machine-map:   bench model FieldBench visible false (in tree false), parent Spot_bench; Lumi's TargetReach at its centre: free true ('')
+[chk] machine-map:   bench shape BoxShape3D under @StaticBody3D@9489 (StaticBody3D) size (1.7, 1.0, 0.9) at pad-local (-8.00, 14.00) disabled true, visible false, circles 1, in the map false
+[chk] machine-map: bench built but not in the robots' obstacle map (scale (1.0, 1.0, 1.0))
+[chk] machine-map:   locker model Locker visible true (in tree true), parent Spot_locker; Lumi's TargetReach at its centre: free false ('solid')
+[chk] machine-map:   locker shape BoxShape3D under LockerSolid (StaticBody3D) size (1.3, 2.2, 0.75) at pad-local (8.50, 6.70) disabled false, visible true, circles 1, in the map false
+[chk] machine-map: locker built but not in the robots' obstacle map (scale (1.0, 1.0, 1.0))
+[chk] machine-map:   bot_bay model BotBay_7 visible true (in tree true), parent Spot_bot_bay; Lumi's TargetReach at its centre: free true ('')
+[chk] machine-map:   bot_bay shape BoxShape3D under BayBack (StaticBody3D) size (3.0, 2.6, 0.5) at pad-local (8.95, 14.10) disabled false, visible true, circles 1, in the map true
+[chk] machine-map:   bot_bay shape BoxShape3D under BaySide (StaticBody3D) size (0.4, 2.6, 1.9) at pad-local (8.20, 12.80) disabled false, visible true, circles 1, in the map true
+[chk] machine-map:   bot_bay shape BoxShape3D under @StaticBody3D@9499 (StaticBody3D) size (0.4, 2.6, 1.9) at pad-local (8.20, 15.40) disabled false, visible true, circles 1, in the map true
+[chk] machine-map (faryard7: 6 circles): bench NOT in the map, locker NOT in the map, bot_bay in the map
+[chk] yard solids after restored, circle centres in the robots' map: OrbitSites/@Node3D@9478/BinBody (-8.0, 5.2) 1/1, route cell blocked false; OrbitSites/Depot/@StaticBody3D@9483 (-8.0, 8.5) 1/1, route cell blocked false; OrbitSites/BayLamp/PostBody (-10.0, 3.3) 1/1, route cell blocked false; OrbitSites/Locker/LockerSolid (8.5, 6.7) 0/1, route cell blocked false; OrbitSites/BotBay_7/BayBack (8.0, 14.1) 1/1, route cell blocked true; OrbitSites/BotBay_7/BaySide (8.0, 14.1) 1/1, route cell blocked true; OrbitSites/BotBay_7/@StaticBody3D@9499 (8.0, 14.1) 1/1, route cell blocked true; HubHop/ParkedShip/ShipSolid (0.0, 0.0) 1/9, route cell blocked false; map keys ["site0", "site7", "faryard7"]
+[chk] rocket: spot true visible true at pad-local (0.0, 0.0, 0.0); parked ship true; flood start (-2.0, 1.0), 16020 cells joined of 16053 free
+[chk] ---- 0 faults
+[chk] PASS
