@@ -61,19 +61,28 @@ func _run() -> void:
 		if Loader.active:
 			continue
 		for f: Node in get_tree().root.find_children("*", "StreetFurniture", true, false):
+			if not is_instance_valid(f):
+				continue
 			# Every far town's node is named VerdanceSite_ruin_block: key on the hub index too.
 			var key := "%s hub %s (%s)" % [str(f.get_parent().name), str(f.get_parent().get("hub_index")), str(f.get_parent().get("district_name"))]
 			if seen.has(key) or not f.is_inside_tree():
 				continue
 			if f.get_node_or_null("FurnitureBody") == null:
 				continue
-			# Let the town finish (wrecks are placed last; regrowth may follow).
+			# The site builds over many frames (BuildBudget): wait for its `made`, else the wrecks
+			# may only be partly placed (the first VD36 run measured two towns half built).
+			if f.get_parent().get("_made") != true:
+				continue
 			seen[key] = true
 			for i in 30:
 				await get_tree().process_frame
 			await get_tree().physics_frame
 			await get_tree().physics_frame
+			if not is_instance_valid(f):
+				seen.erase(key)
+				break
 			_measure(f, key)
+			break  # the list may hold towns freed meanwhile: look again next frame
 		if seen.size() >= hop_n + 1:
 			break
 	_summary()
