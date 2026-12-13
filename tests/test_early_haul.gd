@@ -462,6 +462,83 @@ func test_the_optional_hire_is_readable_after_continue_without_stealing_the_clea
 	assert_eq(ob.current().id, "hex10")
 
 
+func test_expanded_goals_explain_the_last_scale_sale_without_replacing_cleanup() -> void:
+	var goals: Goals = autofree(Goals.new())
+	goals.world = yard
+	goals.load_chain()
+	goals.driven = true
+	var screen := SubViewport.new()
+	screen.size = Vector2i(1280, 720)
+	add_child_autofree(screen)
+	var panel := GoalsPanel.new()
+	screen.add_child(panel)
+	panel.process_mode = Node.PROCESS_MODE_DISABLED
+	panel._goals = goals
+	panel.visible = true
+	panel.objective.bind(yard.objectives)
+	panel.expanded = true
+	GameState.stats.cubes_cashed = 9
+	panel._process(0.1)
+	assert_false(panel.objective.scale_hint.visible, "no driver yet")
+	yard.fleet.crew.units.append({"type": "haulbug", "role": "haul", "hub": HOME})
+	panel.expanded = false
+	panel._process(0.1)
+	assert_false(panel.objective.scale_hint.visible)
+	panel.expanded = true
+	panel._process(0.1)
+	panel.objective._process(0.1)
+	assert_true(panel.objective.scale_hint.is_visible_in_tree())
+	assert_string_contains(panel.objective.scale_hint.text, "9/10")
+	assert_false(panel.objective.scale_hint.text.contains("80"), "the story can defer payment")
+	assert_eq(panel.objective.scale_hint.focus_mode, Control.FOCUS_NONE)
+	assert_eq(panel.visible_rows(), 0)
+	assert_false(panel._head.visible)
+	assert_eq(panel.objective._count.text, "5 / 10")
+	assert_eq(yard.objectives.current().id, "hex10")
+	var locale := TranslationServer.get_locale()
+	var label := panel.objective.scale_hint
+	for lang: String in ["en", "de", "es", "fr", "pt_BR", "ja", "zh_CN"]:
+		TranslationServer.set_locale(lang)
+		panel._process(0.1)
+		panel.objective._process(0.1)
+		panel.reset_size()
+		await wait_process_frames(3)
+		assert_true(panel.objective.get_global_rect().encloses(label.get_global_rect()), lang)
+		assert_lte(label.get_line_count(), 5, lang)
+		assert_lte(panel.size.x, 320.0, lang)
+		assert_lte(panel.size.y, 300.0, lang)
+		if panel.objective._why.visible:
+			assert_false(label.get_global_rect().intersects(panel.objective._why.get_global_rect()), lang)
+	TranslationServer.set_locale(locale)
+	for sales: int in [10, 8]:
+		GameState.stats.cubes_cashed = sales
+		panel._process(0.1)
+		assert_false(panel.objective.scale_hint.visible)
+	GameState.stats.cubes_cashed = 9
+	PlanetCfg.current = "ochre"
+	panel._process(0.1)
+	assert_false(panel.objective.scale_hint.visible)
+	PlanetCfg.current = "verdance"
+	goals.driven = false
+	panel._process(0.1)
+	assert_false(panel.objective.scale_hint.visible)
+	goals.driven = true
+	GameState.flags.goals_done = ["cash_10"]
+	goals.load_chain()
+	panel._process(0.1)
+	assert_false(panel.objective.scale_hint.visible, "Continue respects a paid goal")
+	GameState.flags.goals_done = []
+	goals.load_chain()
+	for goal: Dictionary in goals.chain:
+		if goal.id == "cash_10":
+			goal.target = 12
+	panel._process(0.1)
+	assert_false(panel.objective.scale_hint.visible, "the tenth sale must actually finish this goal")
+	goals.chain = goals.chain.filter(func(d: Dictionary) -> bool: return d.id != "cash_10")
+	panel._process(0.1)
+	assert_false(panel.objective.scale_hint.visible, "never advertise a missing goal")
+
+
 func test_two_personal_sales_offer_one_voluntary_upgrade_at_the_home_bench() -> void:
 	var screen := autofree(UpgradesScreen.new()) as UpgradesScreen
 	screen.fleet = yard.fleet

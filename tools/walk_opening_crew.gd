@@ -308,8 +308,16 @@ static func after_first() -> void:
 			WalkOpening._check(_before_ten(), "the first sale came while still clearing ten hexes")
 			if DevHooks.has("walk-opening-haul-tools") and WalkOpening._fails.is_empty():
 				await _haul_tools()
+			WalkOpening._check(Once.done(CoinFlight.FIRST_HAUL), "the HUD identified the driver's first payment")
 			var handoff := []
-			var record := func(_i: int) -> void: handoff.append(WalkOpening._ob.current().get("id"))
+			var record := func(_i: int) -> void:
+				handoff.append(WalkOpening._ob.current().get("id"))
+				var paid := WalkOpening._ob.clear_receipt
+				var goals: Node = WalkOpening._w.get("hud").get("goals")
+				var card := goals.get("objective") as ObjectiveCard
+				var expected := "+%s %s" % [Settings.fmt(paid), Currencies.local_unit()] if paid else ""
+				WalkOpening._check(expected != "" and card._busy and card._count.visible and card._count.text == expected,
+					"the tenth block confirms its deposit on the card (%s)" % card._count.text)
 			WalkOpening._ob.completed.connect(record)
 			var finished := func() -> bool: return WalkOpening._ob.step > WalkOpening._index("haul") and int(GameState.stats.get("hexes_cleaned", 0)) >= 10
 			await load("res://tools/walk_opening_garden.gd")._clean_until(finished, "finishing ten blocks with the Haul Bug")

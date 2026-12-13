@@ -150,7 +150,7 @@ func test_first_clean_shows_the_same_whole_cube_gain_at_the_hex_and_on_the_card(
 	assert_almost_eq(float(report.bonus), 20.5, 0.001)
 	var bonus: BigNum = get_signal_parameters(EventBus, "hex_cleaned")[2]
 	assert_almost_eq(bonus.to_float(), 20.5, 0.001)
-	assert_eq(yard.objectives.first_clear_paid.to_float(), 21.0)
+	assert_eq(yard.objectives.clear_receipt.to_float(), 21.0)
 	assert_eq(label.text, "+21")
 	assert_eq(Color(label.modulate, 1.0), CurrencyCluster.gain_color())
 
@@ -502,6 +502,100 @@ func test_turning_away_before_the_first_haul_is_drawn_moves_the_receipt_to_the_w
 	_hud._process(1.0)
 	_hud.cluster._process(1.0)
 	assert_eq(_hud.cluster._count.text, "12", "the same delivery reaches the wallet once")
+
+
+func test_a_quick_turn_moves_the_first_sale_only_while_it_is_hard_to_read(early: bool = use_parameters([true, false])) -> void:
+	var crew := _watched_crew()
+	var bot := Node3D.new()
+	crew.add_child(bot)
+	bot.position = HERE
+	crew.cash(12.0 / Hub.trade_mult(), 4, bot)
+	_hud._process(0.15 if early else 1.15)
+	assert_true(_hud._receipt.visible)
+	_view.get_camera_3d().rotate_y(PI)
+	_hud._process(0.01)
+	_hud.cluster._process(0.01)
+	assert_false(_hud._receipt.visible)
+	if early:
+		assert_eq(_hud.cluster._rate.text, "Haulers  +12")
+	else:
+		assert_string_contains(_hud.cluster._rate.text, "/s", "a legible sale stays at the scale")
+	assert_true(Once.done(CoinFlight.FIRST_HAUL))
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), 12.0, 0.001)
+
+
+func test_local_hauler_waits_for_lumis_sale(crew_first: bool = use_parameters([true, false])) -> void:
+	var crew := _watched_crew()
+	var bot := Node3D.new()
+	crew.add_child(bot)
+	bot.position = HERE
+	if crew_first:
+		crew.cash(12.0 / Hub.trade_mult(), 4, bot)
+	GameState.add_currency("cubes", BigNum.from_float(9.0))
+	CoinFlight.receipt(HERE, 9.0)
+	CoinFlight.fly(HERE, 9.0)
+	if not crew_first:
+		crew.cash(12.0 / Hub.trade_mult(), 4, bot)
+	_hud._process(0.3)
+	assert_eq(_hud._receipt.text, "+9 salt")
+	assert_false(Once.done(CoinFlight.FIRST_HAUL))
+	for i: int in 15:
+		_hud._process(0.1)
+		_hud.cluster._process(0.1)
+	assert_false(_hud._receipt.visible)
+	assert_eq(_hud.cluster._rate.text, "Haulers  +12")
+	assert_true(Once.done(CoinFlight.FIRST_HAUL))
+	assert_almost_eq(_hud.cluster.in_flight, 0.0, 0.001)
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), 21.0, 0.001)
+
+
+func test_delayed_crew_label_stays_in_its_yard_and_expires(reason: String = use_parameters(["hidden", "save", "busy", "yard"])) -> void:
+	var crew := _watched_crew()
+	GameState.add_currency("cubes", BigNum.from_float(9.0))
+	CoinFlight.receipt(HERE, 9.0)
+	crew.cash(12.0 / Hub.trade_mult(), 4)
+	_hud._process(0.1)
+	match reason:
+		"yard":
+			crew.hub_cell = 11
+		"hidden":
+			_hud.cluster.hide()
+		"save":
+			GameState.flags = {}
+		"busy":
+			for i: int in 4:
+				_hud._process(1.0)
+				CoinFlight.receipt(HERE, 9.0)
+	_hud._process(0.1)
+	_hud.cluster.show()
+	_hud._process(2.0)
+	_hud._process(0.01)
+	assert_false(Once.done(CoinFlight.FIRST_HAUL))
+	crew.cash(3.0 / Hub.trade_mult(), crew.hub_cell)
+	_hud._process(0.01)
+	assert_eq(_hud.cluster._rate.text, "Haulers  +3")
+
+
+func test_belt_delivery_behind_lumis_receipt_shows_only_the_real_crew_gain() -> void:
+	_watched_crew()
+	GameState.add_currency("cubes", BigNum.from_float(9.0))
+	CoinFlight.receipt(HERE, 9.0)
+	var depot := Depot.new()
+	depot.bare = true
+	depot.position = HERE
+	_view.add_child(depot)
+	var cube := JunkCube.create(BigNum.from_float(12.0 / depot.sell_factor()), {})
+	cube.set_meta("crew_delivery", true)
+	_view.add_child(cube)
+	depot._swallow(cube)
+	_hud._process(0.1)
+	assert_eq(_hud._receipt.text, "+9 salt")
+	assert_false(Once.done(CoinFlight.FIRST_HAUL))
+	_hud._process(1.5)
+	_hud._process(0.01)
+	assert_eq(_hud.cluster._rate.text, "Haulers  +12")
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), 21.0, 0.001)
+	assert_eq(GameState.stats.cubes_cashed, 1.0)
 
 
 func test_hiding_the_wallet_before_the_first_haul_defers_the_introduction() -> void:

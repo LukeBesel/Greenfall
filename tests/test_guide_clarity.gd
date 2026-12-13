@@ -301,7 +301,7 @@ func test_early_poll_shows_payments_during_card_fade_without_repeating_actions()
 		if kind == "power":
 			o.press_bonus = 40
 		elif kind == "hex":
-			o.first_clear_paid = BigNum.from_float(121)
+			o.clear_receipt = BigNum.from_float(121)
 		o.completed.emit(0)
 		assert_eq(card._busy, kind != "baler", "skip an unread task only when no receipt is due")
 		if kind != "baler":
@@ -322,7 +322,7 @@ func test_first_clean_names_the_real_payment_once_on_the_same_card() -> void:
 			card.set_process(false)
 			card.bind(o)
 			card.modulate.a = 1.0
-			o.first_clear_paid = BigNum.from_float(reward)
+			o.clear_receipt = BigNum.from_float(reward)
 			var balance := GameState.get_currency("cubes").to_float()
 			o.complete()
 			if shown == "hex" and reward > 0:
@@ -331,9 +331,60 @@ func test_first_clean_names_the_real_payment_once_on_the_same_card() -> void:
 				assert_eq(card._count.text, "+137 " + Currencies.local_unit())
 			else:
 				assert_eq(card._count.text, tr("DONE"))
-			assert_null(o.first_clear_paid)
+			assert_null(o.clear_receipt)
 			assert_eq(GameState.get_currency("cubes").to_float(), balance, "receipt never pays twice")
 			assert_false(card._hint_row.visible or card._chips.visible or card._key_chip.visible)
+
+
+class CleanYard extends Node3D:
+	var objectives: Objectives
+
+
+func test_tenth_clean_card_keeps_the_actual_gain_even_for_a_distant_crew(quiet: bool = use_parameters([false, true])) -> void:
+	var saved_orbit := GameState.orbit
+	var saved_income := GameState._income_log
+	var planet := PlanetCfg.current
+	PlanetCfg.current = "verdance"
+	GameState._income_log = []
+	GameState.orbit = {"hexes_paid": {}}
+	for i: int in 9:
+		GameState.orbit.hexes_paid[str(i)] = true
+	GameState.stats.hexes_cleaned = 9
+	GameState.currencies.cubes = BigNum.from_float(0.75)
+	var yard: CleanYard = autofree(CleanYard.new())
+	var ob: Objectives = autofree(Objectives.new())
+	yard.objectives = ob
+	ob.world = yard
+	ob.chain = [{"id": "hex10", "text": "Clean 10 hexes", "type": "stat", "key": "hexes_cleaned", "target": 10}]
+	ob.revealed = true
+	var card: ObjectiveCard = add_child_autofree(ObjectiveCard.new())
+	card.set_process(false)
+	card.bind(ob)
+	card.modulate.a = 0.2
+	var orbit: SliceOrbit = autofree(SliceOrbit.new())
+	orbit.w = yard
+	orbit.globe = autofree(OrbitPlanet.new())
+	var grid := SphereGrid.for_hex_size(2, 10.0)
+	orbit.globe.cells = SphereCells.new(grid.cell_count())
+	orbit.globe.field = SphereField.new(grid, SphereTerrain.new(grid, 17), orbit.globe.cells, 17)
+	orbit.globe.field.hex_total[9] = 2.0
+	var report := {"bonus": 0.0}
+	orbit.on_hex_clean(9, quiet, report)
+	assert_almost_eq(float(report.bonus), 20.5, 0.001)
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), 21.25, 0.001)
+	# Another crew may finish a block before the next objective poll.
+	orbit.on_hex_clean(10, true)
+	var balance := GameState.get_currency("cubes").to_float()
+	ob.complete()
+	assert_true(card._busy)
+	assert_eq(card._title.text, tr("Milestone: %d hexes clean!") % 10)
+	assert_eq(card._count.text, "+21 " + Currencies.local_unit())
+	assert_eq(card._pic.kind, Currencies.local_icon())
+	assert_null(ob.clear_receipt)
+	assert_eq(GameState.get_currency("cubes").to_float(), balance, "the card only reports the deposit")
+	GameState.orbit = saved_orbit
+	GameState._income_log = saved_income
+	PlanetCfg.current = planet
 
 
 func test_why_line_waits_while_a_menu_is_open() -> void:

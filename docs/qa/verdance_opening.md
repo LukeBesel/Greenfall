@@ -25,6 +25,49 @@ first hire with the 25-minute target at normal speed. Check the physical
 trackpad and X/C prompts on macOS. The Linux run displayed mouse glyphs
 while accepting keyboard controls.
 
+For a second fresh run on the same package, add `--walk-opening-crew`,
+`--walk-opening-assist` and `--walk-opening-early-haul`. The second
+Scoopie joined at 10.7 game minutes. Juno offered a Haul Bug at four
+clean blocks and seven waiting bales. The player could afford the
+400 cubes and 40 Parts. The driver sold its first load for 32.04 cubes
+8.4 game seconds after leaving the Bay. At 17 game minutes, 15 crew
+sales and ten clean blocks, the guide went straight to the Workshop.
+The longest interval between clears after hiring was 131.5 game seconds.
+The audit found no guide faults. This checks the archive on Linux.
+Native Mac input, frame times and new-player pacing remain unmeasured.
+
+## Following the first sale on the branch
+
+For a build after eac1c823, hold scoop over fresh scrap through a
+Perfect press. Pick up the ejected bale as soon as the prompt appears.
+The card should offer pickup, then delivery while the hatch closes.
+A fresh load can prompt another press once the hatch closes.
+
+Turn away as the Haul Bug makes its first sale. Within the first
+0.8 seconds the label should move to the wallet in place of the rate.
+Repeat on another profile and sell a bale yourself at the same time.
+Your sale takes the foreground. The driver label can wait up to three
+seconds for a clear view. Neither action should add a second payment.
+A change of save or a hidden wallet cancels a waiting label.
+
+If Lumi has nine scale sales and the first driver is working, open
+Goals with G. Look for an optional 9/10 note below the active job.
+Direct Haul Bug sales pay the crew without advancing the scale count.
+Carry the tenth bale to the scale or let a conveyor feed it there.
+The note should disappear. Earlier goals can still delay the reward.
+
+Let a worker finish the tenth block off camera. Look for the same
+whole-cube gain as the wallet on the green completion card. This
+figure covers that block alone. An optional goal can pay separately.
+
+On the source branch a fresh run with the same controls and timings
+confirmed a labeled first sale of 32.18 cubes and a tenth-block card
+showing +121 cubes. The guide went to the Workshop at 17.3 game minutes
+after 17 crew sales. Thirteen checks found no guide faults. The run
+checked the live HUD state in the headless engine. Separate tests cover
+the optional Goals note and the short gap between sale three and the
+green completion flash.
+
 ## The first purchase and hire
 
 For a trackpad check, press the Chest Size price, drag past its edge and

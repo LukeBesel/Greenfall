@@ -42,6 +42,7 @@ var _reward: Dictionary = {}
 var _key_chip: PanelContainer
 var _key_label: Label
 var _hint: Label
+var scale_hint: Label
 var _hint_row: HBoxContainer
 var _hint_pic: StepIcons.Picture
 var _bar: Control
@@ -210,9 +211,22 @@ func _ready() -> void:
 	_reward_row.add_theme_constant_override("separation", 4)
 	_reward_row.visible = false
 	vb.add_child(_reward_row)
+	scale_hint = UITheme.label("", 14, ICE)
+	lettering(scale_hint)
+	scale_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	scale_hint.custom_minimum_size.x = tw
+	scale_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	scale_hint.visible = false
+	vb.add_child(scale_hint)
 	_cap = _why  # (the old "OBJECTIVE" caption is gone: the picture says it)
 	visible = false
 	modulate.a = 0.0
+
+
+func show_scale_hint(eligible: bool) -> void:
+	scale_hint.visible = eligible and not _busy and substep.is_empty()
+	if scale_hint.visible:
+		scale_hint.text = tr("Optional 9/10 · Carry one bale to the scale. Direct Haul Bug sales don’t count.")
 
 
 func bind(o: Objectives) -> void:
@@ -454,7 +468,12 @@ func _set_texts(def: Dictionary, quoted: Variant = null) -> void:
 		t[1] = offer + "  ·  " + Currencies.cost_text(pr, 1.0, true)
 	elif def.get("id") == "power":
 		var tools := Objectives.sale_tools(def)
-		if not tools.is_empty():
+		if objectives and def.get("key") == "cubes_cashed" and objectives.value_of(def) >= objectives.target_of(def):
+			# The deposit can precede the completion flash by one poll.
+			# Leave 3/3 in place without asking for a fourth bale.
+			t[1] = ""
+			_hint_now = ""
+		elif not tools.is_empty():
 			# Share the existing eight-second instruction. No new toast or marker.
 			if big:
 				var options := PackedStringArray()
@@ -754,13 +773,14 @@ func set_substep(text: String, pr: Array = [-1.0, ""], pic: String = "", key: St
 
 
 func _on_completed(_i: int) -> void:
+	scale_hint.hide()
 	var bonus := objectives.press_bonus if objectives else 0
-	var paid := objectives.first_clear_paid if objectives else null
-	var first_paid := _displayed_step == "hex" and paid != null and paid.to_float() > 0.0
+	var paid := objectives.clear_receipt if objectives else null
+	var clear_paid := _displayed_step in ["hex", "hex10"] and paid != null and paid.to_float() > 0.0
 	# A pending payment can arrive on the first poll after Continue.
 	# Let the card finish fading in with its receipt. Unread, unpaid
 	# objectives can still advance quietly.
-	if bonus == 0 and not first_paid and visible and _step_t < MET_S and modulate.a < 0.99:
+	if bonus == 0 and not clear_paid and visible and _step_t < MET_S and modulate.a < 0.99:
 		_index = -1
 		visible = false
 		refresh(true)
@@ -768,11 +788,11 @@ func _on_completed(_i: int) -> void:
 	_busy = true
 	_title.add_theme_color_override("font_color", UITheme.GREEN)
 	_count.text = (tr("PERFECT BALE  %s") % ("+%d" % bonus)) if bonus > 0 else tr("DONE")
-	if first_paid or bonus > 0:
+	if clear_paid or bonus > 0:
 		# Put the payment in the existing picture slot for this flash.
 		_pic.set_kind(Currencies.local_icon())
-	if first_paid:
-		set_title(tr("First hex clean!"))
+	if clear_paid:
+		set_title(tr("First hex clean!") if _displayed_step == "hex" else tr("Milestone: %d hexes clean!") % 10)
 		_count.text = "+%s %s" % [Settings.fmt(paid), Currencies.local_unit()]
 	# The last action already landed. Keep the green title, progress
 	# flash and reward together without telling Lumi to do it again.

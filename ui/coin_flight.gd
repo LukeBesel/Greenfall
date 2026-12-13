@@ -7,6 +7,8 @@ extends Control
 const DUR: float = 0.62
 const STAGGER: float = 0.045
 const RECEIPT_S: float = 1.55
+const HAUL_READ_S := 0.8
+const INTRO_WAIT_S := 3.0
 const FIRST_HAUL := "crew_delivery"
 
 var cluster: CurrencyCluster
@@ -20,7 +22,10 @@ var _receipt_left := 0.0
 var _receipt_paid := 0.0
 var _receipt_crew := false
 var _first_haul := false
-var _unseen_haul: Dictionary
+var _intro_flags: Dictionary
+var _intro_age := 0.0
+var _pending_left := 0.0
+var _pending_hub := -1
 var _pending_haul := 0.0
 var _pending_world: Variant
 var _fleet: SphereFleet
@@ -108,16 +113,20 @@ func _wallet_visible() -> bool:
 
 
 func _can_intro() -> bool:
-	return not Once.done(FIRST_HAUL) and _wallet_visible() and not _receipt.visible and _coins.is_empty()
+	return not Once.done(FIRST_HAUL) and _wallet_visible()
 
 
 ## The crew emits before trying the receipt at the scale. Let the visible receipt appear first.
 ## Other yards report separately when Lumi returns.
 func _on_delivery(hub: int, paid: float, fleet: SphereFleet) -> void:
 	if _can_intro() and hub >= 0 and is_instance_valid(fleet) and fleet.here_hub() == hub:
-		if not is_same(_pending_world, GameState.flags):
+		# Combine only sales from this frame. A newer load replaces any
+		# label still waiting for Lumi to finish at the scale.
+		if not is_same(_pending_world, GameState.flags) or _pending_left < INTRO_WAIT_S:
 			_pending_world = GameState.flags
 			_pending_haul = 0.0
+		_pending_hub = hub
+		_pending_left = INTRO_WAIT_S
 		_pending_haul += Currencies.local_gain(paid)
 
 
@@ -131,13 +140,14 @@ func _show_receipt(at: Vector3, paid: float, crew: bool, perfect: bool) -> bool:
 	if _receipt_crew != crew or _receipt_left < RECEIPT_S - 0.8 or at.distance_squared_to(_receipt_at) > 16.0:
 		# A sale can replace the crew line before its first HUD update. Return
 		# only our own unseen introduction, never one from a newly loaded save.
-		if is_same(_unseen_haul, GameState.flags.get(Once.FLAG)):
-			_unseen_haul.erase(FIRST_HAUL)
-			_unseen_haul = {}
+		if _intro_age == 0.0 and is_same(_intro_flags, GameState.flags.get(Once.FLAG)):
+			_intro_flags.erase(FIRST_HAUL)
+		_intro_flags = {}
 		_receipt_paid = 0.0
 		_first_haul = crew and Once.take(FIRST_HAUL)
 		if _first_haul:
-			_unseen_haul = GameState.flags[Once.FLAG]
+			_intro_flags = GameState.flags[Once.FLAG]
+			_intro_age = 0.0
 	_receipt_paid += gain
 	_receipt_crew = crew
 	_receipt_at = at
@@ -190,24 +200,45 @@ func _on_cashed(v: BigNum, world_pos: Vector3) -> void:
 		_coins.append({"from": from, "kick": kick, "t": -k * STAGGER, "share": value / n, "k": k})
 
 
+## Allow a quick turn away from the scale while the first line is
+## still hard to read. Only an entirely unseen line can be taken back.
+func _follow_intro(delta: float) -> void:
+	if is_same(_intro_flags, GameState.flags.get(Once.FLAG)):
+		if not _wallet_visible():
+			if _intro_age == 0.0:
+				_intro_flags.erase(FIRST_HAUL)
+			_receipt.hide()
+			_receipt_left = 0.0
+		elif _camera_at(_receipt_at) == null:
+			cluster.show_first_haul(_receipt_paid)
+		else:
+			_intro_age += delta
+			if _intro_age < HAUL_READ_S:
+				return
+	_intro_flags = {}
+
+
+## Give Lumi's sale priority. When its coins land and the receipt clears,
+## explain the local crew's payment in the rate slot without a second flight.
+func _finish_delivery(delta: float) -> void:
+	if _pending_haul > 0.0 and is_same(_pending_world, GameState.flags) and _can_intro():
+		if not _receipt.visible and _coins.is_empty():
+			if is_instance_valid(_fleet) and _fleet.here_hub() == _pending_hub and Once.take(FIRST_HAUL):
+				cluster.show_first_haul(_pending_haul)
+		else:
+			_pending_left -= delta
+			if _pending_left > 0.0:
+				return
+	_pending_haul = 0.0
+	_pending_world = null
+
+
 func _process(delta: float) -> void:
 	_combo_t -= delta
-	if not _unseen_haul.is_empty():
-		# The camera can turn between payment and the first HUD frame.
-		# Keep the original flight and credit. Only move its label.
-		if is_same(_unseen_haul, GameState.flags.get(Once.FLAG)):
-			if not _wallet_visible():
-				_unseen_haul.erase(FIRST_HAUL)
-				_receipt.hide()
-				_receipt_left = 0.0
-			elif _camera_at(_receipt_at) == null:
-				cluster.show_first_haul(_receipt_paid)
-		_unseen_haul = {}
+	if not _intro_flags.is_empty():
+		_follow_intro(delta)
 	if _pending_world != null:
-		if _pending_haul > 0.0 and is_same(_pending_world, GameState.flags) and _can_intro() and Once.take(FIRST_HAUL):
-			cluster.show_first_haul(_pending_haul)
-		_pending_haul = 0.0
-		_pending_world = null
+		_finish_delivery(delta)
 	if _receipt.visible:
 		_receipt_left -= delta
 		var cam := _camera_at(_receipt_at)

@@ -760,9 +760,11 @@ static func sale_tools(task: Dictionary) -> Array[String]:
 ## as soon as it leaves the hatch, even before anyone carries it home.
 func _sale_lesson(def: Dictionary) -> Dictionary:
 	var pilot := _patch()
-	# Pickup changes the active control immediately, before the slower
-	# situation hint can catch up with the stack on the next tick.
-	if pilot and not pilot.carried.is_empty() and pilot.compartment.reserved_fill() <= 0.0001:
+	# A held scoop starts the next load at ejection. The hatch still
+	# accepts pickup but discards another press until it closes.
+	var guide_bale := pilot != null and (pilot.compartment.reserved_fill() <= 0.0001 \
+		or (pilot._cubing > 0.0 and pilot._cube_spawned))
+	if guide_bale and not pilot.carried.is_empty():
 		return _sell_card(def, pilot.carried.size())
 	var g := goals()
 	var offer := g.first_perfect_index() if g else -1
@@ -775,9 +777,8 @@ func _sale_lesson(def: Dictionary) -> Dictionary:
 		return def
 	var card := def.duplicate()
 	var perfect := g.value_of(offer) >= g.target_of(offer)
-	# The fresh bale can lie on a buried Part. Follow the same interaction
-	# the pilot will use, until they move on or start another load.
-	if pilot and pilot.prompt == "pick_up" and pilot.carried.is_empty() and pilot.compartment.reserved_fill() <= 0.0001:
+	# The fresh bale can lie on a buried Part. Follow the live prompt.
+	if guide_bale and pilot.prompt == "pick_up":
 		card["desc"] = tr("Perfect! {interact} to pick up. Finish selling for +%d cubes.") % bonus if perfect \
 			else tr("Pick up with {interact}. Carry the bale to the scale.")
 	elif not perfect:
@@ -1681,7 +1682,7 @@ func complete() -> void:
 		if hud != null and (hud as Object).has_method("notify"):
 			hud.call("notify", turn, "goal")
 	completed.emit(i)
-	first_clear_paid = null
+	clear_receipt = null
 	if not done() and is_inside_tree():
 		get_tree().create_timer(NEXT_DELAY_S).timeout.connect(func() -> void:
 			changed.emit(step))  # [v2guide] WREN's line for the step: _narrate
@@ -2796,7 +2797,7 @@ func _mark_narrated(id: String) -> void:
 var _chapter_due: int = -1
 ## The last completion notice (with a chapter's done line): the clarity log reads it.
 var last_notice: String = ""
-var first_clear_paid: BigNum  # live first-clean fanfare only, never reconstructed on Continue
+var clear_receipt: BigNum  # first and tenth block payouts, never reconstructed on Continue
 var press_bonus := 0  # shown in place of DONE on the same card for this handoff
 
 

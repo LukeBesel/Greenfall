@@ -6,6 +6,13 @@ Start a [fresh Mac playtest](qa/verdance_opening.md#fresh-start-from-the-mac-zip
 and time the first Scoopie, then the first Haul Bug sale. The scripted
 opening reached the Scoopie at 6.8 game minutes. Compare the first
 player’s timing and number of Perfect presses before tuning costs.
+The same pack reached ten clears and the Workshop at 17 game minutes
+with a driver working from block four.
+
+In the next build, [follow the first sale](qa/verdance_opening.md#following-the-first-sale-on-the-branch)
+while turning away and while selling another bale. Check for a single
+wallet credit and a readable source. Leave the tenth block to a worker
+and check its payment on the completion card.
 
 Watch the [Fairground sign](qa/block_repairs.md#the-fairground-sign)
 as the yard wakes. Check that the next hauler can take the opening

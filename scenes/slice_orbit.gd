@@ -450,12 +450,20 @@ func on_hex_clean(hid: int, quiet: bool = false, report: Dictionary = {}) -> voi
 	GameState.orbit["hexes_paid"] = paid
 	var bonus: BigNum = Economy.hex_bonus(field.hex_total[hid] if first else 0.0)
 	GameState.add_currency("cubes", bonus)
-	# Freeze the displayed change before other rewards can alter the balance.
-	# Reports and listeners still receive the full fractional payment.
-	var gain := BigNum.from_float(Currencies.local_gain(bonus.to_float())) if not quiet else null
-	var parts := 0
 	if first:
 		GameState.inc_stat("hexes_cleaned")
+	# The ten-block task counts the crew too. Match its live counter even
+	# on an older save whose paid-cell history differs from that counter.
+	var tenth: bool = first and GameState.stats.hexes_cleaned == 10
+	# Freeze the displayed change before other rewards can alter the balance.
+	# Reports and listeners still receive the full fractional payment.
+	var gain := BigNum.from_float(Currencies.local_gain(bonus.to_float())) if not quiet or tenth else null
+	if tenth:
+		var ob := w.get("objectives") as Objectives
+		if ob and ob.current().get("id") == "hex10":
+			ob.clear_receipt = gain
+	var parts := 0
+	if first:
 		parts = HexSalvage.pay()  # [pacing] a little Parts from every new clean hex (Parts walls)
 	if not report.is_empty():
 		# Record the actual payment separately from sales. Never pay on return.
@@ -484,7 +492,7 @@ func on_hex_clean(hid: int, quiet: bool = false, report: Dictionary = {}) -> voi
 		# rises over this cell. Mirror the actual deposit on its green tick.
 		var ob := w.get("objectives") as Objectives
 		if ob and ob.current().get("id") == "hex":
-			ob.first_clear_paid = gain
+			ob.clear_receipt = gain
 		EventBus.hitstop_requested.emit(0.45, 0.25)
 		Audio.play_turn("fanfare", 1.0, -4.0)  # [sound] takes its turn with the stingers
 	if n in HEX_MILESTONES and not GameState.flags.get("hexm_%d" % n, false):

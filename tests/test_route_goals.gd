@@ -139,6 +139,28 @@ func test_fresh_bale_teaches_pickup_instead_of_another_empty_press() -> void:
 	assert_eq(GameState.get_currency("cubes").to_float(), 0.0)
 
 
+func test_held_scoop_keeps_pickup_and_delivery_during_hatch_close(perfect: int = use_parameters([0, 1])) -> void:
+	_at_third_sale(perfect)
+	GameState.stats.cubes_cashed = 0
+	_yard.patch = autofree(Patch.new())
+	var pilot := _yard.patch
+	pilot._cubing = Patch.CUBE_TIME * 0.3
+	pilot._cube_spawned = true
+	pilot.prompt = "pick_up"
+	pilot.compartment.pending = 1.0
+	var lesson := str(_card.current().desc)
+	assert_string_contains(lesson, "{interact}")
+	assert_false(lesson.contains("{cube}"), "another press would be discarded")
+	pilot.compartment.pending = 0.0
+	pilot.compartment.fill = 1.0
+	assert_eq(_card.current().desc, lesson, "the next bite arrives before the hatch shuts")
+	pilot.carried.append(autofree(JunkCube.new()))
+	pilot.prompt = ""
+	assert_eq(_card.current().desc, tr("Carry your bale to the scale by the bin."))
+	pilot._cubing = 0.0
+	assert_true(_card.current().desc.contains("{cube}"), "the new load can now be pressed")
+
+
 func test_two_sale_choices_stay_in_expanded_goals_and_follow_the_wallet() -> void:
 	_at_third_sale(1)
 	GameState.stats.cubes_cashed = 2
@@ -215,6 +237,24 @@ func test_720p_sale_tip_fits_with_the_current_button_and_translation() -> void:
 		InputMap.action_add_event("cube", event)
 	Settings.last_input_pad = was_pad
 	TranslationServer.set_locale(locale)
+
+
+func test_final_deposit_stops_the_press_tip_before_the_completion_flash() -> void:
+	_at_third_sale(1)
+	GameState.stats.cubes_cashed = 2
+	var view := ObjectiveCard.new()
+	add_child_autofree(view)
+	view.bind(_card)
+	assert_true(view._why.visible)
+	GameState.stats.cubes_cashed = 3
+	view._hint_now = "Carry a bale"
+	view._set_texts(_card.current())
+	assert_false(view._why.visible or view._hint_row.visible)
+	assert_eq(view._why.text, "")
+	assert_eq(GameState.get_currency("cubes").to_float(), 0.0)
+	view.modulate.a = 1.0
+	_card.complete()
+	assert_string_contains(view._count.text, "+40")
 
 
 func test_three_sales_fold_an_earned_perfect_into_the_existing_card_exactly_once() -> void:

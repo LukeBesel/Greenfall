@@ -117,6 +117,24 @@ func _timeline() -> bool:
 	return _goals != null and _goals.driven
 
 
+## A driver can take over at nine sales. Only scale intake advances this
+## counter, including a bale that reaches the scale on a conveyor.
+func _one_scale_sale_left() -> bool:
+	if GameState.stats.get("cubes_cashed", 0) != 9 or PlanetSteps.planet() != "verdance":
+		return false
+	if not _goals.world or "cash_10" in GameState.flags.get("goals_done", []):
+		return false
+	for i: int in _goals.chain.size():
+		var goal: Dictionary = _goals.chain[i]
+		if goal.get("id") != "cash_10":
+			continue
+		if _goals.is_done(i) or goal.get("type") != "stat" or goal.get("key") != "cubes_cashed" or _goals.target_of(i) != 10:
+			return false
+		var fleet := _goals.world.get("fleet") as SphereFleet
+		return fleet != null and fleet.count("haulbug") > 0
+	return false
+
+
 ## Step text without its "  3/8" counter (so counting up doesn't re-fade the block).
 static func _strip_count(t: String) -> String:
 	var i: int = t.rfind("   ")
@@ -153,6 +171,7 @@ func _process(delta: float) -> void:
 		if ob is Objectives:
 			objective.bind(ob as Objectives)
 	_route_sub()  # [v2guide]
+	objective.show_scale_hint(expanded and _timeline() and not Hotbar.radio_active() and _one_scale_sale_left())
 	# The story owns the live card, in both compact and expanded views.
 	# Polling three hidden rows here walked every surveyed cell several
 	# times per frame once the land milestones entered the queue.
