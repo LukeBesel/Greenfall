@@ -359,6 +359,7 @@ const ENDING_POS: int = 100000
 var _ending_was: bool = false
 var _home_route: Dictionary = {}
 var _visiting_yard := -1
+const RETURN_INVITE_MS := 25000
 var return_invite_until_ms := 0
 
 
@@ -415,7 +416,7 @@ func _return_yard(gi: int) -> Dictionary:
 	var all_awake := HubPlan.next_site("verdance") < 0
 	# Only a starter goal can yield to a flight. Once every pad is
 	# staffed, keep showing the land target even with no challenges left.
-	if not all_awake and (gi < 0 or gi >= goals()._route_start):
+	if not all_awake and gi >= 0 and gi >= goals()._route_start:
 		return {}
 	# _fold_front pays unseen goals quietly. A goal that already stood
 	# on the card needs its turn back to collect the reward.
@@ -441,12 +442,17 @@ func _return_yard(gi: int) -> Dictionary:
 			survey["_drill_option"] = StoryArc.tool_goal("deep_drill")
 		return survey
 	var juno := GlimDirector.of(world)
-	var town := juno.guide._return_destination(world) if juno else ""
-	if town.is_empty():
+	var stop := juno.guide.return_stop(world, true) if juno else {}
+	if stop.is_empty():
 		return {}
-	return {"id": "return_yard", "type": "ending", "_ending": true, "_home_route": true, "_goal": gi,
-		"_survey_stop": town, "text": tr("Fly to %s") % town,
-		"desc": tr("We could fly to %s and start a crew there.") % town}
+	var town := str(stop.name)
+	var resume := HubPlan.seen(int(stop.site))
+	var flight := {"id": "return_yard", "type": "ending", "_ending": true, "_home_route": true,
+		"_survey_stop": town, "text": tr("Back to %s") % town if resume else tr("Fly to %s") % town,
+		"desc": str(stop.get("state", "")) if resume else tr("We could fly to %s and start a crew there.") % town}
+	if gi >= 0:
+		flight["_goal"] = gi
+	return flight
 
 
 ## A full land survey can still be capped. Follow the order in which the
@@ -1689,7 +1695,7 @@ func _complete_goal() -> void:
 	g.quiet = was_quiet
 	if _goal_seen == gi and str(g.chain[gi].id).begins_with("verdance_return_"):
 		# Offer the next stop only after an earned survey, never on Continue.
-		return_invite_until_ms = Time.get_ticks_msec() + 25000
+		return_invite_until_ms = Time.get_ticks_msec() + RETURN_INVITE_MS
 	if g.chain[gi].get("id") == "pct_21" and Homeward.first_repair_route():
 		# This is the 13% goal. A load that folds an old goal skips the cue.
 		StoryArc.preview_leave(0, _wren())

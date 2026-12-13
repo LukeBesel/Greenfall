@@ -107,6 +107,7 @@ var _first_jobs := {}
 ## that hub. One deadline per job type. A clear yard also keeps its exact
 ## land IDs until the next sweep, so only local changes wake the island check.
 var _empty_work: Dictionary = {}
+var _skim_hint: Dictionary = {}  # hub -> last floating pickup in a hiring preview
 var _home_blocks: Dictionary = {}
 var _home_retry := 0.0
 var _surveys: Dictionary = {}  # woken Verdance hub -> exact survey cells, including the perimeter
@@ -162,6 +163,7 @@ func setup(p_grid: SphereGrid, p_cells: SphereCells, p_field: SphereField, p_sur
 	if cells != null and cells.cell_changed.is_connected(_work_changed):
 		cells.cell_changed.disconnect(_work_changed)
 	_empty_work.clear()
+	_skim_hint.clear()
 	_surveys.clear()
 	_home_blocks.clear()
 	_home_retry = 0.0
@@ -944,6 +946,13 @@ func can_employ(sites: Array, type_id: String) -> bool:
 ## For a paid delivery, even a single bale makes a better destination
 ## than a smaller crew with nothing left. A new purchase needs more work.
 func can_employ_at(hub: int, job: String, multi: bool = false, hiring: bool = false) -> bool:
+	if job == "skim" and not multi:
+		# The objective card can ask every frame. Recheck the last pickup
+		# first, including its reservation, before searching the whole yard.
+		var cell := _free_target(int(_skim_hint.get(hub, hub)), hub, region_m(), job)
+		if cell >= 0:
+			_skim_hint[hub] = cell
+		return cell >= 0
 	if job != "haul" and not multi:
 		return _free_target(hub, hub, region_m(), job) >= 0
 	var sources := {}
@@ -953,10 +962,12 @@ func can_employ_at(hub: int, job: String, multi: bool = false, hiring: bool = fa
 	for u: Dictionary in units:
 		if u.hub != hub:
 			continue
+		# A Multibot between sweeps can take one waiting bale without
+		# changing its cleaning assignment or filling a driver slot.
+		if SphereBales.available_to_haul(u) and u.mode == "idle" and u.bale < 0 and u.carry.is_empty():
+			idle += 1
 		if u.role == "haul":
 			drivers += 1
-			if u.mode == "idle" and u.bale < 0 and u.carry.is_empty():
-				idle += 1
 		elif u.role in ["clean", "skim"]:
 			if u.hopper > 0.0 or (u.job >= 0 and wants(u.role, u.job)):
 				producing = true
@@ -3084,6 +3095,7 @@ func from_dict(d: Dictionary) -> void:
 	_claimed.clear()
 	_first_jobs.clear()
 	_empty_work.clear()
+	_skim_hint.clear()
 	for r: Dictionary in d.get("robots", []):
 		var dv: Array = r.get("dir", [0, 1, 0])
 		var dir := Vector3(float(dv[0]), float(dv[1]), float(dv[2])).normalized()

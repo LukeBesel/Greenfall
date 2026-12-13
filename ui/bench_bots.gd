@@ -260,10 +260,20 @@ static func _landing_upgrade(fleet: SphereFleet, here: int) -> bool:
 	return LaunchJobs.spare(reserve, {"cubes": Economy.upgrade_cost(PICKUP_SPEED).to_float()})
 
 
+static func _local_skimming_work(fleet: Fleet) -> bool:
+	var sf := fleet as SphereFleet
+	if not sf or not sf.crew or not sf.crew.grid or not sf.crew.cells or not sf.crew.surface:
+		return true  # No local survey available. Keep the usual price fallback.
+	var hub := sf.here_hub()
+	return hub < 0 or sf.crew.can_employ_at(hub, "skim")
+
+
 ## The first worker at an empty Verdance yard can do any job. A cleaner
 ## comes first when affordable, but a driver can sell Lumi's own bales.
 ## Use planet-wide hire prices here. The new yard has room for every role.
 static func local_hire_offer(fleet: Fleet, planet: String) -> Dictionary:
+	if not fleet:
+		return {}
 	var first := {}
 	var affordable := {}
 	for id: String in Economy.robot_order:
@@ -280,6 +290,8 @@ static func local_hire_offer(fleet: Fleet, planet: String) -> Dictionary:
 				return offer
 			if affordable.is_empty():
 				affordable = offer
+	if affordable.get("id") == "skimmer" and not _local_skimming_work(fleet):
+		return first
 	return first if affordable.is_empty() else affordable
 
 

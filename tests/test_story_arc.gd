@@ -8,7 +8,8 @@ var _keep: Array
 var _profile: Dictionary
 
 
-class ReturnYard extends Node:
+class ReturnYard extends Node3D:
+	var objectives: Objectives
 	var goals: Goals
 	var orbit: SliceOrbit
 	var fleet: SphereFleet
@@ -33,7 +34,7 @@ class ReturnPicker extends OrbitSites:
 		return true
 
 	func destinations() -> Array:
-		return rows
+		return rows.duplicate(true)
 
 
 class ReturnTown extends HubPurpose:
@@ -976,11 +977,32 @@ func test_paid_survey_can_suggest_one_unvisited_yard_on_the_actual_rocket_list()
 	for site: int in [9, 7, 8, 2, 4]:
 		HubPlan.state(site)["woken"] = true
 	HubPlan.state(3)["seen"] = true
-	var juno := GlimDirector.GuideVoice.new()
+	var director := GlimDirector.new()
+	director.name = "GlimDirector"
+	yard.add_child(director)
+	var juno := director.guide
 	var cue := juno.next_cue(o)
 	assert_eq(cue.get("id"), "return_yard")
 	assert_string_contains(str(cue.get("text")), "Bus Depot")
 	assert_eq(o.current().id, "perfect_1", "an invitation does not replace the card")
+	picker.so = yard.orbit
+	yard.orbit.w = yard
+	yard.objectives = o
+	assert_eq(picker._picker_destinations()[0].site, 9, "no change before Juno speaks")
+	juno._invitation = cue
+	var first: Dictionary = picker._picker_destinations()[0]
+	assert_eq(first.site, 5)
+	assert_true(first.get("preferred", false), "confirm follows Juno even on a free-play card")
+	yard.goals._done["perfect_1"] = true
+	assert_eq(picker._picker_destinations()[0].site, 9, "a new goal retires the old invitation")
+	yard.goals._done.erase("perfect_1")
+	HubPlan.state(3).erase("seen")
+	assert_eq(picker._picker_destinations()[0].site, 9, "never substitute a different stop")
+	HubPlan.state(3)["seen"] = true
+	var expires := o.return_invite_until_ms
+	o.return_invite_until_ms = 0
+	assert_eq(picker._picker_destinations()[0].site, 9, "normal focus after the invitation")
+	o.return_invite_until_ms = expires
 	assert_eq(SystemMap.launch_blocker(null, 1), "")
 	GameState.flags["glim_guide"] = {"return_yard": true}
 	assert_ne(juno.next_cue(o).get("id"), "return_yard")
@@ -1063,6 +1085,20 @@ func test_paid_return_guides_automated_yard_without_granting_a_manual_sale() -> 
 	picker.rows.append({"site": 3, "name": "Tank Hill"})
 	resumed._refresh_route()
 	assert_string_contains(ObjectiveCard.title_of(resumed.current()), "Tank Hill")
+	var visited := GameState.orbit.duplicate(true)
+	for entry: Dictionary in HubPlan.entries("verdance"):
+		if not HubPlan.is_main("verdance", entry.site):
+			HubPlan.state(entry.site)["seen"] = true
+	picker.rows[1]["state"] = "Asleep: 2 of 4 hexes clean"
+	resumed._refresh_route()
+	var back := resumed.current()
+	assert_eq(back.get("_survey_stop"), "Bus Depot")
+	assert_eq(back.get("text"), "Back to Bus Depot")
+	assert_eq(back.get("desc"), picker.rows[1].state)
+	assert_eq(juno.guide._return_destination(yard), "", "skip the first crew invitation on a revisit")
+	assert_false(resumed._return_yard(-1).has("_goal"), "no challenge index when none remain")
+	assert_eq(resumed._return_yard(-1).get("_survey_stop"), "Bus Depot")
+	GameState.orbit = visited
 	for i: int in 6:
 		picker.sm.sites.append({"cell": i})
 	HubPlan.state(5)["woken"] = true

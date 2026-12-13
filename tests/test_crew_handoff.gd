@@ -180,6 +180,8 @@ func test_bay_hire_uses_a_free_name_across_yards_without_rerolling() -> void:
 	assert_eq(crew.units[1].name, expected)
 	assert_eq(hire.robot_name, expected)
 	assert_signal_emitted_with_parameters(EventBus, "robot_built", [expected])
+	await get_tree().process_frame  # The Bay frees its temporary receipt on the next frame.
+	assert_false(is_instance_valid(hire))
 
 
 func test_fabricated_hauler_joins_distant_scoopie_and_sells_its_bales() -> void:

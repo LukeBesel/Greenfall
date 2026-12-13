@@ -356,6 +356,10 @@ func _picker_destinations() -> Array:
 		var stop := str(card.get("_survey_stop", ""))
 		if ob and stop.is_empty():
 			stop = ob.flight_destination(card)
+		if ob and stop.is_empty() and card.has("_goal"):
+			var juno := GlimDirector.of(ob.world)
+			if juno:
+				stop = juno.guide.invited_stop(ob, card)
 		_return_offers(rows, stop)
 	return rows
 

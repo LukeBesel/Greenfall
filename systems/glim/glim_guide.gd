@@ -9,6 +9,7 @@ const GAP_S := 11.0
 var _wait := 0.0
 var _candidate := ""
 var _stable := 0.0
+var _invitation := {}
 
 
 func tick(delta: float, world: Node) -> String:
@@ -56,6 +57,10 @@ func tick(delta: float, world: Node) -> String:
 			return ""
 	var line := str(cue["text"])
 	bar.queue_line(line, "glim", id)
+	if id == "return_yard":
+		_invitation = cue
+		# A queued voice line may have waited behind a repair or WREN.
+		ob.return_invite_until_ms = Time.get_ticks_msec() + Objectives.RETURN_INVITE_MS
 	if id == "crew_bale":
 		ob.offered_bale = ob._patch().pickup_target()
 		EventBus.cube_cashed.connect(bar.dismiss_guide.bind(id).unbind(2), CONNECT_ONE_SHOT)
@@ -127,10 +132,12 @@ func next_cue(ob: Objectives) -> Dictionary:
 			and ob.world.get("launching") != true and not d.has("_visit") \
 			and not str(d.get("id", "")).begins_with("hub_wake_") and target.get("to") != "rocket":
 		return {"id": "builder_start", "text": tr("Your builder is ready. Start it at the Bot Bay.")}
-	if ob.return_invite_until_ms > Time.get_ticks_msec() and not said.has("return_yard") and d.has("_goal"):
+	if ob.return_invite_until_ms > Time.get_ticks_msec() and not said.has("return_yard") and d.has("_goal") \
+			and not str(d.get("id", "")).begins_with("verdance_return_"):
 		var town := _return_destination(ob.world)
 		if town != "":
-			return {"id": "return_yard", "text": tr("We could fly to %s and start a crew there.") % town}
+			return {"id": "return_yard", "stop": town, "goal": d._goal,
+				"text": tr("We could fly to %s and start a crew there.") % town}
 	# A second cleaner can help finish the third block. Mention the
 	# funded hire once before teaching the lamp, leaving the street marked.
 	if d.get("_scoopie_offer", false) and target.get("to") == "hex" and not said.has("hex3/scoopie"):
@@ -196,27 +203,54 @@ func next_cue(ob: Objectives) -> Dictionary:
 	return _automatic_task(d, target, ob)
 
 
+## Only highlight a town Juno actually named. Landing there or losing
+## capacity cancels the invitation instead of suggesting a different town.
+func invited_stop(ob: Objectives, card: Dictionary) -> String:
+	if _invitation.is_empty() or Time.get_ticks_msec() >= ob.return_invite_until_ms:
+		return ""
+	if _invitation.goal != card.get("_goal") or ob.step_target(card).get("fly_home", false):
+		return ""
+	return _invitation.stop if _invitation.stop == _return_destination(ob.world) else ""
+
+
 ## Offer one real destination from the local rocket list. Leave the marker
 ## and the free flight to Ochre alone until Lumi chooses another town.
 func _return_destination(world: Node) -> String:
+	return str(return_stop(world).get("name", ""))
+
+
+func return_stop(world: Node, resume: bool = false) -> Dictionary:
 	if not StoryArc.can_revisit_verdance() or Homeward.current_planet() != 0 or StoryArc.full() \
 			or Homeward.clean_share(0) >= Homeward.cap_for(0) - Homeward.SHARE_EPS:
-		return ""
+		return {}
 	if Homeward.drive() == 5 and Homeward.progress_blocker(Homeward.drive_def(6)).is_empty():
-		return ""
+		return {}
 	var sites := OrbitSites.of(world)
 	if not sites or not sites.purpose or not sites.rocket_spot or not sites.rocket_unlocked():
-		return ""
+		return {}
 	var here := sites.purpose.site
 	if here != sites.rocket_site() or HubPlan.at_limit("verdance"):
-		return ""
+		return {}
 	if not HubPlan.is_main("verdance", here) and not HubPlan.woken(here):
-		return ""
+		return {}
+	var unfinished := {}
 	for row: Dictionary in sites.destinations():
 		var site := int(row.site)
-		if not row.has("locked") and not HubPlan.is_main("verdance", site) and not HubPlan.seen(site) and not HubPlan.woken(site):
-			return str(row.name)
-	return ""
+		if row.has("locked") or HubPlan.is_main("verdance", site) or HubPlan.woken(site):
+			continue
+		if not HubPlan.seen(site):
+			return row
+		if resume and unfinished.is_empty():
+			unfinished = row
+	if unfinished.is_empty():
+		return {}
+	# The last visit need not have finished its landmark. Check the whole
+	# plan before falling back, including towns not listed at this pad.
+	for entry: Dictionary in HubPlan.entries("verdance"):
+		var site := int(entry.site)
+		if not HubPlan.is_main("verdance", site) and not HubPlan.seen(site) and not HubPlan.woken(site):
+			return {}
+	return unfinished
 
 
 ## The full task remains available on request. Automatic speech should

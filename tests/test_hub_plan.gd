@@ -434,6 +434,7 @@ func test_picker_rows_say_why_to_go() -> void:
 	assert_true((fly[2] as Button).disabled, "a hub past the rocket's limit can't be flown to")
 	assert_true(texts.has("Upgrade the rocket first"))
 	p.close()
+	await get_tree().process_frame  # Let the replaced prompt glyphs retire.
 
 
 ## [v6hubs] Each far main-path hub says why Lumi came (story_reasons hub_fly_<order>), home doesn't.
@@ -1238,6 +1239,67 @@ func test_garden_row_quotes_a_funded_driver_when_extra_cleaners_raise_the_parts_
 	await get_tree().process_frame
 
 
+func test_first_hire_at_a_side_yard_only_offers_a_skimmer_with_local_work() -> void:
+	var yard := _garden_row()
+	var o := _yard_card(yard, "")
+	yard.site = 1  # Crane Court
+	o._visiting_yard = yard.site
+	yard.sm.regions[1] = yard.sm.regions[9]
+	HubPlan.state(1).merge({"seen": true, "base": 0})
+	yard.sm.cells.set_junk(0, 0.0)
+	FarYard.mark_built(1, "bench")
+	FarYard.mark_built(1, "bot_bay")
+	for id: String in ["salvage_logic", "haul_rig", "skimmer_rig"]:
+		Research.grant(id)
+	var fleet: SphereFleet = autofree(SphereFleet.new())
+	o.world.fleet = fleet
+	fleet.world = o.world
+	o.world.orbit.globe = autofree(OrbitPlanet.new())
+	o.world.orbit.globe.spec = {"id": "verdance"}
+	var crew: SphereCrew = autofree(SphereCrew.new())
+	fleet.crew = crew
+	var grid := SphereGrid.new()
+	grid.generate(3)
+	grid.radius_m = SphereGrid.radius_for(3, 10.0)
+	var prior := SphereCrew.active
+	crew.visuals = false
+	crew.max_near = 0
+	crew.setup(grid, SphereCells.new(grid.cell_count()), null, SphereSurface.new(grid.radius_m))
+	SphereCrew.active = prior
+	crew.hub_cell = 0
+	crew.hubs = PackedInt32Array([0, 1])
+	crew.focus = Node3D.new()
+	add_child_autofree(crew.focus)
+	crew.focus.global_position = crew.surface.ground(grid.centers[1])
+	GameState.flags.fabricator = {"verdance": {"built": true, "made": {"scoopie": 1}}}
+	for i: int in 7:
+		crew.spawn("scoopie", 0, 0)
+		crew.spawn("haulbug", 0, 0)
+	crew.spawn("scoopie", 0, 0)  # Already paid by the Fabricator.
+	GameState.currencies = {"cubes": BigNum.from_float(1400), "parts": BigNum.from_float(60)}
+	var remote_lake := grid.neighbors(0)[0]
+	crew.cells.set_state(remote_lake, 5)
+	crew.cells.set_junk(remote_lake, 1.0)
+	assert_gt(grid.distance_m(1, remote_lake), crew.region_m())
+	assert_true(crew.water_dirty(remote_lake))
+	var cleaner := {"cubes": 1226.0, "parts": 108.0}
+	assert_eq(o.step_price(), cleaner, "a lake at home cannot employ a local Skimmer")
+	assert_eq(BenchBots.opening_row(fleet, []), ["bots", "build_scoopie"])
+	var lake := grid.neighbors(1)[0]
+	crew.cells.set_state(lake, 5)
+	crew.cells.set_junk(lake, 1.0)
+	assert_lt(grid.distance_m(1, lake), crew.region_m())
+	assert_true(crew.water_dirty(lake))
+	assert_eq(o.step_price(), {"cubes": 800.0, "parts": 60.0})
+	assert_eq(BenchBots.opening_row(fleet, []), ["bots", "build_skimmer"])
+	assert_false(crew.is_claimed(lake), "the quote leaves the pickup free")
+	crew.cells.set_junk(lake, 0.0)
+	assert_eq(o.step_price(), cleaner, "the last floating pickup is gone")
+	assert_eq(BenchBots.opening_row(fleet, []), ["bots", "build_scoopie"])
+	crew.focus = null
+	assert_eq(o.step_price(), {"cubes": 800.0, "parts": 60.0}, "without a local view keep the usual price fallback")
+
+
 class FairgroundScale extends FarYard:
 	var current_site := 2
 
@@ -1736,3 +1798,5 @@ func test_return_picker_marks_the_flight_and_shows_only_unclaimed_gifts() -> voi
 	var visited := [{"site": 6, "name": stop}]
 	OrbitSites._return_offers(visited, "")
 	assert_false(visited[0].has("gift"))
+	p.close()
+	await get_tree().process_frame

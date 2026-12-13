@@ -1403,6 +1403,40 @@ func test_remote_cleaner_gets_the_last_block_before_another_payment(scenario: St
 	assert_signal_emit_count(EventBus, "fabricator_order_paid", 2)
 
 
+func test_multibot_covers_one_final_bale_after_continue(scenario: String = use_parameters(["idle", "extra", "cleaning"])) -> void:
+	var crew := _crew()
+	crew.cells.junk.fill(0.0)
+	if scenario == "cleaning":
+		crew.cells.set_junk(100, 1.0)
+	# The Multibot searches before the Scoopies press their last loads.
+	crew.spawn("multibot", 0, 100)
+	var loads := 2 if scenario == "extra" else 1
+	for i: int in loads:
+		var cleaner := crew.spawn("scoopie", 0, 100)
+		cleaner.hopper = 0.25
+	crew.from_dict(JSON.parse_string(JSON.stringify(crew.to_dict())))
+	var f := _attached_verdance_fab(crew)
+	_give(20000.0, 1000.0)
+	watch_signals(EventBus)
+	crew.tick(crew.far_every)
+	var multi := crew.units[0]
+	assert_eq(multi.role, "clean")
+	assert_eq(multi.job, 100 if scenario == "cleaning" else -1)
+	assert_eq(crew.bales_waiting(100), loads)
+	assert_false(crew.claims_pending())
+	f.tick(0.1)
+	if scenario != "idle":
+		var price := BotFabricator.robot_cost("haulbug", f.planet_id)
+		assert_signal_emitted_with_parameters(EventBus, "fabricator_order_paid", ["haulbug", price])
+		return
+	assert_signal_not_emitted(EventBus, "fabricator_order_paid")
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), 20000.0, 0.001)
+	assert_almost_eq(GameState.get_currency("parts").to_float(), 1000.0, 0.001)
+	crew.tick(1.0)
+	assert_eq(multi.mode, "to_bale")
+	assert_eq(crew.bales_waiting(100), 0)
+
+
 func test_due_shuttle_waits_for_the_paid_cleaners_first_claim(reload_crew: bool = use_parameters([false, true])) -> void:
 	var orbit := GameState.orbit
 	GameState.orbit = {}

@@ -1,5 +1,49 @@
 # Verdance crew coverage after departure
 
+## The first survey on return
+
+Continue the [keyboard round trip](../PACING.md#one-priority-order-by-primary-click)
+with `--walk-opening-drive=return`, then use `yard` on a copy of that landing.
+For each further flight use `next`. These were headless 4× runs with a
+520 ms press response at 1440 × 900. Times below are game minutes.
+
+Lumi had sold eight bales by hand. The crew brought the survey to 1,397
+of 8,727 eligible blocks at 112.7 minutes. The card named Bus Depot.
+Confirm selected it and the first marker pointed to a reachable block
+14 m from Lumi when the arrival title cleared. Continue kept the local job.
+The survey denominator changes as each new town rules out blocks under
+buildings. Each save matched the map at the time of landing or repair.
+
+| Repair | Minute | Local blocks | Time to first driver sale | Local sales by repair | Cubes and Parts paid |
+|---|---:|---:|---:|---:|---:|
+| Last Bus | 117.8 | 4 | 36 s | 12 | 610,000 and 160 |
+| Lighthouse | 122.6 | 4 | 27 s | 10 | 2,500,000 and 230 |
+| Tower Crane | 128.1 | 4 | 30 s | 12 | 9,800,000 and 320 |
+
+The [story tests](../../tests/test_story_arc.gd) also cover a different
+route. Finish the starter jobs before the survey. A personal challenge
+can stay on the card while Juno names an optional stop. Open the picker
+within 25 seconds of the line and confirm the suggested flight. Wait
+longer and the normal selection returns. A new mission or lost capacity
+takes precedence. On a save with the starter sales job still open, visit
+every extra town but leave one landmark unfinished. The flight back
+should show that town’s actual repair progress and keep the manual sale
+count intact.
+
+## A useful first hire
+
+On a fresh inland Bay, unlock the Skimmer while the first cleaner and
+driver cost more than the wallet holds. Check that the card and Bay agree
+on saving for the cleaner. A floating pickup at another yard cannot employ
+this Skimmer. The [Bay test](../../tests/test_hub_plan.gd) adds one local
+pickup, verifies the Skimmer offer, then clears it to retire that offer.
+
+[Fabricator tests](../../tests/test_bot_fabricator.gd) load a yard where
+a Multibot checked for work just before the last Scoopie emptied its
+hopper. The idle Multibot takes the lone bale without a new 400 cube,
+40 Part charge. A second bale or an active cleaning assignment still
+justifies a driver.
+
 ## Pay each load once
 
 Save on the pad with a Haul Bug carrying a bale. Watch the crew total from liftoff until the loading screen appears. The pad save is the last record of this world, so new sales must wait. On return, the same driver should finish the trip and earn one receipt. Repeat on a local hop between Verdance yards. The crews should keep working through that flight.
