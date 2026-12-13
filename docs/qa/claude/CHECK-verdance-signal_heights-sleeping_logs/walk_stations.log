@@ -1,0 +1,72 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[DevHooks] args: { "fresh": "1", "orbit": "1", "no-intro": "1", "hop-skip": "1", "walk-stations": "8", "time-scale": "4", "crew-debug": "1" }
+[loader] loading res://scenes/slice.tscn
+[town] hub 0 start town: 37 blocks (types { 1: 29, 2: 4, 4: 1, 3: 2, 0: 1 }), 114 buildings up to 25 floors, 0 blocks left to the lake
+[base-look] landing_yard: 64 solids
+[bellford] east bank town: 178 buildings round (354.0, 31.0)
+[town] hub 0 outskirts (start): { "tiles": 72, "buildings": 627, "skipped_wet": 167, "skipped_slope": 1, "lots": 51, "tallest": 30, "footprints": 627, "pilings": 293 }
+[sites] verdance hub 0 (start_yard): 0 junk cells under its buildings cleared
+[tunes] 90 songs listed, 7 with a file, 83 waiting for one (skipped)
+[tunes] context play
+[hubframe] hub 0
+[outposts] hub 0: 3 outposts hex6305@(-139,116) hex100362@(18,-181) hex152665@(167,70) levels []
+[treasures] verdance hub 0: ["tin_rocket hex 100280 under trash"]
+[eggs] hub 0: 12 eggs, 19 props placed
+[walk-stations] PASS base 1's cleaning crew is full (3 / 3)
+[orbit] verdance f=128 near ring: pieces=12711 parts=31 landmarks=0 mounds=0
+[orbit] slice on the globe: R=1840m hexes=163842 around=11.6km hubs=10 (nearest hub mean 1616m, min 1105m) loaded=false built=11862ms planet=601ms grid=26ms settle=938ms junk_fill=2056ms
+[warmup] 828 materials across 2 viewports
+[loader] ready in 12895 ms, longest frame 503 ms (ending in stage build) (res://scenes/slice.tscn)
+[town] hub 8 downtown town: 21 blocks (types { 1: 18, 2: 2, 0: 1 }), 77 buildings up to 30 floors, 0 blocks left to the lake
+[hubframe] asleep (between hubs)
+[tunes] CD in the rubble: first:sunbaked at hex 99759 (still there)
+[base-look] signal_heights: star-chart house on block (0, -1), 8 solids
+[orbit-perf] process_ms avg=206.78 max=888.14 physics_ms avg=9.92 junk=22223 (near 2162 far 22031) junk_ms=0 mounds=91 landmarks=46 draw_calls=0 prims=0 streamer={"apply_us_max":9234,"apply_us_sum":40339,"build_us_max":88477,"build_us_sum":1388604,"built":23,"chunk_tris":104050,"collide":7,"horizon_m":459.462747875319,"jobs":0,"lod0":11,"lod1":12,"lod2":0,"near":123,"pending":0,"settle_loop_ms":595,"settle_wants_ms":193,"shell_ms":249,"shell_tris":61440,"view_alt":5.03933903996608}
+[town] hub 8 outskirts (downtown): { "tiles": 68, "buildings": 641, "skipped_wet": 0, "skipped_slope": 1, "lots": 27, "tallest": 34, "footprints": 641, "pilings": 0 }
+[outposts] hub 8: 4 outposts hex104854@(160,38) hex104884@(-41,159) hex104791@(-160,-39) hex104942@(55,-151) levels []
+[eggs] hub 8: 10 eggs, 10 props placed
+[treasures] verdance hub 8: ["hand_radio hex 104795 under trash", "cd:morning_shift hex 105545 under trash"]
+[hubframe] hub 8
+[hop] least clearance over the town inf m
+[hubs] arrived at site 8: Signal Heights (Downtown  ·  the Signal Mast) | Nobody knows where to fly. Signal Heights kept the star chart.
+[hop] hub 0 -> 8: ok
+[faryard] base 8 (Signal Heights): bin ready; built []
+[walk-stations] PASS Signal Heights: Lumi lands and the base's yard stands
+[walk-stations] PASS Signal Heights: the bin and scale stand ready
+[faryard] base 8: built bench
+[walk-stations] PASS Signal Heights: the Workbench is built on its spot for its price (150 cubes)
+[faryard] base 8: built locker
+[walk-stations] PASS Signal Heights: the Locker is built on its spot for its price (600 cubes  ·  120 parts)
+[faryard] base 8: built bot_bay
+[walk-stations] PASS Signal Heights: the Bot Bay is built on its spot for its price (450 cubes  ·  20 parts)
+[walk-stations] PASS Signal Heights: the Bot Bay stands
+[walk-stations] PASS Signal Heights: the Bot Bay brings the Scoopie's plans
+[walk-stations] PASS Signal Heights: a scoopie is built at this base's Bot Bay
+[walk-stations] PASS Signal Heights: a scoopie is built at this base's Bot Bay
+[walk-stations] PASS Signal Heights: the 3 robots belong to this base (0 here before, 3 now)
+[walk-stations] PASS Signal Heights: Haul Bugs unload at this base's scale (0.0 m from it)
+[orbit-perf] process_ms avg=55.86 max=638.85 physics_ms avg=6.19 junk=18266 (near 2200 far 15310) junk_ms=0 mounds=91 landmarks=46 draw_calls=0 prims=0 streamer={"apply_us_max":9234,"apply_us_sum":54712,"build_us_max":124434,"build_us_sum":2290081,"built":35,"chunk_tris":70464,"collide":5,"horizon_m":441.990851330749,"jobs":4,"lod0":8,"lod1":7,"lod2":0,"near":67,"pending":4,"settle_loop_ms":595,"settle_wants_ms":193,"shell_ms":249,"shell_tris":61440,"view_alt":3.05429926844477}
+[orbit-perf] process_ms avg=61.03 max=90.53 physics_ms avg=10.56 junk=8783 (near 2176 far 6800) junk_ms=0 mounds=91 landmarks=46 draw_calls=0 prims=0 streamer={"apply_us_max":9234,"apply_us_sum":55857,"build_us_max":124434,"build_us_sum":2572555,"built":40,"chunk_tris":88872,"collide":5,"horizon_m":441.990851330749,"jobs":1,"lod0":8,"lod1":13,"lod2":0,"near":67,"pending":1,"settle_loop_ms":595,"settle_wants_ms":193,"shell_ms":249,"shell_tris":61440,"view_alt":3.05429926844477}
+[sites] verdance hub 8 (ruin_block): 1 junk cells under its buildings cleared
+[orbit-perf] process_ms avg=28.07 max=57.81 physics_ms avg=7.43 junk=8783 (near 2127 far 6800) junk_ms=0 mounds=91 landmarks=46 draw_calls=0 prims=0 streamer={"apply_us_max":9234,"apply_us_sum":56031,"build_us_max":124434,"build_us_sum":2617436,"built":41,"chunk_tris":85800,"collide":4,"horizon_m":441.990851330749,"jobs":0,"lod0":7,"lod1":14,"lod2":0,"near":67,"pending":0,"settle_loop_ms":595,"settle_wants_ms":193,"shell_ms":249,"shell_tris":61440,"view_alt":3.05429926844477}
+[orbit-perf] process_ms avg=21.53 max=41.50 physics_ms avg=9.17 junk=8783 (near 2072 far 6800) junk_ms=0 mounds=91 landmarks=46 draw_calls=0 prims=0 streamer={"apply_us_max":9234,"apply_us_sum":56031,"build_us_max":124434,"build_us_sum":2617436,"built":41,"chunk_tris":85800,"collide":4,"horizon_m":441.990851330749,"jobs":0,"lod0":7,"lod1":14,"lod2":0,"near":67,"pending":0,"settle_loop_ms":595,"settle_wants_ms":193,"shell_ms":249,"shell_tris":61440,"view_alt":3.05429926844477}
+[orbit-perf] process_ms avg=18.69 max=32.13 physics_ms avg=7.64 junk=8783 (near 2025 far 6800) junk_ms=0 mounds=91 landmarks=46 draw_calls=0 prims=0 streamer={"apply_us_max":9234,"apply_us_sum":56031,"build_us_max":124434,"build_us_sum":2617436,"built":41,"chunk_tris":85800,"collide":4,"horizon_m":441.990851330749,"jobs":0,"lod0":7,"lod1":14,"lod2":0,"near":67,"pending":0,"settle_loop_ms":595,"settle_wants_ms":193,"shell_ms":249,"shell_tris":61440,"view_alt":3.05429926844477}
+[orbit-perf] process_ms avg=18.45 max=25.43 physics_ms avg=7.13 junk=8783 (near 1974 far 6800) junk_ms=0 mounds=91 landmarks=46 draw_calls=0 prims=0 streamer={"apply_us_max":9234,"apply_us_sum":56031,"build_us_max":124434,"build_us_sum":2617436,"built":41,"chunk_tris":85800,"collide":4,"horizon_m":441.990851330749,"jobs":0,"lod0":7,"lod1":14,"lod2":0,"near":67,"pending":0,"settle_loop_ms":595,"settle_wants_ms":193,"shell_ms":249,"shell_tris":61440,"view_alt":3.05429926844477}
+[orbit-perf] process_ms avg=19.32 max=29.88 physics_ms avg=7.60 junk=8783 (near 1920 far 6800) junk_ms=0 mounds=91 landmarks=46 draw_calls=0 prims=0 streamer={"apply_us_max":9234,"apply_us_sum":56031,"build_us_max":124434,"build_us_sum":2617436,"built":41,"chunk_tris":85800,"collide":4,"horizon_m":441.990851330749,"jobs":0,"lod0":7,"lod1":14,"lod2":0,"near":67,"pending":0,"settle_loop_ms":595,"settle_wants_ms":193,"shell_ms":249,"shell_tris":61440,"view_alt":3.05429926844477}
+[orbit-perf] process_ms avg=16.31 max=20.58 physics_ms avg=8.83 junk=8783 (near 1866 far 6800) junk_ms=0 mounds=91 landmarks=46 draw_calls=0 prims=0 streamer={"apply_us_max":9234,"apply_us_sum":56031,"build_us_max":124434,"build_us_sum":2617436,"built":41,"chunk_tris":85800,"collide":4,"horizon_m":441.990851330749,"jobs":0,"lod0":7,"lod1":14,"lod2":0,"near":67,"pending":0,"settle_loop_ms":595,"settle_wants_ms":193,"shell_ms":249,"shell_tris":61440,"view_alt":3.05429926844477}
+[walk-stations] Signal Heights: 2 hexes worked, 10 cubes from bales, 0 bales waiting, robots idle together in 0 of 15 looks; scoopie work, scoopie work, haulbug to_depot (no bales)
+[walk-stations] PASS Signal Heights: the robots clean this base's hexes (2 worked in 150 s)
+[walk-stations] PASS Signal Heights: their bales are sold at this base (10 cubes)
+[walk-stations] PASS Signal Heights: no robot stands inside a yard machine (0 looks)
+[walk-stations] PASS Signal Heights: the crew is at work most of the time (all idle in 0 of 15 looks)
+[walk-stations] ALL PASS
+[tunes] context none
+WARNING: 17 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 6 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: 1 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+exit 0

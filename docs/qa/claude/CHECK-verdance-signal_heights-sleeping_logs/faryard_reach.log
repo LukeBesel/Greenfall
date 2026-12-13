@@ -1,0 +1,56 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[DevHooks] args: { "fresh": "1", "orbit": "1", "no-intro": "1", "orbit-hop": "8", "hop-skip": "1", "faryard-reach": "1", "faryard-reach-quit": "1" }
+[loader] loading res://scenes/slice.tscn
+[town] hub 0 start town: 37 blocks (types { 1: 29, 2: 4, 4: 1, 3: 2, 0: 1 }), 114 buildings up to 25 floors, 0 blocks left to the lake
+[base-look] landing_yard: 64 solids
+[bellford] east bank town: 178 buildings round (354.0, 31.0)
+[town] hub 0 outskirts (start): { "tiles": 72, "buildings": 627, "skipped_wet": 167, "skipped_slope": 1, "lots": 51, "tallest": 30, "footprints": 627, "pilings": 293 }
+[sites] verdance hub 0 (start_yard): 0 junk cells under its buildings cleared
+[tunes] 90 songs listed, 7 with a file, 83 waiting for one (skipped)
+[tunes] context play
+[hubframe] hub 0
+[outposts] hub 0: 3 outposts hex6305@(-139,116) hex100362@(18,-181) hex152665@(167,70) levels []
+[treasures] verdance hub 0: ["tin_rocket hex 100280 under trash"]
+[eggs] hub 0: 12 eggs, 19 props placed
+[orbit] verdance f=128 near ring: pieces=12829 parts=29 landmarks=0 mounds=0
+[orbit] slice on the globe: R=1840m hexes=163842 around=11.6km hubs=10 (nearest hub mean 1616m, min 1105m) loaded=false built=12020ms planet=621ms grid=26ms settle=956ms junk_fill=1944ms
+[warmup] 752 materials across 2 viewports
+[loader] ready in 12979 ms, longest frame 482 ms (ending in stage build) (res://scenes/slice.tscn)
+[town] hub 8 downtown town: 21 blocks (types { 1: 18, 2: 2, 0: 1 }), 77 buildings up to 30 floors, 0 blocks left to the lake
+[tunes] CD in the rubble: first:sunbaked at hex 99759 (still there)
+[hubframe] asleep (between hubs)
+[base-look] signal_heights: star-chart house on block (0, -1), 8 solids
+[orbit-perf] process_ms avg=104.41 max=662.92 physics_ms avg=4.27 junk=24031 (near 2200 far 22031) junk_ms=0 mounds=91 landmarks=46 draw_calls=0 prims=0 streamer={"apply_us_max":10901,"apply_us_sum":40041,"build_us_max":83442,"build_us_sum":1459822,"built":23,"chunk_tris":104050,"collide":7,"horizon_m":459.415690857538,"jobs":0,"lod0":11,"lod1":12,"lod2":0,"near":123,"pending":0,"settle_loop_ms":356,"settle_wants_ms":199,"shell_ms":247,"shell_tris":61440,"view_alt":5.03377345602416}
+[town] hub 8 outskirts (downtown): { "tiles": 68, "buildings": 641, "skipped_wet": 0, "skipped_slope": 1, "lots": 27, "tallest": 34, "footprints": 641, "pilings": 0 }
+[outposts] hub 8: 4 outposts hex104854@(160,38) hex104884@(-41,159) hex104791@(-160,-39) hex104942@(55,-151) levels []
+[eggs] hub 8: 10 eggs, 10 props placed
+[treasures] verdance hub 8: ["hand_radio hex 104795 under trash", "cd:morning_shift hex 105545 under trash"]
+[hubframe] hub 8
+[hop] least clearance over the town inf m
+[hubs] arrived at site 8: Signal Heights (Downtown  ·  the Signal Mast) | Nobody knows where to fly. Signal Heights kept the star chart.
+[hop] hub 0 -> 8: ok
+[hop] to hub 8: ok in 10974 ms, 5.4 m from its pad, site built true
+[faryard] base 8 (Signal Heights): bin ready; built []
+[faryard] reach spots base 8 bin E at site-local (-8.0, -1.3): why='solid' escapes=false box_fits=true open ground 1.5 m off -> ok
+[faryard] reach spots base 8 bench E at site-local (-6.3, 7.5): why='' escapes=true box_fits=true -> ok
+[faryard] reach spots base 8 locker E at site-local (6.9, 0.2): why='' escapes=true box_fits=true -> ok
+[faryard] reach spots base 8 bot_bay E at site-local (5.8, 7.6): why='' escapes=true box_fits=true -> ok
+[faryard] base 8: built bench
+[faryard] base 8: built locker
+[faryard] base 8: built bot_bay
+[faryard] reach built base 8 bin E at site-local (-8.0, -1.3): why='solid' escapes=false box_fits=true open ground 1.5 m off -> ok
+[faryard] reach built base 8 bench E at site-local (-6.3, 7.5): why='' escapes=true box_fits=true -> ok
+[faryard] reach built base 8 locker E at site-local (6.9, 0.2): why='' escapes=true box_fits=true -> ok
+[faryard] reach built base 8 bot_bay E at site-local (5.8, 7.6): why='' escapes=true box_fits=true -> ok
+[faryard] reach base 8 (verdance): PASS
+[tunes] context none
+WARNING: 26 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 7 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: 1 RID allocations of type 'P11JoltShape3D' were leaked at exit.
+ERROR: 1 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+exit 0
