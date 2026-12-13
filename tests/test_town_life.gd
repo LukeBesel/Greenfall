@@ -582,6 +582,23 @@ func test_compact_vehicle_silhouettes_keep_round_tyres_and_fit_their_footprints(
 		assert_almost_eq(body.end.y, Parked.HEIGHT[k], 0.005, "roof meets the road when overturned")
 
 
+func test_the_van_has_two_recessed_cargo_doors_and_fitted_side_panels() -> void:
+	const Parked := preload("res://planet/street_vehicles.gd")
+	var body := Parked._model(2)
+	assert_eq(body.get_surface_count(), 1, "trim stays in the shared vehicle batch")
+	var mesh := body.generate_triangle_mesh()
+	var back: float = -Parked.LENGTH[2] / 2.0 + 0.10
+	# Shoot from behind through the centre seam, the two door skins and
+	# their outer rims. A missing or outward-facing recess cannot pass.
+	for x: float in [-0.45, 0.45, -0.81, 0.81, 0.0]:
+		var hit := mesh.intersect_segment(Vector3(x, 1.66, back - 0.2), Vector3(x, 1.66, back + 0.2))
+		var depth := -0.012 if x == 0.0 else (0.032 if absf(x) < 0.6 else 0.0)
+		assert_almost_eq(hit.get("position", Vector3.ZERO).z, back + depth, 0.003)
+	for side: float in [-1.0, 1.0]:
+		var hit := mesh.intersect_segment(Vector3(1.2 * side, 1.67, -1), Vector3(0.7 * side, 1.67, -1))
+		assert_almost_eq(hit.get("position", Vector3.ZERO).x, side * (Parked.WIDTH[2] / 2.0 - 0.084 - 0.032), 0.003)
+
+
 func test_wreck_wheels_stay_round_and_centred_on_both_axles() -> void:
 	var street: StreetFurniture = autofree(StreetFurniture.new())
 	street.layout = CityLayout.new(4471, CityLayout.PITCH)

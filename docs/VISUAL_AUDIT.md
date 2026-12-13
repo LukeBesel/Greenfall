@@ -1,5 +1,24 @@
 # VISUAL AUDIT
 
+## December 13 · Parked cars after street repair
+
+| Quay hatchback | Cargo van |
+|---|---|
+| ![Hatchback with shaded seats and unlit headlamps](progress/verdance_quay_glass.png) | ![Recessed panels and paired doors on a delivery van](progress/verdance_cargo_doors.png) |
+
+The glass now reflects a curved horizon. Seat shadows move behind the
+window trim as the camera passes. The lamp lenses, seals and seats fade
+to simpler shading at a distance. The van has two inset rear doors,
+hinges, a latch and solid sides. The changes reuse existing draw batches
+and parking spaces.
+
+These are staged views in a fresh Landing Yard. The check applied the
+repaired state to 84 vehicles in Godot 4.7.2, Low, software OpenGL at
+1280 × 720. The inspection camera hides loose litter and the HUD.
+All 29 town tests passed under OpenGL, including checks on the depth of
+both doors, their centre seam and the van sides. Check the glass in
+motion on Mac hardware before judging reflections at normal play speed.
+
 ## December 13 · Wreck wheel alignment
 
 The old flat tyre effect scaled the entire rim and shifted the hub down

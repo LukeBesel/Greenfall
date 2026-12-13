@@ -178,12 +178,35 @@ static func _trim(b: KitMesh.Builder, key: String, size: Vector3, pos: Vector3, 
 		var masks := PackedColorArray()
 		masks.resize(arrays[Mesh.ARRAY_VERTEX].size())
 		masks.fill(Color(0, 1, 0.5))
-		_unit = [arrays[Mesh.ARRAY_VERTEX], arrays[Mesh.ARRAY_NORMAL], masks, arrays[Mesh.ARRAY_TEX_UV], arrays[Mesh.ARRAY_INDEX]]
+		# The lamp shader uses the full face, independent of BoxMesh atlas layout.
+		var face := PackedVector2Array()
+		for v: Vector3 in arrays[Mesh.ARRAY_VERTEX]:
+			face.append(Vector2(v.x + 0.5, v.y + 0.5))
+		_unit = [arrays[Mesh.ARRAY_VERTEX], arrays[Mesh.ARRAY_NORMAL], masks, face, arrays[Mesh.ARRAY_INDEX]]
 	b.add(key, _unit, Transform3D(basis * Basis.from_scale(size), pos + basis.y * (size.y * 0.5)))
 
 
 static func _strip(b: KitMesh.Builder, key: String, a: Vector3, end: Vector3, width: float) -> void:
 	_trim(b, key, Vector3(width, a.distance_to(end), width), a, KitMesh.look_y(a, end - a).basis)
+
+
+## Stamped steel in place of the cargo windows. The shallow return catches
+## light along the opening without drawing dark lines across the paint.
+static func _pressing(b: KitMesh.Builder, a: Vector3, c: Vector3, d: Vector3, e: Vector3) -> void:
+	var across := (c - a).normalized()
+	var up := (d + e - a - c).normalized()
+	var inward := up.cross(across)
+	var rim := [a, c, d, e]
+	for depth: float in [0.0, 0.032]:
+		var x := across * (0.09 if depth == 0.0 else 0.045)
+		var y := up * (0.12 if depth == 0.0 else 0.045)
+		var offset := inward * depth
+		var inset := [rim[0]+x+y+offset, rim[1]-x+y+offset, rim[2]-x-y+offset, rim[3]+x-y+offset]
+		for i in 4:
+			var j := (i + 1) % 4
+			_panel(b, BODY, rim[i], rim[j], inset[j], inset[i])
+		rim = inset
+	_panel(b, BODY, rim[0], rim[1], rim[2], rim[3])
 
 
 ## A rolled wreck exposes the pressed floor and the suspension rails.
@@ -219,10 +242,24 @@ static func _body(b: KitMesh.Builder, k: int) -> void:
 	var arch := KitMesh.lathe(PackedVector3Array([
 		Vector3(0.38, -0.009, 0), Vector3(0.36, 0.012, 0), Vector3(0, 0.012, 0)]), 8, 180.0)
 	_underbody(b, w, l, axle)
-	b.box_on(BODY, Vector3(2*w, h-0.30, 2*l), Vector3(0, 0.30, 0), Vector3.ZERO, 0.115)
+	# A tighter shoulder seats the van's upright cargo panels on the lower shell.
+	b.box_on(BODY, Vector3(2*w, h-0.30, 2*l), Vector3(0, 0.30, 0), Vector3.ZERO, 0.06 if van else 0.115)
 	b.box_on(BODY, Vector3(2*roof+0.095, 0.096, nose-tail+0.095), Vector3(0, top-0.036, (nose+tail)*0.5), Vector3.ZERO, 0.042)
 	_panel(b, GLASS, Vector3(-belt,h,front), Vector3(belt,h,front), Vector3(roof,top,nose), Vector3(-roof,top,nose))
-	_panel(b, BODY if van else GLASS, Vector3(belt,h,back), Vector3(-belt,h,back), Vector3(-roof,top,tail), Vector3(roof,top,tail))
+	if van:
+		# The rear door split follows the step at the waist down to the bumper.
+		_pressing(b, Vector3(belt,h,back), Vector3(0,h,back), Vector3(0,top,tail), Vector3(roof,top,tail))
+		_pressing(b, Vector3(0,h,back), Vector3(-belt,h,back), Vector3(-roof,top,tail), Vector3(0,top,tail))
+		_trim(b, RUBBER, Vector3(0.022, top-h-0.04, 0.024), Vector3(0, h, back))
+		_trim(b, RUBBER, Vector3(0.022, h-0.54, 0.13), Vector3(0, 0.55, -l+0.05))
+		_trim(b, RUBBER, Vector3(0.23, 0.077, 0.042), Vector3(0.18, h-0.25, -l))
+		_trim(b, STEEL, Vector3(0.16, 0.032, 0.036), Vector3(0.18, h-0.22, -l-0.02))
+	else:
+		_panel(b, GLASS, Vector3(belt,h,back), Vector3(-belt,h,back), Vector3(-roof,top,tail), Vector3(roof,top,tail))
+		if k == 0:
+			# Recessed grip and bright lip between the saloon's tail lights.
+			_trim(b, RUBBER, Vector3(0.28, 0.052, 0.022), Vector3(0, h-0.19, -l))
+			_trim(b, STEEL, Vector3(0.79, 0.028, 0.04), Vector3(0, h-0.14, -l))
 	for sign_x: float in [-1.0, 1.0]:
 		var a := Vector3(sign_x*belt, h, front)
 		var c := Vector3(sign_x*belt, h, back)
@@ -233,14 +270,20 @@ static func _body(b: KitMesh.Builder, k: int) -> void:
 		var hi := Vector3(e.x, top, pillar)
 		if sign_x > 0:
 			_panel(b, GLASS, a, lo, hi, e)
-			_panel(b, BODY if van else GLASS, lo, c, d, hi)
+			if van:
+				_pressing(b, lo, c, d, hi)
+			else:
+				_panel(b, GLASS, lo, c, d, hi)
 		else:
 			_panel(b, GLASS, lo, a, e, hi)
-			_panel(b, BODY if van else GLASS, c, lo, hi, d)
+			if van:
+				_pressing(b, c, lo, hi, d)
+			else:
+				_panel(b, GLASS, c, lo, hi, d)
 		_strip(b, BODY, a, e, 0.079)
 		_strip(b, BODY, c, d, 0.105 if not van else 0.135)
 		_strip(b, BODY if van else RUBBER, lo, hi, 0.085)
-		_strip(b, STEEL, a, c, 0.044)
+		_strip(b, STEEL, a, lo if van else c, 0.044)
 		var x := sign_x * w
 		_trim(b, RUBBER, Vector3(0.018, h-0.52, 0.019), Vector3(x, 0.43, pillar))
 		_trim(b, STEEL, Vector3(0.045, 0.04, 0.19), Vector3(x, h-0.18, pillar+0.19))
@@ -248,6 +291,7 @@ static func _body(b: KitMesh.Builder, k: int) -> void:
 			# The longer saloon has a second pair of doors ahead of the axle.
 			_trim(b, STEEL, Vector3(0.045, 0.04, 0.19), Vector3(x, h-0.18, -axle+0.32))
 			_trim(b, RUBBER, Vector3(0.018, h-0.68, 0.018), Vector3(x, 0.68, -axle+0.15))
+			_strip(b, RUBBER, Vector3(x*0.77,h,back), Vector3(x*0.77,h,-l+0.125), 0.017)
 		b.box_on(RUBBER, Vector3(0.145, 0.095, 0.17), Vector3(x-0.03*sign_x, h, front-0.18), Vector3.ZERO, 0.032)
 		# Break the sill at the wheel wells. Even a stripped wreck keeps
 		# the two openings in the side panel when the tyres are gone.
@@ -256,8 +300,12 @@ static func _body(b: KitMesh.Builder, k: int) -> void:
 			b.add(RUBBER, arch, Transform3D(side, Vector3(x, 0.33, z)))
 		_trim(b, STEEL, Vector3(0.026, 0.043, 2*axle-0.72), Vector3(x, 0.42, 0))
 		if van:
+			var hinge_x := sign_x * (belt - 0.115)
+			_trim(b, STEEL, Vector3(0.112, 0.088, 0.05), Vector3(hinge_x, h+0.60, back))
+			_trim(b, STEEL, Vector3(0.112, 0.088, 0.05), Vector3(hinge_x, 0.65, -l))
 			_trim(b, "paint:#e6a33e", Vector3(0.025, 0.115, 2*l-0.25), Vector3(x, 0.84, 0))
-			_trim(b, STEEL, Vector3(0.048, 0.04, l-0.44), Vector3(x, 1.03, -l*0.5+0.08))
+			_trim(b, STEEL, Vector3(0.048, 0.04, l-0.6), Vector3(x, 1.03, -l*0.5))
+			_trim(b, RUBBER, Vector3(0.04, 0.06, 0.21), Vector3(x, 1.02, pillar-0.21))
 		else:
 			_strip(b, STEEL, Vector3(x*0.72,h,front), Vector3(x*0.78,h,l-0.15), 0.016)
 		var foot := Vector3(sign_x*belt*0.42, h, front)
