@@ -152,6 +152,28 @@ func test_kit_landmark_keeps_its_wake_spot_clear_of_posts_and_wrecks() -> void:
 	assert_eq(d.landmark_info().pos, wake)
 
 
+func test_gantry_wake_clears_the_load_but_keeps_rails_and_console_solid() -> void:
+	var d := StreetDressing.new()
+	add_child_autofree(d)
+	d.layout = layout
+	d._cur = d
+	d._lm_kind = "crane"
+	await d._begin("Base")
+	d._kit_landmark(Vector3(33, 0, -52))
+	var xf := d._lm_node.global_transform
+	var console := d._lm_node.data.kiosk
+	for stage: int in [1, 2, 3, 1]:
+		d.set_level(stage, true)
+		await get_tree().physics_frame
+		await get_tree().physics_frame
+		var space := d.get_world_3d().direct_space_state
+		var path := PhysicsRayQueryParameters3D.create(xf * Vector3(1.7, 0.5, -3), xf * Vector3(1.7, 0.5, 3), PhysLayers.PROP)
+		assert_eq(space.intersect_ray(path).is_empty(), stage >= 2, "walk under the raised load at level %d" % stage)
+		for foot: Vector3 in [Vector3(-6, 0, 0), Vector3(6, 0, 0), console]:
+			var ray := PhysicsRayQueryParameters3D.create(xf * (foot + Vector3.UP * 3), xf * (foot + Vector3.UP * 0.25), PhysLayers.PROP)
+			assert_eq(space.intersect_ray(ray).get("collider"), d._lm_body, "solid at %s at level %d" % [foot, stage])
+
+
 func test_billboard_rails_and_lamps_stay_on_their_posts_after_garden_row_wakes() -> void:
 	var d := StreetDressing.new()
 	add_child_autofree(d)

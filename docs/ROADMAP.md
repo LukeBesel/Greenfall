@@ -2,6 +2,12 @@
 
 ## Active route · December 11–13
 
+[Gantry Works](qa/block_repairs.md#gantry-works) should open a path under the cargo when the crane wakes. Check both rails before the repair, the space under the raised load right after it and the same spot on Continue.
+
+At [Garden Row](qa/verdance_opening.md#the-first-local-driver), compare the Bay’s waiting count before and after hiring the local driver. With a bale in hand and 50 cubes left to earn, follow Juno to the scale and then the Windpump.
+
+[Landing Yard water tower](qa/block_repairs.md#landing-yard-water-tower) needs clearance on both sides of the trough. Check the last west-bank block and the departure on foot with a saved load.
+
 [The first purchase and hire](qa/verdance_opening.md#the-first-purchase-and-hire) cover trackpad cancellation, an out-of-order upgrade and a cleaner rolling out before WREN speaks. Check whether a first player can find the scale and see which robot is theirs.
 
 [Command view on a trackpad](PLAYTEST.md#in-command-view) now supports painting and erasing with the scoop and bale keys. Verify the last erase removes the priority message and switching out of the game stops a held brush.

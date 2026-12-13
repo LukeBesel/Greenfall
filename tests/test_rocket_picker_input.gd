@@ -94,6 +94,9 @@ func test_first_climb_focus_and_offer_retire_after_gantry_arrival(joy: bool = us
 	var view := get_viewport()
 	await _open()
 	assert_eq(_p.offered_sites(), [0, 7])
+	assert_true(_p._hint.is_visible_in_tree())
+	assert_has(_p._hint._parts, ["glyph", "ui_accept"])
+	assert_has(_p._hint._parts, ["glyph", "ui_cancel"])
 	assert_eq(stops._picker_destinations()[1].offer, tr(Objectives.goal_reason({"id": "hub_fly_3"})))
 	assert_true(_p._list.get_child(1).is_ancestor_of(view.gui_get_focus_owner()))
 	await _tap("ui_up", joy)
@@ -467,3 +470,12 @@ func test_first_orbit_focus_steps_from_zoom_to_purchase_then_launch(joy: bool = 
 	GameState.stats = keep[3]
 	GameState.currencies = keep[4]
 	Homeward.hud_override = keep[5]
+
+func test_no_confirmation_hint_while_all_stops_are_blocked() -> void:
+	await _open()
+	_p.close()
+	_p.blocker_fn = func() -> String: return "Grounded"
+	await _open()
+	assert_null(_p._first)
+	assert_does_not_have(_p._hint._parts, ["glyph", "ui_accept"])
+	assert_has(_p._hint._parts, ["glyph", "ui_cancel"])

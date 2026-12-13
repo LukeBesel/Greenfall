@@ -71,3 +71,35 @@ func test_asleep_look_fades_off_then_goes() -> void:
 	n._process(HubLandmarkNode.FADE_S)
 	await get_tree().process_frame
 	assert_eq(n.find_children("Asleep*", "MeshInstance3D", true, false).size(), 0, "gone once faded")
+
+
+func test_lumi_fits_beside_both_sides_of_the_water_trough(level: int = use_parameters([1, 2, 3])) -> void:
+	var tower := HubLandmarks.create("water_tower", level, 1, "verdance")
+	add_child_autofree(tower)
+	# Follow a straight line past the riser, from under the deck to the road.
+	# A trapped pilot in a Landing Yard save was at x = -1.62, z = 2.56.
+	for side: float in [-1.0, 1.0]:
+		var centre := side * 1.50
+		for solid: Array in tower.data.solids:
+			var at: Vector3 = solid[0]
+			var half: Vector3 = (solid[1] as Vector3) * 0.5
+			if at.z + half.z < -Patch.BODY_R or at.z - half.z > 4.5:
+				continue
+			var gap := absf(centre - at.x) - half.x - Patch.BODY_R
+			assert_gte(gap, 0.15, "steering room past %s at level %d" % [at, level])
+			var saved_gap := absf(1.62 * side - at.x) - half.x - Patch.BODY_R
+			assert_gt(saved_gap, 0.0, "the old position can move out without a reset")
+
+
+func test_gantry_has_a_clear_lane_beside_each_rail_before_the_lift() -> void:
+	var crane := HubLandmarks.create("crane", 1, 7, "verdance")
+	add_child_autofree(crane)
+	assert_eq(crane.data.solids.size(), 4, "two rails, console and dropped load")
+	for side: float in [-1.0, 1.0]:
+		var centre := side * 4.54
+		for solid: Array in crane.data.solids:
+			var at: Vector3 = solid[0]
+			var half: Vector3 = (solid[1] as Vector3) * 0.5
+			assert_gte(absf(centre - at.x) - half.x - Patch.BODY_R, 0.15, "clear of %s" % at)
+	crane.set_level(2)
+	assert_eq(crane.data.solids.size(), 3, "the lifted load no longer blocks the yard")

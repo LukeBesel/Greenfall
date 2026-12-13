@@ -1440,6 +1440,47 @@ func test_first_driver_preview_ignores_unavailable_bales_and_can_earn_the_plans(
 	assert_true(crew.bale_view._rest.is_empty())
 
 
+func test_garden_row_previews_lumis_pile_even_with_a_driver_at_home() -> void:
+	var yard := _left_behind_yard()
+	var fleet := _fleet_at(AWAY)
+	Research.grant("haul_rig")
+	crew.spawn("haulbug", 0, HOME, HOME)
+	crew.spawn("scoopie", 0, AWAY, AWAY)
+	var block := _garden_block()
+	for i: int in 9:
+		_park_bale(yard, block)
+	var reserved := _park_bale(yard, block)
+	reserved.set_meta("reserved", true)
+	var note := tr_n("%d bale · no Haul Bug", "%d bales · no Haul Bug", 9) % 9
+	assert_eq(crew.hub_summary(AWAY).delivery, note)
+	assert_string_contains(BenchBots.counter(fleet), note.to_upper())
+	assert_eq(crew.hub_summary(HOME).bales_waiting, 0)
+	assert_true(crew.bales.is_empty())
+	assert_true(crew.bale_view._rest.is_empty())
+	assert_eq(yard._cubes_root.get_child_count(), 10)
+	assert_eq(GameState.get_currency("cubes").to_float(), 0.0)
+	crew.spawn("haulbug", 0, AWAY, AWAY)
+	assert_eq(crew.hub_summary(AWAY).delivery, "")
+	assert_eq(crew.bale_view.adopt_loose(SphereBales.ADOPT_REST_S), 9)
+	assert_eq(crew.hub_summary(AWAY).bales_waiting, 9, "count each adopted bale once")
+	assert_eq(reserved.get_parent(), yard._cubes_root)
+
+
+func test_a_multibot_between_sweeps_can_already_collect_the_loose_pile() -> void:
+	var yard := _left_behind_yard()
+	Research.grant("haul_rig")
+	var worker := crew.spawn("multibot", 0, AWAY, AWAY, "Shift", "clean")
+	var block := _garden_block()
+	for i: int in 6:
+		_park_bale(yard, block)
+	worker.mode = "work"
+	assert_eq(crew.first_driver_waiting(AWAY), 6, "the active cleaner cannot take the pile")
+	worker.mode = "idle"
+	worker.idle = "zone clean"
+	assert_false(crew.hub_summary(AWAY).missing_driver, "no hire needed while the Multibot is free")
+	assert_eq(crew.bale_view.adopt_loose(SphereBales.ADOPT_REST_S), 6)
+
+
 func test_garden_rows_first_block_is_still_collected_after_returning_to_the_bay_and_flying_on() -> void:
 	var yard := _left_behind_yard()
 	var view := crew.bale_view

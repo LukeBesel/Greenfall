@@ -895,14 +895,22 @@ func bales_waiting(hub: int, enough: int = 0) -> int:
 	return n
 
 
-## Before the first Haul Bug, Lumi's bales are still loose. Only count
-## these for opening advice. Orders and dispatch use the crew ledger.
+## Before a yard has a driver, Lumi's bales may still be loose. Only
+## count these for advice. Orders and dispatch use the crew ledger.
 func first_driver_waiting(hub: int, enough: int = 0) -> int:
 	var waiting := bales_waiting(hub, enough)
-	if (enough > 0 and waiting >= enough) or planet_id != "verdance" or hub != hub_cell \
-			or not bale_view or count("haulbug") > 0:
+	if (enough > 0 and waiting >= enough) or planet_id != "verdance" or not bale_view:
 		return waiting
-	return waiting + bale_view.loose_at_home(maxi(0, enough - waiting))
+	var staffed := hub == hub_cell
+	for u: Dictionary in units:
+		if u["hub"] != hub:
+			continue
+		if SphereBales.available_to_haul(u):
+			return waiting
+		staffed = true
+	if not staffed:
+		return waiting
+	return waiting + bale_view.loose_at_yard(hub, maxi(0, enough - waiting))
 
 
 func claims_pending() -> bool:

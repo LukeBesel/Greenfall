@@ -313,7 +313,10 @@ func _begin(nm: String) -> void:
 func set_level(l: int, animate: bool) -> void:
 	level = clampi(l, 1, 5)
 	if is_instance_valid(_lm_node):  # [v6yard] the landmark wakes with the hub
+		var previous_solids := _lm_node.data.solids
 		_lm_node.set_level(level)
+		if previous_solids != _lm_node.data.solids:
+			_sync_kit_solids()
 	var k: int = 0
 	for nm: String in _layers:
 		var nv: Variant = _layers[nm]  # [beat] a freed layer can't be assigned to a typed var
@@ -2042,10 +2045,11 @@ var _lm_body: StaticBody3D
 func _col(pos: Vector3, size: Vector3, b: Basis = Basis()) -> void:
 	if field and field.hex_at(pos) >= 0 and field.hex_hub[field.hex_at(pos)] == 0:
 		return  # never block junk
-	if _lm_body == null:
+	if not is_instance_valid(_lm_body):
 		_lm_body = StaticBody3D.new()
 		_lm_body.collision_layer = PhysLayers.PROP  # [world2]
-		_cur.add_child(_lm_body)
+		var layer: Node = _lm_node.get_parent() if is_instance_valid(_lm_node) else _cur
+		layer.add_child(_lm_body)
 	var cs := CollisionShape3D.new()
 	var bs := BoxShape3D.new()
 	bs.size = size
@@ -2190,12 +2194,21 @@ func _build_landmark() -> void:
 var _lm_node: HubLandmarkNode
 
 
+## The gantry lifts its load on repair. Keep the same physics body and layer
+## while replacing the ground boxes with those of the new model.
+func _sync_kit_solids() -> void:
+	if is_instance_valid(_lm_body):
+		for shape: Node in _lm_body.get_children():
+			shape.free()
+	for sd: Array in _lm_node.data.solids:
+		_col(_lm_node.transform * (sd[0] as Vector3), sd[1], _lm_node.transform.basis)
+
+
 func _kit_landmark(p: Vector3) -> void:
 	_lm_node = HubLandmarks.create(_lm_kind, level, hub_index + 1, HubPlan.active_planet)
 	_lm_node.transform = Transform3D(Basis.looking_at(-_facing(p)), p)
 	_cur.add_child(_lm_node)
-	for sd: Array in _lm_node.data.solids:
-		_col(_lm_node.transform * (sd[0] as Vector3), sd[1], _lm_node.transform.basis)
+	_sync_kit_solids()
 	_lm_top = _lm_node.transform * _lm_node.data.top
 	# The spot HubPurpose's prompt and beam point at: just in front of the wake console.
 	_lm_pos = _lm_node.transform * (_lm_node.data.kiosk + Vector3(0, 0, 1.1))

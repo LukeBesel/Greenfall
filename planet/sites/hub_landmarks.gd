@@ -267,6 +267,10 @@ static func _water_tower(b: KitMesh.Builder, d: Data, state: String, c: Dictiona
 	var h: float = _f(c, "height", 11.0)       # deck height
 	var r: float = _f(c, "radius", 3.2)        # tank radius
 	var th: float = _f(c, "tank_height", 4.6)
+	# Leave two channels for Lumi beside the trough. The old 0.988 m
+	# gaps could admit the 1 m body on a diagonal and pin a loaded save.
+	var pad_width := 1.0
+	var trough_width := 1.65
 	var s0: float = r * 0.84
 	var s1: float = r * 0.62
 	var corners: Array[Vector2] = [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]
@@ -277,11 +281,11 @@ static func _water_tower(b: KitMesh.Builder, d: Data, state: String, c: Dictiona
 	# Legs: four fat tubes on pads, two ring braces with collars at the joints. No lattice.
 	for i: int in 4:
 		var ft: Vector3 = at.call(i, 0.0)
-		b.box("concrete", Vector3(1.3, 0.5, 1.3), _x(ft + Vector3(0, 0.25, 0)), 0.08)
+		b.box("concrete", Vector3(pad_width, 0.5, pad_width), _x(ft + Vector3(0, 0.25, 0)), 0.08)
 		b.box("paint:frame", Vector3(0.8, 0.12, 0.8), _x(ft + Vector3(0, 0.56, 0)), 0.03)
 		b.rod("paint:frame", at.call(i, 0.5), at.call(i, h - 0.1), 0.24, 12)
 		b.add("paint:main", KitMesh.bevel_cylinder(0.31, 0.5, 0.05, 12), _x((at.call(i, 0.62) as Vector3)))
-		d.solids.append([ft + Vector3(0, 1.3, 0), Vector3(1.1, 2.6, 1.1)])
+		d.solids.append([ft + Vector3(0, 1.3, 0), Vector3(pad_width, 2.6, pad_width)])
 	for lv: int in 2:
 		var y: float = h * (0.42 if lv == 0 else 0.86)
 		for i: int in 4:
@@ -333,10 +337,10 @@ static func _water_tower(b: KitMesh.Builder, d: Data, state: String, c: Dictiona
 	b.rod("dark_steel", Vector3(0, 1.45, 1.2), Vector3(0, 2.0, 1.2), 0.06, 8)
 	b.add("paint:accent", KitMesh.bevel_cylinder(0.36, 0.08, 0.025, 14), _x(Vector3(0, 2.0, 1.2)))
 	b.cyl("dark_steel", 0.08, 0.06, _x(Vector3(0, 2.08, 1.2)), 0.015, 8)
-	b.box("concrete", Vector3(2.3, 0.55, 1.5), _x(Vector3(0, 0.275, 2.7)), 0.09)
-	b.box("dirt" if state == "broken" else "paint:water", Vector3(1.95, 0.04, 1.15), _x(Vector3(0, 0.555, 2.7)), 0.012)
+	b.box("concrete", Vector3(trough_width, 0.55, 1.5), _x(Vector3(0, 0.275, 2.7)), 0.09)
+	b.box("dirt" if state == "broken" else "paint:water", Vector3(trough_width - 0.35, 0.04, 1.15), _x(Vector3(0, 0.555, 2.7)), 0.012)
 	d.solids.append([Vector3(0, 0.65, 1.7), Vector3(1.0, 1.3, 3.6)])
-	d.solids.append([Vector3(0, 0.3, 2.7), Vector3(2.3, 0.6, 1.5)])
+	d.solids.append([Vector3(0, 0.3, 2.7), Vector3(trough_width, 0.6, 1.5)])
 	KitProps.ladder(b, _yaw(PI) * _x(Vector3(0, 0, s1 + 0.15)), h - 0.2)
 	for sx: float in [-1.0, 1.0]:
 		b.box("paint:frame", Vector3(0.5, 0.18, 0.4), _x(Vector3(sx * 1.3, h - 0.42, s1 + 0.5), Vector3(25, 0, 0)), 0.05)
@@ -589,14 +593,17 @@ static func _crane(b: KitMesh.Builder, d: Data, state: String, c: Dictionary) ->
 			b.rod("dark_steel", st * Vector3(sx, 0, sz), st * Vector3(sx, -0.86, sz), 0.07, 8)
 			b.box("hazard", Vector3(0.24, 0.16, 0.24), st * _x(Vector3(sx, -0.8, sz)), 0.04)  # the grips pinch
 	# The load: a sealed cargo cassette on skids. Broken, it lies where it was dropped.
-	var lt: Transform3D = _x(Vector3(tx, sy - 1.72, 0)) if lifted else _x(Vector3(tx + 0.6, 0, 0.4), Vector3(0, 18, 0))
+	# A slight skew still reads as a drop. Leave a walkable lane along
+	# the right rail, including the projecting corner of the cassette.
+	var drop := Vector3(tx - 0.1, 0, 0.4)
+	var lt: Transform3D = _x(Vector3(tx, sy - 1.72, 0)) if lifted else _x(drop, Vector3(0, 8, 0))
 	b.box("paint:main", Vector3(4.2, 0.7, 2.4), lt * _x(Vector3(0, 0.47, 0)), 0.1, 2)
 	for sz: float in [-0.8, 0.8]:
 		b.box("paint:frame", Vector3(4.0, 0.14, 0.34), lt * _x(Vector3(0, 0.07, sz)), 0.03)
 	for sx: float in [-1.5, 1.5]:
 		b.box("paint:frame", Vector3(0.44, 0.78, 2.46), lt * _x(Vector3(sx, 0.47, 0)), 0.05)
 	if not lifted:
-		d.solids.append([Vector3(tx + 0.6, 0.45, 0.4), Vector3(4.4, 0.9, 2.8)])
+		d.solids.append([drop + Vector3.UP * 0.45, Vector3(4.5, 0.9, 2.96)])
 		KitProps.debris(b, _x(Vector3(-2.0, 0, 0.5)), 5.0, 12)
 		for k: int in 3:
 			b.box("rusty", Vector3(1.3 - k * 0.2, 0.8, 0.06), _x(Vector3(-0.6 + k * 2.3, gy + 0.1 - (k % 2) * 0.3, 0.75), Vector3(0, 0, 5.0 * (k - 1))), 0.02)
@@ -608,7 +615,7 @@ static func _crane(b: KitMesh.Builder, d: Data, state: String, c: Dictionary) ->
 			b.lights.append({"pos": Vector3(sx * hx * 0.55, ch - 1.5, 1.6), "color": KitMat.GLOW["warm"], "range": 15.0, "energy": 2.0})
 	if state == "restored":
 		KitProps.crate_stack(b, _x(Vector3(-hx + 2.4, 0, 2.6)), 4, state)
-	d.kiosk = Vector3(hx - 2.2, 0, run * 0.5 + 0.2)
+	d.kiosk = Vector3(hx - 2.76, 0, run * 0.5 + 0.2)
 	d.top = Vector3(0, ch + 2.2, 0)
 
 

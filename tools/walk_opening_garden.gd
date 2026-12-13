@@ -323,11 +323,16 @@ static func _clean_until(done: Callable, label: String) -> void:
 				var ob := WalkOpening._ob
 				var step := ob.step_target(ob.current())
 				var at := p.global_position
-				# A cleanup step can have no fixed position while Juno points
-				# to distant litter. Record what is actually visible to Lumi.
+				# Inside a nearby outline Juno can point to a patch of litter
+				# even when the distant beacon has folded away.
 				var guide: Variant = ob.waypoint.shown_pos() if ob.waypoint and ob.waypoint.wants() else null
-				print("%s %s no visible piece | target %d, step %s, marker %s, prompt '%s', at %s, bridge deck %s" % [
-					TAG, label, h, str(step), str(guide), p.prompt, WalkOpening._yard(at), Bellford.deck_at(at)])
+				var sweep: Variant = ob.guide_target() if h >= 0 and step.get("to") == "hex" else null
+				print("%s %s no visible piece | target %d, step %s, marker %s, prompt '%s', at %s, bridge deck %s, Juno %s, skipped %d" % [
+					TAG, label, h, str(step), str(guide), p.prompt, WalkOpening._yard(at), Bellford.deck_at(at),
+					str(sweep), WalkOpening._skip.size()])
+				if zero == 2 and ob.is_local_sweep(sweep) and at.distance_to(sweep) > 2.5 and not WalkOpening._across_water(sweep):
+					await _walk(sweep, "follow Juno inside the outline", 2.0)
+					continue
 				# Head toward the displayed marker until another outline appears.
 				# A river step with a fixed goal still walks to the dry bank.
 				if h < 0 and step.get("pos") is Vector3:
@@ -339,11 +344,10 @@ static func _clean_until(done: Callable, label: String) -> void:
 					await _walk(guide, "follow Juno to the next block", 10.0)
 					continue
 			if zero % 4 == 0:
+				# Look for a visible alternative before retrying stuck pieces.
+				var near := WalkOpening._liftable(f, -1, true)
 				WalkOpening._skip.clear()
-				# A player can choose another nearby block if the last pieces
-				# of the outlined one are across water or inside a prop.
-				var near := WalkOpening._liftable(f, -1)
-				if near >= 0 and WalkOpening._ob._bank_allows(f.piece_hex[near]):
+				if near >= 0:
 					await WalkOpening._scoop_piece(f, near)
 					continue
 			if h >= 0 and p.global_position.distance_to(f.hex_center(h)) > 14.0:
@@ -455,6 +459,17 @@ static func _hire(fleet: SphereFleet, model: String, role: String) -> void:
 	WalkOpening._check(bay != null and bay.is_open() and fleet.here_hub() == _local_cell, _town + " opens its own Bot Bay")
 	if not WalkOpening._fails.is_empty():
 		return
+	if role == "haul" and before == 0:
+		var summary := fleet.crew.hub_summary(_local_cell)
+		var panel := WalkOpening._ld(_site)
+		var note := str(summary.delivery).to_upper()
+		var shown := panel._counter.text if panel and panel._counter.is_visible_in_tree() else ""
+		# Loose bales have no ledger entry yet. Check the actual open
+		# Bay, including when the previous yard already has a driver.
+		if note != "":
+			WalkOpening._check(note in shown, "%s driver preview: %s" % [_town, note])
+		print("%s %s before hire | %d recorded, %d waiting, Bay '%s'" % [TAG, _town,
+			fleet.crew.bales_waiting(_local_cell), summary.bales_waiting, shown.replace("\n", " / ")])
 	var hires := []
 	var record := func(cell: int, job: String) -> void: hires.append([cell, job])
 	fleet.hired_at.connect(record)

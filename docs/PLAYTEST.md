@@ -30,6 +30,7 @@ Extract the whole `Greenfall-491b38d6.zip` folder. Keep `Greenfall.pck` beside t
 | Action | Keyboard / mouse | Controller |
 |---|---|---|
 | Move | WASD | Left stick |
+| Hover boost | Hold Shift while moving | Hold left stick click while moving |
 | Look | Mouse | Right stick |
 | Scoop junk (tractor beam) | Hold Left mouse / X | Right trigger |
 | Jump (hold for the full hop, tap for a small one) | Space | A (when there is nothing to use) |
@@ -56,10 +57,13 @@ On the branch after the Mac playtest, hold **X** to paint a priority zone and **
 
 - Watch the intro (Space skips it). Clean your first hex, press a bale, and sell it on the scale.
 - Buy an upgrade at the workbench in the shack.
-- Build a Scoopie and a Haul Bug (Bots tab), then press **B**. Pick the cleaners and drag over hexes to send them there.
-- Open the map with **M**. Look for the two banks of the Wend and the next yard.
+- Hire a Scoopie and a Haul Bug at the Bot Bay, then press **B**. Pick the cleaners and drag over hexes to send them there.
+- Open the map with **M**. Look for the two banks of the Wend and the next yard. Take the service road to Garden Row and hold **Shift** to boost once the road opens up. Your crew keeps selling bales while you travel.
+- At the rocket, press **E** to open the flight list. Use the arrow keys to select a stop, then **Return** on Mac or **Enter** on PC to confirm. You can also click **Fly**.
 - Wake the Gantry Crane and check the Fabricator price at the workbench. The table and each worker cost money separately. Buy the table, go to **Bot Bay → Fabricator** and start the line. The reserve starts on. Watch the first automatic worker head to its job.
 - Settings (Esc, then Settings) covers volume, quality, fullscreen, mouse sensitivity and more.
+
+The playtest ZIPs predate a fix at the Landing Yard water tower. Give the trough between the front legs a wide berth. If Lumi gets stuck there, the [latest branch](#run-the-latest-branch-in-godot) can resume that save with room to move.
 
 ## Saves
 

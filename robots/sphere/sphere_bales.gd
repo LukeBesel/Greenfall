@@ -27,7 +27,7 @@ var crew: SphereCrew
 var _cubes: Dictionary = {}  # bale id -> JunkCube
 var _t: float = 0.0
 var _rest: Dictionary = {}  # [v4bots] loose cube instance id -> seconds lying still
-var _first_load: Array[JunkCube] = []
+var _first_load: Dictionary[int, Array] = {}  # hub cell -> reachable loose cubes
 var _loose_count := -1
 static var _cargo_mesh: ArrayMesh
 static var _strap: ArrayMesh
@@ -308,7 +308,7 @@ static func _available(c: JunkCube) -> bool:
 ## Preview the first driver's reachable work without starting the adoption
 ## timer or taking any bales. Recheck paths at the usual 0.3 s sync or when
 ## the pile changes size. A pickup or sale cancels eligibility immediately.
-func loose_at_home(enough: int = 0) -> int:
+func loose_at_yard(hub: int, enough: int = 0) -> int:
 	if not is_instance_valid(crew.world) or not is_instance_valid(crew.focus) or not crew.grid or not crew.surface:
 		return 0
 	var root := crew.world.get("_cubes_root") as Node
@@ -317,15 +317,19 @@ func loose_at_home(enough: int = 0) -> int:
 	if _loose_count != root.get_child_count():
 		_loose_count = root.get_child_count()
 		_first_load.clear()
-		var depot := crew.world.get("depot") as Node3D
+	if not _first_load.has(hub):
+		var pile: Array[JunkCube] = []
+		var depot := crew._yard_scale(hub)
 		for child: Node in root.get_children():
 			var c := child as JunkCube
-			if not _available(c) or not keep_for_haulers(c, depot):
+			if not _available(c):
 				continue
-			if crew.can_pick_up_bale(crew.hub_cell, crew.grid.cell_at(crew.surface.up_at(c.global_position))):
-				_first_load.append(c)
+			var cell := crew.grid.cell_at(crew.surface.up_at(c.global_position))
+			if crew.can_pick_up_bale(hub, cell) and keep_for_haulers(c, depot):
+				pile.append(c)
+		_first_load[hub] = pile
 	var waiting := 0
-	for c: JunkCube in _first_load:
+	for c: JunkCube in _first_load[hub]:
 		if is_instance_valid(c) and c.get_parent() == root and _available(c):
 			waiting += 1
 			if waiting == enough:
@@ -432,7 +436,7 @@ func adopt(c: JunkCube) -> int:
 
 ## A cleaning Multibot offers to carry Lumi's bales only between sweeps.
 ## Until it runs out of cleaning jobs, loose cubes still belong to Lumi.
-static func _available_to_haul(u: Dictionary) -> bool:
+static func available_to_haul(u: Dictionary) -> bool:
 	return u["role"] == "haul" or (u["type"] == "multibot" and u["role"] == "clean"
 		and u["mode"] == "idle" and u["idle"] == "zone clean")
 
@@ -446,7 +450,7 @@ func _a_hauler_can_fetch(d: Vector3) -> bool:
 	var cell: int = crew.grid.cell_at(d)
 	var tried: Dictionary = {}
 	for u: Dictionary in crew.units:
-		if not _available_to_haul(u) or tried.has(int(u["hub"])):
+		if not available_to_haul(u) or tried.has(int(u["hub"])):
 			continue
 		var hub: int = int(u["hub"])
 		tried[hub] = true
@@ -457,6 +461,6 @@ func _a_hauler_can_fetch(d: Vector3) -> bool:
 
 func _has_hauler() -> bool:
 	for u: Dictionary in crew.units:
-		if _available_to_haul(u):
+		if available_to_haul(u):
 			return true
 	return false

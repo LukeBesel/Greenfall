@@ -254,3 +254,69 @@ the [close view](../progress/verdance_shelter_inside.png) shows Lumi
 between the panels. The [exit view](../progress/verdance_shelter_exit.png)
 shows the canopy below the player. The full starting yard also exceeded
 renderer memory. Check the moving view and input feel in a desktop build.
+
+## Landing Yard water tower
+
+The starting tower has a concrete trough between its front supports.
+Test both gaps before and after lighting the tower. Walk along the pipe,
+turn on the spot and leave towards Garden Row. A loaded game must allow
+the same movement without a hop, reset or loss of the carried load.
+
+An earned 1× keyboard opening continued at 4× through the bridge. On
+the last west-bank cleanup, Lumi lodged beside the left support at yard
+coordinates (9.1, −50.7). A direct trip towards Garden Row gained just
+0.21 m in 39 game seconds. A separate test at the same position tried
+each of four headings for a second. None moved Lumi more than 0.3 mm.
+
+The old collision gap measured 0.988 m across for Lumi’s 1 m body.
+The tower now uses 1 m square feet and a 1.65 m trough, with the water
+inset and collision boxes sized to match. Each side has 1.363 m of
+clearance. The [tower tests](../../tests/test_landmarks_wake.gd) check
+both corridors at three levels and clearance at the old save position.
+
+Repeating the four-heading test from the old position gave 6.22 m and
+6.32 m in the two directions along the passage. Moving across the gap
+still meets the sides after 0.13 m and 0.34 m.
+
+After the geometry change the same save loaded at 31 of 32 west-bank
+blocks. With no repositioning or balance edits, the keyboard walk made
+six bales during the next 32.5 game seconds, finished the bank and
+arrived at Garden Row on foot in 301 game seconds with zero stalls.
+The local Scoopie and Haul Bug completed their first sale within 50
+game seconds. The run recorded five local sales and nine home sales
+by the Windpump wake at 55.8 game minutes. These are scripted inputs
+at 4× following a normal-speed opening. This replay began after the
+east-bank cleanup.
+
+The earlier east-bank trace also recorded stretches where the walker
+could not see a liftable piece. It logged the distant marker only.
+On a stall the walker now checks Juno’s local sweep and looks for a
+visible alternative on the active bank. The guide in play is unchanged.
+
+A second keyboard replay started at the Workshop at 15.3 game minutes.
+It logged one search with no visible piece and recovered. Both banks
+finished at 41.8 minutes with 32 west and 10 east. The 1,625 m trip
+to the Garden Row arrival trigger took 297.6 game seconds without boost
+or stalls. Five more home sales came in during the trip. WREN spoke
+halfway and again near the sea. Juno asked for the first local clear
+on arrival. This rerun used 4× simulation and scripted 520 ms reactions.
+
+The second replay saved the Windpump at 52.6 game minutes with the
+shuttle objective active, five Garden Row sales and 42 home sales since
+the Workshop save. All 220 timed presses scored Perfect with no guide
+faults. The run predates the new second-yard preview and the check for
+an unfunded Windpump. It reached the wake with both currencies covered.
+
+## Gantry Works
+
+Before the repair, pass the dropped cassette on either side and keep
+going past the console. The old right passage was 0.77 m across at the
+cargo and 0.90 m by the console. Moving both slightly inwards leaves
+1.42 m by the cassette and 1.46 m by the console on the 12 m gantry.
+The box follows the width of the skewed load.
+
+Once the crane wakes, walk underneath. The [physics test](../../tests/test_street_dressing.gd)
+checks the rotated site before and after the lift, after another
+upgrade and after returning to the broken model. Only the dropped
+cassette should block the middle lane. The console and both rails
+remain solid. Also check the repaired yard after saving and continuing.

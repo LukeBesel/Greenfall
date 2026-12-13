@@ -684,7 +684,7 @@ msgstr "修好温德桥"
 msgid "Use {interact} at the west end of the bridge."
 msgstr "在桥的西端按{interact}。"
 
-#: planet/bellford/bellford.gd:270 story/objectives.gd:3469 ui/list_detail.gd:1048
+#: planet/bellford/bellford.gd:270 story/objectives.gd:3471 ui/list_detail.gd:1048
 #: ui/objective_card.gd:474 ui/objective_card.gd:842
 msgid "Dig up parts, or find them in trash."
 msgstr "挖出零件，或者在垃圾里找。"
@@ -717,7 +717,7 @@ msgstr "两岸都有火箭零件。先从温德河这边找起。"
 msgid "Cross the bridge, Lumi. Your crew can bring the bales back."
 msgstr "过桥吧，露米。队员们能把压缩包运回来。"
 
-#: planet/bellford/bellford.gd:287 story/objectives.gd:2168 systems/glim/glim_guide.gd:369
+#: planet/bellford/bellford.gd:287 story/objectives.gd:2170 systems/glim/glim_guide.gd:369
 msgid "Let your crew handle heavy junk or buy Lift Strength II at the workbench."
 msgstr "把重型垃圾交给队员，或在工作台购买二级起重力。"
 
@@ -746,7 +746,7 @@ msgstr "工作台"
 msgid "Locker"
 msgstr "储物柜"
 
-#: planet/sites/far_yard.gd:129 story/launch_jobs.gd:153 story/objectives.gd:1432
+#: planet/sites/far_yard.gd:129 story/launch_jobs.gd:153 story/objectives.gd:1434
 #: data/camp.json:builds.bot_bay.name data/workbench.json:tiers[1].name
 msgid "Bot Bay"
 msgstr "机器人舱"
@@ -836,7 +836,7 @@ msgstr "新获得：%s"
 msgid "New Lumi design: %s"
 msgstr "新的 Lumi 外观：%s"
 
-#: planet/sites/hub_purpose.gd:285 story/objectives.gd:1435 ui/bench_tiers.gd:98
+#: planet/sites/hub_purpose.gd:285 story/objectives.gd:1437 ui/bench_tiers.gd:98
 msgid "Clean %d hex first."
 msgid_plural "Clean %d hexes first."
 msgstr[0] "先清理 %d 个六角格。"
@@ -959,7 +959,7 @@ msgstr "%s  ·  %s"
 msgid "The rocket is in flight."
 msgstr "火箭正在飞行。"
 
-#: planet/sites/orbit_sites.gd:241 tools/walk_opening_garden.gd:628
+#: planet/sites/orbit_sites.gd:241 tools/walk_opening_garden.gd:643
 msgid "Bases awake: %d of %d"
 msgstr "已醒来的基地：%d / %d"
 
@@ -2429,7 +2429,7 @@ msgstr "飞往%s"
 msgid "We could fly to %s and start a crew there."
 msgstr "我们可以飞到%s，在那儿组建一支小队。"
 
-#: story/objectives.gd:460 tools/walk_opening_drive.gd:1092 ui/rocket_picker.gd:244
+#: story/objectives.gd:460 tools/walk_opening_drive.gd:1092 ui/rocket_picker.gd:245
 msgid "Other planets"
 msgstr "其他星球"
 
@@ -2445,7 +2445,7 @@ msgstr "建造归乡火箭"
 msgid "Return to Landing Yard on Verdance"
 msgstr "返回 Verdance 的降落场"
 
-#: story/objectives.gd:499 ui/rocket_picker.gd:235 ui/system_map.gd:842
+#: story/objectives.gd:499 ui/rocket_picker.gd:236 ui/system_map.gd:842
 #: data/goals.json:goals[home_launch].text
 msgid "Launch home"
 msgstr "发射回家"
@@ -2454,7 +2454,7 @@ msgstr "发射回家"
 msgid "Plant the last seed"
 msgstr "种下最后一颗种子"
 
-#: story/objectives.gd:570 story/objectives.gd:1426
+#: story/objectives.gd:570 story/objectives.gd:1428
 msgid "Wake %s"
 msgstr "唤醒%s"
 
@@ -2482,7 +2482,7 @@ msgstr "奖励：%s"
 msgid "Back to %s"
 msgstr "返回%s"
 
-#: story/objectives.gd:651 story/objectives.gd:3478
+#: story/objectives.gd:651 story/objectives.gd:3480
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "火箭停在发射台上。目的地列表的第一项就是家。"
 
@@ -2525,7 +2525,7 @@ msgid "Haul Bug"
 msgstr "Haul Bug"
 
 #: story/objectives.gd:820 story/objectives.gd:825 story/objectives.gd:843
-#: story/objectives.gd:884 story/objectives.gd:965 story/objectives.gd:3277
+#: story/objectives.gd:884 story/objectives.gd:965 story/objectives.gd:3279
 #: story/survey_route.gd:194 systems/glim/glim_guide.gd:187
 msgid "Clean new hexes for Parts."
 msgstr "清理新的六角格获取零件。"
@@ -2535,7 +2535,7 @@ msgid "You can build a second Scoopie at the Bot Bay now."
 msgstr "现在可以到机器人舱再造一台Scoopie了。"
 
 #: story/objectives.gd:841 story/objectives.gd:857 story/objectives.gd:878
-#: story/objectives.gd:1404 story/survey_route.gd:175 ui/objective_card.gd:388
+#: story/objectives.gd:1406 story/survey_route.gd:175 ui/objective_card.gd:388
 #: ui/objective_card.gd:476
 msgid "Sell bales at the scale for cubes."
 msgstr "在秤上卖掉捆包，赚取方块。"
@@ -2544,17 +2544,17 @@ msgstr "在秤上卖掉捆包，赚取方块。"
 msgid "Scoopie"
 msgstr "Scoopie"
 
-#: story/objectives.gd:857 story/objectives.gd:3359 ui/objective_card.gd:472
+#: story/objectives.gd:857 story/objectives.gd:3361 ui/objective_card.gd:472
 #: ui/settings_panel.gd:873
 msgid "Carry your bale to the scale by the bin."
 msgstr "把捆包搬到垃圾桶旁边的秤上。"
 
-#: story/objectives.gd:880 story/objectives.gd:959 story/objectives.gd:3266
+#: story/objectives.gd:880 story/objectives.gd:959 story/objectives.gd:3268
 #: systems/glim/glim_guide.gd:169 systems/glim/glim_guide.gd:183
 msgid "Follow the signal and press [%s] to dig."
 msgstr "跟随信号，按[%s]挖掘。"
 
-#: story/objectives.gd:882 story/objectives.gd:3275 systems/glim/glim_guide.gd:185
+#: story/objectives.gd:882 story/objectives.gd:3277 systems/glim/glim_guide.gd:185
 msgid "Scoop up scrap metal for Parts."
 msgstr "收集废金属获取零件。"
 
@@ -2602,132 +2602,132 @@ msgstr "先留好引擎的预算，再赚一点就能升级到 Mk II。"
 msgid "%s left"
 msgstr "剩余 %s"
 
-#: story/objectives.gd:1403
-msgid "Sell bales at the scale for %s."
-msgstr "在秤上卖掉捆包，赚取%s。"
-
-#: story/objectives.gd:1405 story/objectives.gd:1421
+#: story/objectives.gd:1398 story/objectives.gd:1423
 msgid "Save up for %s."
 msgstr "攒够建造%s的材料。"
 
-#: story/objectives.gd:1411
+#: story/objectives.gd:1404
+msgid "Sell bales at the scale for %s."
+msgstr "在秤上卖掉捆包，赚取%s。"
+
+#: story/objectives.gd:1413
 msgid "Clear the outpost hex."
 msgstr "清理前哨站所在的六角格。"
 
-#: story/objectives.gd:1413 data/achievements.json:achievements[outpost_1].desc
+#: story/objectives.gd:1415 data/achievements.json:achievements[outpost_1].desc
 msgid "Repair a ruined outpost."
 msgstr "修复一座破败的前哨站。"
 
-#: story/objectives.gd:1414
+#: story/objectives.gd:1416
 msgid "Save up to repair the outpost."
 msgstr "攒够材料修理前哨站。"
 
-#: story/objectives.gd:1416
+#: story/objectives.gd:1418
 msgid "Repair outpost"
 msgstr "修复前哨站"
 
-#: story/objectives.gd:1423 ui/objective_card.gd:482 ui/telescope_panel.gd:46
+#: story/objectives.gd:1425 ui/objective_card.gd:482 ui/telescope_panel.gd:46
 #: ui/yard_builds_panel.gd:126
 msgid "Build %s"
 msgstr "建造%s"
 
-#: story/objectives.gd:1430
+#: story/objectives.gd:1432
 msgid "Save up for a local robot."
 msgstr "攒够材料，在这里造个机器人。"
 
-#: story/objectives.gd:1435
+#: story/objectives.gd:1437
 msgid "Clean the hexes round this base."
 msgstr "清理这个基地周围的六角格。"
 
-#: story/objectives.gd:1690
+#: story/objectives.gd:1692
 msgid "Goal complete  ·  %s"
 msgstr "目标完成  ·  %s"
 
-#: story/objectives.gd:2169 story/objectives.gd:3415 story/objectives.gd:3449
+#: story/objectives.gd:2171 story/objectives.gd:3417 story/objectives.gd:3451
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr "太重了。去工作台购买举升力。"
 
-#: story/objectives.gd:2721
+#: story/objectives.gd:2723
 msgid "The Windpump has a spare lift coil. Your crew can keep working here."
 msgstr "风力水泵里有备用升力线圈。这里的工作可以交给伙伴们。"
 
-#: story/objectives.gd:2855
+#: story/objectives.gd:2857
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "打包机装好了。装满胸舱，然后按 [%s] 压一个捆包。"
 
-#: story/objectives.gd:2892 story/objectives.gd:3379 tools/walk_opening.gd:1349
+#: story/objectives.gd:2894 story/objectives.gd:3381 tools/walk_opening.gd:1349
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "你的胸舱满了。按 [%s] 压一个捆包。"
 
-#: story/objectives.gd:2947 systems/glim/glim_guide.gd:141
+#: story/objectives.gd:2949 systems/glim/glim_guide.gd:141
 msgid "Watch your red lamp. Faster flashes mean Parts are close."
 msgstr "注意你的红灯。闪得越快，零件就越近。"
 
-#: story/objectives.gd:3272
+#: story/objectives.gd:3274
 msgid "Scoop metal for Parts while the crew sells bales."
 msgstr "趁队伍卖捆包时，收集金属获取零件。"
 
-#: story/objectives.gd:3354
+#: story/objectives.gd:3356
 msgid "Walk onto the outpost scale to sell."
 msgstr "走上前哨站的秤就能卖出捆包。"
 
-#: story/objectives.gd:3356 tools/walk_travel.gd:445
+#: story/objectives.gd:3358 tools/walk_travel.gd:445
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "把垃圾块搬到这个基地垃圾桶旁的秤上。"
 
-#: story/objectives.gd:3358
+#: story/objectives.gd:3360
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "把捆包搬回家：秤就在高高的烟柱下面。"
 
-#: story/objectives.gd:3380
+#: story/objectives.gd:3382
 msgid "Your chest is full. Bring it to the bin."
 msgstr "你的胸舱满了。带到垃圾桶去。"
 
-#: story/objectives.gd:3426
+#: story/objectives.gd:3428
 msgid "Your chest is full. %s has a bin too."
 msgstr "你的储物舱满了。%s 也有垃圾箱。"
 
-#: story/objectives.gd:3430
+#: story/objectives.gd:3432
 msgid "Carry your bale on to %s. It has a scale."
 msgstr "把草捆带到 %s。那里有秤。"
 
-#: story/objectives.gd:3434
+#: story/objectives.gd:3436
 msgid "Chest full. Follow the amber marker to this base's bin."
 msgstr "储物舱已满。跟着琥珀色标记去这个基地的垃圾桶。"
 
-#: story/objectives.gd:3434
+#: story/objectives.gd:3436
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "你的胸舱满了。回家吧：垃圾桶就在高高的烟柱下面。"
 
-#: story/objectives.gd:3479
+#: story/objectives.gd:3481
 msgid "Follow the amber marker home to the tall smoke."
 msgstr "跟着琥珀色标记，朝高高的烟柱走，回家吧。"
 
-#: story/objectives.gd:3487
+#: story/objectives.gd:3489
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "这里没有东西可捡。走到垃圾更多的地方去。"
 
-#: story/objectives.gd:3564
+#: story/objectives.gd:3566
 msgid "Fly to Garden Row"
 msgstr "飞往花园街"
 
-#: story/objectives.gd:3565
+#: story/objectives.gd:3567
 msgid "Take your rocket to Garden Row. The Windpump has a spare lift coil."
 msgstr "乘火箭前往花园街。风力水泵里有备用升力线圈。"
 
-#: story/objectives.gd:3631 story/objectives.gd:3684
+#: story/objectives.gd:3633 story/objectives.gd:3686
 msgid "%d m"
 msgstr "%d 米"
 
-#: story/objectives.gd:3673
+#: story/objectives.gd:3675
 msgid "Halfway, Lumi. Your crew sold a load back home."
 msgstr "走到一半了，Lumi。伙伴们在基地卖掉了一车货。"
 
-#: story/objectives.gd:3677
+#: story/objectives.gd:3679
 msgid "Halfway, Lumi. I can still hear you."
 msgstr "走到一半了，Lumi。我还能听见你。"
 
-#: story/objectives.gd:3683 ui/rocket_picker.gd:177
+#: story/objectives.gd:3685 ui/rocket_picker.gd:178
 msgid "%.1f km"
 msgstr "%.1f 公里"
 
@@ -4522,7 +4522,7 @@ msgstr "每倒一箱垃圾，就能攒下一笔买打包机的钱。"
 msgid "Optional bench upgrades"
 msgstr "可在工作台选购升级"
 
-#: tools/walk_opening_drive.gd:420 ui/rocket_picker.gd:211
+#: tools/walk_opening_drive.gd:420 ui/rocket_picker.gd:212
 msgid "Fly"
 msgstr "起飞"
 
@@ -7366,27 +7366,31 @@ msgstr "这种机器人都会干得更快。"
 msgid "Build one first."
 msgstr "先造一台。"
 
-#: ui/rocket_picker.gd:71 ui/rockets_panel.gd:122
+#: ui/rocket_picker.gd:72 ui/rockets_panel.gd:122
 msgid "ROCKET"
 msgstr "火箭"
 
-#: ui/rocket_picker.gd:78 ui/rocket_picker.gd:143
+#: ui/rocket_picker.gd:79 ui/rocket_picker.gd:144
 msgid "Where to?"
 msgstr "去哪里？"
 
-#: ui/rocket_picker.gd:95
+#: ui/rocket_picker.gd:96 ui/rocket_picker.gd:259
 msgid "{ui_cancel}  close"
 msgstr "{ui_cancel}  关闭"
 
-#: ui/rocket_picker.gd:156
+#: ui/rocket_picker.gd:157
 msgid "No other bases found yet."
 msgstr "还没有发现其他基地。"
 
-#: ui/rocket_picker.gd:262
+#: ui/rocket_picker.gd:258 ui/system_map.gd:895
+msgid "{ui_accept}  confirm"
+msgstr "{ui_accept}  确认"
+
+#: ui/rocket_picker.gd:266
 msgid "An idle robot you bring will work at the new base."
 msgstr "带上空闲的机器人，它会在新基地工作。"
 
-#: ui/rocket_picker.gd:271
+#: ui/rocket_picker.gd:275
 msgid "Fly with %s"
 msgstr "带上%s起飞"
 
@@ -7903,10 +7907,6 @@ msgstr "{ui_left}{ui_right}  星球"
 #: ui/system_map.gd:895
 msgid "{ui_accept}  zoom"
 msgstr "{ui_accept}  放大"
-
-#: ui/system_map.gd:895
-msgid "{ui_accept}  confirm"
-msgstr "{ui_accept}  确认"
 
 #: ui/system_map.gd:907
 msgid "%d%% clean"
@@ -12575,8 +12575,8 @@ msgid "Contract fulfilled. The board's lit up green."
 msgstr "委托达成。面板亮绿灯了。"
 
 #: data/fabricator.json:verdance.desc
-msgid "Start and upgrade the line at the Bot Bay. Each robot costs extra. Orders wait until your reserve is safe."
-msgstr "在机器人舱启动并升级生产线。每台机器人单独收费。只有能保留预留资金时才会开始生产。"
+msgid "Start and upgrade in Bot Bay → Fabricator. Each robot costs extra. Orders wait to protect your reserve."
+msgstr "在「机器人舱 → 制造机」启动并升级生产线。每台机器人单独收费。能留足储备时才会生产。"
 
 #: data/fabricator.json:desc
 msgid "A builder bot that makes more robots for your bases. Set the mix in Bot Bay → Fabricator."

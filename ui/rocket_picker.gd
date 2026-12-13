@@ -34,6 +34,7 @@ var _foot: VBoxContainer
 var _root: Control
 var _list: VBoxContainer
 var _first: Button
+var _hint: PromptLabel
 
 const INK := ObjectiveCard.SECONDARY
 const CREAM := ObjectiveCard.PAPER
@@ -92,9 +93,9 @@ func _ready() -> void:
 	_foot = VBoxContainer.new()  # [v9c] Launch home and Other planets stay in view under the list
 	_foot.add_theme_constant_override("separation", 6)
 	vb.add_child(_foot)
-	var hint := PromptLabel.new(tr("{ui_cancel}  close"), 12)
-	hint.align_center = true
-	vb.add_child(hint)
+	_hint = PromptLabel.new(tr("{ui_cancel}  close"), 12)
+	_hint.align_center = true
+	vb.add_child(_hint)
 
 
 func open() -> void:
@@ -253,6 +254,9 @@ func _rebuild() -> Button:
 			# available flight reaches the fixed footer in a single press.
 			_first.focus_neighbor_top = _first.get_path_to(pb)
 			pb.focus_neighbor_bottom = pb.get_path_to(_first)
+	# E toggles the list. Confirm is a separate key on a keyboard.
+	var confirm := tr("{ui_accept}  confirm") + "     " if _first else ""
+	_hint.set_template(confirm + tr("{ui_cancel}  close"))
 	_fit.call_deferred()
 	# Keep the footer shortcut on the first row even when opening elsewhere.
 	return preferred if preferred else _first

@@ -1716,7 +1716,7 @@ static func _across_water(at: Vector3) -> bool:
 	return false
 
 
-static func _liftable(f: HexField, h: int) -> int:
+static func _liftable(f: HexField, h: int, visible_on_bank := false) -> int:
 	if _reach == null:
 		_reach = TargetReach.for_world(_w)
 	var cand: Array = []
@@ -1734,6 +1734,10 @@ static func _liftable(f: HexField, h: int) -> int:
 	var tried := 0
 	for candidate: Array in cand:
 		var pid: int = int(candidate[1])
+		# On a stalled bank step, keep looking past the nearest piece if
+		# it belongs to the other bank or the bridge approach.
+		if visible_on_bank and not _ob._bank_allows(f.piece_hex[pid]):
+			continue
 		if not Pace.can_lift(f, pid) or f.is_water(f.piece_hex[pid]) or _p._water_at(f.piece_pos[pid]):
 			continue
 		if _reach and _reach.why_ground(f.piece_pos[pid].normalized()) == "water":
@@ -1750,7 +1754,7 @@ static func _liftable(f: HexField, h: int) -> int:
 		tried += 1
 		if tried == 12:
 			break
-	return first
+	return -1 if visible_on_bank else first
 
 
 ## Walks to where the beam points for "empty your chest" (the bin's body) until the chest empties

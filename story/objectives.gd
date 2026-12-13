@@ -1390,19 +1390,21 @@ func _far_step(def: Dictionary) -> Dictionary:
 	var st: Dictionary = hp.current_step(hp.site)
 	if st.is_empty():
 		return {}
-	# Finishing the last block can leave the landmark unaffordable. The
-	# chips already show its bill. Explain why Juno still points at junk.
+	# Keep an unpaid wake on the same local bill as the earlier builds.
+	# A recent Lift warning must leave a loaded player headed to the scale.
 	if st["do"] == "wake" and hp.planet in ["verdance", "ochre"] and not hp.needs_supply_upgrade(hp.site):
 		var cost := HubPlan.wake_cost(hp.planet)
 		if not GameState.can_afford_all(cost):
+			var saving := tr("Save up for %s.") % HubPlan.landmark_name(hp.planet, hp.site)
 			var yard := FarYard.of(world)
 			var scale: Depot = yard.depot(hp.site) if yard and yard.site() == hp.site else null
 			if is_instance_valid(scale) and scale.is_visible_in_tree() and scale.is_physics_processing() \
 					and Pace.baler_unlocked() and GameState.can_afford_all({"parts": cost.get("parts", 0)}):
 				if hp.planet == "ochre":
-					return {"text": tr("Sell bales at the scale for %s.") % Currencies.local_unit(hp.planet)}
-				return {"text": tr("Sell bales at the scale for cubes.")}
-			return {"text": tr("Save up for %s.") % HubPlan.landmark_name(hp.planet, hp.site)}
+					saving = tr("Sell bales at the scale for %s.") % Currencies.local_unit(hp.planet)
+				else:
+					saving = tr("Sell bales at the scale for cubes.")
+			return {"text": hp.step_text(hp.site, st), "price": cost, "saving": saving}
 	var need: int = int(st.get("need", 0)) if str(st.get("do", "")) in ["clean", "outposts"] else 0
 	var txt: String = hp.step_text(hp.site, st)
 	if st["do"] == "outposts":

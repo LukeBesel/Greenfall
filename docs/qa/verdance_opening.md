@@ -824,3 +824,45 @@ alone no longer hides a nearby bale from Lumi. The
 [route tests](../../tests/test_haul_bridge_load.gd) check travel before
 payment, both bridge ramps, walls, shorelines, older layouts and missing
 obstacle data.
+
+## The first local driver
+
+At Garden Row, press bales while clearing the first block. Hire a
+Scoopie with the Bellford Haul Bug still at home. Before the Scoopie
+presses its own bale, reopen the Bay. The waiting line includes the
+reachable bales Lumi left on the block. The crew ledger changes only
+when a driver can actually fetch them.
+
+The [handoff test](../../tests/test_crew_handoff.gd) parks nine loose
+bales outside Bellford’s reach plus one reserved bale. Expect nine with
+no driver at Garden Row and zero waiting at home. Hiring the driver
+dismisses the warning. The nine should appear once in the crew ledger
+after the handoff. The reserved bale stays put.
+
+After the fourth block, try the [Windpump check](../../tests/test_hub_plan.gd)
+with 550 cubes, 30 Parts and a recent warning about heavy scrap. Lift II
+is affordable. Carry a bale to the local scale and sell it. When the
+wallet reaches 600 cubes Juno should point back to the Windpump.
+
+In the keyboard replay from the last west-bank block, the Garden Row
+driver first sold one small Scoopie bale for 1.6875 cubes. Its next
+four sales delivered 19 more bales for a total of 247.907 more cubes.
+The saved crew earnings matched the payments. The first sale is a
+single handoff and makes a poor estimate of income per trip.
+
+The next earned keyboard replay continued from the working Windpump
+at 52.6 game minutes. It paid for the rocket, attempted orbit and
+regained control beside the wreck at Gantry Works at 53.3. On the first
+driver purchase the open Bay showed **11 bales · no Haul Bug**. All
+11 were loose at that point. The ledger had zero. After hiring the
+driver, the first local delivery came in 33 game seconds. The run
+recorded 16 local sales and six at home by the time the crane fitted
+the hull plates at 60.1 minutes. The following objective was to improve
+the signal tower. This headless 4× replay clicked Fly, scored 43 Perfect
+presses and logged zero guide faults. Check the camera and flight
+animation on a desktop.
+
+On the flight list, try both a trackpad click and the [focused confirmation
+key](../../tests/test_rocket_picker_input.gd). The prompt beside Close
+should switch to the controller when using a pad, and should disappear
+if every destination is blocked and there is no other active button.

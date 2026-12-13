@@ -1270,6 +1270,31 @@ func test_recent_heavy_scrap_keeps_garden_rows_scale_and_funded_jobs_in_reach() 
 	yard.robots = 1
 	o.situation = o.situation_hint()
 	assert_eq(o.waypoint_target(), bench.global_position, "the next cleanup can use the local Lift upgrade")
+	# The crew finishes the fourth block while the Lift warning is fresh.
+	# Lumi can buy Lift II, but the bale in hand can pay for the Windpump.
+	for h: int in [1, 2, 3]:
+		yard.sm.cells.set_junk(h, 0.0)
+	yard.landmark_pos = Vector3(-19, 0, -34)
+	var bill := HubPlan.wake_cost("verdance")
+	GameState.currencies.cubes = BigNum.from_float(bill.cubes - 50.0)
+	GameState.currencies.parts = BigNum.from_float(bill.parts - 1.0)
+	assert_true(GameState.can_afford("cubes", Economy.upgrade_cost("lift_strength")))
+	assert_eq(o.step_price(), bill)
+	assert_eq(o.step_target(o.current()).to, "hex")
+	pilot.compartment.add("metal", pilot.capacity())
+	o._was_full = true  # The full-chest alert has already played.
+	o.situation = o.situation_hint()
+	assert_eq(o.situation_kind, "chest", "finish pressing even when both currencies are short")
+	pilot.compartment.take_all()
+	GameState.currencies.parts = BigNum.from_float(bill.parts)
+	pilot.carried.append(autofree(JunkCube.new()))
+	o.situation = o.situation_hint()
+	assert_string_contains(o.situation, "this base's scale")
+	assert_eq(o.waypoint_target(), scale.global_position)
+	pilot.carried.clear()
+	GameState.currencies.cubes = BigNum.from_float(bill.cubes)
+	o.situation = o.situation_hint()
+	assert_eq(o.waypoint_target(), yard.landmark_pos, "the sale restores the Windpump marker")
 	PlanetCfg.current = saved[0]
 	Pace.heavy_at = saved[1]
 	Pace.heavy_need = saved[2]
