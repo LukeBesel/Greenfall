@@ -194,6 +194,42 @@ func test_active_crew_finishes_the_last_counted_street_and_sells_at_its_own_yard
 	assert_eq(_crews.catch_up(3600).cells, 0, "nothing left to credit twice")
 
 
+func test_all_towns_awake_prioritizes_counted_streets_but_keeps_extra_work_and_orders() -> void:
+	_wake()
+	var counted := _grid.neighbors(_hub)[0]
+	# Part of ring 19 lies inside the crew's ordinary pickup radius.
+	var extra := -1
+	for c: int in _grid.cells_around(_hub, SiteManager.REGION_RINGS + 1):
+		if not _sites.counts_for_pct(c, true) and _grid.distance_m(c, _hub) < _team.region_m():
+			extra = c
+			break
+	assert_gte(extra, 0, "a reachable street outside the survey")
+	if extra < 0:
+		return
+	_globe.cells.set_junk(counted, 1.0)
+	_globe.cells.set_junk(extra, 1.0)
+	assert_true(_sites.counts_for_pct(counted, true))
+	assert_eq(_team.claim_dirty(extra, _hub, -1, "clean", "Early"), extra,
+		"keep taking nearby work while towns are still asleep")
+	_team.release(extra)
+	for entry: Dictionary in HubPlan.entries("verdance"):
+		HubPlan.state(int(entry.site))["woken"] = true
+	assert_eq(_team.claim_dirty(extra, _hub, -1, "clean", "First"), counted,
+		"drive back to the last counted street even when parked on other work")
+	assert_eq(_team.claim_dirty(extra, _hub, -1, "clean", "Second"), extra,
+		"the other cleaner can still work while the last street is claimed")
+	_team.release(counted)
+	_team.release(extra)
+	_team.set_zone_cell("clean", extra, true)
+	assert_eq(_team.claim_dirty(counted, _hub), extra, "an explicit order still wins")
+	_team.release(extra)
+	_team.clear_zone("clean")
+	_globe.cells.set_flag(_hub, SphereCells.F_HUB)
+	_globe.cells.set_junk(_hub, 1.0)
+	assert_false(_sites.counts_for_pct(_hub, true))
+	assert_eq(_team.claim_dirty(_hub, _hub), counted, "skip uncounted hub ground inside the survey")
+
+
 func test_waiting_crew_shares_the_full_sweep_and_reclaims_a_released_edge_job() -> void:
 	_wake()
 	var edge := _farthest(SiteManager.REGION_RINGS)

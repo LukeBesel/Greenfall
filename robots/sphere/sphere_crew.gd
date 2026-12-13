@@ -1167,7 +1167,7 @@ func _still_empty(yard: Dictionary, role: String, start: int) -> bool:
 
 
 func _claim_in(from: int, hub: int, lim: float, role: String, who: String, zone: Dictionary, avoid: Dictionary = {}, bank_goal: bool = false) -> int:
-	var target := _free_target(from, hub, lim, role, zone, avoid, bank_goal)
+	var target := _free_target(from, hub, lim, role, zone, avoid, bank_goal, true)
 	if target >= 0:
 		_claimed[target] = who
 	return target
@@ -1175,7 +1175,7 @@ func _claim_in(from: int, hub: int, lim: float, role: String, who: String, zone:
 
 ## Hiring probes and real workers share the route and empty-search caches.
 ## Only the worker actually claims the result.
-func _free_target(from: int, hub: int, lim: float, role: String, zone: Dictionary = {}, avoid: Dictionary = {}, bank_goal: bool = false) -> int:
+func _free_target(from: int, hub: int, lim: float, role: String, zone: Dictionary = {}, avoid: Dictionary = {}, bank_goal: bool = false, assigning: bool = false) -> int:
 	var home := crossing != null and hub == hub_cell and role != "skim"
 	var closed := home and not Bellford.bridge_fixed()
 	var survey := _survey_for(hub) if role == "clean" and lim == region_m() else {}
@@ -1184,6 +1184,7 @@ func _free_target(from: int, hub: int, lim: float, role: String, zone: Dictionar
 	var share := role in ["clean", "skim"] and zone.is_empty() and avoid.is_empty() and not bank_goal \
 		and not closed and lim == region_m() and (hub == hub_cell or hubs.has(hub))
 	var repeatable := share and not home
+	var prefer_survey := assigning and share and not survey.is_empty()
 	if share and _empty_work.has(hub):
 		var yard: Dictionary = _empty_work[hub]
 		if float(yard["radius"]) == lim and yard.has(role):
@@ -1222,10 +1223,19 @@ func _free_target(from: int, hub: int, lim: float, role: String, zone: Dictionar
 					roads = haul_land(hub, c)
 				if roads.is_empty() or roads.has(c) or not _local_cell(hub, c, lim, survey):
 					if not bank_goal:
-						return c
+						# The pickup radius also reaches beyond the counted streets.
+						# When all yards are awake, keep the nearest extra job in
+						# hand while looking for a reachable survey job. Probes and
+						# player orders still take the first suitable pickup.
+						if not prefer_survey or (survey.has(c) and not cells.has_flag(c, SphereCells.F_HUB)):
+							return c
+						if best < 0:
+							if HubPlan.next_site(planet_id) >= 0:
+								return c
+							best = c
 					# An unfinished block Lumi left nearby can take seconds
 					# instead of a full sweep. Look at most two rings farther.
-					if not cells.has_flag(c, SphereCells.F_HUB):
+					elif not cells.has_flag(c, SphereCells.F_HUB):
 						var score := float(depth) + 3.0 * junk_left(c)
 						if score < cost or (score == cost and blocked.has(best) and not blocked.has(c)):
 							best = c

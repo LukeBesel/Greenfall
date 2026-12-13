@@ -3,7 +3,7 @@
 ## Active route · December 11–13
 
 On the [last street](qa/verdance_reach.md#finishing-the-survey-with-98-workers),
-time the gap between the last two clears at Tank Hill. Repeat after Continue.
+compare from 95% with and without the new priority for counted streets. Check that spare cleaners still sell scrap beyond the boundary.
 Walk the four pier entrances and check the glass on repaired cars at street level.
 
 At the workbench, look for a green confirmation once the balance covers

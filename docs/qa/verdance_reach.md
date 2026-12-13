@@ -469,6 +469,20 @@ zero guide faults. The survey finished with restoration credit still
 capped at 68% pending the tool. This checks an automated route at 8×.
 A timed player session is still needed for the departure target.
 
+The backup at 296.0 minutes still had one counted street at Tank Hill.
+Tack-95 was three metres from it. Three other cleaners went on to complete
+jobs in ring 21, beyond the 18-ring survey. The gap between counted clears
+can include paid work beyond the map boundary.
+
+After the tenth yard wakes, an unassigned cleaner now takes the nearest
+reachable survey job first. If another robot already has that street, the
+cleaner can pick up work beyond the boundary. A painted order still wins.
+The [coverage test](../../tests/test_verdance_coverage.gd) checks this with
+a robot parked directly on the extra job. Replaying the backup reached
+8,586, saved the single Juno line and selected the tool flight. That backup
+starts too late to measure the change in the gap. Repeat from 95% to
+compare both timings on the same crew.
+
 ### Crew shuttle at the Fabricator
 
 After all ten towns wake, open the Bot Bay and choose **Fabricator → Crew shuttle → Use shuttle**. If the table is paused, resume it. Any paid robot finishes first. The shuttle then checks once a minute for an idle worker at a completed yard with a spare cleaner or hauler. It leaves at least one of that role, respects zone calls and only sends a worker to an open Bay with work and room. A passenger selection or local flight holds the shuttle clock.
