@@ -2,6 +2,8 @@
 
 ## Current plan
 
+**Mac playtests.** Lucas plays on a Mac. Include a standalone universal Greenfall.app for Apple silicon and Intel in desktop checkpoints. Run `python3 tools/check_mac_playtest.py path/to/Greenfall.zip` on the final archive. On Mac, launch from Finder, check two-finger zoom at the yard and on the globe, then use X to scoop and C to press. Keep the distinction between packaged gameplay checks on Linux and a native Mac playtest.
+
 **Verdance only, December 13.** Hold new planets, character designs and weather. Keep the existing flight available. Use the return trip to verify that Verdance retains the work the player did here. Compare the moving player view with Lucas’s warm waterfront references. The ground, street clutter, clean strip, regrowth, direction and next interaction should read in a single glance. Every improvement needs to change what happens when the player next picks up, delivers, builds or visits.
 
 Use [the full plan and 189 checks](LUCAS_PLAN.md) first. **Verdance opens at 15% after about 3½–5 hours of active play.** Keep six meaningful bases and the failed climb. Give players a useful choice after two bales, a first Scoopie around 25 minutes, a clear next job, visible results from each sale and stronger crews as the worlds grow. Keep a record of which choices, rewards and directions helped first-time players so future worlds can build on them. The latest directions replace older target numbers.
