@@ -139,8 +139,22 @@ restores a save from before the last cleanup.
 At the same halfway point in the repair as the shop windows, stripped cars get
 four tyres, overturned cars stand upright, paint is renewed and benches get
 their missing boards. Returning to the same street reads that state from the
-saved cells. The boats stay weathered. The sunken boats are separate from the
+saved cells. Compare the [stripped hatchback](../progress/verdance_stripped.png) with
+[its repaired wheels](../progress/verdance_refitted.png). These 1280 × 720
+OpenGL captures use the same staged kerb camera and daylight, with loose
+litter hidden and a 58 m draw distance. Check the wheel spokes against the
+dark recess. Move past the windows and check that the sky reflection
+follows the view without any speckling on the enamel. The boats stay weathered. The sunken boats are separate from the
 street crews’ work.
+
+On seed 4471, a fresh headless hop through sites 0–9 found 560 parked
+vehicles and zero overlapping pairs. The closest pair in each town
+passed the six-metre sweep with Lumi’s collision cylinder. A carried
+bale disables its own collision. Garden Row had the narrowest body gap
+at 1.411 m, with 1.471 m between colliders. To repeat, use the
+[VD36 probe](https://github.com/LukeBesel/Greenfall/tree/135be14a1d87ce9eba9e3f1fe4866073a9a4f082/tools/claude)
+on this branch, adding 0.16 m to the body length and 0.085 m to the width
+for the plates and mirrors. Keep the collider dimensions unchanged.
 
 Bellford’s outer blocks share the neighbourhood’s dusk lighting. Windows
 and walls follow each individual street. With two adjacent blocks in the

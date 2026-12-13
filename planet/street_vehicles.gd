@@ -95,13 +95,22 @@ static func _tyre(b: KitMesh.Builder, pose := Transform3D.IDENTITY) -> void:
 	var axis := pose * KitMesh.xf(Vector3.ZERO, Vector3(0, 0, -90))
 	b.add(RUBBER, KitMesh.lathe(PackedVector3Array([
 		Vector3(0, -0.11, 0), Vector3(0.33, -0.11, 0), Vector3(0.33, 0.047, 0),
-		Vector3(0.295, 0.09, 0), Vector3(0.209, 0.09, 0)]), 12), axis)
+		Vector3(0.295, 0.09, 0), Vector3(0.209, 0.09, 0)]), 16), axis)
 	b.add(STEEL, KitMesh.lathe(PackedVector3Array([
-		Vector3(0.209, 0.09, 0), Vector3(0.17, 0.103, 0), Vector3(0.148, 0.088, 0)]), 12), axis)
+		Vector3(0.209, 0.09, 0), Vector3(0.17, 0.103, 0), Vector3(0.148, 0.088, 0)]), 16), axis)
 	b.add(RUBBER, KitMesh.lathe(PackedVector3Array([
-		Vector3(0.148, 0.088, 0), Vector3(0.078, 0.088, 0)]), 12), axis)
+		Vector3(0.148, 0.088, 0), Vector3(0.078, 0.088, 0)]), 16), axis)
 	b.add(STEEL, KitMesh.lathe(PackedVector3Array([
-		Vector3(0.078, 0.088, 0), Vector3(0, 0.117, 0)]), 12), axis)
+		Vector3(0.078, 0.088, 0), Vector3(0, 0.117, 0)]), 16), axis)
+	# Five tapered faces between the centre and rim. Batch them with the
+	# wheel, including when it is baked into a countryside wreck.
+	for i in 5:
+		var spoke := Basis(Vector3.RIGHT, TAU * i / 5.0)
+		var root := pose * (spoke * Vector3(0.104, 0.06, 0.0))
+		var edge := pose * (spoke * Vector3(0.102, 0.159, 0.0))
+		var inner := pose.basis * spoke.z * 0.029
+		var outer := pose.basis * spoke.z * 0.017
+		_panel(b, STEEL, root-inner, edge-outer, edge+outer, root+inner)
 
 
 ## Same axle and outward +X as a tyre. The disc clears the arch mask and
@@ -219,6 +228,10 @@ static func _body(b: KitMesh.Builder, k: int) -> void:
 		var x := sign_x * w
 		_trim(b, RUBBER, Vector3(0.018, h-0.52, 0.019), Vector3(x, 0.43, pillar))
 		_trim(b, STEEL, Vector3(0.045, 0.04, 0.19), Vector3(x, h-0.18, pillar+0.19))
+		if k == 0:
+			# The longer saloon has a second pair of doors ahead of the axle.
+			_trim(b, STEEL, Vector3(0.045, 0.04, 0.19), Vector3(x, h-0.18, -axle+0.32))
+			_trim(b, RUBBER, Vector3(0.018, h-0.68, 0.018), Vector3(x, 0.68, -axle+0.15))
 		b.box_on(RUBBER, Vector3(0.145, 0.095, 0.17), Vector3(x-0.03*sign_x, h, front-0.18), Vector3.ZERO, 0.032)
 		# Break the sill at the wheel wells. Even a stripped wreck keeps
 		# the two openings in the side panel when the tyres are gone.
