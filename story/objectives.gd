@@ -1248,7 +1248,7 @@ static func glyphs(text: String) -> String:
 		if not InputMap.has_action(act):
 			i = text.find("{", j)
 			continue
-		var g: String = "[%s]" % Settings.glyph(act)
+		var g: String = "[%s]" % (Settings.bale_prompt() if act == "cube" else Settings.glyph(act))
 		text = text.substr(0, i) + g + text.substr(j + 1)
 		i = text.find("{", i + g.length())
 	return text
@@ -2952,7 +2952,7 @@ func _say_chapter(w: Wren) -> void:
 
 ## Owner 2026-11-08 #21: after the Baler there was no word on how to make a bale.
 static func bale_howto() -> String:
-	return TranslationServer.translate("Baler fitted. Fill your chest, then press [%s] to make a bale.") % Settings.glyph("cube")
+	return TranslationServer.translate("Baler fitted. Fill your chest, then press [%s] to make a bale.") % Settings.bale_prompt()
 
 
 func _on_upgrade_bought(id: String, lv: int) -> void:
@@ -2989,7 +2989,7 @@ func _bale_reminder(delta: float) -> void:
 	if p == null or p.compartment == null or p.compartment.fill < p.capacity() * 0.95:
 		return
 	_bale_nag_t = 9.0
-	_float_full(p, tr("Your chest is full. Press [%s] to make a bale.") % Settings.glyph("cube"))
+	_float_full(p, tr("Your chest is full. Press [%s] to make a bale.") % Settings.bale_prompt())
 
 
 ## [clarity] Seconds until "Your chest is full" may float over Lumi again. The reminder above and
@@ -3491,7 +3491,7 @@ func situation_hint(dt: float = 0.0) -> String:
 	var cap: float = p.capacity()
 	var full: bool = p.compartment.fill >= cap * 0.98 and cap > 0.0
 	var press: bool = Pace.baler_unlocked() and not Pace.dump_allowed()
-	var full_line: String = (tr("Your chest is full. Press [%s] to make a bale.") % Settings.glyph("cube")) if press \
+	var full_line: String = (tr("Your chest is full. Press [%s] to make a bale.") % Settings.bale_prompt()) if press \
 		else tr("Your chest is full. Bring it to the bin.")
 	if full and not _was_full:  # the moment it fills: say it over Lumi too, with a sound
 		_bale_nag_t = maxf(_bale_nag_t, 9.0)

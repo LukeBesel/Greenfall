@@ -261,7 +261,7 @@ func test_perfect_job_teaches_the_fitted_press_then_follows_the_actual_device() 
 	for on_pad: bool in [false, true]:
 		Settings.last_input_pad = on_pad
 		panel.refresh()
-		assert_string_contains(panel._sort_hint.text, Settings.glyph("cube"))
+		assert_string_contains(panel._sort_hint.text, Settings.bale_prompt())
 		assert_string_contains(panel._sort_hint.text, "Perfect")
 		assert_false("Auto Bale" in panel._sort_hint.text or "{" in panel._sort_hint.text)
 	GameState.stats["perfect_cubes"] = job.n
@@ -295,7 +295,7 @@ func test_metal_job_uses_the_current_scan_and_press_bindings_until_the_last_bale
 		var line := panel._sort_hint.text
 		assert_true(panel._sort_hint.visible)
 		assert_string_contains(line, Settings.glyph("glim_scan"))
-		assert_string_contains(line, Settings.glyph("cube"))
+		assert_string_contains(line, Settings.bale_prompt())
 		assert_false("{" in line or line in lines, "each device gets the correct live glyphs")
 		lines.append(line)
 	Settings.last_input_pad = pad

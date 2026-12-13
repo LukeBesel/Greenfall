@@ -161,7 +161,7 @@
     {
       "id": "base2",
       "text": "Rebuild the base to level 2", "short": "Base to level 2",
-      "desc": "Workbench, Upgrades tab. The Workshop adds robot slots and raises scale payouts.",
+      "desc": "Upgrade the Workshop for more bots and bigger payouts.",
       "type": "hub_level",
       "target": 2,
       "lines": [

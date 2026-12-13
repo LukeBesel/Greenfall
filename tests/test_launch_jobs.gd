@@ -255,7 +255,7 @@ func test_a_lone_press_order_teaches_the_actual_button_and_retires_on_ejection()
 	var tip: String = Jobs.board_job(yard.contracts, true, "cubes").why
 	assert_string_contains(tip, "0/%d" % int(pure.n))
 	assert_string_contains(tip, "empty chest")
-	assert_string_contains(tip, Settings.glyph("cube"))
+	assert_string_contains(tip, Settings.bale_prompt())
 	assert_false("{cube}" in tip)
 	GameState.inc_stat("pure_cubes", int(pure.n))
 	var finished: String = Jobs.board_job(yard.contracts, true, "cubes").why

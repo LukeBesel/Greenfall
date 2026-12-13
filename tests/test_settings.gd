@@ -43,6 +43,85 @@ func test_defaults_have_no_conflicts() -> void:
 	assert_eq(Settings.event_label(Settings.binding("interact", true)), "A")
 
 
+func test_reset_only_changes_the_selected_settings_page(tab: String = use_parameters(SettingsPanel.TABS)) -> void:
+	var previous := {}
+	for fields: Array in Settings.TAB_FIELDS.values():
+		for key: String in fields:
+			previous[key] = Settings.get(key)
+	for key: String in ["quality", "quality_auto", "quality_note", "quality_probe_done", "last_input_pad"]:
+		previous[key] = Settings.get(key)
+	Settings.last_input_pad = false
+	Settings.master_volume = 0.0
+	Settings.sfx_volume = 0.0
+	Settings.render_scale = 0.5
+	Settings.vsync = false
+	Settings.stick_sensitivity = 1.8
+	Settings.mouse_sensitivity = 0.002
+	Settings.hold_to_scoop = false
+	Settings.show_control_hints = false
+	Settings.hud_mode = Settings.HudMode.HIDDEN
+	Settings.language = "es"
+	Settings.reduced_motion = true
+	Settings.subtitles_enabled = false
+	Settings.set_binding("interact", _key(KEY_I))
+	assert_true(Settings.reset_tab(tab))
+	assert_eq(Settings.master_volume, SoundCfg.volume_default("master", 0.9) if tab in ["Basics", "Audio"] else 0.0)
+	assert_eq(Settings.sfx_volume, SoundCfg.volume_default("sfx", 0.9) if tab == "Audio" else 0.0)
+	assert_eq(Settings.vsync, tab == "Graphics")
+	if tab != "Graphics":
+		assert_eq(Settings.render_scale, 0.5)
+	assert_eq(Settings.mouse_sensitivity, 0.0035 if tab in ["Basics", "Controls"] else 0.002)
+	assert_eq(Settings.stick_sensitivity, 1.0 if tab == "Controls" else 1.8)
+	assert_eq(Settings.hold_to_scoop, tab == "Controls")
+	assert_eq(Settings.is_rebound("interact"), tab != "Controls")
+	assert_eq(Settings.hud_mode, Settings.HudMode.MINIMAL if tab == "Gameplay" else Settings.HudMode.HIDDEN)
+	assert_eq(Settings.language, "" if tab in ["Basics", "Gameplay"] else "es")
+	assert_eq(Settings.reduced_motion, tab != "Accessibility")
+	assert_eq(Settings.subtitles_enabled, tab == "Accessibility")
+	var cfg := ConfigFile.new()
+	assert_eq(cfg.load(TEST_PATH), OK)
+	assert_eq(cfg.get_value("ui", "show_control_hints"), tab == "Gameplay")
+	assert_eq(cfg.has_section_key("bindings", "interact"), tab != "Controls")
+	assert_eq(cfg.get_value("controls", "hold_to_scoop"), tab == "Controls")
+	for key: String in previous:
+		Settings.set(key, previous[key])
+	Settings.apply_display()
+	Settings.apply_language()
+	Settings.apply_ui_scale()
+	Settings.apply_accessibility()
+	Audio.apply_volumes()
+
+
+func test_settings_footer_confirms_cancels_and_refreshes_controls() -> void:
+	var sp := SettingsPanel.new()
+	add_child_autofree(sp)
+	sp.open_panel()
+	await get_tree().process_frame
+	assert_true(sp._reset.is_visible_in_tree(), "available before More settings")
+	sp._reset.pressed.emit()
+	assert_true(sp._confirm_reset)
+	sp.select_tab(3)
+	assert_false(sp._confirm_reset, "a confirmation cannot carry over from Basics")
+	var old_invert := Settings.invert_y
+	Settings.invert_y = true
+	sp.apply_binding("interact", _key(KEY_I))
+	sp._reset.pressed.emit()
+	sp._back.pressed.emit()
+	assert_true(sp.is_open)
+	assert_true(Settings.is_rebound("interact"))
+	assert_true(Settings.invert_y)
+	sp._reset.pressed.emit()
+	sp._reset.pressed.emit()
+	assert_false(sp._confirm_reset)
+	assert_false(Settings.is_rebound("interact"))
+	assert_false(Settings.invert_y)
+	assert_true(sp._reset.has_focus())
+	assert_eq(sp._tab, 3)
+	assert_eq((sp._bind_buttons["interact"][0] as Button).text, "E")
+	Settings.invert_y = old_invert
+	sp.close_panel()
+
+
 func test_rebind_replaces_primary_only() -> void:
 	Settings.set_binding("move_forward", _key(KEY_I))
 	assert_eq(Settings.event_label(Settings.binding("move_forward", false)), "I")

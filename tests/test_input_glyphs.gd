@@ -215,6 +215,36 @@ func test_mac_trackpad_prompts_follow_live_keys_without_rebinding() -> void:
 		Settings._set_events(action, events)
 
 
+func test_bale_lesson_and_timing_check_follow_both_live_controls() -> void:
+	var original := InputMap.action_get_events("cube")
+	var key := _key(KEY_C)
+	var letter := KeyNames.label(key)
+	var pair := tr("%s or %s") % [tr("Right-click"), letter]
+	assert_eq(Settings.bale_prompt(false), pair)
+	assert_eq(Settings.bale_prompt(true), tr("Bale"))
+	assert_true(Settings.bale_bindings(true).is_empty())
+	if not DisplayServer.is_touchscreen_available() and not OS.has_feature("mobile"):
+		assert_eq(Tutorial.glyphs("{cube}"), pair)
+		assert_eq(Objectives.glyphs("{cube}"), "[%s]" % pair)
+		assert_string_contains(Objectives.bale_howto(), pair)
+		var badges := Hotbar._press_badges()
+		assert_eq(badges.size(), 2)
+		assert_eq(badges.front().get("button"), "right")
+		assert_eq(badges.back().text, letter)
+		assert_gt(Hotbar._press_width(badges), float(badges.front().width) + float(badges.back().width))
+	var custom := _key(KEY_V)
+	Settings.set_binding("cube", custom)
+	assert_eq(Settings.bale_prompt(false), tr("%s or %s") % [KeyNames.label(custom), letter])
+	InputMap.action_erase_event("cube", key)
+	assert_eq(Settings.bale_prompt(false), KeyNames.label(custom))
+	Settings.last_input_pad = true
+	Settings.set_binding("cube", _joy(JOY_BUTTON_Y))
+	assert_eq(Settings.bale_prompt(true), Settings.glyph("cube"))
+	assert_eq(Hotbar._press_badges().size(), 1)
+	assert_eq(Tutorial.glyphs("{cube}"), Settings.glyph("cube"))
+	Settings._set_events("cube", original)
+
+
 func test_badge_specs_per_device() -> void:
 	assert_eq(str(PromptGlyph.spec_for("zoom_in", false)["button"]), "wheel_up")
 	assert_eq(str(PromptGlyph.spec_for("@look", false)["shape"]), "mouse")

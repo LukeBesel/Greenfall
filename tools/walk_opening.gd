@@ -496,14 +496,14 @@ static func _baler() -> void:
 	var gp: Node = hud.get("goals") as Node if hud else null
 	var oc: ObjectiveCard = gp.get("objective") as ObjectiveCard if gp else null
 	var why: Label = oc.get("_why") as Label if oc else null
-	_check(why != null and why.is_visible_in_tree() and why.text.contains("[%s]" % Settings.glyph("cube")),
+	_check(why != null and why.is_visible_in_tree() and why.text.contains("[%s]" % Settings.bale_prompt()),
 		"baler: the card says how to make a bale ('%s', shown %s)" % [why.text if why else "-", str(why.is_visible_in_tree()) if why else "-"])
 
 
 static func _power() -> void:
 	if not await _on_step("power"):
 		return
-	_check(_card(true).contains("[%s]" % Settings.glyph("cube")), "power: the card names the bale key %s (%s)" % [Settings.glyph("cube"), _card(true)])
+	_check(_card(true).contains("[%s]" % Settings.bale_prompt()), "power: the card names the bale key %s (%s)" % [Settings.bale_prompt(), _card(true)])
 	_check(KeyHints.items_for(true, true).any(func(it: Array) -> bool: return str(it[0]) == "cube"), "power: the full key list has 'press bale'")
 	# The old habit: a chest to the bin. After the Baler the bin takes no loose junk; say why.
 	if _p.compartment.fill >= _p.capacity() * 0.45:  # a chest left full from saving up: bale it first
@@ -520,7 +520,7 @@ static func _power() -> void:
 	await _secs(1.5)
 	_check(_p.compartment.fill >= f0 - 0.01, "power: the bin takes no loose junk after the Baler")
 	var said: String = ", ".join(_floats_since(fl0)) + " | " + ", ".join(_toasts)
-	_check(said.contains(TranslationServer.translate("No loose trash now. Press [%s] for a bale, then put it on the scale.") % Settings.glyph("cube")), "power: at the bin with loose junk, a line says to press a bale (%s)" % said)
+	_check(said.contains(TranslationServer.translate("No loose trash now. Press [%s] for a bale, then put it on the scale.") % Settings.bale_prompt()), "power: at the bin with loose junk, a line says to press a bale (%s)" % said)
 	for k: int in 4:
 		if int(GameState.stats.get("cubes_cashed", 0)) >= 3:
 			break
@@ -1348,7 +1348,7 @@ static func _card_place() -> Variant:
 	if line != "" and not _ob.situation_price:
 		if _ob.situation_kind == "bale":  # "Carry your bale to the scale" (home: under the tall smoke)
 			return rocket if rocket is Vector3 else (_w.get("depot") as Node3D).global_position
-		var press: String = TranslationServer.translate("Your chest is full. Press [%s] to make a bale.") % Settings.glyph("cube")
+		var press: String = TranslationServer.translate("Your chest is full. Press [%s] to make a bale.") % Settings.bale_prompt()
 		if _ob.situation_kind == "chest" and line != press:  # "Bring it to the bin" (pressing a bale: no place, the step's target holds)
 			return rocket if rocket is Vector3 else Objectives.bin_point(_w)
 		if _ob.situation_kind == "lock":  # "Upgrade Lift at the bench"
@@ -1618,7 +1618,7 @@ static func _make_and_lift_bale(reload_label: String, on_part: bool) -> void:
 	if on_part:
 		_check(dig_too, "bale on a buried part: Lumi stands on a part with the bale at his feet")
 		var tip := _card(true)
-		_check(tip.contains("[%s]" % Settings.glyph("interact")) and not tip.contains("[%s]" % Settings.glyph("cube")),
+		_check(tip.contains("[%s]" % Settings.glyph("interact")) and not tip.contains("[%s]" % Settings.bale_prompt()),
 			"first sale: the card teaches pickup after a press (%s)" % tip)
 	if dig_too:
 		_check(str(_p.prompt) == "pick_up", "bale on a buried part: the prompt is the bale's (%s)" % str(_p.prompt))

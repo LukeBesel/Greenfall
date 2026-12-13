@@ -109,6 +109,7 @@ var best_value_tags: bool = true
 ## [hud] In-game HUD density: FULL (everything, no auto-fade), MINIMAL (default: non-essential
 ## elements fade after a few seconds without change), HIDDEN (only prompts and notifications).
 enum HudMode { FULL, MINIMAL, HIDDEN }
+var show_control_hints := true
 var hud_mode: int = HudMode.MINIMAL
 enum Quality { LOW, MEDIUM, HIGH, ULTRA }
 var quality: int = Quality.HIGH  # [v10ui] High on a first run (owner, 2026-11-15; was Medium)
@@ -152,6 +153,18 @@ var _defaults: Dictionary = {}
 ## action -> full event list, for actions the player has rebound.
 var _overrides: Dictionary = {}
 
+## Only rows on the named page. Capture the initial values before loading
+## preferences so data-driven volumes and the declared defaults stay in sync.
+const TAB_FIELDS := {
+	"Basics": ["master_volume", "music_volume", "jingle_volume", "ambience_volume", "fullscreen", "language"],
+	"Audio": ["master_volume", "music_volume", "sfx_volume", "jingle_volume", "ambience_volume", "ui_volume"],
+	"Graphics": ["fullscreen", "vsync", "render_scale"],
+	"Controls": ["glyph_style", "mouse_sensitivity", "stick_sensitivity", "invert_y", "fov", "mouse_smoothing", "hold_to_scoop"],
+	"Gameplay": ["language", "hud_mode", "show_control_hints"],
+	"Accessibility": ["text_scale", "ui_scale", "subtitles_enabled", "subtitle_size", "subtitle_backing", "colorblind_mode", "reduced_motion", "shake_intensity"],
+}
+var _initial: Dictionary = {}
+
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -163,6 +176,9 @@ func _ready() -> void:
 	sfx_volume = SoundCfg.volume_default("sfx", sfx_volume)
 	ui_volume = SoundCfg.volume_default("ui", ui_volume)
 	jingle_volume = SoundCfg.volume_default("jingles", jingle_volume)
+	for fields: Array in TAB_FIELDS.values():
+		for key: String in fields:
+			_initial[key] = get(key)
 	load_settings()
 	PadHold.install(get_tree())  # [orbD] hold the pad's map button (View) for the goal tracker
 	for a: String in OS.get_cmdline_user_args():  # [l10n] dev hook: --locale=pseudo|de|es|en
@@ -376,6 +392,7 @@ func save_settings() -> void:
 	cfg.set_value("audio", "jingles", jingle_volume)
 	cfg.set_value("audio", "mix", MIX_VERSION)
 	cfg.set_value("ui", "best_value_tags", best_value_tags)
+	cfg.set_value("ui", "show_control_hints", show_control_hints)
 	cfg.set_value("ui", "hud_mode", hud_mode)  # [hud]
 	cfg.set_value("display", "quality", quality)
 	cfg.set_value("display", "fullscreen", fullscreen)
@@ -444,6 +461,7 @@ func load_settings() -> void:
 	if int(_num(cfg, "audio", "mix", 1)) < MIX_VERSION:
 		ambience_volume = minf(ambience_volume, SoundCfg.volume_default("ambience", ambience_volume))
 	best_value_tags = _flag(cfg, "ui", "best_value_tags", best_value_tags)
+	show_control_hints = _flag(cfg, "ui", "show_control_hints", true)
 	hud_mode = clampi(int(_num(cfg, "ui", "hud_mode", hud_mode)), 0, 2)  # [hud]
 	quality = clampi(int(_num(cfg, "display", "quality", quality)), 0, Quality.size() - 1)
 	fullscreen = _flag(cfg, "display", "fullscreen", fullscreen)
@@ -656,6 +674,45 @@ func reset_bindings() -> void:
 	_register_default_actions()
 
 
+## Use the untranslated tab name. Basics shares individual rows with other
+## tabs, including the current device's look speed, never their entire pages.
+func reset_tab(tab: String) -> bool:
+	if not TAB_FIELDS.has(tab):
+		return false
+	for key: String in TAB_FIELDS[tab]:
+		set(key, _initial[key])
+	if tab == "Basics":
+		var look := "stick_sensitivity" if last_input_pad else "mouse_sensitivity"
+		set(look, _initial[look])
+	if tab == "Controls":
+		reset_bindings()
+	if tab in ["Basics", "Audio"]:
+		Audio.apply_volumes()
+	if tab in ["Basics", "Gameplay"]:
+		apply_language()
+	if tab in ["Basics", "Graphics"]:
+		if tab == "Graphics" and not no_write and settings_path == SETTINGS_PATH:
+			set_renderer_override("")  # The project renderer takes effect on restart.
+		if DisplayServer.get_name() == "headless":
+			quality = HEADLESS_QUALITY
+			quality_auto = false
+			quality_note = ""
+			quality_probe_done = false
+		else:
+			_detected_quality(QualityDetect.pick(QualityDetect.probe_info()), tab == "Graphics")
+		apply_display()
+		apply_quality_to_tree(get_tree().current_scene)
+	if tab == "Accessibility":
+		if DisplayServer.get_name() != "headless":
+			var detected := QualityDetect.pick(QualityDetect.probe_info())
+			if float(detected.ui_scale) > 0.0:
+				ui_scale = float(detected.ui_scale)
+		apply_ui_scale()
+		apply_accessibility()
+	save_settings()
+	return true
+
+
 static func same_event(a: InputEvent, b: InputEvent) -> bool:
 	if a == null or b == null:
 		return false
@@ -750,6 +807,31 @@ func prompt_binding(action: String, pad: bool, mac: bool = OS.get_name() == "mac
 			if alt is InputEventKey:
 				return alt
 	return ev
+
+
+## A rebind replaces the first desktop control and may leave a second one.
+## Use the same live pair in the bale lesson and beside the timing check.
+func bale_bindings(touch: bool = DisplayServer.is_touchscreen_available() or OS.has_feature("mobile")) -> Array[InputEvent]:
+	var out: Array[InputEvent] = []
+	if (touch and not last_input_pad) or not InputMap.has_action("cube"):
+		return out
+	for ev: InputEvent in InputMap.action_get_events("cube"):
+		if is_pad_event(ev) == last_input_pad:
+			out.append(ev)
+			if last_input_pad or out.size() == 2:
+				break
+	return out
+
+
+func bale_prompt(touch: bool = DisplayServer.is_touchscreen_available() or OS.has_feature("mobile")) -> String:
+	var labels: Array[String] = []
+	for ev: InputEvent in bale_bindings(touch):
+		var label := tr("Right-click") if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_RIGHT else PadGlyphs.event_name(ev)
+		if label != "" and label not in labels:
+			labels.append(label)
+	if labels.is_empty():
+		return tr("Bale") if touch and not last_input_pad else "—"
+	return tr("%s or %s") % labels if labels.size() == 2 else labels[0]
 
 
 ## Glyph text for an action on the device last used (e.g. "E" or "A"), for HUD prompts.
@@ -910,18 +992,22 @@ func auto_detect_display(cfg: ConfigFile) -> void:
 		# hardware that cannot run it (software GPU, Compatibility / Mobile renderer, Steam Deck)
 		# gets the detected Low and the frame-rate probe; High is not stepped down behind the
 		# player's back.
-		quality = QualityDetect.first_run_quality(d)
-		var weak: bool = bool(d.get("weak", false))
-		if not cfg.has_section_key("display", "render_scale"):
-			render_scale = float(d["render_scale"]) if weak else 1.0
-		quality_auto = weak
-		quality_note = str(d["note"]) if weak else ""
-		quality_probe_done = not weak
+		_detected_quality(d, not cfg.has_section_key("display", "render_scale"))
 		print("[quality] detected %s (%s), render scale %d%%" % [QualityDetect.preset_name(quality), quality_note, roundi(render_scale * 100.0)])
 	if not has_ui and float(d["ui_scale"]) > 0.0:
 		ui_scale = float(d["ui_scale"])
 		print("[quality] handheld screen: interface scale %d%%" % roundi(ui_scale * 100.0))
 	save_settings.call_deferred()
+
+
+func _detected_quality(d: Dictionary, reset_scale: bool) -> void:
+	quality = QualityDetect.first_run_quality(d)
+	var weak := bool(d.get("weak", false))
+	if reset_scale:
+		render_scale = float(d["render_scale"]) if weak else 1.0
+	quality_auto = weak
+	quality_note = str(d["note"]) if weak else ""
+	quality_probe_done = not weak
 
 
 ## [deck] Renderer override (project setting application/config/project_settings_override

@@ -145,13 +145,12 @@ func test_requests_unlock_later() -> void:
 	assert_true(Contracts.unlock_due(1, 10.0, {"slots": [], "done_total": 2}))
 
 
-func test_key_hints_show_first_minutes_and_on_demand() -> void:
-	assert_true(KeyHints.want_shown(Settings.HudMode.MINIMAL, 30.0, false, false), "first minutes")
-	assert_false(KeyHints.want_shown(Settings.HudMode.MINIMAL, 3600.0, false, false), "later: hidden")
-	assert_true(KeyHints.want_shown(Settings.HudMode.MINIMAL, 3600.0, false, true), "hold Tab")
-	assert_true(KeyHints.want_shown(Settings.HudMode.FULL, 3600.0, false, false))
-	assert_false(KeyHints.want_shown(Settings.HudMode.HIDDEN, 10.0, true, false))
-	assert_gte(KeyHints.NAME_PX, 14, "readable size")
+func test_key_hints_follow_preference_and_still_allow_a_peek() -> void:
+	for mode: int in [Settings.HudMode.MINIMAL, Settings.HudMode.FULL]:
+		assert_true(KeyHints.want_shown(mode, true, false))
+		assert_false(KeyHints.want_shown(mode, false, false))
+		assert_true(KeyHints.want_shown(mode, false, true))
+	assert_false(KeyHints.want_shown(Settings.HudMode.HIDDEN, true, false))
 
 
 func test_key_hints_strip_builds() -> void:

@@ -21,7 +21,7 @@ func test_brief_says_why() -> void:
 
 
 func test_glyphs_and_bale_howto_name_the_key() -> void:
-	var g: String = "[%s]" % Settings.glyph("cube")
+	var g: String = "[%s]" % Settings.bale_prompt()
 	assert_true(Objectives.glyphs("Press {cube} now").contains(g))
 	assert_eq(Objectives.glyphs("no {such_action} here"), "no {such_action} here")
 	assert_true(Objectives.bale_howto().contains(g))

@@ -715,9 +715,19 @@ static func find_first_cd() -> bool:
 	return true
 
 
+## play_now also accepts queued requests. Only the live discovery track
+## earns the playback headline, even if a different disc is on the deck.
+static func first_cd_playing(id: String, deck: Node = director()) -> bool:
+	return deck != null and deck.moment == "first_cd" and deck.current() == id \
+		and not deck.paused and not deck.listening_paused and deck.on_air()
+
+
 ## Pause's radio button becomes Juno settings once the companion is built.
-static func first_cd_text(id: String) -> String:
-	var heading := TranslationServer.translate("New CD: %s by %s") % [TranslationServer.translate(title(id)), TranslationServer.translate(artist_name(id))]
+static func first_cd_text(id: String, deck: Node = director()) -> String:
+	var credits := [TranslationServer.translate(title(id)), TranslationServer.translate(artist_name(id))]
+	var heading := TranslationServer.translate("New CD: %s by %s") % credits
+	if first_cd_playing(id, deck):
+		heading = TranslationServer.translate("New CD found – playing now!") + "\n" + TranslationServer.translate("%s by %s") % credits
 	if Settings.last_input_pad:
 		var item := TranslationServer.translate("Juno settings") if glim_built() else TranslationServer.translate("Radio")
 		return heading + "\n" + TranslationServer.translate("Pause") + " > " + item

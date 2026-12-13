@@ -1,9 +1,8 @@
 class_name KeyHints
 extends PanelContainer
 ## [onboard] The key-hint strip: a soft dark pill with key caps ("M  map   B  command ..."), large
-## enough to read over any scene. In the HUD (bottom-right) it shows for the first minutes of play,
-## while the restart checklist runs, in Full HUD mode, and on demand: hold Tab away from the
-## workbench for the full list. The pause menu shows the full list too (mode PAUSE).
+## enough to read over any scene. Visible by default. Hold Tab away from the
+## workbench to peek even when disabled. Pause also shows the full list.
 ## [prompts] The caps are PromptGlyphs, the same badges as every other prompt (keycaps, the mouse,
 ## the pad family's buttons; the goals on a pad are "hold View" with a fill). An action with no
 ## binding on the device in use is left out (photo mode on a pad: it is in the pause menu). It
@@ -11,8 +10,6 @@ extends PanelContainer
 
 enum Mode { HUD, PAUSE }
 
-## Shown for this much play time in the Minimal HUD (seconds).
-const FIRST_S: float = 600.0
 const NAME_COLOR := Color(0.93, 0.93, 0.9)
 const NAME_PX: int = 14
 const KEY_PX: int = 13
@@ -105,15 +102,8 @@ func peek(seconds: float = 3.0) -> void:
 
 
 ## Pure: should the HUD strip show?
-static func want_shown(hud_mode: int, played_s: float, tutorial_on: bool, peeking: bool) -> bool:
-	if peeking:
-		return true
-	match hud_mode:
-		Settings.HudMode.FULL:
-			return true
-		Settings.HudMode.HIDDEN:
-			return false
-	return tutorial_on or played_s < FIRST_S
+static func want_shown(hud_mode: int, enabled: bool, peeking: bool) -> bool:
+	return peeking or (enabled and hud_mode != Settings.HudMode.HIDDEN)
 
 
 func _items() -> Array:
@@ -294,8 +284,7 @@ func _process(delta: float) -> void:
 	if peeking != _full:
 		_full = peeking
 		_rebuild()
-	var tutorial_on: bool = int(GameState.flags.get("tutorial_step", 0)) < Tutorial.STEPS.size()
-	var want: bool = want_shown(Settings.hud_mode, float(GameState.stats.get("time_played", 0.0)), tutorial_on, peeking)
+	var want := want_shown(Settings.hud_mode, Settings.show_control_hints, peeking)
 	_alpha = move_toward(_alpha, 1.0 if want else 0.0, delta * (5.0 if want else 1.5))
 	modulate.a = _alpha
 	visible = _alpha > 0.0

@@ -156,7 +156,7 @@ func test_baler_and_juno_instructions_follow_the_price_and_the_load() -> void:
 	o._was_full = true
 	o.situation = o.situation_hint()
 	card._process(0.1)
-	assert_string_contains(card.read()[2], Settings.glyph("cube"))
+	assert_string_contains(card.read()[2], Settings.bale_prompt())
 	var pad := Settings.last_input_pad
 	var held := card._hint_t
 	var first := o.situation

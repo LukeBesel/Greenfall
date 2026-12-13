@@ -61,6 +61,8 @@ and after resuming a save. No native Mac build or visual confirmation for this p
 
 **Parts wallet.** The idle Parts row returns after a pickup receipt and stays visible during automatic orders. The balance itself no longer fades. Godot headless passed 94 tests across HUD, sale feedback, dock clearance and crew v6. Verify the wallet alongside the order receipt at small resolutions on Mac.
 
+**Settings and guidance.** All six tabs have reset confirmation. Gameplay saves Show control hints, enabled by default. The normal strip still yields to radio, menus and hidden HUD mode. Bale prompts show both desktop bindings and adapt to touch and gamepad. The first CD card checks live playback. Godot headless passed 274 tests across 15 suites including onboarding, resets, input glyphs, CDs, goals and HUD. Six draft locales passed placeholder validation. Check long translations and controller focus visually. The full Juno, CD and discovery lessons remain open.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include

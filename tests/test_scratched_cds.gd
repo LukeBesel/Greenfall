@@ -72,6 +72,33 @@ func after_each() -> void:
 	GameState.stats = _stats
 
 
+func test_first_cd_popup_only_claims_live_autoplay() -> void:
+	var id := Tunes.first_cd_id()
+	var headline := tr("New CD found – playing now!")
+	_deck.loading = true
+	assert_true(_deck.play_now(id))
+	assert_false(headline in Tunes.first_cd_text(id, _deck), "waiting for the world")
+	_deck.loading = false
+	_deck.tick(0.1)
+	var live := Tunes.first_cd_text(id, _deck)
+	assert_true(live.begins_with(headline))
+	assert_string_contains(live, Tunes.title(id))
+	assert_string_contains(live, Tunes.artist_name(id))
+	assert_false(headline in Tunes.first_cd_text(ID, _deck))
+	assert_true(_deck.toggle_listening())
+	assert_false(headline in Tunes.first_cd_text(id, _deck))
+	assert_true(_deck.toggle_listening())
+	Settings.music_volume = 0.0
+	assert_false(headline in Tunes.first_cd_text(id, _deck))
+	Settings.music_volume = 0.55
+	assert_true(Tunes.hold(ID))
+	assert_true(_deck.play_once(ID))
+	assert_false(headline in Tunes.first_cd_text(id, _deck))
+	assert_false(headline in Tunes.first_cd_text(ID, _deck))
+	assert_false(_deck.play_once(ID))
+	assert_false(Tunes.is_found(ID))
+
+
 func test_the_first_start_signal_already_saves_the_spent_disc() -> void:
 	assert_true(Tunes.hold(ID))
 	var saves: Array[String] = []

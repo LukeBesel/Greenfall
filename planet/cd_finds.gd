@@ -275,6 +275,8 @@ func _take_first(id: String) -> void:
 const AlbumArt := preload("res://ui/album_art.gd")
 var first_card_text: String = ""
 var _waiting_card: CanvasLayer
+var _card_label: Label
+var _card_playing := false
 
 
 ## This card has its own layer. The subtitle bar can look empty while the
@@ -329,7 +331,9 @@ func _reveal_card() -> void:
 	pic.visible = pic.texture != null
 	hb.add_child(pic)
 	var lab: Label = UITheme.label(first_card_text, 18, UITheme.CREAM)
+	_card_label = lab
 	Settings.bind_text(lab, func() -> String:
+		_card_playing = Tunes.first_cd_playing(Tunes.first_cd_id())
 		first_card_text = Tunes.first_cd_text(Tunes.first_cd_id())
 		return first_card_text)
 	lab.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -426,6 +430,11 @@ func _process(delta: float) -> void:
 	if _t < 0.12 or world == null:
 		return
 	_t = 0.0
+	# The song can start after WREN finishes or pause while the card is up.
+	if is_instance_valid(_card_label) and _card_playing != Tunes.first_cd_playing(Tunes.first_cd_id()):
+		_card_playing = not _card_playing
+		first_card_text = Tunes.first_cd_text(Tunes.first_cd_id())
+		_card_label.text = first_card_text
 	var patch: Node3D = world.get("patch") as Node3D
 	if patch == null:
 		return

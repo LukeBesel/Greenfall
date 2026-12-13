@@ -74,7 +74,8 @@ static func _glyphs(t: String, bb: bool) -> String:
 		var b: int = out.find("}", a)
 		if b < 0:
 			break
-		var g: String = Settings.glyph(out.substr(a + 1, b - a - 1))
+		var action := out.substr(a + 1, b - a - 1)
+		var g: String = Settings.bale_prompt() if action == "cube" else Settings.glyph(action)
 		if bb:
 			g = "[color=#ffb347]%s[/color]" % g
 		out = out.substr(0, a) + g + out.substr(b + 1)

@@ -127,7 +127,7 @@ msgstr "透镜视图"
 msgid "Codex"
 msgstr "图鉴"
 
-#: autoload/Settings.gd:20 systems/tunes.gd:723 ui/fabricator_panel.gd:305
+#: autoload/Settings.gd:20 systems/tunes.gd:733 ui/fabricator_panel.gd:305
 msgid "Pause"
 msgstr "暂停"
 
@@ -211,67 +211,79 @@ msgstr "触摸板"
 msgid "Paddle 1"
 msgstr "背键 1"
 
-#: autoload/Settings.gd:711
+#: autoload/Settings.gd:777
 msgid "LMB"
 msgstr "左键"
 
-#: autoload/Settings.gd:712
+#: autoload/Settings.gd:778
 msgid "RMB"
 msgstr "右键"
 
-#: autoload/Settings.gd:713
+#: autoload/Settings.gd:779
 msgid "MMB"
 msgstr "中键"
 
-#: autoload/Settings.gd:714
+#: autoload/Settings.gd:780
 msgid "Wheel up"
 msgstr "滚轮上"
 
-#: autoload/Settings.gd:715
+#: autoload/Settings.gd:781
 msgid "Wheel down"
 msgstr "滚轮下"
 
-#: autoload/Settings.gd:716
+#: autoload/Settings.gd:782
 msgid "Mouse %d"
 msgstr "鼠标 %d"
 
-#: autoload/Settings.gd:718 ui/pad_glyphs.gd:104
+#: autoload/Settings.gd:784 ui/pad_glyphs.gd:104
 msgid "Button %d"
 msgstr "按键 %d"
 
-#: autoload/Settings.gd:723
+#: autoload/Settings.gd:789
 msgid "LS left"
 msgstr "左摇杆左"
 
-#: autoload/Settings.gd:723
+#: autoload/Settings.gd:789
 msgid "LS right"
 msgstr "左摇杆右"
 
-#: autoload/Settings.gd:724
+#: autoload/Settings.gd:790
 msgid "LS up"
 msgstr "左摇杆上"
 
-#: autoload/Settings.gd:724
+#: autoload/Settings.gd:790
 msgid "LS down"
 msgstr "左摇杆下"
 
-#: autoload/Settings.gd:725
+#: autoload/Settings.gd:791
 msgid "RS left"
 msgstr "右摇杆左"
 
-#: autoload/Settings.gd:725
+#: autoload/Settings.gd:791
 msgid "RS right"
 msgstr "右摇杆右"
 
-#: autoload/Settings.gd:726
+#: autoload/Settings.gd:792
 msgid "RS up"
 msgstr "右摇杆上"
 
-#: autoload/Settings.gd:726
+#: autoload/Settings.gd:792
 msgid "RS down"
 msgstr "右摇杆下"
 
-#: autoload/Settings.gd:753 tools/walk_opening.gd:303
+#: autoload/Settings.gd:829
+msgid "Right-click"
+msgstr "右键"
+
+#: autoload/Settings.gd:833
+msgid "Bale"
+msgstr "打包"
+
+#: autoload/Settings.gd:834
+msgid "%s or %s"
+msgstr "%s 或 %s"
+
+#: autoload/Settings.gd:844 tools/walk_opening.gd:303
 msgid "hold %s"
 msgstr "按住 %s"
 
@@ -555,15 +567,15 @@ msgstr "新发现：%s。已收入图鉴。"
 msgid "Photo taken: %s. It's in your Collection."
 msgstr "拍到了：%s。已放进你的收藏。"
 
-#: planet/cd_finds.gd:400
+#: planet/cd_finds.gd:404
 msgid "A scratched CD lay under the trash."
 msgstr "垃圾下面有一张刮花的CD。"
 
-#: planet/cd_finds.gd:400
+#: planet/cd_finds.gd:404
 msgid "An old CD lay under the trash."
 msgstr "垃圾下面有一张旧CD。"
 
-#: planet/cd_finds.gd:488
+#: planet/cd_finds.gd:497
 msgid "Your CD case is full."
 msgstr "你的CD盒满了。"
 
@@ -1510,7 +1522,7 @@ msgstr "已暂停"
 #: robots/fabricator/bot_fabricator.gd:1023 robots/fabricator/bot_fabricator.gd:1034 robots/sphere/crew_talk.gd:71
 #: tools/audit_fabricator.gd:335 tools/audit_fabricator.gd:500 ui/ark_bridge.gd:303
 #: ui/bench_bots.gd:389 ui/bench_bots.gd:679 ui/bench_bots.gd:713
-#: ui/settings_panel.gd:647
+#: ui/settings_panel.gd:692
 msgid "Full"
 msgstr "完整"
 
@@ -1544,7 +1556,7 @@ msgstr "清洁队"
 
 #: robots/sphere/command_overlay.gd:17 robots/sphere/command_overlay.gd:264 robots/sphere/crew_talk.gd:71
 #: ui/bench_bots.gd:369 ui/bench_bots.gd:726 ui/coin_flight.gd:155
-#: ui/currency_cluster.gd:300
+#: ui/currency_cluster.gd:325
 msgid "Haulers"
 msgstr "运输队"
 
@@ -2672,7 +2684,7 @@ msgstr "趁队伍卖捆包时，收集金属获取零件。"
 msgid "Stack another bale or sell at the scale."
 msgstr "再叠一个捆包，或到秤上出售。"
 
-#: story/objectives.gd:3462 ui/settings_panel.gd:873
+#: story/objectives.gd:3462 ui/settings_panel.gd:918
 msgid "Carry your bale to the scale by the bin."
 msgstr "把捆包搬到垃圾桶旁边的秤上。"
 
@@ -2724,7 +2736,7 @@ msgstr "飞往花园街"
 msgid "Take your rocket to Garden Row. The Windpump has a spare lift coil."
 msgstr "乘火箭前往花园街。风力水泵里有备用升力线圈。"
 
-#: story/objectives.gd:3748 story/objectives.gd:3801
+#: story/objectives.gd:3748 story/objectives.gd:3801 story/waypoint_badge.gd:119
 msgid "%d m"
 msgstr "%d 米"
 
@@ -2837,15 +2849,15 @@ msgstr "在工作台买一个升级"
 msgid "Lumi is back on the job"
 msgstr "Lumi 重新上岗了"
 
-#: story/tutorial.gd:123
+#: story/tutorial.gd:124
 msgid "Reach the workbench"
 msgstr "前往工作台"
 
-#: story/tutorial.gd:125
+#: story/tutorial.gd:126
 msgid "Tap to start or stop scooping  {scoop}"
 msgstr "轻按开始或停止收集垃圾  {scoop}"
 
-#: story/tutorial.gd:127 tools/walk_opening.gd:377 data/objectives.json:objectives[compartment].text
+#: story/tutorial.gd:128 tools/walk_opening.gd:377 data/objectives.json:objectives[compartment].text
 msgid "Buy a bigger chest"
 msgstr "买一个更大的胸舱"
 
@@ -3580,20 +3592,20 @@ msgstr "存档 %d"
 msgid "%d:%02d h"
 msgstr "%d:%02d 小时"
 
-#: systems/quality_detect.gd:139 ui/settings_panel.gd:272 ui/settings_panel.gd:384
+#: systems/quality_detect.gd:139 ui/settings_panel.gd:310 ui/settings_panel.gd:427
 msgid "Low"
 msgstr "低"
 
-#: systems/quality_detect.gd:139 ui/settings_panel.gd:272 ui/settings_panel.gd:384
-#: ui/settings_panel.gd:673
+#: systems/quality_detect.gd:139 ui/settings_panel.gd:310 ui/settings_panel.gd:427
+#: ui/settings_panel.gd:718
 msgid "Medium"
 msgstr "中"
 
-#: systems/quality_detect.gd:139 ui/settings_panel.gd:272 ui/settings_panel.gd:384
+#: systems/quality_detect.gd:139 ui/settings_panel.gd:310 ui/settings_panel.gd:427
 msgid "High"
 msgstr "高"
 
-#: systems/quality_detect.gd:139 ui/settings_panel.gd:272 ui/settings_panel.gd:384
+#: systems/quality_detect.gd:139 ui/settings_panel.gd:310 ui/settings_panel.gd:427
 msgid "Ultra"
 msgstr "超高"
 
@@ -3948,7 +3960,7 @@ msgstr "在CD播放器旁按 %s。给 Juno 升级“音乐”后，在哪儿都�
 msgid "Press %s to play it anywhere."
 msgstr "按 %s，随时随地听这首歌。"
 
-#: systems/tunes.gd:463 systems/tunes.gd:720
+#: systems/tunes.gd:463 systems/tunes.gd:728
 msgid "New CD: %s by %s"
 msgstr "新CD：%s，演奏：%s"
 
@@ -3964,15 +3976,23 @@ msgstr "演奏：%s"
 msgid "by %s, from %s"
 msgstr "演奏：%s，来自%s"
 
-#: systems/tunes.gd:722 ui/glim_panel.gd:67 ui/pause_menu.gd:258
+#: systems/tunes.gd:730
+msgid "New CD found – playing now!"
+msgstr "发现新 CD，正在播放！"
+
+#: systems/tunes.gd:730
+msgid "%s by %s"
+msgstr "%s（%s）"
+
+#: systems/tunes.gd:732 ui/glim_panel.gd:67 ui/pause_menu.gd:258
 msgid "Juno settings"
 msgstr "Juno设置"
 
-#: systems/tunes.gd:722 ui/key_names.gd:15
+#: systems/tunes.gd:732 ui/key_names.gd:15
 msgid "Radio"
 msgstr "收音机"
 
-#: systems/tunes.gd:724
+#: systems/tunes.gd:734
 msgid "Replay anywhere with %s. Juno’s Music upgrade carries other CDs."
 msgstr "按 %s 随时随地重听。升级“音乐”后，Juno 还能带上其他CD。"
 
@@ -4414,7 +4434,7 @@ msgstr "加入队列"
 #: tools/audit_fabricator.gd:240 tools/title_walk.gd:95 tools/title_walk.gd:104
 #: tools/walk_opening_drive.gd:1028 tools/walk_pad_title.gd:115 ui/bench_lists.gd:430
 #: ui/fabricator_panel.gd:456 ui/lumi_builder.gd:198 ui/profile_picker.gd:274
-#: ui/profile_picker.gd:291
+#: ui/profile_picker.gd:291 ui/settings_panel.gd:216
 msgid "Cancel"
 msgstr "取消"
 
@@ -4800,14 +4820,14 @@ msgstr "每隔 %d 秒查看是否有闲置机器人可免费调派。先完成�
 
 #: ui/bench_bots.gd:656 ui/bench_lists.gd:81 ui/bench_lists.gd:82
 #: ui/bench_lists.gd:93 ui/fabricator_panel.gd:297 ui/photo_panel.gd:243
-#: ui/photo_panel.gd:245 ui/photo_panel.gd:283 ui/settings_panel.gd:773
+#: ui/photo_panel.gd:245 ui/photo_panel.gd:283 ui/settings_panel.gd:818
 msgid "On"
 msgstr "开"
 
 #: ui/bench_bots.gd:656 ui/bench_lists.gd:81 ui/bench_lists.gd:93
 #: ui/colorblind_palette.gd:24 ui/fabricator_panel.gd:297 ui/photo_mode.gd:373
 #: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
-#: ui/settings_panel.gd:773
+#: ui/settings_panel.gd:818
 msgid "Off"
 msgstr "关"
 
@@ -4837,7 +4857,7 @@ msgid "This base"
 msgstr "这个基地"
 
 #: ui/bench_lists.gd:11 ui/photo_mode.gd:389 ui/photo_mode.gd:416
-#: ui/settings_panel.gd:898 ui/tunes_picker.gd:326 ui/upgrades_panel.gd:32
+#: ui/settings_panel.gd:943 ui/tunes_picker.gd:326 ui/upgrades_panel.gd:32
 msgid "Lumi"
 msgstr "Lumi"
 
@@ -4965,7 +4985,7 @@ msgstr "剩余"
 msgid "Queued #%d"
 msgstr "排队第 %d 位"
 
-#: ui/bench_lists.gd:431 ui/bench_lists.gd:432 ui/currency_cluster.gd:192
+#: ui/bench_lists.gd:431 ui/bench_lists.gd:432 ui/currency_cluster.gd:215
 msgid "Refund"
 msgstr "退款"
 
@@ -5062,7 +5082,7 @@ msgid "Refill"
 msgstr "补水"
 
 #: ui/builder_panel.gd:21 ui/globe_view.gd:243 ui/hud.gd:665
-#: ui/settings_panel.gd:898 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
+#: ui/settings_panel.gd:943 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr "清理"
 
@@ -5616,11 +5636,11 @@ msgid "Your crews are still tending the worlds below."
 msgstr "你的小队还在照料下方的星球。"
 
 #. {name} is a research; {money} the planet's money by name: Cubes, Glass, Salt, Ice or Ingots.
-#: ui/currency_cluster.gd:199 ui/research_panel.gd:220
+#: ui/currency_cluster.gd:222 ui/research_panel.gd:220
 msgid "{name} cancelled. {money} refunded."
 msgstr "{name} 已取消。{money}已退还。"
 
-#: ui/currency_cluster.gd:311
+#: ui/currency_cluster.gd:336
 msgid "Bale bonus"
 msgstr "捆包奖励"
 
@@ -6313,64 +6333,64 @@ msgstr "%s   放下捆包"
 msgid "%s   workbench"
 msgstr "%s   工作台"
 
-#: ui/key_hints.gd:25
+#: ui/key_hints.gd:22
 msgid "press bale"
 msgstr "压制方块"
 
-#: ui/key_hints.gd:35
+#: ui/key_hints.gd:32
 msgid "map"
 msgstr "地图"
 
-#: ui/key_hints.gd:35
+#: ui/key_hints.gd:32
 msgid "command"
 msgstr "指挥"
 
-#: ui/key_hints.gd:35
+#: ui/key_hints.gd:32
 msgid "lens"
 msgstr "透镜"
 
-#: ui/key_hints.gd:35
+#: ui/key_hints.gd:32
 msgid "goals"
 msgstr "目标"
 
-#: ui/key_hints.gd:35
+#: ui/key_hints.gd:32
 msgid "scoop"
 msgstr "捡"
 
-#: ui/key_hints.gd:35
+#: ui/key_hints.gd:32
 msgid "use"
 msgstr "使用"
 
-#: ui/key_hints.gd:35
+#: ui/key_hints.gd:32
 msgid "drop"
 msgstr "放下"
 
-#: ui/key_hints.gd:36
+#: ui/key_hints.gd:33
 msgid "workbench"
 msgstr "工作台"
 
-#: ui/key_hints.gd:36
+#: ui/key_hints.gd:33
 msgid "photo"
 msgstr "拍照"
 
-#: ui/key_hints.gd:36
+#: ui/key_hints.gd:33
 msgid "jump"
 msgstr "跳"
 
-#: ui/key_hints.gd:150
+#: ui/key_hints.gd:140
 msgid "tools"
 msgstr "工具"
 
-#: ui/key_hints.gd:154 ui/settings_panel.gd:458
+#: ui/key_hints.gd:144 ui/settings_panel.gd:501
 msgid "Hold"
 msgstr "按住"
 
-#: ui/key_names.gd:14
+#: ui/key_names.gd:14 ui/settings_panel.gd:215
 msgid "Confirm"
 msgstr "确认"
 
 #: ui/key_names.gd:14 ui/main_menu.gd:871 ui/profile_picker.gd:50
-#: ui/settings_panel.gd:123 ui/settings_panel.gd:148 ui/world_picker.gd:53
+#: ui/settings_panel.gd:216 ui/world_picker.gd:53
 msgid "Back"
 msgstr "返回"
 
@@ -7037,7 +7057,7 @@ msgstr "火箭飞行期间无法使用拍照模式。"
 msgid "Photo mode isn't available during a cinematic."
 msgstr "过场动画期间无法使用拍照模式。"
 
-#: ui/photo_mode.gd:363 ui/photo_mode.gd:416 ui/settings_panel.gd:444
+#: ui/photo_mode.gd:363 ui/photo_mode.gd:416 ui/settings_panel.gd:487
 msgid "Camera"
 msgstr "相机"
 
@@ -7045,7 +7065,7 @@ msgstr "相机"
 msgid "Mode"
 msgstr "模式"
 
-#: ui/photo_mode.gd:365 ui/settings_panel.gd:452
+#: ui/photo_mode.gd:365 ui/settings_panel.gd:495
 msgid "Field of view"
 msgstr "视野"
 
@@ -7543,320 +7563,332 @@ msgstr "游戏"
 msgid "Accessibility"
 msgstr "辅助功能"
 
-#: ui/settings_panel.gd:63
+#: ui/settings_panel.gd:66
 msgid "SETTINGS"
 msgstr "设置"
 
-#: ui/settings_panel.gd:66
+#: ui/settings_panel.gd:69
 msgid "{ui_tab_prev}{ui_tab_next}  switch tabs     {ui_cancel}  back"
 msgstr "{ui_tab_prev}{ui_tab_next}  切换页面     {ui_cancel}  返回"
 
-#: ui/settings_panel.gd:70 ui/system_map.gd:888
+#: ui/settings_panel.gd:73 ui/system_map.gd:888
 msgid "{ui_cancel}  back"
 msgstr "{ui_cancel}  返回"
 
-#: ui/settings_panel.gd:118
+#: ui/settings_panel.gd:214
+msgid "Reset %s?"
+msgstr "重置%s？"
+
+#: ui/settings_panel.gd:214
 msgid "Changes are saved automatically."
 msgstr "更改会自动保存。"
 
-#: ui/settings_panel.gd:272 ui/settings_panel.gd:384
-msgid "Quality preset"
-msgstr "画质预设"
-
-#: ui/settings_panel.gd:273 ui/settings_panel.gd:401
-msgid "Fullscreen"
-msgstr "全屏"
-
-#: ui/settings_panel.gd:279
-msgid "Look speed"
-msgstr "视角速度"
-
-#: ui/settings_panel.gd:289 ui/settings_panel.gd:638
-msgid "System default"
-msgstr "跟随系统"
-
-#: ui/settings_panel.gd:290 ui/settings_panel.gd:635 ui/settings_panel.gd:639
-msgid "Language"
-msgstr "语言"
-
-#: ui/settings_panel.gd:295
-msgid "More settings  (sound, graphics, controls, accessibility)"
-msgstr "更多设置  （声音、画面、操作、辅助功能）"
-
-#: ui/settings_panel.gd:303
-msgid "Everything else"
-msgstr "其他全部"
-
-#: ui/settings_panel.gd:348
-msgid "Sound effects"
-msgstr "音效"
-
-#: ui/settings_panel.gd:352
-msgid "Reward sounds"
-msgstr "奖励音效"
-
-#: ui/settings_panel.gd:356
-msgid "Wind and animals"
-msgstr "风声和动物"
-
-#: ui/settings_panel.gd:362
-msgid "Volume"
-msgstr "音量"
-
-#: ui/settings_panel.gd:370 ui/settings_panel.gd:644
-msgid "Interface"
-msgstr "界面"
-
-#: ui/settings_panel.gd:377
-msgid "Rendering"
-msgstr "渲染"
-
-#: ui/settings_panel.gd:378
-msgid "Low drops GI and fog; Ultra adds reflections."
-msgstr "低：关闭全局光照和雾；超高：增加反射。"
-
-#: ui/settings_panel.gd:379
-msgid "This renderer always uses the Low preset."
-msgstr "此渲染器始终使用“低”预设。"
-
-#: ui/settings_panel.gd:381
-msgid "Detected: %s for %s. "
-msgstr "检测到：%s，适用于 %s。"
-
-#: ui/settings_panel.gd:382
-msgid "Your choice (hardware: %s). "
-msgstr "你的选择（硬件：%s）。"
-
-#: ui/settings_panel.gd:383
-msgid "Low drops GI, fog and shadows detail; Ultra adds reflections."
-msgstr "低：关闭全局光照、雾和阴影细节；超高：增加反射。"
-
-#: ui/settings_panel.gd:389
-msgid "Renderer"
-msgstr "渲染器"
-
-#: ui/settings_panel.gd:389
-msgid "Standard (Forward+)"
-msgstr "标准（Forward+）"
-
-#: ui/settings_panel.gd:389
-msgid "Light (Mobile)"
-msgstr "轻量（Mobile）"
-
-#: ui/settings_panel.gd:391
-msgid "Light suits older integrated graphics. Takes effect after restarting the game (now: %s)."
-msgstr "轻量适合较旧的集成显卡。重启游戏后生效（当前：%s）。"
-
-#: ui/settings_panel.gd:397
-msgid "Render scale"
-msgstr "渲染缩放"
-
-#: ui/settings_panel.gd:399
-msgid "Lower renders 3D at a smaller size; the interface stays sharp."
-msgstr "调低会以较小尺寸渲染 3D；界面保持清晰。"
-
-#: ui/settings_panel.gd:400
-msgid "Display"
-msgstr "显示"
-
-#: ui/settings_panel.gd:404
-msgid "V-Sync"
-msgstr "垂直同步"
-
-#: ui/settings_panel.gd:410 ui/settings_panel.gd:439
-msgid "Bindings"
-msgstr "按键绑定"
-
-#: ui/settings_panel.gd:413
-msgid "ACTION   (select a binding to rebind it)"
-msgstr "操作   （选择一个绑定来重新设置）"
-
-#: ui/settings_panel.gd:416
-msgid "KEYBOARD / MOUSE"
-msgstr "键盘 / 鼠标"
-
-#: ui/settings_panel.gd:416
-msgid "CONTROLLER"
-msgstr "手柄"
-
-#: ui/settings_panel.gd:432
+#: ui/settings_panel.gd:215
 msgid "Reset to defaults"
 msgstr "恢复默认"
 
-#: ui/settings_panel.gd:439
+#: ui/settings_panel.gd:310 ui/settings_panel.gd:427
+msgid "Quality preset"
+msgstr "画质预设"
+
+#: ui/settings_panel.gd:311 ui/settings_panel.gd:444
+msgid "Fullscreen"
+msgstr "全屏"
+
+#: ui/settings_panel.gd:317
+msgid "Look speed"
+msgstr "视角速度"
+
+#: ui/settings_panel.gd:327 ui/settings_panel.gd:681
+msgid "System default"
+msgstr "跟随系统"
+
+#: ui/settings_panel.gd:328 ui/settings_panel.gd:678 ui/settings_panel.gd:682
+msgid "Language"
+msgstr "语言"
+
+#: ui/settings_panel.gd:333
+msgid "More settings  (sound, graphics, controls, accessibility)"
+msgstr "更多设置  （声音、画面、操作、辅助功能）"
+
+#: ui/settings_panel.gd:341
+msgid "Everything else"
+msgstr "其他全部"
+
+#: ui/settings_panel.gd:391
+msgid "Sound effects"
+msgstr "音效"
+
+#: ui/settings_panel.gd:395
+msgid "Reward sounds"
+msgstr "奖励音效"
+
+#: ui/settings_panel.gd:399
+msgid "Wind and animals"
+msgstr "风声和动物"
+
+#: ui/settings_panel.gd:405
+msgid "Volume"
+msgstr "音量"
+
+#: ui/settings_panel.gd:413 ui/settings_panel.gd:687
+msgid "Interface"
+msgstr "界面"
+
+#: ui/settings_panel.gd:420
+msgid "Rendering"
+msgstr "渲染"
+
+#: ui/settings_panel.gd:421
+msgid "Low drops GI and fog; Ultra adds reflections."
+msgstr "低：关闭全局光照和雾；超高：增加反射。"
+
+#: ui/settings_panel.gd:422
+msgid "This renderer always uses the Low preset."
+msgstr "此渲染器始终使用“低”预设。"
+
+#: ui/settings_panel.gd:424
+msgid "Detected: %s for %s. "
+msgstr "检测到：%s，适用于 %s。"
+
+#: ui/settings_panel.gd:425
+msgid "Your choice (hardware: %s). "
+msgstr "你的选择（硬件：%s）。"
+
+#: ui/settings_panel.gd:426
+msgid "Low drops GI, fog and shadows detail; Ultra adds reflections."
+msgstr "低：关闭全局光照、雾和阴影细节；超高：增加反射。"
+
+#: ui/settings_panel.gd:432
+msgid "Renderer"
+msgstr "渲染器"
+
+#: ui/settings_panel.gd:432
+msgid "Standard (Forward+)"
+msgstr "标准（Forward+）"
+
+#: ui/settings_panel.gd:432
+msgid "Light (Mobile)"
+msgstr "轻量（Mobile）"
+
+#: ui/settings_panel.gd:434
+msgid "Light suits older integrated graphics. Takes effect after restarting the game (now: %s)."
+msgstr "轻量适合较旧的集成显卡。重启游戏后生效（当前：%s）。"
+
+#: ui/settings_panel.gd:440
+msgid "Render scale"
+msgstr "渲染缩放"
+
+#: ui/settings_panel.gd:442
+msgid "Lower renders 3D at a smaller size; the interface stays sharp."
+msgstr "调低会以较小尺寸渲染 3D；界面保持清晰。"
+
+#: ui/settings_panel.gd:443
+msgid "Display"
+msgstr "显示"
+
+#: ui/settings_panel.gd:447
+msgid "V-Sync"
+msgstr "垂直同步"
+
+#: ui/settings_panel.gd:453 ui/settings_panel.gd:482
+msgid "Bindings"
+msgstr "按键绑定"
+
+#: ui/settings_panel.gd:456
+msgid "ACTION   (select a binding to rebind it)"
+msgstr "操作   （选择一个绑定来重新设置）"
+
+#: ui/settings_panel.gd:459
+msgid "KEYBOARD / MOUSE"
+msgstr "键盘 / 鼠标"
+
+#: ui/settings_panel.gd:459
+msgid "CONTROLLER"
+msgstr "手柄"
+
+#: ui/settings_panel.gd:475
+msgid "Reset bindings"
+msgstr "重置按键"
+
+#: ui/settings_panel.gd:482
 msgid "Restore every key and controller binding."
 msgstr "恢复所有键盘和手柄绑定。"
 
-#: ui/settings_panel.gd:441
+#: ui/settings_panel.gd:484
 msgid "Button prompts"
 msgstr "按键图标"
 
-#: ui/settings_panel.gd:443
+#: ui/settings_panel.gd:486
 msgid "Controller art: Automatic follows the connected pad."
 msgstr "手柄图标：“自动”会跟随已连接的手柄。"
 
-#: ui/settings_panel.gd:445
+#: ui/settings_panel.gd:488
 msgid "Mouse sensitivity"
 msgstr "鼠标灵敏度"
 
-#: ui/settings_panel.gd:448
+#: ui/settings_panel.gd:491
 msgid "Stick look speed"
 msgstr "摇杆视角速度"
 
-#: ui/settings_panel.gd:451
+#: ui/settings_panel.gd:494
 msgid "Invert look Y"
 msgstr "反转 Y 轴视角"
 
-#: ui/settings_panel.gd:455
+#: ui/settings_panel.gd:498
 msgid "Mouse smoothing"
 msgstr "鼠标平滑"
 
-#: ui/settings_panel.gd:456
+#: ui/settings_panel.gd:499
 msgid "Eases mouse look over a few frames."
 msgstr "在几帧内平滑鼠标视角。"
 
-#: ui/settings_panel.gd:457
+#: ui/settings_panel.gd:500
 msgid "Scooping"
 msgstr "铲取"
 
-#: ui/settings_panel.gd:458
+#: ui/settings_panel.gd:501
 msgid "Scoop button"
 msgstr "铲取按键"
 
-#: ui/settings_panel.gd:458
+#: ui/settings_panel.gd:501
 msgid "Toggle"
 msgstr "切换"
 
-#: ui/settings_panel.gd:499
+#: ui/settings_panel.gd:542
 msgid "press a button…"
 msgstr "请按一个按钮…"
 
-#: ui/settings_panel.gd:499
+#: ui/settings_panel.gd:542
 msgid "press a key…"
 msgstr "请按一个键…"
 
-#: ui/settings_panel.gd:531
+#: ui/settings_panel.gd:574
 msgid "Conflict: %s is used by both %s and %s."
 msgstr "冲突：%s 同时被 %s 和 %s 使用。"
 
-#: ui/settings_panel.gd:647
+#: ui/settings_panel.gd:690
+msgid "Show control hints"
+msgstr "显示操作提示"
+
+#: ui/settings_panel.gd:692
 msgid "HUD"
 msgstr "HUD"
 
-#: ui/settings_panel.gd:647
+#: ui/settings_panel.gd:692
 msgid "Minimal"
 msgstr "精简"
 
-#: ui/settings_panel.gd:647
+#: ui/settings_panel.gd:692
 msgid "Hidden"
 msgstr "隐藏"
 
-#: ui/settings_panel.gd:648
+#: ui/settings_panel.gd:693
 msgid "Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."
 msgstr "精简：几秒后淡出额外信息。隐藏：只保留提示和消息。"
 
-#: ui/settings_panel.gd:655
+#: ui/settings_panel.gd:700
 msgid "Text"
 msgstr "文字"
 
-#: ui/settings_panel.gd:660
+#: ui/settings_panel.gd:705
 msgid "Text size"
 msgstr "文字大小"
 
-#: ui/settings_panel.gd:661
+#: ui/settings_panel.gd:706
 msgid "Larger text everywhere: menus, HUD, cards and subtitles."
 msgstr "放大所有文字：菜单、HUD、卡片和字幕。"
 
-#: ui/settings_panel.gd:667
+#: ui/settings_panel.gd:712
 msgid "Interface scale"
 msgstr "界面缩放"
 
-#: ui/settings_panel.gd:669
+#: ui/settings_panel.gd:714
 msgid "Size of menus, HUD and subtitles."
 msgstr "菜单、HUD 和字幕的大小。"
 
-#: ui/settings_panel.gd:670 ui/settings_panel.gd:671
+#: ui/settings_panel.gd:715 ui/settings_panel.gd:716
 msgid "Subtitles"
 msgstr "字幕"
 
-#: ui/settings_panel.gd:672
+#: ui/settings_panel.gd:717
 msgid "WREN's lines and story captions, with the speaker's name."
 msgstr "WREN 的台词和剧情字幕，并显示说话者的名字。"
 
-#: ui/settings_panel.gd:673
+#: ui/settings_panel.gd:718
 msgid "Subtitle size"
 msgstr "字幕大小"
 
-#: ui/settings_panel.gd:673
+#: ui/settings_panel.gd:718
 msgid "Small"
 msgstr "小"
 
-#: ui/settings_panel.gd:673
+#: ui/settings_panel.gd:718
 msgid "Large"
 msgstr "大"
 
-#: ui/settings_panel.gd:673
+#: ui/settings_panel.gd:718
 msgid "Extra large"
 msgstr "特大"
 
-#: ui/settings_panel.gd:675
+#: ui/settings_panel.gd:720
 msgid "Subtitle backing"
 msgstr "字幕背景"
 
-#: ui/settings_panel.gd:675 data/style_parts.json:options.head[none].name data/style_parts.json:options.shoulders[none].name
+#: ui/settings_panel.gd:720 data/style_parts.json:options.head[none].name data/style_parts.json:options.shoulders[none].name
 #: data/style_parts.json:options.held[none].name data/style_parts.json:options.companion[none].name
 msgid "None"
 msgstr "无"
 
-#: ui/settings_panel.gd:675
+#: ui/settings_panel.gd:720
 msgid "Soft"
 msgstr "半透明"
 
-#: ui/settings_panel.gd:675
+#: ui/settings_panel.gd:720
 msgid "Solid"
 msgstr "不透明"
 
-#: ui/settings_panel.gd:676
+#: ui/settings_panel.gd:721
 msgid "The dark band behind subtitle text."
 msgstr "字幕文字后面的深色底条。"
 
-#: ui/settings_panel.gd:678
+#: ui/settings_panel.gd:723
 msgid "Colour"
 msgstr "颜色"
 
-#: ui/settings_panel.gd:679
+#: ui/settings_panel.gd:724
 msgid "Colour-blind mode"
 msgstr "色盲模式"
 
-#: ui/settings_panel.gd:680
+#: ui/settings_panel.gd:725
 msgid "Changes the interface's red, green and amber to colours your eyes can tell apart."
 msgstr "把界面中的红、绿和琥珀色换成你能分清的颜色。"
 
-#: ui/settings_panel.gd:682
+#: ui/settings_panel.gd:727
 msgid "Motion"
 msgstr "动态效果"
 
-#: ui/settings_panel.gd:683
+#: ui/settings_panel.gd:728
 msgid "Reduced motion"
 msgstr "减少动态效果"
 
-#: ui/settings_panel.gd:684
+#: ui/settings_panel.gd:729
 msgid "No screen flashes, shaking or flicker; a steadier camera."
 msgstr "无闪屏、震动和闪烁；镜头更平稳。"
 
-#: ui/settings_panel.gd:685
+#: ui/settings_panel.gd:730
 msgid "Camera shake"
 msgstr "镜头晃动"
 
-#: ui/settings_panel.gd:869
+#: ui/settings_panel.gd:914
 msgid "WREN"
 msgstr "WREN"
 
-#: ui/settings_panel.gd:898
+#: ui/settings_panel.gd:943
 msgid "Next step"
 msgstr "下一步"
 
-#: ui/settings_panel.gd:898
+#: ui/settings_panel.gd:943
 msgid "Can't / danger"
 msgstr "不可 / 危险"
 
@@ -14134,8 +14166,8 @@ msgid "Rebuild the base to level 2"
 msgstr "把基地重建到 2 级"
 
 #: data/objectives.json:objectives[base2].desc
-msgid "Workbench, Upgrades tab. The Workshop adds robot slots and raises scale payouts."
-msgstr "打开工作台的升级页。建造工坊能增加机器人名额，提高在秤上出售捆包的收益。"
+msgid "Upgrade the Workshop for more bots and bigger payouts."
+msgstr "升级工坊，增加机器人名额和收益。"
 
 #: data/objectives.json:objectives[base2].lines
 msgid "Choose the Workshop at the workbench to upgrade the base."

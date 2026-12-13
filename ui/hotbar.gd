@@ -659,7 +659,7 @@ func _press_cue() -> bool:
 	return _perfect_age < 1.0 and _in_band() and _player_has_control() \
 		and not patch.cine_hold and patch._cubing <= 0.0 and (patch.input as PlayerInput)._fresh() \
 		and Pace.baler_unlocked() and not Pace.automatic_press() \
-		and PromptGlyph.has_binding("cube", Settings.last_input_pad) \
+		and not Settings.bale_bindings().is_empty() \
 		and (_same_press_load() or patch._scoop_timer >= PRESS_LEAD_S \
 			or not patch.compartment.can_accept(patch.capacity()) or not patch.input.scoop_held())
 
@@ -674,11 +674,28 @@ func _same_press_load() -> bool:
 	return _press_visible and patch._scoop_timer > 0.0 and is_equal_approx(_offered_fill, patch.compartment.reserved_fill())
 
 
-## A long interaction can leave the label several hundred pixels wide.
-## Only the centred key and check need to clear the radio and music.
+const PRESS_GAP := 10.0
+
+
+static func _press_badges() -> Array[Dictionary]:
+	var badges: Array[Dictionary] = []
+	for ev: InputEvent in Settings.bale_bindings():
+		var spec := PadGlyphs.badge(ev)
+		spec["width"] = PromptGlyph.badge_w(spec, 15)
+		badges.append(spec)
+	return badges
+
+
+static func _press_width(badges: Array[Dictionary]) -> float:
+	var width := 0.0
+	for badge: Dictionary in badges:
+		width += float(badge.width) + (PRESS_GAP if width > 0.0 else 0.0)
+	return width
+
+
+## Only the centred controls and check need to clear the radio and music.
 static func _short_press_rect(canvas: Control) -> Rect2:
-	var spec := PromptGlyph.spec_for("cube", Settings.last_input_pad)
-	var half := Vector2(PromptGlyph.badge_w(spec, 15) * 0.5 + 3.0 + PRESS_RADIUS, PRESS_RADIUS)
+	var half := Vector2(_press_width(_press_badges()) * 0.5 + 3.0 + PRESS_RADIUS, PRESS_RADIUS)
 	return Rect2((canvas.size * 0.5).round() - half, half * 2.0)
 
 
@@ -734,14 +751,24 @@ static func _draw_check(canvas: Control, center: Vector2, ink: Color) -> void:
 func _draw_press_cue(canvas: Control, center: Vector2, left: float) -> void:
 	if not _press_cue():
 		return
-	var spec := PromptGlyph.spec_for("cube", Settings.last_input_pad)
-	var w := PromptGlyph.badge_w(spec, 15)
+	var badges := _press_badges()
+	var w := _press_width(badges)
+	if badges.size() > 1 and center.x - w - 16.0 < left:
+		badges.pop_back()
+		w = _press_width(badges)
 	var h := float(PromptGlyph.badge_h(15))
 	var pos := (center - Vector2(w + 16.0, h * 0.5)).round()
 	if pos.x >= left:
 		# Keep the white reservation line clear of the mouse button and key text.
 		canvas.draw_rect(Rect2(pos.x - 2.0, center.y - 3.0, w + 4.0, 6.0), Color(PANEL, 1.0))
-		PromptGlyph.draw_badge(canvas, Rect2(pos, Vector2(w, h)), spec, Color.WHITE, PromptGlyph.inner_px(15))
+		for i: int in badges.size():
+			if i > 0:
+				var slash := Vector2(pos.x + PRESS_GAP * 0.5, center.y)
+				canvas.draw_line(slash + Vector2(-2, 5), slash + Vector2(2, -5), Color.WHITE, 1.5, true)
+				pos.x += PRESS_GAP
+			var width := float(badges[i].width)
+			PromptGlyph.draw_badge(canvas, Rect2(pos, Vector2(width, h)), badges[i], Color.WHITE, PromptGlyph.inner_px(15))
+			pos.x += width
 	# Letting go freezes the load. Only a running scoop has a next bite.
 	if not Settings.reduced_motion and patch._scoop_timer > 0.0 and patch.compartment.can_accept(patch.capacity()):
 		var window := float(Economy.cube_rules.get("perfect_window_s", 0.74))

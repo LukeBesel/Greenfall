@@ -124,7 +124,7 @@ func test_fresh_bale_teaches_pickup_instead_of_another_empty_press() -> void:
 				GameState.stats.perfect_cubes = perfect
 				var lesson := Objectives.texts(_card.current())[1]
 				assert_string_contains(lesson, "[%s]" % Settings.glyph("interact"))
-				assert_false(lesson.contains("[%s]" % Settings.glyph("cube")))
+				assert_false(lesson.contains("[%s]" % Settings.bale_prompt()))
 				assert_eq(lesson.contains("40"), perfect == 1)
 	Settings.last_input_pad = pad
 	TranslationServer.set_locale(locale)

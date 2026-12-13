@@ -1674,7 +1674,7 @@ func test_pressing_in_the_field_keeps_juno_and_the_marker_on_the_block() -> void
 	assert_eq(o.guide_target(), w.depot.global_position, "loose trash still goes to the bin")
 	GameState.upgrades[Pace.UP_BALER] = 1
 	o.situation = o.situation_hint()
-	assert_string_contains(o.situation, Settings.glyph("cube"))
+	assert_string_contains(o.situation, Settings.bale_prompt())
 	assert_false(o.needs_home())
 	assert_eq(o.waypoint_target(), w.field.hex_center(0))
 	assert_eq(o.guide_target(), w.field.hex_center(0))

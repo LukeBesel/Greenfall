@@ -25,6 +25,9 @@ var _pages: Array[VBoxContainer] = []
 var _tab: int = 0
 var _scroll: ScrollContainer
 var _back: Button
+var _reset: Button
+var _footer_note: Label
+var _confirm_reset := false
 var _panel: PanelContainer
 ## action -> [keyboard Button, pad Button]
 var _bind_buttons: Dictionary = {}
@@ -115,14 +118,19 @@ func _ready() -> void:
 
 	var foot := HBoxContainer.new()
 	vb.add_child(foot)
-	var saved := UITheme.label(tr("Changes are saved automatically."), 13, UITheme.MUTED)
-	saved.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	saved.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	foot.add_child(saved)
+	_footer_note = UITheme.label("", 13, UITheme.MUTED)
+	_footer_note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_footer_note.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_footer_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	foot.add_child(_footer_note)
+	_reset = Button.new()
+	_reset.custom_minimum_size = Vector2(150, 44)
+	_reset.pressed.connect(_reset_pressed)
+	UITheme.juice(_reset)
+	foot.add_child(_reset)
 	_back = Button.new()
-	_back.text = tr("Back")
 	_back.custom_minimum_size = Vector2(150, 44)
-	_back.pressed.connect(close_panel)
+	_back.pressed.connect(_back_pressed)
 	UITheme.juice(_back)
 	foot.add_child(_back)
 	_tab_buttons[0].button_pressed = true
@@ -145,7 +153,6 @@ func _relocalize() -> void:
 	_build_all()
 	for i: int in TABS.size():
 		_tab_buttons[i].text = tr(TABS[i]).to_upper()
-	_back.text = tr("Back")
 	_show_tab(_tab)
 	for c: Node in _pages[_tab].find_children("*", "Button", true, false):
 		if (c as Control).has_meta("row_ctl"):
@@ -194,6 +201,7 @@ func close_panel() -> void:
 	if not is_open:
 		return
 	_end_capture()
+	_reset_prompt(false)
 	is_open = false
 	_apply_quality_now()  # [v1menu]
 	Settings.save_settings()
@@ -201,11 +209,41 @@ func close_panel() -> void:
 	closed.emit()
 
 
+func _reset_prompt(confirm: bool) -> void:
+	_confirm_reset = confirm
+	_footer_note.text = tr("Reset %s?") % tr(TABS[_tab]) if confirm else tr("Changes are saved automatically.")
+	_reset.text = tr("Confirm") if confirm else tr("Reset to defaults")
+	_back.text = tr("Cancel") if confirm else tr("Back")
+
+
+func _reset_pressed() -> void:
+	_end_capture()
+	if not _confirm_reset:
+		_reset_prompt(true)
+		return
+	if TABS[_tab] in ["Basics", "Graphics"]:
+		if _quality_timer:
+			_quality_timer.stop()
+		_quality_applied = -1
+	Settings.reset_tab(TABS[_tab])
+	_relocalize()  # Also refresh shared sliders, bindings and translated option lists.
+	_reset.grab_focus()
+	Audio.play("click", 0.9, -8.0)
+
+
+func _back_pressed() -> void:
+	if _confirm_reset:
+		_reset_prompt(false)
+		_reset.grab_focus()
+	else:
+		close_panel()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_open:
 		return
 	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause"):
-		close_panel()
+		_back_pressed()
 		get_viewport().set_input_as_handled()
 	elif _more and (event.is_action_pressed("ui_tab_next") or event.is_action_pressed("ui_tab_prev")):  # [v6screens] Basics alone has no tab row to switch
 		var step: int = 1 if event.is_action_pressed("ui_tab_next") else -1
@@ -310,13 +348,14 @@ func _show_tab(i: int) -> void:
 			c.queue_free()
 		[_build_basics, _build_audio, _build_graphics, _build_controls, _build_gameplay, _build_access][i].call(_pages[i])
 	_tab = i
+	_reset_prompt(false)
 	for p: int in _pages.size():
 		_pages[p].visible = p == i
 	_scroll.scroll_vertical = 0
 	_link_focus()
 
 
-## Vertical focus chain: tabs -> rows of the visible page -> Back.
+## Vertical focus chain: tabs -> rows of the visible page -> reset -> Back.
 func _link_focus() -> void:
 	var focusables: Array[Control] = []
 	for c: Node in _pages[_tab].find_children("*", "Control", true, false):
@@ -332,8 +371,12 @@ func _link_focus() -> void:
 	for k: int in focusables.size():
 		var c: Control = focusables[k]
 		c.focus_neighbor_top = c.get_path_to(tab_btn if k == 0 else focusables[k - 1])
-		c.focus_neighbor_bottom = c.get_path_to(_back if k == focusables.size() - 1 else focusables[k + 1])
-	_back.focus_neighbor_top = _back.get_path_to(last)
+		c.focus_neighbor_bottom = c.get_path_to(_reset if k == focusables.size() - 1 else focusables[k + 1])
+	_reset.focus_neighbor_top = _reset.get_path_to(last)
+	_reset.focus_neighbor_bottom = _reset.get_path_to(_back)
+	_reset.focus_neighbor_right = _reset.get_path_to(_back)
+	_back.focus_neighbor_left = _back.get_path_to(_reset)
+	_back.focus_neighbor_top = _back.get_path_to(_reset)
 	_back.focus_neighbor_bottom = _back.get_path_to(tab_btn if _more else first)
 
 
@@ -429,7 +472,7 @@ func _build_controls(p: VBoxContainer) -> void:
 	_bind_warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	p.add_child(_bind_warning)
 	var reset := _value_button()
-	reset.text = tr("Reset to defaults")
+	reset.text = tr("Reset bindings")
 	reset.pressed.connect(func() -> void:
 		_end_capture()
 		Settings.reset_bindings()
@@ -644,6 +687,8 @@ func _build_gameplay(p: VBoxContainer) -> void:
 	_section(p, tr("Interface"))
 	# [v6screens] No "Number format" (the HUD, the workbench and the map never used it) and no
 	# "Best-value tags" (the workbench lists have no upgrade cards to tag): options that did nothing.
+	_toggle(p, tr("Show control hints"), Settings.show_control_hints, func(on: bool) -> void:
+		Settings.show_control_hints = on)
 	_cycler(p, tr("HUD"), [tr("Full"), tr("Minimal"), tr("Hidden")], Settings.hud_mode, func(i: int) -> void:  # [hud]
 		Settings.hud_mode = i, tr("Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."))
 
