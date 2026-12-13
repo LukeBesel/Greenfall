@@ -1,0 +1,47 @@
+[check] stack_works hub 4 state live: woken false, level 1, yard yes
+[check] stack_works chain step 'robot': 1 Scoopie(s) spawned at the hub (SIMULATED)
+[check] stack_works E at the console: prompt 'E   Wake the Tall Stack  (600 cubes  ·  30 parts)', woke true, level 2
+[check] stack_works console+0.3s:   between the eye and the landmark 3 m up its foot: mesh Slice/Globe/Sites/HubSite4/Site_ruin_block_4/Content/VerdanceSite_ruin_block/Dressing/Base/Landmark/Body | ArrayMesh | made by hub_landmark_node.gd (Landmark), street_dressing.gd (Dressing), verdance_site.gd (VerdanceSite_ruin_block), site_prefab.gd (Site_ruin_block_4) | at 0.84 of the way [Landmark-local (0.71, 3.03, 1.94)]
+[check] stack_works console+0.3s:   between the eye and the landmark 3 m up its foot: mesh Slice/Globe/Sites/HubSite4/Site_ruin_block_4/Content/VerdanceSite_ruin_block/Dressing/Base/Landmark/AsleepBody | ArrayMesh | made by hub_landmark_node.gd (Landmark), street_dressing.gd (Dressing), verdance_site.gd (VerdanceSite_ruin_block), site_prefab.gd (Site_ruin_block_4) | at 0.84 of the way [Landmark-local (0.72, 3.03, 1.95)]
+[check] stack_works console+0.3s: screen 1280x1280, landmark 27.3 m tall: foot (640, 538) in frame at 0.42 of the height, middle (626, -1151) above the frame at -0.90 of the height, top (577, -6903) above the frame at -5.39 of the height, console (498, 735) in frame at 0.57 of the height; hub card at [P: (489.0, 64.0), S: (302.0, 61.0)]
+[check] stack_works console+0.3s: E point why='building' escapes=false, open ground 1.5 m off, Lumi stood 0.0 m from it (1.5 m from the E point), prompt '', camera arm 6.2 m
+[check] stack_works   'building' at site-local (-14.06, -41.52): furniture prop_rects rect [P: (-15.64, -45.76613), S: (1.78, 4.3)] (grown 1.0 m)
+[check] stack_works console+2.0s:   between the eye and the landmark 3 m up its foot: mesh Slice/Globe/Sites/HubSite4/Site_ruin_block_4/Content/VerdanceSite_ruin_block/Dressing/Base/Landmark/Body | ArrayMesh | made by hub_landmark_node.gd (Landmark), street_dressing.gd (Dressing), verdance_site.gd (VerdanceSite_ruin_block), site_prefab.gd (Site_ruin_block_4) | at 0.84 of the way [Landmark-local (0.71, 3.03, 1.94)]
+[check] stack_works console+2.0s: screen 1280x1280, landmark 27.3 m tall: foot (640, 538) in frame at 0.42 of the height, middle (626, -1151) above the frame at -0.90 of the height, top (577, -6903) above the frame at -5.39 of the height, console (498, 735) in frame at 0.57 of the height; hub card at [P: (489.0, 64.0), S: (302.0, 61.0)]
+[check] stack_works console+2.0s: E point why='building' escapes=false, open ground 1.5 m off, Lumi stood 0.0 m from it (1.5 m from the E point), prompt '', camera arm 6.2 m
+[check] stack_works   'building' at site-local (-14.06, -41.52): furniture prop_rects rect [P: (-15.64, -45.76613), S: (1.78, 4.3)] (grown 1.0 m)
+[check] stack_works console+5.0s:   between the eye and the landmark 3 m up its foot: mesh Slice/Globe/Sites/HubSite4/Site_ruin_block_4/Content/VerdanceSite_ruin_block/Dressing/Base/Landmark/Body | ArrayMesh | made by hub_landmark_node.gd (Landmark), street_dressing.gd (Dressing), verdance_site.gd (VerdanceSite_ruin_block), site_prefab.gd (Site_ruin_block_4) | at 0.84 of the way [Landmark-local (0.71, 3.03, 1.94)]
+[check] stack_works console+5.0s: screen 1280x1280, landmark 27.3 m tall: foot (640, 538) in frame at 0.42 of the height, middle (626, -1151) above the frame at -0.90 of the height, top (577, -6903) above the frame at -5.39 of the height, console (498, 735) in frame at 0.57 of the height; hub card at [P: (489.0, 64.0), S: (302.0, 61.0)]
+[check] stack_works console+5.0s: E point why='building' escapes=false, open ground 1.5 m off, Lumi stood 0.0 m from it (1.5 m from the E point), prompt '', camera arm 6.2 m
+[check] stack_works   'building' at site-local (-14.06, -41.52): furniture prop_rects rect [P: (-15.64, -45.76613), S: (1.78, 4.3)] (grown 1.0 m)
+[check] stack_works census now: woken true, level 2, built bench,bot_bay, robots 1 [Bolt-0 scoopie t0 work], cubes 0.00, parts 400.00
+[check] stack_works dressing: landmark smokestack centre (-16.74, -46.65), foot radius 7.30, E point (-14.06, -41.52) 5.79 m from the centre; Lumi (-12.58, -41.27), eye (-9.00, -36.68, 3.18 up)
+[check] stack_works dressing:   solid Base/@StaticBody3D@8990 box (4.7, 4.4, 4.7) at (-16.74, -46.65, 2.20): 0.00 m from the landmark's centre, 5.79 m from the E point, layer 32
+[check] stack_works dressing:   solid Base/@StaticBody3D@8990 box (4.2, 4.0, 3.9) at (-12.04, -48.36, 2.00): 5.00 m from the landmark's centre, 7.13 m from the E point, layer 32
+[check] stack_works dressing:   solid Base/@StaticBody3D@8990 box (3.0, 4.4, 3.0) at (-20.76, -44.12, 2.20): 4.75 m from the landmark's centre, 7.18 m from the E point, layer 32
+[check] stack_works dressing:   solid Base/@StaticBody3D@8990 box (1.1, 1.4, 0.7) at (-14.43, -42.67, 0.70): 4.61 m from the landmark's centre, 1.20 m from the E point, layer 32
+[check] stack_works console:   between the eye and the landmark 3 m up its foot: mesh Slice/Globe/Sites/HubSite4/Site_ruin_block_4/Content/VerdanceSite_ruin_block/Dressing/Base/Landmark/Body | ArrayMesh | made by hub_landmark_node.gd (Landmark), street_dressing.gd (Dressing), verdance_site.gd (VerdanceSite_ruin_block), site_prefab.gd (Site_ruin_block_4) | at 0.84 of the way [Landmark-local (0.71, 3.03, 1.94)]
+[check] stack_works console: screen 1280x1280, landmark 27.3 m tall: foot (640, 538) in frame at 0.42 of the height, middle (626, -1151) above the frame at -0.90 of the height, top (577, -6903) above the frame at -5.39 of the height, console (498, 735) in frame at 0.57 of the height; hub card at [P: (489.0, 64.0), S: (302.0, 61.0)]
+[check] stack_works console: E point why='building' escapes=false, open ground 1.5 m off, Lumi stood 0.0 m from it (1.5 m from the E point), prompt '', camera arm 6.2 m
+[check] stack_works   'building' at site-local (-14.06, -41.52): furniture prop_rects rect [P: (-15.64, -45.76613), S: (1.78, 4.3)] (grown 1.0 m)
+[check] stack_works bin: E point why='solid' escapes=false, open ground 1.5 m off, Lumi stood 0.0 m from it (1.5 m from the E point), prompt '', camera arm 6.2 m
+[check] stack_works   'solid' at the E point: Slice/OrbitSites/FarYard/FarYard_4/Depot/@Node3D@9431/BinBody layer 1, shape #0 @CollisionShape3D@9433 box (0.96, 1.25, 1.02) at body-local (0.0, 0.625, 0.0)
+[check] stack_works bench: E point why='' escapes=true, open ground 0.0 m off, Lumi stood 0.0 m from it (0.0 m from the E point), prompt '', camera arm 6.2 m
+[check] stack_works bench: built, SliceOrbit.near_bench() true (bench_position 1.7 m from Lumi)
+[check] stack_works locker: E point why='' escapes=true, open ground 0.0 m off, Lumi stood 0.0 m from it (0.0 m from the E point), prompt 'E   Build here: Locker  (600 cubes  ·  120 parts)', camera arm 6.2 m
+[check] stack_works bot_bay: E point why='' escapes=true, open ground 0.0 m off, Lumi stood 0.0 m from it (0.0 m from the E point), prompt 'E   open the Bot Bay', camera arm 6.2 m
+[check] stack_works pad: E point why='' escapes=true, open ground 0.0 m off, Lumi stood 0.0 m from it (0.0 m from the E point), prompt 'E   Rocket: choose where to fly', camera arm 6.2 m
+[check] stack_works pad_view:   between the eye and the landmark 3 m up its foot: mesh Slice/Globe/Sites/HubSite4/Site_ruin_block_4/Content/VerdanceSite_ruin_block/Dressing/Base/Landmark/Body | ArrayMesh | made by hub_landmark_node.gd (Landmark), street_dressing.gd (Dressing), verdance_site.gd (VerdanceSite_ruin_block), site_prefab.gd (Site_ruin_block_4) | at 0.94 of the way [Landmark-local (0.18, 3.01, 2.06)]
+[check] stack_works pad_view: screen 1280x1280, landmark 27.3 m tall: foot (640, 372) in frame at 0.29 of the height, middle (639, -96) above the frame at -0.08 of the height, top (639, -715) above the frame at -0.56 of the height, console (657, 389) in frame at 0.30 of the height; hub card at [P: (489.0, 64.0), S: (302.0, 61.0)]
+[check] stack_works pad_view: E point why='' escapes=true, open ground 0.0 m off, Lumi stood 0.0 m from it (0.0 m from the E point), prompt '', camera arm 6.2 m
+[check] stack_works robots: spawned a haulbug at the pad cell 116386 (hub cell 116386, depot cell 116386)
+[check] stack_works robot Bolt-0 (scoopie) near true mode go: junk 60.0 bales 4 hauled 0 cells 1 stall 0.0 s unstuck 0 idle 0.0 s, 19.4 m from the pad, moved 12.9 m
+[check] stack_works robot Rivet-1 (haulbug) near true mode idle: junk 0.0 bales 0 hauled 4 cells 0 stall 0.0 s unstuck 0 idle 77.8 s, 14.4 m from the pad, moved 12.1 m
+[check] stack_works robots: crew cashed +24.25 in 121 game s
+[check] stack_works toast t 56.6 [story] Tall Stack is awake. Stack Works keeps cleaning when you fly on. / Rocket fuel, still sealed. They filled it for the last launch and kept some back.
+[check] stack_works toast t 89.4 [story] New robot plans: Haul Bug Plans. Unlocks the Haul Bug robot
+[check] stack_works toast t 206.3 [story] Hex clean. Green can grow here now.
+[check] stack_works toast t 206.7 [reward] Hex Lv 1  Clean.   +25 cubes
+[check] stack_works toast t 206.7 [story] Achievement: Clean Slate. Clean your first hex.
+[check] RESULT stack_works live PASS
+real	1m20.502s
