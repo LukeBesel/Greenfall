@@ -1,5 +1,7 @@
 # Greenfall · current work
 
+**Game-wide rule for every contributor.** Treat each [playthrough example](ROADMAP.md#mac-playthrough-notes--december-13) as a test case for a wider problem. Find every place the same behavior occurs, fix the shared cause where possible and verify the example plus a different case. Apply this to every feature, screen, input method, base and planet where relevant. Start on Verdance. Record coverage, exceptions and remaining checks in the [handoff](HANDOFF.md#how-to-verify-a-shared-fix).
+
 Start with the [Mac walkthrough checklist](ROADMAP.md#mac-playthrough-notes--december-13) and [December 13 handoff](HANDOFF.md). **The Mac walkthrough paused at “Walk to Garden Row.”** When Lucas requests fixes, [start with that route](HANDOFF.md#start-here--garden-row), then audit first-use guidance throughout the game.
 
 ## Current plan

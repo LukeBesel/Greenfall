@@ -1,5 +1,7 @@
 # Greenfall Roadmap
 
+**Game-wide rule for every contributor.** Treat each playthrough example as a test case for a wider problem. Find every place the same behavior occurs, fix the shared cause where possible and verify the example plus a different case. Apply this to every feature, screen, input method, base and planet where relevant. Start on Verdance. Record coverage, exceptions and remaining checks in the [handoff](HANDOFF.md#how-to-verify-a-shared-fix).
+
 See [the December 13 checkpoint](HANDOFF.md) for the playable builds and the remaining work. Start with the [Garden Row blocker](HANDOFF.md#start-here--garden-row).
 
 ## Mac playthrough notes · December 13

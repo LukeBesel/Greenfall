@@ -1,5 +1,7 @@
 # Greenfall · Continue here · 13 December 2026
 
+**Game-wide rule for every contributor.** Treat each [playthrough example](ROADMAP.md#mac-playthrough-notes--december-13) as a test case for a wider problem. Find every place the same behavior occurs, fix the shared cause where possible and verify the example plus a different case. Apply this to every feature, screen, input method, base and planet where relevant. Start on Verdance. Record coverage, exceptions and remaining checks in the [handoff](HANDOFF.md#how-to-verify-a-shared-fix).
+
 Lucas asked for a checkpoint and a pause. The playable project is on
 [LukeBesel/Greenfall · codex/planet-one](https://github.com/LukeBesel/Greenfall/tree/codex/planet-one).
 The last gameplay commit for this handoff is [87d63ab9](https://github.com/LukeBesel/Greenfall/commit/87d63ab92561f515ca6751643f5ea63b184a94c5).
@@ -35,6 +37,18 @@ Items 70–75 set the standard for teaching the game. This checkpoint records fe
    to use without reading a guide. Record any point that needs outside help.
 4. **Continue the full checklist.** Recheck the Mac issues and pacing below. Mark an
    item complete only with evidence and keep outstanding human checks visible.
+
+## How to verify a shared fix
+
+For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include
+
+- Follow a town route, a return trip and a side objective in both views. Change targets, interrupt with a discovery and reload.
+- Teach the first action for every feature, including optional ones. Check a later unlock, a remapped control and returning after a break.
+- Check all worker roles around different obstacles and base layouts. Compare player and automated cleanup on streets, banks and beaches.
+- Check repeated UI patterns across menus, HUD sizes and supported inputs. Verify localized prompts, empty states and settings persistence.
+- Check the first purchase and later tiers across bases. Compare active play with unattended crew progress.
+
+For each change, record the original case, other cases checked, results and untested paths. Keep partial work open. A single screenshot or passing unit test covers only what it demonstrates.
 
 ## Prompt for any AI
 

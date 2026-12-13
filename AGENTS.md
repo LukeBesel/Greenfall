@@ -1,4 +1,7 @@
 # Greenfall
+
+**Game-wide rule for every contributor.** Treat each [playthrough example](docs/ROADMAP.md#mac-playthrough-notes--december-13) as a test case for a wider problem. Find every place the same behavior occurs, fix the shared cause where possible and verify the example plus a different case. Apply this to every feature, screen, input method, base and planet where relevant. Start on Verdance. Record coverage, exceptions and remaining checks in the [handoff](docs/HANDOFF.md#how-to-verify-a-shared-fix).
+
 Start every session by reading docs/TASKS.md. Use docs/LUCAS_PLAN.md for the latest targets, dates, art and full requirements. Use docs/DECISIONS.md for context. Older briefs, exclusions and milestones yield to that plan. Run python3 tools/check_lucas_plan.py after plan edits. Restore five polluted worlds with Lumi and a growing crew. Prioritize the sunlit, wet, physically grounded three-quarter play view, readable silhouettes and visible recovery. Original work only. Track asset licenses. Keep touch and desktop paths, stable saves, data-driven worlds and the playable loop intact. Commit at verified milestones and record screenshots in docs/progress. New brief supersedes historical exclusions in the tool notes below.
 
 Read [the current handoff](docs/HANDOFF.md) before running the editor, importing, exporting or pushing. It records the branch, storage constraints, checkpoints and outstanding verification.

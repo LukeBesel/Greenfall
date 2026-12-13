@@ -1,5 +1,7 @@
 # Greenfall · the route home
 
+**Game-wide rule for every contributor.** Treat each [playthrough example](ROADMAP.md#mac-playthrough-notes--december-13) as a test case for a wider problem. Find every place the same behavior occurs, fix the shared cause where possible and verify the example plus a different case. Apply this to every feature, screen, input method, base and planet where relevant. Start on Verdance. Record coverage, exceptions and remaining checks in the [handoff](HANDOFF.md#how-to-verify-a-shared-fix).
+
 Lumi needs a way back to WREN and the Settlers. Every load should help him make something, every new machine should change what he can do, and every crew should leave a place recognizably healthier. The player should know what to try next and have room to get sidetracked. Keep the existing game, its profiles and the work of other contributors.
 
 ## Current directions · December 11–13
