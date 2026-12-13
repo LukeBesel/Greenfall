@@ -1,0 +1,175 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[DevHooks] args: { "fresh": "1", "orbit": "1", "no-intro": "1", "hop-skip": "1", "chk-site": "2", "chk-state": "live" }
+[tunes] 90 songs listed, 7 with a file, 83 waiting for one (skipped)
+[loader] loading res://scenes/slice.tscn
+[town] hub 0 start town: 37 blocks (types { 1: 29, 2: 4, 4: 1, 3: 2, 0: 1 }), 114 buildings up to 25 floors, 0 blocks left to the lake
+[base-look] landing_yard: 64 solids
+[bellford] east bank town: 178 buildings round (354.0, 31.0)
+[town] hub 0 outskirts (start): { "tiles": 72, "buildings": 627, "skipped_wet": 167, "skipped_slope": 1, "lots": 51, "tallest": 30, "footprints": 627, "pilings": 293 }
+[sites] verdance hub 0 (start_yard): 0 junk cells under its buildings cleared
+[tunes] context play
+[hubframe] hub 0
+[outposts] hub 0: 3 outposts hex6305@(-139,116) hex100362@(18,-181) hex152665@(167,70) levels []
+[treasures] verdance hub 0: ["tin_rocket hex 100280 under trash"]
+[eggs] hub 0: 12 eggs, 19 props placed
+[orbit] verdance f=128 near ring: pieces=12711 parts=31 landmarks=0 mounds=0
+[orbit] slice on the globe: R=1840m hexes=163842 around=11.6km hubs=10 (nearest hub mean 1616m, min 1105m) loaded=false built=12133ms planet=608ms grid=25ms settle=917ms junk_fill=2038ms
+[warmup] 705 materials across 2 viewports
+[loader] ready in 13188 ms, longest frame 503 ms (ending in stage build) (res://scenes/slice.tscn)
+[tunes] CD in the rubble: first:sunbaked at hex 99759 (still there)
+[chk] site 2 'Fairground' state live; Lumi near hub 0
+[chk] SIMULATED: tutorial flags done, wallet set to 1e7 cubes / 1e6 parts (every price prompt shows)
+[orbit-perf] process_ms avg=35.77 max=130.80 physics_ms avg=4.76 junk=12711 (near 2800 far 9911) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":863,"apply_us_sum":7470,"build_us_max":75647,"build_us_sum":1058259,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":459.206175026153,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":250,"shell_tris":61440,"view_alt":5.00900770915723}
+[town] hub 2 harbour town: 15 blocks (types { 1: 10, 4: 2, 0: 1, 2: 2 }), 35 buildings up to 8 floors, 6 blocks left to the lake
+[hubframe] asleep (between hubs)
+[base-look] fairground: fair on block (0, -1), pier yes, 13 solids
+[town] hub 2 outskirts (harbour): { "tiles": 42, "buildings": 303, "skipped_wet": 279, "skipped_slope": 0, "lots": 45, "tallest": 16, "footprints": 303, "pilings": 254 }
+[outposts] hub 2: 4 outposts hex77030@(126,100) hex77255@(-54,153) hex77100@(-160,-32) hex78013@(137,-89) levels []
+[eggs] hub 2: 10 eggs, 14 props placed
+[treasures] verdance hub 2: ["ride_token hex 77009 under trash"]
+[hubframe] hub 2
+[hop] least clearance over the town inf m
+[hubs] arrived at site 2: Fairground (Harbour town  ·  the Big Wheel) | A long flight needs lasting power. The Fairground has a cell.
+[hop] hub 0 -> 2: ok
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+   GDScript backtrace (most recent call first):
+       [0] _attend (res://player/lumi_idle.gd:176)
+       [1] tick (res://player/lumi_idle.gd:152)
+       [2] tick_patch (res://player/lumi_idle.gd:399)
+       [3] _update_hints (res://player/patch.gd:1489)
+       [4] _physics_process (res://player/patch.gd:375)
+[faryard] base 2 (Fairground): bin ready; built []
+[orbit-perf] process_ms avg=133.31 max=367.01 physics_ms avg=6.71 junk=4000 (near 1400 far 1400) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":6996,"apply_us_sum":38565,"build_us_max":113726,"build_us_sum":2293886,"built":38,"chunk_tris":82740,"collide":3,"horizon_m":442.031449117906,"jobs":0,"lod0":8,"lod1":11,"lod2":0,"near":55,"pending":0,"settle_loop_ms":238,"settle_wants_ms":68,"shell_ms":250,"shell_tris":61440,"view_alt":3.05872226238012}
+[chk] PASS the far yard of site 2 stands (FarYard.site() = 2)
+[faryard] base 2: built bench
+[faryard] base 2: built bot_bay
+[chk] FORCED: steps before the wake: ["clean 4/4 done", "build 1/1 done", "build 1/1 done", "robot 1/1 done", "wake 0/1 open"]
+[chk] PASS after the FORCED steps the base can be woken (step: { "do": "wake", "have": 0, "need": 1, "done": false, "open": true })
+[chk] ==== trace 'before the wake': woken false, level 1, step 'Wake the Big Wheel (600 cubes  ·  30 parts)'
+[chk] before the wake landmark foot at (14.42, -46.44) (48.6 m from the pad centre), top 21.4 m up, foot ground ''
+[chk] before the wake pad centre ground 'solid' escapes false; parked ship true
+[chk] before the wake station OrbitSites/RocketSpot at (0.00, 0.00) r 6.5 m, ground 'solid', prompt 'E   Rocket: choose where to fly'
+[chk] before the wake station Spot_locker/E at (6.90, 6.70) r 2.4 m, ground '', prompt 'E   Build here: Locker  (600 cubes  ·  120 parts)'
+[chk] before the wake station Slice/@Node3D@8886 at (6.00, 14.10) r 2.6 m, ground '', prompt 'E   open the Bot Bay'
+[chk] before the wake station Bin(dump 2.2 m / scale) at (-8.00, 5.20) r 2.2 m, ground 'solid', prompt ''
+[chk] before the wake station Workbench(model) at (-8.00, 14.00) r 3.2 m, ground 'solid', prompt ''
+[sites] verdance hub 2 (ruin_block): 1 junk cells under its buildings cleared
+[orbit-perf] process_ms avg=29.90 max=57.32 physics_ms avg=7.12 junk=5754 (near 1800 far 3932) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":6996,"apply_us_sum":39391,"build_us_max":113726,"build_us_sum":2510482,"built":41,"chunk_tris":85776,"collide":3,"horizon_m":441.803428491548,"jobs":0,"lod0":9,"lod1":10,"lod2":0,"near":55,"pending":0,"settle_loop_ms":238,"settle_wants_ms":68,"shell_ms":250,"shell_tris":61440,"view_alt":3.03389162657663}
+[orbit-perf] process_ms avg=12.17 max=20.66 physics_ms avg=5.91 junk=4574 (near 1200 far 3374) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":6996,"apply_us_sum":52624,"build_us_max":113726,"build_us_sum":2819601,"built":45,"chunk_tris":91872,"collide":3,"horizon_m":441.643346413289,"jobs":0,"lod0":9,"lod1":12,"lod2":0,"near":57,"pending":0,"settle_loop_ms":238,"settle_wants_ms":68,"shell_ms":250,"shell_tris":61440,"view_alt":3.01647590794869}
+[chk] before the wake walks OrbitSites/RocketSpot: 8/8 straight approaches reach its E (oooooooo; - = start not open ground, b = stopped by the station's own body (came from behind it, not counted), from site -z clockwise)
+[orbit-perf] process_ms avg=14.36 max=16.28 physics_ms avg=7.10 junk=6444 (near 2000 far 3554) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":6996,"apply_us_sum":60034,"build_us_max":113726,"build_us_sum":3025071,"built":48,"chunk_tris":85776,"collide":3,"horizon_m":441.907316384888,"jobs":0,"lod0":9,"lod1":10,"lod2":0,"near":56,"pending":2,"settle_loop_ms":238,"settle_wants_ms":68,"shell_ms":250,"shell_tris":61440,"view_alt":3.04520119281369}
+[chk] before the wake walks Spot_locker/E: 7/7 straight approaches reach its E (oooo-ooo; - = start not open ground, b = stopped by the station's own body (came from behind it, not counted), from site -z clockwise)
+[orbit-perf] process_ms avg=12.00 max=16.06 physics_ms avg=7.63 junk=5547 (near 1992 far 3644) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":6996,"apply_us_sum":60251,"build_us_max":113726,"build_us_sum":3073567,"built":49,"chunk_tris":85776,"collide":3,"horizon_m":441.8636745876,"jobs":0,"lod0":9,"lod1":10,"lod2":0,"near":52,"pending":0,"settle_loop_ms":238,"settle_wants_ms":68,"shell_ms":250,"shell_tris":61440,"view_alt":3.04044950341222}
+[chk] before the wake walk Slice/@Node3D@8886 from 90 deg: start (12.6, 14.1), STOPPED after 1.6 s, ended (9.70, 14.10) 3.70 m from E, nearest E '-', prompt ''; in the way: e/OrbitSites/FarYard/FarYard_2/Spot_bot_bay/BotBay_2/BayBack at (9.20, 14.10)
+[orbit-perf] process_ms avg=11.82 max=17.33 physics_ms avg=6.61 junk=6010 (near 1987 far 4066) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":6996,"apply_us_sum":66370,"build_us_max":113726,"build_us_sum":3281795,"built":52,"chunk_tris":88824,"collide":4,"horizon_m":441.765486703083,"jobs":0,"lod0":9,"lod1":11,"lod2":0,"near":56,"pending":0,"settle_loop_ms":238,"settle_wants_ms":68,"shell_ms":250,"shell_tris":61440,"view_alt":3.02976260511355}
+[chk] before the wake walks Slice/@Node3D@8886: 7/7 straight approaches reach its E (oobooooo; - = start not open ground, b = stopped by the station's own body (came from behind it, not counted), from site -z clockwise)
+[orbit-perf] process_ms avg=14.74 max=23.12 physics_ms avg=6.96 junk=4489 (near 1579 far 3064) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":6996,"apply_us_sum":66813,"build_us_max":113726,"build_us_sum":3376048,"built":54,"chunk_tris":88824,"collide":3,"horizon_m":442.002789050823,"jobs":0,"lod0":9,"lod1":11,"lod2":0,"near":54,"pending":0,"settle_loop_ms":238,"settle_wants_ms":68,"shell_ms":250,"shell_tris":61440,"view_alt":3.05559975166602}
+[orbit-perf] process_ms avg=12.00 max=14.30 physics_ms avg=6.51 junk=4837 (near 1572 far 2708) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":7036,"apply_us_sum":74084,"build_us_max":113726,"build_us_sum":3529786,"built":56,"chunk_tris":85788,"collide":4,"horizon_m":441.653539276072,"jobs":0,"lod0":9,"lod1":10,"lod2":0,"near":53,"pending":0,"settle_loop_ms":238,"settle_wants_ms":68,"shell_ms":250,"shell_tris":61440,"view_alt":3.01758440481217}
+[chk] before the wake walks Bin(dump 2.2 m / scale): 8/8 straight approaches reach its E (oooooooo; - = start not open ground, b = stopped by the station's own body (came from behind it, not counted), from site -z clockwise)
+[orbit-perf] process_ms avg=12.09 max=14.53 physics_ms avg=5.63 junk=4322 (near 1965 far 2620) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":7036,"apply_us_sum":94457,"build_us_max":116526,"build_us_sum":4086331,"built":64,"chunk_tris":88824,"collide":4,"horizon_m":442.032482038459,"jobs":0,"lod0":9,"lod1":11,"lod2":0,"near":51,"pending":0,"settle_loop_ms":238,"settle_wants_ms":68,"shell_ms":250,"shell_tris":61440,"view_alt":3.05883480716443}
+[orbit-perf] process_ms avg=11.45 max=14.53 physics_ms avg=5.77 junk=5693 (near 1358 far 3620) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":7036,"apply_us_sum":94457,"build_us_max":116526,"build_us_sum":4086331,"built":64,"chunk_tris":85788,"collide":4,"horizon_m":441.677240647635,"jobs":0,"lod0":9,"lod1":10,"lod2":0,"near":55,"pending":0,"settle_loop_ms":238,"settle_wants_ms":68,"shell_ms":250,"shell_tris":61440,"view_alt":3.02016219784105}
+[chk] before the wake walks Workbench(model): 8/8 straight approaches reach its E (oooooooo; - = start not open ground, b = stopped by the station's own body (came from behind it, not counted), from site -z clockwise)
+[orbit-perf] process_ms avg=10.67 max=12.87 physics_ms avg=5.42 junk=4551 (near 1551 far 3242) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":7036,"apply_us_sum":94838,"build_us_max":116526,"build_us_sum":4186189,"built":66,"chunk_tris":85776,"collide":3,"horizon_m":441.701509222231,"jobs":0,"lod0":9,"lod1":10,"lod2":0,"near":54,"pending":0,"settle_loop_ms":238,"settle_wants_ms":68,"shell_ms":250,"shell_tris":61440,"view_alt":3.02280199264464}
+[chk] before the wake pad walk from 45 deg: closest 3.07 m to the pad centre, stopped by the parked ship
+[chk] before the wake pad walk from 90 deg: closest 1.98 m to the pad centre, stopped by the parked ship
+[orbit-perf] process_ms avg=11.20 max=12.28 physics_ms avg=5.77 junk=5789 (near 1945 far 3444) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":7036,"apply_us_sum":95060,"build_us_max":116526,"build_us_sum":4234004,"built":67,"chunk_tris":85776,"collide":3,"horizon_m":441.923228139565,"jobs":0,"lod0":9,"lod1":10,"lod2":0,"near":50,"pending":0,"settle_loop_ms":238,"settle_wants_ms":68,"shell_ms":250,"shell_tris":61440,"view_alt":3.04693390787156}
+[chk] before the wake pad walk from 135 deg: closest 2.00 m to the pad centre, stopped by the parked ship
+[chk] before the wake pad walk from 180 deg: closest 3.68 m to the pad centre, stopped by the parked ship
+[orbit-perf] process_ms avg=11.73 max=13.21 physics_ms avg=4.74 junk=5449 (near 1738 far 2864) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":7036,"apply_us_sum":108133,"build_us_max":116526,"build_us_sum":4474510,"built":70,"chunk_tris":85788,"collide":4,"horizon_m":441.704662739851,"jobs":0,"lod0":9,"lod1":10,"lod2":0,"near":55,"pending":0,"settle_loop_ms":238,"settle_wants_ms":68,"shell_ms":250,"shell_tris":61440,"view_alt":3.0231450371798}
+[chk] before the wake pad walk from 225 deg: closest 1.98 m to the pad centre, stopped by the parked ship
+[orbit-perf] process_ms avg=11.67 max=13.13 physics_ms avg=5.31 junk=4305 (near 1400 far 3105) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":7036,"apply_us_sum":114053,"build_us_max":116526,"build_us_sum":4719756,"built":74,"chunk_tris":88824,"collide":3,"horizon_m":441.811973829707,"jobs":0,"lod0":9,"lod1":11,"lod2":0,"near":57,"pending":0,"settle_loop_ms":238,"settle_wants_ms":68,"shell_ms":250,"shell_tris":61440,"view_alt":3.03482168089363}
+[chk] before the wake pad walk from 270 deg: closest 1.99 m to the pad centre, stopped by the parked ship
+[orbit-perf] process_ms avg=11.92 max=13.08 physics_ms avg=5.25 junk=4191 (near 1324 far 3064) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":7036,"apply_us_sum":114439,"build_us_max":116526,"build_us_sum":4820205,"built":76,"chunk_tris":88824,"collide":3,"horizon_m":441.694776097772,"jobs":0,"lod0":9,"lod1":11,"lod2":0,"near":52,"pending":0,"settle_loop_ms":238,"settle_wants_ms":68,"shell_ms":250,"shell_tris":61440,"view_alt":3.02206957076964}
+[chk] before the wake pad walk from 315 deg: closest 3.07 m to the pad centre, stopped by the parked ship
+[chk] before the wake pad walks: 7/7 straight approaches reach the pad (within 2 m of its centre, or up against the parked ship) (-ooooooo)
+[chk] live: Lumi at (11.74, -39.98) (7.0 m from the landmark foot), nearest E entry HubPurpose/LandmarkSpot, prompt 'E   Wake the Big Wheel  (600 cubes  ·  30 parts)'
+[chk] PASS live: the landmark's E entry is the nearest in reach
+[hubs] woke site 2 (fairground): level 2, bases 2/6, gave ["The Big Wheel\'s power cell. It turned that wheel for forty summers. It can lift a rocket.", "New Lumi design: Pixel", "Everything sells for x3.5 now."]
+[chk] live: E pressed; woke after 0.12 s, cubes spent 600 (wake cost { "cubes": 600.0, "parts": 30.0 }), woken true, level 2
+[chk] PASS live: a real E at the landmark wakes the base
+[chk] PASS live: the wake is charged once at its price (600 cubes / 30 parts vs { "cubes": 600.0, "parts": 30.0 })
+[chk] live t+0.5 s: site built true, budget active false, stations 5 [OrbitSites/RocketSpot, Spot_locker/E, Slice/@Node3D@8886, Bin(dump 2.2 m / scale), Workbench(model)], level 2, prompt at Lumi ''
+[chk] live t+2.0 s: site built true, budget active false, stations 5 [OrbitSites/RocketSpot, Spot_locker/E, Slice/@Node3D@8886, Bin(dump 2.2 m / scale), Workbench(model)], level 2, prompt at Lumi ''
+[orbit-perf] process_ms avg=13.23 max=21.18 physics_ms avg=49.37 junk=4741 (near 866 far 2714) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":7036,"apply_us_sum":114931,"build_us_max":116526,"build_us_sum":4921063,"built":78,"chunk_tris":88860,"collide":3,"horizon_m":441.35123259,"jobs":0,"lod0":9,"lod1":11,"lod2":0,"near":50,"pending":0,"settle_loop_ms":238,"settle_wants_ms":68,"shell_ms":250,"shell_tris":61440,"view_alt":2.9847315377026}
+[chk] live t+3.5 s: site built true, budget active false, stations 5 [OrbitSites/RocketSpot, Spot_locker/E, Slice/@Node3D@8886, Bin(dump 2.2 m / scale), Workbench(model)], level 2, prompt at Lumi ''
+[chk] live t+5.0 s: site built true, budget active false, stations 5 [OrbitSites/RocketSpot, Spot_locker/E, Slice/@Node3D@8886, Bin(dump 2.2 m / scale), Workbench(model)], level 2, prompt at Lumi ''
+[chk] live t+6.5 s: site built true, budget active false, stations 5 [OrbitSites/RocketSpot, Spot_locker/E, Slice/@Node3D@8886, Bin(dump 2.2 m / scale), Workbench(model)], level 2, prompt at Lumi ''
+[chk] live t+8.0 s: site built true, budget active false, stations 5 [OrbitSites/RocketSpot, Spot_locker/E, Slice/@Node3D@8886, Bin(dump 2.2 m / scale), Workbench(model)], level 2, prompt at Lumi ''
+[orbit-perf] process_ms avg=12.72 max=22.58 physics_ms avg=5.32 junk=4741 (near 866 far 2707) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":7036,"apply_us_sum":114931,"build_us_max":116526,"build_us_sum":4921063,"built":78,"chunk_tris":88860,"collide":3,"horizon_m":441.35123259,"jobs":0,"lod0":9,"lod1":11,"lod2":0,"near":50,"pending":0,"settle_loop_ms":238,"settle_wants_ms":68,"shell_ms":250,"shell_tris":61440,"view_alt":2.9847315377026}
+[chk] live: after the wake Lumi moved 0.00 m from where he pressed E; colliders in his body: []
+[chk] PASS live: the wake does not shove Lumi or build into him
+[chk] ==== trace 'during / after the wake': woken true, level 2, step ''
+[chk] during / after the wake landmark foot at (14.42, -46.44) (48.6 m from the pad centre), top 21.4 m up, foot ground ''
+[chk] during / after the wake pad centre ground 'solid' escapes false; parked ship true
+[chk] during / after the wake station OrbitSites/RocketSpot at (0.00, 0.00) r 6.5 m, ground 'solid', prompt 'E   Rocket: choose where to fly'
+[chk] during / after the wake station Spot_locker/E at (6.90, 6.70) r 2.4 m, ground '', prompt 'E   Build here: Locker  (600 cubes  ·  120 parts)'
+[chk] during / after the wake station Slice/@Node3D@8886 at (6.00, 14.10) r 2.6 m, ground '', prompt 'E   open the Bot Bay'
+[chk] during / after the wake station Bin(dump 2.2 m / scale) at (-8.00, 5.20) r 2.2 m, ground 'solid', prompt ''
+[chk] during / after the wake station Workbench(model) at (-8.00, 14.00) r 3.2 m, ground 'solid', prompt ''
+[orbit-perf] process_ms avg=12.37 max=19.38 physics_ms avg=7.81 junk=5656 (near 1701 far 3932) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":7036,"apply_us_sum":115143,"build_us_max":116526,"build_us_sum":4966657,"built":79,"chunk_tris":85776,"collide":3,"horizon_m":441.815200090569,"jobs":0,"lod0":9,"lod1":10,"lod2":0,"near":55,"pending":0,"settle_loop_ms":238,"settle_wants_ms":68,"shell_ms":250,"shell_tris":61440,"view_alt":3.03517282964458}
+[orbit-perf] process_ms avg=12.77 max=14.05 physics_ms avg=7.99 junk=4468 (near 1200 far 3268) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":7036,"apply_us_sum":129055,"build_us_max":116526,"build_us_sum":5261909,"built":83,"chunk_tris":91872,"collide":3,"horizon_m":441.65007586137,"jobs":0,"lod0":9,"lod1":12,"lod2":0,"near":57,"pending":0,"settle_loop_ms":238,"settle_wants_ms":68,"shell_ms":250,"shell_tris":61440,"view_alt":3.01720774438945}
+[chk] during / after the wake walks OrbitSites/RocketSpot: 8/8 straight approaches reach its E (oooooooo; - = start not open ground, b = stopped by the station's own body (came from behind it, not counted), from site -z clockwise)
+[orbit-perf] process_ms avg=13.23 max=16.54 physics_ms avg=7.98 junk=6333 (near 1889 far 3554) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":7036,"apply_us_sum":136000,"build_us_max":116526,"build_us_sum":5487180,"built":86,"chunk_tris":85776,"collide":4,"horizon_m":441.918298021595,"jobs":1,"lod0":9,"lod1":10,"lod2":0,"near":56,"pending":0,"settle_loop_ms":238,"settle_wants_ms":68,"shell_ms":250,"shell_tris":61440,"view_alt":3.04639702676104}
+[chk] during / after the wake walks Spot_locker/E: 7/7 straight approaches reach its E (oooo-ooo; - = start not open ground, b = stopped by the station's own body (came from behind it, not counted), from site -z clockwise)
+[orbit-perf] process_ms avg=12.55 max=14.71 physics_ms avg=7.20 junk=5435 (near 1881 far 3644) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":7036,"apply_us_sum":136403,"build_us_max":116526,"build_us_sum":5611439,"built":88,"chunk_tris":85776,"collide":3,"horizon_m":441.876001838813,"jobs":0,"lod0":9,"lod1":10,"lod2":0,"near":52,"pending":0,"settle_loop_ms":238,"settle_wants_ms":68,"shell_ms":250,"shell_tris":61440,"view_alt":3.04179158273996}
+[chk] during / after the wake walk Slice/@Node3D@8886 from 90 deg: start (12.6, 14.1), STOPPED after 1.6 s, ended (9.70, 14.10) 3.70 m from E, nearest E '-', prompt ''; in the way: e/OrbitSites/FarYard/FarYard_2/Spot_bot_bay/BotBay_2/BayBack at (9.20, 14.10)
+[orbit-perf] process_ms avg=12.32 max=14.41 physics_ms avg=7.08 junk=5898 (near 1875 far 4066) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":7618,"apply_us_sum":144442,"build_us_max":116526,"build_us_sum":5823795,"built":91,"chunk_tris":88824,"collide":4,"horizon_m":441.774117693301,"jobs":0,"lod0":9,"lod1":11,"lod2":0,"near":56,"pending":0,"settle_loop_ms":238,"settle_wants_ms":68,"shell_ms":250,"shell_tris":61440,"view_alt":3.03070180626378}
+[chk] during / after the wake walks Slice/@Node3D@8886: 7/7 straight approaches reach its E (oobooooo; - = start not open ground, b = stopped by the station's own body (came from behind it, not counted), from site -z clockwise)
+[orbit-perf] process_ms avg=12.50 max=16.30 physics_ms avg=6.64 junk=4377 (near 1468 far 3064) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":7618,"apply_us_sum":144895,"build_us_max":116526,"build_us_sum":5919556,"built":93,"chunk_tris":88824,"collide":3,"horizon_m":442.015110698543,"jobs":0,"lod0":9,"lod1":11,"lod2":0,"near":54,"pending":0,"settle_loop_ms":238,"settle_wants_ms":68,"shell_ms":250,"shell_tris":61440,"view_alt":3.05694213968764}
+[orbit-perf] process_ms avg=14.00 max=14.93 physics_ms avg=7.41 junk=4727 (near 1462 far 2708) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":7618,"apply_us_sum":151721,"build_us_max":116526,"build_us_sum":6131185,"built":96,"chunk_tris":85788,"collide":4,"horizon_m":441.665424404737,"jobs":0,"lod0":9,"lod1":10,"lod2":0,"near":53,"pending":0,"settle_loop_ms":238,"settle_wants_ms":68,"shell_ms":250,"shell_tris":61440,"view_alt":3.0188770097418}
+[chk] during / after the wake walks Bin(dump 2.2 m / scale): 8/8 straight approaches reach its E (oooooooo; - = start not open ground, b = stopped by the station's own body (came from behind it, not counted), from site -z clockwise)
+[orbit-perf] process_ms avg=11.55 max=13.47 physics_ms avg=6.24 junk=4479 (near 1857 far 2642) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":7618,"apply_us_sum":172809,"build_us_max":121086,"build_us_sum":6711401,"built":104,"chunk_tris":88824,"collide":4,"horizon_m":442.044018759914,"jobs":0,"lod0":9,"lod1":11,"lod2":0,"near":52,"pending":0,"settle_loop_ms":238,"settle_wants_ms":68,"shell_ms":250,"shell_tris":61440,"view_alt":3.06009186218762}
+[orbit-perf] process_ms avg=10.99 max=13.11 physics_ms avg=7.08 junk=4869 (near 1249 far 3508) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":7618,"apply_us_sum":172809,"build_us_max":121086,"build_us_sum":6711401,"built":104,"chunk_tris":85788,"collide":4,"horizon_m":441.734886833659,"jobs":0,"lod0":9,"lod1":10,"lod2":0,"near":58,"pending":0,"settle_loop_ms":238,"settle_wants_ms":68,"shell_ms":250,"shell_tris":61440,"view_alt":3.02643313132785}
+[chk] during / after the wake walks Workbench(model): 8/8 straight approaches reach its E (oooooooo; - = start not open ground, b = stopped by the station's own body (came from behind it, not counted), from site -z clockwise)
+[orbit-perf] process_ms avg=13.27 max=20.00 physics_ms avg=6.77 junk=4443 (near 1442 far 3242) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":7618,"apply_us_sum":173207,"build_us_max":121086,"build_us_sum":6813406,"built":106,"chunk_tris":85776,"collide":3,"horizon_m":441.701509222231,"jobs":0,"lod0":9,"lod1":10,"lod2":0,"near":54,"pending":0,"settle_loop_ms":238,"settle_wants_ms":68,"shell_ms":250,"shell_tris":61440,"view_alt":3.02280199264464}
+[chk] during / after the wake pad walk from 45 deg: closest 3.07 m to the pad centre, stopped by the parked ship
+[chk] during / after the wake pad walk from 90 deg: closest 1.98 m to the pad centre, stopped by the parked ship
+[orbit-perf] process_ms avg=12.19 max=13.24 physics_ms avg=6.77 junk=5881 (near 1837 far 3444) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":7618,"apply_us_sum":173434,"build_us_max":121086,"build_us_sum":6867170,"built":107,"chunk_tris":85776,"collide":3,"horizon_m":441.919418989852,"jobs":0,"lod0":9,"lod1":10,"lod2":0,"near":50,"pending":0,"settle_loop_ms":238,"settle_wants_ms":68,"shell_ms":250,"shell_tris":61440,"view_alt":3.04651909707354}
+[chk] during / after the wake pad walk from 135 deg: closest 2.00 m to the pad centre, stopped by the parked ship
+[chk] during / after the wake pad walk from 180 deg: closest 3.68 m to the pad centre, stopped by the parked ship
+[orbit-perf] process_ms avg=12.28 max=14.13 physics_ms avg=7.37 junk=5341 (near 1631 far 2864) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":7618,"apply_us_sum":185800,"build_us_max":121086,"build_us_sum":7159646,"built":110,"chunk_tris":85788,"collide":4,"horizon_m":441.730008481638,"jobs":0,"lod0":9,"lod1":10,"lod2":0,"near":55,"pending":0,"settle_loop_ms":238,"settle_wants_ms":68,"shell_ms":250,"shell_tris":61440,"view_alt":3.02590237985487}
+[chk] during / after the wake pad walk from 225 deg: closest 1.98 m to the pad centre, stopped by the parked ship
+[orbit-perf] process_ms avg=12.81 max=16.14 physics_ms avg=6.94 junk=4199 (near 1400 far 2998) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":7618,"apply_us_sum":192985,"build_us_max":121086,"build_us_sum":7411719,"built":114,"chunk_tris":88824,"collide":3,"horizon_m":441.814888583486,"jobs":0,"lod0":9,"lod1":11,"lod2":0,"near":57,"pending":0,"settle_loop_ms":238,"settle_wants_ms":68,"shell_ms":250,"shell_tris":61440,"view_alt":3.03513892472711}
+[chk] during / after the wake pad walk from 270 deg: closest 1.99 m to the pad centre, stopped by the parked ship
+[orbit-perf] process_ms avg=11.78 max=13.13 physics_ms avg=6.49 junk=4371 (near 1200 far 3081) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":7618,"apply_us_sum":193370,"build_us_max":121086,"build_us_sum":7517952,"built":116,"chunk_tris":88824,"collide":3,"horizon_m":441.68939004538,"jobs":0,"lod0":9,"lod1":11,"lod2":0,"near":53,"pending":0,"settle_loop_ms":238,"settle_wants_ms":68,"shell_ms":250,"shell_tris":61440,"view_alt":3.02148369940733}
+[chk] during / after the wake pad walk from 315 deg: closest 3.07 m to the pad centre, stopped by the parked ship
+[chk] during / after the wake pad walks: 7/7 straight approaches reach the pad (within 2 m of its centre, or up against the parked ship) (-ooooooo)
+[chk] PASS live: after the wake the landmark gives no second wake prompt
+[chk] SIMULATED: a Scoopie and a Haul Bug of this base spawned at the pad (SphereCrew.spawn, hub cell 77699); lane watch 150 game s at time scale 4
+[orbit-perf] process_ms avg=15.95 max=19.90 physics_ms avg=8.71 junk=4371 (near 1195 far 3058) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":7618,"apply_us_sum":200086,"build_us_max":121086,"build_us_sum":7628912,"built":117,"chunk_tris":88824,"collide":3,"horizon_m":441.689164990066,"jobs":0,"lod0":9,"lod1":11,"lod2":0,"near":53,"pending":0,"settle_loop_ms":238,"settle_wants_ms":68,"shell_ms":250,"shell_tris":61440,"view_alt":3.02145921920714}
+[orbit-perf] process_ms avg=17.64 max=20.23 physics_ms avg=7.64 junk=4371 (near 1162 far 3030) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":7618,"apply_us_sum":200086,"build_us_max":121086,"build_us_sum":7628912,"built":117,"chunk_tris":88824,"collide":3,"horizon_m":441.689164990066,"jobs":1,"lod0":9,"lod1":11,"lod2":0,"near":53,"pending":1,"settle_loop_ms":238,"settle_wants_ms":68,"shell_ms":250,"shell_tris":61440,"view_alt":3.02145921920714}
+[orbit-perf] process_ms avg=20.73 max=34.30 physics_ms avg=7.52 junk=4371 (near 1139 far 3004) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":7618,"apply_us_sum":206508,"build_us_max":121086,"build_us_sum":7735108,"built":118,"chunk_tris":88824,"collide":3,"horizon_m":441.689164990066,"jobs":1,"lod0":9,"lod1":11,"lod2":0,"near":53,"pending":1,"settle_loop_ms":238,"settle_wants_ms":68,"shell_ms":250,"shell_tris":61440,"view_alt":3.02145921920714}
+[orbit-perf] process_ms avg=20.65 max=23.41 physics_ms avg=8.08 junk=4371 (near 1113 far 2982) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":7618,"apply_us_sum":206508,"build_us_max":121086,"build_us_sum":7735108,"built":118,"chunk_tris":88824,"collide":3,"horizon_m":441.689164990066,"jobs":1,"lod0":9,"lod1":11,"lod2":0,"near":53,"pending":1,"settle_loop_ms":238,"settle_wants_ms":68,"shell_ms":250,"shell_tris":61440,"view_alt":3.02145921920714}
+[orbit-perf] process_ms avg=19.63 max=23.55 physics_ms avg=8.14 junk=4371 (near 1083 far 2955) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":7618,"apply_us_sum":206508,"build_us_max":121086,"build_us_sum":7735108,"built":118,"chunk_tris":88824,"collide":3,"horizon_m":441.689164990066,"jobs":1,"lod0":9,"lod1":11,"lod2":0,"near":53,"pending":1,"settle_loop_ms":238,"settle_wants_ms":68,"shell_ms":250,"shell_tris":61440,"view_alt":3.02145921920714}
+[orbit-perf] process_ms avg=19.12 max=21.35 physics_ms avg=7.42 junk=4371 (near 1054 far 2929) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":7618,"apply_us_sum":206508,"build_us_max":121086,"build_us_sum":7735108,"built":118,"chunk_tris":88824,"collide":3,"horizon_m":441.689164990066,"jobs":1,"lod0":9,"lod1":11,"lod2":0,"near":53,"pending":1,"settle_loop_ms":238,"settle_wants_ms":68,"shell_ms":250,"shell_tris":61440,"view_alt":3.02145921920714}
+[orbit-perf] process_ms avg=19.05 max=30.24 physics_ms avg=8.40 junk=4371 (near 1029 far 2903) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":7618,"apply_us_sum":206508,"build_us_max":121086,"build_us_sum":7735108,"built":118,"chunk_tris":88824,"collide":3,"horizon_m":441.689164990066,"jobs":1,"lod0":9,"lod1":11,"lod2":0,"near":53,"pending":1,"settle_loop_ms":238,"settle_wants_ms":68,"shell_ms":250,"shell_tris":61440,"view_alt":3.02145921920714}
+[chk] lane: 3 hexes of this base worked, 6 bales sold for 78 cubes in 150 game s; robots of this base 3
+[chk] lane: modes (samples) { "scoopie Rivet-1:go": 9, "haulbug Tin-2:to_bale": 76, "haulbug Tin-2:to_depot": 29, "scoopie Rivet-1:work": 141, "haulbug Tin-2:idle": 45 }
+[chk] lane: inside-building samples {  }, 10 s stalls {  }
+[chk] lane closest pass scoopie Rivet-1|OrbitSites/RocketSpot: 6.4 m
+[chk] lane closest pass scoopie Rivet-1|Spot_locker/E: 2.9 m
+[chk] lane closest pass scoopie Rivet-1|Slice/@Node3D@8886: 9.0 m
+[chk] lane closest pass scoopie Rivet-1|Bin(dump 2.2 m / scale): 9.5 m
+[chk] lane closest pass scoopie Rivet-1|Workbench(model): 12.1 m
+[chk] lane closest pass haulbug Tin-2|OrbitSites/RocketSpot: 4.8 m
+[chk] lane closest pass haulbug Tin-2|Spot_locker/E: 1.9 m
+[chk] lane closest pass haulbug Tin-2|Slice/@Node3D@8886: 1.9 m
+[chk] lane closest pass haulbug Tin-2|Bin(dump 2.2 m / scale): 4.2 m
+[chk] lane closest pass haulbug Tin-2|Workbench(model): 2.5 m
+[chk] lane end: scoopie Rivet-1 mode work idle '' at (15.44, -8.89)
+[chk] lane end: haulbug Tin-2 mode idle idle 'no bales' at (-4.49, 8.07)
+[chk] PASS lane: the Scoopie works this base's hexes (3)
+[chk] PASS lane: a bale is sold (6, 78 cubes)
+[chk] PASS lane: no robot inside a building in the yard ({  })
+[chk] PASS lane: no robot stands still 10 s while busy ({  })
+[chk] ALL PASS
+[tunes] context none
+WARNING: 17 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 6 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: 1 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
