@@ -29,6 +29,7 @@ class GuideWorld extends Node3D:
 	var wren: Wren
 	var music: Node
 	var fleet: SphereFleet
+	var hub: Hub
 	var outposts: Outposts
 	var patch: Patch
 	var tutorial: Tutorial
@@ -2458,6 +2459,81 @@ func test_local_hire_retires_only_the_matching_bay_instruction(job: String = use
 		assert_eq(bar.current_text(), "A message from home.")
 	assert_eq(card.current(), before, "only speech is dismissed")
 	assert_true(GameState.flags.glim_guide.has(id))
+
+
+func _fund_builder_at_gantry() -> void:
+	Research.grant("salvage_logic")
+	Research.grant("haul_rig")
+	Glim.set_found()
+	GameState.flags["bench_tier"] = 2
+	GameState.world["hub_level"] = 2
+	world.hub = autofree(Hub.new())
+	world.hub.level = 2
+	world.hub.data = Economy.read_json("res://data/hub.json")
+	Camp.set_bench_ok(true)
+	world.by_bench = true
+	var steps: Array = Economy.read_json(Objectives.PATH)["objectives"]
+	card.chain = steps.filter(func(d: Dictionary) -> bool: return d.id == "tower2")
+	card.target = {"to": "bench", "row": ["patch", "hb_signal_tower"]}
+	HubPlan.wake("verdance", card.plan_site(3))
+	var table := BotFabricator.cost("verdance")
+	var first := BotFabricator.robot_cost("scoopie", "verdance")
+	var reserve := BotFabricator.reserve_for(world, "verdance")
+	for key: String in table:
+		GameState.currencies[key] = BigNum.from_float(table[key] + first[key] + reserve[key])
+
+
+func test_builder_plans_wait_for_a_funded_workbench_across_continue() -> void:
+	_fund_builder_at_gantry()
+	GameState.from_dict(JSON.parse_string(JSON.stringify(GameState.to_dict())))
+	director.guide = GlimDirector.GuideVoice.new()
+	var target := card.step_target(card.current()).duplicate(true)
+	world.by_bench = false
+	_settle()
+	world.by_bench = true
+	Camp.set_bench_ok(false)
+	_settle()
+	Camp.set_bench_ok(true)
+	world.launching = true
+	_settle()
+	world.launching = false
+	for key: String in ["cubes", "parts"]:
+		var balance: BigNum = GameState.currencies[key]
+		GameState.currencies[key] = BigNum.from_float(balance.to_float() - 1.0)
+		_settle()
+		GameState.currencies[key] = balance
+	card.price = {"parts": BotFabricator.reserve_for(world, "verdance").parts + 1}
+	_settle()
+	assert_true(_spoken.is_empty(), "protect the active job as well as the first order and reserve")
+	card.price = world.hub.level_def(3).cost
+	_settle()
+	assert_eq(_spoken, ["Want a bot that builds bots? Look in Build → Machines."] as Array[String])
+	assert_eq(card.step_target(card.current()), target)
+	assert_false(BotFabricator.built(world))
+	bar.clear()
+	GameState.from_dict(JSON.parse_string(JSON.stringify(GameState.to_dict())))
+	director.guide = GlimDirector.GuideVoice.new()
+	_settle()
+	assert_eq(_spoken.size(), 1, "Continue remembers the spoken tip")
+
+
+func test_builder_purchase_before_the_tip_keeps_only_the_start_invitation() -> void:
+	_fund_builder_at_gantry()
+	var steps: Array = Economy.read_json(Objectives.PATH)["objectives"]
+	card.chain = steps.filter(func(d: Dictionary) -> bool: return d.id == "research1")
+	var cue := director.guide.next_cue(card)
+	assert_eq(cue.get("id"), "research1/bench", "teach the required desk first")
+	GameState.flags["glim_guide"] = {"research1/bench": true}
+	assert_eq(director.guide.next_cue(card).get("id"), "builder_plans")
+	director._guide_tick(0.36)
+	world.modal = true
+	assert_true(BotFabricator.build(world))
+	_settle()
+	assert_true(_spoken.is_empty())
+	world.modal = false
+	_settle()
+	assert_eq(_spoken, ["Your builder is ready. Start it at the Bot Bay."] as Array[String])
+	assert_false(GameState.flags.glim_guide.has("builder_plans"))
 
 
 func test_new_builder_gets_one_invitation_after_the_workbench_closes() -> void:

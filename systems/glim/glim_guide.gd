@@ -200,7 +200,37 @@ func next_cue(ob: Objectives) -> Dictionary:
 			if not tip.is_empty():
 				return {"id": "fleet/backlog", "hire_role": "haul", "text": tip}
 		return {"id": "earn", "text": tr("Let's sell a few more bales to pay for this.")}
-	return _automatic_task(d, target, ob)
+	var task := _automatic_task(d, target, ob)
+	if not task.is_empty() and not said.has(task.id) and not said.has(task.get("topic", task.id)):
+		return task
+	# The crane's plans were a transient reward caption. Offer them again
+	# at a usable bench, after the current directions have had their turn.
+	if not said.has("builder_plans") and target.get("to") in ["bench", "hex"] \
+			and not d.has("_visit") and d.get("key") != "hubs_woken" and _builder_ready(ob.world, price):
+		return {"id": "builder_plans", "text": tr("Want a bot that builds bots? Look in Build → Machines.")}
+	return task
+
+
+func _builder_ready(world: Node, price: Dictionary) -> bool:
+	if not GameState.flags.get("rocket_piece_plates", false) or GameState.flags.get("rocket_piece_fuel", false) \
+			or not world or world.get("launching") == true or BotFabricator.planet_of(world) != "verdance":
+		return false
+	if not world.has_method("near_bench") or not world.call("near_bench") or not Camp.bench_ok() \
+			or not HubBuilds.listed(world, "bot_fabricator") or not UpgradesScreen.tab_visible("build", world):
+		return false
+	# Budget for the same first order as Build → Machines. Savings can
+	# cover the current objective, so don't count the Depot bill twice.
+	var config := BotFabricator.settings("verdance")
+	var first := BotFabricator.next_type(config.default_mix, {}, BotFabricator.types())
+	if first.is_empty():
+		return false
+	var keep := BotFabricator.reserve_for(world, "verdance")
+	for key: String in price:
+		keep[key] = maxf(float(keep.get(key, 0)), float(price[key]))
+	var order := BotFabricator.robot_cost(first, "verdance")
+	for key: String in order:
+		keep[key] = float(keep.get(key, 0)) + float(order[key])
+	return Objectives.LaunchJobs.spare(keep, BotFabricator.cost("verdance"))
 
 
 ## Only highlight a town Juno actually named. Landing there or losing

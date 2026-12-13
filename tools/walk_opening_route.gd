@@ -3,6 +3,8 @@ extends RefCounted
 ## with the same controls used on the first two bases. One saved town per run.
 ## Add --walk-opening-fabricator to --walk-opening-route=4 on a copy of the
 ## Gantry save to buy a builder before paying the next town's actual bills.
+## --walk-opening-builder-invite waits by the Gantry bench for Juno to
+## explain the plan before opening Build. Use a funded first visit.
 ## Keep the flag on routes 5 and 6 to verify the same line after Continue.
 
 const Towns := preload("res://tools/walk_opening_garden.gd")
@@ -182,6 +184,16 @@ static func _start_builder(site: int) -> void:
 	var w := WalkOpening._w
 	var fresh := not BotFabricator.built(w)
 	if fresh:
+		if DevHooks.has("walk-opening-builder-invite"):
+			var goal: String = WalkOpening._ob.current().get("id", "")
+			var offered := func() -> bool: return GameState.flags.get("glim_guide", {}).has("builder_plans")
+			await WalkOpening._walk_to(func() -> Vector3: return w.call("bench_pos"),
+				WalkOpening._bench_action, "the Gantry bench")
+			await WalkOpening._wait(offered, 45.0)
+			WalkOpening._check(offered.call() and WalkOpening._ob.current().get("id") == goal
+				and not BotFabricator.built(w), "Juno offers the builder without taking over " + goal)
+			if not WalkOpening._fails.is_empty():
+				return
 		await WalkOpening._open_bench()
 		var bench := w.get("upgrades") as UpgradesScreen
 		for i: int in UpgradesScreen.TABS.size():

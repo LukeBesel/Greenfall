@@ -717,7 +717,7 @@ msgstr "两岸都有火箭零件。先从温德河这边找起。"
 msgid "Cross the bridge, Lumi. Your crew can bring the bales back."
 msgstr "过桥吧，露米。队员们能把压缩包运回来。"
 
-#: planet/bellford/bellford.gd:287 story/objectives.gd:2230 systems/glim/glim_guide.gd:435
+#: planet/bellford/bellford.gd:287 story/objectives.gd:2230 systems/glim/glim_guide.gd:465
 msgid "Let your crew handle heavy junk or buy Lift Strength II at the workbench."
 msgstr "把重型垃圾交给队员，或在工作台购买二级起重力。"
 
@@ -2396,11 +2396,11 @@ msgstr " 米/秒"
 msgid "Bales carried"
 msgstr "捆包运量"
 
-#: story/launch_jobs.gd:180 systems/glim/glim_guide.gd:853 data/robots.json:types[scoopie].upgrades[1].name
+#: story/launch_jobs.gd:180 systems/glim/glim_guide.gd:883 data/robots.json:types[scoopie].upgrades[1].name
 msgid "Pick-up speed"
 msgstr "拾取速度"
 
-#: story/launch_jobs.gd:181 systems/glim/glim_guide.gd:870
+#: story/launch_jobs.gd:181 systems/glim/glim_guide.gd:900
 msgid "Try %s at the Bot Bay. It speeds up every Scoopie."
 msgstr "去机器人舱试试“%s”吧。所有Scoopie都会提速。"
 
@@ -2470,7 +2470,7 @@ msgid "Rocket"
 msgstr "火箭"
 
 #: story/objectives.gd:634 story/objectives.gd:950 story/objectives.gd:1023
-#: systems/glim/glim_guide.gd:348 systems/glim/glim_guide.gd:650 systems/glim/glim_guide.gd:842
+#: systems/glim/glim_guide.gd:378 systems/glim/glim_guide.gd:680 systems/glim/glim_guide.gd:872
 msgid "Add a Haul Bug here to sell the crew’s bales."
 msgstr "在这里建造 Haul Bug，卖掉队友的捆包。"
 
@@ -2593,7 +2593,7 @@ msgstr "卖掉装满的捆包，攒钱购买轨道推进器。"
 msgid "Build the Request Board to earn cubes."
 msgstr "建造委托板，赚取方块。"
 
-#: story/objectives.gd:1034 systems/glim/glim_guide.gd:682
+#: story/objectives.gd:1034 systems/glim/glim_guide.gd:712
 msgid "I'll watch the crew. You can upgrade %s at the bench."
 msgstr "我来看着队伍。你可以去工作台升级“%s”。"
 
@@ -2802,7 +2802,7 @@ msgstr "空格  暂停   ·   Esc  跳过"
 msgid "Fly to %s for scrap to sell."
 msgstr "飞到%s，收集能卖钱的废料。"
 
-#: story/survey_route.gd:192 story/survey_route.gd:199 systems/glim/glim_guide.gd:625
+#: story/survey_route.gd:192 story/survey_route.gd:199 systems/glim/glim_guide.gd:655
 #: ui/system_map.gd:912
 msgid "Next stop, %s. Pick it at the rocket."
 msgstr "下一站是%s。去火箭那儿选好目的地吧。"
@@ -4199,195 +4199,199 @@ msgstr "攒些零件建车间吧。你的捆包就能卖得更贵了。"
 msgid "Let's sell a few more bales to pay for this."
 msgstr "再卖几捆垃圾，凑够钱吧。"
 
-#: systems/glim/glim_guide.gd:392
+#: systems/glim/glim_guide.gd:210
+msgid "Want a bot that builds bots? Look in Build → Machines."
+msgstr "想要一台会造机器人的机器人吗？看看“建造 → 机器”吧。"
+
+#: systems/glim/glim_guide.gd:422
 msgid "Until we hire a Haul Bug, press [%s] by a bale and carry it to the scale."
 msgstr "在有 Haul Bug 之前，走到捆包旁按[%s]，把它搬到秤上。"
 
-#: systems/glim/glim_guide.gd:405
+#: systems/glim/glim_guide.gd:435
 msgid "Press [%s] to pick up Scoopie's bale. Take it to the scale to reach %d sales!"
 msgstr "按 [%s] 拿起 Scoopie 打的包。送到秤上，销量就有 %d 包啦！"
 
-#: systems/glim/glim_guide.gd:407
+#: systems/glim/glim_guide.gd:437
 msgid "Scoopie made a bale! Press [%s] beside it and take it to the scale."
 msgstr "Scoopie压好捆包了！走到捆包旁按[%s]，把它搬到秤上。"
 
-#: systems/glim/glim_guide.gd:413
+#: systems/glim/glim_guide.gd:443
 msgid "This way to %s. I'll stay close."
 msgstr "去%s走这边。我会一直跟着你。"
 
-#: systems/glim/glim_guide.gd:423
+#: systems/glim/glim_guide.gd:453
 msgid "This way to %s. Click and hold [%s] to boost."
 msgstr "去%s走这边。向下按住摇杆[%s]就能加速。"
 
-#: systems/glim/glim_guide.gd:424
+#: systems/glim/glim_guide.gd:454
 msgid "This way to %s. Hold [%s] to boost."
 msgstr "去%s走这边。按住[%s]就能加速。"
 
-#: systems/glim/glim_guide.gd:432
+#: systems/glim/glim_guide.gd:462
 msgid "More towns need supplies. Let's upgrade the rocket at the workbench."
 msgstr "还有城镇需要补给。去工作台升级火箭吧。"
 
-#: systems/glim/glim_guide.gd:437 ui/list_detail.gd:914
+#: systems/glim/glim_guide.gd:467 ui/list_detail.gd:914
 msgid "Scoop Size II grabs up to three pieces at once."
 msgstr "铲斗容量升到 II 级，一次最多能捡三件。"
 
-#: systems/glim/glim_guide.gd:444
+#: systems/glim/glim_guide.gd:474
 msgid "Follow my light to the east bank."
 msgstr "跟着我的光去东岸吧。"
 
-#: systems/glim/glim_guide.gd:446
+#: systems/glim/glim_guide.gd:476
 msgid "Help the crew clear the east bank for rocket parts."
 msgstr "帮队伍清理东岸，找火箭零件。"
 
-#: systems/glim/glim_guide.gd:448
+#: systems/glim/glim_guide.gd:478
 msgid "Repair this outpost for %s to shorten the drive."
 msgstr "花费 %s 修复这座前哨站，就能缩短运输路线。"
 
-#: systems/glim/glim_guide.gd:450
+#: systems/glim/glim_guide.gd:480
 msgid "Clear this bank for rocket parts. I'll light the way."
 msgstr "清理这边的河岸，找火箭零件。我来照路。"
 
-#: systems/glim/glim_guide.gd:463
+#: systems/glim/glim_guide.gd:493
 msgid "Pick %s at the rocket. I'm riding inside this time!"
 msgstr "到火箭那里选%s。这次我要坐在里面！"
 
-#: systems/glim/glim_guide.gd:487
+#: systems/glim/glim_guide.gd:517
 msgid "Fly to {base}. Wake it to earn {reward}."
 msgstr "飞到{base}，唤醒基地就能拿到{reward}。"
 
-#: systems/glim/glim_guide.gd:501
+#: systems/glim/glim_guide.gd:531
 msgid "I checked twice, Lumi. We cleared the streets in all ten towns!"
 msgstr "我核对了两遍，Lumi。十座城镇的街道全都清理干净了！"
 
-#: systems/glim/glim_guide.gd:503
+#: systems/glim/glim_guide.gd:533
 msgid "All ten towns are clear, Lumi! Ochre's drill gets us past 68%."
 msgstr "十座城镇都清理干净了，Lumi！有了 Ochre 的钻机，我们就能突破 68% 了。"
 
-#: systems/glim/glim_guide.gd:541
+#: systems/glim/glim_guide.gd:571
 msgid "Let's build a Bot Bay at the workbench. I could use a hand."
 msgstr "去工作台建个机器人舱吧。我也想要个帮手。"
 
-#: systems/glim/glim_guide.gd:543
+#: systems/glim/glim_guide.gd:573
 msgid "The Bot Bay is ready. Let's make our first helper!"
 msgstr "机器人舱建好了。来造第一个小帮手吧！"
 
-#: systems/glim/glim_guide.gd:545
+#: systems/glim/glim_guide.gd:575
 msgid "Look at it go! Let's clear three hexes together."
 msgstr "瞧它干得多起劲！一起清理三个六角格吧。"
 
-#: systems/glim/glim_guide.gd:545
+#: systems/glim/glim_guide.gd:575
 msgid "Let's clear three hexes. Scoopie's work counts too."
 msgstr "一起清理三个六角格吧。Scoopie清理的也算。"
 
-#: systems/glim/glim_guide.gd:550
+#: systems/glim/glim_guide.gd:580
 msgid "Haul the crew’s bales while they clear the next hex."
 msgstr "趁队伍清理下一个六角格，把压好的捆包运走。"
 
-#: systems/glim/glim_guide.gd:552 data/objectives.json:objectives[hex10].lines
+#: systems/glim/glim_guide.gd:582 data/objectives.json:objectives[hex10].lines
 msgid "Let's clear ten hexes. I'll count the crew's, too."
 msgstr "咱们来清理十个六角格吧。队友清理的我也会算上！"
 
-#: systems/glim/glim_guide.gd:562
+#: systems/glim/glim_guide.gd:592
 msgid "Your tools came along. Sell bales at the scale for %d%% more %s."
 msgstr "你的工具也带来了。在秤上卖掉捆包，能多赚%d%%的%s。"
 
-#: systems/glim/glim_guide.gd:564
+#: systems/glim/glim_guide.gd:594
 msgid "Your tools came along, Lumi. Sell bales at the scale for %s."
 msgstr "Lumi，你的工具也带来了。在秤上卖掉捆包，赚取%s。"
 
-#: systems/glim/glim_guide.gd:566
+#: systems/glim/glim_guide.gd:596
 msgid "Three hexes, Lumi. Let's see where those tracks go."
 msgstr "三个六角格，Lumi。看看这些车辙通向哪里吧。"
 
-#: systems/glim/glim_guide.gd:569
+#: systems/glim/glim_guide.gd:599
 msgid "We found the coil! Build the rocket on Garden Row's pad."
 msgstr "找到线圈了！去花园街的发射台造火箭吧。"
 
-#: systems/glim/glim_guide.gd:571
+#: systems/glim/glim_guide.gd:601
 msgid "Build our rocket on the marked pad at Garden Row."
 msgstr "在花园街标记的发射台上造我们的火箭吧。"
 
-#: systems/glim/glim_guide.gd:607
+#: systems/glim/glim_guide.gd:637
 msgid "Press bales for our Haul Bug. Its sales will help fund %s."
 msgstr "压好捆包交给Haul Bug，卖了就能给%s攒钱。"
 
-#: systems/glim/glim_guide.gd:611 systems/glim/glim_guide.gd:677
+#: systems/glim/glim_guide.gd:641 systems/glim/glim_guide.gd:707
 msgid "For %s, a Bot Bay and Haul Bug can sell our bales here."
 msgstr "花%s就能在这里建机器人舱，造一台Haul Bug帮我们卖捆包。"
 
-#: systems/glim/glim_guide.gd:612
+#: systems/glim/glim_guide.gd:642
 msgid "Bales pay more now! Scoop the marked hex and sell at the scale to fund %s."
 msgstr "捆包涨价了！清理标记的六角格，在磅秤上卖掉捆包，给%s攒钱吧。"
 
-#: systems/glim/glim_guide.gd:620
+#: systems/glim/glim_guide.gd:650
 msgid "Pick %s at the rocket. We need that star chart."
 msgstr "在火箭旁选%s。我们需要那张星图。"
 
-#: systems/glim/glim_guide.gd:622
+#: systems/glim/glim_guide.gd:652
 msgid "Fly to %s. The Big Wheel has a fuel cell."
 msgstr "飞往%s吧。摩天轮上有块燃料电池。"
 
-#: systems/glim/glim_guide.gd:624
+#: systems/glim/glim_guide.gd:654
 msgid "Fly to %s for the thrusters. Let's beat gravity!"
 msgstr "飞到%s去拿推进器。咱们要战胜引力！"
 
-#: systems/glim/glim_guide.gd:662
+#: systems/glim/glim_guide.gd:692
 msgid "Help the crew clear the yard for the crane."
 msgstr "帮队伍清理场地，给龙门吊腾出地方。"
 
-#: systems/glim/glim_guide.gd:664
+#: systems/glim/glim_guide.gd:694
 msgid "Help the crew clear the streets below the mast."
 msgstr "帮队伍清理信号塔下的街道。"
 
-#: systems/glim/glim_guide.gd:666
+#: systems/glim/glim_guide.gd:696
 msgid "Let's help the crew. I want to see that wheel turn!"
 msgstr "咱们去帮忙吧。我想看看摩天轮转起来的样子！"
 
-#: systems/glim/glim_guide.gd:668
+#: systems/glim/glim_guide.gd:698
 msgid "Six crews! Let's clear the last hexes for the thrusters."
 msgstr "六支队伍了！清完最后几个六角格，咱们就能拿到推进器了。"
 
-#: systems/glim/glim_guide.gd:678
+#: systems/glim/glim_guide.gd:708
 msgid "Clear the hexes around the %s."
 msgstr "清理%s周围的六角格。"
 
-#: systems/glim/glim_guide.gd:680
+#: systems/glim/glim_guide.gd:710
 msgid "The crew can help us clear the rest of this patch."
 msgstr "剩下这片地方，队伍能帮我们一起清理。"
 
-#: systems/glim/glim_guide.gd:684
+#: systems/glim/glim_guide.gd:714
 msgid "I see Garden Row's Windpump! Clear one hex for our crew."
 msgstr "我看见花园街的风力水泵了！先给队友们清出一个六角格吧。"
 
-#: systems/glim/glim_guide.gd:686
+#: systems/glim/glim_guide.gd:716
 msgid "I'm still with you, Lumi. Clear one hex for our repair crew."
 msgstr "Lumi，我还在你身边。给维修队清出一个六角格吧。"
 
-#: systems/glim/glim_guide.gd:688
+#: systems/glim/glim_guide.gd:718
 msgid "Let's clear a spot for our crew at %s."
 msgstr "在%s清出一块地方，让队伍进来吧。"
 
-#: systems/glim/glim_guide.gd:694
+#: systems/glim/glim_guide.gd:724
 msgid "Let's clear the marked hex so we can repair the outpost."
 msgstr "把标出的六角格清理干净，就能修前哨站了。"
 
-#: systems/glim/glim_guide.gd:696
+#: systems/glim/glim_guide.gd:726
 msgid "This outpost needs repairs. Follow me!"
 msgstr "这个前哨站需要修理。跟我来！"
 
-#: systems/glim/glim_guide.gd:698
+#: systems/glim/glim_guide.gd:728
 msgid "I've marked a spot for the %s."
 msgstr "我标好了建造%s的位置。"
 
-#: systems/glim/glim_guide.gd:702
+#: systems/glim/glim_guide.gd:732
 msgid "Wake the crane. Let's get those plates on our rocket."
 msgstr "启动龙门吊。咱们把那些钢板装到火箭上吧。"
 
-#: systems/glim/glim_guide.gd:707
+#: systems/glim/glim_guide.gd:737
 msgid "Wake the Windpump and every bale sells for %s× as much!"
 msgstr "启动风力水泵，每个捆包都能卖到现在的%s倍！"
 
-#: systems/glim/glim_guide.gd:709
+#: systems/glim/glim_guide.gd:739
 msgid "Time to wake the %s. Right this way!"
 msgstr "该唤醒%s了。走这边！"
 
@@ -12601,8 +12605,8 @@ msgid "Contract fulfilled. The board's lit up green."
 msgstr "委托达成。面板亮绿灯了。"
 
 #: data/fabricator.json:verdance.desc
-msgid "Start and upgrade in Bot Bay → Fabricator. Each robot costs extra. Orders wait to protect your reserve."
-msgstr "在「机器人舱 → 制造机」启动并升级生产线。每台机器人单独收费。能留足储备时才会生产。"
+msgid "Builds robots automatically. Start and upgrade in Bot Bay → Fabricator. Each bot uses surplus funds."
+msgstr "自动制造机器人。在「机器人舱 → 制造机」启动和升级。每台单独付费，保留储备。"
 
 #: data/fabricator.json:desc
 msgid "A builder bot that makes more robots for your bases. Set the mix in Bot Bay → Fabricator."
@@ -19656,6 +19660,9 @@ msgstr "清理Tidewell的 30%"
 #: data/chains/tidewell.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewell达 30%"
+
+#~ msgid "Start and upgrade in Bot Bay → Fabricator. Each robot costs extra. Orders wait to protect your reserve."
+#~ msgstr "在「机器人舱 → 制造机」启动并升级生产线。每台机器人单独收费。能留足储备时才会生产。"
 
 #~ msgid "Bales sell for +%d%% (now +%d%%)"
 #~ msgstr "草捆售价+%d%%（当前+%d%%）"

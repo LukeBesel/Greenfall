@@ -717,7 +717,7 @@ msgstr "川の両岸にロケットの部品があるよ。まずはウェンド
 msgid "Cross the bridge, Lumi. Your crew can bring the bales back."
 msgstr "橋を渡って、ルミ。荷物は仲間が運んでくれるよ。"
 
-#: planet/bellford/bellford.gd:287 story/objectives.gd:2230 systems/glim/glim_guide.gd:435
+#: planet/bellford/bellford.gd:287 story/objectives.gd:2230 systems/glim/glim_guide.gd:465
 msgid "Let your crew handle heavy junk or buy Lift Strength II at the workbench."
 msgstr "重いゴミは仲間に任せるか、作業台で持ち上げ力IIを買おう。"
 
@@ -2396,11 +2396,11 @@ msgstr " m/s"
 msgid "Bales carried"
 msgstr "ベール積載数"
 
-#: story/launch_jobs.gd:180 systems/glim/glim_guide.gd:853 data/robots.json:types[scoopie].upgrades[1].name
+#: story/launch_jobs.gd:180 systems/glim/glim_guide.gd:883 data/robots.json:types[scoopie].upgrades[1].name
 msgid "Pick-up speed"
 msgstr "拾う速度"
 
-#: story/launch_jobs.gd:181 systems/glim/glim_guide.gd:870
+#: story/launch_jobs.gd:181 systems/glim/glim_guide.gd:900
 msgid "Try %s at the Bot Bay. It speeds up every Scoopie."
 msgstr "ボットベイで「%s」を試そう。Scoopieがみんな速くなるよ。"
 
@@ -2470,7 +2470,7 @@ msgid "Rocket"
 msgstr "ロケット"
 
 #: story/objectives.gd:634 story/objectives.gd:950 story/objectives.gd:1023
-#: systems/glim/glim_guide.gd:348 systems/glim/glim_guide.gd:650 systems/glim/glim_guide.gd:842
+#: systems/glim/glim_guide.gd:378 systems/glim/glim_guide.gd:680 systems/glim/glim_guide.gd:872
 msgid "Add a Haul Bug here to sell the crew’s bales."
 msgstr "ここでHaul Bugを作って仲間のベールを売ろう。"
 
@@ -2593,7 +2593,7 @@ msgstr "満杯のベールを売ってオービタル推進の資金を貯めよ
 msgid "Build the Request Board to earn cubes."
 msgstr "依頼ボードを作ってキューブを稼ごう。"
 
-#: story/objectives.gd:1034 systems/glim/glim_guide.gd:682
+#: story/objectives.gd:1034 systems/glim/glim_guide.gd:712
 msgid "I'll watch the crew. You can upgrade %s at the bench."
 msgstr "僕が仲間を見てるよ。作業台で「%s」を強化できるよ。"
 
@@ -2802,7 +2802,7 @@ msgstr "スペース  一時停止   ·   Esc  スキップ"
 msgid "Fly to %s for scrap to sell."
 msgstr "%sへ飛んで、売れるガラクタを集めよう。"
 
-#: story/survey_route.gd:192 story/survey_route.gd:199 systems/glim/glim_guide.gd:625
+#: story/survey_route.gd:192 story/survey_route.gd:199 systems/glim/glim_guide.gd:655
 #: ui/system_map.gd:912
 msgid "Next stop, %s. Pick it at the rocket."
 msgstr "次は%sだよ。ロケットで行き先を選んでね。"
@@ -4199,195 +4199,199 @@ msgstr "作業場のためにパーツを集めよう。ベールがもっと高
 msgid "Let's sell a few more bales to pay for this."
 msgstr "ベールをあと少し売って、代金を用意しよう。"
 
-#: systems/glim/glim_guide.gd:392
+#: systems/glim/glim_guide.gd:210
+msgid "Want a bot that builds bots? Look in Build → Machines."
+msgstr "ボットを作るボットが欲しい？「建造 → 機械」を見てね。"
+
+#: systems/glim/glim_guide.gd:422
 msgid "Until we hire a Haul Bug, press [%s] by a bale and carry it to the scale."
 msgstr "Haul Bugが来るまでは、ベールのそばで[%s]を押して、はかりまで運ぼう。"
 
-#: systems/glim/glim_guide.gd:405
+#: systems/glim/glim_guide.gd:435
 msgid "Press [%s] to pick up Scoopie's bale. Take it to the scale to reach %d sales!"
 msgstr "[%s]でScoopieのベールを拾おう。はかりに運べば、販売回数が%d回になるよ！"
 
-#: systems/glim/glim_guide.gd:407
+#: systems/glim/glim_guide.gd:437
 msgid "Scoopie made a bale! Press [%s] beside it and take it to the scale."
 msgstr "Scoopieがベールを作ったよ！ そばで[%s]を押して、はかりまで運ぼう。"
 
-#: systems/glim/glim_guide.gd:413
+#: systems/glim/glim_guide.gd:443
 msgid "This way to %s. I'll stay close."
 msgstr "%sはこっちだよ。そばにいるからね。"
 
-#: systems/glim/glim_guide.gd:423
+#: systems/glim/glim_guide.gd:453
 msgid "This way to %s. Click and hold [%s] to boost."
 msgstr "%sはこっちだよ。[%s]を押し込んだままで加速！"
 
-#: systems/glim/glim_guide.gd:424
+#: systems/glim/glim_guide.gd:454
 msgid "This way to %s. Hold [%s] to boost."
 msgstr "%sはこっちだよ。[%s]を長押しで加速！"
 
-#: systems/glim/glim_guide.gd:432
+#: systems/glim/glim_guide.gd:462
 msgid "More towns need supplies. Let's upgrade the rocket at the workbench."
 msgstr "ほかの街にも物資が必要だね。作業台でロケットを強化しよう。"
 
-#: systems/glim/glim_guide.gd:437 ui/list_detail.gd:914
+#: systems/glim/glim_guide.gd:467 ui/list_detail.gd:914
 msgid "Scoop Size II grabs up to three pieces at once."
 msgstr "スコップサイズIIなら一度に最大3個拾えるよ。"
 
-#: systems/glim/glim_guide.gd:444
+#: systems/glim/glim_guide.gd:474
 msgid "Follow my light to the east bank."
 msgstr "僕の光について東岸へ行こう。"
 
-#: systems/glim/glim_guide.gd:446
+#: systems/glim/glim_guide.gd:476
 msgid "Help the crew clear the east bank for rocket parts."
 msgstr "仲間と東岸を片付けてロケットの部品を探そう。"
 
-#: systems/glim/glim_guide.gd:448
+#: systems/glim/glim_guide.gd:478
 msgid "Repair this outpost for %s to shorten the drive."
 msgstr "%s でこの前哨基地を修理すると、運搬距離が短くなるよ。"
 
-#: systems/glim/glim_guide.gd:450
+#: systems/glim/glim_guide.gd:480
 msgid "Clear this bank for rocket parts. I'll light the way."
 msgstr "この岸を片付けてロケットの部品を探そう。僕が道を照らすよ。"
 
-#: systems/glim/glim_guide.gd:463
+#: systems/glim/glim_guide.gd:493
 msgid "Pick %s at the rocket. I'm riding inside this time!"
 msgstr "ロケットで%sを選んでね。今度は僕も中に乗るよ！"
 
-#: systems/glim/glim_guide.gd:487
+#: systems/glim/glim_guide.gd:517
 msgid "Fly to {base}. Wake it to earn {reward}."
 msgstr "{base}へ飛ぼう。基地を目覚めさせれば、{reward}がもらえるよ。"
 
-#: systems/glim/glim_guide.gd:501
+#: systems/glim/glim_guide.gd:531
 msgid "I checked twice, Lumi. We cleared the streets in all ten towns!"
 msgstr "二度も確かめたよ、Lumi。10の町の通りが全部きれいになった！"
 
-#: systems/glim/glim_guide.gd:503
+#: systems/glim/glim_guide.gd:533
 msgid "All ten towns are clear, Lumi! Ochre's drill gets us past 68%."
 msgstr "10の町が全部きれいになったよ、Lumi！ Ochreのドリルがあれば68%を超えられるよ。"
 
-#: systems/glim/glim_guide.gd:541
+#: systems/glim/glim_guide.gd:571
 msgid "Let's build a Bot Bay at the workbench. I could use a hand."
 msgstr "作業台でボットベイを作ろう。僕も仲間がほしいな。"
 
-#: systems/glim/glim_guide.gd:543
+#: systems/glim/glim_guide.gd:573
 msgid "The Bot Bay is ready. Let's make our first helper!"
 msgstr "ボットベイができたね。最初の仲間を作ろう！"
 
-#: systems/glim/glim_guide.gd:545
+#: systems/glim/glim_guide.gd:575
 msgid "Look at it go! Let's clear three hexes together."
 msgstr "見て、もう働いてる！ 一緒にヘックスを3個片付けよう。"
 
-#: systems/glim/glim_guide.gd:545
+#: systems/glim/glim_guide.gd:575
 msgid "Let's clear three hexes. Scoopie's work counts too."
 msgstr "ヘックスを3個片付けよう。Scoopieが片付けた分も数に入るよ。"
 
-#: systems/glim/glim_guide.gd:550
+#: systems/glim/glim_guide.gd:580
 msgid "Haul the crew’s bales while they clear the next hex."
 msgstr "仲間が次のヘックスを片付ける間に、ベールを運ぼう。"
 
-#: systems/glim/glim_guide.gd:552 data/objectives.json:objectives[hex10].lines
+#: systems/glim/glim_guide.gd:582 data/objectives.json:objectives[hex10].lines
 msgid "Let's clear ten hexes. I'll count the crew's, too."
 msgstr "ヘックスを10個片付けよう。仲間の分も僕が数えるよ。"
 
-#: systems/glim/glim_guide.gd:562
+#: systems/glim/glim_guide.gd:592
 msgid "Your tools came along. Sell bales at the scale for %d%% more %s."
 msgstr "道具も持ってきたよ。はかりでベールを売ると%d%%多く%sがもらえるよ。"
 
-#: systems/glim/glim_guide.gd:564
+#: systems/glim/glim_guide.gd:594
 msgid "Your tools came along, Lumi. Sell bales at the scale for %s."
 msgstr "Lumi、道具も持ってきたよ。はかりでベールを売って%sを稼ごう。"
 
-#: systems/glim/glim_guide.gd:566
+#: systems/glim/glim_guide.gd:596
 msgid "Three hexes, Lumi. Let's see where those tracks go."
 msgstr "ヘックスは3個だよ、Lumi。あの跡をたどろう。"
 
-#: systems/glim/glim_guide.gd:569
+#: systems/glim/glim_guide.gd:599
 msgid "We found the coil! Build the rocket on Garden Row's pad."
 msgstr "コイルが見つかったよ！ ガーデン通りの発射台でロケットを作ろう。"
 
-#: systems/glim/glim_guide.gd:571
+#: systems/glim/glim_guide.gd:601
 msgid "Build our rocket on the marked pad at Garden Row."
 msgstr "ガーデン通りの印のある発射台で僕らのロケットを作ろう。"
 
-#: systems/glim/glim_guide.gd:607
+#: systems/glim/glim_guide.gd:637
 msgid "Press bales for our Haul Bug. Its sales will help fund %s."
 msgstr "Haul Bugにベールを作ってあげよう。売上が%sの資金になるよ。"
 
-#: systems/glim/glim_guide.gd:611 systems/glim/glim_guide.gd:677
+#: systems/glim/glim_guide.gd:641 systems/glim/glim_guide.gd:707
 msgid "For %s, a Bot Bay and Haul Bug can sell our bales here."
 msgstr "%sでボットベイとHaul Bugを作れば、ここでベールを売ってくれるよ。"
 
-#: systems/glim/glim_guide.gd:612
+#: systems/glim/glim_guide.gd:642
 msgid "Bales pay more now! Scoop the marked hex and sell at the scale to fund %s."
 msgstr "ベールが高く売れるよ！ 印の付いたヘックスを片付けて、はかりで売ろう。%sの資金になるよ。"
 
-#: systems/glim/glim_guide.gd:620
+#: systems/glim/glim_guide.gd:650
 msgid "Pick %s at the rocket. We need that star chart."
 msgstr "ロケットで%sを選んで。あの星図が必要だよ。"
 
-#: systems/glim/glim_guide.gd:622
+#: systems/glim/glim_guide.gd:652
 msgid "Fly to %s. The Big Wheel has a fuel cell."
 msgstr "%sに飛ぼう。観覧車に燃料電池があるよ。"
 
-#: systems/glim/glim_guide.gd:624
+#: systems/glim/glim_guide.gd:654
 msgid "Fly to %s for the thrusters. Let's beat gravity!"
 msgstr "%sにスラスターを取りに行こう。重力に勝つぞ！"
 
-#: systems/glim/glim_guide.gd:662
+#: systems/glim/glim_guide.gd:692
 msgid "Help the crew clear the yard for the crane."
 msgstr "仲間と一緒にクレーン用の広場を片付けよう。"
 
-#: systems/glim/glim_guide.gd:664
+#: systems/glim/glim_guide.gd:694
 msgid "Help the crew clear the streets below the mast."
 msgstr "仲間と一緒にマストの下の通りを片付けよう。"
 
-#: systems/glim/glim_guide.gd:666
+#: systems/glim/glim_guide.gd:696
 msgid "Let's help the crew. I want to see that wheel turn!"
 msgstr "仲間を手伝おう。あの観覧車が回るところを見たいな！"
 
-#: systems/glim/glim_guide.gd:668
+#: systems/glim/glim_guide.gd:698
 msgid "Six crews! Let's clear the last hexes for the thrusters."
 msgstr "これで6チーム！残りのヘックスを片付けてスラスターを手に入れよう。"
 
-#: systems/glim/glim_guide.gd:678
+#: systems/glim/glim_guide.gd:708
 msgid "Clear the hexes around the %s."
 msgstr "%sの周りのヘックスを片付けよう。"
 
-#: systems/glim/glim_guide.gd:680
+#: systems/glim/glim_guide.gd:710
 msgid "The crew can help us clear the rest of this patch."
 msgstr "残りは仲間と一緒に片付けよう。"
 
-#: systems/glim/glim_guide.gd:684
+#: systems/glim/glim_guide.gd:714
 msgid "I see Garden Row's Windpump! Clear one hex for our crew."
 msgstr "ガーデン通りの風力ポンプが見えた！ 仲間のためにヘックスを1個片付けよう。"
 
-#: systems/glim/glim_guide.gd:686
+#: systems/glim/glim_guide.gd:716
 msgid "I'm still with you, Lumi. Clear one hex for our repair crew."
 msgstr "僕はここにいるよ、Lumi。修理班のためにヘックスを1個片付けよう。"
 
-#: systems/glim/glim_guide.gd:688
+#: systems/glim/glim_guide.gd:718
 msgid "Let's clear a spot for our crew at %s."
 msgstr "%sに仲間のための場所を作ろう。"
 
-#: systems/glim/glim_guide.gd:694
+#: systems/glim/glim_guide.gd:724
 msgid "Let's clear the marked hex so we can repair the outpost."
 msgstr "印をつけたヘックスを片付ければ、前哨基地を修理できるよ。"
 
-#: systems/glim/glim_guide.gd:696
+#: systems/glim/glim_guide.gd:726
 msgid "This outpost needs repairs. Follow me!"
 msgstr "この前哨基地は修理が必要だよ。ついてきて！"
 
-#: systems/glim/glim_guide.gd:698
+#: systems/glim/glim_guide.gd:728
 msgid "I've marked a spot for the %s."
 msgstr "%sを建てる場所に印をつけたよ。"
 
-#: systems/glim/glim_guide.gd:702
+#: systems/glim/glim_guide.gd:732
 msgid "Wake the crane. Let's get those plates on our rocket."
 msgstr "クレーンを動かそう。あの装甲板をロケットに取り付けるよ。"
 
-#: systems/glim/glim_guide.gd:707
+#: systems/glim/glim_guide.gd:737
 msgid "Wake the Windpump and every bale sells for %s× as much!"
 msgstr "風力ポンプを動かすと、どのベールも今の%s倍で売れるよ！"
 
-#: systems/glim/glim_guide.gd:709
+#: systems/glim/glim_guide.gd:739
 msgid "Time to wake the %s. Right this way!"
 msgstr "%sを目覚めさせよう。こっちだよ！"
 
@@ -12601,8 +12605,8 @@ msgid "Contract fulfilled. The board's lit up green."
 msgstr "依頼完了。ボードが緑に光った。"
 
 #: data/fabricator.json:verdance.desc
-msgid "Start and upgrade in Bot Bay → Fabricator. Each robot costs extra. Orders wait to protect your reserve."
-msgstr "「ボットベイ → ファブリケーター」で起動・強化。ロボットの製造費は別。予備資金を残せるまで注文は待機する。"
+msgid "Builds robots automatically. Start and upgrade in Bot Bay → Fabricator. Each bot uses surplus funds."
+msgstr "ロボットを自動製造。「ボットベイ → ファブリケーター」で起動・強化。予備資金を残して1台ずつ支払う。"
 
 #: data/fabricator.json:desc
 msgid "A builder bot that makes more robots for your bases. Set the mix in Bot Bay → Fabricator."
@@ -19656,6 +19660,9 @@ msgstr "Tidewellの30%を片づける"
 #: data/chains/tidewell.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewellを30%に"
+
+#~ msgid "Start and upgrade in Bot Bay → Fabricator. Each robot costs extra. Orders wait to protect your reserve."
+#~ msgstr "「ボットベイ → ファブリケーター」で起動・強化。ロボットの製造費は別。予備資金を残せるまで注文は待機する。"
 
 #~ msgid "Bales sell for +%d%% (now +%d%%)"
 #~ msgstr "ベールの売値+%d%%（現在+%d%%）"

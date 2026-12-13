@@ -1,7 +1,7 @@
 {
   "_doc": "The Gantry Crane unlocks a local builder on Verdance. Other worlds retain their campaign unlock and throughput. A new Verdance table starts paused with a reserve for the next yard. The active line spends once per robot and ships to working bases. Level costs are paid separately. The automatic fleet limit scales with the size of each globe.",
   "verdance": {
-    "desc": "Start and upgrade in Bot Bay → Fabricator. Each robot costs extra. Orders wait to protect your reserve.",
+    "desc": "Builds robots automatically. Start and upgrade in Bot Bay → Fabricator. Each bot uses surplus funds.",
     "unlock_site": "gantry_works",
     "cost": {"cubes": 5000, "parts": 200},
     "default_mix": {"scoopie": 2, "haulbug": 1},

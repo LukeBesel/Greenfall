@@ -34,10 +34,40 @@ Check the last few metres at normal speed. The distance should give
 way to the boarding prompt and the flight list should select the
 unfinished repair. Up should reach Landing Yard in one press.
 
+A simulated controller confirmed the same trip from the same detour
+save in a separate process. The card showed **Rocket** inside boarding
+range and Confirm chose Gantry Works. The local driver's first sale was
+356.72 cubes after 37 seconds. The plates went on at 68.0 minutes.
+The script used keyboard steering as well as controller buttons.
+
 A separate sale test primes the Garden Row price, pays the crane
 and delivers a second load in the same frame. A 32-unit load pays
 35 cubes before the repair and 122.5 after it. The crew ledger and
 wallet both have to use the new rate immediately.
+
+## Finding the builder after Continue
+
+Copy the repaired Gantry save and use `--walk-opening-route=4` with
+`--walk-opening-fabricator --walk-opening-builder-invite`. In the
+4× keyboard run, WREN explained the tower first. At 68.4 game
+minutes Juno asked “Want a bot that builds bots? Look in Build →
+Machines.” The signal tower remained the objective. The table cost
+5,000 cubes and 200 Parts. Opening the Bot Bay selected the stopped
+builder. At 68.6 minutes the pilot started the default two-cleaner,
+one-driver mix with protected savings.
+
+When the Signal Mast woke at 74.7 minutes, the saved roster had
+13 workers. The first automatic Scoopie, Ratchet-8, had cleared a
+Gantry block and pressed eight bales. Fuse-11 had hauled six loads
+at Landing Yard. Grommet-12 had just arrived at Garden Row. The
+fourth order was a Scoopie at 8.56% with 150 cubes and 30 Parts
+already paid. The two manual hires at Signal Heights made 14 sales.
+
+For a first playtest, linger at the workbench after the crane. Try
+buying the table before Juno speaks and verify the next reminder points
+to the Bot Bay. Try returning with one Part missing from the protected
+budget. The optional tip should wait. A manual purchase stays available
+as soon as the table alone is affordable.
 
 ## The first survey on return
 
