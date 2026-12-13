@@ -8,7 +8,9 @@ are historical. Their branch, update script and integration instructions are obs
 
 ## Prompt for any AI
 
-> Continue Greenfall on codex/planet-one. Read AGENTS.md, docs/TASKS.md,
+> Read the [Mac walkthrough checklist](ROADMAP.md#mac-playthrough-notes--december-13) first.
+> During the walkthrough, record feedback only. Once Lucas requests fixes,
+> continue Greenfall on codex/planet-one. Read AGENTS.md, docs/TASKS.md,
 > docs/HANDOFF.md and docs/LUCAS_PLAN.md. Check the live branch and local changes
 > first. Preserve saves, downloads and other contributors' work. Focus on Verdance.
 > Start with the most important unverified item below. Reproduce it in Godot 4.7.2
@@ -60,6 +62,18 @@ target is 35%. Use a copy in an isolated profile. Do not load these into
 a player's normal save folder. A new checkout can also start from scratch.
 
 ## Do these next
+
+**Start with Lucas’s [December 13 Mac playthrough](ROADMAP.md#mac-playthrough-notes--december-13).**
+These open items capture player observations and proposed changes. Use them when earlier plans conflict.
+After the walkthrough, reproduce the startup stalls, stuck movement and camera jumps first.
+Then walk the first Scoopie through Juno training, gear hunting, Bot Bay expansion and the
+West Bank before the bridge. Check that the East Bank leads forward without a repeat trip.
+
+For Juno’s Command view, start in `robots/sphere/sphere_command.gd` and
+`planet/sphere/sphere_cam.gd`. Test on a Mac trackpad. The player wants to see the
+whole area in range at once, spot unfinished hexes and move bots without accidental orders.
+Zoom controls framing, signal upgrades reveal more territory and selection upgrades
+change how many hexes a click assigns. Check all three separately.
 
 1. **Run on a Mac.** Lucas uses macOS. Follow [PLAYTEST](PLAYTEST.md). Check Finder launch,
    Metal, text at 1280 × 720 and Retina, trackpad look and click, Return, fullscreen,

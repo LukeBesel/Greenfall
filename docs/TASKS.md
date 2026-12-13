@@ -1,6 +1,6 @@
 # Greenfall · current work
 
-Start with the [December 13 handoff](HANDOFF.md) for the current GitHub branch, tested builds, replay profiles and the next three priorities.
+Start with the [Mac walkthrough checklist](ROADMAP.md#mac-playthrough-notes--december-13) and [December 13 handoff](HANDOFF.md). Lucas is collecting feedback on Verdance. Wait for his go-ahead before implementing fixes.
 
 ## Current plan
 
