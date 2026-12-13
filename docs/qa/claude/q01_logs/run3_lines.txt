@@ -1,0 +1,1333 @@
+[q01] watch on, out=docs/qa/claude/q01_logs/run3.json
+[clarity]   0.0 min  bin body 0.00 m from its bay anchor
+[q01] world ready at 0.2 s game, 14 s wall
+[q01]   0.00 min CARD  "" cubes=0
+[clarity]   0.0 min  drawn: none
+[clarity]   0.0 min  card: checklist: Fix the workbench  E
+[clarity]   0.0 min  scoopie: Locked · research Salvage Logic (bench tier 1)
+[clarity]   0.0 min  beam: bench
+[clarity]   0.0 min  drawn: beam + trail
+[clarity]   0.0 min  beam: none
+[clarity]   0.0 min  drawn: none
+[q01] FIRST pickup           0.00 min {"type":"paper"}
+[clarity]   0.0 min  cut(story): Achievement: First Scoop. Pick up your first piece of trash.
+[clarity]   0.0 min  drawn: beam + trail
+[clarity]   0.1 min  card: checklist: Pick up trash: hold  LMB
+[clarity]   0.1 min  beam: bin
+[clarity]   0.1 min  WREN: Fix the old workbench. Pick up trash, find parts, and build a signal tower so we can [glitch]talk ag—[/glitch]
+[q01]   0.07 min CARD dump3 "Fill the trash bin 3 times" cubes=0
+[card] 0.1 min  dump3  "Fill the trash bin 3 times"  cubes=0 earned=0  planet 0.0% hubs 1 hexes 0 plants 0 base 1 income 0/min robots 0
+[q01] FIRST income           0.08 min {"amount":4.0}
+[q01] FIRST bin_dump         0.08 min {"paid":4.0}
+[clarity]   0.1 min  drawn: beam
+[clarity]   0.1 min  card: Buy a workbench upgrade
+[clarity]   0.1 min  chapter: Chapter 1 · The crash yard
+[clarity]   0.1 min  beam: hex, site 0 (-8, 14)
+[clarity]   0.1 min  drawn: none
+[clarity]   0.1 min  drawn: beam
+[clarity]   0.2 min  beam: bench
+[clarity]   0.2 min  drawn: none
+[clarity]   0.2 min  prompt: E   Open the workbench
+[clarity]   0.2 min  drawn: beam
+[clarity]   0.2 min  drawn: beam + trail
+[clarity]   0.2 min  drawn: none
+[clarity]   0.2 min  beam: hex, site 0 (-8, 14)
+[clarity]   0.3 min  drawn: beam + trail
+[clarity]   0.3 min  drawn: beam
+[clarity]   0.3 min  drawn: beam + trail
+[clarity]   0.3 min  beam: bench
+[clarity]   0.3 min  drawn: beam
+[clarity]   0.4 min  drawn: none
+[clarity]   0.4 min  prompt: E   Open the workbench
+[clarity]   0.4 min  drawn: beam
+[q01]   0.39 min CARD compartment "Buy a bigger chest" cubes=20
+[card] 0.4 min  compartment  "Buy a bigger chest"  price { "cubes": 35.0 }  cubes=20 earned=20  planet 0.0% hubs 1 hexes 0 plants 0 base 1 income 64/min robots 0
+[clarity]   0.4 min  beam: hex, site 0 (-8, 14)
+[clarity]   0.4 min  drawn: none
+[clarity]   0.4 min  drawn: beam
+[clarity]   0.5 min  drawn: none
+[clarity]   0.5 min  drawn: beam
+[clarity]   0.5 min  drawn: none
+[clarity]   0.6 min  drawn: beam
+[clarity]   0.7 min  drawn: none
+[clarity]   0.7 min  drawn: beam
+[clarity]   0.7 min  drawn: none
+[clarity]   0.7 min  drawn: beam
+[clarity]   0.9 min  drawn: none
+[clarity]   1.0 min  prompt: E   Open the workbench
+[clarity]   1.0 min  drawn: beam
+[clarity]   1.0 min  drawn: none
+[clarity]   1.0 min  prompt: E   Open the workbench
+[clarity]   1.0 min  drawn: beam
+[clarity]   1.1 min  drawn: none
+[clarity]   1.2 min  prompt: E   Open the workbench
+[clarity]   1.2 min  drawn: beam
+[q01] FIRST upgrade          1.39 min {"id":"compartment_size"}
+[q01]   1.39 min upgrade {"cubes_after":1.0,"id":"compartment_size","level":1}
+[clarity]   1.4 min  cut(hint): A robot part is buried nearby. Walk toward it. When it beeps, dig.
+[clarity]   1.4 min  card: Buy a bigger chest
+[clarity]   1.4 min  beam: hex, site 0 (-13, 16)
+[q01]   1.40 min CARD baler "Save up for the Baler" cubes=11
+[clarity]   1.4 min  drawn: none
+[clarity]   1.4 min  cut(story): Achievement: Tinkerer. Buy your first upgrade.
+[clarity]   1.4 min  drawn: beam + trail
+[card] 1.4 min  baler  "Save up for the Baler"  price { "cubes": 80.0 }  cubes=11 earned=46  planet 0.0% hubs 1 hexes 0 plants 0 base 1 income 29/min robots 0
+[clarity]   1.4 min  drawn: beam
+[clarity]   1.4 min  beam: none
+[clarity]   1.4 min  drawn: none
+[q01] FIRST part             1.44 min {}
+[clarity]   1.4 min  cut(reward): Found: Rusty Hopper Liner  +5 parts
+[clarity]   1.5 min  card: Save up for the Baler | A tight bale wastes nothing, so it makes more cubes. | > cubes 11 / 80 | [11 / 80]
+[clarity]   1.5 min  prompt: E   Open the workbench
+[clarity]   1.5 min  drawn: beam
+[clarity]   1.5 min  drawn: beam + trail
+[clarity]   1.5 min  beam: hex, site 0 (4, 22)
+[clarity]   1.5 min  drawn: none
+[clarity]   1.5 min  beam: none
+[clarity]   1.5 min  cut(reward): Found: Rusty Special Module  +5 parts
+[clarity]   1.6 min  drawn: beam + trail
+[clarity]   1.6 min  beam: hex, site 0 (4, 22)
+[clarity]   1.6 min  card: Save up for the Baler | > cubes 11 / 80 | [11 / 80]
+[clarity]   1.6 min  cut(reward): Found: Worn Drive Wheel Assembly  +12 parts
+[clarity]   1.6 min  card: Save up for the Baler | > cubes 34 / 80 | [34 / 80]
+[clarity]   1.7 min  drawn: none
+[clarity]   1.7 min  beam: none
+[clarity]   1.7 min  beam: hex, site 0 (4, 22)
+[clarity]   1.7 min  drawn: beam + trail
+[clarity]   1.8 min  drawn: beam
+[clarity]   1.9 min  card: Save up for the Baler | > cubes 38 / 80 | [38 / 80]
+[clarity]   2.1 min  prompt: E   Open the workbench
+[clarity]   2.2 min  card: Save up for the Baler | > cubes 43 / 80 | [43 / 80]
+[clarity]   2.2 min  prompt: E   Open the workbench
+[clarity]   2.3 min  prompt: E   Open the workbench
+[clarity]   2.4 min  card: Save up for the Baler | > cubes 47 / 80 | [47 / 80]
+[clarity]   2.4 min  drawn: none
+[clarity]   2.4 min  beam: none
+[clarity]   2.5 min  drawn: beam
+[clarity]   2.5 min  beam: hex, site 0 (4, 22)
+[clarity]   2.6 min  card: Save up for the Baler | > cubes 51 / 80 | [51 / 80]
+[clarity]   2.8 min  card: Save up for the Baler | > cubes 56 / 80 | [56 / 80]
+[clarity]   3.0 min  card: Save up for the Baler | > cubes 60 / 80 | [60 / 80]
+[clarity]   3.1 min  drawn: none
+[clarity]   3.1 min  beam: none
+[clarity]   3.2 min  drawn: beam
+[clarity]   3.2 min  beam: hex, site 0 (4, 22)
+[clarity]   3.3 min  card: Save up for the Baler | > cubes 66 / 80 | [66 / 80]
+[clarity]   3.3 min  drawn: none
+[clarity]   3.4 min  beam: none
+[clarity]   3.4 min  drawn: beam
+[clarity]   3.5 min  beam: hex, site 0 (4, 22)
+[clarity]   3.5 min  card: Save up for the Baler | > cubes 70 / 80 | [70 / 80]
+[clarity]   3.6 min  drawn: none
+[clarity]   3.6 min  beam: none
+[clarity]   3.8 min  drawn: beam
+[clarity]   3.8 min  beam: hex, site 0 (4, 22)
+[clarity]   3.8 min  card: Save up for the Baler | > cubes 75 / 80 | [75 / 80]
+[clarity]   3.9 min  drawn: none
+[clarity]   3.9 min  beam: none
+[clarity]   4.0 min  beam: hex, site 0 (4, 22)
+[clarity]   4.1 min  drawn: beam
+[q01]   4.13 min upgrade {"cubes_after":0.0,"id":"baler","level":1}
+[clarity]   4.1 min  drawn: none
+[q01]   4.14 min CARD power "Sell 3 bales" cubes=15
+[clarity]   4.1 min  drawn: beam
+[card] 4.2 min  power  "Sell 3 bales"  cubes=15 earned=130  planet 0.0% hubs 1 hexes 0 plants 0 base 1 income 39/min robots 0
+[clarity]   4.2 min  card: Save up for the Baler | [DONE]
+[clarity]   4.2 min  beam: hex, site 0 (-13, 16)
+[clarity]   4.2 min  drawn: none
+[clarity]   4.2 min  drawn: beam
+[clarity]   4.2 min  beam: hex, site 0 (4, 22)
+[clarity]   4.2 min  card: Sell 3 bales | Press [RMB] for a bale. Cubes for the signal tower. | [0 / 3]
+[clarity]   4.2 min  drawn: none
+[clarity]   4.3 min  beam: none
+[q01] FIRST bale_made        4.34 min {}
+[clarity]   4.3 min  cut(story): Achievement: Bale Begins. Press your first bale.
+[clarity]   4.3 min  cut(story): Achievement: Just Right. Press a perfect bale.
+[clarity]   4.4 min  drawn: beam
+[clarity]   4.4 min  card: Sell 3 bales | > Carry your bale to the scale by the bin. | [0 / 3]
+[clarity]   4.4 min  beam: bin
+[clarity]   4.4 min  prompt: E   set bale down
+[clarity]   4.4 min  drawn: none
+[q01] FIRST sale             4.43 min {"source":"lumi","value":6.5}
+[q01] FIRST sale_lumi        4.43 min {"value":6.5}
+[clarity]   4.4 min  drawn: beam
+[clarity]   4.4 min  beam: hex, site 0 (4, 22)
+[clarity]   4.4 min  drawn: none
+[clarity]   4.4 min  drawn: beam
+[clarity]   4.5 min  card: Sell 3 bales | [1 / 3]
+[clarity]   4.5 min  drawn: none
+[clarity]   4.5 min  beam: none
+[clarity]   4.6 min  card: Sell 3 bales | > Carry your bale to the scale by the bin. | [1 / 3]
+[clarity]   4.6 min  beam: bin
+[clarity]   4.6 min  prompt: E   set bale down
+[clarity]   4.6 min  drawn: beam
+[clarity]   4.7 min  drawn: none
+[clarity]   4.7 min  drawn: beam
+[clarity]   4.7 min  drawn: none
+[clarity]   4.7 min  drawn: beam
+[clarity]   4.7 min  card: Sell 3 bales | [2 / 3]
+[clarity]   4.7 min  beam: hex, site 0 (4, 22)
+[clarity]   4.8 min  drawn: none
+[clarity]   4.8 min  beam: none
+[clarity]   4.9 min  drawn: beam
+[clarity]   4.9 min  card: Sell 3 bales | > Carry your bale to the scale by the bin. | [2 / 3]
+[clarity]   4.9 min  beam: bin
+[clarity]   4.9 min  prompt: E   set bale down
+[clarity]   5.0 min  drawn: none
+[clarity]   5.0 min  beam: hex, site 0 (4, 22)
+[clarity]   5.0 min  drawn: beam
+[clarity]   5.0 min  toast(goal): The old base has power again.
+[card] 5.0 min  tower  "Build the signal tower"  price { "cubes": 50.0 }  cubes=61 earned=176  planet 0.0% hubs 1 hexes 0 plants 0 base 1 income 72/min robots 0
+[q01]   5.03 min upgrade {"cubes_after":11.0,"id":"lift_strength","level":1}
+[q01]   5.03 min CARD tower "Build the signal tower" cubes=11
+[clarity]   5.0 min  toast(goal): The old base has power again.
+[clarity]   5.0 min  drawn: none
+[clarity]   5.0 min  drawn: beam
+[clarity]   5.1 min  drawn: none
+[clarity]   5.1 min  drawn: beam
+[clarity]   5.1 min  drawn: none
+[clarity]   5.1 min  beam: none
+[clarity]   5.1 min  card: Build the signal tower | Workbench, Build tab. Then WREN can talk to you. | > cubes 11 / 50 | [11 / 50]
+[clarity]   5.1 min  chapter: Chapter 2 · A voice on the air
+[clarity]   5.2 min  drawn: beam
+[clarity]   5.2 min  beam: bin
+[clarity]   5.2 min  prompt: E   set bale down
+[clarity]   5.3 min  card: Build the signal tower | > cubes 11 / 50 | [11 / 50]
+[clarity]   5.3 min  drawn: none
+[clarity]   5.3 min  drawn: beam
+[clarity]   5.3 min  drawn: none
+[clarity]   5.3 min  beam: hex, site 0 (4, 22)
+[clarity]   5.3 min  drawn: beam
+[clarity]   5.4 min  card: Build the signal tower | > cubes 16 / 50 | [16 / 50]
+[clarity]   5.4 min  drawn: none
+[clarity]   5.4 min  beam: none
+[clarity]   5.5 min  drawn: beam
+[clarity]   5.5 min  beam: bin
+[clarity]   5.5 min  prompt: E   set bale down
+[clarity]   5.6 min  drawn: none
+[clarity]   5.6 min  drawn: beam
+[clarity]   5.6 min  drawn: none
+[clarity]   5.6 min  beam: hex, site 0 (4, 22)
+[clarity]   5.6 min  drawn: beam
+[clarity]   5.7 min  card: Build the signal tower | > cubes 22 / 50 | [22 / 50]
+[clarity]   5.7 min  drawn: none
+[clarity]   5.7 min  beam: none
+[clarity]   5.8 min  drawn: beam
+[clarity]   5.8 min  beam: bin
+[clarity]   5.8 min  prompt: E   set bale down
+[clarity]   5.9 min  drawn: none
+[clarity]   5.9 min  drawn: beam
+[clarity]   5.9 min  beam: hex, site 0 (4, 22)
+[clarity]   5.9 min  prompt: E   Open the workbench
+[clarity]   6.0 min  card: Build the signal tower | > cubes 26 / 50 | [26 / 50]
+[clarity]   6.0 min  cut(story): Achievement: Long Way Round. Roll 1 km.
+[clarity]   6.1 min  beam: bin
+[clarity]   6.1 min  prompt: E   set bale down
+[clarity]   6.1 min  drawn: none
+[clarity]   6.1 min  drawn: beam
+[clarity]   6.2 min  drawn: none
+[clarity]   6.2 min  drawn: beam
+[clarity]   6.2 min  card: Build the signal tower | > cubes 31 / 50 | [31 / 50]
+[clarity]   6.2 min  beam: hex, site 0 (-13, 16)
+[clarity]   6.2 min  prompt: E   Open the workbench
+[clarity]   6.2 min  drawn: none
+[clarity]   6.2 min  drawn: beam
+[clarity]   6.3 min  beam: hex, site 0 (4, 22)
+[clarity]   6.3 min  beam: none
+[clarity]   6.3 min  drawn: none
+[clarity]   6.4 min  beam: bin
+[clarity]   6.4 min  prompt: E   set bale down
+[clarity]   6.4 min  drawn: beam
+[clarity]   6.5 min  drawn: none
+[clarity]   6.5 min  drawn: beam
+[clarity]   6.5 min  drawn: none
+[clarity]   6.5 min  drawn: beam
+[clarity]   6.5 min  card: Build the signal tower | > cubes 37 / 50 | [37 / 50]
+[clarity]   6.5 min  beam: hex, site 0 (4, 22)
+[clarity]   6.6 min  beam: none
+[clarity]   6.6 min  drawn: none
+[clarity]   6.7 min  drawn: beam
+[clarity]   6.7 min  beam: bin
+[clarity]   6.7 min  prompt: E   set bale down
+[clarity]   6.8 min  drawn: none
+[clarity]   6.8 min  beam: hex, site 0 (-13, 16)
+[clarity]   6.8 min  drawn: beam
+[clarity]   6.8 min  drawn: none
+[clarity]   6.8 min  drawn: beam
+[clarity]   6.8 min  card: Build the signal tower | > cubes 41 / 50 | [41 / 50]
+[clarity]   6.8 min  beam: hex, site 0 (4, 22)
+[clarity]   6.9 min  drawn: none
+[clarity]   6.9 min  beam: none
+[clarity]   7.0 min  toast(story): Hex clean. Green can grow here now.
+[q01] FIRST hex              7.00 min {}
+[q01]   7.00 min milestone {"id":"hexes_1"}
+[clarity]   7.0 min  cut(story): Achievement: Clean Slate. Clean your first hex.
+[clarity]   7.0 min  drawn: beam
+[clarity]   7.0 min  cut(reward): Hex Lv 1  Clean.   +25 cubes
+[clarity]   7.0 min  card: Build the signal tower
+[clarity]   7.0 min  beam: bench
+[clarity]   7.1 min  prompt: E   set bale down
+[clarity]   7.2 min  cut(reward): Signal 25%. WREN can reach you.
+[clarity]   7.2 min  toast(info): Bot Bay built.
+[q01]   7.18 min upgrade {"cubes_after":56.0,"id":"scoop_speed","level":1}
+[q01]   7.18 min upgrade {"cubes_after":1.0,"id":"compartment_size","level":2}
+[clarity]   7.2 min  WREN: Lumi. There you are.
+[clarity]   7.2 min  beam: bin
+[q01]   7.19 min CARD glim "Repair Glim" cubes=131
+[clarity]   7.2 min  drawn: none
+[clarity]   7.2 min  drawn: beam
+[clarity]   7.2 min  drawn: none
+[card] 7.2 min  glim  "Repair Glim"  price { "cubes": 80.0, "parts": 25.0 }  cubes=131 earned=626  planet 0.0% hubs 1 hexes 1 plants 0 base 1 income 435/min robots 0
+[clarity]   7.2 min  drawn: beam
+[clarity]   7.2 min  drawn: none
+[card] 7.2 min  hex  "Clean the glowing hex"  cubes=51 earned=626  planet 0.0% hubs 1 hexes 1 plants 0 base 1 income 607/min robots 0
+[q01]   7.22 min CARD hex "Clean the glowing hex" cubes=51
+[clarity]   7.2 min  drawn: beam
+[clarity]   7.2 min  beam: hex, site 0 (-13, 16)
+[clarity]   7.2 min  toast(goal): WREN can reach you, and Glim is back.
+[q01]   7.24 min CARD bench2 "Build the Bot Bay" cubes=136
+[card] 7.2 min  bench2  "Build the Bot Bay"  cubes=136 earned=710  planet 0.0% hubs 1 hexes 1 plants 0 base 1 income 692/min robots 0
+[q01]   7.25 min upgrade {"cubes_after":76.0,"id":"glim_light","level":1}
+[clarity]   7.3 min  card: Build the Bot Bay | Workbench, Build tab. One small robot can't do it all. | [2 / 2]
+[clarity]   7.3 min  chapter: Chapter 3 · The first crew
+[q01]   7.27 min CARD robot "Build your first robot" cubes=76
+[card] 7.3 min  robot  "Build your first robot"  price { "cubes": 150.0, "parts": 30.0 }  cubes=76 earned=710  planet 0.0% hubs 1 hexes 1 plants 0 base 1 income 677/min robots 0
+[clarity]   7.3 min  card: Build your first robot | Press [E] at the Bot Bay. Robots clean for you. | > cubes 75 / 150  parts 30 / 30 | [75 / 150]
+[clarity]   7.3 min  WREN: It's WREN, up on the Cradle. I never stopped listening for you.
+[clarity]   7.4 min  cut(hint): Tap F: Glim shows the trash you missed. Hold F: his upgrades.
+[clarity]   7.5 min  card: Build your first robot | > cubes 75 / 150  parts 30 / 30 | [75 / 150]
+[clarity]   7.5 min  prompt: E   set bale down
+[clarity]   7.6 min  card: Build your first robot | > cubes 82 / 150  parts 30 / 30 | [82 / 150]
+[clarity]   7.6 min  beam: none
+[clarity]   7.6 min  drawn: none
+[clarity]   7.6 min  WREN: Clean the ground and Verdance turns green by itself. Green is what your Bloom Core runs on, and it shows the Cradle the way home.
+[clarity]   7.6 min  drawn: beam
+[clarity]   7.7 min  beam: hex, site 0 (-13, 16)
+[clarity]   7.8 min  prompt: E   set bale down
+[clarity]   7.9 min  drawn: none
+[clarity]   7.9 min  drawn: beam
+[clarity]   7.9 min  WREN: That's Glim. He held on to your pod the whole way down.
+[clarity]   7.9 min  card: Build your first robot | > cubes 89 / 150  parts 30 / 30 | [89 / 150]
+[clarity]   8.0 min  drawn: none
+[clarity]   8.0 min  drawn: beam
+[clarity]   8.0 min  WREN: This base used to build robots. It still remembers how.
+[clarity]   8.1 min  beam: hex, site 0 (17, 31)
+[clarity]   8.1 min  drawn: none
+[clarity]   8.1 min  drawn: beam + trail
+[clarity]   8.2 min  prompt: E   set bale down
+[clarity]   8.2 min  WREN: The Bot Bay has power. Go and build your first robot.
+[clarity]   8.2 min  scoopie: Not enough cubes (bench tier 2)
+[clarity]   8.3 min  card: Build your first robot | > cubes 96 / 150  parts 30 / 30 | [96 / 150]
+[clarity]   8.3 min  drawn: beam
+[clarity]   8.3 min  prompt: E   open the Bot Bay
+[clarity]   8.5 min  prompt: E   set bale down
+[clarity]   8.6 min  card: Build your first robot | > cubes 102 / 150  parts 30 / 30 | [102 / 150]
+[clarity]   8.9 min  prompt: E   set bale down
+[clarity]   9.0 min  card: Build your first robot | > cubes 110 / 150  parts 30 / 30 | [110 / 150]
+[clarity]   9.1 min  prompt: E   pet the cat
+[clarity]   9.2 min  drawn: none
+[clarity]   9.2 min  drawn: beam
+[clarity]   9.3 min  prompt: E   set bale down
+[clarity]   9.4 min  card: Build your first robot | > cubes 118 / 150  parts 30 / 30 | [118 / 150]
+[clarity]   9.6 min  prompt: E   set bale down
+[clarity]   9.8 min  card: Build your first robot | > cubes 125 / 150  parts 30 / 30 | [125 / 150]
+[clarity]   9.8 min  prompt: E   open the Bot Bay
+[clarity]  10.0 min  prompt: E   set bale down
+[clarity]  10.0 min  drawn: none
+[clarity]  10.0 min  drawn: beam
+[clarity]  10.2 min  card: Build your first robot | > cubes 131 / 150  parts 30 / 30 | [132 / 150]
+[clarity]  10.2 min  card: Build your first robot | > cubes 132 / 150  parts 30 / 30 | [132 / 150]
+[clarity]  10.3 min  cut(reward): Found: Rusty Chassis Frame  +5 parts
+[clarity]  10.5 min  prompt: E   set bale down
+[clarity]  10.6 min  card: Build your first robot | > cubes 138 / 150  parts 30 / 30 | [138 / 150]
+[clarity]  10.7 min  prompt: E   open the Bot Bay
+[clarity]  10.8 min  beam: none
+[clarity]  10.8 min  drawn: none
+[clarity]  10.9 min  drawn: beam
+[clarity]  10.9 min  beam: hex, site 0 (17, 31)
+[clarity]  10.9 min  prompt: E   set bale down
+[clarity]  11.1 min  card: Build your first robot | > cubes 145 / 150  parts 30 / 30 | [145 / 150]
+[clarity]  11.2 min  drawn: none
+[clarity]  11.2 min  drawn: beam
+[clarity]  11.3 min  drawn: none
+[clarity]  11.3 min  beam: none
+[clarity]  11.3 min  prompt: E   set bale down
+[clarity]  11.3 min  drawn: beam
+[clarity]  11.4 min  beam: hex, site 0 (17, 31)
+[q01] FIRST robot           11.45 min {"type":"scoopie"}
+[q01] FIRST robot_scoopie   11.45 min {}
+[q01]  11.45 min robot {"cubes_after":2.0,"name":"Dibs-09","type":"scoopie"}
+[clarity]  11.5 min  toast(story): Scoopie Dibs-09 is built. It starts cleaning.
+[clarity]  11.5 min  WREN: One of the old cleaners, working again. I had stopped hoping to see that.
+[q01]  11.46 min CARD hex3 "Clean 3 hexes" cubes=2
+[clarity]  11.5 min  drawn: none
+[clarity]  11.5 min  card: Build your first robot | [DONE]
+[clarity]  11.5 min  beam: hex, site 0 (-13, 16)
+[clarity]  11.5 min  drawn: beam
+[clarity]  11.5 min  cut(story): Achievement: Not Alone. Build your first robot.
+[card] 11.5 min  hex3  "Clean 3 hexes"  cubes=2 earned=786  planet 0.0% hubs 1 hexes 1 plants 0 base 1 income 23/min robots 1
+[clarity]  11.5 min  drawn: none
+[clarity]  11.5 min  drawn: beam
+[clarity]  11.5 min  beam: hex, site 0 (17, 31)
+[clarity]  11.5 min  card: Clean 3 hexes | Your robot cleans on its own. Clean ground turns green. | [1 / 3]
+[clarity]  11.7 min  WREN: Look at your clean hex, Lumi. Grass, coming back all by itself. The old seeds were only sleeping.
+[clarity]  11.7 min  card: Clean 3 hexes | [1 / 3]
+[clarity]  11.7 min  drawn: none
+[clarity]  11.7 min  beam: none
+[clarity]  11.7 min  prompt: E   set bale down
+[clarity]  11.7 min  drawn: beam
+[clarity]  11.7 min  beam: hex, site 0 (17, 31)
+[clarity]  12.1 min  cut(reward): Found: Worn Hopper Liner  +12 parts
+[clarity]  12.1 min  drawn: none
+[clarity]  12.1 min  beam: none
+[clarity]  12.2 min  drawn: beam
+[clarity]  12.2 min  beam: hex, site 0 (17, 31)
+[clarity]  12.2 min  prompt: E   set bale down
+[clarity]  12.4 min  prompt: E   open the Bot Bay
+[clarity]  12.5 min  prompt: E   set bale down
+[q01] FIRST sale_crew_bale  12.57 min {"value":1.7}
+[clarity]  12.7 min  drawn: none
+[clarity]  12.7 min  drawn: beam
+[clarity]  12.7 min  prompt: E   pick up bale
+[clarity]  12.8 min  prompt: E   set bale down
+[clarity]  13.0 min  drawn: none
+[clarity]  13.0 min  beam: none
+[clarity]  13.1 min  beam: hex, site 0 (17, 31)
+[clarity]  13.1 min  prompt: E   set bale down
+[clarity]  13.1 min  drawn: beam
+[clarity]  13.4 min  beam: none
+[clarity]  13.4 min  drawn: none
+[clarity]  13.5 min  drawn: beam
+[clarity]  13.5 min  beam: hex, site 0 (17, 31)
+[clarity]  13.5 min  prompt: E   set bale down
+[clarity]  13.8 min  prompt: E   pick up bale
+[clarity]  13.8 min  prompt: E   set bale down
+[clarity]  14.0 min  drawn: none
+[clarity]  14.0 min  beam: none
+[clarity]  14.0 min  cut(story): Achievement: Bounce Back. Clear 150 kg of rubber.
+[clarity]  14.1 min  toast(info): Press  M  to see how much of the planet is clean
+[clarity]  14.1 min  toast(info): Your robot cleaned a hex: 2 / 3
+[clarity]  14.1 min  cut(reward): Hex Lv 1  Clean.   +25 cubes
+[clarity]  14.1 min  cut(story): Achievement: Pocket Change. Earn 1,000 cubes in total.
+[clarity]  14.1 min  prompt: E   pick up bale
+[clarity]  14.1 min  beam: hex, site 0 (17, 31)
+[clarity]  14.1 min  prompt: E   set bale down
+[clarity]  14.2 min  drawn: beam
+[q01]  14.24 min upgrade {"cubes_after":231.0,"id":"glim_scan","level":1}
+[q01]  14.24 min robot {"cubes_after":28.0,"name":"Tack-81","type":"scoopie"}
+[clarity]  14.2 min  cut(reward): Scoopie Tack-81 is built. It starts cleaning.
+[clarity]  14.3 min  cut(reward): Codex entry: Meadow Grass
+[clarity]  14.4 min  scoopie: Not enough parts (bench tier 2)
+[clarity]  14.4 min  drawn: none
+[clarity]  14.5 min  prompt: Dibs-09 the Scoopie: Cleaning this hex.
+[clarity]  14.5 min  drawn: beam
+[clarity]  14.5 min  drawn: none
+[clarity]  14.5 min  beam: none
+[clarity]  14.5 min  prompt: E   set bale down
+[clarity]  14.5 min  drawn: beam
+[clarity]  14.5 min  beam: hex, site 0 (17, 31)
+[clarity]  14.8 min  prompt: E   pet the cat
+[q01]  14.79 min CARD robot2 "Build a second robot" cubes=669
+[card] 14.8 min  robot2  "Build a second robot"  cubes=669 earned=1745  planet 0.0% hubs 1 hexes 3 plants 0 base 1 income 968/min robots 2
+[clarity]  14.8 min  cut(reward): Hex Lv 1  Clean.   +25 cubes
+[clarity]  14.8 min  drawn: none
+[clarity]  14.8 min  drawn: beam + trail
+[clarity]  14.8 min  beam: site 0 (6, 14)
+[q01]  14.82 min CARD hex10 "Clean 10 hexes" cubes=694
+[clarity]  14.8 min  cut(reward): Codex entry: Celandine
+[card] 14.8 min  hex10  "Clean 10 hexes"  cubes=694 earned=1770  planet 0.0% hubs 1 hexes 3 plants 0 base 1 income 960/min robots 2
+[clarity]  14.8 min  drawn: none
+[clarity]  14.8 min  drawn: beam + trail
+[clarity]  14.8 min  beam: hex, site 0 (4, 41)
+[clarity]  14.8 min  WREN: Ten hexes next. Let the robots do their share.
+[clarity]  14.9 min  card: Clean 10 hexes | Your robots help. The more is clean, the faster it greens. | [3 / 10]
+[clarity]  14.9 min  prompt: E   set bale down
+[q01]  14.98 min upgrade {"cubes_after":194.0,"id":"lift_strength","level":2}
+[clarity]  15.0 min  prompt: E   Open the workbench
+[clarity]  15.0 min  drawn: beam
+[clarity]  15.1 min  card: Clean 10 hexes | [3 / 10]
+[clarity]  15.1 min  prompt: E   pick up bale
+[clarity]  15.1 min  prompt: E   set bale down
+[clarity]  15.1 min  prompt: E   Open the workbench
+[clarity]  15.2 min  prompt: E   set bale down
+[clarity]  15.3 min  drawn: none
+[clarity]  15.3 min  drawn: beam
+[clarity]  15.3 min  beam: hex, site 0 (-13, 16)
+[clarity]  15.3 min  beam: none
+[clarity]  15.3 min  prompt: Tack-81 the Scoopie: Cleaning this hex.
+[clarity]  15.3 min  drawn: none
+[clarity]  15.4 min  drawn: beam
+[clarity]  15.4 min  beam: hex, site 0 (-13, 16)
+[clarity]  15.5 min  prompt: E   set bale down
+[clarity]  15.6 min  drawn: none
+[clarity]  15.6 min  beam: none
+[clarity]  15.6 min  drawn: beam
+[clarity]  15.6 min  beam: hex, site 0 (-13, 16)
+[clarity]  15.6 min  drawn: none
+[clarity]  15.6 min  beam: none
+[clarity]  15.6 min  prompt: E   pick up bale
+[clarity]  15.7 min  drawn: beam
+[clarity]  15.7 min  beam: hex, site 0 (-13, 16)
+[clarity]  15.7 min  prompt: E   set bale down
+[clarity]  15.7 min  prompt: E   Open the workbench
+[clarity]  15.8 min  drawn: none
+[clarity]  15.8 min  beam: none
+[clarity]  15.8 min  drawn: beam
+[clarity]  15.8 min  beam: hex, site 0 (-13, 16)
+[clarity]  15.8 min  prompt: E   set bale down
+[clarity]  15.9 min  drawn: none
+[clarity]  15.9 min  drawn: beam
+[clarity]  16.0 min  drawn: none
+[clarity]  16.0 min  beam: none
+[clarity]  16.0 min  prompt: E   set bale down
+[clarity]  16.0 min  drawn: beam
+[clarity]  16.0 min  beam: hex, site 0 (-13, 16)
+[clarity]  16.1 min  beam: none
+[clarity]  16.1 min  prompt: E   Open the workbench
+[clarity]  16.1 min  drawn: none
+[clarity]  16.1 min  drawn: beam
+[clarity]  16.1 min  beam: hex, site 0 (-13, 16)
+[clarity]  16.2 min  cut(hint): New sighting: Stray Cat. It's in the Codex now.
+[clarity]  16.2 min  cut(hint): New sighting: Rat. It's in the Codex now.
+[clarity]  16.3 min  cut(reward): Found: Rusty Special Module  +5 parts
+[clarity]  16.3 min  cut(story): Achievement: Alive Again. Fully restore a hex.
+[clarity]  16.4 min  prompt: Dibs-09 the Scoopie: Cleaning this hex.
+[clarity]  16.4 min  prompt: E   set bale down
+[clarity]  16.5 min  drawn: none
+[clarity]  16.5 min  beam: none
+[q01]  16.50 min upgrade {"cubes_after":292.0,"id":"scoop_width","level":1}
+[clarity]  16.5 min  drawn: beam
+[clarity]  16.5 min  beam: hex, site 0 (-13, 16)
+[clarity]  16.6 min  drawn: none
+[clarity]  16.6 min  prompt: E   Open the workbench
+[clarity]  16.9 min  toast(info): Your robot cleaned a hex: 4 / 10
+[clarity]  16.9 min  cut(reward): Hex Lv 1  Clean.   +25 cubes
+[q01]  16.93 min upgrade {"cubes_after":302.0,"id":"glim_light","level":2}
+[clarity]  16.9 min  beam: hex, site 0 (4, 41)
+[clarity]  17.2 min  beam: none
+[q01]  17.23 min milestone {"id":"hexes_5"}
+[clarity]  17.2 min  cut(reward): Milestone: 5 hexes clean!
+[clarity]  17.2 min  cut(reward): Hex Lv 1  Clean.   +25 cubes
+[clarity]  17.3 min  beam: hex, site 0 (-9, 50)
+[clarity]  17.3 min  prompt: E   set bale down
+[q01]  17.34 min upgrade {"cubes_after":514.0,"id":"multi_lock","level":1}
+[q01]  17.34 min upgrade {"cubes_after":454.0,"id":"tread_speed","level":1}
+[q01]  17.34 min upgrade {"cubes_after":382.0,"id":"scoop_speed","level":2}
+[q01]  17.34 min upgrade {"cubes_after":297.0,"id":"compartment_size","level":3}
+[clarity]  17.4 min  prompt: E   set bale down
+[clarity]  17.5 min  beam: hex, site 0 (-17, 0)
+[clarity]  17.5 min  cut(reward): Found: Rusty Drive Wheel Assembly  +5 parts
+[clarity]  17.6 min  beam: none
+[clarity]  17.6 min  prompt: Tack-81 the Scoopie: Cleaning this hex.
+[clarity]  17.6 min  cut(reward): Codex entry: Fern
+[clarity]  17.7 min  prompt: E   set bale down
+[clarity]  17.8 min  cut(story): Achievement: Plastic Purge. Clear 200 kg of plastic.
+[clarity]  17.8 min  card: Clean 10 hexes | > Your chest is full. Press [RMB] to make a bale. | [5 / 10]
+[clarity]  17.9 min  prompt: E   set bale down
+[q01]  17.89 min robot {"cubes_after":44.0,"name":"Bolt-98","type":"scoopie"}
+[clarity]  17.9 min  cut(reward): Scoopie Bolt-98 is built. It starts cleaning.
+[clarity]  17.9 min  card: Clean 10 hexes | [5 / 10]
+[clarity]  18.0 min  beam: hex, site 0 (-17, 0)
+[clarity]  18.0 min  prompt: E   set bale down
+[clarity]  18.1 min  beam: none
+[clarity]  18.1 min  beam: hex, site 0 (-17, 0)
+[clarity]  18.2 min  beam: none
+[clarity]  18.2 min  prompt: E   set bale down
+[clarity]  18.2 min  beam: hex, site 0 (-17, 0)
+[clarity]  18.3 min  prompt: E   set bale down
+[clarity]  18.4 min  beam: none
+[q01]  18.39 min upgrade {"cubes_after":2.0,"id":"scoop_width","level":2}
+[clarity]  18.4 min  cut(reward): Codex entry: Dandelion
+[clarity]  18.5 min  beam: hex, site 0 (-17, 0)
+[clarity]  18.5 min  prompt: E   set bale down
+[clarity]  18.5 min  beam: none
+[clarity]  18.6 min  scoopie: Crew full (3/3): upgrade the base (bench tier 2)
+[clarity]  18.6 min  prompt: E   set bale down
+[clarity]  18.7 min  toast(info): Your robot cleaned a hex: 6 / 10
+[clarity]  18.7 min  cut(reward): Hex Lv 1  Clean.   +25 cubes
+[clarity]  18.8 min  beam: hex, site 0 (-9, 31)
+[clarity]  18.8 min  cut(reward): Found: Rusty Special Module  +5 parts
+[clarity]  18.8 min  card: Clean 10 hexes | > Your chest is full. Press [RMB] to make a bale. | [6 / 10]
+[clarity]  18.9 min  prompt: E   set bale down
+[clarity]  18.9 min  cut(reward): Codex entry: Tufted Grass
+[clarity]  18.9 min  card: Clean 10 hexes | [6 / 10]
+[clarity]  18.9 min  prompt: E   Dented Bin (Lv 1): upgrade to Scrap Skip for 250 cubes
+[clarity]  18.9 min  cut(reward): Found: Rusty Battery Cell  +5 parts
+[clarity]  19.0 min  cut(story): Achievement: A Tonne of Fun. Clear 1,000 kg of trash.
+[clarity]  19.0 min  cut(reward): New for your Collection: Streak Medal. See it in the Codex ({open_codex}).
+[clarity]  19.0 min  cut(reward): Found: Restored Control Core  +30 parts
+[clarity]  19.0 min  cut(story): Achievement: Glass Act. Clear 200 kg of glass.
+[clarity]  19.0 min  prompt: E   set bale down
+[clarity]  19.1 min  cut(reward): Codex entry: Gazania
+[clarity]  19.2 min  prompt: Tack-81 the Scoopie: Bales are piling up. Build a Haul Bug.
+[clarity]  19.2 min  prompt: E   set bale down
+[clarity]  19.3 min  prompt: E   Dented Bin (Lv 1): upgrade to Scrap Skip for 250 cubes
+[clarity]  19.4 min  prompt: Tack-81 the Scoopie: Bales are piling up. Build a Haul Bug.
+[clarity]  19.5 min  prompt: E   set bale down
+[clarity]  19.6 min  prompt: E   Dented Bin (Lv 1): upgrade to Scrap Skip for 250 cubes
+[clarity]  19.7 min  prompt: E   set bale down
+[clarity]  19.8 min  prompt: E   Dented Bin (Lv 1): upgrade to Scrap Skip for 250 cubes
+[clarity]  19.9 min  cut(reward): Found: Restored Hopper Liner  +30 parts
+[clarity]  20.0 min  toast(info): Your robot cleaned a hex: 7 / 10
+[clarity]  20.0 min  beam: hex, site 0 (-4, -10)
+[q01]  20.06 min upgrade {"cubes_after":262.0,"id":"glim_scan","level":2}
+[clarity]  20.1 min  prompt: E   Open the workbench
+[clarity]  20.6 min  prompt: E   Dented Bin (Lv 1): upgrade to Scrap Skip for 250 cubes
+[clarity]  20.7 min  beam: none
+[clarity]  20.7 min  prompt: E   set bale down
+[clarity]  20.8 min  cut(reward): Hex Lv 1  Clean.   +25 cubes
+[clarity]  20.8 min  beam: hex, site 0 (14, -3)
+[q01] FIRST robot_haulbug   20.80 min {}
+[q01]  20.80 min robot {"cubes_after":395.0,"name":"Sprocket-64","type":"haulbug"}
+[clarity]  20.8 min  cut(reward): Haul Bug Sprocket-64 is built. It starts cleaning.
+[clarity]  20.9 min  beam: none
+[clarity]  20.9 min  prompt: Dibs-09 the Scoopie: Cleaning this hex.
+[clarity]  20.9 min  cut(reward): Found: Rusty Manipulator Arm  +5 parts
+[clarity]  20.9 min  beam: hex, site 0 (-26, 25)
+[clarity]  21.0 min  prompt: E   pick up bale
+[clarity]  21.0 min  beam: none
+[clarity]  21.2 min  cut(reward): Codex entry: Heliophila
+[clarity]  21.2 min  prompt: E   pick up bale
+[clarity]  21.3 min  beam: hex, site 0 (-26, 25)
+[q01] FIRST crew_sale       21.27 min {"value":17.1}
+[clarity]  21.3 min  cut(hint): New sighting: Pigeon. It's in the Codex now.
+[clarity]  21.3 min  beam: none
+[clarity]  21.3 min  prompt: E   pick up bale
+[clarity]  21.3 min  beam: hex, site 0 (-26, 25)
+[clarity]  21.3 min  cut(hint): New sighting: Sparrow. It's in the Codex now.
+[clarity]  21.4 min  cut(reward): Found: Rusty Sensor Module  +5 parts
+[clarity]  21.4 min  cut(story): Achievement: Magpie. Dig up 10 robot parts.
+[clarity]  21.4 min  beam: none
+[clarity]  21.4 min  cut(reward): Found: Worn Manipulator Arm  +12 parts
+[clarity]  21.5 min  beam: hex, site 0 (-26, 25)
+[clarity]  21.6 min  prompt: E   pick up bale
+[q01]  21.57 min milestone {"id":"hexes_10"}
+[clarity]  21.6 min  cut(reward): Milestone: 10 hexes clean!
+[clarity]  21.6 min  cut(reward): Hex Lv 1  Clean.   +25 cubes
+[card] 21.6 min  haul  "Build a Haul Bug"  cubes=1540 earned=4844  planet 0.1% hubs 1 hexes 10 plants 0 base 1 income 1818/min robots 4
+[q01]  21.58 min CARD haul "Build a Haul Bug" cubes=1540
+[clarity]  21.6 min  cut(story): Achievement: Tidy Ten. Clean 10 hexes.
+[clarity]  21.6 min  beam: site 0 (6, 14)
+[clarity]  21.6 min  prompt: Dibs-09 the Scoopie: On my way to work.
+[clarity]  21.6 min  cut(reward): New song on the radio: Clean Sweep
+[q01]  21.61 min CARD base2 "Rebuild the base to level 2" cubes=1940
+[card] 21.6 min  base2  "Rebuild the base to level 2"  price { "cubes": 1500.0, "parts": 80.0 }  cubes=1940 earned=5244  planet 0.1% hubs 1 hexes 10 plants 0 base 1 income 2175/min robots 4
+[clarity]  21.6 min  beam: bench
+[clarity]  21.6 min  prompt: E   pick up bale
+[clarity]  21.7 min  card: Base to level 2 | Workbench, Upgrades tab. A bigger base powers more robots. | [1 / 2]
+[clarity]  21.7 min  toast(story): Base upgraded: Workshop.
+[clarity]  21.7 min  toast(goal): Three robots now work on their own.
+[q01]  21.69 min CARD hub_fly_2 "Walk to Garden Row" cubes=1261
+[clarity]  21.7 min  card: Walk to Garden Row | Garden Row grew the Settlers' food. Some may still be growing. | [1.6 km]
+[clarity]  21.7 min  chapter: Chapter 4 · The walk to the coast
+[clarity]  21.7 min  beam: site 9 (0, 0)
+[clarity]  21.7 min  cut(story): Achievement: Home Improvements. Upgrade the hub.
+[card] 21.7 min  hub_fly_2  "Walk to Garden Row"  cubes=1261 earned=6065  planet 0.1% hubs 1 hexes 10 plants 0 base 2 income 2685/min robots 4
+[q01]  21.70 min upgrade {"cubes_after":1171.0,"id":"tread_speed","level":2}
+[q01]  21.70 min upgrade {"cubes_after":1081.0,"id":"bot_scoopie_speed","level":1}
+[q01]  21.70 min upgrade {"cubes_after":981.0,"id":"bot_haulbug_speed","level":1}
+[q01]  21.70 min upgrade {"cubes_after":871.0,"id":"bot_scoopie_scoop_rate","level":1}
+[q01]  21.70 min upgrade {"cubes_after":756.0,"id":"scoop_speed","level":3}
+[clarity]  21.8 min  toast(goal): Three robots now work on their own.
+[clarity]  21.9 min  cut(reward): Codex entry: Shrub
+[clarity]  22.8 min  scoopie: Not enough parts (bench tier 2)
+[clarity]  24.0 min  cut(reward): Codex entry: Abandoned Stove
+[clarity]  24.2 min  cut(story): Achievement: Naturalist. Fill in 20 codex entries.
+[clarity]  24.2 min  cut(reward): Codex entry: Old Barrel
+[clarity]  26.9 min  cut(reward): Codex entry: Trash Can
+[clarity]  27.0 min  cut(reward): Codex entry: Old Tree Trunk
+[clarity]  27.3 min  cut(reward): Codex entry: Propane Tank
+[clarity]  27.4 min  cut(reward): Codex entry: Road Barrier
+[clarity]  27.8 min  cut(story): Achievement: In Bloom. See 50 plants bloom.
+[clarity]  28.8 min  drawn: landmark mark
+[q01]  28.84 min CARD hub_wake_2 "Wake base 2 of 6" cubes=3780
+[card] 28.8 min  hub_wake_2  "Wake base 2 of 6"  cubes=3780 earned=9090  planet 0.2% hubs 1 hexes 19 plants 0 base 2 income 382/min robots 4
+[clarity]  28.9 min  beam: hex, site 9 (247, 129)
+[clarity]  28.9 min  card: Wake base 2 of 6 | Clean the hexes round this base. | [0 / 4]
+[clarity]  28.9 min  beam: hex, site 9 (196, 93)
+[clarity]  29.2 min  cut(reward): Codex entry: Covered Car
+[clarity]  29.4 min  beam: hex, site 9 (189, 108)
+[clarity]  29.4 min  prompt: E   pick up bale
+[clarity]  29.5 min  prompt: E   pick up bale
+[clarity]  29.5 min  cut(reward): Found: Rusty Manipulator Arm  +5 parts
+[clarity]  29.5 min  cut(reward): Found: Rusty Manipulator Arm  +5 parts
+[clarity]  29.6 min  cut(reward): Found: Rusty Control Core  +5 parts
+[clarity]  29.6 min  prompt: E   pick up bale
+[clarity]  29.7 min  cut(story): Achievement: Paper Trail. Clear 100 kg of paper and fabric.
+[clarity]  29.7 min  cut(story): Achievement: Perfectionist. Press 50 perfect bales.
+[clarity]  29.7 min  prompt: E   pick up bale
+[clarity]  29.8 min  beam: none
+[clarity]  29.9 min  prompt: E   pick up bale
+[clarity]  30.0 min  prompt: E   pick up bale
+[clarity]  30.1 min  cut(reward): Found: Rusty Sensor Module  +5 parts
+[clarity]  30.1 min  prompt: E   pick up bale
+[clarity]  30.1 min  cut(story): Achievement: Circuit Breaker. Clear 100 kg of electronics.
+[clarity]  30.2 min  prompt: E   pick up bale
+[clarity]  30.2 min  prompt: E   pick up bale
+[clarity]  30.3 min  beam: hex, site 9 (189, 108)
+[clarity]  30.3 min  beam: none
+[clarity]  30.3 min  prompt: E   pick up bale
+[clarity]  30.4 min  beam: hex, site 9 (189, 108)
+[clarity]  30.5 min  prompt: E   pick up bale
+[clarity]  30.5 min  cut(reward): Hex Lv 1  Clean.   +25 cubes
+[clarity]  30.6 min  beam: hex, site 9 (181, 123)
+[clarity]  30.6 min  card: Wake base 2 of 6 | Clean the hexes round this base. | > Your chest is full. Press [RMB] to make a bale. | [1 / 4]
+[clarity]  30.6 min  prompt: E   pick up bale
+[clarity]  30.6 min  cut(reward): Codex entry: Plastic Chair
+[clarity]  30.6 min  beam: none
+[clarity]  30.7 min  card: Wake base 2 of 6 | Clean the hexes round this base. | [1 / 4]
+[clarity]  30.7 min  beam: hex, site 9 (181, 123)
+[clarity]  30.8 min  beam: none
+[clarity]  30.9 min  beam: hex, site 9 (181, 123)
+[clarity]  30.9 min  beam: none
+[clarity]  31.0 min  beam: hex, site 9 (181, 123)
+[clarity]  31.1 min  beam: none
+[clarity]  31.2 min  beam: hex, site 9 (181, 123)
+[clarity]  31.2 min  beam: none
+[clarity]  31.3 min  scoopie: can be built (bench tier 2)
+[clarity]  31.3 min  beam: hex, site 9 (181, 123)
+[clarity]  31.3 min  beam: none
+[clarity]  31.6 min  beam: hex, site 9 (181, 123)
+[clarity]  31.7 min  prompt: E   pick up bale
+[q01]  31.76 min milestone {"id":"hexes_25"}
+[clarity]  31.8 min  cut(reward): Milestone: 25 hexes clean!
+[clarity]  31.8 min  cut(reward): Found: Worn Battery Cell  +12 parts
+[clarity]  31.8 min  cut(reward): Found: Restored Sensor Module  +30 parts
+[clarity]  31.8 min  cut(reward): Found: Legendary Settler-Made Hopper Liner  +200 parts
+[clarity]  31.8 min  beam: none
+[clarity]  31.8 min  prompt: E   pick up bale
+[clarity]  31.9 min  beam: hex, site 9 (170, 110)
+[clarity]  31.9 min  beam: none
+[clarity]  31.9 min  prompt: E   pick up bale
+[clarity]  32.0 min  prompt: E   pick up bale
+[clarity]  32.0 min  cut(story): Achievement: Heavy Metal. Clear 500 kg of scrap metal.
+[clarity]  32.0 min  beam: hex, site 9 (170, 110)
+[clarity]  32.0 min  prompt: E   pick up bale
+[clarity]  32.2 min  prompt: E   pick up bale
+[clarity]  32.4 min  prompt: E   pick up bale
+[clarity]  32.5 min  prompt: E   pick up bale
+[clarity]  32.5 min  prompt: E   pick up bale
+[clarity]  32.7 min  prompt: E   pick up bale
+[clarity]  32.7 min  prompt: E   pick up bale
+[clarity]  32.8 min  prompt: E   pick up bale
+[clarity]  32.9 min  cut(reward): Hex Lv 1  Clean.   +25 cubes
+[clarity]  32.9 min  beam: none
+[clarity]  33.1 min  prompt: E   pick up bale
+[clarity]  33.1 min  prompt: E   pick up bale
+[clarity]  33.3 min  prompt: E   pick up bale
+[clarity]  33.4 min  card: Wake base 2 of 6 | Clean the hexes round this base. | > Your chest is full. Press [RMB] to make a bale. | [2 / 4]
+[clarity]  33.4 min  beam: hex, site 9 (-8, 5)
+[clarity]  33.4 min  beam: none
+[clarity]  33.4 min  prompt: E   pick up bale
+[clarity]  33.4 min  card: Wake base 2 of 6 | Clean the hexes round this base. | [2 / 4]
+[clarity]  34.0 min  prompt: E   pick up bale
+[clarity]  34.0 min  cut(reward): Found: Rusty Drive Wheel Assembly  +5 parts
+[clarity]  34.1 min  prompt: E   pick up bale
+[clarity]  34.2 min  prompt: E   pick up bale
+[clarity]  34.2 min  cut(reward): Found: Rusty Manipulator Arm  +5 parts
+[clarity]  34.3 min  prompt: E   pick up bale
+[clarity]  34.4 min  prompt: E   pick up bale
+[clarity]  34.5 min  prompt: E   pick up bale
+[clarity]  34.6 min  beam: hex, site 9 (159, 98)
+[clarity]  34.6 min  prompt: E   pick up bale
+[clarity]  34.6 min  cut(reward): Hex Lv 1  Clean.   +25 cubes
+[clarity]  34.6 min  beam: none
+[clarity]  34.7 min  prompt: E   pick up bale
+[clarity]  34.7 min  cut(reward): Found: Rusty Manipulator Arm  +5 parts
+[clarity]  34.7 min  prompt: E   pick up bale
+[clarity]  34.8 min  prompt: E   pick up bale
+[clarity]  34.9 min  prompt: E   pick up bale
+[clarity]  35.6 min  prompt: E   pick up bale
+[clarity]  35.7 min  card: Wake base 2 of 6 | Clean the hexes round this base. | > Your chest is full. Press [RMB] to make a bale. | [3 / 4]
+[clarity]  35.8 min  prompt: E   pick up bale
+[clarity]  35.8 min  card: Wake base 2 of 6 | Clean the hexes round this base. | [3 / 4]
+[clarity]  35.8 min  beam: hex, site 9 (149, 85)
+[clarity]  35.8 min  cut(story): Achievement: Bale Baron. Press 100 bales.
+[clarity]  35.8 min  beam: none
+[clarity]  35.8 min  prompt: E   pick up bale
+[clarity]  35.9 min  cut(reward): Found: Restored Special Module  +30 parts
+[clarity]  35.9 min  cut(story): Achievement: Data Hoarder. Log 500 field notes.
+[clarity]  35.9 min  beam: hex, site 9 (149, 85)
+[clarity]  36.0 min  beam: none
+[clarity]  36.0 min  prompt: E   pick up bale
+[clarity]  36.1 min  prompt: E   pick up bale
+[clarity]  36.3 min  beam: hex, site 9 (149, 85)
+[clarity]  36.3 min  prompt: E   pick up bale
+[clarity]  36.4 min  prompt: E   pick up bale
+[clarity]  36.4 min  cut(reward): Found: Rusty Chassis Frame  +5 parts
+[clarity]  36.4 min  cut(reward): Found: Rusty Drive Wheel Assembly  +5 parts
+[clarity]  36.5 min  prompt: E   pick up bale
+[clarity]  36.5 min  cut(reward): Found: Restored Manipulator Arm  +30 parts
+[clarity]  36.5 min  cut(reward): Found: Restored Control Core  +30 parts
+[clarity]  36.6 min  prompt: E   pick up bale
+[clarity]  36.6 min  toast(hint): A scratched CD lay under the trash.
+[clarity]  36.6 min  toast(info): Built: Workbench. It belongs to this base.
+[clarity]  36.6 min  toast(info): Built: Bot Bay. It belongs to this base.
+[clarity]  36.6 min  card: Wake base 2 of 6 | Build a robot at the Bot Bay
+[clarity]  36.6 min  beam: site 9 (6, 14)
+[q01]  36.63 min robot {"cubes_after":8181.0,"name":"Pip-01","type":"scoopie"}
+[clarity]  36.6 min  cut(reward): Scoopie Pip-01 is built. It starts cleaning.
+[clarity]  36.6 min  toast(story): Windpump is awake. Garden Row keeps cleaning when you fly on. / Repair parts from the old sheds. Enough to patch the rocket and fly low.
+[clarity]  36.6 min  cut(story): Achievement: Little Crew. Build 5 robots.
+[clarity]  36.6 min  cut(story): Achievement: Overachiever. Unlock 25 achievements.
+[clarity]  36.6 min  drawn: landmark light
+[q01]  36.64 min CARD shuttle "Build the rocket" cubes=10581
+[clarity]  36.6 min  cut(reward): Hex Lv 1  Clean.   +25 cubes
+[card] 36.6 min  shuttle  "Build the rocket"  price { "cubes": 2000.0, "parts": 100.0 }  cubes=10607 earned=17486  planet 0.4% hubs 2 hexes 35 plants 0 base 2 income 4210/min robots 5
+[clarity]  36.7 min  card: Wake base 2 of 6 | A woken base keeps cleaning, and makes the signal stronger. | [DONE]
+[clarity]  36.7 min  beam: site 9 (0, 4)
+[clarity]  36.7 min  card: Build the rocket | A rocket can fly you between the old bases.
+[clarity]  37.3 min  WREN: Bales are piling up, Lumi. I found plans for a Haul Bug.
+[clarity]  37.3 min  toast(goal): Garden Row is awake, and a rocket stands on its pad.
+[q01]  37.26 min CARD hub_fly_3 "Fly to the next base" cubes=8740
+[clarity]  37.3 min  beam: rocket
+[card] 37.3 min  hub_fly_3  "Fly to the next base"  price { "cubes": 2400.0, "parts": 42.0 }  cubes=8741 earned=17620  planet 0.4% hubs 2 hexes 35 plants 0 base 2 income 3742/min robots 5
+[clarity]  37.3 min  WREN: There. The signal holds now. I can hear you clearly, Lumi.
+[clarity]  37.3 min  card: Fly to the next base | The rocket's skin is too thin for space. Gantry Works made hulls. | [1 / 2]
+[clarity]  37.3 min  chapter: Chapter 5 · Bases by air
+[clarity]  37.4 min  toast(info): Rocket built.
+[clarity]  37.4 min  WREN: Remember the garden deck? You watered every bed twice, just to be sure.
+[clarity]  37.4 min  drawn: none
+[clarity]  37.5 min  WREN: Every patch you clean down there turns into a bed like these. You're not lost, Lumi. You're bringing it back.
+[clarity]  37.5 min  card: Fly to the next base | [1 / 2]
+[clarity]  37.5 min  beam: bin
+[clarity]  37.5 min  toast(info): Your robots here cleaned 21 hexes and earned 214 cubes.
+[clarity]  37.5 min  beam: bench
+[clarity]  37.5 min  beam: rocket
+[clarity]  38.0 min  toast(story): Bloom Core 25%: WREN's signal is clear now.
+[clarity]  38.0 min  WREN: ...halfway...
+[clarity]  38.0 min  FAULT(mismatch): the card's step has a place (rocket) and no beam is drawn for 4 s (card: Fly to the next base) [beam: alpha 0.00, shown none (not asked for 0.0 s), asked none, raw none, Lumi -1 m from the asked spot]
+[clarity]  38.1 min  WREN: ...the sea...
+[clarity]  38.1 min  cut(reward): Codex entry: Wild Mint
+[clarity]  38.2 min  toast(story): Rain! The clean ground greens faster while it lasts.
+[clarity]  38.3 min  WREN: No more long walks, Lumi. The rocket can carry you now.
+[clarity]  38.5 min  drawn: landmark mark
+[q01]  38.47 min CARD hub_wake_3 "Wake base 3 of 6" cubes=9892
+[clarity]  38.5 min  drawn: beam + trail
+[clarity]  38.5 min  drawn: landmark mark
+[card] 38.5 min  hub_wake_3  "Wake base 3 of 6"  price { "cubes": 2400.0, "parts": 42.0 }  cubes=9894 earned=18773  planet 0.4% hubs 2 hexes 39 plants 0 base 2 income 1158/min robots 5
+[clarity]  38.5 min  drawn: beam + trail, landmark mark
+[clarity]  38.5 min  drawn: beam + trail
+[clarity]  38.5 min  beam: hex, site 7 (-70, -8)
+[clarity]  38.5 min  prompt: E   Rocket: choose where to fly
+[clarity]  38.5 min  drawn: none
+[clarity]  38.5 min  drawn: landmark mark
+[clarity]  38.5 min  card: Wake base 3 of 6 | Clean the hexes round this base. | [0 / 4]
+[clarity]  38.5 min  beam: none
+[clarity]  39.5 min  drawn: beam + trail, landmark mark
+[clarity]  39.5 min  drawn: beam + trail
+[clarity]  39.5 min  beam: hex, site 7 (11, -5)
+[clarity]  39.6 min  card: Wake base 3 of 6 | Clean the hexes round this base. | > Your chest is full. Press [RMB] to make a bale. | [0 / 4]
+[clarity]  39.7 min  card: Wake base 3 of 6 | Clean the hexes round this base. | [0 / 4]
+[clarity]  39.7 min  cut(reward): Found: Rusty Battery Cell  +5 parts
+[clarity]  39.7 min  card: Wake base 3 of 6 | Clean the hexes round this base. | > Your chest is full. Press [RMB] to make a bale. | [0 / 4]
+[clarity]  39.7 min  drawn: beam
+[clarity]  39.7 min  prompt: E   pick up bale
+[clarity]  39.8 min  drawn: landmark mark
+[clarity]  39.8 min  card: Wake base 3 of 6 | Clean the hexes round this base. | [0 / 4]
+[clarity]  39.8 min  beam: none
+[clarity]  39.8 min  prompt: E   pick up bale
+[clarity]  39.9 min  beam: hex, site 7 (-15, -0)
+[clarity]  39.9 min  prompt: E   pick up bale
+[clarity]  39.9 min  drawn: beam + trail, landmark mark
+[clarity]  39.9 min  drawn: beam + trail
+[clarity]  39.9 min  drawn: landmark mark
+[clarity]  39.9 min  beam: none
+[clarity]  40.0 min  prompt: E   pick up bale
+[clarity]  40.0 min  prompt: E   dig up part
+[clarity]  40.1 min  prompt: E   pick up bale
+[clarity]  40.2 min  cut(reward): Found: Rusty Control Core  +5 parts
+[clarity]  40.2 min  prompt: E   pick up bale
+[clarity]  40.2 min  cut(reward): The rain moves on. The ground soaked it up: +584 cubes
+[clarity]  40.2 min  prompt: E   pick up bale
+[clarity]  40.3 min  drawn: beam + trail
+[clarity]  40.3 min  drawn: none
+[clarity]  40.3 min  drawn: landmark mark
+[clarity]  40.3 min  prompt: E   pick up bale
+[clarity]  40.4 min  card: Wake base 3 of 6 | Clean the hexes round this base. | > Your chest is full. Press [RMB] to make a bale. | [0 / 4]
+[clarity]  40.5 min  drawn: beam + trail
+[clarity]  40.5 min  beam: hex, site 7 (-15, -0)
+[clarity]  40.5 min  prompt: E   pick up bale
+[clarity]  40.5 min  drawn: landmark mark
+[clarity]  40.5 min  card: Wake base 3 of 6 | Clean the hexes round this base. | [0 / 4]
+[clarity]  40.5 min  beam: none
+[clarity]  40.6 min  beam: hex, site 7 (-15, -0)
+[clarity]  40.6 min  drawn: beam + trail, landmark mark
+[clarity]  40.6 min  drawn: beam + trail
+[q01]  40.67 min milestone {"id":"hexes_50"}
+[clarity]  40.7 min  cut(reward): Milestone: 50 hexes clean!
+[clarity]  40.7 min  cut(story): Achievement: Half a Hundred. Clean 50 hexes.
+[clarity]  40.7 min  prompt: E   pick up bale
+[clarity]  40.8 min  drawn: beam
+[clarity]  40.8 min  prompt: E   pick up bale
+[clarity]  40.8 min  drawn: landmark mark
+[clarity]  40.8 min  beam: none
+[clarity]  40.8 min  drawn: beam
+[clarity]  40.8 min  beam: hex, site 7 (-15, -0)
+[clarity]  40.9 min  prompt: E   pick up bale
+[clarity]  41.0 min  prompt: E   pick up bale
+[clarity]  41.0 min  cut(reward): Hex Lv 1  Clean.   +25 cubes
+[clarity]  41.0 min  drawn: none
+[clarity]  41.0 min  drawn: landmark mark
+[clarity]  41.0 min  beam: none
+[clarity]  41.0 min  cut(reward): Found: Restored Drive Wheel Assembly  +30 parts
+[clarity]  41.2 min  drawn: beam + trail
+[clarity]  41.2 min  beam: hex, site 7 (-4, -12)
+[clarity]  41.2 min  drawn: none
+[clarity]  41.2 min  drawn: beam + trail
+[clarity]  41.2 min  beam: hex, site 7 (-18, -19)
+[clarity]  41.4 min  prompt: E   pick up bale
+[clarity]  41.4 min  drawn: beam
+[clarity]  41.4 min  drawn: landmark mark
+[clarity]  41.4 min  beam: none
+[clarity]  41.4 min  prompt: E   dig up part
+[clarity]  41.5 min  drawn: beam
+[clarity]  41.6 min  beam: hex, site 7 (-18, -19)
+[clarity]  41.6 min  beam: none
+[clarity]  41.6 min  drawn: none
+[clarity]  41.6 min  drawn: landmark mark
+[clarity]  41.6 min  prompt: E   pick up bale
+[clarity]  41.6 min  drawn: beam, landmark mark
+[clarity]  41.6 min  drawn: beam
+[clarity]  41.7 min  beam: hex, site 7 (-18, -19)
+[clarity]  41.8 min  drawn: landmark mark
+[clarity]  41.8 min  drawn: beam, landmark mark
+[clarity]  41.8 min  drawn: beam
+[clarity]  41.8 min  card: Wake base 3 of 6 | Clean the hexes round this base. | > Your chest is full. Press [RMB] to make a bale. | [1 / 4]
+[clarity]  41.8 min  beam: none
+[clarity]  41.8 min  prompt: E   pick up bale
+[clarity]  41.8 min  drawn: none
+[clarity]  41.8 min  drawn: landmark mark
+[clarity]  41.8 min  card: Wake base 3 of 6 | Clean the hexes round this base. | [1 / 4]
+[clarity]  41.9 min  prompt: E   pick up bale
+[clarity]  41.9 min  prompt: E   pick up bale
+[clarity]  42.1 min  prompt: E   pick up bale
+[clarity]  42.2 min  prompt: E   pick up bale
+[clarity]  42.3 min  prompt: E   pick up bale
+[clarity]  42.3 min  cut(reward): Hex Lv 1  Clean.   +25 cubes
+[clarity]  42.3 min  drawn: beam + trail, landmark mark
+[clarity]  42.3 min  drawn: beam + trail
+[clarity]  42.3 min  beam: hex, site 7 (-29, -7)
+[clarity]  42.4 min  prompt: E   pick up bale
+[clarity]  42.5 min  drawn: beam
+[clarity]  42.5 min  prompt: E   pick up bale
+[clarity]  42.6 min  prompt: E   pick up bale
+[clarity]  42.6 min  drawn: landmark mark
+[clarity]  42.7 min  prompt: E   pick up bale
+[clarity]  42.7 min  cut(reward): Found: Worn Battery Cell  +12 parts
+[clarity]  42.7 min  beam: none
+[clarity]  42.7 min  prompt: E   pick up bale
+[clarity]  42.8 min  prompt: E   pick up bale
+[clarity]  42.8 min  drawn: beam, landmark mark
+[clarity]  42.8 min  drawn: beam
+[clarity]  42.8 min  drawn: none
+[clarity]  42.8 min  drawn: landmark mark
+[clarity]  42.8 min  beam: hex, site 7 (-29, -7)
+[clarity]  42.9 min  beam: none
+[clarity]  42.9 min  drawn: beam, landmark mark
+[clarity]  42.9 min  drawn: beam
+[clarity]  42.9 min  beam: hex, site 7 (-29, -7)
+[clarity]  43.0 min  cut(reward): Found: Rusty Special Module  +5 parts
+[clarity]  43.1 min  prompt: E   pick up bale
+[clarity]  43.2 min  prompt: E   pick up bale
+[clarity]  43.2 min  prompt: E   pick up bale
+[clarity]  43.3 min  prompt: E   pet the cat
+[clarity]  43.3 min  prompt: E   pick up bale
+[clarity]  43.4 min  beam: none
+[clarity]  43.4 min  prompt: E   dig up part
+[clarity]  43.4 min  drawn: none
+[clarity]  43.4 min  drawn: landmark mark
+[clarity]  43.4 min  prompt: E   pick up bale
+[clarity]  43.5 min  cut(reward): Hex Lv 1  Clean.   +25 cubes
+[clarity]  43.5 min  drawn: beam + trail, landmark mark
+[clarity]  43.5 min  drawn: beam + trail
+[clarity]  43.5 min  beam: hex, site 7 (-44, -13)
+[clarity]  43.5 min  card: Wake base 3 of 6 | Clean the hexes round this base. | > Your chest is full. Press [RMB] to make a bale. | [3 / 4]
+[clarity]  43.5 min  prompt: E   pick up bale
+[clarity]  43.5 min  card: Wake base 3 of 6 | Clean the hexes round this base. | [3 / 4]
+[clarity]  43.6 min  prompt: E   pick up bale
+[clarity]  43.7 min  prompt: E   pick up bale
+[clarity]  43.7 min  drawn: beam
+[clarity]  43.7 min  prompt: E   pick up bale
+[clarity]  43.8 min  drawn: landmark mark
+[clarity]  43.8 min  beam: none
+[clarity]  43.9 min  prompt: E   pick up bale
+[clarity]  44.0 min  card: Wake base 3 of 6 | Clean the hexes round this base. | > Your chest is full. Press [RMB] to make a bale. | [3 / 4]
+[clarity]  44.0 min  prompt: E   pick up bale
+[clarity]  44.1 min  card: Wake base 3 of 6 | Clean the hexes round this base. | [3 / 4]
+[clarity]  44.1 min  prompt: E   pick up bale
+[clarity]  44.1 min  drawn: beam, landmark mark
+[clarity]  44.1 min  drawn: beam
+[clarity]  44.1 min  beam: hex, site 7 (-44, -13)
+[clarity]  44.1 min  drawn: none
+[clarity]  44.1 min  drawn: beam
+[clarity]  44.2 min  drawn: none
+[clarity]  44.2 min  drawn: landmark mark
+[clarity]  44.2 min  beam: none
+[clarity]  44.2 min  cut(reward): Found: Worn Sensor Module  +12 parts
+[clarity]  44.3 min  prompt: E   pick up bale
+[clarity]  44.4 min  prompt: E   pick up bale
+[clarity]  44.5 min  prompt: E   pick up bale
+[clarity]  44.5 min  prompt: E   pick up bale
+[clarity]  44.6 min  toast(info): Built: Workbench. It belongs to this base.
+[clarity]  44.6 min  toast(info): Built: Bot Bay. It belongs to this base.
+[q01]  44.63 min robot {"cubes_after":18636.0,"name":"Widget-60","type":"scoopie"}
+[clarity]  44.6 min  cut(reward): Scoopie Widget-60 is built. It starts cleaning.
+[clarity]  44.6 min  cut(reward): Hex Lv 1  Clean.   +25 cubes
+[clarity]  44.6 min  drawn: beam + trail
+[clarity]  44.7 min  card: Wake base 3 of 6 | Repair an outpost here: 0 / 1 | [0 / 1]
+[clarity]  44.7 min  beam: site 7 (-67, -143)
+[clarity]  44.7 min  prompt: E   pick up bale
+[clarity]  44.8 min  drawn: beam
+[clarity]  45.1 min  drawn: beam + trail
+[clarity]  45.2 min  card: Wake base 3 of 6 | Repair an outpost here: 0 / 1 | > Your chest is full. Press [RMB] to make a bale. | [0 / 1]
+[clarity]  45.2 min  prompt: E   pick up bale
+[clarity]  45.2 min  card: Wake base 3 of 6 | Repair an outpost here: 0 / 1 | [0 / 1]
+[clarity]  45.3 min  prompt: E   pick up bale
+[clarity]  45.3 min  drawn: beam
+[clarity]  45.4 min  drawn: landmark mark
+[clarity]  45.6 min  drawn: beam, landmark mark
+[clarity]  45.6 min  prompt: E   Ruined outpost · clear its hex first (33% / 90%)
+[clarity]  45.6 min  drawn: beam
+[clarity]  45.8 min  prompt: E   pick up bale
+[clarity]  46.0 min  cut(reward): Found: Rusty Special Module  +5 parts
+[clarity]  46.0 min  cut(reward): Found: Rusty Hopper Liner  +5 parts
+[clarity]  46.0 min  card: Wake base 3 of 6 | Repair an outpost here: 0 / 1 | > Your chest is full. Press [RMB] to make a bale. | [0 / 1]
+[clarity]  46.1 min  card: Wake base 3 of 6 | Repair an outpost here: 0 / 1 | [0 / 1]
+[clarity]  46.2 min  toast(story): Rain! The clean ground greens faster while it lasts.
+[clarity]  46.3 min  prompt: E   pick up bale
+[clarity]  46.3 min  cut(story): Achievement: Frontier Scale. Repair a ruined outpost.
+[clarity]  46.3 min  drawn: none
+[clarity]  46.3 min  drawn: beam + trail
+[clarity]  46.3 min  card: Wake base 3 of 6 | Wake the Gantry Crane (2.4K cubes  ·  42 parts)
+[clarity]  46.3 min  beam: site 7 (23, -34)
+[clarity]  46.3 min  cut(story): Achievement: Meadowmaker. Fully restore 25 hexes.
+[clarity]  46.4 min  toast(story): Outpost 1 repaired: a new scale for your Haul Bugs.
+[clarity]  46.4 min  WREN: A light came on, far out. That was you.
+[clarity]  46.5 min  drawn: beam
+[clarity]  46.6 min  WREN: Trash floats on the lakes too, Lumi. I found plans for a Skimmer. It nets what floats.
+[clarity]  46.8 min  toast(story): Gantry Crane is awake. Gantry Works keeps cleaning when you fly on. / Hull plates from the crane yard. This frame will not fold.
+[q01]  46.77 min CARD tower2 "Boost the signal tower" cubes=18382
+[clarity]  46.8 min  drawn: none
+[clarity]  46.8 min  card: Wake base 3 of 6 | Wake the Gantry Crane: its hull plates shield the rocket. | [DONE]
+[clarity]  46.8 min  beam: bench
+[clarity]  46.8 min  prompt: E   Wake the Gantry Crane  (2.4K cubes  ·  42 parts)
+[clarity]  46.8 min  card: Boost the signal tower | Workbench. A stronger signal lets WREN look further. | [1 / 2]
+[clarity]  46.9 min  card: Boost the signal tower | Workbench. A stronger signal lets WREN look further. | > Head home: follow the beam to the tall smoke. | [1 / 2]
+[clarity]  46.9 min  beam: bin
+[clarity]  46.9 min  WREN: My signal stops at the edge of town. Boost the tower and I can look further.
+[clarity]  46.9 min  toast(info): Your robots here cleaned 14 hexes and earned 213 cubes.
+[clarity]  46.9 min  card: Boost the signal tower | Workbench. A stronger signal lets WREN look further. | [1 / 2]
+[clarity]  46.9 min  beam: bench
+[card] 46.9 min  tower2  "Boost the signal tower"  price { "cubes": 900.0, "parts": 60.0 }  cubes=19044 earned=31871  planet 1.0% hubs 3 hexes 84 plants 0 base 2 income 1617/min robots 6
+[clarity]  46.9 min  drawn: beam + trail
+[clarity]  47.0 min  card: Boost the signal tower | [1 / 2]
+[clarity]  47.0 min  cut(reward): Signal 50%. WREN is clearer now.
+[clarity]  47.0 min  toast(goal): Workbench Mk III: Research Desk built. New workbench tab: Research
+[q01]  46.97 min upgrade {"cubes_after":10997.0,"id":"glim_light","level":3}
+[q01]  46.97 min upgrade {"cubes_after":9597.0,"id":"glim_scan","level":3}
+[q01]  46.97 min robot {"cubes_after":9057.0,"name":"Sprocket-73","type":"haulbug"}
+[clarity]  47.0 min  cut(reward): Haul Bug Sprocket-73 is built. It starts cleaning.
+[clarity]  47.0 min  toast(story): Base upgraded: Depot.
+[clarity]  47.0 min  drawn: beam
+[card] 47.0 min  research1  "Finish a research project"  cubes=57 earned=31874  planet 1.0% hubs 3 hexes 84 plants 0 base 3 income 1606/min robots 7
+[q01]  46.97 min CARD research1 "Finish a research project" cubes=57
+[clarity]  47.0 min  drawn: none
+[clarity]  47.0 min  toast(story): The Requests board is ready to build: workbench, Upgrades tab, Request Board.
+[clarity]  47.0 min  drawn: beam + trail
+[clarity]  47.0 min  drawn: none
+[clarity]  47.0 min  drawn: beam + trail
+[clarity]  47.0 min  card: Finish a research project | Workbench, Research tab. Research unlocks new robots.
+[clarity]  47.1 min  WREN: Much better. I can hear the wind where you are.
+[clarity]  47.1 min  card: Finish a research project
+[clarity]  47.2 min  WREN: The workbench can study what you dig up. That is how it learns new machines.
+[clarity]  47.2 min  drawn: beam
+[clarity]  47.2 min  cut(reward): Found: Worn Special Module  +12 parts
+[clarity]  47.3 min  drawn: none
+[clarity]  47.3 min  drawn: beam + trail
+[clarity]  47.3 min  cut(reward): Found: Rusty Battery Cell  +5 parts
+[clarity]  47.4 min  card: Finish a research project | > Head home: follow the beam to the tall smoke.
+[clarity]  47.4 min  beam: bin
+[q01]  47.47 min research_done {"id":"soil_survey"}
+[clarity]  47.5 min  toast(goal): Research complete: Soil Survey.
+[clarity]  47.5 min  cut(story): Achievement: Curious. Finish your first research.
+[q01]  47.48 min CARD hex20 "Clean 20 hexes" cubes=1362
+[card] 47.5 min  hex20  "Clean 20 hexes"  cubes=1375 earned=33191  planet 1.0% hubs 3 hexes 87 plants 0 base 3 income 2455/min robots 7
+[clarity]  47.5 min  drawn: none
+[clarity]  47.5 min  beam: hex, site 0 (-72, -93)
+[card] 47.5 min  rocket_tier_2  "Upgrade the rocket to Mk II"  price { "cubes": 8000.0, "parts": 150.0 }  cubes=3477 earned=35293  planet 1.0% hubs 3 hexes 87 plants 0 base 3 income 4557/min robots 7
+[q01]  47.50 min CARD rocket_tier_2 "Upgrade the rocket to Mk II" cubes=3477
+[clarity]  47.5 min  drawn: beam + trail
+[clarity]  47.5 min  drawn: beam
+[clarity]  47.5 min  drawn: beam + trail
+[clarity]  47.5 min  card: Rocket to Mk II | A bigger rocket can fly to more bases. | > cubes 3.86K / 8K  parts 150 / 150 | [3.87K / 8K]
+[clarity]  47.5 min  beam: hex, site 0 (-54, -86)
+[clarity]  47.5 min  drawn: none
+[clarity]  47.5 min  drawn: beam + trail
+[clarity]  47.6 min  drawn: none
+[clarity]  47.6 min  card: Rocket to Mk II | A bigger rocket can fly to more bases. | > cubes 4.08K / 8K  parts 150 / 150 | [4.1K / 8K]
+[clarity]  47.6 min  beam: none
+[clarity]  47.6 min  card: Rocket to Mk II | A bigger rocket can fly to more bases. | > cubes 4.13K / 8K  parts 150 / 150 | [4.13K / 8K]
+[clarity]  47.6 min  card: Rocket to Mk II | A bigger rocket can fly to more bases. | > cubes 4.18K / 8K  parts 150 / 150 | [4.18K / 8K]
+[clarity]  47.7 min  card: Rocket to Mk II | > cubes 4.18K / 8K  parts 150 / 150 | [4.18K / 8K]
+[clarity]  47.7 min  card: Rocket to Mk II | > cubes 4.2K / 8K  parts 150 / 150 | [4.2K / 8K]
+[clarity]  47.7 min  card: Rocket to Mk II | > cubes 4.21K / 8K  parts 150 / 150 | [4.21K / 8K]
+[clarity]  47.8 min  card: Rocket to Mk II | > cubes 4.25K / 8K  parts 150 / 150 | [4.25K / 8K]
+[clarity]  47.8 min  card: Rocket to Mk II | > cubes 4.38K / 8K  parts 150 / 150 | [4.39K / 8K]
+[clarity]  47.8 min  card: Rocket to Mk II | > cubes 4.42K / 8K  parts 150 / 150 | [4.42K / 8K]
+[clarity]  47.9 min  card: Rocket to Mk II | > cubes 4.65K / 8K  parts 150 / 150 | [4.67K / 8K]
+[clarity]  48.0 min  card: Rocket to Mk II | > cubes 4.7K / 8K  parts 150 / 150 | [4.7K / 8K]
+[q01]  47.97 min research_done {"id":"water_testing"}
+[clarity]  48.0 min  cut(reward): Research complete: Water Testing.
+[clarity]  48.0 min  card: Rocket to Mk II | > cubes 4.81K / 8K  parts 150 / 150 | [4.83K / 8K]
+[clarity]  48.1 min  card: Rocket to Mk II | > cubes 4.85K / 8K  parts 150 / 150 | [4.85K / 8K]
+[clarity]  48.1 min  card: Rocket to Mk II | > cubes 4.9K / 8K  parts 150 / 150 | [4.9K / 8K]
+[clarity]  48.1 min  drawn: beam + trail
+[clarity]  48.1 min  beam: hex, site 0 (-54, -86)
+[clarity]  48.2 min  drawn: none
+[clarity]  48.2 min  card: Rocket to Mk II | > cubes 5.04K / 8K  parts 150 / 150 | [5.05K / 8K]
+[clarity]  48.2 min  beam: none
+[clarity]  48.2 min  cut(reward): New for your Collection: Paper Boat. See it in the Codex ({open_codex}).
+[clarity]  48.2 min  cut(reward): The rain moves on. The ground soaked it up: +2.42K cubes  Paper Boat
+[clarity]  48.2 min  card: Rocket to Mk II | > cubes 7.5K / 8K  parts 150 / 150 | [7.5K / 8K]
+[clarity]  48.2 min  card: Rocket to Mk II | > cubes 7.51K / 8K  parts 150 / 150 | [7.51K / 8K]
+[clarity]  48.3 min  card: Rocket to Mk II | > cubes 7.74K / 8K  parts 150 / 150 | [7.77K / 8K]
+[clarity]  48.3 min  drawn: beam + trail
+[clarity]  48.3 min  card: Rocket to Mk II | > cubes 7.77K / 8K  parts 150 / 150 | [7.77K / 8K]
+[clarity]  48.3 min  drawn: none
+[clarity]  48.3 min  card: Rocket to Mk II | > cubes 7.78K / 8K  parts 150 / 150 | [7.78K / 8K]
+[clarity]  48.4 min  card: Rocket to Mk II | > cubes 7.79K / 8K  parts 150 / 150 | [7.79K / 8K]
+[clarity]  48.5 min  card: Rocket to Mk II | > cubes 7.82K / 8K  parts 150 / 150 | [7.82K / 8K]
+[q01]  48.48 min research_done {"id":"field_notebook"}
+[clarity]  48.5 min  cut(reward): Research complete: Field Notebook.
+[clarity]  48.5 min  drawn: beam + trail
+[clarity]  48.5 min  beam: hex, site 0 (-54, -86)
+[clarity]  48.5 min  drawn: none
+[clarity]  48.5 min  card: Rocket to Mk II | > Head home: follow the beam to the tall smoke.
+[clarity]  48.5 min  beam: bin
+[clarity]  48.5 min  drawn: beam + trail
+[clarity]  48.6 min  drawn: beam
+[q01]  49.19 min milestone {"id":"hexes_100"}
+[clarity]  49.2 min  cut(reward): Milestone: 100 hexes clean!
+[clarity]  49.2 min  cut(story): Achievement: Century of Hexes. Clean 100 hexes.
+[clarity]  49.2 min  drawn: beam + trail
+[clarity]  49.7 min  nudge (the card unfolds its why, the beam swells once)
+[clarity]  49.7 min  cut(reward): A scratched CD lay under the trash.
+[clarity]  49.7 min  card: Rocket to Mk II | A bigger rocket can fly to more bases. | > Head home: follow the beam to the tall smoke.
+[clarity]  49.8 min  card: Rocket to Mk II | > Head home: follow the beam to the tall smoke.
+[clarity]  50.0 min  cut(reward): Found: Rusty Special Module  +5 parts
+[clarity]  50.0 min  drawn: beam
+[clarity]  50.5 min  toast(story): Verdance Bloom: First Meadow. 25 Thriving hexes anywhere on Verdance.
+[clarity]  50.5 min  toast(hint): +1.8K cubes
+[clarity]  50.5 min  cut(story): Achievement: First Meadow. Reach 25 Thriving hexes across Verdance.
+[clarity]  50.5 min  beam: bench
+[clarity]  50.5 min  drawn: none
+[clarity]  50.5 min  drawn: beam
+[clarity]  50.6 min  card: Rocket to Mk II
+[clarity]  50.8 min  toast(story): Rocket upgraded: Mk II Glide.
+[card] 50.8 min  base3  "Rebuild the base to level 3"  cubes=6832 earned=49098  planet 1.3% hubs 3 hexes 111 plants 0 base 3 income 5693/min robots 7
+[q01]  50.79 min robot {"cubes_after":6103.0,"name":"Nib-44","type":"haulbug"}
+[clarity]  50.8 min  cut(reward): Haul Bug Nib-44 is built. It starts cleaning.
+[q01]  50.79 min upgrade {"cubes_after":5973.0,"id":"bot_scoopie_capacity","level":1}
+[q01]  50.79 min upgrade {"cubes_after":5842.0,"id":"compartment_size","level":4}
+[q01]  50.79 min upgrade {"cubes_after":5710.0,"id":"multi_lock","level":2}
+[q01]  50.79 min upgrade {"cubes_after":5575.0,"id":"tread_speed","level":3}
+[q01]  50.79 min upgrade {"cubes_after":5434.0,"id":"scoop_width","level":3}
+[q01]  50.79 min upgrade {"cubes_after":5290.0,"id":"bot_scoopie_speed","level":2}
+[q01]  50.79 min upgrade {"cubes_after":5140.0,"id":"compactor_pressure","level":1}
+[q01]  50.79 min upgrade {"cubes_after":4980.0,"id":"detector_range","level":1}
+[q01]  50.79 min upgrade {"cubes_after":4820.0,"id":"bot_scoopie_efficiency","level":1}
+[q01]  50.79 min upgrade {"cubes_after":4660.0,"id":"bot_haulbug_speed","level":2}
+[q01]  50.79 min upgrade {"cubes_after":4484.0,"id":"bot_scoopie_scoop_rate","level":2}
+[q01]  50.79 min upgrade {"cubes_after":4304.0,"id":"laser_reach","level":1}
+[q01]  50.79 min upgrade {"cubes_after":4120.0,"id":"scoop_speed","level":4}
+[q01]  50.79 min upgrade {"cubes_after":3918.0,"id":"compartment_size","level":5}
+[q01]  50.79 min upgrade {"cubes_after":3716.0,"id":"tread_speed","level":4}
+[q01]  50.79 min upgrade {"cubes_after":3501.0,"id":"bot_scoopie_capacity","level":2}
+[q01]  50.79 min upgrade {"cubes_after":3276.0,"id":"scoop_width","level":4}
+[q01]  50.79 min upgrade {"cubes_after":3045.0,"id":"bot_scoopie_speed","level":3}
+[q01]  50.79 min upgrade {"cubes_after":2798.0,"id":"compactor_pressure","level":2}
+[q01]  50.79 min upgrade {"cubes_after":2548.0,"id":"bot_haulbug_carry","level":1}
+[q01]  50.79 min CARD base3 "Rebuild the base to level 3" cubes=2548
+[q01]  50.80 min upgrade {"cubes_after":2293.0,"id":"bot_haulbug_speed","level":3}
+[q01]  50.80 min upgrade {"cubes_after":2021.0,"id":"detector_range","level":2}
+[q01]  50.80 min upgrade {"cubes_after":1749.0,"id":"bot_scoopie_efficiency","level":2}
+[clarity]  50.8 min  prompt: E   Open the workbench
+[clarity]  50.8 min  drawn: none
+[clarity]  50.8 min  drawn: beam
+[q01]  50.82 min CARD hub_fly_4 "Fly to the next base" cubes=1789
+[card] 50.8 min  hub_fly_4  "Fly to the next base"  price { "cubes": 9600.0, "parts": 59.0 }  cubes=1789 earned=49139  planet 1.3% hubs 3 hexes 111 plants 0 base 3 income 5699/min robots 8
+[clarity]  50.8 min  drawn: none
+[clarity]  50.8 min  drawn: beam
+[clarity]  50.8 min  card: Base to level 3 | Upgrades tab. A stronger base runs bigger machines. | [DONE]
+[clarity]  50.8 min  beam: rocket
+[clarity]  50.9 min  card: Fly to the next base | Nobody knows where to fly. Signal Heights kept the star chart. | [2 / 3]
+[clarity]  51.0 min  card: Fly to the next base | [2 / 3]
+[q01]  51.20 min research_done {"id":"conveyor"}
+[clarity]  51.2 min  cut(reward): Research complete: Conveyor Belts.
+[clarity]  51.3 min  drawn: beam + trail
+[q01]  51.65 min research_done {"id":"scoop_beam"}
+[clarity]  51.7 min  cut(reward): Research complete: Scoop Beam.
+[q01]  52.15 min upgrade {"cubes_after":5137.0,"id":"bot_scoopie_scoop_rate","level":3}
+[clarity]  52.4 min  drawn: beam
+[clarity]  52.4 min  nudge (the card unfolds its why, the beam swells once)
+[clarity]  52.4 min  drawn: beam + trail
+[clarity]  52.4 min  card: Fly to the next base | Nobody knows where to fly. Signal Heights kept the star chart. | [2 / 3]
+[q01]  52.56 min research_done {"id":"hardy_weeds"}
+[clarity]  52.6 min  cut(reward): Research complete: Hardy Nettles.
+[clarity]  52.6 min  cut(reward): Codex entry: Nettle
+[clarity]  52.6 min  card: Fly to the next base | [2 / 3]
+[clarity]  52.6 min  scoopie: Not enough parts (bench tier 3)
+[clarity]  52.6 min  drawn: beam
+[clarity]  52.9 min  drawn: beam + trail
+[clarity]  53.5 min  toast(story): Rain! The clean ground greens faster while it lasts.
+[clarity]  53.7 min  drawn: beam
+[clarity]  53.8 min  cut(reward): Found: Worn Chassis Frame  +12 parts
+[clarity]  53.8 min  cut(story): Achievement: Sightseer. Visit every kind of landmark.
+[clarity]  53.8 min  cut(reward): Codex entry: Air Conditioner
+[clarity]  54.3 min  cut(reward): Hex Lv 1  Clean.   +25 cubes
+[clarity]  54.3 min  cut(hint): New sighting: Rabbit. It's in the Codex now.
+[clarity]  54.4 min  cut(hint): New sighting: Mossback. It's in the Codex now.
+[clarity]  54.5 min  cut(hint): New sighting: Glasswing. It's in the Codex now.
+[clarity]  54.5 min  drawn: none
+[clarity]  54.7 min  scoopie: can be built (bench tier 3)
+[clarity]  55.1 min  nudge (the card unfolds its why, the beam swells once)
+[clarity]  55.1 min  card: Fly to the next base | Nobody knows where to fly. Signal Heights kept the star chart. | [2 / 3]
+[clarity]  55.3 min  card: Fly to the next base | [2 / 3]
+[q01]  55.29 min research_done {"id":"seedling_blueprint"}
+[clarity]  55.3 min  cut(reward): Research complete: Sorting Arms.
+[q01]  55.41 min milestone {"id":"hexes_150"}
+[clarity]  55.4 min  cut(reward): Milestone: 150 hexes clean!
+[clarity]  55.5 min  cut(reward): The rain moves on. The ground soaked it up: +1.4K cubes
+[clarity]  56.1 min  drawn: landmark mark
+[card] 56.1 min  hub_wake_4  "Wake base 4 of 6"  price { "cubes": 9600.0, "parts": 59.0 }  cubes=17149 earned=64781  planet 1.8% hubs 3 hexes 156 plants 0 base 3 income 4273/min robots 8
+[q01]  56.12 min CARD hub_wake_4 "Wake base 4 of 6" cubes=17149
+[clarity]  56.1 min  drawn: beam + trail, landmark mark
+[clarity]  56.1 min  drawn: beam + trail
+[clarity]  56.1 min  drawn: landmark mark
+[clarity]  56.1 min  drawn: beam + trail, landmark mark
+[clarity]  56.1 min  drawn: beam + trail
+[clarity]  56.1 min  card: Wake base 4 of 6 | Clean the hexes round this base. | [0 / 4]
+[clarity]  56.1 min  beam: hex, site 8 (13, -3)
+[clarity]  56.1 min  prompt: E   Rocket: choose where to fly
+[clarity]  56.2 min  drawn: landmark mark
+[clarity]  56.2 min  drawn: beam + trail, landmark mark
+[clarity]  56.2 min  drawn: beam + trail
+[clarity]  56.4 min  drawn: beam
+[clarity]  56.5 min  drawn: none
+[clarity]  56.5 min  drawn: landmark mark
+[clarity]  56.5 min  beam: hex, site 8 (-4, -10)
+[clarity]  56.5 min  drawn: beam + trail, landmark mark
+[clarity]  56.5 min  drawn: beam + trail
+[clarity]  56.5 min  drawn: none
+[clarity]  56.5 min  drawn: landmark mark
+[clarity]  56.5 min  beam: none
+[clarity]  56.5 min  cut(reward): Found: Rusty Chassis Frame  +5 parts
+[clarity]  56.7 min  drawn: beam + trail, landmark mark
+[clarity]  56.7 min  drawn: beam + trail
+[clarity]  56.8 min  beam: hex, site 8 (-4, -10)
+[clarity]  56.8 min  prompt: E   pick up bale
+[clarity]  56.9 min  prompt: E   pick up bale
+[clarity]  56.9 min  prompt: E   pick up bale
+[clarity]  56.9 min  drawn: beam
+[clarity]  57.0 min  prompt: E   pick up bale
+[clarity]  57.1 min  prompt: E   pick up bale
+[clarity]  57.1 min  drawn: landmark mark
+[clarity]  57.1 min  beam: none
+[clarity]  57.1 min  drawn: beam
+[clarity]  57.1 min  beam: hex, site 8 (-4, -10)
+[clarity]  57.1 min  prompt: E   pick up bale
+[clarity]  57.2 min  cut(reward): Hex Lv 1  Clean.   +25 cubes
+[clarity]  57.2 min  drawn: landmark mark
+[clarity]  57.2 min  drawn: beam + trail, landmark mark
+[clarity]  57.2 min  drawn: beam + trail
+[clarity]  57.2 min  beam: hex, site 8 (10, -19)
+[clarity]  57.3 min  prompt: E   pick up bale
+[clarity]  57.4 min  prompt: E   pick up bale
+[clarity]  57.4 min  toast(story): Lumi hops the hopscotch. The hover bowl counts as one foot.
+[clarity]  57.4 min  toast(hint): Curiosity found: Hopscotch  (1 / 41)   +400 cubes
+[clarity]  57.4 min  drawn: beam
+[clarity]  57.4 min  drawn: none
+[clarity]  57.4 min  drawn: landmark mark
+[clarity]  57.4 min  drawn: beam + trail, landmark mark
+[clarity]  57.4 min  drawn: beam + trail
+[clarity]  57.4 min  WREN: One, two, three... I'm counting the hover bowl as a foot. Don't tell anyone.
+[clarity]  57.4 min  drawn: landmark mark
+[clarity]  57.5 min  beam: none
+[clarity]  57.6 min  prompt: E   pick up bale
+[clarity]  57.7 min  prompt: E   pick up bale
+[clarity]  57.7 min  beam: hex, site 8 (10, -19)
+[clarity]  57.8 min  drawn: beam + trail
+[clarity]  57.8 min  drawn: beam
+[clarity]  57.8 min  drawn: none
+[clarity]  57.8 min  drawn: landmark mark
+[clarity]  57.8 min  beam: none
+[clarity]  57.8 min  drawn: beam
+[clarity]  57.8 min  beam: hex, site 8 (10, -19)
+[clarity]  57.8 min  prompt: E   dig up part
+[clarity]  57.8 min  drawn: landmark mark
+[clarity]  57.9 min  beam: none
+[clarity]  58.0 min  drawn: beam, landmark mark
+[clarity]  58.0 min  drawn: beam
+[clarity]  58.0 min  beam: hex, site 8 (10, -19)
+[clarity]  58.0 min  prompt: E   pick up bale
+[clarity]  58.3 min  prompt: E   pick up bale
+[clarity]  58.3 min  cut(reward): Hex Lv 1  Clean.   +25 cubes
+[clarity]  58.4 min  drawn: landmark mark
+[clarity]  58.4 min  drawn: beam + trail, landmark mark
+[clarity]  58.4 min  drawn: beam + trail
+[clarity]  58.4 min  beam: hex, site 8 (23, -28)
+[clarity]  58.5 min  prompt: E   pick up bale
+[clarity]  58.5 min  drawn: landmark mark
+[clarity]  58.5 min  beam: none
+[clarity]  58.5 min  prompt: E   pick up bale
+[clarity]  58.5 min  drawn: beam + trail, landmark mark
+[clarity]  58.5 min  drawn: beam + trail
+[clarity]  58.6 min  drawn: beam
+[clarity]  58.6 min  drawn: none
+[clarity]  58.6 min  drawn: landmark mark
+[clarity]  58.6 min  drawn: beam, landmark mark
+[clarity]  58.6 min  drawn: beam
+[clarity]  58.6 min  beam: hex, site 8 (23, -28)
+[clarity]  58.7 min  prompt: E   pick up bale
+[clarity]  58.8 min  prompt: E   pick up bale
+[clarity]  58.8 min  cut(reward): Found: Worn Battery Cell  +12 parts
+[clarity]  58.8 min  cut(reward): Found: Rusty Manipulator Arm  +5 parts
+[clarity]  59.0 min  prompt: E   pick up bale
+[clarity]  59.1 min  prompt: E   pick up bale
+[clarity]  59.1 min  drawn: none
+[clarity]  59.1 min  beam: none
+[clarity]  59.1 min  drawn: landmark mark
+[clarity]  59.2 min  drawn: beam, landmark mark
+[clarity]  59.2 min  drawn: beam
+[clarity]  59.2 min  drawn: landmark mark
+[clarity]  59.2 min  cut(reward): Found: Rusty Sensor Module  +5 parts
+[clarity]  59.2 min  cut(reward): Hex Lv 1  Clean.   +25 cubes
+[clarity]  59.2 min  drawn: beam + trail
+[clarity]  59.2 min  beam: hex, site 8 (27, -12)
+[clarity]  59.4 min  drawn: none
+[clarity]  59.4 min  beam: none
+[clarity]  59.4 min  prompt: E   dig up part
+[clarity]  59.4 min  drawn: landmark mark
+[clarity]  59.4 min  drawn: beam + trail
+[clarity]  59.4 min  drawn: beam
+[clarity]  59.4 min  cut(reward): Found: Rusty Sensor Module  +5 parts
+[clarity]  59.5 min  beam: hex, site 8 (27, -12)
+[clarity]  59.5 min  prompt: E   pick up bale
+[clarity]  59.6 min  prompt: E   pick up bale
+[clarity]  59.7 min  drawn: landmark mark
+[clarity]  59.7 min  drawn: beam
+[clarity]  59.7 min  beam: none
+[clarity]  59.7 min  drawn: landmark mark
+[clarity]  59.7 min  drawn: beam, landmark mark
+[clarity]  59.7 min  drawn: beam
+[clarity]  59.7 min  card: Wake base 4 of 6 | Clean the hexes round this base. | > Your chest is full. Press [RMB] to make a bale. | [3 / 4]
+[clarity]  59.7 min  drawn: landmark mark
+[clarity]  59.8 min  card: Wake base 4 of 6 | Clean the hexes round this base. | [3 / 4]
+[clarity]  59.8 min  cut(reward): Found: Rusty Drive Wheel Assembly  +5 parts
+[q01] report written at 60.00 min
+[clarity]  60.0 min  guide: 1 faults (mismatch x1), the beam went to another place 53 times (0.9 a minute, busiest minute 10), longest with nothing to act on 0 s
+[clarity]  60.0 min  pops: 3 camera shakes (0.1 a minute), 55 sales with flying cubes (0.9 a minute)
+[clarity]  60.0 min  shakes by strength: 0.12 x1, 0.25 x2
+[clarity]  60.0 min  summary: 133 card changes, 39 toasts (156 cut), 23 WREN lines, longest empty card 0 s, 0 bursts, busiest 30 s had 3 messages
+[clarity]  60.0 min  guide: 3 nudges, 0 stuck stretches
